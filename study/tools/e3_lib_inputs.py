@@ -53,7 +53,7 @@ def main():
     Nd = g.closure([dic], ban={n for n in cd if not g.is_new(n)})
     checks = [("多変数の正規形 `hasNormalForm_atRoot`（定理 5）", "Parameters.hasNormalForm_atRoot"),
               ("一変数の正規形 `CMLattice.exponentAtRoot_spec`（命題 6）", "CMLattice.exponentAtRoot_spec"),
-              ("フロベニウス合同 `thetaFrobeniusRemainder_spec`", "CMLattice.thetaFrobeniusRemainder_spec"),
+              ("フロベニウス合同 `thetaRescaleQuotientSubOneDivPrime_spec`", "CMLattice.thetaRescaleQuotientSubOneDivPrime_spec"),
               ("正規形の定義 `HasNormalForm`", "HasNormalForm"),
               ("一つの曲線の整数性 `twistedTranslateThetaProdQuotient_spec`", "CMLattice.twistedTranslateThetaProdQuotient_spec"),
               ("タイトなフレームから恒等の分解 `IsTightFrame.isResolution`", "IsTightFrame.isResolution"),

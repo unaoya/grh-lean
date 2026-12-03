@@ -2,11 +2,16 @@ module
 
 public import New.UpperBound.ProjectedPoincareIndex
 public import New.UpperBound.Divisibility.LevelPrime.LevelPrimeMinorCoordinates
-public import New.ProductFormula.CoordinateMinors
+public import NumberTheory.ProductFormula.CoordinateMinors
+import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
 
 /-! # Source coordinates and the norm of a local colength -/
 
 @[expose] public section
+
+open ProductFormula
+
+open HeckeColength
 
 noncomputable section
 
@@ -16,8 +21,9 @@ namespace New
 
 open Finset Matrix Submodule
 
-/-- Matrices whose determinants divide a fixed power of the prime bound the minor norm
-of every finite family. The coordinate lattice supplies the norm bound on the transformed rows. -/
+/-- If `ColengthDvd M (coordinateLattice ι c) (p ^ l)` with `p = ι.prime`, then
+`colengthNorm ι c M ≤ ENNReal.ofReal (p ^ l)`. For each finite family, the certificate
+combines the rows into the coordinate lattice with a determinant dividing `p ^ l`. -/
 lemma colengthNorm_le_of_colengthDvd {V J : Type} [AddCommGroup V] [Module ℂ V] [Fintype J]
     (ι : PrimePadicIso) (c : V →ₗ[ℂ] J → ℂ) (M : Submodule ι.integers V) (l : ℕ)
     (h : ColengthDvd M (coordinateLattice ι c) ((ι.prime : ℕ) ^ l)) :
@@ -39,16 +45,13 @@ lemma colengthNorm_le_of_colengthDvd {V J : Type} [AddCommGroup V] [Module ℂ V
     exact_mod_cast h_mat
   have h_pos : 0 < ((ι.prime : ℕ) : ℝ) ^ l :=
     pow_pos (by exact_mod_cast ι.prime.prop.pos) _
+  have h_scaled : (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ) /
+      (((ι.prime : ℕ) : ℝ) ^ l) ≤ 1 := by
+    rw [div_eq_inv_mul]
+    exact (mul_le_mul_of_nonneg_right h_det (by positivity)).trans h_prod
   have h_norm : (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ) ≤
       ((ι.prime : ℕ) : ℝ) ^ l := by
-    calc (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ) =
-        ((ι.prime : ℕ) : ℝ) ^ l * ((((ι.prime : ℕ) : ℝ) ^ l)⁻¹ *
-          (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ)) := by
-            rw [← mul_assoc, mul_inv_cancel₀ h_pos.ne', one_mul]
-      _ ≤ ((ι.prime : ℕ) : ℝ) ^ l * 1 :=
-        mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_right h_det (by positivity)).trans h_prod)
-          h_pos.le
-      _ = _ := mul_one _
+    simpa only [one_mul] using (div_le_iff₀ h_pos).1 h_scaled
   rw [← ENNReal.ofReal_coe_nnreal]
   exact ENNReal.ofReal_le_ofReal h_norm
 
@@ -86,12 +89,14 @@ lemma coordinateLattice_sourceValueCoordAt (ι : PrimePadicIso)
     rw [← Columns.range_sourceFormOfValues hr hr_int] at hφ
     obtain ⟨F, rfl⟩ := hφ
     intro j
-    rw [← ι.norm_place]
-    change ‖ι.place.ιₚ ((Columns.sourceFormOfValues hr F).val.val (r j.1) j.2)‖ ≤ 1
-    rw [Columns.sourceFormOfValues_apply_rep]
+    have h_eval : D.sourceValueCoordAt r (Columns.sourceFormOfValues hr F) j = (F j.1 j.2 : ℂ) :=
+      congrFun (Columns.sourceFormOfValues_apply_rep hr F j.1) j.2
+    rw [← ι.norm_place, h_eval]
     exact (F j.1 j.2).prop
 
-/-- Without an exceptional-prime operator or Up, the source colength norm is one. -/
+/-- Away from the level prime and the exceptional primes in `D.smallNonsplitPrimes`, the
+ramified source has coordinates `cs` with `colengthNorm ι cs (D.integralRamifiedAt ι) = 1`.
+Their coordinate lattice maps into `D.localSourceModule ι.prime`. -/
 lemma exists_ordinarySourceCoordinates (ι : PrimePadicIso)
     (hN : (ι.prime : ℕ) ≠ D.N)
     (h_exceptional : ¬((ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime)) :
@@ -106,10 +111,8 @@ lemma exists_ordinarySourceCoordinates (ι : PrimePadicIso)
   let cs := (D.sourceValueCoordAt r).comp D.RamifiedSourceForm.subtype
   have h_coords :
       coordinateLattice ι cs = D.integralRamifiedAt ι := by
-    ext φ
-    change φ.val ∈ coordinateLattice ι (D.sourceValueCoordAt r) ↔ φ ∈ D.integralRamifiedAt ι
-    rw [D.coordinateLattice_sourceValueCoordAt ι hr h_int]
-    rfl
+    exact congrArg (Submodule.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers))
+      (D.coordinateLattice_sourceValueCoordAt ι hr h_int)
   have h_local : D.localSourceModule ι.prime = D.IntegralSourceForm := by
     by_cases hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes
     · have he : ¬D.IsExceptional ι.prime := fun he ↦ h_exceptional ⟨hm, he⟩
@@ -121,8 +124,9 @@ lemma exists_ordinarySourceCoordinates (ι : PrimePadicIso)
   · simpa using colengthNorm_le_of_colengthDvd ι cs (D.integralRamifiedAt ι) 0
       (ColengthDvd.of_le h_coords.ge)
 
-/-- At the level prime the adapted coordinates use the Up operator. The existing
-colength calculation controls their minor norm on the integral ramified source. -/
+/-- At the level prime `p = D.N`, the adapted source coordinates have colength norm at most
+`p ^ (allowedLoss p * finrank ℂ SourceForm)` on the integral ramified source.
+Their coordinate lattice maps into the local source module. The coordinates use the Up operator. -/
 lemma exists_sourceCoordinates_at_levelPrime (ι : PrimePadicIso) (hN : (ι.prime : ℕ) = D.N) :
     ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ,
       (∀ φ : D.RamifiedSourceForm, φ ∈ coordinateLattice ι cs →
@@ -132,7 +136,7 @@ lemma exists_sourceCoordinates_at_levelPrime (ι : PrimePadicIso) (hN : (ι.prim
         ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^ (D.allowedLoss ι.prime * Module.finrank ℂ D.SourceForm)) := by
   classical
   rcases ι with ⟨⟨p, hp⟩, iso⟩
-  change p = D.N at hN
+  dsimp only at hN
   subst p
   let ι : PrimePadicIso := ⟨⟨D.N, hp⟩, iso⟩
   let : PadicPlace D.N := ι.place
@@ -146,7 +150,7 @@ lemma exists_sourceCoordinates_at_levelPrime (ι : PrimePadicIso) (hN : (ι.prim
     simpa only [localSourceModule, h_not, dite_false, dite_true, Submodule.mem_comap,
       LinearMap.restrictScalars_apply, Submodule.subtype_apply] using hcs φ
   obtain ⟨hl, h_index⟩ := localSourceModule_colengthDvd_at_levelPrime (D := D)
-  let l := D.localSourceColengthExponent D.N
+  let l := D.upIntegralExponent
   have h_colength : ColengthDvd (D.integralRamifiedAt ι) (coordinateLattice ι cs) (D.N ^ l) :=
     h_index.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers)
       (fun _ h ↦ h) (fun φ _ hφ ↦ (h_lattice φ).2 hφ)

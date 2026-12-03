@@ -11,6 +11,8 @@ The hyperplane sums and local vanishing used to show orthogonality to the false 
 
 @[expose] public section
 
+open FiniteGL
+
 noncomputable section
 
 namespace New.Rows
@@ -84,13 +86,14 @@ lemma tamePart_twistPlace_ne_one (i : (D.descentPair ϑ j).TwistIndex) :
   (liftTamePart_eq_of_mem_Q ..).trans_ne (ϑ.tamePart_ne_one _ i.2)
 
 -- Keeps definitional checks from unfolding the finite sums.
-/-- Slices of false lifts vanish. Let `w` be a split place (`star w ≠ w`) off the level of the pair
+/-- For the false lift `Ξ`, the slice sum `∑ c, ⟪y · θ°(g, c.out), Ξ((h, c.out) 𝗀)⟫` is zero,
+with the pairing taken in the Weyl module. Let `w` be a split place (`star w ≠ w`) off the level of the pair
 `descentPair ϑ j`, and let `Ξ` be a false lift at `w`: a form on `V_j = V″ ⊕ V°` in the image of the
 projection `e₀` that is killed by the Hecke polynomial operator at `w` and is orthogonal to the
-lifts of good forms. Let `h` be a finite point of `U(V″)`, `y` any vector of weight `μ⁺`
-(`colsPlus`) on `V″` and `g` a point of `U(W_j)`. Then the sum, over the classes of `U(V°)` with
-representative `h° = c.out`, of the pairing of `Ξ ((h, h°) 𝗀)` with the product (`cartanProduct`) of
-`y` and `θ° (g, h°)` is `0`. Here `θ°`, the conjugate of `kernelVector`, is the theta kernel of
+lifts of good forms. Here `h` is a finite point of `U(V″)`, `y` has weight `μ⁺` (`colsPlus`) on `V″`,
+and `g` is a point of `U(W_j)`. The sum uses the representatives `c.out` of the classes of `U(V°)`,
+and the product with `y` is `cartanProduct`. The vector `θ°`, the conjugate of `kernelVector`, is
+the theta kernel of
 `W_j, V°` of weight `μ⁻` (`colsMinus`), any datum `Ψ` modulo `ϖ²` (`ϖ = D.piM`) and any character
 `b`, and `𝗀 = L.point` is the matrix of a lattice `L` between `ϖ 𝒪ⁿ` and `𝒪ⁿ`. -/
 lemma sum_slice_eq_zero_of_mem_falseLiftsAt {w : FinPlace D.E} {hw : star w ≠ w}
@@ -147,25 +150,25 @@ lemma thetaKernelPairing_adjoint_glue_eq_zero (bases : D.ShortRowBases) {w : Fin
     star ∘ kernelVector (untwistedDescentPair j) (upsilonU1 ^ (D.m / 2 - j : ℤ))
       (D.untwistedModulus 2) (Pi.single (inclMatrix _ inl) 1) (untwistedDescentPair j).colsMinus g
       c.out
-  let η : FormTuple j := .toLp 2 fun b ↦ if b.1 = i then θ b.2 else 0
+  let η : FormTuple j := .toLp 2 (Function.uncurry (Pi.single i θ))
+  have hη (i' : ChoiceIndex j) (c : D.SecondFactorClasses) :
+      η (i', c) = if i' = i then θ c else 0 :=
+    formTuple_toLp_single_apply j i i' θ c
   have h_slice (i' : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j)) :
       ∑ c : D.SecondFactorClasses,
         gramForm (cartanProduct (splittingV j ϑ).ε 1 (firstFactor (bases := bases) j ϑ i' h) (η (i', c)))
           (Ξ (U.block (splittingV j ϑ).ε (h, c.out) * (glueLattice j ϑ L i').point)) = 0 := by
     by_cases hi : i' = i
-    · simp only [η, ite_eq_left hi]
+    · simp only [hη, ite_eq_left hi]
       exact sum_slice_eq_zero_of_mem_falseLiftsAt j ϑ hΞ (glueLattice j ϑ L i') h _ _ _ g
-    · simp [η, hi]
+    · simp [hη, hi]
   refine star_eq_zero.1 ?_
   calc star (thetaKernelPairing j (fun c ↦ (glue (bases := bases) j ϑ L).adjoint Ξ (i, c)) g)
-      = ∑ c, inner ℂ (θ c) ((glue (bases := bases) j ϑ L).adjoint Ξ (i, c)) := by
-        -- The kernel is linear in its polynomial; expand both sides in the basis of weight `μ⁻`.
-        simp [θ, thetaKernelPairing, kernelVector, inner, letterPoly, toPoly,
-          linearCombination_apply, ← modKernelBilin_apply, Matrix.mulVec, dotProduct]
-        rfl
+      = ∑ c, inner ℂ (θ c) ((glue (bases := bases) j ϑ L).adjoint Ξ (i, c)) :=
+        star_thetaKernelPairing_eq_sum_inner j _ g
     _ = ∑ i', ∑ c, inner ℂ (η (i', c)) ((glue (bases := bases) j ϑ L).adjoint Ξ (i', c)) := by
-        rw [Fintype.sum_eq_single i (by simp +contextual [η])]
-        simp [η]
+        rw [Fintype.sum_eq_single i (by simp +contextual [hη])]
+        simp [hη]
     _ = inner ℂ η ((glue (bases := bases) j ϑ L).adjoint Ξ) := by
         rw [PiLp.inner_apply, sum_prod_type (α₂ := D.SecondFactorClasses)]
     _ = 0 := by

@@ -43,6 +43,8 @@ preserve the gluing.
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New
 
 open Filling Matrix Seesaw Space

@@ -12,6 +12,8 @@ For diagrams that fit two ranks, the sum of the retained row lengths is the numb
 
 @[expose] public section
 
+open Exchange
+
 namespace New
 
 open Finset Fintype

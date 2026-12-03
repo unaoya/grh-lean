@@ -64,6 +64,16 @@ lemma piPrimeInt_dvd_iff {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [Padi
     {x : valRingCp p} : piPrimeInt d ∣ x ↔ ‖(x : ℂ_[p])‖ ≤ ‖ιₚ (piPrime d p)‖ :=
   dvd_iff_norm_le
 
+/-- Restrict a map into the `p`-adic complex numbers to the rings of integers. -/
+noncomputable def ringOfIntegersToValRing {E : Type*} [Field E] {p : ℕ} [Fact p.Prime]
+    (φ : E →+* ℂ_[p]) : 𝓞 E →+* valRingCp p :=
+  (φ.comp (algebraMap (𝓞 E) E)).codRestrict (valRingCp p)
+    fun x ↦ (norm_ringOfIntegers_le φ x :)
+
+/-- The restricted map has the same values in `ℂ_[p]` as the original map. -/
+lemma coe_ringOfIntegersToValRing {E : Type*} [Field E] {p : ℕ} [Fact p.Prime]
+    (φ : E →+* ℂ_[p]) (x : 𝓞 E) : (ringOfIntegersToValRing φ x : ℂ_[p]) = φ x := rfl
+
 namespace Parameters
 
 /-- Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation
@@ -75,6 +85,34 @@ lemma norm_pow_succ_div_mul_piPrimeInt (P : Parameters) {p : ℕ} [Fact p.Prime]
     ‖ϖ ^ (p + 1) / p * (piPrimeInt P.d : valRingCp p)‖ = p ^ (-(1 / (p - 1)) : ℝ) :=
   New.norm_pow_succ_div_mul_piPrimeInt P.d hp hϖ
 
+/-- Modulo `π_p`, the map obtained from the partner and conjugation is the `p ^ e`-th
+power of the map at `τ` on the integers of `P.E s`. -/
+lemma reducePiPrime_galOfPartner_star_eq_pow {P : Parameters} {s p : ℕ}
+    [Fact p.Prime] [PadicPlace p] {e : ℕ}
+    (he : e ∈ partnerExponents P.d p) (τ : P.Φ s) (α : 𝓞 (P.E s)) :
+    let toValRing := ringOfIntegersToValRing (ιₚ.comp (Φ τ))
+    reducePiPrime P.d (toValRing (galOfPlaceInt (P.placeOfInt s (-p ^ e)) (star α))) =
+      reducePiPrime P.d (toValRing α) ^ p ^ e := by
+  intro toValRing
+  classical
+  have h_coe (x : 𝓞 (P.E s)) : (toValRing x : ℂ_[p]) = ιₚ (Φ τ x) := rfl
+  let modPiPrime : valRingCp p →+* valRingCp p ⧸ Ideal.span {piPrimeInt P.d} := reducePiPrime P.d
+  have h_sqrt :
+      (chiK P.d p : valRingCp p ⧸ Ideal.span {piPrimeInt P.d}) ^ e * (-1 : ℤ) *
+        modPiPrime (toValRing (P.sqrtNegDInE s)) = modPiPrime (toValRing (P.sqrtNegDInE s)) := by
+    obtain h_eq | ⟨h_inert, h_odd⟩ := mem_partnerExponents.1 he
+    · -- For `p = d` the image of `√-d` is `π_p`; for inert `p` the symbol is `-1` and `e` is odd.
+      have h_zero : modPiPrime (toValRing (P.sqrtNegDInE s)) = 0 := by
+        rw [Ideal.Quotient.eq_zero_iff_dvd, piPrimeInt_dvd_iff, h_coe, coe_sqrtNegDInE,
+          phi_algebraMap, QuadField.sqrtNegD_coe, piPrime, ite_eq_left h_eq]
+      rw [h_zero, mul_zero]
+    · simp [h_inert, h_odd.neg_one_pow]
+  have hp_not_dvd : ¬p ∣ P.q₁ s := fun h_dvd ↦
+    chiK_ne_one_of_mem_partnerExponents he (P.chiK_eq_one_of_dvd Fact.out h_dvd)
+  simpa using (forall_map_galOfPlaceInt_eq_pow_iff hp_not_dvd (modPiPrime.comp toValRing) e
+    (.inr ⟨rfl, rfl⟩ : IsIdOrConjWithSign (starRingAut (R := 𝓞 (P.E s))) (-1))).2
+    ⟨by rw [neg_one_mul], h_sqrt⟩ (star α)
+
 /-- Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s`
 adjoined, `s` being the level in the tower of these fields. Let `e` be in
 `I_p° = partnerExponents P.d p`. Let `τ : P.Φ s` be an infinite place of `E`, and
@@ -84,40 +122,18 @@ the group `Gal(E/K) = (ℤ/q₁)ˣ` of places. Then `τ(α) ^ p ^ e ≡ conj (τ
 lemma norm_pow_sub_conj_partner_le {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p] {e : ℕ}
     (he : e ∈ partnerExponents P.d p) (τ : P.Φ s) (α : 𝓞 (P.E s)) :
     ‖ιₚ (Φ τ α) ^ p ^ e - ιₚ (conj (Φ (P.partner s p e τ) α))‖ ≤ ‖ιₚ (piPrime P.d p)‖ := by
-  classical
-  -- Both sides are ring maps to `𝒪 / π_p`. By `forall_map_galOfPlaceInt_eq_pow_iff` it suffices
-  -- that they agree at the root of unity, which holds by the choice of the partner, and at `√-d`.
-  let toValRing : 𝓞 (P.E s) →+* valRingCp p :=
-    ((ιₚ.comp (Φ τ)).comp (algebraMap (𝓞 (P.E s)) (P.E s))).codRestrict (valRingCp p)
-      fun x ↦ (norm_ringOfIntegers_le (ιₚ.comp (Φ τ)) x :)
-  have h_coe (x : 𝓞 (P.E s)) : (toValRing x : ℂ_[p]) = ιₚ (Φ τ x) := rfl
-  let modPiPrime : valRingCp p →+* valRingCp p ⧸ Ideal.span {piPrimeInt P.d} := reducePiPrime P.d
-  have h_mod_eq_zero (x : valRingCp p) :
-      modPiPrime x = 0 ↔ ‖(x : ℂ_[p])‖ ≤ ‖ιₚ (piPrime P.d p)‖ := by
-    rw [Ideal.Quotient.eq_zero_iff_dvd, piPrimeInt_dvd_iff]
-  have h_sqrt :
-      (chiK P.d p : valRingCp p ⧸ Ideal.span {piPrimeInt P.d}) ^ e * (-1 : ℤ) *
-        modPiPrime (toValRing (P.sqrtNegDInE s)) = modPiPrime (toValRing (P.sqrtNegDInE s)) := by
-    obtain h_eq | ⟨h_inert, h_odd⟩ := mem_partnerExponents.1 he
-    · -- For `p = d` the image of `√-d` is `π_p`; for inert `p` the symbol is `-1` and `e` is odd.
-      have h_zero : modPiPrime (toValRing (P.sqrtNegDInE s)) = 0 := by
-        rw [h_mod_eq_zero, h_coe, coe_sqrtNegDInE, phi_algebraMap, QuadField.sqrtNegD_coe, piPrime,
-          ite_eq_left h_eq]
-      rw [h_zero, mul_zero]
-    · simp [h_inert, h_odd.neg_one_pow]
-  have h_frob : modPiPrime (toValRing (galOfPlaceInt (P.placeOfInt s (-p ^ e)) (star α))) =
-      modPiPrime (toValRing α) ^ p ^ e := by
-    have hp_not_dvd : ¬p ∣ P.q₁ s := fun h_dvd ↦
-      chiK_ne_one_of_mem_partnerExponents he (P.chiK_eq_one_of_dvd Fact.out h_dvd)
-    simpa using (forall_map_galOfPlaceInt_eq_pow_iff hp_not_dvd (modPiPrime.comp toValRing) e
-      (.inr ⟨rfl, rfl⟩ : IsIdOrConjWithSign (starRingAut (R := 𝓞 (P.E s))) (-1))).2
-      ⟨by rw [neg_one_mul], h_sqrt⟩ (star α)
-  have h_partner : (toValRing (galOfPlaceInt (P.placeOfInt s (-p ^ e)) (star α)) : ℂ_[p]) =
-      ιₚ (conj (Φ (P.partner s p e τ) α)) := by
-    rw [h_coe, coe_galOfPlaceInt, ← phi_mul, coe_star_ringOfIntegers, map_star_complex, partner,
-      mul_comm τ, starRingEnd_apply]
-  rw [← h_partner]
-  exact (h_mod_eq_zero (toValRing α ^ p ^ e - _)).1 (by rw [map_sub, map_pow, h_frob, sub_self])
+  let toValRing := ringOfIntegersToValRing (ιₚ.comp (Φ τ))
+  have h_coe : (toValRing α : ℂ_[p]) = ιₚ (Φ τ α) := rfl
+  let partnerValue := toValRing (galOfPlaceInt (P.placeOfInt s (-p ^ e)) (star α))
+  have h_partner : (partnerValue : ℂ_[p]) = ιₚ (conj (Φ (P.partner s p e τ) α)) := by
+    dsimp only [partnerValue, toValRing]
+    rw [coe_ringOfIntegersToValRing, RingHom.comp_apply, coe_galOfPlaceInt, ← phi_mul,
+      coe_star_ringOfIntegers, map_star_complex, partner, mul_comm τ, starRingEnd_apply]
+  have h_congr : piPrimeInt P.d ∣ toValRing α ^ p ^ e - partnerValue :=
+    reducePiPrime_eq_iff.1 (by rw [map_pow]; exact (reducePiPrime_galOfPartner_star_eq_pow he τ α).symm)
+  rw [← h_partner, ← h_coe]
+  simpa only [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow] using
+    (piPrimeInt_dvd_iff (x := toValRing α ^ p ^ e - partnerValue)).1 h_congr
 
 /-- Let `E = P.E s` be `K = ℚ(√-d)` (`d = P.d`) with a root of unity of order `q₁ = P.q₁ s`
 adjoined, `s` being the level in the tower of these fields. Let `e` be in

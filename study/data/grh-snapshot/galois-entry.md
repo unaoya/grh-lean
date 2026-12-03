@@ -11,14 +11,13 @@
 | ③ の勘定 | `norm_jet_minorProd_le_of_charges` | 0 | 0 | 0 | 0 | 0 |
 | ③′ 持ち上げ一本 | `mem_raises_predictedDivisibility_factorialLoss` | 0 | 104 | 0 | 0 | 76 |
 | ④ 鋭さ | `sharpnessVacuumScale_spec` | 0 | 104 | 0 | 0 | 76 |
-| 定理「衝突だけが失う」 | `le_divisibilityBound` | 0 | 0 | 0 | 0 | 0 |
 | 合成持ち上げの整除性 | `localSourceModule_gauge` | 2 | 104 | 0 | 0 | 78 |
 | 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | 0 | 104 | 0 | 0 | 76 |
 | A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | 0 | 104 | 0 | 0 | 76 |
 | A(b) | `targetIndexNorm_projectedPoincare_le` | 2 | 104 | 0 | 0 | 78 |
 | B | `exists_few_translates_finrank_map_ge` | 0 | 0 | 0 | 0 | 0 |
-| 下界 C | `integral_forms_long_of_targetIndexNorm_le` | 793 | 169 | 0 | 595 | 84 |
-| 主不等式 | `star_inequality` | 793 | 169 | 0 | 714 | 84 |
+| 下界 C | `integral_forms_long_of_targetIndexNorm_le` | 793 | 169 | 0 | 255 | 84 |
+| 主不等式 | `star_inequality` | 793 | 169 | 0 | 255 | 84 |
 
 ### 下界 C から合同・セルマーへの入口：0 本の辺
 

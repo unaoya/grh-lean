@@ -96,9 +96,9 @@ lemma norm_jet_jetSeries_le_one {P : Parameters} {s : ℕ} {n : Type} [Fintype n
 of the translates of the integral vacuum by the points that `δ` makes integral above `p`. Let
 `jetScale = periodFactor * √(2π / √d) / Ω₀`, where `P.K = ℚ(√-d)`, `Ω₀ 𝓞_K` is the lattice of its CM
 curve and `periodFactor` is a normalising constant attached to `E`. Let `Q` be a homogeneous
-polynomial of degree `l` with `p`-integral coefficients (in `embValRing`). Then the derivative
-`Q(∂)` at `0` (`jet`) of the Taylor series (`jetSeries`) of the theta function of `f` at
-`c * jetScale * z` has valuation in `ℂ_[p]` at least `l` times that of `c / (conj δ * d)`. -/
+polynomial of degree `l` with `p`-integral coefficients (in `embValRing`). Then the `p`-adic
+norm of the derivative `Q(∂)` at `0` of the Taylor series at scale `c * jetScale` is at most
+`‖ιₚ (c / (conj δ * d))‖ ^ l`. This includes the case `c = 0`. -/
 theorem norm_jet_jetSeries_le_pow {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     {ε : n → ℤˣ} {V : Space (E P s) n ε} [V.IsStd] {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {δ : 𝓞 P.K} (hδ : δ ≠ 0) {f : 𝒮 V} (hf : f ∈ standardData V δ) (c : ℂ)
@@ -182,7 +182,9 @@ theorem norm_schurJet_jetSeries_le_of_charges_factorialLoss
       (one_mul _).trans_le (P.norm_jet_minorProd_le_of_charges_factorialLoss s hp_nonsplit hϖ h_form
         erasedPlaces chargeExp h_charge i' y))
 
-/-- The bound for Schur entries with the numerical upper bound on the factorial loss. -/
+/-- The bound on each Schur jet with the factorial loss replaced by
+`card (P.Φ s) * N ^ 3 * (1 + Real.logb p (max B 1))`, where `N` is the target rank and `B`
+counts the boxes below height `N` before columns are erased. -/
 theorem norm_schurJet_jetSeries_le_of_charges
     {f : 𝒮 ((stdSpace (E P s) n).hom (stdSpace (E P s) n'))} {c : ℂ}
     (hp_nonsplit : chiK P.d p ≠ 1) (hκ : FitsRanks (fun _ : P.Φ s ↦ n) (fun _ : P.Φ s ↦ n') κ)

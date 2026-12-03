@@ -8,6 +8,8 @@ public import New.NumberTheory.Levels.LevelN.ResidueData
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New
@@ -38,8 +40,9 @@ def upOperator : Module.End ℂ π :=
 /-- A vector is ramified if at each place `w` of `P` it has the form `ψ - x ψ` for an integral unit
 scalar `x` that is `1` modulo `N` at the other places. A vector that is fixed by the scalars
 congruent to `1` modulo `N` has this form if its mean over the unit scalars at each `w` is zero.
-The lift laws use only this form. -/
-def ramified : Set π :=
+The lift laws use only this form.
+The name `ramified` referred to the local scalar difference condition. -/
+def scalarDifferenceVectors : Set π :=
   {φ : π | ∀ w : P, ∃ x : (O (F := LocProd P))ˣ, (∀ w' : P, w' ≠ w → Λ.reduction x w' = 1) ∧
     φ ∈ (1 - π.ρ (inclGL (scalar (n ⊕ Unit) x))).range}
 
@@ -96,25 +99,30 @@ lemma scalar_commute_upOperator (x : (O (F := LocProd P))ˣ) :
 
 omit [WeilData E] in
 /-- A linear map `T` from `π` to `π'` that commutes with integral unit scalars sends ramified
-vectors to ramified vectors. -/
-lemma map_mem_ramified (T : π →ₗ[ℂ] π')
+vectors to ramified vectors.
+The name `map_mem_ramified` described preservation under an intertwining map. -/
+lemma map_mem_scalarDifferenceVectors (T : π →ₗ[ℂ] π')
     (hT : ∀ (x : (O (F := LocProd P))ˣ) (ψ : π),
       π'.ρ (inclGL (scalar (n' ⊕ Unit) x)) (T ψ) = T (π.ρ (inclGL (scalar (n ⊕ Unit) x)) ψ))
-    (hφ : φ ∈ ramified π) : T φ ∈ ramified π' := by
+    (hφ : φ ∈ scalarDifferenceVectors π) : T φ ∈ scalarDifferenceVectors π' := by
   intro w
   obtain ⟨x, hx_one, ψ, rfl⟩ := hφ w
   exact ⟨x, hx_one, T ψ, by simp [hT]⟩
 
-/-- `Up` (`upOperator`) commutes with integral unit scalars, so it preserves ramified vectors. -/
-lemma upOperator_mem_ramified (hφ : φ ∈ ramified π) : upOperator π φ ∈ ramified π :=
-  map_mem_ramified _ (fun x ψ ↦ LinearMap.congr_fun (scalar_commute_upOperator x).eq ψ) hφ
+/-- `Up` (`upOperator`) commutes with integral unit scalars, so it preserves ramified vectors.
+The name `upOperator_mem_ramified` described preservation under `upOperator`. -/
+lemma upOperator_mem_scalarDifferenceVectors (hφ : φ ∈ scalarDifferenceVectors π) :
+    upOperator π φ ∈ scalarDifferenceVectors π :=
+  map_mem_scalarDifferenceVectors _
+    (fun x ψ ↦ LinearMap.congr_fun (scalar_commute_upOperator x).eq ψ) hφ
 
-/-- The powers of `Up` (`upOperator`) preserve ramified vectors. -/
-lemma upOperator_pow_mem_ramified (hφ : φ ∈ ramified π) (q : ℕ) :
-    (upOperator π ^ q) φ ∈ ramified π := by
+/-- The powers of `Up` (`upOperator`) preserve ramified vectors.
+The name `upOperator_pow_mem_ramified` described preservation under powers of `upOperator`. -/
+lemma upOperator_pow_mem_scalarDifferenceVectors (hφ : φ ∈ scalarDifferenceVectors π) (q : ℕ) :
+    (upOperator π ^ q) φ ∈ scalarDifferenceVectors π := by
   induction q with
   | zero => exact hφ
-  | succ q ih => simpa [pow_succ'] using upOperator_mem_ramified ih
+  | succ q ih => simpa [pow_succ'] using upOperator_mem_scalarDifferenceVectors ih
 
 end IsSplitLevel
 

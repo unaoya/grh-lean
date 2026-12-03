@@ -13,6 +13,8 @@ The normalized pair lift and its relation to the algebraic part of the critical 
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New.Data.CriticalPair
 
 open Fintype
@@ -94,8 +96,9 @@ lemma algPart_pos (H : p.HasLiftRank n) (ϑ : D.TameChar) : 0 < algPart H ϑ := 
   rw [algPart_eq_norm_sq_div]
   exact_mod_cast (show (0 : ℝ) < ‖normalizedPairLift H ϑ‖ ^ 2 / ϑ.normQ ^ (card n - 1) by positivity)
 
-/-- The multiplier of the algebraic part. -/
-noncomputable def algPartMultiplier (H : p.HasLiftRank n) : ℂ :=
+/-- The squared norm of the lift scale times the norm factor of the unscaled lift.
+The name `algPartMultiplier` referred to this factor in the algebraic part. -/
+noncomputable def normalizedLiftNormFactor (H : p.HasLiftRank n) : ℂ :=
   ‖p.algPartLiftScale (card n)‖ ^ 2 * pairLiftNormFactor H
 
 /-- Let `p = (ν, z)` be a critical pair and `H : p.HasLiftRank n` the hypothesis that the index set
@@ -105,12 +108,12 @@ algebraic part of the `L`-value of `ν ϑ` at `z`, defined as `‖φ‖ ^ 2 / N(
 of the places of `Q`. There is a constant `A ≠ 0` such that, for every `ϑ`, this number is `A` times
 the `L`-value of `ν ϑ` at `z`, without the Euler factors at the chosen places, the modulus `Q` and
 their conjugates.
-The proof uses `pairLiftNormFactor`. -/
-theorem algPartMultiplier_spec (H : p.HasLiftRank n) :
-    let A := algPartMultiplier H
+The name `algPartMultiplier_spec` referred to this factorization of the algebraic part. -/
+theorem normalizedLiftNormFactor_spec (H : p.HasLiftRank n) :
+    let A := normalizedLiftNormFactor H
     A ≠ 0 ∧ ∀ ϑ : D.TameChar,
-      algPart H ϑ = algPartMultiplier H * (p.character * ϑ.toAutChar).L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q)
-        p.z := by
+      algPart H ϑ = normalizedLiftNormFactor H *
+        (p.character * ϑ.toAutChar).L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z := by
   -- The constant is that of the unscaled lift times the squared absolute value of the scale.
   obtain ⟨hC, h_norm_sq⟩ := pairLiftNormFactor_spec H
   let C := pairLiftNormFactor H
@@ -128,13 +131,15 @@ open scoped ComplexOrder in
 /-- For every tame character `ϑ` of modulus `Q`, the algebraic part `algPart H ϑ = ‖normalizedPairLift H ϑ‖
 ^ 2 / N(Q) ^ (card n - 1)`, the normalised squared norm of the lift of `ν ϑ`, is positive. It is the
 `L`-value of `ν ϑ` at `z`, without the factors at the chosen places, the modulus and their
-conjugates, times a number `A` that depends neither on `ϑ` nor on its modulus. -/
-theorem algPartMultiplier_pos_spec (H : p.HasLiftRank n) :
+conjugates, times a number `A` that depends neither on `ϑ` nor on its modulus.
+The name `algPartMultiplier_pos_spec` described positivity of the algebraic part. -/
+theorem normalizedLiftNormFactor_pos_spec (H : p.HasLiftRank n) :
     ∀ ϑ : D.TameChar,
-      algPart H ϑ = algPartMultiplier H * (p.character * ϑ.toAutChar).L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z
+      algPart H ϑ = normalizedLiftNormFactor H *
+        (p.character * ϑ.toAutChar).L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z
         ∧
       0 < algPart H ϑ := by
-  exact fun ϑ ↦ ⟨(algPartMultiplier_spec H).2 ϑ, algPart_pos H ϑ⟩
+  exact fun ϑ ↦ ⟨(normalizedLiftNormFactor_spec H).2 ϑ, algPart_pos H ϑ⟩
 
 open scoped ComplexOrder in
 /-- The sign in `p.ratio ϑ` is the default `1`, so this is the ratio of the absolute values of the
@@ -143,8 +148,8 @@ open scoped ComplexOrder in
 divided by the same number for the trivial character. -/
 theorem ratio_eq_algPart_div (H : p.HasLiftRank n) (ϑ : D.TameChar) :
     p.ratio ϑ = algPart H ϑ / algPart H TameChar.one := by
-  let A := algPartMultiplier H
-  have hA := algPartMultiplier_pos_spec H
+  let A := normalizedLiftNormFactor H
+  have hA := normalizedLiftNormFactor_pos_spec H
   obtain ⟨h_value, h_pos⟩ := hA ϑ
   obtain ⟨h_value_one, h_pos_one⟩ := hA TameChar.one
   -- The constant `A` is a factor of a positive number, so it cancels in the quotient.
@@ -173,7 +178,7 @@ lemma integralAlgebraicPart_ne_zero (H : p.HasLiftRank n) (ϑ : D.TameChar) :
 
 /-- The multiplier after clearing the denominator. -/
 noncomputable def integralAlgPartMultiplier (H : p.HasLiftRank n) : ℂ :=
-  (D.chosenGroupOrder * p.denomBound ^ 2 : ℕ) * algPartMultiplier H
+  (D.chosenGroupOrder * p.denomBound ^ 2 : ℕ) * normalizedLiftNormFactor H
 
 /-- There is a constant `A ≠ 0` such that, for every tame character `ϑ`, `integralAlgebraicPart H ϑ`
 is `A` times the `L`-function of `(ν ϑ)⁻¹` at `z`, without the Euler factors at the chosen places
@@ -183,7 +188,7 @@ lemma integralAlgPartMultiplier_spec (H : p.HasLiftRank n) :
     A ≠ 0 ∧ ∀ ϑ : D.TameChar,
       integralAlgebraicPart H ϑ =
         A * (p.character * ϑ.toAutChar)⁻¹.L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z := by
-  obtain ⟨hA, h_value⟩ := algPartMultiplier_spec H
+  obtain ⟨hA, h_value⟩ := normalizedLiftNormFactor_spec H
   refine ⟨mul_ne_zero p.cast_chosenGroupOrder_mul_denomBound_sq_ne_zero hA, fun ϑ ↦ ?_⟩
   rw [integralAlgPartMultiplier, integralAlgebraicPart, h_value ϑ, L_inv_mul, mul_assoc]
 

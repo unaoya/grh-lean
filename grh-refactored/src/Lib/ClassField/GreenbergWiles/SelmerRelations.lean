@@ -272,24 +272,6 @@ lemma coprimeSelmerLevel_spec (U : OpenNormalSubgroup Gal(Ω/K))
   classical
   exact Nat.find_spec (exists_isCoprimeSelmerLevel U S m hm hS hU)
 
-/-- Let `p ≠ 0` be prime to `m` and lie in no prime of `S`, and let the primes dividing `p` be
-unramified in the field of `U`. There is a multiple `q ≠ 0` of `m`, prime to `p`, that lies in all
-primes of `S` and in all primes ramified in the field of `U`, and such that the primes dividing `q`
-generate the class group of every number field between `K` and the field of `U`. -/
-lemma exists_dvd_coprime_sup_idelesUnitOff_eq_top (U : OpenNormalSubgroup Gal(Ω/K))
-    (S : Finset (FinPlace K)) (m : ℕ)
-    [NeZero m] {p : ℕ} [NeZero p] (hm : m.Coprime p) (hS : ∀ v ∈ S, ↑p ∉ v.1)
-    (hU : ∀ v : FinPlace K, ↑p ∈ v.1 → ∀ B : ClosurePlace, IsPlaceOver B v →
-      inertiaGroup Gal(Ω/K) B ≤ U) :
-    ∃ q : ℕ, NeZero q ∧ m ∣ q ∧ q.Coprime p ∧ (∀ v ∈ S, ↑q ∈ v.1) ∧
-      (∀ {v : FinPlace K} {B : ClosurePlace}, ↑q ∉ v.1 → IsPlaceOver B v →
-        inertiaGroup Gal(Ω/K) B ≤ U) ∧
-      ∀ (F : IntermediateField K Ω) [NumberField F], F ≤ fixedFieldOf U.1.1 →
-        (principalIdele (K := F)).range ⊔ idelesUnitOff {w : FinPlace F | ↑q ∈ w.1} = ⊤ := by
-  obtain ⟨hq, h_dvd, h_coprime, hS', h_unr, h_class⟩ :=
-    coprimeSelmerLevel_spec U S m hm hS hU
-  exact ⟨coprimeSelmerLevel U S m hm hS hU, ⟨hq⟩, h_dvd, h_coprime, hS', h_unr, h_class⟩
-
 /-- The module of elements whose `m`-fold multiple is a fixed `q`-unit. -/
 noncomputable def fixedUnitRoots (U : OpenNormalSubgroup Gal(Ω/K)) (q m : ℕ) :
     Submodule ℤ (DiscreteUnits Ω) :=

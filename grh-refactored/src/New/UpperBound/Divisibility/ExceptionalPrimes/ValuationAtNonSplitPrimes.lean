@@ -56,6 +56,8 @@ See `New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel` for related work.
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New.Data
 
 variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
@@ -102,12 +104,11 @@ lemma liftKernel_lift_heckeSplit (ϑ : D.TameChar) (j : ℕ) {l : FinPlace D.E} 
   map_heckeSplit hl_split i ((D.liftKernel ϑ j).lift.flip φ) (by simp [← lift_equivariant _ 1])
 
 open scoped Classical in
-/-- Let `Λ` be a marked set of primes of `E = D.E` above `p`, and let `l ∈ Λ`. A tuple `g` of
-components at the primes of `Λ` gives an element `ofSplitPlaces _ g` of the group of `X_{j+1}`.
-Suppose that for every `u` in the double coset of `diag(ϖ 1_i, 1)` at `l` the action of
-`g * Pi.mulSingle l u` sends `ψ` to a datum whose kernel multiplies `p`-adic gauges by at most `c`
-(`Kernel.raises`). Then the action of `g` does so with the image of `ψ` under the Hecke operator
-`heckeSplit` of this double coset. -/
+/-- The translated Hecke datum `ω (1, g) (heckeSplit ρ hl i ψ)` lies in `K.raises 1 1 c`
+if each translated datum `ω (1, g * Pi.mulSingle l u) ψ` lies there for `u` in the double coset
+of `diag(ϖ 1_i, 1)` at `l`. Here `K = D.liftKernel ϑ j` and `ρ = liftTargetRep ϑ j`.
+The tuple `g` is embedded in the group of `X_{j+1}` by `ofSplitPlaces` for the marked set `Λ`.
+Membership in `K.raises 1 1 c` bounds the increase in the `p`-adic gauges by `c`. -/
 lemma IsMarked.ω_heckeSplit_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) (j : ℕ) (l : Λ)
     (i : ℕ) {ψ : (D.homX j).finitePart}
     {g : (l' : Λ) → GL (D.X (j + 1)) (LocField l'.val)} {c : ℝ}
@@ -131,7 +132,8 @@ lemma IsMarked.ω_heckeSplit_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) 
     simp [k, ρ, Kernel.omega_omega, h_single]
   simpa [hu_mem, h_join] using h_raises u.out hu_mem
 
-/-- The ratio of the scaling of the Hecke operator to the power that clears the transfer. -/
+/-- The factor `p ^ heckeScalingExponent l / p ^ D.transferExponent p` in the transferred
+Hecke operator is the original scaling divided by the power that clears the transfer. -/
 noncomputable def heckeTransferScale (p : ℕ) (l : FinPlace D.E) : ℂ :=
   p ^ heckeScalingExponent l / p ^ D.transferExponent p
 

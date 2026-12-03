@@ -9,6 +9,8 @@ public import Lib.Weil.DualPair.LevelModulus
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

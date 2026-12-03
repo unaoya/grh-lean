@@ -1,6 +1,6 @@
 module
 
-public import Lib.SiegelWeil.OneVector.SiegelClassSum
+public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.SiegelClassSum
 public import New.BesselPoincare.LocalBesselSystems
 
 /-!
@@ -17,7 +17,7 @@ and `mass_l` is the mass `New.mass` in rank `l`.
 * `New.Data.unitSphereMass`, `New.Data.frameMass`: the numbers `sph_l` and `fr_v`.
 * `New.Data.prod_frameMass_mul_le`: the upper bound for the product of the `fr_v`.
 * `New.Data.prod_frameMass_mul_openCellConst_eq`: the product of the `fr_v` in terms of the
-  constants `New.BesselSeriesData.siegelConst` and `New.Shape.openCellConst`.
+  constants `PoincareMap.BesselSeriesData.siegelConst` and `New.Shape.openCellConst`.
 
 Notions from other files:
 * `New.Data`: the data: a CM field `E` with `f` infinite places (the type `D.Φ`) and root
@@ -26,12 +26,14 @@ Notions from other files:
 * `New.Data.shape`: the shape of the hermitian space `Y₀` of rank `r`, which is the sum of `ϱ`
   hyperbolic planes, a space `X₀` of rank `k` and a line.
 * `New.mass E l`: the mass of the genus of the standard hermitian lattice `O_E ^ l`.
-* `New.BesselSeriesData.siegelConst`: `c_S = (π ^ k / ((k - 1)! N ^ k)) ^ f |disc E| ^ (1/4) vol(Ô) ^ k`.
+* `PoincareMap.BesselSeriesData.siegelConst`: `c_S = (π ^ k / ((k - 1)! N ^ k)) ^ f |disc E| ^ (1/4) vol(Ô) ^ k`.
 * `New.Shape.openCellConst`: `c_G = vol U(k) (2 π ^ k / (k - 1)!) / vol U(r)`.
 * `New.volÔ E`: the volume `vol(Ô) = (2 / rd) ^ f` of the integral finite adeles.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 noncomputable section
 
@@ -41,13 +43,16 @@ open Finset Real Filling BesselSeriesData Shape NumberField
 
 variable {P : Parameters} (D : Data P)
 
+/-- Since the prime level `N` is at least `2`, the number `N ^ k - 1` is positive. -/
+lemma pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
+  sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
+
 /-- For the prime level `N` and the rank `k ≥ 1` of the data, the logarithm of `N ^ k / (N ^ k - 1)`
 is at most `2 / N`. -/
 lemma log_pow_div_pow_sub_one_le : log (D.N ^ D.k / (D.N ^ D.k - 1)) ≤ (2 / D.N : ℝ) := by
   have two_le_N : 2 ≤ D.N := D.N_prime.two_le
   have N_le_pow : D.N ≤ D.N ^ D.k := Nat.le_self_pow D.k_pos.ne' D.N
-  have pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
-    sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
+  have h_den := D.pow_sub_one_pos
   calc _ ≤ (D.N ^ D.k : ℝ) / (D.N ^ D.k - 1) - 1 := log_le_sub_one_of_pos (by positivity)
     _ = 1 / (D.N ^ D.k - 1) := by field
     _ ≤ 2 / D.N := by
@@ -193,7 +198,7 @@ lemma prod_frameMass_mul_le :
   have mass_r_pos : 0 < mass D.E D.r := mass_pos D.E D.r
   have ratio_pos : (0 : ℝ) < D.N ^ D.k / (D.N ^ D.k - 1) := div_pos
     (mod_cast pow_pos D.N_prime.pos _)
-    (sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne'))
+    D.pow_sub_one_pos
   have log_sphereProd_add_le : log (mass D.E D.r) - log (mass D.E D.k) + log sphereProd ≤
       log (1 + D.b⁻¹ ^ 9) - 2 * (D.f * (2 / D.N)) := by
     rw [log_prod fun i _ ↦ (D.prod_unitSphereMass_pos (i + 1)).ne',

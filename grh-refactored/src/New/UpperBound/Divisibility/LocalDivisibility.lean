@@ -2,9 +2,10 @@ module
 
 public import New.AutomorphicForm.General.GaugeBounds
 public import New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel
-public import New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation
+public import New.UpperBound.Divisibility.PrimeLossTotals
 public import New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel
 public import New.NumberTheory.PrimeSums.PrimeLossBounds
+public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 public import New.YoungDiagram.Grids.TargetParameter
 
 /-!
@@ -12,9 +13,8 @@ public import New.YoungDiagram.Grids.TargetParameter
 
 This file bounds the gauge of the composite lift `New.Data.compositeLift` at a prime p, for a fixed
 embedding ι : ℂ → ℂ_p; for p ≠ N it does so through the expansion `New.Data.restrictedChain` into
-chains of `m` lifts. At the exceptional primes it uses the bound of
-`New.Data.IsMarked.isOntoUpToColength_scaledHeckeOperator` for the elementary divisors of the
-normalised Hecke operators `New.Data.IsMarked.scaledHeckeOperator`.
+chains of `m` lifts. At the exceptional primes the gauge bound uses the full mark to
+describe the local source module.
 
 A form *has valuation at least* `v` if its gauge at the base point `1` is at most `p ^ (-v)`. The
 *a-places* (`New.Data.aPlaces`) are the infinite places ≡ 1 modulo q₀. At a non-split prime `p < x₁`
@@ -40,8 +40,6 @@ row, the exponents below are built from the following numbers.
 * `New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark`: for a full mark Λ, the bound
   for `New.Data.restrictedChain` on the image of the m-th power of the product of the operators
   `New.Data.IsMarked.scaledHeckeOperator`.
-* `New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow`: this power keeps the integral
-  source forms and is onto modulo `p ^ j_p` up to a small colength.
 * `New.Data.localSourceModule_gauge`: the local source module gives the valuation bound
   `gain p - allowedLoss p` on its ramified source forms.
 * `New.Data.localSourceModule_colengthDvd_at_levelPrime`: the level-prime colength
@@ -53,8 +51,8 @@ Notions from other files:
   has combinations in `N` by a matrix whose determinant divides `z`.
 * `New.IsOntoUpToColength p M n y c`: the endomorphism `y` keeps `M`, and `y (M) + p ^ n • M` has
   index dividing `p ^ l` in `M` for some natural number `l ≤ c`.
-* `New.Data.allowedLoss`: 2·loss(p) for a non-split prime p < x₁ (`New.Data.loss`); otherwise 2mfb
-  if p = N, and 0 if not.
+* `New.Data.allowedLoss`: twice the loss at a small nonsplit prime, the glued weights and Fourier
+  denominators at the level prime, and zero elsewhere.
 * `New.Data.gain`: the divisibility asked of the chain of lifts at p.
 
 ## Relation to the literature
@@ -83,19 +81,11 @@ open Module Finset Submodule Real
 
 namespace New.Data
 
-open scoped Classical in
-/-- The exponent of `p` in the colength bound for `localSourceModule`. It is
-`⌊loss p * dim(SourceForm)⌋₊` at small exceptional non-split primes, `upIntegralExponent` at
-`N`, and zero otherwise.
-The former name `localSourceExponent` referred to the local source module whose colength is bounded. -/
-noncomputable def localSourceColengthExponent {P : Parameters} (D : Data P) (p : ℕ) : ℕ :=
-  if p ∈ D.smallNonsplitPrimes then
-    if D.IsExceptional p then ⌊D.loss p * finrank ℂ D.SourceForm⌋₊ else 0
-  else if p = D.N then D.upIntegralExponent else 0
-
 open scoped Classical Pointwise in
-/-- The local source module, using the full mark at exceptional primes and the Up operator at the
-level. -/
+/-- At an exceptional prime below `x₁`, the local source module is `Y ^ m M + p ^ j_p M`. Here `M`
+is the integral source and `Y` is the scaled Hecke product for the full mark. The exponent
+`j_p` is `collisionExponent p`. At the level prime the module is the pullback of
+`UpIntegralForm`, and at the remaining primes it is the integral source. -/
 noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp : Fact p.Prime]
     [pl : PadicPlace p] : Submodule embValRing D.SourceForm :=
   if hm : p ∈ D.smallNonsplitPrimes then
@@ -109,9 +99,9 @@ noncomputable def localSourceModule {P : Parameters} (D : Data P) (p : ℕ) [hp 
     | _, rfl, _, _ => D.UpIntegralForm.comap (D.SourceForm.subtype.restrictScalars embValRing)
   else D.IntegralSourceForm
 
-/-- At any prime, the composite lift of a ramified form in the local source module
-has valuation at least `gain p - allowedLoss p`. This is the gauge component of
-the former `localSourceModule_spec`. -/
+/-- For `p` prime to the twist modulus norm `ϑ.normQ`, the composite lift of a ramified form
+in the local source module satisfies `GaugeLe 1 (p ^ (allowedLoss p - gain p))` for the
+chain datum. This is the gauge component of the former `localSourceModule_spec`. -/
 theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
     [hp : Fact p.Prime] [PadicPlace p] :
     ∀ (ϑ : D.TameChar) (Ψ : D.Translations →₀ ℂ) {bound : ℝ},
@@ -136,64 +126,98 @@ theorem localSourceModule_gauge {P : Parameters} {D : Data P} {p : ℕ}
       rpow_zero]
     exact hΨ'.gaugeLe_restrictedChain_one hQ hφ hN hd
   · -- `p < x₁` is not exceptional: the loss pays for the collisions on all integral source forms.
-    simp only [allowedLoss, localSourceModule, h_mem, h_exc, ite_true, dite_true, dite_false]
+    simp only [localSourceModule, h_mem, h_exc, dite_true, dite_false,
+      D.allowedLoss_eq_ordinary h_mem h_exc]
     have h_nonsplit : D.IsSmallNonsplit p := mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem
-    have h_paid : D.m * D.collisionSum p ∅ ≤ D.loss p :=
-      mul_collisionSum_le_loss h_nonsplit h_exc
     intro ϑ Ψ _ hΨ hQ φ hφ _
     obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
     rw [h_eq]
-    exact (hΨ'.gaugeLe_restrictedChain_collisionSum hQ hφ h_nonsplit).rpow_mono (by linarith)
+    exact hΨ'.gaugeLe_restrictedChain_collisionSum hQ hφ h_nonsplit
   · -- `p < x₁` is exceptional: for a full mark `Λ` with operator `Y`, the module is
     -- `Y ^ m M + p ^ j_p M`, where `M` is the module of integral source forms.
-    simp only [allowedLoss, localSourceModule, h_mem, h_exc, ite_true, dite_true]
+    simp only [localSourceModule, h_mem, h_exc, dite_true,
+      D.allowedLoss_eq_exceptional h_mem h_exc]
     let Λ := D.fullMark (p := p)
     have hΛ : D.IsFullMark Λ :=
       D.fullMark_spec (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 h_mem).1 h_exc
     intro ϑ Ψ _ hΨ hQ φ hφ _
-    exact hΨ.gaugeLe_compositeLift_of_isFullMark hQ hΛ hφ
+    exact (hΨ.gaugeLe_compositeLift_of_isFullMark hQ hΛ hφ).rpow_mono
+      (sub_le_sub_right (D.markedGaugeLoss_le_exceptionalPrimeLoss hΛ.isSmallNonsplit h_exc) _)
   · -- At `N`, the source module is the pullback of `UpIntegralForm`.
     subst hN
-    simp only [localSourceModule, allowedLoss, h_mem, ite_false, ite_true, ↓reduceDIte]
+    simp only [localSourceModule, D.allowedLoss_at_levelPrime, h_mem, ↓reduceDIte]
     intro ϑ Ψ _ hΨ _ φ hφ h_ram
-    rw [D.gain_eq_zero (.inr D.le_of_hasLogBound), sub_zero]
-    exact D.gaugeLe_compositeLift_at_N hΨ h_ram hφ
+    rw [D.gain_eq_zero (.inl (Parameters.chiK_eq_one_of_modEq_one D.N_modEq_one)), sub_zero]
+    intro g
+    exact (D.gaugeLe_compositeLift_at_N hΨ h_ram hφ g).trans
+      (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast D.N_prime.one_le) D.levelPrimeLossAt_le)
 
-/-- The level-prime colength divisibility in the former `localSourceModule_spec`
-comes from pulling back the integral source through the Up operator. -/
+/-- The colength of the local source at the level prime divides `N ^ upIntegralExponent`,
+and `upIntegralExponent ≤ allowedLoss N * finrank ℂ SourceForm`. This is the level-prime
+colength component of the former `localSourceModule_spec`. -/
 theorem localSourceModule_colengthDvd_at_levelPrime {P : Parameters} {D : Data P}
     [Fact D.N.Prime] [PadicPlace D.N] :
-    let l := D.localSourceColengthExponent D.N
-    l ≤ D.allowedLoss D.N * finrank ℂ D.SourceForm ∧
-    ColengthDvd D.IntegralSourceForm (D.localSourceModule D.N) (D.N ^ l) := by
+    D.upIntegralExponent ≤ D.allowedLoss D.N * finrank ℂ D.SourceForm ∧
+    ColengthDvd D.IntegralSourceForm (D.localSourceModule D.N) (D.N ^ D.upIntegralExponent) := by
   classical
   have h_not : D.N ∉ D.smallNonsplitPrimes := by
     intro hm
     exact (not_lt_of_ge (D.le_of_hasLogBound : D.x₁ ≤ D.N))
       (mem_smallNonsplitPrimes_iff_isSmallNonsplit.1 hm).1
-  simp only [localSourceModule, localSourceColengthExponent, allowedLoss, h_not, ite_false,
-    ite_true, ↓reduceDIte]
-  have h_size : 0 ≤ D.m * D.f * D.b := (HasLogBound.pos D).le
-  let l := D.upIntegralExponent
-  have hl : (l : ℝ) ≤ D.m * D.f * D.b * finrank ℂ D.SourceForm := by
-    let degree : ℕ := D.sumDegreeOf (.inr ())
-    dsimp only [l, upIntegralExponent]
-    have h_degree : (D.k * degree : ℝ) ≤ Module.finrank ℂ D.SourceForm * (D.f * D.a) :=
-      mod_cast D.mul_sumDegreeOf_le (.inr ())
-    have h_size : (D.ϱ + 1 + 1 : ℝ) * D.a ≤ D.m * D.b * D.k := D.le_of_hasLogBound
-    refine le_of_mul_le_mul_left (a := (D.k : ℝ)) ?_ (by simp)
-    push_cast
+  simp only [localSourceModule, D.allowedLoss_at_levelPrime, h_not, ↓reduceDIte]
+  -- Each glued pair contributes at least `b` at every `b`-place.
+  have h_weights : (#D.bPlaces : ℝ) * D.b ≤ ∑ τ : D.Φ, (D.weight τ : ℝ) := by
     calc
-      _ ≤ finrank ℂ D.SourceForm * (D.f * D.a) * (D.ϱ + 1 + 1 : ℝ) := by
-        grw [← mul_assoc, h_degree]
-      _ = finrank ℂ D.SourceForm * D.f * ((D.ϱ + 1 + 1 : ℝ) * D.a) := by ring
-      _ ≤ finrank ℂ D.SourceForm * D.f * (D.m * D.b * D.k) := by gcongr
-      _ = D.k * (D.m * D.f * D.b * finrank ℂ D.SourceForm) := by ring
-  have h_le :
-      D.m * D.f * D.b * finrank ℂ D.SourceForm ≤ 2 * D.m * D.f * D.b * finrank ℂ
-        D.SourceForm := by
-    gcongr
-    linarith
-  exact ⟨hl.trans h_le, D.upIntegralExponent_spec.comap _ le_rfl fun _ _ ↦ mem_comap.2⟩
+      _ = ∑ τ ∈ D.bPlaces, (D.weight τ : ℝ) := by
+        simp +contextual [D.weight_eq, D.cast_natB]
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ ↦ Nat.cast_nonneg _)
+  have h_pair (i : ℕ) : (#D.bPlaces : ℝ) * D.b ≤ D.gluedPairLiftWeightSum i := by
+    grw [h_weights, gluedPairLiftWeightSum, Nat.cast_sum]
+    exact sum_le_sum fun τ _ ↦ Nat.cast_le.2 (by
+      split <;> simp [Data.liftWeight, Data.shiftedWeight])
+  have h_loss : (D.ϱ + 1 : ℝ) * (#D.bPlaces * D.b) ≤ D.levelPrimeLoss := by
+    calc
+      _ = ∑ _i ∈ range (D.ϱ + 1), ((#D.bPlaces : ℝ) * D.b) := by simp
+      _ ≤ (D.gluedLiftExponent : ℝ) := by
+        simpa only [gluedLiftExponent, Nat.cast_sum] using sum_le_sum (fun i _ ↦ h_pair i)
+      _ ≤ D.levelPrimeLossAt := by
+        exact le_add_of_nonneg_right (by unfold New.directLiftExponentSum; positivity)
+      _ ≤ D.levelPrimeLoss := D.levelPrimeLossAt_le
+  have h_logB : 0 ≤ D.logB := (HasLogBound.pos D).le
+  have h_x : 0 ≤ D.x := (HasLogBound.pos D).le
+  have h_b : 0 ≤ D.b := (HasLogBound.pos D).le
+  have h_f : (D.f : ℝ) ≤ #D.bPlaces * D.logB ^ 2 := by
+    have h_totient : (P.q₀.totient : ℝ) ≤ D.logB := by
+      have h_constant := (le_constantBound (P := P)).2.2.2
+      have h_log := Real.log_le_sub_one_of_pos (HasLogBound.pos D : 0 < D.logB)
+      linarith [D.constantBound_le, (le_constantBound (P := P)).1]
+    have h_count : (#D.aPlaces : ℝ) ≤ #D.bPlaces * D.logB := by
+      simpa only [D.card_aPlaces] using D.towerDeg_le_card_bPlaces_mul
+    calc
+      _ = (#D.aPlaces : ℝ) * P.q₀.totient := by exact_mod_cast D.f_eq_card_aPlaces_mul
+      _ ≤ (#D.bPlaces * D.logB) * D.logB := by gcongr
+      _ = _ := by ring
+  have h_size : 2 * D.x * D.logB ^ 2 ≤ (D.k : ℝ) := D.le_of_hasLogBound
+  have h_degree :
+      (D.k * D.sumDegreeOf (.inr ()) : ℝ) ≤ finrank ℂ D.SourceForm * (D.f * D.a) := by
+    exact_mod_cast D.mul_sumDegreeOf_le (.inr ())
+  have h_pairs : (D.ϱ + 1 + 1 : ℝ) ≤ 2 * (D.ϱ + 1) := by linarith [(Nat.cast_nonneg D.ϱ : (0 : ℝ) ≤ D.ϱ)]
+  have h_degree_mul :
+      (D.f : ℝ) * D.a * (D.ϱ + 1 + 1) ≤ D.k * ((D.ϱ + 1) * (#D.bPlaces * D.b)) := calc
+    _ ≤ (#D.bPlaces * D.logB ^ 2) * (D.x * D.b) * (2 * (D.ϱ + 1)) := by
+      rw [D.cast_a]
+      gcongr
+    _ = (2 * D.x * D.logB ^ 2) * ((D.ϱ + 1) * (#D.bPlaces * D.b)) := by ring
+    _ ≤ _ := by gcongr
+  refine ⟨le_of_mul_le_mul_left (a := (D.k : ℝ)) ?_ (by simp),
+    D.upIntegralExponent_spec.comap _ le_rfl fun _ _ ↦ mem_comap.2⟩
+  simp only [upIntegralExponent, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+  calc
+    _ ≤ (finrank ℂ D.SourceForm : ℝ) * ((D.f * D.a) * (D.ϱ + 1 + 1)) := by
+      rw [← mul_assoc, ← mul_assoc]
+      gcongr
+    _ ≤ (finrank ℂ D.SourceForm : ℝ) * (D.k * ((D.ϱ + 1) * (#D.bPlaces * D.b))) := by gcongr
+    _ ≤ (finrank ℂ D.SourceForm : ℝ) * (D.k * D.levelPrimeLoss) := by gcongr
+    _ = _ := by ring
 
 end New.Data

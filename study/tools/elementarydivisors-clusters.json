@@ -1,14 +1,14 @@
 {
- "E0 設定（ひねった作用・深さ・欠損）": ["New.HeckeColength.TwistingData"],
- "E1 大きさの仮定": ["New.HeckeColength.LargeDegreeBounds"],
- "E2 重さつきフィルター（一般）": ["New.HeckeColength.WeightedPolynomialFiltrations"],
- "E3 レビのシューア代数と不変な平均（一般）": ["New.HeckeColength.AdjointWeights","New.HeckeColength.LocalPolynomialDensity","New.HeckeColength.PolynomialConjugation","New.HeckeColength.LeviSchurAlgebra","New.HeckeColength.LargeWeightTrace","New.HeckeColength.InvariantAverage","New.HeckeColength.TensorProductFunctionals"],
- "E4 ピエリの錐と層の体積（一般）": ["New.HeckeColength.PieriCone","New.HeckeColength.DegreeSlabEstimates"],
- "E5 根の補題（SL2 の極値の項）": ["New.HeckeColength.RootSubstitutions","New.HeckeColength.RootLemma"],
- "E6 欠損の小さい形式の次元（θ）": ["New.HeckeColength.DefectLatticePoints","New.HeckeColength.DefectCount"],
- "E7 深い形式の次元（c_div）": ["New.HeckeColength.DeepForms"],
- "E8 辺・中間の格子・対": ["New.HeckeColength.Edges"],
- "E9 平均化写像（2Nc0 と条件）": ["New.HeckeColength.FrobeniusFactors","New.HeckeColength.AveragingMap"],
- "E10 辺の座標とヘッケ作用素": ["New.HeckeColength.EdgeCoordinates","New.HeckeColength.EdgeHeckeOperator"],
- "E11 ゴール": ["New.HeckeColength.ElementaryDivisorTheorem"]
+ "E0 設定（ひねった作用・深さ・欠損）": ["KeyTheorems.HeckeColength.TwistingData"],
+ "E1 大きさの仮定": ["KeyTheorems.HeckeColength.LargeDegreeBounds"],
+ "E2 重さつきフィルター（一般）": ["KeyTheorems.HeckeColength.WeightedPolynomialFiltrations"],
+ "E3 レビのシューア代数と不変な平均（一般）": ["KeyTheorems.HeckeColength.AdjointWeights","KeyTheorems.HeckeColength.LocalPolynomialDensity","KeyTheorems.HeckeColength.PolynomialConjugation","KeyTheorems.HeckeColength.LeviSchurAlgebra","KeyTheorems.HeckeColength.LargeWeightTrace","KeyTheorems.HeckeColength.InvariantAverage","KeyTheorems.HeckeColength.TensorProductFunctionals"],
+ "E4 ピエリの錐と層の体積（一般）": ["KeyTheorems.HeckeColength.PieriCone","KeyTheorems.HeckeColength.DegreeSlabEstimates"],
+ "E5 根の補題（SL2 の極値の項）": ["KeyTheorems.HeckeColength.RootSubstitutions","KeyTheorems.HeckeColength.RootLemma"],
+ "E6 欠損の小さい形式の次元（θ）": ["KeyTheorems.HeckeColength.DefectLatticePoints","KeyTheorems.HeckeColength.DefectCount"],
+ "E7 深い形式の次元（c_div）": ["KeyTheorems.HeckeColength.DeepForms"],
+ "E8 辺・中間の格子・対": ["KeyTheorems.HeckeColength.Edges"],
+ "E9 平均化写像（2Nc0 と条件）": ["KeyTheorems.HeckeColength.FrobeniusFactors","KeyTheorems.HeckeColength.AveragingMap"],
+ "E10 辺の座標とヘッケ作用素": ["KeyTheorems.HeckeColength.EdgeCoordinates","KeyTheorems.HeckeColength.EdgeHeckeOperator"],
+ "E11 ゴール": ["KeyTheorems.HeckeColength.ElementaryDivisorTheorem"]
 }

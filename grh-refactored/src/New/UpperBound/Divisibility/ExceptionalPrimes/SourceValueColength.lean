@@ -1,11 +1,13 @@
 module
 
 public import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
-public import New.HeckeColength.TruncatedEdgeColength
+public import KeyTheorems.HeckeColength.TruncatedEdgeColength
 
 /-! # The edge colength bound in source value coordinates -/
 
 @[expose] public section
+
+open HeckeColength
 
 noncomputable section
 

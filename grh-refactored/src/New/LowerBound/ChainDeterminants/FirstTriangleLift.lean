@@ -2,6 +2,7 @@ module
 
 public import New.YoungDiagram.Grids.CornerCounts
 public import New.ThetaLift.SingleLifts.DescentPairOfData
+public import New.AutomorphicForm.General.StandardLevelBlocks
 public import Lib.SiegelWeil.RallisInner.SharpData
 public import New.LowerBound.ChainDeterminants.SignReversedThetaLifts
 
@@ -14,6 +15,10 @@ row is injective on these forms, and its inner product is given by the Rallis fo
 -/
 
 @[expose] public section
+
+open Exchange
+
+open PoincareMap
 
 noncomputable section
 
@@ -65,7 +70,7 @@ for the twist `ϑ`. It adds the block `n + i + 1`. Its character `gridChar ϑ (!
 character `liftChar` of index `n + i + 1`, twisted by `ϑ ^ (n + i + 1)` if `z` is false, times a
 power of `upsilonU1`. Its polynomial at infinity `gridHarmonic` is the joint harmonic for the
 weights of this character and the parameters of the two nodes, not negated (flag `false`). Its
-finite datum is the point datum `New.Exchange.pointDatum` modulo `New.Data.triangleModulus`. -/
+finite datum is the point datum `Exchange.pointDatum` modulo `New.Data.triangleModulus`. -/
 def triangleLift : D.TriangleForm z i n →ₗ[ℂ] D.TriangleForm z i (n + 1) :=
   D.triangleDatumLift z ϑ i n (pointDatum (triangleModulus z ϑ).ResidueRing)
 
@@ -178,32 +183,14 @@ lemma triangleFirstLiftPoint_spec {P : Parameters} (D : Data P) (z : Bool)
   -- the support of `pointDatum`, so it acts on the datum through the character `pairChar`.
   let 𝔪 : Modulus D.E := triangleModulus z ϑ
   let B : Type := Fin (D.t - z.toNat)
+  let ε := Equiv.refl (D.GridIndex z 0 0 ⊕ B)
   let g : stdLevel D.E (D.GridIndex z 0 0 ⊕ B) :=
-    ⟨D.triangleFirstLiftPoint z u.val, mem_stdLevel.2 (by
-      rintro (i | i) (j | j)
-      · exact mem_stdLevel.1 u.prop i j
-      · exact zero_mem _
-      · exact zero_mem _
-      · change (1 : Matrix B B (𝔸f D.E)) i j ∈ Ô D.E
-        rw [Matrix.one_apply]
-        split <;> simp)⟩
+    ⟨U.block ε (u.val, (1 : stdLevel D.E B).val), block_mem_stdLevel ε u (1 : stdLevel D.E B)⟩
   have hg : 𝔪.reductionGL g = blockGL (𝔪.reductionGL u, (1 : GL B 𝔪.ResidueRing)) := by
-    apply Units.ext
-    apply Matrix.ext
-    rintro (i | i) (j | j)
-    · rfl
-    · exact map_zero 𝔪.reduction
-    · exact map_zero 𝔪.reduction
-    · have h_entry : ((1 : Matrix B B (Ô D.E)) i j : 𝔸f D.E) =
-          (1 : Matrix B B (𝔸f D.E)) i j := by
-        by_cases h : i = j <;> simp [Matrix.one_apply, h]
-      have h_mem : (1 : Matrix B B (𝔸f D.E)) i j ∈ Ô D.E :=
-        h_entry ▸ ((1 : Matrix B B (Ô D.E)) i j).property
-      change 𝔪.reduction ⟨(1 : Matrix B B (𝔸f D.E)) i j, h_mem⟩ =
-        (1 : Matrix B B 𝔪.ResidueRing) i j
-      rw [show (⟨_, h_mem⟩ : Ô D.E) = (1 : Matrix B B (Ô D.E)) i j from
-        Subtype.ext h_entry.symm]
-      by_cases h : i = j <;> simp [Matrix.one_apply, h]
+    have reindex_eq (k : GL (D.GridIndex z 0 0 ⊕ B) 𝔪.ResidueRing) : reindexGL ε k = k :=
+      Units.ext (Matrix.ext fun _ _ ↦ rfl)
+    simpa only [g, Modulus.reductionGL, map_one, reindex_eq] using
+      map_stdLevel_block 𝔪.reduction ε u (1 : stdLevel D.E B)
   let x₀ : Matrix (D.GridIndex z 0 0 ⊕ B) (D.GridIndex z 0 0) 𝔪.ResidueRing := inclMatrix _ .inl
   have h_fix : x₀ = (𝔪.reductionGL g)⁻¹.val * x₀ * (𝔪.reductionGL u).val := by
     rw [hg, ← map_inv]
@@ -215,6 +202,13 @@ lemma triangleFirstLiftPoint_spec {P : Parameters} (D : Data P) (z : Bool)
     (D.paramsCorrespond_grid_succ_right z i 0 0 D.m.zero_le (by omega) (.inr rfl))
   exact ⟨Circle.norm_coe _, (h_edge.isArrow_lift _ _ (pointDatum _)
     ϑ).formRep_formLift_of_eq_smul (pairWeil_modDatum_single u g h_fix)⟩
+
+/-- The number of matrices from the corner to its first neighbour over the residue ring
+of the triangle modulus. Its reciprocal is the mass of the point datum before dividing by
+the index of the level. -/
+noncomputable abbrev triangleFirstLiftMatrixCount {P : Parameters} (D : Data P)
+    (z : Bool) (ϑ : D.MFoldTwist) : ℕ :=
+  card (D.GridIndex z 0 1 × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing)
 
 /-- Let `F` be the finite datum of the theta lift from the hermitian space `gridSpace` at the node
 `(i, 0)` of the triangle `z` to that at `(i, 1)`: the indicator function `pointDatum` of the
@@ -230,8 +224,7 @@ lemma isSharp_pointDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldT
       (vacuumDatum (D.gridSpace i z 0 0) (D.gridSpace i z 0 (0 + 1)) (triangleModulus z ϑ)
         (pointDatum (triangleModulus z ϑ).ResidueRing)).val
       ((triangleModulus z ϑ).levelOfSubgroup ⊥)
-      (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing) /
-        triangleGLCard z ϑ 0) := by
+      (1 / D.triangleFirstLiftMatrixCount z ϑ / triangleGLCard z ϑ 0) := by
   let 𝔪 : Modulus D.E := triangleModulus z ϑ
   let M : Type := Matrix (D.GridIndex z 0 0 ⊕ Fin (D.t - z.toNat)) (D.GridIndex z 0 0) 𝔪.ResidueRing
   let x₀ : M := inclMatrix _ .inl
@@ -250,9 +243,15 @@ lemma isSharp_pointDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldT
 
 /-- The first lift of row `i`, read on forms at the base corner: the copy of `y` at `(i, 0)`
 (`New.Data.triangleNegEquiv`) is lifted to `(i, 1)`. -/
-abbrev triangleFirstLift {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ)
-    (y : D.TriangleForm z 0 0) : D.TriangleForm z i (0 + 1) :=
-  D.triangleLift z ϑ i 0 (D.triangleNegEquiv z i y)
+def triangleFirstLift {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) :
+    D.TriangleForm z 0 0 →ₗ[ℂ] D.TriangleForm z i (0 + 1) :=
+  (D.triangleLift z ϑ i 0).comp (D.triangleNegEquiv z i).toLinearEquiv.toLinearMap
+
+/-- Copy the form to row `i` by the sign isometry, then apply the first theta lift of that row. -/
+lemma triangleFirstLift_apply {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist)
+    (i : ℕ) (y : D.TriangleForm z 0 0) :
+    D.triangleFirstLift z ϑ i y = D.triangleLift z ϑ i 0 (D.triangleNegEquiv z i y) :=
+  rfl
 
 /-- The cosets, in the finite adelic group at the base corner, of the points that are integral off
 the places of `New.Data.triangleModulus z ϑ` and their conjugates. -/
@@ -265,11 +264,20 @@ It is `New.SiegelWeil.cosetTerm M b`, the number `⟪x, g y⟫` times `vacuumCoe
 representative `g` of `γ`, for the rank `M` and the character `b` of the target of the lift, divided
 by the number of maps from `GridIndex z 0 1 × GridIndex z 0 0` to the residue ring of the
 modulus. -/
-abbrev triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ)
-    (x y : D.TriangleForm z 0 0) (γ : D.TriangleCoset z ϑ) : ℂ :=
+noncomputable def triangleRallisTerm {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist)
+    (i : ℕ) (x y : D.TriangleForm z 0 0) (γ : D.TriangleCoset z ϑ) : ℂ :=
   cosetTerm (card (D.GridIndex z 0 1)) (D.gridChar ϑ (!z) i (D.GridIndex z 0 1))
       (triangleModulus z ϑ).places.conjClosureᶜ x y γ /
-    card (D.GridIndex z 0 1 × D.GridIndex z 0 0 → (triangleModulus z ϑ).ResidueRing)
+    D.triangleFirstLiftMatrixCount z ϑ
+
+/-- The first-edge Rallis summand is the vacuum coefficient pairing divided by the matrix count. -/
+lemma triangleRallisTerm_apply {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist)
+    (i : ℕ) (x y : D.TriangleForm z 0 0) (γ : D.TriangleCoset z ϑ) :
+    D.triangleRallisTerm z ϑ i x y γ =
+      cosetTerm (card (D.GridIndex z 0 1)) (D.gridChar ϑ (!z) i (D.GridIndex z 0 1))
+        (triangleModulus z ϑ).places.conjClosureᶜ x y γ /
+        D.triangleFirstLiftMatrixCount z ϑ :=
+  rfl
 
 /-- Let `i < D.m`, the number of lifts of the data `D`. Let `a = triangleFirstLift z ϑ i` copy a
 form from the corner `(0, 0)` of the triangle `z` to `(i, 0)` and lift it to `(i, 1)`, and let `y`
@@ -291,6 +299,7 @@ lemma mem_triangleBase_of_inner_eq_inner_triangleFirstLift {P : Parameters} (D :
   let π : Representation ℂ (Gf D.E (D.GridIndex z 0 0)) (D.TriangleForm z 0 0) :=
     D.triangleRep z 0 0
   have h_move (x : D.TriangleForm z 0 0) : D.triangleRep z i (0 + 1) g (a x) = c • a (π u x) := by
+    simp only [a, triangleFirstLift_apply]
     rw [h_law, ← triangleNegEquiv_triangleRep]
   have h_fixed : π u y = y := (D.mem_triangleBase_iff z y).mp y.prop u hu
   -- `π u` is surjective, so it is enough to test against the translates `π u x`
@@ -347,7 +356,9 @@ theorem triangleFirstLiftRallis_spec {P : Parameters} (D : Data P) (z : Bool) (i
   · intro hv_zero
     have hy : D.triangleFirstLift z ϑ i y = 0 := by
       rw [← inner_self_eq_zero (𝕜 := ℂ), ← hv, hv_zero, inner_zero_left]
-    have h_copy : D.triangleNegEquiv z i y = 0 := h_injective hy
+    have h_copy : D.triangleNegEquiv z i y = 0 := h_injective (by
+      rw [triangleFirstLift_apply] at hy
+      exact hy)
     simpa using h_copy
   · intro x
     let C := D.triangleFirstLiftRallisFactor z i
@@ -356,13 +367,15 @@ theorem triangleFirstLiftRallis_spec {P : Parameters} (D : Data P) (z : Bool) (i
         (triangleModulus z ϑ).places.conjClosureᶜ (D.triangleNegEquiv z i x)
           (D.triangleNegEquiv z i y) γ
     have h_sum : HasSum
-        (fun γ : D.TriangleCoset z ϑ ↦ C * (1 / card (D.GridIndex z 0 (0 + 1) × D.GridIndex z 0 0 →
-          (triangleModulus z ϑ).ResidueRing) / triangleGLCard z ϑ 0) * term γ)
-        ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫ :=
-      h_series (D.triangleNegEquiv z i x)
+        (fun γ : D.TriangleCoset z ϑ ↦
+          C * (1 / D.triangleFirstLiftMatrixCount z ϑ / triangleGLCard z ϑ 0) * term γ)
+        ⟪D.triangleFirstLift z ϑ i x, D.triangleFirstLift z ϑ i y⟫ := by
+      rw [triangleFirstLift_apply, triangleFirstLift_apply]
+      exact h_series (D.triangleNegEquiv z i x)
     -- multiply by `triangleGLCard z ϑ 0`, which cancels against the mass of the datum
     refine (h_sum.mul_left (triangleGLCard z ϑ 0 : ℂ)).congr_fun fun γ ↦ ?_
-    simp [term, cosetTerm, ← triangleNegEquiv_triangleRep, field, -Bool.cond_eq_ite]
+    simp [triangleRallisTerm_apply, term, cosetTerm, ← triangleNegEquiv_triangleRep, field,
+      -Bool.cond_eq_ite]
 
 end Data
 

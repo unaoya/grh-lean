@@ -19,12 +19,13 @@ namespace New.Parameters
 variable (P : Parameters)
 
 /-- The curve `𝓔 = ℂ / Ω₀ 𝓞_K`: a chosen CM lattice that is a complex multiple of `𝓞_K`.
+Its lattice is scaled to give `℘''(t) = 2` at the chosen point `t` of order two.
 See `latticeModule_cmCurve`. -/
 def cmCurve : CMLattice P.d :=
   (QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (d := P.d) 1).choose
 
-/-- The period of `K`: a nonzero complex number `Ω₀`, fixed once, such that the lattice of `cmCurve`
-is `Ω₀ 𝓞_K`. See `latticeModule_cmCurve`. -/
+/-- The period of `K`: the nonzero complex multiplier `Ω₀` from the same existence witness
+as `cmCurve`. Its lattice is `Ω₀ 𝓞_K` by `latticeModule_cmCurve`. -/
 def cmPeriod : ℂˣ :=
   (QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (d := P.d) 1).choose_spec.choose
 

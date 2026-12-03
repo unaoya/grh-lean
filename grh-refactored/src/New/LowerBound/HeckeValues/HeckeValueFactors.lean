@@ -3,7 +3,7 @@ module
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import New.NumberTheory.Twists.LValues.LValueRatios
 public import New.NumberTheory.Twists.CriticalPairRamification
-public import New.ProductFormula.PrimePadicIso
+public import NumberTheory.ProductFormula.PrimePadicIso
 
 /-!
 # Factorization of the twisted Hecke value product
@@ -14,6 +14,10 @@ sum of squares of the three endpoints determine the factorization.
 -/
 
 @[expose] public section
+
+open Exchange
+
+open ProductFormula
 
 noncomputable section
 

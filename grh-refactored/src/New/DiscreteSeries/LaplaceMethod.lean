@@ -87,7 +87,9 @@ lemma norm_le_two_mul_re_add {p t : ℝ} {z : ℂ} (hp : 0 ≤ p) (hz : ‖z - p
   have h_re : -‖z - p‖ ≤ z.re - p := by simpa using neg_le_of_abs_le (abs_re_le_norm (z - p))
   linarith
 
-/-- If `T ≥ 1`, `T ρ = 10⁻¹³` and `h ≥ 10³⁰ T³`, then `(1 + ρ²) ^ (-h) ≤ exp (-100 T) ^ 4`. -/
+/-- If `T ≥ 1`, `T ρ = 10⁻¹³` and `h ≥ 10³⁰ T³`, then `(1 + ρ²) ^ (-h) ≤ exp (-100 T) ^ 4`.
+The radius and gap imply `h ρ² ≥ 10⁴ T`. The logarithmic lower bound
+`log (1 + ρ²) ≥ 2 ρ² / (ρ² + 2)` then yields `h log (1 + ρ²) ≥ 400 T`. -/
 lemma inv_one_add_sq_pow_le_exp_pow_four {T ρ : ℝ} {h : ℕ} (hT : 1 ≤ T) (hρ : T * ρ = 1e-13)
     (hh : 10 ^ 30 * T ^ 3 ≤ h) : (1 + ρ ^ 2)⁻¹ ^ h ≤ rexp (-100 * T) ^ 4 := by
   -- Take logarithms: `log (1 + ρ²) ≥ 2 ρ² / (ρ² + 2)`, `h ≥ 10³⁰ T³` and `ρ² T² = 10⁻²⁶`.
@@ -155,8 +157,8 @@ variable {n m X S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m
 `laplaceIntegrand` has modulus one, and the modulus at `s` is the product of the moduli of the
 discrete series coefficients at the two components of `j s`. -/
 lemma IsLaplaceDatum.norm_laplaceIntegrand {lift : Matrix X X ℂ → S} (h_datum : IsLaplaceDatum l k j τ B e φ lift) (s : S) :
-    ‖l.laplaceIntegrand k j φ s‖ = ‖l.dsCoeff (j s).1‖ * ‖k.dsCoeff (j s).2‖ := by
-  simp [laplaceIntegrand, Complex.norm_exp, h_datum.re_phase_eq_zero]
+    ‖l.laplaceIntegrand k j φ s‖ = ‖l.dsCoeff (j s).1‖ * ‖k.dsCoeff (j s).2‖ :=
+  l.norm_laplaceIntegrand_of_re_eq_zero k j φ s (h_datum.re_phase_eq_zero s)
 
 open Norms.Frobenius in
 /-- **Away from the maximal compact subgroup.** Let `j` and `φ` satisfy `IsLaplaceDatum` (so `φ` is
@@ -231,11 +233,32 @@ lemma isProperMap_sum {n m S : Type} [Fintype n] [DecidableEq n] [Fintype m] [De
   exact isProperMap_of_comp_of_t2 h_cont (by fun_prop [toBlocks₁₁]) h_comp
 
 open Norms.L2Operator in
-/-- Let `j` and `φ`, defined on a group `S`, satisfy `IsLaplaceDatum` (so `φ` is imaginary). Let the
-doubled parameters `l`, `k` have gap `500 · (dimension)³ + h` and entries bounded by `L`, with
-`card n + card m + L ≤ β`. Suppose `j s = (g, g')` and the block diagonal sum `g ⊕ g'` is within
-`(200 β⁵)⁻¹` of `1` in the operator norm. Then `laplaceIntegrand` at `s` has norm at least `1 / 4`,
-as each coefficient has norm at least `1 / 2`. -/
+/-- Suppose the phase at `s` is imaginary and both parameters have large gaps and entries
+bounded by `L`. The Laplace integrand has modulus at least `1 / 4` when
+`card n + card m + L ≤ β` and the block diagonal sum of `j s` is within `(200 β⁵)⁻¹`
+of the identity in operator norm. -/
+lemma _root_.New.HCParam.one_div_four_le_norm_laplaceIntegrand_of_re_eq_zero
+    {n m S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [Group S]
+    [Nonempty n] [Nonempty m] {ε : n → ℤˣ} {η : m → ℤˣ} {l : HCParam ε} {k : HCParam η}
+    {β : ℝ} {L h : ℕ} {j : S →* USign ε × USign η} {φ : S → ℂ} {s : S}
+    (hφ : (φ s).re = 0) (hl : l.HasLargeGap h) (hk : k.HasLargeGap h)
+    (hl_le : ∀ a : n, |l a| ≤ L)
+    (hk_le : ∀ a : m, |k a| ≤ L) (hβ_le : card n + card m + L ≤ β)
+    (hs : ‖(U.sum (signMatrix_sum ε η) (j s) : Matrix (n ⊕ m) (n ⊕ m) ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹) :
+    1 / 4 ≤ ‖l.laplaceIntegrand k j φ s‖ := by
+  have hn_pos : (1 : ℝ) ≤ card n := Nat.one_le_cast.2 Fintype.card_pos
+  have hm_pos : (1 : ℝ) ≤ card m := Nat.one_le_cast.2 Fintype.card_pos
+  obtain ⟨h_fst, h_snd⟩ : ‖((j s).1 : Matrix n n ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹ ∧
+      ‖((j s).2 : Matrix m m ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹ := by
+    rwa [norm_sum_sub_one, max_le_iff] at hs
+  have hl_half : 2⁻¹ ≤ ‖l.dsCoeff (j s).1‖ := half_le_norm_dsCoeff (hg := hl) hl_le (by linarith) h_fst
+  have hk_half : 2⁻¹ ≤ ‖k.dsCoeff (j s).2‖ := half_le_norm_dsCoeff (hg := hk) hk_le (by linarith) h_snd
+  calc (1 / 4 : ℝ) = 2⁻¹ * 2⁻¹ := by norm_num
+    _ ≤ ‖l.dsCoeff (j s).1‖ * ‖k.dsCoeff (j s).2‖ := by gcongr
+    _ = ‖l.laplaceIntegrand k j φ s‖ := (l.norm_laplaceIntegrand_of_re_eq_zero k j φ s hφ).symm
+
+open Norms.L2Operator in
+/-- The lower bound for the modulus near the identity for a Laplace datum. -/
 lemma IsLaplaceDatum.one_div_four_le_norm_laplaceIntegrand {n m X S : Type} [Fintype n]
     [DecidableEq n] [Fintype m] [DecidableEq m] [Fintype X] [DecidableEq X] [Group S] [Nonempty n]
     [Nonempty m] {ε : n → ℤˣ} {η : m → ℤˣ} {l : HCParam ε} {k : HCParam η} {τ : X → m} {B β : ℝ}
@@ -244,17 +267,9 @@ lemma IsLaplaceDatum.one_div_four_le_norm_laplaceIntegrand {n m X S : Type} [Fin
     (hl : l.HasLargeGap h) (hk : k.HasLargeGap h) (hl_le : ∀ a : n, |l a| ≤ L)
     (hk_le : ∀ a : m, |k a| ≤ L) (hβ_le : card n + card m + L ≤ β) {s : S}
     (hs : ‖(U.sum (signMatrix_sum ε η) (j s) : Matrix (n ⊕ m) (n ⊕ m) ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹) :
-    1 / 4 ≤ ‖l.laplaceIntegrand k j φ s‖ := by
-  have hn_pos : (1 : ℝ) ≤ card n := Nat.one_le_cast.2 Fintype.card_pos
-  have hm_pos : (1 : ℝ) ≤ card m := Nat.one_le_cast.2 Fintype.card_pos
-  obtain ⟨h_fst, h_snd⟩ : ‖((j s).1 : Matrix n n ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹ ∧
-      ‖((j s).2 : Matrix m m ℂ) - 1‖ ≤ (200 * β ^ 5)⁻¹ := by
-    rwa [norm_sum_sub_one, max_le_iff] at hs
-  have hl_half : 2⁻¹ ≤ ‖l.dsCoeff (j s).1‖ := half_le_norm_dsCoeff hl_le (by linarith) h_fst
-  have hk_half : 2⁻¹ ≤ ‖k.dsCoeff (j s).2‖ := half_le_norm_dsCoeff hk_le (by linarith) h_snd
-  calc (1 / 4 : ℝ) = 2⁻¹ * 2⁻¹ := by norm_num
-    _ ≤ ‖l.dsCoeff (j s).1‖ * ‖k.dsCoeff (j s).2‖ := by gcongr
-    _ = ‖l.laplaceIntegrand k j φ s‖ := (h_datum.norm_laplaceIntegrand s).symm
+    1 / 4 ≤ ‖l.laplaceIntegrand k j φ s‖ :=
+  HCParam.one_div_four_le_norm_laplaceIntegrand_of_re_eq_zero
+    (h_datum.re_phase_eq_zero s) hl hk hl_le hk_le hβ_le hs
 
 variable {n m X S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [Fintype X]
   [DecidableEq X] [Group S] [Nonempty n] [Nonempty m] {ε : n → ℤˣ} {η : m → ℤˣ} {l : HCParam ε}
@@ -264,6 +279,24 @@ variable {n m X S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m
 section Cone
 
 open Norms.Frobenius
+
+omit [Nonempty n] [Nonempty m] in
+/-- Near the identity, the phases of the two discrete series coefficients cancel the exponential
+phase in the integrand. The phase of each coefficient is evaluated at the matrix logarithm. -/
+lemma IsLaplaceDatum.laplaceIntegrand_eq_mul_dsCoeff_div_exp
+    {lift : Matrix X X ℂ → S} (h_datum : IsLaplaceDatum l k j τ B e φ lift)
+    (hk : k.HasLargeGap h) (s : S)
+    (h_fst : ‖((j s).1 : Matrix n n ℂ) - 1‖ ≤ 2⁻¹)
+    (h_snd : ‖((j s).2 : Matrix m m ℂ) - 1‖ ≤ 2⁻¹) :
+    l.laplaceIntegrand k j φ s =
+      (l.dsCoeff (j s).1 /
+        cexp (intDiagonal l.lowestKType * logOneAdd (subOnePair j s).1).trace) *
+      ((-k).dsCoeff (j s).2 /
+        cexp (intDiagonal (-k).lowestKType * logOneAdd (subOnePair j s).2).trace) := by
+  have h_phase : l.phase k ((subOnePair j s).map logOneAdd logOneAdd) = φ s :=
+    h_datum.phase_logOneAdd s h_fst h_snd
+  rw [laplaceIntegrand, ← h_phase, dsCoeff_neg hk]
+  simp [phase, intDiagonal, field, ← diagonal_neg, Complex.exp_sub, Complex.exp_neg]
 
 /-- **The cone near the identity.** Let `j` and `φ` satisfy `IsLaplaceDatum`: in particular `φ` is
 additive, and for `(g, g') = j s` it is `φ s = tr (μ (g - 1)) - tr (μ' (g' - 1))`. Let both
@@ -295,16 +328,12 @@ lemma IsLaplaceDatum.norm_laplaceIntegrand_le_mul_re_add_of_near
   obtain ⟨hn_sq, hn_log⟩ := h_dim (card n) hn_pos (by linarith)
   obtain ⟨hm_sq, hm_log⟩ := h_dim (card m) hm_pos (by linarith)
   set ratio_l : ℂ := l.dsCoeff (j s).1 /
-    cexp (intDiagonal l.lowestKType * logOneAdd (subOnePair j s).1).trace with h_ratio_l
+    cexp (intDiagonal l.lowestKType * logOneAdd (subOnePair j s).1).trace
   set ratio_k : ℂ := (-k).dsCoeff (j s).2 /
-    cexp (intDiagonal (-k).lowestKType * logOneAdd (subOnePair j s).2).trace with h_ratio_k
-  -- The phase at the matrix logarithms `logOneAdd` of the two components of `j s` is still `φ s`.
-  have h_prod : l.laplaceIntegrand k j φ s = ratio_l * ratio_k := by
-    have h_phase : l.phase k ((subOnePair j s).map logOneAdd logOneAdd) = φ s :=
-      h_datum.phase_logOneAdd s (h_fst.trans hδ_half) (h_snd.trans hδ_half)
-    rw [h_ratio_l, h_ratio_k, laplaceIntegrand, ← h_phase, dsCoeff_neg hk]
-    -- Unfold the phase as a difference of traces and use `exp (x - y) = exp x / exp y`.
-    simp [phase, intDiagonal, field, ← diagonal_neg, Complex.exp_sub, Complex.exp_neg]
+    cexp (intDiagonal (-k).lowestKType * logOneAdd (subOnePair j s).2).trace
+  have h_prod : l.laplaceIntegrand k j φ s = ratio_l * ratio_k :=
+    h_datum.laplaceIntegrand_eq_mul_dsCoeff_div_exp hk s (h_fst.trans hδ_half) (h_snd.trans hδ_half)
+  -- Both Gaussian approximations use `δ * T ≤ 10⁻¹²` and have additive error `exp (-100 T)`.
   let a := gaussianAmplitude l (j s).1
   obtain ⟨ha, ha_near⟩ : a ∈ Set.Icc (0 : ℝ) 1 ∧ ‖ratio_l - a‖ ≤ a / 10 + rexp (-100 * T) :=
     gaussianAmplitude_spec hl hl_le h_fst hT_one hn_sq hn_log hδ
@@ -333,7 +362,12 @@ lemma IsLaplaceDatum.norm_laplaceIntegrand_le_mul_re_add {lift : Matrix X X ℂ 
   have hT_one : 1 ≤ T := by
     have h_card : (1 : ℝ) ≤ card n + card m := mod_cast Nat.add_pos_left Fintype.card_pos _
     nlinarith
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, T * ρ = 1e-13 := ⟨1e-13 / T, by field_simp⟩
+  -- The local estimate applies at distance `4 ρ`: multiplying by `T` gives
+  -- `4 · 10⁻¹³ ≤ 10⁻¹²`. The large-gap estimate uses `10³⁰ T³ ≤ h` outside this localization.
+  set ρ : ℝ := 1e-13 / T
+  have hρ : T * ρ = 1e-13 := by
+    dsimp [ρ]
+    field_simp
   rcases le_total (‖noncompactPart ε (j s).1‖ ^ 2 + ‖noncompactPart η (j s).2‖ ^ 2) (ρ ^ 2) with
     h_near | h_far
   · -- By localization the value at `s` is also taken at a `t` with `j t` within `4 ρ` of `1`.
@@ -469,7 +503,9 @@ variable [MeasurableSpace S] [MeasurableMul S] (ν : Measure S) [ν.IsMulRightIn
 
 /-- The covering bound for two radii, for a right invariant measure `ν` on `S` and the `L²` operator
 norm: for `J : S →* U(ζ)` with `ζ` indexed by `ι` and `β ≥ 10¹²`, the volume of `{‖J s‖ ≤ β + 1}` is
-at most `β ^ (16 (card ι)²)` times that of `{‖J s - 1‖ ≤ (200 β⁵)⁻¹}`. -/
+at most `β ^ (16 (card ι)²)` times that of `{‖J s - 1‖ ≤ (200 β⁵)⁻¹}`. The small radius
+is the one used for the near-identity lower bound on the integrand. The assumption on `β` gives
+`3 * (200 * β ^ 5) * (β + 1) ^ 2 ≤ β ^ 8` in the covering estimate. -/
 lemma measure_large_ball_le_pow_mul_small_ball {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
     {ζ : ι → ℤˣ} (J : S →* USign ζ) (hβ : 10 ^ 12 ≤ β) :
     ν {s : S | ‖(J s : Matrix ι ι ℂ)‖ ≤ β + 1} ≤ ENNReal.ofReal (β ^ (16 * card ι ^ 2)) *

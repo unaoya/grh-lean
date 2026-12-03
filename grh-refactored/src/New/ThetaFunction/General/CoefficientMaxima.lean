@@ -70,16 +70,13 @@ lemma monomialCoeffMaximizer_spec [Fintype I] (order : List (I →₀ ℕ))
     have h_e : e ∈ candidates.argmax v := by simp [h_arg]
     have he_deg : e.degree ≤ α.degree :=
       of_decide_eq_true (List.mem_filter.mp (List.argmax_mem h_e)).2
-    have h_value : monomialCoeffMaximizer order f s α = e := by
-      change (candidates.argmax v).getD 0 = e
-      rw [h_arg]
-      rfl
+    have h_value : monomialCoeffMaximizer order f s α = e :=
+      congrArg (fun candidate : Option (I →₀ ℕ) ↦ candidate.getD 0) h_arg
     dsimp only
     rw [h_value]
     refine ⟨he_deg, le_antisymm (monomialCoeffMax_le f s α fun m hm ↦ ?_)
       (Finset.le_sup' v (mem_boundedMonomials.2 he_deg))⟩
-    change v m ≤ v e
-    exact List.le_of_mem_argmax (h_mem m hm) h_e
+    exact List.le_of_mem_argmax (f := v) (h_mem m hm) h_e
 
 /-- For integral coefficients, substitution into series with zero constant coefficient is bounded
 at `α` by the maximum over the contributing monomials. -/

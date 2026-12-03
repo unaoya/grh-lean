@@ -152,7 +152,7 @@ lemma IsTightFrame.join_family {v : I → J → E} {L : I → ℕ}
     simpa using (hv i).sum_mul_conj σ τ
   simp [Fintype.sum_prod_type, h_sum]
 
-/-- New frame length after adding a cross term. -/
+/-- The natural length `((M : ℤ) + t).toNat` after adding the cross term `t`. -/
 def pairedFrameLength (M : ℕ) (t : ℤ) := ((M : ℤ) + t).toNat
 
 /-- Let `w` be a tight frame of length `M` with multiplicities `1`, meaning each member is taken
@@ -221,7 +221,7 @@ lemma QuadField.rationalPart_spec {d : ℕ} [PrimeSevenModEight d] {a : QuadFiel
     rw [Algebra.trace_algebraMap, QuadField.finrank_eq_two, two_nsmul, show (q + q) / 2 = q by ring]
   · exact absurd (h_top.ge IntermediateField.mem_top) h_sqrt
 
-/-- Extract the integer coordinate along the real axis. -/
+/-- The integer floor `⌊z.re⌋` of the real coordinate of `z`. -/
 noncomputable def realIntegerCoord (z : ℂ) : ℤ := ⌊z.re⌋
 
 /-- Let `d` be a prime with `d ≡ 7 mod 8`. If a complex number `z` lies in `quadInt d`, the ring of
@@ -290,7 +290,7 @@ lemma finiteImage_galOfPlace_mem (τ : P.Φ s) {y : P.E s} (hy : finiteImage id 
 lemma phi_betaKInE (τ : P.Φ s) : Φ τ (P.betaKInE s : P.E s) = quadGen P.d :=
   P.phi_algebraMap s τ _
 
-/-- Integer length computed from all infinite places. -/
+/-- The natural floor of `∑ τ, ‖Φ τ y‖ ^ 2` over the infinite places of `P.E s`. -/
 noncomputable def orbitSquaredLength (y : P.E s) : ℕ :=
   ⌊∑ τ : InfinitePlace (P.E s), ‖Φ τ y‖ ^ 2⌋₊
 
@@ -307,10 +307,7 @@ lemma orbitSquaredLength_spec {y : P.E s} (hy : finiteImage id y ∈ Ô (P.E s))
   have hn_real : (n : ℝ) = ∑ τ, ‖Φ τ y‖ ^ 2 :=
     (sum_mul_conj_eq_ofReal_iff univ (fun τ ↦ Φ τ y) n).1 (mod_cast hn)
   have hn_nonneg : (0 : ℝ) ≤ n := (sum_nonneg fun τ _ ↦ sq_nonneg _).trans_eq hn_real.symm
-  have hcast : (n.toNat : ℝ) = ∑ τ, ‖Φ τ y‖ ^ 2 := by
-    rw [← hn_real]
-    exact_mod_cast Int.toNat_of_nonneg (by exact_mod_cast hn_nonneg : 0 ≤ n)
-  simp [orbitSquaredLength, ← hcast]
+  rw [orbitSquaredLength, ← hn_real, natCast_floor_eq_intCast_floor hn_nonneg, Int.floor_intCast]
 
 /-- The orbit of `y`: the family of the vectors `ζ ^ i * τ(y)`, indexed by the pairs `(i, τ)` with
 `0 ≤ i < q₁` and `τ` an infinite place, read as an element of `Gal(E/K)` by `galOfPlace`. -/
@@ -513,7 +510,7 @@ lemma isCoprime_of_pow_add_conj_pow_eq {t : ℤ} {j : ℕ} (hj : j ≠ 0)
   have h_dvd : (p : 𝓞 P.K) ∣ t := mod_cast Int.cast_dvd_cast _ _ (Int.natCast_dvd.2 hpt)
   simp [Ideal.Quotient.eq_zero_iff_mem.2 (𝔭.mem_of_dvd h_dvd hp𝔭)] at h_one
 
-/-- Integer trace of a generator power. -/
+/-- Apply `realIntegerCoord` to the trace `quadGen d ^ j + conj (quadGen d) ^ j`. -/
 noncomputable def generatorPowerTrace (d j : ℕ) : ℤ :=
   realIntegerCoord (quadGen d ^ j + conj (quadGen d) ^ j)
 
@@ -619,7 +616,9 @@ lemma pairedOrbitVector_spec {ν : Fin (P.q₁ s).totient → ℕ}
   refine ⟨h_frame, by rw [h_length, Nat.cast_mul (P.q₁ s)], ?_⟩
   simp [pairedOrbitVector, lastPairedOrbitIndex, lastOrbitIndex, orbitFrameVector, orbit]
 
-/-- Length of the paired orbit frame. -/
+/-- The paired orbit length is `pairedFrameLength h₀ t`, where
+`h₀ = q₁ * (1 + ∑ i, orbitSquaredLength (P.dualVector s i))` over `i < φ(q₁)` and
+`t = generatorPowerTrace P.d (P.ceilLogQ₁ s)`. -/
 noncomputable def pairedOrbitLength (P : Parameters) (s : ℕ) : ℕ :=
   pairedFrameLength (P.q₁ s * (1 + ∑ i : Fin (P.q₁ s).totient, orbitSquaredLength (P.dualVector s i)))
     (generatorPowerTrace P.d (P.ceilLogQ₁ s))
@@ -670,21 +669,24 @@ lemma norm_map_zeta_mul_dualVector {p : ℕ} [Fact p.Prime] {φ : P.E s →+* �
   rw [dualVector, ← natDegree_cyclotomicQuotient, monic_cyclotomicQuotient.coeff_natDegree]
   simp [h_conj, h_zeta]
 
-/-- Pick the unit vector at the specified embedding. -/
+/-- Choose `1` if `1 ≤ ‖ιₚ (conj (quadGen P.d))‖`. Otherwise choose `P.ζ s` times
+the dual vector with index `(P.q₁ s).totient - 1`. -/
 noncomputable def unitLinearVector (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPlace p] : P.E s :=
   if 1 ≤ ‖(ιₚ (conj (quadGen P.d)) : ℂ_[p])‖ then 1 else P.ζ s * P.dualVector s ((P.q₁ s).totient - 1)
 
-/-- Residual frame length after reserving the minimum multiplicities. -/
+/-- The natural remainder `m - R * (q + h)` after reserving `R` copies of both blocks. -/
 def frameRemainder (q h m R : ℕ) : ℕ := m - R * (q + h)
 
-/-- Largest feasible number of additional cyclotomic blocks. -/
+/-- The largest `a ≤ k` satisfying `a * q ≤ k` and `h ∣ k - a * q`, with value zero
+when there is no such `a`. -/
 def cyclotomicBlockCount (q h k : ℕ) : ℕ :=
   ((range (k + 1)).filter fun a ↦ a * q ≤ k ∧ h ∣ k - a * q).sup id
 
-/-- Additional blocks of the given frame. -/
+/-- The number `(k - cyclotomicBlockCount q h k * q) / h` of additional orbit blocks. -/
 def orbitBlockCount (q h k : ℕ) : ℕ := (k - cyclotomicBlockCount q h k * q) / h
 
-/-- Multiplicities on the two summands. -/
+/-- Put `k = frameRemainder q h m R`. Give each cyclotomic index
+`cyclotomicBlockCount q h k + R` copies and each orbit index `orbitBlockCount q h k + R` copies. -/
 def frameCopies {I : Type} (q h m R : ℕ) : Fin q ⊕ I → ℕ :=
   let k := frameRemainder q h m R
   Sum.elim (fun _ ↦ cyclotomicBlockCount q h k + R) (fun _ ↦ orbitBlockCount q h k + R)

@@ -2,8 +2,8 @@ module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.General.FiniteGL.Shintani.LiftingGreenCharacters
-public import Lib.General.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Shintani.LiftingGreenCharacters
+public import Representations.FiniteGL.Green.TauFunctions
 public import Lib.GaloisRep.Main.Defs
 public import Lib.Weil.Unramified.SplitHecke
 
@@ -33,7 +33,7 @@ Notions from other files:
   element with component g at w and 1 off w, w̄; `New.offPartComap` is the open subgroup of G_f
   pulled back along the map replacing the components of an element of G_f at w and w̄ by 1.
 * `New.ResField`: The residue field of the completion E_w of E at the finite place w.
-* `New.labelChar`: The multiplicative map sending `c` to the parabolic-induction product of the
+* `FiniteGL.labelChar`: The multiplicative map sending `c` to the parabolic-induction product of the
   class functions attached to the monic irreducible factors of `c`, with multiplicity.
 
 ## Relation to the literature
@@ -42,6 +42,8 @@ Known; see `Lib.GaloisRep.LocalGlobal.LabelCompatibility` for sources.
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 namespace New
 

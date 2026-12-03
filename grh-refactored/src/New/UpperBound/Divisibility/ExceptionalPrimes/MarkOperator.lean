@@ -7,7 +7,7 @@ public import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
 # Elementary divisors of one scaled Hecke operator on the integral source forms
 
 Let `l` be a place of a marked set `Λ` above a prime `p`, and write `o₀ = D.o₀ p`. This file
-applies the theorem on elementary divisors, `New.FrobeniusCycle.elementary_divisors`, to the
+applies the theorem on elementary divisors, `HeckeColength.FrobeniusCycle.elementary_divisors`, to the
 normalised Hecke operator `New.Data.IsMarked.scaledHeckeOperator` at `l`, acting on the integral
 source forms `New.Data.IntegralSourceForm`. The a-places that induce `l` or its conjugate form one
 orbit under the place named by `-p ^ o₀` (`New.Data.aPlaceOrbit_spec`), where the place
@@ -28,7 +28,7 @@ Notions from other files:
   (`New.Data.IsExceptional`), and `p` is below `D.x₁` and not split in the imaginary quadratic
   field.
 * `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
-* `New.FrobeniusCycle`: ring maps `T.embedding i : W → R` for `i` in `ℤ/N`, alternately even and
+* `HeckeColength.FrobeniusCycle`: ring maps `T.embedding i : W → R` for `i` in `ℤ/N`, alternately even and
   odd, with `T.embedding (i + 1) ≡ T.embedding i ^ P` modulo `p`, where `P = p ^ frobExp` and the
   residue field of `W` has `P ^ N` elements.
 
@@ -44,6 +44,8 @@ supersingularities, 2019; Liu–Truong–Xiao–Zhao, Slopes of modular forms an
 -/
 
 @[expose] public section
+
+open HeckeColength
 
 namespace New.Data
 

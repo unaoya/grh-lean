@@ -62,6 +62,13 @@ variable (ε) in
 entries `A i j` with `ε i ≠ ε j` and puts zero elsewhere. -/
 def noncompactPart (A : Matrix n n ℂ) : Matrix n n ℂ := A - blockDiagPart ε A
 
+variable (ε) in
+omit [DecidableEq n] in
+/-- The noncompact part retains precisely the entries whose row and column have opposite signs. -/
+lemma noncompactPart_apply (A : Matrix n n ℂ) (i j : n) :
+    noncompactPart ε A i j = if ε i = ε j then 0 else A i j := by
+  by_cases hij : ε i = ε j <;> simp [noncompactPart, blockDiagPart, hij]
+
 /-- Let `ε : n → ℤˣ` be a vector of signs and let `g` be in `U(ε) = USign ε`, the unitary group of
 the diagonal matrix of `ε`. The entry `(i, i)` of the relation `g ε gᴴ = ε` reads
 `2 re (x i i) = 2 ∑ j, ‖y i j‖² - ∑ j, ‖x i j‖²`, where `x = g - 1` and `y = noncompactPart ε g`
@@ -77,7 +84,7 @@ lemma two_mul_re_sub_one_apply (g : USign ε) (i : n) :
     rw [← ofReal_inj, ofReal_one, ← h_entry, Matrix.mul_apply, ofReal_sum]
     refine sum_congr rfl fun j _ ↦ ?_
     rcases units_eq_one_or (ε i) with hi | hi <;> rcases units_eq_one_or (ε j) with hj | hj <;>
-      simp [signMatrix, noncompactPart, blockDiagPart, hi, hj, mul_conj', two_mul]
+      simp [signMatrix, noncompactPart_apply, hi, hj, mul_conj', two_mul]
   have h_shift (j : n) :
       ‖(A - 1) i j‖ ^ 2 = ‖A i j‖ ^ 2 + if i = j then 1 - 2 * (A i i).re else 0 := by
     rcases eq_or_ne i j with rfl | hij
@@ -115,7 +122,7 @@ lemma norm_sq_add_re_trace_le (g : USign ε) (a C : ℝ) (v w : n → ℤ)
     rw [mul_sum, mul_sum]
     refine sum_le_sum fun j _ ↦ ?_
     rcases eq_or_ne (ε i) (ε j) with hij | hij
-    · simp [hy, noncompactPart, blockDiagPart, hij]
+    · simp [hy, noncompactPart_apply, hij]
     · exact mul_le_mul_of_nonneg_right (h_upper i j hij) (sq_nonneg _)
   rw [h_trace, h_norm, frobenius_norm_sq_eq_sum, mul_sum, mul_sum, ← sum_add_distrib]
   refine sum_le_sum fun i _ ↦ ?_
@@ -156,7 +163,7 @@ lemma norm_noncompactPart_inv (g : USign ε) :
       signMatrix ε * (noncompactPart ε g)ᴴ * signMatrix ε := by
     rw [U.coe_inv (signMatrix_mul_self ε) g]
     ext i j
-    by_cases hij : ε i = ε j <;> simp [signMatrix, noncompactPart, blockDiagPart, hij, Ne.symm]
+    by_cases hij : ε i = ε j <;> simp [signMatrix, noncompactPart_apply, hij, Ne.symm]
   rw [h_inv, norm_signMatrix_mul_conjTranspose_mul_signMatrix]
 
 /-! ### The block on `X` -/

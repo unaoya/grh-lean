@@ -83,6 +83,8 @@ Known; see `Lib.GaloisRep.Main.OddRank`, `Lib.ClassField.Global.CMSplittingChara
 
 @[expose] public section
 
+open FiniteGL
+
 noncomputable section
 
 /-!

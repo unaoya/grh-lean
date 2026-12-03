@@ -1,7 +1,7 @@
 {
  "L1 ガロア表現の定義と局所条件（GalRep、有限型、ジャンプ、Frobenius を殺す多項式、指標の化身）": ["Lib.GaloisRep.Main.Defs","Lib.GaloisRep.Main.LocalConditions","Lib.GaloisRep.Main.AttachedRepresentations","Lib.GaloisRep.Main.GoodReductionCriterion","Lib.PadicHodge.Characters","Lib.PadicHodge.HeckeAvatars"],
  "L2 周期環と結晶表現（A_inf、B_max、B_dR、クンマーの座標、許容性、ジャンプ、ブロッホ・加藤）": ["Lib.Cohomology.Etale.PadicTestAlgebras","Lib.PadicHodge.PeriodRings","Lib.PadicHodge.KummerCharts","Lib.PadicHodge.Crystalline","Lib.PadicHodge.CrystallineRegularity","Lib.PadicHodge.BlochKato","Lib.PadicHodge.PeriodRatios"],
- "L3 キシン加群（良いひねりの Lifting 専用、名前空間 New.Lift）": ["Lib.PadicHodge.Kisin"],
+ "L3 キシン加群（良いひねりの Lifting 専用、名前空間 FiniteGL.Lift）": ["Lib.PadicHodge.Kisin"],
  "L4 有限体上の GL_n の指標（ホール代数、Green の指標、新谷の持ち上げ）": ["Lib.LocalGL.Green","Lib.LocalGL.Shintani"],
  "L5 局所体上の GL_N の岩堀レベルと球の鎖": ["Lib.LocalGL.Iwahori","Lib.LocalGL.SphericalChainLemma"],
  "L6 ヒルベルト 90（有限位数の作用、副有限環、ユニタリ群）": ["Lib.GaloisRep.Hilbert90"],

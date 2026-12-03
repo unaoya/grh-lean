@@ -143,8 +143,7 @@ lemma jetSeries_eq_prod_of_entireTheta_smul (hf : f ∈ V.finitePart) {I : Type*
     (rename fun _ ↦ ()).toRingHom.comp (rescale v)
   have h_line (U : MvPowerSeries (InfinitePlace E × n) ℂ) :
       line U = U.subst fun p ↦ v p • (PowerSeries.X : PowerSeries ℂ) := by
-    simp [line, PowerSeries.X, subst_comp_subst_apply, rename_eq_subst, rescale_eq_subst,
-      subst_smul, subst_X, hasSubst_of_constantCoeff_zero]
+    exact rename_rescale_eq_subst_line v U
   -- Restricting to the line turns the linear form `μ i` into `(μ i ⬝ᵥ v) • X`.
   have h_factor (i : I) : line ((taylorAtZero (G i)).subst (linearSeries (μ i))) =
       (taylorAtZero (G i)).subst ((μ i ⬝ᵥ v) • (PowerSeries.X : PowerSeries ℂ)) := by

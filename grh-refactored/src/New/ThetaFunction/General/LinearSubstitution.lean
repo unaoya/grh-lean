@@ -7,6 +7,25 @@ public import Lib.General.NumberTheory.PadicLimitsValuation
 
 @[expose] public section
 
+section Rescale
+
+open MvPowerSeries
+
+namespace New
+
+variable {R X : Type} [CommRing R]
+
+/-- Applying a ring homomorphism `φ` to the coefficients turns a scaling of the variables by `a`
+into a scaling by `φ a`. -/
+lemma map_rescale {S : Type} [CommRing S] (φ : R →+* S) (a : R) (F : MvPowerSeries X R) :
+    map φ (rescale (fun _ : X ↦ a) F) = rescale (fun _ : X ↦ φ a) (map φ F) := by
+  ext α
+  simp [Finsupp.prod]
+
+end New
+
+end Rescale
+
 section LinearForm
 
 open Finset MvPowerSeries Nat Finsupp

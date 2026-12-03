@@ -1,0 +1,698 @@
+module
+
+public import Lib.Adelic.Adeles.ComplexUnitarySigmaCompact
+public import Lib.Adelic.QuotientMeasure.MovingTheQuotient
+public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
+public import Lib.Weil.Periods.RealAndFinitePoints
+public import KeyTheorems.PoincareMap.Series.BesselFormula
+public import New.AutomorphicForm.General.LevelTrace
+public import New.NumberTheory.General.AdelicRepresentatives
+
+/-!
+# The Poincaré map as a Poincaré series of the Bessel function
+
+Pair the Bessel Poincaré series with a form `y` of the conjugate type.
+Unfolding gives a sum over the classes `c` of integrals over `U_c \ G(F_∞)`. Insert the integral
+formula of the Bessel function, an integral over `R(F_∞)`, and move the quotient by `U_c` to that
+variable; the conjugate kernel reproduces `y`, and the sum
+`∑_c ∫_{U_c \ R(F_∞)} 𝒲 (s, h_c) y (s g₀, h_c) ds` remains. The period is a multiple of the same
+sum, because `[R] / J'` is the disjoint union of the `U_c \ R(F_∞)`.
+
+Notions from other files:
+* `S.MatchesGradedSpace V l kw Y η fitScale fitChange`: the space `V` with the grading `Y` and the central element `η` fits the
+  filling data `S`; it identifies the adelic group of `V` with that of `S`.
+* `h.poincareSeries φ`: the series `g ↦ ∑_a φ_a ∑_{γ ∈ G(F)} h.classSupportedBesselCoord a (γ g)`, where `a` runs
+  over the pairs `(c, i)` of a class and a coordinate, and `h.classSupportedBesselCoord (c, i)` is `β_c` times the
+  `i`-th coordinate of the Bessel function on `G(F_∞) × h_c J` and zero elsewhere.
+* `Y.besselGroup`, `Y.unipotent`, `Y.inclX`: the group `R(𝔸)`, its unipotent radical and the
+  inclusion of `H(𝔸)`, the unitary group of the form on the part `𝔰.κ` of the basis;
+  `Y.ratBessel` is `R(F)`, `Y.besselReal` is `R(F_∞)`, `Y.besselFin` is `R(𝔸_fin)`, and
+  `Y.besselMeasure` computes integrals over `[R] = R(F) \ R(𝔸)`.
+* `J = S.stdPrincipalLevel` is the principal level, and `J' = R(𝔸_fin) ∩ J`.
+* `h_c = h.classPoint c`, `U_c = S.classUnipotent c`, `β_c = S.classCutoff c`: the image in
+  `R(𝔸_fin)` of `c.out * η⁻¹`, with `c.out` the representative of the class `c`; the group of
+  rational unipotents `u` with `h_c⁻¹ u h_c ∈ J`; and a weight at the infinite places whose
+  translates under `U_c` add up to one. An integral over a quotient by `U_c` is written as an
+  integral against `β_c`.
+* `h.besselChar`: the character of `R(𝔸)` given by the entries at the simple roots. The hypothesis
+  `hj_genericConst` is `ȷ Y.genericConst = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`, `M = S.M`,
+  `ϖ = S.deltaE` and `Y.genericConst` the constant of `ψ_U = Y.unipotentChar`; it makes
+  `h.besselChar` equal to `ψ_U` on `U(𝔸)`.
+* `Y.sourceFn t φ`: the function `𝒲 (u a) = ψ_U (u) t (ǎ_∞⁻¹ φ (a_fin))` on `R(𝔸)`, where `ǎ_∞`
+  is the action `conjWeylRep` of the real component `a_∞` of `a`.
+
+## Relation to the literature
+
+Source: new. The Poincaré map as a Poincaré series of the Bessel function, with its unfolding, shown
+for this proof.
+
+Unfolding a Poincaré series against an automorphic form is standard.
+-/
+
+@[expose] public section
+
+open New PoincareMap
+
+noncomputable section
+
+section MatchesGradedSpace
+
+open Matrix Fintype Subgroup AddChar Function Fin
+
+namespace PoincareMap.BesselSeriesData.MatchesGradedSpace
+
+open PoincareMap.Filling New.Filling
+
+open DiscreteSeries
+
+variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
+  {ε : 𝔰.BesselIndex → ℤˣ} {l : NumberField.InfinitePlace E → HCParam ε}
+  {kw : NumberField.InfinitePlace E → ℕ → ℕ} {V : Space E 𝔰.BesselIndex ε}
+  {Y : Grading V S.N 𝔰.κ (2 * 𝔰.ϱ + 1)} {η : Gf E 𝔰.κ}
+  {fitScale : (𝔸f E)ˣ} {fitChange : GL 𝔰.BesselIndex (𝔸f E)} [DiscreteSeries.UnitarySignFrame 𝔰 ε]
+
+/-! ### Rational points and the character of `R(𝔸)` -/
+
+/-- If `V` fits `S` (`h`) and `u` is a rational point lying in the Bessel unipotent group `besselU`,
+then its image `h.ratEquiv u` lies in the unipotent group `Y.unipotent` of `Y`. -/
+lemma ratEquiv_mem_unipotent
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {u : S.G E} (hu : u ∈ besselU) :
+    (h.ratEquiv u : New.G E ε) ∈ Y.unipotent := by
+  rw [h.mem_unipotent_iff_mem_besselU, h.adelicEquiv_ratEquiv]
+  exact hu.map_mem_agreeWithOneOn toAdele
+
+/-- If `V` fits `S` (`h`) and `σ` is a rational point of the unitary group of `S` whose image
+`h.ratEquiv σ` lies in the Bessel group `Y.besselGroup`, then `σ` lies in the Bessel subgroup
+`besselS`. -/
+lemma mem_besselS_of_ratEquiv_mem_besselGroup
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {σ : S.G E}
+    (hσ : (h.ratEquiv σ : New.G E ε) ∈ Y.besselGroup) : σ ∈ besselS := by
+  rw [h.mem_besselGroup_iff_mem_besselS, h.adelicEquiv_ratEquiv] at hσ
+  -- The equations that define `besselS` descend from the adeles to `E`.
+  intro a b hab
+  have h_entry : toAdele ((σ : GL 𝔰.BesselIndex E) a b) =
+      (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸 E)) a b := hσ a b hab
+  exact toAdele.injective (by simpa [Matrix.one_apply] using h_entry)
+
+/-- The character `h.besselChar` is multiplicative on the Bessel group `R(𝔸)`. -/
+lemma besselChar_mul (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {r r' : New.G E ε}
+    (hr : r ∈ Y.besselGroup) (hr' : r' ∈ Y.besselGroup) :
+    h.besselChar (r * r') = h.besselChar r * h.besselChar r' := by
+  rw [h.mem_besselGroup_iff_mem_besselS] at hr hr'
+  simp only [besselChar, map_mul h.adelicEquiv, simpleRootSum_mul hr hr', mul_add, map_add_eq_mul,
+    Circle.coe_mul]
+
+/-- The identification `h.adelicEquiv` of the adelic groups of `V` and `S` carries the inclusion
+`Y.inclX` of `H(𝔸)` to the standard inclusion `toBesselH`. -/
+lemma adelicEquiv_inclX
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    h.adelicEquiv (Y.inclX a) =
+      toBesselH 𝔰 (S.N : 𝔸 E) ⟨(G.toUnitary a).1, by simpa using (G.toUnitary a).2⟩ := by
+  refine Subtype.ext (Units.ext ?_)
+  simpa [toBesselH] using h.coe_adelicEquiv_inclX a
+
+/-- The character `h.besselChar` of `R(𝔸)` is trivial on the image under `Y.inclX` of the adelic
+unitary group `H(𝔸)` of the standard definite space on `κ`: `h.besselChar (Y.inclX a) = 1`. -/
+lemma besselChar_inclX
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    h.besselChar (Y.inclX a) = 1 := by
+  rw [besselChar, h.adelicEquiv_inclX, simpleRootSum_eq_zero_of_mem_besselH (toBesselH_mem _),
+    mul_zero, map_zero_eq_one, Circle.coe_one]
+
+/-- For `r` in the Bessel group `Y.besselGroup` and any adelic point `a` of the unitary group of the
+standard definite space, `h.besselChar` takes the same value at `r * (Y.inclX a)⁻¹` as at `r`. -/
+lemma besselChar_mul_inv_inclX (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {r : New.G E ε}
+    (hr : r ∈ Y.besselGroup) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    h.besselChar (r * (Y.inclX a)⁻¹) = h.besselChar r := by
+  rw [← map_inv, h.besselChar_mul hr (Y.inclX_mem_besselGroup _), besselChar_inclX, mul_one]
+
+/-- Suppose the space `V` with the grading `Y` fits the filling data `S`; in particular `Y` labels
+the basis of `V` in the standard way. Then the shift `𝔢 = Y.shift` of the grading is `c C`, where
+`c = Y.genericConst` and `C` is `besselCharMatrix` at the middle block `S.ratMiddle` of the form of
+`S`. -/
+lemma shift_eq_smul_besselCharMatrix (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
+    Y.shift = toAdele (Y.genericConst : E) • besselCharMatrix (S.ratMiddle (𝔸 E)) := by
+  rcases 𝔰 with ⟨_ | ϱ⟩
+  · -- For `ϱ = 0` the string has one vector, and both matrices vanish.
+    simp [Grading.shift, besselCharMatrix, ← ext_iff, h.index_eq, Shape.besselIndexEquiv]
+  · -- Compare the entries block by block. What remains says for which positions in the string an
+    -- entry is nonzero, which is linear arithmetic.
+    simp [Grading.shift, besselCharMatrix, ← ext_iff, h.index_eq, Shape.besselIndexEquiv, splitGram,
+      middleGram, besselFrame, forall_fin_succ', ← castSucc_succ, Finset.sum_add_distrib,
+      Nat.Prime.ne_zero, Matrix.one_apply]
+    -- Without the context, `grind` is much faster.
+    clear * -
+    grind (splits := 20) [map_natCast]
+
+/-- Suppose `V` with the grading `Y` fits the filling data `S`, and let `h.besselChar r` be the
+standard additive character of `E` at `-(M ϖ)⁻¹ σ`. Here `M = S.M`, `ϖ = S.deltaE`, and `σ` is the
+sum `simpleRootSum` of the entries of `r` at the simple roots, read in the adelic group of `S`. Let
+`c = Y.genericConst` be the constant of the generic character `ψ_U = Y.unipotentChar`, and assume
+`ȷ c = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`. Then `h.besselChar u = ψ_U u` for every `u` in
+`Y.unipotent`, the unipotent radical of the Bessel group. -/
+lemma besselChar_eq_unipotentChar [WeilData E] (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) {u : New.G E ε}
+    (hu : u ∈ Y.unipotent) :
+    h.besselChar u = Y.unipotentChar u := by
+  -- With `σ` the sum of the entries at the simple roots, the trace is `c * (σ - star σ)`, and
+  -- the standard character at `x` depends only on `(x + star x) / 2`. Take `x = j * c * σ` and use
+  -- `star j = -j`, `star c = c`.
+  let σ : 𝔸 E := simpleRootSum (h.adelicEquiv u)
+  have h_trace : (Y.shift * V.ratCoordMatrix u).trace = toAdele (Y.genericConst : E) *
+    (σ - star σ) := by
+    have h_mat : V.ratCoordMatrix u = (h.adelicEquiv u).val.val := rfl
+    rw [h.shift_eq_smul_besselCharMatrix, smul_mul_assoc, trace_smul, h_mat,
+      trace_besselCharMatrix_mul, simpleRootSum_inv _ (h.mem_besselGroup_iff_mem_besselS.mp
+        (Y.unipotent_le_besselGroup hu)), star_neg, ← sub_eq_add_neg, smul_eq_mul]
+  have h_half : toAdele (WeilData.j / 2 : E) * (toAdele (Y.genericConst : E) * (σ - star σ)) =
+    toAdele 2⁻¹ *
+      (toAdele (WeilData.j * Y.genericConst : E) * σ + star
+        (toAdele (WeilData.j * Y.genericConst : E) * σ)) := by
+    simp [Y.genericConst.2, div_eq_inv_mul, sub_eq_add_neg, mul_add, mul_assoc]
+  rw [besselChar, Grading.unipotentChar, h_trace, h_half, stdAddChar_inv_two_mul_add_star,
+    hj_genericConst]
+
+/-- Let `ȷ c = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`, `c = Y.genericConst`, `M = S.M` and
+`ϖ = S.deltaE`, so that `h.besselChar` extends the generic character `ψ_U`. Then `sourceFn t φ` at
+`r ∈ R(𝔸)` is `h.besselChar r` times the coefficient `algFormCoeff 1 t φ` at the `H`-part
+`Y.leviPart r` of `r`. -/
+lemma sourceFn_eq_besselChar_mul [WeilData E] (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹)
+    (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ) (φ : AlgForm (E := E) 𝔰.κ kw 0) (r : Y.besselGroup) :
+    Y.sourceFn t φ r = h.besselChar r * algFormCoeff 1 t φ (Y.leviPart r) := by
+  rw [Grading.sourceFn,
+    ← h.besselChar_eq_unipotentChar hj_genericConst (Y.mul_inv_inclX_leviPart_mem r),
+    h.besselChar_mul_inv_inclX r.2]
+
+open MeasureTheory Measure ComplexConjugate
+
+/-! ### The points `h_c` and the groups `U_c` -/
+
+/-- The point `h_c` is the image under `H → R` of the representative of `c` times `η⁻¹`. -/
+lemma classPoint_eq_inclXFin (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (c : S.Classes) :
+    h.classPoint c = Y.inclXFin (c.out * η⁻¹) := by
+  rw [classPoint, MulEquiv.symm_apply_eq, finiteEquiv_inclXFin, ← (h.central c.out).inv_left.eq,
+    map_mul, map_inv]
+
+/-- The point `h.classPoint c` that represents the class `c` lies in `Y.besselFin`, the finite
+points `g` such that `(1, g)` lies in the Bessel group `Y.besselGroup`. -/
+lemma classPoint_mem_besselFin (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (c : S.Classes) :
+    h.classPoint c ∈ Y.besselFin := by
+  rw [classPoint_eq_inclXFin]
+  exact Y.snd_mem_besselFin (Y.inclX_mem_besselGroup (1, c.out * η⁻¹))
+
+/-- A finite point `t` lies in the coset `h.classPoint c * S.stdPrincipalLevel` if and only if
+`S.inclHFin η * h.finiteEquiv t`, in the lattice basis of `S`, lies in
+`S.classRep c * S.principalLevel`. -/
+lemma inv_classPoint_mul_mem_iff
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (c : S.Classes) (t : Gf E 𝔰.BesselIndex) :
+    (h.classPoint c)⁻¹ * t ∈ S.stdPrincipalLevel ↔
+      (S.classRep c)⁻¹ * (S.inclHFin η * h.finiteEquiv t) ∈ S.principalLevel := by
+  simp [h.mem_stdPrincipalLevel_iff, classPoint, mul_assoc]
+
+/-- For `u` in `S.classUnipotent c`, its image `h.ratEquiv u` in the discrete subgroup of `V` lies
+in the Bessel group `Y.besselGroup`. -/
+lemma ratEquiv_classUnipotent_mem_besselGroup
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
+    (u : S.classUnipotent c) : (h.ratEquiv u : New.G E ε) ∈ Y.besselGroup :=
+  Y.unipotent_le_besselGroup (h.ratEquiv_mem_unipotent (mem_inf.mp u.2).1)
+
+/-- The point `(s, h_c)` of `R(𝔸)`, for a class `c` and a real point `s` of `R`. -/
+def classSection
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (c : S.Classes) (s : Y.besselReal) : Y.besselGroup :=
+  Y.besselProdEquiv (s, ⟨h.classPoint c, h.classPoint_mem_besselFin c⟩)
+
+/-- The homomorphism `u ↦ u_∞` from `U_c = S.classUnipotent c` to `R(F_∞)`. -/
+def classUnipotentToReal (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (c : S.Classes) :
+    S.classUnipotent c →* Y.besselReal where
+  toFun u := ⟨(h.ratEquiv u : New.G E ε).1, Y.fst_mem_besselReal
+    ⟨h.ratEquiv u, Y.unipotent_le_besselGroup (h.ratEquiv_mem_unipotent (mem_inf.mp u.2).1)⟩⟩
+  map_one' := by simp
+  map_mul' := by simp
+
+/-- Suppose `V` fits the admissible filling data `S`, and let `c` be a class. Then
+`∑_{u ∈ U_c} β_c (u_∞ x) = 1` for every `x ∈ G(F_∞)`. -/
+lemma tsum_classCutoff_realHomeomorph [WeilData E]
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds] (c : S.Classes) (x : GInf E ε) :
+    ∑' u : S.classUnipotent c,
+      S.classCutoff c (h.realHomeomorph (h.classUnipotentToReal c u * x)) = 1 := by
+  have h_inf (u : S.classUnipotent c) :
+      h.realHomeomorph (h.classUnipotentToReal c u * x) = S.ratToInf u * h.realHomeomorph x := by
+    rw [ratToInf, MonoidHom.comp_apply, ← h.adelicEquiv_ratEquiv]
+    exact h.realHomeomorph_mul (h.ratEquiv u) (x, 1)
+  simp only [h_inf, tsum_classCutoff_eq_one]
+
+/-- Conjugate the finite component of the class unipotent element by the class point,
+using `h_c⁻¹ u_f h_c`. The name `classPointCorrection` referred to this change of coordinates. -/
+noncomputable def classPointConjFinite
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
+    (u : S.classUnipotent c) : Y.besselFin :=
+  ⟨(h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c),
+    mul_mem (inv_mem (h.classPoint_mem_besselFin c))
+      (mul_mem (Y.snd_mem_besselFin (h.ratEquiv_classUnipotent_mem_besselGroup u))
+        (h.classPoint_mem_besselFin c))⟩
+
+/-- An element `u` of `U_c` moves `(x, h_c)` to `(u_∞ x, h_c)` up to the right factor
+`h_c⁻¹ u_fin h_c` in the principal level. -/
+lemma classPointConjFinite_spec (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
+    (u : S.classUnipotent c) :
+    (h.classPointConjFinite u : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel ∧
+      ∀ x : GInf E ε, (h.ratEquiv u : New.G E ε) * (x, h.classPoint c) =
+        (h.classUnipotentToReal c u * x, h.classPoint c) *
+          (1, (h.classPointConjFinite u : Gf E 𝔰.BesselIndex)) := by
+  obtain ⟨-, hu_level⟩ := mem_inf.mp u.2
+  refine ⟨?_, fun x ↦ by simp [classPointConjFinite, classUnipotentToReal, Prod.mul_def]⟩
+  change (h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c) ∈ S.stdPrincipalLevel
+  rw [inv_classPoint_mul_mem_iff, map_mul, finiteEquiv_eq_conj_adelicToFin, adelicEquiv_ratEquiv]
+  simpa [classPoint, ratToFin, mul_assoc] using hu_level
+
+/-! ### The Bessel function as an integral over `R(F_∞)` -/
+
+/-- Suppose `V` fits `S` and `ȷ Y.genericConst = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`, `M = S.M` and
+`ϖ = S.deltaE`, so that `h.besselChar` extends `ψ_U`. Let `ψ` be an algebraic form on `H`, let `t`
+be any linear form on its space of values, and let `𝒲` be `sourceFn t` of the translate of `ψ` by
+`η`. Let `s = u a` be a real point of `R = U ⋊ H`, so that `a_∞ = (Y.leviPart (s, 1)).1` is the real
+component of its `H`-part, and let `h.classSection c s = (s, h_c)`. Then
+`𝒲 (s, h_c) = ψ_U (u) t (ǎ_∞⁻¹ ψ (c.out))`, where `ǎ_∞` is the action of `a_∞` by `conjWeylRep` and
+`ψ_U (u)` is written `h.besselChar (s, 1)`. -/
+lemma sourceFn_classSection [WeilData E] (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹)
+    (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ) (ψ : AlgForm (E := E) 𝔰.κ kw 0) (c : S.Classes)
+    (s : Y.besselReal) :
+    Y.sourceFn t (algFormRep kw 0 η ψ) (h.classSection c s) =
+      h.besselChar (s.1, 1) *
+        t (conjWeylRep kw 0 (Y.leviPart ⟨(s.1, 1), s.2⟩).1⁻¹ (ψ.val c.out)) := by
+  have h_split : h.classSection c s =
+      ⟨(s.1, 1), s.2⟩ * ⟨Y.inclX (1, c.out * η⁻¹), Y.inclX_mem_besselGroup _⟩ := Subtype.ext <| by
+    simp [classSection, Grading.besselProdEquiv, classPoint_eq_inclXFin, Y.inclX_inr]
+  have h_levi : (Y.leviPart ⟨(s.1, 1), s.2⟩).2 = 1 := Y.leviPart_snd_eq_one rfl
+  rw [h_split, Y.sourceFn_mul_inclX, h.sourceFn_eq_besselChar_mul hj_genericConst,
+    algFormCoeff_apply, h_levi]
+  simp
+
+/-- The paired Bessel integral from the supplied local average data. -/
+theorem dotProduct_besselFn_eq_integral_of_average [WeilData E]
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (a : NumberField.InfinitePlace E → ℝ) (x₀ : NumberField.InfinitePlace E → 𝔰.G₁)
+    (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index)
+    (h_int : ∀ v y, Integrable (besselIntegrand (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
+      𝔰.besselGraphMeasure)
+    (h_eq : ∀ v y, (S.besselSystem v).besselFn .full y =
+      a v • besselAverage (l v) (S.besselSystem v).rep (x₀ v) (u v) y)
+    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) :
+    let g₀ := h.realHomeomorph.symm x₀
+    let t := h.besselAverageFunctional a u
+      ∀ (ψ : AlgForm (E := E) 𝔰.κ kw 0) (c : S.Classes) (x : GInf E ε),
+        h.weylBesselEquiv (ψ.val c.out) ⬝ᵥ S.besselFn .full (h.realHomeomorph x) =
+          ∫ s : Y.besselReal, conj (typeKernel l ε (g₀⁻¹ * s.1⁻¹ * x)) *
+            Y.sourceFn t (algFormRep kw 0 η ψ) (h.classSection c s) ∂haar := by
+  let g₀ := h.realHomeomorph.symm x₀
+  let t := h.besselAverageFunctional a u
+  have h_formula := h.besselFn_eq_integral_of_average a x₀ u h_int h_eq
+  have := Y.isMulRightInvariant_haar_besselReal_besselFin.1
+  have : SecondCountableTopology Y.besselReal := inferInstance
+  dsimp only
+  intro ψ c x
+  rw [h_formula, ← integral_inv_eq_self]
+  refine integral_congr_ae (.of_forall fun s ↦ ?_)
+  let s' : Y.besselGroup := ⟨(s.1, 1), s.2⟩
+  have h_inv : (⟨((s⁻¹).1, 1), (s⁻¹).2⟩ : Y.besselGroup) = s'⁻¹ := Subtype.ext (by simp [s'])
+  have h_char : (h.besselChar ((s⁻¹).1, 1))⁻¹ = h.besselChar (s.1, 1) :=
+    inv_eq_of_mul_eq_one_left <| by
+      simp [s', ← h.besselChar_mul s'.2 (r' := ((s⁻¹).1, 1)) (s⁻¹).2, ← h.besselChar_inclX 1]
+  simp only [h.sourceFn_classSection hj_genericConst, h_char, h_inv, map_inv]
+  rfl
+
+/-- **Moving the quotient by `U_c` from `G(F_∞)` to `R(F_∞)`.** Suppose `V` fits the admissible
+filling data `S`, and let `G(F_∞) = GInf E ε` and `R(F_∞) = Y.besselReal`. Let `y` be a form of type
+`e` (`V.IsForm e y`), for an integrable continuous `e`, and of level `S.stdPrincipalLevel`. Let `W`
+on `R(F_∞)` be measurable, left invariant under `U_c` and integrable over `U_c \ R(F_∞)`. Then
+`∫_{U_c \ G(F_∞)} (∫_{R(F_∞)} e (g₀⁻¹ s⁻¹ x) W (s) ds) y (x, h_c) dx` equals
+`∫_{U_c \ R(F_∞)} W (s) y (s g₀, h_c) ds`. -/
+lemma integral_classCutoff_integral_mul [WeilData E]
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds] (c : S.Classes)
+    {e : GInf E ε → ℂ} (he_cont : Continuous e) (he : Integrable e) (g₀ : GInf E ε)
+    {y : New.G E ε → ℂ} (hy : V.IsForm e y)
+    (hy_level : HasLevel y S.stdPrincipalLevel.toSubgroup)
+    {W : Y.besselReal → ℂ} (hW : Measurable W)
+    (hW_inv : ∀ (u : S.classUnipotent c) (s : Y.besselReal),
+      W (h.classUnipotentToReal c u * s) = W s)
+    (hW_int : Integrable
+      (fun s : Y.besselReal ↦ (S.classCutoff c (h.realHomeomorph s)).toReal • W s) haar) :
+    ∫ x : GInf E ε, (S.classCutoff c (h.realHomeomorph x)).toReal •
+        (∫ s : Y.besselReal, e (g₀⁻¹ * s.1⁻¹ * x) * W s ∂haar) * y (x, h.classPoint c) =
+      ∫ s : Y.besselReal, (S.classCutoff c (h.realHomeomorph s)).toReal •
+        (W s * y (s * g₀, h.classPoint c)) ∂haar := by
+  let F (p : Y.besselReal × GInf E ε) : ℂ :=
+    W p.1 * (e (g₀⁻¹ * p.1.1⁻¹ * p.2) * y (p.2, h.classPoint c))
+  have hy_cont : Continuous y := hy.continuous
+  have hF_inv (u : S.classUnipotent c) (s : Y.besselReal) (x : GInf E ε) :
+      F (h.classUnipotentToReal c u * s, h.classUnipotentToReal c u * x) = F (s, x) := by
+    let k := h.classPointConjFinite u
+    obtain ⟨hk, h_eq⟩ := h.classPointConjFinite_spec u
+    have hy_inv : y (h.classUnipotentToReal c u * x, h.classPoint c) = y (x, h.classPoint c) := by
+      rw [← hy_level k hk, ← h_eq, hy.rat_mul _ (h.ratEquiv u).2]
+    simp [F, hW_inv, hy_inv, mul_assoc]
+  -- All converges: `y` is bounded, `e` is integrable, and `W` is integrable over `U_c \ R(F_∞)`.
+  have hF_int : Integrable (fun p ↦
+      (S.classCutoff c (h.realHomeomorph p.1)).toReal • F p) (haar.prod volume) := by
+    have hy_meas : AEStronglyMeasurable
+        (fun p : Y.besselReal × GInf E ε ↦ y (p.2, h.classPoint c)) (haar.prod volume) := by
+      fun_prop
+    simpa only [F, smul_mul_assoc, mul_assoc] using
+      (integrable_mul_comp_inv_mul hW_int he g₀⁻¹).mul_bdd hy_meas
+        (.of_forall fun p ↦ hy.norm_le_formSupNorm (p.2, h.classPoint c))
+  -- The kernel `e` reproduces `y`.
+  have h_fix (s : Y.besselReal) : ∫ x : GInf E ε, F (s, x) = W s * y (s * g₀, h.classPoint c) := by
+    rw [← congrFun (hy.realConv_eq he) (s * g₀, h.classPoint c), realConv, ← integral_const_mul,
+      ← integral_mul_left_eq_self _ (s * g₀ : GInf E ε)]
+    simp [F, mul_assoc]
+  calc _ = ∫ x, (S.classCutoff c (h.realHomeomorph x)).toReal • ∫ s, F (s, x) ∂haar := by
+        simp only [F, smul_mul_assoc, ← integral_mul_const, mul_assoc, mul_left_comm (W _)]
+    _ = ∫ s, (S.classCutoff c (h.realHomeomorph s.1)).toReal • (∫ x, F (s, x)) ∂haar :=
+        integral_cutoff_swap volume haar (h.classUnipotentToReal c) (by fun_prop)
+          (h.tsum_classCutoff_realHomeomorph c) (by fun_prop) hF_inv hF_int
+    _ = _ := by simp only [h_fix]
+
+/-! ### The period, class by class -/
+
+/-- The finite part of a point of the unipotent group of `Y`, in the lattice basis of `S`, lies in
+the Bessel unipotent group `besselU`. -/
+lemma adelicToFin_adelicEquiv_mem_besselU
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {u : New.G E ε}
+    (hu : u ∈ Y.unipotent) : S.adelicToFin (h.adelicEquiv u) ∈ besselU :=
+  toLatticeBasis_mem_besselU.mpr ((h.mem_unipotent_iff_mem_besselU.mp hu).map_mem_agreeWithOneOn _)
+
+/-- The finite component of the Levi projection of `(1, k)`.
+The name `principalLeviFactor` referred to the principal-level application in
+`principalLevelFactors_spec`. -/
+noncomputable def finiteLeviFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : Gf E 𝔰.κ :=
+  (Y.leviPart ⟨(1, k), hk⟩).2
+
+/-- Remove the Levi factor of `k` on the right and adjoin the real identity.
+The name `principalUnipotentFactor` referred to the principal-level application in
+`principalLevelFactors_spec`. -/
+noncomputable def finiteUnipotentFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : New.G E ε :=
+  (1, k * (Y.inclXFin (finiteLeviFactor hk))⁻¹)
+
+/-- Component identities from `exists_eq_unipotent_mul_inclX`. -/
+lemma principalLevelFactors_spec
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
+    {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) (hk_level : k ∈ S.stdPrincipalLevel) :
+    let a := finiteLeviFactor hk
+    let u := finiteUnipotentFactor hk
+    u ∈ Y.unipotent ∧ a ∈ S.sourceLevel ∧
+      h.besselChar u = 1 ∧ ((1, k) : New.G E ε) = u * Y.inclX (1, a) := by
+  -- Take the finite parts of the two factors of `(1, k)` in `R = U ⋊ H`.
+  let a : Gf E 𝔰.κ := (Y.leviPart ⟨(1, k), hk⟩).2
+  let u : New.G E ε := (1, k * (Y.inclXFin a)⁻¹)
+  have hu : u ∈ Y.unipotent := by
+    have h_snd : (Y.inclX (Y.leviPart ⟨(1, k), hk⟩)).2 = Y.inclXFin a :=
+      (congrArg Prod.snd (Y.inclX_mk_one_snd _)).symm
+    simpa [h_snd] using Y.mk_one_snd_mem_unipotent (Y.mul_inv_inclX_leviPart_mem ⟨(1, k), hk⟩)
+  have hu_conj : h.finiteEquiv u.2 ∈ besselU := by
+    rw [finiteEquiv_eq_conj_adelicToFin]
+    -- The group `besselS`, which contains the image of `η⁻¹`, normalizes `besselU`.
+    simpa using (besselS_le_normalizer_besselU (mem_partialUnitriangularGroup_of_mem_floorGroup
+      (inclHFin_mem_besselH η⁻¹)) _).1 (h.adelicToFin_adelicEquiv_mem_besselU hu)
+  have hk' : h.finiteEquiv u.2 * S.inclHFin a ∈ S.principalLevel := by
+    simpa [u, finiteEquiv_inclXFin] using h.mem_stdPrincipalLevel_iff.mp hk_level
+  -- The factor in `H` of an element of the level lies in the level, and then so does `u`.
+  have ha : S.inclHFin a ∈ S.principalLevel := by
+    rw [principalLevel_eq_unitaryLevel] at hk' ⊢
+    exact mem_unitaryLevel_of_besselU_mul hu_conj (inclHFin_mem_besselH a) hk'
+  have h_char : S.unipotentChar (S.adelicToFin (h.adelicEquiv u)) = S.unipotentChar 1 :=
+    unipotentChar_eq_of_mem_principalLevel (one_mem _)
+      (h.adelicToFin_adelicEquiv_mem_besselU hu) η <| by
+      rw [← finiteEquiv_eq_conj_adelicToFin]
+      simpa using mul_mem hk' (inv_mem ha)
+  change u ∈ Y.unipotent ∧ a ∈ S.sourceLevel ∧ h.besselChar u = 1 ∧ ((1, k) : New.G E ε) = u * Y.inclX (1, a)
+  refine ⟨hu, HasLevelAndSizeBounds.sourceLevel_eq.ge ha, ?_, by simp [u, Y.inclX_inr]⟩
+  -- The real part of `u` is trivial, so the adelic character at `u` is the finite character.
+  have h_real : S.adelicToInf (h.adelicEquiv u) = 1 := by
+    simpa [u] using (h.realHomeomorph_mul u 1).symm
+  have h_quot : h.besselChar u / S.unipotentChar (S.adelicToFin (h.adelicEquiv u)) = 1 := by
+    rw [besselChar, ← S.prod_wave_simpleRootSum_adelicToInf, h_real]
+    simp [simpleRootSum_eq_zero_of_mem_besselH (one_mem _), wave]
+  rwa [h_char, unipotentChar_one, div_one] at h_quot
+
+/-- Suppose `V` fits `S` (`h`), `S` is admissible and `ȷ c = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`,
+`c = Y.genericConst`, `M = S.M`, `ϖ = S.deltaE`. Let `t` be a linear functional and `ψ` an algebraic
+form fixed by `S.sourceLevel`. Let `𝒲 = Y.sourceFn t (algFormRep kw 0 η ψ)`, built from the
+translate of `ψ` by `η`. Then `𝒲 (r * Y.besselProdEquiv (1, k)) = 𝒲 (r)` for `r` in `Y.besselGroup`
+and `k` in `Y.besselFin` lying in the principal level `S.stdPrincipalLevel`. -/
+lemma sourceFn_mul_of_mem_stdPrincipalLevel [WeilData E]
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
+    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹)
+    (t : (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ)
+    (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) (r : Y.besselGroup) {k : Y.besselFin}
+    (hk : (k : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel) :
+    Y.sourceFn t (algFormRep kw 0 η ψ.1) (r * Y.besselProdEquiv (1, k)) =
+      Y.sourceFn t (algFormRep kw 0 η ψ.1) r := by
+  have spec := h.principalLevelFactors_spec k.2 hk
+  set a := finiteLeviFactor k.2
+  set u := finiteUnipotentFactor k.2
+  obtain ⟨hu, ha, h_char, h_eq⟩ := spec
+  let u' : Y.besselGroup := ⟨u, Y.unipotent_le_besselGroup hu⟩
+  have h_split : Y.besselProdEquiv (1, k) = u' * ⟨_, Y.inclX_mem_besselGroup (1, a)⟩ :=
+    Subtype.ext h_eq
+  have h_fix : algFormRep kw 0 a (algFormRep kw 0 η ψ.1) = algFormRep kw 0 η ψ.1 := by
+    have h_level : algFormRep kw 0 a ψ.1 = ψ.1 := by simpa using ψ.2 ⟨a, ha⟩
+    rw [← Module.End.mul_apply, ← map_mul, ← (h.central a).eq, map_mul, Module.End.mul_apply,
+      h_level]
+  rw [h_split, ← mul_assoc, Y.sourceFn_mul_inclX, h_fix,
+    h.sourceFn_eq_besselChar_mul hj_genericConst, h.sourceFn_eq_besselChar_mul hj_genericConst,
+    map_mul, (Y.leviPart_eq_one_iff (r := u')).mpr hu, mul_one,
+    Subgroup.coe_mul, h.besselChar_mul r.2 u'.2, h_char, mul_one]
+
+/-- Suppose `V` fits `S` (`h`) and `S` is admissible. Every point `r` of the Bessel group
+`Y.besselGroup` can be moved by a rational point `γ` of `Y.ratBessel` so that the finite part of
+`γ * r` lies in `h_c J` for some `c` in `S.Classes`. -/
+lemma exists_ratBessel_mul_mem_coset
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    [S.HasLevelAndSizeBounds] (r : Y.besselGroup) :
+    ∃ γ ∈ Y.ratBessel, ∃ c : S.Classes,
+      (h.classPoint c)⁻¹ * (γ * r : New.G E ε).snd ∈ S.stdPrincipalLevel := by
+  -- Write `r = n a` and `a_fin η = δ c k` with `δ` rational, `c` a class and `k` in the level of
+  -- the source forms, and approximate `n` by a rational unipotent `u`. Then `γ = δ⁻¹ u⁻¹` serves.
+  let a : New.G E (1 : 𝔰.κ → ℤˣ) := Y.leviPart r
+  let n : New.G E ε := r * (Y.inclX a)⁻¹
+  obtain ⟨c, δ, k, h_dec⟩ : ∃ (c : S.Classes) (δ : U (stdSpace E 𝔰.κ).J) (k : S.sourceLevel),
+      a.2 * η = stdEmbFin δ * c.out * k :=
+    exists_eq_map_mul_rep_mul stdEmbFin S.sourceLevel (fun c ↦ c.out_eq) _
+  let err (u : S.G E) := (S.inclHFin (a.2 * η))⁻¹ *
+    ((S.adelicToFin (h.adelicEquiv n))⁻¹ * S.ratToFin u) * S.inclHFin (a.2 * η)
+  refine withNumberedIntegralBasis (E := E) fun _ basis ↦ ?_
+  have h_unip := h.adelicToFin_adelicEquiv_mem_besselU (Y.mul_inv_inclX_leviPart_mem r)
+  let u := besselUApprox basis h_unip (S.inclHFin (a.2 * η))
+  obtain ⟨hu, h_approx⟩ : u ∈ besselU ∧ err u ∈ S.principalLevel :=
+    besselUApprox_spec basis h_unip (S.inclHFin (a.2 * η))
+  let δ' : New.G E (1 : 𝔰.κ → ℤˣ) := (stdSpace E 𝔰.κ).ratEmbed δ⁻¹
+  have hδ'_fin : δ'.2 = (stdEmbFin δ)⁻¹ := map_inv stdEmbFin δ
+  have hu_rat : (h.ratEquiv u⁻¹ : New.G E ε) ∈ Y.ratBessel := mem_inf.mpr
+    ⟨(h.ratEquiv u⁻¹).2, Y.unipotent_le_besselGroup (h.ratEquiv_mem_unipotent (inv_mem hu))⟩
+  refine ⟨Y.inclX δ' * h.ratEquiv u⁻¹, mul_mem (Y.inclX_mem_ratBessel ⟨δ⁻¹, rfl⟩) hu_rat, c, ?_⟩
+  -- Seen from the class `c`, the moved point is `k` divided by the error of the approximation.
+  have h_eq : (S.classRep c)⁻¹ * (S.inclHFin η *
+      h.finiteEquiv (Y.inclX δ' * h.ratEquiv u⁻¹ * (n * Y.inclX a)).2) =
+      S.inclHFin k * (err u)⁻¹ := by
+    simp only [finiteEquiv_eq_conj_adelicToFin, map_mul h.adelicEquiv, map_mul S.adelicToFin,
+      adelicEquiv_ratEquiv]
+    simp [err, adelicToFin_adelicEquiv_inclX, hδ'_fin, eq_mul_inv_of_mul_eq h_dec, ratToFin,
+      mul_assoc]
+  rw [inv_classPoint_mul_mem_iff, ← inv_mul_cancel_right r.1 (Y.inclX a), h_eq]
+  exact mul_mem (HasLevelAndSizeBounds.sourceLevel_eq.le k.2) (inv_mem h_approx)
+
+/-- Let `c`, `d` be classes, `J = S.stdPrincipalLevel` the principal level, and
+`U_c = S.classUnipotent c`. Suppose the finite part of `g` lies in `h.classPoint d * J`, `γ` is in
+`Y.ratBessel`, and the finite part of `γ g` lies in `h.classPoint c * J`. Then `c = d` and
+`γ = h.ratEquiv u` for some `u` in `U_c`. -/
+lemma eq_and_exists_classUnipotent_of_mem_coset
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
+    {c d : S.Classes} {g γ : New.G E ε} (hg : (h.classPoint d)⁻¹ * g.2 ∈ S.stdPrincipalLevel)
+    (hγ : γ ∈ Y.ratBessel) (hγg : (h.classPoint c)⁻¹ * (γ * g).2 ∈ S.stdPrincipalLevel) :
+    c = d ∧ ∃ u : S.classUnipotent c, (h.ratEquiv u : New.G E ε) = γ := by
+  obtain ⟨hγ_rat, hγ_bessel⟩ : γ ∈ V.Γ ∧ γ ∈ Y.besselGroup := mem_inf.mp hγ
+  obtain ⟨σ, rfl⟩ : ∃ σ : S.G E, (h.ratEquiv σ : New.G E ε) = γ :=
+    ⟨h.ratEquiv.symm ⟨γ, hγ_rat⟩, by simp⟩
+  have h_mem_level : S.translateByClassReps c d σ ∈ S.principalLevel := by
+    rw [inv_classPoint_mul_mem_iff] at hg hγg
+    simpa [translateByClassReps, ratToFin, mul_assoc,
+      h.finiteEquiv_eq_conj_adelicToFin (h.ratEquiv σ),
+      adelicEquiv_ratEquiv] using mul_mem hγg (inv_mem hg)
+  obtain ⟨hcd, hσ⟩ := eq_and_mem_classUnipotent_of_besselS
+    (h.mem_besselS_of_ratEquiv_mem_besselGroup hγ_bessel) h_mem_level
+  exact ⟨hcd, ⟨σ, hσ⟩, rfl⟩
+
+variable [WeilData E]
+
+open scoped Classical in
+/-- The weight on `R(𝔸)` that is `β_c (r_∞)` if `r_fin` lies in `h_c J` and zero otherwise, where
+`β_c` is the cutoff of the class `c`. -/
+def classWeight
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (c : S.Classes) (r : Y.besselGroup) : ENNReal :=
+  if (h.classPoint c)⁻¹ * (r : New.G E ε).2 ∈ S.stdPrincipalLevel then
+    S.classCutoff c (h.realHomeomorph (r : New.G E ε).1)
+  else
+    0
+
+/-- For each class `c`, the weight `h.classWeight c` on the Bessel group `Y.besselGroup` is a
+measurable function. -/
+@[fun_prop]
+lemma measurable_classWeight
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds] (c : S.Classes) :
+    Measurable (h.classWeight c) :=
+  .indicator (by fun_prop) S.stdPrincipalLevel.isOpen'.preimage_of_continuous.measurableSet
+
+/-- Suppose `V` fits `S` (`h`). The sum over classes `c` of `h.classWeight c r` is a cutoff for the
+action of `R(F) = Y.ratBessel` on `R(𝔸) = Y.besselGroup`: it is measurable and sums to 1 over each
+`R(F)`-orbit. -/
+lemma isCutoff_sum_classWeight
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds] :
+    IsCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
+      fun r : Y.besselGroup ↦ ∑ c : S.Classes, h.classWeight c r := by
+  refine ⟨by fun_prop, fun r ↦ ?_⟩
+  rw [lintegral_count]
+  -- Move `r` into `G(F_∞) × h_d J`.
+  wlog hr : ∃ d : S.Classes, (h.classPoint d)⁻¹ * (r : New.G E ε).2 ∈ S.stdPrincipalLevel
+    generalizing r with h_moved
+  · obtain ⟨γ, hγ, hγr⟩ := h.exists_ratBessel_mul_mem_coset r
+    let γ' : Y.ratBessel.subgroupOf Y.besselGroup := ⟨⟨γ, (mem_inf.mp hγ).2⟩, hγ⟩
+    rw [← (Equiv.mulRight γ').tsum_eq]
+    simpa only [Equiv.coe_mulRight, mul_smul] using h_moved (γ' • r) hγr
+  obtain ⟨d, hd⟩ := hr
+  -- Only the class `d` and the elements of `U_d` contribute, and they give `∑_u β_d (u r_∞) = 1`.
+  let ι (u : S.classUnipotent d) : Y.ratBessel.subgroupOf Y.besselGroup :=
+    have hu := h.ratEquiv_classUnipotent_mem_besselGroup u
+    ⟨⟨h.ratEquiv u, hu⟩, (h.ratEquiv u).2, hu⟩
+  have hι : Injective ι := fun u u' h_eq ↦ Subtype.ext <| h.ratEquiv.injective <|
+    Subtype.ext (congrArg (fun γ ↦ (γ.1 : New.G E ε)) h_eq)
+  have h_ne (γ) (c : S.Classes) (hc : h.classWeight c (γ • r) ≠ 0) : c = d ∧ γ ∈ Set.range ι := by
+    obtain ⟨rfl, u, hu⟩ := h.eq_and_exists_classUnipotent_of_mem_coset hd γ.2
+      (by_contra fun h_not ↦ hc (ite_eq_right h_not))
+    exact ⟨rfl, u, Subtype.ext (Subtype.ext hu)⟩
+  have h_term (u : S.classUnipotent d) : h.classWeight d (ι u • r) =
+      S.classCutoff d (h.realHomeomorph (h.classUnipotentToReal d u * (r : New.G E ε).1)) := by
+    let k := h.classPointConjFinite u
+    obtain ⟨hk, h_eq⟩ := h.classPointConjFinite_spec u
+    have h_fin : (h.ratEquiv u : New.G E ε).2 * h.classPoint d = h.classPoint d * k :=
+      congrArg Prod.snd (h_eq 1)
+    have h_mem : (h.classPoint d)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * (r : New.G E ε).2) ∈
+        S.stdPrincipalLevel := by
+      simpa [eq_mul_inv_of_mul_eq h_fin, mul_assoc] using mul_mem hk hd
+    exact ite_eq_left h_mem
+  calc ∑' γ : Y.ratBessel.subgroupOf Y.besselGroup, ∑ c, h.classWeight c (γ • r)
+      = ∑' γ : Y.ratBessel.subgroupOf Y.besselGroup, h.classWeight d (γ • r) :=
+        tsum_congr fun γ ↦ sum_eq_single d fun c hc ↦
+          by_contra fun h_nonzero ↦ hc (h_ne γ c h_nonzero).1
+    _ = ∑' u : S.classUnipotent d, h.classWeight d (ι u • r) :=
+        (hι.tsum_eq fun γ hγ ↦ (h_ne γ d hγ).2).symm
+    _ = 1 := by simp only [h_term, tsum_classCutoff_realHomeomorph]
+
+/-- The Haar comparison for the real and finite factors, multiplied by the finite level volume. -/
+noncomputable def classIntegralFactor (_h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) : ℝ :=
+  let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
+  letI : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv
+  (haarScalarFactor haar ν : ℝ) *
+    (haar : Measure Y.besselFin).real (Subtype.val ⁻¹' (S.stdPrincipalLevel.toSubgroup : Set _))
+
+/-- **The quotient `[R] / J'` is the disjoint union of the `U_c \ R(F_∞)`.** Suppose `V` fits the
+admissible filling data `S`.
+
+There is a constant `volJ' ≠ 0` such that, with `J' = R(𝔸_fin) ∩ J` and `R(𝔸_fin) = Y.besselFin`,
+the following holds for every measurable function `F` on `R(𝔸)` that is left invariant under `R(F)`,
+right invariant under `J'` and integrable over `[R]`. Each function `s ↦ F (s, h_c)` is integrable
+over `U_c \ R(F_∞)`, and `∫_{[R]} F = volJ' ∑_c ∫_{U_c \ R(F_∞)} F (s, h_c) ds`. -/
+theorem integral_besselMeasure_eq_sum
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds] :
+    let volJ' := h.classIntegralFactor
+    volJ' ≠ 0 ∧ ∀ {F : Y.besselGroup → ℂ}, Measurable F →
+      (Y.ratBessel.subgroupOf Y.besselGroup).FixesLeft F →
+      (∀ (r : Y.besselGroup) (k : Y.besselFin), (k : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel →
+        F (r * Y.besselProdEquiv (1, k)) = F r) →
+      Integrable F Y.besselMeasure →
+        (∀ c : S.Classes, Integrable (fun s : Y.besselReal ↦
+          (S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s)) haar) ∧
+        ∫ r : Y.besselGroup, F r ∂Y.besselMeasure =
+          volJ' * ∑ c : S.Classes, ∫ s : Y.besselReal,
+            (S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s) ∂haar := by
+  have : IsLevel S.stdPrincipalLevel.toSubgroup := ⟨levelOf_le_stdLevel, S.stdPrincipalLevel.isOpen⟩
+  let ν : Measure Y.besselGroup := (haar.prod haar).map Y.besselProdEquiv
+  have : ν.IsHaarMeasure := Y.isHaarMeasure_map_besselProdEquiv
+  obtain ⟨C, hC, hC_nhds⟩ := exists_compact_mem_nhds (1 : Y.besselGroup)
+  have h_eq : (haar : Measure Y.besselGroup) C = (haarScalarFactor haar ν : ENNReal) * ν C := by
+    simpa only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul] using
+      congrArg (fun μ : Measure Y.besselGroup ↦ μ C) (isMulLeftInvariant_eq_smul haar ν)
+  have h_factor : Y.besselRealIntegralFactor S.stdPrincipalLevel.toSubgroup C = h.classIntegralFactor := by
+    change (((haar : Measure Y.besselGroup) C) / ν C).toReal * _ =
+      (haarScalarFactor haar ν : ℝ) * _
+    rw [h_eq, ENNReal.mul_div_cancel_right (ν.measure_pos_of_mem_nhds hC_nhds).ne'
+      hC.measure_ne_top, ENNReal.coe_toReal]
+  have h_split := Y.integral_eq_mul_integral_besselReal S.stdPrincipalLevel.toSubgroup hC hC_nhds
+  dsimp only at h_split
+  rw [h_factor] at h_split
+  obtain ⟨h_vol, h_coset⟩ := h_split
+  refine ⟨h_vol, fun {F} hF hF_rat hF_level hF_int ↦ ?_⟩
+  let Φ (c : S.Classes) (s : Y.besselReal) : ℂ :=
+    (S.classCutoff c (h.realHomeomorph s)).toReal • F (h.classSection c s)
+  have h_cut : IsCutoff (count : Measure (Y.ratBessel.subgroupOf Y.besselGroup))
+      fun r : Y.besselGroup ↦ ∑ c : S.Classes, h.classWeight c r := h.isCutoff_sum_classWeight
+  have h_inv (γ : Y.ratBessel.subgroupOf Y.besselGroup) (r : Y.besselGroup) : F (γ • r) = F r :=
+    hF_rat γ γ.2 r
+  have h_fin : ∀ᵐ r : Y.besselGroup ∂haar, ∑ c, h.classWeight c r < ⊤ := h_cut.ae_cutoff_lt_top
+  have h_int (c : S.Classes) : Integrable (fun r ↦ (h.classWeight c r).toReal • F r) haar := by
+    have h_sum : Integrable (fun r ↦ (∑ c, h.classWeight c r).toReal • F r) haar :=
+      (h_cut.integrable_orbitMeasure_iff h_inv hF).mp hF_int
+    refine h_sum.mono (by fun_prop) (h_fin.mono fun r hr ↦ ?_)
+    simp only [norm_smul, Real.norm_of_nonneg ENNReal.toReal_nonneg]
+    gcongr
+    exacts [hr.ne, Finset.single_le_sum (f := fun c ↦ h.classWeight c r) (by simp) (by simp)]
+  have h_prod (c : S.Classes) (s : Y.besselReal) (k : Y.besselFin) :
+      (h.classWeight c (h.classSection c s * Y.besselProdEquiv (1, k))).toReal •
+          F (h.classSection c s * Y.besselProdEquiv (1, k)) =
+        Φ c s * (S.stdPrincipalLevel.toSubgroup : Set (Gf E 𝔰.BesselIndex)).indicator 1 k.1 := by
+    by_cases hk : k.1 ∈ S.stdPrincipalLevel
+    · rw [hF_level _ k hk]
+      simp [Φ, classWeight, classSection, Grading.besselProdEquiv, hk]
+    · simp [classWeight, classSection, Grading.besselProdEquiv, hk]
+  have h_class (c : S.Classes) : Integrable (Φ c) haar ∧
+      ∫ r, (h.classWeight c r).toReal • F r ∂haar = h.classIntegralFactor * ∫ s, Φ c s ∂haar :=
+    h_coset ⟨h.classPoint c, h.classPoint_mem_besselFin c⟩ (fun s k ↦ by
+      simpa only [classSection, ← map_mul, Prod.mk_mul_mk, mul_one] using h_prod c s k) (h_int c)
+  refine ⟨fun c ↦ (h_class c).1, ?_⟩
+  calc ∫ r, F r ∂Y.besselMeasure
+      = ∫ r, (∑ c, h.classWeight c r).toReal • F r ∂haar := h_cut.integral_orbitMeasure h_inv
+    _ = ∫ r, ∑ c, (h.classWeight c r).toReal • F r ∂haar := by
+        refine integral_congr_ae (h_fin.mono fun r hr ↦ ?_)
+        simp only [ENNReal.toReal_sum fun c hc ↦ (ENNReal.sum_lt_top.mp hr c hc).ne,
+          Finset.sum_smul]
+    _ = ∑ c, ∫ r, (h.classWeight c r).toReal • F r ∂haar :=
+        integral_finsetSum _ fun c _ ↦ h_int c
+    _ = _ := by simp only [fun c ↦ (h_class c).2, Finset.mul_sum, Φ]
+
+/-! ### The series represents the period -/
+
+omit [WeilData E] in
+/-- The coordinate `(c, i)` of a source form `ψ` is the `i`-th coordinate of its value at the
+representative of the class `c`. -/
+lemma sourceFormCoords_apply (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) (c : S.Classes) (i : S.BesselCoord) :
+    h.sourceFormCoords ψ (c, i) =
+      h.weylBesselEquiv ((ψ : AlgForm (E := E) 𝔰.κ kw 0).val c.out) i :=
+  rfl
+
+/-- Rescale the functional of the Bessel average by the level-volume ratio. -/
+noncomputable def besselPeriodFunctional (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
+    (a : NumberField.InfinitePlace E → ℝ)
+    (u : (v : NumberField.InfinitePlace E) → EuclideanSpace ℂ (S.besselSystem v).Index) :
+    (WeylIndex 𝔰.κ kw → ℂ) →ₗ[ℂ] ℂ :=
+  let volJ : ℝ := volume.real S.stdPrincipalLevel.carrier
+  (volJ / h.classIntegralFactor : ℂ) • h.besselAverageFunctional a u
+
+end PoincareMap.BesselSeriesData.MatchesGradedSpace
+
+end MatchesGradedSpace
+
+end

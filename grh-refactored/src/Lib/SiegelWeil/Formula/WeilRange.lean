@@ -59,6 +59,10 @@ uses is from `Lib.Adelic.Reduction.FiniteVolume`.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 section SiegelSets
 
 namespace New.SiegelWeil

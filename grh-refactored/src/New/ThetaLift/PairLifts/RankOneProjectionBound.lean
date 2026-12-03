@@ -17,6 +17,8 @@ See `New.LowerBound.HeckeValues.HeckeRatioHeightBounds` for related work.
 
 @[expose] public section
 
+open FiniteGL
+
 noncomputable section
 
 namespace New

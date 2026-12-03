@@ -23,6 +23,8 @@ the trivial twist are bounded. The restrictions still span the source space.
 
 @[expose] public section
 
+open GoodTwists
+
 noncomputable section
 
 namespace New.Data

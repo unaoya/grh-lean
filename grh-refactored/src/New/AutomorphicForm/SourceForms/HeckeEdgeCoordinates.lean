@@ -1,21 +1,21 @@
 module
 
-public import New.HeckeColength.ElementaryDivisorTheorem
+public import KeyTheorems.HeckeColength.ElementaryDivisorTheorem
 public import New.AutomorphicForm.SourceForms.Integrality
 public import New.AutomorphicForm.SourceForms.MarkedHeckeOperators
-public import New.HeckeColength.General.HeckeEdges
+public import KeyTheorems.HeckeColength.General.HeckeEdges
 
 /-!
 # Elementary divisor bound for the scaled Hecke operator via edges
 
 Let `l` be a place of a marked set `Λ` above a prime `p`. This file carries the theorem on
-elementary divisors, `New.FrobeniusCycle.elementary_divisors`, for the edge Hecke operator over
+elementary divisors, `HeckeColength.FrobeniusCycle.elementary_divisors`, for the edge Hecke operator over
 to the normalised Hecke operator `New.Data.IsMarked.scaledHeckeOperator` at `l`. It assumes a
 Frobenius cycle that matches the places above `l`. The proof identifies the two operators in
 four steps:
 * The edges: the cosets of the Hecke operator at `l` are indexed by edges. An edge is determined
   by its origin and its basis change there, because the rational points act freely on the cosets
-  of the level (`New.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric`).
+  of the level (`HeckeColength.Columns.HeckeEdges.eq_of_origin_eq_of_mem_parahoric`).
 * The variables: at an a-place that induces `l` or its conjugate, an edge acts by letter matrices
   and powers of `p` (`New.Columns.kroneckerPi_symPowMatrix_eq_letterRep`).
 * The weight space splits into monomials at these a-places and a factor on which the edges act
@@ -28,7 +28,7 @@ four steps:
 * `New.Columns.isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle`: given a Frobenius cycle
   that matches the places above `l`, the operator is an edge Hecke operator, so the bound of the
   theorem holds for it.
-* `New.Columns.HeckeEdges.heckeSplit_apply_rep`: The Hecke operator as a sum over edges.
+* `HeckeColength.Columns.HeckeEdges.heckeSplit_apply_rep`: The Hecke operator as a sum over edges.
 
 Notions from other files:
 * `New.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
@@ -39,7 +39,7 @@ Notions from other files:
   (`New.Data.IsExceptional`), and `p` is below `D.x₁` and not split in the imaginary quadratic
   field.
 * `New.Data.IntegralSourceForm`: the module of the elements of `D.SourceForm` of gauge at most `1`.
-* `New.FrobeniusCycle`: ring maps `ι s : W → R` for `s` in `ℤ/N`, alternately even and odd, with
+* `HeckeColength.FrobeniusCycle`: ring maps `ι s : W → R` for `s` in `ℤ/N`, alternately even and odd, with
   `ι (s + 1) ≡ ι s ^ P` modulo `p`, where `P = p ^ frobExp` and the residue field of `W` has
   `P ^ N` elements.
 
@@ -50,9 +50,12 @@ See `New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator` for related wor
 
 @[expose] public section
 
+open HeckeColength
+
 noncomputable section TwistedHeckeType
 
 namespace New.Columns
+open HeckeColength.Columns
 
 open Matrix Finset FrobeniusCycle Gf Data ComplexConjugate WithZero NumberField
 

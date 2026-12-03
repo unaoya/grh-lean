@@ -17,6 +17,8 @@ conjugate character, and this is an `L`-value times explicit factors.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 section AlgebraicPartConjugates

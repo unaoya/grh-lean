@@ -1,13 +1,12 @@
 module
 
 public import New.UpperBound.Divisibility.RestrictedChainValuation
-public import New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator
 public import New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes
 public import New.YoungDiagram.Sizes.MarkedDiagramCounts
 public import New.ThetaLift.UpperRow.ChainDatumExpansion
 
 /-!
-# Source colength and composite lift at an exceptional prime
+# Composite-lift gauge at an exceptional prime
 -/
 
 @[expose] public section
@@ -23,100 +22,119 @@ variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace
 
 variable {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
 
-/-- **Valuation.** Let `Ψ` be a weak chain datum for the twist `ϑ` (`New.Data.IsWeakChainDatum`) and
-let `p` be prime to the norm of the level of `ϑ`. Let `Λ` be a full mark: a set of primes above `p`,
-disjoint from its conjugate and induced by a-places, that contains the prime of each a-place or its
-conjugate, where `p < x₁` is exceptional and non-split. Let `Y` be the product over `l ∈ Λ` of
-`scaledHeckeOperator l`, the Hecke operator at `l` of index `D.ceilLogLifts p` scaled by
-`p ^ heckeScalingExponent l`.
+/-- The transfer and low-column exponents of the marked chain, less the restored amount from
+the erased a-places. -/
+noncomputable def markedNeighborLoss (Λ : Finset (FinPlace D.E)) : ℝ :=
+  (∑ j ∈ range D.m, ((#Λ : ℝ) * D.transferExponent p +
+    D.ceilLogLifts p * ∑ σ ∈ placesInducing Λ,
+      (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ))) -
+    D.m * (#(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁))
 
-For an integral source form `v`, the image of `(Y ^ m) v` under the combination
-`restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at least `gain p - 2 * loss p`,
-that is, `p`-adic gauge at most `p ^ (2 * loss p - gain p)`. Here `gain p` is the divisibility asked
-of the chain and `loss p = f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
+/-- The marked transfer and the low columns together cost at most `2 f a / p` after
+crediting the amount at erased a-places. -/
+lemma IsMarked.markedNeighborLoss_le (hΛ : D.IsMarked Λ) :
+    D.markedNeighborLoss Λ ≤ 2 * D.f * D.a / p := by
+  have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+  have h_term (j : ℕ) (hj : j < D.m) :
+      (#Λ : ℝ) * D.transferExponent p + D.ceilLogLifts p * (∑ σ ∈ placesInducing Λ,
+        (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ)) ≤
+          2 * D.f * D.a / p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) := by
+    -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
+    have hp_size : D.HasLogUpper p D.logX₁ :=
+      D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
+    have hp_pos : 0 < p := hp.1.pos
+    have h_place (σ : D.Φ) (hσ : σ ∈ placesInducing Λ) :
+        D.ceilLogLifts p * (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ) ≤ D.a / p / D.m + ite (σ ∈ D.aPlaces) (D.a / D.x₁)
+          0 := by
+      obtain ⟨h_inert, -, h_odd, h_order⟩ := hΛ.isExceptional
+      -- A place inducing a prime of `Λ` is not a b-place, so it has about `a / x₁` low columns.
+      grw [lowColumns_le hj σ, hΛ.cast_weight_eq σ (.inl (by simpa using hσ))]
+      obtain hpm | hmp := le_total p D.m
+      · grw [hpm]
+        split <;> simpa using D.le_of_hasLogBound
+      · -- Here `ceilLogLifts p = 1`, so the odd number `o₀ p ≤ ceilLogLifts p` is `1`: the orbit of
+        -- the a-place that induces `inducedPlace σ` under `-p` consists of a-places, and `σ` lies on
+        -- it.
+        have h_one : D.ceilLogLifts p = 1 := Nat.clog_eq_one D.nat_le_of_hasLogBound hmp
+        have h_aPlace : σ ∈ D.aPlaces := by
+          have h_induced : inducedPlace σ ∈ Λ := by simpa using hσ
+          obtain ⟨τ, ha, hind⟩ := hΛ.inducingAPlace_spec h_induced
+          grind [inducedPlace_eq_or_star_iff, aPlaces, one_pow, o₀,
+            orderOf_eq_one_iff]
+        grw [h_one, ite_eq_left h_aPlace, add_comm]
+        simpa using D.le_of_hasLogBound
+    grw [mul_sum, sum_le_sum h_place, hΛ.card_le, transferExponent]
+    have h_count : #(placesInducing Λ) ≤ D.f := card_le_univ _
+    have h_transfer :
+        (D.f ^ 2 * D.ceilLogLifts p * (D.n D.m + D.ceilLogLifts p) * p : ℝ) ≤
+          D.f * D.a / D.m := D.le_of_hasLogBound
+    have h_places : (↑(#(placesInducing Λ)) * D.a / D.m : ℝ) ≤ D.f * D.a / D.m := by
+      gcongr
+    suffices (D.f ^ 2 * D.ceilLogLifts p * (D.n D.m + D.ceilLogLifts p) * p +
+        #(placesInducing Λ) * D.a / D.m : ℝ) ≤ 2 * D.f * D.a / D.m by
+      simpa [inter_comm, ← add_assoc, sum_add_distrib, field] using this
+    exact (add_le_add h_transfer h_places).trans_eq (by ring)
+  unfold markedNeighborLoss
+  apply sub_le_iff_le_add.2
+  calc
+    _ ≤ ∑ _j ∈ range D.m, (2 * D.f * D.a / p / D.m +
+      #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁)) :=
+      sum_le_sum fun j hj ↦ h_term j (mem_range.1 hj)
+    _ = _ := by simp only [sum_const, card_range, nsmul_eq_mul, mul_add, mul_div_cancel₀ _ hm]
+
+/-- On the image of the marked Hecke product, the chain loses the diagram comparison sum and
+the transfers and low columns at the mark, after crediting the erased a-places. -/
 theorem IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark (hΨ : IsWeakChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ)
     {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hΛ : D.IsFullMark Λ) :
-    GaugeLe 1 (p ^ (2 * D.loss p - D.gain p))
+    GaugeLe 1 (p ^ (D.chainDiagramLoss p + D.markedNeighborLoss Λ - D.gain p))
       (restrictedChain ϑ Ψ ((hΛ.scaledHeckeOperatorProduct ^ D.m) v)) := by
-  have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
-  -- No collision is left. The surplus `a / x₁` at each a-place inducing a prime of `Λ`, with
-  -- `loss p / m`, pays for the low columns (`lowColumnCount`) and for the powers
-  -- `p ^ transferExponent p`.
-  have h_lift (j : ℕ) (hj : j ∈ range D.m) :
-      #Λ * D.transferExponent p + neighborLiftGaugeExponent Λ j ≤ (2 * D.loss p - D.gain p) / D.m := by
-    have h_bound : D.gain p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) -
-        D.loss p / D.m ≤ D.divisibilityBound p j (placesInducing Λ) := by
-      have h_ne : p ≠ P.d := ne_of_chiK_ne_zero (by simp [hΛ.isExceptional.chiK_eq_neg_one])
-      simpa [hΛ.collisionSum_placesInducing_eq_zero, piPrimeValuation_of_ne h_ne] using
-        le_divisibilityBound (mem_range.1 hj) hΛ.isSmallNonsplit (placesInducing Λ)
-    have h_low : #Λ * D.transferExponent p + D.ceilLogLifts p * ∑ σ ∈ placesInducing Λ,
-          lowColumnCount D.columnCount (D.n (j + 1)) σ ≤
-        D.loss p / D.m + #(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) :=
-      hΛ.card_mul_transferExponent_add_sum_lowColumns_le (mem_range.1 hj)
-    rw [neighborLiftGaugeExponent, sub_div, mul_div_assoc]
-    linarith
-  exact (hΨ.gaugeLe_scaledHeckeOperator_pow hQ hΛ.toIsMarked hv).rpow_mono
-    (sum_range_le_of_le_div hm_pos.ne' h_lift)
-
-/-! ## The index of the image of the scaled Hecke operators -/
-
-/-- **Colength.** Let `Λ` be a marked set of primes above the exceptional non-split prime `p < x₁`,
-`Y` the product over `l ∈ Λ` of the Hecke operators at `l` scaled by `p ^ heckeScalingExponent l`,
-and `M` the module of integral source forms. Then `Y ^ m`, with `m` the number of lifts, keeps `M`,
-and the index of `Y ^ m M + p ^ j_p M` in `M` divides `p ^ c` for some natural number
-`c ≤ loss p * dim (source forms)`. -/
-theorem IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow (hΛ : D.IsMarked Λ) :
-    IsOntoUpToColength ↑p D.IntegralSourceForm (D.collisionExponent p)
-      (hΛ.scaledHeckeOperatorProduct ^ D.m)
-        (D.loss p * finrank ℂ D.SourceForm) := by
-  -- Exponents add under products, and `Y ^ m` is the product over `m` copies of `Λ`.
-  let L : List Λ := (List.replicate D.m Λ.attach.toList).flatten
-  let cost (l : FinPlace D.E) : ℝ :=
-    12 * D.heckeScalingExponent l / (D.m * p) + 1 / (D.m ^ 2 * D.f) * D.collisionExponent p
-  have h_onto : IsOntoUpToColength ↑p D.IntegralSourceForm (D.collisionExponent p)
-      (L.map hΛ.scaledHeckeOperator).prod (L.map fun l : Λ ↦ cost l * finrank ℂ D.SourceForm).sum :=
-    IsOntoUpToColength.prod L fun l _ ↦ hΛ.isOntoUpToColength_scaledHeckeOperator
-      (D.collisionExponent p) l.2
-  have h_prod :
-      (L.map hΛ.scaledHeckeOperator).prod = hΛ.scaledHeckeOperatorProduct ^ D.m := by
-    simp [L, IsMarked.scaledHeckeOperatorProduct]
-  have h_cost : (L.map fun l : Λ ↦ cost l * finrank ℂ D.SourceForm).sum =
-      (D.m * ∑ l ∈ Λ, cost l) * finrank ℂ D.SourceForm := by
-    rw [← Λ.sum_attach, mul_assoc, sum_mul, ← sum_map_toList]
-    simp [L, List.sum_flatten]
-  rw [h_prod, h_cost] at h_onto
-  obtain ⟨h_stable, c, hc, h_index⟩ := h_onto
-  exact ⟨h_stable, c, hc.trans
-    (mul_le_mul_of_nonneg_right hΛ.mul_sum_heckeScalingExponent_le_loss (Nat.cast_nonneg _)),
-      h_index⟩
+  have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+  have h_ne : p ≠ P.d := ne_of_chiK_ne_zero (by simp [hΛ.isExceptional.chiK_eq_neg_one])
+  refine (hΨ.gaugeLe_scaledHeckeOperator_pow hQ hΛ.toIsMarked hv).rpow_mono ?_
+  calc
+    _ ≤ ∑ j ∈ range D.m, ((#Λ : ℝ) * D.transferExponent p +
+        D.ceilLogLifts p * (∑ σ ∈ placesInducing Λ,
+          (lowColumnCount D.columnCount (D.n (j + 1)) σ : ℝ)) +
+        D.liftDiagramLoss p j ∅ -
+        (#(D.aPlaces ∩ placesInducing Λ) * (D.a / D.x₁) + D.gain p / D.m)) := by
+      refine sum_le_sum fun j hj ↦ ?_
+      have h_bound := le_divisibilityBound_sub_liftDiagramLoss (mem_range.1 hj)
+        hΛ.isSmallNonsplit (placesInducing Λ)
+      have h_diagram : D.liftDiagramLoss p j (placesInducing Λ) = D.liftDiagramLoss p j ∅ := by
+        simp [liftDiagramLoss, diagramComparisonLoss, h_ne]
+      rw [hΛ.collisionSum_placesInducing_eq_zero, h_diagram, piPrimeValuation_of_ne h_ne] at h_bound
+      simp only [neighborLiftGaugeExponent, Nat.cast_sum]
+      linarith
+    _ = _ := by
+      simp only [sum_sub_distrib, sum_add_distrib, sum_const, card_range, nsmul_eq_mul,
+        chainDiagramLoss, markedNeighborLoss]
+      rw [mul_div_cancel₀ _ hm]
+      ring
 
 open scoped Pointwise in
-/-- Let `Ψ` be a chain datum for the twist `ϑ`, with `p` prime to the norm of the level of `ϑ`. Let
-`Λ` be a full mark: a set of primes above the exceptional non-split prime `p < x₁`, disjoint from
-its conjugate and induced by a-places, that contains the prime of each a-place or its conjugate. Let
-`Y` be the product over `l ∈ Λ` of the Hecke operators at `l` scaled by
-`p ^ heckeScalingExponent l`, `M` the module of integral source forms over the ring `embValRing` of
-complex numbers that are `p`-integral under `ιₚ`, and `j_p = collisionExponent p = ⌈2 m f a / p⌉`.
-
-The composite lift passes a source form through `m` theta lifts with the glued tensor of `Ψ` as data
-and restricts the result from `X_m` to `Y_m`. For a source form in `Y ^ m M + p ^ j_p M` it has
-valuation at least `gain p - 2 * loss p`. -/
+/-- On the source module `Y ^ m M + p ^ j_p M`, the composite lift has gauge at most
+`p ^ (chainDiagramLoss p + max 0 (markedNeighborLoss Λ) - gain p)` when `p` is prime
+to the twist modulus norm `ϑ.normQ`.
+The module `M` consists of source forms integral at the embedding `ιₚ`, and
+`j_p = collisionExponent p = ⌈2 m f a / p⌉`. The operator `Y` is the product of the
+Hecke operators at the full mark `Λ`, scaled at each `l ∈ Λ` by `p ^ heckeScalingExponent l`.
+A full mark at `p < x₁` is disjoint from its conjugate, consists of primes induced by a-places,
+and contains the prime of each a-place or its conjugate. The chain datum `Ψ` gives the glued
+tensor for the `m` theta lifts, followed by restriction from `X_m` to `Y_m`. -/
 lemma IsChainDatum.gaugeLe_compositeLift_of_isFullMark (hΨ : IsChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ) (hΛ : D.IsFullMark Λ) {φ : D.SourceForm}
     (hφ : φ ∈ D.IntegralSourceForm.map (hΛ.scaledHeckeOperatorProduct ^ D.m) ⊔
       (p : embValRing) ^ D.collisionExponent p • D.IntegralSourceForm) :
-    GaugeLe 1 (p ^ (2 * D.loss p - D.gain p)) (compositeLift ϑ Ψ φ) := by
-  have h_loss : 0 ≤ D.loss p := le_trans (by positivity) (D.le_loss p)
+    GaugeLe 1 (p ^ (D.chainDiagramLoss p + max 0 (D.markedNeighborLoss Λ) - D.gain p))
+      (compositeLift ϑ Ψ φ) := by
   obtain ⟨hΨ', h_eq⟩ := hΨ.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq
-  obtain ⟨u, hu, v, hv, rfl⟩ : ∃ u ∈ D.IntegralSourceForm, ∃ v ∈ D.IntegralSourceForm,
-      (hΛ.scaledHeckeOperatorProduct ^ D.m) u +
-        (p : ℂ) ^ D.collisionExponent p • v = φ := by
-    obtain ⟨_, ⟨u, hu, rfl⟩, _, ⟨v, hv, rfl⟩, h_sum⟩ := mem_sup.1 hφ
-    exact ⟨u, hu, v, hv, h_sum⟩
+  obtain ⟨_, ⟨u, hu, rfl⟩, _, ⟨v, hv, rfl⟩, rfl⟩ := mem_sup.1 hφ
   rw [h_eq, map_add]
-  exact (hΨ'.gaugeLe_restrictedChain_of_isFullMark hQ hu hΛ).add
-    ((hΨ'.gaugeLe_pow_collisionExponent_smul hQ hv hΛ.isSmallNonsplit).rpow_mono (by linarith))
+  exact ((hΨ'.gaugeLe_restrictedChain_of_isFullMark hQ hu hΛ).rpow_mono
+    (by linarith [le_max_right 0 (D.markedNeighborLoss Λ)])).add
+    ((hΨ'.gaugeLe_pow_collisionExponent_smul hQ hv hΛ.isSmallNonsplit).rpow_mono
+      (by linarith [le_max_left 0 (D.markedNeighborLoss Λ)]))
 
 end FixedPrime
 

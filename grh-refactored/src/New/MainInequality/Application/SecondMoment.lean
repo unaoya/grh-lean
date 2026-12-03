@@ -8,7 +8,7 @@ public import Lib.Adelic.TraceFormula.CuspidalType
 public import New.ThetaLift.SingleLifts.LiftHeckePolynomials
 public import New.BesselPoincare.NearIsometry
 public import New.ThetaLift.SingleLifts.ParamWOrdering
-public import New.PoincareMap.SecondMoment
+public import KeyTheorems.PoincareMap.SecondMoment
 
 /-!
 # Target dimension and the second moment of Poincaré translates
@@ -18,21 +18,23 @@ The principal-level dimension bound cancels the mass and degree in the second mo
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
 section TargetDimension
 
-/-- **Dimension of the target.** For admissible data `D`, the dimension `D.targetDim` of the space
-of good forms on `Y₀` is at most `#Ḡ · deg · mass_r`. -/
+/-- The dimension of the good forms on `Y₀` is at most the order of `D.chosenGL` times
+the formal degree product `D.filling.besselDegree` and the mass `mass D.E D.r`. -/
 theorem targetDim_le_card_mul_besselDegree_mul_mass :
     D.targetDim ≤ Nat.card D.chosenGL * D.filling.besselDegree * mass D.E D.r := by
   -- The target has the dimension of the good forms on `D.spaceW D.m`, which are among the forms
   -- of principal level there.
   have h_wt := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
-  set κ := Exchange.regularParameterColumns D.paramW
-  set e := Exchange.regularParameterDetExp D.paramW
   -- both degrees are given by Weyl's dimension formula
   have h_deg : ∏ v, (toHCParam 1 (D.paramW v)).formalDegree = D.filling.besselDegree := by
     simp [BesselSeriesData.besselDegree, (D.filling_fits.isDiscreteSeriesBessel _).deg_eq,

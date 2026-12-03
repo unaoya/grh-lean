@@ -74,8 +74,8 @@ section Stages
 variable (ϑ : D.TameChar) (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
   (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
 
-/-- The datum of lift `k + 1` (`New.Data.datumY`) moved by the outer variable `g_k = (ξ k, y k)`,
-which acts on `Y_k`. -/
+/-- The datum of lift `k + 1` after the twisted Weil action of `((ξ k, y k), 1)`.
+The outer point acts on `Y_k` and the identity acts on `Y_{k+1}`. -/
 noncomputable def movedDatum (k : ℕ) : 𝒮 ((D.spaceY k).hom (D.spaceY (k + 1))) :=
   twistedPairWeil (rankTwist (D.chainChar ϑ (k + 1))) ((ξ k, y k), 1) (datumY ϑ k)
 
@@ -132,8 +132,8 @@ lemma unfoldStageOn_update {l : ℕ} (a : GInf D.E (D.signsY l)) (b : Gf D.E (D.
   induction k with
   | zero => rfl
   | succ k ih =>
-    simp only [unfoldStageOn, movedDatum, ih _ (by omega), update_of_ne hkl.ne,
-      update_of_ne (by omega : k ≠ l)]
+    have h_prev : k < l := (Nat.lt_succ_self k).trans hkl
+    simp only [unfoldStageOn, movedDatum, ih _ h_prev, update_of_ne hkl.ne, update_of_ne h_prev.ne]
 
 /-- The function `𝒲_{k+1}` (`unfoldStage`) depends only on the outer variables `g_j = (ξ j, y j)`
 for `j ≤ k`: changing `ξ` and `y` at an index `l > k` does not change it. -/
@@ -150,7 +150,8 @@ lemma isEquivariant_unfoldStageOn (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
     (D.gradingY k hk).IsEquivariant (unfoldStageOn ϑ t φ ξ y k hk) := by
   induction k with
   | zero => exact (D.gradingY 0).isEquivariant_sourceFn (by simp) t φ.1
-  | succ k ih => exact isEquivariant_unfoldStep (ih (by omega)) rfl (ξ (k + 1), y (k + 1))
+  | succ k ih =>
+    exact isEquivariant_unfoldStep (ih ((Nat.le_succ k).trans hk)) rfl (ξ (k + 1), y (k + 1))
 
 section
 

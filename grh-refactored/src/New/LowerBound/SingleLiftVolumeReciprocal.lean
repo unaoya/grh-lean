@@ -44,6 +44,12 @@ cusp forms and special values of their zeta functions, 1981.
 
 @[expose] public section
 
+open GoodTwists
+
+open Exchange
+
+open ProductFormula
+
 namespace New.Data
 
 open Matrix NumberField Function ComplexConjugate IsAlgClosed Module Real Finset DescentPair Rows

@@ -3,7 +3,7 @@ module
 public import New.YoungDiagram.Grids.CornerCounts
 public import Lib.Weil.DualPair.Flip
 public import New.LowerBound.GridPaths.Paths
-public import New.Exchange.Squares.SquareLaw
+public import KeyTheorems.Exchange.Squares.SquareLaw
 public import New.YoungDiagram.General.DeterminantProducts.StackedDeterminant
 public import New.LowerBound.ComparisonGeometry.ComparisonData
 public import New.AutomorphicForm.Levels.ExchangeModuli
@@ -43,7 +43,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -93,6 +93,8 @@ Notions from other files:
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 
@@ -246,8 +248,32 @@ abbrev gridTamePart : ∀ w : New.FinPlace D.E, MulChar (ResField w) ℂ :=
   D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1)
 
 /-- The order of the general linear group of the node `(0, n)` modulo `triangleModulus z ϑ`. -/
-abbrev triangleGLCard (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) : ℕ :=
+def triangleGLCard (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) : ℕ :=
   card (GL (D.GridIndex z 0 n) (D.triangleModulus z ϑ).ResidueRing)
+
+/-- The triangle weight is the cardinality of the finite general linear group. -/
+lemma triangleGLCard_eq_card (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) :
+    triangleGLCard z ϑ n = card (GL (D.GridIndex z 0 n) (D.triangleModulus z ϑ).ResidueRing) :=
+  rfl
+
+/-- The triangle weight is positive since the general linear group contains the identity. -/
+lemma triangleGLCard_pos (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) :
+    0 < triangleGLCard z ϑ n :=
+  Fintype.card_pos
+
+instance instNeZeroTriangleGLCard (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) :
+    NeZero (triangleGLCard z ϑ n) :=
+  ⟨(triangleGLCard_pos z ϑ n).ne'⟩
+
+/-- The triangle weight is nonzero as a coefficient in a complex pairing. -/
+lemma triangleGLCard_cast_ne_zero (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) :
+    (triangleGLCard z ϑ n : ℂ) ≠ 0 :=
+  Nat.cast_ne_zero.2 (NeZero.ne _)
+
+/-- On the grid of the `Y_n`, the weight is the index of the principal level. -/
+lemma triangleGLCard_false_eq_stdLevelIndex (ϑ : D.MFoldTwist) (n : ℕ) :
+    triangleGLCard false ϑ n = stdLevelIndex (D.levelY ϑ n) :=
+  LevelPlaces.card_GL_levelModulus (D.Y n) (D.levelPlaces ϑ)
 
 /-- The nodes of the two grids: `(false, i, j)` is the space `Y^i_j` of grid `Y`, and
 `(true, i, j)` is the space `Ỹ^j_i` of grid `Ỹ`. -/
@@ -354,7 +380,7 @@ lemma gridSpace_subdiagEquiv (D : Data P) (j : ℕ) : D.gridSpace 0 true j (j + 
 /-! ### Transposed lifts and lifts -/
 
 /-- The transposed lift, from forms at `(0, b + 1)` to forms at `(0, b)` of grid z, with the datum
-`New.Exchange.pointDatum` (the indicator of the inclusion matrix), times the cardinality
+`Exchange.pointDatum` (the indicator of the inclusion matrix), times the cardinality
 `triangleGLCard z ϑ b`. -/
 def pointTransposedLift (z : Bool) (b : ℕ) : D.GridForm z 0 (b + 1) →ₗ[ℂ] D.GridForm z 0 b :=
   (triangleGLCard z ϑ b : ℂ) •
@@ -369,9 +395,8 @@ conjugate forms from `Y_m` to `Y_b` in grid `Y`, and forms from `Ỹ^m_0` to `�
 def transposedChain (z : Bool) (b : ℕ) : D.GridForm z 0 D.m →ₗ[ℂ] D.GridForm z 0 b :=
   if b < D.m then
     pointTransposedLift ϑ z b ∘ₗ transposedChain z (b + 1)
-  else if h : D.m = b then by
-    subst h
-    exact LinearMap.id
+  else if h : D.m = b then
+    h ▸ (LinearMap.id : D.GridForm z 0 D.m →ₗ[ℂ] D.GridForm z 0 D.m)
   else
     0
 
@@ -767,11 +792,15 @@ lemma card_tuplesOn_le
   exact card_matrix_le_edgeMatrixCountBound hq hp
 
 /-- The edge from `(a, b)` to `(a, b + 1)` in the grid `z`: the vertical edge `Y^a_b → Y^a_(b+1)`
-or the horizontal edge `Ỹ^b_a → Ỹ^(b+1)_a`. -/
+or the horizontal edge `Ỹ^b_a → Ỹ^(b+1)_a`.
+The matrix in `EdgeTuple` for this edge has rows at `(z, a, b + 1)` and columns at `(z, a, b)`.
+The abbreviation lets `GridPath.formMap` use this matrix in `transposedMove` directly. -/
 abbrev columnEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a, b + 1)
 
 /-- The edge from `(a, b)` to `(a + 1, b)` in the grid `z`: the horizontal edge `Y^a_b → Y^(a+1)_b`
-or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`. -/
+or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`.
+The matrix in `EdgeTuple` for this edge has rows at `(z, a + 1, b)` and columns at `(z, a, b)`.
+The abbreviation lets `GridPath.formMap` use this matrix in `liftMove` directly. -/
 abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a + 1, b)
 
 end Data
@@ -896,7 +925,7 @@ lemma card_tuplesOn_edges_le (Γ : TwoGridPath D.m) :
 second form is translated by a real point `g` of `U(Ỹ^j_j)` and, on the added line, by the `j`-th
 power of `New.Modulus.flipScalar`, the finite idele `ū / u` with `u` a fixed multiple of the chosen
 idele generating `𝔪 = gridModulus ϑ`. -/
-@[simp] def diagonalPeriodForm (ϑ : D.MFoldTwist) {j : ℕ} (h : j ≤ D.m)
+def diagonalPeriodForm (ϑ : D.MFoldTwist) {j : ℕ} (h : j ≤ D.m)
     (g : GInf D.E (D.gridSigns true 0 j j)) :
     D.GridForm false j j →ₗ[ℂ] D.GridForm true j j →ₗ[ℂ] ℂ :=
   periodPairing (isConjKernelPair_gridKernel ⟨h, h⟩)
@@ -909,6 +938,18 @@ idele generating `𝔪 = gridModulus ϑ`. -/
       -- constant factor to the height of the orthogonal sum
       height_le := ⟨_, fun _ ↦ gridSpace_diag h ▸ (height_reindex ..).trans_le (height_sum_le ..)⟩ }
     g
+
+open MeasureTheory in
+/-- Evaluate the diagonal period as the integral of the two forms after the prescribed translation. -/
+lemma diagonalPeriodForm_apply (ϑ : D.MFoldTwist) {j : ℕ} (h : j ≤ D.m)
+    (g : GInf D.E (D.gridSigns true 0 j j))
+    (y : D.GridForm false j j) (φ : D.GridForm true j j) :
+    diagonalPeriodForm ϑ h g y φ =
+      ∫ x : G D.E (D.gridSigns false 0 j j), y.1 x *
+        φ.1 (G.reindex (D.gridDiagEquiv j) (D.sumElim_gridSigns_comp_gridDiagEquiv_symm h)
+          (.sum (x, 1, (gridModulus ϑ).flipScalar ^ j)) * (g, 1))
+        ∂(D.gridSpace 0 false j j).quotMeasure := by
+  simp [diagonalPeriodForm, periodPairing]
 
 variable (D) in
 /-- A twist, a conjugate form on `Y_m` and a form on `Ỹ^m_0`, of any levels. -/

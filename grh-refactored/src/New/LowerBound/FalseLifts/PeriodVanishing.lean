@@ -13,6 +13,12 @@ apply to point forms and to the second block of a divided lattice.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
+open FiniteGL
+
 section MemberOrthogonality
 
 namespace New.Rows
@@ -63,7 +69,8 @@ lemma kernelVector_mul_stdLevel_eq_self (b : AutChar E) (𝔪 : Modulus E)
     kernelVector O b 𝔪 Ψ κ g (h * k) = kernelVector O b 𝔪 Ψ κ g h := by
   have hΨk (T : Matrix l r 𝔪.ResidueRing) : Ψ ((𝔪.reductionGL k).val⁻¹ * T) = Ψ T := by
     simpa [-map_mul] using hΨ T
-  simp +unfoldPartialApp [kernelVector, modKernel_mul_stdLevel_right, hΨk]
+  funext i
+  simp [kernelVector_apply, modKernel_mul_stdLevel_right, hΨk]
 
 open scoped Classical in
 /-- The case of `stdClassSum_gramForm_eq_zero` in which `ϑ h` is `kernelVector O b 𝔪 Ψ κ g h`, the
@@ -330,30 +337,32 @@ lemma DividedSplitting.algFormRep_conj_block_eq_self {z : r ↪ l} (V : DividedS
     h_fixY
 
 open scoped Classical in
-/-- Slices of false lifts are orthogonal to theta kernels. Let `O` be a descent pair `(W, I_n)`, and
+/-- For `η_h = star (kernelVector … g h)`, the class sum of
+`h ↦ ⟪V.productForm L (x, h) y η_h, Ξ⟫` at `principalLevel l ϖSq` is zero.
+
+Let `O` be a descent pair `(W, I_n)`, and
 let `V` split `I_n = I_N ⊕ I_l` with the indices of `W` and those of a further index type `ι`
 embedded in `N`. Let `L` be a divided lattice `γ 𝒪ⁿ`, with `γ = L.point` supported at the chosen
 places. Let the archimedean parameter `l₀` on `W` correspond to that on `I_n` (`O.FitsParams`), and
 let the residue characters `O.tamePart` be nontrivial at the twist places. Let the form `Ξ` on
 `U(I_n)` be killed by the hyperplane sums at the chosen places, by the theta descent to `W` and by
 the Hecke polynomial at the number `O.liftHeckeRoot w`, for a split place `w` off the level, and let
-`2 #r + 2 #N + 3 < #n`. Let `ϖ` generate the square of the product of the chosen places. The product
+`2 #r + 2 #N + 3 < #n`. Let `ϖSq` be an integer generator of `O.chosenModulusSq.ideal`. The product
 form `V.productForm L (x, h) y η` is supported on the class of `(x, h) γ`, with value the Cartan
 product of `y`, of weight `O.colsPlus`, and `η`, of weight `O.colsMinus`. Take for `η` the conjugate
 of `kernelVector … g h`, the vector of the conjugate theta kernels at `(g, h)` of the pair `W, I_l`
-with any datum `Ψ` modulo `ϖ`. Then the class sum over `h`, at the principal level `ϖ` of `U(I_l)`,
-of the inner product of this form with `Ξ` is zero. -/
+with any datum `Ψ` modulo `ϖSq`. -/
 lemma DividedSplitting.stdClassSum_inner_productForm_eq_zero {z : r ↪ l}
     (V : DividedSplitting N l ι O z) (hO_fits : O.FitsParams l₀)
     (h_twist : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) ≠ 1) {Ξ : O.FormV}
     (h_reflect : O.HyperplaneSumsAnnihilate Ξ) (hθ : O.normalizedDescent Ξ = 0)
     {w : FinPlace E} {hw : star w ≠ w} {hw_off : w ∉ O.places.conjClosure}
     (h_hecke : O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) Ξ = 0)
-    (h_rank : 2 * card r + 2 * card N + 3 < card n) {ϖ : RingOfIntegers E} [Fact (ϖ ≠ 0)]
-    (hϖ : O.chosenModulusSq.ideal = Ideal.span {ϖ}) (L : DividedLattice O)
+    (h_rank : 2 * card r + 2 * card N + 3 < card n) {ϖSq : RingOfIntegers E} [Fact (ϖSq ≠ 0)]
+    (h_generator : O.chosenModulusSq.ideal = Ideal.span {ϖSq}) (L : DividedLattice O)
     (x : Gf E N) (y : WeylIndex N O.colsPlus → ℂ) (b : AutChar E)
     (Ψ : Matrix l r O.chosenModulusSq.ResidueRing → ℂ) (g : G E O.signs) :
-    stdClassSum (principalLevel l ϖ) (fun h : Gf E l ↦ inner ℂ (V.productForm L (x, h) y
+    stdClassSum (principalLevel l ϖSq) (fun h : Gf E l ↦ inner ℂ (V.productForm L (x, h) y
       (star (kernelVector O b O.chosenModulusSq Ψ O.colsMinus g h))) Ξ) = 0 := by
   -- Apply the vanishing of periods to the conjugate-linear map `ζ ↦ y · conj ζ` and the point `γ`.
   let C : (WeylIndex l O.colsMinus → ℂ) →ₗ⋆[ℂ] WeylIndex n O.columnCount → ℂ :=
@@ -388,9 +397,9 @@ lemma DividedSplitting.stdClassSum_inner_productForm_eq_zero {z : r ↪ l}
   refine stdClassSum_gramForm_kernelVector_eq_zero hO_fits h_twist h_reflect hθ h_hecke h_rank V.ε
     C (fun u ζ ↦ hC _ u ζ fun _ ↦ rfl) b (by simp [places_levelModulus_false]) g x
     (supportedOn_mono (by simp) L.mem_supportedOn)
-    (fun k hk ↦ by simp [(Modulus.mem_principalLevel_iff hϖ k).1 hk]) fun k hk ↦ ?_
+    (fun k hk ↦ by simp [(Modulus.mem_principalLevel_iff h_generator k).1 hk]) fun k hk ↦ ?_
   lift k to stdLevel E l using principalLevel_le_stdLevel hk
-  exact V.algFormRep_conj_block_eq_self L k ((Modulus.mem_principalLevel_iff hϖ k).1 hk)
+  exact V.algFormRep_conj_block_eq_self L k ((Modulus.mem_principalLevel_iff h_generator k).1 hk)
 
 end New.Rows
 

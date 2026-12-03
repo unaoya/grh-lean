@@ -57,6 +57,6 @@
 | `decreasingPositionEquiv_spec` | DiscreteSeries.UnitaryLieActions.SchurOrthogonality | 5 | `decreasingPosition_paramV` | For an injective vector, the decreasing position of an index is its position under `decreasingPositionEquiv`. |
 | `hcParameter_strictAnti` | Adelic.AutomorphicForms.SmoothAlgebraicForms | 5 | `decreasingPosition_paramV` |  |
 | `mem_blockDiagAlg_one` | DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors | 5 | `realPairWeil_one_polyVector` | For the constant signs `1` there is one block, so every matrix is block diagonal. |
-| `Exchange.negCount_one_and_neg_one` | DiscreteSeries.HarishChandra.Parameters | 4 | `charW_hasWeight`、`fitsParams_descentPair`、`map_pairWeilFinite_blockDatum` |  |
+| `Exchange.negCount_one_and_neg_one` | DiscreteSeries.HarishChandra.Parameters | 4 | `charW_hasWeight`、`descentPair_charW_eq_one`、`fitsParams_descentPair` |  |
 | `HCParam.HasGap.injective` | DiscreteSeries.HarishChandra.Parameters | 3 | `isJointHighest_productOfMinors` |  |
 

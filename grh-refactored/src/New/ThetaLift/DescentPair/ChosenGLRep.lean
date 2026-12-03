@@ -10,6 +10,8 @@ Block matrix identities and the action of chosen general-linear representatives 
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New
@@ -82,28 +84,29 @@ lemma smul_chosenGLRep_eq_apply_of_triangular {V : Type*} [AddCommGroup V] [Modu
   let σ : ∀ j, GL n (ResField (O.placeAt j)) :=
     firstBlockHom O.toLevelPlaces O.incl fun i ↦ s (.inl i)
   have h_twist (i : O.TwistIndex) : (σ⁻¹ * τ) (.inr i) = τ (.inr i) := by
-    rw [Pi.mul_apply, Pi.inv_apply, show σ (.inr i) = 1 from rfl, inv_one, one_mul]
+    have h_identity : σ (.inr i) = 1 :=
+      firstBlockHom_apply_inr O.toLevelPlaces O.incl (fun j ↦ s (.inl j)) i
+    rw [Pi.mul_apply, Pi.inv_apply, h_identity, inv_one, one_mul]
   have h_level : σ⁻¹ * τ ∈ descentResidueLevel O.toLevelPlaces O.incl := by
-    rintro (i | i) -
+    refine (mem_descentResidueLevel_iff O.toLevelPlaces O.incl).2 ⟨fun i ↦ ?_, fun i ↦ ?_⟩
     · -- At a chosen place both `τ` and `σ` send `(1, 0)ᵀ` to its product with `s`.
       let e : Matrix n r (ResField (O.placeAt (.inl i))) := inclMatrix _ O.incl
       have h_eq : (τ (.inl i)).val * e = (σ (.inl i)).val * e :=
         (h_upper i).trans (extendGL_mul_inclMatrix O.incl (s (.inl i))).symm
       have h_fix : (σ (.inl i))⁻¹.val * (τ (.inl i)).val * e = e := by
         rw [Matrix.mul_assoc, h_eq, ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul]
-      exact mem_stabilizer_col_iff.2 h_fix
+      exact h_fix
     · rw [h_twist]
       exact (mem_rangeParabolic_iff O.incl).2 fun a b hb ↦
         apply_eq_zero_of_transpose_mul_inclMatrix (h_lower i) a hb
   let k₀ : stdLevel E n := liftResidue σ
   let c : ℂ := ∏ i : O.TwistIndex, (O.tamePart (O.placeAt (.inr i)))⁻¹ (s (.inr i)).val.det
   have h_char : O.residueLevelChar ⟨σ⁻¹ * τ, h_level⟩ = c := by
+    rw [residueLevelChar_apply]
     refine prod_congr rfl fun i _ ↦ ?_
     have h_first : (τ (.inr i)).val.submatrix O.incl O.incl = (s (.inr i)).val :=
       submatrix_eq_of_transpose_mul_inclMatrix (h_lower i)
-    change (O.tamePart (O.placeAt (.inr i)))⁻¹
-      (((σ⁻¹ * τ) (.inr i)).val.submatrix O.incl O.incl).det = _
-    rw [h_twist, h_first]
+    simp only [h_twist, h_first, Pi.inv_apply]
   have h_act : π (k₀⁻¹ * k).val y = O.residueLevelChar ⟨σ⁻¹ * τ, h_level⟩ • y.val :=
     levelSpace_levelOf_apply y.prop _ _ (by simp [k₀, τ, reduceFamily_liftResidue])
   -- The factors at the chosen places cancel the scalar `d` in the definition of `chosenGLRep`.

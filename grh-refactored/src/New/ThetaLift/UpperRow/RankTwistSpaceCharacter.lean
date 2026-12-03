@@ -13,6 +13,8 @@ In the ranks of the upper lift, the rank twist followed by the space character g
 
 @[expose] public section
 
+open Exchange
+
 namespace New.Data
 
 variable {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ)

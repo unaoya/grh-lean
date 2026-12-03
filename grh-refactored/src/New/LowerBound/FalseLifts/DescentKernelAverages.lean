@@ -10,6 +10,10 @@ Theta pairings with residue data, their equivariance, and the hyperplane sums on
 
 @[expose] public section
 
+open PoincareMap
+
+open FiniteGL
+
 noncomputable section
 
 namespace New

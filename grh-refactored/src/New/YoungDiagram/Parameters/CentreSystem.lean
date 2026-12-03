@@ -12,12 +12,14 @@ of centres outside B that are down and above it or up and below it. The paramete
 lowered by ½ or by 0, as the parity of the rank requires. Everything is at one infinite place, and
 entries are doubled.
 
-* `New.CentreSystem`, `New.CentreSystem.IsSeparated`, `New.CentreSystem.IsParam`: the data, the
-  conditions on parities and distances, and the parameter λ_B on a space with these signs, up to a
+* `New.CentreSystem`, `New.CentreSystem.IsSeparated`, `New.CentreSystem.HasBlockEntriesAndSigns`:
+  the data, the conditions on parities and distances, and the parameter λ_B on a space with
+  these signs, up to a
   common sign σ.
-* `New.CentreSystem.IsParam.isBlockRule_insert_of_down`,
-  `New.CentreSystem.IsParam.isBlockRule_neg_insert_of_up`: the parameters before and after the
-  insertion of a block correspond (`New.IsBlockRule`): the parameters themselves for a down centre,
+* `New.CentreSystem.HasBlockEntriesAndSigns.isBlockRule_insert_of_down`,
+  `New.CentreSystem.HasBlockEntriesAndSigns.isBlockRule_neg_insert_of_up`: the parameters before
+  and after the insertion of a block correspond (`New.IsBlockRule`): the parameters themselves
+  for a down centre,
   their negatives for an up centre.
 
 Notions from other files:
@@ -71,17 +73,18 @@ def rank (B : Finset ι) : ℕ := #X.stem + ∑ c ∈ B, X.length c
 def lowering (B : Finset ι) : ℤ := if Odd #X.stem ∧ Odd #B then 1 else 0
 
 /-- For a doubled entry `y`, an up centre `c` counts if `2 * centre c < y`, and a down
-centre counts if `y < 2 * centre c`. Neither counts at equality. -/
-def CountsFor (c : ι) (y : ℤ) : Prop :=
+centre counts if `y < 2 * centre c`. Neither counts at equality. The former name
+`CountsFor` described the contribution of this centre to the sign. -/
+def IsBeyondOrientedCentre (c : ι) (y : ℤ) : Prop :=
   if X.isUp c then 2 * X.centre c < y else y < 2 * X.centre c
 
-instance (c : ι) (y : ℤ) : Decidable (X.CountsFor c y) := by
-  unfold CountsFor
+instance (c : ι) (y : ℤ) : Decidable (X.IsBeyondOrientedCentre c y) := by
+  unfold IsBeyondOrientedCentre
   infer_instance
 
 /-- The sign of the doubled entry y of λ⁺_B: it is −1 exactly if an odd number of the centres
 outside B count for y. -/
-def sign (B : Finset ι) (y : ℤ) : ℤˣ := (-1) ^ #{c ∈ X.centres \ B | X.CountsFor c y}
+def sign (B : Finset ι) (y : ℤ) : ℤˣ := (-1) ^ #{c ∈ X.centres \ B | X.IsBeyondOrientedCentre c y}
 
 /-- Each block length has the parity of the stem cardinality, and a doubled stem entry has
 the opposite parity. For a centre `c` of length `l_c` and every doubled entry `y` in the stem
@@ -98,9 +101,10 @@ structure IsSeparated (h : ℕ) : Prop where
     ∀ y ∈ X.block c', (h + X.length c : ℤ) ≤ |y - 2 * X.centre c|
 
 /-- The vector l lists 2λ_B on a space of rank n_B, whose signs are those of the entries of λ⁺_B
-times the common sign σ. -/
-structure IsParam (B : Finset ι) (σ : ℤˣ) {n : Type} [Fintype n] {s : n → ℤˣ} (l : HCParam s) :
-    Prop where
+times the common sign σ. The former name `IsParam` said that `l` is the parameter
+attached to this choice of blocks. -/
+structure HasBlockEntriesAndSigns (B : Finset ι) (σ : ℤˣ)
+    {n : Type} [Fintype n] {s : n → ℤˣ} (l : HCParam s) : Prop where
   /-- The space has rank n_B. -/
   card_eq : card n = X.rank B
   /-- Before the lowering the entries are those of λ⁺_B. -/
@@ -130,7 +134,8 @@ lemma rank_insert (hcB : c ∉ B) : X.rank (insert c B) = X.rank B + X.length c 
 /-- Inserting the block of a centre c outside B changes the sign of the doubled entry y exactly if
 c counts for y (it is down and above y/2, or up and below y/2). -/
 lemma sign_eq_ite_sign_insert (hc : c ∈ X.centres) (hcB : c ∉ B) :
-    X.sign B y = if X.CountsFor c y then -X.sign (insert c B) y else X.sign (insert c B) y := by
+    X.sign B y =
+      if X.IsBeyondOrientedCentre c y then -X.sign (insert c B) y else X.sign (insert c B) y := by
   have h_missing : X.centres \ B = insert c (X.centres \ insert c B) := by
     rw [sdiff_insert, insert_erase (mem_sdiff.2 ⟨hc, hcB⟩)]
   rw [sign, sign, h_missing, filter_insert]
@@ -202,21 +207,24 @@ variable {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {t : n' → �
   {l : HCParam s} {l' : HCParam t} {σ : ℤˣ}
 
 /-- If l lists 2λ_B, each of its entries becomes an entry of 2λ⁺_B when the lowering is added. -/
-lemma IsParam.add_lowering_mem (hl : X.IsParam B σ l) (x : n) :
+lemma HasBlockEntriesAndSigns.add_lowering_mem (hl : X.HasBlockEntriesAndSigns B σ l) (x : n) :
     l x + X.lowering B ∈ X.entries B := by
   simp [← hl.image_eq]
 
 /-- If l lists 2λ_B on the space with signs s and common sign σ, then it lists 2λ_B on the opposite
 space, with signs −s and common sign −σ (`toHCParam (-s) l` is l, read for the signs −s). -/
-lemma IsParam.neg_signs (hl : X.IsParam B σ l) : X.IsParam B (-σ) (toHCParam (-s) l) where
+lemma HasBlockEntriesAndSigns.neg_signs (hl : X.HasBlockEntriesAndSigns B σ l) :
+    X.HasBlockEntriesAndSigns B (-σ) (toHCParam (-s) l) where
   card_eq := hl.card_eq
   image_eq := hl.image_eq
   sign_eq x := by rw [Pi.neg_apply, hl.sign_eq, neg_mul]
 
 /-- Coordinates counted by the same centres outside B have the same sign. -/
-lemma IsParam.sign_eq_of_countsFor_iff (hl : X.IsParam B σ l) {x x' : n}
+lemma HasBlockEntriesAndSigns.sign_eq_of_beyondOrientedCentre_iff
+    (hl : X.HasBlockEntriesAndSigns B σ l) {x x' : n}
     (h_same : ∀ c ∈ X.centres \ B,
-      X.CountsFor c (l x + X.lowering B) ↔ X.CountsFor c (l x' + X.lowering B)) :
+      X.IsBeyondOrientedCentre c (l x + X.lowering B) ↔
+        X.IsBeyondOrientedCentre c (l x' + X.lowering B)) :
     s x = s x' := by
   rw [hl.sign_eq, hl.sign_eq, sign, sign, filter_congr h_same]
 
@@ -225,7 +233,8 @@ rank n: λ_B consists of the stem and the blocks of the centres in B, lowered by
 sign of a coordinate is σ times −1 to the number of centres outside B that count for its entry.
 Then l has gap h: its entries are distinct and congruent to n − 1 mod 2, and the entries of λ_B at
 coordinates of opposite signs are at least h apart. -/
-theorem IsParam.hasGap (hl : X.IsParam B σ l) (hX : X.IsSeparated h) (hB : B ⊆ X.centres) :
+theorem HasBlockEntriesAndSigns.hasGap (hl : X.HasBlockEntriesAndSigns B σ l)
+    (hX : X.IsSeparated h) (hB : B ⊆ X.centres) :
     l.HasGap h where
   injective := by
     have h_inj : Set.InjOn (fun x : n ↦ l x + X.lowering B) (univ : Finset n) := by
@@ -239,13 +248,13 @@ theorem IsParam.hasGap (hl : X.IsParam B σ l) (hX : X.IsSeparated h) (hB : B �
     grind
   gap x x' h_sign_ne := by
     by_contra! h_near
-    apply h_sign_ne (hl.sign_eq_of_countsFor_iff ?_)
+    apply h_sign_ne (hl.sign_eq_of_beyondOrientedCentre_iff ?_)
     intro c hc_mem
     obtain ⟨hc, hcB⟩ := mem_sdiff.1 hc_mem
     have h_far (z : n) : (h + X.length c : ℤ) ≤ |l z + X.lowering B - 2 * X.centre c| :=
       hX.add_length_le_abs_sub_two_mul_centre hB hc hcB (hl.add_lowering_mem z)
     -- The two entries lie on opposite sides of c, and both are far from it.
-    grind [CountsFor, h_far x, h_far x']
+    grind [IsBeyondOrientedCentre, h_far x, h_far x']
 
 /-- In a separated system let c be a centre outside B, and B' = B ∪ {c}. The lowering of either set
 is the rank of the other mod 2: that for B is n_B' mod 2, and that for B' is n_B mod 2. So raising
@@ -261,24 +270,26 @@ lemma IsSeparated.lowering_eq_rank_emod_two (hX : X.IsSeparated h) (hB : B ⊆ X
 
 /-- If l lists 2λ_B and l' lists 2λ_B', for a centre c outside B and B' = B ∪ {c}, then the rank of
 the space of l is at most that of the space of l'. -/
-lemma IsParam.card_le_card_insert (hl : X.IsParam B σ l) (hl' : X.IsParam (insert c B) σ l')
+lemma HasBlockEntriesAndSigns.card_le_card_insert (hl : X.HasBlockEntriesAndSigns B σ l)
+    (hl' : X.HasBlockEntriesAndSigns (insert c B) σ l')
     (hcB : c ∉ B) : card n ≤ card n' := by
   simp [hl.card_eq, hl'.card_eq, rank_insert hcB]
 
-/-- Let l and l' list 2λ_B and 2λ_B' (`X.IsParam`, common sign `σ`) with coordinate signs `s` and
+/-- Let l and l' list 2λ_B and 2λ_B' (`X.HasBlockEntriesAndSigns`, common sign `σ`) with
+coordinate signs `s` and
 `t`. Here X is separated with bound h (`X.IsSeparated h`), and B' = B ∪ {c} for a centre
 c ∈ `X.centres` outside B ⊆ `X.centres`. Raise each entry of l by `card n'` % 2 and each entry of l'
 by `card n` % 2. Then the raised entries of l' are those of l together with
 `centredBlock (X.centre c) (card n' - card n)`. Take coordinates x of l and r of l' with equal
-raised entries. Then `s x ≠ t r` exactly if `X.CountsFor c` holds for that entry. -/
-lemma IsParam.image_eq_union_and_sign_ne_iff (hl : X.IsParam B σ l)
-    (hl' : X.IsParam (insert c B) σ l') (hX : X.IsSeparated h) (hB : B ⊆ X.centres)
+raised entries. Then `s x ≠ t r` exactly if `X.IsBeyondOrientedCentre c` holds for that entry. -/
+lemma HasBlockEntriesAndSigns.image_eq_union_and_sign_ne_iff (hl : X.HasBlockEntriesAndSigns B σ l)
+    (hl' : X.HasBlockEntriesAndSigns (insert c B) σ l') (hX : X.IsSeparated h) (hB : B ⊆ X.centres)
     (hc : c ∈ X.centres) (hcB : c ∉ B) :
     univ.image (fun r : n' ↦ l' r + (card n : ℤ) % 2) =
         univ.image (fun x : n ↦ l x + (card n' : ℤ) % 2) ∪
           centredBlock (X.centre c) (card n' - card n) ∧
       ∀ (x : n) (r : n'), l x + (card n' : ℤ) % 2 = l' r + (card n : ℤ) % 2 →
-        (s x ≠ t r ↔ X.CountsFor c (l x + (card n' : ℤ) % 2)) := by
+        (s x ≠ t r ↔ X.IsBeyondOrientedCentre c (l x + (card n' : ℤ) % 2)) := by
   obtain ⟨h_low, h_low'⟩ : X.lowering B = (X.rank (insert c B) : ℤ) % 2 ∧
       X.lowering (insert c B) = (X.rank B : ℤ) % 2 := hX.lowering_eq_rank_emod_two hB hc hcB
   rw [hl.card_eq, hl'.card_eq, ← h_low, ← h_low']
@@ -292,8 +303,9 @@ lemma IsParam.image_eq_union_and_sign_ne_iff (hl : X.IsParam B σ l)
 ranks `card n`, `card n'`. Here λ_B is the stem of X together with the blocks of the centres in B,
 lowered by ½ or 0. If h ≥ 500(`card n` + `card n'`)³, then l and l' satisfy the block rule with
 γ = `X.centre c` + ⌊`card n`/2⌋ and γ' = `X.centre c` + ⌊`card n'`/2⌋. -/
-theorem IsParam.isBlockRule_insert_of_down {B' : Finset ι} (hl : X.IsParam B σ l)
-    (hl' : X.IsParam B' σ l') (h_insert : B' = insert c B) (hX : X.IsSeparated h)
+theorem HasBlockEntriesAndSigns.isBlockRule_insert_of_down {B' : Finset ι}
+    (hl : X.HasBlockEntriesAndSigns B σ l)
+    (hl' : X.HasBlockEntriesAndSigns B' σ l') (h_insert : B' = insert c B) (hX : X.IsSeparated h)
     (hB : B ⊆ X.centres) (hc : c ∈ X.centres) (hcB : c ∉ B)
     (h_gap : 500 * (card n + card n') ^ 3 ≤ h) (h_down : X.isUp c = false) :
     IsBlockRule (X.centre c + (card n : ℤ) / 2) (X.centre c + (card n' : ℤ) / 2) l l' := by
@@ -303,7 +315,7 @@ theorem IsParam.isBlockRule_insert_of_down {B' : Finset ι} (hl : X.IsParam B σ
   refine ⟨(hl.hasGap hX hB).mono h_gap, (hl'.hasGap hX (insert_subset hc hB)).mono h_gap,
     h_entries, fun x r h_eq ↦ ?_⟩
   -- For a down centre, c counts for the entries below it.
-  simp [h_signs x r h_eq, CountsFor, h_down]
+  simp [h_signs x r h_eq, IsBeyondOrientedCentre, h_down]
 
 /-- Let X have separation h, let B be a set of its centres, c a centre outside B that is up, B' = B
 ∪ {c}. Let l list 2λ_B and l' list 2λ_B' for one sign σ on spaces of ranks n, n', where λ_B is the
@@ -311,8 +323,9 @@ stem with the blocks of B, lowered by ½ or 0. If h ≥ 500(n + n')³, then −l
 rule with γ = −c + ⌈n/2⌉, γ' = −c + ⌈n'/2⌉: both have the gap 500(n + n')³, the shifted entries of
 −l' are those of −l and a block centred at 0, and the coordinates of a common shifted entry have
 equal signs if it is positive and opposite signs if it is negative. -/
-theorem IsParam.isBlockRule_neg_insert_of_up {B' : Finset ι} (hl : X.IsParam B σ l)
-    (hl' : X.IsParam B' σ l') (h_insert : B' = insert c B) (hX : X.IsSeparated h)
+theorem HasBlockEntriesAndSigns.isBlockRule_neg_insert_of_up {B' : Finset ι}
+    (hl : X.HasBlockEntriesAndSigns B σ l)
+    (hl' : X.HasBlockEntriesAndSigns B' σ l') (h_insert : B' = insert c B) (hX : X.IsSeparated h)
     (hB : B ⊆ X.centres) (hc : c ∈ X.centres) (hcB : c ∉ B)
     (h_gap : 500 * (card n + card n') ^ 3 ≤ h) (h_up : X.isUp c = true) :
     IsBlockRule (-X.centre c + ((card n : ℤ) + 1) / 2) (-X.centre c + ((card n' : ℤ) + 1) / 2)
@@ -331,7 +344,7 @@ theorem IsParam.isBlockRule_neg_insert_of_up {B' : Finset ι} (hl : X.IsParam B 
   · change -l x - (card n' : ℤ) % 2 = -l' r - (card n : ℤ) % 2 at h_eq
     change s x ≠ t r ↔ -l x - (card n' : ℤ) % 2 < 2 * -X.centre c
     -- For an up centre, c counts for the entries above it.
-    simp only [h_signs x r (by omega), CountsFor, h_up, ite_eq_left]
+    simp only [h_signs x r (by omega), IsBeyondOrientedCentre, h_up, ite_eq_left]
     omega
 
 end CentreSystem

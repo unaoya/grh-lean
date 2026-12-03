@@ -17,6 +17,8 @@ result by their determinant characters.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

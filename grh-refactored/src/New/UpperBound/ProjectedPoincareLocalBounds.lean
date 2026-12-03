@@ -7,6 +7,8 @@ public import New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalMinorCoor
 
 @[expose] public section
 
+open ProductFormula
+
 noncomputable section
 
 open scoped NNReal ENNReal
@@ -17,9 +19,10 @@ open Finset
 
 variable {P : Parameters} (D : Data P)
 
-/-- The coordinate colength component of the former `localSourceModule_spec`:
-at each embedding there are integral source coordinates whose colength norm
-is bounded by the allowed loss times the dimension. -/
+/-- At an embedding over `p`, source coordinates exist with colength norm at most
+`p ^ (allowedLoss p * finrank ℂ SourceForm)` on the integral ramified source.
+Their coordinate lattice maps into the local source module.
+This is the coordinate colength component of the former `localSourceModule_spec`. -/
 theorem exists_localSourceModule_colengthNorm (ι : PrimePadicIso) :
     ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ,
       (∀ φ : D.RamifiedSourceForm, φ ∈ coordinateLattice ι cs →
@@ -31,7 +34,7 @@ theorem exists_localSourceModule_colengthNorm (ι : PrimePadicIso) :
   by_cases hN : (ι.prime : ℕ) = D.N
   · exact D.exists_sourceCoordinates_at_levelPrime ι hN
   by_cases hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime
-  · obtain ⟨cs, k, hc, hk, hk_bound⟩ := D.exists_exceptionalSourceCoordinates ι hm.1 hm.2
+  · obtain ⟨cs, _, hc, hk, hk_bound⟩ := D.exists_exceptionalSourceCoordinates ι hm.1 hm.2
     exact ⟨cs, hc, hk.trans hk_bound⟩
   obtain ⟨cs, hc, hk⟩ := D.exists_ordinarySourceCoordinates ι hN hm
   refine ⟨cs, hc, ?_⟩
@@ -40,13 +43,14 @@ theorem exists_localSourceModule_colengthNorm (ι : PrimePadicIso) :
   apply Real.one_le_rpow (by exact_mod_cast ι.prime.prop.one_le)
   apply mul_nonneg _ (Nat.cast_nonneg _)
   by_cases h_small : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes
-  · simp only [allowedLoss, h_small, ite_true]
-    have h_loss : 0 ≤ D.loss ι.prime := le_trans (by positivity) (D.le_loss ι.prime)
-    positivity
+  · let : Fact (ι.prime : ℕ).Prime := ⟨ι.prime.prop⟩
+    rw [D.allowedLoss_eq_ordinary h_small (fun he ↦ hm ⟨h_small, he⟩)]
+    exact D.ordinaryPrimeLoss_nonneg _
   · simp [allowedLoss, h_small, hN]
 
-/-- Choose source coordinates and colength bounds simultaneously at all embeddings. The
-bound at a rational prime is the supremum over the embeddings at that prime. -/
+/-- The local source coordinates can be chosen at all embeddings with bounds `κ ι` on
+their colength norms. At each rational prime `p`, the supremum `primeSourceColengthNorm κ p`
+is finite, and its logarithmic colength is at most `allowedLoss p * finrank ℂ SourceForm`. -/
 theorem exists_sourceColengthNorms :
     ∃ (κ : PrimePadicIso → ℝ≥0∞)
       (cs : PrimePadicIso → D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ),
@@ -58,13 +62,15 @@ theorem exists_sourceColengthNorms :
   classical
   choose cs h_cs h_bound using D.exists_localSourceModule_colengthNorm
   let κ (ι : PrimePadicIso) := colengthNorm ι (cs ι) (D.integralRamifiedAt ι)
-  have h_sup (p : Nat.Primes) : primeSourceColengthNorm κ p ≤
-      ENNReal.ofReal (((p : ℕ) : ℝ) ^ (D.allowedLoss p * Module.finrank ℂ D.SourceForm)) := by
-    refine iSup_le fun ι ↦ iSup_le fun h ↦ ?_
+  have h_atPrime (p : Nat.Primes) (ι : PrimePadicIso) (h : ι.prime = p) :
+      κ ι ≤ ENNReal.ofReal (((p : ℕ) : ℝ) ^ (D.allowedLoss p * Module.finrank ℂ D.SourceForm)) := by
     simpa only [h] using h_bound ι
+  have h_sup (p : Nat.Primes) : primeSourceColengthNorm κ p ≤
+      ENNReal.ofReal (((p : ℕ) : ℝ) ^ (D.allowedLoss p * Module.finrank ℂ D.SourceForm)) :=
+    iSup_le fun ι ↦ iSup_le (h_atPrime p ι)
   refine ⟨κ, cs, h_cs, fun _ ↦ le_rfl,
     fun p ↦ ne_top_of_le_ne_top ENNReal.ofReal_ne_top (h_sup p), fun p ↦ ?_⟩
-  apply D.primeSourceColength_le κ p (fun ι h ↦ by simpa only [h] using h_bound ι)
+  apply D.primeSourceColength_le κ p (h_atPrime p)
   let : Fact (p : ℕ).Prime := ⟨p.prop⟩
   obtain ⟨iso⟩ := IsAlgClosed.ringEquiv_of_equiv_of_charZero
     (Cardinal.mk_complex ▸ Cardinal.cantor Cardinal.aleph0)
@@ -74,14 +80,16 @@ theorem exists_sourceColengthNorms :
     (le_iSup_of_le ι (le_iSup_of_le rfl le_rfl))
 
 open LevelPlaces.LevelForm in
-/-- The value indices of the lifted forms at a single twist. -/
+/-- The value indices at a fixed twist consist of a class at its last residue level and a
+Weyl basis index for `D.columnsY`. -/
 abbrev TargetValueIndex (ϑ : D.MFoldTwist) :=
   ValueIndex (lastResidueLevel ϑ.toTameChar) D.columnsY
 
 open LevelPlaces.LevelForm in
-/-- A choice of coordinates depending only on the rational prime and the twist. In these
-coordinates Theorem A(b) bounds the target minors by the source colength and the global gain
-exponent. The representatives serve both an embedding and its complex conjugate. -/
+/-- If `p` is prime to the twist modulus norm `ϑ.normQ`, Theorem A(b) bounds the target
+minor norm by `p ^ (#t * primeSourceColength κ p - n * gainExponent p)`. The coordinates
+evaluate the lifted form at class representatives integral above `p`. At each twist the same
+representatives work for all embeddings over `p`, including conjugate embeddings. -/
 theorem exists_targetMinorCoordinates_projectedPoincare
     {scale : ℂˣ} {g₀ : GInf D.E (D.signsY 0)}
     {t₀ : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ}

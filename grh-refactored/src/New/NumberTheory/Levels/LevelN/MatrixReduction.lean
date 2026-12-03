@@ -11,6 +11,8 @@ The reduction homomorphism and its section describe integral matrices at these p
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
+public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
 public import Lib.Weil.Periods.DescentVanishing
 
@@ -50,6 +50,8 @@ See `New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts` for related work.
 -/
 
 @[expose] public section
+
+open Exchange
 
 namespace New.SiegelWeil
 
@@ -194,7 +196,7 @@ noncomputable def shortLatticeDualRow (v : m → E) : Matrix Unit m E :=
   Matrix.of fun _ i ↦ (star v ⬝ᵥ v)⁻¹ * star (v i)
 
 omit [WeilData E] [DecidableEq m] in
-/-- The normalized row is a left inverse of the given nonzero column. -/
+/-- For `v ≠ 0`, the normalized row satisfies `shortLatticeDualRow v * shortLatticeColumn v = 1`. -/
 lemma shortLatticeDualRow_mul {v : m → E} (hv : v ≠ 0) :
     shortLatticeDualRow v * shortLatticeColumn v = 1 := by
   have h_norm : star v ⬝ᵥ v ≠ 0 := fun h ↦ hv (eq_zero_of_star_dotProduct_self h)
@@ -204,8 +206,8 @@ lemma shortLatticeDualRow_mul {v : m → E} (hv : v ≠ 0) :
   simpa only [shortLatticeDualRow, shortLatticeColumn, mul_apply, of_apply, replicateCol_apply,
     mul_assoc, dotProduct, Pi.star_apply, Finset.mul_sum] using inv_mul_cancel₀ h_norm
 
-/-- The rational transport of a supplied short vector to the splitting line, by ordered Witt
-transport. -/
+/-- The ordered Witt transport `γ` sends the given isotropic column to the splitting column:
+`γ * shortLatticeColumn v = D.k` when the given column is nonzero. -/
 noncomputable def shortIsotropicTransport (D : W'.Splitting W Unit) (v : m → E)
     (h_iso : (shortLatticeColumn v)ᴴ * W'.J * shortLatticeColumn v = 0) : U W'.J :=
   wittTransportOrdered W'.conjTranspose_J (by simp) (j : E)
@@ -281,7 +283,8 @@ lemma subspaceMean_theta_sub_zeroTerm_eq_zero (D : W'.Splitting W Unit) {d : Mat
   rw [quotMean, integral_sub h_int (integrable_const _), zeroTerm_apply]
   simp [quotMean]
 
-/-- The absolute bound for the difference between a theta function and its zero term. -/
+/-- The bound for `θ - θ₀` is the Schrodinger decay bound times `(fockMoment i v_P).toReal`.
+Here `i` is the growth exponent of the swapped theta kernel and `v_P` is the Fock vector of `P`. -/
 noncomputable def thetaZeroTermDifferenceBound (χ : AutChar E)
     {A : Set (FinPlace E)} (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ)
     (Ψ : (n × m → 𝔸f E) → ℂ) [IsSchwartzBruhat A Ψ] : ℝ :=

@@ -46,6 +46,8 @@ Known; see `Lib.ClassField.Global.CMSplittingCharacters` for sources.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-! ## Characters of given weight on determinants of integral unitary points -/

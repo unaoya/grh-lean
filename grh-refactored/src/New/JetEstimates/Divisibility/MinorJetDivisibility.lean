@@ -224,23 +224,23 @@ variable (P : Parameters) (s : ℕ) {p : ℕ} [Fact p.Prime] [PadicPlace p] {n n
   [Fintype n'] {κ : P.Φ s → ℕ → ℕ} {ϖ : ℂ_[p]} {l : ℕ → ℕ → valRingCp p}
   {F : MvPowerSeries (P.Φ s × n' × n) ℂ_[p]}
 
-/-- **The count with charges.** Here `P` fixes the prime `d` of `K = ℚ(√-d)`, `P.Φ s` is the set of
-infinite places of the field of level `s`, the instance `PadicPlace p` is an embedding of `ℂ` into
-`ℂ_[p]`, and `κ τ h` is the number of columns of height `h` at the place `τ`. Let `p` be non-split,
-let `v(ϖ) = ρ_p`, where `ρ_p = varpiValuation P.d p = v(π_p) / (q_p - 1)` for the norm `q_p` of a
-prime above `p`, let `F` have the normal form for the exponents `e ∈ I_p°` (odd; all `e` if
-`p = d`): `F(ϖ z)` is an integral series times the exponential of `ϖ ^ (p + 1) / p` times a
-combination of powers `Γ_e ^ p ^ j` of couplings, with integral coefficients `l`. The filling `i'`
-puts a row into each box of `κ` and, with the integral matrices `y_τ`, defines
-`P_y = minorProd i' y`: the product over the columns of the minor of `z_τ y_τ` on the rows of the
-column and the first `h` columns, `h` being its height. Let `κ°` arise from `κ` by removing the
-columns of height one at the places of `marked`. Let charges `p ^ w` be given such that one of
-`w τ 1 b` and `w τ' h b` is positive for each exempt pair of heights (`IsChargeExponent`). Then
-the valuation of the
-jet of `F` along `P_y`, plus the sum `fillingCharge w i'` of the exponents over the boxes, is at
-least the predicted divisibility of `κ°`, plus `γ_p = gammaPrime P.d p` for each removed box, less
-`directionJetFactorialLoss p f N B`. Here `f` is the number of infinite places, `N` the number of
-rows and `B` the number of boxes of `κ` in columns of height below `N`. -/
+/-- For `P_y = minorProd i' y` and `κ° = eraseHeightOne κ marked`, the sum
+`v(jet P_y F) + fillingCharge w i'` is at least the predicted divisibility of `κ°` plus
+`gammaPrime P.d p * (B - boxes κ° N) - directionJetFactorialLoss p f N B`. Here `f` is the
+number of infinite places, `N` is the number of rows, and `B = boxes κ N` counts the boxes
+of `κ` at heights below `N`.
+
+The prime `p` is nonsplit, and `v(ϖ) = varpiValuation P.d p = v(π_p) / (q_p - 1)` for the
+norm `q_p` of a prime above `p`. In the normal form for `partnerExponents P.d p`, namely odd
+exponents at inert primes and all exponents at `p = d`, `F(ϖ z)` is an integral series
+times the exponential of `ϖ ^ (p + 1) / p` times the sum of `Γ_e ^ p ^ j` with integral
+coefficients `l e j`.
+
+The filling `i'` selects rows in each column of `κ`. The product `P_y` uses the minors of
+`z_τ y_τ` in those rows and the first `h` columns, for each column of height `h`. The
+charges satisfy `IsChargeExponent`: for every exempt pair of heights at a source
+place `τ` and its partner `τ'`, at least one of `w τ 1 b` and `w τ' h b` is positive at
+each row `b`. -/
 theorem norm_jet_minorProd_le_of_charges_factorialLoss [DecidableEq n'] (hp : chiK P.d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p))
     (hF : HasNormalForm (partnerExponents P.d p) (P.partner s p) ϖ l F)

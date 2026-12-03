@@ -44,7 +44,7 @@
  },
  "only": {
   "label": "衝突だけが失う",
-  "name": "New.Data.le_divisibilityBound",
+  "name": "New.Data.le_divisibilityBound_sub_liftDiagramLoss",
   "group": "上界"
  },
  "one1": {
@@ -59,7 +59,7 @@
  },
  "covol": {
   "label": "素数ごとのひねり（積公式）",
-  "name": "New.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq",
+  "name": "ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq",
   "group": "下界"
  },
  "vol": {
@@ -162,9 +162,9 @@
   "label": "",
   "name": "New.Data.IsExceptional"
  },
- "isOntoUpToColength_prod_scaledHeckeOperator_pow": {
+ "markedNeighborLoss_le": {
   "label": "",
-  "name": "New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow"
+  "name": "New.Data.IsMarked.markedNeighborLoss_le"
  },
  "gaugeLe_restrictedChain_collisionSum": {
   "label": "",
@@ -252,7 +252,7 @@
  },
  "elementary_divisors": {
   "label": "",
-  "name": "New.FrobeniusCycle.elementary_divisors"
+  "name": "HeckeColength.FrobeniusCycle.elementary_divisors"
  },
  "sum_chain_eq_sum_kernelProduct": {
   "label": "",
@@ -321,17 +321,17 @@
   "label": "",
   "name": "New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter"
  },
- "finiteImage_resolutionVectors_mem": {
+ "finiteImage_singleCoordDivVector_mem": {
   "label": "",
-  "name": "New.Parameters.finiteImage_resolutionVectors_mem"
+  "name": "New.Parameters.finiteImage_singleCoordDivVector_mem"
  },
  "intVacuum": {
   "label": "",
   "name": "New.Parameters.intVacuum"
  },
- "mem_thetaMultiples_of_jetSeries_eq_prod": {
+ "mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod": {
   "label": "",
-  "name": "New.Parameters.mem_thetaMultiples_of_jetSeries_eq_prod"
+  "name": "New.Parameters.mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod"
  },
  "mul_neg_sum_mul_conj_mem_cmCurve_lattice": {
   "label": "",
@@ -359,7 +359,7 @@
  },
  "TwistedLattice": {
   "label": "",
-  "name": "New.TwistedLattice"
+  "name": "ProductFormula.TwistedLattice"
  },
  "WeylIndex": {
   "label": "",

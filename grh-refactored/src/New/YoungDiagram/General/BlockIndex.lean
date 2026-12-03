@@ -27,6 +27,32 @@ def BlockIndex.firstBlock : ∀ j : ℕ, S ↪ BlockIndex S T j
   | 0 => Function.Embedding.refl S
   | j + 1 => (firstBlock j).trans Function.Embedding.inl
 
+/-- The number, from 0 to j, of the block containing an index: 0 on R and l on the l-th copy of
+T. -/
+def blockNumber {R T : Type} : ∀ j : ℕ, BlockIndex R T j → Fin (j + 1)
+  | 0 => 0
+  | j + 1 => Sum.elim (Fin.castSucc ∘ blockNumber j) (fun _ ↦ Fin.last (j + 1))
+
+/-- An index has block number 0 if and only if it lies in the image of the first block R. -/
+lemma blockNumber_eq_zero_iff {R T : Type} (j : ℕ) :
+    ∀ i : BlockIndex R T j, blockNumber j i = 0 ↔ i ∈ Set.range (BlockIndex.firstBlock j) := by
+  induction j with
+  | zero => tauto
+  | succ j ih =>
+    have h_first (r : R) :
+        BlockIndex.firstBlock (T := T) (j + 1) r =
+          Sum.inl (BlockIndex.firstBlock j r) := rfl
+    intro i
+    rcases i with i | i
+    · calc
+        _ ↔ blockNumber j i = 0 := by simp [blockNumber]
+        _ ↔ _ := (ih i).trans ⟨?_, ?_⟩
+      · rintro ⟨r, hr⟩
+        exact ⟨r, (h_first r).trans (congrArg Sum.inl hr)⟩
+      · rintro ⟨r, hr⟩
+        exact ⟨r, Sum.inl.inj ((h_first r).symm.trans hr)⟩
+    · simp [blockNumber, Set.mem_range, h_first]
+
 /-- The numbering of the initial block by `ν` and of the following blocks by their positions. -/
 def BlockIndex.equivSum (ν : S ≃ α) : (j : ℕ) → BlockIndex S T j ≃ α ⊕ Fin j × T
   | 0 => ν.trans (Equiv.sumEmpty α (Fin 0 × T)).symm

@@ -54,6 +54,8 @@ Known result: algebraic modular forms as functions on the adelic group. For the 
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New

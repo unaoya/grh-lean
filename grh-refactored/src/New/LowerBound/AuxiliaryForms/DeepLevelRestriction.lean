@@ -11,6 +11,8 @@ The cusp and the unfolded period give the two halving estimates.
 
 @[expose] public section
 
+open PoincareMap
+
 section DeepLevelTest
 
 open New MeasureTheory Matrix Finset Fintype Norms.L2Operator ComplexConjugate Space DiscreteSeries

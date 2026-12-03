@@ -55,14 +55,16 @@ lemma translateDatum_mem_conjGrowth {P : Parameters} (D : Data P) (σ : ℂ ≃+
 noncomputable def chainLogClassCount {P : Parameters} (D : Data P) : ℝ :=
   log (Fintype.card (∀ j : Fin D.m, StdClasses (D.levelX j)))
 
-/-- The squared-norm exponent from the class count, coefficient bound `exp C`, and the part of
-each jet exponent beyond its row term. -/
+/-- The squared-norm error exponent is `2 (L + C + ∑ j, (E_j - R_j / 2))`, where
+`L = chainLogClassCount`, `E_j = jetMapConjugateExponent j`, and `R_j = rowSizeSum j`.
+The coefficient norm sum is bounded by `exp C`. -/
 noncomputable def chainCombinationLogError {P : Parameters} (D : Data P) (C : ℝ) : ℝ :=
   2 * (D.chainLogClassCount + C +
     ∑ j ∈ range D.m, (D.jetMapConjugateExponent j - D.rowSizeSum j / 2))
 
-/-- At each finite adelic point, the squared norm of the chain with coefficient norm sum
-at most `exp C` grows from `exp B` by the row sum and `chainCombinationLogError C`. -/
+/-- At each finite adelic point, the chain has squared norm at most
+`exp (B + ∑ j, rowSizeSum j + chainCombinationLogError C)` if the source squared norm is
+bounded by `exp B` and the coefficient norm sum is bounded by `exp C`. -/
 lemma weylNormSq_chainCombination_le {P : Parameters} {D : Data P} {Ψ : D.Translations →₀ ℂ}
     {B C : ℝ} (hΨ : D.IsWeakChainDatum .one Ψ (exp C)) {σ : ℂ ≃+* ℂ} {φ : D.SourceForm}
     (hB : ∀ g : Gf D.E (D.X 0), weylNormSq (σ ∘ (φ : D.FormX 0).val g) ≤ exp B)
@@ -124,19 +126,20 @@ lemma chainCombinationLogError_le {P : Parameters} (D : Data P) {C : ℝ} (hC : 
     rw [exp_nat_mul]
     grw [Fintype.card_pi, Nat.cast_prod, h_classes, prod_const, card_univ, Fintype.card_fin]
   have h_jet : ∑ j ∈ range D.m, (D.jetMapConjugateExponent j - D.rowSizeSum j / 2) ≤
-      D.m * D.x ^ 50 :=
-    (sum_le_sum fun _ hj ↦ D.jetMapConjugateExponent_sub_rowSize_le (mem_range.1 hj)).trans_eq
-      (by simp [nsmul_eq_mul])
+      D.m * D.x ^ 50 := by
+    simpa only [sum_const, card_range, nsmul_eq_mul] using
+      (sum_le_sum fun _ hj ↦ D.jetMapConjugateExponent_sub_rowSize_le (mem_range.1 hj))
   unfold chainCombinationLogError
   linarith
 
-/-- The row slack fits in half of the numerical budget for the upper chain. -/
+/-- The slack from the short rows and extra boxes satisfies
+`D.rowSizeSlack ≤ D.errorUnit / 2`. Each box costs at most `25 * D.logB`. -/
 lemma rowSizeSlack_le_errorUnit_div_two {P : Parameters} (D : Data P) :
     D.rowSizeSlack ≤ D.errorUnit / 2 := by
+  have h_length : ((2 * D.a : ℕ) + 1 : ℝ) ≤ D.b ^ 2 := D.le_of_hasLogBound
   have h_box : D.rowSizeBoxCost ≤ 25 * D.logB := by
     rw [rowSizeBoxCost]
-    grw [show ((2 * D.a : ℕ) + 1 : ℝ) ≤ D.b ^ 2 from D.le_of_hasLogBound,
-      D.log_M_div_bigOmega_mem_Icc.2, log_pow, log_exp]
+    grw [h_length, D.log_M_div_bigOmega_mem_Icc.2, log_pow, log_exp]
     exact le_of_eq (by ring)
   unfold rowSizeSlack
   grw [h_box]

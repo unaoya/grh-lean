@@ -12,7 +12,7 @@ public import New.UpperBound.ProjectedPoincareLocalBounds
 public import New.UpperBound.GainExponentBounds
 public import New.ThetaLift.LowerRow.TargetLattice
 public import New.ThetaLift.LowerRow.RowChainLift
-public import New.ProductFormula.ProductFormula
+public import NumberTheory.ProductFormula.ProductFormula
 public import New.ThetaLift.LowerRow.RowChain
 public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 
@@ -95,6 +95,10 @@ finite field, 2008.
 
 @[expose] public section
 
+open PoincareMap
+
+open ProductFormula
+
 namespace New
 
 open Real Finset Data Module Submodule
@@ -144,10 +148,6 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     iSup_congr fun s ↦ iSup_congr fun _ ↦ D.map_scaledPoincare_eq_range_projectedPoincareAt scale s
   have h_dim : finrank ℂ ramifiedCoords = finrank ℂ D.RamifiedSourceForm :=
     D.sourceFormCoords.finrank_map_eq _
-  rw [h_image, h_dim, ← D.sourceFormCoords.finrank_eq] at h_fill_raw
-  change (1 - 16 * spanError) * D.targetDim -
-      #translateSet * (finrank ℂ D.SourceForm - finrank ℂ D.RamifiedSourceForm : ℝ) ≤
-    finrank ℂ ↥(⨆ s ∈ translateSet, (projected s).range) at h_fill_raw
   have hε_pos : 0 < spanError := D.poincareSpanningError_pos
   have hb : 1000 ≤ D.b := D.filling.thousand_le_b
   have hb₁ : 1 ≤ D.b := D.filling.one_le_b
@@ -232,7 +232,9 @@ theorem star_inequality {P : Parameters} (D : Data P) :
       _ = _ := by ring
   have h_fill : (D.targetDim : ℝ) - missingDim ≤
       finrank ℂ ↥(⨆ g ∈ translateSet, (projected g).range) := by
-    dsimp only [missingDim]
+    have h_target_rank : finrank ℂ pr₀.range = D.targetDim := rfl
+    rw [h_image, h_dim, ← D.sourceFormCoords.finrank_eq, h_target_rank] at h_fill_raw
+    dsimp only [missingDim, spanError]
     linarith [h_fill_raw]
   let loss : ℝ := D.f * D.a * D.logB ^ 4
   let gainPrimes : Finset ℕ := D.smallNonsplitPrimes ∪ {D.N}

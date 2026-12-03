@@ -28,7 +28,7 @@ The file also defines the Kronecker product of a finite family of matrices and t
 
 ## Relation to the literature
 
-Known; see `Lib.DiscreteSeries.Bruhat.FloorGroups` for sources.
+Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups` for sources.
 -/
 
 @[expose] public section

@@ -53,12 +53,13 @@ open PowerSeries Finset
 namespace New
 
 /-- The least positive degree `i₀ ≡ p + 1` mod `q_p - 1` at a non-split prime: `2` if `p = d`, and
-`p + 1` if `p` is inert. -/
-def leastFlatDegree (d p : ℕ) : ℕ := if p = d then 2 else p + 1
+`p + 1` if `p` is inert. The former name `leastFlatDegree` denoted the first positive degree in
+the congruence part of the theta series. -/
+def leastCongruentDegree (d p : ℕ) : ℕ := if p = d then 2 else p + 1
 
 /-- Both possible least degrees, `2` and `p + 1`, are positive. -/
-lemma leastFlatDegree_pos (d p : ℕ) : 0 < leastFlatDegree d p := by
-  grind [leastFlatDegree]
+lemma leastCongruentDegree_pos (d p : ℕ) : 0 < leastCongruentDegree d p := by
+  grind [leastCongruentDegree]
 
 /-- The tail of the residue-class part of a power series after removing its term at degree `i`
 and shifting down by `i + m`. Extracted coefficient by coefficient. -/
@@ -122,35 +123,37 @@ lemma integralCoeffSeries_congruent {p : ℕ} [Fact p.Prime] {π : valRingCp p} 
 section Numbers
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} [PrimeSevenModEight d]
 
-/-- At a non-split prime `p` (one with `chiK d p ≠ 1`), the degree `i₀ = leastFlatDegree d p` is
-less than `q_p - 1`, where `q_p = primeNorm d p`. -/
-lemma leastFlatDegree_lt (hp : chiK d p ≠ 1) : leastFlatDegree d p < primeNorm d p - 1 := by
+/-- At a non-split prime `p` (one with `chiK d p ≠ 1`), the degree
+`i₀ = leastCongruentDegree d p` is less than `q_p - 1`, where `q_p = primeNorm d p`. -/
+lemma leastCongruentDegree_lt (hp : chiK d p ≠ 1) :
+    leastCongruentDegree d p < primeNorm d p - 1 := by
   rcases ramified_or_inert hp with ⟨hd, hq⟩ | ⟨hd, -, hq⟩
-  · grind [leastFlatDegree, (PrimeSevenModEight.mod_eight : d % 8 = 7)]
+  · grind [leastCongruentDegree, (PrimeSevenModEight.mod_eight : d % 8 = 7)]
   · have h3 : 3 ≤ p := (Fact.out : p.Prime).two_le.lt_of_ne' (ne_two_of_chiK_ne_one hp)
-    rw [leastFlatDegree, ite_eq_right hd, hq, Nat.lt_sub_iff_add_lt]
+    rw [leastCongruentDegree, ite_eq_right hd, hq, Nat.lt_sub_iff_add_lt]
     nlinarith
 
-/-- At a non-split prime `p` (one with `chiK d p ≠ 1`), one has `p + 1 ≡ i₀ = leastFlatDegree d p`
-mod `q_p - 1`, where `q_p = primeNorm d p`. -/
-lemma add_one_modEq_leastFlatDegree (hp : chiK d p ≠ 1) :
-    p + 1 ≡ leastFlatDegree d p [MOD primeNorm d p - 1] := by
+/-- At a non-split prime `p` (one with `chiK d p ≠ 1`), one has
+`p + 1 ≡ i₀ = leastCongruentDegree d p` mod `q_p - 1`, where `q_p = primeNorm d p`. -/
+lemma add_one_modEq_leastCongruentDegree (hp : chiK d p ≠ 1) :
+    p + 1 ≡ leastCongruentDegree d p [MOD primeNorm d p - 1] := by
   rcases ramified_or_inert hp with ⟨hd, hq⟩ | ⟨hd, -, -⟩
   · have h_eq : p + 1 = p - 1 + 2 := by grind [(Fact.out : p.Prime).pos]
-    rw [leastFlatDegree, ite_eq_left hd, hq, h_eq]
+    rw [leastCongruentDegree, ite_eq_left hd, hq, h_eq]
     exact Nat.add_modEq_left
-  · rw [leastFlatDegree, ite_eq_right hd]
+  · rw [leastCongruentDegree, ite_eq_right hd]
 
 variable [PadicPlace p]
 
 /-- Let `d ≡ 7` mod `8` be a prime and `p` a prime with Legendre symbol `chiK d p = (p / d) ≠ 1`.
-The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastFlatDegree d p` are `√-d`, `p`,
-`2` if `p = d`, and `p`, `p²`, `p + 1` if `p` is inert; `π_p` is read in `ℂ_p` by the embedding `ιₚ`
-that `PadicPlace p` fixes. If `ϖ ≠ 0` and `‖ϖ‖ ^ (q_p - 1) = ‖π_p‖`, then `π_p ϖ ^ i₀ / (q_p c_ϖ)`
-has norm one. -/
-lemma norm_piPrime_mul_pow_leastFlatDegree_div (hp : chiK d p ≠ 1) {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
+The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastCongruentDegree d p` are
+`√-d`, `p`, `2` if `p = d`, and `p`, `p²`, `p + 1` if `p` is inert. The embedding `ιₚ` of `π_p` in
+`ℂ_p` is fixed by `PadicPlace p`. If `ϖ ≠ 0` and `‖ϖ‖ ^ (q_p - 1) = ‖π_p‖`, then
+`π_p ϖ ^ i₀ / (q_p c_ϖ)` has norm one. -/
+lemma norm_piPrime_mul_pow_leastCongruentDegree_div (hp : chiK d p ≠ 1) {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
     (hϖ : ‖ϖ‖ ^ (primeNorm d p - 1) = ‖ιₚ (piPrime d p)‖) :
-    ‖ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p / (primeNorm d p * (ϖ ^ (p + 1) / p))‖ = 1 := by
+    ‖ιₚ (piPrime d p) * ϖ ^ leastCongruentDegree d p /
+      (primeNorm d p * (ϖ ^ (p + 1) / p))‖ = 1 := by
   have hp0 : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   rcases ramified_or_inert hp with ⟨hd, hq⟩ | ⟨hpd_ne, -, hq⟩
   · have h_norm : ‖ιₚ (piPrime d p)‖ = ‖ϖ ^ (p - 1)‖ := by rw [norm_pow, ← hϖ, hq]
@@ -158,10 +161,10 @@ lemma norm_piPrime_mul_pow_leastFlatDegree_div (hp : chiK d p ≠ 1) {ϖ : ℂ_[
         ιₚ (piPrime d p) / ϖ ^ (p - 1) := by
       rw [pow_succ ϖ p, ← pow_sub_one_mul (Fact.out : p.Prime).ne_zero ϖ]
       field
-    rw [leastFlatDegree, ite_eq_left hd, hq, h_eq, norm_div, h_norm,
+    rw [leastCongruentDegree, ite_eq_left hd, hq, h_eq, norm_div, h_norm,
       div_self (norm_ne_zero_iff.2 (pow_ne_zero _ hϖ0))]
   · have h_eq : (p : ℂ_[p]) * ϖ ^ (p + 1) / (p ^ 2 * (ϖ ^ (p + 1) / p)) = 1 := by field
-    rw [leastFlatDegree, piPrime, ite_eq_right hpd_ne, ite_eq_right hpd_ne, hq, map_natCast,
+    rw [leastCongruentDegree, piPrime, ite_eq_right hpd_ne, ite_eq_right hpd_ne, hq, map_natCast,
       Nat.cast_pow, h_eq, norm_one]
 
 end Numbers
@@ -246,18 +249,21 @@ lemma integralThetaFactor_spec {ϖ : ℂ_[p]} (hϖ0 : ϖ ≠ 0)
 /-! ## Step 2: the functional equation -/
 
 /-- The integral series obtained from `H` by substituting `C.inverseFormalParameter`.
-Its coefficients express `H` in `C.formalParam`. -/
-noncomputable def inParameter {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) : (valRingCp p)⟦X⟧ :=
+Its coefficients express `H` in `C.formalParam`. The former name `inParameter` referred to this
+change of variable. -/
+noncomputable def integralSeriesInFormalParameter {H : ℂ_[p]⟦X⟧}
+    (hH : H ∈ C.integralSeriesRing) : (valRingCp p)⟦X⟧ :=
   integralCoefficients _ (C.subst_inverseFormalParameter_mem_range hH)
 
 /-- Leading coefficient in the congruence class of `i`. -/
 noncomputable def classLeadingCoeff {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) (i : ℕ) :=
-  coeff i (C.inParameter hH)
+  coeff i (C.integralSeriesInFormalParameter hH)
 
 /-- Remove the term of degree `i` in the congruence class and shift the remaining series
 down by `i + primeNorm d p - 1`. Substitute `C.formalParam` into that tail. -/
 noncomputable def classRemainder {H : ℂ_[p]⟦X⟧} (hH : H ∈ C.integralSeriesRing) (i : ℕ) :=
-  subst C.formalParam (seriesToCp (congruenceTail (primeNorm d p - 1) i (C.inParameter hH)))
+  subst C.formalParam
+    (seriesToCp (congruenceTail (primeNorm d p - 1) i (C.integralSeriesInFormalParameter hH)))
 
 /-- Let `T = C.formalParam` be the formal parameter, the part in the degrees `≡ 1` mod `q_p - 1` of
 the Taylor series of `C.translatedY`, so that `C.integralSeriesRing = 𝒪[[T]]`. Let `i < q_p - 1`.
@@ -269,7 +275,7 @@ lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
       congruencePart (primeNorm d p - 1) i H =
         (C.classLeadingCoeff hH i : ℂ_[p]) • C.formalParam ^ i +
         C.formalParam ^ (i + (primeNorm d p - 1)) * C.classRemainder hH i := by
-  let G := C.inParameter hH
+  let G := C.integralSeriesInFormalParameter hH
   have hT : HasSubst (C.formalParam : ℂ_[p]⟦X⟧) := .of_constantCoeff_zero' C.constantCoeff_formalParam
   have hZ : HasSubst (C.inverseFormalParameter : ℂ_[p]⟦X⟧) :=
     .of_constantCoeff_zero' C.constantCoeff_inverseFormalParameter
@@ -282,16 +288,16 @@ lemma classRemainder_spec {i : ℕ} (hi : i < primeNorm d p - 1)
     subst_add hT, subst_smul hT, subst_mul hT, subst_pow hT, subst_pow hT, subst_X hT]
   rfl
 
-/-- The coefficient of degree `leastFlatDegree d p` in the Frobenius quotient
+/-- The coefficient of degree `leastCongruentDegree d p` in the Frobenius quotient
 written in the formal parameter. -/
 noncomputable def exponentLeadingCoeff (hp : chiK d p ≠ 1) : valRingCp p :=
-  C.classLeadingCoeff (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
+  C.classLeadingCoeff (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastCongruentDegree d p)
 
-/-- The part of the Frobenius quotient in degrees congruent to `leastFlatDegree d p`
+/-- The part of the Frobenius quotient in degrees congruent to `leastCongruentDegree d p`
 after removing that leading term and dividing by the formal parameter to the power
-`leastFlatDegree d p + (primeNorm d p - 1)`. -/
+`leastCongruentDegree d p + (primeNorm d p - 1)`. -/
 noncomputable def exponentFrobeniusTail (hp : chiK d p ≠ 1) : ℂ_[p]⟦X⟧ :=
-  C.classRemainder (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastFlatDegree d p)
+  C.classRemainder (C.negLogThetaFrobeniusQuotient_spec hp).1 (leastCongruentDegree d p)
 
 omit [PadicPlace p] in
 /-- A congruence part commutes with subtraction of series. -/
@@ -309,10 +315,11 @@ private lemma congruencePart_smul (m r : ℕ) (a : ℂ_[p]) (f : ℂ_[p]⟦X⟧)
 
 /-- The Frobenius congruence for `g^♭ = C.negLogThetaPart`, the part of `g = -log θ` in the degrees
 `≡ p + 1` mod `q_p - 1`. Let `d ≡ 7` mod `8` be a prime and `p` a prime that does not split in
-`ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastFlatDegree d p` are
-`√-d`, `p`, `2` if `p = d`, and `p`, `p²`, `p + 1` if `p` is inert. The formal parameter
-`T = C.formalParam` is the part in the degrees `≡ 1` mod `q_p - 1` of the Taylor series of the
-coordinate function `y = C.translatedY`. Then `q_p g^♭(z) - g^♭(ιₚ π_p z) = ιₚ π_p (l T ^ i₀ + T ^
+`ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, and
+`i₀ = leastCongruentDegree d p` are `√-d`, `p`, `2` if `p = d`, and `p`, `p²`, `p + 1`
+if `p` is inert. The formal parameter `T = C.formalParam` is the part in the degrees `≡ 1` mod
+`q_p - 1` of the Taylor series of the coordinate function `y = C.translatedY`. Then
+`q_p g^♭(z) - g^♭(ιₚ π_p z) = ιₚ π_p (l T ^ i₀ + T ^
 (i₀ + q_p - 1) H)`, where `l = C.exponentLeadingCoeff hp` is integral and
 `H = C.exponentFrobeniusTail hp` is integral in `T`. -/
 lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
@@ -320,34 +327,35 @@ lemma exponentFrobeniusTail_spec (hp : chiK d p ≠ 1) :
     let H := C.exponentFrobeniusTail hp
     H ∈ C.integralSeriesRing ∧
       (primeNorm d p : ℂ_[p]) • C.negLogThetaPart - rescale (ιₚ (piPrime d p)) C.negLogThetaPart =
-        ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastFlatDegree d p +
-          C.formalParam ^ (leastFlatDegree d p + (primeNorm d p - 1)) * H) := by
+        ιₚ (piPrime d p) • ((l : ℂ_[p]) • C.formalParam ^ leastCongruentDegree d p +
+          C.formalParam ^ (leastCongruentDegree d p + (primeNorm d p - 1)) * H) := by
   obtain ⟨hG, h_frob⟩ := C.negLogThetaFrobeniusQuotient_spec hp
-  obtain ⟨hH, h_part⟩ := C.classRemainder_spec (leastFlatDegree_lt hp) hG
+  obtain ⟨hH, h_part⟩ := C.classRemainder_spec (leastCongruentDegree_lt hp) hG
   refine ⟨hH, ?_⟩
   have h_mod (n : ℕ) :
-      n ≡ p + 1 [MOD primeNorm d p - 1] ↔ n ≡ leastFlatDegree d p [MOD primeNorm d p - 1] :=
-    ⟨(·.trans (add_one_modEq_leastFlatDegree hp)),
-      (·.trans (add_one_modEq_leastFlatDegree hp).symm)⟩
-  have h_theta : congruencePart (primeNorm d p - 1) (leastFlatDegree d p) C.negLogTheta =
+      n ≡ p + 1 [MOD primeNorm d p - 1] ↔ n ≡ leastCongruentDegree d p [MOD primeNorm d p - 1] :=
+    ⟨(·.trans (add_one_modEq_leastCongruentDegree hp)),
+      (·.trans (add_one_modEq_leastCongruentDegree hp).symm)⟩
+  have h_theta : congruencePart (primeNorm d p - 1) (leastCongruentDegree d p) C.negLogTheta =
       C.negLogThetaPart := by
     ext n
     simp only [negLogThetaPart, coeff_congruencePart, h_mod n]
-  have h_frob_part := congrArg (congruencePart (primeNorm d p - 1) (leastFlatDegree d p)) h_frob
+  have h_frob_part :=
+    congrArg (congruencePart (primeNorm d p - 1) (leastCongruentDegree d p)) h_frob
   rw [congruencePart_sub, congruencePart_smul, congruencePart_rescale, h_theta,
     congruencePart_smul] at h_frob_part
   exact h_frob_part.trans (congrArg (fun f : ℂ_[p]⟦X⟧ ↦ ιₚ (piPrime d p) • f) h_part)
 
 /-- Multiply the integral lift of the rescaled Frobenius tail by `Y ^ (i₀ + q_p - 1)`,
-where `i₀ = leastFlatDegree d p` and `q_p = primeNorm d p`. -/
+where `i₀ = leastCongruentDegree d p` and `q_p = primeNorm d p`. -/
 noncomputable def scaledExponentFrobeniusTail {ϖ : ℂ_[p]}
     (Y : (valRingCp p)⟦X⟧) (hp : chiK d p ≠ 1)
     (hϖ : ‖ϖ‖ ≤ p ^ (-varpiValuation d p)) : (valRingCp p)⟦X⟧ :=
-  Y ^ (leastFlatDegree d p + (primeNorm d p - 1)) *
+  Y ^ (leastCongruentDegree d p + (primeNorm d p - 1)) *
     integralCoefficients _ (C.rescale_mem_range_seriesToCp hϖ (C.exponentFrobeniusTail_spec hp).1)
 
 /-- The Frobenius congruence for `f(z) = g^♭(ϖ z)`. Let `p` be a prime that does not split in
-`ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastFlatDegree d p`,
+`ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`, `i₀ = leastCongruentDegree d p`,
 `ρ_p = varpiValuation d p` are `√-d`, `p`, `2`, `1 / (2 p - 2)` if `p = d`, and `p`, `p²`, `p + 1`,
 `1 / (p² - 1)` if `p` is inert. If `‖ϖ‖ ≤ p ^ (-ρ_p)` and `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then
 `q_p f(z) - f(π_p z) = π_p ϖ ^ i₀ (λ' Y ^ i₀ + ϖ ^ (q_p - 1) R)` for some `λ' ∈ 𝒪` and
@@ -359,12 +367,12 @@ lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     let R := C.scaledExponentFrobeniusTail Y hp hϖ
     (primeNorm d p : ℂ_[p]) • rescale ϖ C.negLogThetaPart -
         rescale (ιₚ (piPrime d p)) (rescale ϖ C.negLogThetaPart) =
-      (ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p) •
-        ((l : ℂ_[p]) • seriesToCp (Y ^ leastFlatDegree d p) +
+      (ιₚ (piPrime d p) * ϖ ^ leastCongruentDegree d p) •
+        ((l : ℂ_[p]) • seriesToCp (Y ^ leastCongruentDegree d p) +
           ϖ ^ (primeNorm d p - 1) • seriesToCp R) := by
   set π : ℂ_[p] := ιₚ (piPrime d p)
   set q : ℕ := primeNorm d p
-  set i : ℕ := leastFlatDegree d p
+  set i : ℕ := leastCongruentDegree d p
   let l := C.exponentLeadingCoeff hp
   let H := C.exponentFrobeniusTail hp
   obtain ⟨hH, h_frob⟩ := C.exponentFrobeniusTail_spec hp
@@ -387,19 +395,19 @@ lemma scaledExponentFrobeniusTail_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
       module
 
 /-- The leading coefficient of the Frobenius quotient multiplied by the unit
-`-π_p * ϖ ^ i₀ / (q_p * (ϖ ^ (p + 1) / p))`, with `i₀ = leastFlatDegree d p`. -/
+`-π_p * ϖ ^ i₀ / (q_p * (ϖ ^ (p + 1) / p))`, with `i₀ = leastCongruentDegree d p`. -/
 noncomputable def exponentCongruenceCoeff {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     (hϖ : ‖ϖ‖ = p ^ (-varpiValuation d p)) : valRingCp p :=
-  let u : ℂ_[p] := -(ιₚ (piPrime d p) * ϖ ^ leastFlatDegree d p /
+  let u : ℂ_[p] := -(ιₚ (piPrime d p) * ϖ ^ leastCongruentDegree d p /
     ((primeNorm d p : ℂ_[p]) * (ϖ ^ (p + 1) / p)))
   let hu : ‖u‖ = 1 :=
-    (norm_neg _).trans (norm_piPrime_mul_pow_leastFlatDegree_div hp (ne_zero_of_norm_eq_rpow hϖ)
-      (by rw [hϖ, norm_piPrime_eq_rpow_pow]))
+    (norm_neg _).trans (norm_piPrime_mul_pow_leastCongruentDegree_div hp
+      (ne_zero_of_norm_eq_rpow hϖ) (by rw [hϖ, norm_piPrime_eq_rpow_pow]))
   ⟨u, hu.le⟩ * C.exponentLeadingCoeff hp
 
 /-- The functional equation, modulo `π_p`, for the exponent `Ξ₁`. Let `p` be a prime that does not
 split in `ℚ(√-d)`. The numbers `π_p = piPrime d p`, `q_p = primeNorm d p`,
-`i₀ = leastFlatDegree d p`, `ρ_p = varpiValuation d p` are `√-d`, `p`, `2`, `1 / (2 p - 2)` if
+`i₀ = leastCongruentDegree d p`, `ρ_p = varpiValuation d p` are `√-d`, `p`, `2`, `1 / (2 p - 2)` if
 `p = d`, and `p`, `p²`, `p + 1`, `1 / (p² - 1)` if `p` is inert. If `‖ϖ‖ = p ^ (-ρ_p)` and
 `T(ϖ z) = ϖ Y` with `Y ∈ 𝒪[[z]]`, then
 `(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ λ [z ^ n] Y ^ i₀` modulo `π_p 𝒪` for all `n`,
@@ -410,12 +418,12 @@ lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
     let l := C.exponentCongruenceCoeff hp hϖ
     ∀ n : ℕ,
       ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) -
-        (l * coeff n (Y ^ leastFlatDegree d p)).val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
+        (l * coeff n (Y ^ leastCongruentDegree d p)).val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
   -- Divide the Frobenius congruence for `g^♭(ϖ z)` by `-q c_ϖ`. On the right a unit `u` appears,
   -- and the second term has the factor `ϖ ^ (q - 1)`, of norm `‖π‖`.
   set π : ℂ_[p] := ιₚ (piPrime d p)
   set q : ℕ := primeNorm d p
-  set i : ℕ := leastFlatDegree d p
+  set i : ℕ := leastCongruentDegree d p
   have hp0 : (p : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have hq0 : (q : ℂ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (one_lt_primeNorm d p).ne_bot
   have hϖ0 : ϖ ≠ 0 := ne_zero_of_norm_eq_rpow hϖ
@@ -426,7 +434,7 @@ lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
       (π * ϖ ^ i) • ((l : ℂ_[p]) • seriesToCp (Y ^ i) + ϖ ^ (q - 1) • seriesToCp R) :=
     C.scaledExponentFrobeniusTail_spec hp hϖ.le hY
   let u : ℂ_[p] := -(π * ϖ ^ i / (q * (ϖ ^ (p + 1) / p)))
-  have hu : ‖u‖ = 1 := (norm_neg _).trans (norm_piPrime_mul_pow_leastFlatDegree_div hp hϖ0 hϖπ)
+  have hu : ‖u‖ = 1 := (norm_neg _).trans (norm_piPrime_mul_pow_leastCongruentDegree_div hp hϖ0 hϖπ)
   dsimp only
   intro n
   have h_scaled_coeff : q * coeff n (rescale ϖ C.negLogThetaPart) -
@@ -448,23 +456,23 @@ lemma exponentCongruenceCoeff_spec {ϖ : ℂ_[p]} {Y : (valRingCp p)⟦X⟧}
 
 /-- Let `p` be non-split in `ℚ(√-d)`, that is, `chiK d p ≠ 1`, and `q_p = primeNorm d p`. For any
 `ϖ`, the exponent `Ξ₁ = C.exponentSeries ϖ` has no terms below the degree
-`i₀ = leastFlatDegree d p`, the least positive degree congruent to `p + 1` mod `q_p - 1`. -/
+`i₀ = leastCongruentDegree d p`, the least positive degree congruent to `p + 1` mod `q_p - 1`. -/
 lemma coeff_exponentSeries_eq_zero_of_lt {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1) {n : ℕ}
-    (hn : n < leastFlatDegree d p) :
+    (hn : n < leastCongruentDegree d p) :
     coeff n (C.exponentSeries ϖ) = 0 := by
-  have h_degree_lt : leastFlatDegree d p < primeNorm d p - 1 := leastFlatDegree_lt hp
+  have h_degree_lt : leastCongruentDegree d p < primeNorm d p - 1 := leastCongruentDegree_lt hp
   have h_not : ¬n ≡ p + 1 [MOD primeNorm d p - 1] := fun h ↦ by
-    have h_modEq : n ≡ leastFlatDegree d p [MOD primeNorm d p - 1] :=
-      h.trans (add_one_modEq_leastFlatDegree hp)
+    have h_modEq : n ≡ leastCongruentDegree d p [MOD primeNorm d p - 1] :=
+      h.trans (add_one_modEq_leastCongruentDegree hp)
     exact hn.ne (h_modEq.eq_of_lt_of_lt (hn.trans h_degree_lt) h_degree_lt)
   simp [exponentSeries, negLogThetaPart, congruencePart, h_not]
 
 /-- Let `p` be non-split (`chiK d p ≠ 1`), `π_p = piPrime d p`, `q_p = primeNorm d p`, and let
 `a ∈ valRingCp p` satisfy `(1 - π_p ^ n / q_p) [z ^ n] Ξ₁ ≡ a` modulo `π_p` (through `ιₚ`) for the
 exponent `Ξ₁ = C.exponentSeries ϖ`. Then `[z ^ n] Ξ₁ ≡ a` if `n > 2`, where the factor is `≡ 1`, and
-if `n < leastFlatDegree d p`, where `Ξ₁` has no term of degree `n`. -/
+if `n < leastCongruentDegree d p`, where `Ξ₁` has no term of degree `n`. -/
 lemma norm_coeff_exponentSeries_sub_le {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1) {n : ℕ}
-    (hn : n < leastFlatDegree d p ∨ 2 < n) {a : valRingCp p}
+    (hn : n < leastCongruentDegree d p ∨ 2 < n) {a : valRingCp p}
     (h_eq : ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) - a.val‖ ≤
       ‖ιₚ (piPrime d p)‖) :
     ‖coeff n (C.exponentSeries ϖ) - a.val‖ ≤ ‖ιₚ (piPrime d p)‖ := by
@@ -485,7 +493,7 @@ lemma norm_coeff_exponentSeries_sub_le_of_inert {ϖ : ℂ_[p]} {Y : (valRingCp p
   have hp : chiK d p ≠ 1 := by simp [h_inert]
   have hpd_ne : p ≠ d := fun hd ↦ by simp [chiK_eq_zero_of_ramified hd] at h_inert
   have hp_two_le : 2 ≤ p := (Fact.out : p.Prime).two_le
-  have h_degree : leastFlatDegree d p = p + 1 := ite_eq_right hpd_ne
+  have h_degree : leastCongruentDegree d p = p + 1 := ite_eq_right hpd_ne
   let l := C.exponentCongruenceCoeff hp hϖ
   have hl := C.exponentCongruenceCoeff_spec hp hϖ hY
   change ‖coeff n (C.exponentSeries ϖ) - (coeff n (l • Y ^ (p + 1))).val‖ ≤ ‖ιₚ (piPrime d p)‖
@@ -525,7 +533,7 @@ lemma norm_coeff_exponentSeries_sub_le_of_ramified {ϖ : ℂ_[p]} {Y : (valRingC
   have h_chi : chiK d p = 0 := chiK_eq_zero_of_ramified hd
   have hp : chiK d p ≠ 1 := by simp [h_chi]
   have hq : primeNorm d p = p := by simp [primeNorm, h_chi]
-  have h_degree : leastFlatDegree d p = 2 := ite_eq_left hd
+  have h_degree : leastCongruentDegree d p = 2 := ite_eq_left hd
   let l := C.exponentCongruenceCoeff hp hϖ
   have hl (n : ℕ) :
       ‖(1 - ιₚ (piPrime d p) ^ n / primeNorm d p) * coeff n (C.exponentSeries ϖ) -
@@ -831,7 +839,7 @@ theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
   have h_zero {Ξ : (valRingCp p)⟦X⟧} (hΞ : seriesToCp Ξ = C.exponentSeries ϖ) :
       constantCoeff Ξ = 0 := by
     rw [← coeff_zero_eq_constantCoeff_apply, ← ZeroMemClass.coe_eq_zero, ← coeff_seriesToCp, hΞ,
-      C.coeff_exponentSeries_eq_zero_of_lt hp (leastFlatDegree_pos d p)]
+      C.coeff_exponentSeries_eq_zero_of_lt hp (leastCongruentDegree_pos d p)]
   by_cases hd : p = d
   · have h_all : partnerExponents d p = Set.univ := by simp [partnerExponents, hd]
     have h_not_inert : chiK d p ≠ -1 := by simp [chiK_eq_zero_of_ramified hd]

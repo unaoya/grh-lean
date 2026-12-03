@@ -19,8 +19,8 @@ noncomputable def integralVacuumFinPart (P : Parameters)
     (V : Space (P.E s) n ε) : V.finitePart :=
   ⟨P.intVacuum V, SMulMemClass.smul_mem _ (by simp)⟩
 
-/-- The modulus for the direct datum has the required places and contains the level prime and
-the conjugate denominator. -/
+/-- The direct datum modulus has the specified places, with `p` and the conjugate of the
+denominator `δ` in its ideal. Here `δ` is mapped into the integers of `P.E s`. -/
 def IsDirectDatumModulus {P : Parameters} {s p : ℕ}
     (places : Finset (FinPlace (P.E s))) (𝔪 : Modulus (P.E s)) (δ : 𝓞 P.K) : Prop :=
   𝔪.places = (places : Set (FinPlace (P.E s))) ∧
@@ -34,7 +34,13 @@ private lemma projOn_integralVacuumTranslate_mem_standardData
     {𝔪 : Modulus (P.E s)} (h_places : 𝔪.places = Set.range ((↑) : places → FinPlace (P.E s))) :
     V.projOn 𝔪.places (V.heisenbergFinPart x (integralVacuumFinPart P V)).1 ∈
       Parameters.standardData (p := p) V δ := by
-  erw [projOn_finHeisenbergOp _ (by simp [integralVacuumFinPart, intVacuum]), boxIndicator_apply]
+  let f := integralVacuumFinPart P V
+  have h_fix : V.projOn 𝔪.places f.1 = f.1 := by
+    simp [f, integralVacuumFinPart, intVacuum]
+  have h_proj : V.projOn 𝔪.places (V.heisenbergFinPart x f).1 =
+      boxIndicator ι 𝔪.places.conjClosure x • (V.heisenbergFinPart x f).1 :=
+    V.projOn_finHeisenbergOp h_fix x
+  rw [h_proj, boxIndicator_apply]
   split_ifs with h_box
   · rw [one_smul]
     refine Submodule.subset_span ⟨_, fun l w hw ↦ ?_, rfl⟩
@@ -45,8 +51,9 @@ private lemma projOn_integralVacuumTranslate_mem_standardData
       (idem_mul_mem_Ô.1 hx_box w hw_box)
   · simp
 
-/-- The direct datum on an integral vacuum translate gives the exact Fourier denominator
-as its gauge bound at the specified pair of base points. -/
+/-- At the supplied base points, the direct datum of an integral vacuum translate has
+gauge growth bounded by the absolute norm of the ideal `(p)` raised to the number of
+matrix entries, `card ((N ⊕ Unit) × (L ⊕ Unit))`. -/
 theorem schrodingerOpAt_directDatum_mem_raises_at_basis
     {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
     {L N : Type} [Fintype L] [DecidableEq L] [Fintype N] [DecidableEq N]
@@ -135,8 +142,7 @@ lemma schrodingerOpAtN_directDatum_mem_raises (ϑ : D.TameChar) (x : D.Translati
       (D.liftKernel ϑ j).raises (p := D.N) (D.diagPointN j) (D.diagPointN (j + 1))
         ((D.N : ℝ) ^ (2 * D.f * (D.n (j + 1) * D.n j))) := by
   let δ := D.inducedBetaDifference
-  obtain ⟨hδ_norm, hδ_mem⟩ := D.inducedBetaDifference_spec
-  have hδ : 1 ≤ ‖ιₚ (star (δ : ℂ) * P.d)‖ := hδ_norm
+  obtain ⟨hδ, hδ_mem⟩ := D.inducedBetaDifference_spec
   obtain ⟨𝔪, hS, h𝔪⟩ : ∃ 𝔪 : Modulus D.E,
       𝔪.places = Set.range ((↑) : D.nonInducedPlaces → FinPlace D.E) ∧
       (univ.inf fun w : D.nonInducedPlaces ↦ w.1.asIdeal) ≤ 𝔪.ideal :=

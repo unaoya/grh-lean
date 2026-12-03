@@ -36,6 +36,8 @@ Known; see `Lib.Weil.Fock.OscillatorPair` and `Lib.Weil.MixedModel.ZeroTerm` for
 
 @[expose] public section
 
+open Exchange
+
 /-!
 ## The real vacuum in a mixed Schrödinger model
 

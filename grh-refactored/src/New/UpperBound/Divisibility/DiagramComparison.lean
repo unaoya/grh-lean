@@ -17,7 +17,8 @@ open Finset Real Nat
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
 
 open scoped Classical in
-/-- The sum of `a / p ^ e` over partners which both have a surviving height-one row of size `a`. -/
+/-- Sum `a / p ^ e` over `e ∈ positivePartnerExponents d p` and places `τ` with both
+`τ` and `pr e τ` in `A ∖ S`, the places whose height-one rows of size `a` survive. -/
 noncomputable def rowCollisionSum (d p a : ℕ) [Fact d.Prime]
     (pr : ℕ → Equiv.Perm Φ) (A S : Finset Φ) : ℝ :=
   ∑ τ : Φ, ∑' e : ℕ, if e ∈ positivePartnerExponents d p ∧ τ ∈ A \ S ∧ pr e τ ∈ A \ S
@@ -31,8 +32,9 @@ noncomputable def diagramDivisibilityAt (d p : ℕ) [Fact d.Prime] (pr : ℕ →
     + gammaPrime d p * (boxes κ N - boxes (eraseHeightOne κ S) N)
     - directionJetFactorialLoss p (Fintype.card Φ) N (boxes κ N)
 
-/-- The losses in the comparison: the finitely many positive exponents, the low column counts,
-the ramified overlap at exponent zero, and the factorial loss. -/
+/-- The sum of the error `2 * ε` per place and exponent below `Nat.clog p ⌈x₁⌉₊`, weighted
+by `piPrimeValuation d p`, the low column count weighted by `gammaPrime d p`, half the
+exponent-zero overlap when `p = d`, and the factorial loss. -/
 noncomputable def diagramComparisonLoss (d p N : ℕ) [Fact d.Prime] (κ : Φ → ℕ → ℕ)
     (pr : ℕ → Equiv.Perm Φ) (S : Finset Φ) (x₁ ε : ℝ) : ℝ :=
   piPrimeValuation d p * Fintype.card Φ * Nat.clog p ⌈x₁⌉₊ * (2 * ε) +
@@ -60,6 +62,9 @@ private lemma erased_lowBox (S : Finset Φ) (τ : Φ) :
     lowBoxCount (eraseHeightOne κ S) N τ = lowBoxCount κ N τ :=
   sum_congr rfl fun h _ ↦ by simp +contextual [eraseHeightOne]
 
+/-- At a positive partner exponent, take the positive part of the scaled surviving height-one
+count minus the partner's surviving height-one and low-column counts. Add the positive part of
+the analogous difference of low-box counts, then deduct the scaled source low-column count. -/
 private noncomputable def diagramPartnerTerm (d p : ℕ) [Fact d.Prime] (κ : Φ → ℕ → ℕ) (N : ℕ)
     (pr : ℕ → Equiv.Perm Φ) (S : Finset Φ) (τ : Φ) (e : ℕ) : ℝ :=
   let rows := heightOneColumns (eraseHeightOne κ S) N
@@ -213,9 +218,11 @@ private lemma weightPrimeSum_compare_at_place (hdiagram : DiagramWeightBounds κ
       positivity
   have h_err : HasSum (fun e : ℕ ↦ if e ∈ range (clog p ⌈x₁⌉₊) then 2 * ε else 0)
       (clog p ⌈x₁⌉₊ * (2 * ε)) := by
-    convert hasSum_sum_of_ne_finset_zero (L := SummationFilter.unconditional ℕ)
-      (s := range (clog p ⌈x₁⌉₊)) (fun e he ↦ ite_eq_right he) using 1
-    simp [sum_ite_of_true]
+    simpa only [sum_ite_mem, inter_self, sum_const, card_range, nsmul_eq_mul] using
+      (hasSum_sum_of_ne_finset_zero (L := SummationFilter.unconditional ℕ)
+        (s := range (clog p ⌈x₁⌉₊))
+        (f := fun e ↦ if e ∈ range (clog p ⌈x₁⌉₊) then 2 * ε else 0)
+        (fun _ he ↦ ite_eq_right he))
   refine hasSum_le (fun e ↦ ?_)
     ((((h_gain a).mul_left _).add ((h_gain (W τ)).mul_left _)).add h_surplus)
     ((((summable_diagramPartnerTerm (d := d) (p := p) (κ := κ) (pr := pr) S τ).hasSum.add h_full).add h_coll.hasSum).add h_err)
@@ -235,16 +242,20 @@ private lemma weightPrimeSum_compare_at_place (hdiagram : DiagramWeightBounds κ
   · -- Here `p ^ e ≥ x₁`, so the terms of the gain vanish, as every weight is at least `a / x₁`.
     have h_pow : x₁ ≤ p ^ e := (Nat.le_ceil x₁).trans <| mod_cast
       (clog_le_iff_le_pow q.out.one_lt).1 (by simpa using h_small)
+    have hx₁_pos : 0 < x₁ := (Nat.cast_pos.2 q.out.pos).trans hp
     have h_zero {y : ℝ} (hy : y ≤ a) (σ : Φ) : (y / p ^ e - W σ)⁺ = 0 :=
       posPart_eq_zero.2 <| sub_nonpos.2 <|
-        (div_le_div₀ (Nat.cast_nonneg _) hy ((show 0 < x₁ from (Nat.cast_pos.2 q.out.pos).trans hp)) h_pow).trans (hdiagram.2.1 σ).1
+        (div_le_div₀ (Nat.cast_nonneg _) hy hx₁_pos h_pow).trans (hdiagram.2.1 σ).1
     have h_ne : e ≠ 1 := fun h_one ↦ hp.not_ge (by simpa [h_one] using h_pow)
     simp only [h_zero le_rfl, h_zero ((hdiagram.2.1 τ).2), h_ne, h_small,
       false_and, ite_false, ite_self, mul_zero, add_zero, ← add_assoc, sub_add_cancel]
     positivity
 
-/-- The gain from the weights and the increase at removed long rows bound the divisibility from
-below after paying for collisions and the four losses of the diagram comparison. -/
+/-- At a nonsplit prime `p < x₁`, for `ε ≥ 0` and diagrams satisfying `DiagramWeightBounds`,
+the diagram divisibility is at least the sum of `weightPrimeSum d p pr W a τ` over `A`, plus
+`k` times the sum of `weightPrimeSum d p pr W (W τ) τ` over all places, plus
+`piPrimeValuation d p * (A ∩ S).card * (a / x₁)`, after deducting `rowCollisionSum`
+and `diagramComparisonLoss`. -/
 theorem le_divisibilityBound_for_diagrams
     (d p N k a : ℕ) [Fact d.Prime] [Fact p.Prime]
     (κ : Φ → ℕ → ℕ) (W : Φ → ℕ) (pr : ℕ → Equiv.Perm Φ) (A S : Finset Φ)

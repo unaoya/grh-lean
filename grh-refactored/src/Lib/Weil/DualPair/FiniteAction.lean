@@ -38,6 +38,10 @@ Known; see `Lib.Weil.DualPair.GaloisLaw` for sources.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 noncomputable section
 
 namespace New

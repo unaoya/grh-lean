@@ -26,7 +26,12 @@ variable {P : Parameters} (D : Data P)
 
 /-- The number `n_τ = |μ(X_m)_τ| - |μ(Y_m)_τ|`, where `|μ|` is the sum of the entries of `μ`. -/
 def branchExponent (τ : D.Φ) : ℤ :=
-  ∑ p ∈ range (D.n D.m), D.weightX D.m τ p - ∑ p ∈ range (D.n D.m - 1), D.weightY τ p
+  branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ)
+
+/-- The standard branching exponent takes the weights of `X_m` and `Y_m`. -/
+lemma branchExponent_eq_branchingWeightSumDiff (τ : D.Φ) :
+    D.branchExponent τ = branchingWeightSumDiff (D.n D.m) (D.weightX D.m τ) (D.weightY τ) :=
+  rfl
 
 /-- The first `n_j = D.n j` entries of `D.paramX τ` are twice the Harish-Chandra parameter of `X_j`
 at `τ`. Their sum is twice `a_τ - (t + 1) (κ_1 + ⋯ + κ_j)`. -/
@@ -85,7 +90,7 @@ lemma branchExponent_eq (τ : D.Φ) : D.branchExponent τ = D.firstRowExcess τ 
   -- The blocks have sum `0`, so `n_τ` is the difference of the sums of the parameters.
   have h_params : 2 * D.branchExponent τ = ∑ p ∈ range (D.n D.m), D.paramX τ p -
       ∑ p ∈ range (D.n D.m - 1), D.sortedParamY τ p := by
-    simp only [branchExponent, mul_sub, mul_sum, two_mul_weightX, two_mul_weightY, sum_sub_distrib,
+    simp only [branchExponent, branchingWeightSumDiff, mul_sub, mul_sum, two_mul_weightX, two_mul_weightY, sum_sub_distrib,
       sum_twiceBlockEntry, sub_zero]
   rw [sum_paramX, sum_sortedParamY, sum_sub_distrib, sum_const, card_range, nsmul_eq_mul]
     at h_params
@@ -103,7 +108,7 @@ lemma branchExponent_eq_sum_columns (τ : D.Φ) :
   -- Pair entry `p` of `μ(Y_m)` with entry `p + 1` of `μ(X_m)`; entry `0` of `μ(X_m)` is left over.
   have h_pair : D.branchExponent τ =
       D.weightX D.m τ 0 - ∑ p ∈ range N, (D.keptColumns (p + 1) : ℤ) := by
-    simp [branchExponent, hN, sum_range_succ', weightY_eq_weightX_add, sum_add_distrib]
+    simp [branchExponent, branchingWeightSumDiff, hN, sum_range_succ', weightY_eq_weightX_add, sum_add_distrib]
   have h_shift : ∑ p ∈ range N, (D.keptColumns (p + 1) : ℤ) =
       ∑ u ∈ Ioo 0 (D.n D.m), (D.keptColumns u : ℤ) := by
     rw [hN, ← Ico_add_one_left_eq_Ioo, ← sum_Ico_add', range_eq_Ico]

@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.Chains.BlockNumbers
+public import New.YoungDiagram.General.BlockIndex
 public import New.ThetaLift.Chains.ScaledLiftPairing
 public import New.ThetaLift.LowerRow.RowResidueLevel
 public import New.AutomorphicForm.Spaces.Forms
@@ -36,7 +36,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -81,6 +81,8 @@ Notions from other files:
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 noncomputable section
 

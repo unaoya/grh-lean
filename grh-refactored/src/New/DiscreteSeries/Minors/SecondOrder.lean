@@ -218,28 +218,27 @@ lemma IsExpansion.determinantLogRemainder_spec (hQ : IsStarProjection Q)
       ‖determinantLogRemainder Q Y L S‖ ≤ 8 * ρ ^ 3 := by
   have hQY : ‖Q * Y‖ ≤ 4 / 3 * ρ := norm_proj_mul_le hQ (h.norm_le hρ)
   have h_small : ‖Q * Y‖ ≤ 2⁻¹ := by linarith
-  -- The rest has three parts: that of the logarithm, that of `tr Q Y`, and that of `tr (Q Y)²`.
-  let rLog : ℂ := (logOneAdd (Q * Y)).trace - ((Q * Y).trace - (Q * Y * (Q * Y)).trace / 2)
-  let rSquare : ℂ := (Q * (Y - L) * (Q * Y)).trace + (Q * L * (Q * (Y - L))).trace
-  have h_square : (Q * Y * (Q * Y)).trace = (Q * L * (Q * L)).trace + rSquare := by
-    simp only [rSquare, mul_sub, sub_mul, trace_sub]
+  have h_square :
+      (Q * Y * (Q * Y)).trace = (Q * L * (Q * L)).trace + traceSquareCorrection Q Y L := by
+    simp only [traceSquareCorrection, mul_sub, sub_mul, trace_sub]
     ring
-  change _ = cexp (_ + (rLog + (Q * (Y - L - S)).trace - rSquare / 2)) ∧ _
   constructor
   · rw [det_one_add_eq_exp_trace_logOneAdd h_small]
     congr 1
-    simp only [rLog, h_square, mul_sub Q Y, mul_sub Q (Y - L) S, trace_sub]
+    simp only [determinantLogRemainder, traceLogTail, h_square, mul_sub Q Y, mul_sub Q (Y - L) S,
+      trace_sub]
     ring
   · have hQ_sub : ‖Q * (Y - L)‖ ≤ ρ ^ 2 := norm_proj_mul_le hQ h.norm_sub_linear_le
-    have h_log : ‖rLog‖ ≤ 2 * (4 / 3 * ρ) ^ 3 :=
+    have h_log : ‖traceLogTail Q Y‖ ≤ 2 * (4 / 3 * ρ) ^ 3 :=
       (norm_trace_logOneAdd_sub_le h_small).trans (by gcongr)
-    have h_rSquare : ‖rSquare‖ ≤ ρ ^ 2 * (4 / 3 * ρ) + ρ * ρ ^ 2 :=
+    have h_square_le : ‖traceSquareCorrection Q Y L‖ ≤ ρ ^ 2 * (4 / 3 * ρ) + ρ * ρ ^ 2 :=
       norm_add_le_of_le (norm_trace_mul_le hQ_sub hQY)
         (norm_trace_mul_le (norm_proj_mul_le hQ h.norm_linear_le) hQ_sub)
-    calc ‖rLog + (Q * (Y - L - S)).trace - rSquare / 2‖
+    calc ‖determinantLogRemainder Q Y L S‖
         ≤ 2 * (4 / 3 * ρ) ^ 3 + ρ ^ 3 + (ρ ^ 2 * (4 / 3 * ρ) + ρ * ρ ^ 2) / 2 := by
+          rw [determinantLogRemainder]
           grw [norm_sub_le, norm_add_le, norm_div, Complex.norm_ofNat, h_log,
-            h.norm_trace_rest_le, h_rSquare]
+            h.norm_trace_rest_le, h_square_le]
       _ ≤ 8 * ρ ^ 3 := by nlinarith [pow_nonneg h.nonneg 3]
 
 /-- The trace of `Q A (1 - Q) B`. For a projection `Q` it involves only the blocks of `A` and `B`
@@ -288,7 +287,9 @@ noncomputable def expMinorError (Q A₁ A₂ A₃ : Matrix n n ℂ) :=
 
 /-- Let `Q` be an orthogonal projection and let `A₁`, `A₂`, `A₃` have Frobenius norm at most
 `ρ ≤ 1 / 10`. Then the minor `expMinor Q A₁ A₂ A₃ = det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))` is the
-exponential of `logMinorQuadratic Q A₁ A₂ A₃ + r` for some `r` with `‖r‖ ≤ 216 ρ³`. -/
+exponential of `logMinorQuadratic Q A₁ A₂ A₃ + r` with `r = expMinorError Q A₁ A₂ A₃` and
+`‖r‖ ≤ 216 ρ³`. The three factors give radius `3 ρ` in the bound
+`IsExpansion.determinantLogRemainder_spec`, whose estimate is `8 (3 ρ)³ = 216 ρ³`. -/
 lemma expMinorError_spec (hQ : IsStarProjection Q) (hρ : ρ ≤ 1 / 10)
     (h₁ : ‖A₁‖ ≤ ρ) (h₂ : ‖A₂‖ ≤ ρ) (h₃ : ‖A₃‖ ≤ ρ) :
     let r := expMinorError Q A₁ A₂ A₃
@@ -330,7 +331,9 @@ lemma expMinor_eq_cexp_logMinorQuadratic_add_logMinorRemainder (hQ : IsStarProje
 
 /-- Let `Q` be an orthogonal projection and let `A₁`, `A₂`, `A₃` have Frobenius norm at most
 `ρ ≤ 1 / 10`. Then the rest `logMinorRemainder Q A₁ A₂ A₃`, the sum of the terms of order three and
-more in `log det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))`, has norm at most `216 ρ³`. -/
+more in `log det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))`, has norm at most `216 ρ³`.
+The bound `216 (1 / 10)³` keeps the imaginary part of `expMinorError Q A₁ A₂ A₃` between
+`-π` and `π`, so the principal logarithm recovers that error. -/
 lemma norm_logMinorRemainder_le_of_norm_le (hQ : IsStarProjection Q) (hρ : ρ ≤ 1 / 10)
     (h₁ : ‖A₁‖ ≤ ρ) (h₂ : ‖A₂‖ ≤ ρ) (h₃ : ‖A₃‖ ≤ ρ) :
     ‖logMinorRemainder Q A₁ A₂ A₃‖ ≤ 216 * ρ ^ 3 := by
@@ -348,7 +351,9 @@ lemma norm_logMinorRemainder_le_of_norm_le (hQ : IsStarProjection Q) (hρ : ρ �
 /-- Let `Q` be an orthogonal projection and let `A₁`, `A₂`, `A₃` have Frobenius norm at most
 `ρ ≤ 1 / 10`. Then the minor `expMinor Q A₁ A₂ A₃ = det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))` divided
 by the exponential of `logMinorQuadratic Q A₁ A₂ A₃ = ∑ᵢ tr Q Aᵢ + ∑'_{i ≤ j} tr Q Aᵢ (1 - Q) Aⱼ`
-(the terms `i = j` halved) lies in the slit plane, away from the cut of the principal logarithm. -/
+(the terms `i = j` halved) lies in the slit plane, away from the cut of the principal logarithm.
+Here `‖expMinorError Q A₁ A₂ A₃‖ ≤ 216 (1 / 10)³` puts its exponential at distance less than
+`1` from `1`. -/
 lemma expMinor_mul_mem_slitPlane (hQ : IsStarProjection Q) (hρ : ρ ≤ 1 / 10)
     (h₁ : ‖A₁‖ ≤ ρ) (h₂ : ‖A₂‖ ≤ ρ) (h₃ : ‖A₃‖ ≤ ρ) :
     expMinor Q A₁ A₂ A₃ * cexp (-logMinorQuadratic Q A₁ A₂ A₃) ∈ slitPlane := by
@@ -537,13 +542,17 @@ lemma differentiable_logMinorQuadratic_scaleCross :
 
 /-- Schwarz's lemma for an even function: if `f` is holomorphic and bounded by `C` on the disc of
 radius `R`, even, and zero at the origin, then `‖f z‖ ≤ C (‖z‖ / R) ^ 2` on the disc. -/
-lemma norm_le_mul_sq_of_even {f : ℂ → ℂ} {R C : ℝ} {z : ℂ}
+lemma norm_le_mul_sq_of_even {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {f : ℂ → E} {R C : ℝ} {z : ℂ}
     (hf : DifferentiableOn ℂ f (Metric.ball 0 R)) (h_even : ∀ w : ℂ, f (-w) = f w)
     (h_zero : f 0 = 0) (h_bound : ∀ w ∈ Metric.ball (0 : ℂ) R, ‖f w‖ ≤ C)
     (hz : z ∈ Metric.ball (0 : ℂ) R) : ‖f z‖ ≤ C * (‖z‖ / R) ^ 2 := by
   have hR : 0 < R := Metric.nonempty_ball.1 ⟨z, hz⟩
   have h_deriv_zero : deriv f 0 = 0 := by
-    simpa [h_even, self_eq_neg] using deriv_comp_neg f 0
+    have h_eq : deriv f 0 = -deriv f 0 := by
+      simpa only [h_even, neg_zero] using deriv_comp_neg f 0
+    apply (smul_eq_zero_iff_right (two_ne_zero : (2 : ℂ) ≠ 0)).1
+    simpa only [two_smul] using (eq_neg_iff_add_eq_zero.mp h_eq)
   have h_order : (fun w : ℂ ↦ f w - f 0) =o[nhds 0] fun w : ℂ ↦ ‖w - 0‖ ^ 1 := by
     simpa [h_deriv_zero] using
       (hf.differentiableAt (Metric.ball_mem_nhds 0 hR)).hasDerivAt.isLittleO.norm_right
@@ -566,7 +575,10 @@ lemma logMinorRemainder_scaleCross_neg (hQ : IsIdempotentElem Q) (τ : ℂ) :
 /-- Let `Q` be an orthogonal projection, `0 < ζ < δ ≤ 1 / 20`, and let `A₁`, `A₂`, `A₃` have
 Frobenius norm at most `δ` and commutators with `Q` of Frobenius norm at most `ζ`. Then
 `logMinorRemainder Q A₁ A₂ A₃`, the sum of the terms of order three and more in
-`log det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))`, has norm at most `216 (2 δ)³ (ζ / δ)²`. -/
+`log det (1 + Q (exp A₁ exp A₂ exp A₃ - 1))`, has norm at most `216 (2 δ)³ (ζ / δ)²`.
+Scaling the crossing blocks gives radius `2 δ` for the cubic bound and the Schwarz estimate
+supplies `(ζ / δ)²`. This gives `1728 δ ζ²`, bounded by `10⁴ δ ζ²` in
+`det_one_add_proj_mul_eq_exp`. -/
 lemma norm_logMinorRemainder_le (hQ : IsStarProjection Q) (hδ : δ ≤ 1 / 20) (hζ : 0 < ζ)
     (hζδ : ζ < δ) (h₁ : ‖A₁‖ ≤ δ) (h₂ : ‖A₂‖ ≤ δ) (h₃ : ‖A₃‖ ≤ δ)
     (hζ₁ : ‖⁅Q, A₁⁆‖ ≤ ζ) (hζ₂ : ‖⁅Q, A₂⁆‖ ≤ ζ) (hζ₃ : ‖⁅Q, A₃⁆‖ ≤ ζ) :

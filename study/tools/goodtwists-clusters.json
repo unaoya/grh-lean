@@ -1,13 +1,13 @@
 {
- "G0 出口": ["New.GoodTwists.Statement","New.GoodTwists.FitTwistsExist"],
- "G1 補助のひねりの条件": ["New.GoodTwists.Auxiliary.PrimeSets","New.GoodTwists.Selmer.AuxiliaryTwists"],
- "G2 セルマー群を短くするひねり（一般形）": ["New.GoodTwists.Selmer.AuxiliaryPrimes","New.GoodTwists.Selmer.SelmerData","New.GoodTwists.Selmer.TiedSelmerLengths","New.GoodTwists.Selmer.Mirror","New.GoodTwists.Selmer.Descent","New.GoodTwists.Selmer.OneSystem","New.GoodTwists.Selmer.Untied","New.GoodTwists.Selmer.Line","New.GoodTwists.Selmer.StickelbergerSystems","New.GoodTwists.Selmer.StickelbergerLine","New.GoodTwists.Selmer.RootsOfUnity","New.GoodTwists.Selmer.GeneralTheorem"],
- "G3 ひねりの定理の適用": ["New.GoodTwists.Selmer.ClassSums","New.GoodTwists.Selmer.LValueSystems","New.GoodTwists.Selmer.MainSummands","New.GoodTwists.Selmer.TwistingTheorem"],
- "G4 持ち上げのガロア表現": ["New.GoodTwists.GaloisRepresentations"],
- "G5 p の上の局所の損失": ["New.GoodTwists.LocalLoss"],
- "G6 カップ積の直交（整 p 進ホッジ）": ["New.GoodTwists.Lifting"],
- "G7 リベの方法（代数）": ["New.GoodTwists.FirstOrder.FittingBlock","New.GoodTwists.FirstOrder.RibetMatrices","New.GoodTwists.FirstOrder.RibetMethod","New.GoodTwists.FirstOrder.RibetLemma"],
- "G8 補助素点のヘッケ環と一次の変形": ["New.GoodTwists.FirstOrder.OnePrime","New.GoodTwists.FirstOrder.TiedTraces","New.GoodTwists.FirstOrder.AuxiliaryPrimeTie"],
- "G9 偶の類と三角の素点": ["New.GoodTwists.FirstOrder.EvenClasses","New.GoodTwists.FirstOrder.KummerMaps","New.GoodTwists.FirstOrder.TrianglePrimes","New.GoodTwists.FirstOrder.TateTwistCocycles"],
- "G10 射影の分母の評価": ["New.GoodTwists.FirstOrder.RibetElement","New.GoodTwists.FirstOrder.TraceRelations","New.GoodTwists.FirstOrder.HeckeStrings","New.GoodTwists.FirstOrder.DenominatorBound","New.GoodTwists.FirstOrder.ClearingBound"]
+ "G0 出口": ["KeyTheorems.GoodTwists.Statement","KeyTheorems.GoodTwists.FitTwistsExist"],
+ "G1 補助のひねりの条件": ["KeyTheorems.GoodTwists.Auxiliary.PrimeSets","KeyTheorems.GoodTwists.Selmer.AuxiliaryTwists"],
+ "G2 セルマー群を短くするひねり（一般形）": ["KeyTheorems.GoodTwists.Selmer.AuxiliaryPrimes","KeyTheorems.GoodTwists.Selmer.SelmerData","KeyTheorems.GoodTwists.Selmer.TiedSelmerLengths","KeyTheorems.GoodTwists.Selmer.Mirror","KeyTheorems.GoodTwists.Selmer.Descent","KeyTheorems.GoodTwists.Selmer.OneSystem","KeyTheorems.GoodTwists.Selmer.Untied","KeyTheorems.GoodTwists.Selmer.Line","KeyTheorems.GoodTwists.Selmer.StickelbergerSystems","KeyTheorems.GoodTwists.Selmer.StickelbergerLine","KeyTheorems.GoodTwists.Selmer.RootsOfUnity","KeyTheorems.GoodTwists.Selmer.GeneralTheorem"],
+ "G3 ひねりの定理の適用": ["KeyTheorems.GoodTwists.Selmer.ClassSums","KeyTheorems.GoodTwists.Selmer.LValueSystems","KeyTheorems.GoodTwists.Selmer.MainSummands","KeyTheorems.GoodTwists.Selmer.TwistingTheorem"],
+ "G4 持ち上げのガロア表現": ["KeyTheorems.GoodTwists.GaloisRepresentations"],
+ "G5 p の上の局所の損失": ["KeyTheorems.GoodTwists.LocalLoss"],
+ "G6 カップ積の直交（整 p 進ホッジ）": ["KeyTheorems.GoodTwists.Lifting"],
+ "G7 リベの方法（代数）": ["KeyTheorems.GoodTwists.FirstOrder.FittingBlock","KeyTheorems.GoodTwists.FirstOrder.RibetMatrices","KeyTheorems.GoodTwists.FirstOrder.RibetMethod","KeyTheorems.GoodTwists.FirstOrder.RibetLemma"],
+ "G8 補助素点のヘッケ環と一次の変形": ["KeyTheorems.GoodTwists.FirstOrder.OnePrime","KeyTheorems.GoodTwists.FirstOrder.TiedTraces","KeyTheorems.GoodTwists.FirstOrder.AuxiliaryPrimeTie"],
+ "G9 偶の類と三角の素点": ["KeyTheorems.GoodTwists.FirstOrder.EvenClasses","KeyTheorems.GoodTwists.FirstOrder.KummerMaps","KeyTheorems.GoodTwists.FirstOrder.TrianglePrimes","KeyTheorems.GoodTwists.FirstOrder.TateTwistCocycles"],
+ "G10 射影の分母の評価": ["KeyTheorems.GoodTwists.FirstOrder.RibetElement","KeyTheorems.GoodTwists.FirstOrder.TraceRelations","KeyTheorems.GoodTwists.FirstOrder.HeckeStrings","KeyTheorems.GoodTwists.FirstOrder.DenominatorBound","KeyTheorems.GoodTwists.FirstOrder.ClearingBound"]
 }

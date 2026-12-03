@@ -1,12 +1,12 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.norm_padic_normalizedMainPairReciprocal_le']
-閉包 左 5247、右 7934、共通 4666、極大 75（表示 46）
+閉包 左 5238、右 7942、共通 4663、極大 70（表示 42）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
-| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.JetEstimates.Size.GaloisJetBounds | thm | 4 | 6 | 3489 |
-| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.ThetaLift.Kernels.SchurJetGauge | thm | 4 | 8 | 3439 |
-| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.ThetaFunction.JetNormalForm | thm | 6 | 10 | 3113 |
+| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.JetEstimates.Size.GaloisJetBounds | thm | 4 | 6 | 3490 |
+| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.ThetaLift.Kernels.SchurJetGauge | thm | 4 | 8 | 3440 |
+| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.ThetaFunction.JetNormalForm | thm | 6 | 10 | 3114 |
 | `New.Parameters.norm_iota_periodFactor_eq_one` | New.ThetaFunction.JetScale.Periods | thm | 6 | 9 | 1829 |
-| `New.Parameters.hasNormalForm_atRoot` | New.ThetaFunction.ThetaProducts.NormalForm | thm | 6 | 8 | 1087 |
+| `New.Parameters.hasNormalForm_atRoot` | New.ThetaFunction.ThetaProducts.NormalForm | thm | 6 | 8 | 1090 |
 | `New.Space.jetSeries_mul_eq_rescale` | New.ThetaFunction.SpaceTheta.JetLines | thm | 6 | 9 | 953 |
 | `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.AutomorphicForm.Levels.ChosenLevel | thm | 5 | 2 | 674 |
 | `New.Data.chiMLocal_eq_one_of_not_isChosen` | New.NumberTheory.Levels.LevelM.ChosenPlaces | thm | 6 | 6 | 462 |
@@ -20,15 +20,12 @@
 | `New.Data.TameChar.normQ` | New.NumberTheory.Twists.TameCharacters | def | 1 | 1 | 426 |
 | `New.Data.TameChar.star_notMem` | New.NumberTheory.Twists.TameCharacters | thm | 3 | 3 | 426 |
 | `New.Data.hasLogBound_deltaE` | New.Setting.Sizes.Field | thm | 6 | 8 | 418 |
-| `New.Data.hasLogBound_f` | New.Setting.Sizes.Magnitudes | thm | 4 | 3 | 385 |
 | `New.Data.liftWeight_le_weight_add` | New.Setting.Sizes.Weights | thm | 4 | 3 | 384 |
-| `New.Data.instHasLogUpperLogHAddRealMaxOfNatLogBHSubNegHMul` | New.Setting.Sizes.Magnitudes | thm | 4 | 3 | 364 |
 | `New.Data.isChosen_iff` | New.NumberTheory.Levels.LevelM.ChosenPlaces | thm | 5 | 3 | 359 |
 | `New.Data.instHasLogBoundCastRealMHMulIteEqBoolTrueOfNatLogB` | New.Setting.Sizes.Magnitudes | thm | 3 | 3 | 357 |
 | `New.Data.localPrimeSumTotal` | New.NumberTheory.PrimeSums.LocalPrimeSums | def | 2 | 1 | 354 |
 | `New.Data.k_add_t_add_one_le_halfGap` | New.Setting.Sizes.Magnitudes | thm | 4 | 3 | 350 |
 | `New.Data.k_pos` | New.Setting.Sizes.Magnitudes | thm | 3 | 5 | 349 |
-| `New.Data.ne_d_of_placeClass_eq` | New.NumberTheory.Places.PlaceClasses | thm | 4 | 9 | 348 |
 | `New.Data.liftWeight_eq` | New.Setting.Sizes.Magnitudes | thm | 4 | 3 | 348 |
 | `New.Data.nat_le_of_hasLogBound` | New.Setting.Sizes.Magnitudes | thm | 4 | 2 | 347 |
 | `New.Data.norm_star_piMBar_le_one` | New.NumberTheory.Levels.LevelM.PadicGeneratorNorm | thm | 2 | 3 | 343 |
@@ -36,7 +33,6 @@
 | `New.Data.t_odd` | New.Setting.Sizes.Magnitudes | thm | 5 | 8 | 343 |
 | `New.Data.piN_mul_star` | New.Setting.Data | thm | 3 | 5 | 342 |
 | `New.Data.instFactPrimeN` | New.NumberTheory.Levels.LevelN.Size | thm | 2 | 5 | 341 |
-| `New.Data.placeClass_of_mem_bPlaces` | New.Setting.Data | thm | 4 | 9 | 341 |
 | `New.Data.instHasLogBoundCastRealCeilIteEqBoolTrueOfHasLogUpperHAddAbsOfNat` | New.Setting.Sizes.Magnitudes | thm | 5 | 4 | 341 |
 | `New.Data.instHasLogUpperAbsReal` | New.Setting.Sizes.Magnitudes | thm | 5 | 4 | 341 |
 | `New.Parameters.intValuation_eq_of_mul_star` | New.NumberTheory.Field.SplitPrimePlaces | thm | 5 | 5 | 143 |
@@ -47,4 +43,4 @@
 | `New.Seesaw.translations` | New.ThetaLift.Chains.AdmissibleTranslateCombinations | def | 3 | 8 | 5 |
 | `New.Seesaw.IsAdmissibleCombination.singleCoeffs_spec` | New.ThetaLift.Chains.AdmissibleCombinations | thm | 3 | 10 | 3 |
 | `New.Seesaw.IsAdmissibleCombination.sumCoeffs_spec` | New.ThetaLift.Chains.AdmissibleCombinations | thm | 3 | 11 | 3 |
-| `New.map_rescale` | New.ThetaFunction.ThetaProducts.Resolution | thm | 6 | 10 | 1 |
+| `New.map_rescale` | New.ThetaFunction.General.LinearSubstitution | thm | 6 | 10 | 1 |

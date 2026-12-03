@@ -58,6 +58,8 @@ theta kernel of the pair (S, T), where the slice f ↦ f[x] is `New.Space.Splitt
 
 @[expose] public section
 
+open Exchange
+
 namespace New.Space.Splitting
 
 open Complex Matrix ENNReal ContinuousLinearMap

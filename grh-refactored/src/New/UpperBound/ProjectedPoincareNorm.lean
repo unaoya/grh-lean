@@ -43,10 +43,11 @@ lemma projectedPoincareClassFactor_pos : 0 < D.projectedPoincareClassFactor :=
   mul_pos (Nat.cast_pos.2 Nat.card_pos) (pow_pos (Nat.cast_pos.2 Nat.card_pos) _)
 
 include h_scale in
-/-- For a ramified source form bounded pointwise by `exp B` after applying `σ`,
-the squared norm of its projected lift is at most the exponential of the main term, prime gains,
-`B`, `compositeLiftLogError` and `log projectedPoincareClassFactor`. The squared norm for
-`normalizedPoincare` had the extra factor `c_B ^ 2` from the rational multiplier
+/-- For a ramified source form whose conjugated squared Gram norm is at most `exp B`
+at each point, bound the conjugated squared norm of the projected lift by the exponential of
+`mainAmount - m * totalRemainder`, twice the logarithmically weighted prime gains, `B`,
+`compositeLiftLogError` and `log projectedPoincareClassFactor` added together. The squared norm
+for `normalizedPoincare` had the extra factor `c_B ^ 2` from the rational multiplier
 `c_B = ∏ p ^ (-g_p)` used to make the local gains integral. -/
 lemma normSqAt_projectedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : D.RamifiedSourceForm}
     (B : ℝ)
@@ -56,10 +57,7 @@ lemma normSqAt_projectedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : 
       exp (D.mainAmount - D.m * D.totalRemainder +
         2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
         log D.projectedPoincareClassFactor) := by
-  obtain ⟨Ψ, hΨ, h_seesaw⟩ : ∃ Ψ : D.Translations →₀ ℂ,
-      IsChainDatum (1 : D.MFoldTwist).toTameChar Ψ D.seesawChainCoeffBound ∧ ∀ φ : D.RamifiedSourceForm,
-        D.lowerChain .one (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)) = compositeLift .one Ψ φ :=
-    D.exists_lowerChain_poincare_eq scale h_scale .one
+  obtain ⟨Ψ, hΨ, h_seesaw⟩ := D.exists_lowerChain_poincare_eq scale h_scale .one
   set β : ℝ := D.mainAmount - D.m * D.totalRemainder +
     2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + D.compositeLiftLogError with β_def
   -- The values of `ι₁ z = B₁ φ`, for `z = c_ss⁻¹ 𝒫 φ`, are bounded by the sizes of `φ` and the

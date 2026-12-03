@@ -24,6 +24,10 @@ representations of unitary groups I, 2016; Rallis, On the Howe duality conjectur
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 section MemberOrthogonality
 
 namespace New.Rows

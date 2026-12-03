@@ -1,7 +1,7 @@
 module
 
 public import New.BesselPoincare.GoodTypes
-public import New.PoincareMap.NearIsometry
+public import KeyTheorems.PoincareMap.NearIsometry
 
 /-!
 # Near isometry onto the good target forms
@@ -11,6 +11,8 @@ for the normalized Poincaré map.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 namespace New.Data
 

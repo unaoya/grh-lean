@@ -48,6 +48,8 @@ Known; see `Lib.Shimura.TraceFormula.MarkedDefiniteSums` and
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-!

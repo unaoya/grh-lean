@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.LowerRow.RowChain
-public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
+public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.ThetaLift.UpperRow.TranslationSupport
 public import New.UpperBound.Seesaw.WeightedLevelClasses
 public import New.UpperBound.Seesaw.AdmissibleChainData
@@ -178,8 +178,9 @@ lemma stageCutoffs_exist (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
     · exact ⟨0, fun hi' ↦ (hi hi').elim⟩
   exact Classical.axiomOfChoice h_each
 
-/-- Iterate the archimedean integrals of the outer variables, using one supplied cutoff per
-stage. -/
+/-- Iterate the archimedean cut integrals for stages `1` through `k`, using the supplied
+cutoff at each stage. At stage `0`, evaluate with outer point `g` and all other points equal to
+the identity, and multiply by the index of the chosen level. -/
 noncomputable def lowerChainCutScale (β : ∀ i, New.G D.E (D.signsY i) → ENNReal)
     (g : GInf D.E (D.signsY 0)) :
     (k : ℕ) → k ≤ 2 * D.ϱ + 1 → ((∀ i, GInf D.E (D.signsY i)) → ℂ) → ℂ
@@ -331,9 +332,7 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _)
       (hR := D.doubleLiftEvalY_of_eq D.ϱ rfl) (x := 1)
     refine ⟨l, fun ϑ φ y hy k ↦ ?_⟩
-    have h_eq := hl ϑ φ y k
-    rw [hy, Prod.mk_one_one, mul_one] at h_eq
-    exact h_eq
+    simpa only [hy, Prod.mk_one_one, mul_one] using! hl ϑ φ y k
   choose l h_stage using h_top_coeff
   obtain ⟨β, hβ⟩ := stageCutoffs_exist (D := D) _ le_rfl
   let c₀ := lowerChainCutScale β g _ le_rfl (c ∘ l)

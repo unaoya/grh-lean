@@ -36,7 +36,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -61,6 +61,10 @@ this lift in terms of the coset series and the mass of the block datum.
 -/
 
 @[expose] public section
+
+open Exchange
+
+open PoincareMap
 
 noncomputable section
 
@@ -230,17 +234,25 @@ theorem singleLift_eq_integral {j : D.LiftIndex} (y : D.PrincipalForm (D.spaceW 
   (D.singleLift_apply ϑ j y).trans
     ((D.descentPair ϑ j).thetaLift_eq_integral (D.fitsParams_descentPair ϑ j) y.val)
 
+/-- The vanishing of the normalized descent is membership in the orthogonal complement of
+the image of the theta lift at principal level. -/
+theorem normalizedDescent_eq_zero_iff_mem_orthogonal_range {j : D.LiftIndex}
+    (Ξ : (D.descentPair ϑ j).FormV) :
+    (D.descentPair ϑ j).normalizedDescent Ξ = 0 ↔ Ξ ∈ (LinearMap.range (D.singleLift ϑ j))ᗮ := by
+  rw [LinearMap.orthogonal_range, LinearMap.mem_ker, ← D.coe_adjoint_singleLift]
+  exact ⟨fun h ↦ Subtype.ext (Subtype.ext h), fun h ↦ by rw [h]; rfl⟩
+
 /-- For `1 ≤ j ≤ m`, a form `Ξ` on `V_j` has descent `θ Ξ = 0` exactly when it is orthogonal to the
 lifts of all forms of level `J_M` on `W_j`. -/
 theorem normalizedDescent_eq_zero_iff {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).FormV) :
     (D.descentPair ϑ j).normalizedDescent Ξ = 0 ↔
       ∀ y : D.PrincipalForm (D.spaceW j), inner ℂ (D.singleLift ϑ j y) Ξ = 0 := by
-  have h_descent : (D.descentPair ϑ j).normalizedDescent Ξ = 0 ↔ (D.singleLift ϑ j).adjoint Ξ =
-    0 := by
-    rw [← D.coe_adjoint_singleLift]
-    exact ⟨fun h ↦ Subtype.ext (Subtype.ext h), fun h ↦ by rw [h]; rfl⟩
-  simp only [h_descent, ← LinearMap.adjoint_inner_right]
-  exact ⟨fun h y ↦ by simp [h], fun h ↦ ext_inner_left ℂ (by simpa using h)⟩
+  rw [D.normalizedDescent_eq_zero_iff_mem_orthogonal_range, Submodule.mem_orthogonal]
+  constructor
+  · intro h y
+    exact h _ (LinearMap.mem_range_self _ _)
+  · rintro h _ ⟨y, rfl⟩
+    exact h y
 
 /-- The function `ofAlgForm` on the adelic group of `V_j`, applied to the algebraic form
 `D.singleLift ϑ j y`, is the theta lift `formLift` of `y`. -/

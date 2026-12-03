@@ -66,6 +66,8 @@ See also `Lib.Weil.Lift`.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Exchange

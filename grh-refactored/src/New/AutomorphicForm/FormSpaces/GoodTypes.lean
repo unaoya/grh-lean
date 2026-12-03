@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.YoungDiagram.FiniteGL.Labels
+public import Representations.FiniteGL.Labels
 public import New.YoungDiagram.Indices.RowIndices
 
 /-!
@@ -12,6 +12,8 @@ two level primes. The good projector is the sum of the idempotents of the good t
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 noncomputable section
 
@@ -31,7 +33,7 @@ abbrev chosenGL : Type := ∀ x : (i : Fin 2) × D.ChosenPlace i,
 
 open scoped Classical in
 /-- The finite set of families (c_w) of polynomials over the residue fields at the chosen places w
-above p₀, p₁. For each p_i, the tuple of the c_w with w above p_i lies in `New.goodTuples` for the
+above p₀, p₁. For each p_i, the tuple of the c_w with w above p_i lies in `FiniteGL.goodTuples` for the
 integer `New.Parameters.q₂` at s and the rank r. -/
 def goodTupleFamilies :
     Finset
@@ -44,7 +46,7 @@ open scoped Classical in
 /-- Let `c = (c_w)` be a family of polynomials over the residue fields at the chosen places `w`, the
 finite places of E that divide `D.piM` and one of the two level primes p₀, p₁ of the data `D`. Then
 `c` lies in `New.Data.goodTupleFamilies` exactly when, for `i = 0, 1`, the `c_w` with `w` above p_i
-form a good tuple (`New.goodTuples`): each is a label of degree `r = card D.RowIndex` with no
+form a good tuple (`FiniteGL.goodTuples`): each is a label of degree `r = card D.RowIndex` with no
 `q₂`-th root of unity of the residue field as a root, and at least one is primitive. -/
 lemma mem_goodTupleFamilies
     {c : (x : (i : Fin 2) × D.ChosenPlace i) → Polynomial (ResField
@@ -56,7 +58,7 @@ lemma mem_goodTupleFamilies
   rfl
 
 open scoped Classical in
-/-- The element e₀ of ℂ[𝖦]: the sum of the idempotents `New.tupleIdem` over the families in
+/-- The element e₀ of ℂ[𝖦]: the sum of the idempotents `FiniteGL.tupleIdem` over the families in
 `New.Data.goodTupleFamilies`. -/
 def e₀ :
     MonoidAlgebra ℂ ((i : (i : Fin 2) × D.ChosenPlace i) →
@@ -70,7 +72,7 @@ open Finset
 variable {P : Parameters} (D : Data P)
 
 open scoped Classical in
-/-- The element `D.e₀` of the group algebra ℂ[𝖦], the sum of the idempotents `New.tupleIdem` over
+/-- The element `D.e₀` of the group algebra ℂ[𝖦], the sum of the idempotents `FiniteGL.tupleIdem` over
 the families in `D.goodTupleFamilies`, is a central idempotent (self-adjoint by
 `New.IsCentralProj.self_adjoint`). -/
 lemma isCentralProj_e₀ : IsCentralProj D.e₀ := isCentralProj_sum_tupleIdem
@@ -97,7 +99,7 @@ open scoped Classical in
 /-- The idempotent `e₀` kills a pure tensor that has a hyperplane sum as a factor. Let `x = (x_v)`
 be a family of elements of the group algebras ℂ[GL_r(𝔽_v)], where `v` runs over the chosen places
 (the finite places of E that divide `D.piM` and one of the two level primes p₀, p₁) and 𝔽_v is the
-residue field. Suppose that at one place `v` the member `x_v` is `New.hyperplaneSum χ l`, the sum of
+residue field. Suppose that at one place `v` the member `x_v` is `FiniteGL.hyperplaneSum χ l`, the sum of
 `χ(det h)⁻¹ h` over the invertible `h = 1 + u lᵀ`, where `l ≠ 0` and `χ` is a character of 𝔽_v with
 `χ ^ q₂ = 1` for `q₂ = (q₀ d) ^ (s + 6)` (`q₀`, `d` the parameters of `P`, `s = D.towerExp`). Then
 `(⊗ x_v) * e₀ = 0`. -/

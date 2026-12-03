@@ -31,13 +31,13 @@ open MeasureTheory Function UniqueFactorizationMonoid Multiset IsDedekindDomain.
   Seesaw Space Grading stdLattice Rows Prod Modulus ProbabilityTheory TensorChain
 variable {P : Parameters} {D : Data P}
 
-/-- Let `𝒲_{2j+2}` be the function `unfoldStage` on `U(Y_{2j+2})` built from a ramified source form
-`φ`, the linear form `t` and the points `(ξ k, y k)` of U(Y_k). Let `w` be a place dividing
-`π_N = D.piN`. View the chosen scaling `z_w = D.scalingGenerator w`, a finite adele of norm one, as
-the point `inclXFin (scalarFin z_w)` of `U(Y_{2j+2})` that is the scalar `z_w` on the definite part
-`X_{2j+2}` and the identity on the string. Suppose `x⁻¹ z_w x` lies in `levelY`: it is integral and
-reduces to `1` at the chosen places and at those of `ϑ.Q`. Then `𝒲_{2j+2}` vanishes at `γ (a, x)`
-for every `γ` in the Bessel group `R_{2j+2}` and every archimedean point `a`. -/
+/-- The unfolded value `𝒲_{2j+2}(γ (a, x))` is zero if the conjugated scaling
+`x⁻¹ z_w x` belongs to `levelY ϑ (2j+2)`, for each Bessel element `γ` and archimedean point `a`.
+Here `w` divides `π_N = D.piN` and `z_w = D.scalingGenerator w` acts on the definite part
+`X_{2j+2}` by scalar multiplication and on the string by the identity. The level condition
+requires integrality and reduction to `1` at the chosen places and at the places of `ϑ.Q`.
+The function `𝒲_{2j+2}` comes from the ramified source form `φ`, the linear form `t`, and the
+points `(ξ k, y k)` of `U(Y_k)`. -/
 lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
@@ -52,9 +52,8 @@ lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
   -- Take `(a, x)` as the outer variable: the function is a coefficient of a chain of lifts of `φ`.
   let y' : ∀ k : ℕ, Gf D.E (D.Y k) := update y (2 * j + 1 + 1) x
   let ξ' : ∀ k : ℕ, GInf D.E (D.signsY k) := update ξ (2 * j + 1 + 1) a
-  have h_succ : unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj γ =
-      unfoldStage ϑ t φ ξ' y' (2 * j + 1) (by omega) (D.gradingY _ hj) (γ.1 * (a, x)) := by
-    simp only [unfoldStageOn_succ, ξ', y', update_self]
+  have h_succ := unfoldStageOn_succ ϑ t φ ξ' y' (2 * j + 1) hj γ
+  simp only [ξ', y', update_self] at h_succ
   rw [← unfoldStage_update ϑ t φ ξ y a x _ _ (Nat.lt_add_one _), ← h_succ]
   have h_fix := map_evaluatedDatum_of_conj_mem ϑ y' j hj (by simpa only [y', update_self] using hx)
   have h_zero := D.doubleLiftChain_eq_zero_of_ramified ϑ w j.lt_succ_self h_fix hφ
@@ -76,12 +75,11 @@ lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
   rw [h_fn]
   simp [sourceFn, algFormCoeff_apply]
 
-/-- Let `𝒲_{2j+2}` be the function `unfoldStage` on `U(Y_{2j+2})` built from the character `ϑ`, a
-ramified source form `φ`, the linear form `t` and the archimedean and finite points `(ξ k, y k)` of
-U(Y_k). Let `w` be a place dividing `π_N = D.piN`, and let `x` be a finite point whose lattice `Λ'`
-splits along `X_{2j+2}` at `w`: there the projection of `Λ'` to the span of the string lies in `Λ'`.
-Then `𝒲_{2j+2}` vanishes at `γ (a, x)` for every `γ` in the Bessel group `R_{2j+2}` and every
-archimedean point `a`. -/
+/-- The unfolded value `𝒲_{2j+2}(γ (a, x))` is zero if the lattice of `x` splits along
+`X_{2j+2}` at a place `w` dividing `π_N = D.piN`. This holds for each Bessel element `γ`
+and archimedean point `a`. Splitting means that the projection to the span of the string at
+`w` belongs to the lattice. The function `𝒲_{2j+2}` comes from the tame character `ϑ`, the
+ramified source form `φ`, the linear form `t`, and the points `(ξ k, y k)` of `U(Y_k)`. -/
 lemma unfoldStage_eq_zero_of_latticeSplitsAt (ϑ : D.TameChar)
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
@@ -106,17 +104,14 @@ lemma unfoldStage_eq_zero_of_latticeSplitsAt (ϑ : D.TameChar)
   exact unfoldStage_eq_zero_of_scalingGenerator ϑ t φ ξ y hφ j hj w γ a
     (maxCompactAt_le_levelOf w_notMem (hx.conj_scalarFin_mem hw_ne hz_int hz_off))
 
-/-- **Support**. Let `j = k + 1 ≤ 2 ϱ + 1`, so that `D.gradingY j` presents the hermitian space
-`Y_j` as a definite part `X_j` of grade zero plus a string of `2 ϱ + 1 - j` graded basis vectors.
-Let `𝒲_j` be the function `unfoldStage` on U(Y_j) that `j` unfolding steps leave. It is built from a
-tame character `ϑ` of modulus `ϑ.Q`, a source form `φ` on U(X_0) with a linear form `t` on its
-values, and adelic points `(ξ i, y i)` of U(Y_i). Assume that `φ` is ramified and that `y 0` is
-integral and reduces to `1` at the chosen places (`D.chosenLevel`). Suppose `𝒲_j (a, x) ≠ 0` for an
-archimedean point `a` and a finite point `x`, and let `r'` be a finite point of the Bessel subgroup
-of the grading such that the lattice `Λ'` of `r' x` is graded: it contains the part in each grade of
-each of its vectors. Then `q̄ ^ j Λ⁻ ⊆ Λ'⁻` and `q ^ j Λ'⁻ ⊆ Λ⁻`. Here the idele `q = twistIdele ϑ`
-generates the product of the places of `ϑ.Q`, `q̄` is its complex conjugate, `Λ` is the lattice of
-`1` in `Y_j`, and `Λ⁻`, `Λ'⁻` (`latticeMinus`) are the intersections with the span of the string. -/
+/-- If the unfolded value `𝒲_j(a, x) ≠ 0` and the lattice `Λ'` of `r' x` is graded,
+then `q̄ ^ j Λ⁻ ⊆ Λ'⁻` and `q ^ j Λ'⁻ ⊆ Λ⁻`. The point `r'` belongs to the finite Bessel
+subgroup. Here `Λ` is the lattice of `1` in `Y_j`, and `Λ⁻` and `Λ'⁻` are the intersections
+with the span of the string of `2 ϱ + 1 - j` basis vectors. The idele `q = twistIdele ϑ`
+generates the product of the places of the modulus `ϑ.Q` and `q̄` is its complex conjugate.
+The function `𝒲_j` is obtained after `j = k + 1 ≤ 2 ϱ + 1` unfolding steps from `ϑ`, the
+ramified source form `φ`, a linear form `t` on its values, and adelic points `(ξ i, y i)`
+with `y 0 ∈ D.chosenLevel`. -/
 lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))

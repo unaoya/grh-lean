@@ -23,18 +23,21 @@ attribute [local instance low] Fintype.ofFinite
 /-- Let `𝖦 = D.chosenGL` be the finite group `∏ GL_r(𝔽_w)` over the chosen places `w` above `p₀`,
 `p₁`, let `e₀ = D.e₀` be the good idempotent in `ℂ[𝖦]`, and let `ι = lowerChain ϑ` be the composite
 of the `m` lifts from `Y₀` to `Y_m` for the tame character `ϑ`. For `s ∈ 𝖦` and a form `z` of
-principal level on `Y₀`, the value at `g` of `ι (|𝖦| e₀ s z)` is the sum over `t ∈ 𝖦` of `|𝖦| e₀(t)`
-times the value of `ι z` at `g * firstBlockLift ϑ (t * s)`. -/
-lemma lowerChain_goodProjTranslate_apply {P : Parameters} {D : Data P} (ϑ : D.TameChar)
+principal level on `Y₀`, evaluate `ι (|𝖦| e₀ s z)` at the last residue level and at `g`. Its value
+is the sum over `t ∈ 𝖦` of `|𝖦| e₀(t)` times the value of `ι z` at `g * firstBlockLift ϑ (t * s)`. -/
+lemma lowerChainAtLevel_goodProjTranslate_apply {P : Parameters} {D : Data P} (ϑ : D.TameChar)
     (s : D.chosenGL) (z : ↥(D.PrincipalForm (D.spaceY 0))) (g : Gf D.E (D.Y D.m)) :
-    (lowerChain ϑ (D.goodProjTranslate s z).val).val g =
+    lowerChainAtLevel ϑ (D.goodProjTranslate s z).val g =
       ∑ t : D.chosenGL, (Nat.card D.chosenGL * D.e₀.coeff t) • (lowerChain ϑ z).val
         (g * firstBlockLift ϑ (t * s)) := by
   -- Expand the action of `e₀` as a sum over `𝖦`; the lift turns the action of `t * s` into right
   -- translation by `firstBlockLift ϑ (t * s)` (`lowerChain_principalRep`).
-  rw [D.coe_goodProjTranslate_apply]
-  simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, sum_mul, ← map_mul,
-    lowerChain_principalRep, smul_sum, mul_smul]
+  calc
+    _ = (lowerChain ϑ (D.goodProjTranslate s z).val).val g := rfl
+    _ = _ := by
+      rw [D.coe_goodProjTranslate_apply]
+      simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, sum_mul, ← map_mul,
+        lowerChain_principalRep, smul_sum, mul_smul]
 
 /-- If `c • lowerChainAtLevel ϑ z` is integral at `j`, so is `c • lowerChainAtLevel ϑ`
 applied to the underlying form of `D.goodProjTranslate s z`.
@@ -52,9 +55,11 @@ lemma goodProjTranslate_mem_integralForm {P : Parameters} {D : Data P} {p : ℕ}
   have h_value : (c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val).val.val g =
       ∑ t : D.chosenGL, (Nat.card D.chosenGL * D.e₀.coeff t) •
         c • (lowerChain ϑ z).val (g * firstBlockLift ϑ (t * s)) := by
-    change c • (lowerChainAtLevel ϑ (D.goodProjTranslate s z).val).val.val g = _
-    simp only [coe_lowerChainAtLevel_apply, lowerChain_goodProjTranslate_apply, smul_sum,
-      smul_comm c]
+    calc
+      _ = c • lowerChainAtLevel ϑ (D.goodProjTranslate s z).val g := rfl
+      _ = _ := by
+        rw [lowerChainAtLevel_goodProjTranslate_apply, smul_sum]
+        simp only [smul_comm c]
   rw [h_value]
   refine weylGauge_sum_le _ zero_le_one fun t _ ↦ ?_
   have h_int : IsIntegral ℤ (Nat.card D.chosenGL * D.e₀.coeff t) :=
@@ -173,7 +178,7 @@ lemma normSqAt_lowerChainAtLevel_goodProjTranslate_le (s : D.chosenGL) (σ : ℂ
   have h_point (g : Gf D.E (D.Y D.m)) :
       weylNormSq (σ ∘ ψ g) ≤ c ^ 3 * ∑ t : D.chosenGL, weylNormSq (σ ∘ v g t) := by
     have h_split : ψ g = ∑ t : D.chosenGL, w g t := by
-      rw [coe_lowerChainAtLevel_apply, lowerChain_goodProjTranslate_apply]
+      rw [lowerChainAtLevel_goodProjTranslate_apply]
       refine sum_congr (Finset.ext fun t ↦ by simp) fun t _ ↦ ?_
       exact congrArg ((Nat.card D.chosenGL * D.e₀.coeff t) • ·)
         (lowerChainAtLevel_principalRep_apply D (t * s) z g).symm
@@ -232,7 +237,7 @@ lemma normSqAt_goodProjTranslate_le_classCount {P : Parameters} {D : Data P} {σ
     let w (t : D.chosenGL) := (Nat.card D.chosenGL * D.e₀.coeff t) • v t
     have h_split : D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val g =
         ∑ t : D.chosenGL, w t := by
-      rw [coe_lowerChainAtLevel_apply, lowerChain_goodProjTranslate_apply]
+      rw [lowerChainAtLevel_goodProjTranslate_apply]
       exact sum_congr (Finset.ext fun t ↦ by simp) fun _ _ ↦ rfl
     rw [h_split]
     calc

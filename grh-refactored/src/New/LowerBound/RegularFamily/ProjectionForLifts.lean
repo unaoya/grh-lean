@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.RegularFamily.DenominatorForLifts
-public import New.GoodTwists.LiftRepresentations.RowsFromEigensystems
+public import KeyTheorems.GoodTwists.LiftRepresentations.RowsFromEigensystems
 public import New.LowerBound.RegularFamily.LiftSettings
 public import New.ThetaLift.SingleLifts.ChainGoodLifts
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
@@ -17,6 +17,10 @@ the lifted form of a main pair.
 -/
 
 @[expose] public section
+
+open GoodTwists
+
+open FiniteGL
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 

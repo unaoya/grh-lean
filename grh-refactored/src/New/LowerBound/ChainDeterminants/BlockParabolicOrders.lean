@@ -90,7 +90,8 @@ lemma card_parabolic_blockNumber_succ (R : Type*) [CommRing R] (j : ℕ) :
         (Nat.card (Matrix (BlockIndex N T j) T R) * Nat.card (GL T R)) := by
   rw [Nat.card_congr (parabolicLastBlockEquiv N T R j), Nat.card_prod, Nat.card_prod]
 
-/-- Number of entries strictly above the diagonal blocks, computed one block at a time. -/
+/-- The number of entries strictly above the diagonal blocks starts at zero. Appending a block
+indexed by `T` adds `card (BlockIndex N T j) * card T` free entries in its block column. -/
 def parabolicEntryCount : ℕ → ℕ
   | 0 => 0
   | j + 1 => parabolicEntryCount j + card (BlockIndex N T j) * card T

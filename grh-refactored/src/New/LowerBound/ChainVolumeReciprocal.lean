@@ -10,6 +10,8 @@ public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 
 @[expose] public section
 
+open ProductFormula
+
 namespace New.Data
 
 open Submodule Module Real Finset Matrix LevelPlaces.LevelForm LinearMap

@@ -10,6 +10,15 @@ namespace New
 
 open MvPowerSeries
 
+/-- Restricting a power series to the line of direction `v` substitutes `v p • X` for each
+variable `p`. -/
+lemma rename_rescale_eq_subst_line {σ R : Type*} [Fintype σ] [CommRing R]
+    (v : σ → R) (S : MvPowerSeries σ R) :
+    rename (fun _ : σ ↦ ()) (rescale v S) =
+      S.subst (fun p ↦ v p • (PowerSeries.X : PowerSeries R)) := by
+  simp [PowerSeries.X, subst_comp_subst_apply, rename_eq_subst, rescale_eq_subst,
+    subst_smul, subst_X, hasSubst_of_constantCoeff_zero]
+
 /-- Two power series over `ℂ` in finitely many variables are equal if their restrictions
 `rename (fun _ ↦ ()) (rescale v S)` to the line spanned by `v` agree for every vector `v`. -/
 lemma mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T : MvPowerSeries σ ℂ}

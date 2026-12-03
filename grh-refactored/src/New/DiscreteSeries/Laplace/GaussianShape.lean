@@ -11,7 +11,7 @@ Near `1` the coefficient `l.dsCoeff g` of a discrete series with a large gap is 
 (`gaussianAmplitude_spec`). The coefficient is a mean over `K` of a quotient of
 products of minors, and the estimates for one minor are multiplied over the sets `{i | t ≤ w i}` of
 a weight `w`. In the comments, `λ^ρ` is `paramAddRho l`, `Q_w` is `gapWeightedNormSq w`, and `ĝ` is
-`reducedExp ε l Z`. The Gaussian is `exp (-q)` with `q = Q_{-λ^ρ} (log g) / 4`; note `Q_{-w} = Q_w`.
+`triangularCorrectedExp ε l Z`. The Gaussian is `exp (-q)` with `q = Q_{-λ^ρ} (log g) / 4`; note `Q_{-w} = Q_w`.
 Except in the first section, the norm of a matrix is the Frobenius norm.
 
 * `USign ε` is the unitary group of the form `diag ε`; `K = maxCompactU ε` is its subgroup of
@@ -67,7 +67,9 @@ lemma one_le_pow_mul_kTypeNormSq [Nonempty n] (hl : l.HasLargeGap A) (hL : ∀ i
 `1`, `n ^ 2` and `n ^ 2 log (n + L + 1)`. Then the mean `μ.kTypeNormSq` over `K = maxCompactU ε` of
 the squared modulus of the highest weight coefficient `weightMinors μ`, for `μ = l.lowestKType`, is
 at least `exp (-5000 T)`. The inverse of `μ.kTypeNormSq` plays the part of the dimension of the
-lowest `K`-type, so this takes the place of the bound from Weyl's dimension formula. -/
+lowest `K`-type, so this takes the place of the bound from Weyl's dimension formula.
+The logarithmic estimate uses `log 2000 ≤ 2000` and `log 4 ≤ 4`, giving the rounded
+constant `5000`. -/
 lemma exp_neg_le_kTypeNormSq [Nonempty n] (hl : l.HasLargeGap A) (hL : ∀ i : n, |l i| ≤ L)
     (hT : 1 ≤ T) (hT_card : card n ^ 2 ≤ T)
     (hT_log : card n ^ 2 * Real.log (card n + L + 1) ≤ T) :
@@ -154,29 +156,29 @@ noncomputable def weightMinorRemainder (l : HCParam ε) (w : n → ℤ) (Z : Mat
 
 /-- Let `l` have distinct entries, let `w` be a weight whose order is opposite to that of `l`, let
 `Z` lie in the Lie algebra of `U(diag ε)` with Frobenius norm at most `δ ≤ 1 / 20`, and let
-`k ∈ K = maxCompactU ε`. Put `ĝ = reducedExp ε l Z = exp (-u) exp Z exp (-v)`, where `u` and `v` are
+`k ∈ K = maxCompactU ε`. Put `ĝ = triangularCorrectedExp ε l Z = exp (-u) exp Z exp (-v)`, where `u` and `v` are
 the strictly lower and the strictly upper triangular part, in the order of decreasing `l`, of the
 block diagonal part of `Z` (the entries `Z i j` with `ε i = ε j`). Then the highest weight
 coefficient `weightMinors w (kᴴ ĝ k)` is `exp (tr (diag w * Z) + Q_w (Z) / 4 + r)` with
 `|r| ≤ 10 ^ 5 δ (Q_w (Z) + Q_w (k))`. -/
-lemma weightMinors_conj_reducedExp_eq_cexp (hl : Function.Injective l)
+lemma weightMinors_conj_triangularCorrectedExp_eq_cexp (hl : Function.Injective l)
     (hw : ∀ i j : n, w j < w i → l i < l j) (hZ : Z ∈ unitaryLie (signMatrix ε))
     (hδ : δ ≤ 1 / 20) (hZ_le : ‖Z‖ ≤ δ) (k : maxCompactU ε) :
     let r := weightMinorRemainder l w Z k
-    weightMinors w ((k : Matrix n n ℂ)ᴴ * reducedExp ε l Z * k) =
+    weightMinors w ((k : Matrix n n ℂ)ᴴ * triangularCorrectedExp ε l Z * k) =
         cexp ((intDiagonal w * Z).trace + (gapWeightedNormSq w Z / 4 : ℝ) + r) ∧
       ‖r‖ ≤ 10 ^ 5 * δ * (gapWeightedNormSq w Z + gapWeightedNormSq w k) := by
   -- Multiply the formulas for one minor over the sets `{i | t ≤ w i}`.
   have hk : (k : Matrix n n ℂ)ᴴ * k = 1 := maxCompactU_conjTranspose_mul_self k
-  have h_det : ((k : Matrix n n ℂ)ᴴ * reducedExp ε l Z * k).det = cexp Z.trace := by
-    rw [det_mul, det_mul, mul_right_comm, ← det_mul, hk, det_one, one_mul, det_reducedExp]
+  have h_det : ((k : Matrix n n ℂ)ᴴ * triangularCorrectedExp ε l Z * k).det = cexp Z.trace := by
+    rw [det_mul, det_mul, mul_right_comm, ← det_mul, hk, det_one, one_mul, det_triangularCorrectedExp]
   let r (t : ℤ) := principalMinorRemainder ε l (t ≤ w ·) Z k
   have h_minor (t : ℤ) :
-      principalMinor ((k : Matrix n n ℂ)ᴴ * reducedExp ε l Z * (k : Matrix n n ℂ)) (t ≤ w ·) =
+      principalMinor ((k : Matrix n n ℂ)ᴴ * triangularCorrectedExp ε l Z * (k : Matrix n n ℂ)) (t ≤ w ·) =
         cexp ((coordProj (t ≤ w ·) * Z).trace + (‖⁅coordProj (t ≤ w ·), Z⁆‖ ^ 2 / 4 : ℝ) + r t) ∧
       ‖r t‖ ≤ 10 ^ 5 * δ *
         (‖⁅coordProj (t ≤ w ·), Z⁆‖ ^ 2 + ‖⁅coordProj (t ≤ w ·), (k : Matrix n n ℂ)⁆‖ ^ 2) :=
-    principalMinor_conj_reducedExp_eq_cexp hl
+    principalMinor_conj_triangularCorrectedExp_eq_cexp hl
       (fun i j hi hj ↦ hw i j ((not_le.1 hj).trans_le hi)) hZ hδ
       hZ_le hk (mem_maxCompactU.1 k.2)
   let M : ℤ := ∑ j : n, |w j|
@@ -184,7 +186,7 @@ lemma weightMinors_conj_reducedExp_eq_cexp (hl : Function.Injective l)
   rw [show weightMinorRemainder l w Z k = ∑ t ∈ Ioc (-M) M, r t from rfl]
   constructor
   · have h_prod : ∏ t ∈ Ioc (-M) M,
-        principalMinor ((k : Matrix n n ℂ)ᴴ * reducedExp ε l Z * (k : Matrix n n ℂ)) (t ≤ w ·) =
+        principalMinor ((k : Matrix n n ℂ)ᴴ * triangularCorrectedExp ε l Z * (k : Matrix n n ℂ)) (t ≤ w ·) =
           cexp ((intDiagonal w * Z).trace + M * Z.trace + (gapWeightedNormSq w Z / 4 : ℝ) +
             ∑ t ∈ Ioc (-M) M, r t) := by
       rw [prod_congr rfl fun t _ ↦ (h_minor t).1, ← exp_sum, sum_add_distrib, sum_add_distrib,
@@ -241,7 +243,7 @@ Frobenius norm at most `δ ≤ 1 / 20`, and let `k ∈ K = maxCompactU ε`. Put
 `λ^ρ = paramAddRho l = λ + ρ` and `μ = l.lowestKType = λ + ρ - 2ρ_c`, where `ρ` and `ρ_c` are the
 half sums of the roots and of the compact roots that are positive for `λ`. Put also
 `Q_w (X) = ∑_{i, j} |w i - w j| |X i j| ^ 2`, `q = Q_{-λ^ρ} (Z) / 4` and
-`ĝ = reducedExp ε l Z = exp (-u) exp Z exp (-v)`, where `u` and `v` are the strictly lower and the
+`ĝ = triangularCorrectedExp ε l Z = exp (-u) exp Z exp (-v)`, where `u` and `v` are the strictly lower and the
 strictly upper triangular part, in the order of decreasing `l`, of the block diagonal part of `Z`
 (the entries `Z i j` with `ε i = ε j`). Then the denominator `weightMinors (-λ^ρ) (kᴴ ĝ k)` of
 Flensted-Jensen's integrand at `ĝ`, a product of principal minors, is `exp (q - tr μ Z - r)` with
@@ -250,13 +252,13 @@ lemma weightMinors_neg_paramAddRho_eq_cexp (hl : l.HasGap h)
     (hZ : Z ∈ unitaryLie (signMatrix ε)) (hδ : δ ≤ 1 / 20) (hZ_le : ‖Z‖ ≤ δ)
     (hq : q = gapWeightedNormSq (-paramAddRho l) Z / 4) (k : maxCompactU ε) :
     let r := denominatorRemainder l Z k
-    weightMinors (-paramAddRho l) ((k : Matrix n n ℂ)ᴴ * reducedExp ε l Z * k) =
+    weightMinors (-paramAddRho l) ((k : Matrix n n ℂ)ᴴ * triangularCorrectedExp ε l Z * k) =
         cexp (q - (intDiagonal l.lowestKType * Z).trace - r) ∧
       ‖r‖ ≤ 5 * 10 ^ 5 * δ * (q + gapWeightedNormSq l.lowestKType k + card n ^ 2) := by
   have h_order (i j : n) (hij : (-paramAddRho l) j < (-paramAddRho l) i) : l i < l j :=
     hl.paramAddRho_lt_iff.1 (neg_lt_neg_iff.1 hij)
   let r₀ := weightMinorRemainder l (-paramAddRho l) Z k
-  obtain ⟨hr₀_eq, hr₀_le⟩ := weightMinors_conj_reducedExp_eq_cexp hl.injective h_order hZ
+  obtain ⟨hr₀_eq, hr₀_le⟩ := weightMinors_conj_triangularCorrectedExp_eq_cexp hl.injective h_order hZ
     hδ hZ_le k
   rw [show denominatorRemainder l Z k =
     (intDiagonal (paramAddRho l) * Z).trace - (intDiagonal l.lowestKType * Z).trace - r₀ from rfl]
@@ -319,12 +321,16 @@ lemma flenstedJensen_div_exp_sub {y : Matrix n n ℂ} {θ : ℂ} {r : maxCompact
 
 /-- Let `δ T ≤ 10 ^ (-12)`, `T ≥ 1`, `0 ≤ N ≤ T`, `0 ≤ m ≤ exp (-Q / 2)` and
 `|r| ≤ 10 ^ 6 δ (q + Q + N)`, with `δ`, `q`, `Q` nonnegative. Then `m exp (-q) |exp r - 1|` is at
-most `exp (-q) m / 10 + exp (-5100 T)`: either `r` is small, or `m exp (-q)` is. -/
+most `exp (-q) m / 10 + exp (-5100 T)` by separating the cases of small and large
+`q + Q + N`. The exponent `5100 = 5000 + 100` allows the additive error to be bounded by
+`exp (-100 T)` after dividing by `kTypeNormSq`, using `exp_neg_le_kTypeNormSq`. -/
 lemma mul_norm_exp_sub_one_le {m Q N : ℝ} {r : ℂ} (hT : 1 ≤ T) (hδ_nonneg : 0 ≤ δ)
     (hδT : δ * T ≤ 1e-12) (hq : 0 ≤ q) (hQ : 0 ≤ Q) (hN_nonneg : 0 ≤ N) (hN : N ≤ T)
     (hm_nonneg : 0 ≤ m) (hm : m ≤ Real.exp (-(Q / 2))) (hr : ‖r‖ ≤ 10 ^ 6 * δ * (q + Q + N)) :
     m * Real.exp (-q) * ‖cexp r - 1‖ ≤ Real.exp (-q) / 10 * m + Real.exp (-(5100 * T)) := by
   set s : ℝ := q + Q + N with hs
+  -- Below `50000 * T`, the condition on `δ * T` bounds `‖r‖` by `1 / 20`.
+  -- Above it, the exponent `-Q / 2 - q + s / 4` is at most `-s / 4 + N / 2 ≤ -5100 * T`.
   rcases le_total s (50000 * T) with h_small | h_large
   · have hr_small : ‖r‖ ≤ 1 / 20 := by linarith [mul_le_mul_of_nonneg_left h_small hδ_nonneg]
     calc m * Real.exp (-q) * ‖cexp r - 1‖ ≤ m * Real.exp (-q) * (2 * (1 / 20)) := by
@@ -372,16 +378,16 @@ lemma gaussianAmplitude_spec [Nonempty n] (hl : l.HasLargeGap A)
   have hq_nonneg : 0 ≤ q := by positivity
   dsimp only [gaussianAmplitude]
   refine ⟨⟨Real.exp_nonneg _, Real.exp_le_one_iff.2 (by linarith)⟩, ?_⟩
-  -- Step 1: a mean over `K`. The unipotent factors of `reducedExp ε l Z` do not change the
+  -- Step 1: a mean over `K`. The unipotent factors of `triangularCorrectedExp ε l Z` do not change the
   -- integral.
-  have h_dsCoeff_eq : l.dsCoeff g = l.flenstedJensen 1 (reducedExp ε l Z) := by
-    rw [flenstedJensen_reducedExp hl (by linarith), exp_logOneAdd hg_half, add_sub_cancel,
+  have h_dsCoeff_eq : l.dsCoeff g = l.flenstedJensen 1 (triangularCorrectedExp ε l Z) := by
+    rw [flenstedJensen_triangularCorrectedExp hl (by linarith), exp_logOneAdd hg_half, add_sub_cancel,
       dsCoeff_eq_flenstedJensen hl (one_mem _)
         (by simpa using isAccretive_of_norm_sub_one_lt (hg.trans_lt (by linarith))),
       inv_one, one_mul]
   let r := denominatorRemainder l Z
   have h_denom (k : maxCompactU ε) :
-      weightMinors (-paramAddRho l) ((k : Matrix n n ℂ)ᴴ * reducedExp ε l Z * k) =
+      weightMinors (-paramAddRho l) ((k : Matrix n n ℂ)ᴴ * triangularCorrectedExp ε l Z * k) =
         cexp (q - (intDiagonal l.lowestKType * Z).trace - r k) ∧
       ‖r k‖ ≤ 5 * 10 ^ 5 * (2 * δ) * (q + gapWeightedNormSq l.lowestKType k + card n ^ 2) :=
     weightMinors_neg_paramAddRho_eq_cexp hl hZ_mem (by linarith) hZ_le hq k
@@ -389,7 +395,8 @@ lemma gaussianAmplitude_spec [Nonempty n] (hl : l.HasLargeGap A)
       (∫ k : maxCompactU ε,
           (‖weightMinors l.lowestKType k‖ ^ 2 * Real.exp (-q) : ℝ) * (cexp (r k) - 1) ∂haarK ε) /
         l.lowestKType.kTypeNormSq := by
-    rw [h_dsCoeff_eq, flenstedJensen_div_exp_sub (det_reducedExp.trans_ne (exp_ne_zero _)) (fun k ↦ (h_denom k).1)]
+    rw [h_dsCoeff_eq, flenstedJensen_div_exp_sub
+      (det_triangularCorrectedExp.trans_ne (exp_ne_zero _)) (fun k ↦ (h_denom k).1)]
   -- Step 2: the integrand is small where `r k` is not.
   have h_point (k : maxCompactU ε) :
       ‖(‖weightMinors l.lowestKType k‖ ^ 2 * Real.exp (-q) : ℝ) * (cexp (r k) - 1)‖ ≤

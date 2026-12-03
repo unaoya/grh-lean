@@ -44,9 +44,8 @@ lemma integral_exp_neg_inv_mul_normalizedVolume {ι : Type} [Fintype ι] [Decida
     HasGaussianIntegral.integral_exp_eq (by positivity)]
   simp [NNReal.smul_def, mul_pow, pi_ne_zero]
 
-/-- A function on `ι → ℂ` bounded by `C * exp (-|y|² / a)` has integral of norm at most
-`C * a ^ card ι` against `normalizedVolume ι`, for `a > 0`. This measure is Lebesgue measure
-divided by `π ^ card ι`, so that `exp (-|y|²)` has integral `1`. -/
+/-- If the norm of a function on `ι → ℂ` is bounded by `C * exp (-|y|² / a)` for `a > 0`,
+the norm of its integral against `normalizedVolume ι` is at most `C * a ^ card ι`. -/
 lemma norm_integral_normalizedVolume_le {ι : Type} [Fintype ι] [DecidableEq ι] {a C : ℝ}
     (ha : 0 < a) {f : (ι → ℂ) → ℂ} (hf : ∀ y : ι → ℂ, ‖f y‖ ≤ C * exp (-a⁻¹ * ∑ i : ι, ‖y i‖ ^ 2)) :
     ‖∫ y : ι → ℂ, f y ∂normalizedVolume ι‖ ≤ C * a ^ card ι := by
@@ -105,12 +104,10 @@ lemma Parameters.map_jet_eq_integral {V : Space (P.E s) (n' × n) (homSigns 1 1)
       holomorphicCoord (realSigns (P.E s) (homSigns (1 : n → ℤˣ) (1 : n' → ℤˣ))) y = star y := by
     ext i
     simp [holomorphicCoord_eq, realSigns, pairSign]
-  have h_scaled : (fun i ↦ t * star y i) = t • star y := by
-    funext i
-    rw [Pi.smul_apply, smul_eq_mul]
   have h_eval : eval (star y) (aeval (fun i ↦ t • X i) Q') = eval (t • star y) Q' := by
-    simp only [aeval_eq_bind₁, MvPolynomial.eval, eval₂Hom_bind₁, MvPolynomial.smul_eq_C_mul,
-      map_mul, eval₂Hom_C, eval₂Hom_X', RingHom.id_apply, h_scaled]
+    simpa only [MvPolynomial.aeval_eq_eval, MvPolynomial.smul_eq_C_mul, map_mul, eval_C,
+      eval_X, Pi.smul_def, smul_eq_mul] using
+      MvPolynomial.comp_aeval_apply (fun i ↦ t • X i) (aeval (star y)) Q'
   rw [polyVector_apply, h_coords, h_eval]
 
 /-- Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral

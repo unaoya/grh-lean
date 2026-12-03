@@ -1,11 +1,16 @@
 module
 
 public import New.UpperBound.Divisibility.SourceMinorCoordinates
-public import New.LinearAlgebra.TruncatedColength
+public import NumberTheory.ProductFormula.TruncatedColength
+import New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator
 
 /-! # Coordinates of the marked Hecke image at exceptional primes -/
 
 @[expose] public section
+
+open ProductFormula
+
+open HeckeColength
 
 noncomputable section
 
@@ -119,9 +124,10 @@ private lemma integral_inverse_minor_allMinorNorm
         rw [← mul_assoc, inv_mul_cancel₀ h_pos.ne', one_mul]
     _ = _ := by rw [h_det, mul_one]
 
-/-- Coordinates from an augmented matrix: a maximal minor becomes a basis of its integral
-column span, and the norm of the inverse on all degrees is the reciprocal of the maximal
-minor norm. -/
+/-- Choose columns of the augmented matrix with maximal full-row minor norm. They form a
+basis of its integral column span. A vector lies in this span exactly when its coordinates
+after applying the inverse basis matrix `U` have norm at most one. The all-minor norm of
+`Uᵀ` is the reciprocal of the augmented matrix's maximal minor norm. -/
 private lemma exists_augmentedInverse
     {J : Type} [Fintype J] [DecidableEq J] (ι : PrimePadicIso)
     (A : Matrix J J ι.integers) {a : ι.integers} (ha : (a : ℂ) ≠ 0) :
@@ -155,7 +161,7 @@ private lemma exists_augmentedInverse
         rw [range_mulVecLin]
         refine Submodule.span_le.2 (Set.range_subset_iff.2 fun i ↦ ?_)
         exact ⟨Pi.single (e i) 1, by ext j; simp [M]⟩
-      obtain ⟨w, hw⟩ := h_range (show M.mulVecLin x ∈ M.mulVecLin.range from ⟨x, rfl⟩)
+      obtain ⟨w, hw⟩ := h_range (LinearMap.mem_range_self M.mulVecLin x)
       refine ⟨w, ?_⟩
       ext i
       have h_z : S *ᵥ (U *ᵥ z) = z := by
@@ -176,6 +182,105 @@ private lemma exists_augmentedInverse
       rw [← ι.norm_place]
       exact (w i).prop
   · rw [integral_inverse_minor_allMinorNorm ι hS (fun i j ↦ hB_int i (e j)), he]
+
+
+/-- An integral coordinate map identifies an image colength with the bound on its
+truncated matrix colength. For a single edge, the elementary divisor bound supplies the
+divisibility certificate. -/
+private lemma exists_matrix_truncatedColength_le_of_isOntoUpToColength
+    {O I V : Type*} [CommRing O] [Fintype I] [DecidableEq I] [AddCommGroup V] [Module O V]
+    {p m : ℕ} (hp : 1 < p) (v : Valuation O ℝ≥0)
+    (h_integral : ∀ z : O, v z ≤ 1) (hv : v (p : O) = (p : ℝ≥0)⁻¹)
+    (M : Submodule O V) (F : (I → O) →ₗ[O] V)
+    (hF : Function.Injective F) (h_range : F.range = M)
+    (Y : Module.End O V) {cost : ℝ} (hY : IsOntoUpToColength (p : O) M m Y cost) :
+    ∃ A : Matrix I I O, F ∘ₗ A.mulVecLin = Y ∘ₗ F ∧
+      truncatedColength p v A ((p : O) ^ m) ≤ cost := by
+  obtain ⟨h_keep, l, hl, h_colength⟩ := hY
+  let e : (I → O) ≃ₗ[O] M := (LinearEquiv.ofInjective F hF).trans (LinearEquiv.ofEq _ _ h_range)
+  let Y₀ : Module.End O M := (Y.comp M.subtype).codRestrict M
+    (fun x ↦ h_keep ⟨x, x.prop, rfl⟩)
+  let A := LinearMap.toMatrix' (e.symm.toLinearMap ∘ₗ Y₀ ∘ₗ e.toLinearMap)
+  have h_comm : F ∘ₗ A.mulVecLin = Y ∘ₗ F := by
+    apply LinearMap.ext
+    intro x
+    calc
+      F (A.mulVecLin x) = ((e (e.symm (Y₀ (e x))) : M) : V) :=
+        congrArg F (LinearMap.toMatrix'_mulVec _ x)
+      _ = (Y₀ (e x) : V) := by rw [e.apply_symm_apply]
+      _ = Y (F x) := rfl
+  let N : Submodule O (I → O) := A.mulVecLin.range ⊔ (p : O) ^ m • ⊤
+  have h_image : N.map F = M.map Y ⊔ (p : O) ^ m • M := by
+    dsimp only [N]
+    rw [Submodule.map_sup, Submodule.map_pointwise_smul, Submodule.map_top, h_range,
+      ← LinearMap.range_comp, h_comm, LinearMap.range_comp, h_range]
+  have h_bound : ColengthDvd ⊤ N ((p : O) ^ l) := by
+    refine h_colength.comap F (fun x _ ↦ ?_) fun x _ hx ↦ ?_
+    · rw [← h_range]
+      exact ⟨x, rfl⟩
+    · rw [← h_image] at hx
+      obtain ⟨y, hy, h_eq⟩ := hx
+      exact (hF h_eq) ▸ hy
+  exact ⟨A, h_comm, (truncatedColength_le_of_colengthDvd A hp v h_integral hv h_bound).trans hl⟩
+
+namespace Data
+
+open scoped Classical in
+private lemma IsMarked.exists_truncatedColengthMatrix_pow {P : Parameters} {D : Data P}
+    {p : ℕ} [Fact p.Prime] [PadicPlace p] {Λ : Finset (FinPlace D.E)} (hΛ : D.IsMarked Λ)
+    (v : Valuation embValRing ℝ≥0) (h_integral : ∀ z : embValRing, v z ≤ 1)
+    (hv : v (p : embValRing) = (p : ℝ≥0)⁻¹)
+    (F : (D.SourceValueIndex → embValRing) →ₗ[embValRing] D.SourceForm)
+    (hF : Function.Injective F) (h_range : F.range = D.IntegralSourceForm) :
+    ∃ A : Matrix D.SourceValueIndex D.SourceValueIndex embValRing,
+      F ∘ₗ A.mulVecLin = (hΛ.scaledHeckeOperatorProduct ^ D.m) ∘ₗ F ∧
+      truncatedColength p v A ((p : embValRing) ^ D.collisionExponent p) ≤
+        D.markedColengthLoss Λ * Module.finrank ℂ D.SourceForm := by
+  classical
+  let m := D.collisionExponent p
+  let a : embValRing := (p : embValRing) ^ m
+  let cost (l : FinPlace D.E) : ℝ :=
+    12 * D.heckeScalingExponent l / (D.m * p) + 1 / (D.m ^ 2 * D.f) * m
+  have hp : 1 < p := (Fact.out : p.Prime).one_lt
+  have h_edge (l : Λ) : ∃ A : Matrix D.SourceValueIndex D.SourceValueIndex embValRing,
+      F ∘ₗ A.mulVecLin = hΛ.scaledHeckeOperator l ∘ₗ F ∧
+      truncatedColength p v A a ≤ cost l * Module.finrank ℂ D.SourceForm :=
+    exists_matrix_truncatedColength_le_of_isOntoUpToColength hp v h_integral hv
+      _ F hF h_range _ (hΛ.isOntoUpToColength_scaledHeckeOperator m l.prop)
+  have h_list (L : List Λ) : ∃ A : Matrix D.SourceValueIndex D.SourceValueIndex embValRing,
+      F ∘ₗ A.mulVecLin = (L.map hΛ.scaledHeckeOperator).prod ∘ₗ F ∧
+      truncatedColength p v A a ≤ (L.map fun l : Λ ↦ cost l * Module.finrank ℂ D.SourceForm).sum := by
+    induction L with
+    | nil =>
+      have h_one := truncatedMinorNorm_diagonal v h_integral (fun _ : D.SourceValueIndex ↦
+        (1 : embValRing)) a
+      rw [diagonal_one] at h_one
+      simp only [map_one, max_eq_left (h_integral a), Finset.prod_const_one] at h_one
+      refine ⟨1, ?_, ?_⟩
+      · simp [Module.End.one_eq_id]
+      · simp [truncatedColength, h_one]
+    | cons l L ih =>
+      obtain ⟨A, hA, hA_le⟩ := h_edge l
+      obtain ⟨B, hB, hB_le⟩ := ih
+      refine ⟨A * B, ?_, ?_⟩
+      · simp only [mulVecLin_mul, List.map_cons, List.prod_cons, Module.End.mul_eq_comp]
+        rw [← LinearMap.comp_assoc, hA, LinearMap.comp_assoc, hB, LinearMap.comp_assoc]
+      · exact (truncatedColength_mul_le hp v h_integral hv m A B).trans
+          (by simpa only [List.map_cons, List.sum_cons] using add_le_add hA_le hB_le)
+  let L : List Λ := (List.replicate D.m Λ.attach.toList).flatten
+  have h_prod :
+      (L.map hΛ.scaledHeckeOperator).prod = hΛ.scaledHeckeOperatorProduct ^ D.m := by
+    simp [L, IsMarked.scaledHeckeOperatorProduct]
+  have h_cost : (L.map fun l : Λ ↦ cost l * Module.finrank ℂ D.SourceForm).sum =
+      (D.m * ∑ l ∈ Λ, cost l) * Module.finrank ℂ D.SourceForm := by
+    rw [← Λ.sum_attach, mul_assoc, sum_mul, ← sum_map_toList]
+    simp [L, List.sum_flatten]
+  obtain ⟨A, h_A, h_le⟩ := h_list L
+  rw [h_prod] at h_A
+  rw [h_cost] at h_le
+  exact ⟨A, h_A, h_le⟩
+
+end Data
 
 
 namespace Data
@@ -208,12 +313,6 @@ lemma exists_exceptionalSourceCoordinates (ι : PrimePadicIso)
   have h_local : D.localSourceModule p = S := by
     simp only [localSourceModule, hm', he', dite_true]
     rfl
-  obtain ⟨h_keep, l, hl, h_colength⟩ := hΛ.isOntoUpToColength_prod_scaledHeckeOperator_pow
-  have h_bound : (l : ℝ) ≤ D.allowedLoss p * Module.finrank ℂ D.SourceForm := by
-    have h_loss : 0 ≤ D.loss p := le_trans (by positivity) (D.le_loss p)
-    refine hl.trans ?_
-    simp only [allowedLoss, hm', ite_true]
-    exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
   obtain ⟨r, hr, h_r⟩ := exists_reps_integralAbove (K := D.levelX 0) p
   let ev := D.sourceValueCoordAt r
   let F : (I → O) →ₗ[O] D.SourceForm :=
@@ -239,29 +338,23 @@ lemma exists_exceptionalSourceCoordinates (ι : PrimePadicIso)
       LinearMap.range_eq_top.2 (LinearEquiv.curry O O _ _).surjective, Submodule.map_top]
     exact Columns.range_sourceFormOfValues hr h_r
   let e : (I → O) ≃ₗ[O] M := (LinearEquiv.ofInjective F hF).trans (LinearEquiv.ofEq _ _ h_range)
-  let Y₀ : M →ₗ[O] M := (Y.comp M.subtype).codRestrict M
-    (fun x ↦ h_keep ⟨x, x.prop, rfl⟩)
-  let A := LinearMap.toMatrix' (e.symm.toLinearMap ∘ₗ Y₀ ∘ₗ e.toLinearMap)
-  have h_comm : F ∘ₗ A.mulVecLin = Y ∘ₗ F := by
-    apply LinearMap.ext
-    intro x
-    change F (A *ᵥ x) = Y (F x)
-    rw [LinearMap.toMatrix'_mulVec]
-    change ((e (e.symm (Y₀ (e x))) : M) : D.SourceForm) = _
-    rw [e.apply_symm_apply]
-    rfl
+  obtain ⟨A, h_comm, h_trunc⟩ := hΛ.toIsMarked.exists_truncatedColengthMatrix_pow
+    ι.integerValuation ι.integerValuation_le_one ι.integerValuation_prime F hF h_range
+  have h_bound : truncatedColength p ι.integerValuation A a ≤
+      D.allowedLoss p * Module.finrank ℂ D.SourceForm := by
+    refine h_trunc.trans (mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _))
+    rw [D.allowedLoss_eq_exceptional hm' he']
+    exact D.markedColengthLoss_le_exceptionalPrimeLoss hΛ.isSmallNonsplit he'
   let C := fromCols A (a • (1 : Matrix I I O))
   have h_S : C.mulVecLin.range.map F = S := by
     rw [Matrix.range_fromCols_smul_one, Submodule.map_sup, Submodule.map_pointwise_smul,
       Submodule.map_top, h_range, ← LinearMap.range_comp, h_comm, LinearMap.range_comp, h_range]
-  have ha : (a : ℂ) ≠ 0 := by
-    change (p : ℂ) ^ D.collisionExponent p ≠ 0
-    exact pow_ne_zero _ (by exact_mod_cast ι.prime.prop.ne_zero)
+  have ha : (a : ℂ) ≠ 0 :=
+    pow_ne_zero _ (by exact_mod_cast ι.prime.prop.ne_zero)
   obtain ⟨U, h_inverse, h_norm⟩ := exists_augmentedInverse ι A ha
   let c : D.SourceForm →ₗ[ℂ] I → ℂ := U.mulVecLin ∘ₗ ev
   have hc (φ : D.SourceForm) : φ ∈ coordinateLattice ι c ↔ φ ∈ S := by
-    rw [coordinateLattice_mem_iff]
-    change (∀ j, ‖ι.iso ((U *ᵥ ev φ) j)‖ ≤ 1) ↔ _
+    simp only [coordinateLattice_mem_iff, c, LinearMap.comp_apply, mulVecLin_apply]
     rw [h_inverse, ← h_S]
     constructor
     · rintro ⟨w, hw⟩
@@ -274,7 +367,7 @@ lemma exists_exceptionalSourceCoordinates (ι : PrimePadicIso)
     ext i j
     have h_basis : ((b i : M) : D.SourceForm) = F (Pi.single i 1) := by
       simp [b, e]
-    change (U *ᵥ ev (b i : D.SourceForm)) j = U j i
+    simp only [coordinateMatrix, of_apply, c, LinearMap.comp_apply, mulVecLin_apply, transpose_apply]
     rw [h_basis, h_ev]
     have h_single : (fun k : I ↦ ((Pi.single i (1 : O) : I → O) k : ℂ)) =
         (Pi.single i (1 : ℂ) : I → ℂ) := by
@@ -285,8 +378,6 @@ lemma exists_exceptionalSourceCoordinates (ι : PrimePadicIso)
   let κ : ℝ≥0∞ := ((maximalMinorNorm ι.iso.toRingHom (C.map ι.integers.subtype))⁻¹ : ℝ≥0)
   have h_κ : colengthNorm ι c M = κ := by
     rw [colengthNorm_eq_coordinateAllMinorNorm_basis ι c M b, coordinateAllMinorNorm, h_b, h_norm]
-  have h_index : ColengthDvd M (coordinateLattice ι c) (p ^ l) :=
-    h_colength.comap (LinearMap.id (R := O)) (fun _ h ↦ h) (fun φ _ hφ ↦ (hc φ).2 hφ)
   let cs := c.comp D.RamifiedSourceForm.subtype
   have h_restrict : colengthNorm ι cs (D.integralRamifiedAt ι) ≤ colengthNorm ι c M := by
     refine iSup_le fun n ↦ iSup_le fun x ↦ ?_
@@ -294,10 +385,14 @@ lemma exists_exceptionalSourceCoordinates (ι : PrimePadicIso)
   refine ⟨cs, κ, fun φ hφ ↦ ?_, h_restrict.trans_eq h_κ, ?_⟩
   · rw [h_local]
     exact (hc φ.val).1 hφ
-  · rw [← h_κ]
-    refine (colengthNorm_le_of_colengthDvd ι c M l h_index).trans (ENNReal.ofReal_le_ofReal ?_)
-    rw [← Real.rpow_natCast]
-    exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast ι.prime.prop.one_le) h_bound
+  · have h_κ_power : κ =
+        (((p : ℝ≥0) ^ truncatedColength p ι.integerValuation A a : ℝ≥0) : ℝ≥0∞) :=
+      congrArg ((↑) : ℝ≥0 → ℝ≥0∞)
+        (augmented_minor_inv_eq_rpow_truncatedColength ι A (D.collisionExponent p))
+    rw [h_κ_power, ← ENNReal.ofReal_coe_nnreal, NNReal.coe_rpow, NNReal.coe_natCast]
+    exact ENNReal.ofReal_le_ofReal
+      (Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast ι.prime.prop.one_le) h_bound)
+
 
 end Data
 

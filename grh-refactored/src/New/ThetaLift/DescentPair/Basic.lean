@@ -16,6 +16,10 @@ operators at split places away from the level.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 noncomputable section
 
 namespace New

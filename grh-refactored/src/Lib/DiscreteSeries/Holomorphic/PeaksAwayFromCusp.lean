@@ -54,6 +54,8 @@ Saunders, Math. Comp. 28 (1974) 505-535.
 
 @[expose] public section
 
+open PoincareMap
+
 open NumberField Matrix Real Finset UpperHalfPlane Function Prod ComplexConjugate New Space G
   Norms.L2Operator
 

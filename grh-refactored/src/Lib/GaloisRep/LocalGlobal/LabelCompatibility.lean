@@ -2,7 +2,7 @@ module
 
 public import Lib.GaloisRep.BaseChange.ShintaniLift
 public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
-public import Lib.General.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Green.TauFunctions
 public import Lib.GaloisRep.QuadraticDescent.GrunwaldSteps
 
 /-!
@@ -37,7 +37,7 @@ Notions from other files:
 * `New.IsPlaceOver A w`: the valuation subring `A` of `Ω` lies over `w`, that is, an integer of `E`
   is in the maximal ideal of `A` exactly when it lies in `w`.
 * `New.Cohomology.centrePrime Ω A`: the integers of `Ω` that lie in the maximal ideal of `A`.
-* `New.charName T χ`: the unit of `k_w` that names the character `χ` of `k_wˣ`; the map `χ ↦ x_χ` is
+* `FiniteGL.charName T χ`: the unit of `k_w` that names the character `χ` of `k_wˣ`; the map `χ ↦ x_χ` is
   an isomorphism from the character group of `k_wˣ` to `k_wˣ` that depends on `T`.
 * `New.GaloisRep.PolyKillsAt r A s Q`: the polynomial `Q` kills `r s` if `ℓ` is a unit at `A`, and
   kills the action of `s` on the periods of `r` if `A` lies above `ℓ`.
@@ -58,6 +58,8 @@ See also `Lib.ClassField.Local.ArtinMap`.
 /-! ## Tame exponents of inertial elements and inertia acting through labels -/
 
 @[expose] public section
+
+open FiniteGL
 
 namespace New.GaloisRep
 
@@ -154,7 +156,7 @@ lemma IsTameExponent.pow_apply_charName {hs_dec : s ∈ decompGroup Gal(Ω/E) A}
 /-- Let `c` be a label of degree `r` over the residue field `k_w` of order `q` (monic, squarefree,
 `c(0) ≠ 0`) and `x` a root of `c` in `K`. Then `x ^ (q ^ r! - 1) = 1`, and `x ^ (q ^ d - 1) = 1` for
 some `d` with `1 ≤ d ≤ r`. -/
-lemma _root_.New.IsLabel.root_pow_eq_one {c : (ResField w)[X]} {r : ℕ} (h_label : IsLabel r c)
+lemma _root_.FiniteGL.IsLabel.root_pow_eq_one {c : (ResField w)[X]} {r : ℕ} (h_label : IsLabel r c)
     {x : K} (hx : aeval x c = 0) :
     x ^ (w.q ^ (r)! - 1) = 1 ∧ ∃ d ∈ Set.Icc (1 : ℕ) r, x ^ (w.q ^ d - 1) = 1 := by
   -- Take for `d` the degree of the minimal polynomial `P` of `x`: the nonzero element `x` lies in
@@ -398,11 +400,11 @@ lemma New.GaloisRep.exists_isStepOfLocalChar_inert {E : Type} [Field E] [Embedde
       u.ncard_mul_ramificationIdx_mul_inertiaDeg (K := E)
   exact ⟨η, μ, u, h_step, h_unram, h_ram, by simp [← h_below, ← h_inertia, absNorm_pow_inertiaDeg]⟩
 
-/-- Let `k' / k` be finite fields inside `K`. If `F : Hall k` lifts to `F' : Hall k'` (`New.Lift ℕ`:
+/-- Let `k' / k` be finite fields inside `K`. If `F : Hall k` lifts to `F' : Hall k'` (`FiniteGL.Lift ℕ`:
 for every `m`, one `ℕ`-combination of characters of `GL_m(k') ⋊ Gal(k'/k)` descends to both) and the
 name of `χ' l` is the image of the name of `χ l`, then the lift extends to the products with the
 `χ l ∘ det` and `χ' l ∘ det` in size `t l`. -/
-lemma New.Lift.mul_prod_rankPart_detChar {k k' K : Type*} [Field k] [Field k'] [Algebra k k']
+lemma FiniteGL.Lift.mul_prod_rankPart_detChar {k k' K : Type*} [Field k] [Field k'] [Algebra k k']
     [Finite k] [Finite k'] [Field K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
     (T : MulChar K ℂ) [IsFaithfulMulChar K T] {F : Hall k} {F' : Hall k'} (h_lift : Lift ℕ F F')
     {s : ℕ} {χ : Fin s → MulChar k ℂ} {χ' : Fin s → MulChar k' ℂ} (t : Fin s → ℕ)
@@ -457,10 +459,10 @@ lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {ℓ : ℕ} [ThePri
     have hχ' (l : Fin s) : (charName T (χ' l)).val = j (charName T (χ l)).val := by simp [χ']
     -- The label `Ξ` of `f` lifts to itself, so it is a character. Shintani lifting gives an
     -- eigenform `f'` over `stepField μ`, a weak base change of `f`, with the lifted label.
-    let Ξ : Hall (ResField w) := New.labelChar T c * ∏ l, (detChar (χ l)).rankPart (t l)
+    let Ξ : Hall (ResField w) := FiniteGL.labelChar T c * ∏ l, (detChar (χ l)).rankPart (t l)
     have h_char : Lift ℕ Ξ Ξ :=
       (lift_labelChar_self T h_label).mul_prod_rankPart_detChar T t fun _ ↦ rfl
-    let Ξ' : Hall (ResField u) := New.labelChar T (c.map j) * ∏ l, (detChar (χ' l)).rankPart (t l)
+    let Ξ' : Hall (ResField u) := FiniteGL.labelChar T (c.map j) * ∏ l, (detChar (χ' l)).rankPart (t l)
     have h_shintani : Lift ℕ Ξ Ξ' :=
       (shintani_lift_labelChar (by rwa [h_res_rank]) T h_label).mul_prod_rankPart_detChar T t hχ'
     -- `f'` has weight `κ.baseChange`, Hecke polynomials `P'` and the label `Ξ'`
@@ -494,7 +496,7 @@ of weight `κ`, which has the label `c` (of degree `d`), `χ l`, `t l` at the sp
 inertia, or potentially crystalline above `ℓ`), (b) it has the Hodge–Tate jumps of `κ`, and (c) if
 `σ` has tame exponent `a` at level `d!` (`New.GaloisRep.IsTameExponent`), then
 `∏ x, (X - ιℓ ((T ^ a) x))` kills the action of `σ` (`New.GaloisRep.PolyKillsAt`), the product being
-over the roots `x` in `K` of `c * ∏ l, (X - x_l) ^ t l`, where `x_l = New.charName T (χ l)`.
+over the roots `x` in `K` of `c * ∏ l, (X - x_l) ^ t l`, where `x_l = FiniteGL.charName T (χ l)`.
 
 This is local-global compatibility at tame level, away from `ℓ` and at `ℓ`, restricted to inertia at
 a split place and to depth-zero types.

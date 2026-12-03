@@ -4,10 +4,10 @@
 
 ## Lib
 
-- フォルダ 18、ファイル 608
+- フォルダ 18、ファイル 566
 - 並び（土台 → 上）：`General` < `Adelic` < `ClassField` < `Weil` < `PadicHodge` < `Cohomology` < `LocalGL` < `DiscreteSeries` < `Shimura` < `GaloisRep` < `Base` < `Analytic` < `CM` < `Cyclotomic` < `GLn` < `PadicComparison` < `SiegelWeil` < `Speed`
-- フォルダの間の宣言の辺の重み 255386、うち逆向き 3446（1.3%）
-- 逆向きの辺を持つファイル：108 / 608
+- フォルダの間の宣言の辺の重み 215230、うち逆向き 3422（1.6%）
+- 逆向きの辺を持つファイル：103 / 566
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
@@ -19,7 +19,7 @@
 | `Lib.Adelic` | `Lib.Weil` | 324 |
 | `Lib.PadicHodge` | `Lib.Cohomology` | 245 |
 | `Lib.PadicHodge` | `Lib.GaloisRep` | 188 |
-| `Lib.Adelic` | `Lib.ClassField` | 105 |
+| `Lib.Adelic` | `Lib.ClassField` | 103 |
 | `Lib.Weil` | `Lib.Shimura` | 77 |
 | `Lib.Adelic` | `Lib.GLn` | 67 |
 | `Lib.Weil` | `Lib.LocalGL` | 55 |
@@ -45,42 +45,36 @@
 
 ## New
 
-- フォルダ 21、ファイル 791
-- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaLift` < `PoincareMap` < `GoodTwists` < `ProductFormula` < `ThetaFunction` < `LinearAlgebra` < `Exchange` < `BesselPoincare` < `JetEstimates` < `HeckeColength` < `UpperBound` < `DiscreteSeries` < `LowerBound` < `Criterion` < `MainInequality` < `Main` < `OneSidedBound`
-- フォルダの間の宣言の辺の重み 139500、うち逆向き 579（0.4%）
-- 逆向きの辺を持つファイル：41 / 791
+- フォルダ 16、ファイル 480
+- 並び（土台 → 上）：`Setting` < `NumberTheory` < `YoungDiagram` < `AutomorphicForm` < `ThetaFunction` < `ThetaLift` < `LinearAlgebra` < `JetEstimates` < `BesselPoincare` < `UpperBound` < `DiscreteSeries` < `LowerBound` < `Criterion` < `MainInequality` < `Main` < `OneSidedBound`
+- フォルダの間の宣言の辺の重み 132374、うち逆向き 53（0.0%）
+- 逆向きの辺を持つファイル：13 / 480
 
 逆向きの辺の多いフォルダの組（使う側 → 使われる側。並びでは使われる側が上）：
 
 | 使う側 | 使われる側 | 宣言の辺 |
 |---|---|---:|
-| `New.ThetaLift` | `New.ThetaFunction` | 207 |
-| `New.PoincareMap` | `New.DiscreteSeries` | 91 |
-| `New.AutomorphicForm` | `New.HeckeColength` | 83 |
-| `New.PoincareMap` | `New.LinearAlgebra` | 54 |
-| `New.ThetaLift` | `New.ProductFormula` | 41 |
-| `New.AutomorphicForm` | `New.ProductFormula` | 28 |
-| `New.ProductFormula` | `New.LinearAlgebra` | 22 |
 | `New.ThetaLift` | `New.JetEstimates` | 21 |
 | `New.AutomorphicForm` | `New.LinearAlgebra` | 13 |
 | `New.Setting` | `New.NumberTheory` | 10 |
 | `New.Setting` | `New.ThetaFunction` | 5 |
 | `New.BesselPoincare` | `New.DiscreteSeries` | 2 |
+| `New.YoungDiagram` | `New.DiscreteSeries` | 2 |
 
 逆向きの辺の多いファイル（上位 12）：
 
 | ファイル | 逆向きの宣言の辺 |
 |---|---:|
-| `New.PoincareMap.RealPlace.StationaryBesselPoint` | 86 |
-| `New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates` | 85 |
-| `New.ThetaLift.Chains.VacuumDatumCombinations` | 47 |
-| `New.ThetaLift.LowerRow.TargetLattice` | 41 |
-| `New.ThetaLift.Kernels.SchurJetGauge` | 26 |
-| `New.ThetaLift.PairLifts.AlgebraicPartJetBounds` | 22 |
-| `New.ThetaLift.Kernels.DefiniteKernelSize` | 22 |
-| `New.PoincareMap.AmplitudeBlocks.Moments` | 21 |
-| `New.ThetaLift.PairLifts.AlgebraicPartIntegrality` | 20 |
-| `New.ThetaLift.UpperRow.TranslationSupport` | 20 |
-| `New.AutomorphicForm.SourceForms.Integrality` | 19 |
-| `New.PoincareMap.NearIsometry` | 17 |
+| `New.Setting.Sizes.Field` | 11 |
+| `New.ThetaLift.Kernels.SchurJetGauge` | 11 |
+| `New.AutomorphicForm.SourceForms.LevelPrimeColength` | 9 |
+| `New.ThetaLift.Kernels.DefiniteKernelSize` | 6 |
+| `New.ThetaLift.PairLifts.AlgebraicPartJetBounds` | 4 |
+| `New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates` | 2 |
+| `New.Setting.Sizes.Magnitudes` | 2 |
+| `New.BesselPoincare.LocalBesselSystems` | 2 |
+| `New.YoungDiagram.Grids.SteepNumbering` | 2 |
+| `New.Setting.Sizes.Weights` | 1 |
+| `New.AutomorphicForm.FormSpaces.GoodLevelDimension` | 1 |
+| `New.AutomorphicForm.FormSpaces.GoodFormMultiplicities` | 1 |
 

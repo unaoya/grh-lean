@@ -17,6 +17,8 @@ Source: undetermined.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New
@@ -180,8 +182,9 @@ lemma LValueData.isSharp_blockDatum [WeilData E] :
 * the factor `(1 - q ^ (-N))⁻¹` of `ζ_F(N)`, with `F` the real subfield.
 
 So the product over all places of `X` is `N(Q) ^ (N - 1)`, with `N(Q)` the product of the norms of
-the twist places. -/
-lemma LValueData.blockMeanSquare_mul_relIndex_mul_prod_eq_pow :
+the twist places.
+The name `blockMeanSquare_mul_relIndex_mul_prod_eq_pow` listed the three factors. -/
+lemma LValueData.levelEulerCorrection_eq_twistNorm_pow :
     X.blockMeanSquare *
         (levelOf X.descentPair.placeAt (descentResidueLevel X.descentPair.toLevelPlaces
           X.descentPair.incl)).relIndex

@@ -328,21 +328,6 @@ lemma columnSpaceMatcher_spec {O : Subring F} (split : ValuationPairOps O)
   exact ⟨mul_mem ⟨f.left, rfl⟩ (permGL_mem_intGL σ),
     columnSpace_eq_of_smith e T a b f.diag h_smith σ (orderedSupportPerm_spec order T S h)⟩
 
-/-- **Iwasawa decomposition, for subspaces.** Let `O` be a subring of `F` with `IsValuationPair O`
-(of any two elements of `F` one is a multiple of the other by an element of `O`, for instance a
-valuation subring), and let `T` be a set of coordinates with as many elements as the rank
-of `e`. Then some element of `GL_n(O)`, the group `intGL n O`, moves the coordinate subspace of `T`,
-the image of `coordProjector T`, onto the image of `e`, given by `columnSpace e`. -/
-lemma exists_columnSpace_eq_smul_coordProjector {O : Subring F} (hO : IsValuationPair O)
-    (e : Matrix n n F) {T : Finset n} (hT : T.card = e.rank) :
-    ∃ a ∈ intGL n O, columnSpace e = a • columnSpace (coordProjector T) := by
-  classical
-  -- Write `e = a d b` in Smith normal form and permute `T` onto the support of `d`.
-  obtain ⟨a, ha, b, -, d, h_smith⟩ := hO.smith_normal_form e
-  have h_rank := support_card_eq_of_smith e T hT a b d h_smith
-  obtain ⟨σ, hσ⟩ := Equiv.Perm.exists_map_finset_eq _ _ h_rank
-  exact ⟨a * permGL σ, mul_mem ha (permGL_mem_intGL σ), columnSpace_eq_of_smith e T a b d h_smith σ hσ⟩
-
 lemma rank_coordProjector (T : Finset n) : (coordProjector T : Matrix n n F).rank = T.card := by
   classical
   simp [coordProjector, rank_diagonal]
@@ -368,17 +353,6 @@ lemma projectionIwasawaElement_spec {O : Subring F} {e : Matrix n n F}
     h_col')
     (mul_eq_of_columnSpace_eq h_idem h_col'.symm)
 
-/-- **Iwasawa decomposition, for idempotents.** Let `O` be a subring of `F` with `IsValuationPair O`
-(for instance a valuation subring). An idempotent `e` of rank `|T|` is `g ε g⁻¹`, with `ε` the
-coordinate projector of `T`, for some `g` in `GL_n(O) N`, where `N` is the radical of `ε`. -/
-lemma exists_mem_iwasawaSet_semiconjBy {O : Subring F} (hO : IsValuationPair O) {e : Matrix n n F}
-    (he : IsIdempotentElem e) {T : Finset n} (hT : T.card = e.rank) :
-    ∃ g ∈ iwasawaSet (isIdempotentElem_coordProjector T) O,
-      SemiconjBy g.1 (coordProjector T) e := by
-  -- An integral `a` matches the images; then `a⁻¹ e a` projects onto the coordinate subspace.
-  obtain ⟨a, ha, h_col⟩ := exists_columnSpace_eq_smul_coordProjector hO e hT
-  exact ⟨projectionIwasawaElement e T a, projectionIwasawaElement_spec he ha h_col⟩
-
 private lemma exists_mul_mem_iwasawaSet_of_columnSpace {O : Subring F}
     (matchSpace : ∀ (e : Matrix n n F) (T : Finset n), T.card = e.rank →
       ∃ a ∈ intGL n O, columnSpace e = a • columnSpace (coordProjector T))
@@ -396,15 +370,6 @@ private lemma exists_mul_mem_iwasawaSet_of_columnSpace {O : Subring F}
   let u := projectionIwasawaElement e T a
   obtain ⟨hu, hu_semiconj⟩ := projectionIwasawaElement_spec h_idem ha h_col
   exact ⟨g⁻¹ * u, h_semiconj.units_inv_symm_left.mul_left hu_semiconj, by simpa using hu⟩
-
-/-- **Iwasawa decomposition.** Let `O` be a subring of `F` with `IsValuationPair O` (for instance a
-valuation subring). Every invertible matrix lies in `GL_n(O) N H`, with `N` the radical and `H` the
-block diagonal group of the coordinate projector of `T`. -/
-lemma exists_mul_mem_iwasawaSet {O : Subring F} (hO : IsValuationPair O) (T : Finset n)
-    (g : GL n F) : ∃ h ∈ blockDiagonalGroup (coordProjector T),
-      g * h ∈ iwasawaSet (isIdempotentElem_coordProjector T) O :=
-  exists_mul_mem_iwasawaSet_of_columnSpace
-    (fun e _ hT ↦ exists_columnSpace_eq_smul_coordProjector hO e hT) T g
 
 /-- The ordered Smith decomposition puts a right block-diagonal translate in the Iwasawa set. -/
 lemma exists_mul_mem_iwasawaSet_of_order {O : Subring F} (split : ValuationPairOps O)

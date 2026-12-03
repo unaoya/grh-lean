@@ -26,10 +26,10 @@ variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ]
 
 /-- If the coefficients of degree `l` of the series `G` are integral and `Q` is a homogeneous
 polynomial of degree `l` with integral coefficients, then the jet `(Q(∂) G)(0)` has valuation at
-least `l / (p - 1) - card σ * (1 + ⌊log_p l⌋)`.
+least `l / (p - 1) - card σ * (1 + Nat.log p l)`.
 
-A consequence of the lower bound `v(m!) ≥ m / (p - 1) - (1 + ⌊log_p m⌋)` given by Legendre's
-formula, applied to each exponent of each monomial of `Q`. -/
+For each exponent `m` of a monomial of `Q`, Legendre's formula bounds `v(m!)` from below by
+`m / (p - 1) - (1 + Nat.log p m)`. The sum of the exponents is `l`. -/
 lemma norm_jet_le_of_isHomogeneous {G : MvPowerSeries σ ℂ_[p]} {l : ℕ}
     (hG : ∀ d : σ →₀ ℕ, d.degree = l → ‖G.coeff d‖ ≤ 1) {Q : MvPolynomial σ (valRingCp p)}
     (hQ : Q.IsHomogeneous l) :
@@ -37,13 +37,12 @@ lemma norm_jet_le_of_isHomogeneous {G : MvPowerSeries σ ℂ_[p]} {l : ℕ}
       p ^ (card σ * (p.log l + 1) - l / (p - 1) : ℝ) := by
   rw [jet_eq_sum]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun d hd ↦ ?_
-  have hdQ : d ∈ Q.support := mem_support_iff.2 fun hzero ↦
-    (mem_support_iff.1 hd) (by simp [coeff_map, hzero])
-  have h_deg : d.degree = l := by_contra fun h_ne ↦
-    mem_support_iff.1 hdQ (hQ.coeff_eq_zero h_ne)
+  have h_deg : d.degree = l := by
+    rw [Finsupp.degree_apply]
+    exact ((hQ.map (valRingCp p).subtype).degree_eq_sum_deg_support hd).symm
+  have h_coeff : ‖(valRingCp p).subtype (Q.coeff d)‖ ≤ 1 := (Q.coeff d).property
   rw [coeff_map, norm_mul, norm_mul, ← h_deg]
-  grw [show ‖(valRingCp p).subtype (Q.coeff d)‖ ≤ 1 from (Q.coeff d).property,
-    norm_prod_factorial_le, hG d h_deg, one_mul, mul_one]
+  grw [h_coeff, norm_prod_factorial_le, hG d h_deg, one_mul, mul_one]
 
 end Factorials
 
@@ -189,7 +188,9 @@ lemma jet_columnDetProd_subst [DecidableEq Φ] (i' : WeylIndex n' κ) (c : Φ �
 
 end Directions
 
-/-- The exact variable count and integer logarithm are bounded by the numerical jet loss. -/
+/-- The factorial loss is at most `f * N ^ 3 * (1 + Real.logb p (max B 1))`.
+The two factors bound the number of direction variables and `1 + Nat.log p B`,
+respectively. -/
 lemma directionJetFactorialLoss_le (p f N B : ℕ) [Fact p.Prime] :
     directionJetFactorialLoss p f N B ≤ f * N ^ 3 * (1 + Real.logb p (max B 1 : ℕ)) := by
   have h_count : (∑ h ∈ range N, h) * (f * N) ≤ f * N ^ 3 := by

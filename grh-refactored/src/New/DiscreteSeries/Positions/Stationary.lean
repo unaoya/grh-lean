@@ -615,9 +615,9 @@ lemma intDiagonal_mul_positionVec (hμ : ∀ i : Fin L, (l.lowestKType (e (Sum.i
       (positionVec e μ μ' d).submatrix id Fin.succ := by
   ext i a
   obtain ⟨x | i, rfl⟩ := e.surjective i
-  · simp [initCols, positionVec_apply_inl]
+  · simp [initCols_apply, positionVec_apply_inl]
   · have hi : (l.lowestKType (e (Sum.inr i)) : ℂ) = μ i := mod_cast hμ i
-    simp [initCols, hi, positionVec_apply_inr, ← Complex.ofReal_mul, mul_polyVec, pow_succ',
+    simp [initCols_apply, hi, positionVec_apply_inr, ← Complex.ofReal_mul, mul_polyVec, pow_succ',
       mul_assoc]
 
 omit [Fintype X] in
@@ -642,19 +642,25 @@ lemma AreSeparatedNodes.norm_pow_mulVec_positionVec_le (h : AreSeparatedNodes μ
 variable [DecidableEq X]
 
 omit [Fintype X] in
-/-- Let `l` and `k` be Harish-Chandra parameters, each stored as twice its value, and let the
-weights of their lowest `K`-types vanish on `X` and be `μ` and `μ'` on the other coordinates; the
-weights act as diagonal matrices. The columns `v₁, …, v_{d + 1}` of `positionVec` are the vectors
-`[t ^ a q]`, `a ≤ d`, extended by `0` on `X`, and `i₀ = positionIsometry e e' μ μ'` is `1` on `ℂ^X`
-and has multiples of the vectors `[q_j]` as its other columns. Then `μ i₀ = i₀ μ'` modulo the span
-of the `v_a`, as `μ [q_j] = μ' j [q_j] + v₁`. -/
+/-- The weight correction has entries only in row `0`. In that row the entry is
+`isometryScale μ μ' i` in column `e' (Sum.inr i)` and zero in columns from `X`. -/
 noncomputable def positionWeightCorrection (e' : X ⊕ Fin L' ≃ m) (μ : Fin L → ℝ) (μ' : Fin L' → ℝ) (d : ℕ) :
     Matrix (Fin (d + 1)) m ℂ :=
   of fun a j ↦ if a = 0 then
     Sum.elim 0 (fun i : Fin L' ↦ (isometryScale μ μ' i : ℂ)) (e'.symm j) else 0
 
+omit [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [Fintype X] [DecidableEq X] in
+/-- Multiplying by the weight correction combines column `0` of `M` with the coefficient row. -/
+lemma mul_positionWeightCorrection_apply
+    (e' : X ⊕ Fin L' ≃ m) (μ : Fin L → ℝ) (μ' : Fin L' → ℝ)
+    (M : Matrix n (Fin (d + 1)) ℂ) (i : n) (j : m) :
+    (M * positionWeightCorrection e' μ μ' d) i j =
+      M i 0 * Sum.elim (0 : X → ℂ) (fun a : Fin L' ↦ (isometryScale μ μ' a : ℂ)) (e'.symm j) := by
+  simp [positionWeightCorrection, Matrix.mul_apply]
+
 omit [Fintype X] in
-/-- Specification of the expression from `exists_intDiagonal_mul_positionIsometry`. -/
+/-- The difference `μ i₀ - i₀ μ'` is the first column of `positionVec` times the
+coefficient row of `positionWeightCorrection`. -/
 lemma positionWeightCorrection_spec
     (h_zero : ∀ x : X, l.lowestKType (e (Sum.inl x)) = 0)
     (h_zero' : ∀ x : X, k.lowestKType (e' (Sum.inl x)) = 0)
@@ -664,21 +670,12 @@ lemma positionWeightCorrection_spec
     intDiagonal l.lowestKType * positionIsometry e e' μ μ' =
       positionIsometry e e' μ μ' * intDiagonal k.lowestKType +
         positionVec e μ μ' d * C := by
-  -- Only `v₁` is needed: its coefficient in the column of index `e' (Sum.inr j)` is the scale.
-  let coeff (j : m) : ℂ :=
-    Sum.elim 0 (fun j : Fin L' ↦ (isometryScale μ μ' j : ℂ)) (e'.symm j)
-  let C : Matrix (Fin (d + 1)) m ℂ := of fun a j ↦ if a = 0 then coeff j else 0
-  change intDiagonal l.lowestKType * positionIsometry e e' μ μ' =
-      positionIsometry e e' μ μ' * intDiagonal k.lowestKType +
-        positionVec e μ μ' d * C
-
+  dsimp only
   ext i j
-  have h_mul : (positionVec e μ μ' d * C) i j = positionVec e μ μ' d i 0 * coeff j := by
-    simp [C, mul_apply]
-  rw [Matrix.add_apply, diagonal_mul, mul_diagonal, h_mul]
+  rw [Matrix.add_apply, diagonal_mul, mul_diagonal, mul_positionWeightCorrection_apply]
   obtain ⟨x' | j, rfl⟩ := e'.surjective j
   · obtain ⟨x | i, rfl⟩ := e.surjective i <;>
-      simp [coeff, positionIsometry_apply_inl, h_zero, h_zero']
+      simp [positionIsometry_apply_inl, h_zero, h_zero']
   · obtain ⟨x | i, rfl⟩ := e.surjective i
     · simp [positionIsometry_apply_inl_inr, positionVec_apply_inl]
     · have hi : (l.lowestKType (e (Sum.inr i)) : ℂ) = μ i := mod_cast hμ i
@@ -687,7 +684,7 @@ lemma positionWeightCorrection_spec
       let s : ℝ := isometryScale μ μ' j
       have h_shift : μ i * (s * w) = s * w * μ' j + polyVec μ μ' (nodal univ μ') i * s := by
         linear_combination s * mul_polyVec_erase (μ := μ) (μ' := μ') j i
-      simpa [coeff, positionIsometry_apply_inr_inr, positionVec_apply_inr, hi, hj]
+      simpa [positionIsometry_apply_inr_inr, positionVec_apply_inr, hi, hj]
         using congrArg Complex.ofReal h_shift
 
 /-- In a position `(v, i₀)` of `U(η)` in `U(ε)`, if `M i₀ = i₀ M'` modulo the span of the columns of
@@ -703,28 +700,30 @@ lemma IsPosition.formAdjoint_mul_mul_eq {v : Matrix n (Fin (d + 1)) ℂ} {i₀ :
       simp only [formAdjoint, Matrix.mul_assoc, hC, Matrix.mul_add]
     _ = M' := by simp [h.isometry, h.orthogonal, signMatrix_mul_self]
 
-/-- Nodes of the lowest weight used in `IsSteep.exists_isStationary`. -/
+/-- The entries of the lowest `K`-type on the coordinates `e (Sum.inr i)`. -/
 def stationaryNodes (l : HCParam ε) (e : X ⊕ Fin L ≃ n) (i : Fin L) : ℝ :=
   l.lowestKType (e (Sum.inr i))
 
-/-- The columns constructed in `IsSteep.exists_isStationary`. -/
+/-- The columns of the stationary position formed by `positionVec` at the two sequences of nodes. -/
 def stationaryVectors (l : HCParam ε) (k : HCParam η) (e : X ⊕ Fin L ≃ n)
     (e' : X ⊕ Fin L' ≃ m) (d : ℕ) : Matrix n (Fin (d + 1)) ℂ :=
   positionVec e (stationaryNodes l e) (stationaryNodes k e') d
 
-/-- The isometry matrix constructed in `IsSteep.exists_isStationary`. -/
+/-- The stationary isometry formed by `positionIsometry` at the two sequences of nodes. -/
 def stationaryIsometry (l : HCParam ε) (k : HCParam η) (e : X ⊕ Fin L ≃ n)
     (e' : X ⊕ Fin L' ≃ m) : Matrix n m ℂ :=
   positionIsometry e e' (stationaryNodes l e) (stationaryNodes k e')
 
-/-- **The stationary position.** Let `l` be steep for `(X, L, B)` with `B ≥ 1`: on `X` the signs `ε`
-are `+1` and the weight `μ` of its lowest `K`-type is `0`, and on the other `L` coordinates the
-signs are `+, -, …` and `μ` decreases strictly in `[-3 B, -B]`. Let the weight `μ'` of the lowest
-`K`-type of `k` vanish on `X`, where the signs `η` are `+1`, and increase strictly in `[0, B']` on
-the other `L'` coordinates, where the signs are `+, -, …`. Let `B' ≥ 0` and `L = L' + 2 d + 1`. Then
-there is a stationary position `(v, i₀)` with `j₀ = d + 1` vectors. Moreover `v_{j₀}` has the norm
-`(-1) ^ L'`, and the entries of the `v_j`, of `i₀` and of `μ ^ a v₁` for `a ≤ 2 d` have modulus at
-most `(3 B + B') ^ L`. -/
+/-- The matrices `v = stationaryVectors l k e e' d` and `i₀ = stationaryIsometry l k e e'`
+form a stationary position. The last column of `v` has squared norm `(-1) ^ L'` for the form of
+signs `ε`, and the entries of the columns of `v`, of `i₀` and of `μ ^ a v₁` for `a ≤ 2 d` have
+modulus at most `(3 B + B') ^ L`.
+
+Here `l` is steep for `(X, L, B)` with `B ≥ 1`. On `X` the signs `ε` are `+1` and the weight
+`μ` of its lowest `K`-type is `0`. On the other `L` coordinates the signs alternate from `+1`
+and `μ` decreases strictly in `[-3 B, -B]`. The lowest `K`-type of `k` has weight `0`
+on `X`, where the signs `η` are `+1`. On the other `L'` coordinates the signs alternate
+from `+1` and the weights increase strictly in `[0, B']`. The ranks satisfy `L = L' + 2 d + 1`. -/
 theorem IsSteep.stationaryMatrices_spec {l : HCParam ε} {k : HCParam η} {L L' d : ℕ}
     {e : X ⊕ Fin L ≃ n} {e' : X ⊕ Fin L' ≃ m} {B B' : ℝ} (hl : IsSteep l B e) (hB : 1 ≤ B)
     (hL : L = L' + 2 * d + 1) (hX_sign : ∀ x : X, η (e' (Sum.inl x)) = 1)

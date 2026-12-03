@@ -242,8 +242,10 @@ noncomputable def resolutionProductReconstruction (V : Space (P.E s) n ε)
   V.thetaFourierReconstruction reps periods N
     (∏ i : I × n, C.monomialSection (x i) ∘ resolutionLinearForm (b / P.areaScale) w i) q
 
-/-- The Fourier reconstruction is the resolution product, has integral values and
-satisfies the theta translation law for the lattice scaled by the conjugate of `δ`. -/
+/-- From the two representative systems, the Fourier reconstruction `F` is the resolution
+product of the monomial sections `C.monomialSection (x i)` at scale `a / conj (δ : ℂ)`.
+Its finite values satisfy `‖ιₚ (F (finVec y))‖ ≤ 1` at every p-adic place, and `entireTheta F`
+satisfies the theta law for the lattice `δ̄ • idealLattice (P.E s) n`. -/
 lemma resolutionProductReconstruction_spec (V : Space (P.E s) n ε) [hV : V.IsStd] {M N : ℕ}
     {I : Type} [Fintype I] {w : I → P.E s} {m : I → ℕ} (δ : 𝓞 P.K) (hN_ne : N ≠ 0)
     (hN : δ * conj (δ : ℂ) = N) (hw : IsTightFrame w m M) (x : I × n → ℕ × ℕ × ℕ)

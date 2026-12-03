@@ -51,6 +51,10 @@ See also `Lib.Weil.Fock.OscillatorPair` and `Lib.Weil.DualPair.HolomorphicData`.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 namespace New.Rows
 
 open MeasureTheory Set Matrix Fock SiegelWeil MvPolynomial Finset Submodule NumberField Sum

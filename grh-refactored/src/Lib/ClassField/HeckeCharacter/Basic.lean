@@ -314,18 +314,6 @@ lemma divStar_principalIdele_mem_sup (x : Eˣ) :
     simp [toAdele, div_eq_mul_inv, ← map_mul]
   exact mem_sup.2 ⟨_, h_rat, _, mem_integralU1_of_snd_eq_one _ h_snd, mul_div_cancel _ _⟩
 
-variable {E : Type*} [Field E] [NumberField E] [IsCMField E] in
-/-- If a finite idele `y` is a unit at every place, then `y / ȳ` has integral finite part. -/
-lemma divStar_mem_integralU1_empty {y : (𝔸f E)ˣ} (hy : y ∈ idelesUnitOff ∅) :
-    divStar (finIdeleIncl y) ∈ integralU1 (∅ : Finset (FinPlace E)) := by
-  obtain ⟨hy_int, hy_inv_int⟩ : (y : 𝔸f E) ∈ Ô E ∧ ((y⁻¹ : (𝔸f E)ˣ) : 𝔸f E) ∈ Ô E :=
-    (Submonoid.mem_units_iff _ y).1 (idelesUnitOff_empty.le hy)
-  have h_snd : ((divStar (finIdeleIncl y) : unitary (𝔸 E)) : 𝔸 E).2 =
-      (y : 𝔸f E) * star ((y⁻¹ : (𝔸f E)ˣ) : 𝔸f E) := rfl
-  refine ⟨?_, nofun⟩
-  rw [h_snd]
-  exact mul_mem hy_int (star_mem_Ô hy_inv_int)
-
 /-- The class group of `U(1)` of tame level `S`: the quotient of U(1)(𝔸) by the subgroup generated
 by the rational points and the points with integral finite part that are 1 modulo every place of
 the finite set `S`. -/
@@ -358,33 +346,6 @@ instance finite_u1_classGroup : Finite (unitary (𝔸 E) ⧸ rationalU1 ⊔ inte
   refine .of_surjective (map _ _ f le_rfl) fun q ↦ ?_
   obtain ⟨y, hy⟩ := exists_mk_divStar_eq S q
   exact ⟨y, hy⟩
-
-/-- The class group of `U(1)` of tame level `∅`, the quotient of U(1)(𝔸) by its rational points and
-its points with integral finite part, has order dividing the class number of `E`. -/
-lemma card_u1_classGroup_dvd_classNumber :
-    Nat.card (unitary (𝔸 E) ⧸ rationalU1 ⊔ integralU1 (∅ : Finset (FinPlace E))) ∣
-      classNumber E := by
-  -- The map `g` induced by `y ↦ y / ȳ` from the finite ideles onto this quotient kills the
-  -- principal ideles and the ideles that are units at every place. These generate the kernel of
-  -- a map `c` to the ideal class group.
-  let N : Subgroup (unitary (𝔸 E)) := rationalU1 ⊔ integralU1 (∅ : Finset (FinPlace E))
-  let g : (𝔸f E)ˣ →* unitary (𝔸 E) ⧸ N := (mk' N).comp (divStar.1.comp finIdeleIncl)
-  have hg_surj : Function.Surjective g := exists_mk_divStar_eq ∅
-  let c := ideleClassGroup (K := E)
-  have hc : c.ker = principalIdele.range ⊔ idelesUnitOff ∅ := ideleClassGroup_ker
-  have h_ker : c.ker ≤ g.ker := by
-    rw [hc, sup_le_iff]
-    constructor
-    · rintro _ ⟨x, rfl⟩
-      exact (eq_one_iff _).2 (divStar_principalIdele_mem_sup ∅ x)
-    · intro y hy
-      exact (eq_one_iff _).2 (mem_sup_right (divStar_mem_integralU1_empty hy))
-  calc Nat.card (unitary (𝔸 E) ⧸ N)
-      = g.ker.index := (Nat.card_congr (quotientKerEquivOfSurjective g hg_surj).toEquiv).symm
-    _ ∣ c.ker.index := index_dvd_of_le h_ker
-    _ = Nat.card c.range := index_ker c
-    _ ∣ Nat.card (ClassGroup (𝓞 E)) := card_subgroup_dvd_card c.range
-    _ = classNumber E := Nat.card_eq_fintype_card
 
 end New
 

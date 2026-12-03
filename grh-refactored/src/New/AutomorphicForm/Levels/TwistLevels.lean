@@ -18,7 +18,7 @@ public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains

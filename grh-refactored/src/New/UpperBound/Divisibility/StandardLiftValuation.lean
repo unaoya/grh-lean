@@ -16,12 +16,17 @@ public import New.ThetaLift.Kernels.SchurJetGauge
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 
-/-- At a non-split prime, the normalized standard kernel raises valuations by the diagram bound
-with no height-one columns removed. -/
+/-- At a nonsplit prime, for a datum of `standardData V 1` and a scale
+`c * P.jetScale s` with `‖ιₚ c‖ ≤ 1`, the standard kernel multiplies gauges based
+at the identity by at most `p ^ (-diagramDivisibilityAt P.d p (P.partner s p) κ (card n') ∅)`.
+Here `V` is the standard hom space from rank `n` to rank `n'`. The empty erasure set keeps
+every height-one column. -/
 theorem mem_raises_neg_divisibilityBound_of_standardData
     {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
     {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']

@@ -47,7 +47,10 @@ def New.directionRowCombination {Φ n R : Type*} [CommRing R] (g : Φ → ∀ h 
     (y : Φ → n → ℕ → R) (τ : Φ) (h : ℕ) (k : Fin h) (a : n) : R :=
   g τ h k ⬝ᵥ fun k' : Fin h ↦ y τ a k'
 
-/-- The form associated to one source or partner congruence on the rows of height `h`. -/
+/-- The form for one congruence on the rows of height `h`. For `none`, pair with the
+chosen roots of the partner's first direction on the source side, or with the
+`p ^ e`-th powers of the source's first direction on the partner side. For `some l`,
+use the coordinate vector `Pi.single l 1`. -/
 noncomputable def New.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : Type*} [Fintype n]
     (pr : ℕ → Φ → Φ) (S : Finset ℕ) (root : ℕ → valRingCp p → valRingCp p)
     (y : Φ → n → ℕ → valRingCp p) (τ : Φ) (h : ℕ) :
@@ -56,9 +59,10 @@ noncomputable def New.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : T
   | (e, σ, .partner, none) => fun k ↦ ∑ a : n, y σ a 0 ^ p ^ (e : ℕ) * y τ a k
   | (_, _, _, some l) => Pi.single l 1
 
-/-- For any choice of roots and an ordering of the congruence conditions, applying
-`directionRowOperations` makes the nonexempt pairings divisible by `π` and bounds the determinant
-cost by the sum of the corresponding `columnBoxOverlapBound` values. -/
+/-- Choose `p ^ e`-th roots and list each congruence index once at every height.
+The row operations make the nonexempt pairings divisible by `π`. The product of the
+determinant norms, each taken with multiplicity `κ τ h` for `h < N`, is at least
+`‖π‖` raised to the sum of `columnBoxOverlapBound` over the exponents in `S` and the places. -/
 lemma New.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Prime] {Φ n : Type}
     [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : valRingCp p} (hπ : π ∣ p)
     (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)

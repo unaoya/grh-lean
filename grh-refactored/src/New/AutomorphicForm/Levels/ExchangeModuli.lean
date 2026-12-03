@@ -28,7 +28,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -49,6 +49,8 @@ Level moduli and tameness conditions for the twist characters.
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 

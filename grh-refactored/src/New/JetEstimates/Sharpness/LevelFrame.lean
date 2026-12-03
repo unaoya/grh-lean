@@ -51,9 +51,9 @@ lemma hasLogUpper_pow_ceilLogQ₁ :
 /-- Let `D` be data for the parameters `P` (a `Data P`), with weight `b = D.b` and field
 `E = P.E s = K(ζ)` for `s = D.towerExp`. The vectors `e i = dualVector i`, `i < φ(q₁)`, are
 `conj β ^ j` times the basis of `E/K` dual to the powers of `ζ` under the trace. A natural number
-`h` equal to the complex number `dualResolutionFactor = q₁ (1 + ∑ i, ∑ τ, |τ(e i)| ^ 2) + β ^
-j + conj β ^
-j` is at most `b`. This number is the length of the tight frame in `pairedOrbitLength_spec`. -/
+`h` equal to the complex number
+`dualResolutionFactor = q₁ (1 + ∑ i, ∑ τ, |τ(e i)| ^ 2) + β ^ j + conj β ^ j` is at most `b`.
+This number is the length of the tight frame in `pairedOrbitLength_spec`. -/
 lemma le_b_of_eq_dualResolutionFactor {h : ℕ}
     (h_length : (h : ℂ) = P.dualResolutionFactor D.towerExp) : (h : ℝ) ≤ D.b := by
   -- After `h_sum` the bound is a polynomial in `q₁`, `D.f`, `2 ^ q₀` and `d ^ j`. The last step
@@ -76,12 +76,12 @@ lemma le_b_of_eq_dualResolutionFactor {h : ℕ}
         grw [h_sum, norm_quadGen_le]
     _ ≤ D.b := D.le_of_hasLogBound
 
-/-- Let `D` be data for the parameters `P` (a `Data P`), with weight `b = D.b` and field
-`E = D.E = K(ζ)`. There are `h` prime to `q₁` with `1 ≤ h ≤ b` and a tight frame `v` of length `h`
-with multiplicities 1. That is, the `v i` lie in the lattice `𝔞₀ = E ∩ α Ô`, and
-`∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` on the CM type. Moreover, for every prime `p` and embedding
-`ιₚ : ℂ →+* ℂ_[p]`, some `y` among the powers of `ζ` and the `v i` makes
-`periodFactor * conj (τ(y))` a unit at `ιₚ` for all `τ` in the CM type. -/
+/-- The paired orbit satisfies `IsTightFrame v 1 h` with `h.Coprime q₁` and `1 ≤ h ≤ b`,
+where `v = pairedOrbitVector`, `h = pairedOrbitLength` and `b = D.b`. The vectors lie in the
+lattice `𝔞₀ = E ∩ α Ô` and satisfy `∑ i, σ(v i) conj (τ(v i)) = h δ(σ, τ)` on the CM type.
+At each prime `p` and embedding `ιₚ : ℂ →+* ℂ_[p]`, the vector `y = unitLinearVector` is
+either `1` or the last paired-orbit vector, and `periodFactor * conj (τ(y))` is a unit at
+`ιₚ` for all `τ` in the CM type. -/
 theorem shortPairedOrbit_spec :
     let h := P.pairedOrbitLength D.towerExp
     let v := P.pairedOrbitVector D.towerExp
@@ -89,14 +89,12 @@ theorem shortPairedOrbit_spec :
       ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],
         let y := P.unitLinearVector D.towerExp p
         (1 = y ∨ v (P.lastPairedOrbitIndex D.towerExp) = y) ∧ P.HasUnitLinearForm D.towerExp p y := by
-  let h := P.pairedOrbitLength D.towerExp
   obtain ⟨hv, h_length, h_coprime, hi₀⟩ := P.pairedOrbitLength_spec D.towerExp
   have hq₁ : 1 < D.q₁ := one_lt_q₁
-  change h.Coprime D.q₁ at h_coprime
-  have h_pos : 1 ≤ h := by
+  have h_pos : 1 ≤ P.pairedOrbitLength D.towerExp := by
     refine Nat.pos_of_ne_zero fun h_zero ↦ hq₁.ne' ?_
     simpa [h_zero] using h_coprime
-  have h_short : (h : ℝ) ≤ D.b := D.le_b_of_eq_dualResolutionFactor h_length
+  have h_short := D.le_b_of_eq_dualResolutionFactor h_length
   refine ⟨h_coprime, h_pos, h_short, hv, fun p _ _ ↦ ?_⟩
   -- The vector with unit coefficients is `ζ ^ 0` or the member `v i₀ = ζ e (φ(q₁) - 1)`.
   let y := P.unitLinearVector D.towerExp p
@@ -118,28 +116,24 @@ noncomputable def levelFrameCopies : D.levelFrameIndex → ℕ :=
 noncomputable def levelUnitIndex (p : ℕ) [Fact p.Prime] [PadicPlace p] : D.levelFrameIndex :=
   if 1 ≤ ‖(ιₚ (conj (quadGen P.d)) : ℂ_[p])‖ then .inl 0 else .inr (P.lastPairedOrbitIndex D.towerExp)
 
-/-- Let `D` be data for the parameters `P` (a `Data P`), with field `E = D.E = P.E s` for the
-exponent `s = D.towerExp`, weight `b = D.b`, and `f = D.f` the number of infinite places of `E`. The
-principal level `M = D.M` is the product of the two distinct primes `D.levelPrime 0` and
-`D.levelPrime 1` of the data, which lie in `[b ^ 10, b ^ 11]`. There is a tight frame `v` of length
-`M` with multiplicities `c i ≥ 6 f b`. Moreover, for every prime `p` and embedding
-`ιₚ : ℂ →+* ℂ_[p]`, some `y = v i` makes `periodFactor * conj (τ(y))` a unit at `ιₚ` for all `τ` in
-the CM type. -/
+/-- The level frame satisfies `IsTightFrame D.levelFrameVector D.levelFrameCopies D.M`
+and `6 * D.f * D.b ≤ D.levelFrameCopies i` at every index `i`. The principal level `D.M`
+is the product of the distinct primes `D.levelPrime 0` and `D.levelPrime 1` in
+`[D.b ^ 10, D.b ^ 11]`. At each prime `p` and embedding `ιₚ : ℂ →+* ℂ_[p]`,
+the vector `y = D.levelFrameVector (D.levelUnitIndex p)` makes `periodFactor * conj (τ(y))`
+a unit at `ιₚ` for every `τ` in the CM type. -/
 theorem levelFrame_spec :
     IsTightFrame D.levelFrameVector D.levelFrameCopies D.M ∧
       (∀ i : D.levelFrameIndex, 6 * D.f * D.b ≤ D.levelFrameCopies i) ∧
       ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],
         P.HasUnitLinearForm D.towerExp p (D.levelFrameVector (D.levelUnitIndex p)) := by
   let h := P.pairedOrbitLength D.towerExp
-  let I := P.pairedOrbitIndex D.towerExp
-  let v := P.pairedOrbitVector D.towerExp
-  obtain ⟨h_coprime, -, h_short, hv, h_unit⟩ := D.shortPairedOrbit_spec
+  obtain ⟨h_coprime, -, h_short, hv, -⟩ := D.shortPairedOrbit_spec
   -- The threshold of `frameCopies_spec` for `R = ⌈6 f b⌉` is at most `D.M`.
   have h_large : D.q₁ * h + ⌈6 * D.f * D.b⌉₊ * (D.q₁ + h) ≤ D.M := by
     -- The comparison of logarithmic sizes finds `h ≤ b = exp logB` as an instance.
     have h_log : D.HasLogUpper h D.logB := ⟨by rwa [ite_eq_left rfl, Nat.abs_cast]⟩
     exact D.nat_le_of_hasLogBound
-  let u : Fin D.q₁ ⊕ I → D.E := Sum.elim (fun i : Fin D.q₁ ↦ P.ζ D.towerExp ^ i.val) v
   obtain ⟨hu, hc⟩ := frameCopies_spec hv h_coprime h_large
   refine ⟨hu, fun j ↦ Nat.ceil_le.1 (hc j), fun p _ _ ↦ ?_⟩
   have hform := (P.unitLinearVector_spec D.towerExp p).2

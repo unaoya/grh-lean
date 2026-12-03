@@ -60,6 +60,8 @@ Here `QuadraticAlgebra F μ 0` is `F[X] / (X² - μ)`.
 
 @[expose] public section
 
+open Exchange
+
 section SumOfTwoSquares
 
 open Algebra QuadraticAlgebra Set NumberField

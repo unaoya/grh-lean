@@ -100,13 +100,13 @@ conjugated by the finite frame `V.xFin` into rational coordinates, has the ident
 lemma inclXFin_scalarFin_map_evalAt {Y : Grading V N X s} {z : unitary (𝔸f E)} {u : FinPlace E}
     (hz : z.val u = 1) :
     (V.xFin * Y.inclXFin (scalarFin X z) * V.xFin⁻¹).map (evalAt u) = 1 := by
-  refine Units.ext ?_
-  change (V.ratCoordMatrixFin (Y.inclXFin (scalarFin X z))).map (evalAt u) = 1
-  rw [ratCoordMatrixFin_inclXFin]
-  ext i l
-  obtain ⟨i | i, rfl⟩ := Y.indexEquiv.surjective i <;>
-    obtain ⟨l | l, rfl⟩ := Y.indexEquiv.surjective l <;>
-    simp [scalarFin, one_apply, diagonal_apply, apply_ite, hz]
+  have h_matrix : (V.ratCoordMatrixFin (Y.inclXFin (scalarFin X z))).map (evalAt u) = 1 := by
+    rw [ratCoordMatrixFin_inclXFin]
+    ext i l
+    obtain ⟨i | i, rfl⟩ := Y.indexEquiv.surjective i <;>
+      obtain ⟨l | l, rfl⟩ := Y.indexEquiv.surjective l <;>
+      simp [scalarFin, one_apply, diagonal_apply, apply_ite, hz]
+  exact Units.ext h_matrix
 
 /-- Let `x` be a point of the finite adelic unitary group `Gf E ι` whose lattice, spanned by the
 columns of `V.xFin * x`, splits along `X` at a place `w ≠ w̄`: there its projection to `X^⊥` lies in
@@ -120,7 +120,6 @@ lemma LatticeSplitsAt.conj_scalarFin_mem {Y : Grading V N X s} {w : FinPlace E} 
     x⁻¹ * (Y.inclXFin (scalarFin X z) * x) ∈ maxCompactAt ι w := by
   refine ⟨V.conj_mem_stdLevel_iff.2 fun y hy ↦ ?_, mem_supportedOn.2 fun u hu hu' ↦ ?_⟩
   · -- The conjugate is integral, as the scaling by `z` maps the lattice of `x` into itself.
-    show V.ratCoordMatrixFin (Y.inclXFin (scalarFin X z)) *ᵥ y ∈ V.lattice x
     have h_supp : z.val - 1 = (z.val - 1) * (idem {w} + idem {star w}) := by
       ext u
       by_cases hu : u = w

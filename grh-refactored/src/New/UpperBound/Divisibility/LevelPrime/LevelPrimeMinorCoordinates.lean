@@ -1,12 +1,14 @@
 module
 
 public import New.UpperBound.Divisibility.LevelPrime.ColengthAtLevel
-public import New.ProductFormula.CoordinateMinors
+public import NumberTheory.ProductFormula.CoordinateMinors
 public import New.AutomorphicForm.SourceForms.RamificationProjection
 
 /-! # Source coordinates for the level-prime Up operator -/
 
 @[expose] public section
+
+open ProductFormula
 
 noncomputable section
 
@@ -16,8 +18,9 @@ open Finset Matrix Equiv IsSplitLevel
 
 variable {P : Parameters} (D : Data P)
 
-/-- At the level prime, first apply the indicated power of Up and then divide each Weyl
-coordinate at an adapted representative by the appropriate degree power of the prime. -/
+/-- At the level prime `N`, the coordinate lattice is the preimage of `D.UpIntegralForm`.
+The coordinates evaluate `Up ^ (D.ϱ + 1)` at adapted representatives and multiply each Weyl
+coordinate by `N ^ (-w)`, where `w` sums its tableau weights in the last direction. -/
 lemma exists_levelPrimeSourceCoordinates (iso : ℂ ≃+* PadicAlgCl D.N) :
     let ι : PrimePadicIso := ⟨⟨D.N, D.N_prime⟩, iso⟩
     ∃ c : D.RamifiedSourceForm →ₗ[ℂ]
@@ -39,18 +42,13 @@ lemma exists_levelPrimeSourceCoordinates (iso : ℂ ≃+* PadicAlgCl D.N) :
     { toFun φ j := a j.2 * φ.val (r j.1) j.2
       map_add' φ ψ := by
         funext j
-        change a j.2 * (φ.val (r j.1) j.2 + ψ.val (r j.1) j.2) =
-          a j.2 * φ.val (r j.1) j.2 + a j.2 * ψ.val (r j.1) j.2
         exact mul_add _ _ _
       map_smul' z φ := by
         funext j
-        change a j.2 * (z * φ.val (r j.1) j.2) = z * (a j.2 * φ.val (r j.1) j.2)
         exact mul_left_comm _ _ _ }
   let f : D.RamifiedSourceForm →ₗ[ℂ] D.FormX 0 :=
     D.SourceForm.subtype ∘ₗ D.RamifiedSourceForm.subtype
   refine ⟨ev ∘ₗ (Up ^ (D.ϱ + 1)) ∘ₗ f, fun φ ↦ ?_⟩
-  change φ ∈ coordinateLattice ι (ev ∘ₗ (Up ^ (D.ϱ + 1)) ∘ₗ f) ↔
-    (f φ : D.FormX 0) ∈ D.UpIntegralForm
   rw [coordinateLattice_mem_iff]
   let ψ : D.FormX 0 := (Up ^ (D.ϱ + 1)) (f φ)
   have h_pow (q : ℕ) : (Up ^ q) (f φ) ∈ D.SourceForm := by

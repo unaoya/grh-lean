@@ -156,7 +156,9 @@ lemma IsThetaProduct.isJetConjugate_of_map_taylorAtZero_eq {V : Space (P.E s) n 
 
 end FixedSpace
 
-/-- The conjugate jet scale at a supplied CM period. -/
+/-- The conjugate jet scale is `σ (P.periodFactor s) / Ω * P.areaScale` at the CM period `Ω`.
+When the conjugate lattice has area `‖Ω.val‖ ^ 2 * √P.d / 2`, its squared norm is `(P.bigOmega s)⁻¹`
+by `New.Parameters.norm_gal_periodFactor_div_mul_areaScale_sq`. -/
 noncomputable def conjugateJetScale (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) (Ω : ℂˣ) : ℂ :=
   σ (P.periodFactor s) / Ω * P.areaScale
 

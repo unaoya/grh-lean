@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.PID
 
 @[expose] public section
 
+open FiniteGL
+
 noncomputable section
 
 namespace New

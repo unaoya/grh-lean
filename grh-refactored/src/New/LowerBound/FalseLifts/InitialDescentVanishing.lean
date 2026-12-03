@@ -10,6 +10,10 @@ Local block calculations and the vanishing argument at the bottom of the theta t
 
 @[expose] public section
 
+open PoincareMap
+
+open FiniteGL
+
 noncomputable section
 
 namespace New

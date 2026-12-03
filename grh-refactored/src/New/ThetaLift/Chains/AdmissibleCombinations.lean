@@ -119,7 +119,7 @@ lemma single (x : α) (hx : x ∈ A) : IsAdmissibleCombination v A n d p 1 (v x)
 
 /-- Substitution gives the coefficient family `∑ x ∈ c.support, c x • r x`. -/
 noncomputable def bindCoeffs (c : α →₀ ℂ) (r : α → α' →₀ ℂ) : α' →₀ ℂ :=
-  ∑ x ∈ c.support, c x • r x
+  linearCombination ℂ r c
 
 /-- Admissibility and evaluation of the substituted coefficients. -/
 lemma bindCoeffs_spec {v' : α' → Z} {e : ℕ} {B' C : ℝ} {d' : ℕ} {c : α →₀ ℂ}
@@ -131,14 +131,16 @@ lemma bindCoeffs_spec {v' : α' → Z} {e : ℕ} {B' C : ℝ} {d' : ℕ} {c : α
       linearCombination ℂ v c = linearCombination ℂ v' (bindCoeffs c r) := by
   classical
   obtain ⟨k, rfl⟩ := hd
-  let t : α' →₀ ℂ := ∑ x ∈ c.support, c x • r x
-  change IsAdmissibleCoeffs _ _ _ _ _ t ∧ _ = linearCombination ℂ v' t
+  set t := bindCoeffs c r
+  have h_sum : t = ∑ x ∈ c.support, c x • r x :=
+    linearCombination_apply ℂ (v := r) c
   refine ⟨⟨fun y hy ↦ ?_, fun y ↦ ?_, fun hp σ ↦ ?_⟩, ?_⟩
   · -- A point `y` of the support lies in the support of some `r x`, so `y ∈ A'`.
+    rw [h_sum] at hy
     obtain ⟨x, hx, hy_mem⟩ := mem_support_finsetSum y hy
     exact (hr x hx).support_subset y (support_smul hy_mem)
   · have h_eq : ↑(d * d' * k) * t y = ∑ x ∈ c.support, k * (d * c x * (d' * r x y)) := by
-      simp [t, Finset.mul_sum, mul_assoc, mul_left_comm]
+      simp [h_sum, Finset.mul_sum, mul_assoc, mul_left_comm]
     rw [h_eq]
     exact sum_mem fun x hx ↦ mul_mem (by simp) (mul_mem (hc.integral x) ((hr x hx).integral y))
   · -- Triangle inequality, then the size bounds of the `r x` and of `c`.
@@ -149,14 +151,16 @@ lemma bindCoeffs_spec {v' : α' → Z} {e : ℕ} {B' C : ℝ} {d' : ℕ} {c : α
       simp [Finset.subset_iff]
     calc ∑ y ∈ T, ‖σ (t y)‖
       _ ≤ ∑ y ∈ T, ∑ x ∈ c.support, ‖σ (c x)‖ * ‖σ (r x y)‖ :=
-        T.sum_le_sum fun y _ ↦ by simpa [t] using norm_sum_le c.support fun x ↦ σ (c x * r x y)
+        T.sum_le_sum fun y _ ↦ by simpa [h_sum] using norm_sum_le c.support fun x ↦ σ (c x * r x y)
       _ = ∑ x ∈ c.support, ‖σ (c x)‖ * ∑ y ∈ T, ‖σ (r x y)‖ := by simp [Finset.mul_sum, T.sum_comm]
       _ ≤ ∑ x ∈ c.support, ‖σ (c x)‖ * |B'| := Finset.sum_le_sum fun x hx ↦ by grw [h_size x hx]
       _ ≤ C := by grw [← Finset.sum_mul, ← hB hp, ← hc.sum_norm_le hp σ, sum]
-  · calc c.sum (fun x a ↦ a • v x)
-      _ = ∑ x ∈ c.support, c x • linearCombination ℂ v' (r x) :=
-        Finset.sum_congr rfl fun x hx ↦ congrArg (c x • ·) (hv_eq x hx)
-      _ = t.sum fun y a ↦ a • v' y := by simp only [← linearCombination_apply, t, map_sum, map_smul]
+  · calc linearCombination ℂ v c
+      _ = linearCombination ℂ (linearCombination ℂ v' ∘ r) c := by
+        simp only [linearCombination_apply, Finsupp.sum, Function.comp_apply]
+        exact Finset.sum_congr rfl fun x hx ↦ congrArg (c x • ·) (hv_eq x hx)
+      _ = linearCombination ℂ v' t :=
+        (apply_linearCombination ℂ (linearCombination ℂ v') r c).symm
 
 /-- Substitution. Fix a natural number `n` and a proposition `p`. A vector is an admissible
 combination of the `v x`, `x ∈ A`, with denominator `d` and size `B` if it is a finite sum

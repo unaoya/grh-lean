@@ -21,7 +21,7 @@ from `1`, and the boxes in them.
 ## Main definitions and results
 
 * `New.Data.divisibilityBound`: the divisibility bound at `p` of stage `j`, for a set `S` of places.
-* `New.Data.le_divisibilityBound`: the lower bound for the divisibility bound by the gain at `p`.
+* `New.Data.le_divisibilityBound_sub_liftDiagramLoss`: the lower bound for one lift at `p`.
 
 Notions from other files:
 * `New.Data.aPlaces`: The `a`-places: the infinite places of `E` whose class in `(ℤ/q₁)ˣ` is `1`
@@ -56,6 +56,16 @@ noncomputable def divisibilityBound (p j : ℕ) (ev : Finset D.Φ) : ℝ :=
     gammaPrime P.d p * (boxes D.columnCount (D.n (j + 1)) - boxes (eraseHeightOne D.columnCount ev)
       (D.n (j + 1))) -
     directionJetFactorialLoss p D.f (D.n (j + 1)) (boxes D.columnCount (D.n (j + 1)))
+
+/-- The diagram comparison loss of lift `j` at `p`, when height-one columns at `S` are erased.
+In particular, at `p = d` the comparison includes the overlap at exponent zero. -/
+def liftDiagramLoss (p j : ℕ) (S : Finset D.Φ) : ℝ :=
+  diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount
+    (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) S D.x₁ (D.x ^ 60)
+
+/-- The sum of the diagram comparison losses of all lifts on the full source diagrams. -/
+def chainDiagramLoss (p : ℕ) : ℝ :=
+  ∑ j ∈ range D.m, D.liftDiagramLoss p j ∅
 
 variable {p : ℕ} [q : Fact p.Prime]
 variable {j : ℕ}
@@ -99,11 +109,13 @@ lemma min_longRow_add_lowColumns_add_min_lowBoxes_le (hj : j < D.m) (S : Finset 
 
 /-- For `j < D.m` and a place `τ`, the number `γ_p = gammaPrime P.d p` times the number
 of columns at `τ` of height below `n_{j+1}` and different from `1` is at most
-`D.a / p / D.m`. -/
+`D.a / p / D.m`. The coefficient bound uses `γ_p ≤ 1 / (p - 1) ≤ 2 / p`. -/
 lemma gammaPrime_mul_lowColumns_le (hj : j < D.m) (τ : D.Φ) :
     gammaPrime P.d p * lowColumnCount D.columnCount (D.n (j + 1)) τ ≤ D.a / p / D.m := by
-  have h_inv : (1 / (p - 1) : ℝ) ≤ 2 / p := by
-    rw [div_le_div_iff₀] <;> linarith [show (2 : ℝ) ≤ p from mod_cast q.out.two_le]
+  have hp_two : (2 : ℝ) ≤ p := mod_cast q.out.two_le
+  have hp_one : (1 : ℝ) < p := one_lt_two.trans_le hp_two
+  have h_inv : (1 / (p - 1) : ℝ) ≤ 2 / p :=
+    (div_le_div_iff₀ (sub_pos.2 hp_one) (zero_lt_one.trans hp_one)).2 (by linarith)
   calc _ ≤ 2 / p * (D.weight τ + D.x ^ 60) := by
         grw [gammaPrime_le_one_div, h_inv, lowColumns_le hj τ]
     _ ≤ D.a / p / D.m := by
@@ -118,11 +130,9 @@ private lemma diagramWeightBounds_of_data (hj : j < D.m) :
   have h_one : 1 < D.n (j + 1) := by grind [n]
   simp [heightOneColumns, columnCount, h_one]
 
-private lemma diagramComparisonLoss_le_loss_div (hj : j < D.m)
-    (hp : D.IsSmallNonsplit p) (S : Finset D.Φ) :
-    let pr (e : ℕ) : Equiv.Perm D.Φ := Equiv.mulLeft (D.placeOfInt (-p ^ e))
-    diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount pr S D.x₁ (D.x ^ 60) ≤
-      D.loss p / D.m := by
+/-- The diagram comparison of one lift at a small nonsplit prime costs at most `5 f a / (p m)`. -/
+lemma liftDiagramLoss_le (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset D.Φ) :
+    D.liftDiagramLoss p j S ≤ D.f * (5 * (D.a / p / D.m)) := by
   classical
   let pr (e : ℕ) : Equiv.Perm D.Φ := Equiv.mulLeft (D.placeOfInt (-p ^ e))
   have := D.hasLogUpper_of_le (D.n_mono hj)
@@ -166,32 +176,49 @@ private lemma diagramComparisonLoss_le_loss_div (hj : j < D.m)
       linarith
     · positivity
   have hf : Fintype.card D.Φ = D.f := rfl
-  have h_exact : diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount pr S D.x₁ (D.x ^ 60) ≤
-      D.f * (5 * u) := by
-    unfold diagramComparisonLoss
-    rw [hf]
-    linarith [mul_le_mul_of_nonneg_left h_err (Nat.cast_nonneg (α := ℝ) D.f)]
-  have h_losses : D.f * (5 * u) ≤ D.loss p / D.m := by
-    calc D.f * (5 * u) ≤ D.f * D.logB ^ 2 * (D.a / p) / D.m := by
-          grw [mul_div_assoc, mul_assoc, ← hu, (D.le_of_hasLogBound : 5 ≤ D.logB ^ 2)]
-      _ ≤ D.loss p / D.m := div_le_div_of_nonneg_right (D.le_loss p) (HasLogBound.pos D).le
-  exact h_exact.trans h_losses
+  unfold liftDiagramLoss diagramComparisonLoss
+  change piPrimeValuation P.d p * Fintype.card D.Φ * _ * _ + _ +
+    (if p = P.d then 1 / 2 * ∑ τ : D.Φ,
+      columnBoxOverlapBound p D.columnCount (D.n (j + 1)) S τ (pr 0 τ) 0 else 0) + _ ≤ _
+  rw [hf]
+  linarith [mul_le_mul_of_nonneg_left h_err (Nat.cast_nonneg (α := ℝ) D.f)]
 
-/-- **Only collisions lose.** Let the prime `p` be below the cut-off `x₁` and non-split in
-`K = ℚ(√-d)`, let `j < m`, the number of lifts, and let `S` be any set of infinite places of `E`.
-The bound `divisibilityBound p j S` is the predicted divisibility at `p` of the diagrams
-`D.columnCount`, read below height `n_{j+1}` and with the columns of height one at `S` removed, plus
-`γ_p` for each removed box, less a logarithmic term. It is at least
-`gain p / m = ∑_τ s_p(a, τ) + k ∑_σ s_p(w(σ), σ)` (with `τ` an a-place, that is, of class `1` modulo
-`q₀`, `σ` any place, `s_p = localPrimeSum p` and `w = D.weight`), less `collisionSum p S`, the sum
-of `a / p ^ e` over the pairs `(τ, e)` with `e ∈ I_p` and both `τ` and `(-p ^ e) τ` a-places outside
-`S`, plus `v(π_p) a / x₁` for each a-place in `S`, less `f a (log b)² / (m p)`. Here
-`v(π_p) = piPrimeValuation P.d p`, `a = x b` is the length of a long row, `log b = D.logB`, and `f`
-is the number of infinite places of `E`. -/
-lemma le_divisibilityBound (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset D.Φ) :
+/-- Summing the diagram comparison bounds costs at most `5 f a / p`. -/
+lemma chainDiagramLoss_le (hp : D.IsSmallNonsplit p) :
+    D.chainDiagramLoss p ≤ 5 * D.f * D.a / p := by
+  calc
+    _ ≤ ∑ _j ∈ range D.m, (D.f : ℝ) * (5 * (D.a / p / D.m)) :=
+      sum_le_sum fun j hj ↦ D.liftDiagramLoss_le (mem_range.1 hj) hp ∅
+    _ = _ := by
+      simp only [sum_const, card_range, nsmul_eq_mul]
+      have hm : (D.m : ℝ) ≠ 0 := (HasLogBound.pos D).ne'
+      field_simp
+
+/-- Each diagram comparison term is nonnegative at a prime. -/
+lemma chainDiagramLoss_nonneg (p : ℕ) [Fact p.Prime] : 0 ≤ D.chainDiagramLoss p := by
+  unfold chainDiagramLoss liftDiagramLoss diagramComparisonLoss
+  have h_pi : 0 ≤ piPrimeValuation P.d p := by
+    unfold piPrimeValuation
+    split <;> norm_num
+  refine sum_nonneg fun j _ ↦ ?_
+  have h_overlap : 0 ≤ if p = P.d then 1 / 2 * ∑ τ : D.Φ,
+      columnBoxOverlapBound p D.columnCount (D.n (j + 1)) ∅ τ
+        (Equiv.mulLeft (D.placeOfInt (-p ^ 0)) τ) 0 else 0 := by
+    split
+    · refine mul_nonneg (by norm_num) (sum_nonneg fun τ _ ↦ ?_)
+      unfold columnBoxOverlapBound
+      positivity
+    · exact le_rfl
+  have h_gamma := gammaPrime_nonneg P.d p
+  unfold directionJetFactorialLoss
+  positivity
+
+/-- The lower bound for one lift at a small nonsplit prime subtracts the collision sum and
+the diagram comparison loss. The restored gain counts the a-places whose rows were erased. -/
+lemma le_divisibilityBound_sub_liftDiagramLoss (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset D.Φ) :
     D.gain p / D.m - D.collisionSum p S +
         piPrimeValuation P.d p * #(D.aPlaces ∩ S) * (D.a / D.x₁) -
-        D.loss p / D.m ≤
+        D.liftDiagramLoss p j S ≤
       D.divisibilityBound p j S := by
   classical
   let pr (e : ℕ) : Equiv.Perm D.Φ := Equiv.mulLeft (D.placeOfInt (-p ^ e))
@@ -206,14 +233,11 @@ lemma le_divisibilityBound (hj : j < D.m) (hp : D.IsSmallNonsplit p) (S : Finset
         D.IsCollision p S τ e := Iff.rfl
     exact ite_congr (propext h_iff) (fun _ ↦ rfl) (fun _ ↦ rfl)
   have h_bound : diagramDivisibilityAt P.d p (fun e τ ↦ pr e τ) D.columnCount (D.n (j + 1)) S =
-      D.divisibilityBound p j S := by
-    have h_pr : (fun e τ ↦ pr e τ) = P.partner D.towerExp p := rfl
-    unfold diagramDivisibilityAt divisibilityBound
-    rw [h_pr, show Fintype.card D.Φ = D.f from rfl]
+      D.divisibilityBound p j S := rfl
   simp only [h_weight, h_collision, h_bound] at h_general
   rw [gain, mul_div_cancel_left₀ _ (HasLogBound.pos D).ne']
   unfold localPrimeSumTotal
-  exact (sub_le_sub_left (diagramComparisonLoss_le_loss_div hj hp S) _).trans h_general
+  exact h_general
 
 end DivisibilityBound
 

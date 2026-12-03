@@ -91,7 +91,8 @@ section MFoldTwists
 variable {P : Parameters} (D : Data P)
 
 /-- For a tame character ϑ and a natural number n, the tame character ϑⁿ, with the same set Q and
-tame part `ϑ.tamePart ^ n`. -/
+tame part `ϑ.tamePart ^ n`. This power can become trivial at some places of Q.
+`MFoldTwist.powTwist` uses nontriviality of the allowed powers to keep Q as the exact support. -/
 def TameChar.pow {D : Data P} (ϑ : D.TameChar) (n : ℕ) : D.TameChar where
   toAutChar := ϑ.toAutChar ^ n
   Q := ϑ.Q

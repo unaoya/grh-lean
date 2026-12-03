@@ -2,7 +2,7 @@ module
 
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelTrace
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
-public import New.YoungDiagram.FiniteGL.BadTypeCoefficients
+public import Representations.FiniteGL.BadTypeCoefficients
 public import New.AutomorphicForm.General.FreeLevelCoordinates
 public import New.LinearAlgebra.CommutingProjections
 
@@ -15,6 +15,10 @@ is smaller than the principal-level dimension.
 -/
 
 @[expose] public section
+
+open Exchange
+
+open FiniteGL
 
 noncomputable section
 

@@ -43,7 +43,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Lib.ClassField.Global.CMSplittingCharacters` and `Lib.Weil.TameGaussSum` for sources.
+Known; see `Lib.ClassField.Global.CMSplittingCharacters` and `KeyTheorems.Exchange.Weil.TameGaussSum` for sources.
 -/
 
 @[expose] public section

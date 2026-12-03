@@ -69,38 +69,43 @@ section Frames
 variable {E I n : Type} [DecidableEq n] [Field E] [CMType E]
 
 /-- The vectors `w i / ν`, placed in each copy of `E` in `Eⁿ`: the vector of index `(i, c)` has
-`w i / ν` in the coordinate `c` and `0` elsewhere. -/
-noncomputable def resolutionVectors (w : I → E) (ν : ℕ) (j : I × n) : n → E :=
+`w i / ν` in the coordinate `c` and `0` elsewhere. The former name `resolutionVectors`
+referred to the resolution of the identity built from this family. -/
+noncomputable def singleCoordDivVector (w : I → E) (ν : ℕ) (j : I × n) : n → E :=
   Pi.single j.2 (w j.1 / ν)
 
-/-- The linear form `u† z` of the vector `u` of index `(i, c)` in `resolutionVectors w ν` involves
-only the coordinate `c`, with coefficient `conj (τ (w i)) / ν` at the infinite place `τ`. -/
-lemma dagger_resolutionVectors (w : I → E) (ν : ℕ) (j : I × n) (x : InfinitePlace E × n) :
-    dagger (resolutionVectors w ν j) x = if x.2 = j.2 then conj (Φ x.1 (w j.1)) / ν else 0 := by
-  simp [dagger, resolutionVectors, Pi.single_apply, apply_ite (Φ x.1), apply_ite conj]
+/-- The linear form `u† z` of the vector `u` of index `(i, c)` in `singleCoordDivVector w ν`
+involves only the coordinate `c`, with coefficient `conj (τ (w i)) / ν` at the infinite
+place `τ`. -/
+lemma dagger_singleCoordDivVector (w : I → E) (ν : ℕ) (j : I × n) (x : InfinitePlace E × n) :
+    dagger (singleCoordDivVector w ν j) x = if x.2 = j.2 then conj (Φ x.1 (w j.1)) / ν else 0 := by
+  simp [dagger, singleCoordDivVector, Pi.single_apply, apply_ite (Φ x.1), apply_ite conj]
 
 /-- Let `w` be a tight frame with all multiplicities one and frame bound `b * b ≠ 0`: the matrix
 `(∑ Φ τ (w i) * conj (Φ σ (w i)))`, indexed by infinite places `τ` and `σ`, is `b * b` times the
 identity. For `k ≠ 0` this gives a resolution of the identity `z = ∑ k² (u† z) u` on `Eⁿ`. Here `u`
-runs over the vectors `w i / (b k)` (`resolutionVectors w (b * k)`), placed in each copy of `E`. -/
+runs over the vectors `w i / (b k)` (`singleCoordDivVector w (b * k)`), placed in each
+copy of `E`. -/
 lemma IsTightFrame.isResolution [WeilData E] [Fintype I] [Fintype n] {w : I → E} {b k : ℕ}
     (hw : IsTightFrame w 1 (b * b)) (hb : b ≠ 0) (hk : k ≠ 0) :
-    IsResolution (resolutionVectors (n := n) w (b * k)) fun _ : I × n ↦ k * k := by
+    IsResolution (singleCoordDivVector (n := n) w (b * k)) fun _ : I × n ↦ k * k := by
   rintro ⟨σ, c⟩ ⟨τ, c'⟩
   have h_tight : ∑ i : I, Φ σ (w i) * conj (Φ τ (w i)) = if σ = τ then (b * b : ℂ) else 0 := by
     simpa using hw.sum_mul_conj σ τ
-  have h_term (j : I × n) : (k * k : ℕ) * (Φ σ (resolutionVectors w (b * k) j c) *
-      dagger (resolutionVectors w (b * k) j) (τ, c')) =
+  have h_term (j : I × n) : (k * k : ℕ) * (Φ σ (singleCoordDivVector w (b * k) j c) *
+      dagger (singleCoordDivVector w (b * k) j) (τ, c')) =
       if c = j.2 ∧ c = c' then Φ σ (w j.1) * conj (Φ τ (w j.1)) / (b * b) else 0 := by
-    rw [dagger_resolutionVectors]
+    rw [dagger_singleCoordDivVector]
     by_cases hc : c = j.2 <;> by_cases hc' : c' = j.2 <;>
-      simp [resolutionVectors, hc, hc', eq_comm (a := j.2), field]
+      simp [singleCoordDivVector, hc, hc', eq_comm (a := j.2), field]
   simp_rw [h_term, Fintype.sum_prod_type]
   by_cases hc : c = c' <;> simp [hc, ← Finset.sum_div, h_tight, apply_ite (· / (b * b : ℂ)), hb]
 
 end Frames
 
-/-- Multiply the integral theta quotients after substituting the given linear forms. -/
+/-- The product over `i : I` of the quotients `(T_{y_i} θ)(δ̄ z_i) / θ(z_i)^N` at `z_i = μ_i z`.
+Here `T_{y_i}` is the degree-one twisted translation by `y_i`. Each quotient is formed in the
+p-adic Taylor series ring before the linear substitution. -/
 noncomputable def CMLattice.twistedTranslateThetaProdQuotient {d : ℕ} [PrimeSevenModEight d]
     (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] {I X : Type} [Fintype I] [Fintype X]
     (μ : I → X → ℂ_[p]) (δ : ℂ) (N : ℕ) (y : I → ℂ) : MvPowerSeries X ℂ_[p] :=
@@ -164,13 +169,13 @@ lemma mem_integralAfter_of_nsmul_mem {δ : 𝓞 P.K} {ν : ℕ} (hν : p.Coprime
 
 /-- If the `w i` lie in the lattice `𝔞₀` (their finite images are integral) and `ν` is prime to
 `p`, the finite images of the vectors `w i / ν` of `Eⁿ` are integral at all places above `p`. -/
-lemma finiteImage_resolutionVectors_mem [DecidableEq n] {I : Type} {w : I → P.E s}
+lemma finiteImage_singleCoordDivVector_mem [DecidableEq n] {I : Type} {w : I → P.E s}
     (hw : ∀ i : I, finiteImage w i ∈ Ô (P.E s)) {ν : ℕ} (hν : p.Coprime ν) (j : I × n) :
-    finiteImage (resolutionVectors w ν j) ∈
+    finiteImage (singleCoordDivVector w ν j) ∈
       integralAfter (1 : 𝓞 P.K) fun u : FinPlace (P.E s) ↦ ↑p ∈ u.asIdeal := by
   refine mem_integralAfter_of_nsmul_mem hν fun c ↦ ?_
-  have h_mul : ν • resolutionVectors w ν j = Pi.single j.2 (w j.1) := by
-    simp [resolutionVectors, ← Pi.single_smul', mul_div_cancel₀, ne_zero_of_prime_coprime hν]
+  have h_mul : ν • singleCoordDivVector w ν j = Pi.single j.2 (w j.1) := by
+    simp [singleCoordDivVector, ← Pi.single_smul', mul_div_cancel₀, ne_zero_of_prime_coprime hν]
   rw [← map_nsmul, h_mul]
   by_cases hc : c = j.2
   · simpa [finiteImage, hc] using hw j.1
@@ -366,12 +371,12 @@ structure IsVacuumExpansion (b : ℕ) {I : Type} [Fintype I] (w : I → P.E s) (
   `F` by `γ`, taken at `c (areaScale / cmPeriod) z` with `areaScale = √(2π / √d)` and `cmPeriod`
   the period `Ω₀` of `K = ℚ(√-d)`, is a product of twisted translates of the function `θ` of the
   curve `ℂ / Ω₀ 𝓞_K` along the forms `c u† z`, over the vectors `u` of
-  `resolutionVectors w b`. -/
+  `singleCoordDivVector w b`. -/
   jetSeries_eq_prod (γ : n → P.E s) (c : ℂ) :
     V.jetSeries (c * (P.areaScale / P.cmPeriod)) (V.ϱ (finVec (finiteImage γ)) F) =
       ∏ i : I × n, (taylorAtZero (P.cmCurve.twistedTranslate 1
         (-(P.cmPeriod / b * ∑ τ : InfinitePlace (P.E s), Φ τ (γ i.2) * conj (Φ τ (w i.1))))
-        P.cmCurve.θ)).subst (linearSeries (c • dagger (resolutionVectors w b i)))
+        P.cmCurve.θ)).subst (linearSeries (c • dagger (singleCoordDivVector w b i)))
 
 /-- The Fourier point weight at `pt` is the integral vacuum evaluated at the finite image of
 `pt`, multiplied by `(b²)^(-card (InfinitePlace (P.E s) × n))`. -/
@@ -489,9 +494,9 @@ lemma isVacuumExpansion_of_fourierRepresentatives {P : Parameters} {s : ℕ} {n 
   -- `F` is a product along the frame; it remains to match the linear forms and the shifts.
   refine (hF.jetSeries_translate γ _).trans (Finset.prod_congr rfl fun i _ ↦ ?_)
   have h_form : resolutionFormCoeff (P.cmPeriod / conj ((b : 𝓞 P.K) : ℂ) / P.areaScale *
-      (c * (P.areaScale / P.cmPeriod))) w i = c • dagger (resolutionVectors w b i) := by
+      (c * (P.areaScale / P.cmPeriod))) w i = c • dagger (singleCoordDivVector w b i) := by
     ext x
-    by_cases hx : x.2 = i.2 <;> simp [resolutionFormCoeff, dagger_resolutionVectors, hx, field]
+    by_cases hx : x.2 = i.2 <;> simp [resolutionFormCoeff, dagger_singleCoordDivVector, hx, field]
   rw [h_form]
   simp [monomialSection, resolutionShift]
 
@@ -504,8 +509,10 @@ variable (V) in
 forms. These are the vectors `g` of its Weil model `𝒮 V` such that the Taylor series of the theta
 function of `g` at `c z`, read in `ℂ_p`, is `Θ` times an integral series in the parameters of the
 curve `P.cmCurve`, which is `ℂ / cmPeriod 𝓞_K`, at the forms `μ` (an element of
-`multiSeriesRing μ`). -/
-def thetaMultiples {J : Type} [Fintype J] (μ : J → InfinitePlace (P.E s) × n → ℂ_[p]) (c : ℂ)
+`multiSeriesRing μ`). The former name `thetaMultiples` referred to taking `Θ` to be a
+product of theta series. -/
+def formsWithIntegralJetQuotient {J : Type} [Fintype J]
+    (μ : J → InfinitePlace (P.E s) × n → ℂ_[p]) (c : ℂ)
     (Θ : MvPowerSeries (InfinitePlace (P.E s) × n) ℂ_[p]) : Submodule embValRing (𝒮 V) where
   carrier := {g : 𝒮 V | ∃ H ∈ P.cmCurve.multiSeriesRing μ, (V.jetSeries c g).map ιₚ = Θ * H}
   zero_mem' := ⟨0, zero_mem (P.cmCurve.multiSeriesRing μ), by simp⟩
@@ -522,34 +529,35 @@ def thetaMultiples {J : Type} [Fintype J] (μ : J → InfinitePlace (P.E s) × n
 
 /-- For `k ≠ 0` the form `c̄ (w i / b)† z`, read in `ℂ_p`, is `k c̄` times the form
 `(w i / (b k))† z`. -/
-lemma map_linearSeries_smul_dagger_resolutionVectors {I : Type} (w : I → P.E s) (b : ℕ) {k : ℕ}
+lemma map_linearSeries_smul_dagger_singleCoordDivVector {I : Type} (w : I → P.E s) (b : ℕ) {k : ℕ}
     (hk : k ≠ 0) (c : ℂ) (i : I × n) :
-    (linearSeries (conj c • dagger (resolutionVectors w b i))).map ιₚ =
-      linearSeries (ιₚ (conj (k * c)) • daggerForms (resolutionVectors w (b * k)) i) := by
+    (linearSeries (conj c • dagger (singleCoordDivVector w b i))).map ιₚ =
+      linearSeries (ιₚ (conj (k * c)) • daggerForms (singleCoordDivVector w (b * k)) i) := by
   have h_coeff (z : InfinitePlace (P.E s) × n) :
-    ιₚ ((conj c • dagger (resolutionVectors w b i)) z) =
-      (ιₚ (conj (k * c)) • daggerForms (resolutionVectors w (b * k)) i) z := by
-    by_cases hz : z.2 = i.2 <;> simp [daggerForms_apply, dagger_resolutionVectors, hz, field]
+    ιₚ ((conj c • dagger (singleCoordDivVector w b i)) z) =
+      (ιₚ (conj (k * c)) • daggerForms (singleCoordDivVector w (b * k)) i) z := by
+    by_cases hz : z.2 = i.2 <;> simp [daggerForms_apply, dagger_singleCoordDivVector, hz, field]
   simp only [linearSeries, map_sum, MvPowerSeries.smul_eq_C_mul, map_mul, MvPowerSeries.map_C,
     MvPowerSeries.map_X, h_coeff]
 
 omit [V.IsStd] in
 /-- Let `δ ≠ 0` have norm `N`. Suppose the theta function of `g` at `c z` is a product of the
 translates `twistedTranslate 1 (t i)` of `θ` along the forms `δ̄ u† z`. Here `u` runs over the
-vectors `resolutionVectors w b i`, which for `i = (i', c')` have `w i' / b` in coordinate `c'` and
-`0` elsewhere. If `k ≠ 0` and `k δ` takes the `t i` to periods, then `g` lies in `thetaMultiples`:
-this product, read in `ℂ_p`, is `θ_u ^ N` times an integral series. Here `θ_u` is the product of the
-`θ(u† z) ^ k²` over `u` in `resolutionVectors w (b k)`. -/
-lemma mem_thetaMultiples_of_jetSeries_eq_prod {δ : 𝓞 P.K} {N : ℕ} (hδ_ne : δ ≠ 0)
+vectors `singleCoordDivVector w b i`, which for `i = (i', c')` have `w i' / b` in coordinate `c'`
+and `0` elsewhere. If `k ≠ 0` and `k δ` takes the `t i` to periods, then `g` lies in
+`formsWithIntegralJetQuotient`: this product, read in `ℂ_p`, is `θ_u ^ N` times an
+integral series. Here `θ_u` is the product of the
+`θ(u† z) ^ k²` over `u` in `singleCoordDivVector w (b k)`. -/
+lemma mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod {δ : 𝓞 P.K} {N : ℕ} (hδ_ne : δ ≠ 0)
     (hN : δ * conj (δ : ℂ) = N) {I : Type} [Fintype I] {w : I → P.E s} {b k : ℕ} (hk : k ≠ 0)
     {t : I × n → ℂ} (ht : ∀ i : I × n, (k * δ : ℂ) * t i ∈ P.cmCurve.Λ) {c : ℂ} {g : 𝒮 V}
     (hg : V.jetSeries c g =
       ∏ i : I × n, (taylorAtZero (P.cmCurve.twistedTranslate 1 (t i) P.cmCurve.θ)).subst
-        (linearSeries (conj (δ : ℂ) • dagger (resolutionVectors w b i)))) :
-    g ∈ thetaMultiples V (daggerForms (resolutionVectors w (b * k))) c
-      (P.cmCurve.thetaProd (daggerForms (resolutionVectors w (b * k))) (fun _ : I × n ↦ k * k) ^
+        (linearSeries (conj (δ : ℂ) • dagger (singleCoordDivVector w b i)))) :
+    g ∈ formsWithIntegralJetQuotient V (daggerForms (singleCoordDivVector w (b * k))) c
+      (P.cmCurve.thetaProd (daggerForms (singleCoordDivVector w (b * k))) (fun _ : I × n ↦ k * k) ^
         N) := by
-  set μ : I × n → InfinitePlace (P.E s) × n → ℂ_[p] := daggerForms (resolutionVectors w (b * k))
+  set μ : I × n → InfinitePlace (P.E s) × n → ℂ_[p] := daggerForms (singleCoordDivVector w (b * k))
   have h_norm : (k * δ : ℂ) * conj (k * δ : ℂ) = (k * k * N : ℕ) := by
     simp [← hN, mul_mul_mul_comm]
   let H := P.cmCurve.twistedTranslateThetaProdQuotient μ (k * δ) (k * k * N) t
@@ -562,7 +570,7 @@ lemma mem_thetaMultiples_of_jetSeries_eq_prod {δ : 𝓞 P.K} {N : ℕ} (hδ_ne 
   rw [hg, h_power, ← h_prod, map_prod]
   refine Finset.prod_congr rfl fun i _ ↦ ?_
   rw [PowerSeries.map_subst (hasSubst_linearSeries _),
-    map_linearSeries_smul_dagger_resolutionVectors w b hk]
+    map_linearSeries_smul_dagger_singleCoordDivVector w b hk]
 
 end Parameters
 

@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import New.ProductFormula.PrimePadicIso
+public import NumberTheory.ProductFormula.PrimePadicIso
 
 /-!
 # Evaluation coordinates at a level
@@ -13,6 +13,8 @@ above a prime also give a coordinate criterion for integrality.
 -/
 
 @[expose] public section
+
+open ProductFormula
 
 namespace New
 

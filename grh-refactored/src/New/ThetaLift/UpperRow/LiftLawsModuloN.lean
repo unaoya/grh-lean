@@ -37,6 +37,8 @@ Notions from other files:
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New
@@ -141,10 +143,12 @@ omit [WeilData E]
 
 /-- Let the lift `L Ψ : π → π'`, linear in its datum `Ψ`, obey the lift law. Then the lift by any
 function `f` of matrices modulo `N`, extended by zero off the integral matrices (`liftFn f`),
-preserves ramified vectors, because scalars pass through it. -/
-lemma mem_ramified (H : LiftLaw π π' L γ) (f : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ℂ)
-    (hφ : φ ∈ ramified π) : L (liftFn f) φ ∈ ramified π' := by
-  refine map_mem_ramified _ (fun x ψ ↦ ?_) hφ
+preserves ramified vectors, because scalars pass through it.
+The name `mem_ramified` described preservation under the lift. -/
+lemma mem_scalarDifferenceVectors (H : LiftLaw π π' L γ)
+    (f : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ℂ)
+    (hφ : φ ∈ scalarDifferenceVectors π) : L (liftFn f) φ ∈ scalarDifferenceVectors π' := by
+  refine map_mem_scalarDifferenceVectors _ (fun x ψ ↦ ?_) hφ
   rw [← H.integral_equivariant (scalar (n ⊕ Unit) x)⁻¹ (scalar (n' ⊕ Unit) x) f
     (π.ρ (inclGL (scalar (n ⊕ Unit) x)) ψ)]
   simp [← smul_eq_diagonal_mul, smul_eq_mul_diagonal, Matrix.mul_assoc]
@@ -154,7 +158,8 @@ lemma mem_ramified (H : LiftLaw π π' L γ) (f : Matrix (n' ⊕ Unit) (n ⊕ Un
 Then the lift by `f`, extended by zero off the integral matrices (`liftFn f`), annihilates ramified
 vectors: such a vector is `ψ - x ψ` for an integral unit scalar `x` that is `1` modulo `N` away from
 `w`. -/
-lemma apply_liftFn_eq_zero_of_smul_invariant (H : LiftLaw π π' L γ) (hφ : φ ∈ ramified π) (w : P)
+lemma apply_liftFn_eq_zero_of_smul_invariant (H : LiftLaw π π' L γ)
+    (hφ : φ ∈ scalarDifferenceVectors π) (w : P)
     {f : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ℂ}
     (hf : ∀ c : P → ZMod N, IsUnit c → (∀ w' : P, w' ≠ w → c w' = 1) →
       ∀ T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N), f (c • T) = f T) :
@@ -172,7 +177,8 @@ scalar `x` that is `1` modulo `N` away from `w`. Let `r` map matrices modulo `N`
 `N` and commute with scalars, and let the vector `y` vanish at some place `w`. Then `φ` is
 annihilated by the lift whose datum is the indicator of the integral matrices with reduction `T`
 satisfying `r T = y`. -/
-lemma apply_liftFn_indicator_eq_zero (H : LiftLaw π π' L γ) (hφ : φ ∈ ramified π) {ι : Type}
+lemma apply_liftFn_indicator_eq_zero (H : LiftLaw π π' L γ)
+    (hφ : φ ∈ scalarDifferenceVectors π) {ι : Type}
     [DecidableEq (ι → P → ZMod N)] (r : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ι → P → ZMod N)
     (hr : ∀ (c : P → ZMod N) (T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N)), r (c • T) = c • r T)
     {y : ι → P → ZMod N} {w : P} (hy : ∀ a : ι, y a w = 0) :
@@ -224,7 +230,7 @@ integral invertible matrices move freely between the datum and the two represent
 ramified: at each place `w` of `P` it is `ψ - x ψ` for an integral unit scalar `x` that is `1`
 modulo `N` away from `w`. Then the lift of `φ` does not change if `mirrorDatum` is restricted to the
 matrices whose corner entry is a unit modulo `N`. -/
-lemma mirrorDatum_eq_unitCorner (H : LiftLaw π π' L γ) (hφ : φ ∈ ramified π) :
+lemma mirrorDatum_eq_unitCorner (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     L mirrorDatum φ = L (liftFn fun T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) ↦
       if IsUnit (T (.inr ()) (.inr ())) then psiN (T (.inr ()) (.inr ())) else 0) φ := by
   -- The datum is `ψ_N` of the corner entry `t`; sort both sides by `t`.
@@ -245,7 +251,7 @@ datum `Ψ` and obey the lift law; in particular integral invertible matrices mov
 datum and the two representations. Let `φ` be ramified: at each place `w` of `P` it is `ψ - x ψ` for
 an integral unit scalar `x` that is `1` modulo `N` away from `w`. Then the mirror lift of `φ`, moved
 by `D = diagNInv = diag (1, …, 1, N⁻¹)`, is `Up` of the direct lift of `φ`. -/
-lemma mirror_eq_upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ ramified π) :
+lemma mirror_eq_upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     π'.ρ Λ.diagNInv (L mirrorDatum φ) = upOperator π' (L directDatum φ) := by
   classical
   -- Sort by the last column `y`; its term is the translate of the direct lift by `lastRowColGL y`.
@@ -268,7 +274,7 @@ from `π'` to `π` at the cost `γ`, turning `lastRowDatum` into `directDatum`. 
 each place `w` of `P` it is `ψ - x ψ` for an integral unit scalar `x` that is `1` modulo `N` away
 from `w`. Then the lift of `φ` by `mirrorDatum`, moved by `D`, is `γ` times the direct lift
 `L directDatum` of `Up φ`. -/
-lemma mirror_eq_direct_upOperator (H : LiftLaw π π' L γ) (hφ : φ ∈ ramified π) :
+lemma mirror_eq_direct_upOperator (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     π'.ρ Λ.diagNInv (L mirrorDatum φ) = γ • L directDatum (upOperator π φ) := by
   classical
   -- Sort by the last row `y`; its term is the lift by `lastRowDatum` after `lastRowColGL y`.
@@ -297,7 +303,7 @@ lemma mirror_eq_direct_upOperator (H : LiftLaw π π' L γ) (hφ : φ ∈ ramifi
 `1` modulo `N` away from `w`. Then `Up` (`upOperator`) moves through the lift by `directDatum`, the
 indicator of the integral matrices whose last column is the last basis vector modulo `N`, at the
 cost of the factor `γ`. -/
-lemma upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ ramified π) :
+lemma upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     upOperator π' (L directDatum φ) = γ • L directDatum (upOperator π φ) :=
   (H.mirror_eq_upOperator_direct hφ).symm.trans (H.mirror_eq_direct_upOperator hφ)
 
@@ -311,7 +317,7 @@ scalar `x` that is `1` modulo `N` away from `w`. Then the sum over `y` of
 lemma sum_charDatum_lastColDatum (H : LiftLaw π π' L γ) [DecidableEq n'']
     {π'' : Rep ℂ (GL (n'' ⊕ Unit) (LocProd P))}
     {L' : (Matrix (n'' ⊕ Unit) (n' ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π' →ₗ[ℂ] π''} {γ' : ℂ}
-    (H' : LiftLaw π' π'' L' γ') (hφ : φ ∈ ramified π) :
+    (H' : LiftLaw π' π'' L' γ') (hφ : φ ∈ scalarDifferenceVectors π) :
     ∑ y : n' ⊕ Unit → P → ZMod N, L' (charDatum y) (L (lastColDatum y) φ) =
       #(primitiveVectors (P := P) (N := N) (n' ⊕ Unit)) • L' mirrorDatum (L directDatum φ) := by
   -- A term whose `y` vanishes at some place is zero.
@@ -349,19 +355,19 @@ vectors. -/
 lemma glued_eq_direct_direct_upOperator (H : LiftLaw π π' L γ) [DecidableEq n'']
     {π'' : Rep ℂ (GL (n'' ⊕ Unit) (LocProd P))}
     {L' : (Matrix (n'' ⊕ Unit) (n' ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π' →ₗ[ℂ] π''} {γ' : ℂ}
-    (H' : LiftLaw π' π'' L' γ') (hφ : φ ∈ ramified π) :
+    (H' : LiftLaw π' π'' L' γ') (hφ : φ ∈ scalarDifferenceVectors π) :
     π''.ρ Λ.diagNInv (∑ y : n' ⊕ Unit → P → ZMod N, L' (charDatum y) (L (lastColDatum y) φ)) =
       (#(primitiveVectors (P := P) (N := N) (n' ⊕ Unit)) • (γ' * γ)) •
         L' directDatum (L directDatum (upOperator π φ)) := by
   -- Separate into a mirror lift after a direct lift, replace the mirror lift by a direct lift after
   -- `Up`, and move `Up` through the first lift.
   let c : ℕ := #(primitiveVectors (P := P) (N := N) (n' ⊕ Unit))
-  have h_ramified : L directDatum φ ∈ ramified π' := H.mem_ramified _ hφ
+  have h_diff : L directDatum φ ∈ scalarDifferenceVectors π' := H.mem_scalarDifferenceVectors _ hφ
   calc π''.ρ Λ.diagNInv (∑ y : n' ⊕ Unit → P → ZMod N, L' (charDatum y) (L (lastColDatum y) φ))
       = c • π''.ρ Λ.diagNInv (L' mirrorDatum (L directDatum φ)) := by
         rw [H.sum_charDatum_lastColDatum H' hφ, map_nsmul]
     _ = c • γ' • L' directDatum (γ • L directDatum (upOperator π φ)) := by
-        rw [H'.mirror_eq_direct_upOperator h_ramified, H.upOperator_direct hφ]
+        rw [H'.mirror_eq_direct_upOperator h_diff, H.upOperator_direct hφ]
     _ = (c • (γ' * γ)) • L' directDatum (L directDatum (upOperator π φ)) := by
         rw [map_smul, smul_smul γ' γ, smul_assoc]
 
@@ -387,19 +393,21 @@ variable {X : ℕ → Type} [∀ j : ℕ, Fintype (X j)] [∀ j : ℕ, Decidable
 
 omit [WeilData E] in
 /-- If each `L j`, a lift from `π j` to `π (j + 1)` for places `P` above the split prime `N`, obeys
-the lift law, then the composite of the first `j` direct lifts preserves ramified vectors. -/
-lemma compUpTo_direct_mem_ramified (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1)) (L j) (γ j))
-    {φ : π 0} (hφ : φ ∈ ramified (π 0)) (j : ℕ) :
-    compUpTo (fun l : ℕ ↦ L l directDatum) j φ ∈ ramified (π j) := by
+the lift law, then the composite of the first `j` direct lifts preserves ramified vectors.
+The name `compUpTo_direct_mem_ramified` described preservation under the composite. -/
+lemma compUpTo_direct_mem_scalarDifferenceVectors
+    (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1)) (L j) (γ j))
+    {φ : π 0} (hφ : φ ∈ scalarDifferenceVectors (π 0)) (j : ℕ) :
+    compUpTo (fun l : ℕ ↦ L l directDatum) j φ ∈ scalarDifferenceVectors (π j) := by
   induction j with
   | zero => exact hφ
-  | succ j ih => exact (law j).mem_ramified _ ih
+  | succ j ih => exact (law j).mem_scalarDifferenceVectors _ ih
 
 /-- Let each lift `L j Ψ : π j → π (j + 1)` obey the lift law with factor `γ j`. On ramified vectors
 `Up` (`upOperator`) moves through the composite `L (j - 1) Ψ ∘ ⋯ ∘ L 0 Ψ` of the first `j` lifts by
 `Ψ = directDatum` at the cost of `∏ l < j, γ l`. -/
 lemma upOperator_compUpTo_direct (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1)) (L j) (γ j))
-    {φ : π 0} (hφ : φ ∈ ramified (π 0)) (j : ℕ) :
+    {φ : π 0} (hφ : φ ∈ scalarDifferenceVectors (π 0)) (j : ℕ) :
     upOperator (π j) (compUpTo (fun l : ℕ ↦ L l directDatum) j φ) =
       (∏ l ∈ range j, γ l) •
         compUpTo (fun l : ℕ ↦ L l directDatum) j (upOperator (π 0) φ) := by
@@ -407,7 +415,8 @@ lemma upOperator_compUpTo_direct (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1))
   | zero => simp [compUpTo]
   | succ j ih =>
     simp only [compUpTo, LinearMap.comp_apply]
-    rw [(law j).upOperator_direct (compUpTo_direct_mem_ramified π law hφ j), ih, map_smul,
+    rw [(law j).upOperator_direct (compUpTo_direct_mem_scalarDifferenceVectors π law hφ j),
+      ih, map_smul,
       smul_smul, prod_range_succ_comm]
 
 /-- The `i`-th glued double lift of a chain of lifts `L j` between representations `π j`: it is
@@ -447,7 +456,7 @@ from `w`. Then the composite of the first `p` glued double lifts takes `φ` to a
 composite of `2 p` direct lifts of `Up ^ p φ`. The scalar is the product over `i < p` of `d i`, the
 number of primitive vectors in the middle and `∏ l < 2 i + 2, γ l`. -/
 lemma compUpTo_gluedLift_eq_smul (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1)) (L j) (γ j)) {φ : π 0}
-    {d : ℕ → ℂ} (hφ : φ ∈ ramified (π 0)) (p : ℕ) :
+    {d : ℕ → ℂ} (hφ : φ ∈ scalarDifferenceVectors (π 0)) (p : ℕ) :
     compUpTo (M := fun i : ℕ ↦ π (2 * i)) (gluedLift π L d) p φ =
     (∏ i ∈ range p, d i * #(primitiveVectors (P := P) (N := N) (X (2 * i + 1) ⊕ Unit)) •
         ∏ l ∈ range (2 * i + 2), γ l) •
@@ -457,13 +466,15 @@ lemma compUpTo_gluedLift_eq_smul (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1))
   | succ q ih =>
     let directLifts (j : ℕ) : π j :=
       compUpTo (fun l ↦ L l directDatum) j ((upOperator (π 0) ^ q) φ)
-    have h_ramified (j : ℕ) : directLifts j ∈ ramified (π j) :=
-      compUpTo_direct_mem_ramified π law (upOperator_pow_mem_ramified hφ q) j
+    have h_diff (j : ℕ) : directLifts j ∈ scalarDifferenceVectors (π j) :=
+      compUpTo_direct_mem_scalarDifferenceVectors π law
+        (upOperator_pow_mem_scalarDifferenceVectors hφ q) j
     -- Move the `Up` of the last double lift through the earlier lifts to the source.
     have h_up : upOperator (π (2 * q)) (directLifts (2 * q)) = (∏ l ∈ range (2 * q), γ l) •
         compUpTo (fun l ↦ L l directDatum) (2 * q) ((upOperator (π 0) ^ (q + 1)) φ) := by
       rw [pow_succ', Module.End.mul_apply]
-      exact upOperator_compUpTo_direct π law (upOperator_pow_mem_ramified hφ q) (2 * q)
+      exact upOperator_compUpTo_direct π law
+        (upOperator_pow_mem_scalarDifferenceVectors hφ q) (2 * q)
     -- The scalar of the last double lift, with the cost of moving its `Up` to the source.
     have h_scalar : (d q * #(primitiveVectors (P := P) (N := N) (X (2 * q + 1) ⊕ Unit)) •
           (γ (2 * q + 1) * γ (2 * q))) * ∏ l ∈ range (2 * q), γ l =
@@ -477,7 +488,7 @@ lemma compUpTo_gluedLift_eq_smul (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1))
           ∏ l ∈ range (2 * q + 2), γ l) •
           compUpTo (fun l ↦ L l directDatum) (2 * (q + 1)) ((upOperator (π 0) ^ (q + 1)) φ) := by
       rw [gluedLift_apply, (law (2 * q)).glued_eq_direct_direct_upOperator (law (2 * q + 1))
-        (h_ramified (2 * q)), smul_smul (d q), h_up, map_smul, map_smul, smul_smul, h_scalar]
+        (h_diff (2 * q)), smul_smul (d q), h_up, map_smul, map_smul, smul_smul, h_scalar]
       -- The composite of `2 (q + 1)` lifts is by definition two lifts after the first `2 q`.
       rfl
     rw [compUpTo, LinearMap.comp_apply, ih, map_smul, prod_range_succ, mul_smul, h_pair]

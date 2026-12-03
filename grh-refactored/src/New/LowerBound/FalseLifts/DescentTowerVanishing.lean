@@ -14,6 +14,10 @@ highest coefficient to every coefficient of the false lift.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 section MemberOrthogonality
 
 namespace New.Rows

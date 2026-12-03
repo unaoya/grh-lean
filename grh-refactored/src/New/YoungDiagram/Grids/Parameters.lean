@@ -5,12 +5,14 @@ public import New.YoungDiagram.Grids.GridCentres
 /-!
 # Correspondence of the parameters across grid steps
 
-`isParam_gridParam` identifies the parameter and signs of a node with those
+`hasBlockEntriesAndSigns_gridParam` identifies the parameter and signs of a node with those
 of its centre system. Each step inserts one block and satisfies
 `New.ParamsCorrespond` for the weights at the two ends.
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 
@@ -173,8 +175,10 @@ lemma gridSigns_eq_mul_sign (hj : o + j ≤ D.m) (h_zero : o = 0 ∨ i = 0) (x :
 /-- Let `τ` be an infinite place of the field `D.E`, let `o + j ≤ m`, and let `o = 0` or `i = 0`.
 The doubled parameter at `τ` of the node `(i, j)` of grid `z` with offset `o` is the parameter of
 the set `gridBlocks o i j` in the system `D.gridCentres τ z`. -/
-lemma isParam_gridParam (τ : D.Φ) (z : Bool) (hj : o + j ≤ D.m) (h_zero : o = 0 ∨ i = 0) :
-    (D.gridCentres τ z).IsParam (gridBlocks o i j) ((-1) ^ o) (D.gridParam z o i j τ) := by
+lemma hasBlockEntriesAndSigns_gridParam (τ : D.Φ) (z : Bool) (hj : o + j ≤ D.m)
+    (h_zero : o = 0 ∨ i = 0) :
+    (D.gridCentres τ z).HasBlockEntriesAndSigns (gridBlocks o i j) ((-1) ^ o)
+      (D.gridParam z o i j τ) := by
   refine ⟨?_, ?_, D.gridSigns_eq_mul_sign τ hj h_zero⟩
   · rw [card_gridIndex, CentreSystem.rank, card_stem_gridCentres]
     simp [gridBlocks, gridCentres, add_assoc]
@@ -213,8 +217,9 @@ lemma paramsCorrespond_grid_succ_left (z : Bool) (i j : ℕ) (hi : i + 1 ≤ D.m
     simp only [gridWeight, gridCentres, Sum.elim_inl]
     grind [D.card_gridIndex_mod_two z a j]
   have h_param (a : ℕ) :
-      (D.gridCentres τ z).IsParam (gridBlocks 0 a j) ((-1) ^ 0) (D.gridParam z 0 a j τ) :=
-    D.isParam_gridParam τ z (by omega) (.inl rfl)
+      (D.gridCentres τ z).HasBlockEntriesAndSigns (gridBlocks 0 a j) ((-1) ^ 0)
+        (D.gridParam z 0 a j τ) :=
+    D.hasBlockEntriesAndSigns_gridParam τ z (by omega) (.inl rfl)
   rw [h_weight, h_weight]
   exact (h_param i).isBlockRule_neg_insert_of_up (h_param (i + 1)) (gridBlocks_succ_left 0 i j)
     (D.isSeparated_gridCentres τ z) (D.gridBlocks_subset τ z (by omega) (by omega))
@@ -242,8 +247,9 @@ lemma paramsCorrespond_grid_succ_right (z : Bool) (o i j : ℕ) (hi : i ≤ D.m)
       (D.gridSigns z o i j) (D.gridSigns z o i (j + 1)) := by
   intro τ
   have h_param (b : ℕ) (hb : b ≤ j + 1) :
-      (D.gridCentres τ z).IsParam (gridBlocks o i b) ((-1) ^ o) (D.gridParam z o i b τ) :=
-    D.isParam_gridParam τ z (by omega) h_zero
+      (D.gridCentres τ z).HasBlockEntriesAndSigns (gridBlocks o i b) ((-1) ^ o)
+        (D.gridParam z o i b τ) :=
+    D.hasBlockEntriesAndSigns_gridParam τ z (by omega) h_zero
   have h_centre : .inr (j + o) ∈ (D.gridCentres τ z).centres :=
     inr_mem_disjSum.2 (mem_range.2 (by omega))
   rw [gridWeight_not, gridWeight_not]
@@ -274,12 +280,13 @@ lemma paramsCorrespond_neg_gridParam_insert_first {j : ℕ} {P : Parameters} (D 
       (-D.gridSigns z (i + 1) 0 j) (D.gridSigns z i 0 (j + 1)) by
     simpa only [neg_neg] using h_opposite.neg
   intro τ
-  have h_small : (D.gridCentres τ z).IsParam (gridBlocks (i + 1) 0 j) ((-1) ^ i)
+  have h_small : (D.gridCentres τ z).HasBlockEntriesAndSigns (gridBlocks (i + 1) 0 j) ((-1) ^ i)
       (toHCParam (-D.gridSigns z (i + 1) 0 j) (D.gridParam z (i + 1) 0 j τ)) := by
     simpa only [pow_succ, mul_neg_one, neg_neg] using
-      (D.isParam_gridParam τ z (o := i + 1) (j := j) (by omega) (.inr rfl)).neg_signs
-  have h_large : (D.gridCentres τ z).IsParam (gridBlocks i 0 (j + 1)) ((-1) ^ i)
-      (D.gridParam z i 0 (j + 1) τ) := D.isParam_gridParam τ z (by omega) (.inr rfl)
+      (D.hasBlockEntriesAndSigns_gridParam τ z (o := i + 1) (j := j)
+        (by omega) (.inr rfl)).neg_signs
+  have h_large : (D.gridCentres τ z).HasBlockEntriesAndSigns (gridBlocks i 0 (j + 1)) ((-1) ^ i)
+      (D.gridParam z i 0 (j + 1) τ) := D.hasBlockEntriesAndSigns_gridParam τ z (by omega) (.inr rfl)
   have h_centre : .inr i ∈ (D.gridCentres τ z).centres :=
     inr_mem_disjSum.2 (mem_range.2 (by omega))
   rw [gridWeight_not, gridWeight_not]

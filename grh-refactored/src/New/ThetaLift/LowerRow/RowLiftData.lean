@@ -28,7 +28,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -54,6 +54,8 @@ spaces `Y_j` of the lower chain.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data
@@ -64,7 +66,8 @@ open stdLevel
 
 variable {P : Parameters} {D : Data P} (ϑ : D.TameChar) (j : ℕ)
 
-/-- The inclusion of the basis index set of Y_j in that of Y_{j+1} as the first summand. -/
+/-- Since the basis index set of `Y_{j+1}` is `D.Y j ⊕ Fin D.t`, the inclusion of
+`Y_j` sends a basis index `i` to `Sum.inl i`. -/
 abbrev inclY : D.Y j ↪ D.Y (j + 1) := Function.Embedding.inl
 
 /-- At a place w of the modulus Q of ϑ the character `D.liftTamePart ϑ j w` = ω_w^j ψ_w equals the

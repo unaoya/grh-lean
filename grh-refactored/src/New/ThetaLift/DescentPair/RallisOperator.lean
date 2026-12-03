@@ -13,6 +13,10 @@ the target level index and the mass of the finite block datum.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 noncomputable section
 
 namespace New
@@ -51,15 +55,18 @@ def Space.rallisOperatorAtLevel (V : Space E r s) (e : GInf E s → ℂ)
     ⟨⟨rallisSeries (card n) b A ⇑y.val, h.1⟩, mem_levelSpace_formRep_iff.2 h.2⟩
   have h_sum (x y : forms) : HasSum (cosetTerm (card n) b A x.val y.val) (inner ℂ x (series y)) :=
     V.hasSum_cosetTerm_of_eq_rallisSeries b A h_rank x (y := y) (z := series y) rfl
+  let term (x : forms) (γ : Gf E r ⧸ localLevel r A) : forms →ₗ[ℂ] ℂ :=
+    (vacuumCoeff (card n) b (cosetRep γ : Gf E r) •
+      (innerₛₗ ℂ x.val).comp (V.formRep e (cosetRep γ))).comp forms.subtype
   { toFun := series
     map_add' := fun y y' ↦ ext_inner_left ℂ fun x ↦ by
       rw [inner_add_right]
-      refine (h_sum x (y + y')).unique (((h_sum x y).add (h_sum x y')).congr_fun fun γ ↦ ?_)
-      rw [Submodule.coe_add, cosetTerm, cosetTerm, cosetTerm, map_add, inner_add_right, mul_add]
+      exact (h_sum x (y + y')).unique
+        (((h_sum x y).add (h_sum x y')).congr_fun fun γ ↦ (term x γ).map_add y y')
     map_smul' := fun a y ↦ ext_inner_left ℂ fun x ↦ by
       rw [RingHom.id_apply, inner_smul_right x (series y) a]
-      refine (h_sum x (a • y)).unique (((h_sum x y).mul_left a).congr_fun fun γ ↦ ?_)
-      rw [Submodule.coe_smul, cosetTerm, cosetTerm, map_smul, inner_smul_right, mul_left_comm] }
+      exact (h_sum x (a • y)).unique
+        (((h_sum x y).mul_left a).congr_fun fun γ ↦ (term x γ).map_smul a y) }
 
 /-- The function underlying the Rallis operator is the Rallis series of the underlying form. -/
 lemma Space.coe_rallisOperatorAtLevel_apply (V : Space E r s) (e : GInf E s → ℂ)

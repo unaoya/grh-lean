@@ -11,6 +11,10 @@ restriction criterion.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 /-! ## Forms of level `J_M` on Y₀ -/
 
 section RowsReached

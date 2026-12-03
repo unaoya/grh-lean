@@ -106,13 +106,15 @@ For a prime `p` the number `F(p) = D.localPrimeSumTotal p` is `∑_τ ∑_{e ≥
 `∑_{p ∈ T} 2 F(p) log p ≤ ∑_τ D.primeSum κ(τ) τ`. -/
 lemma sum_localPrimeSumTotal_mul_log_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
     ∑ p ∈ T, 2 • (D.localPrimeSumTotal p * Real.log p) ≤ ∑ τ : D.Φ, D.primeSum (D.weight τ) τ := by
-  -- Enlarge `T` to all primes below a bound `U ≥ x₁`, where equality holds.
-  obtain ⟨U, hU⟩ : ∃ U : ℕ, T.sup id ⊔ ⌈D.x₁⌉₊ < U := exists_gt _
+  -- The cutoff includes every prime of `T` and reaches the threshold for equality.
+  let U := (T.sup id).succ ⊔ ⌈D.x₁⌉₊
+  have h_sup_lt : T.sup id < U := (Nat.lt_succ_self _).trans_le le_sup_left
+  have h_threshold : ⌈D.x₁⌉₊ ≤ U := le_sup_right
   have h_subset : T ⊆ {p ∈ range U | p.Prime} := fun p hp ↦ by
-    simpa [hT p hp] using (le_sup (f := id) hp).trans_lt (le_sup_left.trans_lt hU)
+    simpa [hT p hp] using (le_sup (f := id) hp).trans_lt h_sup_lt
   have h_prime_sum (τ : D.Φ) : D.primeSum (D.weight τ) τ =
       ∑ p ∈ range U with p.Prime, 2 * D.localPrimeSum p (D.weight τ) τ * Real.log p :=
-    D.primeSum_eq_sum_localPrimeSum (le_sup_right.trans hU.le) τ D.le_of_hasLogBound
+    D.primeSum_eq_sum_localPrimeSum h_threshold τ D.le_of_hasLogBound
   calc ∑ p ∈ T, 2 • (D.localPrimeSumTotal p * Real.log p)
       ≤ ∑ p ∈ range U with p.Prime, 2 • (D.localPrimeSumTotal p * Real.log p) :=
         sum_le_sum_of_subset_of_nonneg h_subset fun p _ _ ↦

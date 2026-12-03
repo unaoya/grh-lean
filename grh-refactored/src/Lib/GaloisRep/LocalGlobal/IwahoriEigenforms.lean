@@ -47,6 +47,8 @@ Known; see `Lib.GaloisRep.BaseChange.PrimeDegreeTransfer` for sources.
 
 @[expose] public section
 
+open FiniteGL
+
 namespace New
 
 /-!

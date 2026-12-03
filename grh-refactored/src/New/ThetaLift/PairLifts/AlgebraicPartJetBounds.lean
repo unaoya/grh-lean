@@ -12,6 +12,8 @@ Jet size estimates control the norm and denominators of the normalized pair lift
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-! ## Archimedean bounds for the algebraic part of flat pairs -/

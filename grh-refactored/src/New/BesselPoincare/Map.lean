@@ -1,6 +1,6 @@
 module
 
-public import New.PoincareMap.Map
+public import KeyTheorems.PoincareMap.Map
 public import New.BesselPoincare.LevelAndVolume
 public import New.AutomorphicForm.PoincareMap
 public import New.AutomorphicForm.FormSpaces.GoodProjection
@@ -14,6 +14,8 @@ Bessel period with the general Poincaré series.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New.Data
@@ -22,37 +24,46 @@ open MeasureTheory Matrix DiscreteSeries
 
 variable {P : Parameters} (D : Data P)
 
-/-- The vector of the local average forming the Bessel function at `v`. -/
-noncomputable def besselPeriodVector (v : D.Φ) : EuclideanSpace ℂ (D.filling.besselSystem v).Index :=
+/-- The vector of the local average forming the Bessel function at `v`.
+The former name `besselPeriodVector` referred to the use of this vector in the period. -/
+noncomputable def besselAverageVector (v : D.Φ) : EuclideanSpace ℂ (D.filling.besselSystem v).Index :=
   unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v) (D.besselValueParameter v)
 
-/-- The scalar used to normalize the local Bessel average. -/
-noncomputable def besselPeriodScale (v : D.Φ) : ℝ :=
+/-- The scalar used to normalize the local Bessel average.
+The former name `besselPeriodScale` referred to the normalization in the period formula. -/
+noncomputable def localBesselAverageNormalization (v : D.Φ) : ℝ :=
   letI : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
   besselAverageNormalization (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
-    (D.besselAveragePoint v) (D.besselPeriodVector v)
+    (D.besselAveragePoint v) (D.besselAverageVector v)
 
+/-- At the place `v`, the integrand of the local Bessel average is integrable, and its integral
+multiplied by `D.localBesselAverageNormalization v` is the full Bessel function. -/
 lemma besselPeriodAverage_spec (v : D.Φ) (y : D.shape.G₁) :
     letI : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
     Integrable (besselIntegrand (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
-      (D.besselAveragePoint v) (D.besselPeriodVector v) y) D.shape.besselGraphMeasure ∧
-    (D.filling.besselSystem v).besselFn .full y = D.besselPeriodScale v •
+      (D.besselAveragePoint v) (D.besselAverageVector v) y) D.shape.besselGraphMeasure ∧
+    (D.filling.besselSystem v).besselFn .full y = D.localBesselAverageNormalization v •
       besselAverage (ε := D.signsY 0) (D.paramW v) (D.filling.besselSystem v).rep
-        (D.besselAveragePoint v) (D.besselPeriodVector v) y := by
+        (D.besselAveragePoint v) (D.besselAverageVector v) y := by
   let frame : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
   have : IsHermitianInvolution D.shape.J₁ := RealPlace.isHermitianInvolution_J₁
   have h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.1
   exact ⟨integrable_besselIntegrand (D.besselAveragePoint v) h_cont
     (D.besselValueVector_norm v) (D.besselParameter_gap v) y, rfl⟩
 
-/-- The tuple of local Bessel points expressed in the real coordinates of the graded space. -/
+/-- The tuple `D.besselAveragePoint` of local Bessel points, pulled back along
+`D.filling_fits.realHomeomorph` to the real points of the graded space. -/
 def besselPoint : GInf D.E (D.signsY 0) := D.filling_fits.realHomeomorph.symm D.besselAveragePoint
 
-/-- The functional of the normalized Bessel period. -/
+/-- The Bessel-average functional built from `D.localBesselAverageNormalization` and
+`D.besselAverageVector`, scaled by `vol J / classIntegralFactor`. Here `J` is the principal level
+and `classIntegralFactor` is the Haar comparison times the volume of the finite Bessel subgroup
+at level `J`. -/
 def besselForm : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ :=
-  D.filling_fits.besselPeriodFunctional D.besselPeriodScale D.besselPeriodVector
+  D.filling_fits.besselPeriodFunctional D.localBesselAverageNormalization D.besselAverageVector
 
-/-- The span of the Poincaré series realizes the Bessel period of the supplied averages. -/
+/-- The map `poincareAt` for `D.besselPoint` and `D.besselForm` sends a source form to the
+Poincaré series with coefficients `D.sourceFormCoords` of that form. -/
 theorem poincareAt_besselPoint_besselForm :
     D.poincareAt D.besselPoint D.besselForm =
       D.filling_fits.poincareMap ∘ₗ D.sourceFormCoords.toLinearMap := by
@@ -64,7 +75,7 @@ theorem poincareAt_besselPoint_besselForm :
     have hj_ne_zero : (WeilData.j : D.E) ≠ 0 := WeilData.j_ne_zero
     simp [gradingY, filling, M, field]
   have h_period := D.filling_fits.integral_poincareSeries_eq_period_of_average
-    D.besselPeriodScale D.besselAveragePoint D.besselPeriodVector
+    D.localBesselAverageNormalization D.besselAveragePoint D.besselAverageVector
     (fun v y ↦ (D.besselPeriodAverage_spec v y).1)
     (fun v y ↦ (D.besselPeriodAverage_spec v y).2) hj_genericConst
   refine LinearMap.ext fun φ ↦ ext_inner_left ℂ fun y ↦ ?_

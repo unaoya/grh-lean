@@ -8,27 +8,6 @@ public import New.UpperBound.Divisibility.LevelPrime.LevelPrimeLiftValuation
 
 @[expose] public section
 
-namespace New
-
-/-- The sum of the direct lift exponents `2 f n_{j+1} n_j` for `m` steps. -/
-noncomputable def directLiftExponentSum (m f : ℕ) (n : ℕ → ℕ) : ℝ :=
-  ∑ j ∈ Finset.range m, ((2 * f * (n (j + 1) * n j) : ℕ) : ℝ)
-
-/-- A bound `b` on twice each adjacent rank product gives a bound `m * f * b` on the exponent sum. -/
-lemma directLiftExponentSum_le (m f : ℕ) (n : ℕ → ℕ) {b : ℝ}
-    (hb : ∀ j < m, ((2 * (n (j + 1) * n j) : ℕ) : ℝ) ≤ b) :
-    directLiftExponentSum m f n ≤ m * f * b := by
-  unfold directLiftExponentSum
-  calc
-    _ ≤ ∑ _j ∈ Finset.range m, (f : ℝ) * b := by
-      refine Finset.sum_le_sum fun j hj ↦ ?_
-      calc
-        _ = (f : ℝ) * ((2 * (n (j + 1) * n j) : ℕ) : ℝ) := by push_cast; ring
-        _ ≤ _ := mul_le_mul_of_nonneg_left (hb j (Finset.mem_range.1 hj)) (Nat.cast_nonneg _)
-    _ = _ := by simp [mul_assoc]
-
-end New
-
 namespace New.Data
 
 section ValuationAtLevel
@@ -37,8 +16,10 @@ open Real Matrix GeneralLinearGroup IsSplitLevel Function
 
 variable {P : Parameters} (D : Data P) [PadicPlace D.N]
 
-/-- At `N` the composite lift is bounded by the norm of the scalar from removing gluing times
-`N ^ directLiftExponentSum D.m D.f D.n`. The source is integral after applying the Up operator. -/
+/-- At `N` the gauge of the composite lift is bounded by
+`‖ιₚ (D.gluedDoubleLiftChainFactor ϑ)‖ * N ^ directLiftExponentSum D.m D.f D.n`.
+The source is ramified, and its image under `Up ^ (D.ϱ + 1)` lies in the source form space
+and has gauge at most one at `D.diagPointN 0`. -/
 lemma gaugeLe_compositeLift_at_N_mul {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound)
     {φ : D.SourceForm} (hφ_ramified : φ ∈ D.RamifiedSourceForm)
@@ -103,21 +84,11 @@ lemma gaugeLe_compositeLift_at_N {ϑ : D.TameChar} {Ψ : D.Translations →₀ �
     {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound)
     {φ : D.SourceForm} (hφ_ramified : φ ∈ D.RamifiedSourceForm)
     (hφ_integral : φ.val ∈ D.UpIntegralForm) :
-    GaugeLe (p := D.N) 1 (D.N ^ (2 * D.m * D.f * D.b)) (compositeLift ϑ Ψ φ) := by
-  have hc := (D.gluedDoubleLiftChainFactor_spec ϑ).1
-  have h_steps := directLiftExponentSum_le D.m D.f D.n (b := D.b) (by
-    intro j hj
-    push_cast
-    grw [D.n_mono hj, D.n_mono hj.le]
-    exact D.le_of_hasLogBound)
+    GaugeLe (p := D.N) 1 (D.N ^ D.levelPrimeLossAt) (compositeLift ϑ Ψ φ) := by
   intro g
   refine (D.gaugeLe_compositeLift_at_N_mul hΨ hφ_ramified hφ_integral g).trans ?_
-  calc
-    _ ≤ (D.N : ℝ) ^ (D.m * D.f * D.b) * (D.N : ℝ) ^ (D.m * D.f * D.b) := by
-      grw [hc, h_steps]
-      exact_mod_cast D.N_prime.one_le
-    _ = (D.N : ℝ) ^ (2 * D.m * D.f * D.b) := by
-      simp [← rpow_add (Nat.cast_pos.2 D.N_prime.pos), two_mul, add_mul, mul_assoc]
+  rw [levelPrimeLossAt, rpow_add (Nat.cast_pos.2 D.N_prime.pos), rpow_natCast]
+  exact mul_le_mul_of_nonneg_right (D.gluedDoubleLiftChainFactor_spec ϑ).1 (by positivity)
 
 end ValuationAtLevel
 

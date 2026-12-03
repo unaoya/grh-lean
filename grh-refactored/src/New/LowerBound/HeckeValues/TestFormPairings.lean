@@ -13,9 +13,9 @@ public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.DescentPair.PointForms
 public import New.ThetaLift.DescentPair.FalseLifts
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.ProductFormula.PrimePadicIso
+public import NumberTheory.ProductFormula.PrimePadicIso
 public import New.NumberTheory.PrimeSums.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
@@ -23,7 +23,7 @@ public import New.LowerBound.HeckeValues.UntwistedPairNorm
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.Twists.LValues.LValueRatios
-public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import New.ThetaLift.PairLifts.CentralAction
 public import New.AutomorphicForm.General.StandardLevelBlocks
 
@@ -32,6 +32,10 @@ public import New.AutomorphicForm.General.StandardLevelBlocks
 -/
 
 @[expose] public section
+
+open Exchange
+
+open PoincareMap
 
 noncomputable section
 
@@ -210,6 +214,29 @@ theorem CriticalPair.normalizedPairLiftClassSum_mem {p : ℕ} [Fact p.Prime] {ϑ
     fun g ↦
     N.smul_mem ⟨_, mul_mem h_quot (h_gram g)⟩ (hF g)
 
+/-- A conjugate-linear form applied to a weighted lift class sum is the class sum of its values
+on the weighted forms. -/
+private theorem apply_normalizedPairLiftClassSum (hq : q.HasEmptyRow (Fin m)) (ϑ : D.TameChar)
+    (F : Gf D.E (Fin m) → X.descentPair.FormV) (L : X.descentPair.FormV →L⋆[ℂ] ℂ) :
+    L (normalizedPairLiftClassSum hq ϑ F) =
+      D.chosenGroupOrder •
+        stdClassSum (lValueData hq.hasLiftRank ϑ).descentPair.levelGroup fun h ↦
+          L ((q.denomBound / ϑ.normQ ^ (m - 1) *
+            gramForm 1 ((q.denomBound : ℂ) • normalizedPairLift hq.hasLiftRank ϑ h)) • F h) := by
+  rw [normalizedPairLiftClassSum, map_nsmul, map_classSum]
+
+/-- The squared norm of the pair lift is the class sum of its pairing with the theta kernel.
+The pairing is constant on the rank-one group by central invariance. -/
+private theorem pairLift_norm_sq_eq_const_classSum (Y : LValueData D.E (Fin m)) (g : Gf D.E Unit) :
+    (‖Y.pairLift‖ : ℂ) ^ 2 = stdClassSum Y.chosenLevel fun _ ↦
+      starRingEnd ℂ (inner ℂ (Y.kernelForm g) Y.pairLift) := by
+  have h_const (k : Gf D.E Unit) :
+      inner ℂ (Y.kernelForm (k * g)) Y.pairLift = inner ℂ (Y.kernelForm g) Y.pairLift := by
+    rw [mul_comm' k g, ← normalizedCentralOp_kernelForm, ← inner_normalizedCentralOp,
+      normalizedCentralOp_pairLift]
+  simpa [map_classSum, normalizedDescent_eq_inner_kernelForm, h_const] using
+    congrArg (starRingEnd ℂ) (Y.inner_pairLift g Y.pairLift)
+
 -- Keeps definitional checks from unfolding the finite sums.
 /-- Let `ϑ` be a tame character, `g` a point of `Gf D.E Unit`, and `F` a map from `Gf D.E (Fin m)`
 to the forms `X.descentPair.FormV`. Let the pair `q = (ν, z)` have an empty row on `Fin m`. Let a
@@ -227,23 +254,12 @@ theorem CriticalPair.smul_apply_normalizedPairLiftClassSum {ϑ : D.TameChar}
     ((stdClassSum (lValueData hq.hasLiftRank ϑ).chosenLevel 1 * P.vacuumScale D.towerExp ^ m) • L)
         (normalizedPairLiftClassSum hq ϑ F) =
       B * integralAlgebraicPart hq.hasLiftRank ϑ * A := by
-  -- By adjointness `‖normalizedPairLift‖²` is the class sum over `U(1)` of the pairing of the kernel with
-  -- `normalizedPairLift`, which does not depend on the point of `U(1)`, since the operators
-  -- `normalizedCentralOp` fix `normalizedPairLift`.
-  let Y : LValueData D.E (Fin m) := lValueData hq.hasLiftRank ϑ
-  have h_const (k : Gf D.E Unit) :
-      inner ℂ (Y.kernelForm (k * g)) Y.pairLift = inner ℂ (Y.kernelForm g) Y.pairLift := by
-    rw [mul_comm' k g, ← normalizedCentralOp_kernelForm, ← inner_normalizedCentralOp,
-      normalizedCentralOp_pairLift]
-  have h_norm : (‖Y.pairLift‖ : ℂ) ^ 2 = stdClassSum Y.chosenLevel fun _ ↦
-      starRingEnd ℂ (inner ℂ (Y.kernelForm g) Y.pairLift) := by
-    simpa [map_classSum, normalizedDescent_eq_inner_kernelForm, h_const] using
-      congrArg (starRingEnd ℂ) (Y.inner_pairLift g Y.pairLift)
-  -- Both sides unfold to double class sums of double sums over coordinates, and these agree term
-  -- by term by `h_pair`.
-  simp [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum, normalizedPairLiftClassSum,
-    integralAlgebraicPart, algPart_eq_norm_sq_div, normalizedPairLift,
-    norm_smul, mul_pow, Y, h_norm, ← Complex.mul_conj', apply_eq_evalForm, map_classSum,
+  rw [_root_.smul_apply, apply_normalizedPairLiftClassSum]
+  have h_norm := pairLift_norm_sq_eq_const_classSum (lValueData hq.hasLiftRank ϑ) g
+  -- Compare the coordinate sums using the value of the pairing at each class.
+  simp [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum, integralAlgebraicPart,
+    algPart_eq_norm_sq_div, normalizedPairLift, norm_smul, mul_pow, h_norm,
+    ← Complex.mul_conj', apply_eq_evalForm, map_classSum,
     ↓classSum_mul, mul_classSum, division_def, hq.1, gramForm_apply, mul_sum, sum_mul,
     dot_mulVec_eq_sum_sum, -norm_pow]
   congr! 6 with _ h

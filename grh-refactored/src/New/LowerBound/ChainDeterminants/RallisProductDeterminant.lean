@@ -13,6 +13,8 @@ The Rallis inner-product formula controls the determinant and the norm of the su
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data
@@ -116,13 +118,12 @@ lemma exists_inner_weightedChain_eq :
         inner ℂ (u x.val.val) (u y.val.val) =
           κ ϑ * (triangleGLCard false ϑ 0 * triangleGLCard false ϑ 1 ^ D.m /
             triangleGLCard false ϑ D.m) /
-            Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing) ^ D.m *
+            (D.triangleFirstLiftMatrixCount false ϑ : ℂ) ^ D.m *
             inner ℂ x (D.rallisProduct ϑ y) := by
   -- By Rallis' formula the Gram form of the first lift in place `i` of the triangle, times
   -- `triangleGLCard false ϑ 0`, is a constant `C i` times the Gram form of the series
   -- `rallisFactor ϑ i` divided by `matrixCard ϑ`. The triangle multiplies these Gram forms.
-  let matrixCard (ϑ : D.MFoldTwist) : ℂ := Fintype.card
-    (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
+  let matrixCard (ϑ : D.MFoldTwist) : ℂ := D.triangleFirstLiftMatrixCount false ϑ
   let rallisFactor (ϑ : D.MFoldTwist) (i : ℕ) : End ℂ D.TargetForm :=
     D.rallisOnGood (D.spaceY 0) (ϑ.pow (i + 1)) (i + 1)
   let C := D.triangleFirstLiftRallisFactor false
@@ -139,8 +140,11 @@ lemma exists_inner_weightedChain_eq :
             (D.triangleLift false ϑ i 0 (D.triangleNegEquiv false i y.val.val)) =
         C i * inner ℂ x (((matrixCard ϑ)⁻¹ • rallisFactor ϑ i) y).val := by
     have h_series := D.hasSum_inner_rallisOperator (ϑ.pow (i + 1)) (i + 1) (D.spaceY 0) x y.val
-    rw [(hC_sum i hi ϑ y.val x.val).unique
-        ((h_series.div_const (matrixCard ϑ)).mul_left (C i)),
+    have h_first_series := hC_sum i hi ϑ y.val x.val
+    unfold triangleRallisTerm at h_first_series
+    rw [← D.triangleFirstLift_apply false ϑ i x.val,
+      ← D.triangleFirstLift_apply false ϑ i y.val.val,
+      h_first_series.unique ((h_series.div_const (matrixCard ϑ)).mul_left (C i)),
       div_eq_inv_mul, ← inner_smul_right]
     rfl
   obtain ⟨d, h_triangle, h_moduli⟩ := D.exists_isTriangle false
@@ -156,20 +160,80 @@ lemma exists_inner_weightedChain_eq :
     ← inner_smul_right, ← LinearMap.smul_apply, ← h_prod]
   exact h_inner ϑ x.val y
 
-/-- The constant part of the last-level factor in the Gram form. -/
+/-- The twist-independent part of the final Gram coefficient is
+`card (WeylIndex (D.Y D.m) D.columnsY) * D.lastLevelIndexConstant *
+  (D.descentPair .one 1).chosenFactor ^ D.m`.
+The three factors are the dimension at the last node, the fixed part of the level index, and the
+contribution of the chosen places. -/
 def chainGramIndexConstant : ℂ :=
   Fintype.card (WeylIndex (D.Y D.m) D.columnsY) * D.lastLevelIndexConstant *
     (D.descentPair .one 1).chosenFactor ^ D.m
 
-/-- The last-level factor combines the fixed constant and the modulus power. -/
+/-- The factor that takes the weighted-chain Gram coefficient to the last level is
+`D.chainGramIndexConstant * (Nat.card (D.twistModulus ϑ 0).ResidueRing) ^
+  D.lastLevelIndexExponent`.
+The general linear group orders in the level index cancel those in the weighted-chain formula. The
+remaining `(D.descentPair ϑ 1).twistFactor ^ D.m` appears separately in `exists_inner_chain_eq`. -/
 def chainGramIndexFactor (ϑ : D.MFoldTwist) : ℂ :=
   D.chainGramIndexConstant * Nat.card (D.twistModulus ϑ 0).ResidueRing ^ D.lastLevelIndexExponent
 
-/-- The last-level factor has absolute value given by a fixed power of the modulus norm. -/
+/-- The squared norm of the last-level factor is the squared norm of
+`D.chainGramIndexConstant` times the modulus norm to the power
+`2 * D.lastLevelIndexExponent`. -/
 lemma chainGramIndexFactor_spec : D.HasAbsUpToSomeNormPower D.chainGramIndexFactor 1 :=
   .of_norm_sq_eq_mul_card_zpow 0 (‖D.chainGramIndexConstant‖ ^ 2)
     (D.lastLevelIndexExponent * 2) fun ϑ ↦ by
       simp [chainGramIndexFactor, mul_pow, zpow_mul]
+
+/-- The coefficient of the chain Gram form at the last level is the weighted-chain coefficient
+times the change-of-level factor. This product was formed inside `exists_inner_chain_eq`. -/
+def chainGramCoefficient (κ : D.MFoldTwist → ℂ) (ϑ : D.MFoldTwist) : ℂ :=
+  κ ϑ * D.chainGramIndexFactor ϑ
+
+/-- Transfer the absolute-value formula and the weighted Gram form to the last level for the
+supplied coefficient `κ`. -/
+private lemma chainGramCoefficient_spec {κ : D.MFoldTwist → ℂ}
+    (hκ : D.HasAbsUpToSomeNormPower κ (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j))
+    (h_weighted : ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm),
+      let u := Exchange.weightedChain (D.triangleGLCard false) (D.triangleLift false) ϑ 0 D.m
+      inner ℂ (u x.val.val) (u y.val.val) =
+        κ ϑ * (triangleGLCard false ϑ 0 * triangleGLCard false ϑ 1 ^ D.m /
+          triangleGLCard false ϑ D.m) /
+          (D.triangleFirstLiftMatrixCount false ϑ : ℂ) ^ D.m *
+          inner ℂ x (D.rallisProduct ϑ y)) :
+    D.HasAbsUpToSomeNormPower (D.chainGramCoefficient κ)
+      (∏ i ∈ Ioc 0 D.m, ∏ j ∈ Ioc i D.m, D.quotientRatio i j) ∧
+    ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm), inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
+      D.chainGramCoefficient κ ϑ * (D.descentPair ϑ 1).twistFactor ^ D.m *
+        inner ℂ x (D.rallisProduct ϑ y) := by
+  -- The index of the last level is `γ * N ^ l * gramFactor ^ m * N_m / (N_0 * N_1 ^ m)`, with `N`
+  -- the norm of the modulus and `N_n` the orders `triangleGLCard`.
+  have h_index := D.lastLevelIndexFactors_spec
+  set γ := D.lastLevelIndexConstant
+  set l := D.lastLevelIndexExponent
+  simp only [Fintype.card_eq_nat_card] at h_index
+  refine ⟨?_, fun ϑ x y ↦ ?_⟩
+  · have h_value : D.chainGramCoefficient κ = κ * D.chainGramIndexFactor := rfl
+    simpa [h_value] using hκ.mul D.chainGramIndexFactor_spec
+  · let matrixCard : ℂ := D.triangleFirstLiftMatrixCount false ϑ
+    -- On the target the inner product is the index times a dimension times the Petersson product.
+    have h_chain : inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
+        stdLevelIndex (lastLevel ϑ.toTameChar) * Fintype.card (WeylIndex (D.Y D.m) D.columnsY) *
+          (κ ϑ * (triangleGLCard false ϑ 0 * triangleGLCard false ϑ 1 ^ D.m /
+            triangleGLCard false ϑ D.m) / matrixCard ^ D.m * inner ℂ x (D.rallisProduct ϑ y)) := by
+      rw [← h_weighted ϑ x y]
+      exact D.inner_lowerChainAtLevel ϑ x.val y.val
+    -- The chosen places and the ranks do not depend on `ϑ`.
+    have h_factor : (D.descentPair ϑ 1).gramFactor / matrixCard =
+        (D.descentPair .one 1).chosenFactor * (D.descentPair ϑ 1).twistFactor :=
+      (D.descentPair ϑ 1).gramFactor_div_card
+    -- The orders `triangleGLCard` cancel.
+    rw [h_chain, h_index, (div_eq_iff (NeZero.out : matrixCard ≠ 0)).1 h_factor]
+    simp [chainGramCoefficient, chainGramIndexFactor, chainGramIndexConstant, γ, l, matrixCard, mul_pow, field]
+    have h_order (n : ℕ) := triangleGLCard_cast_ne_zero false ϑ n
+    apply (div_eq_iff (mul_ne_zero (mul_ne_zero (h_order D.m) (h_order 0))
+      (pow_ne_zero _ (h_order 1)))).2
+    ring
 
 /-- The Gram form of the chain. For an `m`-fold twist `ϑ` let `Θ = D.Θ ϑ` be the chain of lifts from
 forms on `Y₀` to forms on `Y_m`, restricted to the target forms. There are numbers `c ϑ`, a real `C`
@@ -190,29 +254,7 @@ theorem exists_inner_chain_eq :
       ∀ (ϑ : D.MFoldTwist) (x y : D.TargetForm), inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
         c ϑ * (D.descentPair ϑ 1).twistFactor ^ D.m * inner ℂ x (D.rallisProduct ϑ y) := by
   obtain ⟨κ, hκ, h_weighted⟩ := D.exists_inner_weightedChain_eq
-  -- The index of the last level is `γ * N ^ l * gramFactor ^ m * N_m / (N_0 * N_1 ^ m)`, with `N`
-  -- the norm of the modulus and `N_n` the orders `triangleGLCard`.
-  have h_index := D.lastLevelIndexFactors_spec
-  set γ := D.lastLevelIndexConstant
-  set l := D.lastLevelIndexExponent
-  simp only [Fintype.card_eq_nat_card] at h_index
-  refine ⟨κ * D.chainGramIndexFactor, by simpa using hκ.mul D.chainGramIndexFactor_spec,
-    fun ϑ x y ↦ ?_⟩
-  let matrixCard : ℂ := Fintype.card (D.Y 1 × D.RowIndex → (D.twistModulus ϑ 1).ResidueRing)
-  -- On the target the inner product is the index times a dimension times the Petersson product.
-  have h_chain : inner ℂ (D.Θ ϑ x) (D.Θ ϑ y) =
-      stdLevelIndex (lastLevel ϑ.toTameChar) * Fintype.card (WeylIndex (D.Y D.m) D.columnsY) *
-        (κ ϑ * (triangleGLCard false ϑ 0 * triangleGLCard false ϑ 1 ^ D.m /
-          triangleGLCard false ϑ D.m) / matrixCard ^ D.m * inner ℂ x (D.rallisProduct ϑ y)) := by
-    rw [← h_weighted ϑ x y]
-    exact D.inner_lowerChainAtLevel ϑ x.val y.val
-  -- The chosen places and the ranks do not depend on `ϑ`.
-  have h_factor : (D.descentPair ϑ 1).gramFactor / matrixCard =
-      (D.descentPair .one 1).chosenFactor * (D.descentPair ϑ 1).twistFactor :=
-    (D.descentPair ϑ 1).gramFactor_div_card
-  -- The orders `triangleGLCard` cancel.
-  rw [h_chain, h_index, (div_eq_iff (NeZero.out : matrixCard ≠ 0)).1 h_factor]
-  simp [chainGramIndexFactor, chainGramIndexConstant, γ, l, matrixCard, mul_pow, field]
+  exact ⟨D.chainGramCoefficient κ, D.chainGramCoefficient_spec hκ h_weighted⟩
 
 /-- Let `ij = (i, j)` be a pair with `1 ≤ i < j ≤ m` and `χ_j = D.untwistedLiftChar j` the character
 of the `j`-th lift without twist. Then `quotientRatio i j`, the product of the ratios of Hecke

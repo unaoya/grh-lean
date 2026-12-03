@@ -2,9 +2,9 @@ module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import Lib.SiegelWeil.RallisInner.Reproduction
-public import New.Exchange.DefiniteSpace.DeterminantKernels
-public import New.Exchange.DefiniteClassSums
-public import New.Exchange.DefiniteSpace.ClassSumConjugation
+public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
+public import KeyTheorems.Exchange.DefiniteClassSums
+public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
 public import New.LowerBound.CarrierForms.FirstFactorBounds
 public import New.NumberTheory.Twists.CriticalPairs
 
@@ -15,6 +15,10 @@ Successive exchanges identify the comparison integral with the carrier form.
 -/
 
 @[expose] public section
+
+open Exchange
+
+open PoincareMap
 
 noncomputable section
 
@@ -376,7 +380,7 @@ private lemma carrierChar_inv_div_twistedChiMPow_mul_upsilonU1_pow (ϑ : D.Twist
   apply_fun ofMul
   simp [twistedChiMPow, carrierChar, untwistedLiftChar]
   -- compare the exponents of each character
-  match_scalars <;> grind [mainPairPoint]
+  match_scalars <;> grind [mainPairPoint, firstFactorCharExp_eq]
 
 /-- The character `χ'⁻¹ υ ^ m`, with `χ' = twistedChiMPow ϑ j`, is `ϑ⁻¹` divided by
 `υ ^ (-m) χ ^ j`, the character of `exchangePair j (some 1)`. -/
@@ -494,7 +498,7 @@ def thirdExchangeLeftSide (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New
 lemma firstFactorChar_mul_upsilonU1_pow :
     firstFactorChar ϑ j * upsilonU1 ^ D.m = twistedChiMPow ϑ j * carrierChar j := by
   apply_fun ofMul
-  simp [firstFactorChar, liftChar, twistedChiMPow, carrierChar, untwistedLiftChar]
+  simp [firstFactorChar_eq, liftChar, twistedChiMPow, carrierChar, untwistedLiftChar]
   -- compare the exponents of each character
   match_scalars <;> grind
 
@@ -510,7 +514,10 @@ lemma isTameFor_twistedChiMPow_mul_carrierChar :
       (fun τ : InfinitePlace D.E ↦ card (Fin D.m) - card (DetIndex j τ)) (twistedChiMod ϑ j) := by
   have h_weight : (fun τ : InfinitePlace D.E ↦ (card (Fin D.m) : ℤ) - card (DetIndex j τ)) =
       0 + fun τ : InfinitePlace D.E ↦ ↑(D.m + firstFactorCharExp j) - (D.liftWeight j τ : ℤ) := by
-    simp [← card_detIndex_add_firstFactorCharExp j]
+    funext τ
+    simp only [Fintype.card_fin, Pi.add_apply, Pi.zero_apply, zero_add, Nat.cast_add]
+    have h_det := firstFactorChar_weight_eq_neg_card_detIndex j τ
+    omega
   rw [h_weight]
   exact (isTameFor_twistedChiMPow (c := 2) j ϑ).mul (carrierChar_hasWeight j)
 
@@ -540,7 +547,8 @@ lemma matchedPoly_constantRows (bases : D.ShortRowBases) (i : D.RowChoice) :
   · omega
   · rw [← Fin.prod_const]
     congr!
-    aesop (add simp [Matrix.mul_apply, inclMatrix, posRowIndex, Matrix.one_apply])
+    aesop (add simp [Matrix.mul_apply, inclMatrix, constantRowUnitColumn, posRowIndex,
+      Matrix.one_apply])
   · simp [← ext_iff, Matrix.mul_apply]
 
 -- Keeps definitional checks from unfolding `Finset.prod`.
@@ -577,18 +585,19 @@ lemma integral_carrierForm_mul_eq_card_mul_traceDatumCarrierPeriod (bases : D.Sh
   exact integral_mul_modKernel_sum_translates _ (enlargedSpace j) (carrierChar_hasWeight j) h_rapid
     h_full (𝔪' := D.twistModulus ϑ 2) levelModulus_ideal_le (traceChar i.matrix) _ _
 
-/-- The third exchange coefficient from the two comparison steps. Its product was formerly
-written inside `exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod`. -/
+/-- The third exchange coefficient is `(κ / ζ) * (c₁₂ / N)`, the product of the last exchange factor
+and the first two exchange factors divided by the order `N` of the residue general linear group.
+This product was formerly written in `exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod`. -/
 private def thirdExchangeFactor (N : ℕ) (κ ζ c₁₂ : ℂ) : ℂ :=
   κ / ζ * (c₁₂ / N)
 
-/-- The third exchange. There are a constant `C` and numbers `c ϑ`, one for each twist `ϑ`, with two
-properties. First, `‖c ϑ‖ ^ 2` is `C` divided by `heckeValueProd j ϑ`, the product over the three
+/-- The third exchange gives `c ϑ * thirdExchangeLeftSide ϑ j i g = traceDatumCarrierPeriod j i g`
+for every `i` and `g`, with `‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ` for a common `C`. The denominator is
+the product over the three
 pairs `(ν, z)` of `exchangePair j` of the squared `L`-values at `1, …, z` of `(ν ϑ ^ (± 1))⁻¹`,
 without the factors at the chosen places and `ϑ.Q`, and of powers of the norms of these places.
-Second, for every choice `i : ChoiceIndex j` and every point `g` of the adelic unitary group of
-`W_j = D.spaceW j`, the product of `c ϑ` and `thirdExchangeLeftSide ϑ j i g` is `traceDatumCarrierPeriod j i g`,
-the integral of the carrier `carrierForm` against a theta kernel.
+Here `i` ranges over `ChoiceIndex j` and `g` over the adelic unitary group of `W_j = D.spaceW j`.
+The right-hand side is the integral of `carrierForm` against a theta kernel.
 Formerly `exists_mul_thirdExchangeLeftSide_eq_choiceFn`. -/
 lemma exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases : D.ShortRowBases) : ∃ (C : ℂ) (c : D.Twist → ℂ), ∀ ϑ : D.Twist,
     ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧

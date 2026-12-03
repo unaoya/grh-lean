@@ -47,7 +47,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.YoungDiagram.Weights.Weights
 public import New.YoungDiagram.Grids.Parameters
@@ -110,29 +110,31 @@ lemma New.schur_mulVec_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ
   simpa [coeff_sum, mulVec, dotProduct, factorial_ne_zero] using pairing
 
 /-- The exponent obtained from `α` by sending `(τ, i, ())` to the variable in row `e i`,
-column zero, at `τ`. -/
-noncomputable def New.Rows.weylColumnExponent {Φ n : Type} {r : ℕ} (e : Fin r ↪ n)
+column zero, at `τ`. The former name `weylColumnExponent` referred to the resulting
+one-column monomial in the Weyl polynomial variables. -/
+noncomputable def New.Rows.embedExponentInFirstColumn {Φ n : Type} {r : ℕ} (e : Fin r ↪ n)
     (α : Φ × Fin r × Unit →₀ ℕ) : (Σ _ : Φ, n) × ℕ →₀ ℕ :=
   (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain fun c ↦ (⟨c.1, c.2.1⟩, 0)
 
 /-- Moving an exponent to the rows `e` and column zero preserves the product of its factors,
 with each factor read at its new index. -/
-lemma New.Rows.prod_weylColumnExponent {Φ n : Type} {M : Type*} [CommMonoid M] {r : ℕ}
+lemma New.Rows.prod_embedExponentInFirstColumn {Φ n : Type} {M : Type*} [CommMonoid M] {r : ℕ}
     (e : Fin r ↪ n) (α : Φ × Fin r × Unit →₀ ℕ)
     (f : (Σ _ : Φ, n) × ℕ → ℕ → M) :
-    (New.Rows.weylColumnExponent e α).prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k := by
+    (New.Rows.embedExponentInFirstColumn e α).prod f =
+      α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k := by
   let ι (c : Φ × n × Unit) : (Σ _ : Φ, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
   exact (Finsupp.prod_mapDomain_index_inj hι).trans <|
     Finsupp.prod_mapDomain_index_inj (injective_id.prodMap (e.injective.prodMap injective_id))
 
-/-- At index `i`, take the coefficient of `δ = weylColumnExponent e α` in the
+/-- At index `i`, take the coefficient of `δ = embedExponentInFirstColumn e α` in the
 integral basis polynomial `nablaBasis ℤ … i`. -/
 noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (X : LValueData E n) {r : ℕ} (e : Fin r ↪ n)
     (α : InfinitePlace E × Fin r × Unit →₀ ℕ) :
     WeylIndex n (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus) → ℤ :=
-  (·.coeff (New.Rows.weylColumnExponent e α)) ∘
+  (·.coeff (New.Rows.embedExponentInFirstColumn e α)) ∘
     nablaBasis ℤ (fun _ ↦ n) (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
 
 /-- The Fock polynomial of the conjugated coefficient vector equals the monomial
@@ -156,10 +158,10 @@ lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
   dsimp only [New.Rows.integralWeylCoefficients]
   let ι (c : InfinitePlace E × n × Unit) : (Σ _ : InfinitePlace E, n) × ℕ := (⟨c.1, c.2.1⟩, 0)
   have hι : Injective ι := fun c c' h ↦ by simpa [ι, Prod.ext_iff] using h
-  set δ := New.Rows.weylColumnExponent e α
+  set δ := New.Rows.embedExponentInFirstColumn e α
   have prod_δ {M : Type} [CommMonoid M] (f : (Σ _ : InfinitePlace E, n) × ℕ → ℕ → M) :
       δ.prod f = α.prod fun c k ↦ f (⟨c.1, e c.2.1⟩, 0) k :=
-    New.Rows.prod_weylColumnExponent e α f
+    New.Rows.prod_embedExponentInFirstColumn e α f
   set κ : InfinitePlace E → ℕ → ℕ := mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus
   refine ⟨?_, fun {R _ _ g} hg ↦ ?_⟩
   · -- the variables lie in column `0` and the degree at `τ` is `X.rowLength τ`, so the monomial is
@@ -180,7 +182,7 @@ lemma New.Rows.integralWeylCoefficients_spec {E n : Type} [Field E] [CMType E]
     apply rename_injective ι hι
     rw [← X.toPoly_eq_rename_fockPoly, star_eq, toPoly_coeff_nablaBasis mem, prod_δ, map_smul,
       rename_monomial, rename_monomial]
-    simp [κ, δ, New.Rows.weylColumnExponent, ι, X.hookNumber_eq_prod_factorial]
+    simp [κ, δ, New.Rows.embedExponentInFirstColumn, ι, X.hookNumber_eq_prod_factorial]
   · -- the transpose of `g` fixes the monomial, and `X.descentPair.detExp` vanishes
     have fixed : rowSubst (fun τ ↦ (g τ).val.transpose) (monomial δ 1) = monomial δ (1 : R) := by
       simp [monomial_eq, prod_δ, rowSubst, hg]

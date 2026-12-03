@@ -15,6 +15,8 @@ The places dividing `D.piN` form a split level at `D.N`. The residue operations 
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New
@@ -68,7 +70,8 @@ noncomputable def integralResidueInput (P : Finset (FinPlace E)) (N : ℕ) (z : 
   if hz : evalPlaces P (N * z) ∈ O then ⟨_, hz⟩ else 0
 
 /-- The residue class of `N * z` at the places in `P`, taken to be zero when it is not integral
-there. -/
+there. The criterion `residueTranslation_spec` uses the residue together with the integrality of
+`N * z` at `P`. -/
 noncomputable def residueTranslation (z : 𝔸f E) : P → ZMod N :=
   h.reduction (integralResidueInput P N z)
 

@@ -4,7 +4,7 @@ public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
-public import New.ProductFormula.PrimePadicIso
+public import NumberTheory.ProductFormula.PrimePadicIso
 
 /-!
 # Norm multiplier of a normalized pair lift
@@ -13,6 +13,8 @@ An explicit multiplier with separate archimedean and p-adic bounds.
 -/
 
 @[expose] public section
+
+open ProductFormula
 
 noncomputable section
 
@@ -32,7 +34,8 @@ variable {P : Parameters} {D : Data P}
 
 open Fintype Real WeilData CriticalPair AutChar
 
-/-- Empty-row critical pair over a tame character, of half the specified rank. -/
+/-- For `z = card n / 2`, the pair has `negWeight τ = z` at every infinite place and
+character `χ.val.1 * (upsilonU1 ^ z)⁻¹`. Its tame part is `χ.val.2`. -/
 noncomputable def emptyRowPair (n : Type) [Fintype n] (h_four_le : 4 ≤ card n)
     (h_le_t : card n ≤ D.t) (χ : tameChars D.finite_isChosen.toFinset) : D.CriticalPair :=
   let z := card n / 2
@@ -53,7 +56,9 @@ noncomputable def emptyRowPair (n : Type) [Fintype n] (h_four_le : 4 ≤ card n)
     le_negWeight _ := le_rfl
     negWeight_le _ := (show (z : ℝ) ≤ D.t by exact_mod_cast hz_mem.2).trans D.le_of_hasLogBound }
 
-/-- Character, tame part, and row of the specified pair. -/
+/-- If `card n = 2 * z`, then `rankTwist p.character n = χ.val.1`.
+The tame part is `χ.val.2` and the row is empty because `p.negWeight τ - p.z = 0`
+at every infinite place. -/
 lemma emptyRowPair_spec (n : Type) [Fintype n] (h_four_le : 4 ≤ card n) (h_le_t : card n ≤ D.t)
     (h_even : 2 ∣ card n) (χ : tameChars D.finite_isChosen.toFinset) :
     let p := D.emptyRowPair n h_four_le h_le_t χ

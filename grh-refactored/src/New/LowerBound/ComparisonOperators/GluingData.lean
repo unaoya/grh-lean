@@ -49,6 +49,32 @@ of the classes, and an inner product is a plain sum over the classes. -/
 abbrev _root_.New.Data.FormTuple : Type := PiLp 2 fun _ : ChoiceIndex j × D.SecondFactorClasses ↦
   SecondFactorFormValues j
 
+open scoped Classical in
+/-- A tuple placed at choice `i` has the supplied value at that choice and zero elsewhere. -/
+lemma formTuple_toLp_single_apply (i i' : ChoiceIndex j)
+    (ζ : D.SecondFactorClasses → SecondFactorFormValues j) (c : D.SecondFactorClasses) :
+    (WithLp.toLp 2 (Function.uncurry (Pi.single i ζ)) : FormTuple j) (i', c) =
+      if i' = i then ζ c else 0 := by
+  by_cases hi : i' = i
+  · subst i'
+    simp only [Function.uncurry_def, Pi.single_eq_same, ite_true]
+  · simp only [Function.uncurry_def, Pi.single_eq_of_ne hi, Pi.zero_apply, ite_eq_right hi]
+
+open scoped Classical in
+/-- The conjugate theta pairing is the sum of the inner products of the kernel and form
+coordinates at each class. -/
+lemma star_thetaKernelPairing_eq_sum_inner
+    (ζ : D.SecondFactorClasses → SecondFactorFormValues j) (g : G D.E (D.signsW j)) :
+    star (thetaKernelPairing j ζ g) =
+      ∑ c : D.SecondFactorClasses, @inner ℂ (SecondFactorFormValues j) _
+        (star ∘ kernelVector (untwistedDescentPair j) (upsilonU1 ^ (D.m / 2 - j : ℤ))
+          (D.untwistedModulus 2) (Pi.single (inclMatrix _ Sum.inl) 1)
+          (untwistedDescentPair j).colsMinus g c.out : SecondFactorFormValues j)
+        (ζ c) := by
+  simp [thetaKernelPairing_apply, secondFactorThetaKernel_apply, inner, letterPoly, toPoly,
+    linearCombination_apply, ← modKernelBilin_apply, Matrix.mulVec, dotProduct]
+  rfl
+
 variable {j} in
 /-- A tuple of forms on `V°` is integral at the place `φ` over `p` if all its values are, that is,
 have `weylGauge` at most `1`. A matrix acts on the values by its inverse transpose, so the gauge is

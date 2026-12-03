@@ -24,13 +24,20 @@ def lossProductAt (h l : ℕ) : ℕ := (l - h + 1).ascFactorial h
 
 lemma lossProductAt_ne_zero (h l : ℕ) : lossProductAt h l ≠ 0 := (ascFactorial_pos _ _).ne'
 
-/-- Degrees which allow the lowest `h` factors to be set aside before taking the quotient by `p`. -/
+/-- At `τ`, the degree `l = ell (τ, ())` lies between `W τ` and `W τ + h`, and the
+quotient `(l - h) / p` is at most `h`. Here `l - h` is truncated subtraction in `ℕ`. -/
 def FitsLargeInertDegrees {Φ : Type} (p h : ℕ) (W : Φ → ℕ) (ell : Φ × Unit →₀ ℕ) : Prop :=
   (∀ τ, W τ ≤ ell (τ, ()) ∧ ell (τ, ()) ≤ W τ + h) ∧
   ∀ τ, (ell (τ, ()) - h) / p ≤ h
 
-/-- A choice of pairwise compatible couplings, with their degrees fitting in the requested degree
-and with the loss product paying for the split of its factorial. -/
+/-- On the coupling set `T`, require `e τ ∈ positivePartnerExponents d p` and
+`j τ = ell (τ, ()) / p ^ e τ`. Off `T`, require `j τ = 0`. The set `T` can be nonempty
+only at an inert prime.
+
+The source and partner degrees satisfy `α + β ≤ ell`, with `η = ell - (α + β)`.
+At each place the valuation of the loss product bounds the factorial splitting loss
+plus the degree excess weighted by `gammaPrime d p` and the partner minimum weighted by
+`piPrimeValuation d p`, after deducting `j τ`. -/
 def FitsSmallPrimeCouplings {Φ : Type} [Fintype Φ] [DecidableEq Φ]
     (d p h : ℕ) [Fact d.Prime] (pr : ℕ → Equiv.Perm Φ) (W : Φ → ℕ) (ell : Φ × Unit →₀ ℕ)
     (T : Finset Φ) (e j : Φ → ℕ) : Prop :=
@@ -53,7 +60,8 @@ def HasUnitResolutionForm {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlac
     {J : Type} [Fintype J] (w : J → P.E s) : Prop :=
   ∃ i : J, ∀ u : P.Φ s × Unit, ‖(P.resolutionForms s w i u : ℂ_[p])‖ = 1
 
-/-- The choices of couplings at small nonsplit primes and the degree window at large inert primes. -/
+/-- The cutoff `k` is at least `P.d`. Each inert prime above `k` has the prescribed degree
+window, and each nonsplit prime at most `k` has compatible couplings. -/
 def HasSharpnessCouplings (P : Parameters) (s k h : ℕ)
     (W : P.Φ s → ℕ) (ell : P.Φ s × Unit →₀ ℕ) : Prop :=
   P.d ≤ k ∧
@@ -208,20 +216,19 @@ private lemma leastValLE_twelve_of_smallCouplings
           padicValNat p (β (τ, ()))! - padicValNat p (η (τ, ()))!) ≤
         padicValNat p (lossProductAt h (l (τ, ()))) := by
     have h_here := h_local τ
-    change γ * ((l (τ, ()) : ℝ) - W τ) +
-        piPrimeValuation P.d p * partnerMinAt P.d p (partnerPerm P s p) W τ - j τ +
-        ((padicValNat p (l (τ, ()))! : ℝ) - padicValNat p (α (τ, ()))! -
-          padicValNat p (β (τ, ()))! - padicValNat p (η (τ, ()))!) ≤ _ at h_here
     have h_identity : γ * W τ - weightPrimeSum P.d p (partnerPerm P s p) W (W τ) τ =
         piPrimeValuation P.d p * partnerMinAt P.d p (partnerPerm P s p) W τ :=
       gammaPrime_mul_weight_sub_weightPrimeSum P.d p (partnerPerm P s p) W τ
+    simp only [α, β, η, γ, partnerPerm_apply] at h_here h_identity ⊢
     nlinarith only [h_here, h_identity]
   have h_sum := sum_le_sum (s := univ) fun τ _ ↦ h_per_place τ
   simp only [Finsupp.degree_eq_sum, cast_sum, Fintype.sum_prod_type, Fintype.sum_unique,
     PUnit.default_eq_unit, v, mul_sum, sum_add_distrib, sum_sub_distrib] at h_sum ⊢
   linarith
 
-/-- The three splitting cases give the local least valuation for the twelve-copy construction. -/
+/-- For twelve copies, the sum of the partner-weight gains and twice the loss-product
+valuation, minus the sum of the factorial valuations, bounds the least valuation from above.
+The proof treats split primes, inert primes above `k`, and nonsplit primes at most `k`. -/
 theorem leastValLE_twelve_of_couplings {k : ℕ}
     (hlevel : IsSharpnessLevel P s M piBar) (hw : IsTightFrame w c M)
     (h_unit : HasUnitResolutionForm (p := p) w) (hfit : HasSharpnessCouplings P s k h W l) :

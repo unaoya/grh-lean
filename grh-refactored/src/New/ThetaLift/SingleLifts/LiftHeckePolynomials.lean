@@ -13,6 +13,8 @@ that its image is killed by the Hecke operator at the lift root.
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New.Data
 
 open Matrix Finset Fintype SiegelWeil Rows Space DescentPair LevelPlaces Fin Function Sum AutChar

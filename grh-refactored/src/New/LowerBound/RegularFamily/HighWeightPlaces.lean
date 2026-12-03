@@ -1,17 +1,18 @@
 module
 
-public import New.GoodTwists.LiftRepresentations.MainSummandWeights
+public import KeyTheorems.GoodTwists.LiftRepresentations.MainSummandWeights
 
 @[expose] public section
 
 noncomputable section
 
 namespace New.Selmer
+open GoodTwists.Selmer
 
 /-!
 ## Spacing and signs of the b-places in a Galois orbit
 
-For `e : E → ℚ̄_p`, each `g` gives a complex embedding `New.Selmer.complexEmbeddingOf e g`, and so
+For `e : E → ℚ̄_p`, each `g` gives a complex embedding `GoodTwists.Selmer.complexEmbeddingOf e g`, and so
 an infinite place. The infinite places of `E` form a group identified with `(ℤ/q₁)ˣ` through the
 action on the root of unity `New.Parameters.ζ`.
 

@@ -80,11 +80,10 @@ lemma constantRows_mul_transpose_eq_mul_fromBlocks (j : D.LiftIndex) (i : D.RowC
   obtain k | k := k
   · -- A row that is a standard basis vector, in a block where the matrix is the identity.
     obtain z | z | z | z := z
-    all_goals
-      simp [constantRows, one_apply]
-      split <;> simp [one_apply, eq_comm]
+    all_goals simp [constantRows_inl_apply, constantRowUnitColumn, one_apply]
+    all_goals split <;> simp [eq_comm]
   · -- A row of τ(Y), supported on the block of B.
-    obtain z | z | z | z := z <;> simp [constantRows, mul_apply]
+    obtain z | z | z | z := z <;> simp [constantRows_inr, mul_apply]
 
 /-- Equivariance under rational points. Let Γ and γ' be rational unitary points of the definite
 spaces W^add and V″, and let the constant rows built from Y' be those built from Y multiplied by
@@ -114,7 +113,7 @@ lemma modKernelBilin_stackedDetProdCoords_equivariant (j : D.LiftIndex) (i : D.R
   -- characters.
   have h_char : (firstFactorChar ϑ j).HasWeight
     (fun τ : D.Φ ↦ firstFactorCharExp j + -D.liftWeight j τ)
-      (D.liftTamePart ϑ j) := inferInstance
+      (D.liftTamePart ϑ j) := firstFactorChar_hasWeight ϑ j
   -- `A`, `B` and `B'` are the images of `γ'⁻¹`, `Γ` and diag(1, Γ) at the infinite places.
   let A (τ : D.Φ) : Matrix (FirstFactorIndex j) (FirstFactorIndex j) ℂ :=
     (↑γ'⁻¹ : Matrix (FirstFactorIndex j) (FirstFactorIndex j) D.E).map (Φ τ)
@@ -146,8 +145,7 @@ lemma modKernelBilin_stackedDetProdCoords_equivariant (j : D.LiftIndex) (i : D.R
     rw [twoSidedSubst_firstColsCoord A B h_subst]
     -- the powers of the determinants cancel
     simp [θ, A, B, B', ← modKernelBilin_apply, ← map_det, mul_pow,
-      ← card_detIndex_add_firstFactorCharExp,
-      add_assoc, -card_sum, ← mapMatrix_apply, prod_mul_distrib]
+      ← card_detIndex_add_firstFactorCharExp, -card_sum, ← mapMatrix_apply, prod_mul_distrib]
     field [prod_ne_zero_iff, GeneralLinearGroup.det_ne_zero]
   -- On complex conjugates `γ'⁻¹` acts by the Schur matrix of `A`.
   have h_rep (v : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ) :

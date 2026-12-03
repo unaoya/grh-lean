@@ -12,6 +12,8 @@ public import Lib.Adelic.UnitaryArithmetic.ComponentsAndBlockSums
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

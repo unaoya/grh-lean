@@ -25,7 +25,8 @@ Notions from other files:
 * `D.translateDatum t j`: the integral vacuum of `Hom(X_j, X_{j+1})` translated by the matrix `t j`.
 * `D.gluedDoubleLiftDatum v i`: the gluing, the sum over `y` modulo `N` of the translates of
   `v (2 i) ⊗ v (2 i + 1)` by the last column `-y / N` and the last row `-ȳ / N`.
-* `plainTensor Ψ`, `gluedTensor Ψ`: the tensors `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j` and
+* `vacuumTranslateTensorSum Ψ`, `gluedTensor Ψ`:
+  the tensors `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j` and
   `Glue φ♭`.
 * `IsAdmissibleCombination v A q d p B z`: `z = ∑ x, r x • v x` with `r` supported in `A`, each
   `d * r x` integral away from `q` and, if `p` holds, all conjugates of `r` of `ℓ¹`-norm at most
@@ -227,8 +228,8 @@ noncomputable def ungluedVacuum (t : D.Translations) : D.ChainTensor :=
 
 variable {D} in
 /-- The plain tensor of `Ψ` is `∑ x, Ψ x • D.ungluedVacuum x`. -/
-lemma plainTensor_eq_sum_ungluedVacuum (Ψ : D.Translations →₀ ℂ) :
-    plainTensor Ψ = Ψ.sum fun (x : D.Translations) (c : ℂ) ↦ c • D.ungluedVacuum x :=
+lemma vacuumTranslateTensorSum_eq_sum_ungluedVacuum (Ψ : D.Translations →₀ ℂ) :
+    vacuumTranslateTensorSum Ψ = Ψ.sum fun (x : D.Translations) (c : ℂ) ↦ c • D.ungluedVacuum x :=
   rfl
 
 open scoped Classical in
@@ -310,8 +311,8 @@ pairs `2 i, 2 i + 1` (the double lifts), is fixed by every tuple `b j ∈ D.leve
 Then the same sum, with `m` single factors, is jointly invariant: for every tuple `b` with `b j = 1`
 for all `j ≥ m` and every linear map from the `m`-fold tensor product to the functions on the Weyl
 indices of `X_m`, the sum before and after the action of `b` has the same image. -/
-lemma isJointlyInvariant_of_plainTensor {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (h_plain : (plainTensor Ψ).IsInvariant ϑ) :
+lemma isJointlyInvariant_of_vacuumTranslateTensorSum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+    (h_plain : (vacuumTranslateTensorSum Ψ).IsInvariant ϑ) :
     IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
       (fun x : D.Translations ↦ Ψ x • LinearMap.id) D.translateDatum := by
   -- `T` regroups the `ϱ + 1` pairs into `m = 2 (ϱ + 1)` single factors.
@@ -325,9 +326,9 @@ lemma isJointlyInvariant_of_plainTensor {ϑ : D.TameChar} {Ψ : D.Translations �
   rw [show D.m = 2 * (D.ϱ + 1) from D.m_eq_two_mul_varrho_add_two]
   intro b hb β
   have h_inv : β (T (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
-      (plainTensor Ψ))) = β (T (plainTensor Ψ)) := by
+      (vacuumTranslateTensorSum Ψ))) = β (T (vacuumTranslateTensorSum Ψ)) := by
     rw [h_plain b (hb _ le_rfl)]
-  simpa [plainTensor, twoKernelAction, ← hT, Finsupp.sum] using h_inv
+  simpa [vacuumTranslateTensorSum, twoKernelAction, ← hT, Finsupp.sum] using h_inv
 
 /-- A place `w` above the level `N` divides neither the principal level `D.M` nor `ϑ.normQ`, the
 product of the norms of the places in the finite set `ϑ.Q` of the tame character `ϑ`. -/
@@ -390,14 +391,14 @@ lemma IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq {ϑ 
     (e := 1) (by simp) (C := bound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m))
     (fun _ ↦ by rw [abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) _)])
   have h_sum := hΨ.gluedTensor_eq_sum_translates.left.trans h_expand
-  have h_eq : gluedTensor Ψ = plainTensor Ψ' := by
-    rw [plainTensor_eq_sum_ungluedVacuum]
+  have h_eq : gluedTensor Ψ = vacuumTranslateTensorSum Ψ' := by
+    rw [vacuumTranslateTensorSum_eq_sum_ungluedVacuum]
     exact h_sum
-  have h_inv : (plainTensor Ψ').IsInvariant ϑ := by simpa [← h_eq] using hΨ.isInvariant
-  refine ⟨⟨h_adm, isJointlyInvariant_of_plainTensor h_inv⟩, fun φ ↦ ?_⟩
-  have h_chain : chainOfTensor ϑ φ (plainTensor Ψ') =
+  have h_inv : (vacuumTranslateTensorSum Ψ').IsInvariant ϑ := by simpa [← h_eq] using hΨ.isInvariant
+  refine ⟨⟨h_adm, isJointlyInvariant_of_vacuumTranslateTensorSum h_inv⟩, fun φ ↦ ?_⟩
+  have h_chain : chainOfTensor ϑ φ (vacuumTranslateTensorSum Ψ') =
       chainCombination ϑ Ψ' D.translateDatum (2 * (D.ϱ + 1)) φ := by
-    simp [plainTensor, chain, Finsupp.sum, compUpTo_liftInPairs_tmul]
+    simp [vacuumTranslateTensorSum, chain, Finsupp.sum, compUpTo_liftInPairs_tmul]
   rw [compositeLift, h_eq, h_chain]
   exact restrictToYOfEq_apply _ fun j ↦ chainCombination ϑ Ψ' D.translateDatum j φ
 
@@ -406,13 +407,13 @@ matrices whose glued tensor is invariant. Then the plain tensor
 `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j` of the translated integral vacua is invariant too: under the
 Weil actions of the theta kernels `D.liftKernel ϑ`, every tuple `b j ∈ D.levelX j` with `b m = 1`
 fixes it. -/
-lemma IsChainDatum.isInvariant_plainTensor {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) : (plainTensor Ψ).IsInvariant ϑ := by
+lemma IsChainDatum.isInvariant_vacuumTranslateTensorSum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
+    {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) : (vacuumTranslateTensorSum Ψ).IsInvariant ϑ := by
   let pr : D.ChainTensor →ₗ[ℂ] D.ChainTensor := TensorChain.map
     (fun i ↦ map (vacuumProjFinPart (D.homX (2 * i)) D.piNPlaces)
       (vacuumProjFinPart (D.homX (2 * i + 1)) D.piNPlaces)) (D.ϱ + 1)
-  have h_pr : pr (gluedTensor Ψ) = plainTensor Ψ := by
-    simp +contextual [pr, gluedTensor, plainTensor, gluedVacuum, Finsupp.sum,
+  have h_pr : pr (gluedTensor Ψ) = vacuumTranslateTensorSum Ψ := by
+    simp +contextual [pr, gluedTensor, vacuumTranslateTensorSum, gluedVacuum, Finsupp.sum,
       hΨ.mem_admissibleTranslations, D.vacuumProjFinPart_gluedDoubleLiftDatum ϑ]
   -- The levels are integral, so they commute with the projection.
   have h_comm (j : ℕ) (a : D.levelX j) (b : D.levelX (j + 1)) :
@@ -423,12 +424,14 @@ lemma IsChainDatum.isInvariant_plainTensor {ϑ : D.TameChar} {Ψ : D.Translation
       mem_stdLevel_iff.1 (D.isLevel_levelX.le a.property),
       mem_stdLevel_iff.1 (D.isLevel_levelX.le b.property)]
   intro b hb
-  calc TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1) (plainTensor Ψ)
-    _ = pr (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
-          (gluedTensor Ψ)) := by
+  calc
+    TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
+        (vacuumTranslateTensorSum Ψ) =
+      pr (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
+        (gluedTensor Ψ)) := by
       simp only [← h_pr, pr, gluedTensor, gluedVacuum, Finsupp.sum, map_sum, map_smul,
         TensorChain.map_pure, twoKernelAction, TensorProduct.map_map, h_comm]
-    _ = plainTensor Ψ := by rw [hΨ.isInvariant b hb, h_pr]
+    _ = vacuumTranslateTensorSum Ψ := by rw [hΨ.isInvariant b hb, h_pr]
 
 /-- Here `D` is admissible data with scale `x = D.x` and prime level `N`. `ϑ` is a twist: a
 weight-`0` character whose tame part is non-trivial exactly at the places of the finite set `ϑ.Q`.
@@ -446,6 +449,7 @@ lemma IsChainDatum.isWeakChainDatum {ϑ : D.TameChar} {Ψ : D.Translations →�
       hw (by simpa using w.asIdeal.mul_mem_right _ h_mem)
   integral := hΨ.integral
   sum_norm_le := hΨ.sum_norm_le
-  isJointlyInvariant := isJointlyInvariant_of_plainTensor hΨ.isInvariant_plainTensor
+  isJointlyInvariant :=
+    isJointlyInvariant_of_vacuumTranslateTensorSum hΨ.isInvariant_vacuumTranslateTensorSum
 
 end New.Data

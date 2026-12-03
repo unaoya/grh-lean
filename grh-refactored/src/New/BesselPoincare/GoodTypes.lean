@@ -1,7 +1,7 @@
 module
 
 public import New.BesselPoincare.AmplitudeBlocks
-public import New.YoungDiagram.FiniteGL.BadTypeCoefficients
+public import Representations.FiniteGL.BadTypeCoefficients
 
 /-!
 # Good types on the two residue groups
@@ -12,6 +12,10 @@ discarded by each idempotent.
 -/
 
 @[expose] public section
+
+open PoincareMap
+
+open FiniteGL
 
 namespace New.Data
 

@@ -3,7 +3,7 @@
 | 部品 | Lib の宣言 | データの設定を除くと | フォルダ（データの設定を除く） |
 |---|---:|---:|---:|
 | 勘定 | 145 | 145 | `Lib.General.Algebra`（48）、`Lib.ClassField.Places`（27）、`Lib.General.NumberTheory`（26）、`Lib.CM.FormalGroup`（19）、`Lib.ClassField.GaloisActions`（14）、`Lib.General.LinearAlgebra`（9）、`Lib.Weil.ThetaExpansions`（1）、`Lib.General.Topology`（1） |
-| 正規形を持つこと | 3050 | 3050 | `Lib.Weil.Construction`（262）、`Lib.CM.Integrality`（258）、`Lib.ClassField.Places`（257）、`Lib.Adelic.FiniteAdeles`（190）、`Lib.CM.Sigma`（152）、`Lib.Adelic.HermitianIsometries`（149）、`Lib.General.NumberTheory`（130）、`Lib.Weil.HeisenbergRepresentation`（120）、`Lib.Adelic.Unitary`（113）、`Lib.General.Groups`（110） |
+| 正規形を持つこと | 3050 | 3050 | `Lib.CM.Integrality`（258）、`Lib.ClassField.Places`（257）、`Lib.Weil.Construction`（244）、`Lib.Adelic.FiniteAdeles`（190）、`Lib.CM.Sigma`（152）、`Lib.Adelic.HermitianIsometries`（149）、`Lib.General.NumberTheory`（130）、`Lib.Weil.HeisenbergRepresentation`（120）、`Lib.Adelic.Unitary`（113）、`Lib.General.Groups`（110） |
 
 正規形を持つことの部品で、New の宣言が直接使う Lib の定理（閉包の大きい順）：
 
@@ -25,13 +25,13 @@
 | `Space.sum_finHeisenbergOp_apply_eq` | Lib.Weil.ThetaExpansions.FourierInversion | 936 | `vacuumBounds_of_fourierExpansion` |
 | `Space.theta_integrated` | Lib.Weil.Construction.RealThetaFunctions | 934 | `taylor_line_eq_subst_jetSeries` |
 
-辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:23）の閉包：New の宣言 268、Lib の宣言 2756。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
+辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:23）の閉包：New の宣言 269、Lib の宣言 2756。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
 
 | 宣言 | 辞書の閉包 | 正規形を持つことの閉包 |
 |---|---:|---:|
 | 多変数の正規形 `hasNormalForm_atRoot`（定理 5） | — | ○ |
 | 一変数の正規形 `CMLattice.exponentAtRoot_spec`（命題 6） | — | ○ |
-| フロベニウス合同 `thetaFrobeniusRemainder_spec` | — | ○ |
+| フロベニウス合同 `thetaRescaleQuotientSubOneDivPrime_spec` | — | ○ |
 | 正規形の定義 `HasNormalForm` | — | ○ |
 | 一つの曲線の整数性 `twistedTranslateThetaProdQuotient_spec` | ○ | ○ |
 | タイトなフレームから恒等の分解 `IsTightFrame.isResolution` | ○ | ○ |

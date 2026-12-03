@@ -6,6 +6,8 @@ public import New.YoungDiagram.Grids.GridNodes
 
 @[expose] public section
 
+open Exchange
+
 namespace New.Data
 
 open Fintype Exchange

@@ -62,6 +62,10 @@ See `New.LowerBound.ComparisonOperator.GluingMaps` and
 
 @[expose] public section
 
+open Exchange
+
+open FiniteGL
+
 noncomputable section
 
 namespace New.Rows
@@ -87,16 +91,6 @@ open Matrix ComplexConjugate Finset Modulus MvPolynomial Sum
 variable {E r n N m a : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r] [Fintype n]
   [DecidableEq n] [Fintype N] [DecidableEq N] [Fintype m]
   {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z) {L : DividedLattice O}
-
-omit [DecidableEq n] in
-/-- The kernel `kernelClassSum` of `c • y` is `c` times that of `y`. It is the sum, over classes `h`
-of the level fixing the rows `w` and the columns off `e`, of the theta kernel of W (signs `O.signs`)
-and the standard space on `m`, with character `b` on the latter and the polynomial of `y h`. -/
-lemma kernelClassSum_smul [DecidableEq m] [WeilData E]
-    (b : AutChar E) (w : Matrix a m O.chosenModulusSq.ResidueRing) (e : r ↪ m)
-    (c : ℂ) (y : Gf E m → WeylIndex m O.colsPlus → ℂ) (g : G E O.signs) :
-    kernelClassSum O b w e (fun h : Gf E m ↦ c • y h) g = c * kernelClassSum O b w e y g := by
-  simp [kernelClassSum, mul_classSum, ← modKernelBilin_apply]
 
 omit [DecidableEq r] in
 /-- Let `f : N → n` map the letters `N` to the letters `n`, and let `κ` satisfy
@@ -404,12 +398,13 @@ lemma normalizedDescent_stdClassSum_productForm [DecidableEq m] [Fintype a] [Wei
             (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
             (letterPoly O.signs O.numbering (-1) O.colsMinus (star η))
             (g * (liftMod Y.val).val) h') := by
-  -- Apply `normalizedDescent_productForm` to each class; `O.normalizedDescent` and evaluation at
-  -- `g` are linear.
-  change (.proj g ∘ₗ O.normalizedDescent) _ = _
-  simp [kernelClassSum, map_classSum, ← classSum_sum, mul_classSum,
-    ↓V.normalizedDescent_productForm hL hb,
-    mul_sum]
+  let K := rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar s) V.fixedEmb
+  calc
+    _ = stdClassSum K (fun h : Gf E N ↦ O.normalizedDescent (V.productForm L (h, h') (φ h) η) g) :=
+      map_classSum (LinearMap.proj g ∘ₗ O.normalizedDescent) _
+    _ = _ := by
+      simp [kernelClassSum, K, map_classSum, ← classSum_sum, mul_classSum,
+        ↓V.normalizedDescent_productForm hL hb, mul_sum]
 
 end DividedSplitting
 
@@ -558,6 +553,22 @@ lemma norm_schur_inv_cols_le_weylGauge [DecidableEq l]
     _ ≤ _ * ‖w‖ := norm_mulVec_le (norm_schur_diagonal_piecewise_inv_le (M := M) S κ) w
     _ = _ := by simp [weylGauge, weylRep, w, φ, -map_inv]
 
+/-- The inverse of a block diagonal unitary point has the inverse of its first block
+in the columns indexed by that block. -/
+private lemma block_inv_columns_inl [DecidableEq m] [DecidableEq N] (e : N ⊕ m ≃ n)
+    (h : Gf E N) (h' : Gf E m) :
+    (U.block e (h, h'))⁻¹.val.val.submatrix id (e ∘ .inl) =
+      inclMatrix (𝔸f E) (e ∘ .inl) * h⁻¹.val.val := by
+  simp [reindex_equiv e, ← ext_iff, Matrix.mul_apply, ← map_inv, Matrix.one_apply]
+
+/-- The inverse of a block diagonal unitary point has the inverse of its second block
+in the columns indexed by that block. -/
+private lemma block_inv_columns_inr [DecidableEq m] [DecidableEq N] (e : N ⊕ m ≃ n)
+    (h : Gf E N) (h' : Gf E m) :
+    (U.block e (h, h'))⁻¹.val.val.submatrix id (e ∘ .inr) =
+      inclMatrix (𝔸f E) (e ∘ .inr) * h'⁻¹.val.val := by
+  simp [reindex_equiv e, ← ext_iff, Matrix.mul_apply, ← map_inv, Matrix.one_apply]
+
 -- Keeps definitional checks from unfolding the finite sums.
 /-- Let `V.ε : N ⊕ m ≃ n` split the indices, let `ι` be a p-adic place, and let `M ≠ 0` lie in the
 ideal of `O.levelModulus 1 false`, the product of the chosen places of `O`. Let the lattice `L` with
@@ -591,8 +602,7 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
           #(univ.map V.dividedEmb) * (range (card N)).sum (O.colsPlus τ)) *
         weylGauge (ι := ι) O.colsPlus 0 h y :=
     V.norm_schur_inv_cols_le_weylGauge hM L V.hasColumnsBelow.1 hL.exists_cols_eq_zero
-      (by simp [reindex_equiv V.ε, ← ext_iff, Matrix.mul_apply, ← map_inv,
-        Matrix.one_apply])
+      (block_inv_columns_inl V.ε h h')
   -- The block `m`, read through the conjugate embedding: every column may cost a power of `M`.
   have h_small : ‖schur O.colsMinus (fun τ : NumberField.InfinitePlace E ↦
         (g⁻¹.val.val.submatrix id (V.ε ∘ .inr)).map
@@ -601,30 +611,30 @@ lemma weylGauge_cartanProduct_le [DecidableEq m] [DecidableEq N]
           card m * (range (card m)).sum (O.colsMinus τ)) *
         weylGauge (ι := ⟨ιₚ.comp conj⟩) O.colsMinus 0 h' (star η) :=
     V.norm_schur_inv_cols_le_weylGauge (ι := ⟨ιₚ.comp conj⟩) (S := univ) hM L V.hasColumnsBelow.2
-      (by simp) (by simp [reindex_equiv V.ε, ← ext_iff, Matrix.mul_apply, ← map_inv,
-        Matrix.one_apply])
+      (by simp) (block_inv_columns_inr V.ε h h')
   -- Move the action of `g⁻¹` into `cartanProduct` (`weylRep_mulVec_cartanProduct`) and split the
   -- power of `M` by blocks.
   -- `erw`: `O.columnCount` and `O.detExp` are the mixed weight and its twist by unfolding.
+  have h_star : ιₚ ∘ η = ιₚ.comp conj ∘ star η :=
+    funext fun k ↦ congrArg ιₚ (star_star (η k)).symm
   erw [weylGauge, map_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2 (f := ιₚ),
-    show ιₚ ∘ η = ιₚ.comp conj ∘ star η by
-      aesop, weylRep_mulVec_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2]
+    h_star, weylRep_mulVec_cartanProduct V.hasColumnsBelow.1 V.hasColumnsBelow.2]
   rw [denominatorExponent, sum_add_distrib, pow_add, mul_mul_mul_comm]
   refine (norm_mulVec_le (c := 1) (by simp [norm_intCast_le_one]) _).trans
     ((one_mul _).trans_le ?_)
   -- `g` is unitary, so the transpose of `g` is the conjugate of `g⁻¹`, and conjugation on `E`
   -- turns the conjugate embedding back into the given one.
-  have h_conj (τ : NumberField.InfinitePlace E) :
-      (weightEmbedding (E := E) (ιₚ.comp conj) τ).comp conj = weightEmbedding ιₚ τ :=
-    RingHom.ext (by simp [starRingEnd_apply (R := E)])
   have h_transpose (τ : NumberField.InfinitePlace E) :
       ((GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ))
           g⁻¹.val)⁻¹).valᵀ.submatrix id (V.ε ∘ .inr) =
         (g⁻¹.val.val.submatrix id (V.ε ∘ .inr)).map
           (adeleExtension (weightEmbedding (ιₚ.comp conj) τ)) := by
-    rw [U.inv_val_eq_conjTranspose]
-    ext i j
-    exact ((adeleExtension_star ..).trans (by rw [h_conj]; rfl)).symm
+    let F : Gf E n →* GL n ℂ_[p] :=
+      (GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ))).comp (Subgroup.subtype _)
+    have h_inv : (F g⁻¹)⁻¹ = F g := by rw [← map_inv, inv_inv]
+    exact (congrArg (fun A : GL n ℂ_[p] ↦ A.valᵀ.submatrix id (V.ε ∘ .inr)) h_inv).trans
+      (congrArg (fun A : GL n ℂ_[p] ↦ A.val.submatrix id (V.ε ∘ .inr))
+        (map_inv_weightEmbedding_comp_conj (j := ι) g τ)).symm
   exact norm_mul_le_of_le ((pi_norm_comp_le (_ *ᵥ _) _).trans h_big)
     ((pi_norm_comp_le (_ *ᵥ _) _).trans (by simpa only [h_transpose] using h_small))
 

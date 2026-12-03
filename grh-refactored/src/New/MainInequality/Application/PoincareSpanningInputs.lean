@@ -1,7 +1,7 @@
 module
 
 public import New.BesselPoincare.NearIsometry
-public import New.PoincareMap.SecondMoment
+public import KeyTheorems.PoincareMap.SecondMoment
 public import New.UpperBound.ProjectedPoincare
 public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import New.YoungDiagram.Indices.RowIndices
@@ -19,6 +19,8 @@ identity relates the two nonzero normalizations of the translated projection on 
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 noncomputable section
 
@@ -41,7 +43,8 @@ lemma poincareSpanningError_pos : 0 < D.poincareSpanningError := by
     positivity
   exact h.trans_le (le_max_left ..)
 
-/-- The size of the filling parameter puts the spreading error in the range of Theorem B. -/
+/-- The filling bound `1000 ≤ D.b` puts both the near-isometry error and the
+second-moment excess below `1 / 16`, as required for the spanning bound. -/
 lemma poincareSpanningError_lt_one_div_sixteen : D.poincareSpanningError < 1 / 16 := by
   have hb : 1000 ≤ D.b := D.filling.thousand_le_b
   have h_small_four : (D.b ^ 4)⁻¹ ≤ 1 / 1000 := by
@@ -55,9 +58,10 @@ lemma poincareSpanningError_lt_one_div_sixteen : D.poincareSpanningError < 1 / 1
     refine (div_lt_iff₀ (by linarith)).2 ?_
     rw [div_eq_mul_inv (4 : ℝ)]
     linarith
-  refine max_lt_iff.2 ⟨?_, by linarith⟩
-  unfold BesselSeriesData.nearIsometryError
-  linarith
+  refine max_lt_iff.2 ⟨?_, sub_lt_iff_lt_add.2 ?_⟩
+  · unfold BesselSeriesData.nearIsometryError
+    linarith
+  · simpa only [add_comm] using h_factor
 
 /-- The source coordinate map and the two nonzero normalizations preserve the image of the
 ramified source under each translated projection. -/

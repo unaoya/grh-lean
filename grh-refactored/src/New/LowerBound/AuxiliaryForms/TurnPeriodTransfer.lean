@@ -16,7 +16,7 @@ the vertical edges, whose character carries a power of `ϑ`, go from `Y^i_j` to 
 * `New.Data.Corner.IsTurn.isPathDatum_turned`: the match of a path datum, after a Fourier transform
   in the column of the line if the turn is on the diagonal, is a path datum.
 * `New.Data.exists_squareLaw_grid_hasAbsUpToNormPower`: the exchange
-  `New.Exchange.one_square_identity_of_isEdgeFamily` on a square of a grid, with a constant
+  `Exchange.one_square_identity_of_isEdgeFamily` on a square of a grid, with a constant
   `κ / c ϑ` whose denominator has, up to a power of the norm, the absolute value
   `New.Data.turnRatio`.
 * `New.Data.TransfersPeriods`: path data pass forwards, and proportionality of periods passes
@@ -35,15 +35,17 @@ Notions from other files:
 * `New.Data.IsPathDatum N w`: a function of the matrices on the edges `w` that admissible families
   fix up to `edgeCharProd`, that vanishes unless the vertical edges carry split injective matrices,
   and whose values are sums of at most `N` roots of unity.
-* `New.AreMatched`: matched functions, `Φ(x_γ) = χ(det γ) Ψ(y_γ)` with both supported on such
+* `Exchange.AreMatched`: matched functions, `Φ(x_γ) = χ(det γ) Ψ(y_γ)` with both supported on such
   matrices, `y_γ` being the first columns of `γ` and `x_γ` the last rows of `γ⁻¹`. The subring
-  argument, here `⊤`, is where the entries of `γ` and `γ⁻¹` lie. `New.Exchange.matchOf` is the match
+  argument, here `⊤`, is where the entries of `γ` and `γ⁻¹` lie. `Exchange.matchOf` is the match
   of a function.
-* `New.Exchange.SquareLaw` with constant `C`, for functions `L` and `L'` on matrices over a finite
+* `Exchange.SquareLaw` with constant `C`, for functions `L` and `L'` on matrices over a finite
   ring: `∑ Ψ L' = C ∑ Φ L` for all matched `Φ`, `Ψ`.
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 

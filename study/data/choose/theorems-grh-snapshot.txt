@@ -1,6 +1,4 @@
 New.BasisTableau._proof_1
-New.BesselSeriesData.MatchesGradedSpace.exists_weylBesselEquiv
-New.BesselSeriesData.classFixerCutoff._proof_2
 New.CMLattice.exists_galConjugate
 New.CoeffRing.uniformizer._proof_1
 New.Cohomology.classOfInvariant._proof_1
@@ -8,9 +6,6 @@ New.Data.chiM._proof_1
 New.Data.chiZero._proof_1
 New.Data.exists_conj_localCongruence_le
 New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt
-New.Exchange.ReadsAt.lift._proof_1
-New.Exchange.exists_isTwoSidedPrimitiveCosetSection
-New.Floors.Place.normFiberMeasure._proof_1
 New.IsPlaceOver.exists_tameGenerator
 New.Lift.Chart.exists_adicBasis_coord_eq_self
 New.Lift.Chart.exists_extendToBPlus
@@ -34,8 +29,6 @@ New.Period.linearFrob._proof_1
 New.Period.thetaAmax._proof_3
 New.Rows.exists_reductionGL_eq
 New.Rows.mixedCartanLeftInv._proof_1
-New.Selmer.localChart._proof_1
-New.Selmer.localChart._proof_3
 New.Space.Splitting.exists_zeroTerm
 New.Space.exists_isThetaFunctional
 New.Space.exists_isUnitary_formTranslation
@@ -59,7 +52,6 @@ New.Variety.thetaChart._proof_1
 New.artinMap._proof_1
 New.chosenAddCutoff._proof_1
 New.chosenCutoff._proof_1
-New.chosenRoot._proof_1
 New.cmConj._proof_1
 New.columnDetProd._proof_1
 New.diagonalWeight._proof_1

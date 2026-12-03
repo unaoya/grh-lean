@@ -1,7 +1,7 @@
 module
 
 public import New.BesselPoincare.Map
-public import New.PoincareMap.AmplitudeBlocks.Moments
+public import KeyTheorems.PoincareMap.AmplitudeBlocks.Moments
 
 /-!
 # Amplitude blocks of the normalized Poincaré map
@@ -12,6 +12,8 @@ for the residue group indexed by prime and then by place.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 namespace New.Data
 

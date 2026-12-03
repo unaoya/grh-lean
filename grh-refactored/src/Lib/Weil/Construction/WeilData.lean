@@ -1,25 +1,19 @@
 module
 
 public import Lib.Adelic.Unitary.GramMatrix
-public import Lib.Weil.Construction.WeilArithmeticData
+public import Lib.Weil.WeilData
 public import Lib.Weil.HeisenbergRepresentation.HeisenbergModel
 
 /-!
-# Splitting characters, Weil data, and the adelic Heisenberg cocycle and vacuum
+# Adelic Heisenberg cocycle and vacuum
 
 On a CM field `E` with CM type `Φ` (`New.CMType`; `Φ w` is the embedding τ : E → ℂ chosen at the
-infinite place w), this file fixes the arithmetic data that determine the Weil representation. From
-these data the file builds the adelic Heisenberg bicharacter and the vacuum function on `𝔸^n`, the
+infinite place w), the arithmetic data for the Weil representation determine
+ the adelic Heisenberg bicharacter and the vacuum function on `𝔸^n`, the
 two ingredients of the adelic Weil representation.
 
 ## Main definitions and results
 
-* `New.SplittingChar`: a splitting character `υ`, a unitary Hecke character with prescribed values
-  on ideles whose finite part is a unit.
-* `New.WeilArithmeticData`: `υ`, the imaginary element `ȷ` specifying the Heisenberg cocycle, and
-  the finite idele `α` scaling the vacuum lattice.
-* `New.WeilData`: these arithmetic data together with the 5040th-root hypothesis.
-* `New.WeilData.scaleIdele`: the idele with finite part `α` that normalises the real coordinates.
 * `New.adelicHeisenberg`: the bicharacter β(x, y) = ψ(½ȷ y*Sx), where S is `New.stdForm`, the
   diagonal form with signs `s` at the infinite places and 1 at the finite ones.
 * `New.vacuumFn`: the vacuum, a Gaussian at the infinite places times a function of modulus one on
@@ -44,57 +38,6 @@ sources.
 noncomputable section
 
 namespace New
-
-/-!
-## Splitting characters and Weil data
-
-`New.Ô E` is the ring of integral finite adeles.
--/
-
-section WeilData
-
-open MulEquiv NumberField Valued
-
-variable (E : Type*) [Field E] [CMType E]
-
-/-- Arithmetic data for the Weil representation together with a primitive
-5040th root of unity in the CM field. -/
-class WeilData extends HasPrimitiveRoot5040 E, WeilArithmeticData E
-
-namespace WeilData
-
-export WeilArithmeticData (j star_j im_pos α self_dual isIntegral_traceOne υ_inert)
-
-export SplittingChar (υ υ_unit υ_star)
-
-/-- The idele whose component at each infinite place τ is (2π Im τȷ)^(-1/2) and whose finite
-part is α. -/
-@[simps! -isSimp val_fst val_snd]
-noncomputable def scaleIdele [WeilArithmeticData E] : (𝔸 E)ˣ :=
-  prodUnits.symm
-    (piUnits.symm fun w ↦
-        Units.mk0 ↑(√(2 * Real.pi * (Φ w j).im))⁻¹ (mod_cast by positivity [im_pos w]),
-      α)
-
-variable {E} [WeilArithmeticData E]
-
-/-- The element c₀ = (1 − ȷ⁻¹)/2 of E, ȷ from the Weil data; it is an algebraic integer with
-c₀ + c̄₀ = 1. -/
-def traceOne : E := (1 - j⁻¹) / 2
-
-end WeilData
-
-namespace WeilData
-
-variable {E} [WeilData E]
-
-/-- The imaginary element of `WeilData E` is nonzero. -/
-@[grind .]
-lemma j_ne_zero : (j : E) ≠ 0 := WeilArithmeticData.j_ne_zero
-
-end WeilData
-
-end WeilData
 
 /-!
 ## The adelic vacuum function and the Heisenberg cocycle

@@ -37,6 +37,8 @@ Known; see `Lib.Weil.CompactLift.DefiniteThetaLift` for sources.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New

@@ -1,6 +1,9 @@
 module
 
 public import New.NumberTheory.Places.PlaceClasses
+public import New.NumberTheory.Places.InducedPlaces
+public import New.NumberTheory.Levels.LevelN.Residues
+public import Lib.General.NumberTheory.PadicAlgebraicClosure
 public import New.NumberTheory.Field.PrimePartners
 public import Lib.General.Algebra.AdicCompletion
 public import Mathlib.NumberTheory.Harmonic.Bounds
@@ -17,6 +20,26 @@ allowed loss.
 @[expose] public section
 
 noncomputable section
+
+namespace New
+
+/-- The sum of the direct lift exponents `2 f n_{j+1} n_j` for `m` steps. -/
+noncomputable def directLiftExponentSum (m f : ℕ) (n : ℕ → ℕ) : ℝ :=
+  ∑ j ∈ Finset.range m, ((2 * f * (n (j + 1) * n j) : ℕ) : ℝ)
+
+/-- A bound `b` on twice each adjacent rank product gives a bound `m * f * b` on the exponent sum. -/
+lemma directLiftExponentSum_le (m f : ℕ) (n : ℕ → ℕ) {b : ℝ}
+    (hb : ∀ j < m, ((2 * (n (j + 1) * n j) : ℕ) : ℝ) ≤ b) :
+    directLiftExponentSum m f n ≤ m * f * b := by
+  unfold directLiftExponentSum
+  calc
+    _ ≤ ∑ _j ∈ Finset.range m, (f : ℝ) * b := by
+      refine Finset.sum_le_sum fun j hj ↦ ?_
+      simpa only [Nat.cast_mul, Nat.cast_ofNat, ← mul_assoc, mul_comm (f : ℝ) 2] using
+        mul_le_mul_of_nonneg_left (hb j (Finset.mem_range.1 hj)) (Nat.cast_nonneg f)
+    _ = _ := by simp [mul_assoc]
+
+end New
 
 section SizeEstimates
 
@@ -82,6 +105,9 @@ open scoped Classical in
 (`New.Data.IsCollision`). -/
 def collisionSum (ev : Finset D.Φ) : ℝ :=
   ∑ τ : D.Φ, ∑' e : ℕ, if D.IsCollision p ev τ e then (D.a / p ^ e : ℝ) else 0
+
+/-- The collision loss across all lifts when no a-place has its long row erased. -/
+def collisionLoss : ℝ := D.m * D.collisionSum p ∅
 
 end
 
@@ -197,11 +223,58 @@ lemma gain_eq_zero {p : ℕ} (hp : chiK P.d p = 1 ∨ D.x₁ ≤ p) : D.gain p =
   simp [gain, localPrimeSumTotal, h_local_zero le_rfl,
     fun σ : D.Φ ↦ h_local_zero (y := D.weight σ) D.le_of_hasLogBound σ]
 
-/-- The allowed loss at `p`: it is `2 · D.loss p` for a non-split prime `p < x₁`, else `2 m f b` if
-`p` is the level `N`, and `0` otherwise. -/
-def allowedLoss (p : ℕ) : ℝ :=
-  if p ∈ D.smallNonsplitPrimes then 2 * D.loss p else if p = D.N then (2 * D.m * D.f * D.b : ℝ) else
-    0
+section
+
+variable [PadicPlace D.N]
+
+open scoped Classical in
+/-- The exponent for a glued pair of lifts. At each conjugate induced place, use the weight of
+the first lift on `piNPlaces` and the weight of the second lift on its complement. -/
+noncomputable def gluedPairLiftWeightSum (i : ℕ) : ℕ :=
+  ∑ τ : D.Φ, if star (D.inducedPlace τ) ∈ D.piNPlaces then D.liftWeight (2 * i + 1) τ
+    else D.liftWeight (2 * i + 2) τ
+
+/-- The exponent of the glued scalar at the chosen place above `N`. -/
+def gluedLiftExponent : ℕ :=
+  ∑ i ∈ range (D.ϱ + 1), D.gluedPairLiftWeightSum i
+
+/-- The loss at a chosen place above `N`: the glued weight sum plus the Fourier denominators. -/
+def levelPrimeLossAt : ℝ :=
+  (D.gluedLiftExponent : ℝ) + New.directLiftExponentSum D.m D.f D.n
+
+end
+
+private lemma bddAbove_gluedLiftExponent :
+    BddAbove (Set.range fun ι : PadicPlace D.N ↦ @gluedLiftExponent P D ι) := by
+  classical
+  refine ⟨∑ i ∈ range (D.ϱ + 1), ∑ τ : D.Φ, D.liftWeight (2 * i + 2) τ, ?_⟩
+  rintro _ ⟨ι, rfl⟩
+  let : PadicPlace D.N := ι
+  exact sum_le_sum fun i _ ↦ sum_le_sum fun τ _ ↦ by
+    split
+    · simp only [Data.liftWeight, Data.shiftedWeight]
+      gcongr
+      omega
+    · exact le_rfl
+
+private lemma nonempty_gluedLiftExponent :
+    (Set.range fun ι : PadicPlace D.N ↦ @gluedLiftExponent P D ι).Nonempty := by
+  obtain ⟨iso⟩ := IsAlgClosed.ringEquiv_of_equiv_of_charZero
+    (Cardinal.mk_complex ▸ Cardinal.cantor Cardinal.aleph0)
+    (Quotient.exact (mk_complex_eq_mk_padicAlgCl (p := D.N)))
+  exact ⟨_, ⟨⟨complexToCp iso⟩, rfl⟩⟩
+
+/-- The uniform loss at `N`. The maximum glued weight sum over the places is attained, and the
+Fourier denominators are independent of the place. -/
+def levelPrimeLoss : ℝ :=
+  (↑(sSup (Set.range fun ι : PadicPlace D.N ↦ @gluedLiftExponent P D ι)) : ℝ) +
+    New.directLiftExponentSum D.m D.f D.n
+
+/-- The loss at the chosen place is bounded by the uniform level-prime loss. -/
+lemma levelPrimeLossAt_le [ι : PadicPlace D.N] : D.levelPrimeLossAt ≤ D.levelPrimeLoss := by
+  unfold levelPrimeLossAt levelPrimeLoss
+  gcongr
+  exact le_csSup D.bddAbove_gluedLiftExponent (Set.mem_range_self ι)
 
 /-- Quotient at a prime congruent to either sign. -/
 def liftQuotient (p : ℕ) : ℕ := (p + 1) / D.m
@@ -228,63 +301,40 @@ lemma liftQuotient_spec {p : ℕ} (hp : 2 ≤ p)
   rw [hquot]
   exact ⟨hc_pos, by omega, (Nat.le_div_iff_mul_le hc_pos).2 (by omega), by omega⟩
 
-/-- The admissible data `D` give a real number `x₁`, integers `x`, `b`, `a = x b`, `m`, a prime `N`
-and a field `D.E` with `f` infinite places that contains `K = ℚ(√-d)`, for the prime `d = P.d`. For
-every finite set `U` of natural numbers, the sum over `p ∈ U` of the allowed loss at `p` times
-`log p` is at most `D.errorUnit = f a (log b)³`. -/
-lemma sum_allowedLoss_mul_log_le (U : Finset ℕ) :
-    ∑ p ∈ U, D.allowedLoss p * Real.log p ≤ D.errorUnit := by
+/-- In the prime sum, the level-prime term is bounded using the scales of the two exponent sums. -/
+lemma levelPrimeLoss_mul_log_le :
+    D.levelPrimeLoss * Real.log D.N ≤ 2 * D.m * D.f * D.b * Real.log D.N := by
   classical
-  -- Each term is at most `T / c` for some `1 ≤ c ≤ x₁`, and each `c` serves at most the four
-  -- numbers `N`, `m c - 1`, `c`, `m c + 1`. So the sum is at most `4 T` times a harmonic sum.
-  -- The last factor `2` of `T` comes from `m ≤ 2 p / c` for `p = m c ± 1`.
-  let T : ℝ := 2 * D.f * D.a * D.logB ^ 2 * D.logX₁ * 2
-  let J : Finset (ℕ × ℕ) := Icc 1 ⌊D.x₁⌋₊ ×ˢ range 4
-  -- `served (c, r)` is the `r`-th of the four numbers served by `c`.
-  let served : ℕ × ℕ → ℕ := fun (c, r) ↦ [D.N, D.m * c - 1, c, D.m * c + 1][r]!
-  have h_logX₁_nonneg : 0 ≤ D.logX₁ := (HasLogBound.pos D).le
-  have h_single {p c r : ℕ} (hc_pos : 1 ≤ c) (hc_le : c ≤ ⌊D.x₁⌋₊) (hr : r < 4)
-      (h_served : served (c, r) = p) : T / c ≤ ∑ u ∈ J with served u = p, T / u.1 :=
-    single_le_sum (f := fun u : ℕ × ℕ ↦ T / u.1) (a := (c, r)) (fun u _ ↦ by positivity)
-      (by simp [J, hc_pos, hc_le, hr, h_served])
-  have h_term (p : ℕ) : D.allowedLoss p * .log p ≤ ∑ u ∈ J with served u = p, T / u.1 := by
-    rw [allowedLoss]
-    split_ifs with hp hN
-    · -- A non-split prime `p < x₁`: take `c = p`, or `c` with `p = m c ± 1` if `p ≡ ±1` mod `m`.
-      obtain ⟨hp_lt, hp_prime, -⟩ : p < D.x₁ ∧ p.Prime ∧ chiK P.d p ≠ 1 := by
-        simpa [lt_ceil] using hp
-      obtain ⟨c, r, hc_pos, hc_le, hr, h_served, h_factor⟩ : ∃ c r : ℕ, 1 ≤ c ∧ c ≤ p ∧ r < 4 ∧
-          served (c, r) = p ∧ (if D.IsPlusMinusOneModLifts p then D.m else 1) ≤ 2 * p / c := by
-        split_ifs with hp_mod
-        · let c := D.liftQuotient p
-          obtain ⟨hc_pos, hc_le, h_factor, h_eq | h_eq⟩ :=
-            D.liftQuotient_spec hp_prime.two_le hp_mod
-          exacts [⟨c, 1, hc_pos, hc_le, by norm_num, h_eq, h_factor⟩,
-            ⟨c, 3, hc_pos, hc_le, by norm_num, h_eq, h_factor⟩]
-        · exact ⟨p, 2, hp_prime.pos, le_rfl, by norm_num, rfl, by simp [hp_prime.pos]⟩
-      have hp_pos : (0 : ℝ) < p := cast_pos.2 hp_prime.pos
-      have h_log_p : Real.log p ≤ D.logX₁ := by grw [hp_lt, log_exp]
-      calc 2 * D.loss p * Real.log p
-        _ ≤ 2 * (D.f * D.logB ^ 2 * (D.a / p * (↑(2 * p) / c))) * D.logX₁ := by
-          grw [loss, h_factor, h_log_p, cast_div_le]
-        _ = T / c := by simp [T, field]
-        _ ≤ _ := h_single hc_pos (hc_le.trans (le_floor hp_lt.le)) hr h_served
-    · -- The level `N` takes `c = 1`.
-      calc 2 * D.m * D.f * D.b * Real.log p
-        _ ≤ T / (1 : ℕ) := by
-          rw [hN]
-          exact D.le_of_hasLogBound (by grind [log_nonneg, scale_inequalities])
-        _ ≤ _ := h_single (r := 0) le_rfl (le_floor (by simpa)) (by norm_num) hN.symm
-    · exact (zero_mul _).trans_le (by positivity)
-  have h_harmonic : ∑ c ∈ Icc 1 ⌊D.x₁⌋₊, (c : ℝ)⁻¹ ≤ 1 + D.logX₁ := by
-    simpa [harmonic_eq_sum_Icc] using harmonic_floor_le_one_add_log D.x₁ D.le_of_hasLogBound
-  calc ∑ p ∈ U, D.allowedLoss p * .log p
-    _ ≤ ∑ u ∈ J, T / u.1 := by grw [sum_le_sum fun p _ ↦ h_term p,
-      sum_fiberwise_eq_sum_filter, filter_subset]
-    _ = T * (4 * ∑ c ∈ Icc 1 ⌊D.x₁⌋₊, (c : ℝ)⁻¹) := by
-      simp [J, sum_product, division_def, ← mul_sum]
-    _ ≤ T * (4 * (1 + D.logX₁)) := by gcongr
-    _ ≤ D.errorUnit := D.le_of_hasLogBound
+  have h_level : D.levelPrimeLoss ≤ 2 * D.m * D.f * D.b := by
+    obtain ⟨ι, hι⟩ := Nat.sSup_mem D.nonempty_gluedLiftExponent D.bddAbove_gluedLiftExponent
+    let : PadicPlace D.N := ι
+    have h_m := D.m_eq_two_mul_varrho_add_two
+    have h_pair (i : ℕ) (hi : i ∈ range (D.ϱ + 1)) :
+        (D.gluedPairLiftWeightSum i : ℝ) ≤ D.f * (2 * D.b) := by
+      have hi' := mem_range_succ_iff.1 hi
+      simp only [gluedPairLiftWeightSum, Nat.cast_sum, Nat.cast_ite]
+      calc
+        _ ≤ ∑ _τ : D.Φ, 2 * D.b := by
+          refine sum_le_sum fun τ _ ↦ ?_
+          split
+          · exact D.liftWeight_le_two_mul_b (by omega) τ
+          · exact D.liftWeight_le_two_mul_b (by omega) τ
+        _ = _ := by simp
+    have h_glued : (D.gluedLiftExponent : ℝ) ≤ D.m * D.f * D.b := by
+      simp only [gluedLiftExponent, Nat.cast_sum]
+      calc
+        _ ≤ ∑ _i ∈ range (D.ϱ + 1), (D.f : ℝ) * (2 * D.b) := sum_le_sum h_pair
+        _ = _ := by
+          simp [h_m]
+          ring
+    have h_direct := New.directLiftExponentSum_le D.m D.f D.n (b := D.b) (by
+      intro j hj
+      push_cast
+      grw [D.n_mono hj, D.n_mono hj.le]
+      exact D.le_of_hasLogBound)
+    rw [levelPrimeLoss, ← hι]
+    linarith
+  exact mul_le_mul_of_nonneg_right h_level (log_natCast_nonneg _)
 
 end New.Data
 
@@ -295,20 +345,6 @@ namespace New.Data
 open Finset Real
 
 variable {P : Parameters} (D : Data P)
-
-/-- The error `err_p` is zero if `p ≠ N` and either `p` splits in `K` (that is, the value at `p` of
-the character `chiK P.d` of the imaginary quadratic field `K = ℚ(√-d)` is `1`) or `p` is at least
-the cut-off `x₁`. -/
-lemma divisibilityError_eq_zero {p : ℕ} (hN : p ≠ D.N) (hp : chiK P.d p = 1 ∨ D.x₁ ≤ p) :
-    D.allowedLoss p = 0 := by
-  have h_notMem : p ∉ D.smallNonsplitPrimes := by
-    simp only [mem_filter, mem_range, Nat.lt_ceil]
-    exact fun ⟨h_lt, _, h_nonsplit⟩ ↦ hp.elim h_nonsplit h_lt.not_ge
-  rw [allowedLoss, ite_eq_right h_notMem, ite_eq_right hN]
-
-/-- The integer `g_p = ⌊gain_p - err_p⌋`. For a prime `p` it vanishes unless `p` is non-split and
-below `x₁` or `p = N`. -/
-def gainExponent (p : ℕ) : ℤ := ⌊D.gain p - D.allowedLoss p⌋
 
 /-- The small non-split primes and the level prime `N` are prime. -/
 lemma prime_of_mem_smallNonsplitPrimes_union {p : ℕ} (hp : p ∈ D.smallNonsplitPrimes ∪ {D.N}) :
@@ -348,28 +384,6 @@ lemma IsCollision.ne_and_odd_and_dvd {p : ℕ} {S : Finset D.Φ} {τ : D.Φ} {e 
     (h : D.IsCollision p S τ e) : p ≠ P.d ∧ Odd e ∧ D.o₀ p ∣ e := by
   grind [IsCollision, mem_positivePartnerExponents, mem_partnerExponents, aPlaces,
     ne_d_of_placeClass_eq, placeOfInt_mul_mem_aPlaces_iff]
-
-/-- Let the prime `p` be below the cut-off `x₁`, non-split in `K = ℚ(√-d)` and not exceptional. Then
-`m * collisionSum p ∅ ≤ loss p`, where `loss p` is `m f a (log b)² / p` if `p ≡ ±1` modulo `m` and
-`f a (log b)² / p` otherwise. Here `m` is the number of lifts, `f` the number of infinite places of
-`E`, and `a = x b` is the product of the scales `x` and `b` of the data. -/
-lemma mul_collisionSum_le_loss (hp : D.IsSmallNonsplit p)
-    (h_not_exceptional : ¬D.IsExceptional p) :
-    D.m * D.collisionSum p ∅ ≤ D.loss p := by
-  grw [loss, ← (D.le_of_hasLogBound : 2 ≤ D.logB ^ 2)]
-  split
-  · -- If `p ≡ ±1` modulo `m`, the loss has the factor `m`, and it is enough that exponents are
-    -- positive.
-    grw [collisionSum_le (o := 1) (by grind [IsCollision, mem_positivePartnerExponents])]
-    grind
-  · -- Otherwise a collision has `e` an odd multiple of `o₀`. So either there is none, or `o₀` is
-    -- odd and exceeds `ceilLogLifts p`, as `p` is not exceptional; and `m ≤ p ^ ceilLogLifts p`.
-    have h_far {τ : D.Φ} {e : ℕ} (hc : D.IsCollision p ∅ τ e) : D.ceilLogLifts p + 1 ≤ e := by
-      obtain ⟨h_ne, h_odd, h_dvd⟩ := hc.ne_and_odd_and_dvd
-      grind [IsExceptional, chiK_cases, Odd.of_dvd_nat, Nat.le_of_dvd h_odd.pos h_dvd]
-    grw [collisionSum_le h_far, le_pow_clog q.1.one_lt D.m, ← ceilLogLifts]
-    have hp_ne : p ≠ 0 := q.1.ne_zero
-    simp [pow_succ, field]
 
 /-- Every collision has positive exponent, so the collision exponent pays for them in all lifts. -/
 lemma mul_collisionSum_le_collisionExponent : D.m * D.collisionSum p ∅ ≤ D.collisionExponent p := by

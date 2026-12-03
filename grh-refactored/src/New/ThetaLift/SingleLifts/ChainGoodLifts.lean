@@ -14,6 +14,8 @@ Compatibility of the individual good lifts with maps on their Hecke eigenspaces.
 
 @[expose] public section
 
+open FiniteGL
+
 noncomputable section
 
 namespace New.Data
@@ -26,7 +28,6 @@ section
 
 variable {P : Parameters} (D : Data P)
 
--- Keeps definitional checks from unfolding the finite sums.
 /-- The theta lift `D.singleLift ϑ j`, for a tame character `ϑ` and `1 ≤ j ≤ m`, commutes with the
 group algebra of `D.chosenGL`, the product of the groups `GL_r` over the residue fields of the
 chosen places. An element `x` acts through `principalRep` on `PrincipalForm`, the forms on the
@@ -39,9 +40,7 @@ lemma singleLift_asAlgebraHom {ϑ : D.TameChar} {j : D.LiftIndex} {x : MonoidAlg
   -- Both sides are sums over the group, and `singleLift` commutes with each group element.
   have h_sum : (D.descentPair ϑ j).groupAlgAction x (D.singleLift ϑ j y) =
       ∑ g : D.chosenGL, x.coeff g • (D.descentPair ϑ j).formAction g (D.singleLift ϑ j y) :=
-    -- A term, as `rw` does not see that `D.chosenGL` is the group acting on the forms.
-    (LinearMap.congr_fun (asAlgebraHom_eq_sum (D.descentPair ϑ j).formAction) _).trans
-      (LinearMap.sum_apply ..)
+    (D.descentPair ϑ j).groupAlgAction_apply_eq_sum x (D.singleLift ϑ j y)
   rw [h_sum, asAlgebraHom_eq_sum]
   simp [singleLift_principalRep]
 
@@ -77,7 +76,7 @@ lemma range_goodLift_le {ϑ : D.TameChar} {j : D.LiftIndex}
     exact h_top_le (Submodule.mem_top (x := y))
   rw [← D.iSup_eigenPart_eq_top]
   refine iSup_le fun p y hy ↦ ?_
-  change D.singleLift ϑ j ((D.principalRep (D.spaceW j)).asAlgebraHom D.e₀ y) ∈ N
+  rw [Submodule.mem_comap, LinearMap.comp_apply]
   simp only [e₀, map_sum, LinearMap.coe_sum, Finset.sum_apply]
   refine sum_mem fun c hc ↦ ?_
   -- The piece of `y` at `c` is a good eigenform.

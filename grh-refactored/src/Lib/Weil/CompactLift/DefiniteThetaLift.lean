@@ -47,6 +47,8 @@ unspecified. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (199
 
 @[expose] public section
 
+open PoincareMap
+
 section DefiniteLift
 
 open NumberField Matrix Finset MvPolynomial Fintype New.Space

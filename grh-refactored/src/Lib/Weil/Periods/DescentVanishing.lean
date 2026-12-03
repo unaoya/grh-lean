@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
-public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
+public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
 public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
 public import Lib.Weil.MixedModel.AdelicInvolutions
 
@@ -54,6 +54,8 @@ periods of automorphic forms and special values of standard automorphic L-functi
 /-! ## Vanishing of descents -/
 
 @[expose] public section
+
+open Exchange
 
 namespace New.SiegelWeil
 

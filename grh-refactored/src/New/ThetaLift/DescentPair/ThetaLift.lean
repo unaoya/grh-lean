@@ -14,6 +14,8 @@ adjoint for the Petersson inner product on `W` and the class sum on `V`.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New
@@ -24,6 +26,22 @@ open Set MulChar Space stdLevel DescentPair
 
 variable {E r n : Type} [Field E] [CMType E] [WeilData E] [Fintype r] [DecidableEq r] [Fintype n]
   [DecidableEq n] (O : DescentPair E r n)
+
+/-- A pair of integral adelic points scales the Fock datum by the inverse tame character of
+its source reduction when the target reduction is the first-block inclusion of that reduction. -/
+lemma DescentPair.omega_fockDatum_of_firstBlockReduction (k : stdLevel E r) (k' : stdLevel E n)
+    {s : O.ChosenGL r} (hk : reduceFamily O.chosenPlace k = s)
+    (hk' : reduceFamily O.placeAt k' = firstBlockHom O.toLevelPlaces O.incl s)
+    (ξ : WeylIndex n O.columnCount → ℂ) :
+    O.pairThetaKernel.ω ((1, k.val), 1, k'.val) (O.fockDatum ξ) =
+      (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det)⁻¹ • O.fockDatum ξ := by
+  have h_fin : pairWeil O.W (stdSpace E n) O.charW O.charV ((1, k.val), 1, k'.val) O.blockDatum.val =
+      (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det)⁻¹ • O.blockDatum.val := by
+    simpa only [hk, map_one, mul_one] using
+      O.omega_blockDatum_eq_smul k k' 1 (by simpa [hk] using hk')
+  calc
+    _ = pairWeil O.W (stdSpace E n) O.charW O.charV ((1, k.val), 1, k'.val) (O.fockDatum ξ) := rfl
+    _ = _ := by rw [pairWeil_integrated_fin, h_fin, map_smul]
 
 /-- The pair `(k, k')` scales the datum. Let `k` lie in the stabiliser of the standard lattice in
 the finite adelic group of `W`, let `s` be its reduction at the chosen places of the pair, and let
@@ -39,16 +57,9 @@ lemma DescentPair.omega_fockDatum_eq_inv_prod_smul (k : stdLevel E r) {s : O.Cho
     O.pairThetaKernel.ω
         ((1, k.val), 1, (liftResidue (firstBlockHom O.toLevelPlaces O.incl s) : stdLevel E n).val)
         (O.fockDatum ξ) =
-      (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det)⁻¹ • O.fockDatum ξ := by
-  let k' : stdLevel E n := liftResidue (firstBlockHom O.toLevelPlaces O.incl s)
-  have h_fin : pairWeil O.W (stdSpace E n) O.charW O.charV ((1, k.val), 1, k'.val) O.blockDatum.val
-    =
-      (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det)⁻¹ • O.blockDatum.val := by
-    simpa only [hk, map_one, mul_one] using
-      O.omega_blockDatum_eq_smul k k' 1 (by simp [k', hk, reduceFamily_liftResidue])
-  -- Finite points act only on the finite part `O.blockDatum` of the datum.
-  change pairWeil O.W (stdSpace E n) O.charW O.charV ((1, k.val), 1, k'.val) (O.fockDatum ξ) = _
-  rw [pairWeil_integrated_fin, h_fin, map_smul]
+      (∏ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) (s i).val.det)⁻¹ • O.fockDatum ξ :=
+  O.omega_fockDatum_of_firstBlockReduction k (liftResidue (firstBlockHom O.toLevelPlaces O.incl s))
+    hk (reduceFamily_liftResidue _) ξ
 
 omit [WeilData E] in
 /-- An element `s` of the finite group of the chosen places acts on a form on `V` as

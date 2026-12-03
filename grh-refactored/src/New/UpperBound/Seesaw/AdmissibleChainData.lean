@@ -59,8 +59,9 @@ variable {X X'' : Type}
 
 /-- Let `β = D.piM` and `δ = divStar D.chosenIdele`, and let `κ` be factors on the rows
 `PairIndex X X''`, each equal to `1` or `δ` and equal to `1` on the first block. Then `κ` is a
-scaling (`IsScalingAtM`): `δ` has norm one and is `1` above `D.N`, where `β` is a unit, and the
-factors become integral after multiplication by `β̄`, those of the first block also by `β`. -/
+scaling (`IsScalingAtM`). The ratio satisfies `δ * star δ = 1` and equals `1` above `D.N`, where
+`β` is a unit. The factors become integral after multiplication by `β̄`, and those of the
+first block also become integral after multiplication by `β`. -/
 lemma isScalingAtM_of_eq_one_or_eq {κ : PairIndex X X'' → 𝔸f D.E}
     (hκ : ∀ b : PairIndex X X'', κ b = 1 ∨ κ b = (divStar D.chosenIdele).val)
     (hκ_inl : ∀ a : X ⊕ Unit, κ (.inl a) = 1) :
@@ -131,16 +132,17 @@ lemma isAdmissibleEval_doubleLiftEvalY (i : ℕ) (hi : i ≤ D.ϱ) :
   have h_scale : (flipScale D.E : 𝔸f D.E) * D.latticeScale (2 * i) =
       star (normNegOne (E := D.E) : 𝔸f D.E) * (divStar D.chosenIdele).val * D.latticeScale (2 * i + 2) := by
     rw [D.latticeScale_two_mul hi, Submonoid.coe_mul, ← mul_assoc, D.flipScale_mul_divStar_ideleA]
-  unfold doubleLiftEvalY evaluatedDatumScale
-  split_ifs with h_middle h_last
-  · apply isAdmissibleEval_finEval (hP := D.isSplitLevel_piNPlaces) (hκ := D.isScalingAtM_one)
+  rcases lt_or_eq_of_le hi with h_middle | rfl
+  · rw [D.doubleLiftEvalY_of_lt i h_middle, evaluatedDatumScale, dite_eq_left h_middle]
+    apply isAdmissibleEval_finEval (hP := D.isSplitLevel_piNPlaces) (hκ := D.isScalingAtM_one)
       (hπ := D.isSplitSquarefree_piNIdele) (hL := D.spansLattice_gradingY (2 * i + 1) _)
     · exact DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _
     · apply liftsNeighbours_middleDoubleLift (h_scale := h_scale) <;> apply D.spansLattice_gradingY
     · apply matchesDenominators_middleDoubleLift
   · -- The last space is standard (an instance argument of `liftsNeighbours_lastDoubleLift`), and
     -- its factor `latticeScale` is `1`.
-    subst h_last
+    rw [D.doubleLiftEvalY_of_eq D.ϱ rfl, evaluatedDatumScale,
+      dite_eq_right (lt_irrefl D.ϱ), dite_eq_left rfl]
     have h_std : (D.spaceY (2 * D.ϱ + 2)).IsStd := by
       rw [← D.m_eq_two_mul_varrho_add_two]
       exact D.isStd_spaceY_last
@@ -155,7 +157,6 @@ lemma isAdmissibleEval_doubleLiftEvalY (i : ℕ) (hi : i ≤ D.ϱ) :
       apply liftsNeighbours_lastDoubleLift (hπ := rfl) (h_scale := h_scale)
       exact D.spansLattice_gradingY (2 * D.ϱ) _
     · apply matchesDenominators_lastDoubleLift (hδ := D.v_star_piM_mul_chosenRatio)
-  · lia
 
 end New.Data
 
@@ -180,11 +181,14 @@ lemma absNorm_pow_mul_card_dvd_residueMatrixCardBound_pow {i : ℕ} (hi : i ≤ 
           Ô D.E ⧸ span {algebraMap (𝓞 D.E) (Ô D.E) D.piM}) ∣
       D.residueMatrixCardBound ^ 4 := by
   -- All three are powers of the norm of `D.piM`, and all ranks are at most `D.n D.m`.
-  have h_m : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
+  have h_last : 2 * i + 2 ≤ D.m := by
+    rw [D.m_eq_two_mul_varrho_add_two]
+    omega
   let r : ℕ := D.n D.m
-  have hY (j : ℕ) (hj : j ≤ 2 * i + 2) : Fintype.card (D.Y j) ≤ r := D.card_Y_le (by lia)
+  have hY (j : ℕ) (hj : j ≤ 2 * i + 2) : Fintype.card (D.Y j) ≤ r :=
+    D.card_Y_le (hj.trans h_last)
   have hX (j : ℕ) (hj : j ≤ 2 * i + 2) : Fintype.card (D.X j) ≤ r :=
-    (D.card_X _).trans_le (D.n_mono (by lia))
+    (D.card_X _).trans_le (D.n_mono (hj.trans h_last))
   have h_exp :
       Fintype.card (D.Y (2 * i + 1)) * Fintype.card (D.Y (2 * i)) +
           Fintype.card (D.Y (2 * i + 2)) * Fintype.card (D.Y (2 * i + 1)) +
@@ -234,19 +238,18 @@ lemma isAdmissibleCombination_arrowProduct_translatedPointDatumY (ϑ : D.TameCha
   obtain ⟨hζ, hz, h⟩ := arrowTranslation_spec (β := algebraMap _ (Ô D.E) D.piM) _ _ _ hx hx'
   exact ⟨_, hζ, _, hz, h⟩
 
-/-- Let `i ≤ D.ϱ`, where the chain of spaces `Y j = D.spaceY j` ends at `j = 2 D.ϱ + 2`. There is a
-constant `C` with the following property. Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part
-supported on the finite set of places `ϑ.Q`, let `q = ϑ.normQ` be the product of their norms, and
-let the points `y k` of the unitary groups of the `Y k` be integral away from `q`. Then
-`evaluatedDatum ϑ y i`, the image under `D.doubleLiftEvalY i` of the product of the moved data on
-`Hom(Y (2 i), Y (2 i + 1))` and `Hom(Y (2 i + 1), Y (2 i + 2))`, is a finite combination of the
-vectors `C • gluedTranslate D.N D.piNPlaces (t₁, t₂)`. The matrices `t₁`, `t₂` are indexed by the
-bases `D.X j` of the standard definite spaces and have denominator `star D.piM` away from `q`.
-Here `gluedTranslate` is the sum over simple poles at the places `D.piNPlaces` above the prime `D.N`
-(`doubleLiftGluing`) applied to the tensor of the two vacua translated by `t₁` and `t₂`. The
-coefficients times `D.residueMatrixCardBound ^ 4`, a power of the norm of `D.piM`, are integral away
-from `q`, and if `ϑ.Q` is empty the absolute sum of their images under any automorphism of `ℂ` is at
-most `1`. -/
+/-- For `i ≤ ϱ`, the datum `evaluatedDatum ϑ y i` is a finite combination of
+`D.evaluatedDatumScale i • gluedTranslate D.N D.piNPlaces (t₁, t₂)` when the points
+`y k` are integral away from `q = ϑ.normQ`, the product of the norms of places in `ϑ.Q`.
+The map `D.doubleLiftEvalY i` takes the product of the moved data for
+`Y (2 i) → Y (2 i + 1) → Y (2 i + 2)` to this datum.
+
+The matrices `t₁` and `t₂` are indexed by the bases of the definite spaces and have
+denominator `star D.piM` away from `q`. The sum `gluedTranslate` uses the tensor of the two
+translated vacua and the simple poles at the places `D.piNPlaces` above `D.N`.
+Multiplying each coefficient by `D.residueMatrixCardBound ^ 4` makes it integral away
+from `q`. If `ϑ.Q = ∅`, the sum of absolute values of the coefficients after any
+automorphism of `ℂ` is at most `1`. -/
 lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
     ∀ (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k)),
       (∀ k : ℕ, y k ∈ localLevel (D.Y k) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal}) →
@@ -279,11 +282,13 @@ lemma evaluatedDatumScale_spec {i : ℕ} (hi : i ≤ D.ϱ) :
     (D.absNorm_pow_mul_card_dvd_residueMatrixCardBound_pow hi)
     fun _ ↦ by simp
 
-/-- Integral vacuum scale on one edge of the upper chain. -/
+/-- The integral vacuum scale on edge `j` is the vacuum scale to the power
+`card (X_{j+1} × X_j)`. -/
 noncomputable def edgeVacuumScale (j : ℕ) : ℂ :=
   P.vacuumScale D.towerExp ^ Fintype.card (D.X (j + 1) × D.X j)
 
-/-- Product of pairwise evaluation scales relative to the integral vacua. -/
+/-- The scale for the glued vacuum is
+`∏ i ≤ ϱ, evaluatedDatumScale i / (edgeVacuumScale (2 i) * edgeVacuumScale (2 i + 1))`. -/
 noncomputable def gluedVacuumScale : ℂ :=
   ∏ i ∈ range (D.ϱ + 1), D.evaluatedDatumScale i / (D.edgeVacuumScale (2 * i) * D.edgeVacuumScale (2 * i + 1))
 
@@ -359,8 +364,9 @@ lemma evaluatedTensor_mk (ϑ : D.TameChar) (y : ∀ i : ℕ, Gf D.E (D.Y i)) :
     (evaluatedTensor ϑ fun i : ℕ ↦ y i) = pure (evaluatedDatum ϑ y) (D.ϱ + 1) := by
   rw [evaluatedTensor, evaluatedDatum_out]
 
-/-- The tensor `φ_ξ` of finite data for the upper chain: the weighted sum `cutSum` over the cuts of
-the lower chain of the evaluated translates `evaluatedTensor` of its data. -/
+/-- The tensor `φ_ξ` for the upper chain is the sum of `evaluatedTensor` over the cuts for
+stages `0` through `2 * D.ϱ + 1`, with each term weighted by the inverse of the product of
+its class multiplicities. -/
 def seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ) : D.ChainTensor :=
   cutSum ϑ cuts (2 * D.ϱ + 2) le_rfl (evaluatedTensor ϑ)
 
@@ -389,11 +395,11 @@ lemma isInvariant_seesawDatum (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
     Module.End.mul_apply]
   rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi' | rfl
   · -- An earlier double lift is evaluated by a middle pair, which commutes with its three groups.
-    simp (disch := lia) only [doubleLiftEvalY, dite_eq_left, h_lower]
+    simp (disch := lia) only [D.doubleLiftEvalY_of_lt i hi', h_lower]
     exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ rfl _ _
   · -- The last double lift is evaluated by the last pair; there both `bY` and `b` end in `1`.
-    simp (disch := lia) only [doubleLiftEvalY, dite_eq_left, dite_eq_right, h_lower, h_top, hb_top]
+    simp (disch := lia) only [D.doubleLiftEvalY_of_eq D.ϱ rfl, h_lower, h_top, hb_top]
     exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
       (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ (map_one _) _ _
 

@@ -11,6 +11,8 @@ The product of two constant terms descends through the gradings of a pair of lif
 
 @[expose] public section
 
+open Exchange
+
 namespace New.Seesaw
 
 open Matrix MeasureTheory Space Subtype Fintype Exchange Splitting Grading LinearMap MvPolynomial

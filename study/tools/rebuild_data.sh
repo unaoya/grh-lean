@@ -63,7 +63,7 @@ run branch_layout   $PY $T/branch_layout.py $D $D/branch-layout.md $D/branch-lay
 run edge_kinds      $PY $T/edge_kinds.py $D $D/edge-kinds.md $D/edge-kinds.json
 run bound_comp      $PY $T/bound_composition.py $D 全部 $UP $LO $D/bound-composition.md
 run bound_comp_def  $PY $T/bound_composition.py $D 定義の中の定理を除く $UP $LO $D/bound-composition-def.md
-run slice           $PY $T/slice_report.py $D New.TwistedLattice New.TwistedLattice.CovolumeLe,New.Data.targetIndexNorm,New.TwistedLattice.volume New.star_inequality,New.Data.integral_forms_long_of_targetIndexNorm_le,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top $D/slice-twisted-lattice.md
+run slice           $PY $T/slice_report.py $D ProductFormula.TwistedLattice ProductFormula.TwistedLattice.CovolumeLe,New.Data.targetIndexNorm,ProductFormula.TwistedLattice.volume New.star_inequality,New.Data.integral_forms_long_of_targetIndexNorm_le,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top $D/slice-twisted-lattice.md
 echo "== main-term-frontier" >> "$LOG"
 $PY $T/common_frontier.py $D 全部 Data.weylNormSq_compositeLift_le,Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum Data.norm_padic_normalizedMainPairReciprocal_le new > $D/main-term-frontier.md 2>> "$LOG" || FAIL="$FAIL main-term-frontier"
 

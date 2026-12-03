@@ -12,6 +12,8 @@ The graded lattice basis combines the positive block and the string. Its Gram ma
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 section LatticeAndTorsionDefs

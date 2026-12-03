@@ -44,6 +44,12 @@ Petersson norms, 2006; Coates–Liang–Sujatha, Tate–Shafarevich group for el
 
 @[expose] public section
 
+open GoodTwists
+
+open Exchange
+
+open ProductFormula
+
 noncomputable section
 
 namespace New.Data

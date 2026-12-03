@@ -4,7 +4,7 @@ public import New.NumberTheory.Levels.LevelN.Idele
 public import New.YoungDiagram.Grids.DescentCentres
 public import New.YoungDiagram.Sizes.SourceColumnBounds
 public import New.YoungDiagram.Indices.IndexCounts
-public import New.PoincareMap.Data.BesselLocalBounds
+public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
 public import Lib.DiscreteSeries.Character.FormalDegree -- shake: keep
 public import New.YoungDiagram.Grids.SteepNumbering
 public import New.YoungDiagram.Indices.RowIndices
@@ -23,12 +23,12 @@ public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
 public import New.AutomorphicForm.Spaces.GradedLattices
 public import Lib.Weil.Periods.Grading
 public import New.YoungDiagram.Grids.Parameters
-public import New.PoincareMap.RealPlace.CutTailBound
-public import New.PoincareMap.RealPlace.SchurBound
-public import New.PoincareMap.RealPlace.SchurCoordinates
-public import New.PoincareMap.RealPlace.DiscreteSeriesKernel
-public import New.PoincareMap.LocalDensities.RealPlace.RealBandLimits
-public import New.PoincareMap.Terms.Contributing.BesselCharacterAgreement
+public import KeyTheorems.PoincareMap.RealPlace.CutTailBound
+public import KeyTheorems.PoincareMap.RealPlace.SchurBound
+public import KeyTheorems.PoincareMap.RealPlace.SchurCoordinates
+public import KeyTheorems.PoincareMap.RealPlace.DiscreteSeriesKernel
+public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealBandLimits
+public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 public import New.YoungDiagram.Grids.TargetParameter -- shake: keep
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
@@ -36,21 +36,21 @@ public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 /-!
 # Filling data from admissible data, with Bessel systems at the real places
 
-The filling theorem is stated for abstract data (`New.BesselSeriesData`). This file builds such data from
+The filling theorem is stated for abstract data (`PoincareMap.BesselSeriesData`). This file builds such data from
 admissible data D (`New.Data`). At each real place it constructs a Bessel system of the type fixed
 by D. It then assembles these systems, the relevant primes and places, and the level `D.levelX 0`
 into the filling data. It identifies that level with the preimage of the level K(M) of
-`New.BesselSeriesData.principalLevel`: here M = p₀ p₁, and K(M) includes a congruence modulo π.
+`PoincareMap.BesselSeriesData.principalLevel`: here M = p₀ p₁, and K(M) includes a congruence modulo π.
 
 ## Main definitions and results
 
 * `New.Data.besselSystem`: the Bessel function at a real place, with its normalisation,
   Schur's bound, decay, cut and local bounds. That its coordinates are orthonormal is
-  `New.BesselSystem.orthonormal`, in `New.PoincareMap.RealPlace.Orthonormality`.
+  `PoincareMap.BesselSystem.orthonormal`, in `KeyTheorems.PoincareMap.RealPlace.Orthonormality`.
 * `New.Data.filling`: the prime `New.Data.N`, the primes p₀, p₁ (field `levelPrime`) with their
   chosen places, the level `D.levelX 0` and a Bessel system at each infinite place.
 * `New.Data.levelX_zero_eq_comap`: the level `D.levelX 0` is the preimage of the principal
-  congruence subgroup K(M), that is `New.BesselSeriesData.principalLevel`.
+  congruence subgroup K(M), that is `PoincareMap.BesselSeriesData.principalLevel`.
 
 Notions from other files:
 * `New.Data.piNIdele`: the principal finite idele of `π`, where `N = π π̄`; `New.Data.piNPlaces` is
@@ -72,6 +72,10 @@ trace formula for GSp(4), 2025.
 -/
 
 @[expose] public section
+
+open Exchange
+
+open PoincareMap
 
 namespace New.Data
 
@@ -451,7 +455,7 @@ instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where
     norm_num
     exact D.le_of_hasLogBound
 
-/-- The filling data `New.BesselSeriesData` attached to the admissible data D. They record the prime N, the
+/-- The filling data `PoincareMap.BesselSeriesData` attached to the admissible data D. They record the prime N, the
 idele of π (in the field `piN`), the primes p₀, p₁ with chosen places, `deltaE`, and Bessel systems
 constructed by `New.Data.besselSystem`. The type of these systems is stated in
 `New.Data.isDiscreteSeriesBessel_filling_besselSystem`. -/
@@ -529,7 +533,7 @@ lemma isDiscreteSeriesBessel_filling_besselSystem (v : D.Φ) :
 
 /-- The level of index `0`, `D.levelX 0`, is a level on the first hermitian space X₀ of the sequence
 X_j of D. It is the preimage, under the embedding `inclHFin` of the finite adelic points of U(X₀) in
-those of U(Y₀), of `New.BesselSeriesData.principalLevel`, the level K(M) of the elements that satisfy the
+those of U(Y₀), of `PoincareMap.BesselSeriesData.principalLevel`, the level K(M) of the elements that satisfy the
 congruence modulo π and reduce to 1 at the chosen places. -/
 lemma levelX_zero_eq_comap :
     D.levelX 0 = D.filling.principalLevel.comap D.filling.inclHFin := by

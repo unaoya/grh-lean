@@ -44,6 +44,10 @@ See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 
 @[expose] public section
 
+open Exchange
+
+open FiniteGL
+
 noncomputable section
 
 namespace New.Seesaw

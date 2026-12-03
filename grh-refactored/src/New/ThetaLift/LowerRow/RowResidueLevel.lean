@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.Chains.BlockNumbers
+public import New.YoungDiagram.General.BlockIndex
 public import New.ThetaLift.LowerRow.BlockResidueLevel
 public import New.ThetaLift.LowerRow.RowLiftData
 

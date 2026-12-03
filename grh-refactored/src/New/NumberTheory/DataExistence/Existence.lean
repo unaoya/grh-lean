@@ -261,8 +261,8 @@ structure AdmissibleFieldBounds (P : Parameters) (x m r s b : ℕ) (W : ℝ) : P
   log_logX₁_le_log_logB : 6 * log (log ⌊exp W⌋₊) ≤ log (log b)
   m_mem : (m : ℝ) ∈ Set.Icc (exp (log x / 2)) (2 * exp (log x / 2))
   r_mem : (r : ℝ) ∈ Set.Icc (exp (5 * log x)) (3 * exp (5 * log x))
-  binaryRank_eq : m = reductionBinaryRank (log x)
-  ternaryRank_eq : r = reductionTernaryRank (log x)
+  binaryRank_eq : m = binaryPowerAtLeastExpHalf (log x)
+  ternaryRank_eq : r = ternaryPowerAtLeastExpFiveMul (log x)
   towerExponent_eq : s = reductionTowerExponent (log x)
   towerExp_le : s ≤ 32 * log x
   dvd_natB : P.q₁ s * ⌊exp W⌋₊ ∣ b
@@ -284,13 +284,13 @@ lemma Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N 
   -- Use the rank bounds from `reductionRanks_spec` and the bound on `b` from
   -- `firstMultiple_log_log_bounds`.
   obtain ⟨hm, hr, hm_upper, hr_upper, hs⟩ := reductionRanks_spec (y := log x) (by linarith)
-  have hm_eq : m = reductionBinaryRank (log x) :=
+  have hm_eq : m = binaryPowerAtLeastExpHalf (log x) :=
     h_adm.isLeast_m.unique (by simpa [exp_half, exp_log hx_pos] using hm)
-  have hr_eq : r = reductionTernaryRank (log x) :=
+  have hr_eq : r = ternaryPowerAtLeastExpFiveMul (log x) :=
     h_adm.isLeast_r.unique (by simpa [exp_five_mul_log hx_pos] using hr)
   have hs_eq : s = reductionTowerExponent (log x) := Nat.pow_right_injective le_rfl <|
     show 2 ^ s = 2 ^ reductionTowerExponent (log x) by
-      rw [h_adm.two_pow_eq, hm_eq, reductionBinaryRank, reductionTowerExponent, pow_mul]
+      rw [h_adm.two_pow_eq, hm_eq, binaryPowerAtLeastExpHalf, reductionTowerExponent, pow_mul]
   rw [← hm_eq] at hm hm_upper
   rw [← hr_eq] at hr hr_upper
   rw [← hs_eq] at hs
@@ -354,10 +354,11 @@ noncomputable def Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s
     m_mem := bounds.m_mem, r_mem := bounds.r_mem
     binaryPowerIndex_spec := by
       rw [bounds.binaryRank_eq, bounds.towerExponent_eq]
-      simp [reductionBinaryRank, reductionTowerExponent, rankPowerIndex, Nat.log_pow (by decide : 1 < 2)]
+      simp [binaryPowerAtLeastExpHalf, reductionTowerExponent, rankPowerIndex,
+        Nat.log_pow (by decide : 1 < 2)]
     ternaryPowerIndex_spec := by
       rw [bounds.ternaryRank_eq]
-      simp [reductionTernaryRank, rankPowerIndex, Nat.log_pow (by decide : 1 < 3)]
+      simp [ternaryPowerAtLeastExpFiveMul, rankPowerIndex, Nat.log_pow (by decide : 1 < 3)]
     towerExp_le := bounds.towerExp_le, dvd_natB := bounds.dvd_natB, weight_eq _ := rfl
     placeClass_of_mem_bPlaces := h_adm.placeClass_eq_neg_one
     towerDeg_le_card_bPlaces_mul := h_adm.towerDeg_le
@@ -418,8 +419,8 @@ lemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : �
   -- ranks and field; `W ≤ m ≤ 2 ^ s ≤ W ^ n` and `q₂ s ^ 2 ≤ W ^ n`
   obtain ⟨hm, hr, -, hr_upper, hs⟩ :=
     reductionRanks_spec (y := log x) (by linarith)
-  let m := reductionBinaryRank (log x)
-  let r := reductionTernaryRank (log x)
+  let m := binaryPowerAtLeastExpHalf (log x)
+  let r := ternaryPowerAtLeastExpFiveMul (log x)
   let s := reductionTowerExponent (log x)
   let e := lowerPowerExponent 2 (exp (log x / 2))
   have hm_pow : m = 2 ^ (e + 1) := rfl
@@ -461,7 +462,7 @@ lemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : �
     grw [h_scale.classNumber_le, ← sq, hL_sq]
   obtain ⟨p₀, p₁, α, h_ne, hp₀, hp₁, h_norm⟩ := P.exists_prime_pair_norm s hW_pos h_classNumber_le
     fun U hU ↦ h_window U (by linarith [hU.1]) (by linarith [hU.2])
-  have hg : ∀ i : Fin 2, P.IsPrincipalLevelPrime s L (![p₀, p₁] i) :=
+  have hg : ∀ i : Fin 2, P.IsLevelPrimeInWindow s L (![p₀, p₁] i) :=
     Fin.forall_fin_two.2 ⟨hp₀, hp₁⟩
   have hm_two : 2 ≤ m := mod_cast (by linarith : (2 : ℝ) ≤ m)
   let L₀ := P.logLevelMin s m κ (p₀ * p₁) L

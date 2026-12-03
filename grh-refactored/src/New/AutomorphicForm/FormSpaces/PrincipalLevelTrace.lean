@@ -14,6 +14,8 @@ on principal-level forms through evaluation at class representatives.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data

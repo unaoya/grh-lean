@@ -8,6 +8,10 @@ public import New.LowerBound.RegularFamily.TwistAtOnePrime
 
 @[expose] public section
 
+open GoodTwists
+
+open ProductFormula
+
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 /-- At every prime and embedding, the members of the family satisfy the specified

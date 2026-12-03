@@ -10,6 +10,8 @@ public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParamet
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-! ## Branching pairing of interlacing weights of GL(n+1) and GL(n) -/
@@ -471,7 +473,8 @@ lemma isHCParam_lastPathColumns {j : ℕ} (hj : j ≤ D.m) :
     IsHCParam (D.lastPathColumns z) (D.lastPathDetExp z j) (-D.gridParam z 0 j D.m) := by
   exact (D.lastPathWeights_spec z).2.2 j hj
 
-/-- The space of values of the algebraic forms at the node `(z, j, m)`. -/
+/-- Values at `(z, j, m)` are Weyl coordinates in the basis of `lastPathColumns`. An algebraic
+form evaluated at an adelic point therefore has this same coordinate type. -/
 abbrev LastPathVector : Type := WeylIndex (D.LastPathIndex z j) (D.lastPathColumns z) → ℂ
 
 /-- Algebraic forms at the node `(z, j, m)`, of the weight given by `lastPathColumns` and
@@ -481,7 +484,8 @@ abbrev LastPathForm : Type := AlgForm (D.LastPathIndex z j) (D.lastPathColumns z
 
 /-- Finite data for the theta lift along the edge from `(z, j, m)` to `(z, j + 1, m)`. In the space
 of data on the matrices (`hom`) between the standard spaces of the two ranks, this is the span
-(`finitePart`) of the translates of the vacuum under the finite Heisenberg operators. -/
+(`finitePart`) of the translates of the vacuum under the finite Heisenberg operators. The theta
+kernel uses this `finitePart` directly when tensoring with the real Fock vector. -/
 abbrev LastPathFiniteDatum : Type :=
   ((stdSpace D.E (D.LastPathIndex z j)).hom (stdSpace D.E (D.LastPathIndex z (j + 1)))).finitePart
 

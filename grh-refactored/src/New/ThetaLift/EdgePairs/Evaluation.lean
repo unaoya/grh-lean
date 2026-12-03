@@ -14,7 +14,7 @@ public import Lib.Weil.DualPair.LevelModulus
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.Weil.Periods.Grading
@@ -32,6 +32,8 @@ corresponding action on the reduced spaces.
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 

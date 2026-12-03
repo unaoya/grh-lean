@@ -34,8 +34,12 @@ lemma norm_natCast_prod_eq_rpow_neg_sum {p : ℕ} [hp : Fact p.Prime] [PadicPlac
 
 open CMLattice Parameters QuadField Pointwise NumberField
 
-/-- A tight frame and the local coupling conditions attain the predicted valuation in a residue
-indicator, with a nonzero normalization whose conjugates are controlled by the vacuum bound. -/
+/-- A tight frame and the local coupling conditions give a residue-indicator coefficient.
+After multiplication by the vacuum scale to the twelfth power and the product of the degree
+factorials, and division by `t`, its `p`-adic norm is at least `p` to minus the total
+partner-weight gain. Here `t` is the nonzero vacuum value times `M ^ (12 * card (P.Φ s))`
+and the squared loss products. The vacuum bound controls the norm of `σ t` for every complex
+field automorphism `σ`. -/
 theorem sharpnessVacuumScale_spec_of_tightFrame
     {P : Parameters} {s M k h : ℕ} {J : Type} [Fintype J]
     (piBar : 𝓞 P.K) (hlevel : IsSharpnessLevel P s M piBar)
@@ -62,9 +66,9 @@ theorem sharpnessVacuumScale_spec_of_tightFrame
   have ht : t ≠ 0 := by
     simp [t, I, hlevel.2.1, c₀, hy, Finset.prod_eq_zero_iff, lossProductAt_ne_zero]
   refine ⟨ht, fun σ ↦ ?_, fun 𝔪 h𝔪 p hp _ ↦ ?_⟩
-  · rw [show t = (I : ℂ) * c₀ from rfl, map_mul, norm_mul, map_natCast, Complex.norm_natCast]
-    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-    simpa [c₀] using (norm_ringEquiv_intVacuum_le (P := P) (V := V₁₂ P s) (x := y) σ)
+  · simp only [t, map_mul, norm_mul, map_natCast, Complex.norm_natCast]
+    exact mul_le_mul_of_nonneg_left
+      (norm_ringEquiv_intVacuum_le (P := P) (V := V₁₂ P s) (x := y) σ) (Nat.cast_nonneg _)
   let Sₚ := ∑ τ, weightPrimeSum P.d p (partnerPerm P s p) W (W τ) τ
   let valLoss : ℝ := ∑ τ : P.Φ s, (padicValNat p (lossProductAt h (ν (τ, ()))) : ℝ)
   let valFactorial : ℝ := ∑ τ : P.Φ s, (padicValNat p (ν (τ, ()))! : ℝ)

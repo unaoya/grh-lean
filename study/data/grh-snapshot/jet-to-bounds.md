@@ -21,24 +21,24 @@ jet の評価の頂点：⓪ `hasNormalForm_atRoot`（準備：正規形（フ�
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） | 使う根 |
 |---|---:|---:|---:|---:|---:|---:|
-| `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation:95 | thm | 25 | ⓪③′ | 8 | targetIndexNorm_projectedPoincare_le |
-| `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation:26 | thm | 35 | ⓪ | 14 | targetIndexNorm_projectedPoincare_le |
-| `IsWeakChainDatum.datumTransferProduct_spec` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:166 | thm | 120 | ⓪ | 16 | targetIndexNorm_projectedPoincare_le |
-| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:287 | thm | 56 | ⓪ | 8 | targetIndexNorm_projectedPoincare_le |
-| `localSourceModule_gauge` | New.UpperBound.Divisibility.LocalDivisibility:112 | thm | 49 | ⓪③′ | 19 | targetIndexNorm_projectedPoincare_le |
-| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.NeighborLiftValuation:360 | thm | 76 | ⓪ | 18 | targetIndexNorm_projectedPoincare_le |
-| `omega_ofSplitPlaces_mem_raises_of_neighbors` | New.UpperBound.Divisibility.NeighborLiftValuation:263 | thm | 79 | ⓪ | 8 | targetIndexNorm_projectedPoincare_le |
-| `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.RestrictedChainValuation:106 | thm | 22 | ⓪③′ | 5 | targetIndexNorm_projectedPoincare_le |
-| `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.RestrictedChainValuation:77 | thm | 28 | ⓪③′ | 11 | targetIndexNorm_projectedPoincare_le |
-| `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.StandardLiftValuation:50 | thm | 13 | ⓪③′ | 6 | targetIndexNorm_projectedPoincare_le |
-| `mem_raises_neg_divisibilityBound_of_standardData` | New.UpperBound.Divisibility.StandardLiftValuation:23 | thm | 17 | ⓪③′ | 3 | targetIndexNorm_projectedPoincare_le |
-| `targetIndexNorm_projectedPoincare_le` | New.UpperBound.ProjectedPoincareMinors:124 | thm | 77 | ⓪③′ | 9 | targetIndexNorm_projectedPoincare_le |
-| `zpow_smul_projectedPoincare_lift_mem_lattice` | New.UpperBound.ProjectedPoincareMinors:40 | thm | 13 | ⓪③′ | 3 | targetIndexNorm_projectedPoincare_le |
-| `normSqAt_projectedPoincare_le` | New.UpperBound.ProjectedPoincareNorm:46 | thm | 41 | ① | 6 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `IsChainDatum.gaugeLe_compositeLift_of_isFullMark` | New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation:116 | thm | 22 | ⓪③′ | 7 | targetIndexNorm_projectedPoincare_le |
+| `IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark` | New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalSourceValuation:85 | thm | 29 | ⓪ | 12 | targetIndexNorm_projectedPoincare_le |
+| `IsWeakChainDatum.datumTransferProduct_spec` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:168 | thm | 120 | ⓪ | 16 | targetIndexNorm_projectedPoincare_le |
+| `IsWeakChainDatum.gaugeLe_scaledHeckeOperator_pow` | New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes:289 | thm | 56 | ⓪ | 8 | targetIndexNorm_projectedPoincare_le |
+| `localSourceModule_gauge` | New.UpperBound.Divisibility.LocalDivisibility:102 | thm | 52 | ⓪③′ | 27 | targetIndexNorm_projectedPoincare_le |
+| `IsMarked.ω_ofSplitPlaces_mem_raises` | New.UpperBound.Divisibility.NeighborLiftValuation:362 | thm | 83 | ⓪ | 16 | targetIndexNorm_projectedPoincare_le |
+| `omega_ofSplitPlaces_mem_raises_of_neighbors` | New.UpperBound.Divisibility.NeighborLiftValuation:265 | thm | 79 | ⓪ | 8 | targetIndexNorm_projectedPoincare_le |
+| `IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul` | New.UpperBound.Divisibility.RestrictedChainValuation:104 | thm | 23 | ⓪③′ | 5 | targetIndexNorm_projectedPoincare_le |
+| `IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum` | New.UpperBound.Divisibility.RestrictedChainValuation:76 | thm | 27 | ⓪③′ | 10 | targetIndexNorm_projectedPoincare_le |
+| `mem_raises_neg_divisibilityBound` | New.UpperBound.Divisibility.StandardLiftValuation:55 | thm | 13 | ⓪③′ | 6 | targetIndexNorm_projectedPoincare_le |
+| `mem_raises_neg_divisibilityBound_of_standardData` | New.UpperBound.Divisibility.StandardLiftValuation:25 | thm | 20 | ⓪③′ | 3 | targetIndexNorm_projectedPoincare_le |
+| `targetIndexNorm_projectedPoincare_le` | New.UpperBound.ProjectedPoincareMinors:125 | thm | 78 | ⓪③′ | 3 | targetIndexNorm_projectedPoincare_le |
+| `zpow_smul_projectedPoincare_lift_mem_lattice` | New.UpperBound.ProjectedPoincareMinors:42 | thm | 13 | ⓪③′ | 3 | targetIndexNorm_projectedPoincare_le |
+| `normSqAt_projectedPoincare_le` | New.UpperBound.ProjectedPoincareNorm:46 | thm | 39 | ① | 6 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `translateDatum_mem_conjGrowth` | New.UpperBound.Size.ChainSize:39 | thm | 14 | ① | 7 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `weylNormSq_chainCombination_le` | New.UpperBound.Size.ChainSize:64 | thm | 33 | ① | 7 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `weylNormSq_compositeLift_le` | New.UpperBound.Size.CompositeLiftSize:148 | thm | 20 | ① | 5 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `weylNormSq_restrictedChain_le` | New.UpperBound.Size.CompositeLiftSize:114 | thm | 33 | ① | 6 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `weylNormSq_chainCombination_le` | New.UpperBound.Size.ChainSize:65 | thm | 34 | ① | 7 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `weylNormSq_compositeLift_le` | New.UpperBound.Size.CompositeLiftSize:150 | thm | 20 | ① | 5 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `weylNormSq_restrictedChain_le` | New.UpperBound.Size.CompositeLiftSize:116 | thm | 33 | ① | 6 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | New.UpperBound.TheoremASpanning:28 | thm | 18 | ① | 3 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 
 ```mermaid
@@ -108,21 +108,21 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く評価 | ほかの材料（New の定理、直接） |
 |---|---:|---:|---:|---:|---:|
-| `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | New.LowerBound.AuxiliaryFormSpanning:43 | thm | 45 | ① | 8 |
-| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:310 | thm | 71 | ① | 32 |
-| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:275 | thm | 34 | ① | 36 |
-| `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:59 | thm | 79 | ① | 14 |
-| `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:166 | thm | 21 | ① | 12 |
-| `norm_map_normalizedMainPairReciprocal_one_le` | New.LowerBound.HeckeValues.MainPairReciprocal:105 | thm | 14 | ② | 2 |
-| `norm_padic_normalizedMainPairReciprocal_le` | New.LowerBound.HeckeValues.MainPairReciprocal:120 | thm | 76 | ⓪①④ | 8 |
-| `integralAlgebraicPartGeometricMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:678 | thm | 33 | ① | 4 |
-| `mainPairTestCoefficient_spec` | New.LowerBound.HeckeValues.TestFormPairings:762 | thm | 152 | ⓪①④ | 29 |
-| `norm_map_untwistedNormMultiplier_le` | New.LowerBound.HeckeValues.UntwistedPairNorm:119 | thm | 55 | ② | 30 |
-| `integral_forms_long_of_targetIndexNorm_le` | New.LowerBound.TheoremC:104 | thm | 159 | ⓪①②④ | 53 |
-| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:215 | thm | 23 | ① | 21 |
-| `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:185 | thm | 29 | ① | 6 |
-| `norm_map_integralAlgebraicPart_le_of_flatLift` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:80 | thm | 57 | ① | 1 |
-| `_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:30 | thm | 42 | ① | 10 |
+| `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | New.LowerBound.AuxiliaryFormSpanning:45 | thm | 45 | ① | 8 |
+| `norm_lastPathPeriod_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:312 | thm | 71 | ① | 32 |
+| `sqrt_weylNormSq_lastPathKernel_le` | New.LowerBound.AuxiliaryForms.LastPathBounds:277 | thm | 34 | ① | 36 |
+| `lowerChain_integral_and_weylNormSq_le` | New.LowerBound.AuxiliaryForms.SpanningForms:61 | thm | 79 | ① | 14 |
+| `span_short_lifts_eq_top` | New.LowerBound.AuxiliaryForms.SpanningForms:168 | thm | 21 | ① | 12 |
+| `norm_map_normalizedMainPairReciprocal_one_le` | New.LowerBound.HeckeValues.MainPairReciprocal:111 | thm | 14 | ② | 2 |
+| `norm_padic_normalizedMainPairReciprocal_le` | New.LowerBound.HeckeValues.MainPairReciprocal:126 | thm | 76 | ⓪①④ | 8 |
+| `integralAlgebraicPartGeometricMean_spec` | New.LowerBound.HeckeValues.TestFormPairings:694 | thm | 33 | ① | 4 |
+| `mainPairTestCoefficient_spec` | New.LowerBound.HeckeValues.TestFormPairings:778 | thm | 152 | ⓪①④ | 29 |
+| `norm_map_untwistedNormMultiplier_le` | New.LowerBound.HeckeValues.UntwistedPairNorm:124 | thm | 55 | ② | 30 |
+| `integral_forms_long_of_targetIndexNorm_le` | New.LowerBound.TheoremC:108 | thm | 159 | ⓪①②④ | 49 |
+| `CriticalPair.norm_map_integralAlgebraicPart_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:217 | thm | 23 | ① | 21 |
+| `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:187 | thm | 29 | ① | 6 |
+| `norm_map_integralAlgebraicPart_le_of_flatLift` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:82 | thm | 57 | ① | 1 |
+| `_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le` | New.ThetaLift.PairLifts.AlgebraicPartJetBounds:32 | thm | 42 | ① | 10 |
 
 ```mermaid
 flowchart TD

@@ -12,6 +12,8 @@ Coordinates obtained by evaluation at integral representatives describe that lat
 
 @[expose] public section
 
+open ProductFormula
+
 noncomputable section
 
 namespace New.Data
@@ -57,11 +59,13 @@ open scoped NNReal ENNReal
 def primeSourceColengthNorm (κ : PrimePadicIso → ℝ≥0∞) (p : Nat.Primes) : ℝ≥0∞ :=
   ⨆ (ι : PrimePadicIso) (_ : ι.prime = p), κ ι
 
-/-- The additive source colength bound at a rational prime. -/
+/-- The additive source colength bound is `log U.toReal / log p`, where
+`U = primeSourceColengthNorm κ p` is the supremum over all embeddings at `p`. -/
 def primeSourceColength (κ : PrimePadicIso → ℝ≥0∞) (p : Nat.Primes) : ℝ :=
   Real.log (primeSourceColengthNorm κ p).toReal / Real.log (p : ℕ)
 
-/-- Uniform bounds on the local colength norms give the same bound on the logarithmic colength. -/
+/-- If each local colength norm at `p` is at most `p ^ b` and their supremum is at least one,
+then `primeSourceColength κ p ≤ b`, with `b = D.allowedLoss p * finrank ℂ D.SourceForm`. -/
 lemma primeSourceColength_le
     (κ : PrimePadicIso → ℝ≥0∞) (p : Nat.Primes)
     (hκ : ∀ ι : PrimePadicIso, ι.prime = p →
@@ -75,9 +79,8 @@ lemma primeSourceColength_le
     iSup_le fun ι ↦ iSup_le fun he ↦ hκ ι he
   have h_fin : primeSourceColengthNorm κ p ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top h_sup
-  have h_pos : 0 < (primeSourceColengthNorm κ p).toReal := by
-    have h_real := ENNReal.toReal_mono h_fin h₁
-    simpa using zero_lt_one.trans_le h_real
+  have h_pos : 0 < (primeSourceColengthNorm κ p).toReal :=
+    ENNReal.toReal_pos (zero_lt_one.trans_le h₁).ne' h_fin
   have h_real := ENNReal.toReal_mono ENNReal.ofReal_ne_top h_sup
   rw [ENNReal.toReal_ofReal (by positivity)] at h_real
   have h_log_bound := Real.log_le_log h_pos h_real
@@ -104,9 +107,7 @@ private lemma coordinateMinorNorm_le_pow_card_of_mem
     let right : { i : S // ¬inSet i } → V := fun i ↦ y i
     have h_mem : coordinateMinorNorm ι c left ≤ b := by
       have h_eq := Matrix.maximalMinorNorm_submatrix_equiv ι.iso.toRingHom (coordinateMatrix c left) f
-      have h_mat : (coordinateMatrix c left).submatrix f id = coordinateMatrix c (left ∘ f) := by
-        ext i j
-        simp [coordinateMatrix]
+      have h_mat : (coordinateMatrix c left).submatrix f id = coordinateMatrix c (left ∘ f) := rfl
       rw [h_mat] at h_eq
       rw [coordinateMinorNorm, ← h_eq]
       exact hA s (Finset.mem_cons_self s t) _ (left ∘ f) (fun i ↦ (f i).prop)
@@ -121,8 +122,9 @@ private lemma coordinateMinorNorm_le_pow_card_of_mem
       ← h_stack, Finset.card_cons, pow_succ']
     exact (Matrix.maximalMinorNorm_fromRows_le ι.iso.toRingHom _ _).trans (mul_le_mul' h_mem h_rest)
 
-/-- The full-family minor bound for projected Poincaré forms at one twist. The loss is charged
-once for each translate, including when its block of the family is empty. -/
+/-- For projected Poincaré forms at an allowed twist, bound the full-family minor norm
+by `p` raised to the source colength bound times `t.card`, minus the integer gain times `n`.
+Each translate in `t` contributes the source colength bound even if its block is empty. -/
 theorem targetIndexNorm_projectedPoincare_le
     (h_scale : IsSeesawScale t₀ g₀ scale) (κ : PrimePadicIso → ℝ≥0∞) (ι : PrimePadicIso)
     (t : Finset D.chosenGL) {n : ℕ} {y : Fin n → D.TargetForm}

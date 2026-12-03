@@ -5,6 +5,12 @@ public import New.AutomorphicForm.General.StandardLevelBlocks
 
 @[expose] public section
 
+open GoodTwists
+
+open Exchange
+
+open FiniteGL
+
 noncomputable section
 
 namespace New.Data

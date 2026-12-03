@@ -14,6 +14,8 @@ The graded construction gives `spaceY j` and its finite change of basis. The sig
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-- The bijection from κ plus a string of length 2ϱ + 1 to the basis indices

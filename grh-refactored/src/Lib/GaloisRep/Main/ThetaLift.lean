@@ -43,6 +43,8 @@ degree `n` if `t 0 = 1`) at `x ≠ 0` is `x ^ n` times the reciprocal one, `New.
 
 @[expose] public section
 
+open PoincareMap
+
 /-- At `x ≠ 0` the monic Hecke polynomial at the place `w`, with coefficients built from `t`, is
 `x ^ n` times the reciprocal one, `heckePolyEval`, at `x⁻¹`, where `n = card n`:
 `∑ (-1)^j q^(j choose 2) t j x^(n - j) = x^n ∑ (-x⁻¹)^j q^(j choose 2) t j`, with `q` the norm of

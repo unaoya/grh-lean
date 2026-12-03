@@ -141,8 +141,8 @@ All later columns are zero. -/
 noncomputable def New.singleColumnUnit {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N] {h : ℕ} (S : Set.powersetCard N h) : (Σ _ : Φ, N) × ℕ → ℂ := fun (⟨_, u⟩, a) ↦
     if ha : a < h then (1 : Matrix N N ℂ) u (enumSubset S ⟨a, ha⟩) else 0
 
-/-- The Weyl vector of a single column of height `h` at `τ` is the sum of the
-evaluation vectors at the unit columns `S`, weighted by `F` on those columns. -/
+/-- Write `κ = Pi.single τ (Pi.single h 1)` and let `E_S` be the submatrix of the identity formed
+by the columns in `S`. The Weyl vector is `∑ S, F E_S • weylEval (fun _ ↦ N) κ (singleColumnUnit S)`. -/
 noncomputable def New.singleColumnCoefficients {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N]
     (τ : Φ) {h : ℕ} (F : Matrix N (Fin h) ℂ → ℂ) :
     WeylIndex N (Pi.single τ (Pi.single h 1) : Φ → ℕ → ℕ) → ℂ :=
@@ -150,8 +150,9 @@ noncomputable def New.singleColumnCoefficients {N : Type} [Fintype N] [LinearOrd
     weylEval (fun _ ↦ N) (Pi.single τ (Pi.single h 1)) (New.singleColumnUnit S)
 
 open Matrix in
-/-- The single-column coefficients recover the minor expansion and have degree only at the given
-place. -/
+/-- If `F` has the stated minor expansion, the polynomial of the single-column coefficients
+evaluates to `F` on the first `h` columns at `τ`. Their squared Weyl norm is
+`∑ S, ‖F E_S‖ ^ 2`, where `E_S` is the submatrix of the identity on the columns in `S`. -/
 lemma New.singleColumnCoefficients_spec {N : Type} [Fintype N] [LinearOrder N] [DecidableEq N]
     (τ : Φ) {h : ℕ} (h_lt : h < Fintype.card N) (F : Matrix N (Fin h) ℂ → ℂ)
     (h_expand : ∀ X : Matrix N (Fin h) ℂ, F X = ∑ S : Set.powersetCard N h,
@@ -301,6 +302,13 @@ def posEquiv : Fin (2 * D.m) ⊕ FirstFactorIndex j ≃ Fin (D.posRank j) ⊕ Ad
     simp [↓card_rowIndex]
     grind
 
+/-- The column supporting a constant unit row of a determinant of height `h`. When
+`h + a` lies past the positive indices of W_j, row `a` instead uses its column on E^{3m−j}. -/
+def constantRowUnitColumn (h : Fin (D.posRank j)) (a : Fin (2 * D.m)) :
+    Fin (D.posRank j) ⊕ AddedIndex j :=
+  if ha : (h + a : ℕ) < D.posRank j then Sum.inl ⟨h + a, ha⟩
+  else inr (Sum.inl (a.castAdd (D.m - j)))
+
 /-- The constant rows: a matrix 𝖼 with 2m rows for each column of μ⁺ at the place τ
 (`DetIndex j τ`). Its columns are the r₊ = `D.posRank j` positive indices of W_j and the indices of
 W^add. For a column of height h < r₊, row a is the basis vector of W_j at the positive index h + a
@@ -309,11 +317,23 @@ r₊, the rows are the rows `i.rows τ l` of τ(Y), placed in the columns of W�
 def constantRows (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
     (τ : NumberField.InfinitePlace D.E) :
     DetIndex j τ → Matrix (Fin (2 * D.m)) (Fin (D.posRank j) ⊕ AddedIndex j) ℂ :=
-  (fun h ↦ (inclMatrix ℂ fun a : Fin (2 * D.m) ↦
-      if ha : (h.1 + a : ℕ) < D.posRank j then Sum.inl ⟨h.1 + a, ha⟩
-      else inr (Sum.inl (a.castAdd (D.m - j))))ᵀ) ⊕ᵥ
+  (fun h ↦ (inclMatrix ℂ (constantRowUnitColumn j h.1))ᵀ) ⊕ᵥ
     fun k : Fin D.reducedHalfGap ↦
       fromCols 0 (fromCols 0 (fromCols ((Y.map (Φ τ)).submatrix (i.rows τ k) id) 0))
+
+/-- At a height below the positive rank, each constant row is a unit row at its designated column. -/
+lemma constantRows_inl_apply (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
+    (τ : D.Φ) (h : Σ h : Fin (D.posRank j), Fin ((untwistedDescentPair j).colsPlus τ h))
+    (a : Fin (2 * D.m)) (b : Fin (D.posRank j) ⊕ AddedIndex j) :
+    constantRows j i Y τ (.inl h) a b = (1 : Matrix _ _ ℂ) b (constantRowUnitColumn j h.1 a) :=
+  rfl
+
+/-- At the full positive rank the chosen rows of `τ(Y)` occupy the W♭ block. -/
+lemma constantRows_inr (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
+    (τ : D.Φ) (k : Fin D.reducedHalfGap) :
+    constantRows j i Y τ (.inr k) =
+      fromCols 0 (fromCols 0 (fromCols ((Y.map (Φ τ)).submatrix (i.rows τ k) id) 0)) :=
+  rfl
 
 /-- The polynomial map ζ: the coordinates, in the columns X at the positive indices of W_j
 (`firstColsCoord`), of the product P_V of the determinants det(𝖼; X z), with 𝖼 from
@@ -502,7 +522,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
         (inFirstCols (stackedDet τ (constantRows j i Y τ l) (posEquiv j)))) =
       (((fromRows 0 (of fun u (c : Fin h) ↦ x (⟨τ, u⟩, c))).fromCols Z).submatrix id
         ((posEquiv j).trans colSplit)).det := by
-    simp [stackedDet, AlgHom.map_det, RingHom.map_det, ↓ constantRows, ↓ inclMatrix]
+    simp [stackedDet, AlgHom.map_det, RingHom.map_det]
     -- The two matrices differ by the unipotent factor (1 0; T 1), where T holds the cleared
     -- variables: it adds multiples of the upper rows.
     let T : Matrix (FirstFactorIndex j) (Fin (2 * D.m)) ℂ :=
@@ -512,8 +532,8 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
     -- Compare entries, by the kind of the factor and of the row.
     cases l <;> cases a
     all_goals
-      simp [T, Z, Matrix.one_apply, ↓ Matrix.mul_apply, ↓ constantRows, ↓ inclMatrix,
-        fromCols_map] at h_height ⊢
+      simp [T, Z, Matrix.one_apply, ↓ Matrix.mul_apply, constantRows_inl_apply, constantRows_inr,
+        constantRowUnitColumn, fromCols_map] at h_height ⊢
       simp +contextual [colSplit, firstCols, inFirstCols, h_height, Fin.cast]
     · -- an upper row vanishes in the first `h` columns
       lia
@@ -524,7 +544,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
       rw [Fintype.sum_eq_single ⟨b, hb_lt⟩]
       · simp [hb_pos]
       · intro a ha
-        simp [Fin.val_ne_of_ne ha]
+        simp [Ne.symm (Fin.val_ne_of_ne ha)]
     · -- if `h = posRank j` there is no cleared column
       lia
   let ξ := completedColumnCoeffs τ ((posEquiv j).trans colSplit) Z
@@ -532,10 +552,16 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
     ((posEquiv j).trans colSplit) Z
   refine ⟨ξ, funext fun x ↦ by rw [h_eval, h_clear], ?_⟩
   rintro ⟨hY_small, hz_small⟩
+  have h_unit (k : Σ k : Fin (D.posRank j), Fin ((untwistedDescentPair j).colsPlus τ k))
+      (a : Fin (2 * D.m)) (b : Fin (D.posRank j) ⊕ AddedIndex j) :
+      ‖φ (constantRows j i Y τ (.inl k) a b)‖ ≤ D.M ^ 4 := by
+    rw [constantRows_inl_apply, Matrix.one_apply]
+    split
+    · simp [NeZero.one_le, one_le_pow₀]
+    · simp
   have hZ : ∀ a b, ‖Z a b‖ ≤ D.M ^ 4 := by
-    -- Each entry is `0`, `1`, an entry of `Y` or a value of `z`.
-    cases l <;> simp [Z, colSplit, firstCols, apply_ite, hY_small, hz_small, NeZero.one_le,
-      one_le_pow₀, ↓ constantRows, ↓ inclMatrix, Matrix.one_apply, ↓ ite_apply]
+    -- Each entry is a unit row entry, an entry of `Y`, a value of `z` or zero.
+    cases l <;> simp [Z, colSplit, firstCols, h_unit, hY_small, hz_small, constantRows_inr]
   exact h_norm.trans (prod_sum_norm_sq_le_M_pow j h_rest hZ)
 
 /-- At the `j`-th lift, take the product of the determinants of the constant rows
@@ -705,10 +731,9 @@ structure IsHomogeneousOverEntries (j : D.LiftIndex) (Y : Matrix D.FlatIndex D.F
   mem_range (A : Subring ℂ) (hA : ∀ (τ : D.Φ) (a b : D.FlatIndex), Φ τ (Y a b) ∈ A) :
     Q ∈ (MvPolynomial.map A.subtype).range
 
-/-- There are a degree `d`, at most `10 m + 1` times the number of determinants over the infinite
-places `D.Φ` of the CM field `D.E`, and an integer `0 < H ≤ (d ^ d) ^ 3`, both independent of `i`
-and `Y`, such that every `H • stackedDetProdCoords j i Y l` is homogeneous of degree `d` and has its
-coefficients in every subring of `ℂ` that contains all the conjugates `Φ τ (Y a b)`. -/
+/-- The degree from the complementary column heights is `∑ τ, ∑ h ∈ range N, (N - h) * κ τ h` boxes, where
+`N = card (FirstFactorIndex j)` and `κ = (untwistedDescentPair j).colsPlus`. It counts the degree in
+the variables of the added columns. -/
 noncomputable def stackedMinorDegree (j : D.LiftIndex) : ℕ :=
   let N := card (FirstFactorIndex j)
   ∑ τ, ∑ h ∈ range N, (N - h) * (untwistedDescentPair j).colsPlus τ h
@@ -718,7 +743,11 @@ noncomputable def stackedMinorDenominator (j : D.LiftIndex) : ℤ :=
   let N := card (FirstFactorIndex j)
   hookNumber (fun τ h ↦ (untwistedDescentPair j).colsPlus τ (N - h)) fun _ ↦ N
 
-/-- The stacked determinant coordinates have the stated degree and denominator. -/
+/-- For `d = stackedMinorDegree j` and `H = stackedMinorDenominator j`, each polynomial
+`H • stackedDetProdCoords j i Y l` is homogeneous of degree `d`. Its coefficients lie in every
+subring of `ℂ` containing the conjugates `Φ τ (Y a b)`. The degree satisfies
+`d ≤ (10 * D.m + 1) * ∑ τ, card (DetIndex j τ)` and the denominator satisfies
+`0 < H ≤ (d ^ d) ^ 3`. -/
 lemma stackedMinorDegreeAndDenominator_spec (j : D.LiftIndex) :
     let d := stackedMinorDegree j
     let H := stackedMinorDenominator j

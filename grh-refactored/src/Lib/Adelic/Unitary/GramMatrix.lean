@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.PartnerAlgebra
+public import KeyTheorems.Exchange.General.LinearAlgebra.PartnerAlgebra
 public import Lib.Adelic.Unitary.StrongApproximation
 
 /-!
@@ -29,6 +29,8 @@ give elements of the adelic unitary group.
 -/
 
 @[expose] public section
+
+open Exchange
 
 section SpaceGram
 

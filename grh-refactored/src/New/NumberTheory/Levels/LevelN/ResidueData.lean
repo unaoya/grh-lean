@@ -9,6 +9,8 @@ public import Lib.General.LinearAlgebra.TensorChains
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

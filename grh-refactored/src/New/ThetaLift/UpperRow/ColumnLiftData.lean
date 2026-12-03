@@ -21,7 +21,7 @@ public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
@@ -303,8 +303,9 @@ variable (D) in
 noncomputable def gluedVacuum (t : D.Translations) : D.ChainTensor :=
   TensorChain.pure (D.gluedDoubleLiftDatum (D.translateDatum t)) (D.ϱ + 1)
 
-/-- The tensor `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j`. -/
-noncomputable def plainTensor (Ψ : D.Translations →₀ ℂ) : D.ChainTensor :=
+/-- The tensor `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j`. The former name `plainTensor`
+referred to this sum of translated vacua before applying the gluing map. -/
+noncomputable def vacuumTranslateTensorSum (Ψ : D.Translations →₀ ℂ) : D.ChainTensor :=
   Ψ.sum fun (x : D.Translations) (c : ℂ) ↦ c • TensorChain.pure
     (fun i : ℕ ↦ D.translateDatum x (2 * i) ⊗ₜ D.translateDatum x (2 * i + 1)) (D.ϱ + 1)
 
@@ -347,7 +348,9 @@ lemma restrictToYOfEq_apply {l : ℕ} (hl : D.m = l) (F : ∀ j : ℕ, D.FormX j
   subst hl
   rfl
 
-/-- The chain of double lifts of a form on `X_0`, as a linear function of the tensor of data. -/
+/-- The composite of the `ϱ + 1` double lifts of a form on `X_0`, as a linear map on the
+tensor of their data. The abbreviation lets `TensorChain.lift_pure` evaluate this map directly
+on the pure tensor `gluedVacuum x`. -/
 noncomputable abbrev chainOfTensor (ϑ : D.TameChar) (φ : D.FormX 0) :
     D.ChainTensor →ₗ[ℂ] D.FormX (2 * D.ϱ + 2) :=
   TensorChain.lift (TensorChain.liftInPairs fun j : ℕ ↦ (D.liftKernel ϑ j).lift) φ (D.ϱ + 1)

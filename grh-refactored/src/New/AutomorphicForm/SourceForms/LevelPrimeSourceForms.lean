@@ -139,9 +139,11 @@ conjugation by `D.diagPointN 0`. Let `φ` be a source form, one fixed by the lev
 `D.levelX 0`, and let it be ramified: at each prime `u` dividing `π = D.piN` (where `π π̄ = N`), its
 mean over the powers of the scaling `D.scalingGenerator u` is `0`. Then `φ` is a ramified vector of
 `ρ`: for each `w` in `Σ_N` it has the form `ψ - ρ x ψ`, with `x` an integral unit scalar matrix that
-is `1` modulo `N` at the other places of `Σ_N`. -/
-lemma mem_ramified_of_mem_ramifiedSourceForm {φ : D.SourceForm} (hφ : φ ∈ D.RamifiedSourceForm) :
-    φ.val ∈ ramified (D.formRepAtN 0) := by
+is `1` modulo `N` at the other places of `Σ_N`.
+The name `mem_ramified_of_mem_ramifiedSourceForm` referred to the scalar difference conclusion. -/
+lemma mem_scalarDifferenceVectors_of_mem_ramifiedSourceForm {φ : D.SourceForm}
+    (hφ : φ ∈ D.RamifiedSourceForm) :
+    φ.val ∈ scalarDifferenceVectors (D.formRepAtN 0) := by
   intro w
   -- One of `w`, `w̄` is a place `u ∣ π`, and the scaling at `u` is an integral unit scalar at `w`.
   obtain ⟨u, hu⟩ : ∃ u : D.piNPlaces, w.val = u ∨ star w.val = u := by

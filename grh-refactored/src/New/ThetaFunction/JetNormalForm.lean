@@ -57,8 +57,8 @@ lemma exists_jetSeries_map_eq_thetaProd_pow_mul {δ : 𝓞 P.K} {N : ℕ} (hδ_n
   have hw_int : ∀ i : I, finiteImage w i ∈ Ô (P.E s) := h_exp.isTightFrame.finiteImage_mem
   -- `M k` consists of the vectors for which the claim holds with the resolution `w / (b k)`.
   let μ (k : ℕ) : I × n → InfinitePlace (P.E s) × n → ℂ_[p] :=
-    daggerForms (resolutionVectors w (b * k))
-  let M (k : ℕ) : Submodule embValRing (𝒮 V) := thetaMultiples V (μ k)
+    daggerForms (singleCoordDivVector w (b * k))
+  let M (k : ℕ) : Submodule embValRing (𝒮 V) := formsWithIntegralJetQuotient V (μ k)
     (conj (δ : ℂ) * (P.areaScale / P.cmPeriod)) (P.cmCurve.thetaProd (μ k) (fun _ ↦ k * k) ^ N)
   obtain ⟨m, hm, hf_mem⟩ : ∃ m : ℕ, p.Coprime m ∧ ∀ k : ℕ, k ≠ 0 → m ∣ k → f ∈ M k := by
     induction hf using Submodule.span_induction with
@@ -80,7 +80,7 @@ lemma exists_jetSeries_map_eq_thetaProd_pow_mul {δ : 𝓞 P.K} {N : ℕ} (hδ_n
       rw [(V.finHeisenbergOp x).map_smul_of_tower, finHeisenbergOp_rho_eq_smul (p := p)]
       refine (M k).smul_mem (a j) ((M k).smul_mem c ?_)
       rw [← (hγ j).1]
-      exact mem_thetaMultiples_of_jetSeries_eq_prod hδ_ne hN hk
+      exact mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod hδ_ne hN hk
         (fun i ↦ mul_neg_sum_mul_conj_mem_cmCurve_lattice
           (h_denominator (j, i.2)) (hw_int i.1) hb_ne h_dvd)
         (h_exp.jetSeries_eq_prod (γ j) (conj δ))
@@ -93,9 +93,9 @@ lemma exists_jetSeries_map_eq_thetaProd_pow_mul {δ : 𝓞 P.K} {N : ℕ} (hδ_n
       exact hg.imp fun m ⟨hm, hg⟩ ↦ ⟨hm, fun k hk h_dvd ↦ (M k).smul_mem c (hg k hk h_dvd)⟩
   have hm_ne : m ≠ 0 := ne_zero_of_prime_coprime hm
   -- Membership of `f` in `M m` is the asserted factorization for the resolution `w / (b m)`.
-  exact ⟨I × n, inferInstance, resolutionVectors w (b * m), fun _ ↦ m * m,
+  exact ⟨I × n, inferInstance, singleCoordDivVector w (b * m), fun _ ↦ m * m,
     h_exp.isTightFrame.isResolution hb_ne hm_ne,
-    finiteImage_resolutionVectors_mem hw_int (hb.mul_right hm), hf_mem m hm_ne dvd_rfl⟩
+    finiteImage_singleCoordDivVector_mem hw_int (hb.mul_right hm), hf_mem m hm_ne dvd_rfl⟩
 
 end Factorization
 

@@ -1,13 +1,14 @@
 module
 
-public import New.NumberTheory.PrimeSums.PrimeLossBounds
+public import New.UpperBound.Divisibility.PrimeLossTotals
 
 /-!
 # Support and rounding of the integral gains
 
-For `g_p = ⌊gain p - allowedLoss p⌋`, the sum of `g_p log p` over the small non-split primes
-and the level prime differs from the unrounded gain by at most `errorUnit + b` in the direction
-needed for the main inequality. The exponent is zero at every other prime.
+The integer gain `g_p = ⌊gain p - allowedLoss p⌋` can be nonzero at the small nonsplit primes
+and the level prime. The logarithmically weighted sum of `gain p - g_p` is at most
+`errorUnit + b`. At the level prime `N`, the unrounded gain vanishes, so the difference
+there accounts for the level loss and rounding.
 -/
 
 @[expose] public section
@@ -20,7 +21,7 @@ open Real Finset
 
 variable {P : Parameters} (D : Data P)
 
-/-- The integral gain exponent vanishes outside its finite set of primes. -/
+/-- The integer gain exponent is zero outside the small nonsplit primes and the level prime. -/
 lemma gainExponent_eq_zero_of_notMem (p : ℕ) [Fact p.Prime]
     (hp : p ∉ D.smallNonsplitPrimes ∪ {D.N}) : D.gainExponent p = 0 := by
   obtain ⟨h_notMem, hN⟩ := (notMem_union.mp hp)
@@ -28,8 +29,9 @@ lemma gainExponent_eq_zero_of_notMem (p : ℕ) [Fact p.Prime]
     chiK_eq_one_or_le_of_notMem_smallNonsplitPrimes h_notMem
   simp [gainExponent, D.gain_eq_zero h_cases, D.divisibilityError_eq_zero (by simpa using hN) h_cases]
 
-/-- The summed gains before rounding exceed the summed integral gains by at most
-`errorUnit + b`, including any loss at the level prime. -/
+/-- Weight the unrounded gains and integer gain exponents by `log p`. The difference
+of the two sums is at most `D.errorUnit + D.b`. The integer sum includes the level prime,
+where the unrounded gain is zero. -/
 lemma sum_gain_mul_log_sub_sum_gainExponent_mul_log_le :
     (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) -
       (∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, (D.gainExponent p : ℝ) * log p) ≤
@@ -39,7 +41,7 @@ lemma sum_gain_mul_log_sub_sum_gainExponent_mul_log_le :
       ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, D.gain p * log p := by
     refine sum_subset subset_union_left fun p hp hp_notMem ↦ ?_
     rw [mem_singleton.1 ((mem_union.1 hp).resolve_left hp_notMem),
-      D.gain_eq_zero (.inr D.le_of_hasLogBound), zero_mul]
+      D.gain_eq_zero (.inl (Parameters.chiK_eq_one_of_modEq_one D.N_modEq_one)), zero_mul]
   rw [h_gain, ← sum_sub_distrib]
   calc
     _ = ∑ p ∈ D.smallNonsplitPrimes ∪ {D.N}, (D.gain p - D.gainExponent p) * log p := by

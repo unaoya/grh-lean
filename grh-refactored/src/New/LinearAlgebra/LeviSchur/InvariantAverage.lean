@@ -43,7 +43,7 @@ Notions from other files:
 * `New.fockPairing`: the bilinear form on polynomials for which monomials are orthogonal and
   `⟨x ^ α, x ^ α⟩ = α!`.
 
-The average serves the map `Av` of `New.HeckeColength.Averaging.AveragingMap`.
+The average serves the map `Av` of `KeyTheorems.HeckeColength.Averaging.AveragingMap`.
 
 ## Relation to the literature
 

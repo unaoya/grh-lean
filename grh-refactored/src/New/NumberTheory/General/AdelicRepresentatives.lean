@@ -13,7 +13,8 @@ namespace New
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- Use the integral basis already furnished by Mathlib, numbering it inside a proof. -/
+/-- To prove `Q`, it suffices to prove it from any `Fin k`-indexed integral basis.
+Mathlib's integral basis supplies such a basis after reindexing inside the proof. -/
 lemma withNumberedIntegralBasis {Q : Prop}
     (h : ∀ k, Module.Basis (Fin k) ℤ (𝓞 E) → Q) : Q := by
   classical
@@ -22,35 +23,33 @@ lemma withNumberedIntegralBasis {Q : Prop}
   exact Trunc.induction_on (Fintype.truncEquivFin I) fun order ↦
     h _ ((RingOfIntegers.basis E).reindex order)
 
-/-- Scale an integral residue representative to the specified integer modulus. -/
+/-- The representative modulo `N` is `N * a`, where `a` represents `N⁻¹ * x` modulo `Ô E`. -/
 noncomputable def finAdeleRepresentativeModulo {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (N : ℕ) (x : 𝔸f E) : E :=
   N * finAdeleResidueRepresentative basis (algebraMap E (𝔸f E) ((N : E)⁻¹) * x)
 
-/-- The integral error of the scaled residue representative. -/
+/-- The error is `a - N⁻¹ * x`, where `a` represents `N⁻¹ * x` modulo `Ô E`. -/
 noncomputable def finAdeleRepresentativeError {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (N : ℕ) (x : 𝔸f E) : 𝔸f E :=
   let z := algebraMap E (𝔸f E) ((N : E)⁻¹) * x
   algebraMap E (𝔸f E) (finAdeleResidueRepresentative basis z) - z
 
-/-- The error is integral and multiplying by the modulus recovers the difference. -/
+/-- The error `a - N⁻¹ * x` is integral. Multiplying it by the nonzero modulus `N` gives
+the difference between the scaled representative and `x`. -/
 lemma finAdeleRepresentativeModulo_spec {k N : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (hN : N ≠ 0) (x : 𝔸f E) :
     finAdeleRepresentativeError basis N x ∈ Ô E ∧
       algebraMap E (𝔸f E) (finAdeleRepresentativeModulo basis N x) - x =
         (N : 𝔸f E) * finAdeleRepresentativeError basis N x := by
-  let z := algebraMap E (𝔸f E) ((N : E)⁻¹) * x
-  let a := finAdeleResidueRepresentative basis z
-  have h_scale : (N : 𝔸f E) * z = x := by
-    rw [show z = algebraMap E (𝔸f E) ((N : E)⁻¹) * x from rfl,
-      ← mul_assoc, ← map_natCast (algebraMap E (𝔸f E)) N, ← map_mul,
+  have h_scale : (N : 𝔸f E) * (algebraMap E (𝔸f E) ((N : E)⁻¹) * x) = x := by
+    rw [← mul_assoc, ← map_natCast (algebraMap E (𝔸f E)) N, ← map_mul,
       mul_inv_cancel₀ (Nat.cast_ne_zero.2 hN), map_one, one_mul]
   constructor
-  · change algebraMap E (𝔸f E) a - z ∈ Ô E
+  · unfold finAdeleRepresentativeError
     rw [← neg_sub]
-    exact neg_mem (finAdeleResidueRepresentative_spec basis z)
-  · change algebraMap E (𝔸f E) ((N : E) * a) - x = (N : 𝔸f E) * (algebraMap E (𝔸f E) a - z)
-    rw [mul_sub, h_scale, map_mul, map_natCast]
+    exact neg_mem (finAdeleResidueRepresentative_spec basis _)
+  · simp only [finAdeleRepresentativeError, finAdeleRepresentativeModulo,
+      map_mul, map_natCast, mul_sub, h_scale]
 
 /-- If the translated integral multiples modulo `N` lie in `U`, then the coordinatewise
 representative modulo `N`, embedded into the finite adeles, lies in `U`. -/

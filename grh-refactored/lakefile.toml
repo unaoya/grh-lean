@@ -1,6 +1,6 @@
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["Lib", "New", "Main"]
+defaultTargets = ["Lib", "New", "NumberTheory", "Representations", "KeyTheorems", "Main"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -22,6 +22,18 @@ globs = ["Lib.+"]
 [[lean_lib]]
 name = "New"
 globs = ["New.+"]
+
+[[lean_lib]]
+name = "NumberTheory"
+globs = ["NumberTheory.+"]
+
+[[lean_lib]]
+name = "Representations"
+globs = ["Representations.+"]
+
+[[lean_lib]]
+name = "KeyTheorems"
+globs = ["KeyTheorems.+"]
 
 [[lean_lib]]
 name = "Main"

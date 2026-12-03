@@ -1,8 +1,8 @@
 module
 
 public import Lib.Adelic.TraceFormula.TestFunction
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
-public import Lib.General.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Green.TauFunctions
 
 /-!
 # An irreducible label in a tuple gives a cuspidal test function
@@ -31,10 +31,12 @@ Notions from other files:
 ## Relation to the literature
 
 The finite-field input is part of Green's theory of the characters of `GL_n(F_q)`; see
-`Lib.LocalGL.Green.TauFunctions`.
+`Representations.FiniteGL.Green.TauFunctions`.
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 open NumberField MonoidAlgebra Matrix Multiplicative Finset Polynomial
 

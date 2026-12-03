@@ -43,6 +43,8 @@ Known; see `Lib.Weil.DualPair.KernelDecay` for sources.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 /-!

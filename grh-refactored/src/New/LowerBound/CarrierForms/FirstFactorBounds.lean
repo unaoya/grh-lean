@@ -170,7 +170,7 @@ lemma leftSideSeriesScale_spec (bases : D.ShortRowBases)
     (FirstFactorIndex j)
   have hb : (firstFactorChar ϑ j).HasWeight (firstFactorCharExp j + -D.liftWeight j ·)
     (D.liftTamePart ϑ j) :=
-    inferInstance
+    firstFactorChar_hasWeight ϑ j
   have hb' : b'.HasWeight _ (D.liftTamePart ϑ j)⁻¹ := hb.inv.mul_upsilonU1_pow _
   let Ψ : Matrix (FirstFactorIndex j) (Fin j) 𝔪.ResidueRing → ℂ := fun x ↦
     (conj ∘ Pi.single (inclMatrix 𝔪.ResidueRing (inl ∘ inr ∘ inl)) 1) (𝔪.normNegOne • x)

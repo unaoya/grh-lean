@@ -3,8 +3,8 @@ module
 public import New.LowerBound.RegularFamily.LevelGroupOrders
 public import Lib.ClassField.Places.LargeResidueField
 public import New.LowerBound.RegularFamily.LocalExponents
-public import New.GoodTwists.Selmer.AuxiliaryTwists
-public import New.GoodTwists.Selmer.DivisibleTwists
+public import KeyTheorems.GoodTwists.Selmer.AuxiliaryTwists
+public import KeyTheorems.GoodTwists.Selmer.DivisibleTwists
 public import New.LowerBound.RegularFamily.Twisting.LValueSystems
 public import New.LowerBound.RegularFamily.Twisting.MainSummands
 
@@ -15,18 +15,18 @@ The general twisting theorem is applied to the Selmer data of finitely many repr
 main-summand type and to the Stickelberger systems of the ramified pairs, and the Galois character
 it gives is read as the `p`-adic avatar of a tame character.
 
-* `New.Selmer.SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe`: a bound for the twisted
+* `GoodTwists.Selmer.SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe`: a bound for the twisted
   Selmer group of a datum bounds the crystalline Selmer group of the twisted representation.
 * `New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe`: one tame character whose first `D.m`
   powers have small ramification, short Selmer groups on the main summands, and ratios of `L`-values
   of small valuation.
 
 Notions from other files:
-* `New.Selmer.HasDivisibleSelmerLengthLe`: a bound for the length of the Selmer group of a twisted
+* `GoodTwists.Selmer.HasDivisibleSelmerLengthLe`: a bound for the length of the Selmer group of a twisted
   representation with coefficients in `Frac(O) / O`.
-* `New.Selmer.IsConjSelfDualWithInertiaBounds`: the hypotheses on an `p`-adic representation of the Galois group
+* `GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds`: the hypotheses on an `p`-adic representation of the Galois group
   of `D.E` under which its Selmer groups are estimated.
-* `New.Selmer.SelmerDatum`: a lattice `T` with Galois action, local conditions and an inertial
+* `GoodTwists.Selmer.SelmerDatum`: a lattice `T` with Galois action, local conditions and an inertial
   element that acts by a scalar.
 * `twistRamificationAllowance`, `twistedSelmerLengthBound`, and `inverseRatioValuationBound`:
   the geometric, Selmer length and inverse-ratio allowances at each prime.
@@ -47,7 +47,10 @@ Horizontal p-adic L-functions, 2023; Hida, Non-vanishing modulo p of Hecke L-val
 
 @[expose] public section
 
+open GoodTwists
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open Filter Real
 

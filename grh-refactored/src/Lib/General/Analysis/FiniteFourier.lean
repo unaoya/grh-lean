@@ -23,7 +23,7 @@ character `ψ` (no multiple `ψ (r * ·)` with `r ≠ 0` is trivial).
 
 ## Relation to the literature
 
-Known; see `Lib.Weil.TameGaussSum` for sources.
+Known; see `KeyTheorems.Exchange.Weil.TameGaussSum` for sources.
 -/
 
 @[expose] public section

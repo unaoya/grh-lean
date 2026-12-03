@@ -12,6 +12,10 @@ public import New.LowerBound.HeckeValues.MainPairReciprocal
 
 @[expose] public section
 
+open GoodTwists
+
+open ProductFormula
+
 namespace New.Data
 
 open Matrix NumberField Function ComplexConjugate IsAlgClosed Module Real Finset DescentPair Rows
@@ -40,9 +44,8 @@ lemma normDet_sq_mul_det_compression {U V : Type}
   rw [h_comp, det_comp, LinearMap.det_conj, ← normDet_sq, RCLike.ofReal_pow]
   rfl
 
-/-- A determinant is the product of the eigenvalues. So if `‖f α‖ ≤ B` for every eigenvalue `α` of
-`u` (`h_eigen`), then `‖f u.det‖ ≤ B ^ finrank ℂ L`, for the ring map `f : ℂ →+* K` into a normed
-field. -/
+/-- If every eigenvalue `α` of `u` satisfies `‖f α‖ ≤ B`, then `‖f u.det‖ ≤ B ^ finrank ℂ L`.
+The determinant is the product of the roots of the characteristic polynomial, with multiplicity. -/
 lemma norm_map_det_le_pow {K L : Type} [NormedField K] [AddCommGroup L] [Module ℂ L]
     [Module.Finite ℂ L] (f : ℂ →+* K) (u : End ℂ L) {B : ℝ}
     (h_eigen : ∀ (α : ℂ) (z : L), u.HasEigenvector α z → ‖f α‖ ≤ B) :
@@ -138,7 +141,7 @@ section Operator
 
 variable {P : Parameters} {D : Data P}
 
-/-- Pull the untwisted comparison operator back along the good lift. -/
+/-- The untwisted pullback is `Θ₁.adjoint ∘ₗ U 1 ∘ₗ Θ₁`, where `Θ₁ = D.goodLift 1 j`. -/
 noncomputable def untwistedComparison (j : D.LiftIndex)
     (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV) : End ℂ (D.GoodForm (D.spaceW j)) :=
   (D.goodLift (1 : D.Twist) j).adjoint ∘ₗ U 1 ∘ₗ D.goodLift (1 : D.Twist) j
@@ -180,8 +183,8 @@ noncomputable def comparisonOp (bases : D.ShortRowBases) (j : D.LiftIndex) (L : 
   (D.chosenGroupOrder * hookNumberMinus j ^ 2 : ℂ) •
     glue (bases := bases) j ϑ L ∘ₗ (glue (bases := bases) j ϑ L).adjoint
 
-/-- The ratio of Hecke products is the inverse ratio of the squared norms of the supplied
-third-exchange coefficients. -/
+/-- The normalized Hecke product is `heckeValueProd j ϑ / heckeValueProd j 1 = ‖c 1‖² / ‖c ϑ‖²`.
+Here `c` is the supplied third-exchange coefficient and `c 1 ≠ 0`. -/
 lemma heckeValueProd_div_eq (j : D.LiftIndex) (ϑ : D.Twist) {C : ℂ} {c : D.Twist → ℂ}
     (h_norm : ∀ ϑ : D.Twist, (‖c ϑ‖ : ℂ) ^ 2 = C / heckeValueProd j ϑ)
     (h_one : c 1 ≠ 0) :
@@ -264,7 +267,8 @@ abbrev TightFrameIndex (j : D.LiftIndex) : Type :=
     ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus
 
 open scoped Classical in
-/-- The integer frame moved by the conjugate action of the inverse rational unitary point. -/
+/-- For the integer frame vector `v` of `T`, the moved vector is
+`star (weightRep κ 0 γ⁻¹ (star v))`, where `κ = (untwistedDescentPair j).colsMinus`. -/
 noncomputable def movedTightFrameVector (j : D.LiftIndex)
     (γ : U (stdSpace D.E D.SecondFactorIndex).J)
     (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus) :
@@ -277,8 +281,8 @@ field `D.E` of the data `D`, with basis `D.SecondFactorIndex`. Let `γ` be an el
 unitary group `U (stdSpace D.E D.SecondFactorIndex).J`. Let
 `μ⁻ = (untwistedDescentPair j).colsMinus` be the family of Young diagrams, one at each infinite
 place and given by its column counts. The group acts by `weightRep μ⁻ 0` on coordinate vectors
-indexed by the standard fillings `WeylIndex` of `μ⁻`. There is a tight frame of such vectors `η T`,
-one for each filling `T` of `μ⁻` with increasing columns (`ColumnFilling`): (a)
+indexed by the standard fillings `WeylIndex` of `μ⁻`. The vectors `η T = movedTightFrameVector j γ T`
+form a tight frame indexed by fillings `T` of `μ⁻` with increasing columns (`ColumnFilling`). They satisfy (a)
 `∑ T, ⟨η T, ξ⟩ η T = hk² ξ` for all `ξ`, where `hk = hookNumberMinus j` is the hook number of `μ⁻`
 and `⟨·, ·⟩ = gramForm` is the Hermitian form of the integer Gram matrix; (b) `γ` takes the complex
 conjugate of each `η T` to an integer vector; (c) each has squared norm (`weylNormSq`, for that
@@ -295,7 +299,7 @@ lemma movedTightFrameVector_spec (j : D.LiftIndex)
       ∀ (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus)
         (σ : ℂ ≃+* ℂ),
         weylNormSq (σ ∘ η T) ≤ (hookNumberMinus j : ℝ) ^ 2 := by
-  -- Move the integral frame of `exists_tightFrame` by the unitary map `ξ ↦ star (γ⁻¹ (star ξ))`.
+  -- Move the integral frame of `GL.tightFrameVector` by the unitary map `ξ ↦ star (γ⁻¹ (star ξ))`.
   classical
   let W : Type := WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℂ
   let η := GL.tightFrameVector (n := fun _ ↦ D.SecondFactorIndex)
@@ -312,6 +316,10 @@ lemma movedTightFrameVector_spec (j : D.LiftIndex)
       map_add' ξ ξ' := by rw [star_add, map_add, star_add]
       map_smul' := by simp }
   have h_inv (δ : U (stdSpace D.E D.SecondFactorIndex).J) (ξ : W) : u δ⁻¹ (u δ ξ) = ξ := by simp [u]
+  have h_move (T : ColumnFilling (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus) :
+      movedTightFrameVector j γ T = u γ⁻¹ (Int.cast ∘ η T) := rfl
+  dsimp only
+  simp only [h_move]
   refine ⟨fun ξ ↦ ?_, fun T ↦ ?_, fun T σ ↦ ?_⟩
   · have h_unitary (ξ' : W) : gramForm (u γ⁻¹ ξ') ξ = gramForm ξ' (u γ ξ) := by
       have h_conj : gramForm (u γ⁻¹ ξ') (u γ⁻¹ (u γ ξ)) =
@@ -322,27 +330,26 @@ lemma movedTightFrameVector_spec (j : D.LiftIndex)
       _ = u γ⁻¹ (∑ T, gramForm (Int.cast ∘ η T) (u γ ξ) • Int.cast ∘ η T) := by simp [h_unitary]
       _ = (hookNumberMinus j : ℂ) ^ 2 • ξ := by rw [h_frame, map_smul, h_inv]
   · have h_real : star (Int.cast ∘ η T : W) = Int.cast ∘ η T := funext fun _ ↦ by simp
-    change ρ γ (star (u γ⁻¹ (Int.cast ∘ η T))) = Int.cast ∘ η T
     simp [u, ρ, h_real]
+    rfl
   · -- After `σ` the map `u` is still unitary, and `σ` fixes the integer vector `ξ`.
     let ξ : W := Int.cast ∘ η T
     have h_fix : σ ∘ ξ = ξ := funext fun i ↦ map_intCast σ (η T i)
     have h_value : (weylNormSq (σ ∘ u γ⁻¹ ξ) : ℂ) = weylNormSq (σ ∘ star (star ξ)) := by
       rw [coe_weylNormSq, coe_weylNormSq]
       exact gramForm_map_weightRep (e := 0) (σ.toRingHom.comp conj) γ⁻¹ (star ξ) (star ξ)
-    change weylNormSq (σ ∘ u γ⁻¹ ξ) ≤ _
     rw [star_star, h_fix] at h_value
     exact (Complex.ofReal_injective h_value).le.trans (h_norm T)
 
 open scoped Classical in
-/-- The moved frame vector at the designated component of a form tuple, and zero elsewhere. -/
+/-- The tuple is `Pi.single a.1 (movedTightFrameVector j (δ a.1.2) a.2)` with the `ℓ²` norm. -/
 noncomputable def tightFrameFormTuple (j : D.LiftIndex)
     (δ : D.SecondFactorClasses → U (stdSpace D.E D.SecondFactorIndex).J)
     (a : TightFrameIndex j) : FormTuple j :=
   .toLp 2 (Pi.single a.1 (movedTightFrameVector j (δ a.1.2) a.2))
 
 open scoped Classical in
-/-- The integral coordinates of the transported tuple are supported at its designated component. -/
+/-- The integral coordinates at `b = a.1` are `GL.tightFrameVector a.2`. Every other component is zero. -/
 noncomputable def tightFrameIntegralCoords (j : D.LiftIndex) (a : TightFrameIndex j)
     (b : ChoiceIndex j × D.SecondFactorClasses) :
     WeylIndex D.SecondFactorIndex (untwistedDescentPair j).colsMinus → ℤ :=
@@ -353,8 +360,8 @@ its values at the classes `c` in `D.SecondFactorClasses`, the double cosets of `
 rational points and a principal congruence subgroup. The values are coordinate vectors, indexed by
 standard fillings (`WeylIndex`), of the representation `weightRep` whose weight is the family of
 Young diagrams `μ⁻ = (untwistedDescentPair j).colsMinus`. Let `δ c` be an element of the rational
-unitary group of `V°` for each class `c`. There are tuples `f a`, for `a` in `TightFrameIndex j`,
-with (a) `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all `ζ`, where `hk` is the hook number of `μ⁻`; (b) `δ c`
+unitary group of `V°` for each class `c`. For `f a = tightFrameFormTuple j δ a`, with `a` in
+`TightFrameIndex j`, we have (a) `∑ a, ⟨f a, ζ⟩ f a = hk² ζ` for all `ζ`, where `hk` is the hook number of `μ⁻`; (b) `δ c`
 takes the complex conjugate of the value of `f a` at `(i, c)` to an integer vector; (c) squared norm
 (`formTupleNormSq`) at most `hk²` at every automorphism of `ℂ`. -/
 lemma tightFrameFormTuple_spec (j : D.LiftIndex)
@@ -635,7 +642,8 @@ noncomputable def liftCompression {j : D.LiftIndex}
 
 section Comparison
 
-/-- Determinant of the untwisted pullback. -/
+/-- The determinant on the space of good forms is `det (Θ₁.adjoint ∘ₗ U 1 ∘ₗ Θ₁)`, for the
+untwisted good lift `Θ₁ = D.goodLift 1 j`. -/
 noncomputable def comparisonDet (j : D.LiftIndex)
     (U : ∀ ϑ : D.Twist, End ℂ (D.descentPair ϑ j).FormV) : ℂ :=
   (untwistedComparison j U).det

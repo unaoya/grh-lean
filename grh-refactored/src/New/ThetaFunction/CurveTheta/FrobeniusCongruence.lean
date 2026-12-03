@@ -29,7 +29,7 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.CMLattice.thetaFrobeniusRemainder_spec`: at a non-split prime `p` the
+* `New.CMLattice.thetaRescaleQuotientSubOneDivPrime_spec`: at a non-split prime `p` the
   quotient `θ(π_p z) / θ(z) ^ q_p` is `1` modulo `π_p` in `𝒪[[y]]`.
 * `New.CMLattice.negLogThetaFrobeniusQuotient_spec`: `q_p g(z) - g(π_p z) ∈ π_p 𝒪[[y]]` for
   `g = -log θ`.
@@ -81,12 +81,18 @@ lemma rescaledThetaPolynomial_spec (hp : chiK d p ≠ 1) :
   let R := (C.sectionPolynomials (primeNorm d p) f).1
   have hR : C.IsIntegralEvenExpansion (primeNorm d p) f R :=
     C.sectionPolynomials_integralEvenExpansion h_mem h_int h_even
-  change 2 * (R.map ιₚ).natDegree < _ ∧ _ = _ * (R.map ιₚ).aeval _
   refine ⟨?_, ?_⟩
-  · obtain ⟨k, hk⟩ : Odd (primeNorm d p) := odd_primeNorm hp
-    have h_deg : 2 * R.natDegree ≤ primeNorm d p := hR.two_mul_natDegree_le
-    grind [Polynomial.natDegree_map]
-  · rw [← hR.taylorVia_eq, taylorVia, taylorVia, taylorAtZero_comp_mul, rescale_map]
+  · calc
+      2 * C.rescaledThetaPolynomial.natDegree = 2 * (R.map ιₚ).natDegree := rfl
+      _ < primeNorm d p := by
+        obtain ⟨k, hk⟩ : Odd (primeNorm d p) := odd_primeNorm hp
+        have h_deg : 2 * R.natDegree ≤ primeNorm d p := hR.two_mul_natDegree_le
+        grind [Polynomial.natDegree_map]
+  · calc
+      _ = taylorVia ιₚ f := by
+        dsimp only [f]
+        rw [taylorVia, taylorVia, taylorAtZero_comp_mul, rescale_map]
+      _ = _ := hR.taylorVia_eq
 
 omit [PrimeSevenModEight d] in
 /-- If `g = -log θ` and `x` is the translated Weierstrass coordinate, then
@@ -147,23 +153,25 @@ lemma norm_coeff_smul_negLogTheta_sub_rescale_le (hp : chiK d p ≠ 1) {n : ℕ}
       _ = ‖π‖ * (‖π‖ * ‖coeff (k + 2) C.negLogTheta‖) := by ring
       _ ≤ ‖π‖ := mul_le_of_le_one_right (norm_nonneg π) h_bound
 
-/-- The correction term `(R(x(z)) - 1) / π_p` in the theta Frobenius congruence. -/
-noncomputable def thetaFrobeniusRemainder : ℂ_[p]⟦X⟧ :=
+/-- The rescaled theta quotient `R(x(z))` minus one, divided by `π_p`.
+The former name `thetaFrobeniusRemainder` named the correction term in the theta Frobenius
+congruence. -/
+noncomputable def thetaRescaleQuotientSubOneDivPrime : ℂ_[p]⟦X⟧ :=
   (ιₚ (piPrime d p))⁻¹ • (C.rescaledThetaPolynomial - 1).aeval (taylorVia ιₚ C.translatedX)
 
 /-- Multiplication by `π_p` recovers `R(x(z)) - 1` from the correction term. -/
-lemma smul_thetaFrobeniusRemainder :
-    ιₚ (piPrime d p) • C.thetaFrobeniusRemainder =
+lemma smul_thetaRescaleQuotientSubOneDivPrime :
+    ιₚ (piPrime d p) • C.thetaRescaleQuotientSubOneDivPrime =
       (C.rescaledThetaPolynomial - 1).aeval (taylorVia ιₚ C.translatedX) := by
-  rw [thetaFrobeniusRemainder, smul_inv_smul₀ ((map_ne_zero ιₚ).2 (piPrime_ne_zero d))]
+  rw [thetaRescaleQuotientSubOneDivPrime, smul_inv_smul₀ ((map_ne_zero ιₚ).2 (piPrime_ne_zero d))]
 
 /-- At a non-split prime the correction term `H` is integral and
 `θ(π_p z) = θ(z)^q_p (1 + π_p H)`. -/
-lemma thetaFrobeniusRemainder_spec (hp : chiK d p ≠ 1) :
-    C.thetaFrobeniusRemainder ∈ C.integralSeriesRing ∧
+lemma thetaRescaleQuotientSubOneDivPrime_spec (hp : chiK d p ≠ 1) :
+    C.thetaRescaleQuotientSubOneDivPrime ∈ C.integralSeriesRing ∧
       rescale (ιₚ (piPrime d p)) (taylorVia ιₚ C.θ) =
         taylorVia ιₚ C.θ ^ primeNorm d p *
-          (1 + ιₚ (piPrime d p) • C.thetaFrobeniusRemainder) := by
+          (1 + ιₚ (piPrime d p) • C.thetaRescaleQuotientSubOneDivPrime) := by
   set π : ℂ_[p] := ιₚ (piPrime d p)
   set x : ℂ_[p]⟦X⟧ := taylorVia ιₚ C.translatedX
   let R := C.rescaledThetaPolynomial
@@ -188,7 +196,8 @@ lemma thetaFrobeniusRemainder_spec (hp : chiK d p ≠ 1) :
     refine C.isSeriesGenerator_translatedY.smul_mem ?_ (pow_mem hx i)
     rw [norm_mul, norm_inv]
     exact inv_mul_le_one_of_le₀ (h_dvd i (by grind)) (norm_nonneg π)
-  · simpa only [π, C.smul_thetaFrobeniusRemainder, map_sub, map_one, add_sub_cancel] using hR
+  · simpa only [π, C.smul_thetaRescaleQuotientSubOneDivPrime, map_sub, map_one, add_sub_cancel]
+      using hR
 
 /-- The quotient `(q_p g(z) - g(π_p z)) / π_p` for the negative logarithm `g = -log θ`. -/
 noncomputable def negLogThetaFrobeniusQuotient : ℂ_[p]⟦X⟧ :=
@@ -201,8 +210,8 @@ lemma negLogThetaFrobeniusQuotient_spec (hp : chiK d p ≠ 1) :
       (primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale (ιₚ (piPrime d p)) C.negLogTheta =
         ιₚ (piPrime d p) • C.negLogThetaFrobeniusQuotient := by
   set π : ℂ_[p] := ιₚ (piPrime d p)
-  let H := C.thetaFrobeniusRemainder
-  obtain ⟨hH, h_eq⟩ := C.thetaFrobeniusRemainder_spec hp
+  let H := C.thetaRescaleQuotientSubOneDivPrime
+  obtain ⟨hH, h_eq⟩ := C.thetaRescaleQuotientSubOneDivPrime_spec hp
   have hπ : π ≠ 0 := (map_ne_zero ιₚ).2 (piPrime_ne_zero d)
   let G := C.negLogThetaFrobeniusQuotient
   have hG : π • G = (primeNorm d p : ℂ_[p]) • C.negLogTheta - rescale π C.negLogTheta :=

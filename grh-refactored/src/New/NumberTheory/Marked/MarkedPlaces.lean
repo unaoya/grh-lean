@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Places.InducedPlaces
-public import New.NumberTheory.General.FrobeniusCycles
+public import KeyTheorems.HeckeColength.Setting.FrobeniusCycles
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Field.PrimeDecomposition
@@ -19,6 +19,8 @@ conjugate pair of primes induced by an a-place.
 -/
 
 @[expose] public section
+
+open HeckeColength
 
 noncomputable section
 
@@ -575,16 +577,15 @@ lemma IsMarked.markedHalfDegree_spec (hΛ : D.IsMarked Λ) {l : FinPlace D.E} (h
   refine ⟨?_, h_order.ge.trans orderOf_le_card_univ⟩
   simp [q_eq_pow_lcm_of_inert (hΛ.natCast_mem_asIdeal hl) hΛ.isExceptional.1, h_order, pow_mul']
 
-/-- Let `Λ` be a marked set of primes of `E` above the exceptional non-split prime `p < x₁`: it is
-disjoint from its conjugate and each of its primes is induced by an a-place. Let
-`A_l = heckeScalingExponent l`, which is `a` times the number of a-places that induce `l`,
-`j_p = collisionExponent p = ⌈2 m f a / p⌉`, `m` the number of lifts and `f` the number of infinite
-places of `E`. Then `m` times the sum over `l ∈ Λ` of `12 A_l / (m p) + j_p / (m ^ 2 f)`, the
-colength exponent per dimension of the scaled Hecke operator at `l`, is at most `loss p`, which is
-`f a (log b)² / p`, times `m` if `p ≡ ±1` modulo `m`. -/
-lemma IsMarked.mul_sum_heckeScalingExponent_le_loss (hΛ : D.IsMarked Λ) :
-    D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
-      1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ) ≤ D.loss p := by
+/-- The colength exponent per dimension of the marked Hecke product across all `m` lifts. -/
+def markedColengthLoss (Λ : Finset (FinPlace D.E)) : ℝ :=
+  D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
+    1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ)
+
+/-- Bounding the marked colength uses the total scaled row count and the ceiling in the
+collision exponent. -/
+lemma IsMarked.markedColengthLoss_le (hΛ : D.IsMarked Λ) :
+    D.markedColengthLoss Λ ≤ (14 * D.f * D.a + p / D.m) / p := by
   have hp_pos : (0 : ℝ) < p := mod_cast hp.1.pos
   have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
   have hf_pos : (0 : ℝ) < D.f := HasLogBound.pos D
@@ -594,11 +595,6 @@ lemma IsMarked.mul_sum_heckeScalingExponent_le_loss (hΛ : D.IsMarked Λ) :
   have h_exponent : (D.collisionExponent p : ℝ) ≤ 2 * D.m * D.f * D.a / p + 1 := by
     rw [collisionExponent]
     exact (Nat.ceil_lt_add_one (by positivity)).le.trans_eq (by ring)
-  have h_size : (14 * D.f * D.a + p / D.m : ℝ) ≤ D.f * D.logB ^ 2 * D.a := by
-    -- The size of `p < x₁`, as an instance for `D.le_of_hasLogBound`.
-    have hp_size : D.HasLogUpper p D.logX₁ :=
-      D.hasLogUpper_of_le_of_nonneg hΛ.isSmallNonsplit.1.le p.cast_nonneg
-    exact D.le_of_hasLogBound
   calc D.m * ∑ l ∈ Λ, (12 * D.heckeScalingExponent l / (D.m * p) +
           1 / (D.m ^ 2 * D.f) * D.collisionExponent p : ℝ)
       = D.m * (12 * (∑ l ∈ Λ, heckeScalingExponent l : ℕ) / (D.m * p) +
@@ -611,8 +607,6 @@ lemma IsMarked.mul_sum_heckeScalingExponent_le_loss (hΛ : D.IsMarked Λ) :
     _ = (14 * D.f * D.a + p / D.m) / p := by
         push_cast
         field
-    _ ≤ D.f * D.logB ^ 2 * D.a / p := div_le_div_of_nonneg_right h_size hp_pos.le
-    _ ≤ D.loss p := (mul_div_assoc _ _ _).trans_le (D.le_loss p)
 
 /-! ### Collisions and full marks -/
 

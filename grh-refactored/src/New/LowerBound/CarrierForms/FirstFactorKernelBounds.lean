@@ -302,10 +302,10 @@ lemma weylNormSq_stdClassSum_stdClassSum_le {j : D.LiftIndex} {q n : ℕ} {H : �
   grw (transparency := default) [weylNormSq_comp_smul, (sqrt_le_iff.1 h_sum).2]
   exact firstFactorSize_sq_le_exp hq hn hn_le_M H_pos H_le φ
 
-/-- The vector `y` of weight `(untwistedDescentPair j).colsPlus` is integral at `h` away from the
-norm `ϑ.normQ` of Q (the product of the norms of the places in `ϑ.Q`), and has small conjugates if
-`ϑ.Q` is empty: the bound is exp(f m b log² b), for the number f = `D.f` of infinite places, the
-weight b = `D.b` and log b = `D.logB`. -/
+/-- For `y` of weight `κ = (untwistedDescentPair j).colsPlus`, the two bounds are
+`weylGauge κ 0 h y ≤ 1` at each prime coprime to `ϑ.normQ`, and
+`weylNormSq (φ ∘ y) ≤ exp (f * m * b * log b ^ 2)` at every automorphism `φ` when `ϑ.Q = ∅`.
+Here `f` is the number of infinite places and `b` is the weight parameter. -/
 structure IsIntegralAndSmall (ϑ : D.TameChar) (j : D.LiftIndex) (h : Gf D.E (FirstFactorIndex j))
     (y : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus → ℂ) : Prop where
   /-- `y` is `p`-integral at `h` for every prime `p` that does not divide `ϑ.normQ`. -/

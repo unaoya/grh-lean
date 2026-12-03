@@ -2,31 +2,31 @@
 
 生成：`study/tools/folder_backrefs.py`。機械の集計。並びは近似で、数は目安。宣言ごとの表は、同じ名前の `.tsv`。
 
-- フォルダ 18、宣言 17,237。並び（土台 → 上）：`Lib.Speed` < `Lib.Base` < `Lib.General` < `Lib.Adelic` < `Lib.ClassField` < `Lib.Weil` < `Lib.PadicHodge` < `Lib.Cohomology` < `Lib.LocalGL` < `Lib.DiscreteSeries` < `Lib.Shimura` < `Lib.GaloisRep` < `Lib.Analytic` < `Lib.CM` < `Lib.Cyclotomic` < `Lib.GLn` < `Lib.PadicComparison` < `Lib.SiegelWeil`
-- 逆向きの辺（下のフォルダが上のフォルダを使う）：1,819 本。逆向きに使われている宣言（的）：372 個。
-- 的を全部下ろすのに動かす宣言（合併）：2,384 個。
+- フォルダ 18、宣言 15,780。並び（土台 → 上）：`Lib.Speed` < `Lib.Base` < `Lib.General` < `Lib.Adelic` < `Lib.ClassField` < `Lib.Weil` < `Lib.PadicHodge` < `Lib.Cohomology` < `Lib.LocalGL` < `Lib.DiscreteSeries` < `Lib.Shimura` < `Lib.GaloisRep` < `Lib.Analytic` < `Lib.CM` < `Lib.Cyclotomic` < `Lib.GLn` < `Lib.PadicComparison` < `Lib.SiegelWeil`
+- 逆向きの辺（下のフォルダが上のフォルダを使う）：1,807 本。逆向きに使われている宣言（的）：365 個。
+- 的を全部下ろすのに動かす宣言（合併）：2,372 個。
 
 ## 一緒に動かす数ごとの、的の数
 
 | 一緒に動かす数 | 的 |
 |---|---:|
-| 1（そのまま下ろせる） | 61 |
-| 2〜5 | 119 |
-| 6〜20 | 98 |
+| 1（そのまま下ろせる） | 59 |
+| 2〜5 | 116 |
+| 6〜20 | 96 |
 | 21〜100 | 70 |
 | 101 以上 | 24 |
 
-## そのまま下ろせる的（一緒に動かす数が 1）：61 個
+## そのまま下ろせる的（一緒に動かす数が 1）：59 個
 
-- 動かす宣言 61 個。動かした後に残る逆向きの辺 1,382 本（76%）。
-- フォルダごと：Lib.DiscreteSeries 19、Lib.PadicComparison 19、Lib.ClassField 4、Lib.GaloisRep 4、Lib.LocalGL 3、Lib.Shimura 3、Lib.SiegelWeil 3、Lib.Cohomology 2、Lib.Weil 2、Lib.Adelic 1、Lib.GLn 1
-- ファイルごと（上位 15）：`Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality` 6、`Lib.PadicComparison.Descent.TestCategory` 6、`Lib.DiscreteSeries.HarishChandra.Parameters` 5、`Lib.LocalGL.HeckeGL` 3、`Lib.PadicComparison.Descent.PerfectAlgebras` 3、`Lib.PadicComparison.Descent.CohomologyBaseChange` 3、`Lib.PadicComparison.Duality.GoodPairs` 3、`Lib.Shimura.ComplexTheta.AppellHumbertData` 3、`Lib.ClassField.Places.Ideles` 2、`Lib.Cohomology.Etale.PadicTestAlgebras` 2、`Lib.DiscreteSeries.Haar.TotalMass` 2、`Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs` 2、`Lib.GaloisRep.Main.LocalConditions` 2、`Lib.PadicComparison.Completion` 2、`Lib.SiegelWeil.LineParabolics.LineTerms` 2
+- 動かす宣言 59 個。動かした後に残る逆向きの辺 1,373 本（76%）。
+- フォルダごと：Lib.DiscreteSeries 19、Lib.PadicComparison 19、Lib.ClassField 4、Lib.GaloisRep 4、Lib.LocalGL 3、Lib.Shimura 3、Lib.Cohomology 2、Lib.Weil 2、Lib.Adelic 1、Lib.GLn 1、Lib.SiegelWeil 1
+- ファイルごと（上位 15）：`Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality` 6、`Lib.PadicComparison.Descent.TestCategory` 6、`Lib.DiscreteSeries.HarishChandra.Parameters` 5、`Lib.LocalGL.HeckeGL` 3、`Lib.PadicComparison.Descent.PerfectAlgebras` 3、`Lib.PadicComparison.Descent.CohomologyBaseChange` 3、`Lib.PadicComparison.Duality.GoodPairs` 3、`Lib.Shimura.ComplexTheta.AppellHumbertData` 3、`Lib.ClassField.Places.Ideles` 2、`Lib.Cohomology.Etale.PadicTestAlgebras` 2、`Lib.DiscreteSeries.Haar.TotalMass` 2、`Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs` 2、`Lib.GaloisRep.Main.LocalConditions` 2、`Lib.PadicComparison.Completion` 2、`Lib.Weil.Unramified.SplitHecke` 2
 
-## 一緒に動かす数が 5 以下の的：180 個
+## 一緒に動かす数が 5 以下の的：175 個
 
-- 動かす宣言 223 個。動かした後に残る逆向きの辺 918 本（50%）。
-- フォルダごと：Lib.DiscreteSeries 58、Lib.PadicComparison 52、Lib.Shimura 16、Lib.ClassField 14、Lib.GaloisRep 11、Lib.SiegelWeil 11、Lib.LocalGL 6、Lib.GLn 5、Lib.Weil 4、Lib.Cohomology 2、Lib.Adelic 1
-- ファイルごと（上位 15）：`Lib.PadicComparison.Descent.TestCategory` 18、`Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality` 14、`Lib.Shimura.ComplexTheta.AppellHumbertData` 14、`Lib.DiscreteSeries.HarishChandra.Parameters` 13、`Lib.GaloisRep.Main.LocalConditions` 8、`Lib.PadicComparison.Descent.CohomologyBaseChange` 8、`Lib.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors` 7、`Lib.LocalGL.HeckeGL` 6、`Lib.PadicComparison.Completion` 6、`Lib.PadicComparison.Duality.GoodPairs` 5、`Lib.SiegelWeil.LineParabolics.LineTerms` 5、`Lib.SiegelWeil.RallisInner.Doubling` 5、`Lib.ClassField.HeckeCharacter.Basic` 4、`Lib.DiscreteSeries.OscillatorActions.FockDualPair` 4、`Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs` 4
+- 動かす宣言 216 個。動かした後に残る逆向きの辺 915 本（51%）。
+- フォルダごと：Lib.DiscreteSeries 58、Lib.PadicComparison 52、Lib.Shimura 16、Lib.ClassField 14、Lib.GaloisRep 11、Lib.LocalGL 6、Lib.SiegelWeil 6、Lib.GLn 5、Lib.Weil 4、Lib.Cohomology 2、Lib.Adelic 1
+- ファイルごと（上位 15）：`Lib.PadicComparison.Descent.TestCategory` 18、`Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality` 14、`Lib.Shimura.ComplexTheta.AppellHumbertData` 14、`Lib.DiscreteSeries.HarishChandra.Parameters` 13、`Lib.GaloisRep.Main.LocalConditions` 8、`Lib.PadicComparison.Descent.CohomologyBaseChange` 8、`Lib.DiscreteSeries.HighestWeightCoefficients.MaximalCompactMinors` 7、`Lib.LocalGL.HeckeGL` 6、`Lib.PadicComparison.Completion` 6、`Lib.PadicComparison.Duality.GoodPairs` 5、`Lib.SiegelWeil.RallisInner.Doubling` 5、`Lib.ClassField.HeckeCharacter.Basic` 4、`Lib.DiscreteSeries.OscillatorActions.FockDualPair` 4、`Lib.DiscreteSeries.UnitaryLieActions.RepresentationsAndCasimirs` 4、`Lib.DiscreteSeries.UnitaryLieActions.RightDerivatives` 4
 
 ## 逆向きの依存の多いフォルダの組
 
@@ -43,7 +43,6 @@
 | `Lib.Weil` | `Lib.LocalGL` | 11 | 3 | 3 |
 | `Lib.Shimura` | `Lib.GaloisRep` | 10 | 2 | 6 |
 | `Lib.GaloisRep` | `Lib.SiegelWeil` | 7 | 1 | 6 |
-| `Lib.Weil` | `Lib.SiegelWeil` | 7 | 2 | 5 |
 | `Lib.Adelic` | `Lib.GLn` | 6 | 1 | 4 |
 | `Lib.GaloisRep` | `Lib.GLn` | 4 | 0 | 3 |
 | `Lib.Adelic` | `Lib.LocalGL` | 4 | 1 | 4 |

@@ -3,13 +3,15 @@ module
 public import Lib.Adelic.Adeles.AdelicPairSplit
 public import New.LowerBound.GridPaths.PathData
 public import New.LowerBound.Chain.Moduli
-public import New.Exchange.Squares
+public import KeyTheorems.Exchange.Squares
 
 /-!
 # Turning a path datum
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 

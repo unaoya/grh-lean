@@ -12,6 +12,10 @@ ordinary lift against the transposed lift on the opposite space.
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 noncomputable section
 
 section TriangleArrows

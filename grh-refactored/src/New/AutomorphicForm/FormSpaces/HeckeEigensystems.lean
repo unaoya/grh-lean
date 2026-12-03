@@ -30,7 +30,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -142,45 +142,48 @@ lemma smul_mul_heckeOperator_sub_smul_apply {d : FinPlace D.E × ℕ → ℂ} {y
     (a • (T * D.heckeOperator x - b • T)).val V y = (a * (d x - b)) • T.val V y := by
   simp [(D.mem_eigenPart V).1 hy x, ← sub_smul, ← mul_smul]
 
-/-- Multiply the normalized separating factors of the Hecke operator for `q`. Each entry of
-`coordinates` supplies a competing eigensystem and a coordinate distinguishing it from `q`. -/
-noncomputable def heckeProjection (q : FinPlace D.E × ℕ → ℂ)
+/-- Multiply the normalized Hecke factors for a list of pairs of competing eigensystems and
+coordinates. The former name `heckeProjection` referred to the projection onto `q` obtained
+when the listed coordinates distinguish `q` from all competing eigensystems under
+consideration. -/
+noncomputable def heckeSeparatingProduct (q : FinPlace D.E × ℕ → ℂ)
     (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) : D.heckeAlgebra :=
   coordinates.foldr (fun (e, x) T ↦ (q x - e x)⁻¹ • (T * D.heckeOperator x - e x • T)) 1
 
 /-- Prepending a coordinate multiplies the previous operator by its normalized factor. -/
-lemma heckeProjection_cons (q e : FinPlace D.E × ℕ → ℂ) (x : FinPlace D.E × ℕ)
+lemma heckeSeparatingProduct_cons (q e : FinPlace D.E × ℕ → ℂ) (x : FinPlace D.E × ℕ)
     (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) :
-    D.heckeProjection q ((e, x) :: coordinates) =
-      (q x - e x)⁻¹ • (D.heckeProjection q coordinates * D.heckeOperator x -
-        e x • D.heckeProjection q coordinates) :=
+    D.heckeSeparatingProduct q ((e, x) :: coordinates) =
+      (q x - e x)⁻¹ • (D.heckeSeparatingProduct q coordinates * D.heckeOperator x -
+        e x • D.heckeSeparatingProduct q coordinates) :=
   rfl
 
 /-- On an eigenvector with system `d`, an arbitrary list of separating factors acts by the
 product of their scalars `(q x - e x)⁻¹ * (d x - e x)`. -/
-lemma heckeProjection_apply_eigenPart {d : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
+lemma heckeSeparatingProduct_apply_eigenPart {d : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
     (hy : y ∈ D.eigenPart V d) (q : FinPlace D.E × ℕ → ℂ)
     (coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ))) :
-    (D.heckeProjection q coordinates).val V y =
+    (D.heckeSeparatingProduct q coordinates).val V y =
       (coordinates.map (fun (e, x) ↦ (q x - e x)⁻¹ * (d x - e x))).prod • y := by
   induction coordinates with
-  | nil => simp [heckeProjection]
+  | nil => simp [heckeSeparatingProduct]
   | cons hx coordinates ih =>
     obtain ⟨e, x⟩ := hx
-    rw [heckeProjection_cons, D.smul_mul_heckeOperator_sub_smul_apply V hy, ih]
+    rw [heckeSeparatingProduct_cons, D.smul_mul_heckeOperator_sub_smul_apply V hy, ih]
     simp only [List.map_cons, List.prod_cons, smul_smul]
 
 open scoped Classical in
 /-- For an eigensystem `q` and a finite set `F` of eigensystems, a list of separating coordinates
 gives a Hecke operator that acts as the identity on the `q`-part of every `V` and as zero on the
 `d`-part for every `d ∈ F` other than `q`. -/
-lemma exists_heckeProjection_coordinates (q : FinPlace D.E × ℕ → ℂ) (F : Finset (FinPlace D.E × ℕ → ℂ)) :
+lemma exists_heckeSeparatingProduct_coordinates (q : FinPlace D.E × ℕ → ℂ)
+    (F : Finset (FinPlace D.E × ℕ → ℂ)) :
     ∃ coordinates : List ((FinPlace D.E × ℕ → ℂ) × (FinPlace D.E × ℕ)), ∀ d ∈ insert q F,
       ∀ {s : D.RowIndex → ℤˣ} {V : Space D.E D.RowIndex s}, ∀ y ∈ D.eigenPart V d,
-        (D.heckeProjection q coordinates).val V y = if d = q then y else 0 := by
+        (D.heckeSeparatingProduct q coordinates).val V y = if d = q then y else 0 := by
   obtain ⟨coordinates, h_coordinates⟩ := exists_separatingCoordinateProduct q F
   refine ⟨coordinates, fun d hd s V y hy ↦ ?_⟩
-  rw [D.heckeProjection_apply_eigenPart V hy, h_coordinates d hd]
+  rw [D.heckeSeparatingProduct_apply_eigenPart V hy, h_coordinates d hd]
   split_ifs <;> simp
 
 /-- The forms of principal level with eigensystem `p` are stable under the group algebra of
@@ -203,17 +206,19 @@ lemma finite_setOf_inf_eigenPart_ne_bot [Module.Finite ℂ (D.PrincipalForm V)]
     {p : FinPlace D.E × ℕ → ℂ | N ⊓ D.eigenPart V p ≠ ⊥}.Finite :=
   finite_ne_bot_of_iSupIndep ((D.iSupIndep_eigenPart V).mono fun _ ↦ inf_le_right)
 
-/-- The Rayleigh quotient `⟨y, T_x y⟩ / ⟨y, y⟩` of the Hecke operator `T_x`. -/
-noncomputable def heckeEigenvalue (y : D.PrincipalForm V) (x : FinPlace D.E × ℕ) : ℂ :=
+/-- The Rayleigh quotient `⟨y, T_x y⟩ / ⟨y, y⟩` of the Hecke operator `T_x`, with value
+`0` for `y = 0`. The former name `heckeEigenvalue` referred to the value of this quotient
+on a nonzero eigenvector. -/
+noncomputable def heckeRayleighQuotient (y : D.PrincipalForm V) (x : FinPlace D.E × ℕ) : ℂ :=
   inner ℂ y ((D.heckeOperator x).val V y) / inner ℂ y y
 
 /-- Let `y` be a form of principal level on `V` that is an eigenvector of the Hecke operator
 `T_{w,i}` for every `i` and every split place `w` away from the level `M`. Then `y` lies in
 `D.eigenPart V p` for the eigensystem given by the Hecke pairings. -/
-lemma heckeEigenvalue_spec {y : D.PrincipalForm V}
+lemma heckeRayleighQuotient_spec {y : D.PrincipalForm V}
     (hy : ∀ (w : FinPlace D.E) (hw : D.IsSplitOffLevel w) (i : ℕ), ∃ c : ℂ,
       heckeSplit (V.formRep (FormKernel.ofHC D.paramW s)) hw.isSplit i y = c • y.val) :
-    y ∈ D.eigenPart V (D.heckeEigenvalue V y) := by
+    y ∈ D.eigenPart V (D.heckeRayleighQuotient V y) := by
   have h_eigen (x : FinPlace D.E × ℕ) : ∃ c : ℂ, (D.heckeOperator x).val V y = c • y := by
     obtain ⟨w, i⟩ := x
     by_cases hw : D.IsSplitOffLevel w
@@ -224,8 +229,9 @@ lemma heckeEigenvalue_spec {y : D.PrincipalForm V}
   by_cases h_zero : y = 0
   · simp [h_zero]
   · obtain ⟨c, hc⟩ := h_eigen x
-    have h_value : D.heckeEigenvalue V y x = c := by
-      rw [heckeEigenvalue, hc, inner_smul_right, mul_div_cancel_right₀ _ (inner_self_ne_zero.2 h_zero)]
+    have h_value : D.heckeRayleighQuotient V y x = c := by
+      rw [heckeRayleighQuotient, hc, inner_smul_right,
+        mul_div_cancel_right₀ _ (inner_self_ne_zero.2 h_zero)]
     rwa [h_value]
 
 /-- Let `D` be admissible data with CM field `E = D.E`, and `V` a hermitian space over `E` with
@@ -251,7 +257,7 @@ lemma iSup_eigenPart_eq_top (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D
   refine h_span.trans (span_le.2 ?_)
   -- Each joint eigenvector `z` lies in the part of some eigensystem.
   rintro z ⟨hz, c, hc⟩
-  have hp := D.heckeEigenvalue_spec V (y := ⟨z, hz⟩)
+  have hp := D.heckeRayleighQuotient_spec V (y := ⟨z, hz⟩)
     fun w hw i ↦ ⟨c (⟨w, hw⟩, i), hc (⟨w, hw⟩, i)⟩
   exact mem_map_of_mem (mem_iSup_of_mem _ hp)
 

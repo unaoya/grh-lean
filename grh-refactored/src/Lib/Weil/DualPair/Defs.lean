@@ -5,6 +5,7 @@ public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.Adelic.Unitary.Kronecker
 public import Lib.ClassField.Local.AdelesAtPlaces
 public import Lib.Adelic.Adeles.Modulus
+public import Lib.Weil.Construction.PrimitiveResidueCharacters
 
 /-!
 # Hom(S,T), the Weil representation and theta kernel of a pair, and data modulo an ideal
@@ -52,6 +53,8 @@ Known; see `Lib.Weil.DualPair.ThetaLiftConvergence`, `Lib.Weil.MixedModel.ZeroTe
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 
@@ -363,40 +366,6 @@ lemma localInner_liftFn (Ψ' : (n → 𝔪.ResidueRing) → ℂ) :
       _ = _ := sum_eq_card_nsmul fun y _ ↦ h_transl y
   rw [h_inner, eq_div_iff (by simp), mul_comm, ← nsmul_eq_mul, ← h_avg]
   simp [F, dotProduct, boxIndicator]
-
-/-! ### The primitive character modulo `𝔪` -/
-
-/-- Let 𝔪 be a modulus of the CM field E, where E carries Weil data. There is a primitive additive
-character ψ′ of the residue ring `𝔪.ResidueRing` = O_E/𝔪 with ψ′(x mod 𝔪) = ψ₀(t⁻¹x) for all `x` in
-`Ô E`. Here `t = 𝔪.generator` is the chosen finite idele generating 𝔪 in `Ô E`, and ψ₀ is the
-character `selfDualAddChar E` of the finite adeles, z ↦ ψ_f(ȷαᾱz), built from the Weil data, for
-which `Ô E` is self-dual. -/
-lemma exists_isPrimitive_addChar :
-    ∃ ψ' : AddChar 𝔪.ResidueRing ℂ, ψ'.IsPrimitive ∧
-      ∀ x : Ô E, ψ' (𝔪.reduction x) = selfDualAddChar E (𝔪.generator⁻¹.val * x) :=
-  exists_primitive_residue_addChar
-    ⟨𝔪.reduction_surjective, 𝔪.reduction_eq_zero_iff_generator_inv_mul_mem⟩
-    forall_selfDualAddChar_mul_eq_one_iff
-
-/-- The character ψ′ of `𝔪.ResidueRing` with ψ′(x mod 𝔪) = ψ₀(t⁻¹x) for `x` in `Ô E`, where
-`t = 𝔪.generator` (`New.Modulus.primAddChar_reduction`). It is primitive
-(`New.Modulus.isPrimitive_primAddChar`) because `Ô E` is self-dual for ψ₀
-(`forall_selfDualAddChar_mul_eq_one_iff`). -/
-noncomputable def primAddChar : AddChar 𝔪.ResidueRing ℂ := 𝔪.exists_isPrimitive_addChar.choose
-
-/-- For a modulus 𝔪 of the CM field E with Weil data, the character ψ′ = `𝔪.primAddChar` of O_E/𝔪
-satisfies ψ′(x mod 𝔪) = ψ₀(t⁻¹x) for `x` in `Ô E`. Here `t = 𝔪.generator` is the chosen finite idele
-generating 𝔪 in `Ô E`, and ψ₀ = `selfDualAddChar E` is the character z ↦ ψ_f(ȷαᾱz) of the finite
-adeles given by the Weil data. -/
-@[simp]
-lemma primAddChar_reduction :
-    𝔪.primAddChar (𝔪.reduction x) = selfDualAddChar E (𝔪.generator⁻¹ * x) :=
-  𝔪.exists_isPrimitive_addChar.choose_spec.right x
-
-/-- The additive character ψ′ = `New.Modulus.primAddChar` of O_E/𝔪 is primitive: for every nonzero a
-in O_E/𝔪, the character x ↦ ψ′(ax) is nontrivial. -/
-lemma isPrimitive_primAddChar : 𝔪.primAddChar.IsPrimitive :=
-  𝔪.exists_isPrimitive_addChar.choose_spec.left
 
 /-- Let `V` be a space, `f` a vector of `𝒮 V` and `y` a finite adelic vector. Translate the mean
 `V.projOn 𝔪.places f` of `f` over integral translations by the part of `y` above the conjugates of

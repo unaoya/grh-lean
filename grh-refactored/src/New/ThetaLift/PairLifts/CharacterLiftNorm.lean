@@ -77,6 +77,8 @@ with the local factors for the chosen level and the tame twist. See
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 /-! ## The lift of a pair, its denominator and the algebraic part -/
@@ -405,7 +407,7 @@ lemma LValueData.inner_pairLift_self_eq_L [WeilData E]
   -- The mean square, the index and the omitted factors are collected into `N(Q) ^ (2 k - 1)`.
   rw [X.pairLift_eq_smul_thetaLiftOfOne, X.thetaLiftOfOne_eq, inner_smul_left, inner_smul_right, map_natCast,
     X.inner_thetaLift_constForm_self (by lia), h_euler, h_index,
-    ← X.blockMeanSquare_mul_relIndex_mul_prod_eq_pow, Set.top_eq_univ, Set.top_eq_univ]
+    ← X.levelEulerCorrection_eq_twistNorm_pow, Set.top_eq_univ, Set.top_eq_univ]
   field_simp
 
 end New

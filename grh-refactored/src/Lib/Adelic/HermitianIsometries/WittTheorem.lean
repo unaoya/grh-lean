@@ -49,7 +49,7 @@ Notions from other files:
 
 ## Relation to the literature
 
-Known; see `Lib.Adelic.Witt.IwasawaDecomposition`, `Lib.DiscreteSeries.Bruhat.FloorGroups` and
+Known; see `Lib.Adelic.Witt.IwasawaDecomposition`, `KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups` and
 `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 -/
 

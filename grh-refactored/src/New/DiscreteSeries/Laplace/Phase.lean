@@ -43,8 +43,9 @@ open Finset Matrix Complex ComplexConjugate Set ComplexOrder Int New.HCParam
 namespace New.DiscreteSeries
 
 open MatrixOrder in
-/-- Polar decomposition: an invertible matrix is a unitary matrix times a positive semidefinite
-matrix. -/
+/-- For an invertible matrix `a`, the polar decomposition is
+`a = (a * (CFC.abs a)⁻¹) * CFC.abs a`. The first factor is unitary and the second is positive
+semidefinite. -/
 lemma polarFactors_spec {X : Type} [Fintype X] [DecidableEq X] {a : Matrix X X ℂ}
     (ha : IsUnit a) :
     let z := CFC.abs a
@@ -84,6 +85,13 @@ component of `j s`, times the conjugate of the coefficient of `k` at the second,
 -/
 def _root_.New.HCParam.laplaceIntegrand (s : S) : ℂ :=
   l.dsCoeff (j s).1 * conj (k.dsCoeff (j s).2) * cexp (-φ s)
+
+/-- At a point with imaginary phase, the modulus of the Laplace integrand is the product of the
+moduli of the two discrete series coefficients. -/
+lemma _root_.New.HCParam.norm_laplaceIntegrand_of_re_eq_zero
+    (s : S) (hφ : (φ s).re = 0) :
+    ‖l.laplaceIntegrand k j φ s‖ = ‖l.dsCoeff (j s).1‖ * ‖k.dsCoeff (j s).2‖ := by
+  simp [laplaceIntegrand, Complex.norm_exp, hφ]
 
 /-- The properties of `j : S →* U(ε) × U(η)` and `φ` that Laplace's method uses: `l` is steep, the
 difference of the two phases is an additive and imaginary function `φ`, the two traces agree, the

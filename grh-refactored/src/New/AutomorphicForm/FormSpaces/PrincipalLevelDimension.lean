@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-public import Lib.SiegelWeil.Mass
+public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
@@ -15,6 +15,10 @@ equals the dimension at the chosen free principal level.
 -/
 
 @[expose] public section
+
+open Exchange
+
+open PoincareMap
 
 namespace New.Data
 

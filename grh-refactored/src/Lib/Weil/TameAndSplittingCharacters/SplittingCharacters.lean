@@ -22,6 +22,8 @@ Source: Harris–Kudla–Sweet (1996), §1.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

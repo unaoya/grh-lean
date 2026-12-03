@@ -36,15 +36,18 @@ lemma lowerPowerExponent_spec {q : ℕ} {z : ℝ} (hq : 1 < q) (hz : 1 < z) :
     exact Nat.pow_le_pow_right hq.le ((Nat.clog_le_iff_le_pow hq).2 (Nat.ceil_le.mpr hj))
   · exact_mod_cast Nat.lt_ceil.mp (Nat.pow_pred_clog_lt_self hq hceil)
 
-/-- The least power of `2` at least `exp (y / 2)`. -/
-noncomputable def reductionBinaryRank (y : ℝ) : ℕ :=
+/-- A power of `2` at least `exp (y / 2)`, the least such power for `2 ≤ y`.
+The former name `reductionBinaryRank` referred to its use as the binary rank of admissible data. -/
+noncomputable def binaryPowerAtLeastExpHalf (y : ℝ) : ℕ :=
   2 ^ (lowerPowerExponent 2 (exp (y / 2)) + 1)
 
-/-- The least power of `3` at least `exp (5 * y)`. -/
-noncomputable def reductionTernaryRank (y : ℝ) : ℕ :=
+/-- A power of `3` at least `exp (5 * y)`, the least such power for `2 ≤ y`.
+The former name `reductionTernaryRank` referred to its use as the ternary rank of admissible
+data. -/
+noncomputable def ternaryPowerAtLeastExpFiveMul (y : ℝ) : ℕ :=
   3 ^ (lowerPowerExponent 3 (exp (5 * y)) + 1)
 
-/-- The tower exponent, which is `22` times the exponent in `reductionBinaryRank y`. -/
+/-- The tower exponent, which is `22` times the exponent in `binaryPowerAtLeastExpHalf y`. -/
 noncomputable def reductionTowerExponent (y : ℝ) : ℕ :=
   (lowerPowerExponent 2 (exp (y / 2)) + 1) * 22
 
@@ -52,18 +55,18 @@ noncomputable def reductionTowerExponent (y : ℝ) : ℕ :=
 are at most `2 * exp (y / 2)` and `3 * exp (5 * y)`, respectively. The tower exponent is at
 most `32 * y`. -/
 lemma reductionRanks_spec {y : ℝ} (hy : 2 ≤ y) :
-    IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ exp (y / 2) ≤ n} (reductionBinaryRank y) ∧
-    IsLeast {n : ℕ | (∃ j : ℕ, n = 3 ^ j) ∧ exp (5 * y) ≤ n} (reductionTernaryRank y) ∧
-    reductionBinaryRank y ≤ 2 * exp (y / 2) ∧
-    reductionTernaryRank y ≤ 3 * exp (5 * y) ∧ reductionTowerExponent y ≤ 32 * y := by
+    IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ exp (y / 2) ≤ n} (binaryPowerAtLeastExpHalf y) ∧
+    IsLeast {n : ℕ | (∃ j : ℕ, n = 3 ^ j) ∧ exp (5 * y) ≤ n} (ternaryPowerAtLeastExpFiveMul y) ∧
+    binaryPowerAtLeastExpHalf y ≤ 2 * exp (y / 2) ∧
+    ternaryPowerAtLeastExpFiveMul y ≤ 3 * exp (5 * y) ∧ reductionTowerExponent y ≤ 32 * y := by
   let a := lowerPowerExponent 2 (exp (y / 2))
   let c := lowerPowerExponent 3 (exp (5 * y))
   obtain ⟨hm, hm_pred_lt : ((2 : ℕ) : ℝ) ^ a < exp (y / 2)⟩ :=
     lowerPowerExponent_spec (z := exp (y / 2)) one_lt_two (Real.one_lt_exp_iff.mpr (by linarith))
   obtain ⟨hr, hr_pred_lt : ((3 : ℕ) : ℝ) ^ c < exp (5 * y)⟩ :=
     lowerPowerExponent_spec (q := 3) (z := exp (5 * y)) (by simp) (Real.one_lt_exp_iff.mpr (by linarith))
-  refine ⟨hm, hr, by simpa [reductionBinaryRank, a, pow_succ'] using hm_pred_lt.le,
-    by simpa [reductionTernaryRank, c, pow_succ'] using hr_pred_lt.le, ?_⟩
+  refine ⟨hm, hr, by simpa [binaryPowerAtLeastExpHalf, a, pow_succ'] using hm_pred_lt.le,
+    by simpa [ternaryPowerAtLeastExpFiveMul, c, pow_succ'] using hr_pred_lt.le, ?_⟩
   change ((a + 1) * 22 : ℕ) ≤ (32 : ℝ) * y
   -- `a log 2 < y / 2` and `2 ≤ y`
   rw [← log_lt_iff_lt_exp (by positivity), log_pow, Nat.cast_ofNat] at hm_pred_lt

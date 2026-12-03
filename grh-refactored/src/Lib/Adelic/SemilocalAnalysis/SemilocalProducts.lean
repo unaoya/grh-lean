@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.SemilocalAnalysis.LocalFactors
-public import Lib.SiegelWeil.Mass
+public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 
 /-!
 # Products of completions at finite sets of places and approximation of adeles by elements of E
@@ -36,6 +36,8 @@ Known; see `Lib.Adelic.Adeles.Basic` for sources.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 noncomputable section
 

@@ -30,10 +30,16 @@ Notions from other files:
 
 ## Relation to the literature
 
-See `New.UpperBound.Size.PrimeLossBounds` for related work.
+Source: undetermined.
+
+The argument uses `exists_short_basis_stdSpace` from `Lib.Adelic.Reduction.FirstMinimumShortBases`
+for the basis bound and `Filling.encard_le_of_isIntegral_norm_le` from
+`New.NumberTheory.General.IntegralVectorCounts` for the final count.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 noncomputable section
 

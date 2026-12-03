@@ -1,12 +1,16 @@
 module
 
-public import New.GoodTwists.LiftRepresentations.CrystallineDefect
+public import KeyTheorems.GoodTwists.LiftRepresentations.CrystallineDefect
 public import New.LowerBound.RegularFamily.HighWeightPlaces
 public import New.LowerBound.RegularFamily.LocalExponents
 
 /-! # Crystalline local estimates at the admissible weights -/
 
 @[expose] public section
+
+open GoodTwists
+
+open FiniteGL
 
 open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
 
@@ -56,7 +60,7 @@ lemma New.Selmer.mem_range_of_modEq_one {P : Parameters} {D : Data P} {p : ℕ} 
 
 /-- Let `p = D.levelPrime n` be one of the two level primes of the data `D`, let `r = D.r` be the
 rank, `t = D.t = 5 r` and `0 < x ≤ t`. The number `3 r² ((r + t) r + 1)² + 150 (h₂² + 4 t + 2)` is
-the exponent of `p` that `New.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
+the exponent of `p` that `GoodTwists.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
 Twice this number is at most `defectBound D p / x`, with
 `defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where `m = D.m`,
 `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the
@@ -85,7 +89,7 @@ lemma New.Selmer.two_mul_tame_exponent_le_defectBound {P : Parameters} (D : Data
 two level primes, and `λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
 `(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8`. The left side is the bound of
-`New.Selmer.normLength_dualDefect_le_of_crystallineSizes` for a lattice of rank `ρ`, with `Q = k t`
+`GoodTwists.Selmer.normLength_dualDefect_le_of_crystallineSizes` for a lattice of rank `ρ`, with `Q = k t`
 and `μ = ⌊ρ m / (k x)⌋`. -/
 lemma New.Selmer.crystalline_bound_le_defectBound {P : Parameters} (D : Data P) (p ρ : ℕ) {x : ℕ}
     (hx_pos : 0 < x) (hx_le : x ≤ D.t) :
@@ -126,8 +130,8 @@ lemma New.Selmer.crystallineSizes_data {P : Parameters} (D : Data P) {i : ℕ} (
   exact ⟨D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound,
     D.nat_le_of_hasLogBound, D.lt_of_hasLogBound, h_shift, D.nat_le_of_hasLogBound⟩
 
-/-- The bound of `New.Selmer.normLength_dualDefect_le_of_isSummandClass`, with the clauses of
-`New.Selmer.IsSummandClass` as separate hypotheses. Let `𝒥.toGp : Γ → G_p` be an open embedding onto
+/-- The bound of `GoodTwists.Selmer.normLength_dualDefect_le_of_isSummandClass`, with the clauses of
+`GoodTwists.Selmer.IsSummandClass` as separate hypotheses. Let `𝒥.toGp : Γ → G_p` be an open embedding onto
 the elements of `G_p = Gal(ℚ̄_p / ℚ_p)` that fix `e E`, where `E = D.E`. Let the multisets `J σ`,
 for the complex embeddings `σ` of `E`, be the weights of a main summand (`IsMainSummandWeights`):
 `1 ≤ r ≤ D.r`, `t ≤ D.t = 5 D.r`, each member `u` of `J σ` has `h₂ / 2 ≤ |u| ≤ 4 m h₂` or lies

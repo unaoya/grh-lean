@@ -51,6 +51,8 @@ Morimoto, Math. Ann. 391 (2025) §3.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-- Suppose that for every `y` in `C`, the point `γ • y` lies in `C` exactly when `γ` lies in `S`,

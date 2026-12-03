@@ -52,6 +52,8 @@ Known; see `Lib.Weil.DualPair.ThetaLiftConvergence` for sources.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

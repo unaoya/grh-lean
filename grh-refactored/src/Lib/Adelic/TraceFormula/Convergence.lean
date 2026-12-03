@@ -34,6 +34,8 @@ Notions from other files:
 
 @[expose] public section
 
+open Exchange
+
 open NumberField MeasureTheory Matrix Polynomial Fintype Norms.L2Operator
 
 noncomputable section

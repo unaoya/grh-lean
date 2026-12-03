@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.RegularFamily.Twisting.ClassSums
-public import New.GoodTwists.Selmer.StickelbergerSystems
+public import KeyTheorems.GoodTwists.Selmer.StickelbergerSystems
 
 /-!
 # The Stickelberger systems of the L-values
@@ -15,7 +15,7 @@ this file `ϑ` is the character of the system, `τ` a tame character and `ξ` a 
   sign.
 
 Notions from other files:
-* `New.Selmer.StickelbergerSystem`: elements `Θ_Q` of the group rings of the class groups `Cl_Q`
+* `GoodTwists.Selmer.StickelbergerSystem`: elements `Θ_Q` of the group rings of the class groups `Cl_Q`
   with a norm relation. Its number `β` is `v(1(Θ_∅)) + ∑_e 2 v(ϑ(g) - 1)`, over the exponents `e`,
   where `g` is the Galois element of the system and `v` is `ellVal`, the `p`-adic valuation
   truncated below at `0`.
@@ -37,10 +37,13 @@ See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 
 @[expose] public section
 
+open GoodTwists
+
 open New Finset WeilData HeckeChar Data AlgHeckeChar AutChar HasWeight Unitary
 open scoped NumberField
 
 namespace New.Selmer
+open GoodTwists.Selmer
 
 variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p]
 

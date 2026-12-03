@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import New.AutomorphicForm.SourceForms.RamificationProjection
-public import New.ProductFormula.ProductFormula
+public import NumberTheory.ProductFormula.ProductFormula
 
 /-!
 # Integral ramified source forms
@@ -12,6 +12,8 @@ at every prime and every p-adic place.
 -/
 
 @[expose] public section
+
+open ProductFormula
 
 noncomputable section
 

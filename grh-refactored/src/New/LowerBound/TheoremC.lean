@@ -9,7 +9,7 @@ public import New.ThetaLift.LowerRow.TargetLattice
 public import New.LowerBound.ChainDeterminants.TargetLatticeVolume
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
 public import New.ThetaLift.LowerRow.RowChainLift
-public import New.ProductFormula.ProductFormula
+public import NumberTheory.ProductFormula.ProductFormula
 public import New.ThetaLift.LowerRow.GoodProjectionLifts
 public import New.AutomorphicForm.FormSpaces.GoodProjection
 public import New.ThetaLift.LowerRow.RowChain
@@ -38,6 +38,10 @@ Notions from other files:
 -/
 
 @[expose] public section
+
+open GoodTwists
+
+open ProductFormula
 
 namespace New.Data
 

@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
+public import KeyTheorems.GoodTwists.LiftRepresentations.AttachedRepresentations
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
 
 /-! # Orders and cardinalities at the two admissible level primes -/
@@ -8,6 +8,7 @@ public import New.LowerBound.RegularFamily.SelmerHypothesesData
 @[expose] public section
 
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open Matrix Finset Topology NeZero Data FinPlace
 

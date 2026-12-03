@@ -40,6 +40,8 @@ See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 
 @[expose] public section
 
+open Exchange
+
 namespace New.Seesaw
 
 noncomputable section

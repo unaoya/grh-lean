@@ -94,7 +94,8 @@ lemma star_betaKInE (P : Parameters) (s : ℕ) : star (betaKInE P s) = 1 - P.bet
 noncomputable def towerRoot5040 (P : Parameters) (s : ℕ) : P.E s :=
   P.ζ s ^ (P.q₁ s / 5040)
 
-/-- Exact order of the tower root. -/
+/-- The root `P.ζ s ^ (P.q₁ s / 5040)` has exact order `5040`. The conductor `P.q₁ s` is
+divisible by `5040 = 1680 * 3` because `1680 ∣ P.q₀` and `3 ∣ towerDeg s`. -/
 lemma towerRoot5040_spec (P : Parameters) (s : ℕ) : IsPrimitiveRoot (P.towerRoot5040 s) 5040 := by
   have h_three : 3 ∣ towerDeg s := (dvd_pow_self 3 (Nat.succ_ne_zero _)).mul_right _
   have h_dvd : 5040 ∣ P.q₁ s := .trans (by norm_num) (mul_dvd_mul P.dvd_q₀ h_three)

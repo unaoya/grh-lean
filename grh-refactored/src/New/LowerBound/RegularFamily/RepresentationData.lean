@@ -1,8 +1,8 @@
 module
 
 public import New.LowerBound.RegularFamily.LevelGroupOrders
-public import New.GoodTwists.LiftRepresentations.LevelAndWeights
-public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
+public import KeyTheorems.GoodTwists.LiftRepresentations.LevelAndWeights
+public import KeyTheorems.GoodTwists.LiftRepresentations.AttachedRepresentations
 
 /-!
 # Representation hypotheses for the admissible data
@@ -10,7 +10,10 @@ public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
 
 @[expose] public section
 
+open GoodTwists
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 variable {p : ℕ} [ThePrime p] {P : Parameters} {D : Data P}
 

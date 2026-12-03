@@ -1,19 +1,19 @@
 module
 
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
-public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
-public import New.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
-public import New.Exchange.DefiniteClassSums
+public import KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses
+public import KeyTheorems.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
+public import KeyTheorems.Exchange.DefiniteClassSums
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twists.TrivialTwist
 public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.Kernels.DefiniteKernelSize
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
-public import New.GoodTwists.Periods.DeterminantKernel
+public import KeyTheorems.GoodTwists.Periods.DeterminantKernel
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.Twists.LValues.LValueRatios
-public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import New.AutomorphicForm.Levels.ExchangeModuli
 
 /-!
@@ -34,7 +34,7 @@ chosen places, ratios of the values `L(z, (ν ϑ)⁻¹)`, as `ϑ` runs over tame
   (`New.Data.TameChar.invAvatar`).
 
 Notions from other files:
-* `New.IsAuxiliary S I`: The places of `I` have prime norm, neither they nor their conjugates lie in
+* `GoodTwists.IsAuxiliary S I`: The places of `I` have prime norm, neither they nor their conjugates lie in
   the set `S` of places, and their conjugates lie outside `I`.
 * `New.Data.CriticalPair`: A character `pair.character` of U(1) of weight `-pair.negWeight` with tame part
   `pair.tamePart`, and an integer `pair.z` with `1 ≤ z ≤ c` at every infinite place.
@@ -60,6 +60,12 @@ Bertolini, Darmon, Invent. Math. 126 (1996), adelic form Chida, Hsieh, J. reine 
 -/
 
 @[expose] public section
+
+open GoodTwists
+
+open Exchange
+
+open PoincareMap
 
 open New Matrix Finset Complex Rows WeilData HeckeChar Data AlgHeckeChar AutChar HasWeight Unitary
 
@@ -411,6 +417,7 @@ theorem criticalTwistMeasure_spec {pair : D.CriticalPair} (h_ram : pair.IsRamifi
 end New.Data.CriticalPair
 
 namespace New.Selmer
+open GoodTwists.Selmer
 
 variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
 

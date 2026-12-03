@@ -41,6 +41,8 @@ See also `Lib.Weil.DualPair.ThetaLiftConvergence`.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 section KernelLaws

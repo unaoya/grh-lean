@@ -42,7 +42,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
@@ -76,6 +76,10 @@ of this datum times the product of level factors.
 -/
 
 @[expose] public section
+
+open GoodTwists
+
+open Exchange
 
 noncomputable section
 
@@ -467,8 +471,9 @@ lemma card_levelCosets_eq (ϑ : D.MFoldTwist) : (card (LevelCosets ϑ) : ℂ) =
   have h_index (z : Bool) (i : ℕ) : (card (GL (D.NodeIndex (z, 0, i)) (gridModulus ϑ).ResidueRing ⧸
       nodeLevel ϑ (z, 0, i)) : ℂ) = levelIndex ϑ z 0 i := by
     rw [levelIndex, index_eq_card, Nat.card_eq_fintype_card]
-  have h_true (i : ℕ) : levelIndex ϑ true 0 i = triangleGLCard true ϑ i :=
-    levelIndex_eq_card_GL_untwisted (Or.inl rfl)
+  have h_true (i : ℕ) : levelIndex ϑ true 0 i = triangleGLCard true ϑ i := by
+    rw [triangleGLCard_eq_card]
+    exact levelIndex_eq_card_GL_untwisted (Or.inl rfl)
   rw [Fintype.card_pi, Nat.cast_prod, Fintype.prod_prod_type, Fintype.prod_bool, mul_comm]
   simp only [h_index, h_true, prod_range, prod_mul_distrib]
 

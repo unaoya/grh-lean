@@ -1,5 +1,6 @@
 module
 
+public import New.NumberTheory.PrimeSums.PrimeLossBounds
 public import New.NumberTheory.Twists.LevelPrimeCharacters
 public import New.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 public import New.ThetaLift.UpperRow.ChainValuation
@@ -198,7 +199,7 @@ lemma doubleLiftChain_eq_smul_chain
   unfold gluedDoubleLiftChainFactor
   rw [doubleLiftChain, funext (D.liftInPairs_gluedDoubleLiftDatum ϑ v)]
   exact compUpTo_gluedLift_eq_smul D.formRepAtN (fun j ↦ D.liftLaw_liftAtN ϑ j (v j))
-    (D.mem_ramified_of_mem_ramifiedSourceForm h_ram) (D.ϱ + 1)
+    (D.mem_scalarDifferenceVectors_of_mem_ramifiedSourceForm h_ram) (D.ϱ + 1)
 
 section WeightBound
 
@@ -230,13 +231,6 @@ private lemma norm_detCharAt_diagN_le_liftWeights (i k j : ℕ) (S : Finset (Fin
     ← G.detFin_of_mem_supportedOn (s := 1) isConjDisjoint (embedGL_mem_supportedOn _)]
   exact (prod_congr rfl fun τ _ ↦ by simpa using h_place τ).le
 
-open scoped Classical in
-/-- The exponent for a glued pair of lifts. At each conjugate induced place, use the weight of
-the first lift on `piNPlaces` and the weight of the second lift on its complement. -/
-noncomputable def gluedPairLiftWeightSum (i : ℕ) : ℕ :=
-  ∑ τ : D.Φ, if star (D.inducedPlace τ) ∈ D.piNPlaces then D.liftWeight (2 * i + 1) τ
-    else D.liftWeight (2 * i + 2) τ
-
 private lemma norm_gluedFactor_le_liftWeights (i : ℕ) :
     ‖ιₚ (D.gluedFactor ϑ i)‖ ≤ (D.N : ℝ) ^ D.gluedPairLiftWeightSum i := by
   classical
@@ -266,47 +260,19 @@ lemma norm_gluedDoubleLiftChainFactor_le_liftWeights :
 
 end WeightBound
 
-/-- **All lifts become direct.** Let `m = 2 (ϱ + 1)` be the number of lifts, `f` the number of
-infinite places of `E` and `b` the weight of the data `D`. There is a scalar `c` with
-`‖ιₚ c‖ ≤ N ^ (m f b)` such that the following holds for all finite data `v j` of
-`Hom (X_j, X_{j+1})` and all forms `φ` on `X_0` of level `levelX 0` that are ramified. The composite
-`doubleLiftChain` of the `ϱ + 1` double lifts, whose data are glued from the projections of the
-`v j` on the vacuum above `N`, sends `φ` to `c` times the image of `Up ^ (ϱ + 1) φ` under the
-composite `chain` of the `m` direct lifts. -/
+/-- The composite double lift on a ramified source form equals the direct chain on
+`Up ^ (ϱ + 1) φ`, multiplied by a scalar bounded by `N` to the sum of the glued lift weights. -/
 lemma gluedDoubleLiftChainFactor_spec :
     let c := D.gluedDoubleLiftChainFactor ϑ
-    ‖ιₚ c‖ ≤ D.N ^ (D.m * D.f * D.b) ∧
+    ‖ιₚ c‖ ≤ (D.N : ℝ) ^ D.gluedLiftExponent ∧
     ∀ (v : ∀ j : ℕ, (D.homX j).finitePart) (φ : D.SourceForm), φ ∈ D.RamifiedSourceForm →
       doubleLiftChain (D.liftKernel ϑ)
           (D.gluedDoubleLiftDatum fun j : ℕ ↦ Space.vacuumProjFinPart (homX j) D.piNPlaces (v j))
             (D.ϱ + 1) φ =
         c • chain (D.liftKernel ϑ) (fun j : ℕ ↦ D.schrodingerOpAtN ϑ j directDatum (v j))
           (2 * (D.ϱ + 1))
-          ((upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ) := by
-  refine ⟨?_, D.doubleLiftChain_eq_smul_chain ϑ⟩
-  have h_m := D.m_eq_two_mul_varrho_add_two
-  have h_pair (i : ℕ) (hi : i ∈ range (D.ϱ + 1)) :
-      (D.gluedPairLiftWeightSum i : ℝ) ≤ D.f * (2 * D.b) := by
-    classical
-    have hi' := mem_range_succ_iff.1 hi
-    simp only [gluedPairLiftWeightSum, Nat.cast_sum, Nat.cast_ite]
-    calc
-      _ ≤ ∑ _τ : D.Φ, 2 * D.b := by
-        refine sum_le_sum fun τ _ ↦ ?_
-        split
-        · exact D.liftWeight_le_two_mul_b (by omega) τ
-        · exact D.liftWeight_le_two_mul_b (by omega) τ
-      _ = _ := by simp
-  have h_exp : (↑(∑ i ∈ range (D.ϱ + 1), D.gluedPairLiftWeightSum i) : ℝ) ≤ D.m * D.f * D.b := by
-    rw [Nat.cast_sum]
-    calc
-      _ ≤ ∑ _i ∈ range (D.ϱ + 1), (D.f : ℝ) * (2 * D.b) := sum_le_sum h_pair
-      _ = _ := by
-        simp [h_m]
-        ring
-  refine (D.norm_gluedDoubleLiftChainFactor_le_liftWeights ϑ).trans ?_
-  rw [← rpow_natCast]
-  exact rpow_le_rpow_of_exponent_le (by exact_mod_cast NeZero.one_le (n := D.N)) h_exp
+          ((upOperator (D.formRepAtN 0) ^ (D.ϱ + 1)) φ) :=
+  ⟨D.norm_gluedDoubleLiftChainFactor_le_liftWeights ϑ, D.doubleLiftChain_eq_smul_chain ϑ⟩
 
 end ChainAtLevel
 

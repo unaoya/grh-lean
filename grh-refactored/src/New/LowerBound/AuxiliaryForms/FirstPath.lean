@@ -45,6 +45,10 @@ See `New.LowerBound.AuxiliaryForms.DeepLevelVanishing` for related work.
 
 @[expose] public section
 
+open GoodTwists
+
+open Exchange
+
 namespace New.Data
 
 /-! ## Transposes of the chains of lifts, and surjectivity of `Θ^♭` -/
@@ -408,7 +412,7 @@ lemma HasPeterssonDiagonalPeriodFormula.integral_lowerChainUpTo {g : GInf D.E (D
   have h_restrict :
       ∫ x, y'Lift x * (r φ).1 x ∂(D.spaceY 0).quotMeasure =
         diagonalPeriodForm ϑ zero_le g y'Lift (D.transposedChain 1 true 0 φ) := by
-    simpa [y'Lift_conj, petersson, periodPairing] using! hr φ ϑ y'Lift_conj h_level
+    simpa [y'Lift_conj, petersson, diagonalPeriodForm_apply] using! hr φ ϑ y'Lift_conj h_level
   -- The chain of lifts is `weightedChain` with the weight written as the order of a group.
   have h_chain := D.lowerChainUpTo_eq_weightedChain ϑ D.m (r φ)
   -- By transposition the left side is `∫ y'Lift x * r φ x`.

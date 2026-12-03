@@ -3,7 +3,7 @@
  "struct": "New.Data",
  "params": "New.Parameters",
  "folders": [
-  "New.GoodTwists"
+  "KeyTheorems.GoodTwists"
  ],
  "roots": [],
  "tiers": {

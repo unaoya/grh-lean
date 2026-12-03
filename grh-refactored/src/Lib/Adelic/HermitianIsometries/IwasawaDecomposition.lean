@@ -59,6 +59,8 @@ J. Tits, Reductive groups over local fields, Proc. Sympos. Pure Math. 33 (1979),
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-!

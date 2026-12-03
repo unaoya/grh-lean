@@ -38,6 +38,11 @@ def formAdjoint (ε : n → ℤˣ) (η : m → ℤˣ) (A : Matrix n m ℂ) : Mat
 def initCols {d : ℕ} (v : Matrix n (Fin (d + 1)) ℂ) : Matrix n (Fin d) ℂ :=
   v.submatrix id Fin.castSucc
 
+omit [Fintype n] [DecidableEq n] in
+/-- The entries in an initial column are those of the corresponding column of the full matrix. -/
+lemma initCols_apply {d : ℕ} (v : Matrix n (Fin (d + 1)) ℂ) (i : n) (j : Fin d) :
+    initCols v i j = v i j.castSucc := rfl
+
 /-- A position of `U(η)` in `U(ε)`, where the ranks differ by `2 j₀ - 1` and `j₀ = d + 1`. It
 consists of independent vectors `v₁, …, v_{j₀}`, the columns of `v`, whose pairings for the form
 `ε` vanish except that the pairing of `v_{j₀}` with itself is `±1`, and of an isometry `i₀` into
@@ -68,14 +73,27 @@ def LowersFlag (d : ℕ) (v : Matrix n (Fin (d + 1)) ℂ) (Y : Matrix n n ℂ) (
     Y * v = initCols v * N ∧
     ∑ a : Fin d, N a a.succ = σ
 
+omit [DecidableEq n] in
+/-- For linearly independent columns of `v`, the sum of the flag-lowering coefficients is unique. -/
+lemma LowersFlag.sum_eq_of_independent {d : ℕ} {v : Matrix n (Fin (d + 1)) ℂ}
+    {Y : Matrix n n ℂ} {σ σ' : ℂ} (hv : LinearIndependent ℂ v.col)
+    (hσ : LowersFlag d v Y σ) (hσ' : LowersFlag d v Y σ') : σ = σ' := by
+  obtain ⟨N, -, hN, rfl⟩ := hσ
+  obtain ⟨N', -, hN', rfl⟩ := hσ'
+  have h_init : LinearIndependent ℂ (initCols v).col :=
+    hv.comp Fin.castSucc (Fin.castSucc_injective d)
+  have h_mul : Function.Injective (fun C : Matrix (Fin d) (Fin (d + 1)) ℂ ↦ initCols v * C) :=
+    Matrix.mul_right_injective_iff_mulVec_injective.mpr (Matrix.mulVec_injective_iff.mpr h_init)
+  rw [h_mul (hN.symm.trans hN')]
+
 /-- `Y` acts by `Y'` on the image of `i₀`, modulo the span `A_{≤ j₀ - 1}` of `v₁, …, v_{j₀ - 1}`. -/
 def InducesOn (d : ℕ) (v : Matrix n (Fin (d + 1)) ℂ) (i₀ : Matrix n m ℂ) (Y : Matrix n n ℂ)
     (Y' : Matrix m m ℂ) : Prop :=
   ∃ C : Matrix (Fin d) m ℂ, Y * i₀ = i₀ * Y' + initCols v * C
 
-/-- A stationary position. Let `μ`, `μ'` be the weights of the lowest `K`-types of `l`, `k`, as
-diagonal matrices. Then `μ` moves `v_j` to `v_{j + 1}` for `j < j₀` and compresses to `μ'`, and `i₀`
-is the identity on `ℂ^X`, where `e` and `e'` place `X` among the coordinates `n` and `m`. -/
+/-- A position satisfying `μ v_j = v_{j+1}` for `j < j₀` and `i₀† μ i₀ = μ'`, where `μ` and
+`μ'` are the diagonal matrices of the lowest `K`-type weights of `l` and `k`. The isometry
+`i₀` is the identity on `ℂ^X` under the coordinate placements `e` and `e'`. -/
 structure IsStationary {ε : n → ℤˣ} {η : m → ℤˣ} (l : HCParam ε) (k : HCParam η) {L L' : ℕ}
     (e : X ⊕ Fin L ≃ n) (e' : X ⊕ Fin L' ≃ m) (d : ℕ) (v : Matrix n (Fin (d + 1)) ℂ)
     (i₀ : Matrix n m ℂ) : Prop extends IsPosition ε η d v i₀ where
@@ -216,15 +234,11 @@ lemma positionCoordinates_mul (hP : IsPosition ε η d v i₀) :
   simp [positionCoordinates, hP.formAdjoint_mul_self, hP.formAdjoint_mul_vec,
     hP.flagCoordinates_spec.1, hP.flagCoordinates_spec.2]
 
-/-- Let `(v, i₀)` be a position of `U(η)` in `U(ε)` (`IsPosition`): the columns `v₁, …, v_{j₀}` of
-`v`, where `j₀ = d + 1`, are independent, their pairings for the form with signs `ε` vanish except
-that of `v_{j₀}` with itself, which is `±1`, and `i₀` is an isometry into their orthogonal
-complement. Let `A` be the span of `v₁, …, v_{j₀ - 1}`, the columns of `initCols v`. If the columns
-of `M` are orthogonal to `A`, then they are linear combinations, with coefficient matrix `T`, of
-the columns of `i₀` and of `v`. -/
-lemma eq_of_orthogonal (hP : IsPosition ε η d v i₀) {p : Type} {M : Matrix n p ℂ}
-    (hM : (initCols v)ᴴ * signMatrix ε * M = 0) :
-    M = fromCols i₀ v * (positionCoordinates ε η v i₀ * M) := by
+/-- The columns of `i₀` and `v` span the orthogonal complement of the initial columns of `v`
+for the signed form `ε`. -/
+lemma range_fromCols_eq_ker_initColsPairing (hP : IsPosition ε η d v i₀) :
+    LinearMap.range (fromCols i₀ v).mulVecLin =
+      LinearMap.ker ((initCols v)ᴴ * signMatrix ε).mulVecLin := by
   -- The span of the columns lies in the kernel of the pairing with `A`, and the dimensions agree.
   let W := positionCoordinates ε η v i₀
   have hW : W * fromCols i₀ v = 1 := hP.positionCoordinates_mul
@@ -241,20 +255,33 @@ lemma eq_of_orthogonal (hP : IsPosition ε η d v i₀) {p : Type} {M : Matrix n
   have h_surj : Function.Surjective pairing :=
     Function.RightInverse.surjective (g := (signMatrix ε * Zᴴ).mulVec) fun x ↦ by
       rw [mulVecLin_apply, mulVec_mulVec, h_right, one_mulVec]
-  have h_eq : LinearMap.range combination = LinearMap.ker pairing := by
-    refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
-    · rw [LinearMap.range_le_ker_iff, ← mulVecLin_mul, mul_fromCols, hP.initCols_orthogonal,
-        hP.initCols_isotropic, fromCols_zero, mulVecLin_zero]
-    · have h_combination_rank :
-          Module.finrank ℂ (LinearMap.range combination) = Fintype.card m + (d + 1) := by
-        simp [LinearMap.finrank_range_of_inj h_inj]
-      have h_pairing_rank : Module.finrank ℂ (LinearMap.range pairing) = d := by
-        rw [LinearMap.range_eq_top.2 h_surj, finrank_top, Module.finrank_fin_fun]
-      have h_rank : d + Module.finrank ℂ (LinearMap.ker pairing) = Fintype.card m + 2 * d + 1 := by
-        simpa [h_pairing_rank, hP.card_eq] using pairing.finrank_range_add_finrank_ker
-      omega
-  have h_col (j : p) : ∃ x : m ⊕ Fin (d + 1) → ℂ, combination x = Mᵀ j := by
-    rw [← LinearMap.mem_range, h_eq, LinearMap.mem_ker]
+  change LinearMap.range combination = LinearMap.ker pairing
+  refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
+  · rw [LinearMap.range_le_ker_iff, ← mulVecLin_mul, mul_fromCols, hP.initCols_orthogonal,
+      hP.initCols_isotropic, fromCols_zero, mulVecLin_zero]
+  · have h_combination_rank :
+        Module.finrank ℂ (LinearMap.range combination) = Fintype.card m + (d + 1) := by
+      simp [LinearMap.finrank_range_of_inj h_inj]
+    have h_pairing_rank : Module.finrank ℂ (LinearMap.range pairing) = d := by
+      rw [LinearMap.range_eq_top.2 h_surj, finrank_top, Module.finrank_fin_fun]
+    have h_rank : d + Module.finrank ℂ (LinearMap.ker pairing) = Fintype.card m + 2 * d + 1 := by
+      simpa [h_pairing_rank, hP.card_eq] using pairing.finrank_range_add_finrank_ker
+    omega
+
+/-- Let `(v, i₀)` be a position of `U(η)` in `U(ε)` (`IsPosition`): the columns `v₁, …, v_{j₀}` of
+`v`, where `j₀ = d + 1`, are independent, their pairings for the form with signs `ε` vanish except
+that of `v_{j₀}` with itself, which is `±1`, and `i₀` is an isometry into their orthogonal
+complement. Let `A` be the span of `v₁, …, v_{j₀ - 1}`, the columns of `initCols v`. If the columns
+of `M` are orthogonal to `A`, then they are linear combinations, with coefficient matrix `T`, of
+the columns of `i₀` and of `v`. -/
+lemma eq_of_orthogonal (hP : IsPosition ε η d v i₀) {p : Type} {M : Matrix n p ℂ}
+    (hM : (initCols v)ᴴ * signMatrix ε * M = 0) :
+    M = fromCols i₀ v * (positionCoordinates ε η v i₀ * M) := by
+  let W := positionCoordinates ε η v i₀
+  have hW : W * fromCols i₀ v = 1 := hP.positionCoordinates_mul
+  have h_col (j : p) :
+      ∃ x : m ⊕ Fin (d + 1) → ℂ, (fromCols i₀ v).mulVecLin x = Mᵀ j := by
+    rw [← LinearMap.mem_range, hP.range_fromCols_eq_ker_initColsPairing, LinearMap.mem_ker]
     exact funext fun a ↦ congrFun₂ hM a j
   ext i j
   obtain ⟨x, hx⟩ := h_col j
@@ -358,21 +385,10 @@ lemma trace_mul_eq_trace_add_sum_of_inducesOn (hP : IsPosition ε η d v i₀) {
     trace_sub, trace_sub]
   ring
 
-/-- Let `(v, i₀)` be a position (`IsPosition`); only the independence of the columns
-`v₁, …, v_{j₀}` of `v`, where `j₀ = d + 1`, matters here. Let `Y` lower their flag
-(`LowersFlag`): it sends `v₁` to `0` and each `v_{j + 1}` into the span of `v₁, …, v_j`. Then the
-sum `σ` of the coefficients of `v_j` in `Y v_{j + 1}` is determined by `Y`. -/
+/-- For a position, the action on the flag determines the sum of the flag-lowering coefficients. -/
 lemma lowersFlag_unique (hP : IsPosition ε η d v i₀) {Y : Matrix n n ℂ} {σ σ' : ℂ}
-    (hσ : LowersFlag d v Y σ) (hσ' : LowersFlag d v Y σ') : σ = σ' := by
-  obtain ⟨N, -, hN, rfl⟩ := hσ
-  obtain ⟨N', -, hN', rfl⟩ := hσ'
-  let Z := initFlagCoordinates ε η v i₀
-  have hZ : Z * initCols v = 1 := hP.initFlagCoordinates_spec.2
-  have h_eq : N = N' :=
-    calc N = Z * (initCols v * N) := by rw [← Matrix.mul_assoc, hZ, Matrix.one_mul]
-      _ = Z * (initCols v * N') := by rw [← hN, hN']
-      _ = N' := by rw [← Matrix.mul_assoc, hZ, Matrix.one_mul]
-  rw [h_eq]
+    (hσ : LowersFlag d v Y σ) (hσ' : LowersFlag d v Y σ') : σ = σ' :=
+  LowersFlag.sum_eq_of_independent hP.independent hσ hσ'
 
 end IsPosition
 

@@ -1,8 +1,8 @@
 module
 
 public import New.ThetaLift.LowerRow.RowChainLift
-public import New.ProductFormula.CoordinateMinors
-public import New.ProductFormula.ProductFormula
+public import NumberTheory.ProductFormula.CoordinateMinors
+public import NumberTheory.ProductFormula.ProductFormula
 
 /-!
 # Target lattice of a theta lift
@@ -11,6 +11,8 @@ The target lattice and its relation to the lift on the row chain.
 -/
 
 @[expose] public section
+
+open ProductFormula
 
 noncomputable section
 

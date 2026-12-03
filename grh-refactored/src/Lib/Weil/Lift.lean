@@ -58,6 +58,8 @@ Math. J. 61 (1990); Howe, JAMS 2 (1989); A. Ichino, arXiv 2002.09148, Lemma 7.8.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 /-!

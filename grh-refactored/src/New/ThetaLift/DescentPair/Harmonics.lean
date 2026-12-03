@@ -15,6 +15,10 @@ Throughout, r₋ = `card {c // O.signs c = -1}` is the number of minus signs of 
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 noncomputable section
 
 namespace New.DescentPair

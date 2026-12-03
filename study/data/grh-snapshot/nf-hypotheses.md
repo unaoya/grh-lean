@@ -4,7 +4,7 @@
 
 | 仮定 | Lean | 閉包に入るか | 直接使う宣言 |
 |---|---:|---:|---:|
-| d ≡ 7 (mod 8) | `PrimeSevenModEight.mod_eight` | ○ | `QuadField.chiK_two`（Lib.General.NumberTheory.ImaginaryQuadraticField）<br>`leastFlatDegree_lt`（New.ThetaFunction.CurveTheta.Exponent） |
+| d ≡ 7 (mod 8) | `PrimeSevenModEight.mod_eight` | ○ | `QuadField.chiK_two`（Lib.General.NumberTheory.ImaginaryQuadraticField）<br>`leastCongruentDegree_lt`（New.ThetaFunction.CurveTheta.Exponent） |
 | Λ は O_K で安定 | `mul_mem_of_quadInt` | ○ | `exists_int_twistedTranslate_theta_eq_neg_one_zpow`（Lib.CM.Sigma.ThetaSections）<br>`exists_rescale_sigma_sq_eq`（Lib.CM.FormalGroup.InseparableDegree）<br>`exists_rescale_theta_eq_pow_mul_of_mem_quadInt`（Lib.CM.FormalGroup.InseparableDegree）<br>`expSubst_sub_rescale_mem_of_mem_quadInt`（Lib.CM.Integrality.LogTheta）<br>`isOrderTwo_mul_t`（Lib.CM.Integrality.GoodReduction）<br>`isTorsion_t_div`（Lib.CM.FormalGroup.InseparableDegree）<br>`latticeModule`（Lib.CM.Integrality.GoodReduction）<br>`latticeScaleAndIdeal`（Lib.CM.Integrality.GoodReduction）<br>`latticeScaleAndIdeal_spec`（Lib.CM.Integrality.GoodReduction）<br>`multiplier_eq_canonicalMultiplier`（Lib.CM.Sigma.ThetaSections）<br>`multiplier_quadGen_mul`（Lib.CM.Sigma.ThetaSections）<br>`rescale_translatedY_mem_of_mem_normPairClosure`（Lib.CM.Integrality.LogTheta）<br>`rescale_translatedY_mem_of_mem_quadInt`（Lib.CM.FormalGroup.InseparableDegree）<br>`rescaledThetaPolynomial_spec`（New.ThetaFunction.CurveTheta.FrobeniusCongruence） |
 | ωt, ω̄t ∉ Λ | `quadGen_mul_t_notMem` | ○ | `isOrderTwo_mul_t`（Lib.CM.Integrality.GoodReduction）<br>`mul_mem_or_mul_sub_t_mem`（Lib.CM.Sigma.ThetaSections）<br>`multiplier_quadGen_mul`（Lib.CM.Sigma.ThetaSections） |
 | 2t ∈ Λ | `two_t_mem` | ○ | `exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）<br>`isOrderTwo_mul_t`（Lib.CM.Integrality.GoodReduction）<br>`isOrderTwo_t`（Lib.CM.Integrality.GoodReduction）<br>`isTorsion_t_div`（Lib.CM.FormalGroup.InseparableDegree）<br>`mul_mem_iff_of_halfIdeal`（Lib.CM.Integrality.GoodReduction）<br>`mul_mem_or_mul_sub_t_mem`（Lib.CM.Sigma.ThetaSections）<br>`multiplier_eq_neg_sigmaSign`（Lib.CM.Sigma.ThetaSections）<br>`norm_det_squarePair_halvingPoint`（Lib.CM.Integrality.IntegralSections）<br>`norm_torsionValue_sigma_halvingPoint`（Lib.CM.Integrality.IntegralSections）<br>`norm_torsionValue_sigma_sq_t`（Lib.CM.FormalGroup.InseparableDegree）<br>`norm_torsionValue_theta_halvingPoint`（Lib.CM.Integrality.IntegralSections）<br>`scaledDisc_sum_prod`（Lib.CM.Integrality.GoodReduction）<br>`scaledDisc_two_isogeny`（Lib.CM.Integrality.GoodReduction）<br>`sigma_add_two_t`（Lib.CM.Sigma.ThetaSections）<br>`translatedX_mul_translatedX_add_t`（Lib.CM.Sigma.ThetaSections）<br>`translatedX_neg`（Lib.CM.Sigma.ThetaSections）<br>`translatedY_sub_translatedY_neg`（Lib.CM.Integrality.IntegralSections）<br>`translatedY_zero`（Lib.CM.Sigma.Basic）<br>`twistedTranslate_t_sigma_zero_pow_four`（Lib.CM.Integrality.Doubling）<br>`two_pow_mul_two_t_mem`（Lib.CM.Integrality.IntegralSections）<br>`_private.Lib.CM.Integrality.IntegralSections.0.New.CMLattice.deriv_translatedX_halvingNode_ne_zero`（Lib.CM.Integrality.IntegralSections） |
@@ -22,7 +22,7 @@
 | `exists_rescale_theta_eq_pow_mul_of_mem_quadInt` | · | ○ | ○ | ○ | ○ | ○ | ○ |
 | `insepDegree_piPrime_le` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | `scaledFormalSeries_spec` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
-| `thetaFrobeniusRemainder_spec` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| `thetaRescaleQuotientSubOneDivPrime_spec` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | `expSubst_negLogThetaPart_sub_mem` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | `exponentCongruenceCoeff_spec` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | `norm_coeff_taylorVia_translatedX_eq_one` | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
@@ -31,8 +31,8 @@
 
 - `insepDegree_piPrime_le` → `exists_mul_conj_eq_pow` → `QuadField.q_eq_iff_chiK_ne_neg_one` → `QuadField.chiK_two` → `PrimeSevenModEight.mod_eight`
 - `scaledFormalSeries_spec` → `constantCoeff_formalParam` → `isSeriesGenerator_formalParam` → `rescale_translatedY_mem_of_pow_eq_one` → `mem_normPairClosure_of_pow_eq_one` → `mem_normPairClosure_of_pow_eq` → `QuadField.exists_map_eq_and_map_star_eq_pow` → `QuadField.chiK_two` → `PrimeSevenModEight.mod_eight`
-- `thetaFrobeniusRemainder_spec` → `norm_piPrime_le_rpow` → `ne_two_of_chiK_ne_one` → `QuadField.chiK_two` → `PrimeSevenModEight.mod_eight`
+- `thetaRescaleQuotientSubOneDivPrime_spec` → `norm_piPrime_le_rpow` → `ne_two_of_chiK_ne_one` → `QuadField.chiK_two` → `PrimeSevenModEight.mod_eight`
 - `expSubst_negLogThetaPart_sub_mem` → `expSubst_rescale_sub_mem_of_pow_eq_one` → `mem_normPairClosure_of_pow_eq_one` → `mem_normPairClosure_of_pow_eq` → `QuadField.exists_map_eq_and_map_star_eq_pow` → `QuadField.chiK_two` → `PrimeSevenModEight.mod_eight`
-- `exponentCongruenceCoeff_spec` → `scaledExponentFrobeniusTail` → `exponentFrobeniusTail_spec` → `leastFlatDegree_lt` → `PrimeSevenModEight.mod_eight`
+- `exponentCongruenceCoeff_spec` → `scaledExponentFrobeniusTail` → `exponentFrobeniusTail_spec` → `leastCongruentDegree_lt` → `PrimeSevenModEight.mod_eight`
 - `norm_coeff_taylorVia_translatedX_eq_one` → `ne_two_of_chiK_ne_one` → `QuadField.chiK_two` → `PrimeSevenModEight.mod_eight`
 

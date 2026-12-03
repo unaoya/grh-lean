@@ -2,7 +2,7 @@ module
 
 public import Lib.Adelic.Adeles.AdelicPairSplit
 public import Lib.General.LinearAlgebra.HermiteAlgorithm
-public import New.Exchange.DefiniteSpace.CarrierClassSumIntegrals
+public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import New.ThetaLift.DescentPair.PointForms
@@ -55,6 +55,8 @@ Notions from other files:
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 
@@ -257,6 +259,14 @@ def kernelVector (𝔪 : Modulus E) (Ψ : Matrix m r 𝔪.ResidueRing → ℂ)
     (fockLetters O.signs O.numbering (-1) (nablaBasis ℂ _ κ i))
     g h)
 
+/-- At index `i`, the kernel vector evaluates the conjugate theta kernel of the basis polynomial. -/
+lemma kernelVector_apply (𝔪 : Modulus E) (Ψ : Matrix m r 𝔪.ResidueRing → ℂ)
+    (κ : NumberField.InfinitePlace E → ℕ → ℕ) (g : G E O.signs) (h : Gf E m)
+    (i : WeylIndex m κ) :
+    kernelVector O b 𝔪 Ψ κ g h i =
+      star (modKernelStdSpace O.W O.charW b 𝔪 Ψ
+        (fockLetters O.signs O.numbering (-1) (nablaBasis ℂ _ κ i)) g h) := rfl
+
 /-- The level that fixes the rows `w`: the integral points (elements of `stdLevel E m`) whose
 reduction modulo `ϖ² Q` has the columns of the identity matrix off `e`, and whose reduction `A`
 modulo `ϖ²` satisfies `w A = w`. Here `ϖ` generates the product of the chosen places of `S`, and `Q`
@@ -293,6 +303,14 @@ def kernelClassSum {c : Type} (w : Matrix c m O.chosenModulusSq.ResidueRing) (e 
       (Exchange.columnDatum (Modulus.charOfTamePart (O.levelModulus 2) O.tamePart) reduceToChosenModulusSq w
         e)
       (letterPoly O.signs O.numbering 1 O.colsPlus (y h)) g h
+
+variable {O} in
+/-- Scaling the polynomial coefficients at every class by `c` scales the kernel class sum by `c`. -/
+lemma kernelClassSum_smul {a : Type}
+    (w : Matrix a m O.chosenModulusSq.ResidueRing) (e : r ↪ m)
+    (c : ℂ) (y : Gf E m → WeylIndex m O.colsPlus → ℂ) (g : G E O.signs) :
+    kernelClassSum O b w e (fun h : Gf E m ↦ c • y h) g = c * kernelClassSum O b w e y g := by
+  simp [kernelClassSum, mul_classSum, ← modKernelBilin_apply]
 
 end MemberKernels
 
@@ -453,7 +471,8 @@ noncomputable def DividedLattice.reducedInverseLattice (C G : Matrix n n (Ô E))
     rw [dividedLatticeScaledInverse_apply (O := O) C G hCG a b]
     simp (maxDischargeDepth := 5) [star_mem_Ô, O.genIntAdele.2, add_mem, mul_mem, sub_mem, ite_mem]⟩
 
-/-- The scaled inverse of this lattice is the prescribed matrix reduced modulo the squared level. -/
+/-- If `C * G = O.genIntAdele • 1`, the lattice `L` constructed from `C` and `G` has
+`L.reducedScaledInverse = G.map O.chosenModulusSq.reduction`. -/
 lemma DividedLattice.reducedInverseLattice_spec (C G : Matrix n n (Ô E))
     (hCG : C * G = O.genIntAdele • 1) :
     let L := DividedLattice.reducedInverseLattice C G hCG
@@ -592,12 +611,13 @@ lemma congruenceTranslation_sub_one (V : DividedSplitting N m a O z)
   simp [congruenceTranslation_val]
 
 omit [DecidableEq n] [DecidableEq N] [DecidableEq m] [Fintype a] in
-/-- The matrix of the inverse congruence translation is `1 - Y`. -/
+/-- The congruence translation has matrix `1 + Y` and inverse matrix `1 - Y`, since `Y ^ 2 = 0`. -/
 lemma congruenceTranslation_spec (V : DividedSplitting N m a O z)
     (Y : Matrix r r O.chosenModulusSq.ResidueRing) (hY : V.genResidue • Y = 0) :
     (V.congruenceTranslation Y hY)⁻¹.val.val = 1 - Y := rfl
 
-/-- Invert the indicated square block of `x` when its reduction modulo `ϖ` is the identity. -/
+/-- For the block `B = x.submatrix (V.ε ∘ inr ∘ z) id` that reduces to the identity modulo `ϖ`,
+the translation has matrix `1 + (1 - B)` and inverse matrix `B`. -/
 def blockNormalizer (V : DividedSplitting N m a O z)
     (x : Matrix n r O.chosenModulusSq.ResidueRing)
     (hx : V.genResidue • (1 - x.submatrix (V.ε ∘ inr ∘ z) id) = 0) : V.congruenceGroup :=
@@ -802,34 +822,39 @@ lemma isBlockNormalised_mul_iff (V : DividedSplitting N m a O z)
     ← Matrix.mul_assoc, V.mul_congruenceGroup_eq_smul_iff]
 
 open scoped Classical in
-/-- The Hermite frame of a lift stacked over the scalar generator. -/
+/-- The frame is the first output of `hermiteOfOrder` on `fromRows t (O.genIntAdele • 1)`,
+with the rows of `t` ordered first. -/
 def stackOverGenScalarFrame (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
     GL (a ⊕ N) (Ô E) :=
   ((ValuationPairOps.finAdele (E := E)).top.hermiteOfOrder (rows.map Sum.inl ++ cols.map Sum.inr)
     cols .inr (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))) 0).1
 
 open scoped Classical in
-/-- The Hermite divisor of the lift stacked over the generator. -/
+/-- The divisor is the second output of the same ordered Hermite factorization of
+`fromRows t (O.genIntAdele • 1)`. -/
 def stackOverGenScalarDivisor (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
     Matrix N N (Ô E) :=
   ((ValuationPairOps.finAdele (E := E)).top.hermiteOfOrder (rows.map Sum.inl ++ cols.map Sum.inr)
     cols .inr (fromRows t (O.genIntAdele • 1 : Matrix N N (Ô E))) 0).2
 
 open scoped Classical in
-/-- The bottom right block of the Hermite frame, which completes the divisor to the generator. -/
+/-- The cofactor is `K.val.toBlocks₂₂` for the Hermite frame `K`. Multiplying it by the divisor
+gives the scalar generator on the lower block. -/
 def stackOverGenScalarCofactor (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
     Matrix N N (Ô E) :=
   (stackOverGenScalarFrame (O := O) rows cols t).val.toBlocks₂₂
 
 open scoped Classical in
-/-- Reduction of the last columns of the Hermite frame. -/
+/-- The column map is `(K.val.submatrix id inr).map O.chosenModulusSq.reduction`,
+where `K` is the Hermite frame. -/
 def stackOverGenScalarColumnMap (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
     Matrix (a ⊕ N) N O.chosenModulusSq.ResidueRing :=
   ((stackOverGenScalarFrame (O := O) rows cols t).val.submatrix id inr).map
     O.chosenModulusSq.reduction
 
 open scoped Classical in
-/-- Reduction of the last rows of the inverse Hermite frame. -/
+/-- The row map is `(K⁻¹.val.submatrix inr id).map O.chosenModulusSq.reduction`,
+where `K` is the Hermite frame. -/
 def stackOverGenScalarRowMap (rows : List a) (cols : List N) (t : Matrix a N (Ô E)) :
     Matrix N (a ⊕ N) O.chosenModulusSq.ResidueRing :=
   ((stackOverGenScalarFrame (O := O) rows cols t)⁻¹.val.submatrix inr id).map
@@ -837,8 +862,8 @@ def stackOverGenScalarRowMap (rows : List a) (cols : List N) (t : Matrix a N (Ô
 
 open scoped Classical in
 omit [DecidableEq n] [DecidableEq m] in
-/-- The integral factors multiply to the generator and the two stacks divide each other
-after reduction. -/
+/-- The Hermite cofactor `B` and divisor `H` satisfy `B * H = O.genIntAdele • 1`. Modulo `ϖ²`, the
+column map sends the reduced divisor to the reduced stack and the row map sends it back. -/
 lemma stackOverGenScalarFactors_spec (V : DividedSplitting N m a O z)
     (rows : List a) (cols : List N) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (t : Matrix a N (Ô E)) :

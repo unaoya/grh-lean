@@ -1,8 +1,8 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import New.GoodTwists.LiftRepresentations.MainPairSummands
-public import New.GoodTwists.LiftRepresentations.JumpBounds
+public import KeyTheorems.GoodTwists.LiftRepresentations.MainPairSummands
+public import KeyTheorems.GoodTwists.LiftRepresentations.JumpBounds
 public import New.LowerBound.RegularFamily.RepresentationData
 public import New.LowerBound.RegularFamily.LiftSettings
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
@@ -21,7 +21,16 @@ public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
 
 @[expose] public section
 
+open GoodTwists
+
+open Exchange
+
+open PoincareMap
+
+open FiniteGL
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 section RowJumps
 

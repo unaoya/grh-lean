@@ -49,6 +49,8 @@ shares one adelic group.
 
 @[expose] public section
 
+open Exchange
+
 namespace New
 
 open NumberField Topology U

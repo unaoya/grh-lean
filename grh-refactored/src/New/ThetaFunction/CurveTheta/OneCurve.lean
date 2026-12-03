@@ -139,12 +139,10 @@ lemma maxDerivPower_spec (n : ℕ) : IsGreatest
     | none => simp at h_arg
     | some j =>
       have h_j : j ∈ (List.range (n + 1)).argmax a := by simp [h_arg]
-      have h_power : C.maxDerivPower (p := p) n = j := by
-        unfold maxDerivPower
-        change ((List.range (n + 1)).argmax a).getD 0 = j
-        simp [h_arg]
+      have h_power : C.maxDerivPower (p := p) n = j :=
+        congrArg (fun choice : Option ℕ ↦ choice.getD 0) h_arg
       rw [h_power]
-      exact List.le_of_mem_argmax h_mem h_j
+      exact List.le_of_mem_argmax (f := a) h_mem h_j
   refine ⟨Set.mem_image_of_mem _ (pow_mem C.isSeriesGenerator_translatedY.generator_mem _),
     Set.forall_mem_image.2 fun g hg ↦ ?_⟩
   have hy : HasSubst (taylorVia ιₚ C.translatedY) := .of_constantCoeff_zero' (by simp)

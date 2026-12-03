@@ -10,6 +10,8 @@ Finite covers by congruence cosets and expansions of compactly supported, locall
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New

@@ -11,6 +11,8 @@ public import New.YoungDiagram.General.DeterminantProducts.Substitutions
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New.Rows

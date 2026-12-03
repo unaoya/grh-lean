@@ -40,7 +40,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -57,7 +57,7 @@ public import New.YoungDiagram.Grids.Parameters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.Twists.LValues.LValueRatios
-public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import New.NumberTheory.Twists.TrivialTwist
 public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.NumberTheory.Twists.LValues.HeckeValueNormRatios
@@ -68,7 +68,7 @@ public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.ThetaLift.DescentPair.PointForms
 public import New.ThetaLift.DescentPair.FalseLifts
 public import New.NumberTheory.General.PadicPlaces
-public import New.ProductFormula.PrimePadicIso
+public import NumberTheory.ProductFormula.PrimePadicIso
 public import New.NumberTheory.Twists.LValues.ModulusNormPowers
 
 /-!
@@ -97,6 +97,12 @@ Notions from other files:
 
 @[expose] public section
 
+open GoodTwists
+
+open Exchange
+
+open ProductFormula
+
 noncomputable section
 
 namespace New.Data
@@ -105,8 +111,8 @@ open Finset Fintype Exchange Rows Modulus MulChar
 
 variable {P : Parameters} {D : Data P} {c c' : D.MFoldTwist → ℂ}
 
-/-- The residue ring of the modulus ϖ^e·Q attached to ϑ, with (ϖ) the product of the chosen places,
-has order (∏ N w)^e · ∏_{w ∈ Q} N w, the first product running over the chosen places w. -/
+/-- The residue ring of `ϖ^e · Q` has cardinality `(∏_{w chosen} N w)^e * ϑ.normQ`.
+Here `ϑ.normQ = ∏_{w ∈ ϑ.Q} N w` and `(ϖ)` is the product of the chosen places. -/
 lemma card_residueRing_twistModulus (e : ℕ) (ϑ : D.TameChar) :
     Fintype.card (D.twistModulus ϑ e).ResidueRing =
       (∏ i : (i : Fin 2) × D.ChosenPlace i, (D.chosenPlace i).q) ^ e * ϑ.normQ := by
@@ -343,9 +349,9 @@ lemma isRamifiedRatio_quotientRatio {i j : ℕ} (hij : i < j) (hj : j ≤ D.m) :
 
 end Moduli
 
-/-- Let ν be tame for the squarefree modulus 𝔪₀ = ϖQ with weight γ and character χ of O_E/𝔪₀: ν has
-weight γ and a tame part (ψ_w) that is non-trivial exactly at the w ∣ 𝔪₀, and χ = ∏_{w ∣ 𝔪₀} ψ_w.
-Then χ is primitive: for each a ≠ 0 in O_E/𝔪₀ some χ(1 + ca) is neither 0 nor 1. -/
+/-- For every nonzero `a` modulo `𝔪₀ = ϖQ`, there is a `c` with `χ (1 + c * a) ≠ 0` and
+`χ (1 + c * a) ≠ 1`. Tameness gives the product of local characters for `χ`, nontrivial at each
+place of the squarefree modulus `𝔪₀`. -/
 lemma isPrimitiveMulChar_of_isTameFor {ϑ : D.TameChar} {ν : AutChar D.E}
     {γ : NumberField.InfinitePlace D.E → ℤ} {χ : MulChar (D.twistModulus ϑ 1).ResidueRing ℂ}
     (h_tame : IsTameFor (D.twistModulus ϑ 1) ν γ χ) : IsPrimitiveMulChar χ := by

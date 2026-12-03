@@ -16,6 +16,8 @@ and in the inverse L-value ratios.
 
 @[expose] public section
 
+open GoodTwists
+
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 /-- Let the projection to the space `Z` of lifts have denominator at most `exp β` per dimension of

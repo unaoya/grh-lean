@@ -1,9 +1,9 @@
 module
 
 public import New.LowerBound.RegularFamily.LevelGroupOrders
-public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
-public import New.GoodTwists.LiftRepresentations.LocalLattices
-public import New.GoodTwists.Selmer.SelmerData
+public import KeyTheorems.GoodTwists.LiftRepresentations.AttachedRepresentations
+public import KeyTheorems.GoodTwists.LiftRepresentations.LocalLattices
+public import KeyTheorems.GoodTwists.Selmer.SelmerData
 
 /-!
 # Main summands are Selmer data
@@ -12,15 +12,15 @@ A row is an `p`-adic representation `R` that satisfies `IsConjSelfDualWithInerti
 lattice `u` in a row `R`, with the crystalline conditions above `p`; the row is the main summand
 with scalars extended to `ℚ̄_p`.
 
-* `New.Selmer.IsConjSelfDualWithInertiaBounds.eventually_exists_selmerDatum`: over all large coefficient rings a
+* `GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.eventually_exists_selmerDatum`: over all large coefficient rings a
   row has a lattice that is a Selmer datum, with bounds for the global and the local terms.
 
 Notions from other files:
-* `New.Selmer.IsConjSelfDualWithInertiaBounds`: the hypotheses on an `p`-adic representation of the Galois group
+* `GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds`: the hypotheses on an `p`-adic representation of the Galois group
   of `D.E` under which its Selmer groups are estimated.
 * `New.Selmer.IsLatticeIn`: `u` over the coefficient ring `O` is conjugate to `R` over `ℚ̄_p`.
-* `New.Selmer.SelmerDatum`: a lattice `T` with local conditions and the number `β_T`.
-* `New.Selmer.crysCocyclesAt`, `New.Selmer.crysRelations`: the crystalline cocycles at a place above
+* `GoodTwists.Selmer.SelmerDatum`: a lattice `T` with local conditions and the number `β_T`.
+* `GoodTwists.Selmer.crysCocyclesAt`, `GoodTwists.Selmer.crysRelations`: the crystalline cocycles at a place above
   `p`, and the linear relations that hold on them.
 * `New.CoeffRing.normLength`: a length over `O`, rescaled so that `O / p` has length `1`.
 
@@ -31,7 +31,10 @@ See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 
 @[expose] public section
 
+open GoodTwists
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open NumberField Matrix Period Fintype IsDiscreteValuationRing LinearMap Finset DFunLike
 
@@ -56,14 +59,16 @@ variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p] {n : 
   [DecidableEq n] {t : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} {R : GalRep p D.E n}
   {O : CoeffRing p} {u : AbsGal D →* Matrix n n O}
 
-lemma IsConjSelfDualWithInertiaBounds.nonempty (hrow : AdmissibleMainSummandLike D t J R) : Nonempty n :=
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.nonempty (hrow : AdmissibleMainSummandLike D t J R) : Nonempty n :=
   card_pos_iff.1 hrow.rank_mem.1
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- Conjugate self-duality of a lattice `u` in a main summand `R`, on traces: `tr u
 (g^c) = cyclotomicInv(g) ^ (t - 1) * tr u (g⁻¹)` (truncated `ℕ` subtraction), where
 `g^c = conjGal g` is the conjugate of `g` by complex conjugation and `cyclotomicInv` is the inverse
 of the cyclotomic character `cyc`. -/
-lemma IsConjSelfDualWithInertiaBounds.trace_lattice_conjGal (hrow : AdmissibleMainSummandLike D t J R)
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.trace_lattice_conjGal (hrow : AdmissibleMainSummandLike D t J R)
     (hu : IsLatticeIn R u) (g : AbsGal D) :
     (u (conjGal g)).trace = cyclotomicInv p D.E O g ^ (t - 1) * (u g⁻¹).trace := by
   have h_dual : (R (conjGal g)).val.trace =
@@ -71,12 +76,13 @@ lemma IsConjSelfDualWithInertiaBounds.trace_lattice_conjGal (hrow : AdmissibleMa
   rw [← hu.trace_eq, ← hu.trace_eq] at h_dual
   simpa [Subtype.ext_iff, cyclotomicInv] using h_dual
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- Let `u` be an `O`-lattice (`IsLatticeIn R u`) in a main summand `R`
 (`AdmissibleMainSummandLike D t J R`, of which conjugate self-duality is used) whose image spans all
 matrices. If `g` acts by the scalar `y`, then `(conjGal g)⁻¹ = (c g c)⁻¹`, with `c` the complex
 conjugation, acts by the scalar `cyc(g) ^ (t - 1) * y`. Here `cyc` is the cyclotomic character and
 `cyclotomicInv` is its inverse. -/
-lemma IsConjSelfDualWithInertiaBounds.conjGal_inv_eq_smul_one (hrow : AdmissibleMainSummandLike D t J R)
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.conjGal_inv_eq_smul_one (hrow : AdmissibleMainSummandLike D t J R)
     (hu : IsLatticeIn R u)
     (h_span_top : Submodule.span O (Set.range u) = ⊤) {g : AbsGal D} {y : ↑O} (hy : u g = y • 1) :
     u (conjGal g)⁻¹ = (cyclotomicInv p D.E O g⁻¹ ^ (t - 1) * y) • 1 := by
@@ -98,17 +104,19 @@ lemma IsConjSelfDualWithInertiaBounds.conjGal_inv_eq_smul_one (hrow : Admissible
     ext_on_range h_span_top h_trace
   exact ext_iff_trace_mul_left.2 (LinearMap.ext_iff.1 h_forms)
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- A scalar by which a Galois element acts through `u` is a unit. The hypothesis `hrow` is used
 only to know that `n` is not empty. -/
-lemma IsConjSelfDualWithInertiaBounds.isUnit_of_eq_smul_one (hrow : AdmissibleMainSummandLike D t J R) {g : AbsGal D}
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.isUnit_of_eq_smul_one (hrow : AdmissibleMainSummandLike D t J R) {g : AbsGal D}
     {y : ↑O} (hy : u g = y • 1) : IsUnit y := by
   have h_pow : IsUnit (y ^ card n) := by simpa [hy] using isUnits_det_units (u.toHomUnits g)
   exact (isUnit_pow_iff (Nat.ne_of_gt hrow.rank_mem.1)).1 h_pow
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- For a main summand `R`, the number of negative integers among the Hodge–Tate jumps `J σ`,
 counted with multiplicity and summed over all complex embeddings `σ` of `D.E`, is at most the number
 of infinite places of `D.E` times `card n`. -/
-lemma IsConjSelfDualWithInertiaBounds.sum_countP_neg_le (hrow : AdmissibleMainSummandLike D t J R) :
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.sum_countP_neg_le (hrow : AdmissibleMainSummandLike D t J R) :
     ∑ σ : D.E →+* ℂ, (J σ).countP (· < 0) ≤ Core.numInfPlaces D.E * card n := by
   -- An embedding and its conjugate have at most `card n` negative jumps together.
   let neg (σ : D.E →+* ℂ) : ℕ := (J σ).countP (· < 0)
@@ -119,12 +127,13 @@ lemma IsConjSelfDualWithInertiaBounds.sum_countP_neg_le (hrow : AdmissibleMainSu
     _ = 2 * (Core.numInfPlaces D.E * card n) := by
       simp [Embeddings.card, finrank_eq_two_mul_card_infinitePlace, mul_assoc]
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- The rank inequality for an `O`-lattice `u` (`IsLatticeIn R u`) in a main summand `R`. For a
 place `v` above `p` let `crysCocyclesAt v u` be the `O`-module of crystalline cocycles of the
 decomposition group at `v` with values in `O ^ n`, acted on through `u`. The ranks of these modules
 add up to at most `card n` times the sum of the numbers of places of `D.E` above `p` and of infinite
 places of `D.E`. -/
-lemma IsConjSelfDualWithInertiaBounds.sum_finrank_crysCocyclesAt_le (hrow : AdmissibleMainSummandLike D t J R)
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.sum_finrank_crysCocyclesAt_le (hrow : AdmissibleMainSummandLike D t J R)
     (hu : IsLatticeIn R u) :
     ∑ v : placesDividing D.E p, Module.finrank O (crysCocyclesAt v u) ≤
       (card (placesDividing D.E p) + Core.numInfPlaces D.E) * card n := by
@@ -149,6 +158,7 @@ lemma IsConjSelfDualWithInertiaBounds.sum_finrank_crysCocyclesAt_le (hrow : Admi
         simp [h_rank, sum_add_distrib]
     _ ≤ (card (placesDividing D.E p) + Core.numInfPlaces D.E) * card n := by grw [h_sum, add_mul]
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- The global term. Let `u` be an `O`-lattice (`IsLatticeIn R u`) in a main summand `R` whose image
 spans all matrices. Let some `g` act by a scalar `α` and have cyclotomic character `p_l ^ card n`,
 where `p_l = D.levelPrime l` is one of the primes `p₀, p₁` of the data and `Ω = New.Ω` is the
@@ -158,7 +168,7 @@ character module of `W`, on which `x` acts by `y ↦ cyc(x^c) · y ∘ (x^c)⁻�
 cyclotomic character and `x^c = conjGal x`. Normalised so that `O / p` has length `1`, it is at most
 `card n` times the `p`-adic valuation of `D.chosenGroupOrder`, the product of the orders of
 `GL (D.r * D.t)` over the residue fields of the chosen places above `p₀` and `p₁`. -/
-lemma IsConjSelfDualWithInertiaBounds.normLength_congruenceTerm_le (hrow : AdmissibleMainSummandLike D t J R)
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_congruenceTerm_le (hrow : AdmissibleMainSummandLike D t J R)
     (hu : IsLatticeIn R u)
     (h_span_top : Submodule.span O (Set.range u) = ⊤) {g : AbsGal D} {l : Fin 2} {α : ↑O}
     (h_cyc : (cyclotomicChar Ω p g : ℤ_[p]) = D.levelPrime l ^ card n) (hg : u g = α • 1) :
@@ -189,6 +199,7 @@ lemma IsLatticeIn.normLength_addVal_det_sub_one (hu : IsLatticeIn R u) (g : AbsG
   obtain ⟨Φ, -, hΦ_u, hΦ_det_trace⟩ := hu.exists_algHom
   rw [O.normLength_addVal, ← (hΦ_det_trace (u g - 1)).1, map_sub, map_one, hΦ_u]
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- The local term. Let `u` be an `O`-lattice (`IsLatticeIn R u`) in a main summand `R` and `v` a
 place above one of the primes `p₀, p₁` of the data and prime to `p`. The number `localTerm u v` is
 the supremum, over nonzero `a` in `O`, of the excess over the length of `W = (O / a) ^ n` of the
@@ -196,7 +207,7 @@ length of the module of restrictions to the decomposition group at `v` of the lo
 global cocycles with values in `W`. Normalised so that `O / p` has length `1`, it is at most
 `card n` times the `p`-adic valuation of `D.chosenGroupOrder`, the product of the orders of
 `GL (D.r * D.t)` over the residue fields of the chosen places above `p₀` and `p₁`. -/
-lemma IsConjSelfDualWithInertiaBounds.normLength_localTerm_le (hrow : AdmissibleMainSummandLike D t J R)
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_localTerm_le (hrow : AdmissibleMainSummandLike D t J R)
     (hu : IsLatticeIn R u) {v : FinPlace D.E} (hv : v ∈ placesAboveM D \ placesDividing D.E p) :
     O.normLength (localTerm u v) ≤ card n * padicValNat p D.chosenGroupOrder := by
   -- The term is at most the valuation of `det (u γ - 1)` for the inertial `γ` of the row.
@@ -220,12 +231,13 @@ lemma IsConjSelfDualWithInertiaBounds.normLength_localTerm_le (hrow : Admissible
       (fun s hs ↦ hu.eq_one (hm_pow s hs)) h_near γ h_val_one, length_ker_le_addVal_det]
   grw [h_term, hu.normLength_addVal_det_sub_one, h_det]
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- The terms at the tame generator. Let `R` be a main summand and let `u` be a lattice in `R`. Let
 `w` be a chosen place above `p₀ p₁` and prime to `p`, and let `γ` be the tame generator at `w`. The
 number `firstPrimeTerms p u γ` is the sum of the valuations of `det (u g - 1)` for `g = γ` and
 `g = (conjGal γ)⁻¹`. Its normalised length `O.normLength` is at most `2 · card n` times the `p`-adic
 valuation of `D.chosenGroupOrder`. -/
-lemma IsConjSelfDualWithInertiaBounds.normLength_firstPrimeTerms_le (hrow : AdmissibleMainSummandLike D t J R)
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_firstPrimeTerms_le (hrow : AdmissibleMainSummandLike D t J R)
     (hu : IsLatticeIn R u) {w : FinPlace D.E} (hw_chosen : D.IsChosen w)
     (hw : w ∈ placesAboveM D \ placesDividing D.E p) :
     O.normLength (firstPrimeTerms p u w.isPlaceOver_placeOver.tameGenerator) ≤
@@ -235,6 +247,7 @@ lemma IsConjSelfDualWithInertiaBounds.normLength_firstPrimeTerms_le (hrow : Admi
   simp only [hu.normLength_addVal_det_sub_one]
   exact add_le_add h_det h_det_conj
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- The sum of the local terms. Let `u` be an `O`-lattice (`IsLatticeIn R u`) in a main summand `R`,
 let `S` be the set of places above `p p₀ p₁`, and let `w` be a chosen place above `p₀ p₁` and prime
 to `p`. Add the terms `localTerm u v` at the places `v` of `S` prime to `p` and the valuations of
@@ -242,7 +255,7 @@ to `p`. Add the terms `localTerm u v` at the places `v` of `S` prime to `p` and 
 (`firstPrimeTerms`). The normalised sum is at most `(4 f + 2) · card n` times the `p`-adic valuation
 of `D.chosenGroupOrder`, the product of the orders of `GL (D.r * D.t)` over the residue fields of
 the chosen places above `p₀` and `p₁`; `f = D.f` is the number of infinite places. -/
-lemma IsConjSelfDualWithInertiaBounds.normLength_placeTerms_add_firstPrimeTerms_le
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_placeTerms_add_firstPrimeTerms_le
     (hrow : AdmissibleMainSummandLike D t J R) (hu : IsLatticeIn R u)
     {S : Finset (FinPlace D.E)} (hS : ↑S = placesDividing D.E p ∪ placesAboveM D) {w : FinPlace D.E}
     (hw_chosen : D.IsChosen w) (hw : w ∈ placesAboveM D \ placesDividing D.E p) :
@@ -284,10 +297,11 @@ lemma IsLatticeIn.latticeScalarAt_spec {P : Parameters} {D : Data P} {p : ℕ} [
   by_cases hjk : j = k <;>
     simpa [Matrix.one_apply, hjk, h_diag] using congrFun₂ h_conj j k
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- For an `O`-lattice `u` (`IsLatticeIn R u`) in a main summand `R`, some element `γ` of an inertia
 group (`inertiaAbove`) at a place above the primes `p₀ p₁` of the data `D` and prime to `p` acts
 through `u` by a scalar `ζ` in `O` such that `ζ ^ 2 - 1` is a unit. -/
-lemma IsConjSelfDualWithInertiaBounds.exists_mem_inertiaAbove_eq_smul_one_isUnit
+lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.exists_mem_inertiaAbove_eq_smul_one_isUnit
     (hrow : AdmissibleMainSummandLike D t J R) (hu : IsLatticeIn R u) :
     ∃ γ ∈ inertiaAbove (placesAboveM D \ placesDividing D.E p), ∃ ζ : ↑O,
       u γ = ζ • 1 ∧ IsUnit (ζ ^ 2 - 1) := by
@@ -298,6 +312,7 @@ lemma IsConjSelfDualWithInertiaBounds.exists_mem_inertiaAbove_eq_smul_one_isUnit
   exact ⟨γ, hγ, latticeScalarAt (u := u) γ i, h_scalar,
     (O.isUnit_iff_norm_eq_one _).2 (by simpa [h_diag] using hy_unit)⟩
 
+open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- Main summands are Selmer data. Let `D` be the data for the parameters `P`, with field `D.E`, and
 let `n` be a finite index type. Fix a prime `p` and an isomorphism `ℂ ≃ ℚ̄_p` (`PadicIso p`). Let
 `R` be a row (`IsConjSelfDualWithInertiaBounds`): a continuous representation on `n`-vectors of the Galois group
@@ -314,7 +329,7 @@ on the allowed cocycles are those that hold on the crystalline cocycles at the p
 (`crysRelations`); and `T.β` has normalised length `O.normLength T.β` at most `(4 f + 3) · card n`
 times the `p`-adic valuation of `D.chosenGroupOrder`, with `f = D.f` the number of infinite
 places. -/
-theorem IsConjSelfDualWithInertiaBounds.eventually_exists_selmerDatum (hrow : AdmissibleMainSummandLike D t J R)
+theorem _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.eventually_exists_selmerDatum (hrow : AdmissibleMainSummandLike D t J R)
     {w : FinPlace D.E} (hw_chosen : D.IsChosen w) (hw : w ∈ placesAboveM D \ placesDividing D.E p) :
     ∀ᶠ O : CoeffRing p in .atTop,
       ∃ T : SelmerDatum p (admissibleBadPlaces D p) w.isPlaceOver_placeOver.tameGenerator O n,

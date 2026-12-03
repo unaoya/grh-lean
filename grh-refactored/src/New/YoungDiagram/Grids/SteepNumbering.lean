@@ -16,6 +16,8 @@ where the signs alternate and the weights lie in [-3B, -B].
 
 @[expose] public section
 
+open PoincareMap
+
 section SteepParameters
 
 local grind_pattern New.Data.liftWeight_add_gap_le => D.liftWeight a τ, D.liftWeight b τ

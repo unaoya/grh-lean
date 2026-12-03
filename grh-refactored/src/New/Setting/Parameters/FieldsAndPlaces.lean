@@ -285,7 +285,9 @@ namespace New.Parameters
 variable {P : Parameters} {s : ℕ}
 
 open scoped Classical in
-/-- Largest matching exponent below the conductor (zero on an empty set). -/
+/-- For a root of unity `y` in `P.E s`, the unique exponent `k < P.q₁ s` with
+`P.ζ s ^ k = y`. The generator has order `P.q₁ s`, so at most one exponent in that range
+matches. The finite maximum is zero when the set of matching exponents is empty. -/
 noncomputable def zetaExponent (P : Parameters) (s : ℕ) (y : P.E s) : ℕ :=
   ((Finset.range (P.q₁ s)).filter fun k ↦ P.ζ s ^ k = y).sup id
 

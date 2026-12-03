@@ -11,6 +11,8 @@ The Hecke polynomial operator vanishes at the root supplied by the descent pair.
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New
 
 section DescentPairHecke

@@ -155,10 +155,11 @@ lemma LValueData.map_pairWeilFinite_blockDatum {P : Parameters} {s : ℕ} {n : T
   let χY : ℂ :=
     pairChar (s := 1) (s' := 1) Y.descentPair.charW Y.descentPair.charV
       ((1, g * scalarFin Unit z⁻¹), 1, h)
-  have hχX : χX = (X.descentPair.charV.val u : ℂ)⁻¹ := by simp [χX, DescentPair.charW, u]
+  have hχX : χX = (X.descentPair.charV.val u : ℂ)⁻¹ := by
+    simp [χX, X.descentPair_charW_eq_one, u]
   have hχY : χY = (Y.descentPair.charV.val u * Y.descentPair.charV.val v : ℂ)⁻¹ := by
     simp only [χY, pairChar_apply, ← one_mk_mul_one_mk g, map_mul]
-    simp [DescentPair.charW, u, v]
+    simp [Y.descentPair_charW_eq_one, u, v]
   have h_char : σ χX * multiplierRatio σ g' = Y.descentPair.charV.val v * χY := by
     have h_ratio_ne : multiplierRatio σ g' ≠ 0 := by simp [h_ratio]
     rw [hχX, hχY, map_inv₀, h_charV_conj]

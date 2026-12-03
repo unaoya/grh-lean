@@ -11,6 +11,8 @@ public import Lib.Weil.DualPair.KernelLaws
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data
@@ -77,7 +79,7 @@ lemma smul_kernelForm_apply (H : pair.HasLiftRank n) (ϑ : D.TameChar) (g : Gf D
   have form_eq : X.kernelForm g h = ∑ A : TwistGL (D.levelPlaces ϑ) Unit, X.kernelValue 1
       (vacuumDatum (stdSpace D.E Unit) (stdSpace D.E n) (X.descentPair.levelModulus 1)
         X.descentPair.identityBlockIndicator) (g * (D.levelPlaces ϑ).twistResidueLift A) h := by
-    simp [X, vacuumDatum, kernelForm, kernelValue, DescentPair.blockDatum_eq_sum_modDatum,
+    simp [X, vacuumDatum, kernelForm_apply, kernelValue, DescentPair.blockDatum_eq_sum_modDatum,
       sum_mulVec, rep_apply_apply]
   -- the two scales of `pointKernel` come out of the datum and of the jets as powers
   simp [X, form_eq, smul_sum, kernelValue, pointDatum, boxes_eq, smul_smul, smul_mulVec,

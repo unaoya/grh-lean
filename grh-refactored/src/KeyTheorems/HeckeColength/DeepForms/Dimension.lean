@@ -1,0 +1,802 @@
+module
+
+public import Lib.General.Algebra.MultivariatePolynomials
+public import New.NumberTheory.Polynomials.HomogeneousExponentPacking
+public import KeyTheorems.HeckeColength.Setting.TwistingData
+public import KeyTheorems.HeckeColength.Setting.MeanDepthBound
+public import New.NumberTheory.Polynomials.MonomialDeterminants
+public import New.LinearAlgebra.CoordinateRestriction
+
+/-!
+# Few forms have only deep translates
+
+Let `T` be a Frobenius cycle over a field `K` of characteristic `p`. The space
+`HeckeColength.FrobeniusCycle.deepForms` consists of the forms all of whose translates have only monomials of
+depth at least `δ`. Such a form vanishes to order `δ` at many points, which are cut out by equations
+with small leading powers, so it has a monomial of large weighted degree. The sum of the weighted
+degrees of all monomials therefore bounds the sum of the dimensions of these spaces. With
+`HeckeColength.FrobeniusCycle.exists_originFunctions_factorization_det_dvd`, the bound leads to the theorem on
+elementary divisors, `HeckeColength.FrobeniusCycle.elementary_divisors`.
+
+Notions from other files:
+* `HeckeColength.FrobeniusCycle N W K`: a prime `p` with a power `P`, ring maps `embedding s : W → K` for the
+  letters `s` in `ZMod N`, which are alternately even and odd, and a residue field of `W` with
+  `q = P ^ N` elements.
+* `HeckeColength.FrobeniusCycle.deepIndicator`: the indicator of the variables `(b, s)` that are deep for `r`,
+  that is, `s` is even and `r ≤ b`, or `s` is odd and `b < r`.
+* `New.Exponents N k n`, `New.polyOfCoeffs`: the exponents of the monomials in the variables
+  `(b, s)` of degree `n` in each letter, and the polynomial with given coefficients at them.
+* `HeckeColength.FrobeniusCycle.polyAction`: the action of `GL_k(W)` on polynomials in the variables `(b, s)`.
+
+## Main definitions and results
+
+* `HeckeColength.entryRow`, `HeckeColength.entryCol`: for `k = 2 r + m`, the row `< r` and
+  the column `≥ r` of the position in a `k × k` matrix named by `t` in `Fin r × Fin (m + 1)`.
+* `HeckeColength.FrobeniusCycle.entryFormValue`: the point attached to residues `y t` at the positions. Its
+  coordinates are linear forms in lifts of the `y t`, with coefficients
+  `HeckeColength.FrobeniusCycle.entryCoeff`, each zero or a variable up to sign.
+* `HeckeColength.FrobeniusCycle.exists_monomialWeight_ge_of_mem_deepForms`: a non-zero form in
+  `HeckeColength.FrobeniusCycle.deepForms` has a monomial of large weight.
+* `HeckeColength.FrobeniusCycle.sum_finrank_deepForms_le`: the dimensions of the spaces of forms all of whose
+  translates have depth at least `1, 2, …, M` add up to at most `HeckeColength.divisorConstant`
+  times the number of exponents.
+
+## Relation to the literature
+
+Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divisors`, shown for
+this proof.
+
+See `KeyTheorems.HeckeColength.BoundedDefect.DefectCount` for related work.
+-/
+
+@[expose] public section
+
+open New
+
+noncomputable section
+
+/-! ## Deep forms have a monomial of large weight -/
+
+namespace HeckeColength.FrobeniusCycle
+
+open MvPolynomial Matrix Finset Finsupp IsLocalRing Fintype Ideal
+
+section DeepForms
+
+variable {N k : ℕ} {W K : Type} [CommRing W] [IsLocalRing W] [Field K] (T : FrobeniusCycle N W K)
+
+theorem deepIndicator_eq_zero_or_eq_one (r : ℕ) (v : Fin k × ZMod N) :
+    T.deepIndicator r v = 0 ∨ T.deepIndicator r v = 1 :=
+  (ite_eq_or_eq _ 1 0).symm
+
+/-- For every `r` and every index `b`, the variable `(b, s)` is deep for half of the letters `s` in
+`ZMod N`: even and odd letters (`T.isEven`) alternate, and `T.deepIndicator r (b, s)` is `1` if `s`
+is even and `r ≤ b`, or `s` is odd and `b < r`, and `0` otherwise. -/
+theorem sum_deepIndicator [NeZero N]
+    (r : ℕ) (b : Fin k) : ∑ s : ZMod N, T.deepIndicator r (b, s) = N / 2 := by
+  -- Shifting `s` by one swaps deep and shallow, so twice the sum is `N`.
+  have h_pair (s : ZMod N) : T.deepIndicator r (b, s + 1) + T.deepIndicator r (b, s) = 1 := by
+    cases h_even : T.isEven s <;> by_cases hb : r ≤ b <;>
+      simp [deepIndicator, T.isEven_succ, h_even, hb]
+  have h_shift : ∑ s : ZMod N, T.deepIndicator r (b, s + 1) = ∑ s, T.deepIndicator r (b, s) :=
+    Equiv.sum_comp (Equiv.addRight (1 : ZMod N)) fun s ↦ T.deepIndicator r (b, s)
+  have h_twice : ∑ s : ZMod N, (T.deepIndicator r (b, s + 1) + T.deepIndicator r (b, s)) = N := by
+    simp [h_pair]
+  simp only [sum_add_distrib, h_shift] at h_twice
+  lia
+
+variable [NeZero N]
+
+/-- The exponent of the Frobenius power used for a variable in the common-zero count. -/
+def deepOrderExponent (r : ℕ) (v : Fin k × ZMod N) : ℕ :=
+  T.deepIndicator r v * if 2 * r ≤ v.1 then 2 * r else 1
+
+/-- The degree given to the variable `v = (b, s)` in the count of common zeros behind
+`HeckeColength.FrobeniusCycle.exists_monomialWeight_ge_of_mem_deepForms`, a power of `P = T.P`: it is `P ^ (2 r)` if
+`v` is deep for `r` (`T.deepIndicator r v = 1`) and `2 r ≤ b`, `P` if `v` is deep and `b < 2 r`, and
+`1` if `v` is not deep. -/
+def deepOrder (r : ℕ) (v : Fin k × ZMod N) : ℕ :=
+  T.P ^ T.deepOrderExponent r v
+
+/-- For `k = 2 r + m`, the product of the degrees `T.deepOrder r v` over all variables is at most
+`q ^ (r (m + 1))`, the number of families of `r (m + 1)` residues of `W`, whose residue field has
+`q = T.q = P ^ N` elements. -/
+theorem prod_deepOrder_le {r m : ℕ} (hm : 2 * r + m = k) :
+    ∏ v : Fin k × ZMod N, T.deepOrder r v ≤ T.q ^ (r * (m + 1)) := by
+  subst hm
+  -- Each index `b` has `N / 2` deep variables; `2 r` indices are below `2 r`, and `m` are not.
+  have h_sum : ∑ v : Fin (2 * r + m) × ZMod N,
+      T.deepOrderExponent r v =
+        2 * r * (N / 2) + m * (N / 2 * (2 * r)) := by
+    rw [sum_prod_type, Fin.sum_univ_add]
+    simp [deepOrderExponent, ← Finset.sum_mul, sum_deepIndicator, Nat.not_le_of_lt (Fin.is_lt _)]
+  calc ∏ v : Fin (2 * r + m) × ZMod N, T.deepOrder r v
+      = T.P ^ (N / 2 * 2 * (r * (m + 1))) := by
+        simp only [deepOrder, prod_pow_eq_pow_sum, h_sum]
+        ring
+    _ ≤ T.P ^ (N * (r * (m + 1))) := by
+        gcongr
+        exacts [mod_cast T.one_lt_P.le, N.div_mul_le_self 2]
+    _ = T.q ^ (r * (m + 1)) := by rw [q, pow_mul T.P]
+
+/-- If `F` lies in `T.deepForms k n r τ`, the coefficient of its translate by `g` (the matrix of `g`
+on coefficient vectors is `T.letterRep n g`) vanishes at every monomial `β` whose degree in the
+variables that are deep for `r` is below `τ`. -/
+theorem letterRep_mulVec_eq_zero_of_mem_deepForms {n r τ : ℕ} {F : Exponents N k n → K}
+    (hF : F ∈ T.deepForms k n r τ) (g : GL (Fin k) W) {β : Exponents N k n}
+    (hβ : T.depth k n r β < τ) : (T.letterRep n g *ᵥ F) β = 0 := by
+  -- With a single block, the Levi subgroup is all of `GL_k(W)`.
+  exact Ideal.mem_bot.1 (hF g (fun i j hij ↦ absurd rfl hij) β hβ)
+
+/-- Let `F` lie in `T.deepForms k n r τ`. If a ring map `ψ` sends the translates by `g⁻¹` of the
+deep variables into an ideal `𝔪`, then it sends the form with coefficients `F` into `𝔪 ^ τ`. -/
+theorem map_polyOfCoeffs_mem_pow_of_mem_deepForms {n r τ : ℕ} {F : Exponents N k n → K}
+    (hF : F ∈ T.deepForms k n r τ) {L : Type} [CommRing L]
+    (ψ : MvPolynomial (Fin k × ZMod N) K →+* L) (𝔪 : Ideal L) (g : GL (Fin k) W)
+    (h_var : ∀ v : Fin k × ZMod N, ψ (T.polyAction g⁻¹ (X v)) ∈ 𝔪 ^ T.deepIndicator r v) :
+    ψ (polyOfCoeffs F) ∈ 𝔪 ^ τ := by
+  -- `F` is the translate by `g⁻¹` of its translate `G` by `g`, whose monomials are deep.
+  let G : Exponents N k n → K := T.letterRep n g *ᵥ F
+  have hF_eq : F = T.letterRep n g⁻¹ *ᵥ G := by simp [G, ← map_mul]
+  have h_expand : ψ (polyOfCoeffs F) = ∑ β : Exponents N k n,
+      ψ (C (G β)) * ∏ v : Fin k × ZMod N, ψ (T.polyAction g⁻¹ (X v)) ^ exponentOf β v := by
+    rw [hF_eq, ← polyAction_polyOfCoeffs]
+    simp [polyOfCoeffs, monomial_eq]
+  rw [h_expand]
+  refine sum_mem fun β _ ↦ ?_
+  obtain h_deep | h_shallow := le_or_gt τ (T.depth k n r β)
+  · have h_pow : 𝔪 ^ T.depth k n r β =
+        ∏ v : Fin k × ZMod N, (𝔪 ^ T.deepIndicator r v) ^ exponentOf β v := by
+      simp [depth, weight_eq_sum, ← prod_pow_eq_pow_sum, pow_mul']
+    refine pow_le_pow_right h_deep (mul_mem_left _ _ ?_)
+    rw [h_pow]
+    exact prod_mem_prod fun v _ ↦ pow_mem_pow (h_var v) _
+  · simp [show G β = 0 from T.letterRep_mulVec_eq_zero_of_mem_deepForms hF g h_shallow]
+
+/-- For a ring map `x` from the polynomials to `L`, the ring map to polynomials over `L` that keeps
+the variables that are deep for `r` and sends the constants and the other variables to their images
+under `x`. -/
+def specializeShallow {L : Type} [CommRing L] (r : ℕ) (x : MvPolynomial (Fin k × ZMod N) K →+* L) :
+    MvPolynomial (Fin k × ZMod N) K →+* MvPolynomial (Fin k × ZMod N) L :=
+  eval₂Hom (C.comp (x.comp C)) fun v : Fin k × ZMod N ↦
+    if T.deepIndicator r v = 0 then C (x (X v)) else X v
+
+omit [NeZero N] in
+/-- A constant `C a` maps to the constant `C (x (C a))`. -/
+@[simp]
+lemma specializeShallow_C {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (a : K) :
+    T.specializeShallow r x (C a) = C (x (C a)) := by
+  simp [specializeShallow]
+
+omit [NeZero N] in
+/-- The specialization keeps `X v` when `v` is deep. -/
+lemma specializeShallow_X_of_deep {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) {v : Fin k × ZMod N}
+    (hv : T.deepIndicator r v ≠ 0) : T.specializeShallow r x (X v) = X v := by
+  simp [specializeShallow, hv]
+
+omit [NeZero N] in
+/-- The specialization sends a shallow variable `X v` to the constant `C (x (X v))`. -/
+lemma specializeShallow_X_of_shallow {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) {v : Fin k × ZMod N}
+    (hv : T.deepIndicator r v = 0) : T.specializeShallow r x (X v) = C (x (X v)) := by
+  simp [specializeShallow, hv]
+
+/-- The specialization of a monomial factors into the value of its shallow part and the monomial
+in its deep variables. -/
+lemma specializeShallow_monomial {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L)
+    (α : Fin k × ZMod N →₀ ℕ) (a : K) :
+    T.specializeShallow r x (monomial α a) =
+      C (x (C a) * x (∏ v with T.deepIndicator r v = 0, X v ^ α v)) *
+        ∏ v with T.deepIndicator r v ≠ 0, X v ^ α v := by
+  classical
+  simp [specializeShallow, prod_fintype, prod_ite, mul_assoc]
+
+omit [NeZero N] in
+/-- Evaluating the remaining variables at `x ∘ X` recovers the original evaluation `x`. -/
+@[simp]
+lemma eval_comp_specializeShallow {L : Type} [CommRing L] (r : ℕ)
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) :
+    (eval (x ∘ X)).comp (T.specializeShallow r x) = x := by
+  ext v
+  · simp
+  · by_cases hv : T.deepIndicator r v = 0
+    · simp [T.specializeShallow_X_of_shallow r x hv]
+    · simp [T.specializeShallow_X_of_deep r x hv]
+
+omit [NeZero N] in
+/-- If `x` is injective, so is `T.specializeShallow r x`. This is the ring map that keeps the
+variables deep for `r` and reads the constants and the other variables in `L` through `x`. A
+variable `X (b, s)` is deep for `r` if `T.isEven s` and `r ≤ b`, or if `s` is odd and `b < r`. -/
+theorem specializeShallow_injective {L : Type} [CommRing L] (r : ℕ)
+    {x : MvPolynomial (Fin k × ZMod N) K →+* L} (hx : Function.Injective x) :
+    Function.Injective (T.specializeShallow r x) := by
+  have h_comp : Function.Injective ((⇑(eval (x ∘ X))) ∘ ⇑(T.specializeShallow r x)) := by
+    rw [← RingHom.coe_comp, T.eval_comp_specializeShallow]
+    exact hx
+  exact h_comp.of_comp
+
+/-- If `x` is injective, the ring map `T.specializeShallow r x` does not send the polynomial with
+coefficients `F ≠ 0` to zero. -/
+theorem specializeShallow_polyOfCoeffs_ne_zero {L : Type} [CommRing L] {n : ℕ} (r : ℕ)
+    {x : MvPolynomial (Fin k × ZMod N) K →+* L} (hx : Function.Injective x)
+    {F : Exponents N k n → K} (hF_ne : F ≠ 0) : T.specializeShallow r x (polyOfCoeffs F) ≠ 0 := by
+  obtain ⟨β, hβ⟩ : ∃ β : Exponents N k n, F β ≠ 0 := Function.ne_iff.1 hF_ne
+  have h_coeff : (polyOfCoeffs F).coeff (exponentOf β) = F β := by simp [polyOfCoeffs]
+  rw [map_ne_zero_iff _ (T.specializeShallow_injective r hx), MvPolynomial.ne_zero_iff]
+  exact ⟨exponentOf β, h_coeff.trans_ne hβ⟩
+
+/-- Keep the deep coordinates of an exponent vector and set its shallow coordinates to zero. -/
+noncomputable def deepExponent (r : ℕ) {n : ℕ} (β : Exponents N k n) :
+    Fin k × ZMod N →₀ ℕ := by
+  classical
+  exact Finsupp.indicator {v | T.deepIndicator r v ≠ 0} fun v _ ↦ exponentOf β v
+
+/-- A term of the specialization has an input monomial with the same deep exponent;
+this is the witness expressed by `sourceMonomials_nonempty`. -/
+theorem exists_sourceMonomial {L : Type} [CommRing L] {n r : ℕ}
+    {x : MvPolynomial (Fin k × ZMod N) K →+* L} {F : Exponents N k n → K}
+    {α : Fin k × ZMod N →₀ ℕ} (hα : α ∈ (T.specializeShallow r x (polyOfCoeffs F)).support) :
+    ∃ β : Exponents N k n, F β ≠ 0 ∧ α = T.deepExponent r β := by
+  let deep : Finset (Fin k × ZMod N) := {v | ¬T.deepIndicator r v = 0}
+  let deepPart (β : Exponents N k n) : Fin k × ZMod N →₀ ℕ :=
+    Finsupp.indicator deep fun v _ ↦ exponentOf β v
+  let c (β : Exponents N k n) : L :=
+    x (C (F β)) * x (∏ v with T.deepIndicator r v = 0, X v ^ exponentOf β v)
+  have h_expand : T.specializeShallow r x (polyOfCoeffs F) =
+      ∑ β : Exponents N k n, C (c β) * ∏ v ∈ deep, X v ^ exponentOf β v := by
+    simp [polyOfCoeffs, specializeShallow_monomial, c, deep]
+  have h_coeff : ∑ β : Exponents N k n, (if α = deepPart β then c β else 0) ≠ 0 := by
+    simpa [h_expand, coeff_sum, coeff_prod_X_pow] using hα
+  obtain ⟨β, h_eq, hc⟩ : ∃ β : Exponents N k n, α = deepPart β ∧ c β ≠ 0 := by
+    simpa using exists_ne_zero_of_sum_ne_zero h_coeff
+  have h_deep : deepPart β = T.deepExponent r β := by
+    ext v
+    simp [deepPart, deepExponent, deep, Finsupp.indicator_apply]
+  exact ⟨β, fun h_zero ↦ by simp [c, h_zero] at hc, h_eq.trans h_deep⟩
+
+end DeepForms
+
+section Points
+
+variable {N k : ℕ} {W K : Type} [CommRing W] [IsLocalRing W] [Field K] (T : FrobeniusCycle N W K)
+
+/-!
+The pairs in `Fin r × Fin (m + 1)` name the positions where a `k × k` matrix `A` over `W` may have
+non-zero entries.
+-/
+
+/-- For `k = 2 r + m`, the pair `t = (a, l)` with `a < r` and `l ≤ m` names a position of a `k × k`
+matrix in the row `a`.
+The former `FrobeniusCycle.entryRow` used this index for the translations in the depth estimate. -/
+def _root_.HeckeColength.entryRow {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) : Fin k := ⟨t.1, by lia⟩
+
+/-- For `k = 2 r + m`, the pair `t = (a, l)` names a position of a `k × k` matrix in the column
+`a + r` if `l = 0`, and in the column `k - l ≥ 2 r` otherwise.
+The former `FrobeniusCycle.entryCol` used this index for the translations in the depth estimate. -/
+def _root_.HeckeColength.entryCol {r m : ℕ} (hm : 2 * r + m = k) (t : Fin r × Fin (m + 1)) : Fin k :=
+  ⟨if t.2 = 0 then t.1 + r else k - t.2, by lia⟩
+
+/-- Let the position `t = (a, l)` lie in the row `a` and the column `c`, which is `a + r` if
+`l = 0` and `k - l` otherwise
+(`entryRow`, `entryCol`), and let `s` be the letter (second component) of `v`. This polynomial is
+`X (a, s)` if `s` is even and `v = (c, s)`, it is `-X (c, s)` if `s` is odd and `v = (a, s)`, and it
+is `0` otherwise; `T.rootVar` picks the index by the parity of `s`. For a matrix `A` over `W`
+supported on the positions, the translate of `X v` by `(1 + A)⁻¹` is `X v` minus a linear form in
+the entries of `ι_s(A)`, where `ι_s = T.embedding s`, and this is its coefficient at `t`. -/
+noncomputable def entryCoeff {r m : ℕ} (hm : 2 * r + m = k) (v : Fin k × ZMod N)
+    (t : Fin r × Fin (m + 1)) : MvPolynomial (Fin k × ZMod N) K :=
+  (if T.rootVar (entryRow hm t) (entryCol hm t) v.2 = v then
+    X (T.rootVar (entryCol hm t) (entryRow hm t) v.2) else 0) * if T.isEven v.2 then 1 else -1
+
+/-- The point attached to the matrix `A` whose entries `(y t).out` at the positions `t` lift the
+residues `y t`: its coordinate `v = (b, s)` is the linear form with coefficients `T.entryCoeff hm v`
+in the entries of `ι_s(A)`, where `ι_s = T.embedding s`, read in `L` through `x`. -/
+noncomputable def entryFormValue {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (y : Fin r × Fin (m + 1) → ResidueField W)
+    (v : Fin k × ZMod N) : L :=
+  (fun t : Fin r × Fin (m + 1) ↦ x (C (T.embedding v.2 (y t).out))) ⬝ᵥ x ∘ T.entryCoeff hm v
+
+/-- In characteristic `p`, raising a coordinate of the point `T.entryFormValue hm x y` to the power
+`P ^ j` raises its coefficients to that power and moves its letter `s` to `s + j`.
+
+The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring maps
+`ι_s = T.embedding s : W → K` on the local ring `W` for the letters `s` in `ZMod N`, and a parity
+`T.isEven s` that alternates with `s`. For `k = 2 r + m`, a pair `t = (a, l)` in
+`Fin r × Fin (m + 1)` names the position of a `k × k` matrix in the row `a` and the column `a + r`
+if `l = 0` and `k - l` otherwise. -/
+lemma entryFormValue_pow {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    {x : MvPolynomial (Fin k × ZMod N) K →+* L} [CharP K T.p] [CharP L T.p]
+    (y : Fin r × Fin (m + 1) → ResidueField W) (v : Fin k × ZMod N) (j : ℕ) :
+    T.entryFormValue hm x y v ^ T.P ^ j =
+      (x ∘ T.entryCoeff hm v) ^ T.P ^ j ⬝ᵥ
+        fun t : Fin r × Fin (m + 1) ↦ x (C (T.embedding (v.2 + j) (y t).out)) := by
+  have : Fact T.p.Prime := ⟨T.prime⟩
+  have h_frob (u : W) : T.embedding (v.2 + j) u = T.embedding v.2 u ^ T.P ^ j := by
+    simpa [CharP.cast_eq_zero, sub_eq_zero] using T.frobenius_pow_congr j v.2 u
+  -- `T.P ^ j` is a power of `p`, so raising to it commutes with the sum and with the products.
+  rw [entryFormValue, dotProduct_comm, dotProduct, ← pow_mul, sum_pow_char_pow]
+  simp [dotProduct, pow_mul, mul_pow, h_frob]
+
+/-- Unipotent change of variables for shallow specialization. The lifted entries occupy
+disjoint row and column blocks, so negating them gives the inverse.
+The former `FrobeniusCycle.shallowTranslation` used this matrix to specialize the shallow variables. -/
+noncomputable def _root_.HeckeColength.shallowTranslation {r m k : ℕ} (hm : 2 * r + m = k)
+    {W : Type} [CommRing W] [IsLocalRing W] (y : Fin r × Fin (m + 1) → ResidueField W) :
+    GL (Fin k) W := by
+  let A : Matrix (Fin k) (Fin k) W :=
+    ∑ t : Fin r × Fin (m + 1), Matrix.single (entryRow hm t) (entryCol hm t) (y t).out
+  -- The positions lie in rows `< r` and columns `≥ r`, so `A ^ 2 = 0` and `1 - A` inverts `1 + A`.
+  have h_row (t : Fin r × Fin (m + 1)) : entryRow hm t < r := t.1.isLt
+  have h_col (t : Fin r × Fin (m + 1)) : r ≤ entryCol hm t := by grind [entryCol]
+  have h_sq : A * A = 0 := by
+    simp [A, univ.sum_mul_sum, fun t t' ↦ (Fin.lt_def.2 ((h_row t').trans_le (h_col t))).ne']
+  exact ⟨1 + A, 1 - A, by simp [add_mul, mul_sub, h_sq], by simp [sub_mul, mul_add, h_sq]⟩
+
+/-- There is `g` in `GL_k(W)` such that the ring map `T.specializeShallow r x`, which keeps the deep
+variables and reads the constants and the other variables in `L` through `x`, sends the translate by
+`g⁻¹` of each deep variable `X v` to `X v - z v`.
+
+The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring maps
+`ι_s = T.embedding s : W → K` on the local ring `W` for the letters `s` in `ZMod N`, and a parity
+`T.isEven s` that alternates with `s`. An element `g` of `GL_k(W)` translates polynomials by the
+substitution `T.polyAction g`, which sends `X (b, s)` to `∑ c, g_s c b * X (c, s)`, where `g_s` is
+`ι_s` applied to the entries of `g` for even `s` and of its inverse transpose for odd `s`.
+
+For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
+matrix in the row `a` and the column `a + r` if `l = 0` and `k - l` otherwise. For residues `y t` of
+`W` with lifts `(y t).out`, the point `z = T.entryFormValue hm x y` has the coordinate
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
+lemma specializeShallow_polyAction_X_eq_sub [NeZero N]
+    {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    {x : MvPolynomial (Fin k × ZMod N) K →+* L} (y : Fin r × Fin (m + 1) → ResidueField W) :
+    let g := shallowTranslation hm y
+    ∀ v : Fin k × ZMod N, T.deepIndicator r v ≠ 0 →
+      T.specializeShallow r x (T.polyAction g⁻¹ (X v)) = X v - C (T.entryFormValue hm x y v) := by
+  intro g v hv
+  -- Take `g = 1 + A`, where `A` has the entry `(y t).out` at each position `t`.
+  let A : Matrix (Fin k) (Fin k) W :=
+    ∑ t : Fin r × Fin (m + 1), Matrix.single (entryRow hm t) (entryCol hm t) (y t).out
+  have A_apply (a b : Fin k) : A a b = ∑ t : Fin r × Fin (m + 1),
+      if entryRow hm t = a ∧ entryCol hm t = b then (y t).out else 0 := by
+    simp [A, Matrix.sum_apply, Matrix.single]
+  have h_col (t : Fin r × Fin (m + 1)) : r ≤ entryCol hm t := by grind [entryCol]
+  have h_matrix (s : ZMod N) :
+      T.letterMatrix s g⁻¹ = (if T.isEven s then 1 - A else 1 + Aᵀ).map (T.embedding s) := by
+    simp [letterMatrix_apply, g, shallowTranslation, A]
+  have h_image : T.polyAction g⁻¹ (X v) =
+      X v - ∑ t : Fin r × Fin (m + 1), C (T.embedding v.2 (y t).out) * T.entryCoeff hm v t := by
+    have h_sum : ∑ t : Fin r × Fin (m + 1), C (T.embedding v.2 (y t).out) * T.entryCoeff hm v t =
+        if T.isEven v.2 then ∑ b : Fin k, C (T.embedding v.2 (A b v.1)) * X (b, v.2)
+          else -∑ b : Fin k, C (T.embedding v.2 (A v.1 b)) * X (b, v.2) := by
+      cases h_even : T.isEven v.2 <;>
+        simp [A_apply, entryCoeff, rootVar, h_even, univ.sum_mul, ite_and, Prod.ext_iff,
+          Finset.sum_comm (α := Fin r × Fin (m + 1)), apply_ite (DFunLike.coe _)]
+    rw [polyAction_X, h_matrix, h_sum]
+    cases h_even : T.isEven v.2 <;>
+      simp [add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Matrix.one_apply,
+        apply_ite (DFunLike.coe _)]
+  -- The coefficients involve only variables that are not deep.
+  have h_coeff (t : Fin r × Fin (m + 1)) :
+      T.specializeShallow r x (T.entryCoeff hm v t) = C (x (T.entryCoeff hm v t)) := by
+    have h_zero : T.deepIndicator r (T.rootVar (entryCol hm t) (entryRow hm t) v.2) = 0 := by
+      cases h_even : T.isEven v.2 <;> simp [deepIndicator, rootVar, entryRow, h_even, h_col t]
+    by_cases h_var : T.rootVar (entryRow hm t) (entryCol hm t) v.2 = v
+    · rw [entryCoeff, ite_eq_left h_var]
+      split_ifs <;> simp [T.specializeShallow_X_of_shallow r x h_zero]
+    · rw [entryCoeff, ite_eq_right h_var]
+      simp
+  simp [h_image, h_coeff, T.specializeShallow_X_of_deep r x hv, entryFormValue, dotProduct]
+
+end Points
+
+section Weight
+
+variable {N k : ℕ} {W K : Type} [CommRing W] [IsLocalRing W] [Field K] (T : FrobeniusCycle N W K)
+
+/-- Graph of the low-cost polynomials that represent a dot product at every entry point. -/
+noncomputable def interpolationGraph {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) :
+    Submodule L (MvPolynomial (Fin k × ZMod N) L × (Fin r × Fin (m + 1) → L)) where
+  carrier := {p | p.1 ∈ restrictSupport L {α | weight (fun v : Fin k × ZMod N ↦ (T.deepOrder r v : ℝ))⁻¹ α < 1} ∧
+    ∀ y : Fin r × Fin (m + 1) → ResidueField W, eval (T.entryFormValue hm x y) p.1 =
+      p.2 ⬝ᵥ fun t ↦ x (C (T.embedding i (y t).out))}
+  zero_mem' := ⟨Submodule.zero_mem _, fun _ ↦ by simp⟩
+  add_mem' := fun ha hb ↦ ⟨Submodule.add_mem _ ha.1 hb.1, fun y ↦ by simp [ha.2 y, hb.2 y, add_dotProduct]⟩
+  smul_mem' := fun a _ h ↦ ⟨Submodule.smul_mem _ a h.1, fun y ↦ by simp [h.2 y, smul_dotProduct]⟩
+
+lemma power_mem_interpolationGraph [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
+    {L : Type} [Field L] [CharP L T.p] (x : MvPolynomial (Fin k × ZMod N) K →+* L)
+    (i : ZMod N) (v : Fin k × ZMod N) (j : ℕ) (hi : v.2 + j = i) (hj : T.P ^ j < T.deepOrder r v) :
+    ((X v : MvPolynomial _ L) ^ T.P ^ j, (x ∘ T.entryCoeff hm v) ^ T.P ^ j) ∈
+      T.interpolationGraph hm x i := by
+  refine ⟨fun α hα ↦ ?_, fun y ↦ ?_⟩
+  · obtain rfl : Finsupp.single v (T.P ^ j) = α := by simpa [X_pow_eq_monomial] using hα
+    change weight _ _ < 1
+    have hc : (T.P ^ j : ℕ) < (T.deepOrder r v : ℝ) := by exact_mod_cast hj
+    simpa [weight_single, div_eq_mul_inv] using (div_lt_one (lt_of_le_of_lt (Nat.cast_nonneg _) hc)).2 hc
+  · simpa [hi] using T.entryFormValue_pow (x := x) hm y v j
+
+/-- Matrix of the even-letter equations for a nonzero entry column. -/
+noncomputable def interpolationMatrix {r m : ℕ} (hm : 2 * r + m = k) (i : ZMod N)
+    (l : Fin (m + 1)) : Matrix (Fin r) (Fin r) (MvPolynomial (Fin k × ZMod N) K) :=
+  of fun u b ↦ X (entryRow hm (b, l), i - T.evenLetterOffset i u) ^ T.P ^ T.evenLetterOffset i u
+
+/-- Polynomial reading one matrix entry in a nonzero column. -/
+noncomputable def nonzeroColumnPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) (b : Fin r) (l : Fin (m + 1)) :
+    MvPolynomial (Fin k × ZMod N) L :=
+  let μ := Pi.single b (1 : L) ᵥ* (x.mapMatrix (T.interpolationMatrix hm i l))⁻¹
+  ∑ u : Fin r, μ u • X (entryCol hm (b, l), i - T.evenLetterOffset i u) ^ T.P ^ T.evenLetterOffset i u
+
+lemma nonzeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L} (hx : Function.Injective x) (i : ZMod N)
+    (b : Fin r) {l : Fin (m + 1)} (hl : l ≠ 0) :
+    (T.nonzeroColumnPolynomial hm x i b l, Pi.single (b, l) 1) ∈ T.interpolationGraph hm x i := by
+  let J := T.evenLetterOffset i
+  have hJ_div (b : ℕ) : J b / 2 = b := (T.evenLetterOffset_spec i b).1
+  have hJ_even (b : ℕ) : T.isEven (i - J b) := (T.evenLetterOffset_spec i b).2
+  have hP : 1 < T.P := mod_cast T.one_lt_P
+  -- The matrix of the system is invertible over `L`, so `Pi.single b 1` is in its row span.
+  let M := T.interpolationMatrix hm i l
+  have h_det : M.det ≠ 0 := by
+    dsimp only [M, interpolationMatrix]
+    have h_inj : Function.Injective fun u : Fin r ↦ T.P ^ J u := fun u u' h_eq ↦
+      Fin.ext (by rw [← hJ_div u, Nat.pow_right_injective hP h_eq, hJ_div u'])
+    refine det_X_pow_ne_zero (fun u u' b₁ b₂ h_var ↦ ?_) h_inj fun u ↦ by positivity
+    simpa [entryRow, Fin.ext_iff] using congrArg Prod.fst h_var
+  have h_unit : IsUnit (x.mapMatrix M) := by
+    rw [isUnit_iff_isUnit_det, ← x.map_det]
+    exact ((map_ne_zero_iff x hx).2 h_det).isUnit
+  let μ := Pi.single b (1 : L) ᵥ* (x.mapMatrix M)⁻¹
+  have hμ : μ ᵥ* x.mapMatrix M = Pi.single b 1 := by
+    dsimp only [μ]
+    rw [vecMul_vecMul, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 h_unit), vecMul_one]
+  let row (u : Fin r) : Fin r × Fin (m + 1) → L :=
+    (x ∘ T.entryCoeff hm (entryCol hm (b, l), i - J u)) ^ T.P ^ J u
+  let v (u : Fin r) : Fin k × ZMod N := (entryCol hm (b, l), i - J u)
+  have row_mem (u : Fin r) : ((X (v u) : MvPolynomial _ L) ^ T.P ^ J u, row u) ∈
+      T.interpolationGraph hm x i := by
+    have h_col : 2 * r ≤ entryCol hm (b, l) := by grind [entryCol]
+    have h_order : T.deepOrder r (entryCol hm (b, l), i - J u) = T.P ^ (2 * r) := by
+      simp [deepOrder, deepOrderExponent, deepIndicator, hJ_even, h_col, show r ≤ entryCol hm (b, l) by lia]
+    apply T.power_mem_interpolationGraph hm x i _ _ (by simp [v])
+    simpa only [v, h_order] using
+      Nat.pow_lt_pow_right hP (show J u < 2 * r by grind [hJ_div u])
+  have row_apply (u : Fin r) (t : Fin r × Fin (m + 1)) :
+      row u t = if t.2 = l then x (M u t.1) else 0 := by
+    have h_same_col : entryCol hm t = entryCol hm (b, l) ↔ t.2 = l := by grind [entryCol]
+    split_ifs with ht <;>
+      simp [row, entryCoeff, M, interpolationMatrix, J, rootVar, hJ_even, h_same_col, ht, entryRow, T.prime.ne_zero]
+  have h_comb : Pi.single (b, l) 1 = ∑ u : Fin r, μ u • row u := by
+    ext ⟨b', l'⟩
+    by_cases hl' : l' = l
+    · simpa [row_apply, hl', vecMul, dotProduct, Pi.single_apply] using (congrFun hμ b').symm
+    · simp [row_apply, hl']
+  rw [h_comb]
+  simpa only [nonzeroColumnPolynomial, Prod.smul_mk, ← prod_mk_sum, μ, M, J, v] using
+    (Submodule.sum_mem (T.interpolationGraph hm x i) fun u (_ : u ∈ univ) ↦
+      Submodule.smul_mem _ (μ u) (row_mem u))
+
+/-- Read the diagonal column after subtracting all the other entries of its pivot row. -/
+noncomputable def zeroColumnPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) (b : Fin r) :
+    MvPolynomial (Fin k × ZMod N) L :=
+  let v := T.rootVar (entryRow hm (b, 0)) (entryCol hm (b, 0)) i
+  let row := x ∘ T.entryCoeff hm v
+  (row (b, 0))⁻¹ • (X v - ∑ t : Fin r × Fin (m + 1) with t.2 ≠ 0,
+    row t • T.nonzeroColumnPolynomial hm x i t.1 t.2)
+
+lemma zeroColumnPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L} (hx : Function.Injective x) (i : ZMod N)
+    (b : Fin r) : (T.zeroColumnPolynomial hm x i b, Pi.single (b, 0) 1) ∈ T.interpolationGraph hm x i := by
+  let v : Fin k × ZMod N := T.rootVar (entryRow hm (b, 0)) (entryCol hm (b, 0)) i
+  let row : Fin r × Fin (m + 1) → L := x ∘ T.entryCoeff hm v
+  have row_mem : ((X v : MvPolynomial _ L), row) ∈ T.interpolationGraph hm x i := by
+    have h_deep : T.deepIndicator r v = 1 := by grind [deepIndicator, rootVar, entryRow, entryCol]
+    have hv : T.P ^ 0 < T.deepOrder r v := by
+      rw [deepOrder, deepOrderExponent, h_deep, one_mul]
+      exact Nat.pow_lt_pow_right (mod_cast T.one_lt_P) (by grind [b.pos])
+    simpa [row] using T.power_mem_interpolationGraph hm x i v 0 (by simp [v, rootVar]) hv
+  have h_pivot : row (b, 0) ≠ 0 := by
+    cases h_even : T.isEven i <;> simp [row, entryCoeff, v, h_even, map_eq_zero_iff x hx]
+  have h_other (b' : Fin r) (hb' : b' ≠ b) : row (b', 0) = 0 := by
+    suffices h_var : T.rootVar (entryRow hm (b', 0)) (entryCol hm (b', 0)) v.2 ≠ v by
+      simp [row, entryCoeff, h_var]
+    grind [rootVar, entryRow, entryCol]
+  have h_solve : row (b, 0) • (Pi.single (b, 0) 1 : Fin r × Fin (m + 1) → L) =
+      row - ∑ t : Fin r × Fin (m + 1) with t.2 ≠ 0, row t • Pi.single t 1 := by
+    ext ⟨b', l⟩
+    obtain rfl | hl := eq_or_ne l 0
+    · by_cases hb : b' = b <;> simp [hb, h_other, Pi.single_apply]
+    · simp [hl, Pi.single_apply]
+  have h_sum := Submodule.sum_mem (T.interpolationGraph hm x i)
+    (t := univ.filter fun t : Fin r × Fin (m + 1) ↦ t.2 ≠ 0)
+    (fun t ht ↦ Submodule.smul_mem _ (row t) (T.nonzeroColumnPolynomial_spec hm hx i t.1 (mem_filter.1 ht).2))
+  have h := Submodule.smul_mem _ (row (b, 0))⁻¹ ((T.interpolationGraph hm x i).sub_mem row_mem h_sum)
+  unfold zeroColumnPolynomial
+  simpa only [Prod.smul_mk, ← prod_mk_sum, Prod.mk_sub_mk, ← h_solve,
+    inv_smul_smul₀ h_pivot] using h
+
+/-- Interpolating polynomial for a row vector, in the explicit entry coordinates. -/
+noncomputable def entryDotPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (i : ZMod N) (u : Fin r × Fin (m + 1) → L) :
+    MvPolynomial (Fin k × ZMod N) L :=
+  ∑ t, u t • (if t.2 = 0 then T.zeroColumnPolynomial hm x i t.1 else T.nonzeroColumnPolynomial hm x i t.1 t.2)
+
+/-- Let `x` embed the polynomials over `K` in a field `L`, both fields of characteristic `p`. Each
+linear form `∑ t, u t * x (C (ι_i (y t).out))` is the value at the point `z` of a polynomial that
+does not depend on `y` and whose monomials cost less than `1`, where the variable `v` costs
+`1 / T.deepOrder r v`.
+
+The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring maps
+`ι_s = T.embedding s : W → K` on the local ring `W` for the letters `s` in `ZMod N`, and a parity
+`T.isEven s` that alternates with `s`.
+
+For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
+matrix in the row `a` and the column `a + r` if `l = 0` and `k - l` otherwise. For residues `y t` of
+`W` with lifts `(y t).out`, the point `z = T.entryFormValue hm x y` has the coordinate
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
+lemma entryDotPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
+    {L : Type} [Field L] [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L}
+    (hx : Function.Injective x) (i : ZMod N) (u : Fin r × Fin (m + 1) → L) :
+    let g := T.entryDotPolynomial hm x i u
+    (∀ α ∈ g.support, weight (fun v : Fin k × ZMod N ↦ (T.deepOrder r v : ℝ))⁻¹ α < 1) ∧
+    ∀ y : Fin r × Fin (m + 1) → ResidueField W, eval (T.entryFormValue hm x y) g =
+      u ⬝ᵥ fun t : Fin r × Fin (m + 1) ↦ x (C (T.embedding i (y t).out)) := by
+  have h_pos (t : Fin r × Fin (m + 1)) :
+      ((if t.2 = 0 then T.zeroColumnPolynomial hm x i t.1 else T.nonzeroColumnPolynomial hm x i t.1 t.2),
+        Pi.single t 1) ∈ T.interpolationGraph hm x i := by
+    obtain ⟨b,l⟩ := t
+    by_cases hl : l = 0
+    · subst l
+      simpa using T.zeroColumnPolynomial_spec hm hx i b
+    · simpa [hl] using T.nonzeroColumnPolynomial_spec hm hx i b hl
+  have h := Submodule.sum_mem (T.interpolationGraph hm x i) fun t (_ : t ∈ univ) ↦
+    Submodule.smul_mem _ (u t) (h_pos t)
+  simp only [Prod.smul_mk, ← prod_mk_sum, ← pi_eq_sum_univ' u] at h
+  exact ⟨h.1, h.2⟩
+
+/-- Substitute the Frobenius power of the coefficient row into the entry polynomial. -/
+noncomputable def deepPowerPolynomial {r m : ℕ} (hm : 2 * r + m = k) {L : Type} [Field L]
+    (x : MvPolynomial (Fin k × ZMod N) K →+* L) (v : Fin k × ZMod N) : MvPolynomial (Fin k × ZMod N) L :=
+  let j := T.deepOrderExponent r v
+  T.entryDotPolynomial hm x (v.2 + j) ((x ∘ T.entryCoeff hm v) ^ T.P ^ j)
+
+/-- Let `x` embed the polynomials over `K` in a field `L`, both fields of characteristic `p`. For
+each variable `v` there is a polynomial that does not depend on `y`, has the value
+`z v ^ T.deepOrder r v` at the point `z`, and whose monomials cost less than `1`, where the variable
+`w` costs `1 / T.deepOrder r w`.
+
+The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring maps
+`ι_s = T.embedding s : W → K` on the local ring `W` for the letters `s` in `ZMod N`, and a parity
+`T.isEven s` that alternates with `s`.
+
+For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
+matrix in the row `a` and the column `a + r` if `l = 0` and `k - l` otherwise. For residues `y t` of
+`W` with lifts `(y t).out`, the point `z = T.entryFormValue hm x y` has the coordinate
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
+lemma deepPowerPolynomial_spec [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
+    {L : Type} [Field L] [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L}
+    (hx : Function.Injective x) (v : Fin k × ZMod N) :
+    let g := T.deepPowerPolynomial hm x v
+    (∀ α ∈ g.support, weight (fun w : Fin k × ZMod N ↦ (T.deepOrder r w : ℝ))⁻¹ α < 1) ∧
+    ∀ y : Fin r × Fin (m + 1) → ResidueField W,
+      eval (T.entryFormValue hm x y) g = T.entryFormValue hm x y v ^ T.deepOrder r v := by
+  -- `T.deepOrder r v` is a power `P ^ j`, so the value is a linear form in the `ι_i (y t).out`,
+  -- where `i` is the letter of `v` plus `j`.
+  let j := T.deepOrderExponent r v
+  have h_pow (y : Fin r × Fin (m + 1) → ResidueField W) :
+      T.entryFormValue hm x y v ^ T.deepOrder r v =
+        (x ∘ T.entryCoeff hm v) ^ T.P ^ j ⬝ᵥ fun t ↦ x (C (T.embedding (v.2 + j) (y t).out)) :=
+    T.entryFormValue_pow hm y v j
+  obtain ⟨hg_cost, hg_eval⟩ := T.entryDotPolynomial_spec hm hx (v.2 + j) ((x ∘ T.entryCoeff hm v) ^ T.P ^ j)
+  exact ⟨hg_cost, fun y ↦ (hg_eval y).trans (h_pow y).symm⟩
+
+/-- Let `x` embed the polynomials over `K` in a field `L`, both fields of characteristic `p`. Then
+the point `z` determines the residues `y t`.
+
+The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring maps
+`ι_s = T.embedding s : W → K` on the local ring `W` for the letters `s` in `ZMod N`, and a parity
+`T.isEven s` that alternates with `s`. For `k = 2 r + m`, a pair `t = (a, l)` in
+`Fin r × Fin (m + 1)` names the position of a `k × k` matrix in the row `a` and the column `a + r`
+if `l = 0` and `k - l` otherwise. For residues `y t` of `W` with lifts `(y t).out`, the point
+`z = T.entryFormValue hm x y` has the coordinate `x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)`
+at `v = (b, s)`. -/
+lemma entryFormValue_injective [CharP K T.p] {r m : ℕ} (hm : 2 * r + m = k)
+    {L : Type} [Field L] [CharP L T.p] {x : MvPolynomial (Fin k × ZMod N) K →+* L}
+    (hx : Function.Injective x) : Function.Injective (T.entryFormValue hm x) := by
+  intro y y' h_point
+  ext t
+  -- The entry at `t` is the value of one polynomial at the point.
+  let g := T.entryDotPolynomial hm x 0 (Pi.single t 1)
+  have hg := (T.entryDotPolynomial_spec hm hx 0 (Pi.single t 1)).2
+  have h_entry (y : Fin r × Fin (m + 1) → ResidueField W) :
+      eval (T.entryFormValue hm x y) g = x (C (T.embedding 0 (y t).out)) := by simpa using hg y
+  have h_eq : T.embedding 0 (y t).out = T.embedding 0 (y' t).out :=
+    C_injective (Fin k × ZMod N) K (hx (by rw [← h_entry, ← h_entry, h_point]))
+  rw [← (y t).out_eq, ← (y' t).out_eq]
+  exact T.residue_eq_of_embedding_eq h_eq
+
+variable [NeZero N]
+
+/-- If `F` lies in `T.deepForms k n r τ`, its form vanishes to order `τ` at the point `z` once
+`T.specializeShallow r x` keeps the deep variables and reads the constants and the other variables
+in `L` through `x`.
+
+The Frobenius cycle `T` gives a power `P = T.P` of the prime `p = T.p`, ring maps
+`ι_s = T.embedding s : W → K` on the local ring `W` for the letters `s` in `ZMod N`, and a parity
+`T.isEven s` that alternates with `s`. The variable `X (b, s)`, of index `b < k` and letter `s`, is
+deep for `r` if `s` is even and `r ≤ b`, or `s` is odd and `b < r`; `T.deepIndicator r` is the
+indicator of these `(b, s)`. An element `g` of `GL_k(W)` translates polynomials by the substitution
+`T.polyAction g`, which sends `X (b, s)` to `∑ c, g_s c b * X (c, s)`, where `g_s` is `ι_s` applied
+to the entries of `g` for even `s` and of its inverse transpose for odd `s`. A function `F` on
+`Exponents N k n` is the coefficient vector of the form `polyOfCoeffs F` over `K`, of degree `n` in
+the `k` variables of each letter. It lies in `T.deepForms k n r τ` if all translates of the form
+have only monomials of degree at least `τ` in the deep variables.
+
+For `k = 2 r + m`, a pair `t = (a, l)` in `Fin r × Fin (m + 1)` names the position of a `k × k`
+matrix in the row `a` and the column `c`, where `c = a + r` if `l = 0` and `c = k - l` otherwise.
+The polynomial `T.entryCoeff hm v t` is `X (a, s)` if `v = (c, s)` with `s` even, `-X (c, s)` if
+`v = (a, s)` with `s` odd, and `0` otherwise. For residues `y t` of `W` with lifts `(y t).out`, the
+point `z = T.entryFormValue hm x y` has the coordinate
+`x (∑ t, C (ι_s (y t).out) * T.entryCoeff hm v t)` at `v = (b, s)`. -/
+lemma specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow {n r m τ : ℕ} (hm : 2 * r + m = k)
+    {L : Type} [Field L] (x : MvPolynomial (Fin k × ZMod N) K →+* L)
+    {F : Exponents N k n → K} (hF : F ∈ T.deepForms k n r τ)
+    (y : Fin r × Fin (m + 1) → ResidueField W) :
+    T.specializeShallow r x (polyOfCoeffs F) ∈ vanishingIdeal L {T.entryFormValue hm x y} ^ τ := by
+  let g := shallowTranslation hm y
+  have hg := T.specializeShallow_polyAction_X_eq_sub (x := x) hm y
+  refine T.map_polyOfCoeffs_mem_pow_of_mem_deepForms hF _ _ g fun v ↦ ?_
+  obtain h_shallow | h_deep := T.deepIndicator_eq_zero_or_eq_one r v
+  · simp [h_shallow]
+  · simp [g, hg v (h_deep.trans_ne one_ne_zero), h_deep]
+
+/-- The cost of one exponent in a deep variable, zero for a shallow variable. -/
+noncomputable def deepVariableCost (r : ℕ) (v : Fin k × ZMod N) : ℝ :=
+  T.deepIndicator r v / T.P ^ (if 2 * r ≤ v.1 then 2 * r else 1)
+
+/-- Weight of an input monomial, ignoring shallow variables. -/
+noncomputable def deepFormWeight (r : ℕ) {n : ℕ} (β : Exponents N k n) : ℝ :=
+  (exponentOf β).weight (T.deepVariableCost r)
+
+/-- Let `K` have characteristic `p` and `2 r ≤ k`. A non-zero `F` in `T.deepForms k n r τ` has
+`F β ≠ 0` for a monomial `β` of weight at least `τ`. The weight is the sum over the variables of the
+exponent (`exponentOf β`) times `P ^ (-2 r)` for a deep variable with `2 r ≤ b`, `1 / P` for a deep
+one with `b < 2 r`, and `0` for the others. The earlier
+`le_deepFormMaxWeight_of_mem_deepForms` bounded the maximum of these weights. -/
+theorem exists_monomialWeight_ge_of_mem_deepForms [CharP K T.p] {n r τ : ℕ}
+    {F : Exponents N k n → K} (hk : 2 * r ≤ k)
+    (hF : F ∈ T.deepForms k n r τ) (hF_ne : F ≠ 0) :
+    ∃ β : Exponents N k n, F β ≠ 0 ∧ τ ≤ T.deepFormWeight r β := by
+  -- Read `F` as a polynomial `f` in the deep variables over the field of rational functions. Each
+  -- `1 + A`, with `A` in rows `< r` and columns `≥ r`, gives a zero of order `≥ τ`, and
+  -- The bound on the maximum monomial weight turns these zeros into a weight bound. The
+  -- variables that are not deep are carried along with degree `1`.
+  have : Finite (ResidueField W) := T.finite_residueField
+  have : Fintype (ResidueField W) := ofFinite (ResidueField W)
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, 2 * r + m = k := hk.dest
+  let L : Type := FractionRing (MvPolynomial (Fin k × ZMod N) K)
+  let x : MvPolynomial (Fin k × ZMod N) K →+* L := algebraMap _ L
+  have hx : Function.Injective x := IsFractionRing.injective _ _
+  -- The variable `v` costs `1 / κ v`.
+  let κ : Fin k × ZMod N → ℕ := T.deepOrder r
+  have hκ (v : Fin k × ZMod N) : 0 < κ v := pow_pos (pow_pos T.prime.pos _) _
+  let point : (Fin r × Fin (m + 1) → ResidueField W) → Fin k × ZMod N → L := T.entryFormValue hm x
+  let g := T.deepPowerPolynomial hm x
+  have hg_cost (v : Fin k × ZMod N) := (T.deepPowerPolynomial_spec hm hx v).1
+  have hg_eval (v : Fin k × ZMod N) := (T.deepPowerPolynomial_spec hm hx v).2
+  have h_card : ∏ v, κ v ≤ Fintype.card (Fin r × Fin (m + 1) → ResidueField W) := by
+    rw [card_fun, card_eq_nat_card, T.card_residueField]
+    simpa [κ] using T.prod_deepOrder_le hm
+  let f : MvPolynomial (Fin k × ZMod N) L := T.specializeShallow r x (polyOfCoeffs F)
+  have h_ne : f ≠ 0 := T.specializeShallow_polyOfCoeffs_ne_zero r hx hF_ne
+  have h_order (y : Fin r × Fin (m + 1) → ResidueField W) :
+      f ∈ vanishingIdeal L {point y} ^ τ :=
+    T.specializeShallow_polyOfCoeffs_mem_vanishingIdeal_pow hm x hF y
+  have h_max := le_maximumMonomialWeight_of_mem_vanishingIdeal_pow κ hκ
+    point (T.entryFormValue_injective hm hx) h_card g hg_cost hg_eval τ f h_ne h_order
+  obtain ⟨α, hα, h_cost⟩ := (le_maximumMonomialWeight h_ne).1 h_max
+  obtain ⟨β, hβ_ne, hα_eq⟩ := T.exists_sourceMonomial hα
+  have hαβ (v : Fin k × ZMod N) :
+      α v = if T.deepIndicator r v = 0 then 0 else exponentOf β v := by
+    simp [hα_eq, deepExponent, Finsupp.indicator_apply]
+  -- `α` is the deep part of `exponentOf β`, so its cost is the weight of `β`.
+  have h_term (v : Fin k × ZMod N) : (α v : ℝ) * (κ v : ℝ)⁻¹ =
+      exponentOf β v * T.deepVariableCost r v := by
+    obtain h_shallow | h_deep := T.deepIndicator_eq_zero_or_eq_one r v
+    · simp [hαβ, deepVariableCost, h_shallow]
+    · simp [hαβ, κ, deepVariableCost, deepOrder, deepOrderExponent, h_deep]
+  have h_weight : weight (fun v : Fin k × ZMod N ↦ (κ v : ℝ))⁻¹ α = T.deepFormWeight r β := by
+    simp only [deepFormWeight, weight_eq_sum, nsmul_eq_mul, Pi.inv_apply, h_term]
+  exact ⟨β, hβ_ne, h_cost.trans_eq h_weight⟩
+
+end Weight
+
+end HeckeColength.FrobeniusCycle
+
+/-! ## Dimension counts for forms of large depth -/
+
+section DepthCount
+
+open Finset Module Finsupp Nat
+
+variable {N k : ℕ} [NeZero N] {W K : Type} [CommRing W] [IsLocalRing W] [Field K]
+
+/-- The variable `x = (b, s)` is deep if `s` is even and `r ≤ b`, or `s` is odd and `b < r`. Give a
+deep variable the cost `1 / P ^ (2 r)` if `2 r ≤ b` and `1 / P` otherwise, and the other variables
+the cost `0`. For `0 < 2 r ≤ k` the costs add up to at most `N (k / P ^ (2 r) + r ^ 2 / P)`. -/
+lemma HeckeColength.FrobeniusCycle.sum_deepIndicator_div_le (T : FrobeniusCycle N W K) {r : ℕ} (hr : 0 < r)
+    (hk : 2 * r ≤ k) :
+    ∑ x : Fin k × ZMod N, T.deepVariableCost r x ≤
+      N * (k / T.P ^ (2 * r) + r ^ 2 / T.P) := by
+  -- Each index `b` is deep in `N / 2` letters; at most `k` indices have `2 r ≤ b`, and `2 r`
+  -- indices have `b < 2 r`.
+  have h_row (b : Fin k) :
+      ∑ s : ZMod N, (T.deepIndicator r (b, s) / T.P ^ (if 2 * r ≤ b.val then 2 * r else 1) : ℝ) =
+        (N / 2 : ℕ) / T.P ^ (if 2 * r ≤ b.val then 2 * r else 1) := by
+    rw [← T.sum_deepIndicator r b, cast_sum, Finset.sum_div]
+  have hr_sq : (r : ℝ) ≤ r ^ 2 := mod_cast Nat.le_self_pow two_ne_zero r
+  calc _ = #{b : Fin k | 2 * r ≤ b.val} * ((N / 2 : ℕ) / (T.P : ℝ) ^ (2 * r)) +
+          2 * r * ((N / 2 : ℕ) / T.P) := by
+        simp only [Fintype.sum_prod_type, deepVariableCost, h_row]
+        simp [apply_ite, sum_ite, Fin.card_filter_val_lt, hk]
+    _ ≤ k * (N / 2 / T.P ^ (2 * r)) + 2 * r * (N / 2 / T.P) := by
+        grw [card_finset_fin_le, cast_div_le]
+        norm_num
+    _ = N * (k / T.P ^ (2 * r) / 2 + r / T.P) := by ring
+    _ ≤ N * (k / T.P ^ (2 * r) + r ^ 2 / T.P) := by
+        grw [← hr_sq, half_le_self (by positivity : (0 : ℝ) ≤ k / T.P ^ (2 * r))]
+
+/-- Let `K` have characteristic `p` and `0 < 2 r ≤ k`. For every `M` the dimensions of the spaces
+`T.deepForms k n r δ` for `1 ≤ δ ≤ M` add up to at most `divisorConstant N T.P k n r = N n (P ^ (-2
+r) + r ^ 2 / (k P))` times the number of `N`-tuples of monomials of degree `n` in `k` variables. -/
+lemma HeckeColength.FrobeniusCycle.sum_finrank_deepForms_le (T : FrobeniusCycle N W K) [CharP K T.p] (n : ℕ)
+    {r : ℕ} (hr : 0 < r) (hk : 2 * r ≤ k) (M : ℕ) :
+    (∑ d ∈ range M, finrank K (T.deepForms k n r (d + 1)) : ℝ) ≤
+      divisorConstant N T.P k n r * Fintype.card (Monomials (Fin k) n) ^ N := by
+  -- Give a deep variable `x` (`T.deepIndicator r x = 1`) the cost `1 / P ^ (2 r)` or `1 / P`. A
+  -- monomial of cost `t` is counted for at most `t` depths, and the mean cost is at most
+  -- `divisorConstant N T.P k n r`.
+  have hk_pos : (0 : ℝ) < k := cast_pos.2 (by lia)
+  let c := T.deepVariableCost (k := k) r
+  let cost (β : Exponents N k n) : ℝ := (exponentOf β).weight c
+  set total : ℝ := Fintype.card (Monomials (Fin k) n) ^ N
+  have h_rank (d : ℕ) :
+      finrank K (T.deepForms k n r (d + 1)) ≤ #{β : Exponents N k n | d < ⌊cost β⌋₊} := by
+    classical
+    refine finrank_le_card_of_forall_exists_ne_zero fun F hF hF_ne ↦ ?_
+    obtain ⟨β, hβ, h_cost⟩ := T.exists_monomialWeight_ge_of_mem_deepForms hk hF hF_ne
+    have h_cost' : ((d + 1 : ℕ) : ℝ) ≤ cost β := by
+      simpa only [cost, c, deepFormWeight] using h_cost
+    exact ⟨β, mem_filter.2 ⟨mem_univ β, le_floor h_cost'⟩, hβ⟩
+  have h_count (β : Exponents N k n) : (#{d ∈ range M | d < ⌊cost β⌋₊} : ℝ) ≤ cost β := by
+    have h_nonneg : 0 ≤ cost β := by
+      simp only [cost, weight_eq_sum, c, deepVariableCost]
+      positivity
+    have h_subset : {d ∈ range M | d < ⌊cost β⌋₊} ⊆ range ⌊cost β⌋₊ := by grind
+    exact (cast_le.2 ((card_le_card h_subset).trans_eq (card_range _))).trans (floor_le h_nonneg)
+  have h_mean (x : Fin k × ZMod N) :
+      ∑ β : Exponents N k n, (exponentOf β x : ℝ) = total * n / k := by
+    rw [eq_div_iff hk_pos.ne', mul_comm, mul_sum_exponentOf]
+  calc (∑ d ∈ range M, finrank K (T.deepForms k n r (d + 1)) : ℝ)
+      ≤ ∑ d ∈ range M, (#{β : Exponents N k n | d < ⌊cost β⌋₊} : ℝ) :=
+        sum_le_sum fun d _ ↦ cast_le.2 (h_rank d)
+    _ = ∑ β : Exponents N k n, (#{d ∈ range M | d < ⌊cost β⌋₊} : ℝ) := by
+        simp only [card_filter, cast_sum, Finset.sum_comm (s := range M)]
+    _ ≤ ∑ β : Exponents N k n, cost β := sum_le_sum fun β _ ↦ h_count β
+    _ = total * n / k * ∑ x : Fin k × ZMod N, c x := by
+        simp only [cost, weight_eq_sum, nsmul_eq_mul, Finset.sum_comm (γ := Exponents N k n),
+          ← Finset.sum_mul, h_mean, ← Finset.mul_sum]
+    _ ≤ total * n / k * (N * (k / T.P ^ (2 * r) + r ^ 2 / T.P)) := by
+        grw [T.sum_deepIndicator_div_le hr hk]
+    _ = divisorConstant N T.P k n r * total := by
+        rw [divisorConstant]
+        field
+
+end DepthCount
+
+end

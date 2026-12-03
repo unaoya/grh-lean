@@ -14,6 +14,8 @@ parameter and signs, with the conjugate type used in the Petersson pairing.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data

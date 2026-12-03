@@ -203,7 +203,8 @@ theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, E
               (.sum (x, 1, (gridModulus ϑ).flipScalar ^ D.m)) *
               ((g, 1) : New.G D.E (D.gridSigns true 0 D.m D.m)))
           ∂(D.gridSpace 0 false D.m D.m).quotMeasure = γ / levelIndex ϑ false 0 D.m * I S by
-      simpa [periodPairing] using h_integral
+      rw [diagonalPeriodForm_apply]
+      exact h_integral
     -- `erw`, as the grid spaces at `(m, m)` agree with those of `hc` and `hβ` by definition.
     erw [hc, hc, hβ _ _ _ _ (lastPathLevel ϑ false D.m)]
     -- The index at `Y^m_m` cancels, and those in the grid of the `Ỹ` do not depend on the twist.
@@ -214,7 +215,7 @@ theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, E
     rw [mul_assoc β, mul_assoc β, mul_comm β]
   -- The index of the level on `Y_m` and `triangleGLCard` differ by the constant `κ`.
   have h_index : γ / levelIndex ϑ false 0 D.m = γ * κ / triangleGLCard false ϑ D.m := by
-    have h_order_ne : (triangleGLCard false ϑ D.m : ℂ) ≠ 0 := Nat.cast_ne_zero.2 card_ne_zero
+    have h_order_ne := triangleGLCard_cast_ne_zero false ϑ D.m
     have hκ_ne : κ ≠ 0 := left_ne_zero_of_mul (by rwa [← hκ ϑ])
     rw [hκ ϑ, mul_comm γ κ, mul_div_mul_left _ _ hκ_ne]
   change gridPeriod (.last D.m) Ψ g (ϑ, y, φ) =

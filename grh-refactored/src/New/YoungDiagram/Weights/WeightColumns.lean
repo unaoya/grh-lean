@@ -80,6 +80,11 @@ lemma halfGap_le_liftWeight (j : ℕ) (τ : D.Φ) :
 /-- The number `a_τ`: it is `a` at the places in `D.aPlaces` (the `a`-places) and `0` elsewhere. -/
 def firstRowExcess (τ : D.Φ) : ℕ := if τ ∈ D.aPlaces then D.a else 0
 
+/-- The long-row length uses `D.aPlaces` and `D.a`. -/
+lemma firstRowExcess_eq_firstRowExcessAt (τ : D.Φ) :
+    D.firstRowExcess τ = firstRowExcessAt D.aPlaces D.a τ :=
+  rfl
+
 /-- The standard number of columns of height `h` has first lift weight `D.liftWeight 1 τ`
 and long-row excess `D.firstRowExcess τ` in the general formula. -/
 lemma columnCount_eq_columnCountAt (τ : D.Φ) (h : ℕ) :

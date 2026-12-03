@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.Denominators.DenominatorBound
+public import KeyTheorems.GoodTwists.Denominators.DenominatorBound
 public import New.LowerBound.RegularFamily.RibetBounds
 
 /-!
@@ -13,7 +13,12 @@ standard class-stabiliser multiple clears the integral pairings.
 
 @[expose] public section
 
+open GoodTwists
+
+open FiniteGL
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units

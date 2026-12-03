@@ -7,6 +7,8 @@ public import Lib.Weil.Construction.AdelicRepresentation
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

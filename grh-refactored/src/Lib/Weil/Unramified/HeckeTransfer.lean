@@ -6,7 +6,7 @@ public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.Lift
 public import Lib.General.Groups.CharacterTheory
-public import Lib.General.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Green.TauFunctions
 
 /-!
 # Hecke polynomials pass through a theta lift
@@ -55,6 +55,8 @@ cardinality `N`, and `w` is a finite place.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 /-- The complex number χ(ϖ_w)·q_w^{N/2}, where N is the cardinality of n,
 χ = `New.AutChar.spaceChar` a N is the Hecke character x ↦ a(x/x̄)υ(x)^{−N} and ϖ_w the chosen

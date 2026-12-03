@@ -15,6 +15,8 @@ lift weights. `gridCentres` specifies their lengths and signs, and
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data
@@ -185,14 +187,14 @@ lemma entrySign_eq_mul_sign {a : ℕ} {y : ℤ} (ha : a ≤ D.m)
     (h_down : ∀ l : ℕ, l ∉ Ico o (o + j) → (y < 2 * -(D.liftWeight (l + 1) τ : ℤ) ↔ l < a)) :
     entrySign o j a = (-1) ^ o * (D.gridCentres τ z).sign (gridBlocks o i j) y := by
   have h_set : {c ∈ (D.gridCentres τ z).centres \ gridBlocks o i j |
-      (D.gridCentres τ z).CountsFor c y} = (range a \ Ico o (o + j)).map .inr := by
+      (D.gridCentres τ z).IsBeyondOrientedCentre c y} = (range a \ Ico o (o + j)).map .inr := by
     ext c
     rw [mem_filter, mem_sdiff]
     rcases c with l | l
-    · simpa [gridCentres, gridBlocks, CentreSystem.CountsFor] using fun _ ↦ h_up l
+    · simpa [gridCentres, gridBlocks, CentreSystem.IsBeyondOrientedCentre] using fun _ ↦ h_up l
     · suffices (l < D.m ∧ l ∉ Ico o (o + j)) ∧ y < 2 * -(D.liftWeight (l + 1) τ : ℤ) ↔
           l < a ∧ l ∉ Ico o (o + j) by
-        simpa [gridCentres, gridBlocks, CentreSystem.CountsFor, -mem_Ico]
+        simpa [gridCentres, gridBlocks, CentreSystem.IsBeyondOrientedCentre, -mem_Ico]
       grind
   have h_count : #(range a \ Ico o (o + j)) + min (a - o) j = a := by
     rw [card_sdiff, range_eq_Ico, Ico_inter_Ico, Nat.card_Ico, Nat.card_Ico]

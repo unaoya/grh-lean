@@ -1,7 +1,7 @@
 module
 
 public import Lib.ClassField.Grunwald
-public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.WeilData
 
 /-! # CM steps with Weil data and a prescribed local character -/
 

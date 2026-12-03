@@ -6,6 +6,8 @@ public import New.YoungDiagram.Grids.GridCentres
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data

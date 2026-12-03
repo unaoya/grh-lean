@@ -64,6 +64,8 @@ Monatsh. Math. 92 (1981)); E. Zelenov, p-adic Heisenberg group and Maslov index,
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Space.Splitting

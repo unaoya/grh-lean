@@ -45,7 +45,7 @@ public import Lib.Shimura.HeckeTower.HeckeData
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.YoungDiagram.Weights.Weights
 public import New.ThetaLift.DescentPair.FalseLifts

@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import Lib.DiscreteSeries.ArchimedeanCells.ComplexPlace
+public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.LowerBound.ComparisonOperators.ThetaKernelIsolation
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import Lib.SiegelWeil.RallisInner.Reproduction
@@ -40,8 +40,8 @@ Steps 1 and 3 do not involve y and come first in this file.
 ## Main definitions and results
 
 * `New.Data.averagedKernelDatum_error_le` (sparse sums): for V, V' of ranks at
-  most t and Q homogeneous of degree at most b^(3/2), if λ₁(g) λ₁(g') ≥ b^(−13), then for some datum
-  Ψ the theta kernel `New.modKernel` at (g h, g' h') is close to the coefficient c_Q(h, h').
+  most t and Q homogeneous of degree at most b^(3/2), if λ₁(g) λ₁(g') ≥ b^(−13), then the datum
+  `averagedKernelDatum` at g, g' makes the theta kernel at (g h, g' h') close to c_Q(h, h').
 * `New.Data.exists_isPeak_carrierForm`: the carrier `New.Rows.carrierForm` has a peak g₁, and
   λ₁(g₁) ≥ (5 b √b)^(−1/2).
 * `New.Data.carrierCoefficientIntegral_spec`: the carrier coefficient integral F₀ at a carrier peak
@@ -76,6 +76,8 @@ interpretation of Eisenstein series, 2012.
 -/
 
 @[expose] public section
+
+open Exchange
 
 namespace New.Data
 
@@ -118,8 +120,9 @@ characters `χ`, `χ'` of `U(1)` have weights `γ`, `e` at the infinite places a
 `ψ`, `ψ'`, and let the polynomial `Q` be homogeneous of degree `d ≤ b ^ (3 / 2)`. Write `λ₁(g)` for
 the first minimum, cut off at `1`, of the lattice of `V` moved by the adelic point `g`, `|h|` for
 the operator norm `maxOpNorm h`, and `c_Q = polyMatrixCoeff s s' γ e Q` for the matrix coefficient
-of the real Weil representation at the Fock vector of `Q`. If `λ₁(g) λ₁(g') ≥ b ^ (-13)`, then for
-some function `Ψ` on matrices modulo `ϖ²` the theta kernel `modKernel` with data `Ψ`, `Q` at
+of the real Weil representation at the Fock vector of `Q`. If `λ₁(g) λ₁(g') ≥ b ^ (-13)`, set
+`Ψ = averagedKernelDatum (S := V) V' χ χ' (D.untwistedModulus 2) Q g g'` on matrices modulo `ϖ²`.
+The theta kernel `modKernel` with data `Ψ`, `Q` at
 `(g h, g' h')` differs from `c_Q(h, h')` by at most
 `b ^ (-20 n_*) (|h| |h'|) ^ (6 n_*) |c_Q(1, 1)|`, for all real points `h`, `h'`. -/
 theorem averagedKernelDatum_error_le {n n' : Type} [Fintype n] [DecidableEq n]
@@ -169,10 +172,12 @@ theorem averagedKernelDatum_error_le {n n' : Type} [Fintype n] [DecidableEq n]
     simpa using D.le_of_hasLogBound
   have h_dim : card (D.Φ × n' × n) < 2 * nStar D := by
     grw [card_prod, card_prod, h_rank, h_rank']
+    rw [nStar_eq]
     exact D.nat_lt_of_hasLogBound
   -- The bound for the other terms of the lattice sum, to be raised to the power `2 n_*`.
   have h_ratio : 100 * (d + 2 * (2 * nStar D : ℕ)) / (D.b ^ 6) ^ 2 ≤ (D.b ^ 10)⁻¹ := by
     grw [hd]
+    rw [nStar_eq]
     exact D.le_of_hasLogBound
   have hΨ := averagedKernelDatum_spec (g := g) V' hχ hχ'
     (div_ne_zero (NeZero.ne (D.q₁ : D.E)) piM_sq_ne_zero) h_int g' (D.b ^ 6) (2 * nStar D)
@@ -232,19 +237,17 @@ lemma polyMatrixCoeff_paddedMinorProd_ne_zero_and_bounded (γ e : D.Φ → ℤ) 
       simpa [ε] using h_unitary (pairHomInf (h, h')) v
     grw [h_phase, norm_inner_le_norm, h_iso, norm_identity]
 
-/-- The product of minors `paddedMinorProd j` is homogeneous of degree at most `b ^ (3 / 2)`, where
-`b = D.b` is the large scale of the data. Its variables are indexed by an infinite place, a basis
-vector of `W_j` (`D.RowIndex`) or of its padding (`PadIndex j`), and a basis vector of the space of
-signature `(2 m, m)` (`D.CarrierIndex`).
-The exponent at each place is the sum of the minor degrees there. -/
+/-- The degree at `w` counts `2 * D.m` for each column in the `colsPlus` product, and adds
+`D.m * (card (DetIndex j w) + card (FirstFactorIndex j) + D.m)` for the other minors there. -/
 noncomputable def paddedMinorLocalDegree (w : D.Φ) : ℕ :=
   ∑ h : Fin (D.posRank j), 2 * D.m * (untwistedDescentPair j).colsPlus w h +
     D.m * (card (DetIndex j w) + card (FirstFactorIndex j) + D.m)
 
-/-- The total degree is the sum of the local minor degrees. -/
+/-- The total degree is `∑ w, paddedMinorLocalDegree j w`. -/
 noncomputable def paddedMinorDegree : ℕ := ∑ w, paddedMinorLocalDegree j w
 
-/-- The product of padded minors is homogeneous of the specified bounded degree. -/
+/-- The padded minor product has degree `d = paddedMinorDegree j ≤ D.b * √D.b`.
+Scaling all variables by `r` multiplies its value by `r ^ d`. -/
 lemma paddedMinorDegree_spec :
     paddedMinorDegree j ≤ D.b * √D.b ∧
     ∀ (r : ℝ) (y : D.Φ × (D.RowIndex ⊕ PadIndex j) × D.CarrierIndex → ℂ),
@@ -266,7 +269,11 @@ lemma paddedMinorDegree_spec :
         (row : p → D.RowIndex ⊕ PadIndex j) (col : p → D.CarrierIndex) :
         (variableMinor τ row col).eval (r • y) =
           r ^ card p * (variableMinor τ row col).eval y := by
-      simp [variableMinor, det_apply', mul_sum, prod_mul_distrib, mul_left_comm]
+      simp only [variableMinor, RingHom.map_det]
+      rw [← Matrix.det_smul]
+      congr 1
+      ext a b
+      simp [RingHom.mapMatrix_apply, Algebra.smul_def]
     simp only [paddedMinorProd, map_prod, ← prod_pow_eq_pow_sum, ← prod_mul_distrib]
     refine prod_congr rfl fun w _ ↦ ?_
     simp only [paddedMinorLocalDegree, map_mul, map_pow, map_prod, h_minor, Fintype.card_fin, mul_pow,
@@ -361,12 +368,12 @@ lemma flatKernelWeight_antiholomorphicWeight_bounds (o : D.CarrierIndex → ℤ)
     (∀ w : D.Φ, IsKDominant (1 ⊕ᵥ -1) o (antiholomorphicWeight j w)) ∧
     (∀ w : D.Φ, HasHolGap (1 ⊕ᵥ -1) (antiholomorphicWeight j w) D.holomorphicKernelGap) ∧
     ∀ (w : D.Φ) (i : D.CarrierIndex), |(antiholomorphicWeight j w i : ℝ)| ≤ 5 * D.b := by
-  have h_gap : 300 * nStar D + D.t ≤ D.halfGap := D.mul_nStar_add_t_le_halfGap
+  have h_gap := D.mul_nStar_add_t_le_halfGap
   refine ⟨by simp [flatKernelWeight, IsKDominant], ?_,
     by simp [antiholomorphicWeight, IsKDominant], ?_, fun w i ↦ ?_⟩
-  · simp [flatKernelWeight, reducedHalfGap, HasHolGap, holomorphicKernelGap]
+  · simp [flatKernelWeight, reducedHalfGap, HasHolGap]
     lia
-  · simp [antiholomorphicWeight, -Nat.cast_sum, HasHolGap, holomorphicKernelGap]
+  · simp [antiholomorphicWeight, -Nat.cast_sum, HasHolGap]
     grind [reducedHalfGap]
   · have h_le : D.m ≤ card (FirstFactorIndex j) := by grind [card_firstFactorIndex j]
     grw [← two_mul_card_detIndex_add_le j w]
@@ -379,7 +386,9 @@ lemma carrierChar_hasWeight_sub_card :
     (carrierChar j).HasWeight (fun w : D.Φ ↦ D.m - card (DetIndex j w)) 1 := by
   have h_weight (w : D.Φ) :
       (D.m : ℤ) - card (DetIndex j w) = (D.m + firstFactorCharExp j : ℕ) - D.liftWeight j w := by
-    grind [card_detIndex_add_firstFactorCharExp j w]
+    have h_det := firstFactorChar_weight_eq_neg_card_detIndex j w
+    push_cast
+    omega
   simpa only [h_weight] using carrierChar_hasWeight j
 
 variable (D) in
@@ -756,6 +765,27 @@ open ComplexConjugate Parameters Rows Submodule WeilData Finset Fintype Fock Des
 
 variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
 
+/-- The theta kernel at a class on `V°`, linear in the coordinates of the vector whose
+polynomial is written in the negative letters of `W_j`. -/
+noncomputable def secondFactorThetaKernel (g : New.G D.E (D.signsW j))
+    (c : D.SecondFactorClasses) :
+    (WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ) →ₗ[ℂ] ℂ :=
+  modKernelBilin (D.spaceW j) (stdSpace D.E D.SecondFactorIndex)
+    (untwistedDescentPair j).charW (upsilonU1 ^ (D.m / 2 - j : ℤ)) (D.untwistedModulus 2)
+    g (1, c.out) (Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing .inl) 1) ∘ₗ
+      letterPoly (D.signsW j) (untwistedDescentPair j).numbering (-1)
+        (untwistedDescentPair j).colsMinus
+
+/-- Evaluate the kernel of a second-factor class using the polynomial of the given vector. -/
+lemma secondFactorThetaKernel_apply (g : New.G D.E (D.signsW j)) (c : D.SecondFactorClasses)
+    (v : WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ) :
+    secondFactorThetaKernel j g c v =
+      modKernelStdSpace (D.spaceW j) (untwistedDescentPair j).charW (upsilonU1 ^ (D.m / 2 - j : ℤ))
+        (D.untwistedModulus 2) (Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing .inl) 1)
+        (letterPoly (D.signsW j) (untwistedDescentPair j).numbering (-1)
+          (untwistedDescentPair j).colsMinus v) g c.out :=
+  rfl
+
 /-- The pairing `⟨ζ, θ°(g, ·)⟩` of a form `ζ` on the definite space `V°` with the theta kernel `θ°`
 of `(W_j, V°)`; it is conjugate-linear in `ζ`. The form is given by its values at the classes
 `SecondFactorClasses` of `U(V°)` at principal level `ϖ²`, where `untwistedModulus 2` is the modulus
@@ -767,12 +797,39 @@ the conjugate of `ζ c` in the variables of the negative basis vectors of `W_j` 
 noncomputable def thetaKernelPairing (ζ : D.SecondFactorClasses →
       WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
     (g : New.G D.E (D.signsW j)) : ℂ :=
-  ∑ c : D.SecondFactorClasses,
-    modKernelStdSpace (D.spaceW j) (untwistedDescentPair j).charW (upsilonU1 ^ (D.m / 2 - j : ℤ))
-    (D.untwistedModulus 2) (Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing .inl) 1)
-    (letterPoly (D.signsW j) (untwistedDescentPair j).numbering (-1)
-      (untwistedDescentPair j).colsMinus
-      (star (ζ c))) g c.out
+  ∑ c : D.SecondFactorClasses, secondFactorThetaKernel j g c (star (ζ c))
+
+/-- The theta pairing is the sum of the class kernels at the conjugate coordinates. -/
+lemma thetaKernelPairing_apply
+    (ζ : D.SecondFactorClasses →
+      WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
+    (g : New.G D.E (D.signsW j)) :
+    thetaKernelPairing j ζ g = ∑ c : D.SecondFactorClasses, secondFactorThetaKernel j g c (star (ζ c)) :=
+  rfl
+
+/-- The theta pairing is additive in the second-factor form. -/
+lemma thetaKernelPairing_add
+    (ζ η : D.SecondFactorClasses →
+      WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
+    (g : New.G D.E (D.signsW j)) :
+    thetaKernelPairing j (ζ + η) g = thetaKernelPairing j ζ g + thetaKernelPairing j η g := by
+  simp only [thetaKernelPairing_apply, Pi.add_apply, star_add, map_add, sum_add_distrib]
+
+/-- The zero second-factor form pairs to zero. -/
+lemma thetaKernelPairing_zero (g : New.G D.E (D.signsW j)) :
+    thetaKernelPairing j 0 g = 0 := by
+  simp only [thetaKernelPairing_apply, Pi.zero_apply, star_zero, map_zero, sum_const_zero]
+
+open scoped Classical in
+/-- A vector supported at one class pairs with just the kernel at that class. -/
+lemma thetaKernelPairing_single (c : D.SecondFactorClasses)
+    (v : WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
+    (g : New.G D.E (D.signsW j)) :
+    thetaKernelPairing j (Pi.single c v) g = secondFactorThetaKernel j g c (star v) := by
+  rw [thetaKernelPairing_apply, Fintype.sum_eq_single c]
+  · rw [Pi.single_eq_same]
+  · intro c' hc'
+    rw [Pi.single_eq_of_ne hc', star_zero, map_zero]
 
 variable {j}
 
@@ -875,8 +932,8 @@ lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases)
     range_toPoly.ge prod_tableauPoly_mem_nabla
   have h_theta (x : New.G D.E (D.signsW j)) :
     thetaKernelPairing j (Pi.single p.1 (star v)) x = K x := by
-    simp [thetaKernelPairing, K, Q, ← modKernelBilin_apply, apply_ite, letterPoly, hv, nablaBasis,
-      Pi.single_apply]
+    rw [thetaKernelPairing_single, secondFactorThetaKernel_apply, star_star]
+    simp [K, Q, letterPoly, hv, nablaBasis]
     rfl
   have h_pair (i : ChoiceIndex j) :
       ∫ x, F.1.1 x * (traceDatumCarrierPeriod (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure = 0 := by
@@ -891,12 +948,11 @@ lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases)
         (prod_level i) ..
     _ = 0 := by simp only [h_pair, mul_zero, sum_const_zero]
 
-/-- Products span. For admissible data `D` and `1 ≤ j ≤ m`, let `W_j = D.spaceW j` be the diagonal
-hermitian space with signs `D.signsW j` and let `V°` be the definite space with index set
-`D.SecondFactorIndex`. Let `F` be a good form on `W_j`: a form of principal level at the chosen
-places in the image of the idempotent `e₀` of the group algebra of the finite groups at these
-places. If `∫ F(g) F_i(g) θ°(g, ·) dg = 0` for all `i`, then `F = 0`. Here the `F_i = traceDatumCarrierPeriod j i`
-are integrals of the carrier `carrierForm` against theta kernels, one for each of the finitely many
+/-- Products span. If `∫ F(g) F_i(g) thetaKernelPairing j ζ g dg = 0` for every choice `i` and
+form `ζ` on `V°`, then `F = 0`.
+Here `F` is a good form on `W_j = D.spaceW j`, of principal level at the chosen places and in
+the image of the idempotent `e₀`. The functions `F_i = traceDatumCarrierPeriod j i` are integrals
+of `carrierForm` against theta kernels, one for each of the finitely many
 choices `i` of kernel data; the integral is over the adelic group modulo its rational points
 (`quotMeasure`); and `thetaKernelPairing j ζ g` is the pairing of the theta kernel `θ°(g, ·)` of
 `(W_j, V°)` with a form `ζ` on `V°`. Such a form assigns to each class at level `ϖ²` a vector of the
@@ -927,10 +983,11 @@ theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : 
       rapidOfLevel (D.spaceW j) (D.M * sqrtNegDInE P D.towerExp) :=
     star_mem_rapidOfLevel
       (goodForm_mem_rapidOfLevel F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
-  have gap_one (τ : D.Φ) : HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) 1 := fun a b ha hb ↦
-    by
-    have h_one : 1 ≤ 300 * nStar D := by linarith [D.nStar_pos]
-    exact le_trans (by gcongr) (hasHolGap_conjHolomorphicWeight j τ a b ha hb)
+  have gap_one (τ : D.Φ) : HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) 1 := by
+    intro a b ha hb
+    have h_one : (1 : ℤ) ≤ (D.holomorphicKernelGap : ℤ) := by
+      exact_mod_cast D.one_le_holomorphicKernelGap
+    exact (add_le_add_right h_one _).trans (hasHolGap_conjHolomorphicWeight j τ a b ha hb)
   have peak_min {g : New.G D.E (D.signsW j)} (hg : IsPeak (fun g ↦ star (F.1.1 g)) g) :
       (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum :=
     hg.le_firstMinimum _ _ isPosFirstOrder_orderW gap_one (abs_conjHolomorphicWeight_le j)

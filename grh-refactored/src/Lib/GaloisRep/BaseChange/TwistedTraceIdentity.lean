@@ -44,6 +44,8 @@ Known; see `Lib.GaloisRep.BaseChange.PrimeDegreeTransfer` for sources.
 
 @[expose] public section
 
+open Exchange
+
 section MoveCounting
 
 open Set Finsupp

@@ -14,6 +14,8 @@ added blocks above a given bound. The cardinality estimate for any node with
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data

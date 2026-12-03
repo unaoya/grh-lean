@@ -37,6 +37,8 @@ Notions from other files:
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data

@@ -14,6 +14,8 @@ public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New.Data
 
 variable {P : Parameters} {D : Data P} {ϑ : D.TameChar}

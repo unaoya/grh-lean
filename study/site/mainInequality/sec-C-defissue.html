@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.13 論点の記録：指数と高さを、量にしたこと — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">2.1</span>主張</a></li><li><a href="sec-statements.html" class=""><span class="no">2.2</span>二つの定理</a></li><li><a href="sec-MI-spanning.html" class=""><span class="no">2.3</span>張ること（定理 B）：線形代数と、当てはめ</a></li><li><a href="sec-stateC.html" class=""><span class="no">2.4</span>定理 C の主張</a></li><li><a href="sec-C-lattice.html" class=""><span class="no">2.5</span>指数と、積公式（格子のまとまり）</a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">2.6</span>入力</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">2.7</span>組み立て</a></li><li><a href="sec-MI-m.html" class=""><span class="no">2.8</span><span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-MI-translates.html" class=""><span class="no">2.9</span>なぜ、平行移動した像を使うのか</a></li><li><a href="sec-MI-product.html" class=""><span class="no">2.10</span>積公式：一つの数 <span class="math inline">\(W\)</span> を、二通りに測る</a></li><li><a href="sec-MI-estimates.html" class=""><span class="no">2.11</span>不等式の評価の全体図</a></li><li><a href="sec-MI-primekinds.html" class=""><span class="no">2.12</span>素数の種類：三つの側を、並べる</a></li><li><a href="sec-C-defissue.html" class="cur"><span class="no">2.13</span>論点の記録：指数と高さを、量にしたこと</a></li></ol></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a></li><li><a href="part-A.html" class=""><span class="no">4</span>上の側の評価：大きさと、割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">5</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a></li><li><a href="part-C.html" class=""><span class="no">6</span>下の側の評価：体積と、良いひねり</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">2 筋：不等式を組み立てる</a></div>
+<h2 id="sec:C-defissue"><span class="secno" data-lv="1">2.13</span> 論点の記録：指数と高さを、量にしたこと</h2>
+<p><span class="anchor"></span></p>
+<p class="note">この節は、定義の形についての議論の記録で、Lean の主張ではない。Lean の本文で確かめたことと、書き手の推測を、分けて書く。結論は、まだ出ていない。</p>
+<h4 id="誰が作り誰が使うか">誰が作り、誰が使うか。</h4>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">作る所</th>
+<th style="text-align: left;">使う所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">指数</td>
+<td style="text-align: left;">定理 A(b)（定理 C の外）</td>
+<td style="text-align: left;">補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">2.5.2</a> の証明の段 1 だけ。定理 C の証明は、仮定を、そのまま渡す</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">定理 C の中：式で定義する（定義 <a class="ref" href="sec-C-hecke.html#def:C-G">6.8.1</a>、<a class="ref" href="sec-C-liftcost.html#def:C-Fj">6.4.2</a>、<a class="ref" href="sec-C-chain.html#def:C-F">6.2.3</a>）</td>
+<td style="text-align: left;">定理 C の証明の中だけ（組み立ての段 3〜7）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>定理 C の外と行き来するのは、指数だけである。</p>
+<h4 id="一番大きな原因素点ごとにひねりを選ぶこと">一番大きな原因：素点ごとに、ひねりを選ぶこと。</h4>
+<p>以前の、指数と高さの述語が、「何かを掛けると、<span class="math inline">\(\iota\)</span> で整な側に入る。掛けたものの大きさが費用」という、存在を含む形になる、いちばんの原因は、次の食い違いである（解釈 <a class="ref" href="sec-C-lattice.html#int:C-whydefs">2.5.4</a>）。</p>
+<ul>
+<li><p>有限素点 <span class="math inline">\(\iota\)</span> での良い評価は、<span class="math inline">\(p\)</span> に合わせて選んだひねり <span class="math inline">\(\xi_\iota\)</span> についてしか、示されない。「<span class="math inline">\(\iota\)</span> で整」（<span class="math inline">\(\Lambda_{\psi,\iota}\)</span>）も、ひねった持ち上げの行き先で定義してある。</p></li>
+<li><p>ひねった量は、<span class="math inline">\(\iota\)</span> ごとに別の数なので、無限素点には持っていけない。無限素点で測れるのは、ひねらない量である。</p></li>
+<li><p>積公式に乗せられるのは、<span class="math inline">\(\iota\)</span> によらない一つの数（ひねらないグラム行列式 <span class="math inline">\(w\)</span>）だけである。</p></li>
+</ul>
+<p>だから、ひねった側のグラム行列式を、小行列式のノルム（指数）で測り、ひねらない側とひねった側を、関数 <span class="math inline">\(F\)</span>（<span class="math inline">\(F(\psi)Z(\psi)\)</span> が <span class="math inline">\(\psi\)</span> によらない）でつなぐ。</p>
+<p>素点ごとにひねりを選ぶ必要が出てくるのは、組み立ての段 2（持ち上げ一本の費用）の中である：ひねった持ち上げ一本の体積 <span class="math inline">\(Z_j(\xi_\iota)\)</span> が、<span class="math inline">\(\iota\)</span> で、あまり割れないことを示すのに、ひねりが <span class="math inline">\(p\)</span> に対して良い（導手が <span class="math inline">\(p\)</span> と素、<span class="math inline">\(L\)</span> 値の比が <span class="math inline">\(p\)</span> でほとんど割れない、射影の分母が小さい）ことを使う。良いひねりのまとまりは、素数 <span class="math inline">\(p\)</span> を一つ決めて、その <span class="math inline">\(p\)</span> に合わせたひねりを作る。段 3（鎖の行列式）と段 5（補助の形式の分母）は、すべてのひねり <span class="math inline">\(\psi\)</span> について成り立つ等式・定義に、段 1 の族を入れているだけで、自分の側に、素点ごとに選ぶ理由は無い（主張を読んだ。段 2 の下の証明は読んでいない。「すべての素数に同時に効く一つのひねり」が作れないのかは、分からない。Lean は、そうしていない）。</p>
+<h4 id="指数について決まったこと">指数について、決まったこと</h4>
+<p>（印 <code>snap-20261203-2</code>）。以前の指数は、「行列 <span class="math inline">\(u \in M_n(\mathbb{C})\)</span> があって、<span class="math inline">\(|\iota(\det u)|_p \ge p^{-e}\)</span>、<span class="math inline">\(u\,y \in \mathcal{T}_\iota\)</span>」という述語で、<span class="math inline">\(\mathcal{T}_\iota = \bigcap_\psi\Theta_\psi^{-1}(\Lambda_{\psi,\iota})\)</span> は、無限個のひねりについての共通部分だった。量にするのを妨げていたのは、<span class="math inline">\(\mathcal{O}_\iota\)</span> が離散付値環でないことではなく、この共通部分だった：共通部分の中での「指数」は、行列についての下限としてしか定義できず、下限が実現されるとは限らない。一方、積公式の補題が使うのは、共通部分のうち、ひねり一つ分だけである。</p>
+<p>いまの形は、ひねり一つごとに、座標の行列の、最大の小行列式のノルム <span class="math inline">\(N_{\iota,\psi}(c; y)\)</span> を取る（定義 <a class="ref" href="sec-statements.html#def:index">2.2.9</a>）。存在が無く、式で決まる数である。変わった所は：</p>
+<ul>
+<li><p><strong>定理 C の入口。</strong>「すべての許される <span class="math inline">\(\psi\)</span> で <span class="math inline">\(N_{\iota,\psi}(c_{\psi,p}; y) \le p^{e_p}\)</span>」。以前の述語から出る（定義 <a class="ref" href="sec-statements.html#def:index">2.2.9</a> の後の注）ので、仮定は弱くなり、定理は、少し強くなった。</p></li>
+<li><p><strong>定理 A(b) の出口。</strong>同じ量の上界。以前は、すべてのひねりに共通の行列を与えていた。いまは、ひねりごとの上界で、その分、結論は弱い。定理 C が、共通の行列を要らなくなったので、合わせた結果は同じである。</p></li>
+<li><p><strong>余長。</strong>源の側は、余長のノルム <span class="math inline">\(\mathrm{coN}_\iota\)</span>（整な加群の元の有限族についての、小行列式のノルムの上限）で運ぶ。基底があれば、基底で実現される（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/CoordinateMinors.lean#L131"><code>colengthNorm_eq_coordinateAllMinorNorm_basis</code></a>。主張だけ読んだ）。</p></li>
+<li><p><strong>存在が残っている所。</strong>座標の選び方（類の代表）と、源の側の <span class="math inline">\(\kappa_\iota\)</span>、<span class="math inline">\(c^{\mathrm{src}}_\iota\)</span>（定理 <a class="ref" href="sec-statements.html#thm:Abp">2.2.10</a> の証明の段 1）。源の加群 <span class="math inline">\(S_p\)</span> と、その余長が <span class="math inline">\(p^{\mathrm{colen}_p}\)</span> を割ること（定理 <a class="ref" href="sec-proofAb.html#thm:localmodule">4.2.17</a>）は、まだ、行列の存在の形（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/Colength.lean#L35"><code>ColengthDvd</code></a>）で述べてある。単因子の定理の中も、同じ形である。ここを量にするかは、これから決める。</p></li>
+</ul>
+<p>座標の取り方によらないか（<span class="math inline">\(\Lambda_\iota(c) = \Lambda_\iota(c&#39;)\)</span> なら <span class="math inline">\(N_\iota(c; x) = N_\iota(c&#39;; x)\)</span> か）は、確かめていない。定理は、座標を仮定として受け取る形なので、要らない。</p>
+<h4 id="高さの述語について調べて分かったことと決まったこと">高さの述語について、調べて分かったことと、決まったこと。</h4>
+<p>以前の Lean には、族の高さの述語 <span class="sans-serif">HeightLe</span> があった：族 <span class="math inline">\(u = (u_\iota)_\iota\)</span> の高さが <span class="math inline">\(h\)</span> 以下とは、数 <span class="math inline">\(H \ne 0\)</span>、<span class="math inline">\(\alpha\)</span>、<span class="math inline">\((h_p \ge 0)\)</span> があって、<span class="math inline">\(|\sigma(H)| \le e^{\alpha}\)</span>、<span class="math inline">\(|\iota(H\,u_\iota)|_p \le p^{h_p}\)</span>、<span class="math inline">\(\alpha + \sum_{p \in U}h_p\log p \le h\)</span>。定理 C の中の出口は、どれも、この述語で述べてあった。証明を読んだ調査（報告は <code>study/notes/findings-lattice-structure.md</code> の 3〜5 節、<code>findings-quantities-C-1.md</code>、<code>-C-2.md</code>）で分かったことは：</p>
+<ol class="ol-plain">
+<li><p><strong><span class="math inline">\(H \ne 1\)</span> で作る所は、三つだけだった。</strong>ほかは、すべて <span class="math inline">\(H = 1\)</span>、<span class="math inline">\(\alpha = 0\)</span>（<span class="math inline">\(\iota\)</span> ごとの評価を、素数について足しただけ）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 30%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">族 <span class="math inline">\(u_\iota\)</span></th>
+<th style="text-align: left;">乗数 <span class="math inline">\(H\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(H\)</span> の無限素点での評価 <span class="math inline">\(\alpha\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\det(\mathrm{pr}\,U_{\xi_\iota^j})/\det(\mathrm{pr}\,U_1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\det(\mathrm{pr}\,U_1)\)</span>（ひねらない比較作用素）</td>
+<td style="text-align: left;"><span class="math inline">\(d\cdot 3fmb\log^2 b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定数の族 <span class="math inline">\(\|\varphi\|^2\)</span>（ひねらない組の持ち上げ）</td>
+<td style="text-align: left;">整な代数的部分 <span class="math inline">\(/\,\|\varphi\|^2\)</span>（分母を払う数）</td>
+<td style="text-align: left;"><span class="math inline">\(x^{33} + 8f - \sum_\tau s_\infty(w(\tau))\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">主な対の比</td>
+<td style="text-align: left;"><span class="math inline">\(c_0\bar c_0\)</span>（試験形式の定数）</td>
+<td style="text-align: left;"><span class="math inline">\(2(fmb/k + 3x^{34})\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>三つの <span class="math inline">\(H\)</span> は、どれも、<span class="math inline">\(\iota\)</span> にも、ひねりの族 <span class="math inline">\(\xi\)</span> にもよらない。</p></li>
+<li><p><strong>ひねった数は、自分の <span class="math inline">\(\iota\)</span> でしか測っていなかった。</strong>無限素点の評価が付いているのは、乗数 <span class="math inline">\(H\)</span>（ひねらない数）だけ。「比の高さ」と言っていたものの中身は、「ひねらない数 <span class="math inline">\(H\)</span> は、無限素点でこれだけ」「ひねった数 <span class="math inline">\(H\,u_\iota\)</span> は、<span class="math inline">\(\iota\)</span> でこれだけ」という二つの主張で、比そのものは、どの素点でも測っていない。</p></li>
+<li><p><strong>量にすると、下限は <span class="math inline">\(-\infty\)</span> になりうる</strong>（<span class="math inline">\(H\)</span> を自由に取れるので。調査の担当の計算。Lean で確かめてはいない）。</p></li>
+</ol>
+<p><strong>決まったこと</strong>（印 <code>snap-20261203-1</code>）：述語を無くし、乗数を、式で定めた関数として名指しした。上の表の三つの <span class="math inline">\(H\)</span> は、いま、順に、<span class="math inline">\(\det(\mathrm{pr}\,U_1)\)</span>（定義 <a class="ref" href="sec-C-liftcost.html#def:C-Fj">6.4.2</a> の第一因子の、<span class="math inline">\(\vartheta = 1\)</span> での値）、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L117"><code>untwistedNormMultiplier</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/TestFormPairings.lean#L768"><code>mainPairTestCoefficient</code></a> として、名前が付いている。主張は、等式、無限素点の評価、一つの <span class="math inline">\(\iota\)</span> での評価の三つに分かれ、素数についての和は、定理 C の証明の中で一度だけ取る（<a class="ref" href="sec-stateC.html#sec:C-assembly">2.4.4</a> の段 8）。</p>
+<h4 id="代数性はどこにあるか">代数性は、どこにあるか。</h4>
+<p>（定義と、積公式の補題の証明の冒頭を読んだ。）</p>
+<ul>
+<li><p><strong>数。</strong>積公式の補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L84"><code>nonneg_of_norm_le_of_sum_mul_log_le</code></a>）の仮定に、「代数的」は無い。証明の最初に、次の事実で代数性を出す：複素数 <span class="math inline">\(x\)</span> について、一つの素数 <span class="math inline">\(\ell\)</span> で、すべての同型 <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_\ell\)</span> にわたって <span class="math inline">\(|\iota(x)|_\ell\)</span> が一様に有界なら、<span class="math inline">\(x\)</span> は <span class="math inline">\(\mathbb{Q}\)</span> の上で代数的（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/General/NumberTheory/PadicLimitsValuation.lean#L52"><code>isAlgebraic_of_norm_complexToCp_le</code></a>、Lib。超越数は、<span class="math inline">\(\iota\)</span> を取り替えれば、ノルムがいくらでも大きい超越元に送れる）。「すべての <span class="math inline">\(\iota\)</span> で」評価する、という述語の形そのものが、代数性を含んでいる。あとは、<span class="math inline">\(\mathbb{Q}\)</span> へのノルムを取って、有理数の積公式に帰着する。</p></li>
+<li><p><strong>加群。</strong>「<span class="math inline">\(\iota\)</span> で整な形式」は、<span class="math inline">\(\mathbb{C}\)</span> に値を持つ形式のうち、値のゲージが <span class="math inline">\(\iota\)</span> で <span class="math inline">\(1\)</span> 以下のもので、<span class="math inline">\(\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}\)</span> の上の加群である。<span class="math inline">\(\mathcal{O}_\iota\)</span> は離散付値環でない。数体の上の模型は、使っていない。余長と指数が、行列の存在の形（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/Colength.lean#L35"><code>ColengthDvd</code></a>）で述べてあるのは、このためである。離散付値環の上では、この述語が本当の長さを抑える、という補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/Colength.lean#L277"><code>ColengthDvd.relLength_le</code></a>）はある（主不等式の道筋が使うかは、見ていない）。</p></li>
+<li><p><strong>書き手の見立て（Lean では確かめていない）。</strong>目標の空間 <span class="math inline">\(Y_m\)</span> は定値で、その上の形式は、有限集合の上の、代数的な表現に値を持つ関数だから、形式の空間には数体の上の構造があり、整な形式は、その整数環の上の有限生成の加群のはずである。その模型の上なら、指数は普通の長さになる。Lean がそうしないのは、定義体を名指ししないで済ませるため（ひねりは <span class="math inline">\(\iota\)</span> ごとに選ぶ。ヘッケの固有分解もする）、と推測する。</p></li>
+<li><p><strong>いまの形での現れ方。</strong><span class="math inline">\(F\)</span> の <span class="math inline">\(\iota\)</span> での評価（組み立ての段 5）は、<span class="math inline">\(\iota\)</span> 一つずつの主張だが、上界 <span class="math inline">\(L_p\)</span> は、<span class="math inline">\(p\)</span> の上のすべての <span class="math inline">\(\iota\)</span> に共通の数である。積公式の補題（補題 <a class="ref" href="sec-C-lattice.html#lem:C-rational">2.5.3</a>）の仮定 (2) が、「<span class="math inline">\(p\)</span> の上のすべての <span class="math inline">\(\iota\)</span> で、同じ <span class="math inline">\(e_p\)</span>」を要るからで、代数性も、ここから出る。</p></li>
+</ul>
+<h4 id="もとの案との違い書き手の考えlean-では確かめていない">もとの案との違い（書き手の考え。Lean では確かめていない）。</h4>
+<p>書き手の案は、ひねり <span class="math inline">\(\xi\)</span> を一つ決めて、<span class="math inline">\(\Lambda_{\xi,\iota} \cap \langle\Theta_\xi(y)\rangle\)</span> の基底 <span class="math inline">\(b\)</span> で <span class="math inline">\(\Theta_\xi(y) = g\,b\)</span> と書き、<span class="math inline">\(\mathrm{ind}_{\iota,\xi}(y) = -v_p(\iota\det g)\)</span> と置くものだった（付値環の上で、<span class="math inline">\(\mathcal{O}^N\)</span> と部分空間の共通部分は、直和因子になる自由加群、という事実を使う）。Lean は、基底を取らず、座標の行列の小行列式の最大を取った。<span class="math inline">\(\Lambda_{\xi,\iota}\)</span> が座標の格子 <span class="math inline">\(\mathcal{O}_\iota^{J}\)</span> の直和因子なら、二つは同じ数になるはずである（最大の小行列式を実現する列を選ぶと、その逆行列が、整な側へ運ぶ行列になる）。小行列式の形は、基底の存在を示さなくてよい分、定義が軽い。</p>
+<p>確かめていないこと：<span class="math inline">\(\Theta_\xi(y)\)</span> が、行き先の空間の数体の上の構造について有理的か（有理的なら、指数は、<span class="math inline">\(p\)</span> 進体の整数環の上の普通の長さになる）。</p>
+<h4 id="書いていて分かったこと">書いていて分かったこと。</h4>
+<p>高さの述語が無くなって、定理 C の中の主張は、(a) ひねりによらない等式、(b) ひねらない数の、無限素点での評価、(c) ひねった数の、その <span class="math inline">\(\iota\)</span> での評価、の三種類だけになった。良いひねりの条件を使うのは (c) だけである。指数も、同じ形（ひねり一つごとの量と、<span class="math inline">\(\iota\)</span> ごとの不等式）になった。定理 C と定理 A(b) の間でやり取りするものは、座標と、存在を含まない数である。局所の主張（<span class="math inline">\(\iota\)</span> とひねり一つごと）と、大域の主張（素数についての和と、積公式。定理 C の証明の中で一度だけ）が、Lean の主張の上でも、分かれた。</p>
+
+<div class="pager"><span><a href="sec-MI-primekinds.html">← 2.12 素数の種類：三つの側を、並べる</a></span><span><a href="part-tools.html">3 根拠の定理：道具 →</a></span></div></main></div></body></html>

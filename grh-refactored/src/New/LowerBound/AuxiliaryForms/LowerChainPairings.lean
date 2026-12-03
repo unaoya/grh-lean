@@ -16,6 +16,8 @@ by the last-path period, with one coefficient for all twists, forms and points.
 
 @[expose] public section
 
+open GoodTwists
+
 noncomputable section
 
 namespace New.Data
@@ -72,11 +74,11 @@ lemma integral_lowerChainUpTo_eq_lastPathPeriod (D : Data P) {c : D.MFoldTwist �
         (lastPathPeriod (D.lastPathDatumFromFirst ϑ) (fun z : Bool ↦ z.rec y' φ.val) / c ϑ) := by
   intro r
   have hr := D.transposedChainPeterssonMap_spec D.gridRestrictionPoint
-  have h_index : triangleGLCard false ϑ D.m = stdLevelIndex (D.levelY ϑ D.m) :=
-    LevelPlaces.card_GL_levelModulus (D.Y D.m) (D.levelPlaces ϑ)
-  rw [hr.integral_eq_firstPathPeriod, hβ (ϑ, y', φ.val), ← h_index]
+  rw [hr.integral_eq_firstPathPeriod, hβ (ϑ, y', φ.val), ← triangleGLCard_false_eq_stdLevelIndex]
   unfold firstPathIntegralFactor
-  field [show (triangleGLCard false ϑ D.m : ℂ) ≠ 0 from Nat.cast_ne_zero.2 Fintype.card_ne_zero]
+  field [triangleGLCard_cast_ne_zero]
+  apply (div_eq_iff (triangleGLCard_cast_ne_zero false ϑ D.m)).2
+  ring
 
 /-! ### Values of a form from its pairings -/
 

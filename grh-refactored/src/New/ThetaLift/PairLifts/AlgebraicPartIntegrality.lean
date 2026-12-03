@@ -59,6 +59,8 @@ side of the squared norms is treated.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

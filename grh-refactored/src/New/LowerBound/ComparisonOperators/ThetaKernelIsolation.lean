@@ -21,6 +21,10 @@ series. Below, `u`, `u'` are two such weights, the entries of `u` at most `5 b` 
 
 @[expose] public section
 
+open Exchange
+
+open PoincareMap
+
 section Isolation
 
 open MeasureTheory Matrix Norms.L2Operator Finset Fintype AddCircle NumberField
@@ -68,10 +72,12 @@ lemma two_pow_mul_pow_f_le_b_pow_nStar {P : Parameters} (D : Data P) :
   have hb_large : 2 ^ 25 ≤ D.b := D.le_of_hasLogBound
   have ht : 14 ≤ D.t := D.nat_le_of_hasLogBound
   calc _ = (2 ^ 25) ^ (D.f * D.t ^ 3) * D.b ^ (D.f * (14 * D.t ^ 2)) := by
-        rw [← pow_mul]
+        rw [nStar_eq, ← pow_mul]
         ring
     _ ≤ D.b ^ (D.f * D.t ^ 3) * D.b ^ (D.f * (D.t * D.t ^ 2)) := by gcongr
-    _ = _ := by ring
+    _ = _ := by
+      rw [nStar_eq]
+      ring
 
 variable {P : Parameters} {D : Data P} {n : Type} [Fintype n] [DecidableEq n] [Nonempty n]
   {s : n → ℤˣ} {o : n → ℤ} {u u' : D.Φ → n → ℤ}
@@ -81,8 +87,9 @@ attribute [fun_prop] IsHolOfWeight IsHolOfWeight.continuous
 omit [DecidableEq n] [Nonempty n] in
 /-- For admissible data `D` and rank `n ≤ t = D.t` we have `2 n³ ≤ n_*`,
 where `n_* = nStar D = 2 f t³`, since there are `f ≥ 1` infinite places. -/
-lemma two_mul_card_pow_three_le_nStar (h_rank : card n ≤ D.t) : 2 * card n ^ 3 ≤ nStar D :=
-  (by gcongr : 2 * card n ^ 3 ≤ 2 * D.t ^ 3).trans (Nat.le_mul_of_pos_left _ card_pos)
+lemma two_mul_card_pow_three_le_nStar (h_rank : card n ≤ D.t) : 2 * card n ^ 3 ≤ nStar D := by
+  rw [nStar_eq]
+  exact (by gcongr : 2 * card n ^ 3 ≤ 2 * D.t ^ 3).trans (Nat.le_mul_of_pos_left _ card_pos)
 
 omit [DecidableEq n] in
 /-- In rank `n ≥ 1` the order of decay `10 n³` exceeds `8 n²`, the threshold for integrability on

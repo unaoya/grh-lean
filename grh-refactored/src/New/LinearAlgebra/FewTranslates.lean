@@ -27,7 +27,7 @@ section Spread
 
 open Submodule
 
-variable {Θ V : Type} [AddCommGroup V] [Module ℂ V]
+variable {Θ V : Type*} [AddCommGroup V] [Module ℂ V]
 
 /-- The maps `B s` spread: for every subspace `F` of `W`, with share `α` of the dimension, the
 preimage of `F` under one of them has dimension at most `((1 + α) / 2 + η) dim V`. The share is the
@@ -127,19 +127,18 @@ theorem hasSmallPreimageFinrank_of_second_moment [Fintype Γ]
     exists_le_of_sum_le univ_nonempty (by rwa [sum_const, card_univ, nsmul_eq_mul])
   refine ⟨s, ?_⟩
   set W' : Submodule ℂ S := W₀.comap (pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ B)
+  have h_proj : orthoProj W ∘ₗ pr₀ = orthoProj W := by
+    obtain ⟨_, hpr₀_eq⟩ := isSymmetricProjection_iff_eq_coe_starProjection_range.mp hpr₀
+    rw [hpr₀_eq]
+    exact orthoProj_comp_orthoProj_of_le (Submodule.map_subtype_le _ W₀)
   -- On the preimage `W'` of `W` the maps `s pr₀ B` and `pr_W s B` agree.
   have h_agree (x : S) (hx : x ∈ W') : ρ s (pr₀ (B x)) = orthoProj W (ρ s (B x)) := by
     have h_mem : pr₀ (ρ s (B x)) ∈ W :=
       Submodule.mem_map_of_mem (f := (range pr₀).subtype) hx
-    obtain ⟨_, hpr₀_eq⟩ := isSymmetricProjection_iff_eq_coe_starProjection_range.mp hpr₀
-    have h_le : W ≤ range pr₀ := Submodule.map_subtype_le _ W₀
-    have h_proj := DFunLike.congr_fun
-      (Submodule.starProjection_comp_starProjection_of_le h_le) (ρ s (B x))
-    have h_apply : pr₀ (ρ s (B x)) = (range pr₀).starProjection (ρ s (B x)) :=
-      DFunLike.congr_fun hpr₀_eq _
-    rw [ContinuousLinearMap.comp_apply, ← h_apply, Submodule.starProjection_eq_self_iff.mpr h_mem] at h_proj
     rw [← End.mul_apply, ← (h_comm s).eq, End.mul_apply]
-    exact h_proj
+    calc pr₀ (ρ s (B x)) = orthoProj W (pr₀ (ρ s (B x))) :=
+          (Submodule.starProjection_eq_self_iff.2 h_mem).symm
+      _ = orthoProj W (ρ s (B x)) := DFunLike.congr_fun h_proj _
   have h_preimage : hilbertSchmidtNorm ((pr₀ ∘ₗ B) ∘ₗ orthoProj W') ≤ hilbertSchmidtNorm
     (orthoProj W ∘ₗ ρ s ∘ₗ B) := by
     refine (hilbertSchmidtNorm_le_of_norm_le fun x ↦ ?_).trans
@@ -165,9 +164,12 @@ variable {Θ V W : Type} [AddCommGroup V] [Module ℂ V] [Module.Finite ℂ V]
   [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
 
 /-- The image of `A` adds `dim V - dim A⁻¹ F` dimensions to `F`. -/
-lemma finrank_sup_range_add_finrank_comap (A : V →ₗ[ℂ] W) (F : Submodule ℂ W) :
-    finrank ℂ ↥(F ⊔ range A) + finrank ℂ (F.comap A) = finrank ℂ F + finrank ℂ V := by
-  have h_comap : finrank ℂ ↥(F ⊓ range A) + finrank ℂ (ker A) = finrank ℂ (F.comap A) := by
+lemma finrank_sup_range_add_finrank_comap {K V W : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [Module.Finite K V]
+    [AddCommGroup W] [Module K W] [Module.Finite K W]
+    (A : V →ₗ[K] W) (F : Submodule K W) :
+    finrank K ↥(F ⊔ range A) + finrank K (F.comap A) = finrank K F + finrank K V := by
+  have h_comap : finrank K ↥(F ⊓ range A) + finrank K (ker A) = finrank K (F.comap A) := by
     rw [← (A.domRestrict (F.comap A)).finrank_range_add_finrank_ker, range_domRestrict,
       map_comap_eq, inf_comm, ker_domRestrict,
       (comapSubtypeEquivOfLe (ker_le_comap A : ker A ≤ F.comap A)).finrank_eq]
@@ -203,6 +205,39 @@ lemma HasSmallPreimageFinrank.exists_codim_le (h_spread : HasSmallPreimageFinran
   rw [h_factor]
   linarith
 
+private lemma exists_finset_le_max_exp
+    {ι : Type*} [DecidableEq ι] (remaining : Finset ι → ℝ) {cutoff rate scale : ℝ}
+    (h_scale : 0 ≤ scale) (h_nonneg : ∀ t, 0 ≤ remaining t) (h_empty : remaining ∅ ≤ scale)
+    (h_step : ∀ t, cutoff * scale < remaining t →
+      ∃ s, remaining (insert s t) ≤ (1 - rate) * remaining t) (l : ℕ) :
+    ∃ t : Finset ι, #t ≤ l ∧ remaining t ≤ max cutoff (exp (-(l * rate))) * scale := by
+  induction l with
+  | zero =>
+    refine ⟨∅, le_rfl, h_empty.trans ?_⟩
+    exact le_mul_of_one_le_left h_scale (le_max_of_le_right (by simp))
+  | succ l ih =>
+    obtain ⟨t, h_card, h_remaining⟩ := ih
+    obtain h_done | h_more := le_or_gt (remaining t) (cutoff * scale)
+    · exact ⟨t, h_card.trans l.le_succ,
+        h_done.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) h_scale)⟩
+    obtain ⟨s, h_insert⟩ := h_step t h_more
+    have h_exp : remaining t ≤ exp (-(l * rate)) * scale := by
+      rw [max_mul_of_nonneg _ _ h_scale, le_max_iff] at h_remaining
+      exact h_remaining.resolve_left h_more.not_ge
+    refine ⟨insert s t, (card_insert_le s t).trans (by omega), ?_⟩
+    calc remaining (insert s t)
+        ≤ (1 - rate) * remaining t := h_insert
+      _ ≤ exp (-rate) * (exp (-(l * rate)) * scale) := by
+          gcongr
+          · exact h_nonneg _
+          · exact one_sub_le_exp_neg rate
+      _ = exp (-((l + 1 : ℕ) * rate)) * scale := by
+          rw [← mul_assoc, ← exp_add]
+          push_cast
+          ring_nf
+      _ ≤ max cutoff (exp (-((l + 1 : ℕ) * rate))) * scale :=
+          mul_le_mul_of_nonneg_right (le_max_right _ _) h_scale
+
 /-- The greedy choice after `l` steps. Let `W` be nonzero and let the maps `B s : V → W` spread with
 the error `3 ε / 2`. Then the span of the images of at most `l` of them misses at most a share
 `max (16 ε) (exp (-l rate))` of the dimensions of `W`, where `rate = 2 dim V / (5 dim W)`: each step
@@ -216,37 +251,16 @@ lemma HasSmallPreimageFinrank.exists_codim_le_max
   have hW' : (0 : ℝ) < finrank ℂ W := by exact_mod_cast hW
   set rate : ℝ := 2 * finrank ℂ V / (5 * finrank ℂ W)
   let codim (t : Finset Θ) : ℝ := finrank ℂ W - finrank ℂ ↥(⨆ s ∈ t, range (B s))
-  change ∃ t : Finset Θ, #t ≤ l ∧ codim t ≤ max (16 * ε) (exp (-(l * rate))) * finrank ℂ W
-  induction l with
-  | zero =>
-    refine ⟨∅, le_rfl, ?_⟩
-    calc codim ∅ ≤ finrank ℂ W := sub_le_self _ (Nat.cast_nonneg _)
-      _ ≤ max (16 * ε) (exp (-((0 : ℕ) * rate))) * finrank ℂ W :=
-          le_mul_of_one_le_left hW'.le (le_max_of_le_right (by simp))
-  | succ l ih =>
-    obtain ⟨t, h_card, h_codim⟩ := ih
-    obtain h_done | h_more := le_or_gt (codim t) (16 * ε * finrank ℂ W)
-    · exact ⟨t, h_card.trans l.le_succ,
-        h_done.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hW'.le)⟩
+  refine exists_finset_le_max_exp codim (cutoff := 16 * ε) (rate := rate) hW'.le ?_ ?_ ?_ l
+  · intro t
+    exact sub_nonneg.2 (by exact_mod_cast Submodule.finrank_le _)
+  · exact sub_le_self _ (Nat.cast_nonneg _)
+  · intro t h_more
     obtain ⟨s, h_step⟩ := h_spread.exists_codim_le _ hW h_more
-    have h_exp : codim t ≤ exp (-(l * rate)) * finrank ℂ W := by
-      rw [max_mul_of_nonneg _ _ hW'.le, le_max_iff] at h_codim
-      exact h_codim.resolve_left h_more.not_ge
-    refine ⟨insert s t, (card_insert_le s t).trans (by omega), ?_⟩
+    refine ⟨s, ?_⟩
     have h_insert : ⨆ i ∈ insert s t, range (B i) = (⨆ i ∈ t, range (B i)) ⊔ range (B s) := by
       rw [Finset.iSup_insert, sup_comm]
-    calc codim (insert s t)
-        ≤ (1 - rate) * codim t := by rwa [← h_insert] at h_step
-      _ ≤ exp (-rate) * (exp (-(l * rate)) * finrank ℂ W) := by
-          gcongr
-          · exact sub_nonneg.2 (by exact_mod_cast Submodule.finrank_le _)
-          · exact one_sub_le_exp_neg rate
-      _ = exp (-((l + 1 : ℕ) * rate)) * finrank ℂ W := by
-          rw [← mul_assoc, ← exp_add]
-          push_cast
-          ring_nf
-      _ ≤ max (16 * ε) (exp (-((l + 1 : ℕ) * rate))) * finrank ℂ W :=
-          mul_le_mul_of_nonneg_right (le_max_right _ _) hW'.le
+    rwa [← h_insert] at h_step
 
 /-- **Few maps span almost everything.** Let `V` and `W` be nonzero finite-dimensional spaces, let
 `0 < ε < 1 / 16`, and let the maps `B s : V → W` spread with the error `3 ε / 2`. Then the images of
@@ -296,26 +310,32 @@ theorem HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range [Nontrivial V]
     _ ≤ 5 / 2 * (1 + log (16 * ε)⁻¹) * finrank ℂ W := by gcongr
 
 /-- The images of a subspace `C` under `#t` maps span at most `#t dim C` dimensions. -/
-lemma finrank_biSup_map_le (B : Θ → V →ₗ[ℂ] W) (t : Finset Θ) (C : Submodule ℂ V) :
-    finrank ℂ ↥(⨆ s ∈ t, C.map (B s)) ≤ #t * finrank ℂ C := by
+lemma finrank_biSup_map_le {Θ K V W : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [Module.Finite K V]
+    [AddCommGroup W] [Module K W] [Module.Finite K W]
+    (B : Θ → V →ₗ[K] W) (t : Finset Θ) (C : Submodule K V) :
+    finrank K ↥(⨆ s ∈ t, C.map (B s)) ≤ #t * finrank K C := by
   classical
   induction t using Finset.induction with
   | empty => simp
   | insert s t hs ih =>
     rw [t.iSup_insert, card_insert_of_notMem hs]
-    calc finrank ℂ ↥(C.map (B s) ⊔ ⨆ s ∈ t, C.map (B s))
-        ≤ finrank ℂ (C.map (B s)) + finrank ℂ ↥(⨆ s ∈ t, C.map (B s)) :=
+    calc finrank K ↥(C.map (B s) ⊔ ⨆ s ∈ t, C.map (B s))
+        ≤ finrank K (C.map (B s)) + finrank K ↥(⨆ s ∈ t, C.map (B s)) :=
           finrank_add_le_finrank_add_finrank _ _
-      _ ≤ finrank ℂ C + #t * finrank ℂ C := add_le_add (finrank_map_le (B s) C) ih
-      _ = (#t + 1) * finrank ℂ C := by ring
+      _ ≤ finrank K C + #t * finrank K C := add_le_add (finrank_map_le (B s) C) ih
+      _ = (#t + 1) * finrank K C := by ring
 
 /-- Restricting finitely many maps to a subspace `U` lowers the dimension of the span of their
 images by at most the codimension of `U` for each map. -/
-lemma finrank_biSup_range_le (B : Θ → V →ₗ[ℂ] W) (t : Finset Θ) (U : Submodule ℂ V) :
-    finrank ℂ ↥(⨆ s ∈ t, (B s).range) ≤
-      finrank ℂ ↥(⨆ s ∈ t, U.map (B s)) + #t * (finrank ℂ V - finrank ℂ U : ℝ) := by
-  obtain ⟨C, hC⟩ : ∃ C : Submodule ℂ V, IsCompl U C := U.exists_isCompl
-  have h_dim : (finrank ℂ V - finrank ℂ U : ℝ) = finrank ℂ C := by
+lemma finrank_biSup_range_le {Θ K V W : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [Module.Finite K V]
+    [AddCommGroup W] [Module K W] [Module.Finite K W]
+    (B : Θ → V →ₗ[K] W) (t : Finset Θ) (U : Submodule K V) :
+    finrank K ↥(⨆ s ∈ t, (B s).range) ≤
+      finrank K ↥(⨆ s ∈ t, U.map (B s)) + #t * (finrank K V - finrank K U : ℝ) := by
+  obtain ⟨C, hC⟩ : ∃ C : Submodule K V, IsCompl U C := U.exists_isCompl
+  have h_dim : (finrank K V - finrank K U : ℝ) = finrank K C := by
     rw [← finrank_add_eq_of_isCompl hC, Nat.cast_add, add_sub_cancel_left]
   have h_split : ⨆ s ∈ t, (B s).range = (⨆ s ∈ t, U.map (B s)) ⊔ ⨆ s ∈ t, C.map (B s) := by
     simp only [← iSup_sup_eq, ← Submodule.map_sup, hC.sup_eq_top, Submodule.map_top]

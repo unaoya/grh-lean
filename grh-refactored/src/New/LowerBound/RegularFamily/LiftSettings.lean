@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
-public import New.GoodTwists.LiftRepresentations.AttachedRepresentations
+public import KeyTheorems.GoodTwists.LiftRepresentations.AttachedRepresentations
 public import New.NumberTheory.Levels.LevelM.ChosenPlaces
 public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.ThetaLift.LowerRow.RowLiftData
@@ -14,7 +14,12 @@ public import New.YoungDiagram.Indices.RowIndices
 
 @[expose] public section
 
+open GoodTwists
+
+open FiniteGL
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open Polynomial Fintype Finset
 
@@ -70,7 +75,7 @@ variable {D} {p : D.CriticalPair} {j : ℕ}
 satisfies `w_j + D.r - D.t ≤ c ≤ w_j` with `w_j = D.liftWeight j`. Let `ϑ` be a twist. The descent
 pair of `p.lValueData hp.hasLiftRank ϑ`, the data for the lift of `ν ϑ` from `U(1)` to `U(2 z)`, has
 a space `W` of rank one. With every label equal to `X - 1` it is a lift setting for `ϑ`
-(`New.Selmer.IsLiftSetting`). -/
+(`GoodTwists.Selmer.IsLiftSetting`). -/
 theorem isLiftSetting_mainPair (hp : p.IsMainPair j) :
     AdmissibleLiftSetting (p.lValueData hp.hasLiftRank ϑ).descentPair
       (fun _ : (p.lValueData hp.hasLiftRank ϑ).descentPair.ChosenIndex ↦ X - 1) ϑ := by

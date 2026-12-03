@@ -12,6 +12,8 @@ scaled by the Weyl module dimension and the level index.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.DescentPair

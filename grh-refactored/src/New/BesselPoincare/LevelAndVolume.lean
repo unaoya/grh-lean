@@ -5,8 +5,8 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.AutomorphicForm.FormSpaces.GoodProjection -- shake: keep
 public import Lib.General.Groups.IndexOfProduct
 public import New.BesselPoincare.FrameMass
-public import New.PoincareMap.Series.PoincareSeries
-public import New.PoincareMap.Terms.Contributing.ReducedGroups
+public import KeyTheorems.PoincareMap.Series.PoincareSeries
+public import KeyTheorems.PoincareMap.Terms.Contributing.ReducedGroups
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 public import New.YoungDiagram.Grids.TargetParameter
@@ -35,13 +35,13 @@ public import New.AutomorphicForm.SourceForms.RamificationProjection
 # Filling data for admissible data: fit to Y₀, Bessel bounds, standing hypotheses
 
 For admissible data `D`, the file shows that the filling data `New.Data.filling` fit the space `Y₀`.
-It also shows that they satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`, so that the
+It also shows that they satisfy the standing hypotheses `PoincareMap.BesselSeriesData.HasLevelAndSizeBounds`, so that the
 general filling theorem applies.
 
 ## Main definitions and results
 
 * `New.Data.filling_fits`: the filling data `New.Data.filling` fit the space `Y₀`
-  (`New.BesselSeriesData.MatchesGradedSpace`).
+  (`PoincareMap.BesselSeriesData.MatchesGradedSpace`).
 * `New.Data.sourceFormCoords`: source forms in coordinates, indexed by pairs (class, Bessel
   coordinate).
 * `New.Data.goodProjTranslate`: the map from forms of level `M` on `Y₀` to the image of the good
@@ -53,7 +53,7 @@ general filling theorem applies.
   the Bessel systems.
 * `New.Data.card_mul_card_classes_mul_prod_le`, `New.Data.card_sq_mul_mass_mul_prod_le`: two
   products built from group orders, class number, masses, dimensions and degrees are at most
-  `(1 + b⁻⁹)` times `New.BesselSeriesData.mainSecondMoment`.
+  `(1 + b⁻⁹)` times `PoincareMap.BesselSeriesData.mainSecondMoment`.
 
 Notions from other files:
 * `New.Data.spaceY`: for an index `j`, the hermitian space `Y_j` with its adelic frame, hence its
@@ -63,12 +63,14 @@ Notions from other files:
 * `New.Data.targetParameter`: The entry i (from 0) of the target parameter at v: k/2 − 1 − i for
   i < k − 1, and Δ/2 − w_{i+2−k}(v) otherwise, where Δ/2 = `D.halfGap` and
   w_j(v) = `D.liftWeight j v`.
-* `New.BesselSeriesData.besselDegree`: The product over infinite places of the degrees of the Bessel systems.
+* `PoincareMap.BesselSeriesData.besselDegree`: The product over infinite places of the degrees of the Bessel systems.
 * `New.Data.logLevelTarget`: a number `λ`, built from the mean of the `log (D.weight v)`, from
   `log (M rootDisc / 2π)` and from `log b`, with `λ ≤ log N ≤ λ + √(log b)`.
 -/
 
 @[expose] public section
+
+open PoincareMap
 
 noncomputable section
 
@@ -110,7 +112,7 @@ private lemma gradedLatticeBasis_filling_eq :
   and_intros <;> grind
 
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
-`New.BesselSeriesData.MatchesGradedSpace`. -/
+`PoincareMap.BesselSeriesData.MatchesGradedSpace`. -/
 lemma filling_fits :
     D.filling.MatchesGradedSpace (D.spaceY 0) D.paramW D.columnCount (D.gradingY 0)
       (scalarFin D.shape.κ (D.latticeScale 0))⁻¹ (Unitary.toUnits (D.latticeScale 0))
@@ -330,8 +332,8 @@ open Finset Real Filling BesselSeriesData Subgroup MulAction Fintype Shape NeZer
 
 variable {P : Parameters} (D : Data P)
 
-/-- The finite points of `U(X₀)` that `New.BesselSeriesData.inclHFin` sends into the integral group
-`New.BesselSeriesData.latticeStabilizer` have index `(N^k - 1)^f` in the group `New.stdLevel` of integral
+/-- The finite points of `U(X₀)` that `PoincareMap.BesselSeriesData.inclHFin` sends into the integral group
+`PoincareMap.BesselSeriesData.latticeStabilizer` have index `(N^k - 1)^f` in the group `New.stdLevel` of integral
 points, `N` being the prime level, `k` the rank of `X₀` and `f` the number of infinite places. -/
 lemma relIndex_latticeStabilizer :
     (D.filling.latticeStabilizer.comap D.filling.inclHFin).relIndex (stdLevel D.E D.shape.κ) =
@@ -376,7 +378,7 @@ lemma relIndex_latticeStabilizer :
     D.isSplitLevel_piNPlaces.q_eq, ↓card_X₀, Fin.pos', card_piNPlaces]
 
 /-- The number of classes of level `New.Data.levelX 0` on `U(X₀)` is `|H̄| (N^k - 1)^f` times
-the mass `New.mass` in rank `k`, where `H̄` is the image (`New.BesselSeriesData.reducedImage`) under
+the mass `New.mass` in rank `k`, where `H̄` is the image (`PoincareMap.BesselSeriesData.reducedImage`) under
 reduction of the integral points of `H = besselH`, the copy of `U(X₀)` in the unitary group, `N` is
 the prime level and `f` is the number of infinite places. -/
 lemma card_classes_eq_card_mul_pow_mul_mass :
@@ -436,10 +438,6 @@ lemma filling_mainSecondMoment_eq :
         Fintype.card D.filling.BesselCoord) ^ 2 / (D.filling.besselDegree * mass D.E D.r) := by
   rw [mainSecondMoment, sourceDim, Nat.cast_mul, card_classes_eq_card_mul_pow_mul_mass, Shape.r,
     D.card_rowIndex]
-
-/-- Since the prime level `N` is at least `2`, the number `N ^ k - 1` is positive. -/
-lemma pow_sub_one_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
-  sub_pos.mpr (one_lt_pow₀ (mod_cast D.N_prime.one_lt) D.k_pos.ne')
 
 /-- For the filling data of admissible data `D`, let `H̄` be the reduced image of `besselH`, `d_v`
 and `deg_v` the dimension and the degree of the Bessel system at `v`, `fr_v` the frame mass, `sph_k`
@@ -564,8 +562,8 @@ lemma scaledSiegelConst_le : D.filling.scaledSiegelConst ≤
       mul_le_mul_of_nonneg_right D.card_mul_card_classes_mul_prod_le (by positivity)
     _ = _ := by ring
 
-/-- Reduction at the chosen places maps the integral group `New.BesselSeriesData.latticeStabilizer` of the
-filling data onto the finite group `New.BesselSeriesData.ResidueGL`. -/
+/-- Reduction at the chosen places maps the integral group `PoincareMap.BesselSeriesData.latticeStabilizer` of the
+filling data onto the finite group `PoincareMap.BesselSeriesData.ResidueGL`. -/
 lemma filling_reduction_surjective : Function.Surjective D.filling.reduction := by
   intro x
   -- A preimage is the lift of the residues of `x`, written in the lattice basis of the filling.
@@ -643,8 +641,17 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
   have mass_ratio : |∑ i ∈ Ico D.k D.r, (log (mass D.E (i + 1)) - log (mass D.E i) -
       D.f * ((i + 1 / 2) * log D.rootDisc + log i.factorial - (i + 1) * log (2 * π)))| ≤
         log (1 + D.b⁻¹ ^ 9) - 2 * (D.f * (2 / D.N)) := D.abs_sum_log_mass_ratio_sub_le
-  have first_factorial : D.f * ∑ i ∈ Ico (D.k - 1) D.k, log i.factorial =
-      D.f * ∑ i ∈ {D.k - 1}, log i.factorial := by rw [D.k.Ico_pred_singleton k_pos]
+  have mass_telescope :
+      (∑ i ∈ Ico D.k D.r, (log (mass D.E (i + 1)) - log (mass D.E i))) =
+        log (mass D.E D.r) - log (mass D.E D.k) := by
+    simp only [sum_Ico_eq_sub _ k_le_r, sum_range_sub (log <| mass D.E ·)]
+    ring
+  rw [sum_sub_distrib, mass_telescope] at mass_ratio
+  have factorial_split :
+      D.f * (∑ i ∈ Ico (D.k - 1) D.r, log i.factorial) =
+        D.f * (log (D.k - 1).factorial + ∑ i ∈ Ico D.k D.r, log i.factorial) := by
+    rw [← sum_Ico_consecutive (fun i : ℕ ↦ log i.factorial) (Nat.sub_le D.k 1) k_le_r,
+      D.k.Ico_pred_singleton k_pos, sum_singleton]
   -- The remaining terms are small against `f k log b`.
   have rest_small :
       |D.f * (D.m - 1) * (D.ϱ * log (D.M * D.rootDisc / 2 / π) + log (√D.rootDisc / 2 / π)) -
@@ -653,13 +660,12 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     le_sub_iff_add_le.mpr D.le_of_hasLogBound
   rw [mainSecondMoment_div_identitySecondMoment_eq, h_order]
   simp only [eq_tsub_of_add_eq D.r_add_one] at *
-  -- Expand the logarithms and the sums: `sum_range_sub` telescopes the mass terms, and
-  -- `sum_range_id` evaluates the sums of the indices. What is left is linear in the logarithms, in
-  -- the sums of `log i!` and in `log b`.
+  -- Expand the remaining logarithms and evaluate the sums of the indices.
+  -- The common factorial sum cancels by `factorial_split`.
   simp (disch := intros; first | positivity | omega) only [log_div, log_mul, log_pow, log_sqrt,
     sum_add_distrib, sum_const, card_range, nsmul_eq_mul, sum_range_id, ← Nat.choose_two_right,
     card_univ, logLevelTarget, abs_le, ↓sum_Ico_eq_sub, Set.mem_Icc, sum_sub_distrib, ← mul_sum,
-    sum_singleton, ← sum_mul, ← Nat.cast_sum _ (·), ↓sum_range_sub (log <| mass D.E ·)] at *
+    ← sum_mul, ← Nat.cast_sum _ (·)] at *
   push_cast (disch := apply D.nat_le_of_hasLogBound) [Nat.cast_choose_two, ← add_assoc,
     m_eq_two_mul_varrho_add_two] at *
   constructor <;> linarith
@@ -716,7 +722,7 @@ lemma pow_div_le_pow_sub_one : (D.N : ℝ) ^ D.k / D.b ≤ D.N ^ D.k - 1 := by
   calc (D.N : ℝ) ^ D.k / D.b ≤ D.N ^ D.k / 2 := by gcongr
     _ ≤ D.N ^ D.k - 1 := by linarith
 
-/-- The filling data of `D` satisfy the standing hypotheses `New.BesselSeriesData.HasLevelAndSizeBounds`: the level
+/-- The filling data of `D` satisfy the standing hypotheses `PoincareMap.BesselSeriesData.HasLevelAndSizeBounds`: the level
 is the preimage of the principal level, reduction is onto, and the size inequalities hold. -/
 instance : D.filling.HasLevelAndSizeBounds := by
   have h_energy : 0 < D.filling.identitySecondMoment :=

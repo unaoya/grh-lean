@@ -1,7 +1,5 @@
 New.AlgHeckeChar.avatar
 New.BasisTableau
-New.BesselSeriesData.MatchesGradedSpace.weylBesselEquiv
-New.BesselSeriesData.classFixerCutoff
 New.CMLattice.galConjugate
 New.CoeffRing.uniformizer
 New.Cohomology.classOfInvariant
@@ -9,9 +7,6 @@ New.Data.chiM
 New.Data.chiZero
 New.Data.conjCongruenceExponent
 New.Data.spaceY
-New.Exchange.ReadsAt.lift
-New.Exchange.cosetRepsForPrimitiveProducts
-New.Floors.Place.normFiberMeasure
 New.IsPlaceOver.tameGenerator
 New.Lift.Chart.adicBasis
 New.Lift.Chart.extendToBPlus
@@ -34,7 +29,6 @@ New.Period.tPeriodAmax
 New.Period.thetaAmax
 New.Rows.liftMod
 New.Rows.mixedCartanLeftInv
-New.Selmer.localChart
 New.Space.Splitting.zeroTerm
 New.Space.invariantForm
 New.Space.rawTheta
@@ -59,7 +53,6 @@ New.artinMap
 New.basicCosetRep
 New.chosenAddCutoff
 New.chosenCutoff
-New.chosenRoot
 New.cmConj
 New.columnDetProd
 New.diagonalWeight

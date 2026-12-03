@@ -1,6 +1,6 @@
 module
 
-public import New.GoodTwists.LiftRepresentations.SelmerHypotheses
+public import KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses
 
 /-!
 # The field, level and characters of the admissible lifts
@@ -11,7 +11,12 @@ the representations and labels of the regular family.
 
 @[expose] public section
 
+open GoodTwists
+
+open FiniteGL
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open Matrix.GeneralLinearGroup Polynomial Units GaloisRep AlgHeckeChar WeilData AutChar.HasWeight
 
@@ -89,6 +94,7 @@ lemma New.Selmer.isChosen_chosenPlace {P : Parameters} {D : Data P} (ϑ : D.Tame
   ⟨h_chosen, ϑ.tamePart_eq_one_of_isChosen h_chosen, h_chosen.mem_placesAboveM⟩
 
 namespace New.Selmer
+open GoodTwists.Selmer
 
 /-- Main-summand conditions specialized to the level and weights of the admissible data. -/
 abbrev AdmissibleMainSummandLike {P : Parameters} (D : Data P)
@@ -144,17 +150,19 @@ section Labels
 variable {O : DescentPair D.E r n}
   {c : (i : O.ChosenIndex) → Polynomial (ResField (O.chosenPlace i))} {ϑ : D.Twist}
 
-/-- If the labels `c` form a lift setting for the twist `ϑ` (`New.Selmer.IsLiftSetting`), the
+open GoodTwists.Selmer GoodTwists.Selmer.IsLiftSetting in
+/-- If the labels `c` form a lift setting for the twist `ϑ` (`GoodTwists.Selmer.IsLiftSetting`), the
 dimension `card n` of the space `V` of the descent pair is at most twice the rank
 `D.n D.m = D.k + D.m * (D.t + 1)`. -/
-lemma IsLiftSetting.card_le (hc : AdmissibleLiftSetting O c ϑ) : card n ≤ 2 * D.n D.m := by
+lemma _root_.GoodTwists.Selmer.IsLiftSetting.card_le (hc : AdmissibleLiftSetting O c ϑ) : card n ≤ 2 * D.n D.m := by
   -- `card n ≤ D.r + D.t` with `D.t = 5 * D.r`, while `D.n D.m ≥ D.m * D.t ≥ 10000 * D.t`.
   have h_card : card n ≤ D.r + D.t := by grind [hc.rank_le]
   grind [Data.n, mul_le_mul_left D.ten_thousand_le_m D.t]
 
-/-- If the labels `c` form a lift setting for the twist `ϑ` (`New.Selmer.IsLiftSetting`), every
+open GoodTwists.Selmer GoodTwists.Selmer.IsLiftSetting in
+/-- If the labels `c` form a lift setting for the twist `ϑ` (`GoodTwists.Selmer.IsLiftSetting`), every
 place `O.chosenPlace i` of the descent pair is chosen in the sense of `New.Data.IsChosen`. -/
-lemma IsLiftSetting.isChosen_chosenPlace (hc : AdmissibleLiftSetting O c ϑ) (i : O.ChosenIndex) :
+lemma _root_.GoodTwists.Selmer.IsLiftSetting.isChosen_chosenPlace (hc : AdmissibleLiftSetting O c ϑ) (i : O.ChosenIndex) :
     D.IsChosen (O.chosenPlace i) := by
   exact hc.chosenPlace_mem i
 

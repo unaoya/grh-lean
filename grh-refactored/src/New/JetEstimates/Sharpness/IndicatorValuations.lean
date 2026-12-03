@@ -26,7 +26,7 @@ open CMLattice Parameters QuadField Pointwise NumberField
 noncomputable abbrev V₁₂ (P : Parameters) (s : ℕ) :=
   (stdSpace (P.E s) Unit).hom (stdSpace (P.E s) (Fin 12))
 
-/-- Its jet series scaled by the conjugate of the level integer and the period. -/
+/-- The jet series on the twelve-copy space with scale `conj piBar * P.jetScale s`. -/
 noncomputable abbrev twelveTaylorAt {P : Parameters} (s : ℕ) (piBar : 𝓞 P.K) :
     𝒮 (V₁₂ P s) →ₗ[ℂ] MvPowerSeries (P.Φ s × Fin 12 × Unit) ℂ :=
   (V₁₂ P s).jetSeries (conj (piBar : ℂ) * P.jetScale s)
@@ -58,12 +58,16 @@ lemma exists_norm_eq_indicatorDatumNormMax {P : Parameters} {p : ℕ} [Fact p.Pr
     (fun y₀ ↦ ‖(ιₚ (L (indicatorDatumAt 𝔪 y₀)) : ℂ_[p])‖)
   exact ⟨y₀, hy₀⟩
 
-/-- Degrees of the monomial section `θ^(c - 3e) (y θ^3)^e` in each copy. -/
+/-- In copy `b` at frame index `i`, the exponent triple is
+`(c i - 3 * e b i, 0, e b i)`, giving the monomial section `θ^(c - 3e) (y θ^3)^e`. -/
 def twelveMonomialDegrees {J : Type} (c : J → ℕ) (e : Fin 12 → J → ℕ)
     (x : J × Fin 12 × Unit) : ℕ × ℕ × ℕ :=
   (c x.1 - e x.2.1 x.1 * 3, 0, e x.2.1 x.1)
 
-/-- Build an integral theta vector from twelve products of frame sections at the prescribed level. -/
+/-- The twelve-copy Taylor series of some `F`, read at `ιₚ`, is the product of the
+`thetaProd` in each copy times the translated `Y` series at its frame forms to the
+prescribed powers. The values of `F` at `finVec x` have norm at most one at `ιₚ`.
+Its theta function transforms for the lattice `star (algebraMap P.K (P.E s) piBar) • idealLattice`. -/
 lemma exists_integral_isThetaFunction_twelveTaylor_eq {P : Parameters} {p : ℕ} [Fact p.Prime]
     [PadicPlace p] {s M : ℕ} {piBar : 𝓞 P.K} (hlevel : IsSharpnessLevel P s M piBar)
     {J : Type} [Fintype J] {w : J → (P.E s)} {c : J → ℕ}
@@ -111,7 +115,8 @@ lemma exists_integral_isThetaFunction_twelveTaylor_eq {P : Parameters} {p : ℕ}
     PowerSeries.subst_pow (h_subst _), map_prod, map_mul, map_pow, prod_prod_type_right,
     Fintype.prod_unique, h_copy, thetaProd, prod_mul_distrib]
 
-/-- Fourier inversion bounds a scaled linear evaluation by the maximum on residue indicators. -/
+/-- Fourier inversion bounds the `p`-adic norm of `L F` times the vacuum value and
+`M ^ (12 * card (P.Φ s))` by the maximum norm of `L` on the residue indicators at `𝔪`. -/
 lemma norm_le_norm_indicatorDatumMax {P : Parameters} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {s M : ℕ} {piBar : 𝓞 P.K} (hlevel : IsSharpnessLevel P s M piBar)
     {F : 𝒮 (V₁₂ P s)}
@@ -168,7 +173,10 @@ lemma norm_le_norm_indicatorDatumMax {P : Parameters} {p : ℕ} [Fact p.Prime] [
   grw [map_mul, map_mul, norm_mul, norm_mul, norm_map_selfDualAddChar, hc, one_mul, one_mul,
     norm_le_indicatorDatumNormMax L x.2]
 
-/-- A valuation attained in twelve independent copies transfers to a coefficient of an indicator datum. -/
+/-- From a twelve-copy valuation bound `r` at degree `l`, obtain a residue-indicator jet
+coefficient with degrees summing to `l` across copies at each place. Its norm after scaling by
+`P.vacuumScale s ^ 12` is at least `p ^ (-r)` times the norm of the integral vacuum value
+multiplied by `M ^ (12 * card (P.Φ s))`. All norms are taken at `ιₚ`. -/
 lemma exists_le_norm_coeff_indicatorDatum {P : Parameters} {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {s M : ℕ} {piBar : 𝓞 P.K} (hlevel : IsSharpnessLevel P s M piBar)
     {J : Type} [Fintype J] {w : J → (P.E s)} {c : J → ℕ}

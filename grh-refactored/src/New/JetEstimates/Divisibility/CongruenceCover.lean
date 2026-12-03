@@ -111,13 +111,11 @@ lemma sum_imposes_partner (c : CongruenceChoice) (h : ℕ) :
 
 end New.CongruenceChoice
 
-/-- For a place `σ`, a partner `σ'` and an exponent `e` there is a choice of congruences
-(`CongruenceChoice`): for each height, whether a row at `σ`, and a row at `σ'`, gets one congruence
-on its pairing with direction `0` at the other place, one on each entry, or both. Its `cost`, the
-number of congruences on all columns with those at `σ` weighted by `1 / p ^ e`, equals
-`columnBoxOverlapBound`. Each pair of heights `h` at `σ` and `h'` at `σ'` that is not exempt is covered
-(`Covers`): there are congruences on the entries of one of the two rows, or on the pairing of one of
-them and the other height is one. -/
+/-- The choice of row congruences at `σ` and `σ'` has cost `columnBoxOverlapBound` and covers
+each nonexempt pair of heights `(h, h')`. The cost weights congruences at `σ` by `1 / p ^ e`.
+At either place the choice can impose a congruence on every entry of a row, on its pairing with
+direction `0` at the other place, or on both. A pairing covers a pair of heights when the other
+height is one. -/
 noncomputable def New.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) : CongruenceChoice :=
   let oneCols (τ : Φ) : ℕ := heightOneColumns (eraseHeightOne κ marked) N τ
@@ -170,8 +168,6 @@ lemma New.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
       simp [c, coveringCongruenceChoice, CongruenceChoice.partnerCount, eraseHeightOne, h_one, hσ',
         oneAtSource, neOneAtSource, oneCols, neOneCols, neOneBoxes, add_mul] <;>
       simp only [← not_le, ite_not]
-  change c.cost p e N (κ σ) (κ σ') = columnBoxOverlapBound p κ N marked σ σ' e ∧
-      ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h'
   refine ⟨?_, fun (h h' : ℕ) not_exempt ↦ ?_⟩
   · have h_cost : c.cost p e N (κ σ) (κ σ') =
         (∑ h ∈ range N, c.sourceCount h * κ σ h : ℕ) / p ^ e +
@@ -183,7 +179,7 @@ lemma New.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     split_ifs <;> ring
   · -- A height `h = 1` is covered by the first minimum, since the places concerned are not marked;
     -- otherwise `h' = 1` is covered by the pairing at `σ`, and `h' ≠ 1` by the second minimum.
-    simp only [c, coveringCongruenceChoice, CongruenceChoice.Covers, decide_eq_true_eq]
+    simp only [coveringCongruenceChoice, CongruenceChoice.Covers, decide_eq_true_eq]
     grind [IsExemptPair]
 
 /-- The moduli of the congruences on the rows of height `h` at the place `τ`, when `c e σ` is the

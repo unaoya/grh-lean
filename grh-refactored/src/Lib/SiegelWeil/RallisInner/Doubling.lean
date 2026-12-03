@@ -47,6 +47,8 @@ Eischen–Harris–Li–Skinner 4.1.4.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 section InnerProductFormula

@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.PrimeSums.PrimeValuationSums
-public import New.ProductFormula.RationalProductFormula
+public import NumberTheory.ProductFormula.RationalProductFormula
 public import Lib.Cyclotomic.Kolyvagin.OddSha -- shake: keep
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
 public import New.LowerBound.RegularFamily.LevelGroupOrders
@@ -18,9 +18,12 @@ pairings. The finite sums are estimated before comparison with the global budget
 
 @[expose] public section
 
+open GoodTwists
+
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 namespace New.Selmer
+open GoodTwists.Selmer
 
 variable {P : Parameters}
 
@@ -190,8 +193,8 @@ lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : F
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (by
       simpa only [Data.localDefectLogSum, one_mul] using sum_mul_log_le_of_weighted_add T
-        (New.sum_padicValNat_mul_log_le T hT (a := D.M) le_rfl)
-        (New.sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger D.halfGap D.natB) le_rfl)
+        (ProductFormula.sum_padicValNat_mul_log_le T hT (a := D.M) le_rfl)
+        (ProductFormula.sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger D.halfGap D.natB) le_rfl)
         (c := D.natB) (d := 1) (by positivity) zero_le_one) (by positivity)
 
 /-- The weighted local-defect allowance includes the factor `4 f` for the local degrees. -/
@@ -295,8 +298,8 @@ lemma New.Data.sum_regularRatioLogBound_le {P : Parameters} (D : Data P) (T : Fi
   have h_pair : ∑ p ∈ T, (v₀ p + v₁ p) * log p ≤
       log (D.levelPrime 0 - 1 : ℕ) + log (D.levelPrime 1 - 1 : ℕ) := by
     simpa only [v₀, v₁, one_mul] using sum_mul_log_le_of_weighted_add T
-      (New.sum_padicValNat_mul_log_le T hT (a := D.levelPrime 0 - 1) le_rfl)
-      (New.sum_padicValNat_mul_log_le T hT (a := D.levelPrime 1 - 1) le_rfl)
+      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := D.levelPrime 0 - 1) le_rfl)
+      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := D.levelPrime 1 - 1) le_rfl)
       (c := 1) (d := 1) zero_le_one zero_le_one
   calc
     _ ≤ ∑ p ∈ T, (4 * (v₀ p + v₁ p) + (1 / 2 : ℝ) ^ p) * log p := by
@@ -347,8 +350,8 @@ lemma New.Data.sum_regularProjectionLogBound_le {P : Parameters} (D : Data P) (T
   have ha : 0 ≤ a := by
     unfold a Data.projectionGroupOrderLogCoefficient
     positivity
-  have h_group := New.sum_padicValNat_mul_log_le T hT (a := D.chosenGroupOrder) le_rfl
-  have h_odd := (New.sum_padicValNat_mul_log_le T hT (a := oddClassLengthBoundingInteger D) le_rfl).trans
+  have h_group := ProductFormula.sum_padicValNat_mul_log_le T hT (a := D.chosenGroupOrder) le_rfl
+  have h_odd := (ProductFormula.sum_padicValNat_mul_log_le T hT (a := oddClassLengthBoundingInteger D) le_rfl).trans
     (log_oddClassLengthBoundingInteger_le D)
   calc
     _ = (∑ p ∈ T, (localDefectBound D p : ℝ) * log p) +
@@ -371,7 +374,7 @@ lemma New.Data.sum_mainPairProjectionPairingLogBound_le {P : Parameters} (D : Da
     (hT : ∀ p ∈ T, p.Prime) :
     ∑ p ∈ T, D.mainPairProjectionPairingLogBound p ≤ D.regularDenominatorLogSumBound := by
   let h₁ := Nat.card (StdClasses (n := Unit) D.chosenLevel)
-  have h_classes := New.sum_padicValNat_mul_log_le T hT (a := h₁) le_rfl
+  have h_classes := ProductFormula.sum_padicValNat_mul_log_le T hT (a := h₁) le_rfl
   rw [Data.regularDenominatorLogSumBound]
   simp only [Data.mainPairProjectionPairingLogBound_eq_add, sum_add_distrib]
   exact add_le_add (D.sum_regularProjectionLogBound_le T hT) h_classes

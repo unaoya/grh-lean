@@ -43,7 +43,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import Lib.General.LinearAlgebra.TensorChains
@@ -79,6 +79,10 @@ invertible matrices, which is preserved by the surjective local reduction map.
 -/
 
 @[expose] public section
+
+open GoodTwists
+
+open Exchange
 
 noncomputable section
 
@@ -185,7 +189,7 @@ lemma diagonalPeriodForm_formRep (D : Data P) (ϑ : D.MFoldTwist) {j : ℕ} {hj 
   have h_cont : Continuous F := y.2.continuous.mul (φ.2.continuous.comp (by fun_prop))
   have h_int (y : D.GridForm false j j) (φ : D.GridForm true j j) : diagonalPeriodForm ϑ hj g y φ =
       ∫ x, y.1 x * φ.1 (ι x * (g, 1)) ∂(D.gridSpace 0 false j j).quotMeasure := by
-    simp [periodPairing, ι]
+    exact diagonalPeriodForm_apply ϑ hj g y φ
   have h_mul (x) : ι (x * (1, u)) = ι x * (1, U.block (D.gridDiagEquiv j) (u, 1)) := by
     refine Prod.ext ?_ ?_
     · simp [ι, Prod.mul_def]
@@ -243,7 +247,7 @@ lemma petersson_gridRestriction_eq_diagonalPeriodForm (D : Data P)
         (Mul.mul (α := G D.E (D.gridSigns true 0 0 0))
           (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1))) (g, 1))) =
     diagonalPeriodForm 1 zero_le g (conjForm D.gridKernel_zero_true_eq_star y) F := by
-  simp [petersson, periodPairing]
+  simp [petersson, diagonalPeriodForm_apply]
   rfl
 
 /-- Every form has an open level, so the finite adelic representation at the origin is smooth. -/
@@ -290,7 +294,7 @@ lemma diagonalPeterssonMap_inner (D : Data P)
   have : IsSmoothRep ρ := isSmoothRep_gridFormAtOrigin D
   have : Module.Finite ℂ (levelSpace ρ D.chosenLevel) :=
     finite_gridFormAtChosenLevel D
-  simpa [diagonalPeterssonMap, -diagonalPeriodForm] using!
+  simpa [diagonalPeterssonMap] using!
     ((D.conjugateDiagonalPeriod g φ).domRestrict (levelSpace ρ D.chosenLevel)).adjoint_inner_left y 1
 
 /-- The Petersson product with `D.diagonalPeterssonMap g φ` is the diagonal period
@@ -340,7 +344,7 @@ lemma diagonalPeterssonMap_spec (D : Data P)
     calc conjPeriod φ (ρ u y)
       _ = star (diagonalPeriodForm ϑ zero_le g ((D.gridSpace 0 false 0 0).formRep
             (D.gridKernel false 0 0 true) (u * v).1 (conjForm he_star y)) φ) := by
-        simp [conjPeriod_apply, ρ, periodPairing, ← mem_levelSpace_formRep_iff.1 hy v hv (_ * u.1)]
+        simp [conjPeriod_apply, ρ, diagonalPeriodForm_apply, ← mem_levelSpace_formRep_iff.1 hy v hv (_ * u.1)]
       _ = _ := by rw [← diagonalPeriodForm_formRep D ϑ (u * v).1 (conjForm he_star y),
         formRep_block_one_eq_self D φ huv]
   calc

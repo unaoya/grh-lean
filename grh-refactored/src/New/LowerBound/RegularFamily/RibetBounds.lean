@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.RegularFamily.LevelGroupOrders
-public import New.GoodTwists.Denominators.DenominatorBound
+public import KeyTheorems.GoodTwists.Denominators.DenominatorBound
 public import New.LowerBound.RegularFamily.LocalExponents
 public import New.LowerBound.RegularFamily.CrystallineDefectData
 
@@ -9,7 +9,10 @@ public import New.LowerBound.RegularFamily.CrystallineDefectData
 
 @[expose] public section
 
+open GoodTwists
+
 namespace New.Selmer
+open GoodTwists.Selmer
 
 open Matrix Polynomial Fintype Module Filter ENNReal Finset CoeffRing
 open IsDiscreteValuationRing (addVal)

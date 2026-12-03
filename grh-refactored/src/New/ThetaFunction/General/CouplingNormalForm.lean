@@ -431,12 +431,12 @@ lemma residue_coeff_pderiv_couplingSum_eq (hS : 0 ∉ S) (y : Φ × c) (d : Φ �
   have h_sum : ∑' e : S, l e 0 * coeff d (partnerPowerSum pr e y) =
       coeff d (∑' e : S, l e 0 • partnerPowerSum pr e y) :=
     (hasSum_iff_hasSum_coeff.1 (summable_smul_partnerPowerSum y).hasSum d).tsum_eq
-  obtain ⟨a, ha⟩ : (p : valRingCp p) ∣ coeff d (pderiv y (couplingSum S pr l)) -
+  have h_dvd : (p : valRingCp p) ∣ coeff d (pderiv y (couplingSum S pr l)) -
       ∑' e : S, l e 0 * coeff d (partnerPowerSum pr e y) := by
     simpa only [h_sum, ← map_sub] using
       C_dvd_iff_forall_dvd_coeff.1 (dvd_pderiv_couplingSum_sub hS y) d
-  rw [sub_eq_iff_eq_add'] at ha
-  simp only [ha, map_add, map_mul, map_natCast, CharP.cast_eq_zero, zero_mul, add_zero]
+  simpa only [map_natCast, CharP.cast_eq_zero, zero_dvd_iff, map_sub, sub_eq_zero] using
+    map_dvd (residue (valRingCp p)) h_dvd
 
 /-- Let `Ξ = couplingSum S pr l` be the series `∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`. Let `0 ∉ S` and
 `e ∈ S`, and let `y = (pr e τ, i)` be the partner of `x = (τ, i)` for `e`. Modulo the maximal ideal

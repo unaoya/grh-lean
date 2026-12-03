@@ -12,6 +12,8 @@ The data of a critical character and the resulting theta lift and its kernel for
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New
@@ -70,7 +72,8 @@ section Definitions
 variable (X : LValueData E n)
 
 /-- The descent datum (`New.DescentPair`) attached to `X`: the source `W` is the standard definite
-line, and the weight has one row of length `rowLength τ` at each `τ`. -/
+line, and the weight has one row of length `rowLength τ` at each `τ`. The abbreviation lets the
+type of its block datum reduce to data for the hom space between the two standard spaces. -/
 abbrev descentPair : DescentPair E Unit n :=
   DescentPair.mk X.toLevelPlaces (signs := 1) (W := stdSpace E Unit)
     (incl := arbitraryIndexEmbedding (h := card_pos_iff.1 X.one_lt_card.le)) (numbering := 0)
@@ -125,8 +128,9 @@ instance charV_hasWeight : X.descentPair.charV.HasWeight (-X.rowLength ·) X.tam
 the weight and the characters of `X`, with derivatives scaled by `1`. As a `New.Kernel` it is an
 action of the finite points of both groups on Schwartz functions, with a jet map to vectors of the
 weight, of exponent `0` in rank `1` and `detExp` in rank `card n`. The construction of
-`kernelForm` uses its equivariance, which holds for all finite points. The kernel is taken with
-subgroup `⊤`, whereas `Kernel.lift` requires an open subgroup contained in `stdLevel` (`IsLevel`).
+`kernelForm` uses its equivariance, which holds for all finite points. The abbreviation lets the
+action and jet map in `Kernel.equivariant` reduce to the ones in `kernelValue`. The kernel is taken
+with subgroup `⊤`, whereas `Kernel.lift` requires an open subgroup contained in `stdLevel` (`IsLevel`).
 The class sum defining `pairLift` uses `X.chosenLevel`; its relation to the theta lift is given by
 `LValueData.pairLift_eq_smul_thetaLiftOfOne` in `CharacterLiftNorm`. -/
 abbrev liftKernel :
@@ -144,6 +148,12 @@ lemma conjWeylRep_eq_one (x : GInf E X.descentPair.signs) :
   simp_all [conjWeylRep, schur_eq_one, weylRep]
 
 end
+
+omit [DecidableEq n] in
+/-- The splitting character of the source in the rank-one pair is trivial because the
+standard definite line has no negative signs. -/
+lemma descentPair_charW_eq_one : X.descentPair.charW = 1 := by
+  simp [DescentPair.charW]
 
 /-! ### The kernel as a form on `V`, and the lift -/
 
@@ -173,8 +183,13 @@ def kernelForm (g : Gf E Unit) : X.descentPair.FormV :=
         X.liftKernel.equivariant 1 γ (X.liftKernel.ω (g, h) X.descentPair.blockDatum) 1⟩,
     fun k ↦ Subtype.ext (h_level k)⟩
 
+/-- The value of the algebraic kernel form is the jet kernel of the block datum at scale one. -/
+lemma kernelForm_apply (g : Gf E Unit) (h : Gf E n) :
+    X.kernelForm g h = X.kernelValue 1 X.descentPair.blockDatum g h := rfl
+
 /-- The principal level of the finite adelic U(1) at the places `chosenPlace`: integral elements
-that reduce to 1 at each of these places. -/
+that reduce to 1 at each of these places. The class sum uses this `levelOf` directly, and the proof
+of right invariance uses its reduction map. -/
 abbrev chosenLevel : Subgroup (Gf E Unit) := levelOf (n := Unit) X.chosenPlace ⊥
 
 /-- The lift of the character of `X`: the class sum of the kernel `New.LValueData.kernelForm` over
@@ -195,7 +210,7 @@ lemma kernelForm_invariant (X : LValueData E n) :
   · -- Left invariance is the equivariance of the theta kernel; `U(1)` acts trivially on the weight.
     rintro _ ⟨γ, hγ⟩ g
     refine Subtype.ext (Subtype.ext (funext fun h ↦ ?_))
-    simpa [kernelForm, hγ, weightRep, Kernel.omega_omega] using!
+    simpa [kernelForm_apply, hγ, weightRep, Kernel.omega_omega] using!
       X.liftKernel.equivariant γ 1 (X.liftKernel.ω (g, h) X.descentPair.blockDatum) 1
   · -- By `omega_blockDatum_eq_smul` at `(k, 1)`, `k` multiplies `blockDatum` by a character of its
     -- reduction at the places `chosenPlace`, and that is `1`.
@@ -204,7 +219,7 @@ lemma kernelForm_invariant (X : LValueData E n) :
     have h_omega : X.descentPair.pairThetaKernel.ω ((1, k.val), 1, 1) X.descentPair.blockDatum.val =
         X.descentPair.blockDatum.val := by
       simpa [hk] using X.descentPair.omega_blockDatum_eq_smul k 1 1 (by simp [hk])
-    simpa [kernelForm, kernelValue, rep_apply_apply] using
+    simpa [kernelForm_apply, kernelValue, rep_apply_apply] using
       congr_fun (congr_arg (X.kernelValue 1 · g) h_omega) h
 
 /-- When the class stabilisers at `X.chosenLevel` are trivial, the lift is the sum of the
@@ -357,10 +372,10 @@ lemma kernelForm_of_rowLength_eq_zero (X : LValueData E n) (g : Gf E Unit) (h : 
           Y.map (levelResidueAt j)) 1 (1, g) (1, h) := by
   -- The coordinate `i` is the jet along the sum of row `i` of the Schur matrix, so it is the theta
   -- value of the datum with that polynomial (`jet_jetSeries_eq_theta`).
-  have h_charW : X.descentPair.charW = 1 := by simp [charW]
-  simp only [kernelForm, kernelValue, columnCount, mulVec_apply_eq_sum, Pi.one_apply, mul_one]
+  simp only [kernelForm_apply, kernelValue, columnCount, mulVec_apply_eq_sum, Pi.one_apply, mul_one]
   -- `erw`, since `schurJet` has to be unfolded to a linear map in each entry.
-  erw [← LinearMap.sum_apply, ← map_sum, jet_jetSeries_eq_theta, ← pairWeil_integrated_fin, h_charW]
+  erw [← LinearMap.sum_apply, ← map_sum, jet_jetSeries_eq_theta, ← pairWeil_integrated_fin,
+    X.descentPair_charW_eq_one]
   congr
   -- In degree zero all basis polynomials are `1`, so `sum_schur_smul_nablaBasis` says that the
   -- row sums to `1`.

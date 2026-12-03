@@ -52,7 +52,8 @@ lemma isIntegral_relativeTrace {z : P.E s}
     ((differentialIdeal_le_iff (K := P.K) (L := P.E s) h_bot).1 h_le ⟨z, h_mem, rfl⟩)
   exact hc ▸ c.isIntegral_coe
 
-/-- The trace as an integer of the base field. -/
+/-- The element of `𝓞 P.K` whose image in `P.K` is `Algebra.trace P.K (P.E s) z`.
+The element `z` has integral product with the generator of the relative different. -/
 noncomputable def integralRelativeTrace {z : P.E s} (hz : IsIntegral ℤ (z * (P.relDifferentGen s).val)) :
     𝓞 P.K := ⟨Algebra.trace P.K (P.E s) z, isIntegral_relativeTrace hz⟩
 

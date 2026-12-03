@@ -1,7 +1,7 @@
 module
 
 public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-public import Lib.General.FiniteGL.Shintani.LiftingGreenCharacters
+public import Representations.FiniteGL.Shintani.LiftingGreenCharacters
 public import Lib.GaloisRep.Main.Defs
 
 /-!
@@ -24,7 +24,7 @@ Shintani lifting for `GL n` over the residue fields.
 that this kernel fixes `f` and that `∑ conj (χ x) x` does not kill `f`.
 
 Notions from other files:
-* `New.Lift`: F lifts to F' over Z if, for every m, one Z-combination of characters of GL_m(k') ⋊
+* `FiniteGL.Lift`: F lifts to F' over Z if, for every m, one Z-combination of characters of GL_m(k') ⋊
   Gal(k'/k) descends to both F (over k) and F' (over k').
 * `New.IsLocalMatching`: Retracts G, G' of the adelic groups above a finite set of places,
   compatible levels, and bi-invariant functions that form matching pairs at a level where σ-cocycles
@@ -36,6 +36,8 @@ Known; see `Lib.GaloisRep.BaseChange.PrimeDegreeTransfer` for sources.
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 namespace New
 
@@ -240,7 +242,7 @@ private lemma exists_ne_one_and_frobeniusAlgEquivOfAlgebraic_apply_eq
 /-- Let `E'/E` be a step with `μ` (`New.IsStep`) and let `w` be split with `μ` trivial on its
 ideles. Let `u` be the only place above `w`, split, with residue field of degree `[E' : E]` over
 that of `w`, and let `Ξ` be a function on similarity classes of matrices over `ResField w`
-(`New.Hall`). If `S` on `GalSemidirect (ResField w) (ResField u) n` is a class function that
+(`FiniteGL.Hall`). If `S` on `GalSemidirect (ResField w) (ResField u) n` is a class function that
 descends to `Ξ` (so `S ⟨a, φ⟩ = Ξ.evalGL b` when `φ ≠ 1` and `⟨a, φ⟩ ^ orderOf φ` is `inl` of `b`
 mapped to `ResField u`), then for some `φ` in the residue Galois group the inflations of the complex
 conjugates of `Ξ` and of `S ⟨·, φ⟩` are matching local data (`New.IsLocalMatching`) above `{w}`.
@@ -341,7 +343,7 @@ lemma isLocalMatching_shintani {S : GalSemidirect (ResField w) (ResField u) n �
 
 /-- Let `E'` contain a primitive 5040th root of unity, `w` be split with `μ` trivial on its ideles,
 and `u` the only place above `w`, split, of residue degree `[E' : E]`. If the form `f` has the
-character `Ξ` as label at `w` and `Ξ'` is a lift of `Ξ` (`New.Lift ℕ`), then some eigenform `f'`
+character `Ξ` as label at `w` and `Ξ'` is a lift of `Ξ` (`FiniteGL.Lift ℕ`), then some eigenform `f'`
 (nonzero, with polynomials `P` at the places of `E'`) over `E'` of weight `κ.baseChange` is a weak
 base change of `f` off `w` and `w̄`, with label `Ξ'` at `u`. -/
 lemma exists_baseChange_hasLabel [HasPrimitiveRoot5040 E'] {κ : Weight E}

@@ -40,7 +40,8 @@ variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
 
 /-- Since the number `D.m` of lifts equals `2 ϱ + 2`, an index `j ≤ 2 ϱ + 1` satisfies `j < D.m`. -/
 lemma lt_m_of_le {j : ℕ} (hj : j ≤ 2 * D.ϱ + 1) : j < D.m := by
-  grind [D.m_eq_two_mul_varrho_add_two]
+  rw [D.m_eq_two_mul_varrho_add_two]
+  exact Nat.lt_succ_of_le hj
 
 /-! ### The cuts -/
 
@@ -166,8 +167,8 @@ lemma mem_localLevel_of_mem_cutPoints {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : G
   | succ k => exact (h_cuts k hj).integral x hx
 
 include h_cuts in
-/-- If the class of a point `x` lies in `cutPoints ϑ cuts j`, then its multiplicity
-`cutMultiplicity ϑ cuts j hj x` divides some power `ϑ.normQ ^ n` of `ϑ.normQ`. -/
+/-- If the class of `x` lies in `cutPoints ϑ cuts j` and has multiplicity `m`, then
+`m` divides `ϑ.normQ ^ Seesaw.divisorPowerExponent m`. -/
 lemma cutMultiplicity_dvd_explicit_pow {j : ℕ} {hj : j ≤ 2 * D.ϱ + 1} {x : Gf D.E (D.Y j)}
     (hx : ↑x ∈ cutPoints ϑ cuts j hj) : let m := cutMultiplicity ϑ cuts j hj x
     m ∣ ϑ.normQ ^ Seesaw.divisorPowerExponent m := by
@@ -255,8 +256,9 @@ def cutSum : ∀ k : ℕ, k ≤ 2 * D.ϱ + 2 → ((∀ i : ℕ, Gf D.E (D.Y i) �
   | 0, _, S => S fun i ↦ (1 : Gf D.E (D.Y i))
   | k + 1, hk, S => cutSum k (by omega) (cutSumAt ϑ cuts k (by omega) S)
 
-/-- A ℂ-linear map `L : M → M'` commutes with `cutSum ϑ cuts k`: the sum of `S` over `Ω_0 × ⋯ × Ω_{k-1}`,
-`Ω_i = cutPoints ϑ cuts i`, with each term divided by the multiplicities of its coordinates. -/
+/-- A complex linear map commutes with the weighted sum over the cuts:
+`L (cutSum ϑ cuts k hk S) = cutSum ϑ cuts k hk (L ∘ S)`.
+The weights are the inverses of the products of the coordinate multiplicities. -/
 lemma map_cutSum (L : M →ₗ[ℂ] M') (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
     (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → M) :
     L (cutSum ϑ cuts k hk S) =
@@ -264,8 +266,10 @@ lemma map_cutSum (L : M →ₗ[ℂ] M') (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
   induction k generalizing S with
   | zero => rfl
   | succ k ih =>
-    simp only [cutSum, ih, cutSumAt, map_sum, _root_.map_smul]
-    rfl
+    simp only [cutSum, ih]
+    congr 1
+    funext c
+    simp [cutSumAt, map_sum, _root_.map_smul]
 
 include h_cuts in
 /-- Let `S` be a function on tuples of classes modulo the levels `levelY ϑ i` with values in a

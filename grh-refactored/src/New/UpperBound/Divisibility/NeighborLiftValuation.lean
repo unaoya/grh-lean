@@ -17,6 +17,8 @@ public import New.ThetaLift.Kernels.SchurJetGauge
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
@@ -55,9 +57,10 @@ noncomputable def markedIndices {n' : Type} (Λ : Finset (FinPlace (P.E s)))
   if inducedPlaceAt (p := p) τ ∈ Λ then J (inducedPlaceAt (p := p) τ) else J (star (inducedPlaceAt (p := p) τ))
 
 open scoped Classical in
-/-- The exponent of `p` by which a box with index `b` at `τ` is divided when the lift is evaluated
-at the neighbor given by `J`: it is `1` on the marked indices at the places inducing a prime of `Λ`,
-`-1` on those at the places inducing its conjugate, and `0` elsewhere. -/
+/-- The exponent of `p` by which a box with index `b` at `τ` is divided at the neighbor given
+by `J`. When `Λ` is disjoint from its conjugate, the exponent is `1` on the marked indices at
+places inducing a prime in `Λ`, `-1` on the marked indices at places inducing a conjugate prime,
+and `0` elsewhere. -/
 noncomputable def neighborExponent {n' : Type} (Λ : Finset (FinPlace (P.E s)))
     (J : FinPlace (P.E s) → Finset n') (τ : P.Φ s) (b : n') : ℤ :=
   (if τ ∈ placesInducingAt (p := p) Λ ∧ b ∈ markedIndices (p := p) Λ J τ then 1 else 0) -
@@ -186,10 +189,9 @@ lemma map_ofSplitPlaces_neighborDiagonal (hΛ : IsConjugateNeighborSupport (p :=
   -- The map read at `τ` factors through the completion at the place of `weightEmbedding ιₚ τ`.
   refine (h_place (placeOfEmb (weightEmbedding ιₚ τ))
     (placeOfEmbExtension (weightEmbedding ιₚ τ))).trans ?_
-  rw [show placeOfEmb (weightEmbedding ιₚ τ) = star (inducedPlaceAt (p := p) τ) from placeOfEmb_comp_star _,
-    star_star]
+  rw [placeOfEmb_comp_star, star_star]
   congr! 2 with b
-  simp only [neighborExponent, markedIndices, mem_filter, mem_univ, true_and]
+  simp only [neighborExponent, markedIndices, mem_filter, mem_univ, true_and, inducedPlaceAt]
   grind [hΛ.1, star_star]
 
 open scoped Classical in
@@ -383,15 +385,22 @@ lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameCha
   have hbalance (l : FinPlace D.E) (hl : l ∈ Λ) :
       (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = l), D.lastEntry (j + 1) τ) =
       (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = star l), D.lastEntry (j + 1) τ) := by
-    refine sum_equiv (.mulLeft (D.placeOfInt (-p))) (fun τ ↦ ?_) fun τ hτ ↦ ?_
-    · simp only [mem_filter, mem_univ, true_and]
-      change inducedPlace τ = l ↔ inducedPlace (D.placeOfInt (-p) * τ) = star l
-      simp [hΛ.inducedPlace_placeOfInt_neg_mul]
-    have h_eq : inducedPlace τ = l := (mem_filter.1 hτ).2
-    have h_mem : inducedPlace τ ∈ Λ := h_eq ▸ hl
-    have h_weight : (D.weight τ : ℝ) = D.weight (D.placeOfInt (-p) * τ) := by
-      simp [hΛ.cast_weight_eq, hΛ.inducedPlace_placeOfInt_neg_mul, h_mem]
-    simp [lastEntry, liftWeight_eq, Nat.cast_injective h_weight]
+    have h_places (l₀ : FinPlace D.E) :
+        univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = l₀) =
+          univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = l₀) := by
+      ext τ
+      simp only [mem_filter]
+      rfl
+    have h_entries :
+        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = l),
+          (D.lastEntry (j + 1) τ : ℝ)) =
+        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = star l),
+          (D.lastEntry (j + 1) τ : ℝ)) := by
+      rw [h_places, h_places]
+      simpa only [lastEntry, Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel] using
+        hΛ.sum_inducedPlace_eq_sum_star hl (j + 1)
+          (fun w ↦ ((D.n j / 2 - w : ℤ) : ℝ))
+    exact_mod_cast h_entries
   have h_weight :
       (fun τ : D.Φ ↦ (Fintype.card (D.X j) / 2 : ℕ) - D.liftWeight (j + 1) τ : D.Φ → ℤ) =
         D.lastEntry (j + 1) := by grind [lastEntry, card_X]

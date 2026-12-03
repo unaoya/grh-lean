@@ -18,6 +18,8 @@ satisfy the correspondence for this pair.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data
@@ -159,8 +161,8 @@ lemma hcParameter_descentPair (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) {p
 `toHCParam`, is a parameter of the centre system `D.descentCentres τ j` with no block (∅) and global
 sign 1. Its entries are those of the stem {2ς_p : p < r}, and the sign is − exactly at the entries
 below −2w_j, with w_j = `D.liftWeight j τ`. -/
-lemma isParam_paramW (τ : D.Φ) (j : D.LiftIndex) :
-    (D.descentCentres τ j).IsParam ∅ 1 (toHCParam (D.signsW j) (D.paramW τ)) := by
+lemma hasBlockEntriesAndSigns_paramW (τ : D.Φ) (j : D.LiftIndex) :
+    (D.descentCentres τ j).HasBlockEntriesAndSigns ∅ 1 (toHCParam (D.signsW j) (D.paramW τ)) := by
   have h_lowering : (D.descentCentres τ j).lowering ∅ = 0 := by simp [CentreSystem.lowering]
   refine ⟨?_, ?_, fun x ↦ ?_⟩
   · rw [card_rowIndex, CentreSystem.rank, Finset.sum_empty]
@@ -170,13 +172,13 @@ lemma isParam_paramW (τ : D.Φ) (j : D.LiftIndex) :
     simp [CentreSystem.entries, descentCentres, gridCentres, paramW,
       D.basisNumber.exists_congr_left, Fin.exists_iff]
   · have h_pos : 0 < D.halfGap := D.nat_le_of_hasLogBound
-    have h_counts : (D.descentCentres τ j).CountsFor (.inr (j - 1)) (D.paramW τ x) ↔
+    have h_counts : (D.descentCentres τ j).IsBeyondOrientedCentre (.inr (j - 1)) (D.paramW τ x) ↔
         D.posRank j ≤ D.basisNumber x := by
       have h_far : if D.basisNumber x < D.posRank j then
             D.halfGap ≤ D.targetParameter τ (D.basisNumber x) + D.liftWeight j τ
           else D.targetParameter τ (D.basisNumber x) + D.liftWeight j τ ≤ -D.halfGap :=
         D.targetParameter_add_liftWeight_gap j τ (D.basisNumber x)
-      rw [CentreSystem.CountsFor, descentCentres_centre,
+      rw [CentreSystem.IsBeyondOrientedCentre, descentCentres_centre,
         ite_eq_right (by simp [descentCentres, gridCentres]), paramW]
       split_ifs at h_far <;> omega
     rw [h_lowering, add_zero, one_mul, signsW,
@@ -187,8 +189,10 @@ lemma isParam_paramW (τ : D.Φ) (j : D.LiftIndex) :
 /-- For p < r + t: entry p of the doubled parameter `hcParameter` of `D.descentPair ϑ j` at τ, in
 decreasing order, lowered by 2u − 1 for u = m − j + w_j − (r − 1)/2. With a = `D.posRank j` and
 ς = `D.targetParameter τ`, the entries are: first 2ς_p for p < a, then the t entries
-2(−w_j) + t − 1 − 2(p − a) (the doubled block of length t centred at −w_j), then 2ς_(p−t). -/
-lemma hcParameter_descentPair_sub (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) {p : ℕ}
+2(−w_j) + t − 1 − 2(p − a) (the doubled block of length t centred at −w_j), then 2ς_(p−t).
+The former name `hcParameter_descentPair_sub` referred to lowering the entry by `2u - 1`. -/
+lemma shiftedHCParameter_descentPair_eq_insertBlockEntry (ϑ : D.TameChar) (τ : D.Φ)
+    (j : D.LiftIndex) {p : ℕ}
     (hp : p < D.r + D.t) :
     hcParameter (D.descentPair ϑ j).columnCount (D.descentPair ϑ j).detExp
       (card (D.RowIndex ⊕ Fin D.t)) τ p -
@@ -207,8 +211,8 @@ parameter at τ on the positive definite space V_j of rank r + t of the j-th des
 centre, with index `.inr (j - 1)`, value −w_j and block {−2w_j + t − 1 − 2b : b < t}. Then l is the
 parameter of this system with the block present and common sign 1: the ranks agree, the numbers l
 x + 1 are the entries of the stem and of the block, and each of them has the sign +. -/
-lemma isParam_paramV (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) :
-    (D.descentCentres τ j).IsParam (insert (.inr (j - 1)) ∅) 1
+lemma hasBlockEntriesAndSigns_paramV (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) :
+    (D.descentCentres τ j).HasBlockEntriesAndSigns (insert (.inr (j - 1)) ∅) 1
       (toHCParam 1 fun x : D.RowIndex ⊕ Fin D.t ↦
         (D.descentPair ϑ j).paramV τ x - 2 * (D.m - j + D.liftWeight j τ - D.r / 2)) := by
   have h_stem : #(D.descentCentres τ j).stem = D.r := D.card_stem_gridCentres τ false
@@ -233,7 +237,7 @@ lemma isParam_paramV (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) :
       Bool.toNat_false, Nat.sub_zero, Nat.cast_zero, add_zero, shift]
     constructor
     · rintro ⟨p, hp, rfl⟩
-      rw [D.hcParameter_descentPair_sub ϑ τ j (hp.trans_eq h_card)]
+      rw [D.shiftedHCParameter_descentPair_eq_insertBlockEntry ϑ τ j (hp.trans_eq h_card)]
       split_ifs
       · exact .inl ⟨p, by omega, rfl⟩
       · exact .inr ⟨p - D.posRank j, by omega, rfl⟩
@@ -242,12 +246,13 @@ lemma isParam_paramV (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIndex) :
       · -- An entry of `ς` keeps its position above the block and moves down by `t` below it.
         by_cases h_above : p < D.posRank j
         · refine ⟨p, by omega, ?_⟩
-          rw [D.hcParameter_descentPair_sub ϑ τ j (by omega), ite_eq_left h_above]
+          rw [D.shiftedHCParameter_descentPair_eq_insertBlockEntry ϑ τ j (by omega),
+            ite_eq_left h_above]
         · refine ⟨p + D.t, by omega, ?_⟩
-          rw [D.hcParameter_descentPair_sub ϑ τ j (by omega)]
+          rw [D.shiftedHCParameter_descentPair_eq_insertBlockEntry ϑ τ j (by omega)]
           grind
       · refine ⟨D.posRank j + b, by omega, ?_⟩
-        rw [D.hcParameter_descentPair_sub ϑ τ j (by omega)]
+        rw [D.shiftedHCParameter_descentPair_eq_insertBlockEntry ϑ τ j (by omega)]
         grind
 
 /-- Let `ϑ` be a tame character and 1 ≤ j ≤ m. The doubled parameter 2ς = `D.paramW` on W_j (signs
@@ -272,7 +277,8 @@ lemma paramsCorrespond_descentPair (ϑ : D.TameChar) (j : D.LiftIndex) :
       (-D.liftWeight j τ + card (D.RowIndex ⊕ Fin D.t) / 2) (toHCParam (D.signsW j) (D.paramW τ))
       (toHCParam 1 fun x : D.RowIndex ⊕ Fin D.t ↦ (D.descentPair ϑ j).paramV τ x - 2 * u) := by
     rw [← descentCentres_centre]
-    exact (D.isParam_paramW τ j).isBlockRule_insert_of_down (D.isParam_paramV ϑ τ j) rfl
+    exact (D.hasBlockEntriesAndSigns_paramW τ j).isBlockRule_insert_of_down
+      (D.hasBlockEntriesAndSigns_paramV ϑ τ j) rfl
       ((D.isSeparated_gridCentres τ false).subset (singleton_subset_iff.2 h_centre))
       (empty_subset _) (mem_singleton_self _) (notMem_empty _) h_gap rfl
   have h_weight : (negCount (D.signsW j) : ℤ) = -D.liftWeight j τ + card D.RowIndex / 2 + u := by

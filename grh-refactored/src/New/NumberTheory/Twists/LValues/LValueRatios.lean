@@ -1,6 +1,6 @@
 module
 
-public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
 public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.NumberTheory.Twists.TwistConductorPlaces
@@ -13,6 +13,8 @@ The local and global L-value identities used to compare the twists of a critical
 -/
 
 @[expose] public section
+
+open Exchange
 
 namespace New.Data.CriticalPair
 

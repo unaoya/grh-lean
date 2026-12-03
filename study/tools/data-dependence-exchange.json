@@ -1,9 +1,9 @@
 {
- "title": "交換の恒等式（New/Exchange）の宣言は、データ D のどの成分に依存するか",
+ "title": "交換の恒等式（KeyTheorems/Exchange）の宣言は、データ D のどの成分に依存するか",
  "struct": "New.Data",
  "params": "New.Parameters",
  "folders": [
-  "New.Exchange"
+  "KeyTheorems.Exchange"
  ],
  "roots": [
   "exchange_identity",

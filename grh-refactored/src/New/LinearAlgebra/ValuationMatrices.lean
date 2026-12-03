@@ -89,19 +89,15 @@ lemma pow_sub_dvd_of_pow_dvd_pow_mul {O : Type} [CommRing O] [IsDomain O] {w x :
   · simp [Nat.sub_eq_zero_of_le hmd]
   · rwa [← Nat.add_sub_cancel' hdm, pow_add, mul_dvd_mul_iff_left (pow_ne_zero d hw)] at h_dvd
 
-namespace FrobeniusCycle
-
-variable {O : Type} [CommRing O]
-
-/-- If `z` divides `c` times every entry of one column of an invertible matrix, it divides `c`. -/
-lemma dvd_of_forall_dvd_mul_inv_apply {I : Type*} [Fintype I] [DecidableEq I] (P : GL I O)
+/-- If `z` divides `c` times every entry of one column of an invertible matrix, it divides `c`.
+It was `FrobeniusCycle.dvd_of_forall_dvd_mul_inv_apply`; the statement does not involve a Frobenius
+cycle. -/
+lemma dvd_of_forall_dvd_mul_inv_apply {O : Type} [CommRing O] {I : Type*} [Fintype I] [DecidableEq I] (P : GL I O)
     {z c : O} {i : I} (h_col : ∀ j : I, z ∣ c * P⁻¹.val j i) : z ∣ c := by
   have h_diag : ∑ j : I, P.val i j * (c * P⁻¹.val j i) = c := by
     simp only [mul_left_comm, ← mul_sum, ← Matrix.mul_apply, P.mul_inv, one_apply_eq, mul_one]
   rw [← h_diag]
   exact dvd_sum fun j _ ↦ (h_col j).mul_left _
-
-end FrobeniusCycle
 
 /-! ### Linear algebra of a near inverse -/
 

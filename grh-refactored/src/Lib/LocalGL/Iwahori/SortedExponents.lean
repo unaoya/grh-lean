@@ -1,8 +1,8 @@
 module
 
 public import Lib.LocalGL.Iwahori.QuadraticRelation
-public import Lib.General.FiniteGL.Shintani.LiftingGreenCharacters
-public import Lib.General.FiniteGL.Green.TauFunctions
+public import Representations.FiniteGL.Shintani.LiftingGreenCharacters
+public import Representations.FiniteGL.Green.TauFunctions
 
 /-!
 # Sorted exponents at pro-p Iwahori level
@@ -64,6 +64,8 @@ by a scalar. By the roots of an exponent for `torusChar θ` we mean the values `
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 section SortedExponents
 
@@ -636,7 +638,7 @@ end SortedExponents
 Let `x` be a vector of a smooth unitary representation of `GL_N(F)` that is fixed by the principal
 congruence subgroup, so that `GL_N` of the residue field acts on the span of its translates by
 `GL_N` of the valuation ring. If `x` has a nonzero projection along a product, in the sense of
-parabolic induction (`New.Hall`), of distinct characters of determinants (`New.detChar`), then the
+parabolic induction (`FiniteGL.Hall`), of distinct characters of determinants (`FiniteGL.detChar`), then the
 span of its translates contains a sorted eigenvector for the pro-`p` Iwahori operators, provided
 that the pro-`p` Iwahori invariants of every cyclic subrepresentation have finite dimension
 (`New.exists_sorted_of_detChar`). The proof passes to a vector on which a parahoric subgroup acts by
@@ -837,7 +839,7 @@ lemma Polynomial.prod_X_sub_C_eq_prod_pow_of_card_fiber {A ι κ : Type*} [CommR
 /-- Let `ρ` be smooth and unitary (`B` is an invariant scalar product), with finite-dimensional
 `New.proIwahori`-invariants in each cyclic subrepresentation, and let `ϖ` be a uniformiser. Let the
 characters `χ a` of the residue field be distinct and `∑ m a = N`, and let `Y` be the Hall-algebra
-(`New.Hall`) product of the class functions `χ a ∘ det` on matrices of size `m a`. Let `x` be fixed
+(`FiniteGL.Hall`) product of the class functions `χ a ∘ det` on matrices of size `m a`. Let `x` be fixed
 by the integral matrices that reduce to `1`, let `s` be a section of the reduction map, and suppose
 `∑ conj (Y g) • ρ (s g) x ≠ 0`; here matrices are indexed by `n` and moved to `Fin N` along `e`.
 Then the span of the translates of `x` contains a nonzero `New.proIwahori`-fixed `y` with

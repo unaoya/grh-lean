@@ -24,8 +24,10 @@ namespace New
 
 open NumberField
 
-/-- Scaling the output of an integral branching matrix by the indicated product of conjugates
-contributes `-(∑ τ, β τ) * log N` to the logarithm of its squared-norm bound. -/
+/-- Suppose the integral branching matrix has squared-norm bound `exp L` and
+`z * star z = N`. Multiplying its output by `∏ τ, Φ τ (star z) ^ (-β τ)` changes the
+conjugated squared-norm bound to `exp (L - (∑ τ, β τ) * log N)` times the squared norm of
+the conjugated input. -/
 lemma weylNormSq_smul_mulVec_le_of_mul_star {E : Type} [Field E] [CMType E]
     {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
     {κ κ' : InfinitePlace E → ℕ → ℕ} (σ : ℂ →+* ℂ)
@@ -36,9 +38,8 @@ lemma weylNormSq_smul_mulVec_le_of_mul_star {E : Type} [Field E] [CMType E]
     weylNormSq (σ ∘ ((∏ τ : InfinitePlace E, Φ τ (star z) ^ (-β τ)) • (br.map (↑) *ᵥ ξ))) ≤
       exp (L - (∑ τ : InfinitePlace E, β τ : ℝ) * log N) * weylNormSq (σ ∘ ξ) := by
   let c : ℂ := ∏ τ : InfinitePlace E, Φ τ (star z) ^ (-β τ)
-  have hz_ne : z ≠ 0 := by
-    rintro rfl
-    exact (Nat.cast_ne_zero.mpr (NeZero.ne N) : (N : E) ≠ 0) (by simpa using hz.symm)
+  have hz_ne : z ≠ 0 :=
+    left_ne_zero_of_mul (hz.trans_ne (Nat.cast_ne_zero.mpr (NeZero.ne N)))
   have log_z (τ : InfinitePlace E) : 2 * log ‖weightEmbedding σ τ z‖ = log N := by
     have h_mul : ‖weightEmbedding σ τ (z * star z)‖ = (N : ℝ) := by
       rw [hz, map_natCast, Complex.norm_natCast]
@@ -101,7 +102,8 @@ the contribution of the level is `#aPlaces * (m * (jetSize a - mainPrimeSum) - a
 noncomputable def stirlingLevelExcess {P : Parameters} (D : Data P) : ℝ :=
   #D.aPlaces * (D.m * (D.jetSize D.a - D.mainPrimeSum) - D.a * log D.N)
 
-/-- The logarithm of the seesaw coefficient bound after expanding the gluing. -/
+/-- The logarithm of the seesaw coefficient bound times the gluing expansion factor
+`N ^ (f * m * n_m)`. -/
 noncomputable def expandedTranslationLogBound {P : Parameters} (D : Data P) : ℝ :=
   log (D.seesawChainCoeffBound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m))
 

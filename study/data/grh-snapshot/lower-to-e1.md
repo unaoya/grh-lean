@@ -1,8 +1,8 @@
 ## grh-snapshot：下界 C から ①（アルキメデス的な jet の大きさ）へ
 
-根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:332）。
+根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:329）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 6433。そのうち**橋**（根から目標への道の上）13（行数 821）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 4124。そのうち**橋**（根から目標への道の上）13（行数 821）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -54,32 +54,32 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.RegularFamily` | 12 | 3630 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.AuxiliaryForms` | 52 | 2462 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ComparisonOperators` | 7 | 2142 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ChainDeterminants` | 4 | 1507 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ChainVolumeReciprocal` | 7 | 1357 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.HeckeValues` | 29 | 1215 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.PairLifts` | 36 | 846 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.SingleLiftVolumeReciprocal` | 6 | 831 | integral_forms_long_of_targetIndexNorm_le |
-| `JetEstimates.Sharpness` | 5 | 812 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.LowerRow` | 10 | 724 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.AuxiliaryFormSpanning` | 6 | 614 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.TheoremC` | 6 | 523 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.GridPaths` | 18 | 432 | integral_forms_long_of_targetIndexNorm_le |
-| `AutomorphicForm.FormSpaces` | 8 | 320 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.AuxiliaryForms` | 52 | 2064 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ComparisonOperators` | 7 | 1750 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.RegularFamily` | 12 | 1428 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.HeckeValues` | 29 | 1220 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ChainDeterminants` | 4 | 1100 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ChainVolumeReciprocal` | 7 | 955 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.PairLifts` | 36 | 847 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.SingleLiftVolumeReciprocal` | 6 | 827 | integral_forms_long_of_targetIndexNorm_le |
+| `JetEstimates.Sharpness` | 5 | 816 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.LowerRow` | 10 | 699 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.AuxiliaryFormSpanning` | 6 | 607 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.TheoremC` | 6 | 517 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.GridPaths` | 18 | 431 | integral_forms_long_of_targetIndexNorm_le |
+| `AutomorphicForm.FormSpaces` | 8 | 317 | integral_forms_long_of_targetIndexNorm_le |
 | `LowerBound.CarrierForms` | 1 | 291 | integral_forms_long_of_targetIndexNorm_le |
 | `AutomorphicForm.Spaces` | 1 | 273 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.Chain` | 8 | 267 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.Chain` | 8 | 263 | integral_forms_long_of_targetIndexNorm_le |
 | `ThetaLift.SingleLifts` | 1 | 260 | integral_forms_long_of_targetIndexNorm_le |
 | `NumberTheory.Levels` | 13 | 241 | integral_forms_long_of_targetIndexNorm_le |
 | `AutomorphicForm.Levels` | 7 | 238 | integral_forms_long_of_targetIndexNorm_le |
 | `YoungDiagram.Grids` | 7 | 217 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.Chains` | 4 | 190 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.Chains` | 4 | 191 | integral_forms_long_of_targetIndexNorm_le |
 | `Setting.Sizes` | 35 | 189 | integral_forms_long_of_targetIndexNorm_le |
 | `NumberTheory.Twists` | 29 | 179 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaFunction.IntegralVacuum` | 1 | 165 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaFunction.SpaceTheta` | 3 | 159 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaFunction.IntegralVacuum` | 1 | 166 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaFunction.SpaceTheta` | 3 | 160 | integral_forms_long_of_targetIndexNorm_le |
 | `LowerBound.ComparisonGeometry` | 11 | 126 | integral_forms_long_of_targetIndexNorm_le |
 | `ThetaFunction.JetScale` | 1 | 93 | integral_forms_long_of_targetIndexNorm_le |
 | `YoungDiagram.Indices` | 6 | 86 | integral_forms_long_of_targetIndexNorm_le |
@@ -88,14 +88,9 @@ flowchart TD
 | `YoungDiagram.Weights` | 2 | 69 | integral_forms_long_of_targetIndexNorm_le |
 | `NumberTheory.PrimeSums` | 2 | 68 | integral_forms_long_of_targetIndexNorm_le |
 | `ThetaLift.DescentPair` | 22 | 49 | integral_forms_long_of_targetIndexNorm_le |
-| `ProductFormula.ProductFormula` | 2 | 46 | integral_forms_long_of_targetIndexNorm_le |
-| `ProductFormula.TwistedLattice` | 9 | 26 | integral_forms_long_of_targetIndexNorm_le |
 | `Setting.Parameters` | 13 | 24 | integral_forms_long_of_targetIndexNorm_le |
 | `JetEstimates.Size` | 2 | 21 | integral_forms_long_of_targetIndexNorm_le |
 | `ThetaFunction.Galois` | 1 | 15 | integral_forms_long_of_targetIndexNorm_le |
-| `ProductFormula.CoordinateMinors` | 1 | 6 | integral_forms_long_of_targetIndexNorm_le |
-| `ProductFormula.PrimePadicIso` | 6 | 6 | integral_forms_long_of_targetIndexNorm_le |
-| `ProductFormula.RationalProductFormula` | 1 | 6 | integral_forms_long_of_targetIndexNorm_le |
 | `YoungDiagram.General` | 3 | 4 | integral_forms_long_of_targetIndexNorm_le |
 | `AutomorphicForm.General` | 1 | 1 | integral_forms_long_of_targetIndexNorm_le |
 
@@ -103,17 +98,17 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | LowerBound.AuxiliaryFormSpanning:43 | thm | 45 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The normalized first-path scalar is nonzero, is one at the trivial twist, and has the prescribed modulus. |
-| `sqrt_weylNormSq_lastPathKernel_le` | LowerBound.AuxiliaryForms.LastPathBounds:275 | thm | 34 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For the trivial twist, the theta kernel `lastPathKernel 1 z j` lifts forms from the `j`-th to the next space of the half `z` of the last path. |
-| `norm_lastPathPeriod_le` | LowerBound.AuxiliaryForms.LastPathBounds:310 | thm | 71 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Conjugates of `Ξ = lastPathPeriod Ψ y` for the trivial twist. |
-| `lowerChain_integral_and_weylNormSq_le` | LowerBound.AuxiliaryForms.SpanningForms:59 | thm | 79 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The explicit scale makes the chains of integral forms integral and bounds the conjugate norms for the trivial twist. |
-| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:166 | thm | 21 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
-| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.MainPairReciprocal:120 | thm | 76 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Use the test forms at `ι` and its conjugate, at the same twist, to bound the normalized reciprocal at `ι`. |
-| `integralAlgebraicPartGeometricMean_spec` | LowerBound.HeckeValues.TestFormPairings:678 | thm | 33 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `χ` run over the finite group `tameChars` of characters of `U(1)(𝔸)` of weight zero whose tame part is trivial off the chosen places. |
-| `mainPairTestCoefficient_spec` | LowerBound.HeckeValues.TestFormPairings:762 | thm | 152 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | If `y` is a nonzero point of the integral vacuum, the test coefficient is nonzero, has the stated bound at infinity, and bounds a test-form pairing at each prime and twist of coprime modulus. |
-| `integral_forms_long_of_targetIndexNorm_le` | LowerBound.TheoremC:104 | thm | 159 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Theorem C. |
-| `_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le` | ThetaLift.PairLifts.AlgebraicPartJetBounds:30 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination |  |
-| `norm_map_integralAlgebraicPart_le_of_flatLift` | ThetaLift.PairLifts.AlgebraicPartJetBounds:80 | thm | 57 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The conjugates of the algebraic part are bounded using the two actual class counts. |
-| `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | ThetaLift.PairLifts.AlgebraicPartJetBounds:185 | thm | 29 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The conjugate of the integral algebraic part is bounded by its integer multiplier and the squared-norm bound with the actual class counts. |
-| `CriticalPair.norm_map_integralAlgebraicPart_le` | ThetaLift.PairLifts.AlgebraicPartJetBounds:215 | thm | 23 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a flat pair, `‖σ (integralAlgebraicPart hp.2 TameChar.one)‖ ≤ exp (D.x ^ 34)`. |
+| `span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer` | LowerBound.AuxiliaryFormSpanning:45 | thm | 45 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The normalized first-path scalar is nonzero, is one at the trivial twist, and has the prescribed modulus. |
+| `sqrt_weylNormSq_lastPathKernel_le` | LowerBound.AuxiliaryForms.LastPathBounds:277 | thm | 34 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For the trivial twist, the theta kernel `lastPathKernel 1 z j` lifts forms from the `j`-th to the next space of the half `z` of the last path. |
+| `norm_lastPathPeriod_le` | LowerBound.AuxiliaryForms.LastPathBounds:312 | thm | 71 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Conjugates of `Ξ = lastPathPeriod Ψ y` for the trivial twist. |
+| `lowerChain_integral_and_weylNormSq_le` | LowerBound.AuxiliaryForms.SpanningForms:61 | thm | 79 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The explicit scale makes the chains of integral forms integral and bounds the conjugate norms for the trivial twist. |
+| `span_short_lifts_eq_top` | LowerBound.AuxiliaryForms.SpanningForms:168 | thm | 21 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Short forms with integral lifts span the forms of principal level, for the given period transfer factors. |
+| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.MainPairReciprocal:126 | thm | 76 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Use the test forms at `ι` and its conjugate, at the same twist, to bound the normalized reciprocal at `ι`. |
+| `integralAlgebraicPartGeometricMean_spec` | LowerBound.HeckeValues.TestFormPairings:694 | thm | 33 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Let `χ` run over the finite group `tameChars` of characters of `U(1)(𝔸)` of weight zero whose tame part is trivial off the chosen places. |
+| `mainPairTestCoefficient_spec` | LowerBound.HeckeValues.TestFormPairings:778 | thm | 152 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | If `y` is a nonzero point of the integral vacuum, the test coefficient is nonzero, has the stated bound at infinity, and bounds a test-form pairing at each prime and twist of coprime modulus. |
+| `integral_forms_long_of_targetIndexNorm_le` | LowerBound.TheoremC:108 | thm | 159 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Theorem C. |
+| `_private.New.ThetaLift.PairLifts.AlgebraicPartJetBounds.0.sqrt_weylNormSq_flatKernel_le` | ThetaLift.PairLifts.AlgebraicPartJetBounds:32 | thm | 42 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination |  |
+| `norm_map_integralAlgebraicPart_le_of_flatLift` | ThetaLift.PairLifts.AlgebraicPartJetBounds:82 | thm | 57 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The conjugates of the algebraic part are bounded using the two actual class counts. |
+| `CriticalPair.norm_map_integralAlgebraicPart_le_classBound` | ThetaLift.PairLifts.AlgebraicPartJetBounds:187 | thm | 29 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The conjugate of the integral algebraic part is bounded by its integer multiplier and the squared-norm bound with the actual class counts. |
+| `CriticalPair.norm_map_integralAlgebraicPart_le` | ThetaLift.PairLifts.AlgebraicPartJetBounds:217 | thm | 23 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a flat pair, `‖σ (integralAlgebraicPart hp.2 TameChar.one)‖ ≤ exp (D.x ^ 34)`. |
 

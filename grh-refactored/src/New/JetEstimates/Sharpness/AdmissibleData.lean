@@ -26,7 +26,9 @@ structure IsDegreeInWeightInterval (D : Data P) (l : D.Φ × Unit →₀ ℕ) : 
   /-- The degree at `τ` exceeds the weight `κ(τ)` by at most `x ^ 42`. -/
   le_weight_add (τ : D.Φ) : l (τ, ()) ≤ (D.weight τ : ℝ) + D.x ^ 42
 
-/-- The local degree bounds and the loss-product valuation needed for the sharpness argument. -/
+/-- At each place, the degree lies between the weight and the weight plus
+`D.lossFactorCount`, and is at most `2 * D.b`. For each prime at most `D.k`, the valuation of
+the loss product also bounds the stated sum of the degree excess and the error terms. -/
 def SharpnessDegreeConditions (D : Data P) (l : D.Φ × Unit →₀ ℕ) : Prop :=
   (∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l (τ, ())) ∧
   (∀ τ : D.Φ, (l (τ, ()) : ℝ) ≤ 2 * D.b) ∧
@@ -59,7 +61,9 @@ lemma div_le_lossFactorCount (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ × 
   calc (((l place - D.lossFactorCount) / p : ℕ) : ℝ) ≤ l place / p := by
         grw [cast_div_le, Nat.sub_le]
     _ ≤ 2 * D.b / D.k := by grw [D.le_two_mul_b hl, ← hk]
-    _ ≤ 6 * D.b / D.k := by grw [show (2 : ℝ) ≤ 6 by norm_num]
+    _ ≤ 6 * D.b / D.k := by
+      gcongr
+      norm_num
     _ ≤ D.lossFactorCount := le_ceil _
 
 /-- Let `p` be a prime that does not split in `ℚ(√-d)` and is at most `k = D.k = r + 1 - m` (the
@@ -182,10 +186,8 @@ private lemma fitsSmallPrimeCouplings (D : Data P) {p : ℕ} [hp : Fact p.Prime]
   have h_min : piPrimeValuation P.d p * partnerMinAt P.d p (partnerPerm P D.towerExp p) D.weight τ ≤
       D.partnerMinSum p τ :=
     mul_le_of_le_one_left (D.partnerMinSum_nonneg τ) (piPrimeValuation_le_one P.d p)
-  change gammaPrime P.d p * ((l (τ, ()) : ℝ) - D.weight τ) +
-      piPrimeValuation P.d p * partnerMinAt P.d p (partnerPerm P D.towerExp p) D.weight τ - j τ +
-      ((padicValNat p (l (τ, ()))! : ℝ) - padicValNat p (α (τ, ()))! -
-        padicValNat p (β (τ, ()))! - padicValNat p (η (τ, ()))!) ≤ padicValNat p (D.lossProduct (l (τ, ())))
+  have h_loss : lossProductAt D.lossFactorCount (l (τ, ())) = D.lossProduct (l (τ, ())) := rfl
+  simp only [α, β, η, partnerPerm_apply, h_loss] at h_split ⊢
   linarith [hl.2.2.2 p hk τ]
 
 /-- At the admissible weights, near pairs supply couplings for small primes. The loss-factor count
@@ -256,12 +258,14 @@ noncomputable def sharpnessVacuumScale {P : Parameters} (D : Data P) (l : D.Φ �
   (D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) *
     intVacuum D.twelveSpace (finVec y)
 
-/-- Conjugate bound from the actual integer factor and the integral-vacuum estimate. -/
+/-- The integer factor of `sharpnessVacuumScale` times the exponential bound for the
+conjugates of the integral vacuum value in twelve copies. -/
 noncomputable def sharpnessVacuumConjugateBound {P : Parameters} (D : Data P) (l : D.Φ → ℕ) : ℝ :=
   ((D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) : ℝ) *
     exp (P.vacuumBoundConst * P.q₁ D.towerExp ^ 2) ^ card (Fin 12 × Unit)
 
-/-- Degrees at most `2 b` give the numerical exponential bound. -/
+/-- When each degree is at most `2 * D.b`, the conjugate bound is at most
+`exp (D.f * D.m / D.k * D.b)`. -/
 lemma sharpnessVacuumConjugateBound_le {P : Parameters} (D : Data P) {l : D.Φ → ℕ}
     (hl : ∀ τ : D.Φ, (l τ : ℝ) ≤ 2 * D.b) :
     D.sharpnessVacuumConjugateBound l ≤ exp (D.f * D.m / D.k * D.b) := by
@@ -297,7 +301,10 @@ lemma sharpnessVacuumConjugateBound_le {P : Parameters} (D : Data P) {l : D.Φ �
   unfold sharpnessVacuumConjugateBound
   grw [h_int, h_vac, ← exp_add, h_exponent]
 
-/-- Sharpness with explicit local degree conditions and the multiplicative conjugate bound. -/
+/-- The local degree conditions give a nonzero scale `t` with conjugates bounded by
+`sharpnessVacuumConjugateBound`. At each `p`-adic embedding, a residue indicator at the
+level `D.piM` has a coefficient of the prescribed degrees whose normalized norm is at least
+`p ^ (-D.localPrimeSumTotal p)`. -/
 theorem sharpnessVacuumScale_spec_of_degreeConditions {P : Parameters} (D : Data P)
     (ν : D.Φ × Unit →₀ ℕ) (hl : D.SharpnessDegreeConditions ν)
     (y : Fin 12 × Unit → 𝔸f D.E) (hy : intVacuum D.twelveSpace (finVec y) ≠ 0) :

@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ
 
-根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:332）。
+根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:329）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 1038。そのうち**橋**（根から目標への道の上）6（行数 159）。目標に届く根：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 1034。そのうち**橋**（根から目標への道の上）6（行数 158）。目標に届く根：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -33,23 +33,23 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.ProjectedPoincare` | 3 | 738 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `UpperBound.Seesaw` | 3 | 724 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaLift.UpperRow` | 18 | 624 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaLift.LowerRow` | 7 | 618 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.ProjectedPoincare` | 3 | 737 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.Seesaw` | 3 | 726 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaLift.UpperRow` | 18 | 626 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaLift.LowerRow` | 7 | 614 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `UpperBound.ProjectedPoincareNorm` | 3 | 595 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.PoincareMap` | 1 | 417 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.SourceForms` | 4 | 377 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.FormSpaces` | 6 | 291 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.SourceForms` | 4 | 373 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.FormSpaces` | 6 | 288 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.Spaces` | 2 | 285 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.Sizes` | 3 | 267 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `UpperBound.Size` | 8 | 235 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Sizes` | 3 | 269 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.Size` | 8 | 236 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `NumberTheory.Twists` | 11 | 216 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.Levels` | 4 | 164 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaFunction.IntegralVacuum` | 1 | 160 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaFunction.SpaceTheta` | 1 | 158 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaFunction.IntegralVacuum` | 1 | 161 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaFunction.SpaceTheta` | 1 | 159 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `NumberTheory.PrimeSums` | 7 | 137 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.Weights` | 5 | 125 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Weights` | 5 | 126 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `ThetaFunction.JetScale` | 1 | 93 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `YoungDiagram.Grids` | 1 | 88 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `YoungDiagram.Indices` | 6 | 87 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
@@ -60,7 +60,6 @@ flowchart TD
 | `Setting.Parameters` | 8 | 24 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `JetEstimates.Size` | 2 | 21 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `ThetaFunction.Galois` | 1 | 15 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ProductFormula.PrimePadicIso` | 3 | 4 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `ThetaLift.Chains` | 1 | 3 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `YoungDiagram.General` | 2 | 3 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 | `AutomorphicForm.General` | 1 | 1 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
@@ -70,10 +69,10 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `normSqAt_projectedPoincare_le` | UpperBound.ProjectedPoincareNorm:46 | thm | 41 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a ramified source form bounded pointwise by `exp B` after applying `σ`, the squared norm of its projected lift is at most the exponential of the main term, prime gains, `B`, `compositeLiftLogError` and `log projectedPoincareClassFactor` |
+| `normSqAt_projectedPoincare_le` | UpperBound.ProjectedPoincareNorm:46 | thm | 39 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a ramified source form whose conjugated squared Gram norm is at most `exp B` at each point, bound the conjugated squared norm of the projected lift by the exponential of `mainAmount - m * totalRemainder`, twice the logarithmically weigh |
 | `translateDatum_mem_conjGrowth` | UpperBound.Size.ChainSize:39 | thm | 14 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | One Heisenberg translate of the normalized vacuum has the jet bound with coefficient norm sum at most one. |
-| `weylNormSq_chainCombination_le` | UpperBound.Size.ChainSize:64 | thm | 33 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | At each finite adelic point, the squared norm of the chain with coefficient norm sum at most `exp C` grows from `exp B` by the row sum and `chainCombinationLogError C`. |
-| `weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:114 | thm | 33 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a weak chain datum with coefficient norm sum at most `exp C`, the squared norm of the restricted chain grows from `exp B` by the main exponent and its four explicit error terms. |
-| `weylNormSq_compositeLift_le` | UpperBound.Size.CompositeLiftSize:148 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The squared norm of the composite lift at a finite adelic point is at most `exp (B + mainAmount - m * totalRemainder + 2 * ∑ p, gain p * log p + compositeLiftLogError)`. |
+| `weylNormSq_chainCombination_le` | UpperBound.Size.ChainSize:65 | thm | 34 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | At each finite adelic point, the chain has squared norm at most `exp (B + ∑ j, rowSizeSum j + chainCombinationLogError C)` if the source squared norm is bounded by `exp B` and the coefficient norm sum is bounded by `exp C`. |
+| `weylNormSq_restrictedChain_le` | UpperBound.Size.CompositeLiftSize:116 | thm | 33 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | For a weak chain datum with coefficient norm sum at most `exp C`, the squared norm of the restricted chain grows from `exp B` by the main exponent and its four explicit error terms. |
+| `weylNormSq_compositeLift_le` | UpperBound.Size.CompositeLiftSize:150 | thm | 20 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | The squared norm of the composite lift at a finite adelic point is at most `exp (B + mainAmount - m * totalRemainder + 2 * ∑ p, gain p * log p + compositeLiftLogError)`. |
 | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | UpperBound.TheoremASpanning:28 | thm | 18 | sqrt_weylNormSq_schurJet_le_of_isVacuumCombination | Integral ramified forms whose projected lifts have squared norm at most `exp (mainAmount - m * totalRemainder + 2 * (∑ p, gain p * log p) + B + compositeLiftLogError + log projectedPoincareClassFactor)` for every translate and complex conju |
 

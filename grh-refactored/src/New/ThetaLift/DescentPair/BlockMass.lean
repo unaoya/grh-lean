@@ -21,6 +21,8 @@ the twist.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New

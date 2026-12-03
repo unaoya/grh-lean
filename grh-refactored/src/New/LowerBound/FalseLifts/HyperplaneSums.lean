@@ -10,6 +10,10 @@ public import New.ThetaLift.DescentPair.ChosenGLRep
 
 @[expose] public section
 
+open PoincareMap
+
+open FiniteGL
+
 noncomputable section
 
 namespace New

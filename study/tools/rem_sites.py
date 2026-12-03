@@ -21,7 +21,7 @@ ROOTS = {
 # 例外的な素数の枝（印を付けた素点のヘッケ作用素）の入り口。これを除いた閉包と比べる
 EXCEPTIONAL = {
     "grh": ["New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark",
-            "New.Data.IsMarked.isOntoUpToColength_prod_scaledHeckeOperator_pow"],
+            "New.Data.IsMarked.markedNeighborLoss_le"],
     "grh-compact": ["Data.IsGoodDatum.gaugeLe_Bmu_of_isMarked", "Data.IsMarked.hasType_prod_markOperator_pow"],
 }
 
@@ -33,7 +33,7 @@ ANCHORS = {
         ("アルキ", "New.Data.weylNormSq_compositeLift_le"),
         ("p進", "New.Data.gain"), ("p進", "New.Data.IsCollision"), ("p進", "New.Data.IsExceptional"),
         ("p進", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"),
-        ("p進", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"), ("p進", "New.FrobeniusCycle.elementary_divisors"),
+        ("p進", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"), ("p進", "HeckeColength.FrobeniusCycle.elementary_divisors"),
         ("p進", "New.Data.exists_err_gaugeLe_compositeLift"),
         ("打消", "New.Data.two_mul_sum_gain_mul_log"), ("打消", "New.Data.mainAmount_sub_add_two_mul_sum_gain"),
         ("打消", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),

@@ -10,6 +10,8 @@ Combine the two off-diagonal turns and the diagonal turn, then compose them alon
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New.Data

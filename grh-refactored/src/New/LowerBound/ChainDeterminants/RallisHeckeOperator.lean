@@ -13,6 +13,8 @@ The determinant comparison identifies multiplicities on the source and the targe
 
 @[expose] public section
 
+open PoincareMap
+
 namespace New
 
 namespace Data

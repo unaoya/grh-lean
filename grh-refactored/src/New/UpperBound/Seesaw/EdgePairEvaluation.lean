@@ -62,7 +62,9 @@ def lastPairPoint (i : ℕ) (hi : D.ϱ = i) :=
     (D.xCoordinateNumber (2 * i + 1)) (D.xCoordinateNumber (2 * i + 2))
     ⟨Empty.elim, fun x ↦ x.elim⟩
 
-/-- The finite evaluation of the double lift from `Y_{2i}` through `Y_{2i+1}` to `Y_{2i+2}`. -/
+/-- The finite evaluation from `Y_{2i}` through `Y_{2i+1}` to `Y_{2i+2}`.
+It uses the adapted point of the middle pair for `i < D.ϱ`, that of the last pair for
+`i = D.ϱ`, and the zero map for `D.ϱ < i`. -/
 def doubleLiftEvalY (i : ℕ) :
     𝒮 ((D.spaceY (2 * i + 1)).hom (flipSum (D.spaceY (2 * i)) (D.spaceY (2 * i + 2)))) →ₗ[ℂ]
       TensorProduct ℂ (D.homX (2 * i)).finitePart (D.homX (2 * i + 1)).finitePart :=
@@ -79,16 +81,16 @@ lemma doubleLiftEvalY_of_lt (i : ℕ) (hi : i < D.ϱ) :
 
 /-- At the last pair, evaluate at the adapted point of `lastPairData`. -/
 lemma doubleLiftEvalY_of_eq (i : ℕ) (hi : D.ϱ = i) :
-    D.doubleLiftEvalY i = (D.lastPairData i hi).finEval (D.lastPairPoint i hi) := by
-  subst i
-  exact (dite_eq_right (lt_irrefl D.ϱ)).trans (dite_eq_left rfl)
+    D.doubleLiftEvalY i = (D.lastPairData i hi).finEval (D.lastPairPoint i hi) :=
+  (dite_eq_right (not_lt_of_ge hi.le)).trans (dite_eq_left hi)
 
 /-- The natural number `M ^ (f n²)`, with `M = p₀ p₁`, `f` the number of infinite places of `E` and
 `n = n_m` the rank `D.n D.m`.
 The former name `residueMatrixCount` referred to counting matrices after reduction modulo the level. -/
 def residueMatrixCardBound : ℕ := D.M ^ (D.f * D.n D.m ^ 2)
 
-/-- The coefficient bound from rescaling the seesaw combination to denominator one. -/
+/-- The coefficient bound after rescaling the seesaw combination to denominator one.
+For `B = D.residueMatrixCardBound` it is `B ^ (2 * D.m) * B ^ (2 * D.ϱ + 2)`. -/
 def seesawChainCoeffBound (D : Data P) : ℝ :=
   (D.residueMatrixCardBound ^ (2 * D.m) : ℕ) * D.residueMatrixCardBound ^ (2 * D.ϱ + 2)
 
@@ -153,12 +155,11 @@ lemma liftWeilFin_translatedPointDatumY (j : ℕ) {z : Gf D.E (D.Y (j + 1))}
     Module.End.mul_apply,
     liftWeilFin_pointDatumY ϑ _ (one_mem _) hz]
 
-/-- Let `ϑ` be a tame character and `y k` finite points of U(Y_k). The tensor
-`evaluatedDatum ϑ y i` is the finite datum of the two theta lifts `X_{2i} → X_{2i+1} → X_{2i+2}`.
-Let `u` be a finite point of U(X_{2i+2}) whose image in U(Y_{2i+2}), conjugated by `y (2 * i + 2)`,
-lies in `levelY ϑ`: it is integral and reduces to `1` at the chosen places and at those of `ϑ.Q`.
-Then `(1, u)`, acting on the second tensor factor through the Weil action `ω` of the theta kernel
-`D.liftKernel ϑ (2 * i + 1)`, fixes `evaluatedDatum ϑ y i`. -/
+/-- The action of `(1, u)` on the second tensor factor fixes `evaluatedDatum ϑ y i` if
+`y (2 * i + 2)⁻¹ * z * y (2 * i + 2) ∈ levelY ϑ (2 * i + 2)`, where `z` is the image of
+`u` in `U(Y_{2i+2})`. The conjugated point is integral and reduces to `1` at the chosen
+places and those of `ϑ.Q`. The second factor uses the Weil action of
+`D.liftKernel ϑ (2 * i + 1)` for the lift `X_{2i+1} → X_{2i+2}`. -/
 lemma map_evaluatedDatum_of_conj_mem (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E (D.Y k)) (i : ℕ)
     (hi : 2 * i + 1 + 1 ≤ 2 * D.ϱ + 1) {u : Gf D.E (D.X (2 * i + 1 + 1))}
     (hu : (y (2 * i + 1 + 1))⁻¹ * ((D.gradingY (2 * i + 1 + 1) hi).inclXFin u * y (2 * i + 1 + 1)) ∈
@@ -172,16 +173,13 @@ lemma map_evaluatedDatum_of_conj_mem (ϑ : D.TameChar) (y : ∀ k : ℕ, Gf D.E 
   have fix_lower :
       liftWeilFin (D.chainChar ϑ (2 * i + 1 + 1)) (1, z) (Φ (2 * i + 1)) = Φ (2 * i + 1) :=
     liftWeilFin_translatedPointDatumY ϑ y (2 * i + 1) hu
-  have equivariant :
-      D.doubleLiftEvalY i (arrowProduct (Φ (2 * i)).1
-          (liftWeilFin (D.chainChar ϑ (2 * i + 1 + 1)) (1, z) (Φ (2 * i + 1))).1) =
-        TensorProduct.map .id (liftWeilFin (D.chainChar ϑ (2 * i + 1 + 1)) (1, u))
-          (D.doubleLiftEvalY i (arrowProduct (Φ (2 * i)).1 (Φ (2 * i + 1)).1)) :=
+  have equivariant :=
     doubleLiftEvalY_inclXFin i hi (D.chainChar ϑ (2 * i + 1 + 1)) u (Φ (2 * i)) (Φ (2 * i + 1))
   rw [fix_lower] at equivariant
   exact equivariant.symm
 
-/-- The evaluated data depend only on the classes of the inputs modulo their levels. -/
+/-- If `y k` and `y' k` have the same class modulo `levelY ϑ k` for every `k`,
+then `evaluatedDatum ϑ y' = evaluatedDatum ϑ y`. -/
 lemma evaluatedDatum_eq_of_mk_eq (y' : ∀ k : ℕ, Gf D.E (D.Y k))
     (hy : ∀ k, (y k : Gf D.E (D.Y k) ⧸ levelY ϑ k) = y' k) :
     evaluatedDatum ϑ y' = evaluatedDatum ϑ y := by

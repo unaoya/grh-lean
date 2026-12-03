@@ -77,9 +77,13 @@ theorem TensorChain.lift_kernelLift_map_omega [WeilData E] (a : ∀ j : ℕ, Gf 
   induction m with
   | zero =>
     -- A tensor of length `0` is a scalar `c`, and both sides are `c` times the translate of `φ`.
-    change ((show ℂ from t) * 1) • algFormRep κ (e 0) (a 0) φ =
-      algFormRep κ (e 0) (a 0) ((show ℂ from t) • φ)
-    rw [mul_one, map_smul]
+    let c : ℂ := t
+    have h_map : TensorChain.map (fun i : ℕ ↦ (k i).ω (a i, a (i + 1))) 0 t = t :=
+      (mul_one c : c * 1 = c)
+    have h_lift (x : AlgForm (n 0) κ (e 0)) :
+        TensorChain.lift (fun i : ℕ ↦ (k i).lift) x 0 t = c • x :=
+      lift_zero_apply (fun i : ℕ ↦ (k i).lift) x c
+    rw [h_map, h_lift, h_lift, map_smul]
   | succ m ih =>
     -- Both sides are linear in `t`; on `s ⊗ r` use the equivariance of the last lift.
     have h_tmul (s : S m) (r : TensorChain S m) :
@@ -254,9 +258,12 @@ theorem IsJointlyInvariant.sum_chain_eq_sum_kernelProduct [WeilData E]
       -- `β` is the linear map that gives the value at `a` of the chain of length `j`.
       have hβ := tensorChainEvaluation_spec k j φ a
       set β := tensorChainEvaluation k j φ a
-      have h_eq := h_inv (Pi.mulSingle j ⟨b, hb⟩) (by simp +contextual [ne_of_gt]) (T a β)
+      let u : ∀ i, K i := Pi.mulSingle j ⟨b, hb⟩
+      have h_tail (i : ℕ) (hi : j + 1 ≤ i) : u i = 1 :=
+        Pi.mulSingle_eq_of_ne (M := fun l ↦ ↥(K l)) (Nat.ne_of_gt (Nat.lt_of_succ_le hi)) ⟨b, hb⟩
+      have h_eq := h_inv u h_tail (T a β)
       simp only [hT, ← hβ, chain_equivariant k hφ] at h_eq
-      simpa [F, integrand, omega_omega] using h_eq
+      simpa [F, integrand, omega_omega, u] using h_eq
     have h_classes : classIntegral stdRatPoints (K j) F = ∑ r : StdClasses (K j), F r.out := by
       rw [classIntegral_eq_classSum h_const, classSum, finsum_eq_sum_of_fintype]
       exact sum_congr rfl fun r _ ↦ by simp [h_free j]

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import New.ThetaLift.DescentPair.AuxiliaryPair
 public import New.NumberTheory.General.PadicPlaces
 public import New.ThetaLift.DescentPair.PointForms
@@ -12,6 +12,8 @@ Tested forms and the false lifts used to detect the relevant coefficients.
 -/
 
 @[expose] public section
+
+open FiniteGL
 
 namespace New
 
@@ -92,6 +94,14 @@ variable {E r n : Type} [Field E] [CMType E] [WeilData E] [Fintype r] [Decidable
 through the representation `New.DescentPair.formAction`. -/
 noncomputable abbrev groupAlgAction (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) : End ℂ O.FormV :=
   O.formAction.asAlgebraHom e₀
+
+omit [WeilData E] in
+/-- The group algebra action on a form is the sum of the actions of the group elements weighted by
+their coefficients. -/
+lemma groupAlgAction_apply_eq_sum [Fintype (O.ChosenGL r)]
+    (x : MonoidAlgebra ℂ (O.ChosenGL r)) (y : O.FormV) :
+    O.groupAlgAction x y = ∑ g : O.ChosenGL r, x.coeff g • O.formAction g y :=
+  (LinearMap.congr_fun (asAlgebraHom_eq_sum (e := x) O.formAction) y).trans (LinearMap.sum_apply ..)
 
 /-- The false lifts for a split place `w` off the level: the forms in the image of `e₀` that are
 killed by the Hecke polynomial operator `H_w`, at the value `O.liftHeckeRoot w`, and lie in `Z`. In
@@ -181,7 +191,7 @@ lemma range_groupAlgAction_mem_invtSubmodule {e₀ : MonoidAlgebra ℂ (O.Chosen
     LinearMap.congr_fun (h_comm g).eq y
   -- `O.groupAlgAction e₀` is a linear combination of the `O.formAction g`.
   have h_alg : O.groupAlgAction e₀ (f y) = f (O.groupAlgAction e₀ y) := by
-    simp [asAlgebraHom_eq_sum, h_apply]
+    simp only [groupAlgAction_apply_eq_sum, map_sum, map_smul, h_apply]
   exact ⟨f y, h_alg⟩
 
 omit [WeilData E] in

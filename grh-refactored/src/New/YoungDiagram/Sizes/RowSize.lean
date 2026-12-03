@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.WeightsAndPolynomials
+public import New.YoungDiagram.Sizes.RowCosts
 public import New.NumberTheory.Sizes.JetSizeBound
 public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 public import New.YoungDiagram.Indices.LiftRanks
@@ -43,6 +43,11 @@ variable {P : Parameters} (D : Data P)
 at other places there are none. -/
 def longRowMainLength (τ : D.Φ) : ℕ := D.columnCount τ 1
 
+/-- The long row is the height-one column contribution. -/
+lemma longRowMainLength_eq_firstRowExcessAt (τ : D.Φ) :
+    D.longRowMainLength τ = firstRowExcessAt D.aPlaces D.a τ :=
+  (D.columnCount_one τ).trans (D.firstRowExcess_eq_firstRowExcessAt τ)
+
 /-- The main length shared by the `k` short rows at `τ`, given by the weight at that place. -/
 def shortRowMainLength (τ : D.Φ) : ℕ := D.weight τ
 
@@ -51,6 +56,11 @@ length. -/
 def rowMainLength (τ : D.Φ) (i : ℕ) : ℕ :=
   (if i = 0 then D.longRowMainLength τ else 0) +
     (if i < D.k then D.shortRowMainLength τ else 0)
+
+/-- Use the standard initial rank and the main lengths at `τ`. -/
+lemma rowMainLength_eq_rowMainLengthAt (τ : D.Φ) (i : ℕ) :
+    D.rowMainLength τ i = rowMainLengthAt D.k (D.longRowMainLength τ) (D.shortRowMainLength τ) i :=
+  rfl
 
 /-- The admissible data `D` give the number `m` of lifts, the rank `k` of the first space, index
 sets `D.X j` of sizes `n_j = k + j (t + 1)`, and a weight `κ = D.weight` on the set `D.Φ` of
@@ -95,6 +105,13 @@ noncomputable def rowSizeSum {P : Parameters} (D : Data P) (j : ℕ) : ℝ :=
   ∑ τ : D.Φ, ∑ i ∈ range (D.n j),
     D.jetSize (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i))
 
+/-- The standard sum uses the ranks of `X_j` and `X_{j+1}` and the jet size of the data. -/
+lemma rowSizeSum_eq_rowSizeSumAt {P : Parameters} (D : Data P) (j : ℕ) :
+    D.rowSizeSum j = rowSizeSumAt (D.n j) (D.n (j + 1)) D.columnCount D.jetSize := by
+  have h_rank : rankAt (fun _ : D.Φ ↦ D.X (j + 1)) = fun _ ↦ D.n (j + 1) :=
+    funext fun _ ↦ D.card_X (j + 1)
+  rw [rowSizeSum, rowSizeSumAt, h_rank]
+
 lemma jetSize_zero {P : Parameters} (D : Data P) : D.jetSize 0 = 0 := by simp [jetSize]
 
 /-- The sum of the jet sizes of the first `n_j` main row lengths, with an allowance of
@@ -104,24 +121,19 @@ lemma sum_range_jetSize_add_eq {P : Parameters} (D : Data P) (τ : D.Φ) (j : �
     ∑ i ∈ range (D.n j), (D.jetSize (D.rowMainLength τ i) + c * D.halfGap ^ 2) =
       D.jetSize (D.columnCount τ 1 + D.weight τ) + (D.k - 1) * D.jetSize (D.weight τ) +
         c * (D.n j * D.halfGap ^ 2) := by
-  have h_mainLength (i : ℕ) :
-      D.rowMainLength τ i =
-        if i = 0 then D.columnCount τ 1 + D.weight τ else if i < D.k then D.weight τ else 0 := by
-    obtain rfl | hi := i.eq_zero_or_pos
-    · simp [rowMainLength, longRowMainLength, shortRowMainLength, D.k_pos]
-    · simp [rowMainLength, shortRowMainLength, hi.ne']
-  have h_main : ∑ i ∈ range (D.n j), D.jetSize (D.rowMainLength τ i) =
-      D.jetSize (D.columnCount τ 1 + D.weight τ) + (D.k - 1) * D.jetSize (D.weight τ) := by
-    simp [h_mainLength, apply_ite D.jetSize, D.jetSize_zero, sum_ite, filter_eq', filter_ne',
-      ← Nat.Ico_zero_eq_range, n]
-  rw [sum_add_distrib, h_main]
-  simp
-  ring
+  simpa only [rowMainLength_eq_rowMainLengthAt, longRowMainLength, shortRowMainLength] using
+    sum_rowMainLengthCost (D.n j) D.k (D.columnCount τ 1) (D.weight τ)
+      D.jetSize c ((D.halfGap : ℝ) ^ 2) D.jetSize_zero D.k_pos (D.k_le_n j)
 
 /-- The cost per slack box in the row estimate, from the factorial and linear terms of the
 jet size at lengths at most `2 * D.a`. -/
 noncomputable def rowSizeBoxCost {P : Parameters} (D : Data P) : ℝ :=
   log ((2 * D.a : ℕ) + 1) + log (D.M / P.bigOmega D.towerExp)
+
+/-- The standard maximum length is `2 * D.a`, with level-to-period ratio `M / Ω`. -/
+lemma rowSizeBoxCost_eq_rowSizeBoxCostAt {P : Parameters} (D : Data P) :
+    D.rowSizeBoxCost = rowSizeBoxCostAt (2 * D.a) (D.M / P.bigOmega D.towerExp) :=
+  rfl
 
 /-- Putting the long row and one short row side by side in row zero costs at most
 `D.rowSizeBoxCost` times the actual short row length at `τ`, in addition to their separate jet
@@ -151,6 +163,12 @@ lemma jetSize_rowMainLength_zero_le {P : Parameters} (D : Data P) (τ : D.Φ) :
 /-- An upper bound for the total cost of slack boxes over the lifts and infinite places. -/
 noncomputable def rowSizeSlack {P : Parameters} (D : Data P) : ℝ :=
   D.m * (D.f * (D.rowSizeBoxCost * (D.natB + D.offWeight + D.n D.m * D.halfGap ^ 2)))
+
+/-- In the standard slack term, `natB + offWeight` bounds the short row at every place. -/
+lemma rowSizeSlack_eq_rowSizeSlackAt {P : Parameters} (D : Data P) :
+    D.rowSizeSlack =
+      rowSizeSlackAt D.m D.f (D.natB + D.offWeight) (D.n D.m) D.halfGap D.rowSizeBoxCost := by
+  simp only [rowSizeSlack, rowSizeSlackAt, Nat.cast_add]
 
 /-- The sum of the sizes of the rows of the chain diagrams is at most the main row-size
 contribution `D.chainSize` plus the cost of their slack boxes. -/

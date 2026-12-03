@@ -117,4 +117,14 @@ lemma doubledColumnParameterAt_block (k t firstRowExcess : ℕ) (liftWeight : �
     rw [Nat.add_mul_div_left _ _ t.succ_pos, Nat.div_eq_of_lt hb, zero_add]
   rw [doubledColumnParameterAt, ite_eq_right h_le.not_gt, h_index, h_mod, h_div]
 
+/-- The long row contributes `a` at a place in the designated set and zero elsewhere. -/
+def firstRowExcessAt {Φ : Type*} [DecidableEq Φ] (places : Finset Φ) (a : ℕ) (τ : Φ) : ℕ :=
+  if τ ∈ places then a else 0
+
+open Finset in
+/-- The branching exponent is the sum of the column weight entries minus the sum
+of the row weight entries, whose rank is one smaller. -/
+def branchingWeightSumDiff (rank : ℕ) (columnWeight rowWeight : ℕ → ℤ) : ℤ :=
+  (∑ p ∈ range rank, columnWeight p) - ∑ p ∈ range (rank - 1), rowWeight p
+
 end New

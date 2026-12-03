@@ -66,8 +66,9 @@ lemma firstRepeatedPrimeClass_spec {K : Type*} [Field K] [NumberField K]
 
 /-- The conditions on each of the two primes `p₀`, `p₁` of admissible data, whose product
 `M = p₀ p₁` is called the principal level: `p` is a prime `≡ 1` modulo `q₂² = P.q₂ s ^ 2` in
-`[b ^ 10, b ^ 11]`, where `b = exp L`. -/
-structure Parameters.IsPrincipalLevelPrime (P : Parameters) (s : ℕ) (L : ℝ) (p : ℕ) : Prop where
+`[b ^ 10, b ^ 11]`, where `b = exp L`. The former name `IsPrincipalLevelPrime` referred to the
+prime as a factor of the principal level. -/
+structure Parameters.IsLevelPrimeInWindow (P : Parameters) (s : ℕ) (L : ℝ) (p : ℕ) : Prop where
   /-- `p` is prime. -/
   prime : p.Prime
   /-- `p ≡ 1` modulo `q₂²`. -/
@@ -77,14 +78,16 @@ structure Parameters.IsPrincipalLevelPrime (P : Parameters) (s : ℕ) (L : ℝ) 
 
 /-- The product `M = p₀ p₁` of the two primes of the principal level lies in `[b ^ 20, b ^ 22]`,
 where `b = exp L`. -/
-lemma Parameters.IsPrincipalLevelPrime.mul_mem_Icc {P : Parameters} {s p₀ p₁ : ℕ} {L : ℝ}
-    (hp₀ : P.IsPrincipalLevelPrime s L p₀) (hp₁ : P.IsPrincipalLevelPrime s L p₁) :
+lemma Parameters.IsLevelPrimeInWindow.mul_mem_Icc {P : Parameters} {s p₀ p₁ : ℕ} {L : ℝ}
+    (hp₀ : P.IsLevelPrimeInWindow s L p₀) (hp₁ : P.IsLevelPrimeInWindow s L p₁) :
     ((p₀ * p₁ : ℕ) : ℝ) ∈ Set.Icc (exp L ^ 20) (exp L ^ 22) :=
   ⟨by grw [Nat.cast_mul, ← hp₀.mem_Icc.1, ← hp₁.mem_Icc.1, ← pow_add],
     by grw [Nat.cast_mul, hp₀.mem_Icc.2, hp₁.mem_Icc.2, ← pow_add]⟩
 
 open scoped Classical in
-/-- The first prime in the specified logarithmic window and congruence class. -/
+/-- The first prime in the specified logarithmic window and congruence class. The search is in
+increasing order up to `⌊exp U⌋₊` and returns zero if there is no match.
+`firstPrimeInLogWindow_spec` gives the conditions on the output when a matching prime exists. -/
 noncomputable def firstPrimeInLogWindow (m : ℕ) (L U : ℝ) : ℕ :=
   ((List.range (⌊exp U⌋₊ + 1)).find? fun n ↦
     decide (n.Prime ∧ n ≡ 1 [MOD m] ∧ L ≤ log n ∧ log n ≤ U)).getD 0
@@ -246,8 +249,8 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
       p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W)) :
     ∃ (p₀ p₁ : ℕ) (α : 𝓞 P.K),
       p₀ ≠ p₁ ∧
-      P.IsPrincipalLevelPrime s L p₀ ∧
-      P.IsPrincipalLevelPrime s L p₁ ∧
+      P.IsLevelPrimeInWindow s L p₀ ∧
+      P.IsLevelPrimeInWindow s L p₁ ∧
       α * star α = p₀ * p₁ := by
   -- one prime from each of the `h + 1` disjoint windows starting at `10 L + 2 i W`
   have h_shift (i : Fin (classNumber P.K + 1)) : 0 ≤ i * W ∧ 2 * i * W + W ≤ L :=
@@ -264,7 +267,7 @@ lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (
   have h_log (i : Fin (classNumber P.K + 1)) :
       log (p i) ∈ Set.Icc (10 * L + 2 * i * W) (10 * L + 2 * i * W + W) :=
     (firstPrimeInLogWindow_spec (h_exists i)).2.2
-  have h_level (i : Fin (classNumber P.K + 1)) : P.IsPrincipalLevelPrime s L (p i) := by
+  have h_level (i : Fin (classNumber P.K + 1)) : P.IsLevelPrimeInWindow s L (p i) := by
     have hp_pos : (0 : ℝ) < p i := mod_cast (hp i).pos
     refine ⟨hp i, h_mod i, ?_⟩
     simp only [Set.mem_Icc, ← exp_nat_mul, ← le_log_iff_exp_le hp_pos, ← log_le_iff_le_exp hp_pos,

@@ -12,6 +12,8 @@ Cuspidal comparison identifies the Hecke multiplicities of the good form spaces.
 
 @[expose] public section
 
+open FiniteGL
+
 namespace New
 
 namespace Data
@@ -22,7 +24,7 @@ variable {P : Parameters} (D : Data P) {s s' : D.RowIndex → ℤˣ}
 
 /-- A family `c` in `D.goodTupleFamilies` consists of a polynomial `c x` over the residue field of
 each chosen place `x`. Above each of the primes `p₀`, `p₁` these polynomials are monic of degree
-`r = card D.RowIndex`, all allowed (`New.IsAllowedPolynomial`), and one of them is primitive. In
+`r = card D.RowIndex`, all allowed (`FiniteGL.IsAllowedPolynomial`), and one of them is primitive. In
 particular, some `c x` is primitive: irreducible, with a root that generates the units of the
 extension of degree `r` of the residue field. -/
 lemma exists_isPrimitivePolynomial
@@ -149,8 +151,8 @@ theorem finrank_goodForm_inf_eigenPart_eq
   let F : Finset (FinPlace D.E × ℕ → ℂ) :=
     ((D.finite_setOf_inf_eigenPart_ne_bot V ⊤).union
       (D.finite_setOf_inf_eigenPart_ne_bot V' ⊤)).toFinset
-  obtain ⟨coordinates, hT⟩ := D.exists_heckeProjection_coordinates q F
-  let T := D.heckeProjection q coordinates
+  obtain ⟨coordinates, hT⟩ := D.exists_heckeSeparatingProduct_coordinates q F
+  let T := D.heckeSeparatingProduct q coordinates
   -- `T` acts as the projection also on the eigenparts outside `F`, as these are zero.
   have h_proj {s : D.RowIndex → ℤˣ} (W : Space D.E D.RowIndex s)
       (hF : ∀ d ∉ F, D.eigenPart W d = ⊥) (d : FinPlace D.E × ℕ → ℂ) :

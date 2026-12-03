@@ -22,7 +22,7 @@ CFG = {
     "grh": ("CMLattice.exponentAtRoot_spec",
             ["CMLattice.norm_disc_eq_one", "CMLattice.norm_a₁_le_one", "CMLattice.expSubst_sub_rescale_mem",
              "CMLattice.exists_rescale_theta_eq_pow_mul_of_mem_quadInt", "CMLattice.insepDegree_piPrime_le",
-             "CMLattice.scaledFormalSeries_spec", "CMLattice.thetaFrobeniusRemainder_spec",
+             "CMLattice.scaledFormalSeries_spec", "CMLattice.thetaRescaleQuotientSubOneDivPrime_spec",
              "CMLattice.expSubst_negLogThetaPart_sub_mem", "CMLattice.exponentCongruenceCoeff_spec",
              "CMLattice.norm_coeff_taylorVia_translatedX_eq_one"]),
     "grh-compact": ("CMLattice.exists_formal_parameter", []),

@@ -2,11 +2,11 @@
 
 | 宣言 | 名前 | 場所 | ① の閉包 | ③ の閉包 |
 |---|---:|---:|---:|---:|
-| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | ThetaFunction.Galois.ConjugateTranslates:197 | ○ | — |
+| ① 第 4 段：平行移動の共役 | `exists_isJetConjugate_translates` | ThetaFunction.Galois.ConjugateTranslates:199 | ○ | — |
 | ③ 正規形を持つこと | `hasNormalForm_jetSeries_atRoot` | ThetaFunction.JetNormalForm:129 | — | ○ |
 | ③ 辞書：(A) = (B)^N × 整な級数（ℂ_p で） | `exists_jetSeries_map_eq_thetaProd_pow_mul` | ThetaFunction.JetNormalForm:23 | — | ○ |
-| ③ 多変数の正規形 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:358 | — | ○ |
-| ③ 真空の展開 | `isVacuumExpansion_of_fourierRepresentatives` | ThetaFunction.Bridge.StandardDataProducts:448 | — | ○ |
+| ③ 多変数の正規形 | `hasNormalForm_atRoot` | ThetaFunction.ThetaProducts.NormalForm:374 | — | ○ |
+| ③ 真空の展開 | `isVacuumExpansion_of_fourierRepresentatives` | ThetaFunction.Bridge.StandardDataProducts:453 | — | ○ |
 | ① テータ積のベクトルがある：(A) = (B)（ℂ で、一つのベクトル） | `exists_isThetaProduct` | ThetaFunction.SpaceTheta.CyclotomicThetaProduct:199 | ○ | 定義を通る道だけ |
 | θ° の尺度（choose） | `vacuumBoundConst_spec` | ThetaFunction.SpaceTheta.VacuumData:148 | 定義を通る道だけ | 定義を通る道だけ |
 | CM の主定理（Lib） | `exists_complexMultiplicationData` | CM.ChowlaSelberg:385 | ○ | — |

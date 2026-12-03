@@ -149,14 +149,19 @@ theorem periodLift_injective : Function.Injective (periodLift (bases := bases) j
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦
     eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases := bases) y fun i ζ ↦ ?_
   -- Test `Θ° y = 0` against the tuple that is `ζ` in the copy `i` and zero elsewhere.
-  let η : FormTuple j := .toLp 2 fun b : ChoiceIndex j × D.SecondFactorClasses ↦
-    if b.1 = i then ζ b.2 else 0
+  let η : FormTuple j := .toLp 2 (Function.uncurry (Pi.single i ζ))
+  have hη (i' : ChoiceIndex j) (c : D.SecondFactorClasses) :
+      η (i', c) = if i' = i then ζ c else 0 :=
+    formTuple_toLp_single_apply j i i' ζ c
   have h_test := inner_periodLift (bases := bases) j L hL h_series y η
   -- The copies other than `i` contribute nothing.
   rw [hy, inner_zero_right, Fintype.sum_eq_single i fun i' hi' ↦ by
-    simp [η, hi', thetaKernelPairing, ← modKernelBilin_apply]] at h_test
+    have h_zero : (fun c : D.SecondFactorClasses ↦ η (i', c)) = 0 := by
+      funext c
+      simp [hη, hi']
+    simp [h_zero, thetaKernelPairing_zero]] at h_test
   -- What is left is `c°_i` times the integral to be shown `0`.
-  simpa [η, glueFactor_ne_zero] using h_test.symm
+  simpa [hη, glueFactor_ne_zero] using h_test.symm
 
 include hL h_series in
 /-- The number `c ϑ` is not `0`, since `Θ° = periodLift j` is injective and there is a

@@ -10,6 +10,8 @@ The finite adelic matrix actions, local orbit calculations, and translated block
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 namespace New

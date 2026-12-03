@@ -56,6 +56,8 @@ Known; see `Lib.Adelic.Witt.IwasawaDecomposition` and `Lib.Weil.MixedModel.ZeroT
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 /-! ## Hyperbolic space; matrices orthonormal at infinity and integral -/

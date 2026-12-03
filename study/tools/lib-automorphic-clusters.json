@@ -14,7 +14,7 @@
  "L13 双対対とテータ核（広い・交換・下界）": ["Lib.Weil.DualPair","Lib.Weil.MixedModel","Lib.Weil.DualPairIntegrals"],
  "L14 テータ持ち上げ・シーソー・ラリス（下界・ThetaLift）": ["Lib.Weil.Lift","Lib.Weil.Seesaw","Lib.Weil.CompactLift","Lib.Weil.HolomorphicTheta","Lib.Weil.Unramified.HeckeTransfer","Lib.DiscreteSeries.Holomorphic","Lib.SiegelWeil.Formula","Lib.SiegelWeil.RallisInner","Lib.SiegelWeil.UnramifiedSeries","Lib.SiegelWeil.LatticeNeighbours"],
  "L15 ベッセル周期と次数つき格子（上界・PoincareMap・EdgePairs）": ["Lib.Weil.Periods"],
- "L16 交換だけ": ["Lib.SiegelWeil.Tower","Lib.SiegelWeil.SingularForms","Lib.SiegelWeil.LineParabolics","Lib.SiegelWeil.Formula.StrongApproximation","Lib.Weil.LineSlices","Lib.Weil.TameGaussSum"],
- "L17 ポアンカレ写像だけ": ["Lib.DiscreteSeries.Bessel","Lib.DiscreteSeries.Bruhat","Lib.DiscreteSeries.ArchimedeanCells","Lib.SiegelWeil.OneVector","Lib.SiegelWeil.Mass","Lib.Adelic.Reduction.LatticeCovolumes"],
+ "L16 交換だけ": ["KeyTheorems.Exchange.SiegelWeil.Tower","KeyTheorems.Exchange.SiegelWeil.SingularForms","KeyTheorems.Exchange.SiegelWeil.LineParabolics","KeyTheorems.Exchange.SiegelWeil.Formula.StrongApproximation","KeyTheorems.Exchange.Weil.LineSlices","KeyTheorems.Exchange.Weil.TameGaussSum"],
+ "L17 ポアンカレ写像だけ": ["KeyTheorems.PoincareMap.DiscreteSeries.Bessel","KeyTheorems.PoincareMap.DiscreteSeries.Bruhat","KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells","KeyTheorems.PoincareMap.SiegelWeil.OneVector","KeyTheorems.PoincareMap.SiegelWeil.Mass","KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes"],
  "L18 テータ関数と jet だけ": ["Lib.CM","Lib.Weil.ThetaExpansions","Lib.Weil.DualPair.GaloisLaw","Lib.Weil.Construction.AlgebraicMultiplier","Lib.Weil.Construction.TightFrames","Lib.Weil.Construction.RealThetaFunctions"]
 }

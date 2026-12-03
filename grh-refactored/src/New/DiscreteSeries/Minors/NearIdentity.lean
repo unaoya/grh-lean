@@ -9,8 +9,8 @@ public import New.DiscreteSeries.Minors.SecondOrder
 Estimates for one principal minor `det_S`, in terms of the blocks that cross the set `S` of indices,
 that is, the entries `(i, j)` with exactly one of `i`, `j` in `S`: its size on a unitary matrix
 (`norm_principalMinor_sq_le_exp`), and its form on `kᴴ ĝ k` for `k` unitary and block diagonal and
-`ĝ = reducedExp ε o Z` for a small `Z` in the Lie algebra of `U(J)`, with `o` injective and
-`o i < o j` whenever `i ∈ S` and `j ∉ S` (`principalMinor_conj_reducedExp_eq_cexp`): up to an
+`ĝ = triangularCorrectedExp ε o Z` for a small `Z` in the Lie algebra of `U(J)`, with `o` injective and
+`o i < o j` whenever `i ∈ S` and `j ∉ S` (`principalMinor_conj_triangularCorrectedExp_eq_cexp`): up to an
 error, `exp (tr P Z + ‖[P, Z]‖² / 4)`, where `P` is the projection to `S` and `‖[P, Z]‖` is the norm
 of the two blocks of `Z` that cross `S`. A third estimate for one minor is
 `det_one_add_proj_mul_eq_exp` in `New.DiscreteSeries.Minors.SecondOrder`.
@@ -18,7 +18,7 @@ of the two blocks of `Z` that cross `S`. A third estimate for one minor is
 The matrix `ĝ` differs from `exp Z` by unipotent factors. Block diagonal triangular factors multiply
 Flensted-Jensen's coefficient by a character of their diagonal if the matrices involved are
 accretive (`flenstedJensen_triangular_mul_mul_triangular`), so for small `Z` the coefficient is the
-same at `ĝ` and at `exp Z` (`flenstedJensen_reducedExp`).
+same at `ĝ` and at `exp Z` (`flenstedJensen_triangularCorrectedExp`).
 
 All norms of matrices are Frobenius norms, and `ε : n → ℤˣ` is a vector of signs. Notation:
 * `principalMinor X p`, `coordProj p`: the principal minor `det_S X` and the diagonal projection for
@@ -191,17 +191,19 @@ lemma diagChar_exp_neg_lowerMask (ε : n → ℤˣ) (o w : n → ℤ) (Z : Matri
 
 /-- The matrix `ĝ = exp (-u) exp Z exp (-v)`, where `u = lowerMask ε (-o) Z` and
 `v = lowerMask ε o Z` are the strictly lower and strictly upper triangular parts, in the order of
-decreasing `o`, of the block diagonal (compact) part of `Z` for the signs `ε`. -/
-noncomputable def reducedExp (ε : n → ℤˣ) (o : n → ℤ) (Z : Matrix n n ℂ) : Matrix n n ℂ :=
+decreasing `o`, of the block diagonal (compact) part of `Z` for the signs `ε`.
+The former name `reducedExp` referred to these triangular corrections. -/
+noncomputable def triangularCorrectedExp (ε : n → ℤˣ) (o : n → ℤ)
+    (Z : Matrix n n ℂ) : Matrix n n ℂ :=
   NormedSpace.exp (-lowerMask ε (-o) Z) * NormedSpace.exp Z * NormedSpace.exp (-lowerMask ε o Z)
 
-/-- Let `ĝ = reducedExp ε o Z = exp (-u) exp Z exp (-v)`, where `u = lowerMask ε (-o) Z` and
+/-- Let `ĝ = triangularCorrectedExp ε o Z = exp (-u) exp Z exp (-v)`, where `u = lowerMask ε (-o) Z` and
 `v = lowerMask ε o Z` keep the entries of `Z` at equal signs that are strictly triangular in the
 one or the other direction for the order `o`. Then `det ĝ = exp (tr Z)`, as `u` and `v` have trace
 `0`. -/
-lemma det_reducedExp : (reducedExp ε o Z).det = cexp Z.trace := by
+lemma det_triangularCorrectedExp : (triangularCorrectedExp ε o Z).det = cexp Z.trace := by
   have trace_zero (c : n → ℤ) : (-lowerMask ε c Z).trace = 0 := by simp [trace]
-  simp only [reducedExp, det_mul, det_exp, trace_zero, exp_zero, one_mul, mul_one]
+  simp only [triangularCorrectedExp, det_mul, det_exp, trace_zero, exp_zero, one_mul, mul_one]
 
 /-- If `X` and `Y` are within `ρ` and `σ` of the identity in the Frobenius norm, then their product
 is within `ρ σ + ρ + σ` of it. -/
@@ -220,12 +222,12 @@ unitary block diagonal matrices `k`, divided by the integral of `|m_Λ k|²`. He
 product of principal minors `weightMinors w`, `Λ` is the highest weight of the lowest `K`-type, `ρ`
 is the half sum of the roots positive for `l`, and the argument `1` is the matrix `g` in the general
 numerator `m_Λ (g k) conj (m_Λ k)`. This coefficient takes the same value at `z = exp Z` and at
-`z = reducedExp ε l Z = exp (-u) exp Z exp (-v)`. Here `u = lowerMask ε (-l) Z` keeps the entries
+`z = triangularCorrectedExp ε l Z = exp (-u) exp Z exp (-v)`. Here `u = lowerMask ε (-l) Z` keeps the entries
 `(i, j)` of `Z` with `ε i = ε j` and `l i < l j`, and `v = lowerMask ε l Z` keeps those with
 `ε i = ε j` and `l j < l i`. -/
-lemma flenstedJensen_reducedExp {ε : n → ℤˣ} {Z : Matrix n n ℂ} {h : ℕ} {l : HCParam ε}
+lemma flenstedJensen_triangularCorrectedExp {ε : n → ℤˣ} {Z : Matrix n n ℂ} {h : ℕ} {l : HCParam ε}
     (hl : l.HasGap h) (hZ : ‖Z‖ ≤ 1 / 20) :
-    l.flenstedJensen 1 (reducedExp ε l Z) = l.flenstedJensen 1 (NormedSpace.exp Z) := by
+    l.flenstedJensen 1 (triangularCorrectedExp ε l Z) = l.flenstedJensen 1 (NormedSpace.exp Z) := by
   -- The matrices `exp Z` and `b' * exp Z * b` are near `1`, hence accretive.
   have near {A : Matrix n n ℂ} (hA : ‖A‖ ≤ ‖Z‖) : ‖NormedSpace.exp A - 1‖ ≤ 1 / 10 :=
     calc ‖NormedSpace.exp A - 1‖ ≤ 2 * ‖A‖ := norm_exp_sub_one_le (by linarith)
@@ -249,7 +251,7 @@ lemma flenstedJensen_reducedExp {ε : n → ℤˣ} {Z : Matrix n n ℂ} {h : ℕ
   have hb_mem : b ∈ blockDiagAlg ε := exp_neg_lowerMask_mem_blockDiagAlg ε l Z
   have hb_tri : IsBorelMatrix (-l) b := isBorelMatrix_exp_neg_lowerMask ε l Z
   have hb_char : diagChar l.lowestKType b = 1 := diagChar_exp_neg_lowerMask ε l l.lowestKType Z
-  rw [reducedExp, flenstedJensen_triangular_mul_mul_triangular hl hb'_mem hb'_tri hb_mem hb_tri
+  rw [triangularCorrectedExp, flenstedJensen_triangular_mul_mul_triangular hl hb'_mem hb'_tri hb_mem hb_tri
     (accretive (near_exp.trans (by norm_num))) (accretive near_both), hb'_char, hb_char, one_mul,
     one_mul]
 
@@ -554,7 +556,7 @@ lemma principalMinor_conj_eq_det (hk : kᴴ * k = 1) :
   linear_combination (norm := noncomm_ring) coordProj p * hk
 
 /-- For `δ, κ, ζ ≥ 0` and `ζ ≤ x + κ`, the error terms of
-`principalMinor_conj_reducedExp_eq_cexp` satisfy `δ κ² + 18 δ κ ζ + 10⁴ δ ζ² ≤ 10⁵ δ (x² +
+`principalMinor_conj_triangularCorrectedExp_eq_cexp` satisfy `δ κ² + 18 δ κ ζ + 10⁴ δ ζ² ≤ 10⁵ δ (x² +
 κ²)`. -/
 private lemma mul_sq_add_add_le_mul_sq_add_sq {x κ : ℝ} (hδ : 0 ≤ δ) (hκ : 0 ≤ κ) (hζ : 0 ≤ ζ)
     (hζ_le : ζ ≤ x + κ) :
@@ -566,7 +568,11 @@ private lemma mul_sq_add_add_le_mul_sq_add_sq {x κ : ℝ} (hδ : 0 ≤ δ) (hκ
           mul_nonneg hδ (sq_nonneg κ)]
 
 /-- Explicit remainder of the logarithm of a conjugated principal minor.
-It collects the change in the linear and quadratic terms and the higher-order remainder. -/
+Put `P = coordProj p`, `Q = k * P * kᴴ`, `A₁ = -lowerMask ε (-o) Z`, and
+`A₃ = -lowerMask ε o Z`. The remainder is the sum of the linear change
+`tr (Q * (A₁ + Z + A₃)) - tr (P * Z)`, the quadratic change
+`crossTraceSum Q A₁ Z A₃ - crossTraceSum P A₁ Z A₃`, and the higher-order term
+`logMinorRemainder Q A₁ Z A₃`. -/
 noncomputable def principalMinorRemainder (ε : n → ℤˣ) (o : n → ℤ) (p : n → Prop)
     [DecidablePred p] (Z k : Matrix n n ℂ) : ℂ :=
   let P := coordProj p
@@ -581,15 +587,15 @@ noncomputable def principalMinorRemainder (ε : n → ℤˣ) (o : n → ℤ) (p 
 on the other indices, and let `P = coordProj p` be the coordinate projection onto `S`. Let `Z` lie
 in the Lie algebra of `U(J)`, where `J = signMatrix ε` is the diagonal matrix of the signs `ε`, with
 `‖Z‖ ≤ δ ≤ 1 / 20`, and let `k` be unitary and block diagonal for the signs `ε`. Then the principal
-minor on `S` of `kᴴ ĝ k`, where `ĝ = reducedExp ε o Z = exp (-u) exp Z exp (-v)` for the two
+minor on `S` of `kᴴ ĝ k`, where `ĝ = triangularCorrectedExp ε o Z = exp (-u) exp Z exp (-v)` for the two
 strictly triangular parts `u`, `v` of `Z` inside the blocks of `ε`, is
 `exp (tr (P Z) + ‖[P, Z]‖² / 4 + r)` with `‖r‖ ≤ 10⁵ δ (‖[P, Z]‖² + ‖[P, k]‖²)`. -/
-theorem principalMinor_conj_reducedExp_eq_cexp (ho : o.Injective)
+theorem principalMinor_conj_triangularCorrectedExp_eq_cexp (ho : o.Injective)
     (ho_lt : ∀ i j : n, p i → ¬p j → o i < o j)
     (hZ : Z ∈ unitaryLie (signMatrix ε)) (hδ : δ ≤ 1 / 20) (hZ_le : ‖Z‖ ≤ δ) (hk : kᴴ * k = 1)
     (hk_mem : k ∈ blockDiagAlg ε) :
     let r := principalMinorRemainder ε o p Z k
-    principalMinor (kᴴ * reducedExp ε o Z * k) p =
+    principalMinor (kᴴ * triangularCorrectedExp ε o Z * k) p =
         cexp ((coordProj p * Z).trace + (‖⁅coordProj p, Z⁆‖ ^ 2 / 4 : ℝ) + r) ∧
       ‖r‖ ≤ 10 ^ 5 * δ * (‖⁅coordProj p, Z⁆‖ ^ 2 + ‖⁅coordProj p, k⁆‖ ^ 2) := by
   -- The minor is the determinant in `det_one_add_proj_mul_eq_exp` for the three exponents
@@ -634,7 +640,7 @@ theorem principalMinor_conj_reducedExp_eq_cexp (ho : o.Injective)
   rw [show principalMinorRemainder ε o p Z k =
     ((Q * (A₁ + Z + A₃)).trace - (P * Z).trace) + (second Q - second P) + rest from rfl]
   constructor
-  · rw [principalMinor_conj_eq_det hk, reducedExp, det_eq, ← second_eq]
+  · rw [principalMinor_conj_eq_det hk, triangularCorrectedExp, det_eq, ← second_eq]
     congr 1
     ring
   · calc ‖((Q * (A₁ + Z + A₃)).trace - (P * Z).trace) + (second Q - second P) + rest‖

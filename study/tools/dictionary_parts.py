@@ -27,11 +27,11 @@ PARTS = collections.OrderedDict([
     ("D フレームの存在（p と素な長さ）", ("(c) と前提：長さが p と素なタイトなフレーム",
         ["New.Parameters.isTightFrame_sumElim_inv_pow_orbit"])),
     ("E 分解の整数性", ("(c) 恒等の分解 u_j が p の上で整",
-        ["New.Parameters.finiteImage_resolutionVectors_mem", "New.IsTightFrame.isResolution"])),
+        ["New.Parameters.finiteImage_singleCoordDivVector_mem", "New.IsTightFrame.isResolution"])),
     ("F つなぎ", ("有理点への置き換え、周期への写り、thetaMultiples への所属",
         ["New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter",
          "New.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice",
-         "New.Parameters.mem_thetaMultiples_of_jetSeries_eq_prod",
+         "New.Parameters.mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod",
          "New.Parameters.finHeisenbergOp_rho_eq_smul"])),
 ])
 

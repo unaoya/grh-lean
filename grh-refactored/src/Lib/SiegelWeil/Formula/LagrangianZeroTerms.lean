@@ -52,6 +52,8 @@ Known; see `Lib.SiegelWeil.Formula.WeilRange` for sources.
 
 @[expose] public section
 
+open PoincareMap
+
 noncomputable section
 
 /-!

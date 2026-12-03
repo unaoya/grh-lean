@@ -52,6 +52,8 @@ for decay, Kudla, Rallis, A regularized Siegel-Weil formula: the first term iden
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

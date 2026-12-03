@@ -2,7 +2,7 @@ module
 
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
 public import New.ThetaLift.LowerRow.TargetLattice
-public import New.ProductFormula.ProductFormula
+public import NumberTheory.ProductFormula.ProductFormula
 
 /-!
 # Volume and injectivity for the target lattice

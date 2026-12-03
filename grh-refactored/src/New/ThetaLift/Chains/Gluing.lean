@@ -18,6 +18,8 @@ sum in terms of residue data.
 
 @[expose] public section
 
+open Exchange
+
 noncomputable section
 
 namespace New

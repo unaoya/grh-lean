@@ -52,16 +52,6 @@ lemma smoothNeighborhoodMap_spec {X : Type} [NormedAddCommGroup X] [NormedSpace 
   · filter_upwards [b.eventuallyEq_one] with x hx
     simp [hx]
 
-/-- For every neighbourhood `N` of `x₀` in a finite-dimensional real normed space there is a
-smooth map of the whole space into `N` that is the identity near `x₀`. -/
-lemma exists_contDiff_mem_eventually_eq_self {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [FiniteDimensional ℝ X] {x₀ : X} {N : Set X} (hN : N ∈ nhds x₀) :
-    ∃ ρ : X → X, ContDiff ℝ ∞ ρ ∧ (∀ x : X, ρ x ∈ N) ∧ ∀ᶠ x : X in nhds x₀, ρ x = x := by
-  obtain ⟨r, hr, h_ball⟩ := Metric.mem_nhds_iff.1 hN
-  let b : ContDiffBump x₀ := ⟨r / 2, r, half_pos hr, half_lt_self hr⟩
-  obtain ⟨h_smooth, h_mem, h_eq⟩ := smoothNeighborhoodMap_spec b
-  exact ⟨smoothNeighborhoodMap b, h_smooth, fun x ↦ h_ball (h_mem x), h_eq⟩
-
 /-- The nonzero parameter of the reflection carrying an isotropic vector to a nearby vector. -/
 noncomputable def isotropicParameter (J : Matrix m m ℂ) (y x : m → ℂ) : ℂ :=
   star x ⬝ᵥ J *ᵥ x / 2 - star x ⬝ᵥ J *ᵥ y

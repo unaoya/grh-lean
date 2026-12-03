@@ -38,7 +38,7 @@ public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.General.FiniteGL.Shintani.LabelCharacters
+public import Representations.FiniteGL.Shintani.LabelCharacters
 public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelN.MatrixReduction
 public import Lib.General.LinearAlgebra.TensorChains
@@ -60,6 +60,8 @@ Index choices, carrier forms, and character data used in the lower-bound compari
 -/
 
 @[expose] public section
+
+open Exchange
 
 noncomputable section
 
@@ -128,7 +130,8 @@ abbrev CarrierIndex : Type := Fin (2 * D.m) ⊕ Fin D.m
 /-- The index set, with 6m + 1 elements, of the definite space W♭ = I_{6m+1}. -/
 abbrev FlatIndex : Type := Fin (6 * D.m + 1)
 
-/-- The index set of V°: the r indices of W_j and t − 9m − 1 − r further ones. -/
+/-- The indices of `V°` are `D.RowIndex ⊕ Fin (D.t - 9 * D.m - 1 - D.r)`.
+The subtractions in the size of the second block are in `ℕ`. -/
 abbrev SecondFactorIndex : Type := D.RowIndex ⊕ Fin (D.t - 9 * D.m - 1 - D.r)
 
 /-- The set of classes of U(V°) at principal level ϖ²: double cosets of U(V°)(𝔸_f) by the
@@ -204,8 +207,8 @@ part of `D.chiM`. -/
 lemma twistedChiMPow_hasWeight : (twistedChiMPow ϑ j).HasWeight 0 (D.liftTamePart ϑ j) := by
   simpa [twistedChiMPow, liftTamePart] using (D.chiM_hasWeight.zpow j).mul ϑ.hasWeight
 
-/-- The index set of the padding I_j⁻ ⊕ I_{3m−j} of W_j: a block of j elements and a block of
-2m + (m − j) elements. -/
+/-- The padding indices of `W_j` are `Fin j ⊕ Fin (2 * D.m + (D.m - j))`.
+The first block has sign `-1` and the second has sign `+1`. The difference `D.m - j` is in `ℕ`. -/
 abbrev PadIndex : Type := Fin j ⊕ Fin (2 * D.m + (D.m - j))
 
 /-- The index set of V″ and of W′: the r indices of W_j, the padding `New.Data.PadIndex` and the
@@ -255,7 +258,11 @@ def paddedMinorProd :
         variableMinor τ (posRowIndex j h) inl ^ (untwistedDescentPair j).colsPlus τ h
 
 /-- The natural number j + ⌊(t + k − 1)/2⌋, the exponent of υ in `New.Data.firstFactorChar`. -/
-abbrev firstFactorCharExp : ℕ := j + (D.t + D.k - 1) / 2
+def firstFactorCharExp : ℕ := j + (D.t + D.k - 1) / 2
+
+/-- The exponent is the lift index plus the natural-number half of `t + k - 1`. -/
+lemma firstFactorCharExp_eq : firstFactorCharExp j = j + (D.t + D.k - 1) / 2 :=
+  rfl
 
 /-- The character μ♭·υ^{m + j + ⌊(t+k−1)/2⌋ − jΔ} of [U(1)]. Here μ♭ = `D.chiZero` is a fixed
 character of weight −κ_0 = `-D.liftWeight 0` and trivial tame part, υ = `upsilonU1` has weight 1,
@@ -280,7 +287,19 @@ lemma carrierChar_hasWeight :
 
 /-- The character ν″ = μ_j⁰ϑ·υ^{j + ⌊(t+k−1)/2⌋} of [U(1)], with μ_j⁰ϑ = `New.Data.liftChar` the
 character of the j-th lift. -/
-abbrev firstFactorChar : AutChar D.E := D.liftChar ϑ j * upsilonU1 ^ firstFactorCharExp j
+def firstFactorChar : AutChar D.E := D.liftChar ϑ j * upsilonU1 ^ firstFactorCharExp j
+
+/-- The first-factor character is the lift character times the indicated power of the
+splitting character. -/
+lemma firstFactorChar_eq : firstFactorChar ϑ j = D.liftChar ϑ j * upsilonU1 ^ firstFactorCharExp j :=
+  rfl
+
+/-- The splitting character contributes `firstFactorCharExp` to the weight and has trivial tame
+part, so the tame part of the first-factor character is that of the lift. -/
+instance firstFactorChar_hasWeight :
+    (firstFactorChar ϑ j).HasWeight (fun τ : D.Φ ↦ firstFactorCharExp j + -D.liftWeight j τ)
+      (D.liftTamePart ϑ j) :=
+  D.hasWeight_liftChar.mul_upsilonU1_pow _
 
 /-- The choices: pairs of a 3m × rk V″ matrix Λ modulo ϖ² and an element of `New.Data.RowChoice`,
 which is a class at level ϖ² of U(W♭) with selections of rows. -/
@@ -353,7 +372,15 @@ lemma New.Data.card_detIndex_add_firstFactorCharExp {P : Parameters} {D : Data P
   have h_half : (D.t + D.k - 1) / 2 = (D.t + 1) / 2 + D.k / 2 - 1 := by grind
   zify [h_card]
   rw [Finset.sum_congr rfl h_diff, Finset.sum_range_sub', h_first, h_last]
-  grind [reducedHalfGap]
+  grind [reducedHalfGap, firstFactorCharExp_eq]
+
+/-- At each infinite place, the first-factor character has weight minus the number of
+determinant factors contributed by the positive columns. -/
+lemma New.Data.firstFactorChar_weight_eq_neg_card_detIndex {P : Parameters} {D : Data P}
+    (j : D.LiftIndex) (τ : D.Φ) :
+    (firstFactorCharExp j : ℤ) - D.liftWeight j τ = -(Fintype.card (DetIndex j τ) : ℤ) := by
+  have h := card_detIndex_add_firstFactorCharExp j τ
+  omega
 
 namespace New.Data
 
@@ -370,8 +397,13 @@ open Fintype Int
 
 variable {P : Parameters} (D : Data P)
 
-/-- The natural number n_* = 2ft³, where f is the number of infinite places of E and t = 5r. -/
-abbrev nStar : ℕ := D.f * (2 * D.t ^ 3)
+/-- The exponent parameter is `n_* = 2 * D.f * D.t ^ 3`, where `D.f` counts the infinite places of
+`D.E` and `D.t = 5 * D.r`. -/
+def nStar : ℕ := D.f * (2 * D.t ^ 3)
+
+/-- The separation exponent is twice the cube of the rank bound for each infinite place. -/
+lemma nStar_eq : nStar D = D.f * (2 * D.t ^ 3) :=
+  rfl
 
 /-- The gap `300 * nStar D` separating the positive and negative blocks of holomorphic weights
 in the kernel separation argument. -/
@@ -381,10 +413,20 @@ abbrev holomorphicKernelGap : ℕ := 300 * nStar D
 weights `D.liftWeight j`. -/
 lemma two_mul_r_le_b : 2 * D.r ≤ D.b := D.le_of_hasLogBound
 
-/-- The number `300 n_* + t`, with `n_* = nStar D = 2 f t ^ 3`, is at most `D.halfGap = r ^ 8`. -/
-lemma mul_nStar_add_t_le_halfGap : D.holomorphicKernelGap + D.t ≤ D.halfGap := D.nat_le_of_hasLogBound
+/-- The column bound `D.t` and the required separation `D.holomorphicKernelGap` fit inside
+`D.halfGap = D.r ^ 8`. The same inequality supplies the gap for the two carrier kernel weights. -/
+lemma mul_nStar_add_t_le_halfGap : D.holomorphicKernelGap + D.t ≤ D.halfGap := by
+  rw [holomorphicKernelGap, nStar_eq]
+  exact D.nat_le_of_hasLogBound
 
-lemma nStar_pos : 0 < nStar D := D.nat_le_of_hasLogBound
+/-- The separation exponent is positive. -/
+lemma nStar_pos : 0 < nStar D := by
+  rw [nStar_eq]
+  exact D.nat_le_of_hasLogBound
+
+/-- The gap between the two sign blocks is at least one. -/
+lemma one_le_holomorphicKernelGap : 1 ≤ D.holomorphicKernelGap :=
+  Nat.mul_pos (by decide) D.nStar_pos
 
 /-- The staircase weight at a column `c` of sign `s c = 1`. The staircase has `k η i` minors of
 size `i` and sign `η`, the number `o c` is the place of `c` among the columns of its sign, and `γ`
@@ -446,7 +488,8 @@ variable (D) in
 lemma six_mul_r_le_n : 6 * D.r ≤ D.n D.m := D.nat_le_of_hasLogBound
 
 variable (D) in
-/-- The rank `k` of the source exceeds `100 m + 9`. -/
+/-- The size assumptions give `100 * D.m + 9 < D.k`. Together with `D.r + 1 = D.k + D.m`,
+this bounds the ranks of the padded factors and verifies their indexing in `hasColumnsBelow_colsPlus`. -/
 lemma hundred_mul_m_add_nine_lt_k : 100 * D.m + 9 < D.k := D.nat_lt_of_hasLogBound
 
 variable (D) in
@@ -466,7 +509,7 @@ lemma two_mul_card_detIndex_add_le :
   have le_liftWeight :
       card (DetIndex j τ) + card (FirstFactorIndex j) + D.m ≤ D.liftWeight j τ := by
     rw [← card_detIndex_add_firstFactorCharExp j τ, card_firstFactorIndex]
-    grind
+    grind [firstFactorCharExp_eq]
   grw [le_liftWeight]
   grind [liftWeight_le_two_mul_b]
 
@@ -509,7 +552,7 @@ lemma conjHolomorphicWeight_eq_add_kernelWeight {P : Parameters} {D : Data P} (j
         (by grind)
     simp only [staircaseWeight_of_eq_one pos, kernelWeight_of_eq_one j τ pos,
       Pi.single_eq_same, ite_true, h_sum, card_eq]
-    grind
+    grind [firstFactorCharExp_eq]
   · have card_small : card D.SecondFactorIndex = D.t - 9 * D.m - 1 := by
       grind [card_sum, card_fin, card_rowIndex]
     have cols_zero (x : ℕ) (hx : card D.SecondFactorIndex ≤ x) : O.colsMinus τ x = 0 := by
@@ -520,7 +563,7 @@ lemma conjHolomorphicWeight_eq_add_kernelWeight {P : Parameters} {D : Data P} (j
     simp only [staircaseWeight_of_eq_neg_one neg, kernelWeight_of_eq_neg_one j τ neg, ← hO, h_sum,
       Pi.single_eq_of_ne (units_ne_neg_self 1).symm, ite_eq_right (units_ne_neg_self 1).symm,
       card_eq, Pi.zero_apply, Finset.sum_const]
-    grind [card_firstFactorIndex j]
+    grind [card_firstFactorIndex j, firstFactorCharExp_eq]
 
 /-- At a basis vector `c` of `W_j` of sign `+1`, the weight `conjHolomorphicWeight j τ` is the
 integer `κ_j - firstFactorCharExp j + j - ⌊m / 2⌋` minus the number of columns of the partition `μ⁺`
@@ -549,9 +592,9 @@ lemma conjHolomorphicWeight_of_eq_neg_one {c : D.RowIndex} (hc : D.signsW j c = 
 over `x` strictly between `(untwistedDescentPair j).numbering c` and the cardinality of
 `SecondFactorIndex`. It is at least `300 * nStar D`. -/
 lemma mul_nStar_le_sum_colsMinus {c : D.RowIndex} (hc : D.signsW j c = -1) :
-    300 * nStar D ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering c) (card D.SecondFactorIndex),
+    D.holomorphicKernelGap ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering c) (card D.SecondFactorIndex),
       (untwistedDescentPair j).colsMinus τ x := by
-  calc 300 * nStar D ≤ (untwistedDescentPair j).colsMinus τ (D.m - j) := by
+  calc D.holomorphicKernelGap ≤ (untwistedDescentPair j).colsMinus τ (D.m - j) := by
         grind [descentPair, D.mul_nStar_add_t_le_halfGap]
     _ ≤ _ := Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) <| by
         grind [descentPair, signsW, units_ne_neg_self, card_sum, card_fin]
@@ -610,8 +653,7 @@ lemma isKDominant_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.Lif
 every entry at an index of sign `+1` by at least `300 * nStar D`. -/
 lemma hasHolGap_kernelWeight : HasHolGap (D.signsW j) (kernelWeight j τ) D.holomorphicKernelGap := by
   intro a b pos neg
-  dsimp only [holomorphicKernelGap]
-  have sum_ge : (300 * nStar D : ℤ) ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering b)
+  have sum_ge : (D.holomorphicKernelGap : ℤ) ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering b)
       (card D.SecondFactorIndex), ((untwistedDescentPair j).colsMinus τ x : ℤ) :=
     mod_cast mul_nStar_le_sum_colsMinus j τ neg
   rw [kernelWeight_of_eq_one j τ pos, kernelWeight_of_eq_neg_one j τ neg]
@@ -624,8 +666,7 @@ lemma hasHolGap_conjHolomorphicWeight {P : Parameters} {D : Data P} (j : D.LiftI
     HasHolGap (D.signsW j) (conjHolomorphicWeight j τ) D.holomorphicKernelGap := by
   -- `conjHolomorphicWeight - kernelWeight` is larger at negative than at positive vectors.
   intro a b pos neg
-  dsimp only [holomorphicKernelGap]
-  have kernel_gap : kernelWeight j τ a + (300 * nStar D : ℕ) ≤ kernelWeight j τ b :=
+  have kernel_gap : kernelWeight j τ a + D.holomorphicKernelGap ≤ kernelWeight j τ b :=
     hasHolGap_kernelWeight j τ a b pos neg
   have sum_nonneg : 0 ≤ ∑ x ∈ .Ioo ((untwistedDescentPair j).numbering a)
       (card (FirstFactorIndex j)), ((untwistedDescentPair j).colsPlus τ x : ℤ) := by positivity

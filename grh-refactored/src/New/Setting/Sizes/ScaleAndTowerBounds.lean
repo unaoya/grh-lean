@@ -48,8 +48,8 @@ lemma m_pow_eq_two_pow_towerExp : D.m ^ 22 = 2 ^ D.towerExp := by
   exact congrArg (· ^ 22) D.binaryPowerIndex_spec.1
 
 /-- The number `m` of successive theta lifts of admissible data, a power of `2`, satisfies
-`m ^ 594 ≤ 2 ^ l₀`. Here `s = D.towerExp` is the exponent with `m ^ 22 = 2 ^ s`, and `l₀ = l₀ s` is
-the least power of `3` above `27 s`. -/
+`m ^ 594 ≤ 2 ^ l₀`. The exponent `594 = 22 * 27` combines `m ^ 22 = 2 ^ s`, where
+`s = D.towerExp`, with the bound `27 * s < l₀ s` from the definition of `l₀`. -/
 lemma m_pow_le_two_pow_l₀ : D.m ^ 594 ≤ 2 ^ l₀ D.towerExp :=
   calc D.m ^ 594 = (D.m ^ 22) ^ 27 := by rw [← pow_mul]
     _ = 2 ^ (27 * D.towerExp) := by rw [m_pow_eq_two_pow_towerExp, ← pow_mul, mul_comm]

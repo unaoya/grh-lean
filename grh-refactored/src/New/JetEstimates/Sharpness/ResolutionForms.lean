@@ -10,10 +10,9 @@ public import New.ThetaFunction.SpaceTheta.ResolutionProducts
 # Valuations along a tight frame at non-split primes
 
 A prime that does not split in `K` does not divide `q₁ M`, as required by the level condition.
-For the linear forms of the resolution read in `ℂ_p`, a tight frame of length `M` divided by an
-integer of `K` of norm `M` is a resolution of the identity. At an inert prime the theta product
-along the frame has a normal form with unit leading coefficients, giving a least valuation at
-most zero along six copies in every degree.
+Dividing a tight frame with frame bound `M` by an integer of `K` of norm `M` gives a resolution
+of the identity. At an inert prime the theta product along the frame has a normal form with unit
+leading coefficients, giving a least valuation at most zero along six copies in every degree.
 -/
 
 @[expose] public section
@@ -30,15 +29,17 @@ variable [PadicPlace p] {J : Type} [Fintype J]
 /-- For a family `w` in the field `E = P.E s`, the linear forms `μ_i z = ∑ μ_(i τ) z_τ` with the
 coefficients `μ_(i τ) = periodFactor * conj (τ (w i))` at the places `τ`, read in `ℂ_p` by the
 homomorphism `ιₚ : ℂ → ℂ_p`. The complex number `periodFactor = P.periodFactor s` normalises the
-Taylor series of theta functions. For a tight frame `w` of length `π piBar` these are the forms
-`𝔰 u† z = 𝔰 ∑ conj (τ u) z_τ` of the resolution `u = w / piBar`, with `𝔰 = π * periodFactor`. -/
+Taylor series of theta functions. If `w` has frame bound `M` and `piBar` has norm `M`, these
+forms are `𝔰 u_i† z = 𝔰 ∑ τ, conj (τ (u i)) * z_τ` for the resolution `u i = w i / piBar`,
+where `𝔰 = periodFactor * conj piBar`. -/
 noncomputable def Parameters.resolutionForms (P : Parameters) (s : ℕ) (w : J → P.E s) (i : J)
     (x : P.Φ s × Unit) : ℂ_[p] :=
   ιₚ (Parameters.resolutionFormCoeff (P.periodFactor s) w (i, ()) x)
 
 open Parameters
 
-/-- The integer of norm `M` defining the level, with `q₁ M` a unit at all nonsplit primes. -/
+/-- The level condition requires `piBar * star piBar = M ≠ 0` and no nonsplit prime dividing
+`P.q₁ s * M`. -/
 def IsSharpnessLevel (P : Parameters) (s M : ℕ) (piBar : 𝓞 P.K) : Prop :=
   piBar * star piBar = M ∧ M ≠ 0 ∧
   ∀ (p : ℕ) [Fact p.Prime], chiK P.d p ≠ 1 → ¬p ∣ P.q₁ s * M
@@ -115,7 +116,7 @@ lemma isIntegralAbove_divPiMBarVectors {w : J → P.E s} {c : J → ℕ}
       (P.q₁ s) * w i * algebraMap P.K (P.E s) (star piBar : 𝓞 P.K) := by
     apply (New.Φ (1 : P.Φ s)).injective
     simp only [map_mul, map_natCast, cast_mul (P.q₁ s), phi_divPiMBarVectors, P.phi_algebraMap,
-      show ((star piBar : 𝓞 P.K) : ℂ) = conj (piBar : ℂ) by simp, ← hlevel.mul_conj]
+      coe_star_ringOfIntegers, QuadField.coe_star_eq_conj, ← hlevel.mul_conj]
     field [hlevel.coe_ne_zero]
   rw [h_eq]
   exact h_int.mul (RingOfIntegers.isIntegral_coe (star piBar)).algebraMap

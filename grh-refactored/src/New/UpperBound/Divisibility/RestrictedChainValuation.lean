@@ -12,7 +12,7 @@ public import New.UpperBound.Divisibility.StandardLiftValuation
 
 open Module Finset Submodule Real
 
-/-- A sum of `m` terms is at most `R` when each term is at most `R / m`. -/
+/-- For `m ≠ 0`, a sum of `m` terms is at most `R` when each term is at most `R / m`. -/
 lemma New.sum_range_le_of_le_div {m : ℕ} (hm : (m : ℝ) ≠ 0) {r : ℕ → ℝ} {R : ℝ}
     (h : ∀ j ∈ range m, r j ≤ R / m) : ∑ j ∈ range m, r j ≤ R := by
   calc _ ≤ ∑ _j ∈ range m, R / m := sum_le_sum h
@@ -64,27 +64,23 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_one (hΨ : IsWeakChainDatum ϑ Ψ
     simp [h_norm_d]
   have h_raises (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
       D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ (0 : ℝ)) := by
-    have h_standard : D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1
+    suffices h : D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1
         ((‖ιₚ (star (D.piMBar : ℂ))‖ / ‖ιₚ (star (D.piMBar : ℂ) * P.d)‖) ^
-          boxes D.columnCount (Fintype.card (D.X (j + 1)))) :=
-      P.mem_raises_of_standardData (c := star D.piMBar) D.piMBar_ne_zero
-        (hΨ.translateDatum_mem_standardData hQ hN hx j (.inl rfl))
-    rwa [h_ratio, one_pow, ← rpow_zero p] at h_standard
-  have h_chain : GaugeLe 1 (p ^ ∑ _j ∈ range D.m, (0 : ℝ)) (restrictedChain ϑ Ψ v) :=
+          boxes D.columnCount (Fintype.card (D.X (j + 1)))) by
+      simpa only [h_ratio, one_pow, rpow_zero] using h
+    exact P.mem_raises_of_standardData (c := star D.piMBar) D.piMBar_ne_zero
+      (hΨ.translateDatum_mem_standardData hQ hN hx j (.inl rfl))
+  simpa only [sum_const_zero, rpow_zero] using
     hΨ.gaugeLe_restrictedChain_of_mem_raises hQ hN h_raises hv
-  simpa using h_chain
 
 /-- Let `Ψ` be a weak chain datum for the twist `ϑ`, and `p < x₁` a non-split prime
 (`IsSmallNonsplit`) prime to the norm of the level of `ϑ`. For an integral source form `v`, the
 image under the combination `restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at
-least `gain p - loss p - m * collisionSum p ∅`.
-
-Here `gain p` is the divisibility asked of the chain at `p` and `loss p = f a (log b)² / p`, times
-`m` if `p ≡ ±1` modulo `m`. -/
+least `gain p - chainDiagramLoss p - collisionLoss p`. -/
 lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ)
     {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hp_small : D.IsSmallNonsplit p) :
-    GaugeLe 1 (p ^ (D.m * D.collisionSum p ∅ + D.loss p - D.gain p)) (restrictedChain ϑ Ψ v) := by
+    GaugeLe 1 (p ^ (D.collisionLoss p + D.chainDiagramLoss p - D.gain p)) (restrictedChain ϑ Ψ v) := by
   obtain ⟨hp_M, hp_N, -⟩ := hp_small.not_dvd_M_mul_N
   have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
   -- As `p` does not divide `D.M`, the product of the two level primes, the data are standard for
@@ -93,33 +89,36 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDa
       D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ (-D.divisibilityBound p j ∅)) :=
     D.mem_raises_neg_divisibilityBound hp_small.2 ϑ
       (hΨ.translateDatum_mem_standardData hQ hp_N hx j (.inr hp_M))
-  have h_lift (j : ℕ) (hj : j ∈ range D.m) :
-      -D.divisibilityBound p j ∅ ≤ (D.m * D.collisionSum p ∅ + D.loss p - D.gain p) / D.m := by
-    have h_bound : D.gain p / D.m - D.collisionSum p ∅ - D.loss p / D.m ≤
-        D.divisibilityBound p j ∅ := by
-      simpa using le_divisibilityBound (mem_range.1 hj) hp_small ∅
-    rw [sub_div, add_div, mul_div_cancel_left₀ _ hm_pos.ne']
-    linarith
-  exact (hΨ.gaugeLe_restrictedChain_of_mem_raises hQ hp_N h_raises hv).rpow_mono
-    (sum_range_le_of_le_div hm_pos.ne' h_lift)
+  refine (hΨ.gaugeLe_restrictedChain_of_mem_raises hQ hp_N h_raises hv).rpow_mono ?_
+  calc
+    _ ≤ ∑ j ∈ range D.m, (D.collisionSum p ∅ - D.gain p / D.m + D.liftDiagramLoss p j ∅) := by
+      refine sum_le_sum fun j hj ↦ ?_
+      have h_bound := le_divisibilityBound_sub_liftDiagramLoss (mem_range.1 hj) hp_small ∅
+      simp only [inter_empty, card_empty, Nat.cast_zero, mul_zero, zero_mul, add_zero] at h_bound
+      linarith
+    _ = _ := by
+      simp only [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, chainDiagramLoss, collisionLoss]
+      rw [mul_sub, mul_div_cancel₀ _ hm_pos.ne']
+      ring
 
-/-- The crude bound. Let `Ψ` be a weak chain datum for the twist `ϑ`, and `p < x₁` a non-split prime
-(`IsSmallNonsplit`) prime to the norm of the level of `ϑ`. For an integral source form `v` and
+/-- The collision exponent pays for the full collision loss. Let `Ψ` be a weak chain datum for
+the twist `ϑ`, and `p < x₁` a non-split prime (`IsSmallNonsplit`) prime to the norm of the
+level of `ϑ`. For an integral source form `v` and
 `j_p = D.collisionExponent p = ⌈2 m f a / p⌉`, the image of `p ^ j_p • v` under the combination
-`restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at least `gain p - loss p`. -/
+`restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at least `gain p - chainDiagramLoss p`. -/
 lemma IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul (hΨ : IsWeakChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm)
     (hp_small : D.IsSmallNonsplit p) :
-    GaugeLe 1 (p ^ (D.loss p - D.gain p))
+    GaugeLe 1 (p ^ (D.chainDiagramLoss p - D.gain p))
       (restrictedChain ϑ Ψ ((p : ℂ) ^ D.collisionExponent p • v)) := by
   have hp_pos : (0 : ℝ) < p := mod_cast hp.1.pos
   -- Every collision `(τ, e)` has `e ≥ 1`, so `j_p` pays for the collisions of all `m` lifts.
-  have h_paid : D.m * D.collisionSum p ∅ ≤ D.collisionExponent p :=
+  have h_paid : D.collisionLoss p ≤ D.collisionExponent p :=
     mul_collisionSum_le_collisionExponent
   have h_norm : ‖ιₚ ((p : ℂ) ^ D.collisionExponent p)‖ = p ^ (-D.collisionExponent p : ℝ) := by
     simp [norm_p_eq_inv, rpow_neg]
   have h_gauge :
-      GaugeLe 1 (p ^ (-D.collisionExponent p + (D.m * D.collisionSum p ∅ + D.loss p - D.gain p)))
+      GaugeLe 1 (p ^ (-D.collisionExponent p + (D.collisionLoss p + D.chainDiagramLoss p - D.gain p)))
         ((p : ℂ) ^ D.collisionExponent p • restrictedChain ϑ Ψ v) := by
     rw [rpow_add hp_pos, ← h_norm]
     exact (hΨ.gaugeLe_restrictedChain_collisionSum hQ hv hp_small).smul _

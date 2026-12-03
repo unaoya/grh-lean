@@ -18,6 +18,8 @@ two chains of lifts and the branching pairing bound control its conjugates.
 
 @[expose] public section
 
+open GoodTwists
+
 noncomputable section
 
 namespace New.Data
