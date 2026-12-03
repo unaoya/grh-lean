@@ -215,6 +215,37 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \item main は、長さ $w(\tau)$ の「短い行」（各素点に $k$ 本、持ち上げ $m$ 本ぶん）についての「大きさ $-$ 割り切れ方」。rem は、a-place の長さ $a$ の「長い行」についての、素数の和と期待値の差。
 \end{itemize}
 
+\begin{interpretation}[なぜ、この量か：知りたいのは $s_{\mathrm{fin}}$ で、それは jet の割り切れ方として出る]\label{int:MI-why}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}人（数学者）と書き手のやり取りで整理した、見通しである。表は、定義の式を見て作った。「大きさと割り切れ方は、同じ階乗を、二つの側から見たもの」は、書き手の理解で、Lean の主張として確かめたものではない（jet の評価の定理を読む時に、確かめる）。}}
+
+\textbf{知りたいのは、$s_{\mathrm{fin}}$ である。}正確には、長い行の $s_{\mathrm{fin}}(a, \tau)$ の、平均からのズレ（$\mathrm{rem}$。解釈~\ref{int:MI-excess}）。そして、\textbf{$s_{\mathrm{fin}}$ は、jet の割り切れ方として出てくる}：テータ関数を CM 点で微分したもの（jet）が、素数で、どれだけ割り切れるかを、素数について足すと、$s_{\mathrm{fin}}$ になる。だから、証明は、次のように作ってある。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item jet が成分に出てくる対象（持ち上げた保型形式）を作る。
+\item その割り切れ方に、知りたい素数の和 $s_{\mathrm{fin}}$ が入る。
+\item 割り切れ方だけを取り出す方法は無いので、大きさ $s_\infty$ も一緒に測り、積公式で、「大きさ $-$ 割り切れ方 $\ge$ 下界」の形にする。
+\item 知りたい部分のほかを、消す（短い行は、上の側と下の側で。長い行の主項は、$p_N$ で）。
+\item 残るのが、$s_{\mathrm{fin}}$ のズレ $\mathrm{rem}$ についての不等式である。
+\end{enumerate}
+$s_\infty$、$\mathrm{main}$、超過、$p_N$、良いひねりなどは、すべて、$s_{\mathrm{fin}}$ のズレだけを残すための、周りの仕掛けである。行の長さと、重さの選び方（長い行 $a$、短い行 $w$、$\Phi_a$ と $\Phi_b$）が、どの類の素数を、どの長さまで数えた和が出るかを、決めている。
+
+\textbf{大きさと、割り切れ方。}$s_\infty(j) = \log j! + j\log(M/\Omega)$ は、$j$ 階の jet の大きさで、主な項は階乗である。階乗 $j!$ の中の、素数 $p$ の指数は $\sum_e\lfloor j/p^e\rfloor$（ルジャンドル）で、素数について足すと $\log j!$ になる。つまり、大きさ $s_\infty$ と、割り切れ方 $s_{\mathrm{fin}}$ は、もともと、同じ階乗を、無限素点と有限素点から見たものである。ふつうの階乗なら、二つは、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さ（$(y/\nu - w(u(-\nu)\tau))_+$）が付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である。
+
+\textbf{どの量に、$s_\infty$ と $s_{\mathrm{fin}}$ が入るか。}
+\begin{center}\small
+\begin{tabular}{@{}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
+\toprule
+量 & 式 & $s_\infty$ & $s_{\mathrm{fin}}$ \\
+\midrule
+$\mathrm{main}$ & $m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ & 入る（短い行） & 入る \\
+超過 & $\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ & 入る（長い行） & 入らない（平均 $s_{\mathrm{main}}$ で代える） \\
+$\mathrm{rem}$ & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ & 入らない & 入る \\
+$2G$ & $m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & 入らない & 入る \\
+\bottomrule
+\end{tabular}
+\end{center}
+jet の行列の積から、直接出るのは、大きさの合計 $S = m\bigl(\#\Phi_a\,s_\infty(a) + k\sum_\tau s_\infty(w(\tau))\bigr)$ で、$s_\infty$ だけでできている。そこに、$s_{\mathrm{fin}}$ と $s_{\mathrm{main}}$ を、足して引いて、上の四つに書き分ける（解釈~\ref{int:MI-ell}）。$\mathrm{rem}$ に $s_\infty$ が入らないので、$\mathrm{rem}$ は、素数の分布だけの量になる。
+\end{interpretation}
+
 \begin{interpretation}[量の意味：素数の分布の、均等からのズレ]\label{int:MI-excess}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}定義からの、書き手の手の計算と読みである。等式 (6) は Lean の補題。ほかは、Lean の補題と照らしていない（(3) の簡単な場合の式、(4) の「$s_{\mathrm{main}}$ は平均」、(5) の数え方）。}}
 
@@ -974,7 +1005,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \end{itemize}
 ここから決まる量：
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{体積}：$Z(\psi) = \det(T_\psi^{*}T_\psi)$。
+\item \textbf{体積}：$Z(\psi) = \det(T_\psi^{*}T_\psi)$。$T_\psi^{*}$ は随伴で、数として定めるには、$V$ に内積を一つ決める。下の仮定 (H1) は、比 $Z(\psi)/Z(1)$ だけの主張で、結論も、内積の取り方によらない。$v_1, \dots, v_d \in V$ について、送った先のグラム行列式は、$\det\bigl(\langle T_\psi v_i, T_\psi v_k\rangle\bigr) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)$：送ったベクトルが張る平行体の体積（の二乗）は、写像の倍率と、もとの平行体の体積の積である。
 \item \textbf{指数}：$V$ の元の族 $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y)$。$T_\psi y_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形）。
 \end{itemize}
 
