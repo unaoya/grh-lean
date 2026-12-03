@@ -241,7 +241,19 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 
 \textbf{$\mathrm{rem}$ は、もとの問題の量である。}実際の値と、期待値の差を、$\Phi_a$ で足したものが $\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ で、主不等式が抑える量である。これは、算術級数の中の素数の分布の、均等からのズレそのものである。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{なぜ、ズレが大事か。}素数が剰余類に均等に分布すること（主項）は、算術級数の素数定理で分かっている。一般リーマン予想は、主項からのズレ（剰余項）が、$\sqrt{x}$ の程度まで小さいこと、と言い換えられる（古典的な事実。この証明は、片側の評価から零点の位置を出す判定法を使う。主不等式からリーマン予想までの文書）。
+\item \textbf{なぜ、ズレが大事か。}$q$ と素な類 $c \bmod q$ に入る、$x$ 以下の素数の個数を $\pi(x; q, c)$ と書く。分かっていることと、示したいことは、三段階である。
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+\item \textbf{どの類にも、無限個ある}（ディリクレの算術級数定理）。
+\item \textbf{割合は、均等である}（算術級数の素数定理）：$\pi(x; q, c) \sim \pi(x)/\varphi(q)$（$x \to \infty$）。極限では、どの類にも、同じ割合で入る。
+\item \textbf{均等からのズレは、$\sqrt{x}$ の程度である}（一般リーマン予想と同値）：$\pi(x; q, c) - \mathrm{Li}(x)/\varphi(q) = O(x^{1/2 + \varepsilon})$。
+\end{enumerate}
+(i)、(ii) は、知られた定理。この証明が示すのは (iii) である。主項は $x/\log x$ の大きさなので、ズレは、相対的に $x^{-1/2}$ ほど：$x$ 個のものを、無作為に $\varphi(q)$ 個の箱に入れた時の揺れと、同じ程度である。一般リーマン予想を仮定しないで分かっているズレの上界は、$x\exp(-c\sqrt{\log x})$ の程度で、$x$ のどんな冪も節約できていない。
+\item \textbf{個数でなく、重みを付けた和で測る。}リーマンのゼータ関数の場合に、$\pi(x)$ の代わりに $\psi(x) = \sum_{n \le x}\Lambda(n)$ を使うのと同じ理由で、素数を $\Lambda$ の重みで数える。ここでは、さらに $1/n - 1/y$ の重みを付けた和 $\sum_{n \le y}\Lambda_K(n)(1/n - 1/y)$ を使う。$1/n$ の重みが付くので、個数での $\sqrt{x}$ は、この和では $x^{-1/2}$ に当たる。示すのは、上からの評価だけである（そこから零点の位置を出す、片側の判定法を使う。主不等式からリーマン予想までの文書）。
+\item \textbf{この重みは、構成から出てくる形そのものである。}$s_{\mathrm{fin}}$ は、はじめから、この重みの和である：$y = a/w$ と置くと
+\[
+  \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{a}{\nu} - w\Bigr)_+ \;=\; a\sum_{\nu \le y}\Lambda_K(\nu)\Bigl(\frac1\nu - \frac1y\Bigr) .
+\]
+$(a/\nu - w)_+$ は、長さ $a$ の行と、長さ $w$ の行の、割り切れ方の差を、$\nu$ ごとに数えたものである。$R_q(y)$（定義~\ref{def:MI-R}）は、同じ和を $a$ で割り、類の条件を付け、主項 $\log y/\varphi(q) + c_q$ を引いたものにすぎない。重みを、付けたり外したりは、していない：構成が出す和（$s_{\mathrm{fin}}$）を、数論のふつうの形（$R_q$）に、一度、書き直すだけである。個数 $\pi(x; q, c)$ は、どこにも出てこない。
 \item \textbf{$\tau$ について足すと、$q_0$ を法とする類だけの話になる。}$\tau \in \Phi_a$（$\tau \equiv 1 \bmod q_0$）と、$\sigma \in \Phi_b$（$\sigma \equiv -1 \bmod q_0$）について、$u(-\nu)\tau = \sigma$ なら $\nu \equiv 1 \bmod q_0$。逆に、$\nu \equiv 1 \bmod q_0$ と $\sigma \in \Phi_b$ を決めると、$\tau = u(-\nu)^{-1}\sigma \in \Phi_a$ が一つ決まる。だから、$\tau \in \Phi_a$ と $\sigma \in \Phi_b$ についての二重の和は、$\nu \equiv 1 \bmod q_0$ についての一つの和の、$\#\Phi_b$ 倍になる。$q_1$ を法とする細かい類は、足すと消える。
 \item \textbf{切れ目は、重さの二つの値から来る。}$\sigma \in \Phi_b$ では $w(\sigma) = b$ で、$\nu \le a/b = x$。それ以外では $w(\sigma) = \lfloor a/x_1\rfloor$ で、$\nu \le x_1$ の程度。
 \item \textbf{その結果}（補題~\ref{lem:MI-remeq}。等式）：$R_q(y)$ を、$q$ を法として $1$ の類の、長さ $y$ の素数の和の剰余（定義~\ref{def:MI-R}）とすると
