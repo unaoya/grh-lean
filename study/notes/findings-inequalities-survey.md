@@ -54,8 +54,9 @@ $$E_{\mathrm{lift}} = 3fmb(\log b)^2 + r\,\mathcal{B} + 10mx_1 + k\bigl(x^{33} +
 **鎖のスカラー** $E_{\mathrm{chain}} = \binom{m}{2}t\,x_1$：比の和 $R$ を $x_1$ に丸めたもの。無視できる。
 
 **補助の保型形式** $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$、$b_\gamma = 2m^2tx_1$。$(d - n) \le 4d/b^2$ と掛けて、$4x^{202}d$。
-- $x^{99}b^2$ は、類の個数や、$\log(M\cdot d^m\cdot d^m)$ を包む、粗い数（`LastPathBounds.lean`）。$x^{200}b^2$ は、最後の道の周期。**$b^2$ が本当の大きさか（$b\log b\cdot x^c$ で済むのか）は、読んでいない。**
-- **ここが、ポアンカレ写像の精度を決めている**：張る空間の欠け $(d - n)/d$ は、$b_{\mathrm{aux}}$ と掛けて、予算 $f\,a(\log b)^5$ に入らなければならない。$b_{\mathrm{aux}} \approx x^{202}b^2$ なら、欠けは $b^{-1}x^{-190}$ 以下が要る。ポアンカレ写像の誤差が、$b$ の負の冪（$4/b^2$）で出ていることは、ここで使われている。もし $b_{\mathrm{aux}}$ が $b\log b\cdot x^c$ の程度なら、欠けは $x$ の負の冪で足り、$2^{-\varrho}$ の精度で済む（`int:PM-sizes` の「換算」の条件が、本当に要らなくなる）。
+- **$b^2$ は、この作りでは、本当の大きさである**（`LastPathBounds.lean`、`LastPathData.lean`、`GridPaths/PathData.lean` の定義と、`lastPathPeriodDenominator_spec` の証明を読んだ）。補助の形式は、「最後の道」に沿った $2m$ 本の持ち上げで作る。その格子の空間のレベルは、$\mathfrak{b} = \pi_M^{\,b}$ を法として $1$、という深いレベルである（`gridLevelGen = piM ^ natB`）。持ち上げ一本の分母は `liftDenominator` $= (M^b)^{2f(2n_m)^2}\cdot(M^b\,d)^{b\,r^4}$ で、対数は、箱の数 $b\,r^4$ $\times$ $b\log M$ が主。類の個数も、レベル $M^b$ の主合同部分群から、$\exp(x^{c}\,b\log M)$ の程度。$x^{99}$、$x^{200}$ は、$f$、$n_m$、$r^4$、$m$、$\log M$ を包んだ数。
+- **だから、ポアンカレ写像の精度は、$b$ の負の冪が要る**：張る空間の欠け $(d - n)/d$ は、$b_{\mathrm{aux}} \approx x^{202}b^2$ と掛けて、予算 $f\,a(\log b)^5$ に入らなければならず、$b^{-1}x^{-190}$ 以下が要る。ポアンカレ写像の出口の誤差 $4/b^2$ は、ここで使われている。$2^{-\varrho} \le b^{-6}$（$m \gtrsim \log b$）は、指数の余裕を別にすれば、本当に要る条件である。前に書いた「$b$ の冪への換算は、要らなくなる見込み」は、出口の精度については、当たらない。
+- **残る問い**：補助の形式のレベルが、なぜ $\pi_M^{\,b}$ と深いのか（重さ $b$ の jet を、$\pi_M$ 進で $b$ 桁まで見るためか）。浅いレベルで作れれば、$b_{\mathrm{aux}}$ は $b\log b$ の程度になり、ポアンカレ写像の精度の条件も、$m \gtrsim \log b$ も、要らなくなる。
 
 **素数ごとの数（定理 C の証明の中）**：
 $$\text{lift}_p = d\bigl(r\,\pi_p + k(d_p + 2\rho_p + 2F(p)\log p) + 10m\rho_p\bigr),\quad \text{chain}_p = d\tbinom{m}{2}t\rho_p + m\cdot\text{lift}_p,\quad \text{aux}_p = 2m^2t\rho_p.$$
@@ -74,6 +75,6 @@ $$\text{lift}_p = d\bigl(r\,\pi_p + k(d_p + 2\rho_p + 2F(p)\log p) + 10m\rho_p\b
 
 ## まだ読んでいないもの
 
-- 補助の保型形式の大きさ $x^{202}b^2$ の $b^2$ が、本当の大きさか（ポアンカレ写像の精度を決めている）。
+- 補助の保型形式のレベルが $\pi_M^{\,b}$ である理由。
 - ヘッケの余長（単因子の定理）の定数。
 - 余りの下界（零点から余りが大きくなる所。主不等式の後）。
