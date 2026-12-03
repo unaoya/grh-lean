@@ -368,6 +368,39 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 \end{definition}
 目標への写像（定義~\ref{def:maps}）は、これらの数を使わない。使うのは、定理 A(a) の大きさ（$\mathrm{gain}_p$）と、定理 A(b) の指数（$\mathrm{err}_p$、$g_p$）である。置き場所は、主な量（定義~\ref{def:quantities}）と合わせて、後で決める。
 
+\begin{interpretation}[利得とは何か：ベクトルが、余分に割り切れる分]\label{int:MI-gain}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}下の等式は Lean の補題（\lean{two_mul_sum_gain_mul_log}）。「$c_B$ を掛ければ、利得が表に出ない」は、解釈~\ref{int:cB} の内容で、ここでは確かめ直していない。ほかは、書き手の読み。}}
+
+\textbf{何の数か。}利得は、割り切れ方の合計である。$G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ と置くと
+\[
+  2G \;=\; m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) \;+\; m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}(w(\tau), \tau)
+\]
+（等式）。持ち上げた形式の、すべての行についての、割り切れ方 $s_{\mathrm{fin}}$ の合計で、素数ごとに分けたものが $\mathrm{gain}_p$ である。
+
+\textbf{なぜ、二つの定理に、逆の符号で出るか。}持ち上げた形式の値の成分は、テータ関数の jet を、掛けて足したものである。jet は、大きくて、よく割り切れる数である：$a$ 階の微分は、大きさが $a!$ の程度で、同時に、小さい素数で、たくさん割り切れる。この一つの事実を、二つの定理が、別々の側から言う。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\toprule
+ & 式に出る形 & 意味 \\
+\midrule
+長さ（無限素点。定理 A(a)） & $\ell$ の中に $+2G$ & 長さは、割り切れ方を引く前の、生の大きさである \\
+指数（有限素点。定理 A(b)） & $e_p$ の中に $-g_p$。足して $-\hat{G}$、結論で $2$ 倍 & 像は、$p^{g_p}$ で割り切れる。整な格子に対する指数が、その分、負になる \\
+\bottomrule
+\end{tabular}
+\end{center}
+積公式で意味があるのは、「大きさ $-$ 割り切れ方」で、これが $\mathrm{main} - m\cdot\mathrm{rem}$（と、超過）である。長さの上界 $\ell$ は、生の大きさなので、それに、引いた割り切れ方 $2G$ を、足し戻した形になる：
+\[
+  \ell \;=\; \underbrace{\mathrm{main} - m\cdot\mathrm{rem}}_{\text{大きさ} - \text{割り切れ方}} \;+\; \underbrace{2G}_{\text{割り切れ方を、足し戻した分}} \;+\; (\text{誤差})
+\]
+（解釈~\ref{int:MI-ell}）。その $2G$ を、指数の側の $-2\hat{G}$ が打ち消す。
+
+\textbf{一言で言うと、$G$ は、「ベクトルが、整な格子の点より、どれだけ余分に割り切れるか」の合計である。}持ち上げた形式は、長いが、その分、格子の深い所にある。長さだけ見ると損をしているが、指数が負になることで、取り返す。
+
+\textbf{あらかじめ払う形。}形式を、$c_B = \prod_pp^{-g_p}$ 倍しておけば、ちょうど整で、短いベクトルになり、$G$ は表に出ない。以前の Lean は、そうしていた（解釈~\ref{int:cB}）。今の形は、掛けずに、長さと指数に分けて持つので、$G$ が二か所に見える。
+
+\textbf{$G$ と $\hat{G}$ が違う理由。}$G$ は実数だが、「$p^{g}$ で割り切れる」の指数は整数である。また、実際の割り切れ方は、$\mathrm{gain}_p$ より、損 $\mathrm{err}_p$ の分だけ少ない。だから、$g_p = \lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$、$\hat{G} = \sum_pg_p\log p$ で、差 $G - \hat{G}$ が、誤差として残る（$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$）。
+\end{interpretation}
+
 \subsubsection{空間と、保型形式}
 
 \noindent\textbf{Lean のファイル}：\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Weights/WeightColumns.lean}、\src{New/YoungDiagram/Weights/WeightParameters.lean}、\src{Representations/SchurModule/General/LinearAlgebra/SchurModule/GramMatrix.lean}、\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean}、\src{New/AutomorphicForm/Spaces/Forms.lean}、\src{New/AutomorphicForm/Levels/SourceLevel.lean}、\src{New/AutomorphicForm/Levels/SourceForms.lean}、\src{New/AutomorphicForm/SourceForms/RamificationProjection.lean}、\src{New/AutomorphicForm/SourceForms/Integrality.lean}、\src{New/AutomorphicForm/Spaces/GradedLiftSpaces.lean}、\src{New/AutomorphicForm/FormSpaces/PrincipalForms.lean}、\src{New/AutomorphicForm/FormSpaces/GoodTypes.lean}、\src{New/AutomorphicForm/FormSpaces/GoodProjection.lean}。
