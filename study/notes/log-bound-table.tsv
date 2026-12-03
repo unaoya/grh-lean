@@ -1,0 +1,393 @@
+宣言	モジュール	補題	不等式	l	l'	差	l の段	l' の段	差の段	差÷段の単位
+New.Data.abs_log_mainSecondMoment_div_identitySecondMoment_sub_le	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	|↑D.f * (↑D.m - 1) * (↑D.ϱ * Real.log (↑D.M * D.rootDisc / 2 / Real.pi) + Real.log (√D.rootDisc / 2 / Real.pi)) - ↑D.m * ∑ v, Real.log ↑(D.weight v)| + (Real.log (1 + D.b⁻¹ ^ 9) + ↑D.m * (↑D.m * ∑ v, Real.log ↑(D.weight v) + ↑D.f * ↑D.r * D.x⁻¹) + ↑D.f * ↑D.k * √D.logB) ≤ ↑D.f * ↑D.k * D.logB / 4	1.024e+17	1.025e+17	1.92e+13	X	X	L	0.3
+New.Data.sum_allowedLoss_mul_log_le	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	T * (4 * (1 + D.logX₁)) ≤ D.errorUnit	6.4e+27	6.4e+27	2.969e+13	B	B	L	0.4639
+New.Data.x₁_pow_le_sqrt_b	New.Setting.Sizes.ScaleAndTowerBounds	New.Data.le_of_hasLogBound	3 * (81 * ↑D.towerExp) ^ 2 * D.logX₁ ≤ D.logB / 2	3.2e+13	6.4e+13	3.2e+13	L	L	L	0.5
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	3 * (↑D.f * ↑D.m * D.b * D.logB ^ 2) + ↑D.r * D.projectionDenominatorLogBudget + 10 * ↑D.m * D.x₁ + ↑D.k * (6 * D.projectionDenominatorLogBudget) ≤ ↑D.k * (D.logB * D.projectionDenominatorLogBudget)	6.4e+27	6.4e+27	5.058e+13	B	B	L	0.7903
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	D.x ^ 99 + 4 * D.errorUnit + 2 * D.b ≤ loss	6.4e+27	6.4e+27	5.058e+13	B	B	L	0.7903
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	2 * (4 * loss + 2 * (10 * Real.log (1 + 2 * D.b ^ 2) * D.errorUnit)) ≤ ↑D.f * ↑D.a * D.logB ^ 5	6.4e+27	6.4e+27	5.058e+13	B	B	L	0.7903
+New.Data.firstFactorSize_sq_le_exp	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.le_of_hasLogBound	4 * Real.log ↑New.Data.chosenGroupOrder + 2 * (D.x ^ 29 + (D.x ^ 29 + (D.x₁ + D.x₁ + (D.x₁ + 2 * (2 * ↑(New.Core.numInfPlaces D.E) * (2 * ↑D.m + ↑D.m) ^ 2) * Real.log ↑D.M + (↑((10 * D.m + 1) * (Fintype.card D.Φ * (D.natB + D.offWeight + D.gap + D.m * D.gap))) * 3 * 2 * Real.log ↑D.M / 2 + 9 * ((12 * ↑D.m + 1) * ↑(Fintype.card D.Φ * (D.natB + D.offWeight + D.gap + D.m * D.gap))) * Real.log ↑D.M / 2))))) ≤ ↑D.f * ↑D.m * D.b * D.logB ^ 2	6.4e+27	6.4e+27	5.168e+13	B	B	L	0.8075
+New.Rows.M_pow_denominatorExponent_sq_mul_le_exp	New.LowerBound.ComparisonOperators.GluingMapBounds	New.Data.le_of_hasLogBound	2 * ((↑(Fintype.card D.Φ) * (3 * ↑D.m * (↑D.natB + (↑D.offWeight + (↑D.gap + ↑D.m * ↑D.gap)))) + ↑(Fintype.card D.Φ) * (5 * ↑D.r * (5 * ↑D.r * ↑D.gap))) * Real.log ↑D.M) + (D.b + 2 * ((2 * ↑D.m + ↑D.m) * ((↑D.r + (9 * ↑D.m + 1)) * (2 * ↑(New.Core.numInfPlaces (P.E D.towerExp)) * (2 * Real.log ↑D.M))) + (D.b + (↑(Fintype.card D.Φ) * (↑D.halfGap * (2 * ↑D.m * (6 * ↑D.m + 1))) + (D.b + (D.b + Real.log ↑New.Data.chosenGroupOrder)))))) ≤ ↑D.f * ↑D.m * D.b * D.logB ^ 2	6.4e+27	6.4e+27	5.168e+13	B	B	L	0.8075
+New.Data.primeSum_mem_Icc	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	4 * D.logX₁ ≤ D.logB	1.067e+13	6.4e+13	5.333e+13	L	L	L	0.8333
+New.Data.sum_allowedLoss_mul_log_le	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	2 * ↑D.m * ↑D.f * D.b * Real.log ↑D.N ≤ T / ↑1	6.4e+27	6.4e+27	6.157e+13	B	B	L	0.9621
+New.Data.one_add_logb_boxes_le	New.YoungDiagram.Sizes.TruncatedDiagramCounts	New.Data.le_of_hasLogBound	1 + Real.log (↑D.f * ↑D.a + ↑D.f * ↑D.M + 1) / (1 / 2) ≤ D.logB ^ 2	6.4e+13	1.28e+14	6.4e+13	L	L	L	1
+New.Data.logLevelTarget_mem_Icc	New.NumberTheory.Levels.LevelN.Size	New.Data.le_of_hasLogBound	7 ≤ D.logB	7	6.4e+13	6.4e+13	0	L	L	1
+New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	1 ≤ D.logB	0	6.4e+13	6.4e+13	0	L	L	1
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	New.YoungDiagram.Sizes.MarkedDiagramCounts	New.Data.le_of_hasLogBound	↑D.f ^ 2 * ↑(D.ceilLogLifts p) * (↑(D.n D.m) + ↑(D.ceilLogLifts p)) * ↑p + ↑(New.Data.placesInducing Λ).card * ↑D.a / ↑D.m ≤ ↑D.f * ↑D.a * D.logB ^ 2 / ↑D.m	6.4e+27	6.4e+27	1.143e+14	B	B	L	1.787
+New.Data.IsMarked.mul_sum_heckeScalingExponent_le_loss	New.NumberTheory.Marked.MarkedPlaces	New.Data.le_of_hasLogBound	14 * ↑D.f * ↑D.a + ↑p / ↑D.m ≤ ↑D.f * D.logB ^ 2 * ↑D.a	6.4e+27	6.4e+27	1.154e+14	B	B	L	1.804
+New.Data.compositeLiftLogError_le_errorUnit	New.UpperBound.Size.CompositeLiftSize	New.Data.le_of_hasLogBound	Real.exp (↑70 * D.logX) + ↑D.f * (↑D.m * ↑D.halfGap) * Real.log ↑D.N + 2 * (↑D.m * Real.exp (↑30 * D.logX) + Real.exp (↑60 * D.logX) + ↑D.m * Real.exp (↑50 * D.logX)) + 32 * (↑D.f * ↑D.a * D.logB) ≤ D.errorUnit / 2	6.4e+27	6.4e+27	1.154e+14	B	B	L	1.804
+_private.New.UpperBound.Divisibility.GainComparison.0.New.Data.diagramComparisonLoss_le_loss_div	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	5 ≤ D.logB ^ 2	5	1.28e+14	1.28e+14	0	L	L	2
+New.Data.mul_collisionSum_le_loss	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	2 ≤ D.logB ^ 2	2	1.28e+14	1.28e+14	0	L	L	2
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	↑D.f * ↑D.m / ↑D.k * D.b + 3 * D.x ^ 34 ≤ D.projectionDenominatorLogBudget	6.4e+27	6.4e+27	1.792e+14	B	B	L	2.8
+New.Data.instHasLogLowerHPowRealNatOfNatϱHMulLogB	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	10 * D.logB ≤ ↑D.ϱ * (6931471803 / 10000000000)	6.4e+13	3.2e+15	3.136e+15	L	L	L	49
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.lt_of_hasLogBound	2 * Real.log (4 * ↑D.natB) < ↑D.m	6.4e+13	3.2e+15	3.136e+15	L	X	L	49
+New.Data.card_stdClasses_le_exp	New.AutomorphicForm.FormSpaces.ClassNumberBounds	New.Data.le_of_hasLogBound	D.x ^ 29 * (1 + Real.log (↑D.M * ↑D.N)) ≤ D.x ^ 30	1.889e+17	1.92e+17	3.136e+15	X	X	L	49
+New.Data.a_pow_four_le_pow_pow	New.NumberTheory.Marked.ExceptionalPrimeBounds	New.Data.le_of_hasLogBound	D.logB * 5 ≤ ↑D.m	6.4e+13	3.2e+15	3.136e+15	L	X	L	49
+New.Data.le_mainAmount	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	D.x ^ 4 * ↑D.f * ↑D.a ≤ ↑D.m * ↑D.k * (D.b * ↑(New.towerDeg D.towerExp))	6.4e+27	6.4e+27	3.186e+15	B	B	L	49.79
+New.Data.filling._proof_90	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	1000 * (2 * D.shape.ϱ + 2) ^ 9 ≤ D.k	2.88e+16	3.2e+16	3.2e+15	X	X	L	50
+New.Data.instHasLogLowerCastRealNHMulOfNatLogB	New.NumberTheory.Levels.LevelN.Size	New.Data.le_of_hasLogBound	101 * D.logB ≤ Real.log ↑D.N	6.4e+13	3.264e+15	3.2e+15	L	X	L	50
+New.Data.realPlaceSizes	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	10 ^ 8 ≤ D.shape.ϱ	80	3.2e+15	3.2e+15	0	L	L	50
+New.Data.filling._proof_89	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	10 ^ 5 ≤ D.shape.ϱ	50	3.2e+15	3.2e+15	0	L	L	50
+New.Data.filling._proof_105	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.n ^ 6 + 12 ≤ D.shape.n ^ 7	1.92e+16	2.24e+16	3.2e+15	X	X	L	50
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	4 + (2 * (2 * D.ϱ + 2) + 2) ≤ ⌈D.x⌉₊	3.2e+15	6.4e+15	3.2e+15	X	X	L	50
+New.Data.CriticalPair.normalizedPairLiftClassSum_mem	New.LowerBound.HeckeValues.TestFormPairings	New.Data.nat_le_of_hasLogBound	2 * q.z ≤ 2 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.six_mul_r_le_n	New.LowerBound.ComparisonGeometry.ComparisonData	New.Data.nat_le_of_hasLogBound	6 * D.r ≤ D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.CriticalPair.normSqAt_normalizedPairLiftClassBound_le	New.ThetaLift.PairLifts.AlgebraicPartJetBounds	New.Data.nat_le_of_hasLogBound	2 * p.z ≤ D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.CriticalPair.integralAlgebraicPart_mem_integralAway	New.ThetaLift.PairLifts.AlgebraicPartIntegrality	New.Data.nat_le_of_hasLogBound	2 * pair.z ≤ 2 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.CriticalPair.mul_kernelPairing_mem_embValRing	New.ThetaLift.PairLifts.AlgebraicPartIntegrality	New.Data.nat_le_of_hasLogBound	2 * pair.z ≤ 2 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_principalForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.nat_le_of_hasLogBound	Fintype.card D.RowIndex ≤ 2 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.finrank_principalForm_spaceW	New.AutomorphicForm.FormSpaces.PrincipalLevelDimension	New.Data.nat_le_of_hasLogBound	Fintype.card D.RowIndex ≤ 2 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.trace_principalRep_spaceW_eq_zero_of_eq_one_at_levelPrime	New.AutomorphicForm.FormSpaces.PrincipalLevelTrace	New.Data.nat_le_of_hasLogBound	Fintype.card D.RowIndex ≤ 2 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+_private.New.AutomorphicForm.FormSpaces.PrincipalLevelTrace.0.New.Data.principalClass_mul_ne_of_trivial_at_levelPrime	New.AutomorphicForm.FormSpaces.PrincipalLevelTrace	New.Data.nat_le_of_hasLogBound	Fintype.card D.RowIndex ≤ 4 * D.n D.m	3.2e+16	3.52e+16	3.2e+15	X	X	L	50
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	New.YoungDiagram.Sizes.MarkedDiagramCounts	New.Data.nat_le_of_hasLogBound	2 ≤ D.m	2	3.2e+15	3.2e+15	0	X	L	50
+New.Selmer.exists_mFoldTwist_hasDenominatorsLe	New.LowerBound.RegularFamily.TwistAtOnePrime	New.Data.nat_le_of_hasLogBound	1 ≤ D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Data.finrank_targetForm_ne_zero	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.nat_le_of_hasLogBound	1 ≤ D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Data.targetDim_le_card_mul_besselDegree_mul_mass	New.MainInequality.Application.SecondMoment	New.Data.nat_le_of_hasLogBound	1 ≤ D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Data.lowBoxes_le	New.YoungDiagram.Sizes.TruncatedDiagramCounts	New.Data.nat_le_of_hasLogBound	1 ≤ 2 * D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial	New.LowerBound.RegularFamily.ProjectionForLifts	New.Data.nat_le_of_hasLogBound	1 ≤ D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Data.lowColumns_le	New.YoungDiagram.Sizes.TruncatedDiagramCounts	New.Data.nat_le_of_hasLogBound	1 ≤ 2 * D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Selmer.exists_mFoldTwist_hasDivisibleSelmerLengthLe	New.LowerBound.RegularFamily.Twisting.TwistingTheorem	New.Data.nat_le_of_hasLogBound	1 ≤ D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Data.lastPathWeights_spec	New.LowerBound.AuxiliaryForms.LastPathData	New.Data.nat_le_of_hasLogBound	1 ≤ D.m	1	3.2e+15	3.2e+15	0	X	L	50
+New.Data.gammaPrime_mul_lowColumns_le	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	2 * (↑(D.weight τ) + D.x ^ 60) ≤ ↑D.a / ↑D.m	6.4e+27	6.4e+27	3.201e+15	B	B	X	0.5001
+New.Data.log_N_mem_Icc	New.NumberTheory.Levels.LevelN.Size	New.Data.le_of_hasLogBound	√D.logB ≤ 6 * ↑D.m * D.logB	3.2e+13	3.264e+15	3.232e+15	L	X	X	0.505
+New.Data.rowSizeSlack_le_errorUnit_div_two	New.UpperBound.Size.ChainSize	New.Data.le_of_hasLogBound	↑D.m * (↑D.f * (25 * D.logB * (↑D.natB + ↑D.offWeight + ↑(D.n D.m) * ↑D.halfGap ^ 2))) ≤ D.errorUnit / 2	6.4e+27	6.4e+27	3.316e+15	B	B	X	0.5181
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_goodForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.le_of_hasLogBound	2 * ↑(Fintype.card D.RowIndex) * (2 * (↑(Fintype.card D.RowIndex) * Real.log ↑(D.levelPrime i)) + 1) * (9 * D.logB) ≤ ↑D.f	6.413e+16	7.04e+16	6.272e+15	X	X	X	0.98
+New.Data.re_coeff_one_sub_goodIdempotentAbove_le	New.BesselPoincare.GoodTypes	New.Data.le_of_hasLogBound	2 * ↑(Fintype.card D.RowIndex) * (2 * (↑(Fintype.card D.RowIndex) * Real.log ↑(D.levelPrime i)) + 1) * (9 * D.logB) ≤ ↑D.f	6.413e+16	7.04e+16	6.272e+15	X	X	X	0.98
+New.Data.log_chosenGroupOrder_le	New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders	New.Data.le_of_hasLogBound	(↑D.r * ↑D.t) ^ 2 * ↑D.f * Real.log ↑D.M ≤ Real.exp (32 * D.logX)	1.985e+17	2.048e+17	6.323e+15	X	X	X	0.988
+New.Data.dualHook_mul_exp_le	New.LowerBound.AuxiliaryForms.LowerChainPairings	New.Data.le_of_hasLogBound	3 * (↑D.natB * ↑D.r ^ 4 * Real.log (↑D.natB * ↑D.r ^ 4)) + D.x ^ 99 * D.b ^ 2 + D.x ^ 200 * D.b ^ 2 ≤ D.x ^ 201 * D.b ^ 2	1.28e+28	1.28e+28	6.399e+15	B	B	X	0.9999
+New.Data.span_short_lifts_eq_top	New.LowerBound.AuxiliaryForms.SpanningForms	New.Data.le_of_hasLogBound	2 * D.x ^ 201 * D.b ^ 2 + D.x ^ 99 * D.b ^ 2 ≤ D.x ^ 202 * D.b ^ 2	1.28e+28	1.28e+28	6.399e+15	B	B	X	0.9999
+New.Data.filling._proof_105	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	10 ^ 10 * D.shape.n ^ 4 ≤ D.shape.n ^ 6	1.28e+16	1.92e+16	6.4e+15	X	X	X	1
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	3 ≤ ⌈D.x⌉₊	3	6.4e+15	6.4e+15	0	X	X	1
+New.Data.CriticalPair.chosenGroupOrder_mul_denomBound_sq_le	New.ThetaLift.PairLifts.AlgebraicPartJetBounds	New.Data.le_of_hasLogBound	Real.log ↑New.Data.chosenGroupOrder + 8 * ↑D.f * ↑p.z * Real.log ↑D.M ≤ D.x ^ 33	2.048e+17	2.112e+17	6.4e+15	X	X	X	1
+New.Data.norm_map_untwistedNormMultiplier_le	New.LowerBound.HeckeValues.UntwistedPairNorm	New.Data.le_of_hasLogBound	Real.log ↑New.Data.chosenGroupOrder + 8 * ↑D.f * ↑q.z * Real.log ↑D.M ≤ D.x ^ 33	2.048e+17	2.112e+17	6.4e+15	X	X	X	1
+New.Data.rowMainLength_add_halfGap_sq_le	New.YoungDiagram.Sizes.RowSize	New.Data.nat_le_of_hasLogBound	D.natB + D.offWeight + D.halfGap ^ 2 ≤ D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.gain_eq_zero	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	↑(D.weight σ) ≤ ↑D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+_private.New.UpperBound.Divisibility.GainComparison.0.New.Data.diagramWeightBounds_of_data	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	↑(D.weight τ) ≤ ↑D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.jetSize_sub_primeSum_mem_Icc	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	↑(D.weight τ) ≤ ↑D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.two_mul_sum_gain_mul_log	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	↑(D.weight τ) ≤ ↑D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.jetSize_rowMainLength_zero_le	New.YoungDiagram.Sizes.RowSize	New.Data.nat_le_of_hasLogBound	D.weight τ ≤ D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.abs_paramW_le	New.YoungDiagram.Grids.DescentCentres	New.Data.nat_le_of_hasLogBound	⌈20 * D.b⌉₊ ≤ 3 * D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.sum_localPrimeSumTotal_mul_log_le	New.NumberTheory.PrimeSums.PrimeSumBounds	New.Data.le_of_hasLogBound	↑(D.weight τ) ≤ ↑D.a	6.4e+27	6.4e+27	6.4e+15	B	B	X	1
+New.Data.shiftedWeight_mem_Icc	New.Setting.Sizes.Weights	New.Data.le_of_hasLogBound	(4 * ↑D.m + 1) * ↑D.halfGap ≤ D.x ^ 42	2.592e+17	2.688e+17	9.6e+15	X	X	X	1.5
+New.Data.filling._proof_105	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	D.shape.n ^ 7 ≤ D.k	2.24e+16	3.2e+16	9.6e+15	X	X	X	1.5
+New.Data.realPlaceSizes	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	D.shape.n ^ 7 ≤ D.k	2.24e+16	3.2e+16	9.6e+15	X	X	X	1.5
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	10 ^ 30 * ((↑(Fintype.card (D.Y 0 ⊕ Unit)) + ↑(Fintype.card (D.Y 0))) ^ 2 * (↑⌈D.x⌉₊ * Real.log √↑D.M)) ^ 3 ≤ ↑(D.r ^ 7)	2.114e+17	2.24e+17	1.261e+16	X	X	X	1.97
+New.Data.boxes_lastPathColumns_le_natB_mul	New.LowerBound.AuxiliaryForms.LastPathData	New.Data.nat_le_of_hasLogBound	Fintype.card D.Φ * (2 * D.n D.m) * ⌈20 * D.b⌉₊ ≤ D.natB * D.r ^ 4	6.4e+27	6.4e+27	2.239e+16	B	B	X	3.498
+New.Data.realPlaceSizes	New.BesselPoincare.LocalBesselSystems	New.Data.nat_lt_of_hasLogBound	10 ^ 9 * D.shape.n ^ 3 + (3 * D.shape.n + 6) < D.k	9.6e+15	3.2e+16	2.24e+16	X	X	X	3.5
+New.Data.localSourceModule_colengthDvd_at_levelPrime	New.UpperBound.Divisibility.LocalDivisibility	New.Data.le_of_hasLogBound	2 * D.x * D.logB ^ 2 ≤ ↑D.k	6.528e+15	3.2e+16	2.547e+16	X	X	X	3.98
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	2 * D.f * (Fintype.card (D.Y 0) + 1) + 2 ≤ A	1.024e+17	1.28e+17	2.559e+16	X	X	X	3.998
+New.Data.three_mul_card_mul_inverse_powers_le	New.NumberTheory.Marked.ExceptionalPrimeBounds	New.Data.le_of_hasLogBound	↑r ^ 2 * ↑D.m ≤ ↑D.k	3.221e+15	3.2e+16	2.878e+16	X	X	X	4.497
+New.Data.filling._proof_91	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	1000 * (2 * D.shape.ϱ + 2) ≤ D.k	3.2e+15	3.2e+16	2.88e+16	X	X	X	4.5
+New.Data.hundred_mul_m_add_nine_lt_k	New.LowerBound.ComparisonGeometry.ComparisonData	New.Data.nat_lt_of_hasLogBound	100 * D.m + 9 < D.k	3.2e+15	3.2e+16	2.88e+16	X	X	X	4.5
+New.Data.card_classAut_dvd_chosenGroupOrder	New.AutomorphicForm.Levels.ChosenLevel	New.Data.nat_le_of_hasLogBound	2 * D.n D.m ≤ D.r * D.t	3.52e+16	6.4e+16	2.88e+16	X	X	X	4.5
+New.Data.scaledVolumeRatio_le	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	(2 * D.shape.ϱ + 1) * D.k ≤ D.r ^ 2	3.52e+16	6.4e+16	2.88e+16	X	X	X	4.5
+New.Data.abs_log_prod_unitSphereMass_sub_le	New.BesselPoincare.FrameMass	New.Data.nat_le_of_hasLogBound	4 * D.ϱ + 12 ≤ D.k	3.2e+15	3.2e+16	2.88e+16	X	X	X	4.5
+New.Data.abs_sum_log_mass_ratio_sub_le	New.BesselPoincare.FrameMass	New.Data.nat_le_of_hasLogBound	4 * D.ϱ + 12 ≤ D.k	3.2e+15	3.2e+16	2.88e+16	X	X	X	4.5
+New.Data.instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg	New.Setting.Sizes.Magnitudes	New.Data.le_of_hasLogBound	↑D.m ≤ ↑D.r / 2	3.2e+15	3.2e+16	2.88e+16	X	X	X	4.5
+New.Data.rank_sq_mul_log_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	10 ^ 30 * ((↑D.shape.r + ↑D.k) ^ 2 * Real.log (D.b ^ 3)) ^ 3 ≤ ↑(D.r ^ 7)	1.922e+17	2.24e+17	3.181e+16	X	X	X	4.97
+New.Data.averagedKernelDatum_error_le	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.nat_lt_of_hasLogBound	Fintype.card D.Φ * (D.t * D.t) < 2 * D.nStar	1.344e+17	1.664e+17	3.199e+16	X	X	X	4.998
+New.Data.isLargeDegree_of_le_card	New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator	New.Data.nat_le_of_hasLogBound	2 * D.ceilLogLifts T.p ≤ D.k	1.067e+13	3.2e+16	3.199e+16	L	X	X	4.998
+New.Data.scaledLiftTransferCoeff_spec	New.ThetaLift.UpperRow.HeckeTransfer	New.Data.nat_le_of_hasLogBound	D.ceilLogLifts p ≤ D.t	1.067e+13	3.2e+16	3.199e+16	L	X	X	4.998
+New.Data.scaledLiftTransferCoeff_spec	New.ThetaLift.UpperRow.HeckeTransfer	New.Data.nat_le_of_hasLogBound	D.ceilLogLifts p ≤ D.k	1.067e+13	3.2e+16	3.199e+16	L	X	X	4.998
+New.Data.besselSystem._proof_35	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselSystem._proof_36	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselSystem._proof_31	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselSystem._proof_34	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselSystem._proof_32	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselSystem._proof_33	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselSystem._proof_17	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	100 ≤ D.shape.r	100	3.2e+16	3.2e+16	0	X	X	5
+New.Data.besselParameter_gap	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	New.gapThreshold D.shape.BesselIndex (D.r ^ 7) ≤ D.gap	2.24e+17	2.56e+17	3.2e+16	X	X	X	5
+New.Data.gridStationaryPoints._proof_23	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	New.gapThreshold (D.Y 0) (D.r ^ 7) ≤ D.gap	2.24e+17	2.56e+17	3.2e+16	X	X	X	5
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	New.gapThreshold (D.Y 0) (D.r ^ 7) ≤ D.gap	2.24e+17	2.56e+17	3.2e+16	X	X	X	5
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	New.gapThreshold (D.Y 0 ⊕ Unit) (D.r ^ 7) ≤ D.gap	2.24e+17	2.56e+17	3.2e+16	X	X	X	5
+New.Data.two_pow_mul_pow_f_le_b_pow_nStar	New.LowerBound.ComparisonOperators.ThetaKernelIsolation	New.Data.nat_le_of_hasLogBound	14 ≤ D.t	14	3.2e+16	3.2e+16	0	X	X	5
+New.Selmer.exists_cyclotomicGenerator_pow_sub_one_dvd	New.LowerBound.RegularFamily.RibetBounds	New.Data.nat_le_of_hasLogBound	D.t ≤ D.r * D.t	3.2e+16	6.4e+16	3.2e+16	X	X	X	5
+New.Data.weylGauge_stdClassSum_stdClassSum_le_one	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.nat_le_of_hasLogBound	2 * D.m + D.m ≤ 2 * D.n D.m	3.2e+15	3.52e+16	3.2e+16	X	X	X	5
+New.Data.testFormFour_le	New.LowerBound.HeckeValues.TestFormPairings	New.Data.nat_le_of_hasLogBound	4 ≤ D.t	4	3.2e+16	3.2e+16	0	X	X	5
+New.Data.liftLevel_commonInertiaOrder	New.LowerBound.RegularFamily.RepresentationData	New.Data.nat_le_of_hasLogBound	D.r ≤ D.r * D.t	3.2e+16	6.4e+16	3.2e+16	X	X	X	5
+New.Data.firstFactorSize_sq_le_exp	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.nat_le_of_hasLogBound	2 * D.m + D.m ≤ D.n D.m	3.2e+15	3.52e+16	3.2e+16	X	X	X	5
+New.Data.normSqAt_goodProjTranslate_le	New.ThetaLift.LowerRow.GoodProjectionLifts	New.Data.nat_le_of_hasLogBound	Fintype.card D.RowIndex ≤ D.r * D.t	3.2e+16	6.4e+16	3.2e+16	X	X	X	5
+New.Data.integral_forms_long_of_targetIndexNorm_le	New.LowerBound.TheoremC	New.Data.nat_le_of_hasLogBound	4 ≤ D.t	4	3.2e+16	3.2e+16	0	X	X	5
+New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData	New.LowerBound.RegularFamily.DenominatorForLifts	New.Data.nat_le_of_hasLogBound	D.r ≤ D.r * D.t	3.2e+16	6.4e+16	3.2e+16	X	X	X	5
+New.Data.projectedPoincareClassFactor_le_exp	New.UpperBound.ProjectedPoincareNorm	New.Data.nat_le_of_hasLogBound	Fintype.card D.RowIndex ≤ D.r * D.t	3.2e+16	6.4e+16	3.2e+16	X	X	X	5
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_goodForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.nat_lt_of_hasLogBound	1 < Fintype.card D.RowIndex	1	3.2e+16	3.2e+16	0	X	X	5
+New.Data.weylGauge_stdClassSum_stdClassSum_le_one	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.nat_le_of_hasLogBound	D.m ≤ 2 * D.n D.m	3.2e+15	3.52e+16	3.2e+16	X	X	X	5
+New.Data.firstFactorSize_sq_le_exp	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.nat_le_of_hasLogBound	D.m ≤ D.n D.m	3.2e+15	3.52e+16	3.2e+16	X	X	X	5
+New.Data.trace_mul_tupleIdem_eq	New.AutomorphicForm.FormSpaces.GoodFormMultiplicities	New.Data.nat_le_of_hasLogBound	2 ≤ Fintype.card D.RowIndex	2	3.2e+16	3.2e+16	0	X	X	5
+New.Data.re_coeff_one_sub_goodIdempotentAbove_le	New.BesselPoincare.GoodTypes	New.Data.nat_lt_of_hasLogBound	1 < Fintype.card D.RowIndex	1	3.2e+16	3.2e+16	0	X	X	5
+New.Data.quotientPair._proof_23	New.NumberTheory.Twists.CriticalPairs	New.Data.nat_le_of_hasLogBound	1 ≤ D.t	1	3.2e+16	3.2e+16	0	X	X	5
+New.Selmer.not_q₂_dvd_mul_pow_mul	New.LowerBound.RegularFamily.RepresentationData	New.Data.nat_lt_of_hasLogBound	D.m * (4 * D.r + 2) < 2 ^ D.towerExp	3.52e+16	7.04e+16	3.52e+16	X	X	X	5.5
+New.Selmer.exists_mFoldTwist_hasDenominatorsLe	New.LowerBound.RegularFamily.TwistAtOnePrime	New.Data.nat_le_of_hasLogBound	1 ≤ 2 * D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+New.Data.CriticalPair.normalizedPairLift_apply	New.ThetaLift.PairLifts.NormalizedPairLiftExpansion	New.Data.nat_le_of_hasLogBound	1 ≤ 2 * D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+New.Data.CriticalPair.normSqAt_normalizedPairLiftClassBound_le	New.ThetaLift.PairLifts.AlgebraicPartJetBounds	New.Data.nat_le_of_hasLogBound	1 ≤ D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+_private.New.ThetaLift.PairLifts.AlgebraicPartIntegrality.0.New.Data.CriticalPair.classAut_lValueData_chosenLevel	New.ThetaLift.PairLifts.AlgebraicPartIntegrality	New.Data.nat_le_of_hasLogBound	1 ≤ 2 * D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+New.Data.CriticalPair.detPeriodScale_spec	New.LowerBound.RegularFamily.Twisting.ClassSums	New.Data.nat_le_of_hasLogBound	1 ≤ D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+_private.New.LowerBound.RegularFamily.LocalExponents.0.log_card_stdClasses_le	New.LowerBound.RegularFamily.LocalExponents	New.Data.nat_le_of_hasLogBound	1 ≤ D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+New.Data.mainPairTestCoefficient_spec	New.LowerBound.HeckeValues.TestFormPairings	New.Data.nat_le_of_hasLogBound	1 ≤ 2 * D.n D.m	1	3.52e+16	3.52e+16	0	X	X	5.5
+New.Data.tsum_partnerMinTerm_add_le	New.NumberTheory.PrimeSums.NearPairs	New.Data.le_of_hasLogBound	↑D.k ≤ 2 ^ D.towerExp	3.2e+16	7.04e+16	3.84e+16	X	X	X	6
+New.Data.filling._proof_92	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	D.k ≤ New.Core.numInfPlaces D.E	3.2e+16	7.04e+16	3.84e+16	X	X	X	6
+New.Data.card_stdClasses_le_exp_mul_log	New.AutomorphicForm.FormSpaces.ClassNumberBounds	New.Data.le_of_hasLogBound	2 * ↑(New.Core.numInfPlaces D.E) * (2 * ↑(D.n D.m)) ^ 2 ≤ D.x ^ 29	1.408e+17	1.856e+17	4.479e+16	X	X	X	6.998
+New.Data.log_classNumber_le	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.le_of_hasLogBound	Real.log ((2 ^ (2 * D.f) * (D.rootDisc ^ D.f) ^ 2) ^ (2 * D.f + 1)) ≤ D.x ^ 30	1.409e+17	1.92e+17	5.111e+16	X	X	X	7.986
+New.Data.compositeLiftLogError_le_errorUnit	New.UpperBound.Size.CompositeLiftSize	New.Data.le_of_hasLogBound	6 * (↑(Fintype.card D.Φ) * (↑(D.n D.m) * (↑(D.n D.m) * ↑D.gap))) * Real.log (↑(Fintype.card D.Φ) * (↑(D.n D.m) * (↑(D.n D.m) * ↑D.gap))) ≤ D.x ^ 70	3.969e+17	4.48e+17	5.112e+16	X	X	X	7.988
+New.Data.besselSystem._proof_35	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7	1.664e+17	2.24e+17	5.759e+16	X	X	X	8.998
+New.Data.besselSystem._proof_36	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7	1.664e+17	2.24e+17	5.759e+16	X	X	X	8.998
+New.Data.besselSystem._proof_31	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7	1.664e+17	2.24e+17	5.759e+16	X	X	X	8.998
+New.Data.besselSystem._proof_34	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7	1.664e+17	2.24e+17	5.759e+16	X	X	X	8.998
+New.Data.besselSystem._proof_32	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7	1.664e+17	2.24e+17	5.759e+16	X	X	X	8.998
+New.Data.besselSystem._proof_33	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7	1.664e+17	2.24e+17	5.759e+16	X	X	X	8.998
+New.Data.lowBoxes_le	New.YoungDiagram.Sizes.TruncatedDiagramCounts	New.Data.le_of_hasLogBound	↑D.k * D.x ^ 42 + ↑(D.n (j + 1) * D.n (j + 1)) * ↑D.gap ≤ D.x ^ 60	3.264e+17	3.84e+17	5.76e+16	X	X	X	9
+New.Data.besselSystem_spec	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	New.gapThreshold D.shape.BesselIndex (10 * Fintype.card D.shape.BesselIndex ^ 5) ≤ New.gapThreshold D.shape.BesselIndex (D.r ^ 7)	1.6e+17	2.24e+17	6.4e+16	X	X	X	10
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_lt_of_hasLogBound	N < A	6.4e+16	1.28e+17	6.4e+16	X	X	X	10
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_lt_of_hasLogBound	8 * (Fintype.card (D.Y 0) + 1) ^ 2 < A	6.4e+16	1.28e+17	6.4e+16	X	X	X	10
+New.Data.regularRatioLogSumBound_le_x₁	New.LowerBound.RegularFamily.LocalExponents	New.Data.nat_le_of_hasLogBound	1 ≤ D.r * D.t	1	6.4e+16	6.4e+16	0	X	X	10
+New.Data.apply_deltaE_mem_Icc	New.BesselPoincare.FrameMass	New.Data.le_of_hasLogBound	2 ≤ v ↑(P.deltaE D.towerExp)	2	6.4e+16	6.4e+16	0	X	X	10
+New.Data.besselSystem_hasLocalBounds	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	4000 * D.shape.n ≤ D.f	3.2e+15	7.04e+16	6.72e+16	X	X	X	10.5
+New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData	New.LowerBound.RegularFamily.DenominatorForLifts	New.Data.nat_le_of_hasLogBound	4 ≤ D.m ^ 22	4	7.04e+16	7.04e+16	0	X	X	11
+New.Selmer.eventually_exists_lettersReadThick_of_admissibleData	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	D.halfGap ^ 3 ≤ (2 ^ D.towerExp) ^ 12	7.68e+17	8.448e+17	7.68e+16	X	X	X	12
+New.Data.isLargeDegree_of_le_card	New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator	New.Data.le_of_hasLogBound	1 / (↑D.m ^ 2 * ↑D.f) ≤ 1	-7.68e+16	0	7.68e+16	X	0	X	12
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	D.b ≤ loss	6.4e+27	6.4e+27	7.706e+16	B	B	X	12.04
+New.Data.mul_nStar_add_t_le_halfGap	New.LowerBound.ComparisonGeometry.ComparisonData	New.Data.nat_le_of_hasLogBound	D.holomorphicKernelGap + D.t ≤ D.halfGap	1.664e+17	2.56e+17	8.959e+16	X	X	X	14
+New.Data.lowColumns_le	New.YoungDiagram.Sizes.TruncatedDiagramCounts	New.Data.le_of_hasLogBound	D.x ^ 42 + ↑(D.n (j + 1)) * ↑D.gap ≤ D.x ^ 60	2.912e+17	3.84e+17	9.28e+16	X	X	X	14.5
+New.Data.trace_mul_tupleIdem_eq	New.AutomorphicForm.FormSpaces.GoodFormMultiplicities	New.Data.nat_le_of_hasLogBound	New.gapThreshold D.RowIndex (10 * Fintype.card D.RowIndex ^ 5) ≤ D.gap	1.6e+17	2.56e+17	9.6e+16	X	X	X	15
+New.Data.regularRatioLogSumBound_le_x₁	New.LowerBound.RegularFamily.LocalExponents	New.Data.nat_le_of_hasLogBound	8 ≤ (4 * D.f + 3) * D.r	8	1.024e+17	1.024e+17	0	X	X	16
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	99 * (D.k * D.t * (D.k * D.t) + (4 * D.t + 1) * (D.k * D.t) + D.k * D.t + 4 * D.t + D.m) ≤ D.halfGap	1.28e+17	2.56e+17	1.28e+17	X	X	X	20
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	New.gapThreshold (D.Y 0) (4 * A) ≤ D.gap	1.28e+17	2.56e+17	1.28e+17	X	X	X	20
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	New.gapThreshold (D.Y 0 ⊕ Unit) (2 * A) ≤ D.gap	1.28e+17	2.56e+17	1.28e+17	X	X	X	20
+New.Data.isConjKernelPair_gridKernel	New.LowerBound.GridPaths.PathData	New.Data.nat_le_of_hasLogBound	500 * (2 * D.n D.m) ^ 3 ≤ D.gap	1.056e+17	2.56e+17	1.504e+17	X	X	X	23.5
+New.Data.mul_card_gridIndex_add_pow_three_le	New.YoungDiagram.Grids.Parameters	New.Data.nat_le_of_hasLogBound	500 * (2 * D.n D.m + 2 * D.n D.m) ^ 3 + D.t + 2 ≤ D.gap	1.056e+17	2.56e+17	1.504e+17	X	X	X	23.5
+New.Data.paramsCorrespond_descentPair	New.ThetaLift.SingleLifts.DescentPairOfData	New.Data.nat_le_of_hasLogBound	500 * (D.r + (D.r + D.t)) ^ 3 + D.t + 2 ≤ D.gap	9.6e+16	2.56e+17	1.6e+17	X	X	X	25
+New.Data.isCuspKernel_typeKernel_paramW	New.AutomorphicForm.FormSpaces.PrincipalForms	New.Data.nat_le_of_hasLogBound	500 * D.r ^ 3 ≤ D.halfGap	9.6e+16	2.56e+17	1.6e+17	X	X	X	25
+New.Selmer.eventually_exists_lettersReadThick_of_admissibleData	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	2 * New.Core.numInfPlaces D.E ≤ D.halfGap	7.041e+16	2.56e+17	1.856e+17	X	X	X	29
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	99 * ((D.halfGap ^ 2 + 1 + 4 * D.t) * (D.k * D.t) + (D.halfGap ^ 2 + 1) + D.halfGap) ≤ D.halfGap ^ 3	5.76e+17	7.68e+17	1.92e+17	X	X	X	30
+New.Data.card_gridIndex_square_le	New.LowerBound.AuxiliaryForms.TurnPeriodTransfer	New.Data.nat_le_of_hasLogBound	D.n D.m ≤ D.halfGap	3.52e+16	2.56e+17	2.208e+17	X	X	X	34.5
+New.Data.card_le_gap	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.le_of_hasLogBound	40 * ↑D.k ≤ ↑D.gap	3.2e+16	2.56e+17	2.24e+17	X	X	X	35
+New.Selmer.summand_defect_le_at_place	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	3 * D.t ≤ D.halfGap	3.2e+16	2.56e+17	2.24e+17	X	X	X	35
+New.Data.quotientPair._proof_24	New.NumberTheory.Twists.CriticalPairs	New.Data.nat_le_of_hasLogBound	D.t ≤ D.gap	3.2e+16	2.56e+17	2.24e+17	X	X	X	35
+New.Data.expandedTranslationLogBound_le	New.UpperBound.Size.CompositeLiftSize	New.Data.le_of_hasLogBound	Real.log (↑D.M ^ (3 * D.f * D.m * D.n D.m ^ 2) * ↑D.N ^ (D.f * D.m * D.n D.m)) ≤ D.x ^ 60	1.441e+17	3.84e+17	2.399e+17	X	X	X	37.49
+New.Data.diagramWeight_le_rowMainLength_add_halfGap_sq	New.YoungDiagram.Sizes.RowSize	New.Data.nat_le_of_hasLogBound	D.m * D.gap + D.halfGap ≤ D.halfGap ^ 2	2.592e+17	5.12e+17	2.528e+17	X	X	X	39.5
+New.Selmer.isMainSummandWeights_descentPair	New.LowerBound.RegularFamily.MainSummands	New.Data.nat_le_of_hasLogBound	2 * D.m * D.gap ≤ 2 * D.halfGap ^ 2	2.592e+17	5.12e+17	2.528e+17	X	X	X	39.5
+New.Selmer.summand_defect_le_at_place	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	2 * D.m * (2 * D.halfGap) ≤ D.halfGap ^ 2	2.592e+17	5.12e+17	2.528e+17	X	X	X	39.5
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_lt_of_hasLogBound	D.m * D.gap + D.halfGap < D.halfGap ^ 2 + 1	2.592e+17	5.12e+17	2.528e+17	X	X	X	39.5
+New.Data.normSqAt_goodProjTranslate_le	New.ThetaLift.LowerRow.GoodProjectionLifts	New.Data.lt_of_hasLogBound	D.x ^ 30 + ↑4 * Real.log ↑New.Data.chosenGroupOrder < D.x ^ 99	2.048e+17	6.336e+17	4.288e+17	X	X	X	67
+New.Data.projectedPoincareClassFactor_le_exp	New.UpperBound.ProjectedPoincareNorm	New.Data.lt_of_hasLogBound	D.x ^ 30 + ↑4 * Real.log ↑New.Data.chosenGroupOrder < D.x ^ 99	2.048e+17	6.336e+17	4.288e+17	X	X	X	67
+New.Selmer.exists_cyclotomicGenerator_pow_sub_one_dvd	New.LowerBound.RegularFamily.RibetBounds	New.Data.nat_le_of_hasLogBound	D.t ≤ D.halfGap ^ 2	3.2e+16	5.12e+17	4.8e+17	X	X	X	75
+New.Data.norm_lastPathPeriod_le	New.LowerBound.AuxiliaryForms.LastPathBounds	New.Data.le_of_hasLogBound	↑D.m ^ 2 * (2 * ↑(D.n D.m) * (↑D.natB * (↑D.f * Real.log ↑D.M))) + 2 * ↑D.m * ((2 * ↑(D.n D.m)) ^ 2 * (↑D.natB * (↑D.f * Real.log ↑D.M))) + 2 * ↑D.m * ((2 * ↑(D.n D.m)) ^ 2 * (↑D.natB * (↑D.f * Real.log ↑D.M))) + (↑D.m * (D.x ^ 99 * D.b ^ 2) + (↑D.m + 1) * (D.x ^ 99 * D.b ^ 2)) + (3 * (↑D.natB * ↑D.r ^ 4 * Real.log (↑D.natB * ↑D.r ^ 4)) + ↑D.m * (D.x ^ 99 * D.b ^ 2) + ↑D.m * (D.x ^ 99 * D.b ^ 2)) ≤ D.x ^ 200 * D.b ^ 2	1.28e+28	1.28e+28	6.432e+17	B	B	X	100.5
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	99 * (D.offWeight * D.halfGap ^ 3 + D.offWeight) ≤ D.natB	6.4e+27	6.4e+27	6.399e+21	B	B	X1	0.9999
+New.Data.regularRatioLogSumBound_le_x₁	New.LowerBound.RegularFamily.LocalExponents	New.Data.le_of_hasLogBound	(4 * ↑D.f + 3) * ↑D.r * Real.log ↑New.Data.chosenGroupOrder + 2 ≤ D.x₁	3.072e+17	6.4e+21	6.4e+21	X	X1	X1	1
+New.Data.error_le_padicValNat_lossProduct	New.NumberTheory.PrimeSums.NearPairs	New.Data.le_of_hasLogBound	(81 * ↑D.towerExp + 1) * (↑D.a / D.x₁) ≤ D.b / (↑D.k * ↑D.k)	6.4e+27	6.4e+27	6.4e+21	B	B	X1	1
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	New.YoungDiagram.Sizes.MarkedDiagramCounts	New.Data.le_of_hasLogBound	↑(D.ceilLogLifts p) * (↑D.a / D.x₁ + D.x ^ 60) ≤ ↑D.a / ↑D.m / ↑D.m + ↑D.a / D.x₁	6.4e+27	6.4e+27	6.4e+21	B	B	X1	1
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	New.YoungDiagram.Sizes.MarkedDiagramCounts	New.Data.le_of_hasLogBound	↑(D.ceilLogLifts p) * (↑D.a / D.x₁ + D.x ^ 60) ≤ ↑D.a / ↑D.m / ↑D.m	6.4e+27	6.4e+27	6.4e+21	B	B	X1	1
+New.Data.weight_mem_Icc	New.Setting.Sizes.Weights	New.Data.le_of_hasLogBound	↑D.a / D.x₁ ≤ ↑D.a / D.x	6.4e+27	6.4e+27	6.4e+21	B	B	X1	1
+New.Data.localPrimeSum_eq_zero	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	1 ≤ D.x₁	0	6.4e+21	6.4e+21	0	X1	X1	1
+New.Data.sum_allowedLoss_mul_log_le	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	1 ≤ D.x₁	0	6.4e+21	6.4e+21	0	X1	X1	1
+New.Data.primeSum_le	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	1 ≤ D.x₁	0	6.4e+21	6.4e+21	0	X1	X1	1
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	D.x ^ 99 + D.x ^ 202 * D.b ^ 2 ≤ 2 * D.x₁ ^ 2 * D.b ^ 2	1.28e+28	1.28e+28	1.28e+22	B	B	X1	2
+New.Data.card_besselCoord_mul_factorial_le	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	(↑D.k + ↑D.a) * ↑D.k ≤ √√D.b ^ 5	6.4e+27	8e+27	1.6e+27	B	B	X1	2.5e+05
+New.Data.inv_pow_le_firstMinimum_mul	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	(D.b ^ 13)⁻¹ ≤ (√(5 * D.b * √D.b))⁻¹ * (√(5 * D.b * D.b ^ 23))⁻¹	-8.32e+28	-8.16e+28	1.6e+27	B	B	X1	2.5e+05
+New.Data.mul_log_pow_five_mul_pow_le_a	New.NumberTheory.Marked.ExceptionalPrimeBounds	New.Data.le_of_hasLogBound	(↑N * ↑D.k * (↑e * ↑N * D.logX₁) / (1 / (↑D.m ^ 2 * ↑D.f))) ^ 5 * √D.b ≤ ↑D.a	3.2e+27	6.4e+27	3.2e+27	B	B	X1	5e+05
+New.Data.paddedMinorDegree_spec	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	↑(Fintype.card D.Φ) * (2 * ↑D.m * (5 * D.b)) ≤ D.b * √D.b	6.4e+27	9.6e+27	3.2e+27	B	B	X1	5e+05
+New.Data.exists_isPeak_carrierForm	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	1 ≤ √D.b	0	3.2e+27	3.2e+27	0	B	B	0.5
+New.Data.averagedKernelDatum_error_le	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	100 * (D.b * √D.b + 2 * ↑(2 * D.nStar)) / (D.b ^ 6) ^ 2 ≤ (D.b ^ 10)⁻¹	-6.72e+28	-6.4e+28	3.2e+27	B	B	B	0.5
+_private.New.UpperBound.Divisibility.GainComparison.0.New.Data.diagramComparisonLoss_le_loss_div	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	(D.x₁ + 1) * (2 * D.x ^ 60) ≤ u	6.4e+21	6.4e+27	6.4e+27	X1	B	B	1
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	4 * (2 * D.x₁ ^ 2 + D.b⁻¹) ≤ D.b	1.28e+22	6.4e+27	6.4e+27	X1	B	B	1
+New.Data.sum_log_smallNonsplitPrimes_union_le	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	↑⌈D.x₁⌉₊ * D.x₁ + Real.log ↑D.N ≤ D.b	1.28e+22	6.4e+27	6.4e+27	X1	B	B	1
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	99 * D.halfGap ^ 3 ≤ D.offWeight	7.68e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Selmer.isMainSummandWeights_descentPair	New.LowerBound.RegularFamily.MainSummands	New.Data.nat_lt_of_hasLogBound	2 * D.halfGap ^ 2 + D.t < D.liftWeight j v	5.12e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.abs_targetParameter_sub_lowestKType_le_and_eq	New.YoungDiagram.Grids.SteepNumbering	New.Data.nat_le_of_hasLogBound	D.gap ^ 2 ≤ D.liftWeight 0 τ	5.12e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Selmer.isMainSummandWeights_mainPair	New.LowerBound.RegularFamily.MainSummands	New.Data.nat_lt_of_hasLogBound	2 * D.halfGap ^ 2 + D.t < D.liftWeight j v	5.12e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.steepNumbering_spec	New.YoungDiagram.Grids.SteepNumbering	New.Data.nat_le_of_hasLogBound	D.gap ^ 2 ≤ D.liftWeight 0 τ	5.12e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.IsMarked.card_mul_transferExponent_add_sum_lowColumns_le	New.YoungDiagram.Sizes.MarkedDiagramCounts	New.Data.le_of_hasLogBound	D.x ^ 60 ≤ ↑D.a / ↑p / ↑D.m	3.84e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.log_shiftedWeight_le	New.Setting.Sizes.Weights	New.Data.le_of_hasLogBound	D.x ^ 42 ≤ ↑(D.weight σ) * D.x⁻¹	2.688e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.error_le_padicValNat_lossProduct	New.NumberTheory.PrimeSums.NearPairs	New.Data.le_of_hasLogBound	3 * (D.logB + 2) + D.x ^ 42 + 1 ≤ ↑D.a / D.x₁	2.688e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.two_mul_gap_le_abs_gridParam_sub	New.YoungDiagram.Grids.Parameters	New.Data.nat_le_of_hasLogBound	2 * D.gap ≤ D.liftWeight (l + 1) τ	2.56e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.three_mul_halfGap_le_abs_targetParameter_add_liftWeight	New.YoungDiagram.Grids.GridCentres	New.Data.nat_le_of_hasLogBound	2 * D.gap ≤ D.liftWeight (o + l + 1) τ	2.56e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.sum_ite_targetParameter_sub_sum_ite_mem_Icc	New.YoungDiagram.Grids.GridInterlacing	New.Data.nat_le_of_hasLogBound	D.gap ≤ D.liftWeight 1 τ	2.56e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.halfGap_le_targetParameter_add_liftWeight	New.YoungDiagram.Grids.GridCentres	New.Data.nat_le_of_hasLogBound	D.gap ≤ D.liftWeight j τ	2.56e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.gap_le_liftWeight_succ	New.YoungDiagram.Grids.GridCentres	New.Data.nat_le_of_hasLogBound	D.gap ≤ D.liftWeight (l + 1) τ	2.56e+17	6.4e+27	6.4e+27	X	B	B	1
+_private.New.UpperBound.Divisibility.GainComparison.0.New.Data.diagramComparisonLoss_le_loss_div	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	↑(D.n (j + 1)) ^ 3 * D.logB ^ 2 ≤ u	1.057e+17	6.4e+27	6.4e+27	X	B	B	1
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	↑D.m * ↑D.m * (↑D.t * D.x₁) ≤ D.b	6.4e+21	6.4e+27	6.4e+27	X1	B	B	1
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	2 * (↑D.m * ↑D.m * (↑D.t * D.x₁)) ≤ D.b	6.4e+21	6.4e+27	6.4e+27	X1	B	B	1
+New.Data.logLevelTarget_mem_Icc	New.NumberTheory.Levels.LevelN.Size	New.Data.le_of_hasLogBound	1 ≤ ↑(D.weight τ)	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselAveragePoint._proof_9	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ ↑(D.liftWeight 0 v)	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.gridStationaryPoints._proof_22	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	1 ≤ ↑(D.liftWeight 0 w)	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselAveragePoint_spec	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ ↑(D.liftWeight 0 v)	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	1 ≤ ↑(D.liftWeight 0 w)	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.error_le_padicValNat_lossProduct	New.NumberTheory.PrimeSums.NearPairs	New.Data.le_of_hasLogBound	1 ≤ ↑D.a / D.x₁	0	6.4e+27	6.4e+27	0	B	B	1
+_private.New.NumberTheory.PrimeSums.PrimeSumBounds.0.New.Data.primeSum_eq_sum_localPrimeSum._proof_1_7	New.NumberTheory.PrimeSums.PrimeSumBounds	New.Data.nat_le_of_hasLogBound	⌈D.x₁⌉₊ ≤ D.a	6.4e+21	6.4e+27	6.4e+27	X1	B	B	1
+New.Data.sum_aPlaces_primeSum	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	Real.exp D.logX₁ ≤ ↑D.a	6.4e+21	6.4e+27	6.4e+27	X1	B	B	1
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	D.x₁ ≤ D.projectionDenominatorLogBudget	6.4e+21	6.4e+27	6.4e+27	X1	B	B	1
+New.Data.filling._proof_45	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	(200 * (↑(New.Core.numInfPlaces D.E) * ↑D.k) * NumberField.rootDiscr D.E) ^ 1000 ≤ D.b	1.792e+20	6.4e+27	6.4e+27	X	B	B	1
+_private.New.LowerBound.RegularFamily.LocalExponents.0.log_defectProduct_le	New.LowerBound.RegularFamily.LocalExponents	New.Data.le_of_hasLogBound	120 * ↑D.halfGap ^ 6 ≤ D.b	1.536e+18	6.4e+27	6.4e+27	X	B	B	1
+_private.New.LowerBound.RegularFamily.LocalExponents.0.log_defectProduct_le	New.LowerBound.RegularFamily.LocalExponents	New.Data.le_of_hasLogBound	30 * ↑D.halfGap ^ 3 ≤ D.b	7.68e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Rows.card_columnFilling_mul_hookNumberMinus_sq_le	New.LowerBound.ComparisonOperators.GluingMapBounds	New.Data.le_of_hasLogBound	↑(Fintype.card D.Φ) * (↑D.t * (↑D.t * ↑D.gap)) * (↑D.t + 1) + 6 * (↑(Fintype.card D.Φ) * (↑D.t * (↑D.t * ↑D.gap)) * (↑(Fintype.card D.Φ) * (↑D.t * (↑D.t * ↑D.gap)))) ≤ ↑D.f * ↑D.m * D.b * D.logB ^ 2 / 4	7.808e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Selmer.two_mul_tame_exponent_le_defectBound	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.le_of_hasLogBound	2 * (3 * (↑D.r ^ 2 * ((↑D.r + ↑D.t) * ↑D.r + 1) ^ 2) + 150 * (↑D.halfGap ^ 2 + 1 + 4 * ↑D.t + 1)) ≤ 10 ^ 6 * (↑D.m / ↑D.k * (↑D.natB * 1)) / ↑D.t	5.12e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.x_pow_le_lossFactorCount	New.NumberTheory.PrimeSums.NearPairs	New.Data.le_of_hasLogBound	D.x ^ 42 ≤ ↑⌈6 * D.b / ↑D.k⌉₊	2.688e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.weight_add_x_pow_le_two_mul_b	New.Setting.Sizes.Weights	New.Data.le_of_hasLogBound	D.x ^ 42 ≤ D.b	2.688e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.quotientPair._proof_17	New.NumberTheory.Twists.CriticalPairs	New.Data.le_of_hasLogBound	↑(D.m * D.gap) ≤ 4 * D.b	2.592e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.nat_le_of_hasLogBound	⌈D.x⌉₊ * (20 * A * (D.f + 1) * (3 * Fintype.card (D.Y 0) + 2)) ≤ D.natB	2.368e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Rows.card_stdClasses_le_exp_of_le	New.LowerBound.ComparisonOperators.GluingMapBounds	New.Data.le_of_hasLogBound	D.x ^ 29 * (1 + Real.log ↑(D.M ^ 2)) ≤ D.b	1.857e+17	6.4e+27	6.4e+27	X	B	B	1
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	D.x ^ 33 + 8 * ↑D.f ≤ D.projectionDenominatorLogBudget	2.112e+17	6.4e+27	6.4e+27	X	B	B	1
+New.Data.log_M_div_bigOmega_mem_Icc	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.le_of_hasLogBound	↑D.M / P.bigOmega D.towerExp ≤ D.b ^ 23	1.408e+29	1.472e+29	6.4e+27	B	B	B	1
+New.Data.abs_log_M_mul_rootDisc_le	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.le_of_hasLogBound	↑D.M * D.rootDisc / (2 * Real.pi) ≤ D.b ^ 23	1.408e+29	1.472e+29	6.4e+27	B	B	B	1
+New.Data.instHasLevelAndSizeBoundsEFilling	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	↑D.M * v ↑(P.deltaE D.towerExp) / (2 * Real.pi) ≤ D.b ^ 23	1.408e+29	1.472e+29	6.4e+27	B	B	B	1
+New.Data.filling._proof_96	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	NumberField.rootDiscr D.E ≤ D.b	7.68e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.apply_deltaE_mem_Icc	New.BesselPoincare.FrameMass	New.Data.le_of_hasLogBound	v ↑(P.deltaE D.towerExp) ≤ D.b	7.68e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.f_div_N_sub_one_le	New.AutomorphicForm.SourceForms.RamificationDimensions	New.Data.le_of_hasLogBound	↑D.f ≤ D.b	7.041e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.filling._proof_94	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑(New.Core.numInfPlaces D.E) ≤ D.b / 1000	7.041e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.sum_allowedLoss_mul_log_le	New.NumberTheory.PrimeSums.PrimeLossBounds	New.Data.le_of_hasLogBound	2 * (↑(D.n D.m) * ↑(D.n D.m)) ≤ D.b	7.04e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.besselAveragePoint_spec	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	8 * ↑D.shape.n * ↑D.shape.r ≤ D.b	3.52e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.sum_two_div_two_pow_le_log_sub	New.BesselPoincare.FrameMass	New.Data.le_of_hasLogBound	(↑D.r - ↑D.k) * (2 / 2 ^ D.ϱ) + 2 * (↑D.f * (2 / ↑D.N)) ≤ 2 * D.b⁻¹ ^ 9 / (D.b⁻¹ ^ 9 + 2)	-6.4e+28	-5.76e+28	6.4e+27	B	B	B	1
+New.Data.emptyRowPair._proof_24	New.LowerBound.HeckeValues.UntwistedPairNorm	New.Data.le_of_hasLogBound	↑D.t ≤ 4 * D.b	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.two_mul_r_le_b	New.LowerBound.ComparisonGeometry.ComparisonData	New.Data.le_of_hasLogBound	2 * ↑D.r ≤ D.b	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.filling._proof_95	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.k ≤ D.b	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.volU_div_volU_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.r ≤ D.b	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.realPlaceSizes	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	8 * ↑D.shape.r ≤ D.b	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.besselSystem._proof_39	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	8 * ↑D.shape.r ≤ D.b	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.a_pow_four_le_pow_pow	New.NumberTheory.Marked.ExceptionalPrimeBounds	New.Data.le_of_hasLogBound	↑D.a ^ 4 ≤ Real.exp (D.logB * 5)	2.56e+28	3.2e+28	6.4e+27	B	B	B	1
+New.Data.lowestKTypeIndex_spec	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	D.k ≤ D.a	3.2e+16	6.4e+27	6.4e+27	X	B	B	1
+New.Data.jetSize_mem_Icc	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.le_of_hasLogBound	↑D.a ≤ D.b ^ 2	6.4e+27	1.28e+28	6.4e+27	B	B	B	1
+New.Data.weylDimensionPoly_paramW_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	3 * ↑D.a ≤ D.b ^ 2	6.4e+27	1.28e+28	6.4e+27	B	B	B	1
+New.Data.card_besselSystem_le_pow	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	↑D.k + ↑D.a ≤ D.b ^ 2	6.4e+27	1.28e+28	6.4e+27	B	B	B	1
+New.Data.rowSizeSlack_le_errorUnit_div_two	New.UpperBound.Size.ChainSize	New.Data.le_of_hasLogBound	↑(2 * D.a) + 1 ≤ D.b ^ 2	6.4e+27	1.28e+28	6.4e+27	B	B	B	1
+New.Data.liftWeight_add_columnCount_le	New.YoungDiagram.Sizes.SourceColumnBounds	New.Data.le_of_hasLogBound	3 * ↑(D.liftWeight 0 v) + ↑D.a ≤ D.b ^ 2	6.4e+27	1.28e+28	6.4e+27	B	B	B	1
+New.Data.exists_isPeak_carrierForm	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	3 * ↑D.m ≤ 5 * D.b	3.2e+15	6.4e+27	6.4e+27	X	B	B	1
+New.Data.filling._proof_97	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑(D.shape.ϱ + 1) ≤ D.b	3.2e+15	6.4e+27	6.4e+27	X	B	B	1
+New.Data.filling._proof_101	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑(D.levelPrime 0 * D.levelPrime 1) ≤ D.b ^ 23	1.408e+29	1.472e+29	6.4e+27	B	B	B	1
+New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	D.b ^ 19 ≤ ↑D.M	1.216e+29	1.28e+29	6.4e+27	B	B	B	1
+New.Data.filling._proof_102	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	D.b ^ 19 ≤ ↑(D.levelPrime 0 * D.levelPrime 1)	1.216e+29	1.28e+29	6.4e+27	B	B	B	1
+New.Data.eight_mul_pow_mul_two_pow_le	New.LowerBound.ComparisonOperators.ThetaKernelIsolation	New.Data.le_of_hasLogBound	2000 * (↑D.t + (2 * (5 * D.b) + ↑D.t) + 1) ^ 6 ≤ D.b ^ 7	3.84e+28	4.48e+28	6.4e+27	B	B	B	1
+New.Data.scaledVolumeRatio_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ D.b	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.scaledVolumeRatio_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	Real.pi ≤ D.b	4	6.4e+27	6.4e+27	0	B	B	1
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_goodForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.le_of_hasLogBound	1000 ≤ D.b	1000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.volU_div_volU_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ D.b	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.exists_isPeak_carrierForm	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	2 ≤ 5 * D.b	2	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem._proof_35	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	2 ≤ 5 * D.b	2	6.4e+27	6.4e+27	0	B	B	1
+New.Data.eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.lt_of_hasLogBound	10 < D.b	10	6.4e+27	6.4e+27	0	B	B	1
+New.Data.weylDimensionPoly_paramW_le	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ D.b	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem._proof_36	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem._proof_31	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.pow_div_le_pow_sub_one	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	2 ≤ D.b	2	6.4e+27	6.4e+27	0	B	B	1
+New.Data.realPlaceSizes	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ D.b	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.realPlaceSizes	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2 ≤ D.b	2	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem._proof_34	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem._proof_32	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+_private.New.LowerBound.RegularFamily.LocalExponents.0.log_defectProduct_le	New.LowerBound.RegularFamily.LocalExponents	New.Data.le_of_hasLogBound	2 ≤ D.b	2	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem_hasLocalBounds	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.sum_aPlaces_primeSum	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	Real.exp D.logX ≤ ↑D.a	6.4e+15	6.4e+27	6.4e+27	X	B	B	1
+New.Data.besselSystem._proof_33	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.filling._proof_99	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1 ≤ D.b	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.besselSystem._proof_17	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	2000 ≤ D.b	2000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.filling._proof_98	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	1000 ≤ D.b	1000	6.4e+27	6.4e+27	0	B	B	1
+New.Data.two_pow_mul_pow_f_le_b_pow_nStar	New.LowerBound.ComparisonOperators.ThetaKernelIsolation	New.Data.le_of_hasLogBound	1 ≤ D.b	0	6.4e+27	6.4e+27	0	B	B	1
+New.Data.two_pow_mul_pow_f_le_b_pow_nStar	New.LowerBound.ComparisonOperators.ThetaKernelIsolation	New.Data.le_of_hasLogBound	2 ^ 25 ≤ D.b	50	6.4e+27	6.4e+27	0	B	B	1
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_goodForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.le_of_hasLogBound	↑D.f * ((1 + ↑(P.q₂ D.towerExp) + 2 * ↑(Fintype.card D.RowIndex)) / ↑(D.levelPrime i)) + Real.exp (-(9 * D.logB)) ≤ (D.b ^ 8)⁻¹ / 2	-5.76e+28	-5.12e+28	6.4e+27	B	B	B	1
+New.Data.re_coeff_one_sub_goodIdempotentAbove_le	New.BesselPoincare.GoodTypes	New.Data.le_of_hasLogBound	↑D.f * ((1 + ↑(P.q₂ D.towerExp) + 2 * ↑(Fintype.card D.RowIndex)) / ↑(D.levelPrime i)) + Real.exp (-(9 * D.logB)) ≤ (D.b ^ 8)⁻¹ / 2	-5.76e+28	-5.12e+28	6.4e+27	B	B	B	1
+New.Data.mul_jetSize_sub_mainPrimeSum_sub_le	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.le_of_hasLogBound	↑D.m * (1 + Real.log ↑D.a / 2) ≤ ↑D.a * D.logB	3.264e+15	6.4e+27	6.4e+27	X	B	B	1
+New.Data.jetSize_sub_mainPrimeSum_le	New.NumberTheory.PrimeSums.PrimeSumRemainder	New.Data.nat_le_of_hasLogBound	1 ≤ D.a	1	6.4e+27	6.4e+27	0	B	B	1
+New.Data.card_stdClasses_lastPathLevel_le	New.LowerBound.AuxiliaryForms.LastPathBounds	New.Data.le_of_hasLogBound	D.x ^ 29 * (1 + ↑D.natB * Real.log ↑D.M) ≤ D.x ^ 99 * D.b ^ 2	6.4e+27	1.28e+28	6.4e+27	B	B	B	1
+New.Data.rank_add_le_cube	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑D.k + ↑(3 * D.a) ≤ D.b ^ 3	6.4e+27	1.92e+28	1.28e+28	B	B	B	2
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	9 / D.b ^ 4 ≤ (8 * D.b ^ 2)⁻¹	-2.56e+28	-1.28e+28	1.28e+28	B	B	B	2
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	4 / D.b ^ 2 ≤ 2⁻¹	-1.28e+28	-2	1.28e+28	B	0	B	2
+New.Data.besselSystem._proof_35	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem._proof_36	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem._proof_31	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem._proof_34	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem._proof_32	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem_hasLocalBounds	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem._proof_33	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselSystem._proof_17	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	↑D.shape.r + ↑(3 * D.a) + 1 ≤ D.b ^ 4	6.4e+27	2.56e+28	1.92e+28	B	B	B	3
+New.Data.besselAveragePoint_spec	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	10 ^ 12 ≤ D.b ^ 3	120	1.92e+28	1.92e+28	0	B	B	3
+New.Data.besselSystem._proof_17	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	(↑D.shape.r + 1) ^ 4 * (↑(3 * D.a) + ↑D.shape.r + 1 + ↑(2 * D.shape.n ^ 2)) ≤ D.b ^ 5	6.4e+27	3.2e+28	2.56e+28	B	B	B	4
+New.Data.prod_sum_norm_sq_le_M_pow	New.LowerBound.ComparisonGeometry.LineCoordinates	New.Data.le_of_hasLogBound	↑(D.r + 11 * D.m + 1) * (↑D.M ^ 4) ^ 2 ≤ ↑D.M ^ 9	1.126e+30	1.152e+30	2.56e+28	B	B	B	4
+New.Data.filling._proof_31	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	(2 ^ D.ϱ)⁻¹ ≤ (D.b ^ 6)⁻¹	-6.4e+28	-3.84e+28	2.56e+28	B	B	B	4
+New.star_inequality	New.MainInequality.MainInequality	New.Data.le_of_hasLogBound	(D.b ^ 8)⁻¹ * (5 * Real.log (1 + 2 * D.b ^ 2)) ≤ 2 / D.b ^ 2	-5.12e+28	-1.28e+28	3.84e+28	B	B	B	6
+New.Data.eight_mul_pow_mul_two_pow_le	New.LowerBound.ComparisonOperators.ThetaKernelIsolation	New.Data.le_of_hasLogBound	1 ≤ D.b ^ 7	0	4.48e+28	4.48e+28	0	B	B	7
+New.Data.levelPrime_mem_Ioo	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.lt_of_hasLogBound	D.b ^ 2 < ↑(D.levelPrime i)	1.28e+28	6.4e+28	5.12e+28	B	B	B	8
+New.Selmer.summand_defect_le_at_place	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_lt_of_hasLogBound	D.natB + (D.m * D.gap + D.halfGap) + 6 * (4 * D.t + (D.halfGap ^ 2 + 1)) + D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2 < D.levelPrime n	6.4e+27	6.4e+28	5.76e+28	B	B	B	9
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	6 * ↑(D.liftWeight 0 w) ≤ √↑D.M	6.4e+27	6.4e+28	5.76e+28	B	B	B	9
+New.Selmer.summand_defect_le_at_place	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_lt_of_hasLogBound	D.offWeight + (D.m * D.gap + D.halfGap) + 6 * (4 * D.t + (D.halfGap ^ 2 + 1)) + D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2 < D.levelPrime n	6.4e+27	6.4e+28	5.76e+28	B	B	B	9
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_goodForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.le_of_hasLogBound	(1 + ↑(P.q₂ D.towerExp) + 2 * ↑(Fintype.card D.RowIndex)) / ↑(D.levelPrime i) ≤ 1	-6.329e+28	0	6.329e+28	B	0	B	9.889
+New.Data.re_coeff_one_sub_goodIdempotentAbove_le	New.BesselPoincare.GoodTypes	New.Data.le_of_hasLogBound	(1 + ↑(P.q₂ D.towerExp) + 2 * ↑(Fintype.card D.RowIndex)) / ↑(D.levelPrime i) ≤ 1	-6.329e+28	0	6.329e+28	B	0	B	9.889
+New.Data.IsSmallNonsplit.not_dvd_M_mul_N	New.NumberTheory.Marked.MarkedPlaces	New.Data.le_of_hasLogBound	D.x₁ ≤ ↑(D.levelPrime i)	6.4e+21	6.4e+28	6.4e+28	X1	B	B	10
+New.Data.abs_log_prod_unitSphereMass_sub_le	New.BesselPoincare.FrameMass	New.Data.nat_le_of_hasLogBound	8 * D.f ≤ 2 ^ D.ϱ	7.041e+16	6.4e+28	6.4e+28	X	B	B	10
+New.Data.abs_sum_log_mass_ratio_sub_le	New.BesselPoincare.FrameMass	New.Data.nat_le_of_hasLogBound	8 * D.f ≤ 2 ^ D.ϱ	7.041e+16	6.4e+28	6.4e+28	X	B	B	10
+New.Data.classAut_eq_bot_of_le_levelOf_chosenPlace	New.AutomorphicForm.Levels.ChosenLevel	New.Data.nat_lt_of_hasLogBound	(2 * (4 * D.n D.m)) ^ 2 < D.levelPrime i	7.04e+16	6.4e+28	6.4e+28	X	B	B	10
+_private.New.AutomorphicForm.FormSpaces.GoodLevelDimension.0.New.Data.finrank_goodForm_spaceW_pos	New.AutomorphicForm.FormSpaces.GoodLevelDimension	New.Data.nat_lt_of_hasLogBound	Fintype.card D.RowIndex < D.levelPrime i	3.2e+16	6.4e+28	6.4e+28	X	B	B	10
+New.Data.re_coeff_one_sub_goodIdempotentAbove_le	New.BesselPoincare.GoodTypes	New.Data.nat_lt_of_hasLogBound	Fintype.card D.RowIndex < D.levelPrime i	3.2e+16	6.4e+28	6.4e+28	X	B	B	10
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	↑(Fintype.card (D.Y 0 ⊕ Unit)) ≤ √↑D.M	3.2e+16	6.4e+28	6.4e+28	X	B	B	10
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	1 ≤ √↑D.M	0	6.4e+28	6.4e+28	0	B	B	10
+New.Data.leftSideSeriesScale_spec	New.LowerBound.CarrierForms.FirstFactorBounds	New.Data.nat_le_of_hasLogBound	(10 * D.m + 1) * q ≤ D.M	6.4e+27	1.28e+29	1.216e+29	B	B	B	19
+New.Data.one_add_logb_boxes_le	New.YoungDiagram.Sizes.TruncatedDiagramCounts	New.Data.le_of_hasLogBound	↑D.k * ↑(D.weight σ) + D.x ^ 60 ≤ ↑D.M	6.4e+27	1.28e+29	1.216e+29	B	B	B	19
+New.Data.filling._proof_33	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	(↑D.ϱ + 1) * (2 * ↑(New.Core.numInfPlaces D.E)) ≤ (2 ^ D.ϱ) ^ 2	7.361e+16	1.28e+29	1.28e+29	X	B	B	20
+New.Data.jetSize_le_add	New.NumberTheory.Sizes.JetSizeBound	New.Data.le_of_hasLogBound	1 ≤ ↑D.M / P.bigOmega D.towerExp	0	1.28e+29	1.28e+29	0	B	B	20
+New.Data.sum_rowSizeSum_le	New.YoungDiagram.Sizes.RowSize	New.Data.le_of_hasLogBound	1 ≤ ↑D.M / P.bigOmega D.towerExp	0	1.28e+29	1.28e+29	0	B	B	20
+New.Data.abs_log_M_mul_rootDisc_le	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.le_of_hasLogBound	1 ≤ ↑D.M * D.rootDisc / (2 * Real.pi)	0	1.28e+29	1.28e+29	0	B	B	20
+New.Data.instHasLevelAndSizeBoundsEFilling	New.BesselPoincare.LevelAndVolume	New.Data.le_of_hasLogBound	1 ≤ ↑D.M * v ↑(P.deltaE D.towerExp) / (2 * Real.pi)	0	1.28e+29	1.28e+29	0	B	B	20
+New.Data.eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	1 ≤ D.b ^ 23	0	1.472e+29	1.472e+29	0	B	B	23
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	2000 * (↑(Fintype.card (D.Y 0)) + ↑⌈20 * D.b⌉₊ + 1) ^ 6 ≤ β	3.84e+28	1.92e+29	1.536e+29	B	B	B	24
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	↑(Fintype.card (D.Y 0 ⊕ Unit)) + ↑(Fintype.card (D.Y 0)) + ↑⌈20 * D.b⌉₊ ≤ β	6.4e+27	1.92e+29	1.856e+29	B	B	B	29
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	↑D.f ≤ β	7.041e+16	1.92e+29	1.92e+29	X	B	B	30
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	10 ^ 12 ≤ β	120	1.92e+29	1.92e+29	0	B	B	30
+New.Data.levelPrime_mem_Ioo	New.NumberTheory.Sizes.ArithmeticScaleBounds	New.Data.lt_of_hasLogBound	↑(D.levelPrime i) < ↑D.N	7.04e+28	6.464e+29	5.76e+29	B	B	B	90
+New.Data.filling._proof_77	New.BesselPoincare.LocalBesselSystems	New.Data.nat_lt_of_hasLogBound	D.levelPrime i < D.N	7.04e+28	6.464e+29	5.76e+29	B	B	B	90
+New.Data.f_div_N_sub_one_le	New.AutomorphicForm.SourceForms.RamificationDimensions	New.Data.le_of_hasLogBound	D.b ^ 9 + 1 ≤ ↑D.N	5.76e+28	6.464e+29	5.888e+29	B	B	B	92
+New.Data.localSourceModule_colengthDvd_at_levelPrime	New.UpperBound.Divisibility.LocalDivisibility	New.Data.le_of_hasLogBound	D.x₁ ≤ ↑D.N	6.4e+21	6.464e+29	6.464e+29	X1	B	B	101
+New.Data.exists_sourceCoordinates_at_levelPrime	New.UpperBound.Divisibility.SourceMinorCoordinates	New.Data.le_of_hasLogBound	D.x₁ ≤ ↑D.N	6.4e+21	6.464e+29	6.464e+29	X1	B	B	101
+New.Data.IsSmallNonsplit.not_dvd_M_mul_N	New.NumberTheory.Marked.MarkedPlaces	New.Data.le_of_hasLogBound	D.x₁ ≤ ↑D.N	6.4e+21	6.464e+29	6.464e+29	X1	B	B	101
+New.Data.filling._proof_104	New.BesselPoincare.LocalBesselSystems	New.Data.le_of_hasLogBound	5 ≤ ↑D.N	5	6.464e+29	6.464e+29	0	B	B	101
+New.Data.prod_sum_norm_sq_le_M_pow	New.LowerBound.ComparisonGeometry.LineCoordinates	New.Data.le_of_hasLogBound	1 ≤ ↑D.M ^ 9	0	1.152e+30	1.152e+30	0	B	B	180
+New.Data.sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le	New.LowerBound.CarrierForms.FirstFactorKernelBounds	New.Data.le_of_hasLogBound	1 ≤ ↑(D.M ^ 9)	0	1.152e+30	1.152e+30	0	B	B	180
+New.Data.CriticalPair.norm_map_integralAlgebraicPart_le	New.ThetaLift.PairLifts.AlgebraicPartJetBounds	New.Data.le_of_hasLogBound	D.x ^ 33 + (D.x ^ 30 + 2 * (D.x ^ 30 + (2 * ↑p.z * (↑D.f * Real.log ↑D.M) + (P.constantBound * (↑P.q₀ * ↑(New.towerDeg D.towerExp) * (2 * ↑p.z) + 1) ^ 2 + ↑D.f * (2 * ↑p.z) * Real.log 4)))) ≤ D.x ^ 34						読めない	unknown P.q₀
+New.Data.span_isShort_eq_top_gridLevelForm	New.LowerBound.AuxiliaryForms.SpanningForms	New.Data.le_of_hasLogBound	Real.log (↑(6 * (P.q₁ D.towerExp * P.d) * (New.Core.numInfPlaces D.E * (2 * D.n D.m)) ^ 2) ^ (6 * (2 * D.n D.m * Fintype.card (NumberField.InfinitePlace D.E) + D.natB * D.r ^ 4))) ≤ D.x ^ 99 * D.b ^ 2						読めない	unknown P.q₀
+New.Data.sharpnessVacuumConjugateBound_le	New.JetEstimates.Sharpness.AdmissibleData	New.Data.le_of_hasLogBound	12 * ↑D.f * Real.log ↑D.M + 2 * ↑D.f * ↑⌈6 * D.b / ↑D.k⌉₊ * Real.log (2 * D.b + ↑⌈6 * D.b / ↑D.k⌉₊) + 12 * (P.constantBound * ↑D.q₁ ^ 2) ≤ ↑D.f * ↑D.m / ↑D.k * D.b						読めない	unknown P.q₀
+New.Data.instNeZeroNatB	New.LowerBound.GridPaths.PathData	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.natB						読めない	unknown Nat.succ
+New.Data.mainSecondMoment_div_identitySecondMoment_eq	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.filling_reduction_surjective	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.nat_le_of_hasLogBound	New.Setting.Sizes.Magnitudes	New.Data.nat_lt_of_hasLogBound	A < B						読めない	unknown l
+New.Selmer.eventually_exists_lettersReadThick_of_admissibleData	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	P.q₀ * P.d ≤ D.k * D.t						読めない	unknown P.q₀
+New.Data.le_b_of_eq_dualResolutionFactor	New.JetEstimates.Sharpness.LevelFrame	New.Data.le_of_hasLogBound	↑D.q₁ * (1 + ↑D.q₁ * (↑D.f * (↑P.d ^ j * (↑D.q₁ * 2 ^ P.q₀)) ^ 2)) + (↑P.d ^ j + ↑P.d ^ j) ≤ D.b						読めない	unknown P.q₀
+New.Data.min_longRow_add_lowColumns_add_min_lowBoxes_le	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	↑(D.weight σ) + D.x ^ 60 ≤ u						読めない	unknown P.d
+New.Data.min_longRow_add_lowColumns_add_min_lowBoxes_le	New.UpperBound.Divisibility.GainComparison	New.Data.le_of_hasLogBound	↑D.k * (↑D.a / D.x₁) + D.x ^ 60 ≤ u						読めない	unknown P.d
+New.Data.le_of_hasLogBound	New.Setting.Sizes.Magnitudes	New.Data.lt_of_hasLogBound	F < G						読めない	unknown l
+New.Data.card_besselSystem_le_add_pow	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.card_besselSystem_le_add_pow	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 1 ≤ D.k						読めない	unknown Nat.succ
+New.Data.exists_isPeak_carrierForm	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	√↑P.d ≤ √D.b						読めない	unknown P.d
+New.Data.lastPathPeriodDenominator_spec	New.LowerBound.AuxiliaryForms.LastPathBounds	New.Data.le_of_hasLogBound	↑(Fintype.card D.Φ) * (↑D.m * (↑D.natB * ↑D.r ^ 4 + ↑⌈20 * D.b⌉₊) * (↑D.natB * Real.log ↑D.M + (Real.log ↑P.q₀ + Real.log ↑(New.towerDeg D.towerExp)))) + (↑D.m * (2 * ↑(New.Core.numInfPlaces D.E) * (2 * ↑(D.n D.m) * (2 * ↑(D.n D.m))) * (↑D.natB * Real.log ↑D.M) + ↑D.natB * ↑D.r ^ 4 * (↑D.natB * Real.log ↑D.M + Real.log ↑P.d)) + ↑D.m * (2 * ↑(New.Core.numInfPlaces D.E) * (2 * ↑(D.n D.m) * (2 * ↑(D.n D.m))) * (↑D.natB * Real.log ↑D.M) + ↑D.natB * ↑D.r ^ 4 * (↑D.natB * Real.log ↑D.M + Real.log ↑P.d))) ≤ D.x ^ 99 * D.b ^ 2						読めない	unknown P.q₀
+New.Selmer.isMainSummandWeights_descentPair	New.LowerBound.RegularFamily.MainSummands	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.r						読めない	unknown Nat.succ
+New.Data.sourceFormCoords._proof_7	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.targetDim_le_card_mul_besselDegree_mul_mass	New.MainInequality.Application.SecondMoment	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.localSourceModule_gauge	New.UpperBound.Divisibility.LocalDivisibility	New.Data.lt_of_hasLogBound	↑P.d < D.x₁						読めない	unknown P.d
+New.Data.SharpnessDegreeConditions.hasSharpnessCouplings	New.JetEstimates.Sharpness.AdmissibleData	New.Data.nat_le_of_hasLogBound	P.d ≤ D.k						読めない	unknown P.d
+New.Data.one_le_norm_phi_relDifferentGen	New.JetEstimates.Sharpness.LevelFrame	New.Data.le_of_hasLogBound	√↑P.d ≤ τ ↑(P.deltaE D.towerExp)						読めない	unknown P.d
+New.Selmer.exists_cyclotomicGenerator_pow_sub_one_dvd	New.LowerBound.RegularFamily.RibetBounds	New.Data.nat_le_of_hasLogBound	D.cyclotomicConductor ≤ D.halfGap ^ 2						読めない	unknown P.q₀
+New.Data.hasAmplitudeBlocks_scaledPoincare	New.BesselPoincare.AmplitudeBlocks	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.instHasLogUpperCastRealQ₂TowerExpHDivLogBOfNat	New.Setting.Sizes.ResidueCharacterOrder	New.Data.le_of_hasLogBound	↑(33 * (P.q₀ * P.d)) * D.logX₁ ≤ D.logB / 9						読めない	unknown P.q₀
+New.Rows.norm_map_sq_div_bigOmega_mul_le	New.ThetaLift.Kernels.DefiniteKernelSize	New.Data.le_of_hasLogBound	(↑D.M ^ 2 * ↑P.d) ^ 2 / P.bigOmega D.towerExp * (2 * ↑D.M + 2) ≤ (↑D.M ^ 4) ^ 2						読めない	unknown P.d
+New.Data.isParam_paramW	New.ThetaLift.SingleLifts.DescentPairOfData	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.halfGap						読めない	unknown Nat.succ
+New.Data.eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	↑D.M * √↑P.d ≤ D.b ^ 23						読めない	unknown P.d
+New.Data.filling_fits	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.filling_fits	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.logLevelTarget_mem_Icc	New.NumberTheory.Levels.LevelN.Size	New.Data.le_of_hasLogBound	↑(P.q₁ D.towerExp * P.d) ≤ Real.exp D.logB						読めない	unknown P.q₀
+New.Data.instHasLevelAndSizeBoundsEFilling	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.chiMLocal_zpow_ne_one_iff_isChosen	New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders	New.Data.nat_lt_of_hasLogBound	8 * D.m < P.q₁ D.towerExp * P.d						読めない	unknown P.q₀
+New.Data.card_stdClasses_le_exp_mul_log	New.AutomorphicForm.FormSpaces.ClassNumberBounds	New.Data.le_of_hasLogBound	4 * ↑(New.Core.numInfPlaces D.E) * (2 * ↑(D.n D.m)) ^ 2 * Real.log ↑(1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (New.Core.numInfPlaces D.E * (2 * D.n D.m)) ^ 2) ^ 3) ≤ D.x ^ 29						読めない	unknown P.q₀
+New.Data.poincareAt_besselPoint_besselForm	New.BesselPoincare.Map	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.hasLogUpper_pow_ceilLogQ₁	New.JetEstimates.Sharpness.LevelFrame	New.Data.le_of_hasLogBound	↑(P.q₀ + 3 * D.towerExp + 10) * ↑P.d ≤ D.logB / 100						読めない	unknown P.q₀
+New.Selmer.crystallineSizes_data	New.LowerBound.RegularFamily.CrystallineDefectData	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.k * D.t						読めない	unknown Nat.succ
+New.Data.filling_besselDegree_eq_exp_sum	New.BesselPoincare.LevelAndVolume	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.nStar_pos	New.LowerBound.ComparisonGeometry.ComparisonData	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.nStar						読めない	unknown Nat.succ
+New.Data.leftSideSeriesScale_spec	New.LowerBound.CarrierForms.FirstFactorBounds	New.Data.le_of_hasLogBound	6 * (↑P.q₀ * ↑(New.towerDeg D.towerExp) * ↑P.d) * (↑(New.Core.numInfPlaces D.E) * (6 * ↑D.m + 1)) ^ 2 ≤ ↑D.M ^ 4						読めない	unknown P.q₀
+New.Data.levelFrame_spec	New.JetEstimates.Sharpness.LevelFrame	New.Data.nat_le_of_hasLogBound	D.q₁ * h + ⌈6 * ↑D.f * D.b⌉₊ * (D.q₁ + h) ≤ D.M						読めない	unknown P.q₀
+New.Data.normSqAt_goodProjTranslate_le	New.ThetaLift.LowerRow.GoodProjectionLifts	New.Data.le_of_hasLogBound	Real.exp (D.x ^ 30) * Real.exp (Real.log ↑New.Data.chosenGroupOrder) ^ 4 ≤ Real.exp (D.x ^ 99)						読めない	unknown D.x
+New.Data.averagedKernelDatum_error_le	New.LowerBound.ComparisonOperators.ProductsSpan	New.Data.le_of_hasLogBound	D.b ^ 6 * (↑P.q₀ * ↑(New.towerDeg D.towerExp) / ↑D.M) ≤ √2 * √Real.pi * (√√↑P.d)⁻¹ * ((D.b ^ 13)⁻¹ / (6 * (↑P.q₀ * ↑(New.towerDeg D.towerExp) * ↑P.d) * (↑D.f * ↑D.t) ^ 2 * ↑D.t * ↑D.t))						読めない	unknown P.q₀
+New.Rows.M_pow_mul_card_mul_exp_le	New.ThetaLift.Kernels.DefiniteKernelSize	New.Data.le_of_hasLogBound	↑(2 * New.Core.numInfPlaces D.E * (D.gap * D.gap)) * (2 * Real.log ↑D.M) + ↑(2 * New.Core.numInfPlaces D.E * (D.gap * D.gap)) * (2 * Real.log ↑D.M) + (|P.constantBound| * ↑((P.q₁ D.towerExp * (D.gap * D.gap) + 1) ^ 2) + ↑(Fintype.card (P.Φ D.towerExp) * (D.gap * D.gap)) * Real.log ↑(2 * D.M + 2)) ≤ D.x₁						読めない	unknown P.q₀
+_private.New.UpperBound.Size.ChainSize.0.New.Data.jetMapConjugateExponent_sub_rowSize_le	New.UpperBound.Size.ChainSize	New.Data.le_of_hasLogBound	P.constantBound * (↑P.q₀ * ↑(New.towerDeg D.towerExp) * ((↑D.k + (↑j + 1) * (↑D.t + 1)) * (↑D.k + ↑j * (↑D.t + 1))) + 1) ^ 2 + ↑(Fintype.card (P.Φ D.towerExp)) * ((↑D.k + (↑j + 1) * (↑D.t + 1)) * (↑D.k + ↑j * (↑D.t + 1))) * Real.log (2 * (↑D.a + 1) + 2) + ↑(Fintype.card D.Φ) * ((↑D.k + ↑j * (↑D.t + 1)) * (2 * ↑D.a / (↑D.a + 1))) / 2 ≤ D.x ^ 50						読めない	unknown P.q₀
+New.Data.regularDenominatorLogSumBound_le_projectionDenominatorLogBudget	New.LowerBound.RegularFamily.LocalExponents	New.Data.le_of_hasLogBound	4 * 10 ^ 6 * 27 * (↑D.f * (↑D.m / ↑D.k) * D.b * D.logB) + ((1 + 2 * ↑D.t) * (4 * ↑D.f + 3) * ↑D.r + 8 * ↑D.f * ↑D.t + 3 + (4 * ↑D.t + 1) * ↑D.halfGap ^ 22 + ↑D.halfGap) * Real.log ↑New.Data.chosenGroupOrder + ↑D.t * (4 * (↑D.cyclotomicConductor + ↑D.t + 3) ^ 27 * Real.log 2 + D.x ^ 30) + D.x ^ 30 + (1 + 2 * ↑D.t) * 2 ≤ D.projectionDenominatorLogBudget						読めない	unknown P.q₀
+New.Data.gridRestrictionPoint_spec	New.LowerBound.AuxiliaryForms.DeepLevelVanishing	New.Data.le_of_hasLogBound	↑D.M * (8 * (↑(New.Core.numInfPlaces D.E) * ↑(Fintype.card (D.Y 0))) * NumberField.rootDiscr D.E + (48 * ↑(Fintype.card (D.Y 0)) ^ 6 * ↑(New.Core.numInfPlaces D.E) ^ 2 * ↑D.cyclotomicConductor + 1)) ^ 2 ≤ β						読めない	unknown P.q₀
+New.Data.besselPoint._proof_5	New.BesselPoincare.Map	New.Data.nat_le_of_hasLogBound	Nat.succ 0 ≤ D.m						読めない	unknown Nat.succ
+New.Data.besselSystem._proof_17	New.BesselPoincare.LocalBesselSystems	New.Data.nat_le_of_hasLogBound	3 * D.shape.r ^ 3 * D.f ≤ D.r ^ 7						読めない	unknown P
+New.Data.nat_lt_of_hasLogBound	New.Setting.Sizes.Magnitudes	New.Data.lt_of_hasLogBound	↑A < ↑B						読めない	unknown l
+New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData	New.LowerBound.RegularFamily.DenominatorForLifts	New.Data.nat_lt_of_hasLogBound	D.cyclotomicConductor + D.t < D.halfGap						読めない	unknown P.q₀
+New.Data.projectedPoincareClassFactor_le_exp	New.UpperBound.ProjectedPoincareNorm	New.Data.le_of_hasLogBound	Real.exp (D.x ^ 30) * Real.exp (Real.log ↑New.Data.chosenGroupOrder) ^ 4 ≤ Real.exp (D.x ^ 99)						読めない	unknown D.x
+New.Data.sqrt_weylNormSq_lastPathKernel_le	New.LowerBound.AuxiliaryForms.LastPathBounds	New.Data.le_of_hasLogBound	P.constantBound * (↑P.q₀ * ↑(New.towerDeg D.towerExp) * (↑(Fintype.card (New.Data.NodeIndex (z, j + 1, D.m))) * ↑(Fintype.card (New.Data.NodeIndex (z, j, D.m)))) + 1) ^ 2 + ↑(Fintype.card (P.Φ D.towerExp)) * (↑(Fintype.card (New.Data.NodeIndex (z, j + 1, D.m))) * ↑(Fintype.card (New.Data.NodeIndex (z, j, D.m)))) * Real.log (2 + 2) + (↑(Fintype.card (P.Φ D.towerExp)) * ↑(Fintype.card (New.Data.NodeIndex (z, j, D.m))) * (↑D.natB * ↑D.r ^ 4) + ↑(Fintype.card (P.Φ D.towerExp)) * ↑(Fintype.card (New.Data.NodeIndex (z, j, D.m))) * Real.log ↑(D.natB * D.r ^ 4).factorial + ↑(Fintype.card (P.Φ D.towerExp)) * ↑(Fintype.card (New.Data.NodeIndex (z, j, D.m))) * (↑D.natB * ↑D.r ^ 4 * |Real.log (P.bigOmega D.towerExp)|)) / 2 ≤ D.x ^ 99 * D.b ^ 2						読めない	unknown P.q₀
+New.Data.shortSpanningThreshold_le_exp_errorUnit	New.AutomorphicForm.SourceForms.RamifiedShortSpanning	New.Data.le_of_hasLogBound	Real.log (4 ^ D.f * (6 * (↑D.q₁ * ↑P.d) * (↑D.f * ↑D.k) ^ 2) ^ (6 * (D.k * D.f + D.f * D.a))) ≤ D.errorUnit						読めない	unknown P.q₀
