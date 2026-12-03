@@ -3002,6 +3002,54 @@ $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[大きさの条件は、何のためにあるか]\label{int:PM-sizes}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}書き手が、条件の名前がソースに出る所（$1 \le b$、$1000 \le b$ を除いて約 180 か所）のうち、レベル $M$ の条件と、$\varrho$・$k$ の条件の約 60 か所について、使う所の補題の主張と、前後の数行を読んだ。証明の全体は、読んでいない。残りの条件（$N$ の上界、格子の安定化群の指数、ジーゲルの定数、体の定数）は、まだ読んでいない。}}
+
+充填データの大きさの条件（定義~\ref{def:PM-filling} の表。28 個）は、どれも「$b$ の冪との比べ」の形をしている。使われ方を読むと、仕組みは、次の形である。
+
+\textbf{三つの物差し。}$\tau = b^{kf/4}$（\lean{BesselSeriesData.tailScale}。誤差を測る単位）、$\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X$（ベッセル部分群の項の大きさ）、$\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass})$（主項の大きさ）。二つの条件が、比を挟む：
+\[
+  b^{11kf} \;\le\; \frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}} \;\le\; \Bigl(\frac{M}{b^6}\Bigr)^{kf} .
+\]
+データ $D$ では、この比に、漸近の式がある（\lean{abs_log_mainSecondMoment_div_identitySecondMoment_sub_le}）：
+\[
+  \Bigl|\log\frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}} - \Bigl(kf\bigl(\log M - \tfrac{15}{2}\log b\bigr) + \log\bigl(\#I\cdot((k-1)!)^f\bigr)\Bigr)\Bigr| \;\le\; \frac{kf\log b}{4} .
+\]
+比の本当の大きさは $(M\,b^{-15/2})^{kf}$ の程度で、二つの条件は、$M \approx b^{20}$ を入れて、この式を、両側から丸めたものである。
+
+\textbf{利得は $M$ の $kf$ 乗、損は $b$ の（$n$ の多項式）$\cdot f$ 乗}（$n = \varrho + 1$）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 残りの項が小さいのは、「$M$ を法として合同な有理点の対は、少ない」からで、利得は、階数 $k$ の定値の群の、$f$ 個の素点での合同の分、$M^{-kf}$ の形になる。リンクが余次元 $i \ge 1$ で交わる対では $(M/2)^{-ifk}$（\lean{pow_mul_mainSecondMoment_div_le}）、リンクごとの和では $(b^{2f}/p_0^{\,f})^{k}$。
+\item 代表的な計算（\lean{BesselSeriesData.secondMoment_compl_besselS_le}）：
+\[
+  \Bigl(\frac{b^{2f}}{(M/b)^f}\Bigr)^{k}\mathcal{D}_{\mathrm{main}} \;\le\; \Bigl(\frac{b^3}{M}\Bigr)^{kf}\Bigl(\frac{M}{b^6}\Bigr)^{kf}\mathcal{D}_{\mathrm{id}} \;=\; b^{-3kf}\,\mathcal{D}_{\mathrm{id}} \;\le\; b^{-12}\,\mathcal{D}_{\mathrm{id}} .
+\]
+$M$ が打ち消し合って、$b$ の負の冪だけが残る。出口の誤差が $b$ の負の冪になるのは、ここからである。
+\item 損（個数、判別式、定数）は、$b^{n^3f}$、$b^{k^3f}$、$b^{c\,n^9f}$（$c$ は $2403$、$10^5$ など）の包みで抑えてある。$b^{e} \le \tau$（$e \le 10^5n^9f$。\lean{BesselSeriesData.pow_le_tailScale}）で、単位 $\tau$ に吸収する。条件 $1000(2\varrho + 2)^9 \le k$（$= 512000\,n^9 \le k$）は、このためにある。
+\item \textbf{$n^9$ の出どころ}（読める範囲で）：冪の鎖 $n^4 \to n^6 \to n^7 \to n^9$。$2\cdot10^9n^4$ は、固定する直線の指数の条件（\lean{fixedLineExponent_bounds}）。$n^6$ は、頭の重みの指数（$10^{10}n^4 \le n^6$）。$n^7$ は、無限素点での減衰の指数 $k - n^7$ の欠け（$3n^6 + 12 \le n^7$）。$n^9$ は、$(MN)^{n^7}$ を $b$ の冪に直したもの（$M \le b^{23}$、$N \le b^{60n}$ から、$b^{(23 + 60n)n^7}$）。
+\end{itemize}
+
+\textbf{条件の種類。}読んだ範囲では、条件は、三種類に分かれる。
+\begin{center}\small
+\begin{tabular}{@{}p{0.32\linewidth}p{0.6\linewidth}@{}}
+\toprule
+種類 & 条件 \\
+\midrule
+中身がある（釣り合い） & 二次モーメントの比の二つ。$k$ が、$n$ の多項式より大きいこと（$n^7 \le k$、$512000\,n^9 \le k$） \\
+余裕の取り方 & $b^{19} \le M$、$b^{10} \le p_i$（定数と、$b$ の小さい冪を、$M$ で吸収する） \\
+$b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$N \le b^{60n}$、$k \le f$、$2^{-\varrho} \le b^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$2^{-\varrho} \le b^{-6}$ は、換算である。}ジーゲルの段の局所密度の積の誤差は、イデアルのゼータの値 $\zeta(3\varrho + 4) \le 1 + 2^{-\varrho}$ で、質量の積分の誤差は $2^{-n}$ である（\lean{IsFillingData.massIntegral_full_le}）。これを $1 + b^{-6}$ と書くために、この条件を使う。\textbf{「$m$ は $\log b$ の定数倍以上」という条件は、ここから来ている}。誤差を $2^{-\varrho}$ のまま出口まで運べば、この条件は要らないはずである（推測）。
+\item \textbf{$p_i \le b^{11}$ は、二つの素数の大きさを揃える条件}でもある：$M/b \le p_i^2$（\lean{BesselSeriesData.M_div_b_le_levelPrime_sq}）。
+\item \textbf{$N$ の大きさは、ここにも効く。}主項の、無限素点での減衰の底は $|\kappa_v|^{2\varrho + 1}/(MN)$、$\kappa_v = M\,|\varpi|_v/2\pi$（\lean{BesselSeriesData.archimedeanDecayFactor}）で、$M^{2\varrho}(|\varpi|_v/2\pi)^{2\varrho + 1}/N$ である。$\log p_N \approx m\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)$、$m - 1 = 2\varrho + 1$ という $p_N$ の大きさ（定義~\ref{def:MI-primes}）は、この底を小さくする大きさでもある。底が小さいことを、どこで、どの形で使うかは、まだ読んでいない。
+\end{itemize}
+
+\textbf{分かったこと。}調整は、「$b$ を仲立ちにして、全部を $b$ の冪に直す」ことから来る分が多い。本当の釣り合いは、二つである：(1) 利得 $M^{-kf}$ が、比 $\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} \approx (M b^{-15/2})^{kf}$ に勝つこと。(2) $k$ が、損の指数（$n$ の多項式、いまは $n^9$）より大きいこと。$b$ の冪への換算をやめて、損を $(MN)$ の冪、誤差を $2^{-\varrho}$ と $M$ の比のまま書けば、換算のための条件は、要らなくなる見込みである（推測。損の側の評価を、全部は読んでいない）。目標の次元と源の次元の比（補題~\ref{lem:MI-dims} で「分からない」とした量）は、上の漸近の式から、評価できそうである：$\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}} = D_X/(\deg\cdot\mathrm{mass}\cdot\#\bar{R}_0)$。
+\end{interpretation}
+
 \begin{interpretation}[書いていて分かったこと]\label{int:PM-notes}
 \begin{itemize}[leftmargin=*,nosep]
 \item 充填データには、$m$ という数は無いが、形の数 $\varrho$ がある。データへの当てはめでは $m = 2\varrho + 2$ なので、条件 $2^{-\varrho} \le b^{-6}$、$1000(2\varrho + 2)^9 \le k$、$p_N \le b^{60(\varrho + 1)}$ は、$m$ についての条件になる：$m$ は $\log b$ の定数倍以上、$k \ge 1000\,m^9$、$p_N \le b^{30m}$。どれも、$m$ を下から、または、ほかの数を $m$ に比べて大きく、という向きで、$m$ を上から抑える条件は無い（当てはめの所は、確かめていない）。
