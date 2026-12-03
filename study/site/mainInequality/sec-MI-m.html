@@ -259,6 +259,51 @@
 <li><p><strong>一本あたりの費用が <span class="math inline">\(m\)</span> に比例する理由</strong>（いまの読み）：<span class="math inline">\(j\)</span> 本目の持ち上げ一本だけを計算するにも、対になる空間 <span class="math inline">\(S\)</span> の階数が <span class="math inline">\(3m\)</span> で、<span class="math inline">\(M\)</span> で割る基底ベクトルが <span class="math inline">\(3m\)</span> 個ある。<span class="math inline">\(S\)</span> の符号 <span class="math inline">\((2m, m)\)</span> の <span class="math inline">\(m\)</span> は、詰め物をした <span class="math inline">\(W_j\)</span> の負の個数 <span class="math inline">\(m\)</span> と同じ数である。なぜ <span class="math inline">\(2m\)</span>、<span class="math inline">\(6m + 1\)</span> なのかは、読んでいない。</p></li>
 <li><p><strong>ヤング図形が出てくる理由</strong>：保型形式の重さが、ヤング図形で与えられ、値は、その表現（箱の数を次数とする多項式）に入る。基底を取り替える、割る、という操作の費用は、「動かす基底ベクトルの個数 <span class="math inline">\(\times\)</span> 列の数」で数えられる。</p></li>
 </ul>
+<p><strong>書き換えの鎖と、出てくるテータ持ち上げ。</strong>上の (1)〜(6) を、一列に並べると： <span class="math display">\[\Theta^*\Theta \;\to\; \prod_jR_j^{Y_0} \;\to\; \prod_j\det R_j^{W_j} \;\to\; \prod_j\underbrace{\det(u_j^*u_j)}_{\text{別の体積}} \;\to\; L\text{ 値の積} \;\to\; \prod\|\varphi_{\nu, z}\|^2 \;\to\; \text{jet}.\]</span> 書き換えのたびに、別のテータ持ち上げ（別の空間の組）に移る。下界だけで、四種類ある。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">持ち上げ</th>
+<th style="text-align: left;">どこから、どこへ</th>
+<th style="text-align: left;">役目</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">下の列</td>
+<td style="text-align: left;"><span class="math inline">\(Y_{j-1} \to Y_j\)</span>（定値でない空間を通る）</td>
+<td style="text-align: left;">体積を知りたい相手</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">一本の持ち上げ <span class="math inline">\(u_j\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(W_j \to V_j\)</span>（行き先が定値）</td>
+<td style="text-align: left;"><span class="math inline">\(R_j\)</span> を、体積として実現する（(3)）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">運ぶ形式</td>
+<td style="text-align: left;">負の定値の空間 <span class="math inline">\(I_m^- \to S\)</span></td>
+<td style="text-align: left;">比較作用素の中で、ひねりを、数に押し込める（(4)）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の持ち上げ <span class="math inline">\(\varphi_{\nu, z}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(U(1) \to\)</span> 定値の <span class="math inline">\(U(2z)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(L\)</span> 値を、測れる形式のノルムにする（(5)）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>（上界の側には、上の列 <span class="math inline">\(X_j \to X_{j+1}\)</span> がある。定値の空間だけを通る。）</p>
+<ul>
+<li><p><strong>ノルムや <span class="math inline">\(L\)</span> 値を、等式で結ぶ道具は、内積公式しかない。</strong>二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、書き換えのたびに、持ち上げをし直すことになる。</p></li>
+<li><p><strong>測れるのは、定値の群の上だけである。</strong>定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。だから、毎回の移り先は、<strong>行き先が定値になる組</strong>である：<span class="math inline">\(W_j \to V_j\)</span> も、<span class="math inline">\(U(1) \to U(2z)\)</span> も、そうなっている。<span class="math inline">\(W_j\)</span> が、<span class="math inline">\(Y_0\)</span> と同じ階数で、符号だけ違う空間なのは、行き先 <span class="math inline">\(V_j\)</span> を定値にするためである。</p></li>
+<li><p>全体としては、<strong>知りたい量（定値でない空間を通る持ち上げの体積）を、定値の空間の上の、小さい持ち上げのノルムたちの積に、内積公式を何度も使って書き直す</strong>構成である。</p></li>
+</ul>
 </div>
 <div class="env ex" data-num="1.2.9" id="int:MI-m-summary"><p class="env-head"><span class="env-name">解釈 1.2.9</span><span class="env-title">（まとめと、分かっていないこと）</span></p>
 
