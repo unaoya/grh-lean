@@ -33,13 +33,15 @@ Source: new. Factorization of the coset amplitudes into local factors, part of t
 shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set

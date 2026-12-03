@@ -11,12 +11,14 @@ Source: new. The Hodge–Tate jumps from a piecewise Harish-Chandra parameter sa
 hypotheses of this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open NumberField Multiset
 

@@ -11,6 +11,8 @@ It equips pullbacks with their commutative group structure and identifies transl
 a section as an automorphism.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
@@ -18,7 +20,7 @@ noncomputable section
 open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Adjunction
   CommRingCat Over Equiv Obj AddMonObj AddGrpObj Functor
 
-namespace New
+namespace Existence
 
 variable {S S' : Scheme.{0}} (b : S' ⟶ S) (A : Over S)
 
@@ -68,4 +70,4 @@ abbrev translation : A ⟶ A := 𝟙 A + toUnit A ≫ z
 instance : IsIso (translation z) where
   out := ⟨translation (-z), by simp [comp_neg, comp_add]⟩
 
-end New
+end Existence

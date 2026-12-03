@@ -12,18 +12,21 @@ degree by at most `k` and gives a residue field with at least `ℓ ^ k - 1` elem
 unramified, but this is not needed: the ramification index is at most the degree, which grows
 linearly in `k`, while `ℓ ^ k` grows faster.
 
-* `New.Selmer.frequently_lt_card_residueField`: beyond every coefficient ring there is one whose
+* `NumberFields.Selmer.frequently_lt_card_residueField`: beyond every coefficient ring there is one whose
   residue field is large compared with the ramification index.
 
 Notions from other files:
-* `New.CoeffRing ℓ`: rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`, ordered
+* `NumberFields.CoeffRing ℓ`: rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`, ordered
   by inclusion;
-* `New.ThePrime ℓ`: the class saying that `ℓ` is prime.
+* `NumberFields.ThePrime ℓ`: the class saying that `ℓ` is prime.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
-namespace New.Selmer
+namespace NumberFields.Selmer
+open MatrixAlgebra.Selmer
 
 open IsDiscreteValuationRing IsLocalRing IntermediateField Module Polynomial
 
@@ -166,4 +169,4 @@ lemma frequently_lt_card_residueField (c : ℕ) :
     _ ≤ Nat.card (ResidueField O) := Nat.cast_le.2 <|
       le_card_residueField_of_isPrimitiveRoot not_dvd_pow_sub_one (ζ := ⟨ζ, hζ_mem⟩) hζ
 
-end New.Selmer
+end NumberFields.Selmer

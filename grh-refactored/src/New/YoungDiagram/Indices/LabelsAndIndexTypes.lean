@@ -8,6 +8,8 @@ public import New.YoungDiagram.Indices.RowIndices
 The conversion from a numbered index to the corresponding row index.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

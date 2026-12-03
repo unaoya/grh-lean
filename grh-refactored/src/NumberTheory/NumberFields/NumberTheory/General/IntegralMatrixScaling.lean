@@ -12,9 +12,15 @@ This module describes integrality after scaling a single row, and after scaling 
 column of a finite adelic unitary matrix subject to a congruence condition.
 -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
+namespace NumberFields.Filling
+end NumberFields.Filling
+
 @[expose] public section
 
-namespace New.Filling
+namespace NumberFields.Filling
+open MatrixAlgebra.Filling
 
 open NumberField Matrix Valued
 
@@ -58,4 +64,4 @@ lemma isIntMatrix_scaleAt_mul_sub_one_mul_scaleAt {κ : Type*} [Fintype κ] [Dec
   · by_cases hj : j = o <;> simp [hj, h_corner, h_row]
   · by_cases hj : j = o <;> simp [hj, h_col, h_int i j]
 
-end New.Filling
+end NumberFields.Filling

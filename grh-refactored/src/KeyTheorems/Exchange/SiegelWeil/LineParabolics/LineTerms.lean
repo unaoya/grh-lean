@@ -15,7 +15,7 @@ radical and on the Levi factor of this stabiliser.
 * `Exchange.lineTerm`: two families, indexed by an adele, of operators from `Hom(W', V')` data
   to those of `Hom(W, V)`: a rank-one translation, then both zero terms.
 * `Exchange.lineTerm_pairWeil_levi`: if the line of `W'` is fixed or `W` and `V` have equal
-  rank, they intertwine the Weil representations `New.pairWeil` on Levi elements, up to a scalar and
+  rank, they intertwine the Weil representations `Weil.pairWeil` on Levi elements, up to a scalar and
   a rescaling of the adele.
 * `Exchange.tsum_lineTerm`: the theta sums over `E` of the two families agree, since they are
   the two mixed models of one hyperbolic plane.
@@ -23,15 +23,15 @@ radical and on the Levi factor of this stabiliser.
   the two models, and their frames.
 
 Notions from other files:
-* `New.Space`: a hermitian space over `E` with Gram matrix `J` and an adelic frame `x` that
+* `UnitaryGroups.Space`: a hermitian space over `E` with Gram matrix `J` and an adelic frame `x` that
   diagonalises `J` at every place; `𝒮 V` is its data space and `θ V` the theta functional on it.
-* `New.Space.Splitting`: for `D : V.Splitting V₀ p`, dual isotropic frames `k`, `l` indexed by `p`
+* `UnitaryGroups.Space.Splitting`: for `D : V.Splitting V₀ p`, dual isotropic frames `k`, `l` indexed by `p`
   and an isometric embedding `i` of `V₀` orthogonal to both, which together fill `V`.
-* `New.Space.Splitting.zeroTerm`: the map `𝒮 V → 𝒮 V₀` that averages over the adelic span of `k`
+* `UnitaryGroups.Space.Splitting.zeroTerm`: the map `𝒮 V → 𝒮 V₀` that averages over the adelic span of `k`
   modulo its rational points; `D.slice x` is translation by `l x` followed by it.
-* `New.Space.Splitting.levi`: the homomorphism sending `(m, g₀)` to the element that acts by `m` on
+* `UnitaryGroups.Space.Splitting.levi`: the homomorphism sending `(m, g₀)` to the element that acts by `m` on
   the frame `k`, by `g₀` on `V₀` and by `m*⁻¹` on the frame `l`.
-* `New.pairWeil W V a b`: the Weil representation of the two unitary groups on `𝒮 (W.hom V)`,
+* `Weil.pairWeil W V a b`: the Weil representation of the two unitary groups on `𝒮 (W.hom V)`,
   twisted by the automorphic characters `a` and `b` of the determinants.
 
 ## Relation to the literature
@@ -42,14 +42,16 @@ KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm.
 Known; see `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-!
 ## Coordinates on the radical and Levi factor of a line stabiliser
@@ -81,7 +83,7 @@ end LineParabolic
 ## Terms along a line in two models and Poisson's formula
 
 Let `A` split `W'` as a hyperbolic plane plus `W`, and `X` split `V'` as a hyperbolic plane plus `V`
-(`New.Space.Splitting`: isotropic dual frames `k`, `l` and an isometry `i`; `kAdelic`, `lAdelic`,
+(`UnitaryGroups.Space.Splitting`: isotropic dual frames `k`, `l` and an isometry `i`; `kAdelic`, `lAdelic`,
 `iAdelic` are these in adelic coordinates, `kCoord`, `lCoord`, `iCoord` the forms that give the
 three coordinates of a vector).
 -/

@@ -7,7 +7,7 @@ public import KeyTheorems.Exchange.MatchedFunctions.StableSpacesStandardData
 # Parabolic theta terms, equal ranks, and the exchange identity for the large triple
 
 The theta kernel of the dual pair (U(X), U(V)) is unfolded along a splitting of X over W₁ with an
-isotropic frame. It becomes a sum of terms `New.Space.Splitting.thetaTerm` indexed by rational
+isotropic frame. It becomes a sum of terms `UnitaryGroups.Space.Splitting.thetaTerm` indexed by rational
 matrices. Take a standard datum v ⊗ Φ, with v real and Φ an explicit function at the finite places
 A. Its terms are computed at points n(c, z) m(q, g) of the parabolic subgroup. They are expressed
 through the theta functional `Exchange.thetaOnRealData` of the smaller pair (W₁, V). For
@@ -27,7 +27,7 @@ when `W₁` splits off a hyperbolic plane.
   not represent the matrix T (`centreCoeff_thetaIntegral_localDatum_eq_zero`).
 * `Exchange.thetaOnRealData_boxProd_eq_mul`: on a product of real data, the functional of the
   datum built from a vector for (W₁, V') and a vector for (W₁, W₁) is the one for (W₁, V') times the
-  theta kernel `New.pairTheta` of the pair (W₁, W₁).
+  theta kernel `Weil.pairTheta` of the pair (W₁, W₁).
 * `Exchange.equalRankRamifiedThetaIntegral_isConstant`: if `W₁` has even rank and splits off a
   hyperbolic plane, the theta integral of `(W₁, W₁)` on the datum `χ⁻¹ ∘ det` is constant.
 * `Exchange.StandardExchangeAt`: the two theta integrals on standard row and column data
@@ -39,7 +39,7 @@ when `W₁` splits off a hyperbolic plane.
   and for all characters, when `W₁` splits off a hyperbolic plane.
 
 Notions from other files:
-* `New.Space.integrated`: the bounded bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy, for v in the
+* `UnitaryGroups.Space.integrated`: the bounded bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy, for v in the
   Fock space, f in 𝒮(V), y over real vectors in Fock coordinates.
 * `Exchange.IntegralFrame.stdDatum`: for a frame with blocks K, I, L and a function G, the
   function y ↦ G(y (K|I)) on integral y, and 0 elsewhere.
@@ -52,9 +52,11 @@ listed in KeyTheorems.Exchange.ExchangeIdentity.
 See `KeyTheorems.Exchange.ExchangeIdentity` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 
 /-!
@@ -65,7 +67,7 @@ are taken against the measure `W.quotMeasure`.
 -/
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix WeilData MeasureTheory SemilocalField Fintype Space Splitting RingHom
 
@@ -136,7 +138,7 @@ lemma mem_map_sum_iff_fixes_cols (k : G E (t' ⊕ᵥ s)) :
       γ.val.val * fromRows (1 : Matrix b b E) (0 : Matrix n b E) = fromRows 1 0 := by
     have h_cols : γ.val.val * fromRows (1 : Matrix b b E) (0 : Matrix n b E) =
         γ.val.val.toCols₁ := by ext; simp [Matrix.mul_apply, Matrix.one_apply]
-    simpa only [h_cols] using (New.U.exists_sum_eq_iff_toCols_eq rfl).2 V'.isUnit_J
+    simpa only [h_cols] using (MatrixAlgebra.U.exists_sum_eq_iff_toCols_eq rfl).2 V'.isUnit_J
   -- the form of `V'.sum W₁` is `fromBlocks V'.J 0 0 W₁.J` by definition
   erw [← exists_congr fun γ ↦ and_congr_left' (h_fixes γ)]
   simp [Γ, sum_ratEmbed, -Subtype.exists]
@@ -178,7 +180,7 @@ lemma exists_blockSumOne_mul_mem_stdLevel {Y : GL b (𝔸 E)} {k : GL b (𝔸f E
   obtain ⟨g₀, hg₀, h_cols⟩ : ∃ g₀ ∈ stdLevel E (b ⊕ n), g₀.val.val * Z = Z₀ :=
     witt_Ô_of_orthonormal hZ_orth hZ₀_orth hZ_int hZ₀_int
   obtain ⟨w', hw'⟩ : ∃ w' : Gf E n, U.blockSumOne (1, w') = g₀ * (u⁻¹ * U.blockSumOne w) :=
-    ((New.U.exists_sum_eq_iff_toCols_eq fromBlocks_one).2 isUnit_one).mpr h_cols
+    ((MatrixAlgebra.U.exists_sum_eq_iff_toCols_eq fromBlocks_one).2 isUnit_one).mpr h_cols
   have h_eq : U.blockSumOne ((1, w') / w) * u = g₀ := by
     rw [map_div, hw', ← mul_assoc, mul_div_cancel_right, inv_mul_cancel_right]
   exact ⟨(1, w') / w, by rwa [h_eq]⟩

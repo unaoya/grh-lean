@@ -11,6 +11,8 @@ give injectivity there. With the adjoint law for all squares, the same construct
 Gram form of a weighted chain.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 /-! ## Triangles of arrows: injectivity and Gram forms of chains -/
@@ -19,7 +21,7 @@ section TriangleNorms
 
 open ComplexInnerProductSpace Finset Module ComplexConjugate
 
-namespace New.Exchange
+namespace MatrixAlgebra.Exchange
 
 variable {I V : Type}
   {F : ℕ → ℕ → Type} [∀ i n : ℕ, NormedAddCommGroup (F i n)]
@@ -395,6 +397,6 @@ lemma IsTriangle.exists_inner_weightedChain_eq [∀ (t : I) (n : ℕ), NeZero (w
         rw [gram_first, Pi.mul_apply, Pi.mul_apply, Pi.mul_apply]
         ring
 
-end New.Exchange
+end MatrixAlgebra.Exchange
 
 end TriangleNorms

@@ -7,35 +7,35 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.SmithAlgorithm
 # Integral matrices over subrings: Smith normal form, Gelfand's condition and lattices
 
 This file studies matrices over a commutative ring `A` that are integral with respect to a subring
-`R`. The model is the ring of integral adeles inside the finite adeles. `New.IsIntMatrix R M` says
-that all entries of `M` lie in `R`. The property `New.IsValuationPair R` says that of two elements
+`R`. The model is the ring of integral adeles inside the finite adeles. `MatrixAlgebra.IsIntMatrix R M` says
+that all entries of `M` lie in `R`. The property `MatrixAlgebra.IsValuationPair R` says that of two elements
 of `A` one divides the other over `R`, piece by piece along an idempotent of `R`. The file also
 defines column lattices and indices of lattices, and studies principal congruence subgroups of
 unitary groups.
 
 ## Main definitions and results
 
-* `New.IsValuationPair.smith_normal_form`: a square matrix over `A` is diagonalized by row and
-  column operations over a subring `R` that satisfies `New.IsValuationPair`.
-* `New.exists_invTransposeGL_inv_eq`: for such a subring `O` of `R`, `gᵀ` lies in the double coset
+* `MatrixAlgebra.IsValuationPair.smith_normal_form`: a square matrix over `A` is diagonalized by row and
+  column operations over a subring `R` that satisfies `MatrixAlgebra.IsValuationPair`.
+* `MatrixAlgebra.exists_invTransposeGL_inv_eq`: for such a subring `O` of `R`, `gᵀ` lies in the double coset
   `GL n O * g * GL n O`.
-* `New.IsHeckeFunction.heckeFun_adjoint`, `New.IsHeckeFunction.heckeFun_comm`: adjoints and
+* `NumberFields.IsHeckeFunction.heckeFun_adjoint`, `NumberFields.IsHeckeFunction.heckeFun_comm`: adjoints and
   commutativity of Hecke operators for `K = GL n O`, with `O` a valuation subring of a field.
-* `New.submoduleIndex`, `New.denomIndex`: the relative index of two `R`-modules, and the index of
+* `MatrixAlgebra.submoduleIndex`, `MatrixAlgebra.denomIndex`: the relative index of two `R`-modules, and the index of
   the denominator of `a`. An infinite index is read as `0`.
-* `New.colLattice`, `New.preimageLattice`: the span of the columns of `M`, and the vectors `M` makes
+* `MatrixAlgebra.colLattice`, `MatrixAlgebra.preimageLattice`: the span of the columns of `M`, and the vectors `M` makes
   integral.
-* `New.unitaryLevel`: the principal congruence subgroup of the unitary group `New.U J`.
+* `MatrixAlgebra.unitaryLevel`: the principal congruence subgroup of the unitary group `MatrixAlgebra.U J`.
 
 Notions from other files:
-* `New.intGL n O`: for a subring `O` of `R`, the subgroup of `GL n R` of matrices that have,
+* `MatrixAlgebra.intGL n O`: for a subring `O` of `R`, the subgroup of `GL n R` of matrices that have,
   together with their inverse, all entries in `O`.
-* `New.U J`: the unitary group of `J`, the `g` in `GL n R` with `gᴴ * J * g = J`.
-* `New.heckeFun π K f`: the operator `∑ f g • π g`, summed over chosen representatives `g` of
+* `MatrixAlgebra.U J`: the unitary group of `J`, the `g` in `GL n R` with `gᴴ * J * g = J`.
+* `NumberFields.heckeFun π K f`: the operator `∑ f g • π g`, summed over chosen representatives `g` of
   `G ⧸ K` (zero if infinitely many terms are nonzero).
-* `New.IsHeckeFunction K f`: `f` is left and right `K`-invariant and supported on finitely many
+* `NumberFields.IsHeckeFunction K f`: `f` is left and right `K`-invariant and supported on finitely many
   cosets `g K`.
-* `New.levelSpace π K`: the vectors of the representation `π` that are fixed by `K`.
+* `NumberFields.levelSpace π K`: the vectors of the representation `π` that are fixed by `K`.
 
 ## Relation to the literature
 
@@ -49,6 +49,8 @@ Witt's extension theorem for unimodular hermitian lattices and for the Iwasawa d
 `Lib.Adelic.Witt.IwasawaDecomposition`).
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
@@ -56,7 +58,7 @@ noncomputable section
 /-!
 ## Generalised inverses and matrix factorisations over a field
 
-* `New.exists_mul_add_mul_eq_one`: if the kernel of `x` lies in the column space of `y`, then
+* `MatrixAlgebra.exists_mul_add_mul_eq_one`: if the kernel of `x` lies in the column space of `y`, then
   `y * e + b * x = 1` for some matrices `e` and `b`.
 
 `x.mulVecLin.range` is the column space of `x`.
@@ -69,13 +71,13 @@ open Matrix
 variable {k l m n : Type*} [Field k] [Fintype n] {x : Matrix m n k}
 
 /-- Compose a supplied section and retraction of the image of a linear map. -/
-def New.generalizedInverseFromRange {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+def MatrixAlgebra.generalizedInverseFromRange {M N : Type*} [AddCommGroup M] [AddCommGroup N]
     [Module k M] [Module k N] (f : M →ₗ[k] N)
     (sectionMap : f.range →ₗ[k] M) (retraction : N →ₗ[k] f.range) : N →ₗ[k] M :=
   sectionMap.comp retraction
 
 /-- The composition is a generalized inverse when the two maps split the range maps. -/
-lemma New.generalizedInverseFromRange_spec {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+lemma MatrixAlgebra.generalizedInverseFromRange_spec {M N : Type*} [AddCommGroup M] [AddCommGroup N]
     [Module k M] [Module k N] (f : M →ₗ[k] N)
     (sectionMap : f.range →ₗ[k] M) (retraction : N →ₗ[k] f.range)
     (h_section : ∀ y, f.rangeRestrict (sectionMap y) = y)
@@ -86,12 +88,12 @@ lemma New.generalizedInverseFromRange_spec {M N : Type*} [AddCommGroup M] [AddCo
   exact congrArg Subtype.val (h_section (f.rangeRestrict x))
 
 /-- Reverse a supplied factorization by composing its right and left inverses. -/
-def New.generalizedInverseOfFactors {r : Type*} [Fintype r]
+def MatrixAlgebra.generalizedInverseOfFactors {r : Type*} [Fintype r]
     (right : Matrix n r k) (left : Matrix r m k) : Matrix n m k :=
   right * left
 
 /-- If the two factors split, the resulting matrix is a generalized inverse of their product. -/
-lemma New.generalizedInverseOfFactors_spec [Fintype m] {r : Type*} [Fintype r] [DecidableEq r]
+lemma MatrixAlgebra.generalizedInverseOfFactors_spec [Fintype m] {r : Type*} [Fintype r] [DecidableEq r]
     (B : Matrix m r k) (C : Matrix r n k)
     (right : Matrix n r k) (left : Matrix r m k)
     (h_right : C * right = 1) (h_left : left * B = 1) :
@@ -103,7 +105,7 @@ lemma New.generalizedInverseOfFactors_spec [Fintype m] {r : Type*} [Fintype r] [
 /-- Let `f` be a linear map between vector spaces over a field. Then `f` has a generalised inverse:
 a linear map `s` with f(s(f x)) = f x for all x.
 A section and a retraction give a generalized inverse via `generalizedInverseFromRange`. -/
-lemma New.exists_generalized_inverse {M N : Type*} [AddCommGroup M] [AddCommGroup N] [Module k M]
+lemma MatrixAlgebra.exists_generalized_inverse {M N : Type*} [AddCommGroup M] [AddCommGroup N] [Module k M]
     [Module k N] (f : M →ₗ[k] N) :
     ∃ s : N →ₗ[k] M, ∀ x : M, f (s (f x)) = f x := by
   obtain ⟨g, hg⟩ := f.rangeRestrict.exists_rightInverse_of_surjective (by simp)
@@ -113,12 +115,12 @@ lemma New.exists_generalized_inverse {M N : Type*} [AddCommGroup M] [AddCommGrou
       simpa using (LinearMap.congr_fun hr y))⟩
 
 /-- Apply a supplied generalized inverse to each column. -/
-def New.Filling.columnPreimages (solve : (m → k) →ₗ[k] n → k)
+def MatrixAlgebra.Filling.columnPreimages (solve : (m → k) →ₗ[k] n → k)
     (y : Matrix m l k) : Matrix n l k :=
   Matrix.of fun i j ↦ solve (y.col j) i
 
 /-- The column preimages reproduce the target matrix when all its columns are in range. -/
-lemma New.Filling.columnPreimages_spec {y : Matrix m l k}
+lemma MatrixAlgebra.Filling.columnPreimages_spec {y : Matrix m l k}
     (solve : (m → k) →ₗ[k] n → k)
     (h_solve : ∀ v : n → k, x *ᵥ solve (x *ᵥ v) = x *ᵥ v)
     (h_col : ∀ j : l, y.col j ∈ x.mulVecLin.range) :
@@ -130,13 +132,13 @@ lemma New.Filling.columnPreimages_spec {y : Matrix m l k}
   rw [← hv, h_solve]
 
 /-- Lift the projection onto the kernel through the column space of the other matrix. -/
-def New.kernelComplementFactor [Fintype m] [DecidableEq m] [DecidableEq n]
+def MatrixAlgebra.kernelComplementFactor [Fintype m] [DecidableEq m] [DecidableEq n]
     (x : Matrix m n k) (b : (m → k) →ₗ[k] n → k) (s : (n → k) →ₗ[k] l → k) :
     Matrix l n k :=
   Filling.columnPreimages s (1 - b.toMatrix' * x)
 
 /-- The lifted projection and the generalized inverse give a matrix Bézout identity. -/
-lemma New.kernelComplementFactor_spec [Fintype l] [Fintype m] [DecidableEq m] [DecidableEq n]
+lemma MatrixAlgebra.kernelComplementFactor_spec [Fintype l] [Fintype m] [DecidableEq m] [DecidableEq n]
     {y : Matrix n l k} (h_range : x.mulVecLin.ker ≤ y.mulVecLin.range)
     (b : (m → k) →ₗ[k] n → k) (hb : ∀ v : n → k, x *ᵥ b (x *ᵥ v) = x *ᵥ v)
     (s : (n → k) →ₗ[k] l → k) (hs : ∀ v : l → k, y *ᵥ s (y *ᵥ v) = y *ᵥ v) :
@@ -152,7 +154,7 @@ lemma New.kernelComplementFactor_spec [Fintype l] [Fintype m] [DecidableEq m] [D
 /-- Let `x` and `y` be matrices over a field. If the kernel of `x` lies in the column space of `y`,
 then `y * e + b * x = 1` for some matrices `e` and `b`.
 With supplied generalized inverses, `kernelComplementFactor` constructs the complementary factor. -/
-lemma New.exists_mul_add_mul_eq_one [Fintype l] [Fintype m] [DecidableEq n] {y : Matrix n l k}
+lemma MatrixAlgebra.exists_mul_add_mul_eq_one [Fintype l] [Fintype m] [DecidableEq n] {y : Matrix n l k}
     (h_range : x.mulVecLin.ker ≤ y.mulVecLin.range) :
     ∃ (e : Matrix l n k) (b : Matrix n m k), y * e + b * x = 1 := by
   classical
@@ -169,7 +171,7 @@ end GeneralizedInverse
 Cutting along an idempotent `e` of `A` replaces a matrix `g` by `e g + (1 - e)`.
 -/
 
-namespace New
+namespace MatrixAlgebra
 
 variable {A : Type*} [CommRing A] (R : Subring A) {n : Type*} [Fintype n] [DecidableEq n] {e : A}
 
@@ -195,7 +197,7 @@ def U.cutAt (he : IsIdempotentElem e) [StarRing A] (hs : star e = e) :
   ((cutGL he).comp (U 1).subtype).codRestrict (U 1) <| by
     simp_all [mem_U, cutGL, he.eq, mul_add, add_mul, smul_smul, mul_sub]
 
-end New
+end MatrixAlgebra
 
 /-! ## Smith normal form over valuation pairs -/
 
@@ -203,9 +205,9 @@ section Smith
 
 open Matrix Submodule Fintype GeneralLinearGroup
 
-/-- Let `R ⊆ A` satisfy `New.IsValuationPair`. As `a`, `b` run through the invertible matrices over
+/-- Let `R ⊆ A` satisfy `MatrixAlgebra.IsValuationPair`. As `a`, `b` run through the invertible matrices over
 `R`, the `R`-modules generated by the `(p, p)` entry of `a * y * b` form a directed family. -/
-lemma New.IsValuationPair.directed_span_pivot {A n : Type*} [CommRing A] {R : Subring A}
+lemma MatrixAlgebra.IsValuationPair.directed_span_pivot {A n : Type*} [CommRing A] {R : Subring A}
     [Fintype n] [DecidableEq n] (hR : IsValuationPair R) (y : Matrix n n A) (p : n) :
     Directed (· ≤ ·) fun c : GL n R × GL n R ↦
       R ∙ ((map R.subtype c.fst).val * y * (map R.subtype c.snd).val) p p := by
@@ -229,9 +231,9 @@ lemma New.IsValuationPair.directed_span_pivot {A n : Type*} [CommRing A] {R : Su
   rw [← patch_entry, sup_le_iff] at h_le
   exact ⟨(patch c d, patch c' d'), h_le⟩
 
-/-- Existence of a pivot: if `R ⊆ A` satisfies `New.IsValuationPair`, then for suitable invertible
+/-- Existence of a pivot: if `R ⊆ A` satisfies `MatrixAlgebra.IsValuationPair`, then for suitable invertible
 matrices `a`, `b` over `R` every entry of `a * y * b` is an `R`-multiple of its `(p, p)` entry. -/
-lemma New.IsValuationPair.exists_pivot_dvd {A n : Type*} [CommRing A] {R : Subring A} [Fintype n]
+lemma MatrixAlgebra.IsValuationPair.exists_pivot_dvd {A n : Type*} [CommRing A] {R : Subring A} [Fintype n]
     [DecidableEq n] (hR : IsValuationPair R) (y : Matrix n n A) (p : n) :
     ∃ a b : GL n R, ∀ i j : n, ∃ w : R,
       w * ((map R.subtype a).val * y * (map R.subtype b).val) p p =
@@ -255,7 +257,7 @@ lemma New.IsValuationPair.exists_pivot_dvd {A n : Type*} [CommRing A] {R : Subri
 /-- One elimination step. Let every entry `M i j` be the multiple `w i j * M p p` of the pivot, with
 `w i j` in the subring `R`. Subtract `w i p` times row `p` from each row `i`. If the block of the
 result away from `p` is diagonalized by invertible matrices over `R`, then so is `M`. -/
-lemma New.exists_eq_mul_diagonal_mul_of_pivot_dvd {A n : Type*} [CommRing A] {R : Subring A}
+lemma MatrixAlgebra.exists_eq_mul_diagonal_mul_of_pivot_dvd {A n : Type*} [CommRing A] {R : Subring A}
     [Fintype n] [DecidableEq n] {M : Matrix n n A} {p : n} {w : n → n → R}
     (hw : ∀ i j : n, w i j * M p p = M i j) {k l : GL {i : n // i ≠ p} R} {d : {i : n // i ≠ p} → A}
     (h_block : (M - of fun i : n ↦ w i p • M p).toBlock (· ≠ p) (· ≠ p) =
@@ -291,10 +293,10 @@ lemma New.exists_eq_mul_diagonal_mul_of_pivot_dvd {A n : Type*} [CommRing A] {R 
     rw [← block_entry, ← hw p j]
     ring
 
-/-- Smith normal form: if the subring `R` of `A` satisfies `New.IsValuationPair`, every square
+/-- Smith normal form: if the subring `R` of `A` satisfies `MatrixAlgebra.IsValuationPair`, every square
 matrix `y` over `A` is `k * diagonal d * k'`, where `d : n → A` and `k`, `k'` and their inverses
 have entries in `R`. No divisibility among the entries of `d` is stated. -/
-lemma New.IsValuationPair.smith_normal_form {A n : Type*} [CommRing A] {R : Subring A} [Fintype n]
+lemma MatrixAlgebra.IsValuationPair.smith_normal_form {A n : Type*} [CommRing A] {R : Subring A} [Fintype n]
     [DecidableEq n] (hR : IsValuationPair R) (y : Matrix n n A) :
     ∃ᵉ (k ∈ intGL n R) (k' ∈ intGL n R) (d : n → A), y = k.val * diagonal d * k'.val := by
   -- Elimination, by induction on the size: bring a pivot that divides all entries to the place
@@ -323,11 +325,11 @@ end Smith
 
 The automorphism `g ↦ (gᵀ)⁻¹` of `GL n R`, written `transposeGL g⁻¹` (here `transposeGL g` is the
 transpose `gᵀ` as an element of `GL n R`), preserves `GL n O`. When `O` satisfies
-`New.IsValuationPair`, it sends `g⁻¹` into the double coset `GL n O * g * GL n O`. This is Gelfand's
+`MatrixAlgebra.IsValuationPair`, it sends `g⁻¹` into the double coset `GL n O * g * GL n O`. This is Gelfand's
 condition for `K = GL n O`, where `O` is a valuation subring of a field.
 -/
 
-namespace New
+namespace MatrixAlgebra
 
 open QuotientGroup Matrix Units
 
@@ -366,7 +368,7 @@ lemma transposeSmithFactorOfOrder_spec (split : ValuationPairOps O) {m : ℕ}
   let f := split.smithOfEquiv order g.val
   transposeSmithFactor_spec ⟨f.left, rfl⟩ ⟨f.right, rfl⟩ (split.smithOfEquiv_spec order g.val)
 
-/-- If `O ⊆ R` satisfies `New.IsValuationPair`, the transpose `invTransposeGL g⁻¹` of any
+/-- If `O ⊆ R` satisfies `MatrixAlgebra.IsValuationPair`, the transpose `invTransposeGL g⁻¹` of any
 `g ∈ GL n R` is `(kᵀ)⁻¹ * g * k` for some `k` in the subgroup `intGL n O` of integral points.
 The factor `transposeSmithFactorOfOrder` is computed from supplied valuation-pair operations and a
 column order. -/
@@ -375,19 +377,19 @@ lemma exists_invTransposeGL_inv_eq (hO : IsValuationPair O) (g : GL n R) :
   obtain ⟨k, hk, l, hl, d, h_smith⟩ := hO.smith_normal_form g.val
   exact ⟨transposeSmithFactor k l, transposeSmithFactor_spec hk hl h_smith⟩
 
-end New
+end MatrixAlgebra
 
 /-!
 ## Lattices over adelic pairs: indices, column lattices, unitary levels
 
-* `New.IsAdelic`: the properties of `Ô ⊂ 𝔸f` that are used, as a class on `R ⊂ A`.
+* `MatrixAlgebra.IsAdelic`: the properties of `Ô ⊂ 𝔸f` that are used, as a class on `R ⊂ A`.
 -/
 
 section AdelicRingDefs
 
 open Matrix
 
-namespace New
+namespace MatrixAlgebra
 
 variable {A : Type*} [CommRing A] (R : Subring A) {l m : Type*} {n : Type*} (M N : Matrix m n A)
 
@@ -493,11 +495,11 @@ class Floors.IsHermitianUnit (J : Matrix n n A) : Prop where
   /-- `J` is invertible. -/
   isUnit : IsUnit J
 
-end New
+end MatrixAlgebra
 
 end AdelicRingDefs
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix
 
@@ -522,19 +524,19 @@ lemma isPrimitiveMatrix_iff {O : Subring R} {g : Matrix n n R} :
     obtain ⟨hx_int, hx_inv_int⟩ := mem_intGL.1 hx
     exact ⟨hx_int, ↑x⁻¹, hx_inv_int, x.inv_mul⟩
 
-end New
+end MatrixAlgebra
 
-namespace New
+namespace MatrixAlgebra
 
 /-!
 ## Integral matrices, congruence subgroups of U(J), unimodular forms
 
-`New.unitaryLevel R u J` is the group of integral isometries of `J` congruent to `1` modulo `u`. A
+`MatrixAlgebra.unitaryLevel R u J` is the group of integral isometries of `J` congruent to `1` modulo `u`. A
 shape `𝔰` gives a number `ϱ` of hyperbolic planes and the index set of a middle space. For a Gram
 matrix `T : 𝔰.Form A` of the middle space, `T.splitGram` is the Gram matrix of its orthogonal sum
 with the `ϱ` planes.
 
-* `New.IsUnimodular.mem_unitaryLevel`: let `J` be unimodular, let `R` be stable under the
+* `MatrixAlgebra.IsUnimodular.mem_unitaryLevel`: let `J` be unimodular, let `R` be stable under the
   involution, and let `u` lie in `R`. Then the congruence alone gives membership in the level.
 -/
 
@@ -662,7 +664,7 @@ lemma splitGram (hT : IsUnimodular R T) : IsUnimodular R T.splitGram := by
   have hg' : g' ∈ intGL _ R :=
     mem_intGL.2 ⟨hg.isIntMatrix.isInt_splitGram, hg.isIntMatrix_inv.isInt_splitGram⟩
   refine ⟨?_, g', hg', rfl⟩
-  simpa [New.splitGram, fromBlocks_conjTranspose, conjTranspose_fromRows_eq_fromCols_conjTranspose,
+  simpa [MatrixAlgebra.splitGram, fromBlocks_conjTranspose, conjTranspose_fromRows_eq_fromCols_conjTranspose,
     conjTranspose_fromCols_eq_fromRows_conjTranspose] using hT_herm
 
 end IsUnimodular
@@ -672,9 +674,9 @@ end UnimodularForms
 /-!
 ## Functions of integral matrices and column lattices
 
-* `New.liftIntegralFn`: a function of matrices over `B`, pulled back along `π : R → B` to integral
+* `MatrixAlgebra.liftIntegralFn`: a function of matrices over `B`, pulled back along `π : R → B` to integral
   matrices over `A` and extended by zero.
-* `New.liftIntegralFn_mul`: multiplying the argument on both sides by invertible matrices over `R`
+* `MatrixAlgebra.liftIntegralFn_mul`: multiplying the argument on both sides by invertible matrices over `R`
   corresponds to multiplying the argument of the function by their images under `π`.
 -/
 
@@ -732,7 +734,7 @@ lemma IsIntMatrix.of_intGL_mul_mul [Fintype m] [DecidableEq m] {a : GL n A} {b :
     hb.isIntMatrix_inv.mul (h_int.mul ha.isIntMatrix_inv)
 
 /-- For a ring homomorphism π : R → B, a ∈ GL_n(R), b ∈ GL_m(R) and an m × n matrix M over A, the
-value of `New.liftIntegralFn` π f (the function that is f(πS) at integral S, else 0) at bMa equals
+value of `MatrixAlgebra.liftIntegralFn` π f (the function that is f(πS) at integral S, else 0) at bMa equals
 the value at M of the lift of S ↦ f(π(b)Sπ(a)). -/
 lemma liftIntegralFn_mul {B : Type*} [CommRing B] (π : R →+* B) [Fintype m] [DecidableEq m]
     (f : Matrix m n B → ℂ) (a : GL n R) (b : GL m R) :
@@ -756,12 +758,12 @@ lemma col_mem_colLattice (j : n) : M.col j ∈ colLattice R M :=
 
 end ColumnLattices
 
-end New
+end MatrixAlgebra
 
 /-!
 ## A duality step for common vectors of two flags
 
-`New.exists_mulVec_eq_of_annihilator`: a duality statement. If every linear form that kills certain
+`MatrixAlgebra.exists_mulVec_eq_of_annihilator`: a duality statement. If every linear form that kills certain
 columns of two matrices `P`, `P'` takes the same value on `P X` and `P' Y`, then `X` and `Y` can be
 changed in the coordinates of those columns so that the two vectors become equal. It is used to pass
 from a vector common to two flags at one level to a common vector one level higher.
@@ -774,7 +776,7 @@ open Matrix Submodule Pi
 /-- Let `s`, `s'` be sets of column indices. Suppose that every row vector `l` such that `l P`
 vanishes on `s` and `l P'` vanishes on `s'` has `l P X = l P' Y`. Then `P x = P' y` for some `x`
 equal to `X` outside `s` and some `y` equal to `Y` outside `s'`. -/
-lemma New.exists_mulVec_eq_of_annihilator {F ι α : Type*} [Field F] [Fintype ι] [Fintype α]
+lemma MatrixAlgebra.exists_mulVec_eq_of_annihilator {F ι α : Type*} [Field F] [Fintype ι] [Fintype α]
     (P P' : Matrix ι α F) (s s' : Set α) (X Y : α → F)
     (h_agree : ∀ l : ι → F,
       (∀ b ∈ s, (l ᵥ* P) b = 0) → (∀ b ∈ s', (l ᵥ* P') b = 0) → l ᵥ* P ⬝ᵥ X = l ᵥ* P' ⬝ᵥ Y) :

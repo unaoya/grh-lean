@@ -7,24 +7,24 @@ public import Foundations.Analysis.General.Measure.FibreMeasure
 # The fibre measure of the Gram map
 
 Let `J` be a hermitian involution of size `r` and `G = U(J)`. The Gram map sends a tuple of vectors,
-the columns of a matrix `Y`, to the real coordinates (`New.gramCoords`) of the hermitian matrix
+the columns of a matrix `Y`, to the real coordinates (`DiscreteSeries.gramCoords`) of the hermitian matrix
 `T = Yᴴ J Y`.
 
-* `New.LeGramFibre J E m`: the law of `g E` under the measure `m` on `G` is at most the fibre
+* `DiscreteSeries.LeGramFibre J E m`: the law of `g E` under the measure `m` on `G` is at most the fibre
   measure `dY / dT` on the tuples with the Gram matrix of `E`.
-* `New.LeGramFibre.le_haar`, `New.leGramFibre_haar`: on the bases with Gram matrix `J`, which form
+* `DiscreteSeries.LeGramFibre.le_haar`, `DiscreteSeries.leGramFibre_haar`: on the bases with Gram matrix `J`, which form
   the group `G`, the largest measure below the fibre measure is `vol U(r) / 2 ^ r` times the compact
-  dual Haar measure `New.haarU J`, which is the `volume` of `U(J)`. Here `vol U(r)` is `New.volU r`.
-* `New.LeGramFibre.append`, `New.LeGramFibre.append_vector`, `New.LeGramFibre.insert`: lower bounds
+  dual Haar measure `DiscreteSeries.haarU J`, which is the `volume` of `U(J)`. Here `vol U(r)` is `DiscreteSeries.volU r`.
+* `DiscreteSeries.LeGramFibre.append`, `DiscreteSeries.LeGramFibre.append_vector`, `DiscreteSeries.LeGramFibre.insert`: lower bounds
   for the fibre measure by choosing some vectors, moving them to a fixed position by an isometry,
   and choosing the others.
 
 Notions from other files:
-* `New.LeFibreMeasure μ ν π b l`: the measure `l` is at most the fibre measure of `μ / ν` for the
+* `Analysis.LeFibreMeasure μ ν π b l`: the measure `l` is at most the fibre measure of `μ / ν` for the
   map `π` over the point `b`.
-* `New.gramCoords J Y`: the real coordinates of the hermitian matrix `Yᴴ J Y`; `New.hermOfReal t` is
+* `DiscreteSeries.gramCoords J Y`: the real coordinates of the hermitian matrix `Yᴴ J Y`; `DiscreteSeries.hermOfReal t` is
   the hermitian matrix with coordinates `t`.
-* `New.IsGramSection J V σ`: a differentiable section `σ` of the Gram map on the open set `V` of
+* `DiscreteSeries.IsGramSection J V σ`: a differentiable section `σ` of the Gram map on the open set `V` of
   coordinates, with invertible values.
 * `joinCols e (E₁, E₂)`, `joinCol e (E, v)`: the matrix with the columns of `E₁` and `E₂`, or of `E`
   and `v`, in the places given by `e`; `inclMatrix ℂ u` has the columns `e_{u k}`.
@@ -35,11 +35,13 @@ Known result: the invariant measure `dY / dT` on tuples of vectors with a given 
 C. L. Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory Measure Complex Fintype ENNReal Norms.L2Operator Filter Topology
 
@@ -110,7 +112,7 @@ theorem LeGramFibre.le_haar {m : Measure (U J)} (h_fibre : LeGramFibre J (1 : Ma
 
 /-- The measure `vol U(r) / 2 ^ r` times the compact dual Haar measure, which is the `volume` of
 `U(J)`, is at most the fibre measure `dY / dT` of the Gram map on the bases with Gram matrix `J`
-(`New.LeGramFibre`). Here `r` is the size of `J` and `vol U(r) = volU r`. -/
+(`DiscreteSeries.LeGramFibre`). Here `r` is the size of `J` and `vol U(r) = volU r`. -/
 theorem leGramFibre_haar :
     LeGramFibre J (1 : Matrix ι ι ℂ) (ENNReal.ofReal (volU (card ι) / 2 ^ card ι) • volume) := by
   -- The products `g σ(T)` are coordinates near the bases with Gram matrix `J`, and the volume in
@@ -178,7 +180,7 @@ theorem measurePreserving_mul_mul_add_mul {E : Matrix ι n₁ ℂ} {R : Matrix �
 
 /-- The fibre measure of the products with `E`. Let `J` be a hermitian involution, and suppose the
 columns of `J E` and `R` form an orthonormal basis. Then the image `l` of Lebesgue measure under
-`x ↦ J E M + R x` is at most the fibre measure of `y ↦ Eᴴ J y` over `M` (`New.LeFibreMeasure`). That
+`x ↦ J E M + R x` is at most the fibre measure of `y ↦ Eᴴ J y` over `M` (`Analysis.LeFibreMeasure`). That
 is, take a lower semicontinuous `K ≥ 0` with `∫_{Eᴴ J y ∈ S} K dy ≤ C·vol(S)` for all open `S` near
 `M`; then `∫ K dl ≤ C`. -/
 theorem leFibreMeasure_conjTranspose_mul_mul {E : Matrix ι n₁ ℂ} {R : Matrix ι n₂ ℂ}
@@ -236,8 +238,8 @@ theorem map_mul_joinCols_prod_eq_map_mconv {E : Matrix ι n ℂ} {E₁ : Matrix 
 
 /-- Choosing vectors in turn. Let the tuple `E = joinCols e (E₁, E₂)` consist of `E₁` and `E₂`, in
 the places given by `e`. Suppose that the law of `g E₁` under `m` is at most the fibre measure of
-the Gram map (`New.LeGramFibre`), that `m'` is carried by the elements that fix `E₁`, and that the
-law of `g' E₂` under `m'` is at most the fibre measure (`New.LeFibreMeasure`) of the map that sends
+the Gram map (`DiscreteSeries.LeGramFibre`), that `m'` is carried by the elements that fix `E₁`, and that the
+law of `g' E₂` under `m'` is at most the fibre measure (`Analysis.LeFibreMeasure`) of the map that sends
 `y` to the products `E₁ᴴ J y` and to the coordinates `gramCoords J y` of its Gram matrix. Then the
 law of `g g' E` is at most the fibre measure of the Gram map over the Gram matrix of `E`. -/
 theorem LeGramFibre.append {E : Matrix ι n ℂ} {E₁ : Matrix ι n₁ ℂ} {E₂ : Matrix ι n₂ ℂ}
@@ -290,7 +292,7 @@ theorem LeGramFibre.append {E : Matrix ι n ℂ} {E₁ : Matrix ι n₁ ℂ} {E�
   simpa only [LeGramFibre, Function.comp_def, φ.symm_apply_apply] using
     h_both.comp_homeomorph φ.symm (φ_vol.symm φ.toMeasurableEquiv)
 
-/-- Choosing one more vector `v`: the case of `New.LeGramFibre.append` in which the second tuple
+/-- Choosing one more vector `v`: the case of `DiscreteSeries.LeGramFibre.append` in which the second tuple
 has one member. Suppose that the law of `g E` under `m` is at most the fibre measure of the Gram
 map, that `m'` is carried by the elements that fix `E`, and that the law of `g v` under `m'` is at
 most the fibre measure of the map that sends `y` to the vector `Eᴴ J y` and the number `y* J y`.
@@ -376,6 +378,6 @@ theorem LeGramFibre.insert {p q : ι → Prop} [DecidablePred p] [DecidablePred 
   -- `mulVec_mulVec` would merge `Eᴴ` and `J` before `h_products` applies.
   simpa [h_products, -mulVec_mulVec] using h_next
 
-end New
+end DiscreteSeries
 
 end

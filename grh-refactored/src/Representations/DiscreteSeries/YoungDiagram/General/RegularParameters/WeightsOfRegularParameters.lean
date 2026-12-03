@@ -7,21 +7,23 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGau
 # Weights of regular parameters and bounds on boxes
 
 A weight is a pair `(κ, e)`: `κ w h` is the number of columns of height `h` at the place `w`, and
-`e w` is the power of the determinant. `New.IsHCParam κ e l` says that `l w` lists twice the
+`e w` is the power of the determinant. `DiscreteSeries.IsHCParam κ e l` says that `l w` lists twice the
 Harish-Chandra parameter of `(κ, e)` in some order. This file finds a weight for each regular
-parameter `l = 2λ` (`New.HCParam.HasGap`). It also bounds a weight by its parameter: the number of
+parameter `l = 2λ` (`DiscreteSeries.HCParam.HasGap`). It also bounds a weight by its parameter: the number of
 boxes and the power of the determinant.
 
 ## Main definitions and results
 
-* `New.Exchange.boxes_le_card_mul_of_isHCParam`, `New.Exchange.natAbs_le_of_isHCParam`: a bound `β`
+* `DiscreteSeries.Exchange.boxes_le_card_mul_of_isHCParam`, `DiscreteSeries.Exchange.natAbs_le_of_isHCParam`: a bound `β`
   on the entries of `l` bounds the number of boxes and, for nonempty `n`, the determinant power.
-* `New.Exchange.weightsOfRegularParameter_spec`: every regular parameter comes from a weight;
-  `New.Exchange.columnsFromHalves_spec` adds control of the determinant power from below.
+* `DiscreteSeries.Exchange.weightsOfRegularParameter_spec`: every regular parameter comes from a weight;
+  `DiscreteSeries.Exchange.columnsFromHalves_spec` adds control of the determinant power from below.
 
 Notions from other files:
-* `New.boxes κ N`: the number of boxes in the columns of height below `N`, over all places.
+* `ThetaFunction.boxes κ N`: the number of boxes in the columns of height below `N`, over all places.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -31,7 +33,8 @@ section WeightsOfParameters
 
 open Finset Fintype
 
-namespace New.Exchange
+namespace DiscreteSeries.Exchange
+open Analysis.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 variable {Φ n : Type} [Fintype Φ] [Fintype n]
 
@@ -201,7 +204,7 @@ lemma weightsOfRegularParameter_spec {s : n → ℤˣ} {c : ℕ} {l : Φ → n �
     IsHCParam (regularParameterColumns l) (regularParameterDetExp l) l :=
   (columnsFromHalves_spec 0 hc (regularParameterMinimum_le_half_entry l)).1
 
-end New.Exchange
+end DiscreteSeries.Exchange
 
 end WeightsOfParameters
 

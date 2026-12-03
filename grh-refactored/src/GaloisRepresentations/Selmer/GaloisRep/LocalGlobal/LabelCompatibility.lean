@@ -14,32 +14,32 @@ multiplicative character of an algebraically closed extension `K` of `k_w`.
 
 ## Main definitions and results
 
-* `New.GaloisRep.IsTameExponent w A T f s a`: the inertial element `s` moves a `(q ^ f - 1)`-th root
+* `Selmer.GaloisRep.IsTameExponent w A T f s a`: the inertial element `s` moves a `(q ^ f - 1)`-th root
   of a uniformiser by the root of unity that `T` reads as `exp (2πi a / (q ^ f - 1))`.
-* `New.GaloisRep.IsLabelledAt`: for a polynomial `c` over the residue field, the polynomial with
+* `Selmer.GaloisRep.IsLabelledAt`: for a polynomial `c` over the residue field, the polynomial with
   roots `ιℓ ((T ^ a) x)` satisfies a given condition at each such `s`. Here `x` runs over the roots
   of `c`, `ιℓ` is the fixed map from `ℂ` to `PadicAlgCl ℓ`, and `T ^ a` is the `a`-th power of the
   character `T`.
-* `New.GaloisRep.IsTameExponent.pow_apply_charName`: comparison with the local Artin map, for
+* `Selmer.GaloisRep.IsTameExponent.pow_apply_charName`: comparison with the local Artin map, for
   characters of `k_wˣ`.
-* `New.GaloisRep.exists_isTameExponent`: exponents exist when `f` is a factorial.
-* `New.GaloisRep.Attached.isLabelledAt`: if an eigenform has, at a split place `w`, a type for
-  `GL n` of the residue field given by a label (`New.HasProductLabel`: a polynomial `c` of degree
+* `Selmer.GaloisRep.exists_isTameExponent`: exponents exist when `f` is a factorial.
+* `PadicHodge.GaloisRep.Attached.isLabelledAt`: if an eigenform has, at a split place `w`, a type for
+  `GL n` of the residue field given by a label (`Selmer.HasProductLabel`: a polynomial `c` of degree
   `d` and characters `χ l` with multiplicities `t l`, where `d + ∑ l, t l` is the rank and the roots
   of `c` and the names of the `χ l` are all distinct), then inertia at `w` acts on the attached
   Galois representation through the tame characters given by the roots of the polynomial of the
-  label (`New.GaloisRep.IsLabelledAt`, `New.GaloisRep.IsTameExponent`). The proof uses base changes
+  label (`Selmer.GaloisRep.IsLabelledAt`, `Selmer.GaloisRep.IsTameExponent`). The proof uses base changes
   of prime degree in which `w` is inert to reduce to the case where `c` splits into linear factors.
-  That case follows from `New.GaloisRep.Attached.local_global_of_eigencharacter` applied to local
+  That case follows from `PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter` applied to local
   units.
 
 Notions from other files:
-* `New.IsPlaceOver A w`: the valuation subring `A` of `Ω` lies over `w`, that is, an integer of `E`
+* `NumberFields.IsPlaceOver A w`: the valuation subring `A` of `Ω` lies over `w`, that is, an integer of `E`
   is in the maximal ideal of `A` exactly when it lies in `w`.
-* `New.Cohomology.centrePrime Ω A`: the integers of `Ω` that lie in the maximal ideal of `A`.
+* `NumberFields.Cohomology.centrePrime Ω A`: the integers of `Ω` that lie in the maximal ideal of `A`.
 * `FiniteGL.charName T χ`: the unit of `k_w` that names the character `χ` of `k_wˣ`; the map `χ ↦ x_χ` is
   an isomorphism from the character group of `k_wˣ` to `k_wˣ` that depends on `T`.
-* `New.GaloisRep.PolyKillsAt r A s Q`: the polynomial `Q` kills `r s` if `ℓ` is a unit at `A`, and
+* `PadicHodge.GaloisRep.PolyKillsAt r A s Q`: the polynomial `Q` kills `r s` if `ℓ` is a unit at `A`, and
   kills the action of `s` on the periods of `r` if `A` lies above `ℓ`.
 
 ## Relation to the literature
@@ -57,11 +57,14 @@ See also `NumberTheory.ClassField.Local.ArtinMap`.
 
 /-! ## Tame exponents of inertial elements and inertia acting through labels -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL
 
-namespace New.GaloisRep
+namespace Selmer.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep
 
 open NumberField Polynomial Cohomology Ideal Quotient IsAlgClosed IsLocalRing
   RingHom algebraMap
@@ -102,10 +105,10 @@ variable {w A f s a}
 open Nat
 
 -- Without this, `IsDomain K` is found through the faithful character of the section variables.
-attribute [-instance] New.Variety.IsAbsIntegrallyClosedLocal.toIsDomain in
+attribute [-instance] FormalSeries.Variety.IsAbsIntegrallyClosedLocal.toIsDomain in
 /-- Inertia acts through the tame characters of level `f` given by the roots of `c`. This is in the
 sense of the relation `P` between automorphisms and polynomials (such as "the polynomial kills the
-image of `s`"). Whenever `s` has tame exponent `a` (`New.GaloisRep.IsTameExponent`), `P` holds for
+image of `s`"). Whenever `s` has tame exponent `a` (`Selmer.GaloisRep.IsTameExponent`), `P` holds for
 `s` and `∏ x, (X - ιℓ ((T ^ a) x))`. The product is over the roots `x` of `c` in `K`, with
 multiplicity. Here `T ^ a` is the `a`-th power of the character `T`. -/
 def IsLabelledAt {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] (A : ClosurePlace) (T : MulChar K ℂ) (f : ℕ)
@@ -119,7 +122,7 @@ lemma IsTameExponent.mem_inertiaGroup (h_exp : IsTameExponent w A T f s a) :
     s ∈ inertiaGroup Gal(Ω/E) A :=
   let ⟨_, _, hs, _⟩ := h_exp; hs
 
-/-- Let `s` have tame exponent `a` at `A` over `w` (`New.GaloisRep.IsTameExponent`), let `K` be
+/-- Let `s` have tame exponent `a` at `A` over `w` (`Selmer.GaloisRep.IsTameExponent`), let `K` be
 algebraically closed and `T` injective, and let `u` be a local unit whose local Artin symbol is the
 class of `s`. Then for every character `χ` of `k_wˣ`, the value of `T ^ a` at the image in `K` of
 the unit `charName T χ` of `k_w` that names `χ` is the value of `χ` at the residue of `u`. -/
@@ -280,28 +283,29 @@ lemma IsTameExponent.exists_tower_of_unramified {L : Type} [Field L] [EmbeddedNu
     right_ne_zero_of_mul h_level, hσ, ρ, algebraMap E L π, z, t, hρ_cen, fun x ↦ (hi x).symm, hπ',
     hz.trans (IsScalarTower.algebraMap_apply E L Ω π), ht, hT⟩
 
-end New.GaloisRep
+end Selmer.GaloisRep
 
 /-! ## Local-global compatibility at a split place for a labelled form -/
 
 section LabelCompatibility
 
-open NumberField Polynomial Ideal Finset Function Module Fin New QZChar
+open NumberField Polynomial Ideal Finset Function Module Fin QZChar
 
 attribute [local instance low] Fintype.ofFinite
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Local-global compatibility at level `1`. Let the Galois representation `r` be attached to the
 Hecke polynomials `P` of the eigenform `f` of weight `κ`. At the split place `w`, `f` has the label
-`labelChar T c * ∏ l, (χ l ∘ det on GL (t l))` (`New.HasProductLabel`: `c` of degree `d`,
+`labelChar T c * ∏ l, (χ l ∘ det on GL (t l))` (`Selmer.HasProductLabel`: `c` of degree `d`,
 `d + ∑ l, t l = card n`), where `T` embeds `Kˣ` in `ℂˣ` and `K` is algebraically closed. Let `A` lie
 above `w`, and suppose the roots of `c` in `K` satisfy `x ^ (q - 1) = 1`, with `q = w.q`. Then
-inertia at `A` is labelled (`New.GaloisRep.IsLabelledAt`) at level `1` by
+inertia at `A` is labelled (`Selmer.GaloisRep.IsLabelledAt`) at level `1` by
 `c * ∏ l, (X - charName T (χ l)) ^ t l`, in the following sense. For `σ` of tame exponent `a`, `r`
 is of finite type at `A` (trivial on inertia near `1` if `ℓ` is a unit at `A`, and potentially
 crystalline along embeddings inducing `A`) and has the Hodge–Tate jumps of `κ`. Also
 `Q = ∏ x, (X - ιℓ ((T ^ a) x))` kills the action of `σ`, the product being over the roots `x` in `K`
 of the label. -/
-lemma New.GaloisRep.Attached.isLabelledAt_one {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type}
+lemma PadicHodge.GaloisRep.Attached.isLabelledAt_one {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type}
     [Nonempty n] [Field E] [CMType E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
     {κ : Weight E} {f : Gf E n → WeylIndex n κ.1 → ℂ} {P : FinPlace E → ℂ[X]} {r : GalRep ℓ E n}
     {w : FinPlace E} {A : ValuationSubring Ω} {hw : star w ≠ w} {K : Type} [Field K]
@@ -363,14 +367,15 @@ lemma New.GaloisRep.Attached.isLabelledAt_one {ℓ : ℕ} [ThePrime ℓ] [PadicI
   simpa [Polynomial.map_prod] using hr.local_global_of_eigencharacter h_eig
     (he.of_mem_cyclicSpan hz h_eig.1) h_sorted hA ⟨σ, hσ.1⟩ x 0 (inv_mem hσ) hxσ hx
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `w` be a split place of the CM field `E` with Weil data, let `A` lie above `w`, and let `p`
 be prime. There are a character `η` of `E_wˣ`, a continuous character `μ : Gal(Ω/E) → ℚ/ℤ` and a
 place `u` of `stepField μ` (the field cut out by the symmetrised character `symmetrise μ`) such that
-(a) these form a step of degree `p` with local character `η` (`New.GaloisRep.IsStepOfLocalChar`; in
+(a) these form a step of degree `p` with local character `η` (`Selmer.GaloisRep.IsStepOfLocalChar`; in
 particular `symmetrise μ` sends the local Artin symbol at `A` of each `x` to `η x`, and `u` is the
 only place above `w`), and (b) `w` is inert in the step: `symmetrise μ` kills the inertia group of
 `A`, the place `u` is unramified, and `q_u = q_w ^ p`. -/
-lemma New.GaloisRep.exists_isStepOfLocalChar_inert {E : Type} [Field E] [EmbeddedNumberField E]
+lemma Selmer.GaloisRep.exists_isStepOfLocalChar_inert {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] [WeilData E] {w : FinPlace E} {A : ClosurePlace} {p : ℕ} (hw : w.IsSplit)
     (hA : IsPlaceOver A w) (hp : p.Prime) :
     ∃ (η : (LocField w)ˣ →* Multiplicative QZ) (μ : QZChar Gal(Ω/E)) (u : FinPlace (stepField μ)),
@@ -416,13 +421,14 @@ lemma FiniteGL.Lift.mul_prod_rankPart_detChar {k k' K : Type*} [Field k] [Field 
   h_lift.mul (prod_hom_rel .one fun l _ _ h_rest ↦
     .mul (.rankPart_of_hasCommonLift (lift_detChar T (h_name l) (t l))) h_rest)
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Local-global compatibility at level `g`. Let `r` be attached to the Hecke polynomials of the
 eigenform `f` of weight `κ`, which has the label `c`, `χ l`, `t l` at the split place `w`, and let
 `A` lie above `w`. If the roots `x` of `c` in `K` satisfy `x ^ (q ^ g - 1) = 1`, where `q = w.q`,
-then, as in `New.GaloisRep.Attached.isLabelledAt_one`, whenever `σ` has tame exponent `a` at level
+then, as in `PadicHodge.GaloisRep.Attached.isLabelledAt_one`, whenever `σ` has tame exponent `a` at level
 `g`, `r` is of finite type at `A`, has the jumps of `κ`, and `∏ x, (X - ιℓ ((T ^ a) x))` kills the
 action of `σ`, over the roots `x` of `c * ∏ l, (X - charName T (χ l)) ^ t l`. -/
-lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+lemma PadicHodge.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     {E n : Type} [Nonempty n] [Field E] [CMType E] [EmbeddedNumberField E] [Fintype n]
     [DecidableEq n] {κ : Weight E} {f : Gf E n → WeylIndex n κ.1 → ℂ} {P : FinPlace E → ℂ[X]}
     {r : GalRep ℓ E n} {w : FinPlace E} {A : ValuationSubring Ω} {hw : star w ≠ w} {K : Type}
@@ -490,12 +496,13 @@ lemma New.GaloisRep.Attached.isLabelledAt_of_root_pow_eq_one {ℓ : ℕ} [ThePri
     exact ⟨h_down.isFiniteTypeAt h_fin, h_down.hasJumpsAt _ h_jump,
       h_down.polyKillsAt ⟨σ, hσ_mem⟩ _ h_kill⟩
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Let the Galois representation `r` be attached to the Hecke polynomials `P` of the eigenform `f`
 of weight `κ`, which has the label `c` (of degree `d`), `χ l`, `t l` at the split place `w`
-(`New.HasProductLabel`), and let `A` lie above `w`. Then (a) `r` is of finite type at `A` (finite on
+(`Selmer.HasProductLabel`), and let `A` lie above `w`. Then (a) `r` is of finite type at `A` (finite on
 inertia, or potentially crystalline above `ℓ`), (b) it has the Hodge–Tate jumps of `κ`, and (c) if
-`σ` has tame exponent `a` at level `d!` (`New.GaloisRep.IsTameExponent`), then
-`∏ x, (X - ιℓ ((T ^ a) x))` kills the action of `σ` (`New.GaloisRep.PolyKillsAt`), the product being
+`σ` has tame exponent `a` at level `d!` (`Selmer.GaloisRep.IsTameExponent`), then
+`∏ x, (X - ιℓ ((T ^ a) x))` kills the action of `σ` (`PadicHodge.GaloisRep.PolyKillsAt`), the product being
 over the roots `x` in `K` of `c * ∏ l, (X - x_l) ^ t l`, where `x_l = FiniteGL.charName T (χ l)`.
 
 This is local-global compatibility at tame level, away from `ℓ` and at `ℓ`, restricted to inertia at
@@ -504,7 +511,7 @@ a split place and to depth-zero types.
 Clause (c) is a weak form of what this compatibility (Barnet-Lamb–Gee–Geraghty–Taylor, Caraiani)
 gives together with the description of the inertial parameters of depth-zero representations of
 `GL_n` (see Emerton–Gee–Herzig). -/
-lemma New.GaloisRep.Attached.isLabelledAt {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type}
+lemma PadicHodge.GaloisRep.Attached.isLabelledAt {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type}
     [Nonempty n] [Field E] [CMType E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n]
     {κ : Weight E} {f : Gf E n → WeylIndex n κ.1 → ℂ} {P : FinPlace E → ℂ[X]} {r : GalRep ℓ E n}
     {w : FinPlace E} {A : ValuationSubring Ω} {hw : star w ≠ w} {K : Type} [Field K]

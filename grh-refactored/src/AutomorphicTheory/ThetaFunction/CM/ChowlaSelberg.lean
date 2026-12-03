@@ -10,34 +10,34 @@ public import NumberTheory.NumberFields.ClassField.Places.ValuationSubrings
 /-!
 # Odd class number, ζ_K = ζ·L(s, χ), theta functions with CM and Chowla–Selberg
 
-Throughout, `K = ℚ(√-d)` (`New.QuadField d`) for a prime `d ≡ 7 mod 8` (`New.PrimeSevenModEight d`),
+Throughout, `K = ℚ(√-d)` (`NumberFields.QuadField d`) for a prime `d ≡ 7 mod 8` (`NumberFields.PrimeSevenModEight d`),
 and `χ` is the Legendre symbol modulo `d`. For such `K` the class number is odd, and the Dedekind
 zeta function factors as `ζ_K(s) = ζ(s) L(s, χ)`. The second part treats curves with complex
-multiplication by `K`, given by CM lattices `C : New.CMLattice d`. For these curves the file proves
+multiplication by `K`, given by CM lattices `C : ThetaFunction.CMLattice d`. For these curves the file proves
 a complex multiplication law for the translates of the theta function when the lattice is `Ω₀ 𝓞_K`,
 and the formula of Chowla and Selberg for the areas of the conjugate lattices.
 
 ## Main definitions and results
 
-* `New.QuadField.classGroup_sq_bijective`: squaring permutes the class group, that is, the class
+* `NumberFields.QuadField.classGroup_sq_bijective`: squaring permutes the class group, that is, the class
   number is odd.
-* `New.QuadField.eulerProd_one_eq_zeta_mul`: `ζ_K(s) = ζ(s) L(s, χ)` for real `s > 1`, with `χ` the
+* `NumberFields.QuadField.eulerProd_one_eq_zeta_mul`: `ζ_K(s) = ζ(s) L(s, χ)` for real `s > 1`, with `χ` the
   Legendre symbol modulo `d`.
-* `New.CMLattice.IsComplexMultiplicationData`, `New.CMLattice.exists_complexMultiplicationData`: the
+* `ThetaFunction.CMLattice.IsComplexMultiplicationData`, `ThetaFunction.CMLattice.exists_complexMultiplicationData`: the
   action of `σ` on the translates of `θ` by torsion points is given by one finite adele of `K`, if
   the lattice is `Ω₀ 𝓞_K`.
-* `New.CMLattice.sum_kronecker_terms`: Kronecker's limit formula summed over the class group.
-* `New.CMLattice.chowla_selberg`: after scaling by the conjugates of one unit, all conjugate
+* `ThetaFunction.CMLattice.sum_kronecker_terms`: Kronecker's limit formula summed over the class group.
+* `ThetaFunction.CMLattice.chowla_selberg`: after scaling by the conjugates of one unit, all conjugate
   lattices have the area that this sum gives.
 
 Notions from other files:
-* `New.CMLattice`: A lattice `Λ` stable under the integers of `ℚ(√-d)`, with a point `t` of order
+* `ThetaFunction.CMLattice`: A lattice `Λ` stable under the integers of `ℚ(√-d)`, with a point `t` of order
   two modulo `Λ` such that `ω t`, `ω̄ t ∉ Λ` for `ω = (1 + √-d) / 2`, scaled so that `℘''(t) = 2`,
   and a square root `a₁` of `12 ℘(t)`; the discriminant of `Λ` is `a₁⁴ - 64`.
-* `New.CMLattice.θ`: The twisted translate of the sigma function by `t`, normalised to `1` at `0`.
+* `ThetaFunction.CMLattice.θ`: The twisted translate of the sigma function by `t`, normalised to `1` at `0`.
 * `PeriodPair.area`: The area |Im(ω̄₁ω₂)| of the fundamental parallelogram spanned by the periods
   ω₁, ω₂ of a period pair.
-* `New.chowlaSelbergConst`: The real number `γ - Re L'/L(1, χ_K)`, with `γ` Euler's constant.
+* `NumberFields.chowlaSelbergConst`: The real number `γ - Re L'/L(1, χ_K)`, with `γ` Euler's constant.
 
 ## Relation to the literature
 
@@ -50,7 +50,7 @@ function and the L-function of its character, and the sum of the zeta functions 
 classes. Source: J. Neukirch, Algebraic Number Theory (1999), VII.5 and VII.10.
 
 Known result: The formula of Lerch and of Chowla and Selberg for the geometric mean of
-area · |disc|^(1/6) over the ideal classes (`New.CMLattice.sum_kronecker_terms`). Here the
+area · |disc|^(1/6) over the ideal classes (`ThetaFunction.CMLattice.sum_kronecker_terms`). Here the
 discriminant is prime with 2 split, and the mean is left in terms of the logarithmic derivative of
 the L-function at 1, with no Gamma values. The integrality of isogenies then gives one number, a
 unit at every p-adic place, whose conjugates scale all conjugate lattices to this area. Source: A.
@@ -68,12 +68,17 @@ Multiplication (2020), 9.17.
 /-!
 ## The odd class number and the factorisation of ζ_K
 
-* `New.QuadField.eq_d_of_span_eq_sq`: only `d` ramifies in `K`. Both the oddness of the class number
+* `NumberFields.QuadField.eq_d_of_span_eq_sq`: only `d` ramifies in `K`. Both the oddness of the class number
   and the factorisation of `ζ_K` use this.
 
-Convention: `New.eulerProd a s` is the Euler product `∏ (1 - a v * q_v ^ (-s))⁻¹` over the primes of
+Convention: `ClassField.eulerProd a s` is the Euler product `∏ (1 - a v * q_v ^ (-s))⁻¹` over the primes of
 `K`.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.QuadField
+end NumberFields.QuadField
 
 @[expose] public section
 
@@ -81,7 +86,10 @@ section QuadraticZeta
 
 open NumberField Ideal ClassGroup Nat Equiv Complex CharP DirichletCharacter
 
-namespace New.QuadField
+namespace ThetaFunction
+end ThetaFunction
+namespace NumberFields.QuadField
+open ThetaFunction
 
 variable {d : ℕ} [PrimeSevenModEight d]
 
@@ -239,21 +247,23 @@ lemma eulerProd_one_eq_zeta_mul {s : ℝ} (hs : 1 < s) :
     (Equiv.subtypeEquivRight h_fibre).hasProd_iff.2 (Finset.hasProd {w, J} _)
   simpa [h_char, h_factor] using h_fibre_prod
 
-end New.QuadField
+end NumberFields.QuadField
+namespace ThetaFunction
+end ThetaFunction
 
 end QuadraticZeta
 
 /-!
 ## Complex multiplication for theta functions and the Chowla–Selberg formula
 
-A CM lattice `C : New.CMLattice d` is a lattice `Λ ⊂ ℂ` stable under `𝓞_K`, with a point of order
-two and a number `a₁`. For `σ` an automorphism of `ℂ` over `K`, `New.CMLattice.galConjugate C σ` is
-a CM lattice with the number `σ a₁`. `New.taylorVia σ f` is the Taylor series at `0` of `f` with `σ`
+A CM lattice `C : ThetaFunction.CMLattice d` is a lattice `Λ ⊂ ℂ` stable under `𝓞_K`, with a point of order
+two and a number `a₁`. For `σ` an automorphism of `ℂ` over `K`, `ThetaFunction.CMLattice.galConjugate C σ` is
+a CM lattice with the number `σ a₁`. `ThetaFunction.taylorVia σ f` is the Taylor series at `0` of `f` with `σ`
 applied to its coefficients, and `C.twistedTranslate 1 y f` is
 `z ↦ exp(-π (z ȳ + |y|²/2) / A) f(z + y)`, with `A` the area of `Λ`.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open Complex NumberField Real FractionalIdeal Finset Prod QuadField ClassGroup IsAlgClosed Nat
 
@@ -504,10 +514,11 @@ lemma CMLattice.norm_prod_le_one {p : ℕ} [Fact p.Prime] [PadicPlace p]
       _ = O.toSubmodule := O.isIdempotentElem_toSubmodule.pow_eq (classNumber_ne_zero _)
   exact h_prod (mem_scaledIdeal.mpr ⟨1, h_one, by simp⟩)
 
+open NumberFields.QuadField in
 omit [PrimeSevenModEight d] in
 /-- `u⁻¹ 𝔞⁻¹ M' ⊆ M` if and only if `M' ⊆ u 𝔞 M`, for `𝓞_K`-submodules `M`, `M'` of `ℂ` and a pair
 `x = (u, 𝔞)`, with `scaledIdeal d x = u 𝔞`. -/
-lemma QuadField.scaledIdeal_inv_mul_le_iff
+lemma _root_.NumberFields.QuadField.scaledIdeal_inv_mul_le_iff
     (x : ℂˣ × (FractionalIdeal (nonZeroDivisors (𝓞 (QuadField d))) (QuadField d))ˣ)
     {M M' : Submodule (𝓞 (QuadField d)) ℂ} :
     scaledIdeal d x⁻¹ * M' ≤ M ↔ M' ≤ scaledIdeal d x * M :=
@@ -660,8 +671,9 @@ lemma CMLattice.sum_kronecker_terms {E : ClassGroup (𝓞 (QuadField d)) → CML
   field_simp [classNumber_ne_zero]
   ring
 
+open NumberFields.QuadField in
 /-- There are fractional ideals of `K`, one in each ideal class, whose product is `(1)`. -/
-lemma QuadField.exists_mk_eq_and_prod_eq_one :
+lemma _root_.NumberFields.QuadField.exists_mk_eq_and_prod_eq_one :
     ∃ 𝔠 : ClassGroup (𝓞 (QuadField d)) →
         (FractionalIdeal (nonZeroDivisors (𝓞 (QuadField d))) (QuadField d))ˣ,
       (∀ 𝒞 : ClassGroup (𝓞 (QuadField d)), ClassGroup.mk (QuadField d) (𝔠 𝒞) = 𝒞) ∧
@@ -790,4 +802,4 @@ lemma CMLattice.chowla_selberg (C : CMLattice d) :
   rw [← Real.exp_log hB_pos, h_log]
   simp [field, Real.exp_add, two_mul, Real.exp_log, hd_pos, pi_pos, one_add_one_eq_two]
 
-end New
+end ThetaFunction

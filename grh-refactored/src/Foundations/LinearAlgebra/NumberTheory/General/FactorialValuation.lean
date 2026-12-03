@@ -4,9 +4,11 @@ public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
 
 /-! # Valuations of products of factorials -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Finset Fintype
 
@@ -37,4 +39,4 @@ lemma norm_prod_factorial_le (d : σ →₀ ℕ) :
         prod_pow_eq_pow_sum]
     _ ≤ _ := Real.rpow_le_rpow_of_exponent_le (mod_cast hp.le) (by linarith)
 
-end New
+end MatrixAlgebra

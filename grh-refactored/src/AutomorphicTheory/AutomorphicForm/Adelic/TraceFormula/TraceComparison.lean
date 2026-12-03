@@ -19,30 +19,30 @@ forms depends neither on the space nor on its signs.
 
 ## Main definitions and results
 
-* `New.Space.orbitalIntegral_eq_zero`: the orbital integral is `0` if `R` is irreducible with a root
+* `UnitaryGroups.Space.orbitalIntegral_eq_zero`: the orbital integral is `0` if `R` is irreducible with a root
   off the unit circle.
-* `New.Space.exists_geometricSide_singleton_eq`: if `R` is irreducible with all roots on the unit
+* `UnitaryGroups.Space.exists_geometricSide_singleton_eq`: if `R` is irreducible with all roots on the unit
   circle, `E` contains the 5040th roots of unity and has an even number of infinite places, and the
   parameter has a large gap, its term is a product of characters of the compact unitary group times
   a number that depends only on `R` and `φ`.
-* `New.trace_comparison`: let `E` contain the 5040th roots of unity and have an even number of
+* `AutomorphicForm.trace_comparison`: let `E` contain the 5040th roots of unity and have an even number of
   infinite places, let `n ≥ 2`, and let the parameter have a large gap. If `φ` is cuspidal at a
   split place and, at a place `w'`, the elements of its support are integral with `0` a simple root
   of the characteristic polynomial modulo `w'`, the reducible `R` contribute nothing, so the trace
   depends neither on the space nor on its signs.
 
 Notions from other files:
-* `New.Space E n s`: a hermitian form `J` over `E` with an adelic frame `x` in which it is `diag s`
+* `UnitaryGroups.Space E n s`: a hermitian form `J` over `E` with an adelic frame `x` in which it is `diag s`
   at infinity and `1` at the finite places. `V.ratEmbed` embeds `U(J)(E)` in `G = G_∞ × G_f` with
   image `Γ = V.Γ`, and `V.quotMeasure` integrates over `[G] = Γ \ G`.
-* `New.IsCuspKernel B e`: `e` is a minimal convolution idempotent on `G_∞` with moment of order
+* `AutomorphicForm.IsCuspKernel B e`: `e` is a minimal convolution idempotent on `G_∞` with moment of order
   `B + 1` and decay of order `B`, and `α ⋆ e = e` for some continuous compactly supported `α`.
 * `V.polyTerm k φ S γ x`: the value of `k ⊗ φ` at `x⁻¹ γ x` if the characteristic polynomial of `γ`
   lies in `S`, and `0` otherwise.
 * `V.formRep e`: the action of `G_f` on the forms of type `e`, which for integrable `e` are the
   bounded automorphic functions on `G` fixed by right convolution with `e`; a level `K` is an open
   subgroup of the standard compact subgroup.
-* `New.Space.orbitalIntegral` (in `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.OrbitalUnfolding`): the orbital integral
+* `UnitaryGroups.Space.orbitalIntegral` (in `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.OrbitalUnfolding`): the orbital integral
   `I_γ`, the integral of the term of `γ` over `G` modulo the rational centraliser of `γ`.
 
 ## Relation to the literature
@@ -64,22 +64,27 @@ Brylinski, Cyclic homology and the Selberg principle, J. Funct. Anal. 109 (1992)
 Orbital integrals and K-theory classes (2019), Cor 4.8.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 open MeasureTheory Fintype
 
-open NumberField Measure Matrix Polynomial Module Subgroup Complex MulAction New.Variety Finset
+open NumberField Measure Matrix Polynomial Module Subgroup Complex MulAction AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety Finset
   Equiv Real ConjAct ENNReal
 
 open scoped Norms.L2Operator InnerProductSpace ComplexOrder
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
 variable {s : n → ℤˣ} (V : Space E n s) {B : ℕ} {k e : GInf E s → ℂ}
 
@@ -661,7 +666,9 @@ theorem exists_geometricSide_singleton_eq [Nonempty n] (hB : 13 * card n ^ 3 ≤
         rw [sum_prod_integral_dsKernel hE h_gap z]
         ring
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
 /-- Comparison of traces. Let the CM field `E` contain the 5040th roots of unity and have an even
 number of infinite places, let `V`, `V'` be spaces of rank `n ≥ 2` over `E`, and let `l` be a family
@@ -716,6 +723,6 @@ theorem trace_comparison [Nonempty n] [HasPrimitiveRoot5040 E] (hE : Even (Core.
     _ = volume.real (K : Set (Gf E n)) * LinearMap.trace ℂ _ T' :=
         (V'.volume_mul_trace_eq hB he' hT').symm
 
-end New
+end AutomorphicForm
 
 end

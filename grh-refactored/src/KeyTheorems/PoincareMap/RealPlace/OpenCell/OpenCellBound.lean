@@ -5,11 +5,11 @@ public import KeyTheorems.PoincareMap.RealPlace.OpenCell.OpenCellKernelAveraging
 /-!
 # Bounds near a point of Ω and the open cell bound for a Bessel system
 
-Write Ω = `New.Shape.openCell`, 𝗀(Z) = |det Z|² − |D_ϱ|² and ν(Z)² = 1 − |ξ|², where ξ is the last
+Write Ω = `MatrixAlgebra.Shape.openCell`, 𝗀(Z) = |det Z|² − |D_ϱ|² and ν(Z)² = 1 − |ξ|², where ξ is the last
 diagonal entry of Z⁻¹. At and near a point `Z` of Ω (so `0 < 𝗀(Z)`) the matrix, its inverse, 𝗀 and ν
 obey explicit size bounds. Such bounds on a ball supply the hypothesis of
 `PoincareMap.RealPlace.lintegral_gramSection_integral_le`. For a Bessel system, a family of kernels is then
-shown to be an `L²` contraction at each `γ` in `New.Shape.G₁` whose frame Gram matrix lies in Ω,
+shown to be an `L²` contraction at each `γ` in `MatrixAlgebra.Shape.G₁` whose frame Gram matrix lies in Ω,
 provided that some `y` and `γ⁻¹ y` both lie in a frame box of large enough size.
 
 ## Main definitions and results
@@ -24,9 +24,9 @@ provided that some `y` and `γ⁻¹ y` both lie in a frame box of large enough s
 
 Notions from other files:
 * `PoincareMap.RealPlace.gramDiscReal`: 𝗀(Z) = |det Z|² − |D_ϱ|² for a (ϱ+1)×(ϱ+1) complex matrix Z
-  (`New.Shape.FrameMatrix`), where D_l (`New.leadingMinor`) is the leading principal minor of order
+  (`MatrixAlgebra.Shape.FrameMatrix`), where D_l (`MatrixAlgebra.leadingMinor`) is the leading principal minor of order
   l.
-* `New.Shape.openCell`: The set of invertible (ϱ+1)×(ϱ+1) complex matrices whose inverse has last
+* `MatrixAlgebra.Shape.openCell`: The set of invertible (ϱ+1)×(ϱ+1) complex matrices whose inverse has last
   diagonal entry ξ of absolute value less than 1; `PoincareMap.RealPlace.oneSubSqNormInvLastDiagonal` is
   ν² = 1 − |ξ|².
 * `PoincareMap.RealPlace.gramSection`: For Z in Ω, an element γ_Z of G₁ whose frame Gram matrix
@@ -34,7 +34,7 @@ Notions from other files:
 * `PoincareMap.frameBox`: The set of y in G₁ such that every vector y⁻¹f_a of the moved frame
   (`PoincareMap.frameVector`) has Euclidean norm at most a given bound.
 * `PoincareMap.besselLength`: For y in G₁, the infimum of ‖sy‖ + 1 over s in the Bessel subgroup S
-  (`New.Shape.Form.besselS`).
+  (`MatrixAlgebra.Shape.Form.besselS`).
 * `PoincareMap.BesselSystem 𝔰 B f`: a Bessel function `besselFn .full` on G₁ with values in ℂ^I, its cut
   `besselFn .cut` and their bounds. The real `B ≥ 8 r` (r the rank of G₁) sets the scale of the
   bounds, the natural number `f` the rate of decay, and |I| / `deg` is the constant of Schur's
@@ -47,14 +47,16 @@ Source: undetermined.
 See `New.BesselPoincare.LocalBesselSystems` for related work.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 /-!
 ## The open cell bound for a Bessel system
 
-Let `γ` in `New.Shape.G₁` have its frame Gram matrix in the open cell, and let `X` be a Bessel
+Let `γ` in `MatrixAlgebra.Shape.G₁` have its frame Gram matrix in the open cell, and let `X` be a Bessel
 system (`PoincareMap.BesselSystem`). For shifts `t` in `besselFixer`, the products of the values of
 `X.besselFn` at `γ t y` and at `t y` form a kernel, which is integrated against `φ y` over a compact
 set. The mean of its squared norm over the shifts is at most `∫ ‖φ‖² dν` for a finite measure `ν` of
@@ -111,12 +113,12 @@ structure PoincareMap.BesselSystem.IsFrameFixerAveragedKernelBound {𝔰 : Shape
 
 /-- The integration domain for the kernel at scale `M`.
 The name `gramKernelDomain` referred to the domain of integration for the Gram kernel. -/
-noncomputable def New.Shape.gramKernelTube (𝔰 : Shape) (M : ℝ) : Set 𝔰.G₁ :=
+noncomputable def MatrixAlgebra.Shape.gramKernelTube (𝔰 : Shape) (M : ℝ) : Set 𝔰.G₁ :=
   tubeSet ((M ^ (9 * 𝔰.n)) ^ 5)
 
 /-- The probability measure used to average the kernel shifts.
 The name `gramKernelShiftMeasure` referred to the measure averaging the shifts in that kernel. -/
-noncomputable def New.Shape.tubeConditionedFixerHaar (𝔰 : Shape) (M : ℝ)
+noncomputable def MatrixAlgebra.Shape.tubeConditionedFixerHaar (𝔰 : Shape) (M : ℝ)
     (Z : 𝔰.FrameMatrix) : Measure 𝔰.FixerFactors :=
   (𝔰.scaledFixerProductHaar (gramDiscReal Z / 2))[|.univ ×ˢ tubeBall ((M ^ (9 * 𝔰.n)) ^ 5)]
 

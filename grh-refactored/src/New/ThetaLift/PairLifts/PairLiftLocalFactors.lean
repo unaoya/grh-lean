@@ -15,6 +15,8 @@ Fock norm are evaluated separately from the inner product formula.
 Source: undetermined.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

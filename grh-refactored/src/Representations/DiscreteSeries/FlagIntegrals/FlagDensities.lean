@@ -5,10 +5,10 @@ public import Representations.DiscreteSeries.HighestWeightCoefficients.HighestVe
 /-!
 # Integrals of densities over unitary groups and over the flag variety of `K_ℂ`
 
-We study integrals over unitary groups `G = U(diag ε)` (`New.USign ε`) of functions that are
+We study integrals over unitary groups `G = U(diag ε)` (`MatrixAlgebra.USign ε`) of functions that are
 continuous on invertible matrices and transform under triangular matrices by the modulus character.
-Here `New.IsBorelMatrix o b` says that `b` is invertible and upper triangular for the order `o`, `B`
-denotes these triangular matrices, `New.diagChar (New.twoRho o _) b = ∏ i, b i i ^ (2ρ) i`, and `o`
+Here `MatrixAlgebra.IsBorelMatrix o b` says that `b` is invertible and upper triangular for the order `o`, `B`
+denotes these triangular matrices, `DiscreteSeries.diagChar (DiscreteSeries.twoRho o _) b = ∏ i, b i i ^ (2ρ) i`, and `o`
 is assumed injective. Integrals of such functions over `G` become integrals over an open part of
 `U(n)`, and their integral over `U(n)` is invariant under left translation by invertible matrices.
 As a consequence, a continuous function on the invertible block diagonal matrices `K_ℂ` that obeys
@@ -16,23 +16,23 @@ the same rule block by block has an integral over `K` that is invariant under `K
 
 ## Main definitions and results
 
-* `New.openOrbit`: the set `G B` of products of an element of `G` and a triangular matrix.
-* `New.IsFlagDensity`: the transformation rule under triangular matrices.
-* `New.integral_mul_left_eq_setIntegral_openOrbit`: the integral over `G` of a translate
+* `DiscreteSeries.openOrbit`: the set `G B` of products of an element of `G` and a triangular matrix.
+* `DiscreteSeries.IsFlagDensity`: the transformation rule under triangular matrices.
+* `DiscreteSeries.integral_mul_left_eq_setIntegral_openOrbit`: the integral over `G` of a translate
   `F (x * g)` equals the integral over the part of `U(n)` in `x G B`.
-* `New.integral_unitary_mul_left_of_density`: the integral over `U(n)` of such a function is
+* `DiscreteSeries.integral_unitary_mul_left_of_density`: the integral over `U(n)` of such a function is
   invariant under left translation by an invertible matrix.
-* `New.integral_haarK_mul_left_of_density`: the same for densities on `K_ℂ`, integrated over `K`.
+* `DiscreteSeries.integral_haarK_mul_left_of_density`: the same for densities on `K_ℂ`, integrated over `K`.
 
 Notions from other files:
-* `New.USign ε`: the unitary group `U(J)` of the diagonal matrix of signs `J = New.signMatrix ε`.
-* `New.twoRho l r`: the sum of the roots selected by `r` that are positive for `l`; its `i`-th entry
+* `MatrixAlgebra.USign ε`: the unitary group `U(J)` of the diagonal matrix of signs `J = MatrixAlgebra.signMatrix ε`.
+* `DiscreteSeries.twoRho l r`: the sum of the roots selected by `r` that are positive for `l`; its `i`-th entry
   is `#{j | r i j ∧ l j < l i} - #{j | r i j ∧ l i < l j}`.
-* `New.lowerLiePart ε 1 o 2⁻¹`: the projection `X ↦ N - J Nᴴ J` to the Lie algebra of `U(J)`, where
-  `N` is the part of `X` below the diagonal plus half its diagonal. `New.skewOfReal y` is the
-  skew-Hermitian matrix with real coordinates `y`; `New.skewCoords` reads them back (real plus
+* `DiscreteSeries.lowerLiePart ε 1 o 2⁻¹`: the projection `X ↦ N - J Nᴴ J` to the Lie algebra of `U(J)`, where
+  `N` is the part of `X` below the diagonal plus half its diagonal. `MatrixAlgebra.skewOfReal y` is the
+  skew-Hermitian matrix with real coordinates `y`; `MatrixAlgebra.skewCoords` reads them back (real plus
   imaginary part over `√2` off the diagonal).
-* `New.maxCompactU ε`, `New.haarK ε`: the group `K` of the elements of `U(J)` that commute with `J`,
+* `MatrixAlgebra.maxCompactU ε`, `DiscreteSeries.haarK ε`: the group `K` of the elements of `U(J)` that commute with `J`,
   and its Haar measure of mass one.
 
 ## Relation to the literature
@@ -41,14 +41,19 @@ Known; see `Representations.DiscreteSeries.Character.FormalDegree` and
 `Representations.DiscreteSeries.FlenstedJensen.PsiKTypes` for sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.IsBorelMatrix
+end MatrixAlgebra.IsBorelMatrix
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 /-!
 ## The open orbit of U(p,q) on flags and change of variables
 
-* `New.lintegral_openOrbit_le`: an inequality between integrals over two unitary groups, each
+* `DiscreteSeries.lintegral_openOrbit_le`: an inequality between integrals over two unitary groups, each
   restricted to a translate of an open orbit.
 
 The inequality holds for any two signatures, so using it both ways gives an equality.
@@ -73,9 +78,10 @@ def IsFlagDensity {E : Type*} [SMul ℝ E] (o : n → ℤ) (F : Matrix n n ℂ �
   ∀ (y : GL n ℂ) (b : Matrix n n ℂ), IsBorelMatrix o b →
     F (y * b) = ‖diagChar (twoRho o ⊤) b‖ ^ 2 • F y
 
+open MatrixAlgebra.IsBorelMatrix in
 /-- Uniqueness of the factorisation. Let `o` be injective. If `g * b = g' * c` with `g`, `g'` in
 `U(diag ε)`, `b`, `c` triangular and all ratios `c i i / b i i` positive reals, then `g = g'`. -/
-lemma IsBorelMatrix.unitary_eq_of_mul_eq (ho : o.Injective) (ε : n → ℤˣ) {g g' : USign ε}
+lemma _root_.MatrixAlgebra.IsBorelMatrix.unitary_eq_of_mul_eq (ho : o.Injective) (ε : n → ℤˣ) {g g' : USign ε}
     (hb : IsBorelMatrix o b) (hc : IsBorelMatrix o c) (h_eq : g * b = g' * c)
     (h_pos : ∀ i : n, 0 < c i i / b i i) : g = g' := by
   -- Write `g = g' * t`. Then `t = c * b⁻¹` is triangular and in the group, hence diagonal with
@@ -89,10 +95,11 @@ lemma IsBorelMatrix.unitary_eq_of_mul_eq (ho : o.Injective) (ε : n → ℤˣ) {
     simpa [hθ, hb.diag_ne_zero ho] using eq_coe_norm_of_nonneg (h_pos i).le
   exact Subtype.ext (Units.ext (by simp [hθ, h_one]))
 
+open MatrixAlgebra.IsBorelMatrix in
 /-- Let `o` be injective and `b` triangular. If `y` vanishes at all entries further below the
 diagonal than `(i, j)`, then conjugation by `b` multiplies the entry `(i, j)` of `y` by
 `b i i * b⁻¹ j j`. -/
-lemma IsBorelMatrix.mul_mul_inv_apply (ho : o.Injective) (hb : IsBorelMatrix o b)
+lemma _root_.MatrixAlgebra.IsBorelMatrix.mul_mul_inv_apply (ho : o.Injective) (hb : IsBorelMatrix o b)
     {y : Matrix n n ℂ} {i j : n} (hy : ∀ k l : n, o i - o j < o k - o l → y k l = 0) :
     (b * y * b⁻¹) i j = b i i * y i j * b⁻¹ j j := by
   simp_rw [mul_apply, sum_mul, ← sum_product']
@@ -173,10 +180,10 @@ lemma prod_prod_ite_div_eq_prod_zpow_twoRho_sq (ho : o.Injective) {d : n → ℝ
     _ = (∏ i : n, d i ^ twoRho o ⊤ i) ^ 2 := by simp only [h_row]
 
 /-- The Jacobian. Let `o` be injective, `b` triangular with positive diagonal, `J = diag ε`,
-`J' = diag ε'`. Take a skew-Hermitian `Y` (real coordinates `New.skewOfReal`), conjugate `J' * Y` by
-`b`, and project to the Lie algebra of `U(J)` by `New.lowerLiePart ε 1 o 2⁻¹`, the map
+`J' = diag ε'`. Take a skew-Hermitian `Y` (real coordinates `MatrixAlgebra.skewOfReal`), conjugate `J' * Y` by
+`b`, and project to the Lie algebra of `U(J)` by `DiscreteSeries.lowerLiePart ε 1 o 2⁻¹`, the map
 `X ↦ N - J Nᴴ J` with `N = lowerMask 1 o X` plus half the diagonal of `X`. Then multiply by `J` and
-read off coordinates by `New.skewCoords`. The determinant of this real linear map has absolute value
+read off coordinates by `MatrixAlgebra.skewCoords`. The determinant of this real linear map has absolute value
 `|∏ i, b i i ^ (2ρ) i| ^ 2`, where `(2ρ) i = #{j | o j < o i} - #{j | o i < o j}`. -/
 lemma abs_det_lowerLiePart (ho : o.Injective) (ε : n → ℤˣ) (hb : IsBorelMatrix o b)
     (h_pos : ∀ i : n, 0 < b i i) (ε' : n → ℤˣ) :
@@ -457,7 +464,7 @@ end OpenFlagOrbit
 /-!
 ## Integrals of densities over unitary groups
 
-Both directions of the inequality `New.lintegral_openOrbit_le` give an integral formula for complex
+Both directions of the inequality `DiscreteSeries.lintegral_openOrbit_le` give an integral formula for complex
 valued densities on the flags of `GL n ℂ`.
 -/
 
@@ -807,4 +814,4 @@ theorem integral_haarK_mul_left_of_density {l : n → ℤ} (hl : l.Injective) {F
 
 end Densities
 
-end New
+end DiscreteSeries

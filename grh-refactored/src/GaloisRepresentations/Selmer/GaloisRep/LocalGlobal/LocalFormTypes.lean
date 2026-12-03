@@ -16,23 +16,23 @@ described through the finite group `GL n (k_w)`, in two ways: by parahoric types
 
 ## Main definitions and results
 
-* `New.Patching.localFormRep`: the local representation on forms. It is smooth, and the vectors
-  fixed by the pro-`p` Iwahori subgroup `New.proIwahori` in the span of the translates of one form
-  (`New.cyclicSpan`) are finite-dimensional; both are instances.
-* `New.hasHeckePolyAt_iff_localFormRep`: the Hecke polynomial at `w` read in the local
+* `Selmer.Patching.localFormRep`: the local representation on forms. It is smooth, and the vectors
+  fixed by the pro-`p` Iwahori subgroup `AutomorphicForm.proIwahori` in the span of the translates of one form
+  (`AutomorphicForm.cyclicSpan`) are finite-dimensional; both are instances.
+* `Selmer.hasHeckePolyAt_iff_localFormRep`: the Hecke polynomial at `w` read in the local
   representation.
-* `New.HasParahoricType`: `f` has a parahoric type: the parabolic subgroup with blocks `b` acts
+* `Selmer.HasParahoricType`: `f` has a parahoric type: the parabolic subgroup with blocks `b` acts
   through characters of the determinant on all blocks but one, and on the remaining block through a
   character of the determinant times a function `F`.
-* `New.HasProductLabel`: `f` has a label: the class function of `GL n (k_w)` built from a polynomial
-  and characters does not kill `f` (`New.HasLabel`).
-* `New.HasParahoricType.hasProductLabel`: a type gives a label.
+* `Selmer.HasProductLabel`: `f` has a label: the class function of `GL n (k_w)` built from a polynomial
+  and characters does not kill `f` (`PadicHodge.HasLabel`).
+* `Selmer.HasParahoricType.hasProductLabel`: a type gives a label.
 
 Notions from other files:
-* `New.ofSplitPlace`: For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary
-  element with component g at w and 1 off w, w̄; `New.offPartComap` is the open subgroup of G_f
+* `UnitaryGroups.ofSplitPlace`: For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary
+  element with component g at w and 1 off w, w̄; `AutomorphicForm.offPartComap` is the open subgroup of G_f
   pulled back along the map replacing the components of an element of G_f at w and w̄ by 1.
-* `New.ResField`: The residue field of the completion E_w of E at the finite place w.
+* `NumberFields.ResField`: The residue field of the completion E_w of E at the finite place w.
 * `FiniteGL.labelChar`: The multiplicative map sending `c` to the parabolic-induction product of the
   class functions attached to the monic irreducible factors of `c`, with multiplicity.
 
@@ -41,17 +41,26 @@ Notions from other files:
 Known; see `GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.LabelCompatibility` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace PadicHodge.IsEigenform
+end PadicHodge.IsEigenform
+namespace Selmer.Patching
+end Selmer.Patching
+
 @[expose] public section
 
 open FiniteGL
 
-namespace New
+namespace Selmer
 
 /-!
 ## The local representation on forms and its Hecke polynomials
 
-`New.IsEigenform f P` says `f ≠ 0` and `New.HasHeckePolyAt f w hw (P w)` at almost all places of
-prime norm; `New.levelSpace π K` is the space of `K`-fixed vectors.
+`PadicHodge.IsEigenform f P` says `f ≠ 0` and `AutomorphicForm.HasHeckePolyAt f w hw (P w)` at almost all places of
+prime norm; `NumberFields.levelSpace π K` is the space of `K`-fixed vectors.
 -/
 
 section LocalRep
@@ -60,13 +69,13 @@ variable {E n : Type _} [Field E] [CMType E] [Fintype n]
   [DecidableEq n] (V : Space E n 1) (κ) {w : FinPlace E} (hw : star w ≠ w)
 
 /-- For a split place w, the homomorphism GL_N(E_w) → G_f, N the cardinality of n, given by a
-chosen numbering of n followed by `New.ofSplitPlace`. -/
+chosen numbering of n followed by `UnitaryGroups.ofSplitPlace`. -/
 noncomputable abbrev Patching.embedAtSplit {E : Type _} [Field E] [NumberField E]
     [NumberField.IsCMField E] {w : FinPlace E} (hw : star w ≠ w) :
     GL (Fin (Fintype.card n)) (LocField w) →* Gf E n :=
   (ofSplitPlace hw).comp (reindexGL (Fintype.equivFin n)).symm.toMonoidHom
 
-/-- The representation of GL_N(E_w), N the cardinality of n, on forms of weight κ (a `New.Weight E`)
+/-- The representation of GL_N(E_w), N the cardinality of n, on forms of weight κ (a `MatrixAlgebra.Weight E`)
 on V at a split place w: right translation `V.formTranslation κ` by G_f, pulled back along
 `embedAtSplit`, which uses a chosen numbering of n. -/
 noncomputable abbrev Patching.localFormRep :
@@ -131,25 +140,28 @@ instance :
   -- So it does on their span, and that component fixes `z`.
   exact (LinearMap.eqOn_span (eqOn_range.mpr (funext h_act)) hz).trans (z.prop ⟨_, hk_at⟩)
 
+open UnitaryGroups.Space in
 variable (V κ) in
 /-- A positive definite sesquilinear form on the forms of weight `κ` on `V` for which right
-translation by the finite adelic unitary group is unitary (`New.IsUnitary`), chosen by
-`New.Space.exists_isUnitary_formTranslation`. -/
-noncomputable def Space.invariantForm : V.AlgebraicForm κ →ₗ⋆[ℂ] V.AlgebraicForm κ →ₗ[ℂ] ℂ :=
+translation by the finite adelic unitary group is unitary (`NumberFields.IsUnitary`), chosen by
+`UnitaryGroups.Space.exists_isUnitary_formTranslation`. -/
+noncomputable def _root_.UnitaryGroups.Space.invariantForm : V.AlgebraicForm κ →ₗ⋆[ℂ] V.AlgebraicForm κ →ₗ[ℂ] ℂ :=
   (V.exists_isUnitary_formTranslation κ).choose
 
+open UnitaryGroups.Space in
 variable (V κ) in
-lemma Space.isUnitary_formTranslation : IsUnitary (V.formTranslation κ) (V.invariantForm κ) :=
+lemma _root_.UnitaryGroups.Space.isUnitary_formTranslation : IsUnitary (V.formTranslation κ) (V.invariantForm κ) :=
   (V.exists_isUnitary_formTranslation κ).choose_spec
 
 lemma isUnitary_localFormRep : IsUnitary (localFormRep V κ hw).ρ (V.invariantForm κ) := by
   obtain ⟨h_pos, h_inv⟩ := V.isUnitary_formTranslation κ
   exact ⟨h_pos, fun a ↦ h_inv (embedAtSplit hw a)⟩
 
+open PadicHodge.IsEigenform in
 /-- If a form x on V is an eigenform for the system P of Hecke polynomials, then so is every
 non-zero y in the span of the translates of x under the local group GL_n(E_w) at a split
 place w. -/
-lemma IsEigenform.of_mem_cyclicSpan {y : localFormRep V κ hw} {P : FinPlace E → Polynomial ℂ}
+lemma _root_.PadicHodge.IsEigenform.of_mem_cyclicSpan {y : localFormRep V κ hw} {P : FinPlace E → Polynomial ℂ}
     (hx_eig : IsEigenform x.val P) (hy : y ∈ cyclicSpan (localFormRep V κ hw).ρ x) (hy_ne : y ≠ 0) :
     IsEigenform y.val P := by
   -- At a place `u` other than `w` and its conjugate, translation by the local group at `w`
@@ -289,7 +301,7 @@ whose reduction is block triangular with block `0` equal to `x` sends `f` to
 `faithfulChar (ResField w)`, a chosen faithful character of the algebraic closure of `ResField w`
 and `a` be `c` with its roots scaled by `charName T ψ`. If no `charName T (χ l)` is a root of `a`,
 then `f` has the label `labelChar T a * ∏ l, (χ l ∘ det)` of degree `card ρ`, with blocks `l + 1`
-(`New.HasProductLabel`). -/
+(`Selmer.HasProductLabel`). -/
 lemma HasParahoricType.hasProductLabel {f : Gf E n → M → ℂ} {hw : w.IsSplit} {e : ρ ↪ n} {y : V}
     {b : n → Fin (s + 1)} {c : (ResField w)[X]} {ψ : MulChar (ResField w) ℂ}
     {χ : Fin s → MulChar (ResField w) ℂ} (L : V →ₗ[ℂ] Gf E n → M → ℂ) (hL : Injective L)
@@ -386,4 +398,4 @@ lemma HasParahoricType.hasProductLabel {f : Gf E n → M → ℂ} {hw : w.IsSpli
 
 end ParahoricTypeLabel
 
-end New
+end Selmer

@@ -7,9 +7,17 @@ public import NumberTheory.NumberFields.ClassField.GaloisActions.PadicWeilPairs
 
 /-! # Representations over p-adic fields and restriction of scalars -/
 
+open ClassField Existence MatrixAlgebra NumberFields
+
+namespace ClassField.Lift
+end ClassField.Lift
+namespace ClassField.Period
+end ClassField.Period
+
 @[expose] public section
 
-namespace New.Lift
+namespace ClassField.Lift
+open NumberFields.Lift
 
 open TensorProduct LinearMap
 
@@ -22,28 +30,30 @@ variable {p : ℕ} [ThePrime p] {T T' T'' A : Type} [AddCommGroup T] [Module ℤ
 noncomputable def baseChangePairing : A ⊗[ℤ_[p]] T →ₗ[A] A ⊗[ℤ_[p]] T' →ₗ[A] A ⊗[ℤ_[p]] T'' :=
   (baseChangeHom ℤ_[p] A T' T'' ∘ₗ b).liftBaseChange A
 
-end New.Lift
+end ClassField.Lift
 
-namespace New.Period
+namespace ClassField.Period
+open NumberFields.Period
 
 /-- A group `Γ` together with a homomorphism `j` from `Γ` to `Gp p` = Gal(Q̄_p/Q_p) whose image
 is open. -/
 class OverGp (Γ : Type*) (p : outParam ℕ) [Fact p.Prime] [Group Γ] where
-  /-- The homomorphism from the group to `New.Gp p`. -/
+  /-- The homomorphism from the group to `NumberFields.Gp p`. -/
   toGp : Γ →* Gp p
-  /-- The image of the homomorphism is open in `New.Gp p`. -/
+  /-- The image of the homomorphism is open in `NumberFields.Gp p`. -/
   isOpen_range : Fact (IsOpen (SetLike.coe toGp.range))
 
 attribute [instance] OverGp.isOpen_range
 
-export OverGp (toGp)
+export ClassField.Period.OverGp (toGp)
 
 variable {p : ℕ} [ThePrime p]
 
 
-end New.Period
+end ClassField.Period
 
-namespace New.Period
+namespace ClassField.Period
+open NumberFields.Period
 
 variable {p : ℕ} [ThePrime p] {Γ R T : Type*} [Group Γ] [CommRing R] [AddCommGroup T]
   [Module R T] [Algebra ℤ_[p] R] [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T]
@@ -53,9 +63,10 @@ variable (ρ) in
 /-- A representation over `R`, read as a representation over `ℤ_[p]`. -/
 noncomputable abbrev overZp : Representation ℤ_[p] Γ T := actionRep ℤ_[p] T ρ
 
-end New.Period
+end ClassField.Period
 
-namespace New.Period
+namespace ClassField.Period
+open NumberFields.Period
 
 open Matrix
 
@@ -72,4 +83,4 @@ structure PadicRep (Γ : Type*) [Group Γ] (p : ℕ) [ThePrime p] where
 
 attribute [instance] PadicRep.fintypeIndex PadicRep.decEqIndex
 
-end New.Period
+end ClassField.Period

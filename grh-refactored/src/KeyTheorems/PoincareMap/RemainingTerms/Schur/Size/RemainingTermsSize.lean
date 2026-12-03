@@ -62,9 +62,11 @@ See `KeyTheorems.PoincareMap.RemainingTerms.Sum` for related work.
 The second moment `PoincareMap.BesselSeriesData.secondMoment` sums the squared norms of the blocks, divided by `ν²`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section SecondMoment
 
@@ -72,7 +74,7 @@ open MeasureTheory ENNReal Finset
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {V : Type*}
   {S : BesselSeriesData E 𝔰} [NormedAddCommGroup V]
@@ -190,7 +192,7 @@ open DoubleCoset MeasureTheory Matrix Finset Set ENNReal
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {T : Set (S.G E)}
 

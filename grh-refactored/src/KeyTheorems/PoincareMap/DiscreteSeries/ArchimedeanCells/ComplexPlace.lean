@@ -6,7 +6,7 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure
 # The place ℂ: polar coordinates, Cartan decomposition and the measure of the hyperboloid
 
 The archimedean instance of the local theory: the place `ℂ` and the top floor `ϱ` of the group
-`New.Shape.G₁`, the unitary group of `ϱ` hyperbolic planes plus `V_ϱ = X₀ ⊕ ℂ z`, where `X₀ = ℂ^κ`
+`MatrixAlgebra.Shape.G₁`, the unitary group of `ϱ` hyperbolic planes plus `V_ϱ = X₀ ⊕ ℂ z`, where `X₀ = ℂ^κ`
 is standard and `h(z, z) = -1`. `PoincareMap.RealPlace.embedH` embeds `U(X₀)` (written `U 1`) in it.
 `floorGroup l` is the subgroup that fixes the basis vectors of the floors below `l`.
 
@@ -22,7 +22,7 @@ is standard and `h(z, z) = -1`. `PoincareMap.RealPlace.embedH` embeds `U(X₀)` 
   `h(v, v) = -1`.
 
 Notions from other files:
-* `New.Shape.middleGram`: for a scalar N, the diagonal matrix on κ plus one point, with entries 1 on
+* `MatrixAlgebra.Shape.middleGram`: for a scalar N, the diagonal matrix on κ plus one point, with entries 1 on
   κ and −N at the extra point.
 * `PoincareMap.Floors.FloorGroups.orbitPoint`: for b ≤ ϱ and an isometry g, the vector g⁻¹f_b, where
   f = (e_0, …, e_{ϱ-1}, z) is the frame; `𝔰.top` is the position ϱ of z.
@@ -43,14 +43,16 @@ top floor. Source: Knapp, Lie Groups Beyond an Introduction; Helgason, Groups an
 Analysis, Ch. I §5.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory Measure Matrix Real Fintype Set Complex ComplexConjugate RealPlace Sum
   FloorGroups GaussianFourier ComplexOrder Function

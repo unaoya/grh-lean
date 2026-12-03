@@ -4,6 +4,8 @@ public import New.YoungDiagram.Indices.LiftRanks
 
 /-! # Cardinalities for the source and row indices -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

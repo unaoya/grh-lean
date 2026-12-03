@@ -9,18 +9,20 @@ Embed a unit of a local field as an idele supported at its place, and describe t
 finite ideles that are units away from a specified set of places.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
 open IsDedekindDomain Set Units FiniteAdeleRing
 
-namespace New
+namespace NumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
   (S : Set (FinPlace K)) (v : FinPlace K)
 
-/-- For a finite place v, the homomorphism from K_v^× to the units of `New.𝔸 K` placing the element
+/-- For a finite place v, the homomorphism from K_v^× to the units of `NumberFields.𝔸 K` placing the element
 at v and 1 at all other places, finite and infinite. -/
 def locFullIdele : (LocField v)ˣ →* (𝔸 K)ˣ := finIdeleIncl.comp (unitsMapNonUnital (singleAdele v))
 
@@ -36,6 +38,6 @@ variable {v} {w : FinPlace K}
 lemma locIdele_apply_of_ne (h_ne : w ≠ v) (x : (LocField v)ˣ) : (locIdele v x).val w = 1 := by
   simp_all [locIdele]
 
-end New
+end NumberFields
 
 end

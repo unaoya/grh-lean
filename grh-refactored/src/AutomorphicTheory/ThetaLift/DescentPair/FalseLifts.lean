@@ -11,15 +11,22 @@ public import AutomorphicTheory.ThetaLift.DescentPair.PointForms
 Tested forms and the false lifts used to detect the relevant coefficients.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace AutomorphicForm.LevelPlaces
+end AutomorphicForm.LevelPlaces
+namespace AutomorphicForm.LevelPlaces.LevelForm
+end AutomorphicForm.LevelPlaces.LevelForm
+
 @[expose] public section
 
 open FiniteGL
 
-namespace New
+namespace ThetaLift
 
-/-- The σ-conjugate pairing `New.LevelPlaces.LevelForm.innerAt σ` on forms on V is the restriction
+/-- The σ-conjugate pairing `AutomorphicForm.LevelPlaces.LevelForm.innerAt σ` on forms on V is the restriction
 of a pairing `B` of all smooth forms of the same weight, semilinear for σ⁻¹ ∘ conj ∘ σ in the first
-variable, that is invariant under right translation `New.Space.formTranslation`. -/
+variable, that is invariant under right translation `UnitaryGroups.Space.formTranslation`. -/
 noncomputable def DescentPair.invariantFormPairing {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] (O : DescentPair E r n)
     (σ : ℂ ≃+* ℂ) :
@@ -58,13 +65,14 @@ lemma DescentPair.invariantFormPairing_spec {E r n : Type} [Field E] [CMType E]
   unfold LevelPlaces.LevelForm.innerAt
   rfl
 
+open AutomorphicForm.LevelPlaces AutomorphicForm.LevelPlaces.LevelForm in
 /-- Let w ≠ w̄ be a finite place such that w and w̄ are off the level, that is, outside the places
 of M and Q and their conjugates. The operator H_w(X) = `O.heckePolyOnForms` on forms on V is the
 polynomial ∑ (−X)^i q^{i(i−1)/2} T_{w,i} in the Hecke operators at w, q the norm of w. Its adjoint
-for the σ-conjugate pairing `New.LevelPlaces.LevelForm.innerAt` is H_{w̄}(X'), with
+for the σ-conjugate pairing `AutomorphicForm.LevelPlaces.LevelForm.innerAt` is H_{w̄}(X'), with
 X' = σ⁻¹(conj(σX)).
 The proof uses `invariantFormPairing`. -/
-lemma LevelPlaces.LevelForm.innerAt_heckePolyOnForms {E r n : Type} [Field E] [CMType E]
+lemma _root_.AutomorphicForm.LevelPlaces.LevelForm.innerAt_heckePolyOnForms {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     (σ : ℂ ≃+* ℂ) (φ φ' : O.FormV) {w : FinPlace E} (hw : star w ≠ w)
     (hw_off : w ∉ O.places.conjClosure) (hw_star_off : star w ∉ O.places.conjClosure) (X : ℂ) :
@@ -91,7 +99,7 @@ variable {E r n : Type} [Field E] [CMType E] [WeilData E] [Fintype r] [Decidable
   [DecidableEq n] (O : DescentPair E r n)
 
 /-- The operator by which e₀, in the group algebra of ∏_{w ∈ M} GL_r(k_w), acts on forms on V
-through the representation `New.DescentPair.formAction`. -/
+through the representation `ThetaLift.DescentPair.formAction`. -/
 noncomputable abbrev groupAlgAction (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) : End ℂ O.FormV :=
   O.formAction.asAlgebraHom e₀
 
@@ -132,7 +140,7 @@ def IsOrthogonalToFalseLifts (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Subm
 open scoped Classical in
 /-- The form Ξ is integral above p (at every embedding ℂ → ℂ_p, all values of Ξ have gauge at
 most 1: `IntegralForm`) and orthogonal to the false lifts
-(`New.DescentPair.IsOrthogonalToFalseLifts`) for e₀ and Z. Here e₀ is `tupleIdem` at X − 1, that is,
+(`ThetaLift.DescentPair.IsOrthogonalToFalseLifts`) for e₀ and Z. Here e₀ is `tupleIdem` at X − 1, that is,
 the tensor product over w ∈ M of the idempotents `labelIdem` of GL_r(k_w) attached to the polynomial
 X − 1; for W of rank one it is the mean over ∏_{w ∈ M} GL_1(k_w). The space Z is the kernel of the
 descent `O.normalizedDescent`, the adjoint of the lift from W. -/
@@ -180,7 +188,7 @@ lemma innerAt_formAction (σ : ℂ ≃+* ℂ) (g : O.ChosenGL r) (x y : O.FormV)
     _ = innerAt σ x y := by rw [h_unit, one_smul, hB_inv, hB_eq]
 
 omit [WeilData E] in
-/-- An operator f on forms on V that commutes with the action `New.DescentPair.formAction` of
+/-- An operator f on forms on V that commutes with the action `ThetaLift.DescentPair.formAction` of
 ∏_{w ∈ M} GL_r(k_w) preserves the image of every element e₀ of the group algebra. -/
 lemma range_groupAlgAction_mem_invtSubmodule {e₀ : MonoidAlgebra ℂ (O.ChosenGL r)}
     {f : End ℂ O.FormV} (h_comm : ∀ g : O.ChosenGL r, Commute f (O.formAction g)) :
@@ -195,7 +203,7 @@ lemma range_groupAlgAction_mem_invtSubmodule {e₀ : MonoidAlgebra ℂ (O.Chosen
   exact ⟨f y, h_alg⟩
 
 omit [WeilData E] in
-/-- The Hecke polynomial operators `New.DescentPair.heckePolyOnForms` at two split places w and u
+/-- The Hecke polynomial operators `ThetaLift.DescentPair.heckePolyOnForms` at two split places w and u
 off the level commute: H_w(X) H_u(Y) y = H_u(Y) H_w(X) y for all complex X, Y and all forms y on V.
 The places may be equal or conjugate. -/
 lemma heckePolyOnForms_comm {w : FinPlace E} (hw : star w ≠ w) (hw_off : w ∉ O.places.conjClosure)
@@ -355,4 +363,4 @@ lemma normSqAt_starProjection_le {w : FinPlace E} (hw : star w ≠ w)
 
 end DescentPair
 
-end New
+end ThetaLift

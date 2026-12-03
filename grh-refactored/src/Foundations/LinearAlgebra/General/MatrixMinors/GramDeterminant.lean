@@ -5,14 +5,14 @@ public import Foundations.LinearAlgebra.General.MatrixMinors.MinorProducts
 /-!
 # Gram determinants
 
-* `New.exists_extend_basis_of_span_eq_top`: an independent family is completed to a basis by members
+* `MatrixAlgebra.exists_extend_basis_of_span_eq_top`: an independent family is completed to a basis by members
   of a spanning set.
-* `New.det_gram_comp`: `det ⟨u x_i, u x_k⟩ = (normDet u)² det ⟨x_i, x_k⟩` for a family `x` of as
+* `MatrixAlgebra.det_gram_comp`: `det ⟨u x_i, u x_k⟩ = (normDet u)² det ⟨x_i, x_k⟩` for a family `x` of as
   many vectors as the dimension of the source of `u`; here `(normDet u)² = det (u* u)`.
-* `New.norm_det_mul_det_gram_mul_det_le_one`: a bound on a Gram determinant times `conj (det u')`
+* `MatrixAlgebra.norm_det_mul_det_gram_mul_det_le_one`: a bound on a Gram determinant times `conj (det u')`
   and `det u` in a nonarchimedean field when the inner products of the families transformed by `u'`
   and `u` have norm at most `1`.
-* `New.formGram`, `New.norm_det_formGram_le`, `New.norm_det_pairing_sq_le`: Gram matrices for a
+* `MatrixAlgebra.formGram`, `MatrixAlgebra.norm_det_formGram_le`, `MatrixAlgebra.norm_det_pairing_sq_le`: Gram matrices for a
   form given by a matrix; a consequence of Hadamard's inequality and the Cauchy–Schwarz inequality
   for determinants, for a positive semidefinite form.
 
@@ -21,13 +21,15 @@ Notions from other files:
 * `Matrix.gram ℂ x`: the matrix of the inner products `⟨x_i, x_k⟩`.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 open Module Submodule Real LinearMap Matrix Fintype NormedField InnerProductSpace
 
 open scoped ComplexOrder
 
-namespace New
+namespace MatrixAlgebra
 
 section Basis
 
@@ -140,4 +142,4 @@ lemma norm_det_pairing_sq_le [Fintype S] [DecidableEq S] (hG : G.PosSemidef) (v 
 
 end FormGram
 
-end New
+end MatrixAlgebra

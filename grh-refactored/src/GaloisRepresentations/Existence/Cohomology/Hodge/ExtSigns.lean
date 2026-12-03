@@ -9,9 +9,12 @@ The two connecting maps associated with a short exact sequence of functors
 anticommute, with sign `(-1)^a` on classes of degree `a`.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Limits Abelian.Ext AddCommGrpCat ShortComplex LinearMap TotalH pushout
 
@@ -121,4 +124,4 @@ lemma TotalH.extClass_sign_comm {Ψ Ξ Φ : (C ⥤ Ab) ⥤ AbFunctor C} [IsExact
             (map Ψ (x.comp hT.extClass rfl).toTotalH) := by
           simp [← comp_of, map_comp, pow_add, comp_assoc]
 
-end New.Variety
+end Existence.Variety

@@ -17,11 +17,11 @@ from depgraph import base, Graph, md_table  # noqa: E402
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VIEWS = ["全部", "存在を除く", "定義の中の定理を除く"]
 NODES = {
-    "grh": [("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
-            ("③", "New.Parameters.norm_schurJet_jetSeries_le_of_charges"),
+    "grh": [("①", "CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
+            ("③", "CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"),
             ("A(a)", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),
             ("A(b)", "New.Data.targetIndexNorm_projectedPoincare_le"),
-            ("B", "New.exists_few_translates_finrank_map_ge"),
+            ("B", "MatrixAlgebra.exists_few_translates_finrank_map_ge"),
             ("下界 C", "New.Data.integral_forms_long_of_targetIndexNorm_le"),
             ("主不等式（上界の組み立てを含む）", "New.star_inequality")],
     "grh-compact": [("①", "norm_jet_le_of_isAdmissibleComb"),

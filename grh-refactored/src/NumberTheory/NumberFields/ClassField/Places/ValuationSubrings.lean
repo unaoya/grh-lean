@@ -17,34 +17,36 @@ induces a prime of `E` above `p` and extends to the finite adeles of `E`. The fo
 
 ## Main definitions and results
 
-* `New.IsPlaceOver.isEquiv`, `New.IsPlaceOver.unique`: `A` induces the `v`-adic valuation up to
+* `NumberFields.IsPlaceOver.isEquiv`, `NumberFields.IsPlaceOver.unique`: `A` induces the `v`-adic valuation up to
   equivalence, and determines `v`.
-* `New.FinPlace.isPlaceOver_placeOver`, `New.placeAtCentre`: every `v` has a
-  valuation subring of `New.Ω` over it; for `Ω/K` algebraic, every `A` whose valuation is not `1` at
+* `NumberFields.FinPlace.isPlaceOver_placeOver`, `NumberFields.placeAtCentre`: every `v` has a
+  valuation subring of `NumberFields.Ω` over it; for `Ω/K` algebraic, every `A` whose valuation is not `1` at
   some nonzero element lies over some `v`.
-* `New.finite_ramified`: almost all inertia groups lie in a given open subgroup of `Γ`.
-* `New.IsPlaceOver.exists_smul`: the Galois group `Γ` is transitive on the `A` over `v`.
-* `New.placeOfEmb`: the prime induced by `σ`; it consists of the integers with `‖σ x‖ < 1`
-  (`New.mem_placeOfEmb`) and contains `p` (`New.natCast_mem_placeOfEmb`).
-* `New.placeOfEmbExtension`: `σ` extends continuously to the
+* `NumberFields.finite_ramified`: almost all inertia groups lie in a given open subgroup of `Γ`.
+* `NumberFields.IsPlaceOver.exists_smul`: the Galois group `Γ` is transitive on the `A` over `v`.
+* `NumberFields.placeOfEmb`: the prime induced by `σ`; it consists of the integers with `‖σ x‖ < 1`
+  (`NumberFields.mem_placeOfEmb`) and contains `p` (`NumberFields.natCast_mem_placeOfEmb`).
+* `NumberFields.placeOfEmbExtension`: `σ` extends continuously to the
   completion of `E` at that prime.
-* `New.adeleExtension`: the resulting ring homomorphism on finite adeles; it is continuous, extends
-  `σ` and sends integral adeles to elements of norm at most one (`New.norm_adeleExtension_le_one`).
+* `NumberFields.adeleExtension`: the resulting ring homomorphism on finite adeles; it is continuous, extends
+  `σ` and sends integral adeles to elements of norm at most one (`NumberFields.norm_adeleExtension_le_one`).
 
 Notions from other files:
-* `New.FinPlace K`: a nonzero prime of `𝓞 K`; `v.q` is its absolute norm; a `New.ClosurePlace` is a
-  valuation subring of `New.Ω`, the algebraic closure of `ℚ`.
+* `NumberFields.FinPlace K`: a nonzero prime of `𝓞 K`; `v.q` is its absolute norm; a `NumberFields.ClosurePlace` is a
+  valuation subring of `NumberFields.Ω`, the algebraic closure of `ℚ`.
 * `A x`, for a valuation subring `A` of `Ω`: the value `A.valuation x`; for `x : K`,
   `valuationVia K A x` is `A.valuation (algebraMap K Ω x)`.
-* `New.IsProGalois Γ K Ω`: `Γ` is a profinite Galois group of `Ω / K` with open stabilisers.
-* `New.inertiaGroup Γ A`: the `σ` in `Γ` that stabilise `A` and act trivially modulo its maximal
+* `NumberFields.IsProGalois Γ K Ω`: `Γ` is a profinite Galois group of `Ω / K` with open stabilisers.
+* `NumberFields.inertiaGroup Γ A`: the `σ` in `Γ` that stabilise `A` and act trivially modulo its maximal
   ideal.
-* `New.PadicField`: a normed field that is a normed algebra over `ℚ_p`, not necessarily complete.
+* `NumberFields.PadicField`: a normed field that is a normed algebra over `ℚ_p`, not necessarily complete.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -54,19 +56,20 @@ noncomputable section
 ## Places of extensions of number fields as valuation subrings over primes
 
 Places of an extension `Ω` of a number field `K` are handled as valuation subrings `A` of `Ω`.
-`New.IsPlaceOver A v` says that an integer of `K` is in the maximal ideal of `A` exactly when it
-lies in the prime `v`. The tool is the centre `New.Cohomology.centrePrime K A`, a prime ideal of
+`NumberFields.IsPlaceOver A v` says that an integer of `K` is in the maximal ideal of `A` exactly when it
+lies in the prime `v`. The tool is the centre `NumberFields.Cohomology.centrePrime K A`, a prime ideal of
 `𝓞 K`.
 -/
 
 section Places
 
-open New NumberField IsDedekindDomain.HeightOneSpectrum Pointwise Ideal Cohomology WithZero
+open NumberField IsDedekindDomain.HeightOneSpectrum Pointwise Ideal Cohomology WithZero
   Valuation Nat IsScalarTower RingOfIntegers IsLocalRing Algebra IsGaloisGroup
 variable {K Ω Γ : Type*} [Field K] [Field Ω] [Algebra K Ω] [Group Γ] [MulSemiringAction Γ Ω]
   {A A' : ValuationSubring Ω} {w : Valuation K ℤᵐ⁰}
 
-namespace New.Cohomology
+namespace NumberFields.Cohomology
+open ClassField.Cohomology
 
 /-! ### The centre of a valuation subring -/
 
@@ -195,14 +198,14 @@ lemma smul (h : IsPlaceOver A v) [SMulCommClass Γ K Ω] (g : Γ) : IsPlaceOver 
 
 end IsPlaceOver
 
-/-- The chosen place `placeOver v` of `New.Ω`, the algebraic closure of `ℚ`, lies over `v`. -/
-lemma FinPlace.isPlaceOver_placeOver [NumberField K] [Algebra K New.Ω] (v : FinPlace K) :
+/-- The chosen place `placeOver v` of `NumberFields.Ω`, the algebraic closure of `ℚ`, lies over `v`. -/
+lemma FinPlace.isPlaceOver_placeOver [NumberField K] [Algebra K NumberFields.Ω] (v : FinPlace K) :
     IsPlaceOver (placeOver v) v := by
   -- It is enough to find one valuation subring over `v`; take one dominating the local ring of `v`.
   suffices h_ex : ∃ A : ClosurePlace, IsPlaceOver A v from
     isPlaceOver_placeOver_of_exists v h_ex
   obtain ⟨B, hB, h_loc⟩ :=
-    exists_factor_valuationRing (algebraMap (v.valuationSubringAtPrime K) New.Ω)
+    exists_factor_valuationRing (algebraMap (v.valuationSubringAtPrime K) NumberFields.Ω)
   refine ⟨B, .of_le_centrePrime fun x hx hx_unit ↦ ?_⟩
   -- `x ∈ v` is a nonunit of the local ring, and a local map keeps it a nonunit in `B`.
   have hx_max : algebraMap (𝓞 K) (v.valuationSubringAtPrime K) x ∈ maximalIdeal _ :=
@@ -237,7 +240,7 @@ lemma valuation_ratPlace {p : ℕ} (hp : p.Prime) : (ratPlace hp).valuation ℚ 
   exact ((ratPlace hp).valuation_of_algebraMap _).trans
     ((ratPlace hp).intValuation_singleton (Nat.cast_ne_zero.mpr hp.ne_zero) rfl)
 
-/-- Every `New.ClosurePlace` whose valuation at `p` is less than `1` lies over the place of `ℚ`
+/-- Every `NumberFields.ClosurePlace` whose valuation at `p` is less than `1` lies over the place of `ℚ`
 at `p`. -/
 lemma isPlaceOver_ratPlace_of_valuation_lt_one {p : ℕ} (hp : p.Prime) {A : ClosurePlace}
     (hA : A.valuation p < 1) : IsPlaceOver A (ratPlace hp) := by
@@ -285,7 +288,7 @@ variable {K}
 
 /-- Only finitely many places ramify in a finite extension: for an open subgroup `U` of `Γ`, for
 all but finitely many primes `v` of `K` the inertia group of every `A` over `v` lies in `U`. Here
-`Γ` is a profinite Galois group of the Galois extension `Ω / K` (`New.IsProGalois`). -/
+`Γ` is a profinite Galois group of the Galois extension `Ω / K` (`NumberFields.IsProGalois`). -/
 lemma finite_ramified {U : Subgroup Γ} (hU : U.IsOpen) :
     ∀ᶠ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) in Filter.cofinite,
       ∀ A : ValuationSubring Ω, IsPlaceOver (K := K) A v → inertiaGroup Γ A ≤ U := by
@@ -310,7 +313,7 @@ lemma finite_ramified {U : Subgroup Γ} (hU : U.IsOpen) :
     h_ine x (A.valuation_le_one ⟨_, algebraMap_ringOfIntegers_mem A x⟩)
   have h_mem : g • x - (1 : Γ) • x ∈ centrePrime Ω A := by
     simpa [mem_centrePrime, hσ, valuationVia, ← RingOfIntegers.coe_eq_algebraMap,
-      New.smul_algebraMap_eq_algebraMap_smul] using h_small
+      NumberFields.smul_algebraMap_eq_algebraMap_smul] using h_small
   -- So `v`, the prime of `𝓞 K` under the centre of `A`, contains `I`.
   have hI_le : I ≤ v.asIdeal := by
     rw [hA.centrePrime_liesOver.over]
@@ -377,16 +380,16 @@ lemma IsPlaceOver.exists_smul (hA' : IsPlaceOver A' v) : ∃ g : Γ, g • A = A
   -- Both valuations restrict on `F` to one equivalent to that of `w`; compare `x` with `1`.
   simpa using hw_gA.isEquiv.trans hw_A'.isEquiv.symm ⟨x, fun σ ↦ σ.property⟩ 1
 
-end New
+end NumberFields
 
 end Places
 
 /-!
 ## The prime induced by a p-adic embedding and its extension to finite adeles
 
-Conventions: `New.FinPlace E` is the type of nonzero primes of `𝓞 E`, `New.LocField w` the
-completion at `w` with valuation `v`, and `New.Ô E` the ring of integral finite adeles. The field
-`F` is a normed field over `ℚ_p` (`New.PadicField F p`) whose norm is ultrametric.
+Conventions: `NumberFields.FinPlace E` is the type of nonzero primes of `𝓞 E`, `NumberFields.LocField w` the
+completion at `w` with valuation `v`, and `NumberFields.Ô E` the ring of integral finite adeles. The field
+`F` is a normed field over `ℚ_p` (`NumberFields.PadicField F p`) whose norm is ultrametric.
 -/
 
 section PadicEmbedding
@@ -394,7 +397,7 @@ section PadicEmbedding
 open NumberField Valued NormedField Valuation ComplexConjugate IntermediateField Module
   IsDenseInducing NNReal
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime]
   {F : Type*} [NormedField F] [IsUltrametricDist F] [CharZero F] [PadicField F p] (σ : E →+* F)
@@ -403,7 +406,7 @@ variable {E : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime]
 
 /-- The prime of `E` induced by an embedding `σ : E →+* F` into an ultrametric normed field over
 `ℚ_p`: the centre on the integers of `E` of the valuation ring `{x : E | ‖σ x‖ ≤ 1}`. An integer `x`
-of `E` lies in it exactly when `‖σ x‖ < 1` (`New.mem_placeOfEmb`). -/
+of `E` lies in it exactly when `‖σ x‖ < 1` (`NumberFields.mem_placeOfEmb`). -/
 def placeOfEmb : FinPlace E where
   asIdeal := Cohomology.centrePrime E (valuation.comap σ).valuationSubring
   isPrime := Ideal.IsPrime.comap _
@@ -417,7 +420,7 @@ def placeOfEmb : FinPlace E where
 
 omit [CharZero F] in
 /-- The valuation `‖σ ·‖` on `E` is equivalent to the valuation of `E` at the prime
-`New.placeOfEmb σ`. -/
+`NumberFields.placeOfEmb σ`. -/
 lemma isEquiv_placeOfEmb : (valuation.comap σ).IsEquiv ((placeOfEmb σ).valuation E) :=
   (isEquiv_valuation_valuationSubring _).trans (IsPlaceOver.of_le_centrePrime le_rfl).isEquiv
 
@@ -433,7 +436,7 @@ attribute [irreducible] placeOfEmb
 abbrev inducedPrime [PadicIso p] (σ : E →+* ℂ) : FinPlace E := placeOfEmb (ιℓ.toRingHom.comp σ)
 
 omit [CharZero F] in
-/-- The prime `New.placeOfEmb σ` contains `p`, as `‖p‖ < 1` in `F`. -/
+/-- The prime `NumberFields.placeOfEmb σ` contains `p`, as `‖p‖ < 1` in `F`. -/
 @[simp high]
 lemma natCast_mem_placeOfEmb : (p : 𝓞 E) ∈ (placeOfEmb σ).asIdeal := by simp [norm_p_lt_one]
 
@@ -484,7 +487,7 @@ def placeOfEmbExtensionIntoAdjoin : LocField (placeOfEmb σ) →+* adjoin ℚ_[p
   extendRingHom (i := algebraMap E (LocField (placeOfEmb σ))) ⟨rfl⟩
     ((placeOfEmb σ).denseRange_algebraMap E) (uniformContinuous_placeOfEmbIntoAdjoin σ)
 
-/-- The extension of `σ` to the completion of `E` at the prime `New.placeOfEmb σ`. -/
+/-- The extension of `σ` to the completion of `E` at the prime `NumberFields.placeOfEmb σ`. -/
 def placeOfEmbExtension : LocField (placeOfEmb σ) →+* F :=
   (algebraMap (adjoin ℚ_[p] (Set.range σ)) F).comp (placeOfEmbExtensionIntoAdjoin σ)
 
@@ -512,8 +515,8 @@ lemma placeOfEmbExtension_mem_adjoin (x : LocField (placeOfEmb σ)) :
     placeOfEmbExtension σ x ∈ adjoin ℚ_[p] (Set.range σ) :=
   (placeOfEmbExtensionIntoAdjoin σ x).property
 
-/-- The norm valuation of `F` pulled back along `New.placeOfEmbExtension σ` is equivalent to the
-valuation `Valued.v` of the completion at `New.placeOfEmb σ`. -/
+/-- The norm valuation of `F` pulled back along `NumberFields.placeOfEmbExtension σ` is equivalent to the
+valuation `Valued.v` of the completion at `NumberFields.placeOfEmb σ`. -/
 lemma valuation_comap_placeOfEmbExtension_isEquiv :
     (valuation.comap (placeOfEmbExtension σ)).IsEquiv Valued.v := by
   obtain ⟨c, hc_pos, h_pow⟩ := exists_placeOfEmb_norm_exponent σ
@@ -525,7 +528,7 @@ lemma valuation_comap_placeOfEmbExtension_isEquiv :
   simp [← coe_le_coe, hφ_norm, Real.rpow_le_rpow_iff, hc_pos, Valued.toNormedField.norm_le_iff]
 
 /-- The extension of `σ` to the finite adeles of `E`: take the component at the prime
-`New.placeOfEmb σ`, then apply `New.placeOfEmbExtension σ`. -/
+`NumberFields.placeOfEmb σ`, then apply `NumberFields.placeOfEmbExtension σ`. -/
 def adeleExtension : 𝔸f E →+* F :=
   (placeOfEmbExtension σ).comp (evalAt (placeOfEmb σ))
 
@@ -538,7 +541,7 @@ lemma continuous_adeleExtension : Continuous (adeleExtension σ) :=
   (continuous_placeOfEmbExtension σ).comp (by fun_prop)
 
 /-- Two finite adeles `x` and `y` have images of the same norm under the extension of `σ`
-exactly when their components at the prime `New.placeOfEmb σ` have the same valuation. -/
+exactly when their components at the prime `NumberFields.placeOfEmb σ` have the same valuation. -/
 lemma norm_adeleExtension_eq_iff {x : 𝔸f E} (y : 𝔸f E) :
     ‖adeleExtension σ x‖ = ‖adeleExtension σ y‖ ↔ v (x (placeOfEmb σ)) = v (y (placeOfEmb σ)) :=
   -- Equal norms are equal values of the valuation `‖placeOfEmbExtension σ ·‖₊`.
@@ -572,21 +575,21 @@ lemma adeleExtension_star :
     rw [star_algebraMap_finAdele, adeleExtension_algebraMap, adeleExtension_algebraMap]
     rfl
 
-end New
+end NumberFields
 
 end PadicEmbedding
 
 /-!
 ## The formula efg = n for Galois extensions of number fields
 
-`New.FinPlace.ncard_mul_ramificationIdx_mul_inertiaDeg` restates Mathlib's formula
+`NumberFields.FinPlace.ncard_mul_ramificationIdx_mul_inertiaDeg` restates Mathlib's formula
 `g * (e * f) = [L : K]` for a finite place `w` of a Galois extension `L / K` of number fields,
-counting places (`New.FinPlace`) over `w.below K` instead of prime ideals.
+counting places (`NumberFields.FinPlace`) over `w.below K` instead of prime ideals.
 -/
 
 section EfgFormula
 
-open NumberField IsDedekindDomain HeightOneSpectrum Ideal New
+open NumberField IsDedekindDomain HeightOneSpectrum Ideal
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [NumberField K] [NumberField L]
   [IsGalois K L] (w : FinPlace L)
@@ -597,7 +600,7 @@ instance : w.asIdeal.LiesOver (w.below K).asIdeal := ⟨rfl⟩
 /-- For a Galois extension `L / K` of number fields and a finite place `w` of `L`: the number of
 places of `L` over the place of `K` below `w`, times the ramification index and the inertia
 degree of `w`, is `[L : K]`. -/
-lemma New.FinPlace.ncard_mul_ramificationIdx_mul_inertiaDeg :
+lemma NumberFields.FinPlace.ncard_mul_ramificationIdx_mul_inertiaDeg :
     {u : FinPlace L | u.below K = w.below K}.ncard *
         (w.asIdeal.ramificationIdx (𝓞 K) * w.asIdeal.inertiaDeg (𝓞 K)) =
       Module.finrank K L := by

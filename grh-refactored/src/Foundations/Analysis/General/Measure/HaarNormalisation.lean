@@ -13,18 +13,20 @@ to finite sums. A normalisation of volumes by Gaussian integrals is defined. It 
 
 ## Main definitions and results
 
-* `New.addHaar_eq_of_integral_eq_one`: uniqueness of additive Haar measure, with the constant fixed
+* `Analysis.addHaar_eq_of_integral_eq_one`: uniqueness of additive Haar measure, with the constant fixed
   by the integral of one test function.
-* `New.setIntegral_char`: orthogonality for a multiplicative function over an open subgroup.
-* `New.setIntegral_eq_finsum`: over a compact `M`, a function constant on the cosets of an open
+* `Analysis.setIntegral_char`: orthogonality for a multiplicative function over an open subgroup.
+* `Analysis.setIntegral_eq_finsum`: over a compact `M`, a function constant on the cosets of an open
   subgroup `L` integrates to `ν (L ∩ M)` times a finite sum over `M ⧸ (L ∩ M)`.
-* `New.HasGaussianIntegral`: the Gaussian normalisation of a volume.
-* `New.HasGaussianIntegral.pi`: the normalisation on a finite power.
-* `New.lintegral_inv_add_rpow`: the integral of `(c + q x) ^ (-s)`, computed through the Gamma
+* `Analysis.HasGaussianIntegral`: the Gaussian normalisation of a volume.
+* `Analysis.HasGaussianIntegral.pi`: the normalisation on a finite power.
+* `Analysis.lintegral_inv_add_rpow`: the integral of `(c + q x) ^ (-s)`, computed through the Gamma
   function.
 -/
 
 /-! ## Uniqueness of Haar measure -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -44,7 +46,7 @@ lemma _root_.IsCompact.relIndex_ne_zero (hK : IsCompact (K : Set G))
   have : CompactSpace K := isCompact_iff_compactSpace.1 hK
   exact (quotient_finite_of_isOpen (H.subgroupOf K) hH.preimage_val).card_pos.ne'
 
-namespace New
+namespace Analysis
 
 open MeasureTheory
 
@@ -67,7 +69,7 @@ lemma relIndex_mul_measure_inf (hK : IsCompact (K : Set G)) (hH : IsOpen (H : Se
   rwa [h_emb.comap_apply, h_emb.comap_apply, h_image, Set.image_univ, coe_subtype,
     Subtype.range_coe] at h_index
 
-end New
+end Analysis
 
 end
 
@@ -77,7 +79,7 @@ open MeasureTheory
 
 /-- Let `μ` and `ν` be additive Haar measures on a locally compact, second countable group. If some
 real function has integral 1 for both, then `μ = ν`. -/
-lemma New.addHaar_eq_of_integral_eq_one {G : Type*} [AddGroup G] [TopologicalSpace G]
+lemma Analysis.addHaar_eq_of_integral_eq_one {G : Type*} [AddGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] [LocallyCompactSpace G] [SecondCountableTopology G]
     [MeasurableSpace G] [BorelSpace G] {μ ν : Measure G} [μ.IsAddHaarMeasure] [ν.IsAddHaarMeasure]
     {f : G → ℝ} (hν : ∫ x : G, f x ∂ν = 1) (hμ : ∫ x : G, f x ∂μ = 1) :
@@ -100,7 +102,7 @@ section SubgroupIntegral
 
 open MeasureTheory AddSubgroup Set
 
-namespace New
+namespace Analysis
 
 variable {V X : Type*} [AddCommGroup V] [MeasurableSpace V] {ν : Measure V} [ν.IsAddLeftInvariant]
   {M L : AddSubgroup V} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -162,7 +164,7 @@ lemma setIntegral_eq_finsum [IsFiniteMeasureOnCompacts ν] [CompleteSpace X] [T2
   rw [setIntegral_congr_fun hM.measurableSet h_sum, integral_finsetSum _ fun q _ ↦ h_int q]
   simp [h_integral, finsum_eq_sum_of_fintype, Finset.smul_sum]
 
-end New
+end Analysis
 
 end SubgroupIntegral
 
@@ -173,7 +175,7 @@ A way to fix the normalisation of a volume without choosing a basis. For σ-fini
 to binary products and finite powers, with the sum of the functions and the sum of the exponents.
 -/
 
-namespace New
+namespace Analysis
 
 open MeasureTheory Real GaussianFourier Finset Fintype
 
@@ -271,4 +273,4 @@ instance HasGaussianIntegral.pi [h : HasGaussianIntegral a q] :
         rw [integral_fintype_prod_volume_eq_pow fun v : V ↦ exp (-t * q v), h.integral_exp_eq ht]
       _ = (π / t) ^ (a * Fintype.card ι) := by rw [rpow_mul (by positivity), rpow_natCast]
 
-end New
+end Analysis

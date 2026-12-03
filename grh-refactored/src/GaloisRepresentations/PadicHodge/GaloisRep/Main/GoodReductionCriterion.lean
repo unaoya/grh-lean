@@ -9,9 +9,12 @@ A representation is good at a place precisely when it is of finite type there an
 the polynomial `X - 1` kills every element of inertia.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 open Polynomial Period IsCrystalline PadicPlaceEmbedding
 
@@ -45,4 +48,4 @@ lemma isGoodAt_iff : IsGoodAt r A ↔
         (h_kill _ (isWeilPair_zero_iff.1 hs)).2 hs
       simpa [sub_eq_zero] using h_eval
 
-end New.GaloisRep
+end PadicHodge.GaloisRep

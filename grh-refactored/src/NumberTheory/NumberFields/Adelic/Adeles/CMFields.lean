@@ -16,19 +16,21 @@ extends to its finite adeles.
 
 ## Main definitions and results
 
-* `New.isCMField_of_forall_exists_conj`: a number field is CM if it contains a totally complex field
+* `NumberFields.isCMField_of_forall_exists_conj`: a number field is CM if it contains a totally complex field
   and complex conjugation is induced, in all embeddings at once, by a map of the field to itself.
-* `New.isCMField_adjoinRoot_of_forall_root_mul_star_eq`: let `E` be a CM field and `P` an
+* `NumberFields.isCMField_adjoinRoot_of_forall_root_mul_star_eq`: let `E` be a CM field and `P` an
   irreducible polynomial over `E`. If all complex roots of `P` have the same rational square
   absolute value `ν`, then `L = E[X]/(P)` is again CM.
-* `New.aeval_root_finAdele_surjective`, `New.aeval_root_finAdele_eq_zero_iff`: for monic `P`, the
+* `NumberFields.aeval_root_finAdele_surjective`, `NumberFields.aeval_root_finAdele_eq_zero_iff`: for monic `P`, the
   finite adeles `𝔸f L` are obtained from `𝔸f E` by adjoining a root of `P`.
-* `New.IsFinAdelePresentation`: a map from polynomials over `𝔸f E` presents `𝔸f L` as the quotient
+* `NumberFields.IsFinAdelePresentation`: a map from polynomials over `𝔸f E` presents `𝔸f L` as the quotient
   by `P`, compatibly with `E[X] → L` and with complex conjugation.
-* `New.adjoinRoot_cm_presentation`: these facts about `L` and `𝔸f L` in one statement.
+* `NumberFields.adjoinRoot_cm_presentation`: these facts about `L` and `𝔸f L` in one statement.
 -/
 
 /-! ## A CM criterion via a conjugation on the field -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -39,7 +41,7 @@ open NumberField InfinitePlace Module Fintype
 /-- Let L be a number field extending a totally complex field E. If every x ∈ L has a y ∈ L with
 φ(y) equal to the complex conjugate of φ(x) for all embeddings φ : L → ℂ, then L is a CM
 field. -/
-lemma New.isCMField_of_forall_exists_conj (E : Type*) {L : Type*} [Field E] [IsTotallyComplex E]
+lemma NumberFields.isCMField_of_forall_exists_conj (E : Type*) {L : Type*} [Field E] [IsTotallyComplex E]
     [Field L] [Algebra E L] [NumberField L]
     (h_conj : ∀ x : L, ∃ y : L, ∀ φ : L →+* ℂ, φ y = star (φ x)) :
     IsCMField L := by
@@ -71,7 +73,7 @@ section CMAdjoinRoot
 
 open NumberField Polynomial AdjoinRoot Algebra ComplexConjugate
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] {P : E[X]} [Fact (Irreducible P)]
 
@@ -211,6 +213,6 @@ lemma adjoinRoot_cm_presentation (hP : P.Monic) {ν : ℚ}
       apply_map := aeval_root_finAdele_map
       apply_map_conj_comp := aeval_root_finAdele_map_conj_comp }⟩
 
-end New
+end NumberFields
 
 end CMAdjoinRoot

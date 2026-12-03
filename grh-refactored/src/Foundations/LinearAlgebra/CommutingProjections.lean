@@ -14,7 +14,7 @@ sum of the two codimensions.
 
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open LinearMap Module
 
@@ -55,6 +55,6 @@ theorem finrank_range_mul_pos_of_commuting_projections
   exact Nat.cast_pos.1 ((mul_pos h_fraction h_dim_pos).trans_le
     (le_finrank_range_mul_of_commuting_projections e h_idem h_comm ε h_loss))
 
-end New
+end MatrixAlgebra
 
 end

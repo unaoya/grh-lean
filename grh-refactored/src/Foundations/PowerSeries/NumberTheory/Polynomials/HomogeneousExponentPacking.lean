@@ -10,9 +10,11 @@ Index the monomials that have the same degree in each group of variables, and
 pack a family of polynomials into one polynomial by their exponent classes.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New
+namespace FormalSeries
 
 open MvPolynomial Finset Fintype Nat Finsupp
 
@@ -21,8 +23,8 @@ with `k` variables in each letter. -/
 abbrev Exponents (N k n : ℕ) : Type := ZMod N → Monomials (Fin k) n
 
 /-- By symmetry in the variables, the entry at any variable `x = (b, s)` has the mean `n / k` over
-all exponents (`New.Exponents`: `N`-tuples of exponents of monomials of degree `n` in `k` variables,
-read at `x` by `New.exponentOf`). -/
+all exponents (`FormalSeries.Exponents`: `N`-tuples of exponents of monomials of degree `n` in `k` variables,
+read at `x` by `SchurModule.exponentOf`). -/
 lemma mul_sum_exponentOf {N k : ℕ} [NeZero N] (n : ℕ) (x : Fin k × ZMod N) :
     k * ∑ β : Exponents N k n, (exponentOf β x : ℝ) =
       Fintype.card (Monomials (Fin k) n) ^ N * n := by
@@ -55,7 +57,7 @@ noncomputable def residueExponent (a : Fin k) {m : ℕ} (u : Fin k × ZMod N →
   equivFunOnFinite.symm fun x : Fin k × ZMod N ↦
     u x + m * if x.1 = a then k - (∑ b : Fin k, (u (b, x.2)).val) / m else 0
 
-/-- The exponent `New.residueExponent a u` lies in the class `u` modulo `m`. -/
+/-- The exponent `FormalSeries.residueExponent a u` lies in the class `u` modulo `m`. -/
 lemma residueExponent_mod (a : Fin k) {m : ℕ} (u : Fin k × ZMod N → Fin m) (x : Fin k × ZMod N) :
     residueExponent a u x % m = u x := by
   rw [residueExponent, equivFunOnFinite_symm_apply_apply, Nat.add_mul_mod_self_left,
@@ -80,7 +82,7 @@ lemma sum_residueExponent_mem_Icc (a : Fin k) {m : ℕ} (u : Fin k × ZMod N →
 
 /-- Packing of a family `F` of forms of degree `n` in each letter, one for each class `u` of
 exponents modulo `m`, into the polynomial `∑ u, F u (x ^ m) * x ^ γ u`, with
-`γ u = New.residueExponent a u`. -/
+`γ u = FormalSeries.residueExponent a u`. -/
 noncomputable def powerPacking (a : Fin k) (n m : ℕ) :
     ((Fin k × ZMod N → Fin m) → Exponents N k n → K) →ₗ[K] MvPolynomial (Fin k × ZMod N) K :=
   ∑ u : Fin k × ZMod N → Fin m, .mulRight K (monomial (residueExponent a u) 1) ∘ₗ
@@ -122,4 +124,4 @@ lemma coeff_powerPacking {n m : ℕ} {a : Fin k}
 noncomputable def packingRemainder {n : ℕ} (m : ℕ) (δ : Exponents N k n) (α : Fin k × ZMod N →₀ ℕ) :
     Fin k × ZMod N →₀ ℕ := α - m • exponentOf δ
 
-end New
+end FormalSeries

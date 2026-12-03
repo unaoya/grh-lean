@@ -8,9 +8,11 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basi
 Valuation bounds for multinomial coefficients give weights for pairing dual substitutions.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New.Average
+namespace SchurModule.Average
 
 open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset Nat Fintype
 
@@ -136,6 +138,6 @@ lemma adjointWeight_spec {O : Type} (σ : Type) [CommRing O] [Fintype σ] [IsDom
   · -- In different degrees both coefficients vanish.
     simp [coeff_linSubst_monomial_eq_zero, h_deg, Ne.symm h_deg]
 
-end New.Average
+end SchurModule.Average
 
 end

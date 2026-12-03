@@ -7,23 +7,23 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteForm
 
 This file gives linear algebra for the Selmer group estimates. Conditions on a function `c : Γ → Bⁿ`
 are written as relations: finitely supported matrix-valued `f` on `Γ` acting by `c ↦ ∑ γ, f γ • c γ`
-(`New.relEval`). Sizes are lengths of modules in `ℕ∞`, and `addVal` is the valuation of a discrete
+(`NumberFields.relEval`). Sizes are lengths of modules in `ℕ∞`, and `addVal` is the valuation of a discrete
 valuation ring, normalised to be 1 at a uniformiser. The zeroth Fitting ideal of a quotient is
 controlled as relations are added.
 
 ## Main definitions and results
 
-* `New.obeying R B`: the functions with values in `Bⁿ` killed by all relations in `R`. For
-  `New.cocycleRelations ρ` these are the cocycles (`New.mem_obeying_cocycleRelations`).
-* `New.relLength S T`: the length of `S / (S ⊓ T)`, with its monotonicity and additivity rules.
-* `New.length_obeying_relationsOn_le`: the relations `New.relationsOn Z` of a finitely generated `Z`
+* `NumberFields.obeying R B`: the functions with values in `Bⁿ` killed by all relations in `R`. For
+  `NumberFields.cocycleRelations ρ` these are the cocycles (`NumberFields.mem_obeying_cocycleRelations`).
+* `NumberFields.relLength S T`: the length of `S / (S ⊓ T)`, with its monotonicity and additivity rules.
+* `NumberFields.length_obeying_relationsOn_le`: the relations `NumberFields.relationsOn Z` of a finitely generated `Z`
   cut out a module of length at most `rank Z * length B`.
-* `New.length_ker_le_addVal_det`, `New.exists_matrix_addVal_det_le_length`: lengths compared with
+* `NumberFields.length_ker_le_addVal_det`, `NumberFields.exists_matrix_addVal_det_le_length`: lengths compared with
   valuations of determinants.
-* `New.Lift.relLength_le_of_relations`: if `p ^ t L ≤ L'` and any `m + 1` elements of `L` killed by
+* `NumberFields.Lift.relLength_le_of_relations`: if `p ^ t L ≤ L'` and any `m + 1` elements of `L` killed by
   `p` modulo `L'` have a combination in `L'` with some coefficient `1`, the length of `L` modulo
   `L'` is at most `t m`.
-* `New.Selmer.fittingIdeal.relativeClosure_pow_smul`: a uniformizer raised to a bound for the
+* `NumberFields.Selmer.fittingIdeal.relativeClosure_pow_smul`: a uniformizer raised to a bound for the
   relative length carries the Fitting ideal of the relative closure into the original ideal.
 
 ## Relation to the literature
@@ -33,6 +33,8 @@ generators: base change (Stacks Project, Tag 07ZA), the product rule for an exac
 bound by a length.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
@@ -40,11 +42,11 @@ noncomputable section
 /-!
 ## Modules cut out by matrix relations, their lengths and determinants
 
-The classes `New.DVR` and `New.PadicIntegerRing` describe the coefficient rings: a discrete
+The classes `NumberFields.DVR` and `NumberFields.PadicIntegerRing` describe the coefficient rings: a discrete
 valuation ring, and the integer ring of a finite extension of `ℚ_ℓ`.
 -/
 
-namespace New
+namespace NumberFields
 
 open Matrix Module Submodule LinearMap Finsupp LinearEquiv IsDiscreteValuationRing Ideal
 
@@ -451,12 +453,12 @@ lemma exists_matrix_addVal_det_le_length (L : Submodule O (n → O)) (ha : a ≠
   obtain ⟨b⟩ := nonempty_fittingCoordinates L ha h_smul
   exact ⟨fittingRows L b, fittingDual L a h_smul b, fittingRows_spec L ha h_smul b⟩
 
-end New
+end NumberFields
 
 /-!
 ## Relative lengths of p-adic integer modules
 
-Lemmas on `New.relLength L L'`, the length of `L / (L ⊓ L')` ("the length of `L` modulo `L'`"), for
+Lemmas on `NumberFields.relLength L L'`, the length of `L / (L ⊓ L')` ("the length of `L` modulo `L'`"), for
 `ℤ_p`-submodules `L`, `L'`, `L''` of a module `V`, where `p` is a prime natural number (not the
 `p : O` used above) and `m`, `n` are natural numbers.
 -/
@@ -465,7 +467,7 @@ section RelativeLength
 
 open Module Submodule Cardinal
 
-namespace New.Lift
+namespace NumberFields.Lift
 
 variable {p : ℕ}
   {V : Type*} [Fact p.Prime] [AddCommGroup V] [Module ℤ_[p] V]
@@ -544,16 +546,16 @@ lemma relLength_le_of_relations (t : ℕ) (h_kill : ∀ x ∈ L, p ^ t • x ∈
         h_rel (fun i ↦ x i) fun i ↦ (h_mem _).1 (x i).2
     simpa [add_one_mul] using relLength_trans h_top h_bottom
 
-end New.Lift
+end NumberFields.Lift
 
 end RelativeLength
 
-namespace New.Selmer
+namespace NumberFields.Selmer
 
 /-!
 ## The Fitting ideal of a quotient under added relations
 
-The zeroth Fitting ideal `New.Selmer.fittingIdeal N` of a quotient `R^ι / N`, defined by
+The zeroth Fitting ideal `NumberFields.Selmer.fittingIdeal N` of a quotient `R^ι / N`, defined by
 determinants of square matrices with rows in `N`, and how it changes when `N` grows.
 -/
 
@@ -875,6 +877,6 @@ lemma fittingIdeal.relativeClosure_pow_smul [Fintype n] (hp : p ≠ 0)
 
 end FittingDuality
 
-end New.Selmer
+end NumberFields.Selmer
 
 end

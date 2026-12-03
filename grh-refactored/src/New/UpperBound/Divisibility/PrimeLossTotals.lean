@@ -12,6 +12,8 @@ The local losses for the theta lift and its source colength give a single ration
 allowance for the product formula.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

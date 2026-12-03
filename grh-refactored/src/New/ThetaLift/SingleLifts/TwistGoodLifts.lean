@@ -9,6 +9,8 @@ public import New.ThetaLift.SingleLifts.AdjointThetaLift
 The theta lift on the good form space.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

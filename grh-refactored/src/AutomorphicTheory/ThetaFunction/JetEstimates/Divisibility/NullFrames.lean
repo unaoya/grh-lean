@@ -11,20 +11,20 @@ This file gives matrices over the integers of `ℂ_p`, one for each place and he
 given directions. For a divisor `π` of `p`, the pairings `∑ β_a ^ p ^ e * β'_a` of new directions at
 a place and at its partner become divisible by `π`, apart from the exempt pairs of heights, which
 involve a marked place. The valuations of the determinants, one for each column, add up to at most
-the deduction: `v(π)` times the sum of the numbers `New.columnBoxOverlapBound`.
+the deduction: `v(π)` times the sum of the numbers `ThetaFunction.columnBoxOverlapBound`.
 
 ## Main definitions and results
 
-* `New.columnBoxOverlapBound`: the term of the deduction for a place, a partner and an exponent `e`.
-* `New.CongruenceChoice`, `New.coveringCongruenceChoice`: which congruences are
-  imposed for a place and a partner; a choice of cost `New.columnBoxOverlapBound` covers the pairs of
-  heights that are not exempt (`New.IsExemptPair`).
-* `New.directionRowCombination`, `New.exists_congruenceDirectionInputs`: integral changes of direction at each place
+* `ThetaFunction.columnBoxOverlapBound`: the term of the deduction for a place, a partner and an exponent `e`.
+* `ThetaFunction.CongruenceChoice`, `ThetaFunction.coveringCongruenceChoice`: which congruences are
+  imposed for a place and a partner; a choice of cost `ThetaFunction.columnBoxOverlapBound` covers the pairs of
+  heights that are not exempt (`ThetaFunction.IsExemptPair`).
+* `ThetaFunction.directionRowCombination`, `ThetaFunction.exists_congruenceDirectionInputs`: integral changes of direction at each place
   and height that make the pairings that are not exempt divisible by `π`, and whose determinants
   cost at most the deduction.
 
 Notions from other files:
-* `New.valRingCp p`: the integers of `ℂ_p`.
+* `NumberFields.valRingCp p`: the integers of `ℂ_p`.
 -/
 
 /-!
@@ -33,6 +33,8 @@ Notions from other files:
 Finitely many congruences on the rows of one matrix are met by elimination, at the price of the
 product of the moduli.
 -/
+
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -43,7 +45,7 @@ open Finset Matrix
 /-- Coordinate `a` of the new direction `k` for the place `τ` and the height `h`: the combination
 `∑ k' : Fin h, g τ h k k' * y τ a k'` of the given directions `y τ · k'`.
 The former name `newDirection` emphasized that these are the directions obtained after changing rows. -/
-def New.directionRowCombination {Φ n R : Type*} [CommRing R] (g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) R)
+def ThetaFunction.directionRowCombination {Φ n R : Type*} [CommRing R] (g : Φ → ∀ h : ℕ, Matrix (Fin h) (Fin h) R)
     (y : Φ → n → ℕ → R) (τ : Φ) (h : ℕ) (k : Fin h) (a : n) : R :=
   g τ h k ⬝ᵥ fun k' : Fin h ↦ y τ a k'
 
@@ -51,7 +53,7 @@ def New.directionRowCombination {Φ n R : Type*} [CommRing R] (g : Φ → ∀ h 
 chosen roots of the partner's first direction on the source side, or with the
 `p ^ e`-th powers of the source's first direction on the partner side. For `some l`,
 use the coordinate vector `Pi.single l 1`. -/
-noncomputable def New.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : Type*} [Fintype n]
+noncomputable def ThetaFunction.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : Type*} [Fintype n]
     (pr : ℕ → Φ → Φ) (S : Finset ℕ) (root : ℕ → valRingCp p → valRingCp p)
     (y : Φ → n → ℕ → valRingCp p) (τ : Φ) (h : ℕ) :
     S × Φ × PairingSide × Option (Fin h) → Fin h → valRingCp p
@@ -63,7 +65,7 @@ noncomputable def New.directionCongruenceForm {p : ℕ} [Fact p.Prime] {Φ n : T
 The row operations make the nonexempt pairings divisible by `π`. The product of the
 determinant norms, each taken with multiplicity `κ τ h` for `h < N`, is at least
 `‖π‖` raised to the sum of `columnBoxOverlapBound` over the exponents in `S` and the places. -/
-lemma New.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Prime] {Φ n : Type}
+lemma ThetaFunction.directionRowOperations_congruence_spec {p : ℕ} [Fact p.Prime] {Φ n : Type}
     [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : valRingCp p} (hπ : π ∣ p)
     (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
     (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p)
@@ -159,7 +161,7 @@ h, g τ h k k' * y τ a k'` have two properties. First, for `e ∈ S`, the pairi
 height `h'` at the partner `pr e τ` is divisible by `π`, unless the pair of heights is exempt.
 Second, the determinants of the `g τ h`, one for each of the `κ τ h` columns of height `h < N`, have
 total valuation at most `v(π)` times the sum of `columnBoxOverlapBound` over `e ∈ S` and places `τ`. -/
-lemma New.exists_congruenceDirectionInputs {p : ℕ} [Fact p.Prime] {Φ n : Type}
+lemma ThetaFunction.exists_congruenceDirectionInputs {p : ℕ} [Fact p.Prime] {Φ n : Type}
     [Fintype Φ] [DecidableEq Φ] [Fintype n] {π : valRingCp p} (hπ : π ∣ p) (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ)
     (κ : Φ → ℕ → ℕ) (marked : Finset Φ) (y : Φ → n → ℕ → valRingCp p) :
     ∃ g : (τ : Φ) → (h : ℕ) → Matrix (Fin h) (Fin h) (valRingCp p),

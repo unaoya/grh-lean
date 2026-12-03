@@ -9,9 +9,13 @@ The steepness condition describes the signs and the lowest K-type on the two par
 finite row index.
 -/
 
+open Analysis DiscreteSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open MatrixAlgebra.DiscreteSeries
 
 variable {n X : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
   (l : HCParam ε) (B : ℝ) {M : ℕ} (e : X ⊕ Fin M ≃ n)
@@ -32,4 +36,5 @@ structure IsSteep : Prop where
   /-- On the other `M` indices the weight lies between `-3 B` and `-B`. -/
   weight_mem (i : Fin M) : (l.lowestKType (e (Sum.inr i)) : ℝ) ∈ Set.Icc (-3 * B) (-B)
 
-end New.DiscreteSeries
+end
+end DiscreteSeries

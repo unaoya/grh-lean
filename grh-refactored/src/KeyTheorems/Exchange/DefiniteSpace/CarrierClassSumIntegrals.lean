@@ -15,9 +15,11 @@ The product of the carrier form and the standard-class sum is expressed as an in
 Source: new. Class-sum products expressed as theta integrals, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open PoincareMap
 
@@ -26,15 +28,15 @@ noncomputable section
 /-!
 ## The function χ(det z) F(z⁻¹ y) on a row stabilizer as a product
 
-`New.inclMatrix R e` is the N × r matrix whose column j is the unit vector e j.
+`MatrixAlgebra.inclMatrix R e` is the N × r matrix whose column j is the unit vector e j.
 -/
 
 section RowStabilizer
 
-open Matrix MulAction New.Rows
+open Matrix MulAction AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 variable {R S r a c N : Type} [CommRing R] [CommRing S] [Fintype r] [DecidableEq r] [Fintype N]
   [DecidableEq N]
@@ -116,13 +118,13 @@ end RowStabilizer
 /-!
 ## Rapid decay of kernels, one exchange, and class sums at row stabilizers
 
-`New.modKernel S T a b 𝔪 Ψ P` is the theta kernel of the pair `(S, T)` for a function `Ψ` on
-matrices modulo `𝔪` and a polynomial `P`; `New.stdClassSum K` is the class sum of level `K` on the
+`Weil.modKernel S T a b 𝔪 Ψ P` is the theta kernel of the pair `(S, T)` for a function `Ψ` on
+matrices modulo `𝔪` and a polynomial `P`; `AutomorphicForm.stdClassSum K` is the class sum of level `K` on the
 standard definite space `stdSpace`.
 -/
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open NumberField Matrix Finset MeasureTheory Ideal.Quotient Rows Subgroup IsLevel Fock Space
 

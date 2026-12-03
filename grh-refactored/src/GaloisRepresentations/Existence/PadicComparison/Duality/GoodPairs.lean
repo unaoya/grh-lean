@@ -6,30 +6,30 @@ public import GaloisRepresentations.Existence.PadicComparison.Duality.LineIntegr
 /-!
 # Good pairs: excision, Thom retraction and Alexander duality for principal opens
 
-Spaces are set-valued functors on the tests over `A` (`New.Variety.TestOver`, the full subcategory
+Spaces are set-valued functors on the tests over `A` (`Existence.Variety.TestOver`, the full subcategory
 of `A`-algebras satisfying `IsTest`). A pair `(Y, U)` is the functor
-`New.Variety.relFreeAb U = ℤ[Y] / ℤ[U]`. The pair is good,
-`New.Variety.ComparedTheory.IsFiniteLerayHirsch D`, if its cohomology with locally constant
+`Existence.Variety.relFreeAb U = ℤ[Y] / ℤ[U]`. The pair is good,
+`Existence.Variety.ComparedTheory.IsFiniteLerayHirsch D`, if its cohomology with locally constant
 `ℤ/ℓ`-coefficients is finite and compares bijectively with the theory `D`. Here
-`New.Variety.offClosedFibre Y` is the part of `Y` on tests where the maximal ideal of `A` generates
+`Existence.Variety.offClosedFibre Y` is the part of `Y` on tests where the maximal ideal of `A` generates
 the unit ideal.
 
-* `New.Variety.ComparedTheory.isFiniteLerayHirsch_iff_of_locally_bijective`: excision along a map
+* `Existence.Variety.ComparedTheory.isFiniteLerayHirsch_iff_of_locally_bijective`: excision along a map
   that is Zariski-locally bijective on pairs.
-* `New.Variety.ComparedTheory.isFiniteLerayHirsch_of_prod_projLine`: goodness descends from the
+* `Existence.Variety.ComparedTheory.isFiniteLerayHirsch_of_prod_projLine`: goodness descends from the
   product with `(ℙ¹, ℙ¹ ∖ (0 : 1))`.
-* `New.Variety.ComparedTheory.isFiniteLerayHirsch_principal_open`: principal opens of affine space
+* `Existence.Variety.ComparedTheory.isFiniteLerayHirsch_principal_open`: principal opens of affine space
   inside `(ℙ¹)^d`, by Alexander duality.
-* `New.Variety.ComparedTheory.isFiniteLerayHirsch_standard_etale`: standard étale charts, by two
+* `Existence.Variety.ComparedTheory.isFiniteLerayHirsch_standard_etale`: standard étale charts, by two
   excisions.
 
 Notions from other files:
-* `New.Variety.projLine.unimodularRow`: homogeneous coordinates (1 + uv, v) of a point of P¹(B) with
-  chosen representative (u, v); `New.Variety.projLine.affinePt x` is the point (x : 1).
-* `New.Variety.ComparedTheory`: a theory along g with morphisms to its coefficient from the locally
-  constant ℤ/ℓ-valued functions, such that it and `New.Variety.Theory.locallyConstant` satisfy the
+* `Existence.Variety.projLine.unimodularRow`: homogeneous coordinates (1 + uv, v) of a point of P¹(B) with
+  chosen representative (u, v); `Existence.Variety.projLine.affinePt x` is the point (x : 1).
+* `Existence.Variety.ComparedTheory`: a theory along g with morphisms to its coefficient from the locally
+  constant ℤ/ℓ-valued functions, such that it and `Existence.Variety.Theory.locallyConstant` satisfy the
   projective line formula.
-* `New.Variety.IsZariskiLocallyTop ι U`: every point of `Y` lies in `U` after inverting some element
+* `Existence.Variety.IsZariskiLocallyTop ι U`: every point of `Y` lies in `U` after inverting some element
   outside any given maximal ideal, that is, `U` is all of `Y` Zariski-locally.
 
 ## Relation to the literature
@@ -42,11 +42,14 @@ Sources for the theorems: SGA 4 XVI, SGA 4½ Finitude/Dualité; Faltings, Scholz
 comparison. The proof is in the spirit of Dold–Puppe dualisability.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory MonoidalCategory CartesianMonoidalCategory Finset IsLocalRing CommAlgCat TotalH
   projLine Ideal Subfunctor relFreeAb
@@ -720,6 +723,6 @@ lemma isFiniteLerayHirsch_standard_etale
 
 end ComparedTheory
 
-end New.Variety
+end Existence.Variety
 
 end

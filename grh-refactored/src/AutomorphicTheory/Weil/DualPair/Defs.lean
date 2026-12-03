@@ -10,40 +10,40 @@ public import AutomorphicTheory.Weil.Construction.PrimitiveResidueCharacters
 /-!
 # Hom(S,T), the Weil representation and theta kernel of a pair, and data modulo an ideal
 
-For hermitian spaces `S`, `T` (`New.Space`) of ranks `n`, `n'`, the `n' × n` matrices form a space
-`Hom(S, T)`. The pair `(g, h)` acts on it by `x ↦ h x g⁻¹`. The Weil representation `New.Space.ω` of
+For hermitian spaces `S`, `T` (`UnitaryGroups.Space`) of ranks `n`, `n'`, the `n' × n` matrices form a space
+`Hom(S, T)`. The pair `(g, h)` acts on it by `x ↦ h x g⁻¹`. The Weil representation `UnitaryGroups.Space.ω` of
 that space restricts to the pair. Theta kernels are also built from a polynomial at the real places
 and a function modulo an ideal at the finite places.
 
 ## Main definitions and results
 
-* `New.Space.hom`, `New.G.onHom`: the space `Hom(S, T)` and the map `U(S) × U(T) → U(Hom(S, T))`.
-* `New.pairWeil S T a b`: the representation of the pair, twisted by `a (det h) * b (det g)⁻¹`
-  (`New.pairChar`), for characters `a, b` of `[U(1)]` (`New.AutChar`).
-* `New.pairTheta`: the theta kernel, the theta functional `New.Space.θ` of
+* `UnitaryGroups.Space.hom`, `UnitaryGroups.G.onHom`: the space `Hom(S, T)` and the map `U(S) × U(T) → U(Hom(S, T))`.
+* `Weil.pairWeil S T a b`: the representation of the pair, twisted by `a (det h) * b (det g)⁻¹`
+  (`Weil.pairChar`), for characters `a, b` of `[U(1)]` (`ClassField.AutChar`).
+* `Weil.pairTheta`: the theta kernel, the theta functional `UnitaryGroups.Space.θ` of
   `pairWeil S T a b (g, h) f`.
-* `New.Modulus`: a non-zero ideal `𝔪` of `𝓞 E` such that no prime `w` divides it together with the
-  complex conjugate of `w`; `New.Modulus.ResidueRing` is the finite ring `𝓞 E ⧸ 𝔪`,
-  `New.Modulus.places` the set of primes dividing `𝔪` and `New.Modulus.reduction` a reduction map
-  from `New.Ô E`.
-* `New.modDatum`: the vector in the data space of `New.Space.hom S T` with real part `v`, with `Ψ`
-  at the primes dividing `𝔪` (`New.Space.schrodingerOp`) and the vacuum elsewhere.
-* `New.modKernel`: its theta kernel `New.pairTheta`, for `v` the Fock vector of a polynomial;
-  `New.stdKernel`: this kernel for the standard characters `New.stdChar` of `S` and `T`.
+* `NumberFields.Modulus`: a non-zero ideal `𝔪` of `𝓞 E` such that no prime `w` divides it together with the
+  complex conjugate of `w`; `NumberFields.Modulus.ResidueRing` is the finite ring `𝓞 E ⧸ 𝔪`,
+  `NumberFields.Modulus.places` the set of primes dividing `𝔪` and `NumberFields.Modulus.reduction` a reduction map
+  from `NumberFields.Ô E`.
+* `Weil.modDatum`: the vector in the data space of `UnitaryGroups.Space.hom S T` with real part `v`, with `Ψ`
+  at the primes dividing `𝔪` (`UnitaryGroups.Space.schrodingerOp`) and the vacuum elsewhere.
+* `Weil.modKernel`: its theta kernel `Weil.pairTheta`, for `v` the Fock vector of a polynomial;
+  `Weil.stdKernel`: this kernel for the standard characters `Weil.stdChar` of `S` and `T`.
 
 Notions from other files:
-* `New.Space`: a hermitian space over a CM field E with `CMType E` (a chosen embedding at each
+* `UnitaryGroups.Space`: a hermitian space over a CM field E with `CMType E` (a chosen embedding at each
   infinite place; it contains `NumberField E` and `IsCMField E`), with a point, given by a matrix J
   over E and x in GL_n(𝔸) with xᴴJx equal to diag(s), for a sign vector s, at the infinite places
   and 1 at the finite places; `𝒮 V` is the data space of such a space V, on which the Weil
   representation acts.
-* `New.WeilData`: the fixed choices that the Weil representation needs, among them a splitting
+* `Weil.WeilData`: the fixed choices that the Weil representation needs, among them a splitting
   character `υ` of the ideles of E.
-* `New.AutChar`: a continuous circle-valued character of U(1)(𝔸), the norm-one adeles of E, that is
+* `ClassField.AutChar`: a continuous circle-valued character of U(1)(𝔸), the norm-one adeles of E, that is
   trivial on the elements coming from E.
-* `New.Fock.polyVector`: the vector P(ζ(x)) exp(−|x|²/2) of the Fock space, for a polynomial P in
+* `Weil.Fock.polyVector`: the vector P(ζ(x)) exp(−|x|²/2) of the Fock space, for a polynomial P in
   the Fock coordinates ζ(x) of a real vector x.
-* `New.Space.integrated`: the bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy over real vectors y, for
+* `UnitaryGroups.Space.integrated`: the bilinear map (v, f) ↦ v ⊗ f = ∫ v(y) ϱ(y)f dy over real vectors y, for
   v in the Fock space and f in 𝒮(V), with ϱ the Heisenberg representation on 𝒮(V).
 
 ## Relation to the literature
@@ -52,22 +52,31 @@ Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence`, `AutomorphicT
 `Lib.Adelic.Unitary.WeakApproximation` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.G
+end UnitaryGroups.G
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace ClassField.AutChar
+end ClassField.AutChar
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-!
 ## The Weil representation and theta kernel of a pair of hermitian spaces
 
-* `New.AutChar.spaceChar`: for a character `a` of `[U(1)]` and a rank `k`, the base change of `a`
-  divided by the `k`-th power of the fixed splitting character `υ` of `New.WeilData`.
-* `New.rankTwist`: the product of `a` with the `⌊n/2⌋`-th power of `υ` on norm-one ideles, for an
+* `ClassField.AutChar.spaceChar`: for a character `a` of `[U(1)]` and a rank `k`, the base change of `a`
+  divided by the `k`-th power of the fixed splitting character `υ` of `Weil.WeilData`.
+* `Weil.rankTwist`: the product of `a` with the `⌊n/2⌋`-th power of `υ` on norm-one ideles, for an
   index type of size `n`.
-* `New.stdChar`: the standard character of a space, the power of `υ` on `[U(1)]` by the number
+* `Weil.stdChar`: the standard character of a space, the power of `υ` on `[U(1)]` by the number
   of negative signs.
 -/
 
@@ -98,20 +107,22 @@ n′ × n is the Kronecker product of that of s′ and the transpose of that of 
 lemma stdForm_homSigns : stdForm E (homSigns s s') = stdForm E s' ⊗ₖ (stdForm E s)ᵀ := by
   simp [stdForm, diagonal_kronecker_diagonal, Pi.mul_def]
 
+open UnitaryGroups.G in
 /-- The homomorphism from G(s) × G(s′) to the adelic unitary group of the product signs sending
 (g, h) to x ↦ hxg⁻¹ on n′ × n matrices. -/
-def G.onHom : G E s × G E s' →* G E (homSigns s s') :=
+def _root_.UnitaryGroups.G.onHom : G E s × G E s' →* G E (homSigns s s') :=
   toUnitary.symm.toMonoidHom.comp
     ((U.kroneckerHom stdForm_mul_self stdForm_homSigns).comp
       (toUnitary.toMonoidHom.prodMap toUnitary.toMonoidHom))
 
 end
 
+open UnitaryGroups.Space in
 /-- The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column): its Gram matrix is
 the Kronecker product `J_T ⊗ (J_S⁻¹)ᵀ`, its point is `x_T ⊗ (x_S⁻¹)ᵀ` (with inverse
 `x_T⁻¹ ⊗ x_Sᵀ`), and the coordinate `(i, j)` has the sign `s' i * s j`. -/
 @[simps -isSimp J]
-def Space.hom : Space E (n' × n) (homSigns s s') where
+def _root_.UnitaryGroups.Space.hom : Space E (n' × n) (homSigns s s') where
   J := T.J ⊗ₖ S.J⁻¹ᵀ
   x :=
     { val := T.x ⊗ₖ S.x⁻¹.1ᵀ
@@ -138,10 +149,11 @@ idele. -/
 lemma WeilData.upsilonU1_apply (u : unitary (𝔸 E)) :
     upsilonU1.val u = υ.val (Unitary.toUnits u) := rfl
 
+open ClassField.AutChar in
 /-- The Hecke character `x ↦ a (x / x̄) * υ x ^ (-k)` of `E`, for a character `a` of `[U(1)]` and a
 natural number `k`: the base change `a.baseChange` divided by the `k`-th power of the splitting
 character `υ`. It is the character attached to a space of rank `k` in a dual pair. -/
-def AutChar.spaceChar (k : ℕ) : HeckeChar E := a.baseChange * υ⁻¹ ^ k
+def _root_.ClassField.AutChar.spaceChar (k : ℕ) : HeckeChar E := a.baseChange * υ⁻¹ ^ k
 
 /-- For a character a of [U(1)] and a finite index set of size n, the character a·υ^⌊n/2⌋ of [U(1)],
 where υ is restricted to the norm-one ideles (`upsilonU1`). -/
@@ -150,7 +162,7 @@ def rankTwist (n : Type*) [Fintype n] : AutChar E := a * upsilonU1 ^ (Fintype.ca
 /-- The standard character of a space with signs s: the character υ^{n₋} of [U(1)], where υ is
 restricted to the norm-one ideles (`upsilonU1`) and n₋ is the number of signs −1. Its Hecke
 character `spaceChar` at the rank n₊ + n₋ of the space is υ^{−(n₊ − n₋)}, the power of υ by minus
-the signature (`New.AutChar.spaceChar_stdChar`). -/
+the signature (`ClassField.AutChar.spaceChar_stdChar`). -/
 def stdChar {n : Type*} [Fintype n] (s : n → ℤˣ) : AutChar E := upsilonU1 ^ Exchange.negCount s
 
 /-- The standard character of the negated space is the inverse of the standard character times
@@ -181,7 +193,7 @@ end PairDefs
 /-!
 ## Moduli prime to their conjugates and data modulo an ideal
 
-* `New.Modulus.liftFn`: a function of vectors modulo `𝔪` read on finite adelic vectors.
+* `NumberFields.Modulus.liftFn`: a function of vectors modulo `𝔪` read on finite adelic vectors.
 -/
 
 section ModulusKernel
@@ -193,7 +205,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E] {n n' : Type} [Fintype n]
 
 /-- The datum v ⊗ Ψ ⊗ vac on Hom(S,T), for a vector v of the real Heisenberg model of Hom(S,T) and
 a function Ψ on matrices modulo 𝔪: its real part is v, the lift of Ψ is put in at the places
-dividing 𝔪 by `New.Space.schrodingerOp` (the operator attached to a function of finite adelic
+dividing 𝔪 by `UnitaryGroups.Space.schrodingerOp` (the operator attached to a function of finite adelic
 vectors), and it is the vacuum elsewhere. -/
 def modDatum (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     (v : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E (homSigns s s')))) :
@@ -210,15 +222,15 @@ def modKernel (a b : AutChar E) (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.Residu
   fun g h ↦
     pairTheta S T a b (modDatum S T 𝔪 Ψ (Fock.polyVector (realSigns E (homSigns s s')) P)) (g, h)
 
-/-- The theta kernel θ^{S,T}[Ψ, P]: the kernel `New.modKernel` of a function Ψ on n′ × n matrices
-modulo 𝔪 and a polynomial P, for the standard characters (`New.stdChar`) of S and T. -/
+/-- The theta kernel θ^{S,T}[Ψ, P]: the kernel `Weil.modKernel` of a function Ψ on n′ × n matrices
+modulo 𝔪 and a polynomial P, for the standard characters (`Weil.stdChar`) of S and T. -/
 abbrev stdKernel (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) : G E s → G E s' → ℂ :=
   modKernel S T (stdChar s) (stdChar s') 𝔪 Ψ P
 
 end ModulusKernel
 
-end New
+end Weil
 
 /-!
 ## Lifts of functions modulo an ideal and the primitive character
@@ -226,11 +238,14 @@ end New
 For a modulus `𝔪`, a function `Ψ` on `n → 𝔪.ResidueRing` has a lift `𝔪.liftFn Ψ` to finite adelic
 vectors.
 
-* `New.Modulus.isSchwartzBruhat_liftFn`: the lift is Schwartz–Bruhat above `𝔪.places`
-  (`New.IsSchwartzBruhat`).
+* `NumberFields.Modulus.isSchwartzBruhat_liftFn`: the lift is Schwartz–Bruhat above `𝔪.places`
+  (`Weil.IsSchwartzBruhat`).
 -/
 
-namespace New.Modulus
+namespace Weil
+end Weil
+namespace NumberFields.Modulus
+open Weil
 
 open NumberField Finset RingHom MeasureTheory Ideal Quotient Function Space stdLattice
 
@@ -425,7 +440,7 @@ the conjugate of the part of `t⁻¹ u b` at the places dividing `𝔪`, where `
 operator `V.schrodingerOp` attached to the lift of the point mass at `a` sends `f` to the mean over
 `b` of `ψ′(-a ⬝ b)` times the translate of `V.projOn 𝔪.places f` by the finite Heisenberg operator
 `V.finHeisenbergOp (y b)`, which equals `V.ϱ (finVec (y b))` because `y b` has norm zero. Here ψ′ is
-`New.Modulus.primAddChar`, and `V.projOn 𝔪.places f` is the mean of `f` over integral translations
+`NumberFields.Modulus.primAddChar`, and `V.projOn 𝔪.places f` is the mean of `f` over integral translations
 at those places and their conjugates. -/
 lemma schrodingerOp_single_eq_mean_translate_projOn {s : n → ℤˣ} (V : Space E n s) (f : 𝒮 V)
     (a : n → 𝔪.ResidueRing) {u : (n → 𝔪.ResidueRing) → n → Ô E}
@@ -456,12 +471,14 @@ lemma schrodingerOp_single_eq_mean_translate_projOn {s : n → ℤˣ} (V : Space
   simp only [h_inv, map_smul, map_sum, _root_.smul_apply,
     _root_.sum_apply, h_term]
 
-end New.Modulus
+end NumberFields.Modulus
+namespace Weil
+end Weil
 
 /-!
 ## Kronecker products of rational matrices in the coordinates of Hom(V,T)
 
-`New.Space.hom_point_inv_mul_kronecker` reads a Kronecker product A ⊗ Bᵀ of rational matrices in the
+`UnitaryGroups.Space.hom_point_inv_mul_kronecker` reads a Kronecker product A ⊗ Bᵀ of rational matrices in the
 adelic coordinates of Hom(V,T): it is (x_T⁻¹A) ⊗ (Bx_V)ᵀ, x_V and x_T being the points of V and T.
 -/
 
@@ -469,7 +486,10 @@ section PairRationalMaps
 
 open Matrix Kronecker
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 variable {E : Type*} [Field E] [CMType E]
 
@@ -489,7 +509,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E 
 /-- The Gram matrix of a hermitian space is invertible. -/
 noncomputable instance : Invertible V.J := V.isUnit_J.invertible
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 end PairRationalMaps
 

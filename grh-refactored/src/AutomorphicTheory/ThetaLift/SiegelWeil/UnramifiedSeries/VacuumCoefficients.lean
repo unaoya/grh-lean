@@ -8,23 +8,23 @@ public import AutomorphicTheory.ThetaLift.SiegelWeil.LatticeNeighbours.Neighbour
 /-!
 # Vacuum coefficients, coset representatives and the weight of steps through neighbours
 
-This file defines the coefficients of the vacuum `New.SiegelWeil.vacuumCoeff`, the representatives
-`New.SiegelWeil.cosetRep` of the cosets of `localLevel n A` and the series
-`New.SiegelWeil.rallisSeries`. It shows that the coefficients and the cosets are multiplicative over
-two sets of places with disjoint supports. It bounds sums along a walk (`New.tsum_le_of_walk`) and
+This file defines the coefficients of the vacuum `ThetaLift.SiegelWeil.vacuumCoeff`, the representatives
+`ThetaLift.SiegelWeil.cosetRep` of the cosets of `localLevel n A` and the series
+`ThetaLift.SiegelWeil.rallisSeries`. It shows that the coefficients and the cosets are multiplicative over
+two sets of places with disjoint supports. It bounds sums along a walk (`ThetaLift.tsum_le_of_walk`) and
 shows that every residue field has at least four elements if `E` contains a primitive root of unity
-of order `5040` (`New.FinPlace.four_le_q`). It defines the weight `New.SiegelWeil.stepWeight` of the
+of order `5040` (`NumberFields.FinPlace.four_le_q`). It defines the weight `ThetaLift.SiegelWeil.stepWeight` of the
 steps at a place to a neighbouring lattice and bounds it for `2 * card n < M`. If these weights over
 `A` and its conjugate add up to at most `1 / 3`, it bounds the sum of the moduli of the coefficients
-(`New.SiegelWeil.tsum_ofReal_norm_vacuumCoeff_le`).
+(`ThetaLift.SiegelWeil.tsum_ofReal_norm_vacuumCoeff_le`).
 
 ## Main definitions and results
 
-* `New.SiegelWeil.vacuumCoeff`, `New.SiegelWeil.cosetRep`, `New.SiegelWeil.rallisSeries`: the
+* `ThetaLift.SiegelWeil.vacuumCoeff`, `ThetaLift.SiegelWeil.cosetRep`, `ThetaLift.SiegelWeil.rallisSeries`: the
   coefficients, the representatives of the cosets and the series.
-* `New.SiegelWeil.stepWeight`: the number `stepWeight n M w`, with the bounds
-  `New.SiegelWeil.tsum_stepWeight_conjClosure_singleton_le` and
-  `New.SiegelWeil.summable_stepWeight`.
+* `ThetaLift.SiegelWeil.stepWeight`: the number `stepWeight n M w`, with the bounds
+  `ThetaLift.SiegelWeil.tsum_stepWeight_conjClosure_singleton_le` and
+  `ThetaLift.SiegelWeil.summable_stepWeight`.
 
 Notions from other files:
 * `localLevel n A`: the points of `Gf E n` integral at the places of `A`; `stdLevel E n`: the points
@@ -45,11 +45,21 @@ Notions from other files:
 Known; see `AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.RallisSeries` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace ClassField.AutChar
+end ClassField.AutChar
+namespace ClassField.AutChar.HasWeight
+end ClassField.AutChar.HasWeight
+namespace NumberFields.FinPlace
+end NumberFields.FinPlace
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open Matrix MeasureTheory Fintype Space Gf G WeilData NumberField Rows
 
@@ -75,7 +85,7 @@ lemma finMultiplier_mul_of_forall_atPlace_eq_one_or {g g' : Gf E n}
 
 /-- The number `(b(det g) * finMultiplier g ^ M)⁻¹` for a finite point `g`. For `M` the rank of
 the second hermitian space of a pair it is the factor by which `g` changes the matrix coefficient
-of a vacuum (`New.SiegelWeil.weilMatrixCoeff_mul`). -/
+of a vacuum (`ThetaLift.SiegelWeil.weilMatrixCoeff_mul`). -/
 def vacuumCoeff (M : ℕ) (b : AutChar E) (g : Gf E n) : ℂ :=
   (b.val (detFin 1 g) * finMultiplier g ^ M)⁻¹
 
@@ -108,11 +118,12 @@ def IsUnramifiedOn (b : AutChar E) (n : Type) [Fintype n] [DecidableEq n]
     (A : Set (FinPlace E)) : Prop :=
   ∀ k ∈ stdLevel E n ⊓ supportedOn n A, b.val (detFin 1 k) = 1
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 omit [WeilData E] in
 /-- If `b` has weight `γ` at the infinite places and a tame part `ψ` (the characters of the residue
 fields through which `b` acts on integral units) that is trivial at `A` and its conjugate, then
 `b ∘ det` is trivial on the integral finite points supported there. -/
-lemma _root_.New.AutChar.HasWeight.isUnramifiedOn {γ : InfinitePlace E → ℤ}
+lemma _root_.ClassField.AutChar.HasWeight.isUnramifiedOn {γ : InfinitePlace E → ℤ}
     {ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ} (hb : b.HasWeight γ ψ)
     (hψ : ∀ w ∈ A.conjClosure, ψ w = 1) : IsUnramifiedOn b n A :=
   fun _k hk ↦ hb.apply_det_eq_one_of_supportedOn hψ hk
@@ -219,7 +230,7 @@ open scoped ENNReal in
 its height and satisfies `f x ≤ c σ * f (step σ x)`, and that each step is injective. Then the sum
 of `f` over the points of height below `N + 1` is at most `f x₀` plus `∑ c` times the sum over the
 points of height below `N`. -/
-lemma _root_.New.tsum_ite_lt_succ_le_of_walk {X Step : Type*} {f : X → ℝ≥0∞}
+lemma _root_.ThetaLift.tsum_ite_lt_succ_le_of_walk {X Step : Type*} {f : X → ℝ≥0∞}
     {c : Step → ℝ≥0∞} {height : X → ℕ} {step : Step → X → X} {x₀ : X}
     (h_inj : ∀ σ : Step, Function.Injective (step σ))
     (h_step : ∀ x : X, x ≠ x₀ →
@@ -259,7 +270,7 @@ open scoped ENNReal in
 /-- Summation along a walk. Suppose that each point `x ≠ x₀` has a step `σ` that lowers its height
 and satisfies `f x ≤ c σ * f (step σ x)`, and that each step is injective. Then `∑ f ≤ B` for
 every `B` with `f x₀ + (∑ c) * B ≤ B`, such as `f x₀` times the geometric series of ratio `∑ c`. -/
-lemma _root_.New.tsum_le_of_walk {X Step : Type*} {f : X → ℝ≥0∞} {c : Step → ℝ≥0∞}
+lemma _root_.ThetaLift.tsum_le_of_walk {X Step : Type*} {f : X → ℝ≥0∞} {c : Step → ℝ≥0∞}
     {height : X → ℕ} {step : Step → X → X} {x₀ : X} {B : ℝ≥0∞}
     (h_inj : ∀ σ : Step, Function.Injective (step σ))
     (h_step : ∀ x : X, x ≠ x₀ →
@@ -379,11 +390,12 @@ end Union
 
 /-! ### The number of steps at a place -/
 
+open NumberFields.FinPlace in
 omit [CMType E] [WeilData E] in
 /-- If the CM field `E` contains a primitive root of unity of order `5040`, hence the third and
 fourth roots of unity, the order `w.q` of the residue field at a finite place `w` is at least
 `4`. -/
-lemma _root_.New.FinPlace.four_le_q [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E]
+lemma _root_.NumberFields.FinPlace.four_le_q [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E]
     (w : FinPlace E) : 4 ≤ w.q := by
   -- The polynomial `1 + X + X ^ 2` has no root in the field with two elements, and `1 + X ^ 2` has
   -- none in the field with three elements; both have a root in the integers of `E`.
@@ -665,6 +677,6 @@ lemma tsum_ofReal_norm_vacuumCoeff_le (M : ℕ) (b : AutChar E)
     grw [hA, h_arith]
   exact tsum_le_of_walk (fun σ ↦ MulAction.injective (ρ σ)) h_descent h_bound
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil
 
 end

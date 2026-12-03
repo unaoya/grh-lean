@@ -6,37 +6,37 @@ public import AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence
 /-!
 # Rapid decay of theta kernels of unitary dual pairs under support conditions
 
-This file proves that the theta kernel `New.pairTheta` of the dual pair U(S) × U(T), acting on
-data on Hom(S, T) through `New.pairWeil`, decays rapidly under support conditions on the finite
+This file proves that the theta kernel `Weil.pairTheta` of the dual pair U(S) × U(T), acting on
+data on Hom(S, T) through `Weil.pairWeil`, decays rapidly under support conditions on the finite
 datum `Ψ`. The kernel is `(g, h) ↦ θ (ω (g, h) φ)`, with `g` in the adelic group of `S` and `h` in
 that of `T`. At a point of large height the proof uses short pairs of rational matrices
-(`New.IsShortPair`) and the rational maps of rank one `dᵢ ⟨cⱼ, ·⟩` that they span.
-`New.modDatum S T 𝔪 Ψ v` is the datum `v ⊗ Ψ ⊗ vac` on `Hom(S, T)`, where `Ψ` is a function on
-matrices modulo an ideal `𝔪` prime to its conjugate (`New.Modulus`), and `New.pairTheta` is its
+(`Weil.IsShortPair`) and the rational maps of rank one `dᵢ ⟨cⱼ, ·⟩` that they span.
+`Weil.modDatum S T 𝔪 Ψ v` is the datum `v ⊗ Ψ ⊗ vac` on `Hom(S, T)`, where `Ψ` is a function on
+matrices modulo an ideal `𝔪` prime to its conjugate (`NumberFields.Modulus`), and `Weil.pairTheta` is its
 theta kernel on `U(S) × U(T)`.
 
 ## Main definitions and results
 
-* `New.pairThetaTargetDecay_spec`: rapid decay of the theta kernel on U(T) when Ψ is supported on
+* `Weil.pairThetaTargetDecay_spec`: rapid decay of the theta kernel on U(T) when Ψ is supported on
   surjective maps.
-* `New.pairTheta_decay_of_injective`: rapid decay of the theta kernel on U(S) when Ψ is supported on
+* `Weil.pairTheta_decay_of_injective`: rapid decay of the theta kernel on U(S) when Ψ is supported on
   injective maps.
-* `New.pairTheta_modDatum_decay`: suppose some place divides `𝔪` and `Ψ` is supported on left
+* `Weil.pairTheta_modDatum_decay`: suppose some place divides `𝔪` and `Ψ` is supported on left
   invertible matrices. Then the kernel decays rapidly in the height of `g`, with polynomial growth
   in the height of `h`.
 
 Notions from other files:
-* `New.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+* `UnitaryGroups.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
   diag(s) at the infinite places and 1 at the finite places; Γ = x⁻¹U(J)(E)x.
-* `New.Space.IsAutomorphic`, `New.Space.IsRapid`: a function F is automorphic if it is continuous,
+* `UnitaryGroups.Space.IsAutomorphic`, `UnitaryGroups.Space.IsRapid`: a function F is automorphic if it is continuous,
   left Γ-invariant and right invariant under an open subgroup of G_f; it is rapid if |F(g)|·ht(g)^B
-  is bounded for every B, and moderate (`New.Space.IsModerate`) if |F(g)| ≤ C·ht(g)^A for some C and
+  is bounded for every B, and moderate (`UnitaryGroups.Space.IsModerate`) if |F(g)| ≤ C·ht(g)^A for some C and
   A.
-* `New.Modulus.liftFn`: A function Ψ of vectors modulo 𝔪 read on finite adelic vectors x: Ψ of the
+* `NumberFields.Modulus.liftFn`: A function Ψ of vectors modulo 𝔪 read on finite adelic vectors x: Ψ of the
   reduction of the components of x at the places dividing 𝔪 if these are integral, else 0.
-* `New.Space.coordMatrix` (in `AutomorphicTheory.Weil.DualPair.ShortIsotropicVectors`): the coordinates
+* `UnitaryGroups.Space.coordMatrix` (in `AutomorphicTheory.Weil.DualPair.ShortIsotropicVectors`): the coordinates
   `g⁻¹ x⁻¹ c` at an adelic point `g` of a matrix `c` over `E`.
-* `New.Space.adelicPoints` (in `AutomorphicTheory.Weil.DualPair.ShortIsotropicVectors`): the span over the
+* `UnitaryGroups.Space.adelicPoints` (in `AutomorphicTheory.Weil.DualPair.ShortIsotropicVectors`): the span over the
   adeles of the adelic vectors of the elements of a subspace `Z` of `V`.
 
 ## Relation to the literature
@@ -50,13 +50,20 @@ for decay, Kudla, Rallis, A regularized Siegel-Weil formula: the first term iden
 (1994).
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace Weil.Rows
+end Weil.Rows
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 section KernelDecay
 
@@ -73,10 +80,11 @@ variable [WeilData E] [Fintype q] {S T}
 
 /-! ### Short pairs -/
 
+open UnitaryGroups.Space in
 /-- The matrix of the map `z ↦ d z cᴴ S.J` on matrices written as vectors. Its columns are the
 rational maps `dᵢ ⟨cⱼ, ·⟩`, where `dᵢ` and `cⱼ` are the columns of `d` and `c` and `⟨·, ·⟩` is the
 form of `S`. -/
-noncomputable abbrev Space.rankOneMaps (S : Space E n s) (d : Matrix n' p E) (c : Matrix n q E) :
+noncomputable abbrev _root_.UnitaryGroups.Space.rankOneMaps (S : Space E n s) (d : Matrix n' p E) (c : Matrix n q E) :
     Matrix (n' × n) (p × q) E :=
   d ⊗ₖ (cᴴ * S.J)ᵀ
 
@@ -115,16 +123,18 @@ section ShortPair
 variable {S : Space E n s} {T : Space E n' s'} {g : G E s} {h : G E s'} {d : Matrix n' p E}
   {c : Matrix n q E}
 
+open UnitaryGroups.Space in
 omit [WeilData E] [Fintype q] in
 /-- The coordinates at `g` of a column of `c` form the column of `Space.coordMatrix`. -/
-lemma Space.move_vecAtPoint_col (j : q) :
+lemma _root_.UnitaryGroups.Space.move_vecAtPoint_col (j : q) :
     (S.move g).vecAtPoint (c.col j) = (S.coordMatrix g c).col j :=
   S.vecAtPoint_move g (c.col j)
 
+open UnitaryGroups.Space in
 omit [WeilData E] in
 /-- The adelic points of the span of the columns of `c` are the vectors `g c' w`, where `c'` is the
 matrix of coordinates of `c` at `g` (`Space.coordMatrix`) and `w` is an adelic vector. -/
-lemma Space.mem_adelicPoints_span_col_iff (g : G E s) (u : n → 𝔸 E) :
+lemma _root_.UnitaryGroups.Space.mem_adelicPoints_span_col_iff (g : G E s) (u : n → 𝔸 E) :
     u ∈ S.adelicPoints (Submodule.span E (Set.range c.col)) ↔
       ∃ w : q → 𝔸 E, g.adeleMatrix *ᵥ S.coordMatrix g c *ᵥ w = u := by
   have h_sum (w : q → 𝔸 E) :
@@ -526,12 +536,14 @@ section
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] (𝔪 : Modulus E)
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- For a place w dividing 𝔪, the reduction map from O_E/𝔪 to the residue field at w. -/
 noncomputable def Rows.modulusResidue {w : FinPlace E} (h : w ∈ 𝔪.places) :
     𝔪.ResidueRing →+* ResField w :=
   Ideal.Quotient.lift 𝔪.ideal (algebraMap (𝓞 E) (ResField w)) fun _ hx ↦
     algebraMap_ResField_eq_zero.2 (h hx)
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 @[simp]
 lemma Rows.modulusResidue_reduction {w : FinPlace E} (h : w ∈ 𝔪.places) (x : Ô E) :
     modulusResidue 𝔪 h (𝔪.reduction x) = reduceAt w x :=
@@ -542,6 +554,7 @@ end
 variable {E n n' : Type} [Field E] [CMType E] {𝔪 : Modulus E} [Fintype n] [DecidableEq n]
   [Fintype n'] [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s')
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 omit [DecidableEq n'] in
 /-- Suppose Ψ(y) ≠ 0 forces the matrix of entries of y arranged by e to have a left inverse
 modulo 𝔪. Then wherever the adelic lift of Ψ is nonzero, the matrix so arranged is primitive
@@ -574,8 +587,9 @@ lemma Rows.isPrimitiveMatrix_of_liftFn_ne_zero {ι : Type*} {Ψ : (ι → 𝔪.R
     by simp [IsIntMatrix], ?_⟩
   rw [← hY_coe, ← Matrix.map_mul, Matrix.mul_assoc, hU, Matrix.map_one _ (map_zero _) (map_one _)]
 
+open UnitaryGroups.Space in
 /-- The height on the orthogonal sum of `S` and `T` is at most the product of the heights. -/
-lemma Space.height_sum_le (g : G E s) (h : G E s') :
+lemma _root_.UnitaryGroups.Space.height_sum_le (g : G E s) (h : G E s') :
     (S.sum T).height (G.sum (g, h)) ≤ S.height g * T.height h := by
   simp [height, field, firstMinimum_pos, inf_le_firstMinimum_sum.trans']
 
@@ -655,6 +669,6 @@ lemma modDatumTargetDecay_spec (a b : AutChar E) {Ψ : Matrix n' n 𝔪.ResidueR
 
 end ModularDataDecay
 
-end New
+end Weil
 
 end

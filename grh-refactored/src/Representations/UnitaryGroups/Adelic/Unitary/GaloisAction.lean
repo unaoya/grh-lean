@@ -5,9 +5,11 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 
 /-! # Galois action on the finite adelic unitary group -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField
 
@@ -17,4 +19,4 @@ variable {E E' : Type*} [Field E] [NumberField E] [Field E'] [NumberField E']
 /-- The action of σ in Gal(E'/E) on the finite adelic unitary group over E', entry by entry. -/
 noncomputable abbrev galoisGf : Gf E' n →* Gf E' n := U.mapEnd (adeleMap_star σ)
 
-end New
+end UnitaryGroups

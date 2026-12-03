@@ -14,6 +14,8 @@ The column counts also use the initial rank `k`, the block length `t` and the lo
 Source: undetermined.
 -/
 
+open MatrixAlgebra SchurModule
+
 @[expose] public section
 
 namespace New

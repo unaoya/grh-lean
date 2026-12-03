@@ -6,40 +6,40 @@ public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
 /-!
 # Integral series rings 𝔬[[T]], congruence parts of power series, a functional equation
 
-Let `𝔬` (`New.valRingCp p`) be the valuation ring of `ℂ_[p]`, and let `𝔬[[X]]` be the range of the
-inclusion `New.seriesToCp` into `ℂ_[p]⟦X⟧`. For a series `T = X + ⋯`, the file studies the ring
+Let `𝔬` (`NumberFields.valRingCp p`) be the valuation ring of `ℂ_[p]`, and let `𝔬[[X]]` be the range of the
+inclusion `FormalSeries.seriesToCp` into `ℂ_[p]⟦X⟧`. For a series `T = X + ⋯`, the file studies the ring
 `𝔬[[T]]` of integral series in `T`. For the coordinate `y` of a CM curve, it shows that `𝔬[[y]]`
 contains `x` and is stable under `d/dz`. It then treats the part of a series in the degrees of one
 class mod `m`, and the integrality of the solutions of a functional equation `Y(π z) = π G(Y)`.
 
 ## Main definitions and results
 
-* `New.IsSeriesGenerator A T`: the series `T = X + ⋯` generates `A`, that is, `A = 𝔬[[T]]`. Such a
+* `ThetaFunction.IsSeriesGenerator A T`: the series `T = X + ⋯` generates `A`, that is, `A = 𝔬[[T]]`. Such a
   ring is closed under integral scalars. It is closed under `f ↦ f(a X)` when it contains `T(a X)`.
   Its elements whose constant term has norm `1` are invertible. Any series `f = X + ⋯` in `A`
-  generates it too (`New.IsSeriesGenerator.of_mem`).
-* `New.CMLattice.integralSeriesRing C`: the ring `𝔬[[y]]`. Here `y` (`New.CMLattice.translatedY`)
-  and `x` (`New.CMLattice.translatedX`) are the coordinates of the CM curve `y² + a₁ x y = x³ + x`.
-  `New.taylorVia ιₚ f` is the Taylor series of `f` at `0` with the p-adic place `ιₚ : ℂ →+* ℂ_[p]`
+  generates it too (`ThetaFunction.IsSeriesGenerator.of_mem`).
+* `ThetaFunction.CMLattice.integralSeriesRing C`: the ring `𝔬[[y]]`. Here `y` (`ThetaFunction.CMLattice.translatedY`)
+  and `x` (`ThetaFunction.CMLattice.translatedX`) are the coordinates of the CM curve `y² + a₁ x y = x³ + x`.
+  `ThetaFunction.taylorVia ιₚ f` is the Taylor series of `f` at `0` with the p-adic place `ιₚ : ℂ →+* ℂ_[p]`
   applied to the coefficients.
-* `New.CMLattice.taylorVia_translatedX_mem_integralSeriesRing`,
-  `New.CMLattice.derivative_mem_integralSeriesRing`: `𝔬[[y]]` contains `x` and is stable under
+* `ThetaFunction.CMLattice.taylorVia_translatedX_mem_integralSeriesRing`,
+  `ThetaFunction.CMLattice.derivative_mem_integralSeriesRing`: `𝔬[[y]]` contains `x` and is stable under
   `d/dz`.
-* `New.congruencePart_eq_sum`: for `m ≠ 0`, the part of a series in the degrees of one class mod `m`
-  is a mean over the `m`-th roots of unity; `New.congruencePart_subst`: taking it commutes with the
+* `ThetaFunction.congruencePart_eq_sum`: for `m ≠ 0`, the part of a series in the degrees of one class mod `m`
+  is a mean over the `m`-th roots of unity; `ThetaFunction.congruencePart_subst`: taking it commutes with the
   substitution of a series `T` with `T(0) = 0` that has only degrees `≡ 1` mod `m`.
-* `New.C_dvd_integralCoefficients_sub_pow_sub_X`: for `0 < |π| < 1`, `q > 1` and `E` integral of order at
+* `ThetaFunction.C_dvd_integralCoefficients_sub_pow_sub_X`: for `0 < |π| < 1`, `q > 1` and `E` integral of order at
   least two, a solution `Y = z + ⋯` of `Y(π z) / π = Y - Y ^ q + π E(Y)` is integral, by induction
-  on the degree (`New.mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow`), and `Y - Y ^ q ≡ z` modulo
-  `π` (`New.C_dvd_sub_pow_sub_X_of_rescale_eq`).
-* `New.dvd_coeff_sub_of_C_dvd_sub_pow_sub_X`: let `π` be a non-unit dividing `p` and `q > 1` a power
+  on the degree (`ThetaFunction.mem_range_seriesToCp_of_rescale_eq_X_sub_X_pow`), and `Y - Y ^ q ≡ z` modulo
+  `π` (`ThetaFunction.C_dvd_sub_pow_sub_X_of_rescale_eq`).
+* `ThetaFunction.dvd_coeff_sub_of_C_dvd_sub_pow_sub_X`: let `π` be a non-unit dividing `p` and `q > 1` a power
   of `p`. If `Y(0) = 0` and `Y - Y ^ q ≡ z` modulo `π`, then `Y ≡ ∑ z ^ q ^ j` modulo `π`.
 
 Notions from other files:
-* `New.CMLattice d`: a lattice `Λ` stable under the integers of `ℚ(√-d)`, with a point `t` of order
+* `ThetaFunction.CMLattice d`: a lattice `Λ` stable under the integers of `ℚ(√-d)`, with a point `t` of order
   two modulo `Λ` such that `ω t`, `ω̄ t ∉ Λ` for `ω = (1 + √-d) / 2`, scaled so that `℘''(t) = 2`,
   and a square root `a₁` of `12 ℘(t)`.
-* `New.PrimeSevenModEight d`: the number `d` is a prime congruent to `7` modulo `8`.
+* `NumberFields.PrimeSevenModEight d`: the number `d` is a prime congruent to `7` modulo `8`.
 
 ## Relation to the literature
 
@@ -52,13 +52,15 @@ the cubic.
 
 /-! ## Rings of integral series in a generating parameter -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section IntegralParameter
 
 open PowerSeries WithPiTopology
 
-namespace New
+namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -266,7 +268,7 @@ variable [PrimeSevenModEight d]
 omit [PadicPlace p] in
 /-- For `a` in the valuation ring `𝔬` of `ℂ_[p]`, the cubic `Y³ + (1 - a X) Y - X²` over `𝔬[[X]]`
 has a root without constant term, by Hensel's lemma. -/
-lemma _root_.New.exists_isRoot_cubic_constantCoeff_eq_zero (a : valRingCp p) :
+lemma _root_.ThetaFunction.exists_isRoot_cubic_constantCoeff_eq_zero (a : valRingCp p) :
     ∃ y : (valRingCp p)⟦X⟧,
       (⟨1, 0, 1 - .C a * X, -X * X⟩ : Cubic (valRingCp p)⟦X⟧).toPoly.IsRoot y ∧
       constantCoeff y = 0 := by
@@ -339,7 +341,7 @@ lemma derivative_mem_integralSeriesRing {f : ℂ_[p]⟦X⟧} (hf : f ∈ C.integ
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end IntegralParameter
 
@@ -349,7 +351,7 @@ section SeriesParts
 
 open PowerSeries Finset
 
-namespace New
+namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime] {m r n : ℕ} {f T : ℂ_[p]⟦X⟧}
 
@@ -672,6 +674,6 @@ lemma dvd_coeff_sub_of_C_dvd_sub_pow_sub_X {R : Type*} [CommRing R] {π : R} (h�
     coeff_eq_of_sub_pow_eq_X he (by simp [← coeff_zero_eq_constantCoeff_apply, hS₀]) h_map n
   rw [← hφ, map_sub, ← coeff_map, h_coeff, apply_ite φ, map_one, map_zero, sub_self]
 
-end New
+end ThetaFunction
 
 end SeriesParts

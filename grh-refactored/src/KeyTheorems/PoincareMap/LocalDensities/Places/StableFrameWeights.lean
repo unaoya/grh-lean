@@ -21,12 +21,14 @@ Source: new. Depth weights of frame vectors for the local densities of the Poinc
 shown for this proof.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ENNReal Sum Set Function FloorGroups Size Place TraceOne PlaceData
   HyperbolicBasis Finset

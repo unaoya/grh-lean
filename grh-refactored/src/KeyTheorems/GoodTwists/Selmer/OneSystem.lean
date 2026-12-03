@@ -24,9 +24,9 @@ other conditions are linear equations over `O[X]` for their values.
   point.
 
 Notions from other files:
-* `New.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
+* `Selmer.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
   unramified outside `S` and obey the relations `L`.
-* `New.obeying`, `New.mapRel`: a relation is a finitely supported `f : Γ →₀ Matrix n n O`; a
+* `NumberFields.obeying`, `NumberFields.mapRel`: a relation is a finitely supported `f : Γ →₀ Matrix n n O`; a
   function `c` obeys it if `∑ γ, f γ • c γ = 0`, and `mapRel e f` applies `e` to all entries of `f`.
 * `GoodTwists.Selmer.IsTiedPrimes p S₀ V W N P₀ J d`: a finite set `J` of primes that, with their
   conjugates, avoid `S₀`, and a first prime `P₀ ∈ J`. At `v ∈ J`, `(d v).1` holds a place, a
@@ -34,7 +34,7 @@ Notions from other files:
   the slope for the index `i : ι`. The Frobenius element of `P₀` lies in `W`, and where the slope
   for `i` is not zero, the condition `V i` holds at `φ` and at `(c φ c)⁻¹` for the complex
   conjugation `c`.
-* `New.QuotSpan a`, `GoodTwists.Selmer.reduceModPow p M ρ`: the ring `O / a`, and `ρ` modulo `p ^ M`.
+* `NumberFields.QuotSpan a`, `GoodTwists.Selmer.reduceModPow p M ρ`: the ring `O / a`, and `ρ` modulo `p ^ M`.
 
 ## Relation to the literature
 
@@ -44,14 +44,16 @@ shown for this proof.
 See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open IsDiscreteValuationRing Module MvPolynomial Matrix.Module
 

@@ -10,9 +10,10 @@ public import NumberTheory.ProductFormula.CoordinateMinors
 Source: new. Definitions and estimates set up for this proof.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 namespace ProductFormula
 

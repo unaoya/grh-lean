@@ -7,11 +7,17 @@ public import GaloisRepresentations.PadicHodge.PeriodRings.ComplexIntegers
 
 /-! # Elementary algebra for p-adic tests and Witt vectors -/
 
+open Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace PadicHodge.Period
+end PadicHodge.Period
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Period
+namespace PadicHodge.Period
+open NumberFields.Period
 
 open WittVector ZMod PadicInt
 
@@ -26,9 +32,10 @@ structure map. -/
 instance (priority := low) [Algebra A S] : Algebra (WittVector p A) (WittVector p S) :=
   (WittVector.map (algebraMap ..)).toAlgebra
 
-end New.Period
+end PadicHodge.Period
 
-namespace New.Variety
+namespace PadicHodge.Variety
+open Existence.Variety FormalSeries.Variety NumberFields.Variety
 
 open CategoryTheory CommAlgCat WittVector
 
@@ -45,20 +52,22 @@ def wittFunctor {k : Type} [CommRing k] (S : Type := WittVector p k) [CommRing S
     use map f.hom
     exact fun s ↦ WittVector.ext fun n ↦ f.hom.commutes' _
 
-end New.Variety
+end PadicHodge.Variety
 
 end
 
-namespace New.Variety
+namespace PadicHodge.Variety
+open Existence.Variety FormalSeries.Variety NumberFields.Variety
 
 /-- The field k has characteristic zero and comes with an embedding in Q̄_p, the algebraic
 closure of ℚ_p, for the fixed prime p. -/
 class EmbeddedInQpBar (p : outParam ℕ) (k : outParam Type) [Field k] extends ThePrime p,
   Algebra k (PadicAlgCl p), CharZero k
 
-end New.Variety
+end PadicHodge.Variety
 
-namespace New.Variety
+namespace PadicHodge.Variety
+open Existence.Variety FormalSeries.Variety NumberFields.Variety
 
 open PrimeSpectrum CategoryTheory TensorProduct Period Ideal Function Module LinearMap WittVector
   Flat AlgebraTensorModule LocallyConstant Nat ZMod IsSMulRegular AlgebraicGeometry.StructureSheaf
@@ -96,7 +105,7 @@ lemma exists_ringHom_of_locallyConstant :
   all_goals simp [← (toPiLocalization_injective S).eq_iff, funext_iff, hf]
 
 /-- Let f : S → S' be a ring map such that any two elements of S' become comparable for divisibility
-after the partition given by f(e), for an idempotent e of S (`New.Variety.IsComparableRing`). Then
+after the partition given by f(e), for an idempotent e of S (`FormalSeries.Variety.IsComparableRing`). Then
 pull-back of locally constant Λ-valued functions from Spec S to Spec S' is onto. -/
 lemma comapAddMonoidHom_surjective_of_isComparableRing (h_comparable : IsComparableRing f) :
     Surjective (comapAddMonoidHom (Z := Λ) ⟨PrimeSpectrum.comap f, continuous_comap f⟩) := by
@@ -117,16 +126,17 @@ def locConstAlg : CommRingCat ⥤ CommAlg (ZMod p) where
   map f := CommAlgCat.ofHom (comapₐ (ZMod p) ⟨_, continuous_comap f.hom⟩)
 
 /-- For every commutative ring A, the algebra of locally constant functions Spec A → ℤ/p
-(`New.Variety.locConstAlg`) is perfect. -/
+(`PadicHodge.Variety.locConstAlg`) is perfect. -/
 instance perfectRing_locConstAlg (A : CommRingCat) : PerfectRing (locConstAlg A) p := by
   -- Frobenius is the identity, by Fermat's little theorem at each point.
   have h_frob : (fun x : locConstAlg A ↦ x ^ p) = _root_.id :=
     funext fun x ↦ ext fun _ ↦ pow_card _
   exact ⟨by simpa only [h_frob] using bijective_id⟩
 
-end New.Variety
+end PadicHodge.Variety
 
-namespace New.Variety
+namespace PadicHodge.Variety
+open Existence.Variety FormalSeries.Variety NumberFields.Variety
 
 open CategoryTheory Functor CommAlgCat TensorProduct Ideal AdicCompletion Period WittVector
   Function Module LinearMap Nat Finset Additive
@@ -147,9 +157,10 @@ lemma exists_compatible_roots {S : Type} [CommRing S] [h : IsAbsIntegrallyClosed
     (Module.Baer.of_divisible _).extension_property_addMonoidHom _ Int.cast_injective _
   exact ⟨χ, by simpa using DFunLike.congr_fun hχ 1⟩
 
-end New.Variety
+end PadicHodge.Variety
 
-namespace New.Variety
+namespace PadicHodge.Variety
+open Existence.Variety FormalSeries.Variety NumberFields.Variety
 
 open Ideal
 
@@ -160,4 +171,4 @@ instance not_isUnit_p [Nontrivial S] [IsAdicComplete (span {(p : S)}) S] : Fact 
   -- if `p` is a unit, all its powers divide `0 - 1`, so `0 = 1` by separatedness
   ⟨fun h ↦ zero_ne_one (eq_of_forall_pow_dvd_sub (p : S) fun n ↦ (h.pow n).dvd)⟩
 
-end New.Variety
+end PadicHodge.Variety

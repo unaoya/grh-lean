@@ -62,18 +62,24 @@ public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 
 One estimate, `New.Fock.norm_fockInner_realHeisenbergOp_le`: for a homogeneous polynomial P and v =
 v_P in the Fock space, the coefficient ⟨v, ϱ(y)ω(σ)v⟩ decays faster than any power of |y|, with
-explicit constants and polynomial growth in ‖σ‖. Here ϱ = `New.Fock.realHeisenbergOp` is the
-Heisenberg action, ω = `New.Fock.realWeil` the Weil representation of U(ε), and v_P =
-`New.Fock.polyVector` ε P.
+explicit constants and polynomial growth in ‖σ‖. Here ϱ = `Weil.Fock.realHeisenbergOp` is the
+Heisenberg action, ω = `Weil.Fock.realWeil` the Weil representation of U(ε), and v_P =
+`Weil.Fock.polyVector` ε P.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Fock
+end New.Fock
 
 @[expose] public section
 
 section FockCoeffDecay
 
-open MeasureTheory Real Fintype MvPolynomial Matrix.Norms.L2Operator New.Heisenberg IsVacuum Rep
+open MeasureTheory Real Fintype MvPolynomial Matrix.Norms.L2Operator Weil.Heisenberg IsVacuum Rep
   WithLp
 
+open Analysis.Fock Weil.Fock in
 /-- For `σ` in `U(ε)` and vectors `x`, `y`, the points `x` and `σ x + y` cannot both be
 small: `|y|² ≤ 2 ‖σ‖² (|x|² + |σ x + y|²)`, with Euclidean norms and the ℓ² operator norm. -/
 lemma New.Fock.norm_sq_le_norm_sq_add_norm_mulVec_add_sq {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -87,6 +93,7 @@ lemma New.Fock.norm_sq_le_norm_sq_add_norm_mulVec_add_sq {ι : Type} [Fintype ι
     _ ≤ 2 * ((‖M‖ * ‖toLp 2 (M.mulVec x) + toLp 2 y‖) ^ 2 + (‖M‖ * ‖toLp 2 x‖) ^ 2) := add_sq_le
     _ = _ := by ring
 
+open Analysis.Fock Weil.Fock in
 /-- Let ι be nonempty, P a complex polynomial with P(cx) = c^d P(x) for real c, v = v_P its Fock
 vector (`polyVector`), σ in U(ε), and y ≠ 0 in ℂ^ι. For natural numbers A ≥ d + |ι| and n,
 |⟨v, ϱ(y)ω(σ)v⟩| ≤ (4(A + n))^n |y|^{−2n} ‖σ‖^{|ι| + 2n} ⟨v, v⟩.

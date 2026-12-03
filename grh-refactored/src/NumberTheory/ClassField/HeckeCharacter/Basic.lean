@@ -9,39 +9,41 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Hilbert90
 
 This file studies characters of the idele group and of the unitary group `U(1)` of a CM field `E`.
 Here `U(1)(𝔸)` is `unitary (𝔸 E)`, the group of adeles `u` with `u ū = 1`, and `(u : 𝔸 E).fst` and
-`(u : 𝔸 E).snd` are the archimedean and finite components of `u`. `New.integralU1 S` denotes the
+`(u : 𝔸 E).snd` are the archimedean and finite components of `u`. `ClassField.integralU1 S` denotes the
 points with integral finite part that are 1 modulo the places of a finite set `S`. `μ.HasWeight e ψ`
 says that `μ(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w)` for integral `u` and that `ψ_w = 1` for almost
 all `w`.
 
 ## Main definitions and results
 
-* `New.AutChar`: continuous unitary characters of `U(1)(𝔸) = {u | u ū = 1}` trivial on the elements
+* `ClassField.AutChar`: continuous unitary characters of `U(1)(𝔸) = {u | u ū = 1}` trivial on the elements
   that come from `E`.
-* `New.AdelicU1ClassGroup`, `New.finite_u1_classGroup`: the class group of level `S`, the quotient
-  of `U(1)(𝔸)` by the join of the rational points `New.rationalU1` and `New.integralU1 S`, is
+* `ClassField.AdelicU1ClassGroup`, `ClassField.finite_u1_classGroup`: the class group of level `S`, the quotient
+  of `U(1)(𝔸)` by the join of the rational points `ClassField.rationalU1` and `ClassField.integralU1 S`, is
   finite.
-* `New.AutChar.exists_hasWeight_of_prod_eq_one`: a character of weight `e` and tame part `ψ` exists
+* `ClassField.AutChar.exists_hasWeight_of_prod_eq_one`: a character of weight `e` and tame part `ψ` exists
   if the formula defining `μ.HasWeight e ψ` is trivial on the integers of `E` of norm one (these
-  integers are roots of unity, by `New.pow_torsionOrder_eq_one`).
-* `New.AutChar.tameChars`, `New.AutChar.exists_mem_tameChars`,
-  `New.AutChar.exists_classGroup_char_eq_of_hasWeight_zero`, `New.AutChar.finite_tameChars`: the
+  integers are roots of unity, by `ClassField.pow_torsionOrder_eq_one`).
+* `ClassField.AutChar.tameChars`, `ClassField.AutChar.exists_mem_tameChars`,
+  `ClassField.AutChar.exists_classGroup_char_eq_of_hasWeight_zero`, `ClassField.AutChar.finite_tameChars`: the
   characters of weight 0 and level `S` are those of the class group, and they are finitely many.
-* `New.AutChar.finite_setOf_hasWeight`: there are finitely many characters of a given weight and
+* `ClassField.AutChar.finite_setOf_hasWeight`: there are finitely many characters of a given weight and
   tame part.
-* `New.AutChar.HasWeight.conjChar`: for an automorphism σ of ℂ that permutes the embeddings of
+* `ClassField.AutChar.HasWeight.conjChar`: for an automorphism σ of ℂ that permutes the embeddings of
   the CM type, σ ∘ μ on points with archimedean component 1 extends to a character with permuted
   weight and tame part σ ∘ ψ.
 
 Notions from other files:
-* `New.𝔸`: The ring ℂ^f × 𝔸_f, one copy of ℂ for each infinite place of E times the ring `𝔸f E` of
+* `NumberFields.𝔸`: The ring ℂ^f × 𝔸_f, one copy of ℂ for each infinite place of E times the ring `𝔸f E` of
   finite adeles (whose units are the finite ideles): the adele ring of E when E is totally complex.
-* `New.Ô`: The ring of finite adeles of E that are integral at every finite place.
+* `NumberFields.Ô`: The ring of finite adeles of E that are integral at every finite place.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters` for sources.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -50,10 +52,10 @@ noncomputable section
 /-!
 ## Hecke characters and characters of U(1), with base change
 
-* `New.HeckeChar`: unitary Hecke characters, trivial on principal ideles.
+* `ClassField.HeckeChar`: unitary Hecke characters, trivial on principal ideles.
 -/
 
-namespace New
+namespace ClassField
 
 variable (E : Type*) [Field E] [CMType E]
   (G : Type*) [Monoid G] [TopologicalSpace G]
@@ -143,16 +145,16 @@ class AutChar.HasWeight (μ : AutChar E) (e : outParam (NumberField.InfinitePlac
       μ.val u = (∏ v : NumberField.InfinitePlace E, (u : 𝔸 E).fst v ^ e v) *
           ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, h⟩)
 
-end New
+end ClassField
 
 /-!
 ## Rational and integral points of U(1) and its class group
 
-* `New.integralU1`: the points with integral finite part that are 1 modulo each place of a finite
-  set S; an open subgroup (`New.isOpen_integralU1`).
-* `New.exists_snd_div_divStar_finIdeleIncl_eq_one`: by Hilbert 90, the finite part of every point is
+* `ClassField.integralU1`: the points with integral finite part that are 1 modulo each place of a finite
+  set S; an open subgroup (`ClassField.isOpen_integralU1`).
+* `ClassField.exists_snd_div_divStar_finIdeleIncl_eq_one`: by Hilbert 90, the finite part of every point is
   y / ȳ for a finite idele y.
-* `New.exists_eq_mul_star`, `New.divStar_surjective`: Hilbert 90 for a field with an involution,
+* `ClassField.exists_eq_mul_star`, `ClassField.divStar_surjective`: Hilbert 90 for a field with an involution,
   and for the ideles.
 -/
 
@@ -160,7 +162,7 @@ section CharacterLevels
 
 open NumberField IsCMField Subgroup QuotientGroup
 
-namespace New
+namespace ClassField
 
 variable {E : Type*} [Field E] [CMType E]
   (S : Finset (FinPlace E)) (u : unitary (𝔸 E))
@@ -322,7 +324,7 @@ abbrev AdelicU1ClassGroup {E : Type*} [Field E] [CMType E] (S : Finset (FinPlace
   unitary (𝔸 E) ⧸ rationalU1 ⊔ integralU1 S
 
 /-- Every class in the class group of `U(1)` of tame level `S`, the quotient of U(1)(𝔸) by the join
-of `New.rationalU1` and `New.integralU1 S`, is the class of `y / ȳ` for a finite idele `y`. -/
+of `ClassField.rationalU1` and `ClassField.integralU1 S`, is the class of `y / ȳ` for a finite idele `y`. -/
 lemma exists_mk_divStar_eq (q : unitary (𝔸 E) ⧸ rationalU1 ⊔ integralU1 S) :
     ∃ y : (𝔸f E)ˣ, (divStar (finIdeleIncl y) : unitary (𝔸 E) ⧸ rationalU1 ⊔ integralU1 S) = q := by
   -- By Hilbert 90, every `u` has the finite part of some `y / ȳ`.
@@ -347,14 +349,14 @@ instance finite_u1_classGroup : Finite (unitary (𝔸 E) ⧸ rationalU1 ⊔ inte
   obtain ⟨y, hy⟩ := exists_mk_divStar_eq S q
   exact ⟨y, hy⟩
 
-end New
+end ClassField
 
 end CharacterLevels
 
 /-!
 ## Characters of given weight and tame part
 
-* `New.AutChar.HasWeight.exists_pow_eq_prod`: a power of a value at a finite idele is algebraic,
+* `ClassField.AutChar.HasWeight.exists_pow_eq_prod`: a power of a value at a finite idele is algebraic,
   explicitly.
 -/
 
@@ -362,7 +364,7 @@ section CharacterExistence
 
 open NumberField Units QuotientGroup Unitary Subgroup Circle CStarRing Function
 
-namespace New
+namespace ClassField
 
 section
 
@@ -371,21 +373,21 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Elements of norm one -/
 
-/-- A point `u` of `U(1)(𝔸)` with integral finite part lies in `New.integralU1 ∅`. -/
+/-- A point `u` of `U(1)(𝔸)` with integral finite part lies in `ClassField.integralU1 ∅`. -/
 lemma mem_integralU1_empty_of_snd_mem_Ô {u : unitary (𝔸 E)} (h : (u : 𝔸 E).snd ∈ Ô E) :
     u ∈ integralU1 (∅ : Finset (FinPlace E)) := ⟨h, nofun⟩
 
-/-- The finite part of a point `u` of `New.integralU1 S` is integral. -/
+/-- The finite part of a point `u` of `ClassField.integralU1 S` is integral. -/
 lemma snd_mem_Ô_of_mem_integralU1 {S : Finset (FinPlace E)} {u : unitary (𝔸 E)}
     (hu : u ∈ integralU1 S) : (u : 𝔸 E).snd ∈ Ô E := hu.1
 
-/-- A point `u` of `New.integralU1 S` reduces to `1` modulo every place `w` of `S`. -/
+/-- A point `u` of `ClassField.integralU1 S` reduces to `1` modulo every place `w` of `S`. -/
 lemma reduceAt_eq_one_of_mem_integralU1 {S : Finset (FinPlace E)} {u : unitary (𝔸 E)}
     (hu : u ∈ integralU1 S) {w : FinPlace E} (hw : w ∈ S) :
     reduceAt w ⟨(u : 𝔸 E).snd, snd_mem_Ô_of_mem_integralU1 hu⟩ = 1 :=
   hu.2 w hw
 
-/-- The unit `New.reduceU1 w u` of the residue field at `w` is the reduction modulo `w` of the
+/-- The unit `ClassField.reduceU1 w u` of the residue field at `w` is the reduction modulo `w` of the
 finite part of `u`. -/
 lemma val_reduceU1 (w : FinPlace E) {u : unitary (𝔸 E)}
     (hu : u ∈ integralU1 (∅ : Finset (FinPlace E))) :
@@ -430,7 +432,7 @@ lemma pow_torsionOrder_eq_one (γ : unitary E) (h : IsIntegral ℤ (γ : E)) :
   exact congrArg (fun x : torsion E ↦ ((x.val : 𝓞 E) : E)) h_pow
 
 /-- If `ψ` is trivial outside `S`, the product of the `ψ_w(u mod w)` over all finite places is the
-finite product over `S`, with `u mod w` written as the unit `New.reduceU1 w u`. -/
+finite product over `S`, with `u mod w` written as the unit `ClassField.reduceU1 w u`. -/
 lemma finprod_tame_eq_prod_reduceU1 {ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ}
     (u : unitary (𝔸 E)) {S : Finset (FinPlace E)} (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (h : (u : 𝔸 E).snd ∈ Ô E) :
@@ -480,7 +482,7 @@ namespace AutChar
 
 /-- Let `ψ` be a family of residue characters, trivial outside the finite set `S` of places. If
 `f u = g u * ∏_w ψ_w(u mod w)` for all `u` with integral finite part, then `f u = g u` for `u` in
-`New.integralU1 S`. -/
+`ClassField.integralU1 S`. -/
 lemma eq_of_mem_integralU1 {f g : unitary (𝔸 E) → ℂ} (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1)
     (h_eq : ∀ (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).snd ∈ Ô E),
       f u = g u * ∏ᶠ w : FinPlace E, ψ w (reduceAt w ⟨(u : 𝔸 E).snd, hu⟩))
@@ -731,7 +733,7 @@ lemma ofTameResidueExtension_spec (χ : AdelicU1ClassGroup S →* ℂ)
 
 /-- Let `χ` be a complex character of the class group `U(1)(𝔸) / (rationalU1 ⊔ integralU1 S)` of
 level `S`. Its pullback to `U(1)(𝔸)` is a continuous unitary character of weight 0 whose tame part
-is trivial outside `S`. That is, some pair `(μ, ψ)` in `New.AutChar.tameChars S` has `μ u = χ ↑u`
+is trivial outside `S`. That is, some pair `(μ, ψ)` in `ClassField.AutChar.tameChars S` has `μ u = χ ↑u`
 for all `u`, where `↑u` is the class of `u`.
 The proof extends the character on the image of reduction to the product of residue groups.
 A supplied character of this product yields the lift `ofTameResidueExtension`. -/
@@ -760,7 +762,7 @@ lemma exists_mem_tameChars (χ : unitary (𝔸 E) ⧸ (rationalU1 ⊔ integralU1
 /-- Let `μ` be a character of `U(1)(𝔸)` of weight 0 whose tame part `ψ` is trivial outside a finite
 set `S` of finite places. Then `μ` is the pullback of a character `χ` of the class group
 `U(1)(𝔸) / (rationalU1 ⊔ integralU1 S)` of level `S`: `χ ↑u = μ u` for all `u`, where `↑u` is the
-class of `u`. This is the converse of `New.AutChar.exists_mem_tameChars`. -/
+class of `u`. This is the converse of `ClassField.AutChar.exists_mem_tameChars`. -/
 lemma exists_classGroup_char_eq_of_hasWeight_zero {S : Finset (FinPlace E)}
     {ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ} {μ : AutChar E} (hμ : μ.HasWeight 0 ψ)
     (hS : ∀ w : FinPlace E, w ∉ S → ψ w = 1) :
@@ -847,13 +849,13 @@ lemma HasWeight.exists_pow_eq_prod (h : μ.HasWeight e ψ) (hu : (u : 𝔸 E).fs
 
 end AutChar
 
-end New
+end ClassField
 
 end CharacterExistence
 
 /-! ## Galois conjugates of characters of U(1) -/
 
-namespace New.AutChar.HasWeight
+namespace ClassField.AutChar.HasWeight
 
 variable {E : Type*} [Field E] [CMType E]
   {μ : AutChar E} {e : NumberField.InfinitePlace E → ℤ}
@@ -925,6 +927,6 @@ lemma conjChar_spec (h : μ.HasWeight e ψ) {σ : ℂ ≃+* ℂ}
   change (∏ v, (u : 𝔸 E).fst (p v) ^ e v) * σ (μ.val u / ∏ v, (u : 𝔸 E).fst v ^ e v) = _
   simp [hu]
 
-end New.AutChar.HasWeight
+end ClassField.AutChar.HasWeight
 
 end

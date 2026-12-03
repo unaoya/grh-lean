@@ -11,34 +11,41 @@ factors through the Artin map. The proof uses Kummer theory when `K` contains th
 unity; otherwise it passes to a cyclic extension of `K` inside `K(μ_n)` and composes with the norm.
 
 `Γ` is the Galois group of `Ω/K`, where `Ω` is the fixed algebraic closure of `ℚ`.
-`New.idelesPowAt S n` is the group of finite ideles that are `n`-th powers at the places of `S`.
+`ClassField.idelesPowAt S n` is the group of finite ideles that are `n`-th powers at the places of `S`.
 
-* `New.artinMapLiftOfPrincipal`: the Galois character in the existence theorem.
-* `New.exists_kummer_chars`: Kummer characters, and the ideles killed by those of the `S`-units.
-* `New.index_pow_local_le`, `New.index_idelesPowAt_ne_zero_and_le`: bounds on the index of local
+* `ClassField.artinMapLiftOfPrincipal`: the Galois character in the existence theorem.
+* `ClassField.exists_kummer_chars`: Kummer characters, and the ideles killed by those of the `S`-units.
+* `ClassField.index_pow_local_le`, `ClassField.index_idelesPowAt_ne_zero_and_le`: bounds on the index of local
   `n`-th powers.
-* `New.QZChar.eq_zero_of_unramified_off`, `New.sum_ord_smul_frob_eq_zero`: consequences of the
-  product formula for `New.artinMap`.
-* `New.OddPart.exists_detecting_points_hom`: finitely many points of `Γ` that detect the characters
+* `ClassField.QZChar.eq_zero_of_unramified_off`, `ClassField.sum_ord_smul_frob_eq_zero`: consequences of the
+  product formula for `ClassField.artinMap`.
+* `ClassField.OddPart.exists_detecting_points_hom`: finitely many points of `Γ` that detect the characters
   killed by `m` and unramified off `S`.
 
 Notions from other files:
-* `New.artinMap`: the global Artin map from the finite ideles of `K` to the topological
+* `ClassField.artinMap`: the global Artin map from the finite ideles of `K` to the topological
   abelianisation of `Γ`.
-* `New.QZChar.abelianLift`: the homomorphism that a character χ of Γ induces on Γ^ab, with values in
+* `ClassField.QZChar.abelianLift`: the homomorphism that a character χ of Γ induces on Γ^ab, with values in
   ℚ/ℤ written multiplicatively.
-* `New.idelesUnitOff S`: the finite ideles whose components at the finite places outside `S` are
+* `NumberFields.idelesUnitOff S`: the finite ideles whose components at the finite places outside `S` are
   units.
-* `New.cyclotomicCharMod`: the cyclotomic character Γ → (ℤ/n)^×; it is trivial iff Γ fixes μ_n.
+* `NumberFields.cyclotomicCharMod`: the cyclotomic character Γ → (ℤ/n)^×; it is trivial iff Γ fixes μ_n.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.ClassField.Global.AlbertBrauerHasseNoether` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace NumberFields.IsPlaceOver
+end NumberFields.IsPlaceOver
+namespace ClassField.OddPart
+end ClassField.OddPart
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open NumberField QuotientGroup Subgroup Set QZChar Cohomology Function QZ DiscreteUnits NeZero
   Module Nat Pi Fact
@@ -72,7 +79,7 @@ lemma val_ideleAt_principalIdele (v : FinPlace K) (x : Kˣ) :
     ((ideleAt v (principalIdele x) : (LocField v)ˣ) : LocField v) = algebraMap K (LocField v) x :=
   rfl
 
-/-- As a rational number, the index `New.cokerKerIndex` of multiplication by `n` on `Additive Y` is
+/-- As a rational number, the index `ClassField.cokerKerIndex` of multiplication by `n` on `Additive Y` is
 `[Y : Y ^ n] / #Y[n]`. -/
 private lemma cokerKerIndex_natCast_eq_index_range_powMonoidHom_div {Y : Type} [CommGroup Y]
     (n : ℕ) :
@@ -81,7 +88,7 @@ private lemma cokerKerIndex_natCast_eq_index_range_powMonoidHom_div {Y : Type} [
   rfl
 
 /-- Let `Y` be a commutative group and let `q = #(Y / Y ^ n) / #Y[n]` be the index
-(`New.cokerKerIndex`) of multiplication by `n` on `Y` written additively. If `q ≠ 0` and `q = t`,
+(`ClassField.cokerKerIndex`) of multiplication by `n` on `Y` written additively. If `q ≠ 0` and `q = t`,
 then the `n`-th powers have finite index `t * #Y[n]` in `Y`. -/
 lemma index_range_pow_eq {Y : Type} [CommGroup Y] {n t : ℕ}
     (h_coker :
@@ -301,9 +308,10 @@ lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ : QZChar Γ} (hχ_tors : n • χ 
     simpa [h_factor] using h_art
   simpa only [neg_smul, Finset.sum_neg_distrib, neg_eq_zero, ← ofAdd_sum, ofAdd_eq_one] using h_prod
 
+open NumberFields.IsPlaceOver in
 /-- Let `x ∈ Kˣ` be an `n`-th power in `K_v`. An element of the decomposition group at a place above
 `v` that fixes the `n`-th roots of unity fixes every `n`-th root of `x`. -/
-lemma IsPlaceOver.smul_root_eq_of_local_pow {A : ClosurePlace} {v : FinPlace K}
+lemma _root_.NumberFields.IsPlaceOver.smul_root_eq_of_local_pow {A : ClosurePlace} {v : FinPlace K}
     (h_over : IsPlaceOver A v) {x : Kˣ}
     (hx_pow : ideleAt v (principalIdele x) ∈ (powMonoidHom n).range)
     {r : Ω} (hr : r ^ n = algebraMap K Ω x) (g : Γ) (hg : g ∈ decompGroup Γ A)
@@ -386,7 +394,7 @@ lemma index_sup_idelesPowAt_le [IsTotallyComplex K] {S : Set (FinPlace K)} (hS_f
   exact ⟨right_ne_zero_of_mul (ne_zero_of_dvd_ne_zero hN h_dvd),
     Nat.le_of_mul_le_mul_left h_mul_le (Nat.pos_of_ne_zero hEn)⟩
 
-/-- The map `a ↦ ζ ^ a` from `ℤ/n` to `Ωˣ` of `New.rootPowHom`, for the primitive `n`-th root of
+/-- The map `a ↦ ζ ^ a` from `ℤ/n` to `Ωˣ` of `NumberFields.rootPowHom`, for the primitive `n`-th root of
 unity `ζ` chosen there, is injective. -/
 lemma rootPowHom_injective : Injective (rootPowHom Ω n).val := (rootPowHom Ω n).property.left
 
@@ -402,9 +410,9 @@ include K in
 omit [NumberField K] in
 /-- Let `Γ` be the Galois group of `Ω/K`, where `Ω` is the fixed algebraic closure of `ℚ`, and let
 `Γ` fix the `n`-th roots of unity. Let `ζ` be the root of unity of order `n` chosen in
-`New.rootPowHom`. There is an additive map `κ` from the invariants of `Ωˣ` to the characters
+`NumberFields.rootPowHom`. There is an additive map `κ` from the invariants of `Ωˣ` to the characters
 `Γ → ℤ/n` such that `ζ ^ κ x g = g a / a` whenever `a ^ n = x` (written additively in
-`New.DiscreteUnits Ω`). -/
+`NumberFields.DiscreteUnits Ω`). -/
 lemma exists_kummer_hom (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) :
     ∃ κ : (unitsRep : Representation ℤ Γ (DiscreteUnits Ω)).invariants →+
         Z1 (Representation.trivial ℤ Γ (ZMod n)),
@@ -427,7 +435,7 @@ lemma exists_kummer_hom (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) :
 variable (K) in
 /-- The Kummer map, when `Γ` fixes the `n`-th roots of unity. It sends an invariant `x` of `Ωˣ` to
 the character `κ x : Γ → ℤ/n` with `ζ ^ κ x g = g a / a` for every `a` with `a ^ n = x`, where `ζ`
-is the root of unity of order `n` chosen in `New.rootPowHom` (`New.rootPowHom_kummerChar`). -/
+is the root of unity of order `n` chosen in `NumberFields.rootPowHom` (`ClassField.rootPowHom_kummerChar`). -/
 noncomputable def kummerChar (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) :
     (unitsRep : Representation ℤ Γ (DiscreteUnits Ω)).invariants →+
       Z1 (Representation.trivial ℤ Γ (ZMod n)) :=
@@ -435,8 +443,8 @@ noncomputable def kummerChar (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) 
 
 omit [NumberField K] in
 /-- The defining property of the Kummer character `κ = kummerChar K h_fix`: if `a ^ n = x`, then
-`ζ ^ κ x g = g a / a`, where `ζ` is the root of unity of order `n` chosen in `New.rootPowHom`
-(written additively in `New.DiscreteUnits Ω`). -/
+`ζ ^ κ x g = g a / a`, where `ζ` is the root of unity of order `n` chosen in `NumberFields.rootPowHom`
+(written additively in `NumberFields.DiscreteUnits Ω`). -/
 lemma rootPowHom_kummerChar (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1)
     (x : (unitsRep : Representation ℤ Γ (DiscreteUnits Ω)).invariants)
     (a : DiscreteUnits Ω) (ha : n • a = ↑x) (g : Γ) :
@@ -642,13 +650,13 @@ lemma mem_sup_of_kummerChar_artinMap_eq_one (h_fix : ∀ g : Γ, cyclotomicCharM
 /-! ### Kummer theory and the existence theorem -/
 
 /-- Let `Γ`, the Galois group of `Ω/K`, fix the `n`-th roots of unity, and let `ζ` be the root of
-unity of order `n` chosen in `New.rootPowHom`. There is an additive map `κ` from the `Γ`-invariant
+unity of order `n` chosen in `NumberFields.rootPowHom`. There is an additive map `κ` from the `Γ`-invariant
 units of `Ω` to the characters `Γ → ℤ/n` such that (a) `ζ ^ κ x g = g a / a` whenever `a ^ n = x`,
 and (b) for `K` totally complex and `S` a finite set of finite places such that `Kˣ` and the ideles
 that are units outside `S` generate the finite ideles and that contains the places above `n` (the
 three unnamed hypotheses, in this order), an idele whose Artin symbol is killed by `κ u` (short for
 `κ (ofBase Γ Ω u)`) for every `S`-unit `u` is a principal idele times an idele that is an `n`-th
-power at each place of `S` and a unit elsewhere. The map is `New.kummerChar`. -/
+power at each place of `S` and a unit elsewhere. The map is `ClassField.kummerChar`. -/
 lemma exists_kummer_chars (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) :
     ∃ κ : (unitsRep : Representation ℤ Γ (DiscreteUnits Ω)).invariants →+
         Z1 (Representation.trivial ℤ Γ (ZMod n)),
@@ -933,6 +941,7 @@ lemma artinMapLiftOfPrincipal_spec [IsTotallyComplex K] [T1Space C] (θ : (𝔸f
   artinMapLift_spec Γ θ hθ (artinMap_ker_le_of_principal Γ θ hθ hθ_rat)
 
 
+open NumberFields.OddPart in
 variable {Γ} in
 /-- Let `Γ` be the Galois group of `Ω/K` and `S` a set of finite places of `K`. The map `x : Γ → B`
 is a locally constant homomorphism to the additive group `B`, killed by `m`, and zero on the inertia
@@ -978,17 +987,19 @@ private lemma index_map_artinMap_dvd_classNumber_mul_index (m : ℕ) :
     _ ∣ classNumber K * N.index :=
       mul_dvd_mul h_class (h_rel.trans (relIndex_dvd_index_of_normal N _))
 
+open NumberFields.OddPart in
 /-- Lift the generator of one factor of a supplied cyclic decomposition. -/
 def OddPart.detectingPointFromCyclicProduct {C G ι : Type*} [Group C] [DecidableEq ι]
     {n : ι → ℕ}
     (ε : C ≃* ((i : ι) → Multiplicative (ZMod (n i)))) (lift : C → G) (i : ι) : G :=
   lift (ε.symm (mulSingle i (.ofAdd 1)))
 
+open NumberFields.OddPart in
 /-- Let `K` be totally complex, `Γ` the Galois group of `Ω/K` and `S` a set of finite places of `K`,
 and let the group of finite ideles that are `m`-th powers at the places of `S` have finite index.
 There are finitely many points `p i ∈ Γ` and integers `n i ≥ 2`, with `∏ n i` dividing the class
 number of `K` times this index, such that every locally constant homomorphism `x` on `Γ` that is
-killed by `m` and unramified off `S` (`New.OddPart.IsUnramifiedTorsionHom`) has `n i • x (p i) = 0`,
+killed by `m` and unramified off `S` (`ClassField.OddPart.IsUnramifiedTorsionHom`) has `n i • x (p i) = 0`,
 and is zero if it vanishes at all `p i`. -/
 lemma OddPart.exists_detecting_points_hom [IsTotallyComplex K] (m : ℕ)
     (h_finite : (idelesPowAt S m).index ≠ 0) :
@@ -1051,4 +1062,4 @@ lemma OddPart.exists_detecting_points_hom [IsTotallyComplex K] (m : ℕ)
 
 end ExistenceTheorem
 
-end New
+end ClassField

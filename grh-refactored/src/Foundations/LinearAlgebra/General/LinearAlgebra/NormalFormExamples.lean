@@ -9,7 +9,7 @@ import Mathlib.Data.ZMod.Basic
 
 /-! # Executable examples of ordered elimination over finite rings -/
 
-namespace New.ValuationPairOps
+namespace MatrixAlgebra.ValuationPairOps
 
 open Matrix
 
@@ -54,4 +54,4 @@ example : ((splitFour.prodTop splitNine) ((1 : ZMod 4), (3 : ZMod 9)) (2, 1)).e.
   let f := (splitFour.prodTop splitNine).smithFin 3 threeByThree
   (smithEntries 3).all fun (i, j) ↦ decide (f.product i j = threeByThree i j)
 
-end New.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps

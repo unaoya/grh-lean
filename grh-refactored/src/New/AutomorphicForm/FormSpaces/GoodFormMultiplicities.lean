@@ -10,6 +10,8 @@ public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 Cuspidal comparison identifies the Hecke multiplicities of the good form spaces.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL

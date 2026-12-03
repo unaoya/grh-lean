@@ -25,6 +25,8 @@ step left is recorded as a step down, and a step up as a step right.
   `i, j < m`, from the last path to the first.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section

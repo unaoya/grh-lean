@@ -16,35 +16,35 @@ polynomial vectors under bump functions of the second group.
 
 ## Main definitions and results
 
-* `New.IsLayering`: finitely many layers, each a list of rows paired with columns, of weight `ν`.
-* `New.IsMatch.isLayering`: for matching parameters (`New.IsMatch`) the sets of variables
-  `New.FockDualPair.Layer` are layers of weight `New.HCParam.lowestKType l`.
-* `New.IsMatch.exists_isJointHarmonic`: hence a joint harmonic (`New.IsJointHarmonic`) exists.
-* `New.IsJointHarmonic.howe_argument`: in the polynomial (Fock) model with its row action
+* `Weil.IsLayering`: finitely many layers, each a list of rows paired with columns, of weight `ν`.
+* `Weil.IsMatch.isLayering`: for matching parameters (`Weil.IsMatch`) the sets of variables
+  `Weil.FockDualPair.Layer` are layers of weight `DiscreteSeries.HCParam.lowestKType l`.
+* `Weil.IsMatch.exists_isJointHarmonic`: hence a joint harmonic (`Weil.IsJointHarmonic`) exists.
+* `Weil.IsJointHarmonic.howe_argument`: in the polynomial (Fock) model with its row action
   `T.oscRows` and column action `T.swap.oscRows`, a subspace that is stable under the columns,
-  contains a joint harmonic (`New.IsJointHarmonic`) and contains certain images of the row operators
+  contains a joint harmonic (`Weil.IsJointHarmonic`) and contains certain images of the row operators
   is the whole space.
-* `New.OscillatorPair.re_inner_integratedRep_pos`: for a joint harmonic `Φ` and `Φ₁ = π(e_λ) Φ`,
+* `Weil.OscillatorPair.re_inner_integratedRep_pos`: for a joint harmonic `Φ` and `Φ₁ = π(e_λ) Φ`,
   with `e_λ` the discrete series kernel, `⟨Φ, Φ₁⟩` has positive real part.
-* `New.OscillatorPair.integratedRep_integratedRep_eq_self`: `π'(f) Φ₁ = Φ₁` for every `f` of
+* `Weil.OscillatorPair.integratedRep_integratedRep_eq_self`: `π'(f) Φ₁ = Φ₁` for every `f` of
   suitable decay that reproduces `e_λ'`; the proof compares the Casimir operators of the two groups
-  on `Φ` and uses `New.integratedRep_fix_of_isKHighest`.
-* `New.OscillatorPair.exists_bump_integratedRep_eq`: every `π(e_λ) P` is obtained from `Φ₁` by a
-  bump function of the second group; the proof rests on `New.IsJointHarmonic.howe_argument`.
+  on `Φ` and uses `DiscreteSeries.integratedRep_fix_of_isKHighest`.
+* `Weil.OscillatorPair.exists_bump_integratedRep_eq`: every `π(e_λ) P` is obtained from `Φ₁` by a
+  bump function of the second group; the proof rests on `Weil.IsJointHarmonic.howe_argument`.
 
 Notions from other files:
-* `New.HCParam.IsKHighest`: each matrix unit `E a a` acts on `x` by `ν a`, and `x` is killed by the
+* `DiscreteSeries.HCParam.IsKHighest`: each matrix unit `E a a` acts on `x` by `ν a`, and `x` is killed by the
   compact raising operators, the `E a b` with `ε a = ε b` and `l b < l a`.
-* `New.IsJointHarmonic`: `l` and `l'` match (`New.IsMatch`), and `Φ ≠ 0` is highest for rows and
+* `Weil.IsJointHarmonic`: `l` and `l'` match (`Weil.IsMatch`), and `Φ ≠ 0` is highest for rows and
   columns, of the weights of the two lowest `K`-types, and harmonic along rows and columns.
-* `New.OscillatorPair`: two commuting oscillator representations on one Fock space, one acting on
+* `Weil.OscillatorPair`: two commuting oscillator representations on one Fock space, one acting on
   the rows and one on the columns.
-* `New.pairSign`: the sign `σ * ε r * ε' c` of the variable in row `r` and column `c`, with
+* `Weil.pairSign`: the sign `σ * ε r * ε' c` of the variable in row `r` and column `c`, with
   `σ = T.globalSign`; `T.varSign (r, c)` is this sign.
-* `New.FockDualPair.IsMatchedPair`: the row `r` is matched with the column `c`: with `n = card R`,
+* `Weil.FockDualPair.IsMatchedPair`: the row `r` is matched with the column `c`: with `n = card R`,
   `n' = card C`, `γ = T.rowShift`, `γ' = T.columnShift` and `a = l r - 2γ + n'`, one
   has `a = -(l' c - 2γ' + n)` and `|n - n'| < σ * ε r * ε' c * a`.
-* `New.HCParam.lowestKType`: the integer vector Λ = λ+ρ−2ρ_c for a parameter l = 2λ, the highest
+* `DiscreteSeries.HCParam.lowestKType`: the integer vector Λ = λ+ρ−2ρ_c for a parameter l = 2λ, the highest
   weight of the lowest K-type.
 
 ## Relation to the literature
@@ -64,21 +64,23 @@ Math. J. 61 (1990) 913-937; R. Howe, Transcending classical invariant theory, J.
 ## Products of minors along layers and existence of joint harmonics
 
 Existence of joint harmonics in the Fock model `T` of a dual pair of unitary groups. Polynomials in
-the variables `X (T.varEquiv (r, c))` carry two actions. `New.FockDualPair.oscRows` is an action of
-`gl R` (rows `r`, signs `ε`). `New.FockDualPair.vacuumWeight` is the weight of the vacuum `1`.
-`New.FockDualPair.IsTermwiseHarmonic` forbids, in a monomial, two variables in one column from rows
+the variables `X (T.varEquiv (r, c))` carry two actions. `Weil.FockDualPair.oscRows` is an action of
+`gl R` (rows `r`, signs `ε`). `Weil.FockDualPair.vacuumWeight` is the weight of the vacuum `1`.
+`Weil.FockDualPair.IsTermwiseHarmonic` forbids, in a monomial, two variables in one column from rows
 of opposite signs; for `T.swap` it is the same with rows and columns exchanged.
 
-A matched pair (row `r`, column `c`) occurs in `|New.FockDualPair.relWeight l r|` layers, one at
+A matched pair (row `r`, column `c`) occurs in `|Weil.FockDualPair.relWeight l r|` layers, one at
 each level below that number. The signs cut the variables into four quadrants; the layers of one
 pair of signs are nested and give the leading minors of that quadrant.
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 section JointHarmonicExists
 
-namespace New
+namespace Weil
 
 open Matrix MvPolynomial Finset Units DiscreteSeries Function Fischer
 
@@ -131,7 +133,7 @@ variable [DecidableEq R]
 /-- Finitely many layers `t`, each pairing distinct rows `ρ t` with columns `κ t`. Layers that share
 a row have columns of one sign. With each of its rows a layer contains all rows of the same sign as
 that row that lie further out in `l` than it, in the direction given by the sign
-`New.FockDualPair.varSign` of its variable in that layer. The total weight is `ν`. -/
+`Weil.FockDualPair.varSign` of its variable in that layer. The total weight is `ν`. -/
 structure IsLayering (T : FockDualPair ε ε' ι) (l ν : HCParam ε) (ρ : (t : L) → I t → R)
     (κ : (t : L) → I t → C) : Prop where
   /-- The rows of a layer are distinct. -/
@@ -140,10 +142,10 @@ structure IsLayering (T : FockDualPair ε ε' ι) (l ν : HCParam ε) (ρ : (t :
   sign_eq (t u : L) (i : I t) (j : I u) (k : I t) (m : I u) :
       ρ t i = ρ u j → ε' (κ t k) = ε' (κ u m)
   /-- A layer with the row `ρ t i` has every row `r` of the same sign with `l r > l (ρ t i)` if
-  `New.FockDualPair.varSign` is `1` at `(ρ t i, κ t i)`, with `l r < l (ρ t i)` if it is `-1`. -/
+  `Weil.FockDualPair.varSign` is `1` at `(ρ t i, κ t i)`, with `l r < l (ρ t i)` if it is `-1`. -/
   closed (t : L) (i : I t) (r : R) :
       ε r = ε (ρ t i) → 0 < T.varSign (ρ t i, κ t i) * (l r - l (ρ t i)) → ∃ j : I t, ρ t j = r
-  /-- The weight `ν r` is that of the vacuum plus the signs `New.FockDualPair.varSign` at the pairs
+  /-- The weight `ν r` is that of the vacuum plus the signs `Weil.FockDualPair.varSign` at the pairs
   `(r, κ t i)`, over all `(t, i)` with row `ρ t i = r`. -/
   weight_eq (r : R) :
       ν r = T.vacuumWeight (ε r) + ∑ t : L, ∑ i : I t with ρ t i = r, (T.varSign (r, κ t i)).1
@@ -234,7 +236,7 @@ theorem IsLayering.isKHighest_and_isTermwiseHarmonic (H : IsLayering T l ν ρ �
     -- by `H.sign_eq` one of the variables `(c, a)`, `(c, b)` does not occur
     by_cases h_occurs : ∃ (t : L) (i j : I t), (ρ t i, κ t j) = (c, b)
     · obtain ⟨t, i, j, h_eq⟩ := h_occurs
-      rw [pderiv_comm, h_absent (c, a) fun u k m h_eq' ↦ hε (by grind [H.sign_eq u t k i m j]),
+      rw [FormalSeries.pderiv_comm, h_absent (c, a) fun u k m h_eq' ↦ hε (by grind [H.sign_eq u t k i m j]),
         map_zero]
     · rw [h_absent (c, b) fun t i j h_eq ↦ h_occurs ⟨t, i, j, h_eq⟩, map_zero]
 
@@ -429,8 +431,8 @@ theorem IsMatch.isLayering (hm : IsMatch T l l') (s : Equiv.Perm (ℤˣ × ℤˣ
 `n' = card C`, matching means that both have gap `500(n+n')³`, and the entries
 `ξ r = λ r − γ + n'/2`, `ξ' c = λ' c − γ' + n/2` pair off as `ξ r = −ξ' c` with
 `σ ε r ε' c ξ r > |n−n'|/2`, the rest having small `|ξ|`. A joint harmonic is a nonzero polynomial
-that is highest of weights `New.HCParam.lowestKType l` for the rows and
-`New.HCParam.lowestKType l'` for the columns, and satisfies `New.FockDualPair.IsTermwiseHarmonic`
+that is highest of weights `DiscreteSeries.HCParam.lowestKType l` for the rows and
+`DiscreteSeries.HCParam.lowestKType l'` for the columns, and satisfies `Weil.FockDualPair.IsTermwiseHarmonic`
 along columns and along rows (for `T` and `T.swap`).
 
 This is the existence part of the known correspondence of discrete series by joint harmonics. -/
@@ -455,7 +457,7 @@ theorem IsMatch.exists_isJointHarmonic (hm : IsMatch T l l') :
     hm.swap.isLayering (Equiv.prodComm ℤˣ ℤˣ) w h_cols
   exact ⟨_, hm, (hm.isLayering 1 w h_rows).isJointHighest_prod_det h_col_layers⟩
 
-end New
+end Weil
 
 end JointHarmonicExists
 
@@ -468,7 +470,7 @@ the joint harmonic.
 
 section HoweArgument
 
-open New MvPolynomial Submodule Int Fischer DiscreteSeries Fock
+open MvPolynomial Submodule Int Fischer DiscreteSeries Fock
 
 variable {R C ι : Type} [Fintype R] [Fintype C] {ε : R → ℤˣ} {ε' : C → ℤˣ}
   {T : FockDualPair ε ε' ι} {l : HCParam ε} {l' : HCParam ε'}
@@ -477,7 +479,7 @@ omit [Fintype R] in
 /-- For rows `a` and `b` with `ε a ≠ ε b`: if row `b` of `Q` has no variable of sign `1`, or row `a`
 has none of sign `-1`, then the Laplacian `T.fockLaplacian a b` kills `Q`. It is a sum, over the
 columns `c` with `T.varSign (a, c) = -1`, of terms built from `∂/∂X(a,c) ∂/∂X(b,c)`. -/
-theorem New.Fischer.fockLaplacian_eq_zero_of_pderiv_eq_zero {Q : MvPolynomial ι ℂ} {a b : R}
+theorem Weil.Fischer.fockLaplacian_eq_zero_of_pderiv_eq_zero {Q : MvPolynomial ι ℂ} {a b : R}
     (hab : ε a ≠ ε b)
     (h_pure : (∀ c : C, T.varSign (b, c) = 1 → pderiv (T.varEquiv (b, c)) Q = 0) ∨
       ∀ c : C, T.varSign (a, c) = -1 → pderiv (T.varEquiv (a, c)) Q = 0) :
@@ -492,12 +494,12 @@ theorem New.Fischer.fockLaplacian_eq_zero_of_pderiv_eq_zero {Q : MvPolynomial ι
     simpa [glOp, ha, hb, raiseOp, lowerOp]
   rcases h_pure with h_row_b | h_row_a
   · rw [h_row_b c hb, map_zero]
-  · rw [pderiv_comm, h_row_a c ha, map_zero]
+  · rw [FormalSeries.pderiv_comm, h_row_a c ha, map_zero]
 
 /-- For matched parameters (each row is matched with a column or has a small centred parameter) and
 `l b ≤ l a`, the centred parameter `l b - 2γ + card C` of row `b` is below `card R - card C` or that
 of row `a` is above `card C - card R`. -/
-theorem New.IsMatch.centredParam_lt_or_lt (hm : IsMatch T l l') {a b : R} (h_le : l b ≤ l a) :
+theorem Weil.IsMatch.centredParam_lt_or_lt (hm : IsMatch T l l') {a b : R} (h_le : l b ≤ l a) :
     (Fintype.card C - Fintype.card R : ℤ) < -T.centredParam l b ∨
       (Fintype.card C - Fintype.card R : ℤ) < T.centredParam l a := by
   have h_centred_le : T.centredParam l b ≤ T.centredParam l a := by simpa using h_le
@@ -514,7 +516,7 @@ variable [Fintype ι]
 
 /-- If `G` does not contain all polynomials of degree at most `j`, then some nonzero one of them is
 orthogonal to those in `G` for the Fischer inner product. -/
-theorem New.Fischer.perpInDegree_ne_bot {j : ℤ} {G : Submodule ℂ (MvPolynomial ι ℂ)}
+theorem Weil.Fischer.perpInDegree_ne_bot {j : ℤ} {G : Submodule ℂ (MvPolynomial ι ℂ)}
     (hj : ¬ polyDegreeLE j ≤ G) : perpInDegree j G ≠ ⊥ := by
   intro h_bot
   have h_split : polyDegreeLE j ⊓ G ⊔ perpInDegree j G = polyDegreeLE j :=
@@ -525,7 +527,7 @@ theorem New.Fischer.perpInDegree_ne_bot {j : ℤ} {G : Submodule ℂ (MvPolynomi
 columns (each `T.swap.fockLaplacian c d` with `ε' c ≠ ε' d` kills `Q`). If `s` times the centred
 parameter `l r - 2γ + card C` of row `r` exceeds `card C - card R`, then `Q` has no variable of sign
 `-s` in that row. -/
-theorem New.IsMatch.pderiv_eq_zero_of_lt_centredParam [DecidableEq C] [DecidableEq R]
+theorem Weil.IsMatch.pderiv_eq_zero_of_lt_centredParam [DecidableEq C] [DecidableEq R]
     (hm : IsMatch T l l') {Q : MvPolynomial ι ℂ}
     (h_highest : l.IsKHighest T.oscRows l.lowestKType Q) (h_harm : T.swap.IsLaplaceHarmonic Q)
     (r : R) (s : ℤˣ) (hr : Fintype.card C - Fintype.card R < (s : ℤ) * T.centredParam l r)
@@ -547,7 +549,7 @@ action `T.oscRows` on the rows and `Λ` for `l.lowestKType`. Suppose that `G` co
 (b) the images of the `E b a` with `ε a = ε b` and `l b < l a`,
 (c) the images of the `E a a - Λ a`.
 Then `G` is the whole space. -/
-theorem New.IsJointHarmonic.howe_argument [DecidableEq C] [DecidableEq R] {Φ : MvPolynomial ι ℂ}
+theorem Weil.IsJointHarmonic.howe_argument [DecidableEq C] [DecidableEq R] {Φ : MvPolynomial ι ℂ}
     (hΦ : IsJointHarmonic T l l' Φ) (G : Submodule ℂ (MvPolynomial ι ℂ))
     (hG_cols : ∀ Y : Matrix C C ℂ, G ∈ (T.swap.oscRows Y).invtSubmodule) (hΦ_mem : Φ ∈ G)
     (h_off_cone : ∀ (ν : R → ℤ) (P : MvPolynomial ι ℂ), l.IsKHighest T.oscRows ν P →
@@ -614,17 +616,17 @@ end HoweArgument
 ## The projected joint harmonic and the local theta correspondence
 
 The analytic part of the local theta correspondence. Let `π`, `π'` be an oscillator pair on Fock
-space (`New.OscillatorPair`), `Φ` a joint harmonic of parameters `l`, `l'`
-(`New.IsJointHarmonic`), and `Φ₁ = π(e_λ) Φ`, where `π(f) = ∫ f g • π g` is
-`New.integratedRep π f`, `e_λ` is `New.HCParam.dsKernel l` (the signs come from the type of `l`),
-and a polynomial is read as a vector of Fock space by `New.Fock.polyVector`.
+space (`Weil.OscillatorPair`), `Φ` a joint harmonic of parameters `l`, `l'`
+(`Weil.IsJointHarmonic`), and `Φ₁ = π(e_λ) Φ`, where `π(f) = ∫ f g • π g` is
+`DiscreteSeries.integratedRep π f`, `e_λ` is `DiscreteSeries.HCParam.dsKernel l` (the signs come from the type of `l`),
+and a polynomial is read as a vector of Fock space by `Weil.Fock.polyVector`.
 
 The results are stated for the projection `π(e_λ)` of the first group, which acts on the rows; those
-for the second group follow by `New.OscillatorPair.swap`. To work with `-λ` in place of `λ`, apply
+for the second group follow by `Weil.OscillatorPair.swap`. To work with `-λ` in place of `λ`, apply
 them to the parameters `-l` and `-l'`; the kernel `e_{-λ}` is the conjugate of `e_λ`.
 -/
 
-namespace New.OscillatorPair
+namespace Weil.OscillatorPair
 
 variable {R C I : Type} [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C] [Fintype I]
   [DecidableEq I] {η : I → ℤˣ} {ε : R → ℤˣ} {ε' : C → ℤˣ} {l : HCParam ε} {l' : HCParam ε'}
@@ -674,7 +676,7 @@ theorem isDerivedAction_integratedRep (hp : OscillatorPair T π π') [Nonempty R
 
 /-- For an oscillator pair π, π' on Fock space and a joint harmonic Φ of parameters `l = 2λ` and
 `l' = 2λ'`, the real part of ⟨Φ, π(e_λ)Φ⟩ is positive. Here `π(e_λ)` is the operator `∫ e_λ g • π g`
-of the discrete series kernel `e_λ` (`New.HCParam.dsKernel`). -/
+of the discrete series kernel `e_λ` (`DiscreteSeries.HCParam.dsKernel`). -/
 theorem re_inner_integratedRep_pos (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C]
     (hΦ : IsJointHarmonic T l l' Φ) :
     0 < (fockInner Φ (integratedRep π l.dsKernel Φ)).re := by
@@ -746,7 +748,7 @@ harmonic for `T` and `T.swap`. Then for every polynomial `P` there is a smooth c
 
 This smoothing statement is used in place of Howe's duality theorem for real unitary pairs (R. Howe,
 Transcending classical invariant theory). It is proved by Howe's argument
-(`New.IsJointHarmonic.howe_argument`) instead of through irreducibility. -/
+(`Weil.IsJointHarmonic.howe_argument`) instead of through irreducibility. -/
 theorem exists_bump_integratedRep_eq (hp : OscillatorPair T π π') [Nonempty R] [Nonempty C]
     (hΦ : IsJointHarmonic T l l' Φ) (P : MvPolynomial I ℂ) : ∃ α : Bumps ε',
     integratedRep π l.dsKernel (polyVector η P) = integratedRep π'
@@ -817,4 +819,4 @@ theorem exists_bump_integratedRep_eq (hp : OscillatorPair T π π') [Nonempty R]
       simp [proj, hA, hA_parts, hweight]
     exact ⟨0, by simp [h_zero]⟩
 
-end New.OscillatorPair
+end Weil.OscillatorPair

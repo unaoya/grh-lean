@@ -17,9 +17,11 @@ coordinates and the integral that produces its full Bessel function.
 Source: new. Bessel systems of discrete series type, defined for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap New.DiscreteSeries
+open PoincareMap Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries
 
 noncomputable section
 
@@ -28,7 +30,7 @@ section BesselType
 open Matrix MeasureTheory
 
 /-- A fixed unitary matrix p with pᴴJ₁p the diagonal matrix of the signs ε, where
-J₁ = `New.Shape.J₁`. -/
+J₁ = `MatrixAlgebra.Shape.J₁`. -/
 class PoincareMap.DiscreteSeries.UnitarySignFrame (𝔰 : Shape)
     (ε : outParam (𝔰.BesselIndex → ℤˣ)) extends SignFrame 𝔰.J₁ ε where
   /-- The matrix `p` is unitary. -/

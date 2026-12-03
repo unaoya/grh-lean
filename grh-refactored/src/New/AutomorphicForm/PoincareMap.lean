@@ -39,6 +39,8 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open MeasureTheory ComplexConjugate
@@ -118,7 +120,7 @@ theorem integral_mul_poincareAt (g : GInf D.E (D.signsY 0))
     (z : (D.spaceY 0).Form (star (typeKernel (D.paramY 0) (D.signsY 0))))
     (hz_level : HasLevel z J) :
     J.relIndex D.chosenLevel *
-        ∫ x : New.G D.E (D.signsY 0), z x * (D.poincareAt g t φ).1 x ∂(D.spaceY 0).quotMeasure =
+        ∫ x : UnitaryGroups.G D.E (D.signsY 0), z x * (D.poincareAt g t φ).1 x ∂(D.spaceY 0).quotMeasure =
       ∑ q : D.chosenLevel ⧸ J.subgroupOf D.chosenLevel,
         ∫ r : (D.gradingY 0).besselGroup,
           (D.gradingY 0).sourceFn t φ.1 r * z (r.1 * (g, q.out.1))
@@ -129,7 +131,7 @@ theorem integral_mul_poincareAt (g : GInf D.E (D.signsY 0))
   let y : D.PrincipalForm (D.spaceY 0) :=
     ⟨conjForm (star_star _).symm (z.levelTrace J D.chosenLevel),
       Space.mem_levelSpace_formRep_iff.2 fun k hk x ↦ congrArg star (h_trace k hk x)⟩
-  have hy (x : New.G D.E (D.signsY 0)) : conj (y.1 x) = z.levelTrace J D.chosenLevel x :=
+  have hy (x : UnitaryGroups.G D.E (D.signsY 0)) : conj (y.1 x) = z.levelTrace J D.chosenLevel x :=
     Complex.conj_conj _
   have h_level : HasLevel (D.poincareAt g t φ).1 D.chosenLevel :=
     Space.mem_levelSpace_formRep_iff.1 (D.poincareAt g t φ).2

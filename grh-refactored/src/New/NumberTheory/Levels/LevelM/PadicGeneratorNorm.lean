@@ -10,6 +10,8 @@ public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 The conjugate of the integral generator `D.piMBar` has p-adic norm at most `1`.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

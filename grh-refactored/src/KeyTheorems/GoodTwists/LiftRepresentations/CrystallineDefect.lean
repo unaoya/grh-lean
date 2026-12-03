@@ -16,7 +16,7 @@ the separated windows of Hodge–Tate jumps.
 ## Main definitions and results
 
 * `GoodTwists.Selmer.IsSummandClass`: The lattices `L i` are the summands at a place above `p`, and `F`,
-  `K`, `U` are the data of a class `New.Lift.InClass F K U` adapted to them. The summand `L none` is
+  `K`, `U` are the data of a class `PadicHodge.Lift.InClass F K U` adapted to them. The summand `L none` is
   the main summand, of rank `r` and with jumps `J g` at `coefficientEmbedding O g`; the summand
   `L (some c)` has the single jump `c < t`.
 * `GoodTwists.Selmer.normLength_dualDefect_le_of_isSummandClass`: the defect is at most the index
@@ -24,12 +24,12 @@ the separated windows of Hodge–Tate jumps.
   The allowance for a character is divided by the upper bound on the string length.
 
 Notions from other files:
-* `New.Lift.GalLattice`: A finite free O-module with a compatible ℤ_p-module structure, together
+* `PadicHodge.Lift.GalLattice`: A finite free O-module with a compatible ℤ_p-module structure, together
   with an O-linear representation of the group Γ on it.
-* `New.Period.IsPotentiallyCrystalline`: for a representation on T and the crystalline period ring
+* `PadicHodge.Period.IsPotentiallyCrystalline`: for a representation on T and the crystalline period ring
   B, the elements of B⊗T fixed by all g with j(g) near 1 span B⊗T over B.
-* `New.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over ℚ̄_p (zero
-  if infinite) of the space `New.Period.hodgeTateMaps`.
+* `PadicHodge.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over ℚ̄_p (zero
+  if infinite) of the space `PadicHodge.Period.hodgeTateMaps`.
 * `GoodTwists.Selmer.CrystallineSizes`: the size conditions of the crystalline bound on its eight
   parameters.
 
@@ -49,15 +49,17 @@ See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work. See `Ga
 sources.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 section OnePlaceDefect
 
 open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The signed far jumps are within `maxString` of `start + 2 * maxString`.
 This puts the jumps and their Tate duals into opposite far windows. The low window
 includes the jumps of the cyclotomic string and their Tate duals. -/
@@ -91,7 +93,7 @@ lemma GoodTwists.Selmer.fitsWindows_and_image_neg_sub_one (sign : ℤˣ)
   · specialize h_range u hu
     omega
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- If `2 ≤ h²`, the members `a` of `J` whose dual jump `-a - 1` lies in `[-h² - 1, h² + 1]` are
 at most as many as those with `|a| ≤ 2 h²`, both counted with multiplicity. -/
 lemma GoodTwists.Selmer.sum_count_neg_sub_one_le {h : ℕ} (hh : 2 ≤ h ^ 2) (J : Multiset ℤ) :
@@ -118,7 +120,7 @@ lemma GoodTwists.Selmer.sum_count_neg_sub_one_le {h : ℕ} (hh : 2 ≤ h ^ 2) (J
       have h_abs : (a.natAbs : ℤ) ≤ 2 * (h : ℤ) ^ 2 := by omega
       exact_mod_cast h_abs
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- If the lift weights are separated from zero by more than the allowed width, every jump
 of the main summand has absolute value at least half the half-gap. -/
 lemma GoodTwists.Selmer.IsMainSummandWeights.le_two_mul_natAbs {E : Type} [Field E] [CMType E]
@@ -134,9 +136,9 @@ lemma GoodTwists.Selmer.IsMainSummandWeights.le_two_mul_natAbs {E : Type} [Field
   · have h_lt := lt_natAbs_of_abs_add_liftWeight_le (h_far i hi σ) h_high
     omega
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The lattices `L i` are the summands at a place above `p`, and `F`, `K`, `U` are the data of a
-class `New.Lift.InClass F K U` adapted to them. The summand `L none` is the main summand, of rank
+class `PadicHodge.Lift.InClass F K U` adapted to them. The summand `L none` is the main summand, of rank
 `r` and with jumps `J g` at `coefficientEmbedding O g`; the summand `L (some c)` has the single jump
 `c < t`. -/
 structure GoodTwists.Selmer.IsSummandClass (levelPrime : Fin 2 → ℕ) (maxRank maxString : ℕ) {p : ℕ} [ThePrime p] {Γ : Type}
@@ -160,7 +162,7 @@ structure GoodTwists.Selmer.IsSummandClass (levelPrime : Fin 2 → ℕ) (maxRank
   /-- The main summand has rank `r`. -/
   finrank_none : finrank O (L none) = r
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The Tate dual of a crystalline main summand has few low jumps. Its weight condition
 bounds the multiplicities, and separation of the high weights bounds the negative jumps. -/
 lemma GoodTwists.Selmer.hasFewLowJumps_tateDual_of_isMainSummandWeights
@@ -192,7 +194,7 @@ lemma GoodTwists.Selmer.hasFewLowJumps_tateDual_of_isMainSummandWeights
       simpa [jump_tateDual hL, h_jumps, le_div_iff_mul_le hk] using this
     grw [sum_count_neg_sub_one_le h_sq, hJ.card_small_le]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The Tate dual of a potentially crystalline lattice with the single jump `c` has
 only the jump `-c - 1`. -/
 lemma GoodTwists.Selmer.subset_Icc_of_jump_eq_single {p : ℕ} [ThePrime p]
@@ -205,7 +207,7 @@ lemma GoodTwists.Selmer.subset_Icc_of_jump_eq_single {p : ℕ} [ThePrime p]
   have hu_eq : -u - 1 = c := by simpa [jump_tateDual hL, h_jumps] using hU u hu
   exact mem_Icc.2 ⟨by omega, by omega⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- For opposite jump windows and sufficiently large residue characteristic,
 the tame cup-product exponent bounds the normalised defect of the dual. -/
 lemma GoodTwists.Selmer.normLength_dualDefect_le_defectBound_of_isTameType {p : ℕ} [ThePrime p]
@@ -225,7 +227,7 @@ lemma GoodTwists.Selmer.normLength_dualDefect_le_defectBound_of_isTameType {p : 
   normLength_dualDefect_le_of_hasCupExponent hL.isPotentiallyCrystalline
     (by gcongr) (hasCupExponent_of_isTameType (Γ := ⟨Γ⟩) h_open h_surj hL h_tame hU hU' h_large)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Two far windows, with centres separated by the base weights of two sets of infinite
 places and a common shift for each lift. -/
 structure GoodTwists.Selmer.LiftJumpWindows (E : Type) [Field E] where
@@ -234,7 +236,7 @@ structure GoodTwists.Selmer.LiftJumpWindows (E : Type) [Field E] where
   highBase : ℕ
   shift : ℕ → ℕ
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The lower endpoint of the positive far window for a lift and an embedding.
 The former name `farWindowStart` referred to the same endpoint for the standard family. -/
 noncomputable def GoodTwists.Selmer.LiftJumpWindows.start {E : Type} [Field E]
@@ -243,7 +245,7 @@ noncomputable def GoodTwists.Selmer.LiftJumpWindows.start {E : Type} [Field E]
     (h := Classical.dec (InfinitePlace.mk σ ∈ windows.highPlaces))
     windows.highBase windows.otherBase + windows.shift i
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The prescribed windows bound the local defect of the Tate dual of each summand.
 In the tame case the bound comes from a cup-product exponent, and in the crystalline case
 it comes from the separated letters and the bound on the number of low jumps. -/

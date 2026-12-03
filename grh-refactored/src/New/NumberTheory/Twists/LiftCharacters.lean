@@ -4,6 +4,8 @@ public import New.NumberTheory.Twists.TameCharacters
 
 /-! # The automorphic characters of the lifts -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -18,7 +20,7 @@ variable {P : Parameters} (D : Data P)
 
 /-- The character μ_j⁰ = μ♭(υ^{−Δ}χ)^j of U(1)(𝔸). Here μ♭ = `D.chiZero` has weight −κ₀ and trivial
 tame part, χ = `D.chiM` has weight 0 and tame part `D.chiMLocal`, υ is the restricted splitting
-character `New.WeilData.upsilonU1` and Δ = `D.gap` is the gap. -/
+character `Weil.WeilData.upsilonU1` and Δ = `D.gap` is the gap. -/
 def untwistedLiftChar (j : ℕ) : AutChar D.E := D.chiZero * (upsilonU1 ^ (-D.gap : ℤ) * D.chiM) ^ j
 
 /-- The character μ_j⁰ = `D.untwistedLiftChar j` of U(1)(𝔸), for the field E = `D.E`, has weight
@@ -47,7 +49,7 @@ def liftChar (ϑ : D.TameChar) (j : ℕ) : AutChar D.E := D.untwistedLiftChar j 
 
 /-- The family of residue field characters ω_w^j ψ_w, with ω = `D.chiMLocal` and
 ψ = `ϑ.tamePart`; it is the tame part of μ_j⁰ϑ. -/
-def liftTamePart (ϑ : D.TameChar) (j : ℕ) : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ :=
+def liftTamePart (ϑ : D.TameChar) (j : ℕ) : (w : NumberFields.FinPlace D.E) → MulChar (ResField w) ℂ :=
   D.chiMLocal ^ (j : ℤ) * ϑ.tamePart
 
 /-- Off the chosen places and the modulus of the twist, the two factors of the tame part

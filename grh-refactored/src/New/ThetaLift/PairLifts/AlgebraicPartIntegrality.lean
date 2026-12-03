@@ -28,7 +28,7 @@ gives the sum of the point kernels at `(g * twistResidueLift A, h)`, over the tw
   `New.Data.CriticalPair.pointKernel`.
 * `New.Data.CriticalPair.weylGauge_denomBound_smul_pointKernel_le_one`:
   `New.Data.CriticalPair.denomBound` times each kernel value is integral at primes prime to the norm
-  of `Q`, in terms of the gauge `New.weylGauge`.
+  of `Q`, in terms of the gauge `AutomorphicForm.weylGauge`.
 * `New.Data.CriticalPair.denomBound_smul_normalizedPairLift_mem_integralForm`,
   `New.Data.CriticalPair.integralAlgebraicPart_mem_integralAway`: so
   `New.Data.CriticalPair.denomBound` times the lift is an integral form away from `Q`, and
@@ -56,6 +56,8 @@ interpolate twisted values of Hecke L-functions (see `New.GoodTwists.Selmer.Clas
 squared norms of theta lifts from U(1) (see `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData`). Here only the
 side of the squared norms is treated.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

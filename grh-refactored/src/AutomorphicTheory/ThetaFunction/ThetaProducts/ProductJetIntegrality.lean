@@ -4,13 +4,15 @@ public import AutomorphicTheory.ThetaFunction.ThetaProducts.JetRing
 
 /-! # Integrality of derivatives of theta products -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section ProductJetIntegrality
 
 open MvPowerSeries
 
-namespace New
+namespace ThetaFunction
 
 /-- Over a normed field `K` with an ultrametric, let `S` be a ring of power series that is preserved by partial derivatives and whose elements
 have integral constant terms, and let `φ : R →+* K` have integral values. Then the jet
@@ -53,6 +55,6 @@ lemma norm_jet_thetaProd_pow_mul_le_one {ν : I → X → ℂ_[p]}
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end ProductJetIntegrality

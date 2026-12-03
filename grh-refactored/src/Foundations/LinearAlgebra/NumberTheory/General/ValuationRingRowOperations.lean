@@ -4,25 +4,27 @@ public import Foundations.PowerSeries.General.Algebra.SeriesCongruences
 
 /-! # Row operations over the p-adic valuation ring -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Finset Matrix
 
 open scoped Classical in
 /-- Divide values in the ambient field, returning an integral coefficient when possible. -/
-noncomputable def New.integralDirectionQuotient {p : ℕ} [Fact p.Prime]
+noncomputable def MatrixAlgebra.integralDirectionQuotient {p : ℕ} [Fact p.Prime]
     (a b : valRingCp p) : valRingCp p :=
   if h : (a : ℂ_[p]) / b ∈ valRingCp p then ⟨_, h⟩ else 0
 
 /-- Eliminate the values of a single form, with the first largest pivot in row order. -/
-noncomputable def New.directionRowOperation {p : ℕ} [Fact p.Prime] {m : ℕ}
+noncomputable def MatrixAlgebra.directionRowOperation {p : ℕ} [Fact p.Prime] {m : ℕ}
     (a : Fin m → valRingCp p) (α : valRingCp p) : Matrix (Fin m) (Fin m) (valRingCp p) :=
   match (List.finRange m).argmax fun k ↦ ‖(a k : ℂ_[p])‖ with
   | none => 1
   | some k₀ => updateCol 1 k₀ fun k ↦ if k = k₀ then α else -integralDirectionQuotient (a k) (a k₀)
 
 /-- The row operation has determinant dividing the modulus and imposes divisibility on the form. -/
-lemma New.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin m → valRingCp p)
+lemma MatrixAlgebra.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin m → valRingCp p)
     (α : valRingCp p) :
     let u := directionRowOperation a α
     u.det ∣ α ∧ ∀ k : Fin m, α ∣ (u *ᵥ a) k := by
@@ -74,13 +76,13 @@ lemma New.directionRowOperation_spec {p : ℕ} [Fact p.Prime] {m : ℕ} (a : Fin
     · simp [h_value, b, hk, hc k, mul_comm]
 
 /-- Impose the congruences on a supplied list of forms by composing the row operations. -/
-noncomputable def New.directionRowOperations {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
+noncomputable def MatrixAlgebra.directionRowOperations {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
     (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
     Matrix (Fin m) (Fin m) (valRingCp p) :=
   indices.foldr (fun i g ↦ directionRowOperation (g *ᵥ A i) (α i) * g) 1
 
 /-- The composed operations impose every congruence on the list. -/
-lemma New.directionRowOperations_spec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
+lemma MatrixAlgebra.directionRowOperations_spec {p : ℕ} [Fact p.Prime] {ι : Type*} {m : ℕ}
     (indices : List ι) (A : ι → Fin m → valRingCp p) (α : ι → valRingCp p) :
     let g := directionRowOperations indices A α
     g.det ∣ (indices.map α).prod ∧ ∀ i ∈ indices, ∀ k : Fin m, α i ∣ (g *ᵥ A i) k := by
@@ -104,7 +106,7 @@ lemma New.directionRowOperations_spec {p : ℕ} [Fact p.Prime] {ι : Type*} {m :
 /-- Let `π` divide `p`, and let `root x` be a `p ^ e`-th root of `x`. If `root π` divides the linear
 form `∑ root (y' a) * β a`, then `π` divides the pairing `∑ β a ^ p ^ e * y' a`, as `p ^ e`-th
 powers are additive modulo `p`. -/
-lemma New.dvd_sum_pow_mul_of_root_dvd {p : ℕ} [Fact p.Prime] {O n : Type*} [CommRing O] [Fintype n]
+lemma MatrixAlgebra.dvd_sum_pow_mul_of_root_dvd {p : ℕ} [Fact p.Prime] {O n : Type*} [CommRing O] [Fintype n]
     {π : O} (hπ : π ∣ (p : O)) {e : ℕ} {root : O → O} (h_root : ∀ x : O, root x ^ p ^ e = x)
     {β y' : n → O} (h_dvd : root π ∣ ∑ a : n, root (y' a) * β a) :
     π ∣ ∑ a : n, β a ^ p ^ e * y' a := by
@@ -117,7 +119,7 @@ lemma New.dvd_sum_pow_mul_of_root_dvd {p : ℕ} [Fact p.Prime] {O n : Type*} [Co
 
 /-- The value of the form with coefficients `∑ a, x a * y a k` on a row `u` is the pairing of `x`
 with the combination of the vectors `y · k` given by `u`. -/
-lemma New.dotProduct_sum_mul {O n : Type*} [CommRing O] [Fintype n] {h : ℕ} (u : Fin h → O)
+lemma MatrixAlgebra.dotProduct_sum_mul {O n : Type*} [CommRing O] [Fintype n] {h : ℕ} (u : Fin h → O)
     (x : n → O) (y : n → ℕ → O) :
     (u ⬝ᵥ fun k : Fin h ↦ ∑ a : n, x a * y a k) =
       ∑ a : n, x a * (u ⬝ᵥ fun k : Fin h ↦ y a k) := by

@@ -1,6 +1,6 @@
 ## grh-snapshot：上界の不等式から標準データの jet の評価へ
 
-根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`、`targetIndexNorm_projectedPoincare_le`、`exists_few_translates_finrank_map_ge`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:185）。
+根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`、`targetIndexNorm_projectedPoincare_le`、`MatrixAlgebra.exists_few_translates_finrank_map_ge`。目標（箱）：`CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:195）。
 
 根の閉包（New の中の辺、目標は箱）：New の宣言 928。そのうち**橋**（根から目標への道の上）0（行数 0）。目標に届く根：。
 
@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
   subgraph tg["目標"]
-    b0(["norm_schurJet_jetSeries_le_of_charges"])
+    b0(["CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"])
   end
 ```
 

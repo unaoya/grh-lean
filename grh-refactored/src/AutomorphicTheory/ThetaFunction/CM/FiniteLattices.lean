@@ -5,11 +5,11 @@ public import AutomorphicTheory.ThetaFunction.CM.Integrality.GoodReduction
 /-!
 # Finitely many CM lattices
 
-* `New.CMLattice.finite_range_latticeModule`: for a prime `d ≡ 7 mod 8`, only finitely many lattices
+* `ThetaFunction.CMLattice.finite_range_latticeModule`: for a prime `d ≡ 7 mod 8`, only finitely many lattices
   in `ℂ` underlie a CM lattice for `K = ℚ(√-d)`.
-* `New.CMLattice.theta_eq_of_latticeModule_eq`: the theta function `θ` depends only on the lattice;
+* `ThetaFunction.CMLattice.theta_eq_of_latticeModule_eq`: the theta function `θ` depends only on the lattice;
   in particular it does not depend on the representative `t` of the point of order two.
-* `New.CMLattice.normTwistedThetaBound_spec`: the values `(T_u θ)(0)` are bounded
+* `ThetaFunction.CMLattice.normTwistedThetaBound_spec`: the values `(T_u θ)(0)` are bounded
   uniformly in the CM lattice and in `u`.
 
 Each CM lattice is a multiple of one of finitely many ideals, and the scaling `℘''(t) = 2` fixes the
@@ -31,11 +31,13 @@ Known result: lattices with complex multiplication by `𝓞_K` up to homothety c
 classes. Source: Silverman, Advanced topics in the arithmetic of elliptic curves, Chapter II.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open NumberField PeriodPair ComplexConjugate nonZeroDivisors
 
-namespace New
+namespace ThetaFunction
 
 /-- The sum `L.sumInvPow y 4 = ∑ (l - y)⁻⁴` over the lattice of `L` is homogeneous of degree `-4`:
 if `L' = c L` with `c ≠ 0` and `z ≡ c y` modulo `L'`, then the sum for `L'` at `z` is `c⁻⁴` times
@@ -201,4 +203,4 @@ lemma normTwistedThetaBound_spec (C : CMLattice d) (u : ℂ) :
 
 end CMLattice
 
-end New
+end ThetaFunction

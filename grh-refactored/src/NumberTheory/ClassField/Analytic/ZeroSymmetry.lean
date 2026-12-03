@@ -5,7 +5,7 @@ public import Foundations.LinearAlgebra.Base
 /-!
 # Zeros of L(s, χ) and of L(1 − s, χ⁻¹)
 
-`New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero` shows that a zero `s` of L(·, χ) with
+`ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero` shows that a zero `s` of L(·, χ) with
 `s.re ≠ 0` and `s ≠ 1` is either a pole of `χ.gammaFactor` or gives the zero `1 - s` of L(·, χ⁻¹),
 extending the symmetry given by the functional equation from primitive to all Dirichlet characters.
 
@@ -16,6 +16,8 @@ L-functions. Source: Montgomery and Vaughan, Multiplicative Number Theory I, 200
 and 10.8.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 open Complex DirichletCharacter CharZero Nat.Prime
@@ -25,7 +27,7 @@ variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 omit [NeZero N] in
 /-- For a Dirichlet character `χ` and `re s ≠ 0`, the product of the inverse Euler factors
 `1 - χ(p) p ^ (-s)` over the primes `p` dividing `M` does not vanish. -/
-lemma New.prod_euler_factor_ne_zero {M : ℕ} {s : ℂ} (h_re : s.re ≠ 0) :
+lemma ClassField.prod_euler_factor_ne_zero {M : ℕ} {s : ℂ} (h_re : s.re ≠ 0) :
     ∏ p ∈ M.primeFactors, (1 - χ p * (p : ℂ) ^ (-s)) ≠ 0 := by
   refine Finset.prod_ne_zero_iff.2 fun p hp_mem h_factor ↦ ?_
   have hp : p.Prime := Nat.prime_of_mem_primeFactors hp_mem
@@ -43,14 +45,14 @@ lemma New.prod_euler_factor_ne_zero {M : ℕ} {s : ℂ} (h_re : s.re ≠ 0) :
 
 /-- Every complex Dirichlet character χ mod N, with N ≥ 1, is induced by a primitive character ψ
 mod M for some divisor M ≥ 1 of N. -/
-lemma New.exists_isPrimitive_changeLevel_eq :
+lemma ClassField.exists_isPrimitive_changeLevel_eq :
     ∃ (M : ℕ) (hM : M ∣ N) (ψ : DirichletCharacter ℂ M),
       NeZero M ∧ IsPrimitive ψ ∧ changeLevel hM ψ = χ :=
   ⟨χ.conductor, χ.conductor_dvd_level, χ.primitiveCharacter, ⟨χ.conductor_ne_zero⟩,
     χ.primitiveCharacter_isPrimitive, χ.changeLevel_primitiveCharacter⟩
 
 /-- A character induced by `ψ` has the parity of `ψ`, hence the same gamma factor. -/
-lemma New.gammaFactor_changeLevel {M L : ℕ} (hM : M ∣ L) (ψ : DirichletCharacter ℂ M) (s : ℂ) :
+lemma ClassField.gammaFactor_changeLevel {M L : ℕ} (hM : M ∣ L) (ψ : DirichletCharacter ℂ M) (s : ℂ) :
     (changeLevel hM ψ).gammaFactor s = ψ.gammaFactor s := by
   have h_neg_one : changeLevel hM ψ (-1) = ψ (-1) := by
     simpa [hM] using ψ.changeLevel_eq_cast_of_dvd hM (-1)
@@ -62,7 +64,7 @@ primitive, and multiplicities are not compared.
 
 This is a consequence of the functional equation for the primitive character inducing χ; it keeps
 only the reflection s ↦ 1 − s of zeros from χ to χ⁻¹, not the identity itself or the root number. -/
-lemma New.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero (s : ℂ) (h_re : s.re ≠ 0)
+lemma ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero (s : ℂ) (h_re : s.re ≠ 0)
     (h_ne_one : s ≠ 1) (hs : χ.LFunction s = 0) :
     χ.gammaFactor s = 0 ∨ LFunction χ⁻¹ (1 - s) = 0 := by
   -- Pass to the primitive character `ψ` inducing `χ` and use its functional equation.

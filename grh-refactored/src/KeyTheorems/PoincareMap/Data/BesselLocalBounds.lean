@@ -13,9 +13,11 @@ The main term uses the local sieve bound at every infinite place.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 

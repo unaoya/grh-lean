@@ -4,6 +4,8 @@ public import New.Setting.Data
 
 /-! # The logarithmic denominator budget of the regular family -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

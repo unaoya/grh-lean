@@ -14,9 +14,11 @@ vectors in the common part of the frames.
 Source: new. Part of the count of near terms of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 /-!
 ## Uniform independence of frames at boxed points
@@ -27,7 +29,7 @@ power of `b` times its length.
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Finset Norms.L2Operator
 

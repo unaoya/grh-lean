@@ -12,18 +12,20 @@ The class-sum exchange and its equal-rank specialization.
 Source: new. The class-sum exchange on definite spaces, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 section ExplicitMatching
 
-open MeasureTheory New WeilData Fock Fintype Space NumberField Rows
+open MeasureTheory WeilData Fock Fintype Space NumberField Rows
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 variable {E : Type} [Field E] [CMType E] [WeilData E] {n m a b p l : Type}
   [Fintype n] [DecidableEq n] [Fintype m] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]
@@ -112,7 +114,7 @@ end Exchange
 end ExplicitMatching
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 section Carrier
 

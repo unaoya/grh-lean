@@ -1,3 +1,7 @@
+ClassField.IsPolar.landau
+CyclotomicTower.Parameters.IsSparse
+CyclotomicTower.Parameters.constantBound
+CyclotomicTower.Parameters.starConjugateEmbedding
 New.Data
 New.Data.ChosenPlace
 New.Data.ClearsProjection
@@ -505,7 +509,6 @@ New.Data.x₁
 New.Data.Θ
 New.Data.Φ
 New.Data.ϱ
-New.IsPolar.landau
 New.LFunction_ne_zero_of_primeRemainder_le
 New.LValueData
 New.LValueData.centralRep
@@ -529,9 +532,6 @@ New.LValueData.rowLength
 New.LValueData.thetaLiftOfOne
 New.LValueData.thetaLiftOfOne_eq
 New.LValueData.u1Char
-New.Parameters.IsSparse
-New.Parameters.constantBound
-New.Parameters.starConjugateEmbedding
 New.Rows.carrierForm
 New.Rows.firstFactor
 New.Rows.firstFactorPairing
@@ -541,8 +541,6 @@ New.Rows.periodLift
 New.Rows.periodLift_injective
 New.Rows.stdClassSum_gramForm_eq_zero
 New.Rows.twistFactor_ne_zero
-New.Selmer.DenominatorLe.clearsProjection
-New.Selmer.DenominatorLe.norm_inner_starProjection_le
 New.Selmer.IsLiftGenerator
 New.Selmer.coprime_prod_q_of_isAuxiliary
 New.Selmer.defectBound
@@ -574,4 +572,6 @@ New.primeRemainder_sub_primeRemainder_floor_le
 New.star_inequality
 New.zeros_on_line
 New.zeta_zeros_on_line
+ThetaLift.Selmer.DenominatorLe.clearsProjection
+ThetaLift.Selmer.DenominatorLe.norm_inner_starProjection_le
 pairLiftLogError

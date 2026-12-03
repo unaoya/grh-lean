@@ -6,41 +6,43 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 # Hermite forms over valuation pairs and integral matrices over valued fields
 
 We reduce the columns and rows of matrices over a ring `A` by invertible matrices over a subring
-`R`, under the hypothesis `New.IsValuationPair`. It says that any two elements `a, b` of `A` are
+`R`, under the hypothesis `MatrixAlgebra.IsValuationPair`. It says that any two elements `a, b` of `A` are
 `R`-multiples of `a - e * (a - b)` for some idempotent `e` of `R`. It holds for a valuation domain
 `A` with `R = ⊤`. For a field with a valuation into `ℤᵐ⁰`, we bound the entries of matrix products
 and give a determinant test for integral invertible matrices.
 
 ## Main definitions and results
 
-* `New.IsValuationPair.hermite`: Hermite form `y = U_ι * D` with `U ∈ GL_n(R)`, `D` block
+* `MatrixAlgebra.IsValuationPair.hermite`: Hermite form `y = U_ι * D` with `U ∈ GL_n(R)`, `D` block
   triangular.
-* `New.IsValuationPair.exists_isPrimitiveMatrix_mul`: a matrix with a left inverse becomes primitive
-  (`New.IsPrimitiveMatrix`) after multiplication by an invertible block triangular matrix.
-* `New.IsValuationPair.exists_mul_clear_cols`: the transposed form, clearing the columns outside
+* `MatrixAlgebra.IsValuationPair.exists_isPrimitiveMatrix_mul`: a matrix with a left inverse becomes primitive
+  (`MatrixAlgebra.IsPrimitiveMatrix`) after multiplication by an invertible block triangular matrix.
+* `MatrixAlgebra.IsValuationPair.exists_mul_clear_cols`: the transposed form, clearing the columns outside
   the image of `ι`.
-* `New.mem_intGL_iff_det`: `g` lies in `New.intGL n 𝒪[F]` (the image of `GL n 𝒪[F]` in `GL n F`) iff
+* `MatrixAlgebra.mem_intGL_iff_det`: `g` lies in `MatrixAlgebra.intGL n 𝒪[F]` (the image of `GL n 𝒪[F]` in `GL n F`) iff
   its entries are integral and `v (det g) = 1`.
 
 Notions from other files:
-* `New.intGL n R`: the subgroup `GL_n(R)` of `GL_n(A)` of matrices that have their entries and
+* `MatrixAlgebra.intGL n R`: the subgroup `GL_n(R)` of `GL_n(A)` of matrices that have their entries and
   those of their inverse in the subring `R`.
-* `New.transvectionGL`: for distinct indices `i, j` and `a` in `A`, the element `1 + aE_{ij}` of
+* `MatrixAlgebra.transvectionGL`: for distinct indices `i, j` and `a` in `A`, the element `1 + aE_{ij}` of
   `GL_n(A)`, with inverse `1 − aE_{ij}`.
-* `New.IsPrimitiveMatrix R X`: `X` has entries in `R` and a left inverse with entries in `R`.
+* `MatrixAlgebra.IsPrimitiveMatrix R X`: `X` has entries in `R` and a left inverse with entries in `R`.
 
 ## Relation to the literature
 
-The property `New.IsValuationPair` and the Smith normal form are in
+The property `MatrixAlgebra.IsValuationPair` and the Smith normal form are in
 `Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices`.
 -/
 
 /-!
 ## Hermite forms over valuation pairs
 
-`New.intGL` is `GL_n(R)` inside `GL_n(A)`; `wt` orders the columns, and an embedding `ι` picks the
+`MatrixAlgebra.intGL` is `GL_n(R)` inside `GL_n(A)`; `wt` orders the columns, and an embedding `ι` picks the
 pivot row of each column.
 -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -48,7 +50,7 @@ section Hermite
 
 open Matrix Finset ValuationRing
 
-namespace New
+namespace MatrixAlgebra
 
 variable {A n k : Type*} [CommRing A] {R : Subring A} [Fintype n] [DecidableEq n]
 
@@ -171,7 +173,7 @@ lemma IsValuationPair.hermite (hR : IsValuationPair R) (ι : k ↪ n) (y : Matri
     _ = U⁻¹.1.submatrix id ι * (U.1 * y).submatrix ι id := ext fun i j ↦
       (Fintype.sum_of_injective ι ι.injective _ _ (by simp +contextual [hrows]) fun _ ↦ rfl).symm
 
-/-- If (A, R) satisfies `New.IsValuationPair` (any u, v in A are R-multiples of u - e(u - v) for
+/-- If (A, R) satisfies `MatrixAlgebra.IsValuationPair` (any u, v in A are R-multiples of u - e(u - v) for
 some idempotent e of R) and the n × k matrix X over A has a left inverse, there is an invertible
 b, block upper triangular for wt, such that X b has entries in R and a left inverse with entries
 in R. -/
@@ -196,7 +198,7 @@ lemma IsValuationPair.exists_isPrimitiveMatrix_mul (hR : IsValuationPair R) [Dec
     ext fun i j ↦ by simpa [toBlocks₂₁, mul_apply] using congrFun₂ h_inv i j
   rw [← Matrix.mul_assoc, h_left, Units.mul_inv]
 
-/-- Transposed Hermite form: if the subring R of A satisfies `New.IsValuationPair` (any u, v in A
+/-- Transposed Hermite form: if the subring R of A satisfies `MatrixAlgebra.IsValuationPair` (any u, v in A
 are R-multiples of u - e(u - v) for some idempotent e of R), then for a k×n matrix M over A and an
 injection ι: k → n, some V in GL_n(R) makes the columns of MV outside the image of ι vanish.
 
@@ -214,7 +216,7 @@ lemma IsValuationPair.exists_mul_clear_cols (hR : IsValuationPair R) (M : Matrix
   have h_entry : ((1 : Matrix n n A).submatrix id ι * D) j a = 0 := by simp_all [mul_apply, ne_comm]
   simpa [mul_apply, mul_comm] using (congrFun₂ h_rows j a).trans h_entry
 
-end New
+end MatrixAlgebra
 
 end Hermite
 
@@ -232,7 +234,7 @@ open Valued WithZero
 /-- Let `F` be a field with a valuation into `ℤᵐ⁰`. If every entry of `A` has valuation at most `c`
 and every entry of `B` has valuation at most `d`, then every entry of `A * B` has valuation at most
 `c * d`. -/
-lemma New.v_matrix_mul_le {n F : Type*} [Field F] [Valued F ℤᵐ⁰] [Fintype n] {m l : Type*}
+lemma MatrixAlgebra.v_matrix_mul_le {n F : Type*} [Field F] [Valued F ℤᵐ⁰] [Fintype n] {m l : Type*}
     {A : Matrix m n F} {B : Matrix n l F} {c d : ℤᵐ⁰} (hA : ∀ (a : m) (b : n), v (A a b) ≤ c)
     (hB : ∀ (a : n) (b : l), v (B a b) ≤ d) (a : m) (b : l) :
     v ((A * B) a b) ≤ c * d :=
@@ -240,7 +242,7 @@ lemma New.v_matrix_mul_le {n F : Type*} [Field F] [Valued F ℤᵐ⁰] [Fintype 
 
 /-- Over a field F with a valuation v into ℤᵐ⁰, an invertible matrix g lies in GL_n(𝒪_F) if and
 only if all its entries have valuation at most 1 and v(det g) = 1. -/
-lemma New.mem_intGL_iff_det {n F : Type*} [Field F] [Valued F ℤᵐ⁰] [Fintype n] [DecidableEq n]
+lemma MatrixAlgebra.mem_intGL_iff_det {n F : Type*} [Field F] [Valued F ℤᵐ⁰] [Fintype n] [DecidableEq n]
     {g : GL n F} :
     g ∈ intGL n 𝒪[F] ↔ (∀ a b : n, v (g a b) ≤ 1) ∧ v g.val.det = 1 := by
   have unit_iff (A : Matrix n n 𝒪[F]) : IsUnit A.det ↔ v (𝒪[F].subtype.mapMatrix A).det = 1 := by

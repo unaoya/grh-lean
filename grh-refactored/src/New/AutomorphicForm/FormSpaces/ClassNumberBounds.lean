@@ -9,6 +9,8 @@ public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 The explicit genus bound gives a uniform exponential bound for the standard classes.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -17,7 +19,10 @@ section SizeEstimates
 
 open Nat ArithmeticFunction Finset Real NumberField NeZero Subgroup
 
-namespace New.Space
+namespace New
+end New
+namespace UnitaryGroups.Space
+open New
 
 /-- For a CM field with `f` infinite places, a nonzero integer `d` in the different, and a rank
 at most `r`, the number of classes at a level containing the principal subgroup of level `G` is
@@ -57,7 +62,9 @@ lemma card_stdClasses_le_shortBasis_mul_pow {E : Type} [Field E] [CMType E]
   simp only [shortBasisConst]
   gcongr <;> exact NeZero.one_le
 
-end New.Space
+end UnitaryGroups.Space
+namespace New
+end New
 
 namespace New.Data
 

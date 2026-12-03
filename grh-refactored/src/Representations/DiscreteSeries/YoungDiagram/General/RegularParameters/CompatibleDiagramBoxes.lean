@@ -10,19 +10,25 @@ public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 For diagrams that fit two ranks, the sum of the retained row lengths is the number of boxes.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.FitsRanks
+end MatrixAlgebra.FitsRanks
+
 @[expose] public section
 
 open Exchange
 
-namespace New
+namespace DiscreteSeries
 
 open Finset Fintype
 
+open MatrixAlgebra.FitsRanks in
 /-- Let `κ τ h` count the columns of height `h` at the place `τ`. If `κ` fits the ranks `card n` and
-`card n'` (`New.FitsRanks`: no column has height strictly between them), then the row lengths
+`card n'` (`MatrixAlgebra.FitsRanks`: no column has height strictly between them), then the row lengths
 `diagramWeight` of the diagram formed by the columns of height below `card n'`, summed over all
 places and the first `card n` rows, add up to the number of boxes of that diagram. -/
-lemma FitsRanks.sum_diagramWeight_eq_boxes {n n' Φ : Type} [Fintype n] [DecidableEq n] [Fintype n']
+lemma _root_.MatrixAlgebra.FitsRanks.sum_diagramWeight_eq_boxes {n n' Φ : Type} [Fintype n] [DecidableEq n] [Fintype n']
     [DecidableEq n'] [Fintype Φ] {κ : Φ → ℕ → ℕ}
     (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') κ) :
     ∑ x : Φ × Fin (Fintype.card n), diagramWeight (rankAt fun _ : Φ ↦ n') κ (x.1, x.2) =
@@ -38,4 +44,4 @@ lemma FitsRanks.sum_diagramWeight_eq_boxes {n n' Φ : Type} [Fintype n] [Decidab
         have h_height : k ≤ card n ∨ κ τ k = 0 := by grind [FitsRanks]
         simpa [Fin.card_filter_val_lt] using h_height
 
-end New
+end DiscreteSeries

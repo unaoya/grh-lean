@@ -18,6 +18,8 @@ Known result: the passage from the half-plane to the critical line by the functi
 non-vanishing itself is `New.grh`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Complex DirichletCharacter

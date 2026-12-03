@@ -22,9 +22,12 @@ Known result: Witt's extension theorem for hermitian forms, here in a smooth loc
 isotropic vectors. See also `Lib.Adelic.Witt.IwasawaDecomposition`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New.Exchange
+namespace UnitaryGroups.Exchange
+open NumberFields.Exchange
 
 open Matrix ContDiff Norms.Elementwise Filter
 
@@ -165,4 +168,4 @@ lemma exists_contDiff_eventually_mulVec_eq {ε : m → ℤˣ} {x₀ : m → ℂ}
     exists_contDiff_carrying_isotropic hJ IsHermitianInvolution.isUnit h_iso hy_iso h_pair
   exact ⟨normalizeUnitaryFamily r x₀, normalizeUnitaryFamily_spec hr_smooth (hr.self_of_nhds h_iso) hr⟩
 
-end New.Exchange
+end UnitaryGroups.Exchange

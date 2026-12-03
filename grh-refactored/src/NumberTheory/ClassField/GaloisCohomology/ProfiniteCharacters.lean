@@ -6,38 +6,40 @@ public import Foundations.LinearAlgebra.General.Topology
 /-!
 # ℚ/ℤ, characters of profinite groups, and extension of homomorphisms
 
-`New.QZ` is `ℚ/ℤ` with the discrete topology, and a character of a profinite group `G`
-(`New.QZChar G`) is a continuous homomorphism `G → ℚ/ℤ`. The file first proves elementary facts:
+`NumberFields.QZ` is `ℚ/ℤ` with the discrete topology, and a character of a profinite group `G`
+(`ClassField.QZChar G`) is a continuous homomorphism `G → ℚ/ℤ`. The file first proves elementary facts:
 the exponential embedding of `ℚ/ℤ` into `ℂˣ`, the embedding of `ZMod n` into `ℚ/ℤ`, extension of
 homomorphisms into divisible groups, and equality of the orders of a finite abelian group and its
 dual. It then shows that characters separate points of the topological abelianisation of `G`, and
 that additive maps from characters to `ℚ/ℤ` are evaluations at its points; these facts are used to
-build Artin maps from their values on characters. `New.QZChar.abelianLift χ` denotes the map
+build Artin maps from their values on characters. `ClassField.QZChar.abelianLift χ` denotes the map
 induced by `χ` on the abelianisation, with values written multiplicatively.
 
 ## Main definitions and results
 
-* `New.QZ.exists_extend`: for abelian groups, homomorphisms to a divisible group extend along any
+* `NumberFields.QZ.exists_extend`: for abelian groups, homomorphisms to a divisible group extend along any
   homomorphism whose kernel they kill.
-* `New.card_hom_QZ`: a finite abelian group and its dual have the same order.
-* `New.QZChar.mem_of_forall_abelianLift`, `New.QZChar.abelianization_ext`: characters separate a
+* `ClassField.card_hom_QZ`: a finite abelian group and its dual have the same order.
+* `ClassField.QZChar.mem_of_forall_abelianLift`, `ClassField.QZChar.abelianization_ext`: characters separate a
   point from a closed subgroup of the abelianisation, and hence separate points.
-* `New.QZChar.exists_hom_abelianLift_eq`: every additive map from characters to `ℚ/ℤ` is evaluation
+* `ClassField.QZChar.exists_hom_abelianLift_eq`: every additive map from characters to `ℚ/ℤ` is evaluation
   at a point of the abelianisation, in a form that is multiplicative in a parameter.
-* `New.QZChar.continuous_iff_forall_isOpen_ker_comp`: a homomorphism from a commutative topological
+* `ClassField.QZChar.continuous_iff_forall_isOpen_ker_comp`: a homomorphism from a commutative topological
   group to the abelianisation is continuous exactly when its composite with each character has open
   kernel.
-* `New.exists_monoidHom_extend`, deduced from `New.QZ.exists_extend`: a homomorphism
+* `ClassField.exists_monoidHom_extend`, deduced from `NumberFields.QZ.exists_extend`: a homomorphism
   `θ` from a commutative group into a divisible commutative group, trivial on the preimage of a
   subgroup `H` under a homomorphism `f` of commutative groups, factors through `f` by a homomorphism
   trivial on `H`.
 
 Notions from other files:
-* `New.Z1 ρ`: the continuous 1-cocycles of `ρ`, that is the continuous `f : G → M` with
-  `f (g h) = f g + ρ g (f h)`; `New.QZChar G` is the case of the trivial action on `ℚ/ℤ`.
-* `New.QZChar.toHom χ`: the character `χ` as a group homomorphism to `ℚ/ℤ` written
-  multiplicatively; `New.QZChar.ker χ` is its kernel.
+* `ClassField.Z1 ρ`: the continuous 1-cocycles of `ρ`, that is the continuous `f : G → M` with
+  `f (g h) = f g + ρ g (f h)`; `ClassField.QZChar G` is the case of the trivial action on `ℚ/ℤ`.
+* `ClassField.QZChar.toHom χ`: the character `χ` as a group homomorphism to `ℚ/ℤ` written
+  multiplicatively; `ClassField.QZChar.ker χ` is its kernel.
 -/
+
+open ClassField Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -53,7 +55,10 @@ variable {n : ℕ}
   {G H A B W : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Monoid H]
   [TopologicalSpace H] [ContinuousMul H] [AddCommGroup A] [AddCommGroup B] [AddCommGroup W]
 
-namespace New.QZ
+namespace ClassField
+end ClassField
+namespace NumberFields.QZ
+open ClassField
 
 /-- For `n` positive, the class of `1 / n` in `ℚ/ℤ` has order `n`. -/
 lemma addOrderOf_mk_inv (hn : 0 < n) : addOrderOf (mk (n : ℚ)⁻¹) = n := by
@@ -77,7 +82,7 @@ def expUnit : Multiplicative QZ →* ℂˣ :=
 
 /-- The value of `expUnit` at the class of a rational number `x` is `exp (2 π i x)`. -/
 lemma coe_expUnit_ofAdd_mk (x : ℚ) :
-    (expUnit (.ofAdd (mk x)) : ℂ) = Complex.exp (x * (2 * Real.pi * Complex.I)) := by
+    (expUnit (.ofAdd (NumberFields.QZ.mk x)) : ℂ) = Complex.exp (x * (2 * Real.pi * Complex.I)) := by
   change Complex.exp ((2 * Real.pi / 1 * (x : ℝ) : ℝ) * Complex.I) = _
   congr 1
   push_cast
@@ -85,7 +90,7 @@ lemma coe_expUnit_ofAdd_mk (x : ℚ) :
 
 /-- The homomorphism `expUnit : x ↦ exp (2 π i x)` from `ℚ/ℤ` to `ℂˣ` has trivial kernel. -/
 lemma expUnit_eq_one_iff {a : Multiplicative QZ} : expUnit a = 1 ↔ a = 1 := by
-  obtain ⟨x, rfl⟩ : ∃ x : ℚ, Multiplicative.ofAdd (mk x) = a := mk_surjective a.toAdd
+  obtain ⟨x, rfl⟩ : ∃ x : ℚ, Multiplicative.ofAdd (NumberFields.QZ.mk x) = a := NumberFields.QZ.mk_surjective a.toAdd
   -- `exp (2 π i x) = 1` exactly when the rational number `x` is an integer.
   rw [Units.ext_iff, coe_expUnit_ofAdd_mk, Units.val_one, Complex.exp_eq_one_iff, ofAdd_eq_one,
     mk_eq_zero_iff]
@@ -113,14 +118,14 @@ lemma eq_zero_of_forall_hom_eq_zero {a : A} (h_eval : ∀ u : A →+ QZ, u a = 0
 /-- For `n` nonzero, the additive homomorphism `ℤ/n → ℚ/ℤ` sending the class of `k` to the class
 of `k / n`. -/
 def ofZMod (n : ℕ) [NeZero n] : ZMod n →+ QZ :=
-  ZMod.lift n ⟨zmultiplesHom QZ (mk (n : ℚ)⁻¹), int.divByNat_self n⟩
+  ZMod.lift n ⟨zmultiplesHom QZ (NumberFields.QZ.mk (n : ℚ)⁻¹), int.divByNat_self n⟩
 
 variable [NeZero n]
 
 /-- The embedding `ofZMod n` sends a residue `b` to the class in `ℚ/ℤ` of `b.val / n`, where
 `b.val` is the representative of `b` below `n`. -/
 lemma ofZMod_apply (b : ZMod n) : ofZMod n b = mk (b.val / n) := by
-  change (b.cast : ℤ) • mk (n : ℚ)⁻¹ = mk (b.val / n)
+  change (b.cast : ℤ) • NumberFields.QZ.mk (n : ℚ)⁻¹ = mk (b.val / n)
   simp [← map_zsmul, div_eq_mul_inv]
 
 @[simp]
@@ -128,16 +133,16 @@ lemma ofZMod_injective : Injective (ofZMod n) := by
   rw [ofZMod, lift_injective]
   refine fun k hk ↦ (intCast_zmod_eq_zero_iff_dvd k n).2 ?_
   -- An integer `k` kills the class of `1 / n` only if the order `n` of this class divides `k`.
-  change k • mk (n : ℚ)⁻¹ = 0 at hk
+  change k • NumberFields.QZ.mk (n : ℚ)⁻¹ = 0 at hk
   rwa [← addOrderOf_dvd_iff_zsmul_eq_zero, addOrderOf_mk_inv (pos n)] at hk
 
 /-- An element of `ℚ/ℤ` killed by `n` is in the image of the embedding `ofZMod n` of `ℤ/n`. -/
 lemma exists_ofZMod {a : QZ} (ha : n • a = 0) : ∃ b : ZMod n, ofZMod n b = a := by
-  obtain ⟨m, hm, rfl⟩ : ∃ m : ℕ, m < n ∧ mk (m / n * 1) = a :=
+  obtain ⟨m, hm, rfl⟩ : ∃ m : ℕ, m < n ∧ NumberFields.QZ.mk (m / n * 1) = a :=
     (AddCircle.nsmul_eq_zero_iff (pos n)).1 ha
   exact ⟨m, by simp [ofZMod_apply, mod_eq_of_lt hm]⟩
 
-/-- If `A` is killed by `n`, composing with `New.QZ.ofZMod n` is a bijection from the
+/-- If `A` is killed by `n`, composing with `NumberFields.QZ.ofZMod n` is a bijection from the
 homomorphisms `A →+ ZMod n` to the homomorphisms `A →+ ℚ/ℤ`. -/
 lemma bijective_ofZMod_comp (h_exp : ∀ a : A, n • a = 0) :
     Bijective ((ofZMod n).comp (M := A)) := by
@@ -174,7 +179,8 @@ lemma exists_finiteExtensionCandidate {m : ℕ} (candidates : Fin m → B →+ Z
   obtain ⟨i, rfl⟩ := h_cover w
   exact ⟨i, hv⟩
 
-end QZ
+end NumberFields.QZ
+namespace ClassField
 
 variable (A) [Finite A]
 
@@ -203,13 +209,13 @@ lemma card_hom_QZ : Nat.card (A →+ QZ) = Nat.card A := by
 
 instance : Finite (A →+ QZ) := finite_of_card_ne_zero (by simp [ne])
 
-end New
+end ClassField
 
 end RatModInt
 
 /-! ## Characters of a profinite group and its abelianisation -/
 
-namespace New
+namespace ClassField
 
 open Nat Subgroup Fact QuotientGroup MonoidHom QZ DFunLike
 
@@ -430,7 +436,7 @@ lemma continuous_iff_forall_isOpen_ker_comp [TopologicalSpace C] [IsTopologicalG
 
 end QZChar
 
-end New
+end ClassField
 
 /-! ## Extension of homomorphisms into a divisible group -/
 
@@ -439,12 +445,12 @@ section ExtendCharacter
 open QuotientGroup
 
 /-- Pull a supplied extension on the quotient back to the whole group. -/
-def New.quotientCharacterPullback {G C : Type*} [CommGroup G] [Monoid C]
+def ClassField.quotientCharacterPullback {G C : Type*} [CommGroup G] [Monoid C]
     (H : Subgroup G) (v : G ⧸ H →* C) : G →* C :=
   v.comp (mk' H)
 
 /-- The pullback kills the subgroup and agrees with the original character on its domain. -/
-lemma New.quotientCharacterPullback_spec {A G C : Type*} [CommGroup A] [CommGroup G]
+lemma ClassField.quotientCharacterPullback_spec {A G C : Type*} [CommGroup A] [CommGroup G]
     [Monoid C] (f : A →* G) (θ : A →* C) (H : Subgroup G) (v : G ⧸ H →* C)
     (hv : ∀ a : A, v (mk' H (f a)) = θ a) :
     H ≤ (quotientCharacterPullback H v).ker ∧ ∀ a : A, quotientCharacterPullback H v (f a) = θ a :=
@@ -458,7 +464,7 @@ homomorphism and `H` a subgroup of `G`. A homomorphism `θ : A → C` that is tr
 `f a ∈ H` factors as `χ ∘ f` for some homomorphism `χ : G → C` trivial on `H`.
 Divisibility gives an extension `v` on `G ⧸ H`. Given such a `v`,
 `quotientCharacterPullback H v` is the corresponding homomorphism on `G`. -/
-lemma New.exists_monoidHom_extend {A G C : Type*} [CommGroup A] [CommGroup G] [CommGroup C]
+lemma ClassField.exists_monoidHom_extend {A G C : Type*} [CommGroup A] [CommGroup G] [CommGroup C]
     [d : DivisibleBy (Additive C) ℤ] (f : A →* G) (θ : A →* C) (H : Subgroup G)
     (h_triv : ∀ a : A, f a ∈ H → θ a = 1) :
     ∃ χ : G →* C, H ≤ χ.ker ∧ ∀ a : A, χ (f a) = θ a := by

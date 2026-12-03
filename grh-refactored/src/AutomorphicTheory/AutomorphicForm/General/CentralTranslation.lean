@@ -7,11 +7,13 @@ public import AutomorphicTheory.Weil.DualPair.FiniteAction
 # Central translation and dimension of algebraic level forms
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Finset Space Submodule LinearMap
 
@@ -104,6 +106,6 @@ theorem finrank_ker_one_sub_algFormCentralRep_mul_relIndex
   rw [← finrank_map_subtype_eq, map_ker_one_sub_algFormCentralRep]
   exact relIndex_mul_finrank_levelSpace le_sup_left h_larger_free h_free
 
-end New
+end AutomorphicForm
 
 end

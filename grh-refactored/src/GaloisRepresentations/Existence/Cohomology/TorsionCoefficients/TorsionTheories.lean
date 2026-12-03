@@ -11,27 +11,27 @@ public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.ExtCocyc
 
 The file works in categories of functors to abelian groups. First, a class in `Ext² (N, K)` between
 functors with flat values is restricted along any functor and tensored with any abelian-group-valued
-functor, compatibly (`New.Variety.exists_isTensorClass`). Then the cohomology of a space over `X` is
+functor, compatibly (`Existence.Variety.exists_isTensorClass`). Then the cohomology of a space over `X` is
 computed on the category of elements of `X`. Last, the file treats cohomology theories with
 `ℓ`-torsion coefficients on categories over the test rings, families of ideals, and the theory of
 locally constant functions.
 
 ## Main definitions and results
 
-* `New.Variety.IsTensorClass`, `New.Variety.exists_isTensorClass`: a family of classes that extends
+* `Existence.Variety.IsTensorClass`, `Existence.Variety.exists_isTensorClass`: a family of classes that extends
   `S ⊗ ξ` from functors `S` with flat values to all functors, and its existence.
-* `New.Variety.hasUniversalPoints_elements`,
-  `New.Variety.isBijective_relFreeAb_tautologicalSection`, `New.Variety.sliceEquiv`: cohomology of a
-  space over `X` is computed on the category of elements of `X` (`New.Variety.elementsProj`).
-* `New.Variety.InvertsPrime`, `New.Variety.TestOver`: a local absolutely integrally closed ring `A`
+* `Existence.Variety.hasUniversalPoints_elements`,
+  `Existence.Variety.isBijective_relFreeAb_tautologicalSection`, `Existence.Variety.sliceEquiv`: cohomology of a
+  space over `X` is computed on the category of elements of `X` (`Existence.Variety.elementsProj`).
+* `Existence.Variety.InvertsPrime`, `Existence.Variety.TestOver`: a local absolutely integrally closed ring `A`
   in which `ℓ` is invertible, and the category of test rings over `A`.
-* `New.Variety.TorsionCoeff`, `New.Variety.Theory`: coefficients with Zariski descent, and theories,
-  where classes also extend from closed loci. `New.Variety.Theory.locallyConstant` is the theory of
+* `Existence.Variety.TorsionCoeff`, `Existence.Variety.Theory`: coefficients with Zariski descent, and theories,
+  where classes also extend from closed loci. `Existence.Variety.Theory.locallyConstant` is the theory of
   locally constant functions.
-* `New.Variety.IdealFamily`, `New.Variety.Theory.onZeros`: a compatible family of ideals, and the
+* `Existence.Variety.IdealFamily`, `Existence.Variety.Theory.onZeros`: a compatible family of ideals, and the
   coefficient that sees only the locus where it is zero.
-* `New.Variety.IdealFamily.isCohomEquiv_constToZeros`,
-  `New.Variety.TorsionCoeff.pullbackAlong_oneLocConst_surjective`: the map from `ℤ/ℓ` relative to
+* `Existence.Variety.IdealFamily.isCohomEquiv_constToZeros`,
+  `Existence.Variety.TorsionCoeff.pullbackAlong_oneLocConst_surjective`: the map from `ℤ/ℓ` relative to
   the locus where the ideal is the unit ideal to the locally constant functions on the zero locus is
   an equivalence for coefficients with Zariski descent, provided the locally constant functions
   along `g` underlie a theory `Θ`; hence every class on the constant functor `ℤ` with coefficients
@@ -39,20 +39,20 @@ locally constant functions.
   functions to `ℤ/ℓ`.
 
 Notions from other files:
-* `New.Variety.HasFlatValues F`: every value of `F` is a flat `ℤ`-module.
-* `New.Variety.restrictAlong φ`, `New.Variety.freeAb`: the functor `N ↦ N ∘ φ`, and the functor
+* `Existence.Variety.HasFlatValues F`: every value of `F` is a flat `ℤ`-module.
+* `Existence.Variety.restrictAlong φ`, `Existence.Variety.freeAb`: the functor `N ↦ N ∘ φ`, and the functor
   sending a set-valued functor `Y` to `ℤ[Y]`, the free abelian group on `Y(A)` at each `A`.
-* `New.Variety.relFreeAb U`, `New.Variety.abCoker α`: the functor `ℤ[V]/ℤ[U]` for `U ⊆ V`, whose Ext
+* `Existence.Variety.relFreeAb U`, `Existence.Variety.abCoker α`: the functor `ℤ[V]/ℤ[U]` for `U ⊆ V`, whose Ext
   groups are the relative cohomology of `(V, U)`; the cokernel of `α`, formed objectwise.
-* `New.Variety.IsTest`: a test ring A is reduced and absolutely integrally closed, and any a, b ∈ A
+* `Existence.Variety.IsTest`: a test ring A is reduced and absolutely integrally closed, and any a, b ∈ A
   admit an idempotent e with a ∣ eb and b ∣ (1 − e)a.
-* `New.Variety.Comparison`: a functor φ : C' → C with a map F∘φ → F'; it `IsBijective` along α :
+* `Existence.Variety.Comparison`: a functor φ : C' → C with a map F∘φ → F'; it `IsBijective` along α :
   N' → N∘φ if Ext^n(N, F) → Ext^n(N', F') is bijective for all n. `HasUniversalPoints u`, a
   sufficient condition: the fibres of u over points are representable, with the same coefficients.
-* `New.Variety.IsCohomDense`, `New.Variety.HasZariskiDescent`: `U ⊆ Y` is dense for `F` if, for
+* `Existence.Variety.IsCohomDense`, `Existence.Variety.HasZariskiDescent`: `U ⊆ Y` is dense for `F` if, for
   every point `h_A → Y`, the inclusion of the preimage of `U` induces bijections on Ext with
   coefficients `F`; `F` has Zariski descent if every `U` that contains `Y` near each maximal ideal
-  (`New.Variety.IsZariskiLocallyTop`) is dense for `F`.
+  (`Existence.Variety.IsZariskiLocallyTop`) is dense for `F`.
 
 ## Relation to the literature
 
@@ -65,11 +65,14 @@ is stated here. Source: for the setting, Milne, Étale Cohomology, Ch. VI.
 See also `GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits` and `GaloisRepresentations.Existence.PadicComparison.Duality.GoodPairs`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Tensoring a degree 2 class between flat functors with every functor
@@ -77,9 +80,9 @@ namespace New.Variety
 A class `ξ` in `Ext² (N, K)` between functors with flat values is written as a product of two
 extension classes of short exact sequences that stay exact after tensoring, and a map.
 
-Conventions: `New.Variety.AbFunctor` is the category of covariant functors to abelian groups,
-`New.Variety.H` is `Ext` in it, `New.Variety.TotalH` the sum over all degrees with the Yoneda
-product `New.Variety.TotalH.comp`, and `New.Variety.abTensor` the pointwise tensor product.
+Conventions: `Existence.Variety.AbFunctor` is the category of covariant functors to abelian groups,
+`Existence.Variety.H` is `Ext` in it, `Existence.Variety.TotalH` the sum over all degrees with the Yoneda
+product `Existence.Variety.TotalH.comp`, and `Existence.Variety.abTensor` the pointwise tensor product.
 -/
 
 section TensoringClasses
@@ -133,7 +136,7 @@ structure IsTensorClass [HasFlatValues N] [HasFlatValues K] (ξ : H N K 2)
 be tensored with every functor, flat or not, compatibly: there is a family of classes in
 `Ext² (S ⊗ φ^* N, S ⊗ φ^* K)`, for every functor `φ : D ⥤ C` and every `S` on `D`, that commutes
 with classes between the `S`, is the restricted and tensored `ξ` for `S` with flat values, and is
-compatible with restriction (`New.Variety.IsTensorClass`). -/
+compatible with restriction (`Existence.Variety.IsTensorClass`). -/
 lemma exists_isTensorClass [HasFlatValues N] [HasFlatValues K] (ξ : H N K 2) :
     ∃ h : TensorClassFamily N K, IsTensorClass ξ h := by
   -- Cover N twice by sums of representables: ξ is the product of two extension classes and a map u.
@@ -212,7 +215,7 @@ variable {C C' : Type 1} [Category C] [Category C']
 
 /-- Let `φ : C' ⥤ C` be full and faithful, `q : φ A ⟶ b`, and `R` a sieve on `A` such that a map `f`
 out of `A` lies in `R` exactly when `φ f` factors through `q`, and then it factors uniquely. Let `b`
-be acyclic for `F` along `φ` (`New.Variety.IsAcyclicAt`: with coefficients `φ ⋙ F`, `Hom (b, φ –)`
+be acyclic for `F` along `φ` (`Existence.Variety.IsAcyclicAt`: with coefficients `φ ⋙ F`, `Hom (b, φ –)`
 has cohomology `F b` in degree `0` only). If `F.map q` is onto, then in every degree `n` restriction
 `H^n (h_A, φ ⋙ F) → H^n (R, φ ⋙ F)` is onto; here `h_A = reprBy A` is the functor `Hom (A, –)`,
 lifted to a higher universe. -/
@@ -265,7 +268,7 @@ lemma surjective_restrict_of_quotient_sieve {A : C'} {R : Subfunctor (reprBy A)}
 
 /-- Let `φ : C' ⥤ C` be full and faithful, `q : φ A ⟶ b`, and `R` a sieve on `A` that
 contains every `f` such that `φ f` factors through `q`. Let `b` be acyclic for `F` along `φ`
-(`New.Variety.IsAcyclicAt`). Then a section `x` of `F` at `φ A` that dies along every map in `R`
+(`Existence.Variety.IsAcyclicAt`). Then a section `x` of `F` at `φ A` that dies along every map in `R`
 dies along `q`. -/
 lemma map_eq_zero_of_dies_along_quotient_sieve {A : C'} {R : Subfunctor (reprBy A)} [φ.Full]
     [φ.Faithful] {b : C} (q : φ A ⟶ b)
@@ -286,11 +289,11 @@ lemma map_eq_zero_of_dies_along_quotient_sieve {A : C'} {R : Subfunctor (reprBy 
 
 /-- Let `φ : C' ⥤ C` be full and faithful, `q : φ A ⟶ b`, and `R` the sieve of the maps `f` out of
 `A` such that `φ f` factors, uniquely, through `q`. Let `b` be acyclic for `F` along `φ`
-(`New.Variety.IsAcyclicAt`: with coefficients `φ ⋙ F`, `Hom (b, φ –)` has cohomology `F b` in
+(`Existence.Variety.IsAcyclicAt`: with coefficients `φ ⋙ F`, `Hom (b, φ –)` has cohomology `F b` in
 degree `0` only). (a) If `F.map q` is onto, restriction `H^n (h_A, φ ⋙ F) → H^n (R, φ ⋙ F)` is
 onto for all `n`. (b) A section of `F` at `φ A` that dies along every map in `R` dies along `q`.
-Part (a) is `New.Variety.surjective_restrict_of_quotient_sieve`, part (b) is
-`New.Variety.map_eq_zero_of_dies_along_quotient_sieve`. -/
+Part (a) is `Existence.Variety.surjective_restrict_of_quotient_sieve`, part (b) is
+`Existence.Variety.map_eq_zero_of_dies_along_quotient_sieve`. -/
 lemma surjective_and_map_eq_zero_of_quotient_sieve {A : C'} {R : Subfunctor (reprBy A)} [φ.Full]
     [φ.Faithful] {b : C} (q : φ A ⟶ b)
     (h_factor : ∀ {d : C'} (f : A ⟶ d), ⟨f⟩ ∈ R d → ∃! g : b ⟶ φ.obj d, q ≫ g = φ.map f)
@@ -319,7 +322,7 @@ X, whose objects are the pairs (c, x) with x ∈ X(c). -/
 abbrev elementsProj (X : C ⥤ Type 1) : X.Elements ⥤ C := Functor.Elements.π X
 
 /-- Universal points pass to categories of elements. Let `u : E' ⟶ c.functor ⋙ E` have universal
-points (`New.Variety.Comparison.HasUniversalPoints`) for the comparison `c` from `F` to `F'`, and
+points (`Existence.Variety.Comparison.HasUniversalPoints`) for the comparison `c` from `F` to `F'`, and
 let `X` be a set-valued functor on `C`. Then `u`, pulled back to the category of elements of
 `c.functor ⋙ X`, has universal points for the comparison that `c` induces from the elements of `X`
 (coefficient `F` restricted there) to those of `c.functor ⋙ X`. -/
@@ -352,7 +355,7 @@ private lemma bijective_map_id (G : AbFunctor C) (b : C) :
   exact bijective_id
 
 /-- For an element a = (c, x) of E, the forgetful map from morphisms out of a to morphisms out of c
-has universal points (`New.Variety.Comparison.HasUniversalPoints`) for the restriction of G to the
+has universal points (`Existence.Variety.Comparison.HasUniversalPoints`) for the restriction of G to the
 category of elements of E. -/
 lemma hasUniversalPoints_reprBy_elements (a : E.Elements) :
     HasUniversalPoints (Comparison.restrict (elementsProj E) G) (Y := reprBy a.obj) (Y' := reprBy a)
@@ -374,8 +377,8 @@ lemma hasUniversalPoints_reprBy_elements (a : E.Elements) :
 def tautologicalSection : onePointFunctor X.Elements ⟶ elementsProj X ⋙ X :=
   sectionMap ⟨fun a ↦ a.2, fun f ↦ f.2⟩
 
-/-- The tautological section `New.Variety.tautologicalSection` has universal points
-(`New.Variety.Comparison.HasUniversalPoints`) for the restriction of any coefficient G to the
+/-- The tautological section `Existence.Variety.tautologicalSection` has universal points
+(`Existence.Variety.Comparison.HasUniversalPoints`) for the restriction of any coefficient G to the
 category of elements of X. -/
 lemma hasUniversalPoints_elements :
     HasUniversalPoints (Comparison.restrict (elementsProj X) G) tautologicalSection := by
@@ -391,7 +394,7 @@ lemma hasUniversalPoints_elements :
 
 /-- The relative cohomology of a pair `U ⊆ X` is computed on the category of elements of `X`, as
 that of the point relative to the preimage of `U`: restricting to the elements of `X` and pulling
-back along the tautological section (`New.Variety.tautologicalSection`) gives bijections
+back along the tautological section (`Existence.Variety.tautologicalSection`) gives bijections
 `Ext^n (ℤ[X]/ℤ[U], G) → Ext^n (ℤ[pt]/ℤ[U'], G')` for all `n`, where `U'` is the preimage of `U`
 and `G'` is `G` restricted to the elements of `X`. -/
 lemma isBijective_relFreeAb_tautologicalSection (U : Subfunctor X) :
@@ -511,7 +514,7 @@ abbrev locConstAlong [InvertsPrime A ℓ] : C ⥤ AddCommGrpCat :=
   g ⋙ TestOver.toTest A ⋙ locConstCoeff ⟨ZMod ℓ⟩
 
 /-- A coefficient along g: a functor F (the field `functor`) to abelian groups, killed by ℓ, that
-satisfies Zariski descent (`New.Variety.HasZariskiDescent`) for the rings g(c). -/
+satisfies Zariski descent (`Existence.Variety.HasZariskiDescent`) for the rings g(c). -/
 structure TorsionCoeff [InvertsPrime A ℓ] where
   /-- The coefficient, a functor from `C` to abelian groups. -/
   functor : AbFunctor C
@@ -540,8 +543,8 @@ def killingMaps {c : C} (I : Ideal (ι.obj c)) : Subfunctor (reprFunctor.obj ⟨
   map := by simp_all [reprFunctor, ← Ideal.map_map]
 
 /-- A theory: an `ℓ`-torsion coefficient `F` (the field `functor`) with Zariski descent
-(`New.Variety.TorsionCoeff`) that behaves well on closed loci. For an ideal `I` of the ring at `c`,
-let `Z ⊆ Hom (c, -)` be the maps that kill `I` (`New.Variety.killingMaps`). Then
+(`Existence.Variety.TorsionCoeff`) that behaves well on closed loci. For an ideal `I` of the ring at `c`,
+let `Z ⊆ Hom (c, -)` be the maps that kill `I` (`Existence.Variety.killingMaps`). Then
 `H^n (Hom (c, -), F) → H^n (Z, F)` is onto, and a section of `F` over `c` that dies along `Z`
 vanishes near every maximal ideal containing `I`. -/
 structure Theory extends TorsionCoeff g where
@@ -598,7 +601,7 @@ def IdealFamily.zerosCoeff (G : AbFunctor C) {ι : C ⥤ CommRingCat.{0}} (I : I
   map f := AddCommGrpCat.ofHom
     (QuotientAddGroup.map _ _ (G.map f).hom fun x hx d g hd ↦ by simpa using hx d (f ≫ g) hd)
 
-/-- The quotient morphism from G to `New.Variety.IdealFamily.zerosCoeff`, sending each section to
+/-- The quotient morphism from G to `Existence.Variety.IdealFamily.zerosCoeff`, sending each section to
 its class. -/
 def IdealFamily.toZerosCoeff (G : AbFunctor C) {ι : C ⥤ CommRingCat.{0}}
     (I : IdealFamily ι) : G ⟶ I.zerosCoeff G where
@@ -617,7 +620,7 @@ lemma IdealFamily.bijective_toZerosCoeff (G : AbFunctor C) {ι : C ⥤ CommRingC
   simpa using h_dies d (𝟙 d) h_bot
 
 /-- Let `V` be a subfunctor of the one-point functor that is dense for `F`
-(`New.Variety.IsCohomDense`); it picks the objects `c` with `⟨⟩ ∈ V c`. A map `α : M ⟶ N` of
+(`Existence.Variety.IsCohomDense`); it picks the objects `c` with `⟨⟩ ∈ V c`. A map `α : M ⟶ N` of
 functors to abelian groups that is bijective at each of these objects is an equivalence for `F`:
 `Ext^n (N, F) → Ext^n (M, F)` is bijective for all `n`. -/
 lemma IsCohomDense.isCohomEquiv_of_bijective_on {F M N : AbFunctor C} {α : M ⟶ N}
@@ -682,7 +685,7 @@ lemma exists_locConst_eq_const {c : C} (s : locConstAlong g c)
   -- once `a` is a unit, every prime `Q` at `d` pulls back into `D(a)`, where `s` is constant
   exact h_const (Q.asIdeal.notMem_of_isUnit hf)
 
-/-- The theory (`New.Variety.Theory`) on the category of tests over A whose coefficient sends B to
+/-- The theory (`Existence.Variety.Theory`) on the category of tests over A whose coefficient sends B to
 the locally constant functions Spec B → ℤ/ℓ. -/
 def Theory.locallyConstant : Theory (𝟭 (TestOver A)) where
   functor := locConstAlong (𝟭 (TestOver A))
@@ -769,7 +772,7 @@ def Theory.onElements : Theory (elementsProj X ⋙ g) :=
 
 /-- Zero sections of the kernel of `I.toZerosCoeff Θ.functor`, together with the objects where `I`
 is the unit ideal (the preimage of `I.topLocus` under the map `toUnit _` to the one-point functor),
-are locally everything (`New.Variety.IsZariskiLocallyTop`). So if a section `x` of `Θ.functor` over
+are locally everything (`Existence.Variety.IsZariskiLocallyTop`). So if a section `x` of `Θ.functor` over
 `c` dies along every map `c ⟶ d` with `I_d = 0`, then each maximal ideal `m` of the ring of `c`
 misses some `a` such that every map `c ⟶ d` inverting `a` kills `x` or makes `I_d` the unit
 ideal. -/
@@ -791,7 +794,7 @@ lemma Theory.isZariskiLocallyTop_ker_toZerosCoeff :
 
 /-- Let `Θ` be a theory and `I` a family of ideals on the category `C`. The locus `I.botLocus` of
 the objects where `I` is zero is dense for the coefficient `I.zerosCoeff Θ.functor`
-(`New.Variety.IsCohomDense`): for every object `c`, restriction from all maps out of `c` to the maps
+(`Existence.Variety.IsCohomDense`): for every object `c`, restriction from all maps out of `c` to the maps
 into that locus is bijective on `Ext^n` for all `n`. -/
 lemma Theory.isCohomDense_botLocus : IsCohomDense (I.zerosCoeff Θ.functor) I.botLocus := by
   -- injectivity in degree `0` (higher degrees of the source vanish), and surjectivity
@@ -832,7 +835,7 @@ lemma Theory.isCohomDense_botLocus : IsCohomDense (I.zerosCoeff Θ.functor) I.bo
     exact (h_push.surjective.comp h_sur).forall.2 fun x ↦ ⟨_, map_push _ _ x⟩
 
 /-- The coefficient obtained from the theory Θ by dividing by the sections at c that are killed
-by every map c → d with I_d = 0 (`New.Variety.IdealFamily.zerosCoeff`). -/
+by every map c → d with I_d = 0 (`Existence.Variety.IdealFamily.zerosCoeff`). -/
 def Theory.onZeros : TorsionCoeff g where
   functor := I.zerosCoeff Θ.functor
   prime_smul_eq_zero c := Quot.ind fun x ↦ congrArg _ (Θ.prime_smul_eq_zero c x)
@@ -898,7 +901,7 @@ def IdealFamily.constToZeros :
       rw [map_nsmul, Theory.locallyConstant.prime_smul_eq_zero])⟧))
 
 omit [NeZero ℓ] in
-/-- The map `New.Variety.IdealFamily.constToZeros` sends the class of `n` times the generator to the
+/-- The map `Existence.Variety.IdealFamily.constToZeros` sends the class of `n` times the generator to the
 class of the constant function `n`. -/
 lemma IdealFamily.constToZeros_zsmul_mk (c : C) (n : ℤ) :
     I.constToZeros c ⟦n • relFreeAb.mk I.topLocus ⟨⟩⟧ = ⟦⟨.const _ n⟩⟧ := by
@@ -914,8 +917,8 @@ omit [NeZero ℓ] in
 /-- Let `g` be a functor from a category `C` to tests over `A`, with a theory `Θ` whose coefficient
 is the locally constant `ℤ/ℓ`-valued functions, and `I` a family of ideals of the rings `g(c)`.
 Then for every functor `φ : C' ⥤ C` and every coefficient `F'` on `C'` with Zariski descent for the
-rings of `φ ⋙ g`, the map `New.Variety.IdealFamily.constToZeros`, restricted along `φ`, is an
-equivalence for `F'` (`New.Variety.IsCohomEquiv`). -/
+rings of `φ ⋙ g`, the map `Existence.Variety.IdealFamily.constToZeros`, restricted along `φ`, is an
+equivalence for `F'` (`Existence.Variety.IsCohomEquiv`). -/
 lemma IdealFamily.isCohomEquiv_constToZeros (hΘ : Θ.functor = locConstAlong g)
     (hF : HasZariskiDescent (ringOf (φ ⋙ g)) F') :
     IsCohomEquiv F' (φ.whiskerLeft I.constToZeros) := by
@@ -1000,11 +1003,12 @@ lemma TorsionCoeff.pullbackAlong_oneLocConst_surjective :
 
 end Theories
 
-end New.Variety
+end Existence.Variety
 
 end
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory ObjectProperty CommAlgCat
 
@@ -1020,4 +1024,4 @@ T → c. -/
 abbrev testSpec.asAlgHom {c : ObjectProperty.FullSubcategory fun (x : CommAlg A) ↦ IsTest x}
     (ψ : testSpec A T c) : T →ₐ[A] c.obj := ψ.down.hom
 
-end New.Variety
+end Existence.Variety

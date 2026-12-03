@@ -15,6 +15,8 @@ places with norm prime to the levels. A twist is nontrivial at every place of it
 and the powers of an m-fold twist up to the number of lifts are twists.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -43,9 +45,9 @@ structure TameChar where
   /-- The automorphic character `ϑ` of `U(1)(𝔸)`. -/
   toAutChar : AutChar D.E
   /-- The modulus: a finite set of finite places of `E`. -/
-  Q : Finset (New.FinPlace D.E)
+  Q : Finset (NumberFields.FinPlace D.E)
   /-- The tame part: one character of the residue field at each finite place. -/
-  tamePart : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ
+  tamePart : (w : NumberFields.FinPlace D.E) → MulChar (ResField w) ℂ
   /-- The character has weight `0` and tame part `tamePart`. -/
   hasWeight : toAutChar.HasWeight 0 tamePart
   /-- The tame part is trivial outside `Q`. -/

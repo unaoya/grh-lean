@@ -12,7 +12,7 @@ to a multiplicative inequality of the suprema of the nonnegative parts.
 
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open scoped ENNReal
 
@@ -61,6 +61,6 @@ lemma forall_le_exp_add_iff_iSup_ofReal_le {α β : Type*} (u : α → ℝ) (v :
     exact (le_iSup (fun b ↦ ENNReal.ofReal (v b)) b).trans
       (h.trans (mul_le_mul_right h_bound _))
 
-end New
+end AutomorphicForm
 
 end

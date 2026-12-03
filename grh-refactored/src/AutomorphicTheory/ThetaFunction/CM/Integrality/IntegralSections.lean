@@ -5,9 +5,9 @@ public import AutomorphicTheory.ThetaFunction.CM.Integrality.IntegralParameter
 /-!
 # The integrality principle in one variable
 
-* `New.CMLattice.mem_span_monomialSection`: a section with integral torsion values is an integral
-  combination of monomials; `New.CMLattice.sectionPolynomials_integralEvenExpansion` treats even sections.
-* `New.CMLattice.thetaTaylorQuotient_spec`: its Taylor series lies in `θ ^ m 𝒪[[y]]`.
+* `ThetaFunction.CMLattice.mem_span_monomialSection`: a section with integral torsion values is an integral
+  combination of monomials; `ThetaFunction.CMLattice.sectionPolynomials_integralEvenExpansion` treats even sections.
+* `ThetaFunction.CMLattice.thetaTaylorQuotient_spec`: its Taylor series lies in `θ ^ m 𝒪[[y]]`.
 
 Write the section as `θ ^ m (P₀(x) + y P₁(x))`, where `P₁ = 0` if the section is even, and
 interpolate at the nodes `x(tᵢ)`, where `tᵢ = t / 2 ^ i` and `i ≥ 1`. The numbers `θ[tᵢ]`, `x'(tᵢ)`
@@ -42,11 +42,13 @@ points `t / 2 ^ i` are treated, by doubling. Source: Ramachandra and Robert; Kub
 *Modular Units*.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open PowerSeries
 
-namespace New
+namespace ThetaFunction
 
 /-- Lagrange interpolation: if the points `x i` are integral and any two have difference of norm
 `1`, then a polynomial with integral values at all of them has integral coefficients. -/
@@ -684,4 +686,4 @@ lemma thetaTaylorQuotient_spec (hf : f ∈ C.sections m) (h_int : C.HasIntegralV
 
 end CMLattice
 
-end New
+end ThetaFunction

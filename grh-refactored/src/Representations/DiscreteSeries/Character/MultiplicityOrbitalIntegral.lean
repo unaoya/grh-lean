@@ -6,35 +6,35 @@ public import Representations.DiscreteSeries.FlenstedJensen.KernelFixes
 /-!
 # K-type multiplicities of the discrete series and orbital integrals as Laurent polynomials
 
-Let `G = New.USign ε` be the unitary group of `diag ε`, and let `K = New.maxCompactU ε` be its
-subgroup of unitary matrices. Let `ψ = New.HCParam.dsCoeff l` be the discrete series coefficient
-with parameter `l = 2λ`. On the torus `New.diagTorus ε`, consider the normalised orbital integral
-Θ(x) = `New.HCParam.formalDegree l` ∫_G ψ(g⁻¹ x g) dg. Θ times suitable products of differences
+Let `G = MatrixAlgebra.USign ε` be the unitary group of `diag ε`, and let `K = MatrixAlgebra.maxCompactU ε` be its
+subgroup of unitary matrices. Let `ψ = DiscreteSeries.HCParam.dsCoeff l` be the discrete series coefficient
+with parameter `l = 2λ`. On the torus `NumberFields.diagTorus ε`, consider the normalised orbital integral
+Θ(x) = `DiscreteSeries.HCParam.formalDegree l` ∫_G ψ(g⁻¹ x g) dg. Θ times suitable products of differences
 `x_a - x_b` is a Laurent polynomial, and the integrality of the multiplicities is the key input for
 this.
 
 ## Main definitions and results
 
-* `New.Orbital.exists_kType_multiplicity`: for a dominant weight ν and a large gap,
+* `DiscreteSeries.Orbital.exists_kType_multiplicity`: for a dominant weight ν and a large gap,
   `formalDegree * ∫_G ∫_K conj (kTypeChar ν k) ψ(g⁻¹ k g)` is a natural number, `1` for ν equal to
-  the lowest `K`-type `New.HCParam.lowestKType l` and `0` for ν off
-  `lowestKType l + New.HCParam.rootCone l`.
-* `New.Orbital.integrable_mul_dsCoeff_conj`: for the gap 500 n³ + 10 n⁵, the orbital integrals times
+  the lowest `K`-type `DiscreteSeries.HCParam.lowestKType l` and `0` for ν off
+  `lowestKType l + DiscreteSeries.HCParam.rootCone l`.
+* `DiscreteSeries.Orbital.integrable_mul_dsCoeff_conj`: for the gap 500 n³ + 10 n⁵, the orbital integrals times
   a power of the product over the noncompact roots converge absolutely, uniformly on `K`.
-* `New.Orbital.IsConeSeriesMultiple`: `P` is `D` times a formal series with coefficient `1` at
+* `DiscreteSeries.Orbital.IsConeSeriesMultiple`: `P` is `D` times a formal series with coefficient `1` at
   `x^a` whose exponents lie in alternants of weights in `a` plus the root cone.
-* `New.Orbital.exists_laurent_orbital_integral`: the orbital integral times the denominators is a
+* `DiscreteSeries.Orbital.exists_laurent_orbital_integral`: the orbital integral times the denominators is a
   Laurent polynomial that is such a multiple.
 
 Notions from other files:
-* `New.weightMinors`: the coefficient m_ν of a highest vector of weight ν, a product of principal
+* `MatrixAlgebra.weightMinors`: the coefficient m_ν of a highest vector of weight ν, a product of principal
   minors and a power of the determinant.
-* `New.HCParam.HasLargeGap`: l = 2λ is a parameter with |λ_i - λ_j| ≥ 500 n³ + A whenever
+* `DiscreteSeries.HCParam.HasLargeGap`: l = 2λ is a parameter with |λ_i - λ_j| ≥ 500 n³ + A whenever
   ε_i ≠ ε_j.
-* `New.IsKDominant ε (-l) ν`, below "`K`-dominant in the order of `-l`": `ν j ≤ ν i` whenever
+* `DiscreteSeries.IsKDominant ε (-l) ν`, below "`K`-dominant in the order of `-l`": `ν j ≤ ν i` whenever
   `ε i = ε j` and `l j < l i`, so ν is dominant for the compact roots that are positive for l.
-* `New.HCParam.lowestKType`: Λ = λ + ρ - 2ρ_c, the highest weight of the lowest K-type.
-* `New.HCParam.formalDegree`: for signs ε and l = 2λ, the reciprocal of the integral of |c_λ|² over
+* `DiscreteSeries.HCParam.lowestKType`: Λ = λ + ρ - 2ρ_c, the highest weight of the lowest K-type.
+* `DiscreteSeries.HCParam.formalDegree`: for signs ε and l = 2λ, the reciprocal of the integral of |c_λ|² over
   U(diag ε) for the compact dual measure.
 
 ## Relation to the literature
@@ -45,13 +45,15 @@ See `Representations.DiscreteSeries.Character.FormalDegree`.
 /-!
 ## Multiplicities of K-types computed via characters
 
-`K` carries the Haar probability measure `New.haarK ε`. `New.HCParam.kTypeChar ν` is the mean over
-conjugation by `K` of `New.weightMinors ν`, divided by `New.HCParam.kTypeNormSq ν`.
+`K` carries the Haar probability measure `DiscreteSeries.haarK ε`. `DiscreteSeries.HCParam.kTypeChar ν` is the mean over
+conjugation by `K` of `MatrixAlgebra.weightMinors ν`, divided by `DiscreteSeries.HCParam.kTypeNormSq ν`.
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Orbital
+namespace DiscreteSeries.Orbital
 
 open Matrix MeasureTheory Finset ComplexConjugate DiscreteSeries InnerProductSpace GlModule
   Norms.L2Operator HCParam
@@ -247,9 +249,9 @@ lemma mean_coefficient_eq_sum_norm_sq [Nonempty n] [hg : l.HasLargeGap A]
   simpa [φ_u, v_sum, v_b, b_u, ← mul_sum, sub_eq_zero, ← inv_mul_eq_iff_eq_mul₀, mul_assoc,
     ne_of_gt] using h_rep
 
-/-- Let `n` be nonempty, let `l = 2λ` have a large gap (`New.HCParam.HasLargeGap` with constant `A`)
+/-- Let `n` be nonempty, let `l = 2λ` have a large gap (`DiscreteSeries.HCParam.HasLargeGap` with constant `A`)
 and let `ν` be `K`-dominant in the order of `-l`. Put `R g = ∫_K ψ(g⁻¹ k g) conj (kTypeChar ν k) dk`
-with `ψ = New.HCParam.dsCoeff l` the discrete series coefficient and `kTypeChar ν` the character of
+with `ψ = DiscreteSeries.HCParam.dsCoeff l` the discrete series coefficient and `kTypeChar ν` the character of
 the `K`-type of highest weight `ν`. Then `R` is integrable over the group, and
 `formalDegree l * ∫ R` is a natural number `m`, the multiplicity of that `K`-type: `m = 1` for the
 lowest `K`-type `ν = lowestKType l`, and `m = 0` unless `ν - lowestKType l` lies in the cone
@@ -303,19 +305,19 @@ lemma exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν : IsKDo
       rw [← key, integral_conj_weightMinors_mul_dsCoeff_eq_zero hg x x⁻¹ hν h_cone, mul_zero]
     exact hm (by simpa [hS] using h_dim)
 
-end New.Orbital
+end DiscreteSeries.Orbital
 
 /-!
 ## Orbital integrals times root products as Laurent polynomials
 
 The idea: let D be a power of the product of `x_a - x_b` over `ε a ≠ ε b`, `l a < l b`. Then D Θ
 converges and extends to a continuous class function on K. Its coefficients against the characters
-of K are integers (`New.Orbital.exists_kType_multiplicity`) and square-summable, so only finitely
+of K are integers (`DiscreteSeries.Orbital.exists_kType_multiplicity`) and square-summable, so only finitely
 many are not zero.
 
 Conventions: `ℂ[n → ℤ]` is the ring of Laurent polynomials, `P.coeff` the coefficient function,
-`New.Orbital.torusEval x` evaluation at a point of the torus. `New.HCParam.rootProd l r` is the
-product of `x_a - x_b` over the pairs with `r (ε a) (ε b)`, `l b < l a`. `New.Orbital.alternant ε μ`
+`DiscreteSeries.Orbital.torusEval x` evaluation at a point of the torus. `DiscreteSeries.HCParam.rootProd l r` is the
+product of `x_a - x_b` over the pairs with `r (ε a) (ε b)`, `l b < l a`. `DiscreteSeries.Orbital.alternant ε μ`
 is the alternant ∑ sgn(w) x^(μ ∘ w) over the permutations w that preserve `ε`; for injective `l`,
 δ = `l.lowerCount Eq` is the exponent whose alternant is the Weyl denominator `l.rootProd Eq`.
 -/
@@ -325,12 +327,12 @@ section OrbitalLaurent
 open Matrix MeasureTheory Finset AddMonoidAlgebra Equiv ConjAct InnerProductSpace ContinuousMap
   CStarRing Norms.L2Operator Fintype Metric Int
 
-variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (l : New.HCParam ε)
+variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (l : DiscreteSeries.HCParam ε)
 
 /-- `P` is `D` times a formal series `t` with `t a = 1`, each of whose exponents occurs in the
-alternant `New.Orbital.alternant ε μ` for some `μ` such that `μ - a` lies in the cone of positive
-roots `New.HCParam.rootCone l`. -/
-def New.Orbital.IsConeSeriesMultiple (a : n → ℤ) (D P : ℂ[n → ℤ]) : Prop :=
+alternant `DiscreteSeries.Orbital.alternant ε μ` for some `μ` such that `μ - a` lies in the cone of positive
+roots `DiscreteSeries.HCParam.rootCone l`. -/
+def DiscreteSeries.Orbital.IsConeSeriesMultiple (a : n → ℤ) (D P : ℂ[n → ℤ]) : Prop :=
   ∃ t : (n → ℤ) → ℂ,
     (∀ γ : n → ℤ, P.coeff γ = D.coeff.sum fun (β : n → ℤ) (c : ℂ) ↦ c * t (-β + γ)) ∧
     t a = 1 ∧
@@ -339,7 +341,7 @@ def New.Orbital.IsConeSeriesMultiple (a : n → ℤ) (D P : ℂ[n → ℤ]) : Pr
 /-- Let `n` be nonempty, `u` in `U(diag ε)` and `t` a point of the torus, and put `g = u⁻¹ t u`.
 For the operator norms `(‖u‖ / 2)² |∏ (t_a - t_b)| ≤ (2 ‖g‖)^m`, the product being over the
 `m` pairs in `oppositePairs ε`, those with `ε a = 1 ≠ ε b`. -/
-lemma New.Orbital.sq_norm_mul_norm_prod_sub_le [Nonempty n] (u : USign ε) (t : n → Circle) :
+lemma DiscreteSeries.Orbital.sq_norm_mul_norm_prod_sub_le [Nonempty n] (u : USign ε) (t : n → Circle) :
     (‖u.val.val‖ / 2) ^ 2 * ‖∏ p ∈ oppositePairs ε, (t p.1 - t p.2 : ℂ)‖ ≤
       (2 * ‖(u⁻¹ * diagTorus ε t * u).val.val‖) ^ #(oppositePairs ε) := by
   -- Bound both sides against the principal minor on the signs + of ∏ (g - t_i) over ε i ≠ 1.
@@ -380,7 +382,7 @@ pairs with `ε a ≠ ε b` and `l a < l b` (the noncompact roots positive for `-
 `U(diag ε)`, with values in the continuous functions on `K` with the supremum norm, is integrable.
 In particular the orbital integral of `l.dsCoeff` converges absolutely at each point of the torus
 with distinct entries, where `d` is not zero. -/
-lemma New.Orbital.integrable_mul_dsCoeff_conj [Nonempty n] (hg : l.HasLargeGap (10 * card n ^ 5))
+lemma DiscreteSeries.Orbital.integrable_mul_dsCoeff_conj [Nonempty n] (hg : l.HasLargeGap (10 * card n ^ 5))
     {d : C(maxCompactU ε, ℂ)} (hd : ∀ (y : maxCompactU ε) (x : n → Circle),
       d (y * diagTorusK x * y⁻¹) = torusEval x ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1)))
     {ψ : C(USign ε, C(maxCompactU ε, ℂ))}
@@ -422,7 +424,7 @@ lemma New.Orbital.integrable_mul_dsCoeff_conj [Nonempty n] (hg : l.HasLargeGap (
 
 /-- If all coefficients of a vector against an orthonormal family are integers, only finitely many
 are not zero: they tend to zero by Bessel's inequality. -/
-lemma New.Orbital.finite_support_inner_of_int {ι H : Type*} [NormedAddCommGroup H]
+lemma DiscreteSeries.Orbital.finite_support_inner_of_int {ι H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] {v : ι → H} (hv : Orthonormal ℂ v) {x : H}
     (h_int : ∀ i : ι, ∃ z : ℤ, ⟪v i, x⟫_ℂ = z) :
     (Function.support fun i : ι ↦ ⟪v i, x⟫_ℂ).Finite := by
@@ -433,7 +435,7 @@ lemma New.Orbital.finite_support_inner_of_int {ι H : Type*} [NormedAddCommGroup
   simpa [hz] using mod_cast one_le_abs (z := z)
 
 /-- The character `kTypeChar ν`, being a mean over conjugates, is a class function on K. -/
-lemma New.Orbital.kTypeChar_mul_mul_inv (ν : n → ℤ) (y k : maxCompactU ε) :
+lemma DiscreteSeries.Orbital.kTypeChar_mul_mul_inv (ν : n → ℤ) (y k : maxCompactU ε) :
     (toHCParam ε ν).kTypeChar (y * k * y⁻¹) = (toHCParam ε ν).kTypeChar k := by
   -- substitute `a ↦ y * a` in the mean over `a ∈ K` of `weightMinors ν (a⁻¹ * (y * k * y⁻¹) * a)`
   refine congrArg (fun I : ℂ ↦ I / _) ?_
@@ -444,7 +446,7 @@ lemma New.Orbital.kTypeChar_mul_mul_inv (ν : n → ℤ) (y k : maxCompactU ε) 
 δ = `l.lowerCount Eq`. If every function `t` antisymmetric under the Weyl group of K has
 `t γ = s * t (ν + δ)`, then `s` times the character of ν is a Laurent polynomial `P` on the torus,
 and the Weyl denominator `l.rootProd Eq` times `P` is the alternant of γ. -/
-lemma New.Orbital.exists_alternant_eq_rootProd_mul {γ ν : n → ℤ} {s : ℤ} (hl : l.Injective)
+lemma DiscreteSeries.Orbital.exists_alternant_eq_rootProd_mul {γ ν : n → ℤ} {s : ℤ} (hl : l.Injective)
     (hν : IsKDominant ε (-l) ν)
     (hs : ∀ t : (n → ℤ) → ℂ, IsWeylAntisymm ε t → t γ = s * t (ν + l.lowerCount Eq)) :
     ∃ P : ℂ[n → ℤ], (∀ (y : maxCompactU ε) (x : n → Circle),
@@ -461,7 +463,7 @@ lemma New.Orbital.exists_alternant_eq_rootProd_mul {γ ν : n → ℤ} {s : ℤ}
 set `S` contains a class function equal on the torus to the mean of the polynomial over the Weyl
 group W of K (the permutations that preserve `ε`). Then `h` is a uniform limit of functions
 from `S`. -/
-lemma New.Orbital.mem_closure_of_conj_eq {h : C(maxCompactU ε, ℂ)} {S : Set C(maxCompactU ε, ℂ)}
+lemma DiscreteSeries.Orbital.mem_closure_of_conj_eq {h : C(maxCompactU ε, ℂ)} {S : Set C(maxCompactU ε, ℂ)}
     (h_class : ∀ (y : maxCompactU ε) (x : n → Circle),
       h (y * diagTorusK x * y⁻¹) = h (diagTorusK x))
     (hS : ∀ p : ℂ[n → ℤ], ∃ f ∈ S, ∀ (y : maxCompactU ε) (x : n → Circle),
@@ -487,7 +489,7 @@ lemma New.Orbital.mem_closure_of_conj_eq {h : C(maxCompactU ε, ℂ)} {S : Set C
 /-- Weyl's formula for a family of class functions: `X γ` is a class function on K that equals the
 Laurent polynomial `Y γ` on the torus, and the Weyl denominator `l.rootProd Eq` times `Y γ` is
 the alternant of γ. -/
-structure New.Orbital.IsWeylFamily (X : (n → ℤ) → C(maxCompactU ε, ℂ))
+structure DiscreteSeries.Orbital.IsWeylFamily (X : (n → ℤ) → C(maxCompactU ε, ℂ))
     (Y : (n → ℤ) → ℂ[n → ℤ]) : Prop where
   /-- `X γ` is a class function with restriction `Y γ` to the torus. -/
   apply_conj (γ : n → ℤ) (y : maxCompactU ε) (x : n → Circle) :
@@ -495,9 +497,9 @@ structure New.Orbital.IsWeylFamily (X : (n → ℤ) → C(maxCompactU ε, ℂ))
   /-- The alternant of γ is the Weyl denominator times `Y γ`. -/
   alternant_eq (γ : n → ℤ) : alternant ε γ = l.rootProd Eq * Y γ
 
-namespace New.Orbital.IsWeylFamily
+namespace DiscreteSeries.Orbital.IsWeylFamily
 
-variable {l : New.HCParam ε} {X : (n → ℤ) → C(maxCompactU ε, ℂ)} {Y : (n → ℤ) → ℂ[n → ℤ]}
+variable {l : DiscreteSeries.HCParam ε} {X : (n → ℤ) → C(maxCompactU ε, ℂ)} {Y : (n → ℤ) → ℂ[n → ℤ]}
 
 /-- Let `X`, `Y` satisfy Weyl's formula (`IsWeylFamily`). Replacing each monomial `x ^ γ` of `p`
 by `Y γ` and multiplying by the Weyl denominator antisymmetrises `p` over the Weyl group
@@ -642,11 +644,11 @@ lemma torusEval_linearCombination_alternant (hXY : IsWeylFamily l X Y) {ι : Typ
   simp [Finsupp.linearCombination_apply, hXY.alternant_eq, hXY.apply_conj, mul_left_comm,
     Finsupp.sum, mul_sum]
 
-end New.Orbital.IsWeylFamily
+end DiscreteSeries.Orbital.IsWeylFamily
 
 /-- Straightening of exponents: every function `t` antisymmetric under the Weyl group of K has
 `t γ = s γ * t (ν γ + δ)` with `ν γ` dominant, where δ = `l.lowerCount Eq`. -/
-structure New.Orbital.IsStraightening (s : (n → ℤ) → ℤ) (ν : (n → ℤ) → n → ℤ) : Prop where
+structure DiscreteSeries.Orbital.IsStraightening (s : (n → ℤ) → ℤ) (ν : (n → ℤ) → n → ℤ) : Prop where
   /-- `ν γ` is dominant for K, so it is the highest weight of a K-type. -/
   isKDominant (γ : n → ℤ) : IsKDominant ε (-l) (ν γ)
   /-- The value of an antisymmetric function at γ is `s γ` times its value at `ν γ + δ`. -/
@@ -655,13 +657,13 @@ structure New.Orbital.IsStraightening (s : (n → ℤ) → ℤ) (ν : (n → ℤ
 
 /-- The virtual character of K attached to the exponent γ: `s γ` times `kTypeChar (ν γ)`, which
 is the character of the K-type with highest weight `ν γ` when this weight is dominant. -/
-noncomputable def New.Orbital.virtualChar (ε : n → ℤˣ) (s : (n → ℤ) → ℤ) (ν : (n → ℤ) → n → ℤ)
+noncomputable def DiscreteSeries.Orbital.virtualChar (ε : n → ℤˣ) (s : (n → ℤ) → ℤ) (ν : (n → ℤ) → n → ℤ)
     (γ : n → ℤ) : C(maxCompactU ε, ℂ) :=
   (s γ : ℂ) • (toHCParam ε (ν γ)).kTypeChar
 
-namespace New.Orbital.IsStraightening
+namespace DiscreteSeries.Orbital.IsStraightening
 
-variable {l : New.HCParam ε} {s : (n → ℤ) → ℤ} {ν : (n → ℤ) → n → ℤ}
+variable {l : DiscreteSeries.HCParam ε} {s : (n → ℤ) → ℤ} {ν : (n → ℤ) → n → ℤ}
 
 /-- For a straightening `s`, `ν`, injective `l` and dominant μ, the coefficient of `x ^ γ` in
 the alternant of μ + δ, where δ = `l.lowerCount Eq`, is `s γ` if `ν γ = μ` and `0` otherwise. -/
@@ -726,12 +728,12 @@ lemma virtualChar_mem_span (hs : IsStraightening l s ν) (hl : l.Injective) (γ 
     simp [virtualChar, hs.apply_add_lowerCount hl (hs.isKDominant γ)]]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨ν γ, hs.isKDominant γ⟩, rfl⟩)
 
-end New.Orbital.IsStraightening
+end DiscreteSeries.Orbital.IsStraightening
 
 /-- Let the class function `d` on K equal `D` on the torus, let `ψ g k = l.dsCoeff (g⁻¹ k g)` and
 let `g ↦ d * ψ g` be integrable. Its integral over G is then a class function on K, equal on the
 torus to `D` times the orbital integral of the discrete series coefficient `l.dsCoeff`. -/
-lemma New.Orbital.integral_mul_dsCoeff_apply_conj {d : C(maxCompactU ε, ℂ)} {D : ℂ[n → ℤ]}
+lemma DiscreteSeries.Orbital.integral_mul_dsCoeff_apply_conj {d : C(maxCompactU ε, ℂ)} {D : ℂ[n → ℤ]}
     (hd : ∀ (y : maxCompactU ε) (x : n → Circle), d (y * diagTorusK x * y⁻¹) = torusEval x D)
     {ψ : C(USign ε, C(maxCompactU ε, ℂ))}
     (hψ : ∀ (g : USign ε) (k : maxCompactU ε), ψ g k = l.dsCoeff (g⁻¹ * k * g :))
@@ -749,7 +751,7 @@ of the coefficient of `ψ g` against the character of `ν γ`, assumed integrabl
 injective and let the virtual characters of `s`, `ν` satisfy Weyl's formula. Then the inner product
 in L²(K) of the virtual character of γ with `l.formalDegree • ∫ d * ψ g` is
 `∑ D_β s (-β + γ) m (-β + γ)`, by Brauer's rule. -/
-lemma New.Orbital.inner_virtualChar_formalDegree_smul_integral (hl : l.Injective)
+lemma DiscreteSeries.Orbital.inner_virtualChar_formalDegree_smul_integral (hl : l.Injective)
     {s : (n → ℤ) → ℤ} {ν : (n → ℤ) → n → ℤ} {Y : (n → ℤ) → ℂ[n → ℤ]}
     (hXY : IsWeylFamily l (virtualChar ε s ν) Y) {d : C(maxCompactU ε, ℂ)} {D : ℂ[n → ℤ]}
     (hd : ∀ (y : maxCompactU ε) (x : n → Circle), d (y * diagTorusK x * y⁻¹) = torusEval x D)
@@ -780,7 +782,7 @@ lemma New.Orbital.inner_virtualChar_formalDegree_smul_integral (hl : l.Injective
   simp [← hm, integral_const_mul, mul_sum, mul_left_comm]
 
 /-- The powers of `l.rootProd r` have integer coefficients. -/
-lemma New.Orbital.exists_int_rootProd_pow (r : ℤˣ → ℤˣ → Prop) [DecidableRel r] (N : ℕ) :
+lemma DiscreteSeries.Orbital.exists_int_rootProd_pow (r : ℤˣ → ℤˣ → Prop) [DecidableRel r] (N : ℕ) :
     ∃ Z : ℤ[n → ℤ], mapRingHom (n → ℤ) (castRingHom ℂ) Z = l.rootProd r ^ N :=
   ⟨(∏ a, ∏ b with r (ε a) (ε b) ∧ l b < l a,
     (.single (Pi.single a 1) 1 - .single (Pi.single b 1) 1)) ^ N, by simp [HCParam.rootProd]⟩
@@ -788,7 +790,7 @@ lemma New.Orbital.exists_int_rootProd_pow (r : ℤˣ → ℤˣ → Prop) [Decida
 /-- The Laurent polynomial `P` is `Vc D Θ`. Here Θ(x) = deg ∫ ψ(g⁻¹ x g) dg is the normalised
 orbital integral of ψ = `l.dsCoeff` on the diagonal torus, `Vc = l.rootProd Eq` is the Weyl
 denominator of K, Λ = `l.lowestKType` and δ = `l.lowerCount Eq`. -/
-structure New.Orbital.IsOrbitalLaurent (D P : ℂ[n → ℤ]) : Prop where
+structure DiscreteSeries.Orbital.IsOrbitalLaurent (D P : ℂ[n → ℤ]) : Prop where
   /-- `P` is antisymmetric under the Weyl group of K. -/
   antisymm : IsWeylAntisymm ε P.coeff
   /-- On the torus, `P = Vc D Θ`. -/
@@ -805,7 +807,7 @@ satisfy: `h` is a class function equal to `D` times the normalised orbital integ
 its coefficient against the virtual character of γ is `∑ D_β s (-β + γ) m (-β + γ)`; `m γ = 1` at
 the lowest K-type; and `m γ ≠ 0` only if `ν γ - l.lowestKType` lies in `l.rootCone`, the cone of
 positive roots. -/
-lemma New.Orbital.exists_classFun_orbital_integral [Nonempty n]
+lemma DiscreteSeries.Orbital.exists_classFun_orbital_integral [Nonempty n]
     (hg : l.HasLargeGap (10 * card n ^ 5)) {s : (n → ℤ) → ℤ} {ν : (n → ℤ) → n → ℤ}
     (hs : IsStraightening l s ν) {Y : (n → ℤ) → ℂ[n → ℤ]}
     (hXY : IsWeylFamily l (virtualChar ε s ν) Y) :
@@ -839,13 +841,13 @@ large gap, becomes a Laurent polynomial once its denominators are cleared; here 
 `HasLargeGap` with constant 10 (card n)⁵ means a gap of at least 500 (card n)³ + 10 (card n)⁵. Let
 `D` be the N-th power of ∏ (x_a - x_b) over `ε a ≠ ε b`, `l a < l b`, with N = 4 (card n)² + 1 so
 that the integral times `D` converges uniformly in x. Then `Vc D Θ`, with `Vc = l.rootProd Eq` the
-Weyl denominator of K, is a Laurent polynomial `P` satisfying `New.Orbital.IsOrbitalLaurent`, namely
+Weyl denominator of K, is a Laurent polynomial `P` satisfying `DiscreteSeries.Orbital.IsOrbitalLaurent`, namely
 antisymmetry of `P` and conditions on the leading term and support of `P / D` stated via
 Λ = `l.lowestKType` and δ = `l.lowerCount Eq`.
 
 This is the first step to Harish-Chandra's formula for elliptic orbital integrals; the Laurent
 polynomial `P` is computed in `Representations.DiscreteSeries.Character.FormalDegree`. -/
-lemma New.Orbital.exists_laurent_orbital_integral [Nonempty n]
+lemma DiscreteSeries.Orbital.exists_laurent_orbital_integral [Nonempty n]
     (hg : l.HasLargeGap (10 * card n ^ 5)) :
     ∃ P : ℂ[n → ℤ], IsOrbitalLaurent l ((-l).rootProd Ne ^ (4 * card n ^ 2 + 1)) P := by
   -- `D Θ` extends to a continuous class function `h` on K. Its coefficients against the characters

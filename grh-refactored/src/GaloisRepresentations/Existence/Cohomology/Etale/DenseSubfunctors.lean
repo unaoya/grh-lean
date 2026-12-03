@@ -8,36 +8,36 @@ public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructio
 # Dense subfunctors, Mayer–Vietoris and partitions along idempotents
 
 This file studies the cohomology Hⁿ(Y) = Extⁿ(ℤ[Y], F) of a set-valued functor Y on a category C
-with coefficients in a functor F : C → Ab, where ℤ[Y] = `New.Variety.freeAb` Y. A map is an
-equivalence for F (`New.Variety.IsCohomEquiv`) if it induces bijections on all Extⁿ(-, F). A
-subfunctor U of Y is dense (`New.Variety.IsCohomDense`) if, over every point h_A → Y with h_A =
+with coefficients in a functor F : C → Ab, where ℤ[Y] = `Existence.Variety.freeAb` Y. A map is an
+equivalence for F (`Existence.Variety.IsCohomEquiv`) if it induces bijections on all Extⁿ(-, F). A
+subfunctor U of Y is dense (`Existence.Variety.IsCohomDense`) if, over every point h_A → Y with h_A =
 Hom(A,−), the inclusion of the preimage of U is an equivalence. The Mayer–Vietoris sequence, the
 calculus of dense subfunctors and closed classes of functors are used to cut functors into pieces.
-When ι attaches commutative rings to objects and `New.Variety.HasPartitions ι F` holds, partitions
+When ι attaches commutative rings to objects and `Existence.Variety.HasPartitions ι F` holds, partitions
 along idempotents are dense. Locally constant coefficients on test rings satisfy
-`New.Variety.HasPartitions`.
+`Existence.Variety.HasPartitions`.
 
 ## Main definitions and results
 
-* `New.Variety.mayer_vietoris_shortExact`: 0 → ℤ[U ∩ V] → ℤ[U] ⊕ ℤ[V] → ℤ[U ∪ V] → 0 is short exact.
-* `New.Variety.IsCohomDense.isCohomEquiv`: the inclusion of a dense subfunctor is an equivalence.
-* `New.Variety.IsClosedClass.freeAb_iSup`: if a closed class contains ℤ[V] for all V in a set of
+* `Existence.Variety.mayer_vietoris_shortExact`: 0 → ℤ[U ∩ V] → ℤ[U] ⊕ ℤ[V] → ℤ[U ∪ V] → 0 is short exact.
+* `Existence.Variety.IsCohomDense.isCohomEquiv`: the inclusion of a dense subfunctor is an equivalence.
+* `Existence.Variety.IsClosedClass.freeAb_iSup`: if a closed class contains ℤ[V] for all V in a set of
   subfunctors closed under intersection, it contains ℤ[-] of their finite unions (Mayer–Vietoris).
-* `New.Variety.HasPartitions.isCohomDense_partition`: for an idempotent `e`, the maps that kill `e`
+* `Existence.Variety.HasPartitions.isCohomDense_partition`: for an idempotent `e`, the maps that kill `e`
   or `1 - e` are dense.
-* `New.Variety.HasPartitions.hasZariskiDescent`: Zariski descent for rings `κ` that receive an
+* `Existence.Variety.HasPartitions.hasZariskiDescent`: Zariski descent for rings `κ` that receive an
   injective map from `ι`, when any two elements of `κ` are comparable for divisibility after a cut
   along an idempotent of `ι`.
-* `New.Variety.IsCohomDense.isCohomEquiv_of_fromPreimage`: a map is an equivalence if it is one over
+* `Existence.Variety.IsCohomDense.isCohomEquiv_of_fromPreimage`: a map is an equivalence if it is one over
   a dense subfunctor.
 
 Notions from other files:
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
   free abelian group on Y(A).
-* `New.Variety.IsClosedClass`: a class of functors C → Ab that contains every zero functor and, for
+* `Existence.Variety.IsClosedClass`: a class of functors C → Ab that contains every zero functor and, for
   a short exact sequence whose first term lies in it, contains the middle term exactly when it
   contains the last.
-* `New.Variety.HasPartitions`: Each idempotent e ≠ 1 of ι(A) has a `New.Variety.IsQuotientByElem`
+* `Existence.Variety.HasPartitions`: Each idempotent e ≠ 1 of ι(A) has a `Existence.Variety.IsQuotientByElem`
   A → B, and ι(A) ≅ ι(B₁) × ι(B₂) via maps A → B₁, B₂ implies F(A) ≅ F(B₁) × F(B₂).
 
 ## Relation to the literature
@@ -47,9 +47,15 @@ Known; see `GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits` for
 
 /-! ## Mayer–Vietoris sequence and the calculus of dense subfunctors -/
 
+open Existence FormalSeries MatrixAlgebra
+
+namespace Existence.Variety.IsCohomDense
+end Existence.Variety.IsCohomDense
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Limits Subfunctor IsCohomEquiv Comparison Types biprod ShortComplex IsPushout
 
@@ -158,12 +164,12 @@ lemma inf (h : IsCohomDense F U) (hV : IsCohomDense F V) : IsCohomDense F (U ⊓
 
 end IsCohomDense
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Closed classes of functors
 
-Properties of closed classes of functors C → Ab (`New.Variety.IsClosedClass`), used to prove a
+Properties of closed classes of functors C → Ab (`Existence.Variety.IsClosedClass`), used to prove a
 property of ℤ[Y] for many set-valued functors Y by cutting them up.
 -/
 
@@ -171,7 +177,8 @@ section ClosedClasses
 
 open CategoryTheory ShortComplex Subfunctor Splitting Equiv
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {C : Type 1}
   {D : Type _} [Category C] [Category D]
@@ -184,7 +191,7 @@ lemma IsClosedClass.freeAb_of_bijective (hP : IsClosedClass P) (g : E ⟶ Y)
     P (freeAb Y) :=
   (hP.iff_of_isIso (freeAb.map (isoOfAppBijective g h).hom)).mp h_E
 
-/-- Let P satisfy `New.Variety.IsClosedClass` and S be a set of subfunctors of Y closed under
+/-- Let P satisfy `Existence.Variety.IsClosedClass` and S be a set of subfunctors of Y closed under
 intersection (`hS`), with ℤ[V] in P for all V in S (`hPS`). Then ℤ[⋃ U_i] is in P for every finite
 family U_i in S. -/
 lemma IsClosedClass.freeAb_iSup (hP : IsClosedClass P) (S : Set (Subfunctor Y))
@@ -222,17 +229,18 @@ lemma IsClosedClass.comap (h : IsClosedClass P) (Φ : AbFunctor D ⥤ AbFunctor 
   refine ⟨fun N hN ↦ h_zero (Φ N) ?_, fun S hS ↦ h_ses (S.map Φ) (hS.map_of_exact Φ)⟩
   rw [← Φ.map_id, hN, Φ.map_zero]
 
-end New.Variety
+end Existence.Variety
 
 end ClosedClasses
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-!
 ## Relations among pull-backs from the relation locus
 
 For finitely many maps `f i : W ⟶ Y` of set-valued functors and integers `c i`,
-`New.Variety.relationLocus c f` is the subfunctor of the points `x` of `W` at which the formal sum
+`Existence.Variety.relationLocus c f` is the subfunctor of the points `x` of `W` at which the formal sum
 `∑ c i [f i x]` vanishes. If its inclusion into `W` is an equivalence for `F`, the same relation
 holds among the pull-backs along the `f i` on cohomology.
 -/
@@ -245,7 +253,7 @@ variable {C : Type _} [Category C] {Y W : C ⥤ Type 1} {F} {n : ℕ} {ι : Type
   (c : ι → ℤ) (f : ι → (W ⟶ Y))
 
 /-- For finitely many f_i: W → Y and integers c_i, the subfunctor of W of the points x ∈ W(A) with ∑
-c_i [f_i(x)] = 0 in ℤ[Y(A)], expressed by `New.Variety.Cancels`. -/
+c_i [f_i(x)] = 0 in ℤ[Y(A)], expressed by `Existence.Variety.Cancels`. -/
 def relationLocus : Subfunctor W :=
   Subfunctor.mk (fun A ↦ {x : W.obj A | Cancels c fun i ↦ f i A x}) fun _ _ hx ↦
     hx.mono fun _ ↦ by simp_all
@@ -281,7 +289,7 @@ end Relations
 /-!
 ## Partitions along idempotents and Zariski descent
 
-Here `ι` attaches a commutative ring to each object of `C`, and `New.Variety.HasPartitions ι F` says
+Here `ι` attaches a commutative ring to each object of `C`, and `Existence.Variety.HasPartitions ι F` says
 that objects can be cut along idempotents and that `F` respects products of two rings.
 -/
 
@@ -338,7 +346,7 @@ lemma preimage_pointMap_elemKillingMaps_sup {B : C} (k : A ⟶ B) :
       ((pointMap (⟨k⟩ : (reprBy A).obj B)).app D f : (reprBy A).obj D).down = k ≫ f.down := rfl
   simp [h_point]
 
-/-- Let F satisfy `New.Variety.HasPartitions` for the rings ι(A). If ι(B) is the zero ring whenever
+/-- Let F satisfy `Existence.Variety.HasPartitions` for the rings ι(A). If ι(B) is the zero ring whenever
 Y(B) is non-empty, then H^n(Y,F) = 0 for all n. -/
 lemma HasPartitions.eq_zero_of_zero_ring (hF : HasPartitions ι F)
     (h_zero_ring : ∀ B : C, Y B → (0 : ι B) = 1) (n : ℕ) (x : H (freeAb Y) F n) :
@@ -376,7 +384,7 @@ lemma bijective_map_prod_map_of_idempotent {B E : C} {π : A ⟶ B} {ρ : A ⟶ 
     refine (π_surj.prodMap ρ_surj).forall.mpr fun (x, y) ↦ ⟨x + e * (y - x), ?_⟩
     grind
 
-/-- Let F satisfy `New.Variety.HasPartitions` for the rings ι(A). For an idempotent e of ι(A), the
+/-- Let F satisfy `Existence.Variety.HasPartitions` for the rings ι(A). For an idempotent e of ι(A), the
 maps out of A that kill e or kill 1 − e form a dense subfunctor of `reprBy A` for F. -/
 lemma HasPartitions.isCohomDense_partition (hF : HasPartitions ι F) (e : ι A)
     (he : IsIdempotentElem e) :
@@ -447,13 +455,13 @@ lemma HasPartitions.isCohomDense_partition (hF : HasPartitions ι F) (e : ι A)
     exact (isCohomEquiv_quotient_of_acyclic h_mv (hF.eq_zero_of_zero_ring h_inter_zero)
       _).injective.subsingleton
 
-/-- Zariski descent. Let `F` satisfy `New.Variety.HasPartitions` for the rings `ι`: idempotents of
+/-- Zariski descent. Let `F` satisfy `Existence.Variety.HasPartitions` for the rings `ι`: idempotents of
 ι(A) cut A into two pieces, and F of A is the product of F over the pieces. Let `η : ι ⟶ κ` be a map
 of ring-valued functors such that (a) each `η.app A` is injective (has trivial kernel) and (b) any
 `a`, `b` in `κ.obj A` have an idempotent `e` of `ι.obj A` with `a ∣ η e * b` and
 `b ∣ (1 - η e) * a`. Then every subfunctor that is Zariski-locally everything for the rings `κ` (for
 each point y ∈ Y(A) and maximal ideal m of κ(A), some g ∉ m such that every map A → B inverting g
-sends y into U) is dense for `F` (`New.Variety.HasZariskiDescent`): pulled back to any point, its
+sends y into U) is dense for `F` (`Existence.Variety.HasZariskiDescent`): pulled back to any point, its
 inclusion is an equivalence for `F`. -/
 lemma HasPartitions.hasZariskiDescent (hF : HasPartitions ι F) {κ : C ⥤ CommRingCat} (η : ι ⟶ κ)
     (hη_inj : ∀ (A : C) (x : ι.obj A), η A x = 0 → x = 0)
@@ -526,13 +534,13 @@ lemma IsCohomDense.isCohomEquiv_of_fromPreimage {u : X ⟶ Y} (hd : IsCohomDense
 
 end DenseRestriction
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Locally constant coefficients on test rings
 
-`New.Variety.hasPartitions_locConstCoeff`: test rings (`New.Variety.IsTest`) can be cut along
-idempotents, and the coefficient `New.Variety.locConstCoeff Λ` of locally constant functions
+`Existence.Variety.hasPartitions_locConstCoeff`: test rings (`Existence.Variety.IsTest`) can be cut along
+idempotents, and the coefficient `Existence.Variety.locConstCoeff Λ` of locally constant functions
 `Spec A → Λ` turns a product of two rings into a product of groups.
 -/
 
@@ -540,7 +548,8 @@ section LocConstPartitions
 
 open PrimeSpectrum ULift CommRingCat Ideal Quotient
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-- In a test ring (a ring satisfying `IsTest`; the proof uses only that such a ring is reduced) the
 ideal generated by an idempotent is radical. -/
@@ -592,6 +601,6 @@ lemma hasPartitions_locConstCoeff {Λ : Ab} : HasPartitions testIncl (locConstCo
       erw [mem_prod]
       simp
 
-end New.Variety
+end Existence.Variety
 
 end LocConstPartitions

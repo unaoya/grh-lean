@@ -17,6 +17,8 @@ doubled parameters. At the diagonal nodes, `gridDiagEquiv` matches the signs
 with one extra point.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -158,7 +160,7 @@ lemma gridWeight_eq_gridWeightAt (c : Bool) (l : ℕ) (n : Type) [Fintype n] (τ
   rfl
 
 /-- The product over the infinite places of the field `D.E` of the chosen joint harmonic
-polynomials (`New.jointHarmonic`) for the nodes `(a, b)` and `(i, j)` of grid `z` with offset `o`.
+polynomials (`ThetaLift.jointHarmonic`) for the nodes `(a, b)` and `(i, j)` of grid `z` with offset `o`.
 The weights are `D.gridWeight c l`, where `l` gives the centre `±w_{l+1}` of the step and `c` the
 rounding. The parameters are negated (`negIf`) if `d` is true, as for the step from `(i, j)` to
 `(i + 1, j)`. -/

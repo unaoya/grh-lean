@@ -8,29 +8,29 @@ public import Foundations.Analysis.General.Measure.HaarNormalisation
 # Cayley chart and an explicit Haar measure on the unitary group U(J)
 
 For a hermitian involution J, this file builds an explicit Haar measure on the unitary group
-`New.U J` through the Cayley chart and shows how it transforms. The Jacobians of the chart are
+`MatrixAlgebra.U J` through the Cayley chart and shows how it transforms. The Jacobians of the chart are
 computed from the logarithmic derivative `Φᴴ J dΦ`, with real coordinates on skew-hermitian
 matrices.
 
 ## Main definitions and results
 
-* `New.logDerivU`: the form `Φᴴ J dΦ` of a map `Φ` to `New.U J`; it is skew-hermitian
-  (`New.conjTranspose_logDerivU`).
-* `New.HasGaussianIntegral.measurePreserving`,
-  `New.HasGaussianIntegral.exists_measurePreserving_equiv`: a linear isomorphism that matches the
-  forms of two volumes normalised by `New.HasGaussianIntegral` preserves measure.
-* `New.cayleyChart`: the chart y ↦ 2 (1 - X)⁻¹ - 1, X = J⁻¹ (`New.skewOfReal` y) / 2, which is
-  (1 + X)(1 - X)⁻¹ where 1 - X is invertible; its density is `New.cayleyDensity`.
-* `New.haarU`, `New.lintegral_eq_cayleyChart`: the measure, and integrals against it in the chart.
-* `New.cayleyChart_jacobian`: the Jacobian of q ↦ a · cayleyChart J (y q) · b.
-* `New.measurePreserving_haarU`: maps g ↦ a g b of unitary groups, for suitable a and b, preserve
-  `New.haarU`. It follows that `New.haarU` is a Haar measure.
+* `DiscreteSeries.logDerivU`: the form `Φᴴ J dΦ` of a map `Φ` to `MatrixAlgebra.U J`; it is skew-hermitian
+  (`DiscreteSeries.conjTranspose_logDerivU`).
+* `Analysis.HasGaussianIntegral.measurePreserving`,
+  `Analysis.HasGaussianIntegral.exists_measurePreserving_equiv`: a linear isomorphism that matches the
+  forms of two volumes normalised by `Analysis.HasGaussianIntegral` preserves measure.
+* `DiscreteSeries.cayleyChart`: the chart y ↦ 2 (1 - X)⁻¹ - 1, X = J⁻¹ (`MatrixAlgebra.skewOfReal` y) / 2, which is
+  (1 + X)(1 - X)⁻¹ where 1 - X is invertible; its density is `DiscreteSeries.cayleyDensity`.
+* `DiscreteSeries.haarU`, `DiscreteSeries.lintegral_eq_cayleyChart`: the measure, and integrals against it in the chart.
+* `DiscreteSeries.cayleyChart_jacobian`: the Jacobian of q ↦ a · cayleyChart J (y q) · b.
+* `DiscreteSeries.measurePreserving_haarU`: maps g ↦ a g b of unitary groups, for suitable a and b, preserve
+  `DiscreteSeries.haarU`. It follows that `DiscreteSeries.haarU` is a Haar measure.
 
 Notions from other files:
 
-* `New.skewOfReal`, `New.skewCoords`: real coordinates on skew-hermitian matrices: the imaginary
+* `MatrixAlgebra.skewOfReal`, `MatrixAlgebra.skewCoords`: real coordinates on skew-hermitian matrices: the imaginary
   parts of the diagonal entries, and orthonormal coordinates of one entry in each pair off it.
-* `New.HasGaussianIntegral a q`: the volume gives `exp (-t * q)` the integral `(π / t) ^ a` for
+* `Analysis.HasGaussianIntegral a q`: the volume gives `exp (-t * q)` the integral `(π / t) ^ a` for
   all `t > 0`.
 
 ## Relation to the literature
@@ -38,16 +38,21 @@ Notions from other files:
 Part of a known result: the Haar measure of U(J) in Cayley coordinates.
 -/
 
+open Analysis MatrixAlgebra
+
+namespace Analysis.HasGaussianIntegral
+end Analysis.HasGaussianIntegral
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace DiscreteSeries
 
 /-!
 ## Skew coordinates, U(J) as a closed set, and determinants
 
-* `New.isClosedEmbedding_U`, `New.continuous_U_iff_matrix`: U(J) has the topology of a closed set of
+* `MatrixAlgebra.isClosedEmbedding_U`, `MatrixAlgebra.continuous_U_iff_matrix`: U(J) has the topology of a closed set of
   matrices.
 -/
 
@@ -166,8 +171,8 @@ theorem conjTranspose_logDerivU (h_diff : DifferentiableAtU Φ p) (v : V) :
 
 /-! ### Determinants -/
 
-/-- Read real `n × n` matrices as skew-hermitian ones through `New.skewOfReal` and
-`New.skewCoords`. Let `e` identify them with `V`, and let `L` be a linear map from `V` to them.
+/-- Read real `n × n` matrices as skew-hermitian ones through `MatrixAlgebra.skewOfReal` and
+`MatrixAlgebra.skewCoords`. Let `e` identify them with `V`, and let `L` be a linear map from `V` to them.
 Following `L` by the congruence `S ↦ Cᴴ * S * C` multiplies `|det (e ∘ L)|` by `‖det C‖ ^ (2 n)`. -/
 theorem abs_det_skew_congruence (e : Matrix n n ℝ ≃ₗ[ℝ] V) (C : Matrix n n ℂ)
     (L : V →ₗ[ℝ] Matrix n n ℝ) :
@@ -255,9 +260,10 @@ theorem lintegral_gaussian_eq_one : ∫⁻ x : V, ‖rexp (-π * q x)‖ₑ = 1 
     (.of_integral_ne_zero (h_one.trans_ne one_ne_zero))]
   simpa using h_one
 
+open Analysis.HasGaussianIntegral in
 /-- Suppose `∫ exp (-t q) = (π / t) ^ a` on `V` and `∫ exp (-t q') = (π / t) ^ b` on `W` for all
 `t > 0` (`HasGaussianIntegral`). A linear isomorphism `e` with `q' ∘ e = q` preserves the volume. -/
-theorem HasGaussianIntegral.measurePreserving (e : V ≃ₗ[ℝ] W)
+theorem _root_.Analysis.HasGaussianIntegral.measurePreserving (e : V ≃ₗ[ℝ] W)
     [h_gauss' : HasGaussianIntegral b q'] (he : ∀ x : V, q' (e x) = q x) :
     MeasurePreserving e := by
   -- The image of the volume under `e` is invariant and gives the Gaussian of `q'` the integral `1`,
@@ -267,10 +273,11 @@ theorem HasGaussianIntegral.measurePreserving (e : V ≃ₗ[ℝ] W)
   · simpa using h_gauss'.integral_exp_eq pi_pos
   · exact (h_emb.integral_map _).trans (by simpa [he] using h_gauss.integral_exp_eq pi_pos)
 
+open Analysis.HasGaussianIntegral in
 /-- Suppose `∫ exp (-t q) = (π / t) ^ a` on `V` for all `t > 0` (`HasGaussianIntegral a q`), and
 `V` has the dimension of the real `n × n` matrices. A linear map `f` from these matrices to `V`
 with `q (f y) = ∑ i, ∑ j, y i j ^ 2` is invertible, and its inverse preserves the volume. -/
-theorem HasGaussianIntegral.exists_measurePreserving_equiv (f : Matrix n n ℝ →ₗ[ℝ] V)
+theorem _root_.Analysis.HasGaussianIntegral.exists_measurePreserving_equiv (f : Matrix n n ℝ →ₗ[ℝ] V)
     (hf : ∀ y : Matrix n n ℝ, q (f y) = ∑ i : n, ∑ j : n, y i j ^ 2)
     (h_rank : finrank ℝ (Matrix n n ℝ) = finrank ℝ V) :
     ∃ e : V ≃ₗ[ℝ] Matrix n n ℝ, MeasurePreserving e ∧ ⇑e.symm = f := by
@@ -288,7 +295,7 @@ end LogDerivative
 /-!
 ## The Cayley chart and the Haar measure on U(J)
 
-* `New.Haar.lintegral_chart_rotate_le`: an injective parametrisation, rotated by a generic scalar,
+* `DiscreteSeries.Haar.lintegral_chart_rotate_le`: an injective parametrisation, rotated by a generic scalar,
   integrates to at most the full integral.
 
 No chart is assumed to cover almost all of U(J). Instead, rotating by a generic scalar e^{it} moves
@@ -305,11 +312,11 @@ section
 variable {n : Type} [Fintype n] [DecidableEq n] (J J' : Matrix n n ℂ) [IsHermitianInvolution J]
   (y : Matrix n n ℝ)
 
-/-- The matrix 1 − ½J⁻¹Y, where Y is the skew-hermitian matrix `New.skewOfReal` y attached to the
+/-- The matrix 1 − ½J⁻¹Y, where Y is the skew-hermitian matrix `MatrixAlgebra.skewOfReal` y attached to the
 real matrix y; the denominator in Cayley's chart. -/
 def cayleyDenom : Matrix n n ℂ := 1 - (2⁻¹ : ℂ) • (J⁻¹ * skewOfReal y)
 
-/-- The matrix 2 D⁻¹ - 1, D = `New.cayleyDenom` J y, preserves the form of the hermitian
+/-- The matrix 2 D⁻¹ - 1, D = `DiscreteSeries.cayleyDenom` J y, preserves the form of the hermitian
 involution J, also where D is singular. -/
 theorem gram_two_smul_inv_cayleyDenom_sub_one :
     ((2 : ℂ) • (cayleyDenom J y)⁻¹ - 1)ᴴ * J * ((2 : ℂ) • (cayleyDenom J y)⁻¹ - 1) = J := by
@@ -337,7 +344,7 @@ theorem gram_two_smul_inv_cayleyDenom_sub_one :
   · simp [h_zero]
 
 attribute [local simp] cayleyDenom in
-/-- The Cayley chart. Put X = J⁻¹ (`New.skewOfReal` y) / 2, so that `New.cayleyDenom` J y = 1 - X.
+/-- The Cayley chart. Put X = J⁻¹ (`MatrixAlgebra.skewOfReal` y) / 2, so that `DiscreteSeries.cayleyDenom` J y = 1 - X.
 This is the element of U(J) with matrix 2 (1 - X)⁻¹ - 1, which equals the Cayley transform
 (1 + X)(1 - X)⁻¹ when 1 - X is invertible. For a hermitian involution J this matrix always lies in
 U(J). Where 1 - X is singular, Mathlib's inverse is 0 and the value is -1. -/
@@ -346,7 +353,7 @@ def cayleyChart : U J :=
   U.of IsHermitianInvolution.isUnit ((2 : ℂ) • (cayleyDenom J y)⁻¹ - 1)
     (by simpa using gram_two_smul_inv_cayleyDenom_sub_one J y)
 
-/-- The real number (|det J| · |det(1 − ½J⁻¹S)|²)^(−N), where S = `New.skewOfReal` y is the
+/-- The real number (|det J| · |det(1 − ½J⁻¹S)|²)^(−N), where S = `MatrixAlgebra.skewOfReal` y is the
 skew-hermitian matrix with coordinates y and N = card n. It is the Jacobian of the Cayley chart. -/
 abbrev cayleyDensity : ℝ := ((‖J.det‖ * ‖(cayleyDenom J y).det‖ ^ 2) ^ card n)⁻¹
 
@@ -356,21 +363,21 @@ value at r = ρ². -/
 abbrev sphereDensity (k : ℕ) (r : ℝ) : ℝ := 2 * Real.pi ^ k / (k - 1).factorial * r ^ (k - 1)
 
 /-- The number ∏_{i<j} 2π^(i+1)/i!, a product of areas of unit spheres: the volume of the compact
-unitary group U(j) for the metric in which the chart has density `New.cayleyDensity`. -/
+unitary group U(j) for the metric in which the chart has density `DiscreteSeries.cayleyDensity`. -/
 def volU (j : ℕ) : ℝ := ∏ i ∈ Finset.range j, sphereDensity (i + 1) 1
 
 /-- The measure on U(J) obtained from Lebesgue measure on the real matrices y with
-det (`New.cayleyDenom` J y) ≠ 0, with density `New.cayleyDensity` J y divided by
-`New.volU` (card n), by pushing forward along `New.cayleyChart` J. The set is taken as a subtype
-because the chart is a measurable embedding there (`New.measurableEmbedding_cayleyChart`);
-`New.lintegral_eq_cayleyChart` is the formula to use. For a hermitian involution J it is a Haar
-measure. The constant `New.volU` (card n) is chosen so that the mass is 1 for J = 1
-(`New.isProbabilityMeasure_haarU`). -/
+det (`DiscreteSeries.cayleyDenom` J y) ≠ 0, with density `DiscreteSeries.cayleyDensity` J y divided by
+`DiscreteSeries.volU` (card n), by pushing forward along `DiscreteSeries.cayleyChart` J. The set is taken as a subtype
+because the chart is a measurable embedding there (`DiscreteSeries.measurableEmbedding_cayleyChart`);
+`DiscreteSeries.lintegral_eq_cayleyChart` is the formula to use. For a hermitian involution J it is a Haar
+measure. The constant `DiscreteSeries.volU` (card n) is chosen so that the mass is 1 for J = 1
+(`DiscreteSeries.isProbabilityMeasure_haarU`). -/
 def haarU : Measure (U J) :=
   Measure.map ({y : Matrix n n ℝ | (cayleyDenom J y).det ≠ 0}.domRestrict (cayleyChart J))
     ((volume.withDensity fun y ↦ ENNReal.ofReal (cayleyDensity J y / volU (card n))).comap (↑))
 
-/-- The measure space structure on U(J) whose `volume` is `New.haarU` J. -/
+/-- The measure space structure on U(J) whose `volume` is `DiscreteSeries.haarU` J. -/
 instance measureSpaceU : MeasureSpace (U J) := ⟨haarU J⟩
 
 @[simp]
@@ -400,9 +407,9 @@ theorem measurableSet_det_cayleyDenom_ne_zero :
     MeasurableSet {y : Matrix n n ℝ | (cayleyDenom J y).det ≠ 0} :=
   continuous_cayleyDenom.matrix_det.isOpen_support.measurableSet
 
-/-- Let J be a hermitian involution and S(y) = `New.skewOfReal` y the skew-hermitian matrix with
-coordinates y, so that `New.cayleyDenom` J y = 1−½J⁻¹S(y). Where its determinant is not 0, the
-Cayley chart g is differentiable and its form Jg⁻¹dg (`New.logDerivU`) takes the value XᴴS(v)X on a
+/-- Let J be a hermitian involution and S(y) = `MatrixAlgebra.skewOfReal` y the skew-hermitian matrix with
+coordinates y, so that `DiscreteSeries.cayleyDenom` J y = 1−½J⁻¹S(y). Where its determinant is not 0, the
+Cayley chart g is differentiable and its form Jg⁻¹dg (`DiscreteSeries.logDerivU`) takes the value XᴴS(v)X on a
 direction v, where X = (1−½J⁻¹S(y))⁻¹. -/
 theorem logDerivU_cayleyChart (h_det : (cayleyDenom J y).det ≠ 0) :
     DifferentiableAtU (cayleyChart J) y ∧
@@ -436,7 +443,7 @@ def cayleyChartInv (g : U J) : Matrix n n ℝ :=
   skewCoords ((2 : ℂ) • (J * (1 - (2 : ℂ) • ((g : Matrix n n ℂ) + 1)⁻¹)))
 
 /-- The Cayley chart is injective on its domain, the real matrices y with
-det (`New.cayleyDenom` J y) ≠ 0. -/
+det (`DiscreteSeries.cayleyDenom` J y) ≠ 0. -/
 theorem cayleyChart_injOn :
     {y : Matrix n n ℝ | (cayleyDenom J y).det ≠ 0}.InjOn (cayleyChart J) := by
   -- `cayleyChartInv` is a left inverse: for `g = 2 D⁻¹ - 1` one has `2 (g + 1)⁻¹ = D`.
@@ -446,7 +453,7 @@ theorem cayleyChart_injOn :
     simp [inv_smul, hy]
   simp [cayleyChartInv, h_inv, cayleyDenom, smul_smul, det_ne_zero]
 
-/-- If g ∈ U(J) and g + 1 is invertible, then `New.cayleyChartInv` g lies in the domain of the
+/-- If g ∈ U(J) and g + 1 is invertible, then `DiscreteSeries.cayleyChartInv` g lies in the domain of the
 Cayley chart and the chart sends it to g. -/
 theorem cayleyChart_cayleyChartInv (g : U J) (h_unit : IsUnit ((g : Matrix n n ℂ) + 1)) :
     (cayleyDenom J (cayleyChartInv g)).det ≠ 0 ∧ cayleyChart J (cayleyChartInv g) = g := by
@@ -471,7 +478,7 @@ theorem cayleyChart_cayleyChartInv (g : U J) (h_unit : IsUnit ((g : Matrix n n �
   rw [val_cayleyChart_coe, ← cayleyDenom, h_denom]
   simp [N, inv_smul, h_det]
 
-/-- The Cayley chart, restricted to its domain det (`New.cayleyDenom` J y) ≠ 0, is a measurable
+/-- The Cayley chart, restricted to its domain det (`DiscreteSeries.cayleyDenom` J y) ≠ 0, is a measurable
 embedding into U(J). -/
 theorem measurableEmbedding_cayleyChart :
     MeasurableEmbedding
@@ -480,9 +487,9 @@ theorem measurableEmbedding_cayleyChart :
   exact (measurable_cayleyChart.comp measurable_subtype_coe).measurableEmbedding
     cayleyChart_injOn.injective
 
-/-- The integral of any f : U(J) → [0, ∞] (no measurability needed) for `volume` = `New.haarU` J,
+/-- The integral of any f : U(J) → [0, ∞] (no measurability needed) for `volume` = `DiscreteSeries.haarU` J,
 written in the Cayley chart: it is the integral over the domain of the chart of f at the chart times
-the density `New.cayleyDensity` J y / `New.volU` (card n). -/
+the density `DiscreteSeries.cayleyDensity` J y / `DiscreteSeries.volU` (card n). -/
 theorem lintegral_eq_cayleyChart (f : U J → ENNReal) :
     lintegral volume f =
       ∫⁻ y : Matrix n n ℝ in {y : Matrix n n ℝ | (cayleyDenom J y).det ≠ 0},
@@ -570,15 +577,15 @@ theorem differentiableAtU_cayleyChart (h_det : (cayleyDenom J y).det ≠ 0) :
     DifferentiableAtU (cayleyChart J) y :=
   (logDerivU_cayleyChart h_det).1
 
-/-- On the domain of the Cayley chart g, the Jacobian of the form Jg⁻¹dg (`New.logDerivU`) in the
-coordinates `New.skewCoords` is the density `New.cayleyDensity`. -/
+/-- On the domain of the Cayley chart g, the Jacobian of the form Jg⁻¹dg (`DiscreteSeries.logDerivU`) in the
+coordinates `MatrixAlgebra.skewCoords` is the density `DiscreteSeries.cayleyDensity`. -/
 theorem abs_det_skewCoords_comp_logDerivU_cayleyChart (h_det : (cayleyDenom J y).det ≠ 0) :
     |(skewCoords ∘ₗ logDerivU (cayleyChart J) y).det| = cayleyDensity J y := by
   obtain ⟨-, h_jac⟩ := cayleyChart_jacobian (Φ := cayleyChart J) (a := 1) (b := 1) (ε := 1)
     (by simp) (.refl ℝ (Matrix n n ℝ)) (hasFDerivAt_id y) h_det (by simp)
   simpa using h_jac
 
-/-- Let S = `New.skewOfReal` y be the skew-hermitian matrix with coordinates y, put X = J⁻¹S/2, and
+/-- Let S = `MatrixAlgebra.skewOfReal` y be the skew-hermitian matrix with coordinates y, put X = J⁻¹S/2, and
 assume that `cayleyDenom J y` = 1 − X has nonzero determinant. Then the Cayley chart `cayleyChart J`
 (the element 2(1 − X)⁻¹ − 1 of U(J)) is differentiable at y. Moreover, the linear map
 v ↦ `skewCoords`(Φ(y)ᴴ J dΦ_y(v)), which is the form Jg⁻¹dg pulled back by Φ = `cayleyChart J` and
@@ -591,7 +598,7 @@ theorem abs_det_logDerivU_cayleyChart (h_det : (cayleyDenom J y).det ≠ 0) :
 
 omit [IsHermitianInvolution J] in
 /-- If Φ from a real normed space V into U(J) is differentiable at p and c Φ(p) + 1 is invertible,
-then q ↦ `New.cayleyChartInv` (c Φ(q)), the chart coordinates of c Φ, is differentiable at p. -/
+then q ↦ `DiscreteSeries.cayleyChartInv` (c Φ(q)), the chart coordinates of c Φ, is differentiable at p. -/
 theorem differentiableAt_cayleyChartInv_mul {Φ : V → U J} {p : V} (hΦ : DifferentiableAtU Φ p)
     (c : U J) (h_unit : IsUnit ((c : Matrix n n ℂ) * (Φ p : Matrix n n ℂ) + 1)) :
     DifferentiableAt ℝ (fun q : V ↦ cayleyChartInv (c * Φ q)) p := by
@@ -601,7 +608,7 @@ theorem differentiableAt_cayleyChartInv_mul {Φ : V → U J} {p : V} (hΦ : Diff
   fun_prop (disch := assumption)
 
 /-- For any complex matrix x, the matrix e^{it} x + 1 is invertible for almost every real t; here
-the scalar e^{it} is taken as the element `New.circleScalar` t of U(J). -/
+the scalar e^{it} is taken as the element `DiscreteSeries.circleScalar` t of U(J). -/
 theorem ae_isUnit_circleScalar_mul_add_one (x : Matrix n n ℂ) :
     ∀ᵐ t : ℝ, IsUnit (((circleScalar t : U J) : Matrix n n ℂ) * x + 1) := by
   -- this fails only if `exp (-t i)` lies in the finite spectrum of `-x`
@@ -616,10 +623,10 @@ theorem ae_isUnit_circleScalar_mul_add_one (x : Matrix n n ℂ) :
 /-- Change of variables for a parametrisation of part of U(J), J a hermitian involution. Let e be a
 measure preserving linear isomorphism from V to the real n×n matrices, A ⊆ V measurable and Φ :
 V → U(J) injective on A and differentiable at each p ∈ A. Let w p be the Jacobian of Φ at p ∈ A: the
-absolute determinant of its derivative Φᴴ J dΦ (`New.logDerivU`), read in the real coordinates
-`New.skewCoords` of skew-hermitian matrices and moved to V by e⁻¹. Then for almost every real t and
-every f : U(J) → [0, ∞], with N = card n, ∫_A (w p / `New.volU` N) f(e^{it} Φ p) dp ≤ ∫ f, the right
-side for `volume` = `New.haarU` J; here `New.circleScalar` t is the scalar e^{it} and `New.volU` N
+absolute determinant of its derivative Φᴴ J dΦ (`DiscreteSeries.logDerivU`), read in the real coordinates
+`MatrixAlgebra.skewCoords` of skew-hermitian matrices and moved to V by e⁻¹. Then for almost every real t and
+every f : U(J) → [0, ∞], with N = card n, ∫_A (w p / `DiscreteSeries.volU` N) f(e^{it} Φ p) dp ≤ ∫ f, the right
+side for `volume` = `DiscreteSeries.haarU` J; here `DiscreteSeries.circleScalar` t is the scalar e^{it} and `DiscreteSeries.volU` N
 the normalising constant of the measure. -/
 theorem Haar.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V] [BorelSpace V]
     [(volume (α := V)).IsAddHaarMeasure] (e : V ≃ₗ[ℝ] Matrix n n ℝ) (he : MeasurePreserving e)
@@ -690,9 +697,9 @@ theorem Haar.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V
 
 /-! ### Invariance -/
 
-/-- One half of `New.measurePreserving_haarU`. Let J, J' be hermitian involutions, a, b invertible
+/-- One half of `DiscreteSeries.measurePreserving_haarU`. Let J, J' be hermitian involutions, a, b invertible
 matrices and ε a nonzero real number with bᴴ (ε J) b = J', and φ : U(J) → U(J') a bijection of the
-form g ↦ a g b. Then ∫ f ∘ φ over U(J) is at most ∫ f over U(J') for `volume` = `New.haarU`, for
+form g ↦ a g b. Then ∫ f ∘ φ over U(J) is at most ∫ f over U(J') for `volume` = `DiscreteSeries.haarU`, for
 every f : U(J') → [0, ∞]. -/
 theorem lintegral_comp_le_haarU (a b : GL n ℂ) (ε : ℝˣ) (φ : U J ≃ U J')
     (hb : (b : Matrix n n ℂ)ᴴ * ε • J * b = J') (hφ : ∀ g : U J, (φ g : GL n ℂ) = a * g * b)
@@ -733,8 +740,8 @@ theorem lintegral_comp_le_haarU (a b : GL n ℂ) (ε : ℝˣ) (φ : U J ≃ U J'
     _ ≤ lintegral volume f := ht' f
 
 /-- Let J, J' be hermitian involutions, a, b invertible matrices and ε a nonzero real number with
-bᴴ (ε J) b = J'. A bijection φ : U(J) → U(J') given by g ↦ a g b carries `New.haarU` J to
-`New.haarU` J'. The cases b = 1 and a = 1 with J' = J are left and right invariance; a = b⁻¹ with
+bᴴ (ε J) b = J'. A bijection φ : U(J) → U(J') given by g ↦ a g b carries `DiscreteSeries.haarU` J to
+`DiscreteSeries.haarU` J'. The cases b = 1 and a = 1 with J' = J are left and right invariance; a = b⁻¹ with
 ε = 1 is conjugation by an isometry; ε = -1 compares U(J) with U(-J). In all cases the form Jg⁻¹dg
 changes by the congruence S ↦ ε bᴴ S b, whose Jacobian is 1. -/
 theorem measurePreserving_haarU (a b : GL n ℂ) (ε : ℝˣ) (φ : U J ≃ U J')
@@ -754,7 +761,7 @@ theorem measurePreserving_haarU (a b : GL n ℂ) (ε : ℝˣ) (φ : U J ≃ U J'
 
 end
 
-/-- The measure `New.haarU J` is a left Haar measure on U(J). -/
+/-- The measure `DiscreteSeries.haarU J` is a left Haar measure on U(J). -/
 instance : (volume (α := U J)).IsHaarMeasure := by
   -- A σ-finite left invariant measure is a multiple of Haar measure. The multiple is neither
   -- `0` nor `∞`, because some set has positive finite measure.
@@ -781,6 +788,6 @@ end
 
 end CompactDualMeasure
 
-end New
+end DiscreteSeries
 
 end

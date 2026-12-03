@@ -5,39 +5,39 @@ public import GaloisRepresentations.PadicHodge.PeriodRings.Ainf
 /-!
 # The period rings A, B⁺, B and B_dR⁺: θ, Frobenius, domains and contraction
 
-`New.Period.Ainf` is `A_inf`, for the prime `p` supplied by the class `ThePrime p`. In it, `ξ`
-(`New.Period.xi`) generates the kernel of Fontaine's `θ`, `μ = [ε] - 1 = ξ τ` with
+`PadicHodge.Period.Ainf` is `A_inf`, for the prime `p` supplied by the class `ThePrime p`. In it, `ξ`
+(`PadicHodge.Period.xi`) generates the kernel of Fontaine's `θ`, `μ = [ε] - 1 = ξ τ` with
 `τ = [ε^(1/p)] - 1`, where `ε ∈ O^♭` is a compatible system `(1, ζ_p, ζ_{p²}, …)` of `p`-power roots
 of unity and `[·]` is the Teichmüller lift, and `φ` is the Frobenius. The map `θ` is defined on `A`,
-`B⁺` and `B_dR⁺` (`New.Period.thetaBdR`). The file studies `A` modulo `p` and its divisibility by
+`B⁺` and `B_dR⁺` (`PadicHodge.Period.thetaBdR`). The file studies `A` modulo `p` and its divisibility by
 powers of `p`. It shows that `θ` has kernel `ξ B⁺` on `B⁺` and that `B_dR⁺` is a discrete valuation
 ring. It deduces that `A`, `B⁺` and `B` are domains.
 
 ## Main definitions and results
 
-* `New.Period.Amax`: `A`, the `p`-adic completion of `A_inf[X] / (p X - ξ)`, with the existence half
-  of its universal property, `New.Period.Amax.exists_lift`.
-* `New.Period.BPlus`: `B⁺ = A[1/p]`; `New.Period.Bmax`: `B = B⁺[1/μ]`; `New.Period.BdRPlus`: the
+* `PadicHodge.Period.Amax`: `A`, the `p`-adic completion of `A_inf[X] / (p X - ξ)`, with the existence half
+  of its universal property, `PadicHodge.Period.Amax.exists_lift`.
+* `PadicHodge.Period.BPlus`: `B⁺ = A[1/p]`; `PadicHodge.Period.Bmax`: `B = B⁺[1/μ]`; `PadicHodge.Period.BdRPlus`: the
   `ξ`-adic completion `B_dR⁺` of `B⁺`.
-* `New.Period.actBmax`: the monoid `New.Period.FrobGal = ℕ × G_p`, with `G_p` the absolute Galois
+* `PadicHodge.Period.actBmax`: the monoid `PadicHodge.Period.FrobGal = ℕ × G_p`, with `G_p` the absolute Galois
   group of `ℚ_p`, in which `(n, g)` stands for `φ^n g`, acts on `A`, `B⁺` and `B`. On `B` this needs
-  `New.Period.isUnit_smul_of_dvd_mu`, which rests on `New.Period.associated_p_frobEnd_xi`: `φ ξ` is
+  `PadicHodge.Period.isUnit_smul_of_dvd_mu`, which rests on `PadicHodge.Period.associated_p_frobEnd_xi`: `φ ξ` is
   `p` times a unit.
-* `New.Period.thetaBPlus`: `θ` extends to `A`, with `X ↦ 0`, and to a map from `B⁺` onto `ℂ_[p]`
-  (`New.Period.thetaBPlus_surjective`).
-* `New.Period.BdRPlus.prime_xi`: `ξ` is prime in `B_dR⁺`, so `B_dR⁺` is a discrete valuation ring
+* `PadicHodge.Period.thetaBPlus`: `θ` extends to `A`, with `X ↦ 0`, and to a map from `B⁺` onto `ℂ_[p]`
+  (`PadicHodge.Period.thetaBPlus_surjective`).
+* `PadicHodge.Period.BdRPlus.prime_xi`: `ξ` is prime in `B_dR⁺`, so `B_dR⁺` is a discrete valuation ring
   with uniformiser `ξ`.
-* `New.Period.exists_Ainf_eq_of_contraction`: let `V ⊆ B⁺` (`New.Period.BPlus`) lie in the image
-  `New.Period.amaxImage` of the period ring `A`, and let every `v ∈ V` satisfy `ξ ^ n v = u φ(w)`
+* `PadicHodge.Period.exists_Ainf_eq_of_contraction`: let `V ⊆ B⁺` (`PadicHodge.Period.BPlus`) lie in the image
+  `PadicHodge.Period.amaxImage` of the period ring `A`, and let every `v ∈ V` satisfy `ξ ^ n v = u φ(w)`
   for some `w ∈ V`, with `u ∈ A_inf` fixed and `φ` the Frobenius. Then `p ^ (n + 1) V` lies in the
   image of `A_inf`: each application of `φ` improves an approximation by `A_inf` by one power of
   `p`.
 
 Notions from other files:
-* `New.Period.Ainf`: the ring `A_inf` of `p`-typical Witt vectors over the tilt `O^♭` of the ring of
+* `PadicHodge.Period.Ainf`: the ring `A_inf` of `p`-typical Witt vectors over the tilt `O^♭` of the ring of
   integers of `ℂ_p`.
-* `New.Period.xi`: the element `ξ = ∑_{i < p} [ε^{1/p}]^i` of `A_inf`, so that `ξ τ = μ`.
-* `New.Period.theta`: Fontaine's ring homomorphism `θ` from `A_inf` onto the ring `New.OC p` of
+* `PadicHodge.Period.xi`: the element `ξ = ∑_{i < p} [ε^{1/p}]^i` of `A_inf`, so that `ξ τ = μ`.
+* `PadicHodge.Period.theta`: Fontaine's ring homomorphism `θ` from `A_inf` onto the ring `PadicHodge.OC p` of
   integers of `ℂ_p`, sending the Teichmüller lift `[x]` to `x^♯`.
 
 ## Relation to the literature
@@ -45,13 +45,23 @@ Notions from other files:
 Known; see `GaloisRepresentations.PadicHodge.PeriodRings.DeRhamPeriods` for sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace PadicHodge.Period.Amax
+end PadicHodge.Period.Amax
+namespace PadicHodge.Period.BPlus
+end PadicHodge.Period.BPlus
+namespace PadicHodge.Period.BdRPlus
+end PadicHodge.Period.BdRPlus
+
 @[expose] public section
 
 noncomputable section
 
 section PeriodRings
 
-namespace New.Period
+namespace PadicHodge.Period
+open NumberFields.Period
 
 open Ideal Polynomial AdjoinRoot nonZeroDivisors Adic Localization IsScalarTower algebraMap
 
@@ -64,7 +74,7 @@ variable {p : ℕ} [ThePrime p] (m : FrobGal) (a : Ainf)
 def Amax : Type := PrincipalCompletion (AdjoinRoot (C p.cast * X - C xi)) p
 deriving CommRing, Algebra Ainf, Algebra ℤ_[p], IsScalarTower ℤ_[p] Ainf
 
-/-- The period ring B^+ = A[1/p], where A is `New.Period.Amax`. -/
+/-- The period ring B^+ = A[1/p], where A is `PadicHodge.Period.Amax`. -/
 def BPlus : Type := Away (p : Amax)
   deriving CommRing, Algebra Ainf, Algebra ℤ_[p], Algebra Amax, IsScalarTower ℤ_[p] Ainf,
   IsScalarTower Ainf Amax, IsScalarTower ℤ_[p] Amax
@@ -83,7 +93,7 @@ def BdRPlus : Type := PrincipalCompletion BPlus (algebraMap Ainf BPlus xi)
 variable [Algebra R BPlus] [Algebra S BPlus] [IsScalarTower R S BPlus] in
 deriving instance CommRing, Algebra R, IsScalarTower R S for @Bmax p _, @BdRPlus p _
 
--- These instances apply to every ring `R` that `New.Period.BPlus` is an algebra over, so they are
+-- These instances apply to every ring `R` that `PadicHodge.Period.BPlus` is an algebra over, so they are
 -- tried late.
 attribute [instance 50] instAlgebraBmaxOfBPlus instAlgebraBdRPlusOfBPlus
 
@@ -311,7 +321,7 @@ instance [SMul FrobGal R] [Algebra R BPlus] [SMulDistribClass FrobGal R BPlus] :
 θ on A_inf and sends X = ξ/p to 0. -/
 def thetaAmax : Amax →+* OC := (exists_lift theta 0 (by simp)).choose
 
-/-- The ring homomorphism θ: B^+ = A[1/p] → C_p extending `New.Period.thetaAmax`. -/
+/-- The ring homomorphism θ: B^+ = A[1/p] → C_p extending `PadicHodge.Period.thetaAmax`. -/
 def thetaBPlus : BPlus →ₐ[ℚ_[p]] ℂ_[p] :=
   (Away.liftAlgHom (p : Amax) (f := OC.toPadicIntAlgHom thetaAmax)
       (by simp [NeZero.ne])).extendScalarsOfIsLocalization ℚ_[p] ℤ_[p]⁰
@@ -344,20 +354,21 @@ lemma thetaBPlus_surjective : Surjective thetaBPlus := by
     simpa [d] using ha
   exact ⟨((b : Amax), d), h_frac⟩
 
-end New.Period
+end PadicHodge.Period
 
 end PeriodRings
 
 /-!
 ## Structure of A: reduction modulo p and divisibility by powers of p
 
-* `New.Period.Amax.exists_reduction_mod_p`: modulo `p` the ring A is the polynomial ring over
+* `PadicHodge.Period.Amax.exists_reduction_mod_p`: modulo `p` the ring A is the polynomial ring over
   `A_inf / (p, ξ)`.
-* `New.Period.Amax.mem_span_pow_of_p_pow_dvd`: divisibility by `p ^ m` in A, of an element of
+* `PadicHodge.Period.Amax.mem_span_pow_of_p_pow_dvd`: divisibility by `p ^ m` in A, of an element of
   `A_inf`, means membership in `(p, ξ) ^ m`.
 -/
 
-namespace New.Period.Amax
+namespace PadicHodge.Period.Amax
+open NumberFields.Period
 
 open algebraMap Ideal Quotient Polynomial Set
 
@@ -491,21 +502,22 @@ lemma mem_span_pow_of_p_pow_dvd {a : Ainf} {m : ℕ} (h_dvd : (p : Amax) ^ m ∣
     exact add_mem (mul_mem_mul (subset_span (by simp)) hw_mem)
       (mul_mem_mul (subset_span (by simp)) hc_mem)
 
-end New.Period.Amax
+end PadicHodge.Period.Amax
 
 /-!
 ## The kernel of θ on B⁺ and B_dR⁺; B_dR⁺ is a discrete valuation ring
 
-* `New.Period.thetaBPlus_eq_zero_iff`, `New.Period.thetaBdR_eq_zero_iff`: on `B⁺` and on
+* `PadicHodge.Period.thetaBPlus_eq_zero_iff`, `PadicHodge.Period.thetaBdR_eq_zero_iff`: on `B⁺` and on
   `B_dR⁺` the kernel of `θ` is generated by `ξ`.
-* `New.Period.BdRPlus.isUnit_iff`: the units of `B_dR⁺` are the `x` with `θ x ≠ 0`.
-* `New.Period.BdRPlus.prime_xi`: `ξ` is prime in `B_dR⁺`, which is a discrete valuation ring;
+* `PadicHodge.Period.BdRPlus.isUnit_iff`: the units of `B_dR⁺` are the `x` with `θ x ≠ 0`.
+* `PadicHodge.Period.BdRPlus.prime_xi`: `ξ` is prime in `B_dR⁺`, which is a discrete valuation ring;
   `A`, `B⁺` and `B` are domains.
 -/
 
 section BdRPlus
 
-namespace New.Period
+namespace PadicHodge.Period
+open NumberFields.Period
 
 open algebraMap Adic Ideal Polynomial IsLocalization.Away IsScalarTower Algebra Amax Function BPlus
 
@@ -980,7 +992,7 @@ lemma injective_BPlus_Bmax : Injective ((↑) : BPlus → Bmax) :=
   IsLocalization.injective _ (powers_le_nonZeroDivisors_of_noZeroDivisors mu_ne_zero)
 
 /-- Let `Λ` be a ring that is complete for a maximal ideal `I = (p)`, and let the period ring `A`
-be a `Λ`-algebra. Then `A` has an `I`-adic topological basis over `Λ` (`New.Lift.AdicBasis`):
+be a `Λ`-algebra. Then `A` has an `I`-adic topological basis over `Λ` (`NumberFields.Lift.AdicBasis`):
 vectors whose finite combinations are dense, with coordinate forms. -/
 lemma Amax.nonempty_adicBasis (Λ : Type) [CommRing Λ] [Algebra Λ Amax] {I : Ideal Λ}
     (hI_span : I = span {(p : Λ)}) [I.IsMaximal] [IsAdicComplete I Λ] :
@@ -992,7 +1004,7 @@ lemma Amax.nonempty_adicBasis (Λ : Type) [CommRing Λ] [Algebra Λ Amax] {I : I
     simp [NeZero.ne, smul_def]
   exact (Lift.exists_adicBasis hI h_regular ∅ (by simp) (by simp)).nonempty
 
-end New.Period
+end PadicHodge.Period
 
 end BdRPlus
 
@@ -1000,11 +1012,12 @@ end BdRPlus
 
 section Contraction
 
-open algebraMap Ideal New.Period.Amax IsScalarTower Algebra
+open algebraMap Ideal PadicHodge.Period.Amax IsScalarTower Algebra
 
+open NumberFields.Period in
 /-- Divisibility by `ξ ^ n` in `B⁺` of an element `a` of `A_inf` descends to `A_inf`, since in both
 rings the multiples of `ξ` are the kernel of `θ`. -/
-lemma New.Period.xi_pow_dvd_of_algebraMap_BPlus_dvd {p : ℕ} [ThePrime p] {a : Ainf} {n : ℕ}
+lemma PadicHodge.Period.xi_pow_dvd_of_algebraMap_BPlus_dvd {p : ℕ} [ThePrime p] {a : Ainf} {n : ℕ}
     (h_dvd : (xi : BPlus) ^ n ∣ a) : xi ^ n ∣ a := by
   have hξ_reg : (xi : BPlus) ∈ nonZeroDivisors BPlus := by simpa using Ainf.prime_xi.ne_zero
   have h_one (b : Ainf) (hb : (xi : BPlus) ∣ b) : xi ∣ b := by
@@ -1012,12 +1025,13 @@ lemma New.Period.xi_pow_dvd_of_algebraMap_BPlus_dvd {p : ℕ} [ThePrime p] {a : 
     exact theta_eq_zero_iff_xi_dvd.mp (by simpa using hb)
   exact pow_dvd_of_map (map_mul (algebraMap Ainf BPlus) xi) hξ_reg h_one h_dvd
 
+open NumberFields.Period in
 /-- Contraction: let `B⁺ = A[1/p]`, where `A` is the period ring `Amax`, and let `V ⊆ B⁺` lie in
 `amaxImage`, the image of `A` in `B⁺`. Let `u` be in `A_inf`, and suppose every `v` in `V` satisfies
 `ξ ^ n • v = u • φ w` for some `w` in `V`. Here `ξ = ∑_{i<p} [ε^{1/p}]^i ∈ A_inf`, and `φ`
 (`frobEnd`) is the Frobenius of `B⁺` given by the generator of `ℕ` in its `ℕ × G_p` action. Then for
 every `v` in `V`, `p ^ (n + 1) * v` is the image in `B⁺` of an element of `A_inf`. -/
-lemma New.Period.exists_Ainf_eq_of_contraction {p : ℕ} [ThePrime p] (V : Set BPlus) (n : ℕ)
+lemma PadicHodge.Period.exists_Ainf_eq_of_contraction {p : ℕ} [ThePrime p] (V : Set BPlus) (n : ℕ)
     (u : Ainf) (hV : ∀ v ∈ V, v ∈ amaxImage)
     (h_phi : ∀ v ∈ V, ∃ w ∈ V, xi ^ n • v = u • frobEnd w) (v : BPlus) (hv : v ∈ V) :
     ∃ a : Ainf, ↑a = p ^ n.succ * v := by

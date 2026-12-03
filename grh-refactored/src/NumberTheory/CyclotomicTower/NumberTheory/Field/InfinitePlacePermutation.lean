@@ -9,11 +9,13 @@ An automorphism of `ℂ` over `K` acts on the chosen embeddings of `E` over `K`.
 `placePerm` is multiplication by the place of the image of the identity embedding.
 -/
 
+open ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 /-!
 ## Action of automorphisms of ℂ over K on the infinite places of E
@@ -45,6 +47,6 @@ lemma apply_Phi_eq_Phi_placePerm {P : Parameters} {s : ℕ} {σ : Gal(ℂ/P.K)}
   have h_apply (y : P.E s) : Φ v₀ y = σ (Φ 1 y) := DFunLike.congr_fun h_emb y
   rw [placePerm_apply, phi_mul, h_apply, ← phi_mul, one_mul]
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end

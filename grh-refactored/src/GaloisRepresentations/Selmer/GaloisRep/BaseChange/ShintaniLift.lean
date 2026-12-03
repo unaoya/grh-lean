@@ -7,26 +7,26 @@ public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 /-!
 # Base change at an inert place carries a label to its Shintani lift
 
-Base change along a step `E'/E` (`New.IsStep E' μ`, which among other things makes `[E' : E]` prime)
+Base change along a step `E'/E` (`CyclotomicTower.IsStep E' μ`, which among other things makes `[E' : E]` prime)
 at a place `w` of `E` that is split over `E⁺` and inert in `E'`: the local matching comes from
 Shintani lifting for `GL n` over the residue fields.
 
-* `New.inflateConj`: the conjugate of a function on `GL n` of the residue field, pulled back along
+* `Selmer.inflateConj`: the conjugate of a function on `GL n` of the residue field, pulled back along
   reduction to `GL n 𝒪_w` and extended by zero to `GL n` of the completion.
-* `New.exists_representation_heckeFun_inflateConj`: on forms of principal level at `w`, its Hecke
+* `Selmer.exists_representation_heckeFun_inflateConj`: on forms of principal level at `w`, its Hecke
   operator is the action of a group algebra element of the finite group.
-* `New.isLocalMatching_shintani`: inflated `Ξ` and, for some `φ`, inflated `g ↦ S ⟨g, φ⟩` are
+* `Selmer.isLocalMatching_shintani`: inflated `Ξ` and, for some `φ`, inflated `g ↦ S ⟨g, φ⟩` are
   matching local data, where `S` is a class function on the semidirect product that descends to `Ξ`.
-* `New.exists_baseChange_hasLabel`: a form with label `Ξ` at `w` has a weak base change with the
+* `Selmer.exists_baseChange_hasLabel`: a form with label `Ξ` at `w` has a weak base change with the
   lift `Ξ'` as label at the place `u` above `w`.
 
-`New.localCongruence n w 0` is the kernel of reduction of `GL n 𝒪_w`; `New.HasLabel f hw χ` says
+`UnitaryGroups.localCongruence n w 0` is the kernel of reduction of `GL n 𝒪_w`; `PadicHodge.HasLabel f hw χ` says
 that this kernel fixes `f` and that `∑ conj (χ x) x` does not kill `f`.
 
 Notions from other files:
 * `FiniteGL.Lift`: F lifts to F' over Z if, for every m, one Z-combination of characters of GL_m(k') ⋊
   Gal(k'/k) descends to both F (over k) and F' (over k').
-* `New.IsLocalMatching`: Retracts G, G' of the adelic groups above a finite set of places,
+* `Selmer.IsLocalMatching`: Retracts G, G' of the adelic groups above a finite set of places,
   compatible levels, and bi-invariant functions that form matching pairs at a level where σ-cocycles
   split.
 
@@ -35,11 +35,13 @@ Notions from other files:
 Known; see `GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfer` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL
 
-namespace New
+namespace Selmer
 
 open NumberField Representation Function ComplexConjugate FiniteField Module
   SemidirectProduct algebraMap
@@ -61,7 +63,7 @@ at the split place `w`. On `K ⊓ W`, for each subrepresentation `W`, the finite
 `GL n (ResField w)` acts by some `ρ` such that the following holds for every `χ` and `v`, with `x`
 the action of `∑ conj (χ g) g` on `v`. (a) The Hecke operator of `inflateConj χ` (which is
 `conj (χ (g mod w))` on `GL n 𝒪_w` and `0` elsewhere) sends `v` to `x`. (b) `v` has label `χ`
-(`New.HasLabel`: `v` is fixed by the reduction kernel and `∑ conj (χ g)` times the translates of `v`
+(`PadicHodge.HasLabel`: `v` is fixed by the reduction kernel and `∑ conj (χ g)` times the translates of `v`
 by lifts of `g` is nonzero) exactly when `x ≠ 0`. -/
 lemma exists_representation_heckeFun_inflateConj (hw : w.IsSplit) {κ : Weight E} :
     let π := ((stdSpace E n).formTranslation κ).comp (ofSplitPlace hw)
@@ -239,14 +241,14 @@ private lemma exists_ne_one_and_frobeniusAlgEquivOfAlgebraic_apply_eq
     simpa [sub_eq_zero, ← algebraMap_ResField_eq_zero]
   exact ⟨σ, hσ_ne, (h_unique _).1 (below_comap σ u), h_inertia, hσ⟩
 
-/-- Let `E'/E` be a step with `μ` (`New.IsStep`) and let `w` be split with `μ` trivial on its
+/-- Let `E'/E` be a step with `μ` (`CyclotomicTower.IsStep`) and let `w` be split with `μ` trivial on its
 ideles. Let `u` be the only place above `w`, split, with residue field of degree `[E' : E]` over
 that of `w`, and let `Ξ` be a function on similarity classes of matrices over `ResField w`
 (`FiniteGL.Hall`). If `S` on `GalSemidirect (ResField w) (ResField u) n` is a class function that
 descends to `Ξ` (so `S ⟨a, φ⟩ = Ξ.evalGL b` when `φ ≠ 1` and `⟨a, φ⟩ ^ orderOf φ` is `inl` of `b`
 mapped to `ResField u`), then for some `φ` in the residue Galois group the inflations of the complex
-conjugates of `Ξ` and of `S ⟨·, φ⟩` are matching local data (`New.IsLocalMatching`) above `{w}`.
-Here `GL n` at `w` and at `u` is embedded by `New.ofSplitPlace`, at level `≡ 1` mod the maximal
+conjugates of `Ξ` and of `S ⟨·, φ⟩` are matching local data (`Selmer.IsLocalMatching`) above `{w}`.
+Here `GL n` at `w` and at `u` is embedded by `UnitaryGroups.ofSplitPlace`, at level `≡ 1` mod the maximal
 ideal. -/
 lemma isLocalMatching_shintani {S : GalSemidirect (ResField w) (ResField u) n → ℂ}
     (hS : IsClassFunction S) (h_lf : DescendsTo S Ξ) :
@@ -404,4 +406,4 @@ lemma exists_baseChange_hasLabel [HasPrimitiveRoot5040 E'] {κ : Weight E}
   simpa [x, ← mk_eq_inl_mul_inr, h_zero] using
     congrArg (fun a ↦ ρ.asAlgebraHom a ⟨y, hy, trivial⟩) hc
 
-end New
+end Selmer

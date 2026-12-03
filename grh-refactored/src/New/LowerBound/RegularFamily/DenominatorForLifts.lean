@@ -11,6 +11,8 @@ The classes of local lattices and the odd classes give the valuation allowance, 
 standard class-stabiliser multiple clears the integral pairings.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -18,6 +20,7 @@ open GoodTwists
 open FiniteGL
 
 namespace New.Selmer
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
 open GoodTwists.Selmer
 
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm

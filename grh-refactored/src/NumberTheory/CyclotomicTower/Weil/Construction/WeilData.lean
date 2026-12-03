@@ -7,24 +7,24 @@ public import AutomorphicTheory.Weil.HeisenbergRepresentation.HeisenbergModel
 /-!
 # Adelic Heisenberg cocycle and vacuum
 
-On a CM field `E` with CM type `Φ` (`New.CMType`; `Φ w` is the embedding τ : E → ℂ chosen at the
+On a CM field `E` with CM type `Φ` (`NumberFields.CMType`; `Φ w` is the embedding τ : E → ℂ chosen at the
 infinite place w), the arithmetic data for the Weil representation determine
  the adelic Heisenberg bicharacter and the vacuum function on `𝔸^n`, the
 two ingredients of the adelic Weil representation.
 
 ## Main definitions and results
 
-* `New.adelicHeisenberg`: the bicharacter β(x, y) = ψ(½ȷ y*Sx), where S is `New.stdForm`, the
+* `CyclotomicTower.adelicHeisenberg`: the bicharacter β(x, y) = ψ(½ȷ y*Sx), where S is `UnitaryGroups.stdForm`, the
   diagonal form with signs `s` at the infinite places and 1 at the finite ones.
-* `New.vacuumFn`: the vacuum, a Gaussian at the infinite places times a function of modulus one on
+* `CyclotomicTower.vacuumFn`: the vacuum, a Gaussian at the infinite places times a function of modulus one on
   the lattice αÔ^n of finite vectors (zero off the lattice). It does not depend on `s`.
 
 Notions from other files:
-* `New.𝔸`: The ring ℂ^f × 𝔸_f, one copy of ℂ for each infinite place of E times the finite adeles:
+* `NumberFields.𝔸`: The ring ℂ^f × 𝔸_f, one copy of ℂ for each infinite place of E times the finite adeles:
   the adele ring of E when E is totally complex.
-* `New.ψf`: The standard additive character of the finite adeles: ψ_f(x) = exp(2πi Tr_{E/ℚ}(a)) for
+* `NumberFields.ψf`: The standard additive character of the finite adeles: ψ_f(x) = exp(2πi Tr_{E/ℚ}(a)) for
   any a in E with x − a integral.
-* `New.Heisenberg`: A continuous function β on W × W, W a topological abelian group, with values of
+* `Weil.Heisenberg`: A continuous function β on W × W, W a topological abelian group, with values of
   modulus one, multiplicative in each variable, and β(x,x) = 1.
 
 ## Relation to the literature
@@ -33,17 +33,19 @@ Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` and `NumberTheory.Cyclot
 sources.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace CyclotomicTower
 
 /-!
 ## The adelic vacuum function and the Heisenberg cocycle
 
 The purely imaginary ȷ (written `j`), the finite idele α and c₀ = (1 − ȷ⁻¹)/2 (written `traceOne`)
-come from `New.WeilArithmeticData`. ψ is `New.stdAddChar`, the standard additive character of the adeles. An
+come from `Weil.WeilArithmeticData`. ψ is `NumberFields.stdAddChar`, the standard additive character of the adeles. An
 adele `x` is a pair: `x.1` is the family of its infinite components, `x.2` its finite part.
 -/
 
@@ -67,7 +69,7 @@ def vacuumFn (x : n → 𝔸 E) : ℂ :=
 variable (E)
 
 /-- The Heisenberg datum on adelic n-space with bicharacter β(x,y)=ψ(½ȷ h(y,x)), h being the
-hermitian form with matrix `New.stdForm E s`; `toAdele` is the embedding of E in the adeles
+hermitian form with matrix `UnitaryGroups.stdForm E s`; `toAdele` is the embedding of E in the adeles
 `𝔸 E`. -/
 def adelicHeisenberg : Heisenberg (n → 𝔸 E) where
   β x y := stdAddChar E (toAdele (j / 2) * star y ⬝ᵥ stdForm E s *ᵥ x)
@@ -83,6 +85,6 @@ def adelicHeisenberg : Heisenberg (n → 𝔸 E) where
 
 end AdelicHeisenberg
 
-end New
+end CyclotomicTower
 
 end

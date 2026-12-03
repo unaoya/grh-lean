@@ -47,9 +47,9 @@ explicit multiple of the value at `k` of the partial Hecke `L`-function of `X.u1
   function `1` times the index of the level of `U(1)`.
 * `New.LValueData.hasLiftHeckePolynomial_pairLift`: at split places off the level,
   `X.pairLift` is spherical, with the Hecke polynomials of a lift of the trivial system
-  (`New.DescentPair.HasLiftHeckePolynomial`).
+  (`ThetaLift.DescentPair.HasLiftHeckePolynomial`).
 * `New.LValueData.inner_thetaLift_constForm_self`: Rallis' inner product formula
-  `New.SiegelWeil.IsSharp.petersson_lift_eq_integral` for the constant `1`. It gives the squared
+  `ThetaLift.SiegelWeil.IsSharp.petersson_lift_eq_integral` for the constant `1`. It gives the squared
   norm of the theta lift of `1` as a multiple of the sum of the coefficients of the vacuum.
 
 Notions from other files:
@@ -58,13 +58,13 @@ Notions from other files:
 * `New.LValueData`: two families of split places (`chosenPlace`, and `twistPlace` for `Q`), row
   lengths `rowLength`, and a character `u1Char` of `U(1)(𝔸)` whose tame part is trivial off these
   places.
-* `New.LValueData.descentPair`: the descent datum (`New.DescentPair`) attached to the data. Its
+* `New.LValueData.descentPair`: the descent datum (`ThetaLift.DescentPair`) attached to the data. Its
   source is the definite line, and its weight has one row of length `rowLength τ` at each infinite
   place `τ`.
-* `New.Parameters.vacuumScale`, `New.Parameters.jetScale`: the scaling factor of the vacuum, and the
+* `CyclotomicTower.Parameters.vacuumScale`, `CyclotomicTower.Parameters.jetScale`: the scaling factor of the vacuum, and the
   scale at which Taylor series of theta functions are taken.
 * `New.Data.chosenGroupOrder`: a common multiple of the orders of the stabilisers in the class sums.
-* `New.placeSign`: signs on the places of `E` whose Euler product at `k` is the value at `2 k` of
+* `ThetaLift.placeSign`: signs on the places of `E` whose Euler product at `k` is the value at `2 k` of
   the zeta function `ζ_F` of the maximal real subfield `F`, over which `E` is unramified.
 
 ## Relation to the literature
@@ -74,6 +74,8 @@ several variables, 1975. The lift here is from the definite line, and its square
 with the local factors for the chosen level and the tame twist. See
 `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData` for the doubling formula used in the proof.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -117,7 +119,7 @@ noncomputable abbrev algPartLiftScale (p : D.CriticalPair) (rank : ℕ) : ℂ :=
   P.vacuumScale D.towerExp ^ rank * (star (D.piMBar : ℂ) * P.jetScale D.towerExp) ^ p.rowLengthSum
 
 /-- The lift `φ` of `ν ϑ`, an algebraic form on the definite `U(n)` with the weight, level and level
-character of the descent datum `(lValueData H ϑ).descentPair` (the space `New.DescentPair.FormV`).
+character of the descent datum `(lValueData H ϑ).descentPair` (the space `ThetaLift.DescentPair.FormV`).
 It is the lift for the data `lValueData H ϑ`, multiplied by `vacuumScale ^ card n`, which makes the
 vacuum integral, and by the power `rowLengthSum` of the scale `star piMBar * jetScale` of the
 derivatives. Both scales are taken at `towerExp = D.towerExp`, the exponent that selects the field
@@ -156,8 +158,8 @@ end AlgebraicPartDefs
 ## The lift of the constant function and the squared norm
 
 This section concerns the unscaled lift `New.LValueData.pairLift` from `U(1)` to the definite
-`U(n)`, for lift data `X`. Here `New.AutChar.L μ S` is the `L`-function of `x ↦ μ(x / x̄)` without
-the factors at `S` and its conjugates, and `New.hookNumber` is the squared Fock norm of the highest
+`U(n)`, for lift data `X`. Here `ClassField.AutChar.L μ S` is the `L`-function of `x ↦ μ(x / x̄)` without
+the factors at `S` and its conjugates, and `SchurModule.hookNumber` is the squared Fock norm of the highest
 vector of a weight.
 -/
 
@@ -175,7 +177,7 @@ omit [DecidableEq n] in
 positive definite hermitian space of rank one over the CM field `E`, with adelic unitary group
 `U(1) = G E X.descentPair.signs`. The constant function `1` on this group is a form of parameter
 `0`: it is automorphic, bounded, and fixed by right convolution over the real points with
-`typeKernel 0 X.descentPair.signs` if this kernel is integrable (`New.Space.IsForm`). -/
+`typeKernel 0 X.descentPair.signs` if this kernel is integrable (`UnitaryGroups.Space.IsForm`). -/
 lemma LValueData.isForm_const_one :
     X.descentPair.W.IsForm (FormKernel.ofHC 0 X.descentPair.signs) fun _ : G E X.descentPair.signs ↦
       1 := by
@@ -232,7 +234,7 @@ theorem LValueData.pairLift_eq_smul_thetaLiftOfOne [WeilData E] :
 /-- The lift `X.pairLift` has the Hecke polynomials of a lift of the trivial system of
 eigenvalues. That is, at a split place `w` of norm `q` with neither `w` nor `w̄` among the places of
 `X`, it is spherical with Hecke polynomial `∏_{l < N - 1} (1 - q ^ l α T) * (1 - q ^ (N - 1) α β⁻¹
-T)`. Here `N = card n`, and `α`, `β` are the values `New.AutChar.frobValue` at `w` of the characters
+T)`. Here `N = card n`, and `α`, `β` are the values `ClassField.AutChar.frobValue` at `w` of the characters
 `charW`, `charV` of the descent datum `X.descentPair`, for the spaces of ranks `1` and `N`. -/
 lemma LValueData.hasLiftHeckePolynomial_pairLift [WeilData E] :
     X.descentPair.HasLiftHeckePolynomial X.pairLift 1 := by

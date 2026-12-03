@@ -7,45 +7,45 @@ public import NumberTheory.NumberFields.ClassField.Places.TameInertia
 /-!
 # Local and global Artin maps, algebraic Hecke characters and tame inertia
 
-The file defines the local Artin map `New.artinAt` with values in `Γ^ab`, the global Artin map
-`New.artinMap` of a number field `K`, and algebraic Hecke characters. In the parts on number fields,
+The file defines the local Artin map `ClassField.artinAt` with values in `Γ^ab`, the global Artin map
+`ClassField.artinMap` of a number field `K`, and algebraic Hecke characters. In the parts on number fields,
 `Γ` is the Galois group (`IsProGalois Γ K Ω`) of an algebraically closed field `Ω` over `K`; `Ω` has
-no binder here (it is fixed elsewhere), and `New.ClosurePlace` is the type of valuation subrings of
+no binder here (it is fixed elsewhere), and `NumberFields.ClosurePlace` is the type of valuation subrings of
 `Ω`. For a local field, the file shows that the local Artin map sends uniformisers to inverse
 Frobenii. At a place of a number field, it proves the main properties of the local Artin map
-`New.localArtin`: the defining formula, compatibility with norms, its image, its relation to
-`New.artinAt`, and tame inertia.
+`ClassField.localArtin`: the defining formula, compatibility with norms, its image, its relation to
+`ClassField.artinAt`, and tame inertia.
 
 ## Main definitions and results
 
-* `New.artinAt`: the local Artin map at `v`, with values in the topological abelianisation of `Γ`.
-* `New.artinMap`: the global Artin map from the finite ideles of `K` to the abelianised Galois
+* `ClassField.artinAt`: the local Artin map at `v`, with values in the topological abelianisation of `Γ`.
+* `ClassField.artinMap`: the global Artin map from the finite ideles of `K` to the abelianised Galois
   group. It is chosen (`Classical.epsilon`) so that each character of `Γ` takes on it the product of
   its values on the local Artin maps. This file does not prove that such a map exists;
-  `New.abelianLift_artinMap_eq_finprod_of_exists` gives the product formula when one does.
-* `New.algHeckeChars`, `New.AlgHeckeChar`: algebraic Hecke characters, as characters of the finite
-  ideles (`New.AlgHeckeChar.character`) together with their infinity type
-  (`New.AlgHeckeChar.infinityType`).
-* `New.IsPlaceOver.isLocalArtin_localArtin`: the formula holds; the local theory in `ℚ̄_p` then
+  `ClassField.abelianLift_artinMap_eq_finprod_of_exists` gives the product formula when one does.
+* `ClassField.algHeckeChars`, `ClassField.AlgHeckeChar`: algebraic Hecke characters, as characters of the finite
+  ideles (`ClassField.AlgHeckeChar.character`) together with their infinity type
+  (`ClassField.AlgHeckeChar.infinityType`).
+* `NumberFields.IsPlaceOver.isLocalArtin_localArtin`: the formula holds; the local theory in `ℚ̄_p` then
   applies.
-* `New.IsTameGenerator`, `New.IsPlaceOver.exists_eq_pow_and_apply_conj_eq_pow`: tame generators of
+* `ClassField.IsTameGenerator`, `NumberFields.IsPlaceOver.exists_eq_pow_and_apply_conj_eq_pow`: tame generators of
   inertia, and the values on inertia of a homomorphism of exponent prime to `w`.
-* `New.IsPlaceOver.tameGenerator`, `New.IsPlaceOver.tame_inertia`,
-  `New.IsPlaceOver.exists_isTameUnit`: a chosen tame generator, and a unit of `K_w`
+* `NumberFields.IsPlaceOver.tameGenerator`, `NumberFields.IsPlaceOver.tame_inertia`,
+  `NumberFields.IsPlaceOver.exists_isTameUnit`: a chosen tame generator, and a unit of `K_w`
   whose symbol it is and whose residue generates the units of the residue field.
 
 Notions from other files:
-* `New.localArtin Γ A w`: a chosen homomorphism from `K_w^×` to the topological abelianisation of
-  the decomposition group of `A`, pinned down on `K^×` by `New.IsLocalArtin`.
-* `New.IsCompletionEmb w p Γ A j`: embeddings of `K_w` and of `Ω` (by `j`) in `ℚ̄_p` that induce `A`
+* `ClassField.localArtin Γ A w`: a chosen homomorphism from `K_w^×` to the topological abelianisation of
+  the decomposition group of `A`, pinned down on `K^×` by `ClassField.IsLocalArtin`.
+* `NumberFields.IsCompletionEmb w p Γ A j`: embeddings of `K_w` and of `Ω` (by `j`) in `ℚ̄_p` that induce `A`
   and make the decomposition group of `A` the Galois group of `ℚ̄_p` over `K_w`.
-* `New.IsLocalArtin`: The homomorphism `f : Lˣ → Γ^ab` satisfies `New.Cohomology.classOfInvariant (χ
+* `ClassField.IsLocalArtin`: The homomorphism `f : Lˣ → Γ^ab` satisfies `ClassField.Cohomology.classOfInvariant (χ
   (f x)) = −(δχ ∪ x)` for all continuous characters `χ` and all `x` in `Lˣ`.
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
-* `New.IsPlaceOver`: The valuation subring `A` of `Ω` lies over the prime `w` of `K`: an integer of
+* `NumberFields.IsPlaceOver`: The valuation subring `A` of `Ω` lies over the prime `w` of `K`: an integer of
   `K` is in the maximal ideal of `A` exactly when it lies in `w`.
-* `New.QZChar.abelianLift`: The homomorphism induced by the continuous character χ on the
+* `ClassField.QZChar.abelianLift`: The homomorphism induced by the continuous character χ on the
   topological abelianisation of Γ, with values in ℚ/ℤ written multiplicatively.
 
 ## Relation to the literature
@@ -58,6 +58,11 @@ prime degree coming from Tate's lemma on the Herbrand quotient. Source: J.-P. Se
 See also `Lib.ClassField.Avatar.LocalGlobalCompatibility` and `NumberTheory.NumberFields.ClassField.Places.LocalFields`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
+namespace NumberFields.IsPadicAt
+end NumberFields.IsPadicAt
+
 @[expose] public section
 
 noncomputable section
@@ -65,11 +70,11 @@ noncomputable section
 /-!
 ## The global Artin map and algebraic Hecke characters
 
-* `New.star_locIdele`: complex conjugation of a CM field carries an idele with one component at `v`
+* `ClassField.star_locIdele`: complex conjugation of a CM field carries an idele with one component at `v`
   to the idele with the conjugate component at the conjugate place.
 -/
 
-namespace New
+namespace ClassField
 
 /-- The complex conjugate of the idele with component `x` at `v` and `1` elsewhere is the idele
 with the conjugate of `x` at the conjugate place `star v` and `1` elsewhere. -/
@@ -96,7 +101,7 @@ def algHeckeChars : Subgroup (((𝔸f K)ˣ →* ℂˣ) × Multiplicative ((K →
       · simp_all [zpow_add₀, field, Finset.prod_mul_distrib]
 
 /-- The type of algebraic Hecke characters of K: pairs (θ, n) of a character of the finite
-ideles and its infinity type, as in `New.algHeckeChars`. -/
+ideles and its infinity type, as in `ClassField.algHeckeChars`. -/
 abbrev AlgHeckeChar : Type := ↥(algHeckeChars K)
 
 /-- The character of the finite ideles of an algebraic Hecke character `θ = (χ, n)`: the map `χ`. -/
@@ -113,7 +118,7 @@ abbrev AlgHeckeChar.infinityType {K : Type} [Field K] [NumberField K] (θ : AlgH
 variable {K} [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
 
 /-- The local Artin map `K_v^× → Γ^ab` at the finite place `v` of `K`: the local Artin map
-`New.localArtin` to the abelianised decomposition group of `New.placeOver v`, the chosen place of
+`ClassField.localArtin` to the abelianised decomposition group of `NumberFields.placeOver v`, the chosen place of
 `Ω` above `v`, followed by the map that the inclusion of that group in `Γ` induces. -/
 def artinAt (v : FinPlace K) :
     (IsDedekindDomain.HeightOneSpectrum.adicCompletion K v)ˣ →*
@@ -129,7 +134,7 @@ def artinAt (v : FinPlace K) :
 homomorphism `f`, chosen by `Classical.epsilon`, such that for every continuous character `χ` of `Γ`
 the value of `χ` at `f a` is the product over the finite places `v` of its values at the local Artin
 symbols of the components of `a`. This file does not prove that such an `f` exists; when one
-does, `New.abelianLift_artinMap_eq_finprod_of_exists` gives that formula for `New.artinMap`. -/
+does, `ClassField.abelianLift_artinMap_eq_finprod_of_exists` gives that formula for `ClassField.artinMap`. -/
 def artinMap : (𝔸f K)ˣ →* TopologicalAbelianization Γ :=
   Classical.epsilon fun f : (𝔸f K)ˣ →* TopologicalAbelianization Γ ↦
     ∀ (χ : ↥(QZChar Γ)) (a : (𝔸f K)ˣ),
@@ -138,7 +143,7 @@ def artinMap : (𝔸f K)ˣ →* TopologicalAbelianization Γ :=
 
 /-- If some homomorphism from the finite ideles of `K` to the topological abelianisation of `Γ`
 takes, on every character `χ` of `Γ`, the product over the finite places `v` of the values of `χ`
-at the local Artin symbols (`New.artinAt`), then `New.artinMap` is such a homomorphism. -/
+at the local Artin symbols (`ClassField.artinAt`), then `ClassField.artinMap` is such a homomorphism. -/
 theorem abelianLift_artinMap_eq_finprod_of_exists
     (h_exists : ∃ f : (𝔸f K)ˣ →* TopologicalAbelianization Γ,
       ∀ (χ : ↥(QZChar Γ)) (a : (𝔸f K)ˣ),
@@ -149,13 +154,13 @@ theorem abelianLift_artinMap_eq_finprod_of_exists
       ∏ᶠ v : FinPlace K, QZChar.abelianLift χ (artinAt Γ v (ideleAt v a)) :=
   Classical.epsilon_spec h_exists χ a
 
-end New
+end ClassField
 
 /-!
 ## The local Artin map on uniformisers
 
-One property of a homomorphism `F` with `New.IsLocalArtin Γ k A F`, the local Artin map of a local
-field `k` with absolute Galois group `Γ` (`New.IsLocalGalois`).
+One property of a homomorphism `F` with `ClassField.IsLocalArtin Γ k A F`, the local Artin map of a local
+field `k` with absolute Galois group `Γ` (`NumberFields.IsLocalGalois`).
 -/
 
 section LocalArtinMap
@@ -163,11 +168,11 @@ section LocalArtinMap
 open QuotientGroup
 
 /-- Correct a Frobenius representative by the supplied inertia element. -/
-def New.frobeniusCorrectedByInertia {Γ : Type*} [Group Γ] (φ τ : Γ) : Γ :=
+def ClassField.frobeniusCorrectedByInertia {Γ : Type*} [Group Γ] (φ τ : Γ) : Γ :=
   φ * τ
 
 /-- The corrected Frobenius represents the prescribed abelian symbol. -/
-lemma New.frobeniusCorrectedByInertia_spec {Γ Ω : Type} [Group Γ] [TopologicalSpace Γ]
+lemma ClassField.frobeniusCorrectedByInertia_spec {Γ Ω : Type} [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [Field Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} {q : ℕ} {φ τ : Γ}
     {z : TopologicalAbelianization Γ} (hφ : IsFrob A q φ) (hτ : τ ∈ inertiaGroup Γ A)
     (h_eq : mk' (commutator Γ).topologicalClosure τ = ↑φ⁻¹ / z) :
@@ -177,10 +182,10 @@ lemma New.frobeniusCorrectedByInertia_spec {Γ Ω : Type} [Group Γ] [Topologica
     _ = ↑(frobeniusCorrectedByInertia φ τ)⁻¹ := by
       simp [frobeniusCorrectedByInertia, div_eq_mul_inv, mul_comm]
 
-/-- Let `F` be a local Artin map of the local field `k` (`New.IsLocalArtin`) and `π` a uniformiser
-of `k`. Then `F π` is the class of `φ⁻¹` for some arithmetic Frobenius `φ` (`New.IsFrob` for
+/-- Let `F` be a local Artin map of the local field `k` (`ClassField.IsLocalArtin`) and `π` a uniformiser
+of `k`. Then `F π` is the class of `φ⁻¹` for some arithmetic Frobenius `φ` (`NumberFields.IsFrob` for
 the order of the residue field of `k`). -/
-lemma New.IsLocalArtin.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ]
+lemma ClassField.IsLocalArtin.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ]
     [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
     [L : IsLocalGalois Γ k A] {π : kˣ} {F : kˣ →* TopologicalAbelianization Γ}
     (hF : IsLocalArtin Γ k A F) (h : IsUniformiser A π.val) :
@@ -206,17 +211,17 @@ end LocalArtinMap
 ## The local Artin map at a place of a number field
 
 Let `A` be a valuation subring of an algebraically closed `Ω` over the prime `w` of a number field
-`K`, with decomposition group `D`. The map `New.localArtin` goes from `K_w^×` to `D^ab` and is
-pinned down by `New.IsLocalArtin`: writing `Art` for `New.localArtin Γ A w`,
-`χ (Art x) = -inv (χ, x)`, where `inv` is the local invariant (`New.Cohomology.classOfInvariant`
+`K`, with decomposition group `D`. The map `ClassField.localArtin` goes from `K_w^×` to `D^ab` and is
+pinned down by `ClassField.IsLocalArtin`: writing `Art` for `ClassField.localArtin Γ A w`,
+`χ (Art x) = -inv (χ, x)`, where `inv` is the local invariant (`ClassField.Cohomology.classOfInvariant`
 read backwards); so uniformisers go to inverse Frobenii.
 
 `Γ` is the Galois group of `Ω / K`, and `(χ, x)` is the class `cyclicClass _ χ x` in `H²(D, Ω^×)`.
 Valuations are multiplicative: `Valued.v x = exp (-n)` says that `x` has order `n` at `w`.
-`New.FinPlace.q w`, written `w.q` or `q`, is the number of elements of the residue field.
+`NumberFields.FinPlace.q w`, written `w.q` or `q`, is the number of elements of the residue field.
 -/
 
-namespace New
+namespace ClassField
 
 open Filter WithZero Units Module LinearMap Subgroup Cohomology DFunLike QZChar
   IsProGalois Valued
@@ -264,20 +269,21 @@ places in S. -/
 def inertiaAbove (S : Set (FinPlace K)) : Set Gal(Ω/K) :=
   {g : Gal(Ω/K) | ∃ v ∈ S, ∃ A : ClosurePlace, IsPlaceOver A v ∧ g ∈ inertiaGroup Gal(Ω/K) A}
 
-namespace IsPlaceOver
+section  -- declarations of `NumberFields.IsPlaceOver`
+open NumberFields.IsPlaceOver
 
 include h
 /-! ### The defining formula and norms -/
 
 /-- Let `A` lie over the finite place `w` of `K`, and let `emb` embed `K_w` continuously in `ℚ̄_p`
-and give an equivariant `K`-embedding `j : Ω → ℚ̄_p` inducing `A` (`New.IsCompletionEmb`); write `D`
+and give an equivariant `K`-embedding `j : Ω → ℚ̄_p` inducing `A` (`NumberFields.IsCompletionEmb`); write `D`
 for the decomposition group of `A`. Suppose `f : K_wˣ → D^ab` is a local Artin map for `K_w`,
 meaning `IsLocalArtin` holds with invariants taken relative to the valuation ring of `ℚ̄_p`:
 `classOfInvariant (χ (f x)) = -cyclicClass χ x` for every continuous character `χ : D → ℚ/ℤ`. Then
 the restriction of `f` to `Kˣ` satisfies the same identity for the fixed field of `D`, with
 invariants taken relative to `A`, because `j` keeps a uniformiser and the order of the residue field
 and so preserves invariants. -/
-lemma isLocalArtin_comp_unitsMap {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)]
+lemma _root_.NumberFields.IsPlaceOver.isLocalArtin_comp_unitsMap {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)]
     {j : Ω →+* PadicAlgCl p} (emb : IsCompletionEmb w p Γ A j)
     {f : (LocField w)ˣ →* TopologicalAbelianization (decompGroup Γ A)}
     (hf : IsLocalArtin (decompGroup Γ A) (LocField w) (intQpBar p) f) :
@@ -315,14 +321,14 @@ lemma isLocalArtin_comp_unitsMap {p : ℕ} [Fact p.Prime] [Algebra (LocField w) 
   simp [emb.map_algebraMap]
 
 /-- Let `A` lie over `w` (`h`) and let `emb` embed `K_w`, and `Ω` by `j`, in `ℚ̄_p`, inducing `A`
-(`New.IsCompletionEmb`). Then `f = New.localArtin Γ A w` satisfies `χ (f x) = -inv (χ, x)` for every
+(`NumberFields.IsCompletionEmb`). Then `f = ClassField.localArtin Γ A w` satisfies `χ (f x) = -inv (χ, x)` for every
 character `χ` of the decomposition group: (a) for `x` in `K_w^×`, with the invariant of `K_w` read
 in `ℚ̄_p`, relative to its valuation ring `intQpBar p`; (b) for `x` in `K^×`, with the invariant of
 the fixed field of the decomposition group.
 
 This is the characterisation of the local Artin map by invariants from the local reciprocity law,
 for completions of number fields. -/
-lemma isLocalArtin_localArtin {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)]
+lemma _root_.NumberFields.IsPlaceOver.isLocalArtin_localArtin {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)]
     {j : Ω →+* PadicAlgCl p} (emb : IsCompletionEmb w p Γ A j) :
     let f := localArtin Γ A w
     -- (a)
@@ -359,9 +365,9 @@ lemma isLocalArtin_localArtin {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (Pa
 
 omit h [Algebra K Ω] in
 /-- Let `k` be a number field below `K` and `u` the place of `k` below `w`. The completion `K_w` is
-finite over `k_u`, along `New.locMap`, the map of completions induced by `k → K`, and the local norm
-`New.localNorm k w` is the norm of this extension. -/
-lemma finite_and_localNorm_eq_norm (k : Type) [Field k] [NumberField k] [Algebra k K]
+finite over `k_u`, along `NumberFields.locMap`, the map of completions induced by `k → K`, and the local norm
+`NumberFields.localNorm k w` is the norm of this extension. -/
+lemma _root_.NumberFields.IsPlaceOver.finite_and_localNorm_eq_norm (k : Type) [Field k] [NumberField k] [Algebra k K]
     (w : FinPlace K) :
     letI : Algebra (LocField (w.below k)) (LocField w) := (locMap (algebraMap k K) rfl).toAlgebra
     Module.Finite (LocField (w.below k)) (LocField w) ∧
@@ -403,11 +409,12 @@ lemma finite_and_localNorm_eq_norm (k : Type) [Field k] [NumberField k] [Algebra
     rw [M.det_eq_det_mul_det π.ker stable, on_ker, on_quot, map_one, one_mul, det_conj]
   exact ext ((det_baseChange _).symm.trans h_det)
 
+open NumberFields.IsPadicAt in
 omit h in
 /-- Let `j : Ω → Ω` extend `k → K`. An embedding of `K_w` in `ℚ̄_p` that induces `A` along `i`
 restricts to an embedding of the completion of `k` below `w` that induces `A.comap j` along
 `i ∘ j`. -/
-lemma _root_.New.IsPadicAt.below {k : Type} [Field k] [EmbeddedNumberField k] [Algebra k K]
+lemma _root_.NumberFields.IsPadicAt.below {k : Type} [Field k] [EmbeddedNumberField k] [Algebra k K]
     {p : ℕ} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)] {i : Ω →+* PadicAlgCl p}
     (h_at : IsPadicAt w p A i) {j : Ω →+* Ω}
     (hj : ∀ x : k, j (algebraMap k Ω x) = algebraMap K Ω (algebraMap k K x)) :
@@ -440,7 +447,7 @@ omit h in
 /-- Let `K / k` be number fields with Galois groups `Γ` and `Γ'`, and let `ψ : Γ → Γ'` be the map
 induced by `j : Ω → Ω`. The local Artin maps at `A` over `w` and at `A.comap j` over the place of
 `k` below `w` are compatible with the local norm from `K_w`. -/
-structure _root_.New.IsNormCompatible (A : ClosurePlace) (w : FinPlace K) (ψ : Γ →* Γ')
+structure _root_.ClassField.IsNormCompatible (A : ClosurePlace) (w : FinPlace K) (ψ : Γ →* Γ')
     (j : Ω →+* Ω) (hψ : ∀ (g : Γ) (x : Ω), j (ψ g • x) = g • j x) : Prop where
   /-- If `y` has the symbol `g`, then the norm of `y` has the symbol `ψ g`. -/
   localArtin_localNorm {y : (LocField w)ˣ} {g : decompGroup Γ A} (hy : localArtin Γ A w y = g) :
@@ -458,9 +465,9 @@ omit h in
 place `u` of `k` below `w`, in `ℚ̄_p` through `i` and `i ∘ j`, and let `φ` be the inclusion of the
 Galois group of `ℚ̄_p` over `K_w` in that over `k_u` (`hφ`, continuous by `φ_cont`). Let the local
 norm be the field norm of `K_w` over `k_u` (`norm_eq`), and let both local Artin maps satisfy the
-defining formula of `New.IsLocalArtin` (`art_w`, `art_u`). If `y` in `K_w^×` has the symbol `g`,
+defining formula of `ClassField.IsLocalArtin` (`art_w`, `art_u`). If `y` in `K_w^×` has the symbol `g`,
 then its local norm has the symbol `φ g`. -/
-lemma localArtin_localNorm_eq_of_isCompletionEmb {p : ℕ} [Fact p.Prime]
+lemma _root_.NumberFields.IsPlaceOver.localArtin_localNorm_eq_of_isCompletionEmb {p : ℕ} [Fact p.Prime]
     [Algebra (LocField (w.below k)) (LocField w)]
     [Module.Finite (LocField (w.below k)) (LocField w)]
     [Algebra (LocField w) (PadicAlgCl p)] [Algebra (LocField (w.below k)) (PadicAlgCl p)]
@@ -543,8 +550,8 @@ lemma localArtin_localNorm_eq_of_isCompletionEmb {p : ℕ} [Fact p.Prime]
 of `Ω` lie over the finite place `w` of `K` (`h`). Then local class field theory is norm functorial
 here: the local Artin map at `A` over `w` and the local Artin map at `A.comap j` over the place of
 `k` below `w` are compatible with the local norm from `K_w` and with `ψ`
-(`New.IsNormCompatible`). -/
-lemma isNormCompatible (ψ : Γ →* Γ') (j : Ω →+* Ω)
+(`ClassField.IsNormCompatible`). -/
+lemma _root_.NumberFields.IsPlaceOver.isNormCompatible (ψ : Γ →* Γ') (j : Ω →+* Ω)
     (hψ : ∀ (g : Γ) (x : Ω), j (ψ g • x) = g • j x)
     (hj : ∀ x : k, j (algebraMap k Ω x) = algebraMap K Ω (algebraMap k K x)) :
     IsNormCompatible (k := k) A w ψ j hψ := by
@@ -609,10 +616,10 @@ lemma isNormCompatible (ψ : Γ →* Γ') (j : Ω →+* Ω)
     obtain ⟨z, hz⟩ := (cyclicClass_eq_zero_iff_norm (J := gal_ker) x).mp cyc_zero
     exact ⟨z, (norm_eq z).trans hz⟩
 
-/-- Norm compatibility of the local Artin maps (`New.IsNormCompatible`) at `A` over `w`, as in
-`New.IsPlaceOver.isNormCompatible`; `j` is the identity of `Ω` unless given, and the two hypotheses
+/-- Norm compatibility of the local Artin maps (`ClassField.IsNormCompatible`) at `A` over `w`, as in
+`NumberFields.IsPlaceOver.isNormCompatible`; `j` is the identity of `Ω` unless given, and the two hypotheses
 on `j` then default to the tactic proofs `by tauto` and `by simp`, which may fail. -/
-lemma localArtin_localNorm (ψ : Γ →* Γ') (j : Ω →+* Ω := 1)
+lemma _root_.NumberFields.IsPlaceOver.localArtin_localNorm (ψ : Γ →* Γ') (j : Ω →+* Ω := 1)
     (hψ : ∀ (g : Γ) (x : Ω), j (ψ g • x) = g • j x := by tauto)
     (hj : ∀ x : k, j (algebraMap k Ω x) = algebraMap K Ω (algebraMap k K x) := by simp) :
     IsNormCompatible (k := k) A w ψ j hψ :=
@@ -622,11 +629,11 @@ end Norm
 
 /-! ### The image of the local Artin map -/
 
-/-- If `A` lies over `w`, the local Artin map `New.localArtin Γ A w` from `K_w^×` to the abelianised
+/-- If `A` lies over `w`, the local Artin map `ClassField.localArtin Γ A w` from `K_w^×` to the abelianised
 decomposition group of `A` has dense range.
 
 A consequence of the local reciprocity law, stating only that the image is dense. -/
-lemma denseRange_localArtin : DenseRange (localArtin Γ A w) := by
+lemma _root_.NumberFields.IsPlaceOver.denseRange_localArtin : DenseRange (localArtin Γ A w) := by
   -- By duality it is enough that a character `χ` killing the closure of the range is zero.
   obtain ⟨p, hp_prime, alg, j, ⟨emb⟩⟩ := h.exists_isCompletionEmb Γ
   rintro ⟨g⟩
@@ -644,7 +651,7 @@ lemma denseRange_localArtin : DenseRange (localArtin Γ A w) := by
 /-- The local Artin symbol of a uniformiser of `K_w` is the class of the inverse of a Frobenius
 element at `A`. This is the clause on uniformisers of the local reciprocity law, for completions of
 number fields. -/
-lemma exists_isFrob_localArtin_eq_inv {x : (LocField w)ˣ} (hx : v x.val = exp (-1)) :
+lemma _root_.NumberFields.IsPlaceOver.exists_isFrob_localArtin_eq_inv {x : (LocField w)ˣ} (hx : v x.val = exp (-1)) :
     ∃ s : decompGroup Γ A, IsFrob A w.q s.val ∧ localArtin Γ A w x = s⁻¹ := by
   obtain ⟨p, p_prime, algebra_w, j, ⟨emb⟩⟩ := h.exists_isCompletionEmb Γ
   obtain ⟨s, hs, s_art⟩ := (h.isLocalArtin_localArtin emb).left.exists_frob_of_isUniformiser
@@ -655,12 +662,12 @@ lemma exists_isFrob_localArtin_eq_inv {x : (LocField w)ˣ} (hx : v x.val = exp (
   exact ⟨s, by rwa [emb.comap_eq, emb.residueCard_eq] at frob, s_art⟩
 
 /-- Divide the Frobenius symbols of the two uniformisers to represent the symbol of the unit. -/
-def unitArtinRepresentative (φ ψ : decompGroup Γ A) : decompGroup Γ A :=
+def _root_.NumberFields.IsPlaceOver.unitArtinRepresentative (φ ψ : decompGroup Γ A) : decompGroup Γ A :=
   ψ⁻¹ * φ
 
 omit h in
 /-- The difference of the two Frobenii lies in inertia and represents the unit's symbol. -/
-lemma unitArtinRepresentative_spec {x : (LocField w)ˣ} {φ ψ : decompGroup Γ A}
+lemma _root_.NumberFields.IsPlaceOver.unitArtinRepresentative_spec {x : (LocField w)ˣ} {φ ψ : decompGroup Γ A}
     (hφ : IsFrob A w.q φ.val) (hψ : IsFrob A w.q ψ.val)
     (φ_art : localArtin Γ A w (uniformizer w) = φ⁻¹)
     (ψ_art : localArtin Γ A w (x * uniformizer w) = ψ⁻¹) :
@@ -672,7 +679,7 @@ lemma unitArtinRepresentative_spec {x : (LocField w)ˣ} {φ ψ : decompGroup Γ 
 
 /-- The local Artin symbol of a unit of `K_w` is the class of an element of the inertia group of
 `A`. This is the clause on units of the local reciprocity law, for completions of number fields. -/
-lemma exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val = 1) :
+lemma _root_.NumberFields.IsPlaceOver.exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val = 1) :
     ∃ s : decompGroup Γ A, ↑s ∈ inertiaGroup Γ A ∧ localArtin Γ A w x = s := by
   -- The uniformisers `uniformizer w` and `x * uniformizer w` have symbols `φ⁻¹` and `ψ⁻¹` with `φ`,
   -- `ψ` Frobenii, so `x` has symbol `ψ⁻¹ * φ`, which lies in inertia.
@@ -682,7 +689,7 @@ lemma exists_mem_inertiaGroup_localArtin_eq {x : (LocField w)ˣ} (hx : v x.val =
   exact ⟨unitArtinRepresentative φ ψ, unitArtinRepresentative_spec hφ hψ φ_art ψ_art⟩
 
 /-- Restore the prescribed order of the preimage by multiplying by the power of the uniformiser. -/
-noncomputable def localArtinPreimageOfUnit (w : FinPlace K) (u : (LocField w)ˣ) (n : ℕ) : (LocField w)ˣ :=
+noncomputable def _root_.NumberFields.IsPlaceOver.localArtinPreimageOfUnit (w : FinPlace K) (u : (LocField w)ˣ) (n : ℕ) : (LocField w)ˣ :=
   u * uniformizer w ^ n
 
 /-- Let `g⁻¹` stabilise `A` and act on residues as `x ↦ x ^ q ^ n`, where `q` is the residue order
@@ -690,7 +697,7 @@ of `w`. Then the class of `g` is the local Artin symbol of an element of `K_wˣ`
 
 This is the surjectivity part of the local reciprocity law, onto the image of the elements of the
 Weil group of non-negative degree. -/
-lemma exists_localArtin_eq_of_isFrob_pow {g : Γ} {n : ℕ} (hg : IsFrob A (w.q ^ n) g⁻¹) :
+lemma _root_.NumberFields.IsPlaceOver.exists_localArtin_eq_of_isFrob_pow {g : Γ} {n : ℕ} (hg : IsFrob A (w.q ^ n) g⁻¹) :
     ∃ x : (LocField w)ˣ, v x.val = exp (-(n : ℤ)) ∧
       localArtin Γ A w x = (⟨g, inv_mem_iff.mp hg.left⟩ : decompGroup Γ A) := by
   obtain ⟨local_galois, q_eq, -⟩ := h.isLocalGalois_and_residueCard_eq_and_isUniformiser Γ
@@ -748,7 +755,7 @@ with `Γ` the Galois group of `Ω/K`, every `g` in the inertia group of `A` is h
 map on units. That is, there is a unit `x` of the completion `K_w` with `v x = 1` whose local Artin
 symbol `localArtin Γ A w x` equals the image of `g` in the abelianised decomposition group of
 `A`. -/
-lemma exists_localArtin_eq_of_mem_inertiaGroup {g : Γ} (hg : g ∈ inertiaGroup Γ A) :
+lemma _root_.NumberFields.IsPlaceOver.exists_localArtin_eq_of_mem_inertiaGroup {g : Γ} (hg : g ∈ inertiaGroup Γ A) :
     ∃ x : (LocField w)ˣ, v x.val = 1 ∧
       localArtin Γ A w x = (⟨g, hg.left⟩ : decompGroup Γ A) :=
   h.exists_localArtin_eq_of_isFrob_pow (n := 0) (inv_mem hg : IsFrob A 1 g⁻¹)
@@ -758,7 +765,7 @@ with `Γ` the Galois group of `Ω/K`, suppose `g⁻¹` is an arithmetic Frobeniu
 `IsFrob A w.q g⁻¹` with `w.q` the size of the residue field. Then there is a uniformiser `x` of the
 completion `K_w` (`v x = exp (-1)`) whose local Artin symbol `localArtin Γ A w x` equals
 the image of `g` in the abelianised decomposition group of `A`. -/
-lemma exists_localArtin_eq_of_isFrob {g : Γ} (hg : IsFrob A w.q g⁻¹) :
+lemma _root_.NumberFields.IsPlaceOver.exists_localArtin_eq_of_isFrob {g : Γ} (hg : IsFrob A w.q g⁻¹) :
     ∃ x : (LocField w)ˣ, v x.val = exp (-1) ∧
       localArtin Γ A w x = (⟨g, inv_mem_iff.mp hg.left⟩ : decompGroup Γ A) :=
   h.exists_localArtin_eq_of_isFrob_pow (n := 1) (by rwa [pow_one])
@@ -769,7 +776,7 @@ of `g` is the local Artin symbol of an element of `K_wˣ` of order `n`.
 This is one inclusion of the local reciprocity law's description of the image of the Artin map:
 classes of Weil group elements are attained. It covers completions of number fields and one sign of
 the Frobenius exponent. -/
-lemma exists_localArtin_eq {q : ℕ} {g : Γ} (hg : IsFrob A q g⁻¹) (n : ℕ)
+lemma _root_.NumberFields.IsPlaceOver.exists_localArtin_eq {q : ℕ} {g : Γ} (hg : IsFrob A q g⁻¹) (n : ℕ)
     (hq : q = w.q ^ n := by simp) :
     ∃ x : (LocField w)ˣ, v x.val = exp (-(n : ℤ)) ∧
       localArtin Γ A w x = (⟨g, inv_mem_iff.mp hg.left⟩ : decompGroup Γ A) :=
@@ -778,15 +785,15 @@ lemma exists_localArtin_eq {q : ℕ} {g : Γ} (hg : IsFrob A q g⁻¹) (n : ℕ)
 /-! ### The map to the abelianised global group -/
 
 /-- Let `A` lie over `w` and let the local Artin symbol of `x` be the class of `g` in the
-abelianised decomposition group of `A`. Then `New.artinAt Γ w x` is the class of `g` in the
-abelianisation of `Γ`: `New.artinAt Γ w` may be computed at any place over `w`. -/
-lemma artinAt_eq_of_localArtin_eq {x : (IsDedekindDomain.HeightOneSpectrum.adicCompletion K w)ˣ}
+abelianised decomposition group of `A`. Then `ClassField.artinAt Γ w x` is the class of `g` in the
+abelianisation of `Γ`: `ClassField.artinAt Γ w` may be computed at any place over `w`. -/
+lemma _root_.NumberFields.IsPlaceOver.artinAt_eq_of_localArtin_eq {x : (IsDedekindDomain.HeightOneSpectrum.adicCompletion K w)ˣ}
     {g : decompGroup Γ A} (hg : localArtin Γ A w x = g) :
     artinAt Γ w x = g := by
   -- The chosen place above `w` is a conjugate of `A`: `ht : t • A = placeOver w`.
   obtain ⟨t, ht⟩ := h.exists_smul Γ w.isPlaceOver_placeOver
   -- `rw!` because the place occurs in the type of the decomposition group.
-  rw! [New.artinAt, ← ht, smul_eq_comap]
+  rw! [ClassField.artinAt, ← ht, smul_eq_comap]
   -- The local norm from `K_w` to itself is the identity, as the idele norm of `K / K` is.
   have h_at_w : adeleNorm K K (finAdeleIncl K K (locIdele w x).val) w =
       ((locIdele w x).val ^ finrank K K) w :=
@@ -805,15 +812,15 @@ lemma artinAt_eq_of_localArtin_eq {x : (IsDedekindDomain.HeightOneSpectrum.adicC
     ⟨_, (h.isNormCompatible _ τ hτ (by simp [τ])).localArtin_localNorm hg⟩
   rw [← norm_self] at h_conj
   -- Conjugate elements have the same class in the abelianisation. (`congrArg _`: the map is the one
-  -- of `New.artinAt`, and `h_conj` is stated at `w.below K`, which is `w` only after unfolding.)
+  -- of `ClassField.artinAt`, and `h_conj` is stated at `w.below K`, which is `w` only after unfolding.)
   exact (congrArg _ h_conj).trans (mul_inv_cancel_comm (t : TopologicalAbelianization Γ) g)
 
-/-- Let `A` lie over `w`. The value of a character `χ` of `Γ` at `New.artinAt Γ w x` equals the
+/-- Let `A` lie over `w`. The value of a character `χ` of `Γ` at `ClassField.artinAt Γ w x` equals the
 value of its restriction `QZChar.comap (subgroupIncl _) χ` to the decomposition group of `A` at
 the local symbol of `x`. -/
-lemma abelianLift_artinAt (χ : ↥(QZChar Γ))
+lemma _root_.NumberFields.IsPlaceOver.abelianLift_artinAt (χ : ↥(QZChar Γ))
     (x : (IsDedekindDomain.HeightOneSpectrum.adicCompletion K w)ˣ) :
-    abelianLift χ (New.artinAt Γ w x) =
+    abelianLift χ (ClassField.artinAt Γ w x) =
       abelianLift (QZChar.comap (subgroupIncl (decompGroup Γ A)) χ) (localArtin Γ A w x) := by
   obtain ⟨g, hg⟩ := Quot.exists_rep (localArtin Γ A w x)
   rw [h.artinAt_eq_of_localArtin_eq hg.symm, ← hg]
@@ -821,12 +828,12 @@ lemma abelianLift_artinAt (χ : ↥(QZChar Γ))
   rfl
 
 /-- Let `A` lie over `w`, `χ` a character of `Γ` and `x` in `K^×`. The class (`classOfInvariant` of
-the decomposition field) with invariant the value of `χ` at `New.artinAt Γ w x` is minus the
+the decomposition field) with invariant the value of `χ` at `ClassField.artinAt Γ w x` is minus the
 restriction (`resH2`) to the decomposition group of `A` of the global class `(χ, x) = δχ ∪ x` in
 `H²(Γ, Ω^×)`. -/
-lemma abelianLift_artinAt_principal (χ : ↥(QZChar Γ)) (x : Kˣ) :
+lemma _root_.NumberFields.IsPlaceOver.abelianLift_artinAt_principal (χ : ↥(QZChar Γ)) (x : Kˣ) :
     classOfInvariant (decompGroup Γ A) (fixedFieldOf (decompGroup Γ A)) A
-        (abelianLift χ (New.artinAt Γ w (ideleAt w (principalIdele x)))).toAdd =
+        (abelianLift χ (ClassField.artinAt Γ w (ideleAt w (principalIdele x)))).toAdd =
       -(unitsModule Γ).resH2 (decompGroup Γ A)
         (cyclicClass (unitsModule Γ).ρ χ (DiscreteUnits.ofBase Γ Ω (Additive.ofMul x))) := by
   obtain ⟨p, hp_prime, alg, j, ⟨emb⟩⟩ := h.exists_isCompletionEmb Γ
@@ -836,10 +843,10 @@ lemma abelianLift_artinAt_principal (χ : ↥(QZChar Γ)) (x : Kˣ) :
   exact (h.isLocalArtin_localArtin emb).right (QZChar.comap (subgroupIncl (decompGroup Γ A)) χ) x
 
 /-- Let `A` lie over `w`, `χ` a character of `Γ` and `x` in `K^×`. Then `χ` kills
-`New.artinAt Γ w x` if and only if the global class `(χ, x) = δχ ∪ x` restricts to zero on the
+`ClassField.artinAt Γ w x` if and only if the global class `(χ, x) = δχ ∪ x` restricts to zero on the
 decomposition group of `A`. -/
-lemma abelianLift_artinAt_eq_one_iff {χ : ↥(QZChar Γ)} {x : Kˣ} :
-    abelianLift χ (New.artinAt Γ w (ideleAt w (principalIdele x))) = 1 ↔
+lemma _root_.NumberFields.IsPlaceOver.abelianLift_artinAt_eq_one_iff {χ : ↥(QZChar Γ)} {x : Kˣ} :
+    abelianLift χ (ClassField.artinAt Γ w (ideleAt w (principalIdele x))) = 1 ↔
       (unitsModule Γ).resH2 (decompGroup Γ A)
         (cyclicClass (unitsModule Γ).ρ χ (DiscreteUnits.ofBase Γ Ω (Additive.ofMul x))) = 0 := by
   -- `classOfInvariant` is injective, so the left side says that the class in
@@ -854,10 +861,10 @@ open Valuation
 
 omit h in
 /-- The tame formula for a local field `k`, whose Galois group `G` acts on `E` with valuation ring
-`B`, and a local Artin map `F` for it (`New.IsLocalArtin`). Let `q` be the number of residues of
+`B`, and a local Artin map `F` for it (`ClassField.IsLocalArtin`). Let `q` be the number of residues of
 `k`. If the unit `u` of `k` has symbol `F u = g` and `y ^ (q - 1) = π` for a uniformiser `π` of `k`,
 then `g • y / y` is congruent to `u` modulo the maximal ideal of `B`. -/
-lemma valuation_smul_div_sub_lt_one {G k E : Type} [Group G] [TopologicalSpace G] [Field k]
+lemma _root_.NumberFields.IsPlaceOver.valuation_smul_div_sub_lt_one {G k E : Type} [Group G] [TopologicalSpace G] [Field k]
     [Field E] [Algebra k E]
     [MulSemiringAction G E] {B : ValuationSubring E} [L : IsLocalGalois G k B]
     {F : kˣ →* TopologicalAbelianization G} (hF : IsLocalArtin G k B F) {π u : kˣ}
@@ -942,7 +949,7 @@ of `A`.
 
 A variant of the tame symbol congruence of local reciprocity. Residue classes are compared only
 through elements of `K`. -/
-lemma valuation_sub_lt_one_iff_of_localArtin_eq {π : K} (hπ : IsUniformiser A π)
+lemma _root_.NumberFields.IsPlaceOver.valuation_sub_lt_one_iff_of_localArtin_eq {π : K} (hπ : IsUniformiser A π)
     {s : decompGroup Γ A}
     {u : (IsDedekindDomain.HeightOneSpectrum.adicCompletion K w)ˣ} (hu : v u.val = 1)
     (hs : localArtin Γ A w u = s) {y : Ω} (hy : y ^ (w.q - 1) = algebraMap K Ω π) {x : K} :
@@ -972,7 +979,7 @@ lemma valuation_sub_lt_one_iff_of_localArtin_eq {π : K} (hπ : IsUniformiser A 
     _ ↔ ((intQpBar p).comap j).valuation (s.val • y / y - algebraMap K Ω x) < 1 := by
       simp [ι, ← emb.equivariant, emb.map_algebraMap, Subgroup.smul_def, comap_apply_lt_one_iff]
 
-end IsPlaceOver
+end
 
 end
 
@@ -983,7 +990,13 @@ def IsTameGenerator [Algebra K Ω] {A : ClosurePlace} (γ : inertiaGroup Gal(Ω/
   ∀ n : ℕ, A.valuation n = 1 → ∃ (π : Kˣ) (y : Ω),
     IsUniformiser A π.val ∧ y ^ n = algebraMap K Ω π ∧ IsPrimitiveRoot (γ • y / y) n
 
-namespace IsPlaceOver
+end ClassField
+namespace NumberFields.IsPlaceOver
+open ClassField
+open Filter WithZero Units Module LinearMap Subgroup Cohomology DFunLike QZChar
+  IsProGalois Valued
+open scoped Classical
+variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] {w : FinPlace K}
 
 open Valuation
 
@@ -1055,7 +1068,7 @@ lemma exists_tameGenerator :
   exact ⟨π, y, h.isUniformiser_iff.mpr hπ_val, hy, Set.mem_iInter.mp hgood ⟨n, hn⟩ y hy⟩
 
 /-- A chosen generator of tame inertia at the place `A` above `w`, as an element of the inertia
-group. Its defining property is `New.IsPlaceOver.exists_isPrimitiveRoot_tameGenerator_smul_div`. -/
+group. Its defining property is `NumberFields.IsPlaceOver.exists_isPrimitiveRoot_tameGenerator_smul_div`. -/
 noncomputable def tameGenerator : inertiaGroup Gal(Ω/K) A := h.exists_tameGenerator.choose
 
 /-- For every `n` that is a unit at `A`, the tame generator multiplies some `n`-th root `y` of a
@@ -1065,7 +1078,7 @@ lemma exists_isPrimitiveRoot_tameGenerator_smul_div {n : ℕ} (hn : A.valuation 
       IsPrimitiveRoot (h.tameGenerator • y / y) n :=
   h.exists_tameGenerator.choose_spec n hn
 
-/-- The chosen element `New.IsPlaceOver.tameGenerator` is a tame generator of inertia at `A`. -/
+/-- The chosen element `NumberFields.IsPlaceOver.tameGenerator` is a tame generator of inertia at `A`. -/
 lemma isTameGenerator_tameGenerator : IsTameGenerator h.tameGenerator :=
   fun _ hn ↦ h.exists_isPrimitiveRoot_tameGenerator_smul_div hn
 
@@ -1163,7 +1176,7 @@ lemma isTameUnit_of_localArtin_eq {u : (LocField w)ˣ} (hu : v u.val = 1)
 /-- Let the valuation subring `A` of `Ω` lie over the finite place `w` of the number field `K`, with
 `Ω / K` Galois. Then some unit `u` of `K_w` lies in the valuation ring, has local Artin symbol equal
 to the tame generator at `A`, and has a residue that generates the multiplicative group of the
-residue field (`New.IsPlaceOver.IsTameUnit`).
+residue field (`NumberFields.IsPlaceOver.IsTameUnit`).
 
 A consequence of local reciprocity (units correspond to inertia). Weaker than the tame symbol
 formula (Serre, Local Fields, XIV), which determines the residue of such a unit; here it is only
@@ -1181,8 +1194,13 @@ lemma exists_isTameUnit : ∃ u : (LocField w)ˣ, h.IsTameUnit u := by
     h.exists_isPrimitiveRoot_tameGenerator_smul_div hq
   exact ⟨u, h.isTameUnit_of_localArtin_eq hu hu_art hπ hy h_prim⟩
 
-end IsPlaceOver
+end NumberFields.IsPlaceOver
+namespace ClassField
+open Filter WithZero Units Module LinearMap Subgroup Cohomology DFunLike QZChar
+  IsProGalois Valued
+open scoped Classical
+variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] {w : FinPlace K}
 
-end New
+end ClassField
 
 end

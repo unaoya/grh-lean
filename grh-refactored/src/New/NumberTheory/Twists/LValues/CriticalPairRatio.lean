@@ -9,6 +9,8 @@ public import New.NumberTheory.Twists.CriticalPairs
 The fixed normalized algebraic ratio attached to a critical pair.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data
@@ -16,7 +18,7 @@ namespace New.Data
 /-!
 ## The ratio of twisted to untwisted Hecke L-values of a pair
 
-`New.AutChar.L S` omits the Euler factors at `S` and its conjugate. The inverse in the denominator
+`ClassField.AutChar.L S` omits the Euler factors at `S` and its conjugate. The inverse in the denominator
 does not change the L-value (`New.Data.CriticalPair.L_inv`).
 -/
 

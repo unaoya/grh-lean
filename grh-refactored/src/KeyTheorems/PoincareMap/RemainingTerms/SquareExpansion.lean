@@ -32,9 +32,11 @@ Source: new. The expansion of the squares in the second moment of the Poincaré 
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -135,7 +137,7 @@ lemma scalarIsometry_inv_mul_mem_besselS {γ : S.G E} {ζ : E} (hζ : ζ * star 
 
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-! ### Terms of cell rank `0` and scalar cosets -/
 
@@ -175,9 +177,9 @@ adele, then its reduction at a chosen place `w` is the residue of `ζ` at `w`. -
 lemma val_reduction_of_eq_smul_one {z : S.latticeStabilizer} {ζ : Ô E}
     (hz : ((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val = (ζ : 𝔸f E) • 1)
     (i : Fin 2) (w : S.chosenPlaces i) :
-    (S.reduction z i w).val = New.reduceAt (w : FinPlace E) ζ • 1 := by
+    (S.reduction z i w).val = NumberFields.reduceAt (w : FinPlace E) ζ • 1 := by
   ext a b
-  change New.reduceAt (w : FinPlace E) ⟨((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val a b, _⟩ = _
+  change NumberFields.reduceAt (w : FinPlace E) ⟨((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val a b, _⟩ = _
   by_cases hab : a = b <;> simp [hz, hab, ← ZeroMemClass.zero_def]
 
 /-- The diagonal entry of `γ` indexed by the first frame vector.
@@ -233,7 +235,7 @@ lemma firstFrameDiagonalEntry_spec {γ : S.G E} {c c' : S.Classes} {s : S.Residu
     ⟨k₀, hk₀_mem, rfl⟩, fun i w ↦ ?_⟩
   calc (S.reduction k i w).val = (S.reduction z i w).val * (S.reduction k₀ i w).val := by
         rw [← Units.val_mul, ← Pi.mul_apply, ← Pi.mul_apply, ← map_mul, mul_inv_cancel_left]
-    _ = New.reduceAt (w : FinPlace E) ⟨ζ, h_int⟩ • (S.reduction k₀ i w).val := by
+    _ = NumberFields.reduceAt (w : FinPlace E) ⟨ζ, h_int⟩ • (S.reduction k₀ i w).val := by
       rw [val_reduction_of_eq_smul_one (z := z) (ζ := ⟨ζ, h_int⟩) rfl, smul_one_mul]
 
 /-- An integral element of the Bessel subgroup fixes the first frame vector `e₁`. -/
@@ -277,7 +279,7 @@ lemma InScalarCoset.not_hasNonzeroLeadingFrameMinorsAtSomePlace {ζ : Ô E} {s :
     ¬S.HasNonzeroLeadingFrameMinorsAtSomePlace s := by
   rintro ⟨w, hw⟩
   obtain ⟨t, ht, h_eq⟩ : ∃ t ∈ S.reducedImage besselS, ∀ (i : Fin 2) (v : S.chosenPlaces i),
-    (s i v).val = New.reduceAt (v : FinPlace E) ζ • (t i v).val := hs
+    (s i v).val = NumberFields.reduceAt (v : FinPlace E) ζ • (t i v).val := hs
   have hϱ : 0 < 𝔰.ϱ := pos_of_gt S.ten_pow_five_le_varrho
   have h_col (j : 𝔰.BesselIndex) (hj : j ≠ 𝔰.besselFrame 0) :
       (s 0 w).val j (𝔰.besselFrame 0) = 0 := by
@@ -311,7 +313,7 @@ lemma isStable_compl_besselS [HasPrimitiveRoot5040 E] :
 `chosenPlaces i`, the finite places of norm `p_i = levelPrime i` chosen in `S`, is `1`. -/
 lemma eq_one_of_reduceAt_scalar_eq_one [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] {ζ : E}
     (hζ : ζ * star ζ = 1) (h_int : (ζ : 𝔸f E) ∈ Ô E) (i : Fin 2)
-    (h_residue : ∀ w : S.chosenPlaces i, New.reduceAt (w : FinPlace E) ⟨ζ, h_int⟩ = 1) : ζ = 1 := by
+    (h_residue : ∀ w : S.chosenPlaces i, NumberFields.reduceAt (w : FinPlace E) ⟨ζ, h_int⟩ = 1) : ζ = 1 := by
   -- View `ζ` as an isometry `z` of the standard lattice of rank one and apply freeness to it.
   let z : U (stdSpace E Unit).J := scalarIsometry (stdSpace E Unit).J ζ hζ
   let x : Gf E Unit := 1⁻¹ * stdEmbFin z * 1
@@ -664,7 +666,7 @@ lemma avoidsScalarCosets_setOf_exists_apply_eq [HasPrimitiveRoot5040 E] [S.HasLe
   rintro ζ h_int hζ h_ne s ⟨t, ht, hs⟩ ⟨t', ht', h_coset⟩
   refine h_ne (S.eq_one_of_reduceAt_scalar_eq_one hζ h_int i fun w ↦ ?_)
   have h_entry : (s i w).1 (𝔰.besselFrame 0) (𝔰.besselFrame 0) =
-      New.reduceAt w.1 ⟨ζ, h_int⟩ * (t' i w).1 (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
+      NumberFields.reduceAt w.1 ⟨ζ, h_int⟩ * (t' i w).1 (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
     rw [h_coset i w, Matrix.smul_apply, smul_eq_mul]
   rw [hs, apply_besselFrame_zero_of_mem_reducedImage ht,
     apply_besselFrame_zero_of_mem_reducedImage ht', one_apply_eq, mul_one] at h_entry

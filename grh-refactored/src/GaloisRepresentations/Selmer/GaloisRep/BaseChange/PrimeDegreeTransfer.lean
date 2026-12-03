@@ -9,26 +9,26 @@ public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 # Base change in prime degree for definite U(n): a weak base change eigenform
 
 Base change of algebraic modular forms on the definite unitary group along a step E'/E of prime
-degree (`New.IsStep`), from the twisted trace identity `New.twisted_trace_identity`.
+degree (`CyclotomicTower.IsStep`), from the twisted trace identity `Selmer.twisted_trace_identity`.
 
-* `New.IsWeakBaseChange`: f' is a weak base change of f off a finite set of places.
-* `New.IsLocalMatching`: matching test functions over E and E' above a finite set Z of places.
-* `New.exists_isWeakBaseChange_of_matching`: an eigenform over E' that is a weak base change of f
+* `Selmer.IsWeakBaseChange`: f' is a weak base change of f off a finite set of places.
+* `Selmer.IsLocalMatching`: matching test functions over E and E' above a finite set Z of places.
+* `Selmer.exists_isWeakBaseChange_of_matching`: an eigenform over E' that is a weak base change of f
   and has prescribed eigenvalues for the local operators.
 
 Notions from other files that the statements use:
-* `New.IsStep E' μ`: `E` contains a primitive 5040th root of unity, `E'` is a CM field, Galois of
+* `CyclotomicTower.IsStep E' μ`: `E` contains a primitive 5040th root of unity, `E'` is a CM field, Galois of
   prime degree over `E`, with an integer of trace `1`, and `μ` is a character of the finite ideles
   of `E` with open kernel, trivial on `E^×`, such that `μ (z z̄) = 1` exactly when `z` is an element
   of `E^×` times the norm of a finite idele of `E'`.
-* `Z.conjClosure` is `Z ∪ Z̄`, and `New.placesAbove E' Z` is the set of places of `E'` above it.
-* `New.sphericalAt π w`: the vectors fixed by the integral elements supported at `w` and `w̄`.
-  `New.HasHeckePolyAt f w hw P`: `f` is spherical at `w` and an eigenvector of each `New.heckeSplit`
+* `Z.conjClosure` is `Z ∪ Z̄`, and `Selmer.placesAbove E' Z` is the set of places of `E'` above it.
+* `UnitaryGroups.sphericalAt π w`: the vectors fixed by the integral elements supported at `w` and `w̄`.
+  `AutomorphicForm.HasHeckePolyAt f w hw P`: `f` is spherical at `w` and an eigenvector of each `UnitaryGroups.heckeSplit`
   there, and `P` is built from the eigenvalues and the norm of `w`.
-* `New.IsMatchingPairAbove σ μ Z K f φ`: `(f, φ)` is a matching pair of test functions for the
+* `Selmer.IsMatchingPairAbove σ μ Z K f φ`: `(f, φ)` is a matching pair of test functions for the
   twisted trace identity at the places above `Z`, at level `K`.
-* `New.heckeFun ρ L F` is the Hecke operator `∑_{g ∈ G/L} F g • ρ g`, `New.levelSpace ρ L` is the
-  `L`-fixed space, and `New.Weight.baseChange` is the weight pulled back to `E'`.
+* `NumberFields.heckeFun ρ L F` is the Hecke operator `∑_{g ∈ G/L} F g • ρ g`, `NumberFields.levelSpace ρ L` is the
+  `L`-fixed space, and `MatrixAlgebra.Weight.baseChange` is the weight pulled back to `E'`.
 
 ## Relation to the literature
 
@@ -45,9 +45,14 @@ Prop. 2.1 (norms inverted inside O[γ]) and J.-P. Labesse, Fonctions élémentai
 fondamental pour le changement de base stable, Duke Math. J. 61, 1990.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.FinPlace
+end NumberFields.FinPlace
+
 @[expose] public section
 
-namespace New
+namespace Selmer
 
 open NumberField Filter Module End Gf Submodule Set
 
@@ -56,11 +61,11 @@ variable {E E' n : Type _} [Field E] [CMType E] [Field E'] [Algebra E E'] [CMTyp
 
 /-- `f'` is a weak base change of `f` off the set `Z` of places of `E`: `Z` is finite, and for every
 place `w` of `E` outside `Z ∪ Z̄` and every place `u` of `E'` above `w`,
-* if `w` is unramified in the step (`New.IsStepUnramifiedAt`) and `f` is spherical at `w`, then
+* if `w` is unramified in the step (`Selmer.IsStepUnramifiedAt`) and `f` is spherical at `w`, then
 `f'` is spherical at `u`;
-* if `w` is matched (`New.IsMatched`: `μ` is trivial on `E_w^×`, and each place above `w` has the
+* if `w` is matched (`Selmer.IsMatched`: `μ` is trivial on `E_w^×`, and each place above `w` has the
   norm of `w` and is moved by every `σ ≠ 1`) and split, then for every Hecke polynomial `P` of `f`
-  at `w` (`New.HasHeckePolyAt`) the place `u` is split and `P` is a Hecke polynomial of `f'` at
+  at `w` (`AutomorphicForm.HasHeckePolyAt`) the place `u` is split and `P` is a Hecke polynomial of `f'` at
   `u`. -/
 def IsWeakBaseChange (μ : (𝔸f E)ˣ →* ℂˣ) {M M' : Type} (Z : Set (FinPlace E))
     (f : Gf E n → M → ℂ) (f' : Gf E' n → M' → ℂ) : Prop :=
@@ -72,7 +77,7 @@ def IsWeakBaseChange (μ : (𝔸f E)ˣ →* ℂˣ) {M M' : Type} (Z : Set (FinPl
 
 /-- Matching local data above a set `Z` of places of `E`, for groups `G`, `G'` mapped into the
 finite adelic unitary groups over `E` and `E'` by `a`, `a'`. There are `σ ≠ 1` in `Gal(E'/E)` and
-retractions `r`, `r'` (`New.IsLocalRetraction`: `a` lands in the elements supported on `Z ∪ Z̄`,
+retractions `r`, `r'` (`Selmer.IsLocalRetraction`: `a` lands in the elements supported on `Z ∪ Z̄`,
 `r ∘ a = id`, and the kernel of `r` is the elements trivial on `Z`; likewise for `a'`, `r'` and the
 places of `E'` above `Z`) such that
 * each `F j` is bi-invariant under `L`, and each `F' j` under `L'`;
@@ -80,7 +85,7 @@ places of `E'` above `Z`) such that
 * the preimage of `L'` in `Gf E' n` is open, and its preimage under base change is the preimage
   of `L` in `Gf E n`;
 * some level `K` between the preimage of `L'` and the integral level above `Z` has split
-  `σ`-cocycles (`New.CocyclesSplit`), and for `j ∈ P` the pair `(F j ∘ r, F' j ∘ r')` matches above
+  `σ`-cocycles (`Selmer.CocyclesSplit`), and for `j ∈ P` the pair `(F j ∘ r, F' j ∘ r')` matches above
   `Z` at level `K`. -/
 def IsLocalMatching (μ : (𝔸f E)ˣ →* ℂˣ) (Z : Set (FinPlace E)) {G G' J : Type*} [Group G]
     [Group G'] (a : G →* Gf E n) (a' : G' →* Gf E' n) (L : Subgroup G) (L' : Subgroup G')
@@ -100,7 +105,7 @@ def IsLocalMatching (μ : (𝔸f E)ˣ →* ℂˣ) (Z : Set (FinPlace E)) {G G' J
 variable {μ : (𝔸f E)ˣ →* ℂˣ}
 
 /-- For the empty set of places and trivial local groups, the constant functions 1 are matching
-local data (`New.IsLocalMatching`). -/
+local data (`Selmer.IsLocalMatching`). -/
 lemma isLocalMatching_empty [hμ : IsStep (E := E) E' μ] :
     IsLocalMatching μ ∅ (1 : Unit →* Gf E n) (1 : Unit →* Gf E' n) ⊤ ⊤ {()} 1 1 := by
   -- Take the whole group for `K`; the idempotent of the empty set of places is `0`.
@@ -122,7 +127,7 @@ lemma isLocalMatching_empty [hμ : IsStep (E := E) E' μ] :
     simp [placesAbove, IsMatchingPair, IsNormRoot, IsRootQuotient, twistedNorm_map_eq_prod, h_idem]
 
 /-- Let `S` be a `σ`-stable set of places of `E'`. Suppose that `K` contains the elements trivial on
-`S` and that its `σ`-cocycles split on `S` (`New.CocyclesSplit`: each `s ∈ K` of twisted norm
+`S` and that its `σ`-cocycles split on `S` (`Selmer.CocyclesSplit`: each `s ∈ K` of twisted norm
 `s · σ s ⋯ σ^{q-1} s = 1` has some `t ∈ K` that is `1` off `S` with `t⁻¹ * s * σ t = 1` on `S`), and
 that `N` does the same with `S` and `Sᶜ` exchanged. Then every `s ∈ K ⊓ N` of twisted norm `1` is a
 coboundary: `σ t = s⁻¹ * t` for some `t ∈ K ⊓ N`. -/
@@ -167,7 +172,7 @@ lemma exists_mem_inf_galoisGf_eq_inv_mul_of_cocyclesSplit {σ : Gal(E'/E)} {S : 
 
 /-- Let `t` be a linear map with `t (π g x) = π (σ g) (t x)`, and let `u` and `u.comap σ` be split.
 On a vector `x` such that `t x` is spherical at `u`, `t` carries the Hecke operator `T_j` at
-`u.comap σ` (`New.heckeSplit`) to the one at `u`. -/
+`u.comap σ` (`UnitaryGroups.heckeSplit`) to the one at `u`. -/
 lemma map_heckeSplit_comap {W : Type*} [AddCommGroup W] [Module ℂ W]
     {π : Representation ℂ (Gf E' n) W} {σ : Gal(E'/E)} {t : End ℂ W}
     (ht : ∀ (g : Gf E' n) (x : W), t (π g x) = π (galoisGf σ g) (t x)) {u : FinPlace E'}
@@ -259,7 +264,7 @@ lemma inf_supportedOn_le_inf_localLevel {Z : Set (FinPlace E)} {M : Subgroup (Gf
     exact mem_stdLevel_iff.mp g_int u
   · simp [g_one u hu]
 
-/-- A non-zero function `f` is an eigenform (`New.IsEigenform`) as soon as it has a Hecke polynomial
+/-- A non-zero function `f` is an eigenform (`PadicHodge.IsEigenform`) as soon as it has a Hecke polynomial
 at every split place `w` outside `S` at which the open subgroup `H` contains the maximal compact
 subgroup, provided almost all places are outside `S`. -/
 lemma exists_isEigenform_of_hasHeckePolyAt [HasPrimitiveRoot5040 E] {n M : Type} [Fintype n]
@@ -327,7 +332,7 @@ lemma IsMatchingPairAbove.mul_mul {σ : Gal(E'/E)} {Z X Y : Set (FinPlace E)}
   exact IsMatchingPair.mul pair_Z pair_XY h_orth (idem_mul_self _) h_compl_idem (star_idem_above Z)
     h_compl_star
 
-/-- A matched place (`New.IsMatched`) is unramified in the step (`New.IsStepUnramifiedAt`): some
+/-- A matched place (`Selmer.IsMatched`) is unramified in the step (`Selmer.IsStepUnramifiedAt`): some
 `σ ≠ 1` moves each place above it, so it is not in the inertia group, and `μ` is trivial on
 `E_w^×`. -/
 lemma IsMatched.isStepUnramifiedAt [hμ : IsStep (E := E) E' μ]
@@ -341,10 +346,11 @@ lemma IsMatched.isStepUnramifiedAt [hμ : IsStep (E := E) E' μ]
   exact { exists_notMem_inertia := ⟨σ, notMem_inertia_of_comap_ne (h_moved σ hσ)⟩
           apply_localNorm_eq_one := fun x _hx ↦ μ_trivial (localNorm E u x) }
 
+open NumberFields.FinPlace in
 /-- In prime degree, let `σ ≠ 1` be in the Galois group and let `p` be a property of places of
 `E'` that passes from each place `u` to `u.comap σ`. Then `p` passes from `v` to every place `u`
 above the same place of `E`. -/
-lemma FinPlace.induction_on_comap [IsGalois E E'] [Fact (finrank E E').Prime] {σ : Gal(E'/E)}
+lemma _root_.NumberFields.FinPlace.induction_on_comap [IsGalois E E'] [Fact (finrank E E').Prime] {σ : Gal(E'/E)}
     (hσ : σ ≠ 1) {p : FinPlace E' → Prop} (h_comap : ∀ u : FinPlace E', p u → p (u.comap σ))
     {u v : FinPlace E'} (h_below : v.below E = u.below E) (hv : p v) : p u := by
   -- `σ` generates the Galois group, which is transitive on the places above a given place.
@@ -359,10 +365,10 @@ lemma FinPlace.induction_on_comap [IsGalois E E'] [Fact (finrank E E').Prime] {�
   exact h_pow i.val
 
 /-- Let the operators of the `F j` and the spherical operators at the places `u x` commute on the
-finite-dimensional `L`-fixed vectors (`New.IsCommutingHeckeFamily`); let `f` be fixed by
+finite-dimensional `L`-fixed vectors (`Selmer.IsCommutingHeckeFamily`); let `f` be fixed by
 `trivialOn n S ⊓ L`, with eigenvalue `ev y` for the spherical operator `op y`; and inside every
 subrepresentation through `f` let the operator of `F j₀` have non-zero trace on the generalised
-`θ`-eigenspace of the `F (o i)` (`New.HasNonzeroTraceAround`). Then it has non-zero trace on the
+`θ`-eigenspace of the `F (o i)` (`Selmer.HasNonzeroTraceAround`). Then it has non-zero trace on the
 `L`-fixed joint generalised eigenspace for `θ` on the `F (o i)` and `ev` on the `op y`. -/
 lemma trace_restrict_heckeFamily_ne_zero_of_hasNonzeroTraceAround {W A : Type*}
     [AddCommGroup W] [Module ℂ W] {π : Representation ℂ (Gf E n) W} [Group A] {a : A →* Gf E n}
@@ -439,7 +445,7 @@ lemma isWeakBaseChange_of_forall_heckeSplit_eq_smul [hμ : IsStep (E := E) E' μ
       ⟨h_spherical w hw h_matched.isStepUnramifiedAt hf u hu_below, t, by rw [h_norm],
         h_eigen w hw hw_split h_matched hf t ht u hu_split hu_below⟩⟩
 
-/-- Let `m` be a base change level below the stabiliser of the form `f` (`New.IsBaseChangeLevel`).
+/-- Let `m` be a base change level below the stabiliser of the form `f` (`Selmer.IsBaseChangeLevel`).
 For a place `w` that is unramified in the step and at which `f` is spherical, each `m u` with `u`
 above `w` or `w̄` is the maximal compact subgroup `localIntGL n u`. -/
 private lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)} {κ : Weight E}
@@ -452,9 +458,9 @@ private lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)
   simpa [LE.le, funext_iff] using mem_levelSpace_formTranslation_iff.mp hf
 
 /-- Facts about a level `𝓛` over `E'` used in the proof of
-`New.exists_isWeakBaseChange_of_matching`, for a form `f` over `E` and sets `Z`, `X` of places of
+`Selmer.exists_isWeakBaseChange_of_matching`, for a form `f` over `E` and sets `Z`, `X` of places of
 `E`. The level `𝓛` is `L₁` intersected with the maximal level above the split matched places of
-`X` and with a subgroup `C` for the remaining places, and `𝓛 ≤ K₁ ≤ New.stdLevel E' n`; matching
+`X` and with a subgroup `C` for the remaining places, and `𝓛 ≤ K₁ ≤ UnitaryGroups.stdLevel E' n`; matching
 pairs above `Z` have level `K`. -/
 private structure IsTransferLevel (σ : Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ) {κ : Weight E}
     (f : (stdSpace E n).AlgebraicForm κ) (Z X : Set (FinPlace E)) (K L₁ K₁ C 𝓛 : Subgroup (Gf E' n)) :
@@ -624,7 +630,7 @@ private lemma IsTransferLevel.supportedOn_le_of_below_mem
 /-- Let `G` be a retract at `Z` whose level `L` has preimage the pull-back of `L₁` to `E`, and let
 `F j` be `L`-bi-invariant functions with commuting operators. At the pull-back of `𝓛` to `E`, the
 operators of the `F j` and the spherical operators at the places of `X` form a commuting family
-with a relation to functions, as in `New.exists_isHeckeFunctionRelation`. -/
+with a relation to functions, as in `Selmer.exists_isHeckeFunctionRelation`. -/
 private lemma IsTransferLevel.exists_isCommutingHeckeFamily_comap
     (h_level : IsTransferLevel σ μ f Z X K L₁ K₁ C 𝓛) {W G J : Type*} [AddCommGroup W]
     [Module ℂ W] (π : Representation ℂ (Gf E n) W) [Group G] {a : G →* Gf E n} {r : Gf E n →* G}
@@ -695,8 +701,8 @@ private lemma apply_eq_of_twist_heckeSplit [IsGalois E E'] [Fact (finrank E E').
   exact FinPlace.induction_on_comap (p := Agree) hσ agree_comap
     (v.property.trans u.property.symm) (fun _hv ↦ rfl) u.property
 
-/-- The eigenvector step of `New.exists_isWeakBaseChange_of_matching`, for local data as in
-`New.IsLocalMatching` (`hF`: each `F j` is `L`- and each `F' j` is `L'`-bi-invariant; `h_comm`: the
+/-- The eigenvector step of `Selmer.exists_isWeakBaseChange_of_matching`, for local data as in
+`Selmer.IsLocalMatching` (`hF`: each `F j` is `L`- and each `F' j` is `L'`-bi-invariant; `h_comm`: the
 operators of the `F j` commute, and so do those of the `F' j`) and a level `𝓛` as in
 `IsTransferLevel`. There is a form `g ≠ 0` over `E'` fixed by `𝓛` and `L'`: a `θ`-eigenvector of the
 `F' (o i)` in the image of `F' j₀`, a spherical eigenvector at split places off `Z ∪ Z̄` where `𝓛`
@@ -858,10 +864,10 @@ private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ
       (fun u' v' ↦ Θ_twist (.inr (lift u', i)) (.inr (lift v', i))) ⟨u, hu_below⟩ ⟨U x, hU x⟩
   exact (g_eig' (.inr (lift ⟨u, hu_below⟩, i))).trans (by rw [Θ_u, Θ_U])
 
-/-- Base change in prime degree for definite U(n) along the step `E'/E` (`New.IsStep`), with `E'`
+/-- Base change in prime degree for definite U(n) along the step `E'/E` (`CyclotomicTower.IsStep`), with `E'`
 containing a primitive 5040th root of unity. Let `f` be a form of weight `κ` over `E`, and `F`, `F'`
-matching local data above `Z` with levels `L`, `L'` (`New.IsLocalMatching`), acting on forms by
-right translation through `a` and `a'`, that is through `New.localFormTranslation`; let `o : ι → J`,
+matching local data above `Z` with levels `L`, `L'` (`Selmer.IsLocalMatching`), acting on forms by
+right translation through `a` and `a'`, that is through `Selmer.localFormTranslation`; let `o : ι → J`,
 `θ : ι → ℂ`, `j₀ ∈ P`. Suppose the operators of the `F j` commute, and so do those of the `F' j`
 (`h_comm`); for `j ∈ P` the operator of `F (o i)` times that of `F j` is that of some `F k` with
 `k ∈ P`, the same `k` serving for `F'` (`h_stable`); and (`h_trace`) the operator of `F j₀` has
@@ -869,7 +875,7 @@ nonzero trace on `Y ⊓ W`, where `Y` is the `L`-fixed generalised eigenvectors 
 `θ i`, for every subrepresentation `W ∋ f` with `Y ⊓ W` finite-dimensional and stable. Then some
 form `g` over `E'` of weight `κ.baseChange` is an eigenform with Hecke polynomials `H` (`g ≠ 0`, and
 at almost all places `u` of prime norm, `u` is split and `H u` is a Hecke polynomial of `g` at `u`),
-a weak base change of `f` off `Z` (`New.IsWeakBaseChange`), fixed by `L'` with eigenvalue `θ i` for
+a weak base change of `f` off `Z` (`Selmer.IsWeakBaseChange`), fixed by `L'` with eigenvalue `θ i` for
 `F' (o i)`, and the image under the operator of `F' j₀` of a vector fixed by `L'`. -/
 lemma exists_isWeakBaseChange_of_matching {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : IsStep (E := E) E' μ]
     [HasPrimitiveRoot5040 E'] {κ : Weight E}
@@ -924,4 +930,4 @@ lemma exists_isWeakBaseChange_of_matching {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : I
   · intro w hw hw_split hw_matched hf t ht
     exact g_agree w (h_level.mem_of_isMatched w hw hw_split hw_matched hf) hw_split t ht
 
-end New
+end Selmer

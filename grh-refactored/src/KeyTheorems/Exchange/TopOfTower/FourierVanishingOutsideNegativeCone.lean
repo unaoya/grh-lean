@@ -9,12 +9,12 @@ This file finds a unit vector, supported on the negative signs, that kills the c
 frame. The rotations of its line lie in the maximal compact subgroup of `U (signMatrix s)`. It
 shows that a polynomial whose Fock vector is fixed by the compact stabiliser of the frame is zero.
 It proves that right translation by an element of a compact subgroup preserves the left Haar
-measure. Here `New.Exchange.negCount s` is the number of signs `-1`.
+measure. Here `NumberFields.Exchange.negCount s` is the number of signs `-1`.
 
 ## Main definitions and results
 
 * `Exchange.centreCoeff_eq_zero_of_not_representedBy`: a Fourier coefficient of the theta
-  integral `New.Exchange.thetaIntegral` vanishes, under conditions on weights, signs and
+  integral `Weil.Exchange.thetaIntegral` vanishes, under conditions on weights, signs and
   integrability, at an invertible form that fails to be negative definite at some real place. After
   unfolding, the coefficient is an integral modulo the stabiliser of a frame, and the mean of the
   integrand over a compact subgroup is an invariant functional on Fock space, which is zero.
@@ -35,15 +35,17 @@ listed in KeyTheorems.Exchange.ExchangeIdentity.
 See `KeyTheorems.Exchange.ExchangeIdentity` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open PoincareMap
 
 section NonnegativeVanishing
 
-open New Matrix MeasureTheory Measure Space Pointwise Pi Fintype MulAction ComplexConjugate
+open Matrix MeasureTheory Measure Space Pointwise Pi Fintype MulAction ComplexConjugate
   ComplexOrder MatrixOrder Fock Heisenberg.IsVacuum Finset CStarAlgebra Exchange DiscreteSeries
 
 /-- A holomorphic function which is constant on the unit circle and zero at the origin has

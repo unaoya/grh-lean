@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ④ 付値 ≤ s_fin（鋭さ）
 
-評価の頂点 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:342）。閉包（New の部分。正規形の存在定理と定義は箱）：202 宣言。そのうち**正規形の側** 0（箱を含む）、**ほかの入力** 202。正規形の側が直接使うほかの入力（入口）0。
+評価の頂点 `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:344）。閉包（New の部分。正規形の存在定理と定義は箱）：202 宣言。そのうち**正規形の側** 0（箱を含む）、**ほかの入力** 202。正規形の側が直接使うほかの入力（入口）0。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 

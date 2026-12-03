@@ -5,51 +5,51 @@ public import GaloisRepresentations.PadicHodge.Lifting.SafeMoves
 /-!
 # Deep points and scaled cup coboundaries for a gap below zero or nonpositive jumps
 
-A side `S` (`New.Lift.KummerChart.PairingSide`) has sets `S.jumpSet i` that hold the jumps at
+A side `S` (`PadicHodge.Lift.KummerChart.PairingSide`) has sets `S.jumpSet i` that hold the jumps at
 each letter `i`. `S.pointsOver c i κ lo o` is the set of points over `p ^ κ c` at the letter `i`,
 with orders `lo` and depth `o`. The steps from a depth `o` to a depth `o'` are the integers `y`
 with `o l u ≤ y < o' l u`, each taken at its level `l`. The level `0` belongs to the prime `E` of
 the chart `k`, and `d = k.differentBound`. This file raises the depth of points when all steps
-occur at the level `0`, and bounds the cost of this with `New.Lift.KummerChart.cost`. It deduces
+occur at the level `0`, and bounds the cost of this with `PadicHodge.Lift.KummerChart.cost`. It deduces
 the cup conditions for paired sides in two cases: when no jump lies in `[-a, 0)`, and when the
 chart is unramified and all jumps of the second side lie in `[-η, 0]`.
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_noMultipleNear`: the depth can be raised
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_noMultipleNear`: the depth can be raised
   at a cost of `p ^ ((8 n + 4) d)`. This needs every step to occur at `E` and within distance `n` of
   `0`, `b` or `-b`, and `p` to divide no nonzero integer within `n` of these.
-* `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_gap`,
-  `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_jumps_nonpos`: the cup
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_gap`,
+  `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_jumps_nonpos`: the cup
   conditions when no jump lies in `[-a, 0)`, and when all jumps of `S'` lie in `[-η, 0]`.
-* `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_killsCokernel`: paired
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_killsCokernel`: paired
   sides satisfy the cup conditions with exponent `H` when `3 (κ + (48 (a + η + W) + 4) d) ≤ H`. The
   hypotheses are these. The cokernels are killed. The jumps lie in opposite windows. At every `i`,
   `p` divides no nonzero integer within `6 (a + η + W)` of `0`, `b i` or `-b i`. Either no jump lies
   in `[-a, 0)`, or the chart is unramified and all jumps of `S'` lie in `[-η, 0]`.
 
 Notions from other files:
-* `New.Lift.KummerChart`: a Kummer chart `k` of the group `Γ` over `G_p`: a ring `Λ⟦z⟧` inside
+* `PadicHodge.Lift.KummerChart`: a Kummer chart `k` of the group `Γ` over `G_p`: a ring `Λ⟦z⟧` inside
   `A_inf` with a distinguished element `E` (`E = z + p` if the chart is unramified) and a subgroup
   `Γ'` of `Γ` of index prime to `p`. Its letters are the units of the residue field
   `𝔽_{p ^ k.f}`; a letter singles out embeddings of the coefficients, and `i.stepBack l` is the
   letter `l` steps of Frobenius before `i`.
-* `New.Lift.KummerChart.PairingSide`: one side of a pairing: lattices `Y` and `paramLattice`, an
+* `PadicHodge.Lift.KummerChart.PairingSide`: one side of a pairing: lattices `Y` and `paramLattice`, an
   `O`-linear map `cocycleMap` from `paramLattice` to the crystalline cocycles `Z_f(Y)`, and for each
   letter a finite set of integers that contains `0`. `S.extensionLattice` is the extension of the
   trivial lattice `paramLattice` by `Y` given by the cocycles of `S`, with the jump sets of `S`.
 * Orders `o l u` prescribe, for every level `l` and jump `u` at `i.stepBack l`, a power of the
   uniformiser of `B_dR⁺` that divides the value of an element on the line `u` at the level `l`. An
   element has depth `o` if its differences with its translates by `Γ'` have orders `o`.
-* `New.Lift.KummerChart.cost`: the cost `k.cost l n = v_p(n) + d + 3 l` of the step `n` at the level
+* `PadicHodge.Lift.KummerChart.cost`: the cost `k.cost l n = v_p(n) + d + 3 l` of the step `n` at the level
   `l`, with `v_p(0) = 0`; here `d = 0` if the index `e` of the chart is `1`, and `d = v_p(e) + 1`
   otherwise.
-* `New.Lift.KummerChart.PairingSide.KillsCokernel`: `p ^ κ * E ^ a` kills the cokernel at the letter
+* `PadicHodge.Lift.KummerChart.PairingSide.KillsCokernel`: `p ^ κ * E ^ a` kills the cokernel at the letter
   `i`: it multiplies the letter-`i` part of `A_inf ⊗ C` into the image of the extension's module of
   standard exponents of level `0`.
-* `New.Lift.FitsWindows`: `FitsWindows η ε b W U` says that `U` lies in the union of the low window
+* `PadicHodge.Lift.FitsWindows`: `FitsWindows η ε b W U` says that `U` lies in the union of the low window
   `[-η, η]` and the far window `ε • [b, b + W]`.
-* `New.Lift.Pairing.IsScaledCupCoboundary`: the cup conditions with exponent `H` for `c` and `c'`:
+* `PadicHodge.Lift.Pairing.IsScaledCupCoboundary`: the cup conditions with exponent `H` for `c` and `c'`:
   the cup product of the cocycles `S.cocycleMap c` and `p ^ H • S'.cocycleMap c'` is a continuous
   coboundary.
 
@@ -63,9 +63,12 @@ differences `g • x - x` at level zero. The arithmetic cost comes from counting
 summing their `p`-adic valuations within the prescribed windows.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift.KummerChart.PairingSide
+namespace PadicHodge.Lift.KummerChart.PairingSide
+open ClassField.Lift NumberFields.Lift
 
 open Finset JumpLattice Period Int
 
@@ -424,4 +427,4 @@ lemma SidePairing.isScaledCupCoboundary_of_killsCokernel (P : S.SidePairing S') 
   · exact P.isScaledCupCoboundary_of_jumps_nonpos hk h_kill_tateDual h_kill hb_gap h_window h_nonpos
       (by omega) c c'
 
-end New.Lift.KummerChart.PairingSide
+end PadicHodge.Lift.KummerChart.PairingSide

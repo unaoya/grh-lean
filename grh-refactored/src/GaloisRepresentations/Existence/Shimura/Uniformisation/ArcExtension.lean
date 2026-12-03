@@ -8,9 +8,9 @@ public import GaloisRepresentations.Existence.Shimura.Uniformisation.Holomorphic
 /-!
 # Uniformisations over an arc: theta coordinates, Weil pairing and extension of maps
 
-Let `A` be an abelian scheme over an arc `O` (`New.ValuativeArc`, a valuation ring with fraction
-field `ℂ`). Let `u : V / Λ ≅ A(O)` be a uniformisation (`New.Uniformisation`) with `Λ = u.lattice`,
-and let `L` be a linear system whose coordinates are theta functions (`New.HasThetaCoords`).
+Let `A` be an abelian scheme over an arc `O` (`Existence.ValuativeArc`, a valuation ring with fraction
+field `ℂ`). Let `u : V / Λ ≅ A(O)` be a uniformisation (`Existence.Uniformisation`) with `Λ = u.lattice`,
+and let `L` be a linear system whose coordinates are theta functions (`Existence.HasThetaCoords`).
 Sections of `L` are read as functions on `V`. Lifts of translations then act by twisted
 translations, and their commutators are given by the Weil pairing. With these tools, an additive map
 `s' : V → A'(O)` that kills `Λ` and has theta coordinates is shown to come from a morphism `A ⟶ A'`
@@ -18,27 +18,27 @@ over `O`, not only over `ℂ`.
 
 ## Main definitions and results
 
-* `New.Variety.isSeparatingFamily_atGeneric_of_surjective`: the complex points `New.atGeneric` of
+* `Existence.Variety.isSeparatingFamily_atGeneric_of_surjective`: the complex points `Existence.atGeneric` of
   the sections are dense in `A`.
-* `New.Variety.thetaEval`, `New.Variety.exists_theta_evaluation`: `H⁰(L)` embeds in the
-  functions on `V`, and lifts of translations (`New.Variety.IsTranslationLift`) act by multiples
-  of the twisted translations `New.RealComplexForm.thetaShift`.
-* `New.Variety.lift_commutator_iff_weil_pairing`: the commutator of two lifts is given by the
-  Riemann phase `New.RealComplexForm.riemannPhase`.
-* `New.Variety.exists_sections_of_translation_stable`: one scalar puts a finite family of theta
+* `Existence.Variety.thetaEval`, `Existence.Variety.exists_theta_evaluation`: `H⁰(L)` embeds in the
+  functions on `V`, and lifts of translations (`Existence.Variety.IsTranslationLift`) act by multiples
+  of the twisted translations `MatrixAlgebra.RealComplexForm.thetaShift`.
+* `Existence.Variety.lift_commutator_iff_weil_pairing`: the commutator of two lifts is given by the
+  Riemann phase `MatrixAlgebra.RealComplexForm.riemannPhase`.
+* `Existence.Variety.exists_sections_of_translation_stable`: one scalar puts a finite family of theta
   functions in a stable `O`-module. No orbit of the dual lattice consists only of common zeros.
-* `New.Variety.exists_section_of_hasThetaCoords`: a section of `π : A' ⟶ A` through the points
+* `Existence.Variety.exists_section_of_hasThetaCoords`: a section of `π : A' ⟶ A` through the points
   `s' z`.
-* `New.Variety.exists_hom_of_hasThetaCoords`: a homomorphism `A ⟶ A'`, obtained from its graph in
+* `Existence.Variety.exists_hom_of_hasThetaCoords`: a homomorphism `A ⟶ A'`, obtained from its graph in
   `A × A'`.
 
 Notions from other files:
-* `New.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
+* `Existence.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
   over S and multiplication by every m ≠ 0 is surjective.
-* `New.LineBundle.H0`: The R-module of global sections of L, for a scheme X over R; a section `r`
-  has a component `r.val i` (a `New.PointFn`) in each chart `i`.
-* `New.IsPosRiemann`: The Riemann form E of B is positive: E(u, iu) > 0 for every u ≠ 0.
-* `New.Variety.IsTranslationLift`: The R-linear endomorphism Φ of H⁰(L) is pull-back along the
+* `Existence.LineBundle.H0`: The R-module of global sections of L, for a scheme X over R; a section `r`
+  has a component `r.val i` (a `Existence.PointFn`) in each chart `i`.
+* `ThetaFunction.IsPosRiemann`: The Riemann form E of B is positive: E(u, iu) > 0 for every u ≠ 0.
+* `Existence.Variety.IsTranslationLift`: The R-linear endomorphism Φ of H⁰(L) is pull-back along the
   translation t_z by the section z followed by some isomorphism t_z^*L ≅ L.
 
 ## Relation to the literature
@@ -54,9 +54,21 @@ Moret-Bailly, Pinceaux de variétés abéliennes, Astérisque 129 (1985), II.3.5
 See also `GaloisRepresentations.Existence.Shimura.IntegralModel.UniversalFamily` and `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace Existence.LineBundle
+end Existence.LineBundle
+namespace Existence.LineBundle.H0
+end Existence.LineBundle.H0
+namespace Existence.LineBundle.IsFrame
+end Existence.LineBundle.IsFrame
+namespace Existence.HasThetaCoords
+end Existence.HasThetaCoords
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 section SectionComponents
 
@@ -65,27 +77,32 @@ open CategoryTheory AlgebraicGeometry
 variable {X : Scheme.{0}} {ι : Type} {L : LineBundle X ι} {R : Type} [CommRing R]
   [X.Over (Spec ⟨R⟩)]
 
-private lemma _root_.New.LineBundle.H0.isSection_val (r : L.H0 R) : L.IsSection r.val :=
+open Existence.LineBundle Existence.LineBundle.H0 in
+private lemma _root_.Existence.LineBundle.H0.isSection_val (r : L.H0 R) : L.IsSection r.val :=
   r.prop.left
 
-private lemma _root_.New.LineBundle.H0.isRegularOn_val (r : L.H0 R) (i : ι) :
+open Existence.LineBundle Existence.LineBundle.H0 in
+private lemma _root_.Existence.LineBundle.H0.isRegularOn_val (r : L.H0 R) (i : ι) :
     (r.val i).IsRegularOn (L.opens i) :=
   (LineBundle.H0.isSection_val r).left i
 
+open Existence.LineBundle Existence.LineBundle.H0 in
 /-- At a point that lands in the charts `i` and `j`, the components of a global section `r`
 differ by the transition function: `r i = g_ij · r j`. -/
-private lemma _root_.New.LineBundle.H0.val_eq_transition_mul (r : L.H0 R) (i j : ι)
+private lemma _root_.Existence.LineBundle.H0.val_eq_transition_mul (r : L.H0 R) (i j : ι)
     (A : CommRingCat) (t : Spec A ⟶ X) (hi : LandsIn t (L.opens i)) (hj : LandsIn t (L.opens j)) :
     r.val i A t = L.transition i j A t * r.val j A t :=
   (LineBundle.H0.isSection_val r).right i j A t hi hj
 
+open Existence.LineBundle Existence.LineBundle.H0 in
 /-- A component `r.val i` of a global section vanishes at the points outside the chart `i`. -/
-private lemma _root_.New.LineBundle.H0.val_eq_zero_of_not_landsIn (r : L.H0 R) (i : ι)
+private lemma _root_.Existence.LineBundle.H0.val_eq_zero_of_not_landsIn (r : L.H0 R) (i : ι)
     (A : CommRingCat) (t : Spec A ⟶ X) (h_out : ¬LandsIn t (L.opens i)) : r.val i A t = 0 :=
   r.prop.right i A t h_out
 
+open Existence.LineBundle Existence.LineBundle.IsFrame in
 /-- A frame of `L` is a unit at every point that lands in the chart `i`. -/
-private lemma _root_.New.LineBundle.IsFrame.isUnit_apply {s : ι → PointFn X} (hs : L.IsFrame s)
+private lemma _root_.Existence.LineBundle.IsFrame.isUnit_apply {s : ι → PointFn X} (hs : L.IsFrame s)
     (i : ι) (A : CommRingCat) (t : Spec A ⟶ X) (ht : LandsIn t (L.opens i)) : IsUnit (s i A t) :=
   hs.right i A t ht
 
@@ -121,9 +138,10 @@ lemma isSeparatingFamily_atGeneric_of_surjective [Smooth A.hom] [IsProper A.hom]
   obtain ⟨z, hz⟩ := bijective_restrict_genericPt.surjective.comp hs_surj (homMk y hy)
   exact ⟨z, congrArg (fun g ↦ g.left) hz⟩
 
+open Existence.HasThetaCoords in
 /-- If the linear system `L` is an embedding and has theta functions as coordinates along `s`, the
 family of complex points of `s` is holomorphic. -/
-lemma _root_.New.HasThetaCoords.holomorphicAt [Finite κ] {Λ : Submodule ℤ V}
+lemma _root_.Existence.HasThetaCoords.holomorphicAt [Finite κ] {Λ : Submodule ℤ V}
     {s : V → (MonoidalCategoryStruct.tensorUnit (Over (Spec (CommRingCat.of O))) ⟶ A)}
     {L : LineBundle A.left κ} {B : ThetaTori.LatticeForm Λ} {χ : V → ℂ} {θ : V → κ → ℂ}
     (h : HasThetaCoords (ι := κ) (P := V) Λ (atGeneric s) L B χ θ) (hL : L.IsProjEmbedding A.hom)
@@ -150,7 +168,7 @@ private lemma apply_thetaChart_ne_zero (h : HasThetaCoords Λ (atGeneric s) L B 
 
 /-- Sections of `L` read as functions on `V`, for theta coordinates `θ` of `L` along `s`: a
 section `r` goes to `z ↦ θ z i * r_i (s z)` for a chart `i` with `θ z i ≠ 0`. The value does not
-depend on the chart (`New.Variety.thetaEval_eq_iff`). -/
+depend on the chart (`Existence.Variety.thetaEval_eq_iff`). -/
 noncomputable def thetaEval (h : HasThetaCoords Λ (atGeneric s) L B χ θ) : L.H0 O →ₗ[O] V → ℂ :=
   .pi fun z ↦ θ z (thetaChart h z) •
     { toFun r := r.val (thetaChart h z) (CommRingCat.of ℂ) (atGeneric s z)
@@ -214,10 +232,10 @@ lemma exists_thetaEval_eq_smul_thetaShift
     thetaShift_apply, h.hasFieldCoords .., thetaEval, field]
 
 /-- Let L have theta coordinates θ_i along s for a lattice Λ. Then r ↦ θ_i·r_i
-(`New.Variety.thetaEval`) is an O-linear map from H⁰(L) to functions on V that sends the
+(`Existence.Variety.thetaEval`) is an O-linear map from H⁰(L) to functions on V that sends the
 coordinates to the θ_i. If Λ and s are the lattice and exponential map of a uniformisation, this
 map is injective and sends lifts of translations to scalar multiples of
-`New.RealComplexForm.thetaShift`. -/
+`MatrixAlgebra.RealComplexForm.thetaShift`. -/
 lemma exists_theta_evaluation {Λ : Submodule ℤ V}
     {s : V → (MonoidalCategoryStruct.tensorUnit (Over (Spec (CommRingCat.of O))) ⟶ A)}
     {B : ThetaTori.LatticeForm Λ} (h : HasThetaCoords Λ (atGeneric s) L B χ θ) :
@@ -375,8 +393,8 @@ end ComplexComparison
 /-!
 ## Extension of linear maps to sections and homomorphisms over an arc
 
-`New.HasThetaCoords` says that the coordinates of a linear system at the complex points
-`New.atGeneric` are theta functions of type `(B, χ)`. Standing hypotheses: `N` has such coordinates
+`Existence.HasThetaCoords` says that the coordinates of a linear system at the complex points
+`Existence.atGeneric` are theta functions of type `(B, χ)`. Standing hypotheses: `N` has such coordinates
 along `u.expMap`, and the Riemann form of `B` is positive (an instance `IsPosRiemann B`). Further,
 `n` is a unit of `O`, and every `a` in the dual lattice of `B` has `n • a ∈ u.lattice`, and the
 translation by `u.expMap a` lifts to `N`. Also `s'` kills `u.lattice`, `A'` is proper over `O`, and
@@ -620,4 +638,4 @@ lemma exists_hom_of_hasThetaCoords (hN : N.IsProjEmbedding A.hom)
 
 end ArcExtension
 
-end New.Variety
+end Existence.Variety

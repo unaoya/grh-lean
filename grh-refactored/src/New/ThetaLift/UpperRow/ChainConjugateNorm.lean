@@ -10,6 +10,8 @@ The joint invariance gives a sum over adelic classes and translation data. A bou
 kernel's jet map then multiplies along the chain.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

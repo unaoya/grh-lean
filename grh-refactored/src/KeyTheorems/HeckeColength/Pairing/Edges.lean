@@ -33,7 +33,7 @@ Notions from other files:
 * `HeckeColength.FrobeniusCycle.letterRep`: the matrix `ρ(g)` of `g ∈ GL_k(W)` on coefficient vectors. It
   substitutes the image of `g` in even letters and of its inverse transpose in odd letters;
   `ρ(g) h` is the translate of `h` by `g`.
-* `HeckeColength.twoBlock`: the blocks of sizes `r` and `k - r`; `New.parahoric`, `New.levi`: the stabilizer
+* `HeckeColength.twoBlock`: the blocks of sizes `r` and `k - r`; `MatrixAlgebra.parahoric`, `MatrixAlgebra.levi`: the stabilizer
   of the edge and the block diagonal subgroup.
 * `HeckeColength.FrobeniusCycle.translatesIn`: vectors whose translates by a Levi subgroup have coefficients
   in an ideal at a set of monomials. Two cases are `HeckeColength.FrobeniusCycle.deepForms` (no translate has
@@ -50,9 +50,10 @@ this proof.
 See `New.UpperBound.Divisibility.LocalDivisibility` for related work.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

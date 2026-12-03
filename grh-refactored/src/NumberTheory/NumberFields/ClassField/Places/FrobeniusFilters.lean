@@ -4,15 +4,17 @@ public import NumberTheory.NumberFields.ClassField.Places.DecompositionCompletio
 
 /-! # The filter of most Frobenius elements -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Filter Topology
 
-namespace New
+namespace NumberFields
 
 variable (E : Type) [Field E] [EmbeddedNumberField E]
 
-/-- The filter 'most Frobenii' on `New.FrobeniusDatum E`. A set `X` of data `(w, A, s)` belongs to
+/-- The filter 'most Frobenii' on `NumberFields.FrobeniusDatum E`. A set `X` of data `(w, A, s)` belongs to
 it if each nonempty open `V ⊆ Gal(Ω/E)` has a nonempty open part `O` such that, for almost all `w`,
 `X` contains every datum `(w, A, s)` with `s ∈ O`. -/
 def mostFrobenii : Filter (FrobeniusDatum E) where
@@ -56,4 +58,4 @@ lemma eventually_mostFrobenii {p : FinPlace E → Prop} {q : FrobeniusDatum E �
     ∀ᶠ x : FrobeniusDatum E in mostFrobenii E, q x :=
   (tendsto_place_mostFrobenii.eventually hp).mono h_imp
 
-end New
+end NumberFields

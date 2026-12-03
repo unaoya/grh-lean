@@ -6,30 +6,30 @@ public import AutomorphicTheory.Weil.DualPair.FiniteAction
 # Theta kernels of unitary pairs modulo an ideal: formal laws and seesaw identities
 
 This file proves the formal laws of the theta kernel θ^{S,T}_{a,b}[Ψ,P](g,h) =
-`New.modKernel` S T a b 𝔪 Ψ P g h. Here S and T are spaces of ranks n and n′, and a and b are
+`Weil.modKernel` S T a b 𝔪 Ψ P g h. Here S and T are spaces of ranks n and n′, and a and b are
 characters of [U(1)]. Ψ is a function on n′ × n matrices over O_E/𝔪, and P is a polynomial whose
 variables are indexed by an infinite place and a matrix position (row, column). The kernel is
-`New.pairTheta` of the datum `New.modDatum`; the laws cover bilinearity, twisting, integral
+`Weil.pairTheta` of the datum `Weil.modDatum`; the laws cover bilinearity, twisting, integral
 translations, seesaw identities, negation, passing to a smaller ideal and relabelling.
 
 ## Main definitions and results
 
-* `New.conj_modKernel_eq_mul_modKernel_neg`, `New.stdKernel_neg_left`: the complex
+* `Weil.conj_modKernel_eq_mul_modKernel_neg`, `Weil.stdKernel_neg_left`: the complex
   conjugate of a kernel is a kernel for the negated first space, up to a factor of modulus one.
-* `New.modKernel_mul_stdLevel_left`, `New.modKernel_mul_stdLevel_right`: right translation by the
-  lattice stabiliser `New.stdLevel` acts on Ψ through its reduction `New.Modulus.reductionGL`, up to
-  a scalar; `New.modDatum_factor`, `New.modKernel_factor`: passing to a smaller ideal.
-* `New.modKernel_block_right`, `New.modKernel_sum_right`, `New.modKernel_sum_left`,
-  `New.Rows.modKernelStdSpace_block`: seesaw identities, the kernel of a direct sum at block
-  diagonal elements is a product. `New.stdKernel` S T 𝔪 uses the standard characters of S and T.
+* `Weil.modKernel_mul_stdLevel_left`, `Weil.modKernel_mul_stdLevel_right`: right translation by the
+  lattice stabiliser `UnitaryGroups.stdLevel` acts on Ψ through its reduction `NumberFields.Modulus.reductionGL`, up to
+  a scalar; `Weil.modDatum_factor`, `Weil.modKernel_factor`: passing to a smaller ideal.
+* `Weil.modKernel_block_right`, `Weil.modKernel_sum_right`, `Weil.modKernel_sum_left`,
+  `Weil.Rows.modKernelStdSpace_block`: seesaw identities, the kernel of a direct sum at block
+  diagonal elements is a product. `Weil.stdKernel` S T 𝔪 uses the standard characters of S and T.
 
 Notions from other files:
-* `New.pairWeil`: The representation ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(`onHom` (g, h)); the
-  scalar is `New.pairChar a b (g, h)`.
-* `New.Modulus`: a nonzero ideal of O_E prime to its complex conjugate, that is, never divisible by
+* `Weil.pairWeil`: The representation ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(`onHom` (g, h)); the
+  scalar is `Weil.pairChar a b (g, h)`.
+* `NumberFields.Modulus`: a nonzero ideal of O_E prime to its complex conjugate, that is, never divisible by
   both w and w̄; `𝔪.ResidueRing` is O_E/𝔪 and `𝔪.places` the set of primes dividing 𝔪.
-* `New.Space.boxProd`: the product f₁ ⊠ f₂ of data on two blocks of coordinates.
-* `New.negSource` (`AutomorphicTheory.Weil.DualPair.FiniteAction`): the change of coordinates x ↦ (1, u⁻¹) x from
+* `UnitaryGroups.Space.boxProd`: the product f₁ ⊠ f₂ of data on two blocks of coordinates.
+* `Weil.negSource` (`AutomorphicTheory.Weil.DualPair.FiniteAction`): the change of coordinates x ↦ (1, u⁻¹) x from
   Hom(S⁻,T) to Hom(S,T); `negSource.map` pulls data on Hom(S,T) back to data on Hom(S⁻,T).
 
 ## Relation to the literature
@@ -39,6 +39,13 @@ Known; see `AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw` for sources
 See also `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.Modulus
+end NumberFields.Modulus
+namespace Weil.Rows
+end Weil.Rows
+
 @[expose] public section
 
 open Exchange
@@ -47,7 +54,7 @@ noncomputable section
 
 section KernelLaws
 
-namespace New
+namespace Weil
 
 open NumberField Matrix MvPolynomial ComplexConjugate WeilData Space Fock Weil CoordChange Modulus
   Fintype Function Pi Ideal.Quotient
@@ -58,14 +65,16 @@ variable {E : Type} [Field E] [CMType E]
   {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
   (𝔪 : Modulus E) (V : Space E n₁ s₁)
 
+open NumberFields.Modulus in
 /-- Reduction modulo 𝔪, as a homomorphism from the stabiliser of Ô^n in the finite adelic
 unitary group to GL_n(O_E/𝔪). -/
-def Modulus.reductionGL {E : Type} [Field E] [NumberField E] [IsCMField E] (𝔪 : Modulus E) :
+def _root_.NumberFields.Modulus.reductionGL {E : Type} [Field E] [NumberField E] [IsCMField E] (𝔪 : Modulus E) :
     stdLevel E n →* GL n 𝔪.ResidueRing := stdLevel.map n 𝔪.reduction
 
+open NumberFields.Modulus in
 omit [WeilData E] in
 @[simp]
-lemma Modulus.factor_reductionGL {𝔪 𝔫 : Modulus E} {h : 𝔫.ideal ≤ 𝔪.ideal} {k : stdLevel E n} :
+lemma _root_.NumberFields.Modulus.factor_reductionGL {𝔪 𝔫 : Modulus E} {h : 𝔫.ideal ≤ 𝔪.ideal} {k : stdLevel E n} :
     (reductionGL 𝔫 k).val.map (factor h) = (reductionGL 𝔪 k).val :=
   Matrix.ext fun i j ↦ by simp [reductionGL]
 
@@ -133,9 +142,9 @@ lemma modKernel_twist (μ μ' : AutChar E) (Ψ : Matrix n' n 𝔪.ResidueRing �
       μ.val h.det / μ'.val g.det * modKernel S T a b 𝔪 Ψ P g h :=
   pairTheta_twist S T a b μ μ' _ g h
 
-/-- For integral finite k in U(S) and k′ in U(T), ω_{a,b}(k, k′) sends the datum `New.modDatum` of
+/-- For integral finite k in U(S) and k′ in U(T), ω_{a,b}(k, k′) sends the datum `Weil.modDatum` of
 Ψ mod 𝔪 and a real Fock vector v to a(det k′) b(det k)⁻¹ times the datum of x ↦ Ψ(k′⁻¹xk) and v,
-with k, k′ reduced modulo 𝔪 and `New.detFin` the finite determinant. -/
+with k, k′ reduced modulo 𝔪 and `UnitaryGroups.detFin` the finite determinant. -/
 lemma pairWeil_modDatum_stdLevel (k : stdLevel E n) (k' : stdLevel E n')
     (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E (homSigns s s')))) :
@@ -202,11 +211,12 @@ lemma modKernel_mul_stdLevel_right (k : stdLevel E n') (Ψ : Matrix n' n 𝔪.Re
   rw [modKernel, modKernel, ← h_act, ← pairTheta_mul]
   simp
 
+open NumberFields.Modulus in
 omit [DecidableEq n] [DecidableEq n₁] [DecidableEq n₂] [WeilData E] in
 /-- Along a splitting `e` of the coordinates, the lift `liftFn` to finite adelic vectors (Φ of the
 reduction mod 𝔪 of the components at the places dividing 𝔪 if these are integral, 0 otherwise) of a
 product of functions modulo `𝔪` of the two blocks is the product of their lifts. -/
-lemma Modulus.liftFn_mul_blocks (e : n₁ ⊕ n₂ ≃ n) (Φ₁ : (n₁ → 𝔪.ResidueRing) → ℂ)
+lemma _root_.NumberFields.Modulus.liftFn_mul_blocks (e : n₁ ⊕ n₂ ≃ n) (Φ₁ : (n₁ → 𝔪.ResidueRing) → ℂ)
     (Φ₂ : (n₂ → 𝔪.ResidueRing) → ℂ) :
     𝔪.liftFn (fun y : n → 𝔪.ResidueRing ↦ Φ₁ (y ∘ e ∘ Sum.inl) * Φ₂ (y ∘ e ∘ Sum.inr)) =
       fun x : n → 𝔸f E ↦ 𝔪.liftFn Φ₁ (x ∘ e ∘ Sum.inl) * 𝔪.liftFn Φ₂ (x ∘ e ∘ Sum.inr) := by
@@ -313,8 +323,9 @@ lemma modKernel_sum_left (a' : AutChar E) (Ψ : Matrix n' n 𝔪.ResidueRing →
 
 /-! ### Negation -/
 
+open NumberFields.Modulus in
 /-- The unit of O_E/𝔪 that is the reduction of the chosen element of norm −1 of Ô. -/
-def Modulus.normNegOne : 𝔪.ResidueRingˣ := Weil.normNegOne.map 𝔪.reduction.toMonoidHom
+def _root_.NumberFields.Modulus.normNegOne : 𝔪.ResidueRingˣ := Weil.normNegOne.map 𝔪.reduction.toMonoidHom
 
 /-- Let Ψ be a function on n′ × n matrices over O_E/𝔪 and P a complex polynomial. The antilinear map
 `negSource.map`, from data on Hom(S,T) to data on Hom(S⁻,T), sends the datum `modDatum` of v_P and Ψ
@@ -362,12 +373,12 @@ lemma map_negSource_modDatum (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     𝔪.isConjDisjoint_places 𝔪.isConjDisjoint_places, h_fin, modDatum]
 
 /-- Negating S conjugates theta kernels: for some c of modulus one depending only on S and T, the
-conjugate of θ^{S,T}_{a,b}[Ψ,P](g,h) (`New.modKernel`, the theta kernel of the datum built from Ψ on
+conjugate of θ^{S,T}_{a,b}[Ψ,P](g,h) (`Weil.modKernel`, the theta kernel of the datum built from Ψ on
 matrices mod 𝔪 and the Fock vector of P, with a, b twisting the action) is c
 θ^{S⁻,T}_{a⁻¹υⁿ,b⁻¹υ^{n′}}[Ψ′,P̄](g,h) for all a, b, 𝔪, Ψ, P, g, h, where n, n′ are the sizes. Here
-S⁻ is `New.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), with u the unit of O_E/𝔪 reducing
+S⁻ is `UnitaryGroups.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), with u the unit of O_E/𝔪 reducing
 the chosen element of norm −1 of Ô. P̄ has the conjugate coefficients, and υ is the splitting
-character of the Weil data restricted to the norm-one ideles. On the right, `New.G.neg` moves g to
+character of the Weil data restricted to the norm-one ideles. On the right, `UnitaryGroups.G.neg` moves g to
 the group of S⁻. -/
 lemma conj_modKernel_eq_mul_modKernel_neg :
     ‖thetaNegSourcePhase S T‖ = 1 ∧
@@ -383,15 +394,15 @@ lemma conj_modKernel_eq_mul_modKernel_neg :
   simp only [modKernel, pairTheta]
   rw [← hθ, map_smul, ← pairWeil_negSource, map_negSource_modDatum, smul_eq_mul]
 
-/-- Negating S conjugates kernels with standard characters (`New.stdKernel`): for some c of modulus
+/-- Negating S conjugates kernels with standard characters (`Weil.stdKernel`): for some c of modulus
 one depending only on S and T, the complex conjugate of θ^{S,T}[Ψ,P](g,h) is c υ(det g)^{−(n₊ − n₋)}
-θ^{S⁻,T}[Ψ′,P̄](g,h) for all 𝔪, Ψ, P, g, h. Here υ is `New.WeilData.upsilonU1`, the splitting
+θ^{S⁻,T}[Ψ′,P̄](g,h) for all 𝔪, Ψ, P, g, h. Here υ is `Weil.WeilData.upsilonU1`, the splitting
 character of the Weil data restricted to the norm-one ideles (a character of U(1)(𝔸) trivial on
 U(1)(E)). n₊ = `negCount (-s')` and n₋ = `negCount s'` count the signs 1 and −1 of T, so that
-n₊ − n₋ is its signature. S⁻ is `New.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), where
-u = `New.Modulus.normNegOne` is the reduction mod 𝔪 of the chosen ε in Ô with ε̄ε = −1. P̄ has the
-conjugate coefficients. On the right, `New.G.neg` moves g to the group of S⁻. This is a corollary of
-`New.conj_modKernel_eq_mul_modKernel_neg`. -/
+n₊ − n₋ is its signature. S⁻ is `UnitaryGroups.Space.neg` S, and Ψ′(x) is the conjugate of Ψ(u⁻¹x), where
+u = `NumberFields.Modulus.normNegOne` is the reduction mod 𝔪 of the chosen ε in Ô with ε̄ε = −1. P̄ has the
+conjugate coefficients. On the right, `UnitaryGroups.G.neg` moves g to the group of S⁻. This is a corollary of
+`Weil.conj_modKernel_eq_mul_modKernel_neg`. -/
 lemma stdKernel_neg_left :
     ‖thetaNegSourcePhase S T‖ = 1 ∧
       ∀ (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
@@ -512,9 +523,10 @@ lemma modKernel_reindex (e : n ≃ n₁) (he : s ∘ e.symm = s₁) (e' : n' ≃
   simp only [modKernel, pairTheta, pairWeil_apply, map_smul]
   rw [h_char, ← h_datum, omega_boxProd _ h_group, theta_boxProd _ h_point, h_one, mul_one]
 
-/-- Seesaw identity for the standard space I_n = `New.stdSpace E n`, split as I_{n₁} ⊕ I_{n₂} along
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
+/-- Seesaw identity for the standard space I_n = `UnitaryGroups.stdSpace E n`, split as I_{n₁} ⊕ I_{n₂} along
 a bijection ε, with `U.block ε` the block diagonal embedding of the unitary groups. Here
-`New.modKernelStdSpace` is the theta kernel with a standard second space and finite second argument.
+`Weil.modKernelStdSpace` is the theta kernel with a standard second space and finite second argument.
 With Ψ, P read on the n₁ rows and Ψ′, P′ on the n₂ rows, θ^{T,I_n}_{a,bb′}[ΨΨ′, PP′](g, h ⊕ h′) =
 θ^{T,I_{n₁}}_{a,b}[Ψ,P](g,h) · θ^{T,I_{n₂}}_{a,b′}[Ψ′,P′](g,h′) for finite adelic h, h′. The
 polynomials are read on the blocks by `renameRowsCols`, which renames the rows of the variables. -/
@@ -535,7 +547,7 @@ lemma Rows.modKernelStdSpace_block {T : Space E n' s'} {a b : AutChar E} {𝔪 :
   · simp
   · aesop (add simp (reindex_equiv ε)) (add simp [Matrix.one_apply])
 
-end New
+end Weil
 
 end KernelLaws
 

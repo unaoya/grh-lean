@@ -12,7 +12,7 @@ The first path consists of the spaces `Ỹ^m_0, …, Ỹ^0_0` and `Y₀, …, Y_
 over the CM field `D.E`. These are the nodes `(z, 0, i)`, the first columns of the two grids:
 `(false, 0, i)` is `Y_i` and `(true, 0, i)` is `Ỹ^i_0`. The iterated transposed lifts
 `New.Data.transposedChain` along such a column are the transposes of the chain of theta lifts
-`New.Exchange.weightedChain`. In the grid of the `Ỹ` the composite of all `m` of them is
+`MatrixAlgebra.Exchange.weightedChain`. In the grid of the `Ỹ` the composite of all `m` of them is
 `Θ^♭ = D.transposedChain 1 true 0`. The letter `ϑ` stands for an `m`-fold twist (`D.MFoldTwist`): a
 tame character whose powers up to the `m`-th are non-trivial at each place of its modulus `Q`.
 
@@ -42,6 +42,8 @@ Notions from other files:
 
 See `New.LowerBound.AuxiliaryForms.DeepLevelVanishing` for related work.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -90,10 +92,10 @@ lemma gridChar_detFin_eq_one (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) (n' : Type
 /-- Let `S` and `T` be the hermitian spaces `D.gridSpace 0 z 0 i` and `D.gridSpace 0 z 0 (i + 1)` at
 the nodes `i` and `i + 1` of the first column of the grid of the `Y` (`z = false`) or of the `Ỹ`
 (`z = true`); the first argument `0`, the offset, selects the grids themselves. The product of their
-adelic unitary groups acts on the data on `Hom(S, T)` by `New.pairWeil`, the Weil representation
+adelic unitary groups acts on the data on `Hom(S, T)` by `Weil.pairWeil`, the Weil representation
 times the characters `gridChar` of the edge on the two determinants. A pair `(u, u')` of finite
 integral points that are trivial modulo the ideal `𝔫 = triangleModulus z ϑ` fixes the datum
-`New.modDatum S T 𝔫 Ψ v`. This is the product of `v` at the infinite places, a vector of the Fock
+`Weil.modDatum S T 𝔫 Ψ v`. This is the product of `v` at the infinite places, a vector of the Fock
 model for the signs of `Hom(S, T)`, the function `Ψ` of matrices modulo `𝔫` at the places of `𝔫`,
 and the vacuum elsewhere. -/
 lemma pairWeil_gridChar_modDatum_eq_self (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ)
@@ -186,14 +188,14 @@ lemma triangleRep_weightedChain_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ}
 the level of modulus `triangleModulus z ϑ`. Let `T b = transposedChain ϑ z b` be the composite of
 the transposed lifts, equally weighted, from the node `m` to the node `b`; it acts on `φ`, which has
 the conjugate weight to that of `y`. Then `∫ T i φ * U = ∫ T 0 φ * y`, each integral over the adelic
-unitary group `New.G` of the node with its measure `quotMeasure` on the automorphic quotient. -/
+unitary group `UnitaryGroups.G` of the node with its measure `quotMeasure` on the automorphic quotient. -/
 lemma integral_transposedChain_mul_weightedChain (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ}
     (hi_le : i ≤ D.m) (y : D.TriangleForm z 0 0) (φ : D.GridForm z 0 D.m) :
-    ∫ g : New.G D.E (D.gridSigns z 0 0 i),
+    ∫ g : UnitaryGroups.G D.E (D.gridSigns z 0 0 i),
         transposedChain ϑ z i φ g *
           Exchange.weightedChain (D.triangleGLCard z) (D.triangleLift z) ϑ 0 i y g
         ∂(D.gridSpace 0 z 0 i).quotMeasure =
-      ∫ g : New.G D.E (D.gridSigns z 0 0 0), transposedChain ϑ z 0 φ g * y g
+      ∫ g : UnitaryGroups.G D.E (D.gridSigns z 0 0 0), transposedChain ϑ z 0 φ g * y g
         ∂(D.gridSpace 0 z 0 0).quotMeasure := by
   -- Induction on `i`; the step uses the edge from node `i` to node `i + 1`.
   induction i with

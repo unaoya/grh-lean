@@ -12,6 +12,8 @@ public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter
 # Hecke transfer along a chain of lifts
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

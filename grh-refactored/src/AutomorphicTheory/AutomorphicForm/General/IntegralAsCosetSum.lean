@@ -7,28 +7,28 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselIntegral
 
 A finite set of cosets serves as a weighted fundamental domain. For subgroups `S`, `A`, `J` of `H`
 and a finite `T ⊆ H ⧸ J`:
-* `New.Seesaw.coverMultiplicity`: the number of classes in `S ⧸ (S ⊓ A)` that have a
+* `AutomorphicForm.Seesaw.coverMultiplicity`: the number of classes in `S ⧸ (S ⊓ A)` that have a
   representative `r` with `t ∈ r • T` (zero if infinite).
-* `New.Seesaw.coverCut_spec`: for `H = New.Gf E ι`, levels `J ≤ A` and a
+* `AutomorphicForm.Seesaw.coverCut_spec`: for `H = UnitaryGroups.Gf E ι`, levels `J ≤ A` and a
   compact `D` on which the `q ^ n`-th powers of conjugates of `J` fall into `A`, a `T` stable under
   `S ⊓ A` whose multiplicities divide powers of `q` at the points of `T` and at the points with a
   given property that forces their `S`-orbit to meet `D`.
-* `New.Grading.cutIntegral_spec`: if the periods of a function over the Bessel
+* `UnitaryGroups.Grading.cutIntegral_spec`: if the periods of a function over the Bessel
   subgroup factor over `T` and the multiplicities are non-zero on its support, its integral over the
-  quotient of the adelic group `New.G E ε` by the rational points of `New.Grading.besselGroup` is a
+  quotient of the adelic group `UnitaryGroups.G E ε` by the rational points of `UnitaryGroups.Grading.besselGroup` is a
   constant times a sum over `T` weighted by the inverse multiplicities.
 
 In these names, a "cut" is such a finite set `T` of cosets.
 
 Notions from other files:
-* `New.G E ε = New.GInf E ε × New.Gf E ι`: the adelic unitary group, with its infinite and finite
+* `UnitaryGroups.G E ε = UnitaryGroups.GInf E ε × UnitaryGroups.Gf E ι`: the adelic unitary group, with its infinite and finite
   parts.
-* `New.IsLevel J`: `J` is an open subgroup of the compact open subgroup `New.stdLevel E ι` of
-  integral points of `New.Gf E ι`; its index there is `New.stdLevelIndex J`.
-* `New.Grading.besselGroup`: the Bessel (Fourier–Jacobi) subgroup of `New.G E ε` attached to a
-  grading, with finite part `New.Grading.besselFin` and rational points `New.Grading.ratBessel`.
+* `UnitaryGroups.IsLevel J`: `J` is an open subgroup of the compact open subgroup `UnitaryGroups.stdLevel E ι` of
+  integral points of `UnitaryGroups.Gf E ι`; its index there is `UnitaryGroups.stdLevelIndex J`.
+* `UnitaryGroups.Grading.besselGroup`: the Bessel (Fourier–Jacobi) subgroup of `UnitaryGroups.G E ε` attached to a
+  grading, with finite part `UnitaryGroups.Grading.besselFin` and rational points `UnitaryGroups.Grading.ratBessel`.
 * `Subgroup.quotMeasure`: the measure on a group that computes integrals over the quotient by a
-  subgroup acting on the left; `New.Grading.besselMeasure` is this measure for the quotient of the
+  subgroup acting on the left; `UnitaryGroups.Grading.besselMeasure` is this measure for the quotient of the
   Bessel subgroup by its rational points.
 
 ## Relation to the literature
@@ -36,11 +36,16 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Grading
+end UnitaryGroups.Grading
+
 @[expose] public section
 
 open MeasureTheory Measure Subgroup QuotientGroup MulAction Set Pointwise ProbabilityTheory
 
-namespace New.Seesaw
+namespace AutomorphicForm.Seesaw
 
 section Group
 
@@ -386,17 +391,20 @@ lemma integral_withDensity_mul_eq_mul {α : GInf E ε → ENNReal} (hα : Measur
   rw [volume_eq_prod, ← prod_withDensity hα hψ.coe_nnreal_ennreal, integral_prod_mul,
     integral_withDensity_eq_integral_smul hψ]
 
+open UnitaryGroups.Grading in
 /-- The Haar measure for which the finite Bessel subgroup meeting `A` has mass one. -/
-noncomputable def _root_.New.Grading.cutHaar (Y : Grading V N X s) (A : Subgroup (Gf E ι))
+noncomputable def _root_.UnitaryGroups.Grading.cutHaar (Y : Grading V N X s) (A : Subgroup (Gf E ι))
     [hA : IsLevel A] : Measure Y.besselFin :=
   haarMeasure (⟨⟨A.subgroupOf Y.besselFin, hA.isCompact.preimage_val⟩,
     ⟨1, hA.isOpen.preimage_val.interior_eq.ge A.one_mem⟩⟩ : TopologicalSpace.PositiveCompacts Y.besselFin)
 
+open UnitaryGroups.Grading in
 /-- Real-place integral after integrating the supplied cutoff in the finite Bessel coordinates. -/
-noncomputable def _root_.New.Grading.cutIntegral (Y : Grading V N X s) (A : Subgroup (Gf E ι))
+noncomputable def _root_.UnitaryGroups.Grading.cutIntegral (Y : Grading V N X s) (A : Subgroup (Gf E ι))
     [IsLevel A] (β : G E ε → ENNReal) (a : GInf E ε → ℂ) : ℂ :=
   ∫ g, a g ∂volume.withDensity (fun g ↦ ∫⁻ u : Y.besselFin, β (g, u) ∂Y.cutHaar A)
 
+open UnitaryGroups.Grading in
 /-- Let `Y` be a grading of the hermitian space `V`, with Bessel subgroup `Y.besselGroup` of
 `G E ε`, finite part `Y.besselFin` and rational points `Y.ratBessel`. Given a level `A` and a
 function `a` on `GInf E ε`, there is a constant `κ` with the following property. For every level
@@ -411,7 +419,7 @@ function `a` on `GInf E ε`, there is a constant `κ` with the following propert
 * `h_period`: at each `t` with finite part in `T`, the integral of `r ↦ f (r * t)` over
   `Y.besselGroup` modulo `Y.ratBessel` is the index `stdLevelIndex J` of `J` in `stdLevel E ι` times
   `a t.1 * b t.2`. -/
-lemma _root_.New.Grading.cutIntegral_spec (A : Subgroup (Gf E ι)) [hA : IsLevel A]
+lemma _root_.UnitaryGroups.Grading.cutIntegral_spec (A : Subgroup (Gf E ι)) [hA : IsLevel A]
     (β : G E ε → ENNReal) (hβ_cut : IsCutoff (haar : Measure Y.besselGroup) β) (a : GInf E ε → ℂ) :
     ∀ {J : Subgroup (Gf E ι)} [IsLevel J] {T : Finset (Gf E ι ⧸ J)} {f : G E ε → ℂ}
       (b : Gf E ι ⧸ J → ℂ) (_hf_cont : Continuous f) (_hf_rat : Y.ratBessel.FixesLeft f)
@@ -468,4 +476,4 @@ lemma _root_.New.Grading.cutIntegral_spec (A : Subgroup (Gf E ι)) [hA : IsLevel
 
 end Bessel
 
-end New.Seesaw
+end AutomorphicForm.Seesaw

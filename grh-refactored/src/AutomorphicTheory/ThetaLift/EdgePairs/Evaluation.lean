@@ -31,29 +31,41 @@ zero term. This evaluation intertwines the action on the two arrows with the
 corresponding action on the reduced spaces.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.Splitting
+end UnitaryGroups.Space.Splitting
+namespace ThetaLift.Seesaw
+end ThetaLift.Seesaw
+namespace ThetaLift.Seesaw.GradeZeroPart
+end ThetaLift.Seesaw.GradeZeroPart
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw Weil.Seesaw
 
 /-!
 ## The finite part of the zero term and the support of its translates
 
-* `New.Seesaw.zeroTermFinAt_mem_finitePart`, `New.Seesaw.zeroTermAt_rho_integrated_eq`:
+* `ThetaLift.Seesaw.zeroTermFinAt_mem_finitePart`, `ThetaLift.Seesaw.zeroTermAt_rho_integrated_eq`:
   `zeroTermFinAt D g` preserves the finite parts and computes `D.zeroTerm` on pure tensors.
-* `New.Seesaw.zeroTermFin_finHeisenbergOp_add_spec`: its values on the finite translates of the
+* `ThetaLift.Seesaw.zeroTermFin_finHeisenbergOp_add_spec`: its values on the finite translates of the
   vacuum.
-* `New.Seesaw.mem_zeroTermLattice_iff_selfDualAddChar`,
-  `New.Seesaw.zeroTermVacuumScale_spec`: the lattice `New.Seesaw.zeroTermLattice D` is
+* `ThetaLift.Seesaw.mem_zeroTermLattice_iff_selfDualAddChar`,
+  `ThetaLift.Seesaw.zeroTermVacuumScale_spec`: the lattice `ThetaLift.Seesaw.zeroTermLattice D` is
   unimodular, and the value at the vacuum is a multiple of a sum of translates of the vacuum by
   vectors of this lattice.
 
 `V.integrated v f` is the tensor of a real Fock vector `v` with `f`, `V.finHeisenbergOp x` the
 Heisenberg operator of a finite adelic vector `x`, `V.finitePart` the span of the
-`V.finHeisenbergOp x`-translates of the vacuum, and `New.stdLattice` the standard lattice `Ô ^ n`.
+`V.finHeisenbergOp x`-translates of the vacuum, and `Weil.stdLattice` the standard lattice `Ô ^ n`.
 -/
 
 section FiniteZeroTerm
@@ -140,8 +152,9 @@ lemma zeroTermFinAt_mem_finitePart (D : V.Splitting V₀ p) (g : G E s) (hg : D.
   rw [zeroTermFinAt_eq D g, projReal_eq_self_of_mem_finitePart (omega_mem_finitePart _ hf)]
   exact h_le (omega_mem_finitePart _ hf)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The finite part of the embedding of `V₀` in `V`, in the coordinates of the lattices. -/
-noncomputable abbrev _root_.New.Space.Splitting.iFin (D : V.Splitting V₀ p) :
+noncomputable abbrev _root_.UnitaryGroups.Space.Splitting.iFin (D : V.Splitting V₀ p) :
     Matrix n n₀ (𝔸f E) :=
   D.iAdelic.map snd
 
@@ -536,11 +549,11 @@ end FiniteZeroTerm
 /-!
 ## Grade zero parts and equivariant splittings of the seesaw
 
-Three hermitian spaces `V, V', V''` are each presented (`New.Grading`) as a definite part `X`, `X'`,
-`X₀` plus a string of basis vectors. They are graded by `New.Grading.gradeOf`, which is zero on the
+Three hermitian spaces `V, V', V''` are each presented (`UnitaryGroups.Grading`) as a definite part `X`, `X'`,
+`X₀` plus a string of basis vectors. They are graded by `UnitaryGroups.Grading.gradeOf`, which is zero on the
 definite part. The three unitary groups act on data on `Hom (V', V⁻ ⊕ V'')` by
-`New.Seesaw.tripleWeil`. For a splitting `D` of a space (`New.Space.Splitting`), `D.zeroTerm` is the
-constant term along its isotropic frame, and `New.Seesaw.zeroTermFinAt D g` is its finite part.
+`Weil.Seesaw.tripleWeil`. For a splitting `D` of a space (`UnitaryGroups.Space.Splitting`), `D.zeroTerm` is the
+constant term along its isotropic frame, and `ThetaLift.Seesaw.zeroTermFinAt D g` is its finite part.
 -/
 
 section EdgePair
@@ -685,7 +698,7 @@ def GradeZeroPart.hom (Z : GradeZeroPart V V'' w) (hs' : Even s') (hw : ∀ i : 
 def stackedStringMap : Matrix (ι ⊕ ι'') ι' (𝔸 E) :=
   fromRows (V.formAdjoint V' (Y.stringMap Y')) (Y'.stringMap Y'')
 
-/-- The finite part of `New.Seesaw.stackedStringMap`, in the frame coordinates of Hom(V', V⁻ ⊕ V''),
+/-- The finite part of `ThetaLift.Seesaw.stackedStringMap`, in the frame coordinates of Hom(V', V⁻ ⊕ V''),
 multiplied by α⁻¹. -/
 def stackedStringMapFin : (ι ⊕ ι'') × ι' → 𝔸f E :=
   finCoord (V'.homAtPoint (flipSum V V'') (stackedStringMap Y Y' Y''))
@@ -713,7 +726,7 @@ structure HasConsecutiveStrings (Y : Grading V N X s) (Y' : Grading V' N X' s')
   c_eq : Y'.genericConst = Y.genericConst
 
 /-- Data for two consecutive lifts Y → Y' → Y'' with consecutive strings
-(`New.Seesaw.HasConsecutiveStrings`) and `card ι + card ι''` even. It identifies the grade-zero part
+(`ThetaLift.Seesaw.HasConsecutiveStrings`) and `card ι + card ι''` even. It identifies the grade-zero part
 of V⁻ ⊕ V'' with X⁻ ⊕ X'' plus q hyperbolic planes, compatibly with U(X) × U(X₀) and with
 `stackedStringMap`. -/
 structure DoubleLiftData extends HasConsecutiveStrings Y Y' Y'' where
@@ -796,7 +809,7 @@ lemma evaluationPoint_isAdapted (D : DoubleLiftData X'' q Y Y' Y'')
 open scoped TensorProduct in
 /-- The linear map on joined finite data for `Hom(V, V')` and `Hom(V', V'')`. It translates by (T*,
 T'), takes the finite constant term at the adapted point `gₐ` along
-`New.Seesaw.DoubleLiftData.splitting`, and splits the result by a left inverse of `arrowTensor`
+`ThetaLift.Seesaw.DoubleLiftData.splitting`, and splits the result by a left inverse of `arrowTensor`
 into data for `Hom(X, X')` and `Hom(X', X'')`. -/
 def finEval (D : DoubleLiftData X'' q Y Y' Y'')
     (gₐ : G E (homSigns ε' (-ε ⊕ᵥ ε''))) : 𝒮 (V'.hom (flipSum V V'')) →ₗ[ℂ]
@@ -821,6 +834,7 @@ lemma arrowTensor_finEval (D : DoubleLiftData X'' q Y Y' Y'')
     zeroTermFinAt_mem_finitePart D.splitting gₐ hgₐ <|
       finHeisenbergOp_mem_finitePart _ (range_arrowTensor.le ⟨Φ ⊗ₜ Ψ, rfl⟩)
 
+open AutomorphicForm.Seesaw Weil.Seesaw ThetaLift.Seesaw.GradeZeroPart in
 open Finset in
 /-- Let `Z` identify `V''` with the part of weight zero of `V` for even weights `w`: `Z.incl` is the
 inclusion, and `ε`, `ε''` are the signs of the two forms at the infinite places. Let `Y'` present
@@ -831,7 +845,7 @@ inclusion, and `ε`, `ε''` are the signs of the two forms at the infinite place
 zero term along the resulting splitting carries the Weil operator of `(Y'.inclX h, g)` to that of
 `(h, g₀)`, times `υ(det g ^ (s' / 2) * (det h)⁻¹ ^ r)⁻¹`. Here `r` is the number of indices of
 positive weight and `υ` is the splitting character on the norm-one ideles (`upsilonU1`). -/
-lemma _root_.New.Seesaw.GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPart V V'' w) (hs' : Even s')
+lemma _root_.ThetaLift.Seesaw.GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPart V V'' w) (hs' : Even s')
     (hw : ∀ i : ι, Even (w i)) {g : G E ε} {g₀ : G E ε''}
     (h_id : ∀ i l : ι, w i ≠ 0 ∨ w l ≠ 0 → V.ratCoordMatrix g i l = if i = l then 1 else 0)
     (h_comm : V.ratCoordMatrix g * Z.incl.map toAdele = Z.incl.map toAdele * V''.ratCoordMatrix g₀)
@@ -1079,6 +1093,6 @@ def lastDoubleLift (h_string : HasConsecutiveStrings Y Y' Y'') (h_card : Even (c
 
 end EdgePair
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 end

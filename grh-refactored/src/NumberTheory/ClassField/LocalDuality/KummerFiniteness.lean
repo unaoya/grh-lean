@@ -6,27 +6,27 @@ public import NumberTheory.ClassField.CyclicIndex.TateIndexFormula
 /-!
 # Index of l-th powers in a local field and finiteness of Kummer 1-cocycles
 
-Let `L` be a local field with ring of integers `O`. `New.IsLocalGalois Γ L A` makes `Γ` the absolute
+Let `L` be a local field with ring of integers `O`. `NumberFields.IsLocalGalois Γ L A` makes `Γ` the absolute
 Galois group of `L`, acting on an algebraic closure `Ω` and stabilising its valuation ring `A`; then
-`O = A ∩ L` is `New.valRingBelow L A`, a discrete valuation ring with finite residue field. Absolute
+`O = A ∩ L` is `NumberFields.valRingBelow L A`, a discrete valuation ring with finite residue field. Absolute
 values `|x|` are the multiplicative valuation `A.valuation x`. This file counts the `l`-th power
 classes in `Lˣ` and deduces the number of continuous 1-cocycles `Γ → Ωˣ` killed by `n`.
 
 ## Main definitions and results
 
-* `New.cokerKerIndex_local_units`: `#(Lˣ / Lˣ ^ l) / #μ_l(L) = l · #(O / l)`.
-* `New.IsLocalGalois.card_kummer_cocycles`: there are `n² · #(O / n)` continuous 1-cocycles
-  `Γ → Ωˣ` killed by `n`; `New.IsLocalGalois.card_ker_natCast_Z1_unitsModule` and
-  `New.IsLocalGalois.finite_ker_natCast_Z1_unitsModule` state the count and the finiteness apart.
-* `New.IsLocalGalois.finite_Z1`: a finite discrete `Γ`-module has finitely many continuous
+* `ClassField.cokerKerIndex_local_units`: `#(Lˣ / Lˣ ^ l) / #μ_l(L) = l · #(O / l)`.
+* `NumberFields.IsLocalGalois.card_kummer_cocycles`: there are `n² · #(O / n)` continuous 1-cocycles
+  `Γ → Ωˣ` killed by `n`; `NumberFields.IsLocalGalois.card_ker_natCast_Z1_unitsModule` and
+  `NumberFields.IsLocalGalois.finite_ker_natCast_Z1_unitsModule` state the count and the finiteness apart.
+* `NumberFields.IsLocalGalois.finite_Z1`: a finite discrete `Γ`-module has finitely many continuous
   1-cocycles.
 
 Notions from other files:
-* `New.cokerKerIndex`: `#coker / #ker` of a linear map, a rational number that is `0` if either
+* `ClassField.cokerKerIndex`: `#coker / #ker` of a linear map, a rational number that is `0` if either
   group is infinite.
-* `New.DiscreteModule`: a discrete `Γ`-module over `R`: an `R`-module with the discrete topology
+* `ClassField.DiscreteModule`: a discrete `Γ`-module over `R`: an `R`-module with the discrete topology
   and a continuous `R`-linear action of the topological group `Γ`.
-* `New.Z1 ρ`: the continuous 1-cocycles of the representation `ρ`; `New.unitsModule Γ` is `Ωˣ`,
+* `ClassField.Z1 ρ`: the continuous 1-cocycles of the representation `ρ`; `ClassField.unitsModule Γ` is `Ωˣ`,
   written additively, as a discrete `Γ`-module.
 
 ## Relation to the literature
@@ -41,6 +41,8 @@ It rests on a form of Hensel's lemma for l-th roots, proved first in the algebra
 descended by Galois invariance.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 section LocalPowerIndex
@@ -50,7 +52,7 @@ open Ideal Quotient Nat Polynomial Valuation IsLocalRing Function.Exact Module L
 /-- Let `A` be a valuation subring of an algebraically closed field `Ω`, with absolute value
 `|x| = A.valuation x`. If `r ≠ 0` and `|a - 1| ≤ |l| r`, then `a` has an `l`-th root `z` with
 `|z - 1| ≤ r`. -/
-lemma New.exists_root_near_one {Ω : Type*} [Field Ω] [IsAlgClosed Ω] (A : ValuationSubring Ω)
+lemma ClassField.exists_root_near_one {Ω : Type*} [Field Ω] [IsAlgClosed Ω] (A : ValuationSubring Ω)
     {l : ℕ} {a : Ω} {r : A.ValueGroup} (hr : r ≠ 0) (ha : A.valuation (a - 1) ≤ A.valuation l * r) :
     ∃ z : Ω, a = z ^ l ∧ A.valuation (z - 1) ≤ r := by
   by_contra! far
@@ -75,9 +77,9 @@ lemma New.exists_root_near_one {Ω : Type*} [Field Ω] [IsAlgClosed Ω] (A : Val
   exact ha.not_gt h_lt
 
 /-- Hensel's lemma for `l`-th roots in a local field `L` with absolute Galois group `Γ`
-(`New.IsLocalGalois Γ L A`), where `|x| = A.valuation x`: if `0 < r < |l|` and `|a - 1| ≤ |l| r`,
+(`NumberFields.IsLocalGalois Γ L A`), where `|x| = A.valuation x`: if `0 < r < |l|` and `|a - 1| ≤ |l| r`,
 then `a = x ^ l` for some `x` in `L` with `|x - 1| ≤ r`. -/
-lemma New.exists_local_root_near_one (Γ : Type*) {L Ω : Type} [Group Γ] [TopologicalSpace Γ]
+lemma ClassField.exists_local_root_near_one (Γ : Type*) {L Ω : Type} [Group Γ] [TopologicalSpace Γ]
     [Field L] [Field Ω] [Algebra L Ω] [MulSemiringAction Γ Ω] (A : ValuationSubring Ω)
     [hLocal : IsLocalGalois Γ L A] {l : ℕ} [NeZero l] {a : L} {r : A.ValueGroup} (hr : r ≠ 0)
     (hr_lt : r < A.valuation l) (ha : A.valuation (algebraMap L Ω a - 1) ≤ A.valuation l * r) :
@@ -101,9 +103,9 @@ lemma New.exists_local_root_near_one (Γ : Type*) {L Ω : Type} [Group Γ] [Topo
   obtain ⟨x, rfl⟩ : ∃ a : L, algebraMap L Ω a = z := hLocal.isInvariant.isInvariant z h_fixed
   exact ⟨x, (algebraMap L Ω).injective (by simp [hz_pow]), hz⟩
 
-/-- In a local field `L` with absolute Galois group `Γ` (`New.IsLocalGalois Γ L A`), the quotient of
-the integers `O = New.valRingBelow L A` by a nonzero principal ideal is finite. -/
-lemma New.IsLocalGalois.finite_quotient_span_singleton {Γ L Ω : Type} [Group Γ]
+/-- In a local field `L` with absolute Galois group `Γ` (`NumberFields.IsLocalGalois Γ L A`), the quotient of
+the integers `O = NumberFields.valRingBelow L A` by a nonzero principal ideal is finite. -/
+lemma NumberFields.IsLocalGalois.finite_quotient_span_singleton {Γ L Ω : Type} [Group Γ]
     [TopologicalSpace Γ] [Field L] [Field Ω] [Algebra L Ω] [MulSemiringAction Γ Ω]
     {A : ValuationSubring Ω} (hLocal : IsLocalGalois Γ L A) {x : valRingBelow L A} (hx : x ≠ 0) :
     Finite (valRingBelow L A ⧸ span {x}) := by
@@ -117,17 +119,17 @@ lemma New.IsLocalGalois.finite_quotient_span_singleton {Γ L Ω : Type} [Group �
 
 /-- Let `A` be a valuation subring of `Ω` and `L → Ω` a field embedding. An `l`-th root of unity
 `u` in `L` with `|u - 1| < |l|` (for the valuation of `A`) is `1`. -/
-lemma New.eq_one_of_pow_eq_one_of_valuation_sub_lt {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω]
+lemma ClassField.eq_one_of_pow_eq_one_of_valuation_sub_lt {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω]
     {A : ValuationSubring Ω} {l : ℕ} {u : L} (h_pow : u ^ l = 1)
     (h_close : A.valuation (algebraMap L Ω u - 1) < A.valuation l) : u = 1 := by
   simpa using eq_of_pow_eq_one_of_val_sub_lt (x := algebraMap L Ω u)
     (by rw [← map_pow, h_pow, map_one]) (one_pow l) h_close
 
 /-- The order at the maximal ideal as an additive map. Let `L` be a local field
-(`New.IsLocalGalois Γ L A`) with absolute value `|x| = A.valuation x`, `π` a uniformiser and `Y` an
+(`NumberFields.IsLocalGalois Γ L A`) with absolute value `|x| = A.valuation x`, `π` a uniformiser and `Y` an
 additive group isomorphic to `Lˣ` (by `y`). Then some surjective `f : Y → ℤ` has
 `|y a| = |π| ^ n` exactly when `f a = n`. -/
-lemma New.IsLocalGalois.exists_surjective_ord {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ]
+lemma NumberFields.IsLocalGalois.exists_surjective_ord {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ]
     [Field L] [Field Ω] [Algebra L Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
     (hLocal : IsLocalGalois Γ L A) {π : Lˣ} (hπ : IsUniformiser A π.val) {Y : Type} [AddCommGroup Y]
     (y : Y ≃+ Additive Lˣ) :
@@ -152,11 +154,11 @@ lemma New.IsLocalGalois.exists_surjective_ord {Γ L Ω : Type} [Group Γ] [Topol
     exact h_ord a
 
 /-- The index of `l`-th powers in a field `L`, where `Γ = Gal(Ω/L)` with `Ω` algebraically closed of
-characteristic 0 and `O = New.valRingBelow L A` a discrete valuation ring with finite residue field
-(`New.IsLocalGalois Γ L A`). Let `l ≠ 0` and let `Y` be an additive group isomorphic to `Lˣ` (by
+characteristic 0 and `O = NumberFields.valRingBelow L A` a discrete valuation ring with finite residue field
+(`NumberFields.IsLocalGalois Γ L A`). Let `l ≠ 0` and let `Y` be an additive group isomorphic to `Lˣ` (by
 `y`). For multiplication by `l` on `Y`, the index `#(Y / l Y) / #Y[l]` (a) is not `0`, that is, both
 groups are finite; (b) equals `l · #(O / l O)`. -/
-lemma New.cokerKerIndex_local_units {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field L]
+lemma ClassField.cokerKerIndex_local_units {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field L]
     [Field Ω] [Algebra L Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
     (hLocal : IsLocalGalois Γ L A) (l : ℕ) [NeZero l] {Y : Type} [AddCommGroup Y]
     (y : Y ≃+ Additive Lˣ) :
@@ -265,28 +267,31 @@ end LocalPowerIndex
 /-!
 ## Kummer count and finiteness of continuous 1-cocycles
 
-`New.DiscreteUnits` is Ωˣ written additively, `New.unitsModule` the same as a discrete Γ-module, and
-`New.Z1` the module of continuous 1-cocycles.
+`NumberFields.DiscreteUnits` is Ωˣ written additively, `ClassField.unitsModule` the same as a discrete Γ-module, and
+`ClassField.Z1` the module of continuous 1-cocycles.
 -/
 
 section LocalFiniteness
 
 open Nat Function HasEnoughRootsOfUnity NeZero LinearMap CommGroup Ideal
 
-namespace New.IsLocalGalois
+namespace ClassField
+end ClassField
+namespace NumberFields.IsLocalGalois
+open ClassField
 
 variable {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] [Algebra k Ω]
   [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
 
-/-- Kummer theory. Assume `New.IsLocalGalois Γ k A`: `Ω` is algebraically closed of characteristic
+/-- Kummer theory. Assume `NumberFields.IsLocalGalois Γ k A`: `Ω` is algebraically closed of characteristic
 0, `Γ` is the Galois group of `Ω` over `k` and stabilises the valuation subring `A`, and
-`O = New.valRingBelow k A = A ∩ k` is a discrete valuation ring with finite residue field (`k` need
+`O = NumberFields.valRingBelow k A = A ∩ k` is a discrete valuation ring with finite residue field (`k` need
 not be complete). For `n ≠ 0`, let `c` be the number of continuous 1-cocycles `Γ → Ωˣ` killed by `n`
 (those with values in the `n`-th roots of unity). Then (a) `c > 0`, which says that the group is
 finite, since `Nat.card` of an infinite type is `0`; (b) `c = n² · #(O / n O)`.
 
-It is proved from Hilbert 90, the multiplicativity of `New.cokerKerIndex` along
-`1 → kˣ → Ωˣ → Z¹ → 1`, and `New.cokerKerIndex_local_units` on `kˣ`, not from Tate's local Euler
+It is proved from Hilbert 90, the multiplicativity of `ClassField.cokerKerIndex` along
+`1 → kˣ → Ωˣ → Z¹ → 1`, and `ClassField.cokerKerIndex_local_units` on `kˣ`, not from Tate's local Euler
 characteristic formula; it is a variant of Kummer theory; it counts 1-cocycles rather than
 cohomology classes with values in the n-th roots of unity. -/
 lemma card_kummer_cocycles [hLocal : IsLocalGalois Γ k A] (n : ℕ) [NeZero n] :
@@ -328,15 +333,15 @@ lemma card_kummer_cocycles [hLocal : IsLocalGalois Γ k A] (n : ℕ) [NeZero n] 
   qify
   grind
 
-/-- Let `k` be a local field with absolute Galois group `Γ` (`New.IsLocalGalois Γ k A`) and let
+/-- Let `k` be a local field with absolute Galois group `Γ` (`NumberFields.IsLocalGalois Γ k A`) and let
 `n ≠ 0`. The continuous 1-cocycles `Γ → Ωˣ` killed by `n` form a finite group. -/
 lemma finite_ker_natCast_Z1_unitsModule [IsLocalGalois Γ k A] (n : ℕ) [NeZero n] :
     Finite (n : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker :=
   Nat.finite_of_card_ne_zero (card_kummer_cocycles n).left.ne'
 
-/-- Assume `New.IsLocalGalois Γ k A`: `Ω` is algebraically closed of characteristic 0, `Γ` is the
+/-- Assume `NumberFields.IsLocalGalois Γ k A`: `Ω` is algebraically closed of characteristic 0, `Γ` is the
 Galois group of `Ω` over `k` and stabilises the valuation subring `A`, and
-`O = New.valRingBelow k A = A ∩ k` is a discrete valuation ring with finite residue field (`k` need
+`O = NumberFields.valRingBelow k A = A ∩ k` is a discrete valuation ring with finite residue field (`k` need
 not be complete). Then for `n ≠ 0`, the number of continuous 1-cocycles `Γ → Ωˣ` killed by `n` is
 `n² · #(O / n O)`. -/
 lemma card_ker_natCast_Z1_unitsModule [IsLocalGalois Γ k A] (n : ℕ) [NeZero n] :
@@ -344,7 +349,7 @@ lemma card_ker_natCast_Z1_unitsModule [IsLocalGalois Γ k A] (n : ℕ) [NeZero n
       n ^ 2 * Nat.card (valRingBelow k A ⧸ span {(n : valRingBelow k A)}) :=
   (card_kummer_cocycles n).right
 
-/-- If `k` is a local field with absolute Galois group `Γ` (`New.IsLocalGalois Γ k A`), then for
+/-- If `k` is a local field with absolute Galois group `Γ` (`NumberFields.IsLocalGalois Γ k A`), then for
 every finite discrete `Γ`-module `M` over a commutative ring `R`, the module `Z¹(Γ, M)` of
 continuous 1-cocycles is finite.
 
@@ -390,6 +395,8 @@ lemma finite_Z1 [IsLocalGalois Γ k A] ⦃R : Type⦄ [CommRing R] (M : Discrete
   have h_rep : y.val (g : Γ ⧸ U.1).out = z.val (g : Γ ⧸ U.1).out := congrFun h_out_eq g
   simpa [hz_mul y, hz_mul z, hu, h_res] using h_rep
 
-end New.IsLocalGalois
+end NumberFields.IsLocalGalois
+namespace ClassField
+end ClassField
 
 end LocalFiniteness

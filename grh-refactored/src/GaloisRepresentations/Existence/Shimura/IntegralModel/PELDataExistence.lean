@@ -6,11 +6,11 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.Model
 /-!
 # Existence of PEL data at levels good at all safe places, with the form ξ and a Lagrangian
 
-PEL data (`New.PEL`) are the arithmetic input of the moduli problem; this file constructs them.
+PEL data (`Existence.PEL`) are the arithmetic input of the moduli problem; this file constructs them.
 
-* `New.Variety.exists_lagrangian`: an isotropic set lies in a self-annihilating subgroup.
-* `New.Variety.IsSafeGoodPEL`: PEL data of given rank, level and `β`, good at all safe places.
-* `New.Variety.exists_pel`: PEL data of any nonzero rank at every nonzero level divisible by some
+* `Existence.Variety.exists_lagrangian`: an isotropic set lies in a self-annihilating subgroup.
+* `Existence.Variety.IsSafeGoodPEL`: PEL data of given rank, level and `β`, good at all safe places.
+* `Existence.Variety.exists_pel`: PEL data of any nonzero rank at every nonzero level divisible by some
   `N` that lies in none of the places of a given finite set `B`, good at all safe places.
 
 Conventions: `CMBase E` is a CM type `Φ` together with a base place `v₀`; `Φ v` is the embedding the
@@ -19,8 +19,8 @@ CM type picks at `v`, `ψf` the standard character of the finite adeles, `xiForm
 `AdelicTorsion E (Fin n)`, whose kernel is the vectors with entries in `Ô E`.
 
 Notions from other files:
-* `New.HasPrimitiveRoot5040`: `E` contains a primitive root of unity of order `7! = 5040`.
-* `New.Variety.IsSafe 𝔑 w` (for `ℚ(√−d)` in `E`): the place u of ℚ(√−d) below w contains some
+* `NumberFields.HasPrimitiveRoot5040`: `E` contains a primitive root of unity of order `7! = 5040`.
+* `Existence.Variety.IsSafe 𝔑 w` (for `ℚ(√−d)` in `E`): the place u of ℚ(√−d) below w contains some
   (1 + √−d)/2 − b, b ∈ ℤ, that is coprime to its conjugate, and 𝔑 lies neither in w nor in any place
   above ū.
 
@@ -29,9 +29,12 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.IntegralModel.TowerExistence` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open NumberField InfinitePlace FractionalIdeal Algebra Ideal Nat ThetaNull AddSubgroup QuadField
   Quotient
@@ -56,7 +59,7 @@ lemma exists_lagrangian {V G : Type*} [AddCommGroup V] [CommGroup G] (e : V → 
 
 open Filter Fin Finset in
 /-- For every integer `c` of the CM field `E`, all large enough natural numbers `r` admit a padding
-of `c` (`New.Variety.HasPadding E r c`). A padding is a choice of `r - 3` integers `aₗ` of `E` that
+of `c` (`Existence.Variety.HasPadding E r c`). A padding is a choice of `r - 3` integers `aₗ` of `E` that
 span `𝓞 E` over `ℤ` and satisfy `r = c̄ c + 3 + ∑ₗ āₗ aₗ` in `𝓞 E`, where the bar is complex
 conjugation. -/
 lemma eventually_hasPadding {E : Type} [Field E] [NumberField E] [IsCMField E] (c : 𝓞 E) :
@@ -200,7 +203,7 @@ private lemma mapRingHom_algebraMap_eq {d : ℕ} {E : Type} [Field E] [NumberFie
   rfl
 
 /-- PEL data with `β = (1 + √-d) / 2` are good at a place `w` that is safe for their level
-(`New.Variety.IsSafe`) and contains neither `D.paddedNorm` nor the order of `D.dualTorsion`. -/
+(`Existence.Variety.IsSafe`) and contains neither `D.paddedNorm` nor the order of `D.dualTorsion`. -/
 lemma pel_good_of_safe {d : ℕ} {E : Type} [Field E] [CMBase E]
     [HasQuadSubfield d E] [HasPrimitiveRoot5040 E] (D : PEL E)
     (hβ : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (betaK d)) {w : FinPlace E}
@@ -350,8 +353,8 @@ private lemma natCast_notMem_of_coprime {E : Type} [Field E] [NumberField E] {s 
     (N : 𝓞 E) ∉ w.asIdeal :=
   w.isPrime.notMem_of_isCoprime_of_mem (h_coprime.of_dvd_left h_dvd).cast w.asIdeal.absNorm_mem
 /-- PEL data `D` as `exists_pel` supplies them at the level `𝔑`: rank `n`, level `𝔑`,
-`β = (1 + √-d) / 2`, and good reduction (`New.PEL.IsGoodAt`) at every place `w` that is safe for
-`𝔑` (`New.Variety.IsSafe 𝔑 w`). -/
+`β = (1 + √-d) / 2`, and good reduction (`Existence.PEL.IsGoodAt`) at every place `w` that is safe for
+`𝔑` (`Existence.Variety.IsSafe 𝔑 w`). -/
 structure IsSafeGoodPEL (d n : ℕ) {E : Type} [Field E] [CMBase E]
     [HasQuadSubfield d E] (𝔑 : 𝓞 E) (D : PEL E) : Prop where
   /-- The data have rank `n`. -/
@@ -473,4 +476,4 @@ lemma exists_pel (n : ℕ) {d : ℕ} {E : Type} [Field E] [NumberField E] [IsCMF
   obtain ⟨Ψ, hΨ_base, hΨ_restrict⟩ := exists_cmBase_restrict_ne (d := d) σ
   exact ⟨Ψ, ⟨hΨ_base, hΨ_restrict⟩, exists_forall_dvd_exists_isSafeGoodPEL n hΨ_restrict B⟩
 
-end New.Variety
+end Existence.Variety

@@ -45,6 +45,8 @@ The only finite denominator in the coefficient estimate is a power of the residu
 
 /-! ## Scaling factors and the evaluation of a pair of edges -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

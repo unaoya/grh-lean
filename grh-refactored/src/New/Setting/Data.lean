@@ -8,7 +8,7 @@ public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 /-!
 # Admissible data
 
-Fix parameters `P : New.Parameters`. The data `D : New.Data P` are the objects that grow with the
+Fix parameters `P : CyclotomicTower.Parameters`. The data `D : New.Data P` are the objects that grow with the
 length `x` of the prime sum: scales, ranks, the field `E`, the `a`-places and `b`-places, weights,
 three primes, and numbers read off from them.
 
@@ -24,21 +24,23 @@ Letters used in comments, and the names in the code:
 
 ## Main definitions and results
 
-* `New.Data`: the data; `New.Parameters.IsSparse` is the condition on the `b`-places. The scales and
+* `New.Data`: the data; `CyclotomicTower.Parameters.IsSparse` is the condition on the `b`-places. The scales and
   ranks are asked to lie in ranges only. The data with the exact values are
-  `New.Parameters.IsAdmissibleData`; they are admissible for large `x`
+  `CyclotomicTower.Parameters.IsAdmissibleData`; they are admissible for large `x`
   (`New.eventually_exists_data_of_isAdmissibleData`). Sizes are compared in the files `Magnitudes`
   and `ScaleAndTowerBounds`.
 
 Notions from other files:
-* `New.Parameters`: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with
+* `CyclotomicTower.Parameters`: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with
   `d ≡ q₀/2 - 1 mod q₀`; they determine the field `P.K = ℚ(√-d)`.
-* `New.towerDeg s`: the number `3 l₀ 2 ^ s`, where `l₀ = New.l₀ s` is, for `s ≥ 1`, the least power
+* `CyclotomicTower.towerDeg s`: the number `3 l₀ 2 ^ s`, where `l₀ = CyclotomicTower.l₀ s` is, for `s ≥ 1`, the least power
   of `3` above `27 s`. The modulus `P.q₁ s` is `q₀ * towerDeg s`.
 * `P.E s`, `P.Φ s`: the field `E = K(ζ)`, with `ζ` a primitive `q₁`-th root of unity, and its
   infinite places, which form a group isomorphic to `(ℤ/q₁)ˣ`.
 * `P.q₂ s`: the number `(q₀ d) ^ (s + 6)`.
 -/
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -51,7 +53,7 @@ open Real (exp log)
 `P.vacuumBoundConst` in the bound for the conjugates of the integral vacuum, `2 d + 6`, `q₀`, the
 absolute value of `chowlaSelbergConst d = γ - Re L'/L(1, χ_K)`, and `∑_w |log ‖Φ'(w)‖|`, where `w`
 runs over the complex roots of the cyclotomic polynomial `Φ` of order `q₀`. -/
-def New.Parameters.constantBound (P : Parameters) : ℝ :=
+def CyclotomicTower.Parameters.constantBound (P : Parameters) : ℝ :=
   P.vacuumBoundConst + (2 * P.d + 6) + (P.q₀ + |chowlaSelbergConst P.d| +
     ∑ w ∈ primitiveRoots P.q₀ ℂ, |log ‖(Polynomial.cyclotomic P.q₀ ℂ).derivative.eval w‖|)
 
@@ -59,7 +61,7 @@ def New.Parameters.constantBound (P : Parameters) : ℝ :=
 the primes up to `L` if for all primes `ℓ ≤ L` and integers `0 < i < j < l₀ s` there are no places
 `σ, τ, ρ` in `T`, distinct or not, with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j` modulo the part of
 `q₁` prime to `ℓ`. The two signs are independent. -/
-def New.Parameters.IsSparse (P : Parameters) (s L : ℕ) (T : Finset (P.Φ s)) : Prop :=
+def CyclotomicTower.Parameters.IsSparse (P : Parameters) (s L : ℕ) (T : Finset (P.Φ s)) : Prop :=
   ∀ ℓ : ℕ, ℓ.Prime → ℓ ≤ L → ∀ i j : ℕ, 0 < i → i < j → j < l₀ s →
     let φ : P.Φ s →* (ZMod (ordCompl[ℓ] (P.q₁ s)))ˣ := P.placeClass (Nat.ordCompl_dvd (P.q₁ s) ℓ)
     ¬∃ σ ∈ T, ∃ τ ∈ T, ∃ ρ ∈ T, ∃ ε ε' : ℤˣ,
@@ -68,7 +70,7 @@ def New.Parameters.IsSparse (P : Parameters) (s L : ℕ) (T : Finset (P.Φ s)) :
 /-- The logarithm of `N₋ = κ̄ ^ m (M rd_E / 2π) ^ (m - 1) b ^ (-15 / 2)`, the lower end of the
 range for the level. Here `κ̄` is the geometric mean of the weights `κ τ` over the infinite
 places `τ` of `E = P.E s`, `rd_E` is the root discriminant of `E`, and `logB = log b`. -/
-def New.Parameters.logLevelMin (P : Parameters) (s m : ℕ) (κ : P.Φ s → ℕ) (M : ℕ) (logB : ℝ) : ℝ :=
+def CyclotomicTower.Parameters.logLevelMin (P : Parameters) (s m : ℕ) (κ : P.Φ s → ℕ) (M : ℕ) (logB : ℝ) : ℝ :=
   m * ((∑ τ : P.Φ s, log (κ τ)) / Core.numInfPlaces (P.E s)) +
     (m - 1) * log (M * rootDiscr (P.E s) / (2 * Real.pi)) - 15 / 2 * logB
 
@@ -163,7 +165,7 @@ structure New.Data (P : Parameters) where
   N_prime : N.Prime
   /-- `N ≡ 1` modulo `q₂²`. -/
   N_modEq_one_q₂_sq : N ≡ 1 [MOD P.q₂ towerExp ^ 2]
-  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `New.Parameters.logLevelMin`. -/
+  /-- `log N₋ ≤ log N ≤ log N₋ + √(log b)`, with `N₋` as in `CyclotomicTower.Parameters.logLevelMin`. -/
   log_N_mem : log N ∈ Icc (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB)
     (P.logLevelMin towerExp m weight (levelPrime 0 * levelPrime 1) logB + √logB)
   /-- An integer `π_N` of `E` whose product with its complex conjugate is `N`. -/
@@ -191,7 +193,7 @@ abbrev b : ℝ := exp D.logB
 protected abbrev Φ : Type := InfinitePlace D.E
 
 /-- The order `q₁ = 3 l₀ m ^ 22 q₀` of the root of unity that generates `E` over `K`; here
-`l₀ = New.l₀ D.towerExp` and `m ^ 22 = 2 ^ D.towerExp`. -/
+`l₀ = CyclotomicTower.l₀ D.towerExp` and `m ^ 22 = 2 ^ D.towerExp`. -/
 abbrev q₁ : ℕ := P.q₁ D.towerExp
 
 /-- The number `f` of infinite places of `E`. -/

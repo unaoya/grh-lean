@@ -19,6 +19,8 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 # Main summands for the standard family of lifts
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -30,6 +32,7 @@ open PoincareMap
 open FiniteGL
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 section RowJumps
@@ -213,12 +216,14 @@ end New.Selmer
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The representation for a main pair is the rank-one twist of the trivial representation. -/
 noncomputable def New.Selmer.mainPairSummandRep {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
     (ι : PadicIso p) (pair : {pair : D.CriticalPair × D.LiftIndex // pair.1.IsMainPair pair.2}) :
     GalRep p D.E Unit :=
   mainSummandRep ι (pair.val.1.lValueData pair.prop.hasLiftRank (1 : D.Twist)).descentPair 1
 
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- A critical pair `(ν, z)` is a main pair for an index `1 ≤ j ≤ m` if `m < z ≤ r`, the tame part
 of `ν` is `D.chiMLocal ^ j`, and the weight `-c` of `ν` has `w + r - t ≤ c ≤ w` at each infinite
 place, for `w = D.liftWeight j`. Here `m` is the number of lifts, `r = D.r`, `t = D.t`, and

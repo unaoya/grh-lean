@@ -15,7 +15,7 @@ and their level, where M = p₀p₁ is the product of the primes p₀, p₁ of t
 
 * `GoodTwists.Selmer.isTameType_of_roots`: a class of polynomials containing those that vanish on a given
   multiset of at most N roots of unity of orders dividing p^a - 1, 1 ≤ a ≤ r, is
-  `New.Lift.IsTameType`.
+  `PadicHodge.Lift.IsTameType`.
 * `GoodTwists.Selmer.localLattice`: a lattice restricted to the decomposition group at a place above p.
 * `GoodTwists.Selmer.IsConjSelfDualOfLevel.hasJumps_localLattice`: a lattice in a conjugate self-dual
   representation of given level has the jumps of the representation at a place above p.
@@ -28,10 +28,10 @@ Notions from other files:
   exponent s of the data.
 * `New.Selmer.AbsGal`: The absolute Galois group of the field E of the data D: automorphisms of an
   algebraic closure of E fixing E.
-* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`.
+* `NumberFields.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`.
 * `GoodTwists.Selmer.IsConjSelfDualOfLevel`: R is conjugate self-dual, and at every place outside the level
   S or above p M it is of finite type, has the prescribed jumps, and is good away from M.
-* `New.Lift.InClass`: a lattice over O at a place above p is admissible along the supremum of a
+* `PadicHodge.Lift.InClass`: a lattice over O at a place above p is admissible along the supremum of a
   given filter and the filter near 1, has its jumps in given sets, and inertia elements are killed
   on its periods by given polynomials.
 
@@ -43,18 +43,33 @@ proof.
 See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Selmer
+end New.Selmer
+namespace Selmer.IsLatticeIn
+end Selmer.IsLatticeIn
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
-namespace New.Selmer.IsLatticeIn
-end New.Selmer.IsLatticeIn
+namespace New
+namespace Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
+end New.Selmer
+namespace Selmer.IsLatticeIn
+open New.Selmer
+end Selmer.IsLatticeIn
+namespace New.Selmer
+end Selmer
+end New
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 
 open Period Lift Polynomial GaloisRep Multiset minpoly Pi Filter Function
 
@@ -134,11 +149,12 @@ lemma latticeVectorMap_spec {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
         -- `-Subalgebra.coe_val` keeps `O.val.val` in the form in which `hB` states it
         simp [← hB, L, matrixRep, mul_assoc, -Subalgebra.coe_val]
 
-open New.Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R, that is, conjugate to R over ℚ̄_p. Then there is an injective map F
 from Oⁿ to ℚ̄_pⁿ that is semilinear for the inclusion `O.val.val` of O, sends the standard basis to
 a basis, and carries the action of u to that of R. -/
-lemma _root_.New.Selmer.IsLatticeIn.exists_equivariant_embedding {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
+lemma _root_.Selmer.IsLatticeIn.exists_equivariant_embedding {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
     (hu : IsLatticeIn R u) :
     ∃ (F : (n → ↑O) →ₗ[ℤ_[p]] (n → PadicAlgCl p))
       (b : Module.Basis n (PadicAlgCl p) (n → PadicAlgCl p)),
@@ -150,13 +166,14 @@ lemma _root_.New.Selmer.IsLatticeIn.exists_equivariant_embedding {u : Gal(Ω/E) 
   let b := (basisFun (PadicAlgCl p) n).map B.toLin.toLinearEquiv
   exact ⟨latticeVectorMap B, b, latticeVectorMap_spec B hB⟩
 
-open New.Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R over O, w a place of E above p, and 𝓕 a filter on the decomposition
 group at w that is coarser than `nearOne`, the filter of neighbourhoods of 1 pulled back from
 Gal(ℚ̄_p/ℚ_p). A representation on T is admissible along 𝓕 if the elements of B_max ⊗ T fixed by
 𝓕-almost all group elements span it over B_max. If R at w is admissible along 𝓕, then so is u at
 w. -/
-lemma _root_.New.Selmer.IsLatticeIn.isAdmissible_localLattice {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
+lemma _root_.Selmer.IsLatticeIn.isAdmissible_localLattice {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
     (hu : IsLatticeIn R u) {w : placesDividing E p}
     {𝓕 : Filter (decompGroup (Gal(Ω/E)) (placeOver w.val))}
     (h_le : nearOne (decompGroup (Gal(Ω/E)) (placeOver w.val)) ≤ 𝓕)
@@ -167,14 +184,15 @@ lemma _root_.New.Selmer.IsLatticeIn.isAdmissible_localLattice {u : Gal(Ω/E) →
   exact .of_jointly_injective h_le (fun _ : Unit ↦ h_adm) (fun _ ↦ F)
     (fun _ ↦ .of_forall fun s ↦ F_mulVec s) fun x hx ↦ F_inj x (hx ())
 
-open New.Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open Selmer.IsLatticeIn in
 /-- Let u be a lattice in R over O and w a place of E above p. Let (s, m) be a Weil pair: s, in the
 decomposition group at w, acts on the residue field of ℚ̄_p as x ↦ x^(1/p^m). A polynomial kills (s,
 m) on a representation ρ on T (`IsKilledBy`) if ρ is potentially crystalline and the polynomial
 vanishes at the B_max-linear operator on B_max ⊗ T that extends φ^m s ⊗ ρ(s), with φ the Frobenius,
 from the elements fixed by all g near 1. If the polynomial Q over O, read in ℚ̄_p, kills (s, m) on R
 at w, then Q kills (s, m) on u at w. -/
-lemma _root_.New.Selmer.IsLatticeIn.isKilledBy_localLattice {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
+lemma _root_.Selmer.IsLatticeIn.isKilledBy_localLattice {u : Gal(Ω/E) →* Matrix n n O} {R : GalRep p E n}
     (hu : IsLatticeIn R u) {w : placesDividing E p}
     {s : decompGroup (Gal(Ω/E)) (placeOver w.val)} {m : ℕ} {Q : O[X]}
     (hs : IsWeilPair (OverGp.toGp s : Gp p) m)
@@ -219,7 +237,7 @@ noncomputable def crystallinityFilter (ramifiedPlaces : Set (FinPlace E))
 
 /-- The place w is in `ramifiedPlaces`, and the polynomial Q over O kills
 the pair (s, 0) on every representation in the class 𝓡, restricted to the decomposition group at w
-(`New.Period.IsKilledBy`). -/
+(`PadicHodge.Period.IsKilledBy`). -/
 def KillsAboveM (ramifiedPlaces : Set (FinPlace E)) (𝓡 : GalRep p E n → Prop) (w : placesDividing E p)
     (s : decompGroup (Gal(Ω/E)) (placeOver w.val)) (Q : O[X]) : Prop :=
   w.val ∈ ramifiedPlaces ∧
@@ -269,7 +287,7 @@ lemma mem_jumpSetAt_iff_jump_ne_zero {τ : (E →+* ℂ) → Multiset ℤ}
 /-- Fix an isomorphism ℂ ≅ ℚ̄_p (`PadicIso p`), and specify a set `ramifiedPlaces`. Let R be
 a conjugate self-dual representation of level S with jumps τ that belongs to a class 𝓡 of
 representations, u a lattice in R over O, and w a place of E above p. Then u at w satisfies the
-three conditions of `New.Lift.InClass`.
+three conditions of `PadicHodge.Lift.InClass`.
 * It is potentially crystalline, and crystalline unless w is in `ramifiedPlaces`.
 * At each embedding γ of O in ℂ_p, its Hodge–Tate jumps lie in `jumpSetAt τ w γ`: the set of members
   of the multiset τ at the complex embedding `complexEmbeddingAt w g`, for a chosen g in
@@ -301,7 +319,7 @@ lemma IsConjSelfDualOfLevel.inClass_localLattice {τ : (E →+* ℂ) → Multise
 /-- Let R be a conjugate self-dual representation of level S with jumps τ that belongs to a class 𝓡
 of representations, u a lattice in R over O and w a place of E above p. Then for each g in
 Gal(ℚ̄_p/ℚ_p) the Hodge–Tate jumps of u at w, at the embedding x ↦ g(x) of O, are the value of τ at
-`complexEmbeddingAt w g`. Also u at w satisfies `New.Lift.InClass`: it is potentially crystalline,
+`complexEmbeddingAt w g`. Also u at w satisfies `PadicHodge.Lift.InClass`: it is potentially crystalline,
 and crystalline unless w is in `ramifiedPlaces`; its jumps lie in the sets
 `jumpSetAt τ w` of members of τ; and if w is in `ramifiedPlaces`, a polynomial over O that kills an
 inertia element on every member of 𝓡 kills it on u. -/

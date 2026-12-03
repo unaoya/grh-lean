@@ -10,7 +10,7 @@ public import AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence
 
 This file studies theta lifts between spaces of automorphic forms on unitary groups. Over the reals,
 `Ω` assigns operators on a Fock space to the points of a pair of real unitary groups, and `e`, `e'`
-are kernels on the two groups; the forms of parameter `l` are those of type `New.typeKernel l s`. A
+are kernels on the two groups; the forms of parameter `l` are those of type `AutomorphicForm.typeKernel l s`. A
 half edge relates `e` to `e'` through a Fock vector `Φ` and its lifts; an edge does so in both
 directions. Edges together with finite data give arrows, data for which the global lift sends forms
 to forms. The lift is equivariant under the finite points. The transposed lift is the lift for the
@@ -18,33 +18,33 @@ swapped kernel, and the descent `y' ↦ conj (transposed lift of conj y')` is th
 
 ## Main definitions and results
 
-* `New.isJointHighest_prod_det_pow_staircaseWeight`: a product of powers of nested minors, one nest
+* `ThetaLift.isJointHighest_prod_det_pow_staircaseWeight`: a product of powers of nested minors, one nest
   for each sign, is nonzero, harmonic for both groups, and a highest weight vector for the rows and
   for the columns.
-* `New.ParamsCorrespond`, `New.jointHarmonic`: parameters `l`, `l'` that correspond at every
-  infinite place, and a chosen product of joint harmonics (`New.IsJointHarmonic`) for them.
-* `New.IsHalfEdge`, `New.IsEdge`: `e` is a cusp kernel, and the integral of `⟨Φ, Ω (x, 1) Φ⟩`
+* `ThetaLift.ParamsCorrespond`, `ThetaLift.jointHarmonic`: parameters `l`, `l'` that correspond at every
+  infinite place, and a chosen product of joint harmonics (`Weil.IsJointHarmonic`) for them.
+* `ThetaLift.IsHalfEdge`, `ThetaLift.IsEdge`: `e` is a cusp kernel, and the integral of `⟨Φ, Ω (x, 1) Φ⟩`
   against `conj e` is not zero. The lift with `Φ` of a form of type `e` is a form of type `e'` once
   it has a level. The lift with each polynomial Fock vector is a real convolution of it. An edge has
   this both ways.
-* `New.ParamsCorrespond.isEdge_jointHarmonic`: for corresponding parameters the chosen product is
+* `ThetaLift.ParamsCorrespond.isEdge_jointHarmonic`: for corresponding parameters the chosen product is
   an edge for the real Weil representation.
-* `New.formLift`, `New.IsArrow`: the lift on forms, and the data φ for which it sends forms of type
+* `ThetaLift.formLift`, `ThetaLift.IsArrow`: the lift on forms, and the data φ for which it sends forms of type
   e to forms of type e'.
-* `New.IsEdge.isArrow`, `New.IsEdge.isForm_star_lift_swap`: an edge tensored with any finite datum
+* `ThetaLift.IsEdge.isArrow`, `ThetaLift.IsEdge.isForm_star_lift_swap`: an edge tensored with any finite datum
   gives arrows in both directions, and the descent sends forms of type e' to forms of type e.
 
 Notions from other files:
-* `New.Space`, `New.Space.lift`: a hermitian space with a point, given by a matrix J over E and x in
+* `UnitaryGroups.Space`, `UnitaryGroups.Space.lift`: a hermitian space with a point, given by a matrix J over E and x in
   GL_n(𝔸) with xᴴJx equal to diag(s) at the infinite places and 1 at the finite places; the theta
   lift h ↦ ∫_{[S]} θ(ω(g, h)φ) y(g) dg of y with datum φ.
-* `New.Space.IsForm`, `New.typeKernel`: a form of type e is a bounded automorphic function that
-  right convolution (`New.realConv`) with e fixes; `typeKernel l s` is the product over the infinite
+* `UnitaryGroups.Space.IsForm`, `AutomorphicForm.typeKernel`: a form of type e is a bounded automorphic function that
+  right convolution (`AutomorphicForm.realConv`) with e fixes; `typeKernel l s` is the product over the infinite
   places of the kernels `dsKernel` with parameters l.
-* `New.Fock.fockSpace`, `New.Fock.polyVector`, `New.Fock.piTensor`: the Fock space on ℂ^ι with its
+* `Weil.Fock.fockSpace`, `Weil.Fock.polyVector`, `Weil.Fock.piTensor`: the Fock space on ℂ^ι with its
   L¹ norm, the vector (polynomial times Gaussian) of a polynomial, and the product of Fock vectors
   in separate variables.
-* `New.integratedRep`: for a representation π of U(diag ε) by bounded operators and a function f,
+* `DiscreteSeries.integratedRep`: for a representation π of U(diag ε) by bounded operators and a function f,
   the operator π(f) with π(f)x = ∫ f(g)π(g)x dg, when such a bounded operator exists.
 
 ## Relation to the literature
@@ -55,6 +55,11 @@ to carry forms fixed by one kernel to forms fixed by the other, in both directio
 duality. Source: J.-S. Li, Theta lifting for unitary representations with nonzero cohomology, Duke
 Math. J. 61 (1990); Howe, JAMS 2 (1989); A. Ichino, arXiv 2002.09148, Lemma 7.8.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.ThetaKernel
+end AutomorphicForm.ThetaKernel
 
 @[expose] public section
 
@@ -78,7 +83,7 @@ where `o c` is the place of `c` among the columns of its sign. The first term is
 the vacuum for the columns; it equals `γ + card n` if `s c = -1` and `γ` if `s c = 1`. The sum
 counts the minors of sign `s c` and size `j < card n` that contain the column `c`, those with
 `o c < j`. -/
-def New.staircaseWeight (n : Type) [Fintype n] {r : Type} (s : r → ℤˣ) (o : r → ℕ)
+def ThetaLift.staircaseWeight (n : Type) [Fintype n] {r : Type} (s : r → ℤˣ) (o : r → ℕ)
     (k : ℤˣ → ℕ → ℕ) (γ : ℤ) (c : r) : ℤ :=
   (FockDualPair.std (R := n) 1 s 0 γ).swap.vacuumWeight (s c) -
     s c * ∑ j ∈ Ioo (o c) (Fintype.card n), k (s c) j
@@ -87,7 +92,7 @@ def New.staircaseWeight (n : Type) [Fintype n] {r : Type} (s : r → ℤˣ) (o :
 is the sum of the `X (a, c)` over the rows `a` at place `i` in the decreasing order of `η • l'` and
 the columns `c` of sign `η` with `o c = j`. There is at most one such pair `(a, c)` if `l'` is
 injective and `o` is injective on the columns of sign `η`. -/
-def New.staircaseBlock {r n : Type} [Fintype r] [Fintype n] (s : r → ℤˣ) (o : r → ℕ) (l' : n → ℤ)
+def ThetaLift.staircaseBlock {r n : Type} [Fintype r] [Fintype n] (s : r → ℤˣ) (o : r → ℕ) (l' : n → ℤ)
     (η : ℤˣ) (p : ℕ) : Matrix (Fin p) (Fin p) (MvPolynomial (n × r) ℂ) :=
   Matrix.of fun i j : Fin p ↦ ∑ a : n, ∑ c : r,
     if decreasingPosition (η.val • l') a = i ∧ s c = η ∧ o c = j.val then .X (a, c) else 0
@@ -95,7 +100,7 @@ def New.staircaseBlock {r n : Type} [Fintype r] [Fintype n] (s : r → ℤˣ) (o
 /-- Counting layers. For each sign `η` and size `p < N` take `k η p` layers, with places
 `0, …, p - 1`. The layers of sign `η` that have the place `m η` are those of size `p > m η`. So the
 sum of a weight `w η` over all such layers is the sum of `w η` times their number. -/
-theorem New.sum_sigma_filter_eq_sum_mul_sum_Ioo (N : ℕ) (k : ℤˣ → ℕ → ℕ) (m : ℤˣ → ℕ) (w : ℤˣ → ℤ) :
+theorem ThetaLift.sum_sigma_filter_eq_sum_mul_sum_Ioo (N : ℕ) (k : ℤˣ → ℕ → ℕ) (m : ℤˣ → ℕ) (w : ℤˣ → ℤ) :
     ∑ t : (Σ η : ℤˣ, Σ p : Fin N, Fin (k η p)), ∑ i : Fin t.2.1 with m t.1 = i.val, w t.1 =
       ∑ η : ℤˣ, w η * ∑ j ∈ Ioo (m η) N, k η j := by
   have h_card (a p : ℕ) : #{i : Fin p | a = i.val} = if a < p then 1 else 0 := by
@@ -107,7 +112,7 @@ theorem New.sum_sigma_filter_eq_sum_mul_sum_Ioo (N : ℕ) (k : ℤˣ → ℕ →
 
 /-- For injective `l`, number the columns `c` of sign `η` by decreasing `η * l c`: the number `o c`
 of columns of the same sign that come before `c` is a bijection onto an initial segment of `ℕ`. -/
-theorem New.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] [DecidableEq r] {s : r → ℤˣ}
+theorem ThetaLift.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] [DecidableEq r] {s : r → ℤˣ}
     {l : r → ℤ} (hl : Injective l) {o : r → ℕ}
     (ho : ∀ c : r, o c = #{d : r | s d = s c ∧ s c * l c < s c * l d}) (η : ℤˣ) :
     ∃ f : {c : r // s c = η} ≃ Fin (card {c : r // s c = η}),
@@ -120,7 +125,7 @@ theorem New.exists_equiv_fin_eq_card_filter_lt {r : Type} [Fintype r] [Decidable
 
 /-- For injective `l` and a sign `η`, the position of a row in the decreasing order of `η • l` is a
 bijection onto `Fin (card n)`, and the position for `-η` is the reversed one. -/
-theorem New.exists_equiv_decreasingPosition_smul {n : Type} [Fintype n] [DecidableEq n] {l : n → ℤ}
+theorem ThetaLift.exists_equiv_decreasingPosition_smul {n : Type} [Fintype n] [DecidableEq n] {l : n → ℤ}
     (hl : Injective l) (η : ℤˣ) :
     ∃ u : n ≃ Fin (Fintype.card n), ∀ a : n,
       decreasingPosition (η.val • l) a = u a ∧ decreasingPosition ((-η).val • l) a = (u a).rev := by
@@ -131,7 +136,7 @@ theorem New.exists_equiv_decreasingPosition_smul {n : Type} [Fintype n] [Decidab
 /-- Layers of opposite signs share no row. Let `x η` be the place of a row among `N` places in the
 order of sign `η`, the order for `-η` being the reverse. Assume that `k 1 i = 0` or `k (-1) j = 0`
 whenever `N < i + j`. If `k η p ≠ 0`, `k μ q ≠ 0`, `x η < p` and `x μ < q`, then `η = μ`. -/
-theorem New.sign_eq_of_ne_zero_of_lt {N : ℕ} {k : ℤˣ → ℕ → ℕ}
+theorem ThetaLift.sign_eq_of_ne_zero_of_lt {N : ℕ} {k : ℤˣ → ℕ → ℕ}
     (hk_fit : ∀ i j : ℕ, N < i + j → k 1 i = 0 ∨ k (-1) j = 0) {x : ℤˣ → Fin N}
     (hx : ∀ η : ℤˣ, x (-η) = (x η).rev) {η μ : ℤˣ} {p q : ℕ} (hp : k η p ≠ 0) (hq : k μ q ≠ 0)
     (hxp : x η < p) (hxq : x μ < q) : η = μ := by
@@ -149,10 +154,10 @@ columns of sign `η` and `p < card n`, and that `k 1 i = 0` or `k (-1) j = 0` wh
 times the number of minors of sign `η` that contain the row `a`. `FockDualPair.std 1 s γ γ'` has
 rows `n`, columns `r` of signs `s`, and shifts `γ`, `γ' + card n`. `staircaseWeight` at `c` combines
 the column vacuum weight (`γ' + card n` if `s c = -1`, else `γ'`) with the count of minors of sign
-`s c` containing `c`. Then the product satisfies `New.FockDualPair.IsJointHighest`: it is nonzero,
+`s c` containing `c`. Then the product satisfies `Weil.FockDualPair.IsJointHighest`: it is nonzero,
 harmonic for both groups, highest of weight `ν` for the rows, ordered by `l'`, and highest of weight
-`New.staircaseWeight` for the columns, ordered by `-l`. -/
-theorem New.isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r] [DecidableEq r]
+`ThetaLift.staircaseWeight` for the columns, ordered by `-l`. -/
+theorem ThetaLift.isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r] [DecidableEq r]
     [Fintype n] [DecidableEq n] {s : r → ℤˣ} {γ γ' : ℤ} {ν : n → ℤ} {l : r → ℤ} {l' : n → ℤ}
     (hl : Injective l) (hl' : Injective l') {o : r → ℕ}
     (ho : ∀ c : r, o c = #{d : r | s d = s c ∧ s c * l c < s c * l d}) (k : ℤˣ → ℕ → ℕ)
@@ -231,12 +236,12 @@ theorem New.isJointHighest_prod_det_pow_staircaseWeight {r n : Type} [Fintype r]
 
 end Staircase
 
-namespace New
+namespace ThetaLift
 
 /-!
 ## Edges: archimedean data for theta lifts
 
-* `New.isHalfEdge_of_oscillatorPair`: a tensor product of joint harmonics for oscillator pairs is a
+* `ThetaLift.isHalfEdge_of_oscillatorPair`: a tensor product of joint harmonics for oscillator pairs is a
   half edge.
 -/
 
@@ -261,7 +266,7 @@ abbrev negIf {α : Type*} [Neg α] (d : Bool) (l : α) : α := match d with
   | false => l
 
 /-- The doubled parameters l for the signs s : n → ℤˣ and l' for the signs t : n' → ℤˣ correspond:
-at each infinite place w they satisfy the block rule (`New.IsBlockRule`) for the weights γ w and γ'
+at each infinite place w they satisfy the block rule (`Weil.IsBlockRule`) for the weights γ w and γ'
 w. -/
 def ParamsCorrespond (s : n → ℤˣ) (t : n' → ℤˣ) : Prop :=
   ∀ w : InfinitePlace E, IsBlockRule (γ w) (γ' w) (toHCParam s (l w)) (toHCParam t (l' w))
@@ -290,7 +295,7 @@ section
 omit [DecidableEq n] [DecidableEq n']
 
 /-- If the parameters `l` (signs `s`) and `l'` (signs `t`) correspond for the weights `γ`, `γ'`,
-then `l' w` and `-l w` match (`New.IsMatch`) for the standard dual pair data at each place `w`. -/
+then `l' w` and `-l w` match (`Weil.IsMatch`) for the standard dual pair data at each place `w`. -/
 theorem ParamsCorrespond.isMatch (h_corr : ParamsCorrespond γ γ' l l' s t) (w : InfinitePlace E) :
     IsMatch (.std t s (γ w) (-γ' w)) (l' w) (-l w) := isBlockRule_iff_isMatch.1 (h_corr w)
 
@@ -307,9 +312,9 @@ theorem ParamsCorrespond.neg (h_corr : ParamsCorrespond γ γ' l l' s t) :
 end
 
 /-- Let `w` be an infinite place of `E`. Suppose the doubled parameters `l' w` and `-l w` match
-(`New.IsMatch`) for the standard dual pair datum `.std t s (γ w) (-γ' w)`, which has rows with signs
+(`Weil.IsMatch`) for the standard dual pair datum `.std t s (γ w) (-γ' w)`, which has rows with signs
 `t`, columns with signs `s`, and weights `γ w` and `-γ' w`. Then the chosen polynomial
-`jointHarmonicAt γ γ' l l' s t w` is a joint harmonic for this datum (`New.IsJointHarmonic`): it is
+`jointHarmonicAt γ γ' l l' s t w` is a joint harmonic for this datum (`Weil.IsJointHarmonic`): it is
 nonzero, highest for the row and column actions with the weights of the two lowest `K`-types, and
 termwise harmonic for the datum and for its swap. -/
 theorem isJointHarmonic_jointHarmonicAt {w : InfinitePlace E}
@@ -337,9 +342,10 @@ theorem ParamsCorrespond.prod_eq_smul_jointHarmonic (h_corr : ParamsCorrespond �
   choose c hc using h_local
   exact ⟨∏ w, c w, by simp [jointHarmonic, hc, map_smul, Finset.prod_smul]⟩
 
+open AutomorphicForm.ThetaKernel in
 /-- The real points of the two groups act through `Ω` on the real vector `v` of a datum
 `V.integrated v f` and leave its finite part `f` alone. -/
-def ThetaKernel.HasRealPart {V : Space E ι η} {S : Space E n s} {T : Space E n' t}
+def _root_.AutomorphicForm.ThetaKernel.HasRealPart {V : Space E ι η} {S : Space E n s} {T : Space E n' t}
     (Θ : ThetaKernel (𝒮 V) S T)
     (Ω : GInf E s × GInf E t → fockSpace (realSigns E η) →L[ℂ] fockSpace (realSigns E η)) : Prop :=
   ∀ (x : GInf E s) (y : GInf E t) (v : fockSpace (realSigns E η)) (f : 𝒮 V),
@@ -698,7 +704,7 @@ end Oscillator
 `-l w`: a nonzero polynomial in variables indexed by `n' × n`, harmonic for both groups and, for
 each group, highest of the weight of its lowest `K`-type. Then the Fock vector of the product of the
 `Φ w`, each in the variables of `w`, is an edge for `realPairWeil γ γ'` from `typeKernel l s` to
-`typeKernel l' t`. This means it is a half edge (`New.IsHalfEdge`, requiring in particular that the
+`typeKernel l' t`. This means it is a half edge (`ThetaLift.IsHalfEdge`, requiring in particular that the
 integral of `⟨Φ, Ω (x, 1) Φ⟩` against `conj e / e 1` be nonzero) for these kernels, and also, with
 the two groups exchanged, for their conjugates. -/
 theorem isEdge_of_isJointHarmonic {Φ : InfinitePlace E → MvPolynomial (n' × n) ℂ}
@@ -752,10 +758,10 @@ end Edge
 ## Arrows: the theta lift on forms, equivariance and adjoints
 
 The theta lift as a linear map between spaces of forms. A theta kernel K for spaces S and T
-(`New.ThetaKernel`) consists of a representation ω of the pair of their adelic unitary groups and a
-functional θ, and `New.Space.lift` integrates a function on the first group against the kernel
-θ(ω(g, h)φ). `New.Space.Form S e` is the space of forms of type e on S (`New.Space.IsForm`), and
-`New.ThetaKernel.swap` exchanges the two groups, so that its lifts are the transposed lifts.
+(`AutomorphicForm.ThetaKernel`) consists of a representation ω of the pair of their adelic unitary groups and a
+functional θ, and `UnitaryGroups.Space.lift` integrates a function on the first group against the kernel
+θ(ω(g, h)φ). `UnitaryGroups.Space.Form S e` is the space of forms of type e on S (`UnitaryGroups.Space.IsForm`), and
+`AutomorphicForm.ThetaKernel.swap` exchanges the two groups, so that its lifts are the transposed lifts.
 -/
 
 section Arrow
@@ -769,7 +775,7 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Finty
   (e' : GInf E t → ℂ) {φ φ' : X}
 
 /-- A chosen bilinear map (φ, y) ↦ L_φ y from data and forms of type e on S to forms of type e' on T
-that agrees with the theta lift `New.Space.lift` whenever y is of rapid decay and its lift is such a
+that agrees with the theta lift `UnitaryGroups.Space.lift` whenever y is of rapid decay and its lift is such a
 form. It is built from left inverses of the inclusions of these spaces of functions. -/
 def formLift : X →ₗ[ℂ] S.Form e →ₗ[ℂ] T.Form e' :=
   (K.liftBilin.compl₂ (S.RapidAutomorphicForm.toSubmodule.subtype.leftInverse ∘ₗ
@@ -963,7 +969,7 @@ lemma IsEdge.petersson_lift_eq_mul_of_convolvers [WeilData E] {γ γ' : Infinite
 namespace IsArrow
 
 /-- If some datum φ is an arrow e → e', then for any datum φ' a form z of type e' whose underlying
-function is the lift of y by φ' is the value of `New.formLift` at φ' and y. -/
+function is the lift of y by φ' is the value of `ThetaLift.formLift` at φ' and y. -/
 lemma eq_formLift_of_coe_eq (hφ : IsArrow K e e' φ) {y : S.Form e} (z : T.Form e')
     (hz : z.val = lift K φ' y.val) : z = formLift K e e' φ' y := by
   -- Each of the two left inverses in `formLift` undoes the inclusion of its submodule: `y` is
@@ -1026,6 +1032,6 @@ end IsArrow
 
 end Arrow
 
-end New
+end ThetaLift
 
 end

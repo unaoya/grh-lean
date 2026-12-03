@@ -18,10 +18,10 @@ their value at the test point. Step 3 applies the reciprocity law of each Kummer
 place and the later ones.
 
 Throughout, p is a prime, Ω is the algebraic closure of ℚ, and E is a CM field embedded in Ω that
-contains a primitive 5040-th root of unity (`New.CMFieldWithRoot5040`); F is its maximal real
+contains a primitive 5040-th root of unity (`Selmer.CMFieldWithRoot5040`); F is its maximal real
 subfield, and `GoodTwists.Selmer.primeBelowPlus` w is the prime of F below a prime w of E.
-`New.cyclotomicChar` (written cyc) is the p-adic cyclotomic character; G_ν is the kernel of its
-reduction `New.cyclotomicCharMod` modulo p^ν, and `New.conjGal` is the conjugation of Galois
+`NumberFields.cyclotomicChar` (written cyc) is the p-adic cyclotomic character; G_ν is the kernel of its
+reduction `NumberFields.cyclotomicCharMod` modulo p^ν, and `ClassField.conjGal` is the conjugation of Galois
 elements by complex conjugation. The letter γ denotes a Galois element that separates the exponents;
 in `GoodTwists.Selmer.exists_isPrimeTriangle` it generates the Galois group modulo the kernel of cyc, and
 the triangle is stated for γ⁻¹.
@@ -31,7 +31,7 @@ the triangle is stated for γ⁻¹.
   Frobenius data in a prescribed set.
 
 Notions from other files:
-* `New.CoeffRing`: The coefficient rings: rings of integers of the finite Galois extensions of ℚ_p
+* `NumberFields.CoeffRing`: The coefficient rings: rings of integers of the finite Galois extensions of ℚ_p
   inside its algebraic closure.
 * `GoodTwists.Selmer.evenClasses`: The even classes: cocycles c in (O/p^ν)(−e), O a coefficient ring,
   unramified off p and a given set of places with their conjugates, with c(`conjGal` g) = c(g), that
@@ -49,10 +49,10 @@ Notions from other files:
   the places of x.
 * `GoodTwists.Selmer.IsPrimeTriangle`: Ordered places whose tame generators and Frobenius elements cut down
   the even classes one after another, up to given powers of p.
-* `New.mostFrobenii`: The filter of most Frobenii. A set X of data (w, A, σ) belongs to it if each
+* `NumberFields.mostFrobenii`: The filter of most Frobenii. A set X of data (w, A, σ) belongs to it if each
   nonempty open set of Galois elements has a nonempty open part U such that, for almost all w, X
   contains every datum with σ ∈ U.
-* `New.mostFrobeniiAt`: The filter of most Frobenii near g: the same filter, refined by the
+* `PadicHodge.mostFrobeniiAt`: The filter of most Frobenii near g: the same filter, refined by the
   condition that σ lies near g.
 
 ## Relation to the literature
@@ -73,13 +73,15 @@ algebras, 1995; Darmon–Diamond–Taylor, Fermat's Last Theorem (2.19), 1995; D
 reducible representations of rank 2, 2026.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
-open New Patching Function Finset Fintype Filter PadicInt WellFoundedLT OddPart
+open Patching Function Finset Fintype Filter PadicInt WellFoundedLT OddPart
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `u` be a unit of `ℤ_p` such that every `u ^ a - 1` with `0 < a < t` divides `p ^ h`, and
 let `t + 2 ≤ y`. If `n` divides `p ^ (3 * h)`, then `n` times the product of the `u ^ a - u ^ k`
 over the `k < t` other than a given `a < t` divides `p ^ (y * h)`. -/
@@ -105,7 +107,7 @@ lemma GoodTwists.Selmer.mul_prod_pow_sub_pow_dvd {p : ℕ} [ThePrime p] {t y h :
     _ = p ^ ((3 + (t - 1)) * h) := by simp [card_compl, pow_add, add_mul, pow_mul']
     _ ∣ p ^ (y * h) := pow_dvd_pow _ (Nat.mul_le_mul_right h (by grind [a.isLt]))
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- If `v j ∉ Submodule.span F (v '' Set.Iio j)` for every `j`, the family `v` is
 linearly independent. -/
 lemma GoodTwists.Selmer.linearIndependent_of_notMem_span_Iio {F V J : Type} [Field F] [AddCommGroup V]
@@ -118,7 +120,7 @@ lemma GoodTwists.Selmer.linearIndependent_of_notMem_span_Iio {F V J : Type} [Fie
     rw [coe_insert]
     exact ih.insert fun h ↦ hv j (Submodule.span_mono (Set.image_mono h_lt) h)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `ν > 0`, and let the maps `ψ i` from a group to `ℤ/p^ν` send products to sums. If their
 reductions modulo `p` are linearly independent, then together they take every family of values (by
 Nakayama's lemma). -/
@@ -159,7 +161,7 @@ lemma GoodTwists.Selmer.surjective_of_linearIndependent_cast {p ν : ℕ} [Fact 
     h_jacobson h_sup Submodule.mem_top
   exact ⟨a.toMul, ha⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `p` be a prime, `Ω` the algebraic closure of `ℚ`, and `E ⊆ Ω` a CM field with a primitive
 `5040`-th root of unity and at least four infinite places. Let `ν > 0`, and let `G_ν ≤ Gal(Ω/E)` be
 the subgroup that fixes the `p ^ ν`-th roots of unity. Let `x` be a finite family of split places
@@ -186,20 +188,20 @@ lemma GoodTwists.Selmer.exists_isKummerMap_notMem_span {p : ℕ} {E : Type} [The
     .span_of_finite _ (Set.finite_range v)
   exact h_dim.not_ge ((Submodule.finrank_mono h_le).trans (finrank_range_le_card v))
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- One conjugation step subtracts the contribution at exponent `a`. -/
 noncomputable def GoodTwists.Selmer.separatingConjugationStep {E : Type} [Field E] [Algebra E Ω]
     (m : ℕ) [NeZero m] (γ : Gal(Ω/E)) (a : ℕ) (b : Gal(Ω/E)) : Gal(Ω/E) :=
   let c := cyclotomicCharMod Ω m γ
   (γ * b * γ⁻¹) ^ (c⁻¹).val.val * b ^ (-c.val ^ a).val
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Apply the conjugation steps in the order given by the sorted list of exponents. -/
 noncomputable def GoodTwists.Selmer.separatingConjugation {E : Type} [Field E] [Algebra E Ω]
     (m : ℕ) [NeZero m] {t : ℕ} (γ g : Gal(Ω/E)) (s : Finset (Fin t)) : Gal(Ω/E) :=
   (s.sort (· ≤ ·)).foldr (fun a ↦ separatingConjugationStep (E := E) m γ a.val) g
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- The conjugation steps along a list of distinct exponents multiply a Kummer value of
 exponent `d` by one factor `c ^ d - c ^ a` for each entry `a`, where `c` is the
 cyclotomic character of `γ` modulo `p ^ ν`. -/
@@ -233,7 +235,7 @@ lemma GoodTwists.Selmer.separatingConjugation_foldr_spec {p : ℕ} {E : Type} [T
         _ = (∏ a' ∈ insert a l.toFinset, (c.val ^ d - c.val ^ a'.val)) * ψ g := by
             rw [(ih hl).2 hψ, prod_insert (by simpa using ha), mul_assoc]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Conjugation separates the exponents. Let `cyc` be `cyclotomicCharMod Ω (p ^ ν)`, with `Ω` the
 algebraic closure of `ℚ`, and let `G_ν` be its kernel. For a finite set `s` of exponents below `t`
 and `g ∈ G_ν` there is `g' ∈ G_ν` at which every map `ψ` of exponent `d` takes the value
@@ -249,7 +251,7 @@ lemma GoodTwists.Selmer.separatingConjugation_spec {p : ℕ} {E : Type} [ThePrim
   simpa only [separatingConjugation, Finset.sort_toFinset] using
     separatingConjugation_foldr_spec γ hg (s.sort (· ≤ ·)) (s.sort_nodup (· ≤ ·))
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Starting at a point where the other exponent-`e` maps vanish, the conjugations for
 the exponents different from `e` make every earlier map vanish. The new map's value is
 multiplied by the product of the cyclotomic differences. -/
@@ -272,7 +274,7 @@ private lemma GoodTwists.Selmer.separatingConjugation_compl_spec {p : ℕ} {E : 
   · exact mul_eq_zero_of_right _ (hg_zero i hi)
   · exact mul_eq_zero_of_left (prod_eq_zero (i := ty i) (by simpa using hi) (sub_self _)) _
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- The separating element for the auxiliary places. Let `ν > 0`, let `ψ i` be maps of exponent
 `ty i` and `ψ₀` a map of exponent `e`. Suppose the reductions modulo `p` (`reductionModL`) of the
 `ψ i` with `ty i = e` are linearly independent, and the reduction of `ψ₀` is not in their span. Then
@@ -310,7 +312,7 @@ lemma GoodTwists.Selmer.exists_separating_element {p : ℕ} {E : Type} [ThePrime
   exact ⟨separatingConjugation (E := E) (p ^ ν) γ g.val {e}ᶜ, hu, hu_zero, by
     rw [hu_value, hg₀, mul_one]⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `δ, g` have trivial cyclotomic character, let `u` fix `μ_{p^ν}`, and let `f`, with values in
 `ℤ/p^ν`, satisfy `f (a * b) = f a + f b` whenever `a` has trivial cyclotomic character and `b` fixes
 `μ_{p^ν}`. In its value at `δ ^ p ^ ν * (g * conjGal g * (u / conjGal u))` the first factor
@@ -339,7 +341,7 @@ lemma GoodTwists.Selmer.additive_apply_pow_mul_conj {p : ℕ} {E : Type} [ThePri
       ring
   simp [h_pow, h_div, CharP.cast_eq_zero]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `Ω` be the algebraic closure of `ℚ`, let `δ, g : Gal(Ω/E)` have trivial `p`-adic cyclotomic
 character `cyc`, and let `u` lie in the group `G_ν` that fixes `μ_{p^ν}`. Near
 `δ ^ p ^ ν * (g * conjGal g * (u / conjGal u))`, where `conjGal` is conjugation by complex
@@ -357,7 +359,7 @@ lemma GoodTwists.Selmer.HasKummerType.eventually_eq_two_mul {p : ℕ} {E : Type}
   rw [← h_val]
   exact hψ.isLocallyConstant.eventually_eq _
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `Ω` be the algebraic closure of `ℚ`, let `δ, g : Gal(Ω/E)` have trivial cyclotomic character
 and let `u` fix `μ_{p^ν}`; let `conjGal` be conjugation by complex conjugation. Near
 `δ ^ p ^ ν * (g * conjGal g * (u / conjGal u))` all even classes `c` of exponent `e` unramified off
@@ -395,7 +397,7 @@ lemma GoodTwists.Selmer.evenClasses_eventually_eq_two_nsmul {p : ℕ} {E : Type}
   have h_two : φ (c s) = φ (c g) + φ (c g) := by simpa [hc_even] using h_val
   rw [map_sub, h_two, map_nsmul, two_nsmul, sub_self]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Choice along a well-founded order: if, for every `f` whose values before `j` satisfy `P` with
 their predecessors, some value satisfies `P j` with the values of `f` before `j`, then some function
 satisfies `P` at every index with its values at the earlier ones. -/
@@ -412,7 +414,7 @@ lemma GoodTwists.Selmer.exists_forall_of_wellFoundedLT {J X : Type} [Preorder J]
     rw [show f j = Classical.epsilon (P j fun i : Set.Iio j ↦ f i) from fix_eq _ j]
     exact Classical.epsilon_spec (h_step f j ih)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- What is chosen at one index of the triangle: a split place of `E`, a map from `Gal(Ω/E)` to
 `ℤ/p^ν` (`Ω` is the algebraic closure of `ℚ`), and a finite set of primes of the real subfield that
 this place and the later ones have to avoid. -/
@@ -427,7 +429,7 @@ structure GoodTwists.Selmer.TriangleEntry (p : ℕ) (E : Type) [ThePrime p] [Fie
   /-- The map, a Kummer map once the entry follows earlier ones. -/
   kummerCandidate : Gal(Ω/E) → ZMod (p ^ ν)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- The entry `q` of exponent `e` may follow the entries `f i` of exponents `ty i`: its map is a
 Kummer map for the earlier places of exponent `e` and new modulo `p`, and its place is a new one in
 `W`, at whose Frobenius element the earlier maps vanish, twice the value of the new map divides the
@@ -468,7 +470,7 @@ structure GoodTwists.Selmer.TriangleEntry.MayFollow {p : ℕ} {E : Type} [ThePri
   /-- The new place, with its Frobenius element, is allowed. -/
   mem : q.frobeniusDatum ∈ W
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Almost all places of `E` lie neither above `p` nor above a prime in a given finite set `T` of
 primes of the real subfield. -/
 lemma GoodTwists.Selmer.eventually_primeBelowPlus_notMem {p : ℕ} {E : Type} [ThePrime p] [Field E]
@@ -479,7 +481,7 @@ lemma GoodTwists.Selmer.eventually_primeBelowPlus_notMem {p : ℕ} {E : Type} [T
     (algebraMap (NumberField.maximalRealSubfield E) E) hT.compl_mem_cofinite]
     with w ⟨_, _, h_off⟩ h_avoid using ⟨h_off, h_avoid⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `p` be a prime and `E` a CM field with a primitive `5040`-th root of unity and at least four
 infinite places. Let `ν > 0`, `t + 2 ≤ y` and `4 ∣ p ^ (3 h)`, let `cyc γ ^ a - 1` divide `p ^ h`
 for `0 < a < t`, let `g` have trivial cyclotomic character `cyc`, and, for every `g'`, let `W`
@@ -550,7 +552,7 @@ lemma GoodTwists.Selmer.TriangleEntry.exists_mayFollow {p : ℕ} {E : Type} [The
       primeBelowPlus_ne := fun i ↦ (h_avoid i).1, notMem_earlier := fun i ↦ (h_avoid i).2
       notMem := h_notMem₀, mem := hW₀ }⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- At a split place the zero map and the empty avoidance set give the default entry for
 well-founded choice. The induction hypotheses in `exists_forall_mayFollow` ensure that the chosen
 entries satisfy the Kummer and evaluation conditions. -/
@@ -563,7 +565,7 @@ instance GoodTwists.Selmer.TriangleEntry.nonempty {p : ℕ} {E : Type} [ThePrime
       fun _ ↦ id) (preimage_mem_comap h_near))
   exact ⟨x, ⟨h_off, h_cyc⟩, ∅, 0⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `p` be a prime, `E` a CM field with a primitive `5040`-th root of unity and at least four
 infinite places, inside the algebraic closure `Ω` of `ℚ`, and `cyc` the `p`-adic cyclotomic
 character. Along a finite linear order `J`, with exponents `ty j` and test elements `g j` of trivial
@@ -603,7 +605,7 @@ lemma GoodTwists.Selmer.TriangleEntry.exists_forall_mayFollow {p : ℕ} {E : Typ
   exact exists_mayFollow hν h_inf_places hty hγ_dvd (ty j) (h_four ⟨j⟩) (hg j) hW _ h_inj h_type
     h_indep
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- If the entries `f j` are indexed by a finite linear order and each may follow the earlier ones
 (`MayFollow`), then their places lie above distinct primes of the real subfield. -/
 lemma GoodTwists.Selmer.TriangleEntry.primeBelowPlus_injective_of_mayFollow {p : ℕ} {E : Type} [ThePrime p]
@@ -614,7 +616,7 @@ lemma GoodTwists.Selmer.TriangleEntry.primeBelowPlus_injective_of_mayFollow {p :
     Injective fun j : J ↦ primeBelowPlus (f j).frobeniusDatum.place :=
   .of_lt_imp_ne fun a b hab ↦ (hf b).primeBelowPlus_ne ⟨a, hab⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- The places of entries, with their tame generators and Frobenius elements, form a tame generator
 family (`GoodTwists.Selmer.IsTameGeneratorFamily`): they are not above `p`, the Frobenius elements fix
 `μ_{p^ν}`, and the tame generators are the chosen ones at places of `Ω` above them. -/
@@ -625,7 +627,7 @@ lemma GoodTwists.Selmer.TriangleEntry.isTameGeneratorFamily {p : ℕ} {E : Type}
       fun j : J ↦ (f j).frobeniusDatum.frob := fun j ↦
   ⟨(f j).isNuSplitPlace.1, (f j).isNuSplitPlace.2, _, (f j).frobeniusDatum.isPlaceOver, rfl⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let the entries `f j`, of exponents `ty j`, be indexed by a finite linear order `J`, and suppose
 that each may follow the earlier ones with test element `g j`, loss `n` and Frobenius data in `W`.
 Let `z` be an even class of exponent `ty j`: a cocycle on `Gal(Ω/E)` in `(O/p^ν)(-ty j)`, written as
@@ -686,7 +688,7 @@ lemma GoodTwists.Selmer.TriangleEntry.nsmul_tameGenerator_eq_zero_of_mayFollow {
       (j := ⊥)
     h_zero hz_later h_frob (hf j).two_mul_dvd
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- If the datum `x` is `ν`-split (`IsNuSplitPlace`: its prime is not above `p` and its Frobenius
 element fixes `μ_{p^ν}`), then `p ^ ν` divides `x.place.q - 1`, i.e. the norm `q` of its place is
 `1` modulo `p ^ ν`. -/
@@ -697,7 +699,7 @@ lemma GoodTwists.Selmer.IsNuSplitPlace.prime_pow_dvd_q_sub_one {p : ℕ} {E : Ty
     (by simp [x.isPlaceOver.valuation_natCast_eq_one_iff, hx.1])).1 (inv_mem hx.2)
   h_modEq.symm.dvd'
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- The places `fun j ↦ (x j).place` are conjugate-apart when the primes below them in the real
 subfield are distinct. Prime norm excludes equality of a place with its own conjugate. -/
 lemma GoodTwists.Selmer.isConjApart_of_injective_primeBelowPlus {E : Type} [Field E]
@@ -709,7 +711,7 @@ lemma GoodTwists.Selmer.isConjApart_of_injective_primeBelowPlus {E : Type} [Fiel
   -- A place of prime norm is not its own conjugate.
   exact isSplit_of_q_prime (x i).prime_q hij
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- With specified test points, the budget is exactly their count plus the number of prime
 indices and one, multiplied by the separation bound `y * h`. -/
 lemma GoodTwists.Selmer.exists_isPrimeTriangle_on_testPoints_exact {p : ℕ} {E : Type} [ThePrime p] [Field E]
@@ -764,7 +766,7 @@ lemma GoodTwists.Selmer.exists_isPrimeTriangle_on_testPoints_exact {p : ℕ} {E 
       dvd_of_mul_right_dvd (mul_prod_pow_sub_pow_dvd hty hγ_dvd e.1 (h_four e))
     simpa [cyclotomicInv, map_ofNat] using map_dvd (algebraMap _ O) h_int
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- For specified detecting points, use one Taylor–Wiles prime per exponent and point,
 ordered lexicographically by exponent and then by point. -/
 lemma GoodTwists.Selmer.exists_isPrimeTriangle_on_testPoints {p : ℕ} {E : Type} [ThePrime p] [Field E]
@@ -800,7 +802,7 @@ lemma GoodTwists.Selmer.exists_isPrimeTriangle_on_testPoints {p : ℕ} {E : Type
     · simp
   exact ⟨Q, h_tri.mono_cost h_cost, h_mem⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `p` be a prime, `cyc` the `p`-adic cyclotomic character, and `E` a CM field with a primitive
 `5040`-th root of unity and at least four infinite places, inside the algebraic closure `Ω` of `ℚ`,
 that lies in the cyclotomic field of level `N > 0`. Let `N + t < y`, let `γ` generate `Gal(Ω/E)`

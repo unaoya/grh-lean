@@ -9,7 +9,7 @@ public import Representations.UnitaryGroups.ClassField.Local.AdelesAtPlaces
 /-!
 # Fourier coefficients along the centre of a unipotent radical and their partial means
 
-This file studies the Fourier coefficients `New.Space.Splitting.centreCoeff` of a continuous
+This file studies the Fourier coefficients `UnitaryGroups.Space.Splitting.centreCoeff` of a continuous
 function f on the adelic unitary group of W that is left invariant under the rational points. The
 coefficients are taken along the centre of the unipotent radical of the stabiliser of an isotropic
 frame. The splitting `A` splits off a hyperbolic plane with isotropic vectors u, u', `B` splits off
@@ -25,28 +25,28 @@ infinite places for comparing theta integrals.
 * `Exchange.IsEquivariantLift`: a linear map from local data at `𝔠.ramifiedPlaces` to functions
   on the unitary group of `X`, sending a given submodule of Schwartz–Bruhat functions to automorphic
   functions.
-* `New.Space.Splitting.lineShift`, `New.Space.Splitting.partialMean`,
-  `New.Space.Splitting.shiftedMean`: the shifts n₊(a), the partial mean f⁺ and the function φ⁺_g.
-* `New.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul`,
-  `New.Space.Splitting.shiftedMean_symm_eq_smul`: for det T ≠ 0, a relation φ⁺_{g'} = c φ⁺_g passes
+* `UnitaryGroups.Space.Splitting.lineShift`, `UnitaryGroups.Space.Splitting.partialMean`,
+  `UnitaryGroups.Space.Splitting.shiftedMean`: the shifts n₊(a), the partial mean f⁺ and the function φ⁺_g.
+* `UnitaryGroups.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul`,
+  `UnitaryGroups.Space.Splitting.shiftedMean_symm_eq_smul`: for det T ≠ 0, a relation φ⁺_{g'} = c φ⁺_g passes
   to the coefficients along `D` at the points n₋(b) n₊(a) g and to φ⁻.
-* `New.Space.Splitting.partialMean_radicalElement_mul`: singularity. Let f⁺ be invariant under the
-  shears at a nonempty set of finite places (`New.Space.Splitting.ShearInvariant`) at all points
-  that fix e·k for an adele e (`New.Space.Splitting.frameStabilizer`). Then f⁺(h g) = f⁺(g) for h in
+* `UnitaryGroups.Space.Splitting.partialMean_radicalElement_mul`: singularity. Let f⁺ be invariant under the
+  shears at a nonempty set of finite places (`UnitaryGroups.Space.Splitting.ShearInvariant`) at all points
+  that fix e·k for an adele e (`UnitaryGroups.Space.Splitting.frameStabilizer`). Then f⁺(h g) = f⁺(g) for h in
   the adelic radical of the stabiliser of the line of u, whenever g and h g fix e·k. The proof
-  compares f⁺ with `New.Space.Splitting.borderedCentreCoeff`.
+  compares f⁺ with `UnitaryGroups.Space.Splitting.borderedCentreCoeff`.
 
 Notions from other files:
-* `New.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+* `UnitaryGroups.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
   diag(s) at the infinite places and 1 at the finite places; `W.Γ` is the group of rational points
-  x⁻¹ U(J)(E) x in the adelic unitary group `New.G`.
-* `New.Space.Splitting`: a decomposition W = (lE^p ⊕ kE^p) ⊥ iW₀ with dual isotropic frames l, k.
-* `New.Space.Splitting.radicalCentre`: z(M) = 1 + k(M − M*)k*ε (ε the standard form), an element of
+  x⁻¹ U(J)(E) x in the adelic unitary group `UnitaryGroups.G`.
+* `UnitaryGroups.Space.Splitting`: a decomposition W = (lE^p ⊕ kE^p) ⊥ iW₀ with dual isotropic frames l, k.
+* `UnitaryGroups.Space.Splitting.radicalCentre`: z(M) = 1 + k(M − M*)k*ε (ε the standard form), an element of
   the centre of the unipotent radical of the stabiliser of the frame k.
-* `New.Exchange.SplitTameChar`: a character of [U(1)] of a given weight, positive at every infinite
+* `Weil.Exchange.SplitTameChar`: a character of [U(1)] of a given weight, positive at every infinite
   place, with tame part non-trivial exactly on a non-empty finite set S of places disjoint from its
   conjugate.
-* `New.Space.Splitting.comp`: From splittings of V over V₀ (rank p) and V₀ over V₁ (rank q), the
+* `UnitaryGroups.Space.Splitting.comp`: From splittings of V over V₀ (rank p) and V₀ over V₁ (rank q), the
   splitting of V over V₁ with frames (k, ik'), (l, il') and embedding ii'.
 
 ## Relation to the literature
@@ -61,17 +61,28 @@ and equivariant lifts; no reference is recorded here.
 In this section `H` is the splitting and `D` the function.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.Splitting
+end UnitaryGroups.Space.Splitting
+namespace UnitaryGroups.Space.Splitting.ActsOnFrame
+end UnitaryGroups.Space.Splitting.ActsOnFrame
+namespace UnitaryGroups.Space.Splitting.ShearInvariant
+end UnitaryGroups.Space.Splitting.ShearInvariant
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
 section  -- declarations of `New.Space`
-open New.Space
+open UnitaryGroups.Space
 section  -- declarations of `New.Space.Splitting`
-open New.Space.Splitting
-open New.Space
-open New.Space.Splitting
+open UnitaryGroups.Space.Splitting
+open UnitaryGroups.Space
+open UnitaryGroups.Space.Splitting
 
 open Matrix Exchange MeasureTheory QuotientAddGroup IsDualFamily
 
@@ -82,17 +93,19 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E]
 variable {W : Space E n s} {D : G E s → ℂ} {s₀ : n₀ → ℤˣ} {W₀ : Space E n₀ s₀}
   (H : W.Splitting W₀ p)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If D is continuous and left invariant under the rational points, then M ↦ D (z(M) g) is
 continuous and periodic under rational matrices, z(M) being the element `H.radicalCentre M` of the
 centre of the radical. -/
-lemma _root_.New.Space.Splitting.isContPeriodic_radicalCentre (hD : IsAutFunction W D) (g : G E s) :
+lemma _root_.UnitaryGroups.Space.Splitting.isContPeriodic_radicalCentre (hD : IsAutFunction W D) (g : G E s) :
     IsContPeriodic (ratMatrices E p p) fun M : Matrix p p (𝔸 E) ↦ D (H.radicalCentre M * g) := by
   refine ⟨hD.1.comp (by fun_prop), fun γ hγ M ↦ ?_⟩
   simp [AddChar.map_add_eq_mul, mul_assoc, hD.2 (H.radicalCentre γ) (by simp [hγ])]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let D and D' be continuous and left invariant under the rational points. The coefficient at T
 of D(· Y) − c D' at the point g is that of D at g Y minus c times that of D' at g. -/
-lemma _root_.New.Space.Splitting.centreCoeff_mul_right_sub_smul {D' : G E s → ℂ} (hD : IsAutFunction W D)
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_mul_right_sub_smul {D' : G E s → ℂ} (hD : IsAutFunction W D)
     (hD' : IsAutFunction W D') (c : ℂ) (Y : G E s) (T : Matrix p p E) (g : G E s) :
     H.centreCoeff T ((fun x : G E s ↦ D (x * Y)) - c • D') g =
       H.centreCoeff T D (g * Y) - c * H.centreCoeff T D' g := by
@@ -103,9 +116,10 @@ lemma _root_.New.Space.Splitting.centreCoeff_mul_right_sub_smul {D' : G E s → 
     (isContPeriodic_mul (H.isContPeriodic_radicalCentre hD (g * Y)) T).integrable_out
     ((isContPeriodic_mul (H.isContPeriodic_radicalCentre hD' g) T).integrable_out.const_mul c)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The coefficient at T is additive on functions that are continuous and left invariant under the
 rational points. -/
-lemma _root_.New.Space.Splitting.centreCoeff_add {D' : G E s → ℂ} (hD : IsAutFunction W D) (hD' : IsAutFunction W D')
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_add {D' : G E s → ℂ} (hD : IsAutFunction W D) (hD' : IsAutFunction W D')
     (T : Matrix p p E) (g : G E s) :
     H.centreCoeff T (D + D') g = H.centreCoeff T D g + H.centreCoeff T D' g := by
   simpa using H.centreCoeff_mul_right_sub_smul hD hD' (-1) 1 T g
@@ -113,11 +127,12 @@ lemma _root_.New.Space.Splitting.centreCoeff_add {D' : G E s → ℂ} (hD : IsAu
 variable (hD : IsAutFunction W D) {T : Matrix p p E}
 include hD
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For D continuous and left invariant under the rational points, its Fourier coefficient at T
 along the centre of the radical, the mean of ψ(tr TM) D(z(M) g) over M modulo rational matrices, is
 a continuous function of g. -/
 @[fun_prop]
-lemma _root_.New.Space.Splitting.continuous_centreCoeff : Continuous (H.centreCoeff T D) := by
+lemma _root_.UnitaryGroups.Space.Splitting.continuous_centreCoeff : Continuous (H.centreCoeff T D) := by
   -- The mean is an integral over a compact quotient, so it is enough that the integrand is jointly
   -- continuous; this can be tested before passing to the quotient.
   unfold centreCoeff quotMean
@@ -129,10 +144,11 @@ lemma _root_.New.Space.Splitting.continuous_centreCoeff : Continuous (H.centreCo
     (isContPeriodic_mul (H.isContPeriodic_radicalCentre hD _) T).apply_out_mk]
   exact (continuous_stdAddChar.subtype_val.comp (by fun_prop)).mul (hD.1.comp (by fun_prop))
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For D continuous and left invariant under the rational points, left translation by
 z(M) = `H.radicalCentre M` divides the coefficient at T by ψ(tr TM), ψ the standard additive
 character. -/
-lemma _root_.New.Space.Splitting.centreCoeff_radicalCentre_mul (M : Matrix p p (𝔸 E)) (g : G E s) :
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_radicalCentre_mul (M : Matrix p p (𝔸 E)) (g : G E s) :
     stdAddChar E (T.map toAdele * M).trace * H.centreCoeff T D (H.radicalCentre M * g) =
       H.centreCoeff T D g := by
   have h_translate : H.centreCoeff T D (H.radicalCentre M * g) =
@@ -142,10 +158,11 @@ lemma _root_.New.Space.Splitting.centreCoeff_radicalCentre_mul (M : Matrix p p (
   rw [h_translate]
   exact mul_quotMean_translate (H.isContPeriodic_radicalCentre hD g) T M
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For D continuous and left invariant under the rational points, a rational point γ that acts on
 the isotropic frame k of H through the rational matrix c (γ k = k c) carries the coefficient at T to
 the coefficient at cᴴ T c. -/
-lemma _root_.New.Space.Splitting.centreCoeff_rat_mul (T : Matrix p p E) {γ : G E s} (hγ : γ ∈ W.Γ) (c : Matrix p p E)
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_rat_mul (T : Matrix p p E) {γ : G E s} (hγ : γ ∈ W.Γ) (c : Matrix p p E)
     (h_frame : H.ActsOnFrame γ (c.map toAdele)) (g : G E s) :
     H.centreCoeff T D (γ * g) = H.centreCoeff (cᴴ * T * c) D g := by
   obtain ⟨a, ha⟩ : IsUnit (c.map toAdele) := h_frame.isUnit
@@ -167,9 +184,10 @@ lemma _root_.New.Space.Splitting.centreCoeff_rat_mul (T : Matrix p p E) {γ : G 
     ((continuous_const_mul _).comp (continuous_mul_const _))]
   simp [centreCoeff, h_move, h_trace]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For D continuous and left invariant under the rational points, a rational point that fixes the
 isotropic frame of H does not change the coefficient at T. -/
-lemma _root_.New.Space.Splitting.centreCoeff_rat_mul_of_actsOnFrame_one {γ : G E s} (hγ : γ ∈ W.Γ)
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_rat_mul_of_actsOnFrame_one {γ : G E s} (hγ : γ ∈ W.Γ)
     (h_frame : H.ActsOnFrame γ 1) (g : G E s) :
     H.centreCoeff T D (γ * g) = H.centreCoeff T D g := by
   simpa using H.centreCoeff_rat_mul hD T hγ 1 (by simpa using h_frame) g
@@ -181,12 +199,12 @@ end Exchange
 /-!
 ## Equivariant lifts of local data and forms represented at infinite places
 Definitions for the comparison of theta integrals attached to a tamely ramified character `𝔠`, with
-set of ramified places `𝔠.ramifiedPlaces`; `New.LocProd P` is the product of the completions of E at
+set of ramified places `𝔠.ramifiedPlaces`; `NumberFields.LocProd P` is the product of the completions of E at
 the finite places in P.
 -/
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix NumberField
 
@@ -252,11 +270,11 @@ end Exchange
 
 namespace Exchange
 section  -- declarations of `New.Space`
-open New.Space
+open UnitaryGroups.Space
 section  -- declarations of `New.Space.Splitting`
-open New.Space.Splitting
-open New.Space
-open New.Space.Splitting
+open UnitaryGroups.Space.Splitting
+open UnitaryGroups.Space
+open UnitaryGroups.Space.Splitting
 
 /-!
 ## Coordinates of opposite and composite splittings
@@ -276,26 +294,32 @@ variable {E n n₂ p : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {W : Space E n s} {W₂ : Space E n₂ s₂} {W₀ : Space E ((p ⊕ p) ⊕ n₂) (hyperbolicSigns p ⊕ᵥ s₂)}
   (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 @[simp]
-lemma _root_.New.Space.Splitting.symm_kAdelic (H : W.Splitting W₂ p) : H.symm.kAdelic = H.lAdelic := rfl
+lemma _root_.UnitaryGroups.Space.Splitting.symm_kAdelic (H : W.Splitting W₂ p) : H.symm.kAdelic = H.lAdelic := rfl
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 @[simp]
-lemma _root_.New.Space.Splitting.symm_iAdelic (H : W.Splitting W₂ p) : H.symm.iAdelic = H.iAdelic := rfl
+lemma _root_.UnitaryGroups.Space.Splitting.symm_iAdelic (H : W.Splitting W₂ p) : H.symm.iAdelic = H.iAdelic := rfl
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 @[simp]
-lemma _root_.New.Space.Splitting.symm_lCoord (H : W.Splitting W₂ p) : H.symm.lCoord = H.kCoord := rfl
+lemma _root_.UnitaryGroups.Space.Splitting.symm_lCoord (H : W.Splitting W₂ p) : H.symm.lCoord = H.kCoord := rfl
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 @[simp]
-lemma _root_.New.Space.Splitting.symm_iCoord (H : W.Splitting W₂ p) : H.symm.iCoord = H.iCoord := rfl
+lemma _root_.UnitaryGroups.Space.Splitting.symm_iCoord (H : W.Splitting W₂ p) : H.symm.iCoord = H.iCoord := rfl
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 @[simp]
-lemma _root_.New.Space.Splitting.symm_symm (H : W.Splitting W₂ p) : H.symm.symm = H := rfl
+lemma _root_.UnitaryGroups.Space.Splitting.symm_symm (H : W.Splitting W₂ p) : H.symm.symm = H := rfl
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For the composite of the splittings A of W and B of the complement W₀, the coordinate
 `lCoord` (which reads off the coefficients of the dual frame l) has the block rows of A and of B,
 the latter after the projection `A.iCoord` to W₀. -/
 @[simp]
-lemma _root_.New.Space.Splitting.comp_lCoord : (A.comp B).lCoord = fromRows A.lCoord (B.lCoord * A.iCoord) := by
+lemma _root_.UnitaryGroups.Space.Splitting.comp_lCoord : (A.comp B).lCoord = fromRows A.lCoord (B.lCoord * A.iCoord) := by
   simp [lCoord, iCoord, comp_kAdelic, conjTranspose_fromCols_eq_fromRows_conjTranspose,
     Matrix.mul_assoc]
 
@@ -319,9 +343,10 @@ variable {E n n₁ n₂ p : Type} [Field E] [CMType E] [Fintype n] [DecidableEq 
   {s : n → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s}
   {W₀ : Space E ((p ⊕ p) ⊕ n₂) (hyperbolicSigns p ⊕ᵥ s₂)} {W₁ : Space E n₁ s₁} {W₂ : Space E n₂ s₂}
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For an adele e, the group of the points g that fix e·k, where k is the frame of D. If e is an
 idempotent, these are the points that fix the frame at the places where e is 1. -/
-def _root_.New.Space.Splitting.frameStabilizer (D : W.Splitting W₁ p) (e : 𝔸 E) : Subgroup (G E s) where
+def _root_.UnitaryGroups.Space.Splitting.frameStabilizer (D : W.Splitting W₁ p) (e : 𝔸 E) : Subgroup (G E s) where
   carrier := {g : G E s | g.adeleMatrix * e • D.kAdelic = e • D.kAdelic}
   mul_mem' {g h : G E s} hg hh := by
     change (g * h).adeleMatrix * e • D.kAdelic = e • D.kAdelic
@@ -332,46 +357,55 @@ def _root_.New.Space.Splitting.frameStabilizer (D : W.Splitting W₁ p) (e : �
     rw [← hg, ← Matrix.mul_assoc, ← G.adeleMatrix_mul, inv_mul_cancel, hg]
     simp
 
-lemma _root_.New.Space.Splitting.mem_frameStabilizer {D : W.Splitting W₁ p} {e : 𝔸 E} {g : G E s} :
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
+lemma _root_.UnitaryGroups.Space.Splitting.mem_frameStabilizer {D : W.Splitting W₁ p} {e : 𝔸 E} {g : G E s} :
     g ∈ D.frameStabilizer e ↔ g.adeleMatrix * e • D.kAdelic = e • D.kAdelic :=
   Iff.rfl
 
-lemma _root_.New.Space.Splitting.ActsOnFrame.mul {D : W.Splitting W₁ p} {g h : G E s} {a b : Matrix p p (𝔸 E)}
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting UnitaryGroups.Space.Splitting.ActsOnFrame in
+lemma _root_.UnitaryGroups.Space.Splitting.ActsOnFrame.mul {D : W.Splitting W₁ p} {g h : G E s} {a b : Matrix p p (𝔸 E)}
     (hg : D.ActsOnFrame g a) (hh : D.ActsOnFrame h b) : D.ActsOnFrame (g * h) (a * b) := by
   rw [ActsOnFrame, G.adeleMatrix_mul, Matrix.mul_assoc, hh, ← Matrix.mul_assoc, hg,
     Matrix.mul_assoc]
 
-lemma _root_.New.Space.Splitting.ActsOnFrame.mem_frameStabilizer {D : W.Splitting W₁ p} {g : G E s}
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting UnitaryGroups.Space.Splitting.ActsOnFrame in
+lemma _root_.UnitaryGroups.Space.Splitting.ActsOnFrame.mem_frameStabilizer {D : W.Splitting W₁ p} {g : G E s}
     (hg : D.ActsOnFrame g 1) (e : 𝔸 E) : g ∈ D.frameStabilizer e := by
   rw [Splitting.mem_frameStabilizer, Matrix.mul_smul, hg, Matrix.mul_one]
 
 variable [WeilData E] (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The shift n₊(a) : u ↦ u − k aᴴ of the isotropic vector u of A by the image k in W of the frame
 of B. Here a is an adelic row. It is a central element of the radical for the splitting
 `A.symm.comp B`. -/
-noncomputable def _root_.New.Space.Splitting.lineShift (a : Matrix Unit p (𝔸 E)) : G E s :=
+noncomputable def _root_.UnitaryGroups.Space.Splitting.lineShift (a : Matrix Unit p (𝔸 E)) : G E s :=
   (A.symm.comp B).radicalCentre (fromBlocks 0 a 0 0)
 
-lemma _root_.New.Space.Splitting.lineShift_add (a b : Matrix Unit p (𝔸 E)) :
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
+lemma _root_.UnitaryGroups.Space.Splitting.lineShift_add (a b : Matrix Unit p (𝔸 E)) :
     A.lineShift B (a + b) = A.lineShift B a * A.lineShift B b := by
   simp [lineShift, ← AddChar.map_add_eq_mul, fromBlocks_add]
 
-lemma _root_.New.Space.Splitting.lineShift_zero : A.lineShift B 0 = 1 := by simp [lineShift]
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
+lemma _root_.UnitaryGroups.Space.Splitting.lineShift_zero : A.lineShift B 0 = 1 := by simp [lineShift]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 @[fun_prop]
-lemma _root_.New.Space.Splitting.continuous_lineShift : Continuous (A.lineShift B) := by
+lemma _root_.UnitaryGroups.Space.Splitting.continuous_lineShift : Continuous (A.lineShift B) := by
   unfold lineShift
   fun_prop
 
-lemma _root_.New.Space.Splitting.lineShift_mem {a : Matrix Unit p (𝔸 E)} (ha : a ∈ ratMatrices E Unit p) :
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
+lemma _root_.UnitaryGroups.Space.Splitting.lineShift_mem {a : Matrix Unit p (𝔸 E)} (ha : a ∈ ratMatrices E Unit p) :
     A.lineShift B a ∈ W.Γ := by
   obtain ⟨a₀, rfl⟩ := ha
   simp [lineShift, mem_ratMatrices, ratAdeles]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The shift n₊(a) carries the frame (u, k) of the composite of A and B, k the image in W of the
 frame of B, to (u − k aᴴ, k). -/
-lemma _root_.New.Space.Splitting.actsOnFrame_lineShift (a : Matrix Unit p (𝔸 E)) :
+lemma _root_.UnitaryGroups.Space.Splitting.actsOnFrame_lineShift (a : Matrix Unit p (𝔸 E)) :
     (A.comp B).ActsOnFrame (A.lineShift B a) (fromBlocks 1 0 (-aᴴ) 1) := by
   -- compare the two sides on the column of `u` and on those of the frame of B
   ext i (j | j) <;> simp [lineShift, comp_kAdelic, fromBlocks_conjTranspose, sub_eq_add_neg,
@@ -380,49 +414,56 @@ lemma _root_.New.Space.Splitting.actsOnFrame_lineShift (a : Matrix Unit p (𝔸 
 
 variable (D : W.Splitting W₁ p) (T : Matrix p p E) (f : G E s → ℂ)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The partial mean f⁺(g): the mean, over the adelic rows b modulo the rational rows, of the
 coefficient of f along D at T at the point n₋(b) g, where n₋(b) = `A.symm.lineShift B b`. The
 partial mean for `A.symm` is f⁻. -/
-noncomputable def _root_.New.Space.Splitting.partialMean (g : G E s) : ℂ :=
+noncomputable def _root_.UnitaryGroups.Space.Splitting.partialMean (g : G E s) : ℂ :=
   quotMean (ratMatrices E Unit p) fun b : Matrix Unit p (𝔸 E) ↦
     D.centreCoeff T f (A.symm.lineShift B b * g)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The function φ⁺_g(a) = f⁺(n₊(a) g) of an adelic row a, where f⁺ is the partial mean and
 n₊(a) = `A.lineShift B a`. The function for `A.symm` is φ⁻_g. -/
-noncomputable def _root_.New.Space.Splitting.shiftedMean (g : G E s) (a : Matrix Unit p (𝔸 E)) : ℂ :=
+noncomputable def _root_.UnitaryGroups.Space.Splitting.shiftedMean (g : G E s) (a : Matrix Unit p (𝔸 E)) : ℂ :=
   A.partialMean B D T f (A.lineShift B a * g)
 
-lemma _root_.New.Space.Splitting.shiftedMean_apply_zero (g : G E s) :
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
+lemma _root_.UnitaryGroups.Space.Splitting.shiftedMean_apply_zero (g : G E s) :
     A.shiftedMean B D T f g 0 = A.partialMean B D T f g := by
   rw [shiftedMean, lineShift_zero, one_mul]
 
 variable {A B D T f}
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the partial mean f⁺ is not zero at g, then the coefficient of f along D at T is not zero at
 some point n₋(b) g. -/
-lemma _root_.New.Space.Splitting.exists_centreCoeff_ne_zero {g : G E s} (h_ne : A.partialMean B D T f g ≠ 0) :
+lemma _root_.UnitaryGroups.Space.Splitting.exists_centreCoeff_ne_zero {g : G E s} (h_ne : A.partialMean B D T f g ≠ 0) :
     ∃ b : Matrix Unit p (𝔸 E), D.centreCoeff T f (A.symm.lineShift B b * g) ≠ 0 := by
   by_contra! h_zero
   simp [partialMean, h_zero] at h_ne
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 omit [WeilData E] in
 /-- If the frame of D is the image of the frame of B, the coordinate `D.lCoord` is that of B after
 the projection to the complement W₀. -/
-lemma _root_.New.Space.Splitting.lCoord_eq_lCoord_mul_iCoord (hD : D.kAdelic = A.iAdelic * B.kAdelic) :
+lemma _root_.UnitaryGroups.Space.Splitting.lCoord_eq_lCoord_mul_iCoord (hD : D.kAdelic = A.iAdelic * B.kAdelic) :
     D.lCoord = B.lCoord * A.iCoord := by
   simp [lCoord, iCoord, hD, Matrix.mul_assoc]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B, the shifts n₊(a) fix it. -/
-lemma _root_.New.Space.Splitting.actsOnFrame_lineShift_one (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.actsOnFrame_lineShift_one (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (a : Matrix Unit p (𝔸 E)) : D.ActsOnFrame (A.lineShift B a) 1 := by
   simp [lineShift, hD, Matrix.mul_assoc, Matrix.add_mul]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of `D` be the image under `A` of the frame of `B` (`hD`), and for adelic rows a, b
 let n₊(a) = `A.lineShift B a` and n₋(b) = `A.symm.lineShift B b` be the shifts of the two isotropic
 vectors of `A` by the frame of `D`: n₊(a) is u ↦ u − k aᴴ on the vector u, and n₋(b) does the same
 for the other vector. Then n₊(a) n₋(b) = z(−aᴴ b) n₋(b) n₊(a), where z = `D.radicalCentre`
 parametrises the centre of the unipotent radical of the stabiliser of the frame of `D`. -/
-lemma _root_.New.Space.Splitting.lineShift_mul_lineShift_symm (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.lineShift_mul_lineShift_symm (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (a b : Matrix Unit p (𝔸 E)) :
     A.lineShift B a * A.symm.lineShift B b =
       D.radicalCentre (-(aᴴ * b)) * (A.symm.lineShift B b * A.lineShift B a) := by
@@ -433,9 +474,10 @@ lemma _root_.New.Space.Splitting.lineShift_mul_lineShift_symm (hD : D.kAdelic = 
     fromCols_mul_fromRows, Matrix.mul_assoc]
   abel
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B and let f be automorphic. The coefficient
 along D at T at the point n₋(b) n₊(a) g is ψ(−tr T aᴴ b) times that at n₊(a) n₋(b) g. -/
-lemma _root_.New.Space.Splitting.centreCoeff_lineShift_symm_mul_lineShift (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_lineShift_symm_mul_lineShift (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (a b : Matrix Unit p (𝔸 E)) (g : G E s) :
     D.centreCoeff T f (A.symm.lineShift B b * (A.lineShift B a * g)) =
       stdAddChar E (T.map toAdele * -(aᴴ * b)).trace *
@@ -443,9 +485,10 @@ lemma _root_.New.Space.Splitting.centreCoeff_lineShift_symm_mul_lineShift (hD : 
   rw [← mul_assoc (A.lineShift B a), lineShift_mul_lineShift_symm hD, mul_assoc, mul_assoc,
     D.centreCoeff_radicalCentre_mul hf]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B and f is automorphic, then the coefficient of f
 along D at T at the point n₊(a) g is a continuous function of a, periodic under rational rows. -/
-lemma _root_.New.Space.Splitting.isContPeriodic_centreCoeff_lineShift (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.isContPeriodic_centreCoeff_lineShift (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (g : G E s) :
     IsContPeriodic (ratMatrices E Unit p)
       fun a : Matrix Unit p (𝔸 E) ↦ D.centreCoeff T f (A.lineShift B a * g) := by
@@ -454,9 +497,10 @@ lemma _root_.New.Space.Splitting.isContPeriodic_centreCoeff_lineShift (hD : D.kA
   exact D.centreCoeff_rat_mul_of_actsOnFrame_one hf (A.lineShift_mem B hγ)
     (actsOnFrame_lineShift_one hD γ) _
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B and f is automorphic, the partial mean f⁺ is
 continuous. -/
-lemma _root_.New.Space.Splitting.continuous_partialMean (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f) :
+lemma _root_.UnitaryGroups.Space.Splitting.continuous_partialMean (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f) :
     Continuous (A.partialMean B D T f) := by
   -- The mean is an integral over a compact quotient of a jointly continuous function.
   unfold partialMean quotMean
@@ -467,9 +511,10 @@ lemma _root_.New.Space.Splitting.continuous_partialMean (hD : D.kAdelic = A.iAde
     (isContPeriodic_centreCoeff_lineShift (A := A.symm) hD hf _).apply_out_mk]
   exact (D.continuous_centreCoeff hf).comp (by fun_prop)
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B, the partial mean is additive on automorphic
 functions. -/
-lemma _root_.New.Space.Splitting.partialMean_add (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f)
+lemma _root_.UnitaryGroups.Space.Splitting.partialMean_add (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f)
     {f' : G E s → ℂ} (hf' : IsAutFunction W f') (g : G E s) :
     A.partialMean B D T (f + f') g = A.partialMean B D T f g + A.partialMean B D T f' g := by
   simp only [partialMean, D.centreCoeff_add hf hf']
@@ -477,17 +522,19 @@ lemma _root_.New.Space.Splitting.partialMean_add (hD : D.kAdelic = A.iAdelic * B
     (isContPeriodic_centreCoeff_lineShift (A := A.symm) hD hf g).integrable_out
     (isContPeriodic_centreCoeff_lineShift (A := A.symm) hD hf' g).integrable_out
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B and f is automorphic, the partial mean f⁺ is
 left invariant under all shifts n₋(b). -/
-lemma _root_.New.Space.Splitting.partialMean_lineShift_symm_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.partialMean_lineShift_symm_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (b : Matrix Unit p (𝔸 E)) (g : G E s) :
     A.partialMean B D T f (A.symm.lineShift B b * g) = A.partialMean B D T f g := by
   simpa only [partialMean, lineShift_add, mul_assoc] using
     quotMean_translate (isContPeriodic_centreCoeff_lineShift (A := A.symm) hD hf g) b
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B and let f be automorphic. Left translation by
 the element z(M) of the centre of the radical for D divides the partial mean f⁺ by ψ(tr TM). -/
-lemma _root_.New.Space.Splitting.partialMean_radicalCentre_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.partialMean_radicalCentre_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (M : Matrix p p (𝔸 E)) (g : G E s) :
     stdAddChar E (T.map toAdele * M).trace * A.partialMean B D T f (D.radicalCentre M * g) =
       A.partialMean B D T f g := by
@@ -497,14 +544,16 @@ lemma _root_.New.Space.Splitting.partialMean_radicalCentre_mul (hD : D.kAdelic =
   simp only [partialMean, ← quotMean_const_mul, ← mul_assoc (A.symm.lineShift B _), h_comm]
   simp only [mul_assoc, D.centreCoeff_radicalCentre_mul hf]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Replacing g by n₊(a) g translates φ⁺_g by a. -/
-lemma _root_.New.Space.Splitting.shiftedMean_lineShift_mul (a x : Matrix Unit p (𝔸 E)) (g : G E s) :
+lemma _root_.UnitaryGroups.Space.Splitting.shiftedMean_lineShift_mul (a x : Matrix Unit p (𝔸 E)) (g : G E s) :
     A.shiftedMean B D T f (A.lineShift B a * g) x = A.shiftedMean B D T f g (x + a) := by
   rw [shiftedMean, shiftedMean, lineShift_add, mul_assoc]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Replacing g by n₊(a) g multiplies φ⁻_g(b) by ψ(−tr T aᴴ b), for f automorphic and the frame of D
 the image of the frame of B. -/
-lemma _root_.New.Space.Splitting.shiftedMean_symm_lineShift_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.shiftedMean_symm_lineShift_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (a b : Matrix Unit p (𝔸 E)) (g : G E s) :
     A.symm.shiftedMean B D T f (A.lineShift B a * g) b =
       stdAddChar E (T.map toAdele * -(aᴴ * b)).trace * A.symm.shiftedMean B D T f g b := by
@@ -516,10 +565,11 @@ lemma _root_.New.Space.Splitting.shiftedMean_symm_lineShift_mul (hD : D.kAdelic 
     lineShift_mul_lineShift_symm hD, mul_assoc, mul_assoc,
     partialMean_radicalCentre_mul (A := A.symm) hD hf]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B and let f be automorphic. For a rational row
 a₀, the value φ⁺_g(a₀ + a) is the Fourier coefficient at −T a₀ᴴ of the function that sends b to the
 coefficient of f along D at T at the point n₋(b) n₊(a) g. -/
-lemma _root_.New.Space.Splitting.shiftedMean_rat_add (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f)
+lemma _root_.UnitaryGroups.Space.Splitting.shiftedMean_rat_add (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f)
     (a₀ : Matrix Unit p E) (a : Matrix Unit p (𝔸 E)) (g : G E s) :
     A.shiftedMean B D T f g (a₀.map toAdele + a) =
       quotMean (ratMatrices E Unit p) fun b : Matrix Unit p (𝔸 E) ↦
@@ -536,10 +586,11 @@ lemma _root_.New.Space.Splitting.shiftedMean_rat_add (hD : D.kAdelic = A.iAdelic
   simp only [shiftedMean, partialMean, lineShift_add, mul_assoc,
     centreCoeff_lineShift_symm_mul_lineShift hD hf (a₀.map toAdele), h_rat, h_index]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B, f automorphic and det T ≠ 0. If
 φ⁺_{g'} = c φ⁺_g, then the coefficient of f along D at T at each point n₋(b) n₊(a) g' is c times
 that at n₋(b) n₊(a) g. -/
-lemma _root_.New.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (hT : T.det ≠ 0) {g g' : G E s} {c : ℂ}
     (h_eq : A.shiftedMean B D T f g' = c • A.shiftedMean B D T f g) (a b : Matrix Unit p (𝔸 E)) :
     D.centreCoeff T f (A.symm.lineShift B b * (A.lineShift B a * g')) =
@@ -565,9 +616,10 @@ lemma _root_.New.Space.Splitting.centreCoeff_eq_mul_of_shiftedMean_eq_smul (hD :
       rw [shiftedMean_rat_add hD hf, shiftedMean_rat_add hD hf]
     _ = 0 := by simp [h_eq]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B, f automorphic and det T ≠ 0. If
 φ⁺_{g'} = c φ⁺_g, then φ⁻_{g'} = c φ⁻_g. -/
-lemma _root_.New.Space.Splitting.shiftedMean_symm_eq_smul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.shiftedMean_symm_eq_smul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (hT : T.det ≠ 0) {g g' : G E s} {c : ℂ}
     (h_eq : A.shiftedMean B D T f g' = c • A.shiftedMean B D T f g) :
     A.symm.shiftedMean B D T f g' = c • A.symm.shiftedMean B D T f g := by
@@ -583,17 +635,19 @@ lemma _root_.New.Space.Splitting.shiftedMean_symm_eq_smul (hD : D.kAdelic = A.iA
     rw [h_swap, h_swap, centreCoeff_eq_mul_of_shiftedMean_eq_smul hD hf hT h_eq, mul_left_comm]
   simp [shiftedMean, partialMean, h_point]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B, f automorphic and det T ≠ 0. If φ⁺_g is zero,
 then the coefficient of f along D at T is zero at g. -/
-lemma _root_.New.Space.Splitting.centreCoeff_eq_zero_of_shiftedMean_eq_zero (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.centreCoeff_eq_zero_of_shiftedMean_eq_zero (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (hf : IsAutFunction W f) (hT : T.det ≠ 0) {g : G E s}
     (h_zero : A.shiftedMean B D T f g = 0) : D.centreCoeff T f g = 0 := by
   simpa [lineShift_zero] using
     centreCoeff_eq_mul_of_shiftedMean_eq_smul (c := 0) (g := g) hD hf hT (by simp [h_zero]) 0 0
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B, f automorphic and det T ≠ 0. If φ⁺_g is zero,
 then so is φ⁻_g. -/
-lemma _root_.New.Space.Splitting.shiftedMean_symm_eq_zero (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f)
+lemma _root_.UnitaryGroups.Space.Splitting.shiftedMean_symm_eq_zero (hD : D.kAdelic = A.iAdelic * B.kAdelic) (hf : IsAutFunction W f)
     (hT : T.det ≠ 0) {g : G E s} (h_zero : A.shiftedMean B D T f g = 0) :
     A.symm.shiftedMean B D T f g = 0 := by
   simpa using shiftedMean_symm_eq_smul (c := 0) (g := g) hD hf hT (by simp [h_zero])
@@ -616,29 +670,32 @@ variable {E n n₁ n₂ p : Type} [Field E] [CMType E] [WeilData E] [Fintype n] 
   {s : n → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s}
   {W₀ : Space E ((p ⊕ p) ⊕ n₂) (hyperbolicSigns p ⊕ᵥ s₂)} {W₁ : Space E n₁ s₁} {W₂ : Space E n₂ s₂}
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- For an adele e and a point g, the condition that the partial mean f⁺ takes the same value at g
 and ν g for every shear ν, that is, every ν with matrix 1 + ē·uc − e·a. Here u = `A.kAdelic` is the
 isotropic vector of A, c is a row with cu = 0, and a is arbitrary. If e is the idempotent of a set
 of places U disjoint from its conjugate, such a ν is 1 + uc on Ū and 1 outside U ∪ Ū. -/
-def _root_.New.Space.Splitting.ShearInvariant (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p) (D : W.Splitting W₁ p)
+def _root_.UnitaryGroups.Space.Splitting.ShearInvariant (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p) (D : W.Splitting W₁ p)
     (T : Matrix p p E) (f : G E s → ℂ) (e : 𝔸 E) (g : G E s) : Prop :=
   ∀ ⦃ν : G E s⦄ (c : Matrix Unit n (𝔸 E)) (a : Matrix n n (𝔸 E)),
     c * A.kAdelic = 0 →
     ν.adeleMatrix = 1 + (star e • (A.kAdelic * c :) - e • a) →
     A.partialMean B D T f (ν * g) = A.partialMean B D T f g
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The Fourier coefficient of f along the composite of the splittings A (one line) and B, at the
 block diagonal matrix 0 ⊕ T. -/
-noncomputable abbrev _root_.New.Space.Splitting.borderedCentreCoeff (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p)
+noncomputable abbrev _root_.UnitaryGroups.Space.Splitting.borderedCentreCoeff (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p)
     (T : Matrix p p E) (f : G E s → ℂ) : G E s → ℂ :=
   (A.comp B).centreCoeff (fromBlocks 0 0 0 T) f
 
 variable {A : W.Splitting W₀ Unit} {B : W₀.Splitting W₂ p} {D : W.Splitting W₁ p}
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B, the central element for the composite of A and
 B with blocks z, b, c, N is the product of the central element for D at N, the shift n₋(b − cᴴ) and
 the central element for A at z. -/
-lemma _root_.New.Space.Splitting.radicalCentre_comp_fromBlocks (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.radicalCentre_comp_fromBlocks (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (z : Matrix Unit Unit (𝔸 E)) (b : Matrix Unit p (𝔸 E)) (c : Matrix p Unit (𝔸 E))
     (N : Matrix p p (𝔸 E)) :
     (A.comp B).radicalCentre (fromBlocks z b c N) =
@@ -649,13 +706,14 @@ lemma _root_.New.Space.Splitting.radicalCentre_comp_fromBlocks (hD : D.kAdelic =
     fromBlocks_neg, fromCols_mul_fromBlocks, fromCols_mul_fromRows, Matrix.mul_assoc]
   abel
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let `A` split one hyperbolic plane off `W` over `W₀`, `B` split `p` planes off `W₀` over `W₂`,
 and `D` split `p` planes off `W` over `W₁`. Let the frame of `D` be the image under `A` of the frame
 of `B` (`hD`), and let `f` be automorphic. Then the coefficient of `f` along the composite of `A`
 and `B` at `0 ⊕ T` is the mean, over the centre of the radical for `A`, of the partial mean f⁺. Here
 f⁺(g) is the mean over adelic rows `b` modulo rational rows of the coefficient of `f` along `D` at
 `T` at `n₋(b) g`. -/
-lemma _root_.New.Space.Splitting.borderedCentreCoeff_eq_quotMean (hD : D.kAdelic = A.iAdelic * B.kAdelic) {f : G E s → ℂ}
+lemma _root_.UnitaryGroups.Space.Splitting.borderedCentreCoeff_eq_quotMean (hD : D.kAdelic = A.iAdelic * B.kAdelic) {f : G E s → ℂ}
     (hf : IsAutFunction W f) (T : Matrix p p E) (g : G E s) :
     A.borderedCentreCoeff B T f g =
       quotMean (ratMatrices E Unit Unit) fun z : Matrix Unit Unit (𝔸 E) ↦
@@ -715,18 +773,20 @@ lemma _root_.New.Space.Splitting.borderedCentreCoeff_eq_quotMean (hD : D.kAdelic
   exact (quotMean_quotMean _ hΦ _ φ₁ hφ₁ hφ₁_rat
     fun M ↦ ⟨(M.toBlocks₁₁, M), M.fromBlocks_toBlocks⟩).symm
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- If the frame of D is the image of the frame of B, the centre of the radical for A fixes it. -/
-lemma _root_.New.Space.Splitting.actsOnFrame_radicalCentre_one (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.actsOnFrame_radicalCentre_one (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     (z : Matrix Unit Unit (𝔸 E)) : D.ActsOnFrame (A.radicalCentre z) 1 := by
   simp [hD, Matrix.add_mul, Matrix.mul_assoc]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting UnitaryGroups.Space.Splitting.ShearInvariant in
 /-- Let the frame of `D` be the image under `A` of the frame of `B` (`hD`), let `f` be automorphic,
 `T` a p×p matrix over E and `U` a nonempty set of finite places, and let f⁺(x) be the mean, over
 adelic rows b modulo rational rows, of the Fourier coefficient of `f` along `D` at `T` at
 `A.symm.lineShift B b * x`. If f⁺ takes the same value at `g` and at νg for every shear
 ν = 1 + ē·uc − e·a (e the idempotent adele of `U`, u = `A.kAdelic`, cu = 0), then
 f⁺(`A.radicalCentre z * g`) = f⁺(g) for every adelic 1×1 matrix `z`. -/
-lemma _root_.New.Space.Splitting.ShearInvariant.partialMean_radicalCentre_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.ShearInvariant.partialMean_radicalCentre_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     {f : G E s → ℂ} (hf : IsAutFunction W f) {T : Matrix p p E} {U : Set (FinPlace E)}
     (hU : U.Nonempty) {g : G E s} (h_shear : A.ShearInvariant B D T f (idemAdele U) g) :
     ∀ z : Matrix Unit Unit (𝔸 E),
@@ -760,15 +820,17 @@ lemma _root_.New.Space.Splitting.ShearInvariant.partialMean_radicalCentre_mul (h
     simp [sub_eq_add_neg, Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc, add_comm]
   rw [AddChar.map_add_eq_mul, mul_assoc, h_rat, h_shear _ _ (by simp [Matrix.mul_assoc]) h_mat]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting UnitaryGroups.Space.Splitting.ShearInvariant in
 /-- Let the frame of D be the image of the frame of B, let f be automorphic and U a nonempty set of
 finite places. If the partial mean f⁺ is invariant at g under the shears for U, then f⁺(g) is the
 coefficient of f along the composite of A and B at 0 ⊕ T. -/
-lemma _root_.New.Space.Splitting.ShearInvariant.borderedCentreCoeff_eq (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.ShearInvariant.borderedCentreCoeff_eq (hD : D.kAdelic = A.iAdelic * B.kAdelic)
     {f : G E s → ℂ} (hf : IsAutFunction W f) {T : Matrix p p E} {U : Set (FinPlace E)}
     (hU : U.Nonempty) {g : G E s} (h_shear : A.ShearInvariant B D T f (idemAdele U) g) :
     A.borderedCentreCoeff B T f g = A.partialMean B D T f g := by
   simp [borderedCentreCoeff_eq_quotMean hD hf, h_shear.partialMean_radicalCentre_mul hD hf hU]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let the frame of D be the image of the frame of B, let f be automorphic, T a p×p matrix over E
 and U a nonempty set of finite places. Let f⁺(g) be the mean over adelic rows b, modulo rational
 ones, of the coefficient of f along D at T at n₋(b) g. Suppose f⁺ is invariant at all points z g,
@@ -776,7 +838,7 @@ for z in the adelic centre of the radical for A, under the shears for U: the ν 
 1 + ē·uc − e·a, where e is the idempotent of U, u the isotropic vector of A and cu = 0. Then the
 coefficient of f along the composite of A and B at 0 ⊕ T is invariant at g under the elements
 `A.radicalElement c z` of the adelic radical for A. -/
-lemma _root_.New.Space.Splitting.borderedCentreCoeff_radicalElement_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
+lemma _root_.UnitaryGroups.Space.Splitting.borderedCentreCoeff_radicalElement_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic)
   {f : G E s → ℂ}
     (hf : IsAutFunction W f) {T : Matrix p p E} {U : Set (FinPlace E)} (hU : U.Nonempty)
     {g : G E s} (h_shear : ∀ z : Matrix Unit Unit (𝔸 E),
@@ -793,7 +855,7 @@ lemma _root_.New.Space.Splitting.borderedCentreCoeff_radicalElement_mul (hD : D.
   let u : Matrix (Unit ⊕ p) (Unit ⊕ p) E := fromBlocks 1 (Yᴴ * W₀.J * B.k) 0 1
   have h_frame : (A.comp B).ActsOnFrame (A.radicalElement Y₀ 0) (u.map toAdele) := by
     have hB : B.kAdelic = W₀.x⁻¹.val * B.k.map toAdele := rfl
-    simp [Y₀, u, hB, ← Matrix.mul_assoc, add_comm, New.Space.map_J, comp_kAdelic, actsOnFrame_radicalElement,
+    simp [Y₀, u, hB, ← Matrix.mul_assoc, add_comm, UnitaryGroups.Space.map_J, comp_kAdelic, actsOnFrame_radicalElement,
       radicalElement_mul_iAdelic, Matrix.add_mul, fromBlocks_map, fromCols_mul_fromBlocks]
   have h_rat (g' : G E s) :
       A.borderedCentreCoeff B T f (A.radicalElement Y₀ 0 * g') =
@@ -833,6 +895,7 @@ lemma _root_.New.Space.Splitting.borderedCentreCoeff_radicalElement_mul (hD : D.
     simp [ν, z', radicalElement_mul]
   rw [h_split, mul_assoc, mul_assoc, h_rat, ← h_central, h_centre, h_local]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Singularity. Let the frame of D be the image of the frame of B, let f be automorphic, T a p×p
 matrix over E, U a nonempty set of finite places and e an adele. Let f⁺(g) be the mean over adelic
 rows b, modulo rational ones, of the coefficient of f along D at T at n₋(b) g. Suppose f⁺ is
@@ -840,7 +903,7 @@ invariant under the shears 1 + 1̄_U·uc − 1_U·a for U (1_U the idempotent of
 vector of A, cu = 0) at all points that fix e·k, k the frame of D. If g and h g fix e·k, for
 h = `A.radicalElement c z` in the adelic radical of the stabiliser of the line of A, then
 f⁺(h g) = f⁺(g). -/
-lemma _root_.New.Space.Splitting.partialMean_radicalElement_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic) {f : G E s → ℂ}
+lemma _root_.UnitaryGroups.Space.Splitting.partialMean_radicalElement_mul (hD : D.kAdelic = A.iAdelic * B.kAdelic) {f : G E s → ℂ}
     (hf : IsAutFunction W f) {T : Matrix p p E} {U : Set (FinPlace E)} (hU : U.Nonempty) {e : 𝔸 E}
     (h_shear : ∀ g ∈ D.frameStabilizer e, A.ShearInvariant B D T f (idemAdele U) g) {g : G E s}
     {c : Matrix ((p ⊕ p) ⊕ n₂) Unit (𝔸 E)} {z : Matrix Unit Unit (𝔸 E)}

@@ -10,30 +10,32 @@ This file sets up the character theory of a finite group `G` that is used for th
 
 ## Main definitions and results
 
-* `New.IsIrreducibleChar`: characters of norm one that satisfy the convolution identity with every
+* `MatrixAlgebra.IsIrreducibleChar`: characters of norm one that satisfy the convolution identity with every
   class function.
-* `New.virtualChars S G`: the `S`-span of the characters, a subalgebra of `G → ℂ`; for `S = ℤ` these
-  are the virtual characters, for `S = ℕ` the characters (`New.isChar_of_mem_virtualChars`).
-* `New.IsCentralProj`: central idempotents e of the group algebra ℂ[H] of any group H. Their
+* `MatrixAlgebra.virtualChars S G`: the `S`-span of the characters, a subalgebra of `G → ℂ`; for `S = ℤ` these
+  are the virtual characters, for `S = ℕ` the characters (`MatrixAlgebra.isChar_of_mem_virtualChars`).
+* `MatrixAlgebra.IsCentralProj`: central idempotents e of the group algebra ℂ[H] of any group H. Their
   coefficients are class functions; 1 − e, the image of e under a ring endomorphism of ℂ and tensor
   products are again central idempotents.
-* `New.IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast`,
-  `New.IsClassFunction.mem_virtualChars`, `New.IsClassFunction.exists_eq_mul_groupAlgElem_mul`:
+* `MatrixAlgebra.IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast`,
+  `MatrixAlgebra.IsClassFunction.mem_virtualChars`, `MatrixAlgebra.IsClassFunction.exists_eq_mul_groupAlgElem_mul`:
   criteria for a class function `f` to be an irreducible character, for `f` to be a combination of
   characters with coefficients in a given semiring, and for an element of `ℂ[G]` to be recovered
-  from its product with `New.groupAlgElem f`. They are collected in
-  `New.isIrreducibleChar_and_mem_virtualChars_and_exists_mul`.
-* `New.IsCentralProj.isChar_card_mul_coeff`: for a central idempotent `e` of `ℂ[G]`, the function
+  from its product with `MatrixAlgebra.groupAlgElem f`. They are collected in
+  `MatrixAlgebra.isIrreducibleChar_and_mem_virtualChars_and_exists_mul`.
+* `MatrixAlgebra.IsCentralProj.isChar_card_mul_coeff`: for a central idempotent `e` of `ℂ[G]`, the function
   `g ↦ |G| · e(g)` is a character. Its pairing with any character is the rank of an idempotent, so a
   natural number. It is the character of a representation of dimension at most `|G|`
-  (`New.IsCentralProj.exists_character_eq_and_finrank_le_card`), so the coefficients of `e` have
-  norm at most `1` (`New.IsCentralProj.norm_coeff_le_one`).
-* `New.IsCentralProj.self_adjoint`, `New.IsCentralProj.sum_norm_sq_conv_le`: a central idempotent of
+  (`MatrixAlgebra.IsCentralProj.exists_character_eq_and_finrank_le_card`), so the coefficients of `e` have
+  norm at most `1` (`MatrixAlgebra.IsCentralProj.norm_coeff_le_one`).
+* `MatrixAlgebra.IsCentralProj.self_adjoint`, `MatrixAlgebra.IsCentralProj.sum_norm_sq_conv_le`: a central idempotent of
   `ℂ[G]` acts self-adjointly for every `G`-invariant form that is sesquilinear for `σ⁻¹ ∘ conj ∘ σ`,
   complex conjugation transported along an automorphism `σ` of `ℂ`. So it acts as an orthogonal
   projection in every unitary representation. Hence convolution with it does not increase `ℓ²`
   norms.
 -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -42,12 +44,12 @@ noncomputable section
 /-!
 ## Averages, inner products, characters and group algebra elements
 
-The basic definitions: `New.finMean`, `New.classInner`, `New.groupAlgElem` (a function `f` as the
-element `∑ g, f g • g` of the group algebra), `New.IsChar`, `New.IsClassFunction` and
-`New.IsIrreducibleChar`.
+The basic definitions: `MatrixAlgebra.finMean`, `MatrixAlgebra.classInner`, `MatrixAlgebra.groupAlgElem` (a function `f` as the
+element `∑ g, f g • g` of the group algebra), `MatrixAlgebra.IsChar`, `MatrixAlgebra.IsClassFunction` and
+`MatrixAlgebra.IsIrreducibleChar`.
 -/
 
-namespace New
+namespace MatrixAlgebra
 
 variable {G : Type*} [Group G] [Finite G] (f h : G → ℂ)
 
@@ -73,24 +75,24 @@ def IsChar : Prop := ∃ V : FDRep ℂ G, V.character = f
 abbrev IsClassFunction : Prop := ∀ g x : G, f (x * g * x⁻¹) = f g
 
 /-- The function `f` is an irreducible character, in the following form: (a) `f` is a character,
-(b) its norm `New.classInner f f` is `1`, and (c) for every class function `h` and every `y`,
+(b) its norm `MatrixAlgebra.classInner f f` is `1`, and (c) for every class function `h` and every `y`,
 `f 1 * finMean (t ↦ conj (f t) * h (t * y)) = classInner f h * f y`. Clause (c) says that `h`
 acts by a scalar in the representation. The lemma
-`New.IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast` gives a criterion for all three
+`MatrixAlgebra.IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast` gives a criterion for all three
 clauses. -/
 def IsIrreducibleChar : Prop :=
   IsChar f ∧ classInner f f = 1 ∧
   ∀ h : G → ℂ, IsClassFunction h → ∀ y : G,
     f 1 * finMean (fun t ↦ starRingEnd ℂ (f t) * h (t * y)) = classInner f h * f y
 
-end New
+end MatrixAlgebra
 
-namespace New
+namespace MatrixAlgebra
 
 /-!
 ## Averages of complex functions on finite sets
 
-`New.finMean f` is the mean of a complex function on a finite type.
+`MatrixAlgebra.finMean f` is the mean of a complex function on a finite type.
 -/
 
 section Average
@@ -144,9 +146,9 @@ end Average
 /-!
 ## Characters and the algebra of virtual characters
 
-* `New.IsChar.exists_sum_addChar_zpowers`: on a cyclic subgroup a character is a sum of linear
-  characters; hence `New.IsChar.apply_inv`, `New.IsChar.isIntegral`, `New.IsChar.norm_apply_le` and
-  `New.IsChar.star`.
+* `MatrixAlgebra.IsChar.exists_sum_addChar_zpowers`: on a cyclic subgroup a character is a sum of linear
+  characters; hence `MatrixAlgebra.IsChar.apply_inv`, `MatrixAlgebra.IsChar.isIntegral`, `MatrixAlgebra.IsChar.norm_apply_le` and
+  `MatrixAlgebra.IsChar.star`.
 -/
 
 section VirtualCharacters
@@ -323,10 +325,10 @@ end VirtualCharacters
 /-!
 ## Central projections of group algebras and their tensor products
 
-* `New.piTensorElem`: the tensor product ⊗ x_i in ℂ[∏ G_i] of elements x_i of ℂ[G_i], for a finite
+* `MatrixAlgebra.piTensorElem`: the tensor product ⊗ x_i in ℂ[∏ G_i] of elements x_i of ℂ[G_i], for a finite
   index type ι. If every x_i is a central idempotent, so is ⊗ x_i
-  (`New.IsCentralProj.piTensorElem`).
-* `New.piTensorElem_apply_eq_zero`, `New.piTensorElem_mul_eq_zero`: a tensor product kills a vector,
+  (`MatrixAlgebra.IsCentralProj.piTensorElem`).
+* `MatrixAlgebra.piTensorElem_apply_eq_zero`, `MatrixAlgebra.piTensorElem_mul_eq_zero`: a tensor product kills a vector,
   or another tensor product, as soon as one factor does.
 -/
 
@@ -423,9 +425,9 @@ lemma one_sub (h : IsCentralProj e) : IsCentralProj (1 - e) :=
 lemma map (h : IsCentralProj e) (σ : ℂ →+* ℂ) : IsCentralProj (mapRingHom H σ e) :=
   ⟨h.isIdempotentElem.map (mapRingHom H σ), fun g x ↦ by simp [h.isClassFunction g x]⟩
 
-lemma piTensorElem (h : ∀ i : ι, IsCentralProj (x i)) : IsCentralProj (New.piTensorElem x) := by
+lemma piTensorElem (h : ∀ i : ι, IsCentralProj (x i)) : IsCentralProj (MatrixAlgebra.piTensorElem x) := by
   have h_idem : IsIdempotentElem x := funext fun i ↦ (h i).isIdempotentElem
-  exact ⟨h_idem.map New.piTensorElem, fun g s ↦ by simp [(h _).isClassFunction _ _]⟩
+  exact ⟨h_idem.map MatrixAlgebra.piTensorElem, fun g s ↦ by simp [(h _).isClassFunction _ _]⟩
 
 end IsCentralProj
 
@@ -434,10 +436,10 @@ end CentralProjections
 /-!
 ## Irreducibility criteria and expansion of class functions
 
-* `New.sum_mul_trace_block_eq_card_mul`, `New.classInner_eq_sum_of_eq_sum`: the trace computation
+* `MatrixAlgebra.sum_mul_trace_block_eq_card_mul`, `MatrixAlgebra.classInner_eq_sum_of_eq_sum`: the trace computation
   behind the expansion of a class function in the block characters, and Parseval's identity.
-* `New.IsChar.asAlgebraHom_groupAlgElem_eq_zero_iff`: `∑ g, conj (χ g) • g` acts as zero in `ρ` iff
-  `χ` is orthogonal to the character of `ρ`. `New.IsChar.asAlgebraHom_groupAlgElem_eq_zero` is a
+* `MatrixAlgebra.IsChar.asAlgebraHom_groupAlgElem_eq_zero_iff`: `∑ g, conj (χ g) • g` acts as zero in `ρ` iff
+  `χ` is orthogonal to the character of `ρ`. `MatrixAlgebra.IsChar.asAlgebraHom_groupAlgElem_eq_zero` is a
   sufficient condition for `∑ g, χ (i g * s) • g` to act as zero, `i` a group homomorphism.
 -/
 
@@ -521,7 +523,7 @@ lemma sum_mul_trace_block_eq_card_mul {φ : G → ℂ} {c : Fin n → ℂ}
 end Blocks
 
 omit [Group G] in
-/-- Parseval's identity: if `φ = ∑ i, ⟨χ i, φ⟩ • χ i` for the inner product `New.classInner`, then
+/-- Parseval's identity: if `φ = ∑ i, ⟨χ i, φ⟩ • χ i` for the inner product `MatrixAlgebra.classInner`, then
 `⟨φ, f⟩ = ∑ i, conj ⟨χ i, φ⟩ * ⟨χ i, f⟩`. -/
 lemma classInner_eq_sum_of_eq_sum {ι : Type*} [Fintype ι] {χ : ι → G → ℂ} {φ : G → ℂ}
     (hφ : φ = ∑ i : ι, classInner (χ i) φ • χ i) (f : G → ℂ) :
@@ -556,7 +558,7 @@ lemma eq_of_eq_sum_of_classInner_eq_intCast {ι : Type*} [Fintype ι] {χ : ι �
     linarith
 
 /-- A finite family `χ i` of characters of a finite group `G` in which every class function expands.
-The brackets `⟨ , ⟩` denote the inner product `New.classInner`. -/
+The brackets `⟨ , ⟩` denote the inner product `MatrixAlgebra.classInner`. -/
 structure IsExpansionFamily {ι : Type*} [Fintype ι] (χ : ι → G → ℂ) : Prop where
   /-- Each `χ i` is a character. -/
   isChar (i : ι) : IsChar (χ i)
@@ -594,7 +596,7 @@ lemma exists_isExpansionFamily : ∃ (n : ℕ) (χ : Fin n → G → ℂ), IsExp
     simp [h_inner φ hφ, mul_assoc, ← mul_sum, h_trace]
 
 /-- Let `f` and `I` be class functions on a finite group `G` with `⟨I, f⟩ ≠ 0`, `⟨f, f⟩ = 1` and
-`0 ≤ re (f 1)`, where `⟨ , ⟩` is the inner product `New.classInner`. Suppose `⟨χ, f⟩` is an integer
+`0 ≤ re (f 1)`, where `⟨ , ⟩` is the inner product `MatrixAlgebra.classInner`. Suppose `⟨χ, f⟩` is an integer
 for every character `χ` with `⟨χ, I⟩ ≠ 0` and `χ 1 * ⟨χ, I (· * y)⟩ = ⟨χ, I⟩ * χ y` for all `y`.
 Then `f` is an irreducible character. -/
 lemma IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast {I : G → ℂ}
@@ -629,8 +631,8 @@ lemma IsClassFunction.mem_virtualChars (hf : IsClassFunction f)
   simpa [hm] using Subalgebra.smul_mem _ (hχ.isChar i).mem_virtualChars m
 
 /-- Let `f` be a class function on a finite group `G`. Suppose `a ∈ ℂ[G]` acts as zero in every
-finite-dimensional representation in which `New.groupAlgElem f = ∑ g, f g • g` acts as zero. Then
-`a = u * New.groupAlgElem f * a` for some `u ∈ ℂ[G]`. -/
+finite-dimensional representation in which `MatrixAlgebra.groupAlgElem f = ∑ g, f g • g` acts as zero. Then
+`a = u * MatrixAlgebra.groupAlgElem f * a` for some `u ∈ ℂ[G]`. -/
 lemma IsClassFunction.exists_eq_mul_groupAlgElem_mul (hf : IsClassFunction f) (a : ℂ[G])
     (ha : ∀ V : FDRep ℂ G, asAlgebraHom V.ρ (groupAlgElem f) = 0 → asAlgebraHom V.ρ a = 0) :
     ∃ u : ℂ[G], a = u * groupAlgElem f * a := by
@@ -647,11 +649,11 @@ lemma IsClassFunction.exists_eq_mul_groupAlgElem_mul (hf : IsClassFunction f) (a
   · simp [hc, hi, algebraMap_eq_smul_one]
 
 /-- Three criteria for a class function `f` on a finite group `G`, collected in one statement:
-(a) `New.IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast`, for `f` to be an irreducible
-character; (b) `New.IsClassFunction.mem_virtualChars`, for `f` to be a `Z`-combination of
+(a) `MatrixAlgebra.IsClassFunction.isIrreducibleChar_of_classInner_eq_intCast`, for `f` to be an irreducible
+character; (b) `MatrixAlgebra.IsClassFunction.mem_virtualChars`, for `f` to be a `Z`-combination of
 characters, `Z` a commutative semiring with `ℂ` a `Z`-algebra;
-(c) `New.IsClassFunction.exists_eq_mul_groupAlgElem_mul`, for a left multiple of
-`New.groupAlgElem f` to fix an element `a` of `ℂ[G]`. -/
+(c) `MatrixAlgebra.IsClassFunction.exists_eq_mul_groupAlgElem_mul`, for a left multiple of
+`MatrixAlgebra.groupAlgElem f` to fix an element `a` of `ℂ[G]`. -/
 lemma isIrreducibleChar_and_mem_virtualChars_and_exists_mul (hf_class : IsClassFunction f) :
     (∀ I : G → ℂ, IsClassFunction I → classInner I f ≠ 0 → classInner f f = 1 → 0 ≤ (f 1).re →
       (∀ χ : G → ℂ, IsChar χ → classInner χ I ≠ 0 →
@@ -690,7 +692,7 @@ lemma IsChar.asAlgebraHom_groupAlgElem_eq_zero {χ : H → ℂ} (hχ : IsChar χ
     _ = 0 := by rw [h_tensor, map_zero]
 
 /-- For a character `χ` and finite-dimensional `ρ`, the element `∑ g, conj (χ g) • g` acts as zero
-in `ρ` iff `χ` is orthogonal to the character of `ρ` for the inner product `New.classInner`. -/
+in `ρ` iff `χ` is orthogonal to the character of `ρ` for the inner product `MatrixAlgebra.classInner`. -/
 lemma IsChar.asAlgebraHom_groupAlgElem_eq_zero_iff (h : IsChar χ) :
     ρ.asAlgebraHom (groupAlgElem (conj ∘ χ)) = 0 ↔ classInner χ ρ.character = 0 := by
   refine ⟨fun h_zero ↦ ?_, fun h_zero ↦ ?_⟩
@@ -703,7 +705,7 @@ lemma IsChar.asAlgebraHom_groupAlgElem_eq_zero_iff (h : IsChar χ) :
 
 end IrreducibleCharacters
 
-end New
+end MatrixAlgebra
 
 /-! ## Integrality of central projections -/
 
@@ -718,7 +720,7 @@ variable {G : Type*} [Group G] [Finite G] {e : ℂ[G]}
 /-- If `e` is a central idempotent of the complex group algebra of a finite group `G`, then
 `g ↦ |G| · e(g)`, with `e(g)` the coefficient of `g`, is the character of a finite-dimensional
 representation of `G`. -/
-lemma New.IsCentralProj.isChar_card_mul_coeff (h : IsCentralProj e) :
+lemma MatrixAlgebra.IsCentralProj.isChar_card_mul_coeff (h : IsCentralProj e) :
     IsChar fun g : G ↦ Nat.card G * e.coeff g := by
   -- The pairing of |G|·e with a character χ is the trace of e on a representation with character
   -- conj χ. As e acts there by an idempotent, this trace is a natural number, the rank.
@@ -740,7 +742,7 @@ lemma New.IsCentralProj.isChar_card_mul_coeff (h : IsCentralProj e) :
 /-- If `e` is a central idempotent of the complex group algebra of a finite group `G`, then
 `g ↦ |G| · e(g)`, with `e(g)` the coefficient of `g`, is the character of a representation of `G` of
 dimension at most `|G|`. -/
-lemma New.IsCentralProj.exists_character_eq_and_finrank_le_card (h : IsCentralProj e) :
+lemma MatrixAlgebra.IsCentralProj.exists_character_eq_and_finrank_le_card (h : IsCentralProj e) :
     ∃ V : FDRep ℂ G,
       V.character = (fun g : G ↦ Nat.card G * e.coeff g) ∧
       Module.finrank ℂ V ≤ Nat.card G := by
@@ -757,7 +759,7 @@ lemma New.IsCentralProj.exists_character_eq_and_finrank_le_card (h : IsCentralPr
   exact ⟨V, hV, Nat.le.intro (mod_cast h_sum)⟩
 
 /-- The coefficients of a central idempotent of `ℂ[G]` have norm at most `1`. -/
-lemma New.IsCentralProj.norm_coeff_le_one (h : IsCentralProj e) (g : G) : ‖e.coeff g‖ ≤ 1 := by
+lemma MatrixAlgebra.IsCentralProj.norm_coeff_le_one (h : IsCentralProj e) (g : G) : ‖e.coeff g‖ ≤ 1 := by
   obtain ⟨V, hV, h_dim⟩ := h.exists_character_eq_and_finrank_le_card
   refine le_of_mul_le_mul_left (a := (Nat.card G : ℝ)) ?_ (Nat.cast_pos.2 Nat.card_pos)
   calc (Nat.card G : ℝ) * ‖e.coeff g‖ = ‖V.character g‖ := by simp [hV]
@@ -772,7 +774,7 @@ section CentralConvolution
 
 open LinearMap LinearIsometryEquiv
 
-namespace New.IsCentralProj
+namespace MatrixAlgebra.IsCentralProj
 
 variable {G : Type*} [Group G] [Fintype G] {e : MonoidAlgebra ℂ G}
 
@@ -824,7 +826,7 @@ lemma sum_norm_sq_conv_le {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 
   -- write both norms in coordinates and square
   simpa (disch := positivity) [ρ, L, PiLp.norm_eq_of_L2, asAlgebraHom_eq_sum] using h_norm
 
-end New.IsCentralProj
+end MatrixAlgebra.IsCentralProj
 
 end CentralConvolution
 

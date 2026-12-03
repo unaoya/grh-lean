@@ -12,44 +12,46 @@ public import Representations.UnitaryGroups.Adelic.Unitary.SphericalVectors
 # The p-adic gauge of algebraic forms, class sums, and integral forms of a level
 
 Fix a prime `p` and a map `ιₚ : ℂ →+* ℂ_[p]`, written ι in prose and given by the instance
-`[ι : PadicPlace p]`. The gauge `New.weylGauge κ e g ξ` is the largest `p`-adic absolute value of a
+`[ι : PadicPlace p]`. The gauge `AutomorphicForm.weylGauge κ e g ξ` is the largest `p`-adic absolute value of a
 coordinate of `g⁻¹ ι(ξ)`, for a finite adelic unitary point `g` acting in weight `(κ, e)`. It
-measures the `p`-integrality of the values of algebraic forms (`New.AlgForm`). The file proves
-invariance properties of the gauge, bounds the forms `New.deltaForm` on `New.stdSpace E n` that are
+measures the `p`-integrality of the values of algebraic forms (`AutomorphicForm.AlgForm`). The file proves
+invariance properties of the gauge, bounds the forms `AutomorphicForm.deltaForm` on `UnitaryGroups.stdSpace E n` that are
 supported on one double coset, bounds class sums over `Γ \ G / K`, and studies the sizes of
 algebraic forms whose level is cut out at finitely many split places.
 
 ## Main definitions and results
 
-* `New.exists_mul_mem_integralAbove`: a rational point moves `g` to a point integral above `p`.
-* `New.LevelPlaces.LevelForm`: forms of weight (κ, e) on which the level `New.levelOf` of H acts
+* `AutomorphicForm.exists_mul_mem_integralAbove`: a rational point moves `g` to a point integral above `p`.
+* `AutomorphicForm.LevelPlaces.LevelForm`: forms of weight (κ, e) on which the level `UnitaryGroups.levelOf` of H acts
   through χ, a finite-dimensional inner product space under the class sum of the Gram pairing.
-* `New.gramForm_mem_embValRing`: the Gram pairing of two vectors of gauge at most one, for
-  `ι ∘ conj` and for `ι`, is integral; `New.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`: so is
+* `AutomorphicForm.gramForm_mem_embValRing`: the Gram pairing of two vectors of gauge at most one, for
+  `ι ∘ conj` and for `ι`, is integral; `AutomorphicForm.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`: so is
   the inner product of two such forms, after multiplication by a common multiple of the orders of
   the stabilisers.
-* `New.LevelPlaces.LevelForm.valueCoord`, `New.LevelPlaces.LevelForm.valueMetric`: coordinates of a
+* `AutomorphicForm.LevelPlaces.LevelForm.valueCoord`, `AutomorphicForm.LevelPlaces.LevelForm.valueMetric`: coordinates of a
   form in which the inner product has a rational matrix, if the classes have no nontrivial
   automorphisms.
-* `New.Rows.weylGauge_classSum_le_one`: `p`-integrality (gauge `New.weylGauge` at most one) passes
+* `AutomorphicForm.Rows.weylGauge_classSum_le_one`: `p`-integrality (gauge `AutomorphicForm.weylGauge` at most one) passes
   to the class sum after multiplication by a common multiple of the orders of the stabilisers.
 
 Notions from other files:
-* `New.weylGauge`: at the infinite place τ, g⁻¹ acts through its component at the prime induced by
+* `AutomorphicForm.weylGauge`: at the infinite place τ, g⁻¹ acts through its component at the prime induced by
   the embedding x ↦ ι(Φ_τ(x̄)) of E into ℂ_p.
-* `New.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
-* `New.integralAbove`: the subgroup of finite adelic unitary points whose components at all primes
+* `UnitaryGroups.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
+* `AutomorphicForm.integralAbove`: the subgroup of finite adelic unitary points whose components at all primes
   above p are integral invertible matrices.
-* `New.classSum`: the class sum of f, that is, the sum over the double cosets c in Γ\G/K of
-  f(g_c)/#(Γ ∩ g_c K g_c⁻¹), with g_c a chosen representative; `New.classAut` is Γ ∩ gKg⁻¹.
-* `New.stdLevel`: K₀ = G_f ∩ GL_n(Ô), the stabiliser of the standard lattice in the finite adelic
-  unitary group G_f = `New.Gf`; `New.maxCompactAt n w` is its part supported at w and w̄.
+* `NumberFields.classSum`: the class sum of f, that is, the sum over the double cosets c in Γ\G/K of
+  f(g_c)/#(Γ ∩ g_c K g_c⁻¹), with g_c a chosen representative; `NumberFields.classAut` is Γ ∩ gKg⁻¹.
+* `UnitaryGroups.stdLevel`: K₀ = G_f ∩ GL_n(Ô), the stabiliser of the standard lattice in the finite adelic
+  unitary group G_f = `UnitaryGroups.Gf`; `UnitaryGroups.maxCompactAt n w` is its part supported at w and w̄.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms` and `NumberTheory.NumberFields.Adelic.Hecke.ClassSums` for
 sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -58,11 +60,11 @@ noncomputable section
 /-!
 ## Invariance of the gauge, integral forms, weak approximation above p
 
-* `New.GaugeLe`, `New.IntegralFormAt`: bounds for forms, and the module of integral forms over the
-  valuation ring `New.embValRing` of `ι`.
+* `AutomorphicForm.GaugeLe`, `AutomorphicForm.IntegralFormAt`: bounds for forms, and the module of integral forms over the
+  valuation ring `AutomorphicForm.embValRing` of `ι`.
 -/
 
-namespace New
+namespace AutomorphicForm
 
 open NormedField Space IsUltrametricDist Matrix Function
 open NumberField (InfinitePlace)
@@ -217,16 +219,16 @@ lemma weylGauge_le_one_of_integralAbove (φ : AlgForm (E := E) n κ e)
   obtain ⟨γ, hγ, -⟩ := exists_mul_mem_integralAbove p g 1
   exact weylGauge_le_one_of_translated_integralAbove φ g γ hγ (h_coord _ hγ)
 
-end New
+end AutomorphicForm
 
 /-!
 ## Classes at a level and the gauge of delta forms
 
-* `New.StdClasses`: the set of classes `Γ \ G_f / K` at a level `K`, where `G_f = New.Gf E n` is the
+* `AutomorphicForm.StdClasses`: the set of classes `Γ \ G_f / K` at a level `K`, where `G_f = UnitaryGroups.Gf E n` is the
   finite adelic group and `Γ` is the image of its rational points.
-* `New.Rows.weylGauge_deltaForm_le`: the values of the delta form made from `v` at `x` have gauge at
+* `AutomorphicForm.Rows.weylGauge_deltaForm_le`: the values of the delta form made from `v` at `x` have gauge at
   most the gauge of `v` at `x`.
-* `New.Rows.weylNormSq_deltaForm_le`: after any automorphism `σ` of `ℂ`, the values of the delta
+* `AutomorphicForm.Rows.weylNormSq_deltaForm_le`: after any automorphism `σ` of `ℂ`, the values of the delta
   form have squared norm at most `#Aut(x)²` times that of `σ ∘ v`.
 -/
 
@@ -234,7 +236,7 @@ section ClassReps
 
 open NumberField DoubleCoset
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ} (K : Subgroup (Gf E n)) {χ : K →* ℂ}
@@ -274,6 +276,7 @@ lemma exists_reps_integralAbove (p : ℕ) [Fact p.Prime] :
 
 variable [HasFiniteType stdRatPoints K] [Fact (χ =ᶠ[nhds 1] 1)]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- For a level K (an open subgroup of the stabiliser of the standard lattice) and χ with values of
 finite order, the delta form attached to χ, x, v (the form supported on the double coset of x that
 is made from the vector v) has, at every point g, gauge at ι at most the gauge of v at x. -/
@@ -299,12 +302,13 @@ lemma Rows.weylGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k : K, IsOfFinOrde
     simp [weylGauge_smul, h_norm, h_gauge]
   · simp [weylGauge]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- Let `χ` be a character of the subgroup `K` with values of finite order, trivial near `1`, where
 `K` has finite type for the rational points (so there are finitely many double cosets of the
 rational points and `K`), and `σ` a field automorphism of `ℂ`. The value at any `g` of the delta
 form at `x` made from `v`, after applying `σ` to its coordinates, has squared norm
-(`New.weylNormSq`) at most `#Aut(x)²` times that of `σ ∘ v`, where `Aut(x)` is the stabiliser
-`New.classAut` of the coset `x K` among the rational points. -/
+(`SchurModule.weylNormSq`) at most `#Aut(x)²` times that of `σ ∘ v`, where `Aut(x)` is the stabiliser
+`NumberFields.classAut` of the coset `x K` among the rational points. -/
 lemma Rows.weylNormSq_deltaForm_le (hχ : ∀ k : K, IsOfFinOrder (χ k)) (σ : ℂ ≃+* ℂ) (x : Gf E n)
     (v : WeylIndex n κ → ℂ) (g : Gf E n) :
     weylNormSq (σ ∘ (deltaForm stdEmbFin ((stdSpace E n).weightRep κ e) χ x v).val.val g) ≤
@@ -335,27 +339,27 @@ lemma Rows.weylNormSq_deltaForm_le (hχ : ∀ k : K, IsOfFinOrder (χ k)) (σ : 
     _ = (transporter K stdEmbFin x g).card * √(weylNormSq (σ ∘ v)) := by simp
     _ ≤ Nat.card (classAut stdEmbFin.range K x) * √(weylNormSq (σ ∘ v)) := by gcongr
 
-end New
+end AutomorphicForm
 
 end ClassReps
 
 /-!
 ## Algebraic forms of a level: class sum metrics and integral forms
 
-Algebraic forms on the standard definite space `New.stdSpace` whose level is cut out at finitely
+Algebraic forms on the standard definite space `UnitaryGroups.stdSpace` whose level is cut out at finitely
 many split places, and their sizes under the automorphisms of ℂ and the embeddings ℂ → ℂ_l.
 
-* `New.fockLetters`, `New.letterPoly`: substitution of sums of variables into the polynomial of a
+* `AutomorphicForm.fockLetters`, `AutomorphicForm.letterPoly`: substitution of sums of variables into the polynomial of a
   vector of weight κ.
-* `New.LevelPlaces.LevelForm.norm_map_inner_le`: Cauchy–Schwarz for a conjugate of the inner product.
-* `New.LevelPlaces.LevelForm.IntegralForm`, `New.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`:
+* `AutomorphicForm.LevelPlaces.LevelForm.norm_map_inner_le`: Cauchy–Schwarz for a conjugate of the inner product.
+* `AutomorphicForm.LevelPlaces.LevelForm.IntegralForm`, `AutomorphicForm.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`:
   forms integral at j : ℂ → ℂ_l, and integrality of their inner products.
 
-A form takes values in coordinate vectors indexed by `New.WeylIndex`, paired by the integer matrix
-`New.weylGram`.
+A form takes values in coordinate vectors indexed by `SchurModule.WeylIndex`, paired by the integer matrix
+`SchurModule.weylGram`.
 -/
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix NumberField MvPolynomial ComplexConjugate ComplexOrder Subgroup Real «GL» Finset
 
@@ -373,7 +377,7 @@ def fockLetters {Φ : Type} (s : r → ℤˣ) (ord : r → ℕ) (c : ℤˣ) :
     MatrixPoly (Σ _ : Φ, n) ℂ →ₐ[ℂ] MvPolynomial (Φ × n × r) ℂ :=
   aeval fun x : (Σ _ : Φ, n) × ℕ ↦ ∑ a : r with s a = c ∧ ord a = x.2, X (x.1.1, x.1.2, a)
 
-/-- The linear map sending ξ of weight κ to its polynomial `New.toPoly` ξ, with each variable
+/-- The linear map sending ξ of weight κ to its polynomial `SchurModule.toPoly` ξ, with each variable
 (τ, i, h) replaced by ∑ X(τ, i, a) over s(a) = c, ord(a) = h. -/
 def letterPoly {Φ : Type} [Fintype Φ] [DecidableEq Φ] (s : r → ℤˣ) (ord : r → ℕ) (c : ℤˣ)
     (κ : Φ → ℕ → ℕ) : (WeylIndexFamily (fun _ : Φ ↦ n) κ → ℂ) →ₗ[ℂ] MvPolynomial (Φ × n × r) ℂ :=
@@ -404,7 +408,7 @@ def normSqAt : ℝ :=
 
 /-- Cauchy–Schwarz for conjugates: for forms φ, φ' of one level and σ ∈ Aut ℂ, we have |σ⟨φ',
 φ⟩| ≤ ‖φ‖_σ·‖φ'‖_{σ'}, where σ' = conj ∘ σ ∘ conj and ‖φ‖²_σ = `φ.normSqAt σ` is the class sum of
-the squared Gram norms of the vectors σ(φ(g)). This is `New.norm_map_stdClassSum_gramForm_le` for
+the squared Gram norms of the vectors σ(φ(g)). This is `AutomorphicForm.norm_map_stdClassSum_gramForm_le` for
 the values of the two forms. -/
 lemma norm_map_inner_le :
     ‖σ (inner ℂ φ' φ)‖ ≤
@@ -412,9 +416,9 @@ lemma norm_map_inner_le :
   rw [inner_eq_stdClassSum, mul_comm]
   exact norm_map_stdClassSum_gramForm_le (levelOf S.placeAt H) σ φ' φ
 
-/-- Let `ρ` be the representation `New.weylRep κ e` and `G` the Gram matrix of weight `κ`. Then
+/-- Let `ρ` be the representation `SchurModule.weylRep κ e` and `G` the Gram matrix of weight `κ`. Then
 `G ρ(a) = ρ(aᵀ)ᵀ G`: the matrices of `a` and of its transpose are adjoint for `G`. -/
-lemma _root_.New.weylGramOver_mul_weylRep {Φ R : Type} [CommRing R] [IsDomain R] [CharZero R]
+lemma _root_.AutomorphicForm.weylGramOver_mul_weylRep {Φ R : Type} [CommRing R] [IsDomain R] [CharZero R]
     [Fintype Φ] [DecidableEq Φ] {κ : Φ → ℕ → ℕ} (e : Φ → ℤ) (a : Φ → GL n R) :
     (weylGramOver : Matrix (WeylIndex n κ) (WeylIndex n κ) R) * weylRep κ e a =
       (weylRep κ e fun τ : Φ ↦ transposeGL (a τ))ᵀ * weylGramOver := by
@@ -426,7 +430,7 @@ lemma _root_.New.weylGramOver_mul_weylRep {Φ R : Type} [CommRing R] [IsDomain R
 /-- For a unitary point `g` and `j : ℂ → ℂ_l`, the component of `g⁻¹` at the embedding of `E`
 induced by `j ∘ conj` at the infinite place `τ` is the transpose of the component of `g` at the one
 induced by `j`. -/
-lemma _root_.New.map_inv_weightEmbedding_comp_conj (g : Gf E n) (τ : InfinitePlace E) :
+lemma _root_.AutomorphicForm.map_inv_weightEmbedding_comp_conj (g : Gf E n) (τ : InfinitePlace E) :
     GeneralLinearGroup.map (adeleExtension (weightEmbedding (j.ιₚ.comp conj) τ)) g⁻¹.val =
       transposeGL (GeneralLinearGroup.map (adeleExtension (weightEmbedding j.ιₚ τ)) g.val) := by
   have h_conj : (weightEmbedding (E := E) (j.ιₚ.comp conj) τ).comp conj = weightEmbedding j.ιₚ τ :=
@@ -439,7 +443,7 @@ lemma _root_.New.map_inv_weightEmbedding_comp_conj (g : Gf E n) (τ : InfinitePl
 /-- Let `j : ℂ → ℂ_l`. If `u` has gauge at most 1 at `g` for `j ∘ conj`, and `v` has gauge at most 1
 at `g` for `j`, then the Gram pairing of `u` and `v` lies in the valuation ring `embValRing` of `j`.
 -/
-lemma _root_.New.gramForm_mem_embValRing {g : Gf E n} {u v : WeylIndex n κ → ℂ}
+lemma _root_.AutomorphicForm.gramForm_mem_embValRing {g : Gf E n} {u v : WeylIndex n κ → ℂ}
     (hu : weylGauge (ι := ⟨j.ιₚ.comp conj⟩) κ e g u ≤ 1)
     (hv : weylGauge (ι := j) κ e g v ≤ 1) : gramForm (n := n) u v ∈ embValRing (ι := j) := by
   -- For `j ∘ conj` the point `g⁻¹` acts by the transposes of the matrices `a τ` of `g` at `j`, and
@@ -469,8 +473,8 @@ lemma _root_.New.gramForm_mem_embValRing {g : Gf E n} {u v : WeylIndex n κ → 
   exact sum_mem fun i _ ↦ mul_mem ((norm_le_pi_norm x i).trans hx)
     (sum_mem fun k _ ↦ mul_mem (by simp [G]) ((norm_le_pi_norm y k).trans hy))
 
-/-- The forms integral at j : ℂ → ℂ_l: the module, over the valuation ring `New.embValRing` of j, of
-the forms φ whose value φ(g) has gauge `New.weylGauge` at most 1 for every g. -/
+/-- The forms integral at j : ℂ → ℂ_l: the module, over the valuation ring `AutomorphicForm.embValRing` of j, of
+the forms φ whose value φ(g) has gauge `AutomorphicForm.weylGauge` at most 1 for every g. -/
 def IntegralForm : Submodule embValRing (S.LevelForm H χ κ e) :=
   -- the preimage of `IntegralFormAt ⊤ 1` under `toSmoothForm`, with a plainer carrier
   Submodule.copy ((IntegralFormAt ⊤ 1).comap (toSmoothForm.restrictScalars embValRing))
@@ -563,16 +567,17 @@ end LevelForm
 
 end LevelPlaces
 
-end New
+end AutomorphicForm
 
 /-!
 ## Integrality and size of class sums
 
-Arithmetic of class sums `New.classSum Γ K f = ∑ f g / #Aut g` over `Γ \ G / K`, for functions with
-values in a weight module `New.WeylIndex V κ → ℂ`.
+Arithmetic of class sums `NumberFields.classSum Γ K f = ∑ f g / #Aut g` over `Γ \ G / K`, for functions with
+values in a weight module `SchurModule.WeylIndex V κ → ℂ`.
 -/
 
-namespace New.Rows
+namespace AutomorphicForm.Rows
+open MatrixAlgebra.Rows UnitaryGroups.Rows
 
 open NumberField HasFiniteType Nat
 
@@ -617,6 +622,6 @@ lemma sqrt_weylNormSq_classSum_le (σ : ℂ ≃+* ℂ) (hf : ∀ x : G, √(weyl
     _ ≤ ∑ _ : DoubleCosets Γ K, 1 * B := by grw [cast_inv_le_one, hf]
     _ = _ := by simp
 
-end New.Rows
+end AutomorphicForm.Rows
 
 end

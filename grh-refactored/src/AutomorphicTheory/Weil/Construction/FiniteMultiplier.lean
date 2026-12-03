@@ -10,37 +10,44 @@ public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 # Finite Heisenberg datum, its lattice vacuum and the finite multiplier
 
 This file treats the finite part of the standard Heisenberg model on vectors `ι → 𝔸f E` of finite
-adeles of a CM field `E`. The elements `j`, `α` and the character `υ` come from `New.WeilArithmeticData`, and
-`New.ψf` is the standard character. We write `Ô` for `New.Ô E`, `ψ₀` for the complex character
-`New.stdLattice.selfDualAddChar E`, z ↦ `ψf (j α ᾱ z)`, `x* y` for `star x ⬝ᵥ y`, and `c₀` for the
+adeles of a CM field `E`. The elements `j`, `α` and the character `υ` come from `Weil.WeilArithmeticData`, and
+`NumberFields.ψf` is the standard character. We write `Ô` for `NumberFields.Ô E`, `ψ₀` for the complex character
+`Weil.stdLattice.selfDualAddChar E`, z ↦ `ψf (j α ᾱ z)`, `x* y` for `star x ⬝ᵥ y`, and `c₀` for the
 integral element `WeilData.traceOne` of `E`, which satisfies `c₀ + star c₀ = 1`. This file builds
 the finite Heisenberg datum and its vacuum on the standard lattice. It defines the finite multiplier
-`Δ_f` through saturating matrices and proves its laws on the finite unitary group `New.Gf`. It also
+`Δ_f` through saturating matrices and proves its laws on the finite unitary group `UnitaryGroups.Gf`. It also
 proves a lemma that fixes a sign by a congruence modulo `4`.
 
 ## Main definitions and results
 
-* `New.stdLattice.isVacuum_finVac`: `New.stdLattice.finVac` is a vacuum (`New.Heisenberg.IsVacuum`)
-  for `New.stdLattice.finHeisenberg`. The convolution identity follows from
-  `New.stdLattice.finVac_add` and the self-duality of the lattice.
-* `New.glMultiplier`, `New.glMultiplier_mul_diagGL_mul`: the multiplier on `GL_ι(𝔸_f)` and its value
+* `Weil.stdLattice.isVacuum_finVac`: `Weil.stdLattice.finVac` is a vacuum (`Weil.Heisenberg.IsVacuum`)
+  for `Weil.stdLattice.finHeisenberg`. The convolution identity follows from
+  `Weil.stdLattice.finVac_add` and the self-duality of the lattice.
+* `Weil.glMultiplier`, `Weil.glMultiplier_mul_diagGL_mul`: the multiplier on `GL_ι(𝔸_f)` and its value
   in terms of elementary divisors, from which its laws are read off.
-* `New.finMultiplier`: its restriction to the finite unitary group `New.Gf`, with
-  `New.finMultiplier_inv`, `New.norm_finMultiplier_sq`, `New.upsilon_mul_finMultiplier` and
-  `New.finMultiplier_eq_of_supportedOn`.
+* `Weil.finMultiplier`: its restriction to the finite unitary group `UnitaryGroups.Gf`, with
+  `Weil.finMultiplier_inv`, `Weil.norm_finMultiplier_sq`, `Weil.upsilon_mul_finMultiplier` and
+  `Weil.finMultiplier_eq_of_supportedOn`.
 
 Notions from other files:
-* `New.WeilArithmeticData`: arithmetic data on a CM field E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0 for every τ in the
+* `Weil.WeilArithmeticData`: arithmetic data on a CM field E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0 for every τ in the
   CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed integers Ô are
   self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at uniformisers of
   the places w with w = w̄.
-* `New.Heisenberg.IsVacuum`: a vacuum for β and μ is a continuous, integrable, even, real function e
+* `Weil.Heisenberg.IsVacuum`: a vacuum for β and μ is a continuous, integrable, even, real function e
   with e(0) = 1 and ∫ e(z)e(x−y−z)β(z,y)β(z+y,x) dμ(z) = e(y)e(x).
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
+
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
+namespace UnitaryGroups.Gf
+end UnitaryGroups.Gf
+namespace Weil.stdLattice
+end Weil.stdLattice
 
 @[expose] public section
 
@@ -49,7 +56,7 @@ noncomputable section
 /-!
 ## A sign from a real sum of roots of unity over orbits of order four
 
-`New.eq_one_of_apply_apply_eq_neg` determines a sign from a Gauss-type sum by a congruence modulo
+`Weil.eq_one_of_apply_apply_eq_neg` determines a sign from a Gauss-type sum by a congruence modulo
 `4`.
 -/
 
@@ -62,7 +69,7 @@ open Finset IsPrimitiveRoot
 under `f`, with roots of unity as values, `F 0 = 1` and real sum. Let `r ≡ 1` modulo `4`. If
 `‖c‖ = 1` and `c * r ^ a = (∑ x, F x) * r ^ b`, then `c = 1`: the sum is `1` plus `4` times an
 algebraic integer, which rules out `c = -1`. -/
-lemma New.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
+lemma Weil.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
     (h_tors : ∀ x : X, -x = x → x = 0) {f : X → X} (h_sq : ∀ x : X, f (f x) = -x)
     {F : X → ℂ} (h_inv : ∀ x : X, F (f x) = F x) (h_order : ∀ x : X, IsOfFinOrder (F x))
     (h_zero : F 0 = 1) (h_real : IsSelfAdjoint (∑ x : X, F x)) {r : ℤ} (hr : r ≡ 1 [ZMOD 4])
@@ -129,12 +136,12 @@ lemma New.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
 
 end GaussSumSign
 
-namespace New.stdLattice
+namespace Weil.stdLattice
 
 /-!
 ## The standard lattice, the character ψ₀ and the finite Heisenberg datum
 
-* `New.stdLattice.semichar`, `New.stdLattice.finVac`: the function `x ↦ ψ₀ (c₀ x* x / 2)`, and the
+* `Weil.stdLattice.semichar`, `Weil.stdLattice.finVac`: the function `x ↦ ψ₀ (c₀ x* x / 2)`, and the
   same function set to `0` off the lattice.
 -/
 
@@ -147,7 +154,7 @@ variable (E ι : Type*) [Field E] [CMType E] [WeilArithmeticData E] [Fintype ι]
 /-! ### The lattice and the character -/
 
 /-- The standard lattice Ô^ι, as an additive subgroup of the finite adelic vectors indexed by ι. -/
-def _root_.New.stdLattice (E ι : Type*) [Field E] [NumberField E] :
+def _root_.Weil.stdLattice (E ι : Type*) [Field E] [NumberField E] :
     AddSubgroup (ι → 𝔸f E) := (intVectors (Ô E) ι).toAddSubgroup
 
 /-- The character `z ↦ ψf (j α ᾱ z)` of the finite adeles, with complex values. -/
@@ -268,7 +275,7 @@ end FiniteHeisenberg
 /-!
 ## The twisted lattice indicator as a vacuum
 
-* `New.stdLattice.mem_stdLattice_iff_selfDualAddChar`, `New.integral_selfDualAddChar_stdLattice`:
+* `Weil.stdLattice.mem_stdLattice_iff_selfDualAddChar`, `Weil.integral_selfDualAddChar_stdLattice`:
   the lattice is self-dual for `selfDualAddChar (y* x)`, so `y ↦ selfDualAddChar (x* y)` integrates
   over it to `1` or `0` as `x` lies in it or not.
 -/
@@ -299,17 +306,17 @@ variable [Fintype ι]
 
 variable (E) in
 /-- The Haar measure on n-tuples of finite adeles of E that gives the lattice Ô^n mass one. -/
-noncomputable def _root_.New.latticeMeasure (n : Type*) [Fintype n] : Measure (n → 𝔸f E) :=
+noncomputable def _root_.Weil.latticeMeasure (n : Type*) [Fintype n] : Measure (n → 𝔸f E) :=
   addHaarMeasure ⟨⟨stdLattice E n, isCompact_stdLattice⟩, by simp [isOpen_stdLattice.interior_eq]⟩
   deriving IsAddHaarMeasure
 
 /-- For a CM field E, the Haar measure `latticeMeasure` on ι-tuples of finite adeles of E, which is
 normalised so that Ô^ι has mass one, gives the standard lattice Ô^ι (`stdLattice E ι`) measure 1. -/
 @[simp]
-lemma _root_.New.latticeMeasure_stdLattice : latticeMeasure E ι (stdLattice E ι) = 1 :=
+lemma _root_.Weil.latticeMeasure_stdLattice : latticeMeasure E ι (stdLattice E ι) = 1 :=
   addHaarMeasure_self
 
-/-- An element `g` of the finite unitary group `New.Gf` preserves the form `x* y`. -/
+/-- An element `g` of the finite unitary group `UnitaryGroups.Gf` preserves the form `x* y`. -/
 @[simp]
 lemma star_mulVec_dotProduct_mulVec [DecidableEq ι] (g : Gf E ι) (x y : ι → 𝔸f E) :
     star (g.val.val *ᵥ x) ⬝ᵥ g.val.val *ᵥ y = star x ⬝ᵥ y := by
@@ -328,10 +335,10 @@ lemma star_dotProduct_mem {y z : ι → 𝔸f E} (hy : y ∈ stdLattice E ι) (h
 variable [WeilArithmeticData E]
 
 /-- Let ψ₀(z) = ψ_f(ȷαᾱz) be the self-dual character of the finite adeles
-(`New.stdLattice.selfDualAddChar`), and let `c₀` be the integer of the Weil data with c₀ + c̄₀ = 1
+(`Weil.stdLattice.selfDualAddChar`), and let `c₀` be the integer of the Weil data with c₀ + c̄₀ = 1
 (`traceOneAdele`). For finite adelic vectors `x` and `y`, `semichar x * semichar y * β x y = ψ₀ (c̄₀
 y* x) * semichar (x + y)`, where `semichar x = ψ₀ (c₀ x* x / 2)` and `β x y = ψ₀ (y* x / 2)` is the
-bicharacter of `New.stdLattice.finHeisenberg`. -/
+bicharacter of `Weil.stdLattice.finHeisenberg`. -/
 lemma semichar_add (x y : ι → 𝔸f E) :
     semichar x * semichar y * (finHeisenberg E ι).β x y =
       selfDualAddChar E (star traceOneAdele * star y ⬝ᵥ x) * semichar (x + y) := by
@@ -343,9 +350,9 @@ lemma semichar_add (x y : ι → 𝔸f E) :
   -- `traceOneAdele + star traceOneAdele = 1`.
   grind [star_half, star_dotProduct, star_neg, star_mul']
 
-/-- For `y` in the lattice `New.stdLattice E ι` and any `x`,
+/-- For `y` in the lattice `Weil.stdLattice E ι` and any `x`,
 `finVac x * finVac y * β x y = finVac (x + y)`, where `β` is the bicharacter of
-`New.stdLattice.finHeisenberg`. -/
+`Weil.stdLattice.finHeisenberg`. -/
 lemma finVac_add {y : ι → 𝔸f E} (x : ι → 𝔸f E) (hy : y ∈ stdLattice E ι) :
     finVac x * finVac y * (finHeisenberg E ι).β x y = finVac (x + y) := by
   by_cases hx : x ∈ stdLattice E ι
@@ -377,9 +384,9 @@ lemma mem_stdLattice_iff_selfDualAddChar {x : ι → 𝔸f E} :
   simpa [mul_comm] using h _ h_mem
 
 open scoped Classical in
-/-- The integral of `y ↦ selfDualAddChar (x* y)` over the lattice `New.stdLattice E ι`, for
-`New.latticeMeasure`, is `1` if `x` lies in the lattice and `0` otherwise. -/
-lemma _root_.New.integral_selfDualAddChar_stdLattice (x : ι → 𝔸f E) :
+/-- The integral of `y ↦ selfDualAddChar (x* y)` over the lattice `Weil.stdLattice E ι`, for
+`Weil.latticeMeasure`, is `1` if `x` lies in the lattice and `0` otherwise. -/
+lemma _root_.Weil.integral_selfDualAddChar_stdLattice (x : ι → 𝔸f E) :
     ∫ y : ι → 𝔸f E in stdLattice E ι, selfDualAddChar E (star x ⬝ᵥ y) ∂latticeMeasure E ι =
       if x ∈ stdLattice E ι then 1 else 0 := by
   -- The integrand is a character, trivial on the lattice exactly when `x` lies in it; apply
@@ -392,8 +399,8 @@ lemma _root_.New.integral_selfDualAddChar_stdLattice (x : ι → 𝔸f E) :
   simp [h_triv, real_def]
 
 open scoped Classical in
-/-- The function `New.stdLattice.finVac` is a vacuum for the Heisenberg datum
-`New.stdLattice.finHeisenberg` with respect to the measure `New.latticeMeasure`. -/
+/-- The function `Weil.stdLattice.finVac` is a vacuum for the Heisenberg datum
+`Weil.stdLattice.finHeisenberg` with respect to the measure `Weil.latticeMeasure`. -/
 instance isVacuum_finVac : (finHeisenberg E ι).IsVacuum (latticeMeasure E ι) finVac := by
   have even (x : ι → 𝔸f E) : finVac (-x) = finVac x := by simp [finVac]
   have cont : Continuous (finVac : (ι → 𝔸f E) → ℂ) :=
@@ -436,27 +443,27 @@ instance isVacuum_finVac : (finHeisenberg E ι).IsVacuum (latticeMeasure E ι) f
 
 end FiniteVacuum
 
-end New.stdLattice
+end Weil.stdLattice
 
 /-!
 ## The finite multiplier Δ_f and its laws
 
 The finite part `Δ_f` of the multiplier that normalises the Weil representation. For `g` in
 `GL_ι(𝔸_f)` choose `u` with `u Ô^ι = Ô^ι ∩ g⁻¹ Ô^ι`; then `Δ_f g = χ_f (det u)`, where
-`χ_f = υ |·|^(-1/2)` and `υ` is the splitting character of `New.WeilArithmeticData`.
+`χ_f = υ |·|^(-1/2)` and `υ` is the splitting character of `Weil.WeilArithmeticData`.
 
-* `New.IsSaturating`, `New.IsSaturating.exists_isSaturating`: the relation between `g` and `u`, in a
+* `Weil.IsSaturating`, `Weil.IsSaturating.exists_isSaturating`: the relation between `g` and `u`, in a
   form that makes sense over any subring of a ring, and the existence of `u`.
-* `New.glMultiplier`, `New.IsSaturating.glMultiplier_eq`, `New.glMultiplier_mul_of_mem`: the
+* `Weil.glMultiplier`, `Weil.IsSaturating.glMultiplier_eq`, `Weil.glMultiplier_mul_of_mem`: the
   multiplier on `GL_ι(𝔸_f)`; it does not depend on `u` and is bi-invariant under `GL_ι(Ô)`.
-* `New.glMultiplier_mul_diagGL_mul`: its value in terms of the elementary divisors of `g`.
+* `Weil.glMultiplier_mul_diagGL_mul`: its value in terms of the elementary divisors of `g`.
 
 Notions from other files:
-* `New.cutGL`: For an idempotent e of the commutative ring A, the endomorphism g ↦ e·g + (1−e)·1 of
+* `MatrixAlgebra.cutGL`: For an idempotent e of the commutative ring A, the endomorphism g ↦ e·g + (1−e)·1 of
   GL_n(A).
 -/
 
-namespace New
+namespace Weil
 
 section
 
@@ -476,7 +483,7 @@ lemma IsSaturating.inv_mul_mem (h : IsSaturating S g u) {x : B} (hx : x ∈ S)
   simpa [hlm, add_mul, mul_assoc] using add_mem (mul_mem hl hx) (mul_mem hm hgx)
 
 /-- A ring homomorphism `f` that maps the subring `S` into `S'` carries a unit `u` that saturates
-`g` over `S` (`New.IsSaturating`) to a unit that saturates `f g` over `S'`. -/
+`g` over `S` (`Weil.IsSaturating`) to a unit that saturates `f g` over `S'`. -/
 lemma IsSaturating.map_of_le_comap (h : IsSaturating S g u) (f : B →+* B') {S' : Subring B'}
     (h_le : S ≤ Subring.comap f S') : IsSaturating S' (g.map f) (u.map f) := by
   obtain ⟨hu, hgu, l, hl, m, hm, hlm⟩ := h
@@ -507,14 +514,14 @@ variable [Field E] [NumberField E] [Fintype ι] [DecidableEq ι] [Fintype κ]
 @[local simp]
 lemma mem_subring_matrix_iff {x : Matrix ι ι B} : x ∈ S.matrix ↔ ∀ i j : ι, x i j ∈ S := .rfl
 
-/-- If `u` saturates `b` over integral matrices (`New.IsSaturating`), then at every finite place
+/-- If `u` saturates `b` over integral matrices (`Weil.IsSaturating`), then at every finite place
 `w` the component of `u` saturates the component of `b` over `O_w`. -/
 lemma IsSaturating.map_evalAt (h : IsSaturating (Ô E).matrix b u) (w : FinPlace E) :
     IsSaturating (LocInt w).matrix (b.map (evalAt w)) (u.map (evalAt w)) :=
   h.map_of_le_comap (evalAt w).mapMatrix fun _ hx i j ↦ mem_Ô.1 (hx i j) w
 
 /-- Two matrices that saturate the same matrix `x` over the integers `O_w` of the completion at
-`w` (`New.IsSaturating`) have determinants of the same valuation. -/
+`w` (`Weil.IsSaturating`) have determinants of the same valuation. -/
 lemma IsSaturating.v_det_eq {x y z : GL ι (LocField w)}
     (hy : IsSaturating (LocInt w).matrix x y) (hz : IsSaturating (LocInt w).matrix x z) :
     v y.val.det = v z.val.det := by
@@ -590,8 +597,8 @@ lemma v_denominatorIdele (x : (𝔸f E)ˣ) (w : FinPlace E) :
   have h_inv : x⁻¹.val w = (x.val w)⁻¹ := map_units_inv (evalAt w) x
   by_cases h_int : v (x.val w) ≤ 1 <;> simp [denominatorIdele, h_int, h_inv, le_of_not_ge]
 
-/-- For finite ideles `d i`, the diagonal matrix of their denominators (`New.denominatorIdele`)
-saturates the diagonal matrix of the `d i` over integral matrices (`New.IsSaturating`). -/
+/-- For finite ideles `d i`, the diagonal matrix of their denominators (`Weil.denominatorIdele`)
+saturates the diagonal matrix of the `d i` over integral matrices (`Weil.IsSaturating`). -/
 lemma isSaturating_diagGL (d : ι → (𝔸f E)ˣ) :
     IsSaturating (Ô E).matrix (diagGL d) (diagGL fun i : ι ↦ denominatorIdele (d i)) := by
   have h_diag {a : ι → 𝔸f E} (ha : ∀ i : ι, a i ∈ Ô E) : diagonal a ∈ (Ô E).matrix :=
@@ -627,7 +634,7 @@ lemma saturatingMatrix_spec {r : ℕ} (e : Fin r ≃ ι) :
   rwa [← hg] at h
 
 /-- Let `g` be an invertible `ι × ι` matrix over the finite adeles of the number field `E`. Some
-invertible `u` saturates `g` over the matrices with entries in `Ô E` (`New.IsSaturating`): `u` and
+invertible `u` saturates `g` over the matrices with entries in `Ô E` (`Weil.IsSaturating`): `u` and
 `g * u` are integral and `u⁻¹ = l + m * g` for integral `l`, `m`. Thus `u Ô^ι = Ô^ι ∩ g⁻¹ Ô^ι`. -/
 lemma IsSaturating.exists_isSaturating :
     ∃ u : (Matrix ι ι (𝔸f E))ˣ, IsSaturating (Ô E).matrix g u := by
@@ -635,12 +642,12 @@ lemma IsSaturating.exists_isSaturating :
   exact ⟨_, saturatingMatrix_spec g e.symm⟩
 
 /-- For g in GL_ι(𝔸_f), a chosen u in GL_ι(𝔸_f) that saturates g over integral matrices
-(`New.IsSaturating`): u and gu are integral, and u⁻¹ = l + mg for some integral matrices l, m. -/
+(`Weil.IsSaturating`): u and gu are integral, and u⁻¹ = l + mg for some integral matrices l, m. -/
 def saturatingElem : Subtype (IsSaturating (Ô E).matrix g) :=
   (nonempty_subtype.mpr (IsSaturating.exists_isSaturating g)).some
 
-/-- Let u be the matrix `New.saturatingElem` chosen for b, with uÔ^ι = Ô^ι ∩ b⁻¹Ô^ι. If y saturates
-the component of b at w over O_w (`New.IsSaturating`), then det u at w and det y have the same
+/-- Let u be the matrix `Weil.saturatingElem` chosen for b, with uÔ^ι = Ô^ι ∩ b⁻¹Ô^ι. If y saturates
+the component of b at w over O_w (`Weil.IsSaturating`), then det u at w and det y have the same
 valuation. -/
 lemma IsSaturating.v_det_saturatingElem {b : GL ι (𝔸f E)} {w : FinPlace E} {y : GL ι (LocField w)}
     (h : IsSaturating (LocInt w).matrix (b.map (evalAt w)) y) :
@@ -648,7 +655,7 @@ lemma IsSaturating.v_det_saturatingElem {b : GL ι (𝔸f E)} {w : FinPlace E} {
   simpa [← evalAt_apply, RingHom.map_det] using
     ((saturatingElem b).property.map_evalAt w).v_det_eq h
 
-/-- If the component of `b` at `w` is `1`, then the determinant of the matrix `New.saturatingElem`
+/-- If the component of `b` at `w` is `1`, then the determinant of the matrix `Weil.saturatingElem`
 chosen for `b` has valuation `1` at `w`. -/
 lemma v_det_saturatingElem_eq_one (hb : b.map (evalAt w) = 1) :
     v ((saturatingElem b).val.val.det w) = 1 := by
@@ -679,13 +686,13 @@ def chiAdelic : (𝔸 E)ˣ →* ℂ where
 infinity. -/
 def chiFin : (𝔸f E)ˣ →* ℂ := chiAdelic (E := E).comp finIdeleIncl
 
-/-- The character `χ_f = υ |·|^(-1/2)` of the finite ideles (`New.chiFin`) takes the same value on
+/-- The character `χ_f = υ |·|^(-1/2)` of the finite ideles (`Weil.chiFin`) takes the same value on
 two finite ideles that have the same valuation at every finite place. -/
 lemma chiFin_congr {x y : (𝔸f E)ˣ} (h_val : ∀ w : FinPlace E, v (x.val w) = v (y.val w)) :
     chiFin x = chiFin y := by
   simp [chiFin, upsilon_eq_prod_mul_of_v_eq y, ideleAbs, FinitePlace.norm_def, h_val]
 
-/-- For g in GL_ι(𝔸_f), Δ_f(g) = χ_f(det u), where u is the matrix `New.saturatingElem` chosen for
+/-- For g in GL_ι(𝔸_f), Δ_f(g) = χ_f(det u), where u is the matrix `Weil.saturatingElem` chosen for
 g, with uÔ^ι = Ô^ι ∩ g⁻¹Ô^ι. -/
 def glMultiplier : ℂ := chiFin (GeneralLinearGroup.det (saturatingElem g).val)
 
@@ -699,7 +706,7 @@ lemma chiFin_det_eq_one_of_mem (hk : k ∈ intGL ι (Ô E)) : chiFin k.det = 1 :
   simpa [← evalAt_apply, RingHom.map_det] using (mem_intGL_iff_det.1 (mem_intGL_Ô.1 hk w)).2
 
 /-- Let `g`, `k`, `k'` be in `GL_ι(𝔸_f)` for the finite adeles of `E`, with `k` and `k'` in the
-integral subgroup `GL_ι(Ô)`. Then the multiplier `Δ_f` (`New.glMultiplier`) takes the same value
+integral subgroup `GL_ι(Ô)`. Then the multiplier `Δ_f` (`Weil.glMultiplier`) takes the same value
 at `k * g * k'` and at `g`. -/
 lemma glMultiplier_mul_of_mem (hk : k ∈ intGL ι (Ô E)) (hk' : k' ∈ intGL ι (Ô E)) :
     glMultiplier (k * g * k') = glMultiplier g := by
@@ -711,7 +718,7 @@ lemma glMultiplier_mul_of_mem (hk : k ∈ intGL ι (Ô E)) (hk' : k' ∈ intGL �
 
 /-- The multiplier in terms of elementary divisors: if `k`, `k'` lie in `GL_ι(Ô)`, the multiplier of
 `k * diag(d) * k'` is the product of `χ_f` at the denominators of the `d i`. As `χ_f` depends only
-on orders (`New.chiFin_congr`), this is `∏_w χ_f(ϖ_w) ^ (∑_i max 0 (-μ_{w,i}))`, where `μ_{w,i}` is
+on orders (`Weil.chiFin_congr`), this is `∏_w χ_f(ϖ_w) ^ (∑_i max 0 (-μ_{w,i}))`, where `μ_{w,i}` is
 the order of `d i` at `w`. -/
 theorem glMultiplier_mul_diagGL_mul (hk : k ∈ intGL ι (Ô E)) (hk' : k' ∈ intGL ι (Ô E))
     (d : ι → (𝔸f E)ˣ) :
@@ -720,7 +727,7 @@ theorem glMultiplier_mul_diagGL_mul (hk : k ∈ intGL ι (Ô E)) (hk' : k' ∈ i
     Units.ext (by simp)
   rw [glMultiplier_mul_of_mem _ hk hk', (isSaturating_diagGL d).glMultiplier_eq, h_det, map_prod]
 
-/-- Let `den x` be the denominator of a finite idele `x` (`New.denominatorIdele`). Then
+/-- Let `den x` be the denominator of a finite idele `x` (`Weil.denominatorIdele`). Then
 `χ_f (den x⁻¹) = χ_f x * χ_f (den x)` for `χ_f = υ |·|^(-1/2)`: this is the identity
 `max 0 μ = μ + max 0 (-μ)` for the orders `μ` of `x`. -/
 lemma chiFin_denominatorIdele_inv (x : (𝔸f E)ˣ) :
@@ -740,7 +747,7 @@ lemma chiFin_star (x : (𝔸f E)ˣ) : chiFin (star x) = conj (chiFin x) := by
   simp [chiFin, h_incl, chiAdelic, ← Circle.coe_inv_eq_conj, ← υ_star]
 
 /-- For a finite idele `x`, the value of `χ_f = υ |·|^(-1/2)` at the denominator
-(`New.denominatorIdele`) of `star x` is the complex conjugate of its value at the denominator of
+(`Weil.denominatorIdele`) of `star x` is the complex conjugate of its value at the denominator of
 `x`. -/
 lemma chiFin_denominatorIdele_star (x : (𝔸f E)ˣ) :
     chiFin (denominatorIdele (star x)) = conj (chiFin (denominatorIdele x)) := by
@@ -749,7 +756,7 @@ lemma chiFin_denominatorIdele_star (x : (𝔸f E)ˣ) :
 
 /-- For an invertible matrix `g` over the finite adeles of `E`, Δ_f(g⁻¹) = υ(det g)|det g|^(−1/2)
 Δ_f(g), where `chiFin` is the character x ↦ υ(x)|x|^(−1/2) with υ the splitting character of the
-Weil data. Here Δ_f(g) = χ_f(det u) (`New.glMultiplier`), where `u` is the chosen matrix with
+Weil data. Here Δ_f(g) = χ_f(det u) (`Weil.glMultiplier`), where `u` is the chosen matrix with
 uÔ^ι = Ô^ι ∩ g⁻¹Ô^ι. -/
 lemma glMultiplier_inv : glMultiplier g⁻¹ = chiFin g.det * glMultiplier g := by
   obtain ⟨k, hk, k', hk', d, rfl⟩ := exists_eq_mul_diagGL_mul g
@@ -762,7 +769,7 @@ lemma glMultiplier_inv : glMultiplier g⁻¹ = chiFin g.det * glMultiplier g := 
   exact Finset.prod_congr rfl fun i _ ↦ chiFin_denominatorIdele_inv (d i)
 
 /-- An invertible matrix `g` over the finite adeles and its transpose have the same elementary
-divisors, hence the same multiplier `Δ_f` (`New.glMultiplier`). -/
+divisors, hence the same multiplier `Δ_f` (`Weil.glMultiplier`). -/
 lemma glMultiplier_transposeGL : glMultiplier (transposeGL g) = glMultiplier g := by
   obtain ⟨k, hk, k', hk', d, rfl⟩ := exists_eq_mul_diagGL_mul g
   have h_transpose : transposeGL (k * diagGL d * k') = transposeGL k' * diagGL d * transposeGL k :=
@@ -770,15 +777,15 @@ lemma glMultiplier_transposeGL : glMultiplier (transposeGL g) = glMultiplier g :
   rw [h_transpose, glMultiplier_mul_diagGL_mul hk hk', glMultiplier_mul_diagGL_mul
     ((transposeGL_mem_intGL_iff k').2 hk') ((transposeGL_mem_intGL_iff k).2 hk)]
 
-/-- If `u` saturates `b`, then `New.glMultiplier` of the transpose of `b` is also `χ_f (det u)`. -/
+/-- If `u` saturates `b`, then `Weil.glMultiplier` of the transpose of `b` is also `χ_f (det u)`. -/
 lemma IsSaturating.glMultiplier_transpose (h : IsSaturating (Ô E).matrix b u)
     (h_transpose : b'.val = bᵀ) : glMultiplier b' = chiFin u.det := by
   have hb' : b' = transposeGL b := Units.ext h_transpose
   rw [hb', glMultiplier_transposeGL, h.glMultiplier_eq]
 
 /-- For `γ` in `GL_ι` over the finite adeles of the CM field `E`, applying the conjugation of `E`
-entrywise to `γ` replaces its multiplier Δ_f(γ) (`New.glMultiplier`) by the complex conjugate. Here
-Δ_f(γ) = χ_f(det u), where χ_f(x) = υ(x)|x|^(−1/2) (`New.chiFin`) and `u` is the chosen matrix with
+entrywise to `γ` replaces its multiplier Δ_f(γ) (`Weil.glMultiplier`) by the complex conjugate. Here
+Δ_f(γ) = χ_f(det u), where χ_f(x) = υ(x)|x|^(−1/2) (`Weil.chiFin`) and `u` is the chosen matrix with
 uÔ^ι = Ô^ι ∩ γ⁻¹Ô^ι. -/
 lemma glMultiplier_map_star (γ : GL ι (𝔸f E)) :
     glMultiplier (γ.map (starRingEnd (𝔸f E))) = conj (glMultiplier γ) := by
@@ -793,7 +800,7 @@ lemma glMultiplier_map_star (γ : GL ι (𝔸f E)) :
   simp [glMultiplier_mul_diagGL_mul hk hk', chiFin_denominatorIdele_star]
 
 /-- Let E be a CM field with Weil data and `b` an element of `GL_ι(𝔸_f)`. The multiplier `Δ_f`
-(`New.glMultiplier`) of the conjugate transpose `star b` is the complex conjugate of `Δ_f b`. Here
+(`Weil.glMultiplier`) of the conjugate transpose `star b` is the complex conjugate of `Δ_f b`. Here
 Δ_f(b) = χ_f(det u), where u is the chosen matrix with uÔ^ι = Ô^ι ∩ b⁻¹Ô^ι, χ_f = υ|·|^(−1/2), and
 υ is the splitting character of the Weil data. -/
 lemma glMultiplier_star : glMultiplier (star b) = conj (glMultiplier b) := by
@@ -801,7 +808,7 @@ lemma glMultiplier_star : glMultiplier (star b) = conj (glMultiplier b) := by
   rw [h_star, glMultiplier_transposeGL, glMultiplier_map_star]
 
 /-- Let `b`, `b'` be invertible `ι × ι` matrices over the finite adeles of `E` such that at every
-finite place at least one of them has component `1`. Then the multiplier `Δ_f` (`New.glMultiplier`)
+finite place at least one of them has component `1`. Then the multiplier `Δ_f` (`Weil.glMultiplier`)
 satisfies `Δ_f (b * b') = Δ_f b * Δ_f b'`. Here `Δ_f g = χ_f (det u)`, where `u` is a chosen matrix
 with `u Ô^ι = Ô^ι ∩ g⁻¹ Ô^ι`. -/
 lemma glMultiplier_mul_of_map_evalAt_eq_one
@@ -894,9 +901,9 @@ lemma glMultiplier_eq_pow_of_local {y : (Matrix ι ι (LocField w))ˣ}
 
 omit [WeilArithmeticData E] in
 /-- Let `g`, `u` be invertible `ι × ι` matrices over the finite adeles `𝔸f E`, with `u` saturating
-`g` over integral matrices (`New.IsSaturating`): `u` and `g u` have entries in `Ô`, and
+`g` over integral matrices (`Weil.IsSaturating`): `u` and `g u` have entries in `Ô`, and
 `u⁻¹ = l + m g` for some matrices `l`, `m` over `Ô`. Then the vectors `x` of the lattice `Ô^ι`
-(`New.stdLattice`) with `g x` in `Ô^ι` are exactly those with `u⁻¹ x` in `Ô^ι`, that is,
+(`Weil.stdLattice`) with `g x` in `Ô^ι` are exactly those with `u⁻¹ x` in `Ô^ι`, that is,
 `Ô^ι ∩ g⁻¹ Ô^ι = u Ô^ι`. -/
 lemma IsSaturating.setOf_mulVec_mem_stdLattice (h : IsSaturating (Ô E).matrix g u) :
     {x : ι → 𝔸f E | g *ᵥ x ∈ stdLattice E ι ∧ x ∈ stdLattice E ι} =
@@ -912,8 +919,8 @@ lemma IsSaturating.setOf_mulVec_mem_stdLattice (h : IsSaturating (Ô E).matrix g
     have h_x : u.val *ᵥ u⁻¹.val *ᵥ x ∈ stdLattice E ι := IsIntMatrix.mulVec h.val_mem hx
     exact ⟨by simpa using h_gx, by simpa using h_x⟩
 
-/-- For `g` in `GL_ι(𝔸_f)` with multiplier `Δ_f g` (`New.glMultiplier`), the set of `x` in `Ô^ι`
-with `g x` in `Ô^ι` has volume `(‖Δ_f g‖ ^ 2)⁻¹` for `New.latticeMeasure`, the Haar measure giving
+/-- For `g` in `GL_ι(𝔸_f)` with multiplier `Δ_f g` (`Weil.glMultiplier`), the set of `x` in `Ô^ι`
+with `g x` in `Ô^ι` has volume `(‖Δ_f g‖ ^ 2)⁻¹` for `Weil.latticeMeasure`, the Haar measure giving
 the lattice `Ô^ι` mass one. -/
 lemma latticeMeasure_inter_eq_glMultiplier :
     (latticeMeasure E ι).real {x : ι → 𝔸f E | g *ᵥ x ∈ stdLattice E ι ∧ x ∈ stdLattice E ι} =
@@ -926,7 +933,7 @@ lemma latticeMeasure_inter_eq_glMultiplier :
   simp [chiFin, finIdeleAbs, Circle.norm_coe]
 
 /-- For an invertible `ι × ι` matrix `γ` over the finite adeles of `E` the squared modulus of the
-multiplier `Δ_f γ` (`New.glMultiplier`) is the index of `Ô^ι ∩ γ⁻¹ Ô^ι` in `Ô^ι`, where `Ô^ι` is
+multiplier `Δ_f γ` (`Weil.glMultiplier`) is the index of `Ô^ι ∩ γ⁻¹ Ô^ι` in `Ô^ι`, where `Ô^ι` is
 the lattice `stdLattice E ι` of integral vectors. -/
 lemma norm_glMultiplier_sq (γ : GL ι (𝔸f E)) :
     ‖glMultiplier γ‖ ^ 2 = ((stdLattice E ι).comap γ.val.mulVecLin).relIndex (stdLattice E ι) := by
@@ -942,7 +949,7 @@ lemma norm_glMultiplier_sq (γ : GL ι (𝔸f E)) :
 
 /-! ### The multiplier on the finite unitary group -/
 
-/-- For g in the finite adelic unitary group, Δ_f(g) is `New.glMultiplier` of its underlying
+/-- For g in the finite adelic unitary group, Δ_f(g) is `Weil.glMultiplier` of its underlying
 invertible matrix. -/
 def finMultiplier (g : Gf E ι) : ℂ := glMultiplier g.val
 
@@ -970,8 +977,9 @@ lemma norm_finMultiplier_sq (g : Gf E ι) :
       ((stdLattice E ι).comap g.val.val.mulVecLin).relIndex (stdLattice E ι) :=
   norm_glMultiplier_sq g.val
 
+open UnitaryGroups.Gf in
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] in
-lemma Gf.finIdeleAbs_det (g : Gf E ι) : finIdeleAbs g.val.det = 1 := by
+lemma _root_.UnitaryGroups.Gf.finIdeleAbs_det (g : Gf E ι) : finIdeleAbs g.val.det = 1 := by
   have h_det : (g.val.det : 𝔸f E) ∈ unitary (𝔸f E) := (U.det (by simp) g).prop
   -- The idele with finite part `det g` is `1` at the infinite places, so it is unitary too.
   exact ideleAbs_eq_one_of_mem_unitary ⟨Prod.ext ((mul_one _).trans (star_one _)) h_det.1,
@@ -994,7 +1002,7 @@ g an element of the finite adelic unitary group G_f (matrices g in GL_ι(𝔸_f)
 component is 1 at every place outside S ∪ S̄. Let `a = cutGL _ g` be the invertible matrix equal to
 g at the places of S and to 1 elsewhere. Then `finMultiplier g` (that is, Δ_f of g viewed in
 GL_ι(𝔸_f)) equals |Δ_f(a)|² · conj χ_f(det a), where Δ_f(h) = `glMultiplier h` is χ_f(det u) for a
-matrix u with uÔ^ι = Ô^ι ∩ h⁻¹Ô^ι, and χ_f = υ|·|^(-1/2) is `New.chiFin`, with υ the splitting
+matrix u with uÔ^ι = Ô^ι ∩ h⁻¹Ô^ι, and χ_f = υ|·|^(-1/2) is `Weil.chiFin`, with υ the splitting
 character of the Weil data. -/
 lemma finMultiplier_eq_of_supportedOn {S : Set (FinPlace E)} (hS : Set.IsConjDisjoint S)
     {g : Gf E ι} (hg : g ∈ Gf.supportedOn ι S) :
@@ -1020,10 +1028,10 @@ lemma finMultiplier_eq_of_supportedOn {S : Set (FinPlace E)} (hS : Set.IsConjDis
     by_cases hw : w ∈ S <;> simp +contextual [hw, h_disj, Gf.mem_supportedOn.1 hg]
   rw [finMultiplier, h_eq, glMultiplier_mul_of_map_evalAt_eq_one h_supp, glMultiplier_star_inv_mul]
 
-end New
+end Weil
 
-namespace New.stdLattice
+namespace Weil.stdLattice
 
-end New.stdLattice
+end Weil.stdLattice
 
 end

@@ -5,7 +5,7 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.Model
 /-!
 # Reduction of isogeny kernels: Cartier density, the tangent line and torsion sections
 
-The file studies how kernels of isogenies of abelian schemes in a family `X : New.ThetaFamily D Z τ`
+The file studies how kernels of isogenies of abelian schemes in a family `X : Existence.ThetaFamily D Z τ`
 reduce from a valuation subring of `ℂ` to a field. The file records what goodness of the PEL data
 gives at the kernel of a map to a field. It also finds the line of tangent vectors on which `𝓞 E`
 acts through `x.baseHom`. From this line it gets a function that detects tangent vectors, and from
@@ -13,32 +13,32 @@ that function a parameter `t` whose powers are local equations for the torsion s
 
 ## Main definitions and results
 
-* `New.Variety.cartier`: a function on a finite flat subgroup scheme (or coset) of a commutative
+* `Existence.Variety.cartier`: a function on a finite flat subgroup scheme (or coset) of a commutative
   group scheme that vanishes at all `K`-points is zero, for `K` an algebraically closed field of
   characteristic zero containing the base ring.
-* `New.Variety.ker_factors_of_points`: over a valuation ring with fraction field `ℂ`, a closed
+* `Existence.Variety.ker_factors_of_points`: over a valuation ring with fraction field `ℂ`, a closed
   condition that holds for the torsion complex points of the kernel of a finite flat homomorphism
   holds for all points of the kernel.
-* `New.Variety.placeTorsion`: the points of `x.groupScheme` with values in a `k`-algebra `C` that
+* `Existence.Variety.placeTorsion`: the points of `x.groupScheme` with values in a `k`-algebra `C` that
   are killed by the kernel of `x.baseHom`.
-* `New.Variety.ker_factors_of_torsionPoint`: the torsion sections are dense in the kernel of an
+* `Existence.Variety.ker_factors_of_torsionPoint`: the torsion sections are dense in the kernel of an
   isogeny.
-* `New.Variety.exists_isLieLine`: the line of tangent vectors on which `𝓞 E` acts through
+* `Existence.Variety.exists_isLieLine`: the line of tangent vectors on which `𝓞 E` acts through
   `x.baseHom`.
-* `New.Variety.exists_isLocalEquation_pow_sectionCount`: at a local point `z` of the special fibre
+* `Existence.Variety.exists_isLocalEquation_pow_sectionCount`: at a local point `z` of the special fibre
   killed by a power of `β - b`, the power `t ^ N` of a parameter `t` is a local equation for a
   family of torsion sections, `N` of which pass through the closed point of `z`.
-* `New.Variety.exists_param_pow_card_eq_zero`: the resulting parameter at a point killed by
+* `Existence.Variety.exists_param_pow_card_eq_zero`: the resulting parameter at a point killed by
   `ker x.baseHom`, and a nonzero torsion section that reduces to zero.
 
 Notions from other files:
-* `New.ThetaObject`: An object of the family X over a scheme T: a morphism x from T to the base of
+* `Existence.ThetaObject`: An object of the family X over a scheme T: a morphism x from T to the base of
   X; `x.groupScheme` is the pull-back of the abelian scheme along it.
-* `New.ThetaObject.baseHom`: For an object x over Spec R, the ring homomorphism O_E → R induced by x
+* `Existence.ThetaObject.baseHom`: For an object x over Spec R, the ring homomorphism O_E → R induced by x
   and the structure morphism of the base of the family to Spec O_E.
-* `New.AddObj`: A commutative group object.
-* `New.specOver`: The spectrum of an R-algebra B, as a scheme over Spec R.
-* `New.ValuativeArc`: A valuation ring O with fraction field ℂ, with its generic point Spec ℂ → Spec
+* `Existence.AddObj`: A commutative group object.
+* `Existence.specOver`: The spectrum of an R-algebra B, as a scheme over Spec R.
+* `Existence.ValuativeArc`: A valuation ring O with fraction field ℂ, with its generic point Spec ℂ → Spec
   O.
 
 ## Relation to the literature
@@ -55,9 +55,12 @@ Over a subring `V` of an algebraically closed field `K` of characteristic `0`, t
 finite flat subgroup scheme of a fixed commutative group scheme are schematically dense in it.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open CategoryTheory AlgebraicGeometry TrivSqZeroExt DualNumber Algebra TensorProduct specOver Over
   Module
@@ -191,12 +194,12 @@ lemma ker_factors_of_points [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) 
   obtain ⟨l, hl⟩ := (hI _).mp hI_zero
   exact ⟨z'.left ≫ l, by simp [hl, ← hz']⟩
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Goodness of the PEL data at the kernel of a map to a field
 
-`New.Variety.ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker` states what `New.PEL.IsGoodAt`
+`Existence.Variety.ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker` states what `Existence.PEL.IsGoodAt`
 gives when the ideal is the kernel of a map `ρ` from `𝓞 E` to a field, in the form used by the
 deformation arguments. `D.β` is an element with `star D.β = 1 - D.β`, and `D.level` is the level of
 the PEL data `D`.
@@ -206,13 +209,14 @@ section GoodPrimeArithmetic
 
 open Ideal CharP RingHom Pointwise
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `D` be PEL data over the CM field `E` with distinguished element `D.β` and level `D.level`,
 and let `ρ : 𝓞 E → k` be a map to a field whose kernel `𝔭` is good for `D` in the sense of
 `PEL.IsGoodAt`. Then (a) the characteristic `p` of `k` is a prime; (b) `𝔭 ≠ 0`, and there are
 `c ≠ 0` in `𝔭` and `t ≡ 1` modulo `𝔭` with `t 𝔭 ⊆ (c)`; (c) for some integer `b`, `β - b` lies in
 `𝔭`, the elements `β - b` and `star β - b` are coprime, and the ideal `(D.level)` together with
 `𝔭 · (p, star β - b)` generates the unit ideal. -/
-lemma New.Variety.ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker {E : Type} [Field E]
+lemma Existence.Variety.ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker {E : Type} [Field E]
     [CMBase E] {D : PEL E} {k : Type*}
     [Field k] {ρ : NumberField.RingOfIntegers E →+* k} (h_good : D.IsGoodAt (ker ρ)) :
     -- (a)
@@ -248,7 +252,7 @@ end GoodPrimeArithmetic
 ## Torsion sections, the tangent line and local equations
 
 This section studies how kernels of isogenies of the abelian schemes of a family
-`X : New.ThetaFamily D Z τ` reduce. In the statements about torsion sections, `y` is an object over
+`X : Existence.ThetaFamily D Z τ` reduce. In the statements about torsion sections, `y` is an object over
 a valuation subring `V` of `ℂ` with a full structure `e : y.FullLevelStructure`, which gives
 sections `e.torsionPoint s` of `y.groupScheme` over `V`. These are injective and `𝓞 E`-linear in
 `s : AdelicTorsion E D.Index`, and over `ℂ` every torsion point is one of them. In the statements
@@ -263,7 +267,8 @@ The idea: the tangent vectors at a point of the kernel of an element `d` of `�
 point.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory NumberField Over Category Submodule
   CommRingCat RingHom Finset TrivSqZeroExt DualNumber AddMonObj Module specOver
@@ -888,4 +893,4 @@ lemma exists_param_pow_card_eq_zero (hw : D.IsGoodAt (ker x.baseHom))
       rw [vanishesAlong_iff ((Over.map (specMap φ)).map (specOver.map G)) rfl] at h_van
       exact Subtype.ext (hq.pointEquiv.map_eq_zero_iff.mp h_van)
 
-end New.Variety
+end Existence.Variety

@@ -8,6 +8,8 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 A split squarefree idele of level `N` has product with its conjugate equal to `N` and specified local valuations.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -16,7 +18,7 @@ section LatticeAndTorsionDefs
 
 open Matrix Valued
 
-namespace New
+namespace AutomorphicForm
 
 variable {E : Type*} [Field E] [CMType E]
 
@@ -35,7 +37,7 @@ structure IsSplitSquarefree (P : Finset (FinPlace E)) (N : E) (π : (𝔸f E)ˣ)
 
 end Seesaw
 
-end New
+end AutomorphicForm
 
 end LatticeAndTorsionDefs
 

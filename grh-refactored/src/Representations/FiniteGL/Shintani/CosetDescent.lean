@@ -49,9 +49,10 @@ Known; see `Representations.FiniteGL.Shintani.LiftingGreenCharacters` and `Repre
 for sources.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 namespace FiniteGL
 
@@ -59,7 +60,7 @@ namespace FiniteGL
 ## Descent from GL_n(k') ⋊ Gal(k'/k) and lifts under products
 
 `F.evalGL` is the restriction of a function `F` in `FiniteGL.Hall k` to one `GL_n(k)`, and
-`New.virtualChars Z G` is the `Z`-span of the characters of `G`. For levels `b : n → ι`,
+`MatrixAlgebra.virtualChars Z G` is the `Z`-span of the characters of `G`. For levels `b : n → ι`,
 `parabolic b` is the subgroup of block upper triangular matrices and `blockHom b i` takes the
 diagonal block of level `i`.
 -/

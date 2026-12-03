@@ -9,9 +9,9 @@ public import KeyTheorems.GoodTwists.Selmer.AuxiliaryTwists
 
 The file concerns cocycles of `Gal(Ω/E)` in the twists `O/p^ν(-e)`. Here `Ω` is the algebraic
 closure of `ℚ`, `E ⊆ Ω` is a CM field containing the `5040`-th roots of unity
-(`New.CMFieldWithRoot5040`), and `O` is the ring of integers of a finite Galois extension of `ℚ_p`
-(`New.CoeffRing`). Further, `cyc` is the `p`-adic cyclotomic character (`New.cyclotomicChar`),
-`cyc mod N` is the one modulo `N` (`New.cyclotomicCharMod`), and `g^c = conjGal g` is the conjugate
+(`Selmer.CMFieldWithRoot5040`), and `O` is the ring of integers of a finite Galois extension of `ℚ_p`
+(`NumberFields.CoeffRing`). Further, `cyc` is the `p`-adic cyclotomic character (`NumberFields.cyclotomicChar`),
+`cyc mod N` is the one modulo `N` (`NumberFields.cyclotomicCharMod`), and `g^c = conjGal g` is the conjugate
 of `g` by the chosen complex conjugation. The reciprocity law for even classes is in
 `New.GoodTwists.FirstOrder.KummerMaps`.
 
@@ -35,12 +35,12 @@ of `g` by the chosen complex conjugation. The reciprocity law for even classes i
   property.
 
 Notions from other files:
-* `New.selmerModule ρ S L B`: the locally constant cocycles of `ρ` with values in `B` that
+* `Selmer.selmerModule ρ S L B`: the locally constant cocycles of `ρ` with values in `B` that
   are unramified outside `S` and satisfy the relations `L`.
-* `New.Selmer.tateTwist p E O e`: the character `cyclotomicInv p E O ^ e` as `1 × 1` matrices, where
+* `Selmer.tateTwist p E O e`: the character `cyclotomicInv p E O ^ e` as `1 × 1` matrices, where
   `cyclotomicInv` is `cyc⁻¹` with values in `O`.
-* `New.Selmer.shaLocalSet p E 1`: the elements of decomposition groups above `p` with `cyc = 1`.
-* `New.Z1` and `New.charRep`: the continuous cocycles of a representation, and the representation
+* `Selmer.shaLocalSet p E 1`: the elements of decomposition groups above `p` with `cyc = 1`.
+* `ClassField.Z1` and `ClassField.charRep`: the continuous cocycles of a representation, and the representation
   given by scalars through a character.
 
 ## Relation to the literature
@@ -49,12 +49,14 @@ Source: new. Even classes, auxiliary places and prime triangles for Selmer cocyc
 this proof.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open PadicInt
 
@@ -232,7 +234,7 @@ end GoodTwists.Selmer
 
 /-! ## Detecting even classes modulo p^ν -/
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- An additive map to `ℤ/p^ν` carries a Tate-twisted Selmer cocycle to a continuous
 cocycle for the cyclotomic character modulo `p ^ ν`. -/
 lemma GoodTwists.Selmer.comp_mem_Z1_of_mem_selmerModule {p : ℕ} [ThePrime p] {E : Type}
@@ -253,12 +255,12 @@ lemma GoodTwists.Selmer.comp_mem_Z1_of_mem_selmerModule {p : ℕ} [ThePrime p] {
   simpa [h_cocycle, tateTwist, cyclotomicInv, charRep, ← map_pow, ← map_inv, -map_smul] using
     h_twist
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let `c` be an even class of exponent `e`: a locally constant cocycle of `Gal(Ω/E)` in
 `O / p ^ ν` for the `-e`-th power of the cyclotomic character, unramified outside `p`, `S` and their
 conjugates, invariant under conjugation by complex conjugation, and zero on the kernel of the
 cyclotomic character in the decomposition groups above `p`. If an element `b` of `O / p ^ ν` is
-killed by every additive map `u` to `ℤ/p ^ ν` for which `u ∘ c` is a continuous cocycle (`New.Z1`)
+killed by every additive map `u` to `ℤ/p ^ ν` for which `u ∘ c` is a continuous cocycle (`ClassField.Z1`)
 for the `-e`-th power of the cyclotomic character modulo `p ^ ν`, then `b = 0`. -/
 lemma GoodTwists.Selmer.eq_zero_of_forall_mem_Z1_of_mem_evenClasses {p : ℕ} [ThePrime p] {E : Type}
     [Field E] [CMFieldWithRoot5040 E] {O : CoeffRing p} {S : Set (FinPlace E)} {ν e : ℕ}

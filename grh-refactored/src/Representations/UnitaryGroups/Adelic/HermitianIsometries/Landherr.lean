@@ -9,7 +9,7 @@ public import Representations.UnitaryGroups.Adelic.Unitary.GaloisAction
 /-!
 # Sums of two squares, Landherr's theorem and the Hasse principle for unitary cocycles
 
-Let `E` be a CM field with `New.HasPrimitiveRoot5040 E`, and let `F` be its maximal real subfield.
+Let `E` be a CM field with `NumberFields.HasPrimitiveRoot5040 E`, and let `F` be its maximal real subfield.
 The file starts with a result on sums of two squares in quadratic algebras over `F`. It then proves
 Landherr's theorem: a hermitian space that has an orthonormal frame at the finite places is
 determined up to rational isometry by its signs at the infinite places. Finally it proves the Hasse
@@ -19,26 +19,26 @@ is used for base change. There `E' / E` is a Galois extension of CM fields of pr
 
 ## Main definitions and results
 
-* `New.exists_sq_add_sq_quadraticAlgebra`: for `E` with a CM type, a totally positive `p` in `F` is
+* `UnitaryGroups.exists_sq_add_sq_quadraticAlgebra`: for `E` with a CM type, a totally positive `p` in `F` is
   a sum of two squares in `F[X] / (X² - (q p - B²))` for every `B` in `F`. This holds when `p` has
   valuation `1` outside a set `S` of finite places of `E`, and `q` has valuation `1` at the places
   of `S` and at their complex conjugates.
-* `New.Core.exists_form_eq_one`: a hermitian matrix representing `1` over the adeles does so over
+* `UnitaryGroups.Core.exists_form_eq_one`: a hermitian matrix representing `1` over the adeles does so over
   `E`.
-* `New.Core.exists_rat_frame_of_adelic`: the same for a diagonal matrix of signs, by induction on
+* `UnitaryGroups.Core.exists_rat_frame_of_adelic`: the same for a diagonal matrix of signs, by induction on
   the columns.
-* `New.Space.landherr`, `New.Space.landherrPoint`: two spaces with the same signs
+* `UnitaryGroups.Space.landherr`, `UnitaryGroups.Space.landherrPoint`: two spaces with the same signs
   differ by a rational change of basis and by moving the point.
-* `New.U.hasse_principle_coboundary`: a cocycle that splits over the finite adeles splits
-  rationally; the proof combines Hilbert 90 for `GL n` with Landherr's theorem `New.Space.landherr`.
+* `MatrixAlgebra.U.hasse_principle_coboundary`: a cocycle that splits over the finite adeles splits
+  rationally; the proof combines Hilbert 90 for `GL n` with Landherr's theorem `UnitaryGroups.Space.landherr`.
 
 Notions from other files:
-* `New.CMType`: makes the field `E` a CM number field with a chosen complex embedding `Φ w` of `E`
+* `NumberFields.CMType`: makes the field `E` a CM number field with a chosen complex embedding `Φ w` of `E`
   for each infinite place `w`.
-* `New.𝔸`: the product of one copy of `ℂ` for each infinite place of `E` and the finite adeles
+* `NumberFields.𝔸`: the product of one copy of `ℂ` for each infinite place of `E` and the finite adeles
   `𝔸f E`; this is the adele ring of `E` when `E` is totally complex.
-* `New.Space`: a hermitian space with a point. It is a matrix `J` over `E` and `x : GL n (𝔸 E)`
-  with `xᴴ J x` equal to `New.stdForm E s`, which is `diag(s)` at the infinite places and `1` at
+* `UnitaryGroups.Space`: a hermitian space with a point. It is a matrix `J` over `E` and `x : GL n (𝔸 E)`
+  with `xᴴ J x` equal to `UnitaryGroups.stdForm E s`, which is `diag(s)` at the infinite places and `1` at
   the finite places.
 
 ## Relation to the literature
@@ -58,6 +58,13 @@ Sem. Hamburg 11 (1936) 245-248; M. Kneser, Lectures on Galois cohomology of clas
 Here `QuadraticAlgebra F μ 0` is `F[X] / (X² - μ)`.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
+namespace UnitaryGroups.Core
+end UnitaryGroups.Core
+
 @[expose] public section
 
 open Exchange
@@ -67,12 +74,12 @@ section SumOfTwoSquares
 open Algebra QuadraticAlgebra Set NumberField
 
 /-- A split quadratic algebra represents a prescribed norm using a square root of `-1`. -/
-noncomputable def New.splitTwoSquaresNorm {M : Type} [Field M] (x r : M) :
+noncomputable def UnitaryGroups.splitTwoSquaresNorm {M : Type} [Field M] (x r : M) :
     QuadraticAlgebra M (-1) 0 :=
   ⟨x + 4⁻¹, (x - 4⁻¹) * r⟩
 
 /-- The element built from the square root has the prescribed norm. -/
-lemma New.splitTwoSquaresNorm_spec {M : Type} [Field M] [CharZero M] (x r : M)
+lemma UnitaryGroups.splitTwoSquaresNorm_spec {M : Type} [Field M] [CharZero M] (x r : M)
     (hr : r ^ 2 = -1 + 0 * r) : (splitTwoSquaresNorm x r).norm = x := by
   rw [splitTwoSquaresNorm, norm_def]
   linear_combination (x - 4⁻¹) ^ 2 * hr
@@ -80,7 +87,7 @@ lemma New.splitTwoSquaresNorm_spec {M : Type} [Field M] [CharZero M] (x r : M)
 /-- Hasse principle for sums of two squares: a totally positive element `x` of a number field `M`
 that is a limit of sums of two squares in the completion at each finite place is a sum of two
 squares. Sums of two squares are written as norms from `M[X] / (X² + 1)`. -/
-lemma New.exists_norm_eq_of_forall_mem_closure {M : Type} [Field M] [NumberField M] {x : M}
+lemma UnitaryGroups.exists_norm_eq_of_forall_mem_closure {M : Type} [Field M] [NumberField M] {x : M}
     (hx_pos : IsTotallyPositive x)
     (h_local : ∀ w : FinPlace M, algebraMap M (LocField w) x ∈
       closure (range fun z : QuadraticAlgebra M (-1) 0 ↦ algebraMap M (LocField w) z.norm)) :
@@ -100,12 +107,12 @@ lemma New.exists_norm_eq_of_forall_mem_closure {M : Type} [Field M] [NumberField
   exact ⟨z, (norm_eq z).symm.trans (congrArg Units.val hz)⟩
 
 /-- Trace coordinates of a CM element relative to a supplied imaginary unit. -/
-noncomputable def New.normTwoSquaresCoordinates {E : Type} [Field E] [NumberField E] [IsCMField E]
+noncomputable def UnitaryGroups.normTwoSquaresCoordinates {E : Type} [Field E] [NumberField E] [IsCMField E]
     (x I : E) : maximalRealSubfield E × maximalRealSubfield E :=
   (trace (maximalRealSubfield E) E (x / 2), trace (maximalRealSubfield E) E ((x * I) / 2))
 
 /-- The norm to the maximal real subfield is the sum of the squares of the trace coordinates. -/
-lemma New.normTwoSquaresCoordinates_spec {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma UnitaryGroups.normTwoSquaresCoordinates_spec {E : Type} [Field E] [NumberField E] [IsCMField E]
     (x I : E) (hI_sq : I * I = -1) (hI_conj : star I = -I) :
     let c := normTwoSquaresCoordinates x I
     norm (maximalRealSubfield E) x = c.1 ^ 2 + c.2 ^ 2 := by
@@ -120,7 +127,7 @@ lemma New.normTwoSquaresCoordinates_spec {E : Type} [Field E] [NumberField E] [I
 
 /-- Let `E` be a CM field with a primitive root of unity of order `5040` and maximal real subfield
 `F`. The norm to `F` of an element of `E` is a sum of two squares in `F`. -/
-lemma New.exists_norm_eq_sq_add_sq {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma UnitaryGroups.exists_norm_eq_sq_add_sq {E : Type} [Field E] [NumberField E] [IsCMField E]
     [HasPrimitiveRoot5040 E] (x : E) :
     ∃ a b : maximalRealSubfield E, norm (maximalRealSubfield E) x = a ^ 2 + b ^ 2 := by
   -- As `E = F(I)` with `I² = -1`, the norm of `x = a + b I` is `a² + b²`, with `a = T x` and
@@ -136,7 +143,7 @@ lemma New.exists_norm_eq_sq_add_sq {E : Type} [Field E] [NumberField E] [IsCMFie
 `F`, and let `u` be a finite place of `E` above the place `v` of `F`. Let `a` be a finite adele of
 `E` that is fixed by conjugation and is a unit at every place. If the component of `a` at `u` is an
 element `s` of `F`, then `s` is a limit of norms from `E` in the completion of `F` at `v`. -/
-lemma New.mem_closure_range_norm_of_apply_eq {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma UnitaryGroups.mem_closure_range_norm_of_apply_eq {E : Type} [Field E] [NumberField E] [IsCMField E]
     [HasPrimitiveRoot5040 E] {a : 𝔸f E} (ha_real : star a = a)
     (ha_unit : ∀ w : FinPlace E, Valued.v (a w) = 1) {u : FinPlace E}
     {v : FinPlace (maximalRealSubfield E)}
@@ -155,12 +162,12 @@ lemma New.mem_closure_range_norm_of_apply_eq {E : Type} [Field E] [NumberField E
 
 /-- At a place where the real unit is `q⁻¹`, the factor of the norm is represented by
 `(B, √(q p - B²))`. -/
-def New.twoSquaresNormFactor {F M : Type*} [Field F] [Field M]
+def UnitaryGroups.twoSquaresNormFactor {F M : Type*} [Field F] [Field M]
     (i : F →+* M) (B : F) (m : M) : QuadraticAlgebra M (-1) 0 :=
   ⟨i B, m⟩
 
 /-- The norm factor converts `q⁻¹` to `p`. -/
-lemma New.twoSquaresNormFactor_spec {F M : Type*} [Field F] [Field M]
+lemma UnitaryGroups.twoSquaresNormFactor_spec {F M : Type*} [Field F] [Field M]
     (i : F →+* M) (p q B : F) (m : M) (hm : m * m = i (q * p - B ^ 2))
     (hq : i q ≠ 0) : (twoSquaresNormFactor i B m).norm * i q⁻¹ = i p := by
   simp [twoSquaresNormFactor, norm_def, hm, field]
@@ -171,7 +178,7 @@ valuation `1` at every finite place of `E` outside `S`. Suppose also that `q` ha
 every place of `S` and at its complex conjugate. Then `p` is a sum of two squares in
 `F[X] / (X² - (q p - B²))`: it is the norm of an element of the extension of this algebra by a
 square root of `-1`. -/
-lemma New.exists_sq_add_sq_quadraticAlgebra {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
+lemma UnitaryGroups.exists_sq_add_sq_quadraticAlgebra {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
     (p q B : maximalRealSubfield E) {S : Set (FinPlace E)} (hp_pos : IsTotallyPositive p)
     (hp_unit : ∀ w ∉ S, w.valuation E p = 1) (hq_unit : ∀ w ∈ S.conjClosure, w.valuation E q = 1) :
     ∃ z : QuadraticAlgebra (QuadraticAlgebra (maximalRealSubfield E) (q * p - B ^ 2) 0) (-1) 0,
@@ -246,18 +253,20 @@ end SumOfTwoSquares
 Vectors are one-column matrices `Matrix n Unit _`.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix Cohomology Complex Set Function
 
 -- `s` gives the signs of a space at the infinite places.
 variable {E : Type} {n : Type*} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
+open NumberFields.Core in
 open scoped Classical in
 /-- The scalar shear coefficient at a complex place. -/
 noncomputable def Core.complexNormShear (x : ℂ) : ℂ :=
   if x = 1 then -2⁻¹ else (1 - x)⁻¹
 
+open NumberFields.Core in
 private lemma Core.complexNormShear_spec (x : ℂ) :
     let a := complexNormShear x
     star a * a = star (1 + x * a) * (1 + x * a) := by
@@ -266,6 +275,7 @@ private lemma Core.complexNormShear_spec (x : ℂ) :
   · have hx' : 1 + x * (1 - x)⁻¹ = (1 - x)⁻¹ := by field [sub_ne_zero.2 (Ne.symm hx)]
     simp [complexNormShear, hx, hx']
 
+open NumberFields.Core in
 /-- The shear coefficient and its affine translate from the valuation-pair splitting. -/
 noncomputable def Core.finiteNormShear (x : 𝔸f E) : 𝔸f E × 𝔸f E :=
   let data := ValuationPairOps.finAdele (x * (1 - x)) (1 + x)
@@ -274,6 +284,7 @@ noncomputable def Core.finiteNormShear (x : 𝔸f E) : 𝔸f E × 𝔸f E :=
   (z * (x * (1 - data.e.val) - star data.e.val),
     z * (x * (1 - star data.e.val) + data.e.val))
 
+open NumberFields.Core in
 private lemma Core.finiteNormShear_spec (x : 𝔸f E) :
     let p := finiteNormShear x
     1 + x * p.1 = p.2 ∧ star p.1 * p.1 = star p.2 * p.2 := by
@@ -301,10 +312,12 @@ private lemma Core.finiteNormShear_spec (x : 𝔸f E) :
     simp only [star_mul', star_sub, star_add, star_one, star_star]
     linear_combination star z * z * (x + star x) * (he_star + he)
 
+open NumberFields.Core in
 /-- The coefficient of a norm-preserving shear, computed componentwise from the adele. -/
 noncomputable def Core.normShear (σ : Matrix Unit Unit (𝔸 E)) : Matrix Unit Unit (𝔸 E) :=
   of fun _ _ ↦ (fun w ↦ complexNormShear ((σ () ()).1 w), (finiteNormShear (σ () ()).2).1)
 
+open NumberFields.Core in
 /-- The shear and its affine translate have equal norm. -/
 lemma Core.normShear_spec (σ : Matrix Unit Unit (𝔸 E)) :
     let a := normShear σ
@@ -320,12 +333,14 @@ lemma Core.normShear_spec (σ : Matrix Unit Unit (𝔸 E)) :
   simpa [a, b, normShear, ← ext_iff, mul_apply, Prod.ext_iff, h_fin.2, funext_iff]
     using fun w : InfinitePlace E ↦ complexNormShear_spec ((σ () ()).1 w)
 
+open NumberFields.Core in
 /-- Let `E` be a CM field and `σ` an adele of `E`, written as a `1 × 1` matrix. Then there are
 adeles `a` and `b = 1 + σ a` of the same norm: `ā a = b̄ b`. -/
 lemma Core.exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) :
     ∃ a b : Matrix Unit Unit (𝔸 E), 1 + σ * a = b ∧ aᴴ * a = bᴴ * b := by
   exact ⟨normShear σ, 1 + σ * normShear σ, rfl, normShear_spec σ⟩
 
+open NumberFields.Core in
 /-- Let `K` be a matrix over `E` that represents `1` over the adeles, into which `toAdele` embeds
 `E`, and let `S` be finite. Then the value of `K` at some rational vector has positive real part
 under each embedding `Φ w` of the CM type and is a unit at `S.conjClosure`, the places of `S` and
@@ -357,12 +372,14 @@ lemma Core.exists_form_pos_and_unit {K : Matrix n n E} (z : Matrix n Unit (𝔸 
     simpa [U, hw, hw_conj, idem_apply, -compl_union, -mem_union, ← Matrix.map_mul,
       Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul] using mem_iInter₂.1 h_mem.2 w hw
 
+open NumberFields.Core in
 /-- Assemble the rational vector from two supplied vectors and the four square coordinates. -/
 noncomputable def Core.formOneVector (u v : Matrix n Unit E) (N B p q r s I : E) : Matrix n Unit E :=
   let α := p + q * I
   let β := r * I - s
   ((α - β * B) / N) • u + β • v
 
+open NumberFields.Core in
 omit [DecidableEq n] in
 /-- The vector assembled from the square coordinates represents one for the form. -/
 lemma Core.formOneVector_spec (K : Matrix n n E) (u v : Matrix n Unit E)
@@ -401,7 +418,8 @@ lemma Core.formOneVector_spec (K : Matrix n n E) (u v : Matrix n Unit E)
       + (star α * β - star β * β * B) * hB + (form v u - B) * h_cross
   exact ext fun _ _ ↦ by simpa only [form, Matrix.mul_assoc, one_apply_eq] using h_norm
 
-/-- Hasse principle for representing `1`: let `E` satisfy `New.HasPrimitiveRoot5040` and let `K` be
+open NumberFields.Core in
+/-- Hasse principle for representing `1`: let `E` satisfy `NumberFields.HasPrimitiveRoot5040` and let `K` be
 a hermitian matrix over `E`, possibly degenerate. If `zᴴ K z = 1` for an adelic vector `z`, then
 `wᴴ K w = 1` for a vector `w` over `E`. -/
 lemma Core.exists_form_eq_one [HasPrimitiveRoot5040 E]
@@ -447,6 +465,7 @@ lemma Core.exists_form_eq_one [HasPrimitiveRoot5040 E]
     formOneVector_spec K u v (N u) (N v) B p q r s (i : E) rfl rfl hB hu
       hI_sq hI_star h_re h_im⟩
 
+open NumberFields.Core in
 /-- If `uᴴ u = 1`, and `u` and `uᴴ` are eigenvectors of `D` with eigenvalue `c`, then shearing by
 `1 + u ρ` adds `c (u ρ + (u ρ)ᴴ + ρᴴ ρ)` to `D`. -/
 private lemma Core.conjTranspose_one_add_mul_mul_self {R : Type*} [CommRing R] [StarRing R] {c : R}
@@ -457,11 +476,13 @@ private lemma Core.conjTranspose_one_add_mul_mul_self {R : Type*} [CommRing R] [
     ← Matrix.mul_assoc uᴴ u, h_column, h_row, hu]
   abel
 
+open NumberFields.Core in
 /-- Complete the supplied columns by projecting away from `w` and inserting `w` at `j`. -/
 noncomputable def Core.extendRatFrame (J : Matrix n n E) (c : E)
     (w : Matrix n Unit E) (A : Matrix n n E) (j : n) : Matrix n n E :=
   A + w * (-c • wᴴ * J * A + Matrix.single () j 1)
 
+open NumberFields.Core in
 /-- Let `J` be hermitian, `c * c = 1`, `wᴴ (c J) w = 1`, and let `J'` be `J` projected to the
 orthogonal complement of `w`. For a matrix `A` there is `A'`, namely `A` with its columns projected
 to that complement and `w` added to column `j`, with `A'ᴴ J A' = Aᴴ J' A + c eⱼ eⱼᵀ`. -/
@@ -489,7 +510,8 @@ lemma Core.extendRatFrame_spec {J : Matrix n n E} (hJ : Jᴴ = J) {c : E}
 
 variable [HasPrimitiveRoot5040 E]
 
-/-- Hasse principle for partial frames: let `E` satisfy `New.HasPrimitiveRoot5040`, let `J` be
+open NumberFields.Core in
+/-- Hasse principle for partial frames: let `E` satisfy `NumberFields.HasPrimitiveRoot5040`, let `J` be
 hermitian over `E`, possibly degenerate, let `s` be a family of signs indexed by `n`, and let `D` be
 the diagonal matrix with the sign `s i` at `i ∈ t` and `0` elsewhere. If `Xᴴ J X = D` for a square
 matrix `X` over the adeles `𝔸 E`, into which `toAdele` embeds `E`, then `Aᴴ J A = D` for a square
@@ -602,12 +624,12 @@ lemma Space.landherrPoint_spec (V W : Space E n s) (a : GL n E)
   refine ⟨by simp [landherrPoint, mul_assoc], fun γ ↦ ?_⟩
   simp [landherrPoint, ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc, Subtype.ext_iff]
 
-end New
+end UnitaryGroups
 
 /-!
 ## Galois descent and the Hasse principle for unitary cocycles
 
-`New.twistedNorm τ p δ` is the twisted norm `δ · τ δ ⋯ τ^(p-1) δ`; `New.U.mapEnd` and `New.galoisGf`
+`MatrixAlgebra.twistedNorm τ p δ` is the twisted norm `δ · τ δ ⋯ τ^(p-1) δ`; `MatrixAlgebra.U.mapEnd` and `UnitaryGroups.galoisGf`
 are the entrywise actions of `σ` on rational and finite adelic unitary matrices.
 -/
 
@@ -616,7 +638,7 @@ section UnitaryHassePrinciple
 open NumberField Matrix Polynomial UniqueFactorizationMonoid ComplexOrder ComplexEmbedding
   Module Function IsGalois
 
-namespace New
+namespace UnitaryGroups
 
 variable {E E' n : Type} [Field E] [NumberField E] [Field E'] [NumberField E']
   [Algebra E E'] [IsGalois E E'] [Fintype n] [DecidableEq n] {σ : Gal(E'/E)}
@@ -657,6 +679,7 @@ lemma mem_range_finAdeleIncl_of_adeleMap_eq (hσ : σ ≠ 1) [Fact (finrank E E'
   rw [mem_range_finAdeleIncl_iff, (bijective_pow_of_ne_one_of_prime_finrank hσ).surjective.forall]
   simp [← adeleMap_gal_pow, iterate_fixed hx]
 
+open MatrixAlgebra.U in
 /-- Hasse principle for `H¹(⟨σ⟩, U(n))`, with `U(n) = {g | gᴴ g = 1}`, where `E' / E` is a Galois
 extension of CM fields of prime degree `p` and `σ ≠ 1` is in its Galois group. Let `s` be a point
 over `E'` such that `s = u σ(u)⁻¹` for a point `u` over the finite adeles of `E'` and the twisted
@@ -664,8 +687,8 @@ norm `s σ(s) ⋯ σ^(p-1)(s)` is `1`. Then `s = g σ(g)⁻¹` for a point `g` o
 `σ(g) = s⁻¹ g`. Here `Gf E' n` is the unitary group over the finite adeles, `map` takes `s` into it,
 and `U.mapEnd` and `galoisGf` apply `σ` to each entry, `map_star_CM` saying that `σ` commutes with
 complex conjugation. Landherr's theorem needs that `E` has a CM type and a primitive root of unity
-of order `5040` (`CMType`, `New.HasPrimitiveRoot5040`). -/
-lemma U.hasse_principle_coboundary [IsCMField E']
+of order `5040` (`CMType`, `NumberFields.HasPrimitiveRoot5040`). -/
+lemma _root_.MatrixAlgebra.U.hasse_principle_coboundary [IsCMField E']
     {E : Type} [Field E] [CMType E] [Algebra E E'] [IsGalois E E']
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) [Fact (finrank E E').Prime]
     [HasPrimitiveRoot5040 E] {s : U (1 : Matrix n n E')} (u : Gf E' n)
@@ -727,6 +750,6 @@ lemma U.hasse_principle_coboundary [IsCMField E']
     simp only [RingHom.coe_coe] at hg
     simp [← mul_assoc, comp_def, hg]
 
-end New
+end UnitaryGroups
 
 end UnitaryHassePrinciple

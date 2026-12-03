@@ -8,42 +8,44 @@ public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.Map
 /-!
 # The Hodge–Tate map does not kill point classes of the projective line and space
 
-Let `k` be a field with an embedding in `ℚ̄_p`, and let `λ_h = New.Variety.hodgeTateMap h` be the
+Let `k` be a field with an embedding in `ℚ̄_p`, and let `λ_h = Existence.Variety.hodgeTateMap h` be the
 Hodge–Tate map of weight `h`, from Hodge cohomology to `p`-adic cohomology. We compute `λ₁` of the
 symbol `[dT / T]` of the pair `(𝔸¹, 𝔸¹ ∖ 0)` through the extension `0 → T → Bˣ → Tˣ → 0`.
 
 ## Main definitions and results
 
-* `New.Variety.thickeningOver.oneSubMu`, `New.Variety.thickeningOver.shortExact_oneSubMu`: the short
+* `Existence.Variety.thickeningOver.oneSubMu`, `Existence.Variety.thickeningOver.shortExact_oneSubMu`: the short
   exact sequence `0 → T → Bˣ → Tˣ → 0` whose first map is `t ↦ 1 - μ t`.
-* `New.Variety.hodgeTateMap_symbolClass`: the image of `[dT / T]` comes from the product of the
+* `Existence.Variety.hodgeTateMap_symbolClass`: the image of `[dT / T]` comes from the product of the
   boundary class of the pair with the class of this extension.
-* `New.Variety.projSpace.exists_hodgeTateMap_pointClass_line`: `λ₁` of the class of `[1 : 0]` in
+* `Existence.Variety.projSpace.exists_hodgeTateMap_pointClass_line`: `λ₁` of the class of `[1 : 0]` in
   `ℙ¹` comes from a degree-two class `η` on `p`-adic tests such that `x ↦ x × η` is injective on
   functors with flat values.
-* `New.Variety.projSpace.hodgeTateMap_pointClass_ne_zero`: the class of a point of `ℙ^d` has a
+* `Existence.Variety.projSpace.hodgeTateMap_pointClass_ne_zero`: the class of a point of `ℙ^d` has a
   nonzero image under the Hodge–Tate map of weight `d`.
 
 Notions from other files:
-* `New.Variety.PadicTest`: a `p`-adic test, a non-empty family of cells (`New.Variety.IsCell`) with
+* `Existence.Variety.PadicTest`: a `p`-adic test, a non-empty family of cells (`Existence.Variety.IsCell`) with
   a ring map from `O_C` to their product; `R` denotes its ring.
-* `New.Variety.thickeningOver`: the functor sending a `p`-adic test with ring `R` to the `k`-algebra
-  `B = W(R♭)[1/p] / (ker θ)²`. `New.Variety.genericOver` sends it to `T = R[1/p]`, and
-  `New.Variety.thickeningOver.proj : B → T` is the projection; its kernel is `μ T`, `μ = [ε] - 1`.
-* `New.Variety.hodgeTateMap`: `λ_h` sends a Hodge class to a class on Hodge–Tate pairs (a `p`-adic
+* `Existence.Variety.thickeningOver`: the functor sending a `p`-adic test with ring `R` to the `k`-algebra
+  `B = W(R♭)[1/p] / (ker θ)²`. `Existence.Variety.genericOver` sends it to `T = R[1/p]`, and
+  `Existence.Variety.thickeningOver.proj : B → T` is the projection; its kernel is `μ T`, `μ = [ε] - 1`.
+* `Existence.Variety.hodgeTateMap`: `λ_h` sends a Hodge class to a class on Hodge–Tate pairs (a `p`-adic
   test with a finite free module `M` over `T`). It restricts along `B ×_T (T ⊕ M) → T ⊕ M`, applies
   the `h`-th power of the contraction class, and projects `⋀M` to degree zero.
-  `New.Variety.restrictToPairs` maps cohomology on `p`-adic tests to the same target.
-* `New.Variety.symbolClass`: the class `[dT / T]` in the Hodge cohomology of the pair
+  `Existence.Variety.restrictToPairs` maps cohomology on `p`-adic tests to the same target.
+* `Existence.Variety.symbolClass`: the class `[dT / T]` in the Hodge cohomology of the pair
   `(𝔸^d, 𝔸^d ∖ 0)`.
-* `New.Variety.pointClass`: the class of a `k`-point `z` in Hodge cohomology of degree `d`, the
+* `Existence.Variety.pointClass`: the class of a `k`-point `z` in Hodge cohomology of degree `d`, the
   image of a chosen class with support `z` and multiplicity `1` at `z`. Projective space
-  `New.Variety.projSpace k d` sends `A` to the unimodular vectors in `A ^ (d + 1)` modulo units.
+  `Existence.Variety.projSpace k d` sends `A` to the unimodular vectors in `A ^ (d + 1)` modulo units.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.PointClass.LinearIndependence` for sources.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
 
 @[expose] public section
 
@@ -52,15 +54,16 @@ noncomputable section
 /-!
 ## The Hodge–Tate map of the symbol [dT/T]
 
-For a `p`-adic test with ring `R`, `T = R[1/p]` is `New.Variety.genericOver`, with additive group
-`New.Variety.genericCoeff`.
+For a `p`-adic test with ring `R`, `T = R[1/p]` is `Existence.Variety.genericOver`, with additive group
+`Existence.Variety.genericCoeff`.
 -/
 
 section KummerSymbol
 
 set_option backward.isDefEq.respectTransparency false
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory AddCommGrpCat TotalH thickeningOver
 
@@ -75,14 +78,14 @@ lemma isUnit_of_unimodular_one {A : CommAlg k} (v : (unimodular (d := 1)).toFunc
 /-- The coordinate of `𝔸¹ ∖ 0` as a map to the multiplicative group: the morphism from `ℤ[𝔸¹ ∖ 0]`,
 the free abelian group on the unimodular vectors of length one, to `A ↦ Aˣ` (written additively)
 on `k`-algebras. It sends a generator `[v]` to the coordinate `v 0`, a unit by
-`New.Variety.isUnit_of_unimodular_one`. -/
+`Existence.Variety.isUnit_of_unimodular_one`. -/
 def Gm.ofCoord :
     freeAb (unimodular (k := k) (d := 1)).toFunctor ⟶ forget₂ (CommAlg k) CommRingCat ⋙ Gm :=
   freeAb.desc (fun _ v ↦ ⟨(isUnit_of_unimodular_one v).unit⟩) fun _ _ _ _ ↦ ext.2 rfl
 
 /-- On `p`-adic tests with ring `R`, the morphism `t ↦ 1 - μ t` from the additive group of
-`T = R[1/p]` (`New.Variety.genericCoeff`) to the units of `B = W(R♭)[1/p] / (ker θ)²`. Here `μ t` is
-`New.Variety.thickeningOver.mulMu`, the product with `μ = [ε] - 1`. As `(μ s) * (μ t) = 0`, the
+`T = R[1/p]` (`Existence.Variety.genericCoeff`) to the units of `B = W(R♭)[1/p] / (ker θ)²`. Here `μ t` is
+`Existence.Variety.thickeningOver.mulMu`, the product with `μ = [ε] - 1`. As `(μ s) * (μ t) = 0`, the
 map sends sums to products, so its values are units. -/
 def thickeningOver.oneSubMu :
     genericCoeff ⟶ thickeningOver ⋙ forget₂ (CommAlg k) CommRingCat ⋙ Gm where
@@ -99,8 +102,8 @@ def thickeningOver.oneSubMu :
     rw [map_sub, map_one, map_mulMu]
 
 /-- On `p`-adic tests the sequence `0 → T → Bˣ → Tˣ → 0` is short exact: its first map is
-`t ↦ 1 - μ t` (`New.Variety.thickeningOver.oneSubMu`), its second is induced on units by the
-projection `New.Variety.thickeningOver.proj : B → T`, and `w` says that their composite is zero. -/
+`t ↦ 1 - μ t` (`Existence.Variety.thickeningOver.oneSubMu`), its second is induced on units by the
+projection `Existence.Variety.thickeningOver.proj : B → T`, and `w` says that their composite is zero. -/
 lemma thickeningOver.shortExact_oneSubMu :
     ∃ w : oneSubMu ≫ Functor.whiskerRight proj (forget₂ (CommAlg k) CommRingCat ⋙ Gm) = 0,
       ShortComplex.ShortExact
@@ -125,11 +128,11 @@ lemma thickeningOver.shortExact_oneSubMu :
     exact ⟨⟨h_unit.unit⟩, Gm.ext.mpr hb⟩
 
 /-- Let `ω` be a form on `𝔸¹ ∖ 0` over Hodge tests that sends a point `a + m` to a one-form `w`
-with `a • w = m`, so that `ω = dT / T` (such an `ω` is given by `New.Variety.symbolClass_one`). On
+with `a • w = m`, so that `ω = dT / T` (such an `ω` is given by `Existence.Variety.symbolClass_one`). On
 Hodge–Tate pairs, the pull-back of `ω` followed by one contraction
-(`New.Variety.HodgeTatePair.contractionPow 1`) is the pull-back of the class of the extension
-`0 → T → Bˣ → Tˣ → 0` (`New.Variety.thickeningOver.shortExact_oneSubMu`) along the coordinate
-`New.Variety.Gm.ofCoord`. -/
+(`Existence.Variety.HodgeTatePair.contractionPow 1`) is the pull-back of the class of the extension
+`0 → T → Bˣ → Tˣ → 0` (`Existence.Variety.thickeningOver.shortExact_oneSubMu`) along the coordinate
+`Existence.Variety.Gm.ofCoord`. -/
 private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     (ω : HodgeTest.sqZeroExt ⋙ freeAb.obj (unimodular (k := k) (d := 1)).toFunctor ⟶ hodgeCoeff)
     (hω : ∀ (c : HodgeTest k)
@@ -162,7 +165,7 @@ private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     ⟨fun {c d} f ↦ α.app c ≫ HodgeTatePair.contractionCocycle.component f,
       -- `↓`: without it, simp leaves the naturality square of `α` open.
       by simp [Cocycle.cocycle_comp, ↓NatTrans.naturality_assoc]⟩
-  -- `α` carries `D` to the contraction cocycle (`New.Variety.Cocycle.cohomClass_naturality`).
+  -- `α` carries `D` to the contraction cocycle (`Existence.Variety.Cocycle.cohomClass_naturality`).
   have h_nat : D.cohomClass.comp (TotalH.homClass (𝟙 _)) =
       pullbackAlong α HodgeTatePair.contractionCocycle.cohomClass :=
     D.cohomClass_naturality _ α (𝟙 _) fun c d f ↦ (Category.comp_id _).symm
@@ -200,11 +203,11 @@ private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     rfl
 
 /-- The Hodge–Tate map on `[dT / T]` in dimension one: `λ₁ [dT / T]` is the image under
-`New.Variety.restrictToPairs` of a degree-two class on `p`-adic tests. This class is the Yoneda
+`Existence.Variety.restrictToPairs` of a degree-two class on `p`-adic tests. This class is the Yoneda
 product of the boundary class of the pair `(𝔸¹, 𝔸¹ ∖ 0)` (the extension class of
 `0 → ℤ[𝔸¹ ∖ 0] → ℤ[𝔸¹] → ℤ[𝔸¹] / ℤ[𝔸¹ ∖ 0] → 0`, restricted to tests) with the class of the
-extension `0 → T → Bˣ → Tˣ → 0` of `New.Variety.thickeningOver.shortExact_oneSubMu`, pulled back
-along the coordinate `New.Variety.Gm.ofCoord`. -/
+extension `0 → T → Bˣ → Tˣ → 0` of `Existence.Variety.thickeningOver.shortExact_oneSubMu`, pulled back
+along the coordinate `Existence.Variety.Gm.ofCoord`. -/
 lemma hodgeTateMap_symbolClass :
     hodgeTateMap 1 symbolClass =
       restrictToPairs
@@ -220,7 +223,7 @@ lemma hodgeTateMap_symbolClass :
   -- pulled back along `Gm.ofCoord`. `hθ` says that the symbol is the boundary of `ω`.
   obtain ⟨ω, hω, hθ⟩ := symbolClass_one k
   -- Compose the comparison on `𝔸¹ ∖ 0` with the boundary class of the pair, which commutes with
-  -- restriction (`New.Variety.Comparison.pull_comp_restrictAlong`), on the Hodge side and on the
+  -- restriction (`Existence.Variety.Comparison.pull_comp_restrictAlong`), on the Hodge side and on the
   -- side of tests. Up to `hθ`, `h_chain` is the goal with `hodgeTateMap` and `restrictToPairs`
   -- unfolded.
   have h_chain := (comp_assoc_of_eq
@@ -231,15 +234,15 @@ lemma hodgeTateMap_symbolClass :
         (rfl : 1 + 1 = 2)))
   simpa [hθ, Abelian.Ext.mapExactFunctor_extClass, hodgeTateMap, restrictToPairs] using h_chain
 
-end New.Variety
+end Existence.Variety
 
 end KummerSymbol
 
 /-!
 ## The point class of the projective line
 
-`New.Variety.hodgeTateMap h` is the Hodge–Tate map `λ_h` on Hodge cohomology.
-`New.Variety.pointClass d z` is the class of a `k`-point `z`, and `New.Variety.cup` is the external
+`Existence.Variety.hodgeTateMap h` is the Hodge–Tate map `λ_h` on Hodge cohomology.
+`Existence.Variety.pointClass d z` is the class of a `k`-point `z`, and `Existence.Variety.cup` is the external
 product of classes.
 -/
 
@@ -247,7 +250,8 @@ section LinePointClass
 
 set_option backward.isDefEq.respectTransparency false
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory MvPolynomial TotalH PadicTest Period PerfectLine thickeningOver CommAlgCat
   WittVector Functor freeAb NNRat
@@ -267,9 +271,9 @@ lemma thickeningOver.teichmullerLift_epsTilt (c : PadicTest) :
   rw [h_lift, ← map_one c.thickeningProj, mulMu_thickeningProj]
   simp [mu]
 
-/-- Let `V` be covered by charts of dimension one (`New.Variety.IsChartCovered 1 V`) and `U` an
+/-- Let `V` be covered by charts of dimension one (`Existence.Variety.IsChartCovered 1 V`) and `U` an
 open subfunctor of `V`. Then restriction from `p`-adic tests to Hodge–Tate pairs is bijective
-(`New.Variety.PairRestrictBijective`) on the cohomology of `relFreeAb U = ℤ[V] / ℤ[U]`. -/
+(`Existence.Variety.PairRestrictBijective`) on the cohomology of `relFreeAb U = ℤ[V] / ℤ[U]`. -/
 lemma pairRestrictBijective_relFreeAb_of_isOpenSubfunctor {V : CommAlg k ⥤ Type 1}
     {U : Subfunctor V} [hV : IsChartCovered 1 V] (hU : IsOpenSubfunctor U) :
     PairRestrictBijective (relFreeAb U) := by
@@ -283,7 +287,7 @@ lemma pairRestrictBijective_relFreeAb_of_isOpenSubfunctor {V : CommAlg k ⥤ Typ
 
 /-- On the chart `0` of the projective line (the points `[1 : x]`), the coordinate `X` cuts out the
 point `affinePoint 0 0 = [1 : 0]`: a map `α` from the chart's ring to a `k`-algebra `C` kills `X`
-exactly when it sends the chart's point to `[1 : 0]` (`New.Variety.CutsOutLocus`). -/
+exactly when it sends the chart's point to `[1 : 0]` (`Existence.Variety.CutsOutLocus`). -/
 lemma projSpace.cutsOutLocus_stdChart_zero_X :
     CutsOutLocus (projSpace k 1) (ComesFromPoints {affinePoint 0 0}) (stdChart k 1 0).point X := by
   -- The image of the chart's point under `α` is `[1 : α X]`, which is `[1 : 0]` iff `α X = 0`.
@@ -296,8 +300,8 @@ lemma projSpace.cutsOutLocus_stdChart_zero_X :
 
 /-- The points of the chart `1` of the projective line (the points `[x : 1]`) avoid
 `affinePoint 0 0 = [1 : 0]`: for every map `ψ` from the chart's ring to `A`, the image of the
-chart's point is zero in `ℤ[ℙ¹] / ℤ[ℙ¹ ∖ [1 : 0]]` (`New.Variety.relFreeAb` of
-`New.Variety.offPoints`). -/
+chart's point is zero in `ℤ[ℙ¹] / ℤ[ℙ¹ ∖ [1 : 0]]` (`Existence.Variety.relFreeAb` of
+`Existence.Variety.offPoints`). -/
 lemma projSpace.relFreeAb_mk_stdChart_one_eq_zero (A : CommAlg k)
     (ψ : (stdChart k 1 1).coordRing ⟶ A) :
     relFreeAb.mk (offPoints {affinePoint 0 0})
@@ -409,7 +413,7 @@ lemma teichmullerCoordinate_comp_proj_charTwist (c : PadicTest) (i : Bool)
     proj c (teichmullerLift c (t.down.hom (.single 1 1)))
   rw [θ.mem_ker.mp h_eps, one_mul]
 
-/-- The Teichmüller coordinate `A = New.Variety.teichmullerCoordinate` with its three properties:
+/-- The Teichmüller coordinate `A = Existence.Variety.teichmullerCoordinate` with its three properties:
 (a) its formula, (b) `[u] [u⁻¹] = 1` on the torus, (c) invariance under `charTwist` after the
 projection to `R[1/p]`. -/
 lemma exists_teichmuller_coordinate :
@@ -444,9 +448,9 @@ lemma pullbackAlong_tensorPoint_comp_eq_self {N F : AbFunctor PadicTest} [HasFla
       exact comp_id
 
 /-- The class on `p`-adic tests that `λ₁` gives on the symbol `[dT/T]`
-(`New.Variety.hodgeTateMap_symbolClass`): the boundary class of the pair `(𝔸¹, 𝔸¹ ∖ 0)` times the
-class of the extension `0 → T → Bˣ → Tˣ → 0` of `New.Variety.thickeningOver.shortExact_oneSubMu`,
-pulled back along `New.Variety.Gm.ofCoord`. -/
+(`Existence.Variety.hodgeTateMap_symbolClass`): the boundary class of the pair `(𝔸¹, 𝔸¹ ∖ 0)` times the
+class of the extension `0 → T → Bˣ → Tˣ → 0` of `Existence.Variety.thickeningOver.shortExact_oneSubMu`,
+pulled back along `Existence.Variety.Gm.ofCoord`. -/
 private def unitsExtClass :
     H (genericOver ⋙ relFreeAb (unimodular (k := k) (d := 1))) genericCoeff 2 :=
   ((relFreeAb.shortExact (unimodular (k := k) (d := 1))).2.map_of_exact
@@ -455,7 +459,7 @@ private def unitsExtClass :
 
 /-- Let `s` be a section of the map of pairs induced by the coordinate of the chart `0` of `ℙ¹`
 (`h_section`), and let `ξT` restrict on the chart `0` to the pull-back of
-`New.Variety.unitsExtClass` along that coordinate (`h_compare`). If `j'` lifts `j` followed by `s`
+`Existence.Variety.unitsExtClass` along that coordinate (`h_compare`). If `j'` lifts `j` followed by `s`
 and the inclusion of the chart (`hj'`), then the pull-back of `unitsExtClass` along `j` is the
 pull-back along `j'` of the image of `ξT` in `ℤ[ℙ¹]`. -/
 private lemma projSpace.map_unitsExtClass_eq_map_of_comp_eq {B : AbFunctor PadicTest}
@@ -503,8 +507,8 @@ private lemma projSpace.map_unitsExtClass_eq_map_of_comp_eq {B : AbFunctor Padic
 /-- The map `j` of a Toda cancellation lifts through the projective line. Let `A` be a natural map
 from the perfect disc to the affine line over `B` whose values at `u` and `u⁻¹` multiply to `1` on
 the torus (`hA_inv`), and let its image `a` in `R[1/p]` be invariant under the twists of the two
-discs (`hA_twist`). Let `(j, y, ω)` cancel `New.Variety.unitsExtClass` in the sense of
-`New.Variety.IsTodaCancellation`, for the gluing of the two discs and the map induced by `a`. Let
+discs (`hA_twist`). Let `(j, y, ω)` cancel `Existence.Variety.unitsExtClass` in the sense of
+`Existence.Variety.IsTodaCancellation`, for the gluing of the two discs and the map induced by `a`. Let
 `ξT` be a class on tests relative to the complement of `[1 : 0]` whose restriction to the chart `0`
 is the pull-back of `unitsExtClass` along the coordinate (`h_compare`). Then the pull-back of
 `unitsExtClass` along `j` is the pull-back along some `j'` of the image of `ξT` in `ℤ[ℙ¹]`. -/
@@ -589,8 +593,8 @@ private lemma projSpace.exists_map_eq_map_of_isTodaCancellation
     relFreeAb.hom_ext fun _ _ ↦ congrArg (relFreeAb.mk unimodular ⟨·⟩) (funext (aeval_X _))
   exact ⟨j', map_unitsExtClass_eq_map_of_comp_eq h_section h_compare hj'⟩
 
-/-- Let `(j, y, ω)` cancel `New.Variety.unitsExtClass` in the sense of
-`New.Variety.IsTodaCancellation`, for the gluing of the two perfect discs, where `ε` sends the point
+/-- Let `(j, y, ω)` cancel `Existence.Variety.unitsExtClass` in the sense of
+`Existence.Variety.IsTodaCancellation`, for the gluing of the two perfect discs, where `ε` sends the point
 to a unit for the multiplication of `R[1/p]` (`h_unit`). If the pull-back of `unitsExtClass` along
 `j` is the pull-back of `η` along `j'` (`h_pull`), then for `N` with flat values and `x` in
 `H^n(N, R[1/p])`, the product `x × η` vanishes only if `x = 0`. -/
@@ -729,7 +733,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line :
     exact congrArg _ ((mul_one_add ..).trans (by simp))
   exact eq_zero_of_cup_eq_zero_of_isTodaCancellation h_toda h_unit h_pull x hx
 
-end New.Variety
+end Existence.Variety
 
 end LinePointClass
 
@@ -741,9 +745,10 @@ open CategoryTheory Finset CartesianMonoidalCategory CommAlgCat Fin Polynomial
 
 set_option backward.isDefEq.respectTransparency false
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- All `k`-points of projective space have the same class: a global function takes the same value
 at all of them. -/
-lemma New.Variety.projSpace.pointClass_eq_pointClass_affinePoint {k : Type} [Field k] [CharZero k]
+lemma Existence.Variety.projSpace.pointClass_eq_pointClass_affinePoint {k : Type} [Field k] [CharZero k]
     {d : ℕ} (z : (projSpace k d).obj (of k k)) :
     pointClass d z = pointClass d (affinePoint 0 0 : (projSpace k d).obj (of k k)) := by
   obtain ⟨⟨u⟩, hu⟩ := z
@@ -785,12 +790,13 @@ lemma New.Variety.projSpace.pointClass_eq_pointClass_affinePoint {k : Type} [Fie
     _ = aeval 0 (val x') := by simp [val_x, val_x']
     _ = val (affinePoint 0 0) := (val_map (ofHom (aeval 0)) x' _ hx'_eval).symm
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `k` be a field of characteristic zero with an embedding in `ℚ̄_p`, and let `X` be a functor
 on `k`-algebras with an atlas of dimension `d` (separated, with finitely many charts, each having
 `d` étale coordinates, that together contain every field-valued point). For a `k`-point `z` of `X`,
 the class `pointClass d z` of `z` in degree-`d` Hodge cohomology is killed by `hodgeTateMap l` for
 every `l ≠ d`. -/
-lemma New.Variety.hodgeTateMap_pointClass_eq_zero_of_ne {p : ℕ} {k : Type} [Field k]
+lemma Existence.Variety.hodgeTateMap_pointClass_eq_zero_of_ne {p : ℕ} {k : Type} [Field k]
     [EmbeddedInQpBar p k] {d l : ℕ}
     {X : CommAlg k ⥤ Type 1} [hX : HasAtlas d X] (z : X.obj (of k k)) (hl : l ≠ d) :
     hodgeTateMap l (pointClass (X := X) d z) = 0 := by
@@ -826,13 +832,14 @@ lemma New.Variety.hodgeTateMap_pointClass_eq_zero_of_ne {p : ℕ} {k : Type} [Fi
   have h_pow_cast : ((2 ^ l : ℕ) : k) = (2 ^ d : ℕ) := by simpa [smul_left_inj h_ne] using h_two
   exact hl (Nat.pow_right_injective le_rfl (Nat.cast_injective h_pow_cast))
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- In characteristic zero, let `z` be a `k`-point of `ℙ^d` and
 `lineProductMap k d : ℙ^d × ℙ¹ → ℙ^(d+1)` the map sending `([v], [w 0 : w 1])` to the point with
 coordinates `w 0 * ∑ i, v i` and `(w 1 - i * w 0) * v i`. Then the pull-back along this map of the
 Hodge class of the point `affinePoint 0 0 = [1 : 0 : … : 0]` of `ℙ^(d+1)` is a positive multiple `n`
 of the image in the Hodge cohomology of `ℤ[ℙ^d × ℙ¹]` of the cup product (exterior-algebra
 multiplication) of the classes of `z` and of `[1 : 0]` in `ℙ¹`. -/
-lemma New.Variety.projSpace.exists_map_pointClass_eq_nsmul_map_cup {k : Type} [Field k] [CharZero k]
+lemma Existence.Variety.projSpace.exists_map_pointClass_eq_nsmul_map_cup {k : Type} [Field k] [CharZero k]
     {d : ℕ} (z : (projSpace k d).obj (of k k)) :
     ∃ n ≠ (0 : ℕ),
       HodgeH.map (freeAb.map (lineProductMap k d)) (pointClass (d + 1) (affinePoint 0 0)) =
@@ -868,11 +875,12 @@ lemma New.Variety.projSpace.exists_map_pointClass_eq_nsmul_map_cup {k : Type} [F
     pointClass_eq_pointClass_affinePoint w, pointClass_eq_pointClass_affinePoint z]
 
 -- Keeps definitional checks from unfolding the Ext groups.
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 seal CategoryTheory.Abelian.Ext in
 /-- Let `k` be a field of characteristic zero with an embedding in `ℚ̄_p`, and let `z` be a
 `k`-point of projective `d`-space. The Hodge–Tate map `hodgeTateMap d` does not kill the class
 `pointClass d z` of `z` in the degree-`d` Hodge cohomology of projective `d`-space. -/
-lemma New.Variety.projSpace.hodgeTateMap_pointClass_ne_zero {p : ℕ} {k : Type} [Field k]
+lemma Existence.Variety.projSpace.hodgeTateMap_pointClass_ne_zero {p : ℕ} {k : Type} [Field k]
     [EmbeddedInQpBar p k] {d : ℕ} (z : (projSpace k d).obj (of k k)) :
     hodgeTateMap d (pointClass d z) ≠ 0 := by
   -- Induct on `d`, pulling the class of `affinePoint 0 0` back along `lineProductMap k d`; `η`

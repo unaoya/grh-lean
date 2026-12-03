@@ -59,13 +59,15 @@ Source: new. The sieve system at the finite places for the main-term bound, show
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Finset ComplexOrder MeasureTheory Floors ENNReal PlaceData IntegralPlace.IsLargeLatticeData
 

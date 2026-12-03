@@ -8,7 +8,7 @@ public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 /-!
 # Real place symbols, the second inequality and Albert–Brauer–Hasse–Noether
 
-Let `K` be a number field and let `Γ` act as the Galois group of `Ω/K`, where `Ω` (`New.Ω`) is the
+Let `K` be a number field and let `Γ` act as the Galois group of `Ω/K`, where `Ω` (`NumberFields.Ω`) is the
 algebraic closure of `ℚ`. The first section treats complex conjugations in `Γ` and the symbols of
 totally positive elements of `K`. The second section proves the second inequality for a Galois
 extension `L / K`; the proof compares Dirichlet densities of primes of degree one. In the last
@@ -18,25 +18,25 @@ the Albert–Brauer–Hasse–Noether theorem.
 
 ## Main definitions and results
 
-* `New.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero`: the symbol of a totally positive `x`
+* `NumberFields.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero`: the symbol of a totally positive `x`
   restricts to zero on an open subgroup containing every complex conjugation.
-* `New.second_inequality`: for `L / K` Galois, an open subgroup `W` of the finite ideles that
+* `ClassField.second_inequality`: for `L / K` Galois, an open subgroup `W` of the finite ideles that
   contains the totally positive principal ideles and the norms from `L` has index at most `[L : K]`.
   Each of its cosets contains the uniformiser idele `ϖ_v` for infinitely many `v` of prime norm
-  (`New.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem`).
-* `New.exists_hasPrimeDensity_addChar_uniformizer`: the values of a character `f` of the quotient by
+  (`ClassField.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem`).
+* `ClassField.exists_hasPrimeDensity_addChar_uniformizer`: the values of a character `f` of the quotient by
   `W` at the `ϖ_v` have mean `1 - m` if `f` is trivial and `-m` otherwise, for some `m : ℕ`.
-* `New.exists_localNorm_of_abelianLift_artinAt`: an element of a completion with trivial local
+* `ClassField.exists_localNorm_of_abelianLift_artinAt`: an element of a completion with trivial local
   symbol is a local norm.
-* `New.albert_brauer_hasse_noether`: a class in H²(Γ, Ωˣ) is zero if it dies at every finite place
+* `ClassField.albert_brauer_hasse_noether`: a class in H²(Γ, Ωˣ) is zero if it dies at every finite place
   and over a finite extension in which the real places stay real.
 
 Notions from other files:
-* `New.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
+* `NumberFields.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
   open stabilisers.
-* `New.QZChar.abelianLift`: The homomorphism induced by the continuous character χ on the
+* `ClassField.QZChar.abelianLift`: The homomorphism induced by the continuous character χ on the
   topological abelianisation of Γ, with values in ℚ/ℤ written multiplicatively.
-* `New.artinAt`: The local Artin map K_v^× → Γ^ab: the Artin map to the abelianised decomposition
+* `ClassField.artinAt`: The local Artin map K_v^× → Γ^ab: the Artin map to the abelianised decomposition
   group of the chosen place above v, followed by the map induced by inclusion.
 
 ## Relation to the literature
@@ -55,21 +55,29 @@ See also `NumberTheory.NumberFields.ClassField.Places.LocalFields` and `NumberTh
 /-!
 ## Symbols of totally positive elements at the real places
 
-`New.IsComplexConj c` says that `c` acts as complex conjugation under some embedding of `Ω` in `ℂ`.
-`New.cyclicClass _ χ w` is the class in `H²` of the cocycle `(g, h) ↦ carry (χ g) (χ h) • w`, which
+`NumberFields.IsComplexConj c` says that `c` acts as complex conjugation under some embedding of `Ω` in `ℂ`.
+`ClassField.cyclicClass _ χ w` is the class in `H²` of the cocycle `(g, h) ↦ carry (χ g) (χ h) • w`, which
 stands for `δχ ∪ w`. For `w` coming from `x : Kˣ` with coefficients `Ωˣ`, it is the symbol `(χ, x)`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace NumberFields.IsComplexConj
+end NumberFields.IsComplexConj
+namespace NumberFields.IsTotallyPositive
+end NumberFields.IsTotallyPositive
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open NumberField Complex DiscreteUnits Cohomology QZChar DiscreteModule ComplexEmbedding NeZero
   PadicInt Units
 
 variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K]
 
-/-- In a totally complex field `K` every element `x` is totally positive (`New.IsTotallyPositive`:
+open NumberFields.Cohomology in
+/-- In a totally complex field `K` every element `x` is totally positive (`NumberFields.IsTotallyPositive`:
 `φ x > 0` for every ring homomorphism `φ : K →+* ℝ`), since there is no such `φ`. -/
 lemma Cohomology.isTotallyPositive_of_isTotallyComplex [t : IsTotallyComplex K] (x : K) :
     IsTotallyPositive x := by
@@ -81,6 +89,7 @@ lemma Cohomology.isTotallyPositive_of_isTotallyComplex [t : IsTotallyComplex K] 
 
 variable {c : Γ} [Algebra K Ω] [MulSemiringAction Γ Ω] [G : IsProGalois Γ K Ω]
 
+open NumberFields.Cohomology in
 /-- Let `c` act on `Ω` as complex conjugation under the embedding `j : Ω →+* ℂ` (`hj`). Then `j`
 restricted to `K` is a real embedding, since `c` fixes `K`. -/
 lemma Cohomology.isReal_comp_algebraMap {j : Ω →+* ℂ} (hj : ∀ x : Ω, j (c • x) = star (j x)) :
@@ -89,8 +98,8 @@ lemma Cohomology.isReal_comp_algebraMap {j : Ω →+* ℂ} (hj : ∀ x : Ω, j (
   simp [← hj, ← star_def]
 
 variable (Γ) in
-/-- If the number field `K` has a real place `w`, some `c` in `Γ` acts on the field `Ω` (`New.Ω`,
-the algebraic closure of `ℚ`) as complex conjugation (`New.IsComplexConj`: under some embedding
+/-- If the number field `K` has a real place `w`, some `c` in `Γ` acts on the field `Ω` (`NumberFields.Ω`,
+the algebraic closure of `ℚ`) as complex conjugation (`NumberFields.IsComplexConj`: under some embedding
 `j : Ω →+* ℂ`, `j (c • x)` is the complex conjugate of `j x`). -/
 lemma exists_isComplexConj [NumberField K] {w : InfinitePlace K} (hw : w.IsReal) :
     ∃ c : Γ, IsComplexConj c := by
@@ -102,9 +111,10 @@ lemma exists_isComplexConj [NumberField K] {w : InfinitePlace K} (hw : w.IsReal)
   have hc := galoisOfEmbeddings_spec Γ j (star j) h_agree
   exact ⟨c, j, hc⟩
 
+open NumberFields.IsComplexConj in
 include G in
 /-- A complex conjugation `c` (`hc`) is an involution, as `Γ` acts faithfully on `Ω`. -/
-lemma IsComplexConj.mul_self (hc : IsComplexConj c) : c * c = 1 := by
+lemma _root_.NumberFields.IsComplexConj.mul_self (hc : IsComplexConj c) : c * c = 1 := by
   obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
   -- `c * c` acts on `Ω` as the identity: `j` turns it into conjugating twice.
   refine G.faithful.eq_of_smul_eq_smul fun x : Ω ↦ j.injective ?_
@@ -114,8 +124,9 @@ lemma IsComplexConj.mul_self (hc : IsComplexConj c) : c * c = 1 := by
 noncomputable def cyclicClassKillingSubgroup (χ : QZChar Γ) (y : DiscreteUnits Ω) : OpenSubgroup Γ :=
   ⟨_, G.isOpen_stabilizer (y.toMul : Ω)⟩ ⊓ ⟨_, isOpen_ker (χ + χ)⟩
 
+open NumberFields.IsTotallyPositive in
 /-- The explicit subgroup contains complex conjugations and kills the class of the given square. -/
-lemma IsTotallyPositive.cyclicClassKillingSubgroup_spec {χ : QZChar Γ} {x : Kˣ}
+lemma _root_.NumberFields.IsTotallyPositive.cyclicClassKillingSubgroup_spec {χ : QZChar Γ} {x : Kˣ}
     (hx : IsTotallyPositive x.val) {y : DiscreteUnits Ω}
     (hy : 2 • y = (DiscreteUnits.ofBase Γ Ω (.ofMul x)).val) :
     let U := cyclicClassKillingSubgroup (K := K) χ y
@@ -140,11 +151,12 @@ lemma IsTotallyPositive.cyclicClassKillingSubgroup_spec {χ : QZChar Γ} {x : K�
   · -- `χ c + χ c = χ (c * c) = 0`, as `c` is an involution.
     exact map_mul_eq_one (toHom χ) hc.mul_self
 
+open NumberFields.IsTotallyPositive in
 /-- For a character `χ` of `Γ` and a totally positive `x : Kˣ` there is an open subgroup `U` that
 (a) contains every complex conjugation (the real places of `K` stay real in its fixed field)
-and (b) on which the symbol `(χ, x) ∈ H²(Γ, Ωˣ)` restricts to zero. Here `Ω` is the field `New.Ω`,
+and (b) on which the symbol `(χ, x) ∈ H²(Γ, Ωˣ)` restricts to zero. Here `Ω` is the field `NumberFields.Ω`,
 the algebraic closure of `ℚ`, on which `Γ` acts as the Galois group over `K`. -/
-lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ : ↥(QZChar Γ)} {x : Kˣ}
+lemma _root_.NumberFields.IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ : ↥(QZChar Γ)} {x : Kˣ}
     (hx : IsTotallyPositive x.val) :
     ∃ U : OpenSubgroup Γ,
       (∀ c : Γ, IsComplexConj c → c ∈ U) ∧
@@ -156,22 +168,24 @@ lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ : ↥(QZChar Γ)} {
     exists_nsmul _ two_ne_zero
   exact ⟨cyclicClassKillingSubgroup (K := K) χ y, hx.cyclicClassKillingSubgroup_spec hy⟩
 
+open NumberFields.IsComplexConj in
 /-- A totally complex field `K` has no complex conjugation `c` (`hc`) in `Γ`: it would give a real
 embedding of `K`. -/
-lemma IsComplexConj.false_of_isTotallyComplex (hc : IsComplexConj c) [t : IsTotallyComplex K] :
+lemma _root_.NumberFields.IsComplexConj.false_of_isTotallyComplex (hc : IsComplexConj c) [t : IsTotallyComplex K] :
     False := by
   obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
   exact t.complexEmbedding_not_isReal _ (isReal_comp_algebraMap hj)
 
+open NumberFields.IsComplexConj in
 omit [TopologicalSpace Γ] in
 /-- A complex conjugation `c` (`hc`) inverts the `N`-th roots of unity: the cyclotomic character
-mod `N` (`New.cyclotomicCharMod`) is `-1` at `c`. Here `Ω` is the field `New.Ω`, the algebraic
+mod `N` (`NumberFields.cyclotomicCharMod`) is `-1` at `c`. Here `Ω` is the field `NumberFields.Ω`, the algebraic
 closure of `ℚ`. -/
-lemma IsComplexConj.cyclotomicCharMod_eq_neg_one (hc : IsComplexConj c) {N : ℕ} [NeZero N] :
+lemma _root_.NumberFields.IsComplexConj.cyclotomicCharMod_eq_neg_one (hc : IsComplexConj c) {N : ℕ} [NeZero N] :
     cyclotomicCharMod Ω N c = -1 := by
   -- For an `N`-th root of unity `ζ`, both `c • ζ` and `ζ ^ (N - 1)` are inverse to `ζ`.
   obtain ⟨j, hj⟩ : ∃ j : Ω →+* ℂ, ∀ x : Ω, j (c • x) = star (j x) := hc
-  have h_val : (New.cyclotomicCharMod Ω N c).val = (N - 1 : ℕ) := by
+  have h_val : (NumberFields.cyclotomicCharMod Ω N c).val = (N - 1 : ℕ) := by
     refine cyclotomicCharMod_eq_iff.mpr fun ζ hζ ↦
       left_inv_eq_right_inv (a := ζ) (j.injective ?_) ?_
     · have h_norm : ‖j ζ‖ = 1 :=
@@ -181,29 +195,30 @@ lemma IsComplexConj.cyclotomicCharMod_eq_neg_one (hc : IsComplexConj c) {N : ℕ
   ext
   simp [h_val, NeZero.pos, ZMod.natCast_self]
 
+open NumberFields.IsComplexConj in
 omit [TopologicalSpace Γ] in
-/-- The `l`-adic cyclotomic character `New.cyclotomicChar` is `-1` at a complex conjugation `c`
+/-- The `l`-adic cyclotomic character `NumberFields.cyclotomicChar` is `-1` at a complex conjugation `c`
 (`hc`). -/
-lemma IsComplexConj.cyclotomicChar_eq_neg_one (hc : IsComplexConj c) (l : ℕ) [Fact (Nat.Prime l)] :
+lemma _root_.NumberFields.IsComplexConj.cyclotomicChar_eq_neg_one (hc : IsComplexConj c) (l : ℕ) [Fact (Nat.Prime l)] :
     cyclotomicChar Ω l c = -1 := by
   -- The value is `-1` modulo every `l ^ r`.
   refine ext (ext_of_toZModPow.mp fun r ↦ ?_)
   simpa [cyclotomicCharMod_prime_pow_eq, ← val_inj] using
     hc.cyclotomicCharMod_eq_neg_one (N := l ^ r)
 
-end New
+end ClassField
 
 /-! ## The second inequality and equidistribution of primes in norm cosets -/
 
 section SecondInequality
 
-open Complex Module QuotientGroup Subgroup AddChar Finset DFunLike New
+open Complex Module QuotientGroup Subgroup AddChar Finset DFunLike
 
 attribute [local instance low] Fintype.ofFinite
 
 /-- Let ψ and finitely many c_i be homomorphisms from a monoid to ℂ, with ψ(x) = 1 whenever no
 c_i(x) is −1. Then ψ times the product of some of the c_i is trivial. -/
-lemma New.exists_mul_prod_eq_one {G ι : Type*} [Monoid G] [Fintype ι] (ψ : G →* ℂ) (c : ι → G →* ℂ)
+lemma ClassField.exists_mul_prod_eq_one {G ι : Type*} [Monoid G] [Fintype ι] (ψ : G →* ℂ) (c : ι → G →* ℂ)
     (h : ∀ x : G, (∀ i : ι, c i x ≠ -1) → ψ x = 1) :
     ∃ T : Finset ι, ψ * T.prod c = 1 := by
   classical
@@ -232,9 +247,9 @@ include hW_open hW_pos
 /-- Let `W` be an open subgroup of the finite ideles (`hW_open`) containing the principal ideles of
 the totally positive elements (`hW_pos`), and `f` a character of the quotient by `W`, written
 additively (so `f = 0` is the trivial character). The mean of `f` at the uniformiser ideles
-(`New.HasPrimeDensity`, Dirichlet density over the finite places) is `1 - m` if `f = 0` and `-m`
+(`ClassField.HasPrimeDensity`, Dirichlet density over the finite places) is `1 - m` if `f = 0` and `-m`
 otherwise, for some natural number `m`. -/
-lemma New.exists_hasPrimeDensity_addChar_uniformizer (f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ) :
+lemma ClassField.exists_hasPrimeDensity_addChar_uniformizer (f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ) :
     ∃ m : ℕ,
       HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
         ((if f = 0 then 1 else 0) - m) := by
@@ -345,7 +360,7 @@ private lemma index_le_finrank_of_adeleNorm_mem
 contains the totally positive principal ideles (`hW_pos`) and the norms from `L` (`h_norm`). Then
 every coset `a W` contains the uniformiser ideles of infinitely many primes `v` of prime norm
 `v.q`. -/
-lemma New.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem
+lemma ClassField.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem
     (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W) (a : (𝔸f K)ˣ) :
     ∃ᶠ v : FinPlace K in Filter.cofinite, v.q.Prime ∧ locIdele v (uniformizer v) / a ∈ W := by
   classical
@@ -363,7 +378,7 @@ lemma New.frequently_prime_uniformizer_div_mem_of_adeleNorm_mem
 totally positive elements (`hW_pos`) and the norms of finite ideles of `L` (`h_norm`). Then (a)
 `W` has finite index at most `[L : K]`, and (b) each coset `a W` contains the uniformiser ideles of
 infinitely many primes of prime norm: `frequently_prime_uniformizer_div_mem_of_adeleNorm_mem`. -/
-lemma New.second_inequality (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W) :
+lemma ClassField.second_inequality (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W) :
     FiniteIndex W ∧
     W.index ≤ finrank K L ∧
     ∀ a : (𝔸f K)ˣ, ∃ᶠ v : FinPlace K in Filter.cofinite,
@@ -378,19 +393,19 @@ end SecondInequality
 ## Albert–Brauer–Hasse–Noether with a stronger hypothesis at real places
 
 Γ is the Galois group of an algebraic closure Ω of a number field K, and χ is a character of Γ
-(`New.QZChar`). L is the field cut out by χ, that is, the fixed field of its kernel. The local
-symbol of x at v is `New.QZChar.abelianLift χ (New.artinAt Γ v x)`, and `New.adeleNorm` is the
+(`ClassField.QZChar`). L is the field cut out by χ, that is, the fixed field of its kernel. The local
+symbol of x at v is `ClassField.QZChar.abelianLift χ (ClassField.artinAt Γ v x)`, and `NumberFields.adeleNorm` is the
 adelic norm.
 -/
 
-namespace New
+namespace ClassField
 
 open Ideal NumberField Cohomology Units NeZero Algebra QZChar
 
 variable {Γ K L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] [Field L]
   [NumberField L] [Algebra K L]
 
-/-- The adelic norm `New.adeleNorm K L` takes the principal idele of `x` in `Lˣ` to the principal
+/-- The adelic norm `NumberFields.adeleNorm K L` takes the principal idele of `x` in `Lˣ` to the principal
 idele of the norm of `x`. -/
 @[local simp]
 lemma map_adeleNorm_principalIdele (x : Lˣ) :
@@ -699,7 +714,7 @@ lemma exists_map_norm_eq_of_abelianLift_artinAt_eq_one [IsGalois K L]
   exact ⟨z, hz⟩
 
 /-- Albert–Brauer–Hasse–Noether. Let α be a class in H²(Γ, Ωˣ), where Γ acts as the Galois group of
-`New.Ω` (the algebraic closure of ℚ) over the number field K. If α restricts to zero on the
+`NumberFields.Ω` (the algebraic closure of ℚ) over the number field K. If α restricts to zero on the
 decomposition group of every place of Ω over a finite place of K (`h_dec`) and on an open subgroup
 U of Γ containing all complex conjugations (`h_conj`, `h_res`: over an extension in which the real
 places stay real), then α = 0. -/
@@ -751,15 +766,15 @@ lemma albert_brauer_hasse_noether (α : (unitsModule Γ).H2)
     (exists_map_norm_eq_of_abelianLift_artinAt_eq_one (by rwa [finrank_fixedFieldOf]) h_conj
       h_symbol)
 
-end New
+end ClassField
 
 noncomputable section
 
-namespace New
+namespace ClassField
 
 /-- A chosen complex conjugation `c` in Gal(Ω/ℚ). -/
 def cmConj : Gal(Ω/ℚ) := (exists_isComplexConj Gal(Ω/ℚ) Rat.isReal_infinitePlace).choose
 
-end New
+end ClassField
 
 end

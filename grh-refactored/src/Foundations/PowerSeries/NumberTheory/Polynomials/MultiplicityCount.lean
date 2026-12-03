@@ -8,9 +8,11 @@ public import Foundations.LinearAlgebra.Base
 A polynomial divisible at distinct residue classes has degree at least the sum of their multiplicities.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace FormalSeries
 
 open Polynomial IsLocalRing Function in
 /-- Stepanov's count. Let `W` be a local ring with `q` residue classes and `ι : W → R` a ring map.
@@ -37,6 +39,6 @@ lemma stepanov_count {R W : Type} [CommRing R] [CommRing W] [IsLocalRing W] (ι 
   exact (h_monic.pow E).not_dvd_of_natDegree_lt hΦ (by simpa [h_monic.natDegree_pow] using h_lt)
     (by rwa [← Finset.prod_pow])
 
-end New
+end FormalSeries
 
 end

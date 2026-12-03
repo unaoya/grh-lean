@@ -13,6 +13,8 @@ lift weights. `gridCentres` specifies their lengths and signs, and
 `isSeparated_gridCentres` proves the parity and separation conditions.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

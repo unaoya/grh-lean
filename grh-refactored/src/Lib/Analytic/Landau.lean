@@ -6,7 +6,7 @@ public import NumberTheory.ClassField.Analytic.EntireLFunction
 # Landau's lemma
 
 This part proves Landau's lemma: the moment generating function of a measure is not analytic at
-its abscissa of convergence. It applies the lemma to transforms satisfying `New.IsPolar`. Assume
+its abscissa of convergence. It applies the lemma to transforms satisfying `ClassField.IsPolar`. Assume
 a one-sided bound on the error term `E`, and assume that the residues `r x` at real `x > β` have
 non-negative real part. Then the part concludes that there is no pole to the right of `β`.
 Together with `NumberTheory.ClassField.Analytic.EntireLFunction`, these are the analytic tools for passing from a
@@ -16,11 +16,11 @@ one-sided bound on an error term to the absence of zeros of L-functions.
 
 * `New.exists_Ioi_subset_integrableExpSet_of_analyticAt`: Landau's lemma; the Laplace transform of
   a measure is not analytic at its abscissa of convergence.
-* `New.IsPolar.landau`: let `β > 0`. If `E v ≤ e^{(β-1)v}` for all large `v` and `re (r x) ≥ 0`
+* `ClassField.IsPolar.landau`: let `β > 0`. If `E v ≤ e^{(β-1)v}` for all large `v` and `re (r x) ≥ 0`
   for real `x > β`, then `r ρ = 0` for `re ρ > β`.
 
 Notions from other files:
-* `New.IsPolar` (from `NumberTheory.ClassField.Analytic.EntireLFunction`): `E` is measurable, `|E v| ≤ C e^v` for
+* `ClassField.IsPolar` (from `NumberTheory.ClassField.Analytic.EntireLFunction`): `E` is measurable, `|E v| ≤ C e^v` for
   `v ≥ 0`, and `∫₀^∞ E(v) e^{(1-s)v} dv` continues meromorphically with at most simple poles of
   residue `r ρ` in `re ρ > 0`.
 
@@ -31,6 +31,11 @@ simple poles whose residues at real points have non-negative real part: no pole 
 of the abscissa given by the one-sided bound. Source: Montgomery and Vaughan, Multiplicative
 Number Theory I, 2007, Lemma 15.1 (Widder, The Laplace Transform, 1941, II Thm 5b).
 -/
+
+open ClassField MatrixAlgebra NumberFields
+
+namespace ClassField.IsPolar
+end ClassField.IsPolar
 
 @[expose] public section
 
@@ -213,12 +218,13 @@ lemma exists_Ioi_subset_integrableExpSet {μ : Measure ℝ} {X : ℝ → ℝ} (h
     ((eqOn_dslope_sub_smul Ψ a).eventuallyEq_of_mem
       (isOpen_ne.mem_nhds (ofReal_injective.ne hx.ne'))).trans hΨx
 
+open ClassField.IsPolar in
 /-- **No pole to the right of `β`**, by Landau's lemma and the sign of the residues at real points.
 Suppose `IsPolar E r`: `|E v| ≤ C e^v` for `v ≥ 0` and the transform
 `∫₀^∞ E(v) e^{(1-s)v} dv` has a meromorphic continuation with at most simple poles of residue `r ρ`
 in `re ρ > 0`. Let `β > 0`. If `E(v) ≤ e^{(β-1)v}` for all large `v` and the residues at real points
 right of `β` have real part `≥ 0`, then there is no pole in `re s > β`, that is, `r ρ = 0`. -/
-lemma IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)
+lemma _root_.ClassField.IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)
     (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v))
     {ρ : ℂ} (hρ : β < ρ.re) :
     r ρ = 0 := by

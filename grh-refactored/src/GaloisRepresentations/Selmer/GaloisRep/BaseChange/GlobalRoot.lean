@@ -9,31 +9,31 @@ public import NumberTheory.NumberFields.Adelic.Adeles.CMFields
 # Idele Hasse principle, unitary roots and rationality of adelic roots up to coboundary
 
 The main setting is a cyclic extension `E'/E` of CM fields of prime degree with character `μ`
-(`New.IsStep`: `μ` kills `Eˣ`, and each idele `t` of `E` with `μ (t * star t) = 1` is a norm from
+(`CyclotomicTower.IsStep`: `μ` kills `Eˣ`, and each idele `t` of `E` with `μ (t * star t) = 1` is a norm from
 `E'` times an element of `Eˣ`) and Galois automorphism `σ`. For a unitary matrix `γ` and a
-polynomial `z`, `New.IsRootQuotient γ z a` means `a * z(γ)ᴴ = z(γ)`. The file proves a Hasse
+polynomial `z`, `Selmer.IsRootQuotient γ z a` means `a * z(γ)ᴴ = z(γ)`. The file proves a Hasse
 principle for ideles in a single CM field `L` and develops the calculus of this relation. It
 combines the two to show that an adelic root for a `σ`-fixed characteristic polynomial is rational
 up to a coboundary.
 
 ## Main definitions and results
 
-* `New.exists_isSelfAdjoint_principalIdele_mul`: an adele `w` with `w = x * star w`, `x` in `L`,
+* `Selmer.exists_isSelfAdjoint_principalIdele_mul`: an adele `w` with `w = x * star w`, `x` in `L`,
   becomes conjugation invariant after multiplication by an element of `Lˣ`.
-* `New.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm`: the twisted form, for an idele in
+* `CyclotomicTower.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm`: the twisted form, for an idele in
   `kerCompNorm L μ` whose norm under a Galois automorphism `g` has this property, where `x` is fixed
   by `g` and `E'[x] = ⊤`. It uses the Artin map, Hasse's norm theorem and Hilbert 90 for ideles.
-* `New.U.existsUnique_isRootQuotient`: if `z(γ)` is invertible there is exactly one unitary `a`.
-* `New.exists_global_root`: let `z` be a root for `P`, where `P` is the characteristic polynomial of
+* `MatrixAlgebra.U.existsUnique_isRootQuotient`: if `z(γ)` is invertible there is exactly one unitary `a`.
+* `Selmer.exists_global_root`: let `z` be a root for `P`, where `P` is the characteristic polynomial of
   a unitary matrix over `E'` and is fixed by `σ`. Then there are a rational `w` and an adelic `c`
   with the following property. Let `x = w * z * σ c`. At every adelic unitary `γ` killed by the
   radical of `P`, `x(γ)` is invertible, and `a = x(γ) / x(γ)ᴴ` satisfies `a * c(γ)ᴴ = c(γ)`.
 
 Notions from other files:
-* `New.adeleMap`: For an embedding f: K → L of number fields, the induced ring homomorphism from the
+* `NumberFields.adeleMap`: For an embedding f: K → L of number fields, the induced ring homomorphism from the
   finite adeles of K to those of L.
-* `New.kerCompNorm`: The group of finite ideles of E' whose norm to E is killed by μ.
-* `New.U.mapEnd`: The endomorphism of the unitary group {g : gᴴg = 1} over R given by applying
+* `Selmer.kerCompNorm`: The group of finite ideles of E' whose norm to E is killed by μ.
+* `MatrixAlgebra.U.mapEnd`: The endomorphism of the unitary group {g : gᴴg = 1} over R given by applying
   entrywise a ring endomorphism σ commuting with the involution.
 
 ## Relation to the literature
@@ -44,18 +44,23 @@ Known; see `GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfe
 /-!
 ## The Hasse principle for ideles in one CM field
 
-The Hasse principle behind `New.exists_global_root`, in a single CM field `L`.
+The Hasse principle behind `Selmer.exists_global_root`, in a single CM field `L`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
 
 @[expose] public section
 
 section IdeleHassePrinciple
 
-open Subgroup NumberField Algebra IntermediateField New.Cohomology IsGalois ComplexEmbedding Finset
+open Subgroup NumberField Algebra IntermediateField ClassField.Cohomology CyclotomicTower.Cohomology NumberFields.Cohomology IsGalois ComplexEmbedding Finset
 
 /-- Let `L` be a CM field. If the finite adele `w` satisfies `w = x * star w` with `x` in `L`, then
 `y * w` is invariant under conjugation for some `y` in `Lˣ`. -/
-lemma New.exists_isSelfAdjoint_principalIdele_mul {L : Type*} [Field L] [NumberField L]
+lemma Selmer.exists_isSelfAdjoint_principalIdele_mul {L : Type*} [Field L] [NumberField L]
     [IsCMField L] (x : L) {w : 𝔸f L} (hw : w = (x : 𝔸f L) * star w) :
     ∃ y : Lˣ, IsSelfAdjoint ((principalIdele y : (𝔸f L)ˣ) * w) := by
   -- Take `y = star (z + x * star z)` with `z + x * star z ≠ 0`. Since `star x * w = star w`,
@@ -83,7 +88,7 @@ lemma New.exists_isSelfAdjoint_principalIdele_mul {L : Type*} [Field L] [NumberF
 
 /-- The norm from `L` to the fixed field of `g` is the product of the conjugates under the powers
 of `g`. -/
-lemma New.finAdeleIncl_adeleNorm_fixedField_zpowers {E L : Type} [Field E] [NumberField E] [Field L]
+lemma Selmer.finAdeleIncl_adeleNorm_fixedField_zpowers {E L : Type} [Field E] [NumberField E] [Field L]
     [NumberField L] [Algebra E L] (g : Gal(L/E)) (w : 𝔸f L) :
     finAdeleIncl (fixedField (zpowers g)) L (adeleNorm (fixedField (zpowers g)) L w) =
       ∏ i ∈ range (orderOf g), adeleMap (↑(g ^ i) : L →+* L) w := by
@@ -96,7 +101,7 @@ lemma New.finAdeleIncl_adeleNorm_fixedField_zpowers {E L : Type} [Field E] [Numb
 /-- Let `K` be the fixed field of `g ∈ Gal(L/E)`, and let `t` be a finite idele of `L` whose norm to
 `K` is the principal idele of a totally positive `k`. Then `z / t * g c = c` for some `z` in `Lˣ`
 and some invertible finite adele `c`. -/
-lemma New.exists_principalIdele_div_mul_adeleMap_eq {E L : Type} [Field E] [NumberField E] [Field L]
+lemma Selmer.exists_principalIdele_div_mul_adeleMap_eq {E L : Type} [Field E] [NumberField E] [Field L]
     [NumberField L] [Algebra E L] {g : Gal(L/E)} {t : (𝔸f L)ˣ} {k : (fixedField (zpowers g))ˣ}
     (hk_pos : IsTotallyPositive (k : fixedField (zpowers g)))
     (hk : principalIdele k = t.map (adeleNorm (fixedField (zpowers g)) L)) :
@@ -119,7 +124,7 @@ lemma New.exists_principalIdele_div_mul_adeleMap_eq {E L : Type} [Field E] [Numb
 
 /-- Let `L` be a CM field and `g` an automorphism of `L` over the CM field `E`. Then the fixed field
 of `g` is a CM field: it is stable under conjugation, which commutes with `g`. -/
-lemma New.isCMField_fixedField_zpowers {E L : Type} [Field E] [NumberField E] [IsCMField E]
+lemma Selmer.isCMField_fixedField_zpowers {E L : Type} [Field E] [NumberField E] [IsCMField E]
     [Field L] [NumberField L] [IsCMField L] [Algebra E L] (g : Gal(L/E)) :
     IsCMField (fixedField (zpowers g)) := by
   refine isCMField_of_forall_exists_conj E fun y : fixedField (zpowers g) ↦
@@ -135,7 +140,7 @@ field, and let `g ∈ Gal(L/E)` fix `x` and have order `n`. Let `u` be a finite 
 `μ (N_{L/E} u) = 1` whose norm `N = ∏_{i < n} g ^ i u` satisfies `N = x * star N`. Then
 `star c * (z * u * g c)` is self-adjoint for `star` for some `z` in `Lˣ` and some invertible finite
 adele `c`. -/
-lemma New.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm {E E' L : Type} [Field E] [NumberField E]
+lemma CyclotomicTower.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm {E E' L : Type} [Field E] [NumberField E]
     [IsCMField E] [Field E'] [NumberField E'] [IsCMField E'] [Field L] [NumberField L] [IsCMField L]
     [Algebra E E'] [Algebra E' L] [Algebra E L] [IsScalarTower E E' L]
     {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep E' μ) {g : Gal(L/E)} {x : L}
@@ -192,13 +197,13 @@ lemma New.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm {E E' L : Type} [Field 
     obtain ⟨b, v, hbv⟩ := (hμ.apply_norm_eq_one_iff _).mp h_ww
     exact ⟨b, v, isTotallyPositive_of_isTotallyComplex _, hbv⟩
   -- the Artin symbol `f` of `w` fixes `E'` and `x`, hence all of `L = E'[x]`
-  have h_art : New.QZChar.abelianLift ψ (artinMap Gal(Ω/K) w) = 1 := by
+  have h_art : ClassField.QZChar.abelianLift ψ (artinMap Gal(Ω/K) w) = 1 := by
     obtain ⟨f, hf⟩ := Quot.exists_rep (artinMap Gal(Ω/K) w)
     -- `f` is also the symbol of the norm of `w` to `E`, so it lies in the kernel of `χ`, the
     -- subgroup that fixes `E'`
     have hf_norm : artinMap Gal(Ω/E) (w.map (adeleNorm E K)) = f.restrictScalars E :=
       artinMap_map_adeleNorm hf.symm 1 (fun _ ↦ rfl) fun _ ↦ rfl
-    have hf_ker : New.QZChar.abelianLift χ ↑(f.restrictScalars E) = 1 := by
+    have hf_ker : ClassField.QZChar.abelianLift χ ↑(f.restrictScalars E) = 1 := by
       rwa [← hf_norm, abelianLift_artinMap_eq_one_iff]
     obtain ⟨χ_ker, -⟩ : QZChar.ker χ = fixingSubgroup Gal(Ω/E) (Set.range (algebraMap E' Ω)) ∧
         (QZChar.ker χ).index = Module.finrank E E' :=
@@ -240,7 +245,7 @@ end IdeleHassePrinciple
 
 /-! ## Unitary roots, twisted norms and products of matching pairs -/
 
-namespace New
+namespace Selmer
 
 open Matrix Polynomial U
 
@@ -256,10 +261,11 @@ instance : IsStarNormal γ.val.val where
 
 /-! ### Roots -/
 
+open MatrixAlgebra.U in
 /-- Suppose `γ * c = c * γ'` in the unitary group and `a` satisfies `a * z(γ')ᴴ = z(γ')`
-(`New.IsRootQuotient`). Then the conjugate `c * a * c⁻¹` satisfies the same relation for `γ`
+(`Selmer.IsRootQuotient`). Then the conjugate `c * a * c⁻¹` satisfies the same relation for `γ`
 and `z`. -/
-lemma U.isRootQuotient_conj (hc : γ * c = c * γ') (ha : IsRootQuotient γ' z a) :
+lemma _root_.MatrixAlgebra.U.isRootQuotient_conj (hc : γ * c = c * γ') (ha : IsRootQuotient γ' z a) :
     IsRootQuotient γ z ↑(c * a * c⁻¹) := by
   have h_semiconj : SemiconjBy c.val.val γ'.val.val γ.val.val :=
     congrArg (fun g : U (1 : Matrix n n R) ↦ g.val.val) hc.symm
@@ -272,9 +278,10 @@ lemma U.isRootQuotient_conj (hc : γ * c = c * γ') (ha : IsRootQuotient γ' z a
   simpa [← h_conj, ← inv_val_eq_conjTranspose, IsRootQuotient, mul_assoc,
     conjTranspose_nonsing_inv] using ha_conj
 
+open MatrixAlgebra.U in
 /-- Let `f` be a ring homomorphism commuting with the involutions. If `a * z(γ)ᴴ = z(γ)`, then
 applying `f` to `γ`, to `a` and to the coefficients of `z` preserves this relation. -/
-lemma U.isRootQuotient_map {f : R →+* S} (hf : ∀ x : R, f (star x) = star (f x))
+lemma _root_.MatrixAlgebra.U.isRootQuotient_map {f : R →+* S} (hf : ∀ x : R, f (star x) = star (f x))
     (h_root : IsRootQuotient γ z a) :
     IsRootQuotient (map f hf (one_map_ringHom f) γ) (z.map f)
       (map f hf (one_map_ringHom f) a : U (1 : Matrix n n S)) := by
@@ -284,9 +291,10 @@ lemma U.isRootQuotient_map {f : R →+* S} (hf : ∀ x : R, f (star x) = star (f
     aeval ((γ.val.val).map f) (z.map f)
   simpa [conjTranspose_map _ hf, map_aeval_matrix] using h_map
 
+open MatrixAlgebra.U in
 /-- If `z(γ)` is invertible, exactly one unitary `a` satisfies `a * z(γ)ᴴ = z(γ)`
-(`New.IsRootQuotient`), namely `z(γ) * (z(γ)ᴴ)⁻¹`. -/
-lemma U.existsUnique_isRootQuotient (h_unit : IsUnit (aeval γ.val.val z)) :
+(`Selmer.IsRootQuotient`), namely `z(γ) * (z(γ)ᴴ)⁻¹`. -/
+lemma _root_.MatrixAlgebra.U.existsUnique_isRootQuotient (h_unit : IsUnit (aeval γ.val.val z)) :
     ∃! a : U 1, IsRootQuotient γ z a.val.val := by
   have h_invertible : Invertible (aeval γ.val.val z) := h_unit.invertible
   -- The root is `z(γ) / z(γ)ᴴ`, which is unitary as `z(γ)` commutes with its adjoint.
@@ -414,18 +422,18 @@ lemma IsRootQuotient.twistedNorm_eq_mul
   obtain ⟨h_unit_p, h_root_p⟩ := h_quotient_root p
   exact eq_mul_of_mul_inv_eq ((existsUnique_isRootQuotient h_unit_p).unique h_root_p h_norm)
 
-end New
+end Selmer
 
 /-!
 ## Rationality of adelic roots up to a coboundary
 
 The global step of the comparison of traces for a cyclic extension `E'/E` of prime degree
-(`New.IsStep`, with its character `μ`). A root (`New.IsNormRoot`) for a polynomial `P` is an adelic
+(`CyclotomicTower.IsStep`, with its character `μ`). A root (`Selmer.IsNormRoot`) for a polynomial `P` is an adelic
 polynomial `z` whose `σ`-norm `N` satisfies `γ = N(γ) / N(γ)ᴴ` at unitary `γ` with characteristic
 polynomial `P`, with a determinant condition given by `μ`.
 
-The proof of `New.exists_global_root` works in the CM fields `E'[X] / (q)` for the prime factors `q`
-of `P`, applies the Hasse principle `New.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm` at each
+The proof of `Selmer.exists_global_root` works in the CM fields `E'[X] / (q)` for the prime factors `q`
+of `P`, applies the Hasse principle `CyclotomicTower.IsStep.exists_isSelfAdjoint_of_mem_kerCompNorm` at each
 prime factor fixed by `σ`, and glues along the orbits of `σ`.
 -/
 
@@ -436,7 +444,7 @@ open NumberField Matrix Polynomial UniqueFactorizationMonoid AdjoinRoot MulActio
 
 /-- If `v(γ)` inverts the unitary matrix `γ`, the adjoint of `f(γ)` is obtained by conjugating the
 coefficients of `f` and substituting `v` for `X`. -/
-lemma New.U.conjTranspose_aeval {R n : Type} [CommRing R] [StarRing R] [Fintype n] [DecidableEq n]
+lemma MatrixAlgebra.U.conjTranspose_aeval {R n : Type} [CommRing R] [StarRing R] [Fintype n] [DecidableEq n]
     {γ : U (1 : Matrix n n R)} {v : R[X]}
     (hv : aeval (γ : Matrix n n R) v * (γ : Matrix n n R) = 1) (f : R[X]) :
     (aeval (γ : Matrix n n R) f)ᴴ = aeval (γ : Matrix n n R) ((f.map conj).comp v) := by
@@ -447,7 +455,7 @@ lemma New.U.conjTranspose_aeval {R n : Type} [CommRing R] [StarRing R] [Fintype 
     _ = aeval (γ : Matrix n n R) ((f.map conj).comp v) := by rw [h_inv, aeval_comp]
 
 /-- The complex eigenvalues of a unitary matrix over a CM field have absolute value `1`. -/
-lemma New.U.mul_star_eq_one_of_isRoot_charpoly {K n : Type} [Field K] [NumberField K]
+lemma MatrixAlgebra.U.mul_star_eq_one_of_isRoot_charpoly {K n : Type} [Field K] [NumberField K]
     [IsCMField K] [Fintype n] [DecidableEq n] (γ : U (1 : Matrix n n K)) (φ : K →+* ℂ) {x : ℂ}
     (hx : ((γ : Matrix n n K).charpoly.map φ).IsRoot x) : x * star x = 1 := by
   have h_eigen : x ∈ spectrum ℂ ((γ : Matrix n n K).map φ) := by
@@ -459,7 +467,7 @@ lemma New.U.mul_star_eq_one_of_isRoot_charpoly {K n : Type} [Field K] [NumberFie
 
 open scoped Classical in
 /-- The Chinese remainder theorem for the prime factors of `P`, after a change of coefficients. -/
-lemma New.exists_forall_map_dvd_sub {K S : Type} [Field K] [CommRing S] (f : K →+* S) (P : K[X])
+lemma Selmer.exists_forall_map_dvd_sub {K S : Type} [Field K] [CommRing S] (f : K →+* S) (P : K[X])
     (x : primeFactors P → S[X]) : ∃ r : S[X], ∀ q : primeFactors P, q.val.map f ∣ r - x q := by
   have h_coprime : Pairwise fun q q' : primeFactors P ↦
       IsCoprime (span {q.val.map f}) (span {q'.val.map f}) := by
@@ -475,7 +483,7 @@ lemma New.exists_forall_map_dvd_sub {K S : Type} [Field K] [CommRing S] (f : K �
 open scoped Classical in
 /-- Polynomials congruent modulo every prime factor of `P` agree at an element killed by the
 radical of `P`. -/
-lemma New.aeval_eq_of_forall_map_dvd_sub {K S A : Type} [Field K] [CommRing S] [Ring A]
+lemma Selmer.aeval_eq_of_forall_map_dvd_sub {K S A : Type} [Field K] [CommRing S] [Ring A]
     [Algebra S A] (f : K →+* S) {P : K[X]} {a : A}
     (ha : aeval a ((UniqueFactorizationMonoid.radical P).map f) = 0) {g g' : S[X]}
     (hg : ∀ q ∈ primeFactors P, q.map f ∣ g - g') : aeval a g = aeval a g' := by
@@ -491,7 +499,7 @@ lemma New.aeval_eq_of_forall_map_dvd_sub {K S A : Type} [Field K] [CommRing S] [
 
 /-- Each orbit of a permutation `τ` of a finite type has a representative `r a`, and the position
 `j a` of `a` on its orbit, counted from `r a`, grows by one modulo the period under `τ`. -/
-lemma New.exists_orbit_representatives {α : Type} [Finite α] (τ : α ≃ α) :
+lemma Selmer.exists_orbit_representatives {α : Type} [Finite α] (τ : α ≃ α) :
     ∃ (r : α → α) (j : α → ℕ),
       (∀ a : α, r (τ a) = r a) ∧
       (∀ a : α, j a < minimalPeriod τ (r a)) ∧
@@ -517,7 +525,7 @@ lemma New.exists_orbit_representatives {α : Type} [Finite α] (τ : α ≃ α) 
 and `y` in `Y a` make `star (θ a b) * (ι a y * θ a (T^[period of a] b))` self-adjoint, then some
 `y a`, `c a` make `ι a (y a) * θ a (T b)` a unit and `star (θ a b)` times it self-adjoint, at every
 `a`, whenever `θ a b = θ a (c a)` for all `a`. -/
-lemma New.exists_isSelfAdjoint_along_orbits {α B : Type} [Finite α] {A Y : α → Type}
+lemma Selmer.exists_isSelfAdjoint_along_orbits {α B : Type} [Finite α] {A Y : α → Type}
     [∀ a : α, CommRing (A a)] [∀ a : α, StarRing (A a)] [∀ a : α, Monoid (Y a)] (τ : α ≃ α)
     (θ : ∀ a : α, B → A a) (ι : ∀ a : α, Y a →* (A a)ˣ) (g : ∀ a : α, A a →+* A (τ a))
     {u : ∀ a : α, A a} (hu : ∀ a : α, IsUnit (u a)) {T : B → B}
@@ -561,7 +569,7 @@ lemma New.exists_isSelfAdjoint_along_orbits {α B : Type} [Finite α] {A Y : α 
 
 /-- An automorphism of `E'[X] / (q)` that extends `σ` and fixes the root has the prime order
 of `σ`. -/
-lemma New.orderOf_eq_of_semiconj {E E' : Type} [Field E] [Field E'] [Algebra E E'] {p : ℕ}
+lemma Selmer.orderOf_eq_of_semiconj {E E' : Type} [Field E] [Field E'] [Algebra E E'] {p : ℕ}
     (hp : p.Prime) {σ : Gal(E'/E)} (hσ_pow : σ ^ p = 1) (hσ : σ ≠ 1) {q : E'[X]}
     [Fact (Irreducible q)] {g : AdjoinRoot q ≃ₐ[E] AdjoinRoot q} (hg : Semiconj (of q) σ g)
     (hg_root : g (root q) = root q) : orderOf g = p := by
@@ -581,7 +589,7 @@ lemma New.orderOf_eq_of_semiconj {E E' : Type} [Field E] [Field E'] [Algebra E E
 
 /-- If `γ * N(γ)ᴴ = N(γ)` and `v(γ)` inverts `γ`, the same relation holds for the polynomial `N`
 up to nilpotents modulo the characteristic polynomial of `γ`. -/
-lemma New.IsRootQuotient.charpoly_dvd_pow {R n : Type} [CommRing R] [StarRing R] [Fintype n]
+lemma Selmer.IsRootQuotient.charpoly_dvd_pow {R n : Type} [CommRing R] [StarRing R] [Fintype n]
     [DecidableEq n] {γ : U (1 : Matrix n n R)} {v N : R[X]}
     (hv : aeval (γ : Matrix n n R) v * (γ : Matrix n n R) = 1)
     (hN : IsRootQuotient γ N (γ : Matrix n n R)) :
@@ -598,7 +606,7 @@ lemma New.IsRootQuotient.charpoly_dvd_pow {R n : Type} [CommRing R] [StarRing R]
 `γ` and `star` under each `θ i`. If `x` has an inverse `x'` and `star c * x` is self-adjoint
 under every `θ i`, then `x(γ)` is invertible, and every `a` with `a * x(γ)ᴴ = x(γ)` also has
 `a * c(γ)ᴴ = c(γ)`. -/
-lemma New.isUnit_and_isRootQuotient_of_isSelfAdjoint {R n ι : Type} [CommRing R] [StarRing R]
+lemma Selmer.isUnit_and_isRootQuotient_of_isSelfAdjoint {R n ι : Type} [CommRing R] [StarRing R]
     [Fintype n] [DecidableEq n] {A : ι → Type} [∀ i : ι, CommRing (A i)]
     [∀ i : ι, StarRing (A i)] [∀ i : ι, Algebra R (A i)] {γ : U (1 : Matrix n n R)}
     (θ : ∀ i : ι, R[X] →ₐ[R] A i)
@@ -633,7 +641,7 @@ lemma New.isUnit_and_isRootQuotient_of_isSelfAdjoint {R n ι : Type} [CommRing R
 
 /-- The complex roots of a factor `q` of the characteristic polynomial `P` of a unitary matrix over
 a CM field have absolute value `1`. -/
-lemma New.U.mul_star_eq_one_of_mem_roots_of_dvd {K n : Type} [Field K] [NumberField K]
+lemma MatrixAlgebra.U.mul_star_eq_one_of_mem_roots_of_dvd {K n : Type} [Field K] [NumberField K]
     [IsCMField K] [Fintype n] [DecidableEq n] (γ : U (1 : Matrix n n K)) (φ : K →+* ℂ)
     {P q : K[X]} (hP : (γ : Matrix n n K).charpoly = P) (hq : q ∣ P) {x : ℂ}
     (hx : x ∈ (q.map φ).roots) :
@@ -646,7 +654,7 @@ lemma New.U.mul_star_eq_one_of_mem_roots_of_dvd {K n : Type} [Field K] [NumberFi
 open scoped Classical in
 /-- An automorphism `σ` of `E'` over `E` that fixes the nonzero polynomial `P` maps each prime
 factor of `P` to a prime factor of `P`. -/
-lemma New.smul_mem_primeFactors_of_smul_eq {E E' : Type} [Field E] [Field E'] [Algebra E E']
+lemma Selmer.smul_mem_primeFactors_of_smul_eq {E E' : Type} [Field E] [Field E'] [Algebra E E']
     {σ : Gal(E'/E)} {P q : E'[X]} (hP_ne : P ≠ 0) (hP_fix : σ • P = P) (hq : q ∈ primeFactors P) :
     σ • q ∈ primeFactors P := by
   have mem_fac {f : E'[X]} : f ∈ primeFactors P ↔ Irreducible f ∧ f.Monic ∧ f ∣ P :=
@@ -656,11 +664,11 @@ lemma New.smul_mem_primeFactors_of_smul_eq {E E' : Type} [Field E] [Field E'] [A
   · simpa [smul_eq_map] using h_monic
   · exact (_root_.map_dvd (toMulEquiv _ σ) h_dvd).trans hP_fix.dvd
 
-/-- Let `z` be a norm root for `P` over `R` with `u = 1` (`New.IsNormRoot`), let `γ` be a unitary
+/-- Let `z` be a norm root for `P` over `R` with `u = 1` (`Selmer.IsNormRoot`), let `γ` be a unitary
 matrix with characteristic polynomial `P`, and let `v' * P + v * X = 1`. Then `P` divides a power
 of `X * N̄(v) - N`, where `N` is the twisted norm of `z` under `σ` and `N̄` has conjugated
 coefficients. -/
-lemma New.IsNormRoot.dvd_pow_of_charpoly_eq {R n : Type} [CommRing R] [StarRing R] [Fintype n]
+lemma Selmer.IsNormRoot.dvd_pow_of_charpoly_eq {R n : Type} [CommRing R] [StarRing R] [Fintype n]
     [DecidableEq n] {σ : R →+* R} {p : ℕ} {D : Subgroup Rˣ} {P z : R[X]}
     (hz : IsNormRoot n σ p 1 D P z) {γ : U (1 : Matrix n n R)}
     (hγ : (γ : Matrix n n R).charpoly = P)
@@ -705,7 +713,7 @@ theorem Polynomial.mapRingHom_pow_apply {R : Type*} [Semiring R] (f : R →+* R)
       pow_succ', RingHom.mul_def]
 
 /-- The finite idele of `y` in `Lˣ` is the image of `y` in the finite adeles. -/
-private lemma New.coe_principalIdele {L : Type*} [Field L] [NumberField L] (y : Lˣ) :
+private lemma Selmer.coe_principalIdele {L : Type*} [Field L] [NumberField L] (y : Lˣ) :
     ((principalIdele y : (𝔸f L)ˣ) : 𝔸f L) = algebraMap L (𝔸f L) y :=
   rfl
 
@@ -715,7 +723,7 @@ polynomials modulo `q`, and `T c = z * σ c`. Here `θ (f̄(v)) = star (θ f)`, 
 norm in `kerCompNorm E' μ`, and `q` divides `(X * N̄(v) - N) ^ m` for the twisted norm `N` of `z`.
 For `l = p`, or `l = 1` when `σ` fixes `q`, some `y` in `Lˣ` and `c` with `θ c` a unit make
 `star (θ c) * (y * θ (T^[l] c))` self-adjoint. -/
-private lemma New.IsStep.exists_isSelfAdjoint_principalIdele_of_dvd_pow {E E' : Type} [Field E]
+private lemma CyclotomicTower.IsStep.exists_isSelfAdjoint_principalIdele_of_dvd_pow {E E' : Type} [Field E]
     [CMType E] [Field E'] [NumberField E'] [IsCMField E'] [Algebra E E'] {p : ℕ}
     {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hp : p.Prime) (hσ_pow : σ ^ p = 1) (hσ : σ ≠ 1) {q v : E'[X]}
@@ -801,7 +809,7 @@ the root of `q` in `𝔸f (E'[X] / (q))`, and `T c = z * σ c` with all `θ q z`
 some unit `y` and `c` with `θ q c` a unit make `star (θ q c) * (y * θ q (T^[period of q] c))`
 self-adjoint, then some `y q`, `c₀ q` make `y q * θ q (T c)` a unit and `star (θ q c)` times it
 self-adjoint at all `q`, for every `c` with `θ q c = θ q (c₀ q)` for all `q`. -/
-private lemma New.exists_isSelfAdjoint_principalIdele_of_forall_minimalPeriod {E E' : Type}
+private lemma Selmer.exists_isSelfAdjoint_principalIdele_of_forall_minimalPeriod {E E' : Type}
     [Field E] [Field E'] [NumberField E'] [IsCMField E'] [Algebra E E'] {P : E'[X]}
     [∀ q : primeFactors P, Fact (Irreducible q.val)]
     [∀ q : primeFactors P, IsCMField (AdjoinRoot q.val)]
@@ -840,7 +848,7 @@ and some `c` that is a unit mod `q` make `star c · y · T^[k] c` self-adjoint m
 the length of the `τ`-orbit of `q`. Then some `w` over `E'` and adelic `c` make `x = w * T c`
 satisfy, at each adelic unitary `γ` killed by the radical of `P`: `x(γ)` is a unit, and
 `a * x(γ)ᴴ = x(γ)` implies `a * c(γ)ᴴ = c(γ)`. -/
-private lemma New.exists_isUnit_aeval_and_isRootQuotient_of_isSelfAdjoint {E E' n : Type} [Field E]
+private lemma Selmer.exists_isUnit_aeval_and_isRootQuotient_of_isSelfAdjoint {E E' n : Type} [Field E]
     [Field E'] [NumberField E'] [IsCMField E'] [Algebra E E'] [Fintype n] [DecidableEq n]
     {P v v' : E'[X]} (hv : v' * P + v * X = 1) [∀ q : primeFactors P, Fact (Irreducible q.val)]
     [∀ q : primeFactors P, IsCMField (AdjoinRoot q.val)]
@@ -921,7 +929,7 @@ norm `N` has `γ * N(γ)ᴴ = N(γ)` at adelic unitary `γ` with charpoly `P`;
 `det z(A) ∈ kerCompNorm E' μ` if `P(A) = 0`). Then some `w` over `E'` and adelic `c` make
 `x = w * z * σ c` satisfy, at each `γ` killed by the radical of `P`: `x(γ)` is a unit, and
 `a * x(γ)ᴴ = x(γ)` gives `a * c(γ)ᴴ = c(γ)`. -/
-lemma New.exists_global_root {E E' n : Type} [Field E] [CMType E] [Field E'] [NumberField E']
+lemma Selmer.exists_global_root {E E' n : Type} [Field E] [CMType E] [Field E'] [NumberField E']
     [IsCMField E'] [Algebra E E'] [Fintype n] [DecidableEq n] {p : ℕ} {μ : (𝔸f E)ˣ →* ℂˣ}
     [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hp : p.Prime) (hσ_pow : σ ^ p = 1) (hσ : σ ≠ 1) {P : E'[X]}

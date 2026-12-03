@@ -10,49 +10,56 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.Equivariant
 # Constant terms of Weil functions along maps of positive degree
 
 This file studies the theta kernel on `Hom(V, V')` for gradings `Y` of `V` and `Y'` of `V'`
-(`New.Grading`), with strings of lengths `s` and `s'`. It computes how the Weil action moves
-Heisenberg operators and zero terms. It defines the constant term `New.Grading.constTerm` of
+(`UnitaryGroups.Grading`), with strings of lengths `s` and `s'`. It computes how the Weil action moves
+Heisenberg operators and zero terms. It defines the constant term `UnitaryGroups.Grading.constTerm` of
 `f ∈ 𝒮 (Hom (V, V'))` along the maps of positive degree. It proves the transformation laws of this
 constant term and the Fourier expansion of `f 0` in constant terms. It defines the unfolded
-function `New.Grading.unfoldStep` and, for `s' = s - 1`, proves its continuity and invariance
+function `UnitaryGroups.Grading.unfoldStep` and, for `s' = s - 1`, proves its continuity and invariance
 properties.
 
 ## Main definitions and results
 
-* `New.Seesaw.pairWeil_homHeisenbergOp`: the Weil action of a pair `(g, g₀)` moves the Heisenberg
+* `ThetaLift.Seesaw.pairWeil_homHeisenbergOp`: the Weil action of a pair `(g, g₀)` moves the Heisenberg
   operator of `w` to that of `g₀ w g⁻¹`, in rational coordinates.
-* `New.Grading.constTerm`: the constant term of `f ∈ 𝒮 (Hom (V, V'))` along the maps of positive
-  degree; `New.Grading.constTerm_eq_theta_zeroTerm` and `New.Grading.exists_splitting_constTerm`
+* `UnitaryGroups.Grading.constTerm`: the constant term of `f ∈ 𝒮 (Hom (V, V'))` along the maps of positive
+  degree; `UnitaryGroups.Grading.constTerm_eq_theta_zeroTerm` and `UnitaryGroups.Grading.exists_splitting_constTerm`
   write it as a theta value in a mixed model.
-* `New.Grading.constTerm_mul_of_mem_ratBessel`, `New.Grading.constTerm_mul_of_mem_unipotent` (both
-  cases together: `New.Grading.constTerm_mul`), `New.Grading.constTerm_congr_rat`,
-  `New.Grading.constTerm_eq_homBicharacter_mul`: its transformation laws.
-* `New.Grading.hasSum_constTerm_out`, `New.Grading.exists_tsum_enorm_constTerm_le` (both together:
-  `New.Grading.hasSum_constTerm`): Fourier expansion of `f 0` in constant terms, with a bound.
-* `New.Grading.unfoldStep`: the unfolded function `𝒲'`. The laws of the constant term and the
-  following properties are proved for `s' = s - 1`. `New.Grading.continuous_unfoldStep`: it is
-  continuous if `W` is equivariant. `New.Grading.unfoldStep_rat_mul`: it is left invariant under the
-  rational points of the Bessel subgroup of `Y'`. `New.Grading.isEquivariant_unfoldStep`: if `W` is
+* `UnitaryGroups.Grading.constTerm_mul_of_mem_ratBessel`, `UnitaryGroups.Grading.constTerm_mul_of_mem_unipotent` (both
+  cases together: `UnitaryGroups.Grading.constTerm_mul`), `UnitaryGroups.Grading.constTerm_congr_rat`,
+  `UnitaryGroups.Grading.constTerm_eq_homBicharacter_mul`: its transformation laws.
+* `UnitaryGroups.Grading.hasSum_constTerm_out`, `UnitaryGroups.Grading.exists_tsum_enorm_constTerm_le` (both together:
+  `UnitaryGroups.Grading.hasSum_constTerm`): Fourier expansion of `f 0` in constant terms, with a bound.
+* `UnitaryGroups.Grading.unfoldStep`: the unfolded function `𝒲'`. The laws of the constant term and the
+  following properties are proved for `s' = s - 1`. `UnitaryGroups.Grading.continuous_unfoldStep`: it is
+  continuous if `W` is equivariant. `UnitaryGroups.Grading.unfoldStep_rat_mul`: it is left invariant under the
+  rational points of the Bessel subgroup of `Y'`. `UnitaryGroups.Grading.isEquivariant_unfoldStep`: if `W` is
   equivariant and `Y'.genericConst = Y.genericConst`, each `γ ↦ 𝒲'(γ h)` is again equivariant
-  (`New.Grading.IsEquivariant`).
+  (`UnitaryGroups.Grading.IsEquivariant`).
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.Grading.stringMap`, written `T`: the rational map `V → V'` that kills `X` and sends each
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.Grading.stringMap`, written `T`: the rational map `V → V'` that kills `X` and sends each
   string vector of `Y` to a multiple of the string vector of `Y'` with the same number (to `0` if
   there is none).
-* `New.Grading.AgreesWithStringMap`: `w` agrees with `T` at the entries `(b, a)` where `a` has
+* `UnitaryGroups.Grading.AgreesWithStringMap`: `w` agrees with `T` at the entries `(b, a)` where `a` has
   positive grade and `b` has grade below that of `a`.
-* `New.Grading.ratBessel`: The rational points of U(V) that lie in the Bessel (Fourier–Jacobi)
+* `UnitaryGroups.Grading.ratBessel`: The rational points of U(V) that lie in the Bessel (Fourier–Jacobi)
   subgroup of the grading Y.
 
 ## Relation to the literature
 
 See also `AutomorphicTheory.Weil.MixedModel.ZeroTerm`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace ThetaLift.Seesaw
+end ThetaLift.Seesaw
 
 @[expose] public section
 
@@ -61,16 +68,17 @@ noncomputable section
 /-!
 ## The frame of Hom(V, V′) in rational coordinates
 
-A space (`New.Space`) is a rational hermitian matrix with an adelic frame `x`. The space
-`Hom(V, V')` (`New.Space.hom`) carries the frame built from the frames of `V` and `V'`.
+A space (`UnitaryGroups.Space`) is a rational hermitian matrix with an adelic frame `x`. The space
+`Hom(V, V')` (`UnitaryGroups.Space.hom`) carries the frame built from the frames of `V` and `V'`.
 
-* `New.Seesaw.x_inv_mulVec_matrixToVec`: the inverse frame of `Hom(V, V')`, applied to an adelic
-  matrix `w` read as a vector, gives `New.Space.homAtPoint V V' w`, that is `x'⁻¹ w x`.
+* `ThetaLift.Seesaw.x_inv_mulVec_matrixToVec`: the inverse frame of `Hom(V, V')`, applied to an adelic
+  matrix `w` read as a vector, gives `UnitaryGroups.Space.homAtPoint V V' w`, that is `x'⁻¹ w x`.
 -/
 
+open AutomorphicForm.Seesaw in
 /-- The inverse frame of `Hom(V, V')` applied to an adelic matrix `w`, read as a vector, is
-`New.Space.homAtPoint V V' w`, that is x'⁻¹wx. -/
-lemma New.Seesaw.x_inv_mulVec_matrixToVec {E ι ι' : Type} [Field E] [CMType E] [Fintype ι]
+`UnitaryGroups.Space.homAtPoint V V' w`, that is x'⁻¹wx. -/
+lemma ThetaLift.Seesaw.x_inv_mulVec_matrixToVec {E ι ι' : Type} [Field E] [CMType E] [Fintype ι]
     [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {V : Space E ι ε}
     {V' : Space E ι' ε'} (w : Matrix ι' ι (𝔸 E)) :
     (V.hom V').x⁻¹.val.mulVec (matrixToVec w) = V.homAtPoint V' w :=
@@ -80,14 +88,15 @@ lemma New.Seesaw.x_inv_mulVec_matrixToVec {E ι ι' : Type} [Field E] [CMType E]
 ## Weil action on Heisenberg operators and the zero term
 
 The basis of a hermitian space `U` carries integer weights `wt`. `D` is a splitting of `U`
-(`New.Space.Splitting`: two dual isotropic frames `k`, `l` and a complement `V₀`) whose frame `k`
+(`UnitaryGroups.Space.Splitting`: two dual isotropic frames `k`, `l` and a complement `V₀`) whose frame `k`
 consists of the basis vectors of positive weight. `D.zeroTerm` is the zero term along `k`, the mean
 over translations by the span of `k`.
 
 `U.ratCoordMatrix g = x g x⁻¹` is `g` in rational coordinates, `x` the adelic frame of `U`.
 -/
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw
 
 open Matrix Kronecker Space Splitting Subtype WeilData
 
@@ -224,19 +233,19 @@ lemma zeroTerm_omega_of_inclMatrix [WeilData E] (D : U.Splitting V₀ {i // 0 < 
       (h_col i l hl).trans (h_zero i l hi hl)
   simpa using D.zeroTerm_omega g₀ h_mid h_acts (Unitary.toUnits u) h_det f
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 /-!
 ## Constant terms along maps of positive degree and the unfolded function
 
-The graded spaces are `V = X ⊕ J_s`, `V' = X' ⊕ J_s'` (`New.Grading`). From the splitting of the
+The graded spaces are `V = X ⊕ J_s`, `V' = X' ⊕ J_s'` (`UnitaryGroups.Grading`). From the splitting of the
 constant term on, `s' = s - 1`. An entry `(b, a)` of a map `V → V'` has degree `d b - gradeOf a`,
 for weights `d` on `V'`; the transformation laws ask that the weights `d` be odd under
 `Y'.stringReversal`, which sends each index to its dual index for the Gram matrix, of opposite
 grade.
 -/
 
-namespace New
+namespace ThetaLift
 
 open Matrix Seesaw QuotientAddGroup Subtype WeilData Function Space Splitting Circle Set Heisenberg
   MeasureTheory
@@ -247,15 +256,17 @@ variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq �
   (Y' : Grading V' N X' s') (d : ι' → ℤ) [WeilData E]
   (α : (n : Type) → [Fintype n] → AutChar E) (f : 𝒮 (V.hom V'))
 
+open UnitaryGroups.Space in
 omit [WeilData E] in
-lemma Space.ratCoordMatrix_mem_ratMatrices {γ : G E ε} (hγ : γ ∈ V.Γ) :
+lemma _root_.UnitaryGroups.Space.ratCoordMatrix_mem_ratMatrices {γ : G E ε} (hγ : γ ∈ V.Γ) :
     V.ratCoordMatrix γ ∈ ratMatrices E ι ι :=
   mem_ratMatrices.2 (mem_Gamma_iff_ratCoordMatrix.1 hγ)
 
+open UnitaryGroups.Space in
 omit [WeilData E] in
 /-- If `γ` and `δ` are rational points of U(V) and U(V′) and `w` is a rational map `V → V'`, then
 `δ w γ`, in rational coordinates, is again a rational map. -/
-lemma Space.mul_mem_ratMatrices {γ : G E ε} {δ : G E ε'} {w : Matrix ι' ι (𝔸 E)}
+lemma _root_.UnitaryGroups.Space.mul_mem_ratMatrices {γ : G E ε} {δ : G E ε'} {w : Matrix ι' ι (𝔸 E)}
     (hγ : γ ∈ V.Γ) (hδ : δ ∈ V'.Γ) (hw : w ∈ ratMatrices E ι' ι) :
     V'.ratCoordMatrix δ * (w * V.ratCoordMatrix γ) ∈ ratMatrices E ι' ι := by
   obtain ⟨γ₀, hγ₀⟩ := ratCoordMatrix_mem_ratMatrices hγ
@@ -263,12 +274,22 @@ lemma Space.mul_mem_ratMatrices {γ : G E ε} {δ : G E ε'} {w : Matrix ι' ι 
   obtain ⟨w₀, rfl⟩ := hw
   exact ⟨δ₀ * (w₀ * γ₀), by simp [← hγ₀, ← hδ₀]⟩
 
+open UnitaryGroups.Space in
 /-- The rational points of the parabolic subgroup of U(V) of elements that, in rational
 coordinates, do not lower the grading d of the basis. -/
-def Space.ratParabolic (V : Space E ι' ε') : Subgroup (G E ε') :=
+def _root_.UnitaryGroups.Space.ratParabolic (V : Space E ι' ε') : Subgroup (G E ε') :=
   V.Γ ⊓ (parabolic fun b ↦ -d b).comap V.ratCoordMatrix.toHomUnits
 
-namespace Grading
+end ThetaLift
+namespace UnitaryGroups.Grading
+open ThetaLift
+open Matrix Seesaw QuotientAddGroup Subtype WeilData Function Space Splitting Circle Set Heisenberg
+  MeasureTheory
+variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X'] {s s' : ℕ} {N : E}
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s)
+  (Y' : Grading V' N X' s') (d : ι' → ℤ) [WeilData E]
+  (α : (n : Type) → [Fintype n] → AutChar E) (f : 𝒮 (V.hom V'))
 
 /-- The constant term of `f` at `w` along the maps of positive degree for the grades of `Y` and the
 weights `d` on `V'`. It is the mean, over adelic vectors `v` modulo rational ones, of the value of
@@ -466,8 +487,8 @@ lemma constTerm_out (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) (w : ratM
 
 omit [WeilData E] [Fintype X] [Fintype X'] in
 /-- If `d ≤ Y'.gradeOf ⊔ 0`, agreement with `T = Y.stringMap Y'` at the entries `(b, a)` with `a`
-of positive grade and `b` of lower grade (`New.Grading.AgreesWithStringMap`) depends only on the
-class modulo maps of degree `≥ 0` (`New.Grading.nonnegMaps`). -/
+of positive grade and `b` of lower grade (`UnitaryGroups.Grading.AgreesWithStringMap`) depends only on the
+class modulo maps of degree `≥ 0` (`UnitaryGroups.Grading.nonnegMaps`). -/
 lemma agreesWithStringMap_congr_rat (hd_le : d ≤ Y'.gradeOf ⊔ 0) {w w' : ratMatrices E ι' ι}
     (hw : (w : ratMatrices E ι' ι ⧸ Y.nonnegMaps d) = w') :
     Y.AgreesWithStringMap Y' w ↔ Y.AgreesWithStringMap Y' w' := by
@@ -477,7 +498,7 @@ lemma agreesWithStringMap_congr_rat (hd_le : d ≤ Y'.gradeOf ⊔ 0) {w w' : rat
 
 /-- For weights `d` odd under the string reversal of `Y'`: if `w - w'` has degree at least one,
 the constant term at `w'` is `β(w, w')` times that at `w`, with `β` the Heisenberg bicharacter of
-`Hom(V, V')` (`New.Space.homBicharacter`). -/
+`Hom(V, V')` (`UnitaryGroups.Space.homBicharacter`). -/
 lemma constTerm_eq_homBicharacter_mul (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b)
     (w w' : Matrix ι' ι (𝔸 E)) (h_deg : HasDegreeGe d Y.gradeOf 1 (w - w')) :
     Y.constTerm d f w' = V.homBicharacter V' w w' * Y.constTerm d f w := by
@@ -589,7 +610,7 @@ lemma hasSum_constTerm (hd : ∀ b : ι', d (Y'.stringReversal b) = -d b) :
 
 variable (Y) in
 /-- The set `𝒞` of classes whose chosen representative agrees with `T = Y.stringMap Y'`
-(`New.Grading.AgreesWithStringMap`). For `d ≤ Y'.gradeOf ⊔ 0` any representative may be used
+(`UnitaryGroups.Grading.AgreesWithStringMap`). For `d ≤ Y'.gradeOf ⊔ 0` any representative may be used
 (`agreesWithStringMap_congr_rat`). -/
 def agreeingClasses (Y' : Grading V' N X' (s - 1)) (d : ι' → ℤ) :
     Set (ratMatrices E ι' ι ⧸ Y.nonnegMaps d) :=
@@ -919,8 +940,16 @@ lemma isEquivariant_unfoldStep (hW : Y.IsEquivariant W) (hc : Y'.genericConst = 
   simp only [unfoldStep, Subgroup.coe_mul, mul_assoc, phase, mul_left_comm (W _),
     integral_const_mul]
 
-end Grading
+end UnitaryGroups.Grading
+namespace ThetaLift
+open Matrix Seesaw QuotientAddGroup Subtype WeilData Function Space Splitting Circle Set Heisenberg
+  MeasureTheory
+variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X'] {s s' : ℕ} {N : E}
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s)
+  (Y' : Grading V' N X' s') (d : ι' → ℤ) [WeilData E]
+  (α : (n : Type) → [Fintype n] → AutChar E) (f : 𝒮 (V.hom V'))
 
-end New
+end ThetaLift
 
 end

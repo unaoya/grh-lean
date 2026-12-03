@@ -56,15 +56,17 @@ Michel–Ramakrishnan–Yang, Bessel periods on U(2,1)×U(1,1), 2023; Kowalski�
 spectral equidistribution for Siegel modular forms, 2012; Blomer, Density theorems for GL(n), 2023.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open ENNReal Fin Finset Module
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-- The labels for a block: `some Λ` for each link `Λ` and `none` for terms with `𝗀 = 0`.
 The former name `Piece` referred to the parts of this partition. -/

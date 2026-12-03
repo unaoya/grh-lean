@@ -13,9 +13,11 @@ level and the value of the character.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -29,7 +31,7 @@ noncomputable section
 
 section UnipotentApproximation
 
-open NumberField Matrix Subgroup Fintype Set New Floors TraceOne Fact IsHermitianUnit FloorGroups
+open NumberField Matrix Subgroup Fintype Set Floors TraceOne Fact IsHermitianUnit FloorGroups
   Function RingHom
 
 section Density
@@ -159,7 +161,7 @@ end Density
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling UnitaryGroups.Filling
 
 variable {𝔰 : Shape} {E : Type} [Field E] [CMType E] {S : BesselSeriesData E 𝔰}
 
@@ -221,7 +223,7 @@ lemma besselUApprox_spec {k : ℕ} (basis : Module.Basis (Fin k) ℤ (𝓞 E))
 
 /-- Let `u`, `v` lie in the unipotent group `besselU` inside the finite adelic unitary group
 `S.GFin`. Let `g` be a finite adelic point of U(X₀), the unitary group `U 1` of the identity form on
-`𝔰.κ`, and let `h = S.inclHFin g` be its image in `S.GFin`, an element of `New.Shape.Form.besselH`.
+`𝔰.κ`, and let `h = S.inclHFin g` be its image in `S.GFin`, an element of `MatrixAlgebra.Shape.Form.besselH`.
 If `u⁻¹ h⁻¹ v h` lies in the principal congruence subgroup `S.principalLevel`, then the complex
 character `S.unipotentChar` has the same value at `u` and `v`. -/
 lemma unipotentChar_eq_of_mem_principalLevel {u v : S.GFin} (hu : u ∈ besselU) (hv : v ∈ besselU)

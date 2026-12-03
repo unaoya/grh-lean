@@ -11,16 +11,16 @@ work with such congruences.
 
 ## Main definitions and results
 
-* `New.primePowerSeries`: the series `∑_{i ∈ I} z ^ p ^ i`.
-* `New.primePowerSeries_even_pow`: in characteristic `p` the `p`-th power of `∑_{i even} z ^ p ^ i`
+* `FormalSeries.primePowerSeries`: the series `∑_{i ∈ I} z ^ p ^ i`.
+* `FormalSeries.primePowerSeries_even_pow`: in characteristic `p` the `p`-th power of `∑_{i even} z ^ p ^ i`
   is `∑_{i odd} z ^ p ^ i`.
-* `New.exists_eq_pow_add_pow_of_coeff_mul_ne_zero`: a product of two series `∑_{i ∈ I} z ^ p ^ i`
+* `FormalSeries.exists_eq_pow_add_pow_of_coeff_mul_ne_zero`: a product of two series `∑_{i ∈ I} z ^ p ^ i`
   has only terms of the degrees `p ^ i + p ^ j`.
-* `New.dvd_sum_pow_sub_sum`: for a prime `p` the `p ^ j`-th powers are additive modulo a divisor of
+* `FormalSeries.dvd_sum_pow_sub_sum`: for a prime `p` the `p ^ j`-th powers are additive modulo a divisor of
   `p`.
-* `New.continuous_subst_of_constantCoeff_eq_zero`, `New.continuous_pderiv`: substitution of finitely
+* `FormalSeries.continuous_subst_of_constantCoeff_eq_zero`, `FormalSeries.continuous_pderiv`: substitution of finitely
   many series without constant term and differentiation are continuous.
-* `New.C_dvd_of_hasSum`: over the valuation ring of `ℂ_[p]` a convergent sum of power series
+* `FormalSeries.C_dvd_of_hasSum`: over the valuation ring of `ℂ_[p]` a convergent sum of power series
   divisible by `π` is divisible by `π`.
 
 Power series carry the topology of coefficientwise convergence.
@@ -35,13 +35,15 @@ convergence. Source: Bourbaki, Algebra II, Chapter IV.
 
 /-! ## Series with prime power exponents -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 section PrimePowerSeries
 
 open PowerSeries Finset
 
-namespace New
+namespace FormalSeries
 variable {R : Type*} [CommRing R] {p : ℕ} [Fact p.Prime] {I J : Set ℕ}
 
 variable (R p I) in
@@ -233,7 +235,7 @@ lemma hasSum_primePowerSeries_univ_sq_sub (hp : p ≠ 2) {half : R} (h_half : 2 
 
 end Sums
 
-end New
+end FormalSeries
 
 end PrimePowerSeries
 
@@ -243,7 +245,7 @@ section SeriesCongruences
 
 open MvPowerSeries WithPiTopology
 
-namespace New
+namespace FormalSeries
 
 variable {R σ τ ι : Type*} [CommRing R]
 
@@ -355,7 +357,7 @@ lemma C_dvd_of_hasSum {π : valRingCp p} {F : MvPowerSeries σ (valRingCp p)}
   C_dvd_iff_forall_dvd_coeff.2 fun d ↦ dvd_of_hasSum (hasSum_iff_hasSum_coeff.1 h_sum d) fun i ↦
     C_dvd_iff_forall_dvd_coeff.1 (hf i) d
 
-end New
+end FormalSeries
 
 end SeriesCongruences
 
@@ -365,7 +367,7 @@ section OneVariable
 
 open PowerSeries
 
-namespace New
+namespace FormalSeries
 
 lemma C_dvd_iff_dvd_coeff {R : Type*} [CommRing R] {π : R} {F : R⟦X⟧} :
     C π ∣ F ↔ ∀ n : ℕ, π ∣ coeff n F := by
@@ -394,6 +396,6 @@ lemma norm_sub_le_of_norm_one_sub_mul_sub_le {p : ℕ} [Fact p.Prime] {π t x a 
     _ = ‖((1 - t) * x - a) + t * a‖ := by ring_nf
     _ ≤ ‖π‖ := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx h_mul)
 
-end New
+end FormalSeries
 
 end OneVariable

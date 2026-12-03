@@ -10,27 +10,27 @@ public import GaloisRepresentations.Existence.Shimura.AbelianScheme.Basic
 # Pairings of line bundle classes on abelian schemes and their fpqc descent
 
 This file studies classes of line bundles on commutative group schemes and abelian schemes. Line
-bundles are cocycles (`New.LineBundle`), and `New.Pic` is written additively. For a class `c` and
-points `x`, `y`, the pairing `New.Pic.pairing c x y` is the class (x + y)^*c − x^*c − y^*c + 0^*c.
+bundles are cocycles (`Existence.LineBundle`), and `Existence.Pic` is written additively. For a class `c` and
+points `x`, `y`, the pairing `Existence.Pic.pairing c x y` is the class (x + y)^*c − x^*c − y^*c + 0^*c.
 The file proves rules for the pairing, a quasi-finiteness criterion, and stability of abelian
 schemes under base change. It also treats the descent of identities between pairings along an fpqc
 cover.
 
 ## Main definitions and results
 
-* `New.Variety.locallyQuasiFinite_of_pull_picClass`: a map that pulls a class back to a nonzero
+* `Existence.Variety.locallyQuasiFinite_of_pull_picClass`: a map that pulls a class back to a nonzero
   multiple of an embedding class is locally quasi-finite.
-* `New.Pic.ParallelogramLaw.pairing_nsmul_left`, `New.Variety.pairing_comm`,
-  `New.Variety.pairing_comp`: rules for the pairing.
-* `New.Variety.pull_nsmul_eq_sq_smul`: over a local ring, multiplication by `m` pulls `c` back to
+* `Existence.Pic.ParallelogramLaw.pairing_nsmul_left`, `Existence.Variety.pairing_comm`,
+  `Existence.Variety.pairing_comp`: rules for the pairing.
+* `Existence.Variety.pull_nsmul_eq_sq_smul`: over a local ring, multiplication by `m` pulls `c` back to
   `m² c` if `c` satisfies the parallelogram law.
 
 Notions from other files:
-* `New.Pic.atPoint`: For c in Pic A and a T-point x of A, the pull-back x^*c in Pic T.
-* `New.Pic.ParallelogramLaw`: (x + y)^*c + (x − y)^*c + 2·0^*c = 2(x^*c + y^*c) for all points.
-* `New.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
+* `Existence.Pic.atPoint`: For c in Pic A and a T-point x of A, the pull-back x^*c in Pic T.
+* `Existence.Pic.ParallelogramLaw`: (x + y)^*c + (x − y)^*c + 2·0^*c = 2(x^*c + y^*c) for all points.
+* `Existence.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
   over S and multiplication by every m ≠ 0 is surjective.
-* `New.LineBundle.IsProjEmbedding L s`: `L` embeds `X` in projective space over `S`: it is a linear
+* `Existence.LineBundle.IsProjEmbedding L s`: `L` embeds `X` in projective space over `S`: it is a linear
   system, `s` is proper, and points of one chart with the same coordinates and the same image in `S`
   are equal.
 
@@ -41,15 +41,18 @@ Known; see `GaloisRepresentations.Existence.Shimura.AbelianScheme.IsogenyFlatnes
 
 /-! ## Quasi-finiteness, rules for the pairing, and multiplication by m -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace Existence
 
 open CategoryTheory Over AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory AffineSpace
   LineBundle Pic IsFinite MorphismProperty
 
 variable {S : Scheme} {A B T : Over S}
 
+open FormalSeries.Variety NumberFields.Variety in
 /-- Let N be a linear system separating the points of A, proper over S, and let B be separated
 over S. An S-morphism f : A → B with f^*c = m[N] for some c in Pic B and m ≠ 0 is locally
 quasi-finite. -/
@@ -119,7 +122,7 @@ variable [AddObj A]
 
 /-! ### The pairing of a class that satisfies the parallelogram law -/
 
-/-- If `c` satisfies the parallelogram law, its pairing `⟨·, ·⟩` (`New.Pic.pairing`) satisfies
+/-- If `c` satisfies the parallelogram law, its pairing `⟨·, ·⟩` (`Existence.Pic.pairing`) satisfies
 `⟨x + y, z⟩ + ⟨x - y, z⟩ = 2 ⟨x, z⟩` for `T`-points `x`, `y`, `z` of `A`. -/
 lemma Pic.ParallelogramLaw.pairing_add_add_pairing_sub (hc : c.ParallelogramLaw) (x y z : T ⟶ A) :
     c.pairing (x + y) z + c.pairing (x - y) z = 2 • c.pairing x z := by
@@ -147,12 +150,13 @@ lemma Pic.ParallelogramLaw.nsmul_pairing_eq_pairing_nsmul (hc : c.ParallelogramL
   simp [pairing, atPoint, smul_sub]
 
 namespace Variety
+open FormalSeries.Variety NumberFields.Variety
 
 /-! ### Base change and products -/
 
 /-- Let `A` be a commutative group scheme over `S` with an action of the ring `O` (`ModuleObj O A`).
 The pull-back of `A` along `b : S' → S`, with the counit as projection, is a base change in the
-sense of `New.IsGroupBaseChange`: the square is a pullback, and composing with the counit is
+sense of `Existence.IsGroupBaseChange`: the square is a pullback, and composing with the counit is
 `O`-linear on points. -/
 lemma isGroupBaseChange_counit :
     IsGroupBaseChange b (A := A) ((mapPullbackAdj b).counit A) where
@@ -208,7 +212,7 @@ lemma atPoint_toUnit_comp_eq_zero {T : Over (Spec R)} (z : 𝟙_ (Over (Spec R))
 lemma atPoint_zero {T : Over (Spec R)} : c.atPoint (T := T) 0 = 0 := atPoint_toUnit_comp_eq_zero _
 
 /-- Let `A` be a commutative group scheme over a local ring and `c` a class in `Pic A` that
-satisfies the parallelogram law `New.Pic.ParallelogramLaw`. Then the pull-back of `c` under
+satisfies the parallelogram law `Existence.Pic.ParallelogramLaw`. Then the pull-back of `c` under
 multiplication by a natural number `m` is `m² c`. -/
 lemma pull_nsmul_eq_sq_smul (hc : c.ParallelogramLaw) (m : ℕ) :
     Pic.pull (m • 𝟙 A).left c = m ^ 2 • c := by
@@ -227,7 +231,7 @@ lemma pull_nsmul_eq_sq_smul (hc : c.ParallelogramLaw) (m : ℕ) :
 
 end Variety
 
-end New
+end Existence
 
 /-!
 ## Descent of pairing identities along an fpqc cover
@@ -235,31 +239,33 @@ end New
 A' is a base change to S of an abelian variety over a field, and f : A → A₁ is flat, surjective and
 quasi-compact over S.
 
-* `New.Variety.eq_pull_zero_section`: a class on A₁ × A' that is trivial on A × A' is pulled back
+* `Existence.Variety.eq_pull_zero_section`: a class on A₁ × A' that is trivial on A × A' is pulled back
   from A₁ × 0.
-* `New.Variety.pairing_eq_of_fpqc_cover`: an identity between two pairings that holds for points
+* `Existence.Variety.pairing_eq_of_fpqc_cover`: an identity between two pairings that holds for points
   factoring through f holds for all points.
 
 The idea: global functions on a base change of A' are constant along A'
-(`New.Variety.hasConstFunctions_of_isPullback`), so a frame normalised along the zero section
+(`Existence.Variety.hasConstFunctions_of_isPullback`), so a frame normalised along the zero section
 descends.
 -/
 
 section PairingDescent
 
-open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Over New LineBundle
+open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Over LineBundle
   Pic
 
+open FormalSeries.Variety NumberFields.Variety in
 /-- Let `f : A → A₁` be a morphism over `S`. For `T`-points `x` of `A` and `a` of `A'`, the point
 `(x, a)` of `A × A'` maps to `(f x, a)` under `f × 1` (as morphisms of underlying schemes). -/
-lemma New.Variety.lift_left_comp_whiskerRight_left {S : Scheme.{0}} {A A₁ T A' : Over S}
+lemma Existence.Variety.lift_left_comp_whiskerRight_left {S : Scheme.{0}} {A A₁ T A' : Over S}
     (x : T ⟶ A) (a : T ⟶ A') (f : A ⟶ A₁) :
     (lift x a).left ≫ (f ▷ A').left = (lift (x ≫ f) a).left := by
   rw [← comp_left, lift_whiskerRight]
 
+open FormalSeries.Variety NumberFields.Variety in
 /-- Let `f : A → A₁` be a morphism over `S`. Two `Y`-points of `A × A'` with the same image under
 `f × 1` lie over one point `s` of `S` and have the form `(x, z)` and `(y, z)` with `f x = f y`. -/
-lemma New.Variety.exists_eq_lift_of_comp_whiskerRight_eq {S : Scheme.{0}} {A A₁ A' : Over S}
+lemma Existence.Variety.exists_eq_lift_of_comp_whiskerRight_eq {S : Scheme.{0}} {A A₁ A' : Over S}
     (f : A ⟶ A₁) {Y : Scheme}
     {t t' : Y ⟶ (A ⊗ A').left} (same_image : t ≫ (f ▷ A').left = t' ≫ (f ▷ A').left) :
     ∃ (s : Y ⟶ S) (x y : Over.mk s ⟶ A) (z : Over.mk s ⟶ A'),
@@ -284,10 +290,11 @@ variable {k : Type} [Field k]
   {A A₁ A' B B' : Over S} [AddObj A'] [AddObj B] [AddObj B']
   {p : A'.left ⟶ A₀.left} {q : S ⟶ Spec (CommRingCat.of k)}
 
+open FormalSeries.Variety NumberFields.Variety in
 /-- Let A' be the base change of an integral abelian variety over a field (`hp`), and let `u` be a
 frame of the pull-back of `L` along `f × 1`. For points `x`, `y` of `A` with `f x = f y`, the
 values of `u` at `(x, a)` and `(y, a)` differ by a factor that does not depend on `a`. -/
-lemma New.Variety.exists_apply_lift_eq_mul_of_isFrame (hp : IsPullback p A'.hom A₀.hom q)
+lemma Existence.Variety.exists_apply_lift_eq_mul_of_isFrame (hp : IsPullback p A'.hom A₀.hom q)
     {f : A ⟶ A₁} {ι : Type} {L : LineBundle (A₁ ⊗ A').left ι} {u : ι → PointFn (A ⊗ A').left}
     (hu : (L.pull (f ▷ A').left).IsFrame u) {R : CommRingCat} {s : Spec R ⟶ S} {x y : Over.mk s ⟶ A}
     (hxy : x ≫ f = y ≫ f) :
@@ -318,10 +325,11 @@ lemma New.Variety.exists_apply_lift_eq_mul_of_isFrame (hp : IsPullback p A'.hom 
   rw [h_point x, h_point y] at h_value
   rw [h_value, const r R _ _ ((h_over a).trans (h_over 0).symm)]
 
+open FormalSeries.Variety NumberFields.Variety in
 /-- Let A' be the base change along q : S → Spec k of an integral abelian variety A₀ over a field k
 (`hp`), and let f : A → A₁ be flat, surjective and quasi-compact over S. A class in Pic(A₁ × A')
 that is trivial on A × A' equals its pull-back along (x, a) ↦ (x, 0). -/
-lemma New.Variety.eq_pull_zero_section (hp : IsPullback p A'.hom A₀.hom q) (f : A ⟶ A₁)
+lemma Existence.Variety.eq_pull_zero_section (hp : IsPullback p A'.hom A₀.hom q) (f : A ⟶ A₁)
     [Flat f.left] [Surjective f.left] [QuasiCompact f.left]
     (c : Pic (A₁ ⊗ A').left) (hc : Pic.pull (f ▷ A').left c = 0) :
     c = Pic.pull (A₁ ◁ 0).left c := by
@@ -369,11 +377,12 @@ lemma New.Variety.eq_pull_zero_section (hp : IsPullback p A'.hom A₀.hom q) (f 
   linear_combination (u i.1 R (lift y z).left * Ring.inverse (u i.2 R (lift y 0).left)) *
     Ring.mul_inverse_cancel r hr_unit
 
+open FormalSeries.Variety NumberFields.Variety in
 /-- Let A' be the base change of an integral abelian variety over a field (`hp`), let f : A → A₁ be
 flat, surjective and quasi-compact, let a, a' be morphisms from A₁, and let b, b' be homomorphisms
 on A'. If ⟨a(x), b(y)⟩_c = ⟨a'(x), b'(y)⟩_c' for all points x of A₁
 factoring through f and y of A', it holds for all x. -/
-lemma New.Variety.pairing_eq_of_fpqc_cover (hp : IsPullback p A'.hom A₀.hom q) (f : A ⟶ A₁)
+lemma Existence.Variety.pairing_eq_of_fpqc_cover (hp : IsPullback p A'.hom A₀.hom q) (f : A ⟶ A₁)
     [Flat f.left] [Surjective f.left] [QuasiCompact f.left] {c : Pic B.left} {c' : Pic B'.left}
     (a : A₁ ⟶ B) (b : A' ⟶ B) [IsAdditive b] (a' : A₁ ⟶ B') (b' : A' ⟶ B') [IsAdditive b']
     (h_cover : ∀ ⦃T : Over S⦄ (x : T ⟶ A) (y : T ⟶ A'),

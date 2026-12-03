@@ -11,44 +11,44 @@ public import Representations.UnitaryGroups.Adelic.HermitianIsometries.Isotropic
 /-!
 # Maximal compact subgroup, splittings of isotropic frames and the Iwasawa decomposition
 
-The file concerns the adelic unitary group `New.G E s` of a CM field `E` and its maximal compact
-subgroup `New.maxCompact E s`, and the stabiliser of the span of k for a splitting of a hermitian
+The file concerns the adelic unitary group `UnitaryGroups.G E s` of a CM field `E` and its maximal compact
+subgroup `UnitaryGroups.maxCompact E s`, and the stabiliser of the span of k for a splitting of a hermitian
 space along dual isotropic frames k, l. After the first section `E` carries a CM type and, for the
-most part, Weil data (`New.WeilData`: roots of unity of order 5040, a purely imaginary element `j`
+most part, Weil data (`Weil.WeilData`: roots of unity of order 5040, a purely imaginary element `j`
 and further choices).
 
 ## Main definitions and results
 
-* `New.Space.exists_splitting_of_orders`: every isotropic frame `k` of a hermitian space `V` is part of a
-  splitting `V = range l ⊕ V₀ ⊕ range k` (`New.Space.Splitting`, a Witt decomposition). The proof
+* `UnitaryGroups.Space.exists_splitting_of_orders`: every isotropic frame `k` of a hermitian space `V` is part of a
+  splitting `V = range l ⊕ V₀ ⊕ range k` (`UnitaryGroups.Space.Splitting`, a Witt decomposition). The proof
   compares `V` with the sum of a hyperbolic space and a standard space by Landherr's theorem
-  (`New.Space.landherr`) and moves the frame by Witt's theorem (`New.Space.witt`).
-* `New.Space.Splitting.radicalCentre`: the centre of the radical, parametrised additively by adelic
+  (`UnitaryGroups.Space.landherr`) and moves the frame by Witt's theorem (`UnitaryGroups.Space.witt`).
+* `UnitaryGroups.Space.Splitting.radicalCentre`: the centre of the radical, parametrised additively by adelic
   matrices M through M − M*; it sends rational matrices to rational points.
-* `New.Space.Splitting.centreCoeff`: the Fourier coefficients of a function along this centre.
-* `New.Space.Splitting.iwasawa`: the Iwasawa decomposition for the maximal compact subgroup
-  `New.maxCompact`, obtained at each infinite place and over the finite adeles from Witt's theorem
-  (`New.Space.Splitting.iwasawa_of_witt`). The compact factor can be taken trivial where the given
-  element is (`New.Space.Splitting.exists_mem_maxCompact_actsOnFrame_and_eq_one`).
-* `New.Space.Splitting.exists_eq_radicalElement_mul_levi_mul_isAdapted`: every element is a product
+* `UnitaryGroups.Space.Splitting.centreCoeff`: the Fourier coefficients of a function along this centre.
+* `UnitaryGroups.Space.Splitting.iwasawa`: the Iwasawa decomposition for the maximal compact subgroup
+  `UnitaryGroups.maxCompact`, obtained at each infinite place and over the finite adeles from Witt's theorem
+  (`UnitaryGroups.Space.Splitting.iwasawa_of_witt`). The compact factor can be taken trivial where the given
+  element is (`UnitaryGroups.Space.Splitting.exists_mem_maxCompact_actsOnFrame_and_eq_one`).
+* `UnitaryGroups.Space.Splitting.exists_eq_radicalElement_mul_levi_mul_isAdapted`: every element is a product
   of an element of the radical, a Levi element and an element adapted to the splitting.
 
 Notions from other files:
-* `New.G E s`: the adelic unitary group of the form ε (`New.stdForm`) that is diag(s) at the
+* `UnitaryGroups.G E s`: the adelic unitary group of the form ε (`UnitaryGroups.stdForm`) that is diag(s) at the
   infinite places and the identity at the finite places; `g.adeleMatrix` is the adelic matrix of
   `g`.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with
-  xᴴJx = ε; `W.Γ` is the group of rational points in `New.G E s`.
-* `New.U A`: the unitary group of a matrix A.
-* `New.parabolic`: the invertible matrices that are block upper triangular for a level function.
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with
+  xᴴJx = ε; `W.Γ` is the group of rational points in `UnitaryGroups.G E s`.
+* `MatrixAlgebra.U A`: the unitary group of a matrix A.
+* `MatrixAlgebra.parabolic`: the invertible matrices that are block upper triangular for a level function.
 
 ## Relation to the literature
 
 Known results: Witt's extension theorem for hermitian forms and for unimodular hermitian lattices,
 and the Iwasawa decomposition. Witt's theorem is imported: over fields with a nontrivial involution
-for invertible hermitian forms (`New.witt`), and over the integral finite adeles only for primitive
+for invertible hermitian forms (`UnitaryGroups.witt`), and over the integral finite adeles only for primitive
 frames of the identity form over a CM field containing the roots of unity of order 5040
-(`New.witt_Ô`). Its form in the maximal compact subgroup at an infinite place is deduced here: an
+(`UnitaryGroups.witt_Ô`). Its form in the maximal compact subgroup at an infinite place is deduced here: an
 isotropic subspace is the graph of an isometry between the coordinates of the two signs. Source: U.
 A. First, Witt's extension theorem for quadratic spaces over semiperfect rings, J. Pure Appl.
 Algebra 219 (2015), Cor. 4.9 (for fields, Dieudonné, La géométrie des groupes classiques, 1955; for
@@ -56,6 +56,8 @@ lattices, Jacobowitz, Amer. J. Math. 84 (1962)). For the Iwasawa decomposition a
 J. Tits, Reductive groups over local fields, Proc. Sympos. Pure Math. 33 (1979), part 1, 3.3.2 and
 3.8.1.
 -/
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -66,8 +68,8 @@ noncomputable section
 /-!
 ## The maximal compact subgroup of the adelic unitary group
 
-`New.G E s` is the adelic unitary group of the CM field `E`: one complex unitary group of the sign
-matrix `New.signMatrix s` for each infinite place, times the unitary group of the identity matrix
+`UnitaryGroups.G E s` is the adelic unitary group of the CM field `E`: one complex unitary group of the sign
+matrix `MatrixAlgebra.signMatrix s` for each infinite place, times the unitary group of the identity matrix
 over the finite adeles.
 -/
 
@@ -78,13 +80,13 @@ variable (E : Type*) {n : Type} [Field E] [NumberField E] [NumberField.IsCMField
 
 /-- The subgroup K_∞K₀ of G: elements that are unitary matrices at each infinite place and lie
 in GL_n(Ô) at the finite places. -/
-noncomputable def New.maxCompact : Subgroup (G E s) :=
+noncomputable def UnitaryGroups.maxCompact : Subgroup (G E s) :=
   Subgroup.prod (Subgroup.pi Set.univ fun _ : NumberField.InfinitePlace E ↦ maxCompactU s)
     (stdLevel E n)
 
 variable {E s}
 
-lemma New.isCompact_maxCompact : IsCompact (maxCompact E s : Set (G E s)) := by
+lemma UnitaryGroups.isCompact_maxCompact : IsCompact (maxCompact E s : Set (G E s)) := by
   -- It is a product of copies of the compact group U(diag s) ∩ U(n) with the compact group
   -- `stdLevel`.
   have h_inf : IsCompact (maxCompactU s : Set (USign s)) :=
@@ -93,8 +95,8 @@ lemma New.isCompact_maxCompact : IsCompact (maxCompact E s : Set (G E s)) := by
 
 /-- An element of the adelic unitary group lies in the maximal compact subgroup exactly when its
 matrix has orthonormal columns at every infinite place and integral finite entries
-(`New.Exchange.IsOrthoIntegral`). -/
-lemma New.mem_maxCompact_iff_isOrthoIntegral_adeleMatrix {g : G E s} :
+(`UnitaryGroups.Exchange.IsOrthoIntegral`). -/
+lemma UnitaryGroups.mem_maxCompact_iff_isOrthoIntegral_adeleMatrix {g : G E s} :
     g ∈ maxCompact E s ↔ Exchange.IsOrthoIntegral g.adeleMatrix := by
   have h_inf (w : NumberField.InfinitePlace E) : g.fst w ∈ maxCompactU s ↔
       (g.adeleMatrix.map (evalInf w)).conjTranspose * g.adeleMatrix.map (evalInf w) = 1 := by
@@ -109,12 +111,12 @@ end MaximalCompact
 
 section SplittingExists
 
-open Matrix ComplexOrder New Exchange Fintype
+open Matrix ComplexOrder Exchange Fintype
 
 open scoped Classical in
 /-- If a complex matrix `X` is isotropic for the form diag(s), then its rank is at most the number
 of coordinates `i` with `s i = ε`, for either sign `ε`. -/
-lemma New.rank_le_card_preimage_of_isotropic {n p : Type*} [Fintype n] [DecidableEq n] [Fintype p]
+lemma UnitaryGroups.rank_le_card_preimage_of_isotropic {n p : Type*} [Fintype n] [DecidableEq n] [Fintype p]
     {s : n → ℤˣ} {X : Matrix n p ℂ} (h_iso : Xᴴ * signMatrix s * X = 0) (ε : ℤˣ) :
     X.rank ≤ card (s ⁻¹' {ε}) := by
   -- XᴴX = ε Xᴴ (diag s + ε) X, and diag s + ε vanishes where s ≠ ε.
@@ -131,7 +133,7 @@ lemma New.rank_le_card_preimage_of_isotropic {n p : Type*} [Fintype n] [Decidabl
     _ = card {i : n // d i ≠ 0} := rank_diagonal d
     _ ≤ card (s ⁻¹' {ε}) := card_subtype_mono _ _ h_supp
 
-namespace New
+namespace UnitaryGroups
 
 section OrderedHyperbolicSigns
 
@@ -175,13 +177,13 @@ lemma hyperbolicCoordinateOrder_spec (order : Fin (card n) ≃ n) (planeOrder : 
 
 end OrderedHyperbolicSigns
 
-end New
+end UnitaryGroups
 
 open scoped Classical in
 /-- If each sign occurs at least `card p` times in `s`, then the coordinates can be numbered by
 `(p ⊕ p) ⊕ Fin m` so that the first copy of `p` has sign 1 and the second sign -1: the signs become
 `hyperbolicSigns p` (1 on the first copy, -1 on the second) joined with some `s₀` on `Fin m`. -/
-lemma New.exists_equiv_hyperbolicSigns {n p : Type*} [Fintype n] [Fintype p] {s : n → ℤˣ}
+lemma UnitaryGroups.exists_equiv_hyperbolicSigns {n p : Type*} [Fintype n] [Fintype p] {s : n → ℤˣ}
     (h_card : ∀ ε : ℤˣ, card p ≤ card (s ⁻¹' {ε})) :
     ∃ (m : ℕ) (s₀ : Fin m → ℤˣ) (e : (p ⊕ p) ⊕ Fin m ≃ n), s ∘ e = hyperbolicSigns p ⊕ᵥ s₀ := by
   refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
@@ -195,7 +197,7 @@ lemma New.exists_equiv_hyperbolicSigns {n p : Type*} [Fintype n] [Fintype p] {s 
 open scoped Classical in
 /-- If the columns of a left invertible matrix `k` span an isotropic subspace of `V`, then each
 sign occurs among the signs `s` of `V` at least as often as `k` has columns. -/
-lemma New.Space.card_le_card_preimage_of_isotropic {E : Type*} [Field E] [CMType E] {n p : Type*}
+lemma UnitaryGroups.Space.card_le_card_preimage_of_isotropic {E : Type*} [Field E] [CMType E] {n p : Type*}
     [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p] {s : n → ℤˣ} (V : Space E n s)
     {k : Matrix n p E} (hk : HasLeftInv k) (h_iso : kᴴ * V.J * k = 0) (ε : ℤˣ) :
     card p ≤ card (s ⁻¹' {ε}) := by
@@ -219,7 +221,7 @@ lemma New.Space.card_le_card_preimage_of_isotropic {E : Type*} [Field E] [CMType
 
 /-- Split an isotropic frame over the standard space with the signs computed from the supplied
 orders. Landherr and Witt supply the two isometries used in the splitting. -/
-lemma New.Space.exists_splitting_of_orders {E : Type} [Field E] [CMType E] [WeilData E] {n : Type*}
+lemma UnitaryGroups.Space.exists_splitting_of_orders {E : Type} [Field E] [CMType E] [WeilData E] {n : Type*}
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {p : Type} [Fintype p] [DecidableEq p]
     (V : Space E n s) (order : Fin (card n) ≃ n) (planeOrder : Fin (card p) ≃ p)
     (h_count : ∀ ε : ℤˣ, card p ≤ card {i : n // s i = ε})
@@ -257,13 +259,13 @@ end SplittingExists
 /-!
 ## Adapted elements, the centre of the radical and the Iwasawa decomposition
 
-H is a splitting of W over W₀ (`New.Space.Splitting`): dual isotropic frames k, l and a copy of W₀
-orthogonal to both. In standard adelic coordinates k is `New.Space.Splitting.kAdelic`; the
-stabiliser of its span has a unipotent radical with elements `New.Space.Splitting.radicalElement`
-and a Levi subgroup parametrised by `New.Space.Splitting.levi`.
+H is a splitting of W over W₀ (`UnitaryGroups.Space.Splitting`): dual isotropic frames k, l and a copy of W₀
+orthogonal to both. In standard adelic coordinates k is `UnitaryGroups.Space.Splitting.kAdelic`; the
+stabiliser of its span has a unipotent radical with elements `UnitaryGroups.Space.Splitting.radicalElement`
+and a Levi subgroup parametrised by `UnitaryGroups.Space.Splitting.levi`.
 -/
 
-namespace New.Space.Splitting
+namespace UnitaryGroups.Space.Splitting
 
 open Matrix WeilData ComplexOrder G
 
@@ -337,7 +339,7 @@ lemma continuous_radicalCentre : Continuous H.radicalCentre := by
   fun_prop
 
 /-- The Fourier coefficient at T of a function D at g: the mean of ψ(tr TM)·D(z(M)g) over adelic
-matrices M modulo rational ones, z = `New.Space.Splitting.radicalCentre`. -/
+matrices M modulo rational ones, z = `UnitaryGroups.Space.Splitting.radicalCentre`. -/
 def centreCoeff (T : Matrix p p E) (D : G E s → ℂ) (g : G E s) : ℂ :=
   quotMean (ratMatrices E p p) fun M : Matrix p p (𝔸 E) ↦
     stdAddChar E (T.map toAdele * M).trace * D (H.radicalCentre M * g)
@@ -624,7 +626,7 @@ compact subgroup, that acts on the isotropic frame by a matrix `b`, block triang
 weights `wt` (`H.ActsOnFrame`), and is therefore the product of a unipotent element
 `H.radicalElement c z`, with adelic matrices `c`, `z`, and the Levi element `H.levi (b, u)`, where
 `u` is in the unitary group of the smaller space. For the first part alone see
-`New.Space.Splitting.exists_mem_maxCompact_actsOnFrame`.
+`UnitaryGroups.Space.Splitting.exists_mem_maxCompact_actsOnFrame`.
 
 This is an adelic form of the Iwasawa decomposition G = PK (Bruhat–Tits at the finite places) for
 this unitary group and the stabilisers of isotropic flags. -/
@@ -673,6 +675,6 @@ lemma exists_eq_radicalElement_mul_levi_mul_isAdapted {E n n₀ p : Type} [Field
   dsimp [q]
   group
 
-end New.Space.Splitting
+end UnitaryGroups.Space.Splitting
 
 end

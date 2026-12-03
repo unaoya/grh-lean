@@ -8,9 +8,15 @@ An endomorphism of the lifted subspace clears the denominators of the
 orthogonal projections of integral forms that are orthogonal to the false lifts.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace ThetaLift.Selmer
+end ThetaLift.Selmer
+
 @[expose] public section
 
-namespace New.Selmer
+namespace ThetaLift.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open LinearMap Complex LevelPlaces.LevelForm Submodule Module
 
@@ -40,4 +46,4 @@ def DenominatorLe {p : ℕ} [Fact p.Prime] (ι : ℂ ≃+* PadicAlgCl p)
       ∀ y' : O.FormV, (∀ j : PadicPlace p, y' ∈ IntegralForm j) →
         ‖ι (inner ℂ y' (Λ (Z.orthogonalProjectionOnto y) : O.FormV))‖ ≤ 1
 
-end New.Selmer
+end ThetaLift.Selmer

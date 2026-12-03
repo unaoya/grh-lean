@@ -9,11 +9,13 @@ These lemmas describe the entrywise embedding of a matrix into the finite adeles
 compatibility with conjugate transpose and scalar multiplication.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Filling
+namespace NumberFields.Filling
 
 open NumberField Matrix Module
 
@@ -35,4 +37,4 @@ omit [IsCMField E] in
 lemma finAdeleMatrix_smul (M : Matrix m n E) (a : E) :
     finAdeleMatrix (a • M) = (a : 𝔸f E) • finAdeleMatrix M := by aesop
 
-end New.Filling
+end NumberFields.Filling

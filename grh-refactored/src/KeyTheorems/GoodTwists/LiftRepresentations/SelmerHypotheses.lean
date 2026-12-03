@@ -31,12 +31,12 @@ The lift settings impose the conditions at the chosen places on the type polynom
   suited to a twist, and the idempotents of tuples of types acting on forms.
 
 Notions from other files:
-* `New.DescentPair`: A descent pair: places M and Q, a space W of rank r with numbered basis
+* `ThetaLift.DescentPair`: A descent pair: places M and Q, a space W of rank r with numbered basis
   vectors, an embedding of its r indices into a set of n > r indices, weights k⁺ and k⁻, and a
   character μ whose tame part is trivial off these places.
-* `New.DescentPair.FormV`: the algebraic forms on the definite space `V = I_n` with the weight and
+* `ThetaLift.DescentPair.FormV`: the algebraic forms on the definite space `V = I_n` with the weight and
   level of `O`; the product of the groups `GL_r(k_w)` at the chosen places acts on them.
-* `New.conjGal`: The map `g ↦ g^c = c g c`, with `c` complex conjugation.
+* `ClassField.conjGal`: The map `g ↦ g^c = c g c`, with `c` complex conjugation.
 
 ## Relation to the literature
 
@@ -46,9 +46,11 @@ proof; sources on avatars are in Lib.ClassField.Avatar.LocalGlobalCompatibility.
 See `Lib.ClassField.Avatar.LocalGlobalCompatibility` for sources.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
@@ -57,13 +59,13 @@ noncomputable section
 /-!
 ## Bad places and p-adic avatars of characters of U(1)
 
-Fix an embedding of `E` in `ℚ̄` (`New.Ω`).
+Fix an embedding of `E` in `ℚ̄` (`NumberFields.Ω`).
 
 * `GoodTwists.Selmer.avatar_conjGal_mul_avatar`: `μ(g^c) μ(g) = cyc(g)^{2j - k}`.
 -/
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Matrix.GeneralLinearGroup Polynomial Units GaloisRep AlgHeckeChar WeilData AutChar.HasWeight
 
@@ -161,7 +163,7 @@ lemma avatar_conjGal_mul_frob {a : AutChar E} {e : NumberField.InfinitePlace E �
 /-- The p-adic avatar μ of the algebraic Hecke character `a(x / x̄) υ(x)^{-k} |x|^{j - k/2}`
 satisfies `μ(g^c) μ(g) = cyc(g)^{2j - k}` for all g. Here `a` is a character of `U(1)` of weight
 `e` and tame part `ψ`, `υ` is the fixed splitting character, `cyc` is the cyclotomic character and
-`g^c` is `New.conjGal g`. -/
+`g^c` is `ClassField.conjGal g`. -/
 lemma avatar_conjGal_mul_avatar {a : AutChar E} {e : NumberField.InfinitePlace E → ℤ}
     {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} (ha : a.HasWeight e ψ) (k j : ℤ)
     (g : Gal(Ω/E)) :
@@ -216,14 +218,14 @@ end CharacterAvatars
 end GoodTwists.Selmer
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 /-!
 ## Hypotheses on conjugate self-dual representations for Selmer bounds
 
 
-`New.CoeffRing p` are the rings of integers of finite Galois extensions of `ℚ_p`, and
-`∀ᶠ O in .atTop` means for all large ones; `New.ellVal` and `New.CoeffRing.normLength` are
+`NumberFields.CoeffRing p` are the rings of integers of finite Galois extensions of `ℚ_p`, and
+`∀ᶠ O in .atTop` means for all large ones; `NumberFields.ellVal` and `NumberFields.CoeffRing.normLength` are
 normalised so that `p` counts one.
 -/
 
@@ -308,7 +310,7 @@ local conditions hold at every place `v` that is outside `S` or is among the pla
 structure IsConjSelfDualOfLevel : Prop extends IsConjSelfDual t R where
   /-- At every place `v` off `S`, above `p`, or in `ramifiedPlaces`, and every `A` over `v`: `R` is trivial on
   inertia near `1` (potentially crystalline above `p`), has jumps `J` (`HasJumpsAt R A J`, read
-  through the isomorphism fixed by the instance `New.PadicIso p`), and is unramified (crystalline
+  through the isomorphism fixed by the instance `NumberFields.PadicIso p`), and is unramified (crystalline
   above `p`) if `v` is outside `ramifiedPlaces`. -/
   local_conditions : ∀ v ∉ S \ (placesDividing E p ∪ ramifiedPlaces), ∀ ⦃A : ClosurePlace⦄,
     IsPlaceOver A v →
@@ -672,7 +674,7 @@ end MainSummandTraces
 /-!
 ## Lift settings and label idempotents
 
-Small facts used with a descent pair `O` (`New.DescentPair`) and a tuple `c` of polynomials over the
+Small facts used with a descent pair `O` (`ThetaLift.DescentPair`) and a tuple `c` of polynomials over the
 residue fields at the places `O.chosenPlace i`. The facts hold for any tuple `c`.
 
 * `GoodTwists.Selmer.IsLiftSetting.isSymmetric_typeProjection`,

@@ -55,14 +55,16 @@ conjecture, Compositio Math. 51 (1984), Thm I.1.1; for the unitary case, C. Wu, 
 theta lifting for unitary groups, J. Number Theory 133 (2013), Prop. 3.1.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open MeasureTheory Measure WeilData SemilocalField Space Fintype Real Complex Set
 

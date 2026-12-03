@@ -13,20 +13,20 @@ for the integral of a continuous left `Γ`-invariant function to vanish.
 
 ## Main definitions and results
 
-* `New.integral_comp_quotMeasure_eq_smul`: for a continuous surjection `H → G` of unimodular
+* `Analysis.integral_comp_quotMeasure_eq_smul`: for a continuous surjection `H → G` of unimodular
   groups taking `Λ` into `Γ`, the integral over `Λ \ H` of a pulled-back invariant function is a
   fixed multiple of its integral over `Γ \ G`. Unimodular means the Haar measures are also right
   invariant.
-* `New.integral_quotMeasure_stages`: the integral over `Γ \ G` is an iterated integral whose inner
+* `Analysis.integral_quotMeasure_stages`: the integral over `Γ \ G` is an iterated integral whose inner
   integral is over `Λ \ H`.
-* `New.integral_quotMeasure_eq_integral_cosetMeasure`: the case of a closed subgroup, with the outer
-  integral over `i(H) \ G` (`New.cosetMeasure`).
-* `New.integral_stages_eq_cosetIntegral_mul`: if the inner integral through each `g` is
+* `Analysis.integral_quotMeasure_eq_integral_cosetMeasure`: the case of a closed subgroup, with the outer
+  integral over `i(H) \ G` (`Analysis.cosetMeasure`).
+* `Analysis.integral_stages_eq_cosetIntegral_mul`: if the inner integral through each `g` is
   `ρ g * c`, unfolding gives the integral of `ρ` over the coset measure times `c`.
-* `New.integral_quotMeasure_eq_zero_of_mean`: the integral vanishes if an average of translates of
+* `Analysis.integral_quotMeasure_eq_zero_of_mean`: the integral vanishes if an average of translates of
   `F` by elements of a closed subgroup `H ≥ Γ` is `a • F` and these elements scale the Haar measure
   of `H` by `d ≠ a`.
-* `New.integral_quotMeasure_eq_zero_of_twist`: the integral vanishes if `F (u * y) = c • F y` with
+* `Analysis.integral_quotMeasure_eq_zero_of_twist`: the integral vanishes if `F (u * y) = c • F y` with
   `‖c‖ = 1` and `c ≠ 1`.
 
 ## Relation to the literature
@@ -35,6 +35,8 @@ Known; see `Foundations.Analysis.Adelic.QuotientMeasure.Basic` for sources.
 -/
 
 /-! ## Pushing forward quotient measures and unfolding in stages -/
+
+open Analysis MatrixAlgebra
 
 @[expose] public section
 
@@ -53,15 +55,15 @@ variable {G H V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (ν : Measure H) [IsHaarMeasure ν]
 
 /-- Unfold the source quotient measure along the homomorphism and the target lattice. -/
-noncomputable def New.unfoldingPushforward [T2Space H] (π : H →* G) : Measure G :=
+noncomputable def Analysis.unfoldingPushforward [T2Space H] (π : H →* G) : Measure G :=
   ((Λ.quotMeasure ν).prod count).map fun p : H × Γ ↦ (p.2 : G) * π p.1
 
 /-- The scaling factor for integrals pulled back between the two quotients. -/
-noncomputable def New.quotientPullbackScale [T2Space H] (π : H →* G) : ℝ :=
+noncomputable def Analysis.quotientPullbackScale [T2Space H] (π : H →* G) : ℝ :=
   (rightHaarScale μ (unfoldingPushforward (Γ := Γ) Λ ν π)).toReal
 
 /-- The explicit scale relates the integrals of every measurable invariant function. -/
-lemma New.integral_comp_quotMeasure_eq_smul [T2Space H]
+lemma Analysis.integral_comp_quotMeasure_eq_smul [T2Space H]
     [μ.IsMulRightInvariant] [ν.IsMulRightInvariant]
     {π : H →* G} (hπ : Continuous π) (hπ_surj : Surjective π) (hΛ : Λ ≤ Γ.comap π) :
     ∀ F : G → V, Measurable F → Γ.FixesLeft F →
@@ -99,7 +101,7 @@ discrete), `ν` a Haar measure on `H`, and let `(z, h) ↦ i h * T z` carry `m �
 be measurable, left `Γ`-invariant and integrable on `Γ \ G`. Then (a) the integral of
 `a ↦ F (i a * T z)` over `Λ \ H` is `m`-integrable in `z` and (b) its integral against `m` is the
 integral of `F` over `Γ \ G`. -/
-lemma New.integral_quotMeasure_stages [T2Space H] {Z : Type*} [MeasurableSpace Z] {m : Measure Z}
+lemma Analysis.integral_quotMeasure_stages [T2Space H] {Z : Type*} [MeasurableSpace Z] {m : Measure Z}
     {μ : Measure G} [SFinite m] (T : Z → G) {i : H →* G} (hi : Injective i)
     (hT : MeasurePreserving (fun p : Z × H ↦ i p.2 * T p.1) (m.prod ν) μ) (hΓ : Λ.map i = Γ)
     {F : G → V} (hF : Measurable F) (hF_inv : Γ.FixesLeft F)
@@ -126,13 +128,13 @@ lemma New.integral_quotMeasure_stages [T2Space H] {Z : Type*} [MeasurableSpace Z
 /-- The quotient measure on `i(H) \ G`, carried by `G`, of the Haar measures `μ` on `G` and `ν` on
 `H`, for `H` acting on `G` by left translation through `i`; it is used for closed embeddings
 `i : H → G`. -/
-noncomputable def New.cosetMeasure (i : H →* G) : Measure G :=
+noncomputable def Analysis.cosetMeasure (i : H →* G) : Measure G :=
   letI := compHom G i
   orbitMeasure ν μ
 
 open scoped Pointwise ENNReal in
 /-- The saturation `i(H) * C` of a compact set has finite mass for the left coset measure. -/
-lemma New.cosetMeasure_saturation_lt_top [T2Space H] [ν.IsMulRightInvariant]
+lemma Analysis.cosetMeasure_saturation_lt_top [T2Space H] [ν.IsMulRightInvariant]
     {i : H →* G} (hi : IsClosedEmbedding i) {C : Set G} (hC : IsCompact C) :
     cosetMeasure μ ν i ((i.range : Set G) * C) < ⊤ := by
   classical
@@ -177,7 +179,7 @@ omit [NormedSpace ℝ V] in
 open scoped Pointwise in
 /-- A measurable bounded function supported in `i(H) * C` is integrable for the coset measure
 when `C` is compact. -/
-lemma New.integrable_cosetMeasure_of_support_subset [T2Space H] [ν.IsMulRightInvariant]
+lemma Analysis.integrable_cosetMeasure_of_support_subset [T2Space H] [ν.IsMulRightInvariant]
     [SecondCountableTopology V]
     {i : H →* G} (hi : IsClosedEmbedding i) {C : Set G} (hC : IsCompact C) {f : G → V}
     (hf : Measurable f) {M : ℝ} (h_bound : ∀ g, ‖f g‖ ≤ M)
@@ -191,7 +193,7 @@ lemma New.integrable_cosetMeasure_of_support_subset [T2Space H] [ν.IsMulRightIn
 unimodular group `H`, and `F` measurable, left `i(Λ)`-invariant and integrable on `i(Λ) \ G`. Then
 (a) the integral of `a ↦ F (i a * g)` over `Λ \ H` is integrable in `g` on `i(H) \ G` and (b) its
 integral there is the integral of `F` over `i(Λ) \ G`. -/
-lemma New.integral_quotMeasure_eq_integral_cosetMeasure [T2Space H]
+lemma Analysis.integral_quotMeasure_eq_integral_cosetMeasure [T2Space H]
     [ν.IsMulRightInvariant] {i : H →* G}
     (hi : IsClosedEmbedding i) {F : G → V} (hF : Measurable F) (hF_inv : (Λ.map i).FixesLeft F)
     (hF_int : Integrable F ((Λ.map i).quotMeasure μ)) :
@@ -212,8 +214,8 @@ lemma New.integral_quotMeasure_eq_integral_cosetMeasure [T2Space H]
 
 /-- Let `i : H → G` be a closed embedding of a unimodular group and `ρ ≥ 0` a function on `G`,
 invariant under left translation by `i(H)`, integrable and with integral zero for the quotient
-measure `New.cosetMeasure` on `i(H) \ G`. Then `ρ` vanishes on a dense set. -/
-lemma New.dense_eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i : H →* G}
+measure `Analysis.cosetMeasure` on `i(H) \ G`. Then `ρ` vanishes on a dense set. -/
+lemma Analysis.dense_eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i : H →* G}
     (hi : IsClosedEmbedding i) {ρ : G → ℝ} (hρ_nonneg : 0 ≤ ρ)
     (hρ_inv : ∀ (a : H) (g : G), ρ (i a * g) = ρ g) (hρ_int : Integrable ρ (cosetMeasure μ ν i))
     (h_zero : ∫ g : G, ρ g ∂cosetMeasure μ ν i = 0) : Dense {g : G | ρ g = 0} := by
@@ -226,8 +228,8 @@ lemma New.dense_eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant
 
 /-- Let `i : H → G` be a closed embedding of a unimodular group and `ρ ≥ 0` a continuous function
 on `G`, invariant under left translation by `i(H)` and integrable for the quotient measure
-`New.cosetMeasure` on `i(H) \ G`. If its integral is zero, then `ρ = 0`. -/
-lemma New.eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i : H →* G}
+`Analysis.cosetMeasure` on `i(H) \ G`. If its integral is zero, then `ρ = 0`. -/
+lemma Analysis.eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i : H →* G}
     (hi : IsClosedEmbedding i) {ρ : G → ℝ} (hρ_cont : Continuous ρ) (hρ_nonneg : 0 ≤ ρ)
     (hρ_inv : ∀ (a : H) (g : G), ρ (i a * g) = ρ g) (hρ_int : Integrable ρ (cosetMeasure μ ν i))
     (h_zero : ∫ g : G, ρ g ∂cosetMeasure μ ν i = 0) : ρ = 0 :=
@@ -236,9 +238,9 @@ lemma New.eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i :
 
 /-- Let `i : H → G` be a closed embedding of a unimodular group and `ρ : G → ℂ` invariant under
 left translation by `i(H)`, with nonnegative real part, integrable and with integral zero for the
-quotient measure `New.cosetMeasure` on `i(H) \ G`. Then the real part of `ρ` vanishes on a dense
+quotient measure `Analysis.cosetMeasure` on `i(H) \ G`. Then the real part of `ρ` vanishes on a dense
 set. -/
-lemma New.dense_re_eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i : H →* G}
+lemma Analysis.dense_re_eq_zero_of_integral_cosetMeasure_eq_zero [ν.IsMulRightInvariant] {i : H →* G}
     (hi : IsClosedEmbedding i) {ρ : G → ℂ} (hρ_nonneg : ∀ g : G, 0 ≤ (ρ g).re)
     (hρ_inv : ∀ (a : H) (g : G), ρ (i a * g) = ρ g) (hρ_int : Integrable ρ (cosetMeasure μ ν i))
     (h_zero : ∫ g : G, ρ g ∂cosetMeasure μ ν i = 0) : Dense {g : G | (ρ g).re = 0} :=
@@ -253,7 +255,7 @@ omit [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] [Measurable
 right invariant Haar measure on `H`, and `F` continuous, left invariant under the image of the
 discrete `Λ ≤ H`. The integral of `F (i (l, a) * g)` over `a` in `Λ \ H` and then over `l` in `L`
 is unchanged if `g` is replaced by `i k * g`. -/
-lemma New.integral_integral_quotMeasure_translate {L : Type*} [Group L] [TopologicalSpace L]
+lemma Analysis.integral_integral_quotMeasure_translate {L : Type*} [Group L] [TopologicalSpace L]
     [MeasurableSpace L] [MeasurableMul L] (κ : Measure L) [κ.IsMulRightInvariant]
     [ν.IsMulRightInvariant] {i : L × H →* G} (hi : Continuous i) {F : G → ℂ} (hF : Continuous F)
     (hF_inv : (Λ.map (i.comp (MonoidHom.inr L H))).FixesLeft F) (k : L × H) (g : G) :
@@ -278,7 +280,7 @@ lemma New.integral_integral_quotMeasure_translate {L : Type*} [Group L] [Topolog
 be discrete with image `Γ`. For `F` continuous, left `Γ`-invariant and integrable on `Γ \ G`, the
 integral of `F (i (l, a) * g)` over `a` in `Λ \ H` and then over `l` in `L` is integrable in `g` on
 the quotient of `G` by `L × H`, and its integral there is the integral of `F` over `Γ \ G`. -/
-lemma New.integral_quotMeasure_eq_integral_cosetMeasure_prod {L : Type*} [Group L]
+lemma Analysis.integral_quotMeasure_eq_integral_cosetMeasure_prod {L : Type*} [Group L]
     [TopologicalSpace L] [IsTopologicalGroup L] [PolishSpace L] [LocallyCompactSpace L]
     [MeasurableSpace L] [BorelSpace L] (κ : Measure L) [IsHaarMeasure κ] [κ.IsMulRightInvariant]
     [ν.IsMulRightInvariant] {i : L × H →* G} (hi : IsClosedEmbedding i) {F : G → ℂ}
@@ -314,7 +316,7 @@ lemma New.integral_quotMeasure_eq_integral_cosetMeasure_prod {L : Type*} [Group 
 
 /-- If the inner integrals equal `ρ g * c`, then unfolding gives
 `(∫ g, ρ g ∂cosetMeasure μ (κ.prod ν) i) * c`. -/
-lemma New.integral_stages_eq_cosetIntegral_mul {L : Type*} [Group L] [TopologicalSpace L]
+lemma Analysis.integral_stages_eq_cosetIntegral_mul {L : Type*} [Group L] [TopologicalSpace L]
     [IsTopologicalGroup L] [PolishSpace L] [LocallyCompactSpace L] [MeasurableSpace L]
     [BorelSpace L] (κ : Measure L) [IsHaarMeasure κ] [κ.IsMulRightInvariant] [ν.IsMulRightInvariant]
     (i : L × H →* G) (hi : IsClosedEmbedding i) (ρ : G → ℂ)
@@ -342,7 +344,7 @@ end UnfoldingInStages
 ## Vanishing of quotient integrals by averaging or by a twist
 
 The first criterion is proved by unfolding the integral along `H`
-(`New.integral_quotMeasure_stages`). The second follows from the first, applied to a closed
+(`Analysis.integral_quotMeasure_stages`). The second follows from the first, applied to a closed
 subgroup built from the twist.
 -/
 
@@ -361,7 +363,7 @@ variable {G V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 `b`, such that right translation by `translator x b` carries the Haar measure of `H` to `d` times
 itself and the `κ`-average over `b` of `F (s * translator x b * x)` is `a • F (s * x)` for all `s`
 in `H`. If `a ≠ d`, the integral of `F` over `Γ \ G` vanishes. -/
-lemma New.integral_quotMeasure_eq_zero_of_mean (hF_inv : Γ.FixesLeft F) (hF : Continuous F)
+lemma Analysis.integral_quotMeasure_eq_zero_of_mean (hF_inv : Γ.FixesLeft F) (hF : Continuous F)
     {H : Subgroup G} [IsClosed (H : Set G)] (hΓH : Γ ≤ H)
     {C : Type*} [MeasurableSpace C] (κ : Measure C) [IsProbabilityMeasure κ]
     (translator : G → C → H) (h_meas : ∀ x : G, Measurable (translator x)) (d : NNReal)
@@ -410,7 +412,7 @@ lemma New.integral_quotMeasure_eq_zero_of_mean (hF_inv : Γ.FixesLeft F) (hF : C
 /-- Let `F` be continuous and left invariant under the discrete subgroup `Γ`. If left translation
 by some `u` multiplies `F` by a constant `c ≠ 1` of modulus one, the integral of `F` over
 `Γ \ G` vanishes. -/
-lemma New.integral_quotMeasure_eq_zero_of_twist (hF_inv : Γ.FixesLeft F) (hF : Continuous F)
+lemma Analysis.integral_quotMeasure_eq_zero_of_twist (hF_inv : Γ.FixesLeft F) (hF : Continuous F)
     {u : G} {c : ℂ} (hc : ‖c‖ = 1) (hc_ne : c ≠ 1) (hu : ∀ y : G, F (u * y) = c • F y) :
     (Γ.quotMeasure μ)[F] = 0 := by
   -- Apply `integral_quotMeasure_eq_zero_of_mean` to the Dirac mass at `u` and the closed group `S`

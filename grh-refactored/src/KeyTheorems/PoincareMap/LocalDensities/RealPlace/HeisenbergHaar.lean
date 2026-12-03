@@ -15,9 +15,11 @@ Source: undetermined. General facts on the Haar measure of a unipotent group as 
 Heisenberg measures; no reference is recorded here.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -29,7 +31,7 @@ The pair of index `a` has floor `a`, `z` has floor `ϱ` and the `x_i` have floor
 -/
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure RealPlace Fintype Real FloorGroups Finset
 
@@ -188,7 +190,7 @@ lemma lintegral_dualColumnGaussian_inv_besselHaar :
     _ = ∫⁻ x, gauss x := measurePreserving_freeEntries_besselHaar.lintegral_comp (by fun_prop)
     _ = 1 := lintegral_gaussian_eq_one
 
-/-- The Haar measure `New.Shape.besselHaar` of the unipotent group 𝖴 = `besselU`, carried to G₁ by
+/-- The Haar measure `MatrixAlgebra.Shape.besselHaar` of the unipotent group 𝖴 = `besselU`, carried to G₁ by
 the inclusion, is the convolution η₀ ∗ ⋯ ∗ η_{ϱ−1} of the measures
 `PoincareMap.Floors.Place.heisenbergMeasure` on the Heisenberg groups of the floors. -/
 lemma ascConv_heisenbergMeasure_eq_besselHaar :

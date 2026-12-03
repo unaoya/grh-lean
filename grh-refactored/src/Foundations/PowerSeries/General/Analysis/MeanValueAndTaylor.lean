@@ -10,20 +10,20 @@ develops the algebra of Taylor series at 0 of analytic functions and proves an e
 x^l by a factorial and exponentials. It also gives smoothness rules for matrix operations and
 extends analytic germs to globally smooth maps.
 
-The imported notion `New.taylorAtZero f` is the formal power series whose `n`-th coefficient is
+The imported notion `FormalSeries.taylorAtZero f` is the formal power series whose `n`-th coefficient is
 `iteratedDeriv n f 0 / n !`, the Taylor series of `f : ℂ → ℂ` at 0.
 
 ## Main definitions and results
 
-* `New.taylorAtZero_mul`, `New.taylorAtZero_comp_mul`, `New.eq_of_taylorAtZero_eq`: Taylor series
+* `FormalSeries.taylorAtZero_mul`, `FormalSeries.taylorAtZero_comp_mul`, `FormalSeries.eq_of_taylorAtZero_eq`: Taylor series
   at 0 of products and of `z ↦ f (a * z)`; such a series determines an entire function.
-* `New.integral_eq_of_circle_mean`: an integral is unchanged when the integrand is replaced by its
+* `FormalSeries.integral_eq_of_circle_mean`: an integral is unchanged when the integrand is replaced by its
   mean over a family of measure preserving maps indexed by the circle `ℝ / ℤ`.
-* `New.integral_comp_toCircle_eq_apply_zero`: the mean value property over the unit circle of a
+* `FormalSeries.integral_comp_toCircle_eq_apply_zero`: the mean value property over the unit circle of a
   function holomorphic on the closed unit disc, for the Haar probability measure of `ℝ / ℤ`.
-* `New.le_of_halving`: let `c ≥ 0`. A function bounded above is at most `c` if each of its bounds
+* `FormalSeries.le_of_halving`: let `c ≥ 0`. A function bounded above is at most `c` if each of its bounds
   can be halved at the points where it exceeds `c`.
-* `New.exists_contDiff_eventuallyEq`: a map on a finite-dimensional space that is of class `C^ω`
+* `FormalSeries.exists_contDiff_eventuallyEq`: a map on a finite-dimensional space that is of class `C^ω`
   at a point agrees near it with a globally smooth map.
 
 ## Relation to the literature
@@ -34,6 +34,8 @@ an entire function is determined by its Taylor series at 0.
 
 /-! ## Circle averages, the mean value property and a halving criterion for upper bounds -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 section CircleMean
@@ -43,7 +45,7 @@ open MeasureTheory Real AddCircle
 /-- Averaging over a family of measure preserving maps. Let `μ` be s-finite. Let `T θ`, for `θ` in
 `ℝ / ℤ`, be jointly measurable maps that preserve `μ`. If `f` is integrable and the mean of
 `f (T θ x)` over `θ` is `g x` for every `x`, then `f` and `g` have the same integral. -/
-theorem New.integral_eq_of_circle_mean {G : Type*} [MeasurableSpace G] {μ : Measure G} [SFinite μ]
+theorem FormalSeries.integral_eq_of_circle_mean {G : Type*} [MeasurableSpace G] {μ : Measure G} [SFinite μ]
     {f g : G → ℂ} {T : UnitAddCircle → G → G} (hT_meas : Measurable T.uncurry)
     (hT : ∀ θ : UnitAddCircle, MeasurePreserving (T θ) μ μ) (hf : Integrable f μ)
     (h_mean : ∀ x : G, ∫ θ : UnitAddCircle, f (T θ x) = g x) :
@@ -57,7 +59,7 @@ theorem New.integral_eq_of_circle_mean {G : Type*} [MeasurableSpace G] {μ : Mea
 
 /-- The mean value property: the mean over the unit circle of a function holomorphic on the closed
 unit disc is its value at the centre. -/
-theorem New.integral_comp_toCircle_eq_apply_zero {f : ℂ → ℂ}
+theorem FormalSeries.integral_comp_toCircle_eq_apply_zero {f : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (Metric.closedBall 0 1)) :
     ∫ θ : UnitAddCircle, f θ.toCircle = f 0 := by
   -- Mathlib's mean value property, with the period of the angle rescaled from `2π` to `1`.
@@ -71,7 +73,7 @@ theorem New.integral_comp_toCircle_eq_apply_zero {f : ℂ → ℂ}
 
 /-- Halving criterion: let `f` be a real function bounded above and `c ≥ 0`. If for every upper
 bound `M ≥ 0` of `f` each value is at most `M / 2` or at most `c`, then `f ≤ c`. -/
-lemma New.le_of_halving {X : Sort*} {f : X → ℝ} {c B : ℝ} (hB : ∀ x : X, f x ≤ B) (hc : 0 ≤ c)
+lemma FormalSeries.le_of_halving {X : Sort*} {f : X → ℝ} {c B : ℝ} (hB : ∀ x : X, f x ≤ B) (hc : 0 ≤ c)
     (h_halve : ∀ M ≥ (0 : ℝ), (∀ x : X, f x ≤ M) → ∀ x : X, f x ≤ M / 2 ∨ f x ≤ c) (x : X) :
     f x ≤ c := by
   -- Let `s` be the supremum of `f`. Halving the bound `|s|` gives `s ≤ max (|s| / 2) c`, which
@@ -88,10 +90,10 @@ end CircleMean
 /-!
 ## Algebra of one-variable Taylor series at 0
 
-For functions analytic at 0 the Taylor series `New.taylorAtZero` respects sums, products, powers and
-polynomial expressions (`New.taylorAtZero_add`, `New.taylorAtZero_mul`, `New.taylorAtZero_pow`,
-`New.taylorAtZero_eval`); by `New.taylorAtZero_comp_mul` the series of z ↦ f (a z) is the series of
-f rescaled by a, and `New.eq_of_taylorAtZero_eq` says that the Taylor series at 0 determines an
+For functions analytic at 0 the Taylor series `FormalSeries.taylorAtZero` respects sums, products, powers and
+polynomial expressions (`FormalSeries.taylorAtZero_add`, `FormalSeries.taylorAtZero_mul`, `FormalSeries.taylorAtZero_pow`,
+`FormalSeries.taylorAtZero_eval`); by `FormalSeries.taylorAtZero_comp_mul` the series of z ↦ f (a z) is the series of
+f rescaled by a, and `FormalSeries.eq_of_taylorAtZero_eq` says that the Taylor series at 0 determines an
 entire function.
 -/
 
@@ -101,7 +103,7 @@ open PowerSeries Finset Nat AnalyticAt Complex
 
 attribute [fun_prop] Differentiable.analyticAt
 
-namespace New
+namespace FormalSeries
 
 noncomputable section
 
@@ -187,7 +189,7 @@ lemma taylorAtZero_pow {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (n : ℕ) :
     taylorAtZero (fun z : ℂ ↦ f z ^ n) = taylorAtZero f ^ n := by
   simpa using taylorAtZero_eval hf (Polynomial.X ^ n)
 
-end New
+end FormalSeries
 
 end TaylorSeries
 
@@ -199,7 +201,7 @@ open Real
 
 /-- For a natural number `l`, a real `x ≥ 0` and a real `v`:
 `x ^ l ≤ exp (log l! + l v + x / exp v)`. This is `t ^ l / l! ≤ exp t` at `t = x / exp v`. -/
-lemma New.pow_le_exp_log_factorial_add (l : ℕ) (x : NNReal) (v : ℝ) :
+lemma FormalSeries.pow_le_exp_log_factorial_add (l : ℕ) (x : NNReal) (v : ℝ) :
     (x : ℝ) ^ l ≤ exp (log l.factorial + l * v + x / exp v) := by
   calc (x : ℝ) ^ l = l.factorial * exp v ^ l * ((x / exp v) ^ l / l.factorial) := by
         simp [field, div_pow]
@@ -222,7 +224,7 @@ section SmoothMatrices
 
 open Matrix ContDiff Norms.Elementwise NormedSpace
 
-namespace New
+namespace FormalSeries
 
 variable {X l m o : Type*}
   {N : ℕ∞ω} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fintype l] [Fintype m]
@@ -290,6 +292,6 @@ lemma contDiff_matrix_exp [DecidableEq m] : ContDiff ℝ N (NormedSpace.exp (�
       e.symm.contDiff.comp (h_exp.comp e.contDiff)
     exact h_conj
 
-end New
+end FormalSeries
 
 end SmoothMatrices

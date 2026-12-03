@@ -10,11 +10,13 @@ coefficient is the product of the corresponding coefficients. The same renaming 
 substitution into a copy of a linear form and p-adic mapping of coefficients.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPowerSeries Fintype Nat Finsupp
 
-namespace New
+namespace ThetaFunction
 
 section copies
 
@@ -73,7 +75,9 @@ lemma coeff_prod_rename_copyEmbedding {X R : Type*} [Fintype X] [CommRing R] {k 
 
 end copies
 
-namespace Data
+end ThetaFunction
+namespace New.Data
+open ThetaFunction
 
 open CMLattice Parameters QuadField Pointwise
 
@@ -95,6 +99,7 @@ lemma map_subst_linearSeries_copy {p : ℕ} [Fact p.Prime] [PadicPlace p] {X : T
   rw [subst_comp_subst_apply (PowerSeries.HasSubst.of_constantCoeff_zero
     (constantCoeff_linearSeries _)).const (.X_comp _)]
 
-end Data
+end New.Data
+namespace ThetaFunction
 
-end New
+end ThetaFunction

@@ -8,6 +8,8 @@ public import New.ThetaLift.LowerRow.RowChain
 The iterated lift on the row-chain spaces.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

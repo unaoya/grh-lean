@@ -12,13 +12,15 @@ are ordered.
 
 ## Main definitions and results
 
-* `New.DiscreteSeries.sum_eval_div_eval_derivative_nodal` and
+* `DiscreteSeries.sum_eval_div_eval_derivative_nodal` and
   `sum_eval_div_sub_mul_eval_derivative_nodal`: two sums of residues at simple poles.
 
 ## Relation to the literature
 
 The residue sums rest on Lagrange interpolation.
 -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -28,7 +30,8 @@ section LagrangeWeights
 
 open Finset Polynomial Lagrange
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
 
 section Residues
 
@@ -102,7 +105,8 @@ lemma derivative_nodal_sign_of_strictMono (hx : StrictMono x) (i : Fin M) :
 
 end Signs
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end LagrangeWeights
 

@@ -164,7 +164,7 @@
 
 | 分類 | 箇所 |
 |---|---:|
-| Mathlib などの定理（New.AutChar.exists_hasWeight_of_prod_eq_one） | 2 |
+| Mathlib などの定理（ClassField.AutChar.exists_hasWeight_of_prod_eq_one） | 2 |
 | Mathlib などの定理（Filter.Eventually.exists） | 1 |
 | 場合分け・古典（dite） | 1 |
 
@@ -172,6 +172,6 @@
 |---|---|---:|---|---|
 | `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1733 | 場合分け・古典（dite） |  |
 | `New.Data.conjCongruenceExponent` | `New.Data.exists_conj_localCongruence_le` | 471 | Mathlib などの定理（Filter.Eventually.exists） |  |
-| `New.Data.chiZero` | `New.Data.chiZero._proof_1` | 0 | Mathlib などの定理（New.AutChar.exists_hasWeight_of_prod_eq_one） | New.Data.exists_char_hasWeight |
-| `New.Data.chiM` | `New.Data.chiM._proof_1` | 0 | Mathlib などの定理（New.AutChar.exists_hasWeight_of_prod_eq_one） | New.Data.exists_char_hasWeight |
+| `New.Data.chiZero` | `New.Data.chiZero._proof_1` | 0 | Mathlib などの定理（ClassField.AutChar.exists_hasWeight_of_prod_eq_one） | New.Data.exists_char_hasWeight |
+| `New.Data.chiM` | `New.Data.chiM._proof_1` | 0 | Mathlib などの定理（ClassField.AutChar.exists_hasWeight_of_prod_eq_one） | New.Data.exists_char_hasWeight |
 

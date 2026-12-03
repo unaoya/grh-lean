@@ -9,7 +9,7 @@ public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 # Siegel–Weil for one vector, Siegel's class sum formula and the ratio of masses
 
 This file derives Siegel's formula for representation numbers from the Siegel–Weil formula
-`New.SiegelWeil.siegel_weil`. It applies that formula to the hyperbolic plane and to the positive
+`ThetaLift.SiegelWeil.siegel_weil`. It applies that formula to the hyperbolic plane and to the positive
 definite space `stdSpace E κ` with form x*x, of rank at least 3. Laplace's integral for 1/Γ supplies
 the archimedean factor.
 
@@ -21,22 +21,22 @@ the archimedean factor.
   one norm α ≠ 0, detected by a phase.
 * `PoincareMap.normDensity`: the density at α of a function Φ₀ of finite adelic vectors, a Fourier integral
   over the self-adjoint finite adeles.
-* `PoincareMap.classSum_eq_mul_normDensity`: for totally positive α, the class sum (`New.classSum`) of the
+* `PoincareMap.classSum_eq_mul_normDensity`: for totally positive α, the class sum (`NumberFields.classSum`) of the
   numbers of representations of α by x*x, weighted by Φ₀, is the class sum of 1 times |D_E|^(1/4),
   the factors at the infinite places and the density of Φ₀ at α.
 * One step of the mass formula, with an error term: `PoincareMap.abs_log_mass_ratio_sub_le` estimates the
-  ratio of the masses `New.mass E (j + 1)` and `New.mass E j` of the genera of standard lattices. It
+  ratio of the masses `UnitaryGroups.mass E (j + 1)` and `UnitaryGroups.mass E j` of the genera of standard lattices. It
   applies Siegel's formula `PoincareMap.classSum_eq_mul_normDensity` to the vectors of norm `1` in the
-  standard lattice, whose class sum is `New.mass E j` by `PoincareMap.classSum_card_norm_one_eq_mass`, and
+  standard lattice, whose class sum is `UnitaryGroups.mass E j` by `PoincareMap.classSum_card_norm_one_eq_mass`, and
   bounds the density by a Gauss sum estimate.
 
 Notions from other files:
-* `New.SiegelWeil.mixedValue`: the slice f[x], the value of a test function f at a point x in the
+* `ThetaLift.SiegelWeil.mixedValue`: the slice f[x], the value of a test function f at a point x in the
   Schrödinger model. The function x ↦ f[x] is called the Schrödinger function of f.
-* `New.SiegelWeil.Lagrangian.zeroTerm`: the functional ev_L attached to a Lagrangian L, the value
+* `ThetaLift.SiegelWeil.Lagrangian.zeroTerm`: the functional ev_L attached to a Lagrangian L, the value
   at 0 in a Schrödinger model along L.
-* `New.classSum`: the sum of a function over the classes of a level, weighted by 1/#Aut.
-* `New.mass`: the mass of the genus of O_E^l, the sum of 1/#Aut over its classes.
+* `NumberFields.classSum`: the sum of a function over the classes of a level, weighted by 1/#Aut.
+* `UnitaryGroups.mass`: the mass of the genus of O_E^l, the sum of 1/#Aut over its classes.
 
 ## Relation to the literature
 
@@ -61,13 +61,18 @@ formula of Shimura, Duke Math. J. 107 (2001); M. Kirschmer, Definite quadratic a
 with small class number (2016), 4.2.7, 4.2.9.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace PoincareMap.SiegelWeil
+end PoincareMap.SiegelWeil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section OneVector
 
-open NumberField Real Matrix MeasureTheory Complex Finset Function New SiegelWeil WeilData Space Int
+open NumberField Real Matrix MeasureTheory Complex Finset Function SiegelWeil WeilData Space Int
   AddChar GaussianFourier FractionalIdeal CompleteSplitting Splitting Prod Fintype Lagrangian Nat
   FourierTransform
 
@@ -776,7 +781,7 @@ end OneVector
 
 section MassRatio
 
-open NumberField Real MeasureTheory Set New stdLattice Matrix
+open NumberField Real MeasureTheory Set stdLattice Matrix
 
 /-- Siegel's formula for the vectors of norm `1` in `L = Ô^(j+1)`, `j ≥ 2`: `mass_j` is `mass_{j+1}`
 times `|D_E|^(1/4) (π^(j+1) / j!)^f` times the density of the indicator of `L` at `1` (see

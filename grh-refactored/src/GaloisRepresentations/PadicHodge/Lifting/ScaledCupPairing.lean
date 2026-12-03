@@ -13,13 +13,16 @@ the two sides, scaled on the second side by `p ^ e`, a coboundary.
 Source: new. Scaled cup pairings from safe paths for crystalline cocycles, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
 /-! ## The pairing lemma for scaled cup products -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period KummerChart Topology crysCocycles FrobGroup Submodule Selmer IsLocallyConstant Finset
 
@@ -116,7 +119,7 @@ abbrev Pairing.wittPairing :
   DiagTensor.pair P.modPairing
 
 /-- The pair (w, y) of elements of the ambient modules of the two extension lattices is safe: p^e
-times the pairing of their components in W(C^♭) ⊗ Y and W(C^♭) ⊗ Y' lies in `New.Lift.smallPart`,
+times the pairing of their components in W(C^♭) ⊗ Y and W(C^♭) ⊗ Y' lies in `PadicHodge.Lift.smallPart`,
 the image of W(𝔪^♭). -/
 def Pairing.IsSafe (e : ℕ) (w : S.extensionLattice.Ambient) (y : S'.extensionLattice.Ambient) :
     Prop :=
@@ -148,7 +151,7 @@ structure Pairing.IsSafePath (e : ℕ) (y w x : S.extensionLattice.Ambient)
 
 /-- The conclusion of the pairing lemma. For every topology on Γ for which the map to G_p is an open
 embedding, the cup product of the cocycles `S.cocycleMap c` and `p ^ e • S'.cocycleMap c'`, read in
-ℚ̄_p^×, is the coboundary of a continuous cochain (`New.Lift.Pairing.IsCupCoboundary`). -/
+ℚ̄_p^×, is the coboundary of a continuous cochain (`PadicHodge.Lift.Pairing.IsCupCoboundary`). -/
 def Pairing.IsScaledCupCoboundary (e : ℕ) (c : S.paramLattice.Carrier)
     (c' : S'.paramLattice.Carrier) : Prop :=
   ∀ ⦃_ : TopologicalSpace Γ⦄, IsOpenEmbedding Γ.overGp.toGp → P.IsCupCoboundary (S.cocycleMap c)
@@ -466,6 +469,6 @@ lemma Pairing.IsScaledCupCoboundary.of_isSafePath {e₁ e₂ e₃ : ℕ} {c : S.
   exact P.isCupCoboundary_of_eq_coboundary hj (S.cocycleMap c) (p ^ e • S'.cocycleMap c') (r • κ)
     hκ_near h_coboundary
 
-end New.Lift
+end PadicHodge.Lift
 
 end

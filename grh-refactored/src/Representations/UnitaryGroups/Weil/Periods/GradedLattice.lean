@@ -7,26 +7,26 @@ public import Representations.UnitaryGroups.Weil.Periods.PointLattice
 /-!
 # Iwasawa decomposition for the flag of the grades
 
-`New.Grading.exists_isGraded`: let `V` be a hermitian space over a CM field with a primitive root of
+`UnitaryGroups.Grading.exists_isGraded`: let `V` be a hermitian space over a CM field with a primitive root of
 unity of order 5040, with a grading `Y` of its basis. Every point of the finite adelic unitary group
 is moved by some unipotent element to a point whose lattice is graded.
 
 The lattice has a basis that does not lower grades (Hermite form). Witt's theorem over `Ô` corrects
 it so that its Gram matrix is that of its part of degree `0`
-(`New.Grading.exists_gram_mul_eq_gram_degreeZeroPart`).
+(`UnitaryGroups.Grading.exists_gram_mul_eq_gram_degreeZeroPart`).
 
 The map between the corrected basis and that part is a unipotent isometry.
 
 Notions from other files:
-* `New.Grading`: an indexing of the basis of a hermitian space by `X` and a string of `s` vectors in
+* `UnitaryGroups.Grading`: an indexing of the basis of a hermitian space by `X` and a string of `s` vectors in
   which the Gram matrix `V.J` is the standard one, `gradedGram Y.indexEquiv N`, with constant `N`
   (and `V.J⁻¹` is the one with constant `N⁻¹`); it gives every index a grade `Y.gradeOf i`.
-* `New.HasDegreeGe w' w d A`: the entry `A i k` is `0` whenever `w' i < w k + d`.
-* `New.intGL ι (Ô E)`: the invertible matrices with entries in the integral finite adeles `Ô E`
+* `UnitaryGroups.HasDegreeGe w' w d A`: the entry `A i k` is `0` whenever `w' i < w k + d`.
+* `MatrixAlgebra.intGL ι (Ô E)`: the invertible matrices with entries in the integral finite adeles `Ô E`
   whose inverse has entries there too.
-* `New.Space.lattice V x`: the vectors whose coordinates in the frame `V.xFin * x` are integral,
+* `UnitaryGroups.Space.lattice V x`: the vectors whose coordinates in the frame `V.xFin * x` are integral,
   where `x` is a finite adelic unitary matrix.
-* `New.Grading.IsGraded`: a lattice contains the part in each grade of each of its vectors.
+* `UnitaryGroups.Grading.IsGraded`: a lattice contains the part in each grade of each of its vectors.
 
 ## Relation to the literature
 
@@ -34,13 +34,18 @@ Known result: the Iwasawa decomposition of an unramified unitary group. Source: 
 groups over local fields, Proc. Sympos. Pure Math. 33 (1979), 3.3.2.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.IsIntMatrix
+end MatrixAlgebra.IsIntMatrix
+
 @[expose] public section
 
 open Matrix
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 section DegreeZeroPart
 
@@ -82,8 +87,9 @@ lemma degreeZeroPart_mul [Fintype ι'] {A : Matrix ι'' ι' R} {B : Matrix ι' �
     grind [HasDegreeGe, degreeZeroPart_apply]
   simp [degreeZeroPart_apply (A * B), mul_apply, ← h_term]
 
+open MatrixAlgebra.IsIntMatrix in
 /-- If all entries of `A` lie in the subring `O`, then so do those of its part of degree `0`. -/
-lemma IsIntMatrix.degreeZeroPart {O : Subring R} {A : Matrix ι' ι R} (hA : IsIntMatrix O A) :
+lemma _root_.MatrixAlgebra.IsIntMatrix.degreeZeroPart {O : Subring R} {A : Matrix ι' ι R} (hA : IsIntMatrix O A) :
     IsIntMatrix O (degreeZeroPart w' w A) :=
   fun i k ↦ by simp [degreeZeroPart_apply, ite_mem, hA i k]
 
@@ -376,6 +382,6 @@ lemma exists_isGraded [Fintype X] [HasPrimitiveRoot5040 E] (x : Gf E ι) :
 
 end Grading
 
-end New
+end UnitaryGroups
 
 end

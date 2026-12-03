@@ -7,7 +7,7 @@ public import KeyTheorems.GoodTwists.PrimeTriangles.MaximalRealGalois
 # Kummer maps
 
 Throughout, `p` is a prime and `E` is a CM field in the algebraic closure `Ω` of `ℚ` that contains a
-primitive `5040`-th root of unity (`New.CMFieldWithRoot5040`). We pass from `E` to its maximal real
+primitive `5040`-th root of unity (`Selmer.CMFieldWithRoot5040`). We pass from `E` to its maximal real
 subfield `F`. We write `G = Gal(Ω/E)` and `G_F = Gal(Ω/F)`, `c` for the chosen complex conjugation
 and `G_ν` for the elements of `G` that fix the `p ^ ν`-th roots of unity. A Kummer map is the
 restriction to `G` of a relation over `F` for the module `ℤ/p^ν` on which `G_F` acts by a power of
@@ -22,15 +22,15 @@ restriction to `G` of a relation over `F` for the module `ℤ/p^ν` on which `G_
 * `GoodTwists.Selmer.exists_card_lt_finrank_kummerReductions`: there are many Kummer maps modulo `p`.
 
 Notions from other files:
-* `New.FrobeniusDatum`: a prime `w` of `E` of prime norm, a place `valuationSubring` of `Ω` above it
+* `NumberFields.FrobeniusDatum`: a prime `w` of `E` of prime norm, a place `valuationSubring` of `Ω` above it
   and a geometric Frobenius element `frob` at that place.
-* `New.RelationSetting`: a discrete Galois module with local conditions;
-  `New.RelationSetting.relations` is the module of relations off a finite set `T` of primes, in
+* `Selmer.RelationSetting`: a discrete Galois module with local conditions;
+  `Selmer.RelationSetting.relations` is the module of relations off a finite set `T` of primes, in
   place of dual cocycles; `GoodTwists.Selmer.IsKummerMap` spells the notion out in the case used here.
 * `GoodTwists.Selmer.evenClasses`: for a coefficient ring `O` and a set `S` of primes of `E`, the even
   classes in `(O/p^ν)(-e)` that are unramified off `p`, `S` and `S̄` and vanish on
   `shaLocalSet p E 1`, the elements of `ker cyc` in decomposition groups above `p`.
-* `New.cyclotomicCharMod`: the cyclotomic character modulo `N`; `New.cyclotomicChar` is the `p`-adic
+* `NumberFields.cyclotomicCharMod`: the cyclotomic character modulo `N`; `NumberFields.cyclotomicChar` is the `p`-adic
   one, written `cyc`.
 
 ## Relation to the literature
@@ -39,15 +39,17 @@ Source: new. Kummer maps, their reciprocity law with even classes, and their num
 for this proof.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open NumberField Cohomology IsCMField Function Fintype PadicInt Subgroup Finset DiscreteModule QZ
 
@@ -189,7 +191,7 @@ def kummerSetting [Finite I] {x : I → FrobeniusDatum E} (hx : ∀ i : I, IsNuS
 `a ↦ a n / p ^ ν` of `ℤ/p^ν`. It vanishes outside `G_ν`.
 
 Let `M` be `ℤ/p^ν` with the action `(cyc⁺) ^ (-e)`. A relation off `T`
-(`New.RelationSetting.IsRelation`) is a locally constant homomorphism `y : G_ν → Hom(M, ℚ/ℤ)`,
+(`Selmer.RelationSetting.IsRelation`) is a locally constant homomorphism `y : G_ν → Hom(M, ℚ/ℤ)`,
 extended by zero to `G_F`, with `y (g u g⁻¹) = cyc(g) · y u ∘ g⁻¹`, zero on inertia at the primes
 outside `T`, and such that `∑ p, y(φ_p)(z(γ_p)) = 0`. This sum runs over any finite family of
 distinct primes `p ∉ T` of `F` with Frobenius elements `φ_p ∈ G_ν` and tame generators `γ_p`, and

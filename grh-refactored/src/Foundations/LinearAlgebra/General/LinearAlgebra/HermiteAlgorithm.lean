@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.RowElimination
 
 /-! # Ordered Hermite reduction with explicit row operations -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.ValuationPairOps
+namespace MatrixAlgebra.ValuationPairOps
 
 open Matrix Finset
 
@@ -280,4 +282,4 @@ lemma exists_clearCols (split : ValuationPairOps R) (M : Matrix k n A) (ι : k �
   obtain ⟨cols, hn, hc⟩ := exists_fullOrder k
   exact ⟨split.clearColsOfOrder rows cols M ι, split.clearColsOfOrder_spec rows cols hr hc hn M ι⟩
 
-end New.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps

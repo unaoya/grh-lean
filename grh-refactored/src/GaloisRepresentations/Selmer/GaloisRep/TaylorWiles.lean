@@ -15,31 +15,31 @@ residue fields give operators that commute with this algebra.
 
 ## Main definitions and results
 
-* `New.Patching.TaylorWilesPlaces`: Frobenius data at places `w j` whose residue fields have
+* `Selmer.Patching.TaylorWilesPlaces`: Frobenius data at places `w j` whose residue fields have
   order ≡ 1 mod m.
-* `New.Patching.BaseLevel.FormOfLevel`: the forms of that type and principal level at `L`, with the
-  lattice `New.Patching.BaseLevel.EllIntegralForm` of integral forms and the algebra
-  `New.Patching.BaseLevel.integralEnd` that keeps it.
-* `New.Patching.BaseLevel.heckeAlgebra`, `New.Patching.BaseLevel.heckeAction`: the functions whose
-  operator keeps integral forms, and their action; `New.Patching.BaseLevel.isClosed_heckeAlgebra`:
+* `Selmer.Patching.BaseLevel.FormOfLevel`: the forms of that type and principal level at `L`, with the
+  lattice `Selmer.Patching.BaseLevel.EllIntegralForm` of integral forms and the algebra
+  `Selmer.Patching.BaseLevel.integralEnd` that keeps it.
+* `Selmer.Patching.BaseLevel.heckeAlgebra`, `Selmer.Patching.BaseLevel.heckeAction`: the functions whose
+  operator keeps integral forms, and their action; `Selmer.Patching.BaseLevel.isClosed_heckeAlgebra`:
   they form a closed set for the product topology on functions from systems to `PadicAlgCl ℓ`.
-* `New.Patching.BaseLevel.localOperators`: the operators that come from translations at one place
+* `Selmer.Patching.BaseLevel.localOperators`: the operators that come from translations at one place
   `w j`. They commute with the Hecke algebra.
-* `New.Patching.BaseLevel.residueRep`: the action of the groups `GL_N` over the residue fields,
+* `Selmer.Patching.BaseLevel.residueRep`: the action of the groups `GL_N` over the residue fields,
   `N = |n|`; its fixed forms are those of base level
-  (`New.Patching.BaseLevel.mem_formOfLevel_empty_iff_residueRep_fixed`).
-* `New.Patching.BaseLevel.exists_higman_operator`: for a finite group `Δ` embedded in the product of
+  (`Selmer.Patching.BaseLevel.mem_formOfLevel_empty_iff_residueRep_fixed`).
+* `Selmer.Patching.BaseLevel.exists_higman_operator`: for a finite group `Δ` embedded in the product of
   the groups `GL_N` over the residue fields at the places `w j` (all off level), an operator `Ψ`
   with `∑ g⁻¹ Ψ g = c`.
 
 Notions from other files:
-* `New.levelOf`: The elements of K₀ = `stdLevel E n` whose reductions modulo the places w_i lie in a
+* `UnitaryGroups.levelOf`: The elements of K₀ = `stdLevel E n` whose reductions modulo the places w_i lie in a
   subgroup H of ∏_i GL_n(k_{w_i}); for H = ⊥ this is the principal level at these places.
-* `New.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
-  with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`.
-* `New.Patching.Isotypic`: An isotypic space of forms: for a system t of Hecke eigenvalues at the
+* `UnitaryGroups.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
+  with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `UnitaryGroups.Space.weightRep`.
+* `Selmer.Patching.Isotypic`: An isotypic space of forms: for a system t of Hecke eigenvalues at the
   finite places, the forms that are Hecke eigenforms with eigenvalues t at almost all places.
-* `New.Patching.localFormRep`: The action of GL_N(E_w), N = |n|, on forms at a split place w.
+* `Selmer.Patching.localFormRep`: The action of GL_N(E_w), N = |n|, on forms at a split place w.
 
 ## Relation to the literature
 
@@ -50,6 +50,13 @@ only up to a fixed integer and is expressed as one Higman operator. Source: Tayl
 141 (1995); Clozel–Harris–Taylor, Publ. IHES 108 (2008), §3.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace Selmer.Patching
+end Selmer.Patching
+namespace Selmer.Patching.Isotypic
+end Selmer.Patching.Isotypic
+
 @[expose] public section
 
 noncomputable section
@@ -57,16 +64,16 @@ noncomputable section
 /-!
 ## Auxiliary places, base level and integral forms
 
-* `New.Patching.TaylorWilesPlaces`, `New.Patching.BaseLevel`: the auxiliary places and the base
+* `Selmer.Patching.TaylorWilesPlaces`, `Selmer.Patching.BaseLevel`: the auxiliary places and the base
   data.
-* `New.Patching.BaseLevel.EllIntegralForm`, `New.Patching.BaseLevel.FormOfLevel`,
-  `New.Patching.BaseLevel.integralEnd`: the integral forms, the forms of level `L`, and the
+* `Selmer.Patching.BaseLevel.EllIntegralForm`, `Selmer.Patching.BaseLevel.FormOfLevel`,
+  `Selmer.Patching.BaseLevel.integralEnd`: the integral forms, the forms of level `L`, and the
   endomorphisms of the latter that keep integral forms.
-* `New.Patching.BaseLevel.Eigensystem`, `New.Patching.BaseLevel.IsOffLevel`: the systems of
+* `Selmer.Patching.BaseLevel.Eigensystem`, `Selmer.Patching.BaseLevel.IsOffLevel`: the systems of
   eigenvalues that occur, and the places at which all of them have their eigenvalues.
 -/
 
-namespace New.Patching
+namespace Selmer.Patching
 
 open Gf NumberField Module Algebra NormedField
 
@@ -124,7 +131,7 @@ variable {V κ m} {D : BaseLevel V κ m} (L : J → FinPlace E)
 
 namespace BaseLevel
 
-/-- Integral forms: the `New.Patching.EllAdicIntegers`-module of forms whose values at all points g
+/-- Integral forms: the `Selmer.Patching.EllAdicIntegers`-module of forms whose values at all points g
 integral above ℓ (the components of g at the places above ℓ lie in the local level) have coordinates
 that ιℓ sends to ℓ-adic integers. -/
 def EllIntegralForm [ThePrime ℓ] [PadicIso ℓ] : Submodule EllAdicIntegers (V.AlgebraicForm κ) where
@@ -172,7 +179,7 @@ abbrev FormOfLevel : Submodule ℂ ↥(V.AlgebraicForm κ) :=
   D.TypedForm ⊓ levelSpace D.repOff (levelOf L ⊥)
 
 /-- Systems of eigenvalues of level L: the isotypic spaces that contain a nonzero form of
-`New.Patching.BaseLevel.FormOfLevel`. -/
+`Selmer.Patching.BaseLevel.FormOfLevel`. -/
 def Eigensystem : Set (Isotypic V κ) :=
   {x : Isotypic V κ | ∃ f ∈ x.val ⊓ D.FormOfLevel L, f ≠ 0}
 
@@ -198,15 +205,15 @@ lemma repOff_eq_of_mem_trivialOn (k : Gf E n) (hk : k ∈ trivialOn n D.places) 
     Gf.ext fun w ↦ by simp_all [← supportedOn_compl]
   rw [repOff, MonoidHom.comp_apply, h_cut]
 
-/-- The `New.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
-`New.Patching.BaseLevel.FormOfLevel` attached to the base data D and the family of finite places
+/-- The `Selmer.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
+`Selmer.Patching.BaseLevel.FormOfLevel` attached to the base data D and the family of finite places
 L. -/
 @[reducible]
 def FormEnd [ThePrime ℓ] [PadicIso ℓ] : Type := End ℂ (D.FormOfLevel L)
   deriving Semiring, Ring, Algebra EllAdicIntegers
 
-/-- The `New.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
-`New.Patching.BaseLevel.FormOfLevel` that preserve its integral forms. -/
+/-- The `Selmer.Patching.EllAdicIntegers`-algebra of ℂ-linear endomorphisms of the space of forms
+`Selmer.Patching.BaseLevel.FormOfLevel` that preserve its integral forms. -/
 abbrev integralEnd [ThePrime ℓ] [PadicIso ℓ] : Subalgebra EllAdicIntegers (D.FormEnd L) :=
   endPreserving (EllIntegralForm.comap ((FormOfLevel L).subtype.restrictScalars EllAdicIntegers))
 
@@ -221,26 +228,26 @@ lemma formOfLevel_base_le : D.FormOfLevel ![] ≤ D.FormOfLevel L := by
 
 end BaseLevel
 
-end New.Patching
+end Selmer.Patching
 
 /-!
 ## Scalar action of systems and the integral Hecke algebra
 
-For base data `D` (`New.Patching.BaseLevel`) and finitely many places `L`,
-`New.Patching.BaseLevel.FormOfLevel` is the space of forms in `V.AlgebraicForm κ` with two properties. At
+For base data `D` (`Selmer.Patching.BaseLevel`) and finitely many places `L`,
+`Selmer.Patching.BaseLevel.FormOfLevel` is the space of forms in `V.AlgebraicForm κ` with two properties. At
 `D.places` they satisfy the level condition of `D`. Off `D.places` and its conjugates they have
 principal level at `L` and maximal level elsewhere.
 
 * The space has finite dimension and is spanned by its isotypic parts
-  (`New.Patching.BaseLevel.formOfLevel_le_of_eigensystem`), so operators can be compared there
-  (`New.Patching.BaseLevel.formEnd_ext`).
+  (`Selmer.Patching.BaseLevel.formOfLevel_le_of_eigensystem`), so operators can be compared there
+  (`Selmer.Patching.BaseLevel.formEnd_ext`).
 * The space has only finitely many systems, and almost every place is off the level
-  (`New.Patching.BaseLevel.eventually_isOffLevel`).
-* `New.Patching.BaseLevel.diagOp`, `New.Patching.BaseLevel.systemAction`: a function `t` from
+  (`Selmer.Patching.BaseLevel.eventually_isOffLevel`).
+* `Selmer.Patching.BaseLevel.diagOp`, `Selmer.Patching.BaseLevel.systemAction`: a function `t` from
   systems to `PadicAlgCl ℓ` acts on the part `x` by the scalar `ιℓ.symm (t x)`.
 -/
 
-namespace New.Patching.BaseLevel
+namespace Selmer.Patching.BaseLevel
 
 open NumberField Module Filter LinearMap Submodule Gf DFinsupp
 
@@ -294,10 +301,11 @@ instance : Fintype (D.Eigensystem L) := by
       (Isotypic.iSupIndep_val.linearIndependent _ (fun x ↦ (hf x).1) hf_ne)
   exact h_indep.finite
 
+open Selmer.Patching.Isotypic in
 /-- A finitely generated space `U` of forms inside an isotypic space `x` lies in
 `EigenformAt V κ w (x.heckeEigenvalues w)` for almost every finite place `w`: its forms are
 eigenforms at `w` with the eigenvalues of `x`. -/
-lemma _root_.New.Patching.Isotypic.eventually_le_eigenformAt_of_fg (x : Isotypic V κ)
+lemma _root_.Selmer.Patching.Isotypic.eventually_le_eigenformAt_of_fg (x : Isotypic V κ)
     (U : Submodule ℂ (V.AlgebraicForm κ)) (hU : U.FG) :
     U ≤ x.val → ∀ᶠ w : FinPlace E in cofinite, U ≤ EigenformAt V κ w (x.heckeEigenvalues w) := by
   -- Each generator is such an eigenform at almost every place, and so is a finite sum.
@@ -373,7 +381,7 @@ lemma diagOp_apply (x : Eigensystem L) {f : ↥(V.AlgebraicForm κ)} (hf : f ∈
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- The space `New.Patching.BaseLevel.FormOfLevel` is spanned by its eigenforms: a subspace N
+/-- The space `Selmer.Patching.BaseLevel.FormOfLevel` is spanned by its eigenforms: a subspace N
 containing its intersection with every isotypic space of level L contains all of it. -/
 lemma formOfLevel_le_of_eigensystem {N : Submodule ℂ (V.AlgebraicForm κ)}
     (hN : ∀ x : D.Eigensystem L, (x : Isotypic V κ).val ⊓ D.FormOfLevel L ≤ N) :
@@ -417,7 +425,7 @@ lemma formOfLevel_le_of_eigensystem {N : Submodule ℂ (V.AlgebraicForm κ)}
     have hx : x ∈ D.Eigensystem L := ⟨f, ⟨hfx, hf⟩, hf_ne⟩
     exact hN ⟨x, hx⟩ ⟨hfx, hf⟩
 
-/-- Two endomorphisms of the space `New.Patching.BaseLevel.FormOfLevel` L are equal if they agree
+/-- Two endomorphisms of the space `Selmer.Patching.BaseLevel.FormOfLevel` L are equal if they agree
 on every form that lies in an isotypic space of a system of level L. -/
 lemma formEnd_ext {a b : D.FormEnd L}
     (h_agree :
@@ -433,9 +441,9 @@ lemma formEnd_ext {a b : D.FormEnd L}
   exact hz
 
 /-- The `EllAdicIntegers`-algebra map that sends a function t from the systems of eigenvalues of
-level L (`New.Patching.BaseLevel.Eigensystem`) to `PadicAlgCl ℓ` to the operator (in `D.FormEnd L`,
+level L (`Selmer.Patching.BaseLevel.Eigensystem`) to `PadicAlgCl ℓ` to the operator (in `D.FormEnd L`,
 the ℂ-linear endomorphisms; ιℓ : ℂ → `PadicAlgCl ℓ` is the identification fixed by `PadicIso ℓ`) on
-`New.Patching.BaseLevel.FormOfLevel` L that multiplies the forms of each system x by the scalar
+`Selmer.Patching.BaseLevel.FormOfLevel` L that multiplies the forms of each system x by the scalar
 `ιℓ.symm (t x)`. -/
 def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] D.FormEnd L where
   toFun t :=
@@ -456,7 +464,7 @@ def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] 
 
 /-- The Hecke algebra: the functions t from the systems of level L to `PadicAlgCl ℓ` whose
 operator `systemAction t` (multiplication of the forms of each system x by `ιℓ.symm (t x)`) keeps
-the integral forms of `New.Patching.BaseLevel.FormOfLevel` L integral. -/
+the integral forms of `Selmer.Patching.BaseLevel.FormOfLevel` L integral. -/
 def heckeAlgebra (L : J → FinPlace E) :
     Subalgebra EllAdicIntegers (Eigensystem (m := c) (D := D) L → PadicAlgCl ℓ) :=
   (D.integralEnd (J := J) L).comap systemAction
@@ -487,19 +495,19 @@ lemma isClosed_heckeAlgebra :
   simp [systemAction, diagOp, sumAddHom_apply]
   fun_prop
 
-end New.Patching.BaseLevel
+end Selmer.Patching.BaseLevel
 
 /-!
 ## Operators at the auxiliary places
 
-Fix base data `D : New.Patching.BaseLevel` (a type of forms at a finite set of places, a multiple
+Fix base data `D : Selmer.Patching.BaseLevel` (a type of forms at a finite set of places, a multiple
 `c` of the orders of all stabilisers) and auxiliary split places `w j` given by
-`Q : New.Patching.TaylorWilesPlaces`.
+`Q : Selmer.Patching.TaylorWilesPlaces`.
 -/
 
 section AuxPlaceOperators
 
-namespace New.Patching.BaseLevel
+namespace Selmer.Patching.BaseLevel
 
 open Pi Fintype Polynomial Algebra Gf stdLevel MonoidHom Subgroup MulAction Module
 
@@ -597,12 +605,12 @@ lemma localOperators.commute_heckeAction {a : integralEnd Q.place} (ha : a ∈ D
 
 In the results below, the hypothesis `hQ`, where it is assumed, says that every place `w j` is off
 the base level: `w j` and its conjugate are not in `D.places`, `w j` is not above `ℓ`, and the forms
-of base level in each system have its eigenvalues at `w j` (`New.Patching.BaseLevel.IsOffLevel`).
+of base level in each system have its eigenvalues at `w j` (`Selmer.Patching.BaseLevel.IsOffLevel`).
 -/
 
 /-- Let the places `w j` be off the base level. For an integral matrix `k` at `w j`, its reduction
 placed at the index `j` acts on a form `y` of principal level as `k` does in the representation
-`New.Patching.localFormRep` of GL_N(E_{w j}) on forms. -/
+`Selmer.Patching.localFormRep` of GL_N(E_{w j}) on forms. -/
 lemma residueRep_mulSingle [DecidableEq J] (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (k : localIntGL (Fin (card n)) (Q.place j)) (y : ↥(FormOfLevel Q.place)) :
     ((D.residueRep Q (Pi.mulSingle j (reduceGL k))).val y).val =
@@ -815,7 +823,7 @@ private lemma exists_orbitTransport {G H Δ : Type*} [Group G] [Group H] [Group 
 
 /-- Higman's criterion up to c, for auxiliary places `w j` off the base level: for a finite group Δ
 embedded by φ in ∏_j GL_N(k_{w_j}), N = |n|, some operator Ψ on forms of principal level that keeps
-the integral forms has ∑_{g∈Δ} g⁻¹Ψg = c, with g acting by `New.Patching.BaseLevel.residueRep` and c
+the integral forms has ∑_{g∈Δ} g⁻¹Ψg = c, with g acting by `Selmer.Patching.BaseLevel.residueRep` and c
 the common multiple of the stabiliser orders fixed in `D`. -/
 lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     {Δ : Type*} [Group Δ] [Fintype Δ]
@@ -889,7 +897,7 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
       rw [h_weight, h_cancel]
       rfl
 
-end New.Patching.BaseLevel
+end Selmer.Patching.BaseLevel
 
 end AuxPlaceOperators
 

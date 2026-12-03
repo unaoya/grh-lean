@@ -5,28 +5,28 @@ public import GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixBasis
 /-!
 # The frame theorem for a period matrix, with Frobenius and Galois action on the frame
 
-The frame theorem `New.Lift.Chart.IsPeriodMatrix.exists_frame` for a period matrix `U`
-(`New.Lift.Chart.IsPeriodMatrix`) over a chart with ring `S ⊂ A_inf`: the basis `Q`, `Z` of
-`New.Lift.Chart.IsPeriodMatrix.exists_basis` is completed by partial inverses of `Q` and `Z`, a
+The frame theorem `PadicHodge.Lift.Chart.IsPeriodMatrix.exists_frame` for a period matrix `U`
+(`PadicHodge.Lift.Chart.IsPeriodMatrix`) over a chart with ring `S ⊂ A_inf`: the basis `Q`, `Z` of
+`PadicHodge.Lift.Chart.IsPeriodMatrix.exists_basis` is completed by partial inverses of `Q` and `Z`, a
 Frobenius matrix `B` over `S`, and the Galois action on `Z`. The key point is `p ∤ det Q`; it rests
 on
 
-* `New.Lift.Chart.exists_det_ne_zero`: a nonzero determinant from a separating set of rows;
-* `New.exists_mulVec_eq_zero_and_forall_comp_eq`: Artin's minimal support argument over a valuation
+* `PadicHodge.Lift.Chart.exists_det_ne_zero`: a nonzero determinant from a separating set of rows;
+* `PadicHodge.exists_mulVec_eq_zero_and_forall_comp_eq`: Artin's minimal support argument over a valuation
   ring, applied to the reduction of `Q` modulo `p` over the tilt `O^♭`.
 
 Here `π` is `WittVector.constantCoeff`, the reduction `A_inf → O^♭` modulo `p`, `ainfToBPlus` is the
-map `A_inf → B⁺`, and `(n, g)` in `New.Period.FrobGal` acts as `φ ^ n g`.
+map `A_inf → B⁺`, and `(n, g)` in `PadicHodge.Period.FrobGal` acts as `φ ^ n g`.
 
 Notions from other files:
-* `New.Lift.Chart.E`: The image in S of the series X^e A + p; it equals ξ times a unit of A_inf.
-* `New.Lift.Chart.bicommutant`: The S-subalgebra S_B of those y in B⁺ whose multiplication commutes
-  with every S-linear endomorphism of B⁺ that maps `New.Period.amaxImage` into itself.
-* `New.Period.tau`: The element τ = [ε^{1/p}] − 1 of A_inf, where the brackets denote the
+* `PadicHodge.Lift.Chart.E`: The image in S of the series X^e A + p; it equals ξ times a unit of A_inf.
+* `PadicHodge.Lift.Chart.bicommutant`: The S-subalgebra S_B of those y in B⁺ whose multiplication commutes
+  with every S-linear endomorphism of B⁺ that maps `PadicHodge.Period.amaxImage` into itself.
+* `PadicHodge.Period.tau`: The element τ = [ε^{1/p}] − 1 of A_inf, where the brackets denote the
   Teichmüller lift.
-* `New.Lift.Chart.S`: For a chart, the Λ-subalgebra S of A_inf that is the image of the chart's map
+* `PadicHodge.Lift.Chart.S`: For a chart, the Λ-subalgebra S of A_inf that is the image of the chart's map
   Λ[[X]] → A_inf.
-* `New.Lift.Chart`: A chart: a Λ-algebra map Λ[[X]] → A_inf, Λ = W(F_{p^f}), sending X to a non-unit
+* `PadicHodge.Lift.Chart`: A chart: a Λ-algebra map Λ[[X]] → A_inf, Λ = W(F_{p^f}), sending X to a non-unit
   Teichmüller lift z = [u] and a series X^e A + p, A a unit, to ξ times a unit.
 
 ## Relation to the literature
@@ -40,9 +40,12 @@ works directly by linear retractions onto the Breuil–Kisin ring, without slope
 Cais–Liu, On F-crystalline representations, Doc. Math. 21 (2016).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Lift.Chart
+namespace PadicHodge.Lift.Chart
+open ClassField.Lift NumberFields.Lift
 
 open Period BPlus Algebra Matrix MulSemiringAction Function Witt RingHom Ideal Quotient PreTilt
 open WittVector renaming constantCoeff → π
@@ -75,7 +78,7 @@ lemma exists_det_ne_zero {S D : Type*} [CommRing S] [Semiring D] [Nontrivial D] 
 /-- A square matrix M of determinant 0 over a valuation ring R has a kernel vector a, with some
 coordinate 1, such that g(a) = a for every ring endomorphism g of R with M·g(a) = 0 (Artin's
 minimal support argument). -/
-lemma _root_.New.exists_mulVec_eq_zero_and_forall_comp_eq {R : Type*} [CommRing R] [IsDomain R]
+lemma _root_.PadicHodge.exists_mulVec_eq_zero_and_forall_comp_eq {R : Type*} [CommRing R] [IsDomain R]
     [ValuationRing R] {M : Matrix d d R} (h_det : M.det = 0) :
     ∃ (a : d → R) (ν : d), a ν = 1 ∧ M *ᵥ a = 0 ∧ ∀ g : R →+* R, M *ᵥ g ∘ a = 0 → g ∘ a = a := by
   classical
@@ -509,4 +512,4 @@ lemma IsPeriodMatrix.exists_frame {U : Matrix d d BPlus} {h : ℕ} {v : Ainfˣ}
       Matrix.mul_assoc (Q.map ainfToBPlus * Y) Z (G.map ainfToBPlus)]
   exact ⟨G, isLeftRegular_iff_mulVec_injective.mpr hU.mulVec_injective h_UgZ⟩
 
-end New.Lift.Chart
+end PadicHodge.Lift.Chart

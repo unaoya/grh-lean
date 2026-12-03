@@ -1,6 +1,6 @@
 ## grh-snapshot：下界 C から ④（鋭さ）へ
 
-根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`sharpnessVacuumScale_spec`（JetEstimates.Sharpness.AdmissibleData:342）。
+根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`sharpnessVacuumScale_spec`（JetEstimates.Sharpness.AdmissibleData:344）。
 
 根の閉包（New の中の辺、目標は箱）：New の宣言 2489。そのうち**橋**（根から目標への道の上）3（行数 387）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
 
@@ -61,7 +61,7 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.MainPairReciprocal:126 | thm | 76 | sharpnessVacuumScale_spec | Use the test forms at `ι` and its conjugate, at the same twist, to bound the normalized reciprocal at `ι`. |
-| `mainPairTestCoefficient_spec` | LowerBound.HeckeValues.TestFormPairings:778 | thm | 152 | sharpnessVacuumScale_spec | If `y` is a nonzero point of the integral vacuum, the test coefficient is nonzero, has the stated bound at infinity, and bounds a test-form pairing at each prime and twist of coprime modulus. |
-| `integral_forms_long_of_targetIndexNorm_le` | LowerBound.TheoremC:108 | thm | 159 | sharpnessVacuumScale_spec | Theorem C. |
+| `norm_padic_normalizedMainPairReciprocal_le` | LowerBound.HeckeValues.MainPairReciprocal:128 | thm | 76 | sharpnessVacuumScale_spec | Use the test forms at `ι` and its conjugate, at the same twist, to bound the normalized reciprocal at `ι`. |
+| `mainPairTestCoefficient_spec` | LowerBound.HeckeValues.TestFormPairings:780 | thm | 152 | sharpnessVacuumScale_spec | If `y` is a nonzero point of the integral vacuum, the test coefficient is nonzero, has the stated bound at infinity, and bounds a test-form pairing at each prime and twist of coprime modulus. |
+| `integral_forms_long_of_targetIndexNorm_le` | LowerBound.TheoremC:110 | thm | 159 | sharpnessVacuumScale_spec | Theorem C. |
 

@@ -59,6 +59,8 @@ Construct the integral vectors for the lift of a character of U(1) whose Fock po
 is a scalar multiple of a given monomial, and prove invariance under the row stabiliser.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -109,6 +111,7 @@ lemma New.schur_mulVec_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ
   rw [fockPairing_monomial, fockPairing_monomial, ← sum_schur_smul_nablaBasis (by simp)] at pairing
   simpa [coeff_sum, mulVec, dotProduct, factorial_ne_zero] using pairing
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The exponent obtained from `α` by sending `(τ, i, ())` to the variable in row `e i`,
 column zero, at `τ`. The former name `weylColumnExponent` referred to the resulting
 one-column monomial in the Weyl polynomial variables. -/
@@ -116,6 +119,7 @@ noncomputable def New.Rows.embedExponentInFirstColumn {Φ n : Type} {r : ℕ} (e
     (α : Φ × Fin r × Unit →₀ ℕ) : (Σ _ : Φ, n) × ℕ →₀ ℕ :=
   (α.mapDomain (Prod.map id (Prod.map e id))).mapDomain fun c ↦ (⟨c.1, c.2.1⟩, 0)
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Moving an exponent to the rows `e` and column zero preserves the product of its factors,
 with each factor read at its new index. -/
 lemma New.Rows.prod_embedExponentInFirstColumn {Φ n : Type} {M : Type*} [CommMonoid M] {r : ℕ}
@@ -128,6 +132,7 @@ lemma New.Rows.prod_embedExponentInFirstColumn {Φ n : Type} {M : Type*} [CommMo
   exact (Finsupp.prod_mapDomain_index_inj hι).trans <|
     Finsupp.prod_mapDomain_index_inj (injective_id.prodMap (e.injective.prodMap injective_id))
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- At index `i`, take the coefficient of `δ = embedExponentInFirstColumn e α` in the
 integral basis polynomial `nablaBasis ℤ … i`. -/
 noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMType E]
@@ -137,6 +142,7 @@ noncomputable def New.Rows.integralWeylCoefficients {E n : Type} [Field E] [CMTy
   (·.coeff (New.Rows.embedExponentInFirstColumn e α)) ∘
     nablaBasis ℤ (fun _ ↦ n) (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus)
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The Fock polynomial of the conjugated coefficient vector equals the monomial
 in rows `e` times `(∏ τ, (X.rowLength τ)!) / (∏_a (α a)!)`.
 The vector is fixed by matrices whose columns at `e` are those of the identity. -/

@@ -5,14 +5,16 @@ public import NumberTheory.NumberFields.General.Groups.TameActionDefs
 
 /-! # Profiniteness of the ring of integral finite adeles -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 open Filter
 
 /-- The ring of integral finite adeles of a number field E satisfies the profiniteness condition
-`New.IsProfiniteRing`. -/
+`NumberFields.IsProfiniteRing`. -/
 lemma isProfiniteRing_intAdeles {E : Type*} [Field E] [NumberField E] : IsProfiniteRing (Ô E) := by
   -- `Ô E` is compact Hausdorff, so `x` has a unique limit along `hyperfilter ℕ`; the sets
   -- `M • Ô E`, `M ≠ 0`, are a basis of neighbourhoods of `0`, so this is the limit in
@@ -32,4 +34,4 @@ lemma isProfiniteRing_intAdeles {E : Type*} [Field E] [NumberField E] : IsProfin
     simp [dvd_def, Subtype.ext_iff, eq_comm]
   simpa only [key] using existsUnique_eq'
 
-end New
+end NumberFields

@@ -15,35 +15,35 @@ and the power `e τ` of the determinant.
 
 ## Main definitions and results
 
-* `New.AlgForm`: functions `φ` on the finite adelic points `New.Gf` with `φ(γ g) = ρ(γ) φ(g)` for
-  rational `γ`, where `ρ = New.Space.weightRep`, whose stabiliser under right translation is open;
-  `New.algFormRep` is right translation.
-* `New.algFormCoeff`, `New.ofAlgForm`: from a form `φ` to the function `(x, g) ↦ L (ρ(x⁻¹) φ(g))`,
-  `ρ = New.conjWeylRep`, for any linear form `L` and for the pairing with `New.highestVector`.
-* `New.smoothPairing`, `New.smoothPairing_formTranslation`: a pairing B of coefficient vectors
-  invariant under `New.Space.weightRep` gives a pairing of forms, by integration over Γ\G_f,
+* `AutomorphicForm.AlgForm`: functions `φ` on the finite adelic points `UnitaryGroups.Gf` with `φ(γ g) = ρ(γ) φ(g)` for
+  rational `γ`, where `ρ = UnitaryGroups.Space.weightRep`, whose stabiliser under right translation is open;
+  `AutomorphicForm.algFormRep` is right translation.
+* `AutomorphicForm.algFormCoeff`, `AutomorphicForm.ofAlgForm`: from a form `φ` to the function `(x, g) ↦ L (ρ(x⁻¹) φ(g))`,
+  `ρ = DiscreteSeries.conjWeylRep`, for any linear form `L` and for the pairing with `DiscreteSeries.highestVector`.
+* `AutomorphicForm.smoothPairing`, `AutomorphicForm.smoothPairing_formTranslation`: a pairing B of coefficient vectors
+  invariant under `UnitaryGroups.Space.weightRep` gives a pairing of forms, by integration over Γ\G_f,
   invariant under G_f.
-* `New.IsHCParam.eq_hcParameter`, `New.IsHCParam.image_eq`: the entries of a
-  parameter `l` are those of `New.hcParameter`, in the decreasing order of `l`;
-  `New.IsHCParam.lowestKType_eq`: the highest weight that `l` determines.
-* `New.highestVector_cyclic`: for injective `l w` and signs all 1, the highest vector
-  `New.highestVector` of `New.conjWeylRep` is cyclic (`New.span_translate_highestVector_eq_top`),
-  and so is its dual (`New.span_gramForm_highestVector_comp_eq_top`).
-* `New.IsHCParam.prod_formalDegree`: the product of the formal degrees `New.HCParam.formalDegree` is
+* `DiscreteSeries.IsHCParam.eq_hcParameter`, `DiscreteSeries.IsHCParam.image_eq`: the entries of a
+  parameter `l` are those of `MatrixAlgebra.hcParameter`, in the decreasing order of `l`;
+  `DiscreteSeries.IsHCParam.lowestKType_eq`: the highest weight that `l` determines.
+* `AutomorphicForm.highestVector_cyclic`: for injective `l w` and signs all 1, the highest vector
+  `DiscreteSeries.highestVector` of `DiscreteSeries.conjWeylRep` is cyclic (`AutomorphicForm.span_translate_highestVector_eq_top`),
+  and so is its dual (`AutomorphicForm.span_gramForm_highestVector_comp_eq_top`).
+* `DiscreteSeries.IsHCParam.prod_formalDegree`: the product of the formal degrees `DiscreteSeries.HCParam.formalDegree` is
   the dimension.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.Space.embFin`: For a space (J, x), the homomorphism U(J)(E) → G_f sending γ to the finite
+* `UnitaryGroups.Space.embFin`: For a space (J, x), the homomorphism U(J)(E) → G_f sending γ to the finite
   part of x^{-1} γ x.
-* `New.conjWeylRep`: The complex linear representation of weight (κ, e) of the product over places
-  of the unitary groups of signs s, acting by the matrices `New.conjWeylMatrix`.
-* `New.IsHCParam`: `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some
+* `DiscreteSeries.conjWeylRep`: The complex linear representation of weight (κ, e) of the product over places
+  of the unitary groups of signs s, acting by the matrices `DiscreteSeries.conjWeylMatrix`.
+* `DiscreteSeries.IsHCParam`: `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some
   order: at each place `w` the numbers `l w i` are distinct, and each of them is
   `hcParameter κ e (card n) w p` for some position `p < card n`.
-* `New.HCParam.dsCoeff`: The function c_λ(g) = Ξ(a, a⁻¹g) of a complex matrix g, with a the block
-  diagonal part of g and Ξ the normalised integral `New.HCParam.flenstedJensen`.
+* `DiscreteSeries.HCParam.dsCoeff`: The function c_λ(g) = Ξ(a, a⁻¹g) of a complex matrix g, with a the block
+  diagonal part of g and Ξ the normalised integral `DiscreteSeries.HCParam.flenstedJensen`.
 
 ## Relation to the literature
 
@@ -51,11 +51,20 @@ Known result: algebraic modular forms on definite unitary groups, their invarian
 Harish-Chandra parameters. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (1999).
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.IsStd
+end UnitaryGroups.Space.IsStd
+namespace DiscreteSeries.IsHCParam
+end DiscreteSeries.IsHCParam
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 /-!
 ## Smooth forms for a group with rational points
@@ -87,15 +96,17 @@ section AlgebraicForms
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   (V : Space E n 1) (κ : Weight E)
 
+open UnitaryGroups.Space in
 /-- Algebraic modular forms of weight κ on a definite space V: functions f on G_f with open
-right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`. -/
-def Space.AlgebraicForm : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) :=
+right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `UnitaryGroups.Space.weightRep`. -/
+def _root_.UnitaryGroups.Space.AlgebraicForm : Submodule ℂ (Gf E n → WeylIndex n κ.1 → ℂ) :=
   SmoothForm V.embFin (V.weightRep κ.1 κ.2)
 
+open UnitaryGroups.Space in
 /-- The representation of the finite adelic unitary group on forms of weight κ on V by right
 translation. -/
 @[simps! -fullyApplied apply_apply_coe]
-def Space.formTranslation : Representation ℂ (Gf E n) (V.AlgebraicForm κ) :=
+def _root_.UnitaryGroups.Space.formTranslation : Representation ℂ (Gf E n) (V.AlgebraicForm κ) :=
   (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)).subrepresentation (V.AlgebraicForm κ) fun a φ hφ ↦
     (smoothFormRep V.embFin (weightRep κ.1 κ.2 V) a ⟨φ, hφ⟩).property
 
@@ -105,13 +116,13 @@ end AlgebraicForms
 ## Algebraic forms and a p-adic gauge of their values
 
 The spaces of algebraic modular forms on the definite unitary group of the sum of `n` norms
-(`New.stdSpace`), and the measure of their `p`-adic integrality.
+(`UnitaryGroups.stdSpace`), and the measure of their `p`-adic integrality.
 
-* `New.weylGauge`: the largest `p`-adic size of a coordinate of the translate of a value `ξ` by
+* `AutomorphicForm.weylGauge`: the largest `p`-adic size of a coordinate of the translate of a value `ξ` by
   the inverse of a finite adelic point `g`.
 
-Values are coordinate vectors indexed by `New.WeylIndex`, on which matrices over any commutative
-ring act by `New.weylRep`.
+Values are coordinate vectors indexed by `SchurModule.WeylIndex`, on which matrices over any commutative
+ring act by `SchurModule.weylRep`.
 -/
 
 section AlgFormDefs
@@ -123,7 +134,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
 
 variable (n) in
-/-- Smooth algebraic forms of weight (κ, e) on the standard space `New.stdSpace E n`: functions φ on
+/-- Smooth algebraic forms of weight (κ, e) on the standard space `UnitaryGroups.stdSpace E n`: functions φ on
 the finite adelic unitary group with φ(γg) = ρ(γ)φ(g) for rational γ whose stabiliser under right
 translation is open. -/
 abbrev AlgForm : Submodule ℂ (Gf E n → WeylIndex n κ → ℂ) :=
@@ -156,7 +167,7 @@ end AlgFormDefs
 /-!
 ## From algebraic forms to functions on the adelic points
 
-* `New.algFormCoeff`, `New.ofAlgForm`: the scalar function on all adelic points of a form.
+* `AutomorphicForm.algFormCoeff`, `AutomorphicForm.ofAlgForm`: the scalar function on all adelic points of a form.
 -/
 
 section AlgebraicFormDefs
@@ -167,7 +178,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   (l : InfinitePlace E → n → ℤ) {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
 
 /-- For a linear functional L on vectors of weight (κ, e), the linear map sending an algebraic form
-φ to the function g ↦ L(ρ(g_∞⁻¹) φ(g_f)) on G, with ρ = `New.conjWeylRep`. -/
+φ to the function g ↦ L(ρ(g_∞⁻¹) φ(g_f)) on G, with ρ = `DiscreteSeries.conjWeylRep`. -/
 @[simps! -isSimp apply]
 noncomputable def algFormCoeff (s : n → ℤˣ) (L : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ) :
     AlgForm (E := E) n κ e →ₗ[ℂ] G E s → ℂ :=
@@ -175,18 +186,20 @@ noncomputable def algFormCoeff (s : n → ℤˣ) (L : (WeylIndex n κ → ℂ) �
     LinearMap.domRestrict (LinearMap.proj g.2) (AlgForm n κ e)
 
 /-- The linear map φ ↦ F_φ from algebraic forms of weight (κ, e) to functions on G, F_φ(g) = ⟨v⁺,
-ρ(g_∞⁻¹) φ(g_f)⟩, with v⁺ = `New.highestVector` for l, a vector built from the decreasing order of
-the entries of l (a unit vector for ⟨·,·⟩ = `New.gramForm` when each l w is injective). -/
+ρ(g_∞⁻¹) φ(g_f)⟩, with v⁺ = `DiscreteSeries.highestVector` for l, a vector built from the decreasing order of
+the entries of l (a unit vector for ⟨·,·⟩ = `DiscreteSeries.gramForm` when each l w is injective). -/
 noncomputable abbrev ofAlgForm (s : n → ℤˣ) : ↥(AlgForm n κ e) →ₗ[ℂ] G E s → ℂ :=
   algFormCoeff (E := E) (e := e) s (gramForm (n := n) (highestVector κ l))
 
-lemma Space.IsStd.eq_stdSpace (V : Space E n 1) [IsStd V] : V = stdSpace E n := ext point_eq_one
+open UnitaryGroups.Space UnitaryGroups.Space.IsStd in
+lemma _root_.UnitaryGroups.Space.IsStd.eq_stdSpace (V : Space E n 1) [IsStd V] : V = stdSpace E n := ext point_eq_one
 
+open UnitaryGroups.Space UnitaryGroups.Space.IsStd in
 /-- Induction principle for standard spaces (all signs `1`, point the identity matrix). To prove a
 statement about every standard space with its proof of standardness, it suffices to prove it for
-`New.stdSpace` with signs `1`. -/
+`UnitaryGroups.stdSpace` with signs `1`. -/
 @[elab_as_elim, induction_eliminator]
-lemma Space.IsStd.std_induction {motive : ∀ (s : n → ℤˣ) (V : Space E n s), V.IsStd → Prop}
+lemma _root_.UnitaryGroups.Space.IsStd.std_induction {motive : ∀ (s : n → ℤˣ) (V : Space E n s), V.IsStd → Prop}
     (h : motive 1 (stdSpace E n) ⟨rfl, rfl⟩) {s : n → ℤˣ} {V : Space E n s} (hV : V.IsStd) :
     motive s V hV := by
   obtain rfl : s = 1 := hV.signs_eq_one
@@ -198,15 +211,15 @@ end AlgebraicFormDefs
 /-!
 ## The invariant pairing of smooth algebraic forms
 
-Here V is a definite hermitian space (`New.Space` with all signs 1), and Γ is the image of the
-rational unitary group in G_f under `New.Space.embFin`. A weight κ of type `New.Weight` is a pair:
+Here V is a definite hermitian space (`UnitaryGroups.Space` with all signs 1), and Γ is the image of the
+rational unitary group in G_f under `UnitaryGroups.Space.embFin`. A weight κ of type `MatrixAlgebra.Weight` is a pair:
 κ.1 counts the columns of each height and κ.2 gives the powers of the determinant.
 
-* `New.Space.AlgebraicForm`: the functions on G_f fixed by an open subgroup under right translation that
-  transform on the left by the weight κ representation `New.Space.weightRep`.
-* `New.Space.formTranslation`: the action of G_f on forms by right translation.
+* `UnitaryGroups.Space.AlgebraicForm`: the functions on G_f fixed by an open subgroup under right translation that
+  transform on the left by the weight κ representation `UnitaryGroups.Space.weightRep`.
+* `UnitaryGroups.Space.formTranslation`: the action of G_f on forms by right translation.
 
-`New.classIntegral` is the integral over Γ\G_f normalised by vol K₀ = 1, with K₀ = `New.stdLevel`.
+`NumberFields.classIntegral` is the integral over Γ\G_f normalised by vol K₀ = 1, with K₀ = `UnitaryGroups.stdLevel`.
 -/
 
 section SmoothFormPairing
@@ -217,9 +230,9 @@ variable {E : Type} {n : Type} [Field E] [CMType E] [Fintype n]
 variable {V κ} {σ : ℂ →+* ℂ} {B : (WeylIndex n κ.1 → ℂ) →ₛₗ[σ] (WeylIndex n κ.1 → ℂ) →ₗ[ℂ] ℂ}
 
 /-- For forms φ and ψ of weight κ = (κ.1, κ.2) (column counts and determinant powers) on the
-definite space V, and B invariant under `New.Space.weightRep`, the function g ↦ B(φ(g), ψ(g)) is
+definite space V, and B invariant under `UnitaryGroups.Space.weightRep`, the function g ↦ B(φ(g), ψ(g)) is
 left invariant under the group `V.Γf` of rational points and fixed by an open subgroup under right
-translation, so that `New.classIntegral` applies to it. -/
+translation, so that `NumberFields.classIntegral` applies to it. -/
 @[local simp]
 lemma pairing_mem_smoothInvariants
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
@@ -251,7 +264,7 @@ def smoothPairing
     (fun φ ψ₁ ψ₂ ↦ by simp [classIntegral_add, ← Pi.add_def, hB])
     (fun c φ ψ ↦ by simp)
 
-/-- The value of `New.smoothPairing` at two forms is the integral of their pointwise pairing. -/
+/-- The value of `AutomorphicForm.smoothPairing` at two forms is the integral of their pointwise pairing. -/
 lemma smoothPairing_apply
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
       B (V.weightRep κ.1 κ.2 γ v) (V.weightRep κ.1 κ.2 γ v') = B v v')
@@ -260,8 +273,8 @@ lemma smoothPairing_apply
       classIntegral V.Γf (stdLevel E n) fun g : Gf E n ↦ B (φ.val g) (φ'.val g) :=
   rfl
 
-/-- The pairing `New.smoothPairing` of forms of weight κ on the definite space V, by a form `B`
-invariant under `New.Space.weightRep`, is unchanged when both forms are translated on the right by
+/-- The pairing `AutomorphicForm.smoothPairing` of forms of weight κ on the definite space V, by a form `B`
+invariant under `UnitaryGroups.Space.weightRep`, is unchanged when both forms are translated on the right by
 the same finite adelic point `a`. -/
 lemma smoothPairing_formTranslation
     (hB : ∀ (γ : U V.J) (v v' : WeylIndex n κ.1 → ℂ),
@@ -275,14 +288,14 @@ lemma smoothPairing_formTranslation
 
 end SmoothFormPairing
 
-end New
+end AutomorphicForm
 
 /-!
 ## Harish-Chandra parameters, formal degrees and dimension
 
-Facts on `New.IsHCParam κ e l`: the vector `l` lists, at each place and in some order, twice the
+Facts on `DiscreteSeries.IsHCParam κ e l`: the vector `l` lists, at each place and in some order, twice the
 Harish-Chandra parameter `λ + ρ` of the weight `(κ, e)` of the compact group `U(n)`.
-`New.hcParameter` is that vector as a decreasing sequence, and `New.decreasingPosition` is the
+`MatrixAlgebra.hcParameter` is that vector as a decreasing sequence, and `MatrixAlgebra.decreasingPosition` is the
 position of an index in it.
 -/
 
@@ -290,7 +303,7 @@ section WeightParameter
 
 open MeasureTheory Complex ComplexConjugate Finset Fintype
 
-namespace New
+namespace AutomorphicForm
 
 variable {Φ n : Type} [Fintype Φ] [Fintype n]
   {κ : Φ → ℕ → ℕ} {e : Φ → ℤ} {N : ℕ} {l : Φ → HCParam (n := n) 1}
@@ -308,7 +321,7 @@ lemma isHCParam_hcParameter [DecidableEq Φ] (n : Type) [Fintype n] (κ : Φ →
   simp [IsHCParam, Function.Injective, hcParameter_strictAnti.injective.eq_iff, Fin.val_inj]
 
 /-- Let L be a sequence of integers with L(p) − L(p+1) = 2κ_w(p+1) + 2 whenever p + 1 < N. If L
-agrees with `New.hcParameter κ e N w` at one index q < N, then it agrees with it at every p < N.
+agrees with `MatrixAlgebra.hcParameter κ e N w` at one index q < N, then it agrees with it at every p < N.
 That sequence is the decreasing parameter for rank N, and it has these same steps. -/
 lemma hcParameter_eq_of_steps (w : Φ) (L : ℕ → ℤ)
     (h_step : ∀ p : ℕ, p + 1 < N → L p = L (p + 1) + 2 * κ w (p + 1) + 2) {q : ℕ} (hq : q < N)
@@ -332,8 +345,8 @@ lemma hcParameter_eq_of_steps (w : Φ) (L : ℕ → ℤ)
 
 variable [DecidableEq Φ]
 
-/-- Let each `l w` be injective, v⁺ = `New.highestVector`, ρ = `New.conjWeylRep` and
-⟨·,·⟩ = `New.gramForm`. If f(ρ(x) v⁺) ⟨v⁺, ρ(x⁻¹) u⟩ = 0 for all x in the compact group (`USign 1`
+/-- Let each `l w` be injective, v⁺ = `DiscreteSeries.highestVector`, ρ = `DiscreteSeries.conjWeylRep` and
+⟨·,·⟩ = `DiscreteSeries.gramForm`. If f(ρ(x) v⁺) ⟨v⁺, ρ(x⁻¹) u⟩ = 0 for all x in the compact group (`USign 1`
 at each place), then f(u) = 0. -/
 lemma apply_eq_zero_of_mul_gramForm_highestVector [DecidableEq n]
     (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ)
@@ -351,9 +364,9 @@ lemma apply_eq_zero_of_mul_gramForm_highestVector [DecidableEq n]
   exact (mul_eq_zero_iff_left (inv_ne_zero (Nat.cast_ne_zero.2 card_ne_zero))).1 h_schur.symm
 
 /-- Let each `l w` be injective, so that it orders the indices and gives the vector
-`v⁺ = New.highestVector κ l`. A vector `u` is zero if all its translates ρ(x)u are orthogonal to
-v⁺ for the form `New.gramForm`. Here x runs over the compact group (`USign 1` at each place) and
-ρ = `New.conjWeylRep` is its representation of weight (κ, e). -/
+`v⁺ = DiscreteSeries.highestVector κ l`. A vector `u` is zero if all its translates ρ(x)u are orthogonal to
+v⁺ for the form `DiscreteSeries.gramForm`. Here x runs over the compact group (`USign 1` at each place) and
+ρ = `DiscreteSeries.conjWeylRep` is its representation of weight (κ, e). -/
 lemma eq_zero_of_forall_gramForm_translate_eq_zero [DecidableEq n]
     (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ) (u : WeylIndex n κ → ℂ)
     (h_orth : ∀ x : Φ → USign 1, gramForm (highestVector κ l) (conjWeylRep κ e (s := 1) x u) = 0) :
@@ -361,17 +374,17 @@ lemma eq_zero_of_forall_gramForm_translate_eq_zero [DecidableEq n]
   funext i
   exact apply_eq_zero_of_mul_gramForm_highestVector hl e (LinearMap.proj i) u (by simp [h_orth])
 
-/-- Let each `l w` be injective, and let v⁺ = `New.highestVector κ l`. A linear form that kills all
+/-- Let each `l w` be injective, and let v⁺ = `DiscreteSeries.highestVector κ l`. A linear form that kills all
 translates ρ(x)v⁺ under the compact group (`USign 1` at each place, acting in weight (κ, e) by
-ρ = `New.conjWeylRep`) is zero. -/
+ρ = `DiscreteSeries.conjWeylRep`) is zero. -/
 lemma eq_zero_of_forall_map_translate_highestVector_eq_zero [DecidableEq n]
     (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ)
     (hf : ∀ x : Φ → USign 1, f (conjWeylRep κ e (s := 1) x (highestVector κ l)) = 0) :
     f = 0 := by
   exact LinearMap.ext fun u ↦ apply_eq_zero_of_mul_gramForm_highestVector hl e f u (by simp [hf])
 
-/-- Let each `l w` be injective, and let v⁺ = `New.highestVector κ l`. The translates ρ(x)v⁺ under
-the compact group (`USign 1` at each place, acting in weight (κ, e) by ρ = `New.conjWeylRep`) span
+/-- Let each `l w` be injective, and let v⁺ = `DiscreteSeries.highestVector κ l`. The translates ρ(x)v⁺ under
+the compact group (`USign 1` at each place, acting in weight (κ, e) by ρ = `DiscreteSeries.conjWeylRep`) span
 the space of coordinate vectors. -/
 lemma span_translate_highestVector_eq_top [DecidableEq n]
     (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ) :
@@ -383,9 +396,9 @@ lemma span_translate_highestVector_eq_top [DecidableEq n]
   exact hf_ne <| eq_zero_of_forall_map_translate_highestVector_eq_zero hl e f
     fun x ↦ hf_ker (Submodule.subset_span ⟨x, rfl⟩)
 
-/-- Let each `l w` be injective, and let v⁺ = `New.highestVector κ l`. The linear forms
-u ↦ ⟨v⁺, ρ(x)u⟩ span the dual space. Here ⟨·,·⟩ = `New.gramForm`, and x runs over the compact
-group (`USign 1` at each place), acting in weight (κ, e) by ρ = `New.conjWeylRep`. -/
+/-- Let each `l w` be injective, and let v⁺ = `DiscreteSeries.highestVector κ l`. The linear forms
+u ↦ ⟨v⁺, ρ(x)u⟩ span the dual space. Here ⟨·,·⟩ = `DiscreteSeries.gramForm`, and x runs over the compact
+group (`USign 1` at each place), acting in weight (κ, e) by ρ = `DiscreteSeries.conjWeylRep`. -/
 lemma span_gramForm_highestVector_comp_eq_top [DecidableEq n]
     (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ) :
     Submodule.span ℂ (Set.range fun x : Φ → USign (1 : n → ℤˣ) ↦
@@ -398,8 +411,8 @@ lemma span_gramForm_highestVector_comp_eq_top [DecidableEq n]
   simp [eq_zero_of_forall_gramForm_translate_eq_zero hl e u h_orth]
 
 /-- Let each `l w` be injective. For any determinant twist `e`, the highest vector
-v⁺ = `New.highestVector κ l` and its dual ⟨v⁺, ·⟩ for `New.gramForm` are cyclic under the compact
-group (`USign 1` at each place, acting by ρ = `New.conjWeylRep`): the vectors ρ(x)v⁺ span the
+v⁺ = `DiscreteSeries.highestVector κ l` and its dual ⟨v⁺, ·⟩ for `DiscreteSeries.gramForm` are cyclic under the compact
+group (`USign 1` at each place, acting by ρ = `DiscreteSeries.conjWeylRep`): the vectors ρ(x)v⁺ span the
 representation, and the linear forms u ↦ ⟨v⁺, ρ(x)u⟩ span its dual. Both facts are consequences of
 the irreducibility of the Schur module. -/
 lemma highestVector_cyclic [DecidableEq n] (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ) :
@@ -442,19 +455,21 @@ lemma decreasingPosition_lt_card_of_lt {a : n → ℤ} {i : n} {x : ℤ} (hx : x
   refine card_lt_card ((Finset.ssubset_iff_of_subset ?_).2 ⟨i, by simp [hx], by simp⟩)
   exact monotone_filter_right _ fun k _ hk ↦ hx.trans hk
 
-/-! ### Consequences of `New.IsHCParam` -/
+/-! ### Consequences of `DiscreteSeries.IsHCParam` -/
 
 section
 
 omit [DecidableEq Φ]
 
-lemma IsHCParam.injective (h : IsHCParam κ e l) (w : Φ) : (l w).Injective := (h w).1
+open DiscreteSeries.IsHCParam in
+lemma _root_.DiscreteSeries.IsHCParam.injective (h : IsHCParam κ e l) (w : Φ) : (l w).Injective := (h w).1
 
+open DiscreteSeries.IsHCParam in
 /-- Here `hcParameter κ e N w p` = 2μ_p + N − 1 − 2p is entry p of twice μ + ρ in rank N, for the
 highest weight μ_p = e_w + Σ_{p<h<N} κ_w(h) at the place `w`. If `l` lists twice the Harish-Chandra
 parameter of `(κ, e)` in some order, then `l w i` is the entry of `hcParameter` at the position of
 `i` in the decreasing order of `l w`, that is, the number of `j` with `l w i < l w j`. -/
-lemma IsHCParam.eq_hcParameter (h : IsHCParam κ e l) (w : Φ) (i : n) :
+lemma _root_.DiscreteSeries.IsHCParam.eq_hcParameter (h : IsHCParam κ e l) (w : Φ) (i : n) :
     l w i = hcParameter κ e (Fintype.card n) w (decreasingPosition (l w) i) := by
   -- Write `l w j` as entry `v j` of the strictly decreasing sequence `hcParameter`. Then `v` is a
   -- bijection onto `Fin (card n)` that reverses the order, so `v i` is the position
@@ -468,20 +483,22 @@ lemma IsHCParam.eq_hcParameter (h : IsHCParam κ e l) (w : Φ) (i : n) :
     exact card_bijective v hv_bij (by simp [hv, hcParameter_strictAnti.lt_iff_gt])
   rw [h_position, hv]
 
+open DiscreteSeries.IsHCParam in
 /-- With an enumeration of the indices, evaluate the parameter entry at a specified position. -/
-lemma IsHCParam.decreasingPositionIndex_spec (h : IsHCParam κ e l) (w : Φ)
+lemma _root_.DiscreteSeries.IsHCParam.decreasingPositionIndex_spec (h : IsHCParam κ e l) (w : Φ)
     (order : Fin (Fintype.card n) ≃ n) (q : Fin (Fintype.card n)) :
     let i := decreasingPositionIndex (h.injective w) order q
     decreasingPosition (l w) i = q.val ∧
       l w i = hcParameter κ e (Fintype.card n) w q.val ∧
       ∀ x : ℤ, x < l w i → q.val < #{k : n | x < l w k} := by
   let i := decreasingPositionIndex (h.injective w) order q
-  have hi : decreasingPosition (l w) i = q.val := New.decreasingPositionIndex_spec _ _ _
+  have hi : decreasingPosition (l w) i = q.val := AutomorphicForm.decreasingPositionIndex_spec _ _ _
   exact ⟨hi, (h.eq_hcParameter w i).trans (congrArg _ hi), fun x hx ↦
     hi ▸ decreasingPosition_lt_card_of_lt hx⟩
 
+open DiscreteSeries.IsHCParam in
 /-- The entries of `l w` are the first `card n` entries of the decreasing parameter. -/
-lemma IsHCParam.image_eq (h : IsHCParam κ e l) (w : Φ) :
+lemma _root_.DiscreteSeries.IsHCParam.image_eq (h : IsHCParam κ e l) (w : Φ) :
     univ.image (l w) = (range (Fintype.card n)).image (hcParameter κ e (Fintype.card n) w) := by
   ext y
   simp only [mem_image, mem_univ, true_and, mem_range]
@@ -489,21 +506,23 @@ lemma IsHCParam.image_eq (h : IsHCParam κ e l) (w : Φ) :
   obtain ⟨i, hi⟩ := exists_decreasingPosition_eq_of_injective (h.injective w) hp
   exact ⟨i, (h.eq_hcParameter w i).trans ((congrArg _ hi).trans hy)⟩
 
+open DiscreteSeries.IsHCParam in
 /-- For a parameter `l` of `(κ, e)` and every natural number `c`, the vector `l w` satisfies
-`New.HCParam.HasGap c`: its entries are distinct and of the parity of `card n - 1`, and the gap
+`DiscreteSeries.HCParam.HasGap c`: its entries are distinct and of the parity of `card n - 1`, and the gap
 condition is empty as all signs are `1`. -/
-lemma IsHCParam.hasGap (h : IsHCParam κ e l) (w : Φ) (c : ℕ) : (l w).HasGap c where
+lemma _root_.DiscreteSeries.IsHCParam.hasGap (h : IsHCParam κ e l) (w : Φ) (c : ℕ) : (l w).HasGap c where
   injective := h.injective w
   parity i := by grind [h.eq_hcParameter, hcParameter]
   gap _ _ := nofun
 
+open DiscreteSeries.IsHCParam in
 /-- Let `κ` give column multiplicities at each place w (κ_w(h) columns of height h) and let `e` give
 an integer e_w at each w, and suppose l is twice the Harish-Chandra parameter of the weight (κ, e).
-Then for signs all 1, the entry at i of `New.HCParam.lowestKType` of l_w equals e_w + Σ_{p<h<|n|}
-κ_w(h), where p is the number of j with l_w(j) > l_w(i). Here `New.HCParam.lowestKType` is the
-highest weight of the lowest K-type, with K = U(n). The sum is `New.diagramWeight` at (w, p), with
+Then for signs all 1, the entry at i of `DiscreteSeries.HCParam.lowestKType` of l_w equals e_w + Σ_{p<h<|n|}
+κ_w(h), where p is the number of j with l_w(j) > l_w(i). Here `DiscreteSeries.HCParam.lowestKType` is the
+highest weight of the lowest K-type, with K = U(n). The sum is `MatrixAlgebra.diagramWeight` at (w, p), with
 `rankAt` giving the rank |n| at every place. -/
-lemma IsHCParam.lowestKType_eq (h : IsHCParam κ e l) (w : Φ) (i : n) :
+lemma _root_.DiscreteSeries.IsHCParam.lowestKType_eq (h : IsHCParam κ e l) (w : Φ) (i : n) :
     (l w).lowestKType i =
       e w + diagramWeight (rankAt fun _ : Φ ↦ n) κ (w, decreasingPosition (l w) i) := by
   -- With `p = decreasingPosition (l w) i` we have `2ρ_i = card n - 1 - 2 * p` and
@@ -519,14 +538,15 @@ end
 
 variable [DecidableEq n]
 
+open DiscreteSeries.IsHCParam in
 /-- Let `κ` give column multiplicities at each place w (κ_w(h) columns of height h) and let `e` give
 an integer e_w at each w; together (κ, e) is the weight whose entry at position p of place w is
 e_w + Σ_{p<h<|n|} κ_w(h). Suppose l is twice the Harish-Chandra parameter of (κ, e)
-(`New.IsHCParam`), and take x in the product over w of U(n) = U(diag 1). Then the matrix coefficient
-⟨v⁺, ρ(x)v⁺⟩ at the highest vector v⁺ = `New.highestVector` is ∏_w conj ψ_{l_w}(x_w), where
-ρ = `New.conjWeylRep` is the representation on coordinate vectors of weight (κ, e),
-ψ = `New.HCParam.dsCoeff` and ⟨·,·⟩ = `New.gramForm`. -/
-lemma IsHCParam.gramForm_conjWeylRep_eq_dsCoeff (h : IsHCParam κ e l) (x : Φ → USign 1) :
+(`DiscreteSeries.IsHCParam`), and take x in the product over w of U(n) = U(diag 1). Then the matrix coefficient
+⟨v⁺, ρ(x)v⁺⟩ at the highest vector v⁺ = `DiscreteSeries.highestVector` is ∏_w conj ψ_{l_w}(x_w), where
+ρ = `DiscreteSeries.conjWeylRep` is the representation on coordinate vectors of weight (κ, e),
+ψ = `DiscreteSeries.HCParam.dsCoeff` and ⟨·,·⟩ = `DiscreteSeries.gramForm`. -/
+lemma _root_.DiscreteSeries.IsHCParam.gramForm_conjWeylRep_eq_dsCoeff (h : IsHCParam κ e l) (x : Φ → USign 1) :
     gramForm (highestVector κ l) (conjWeylRep κ e (s := 1) x (highestVector κ l)) =
       ∏ w : Φ, conj ((l w).dsCoeff (x w)) := by
   -- `f w` orders the indices by decreasing `l w`, and `y` is the entrywise conjugate of `x`.
@@ -550,14 +570,15 @@ lemma IsHCParam.gramForm_conjWeylRep_eq_dsCoeff (h : IsHCParam κ e l) (x : Φ �
   simp only [h_psi, highestVector, hf]
   exact weylRep_coeff_eq_prod_weightMinors (n := fun _ : Φ ↦ n) f y
 
+open DiscreteSeries.IsHCParam in
 /-- If l is twice the Harish-Chandra parameter of (κ, e), the product over w of the formal degrees
-`New.HCParam.formalDegree` of l_w for the compact group U(n) equals the dimension of the
-representation of weight (κ, e), the number of elements of its basis `New.WeylIndex`. The formal
-degree is the reciprocal of the mean of the squared modulus of `New.HCParam.dsCoeff`.
+`DiscreteSeries.HCParam.formalDegree` of l_w for the compact group U(n) equals the dimension of the
+representation of weight (κ, e), the number of elements of its basis `SchurModule.WeylIndex`. The formal
+degree is the reciprocal of the mean of the squared modulus of `DiscreteSeries.HCParam.dsCoeff`.
 
 This is a case of the Schur orthogonality relations, for one matrix coefficient of the
 representation of weight (κ, e) of a product of compact groups U(n). -/
-lemma IsHCParam.prod_formalDegree (h : IsHCParam κ e l) :
+lemma _root_.DiscreteSeries.IsHCParam.prod_formalDegree (h : IsHCParam κ e l) :
     ∏ w : Φ, (l w).formalDegree = Fintype.card (WeylIndex n κ) := by
   -- Schur orthogonality at the highest vector, a unit vector: the mean of the squared modulus of
   -- its matrix coefficient is the reciprocal of the dimension. The coefficient is the conjugate of
@@ -583,7 +604,7 @@ lemma IsHCParam.prod_formalDegree (h : IsHCParam κ e l) :
   refine inv_injective (ofReal_injective ?_)
   simpa [← prod_inv_distrib] using h_split.trans h_mean
 
-end New
+end AutomorphicForm
 
 end WeightParameter
 

@@ -17,15 +17,22 @@ Source: undetermined. General facts on bases of column lattices of integral matr
 adeles; no reference is recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.IsValuationPair
+end MatrixAlgebra.IsValuationPair
+namespace PoincareMap.Filling
+end PoincareMap.Filling
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap
 namespace Filling
-open New.Filling
+open MatrixAlgebra.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Module ENNReal
 
@@ -139,9 +146,10 @@ lemma squareColLatticeMatrix_spec [DecidableEq m] [DecidableEq n]
   · rw [← hY]
     exact colLattice_mul_le D fun i j ↦ hV_inv_int (.inl i) (.inr j)
 
+open MatrixAlgebra.IsValuationPair in
 /-- If `R` is a valuation pair, that is, any `a`, `b` in `A` are `R`-multiples of `(1 - e) a + e b`
 for some idempotent `e` of `R`, then every finitely generated ideal of `R` is principal. -/
-lemma _root_.New.IsValuationPair.isBezout (hR : IsValuationPair R) : IsBezout R := by
+lemma _root_.MatrixAlgebra.IsValuationPair.isBezout (hR : IsValuationPair R) : IsBezout R := by
   refine IsBezout.iff_span_pair_isPrincipal.2 fun a b ↦ ?_
   -- `a` and `b` are multiples of `a - e * (a - b)`, which lies in the ideal they generate
   obtain ⟨e, -, h_le⟩ : ∃ e : R, e.val * e = e ∧

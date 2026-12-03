@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Speed
 
 /-! # Entries of centred blocks -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace SchurModule
 
 open Finset
 
@@ -28,4 +30,4 @@ lemma sum_twiceBlockEntry (n : ℕ) : ∑ p ∈ range n, twiceBlockEntry n p = 0
   simp only [twiceBlockEntry, sum_sub_distrib, sum_const, card_range, ← mul_sum, nsmul_eq_mul]
   linarith
 
-end New
+end SchurModule

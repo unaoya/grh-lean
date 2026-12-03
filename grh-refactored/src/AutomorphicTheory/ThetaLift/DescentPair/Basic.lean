@@ -14,6 +14,8 @@ U(1)(𝔸). The forms on V carry the action of the residue groups at the chosen 
 operators at split places away from the level.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -22,14 +24,14 @@ open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 /-!
 ## Descent pairs, their level and their lifts
 
-Block 0 is the image of the embedding r ↪ n, block 1 the rest (`New.rangeParabolic`).
+Block 0 is the image of the embedding r ↪ n, block 1 the rest (`MatrixAlgebra.rangeParabolic`).
 
-* `New.DescentPair.HasLiftHeckePolynomial`: a form on V has the Hecke polynomials of a lift of a
+* `ThetaLift.DescentPair.HasLiftHeckePolynomial`: a form on V has the Hecke polynomials of a lift of a
   given eigensystem.
 -/
 
@@ -48,11 +50,11 @@ vectors, an embedding of indices into n > r, column multiplicities k⁺ and k⁻
 structure DescentPair extends LevelPlaces E where
   /-- The signs of the basis vectors of `W` at the infinite places. -/
   signs : r → ℤˣ
-  /-- The hermitian space `W` of rank `r` with the given signs, as a `New.Space`. -/
+  /-- The hermitian space `W` of rank `r` with the given signs, as a `UnitaryGroups.Space`. -/
   W : Space E r signs
   /-- The embedding of the index set of the basis of `W` in that of `V = I_n`. -/
   incl : r ↪ n
-  /-- An index for each basis vector of `W`; under `New.DescentPair.FitsParams` it numbers the
+  /-- An index for each basis vector of `W`; under `ThetaLift.DescentPair.FitsParams` it numbers the
   vectors within each sign. -/
   numbering : r → ℕ
   /-- k⁺: the number of columns of height `i` of the partition at `τ` for the sign `1`, as a
@@ -104,9 +106,9 @@ abbrev columnCount : InfinitePlace E → ℕ → ℕ := mixedWeight n O.colsPlus
 the highest weight of the forms on V. -/
 abbrev detExp (τ : InfinitePlace E) : ℤ := -((∑ i ∈ Finset.Ico 1 (card n), O.colsMinus τ i :) : ℤ)
 
-/-- The character of `New.descentResidueLevel` sending g to ∏_{w ∈ Q} ψ_w⁻¹(det g_{w,00}). Here
+/-- The character of `ThetaLift.descentResidueLevel` sending g to ∏_{w ∈ Q} ψ_w⁻¹(det g_{w,00}). Here
 g_{w,00} is the diagonal block of the component of g at w on the basis vectors indexed by `incl`
-(block 0 of `New.rangeParabolic`). It is multiplicative because these components are block
+(block 0 of `MatrixAlgebra.rangeParabolic`). It is multiplicative because these components are block
 triangular. -/
 def residueLevelChar : descentResidueLevel O.toLevelPlaces O.incl →* ℂ where
   toFun g := ∏ i : O.TwistIndex,
@@ -127,8 +129,8 @@ lemma residueLevelChar_apply (g : descentResidueLevel O.toLevelPlaces O.incl) :
       O.tamePart⁻¹ (O.placeAt (inr i)) ((g.val (Sum.inr i)).val.submatrix O.incl O.incl).det := rfl
 
 omit [WeilData E] in
-/-- The character `New.DescentPair.residueLevelChar` is invariant under conjugation by the image of
-`New.firstBlockHom`, as it only reads the components at the places of Q. -/
+/-- The character `ThetaLift.DescentPair.residueLevelChar` is invariant under conjugation by the image of
+`ThetaLift.firstBlockHom`, as it only reads the components at the places of Q. -/
 lemma residueLevelChar_firstBlockHom_conj (s : O.ChosenGL r)
     (x : descentResidueLevel O.toLevelPlaces O.incl) :
     O.residueLevelChar
@@ -137,8 +139,8 @@ lemma residueLevelChar_firstBlockHom_conj (s : O.ChosenGL r)
       O.residueLevelChar x := by
   simp only [residueLevelChar_apply, firstBlockHom_conj_apply_inr]
 
-/-- The character of `New.DescentPair.levelGroup` obtained by reduction modulo the places of M and Q
-followed by `New.DescentPair.residueLevelChar`. -/
+/-- The character of `ThetaLift.DescentPair.levelGroup` obtained by reduction modulo the places of M and Q
+followed by `ThetaLift.DescentPair.residueLevelChar`. -/
 abbrev levelChar : levelOf O.placeAt (descentResidueLevel O.toLevelPlaces O.incl) →* ℂ :=
   O.residueLevelChar.comp (levelOf.reduction O.placeAt (descentResidueLevel O.toLevelPlaces O.incl))
 
@@ -154,7 +156,7 @@ abbrev FormV : Type := O.LevelForm (descentResidueLevel O.toLevelPlaces O.incl) 
   O.columnCount O.detExp
 
 /-- The representation of ∏_{w∈M} GL_r(k_w) on the vectors of π on which
-`New.DescentPair.levelGroup` acts by `New.DescentPair.levelChar`. An element g acts by ∏_w ψ_w(det
+`ThetaLift.DescentPair.levelGroup` acts by `ThetaLift.DescentPair.levelChar`. An element g acts by ∏_w ψ_w(det
 g_w) times π of a lift of the family equal to diag(g_w, 1) at M and to 1 at Q. -/
 def chosenGLRep {W : Type*} [AddCommGroup W] [Module ℂ W] (π : Representation ℂ (Gf E n) W) :
     Representation ℂ (O.ChosenGL r)
@@ -167,8 +169,8 @@ def chosenGLRep {W : Type*} [AddCommGroup W] [Module ℂ W] (π : Representation
   map_one' := by simp
   map_mul' := by simp [← smul_mul_smul, Finset.prod_mul_distrib]
 
-/-- The representation `New.DescentPair.chosenGLRep` on right translation of algebraic forms
-(`New.algFormRep`): the action of ∏_M GL_r(k_w) on the forms on V. -/
+/-- The representation `ThetaLift.DescentPair.chosenGLRep` on right translation of algebraic forms
+(`AutomorphicForm.algFormRep`): the action of ∏_M GL_r(k_w) on the forms on V. -/
 def formAction : Representation ℂ (O.ChosenGL r) O.FormV :=
   O.chosenGLRep (algFormRep O.columnCount O.detExp)
 
@@ -181,11 +183,11 @@ abbrev charW : AutChar E := upsilonU1 ^ Exchange.negCount O.signs
 
 /-- The character ν_V = μ·υ^{⌊n/2⌋} of U(1)(𝔸) attached to V, for μ the character of the descent
 pair, υ that of the Weil data and n the rank of V. For even n it belongs to the splitting character
-of V that is the base change of μ (`New.Exchange.spaceChar_rankTwist`). -/
+of V that is the base change of μ (`Weil.Exchange.spaceChar_rankTwist`). -/
 abbrev charV : AutChar E := rankTwist O.u1Char n
 
 /-- The theta kernel of the pair (W, I_n) of the descent pair, with the characters
-`New.DescentPair.charW` and `New.DescentPair.charV`. -/
+`ThetaLift.DescentPair.charW` and `ThetaLift.DescentPair.charV`. -/
 abbrev pairThetaKernel : ThetaKernel (𝒮 (O.W.hom (stdSpace E n))) O.W (stdSpace E n) :=
   pairThetaKer O.W (stdSpace E n) O.charW O.charV
 
@@ -205,7 +207,7 @@ def heckePolyOnForms {w : FinPlace E} (hw : star w ≠ w) (hS : w ∉ O.places.c
 omit [WeilData E] in
 /-- Let w be split with w, w̄ off M and Q. If a form y on V, viewed as a function on the finite
 points, is spherical at w and the Hecke polynomial at each T acts on it by p(T)
-(`New.HasHeckePolynomial`), then `New.DescentPair.heckePolyOnForms` at X sends y to p(X) • y. -/
+(`AutomorphicForm.HasHeckePolynomial`), then `ThetaLift.DescentPair.heckePolyOnForms` at X sends y to p(X) • y. -/
 lemma heckePolyOnForms_eq_smul {w : FinPlace E} (hw : star w ≠ w)
     (hS : w ∉ O.places.conjClosure) {y : O.FormV} {p : ℂ → ℂ}
     (hy : HasHeckePolynomial (rightRegular ℂ (Gf E n) (WeylIndex n O.columnCount → ℂ)) hw p
@@ -227,7 +229,7 @@ def liftHeckeRoot (w : FinPlace E) : ℂ := (O.charW.frobValue r w * w.q ^ (O.ra
 
 /-- At each split w with w, w̄ off M and Q, y is spherical with Hecke polynomial
 ∏_{l<n−r} (1 − q^l νT) · H_{z(w)}(q^{n−r} νT/ν'). Here q is the norm of w, H_{z(w)} is the rank r
-polynomial `New.heckePolyEval` with eigenvalues z(w), and ν, ν' are the `New.AutChar.frobValue` of
+polynomial `AutomorphicForm.heckePolyEval` with eigenvalues z(w), and ν, ν' are the `ClassField.AutChar.frobValue` of
 the characters `O.charW`, `O.charV` in ranks r, n. -/
 def HasLiftHeckePolynomial (y : O.FormV) (z : FinPlace E → ℕ → ℂ) : Prop :=
   ∀ (w : FinPlace E) (hw : star w ≠ w), w ∉ O.places.conjClosure →
@@ -241,6 +243,6 @@ end DescentPair
 
 end DescentPair
 
-end New
+end ThetaLift
 
 end

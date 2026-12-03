@@ -36,6 +36,8 @@ public import New.ThetaLift.LowerRow.RowChain -- shake: keep
 The local coefficient bounds control their product at the infinite places.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -50,6 +52,7 @@ open New MeasureTheory Matrix Finset Fintype Norms.L2Operator ComplexConjugate S
 variable {P : Parameters} {D : Data P} (n : Type) [Fintype n] [DecidableEq n] [Nonempty n]
   {s : n → ℤˣ} {V : Space D.E n s} (A : ℕ) {L N : ℕ}
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- A Lipschitz bound under left translation for the product over the infinite places `w` of the
 conjugate matrix coefficients `(l w).dsCoeff`. The parameters `l w` are integer vectors with entries
 bounded by `L` and large gaps: entries of `l w / 2` with different signs differ by at least
@@ -93,6 +96,7 @@ lemma New.Exchange.norm_prod_conj_dsCoeff_inv_mul_sub_le {β δ : ℝ}
       grw [norm_le_one, norm_le_one, max_self, hfβ, sub_le]
     _ = β * (β * δ) := by simp [prodMap]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The type kernel is the product of the formal degrees times the product of the conjugate
 matrix coefficients with both translating points equal to the identity. -/
 lemma New.Exchange.typeKernel_eq_formalDegreeProduct_mul {E n : Type} [Field E] [CMType E]
@@ -105,6 +109,7 @@ lemma New.Exchange.typeKernel_eq_formalDegreeProduct_mul {E n : Type} [Field E] 
 
 variable {n A} {β m : ℝ}
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The size conditions of the vanishing criterion for a space of rank `card n` over the field `D.E`
 of the data `D`. The exponent `A` dominates the rank, the exponent `N` of a lower bound
 `v * β ^ (-N)`, with `v` a volume, for local pairings of matrix coefficients, and the real
@@ -141,10 +146,12 @@ section
 
 omit [DecidableEq n]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 lemma New.Exchange.HasDeepLevelSizes.sixteen_le
     (h_size : Exchange.HasDeepLevelSizes D n A L N β m) : 16 ≤ β :=
   h_size.rank_pow_le.trans' (mod_cast by lia)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The size conditions for the deep level force the constant `β` to be at most the radius `m`,
 which is at least a power of `β`. -/
 lemma New.Exchange.HasDeepLevelSizes.beta_le_m (h_size : Exchange.HasDeepLevelSizes D n A L N β m) :
@@ -153,6 +160,7 @@ lemma New.Exchange.HasDeepLevelSizes.beta_le_m (h_size : Exchange.HasDeepLevelSi
   have hA : N < A := h_size.exponent_lt
   exact (le_self_pow₀ one_le (by lia)).trans h_size.pow_le
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The comparison of constants behind `integral_typeKernelMajorant_le`. Of the size conditions for
 the deep level it uses `8 (card n + 1)² < A`, `N < A`, `2000 (card n + L + 1)⁶ ≤ β` and
 `β ^ (20 A (D.f + 1)) ≤ m`. The left side is the `D.f`-th power of the local integral bound
@@ -179,6 +187,7 @@ lemma New.Exchange.HasDeepLevelSizes.pow_places_le_div
 
 end
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Under the size conditions `HasDeepLevelSizes`, `D.M * κ²` is at most `β ≤ m`. Here
 `κ = cuspConst D.E n D.cyclotomicConductor` is the constant of the cusp estimate
 `IsForm.norm_le_of_firstMinimum_lt`. So where `V.firstMinimum` is at least the threshold
@@ -202,6 +211,7 @@ lemma New.Exchange.HasDeepLevelSizes.sq_le_pow_mul_firstMinimum
 
 end Sizes
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The function `u ↦ ∏_w deg(l w) (2 / ‖u w‖) ^ (2 A)` on the real points, with `deg` the formal
 degree. It is a majorant of `‖typeKernel l s‖` that keeps half of its decay when the parameters
 `l w` have large gaps for `4 A`. -/
@@ -210,6 +220,7 @@ noncomputable def New.Exchange.typeKernelMajorant (l : NumberField.InfinitePlace
   ∏ w : NumberField.InfinitePlace D.E, (l w).formalDegree * (2 / ‖(u w).val.val‖) ^ (2 * A)
 
 -- Keeps definitional checks from unfolding the finite sums.
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Let the parameters `l w` have large gaps for `4 A` and entries bounded by `L`. Then
 `typeKernelMajorant l A`, the product over the infinite places `w` of the formal degree of `l w`
 times `(2 / ‖u w‖) ^ (2 A)`, is integrable over the real points `u`. Under the size conditions for
@@ -237,6 +248,7 @@ lemma New.Exchange.integral_typeKernelMajorant_le {l : NumberField.InfinitePlace
       fun w _ ↦ (tail w).right).trans_eq (by rw [prod_const, card_univ])
     _ ≤ m / (16 * β) / (β ^ N * (2 * β) ^ (3 * A)) ^ D.f := h_size.pow_places_le_div
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The kernel `typeKernel l s` varies slowly. Let the parameters `l w` have large gaps for `4 A`
 and entries bounded by `L`, and assume the size conditions `HasDeepLevelSizes D n A L N β m`: `β`
 dominates the constants and `m` is at least a large power of `β`. For a real point `u` within

@@ -13,11 +13,13 @@ unity makes their product real. The resulting generator times `√-d` is a
 purely imaginary generator of the different over `ℚ`.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 /-!
 ## The different of E and an imaginary generator
@@ -400,6 +402,6 @@ lemma infinitePlace_apply_deltaE (v : P.Φ s) :
 
 end Different
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end

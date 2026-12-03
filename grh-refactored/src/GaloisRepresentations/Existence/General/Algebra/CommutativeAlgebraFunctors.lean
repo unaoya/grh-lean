@@ -4,11 +4,13 @@ public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructio
 
 /-! # Underlying modules and scalar extension of commutative algebra functors -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory Functor CommAlgCat TensorProduct
 
@@ -25,6 +27,6 @@ def algBaseChange : CommAlg S ⥤ CommAlg T where
   obj A := CommAlgCat.of T (T ⊗[S] A)
   map f := CommAlgCat.ofHom (Algebra.TensorProduct.lTensor T f.1)
 
-end New.Variety
+end Existence.Variety
 
 end

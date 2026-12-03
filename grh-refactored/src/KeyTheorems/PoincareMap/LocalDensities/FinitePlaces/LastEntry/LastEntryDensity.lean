@@ -48,14 +48,16 @@ Notions from other files:
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure Set ENNReal SemilocalField FloorGroups InnerProductSpace
   ComplexOrder Function PlaceData Filter Finset

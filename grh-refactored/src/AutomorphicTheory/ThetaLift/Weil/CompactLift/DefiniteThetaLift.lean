@@ -8,36 +8,36 @@ public import AutomorphicTheory.ThetaLift.Weil.Lift
 /-!
 # Theta lifts between definite unitary groups and algebraic lifts by jets
 
-This file studies the theta correspondence from the definite space `I_n` to `I_n'` (`New.stdSpace`),
-for a weight that goes up from rank `n` to the larger rank `n'` (`New.IsLiftWeight`). There are two
+This file studies the theta correspondence from the definite space `I_n` to `I_n'` (`UnitaryGroups.stdSpace`),
+for a weight that goes up from rank `n` to the larger rank `n'` (`ThetaLift.IsLiftWeight`). There are two
 lifts between these groups. The theta lift is an integral of a theta kernel over `[U(n)]`, and the
-algebraic lift is a class sum with the matrix of jets `New.thetaKernel`.
+algebraic lift is a class sum with the matrix of jets `ThetaLift.thetaKernel`.
 
 ## Main definitions and results
 
-* `New.IsHCParam.paramsCorrespond_iff`: the parameter `l` of the weight in rank `n` corresponds to
-  `l'` (`New.ParamsCorrespond`) exactly when `l'` is the parameter of the weight `(κ, ea)` in rank
+* `DiscreteSeries.IsHCParam.paramsCorrespond_iff`: the parameter `l` of the weight in rank `n` corresponds to
+  `l'` (`ThetaLift.ParamsCorrespond`) exactly when `l'` is the parameter of the weight `(κ, ea)` in rank
   `n'`, with the same columns `κ`.
-* `New.lift_ofAlgForm_eq_smul`: the analytic theta lift `New.Space.lift` with the joint
-  harmonic `New.jointHarmonic` as real datum is a constant (possibly zero), divided by the index of
-  the level, times the lift `New.Kernel.lift` of algebraic forms by `New.thetaKernel`.
-* `New.isThetaLift_thetaKernel`: the lifts of the kernels of jets are theta lifts in the sense of
-  `New.Space.IsThetaLift`.
+* `ThetaLift.lift_ofAlgForm_eq_smul`: the analytic theta lift `UnitaryGroups.Space.lift` with the joint
+  harmonic `ThetaLift.jointHarmonic` as real datum is a constant (possibly zero), divided by the index of
+  the level, times the lift `ThetaLift.Kernel.lift` of algebraic forms by `ThetaLift.thetaKernel`.
+* `ThetaLift.isThetaLift_thetaKernel`: the lifts of the kernels of jets are theta lifts in the sense of
+  `UnitaryGroups.Space.IsThetaLift`.
 
 Notions from other files:
-* `New.IsLiftWeight`: `n < n'`, no column of `κ` has height strictly between the two ranks, and the
+* `ThetaLift.IsLiftWeight`: `n < n'`, no column of `κ` has height strictly between the two ranks, and the
   exponent in rank `n` is `eb` plus the number `κ w (card n)` of columns of height `n`.
-* `New.thetaKernel`: the kernel whose matrix at a finite datum is made of the Taylor coefficients
+* `ThetaLift.thetaKernel`: the kernel whose matrix at a finite datum is made of the Taylor coefficients
   (jets) of its theta series, paired with Schur polynomials.
-* `New.IsHCParam`: `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some
+* `DiscreteSeries.IsHCParam`: `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some
   order: at each place `w` the numbers `l w i` are distinct, and each of them is
   `hcParameter κ e (card n) w p` for some position `p < card n`.
-* `New.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
+* `UnitaryGroups.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
 
 ## Relation to the literature
 
 Known result: Theta lift for a definite unitary pair as a class sum on algebraic modular forms. The
-pair is U(n)×U(n′) over a CM field with `New.WeilData`, n < n′, and the kernel is the matrix of
+pair is U(n)×U(n′) over a CM field with `Weil.WeilData`, n < n′, and the kernel is the matrix of
 Taylor coefficients of the theta function against Schur polynomials. The constant is left
 unspecified. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (1999); Kashiwara–Vergne
 1978; R. Howe, Transcending classical invariant theory, JAMS 2 (1989).
@@ -45,21 +45,23 @@ unspecified. Source: B. Gross, Algebraic modular forms, Israel J. Math. 113 (199
 
 /-! ## The harmonic theta lift of definite spaces as a multiple of the algebraic lift -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
 
 section DefiniteLift
 
-open NumberField Matrix Finset MvPolynomial Fintype New.Space
+open NumberField Matrix Finset MvPolynomial Fintype UnitaryGroups.Space
 
 variable {E n n' : Type} [Field E] [NumberField E] [Fintype n] [Fintype n']
   {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
   {ea eb ec : InfinitePlace E → ℤ}
 
 /-- The image of `l w` under a map `f`, for `l` twice the Harish-Chandra parameter of `(κ, ec)`
-(`New.IsHCParam`), is the image of the first `card n` values of `hcParameter`. -/
-lemma New.IsHCParam.image_comp_eq (h : IsHCParam κ ec l) (w : InfinitePlace E) (f : ℤ → ℤ) :
+(`DiscreteSeries.IsHCParam`), is the image of the first `card n` values of `hcParameter`. -/
+lemma DiscreteSeries.IsHCParam.image_comp_eq (h : IsHCParam κ ec l) (w : InfinitePlace E) (f : ℤ → ℤ) :
     univ.image (fun i : n ↦ f (l w i)) =
       (range (card n)).image (fun p : ℕ ↦ f (hcParameter κ ec (card n) w p)) := by
   classical
@@ -67,14 +69,14 @@ lemma New.IsHCParam.image_comp_eq (h : IsHCParam κ ec l) (w : InfinitePlace E) 
 
 /-- Theta correspondence of definite spaces of ranks `n < n'`. Let `E` be a number field, let
 `κ τ h` be the number of columns of height `h` at the infinite place `τ`, and let the weight
-`(κ, ec)` go up from rank `n` to rank `n'` along `eb` (`New.IsLiftWeight`): `card n < card n'`, no
+`(κ, ec)` go up from rank `n` to rank `n'` along `eb` (`ThetaLift.IsLiftWeight`): `card n < card n'`, no
 column has height strictly between `card n` and `card n'`, and `ec τ = eb τ + κ τ (card n)`. Let `l`
 be the parameter of `(κ, ec)`, that is, twice its Harish-Chandra parameter in some order; then `l`
-and `l'` correspond (`New.ParamsCorrespond`: the block rule `New.IsBlockRule` (for `n ≤ n'`, among
+and `l'` correspond (`ThetaLift.ParamsCorrespond`: the block rule `Weil.IsBlockRule` (for `n ≤ n'`, among
 its conditions: the entries `l' w - 2 ea w + card n` are those of `l w - 2 eb w + card n'` plus
 `doubledBlock (card n' - card n)`) holds at every infinite place, for the signs `1` and characters
 of U(1) of weights `ea`, `eb`) exactly when `l'` is the parameter of `(κ, ea)`. -/
-lemma New.IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftWeight n n' κ eb ec) :
+lemma DiscreteSeries.IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftWeight n n' κ eb ec) :
     ParamsCorrespond (n := n) (n' := n') ea eb l l' 1 1 ↔ IsHCParam κ ea l' := by
   classical
   obtain ⟨fits, h_lt, rfl⟩ := hκ
@@ -131,11 +133,11 @@ lemma New.IsHCParam.paramsCorrespond_iff (hl : IsHCParam κ ec l) (hκ : IsLiftW
       grind [shiftedEntry, h_low w p hp]
 
 /-- The matrix with a one where the row and column occupy the same decreasing position. -/
-noncomputable def New.matchingPositionEntry (l : n → ℤ) (l' : n' → ℤ) (a : n' × n) : ℂ :=
+noncomputable def ThetaLift.matchingPositionEntry (l : n → ℤ) (l' : n' → ℤ) (a : n' × n) : ℂ :=
   if decreasingPosition l' a.1 = decreasingPosition l a.2 then 1 else 0
 
 /-- The factor that relates the joint harmonic to the Schur polynomial. -/
-noncomputable def New.jointHarmonicSchurCoeff {E : Type} [Field E] [CMType E]
+noncomputable def ThetaLift.jointHarmonicSchurCoeff {E : Type} [Field E] [CMType E]
     [DecidableEq n'] [DecidableEq n] [WeilData E]
     (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
     (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ) : ℂ :=
@@ -153,7 +155,7 @@ infinite places `w` of the chosen polynomials `jointHarmonicAt`, each in the var
 by `isJointHarmonic_jointHarmonicAt`, a joint highest vector for the match of `l' w` with `-l w`.
 Here a parameter is twice the Harish-Chandra parameter, and `schurCoeffPoly A ξ` is the polynomial
 `z ↦ Aᵀ S_κ(z) ξ` for the Schur matrix `S_κ`. -/
-lemma New.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
+lemma ThetaLift.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
     {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
     {ea eb ec : InfinitePlace E → ℤ} [DecidableEq n'] [DecidableEq n]
     [WeilData E] (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l')
@@ -255,7 +257,7 @@ lemma New.jointHarmonicSchurCoeff_spec {E : Type} [Field E] [CMType E]
   simp [jointHarmonic, hu, det_transpose, prod_mul_distrib, eval_rename, Function.comp_def]
 
 /-- The coefficient relating the harmonic theta lift to the algebraic lift with jet scale `c`. -/
-noncomputable def New.harmonicThetaLiftCoeff {E : Type} [Field E] [CMType E]
+noncomputable def ThetaLift.harmonicThetaLiftCoeff {E : Type} [Field E] [CMType E]
     [DecidableEq n'] [DecidableEq n] [WeilData E]
     (κ : InfinitePlace E → ℕ → ℕ) (ea eb : InfinitePlace E → ℤ)
     (l : InfinitePlace E → n → ℤ) (l' : InfinitePlace E → n' → ℤ) (c : ℂ) : ℂ :=
@@ -269,8 +271,8 @@ all characters `a`, `b` of weights `ea`, `eb` (with characters `ψ`, `ψ'` of th
 the finite places, as in `HasWeight`), every level `K`, every finite datum `f` and every algebraic
 form `φ`. The theta lift of the function `F_φ = ofAlgForm l 1 φ` with datum (joint harmonic) ⊗ `f`
 is `β / [K₀ : K ∩ K₀]` times `F_φ'`. Here `K₀ = stdLevel E n`, and `φ'` is the lift of `φ` at `f` by
-the kernel `New.thetaKernel hκ c ha hb K`, for the measure that gives `K` volume `1`. -/
-lemma New.lift_ofAlgForm_eq_smul {E : Type} [Field E] [CMType E]
+the kernel `ThetaLift.thetaKernel hκ c ha hb K`, for the measure that gives `K` volume `1`. -/
+lemma ThetaLift.lift_ofAlgForm_eq_smul {E : Type} [Field E] [CMType E]
     {κ : InfinitePlace E → ℕ → ℕ} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ}
     {ea eb ec : InfinitePlace E → ℤ} [DecidableEq n'] [DecidableEq n] [WeilData E]
     (hl : IsHCParam κ ec l) (hl' : IsHCParam κ ea l') (hκ : IsLiftWeight n n' κ eb ec)
@@ -325,7 +327,7 @@ end DefiniteLift
 
 /-! ## The algebraic lift by jets as a theta lift -/
 
-namespace New
+namespace ThetaLift
 
 open MeasureTheory Space ThetaKernel FiniteDimensional
 
@@ -356,7 +358,7 @@ lemma integral_theta_mul_algFormCoeff_add [DecidableEq n'] [DecidableEq n] (a b 
 /-- Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` and `a o n'` be
 characters at the ranks `n` and `n'` of weights `ea` and `eb` (with residue-field characters `ψ o`,
 `ψ' o` at the finite places), let `c ≠ 0` and let `K` be a level. Then the lifts of the kernels of
-jets `New.thetaKernel` at the scale `c` compute theta lifts (`New.Space.IsThetaLift`): for every
+jets `ThetaLift.thetaKernel` at the scale `c` compute theta lifts (`UnitaryGroups.Space.IsThetaLift`): for every
 polynomial `P` and linear form `t` there is one linear form `t'` such that, for every index `o`,
 finite datum `Φ` and form `φ`, the coefficient at `t'` of the lift of `φ` is the theta integral,
 with datum `P ⊗ Φ`, of the coefficient of `φ` at `t`.
@@ -380,7 +382,7 @@ lemma isThetaLift_thetaKernel [Nonempty n] [Nonempty n'] [DecidableEq n'] [Decid
     fun i ↦ hcParameter κ ea (Fintype.card n') w (Fintype.equivFin n' i)
   have hl : IsHCParam κ e l := isHCParam_hcParameter n κ e
   have hl' : IsHCParam κ ea l' := isHCParam_hcParameter n' κ ea
-  -- By `New.IsEdge`, the lift with any Fock polynomial is a convolution over the real points of
+  -- By `ThetaLift.IsEdge`, the lift with any Fock polynomial is a convolution over the real points of
   -- the lift with the joint harmonic.
   have h_edge : IsEdge (realPairWeil ea eb) (typeKernel l 1) (typeKernel l' 1)
       (jointHarmonic ea eb l l' 1 1) :=
@@ -432,4 +434,4 @@ lemma isThetaLift_thetaKernel [Nonempty n] [Nonempty n'] [DecidableEq n'] [Decid
     simpa [algFormCoeff, mul_left_comm _ r, integral_const_mul] using
       congrArg (r * ·) (ht' o Φ φ h)
 
-end New
+end ThetaLift

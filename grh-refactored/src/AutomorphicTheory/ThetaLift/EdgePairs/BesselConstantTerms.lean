@@ -9,11 +9,14 @@ public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation
 The product of two constant terms descends through the gradings of a pair of lifts.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw Weil.Seesaw
 
 open Matrix MeasureTheory Space Subtype Fintype Exchange Splitting Grading LinearMap MvPolynomial
   Subgroup Fock CoordChange Finset
@@ -359,4 +362,4 @@ lemma DoubleLiftData.doubleBesselMeanFactor_spec
     congr 2
     simpa only [one_mul] using theta_tripleWeil_rat_mul a b _ 1 (one_mem _) γ hγ x g _
 
-end New.Seesaw
+end ThetaLift.Seesaw

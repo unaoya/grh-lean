@@ -9,7 +9,7 @@ public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 /-!
 # Harish-Chandra parameters, c_λ, deg_λ, e_λ and holomorphic discrete series
 
-This file collects the definitions behind the discrete series of `G = New.USign ε`. A Harish-Chandra
+This file collects the definitions behind the discrete series of `G = MatrixAlgebra.USign ε`. A Harish-Chandra
 parameter `λ` is stored as the integer vector `l = 2λ`, and the root `e_i - e_j` is positive when
 `l j < l i`. The file proves elementary identities for `ρ`, `λ + ρ` and `Λ = λ + ρ - 2ρ_c`, and for
 the gap condition. It then sets up Borel matrices, weights and holomorphic functions of weight `u`
@@ -17,29 +17,29 @@ for the holomorphic discrete series.
 
 ## Main definitions and results
 
-* `New.HCParam.HasGap`, `New.HCParam.HasLargeGap`: `λ` is regular, each `λ i` lies in
+* `DiscreteSeries.HCParam.HasGap`, `DiscreteSeries.HCParam.HasLargeGap`: `λ` is regular, each `λ i` lies in
   `(n - 1) / 2 + ℤ`, and entries of `λ` with opposite signs `ε` are far apart, at least by the gap.
-* `New.paramAddRho`, `New.HCParam.lowestKType`, `New.HCParam.casimirValue`, `New.weylDimensionPoly`:
+* `DiscreteSeries.paramAddRho`, `DiscreteSeries.HCParam.lowestKType`, `DiscreteSeries.HCParam.casimirValue`, `DiscreteSeries.weylDimensionPoly`:
   `λ + ρ`, `λ + ρ - 2ρ_c`, `|λ|² - |ρ|²` and the product of the positive roots at `λ` divided by
   `∏_{i < n} i!`.
-* `New.weightMinors`, `New.HCParam.flenstedJensen`, `New.HCParam.dsCoeff`: a product of principal
-  minors (`New.principalMinor`), Flensted-Jensen's integral of such products over `K`, and the
+* `MatrixAlgebra.weightMinors`, `DiscreteSeries.HCParam.flenstedJensen`, `DiscreteSeries.HCParam.dsCoeff`: a product of principal
+  minors (`MatrixAlgebra.principalMinor`), Flensted-Jensen's integral of such products over `K`, and the
   function `c_λ` that it defines.
-* `New.HCParam.formalDegree`, `New.HCParam.dsKernel`: `deg_λ = (∫ |c_λ|²)⁻¹` for the measure
-  `New.haarU`, and `e_λ = deg_λ * conj c_λ`.
-* `New.IsPosFirstOrder`, `New.IsKDominant`, `New.HasHolGap`: the indices of sign `1` come first; a
+* `DiscreteSeries.HCParam.formalDegree`, `DiscreteSeries.HCParam.dsKernel`: `deg_λ = (∫ |c_λ|²)⁻¹` for the measure
+  `DiscreteSeries.haarU`, and `e_λ = deg_λ * conj c_λ`.
+* `DiscreteSeries.IsPosFirstOrder`, `DiscreteSeries.IsKDominant`, `DiscreteSeries.HasHolGap`: the indices of sign `1` come first; a
   weight does not increase within a block; a weight jumps up by at least `γ` from the first block to
   the second.
-* `New.IsHolOfWeight`: a function on a product of copies of the group extends analytically to the
+* `DiscreteSeries.IsHolOfWeight`: a function on a product of copies of the group extends analytically to the
   products `h * b`, `b` invertible triangular, transforming under `b` by the character of weight
   `u`; an optional second sign vector restricts `h` and `b` to block diagonal matrices.
 
 Notions from other files:
-* `New.USign`: for a vector of signs `ε`, the unitary group `U(J)` of the diagonal matrix
-  `J = New.signMatrix ε` with entries `ε i`.
-* `New.principalMinor`: the determinant of the square submatrix on the indices with a given
+* `MatrixAlgebra.USign`: for a vector of signs `ε`, the unitary group `U(J)` of the diagonal matrix
+  `J = MatrixAlgebra.signMatrix ε` with entries `ε i`.
+* `MatrixAlgebra.principalMinor`: the determinant of the square submatrix on the indices with a given
   property.
-* `New.haarU`: a measure on `U(J)` obtained from Lebesgue measure by a Cayley chart; a Haar measure
+* `DiscreteSeries.haarU`: a measure on `U(J)` obtained from Lebesgue measure by a Cayley chart; a Haar measure
   for a hermitian involution `J`.
 
 ## Relation to the literature
@@ -53,6 +53,11 @@ The definitions are part of three known results, each treated in another file:
   `Lib.DiscreteSeries.Holomorphic.HighestVectorExtension`.
 -/
 
+open Analysis DiscreteSeries MatrixAlgebra NumberFields
+
+namespace DiscreteSeries.Exchange
+end DiscreteSeries.Exchange
+
 @[expose] public section
 
 noncomputable section
@@ -60,14 +65,14 @@ noncomputable section
 /-!
 ## Harish-Chandra parameters, discrete series coefficients, formal degrees
 
-* `New.maxCompactU`, `New.haarK`: the subgroup `K = G ∩ U(n)` and its Haar measure of mass one.
+* `MatrixAlgebra.maxCompactU`, `DiscreteSeries.haarK`: the subgroup `K = G ∩ U(n)` and its Haar measure of mass one.
 -/
 
 section DiscreteSeriesDefs
 
 open Matrix MeasureTheory Finset Fintype Equiv Int ComplexConjugate Norms.Operator
 
-namespace New
+namespace DiscreteSeries
 
 variable {n : Type} [Fintype n] [DecidableEq n] (ε : n → ℤˣ) (l : n → ℤ) (J g : Matrix n n ℂ)
 
@@ -114,7 +119,7 @@ group U(n). -/
 abbrev compactForm : HCParam (1 : n → ℤˣ) := toHCParam 1 l
 
 /-- The integral ∫_K |m_l(k)|² dk over K = U(diag ε)∩U(n) with total mass one, where
-m_l = `New.weightMinors l` is the product of principal minors of weight l. -/
+m_l = `MatrixAlgebra.weightMinors l` is the product of principal minors of weight l. -/
 abbrev kTypeNormSq : ℝ := ∫ k : maxCompactU ε, ‖weightMinors l k.val‖ ^ 2 ∂haarK ε
 
 /-- The vector `l = 2λ` is a parameter of gap `h`: its entries are distinct and congruent to
@@ -139,7 +144,7 @@ def lowestKType : HCParam ε := fun i ↦ paramAddRho l i - twoRho l (fun i j �
 def casimirValue : ℝ := ∑ i : n, (l i ^ 2 - twoRho l ⊤ i ^ 2 : ℝ) / 4
 
 /-- Flensted-Jensen's integral ∫_K m_Λ(gk) conj(m_Λ(k)) / m_{−λ−ρ}(kᴴzk) dk divided by
-∫_K |m_Λ|², for l = 2λ, Λ = λ+ρ−2ρ_c and m_w = `New.weightMinors w`. For a parameter l the
+∫_K |m_Λ|², for l = 2λ, Λ = λ+ρ−2ρ_c and m_w = `MatrixAlgebra.weightMinors w`. For a parameter l the
 factor 1 / ∫_K |m_Λ|² is, by Schur's relations, the dimension of the K-type Λ. -/
 def flenstedJensen : ℂ :=
   (∫ k : maxCompactU ε, weightMinors l.lowestKType (g * k.val) *
@@ -148,13 +153,13 @@ def flenstedJensen : ℂ :=
     l.lowestKType.kTypeNormSq
 
 /-- The function c_λ(g) = Ξ(a, a⁻¹g) of a complex matrix g, with a the block diagonal part of g
-and Ξ the normalised integral `New.HCParam.flenstedJensen`. On U(diag ε), for a parameter with a
+and Ξ the normalised integral `DiscreteSeries.HCParam.flenstedJensen`. On U(diag ε), for a parameter with a
 gap, every splitting g = pzqᴴ with p, q block diagonal and z accretive gives the same value
-(`New.dsCoeff_eq_integral_of_eq_mul_mul_conjTranspose`). -/
+(`DiscreteSeries.dsCoeff_eq_integral_of_eq_mul_mul_conjTranspose`). -/
 def dsCoeff : ℂ := l.flenstedJensen (blockDiagPart ε g) ((blockDiagPart ε g)⁻¹ * g)
 
 /-- For signs ε and l=2λ, the reciprocal of the integral of |c_λ|² over U(diag ε) for the
-measure `New.haarU`, which is the `volume` of that group. -/
+measure `DiscreteSeries.haarU`, which is the `volume` of that group. -/
 def formalDegree : ℝ := (∫ g : USign ε, ‖l.dsCoeff g‖ ^ 2)⁻¹
 
 /-- The complex function on U(diag ε) given by deg_λ times the complex conjugate of c_λ(g), for
@@ -163,9 +168,10 @@ def dsKernel (g : USign ε) : ℂ := l.formalDegree * conj (l.dsCoeff g)
 
 end HCParam
 
-export HCParam (kTypeNormSq HasGap lowestKType flenstedJensen dsCoeff formalDegree dsKernel)
+export DiscreteSeries.HCParam (kTypeNormSq HasGap lowestKType flenstedJensen dsCoeff formalDegree dsKernel)
 
 namespace Exchange
+open MatrixAlgebra.Exchange NumberFields.Exchange
 
 variable {α β : Type*} [Fintype α] [Fintype β] (a : α → ℤˣ) {b : β → ℤˣ}
 
@@ -192,21 +198,21 @@ lemma signFiberCard_eq {a : α → ℤˣ} (h_card : Fintype.card α = Fintype.ca
   · simpa [negCount] using h_neg
 
 /-- Match indices of the same sign by their increasing ranks in the supplied orders. -/
-def _root_.New.equivOfNegCountEq [LinearOrder α] [LinearOrder β] {a : α → ℤˣ}
+def _root_.DiscreteSeries.equivOfNegCountEq [LinearOrder α] [LinearOrder β] {a : α → ℤˣ}
     (h_card : Fintype.card α = Fintype.card β) (h_neg : negCount a = negCount b) : α ≃ β :=
   ofFiberEquiv fun c ↦
     (Fintype.orderIsoFinOfCardEq {x // a x = c} rfl).toEquiv.symm.trans
       (Fintype.orderIsoFinOfCardEq {x // b x = c} (signFiberCard_eq h_card h_neg c).symm).toEquiv
 
 /-- Matching increasing ranks in each sign fibre preserves the signs. -/
-lemma _root_.New.equivOfNegCountEq_spec [LinearOrder α] [LinearOrder β] {a : α → ℤˣ}
+lemma _root_.DiscreteSeries.equivOfNegCountEq_spec [LinearOrder α] [LinearOrder β] {a : α → ℤˣ}
     (h_card : Fintype.card α = Fintype.card β) (h_neg : negCount a = negCount b) :
     b ∘ equivOfNegCountEq h_card h_neg = a :=
   funext (ofFiberEquiv_map _)
 
 end Exchange
 
-end New
+end DiscreteSeries
 
 end DiscreteSeriesDefs
 
@@ -214,33 +220,33 @@ end DiscreteSeriesDefs
 ## Arithmetic of ρ, λ + ρ, Λ and the gap condition
 
 Elementary facts about `ρ`, and, for a Harish-Chandra parameter `l = 2λ` with signs `ε i = ±1`
-(`New.HCParam.HasGap`: distinct entries `≡ n - 1` mod 2, and `|l i - l j| ≥ 2h` whenever
-`ε i ≠ ε j`), about `λ + ρ` and `Λ = New.HCParam.lowestKType l`.
+(`DiscreteSeries.HCParam.HasGap`: distinct entries `≡ n - 1` mod 2, and `|l i - l j| ≥ 2h` whenever
+`ε i ≠ ε j`), about `λ + ρ` and `Λ = DiscreteSeries.HCParam.lowestKType l`.
 -/
 
 section RhoArithmetic
 
 open Finset Fintype
 
-namespace New
+namespace DiscreteSeries
 
 variable {n : Type} [Fintype n] {ε : n → ℤˣ} {l : HCParam ε} {h h' : ℕ}
 
-/-- Every entry of `New.twoRho l r`, a difference of two numbers of indices, has absolute value at
+/-- Every entry of `DiscreteSeries.twoRho l r`, a difference of two numbers of indices, has absolute value at
 most the number of all indices. -/
 theorem abs_twoRho_le (r : n → n → Prop) [DecidableRel r] (i : n) (l : n → ℤ) :
     |twoRho l r i| ≤ Fintype.card n := by
   grind [twoRho, card_le_univ]
 
-/-- The vector `New.twoRho l r`, whose `i`-th entry counts the `j` related to `i` by `r` with
+/-- The vector `DiscreteSeries.twoRho l r`, whose `i`-th entry counts the `j` related to `i` by `r` with
 `l j < l i` minus those with `l i < l j`, changes sign with `l`. -/
 theorem twoRho_neg (r : n → n → Prop) [DecidableRel r] (i : n) (l : n → ℤ) :
     twoRho (-l) r i = -twoRho l r i := by
   simp [twoRho]
 
-/-- `2(λ + ρ) = l + 2ρ`, where `2ρ = New.twoRho l ⊤` is the sum of the roots positive for `l`: for a
+/-- `2(λ + ρ) = l + 2ρ`, where `2ρ = DiscreteSeries.twoRho l ⊤` is the sum of the roots positive for `l`: for a
 parameter `l = 2λ` of some gap (distinct entries congruent to `n - 1` mod 2) the division by 2 in
-`New.paramAddRho l` is exact. -/
+`DiscreteSeries.paramAddRho l` is exact. -/
 theorem two_mul_paramAddRho (hg : l.HasGap h) (i : n) :
     2 * paramAddRho l i = l i + twoRho l ⊤ i := by
   -- The counts below and above `i` add up to `n - 1`, which has the parity of `l i`.
@@ -251,9 +257,9 @@ theorem two_mul_paramAddRho (hg : l.HasGap h) (i : n) :
 
 /-- For a parameter `l = 2λ` of some gap `h` (distinct entries congruent to `n - 1` mod 2, those at
 indices with different signs `ε` at least `2h` apart), twice
-`Λ = New.HCParam.lowestKType l` is `l + 2ρ_n - 2ρ_c`. Here `ρ_n` and `ρ_c` are the half sums of
+`Λ = DiscreteSeries.HCParam.lowestKType l` is `l + 2ρ_n - 2ρ_c`. Here `ρ_n` and `ρ_c` are the half sums of
 the roots `e_i - e_j` with `l j < l i` and with `ε i ≠ ε j`, respectively `ε i = ε j`, and
-`New.twoRho l r` is the sum of those roots for the relation `r`. -/
+`DiscreteSeries.twoRho l r` is the sum of those roots for the relation `r`. -/
 @[local grind .]
 theorem two_mul_lowestKType (hg : l.HasGap h) (i : n) :
     2 * l.lowestKType i =
@@ -273,7 +279,7 @@ theorem two_mul_lowestKType (hg : l.HasGap h) (i : n) :
 
 /-- If `l = 2λ` is a parameter of gap `h` for the signs `ε` (distinct entries congruent to `n - 1`
 mod 2, those at indices with different signs at least `2h` apart) and `|l a| ≤ L` for all `a`,
-then every entry of `Λ = New.HCParam.lowestKType l`, the vector `λ + ρ - 2ρ_c`, satisfies
+then every entry of `Λ = DiscreteSeries.HCParam.lowestKType l`, the vector `λ + ρ - 2ρ_c`, satisfies
 `|Λ a| ≤ L + n`, where `n` is the number of indices. -/
 theorem abs_lowestKType_le (hg : l.HasGap h) {L : ℕ} (hL : ∀ a : n, |l a| ≤ L) (a : n) :
     |l.lowestKType a| ≤ ↑(L + Fintype.card n) := by
@@ -305,7 +311,7 @@ theorem lowestKType_neg (hg : l.HasGap h) : (-l).lowestKType = -l.lowestKType :=
   -- Compare `2Λ = l + 2ρ_n - 2ρ_c` for `l` and for `-l`.
   grind [two_mul_lowestKType hg i, two_mul_lowestKType hg.neg i, twoRho_neg, Pi.neg_apply]
 
-end New
+end DiscreteSeries
 
 end RhoArithmetic
 
@@ -314,12 +320,12 @@ end RhoArithmetic
 
 An integer vector `o`, usually injective, orders the indices; weights are integer vectors.
 
-* `New.IsBorelMatrix`, `New.diagChar`, `New.blockDiagAlg`, `New.diagTorus`: the matrices of the
+* `MatrixAlgebra.IsBorelMatrix`, `DiscreteSeries.diagChar`, `NumberFields.blockDiagAlg`, `NumberFields.diagTorus`: the matrices of the
   Borel subgroup for `o`, their characters, the algebra of block diagonal matrices and the map
   from tuples in the circle to diagonal elements of the group.
 -/
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix Norms.L2Operator
 
@@ -342,7 +348,7 @@ def IsPosFirstOrder : Prop := o.Injective ∧ ∀ i j : n, ε i = 1 → ε j = -
 def HasHolGap (γ : ℕ) : Prop := ∀ i j : n, ε i = 1 → ε j = -1 → w i + γ ≤ w j
 
 /-- F on U(diag ε)^Φ is holomorphic of weight u: some function F' of tuples of matrices is analytic
-at all products hb, with F'(hb) = ∏_τ `New.diagChar` (u τ) (b τ) · F(h). Here h is in the group, b
+at all products hb, with F'(hb) = ∏_τ `DiscreteSeries.diagChar` (u τ) (b τ) · F(h). Here h is in the group, b
 is invertible and o-triangular, and both commute with diag(ε'), which is no condition for the
 default ε' = 1. -/
 def IsHolOfWeight (F : (Φ → USign ε) → ℂ) (ε' : n → ℤˣ := 1) : Prop :=
@@ -353,15 +359,15 @@ def IsHolOfWeight (F : (Φ → USign ε) → ℂ) (ε' : n → ℤˣ := 1) : Pro
     AnalyticAt ℂ F' z ∧ F' z = (∏ τ : Φ, diagChar (u τ) (b τ)) * F h
 
 /-- For signs ε, weight w and matrix b, the quotient m_{w+c}(b)/m_c(b) of products of
-principal minors m = `New.weightMinors`, where c_i = 2∑|w_j| if ε_i = +1 and c_i = 0 otherwise. -/
+principal minors m = `MatrixAlgebra.weightMinors`, where c_i = 2∑|w_j| if ε_i = +1 and c_i = 0 otherwise. -/
 def holMinors : ℂ :=
   letI c (i : n) := if ε i = 1 then 2 * ∑ j : n, |w j| else 0
   weightMinors (fun i ↦ w i + c i) b / weightMinors c b
 
 /-- For weights u_τ and a tuple h in U(diag ε)^Φ, the product over τ of the quotients of minors
-`New.holMinors` of weight u_τ at h_τ. -/
+`DiscreteSeries.holMinors` of weight u_τ at h_τ. -/
 def holMinorsPi (h : Φ → USign ε) : ℂ := ∏ τ : Φ, holMinors ε (u τ) (h τ)
 
-end New
+end DiscreteSeries
 
 end

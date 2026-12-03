@@ -7,7 +7,7 @@ public import GaloisRepresentations.Selmer.GaloisRep.QuadraticDescent.QuadraticS
 /-!
 # Attached Galois representations in odd rank and their descent along weak base change
 
-This file proves that eigenforms on the definite space `New.stdSpace` of odd rank over stably
+This file proves that eigenforms on the definite space `UnitaryGroups.stdSpace` of odd rank over stably
 unramified CM fields have attached Galois representations. It first proves a descent result along
 a step of weak base change. The general odd-rank case is then reduced to the split case of
 `GaloisRepresentations.Selmer.GaloisRep.Main.SplitCase` by quadratic base changes, whose representations are glued on open
@@ -15,28 +15,28 @@ subgroups of the Galois group.
 
 ## Main definitions and results
 
-* `New.IsWeakBaseChange.hasHeckePolyAt_of_decompGroup_le`: along a step of weak base change from f
+* `Selmer.IsWeakBaseChange.hasHeckePolyAt_of_decompGroup_le`: along a step of weak base change from f
   to f', at a split place off S and its conjugate whose decomposition group lies in the open
   subgroup N of the step, the Hecke polynomial of f passes to f'.
-* `New.IsWeakBaseChange.attached_comp_stepKerInclusion`: a representation r' attached to f',
-  restricted to N (`New.QZChar.stepKer`), is attached to the polynomials of f.
-* `New.IsWeakBaseChange.descendsAt`: the local conditions on r' pass to every representation
-  attached to f (`New.GaloisRep.DescendsAt`).
-* `New.GaloisRep.sphericalCompat_of_odd`: the statement `New.GaloisRep.SphericalCompat` (an
+* `Selmer.IsWeakBaseChange.attached_comp_stepKerInclusion`: a representation r' attached to f',
+  restricted to N (`ClassField.QZChar.stepKer`), is attached to the polynomials of f.
+* `Selmer.IsWeakBaseChange.descendsAt`: the local conditions on r' pass to every representation
+  attached to f (`Selmer.GaloisRep.DescendsAt`).
+* `Selmer.GaloisRep.sphericalCompat_of_odd`: the statement `PadicHodge.GaloisRep.SphericalCompat` (an
   eigenform has an attached Galois representation, and every attached representation is compatible
-  at a spherical place w) for the definite space `New.stdSpace` of odd rank over a stably unramified
-  CM field (`New.HasPrimitiveRoot5040`). The split case is applied to base changes of f along
+  at a spherical place w) for the definite space `UnitaryGroups.stdSpace` of odd rank over a stably unramified
+  CM field (`NumberFields.HasPrimitiveRoot5040`). The split case is applied to base changes of f along
   quadratic steps. The representations obtained on open subgroups are glued
-  (`New.GaloisRep.exists_attached_of_open_subgroups`), and the local properties at w descend from
-  one step (`New.IsWeakBaseChange.isCompatibleAt_of_attached`).
+  (`Selmer.GaloisRep.exists_attached_of_open_subgroups`), and the local properties at w descend from
+  one step (`Selmer.IsWeakBaseChange.isCompatibleAt_of_attached`).
 
 Notions from other files:
-* `New.IsWeakBaseChange` μ Z f f': the set Z is finite and, for u above w ∉ Z ∪ Z̄, sphericity
-  passes from f to f' at `New.IsStepUnramifiedAt` places, and Hecke polynomials pass from f to f' at
-  `New.IsMatched` places.
-* `New.IsEigenform`: f ≠ 0, and almost all places w of prime norm are split and f has the Hecke
+* `Selmer.IsWeakBaseChange` μ Z f f': the set Z is finite and, for u above w ∉ Z ∪ Z̄, sphericity
+  passes from f to f' at `Selmer.IsStepUnramifiedAt` places, and Hecke polynomials pass from f to f' at
+  `Selmer.IsMatched` places.
+* `PadicHodge.IsEigenform`: f ≠ 0, and almost all places w of prime norm are split and f has the Hecke
   polynomial P w at w.
-* `New.GaloisRep.Attached` P r i: r is continuous with non-degenerate trace form, i (by default the
+* `PadicHodge.GaloisRep.Attached` P r i: r is continuous with non-degenerate trace form, i (by default the
   identity) is an open map to Gal(Ω/E), and at most Frobenius elements the characteristic
   polynomials of r are ℓ-adically close to those given by P.
 
@@ -44,7 +44,7 @@ Notions from other files:
 
 Galois representations attached to forms on definite unitary groups. The form proved
 is for the standard definite unitary group of odd rank over a stably unramified CM field
-(`New.HasPrimitiveRoot5040`). At a place whose local compact group fixes the form,
+(`NumberFields.HasPrimitiveRoot5040`). At a place whose local compact group fixes the form,
 each attached ℓ-adic representation is unramified or crystalline with the Hodge–Tate jumps of the
 weight, and each Hecke polynomial there kills geometric Frobenius. Here "attached" asks, beyond
 continuity and a non-degenerate trace form, only that Hecke polynomials are ℓ-adically close to
@@ -59,16 +59,25 @@ change of weight (2014), Thm 2.1.1.
 /-!
 ## Descent along a step of weak base change
 
-A continuous character χ of Gal(Ω/E) with values in ℚ/ℤ gives the field L = `New.QZChar.stepField` χ
-cut out by g ↦ χ g + χ (gᶜ), the idele character `New.QZChar.ideleChar` χ, and the open subgroup
-N = `New.QZChar.stepKer` χ = Gal(Ω/L) ∩ ker χ of Gal(Ω/E).
+A continuous character χ of Gal(Ω/E) with values in ℚ/ℤ gives the field L = `ClassField.QZChar.stepField` χ
+cut out by g ↦ χ g + χ (gᶜ), the idele character `ClassField.QZChar.ideleChar` χ, and the open subgroup
+N = `ClassField.QZChar.stepKer` χ = Gal(Ω/L) ∩ ker χ of Gal(Ω/E).
 
-Places of Ω are valuation subrings A (`New.IsPlaceOver`, decomposition group `New.decompGroup`).
+Places of Ω are valuation subrings A (`NumberFields.IsPlaceOver`, decomposition group `NumberFields.decompGroup`).
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace ClassField.QZChar
+end ClassField.QZChar
+namespace NumberFields.IsPlaceOver
+end NumberFields.IsPlaceOver
+namespace AutomorphicForm.HasHeckePolyAt
+end AutomorphicForm.HasHeckePolyAt
 
 @[expose] public section
 
-namespace New
+namespace Selmer
 
 open NumberField Subgroup GaloisRep QZChar
 
@@ -78,25 +87,30 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
   {S : Set (FinPlace E)} {P : FinPlace E → Polynomial ℂ}
   {P' : FinPlace (stepField χ) → Polynomial ℂ} {r' : GalRep ℓ (stepField χ) n}
 
-/-- The subgroup Gal(Ω/L) ∩ ker χ of Gal(Ω/E), where L = `New.QZChar.stepField` χ: the elements
+open ClassField.QZChar in
+/-- The subgroup Gal(Ω/L) ∩ ker χ of Gal(Ω/E), where L = `ClassField.QZChar.stepField` χ: the elements
 killed by χ and by its symmetrisation. -/
-noncomputable abbrev QZChar.stepKer (χ : QZChar Gal(Ω/E)) : Subgroup Gal(Ω/E) :=
+noncomputable abbrev _root_.ClassField.QZChar.stepKer (χ : QZChar Gal(Ω/E)) : Subgroup Gal(Ω/E) :=
   ker (symmetrise χ) ⊓ ker χ
 
-lemma QZChar.isOpen_stepKer (χ : QZChar Gal(Ω/E)) : (stepKer χ).IsOpen :=
+open ClassField.QZChar in
+lemma _root_.ClassField.QZChar.isOpen_stepKer (χ : QZChar Gal(Ω/E)) : (stepKer χ).IsOpen :=
   (isOpen_ker (symmetrise χ)).inter (isOpen_ker χ)
 
-lemma QZChar.stepKer_le_fixingSubgroup (χ : QZChar Gal(Ω/E)) :
+open ClassField.QZChar in
+lemma _root_.ClassField.QZChar.stepKer_le_fixingSubgroup (χ : QZChar Gal(Ω/E)) :
     stepKer χ ≤ (stepField χ).fixingSubgroup :=
   fun s hs x ↦ x.prop ⟨s, (mem_inf.1 hs).1⟩
 
-/-- The inclusion of Gal(Ω/L) ∩ ker χ in Gal(Ω/L), where L = `New.QZChar.stepField` χ. -/
-noncomputable def QZChar.stepKerInclusion (χ : QZChar Gal(Ω/E)) :
+open ClassField.QZChar in
+/-- The inclusion of Gal(Ω/L) ∩ ker χ in Gal(Ω/L), where L = `ClassField.QZChar.stepField` χ. -/
+noncomputable def _root_.ClassField.QZChar.stepKerInclusion (χ : QZChar Gal(Ω/E)) :
     stepKer χ →* Gal(Ω/stepField χ) :=
   (stepField χ).fixingSubgroupEquiv.toMonoidHom.comp (inclusion (stepKer_le_fixingSubgroup χ))
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- The local conditions at the valuation subring A of Ω pass from the representation r' of
-Gal(Ω/L), where L = `New.QZChar.stepField` χ, to the representation r of Gal(Ω/E). -/
+Gal(Ω/L), where L = `ClassField.QZChar.stepField` χ, to the representation r of Gal(Ω/E). -/
 structure GaloisRep.DescendsAt (χ : QZChar Gal(Ω/E)) (r' : GalRep ℓ (stepField χ) n)
     (r : GalRep ℓ E n) (A : ClosurePlace) : Prop where
   /-- If r' is of finite type at A, so is r. -/
@@ -109,10 +123,11 @@ structure GaloisRep.DescendsAt (χ : QZChar Gal(Ω/E)) (r' : GalRep ℓ (stepFie
   polyKillsAt (s : stepKer χ) (Q : Polynomial (PadicAlgCl ℓ))
     (h : PolyKillsAt r' A (stepKerInclusion χ s) Q) : PolyKillsAt r A s.val Q
 
+open NumberFields.IsPlaceOver in
 /-- If the decomposition group of a place `A` of the closure above `w` is killed by `χ` and by its
 symmetrisation, so that it fixes the field of the step, then `w` is matched: `ideleChar χ` is
 trivial on the local ideles at `w`, and `w` splits completely in the field of the step. -/
-lemma IsPlaceOver.isMatched_of_decompGroup_le {A : ClosurePlace} {w : FinPlace E}
+lemma _root_.NumberFields.IsPlaceOver.isMatched_of_decompGroup_le {A : ClosurePlace} {w : FinPlace E}
     (hA : IsPlaceOver A w) (h_dec : decompGroup Gal(Ω/E) A ≤ stepKer χ) :
     IsMatched (stepField χ) (ideleChar χ) w := by
   refine ⟨fun x ↦ ?_, hA.q_eq_and_comap_ne_self_of_decompGroup_le (h_dec.trans inf_le_left)⟩
@@ -132,8 +147,9 @@ lemma IsWeakBaseChange.hasHeckePolyAt_of_decompGroup_le
   have h_matched : IsMatched (stepField χ) (ideleChar χ) w := hA.isMatched_of_decompGroup_le h_dec
   exact ⟨(h_matched.2 u h_below).1, (hs.2 w h_off u h_below).2 h_matched hw Q hQ⟩
 
+open AutomorphicForm.HasHeckePolyAt in
 /-- A nonzero function has at most one Hecke polynomial at a split place. -/
-lemma HasHeckePolyAt.unique (hf : f ≠ 0) {w : FinPlace E} {hw hw' : w.IsSplit}
+lemma _root_.AutomorphicForm.HasHeckePolyAt.unique (hf : f ≠ 0) {w : FinPlace E} {hw hw' : w.IsSplit}
     {Q Q' : Polynomial ℂ} (hQ : HasHeckePolyAt f w hw Q) (hQ' : HasHeckePolyAt f w hw' Q') :
     Q = Q' := by
   obtain ⟨-, t, rfl, ht⟩ := hQ
@@ -141,7 +157,7 @@ lemma HasHeckePolyAt.unique (hf : f ≠ 0) {w : FinPlace E} {hw hw' : w.IsSplit}
   have h_eq : t = t' := funext fun j ↦ smul_left_injective ℂ hf ((ht j).symm.trans (ht' j))
   rw [h_eq]
 
-/-- Let `χ` be a continuous `ℚ/ℤ`-valued character of Gal(Ω/E), and let `L = New.QZChar.stepField χ`
+/-- Let `χ` be a continuous `ℚ/ℤ`-valued character of Gal(Ω/E), and let `L = ClassField.QZChar.stepField χ`
 be the fixed field of the kernel of `g ↦ χ g + χ (gᶜ)`. Let `f` and `f'` be eigenforms on the
 unitary groups over `E` and `L` with systems of polynomials `P` and `P'`, let `f'` be a weak base
 change of `f` off `S` relative to the idele character of `χ`, and let `r'` be attached to `P'`. Then
@@ -198,11 +214,11 @@ lemma IsWeakBaseChange.attached_comp_stepKerInclusion
   simpa only [hP, MonoidHom.comp_apply] using h_close (stepKerInclusion χ s) rfl
 
 /-- Let `χ` be a continuous `ℚ/ℤ`-valued character of `Gal(Ω/E)`, and let
-`L = New.QZChar.stepField χ` be the field cut out by `g ↦ χ g + χ (gᶜ)`. Let `f'` on `L` be a weak
+`L = ClassField.QZChar.stepField χ` be the field cut out by `g ↦ χ g + χ (gᶜ)`. Let `f'` on `L` be a weak
 base change of `f` off the finite set `S` of places of `E`, relative to the idele character
 `exp(2πi χ ∘ Art)`, with both eigenforms for the systems `P'` and `P`. If `r'` is attached to `P'`
 and `r` to `P`, then the local conditions at every valuation subring `A` of `Ω` pass from `r'` to
-`r` (`New.GaloisRep.DescendsAt`). -/
+`r` (`Selmer.GaloisRep.DescendsAt`). -/
 lemma IsWeakBaseChange.descendsAt (hs : IsWeakBaseChange (ideleChar χ) S f f')
     (hr' : Attached P' r') (he' : IsEigenform f' P') (he : IsEigenform f P) {r : GalRep ℓ E n}
     (hr : Attached P r) (A : ClosurePlace) :
@@ -242,7 +258,7 @@ lemma IsWeakBaseChange.descendsAt (hs : IsWeakBaseChange (ideleChar χ) S f f')
 /-- Let `f'` be a weak base change of `f` to `stepField χ`, both eigenforms, with `r'` and `r`
 attached to their systems of polynomials. Let `A` lie over `w ∉ S ∪ S̄` and let `u` be a place of
 `stepField χ` above `w`. If `χ` and its symmetrisation kill inertia at `A`, and also decomposition
-when `w` is split, then compatibility of `r'` with `f'` at `u` (`New.GaloisRep.IsCompatibleAt`:
+when `w` is split, then compatibility of `r'` with `f'` at `u` (`PadicHodge.GaloisRep.IsCompatibleAt`:
 good, with the jumps of the weight in rank `a`, and at a split place each Hecke polynomial kills
 geometric Frobenius) gives that of `r` with `f` at `w`. -/
 lemma IsWeakBaseChange.isCompatibleAt_of_attached {κ : Weight E} {a : ℕ}
@@ -264,19 +280,20 @@ lemma IsWeakBaseChange.isCompatibleAt_of_attached {κ : Weight E} {a : ℕ}
       hs.hasHeckePolyAt_of_decompGroup_le h_off hA (h_dec hw) h_below hQ
     exact h_poly ⟨s, inv_mem (h_dec hw hs_frob.1)⟩ _ (h_poly' hu_split Q hQ' _ (by rwa [hq]))
 
-end New
+end Selmer
 
 /-! ## The general odd-rank case -/
 
 section QuadraticDescent
 
-open NumberField Ideal Subgroup Module.End New.QZChar
+open NumberField Ideal Subgroup Module.End ClassField.QZChar
 
-/-- Let `μ` be the character of a step `E' / E` (`New.IsStep`: a CM extension of prime degree with
-an idele character), with `E'` stably unramified (`New.HasPrimitiveRoot5040`), and `f` a nonzero
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
+/-- Let `μ` be the character of a step `E' / E` (`CyclotomicTower.IsStep`: a CM extension of prime degree with
+an idele character), with `E'` stably unramified (`NumberFields.HasPrimitiveRoot5040`), and `f` a nonzero
 form of weight `κ` over `E`. Some eigenform `F` over `E'`, of the pulled back weight, is a weak
-base change of `f` with empty exceptional set (`New.IsWeakBaseChange`). -/
-lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
+base change of `f` with empty exceptional set (`Selmer.IsWeakBaseChange`). -/
+lemma Selmer.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] [Field E']
     [Algebra E E'] [CMTypeOver E E'] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E']
     {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep (E := E) E' μ) {κ : Weight E}
     {f : Gf E n → WeylIndex n κ.1 → ℂ} (hf : f ∈ (stdSpace E n).AlgebraicForm κ) (hf_ne : f ≠ 0) :
@@ -301,11 +318,12 @@ lemma New.GaloisRep.exists_weak_baseChange {E E' n : Type} [Field E] [CMType E] 
     (h_stable := nofun) (h_trace := h_trace)
   exact ⟨F, P', hF, h_bc⟩
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let the step given by `χ` be an extension of prime degree with idele character
-(`New.IsStep`). If the decomposition group of `A` is killed by the symmetrisation of `χ`, so fixes
+(`CyclotomicTower.IsStep`). If the decomposition group of `A` is killed by the symmetrisation of `χ`, so fixes
 the field of the step, and `χ` kills inertia, then the step is unramified at the place below `A`
-(`New.IsStepUnramifiedAt`: the extension and the character are unramified at each place above). -/
-lemma New.GaloisRep.isStepUnramifiedAt_of_decompGroup_le {E : Type} [Field E]
+(`Selmer.IsStepUnramifiedAt`: the extension and the character are unramified at each place above). -/
+lemma Selmer.GaloisRep.isStepUnramifiedAt_of_decompGroup_le {E : Type} [Field E]
     [EmbeddedNumberField E] [CMType E]
     {χ : QZChar Gal(Ω/E)} (h_step : IsStep (stepField χ) (ideleChar χ))
     {x : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A x)
@@ -324,15 +342,16 @@ lemma New.GaloisRep.isStepUnramifiedAt_of_decompGroup_le {E : Type} [Field E]
   change ideleChar χ (locIdele (v.below E) (localNorm E v y)) = 1
   simp [localNorm, ideleAt, h_units, v_adeleNorm_eq_one, locIdele_mem_idelesUnitOff hy]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `ρ₀` on a normal subgroup `N₀` of `Gal(Ω/E)` and the `ρ T` on open normal subgroups `N T`
-be attached to the same system `P` along the inclusions (`New.GaloisRep.Attached`: the
+be attached to the same system `P` along the inclusions (`PadicHodge.GaloisRep.Attached`: the
 representation is continuous with non-degenerate trace form, the inclusion is open, and the
 characteristic polynomials are `ℓ`-adically close to those of `P` at most Frobenius elements). Let
 `I` be a set such that every subgroup containing `I` meets every coset of `N₀`, and such that each
 conjugate of an element of `I` lies in every `N T` and is killed by `ρ T`. If every arithmetic
 Frobenius element at a place `A` of `Ω` over a place `y` of prime norm lies in some `N T`, then a
 representation of `Gal(Ω/E)` is attached to `P`. -/
-lemma New.GaloisRep.exists_attached_of_open_subgroups {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+lemma Selmer.GaloisRep.exists_attached_of_open_subgroups {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     {E n : Type} [Field E] [EmbeddedNumberField E] [CMType E] [Fintype n] [DecidableEq n]
     {P : FinPlace E → Polynomial ℂ} {N₀ : Subgroup Gal(Ω/E)} [N₀.Normal]
     {ρ₀ : N₀ →* GL n (PadicAlgCl ℓ)} (hρ₀ : Attached P ρ₀ N₀.subtype)
@@ -416,13 +435,14 @@ lemma New.GaloisRep.exists_attached_of_open_subgroups {ℓ : ℕ} [ThePrime ℓ]
 
 open scoped Pointwise in
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `a` be odd, `E` a CM field containing a primitive 5040th root of unity, and `w` any finite
 place. Then eigenforms of any weight on the standard definite unitary group of rank `a` satisfy
-`New.GaloisRep.SphericalCompat` at `w`: each has an attached representation. If the form is
+`PadicHodge.GaloisRep.SphericalCompat` at `w`: each has an attached representation. If the form is
 spherical at `w`, every representation attached to its Hecke polynomials satisfies the local
 conditions `IsCompatibleAt` at the places of `Ω` over `w`: it is good there, has the jumps of the
 weight, and at a split `w` the Hecke polynomial kills geometric Frobenius elements. -/
-lemma New.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]
+lemma Selmer.GaloisRep.sphericalCompat_of_odd {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E]
     [EmbeddedNumberField E] [CMType E] [HasPrimitiveRoot5040 E] {a : ℕ} (ha : Odd a)
     (w : FinPlace E) :
     SphericalCompat (ℓ := ℓ) E (Fin a) a w := by

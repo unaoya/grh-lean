@@ -10,21 +10,21 @@ primes, for a module whose submodule of points killed by `ℓ` has order `ℓ`. 
 points killed by `ℓ` are lifted to relations, and the cocycles killed by `ℓ` are bounded by the
 count for `M[ℓ]`.
 
-* `New.RelationSetting.reductions`: the reductions modulo `ℓ` of the relations off `T`.
-* `New.RelationSetting.exists_pow_le_card_reductions`: the lower bound for their number.
+* `Selmer.RelationSetting.reductions`: the reductions modulo `ℓ` of the relations off `T`.
+* `Selmer.RelationSetting.exists_pow_le_card_reductions`: the lower bound for their number.
 
 Notions from other files:
-* `New.RelationSetting`: a module `M` over `Gal(Ω/K)`, where `Ω` is the fixed algebraic closure in
+* `Selmer.RelationSetting`: a module `M` over `Gal(Ω/K)`, where `Ω` is the fixed algebraic closure in
   which the number field `K` is embedded (`EmbeddedNumberField K`), unramified outside a finite set
   `S` of primes and with trivial complex conjugations, with a chosen place `D.place v` above each
   prime `v`, with local conditions at `S` on its decomposition group that contain the coboundaries,
   and an open normal subgroup `U` that fixes `M` and the `m`-th roots of unity;
-* `New.RelationSetting.cocycles`: the cocycles that satisfy the local conditions, vanish at complex
+* `Selmer.RelationSetting.cocycles`: the cocycles that satisfy the local conditions, vanish at complex
   conjugations and are unramified outside `S` and a given set of primes;
-* `New.RelationSetting.relations`: the functions, supported on `U`, with values in the characters of
+* `Selmer.RelationSetting.relations`: the functions, supported on `U`, with values in the characters of
   `M`, that have the properties of restrictions of dual cocycles; those off `T` satisfy the
   reciprocity law with the cocycles ramified at finitely many split primes outside `T`;
-* `New.IsLargeLevel.SplitPlaces`: a family of primes prime to the level that split in the field of
+* `Selmer.IsLargeLevel.SplitPlaces`: a family of primes prime to the level that split in the field of
   an open normal subgroup, with places above them and Frobenius elements.
 
 ## Relation to the literature
@@ -32,11 +32,16 @@ Notions from other files:
 Known; see `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
+namespace ClassField.DiscreteModule
+end ClassField.DiscreteModule
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Selmer
 
 open NumberField Function Finset DiscreteModule Fintype Subgroup IsLargeLevel
 
@@ -211,8 +216,9 @@ lemma le_stabilizer (s : SplitPlaces (K := K) m N I U ι) (h_detect : s.Frobenii
 
 end IsLargeLevel.SplitPlaces
 
+open ClassField.DiscreteModule in
 /-- The submodule `M[ℓ]` of the points killed by `ℓ`. -/
-abbrev DiscreteModule.torsion {R G : Type} [CommRing R] [Group G] [TopologicalSpace G]
+abbrev _root_.ClassField.DiscreteModule.torsion {R G : Type} [CommRing R] [Group G] [TopologicalSpace G]
     (M : DiscreteModule R G) (ℓ : ℕ) : DiscreteModule R G :=
   M.submodule (ℓ • LinearMap.id).ker fun g a (h : ℓ • a = 0) ↦
     show ℓ • M.ρ g a = 0 by rw [← map_nsmul, h, map_zero]
@@ -473,6 +479,6 @@ theorem exists_pow_le_card_reductions [Finite M] (hm : ℓ ∣ m)
 
 end RelationSetting
 
-end New
+end Selmer
 
 end

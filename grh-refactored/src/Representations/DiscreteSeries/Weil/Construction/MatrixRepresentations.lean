@@ -5,9 +5,11 @@ public import Foundations.LinearAlgebra.General.Topology
 
 /-! # Lie algebra and unitary representations on complex vector spaces -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix Module Norms.L2Operator
 
@@ -29,9 +31,9 @@ structure IsUnitaryRep (B : X →L⋆[ℂ] X →L[ℂ] ℂ) where
   /-- Polynomial growth: ‖π(g)‖ ≤ c‖g‖^A for a constant `c`, with the ℓ² operator norm of `g`. -/
   growth : ∃ c : ℝ, ∀ g : U J, ‖π g‖ ≤ c * ‖g.1.1‖ ^ A
 
-end New
+end DiscreteSeries
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix Module Norms.L2Operator
 
@@ -43,4 +45,4 @@ structure GlModule (n M : Type*) [Fintype n] [AddCommGroup M] [Module ℂ M] whe
   /-- The action takes the commutator of two matrices to the commutator of their operators. -/
   map_bracket (X Y : Matrix n n ℂ) : ρ (X * Y - Y * X) = ρ X * ρ Y - ρ Y * ρ X
 
-end New
+end DiscreteSeries

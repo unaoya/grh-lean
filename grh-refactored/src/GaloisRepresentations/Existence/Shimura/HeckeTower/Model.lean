@@ -9,36 +9,36 @@ public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
 /-!
 # Properties of a Kuga–Sato tower, Hecke operators at split places, torsion counts and levels
 
-The structure `New.Variety.Model` collects the geometry of a tower of Kuga–Sato varieties that the
-point count uses. K(𝔑) denotes the principal level `New.Variety.levelGU n 𝔑`. τ_{w,j} denotes the
-Hecke element `New.Variety.heckeSum` at a safe split place w of E. The file shows that these
+The structure `Existence.Variety.Model` collects the geometry of a tower of Kuga–Sato varieties that the
+point count uses. K(𝔑) denotes the principal level `UnitaryGroups.Variety.levelGU n 𝔑`. τ_{w,j} denotes the
+Hecke element `Existence.Variety.heckeSum` at a safe split place w of E. The file shows that these
 elements lie in the Hecke algebra of K(𝔑). It counts the `I`-torsion of the adelic module
-`New.AdelicTorsion E n`: it has N(I) ^ card n elements, where N(I) is the norm of the ideal I. It
+`NumberFields.AdelicTorsion E n`: it has N(I) ^ card n elements, where N(I) is the norm of the ideal I. It
 proves finiteness statements for multiplication by integers on the abelian schemes of a family
-`X : New.ThetaFamily D Z τ`.
+`X : Existence.ThetaFamily D Z τ`.
 
 ## Main definitions and results
 
-* `New.Variety.Model`: the tower of varieties with its properties.
-* `New.Variety.asAlgebraHom_heckeSum`: τ_{w,j} acts on K(𝔑)-fixed vectors as a central element times
-  the j-th Hecke operator of GL_n(E_w); `New.Variety.tauHecke` is τ_{w,j} in the Hecke algebra.
-* `New.Variety.Model.exists_isHeckeAction`: the commuting operators on F(Z), for the base Z of a
+* `Existence.Variety.Model`: the tower of varieties with its properties.
+* `Existence.Variety.asAlgebraHom_heckeSum`: τ_{w,j} acts on K(𝔑)-fixed vectors as a central element times
+  the j-th Hecke operator of GL_n(E_w); `Existence.Variety.tauHecke` is τ_{w,j} in the Hecke algebra.
+* `Existence.Variety.Model.exists_isHeckeAction`: the commuting operators on F(Z), for the base Z of a
   model and a functor F with descent.
-* `New.card_torsionBySet_adelicTorsion`: for `I ≠ 0` the `I`-torsion of `New.AdelicTorsion E n` has
+* `Existence.card_torsionBySet_adelicTorsion`: for `I ≠ 0` the `I`-torsion of `NumberFields.AdelicTorsion E n` has
   `N(I) ^ card n` elements.
-* `New.Variety.exists_level_conj_mem`: a principal level deep enough for finitely many isogenies.
+* `Existence.Variety.exists_level_conj_mem`: a principal level deep enough for finitely many isogenies.
 
 Notions from other files:
-* `New.Variety.SplitFinPlace`: The finite places w of E with w̄ ≠ w, that is, those split over the
+* `Existence.Variety.SplitFinPlace`: The finite places w of E with w̄ ≠ w, that is, those split over the
   maximal real subfield.
-* `New.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
+* `UnitaryGroups.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
   to `1` modulo `𝔑`.
-* `New.Variety.conjAtSplit w g`: for a split place w, the adelic matrix that is g⁻ᵀ at w, the
+* `Existence.Variety.conjAtSplit w g`: for a split place w, the adelic matrix that is g⁻ᵀ at w, the
   conjugate of g at w̄, and 1 elsewhere.
-* `New.Variety.heckeSum n k w j`: the Hecke element τ_{w,j}, the sum of
-  `New.Variety.invHeckeIsogeny w U` over the subspaces U of dimension j.
-* `New.Variety.IsSafe`: Safe places w of E: the place u of ℚ(√−d₀) below w satisfies
-  `New.GaloisRep.IsSplitPrimeToDisc`, and 𝔑 lies neither in w nor in any place above ū.
+* `Existence.Variety.heckeSum n k w j`: the Hecke element τ_{w,j}, the sum of
+  `Existence.Variety.invHeckeIsogeny w U` over the subspaces U of dimension j.
+* `Existence.Variety.IsSafe`: Safe places w of E: the place u of ℚ(√−d₀) below w satisfies
+  `ClassField.GaloisRep.IsSplitPrimeToDisc`, and 𝔑 lies neither in w nor in any place above ū.
 
 ## Relation to the literature
 
@@ -52,6 +52,8 @@ See also `GaloisRepresentations.Existence.Shimura.IntegralModel.TowerExistence`,
 `GaloisRepresentations.Existence.Shimura.AbelianScheme.IsogenyFlatness`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -59,24 +61,25 @@ noncomputable section
 /-!
 ## The tower of varieties and its required properties
 
-Conventions: `New.Variety.levelGU n 𝔑` is the principal level K(𝔑) in the similitude group
-`New.Variety.GU`; `New.Variety.GUPlus` is the monoid of similitudes with integral inverse;
-`New.Variety.ModuliPoint E n ν` is the type of analytic points a = (frame, reflection, ν marked
-vectors), with isomorphisms `New.Variety.ModuliPoint.IsLevelIso` and the action a·(g, α)
-`New.Variety.ModuliPoint.act`.
+Conventions: `UnitaryGroups.Variety.levelGU n 𝔑` is the principal level K(𝔑) in the similitude group
+`UnitaryGroups.Variety.GU`; `UnitaryGroups.Variety.GUPlus` is the monoid of similitudes with integral inverse;
+`Existence.Variety.ModuliPoint E n ν` is the type of analytic points a = (frame, reflection, ν marked
+vectors), with isomorphisms `Existence.Variety.ModuliPoint.IsLevelIso` and the action a·(g, α)
+`Existence.Variety.ModuliPoint.act`.
 -/
 
 section Model
 
 open NumberField CategoryTheory AlgebraicGeometry Fintype Module
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The tower of Kuga–Sato varieties over `R`, given by a list of properties. A level `i` is a
-finite set of pairs (non-zero integer of `E`, element of `New.Variety.GUPlus`), ordered by
+finite set of pairs (non-zero integer of `E`, element of `UnitaryGroups.Variety.GUPlus`), ordered by
 inclusion. The data are a base Z = `base`, schemes W_i = `cover i` with legs p_g = `leg i g` from
 W_i to Z (π = p_1), sets s_i = `legIndices i`, finite groups Δ_i = `deckGroup i` acting through
 `deck i`, maps m_α = `mulMap α` of Z, complex points `point i` and the relative dimension
 `dimension` of Z; the other fields are properties of these. -/
-structure New.Variety.Model {E : Type} [Field E] [CMBase E] (n : Type)
+structure Existence.Variety.Model {E : Type} [Field E] [CMBase E] (n : Type)
     [Fintype n] [DecidableEq n] (d₀ : ℕ) [HasQuadSubfield d₀ E] (𝔑 : 𝓞 E) (ν : ℕ)
     (R : Subalgebra (𝓞 E) E) where
   /-- The base scheme Z over `Spec R`. -/
@@ -161,17 +164,18 @@ end Model
 /-!
 ## Hecke elements τ_{w,j} at safe split places and their operators
 
-* `New.Variety.conj_conjAtSplit`, `New.Variety.conjAtSplit_dualComponent` (with its two parts
-  `New.Variety.conjAtSplit_dualComponent_mem_levelGU` and
-  `New.Variety.commute_inv_conjAtSplit_dualComponent_mul`): the embedding `New.Variety.conjAtSplit`
-  of GL_n(E_w) into the similitudes `New.Variety.GU` and its retraction `New.Variety.dualComponent`.
+* `Existence.Variety.conj_conjAtSplit`, `Existence.Variety.conjAtSplit_dualComponent` (with its two parts
+  `Existence.Variety.conjAtSplit_dualComponent_mem_levelGU` and
+  `Existence.Variety.commute_inv_conjAtSplit_dualComponent_mul`): the embedding `Existence.Variety.conjAtSplit`
+  of GL_n(E_w) into the similitudes `UnitaryGroups.Variety.GU` and its retraction `Existence.Variety.dualComponent`.
 -/
 
 section LocalHecke
 
 open NumberField Matrix CategoryTheory Set Module WithZero Valued
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 section
 
@@ -319,9 +323,9 @@ lemma conjAtSplit_dualComponent (h_notMem : 𝔑 ∉ (star w.val).asIdeal) {κ :
     commute_inv_conjAtSplit_dualComponent_mul (Subgroup.mem_inf.mp hκ).left⟩
 
 /-- Let w̄ ∤ 𝔑 and let b be a combination of elements g of D. Assume that each g in D lies in
-`New.Variety.GUPlus` and commutes with everything commuting with the local group at w. If in every
+`UnitaryGroups.Variety.GUPlus` and commutes with everything commuting with the local group at w. If in every
 representation b sends K(𝔑)-fixed vectors to vectors fixed by the preimage of K(𝔑) under
-`New.Variety.conjAtSplit` at w, then b lies in the Hecke algebra `heckeAlgebra n k 𝔑`: the
+`Existence.Variety.conjAtSplit` at w, then b lies in the Hecke algebra `heckeAlgebra n k 𝔑`: the
 combinations of elements of `GUPlus E n` that in every representation send K(𝔑)-fixed vectors to
 K(𝔑)-fixed vectors. -/
 lemma mem_heckeAlgebra_of_mem_fixedToEigen (h_notMem : 𝔑 ∉ (star w.val).asIdeal)
@@ -475,7 +479,7 @@ lemma invHeckeIsogeny_mem_GUPlus (w : SplitFinPlace E)
   · exact h_mul_locGL_mem _ _ ((adeleMap_mem_Ô _).2 (pow_mem hq_int _)) h_inv
 
 /-- Let `x` be fixed by the level K(𝔑), and let `w` be the safe place of the pair `s = (w, j)`. Then
-`x` is fixed by GL_n(O_w) (`New.localIntGL`), acting through `New.Variety.conjAtSplit w`. -/
+`x` is fixed by GL_n(O_w) (`UnitaryGroups.localIntGL`), acting through `Existence.Variety.conjAtSplit w`. -/
 lemma SafePlace.mem_levelSpace_conjAtSplit (hx : x ∈ levelSpace π (levelGU n 𝔑)) :
     x ∈ levelSpace (π.comp (conjAtSplit s.1)) (localIntGL n (s.1.val : FinPlace E)) := by
   intro a
@@ -491,7 +495,7 @@ lemma SafePlace.mem_levelSpace_conjAtSplit (hx : x ∈ levelSpace π (levelGU n 
 /-- Let `s = (w, j)` with `w` a safe place, and let `x` be fixed by K(𝔑) in the representation `π`.
 Then τ_{w,j} sends `x` to the j-th Hecke operator of GL_n(E_w) (acting through
 `conjAtSplit w`) applied to `x`, followed by the central scalar of the inverse of
-`New.Variety.uniformizerNorm w ^ j`. -/
+`Existence.Variety.uniformizerNorm w ^ j`. -/
 lemma asAlgebraHom_heckeSum (h : x ∈ levelSpace π (levelGU n 𝔑)) :
     π.asAlgebraHom (heckeSum n k s.1 s.2) x =
       π (centralScalar (uniformizerNorm s.1.val ^ s.2)⁻¹)
@@ -692,7 +696,7 @@ let F be a contravariant functor to k-modules. Suppose each pull-back along the 
 injective with image containing the Δ_i-invariants, and that for every safe place w and subspace U
 of the residue-field space, `invHeckeIsogeny w U` lies in `T.legIndices (I w)`, the set of matrices
 g whose legs p_g at level `I w` the fields of `T` speak about. Then the Hecke elements act on F(Z)
-by commuting operators, in the sense of `New.Variety.Model.IsHeckeAction`.
+by commuting operators, in the sense of `Existence.Variety.Model.IsHeckeAction`.
 
 Known result: Hecke algebra of a pair and its action by correspondences on the base of a tower. -/
 lemma Model.exists_isHeckeAction
@@ -739,22 +743,22 @@ lemma Model.exists_isHeckeAction
   -- `↓`: the fixed coset vector must be recognised before `cosetSum` unfolds around it
   simp [asAlgebraHom_tauHecke_comm s, ↓single_one_mem_levelSpace, cosetSum, cosetFn]
 
-end New.Variety
+end Existence.Variety
 
 end LocalHecke
 
 /-!
 ## Adelic torsion and multiplication by integers
 
-Degrees and torsion on the abelian schemes of a family `X : New.ThetaFamily D Z τ`.
+Degrees and torsion on the abelian schemes of a family `X : Existence.ThetaFamily D Z τ`.
 
-`New.ThetaObject X T` is a point `T ⟶ Z` of the base `Z` of the family. For such a point `y`,
+`Existence.ThetaObject X T` is a point `T ⟶ Z` of the base `Z` of the family. For such a point `y`,
 `y.groupScheme` is the abelian scheme over `T` pulled back along it, and `𝟙_ _ ⟶ y.groupScheme` is
-the group of its sections. `New.AdelicTorsion E n` is the module `(𝔸f E / Ô E)ⁿ`, an adelic model of
+the group of its sections. `NumberFields.AdelicTorsion E n` is the module `(𝔸f E / Ô E)ⁿ`, an adelic model of
 `(E / 𝓞 E)ⁿ`.
 -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry AddSubgroup NumberField Submodule Variety FractionalIdeal
   Module LinearMap Ideal Nat MonoidalCategory
@@ -834,7 +838,7 @@ lemma ThetaObject.isIsogeny_smul_id {a : 𝓞 E} (ha : a ≠ 0) :
     (.of_comp (c • 𝟙 y.groupScheme).left _)
 
 /-- Let A be the abelian variety of an object of the family over ℂ. Every injective O_E-linear map
-from `New.AdelicTorsion E D.Index` to A(ℂ) has all torsion points of A(ℂ) in its image. -/
+from `NumberFields.AdelicTorsion E D.Index` to A(ℂ) has all torsion points of A(ℂ) in its image. -/
 lemma ThetaObject.exists_apply_eq_of_torsion
     {f : AdelicTorsion E D.Index →ₗ[𝓞 E] 𝟙_ (Over (Spec (CommRingCat.of ℂ))) ⟶ x.groupScheme}
     (hf : Function.Injective f) (y : 𝟙_ (Over (Spec (CommRingCat.of ℂ))) ⟶ x.groupScheme)
@@ -859,7 +863,7 @@ lemma ThetaObject.exists_apply_eq_of_torsion
   obtain ⟨l, hl⟩ := h_bij.surjective ⟨y, hy⟩
   exact ⟨l, congrArg Subtype.val hl⟩
 
-end New
+end Existence
 
 /-! ## Levels for finitely many isogenies, torsion classes and finite index -/
 
@@ -867,7 +871,8 @@ section TowerLevels
 
 open NumberField Subgroup Submodule nonZeroDivisors
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n] {𝔑 : 𝓞 E}
   (𝔪 : (𝓞 E)⁰)
@@ -880,7 +885,7 @@ lemma levelGU_inf_one : levelGU n 𝔑 ⊓ levelGU n 1 = levelGU n 𝔑 :=
 
 open scoped Classical in
 /-- Let `𝔑 ≠ 0` and let `s` be a finite set of pairs `(𝔞, g)` of a nonzero integer of `E` and a
-similitude in `New.Variety.GUPlus`. There is a level `m` with `g⁻¹ K(m) g ⊆ K(𝔑) ∩ K(𝔞)` for all
+similitude in `UnitaryGroups.Variety.GUPlus`. There is a level `m` with `g⁻¹ K(m) g ⊆ K(𝔑) ∩ K(𝔞)` for all
 `(𝔞, g)` in `s` and for the pairs `(1, 1)` and `(m, 1)`. -/
 lemma exists_level_conj_mem (h𝔑 : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUPlus E n)) :
     ∃ m : (𝓞 E)⁰, ∀ x ∈ insert (m, 1) (insert 1 s), ∀ k ∈ levelGU n (m : 𝓞 E),
@@ -926,7 +931,7 @@ instance : ((levelGU n 𝔪).subgroupOf (levelGU n 𝔑)).FiniteIndex := by
     exact mt (relIndex_eq_zero_of_le_right h_le)
       ((isCompact_intGL isCompact_Ô).relIndex_ne_zero (isOpen_congruenceGL_span (by simp)))
 
-end New.Variety
+end Existence.Variety
 
 end TowerLevels
 

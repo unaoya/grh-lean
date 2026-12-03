@@ -16,11 +16,18 @@ is integral with an integral left inverse.
 Source: undetermined.
 -/
 
+open MatrixAlgebra
+
+namespace MatrixAlgebra.IsValuationPair
+end MatrixAlgebra.IsValuationPair
+namespace MatrixAlgebra.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Function
 
@@ -107,21 +114,23 @@ private lemma exists_firstCols_iff_of_hermite
   -- The factor `g` is absorbed into the basis.
   exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp [Matrix.mul_assoc]⟩
 
-/-- If the subring `O` of `R` satisfies `New.IsValuationPair` (any two elements `u`, `v` of `R` are
+open MatrixAlgebra.IsValuationPair in
+/-- If the subring `O` of `R` satisfies `MatrixAlgebra.IsValuationPair` (any two elements `u`, `v` of `R` are
 `O`-multiples of `(1 - ε) u + ε v` for an idempotent `ε` of `O`), then an `n × b` matrix `y` is the
 block of the columns `b` of an element of `GL n O` exactly when `y` has entries in `O` and a left
 inverse over `O`.
 With explicit splitting operations, `ValuationPairOps.exists_firstCols_iff` gives the same
 characterization. -/
-lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
+lemma _root_.MatrixAlgebra.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
     (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
   exists_firstCols_iff_of_hermite e (hO.hermite (Embedding.inl.trans e.toEmbedding) y)
 
+open MatrixAlgebra.ValuationPairOps in
 /-- Use Hermite factors from a supplied valuation pair operation to complete the first columns. -/
-lemma _root_.New.ValuationPairOps.exists_firstCols_iff (split : ValuationPairOps O) :
+lemma _root_.MatrixAlgebra.ValuationPairOps.exists_firstCols_iff (split : ValuationPairOps O) :
     (∃ k ∈ intGL n O, y = firstCols e k) ↔ IsPrimitiveMatrix O y :=
   exists_firstCols_iff_of_hermite e (split.exists_hermite (Embedding.inl.trans e.toEmbedding) y)
 
-end New
+end MatrixAlgebra
 
 end

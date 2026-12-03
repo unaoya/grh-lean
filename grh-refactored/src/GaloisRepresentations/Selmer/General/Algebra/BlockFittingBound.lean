@@ -9,37 +9,41 @@ Linear algebra over a discrete valuation ring O (written `DVR O`) with normalize
 v = `addVal O` and fraction field K. The valuation of a determinant of relations is bounded by the
 length of a module of solutions, taken modulo an element p or in K/O.
 
-* `New.Selmer.exists_rows_addVal_det_le`: let ψ : A → M_d(O) be onto, N an A-submodule of A^ι, p ≠ 0
+* `Selmer.exists_rows_addVal_det_le`: let ψ : A → M_d(O) be onto, N an A-submodule of A^ι, p ≠ 0
   and b < v(p). If the vectors modulo p killed by ψ(N) lie in a module of length at most b, then
   some square matrix B with rows in N has v(det ψ(B)) ≤ b, with ψ(B) read as a block matrix.
-* `New.Selmer.divQuot`: the map x ↦ x/p from O/p to K/O (`New.Selmer.DivisibleQuot`). For p ≠ 0 it
+* `Selmer.divQuot`: the map x ↦ x/p from O/p to K/O (`Selmer.DivisibleQuot`). For p ≠ 0 it
   is injective with image the p-torsion.
-* `New.Selmer.exists_rows_addVal_det_le_of_divisible`: the same bound when the vectors with entries
+* `Selmer.exists_rows_addVal_det_le_of_divisible`: the same bound when the vectors with entries
   in K/O killed by ψ(N) lie in a module of length at most b. It follows from the form modulo p and
   is the form that Ribet's lemma uses.
 
 The idea: as ψ is onto, any d linear forms in the span of the rows of the ψ(t), t ∈ N, are the rows
 of one ψ(t). So a basis of this span, divided into groups of d forms, gives B. The length of the
 solutions bounds the determinant of such a basis by the duality lemma
-`New.exists_matrix_addVal_det_le_length` for lattices in O^n.
+`NumberFields.exists_matrix_addVal_det_le_length` for lattices in O^n.
 
 ## Relation to the literature
 
 General linear algebra over a discrete valuation ring (elementary divisors).
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open IsDiscreteValuationRing Matrix Module Submodule Fintype Ideal LinearMap
 
+open NumberFields.Selmer in
 /-- Assemble the block rows from lifts of matrix units and the supplied relations. -/
-def New.Selmer.blockRowsOfLifts {O ι A d : Type} [CommRing O] [Ring A]
+def Selmer.blockRowsOfLifts {O ι A d : Type} [CommRing O] [Ring A]
     [Fintype d] [DecidableEq d] (E : Matrix d d O → A) (t : ι → d → ι → A) :
     Matrix ι ι A :=
   of fun k : ι ↦ ∑ c : d, E (updateRow 0 c 1) • t k c
 
+open NumberFields.Selmer in
 /-- The assembled matrix has rows in the relations module and the required block entries. -/
-lemma New.Selmer.blockRowsOfLifts_spec {O ι A d : Type} [CommRing O] [Ring A] [Algebra O A]
+lemma Selmer.blockRowsOfLifts_spec {O ι A d : Type} [CommRing O] [Ring A] [Algebra O A]
     [Fintype d] [DecidableEq d] (ψ : A →ₐ[O] Matrix d d O) (E : Matrix d d O → A)
     (hE : Function.RightInverse E ψ) (N : Submodule A (ι → A)) (t : ι → d → ι → A)
     (h_t : ∀ k c, t k c ∈ N) :
@@ -50,12 +54,13 @@ lemma New.Selmer.blockRowsOfLifts_spec {O ι A d : Type} [CommRing O] [Ring A] [
   have h_lift (x : Matrix d d O) : ψ (E x) = x := hE x
   simp [blockRowsOfLifts, h_lift, mul_apply, Matrix.sum_apply, updateRow_apply]
 
+open NumberFields.Selmer in
 /-- Let O be a discrete valuation ring (`DVR O`) with normalized valuation v = `addVal O`, let
 ψ : A → M_d(O) be onto, N an A-submodule of A^ι, p ≠ 0 and b < v(p). Write `QuotSpan p` for O/p,
 on whose vectors indexed by d the matrices act by multiplication. If all w in ((O/p)^d)^ι with
 ∑ j, ψ(t j) • w_j = 0 for every t ∈ N lie in a submodule Z of length at most b, then some square
 matrix B with rows in N has v(det ψ(B)) ≤ b, where ψ(B) is read as a block matrix. -/
-lemma New.Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O] [Fintype ι]
+lemma Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O] [Fintype ι]
     [DecidableEq ι] [Ring A] [Algebra O A] [Fintype d] [DecidableEq d] (ψ : A →ₐ[O] Matrix d d O)
     (hψ : Function.Surjective ψ) (N : Submodule A (ι → A)) {p : O} (hp : p ≠ 0) {b : ℕ∞}
     (hb : b < addVal O p) {Z : Submodule O (ι → d → QuotSpan p)} (hZ : length O Z ≤ b)
@@ -107,7 +112,9 @@ lemma New.Selmer.exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O
     det_M.trans_lt (hb.trans_le (addVal_le_iff_dvd.2 congr_p))
   rwa [AddValuation.map_eq_of_lt_sub _ h_lt]
 
-namespace New.Selmer
+namespace Selmer
+section  -- was `namespace Selmer`
+open NumberFields.Selmer
 
 variable {O : Type} [CommRing O] [DVR O]
 
@@ -230,4 +237,5 @@ lemma exists_rows_addVal_det_le_of_divisible {ι A d : Type} [Fintype ι] [Decid
   obtain ⟨ϖ, hϖ⟩ := exists_irreducible O
   exact exists_rows_addVal_det_le_of_divisible_of_uniformizer ϖ hϖ ψ hψ N hZ hZ_mem
 
-end New.Selmer
+end
+end Selmer

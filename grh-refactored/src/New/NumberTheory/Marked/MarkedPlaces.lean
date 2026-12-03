@@ -18,6 +18,8 @@ a-places, for an exceptional prime below the cutoff. A full mark meets each
 conjugate pair of primes induced by an a-place.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open HeckeColength

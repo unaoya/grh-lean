@@ -11,6 +11,8 @@ the unipotent quotient. Its matrix coefficients give the amplitude blocks
 for the residue group indexed by prime and then by place.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

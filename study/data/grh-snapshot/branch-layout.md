@@ -75,7 +75,7 @@
       - （小さい子 6、計 6 宣言）
     - `New.Selmer.denominatorLe_range_goodLift` → `New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial` → `New.Data.goodForm_inf_eigenPart_eq_bot_of_eq_bot` → `New.Data.finrank_goodForm_inf_eigenPart_eq` → `New.Data.exists_heckeSeparatingProduct_coordinates` ［11］ ｛LowerBound.RegularFamily.ProjectionForLifts ×2、AutomorphicForm.FormSpaces.GoodFormMultiplicities ×2、AutomorphicForm.FormSpaces.HeckeEigensystems｝
       - （小さい子 2、計 4 宣言）
-    - `New.Selmer.DenominatorLe.norm_inner_starProjection_le` → `New.Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le` → `New.LValueData.isOrthogonalToFalseLifts_sum_normalizedCentralOp_inv` ［11］ ｛ThetaLift.PairLifts.RankOneProjectionBound ×2、ThetaLift.PairLifts.CentralTranslations｝
+    - `ThetaLift.Selmer.DenominatorLe.norm_inner_starProjection_le` → `ThetaLift.Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le` → `New.LValueData.isOrthogonalToFalseLifts_sum_normalizedCentralOp_inv` ［11］ ｛ThetaLift.PairLifts.RankOneProjectionBound ×2、ThetaLift.PairLifts.CentralTranslations｝
       - （小さい子 5、計 7 宣言）
     - `New.Selmer.exists_isMainSummand_descentPair` ［5］ ｛LowerBound.RegularFamily.MainSummands｝
       - （小さい子 3、計 4 宣言）
@@ -110,24 +110,24 @@
     - （小さい子 27、計 31 宣言）
   - `New.Rows.stdClassSum_gramForm_kernelVector_eq_zero` → `New.Rows.stdClassSum_gramForm_eq_zero` → `New.Rows.integral_conj_pairTheta_mul_algFormCoeff_eq_zero` ［142］ ｛LowerBound.FalseLifts.PeriodVanishing、LowerBound.FalseLifts.KernelPeriodVanishing ×2｝
     - `New.Rows.descentsVanish_hyperbolicSum` ［132］ ｛LowerBound.FalseLifts.DescentTowerVanishing｝
-      - `New.DescentPair.descentsVanish_of_hyperplaneSumsAnnihilate` ［110］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
-        - `New.DescentPair.eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio` ［42］ ｛LowerBound.FalseLifts.DescentKernelAverages｝
-          - `New.DescentPair.eq_smul_translatedBlockFn` ［15］ ｛LowerBound.FalseLifts.DescentPointActions｝
-            - `New.DescentPair.assembleCompletedBlockColumns_spec` ［7］ ｛LowerBound.FalseLifts.DescentPointActions｝
+      - `ThetaLift.DescentPair.descentsVanish_of_hyperplaneSumsAnnihilate` ［110］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
+        - `ThetaLift.DescentPair.eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio` ［42］ ｛LowerBound.FalseLifts.DescentKernelAverages｝
+          - `ThetaLift.DescentPair.eq_smul_translatedBlockFn` ［15］ ｛LowerBound.FalseLifts.DescentPointActions｝
+            - `ThetaLift.DescentPair.assembleCompletedBlockColumns_spec` ［7］ ｛LowerBound.FalseLifts.DescentPointActions｝
               - （小さい子 5、計 6 宣言）
             - （小さい子 6、計 7 宣言）
           - （小さい子 18、計 26 宣言）
-        - `New.DescentPair.descentPairing_eq_zero_of_not_hasIntegralBlockRatio` ［38］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
+        - `ThetaLift.DescentPair.descentPairing_eq_zero_of_not_hasIntegralBlockRatio` ［38］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
           - `New.exists_isAnnihilatingRow_of_not_hasIntegralBlockRatio` ［11］ ｛LowerBound.FalseLifts.FiniteAdelicCosets｝
             - （小さい子 6、計 10 宣言）
-          - `New.DescentPair.sum_blockAction_eq_zero` ［7］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
+          - `ThetaLift.DescentPair.sum_blockAction_eq_zero` ［7］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
             - （小さい子 4、計 6 宣言）
-          - `New.DescentPair.stdLevelAtPlaceOuterProduct_spec` ［6］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
+          - `ThetaLift.DescentPair.stdLevelAtPlaceOuterProduct_spec` ［6］ ｛LowerBound.FalseLifts.InitialDescentVanishing｝
             - （小さい子 5、計 5 宣言）
           - （小さい子 12、計 13 宣言）
         - （小さい子 26、計 29 宣言）
       - `New.SiegelWeil.descentsVanish_add_planes` ［19］ ｛LowerBound.FalseLifts.HyperbolicPlaneStep｝
-        - `New.SiegelWeil.DescentsVanish.bddAbove_lift` → `New.SiegelWeil.norm_theta_sub_zeroTerm_le_after_translation` ［11］ ｛LowerBound.FalseLifts.HyperbolicPlaneStep ×2｝
+        - `ThetaLift.SiegelWeil.DescentsVanish.bddAbove_lift` → `New.SiegelWeil.norm_theta_sub_zeroTerm_le_after_translation` ［11］ ｛LowerBound.FalseLifts.HyperbolicPlaneStep ×2｝
           - （小さい子 6、計 7 宣言）
         - （小さい子 3、計 7 宣言）
       - （小さい子 2、計 2 宣言）
@@ -264,8 +264,8 @@
     - `New.Data.gaugeLe_compositeLift_at_N` ［60］ ｛UpperBound.Divisibility.LevelPrime.ValuationAtLevel｝
       - `New.Data.gluedDoubleLiftChainFactor_spec` ［38］ ｛ThetaLift.UpperRow.LiftsAtLevelPrime｝
         - `New.Data.doubleLiftChain_eq_smul_chain` ［33］ ｛ThetaLift.UpperRow.LiftsAtLevelPrime｝
-          - `New.IsSplitLevel.compUpTo_gluedLift_eq_smul` ［24］ ｛ThetaLift.UpperRow.LiftLawsModuloN｝
-            - `New.IsSplitLevel.LiftLaw.glued_eq_direct_direct_upOperator` → `New.IsSplitLevel.LiftLaw.sum_charDatum_lastColDatum` ［8］ ｛ThetaLift.UpperRow.LiftLawsModuloN ×2｝
+          - `AutomorphicForm.IsSplitLevel.compUpTo_gluedLift_eq_smul` ［24］ ｛ThetaLift.UpperRow.LiftLawsModuloN｝
+            - `AutomorphicForm.IsSplitLevel.LiftLaw.glued_eq_direct_direct_upOperator` → `AutomorphicForm.IsSplitLevel.LiftLaw.sum_charDatum_lastColDatum` ［8］ ｛ThetaLift.UpperRow.LiftLawsModuloN ×2｝
               - （小さい子 6、計 6 宣言）
             - （小さい子 12、計 15 宣言）
           - （小さい子 8、計 8 宣言）

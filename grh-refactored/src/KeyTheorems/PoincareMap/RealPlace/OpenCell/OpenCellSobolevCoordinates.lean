@@ -13,9 +13,11 @@ the section. The derivative of this parametrization controls the Sobolev bound.
 Source: undetermined.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section SobolevCell
 
@@ -26,36 +28,36 @@ open Complex ComplexOrder Set Metric Function Fintype Matrix MeasureTheory Subgr
 `(0, a, b)` stands for the real part of the entry `(a, b)`, and `(1, a, b)` for its imaginary
 part. The name `FrameMatrixRealEntryIndex` distinguishes this index of matrix entries from
 coordinates of frame vectors (`FrameCoord` is the former name). -/
-abbrev New.Shape.FrameMatrixRealEntryIndex (𝔰 : Shape) : Type :=
+abbrev MatrixAlgebra.Shape.FrameMatrixRealEntryIndex (𝔰 : Shape) : Type :=
   Fin 2 × Fin (𝔰.ϱ + 1) × Fin (𝔰.ϱ + 1)
 
 /-- The positions `(a, b)` of the entries of a matrix in `G₁`; they index the matrix units. -/
-abbrev New.Shape.EntryIndex (𝔰 : Shape) : Type := 𝔰.BesselIndex × 𝔰.BesselIndex
+abbrev MatrixAlgebra.Shape.EntryIndex (𝔰 : Shape) : Type := 𝔰.BesselIndex × 𝔰.BesselIndex
 
 /-- The product of the Haar measures of `U(κ)` and `𝖴⁰ = besselU0`, times the constant
 `openCellConst * c ^ (|κ| - 1)`. The constant is the lower bound of `lintegral_gramSection_le` for
 the density of Haar measure of `G₁`, in the coordinates of the open cell, at a matrix `Z` with
 `gramDiscReal Z = c`. The name `scaledFixerProductHaar` specifies the factor and Haar product
 in the measure formerly called `fixerMeasure`. -/
-noncomputable def New.Shape.scaledFixerProductHaar (𝔰 : Shape) (c : ℝ) :
+noncomputable def MatrixAlgebra.Shape.scaledFixerProductHaar (𝔰 : Shape) (c : ℝ) :
     Measure (U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0) :=
   ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) • volume.prod 𝔰.besselHaar₀
 
-instance (𝔰 : New.Shape) (c : ℝ) : SFinite (𝔰.scaledFixerProductHaar c) :=
+instance (𝔰 : MatrixAlgebra.Shape) (c : ℝ) : SFinite (𝔰.scaledFixerProductHaar c) :=
   inferInstanceAs (SFinite (_ • _))
 
 /-- The pairs `(h, u)` in `U(κ) × 𝖴⁰`, `𝖴⁰ = besselU0`, such that `u` has operator norm at most
 `R`. -/
-def New.Shape.fixerBall (𝔰 : Shape) (R : ℝ) :
+def MatrixAlgebra.Shape.fixerBall (𝔰 : Shape) (R : ℝ) :
     Set (U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0) :=
   {ω | ‖(ω.2 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ R}
 
-lemma New.Shape.mem_fixerBall {𝔰 : Shape} {R : ℝ}
+lemma MatrixAlgebra.Shape.mem_fixerBall {𝔰 : Shape} {R : ℝ}
     {ω : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0} :
     ω ∈ 𝔰.fixerBall R ↔ ‖(ω.2 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ R :=
   Iff.rfl
 
-lemma New.Shape.measurableSet_fixerBall (𝔰 : Shape) (R : ℝ) : MeasurableSet (𝔰.fixerBall R) :=
+lemma MatrixAlgebra.Shape.measurableSet_fixerBall (𝔰 : Shape) (R : ℝ) : MeasurableSet (𝔰.fixerBall R) :=
   measurableSet_le (by fun_prop) measurable_const
 
 /-- The standard real coordinates `x` give the complex frame matrix with entry

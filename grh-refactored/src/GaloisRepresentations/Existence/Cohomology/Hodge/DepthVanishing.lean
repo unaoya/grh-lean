@@ -7,28 +7,30 @@ public import GaloisRepresentations.Existence.PadicComparison.Descent.AlmostDesc
 /-!
 # Vanishing of Hodge cohomology with supports below the depth, and Zariski descent
 
-* `New.Variety.depth_vanishing`: the abstract induction on a regular sequence.
-* `New.Variety.DepthVanishing.subsingleton_of_isWeaklyRegular`: for a pair `c = (A, M)`, the
-  cohomology of `h_c` relative to the locus `New.Variety.someUnitLocus f` where some `f i` is a unit
+* `Existence.Variety.depth_vanishing`: the abstract induction on a regular sequence.
+* `Existence.Variety.DepthVanishing.subsingleton_of_isWeaklyRegular`: for a pair `c = (A, M)`, the
+  cohomology of `h_c` relative to the locus `Existence.Variety.someUnitLocus f` where some `f i` is a unit
   vanishes below the depth of the ideal `(f)`.
-* `New.Variety.hodge_vanishing_along_diagonal`: on a chart with étale coordinates `x_1, …, x_{2d}`
+* `Existence.Variety.hodge_vanishing_along_diagonal`: on a chart with étale coordinates `x_1, …, x_{2d}`
   and the ideal of the `x_i - x_{d+i}` (the diagonal), it vanishes in degrees below `d`.
-* `New.Variety.isCohomEquiv_someUnitLocus_of_span_eq_top`,
-  `New.Variety.hasZariskiDescent_hodgeCoeff`: for the unit ideal it vanishes in all degrees, which
+* `Existence.Variety.isCohomEquiv_someUnitLocus_of_span_eq_top`,
+  `Existence.Variety.hasZariskiDescent_hodgeCoeff`: for the unit ideal it vanishes in all degrees, which
   gives Zariski descent for Hodge cohomology.
 
-`New.Variety.H N F n` is `Ext^n(N, F)` in functors to abelian groups, `New.Variety.relFreeAb U` is
-`ℤ[V] / ℤ[U]` for `U ⊆ V`, and `New.Variety.hodgeCoeff` is the coefficient functor `(A, M) ↦ ⋀_A M`.
+`Existence.Variety.H N F n` is `Ext^n(N, F)` in functors to abelian groups, `Existence.Variety.relFreeAb U` is
+`ℤ[V] / ℤ[U]` for `U ⊆ V`, and `Existence.Variety.hodgeCoeff` is the coefficient functor `(A, M) ↦ ⋀_A M`.
 
 Notions from other files:
-* `New.Variety.HodgeTest`: a test for Hodge cohomology over k, namely a commutative k-algebra A and
+* `Existence.Variety.HodgeTest`: a test for Hodge cohomology over k, namely a commutative k-algebra A and
   a finite index set ι, standing for the pair (A, M) with M = A^ι.
-* `New.Variety.reprBy`: the functor h_A = Hom(A,−) represented by the object A.
+* `Existence.Variety.reprBy`: the functor h_A = Hom(A,−) represented by the object A.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` for sources.
 -/
+
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
 
 @[expose] public section
 
@@ -55,7 +57,8 @@ lemma bijective_lTensor_lTensor_toAlgHom_away {R B : Type} [CommRing R] [CommRin
   rw [← h_F_eq, LinearMap.coe_restrictScalars]
   exact isBaseChange (.powers a) _ F
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 variable {A k ι : Type} [CommRing A] [CommRing k] {c : HodgeTest k} {n d : ℕ} [Fintype ι]
 
@@ -319,7 +322,7 @@ lemma hodge_vanishing_along_diagonal {x : Fin (d + d) → c.baseAlg} (hx_etale :
     (isWeaklyRegular_X_castAdd (k := k) d).of_flat
   simp [ofList, Set.range, algebraMap_toAlgebra, σ]
 
-/-- Zariski descent for Hodge cohomology (`New.Variety.HasZariskiDescent`), with the pair `(A, M)`
+/-- Zariski descent for Hodge cohomology (`Existence.Variety.HasZariskiDescent`), with the pair `(A, M)`
 seen through its square-zero extension `A ⊕ M`: a subfunctor that is locally everything for these
 rings is dense for the coefficients `(A, M) ↦ ⋀_A M`. -/
 lemma hasZariskiDescent_hodgeCoeff :
@@ -345,4 +348,4 @@ lemma hasZariskiDescent_hodgeCoeff :
   exact (h_dense.mono fun X' g ⟨i, h_unit⟩ ↦
     hs_sub i.prop _ _ (isUnit_iff_isUnit_fst.2 h_unit)).isCohomEquiv
 
-end New.Variety
+end Existence.Variety

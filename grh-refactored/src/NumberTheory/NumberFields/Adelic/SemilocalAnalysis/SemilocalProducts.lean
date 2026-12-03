@@ -6,34 +6,39 @@ public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 /-!
 # Products of completions at finite sets of places and approximation of adeles by elements of E
 
-Let `S` be a finite set of finite places of the number field `E`. The ring `New.LocProd S` is the
+Let `S` be a finite set of finite places of the number field `E`. The ring `NumberFields.LocProd S` is the
 product of the completions `E_w` for `w ∈ S`, and `O` is the product of their rings of integers. The
-file relates `New.LocProd S` to the finite adeles through the projection `New.evalPlaces S` and the
-extension by zero `New.adeleOfLocal S`. It computes the projection of Haar measure and the
-generalized index of an element of `New.LocProd S`, and it bounds the zeta function of `O`. For a CM
-field `E` and `S` stable under conjugation it defines the involution of `New.LocProd S`.
+file relates `NumberFields.LocProd S` to the finite adeles through the projection `NumberFields.evalPlaces S` and the
+extension by zero `NumberFields.adeleOfLocal S`. It computes the projection of Haar measure and the
+generalized index of an element of `NumberFields.LocProd S`, and it bounds the zeta function of `O`. For a CM
+field `E` and `S` stable under conjugation it defines the involution of `NumberFields.LocProd S`.
 
 ## Main definitions and results
 
-* `New.integralOff`, `New.locProd_O_eq_map_evalPlaces`, `New.map_evalPlaces_restrict_volume`: the
-  adeles integral off `S`, and the effect of the projection `New.evalPlaces S` on the integral
-  adeles `New.Ô E` and on Haar measure.
-* `New.idealZeta_locProd_le`, `New.genIndex_eq_inv_prod_norm`, `New.sqrt_genIndex_le_prod_norm`: the
+* `NumberFields.integralOff`, `NumberFields.locProd_O_eq_map_evalPlaces`, `NumberFields.map_evalPlaces_restrict_volume`: the
+  adeles integral off `S`, and the effect of the projection `NumberFields.evalPlaces S` on the integral
+  adeles `NumberFields.Ô E` and on Haar measure.
+* `NumberFields.idealZeta_locProd_le`, `NumberFields.genIndex_eq_inv_prod_norm`, `NumberFields.sqrt_genIndex_le_prod_norm`: the
   zeta function of `O` and the generalized index.
 
 Notions from other files:
-* `𝔸f E`, `New.Ô E`: the finite adeles of `E` and the subring of those integral at every place.
-* `New.LocField w`, `New.LocInt w`: the completion `E_w` at the finite place `w` and its integers.
-* `New.genIndex a`: the inverse of the factor by which the unit `a` scales Haar measure, and `0` if
+* `𝔸f E`, `NumberFields.Ô E`: the finite adeles of `E` and the subring of those integral at every place.
+* `NumberFields.LocField w`, `NumberFields.LocInt w`: the completion `E_w` at the finite place `w` and its integers.
+* `Analysis.genIndex a`: the inverse of the factor by which the unit `a` scales Haar measure, and `0` if
   `a` is not a unit.
 * `Φ w`: the chosen complex embedding of `E` at the infinite place `w`, given by
-  `New.PlaceEmbedding E`, which is part of `New.CMType E`.
-* `New.HasPrimitiveRoot5040 E`: the CM field `E` contains a primitive `5040`-th root of unity.
+  `NumberFields.PlaceEmbedding E`, which is part of `NumberFields.CMType E`.
+* `NumberFields.HasPrimitiveRoot5040 E`: the CM field `E` contains a primitive `5040`-th root of unity.
 
 ## Relation to the literature
 
 Known; see `Lib.Adelic.Adeles.Basic` for sources.
 -/
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.Filling
+end NumberFields.Filling
 
 @[expose] public section
 
@@ -41,16 +46,16 @@ open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 /-!
 ## Projection to finitely many places and extension by zero
 
-For a finite set `P` of finite places, `New.evalPlaces P` sends a finite adele to its components in
-the product `New.LocProd P` of the completions at `P`, and `New.adeleOfLocal P` extends such
+For a finite set `P` of finite places, `NumberFields.evalPlaces P` sends a finite adele to its components in
+the product `NumberFields.LocProd P` of the completions at `P`, and `NumberFields.adeleOfLocal P` extends such
 components by zero. Both are continuous, `evalPlaces P ∘ adeleOfLocal P` is the identity
-(`New.evalPlaces_adeleOfLocal`), and `adeleOfLocal P ∘ evalPlaces P` is multiplication by the
-idempotent `New.idem P` (`New.adeleOfLocal_evalPlaces`).
+(`NumberFields.evalPlaces_adeleOfLocal`), and `adeleOfLocal P ∘ evalPlaces P` is multiplication by the
+idempotent `NumberFields.idem P` (`NumberFields.adeleOfLocal_evalPlaces`).
 -/
 
 section LocalComponents
@@ -115,10 +120,10 @@ end LocalComponents
 /-!
 ## Measure, zeta function and generalized index of the product of completions
 
-Here `O` is the subring `New.SemilocalField.O` of `New.LocProd S`, the product of the rings of
-integers; it is compact, open and of volume one. The units of `New.LocProd S` embed openly into
-`New.LocProd S` (`IsOpenUnits`). For `S` stable under conjugation, `New.LocProd S` has a continuous
-involution, and `O` satisfies `New.IsAdelic` under `New.HasPrimitiveRoot5040 E`: it is open,
+Here `O` is the subring `NumberFields.SemilocalField.O` of `NumberFields.LocProd S`, the product of the rings of
+integers; it is compact, open and of volume one. The units of `NumberFields.LocProd S` embed openly into
+`NumberFields.LocProd S` (`IsOpenUnits`). For `S` stable under conjugation, `NumberFields.LocProd S` has a continuous
+involution, and `O` satisfies `MatrixAlgebra.IsAdelic` under `NumberFields.HasPrimitiveRoot5040 E`: it is open,
 compact, stable under `star` and a valuation pair, and it contains a skew unit and an element of
 norm `-1`.
 -/
@@ -136,6 +141,7 @@ def integralOff : Subring (𝔸f E) := ⨅ w ∉ S, (LocInt w).toSubring.comap (
 /-- The diagonal ring homomorphism from `E` to the product of the completions `E_w`, `w ∈ S`. -/
 abbrev ratToPlaces : E →+* LocProd S := (evalPlaces S).comp (algebraMap E (𝔸f E))
 
+open MatrixAlgebra.Filling UnitaryGroups.Filling in
 /-- The ring of `S`-integers of `E`: the elements integral at every finite place outside `S`. -/
 abbrev Filling.ratIntegralOff : Subring E := (integralOff S).comap (algebraMap E (𝔸f E))
 
@@ -212,8 +218,8 @@ lemma idealZeta_locProd_le (μ : ℕ) : idealZeta (O : Subring (LocProd S)) μ �
       (Subtype.map_injective _ (Ideal.comap_injective_of_surjective f hf))
       fun I ↦ (I.val.cardQuot : ℝ≥0∞)⁻¹ ^ μ
 
-/-- The projection carries Haar measure on the adeles that are integral off `S` to `New.volÔ E`, the
-mass of `New.Ô E`, times the Haar measure of `New.LocProd S` that gives `O` mass one. -/
+/-- The projection carries Haar measure on the adeles that are integral off `S` to `NumberFields.volÔ E`, the
+mass of `NumberFields.Ô E`, times the Haar measure of `NumberFields.LocProd S` that gives `O` mass one. -/
 lemma map_evalPlaces_restrict_volume :
     (volume.restrict (integralOff S : Set (𝔸f E))).map (evalPlaces S) =
       volÔ E • (volume : Measure (LocProd S)) := by
@@ -394,6 +400,6 @@ instance [HasPrimitiveRoot5040 E] : IsAdelic (O : Subring (LocProd S)) where
 
 end SemilocalPlace
 
-end New
+end NumberFields
 
 end

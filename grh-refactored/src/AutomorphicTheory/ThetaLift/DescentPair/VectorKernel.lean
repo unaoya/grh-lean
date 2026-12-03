@@ -5,39 +5,41 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 /-!
 # The theta kernel of a descent pair with values in the weight representation
 
-For a descent pair `O : New.DescentPair` with spaces `W` and `V`, the theta kernels of the data
+For a descent pair `O : ThetaLift.DescentPair` with spaces `W` and `V`, the theta kernels of the data
 `v_{P_ξ} ⊗ Ψ_bl ⊗ vac = O.fockDatum ξ` depend linearly on the vector `ξ` of the representation of
 weight `(O.columnCount, O.detExp)`. Here `v_{P_ξ}` is the Fock vector of the polynomial
 `P_ξ = O.fockPoly ξ`, and `Ψ_bl ⊗ vac = O.blockDatum` is the finite datum: a block datum at the
 places of the level and the vacuum at the other finite places. So there is one kernel `θ_W(g, h)`
 with values in this representation such that the kernel of `O.fockDatum ξ` is `⟨ξ̄, θ_W(g, h)⟩`. The
-pairing `⟨ζ, η⟩` is `New.gramForm ζ η`, conjugate linear in `ζ`.
+pairing `⟨ζ, η⟩` is `DiscreteSeries.gramForm ζ η`, conjugate linear in `ζ`.
 
 ## Main definitions and results
 
-* `New.DescentPair.vectorKernel`, `New.DescentPair.gramForm_vectorKernel`: the kernel `θ_W(g, h)`
+* `ThetaLift.DescentPair.vectorKernel`, `ThetaLift.DescentPair.gramForm_vectorKernel`: the kernel `θ_W(g, h)`
   and its defining property.
-* `New.DescentPair.vectorKernelForm`: the function `θ_W(g, ·)` as an algebraic form on `V`.
-* `New.DescentPair.normalizedDescent_eq_inner_vectorKernelForm`: the normalized descent
-  `New.DescentPair.normalizedDescent` of a form `Ξ` on `V` has the value `⟨θ_W(g, ·), Ξ⟩` at `g`.
+* `ThetaLift.DescentPair.vectorKernelForm`: the function `θ_W(g, ·)` as an algebraic form on `V`.
+* `ThetaLift.DescentPair.normalizedDescent_eq_inner_vectorKernelForm`: the normalized descent
+  `ThetaLift.DescentPair.normalizedDescent` of a form `Ξ` on `V` has the value `⟨θ_W(g, ·), Ξ⟩` at `g`.
 
 Notions from other files:
-* `New.DescentPair`: the data of a space `W` of signs `O.signs`, an embedding of its index set in
+* `ThetaLift.DescentPair`: the data of a space `W` of signs `O.signs`, an embedding of its index set in
   that of `V = I_n`, weights and a character, from which `(O.columnCount, O.detExp)` and the level
   are built.
-* `New.WeylIndex n κ`: the index set of the coordinates of the representation of weight `κ`, on
-  which `New.weylGramOver` is the Gram matrix of `New.gramForm`.
-* `New.G E s`, `New.Gf E n`: the adelic unitary group of signs `s` and the finite part of that of
-  the standard definite space `New.stdSpace E n = I_n`.
-* `New.stdClassSum K f`: the sum of `f` over the double cosets of the rational points and `K`, each
+* `SchurModule.WeylIndex n κ`: the index set of the coordinates of the representation of weight `κ`, on
+  which `SchurModule.weylGramOver` is the Gram matrix of `DiscreteSeries.gramForm`.
+* `UnitaryGroups.G E s`, `UnitaryGroups.Gf E n`: the adelic unitary group of signs `s` and the finite part of that of
+  the standard definite space `UnitaryGroups.stdSpace E n = I_n`.
+* `AutomorphicForm.stdClassSum K f`: the sum of `f` over the double cosets of the rational points and `K`, each
   weighted by the inverse of the order of its automorphism group.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 noncomputable section
 
-namespace New.DescentPair
+namespace ThetaLift.DescentPair
 
 open Matrix Space ComplexConjugate ComplexOrder
 
@@ -45,7 +47,7 @@ variable {E r n : Type} [Field E] [CMType E] [WeilData E] [Fintype r] [Decidable
   [DecidableEq n] (O : DescentPair E r n)
 
 /-- The value at `ξ` of the linear form `O.conjKernel g h` is the conjugate of the theta kernel at
-`(g, h)` of `O.fockDatum (star ξ)`. The kernel `New.pairTheta` is formed with the characters
+`(g, h)` of `O.fockDatum (star ξ)`. The kernel `Weil.pairTheta` is formed with the characters
 `O.charW` and `O.charV` at the point `(g, 1, h)`, whose component `(1, h)` in `U(V)(𝔸)` is trivial
 at the infinite places. -/
 lemma conjKernel_apply (g : G E O.signs) (h : Gf E n) (ξ : WeylIndex n O.columnCount → ℂ) :
@@ -63,12 +65,12 @@ lemma normalizedDescent_apply (Ξ : O.FormV) (g : G E O.signs) :
 /-- The theta kernel `θ_W(g, h)` with values in the representation of weight
 `(O.columnCount, O.detExp)`, for `g` in `U(W)(𝔸)` and a finite point `h` of `U(V)`. It is the vector
 whose pairing with `ζ` is the theta kernel of the datum `O.fockDatum (star ζ)` at `(g, h)`
-(`New.DescentPair.gramForm_vectorKernel`). -/
+(`ThetaLift.DescentPair.gramForm_vectorKernel`). -/
 def vectorKernel (g : G E O.signs) (h : Gf E n) : WeylIndex n O.columnCount → ℂ :=
   weylGramOver⁻¹ *ᵥ fun i : WeylIndex n O.columnCount ↦ conj (O.conjKernel g h (Pi.single i 1))
 
 /-- For every coordinate vector `ζ` of the representation of weight `(O.columnCount, O.detExp)`, the
-Gram pairing `⟨ζ, θ_W(g, h)⟩` is the theta kernel `New.pairTheta` of `O.fockDatum (star ζ)` at
+Gram pairing `⟨ζ, θ_W(g, h)⟩` is the theta kernel `Weil.pairTheta` of `O.fockDatum (star ζ)` at
 `(g, 1, h)`. -/
 lemma gramForm_vectorKernel (g : G E O.signs) (h : Gf E n) (ζ : WeylIndex n O.columnCount → ℂ) :
     gramForm ζ (O.vectorKernel g h) =
@@ -173,6 +175,6 @@ lemma normalizedDescent_eq_inner_vectorKernelForm (Ξ : O.FormV) (g : G E O.sign
     simp only [normalizedDescent_apply, vectorKernelForm_apply, gramForm_vectorKernel_left]
   exact h_sum.trans (LevelPlaces.LevelForm.innerAt_eq_stdClassSum 1 (O.vectorKernelForm g) Ξ).symm
 
-end New.DescentPair
+end ThetaLift.DescentPair
 
 end

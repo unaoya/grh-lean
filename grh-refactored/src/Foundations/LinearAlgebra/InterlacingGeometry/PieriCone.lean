@@ -6,19 +6,19 @@ public import Foundations.LinearAlgebra.Base -- shake: keep
 # The Pieri cone, the step map and the slab: interlacing and volume of the cone
 
 Vectors `ν` are real functions on pairs `(b, j)`, with `b` in `Fin k` and `j` a letter (in `ZMod N`
-for the final volume formula). The step map `New.permStep` sends `ν` to signed gaps between
-consecutive letters, twisted by permutations. The cone `New.pieriCone v P` is cut out by Pieri's
+for the final volume formula). The step map `MatrixAlgebra.permStep` sends `ν` to signed gaps between
+consecutive letters, twisted by permutations. The cone `MatrixAlgebra.pieriCone v P` is cut out by Pieri's
 inequalities, one half of the interlacing inequalities between `ν` and `P` times its shift. The slab
-`New.degreeSlab k D` is the set of nonnegative vectors whose sum at each letter `j` lies in the unit
+`MatrixAlgebra.degreeSlab k D` is the set of nonnegative vectors whose sum at each letter `j` lies in the unit
 interval `[D j - 1, D j]`, a product of slices of orthants.
 
 ## Main definitions and results
 
-* `New.detOneSubPerm`: the determinant `det (1 - τ / q)` for a permutation `τ` of coordinates.
-* `New.det_interlacing_indicator`: interlacing of two decreasing sequences is the determinant of a
+* `MatrixAlgebra.detOneSubPerm`: the determinant `det (1 - τ / q)` for a permutation `τ` of coordinates.
+* `MatrixAlgebra.det_interlacing_indicator`: interlacing of two decreasing sequences is the determinant of a
   matrix of indicators.
-* `New.volume_real_inter_degreeSlab_eq_signed_sum`, `New.prod_mul_volume_real_inter_degreeSlab`: for
-  `P > 1`, a set whose preimage under `New.permStep` (with trivial permutations) is the cone fills a
+* `MatrixAlgebra.volume_real_inter_degreeSlab_eq_signed_sum`, `MatrixAlgebra.prod_mul_volume_real_inter_degreeSlab`: for
+  `P > 1`, a set whose preimage under `MatrixAlgebra.permStep` (with trivial permutations) is the cone fills a
   fraction of the slab given by a signed sum over permutations, equal to
   `∏ l < k, (q - 1) / (q ^ (l + 1) - 1)` with `q = P ^ N`.
 
@@ -35,9 +35,11 @@ the application `v j` is true for even `j`.
 See `KeyTheorems.HeckeColength.BoundedDefect.DefectCount` for related work.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 section SignedCount
 
@@ -555,4 +557,4 @@ theorem prod_mul_volume_real_inter_degreeSlab {k N : ℕ} [NeZero N] {v : ZMod N
 
 end InterlacingCone
 
-end New
+end MatrixAlgebra

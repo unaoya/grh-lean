@@ -5,24 +5,24 @@ public import NumberTheory.ClassField.GaloisCohomology.ContinuousCocycles
 /-!
 # Profinite Galois groups: continuity, restriction maps and the Galois correspondence
 
-Infinite Galois theory for an abstract group. `New.IsProGalois Γ K Ω` says that the profinite group
+Infinite Galois theory for an abstract group. `NumberFields.IsProGalois Γ K Ω` says that the profinite group
 `Γ` acts on the Galois extension `Ω / K` as its Galois group, with open stabilisers. This covers
-`Gal(Ω/K)` and its closed subgroups `H` (acting over the fixed field `New.fixedFieldOf H`) at once.
+`Gal(Ω/K)` and its closed subgroups `H` (acting over the fixed field `NumberFields.fixedFieldOf H`) at once.
 `Fact (IsOpen U)` and `IsClosed H` are used as instances on subgroups.
 
-* `New.continuous_of_equivariant_emb`: a map between such groups that is compatible with a ring
+* `NumberFields.continuous_of_equivariant_emb`: a map between such groups that is compatible with a ring
   homomorphism of the top fields is continuous.
-* `New.galoisRestrict`, `New.isClosedEmbedding_galois_restrict`,
-  `New.isOpenEmbedding_galois_restrict`: restriction maps between Galois groups, along a map of the
+* `NumberFields.galoisRestrict`, `NumberFields.isClosedEmbedding_galois_restrict`,
+  `NumberFields.isOpenEmbedding_galois_restrict`: restriction maps between Galois groups, along a map of the
   top fields or to a smaller base field. The parts of the second one are
-  `New.isClosedEmbedding_of_smul_eq_smul`, `New.range_eq_fixingSubgroup_of_smul_eq_smul` and
-  `New.index_range_eq_finrank_of_smul_eq_smul`.
-* `New.fixedFieldOf_fixingSubgroup`, `New.fixingSubgroup_fixedFieldOf`, `New.finrank_fixedFieldOf`:
+  `NumberFields.isClosedEmbedding_of_smul_eq_smul`, `NumberFields.range_eq_fixingSubgroup_of_smul_eq_smul` and
+  `NumberFields.index_range_eq_finrank_of_smul_eq_smul`.
+* `NumberFields.fixedFieldOf_fixingSubgroup`, `NumberFields.fixingSubgroup_fixedFieldOf`, `NumberFields.finrank_fixedFieldOf`:
   the Galois correspondence between intermediate fields and closed subgroups, with degree equal to
   index.
 
 Notions from other files:
-* `New.DiscreteUnits.ofBase`: the homomorphism from K^× to the Γ-invariants of Ω^× (both written
+* `NumberFields.DiscreteUnits.ofBase`: the homomorphism from K^× to the Γ-invariants of Ω^× (both written
   additively) induced by K → Ω.
 
 ## Relation to the literature
@@ -30,12 +30,14 @@ Notions from other files:
 Known; see `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
+open ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Function MulSemiringAction InfiniteGalois Subgroup Units IntermediateField IsScalarTower Module
   Fact Subtype DFunLike MulAction Topology algebraMap
 
-namespace New
+namespace NumberFields
 
 /-- `Ω` is an algebraic closure of every field `K` of characteristic zero of which it is an
 algebra. -/
@@ -290,4 +292,4 @@ instance finiteDimensional_fixedFieldOf : FiniteDimensional K (fixedFieldOf U) :
 /-- The fixed field of an open subgroup, over a number field `K`, is a number field. -/
 instance [NumberField K] : NumberField (fixedFieldOf U) := .of_module_finite K _
 
-end New
+end NumberFields

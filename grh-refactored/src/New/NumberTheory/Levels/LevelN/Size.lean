@@ -5,6 +5,8 @@ public import New.Setting.Sizes.Weights
 
 /-! # Bounds and congruences for level N -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -25,7 +27,7 @@ def logLevelTarget : ℝ :=
   D.m * ((∑ v : D.Φ, Real.log (D.weight v)) / D.f) +
     (D.m - 1) * Real.log (D.M * D.rootDisc / (2 * Real.pi)) - 15 / 2 * D.logB
 
-/-- The number `D.logLevelTarget` is `New.Parameters.logLevelMin` at the values given by the
+/-- The number `D.logLevelTarget` is `CyclotomicTower.Parameters.logLevelMin` at the values given by the
 data. -/
 lemma logLevelTarget_eq_logLevelMin :
     D.logLevelTarget = P.logLevelMin D.towerExp D.m D.weight D.M D.logB :=

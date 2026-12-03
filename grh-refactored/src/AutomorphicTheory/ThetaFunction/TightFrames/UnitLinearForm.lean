@@ -5,11 +5,16 @@ public import AutomorphicTheory.ThetaFunction.JetScale.Periods
 
 /-! # A unit linear form for the cyclotomic frame at a p-adic embedding -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open ComplexConjugate NumberField
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 /-- `periodFactor * conj (Φ τ y)` has absolute value 1 at the embedding `ιₚ : ℂ →+* ℂ_[p]` (the
 instance `PadicPlace p`) for all `τ` in the CM type. These numbers are the coefficients of the
@@ -49,4 +54,6 @@ lemma unitLinearVector_spec (P : Parameters) (s p : ℕ) [Fact p.Prime] [PadicPl
     rw [map_mul, norm_mul, ← h_emb, h_factor, norm_map_zeta_mul_dualVector hβ_mem,
       mul_one_div_cancel (by simp)]
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

@@ -10,12 +10,16 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 Source: new. Ranks, weights and level for the main summands of the theta lifts in this proof.
 -/
 
-@[expose] public section
-
-open New
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace GoodTwists.Selmer
-open New.Selmer
+end GoodTwists.Selmer
+
+@[expose] public section
+
+
+namespace GoodTwists.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 /-- The ranks and number of lifts that enter the bounds on the jumps of a main summand. -/
 structure LiftRankBounds where

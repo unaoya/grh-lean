@@ -10,9 +10,9 @@ public import GaloisRepresentations.Existence.Shimura.MarkedOrbits.MarkedPairs
 Translates the geometric vanishing of local terms on a tower of Kuga–Sato varieties into a vanishing
 of a sum over marked pairs, which involves only the Hecke function.
 
-* `New.Variety.IsNullHecke`: h-nullity of a Hecke element, a condition on regular elements.
-* `New.Variety.OccursInWeight`: a system of eigenvalues θ occurs in weight h.
-* `New.Variety.Model.isNullHecke_of_isNullFamily`: h-null on deep levels of the tower implies
+* `Existence.Variety.IsNullHecke`: h-nullity of a Hecke element, a condition on regular elements.
+* `Existence.Variety.OccursInWeight`: a system of eigenvalues θ occurs in weight h.
+* `Existence.Variety.Model.isNullHecke_of_isNullFamily`: h-null on deep levels of the tower implies
   h-null.
 
 Idea: coincidences of two maps to the base are grouped by their marked pair; each fibre has (number
@@ -20,25 +20,28 @@ of lattice solutions) · (order of the deck group) points, and the number of sol
 denominator of the local term.
 
 Notions from other files:
-* `New.Variety.GUPlus`: the monoid of similitudes `g` whose inverse has integral entries, that is,
+* `UnitaryGroups.Variety.GUPlus`: the monoid of similitudes `g` whose inverse has integral entries, that is,
   which enlarge the standard lattice.
-* `New.Variety.heckeAlgebra`: the Hecke algebra, the subalgebra of elements ∑ a_g [g] of k[G]
+* `Existence.Variety.heckeAlgebra`: the Hecke algebra, the subalgebra of elements ∑ a_g [g] of k[G]
   supported on `GUPlus E n` whose function ∑ a_g 1_{g·levelGU n 𝔑} is left `levelGU n 𝔑`-invariant.
-* `New.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
+* `UnitaryGroups.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
   to `1` modulo `𝔑`.
-* `New.Variety.Model`: the tower of Kuga–Sato varieties over `R`, given by a list of properties.
-* `New.Variety.IsNeat`: the level 𝔑 is neat: 𝔑 ≠ 0 and, whenever `x` is a signed frame with `ℓ` for
-  some form (`New.Variety.IsSignedFrame`), every y in GL_n(E) with x⁻¹yx in `levelGU n 𝔑` that fixes
-  ℓ under `New.Variety.ratConj` equals 1.
+* `Existence.Variety.Model`: the tower of Kuga–Sato varieties over `R`, given by a list of properties.
+* `UnitaryGroups.Variety.IsNeat`: the level 𝔑 is neat: 𝔑 ≠ 0 and, whenever `x` is a signed frame with `ℓ` for
+  some form (`UnitaryGroups.Variety.IsSignedFrame`), every y in GL_n(E) with x⁻¹yx in `levelGU n 𝔑` that fixes
+  ℓ under `UnitaryGroups.Variety.ratConj` equals 1.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.Transfer.WeightOccurs` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open NumberField Matrix CategoryTheory Polynomial LinearMap Finset Nat ModuliPoint QuotientAddGroup
 
@@ -47,9 +50,9 @@ variable {E : Type} [Field E] [CMBase E] {d₀ : ℕ}
   {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E} (X : Model n d₀ 𝔑 ν R)
 
 /-- `b` is `h`-null; the condition is void if `b` is not regular. For every `α : Fin ν → 𝓞 E`:
-finitely many classes of marked triples (flag `True` of `New.Variety.countTerm`) have a non-zero
+finitely many classes of marked triples (flag `True` of `Existence.Variety.countTerm`) have a non-zero
 term with weight 1 (this part does not depend on `α`), and the sum over the classes of the value of
-`b` times the coefficient of `X ^ h` in the local term `New.Variety.localTerm` at `2 α` is 0. Only
+`b` times the coefficient of `X ^ h` in the local term `Existence.Variety.localTerm` at `2 α` is 0. Only
 even multipliers `2 α` are used: for them the determinant of `1 - 2 α y` on the lattice is odd,
 hence non-zero. -/
 def IsNullHecke (ν h : ℕ) (b : heckeAlgebra n ℂ 𝔑) : Prop :=
@@ -60,7 +63,7 @@ def IsNullHecke (ν h : ℕ) (b : heckeAlgebra n ℂ 𝔑) : Prop :=
 
 /-- θ occurs in weight h: for every linear combination p of words in the operators `tauHecke` with
 p(θ) = 1, some b·p with b in the Hecke algebra is not `h`-null in the sense of
-`New.Variety.IsNullHecke`. -/
+`Existence.Variety.IsNullHecke`. -/
 def OccursInWeight (a ν : ℕ) (θ : SafePlace 𝔑 → ℕ → ℂ) (h : ℕ) : Prop :=
   ∀ (s : Finset (List (SafePlace 𝔑 × ℕ))) (c : List (SafePlace 𝔑 × ℕ) → ℂ),
     ∑ L ∈ s, c L * (L.map ↿θ).prod = 1 →
@@ -464,8 +467,8 @@ private lemma Model.bijOn_points_setOf_class_eq (h_neat : IsNeat n 𝔑)
 
 /-- The Lefschetz formula as a sum over marked pairs. Let `𝔑` be neat. If on all large levels `i`
 and for all `α` the combination of the maps `X.leg i q ≫ X.mulMap α`, `q` a coset with coefficient
-the value of `b` at `q`, is `h`-null in the geometric sense (`New.Variety.IsNullFamily`, dimension
-`X.dimension`), then `b` is `h`-null in the sense of `New.Variety.IsNullHecke`. -/
+the value of `b` at `q`, is `h`-null in the geometric sense (`Existence.Variety.IsNullFamily`, dimension
+`X.dimension`), then `b` is `h`-null in the sense of `Existence.Variety.IsNullHecke`. -/
 lemma Model.isNullHecke_of_isNullFamily [Nonempty n] (h_neat : IsNeat n 𝔑)
     {b : heckeAlgebra n ℂ 𝔑} {h : ℕ}
     (h_deep : ∀ᶠ i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E n) in Filter.atTop,
@@ -547,4 +550,4 @@ lemma Model.isNullHecke_of_isNullFamily [Nonempty n] (h_neat : IsNeat n 𝔑)
       ← eval_one_localTerm h_fixed, div_div]
   rwa [finsum_mem_def, Set.indicator_eq_self.mpr (support_subset _)] at h_sum
 
-end New.Variety
+end Existence.Variety

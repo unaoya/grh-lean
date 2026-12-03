@@ -10,39 +10,39 @@ public import GaloisRepresentations.Existence.Shimura.Uniformisation.AdelicFrame
 
 Let `E` be a CM field with ring of integers `𝓞 E`. The file sets up the PEL data for the moduli
 problem of abelian schemes with an action of `𝓞 E`. It studies polarised period maps
-`x : New.ThetaTori.PeriodMap` for such data `D`. With `T = D.dualTorsion` the kernel of the
+`x : Existence.ThetaTori.PeriodMap` for such data `D`. With `T = D.dualTorsion` the kernel of the
 polarisation, of odd order, and `L = D.lagrangian ≤ T` Lagrangian, the file constructs lattices over
 groups of torsion classes and canonical theta coordinates `θ_t` for `t ∈ T`.
 
 ## Main definitions and results
 
-* `New.PEL`: the data (rank, polarization type, level, theta structure) and their numerical
-  conditions. `New.PEL.levelTorsion` is the torsion of the level.
-* `New.PEL.HasClassLaws`: the laws required of the class of the embedding line bundle.
-* `New.ThetaTori.PeriodMap`: a period map onto a complex vector space, with a polarisation whose
-  Riemann form pulls back to `New.Variety.polarisationForm`.
-* `New.Variety.fourierChar_polarisationForm`: if `gᴴ β g = a · 1`, its exponential is a value of
-  `New.ψf` in the coordinates of `g`.
-* `New.ThetaTori.PeriodMap.latticeOver`: the lattice in `V` over a group `S` of torsion classes.
-  `New.ThetaTori.PeriodMap.periodLattice` is the lattice for `S = 0`, and its dual for the Riemann
-  form is the lattice over `T` (`New.ThetaTori.PeriodMap.dualLattice_periodLattice`).
-* `New.ThetaTori.PeriodMap.thetaCoord`: for `t ∈ T`, the normalised translate `θ_t` by a lift of `t`
-  of the theta function `New.ThetaTori.PeriodMap.lagrangianTheta` for the
+* `Existence.PEL`: the data (rank, polarization type, level, theta structure) and their numerical
+  conditions. `Existence.PEL.levelTorsion` is the torsion of the level.
+* `Existence.PEL.HasClassLaws`: the laws required of the class of the embedding line bundle.
+* `Existence.ThetaTori.PeriodMap`: a period map onto a complex vector space, with a polarisation whose
+  Riemann form pulls back to `Existence.Variety.polarisationForm`.
+* `Existence.Variety.fourierChar_polarisationForm`: if `gᴴ β g = a · 1`, its exponential is a value of
+  `NumberFields.ψf` in the coordinates of `g`.
+* `Existence.ThetaTori.PeriodMap.latticeOver`: the lattice in `V` over a group `S` of torsion classes.
+  `Existence.ThetaTori.PeriodMap.periodLattice` is the lattice for `S = 0`, and its dual for the Riemann
+  form is the lattice over `T` (`Existence.ThetaTori.PeriodMap.dualLattice_periodLattice`).
+* `Existence.ThetaTori.PeriodMap.thetaCoord`: for `t ∈ T`, the normalised translate `θ_t` by a lift of `t`
+  of the theta function `Existence.ThetaTori.PeriodMap.lagrangianTheta` for the
   lattice over `L`. That theta function is unique up to a scalar.
-* `New.ThetaTori.PeriodMap.formSpan_eq_normBall`,
-  `New.ThetaTori.PeriodMap.thetaCoord_vector_ne_zero`: at a valuation of good reduction, the forms
+* `Existence.ThetaTori.PeriodMap.formSpan_eq_normBall`,
+  `Existence.ThetaTori.PeriodMap.thetaCoord_vector_ne_zero`: at a valuation of good reduction, the forms
   of degree `r^j` in the `θ_t` fill a ball of theta functions. The `θ_t` have no common zero.
 
 Notions from other files:
-* `New.ψf`: the standard additive character of the finite adeles: ψ_f(x) = exp(2πi Tr_{E/ℚ}(a)) for
+* `NumberFields.ψf`: the standard additive character of the finite adeles: ψ_f(x) = exp(2πi Tr_{E/ℚ}(a)) for
   any a in E with x − a integral.
-* `New.Variety.toRealVectors`: the additive map E^n → (∏_v C)^n applying the CM-type embedding
+* `NumberFields.Variety.toRealVectors`: the additive map E^n → (∏_v C)^n applying the CM-type embedding
   x ↦ (Φ_v(x))_v to each coordinate.
-* `New.RealComplexForm.thetaSpace`: the entire functions f on V with
+* `MatrixAlgebra.RealComplexForm.thetaSpace`: the entire functions f on V with
   f(z + l) = χ(l)·exp(B(l,z) + B(l,l)/2)·f(z) for l in L.
-* `New.RealComplexForm.thetaShift`, `New.ThetaTori.normalizedShift`: the twisted translation
+* `MatrixAlgebra.RealComplexForm.thetaShift`, `ThetaFunction.ThetaTori.normalizedShift`: the twisted translation
   f ↦ exp(−B(a,z) − B(a,a)/2)·f(z + a), and the same divided by the multiplier at a.
-* `New.AdelicTorsion`, `New.Variety.frameTorsionClass`: the torsion O_E-module (𝔸_f / Ô)ⁿ of
+* `NumberFields.AdelicTorsion`, `NumberFields.Variety.frameTorsionClass`: the torsion O_E-module (𝔸_f / Ô)ⁿ of
   n-tuples of finite adeles of E modulo integral ones (an adelic model of (E / O_E)ⁿ), and the
   O_E-linear map sending y in Eⁿ to the class of the adelic vector g⁻¹y in it.
 
@@ -52,6 +52,11 @@ Known; see `GaloisRepresentations.Existence.Shimura.IntegralModel.TowerExistence
 and `Lib.Shimura.ThetaModuli.UniversalFamily` for sources.
 -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace Existence.ThetaTori
+end Existence.ThetaTori
+
 @[expose] public section
 
 noncomputable section
@@ -59,23 +64,25 @@ noncomputable section
 /-!
 ## PEL data, good primes and the class laws of a line bundle
 
-* `New.PEL.IsGoodAt`: the ideals of `𝓞 E` at which the data are good.
+* `Existence.PEL.IsGoodAt`: the ideals of `𝓞 E` at which the data are good.
 
-`star` is complex conjugation, and `New.Pic` is written additively.
+`star` is complex conjugation, and `Existence.Pic` is written additively.
 -/
 
-namespace New
+namespace Existence
 
 open NumberField Variety Submodule ThetaNull
 
 variable {E : Type} [Field E] [CMBase E] {m : Type} [Fintype m]
 
+open FormalSeries.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- For ξ in E and vectors x, y of finite adeles of E, the finite adele ξ·∑ᵢ ȳᵢxᵢ. -/
 def Variety.xiForm {E : Type} [Field E] [NumberField E] [IsCMField E]
     (ξ : E) (x y : m → 𝔸f E) : 𝔸f E := algebraMap E (𝔸f E) ξ * star y ⬝ᵥ x
 
 variable (E)
 
+open FormalSeries.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- `r = c̄ c + 3 + ∑ₗ āₗ aₗ` in `𝓞 E` for some `r - 3` integers `aₗ` of `E` that span `𝓞 E` over
 `ℤ`: the norm of `c` and the norms of the `aₗ` add up to `r - 3`. -/
 def Variety.HasPadding (E : Type) [Field E] [NumberField E] [IsCMField E]
@@ -194,8 +201,8 @@ def IsGoodAt (w : Ideal (𝓞 E)) : Prop :=
     ∃ v : FinPlace E, v ≠ w ∧ ↑p ∈ v.asIdeal ∧ D.β - b ∈ v.asIdeal
 
 /-- The laws of a class `c` in the Picard group of `A`, for all points `x`, `y` of `A` with values
-in a scheme `T` over `S`: (a) the parallelogram law `New.Pic.ParallelogramLaw`; (b)
-`⟨β x, y⟩ = ⟨x, (1 - β) y⟩` for the pairing `New.Pic.pairing`, where `1 - β = star β`; (c) the
+in a scheme `T` over `S`: (a) the parallelogram law `Existence.Pic.ParallelogramLaw`; (b)
+`⟨β x, y⟩ = ⟨x, (1 - β) y⟩` for the pairing `Existence.Pic.pairing`, where `1 - β = star β`; (c) the
 pull-back of `c` along `y` is `⟨β y, y⟩` plus its pull-back along `0` (`x` plays no part here). -/
 def HasClassLaws {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [AddObj (S := S) A]
     [ModuleObj (𝓞 E) A] (c : Pic A.left) : Prop :=
@@ -209,19 +216,20 @@ def HasClassLaws {S : AlgebraicGeometry.Scheme} {A : CategoryTheory.Over S} [Add
 
 end PEL
 
-end New
+end Existence
 
 /-!
 ## The Riemann form on rational vectors and its adelic character value
 
-* `New.Variety.polarisationForm`: the form `(y, z) ↦ Σ_v 2 Re(Φ_v(ξ) z_vᴴ Φ_v(β) y_v)`.
+* `Existence.Variety.polarisationForm`: the form `(y, z) ↦ Σ_v 2 Re(Φ_v(ξ) z_vᴴ Φ_v(β) y_v)`.
 -/
 
 section RiemannFormAdelic
 
 open Matrix FourierTransform Finset AddChar
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable {E : Type} [Field E] [CMBase E] (D : PEL E)
 
@@ -237,11 +245,12 @@ noncomputable def polarisationForm (β : Matrix D.Index D.Index E) :
     simp [mulVec, dotProduct, mul_sum, -sum_sub_distrib, ← sum_add_distrib]
     grind
 
+open Existence.ThetaTori ThetaFunction.ThetaTori in
 /-- A polarised period map for the frame `g` and the matrix `ℓ`: a period map Q = `realEquiv` onto
 `V`, a matrix β = `formMatrix` over `E` with gᴴ β g a scalar unit of Ẑ, and a form
 B = `automorphyForm` with symmetric real part whose Riemann form is positive and pulls back under Q
-to `New.Variety.polarisationForm D formMatrix`. -/
-structure _root_.New.ThetaTori.PeriodMap (g : GL D.Index (𝔸f E)) (ℓ : Matrix D.Index D.Index ℂ)
+to `Existence.Variety.polarisationForm D formMatrix`. -/
+structure _root_.Existence.ThetaTori.PeriodMap (g : GL D.Index (𝔸f E)) (ℓ : Matrix D.Index D.Index ℂ)
     (V : Type) [FinComplexSpace V] where
   /-- The matrix over E of the form that polarises the torus. -/
   formMatrix : Matrix D.Index D.Index E
@@ -264,8 +273,8 @@ structure _root_.New.ThetaTori.PeriodMap (g : GL D.Index (𝔸f E)) (ℓ : Matri
 
 variable {D : PEL E} {β : Matrix D.Index D.Index E} {g : GL D.Index (𝔸f E)}
 
-/-- For a unit ν of `New.Ô ℚ` and a finite adele a of E, `New.ψf` is trivial at ν·a exactly when it
-is trivial at a. So multiplying by a unit of Ẑ does not change the kernel of `New.ψf`. -/
+/-- For a unit ν of `NumberFields.Ô ℚ` and a finite adele a of E, `NumberFields.ψf` is trivial at ν·a exactly when it
+is trivial at a. So multiplying by a unit of Ẑ does not change the kernel of `NumberFields.ψf`. -/
 lemma ψf_unit_mul_eq_one_iff (ν : (Ô ℚ)ˣ) {a : 𝔸f E} :
     ψf E (finAdeleIncl ℚ E ν * a) = 1 ↔ ψf E a = 1 := by
   -- The integers are dense in `Ô ℚ`, and `ψf E (n * a) = ψf E a ^ n` for an integer `n`. So the
@@ -283,7 +292,7 @@ lemma ψf_unit_mul_eq_one_iff (ν : (Ô ℚ)ˣ) {a : 𝔸f E} :
   rw [← h_cancel]
   exact h_mul_eq_one (ν⁻¹ : (Ô ℚ)ˣ) h_unit
 
-/-- On rational vectors y, z in Eⁿ, `New.Variety.polarisationForm D β` is the trace from E to ℚ of
+/-- On rational vectors y, z in Eⁿ, `Existence.Variety.polarisationForm D β` is the trace from E to ℚ of
 ξ·zᴴβy. Here ξ comes from the datum D. -/
 @[simp]
 lemma polarisationForm_toRealVectors (y z : D.Index → E) :
@@ -320,21 +329,21 @@ lemma fourierChar_polarisationForm {a : 𝔸f E}
         rw [xiForm, frameCoords_eq_mulVec, frameCoords_eq_mulVec, star_mulVec_dotProduct,
           mulVec_mulVec]
 
-end New.Variety
+end Existence.Variety
 
 end RiemannFormAdelic
 
 /-!
 ## Lattices of polarised period maps and the theta coordinates θ_t
 
-* `New.ThetaTori.ThetaTorus`: period maps on which `𝓞 E` acts by the standard diagonal maps.
+* `Existence.ThetaTori.ThetaTorus`: period maps on which `𝓞 E` acts by the standard diagonal maps.
 
-The multiplier `New.ThetaTori.PeriodMap.multiplier` is `χ(u) = exp (π i e(β₁ u, u))`, with `e` the
+The multiplier `Existence.ThetaTori.PeriodMap.multiplier` is `χ(u) = exp (π i e(β₁ u, u))`, with `e` the
 Riemann form of `x.automorphyForm` and `β₁ = D.rescaledBeta`, for which `β₁ + β̄₁ = 1`. The phase
 `x.automorphyForm.riemannPhase u w` is exp(2πi·e(u, w)).
 -/
 
-namespace New
+namespace Existence
 
 open AddSubgroup Submodule Variety Complex Function NumberField AddChar Set thetaSpace
   IsAppellHumbert PEL
@@ -359,6 +368,7 @@ def PEL.rTorsion : AddSubgroup (AdelicTorsion E D.Index) :=
   AddSubgroup.comap (nsmulAddMonoidHom D.paddedNorm) ⊥
 
 namespace ThetaTori
+open ThetaFunction.ThetaTori
 
 variable {D : PEL E} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} {y z : D.Index → E}
   {V : Type} [FinComplexSpace V] (x : PeriodMap D g ℓ V) (s t : D.dualTorsion) {u : V}
@@ -382,7 +392,7 @@ def PeriodMap.intAction : 𝓞 E →+* V →L[ℂ] V :=
 
 variable (D g ℓ V) in
 /-- A theta torus is a polarised period map in which ℓ is a reflection and multiplication by c̄ is
-adjoint to multiplication by c for B. Also, some isomorphism V ≅ `New.Variety.BallFibre` makes each
+adjoint to multiplication by c for B. Also, some isomorphism V ≅ `Existence.Variety.BallFibre` makes each
 a ∈ O_E act by Φ_{v₀}(a) on the line, by its conjugate on the complement, and by Φ_w(a) at each
 place w ≠ v₀. -/
 structure ThetaTorus extends PeriodMap D g ℓ V where
@@ -540,7 +550,7 @@ lemma card_nsmul_mem_periodLattice (h : u ∈ x.latticeOver D.dualTorsion) :
   rw [← D.dualTorsion.relIndex_bot_left, ← x.relIndex_latticeOver]
   exact nsmul_relIndex_mem _ h
 
-/-- If `S ≤ D.dualTorsion`, multiplication by `β₁ = |T|β − ⌊|T|/2⌋` (`New.PEL.rescaledBeta`) maps
+/-- If `S ≤ D.dualTorsion`, multiplication by `β₁ = |T|β − ⌊|T|/2⌋` (`Existence.PEL.rescaledBeta`) maps
 the lattice over `S` into itself. -/
 lemma intAction_rescaledBeta_mem_latticeOver (h_le : S ≤ D.dualTorsion) (hu : u ∈ x.latticeOver S) :
     x.intAction D.rescaledBeta u ∈ x.latticeOver S := by
@@ -832,6 +842,7 @@ end PeriodMap
 end ThetaTori
 
 namespace ThetaTori
+open ThetaFunction.ThetaTori
 
 variable {E : Type} [Field E] [CMBase E] {D : PEL E} {g : GL D.Index (𝔸f E)}
   {ℓ : Matrix D.Index D.Index ℂ} {y z : D.Index → E} {V : Type} [FinComplexSpace V]
@@ -877,8 +888,8 @@ lemma periodPoint_mem_latticeOver_of_frameTorsionClass_eq (hy : frameTorsionClas
   simp [hy]
 
 /-- The theta law. If the rational vector `y` represents `s ∈ T` and `u` is its image in `V`, the
-twisted translation `New.RealComplexForm.thetaShift` by `u` sends `θ_t` to `χ(u) c_u(t) θ_{s+t}`,
-where χ is `x.multiplier` and `c_u` is the character `New.ThetaTori.PeriodMap.bicharacter` attached
+twisted translation `MatrixAlgebra.RealComplexForm.thetaShift` by `u` sends `θ_t` to `χ(u) c_u(t) θ_{s+t}`,
+where χ is `x.multiplier` and `c_u` is the character `Existence.ThetaTori.PeriodMap.bicharacter` attached
 to `u`: c_u(t) = exp(2πi·e(β₁u, a_t)), with e the Riemann form of B and a_t the chosen lift of t. -/
 lemma thetaShift_thetaCoord (hy : frameTorsionClass g y = s) (t : D.dualTorsion) :
     x.automorphyForm.thetaShift (x.periodPoint y) (x.thetaCoord t) =
@@ -1124,6 +1135,6 @@ end PeriodMap
 
 end ThetaTori
 
-end New
+end Existence
 
 end

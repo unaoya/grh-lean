@@ -15,15 +15,20 @@ additive character of this residue ring.
 
 Source: undetermined.
 
-The construction specializes `New.exists_primitive_residue_addChar` to the integral finite
+The construction specializes `Analysis.exists_primitive_residue_addChar` to the integral finite
 adeles and their self-dual additive character.
 -/
+
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
 noncomputable section
 
-namespace New.Modulus
+namespace Weil
+end Weil
+namespace NumberFields.Modulus
+open Weil
 
 open NumberField stdLattice
 
@@ -44,8 +49,8 @@ lemma exists_isPrimitive_addChar :
     forall_selfDualAddChar_mul_eq_one_iff
 
 /-- The character ψ′ of `𝔪.ResidueRing` with ψ′(x mod 𝔪) = ψ₀(t⁻¹x) for `x` in `Ô E`, where
-`t = 𝔪.generator` (`New.Modulus.primAddChar_reduction`). It is primitive
-(`New.Modulus.isPrimitive_primAddChar`) because `Ô E` is self-dual for ψ₀
+`t = 𝔪.generator` (`NumberFields.Modulus.primAddChar_reduction`). It is primitive
+(`NumberFields.Modulus.isPrimitive_primAddChar`) because `Ô E` is self-dual for ψ₀
 (`forall_selfDualAddChar_mul_eq_one_iff`). -/
 noncomputable def primAddChar : AddChar 𝔪.ResidueRing ℂ := 𝔪.exists_isPrimitive_addChar.choose
 
@@ -58,9 +63,11 @@ lemma primAddChar_reduction :
     𝔪.primAddChar (𝔪.reduction x) = selfDualAddChar E (𝔪.generator⁻¹ * x) :=
   𝔪.exists_isPrimitive_addChar.choose_spec.right x
 
-/-- The additive character ψ′ = `New.Modulus.primAddChar` of O_E/𝔪 is primitive: for every nonzero a
+/-- The additive character ψ′ = `NumberFields.Modulus.primAddChar` of O_E/𝔪 is primitive: for every nonzero a
 in O_E/𝔪, the character x ↦ ψ′(ax) is nontrivial. -/
 lemma isPrimitive_primAddChar : 𝔪.primAddChar.IsPrimitive :=
   𝔪.exists_isPrimitive_addChar.choose_spec.left
 
-end New.Modulus
+end NumberFields.Modulus
+namespace Weil
+end Weil

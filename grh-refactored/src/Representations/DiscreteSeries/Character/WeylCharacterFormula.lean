@@ -6,40 +6,40 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 /-!
 # Laurent polynomials on the torus and Weyl's character and dimension formulas
 
-Let `ε : n → ℤˣ` be a family of signs and `K = New.maxCompactU ε` the group of unitary matrices in
-the unitary group of `New.signMatrix ε`. Its Weyl group consists of the permutations `w` with
+Let `ε : n → ℤˣ` be a family of signs and `K = MatrixAlgebra.maxCompactU ε` the group of unitary matrices in
+the unitary group of `MatrixAlgebra.signMatrix ε`. Its Weyl group consists of the permutations `w` with
 `ε ∘ w = ε`. Laurent polynomials are the elements of `ℂ[n → ℤ]`; they are evaluated on the diagonal
-torus by `New.Orbital.torusEval`.
+torus by `DiscreteSeries.Orbital.torusEval`.
 
 ## Main definitions and results
 
-* `New.HCParam.rootProd l r`: the product `∏ (x_a - x_b)` over the pairs with `r (ε a) (ε b)` and
+* `DiscreteSeries.HCParam.rootProd l r`: the product `∏ (x_a - x_b)` over the pairs with `r (ε a) (ε b)` and
   `l b < l a`, where `r` is `Eq` for the compact roots and `Ne` for the noncompact roots.
-  `New.Orbital.rootProd_mem_leadingMonomials` finds its top monomial, whose exponent
-  `New.HCParam.lowerCount l r a` counts such `b`.
-* `New.Orbital.alternant`, `New.Orbital.IsWeylAntisymm`: the alternants `∑ sgn(w) x ^ (μ ∘ w)` over
+  `DiscreteSeries.Orbital.rootProd_mem_leadingMonomials` finds its top monomial, whose exponent
+  `DiscreteSeries.HCParam.lowerCount l r a` counts such `b`.
+* `DiscreteSeries.Orbital.alternant`, `DiscreteSeries.Orbital.IsWeylAntisymm`: the alternants `∑ sgn(w) x ^ (μ ∘ w)` over
   the Weyl group, and functions of the exponent that are antisymmetric.
-* `New.HCParam.kTypeChar`: the average over conjugation of the matrix coefficient
-  `New.weightMinors ν` (a product of principal minors), divided by `New.HCParam.kTypeNormSq ν`.
-* `New.Orbital.weyl_character_kTypeChar`, `New.Orbital.weyl_denominator`: Weyl's character and
+* `DiscreteSeries.HCParam.kTypeChar`: the average over conjugation of the matrix coefficient
+  `MatrixAlgebra.weightMinors ν` (a product of principal minors), divided by `DiscreteSeries.HCParam.kTypeNormSq ν`.
+* `DiscreteSeries.Orbital.weyl_character_kTypeChar`, `DiscreteSeries.Orbital.weyl_denominator`: Weyl's character and
   denominator formulas for `K`. The first joins
-  `New.Orbital.exists_kTypeChar_diagTorusK_eq_torusEval` (the character is a Laurent polynomial) and
-  `New.Orbital.torusEval_rootProd_mul_kTypeChar_eq_alternant` (the formula).
-* `New.weyl_dimension_formula`: Weyl's dimension formula for `U(n)`.
-* `New.Variety.trace_weylRep`: Weyl's character formula at a tuple `g` of invertible matrices with
-  distinct eigenvalues, reduced to the diagonal case `New.weyl_character` by conjugation.
+  `DiscreteSeries.Orbital.exists_kTypeChar_diagTorusK_eq_torusEval` (the character is a Laurent polynomial) and
+  `DiscreteSeries.Orbital.torusEval_rootProd_mul_kTypeChar_eq_alternant` (the formula).
+* `DiscreteSeries.weyl_dimension_formula`: Weyl's dimension formula for `U(n)`.
+* `DiscreteSeries.Variety.trace_weylRep`: Weyl's character formula at a tuple `g` of invertible matrices with
+  distinct eigenvalues, reduced to the diagonal case `SchurModule.weyl_character` by conjugation.
 
 Notions from other files:
-* `New.HCParam ε`: integer vectors `n → ℤ`, used as weights and as doubled parameters `l = 2λ`.
-* `New.HCParam.lowestKType`: the integer vector `Λ = λ + ρ - 2ρ_c` for a parameter `l = 2λ`, the
+* `DiscreteSeries.HCParam ε`: integer vectors `n → ℤ`, used as weights and as doubled parameters `l = 2λ`.
+* `DiscreteSeries.HCParam.lowestKType`: the integer vector `Λ = λ + ρ - 2ρ_c` for a parameter `l = 2λ`, the
   highest weight of the lowest `K`-type. With all signs `1` one has `ρ_c = ρ`.
-* `New.weylRep κ e`: the representation of `∏_τ GL(n_τ)` sending `g` to `∏_τ det(g_τ) ^ e_τ` times
-  the Schur matrix `New.schur κ g`.
+* `SchurModule.weylRep κ e`: the representation of `∏_τ GL(n_τ)` sending `g` to `∏_τ det(g_τ) ^ e_τ` times
+  the Schur matrix `SchurModule.schur κ g`.
 
 ## Relation to the literature
 
 Known result: Weyl character formula for U(n) and products of unitary groups. Here the formula for
-`K` is deduced from the one for Schur modules at diagonal matrices (`New.weyl_character`): by
+`K` is deduced from the one for Schur modules at diagonal matrices (`SchurModule.weyl_character`): by
 Schur's lemma, normalised means over conjugation of products of principal minors are traces of
 twisted Schur modules. The dimension formula is obtained by a limit at 1, and the formula for
 `∏_τ GL_a(ℂ)` at elements with distinct eigenvalues by diagonalisation. Source: H. Weyl, The
@@ -48,17 +48,26 @@ Classical Groups (1939), ch. VII; Fulton and Harris, Representation Theory (1991
 See also `Representations.DiscreteSeries.Character.FormalDegree`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+namespace DiscreteSeries.Orbital
+end DiscreteSeries.Orbital
+namespace DiscreteSeries.Variety
+end DiscreteSeries.Variety
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Orbital
+namespace DiscreteSeries.Orbital
 
 /-!
 ## Laurent polynomials on the torus, Weyl denominators and alternants
 
-`New.IsKDominant ε (-l) ν` says `ν j ≤ ν i` if `ε i = ε j` and `l j < l i`. `δ` is
-`New.HCParam.lowerCount l Eq`, the top exponent of the product over the compact roots.
+`DiscreteSeries.IsKDominant ε (-l) ν` says `ν j ≤ ν i` if `ε i = ε j` and `l j < l i`. `δ` is
+`DiscreteSeries.HCParam.lowerCount l Eq`, the top exponent of the product over the compact roots.
 -/
 
 section LaurentAlternants
@@ -143,22 +152,26 @@ lemma single_sub_single_mem_leadingMonomials (l : n → ℤ) {a b : n} (h_lt : l
 variable {ε : n → ℤˣ} (l : HCParam ε) (r : ℤˣ → ℤˣ → Prop) [DecidableRel r]
   {ν : n → ℤ} {P Q : ℂ[n → ℤ]} (w : Perm n)
 
+open DiscreteSeries.HCParam in
 /-- The Laurent polynomial `∏ (x_a - x_b)` over the pairs `(a, b)` with `r (ε a) (ε b)` and
 `l b < l a`. It is a partial Weyl denominator (Vandermonde product) for the order given by `l`. -/
-def _root_.New.HCParam.rootProd : ℂ[n → ℤ] :=
+def _root_.DiscreteSeries.HCParam.rootProd : ℂ[n → ℤ] :=
   ∏ a : n, ∏ b : n with r (ε a) (ε b) ∧ l b < l a,
     (.single (Pi.single a 1) 1 - .single (Pi.single b 1) 1)
 
+open DiscreteSeries.HCParam in
 /-- The number of `b` with `r (ε a) (ε b)` and `l b < l a`. As a function of `a`, it is the exponent
-of the product of the first terms `x_a` of the factors of `New.HCParam.rootProd l r`. -/
-def _root_.New.HCParam.lowerCount (a : n) : ℤ := (#{b : n | r (ε a) (ε b) ∧ l b < l a} : ℤ)
+of the product of the first terms `x_a` of the factors of `DiscreteSeries.HCParam.rootProd l r`. -/
+def _root_.DiscreteSeries.HCParam.lowerCount (a : n) : ℤ := (#{b : n | r (ε a) (ε b) ∧ l b < l a} : ℤ)
 
+open DiscreteSeries.HCParam in
 omit [DecidableEq n] in
-lemma _root_.New.HCParam.lowerCount_nonneg (a : n) : 0 ≤ l.lowerCount r a :=
+lemma _root_.DiscreteSeries.HCParam.lowerCount_nonneg (a : n) : 0 ≤ l.lowerCount r a :=
   Nat.cast_nonneg _
 
+open DiscreteSeries.HCParam in
 omit [DecidableEq n] in
-lemma _root_.New.HCParam.lowerCount_le_card (a : n) : l.lowerCount r a ≤ Fintype.card n :=
+lemma _root_.DiscreteSeries.HCParam.lowerCount_le_card (a : n) : l.lowerCount r a ≤ Fintype.card n :=
   Nat.cast_le.2 (card_le_univ _)
 
 /-! ### Top monomials, alternants and class functions -/
@@ -449,11 +462,12 @@ open Matrix Finset Complex DiscreteSeries Equiv HCParam BlockTriangular
 
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {l ν : HCParam (n := n) ε}
 
-/-- The continuous function `g ↦ (∫ y, New.weightMinors ν (y⁻¹ g y)) / ∫ k, |New.weightMinors ν k|²`
+open DiscreteSeries.HCParam in
+/-- The continuous function `g ↦ (∫ y, MatrixAlgebra.weightMinors ν (y⁻¹ g y)) / ∫ k, |MatrixAlgebra.weightMinors ν k|²`
 on `K`, for Haar measure of mass one. It is defined for every `ν`. If `l` is injective and `ν` is
 dominant for the order of `l`, it is the character of highest weight `ν` on the torus (see
-`New.Orbital.weyl_character_kTypeChar`). -/
-noncomputable def _root_.New.HCParam.kTypeChar (ν : HCParam ε) : C(maxCompactU ε, ℂ) where
+`DiscreteSeries.Orbital.weyl_character_kTypeChar`). -/
+noncomputable def _root_.DiscreteSeries.HCParam.kTypeChar (ν : HCParam ε) : C(maxCompactU ε, ℂ) where
   toFun g := (∫ y : maxCompactU ε, weightMinors ν (y⁻¹ * g * y).1 ∂haarK ε) / ν.kTypeNormSq
   continuous_toFun := by
     -- an integral over the compact group `maxCompactU ε` depends continuously on the parameter `g`
@@ -486,7 +500,7 @@ lemma exists_maxCompactU_of_blocks
 omit [DecidableEq n] in
 /-- Let `q τ` enumerate the block `{i | ε i = τ}` by increasing `l`, and let `ν` be dominant:
 `ν j ≤ ν i` if `ε i = ε j` and `l j < l i`. Then on each block, read by decreasing `l`, the weight
-`ν` is a constant `e τ` plus the partition `New.diagramWeight` of `κ`: its value at `(τ, k)` is the
+`ν` is a constant `e τ` plus the partition `MatrixAlgebra.diagramWeight` of `κ`: its value at `(τ, k)` is the
 sum of `κ τ h` for `k < h < N τ`, where `N τ = rankAt _ τ` is the size of the block. -/
 lemma exists_eq_const_add_partition (hν : IsKDominant ε (-l) ν)
     (q : ∀ τ : ℤˣ, Fin (Fintype.card {i : n // ε i = τ}) ≃ {i : n // ε i = τ})
@@ -521,7 +535,7 @@ lemma exists_eq_const_add_partition (hν : IsKDominant ε (-l) ν)
       simp [h_succ, κ, h_antitone]
     linarith [ih hk']
 
-/-- On an element `k` of `K`, which is block diagonal for `ε`, the function `New.weightMinors ν`
+/-- On an element `k` of `K`, which is block diagonal for `ε`, the function `MatrixAlgebra.weightMinors ν`
 (the product of determinant powers and principal minors with highest weight `ν`) is the product of
 the same functions on the diagonal blocks of `k`. -/
 lemma prod_weightMinors_toSquareBlock (k : maxCompactU ε) :
@@ -557,11 +571,11 @@ lemma prod_weightMinors_toSquareBlock (k : maxCompactU ε) :
       (weightMinors_eq_det_zpow_mul_prod k.1.1.det_ne_zero _ _ h_bounds).symm
 
 /-- Suppose that, with respect to numberings `p τ` of the blocks `{i | ε i = τ}`, the weight `ν` is
-a constant `e τ` plus the partition `New.diagramWeight` of `κ` (whose `k`th part is the sum of the
-`κ τ h` with `k < h < #block`). Here `New.HCParam.kTypeChar ν` is the function `g ↦ (∫ y,
+a constant `e τ` plus the partition `MatrixAlgebra.diagramWeight` of `κ` (whose `k`th part is the sum of the
+`κ τ h` with `k < h < #block`). Here `DiscreteSeries.HCParam.kTypeChar ν` is the function `g ↦ (∫ y,
 weightMinors ν (y⁻¹ g y)) / ∫ k, |weightMinors ν k|²` on `K = U(diag ε) ∩ U(n)`, for Haar measure of
 mass one; for dominant `ν` it is the character of highest weight `ν`. The claim is that at the
-diagonal matrix `diagTorusK x` with entries `x`, `kTypeChar ν` is the trace of `New.schur κ` (the
+diagonal matrix `diagTorusK x` with entries `x`, `kTypeChar ν` is the trace of `SchurModule.schur κ` (the
 matrix of the Schur module of `κ`), twisted on each block by the power `e τ` of the determinant. -/
 lemma kTypeChar_diagTorusK_eq_trace_schur {κ : ℤˣ → ℕ → ℕ} {e : ℤˣ → ℤ}
     (p : ∀ τ : ℤˣ, {i : n // ε i = τ} ≃ Fin (Fintype.card {i : n // ε i = τ}))
@@ -677,9 +691,9 @@ lemma torusEval_rootProd_eq_prod_vandermonde
 
 /-- Let `l` be injective and `ν` dominant for the order of `l`. Enumerate each block `{i | ε i = τ}`
 by increasing `l`, through `q τ`. Then on the block, read by decreasing `l`, the weight `ν` is a
-constant `e τ` plus the partition `New.diagramWeight` of some `κ` (value at `(τ, k)`: the sum of
-`κ τ h` for `k < h < rankAt _ τ`, the block size), and on the torus `New.HCParam.kTypeChar ν` is the
-trace of `New.schur κ` twisted by the powers `e τ` of the determinants of the blocks. -/
+constant `e τ` plus the partition `MatrixAlgebra.diagramWeight` of some `κ` (value at `(τ, k)`: the sum of
+`κ τ h` for `k < h < rankAt _ τ`, the block size), and on the torus `DiscreteSeries.HCParam.kTypeChar ν` is the
+trace of `SchurModule.schur κ` twisted by the powers `e τ` of the determinants of the blocks. -/
 lemma exists_kTypeChar_diagTorusK_eq_trace_schur (hl : l.Injective) (hν : IsKDominant ε (-l) ν) :
     ∃ (q : ∀ τ : ℤˣ, Fin (Fintype.card {i : n // ε i = τ}) ≃ {i : n // ε i = τ})
       (κ : ℤˣ → ℕ → ℕ) (e : ℤˣ → ℤ),
@@ -703,7 +717,7 @@ lemma exists_kTypeChar_diagTorusK_eq_trace_schur (hl : l.Injective) (hν : IsKDo
     (fun τ ↦ (q τ).symm.trans Fin.revPerm) fun τ i ↦ by simpa using hν_q τ ((q τ).symm i)⟩
 
 /-- If `l` is injective and `ν` is dominant for the order of `l`, then on the diagonal torus
-`New.HCParam.kTypeChar ν` is given by a Laurent polynomial. -/
+`DiscreteSeries.HCParam.kTypeChar ν` is given by a Laurent polynomial. -/
 lemma exists_kTypeChar_diagTorusK_eq_torusEval (hl : l.Injective) (hν : IsKDominant ε (-l) ν) :
     ∃ P : AddMonoidAlgebra ℂ (n → ℤ), ∀ x : n → Circle,
       ν.kTypeChar (diagTorusK x) = torusEval x P := by
@@ -724,7 +738,7 @@ lemma exists_kTypeChar_diagTorusK_eq_torusEval (hl : l.Injective) (hν : IsKDomi
 
 /-- Weyl's character formula for `K` at a point `x` of the torus. Let `l` be injective and `ν`
 dominant for the order of `l`. The product of `x a - x b` over `ε a = ε b`, `l b < l a`, times
-`New.HCParam.kTypeChar ν` at the diagonal matrix with entries `x`, is
+`DiscreteSeries.HCParam.kTypeChar ν` at the diagonal matrix with entries `x`, is
 `∑ sgn(w) x ^ ((ν + δ) ∘ w)`, where `δ a` is the number of such `b` and `w` runs over the
 permutations preserving `ε`. -/
 lemma torusEval_rootProd_mul_kTypeChar_eq_alternant (hl : l.Injective)
@@ -752,8 +766,8 @@ lemma torusEval_rootProd_mul_kTypeChar_eq_alternant (hl : l.Injective)
   simp [toSquareBlock_def, Z, (q τ _).2, hν_q, hδ_q, zpow_add₀, pow_add, mul_assoc]
 
 /-- Weyl's character formula for `K`. Let `l` be injective and `ν` dominant for `K` in the order of
-`l`: `ν b ≤ ν a` if `ε a = ε b` and `l b < l a` (this is `New.IsKDominant ε (-l) ν`). Let `χ x` be
-`New.HCParam.kTypeChar ν` at the diagonal matrix with entries `x`. (a) `χ` is given by a Laurent
+`l`: `ν b ≤ ν a` if `ε a = ε b` and `l b < l a` (this is `DiscreteSeries.IsKDominant ε (-l) ν`). Let `χ x` be
+`DiscreteSeries.HCParam.kTypeChar ν` at the diagonal matrix with entries `x`. (a) `χ` is given by a Laurent
 polynomial in `x`; (b) `∏ (x a - x b) * χ x = ∑ sgn(w) x ^ ((ν + δ) ∘ w)`, the product over
 `ε a = ε b`, `l b < l a`, with `δ a` the number of such `b`, the sum over the permutations
 preserving `ε`. -/
@@ -830,23 +844,23 @@ lemma exists_conj_diagTorusK (k : maxCompactU ε) :
 
 end WeylCharacterK
 
-end New.Orbital
+end DiscreteSeries.Orbital
 
 /-!
 ## Weyl's dimension formula for U(n)
 
-`New.weyl_dimension_formula` evaluates `Λ.kTypeNormSq = ∫ |New.weightMinors Λ k|² dk` over `U(n)`
+`DiscreteSeries.weyl_dimension_formula` evaluates `Λ.kTypeNormSq = ∫ |MatrixAlgebra.weightMinors Λ k|² dk` over `U(n)`
 (all signs `1`). In the classical theory this is the reciprocal of the dimension of the
 representation of highest weight `Λ = λ - ρ`, where `ρ` is half the sum of the positive roots.
 -/
 
 section WeylDimension
 
-open Finset Complex Nat New Orbital AddCircle HCParam Matrix
+open Finset Complex Nat Orbital AddCircle HCParam Matrix
 /-- For an injective `l` with all signs `1`, the numbers `δ i = l.lowerCount Eq i` of the `j` with
 `l j < l i` run through `0, …, n - 1`, so their Vandermonde product, taken in the order of `l`, is
 `∏_{i < n} i !`. -/
-lemma New.HCParam.prod_prod_lowerCount_sub {n : Type} [Fintype n] [DecidableEq n]
+lemma DiscreteSeries.HCParam.prod_prod_lowerCount_sub {n : Type} [Fintype n] [DecidableEq n]
     {l : HCParam (1 : n → ℤˣ)} (hl : l.Injective) :
     ∏ i : n, ∏ j : n with l j < l i, ((l.lowerCount Eq i : ℂ) - l.lowerCount Eq j) =
       ∏ i ∈ range (Fintype.card n), (i ! : ℂ) := by
@@ -870,12 +884,12 @@ lemma New.HCParam.prod_prod_lowerCount_sub {n : Type} [Fintype n] [DecidableEq n
 seal Finset.sum Finset.prod Finset.univ in
 /-- Weyl's dimension formula for `U(n)`. Let `l = 2λ` be a parameter for all signs `1` (distinct
 entries congruent to `n - 1` mod 2; the gap `h` plays no role as all signs are equal) and
-`Λ = l.lowestKType = λ - ρ`. The number `Λ.kTypeNormSq` is the integral of `|New.weightMinors Λ k|²`
-over `U(n)` for Haar measure of mass one, and `New.weylDimensionPoly l` is the product of `λᵢ - λⱼ`
+`Λ = l.lowestKType = λ - ρ`. The number `Λ.kTypeNormSq` is the integral of `|MatrixAlgebra.weightMinors Λ k|²`
+over `U(n)` for Haar measure of mass one, and `DiscreteSeries.weylDimensionPoly l` is the product of `λᵢ - λⱼ`
 over `λⱼ < λᵢ`, divided by `∏_{i < n} i !`. The statement says that the inverse of the former is
 the latter. By Schur orthogonality the inverse of the former is the dimension of the representation
-of highest weight `Λ` (compare `New.IsHCParam.prod_formalDegree`). -/
-lemma New.weyl_dimension_formula {n : Type} [Fintype n] [DecidableEq n] {l : HCParam (1 : n → ℤˣ)}
+of highest weight `Λ` (compare `DiscreteSeries.IsHCParam.prod_formalDegree`). -/
+lemma DiscreteSeries.weyl_dimension_formula {n : Type} [Fintype n] [DecidableEq n] {l : HCParam (1 : n → ℤˣ)}
     {h : ℕ} (h_gap : l.HasGap h) :
     l.lowestKType.kTypeNormSq⁻¹ = weylDimensionPoly l := by
   -- Compare the denominator formula and the character formula for `Λ` along two one-parameter
@@ -938,16 +952,17 @@ end WeylDimension
 /-!
 ## Weyl's character formula at regular elements via Vandermonde determinants
 
-* `New.Variety.det_zpow_add`: a common integer shift of the exponents comes out of a generalised
+* `DiscreteSeries.Variety.det_zpow_add`: a common integer shift of the exponents comes out of a generalised
   Vandermonde determinant in nonzero numbers.
-* `New.Variety.trace_weylRep`: the character formula at elements with distinct eigenvalues.
+* `DiscreteSeries.Variety.trace_weylRep`: the character formula at elements with distinct eigenvalues.
 -/
 
 section WeylTrace
 
 open Matrix Finset
 
-namespace New.Variety
+namespace DiscreteSeries.Variety
+open MatrixAlgebra.Variety NumberFields.Variety
 
 variable {a : ℕ} {ι : Type} [Fintype ι]
 
@@ -961,10 +976,10 @@ lemma det_zpow_add {r : Fin a → ℂ} (h_ne : ∀ i : Fin a, r i ≠ 0) (d : �
   exact det_mul_column _ _
 
 /-- Weyl's character formula: if each g_v in GL_a(ℂ) has distinct eigenvalues x_{v,i}, the trace of
-`New.weylRep κ e` (the Schur module of κ twisted by the powers e_v of the determinants) at g times
+`SchurModule.weylRep κ e` (the Schur module of κ twisted by the powers e_v of the determinants) at g times
 ∏_v det(x_{v,i}^j) equals ∏_v det(x_{v,i}^(e_v + λ_{v,a−1−j} + j)), with 0 ≤ i, j < a, λ_{v,k} the
 sum of the κ v h for k < h < a (`rankAt fun _ ↦ Fin a` gives every block the size a), and λ the
-weight `New.diagramWeight` of κ.
+weight `MatrixAlgebra.diagramWeight` of κ.
 
 Known result: Weyl's character formula for GL_a. -/
 lemma trace_weylRep [DecidableEq ι] (κ : ι → ℕ → ℕ) (e : ι → ℤ) {g : ι → GL (Fin a) ℂ}
@@ -993,7 +1008,7 @@ lemma trace_weylRep [DecidableEq ι] (κ : ι → ℕ → ℕ) (e : ι → ℤ) 
     spectrum.ne_zero_of_mem_of_unit (mem_spectrum_of_isRoot_charpoly (hg v i))]
   norm_cast
 
-end New.Variety
+end DiscreteSeries.Variety
 
 end WeylTrace
 

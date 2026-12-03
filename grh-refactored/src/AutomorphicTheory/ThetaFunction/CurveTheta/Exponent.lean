@@ -11,7 +11,7 @@ Let `d ≡ 7` mod `8` be a prime (`PrimeSevenModEight d`), let `p` be a prime th
 `ℚ(√-d)`, and let `𝒪` (`valRingCp p`) be the ring of integers of `ℂ_p`; a series is integral if its
 coefficients lie in `𝒪`.
 
-* `New.CMLattice.exponentAtRoot_spec`: at a scale root `ϖ` of valuation `ρ_p` the series `θ(ϖ z)` is
+* `ThetaFunction.CMLattice.exponentAtRoot_spec`: at a scale root `ϖ` of valuation `ρ_p` the series `θ(ϖ z)` is
   integral up to one exponential `exp (c_ϖ Ξ₁)`, where `c_ϖ = ϖ ^ (p + 1) / p`, the series `Ξ₁` is
   integral, and modulo `π_p` it has only terms `(z ^ p ^ e * z) ^ p ^ j` with `e ∈ I_p°`
   (`partnerExponents d p`: the odd numbers, and all numbers if `p = d`).
@@ -46,11 +46,13 @@ radius of convergence of the p-adic sigma function; Fujiwara, On divisibilities 
 real analytic Eisenstein series.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open PowerSeries Finset
 
-namespace New
+namespace ThetaFunction
 
 /-- The least positive degree `i₀ ≡ p + 1` mod `q_p - 1` at a non-split prime: `2` if `p = d`, and
 `p + 1` if `p` is inert. The former name `leastFlatDegree` denoted the first positive degree in
@@ -646,7 +648,7 @@ lemma C_dvd_sq_sub_primePowerSeries_univ_sq {Y : (valRingCp p)⟦X⟧}
 ## Step 4: the unit
 
 The coefficient of `z ^ (p + 1)` in `Ξ₁` is a unit multiple of that of `z ^ (p - 1)` in `x`, which
-is a unit by `New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`.
+is a unit by `ThetaFunction.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`.
 -/
 
 /-- Let `d ≡ 7` mod `8` be a prime, `C` a lattice stable under the ring of integers of `ℚ(√-d)`, and
@@ -866,4 +868,4 @@ theorem CMLattice.exponentAtRoot_spec {ϖ : ℂ_[p]} (hp : chiK d p ≠ 1)
     · intro _ e _
       simpa only [exponentCouplingCoefficient, ite_eq_right hd] using h_unit
 
-end New
+end ThetaFunction

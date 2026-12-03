@@ -73,9 +73,9 @@ attribute [simp ←, simp] Matrix.conjTranspose_eq_transpose_of_trivial MonoidHo
   RKHS.coe_smul tsum_comp_neg Nat.sub_self conj_trivial bot_eq_zero'
 
 /-- A synonym of `IsEmpty` about which `simp` knows nothing. -/
-def New.IsVoid : Sort* → Prop := IsEmpty
+def MatrixAlgebra.IsVoid : Sort* → Prop := IsEmpty
 
 /-- Many `simp` lemmas have a hypothesis `[IsEmpty α]`. When instance search does not find it,
 `simp` tries to prove it. This lemma ends the attempt at once. -/
 @[simp 1001]
-lemma New.isEmpty_iff_isVoid (α : Sort*) : IsEmpty α ↔ IsVoid α := .rfl
+lemma MatrixAlgebra.isEmpty_iff_isVoid (α : Sort*) : IsEmpty α ↔ IsVoid α := .rfl

@@ -4,11 +4,13 @@ public import Representations.UnitaryGroups.Adelic.Unitary.Defs
 
 /-! # Rational coordinates in the frames of hermitian spaces -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 open Matrix
 
@@ -25,6 +27,6 @@ variable {n' : Type*} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
 def ratMap (V' : Space E n' s') (i : Matrix n n' E) : Matrix n n' (𝔸 E) :=
   V.x⁻¹.val * i.map (toAdele (E := E)) * V'.x.val
 
-end New.Space
+end UnitaryGroups.Space
 
 end

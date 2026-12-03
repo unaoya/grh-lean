@@ -13,26 +13,28 @@ splitting. The map `T 0 ∘ ω(g)` gives a bounded map on the real Fock space.
 
 ## Main definitions and results
 
-* `New.Space.Splitting.IsAdapted.omega_projReal_of_isMixedLaw`: in a mixed Schrödinger model `T`,
+* `UnitaryGroups.Space.Splitting.IsAdapted.omega_projReal_of_isMixedLaw`: in a mixed Schrödinger model `T`,
   the value `T x (ω(g) P f)` is a Gaussian in the real point `x`, for `P` the real vacuum projection
   and `g` adapted to the splitting.
-* `New.Space.Splitting.IsAdapted.fockSlice_spec`: `T 0 ∘ ω(g)` acts on the
+* `UnitaryGroups.Space.Splitting.IsAdapted.fockSlice_spec`: `T 0 ∘ ω(g)` acts on the
   real part by a bounded map of Fock spaces. Here `V.integrated v f`, written v ⊗ f, gives `f` the
   real part `v`, and `V.projReal` is the case of the real vacuum.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.realVec`: the additive map from ℂ^{places × n} to 𝔸^n that multiplies the coordinates at τ by
+* `Weil.realVec`: the additive map from ℂ^{places × n} to 𝔸^n that multiplies the coordinates at τ by
   (2π Im τȷ)^(−1/2) and puts zero at the finite places.
-* `New.Fock.realVac`: the function on ℂ^ι sending x to exp(−|x|²/2).
-* `New.Space.Splitting.IsMixedLaw`: the law of a mixed Schrödinger model `T x : 𝒮 V → 𝒮 V₀`,
+* `Analysis.Fock.realVac`: the function on ℂ^ι sending x to exp(−|x|²/2).
+* `UnitaryGroups.Space.Splitting.IsMixedLaw`: the law of a mixed Schrödinger model `T x : 𝒮 V → 𝒮 V₀`,
   `x ∈ 𝔸ᵖ`: for `y = l a + ι w + k b`, `T x (ϱ y f)` is `β (2 x + a) b` times `ϱ w (T (x + a) f)`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.Fock.OscillatorPair` and `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -41,13 +43,17 @@ open Exchange
 /-!
 ## The real vacuum in a mixed Schrödinger model
 
-A splitting `D` (`New.Space.Splitting`) writes `V` as `l Eᵖ ⊕ ι V₀ ⊕ k Eᵖ` with `l`, `k` isotropic
+A splitting `D` (`UnitaryGroups.Space.Splitting`) writes `V` as `l Eᵖ ⊕ ι V₀ ⊕ k Eᵖ` with `l`, `k` isotropic
 and dual. Only the infinite places are treated. The last three results concern an element `g` of
-`G E s` adapted to some `t` in `GL_p(𝔸)` (`New.Space.Splitting.IsAdapted`): the matrix
+`G E s` adapted to some `t` in `GL_p(𝔸)` (`UnitaryGroups.Space.Splitting.IsAdapted`): the matrix
 `g⁻¹ (l (t⁻¹)ᴴ, k t, ι)` has orthonormal columns at the infinite places and integral finite entries.
 -/
 
-namespace New.Space.Splitting
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+namespace Splitting
 
 open NumberField Matrix Fock Exchange Prod Complex Fintype ComplexOrder MeasureTheory Heisenberg Rep
   IsVacuum
@@ -63,7 +69,7 @@ noncomputable def realMatrix {E : Type _} [Field E] [NumberField E] (A : Matrix 
     Matrix (InfinitePlace E × n) (InfinitePlace E × p) ℂ :=
   (blockDiagonal (A.map <| evalInf ·)).submatrix Prod.swap Prod.swap
 
-/-- In the coordinates of the orthogonal sum of `s` and `s₀` (`New.Fock.realCoordSum`, whose `equiv`
+/-- In the coordinates of the orthogonal sum of `s` and `s₀` (`Weil.Fock.realCoordSum`, whose `equiv`
 joins a pair into one function on places × (n ⊕ n₀); `⊕ᵥ` joins two vectors likewise), `realVec` of
 a pair is the pair of the `realVec`s. -/
 lemma realVec_realCoordSum (x : (InfinitePlace E × n → ℂ) × (InfinitePlace E × n₀ → ℂ)) :
@@ -352,4 +358,7 @@ lemma IsAdapted.vacuumPreservingFockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
     V₀.integrated (D.vacuumPreservingFockSlice g t v) u
   simp [vacuumPreservingFockSlice, h_vac, h_L]
 
-end New.Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace Weil
+end Weil

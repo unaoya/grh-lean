@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.PairSplit
 
 /-! # Smith diagonalization with explicit pivot coefficients -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.ValuationPairOps
+namespace MatrixAlgebra.ValuationPairOps
 
 open Matrix Matrix.GeneralLinearGroup Submodule
 
@@ -412,4 +414,4 @@ lemma exists_smithPivot (split : ValuationPairOps R) (y : Matrix n n A) (p : n) 
   exact split.exists_smithPivotOfOrder y p ((List.finRange _).map e.symm)
     (fun ij ↦ List.mem_map.2 ⟨e ij, by simp, e.symm_apply_apply ij⟩)
 
-end New.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps

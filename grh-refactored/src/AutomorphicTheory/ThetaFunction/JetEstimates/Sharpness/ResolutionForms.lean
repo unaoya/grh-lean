@@ -15,24 +15,30 @@ of the identity. At an inert prime the theta product along the frame has a norma
 leading coefficients, giving a least valuation at most zero along six copies in every degree.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
 section SharpnessFrame
 
 open MvPowerSeries Finset Nat ComplexConjugate NumberField
 
-namespace New
+namespace ThetaFunction
 variable {p : ℕ} [Fact p.Prime]
 
 variable [PadicPlace p] {J : Type} [Fintype J]
 
+open CyclotomicTower.Parameters in
 /-- For a family `w` in the field `E = P.E s`, the linear forms `μ_i z = ∑ μ_(i τ) z_τ` with the
 coefficients `μ_(i τ) = periodFactor * conj (τ (w i))` at the places `τ`, read in `ℂ_p` by the
 homomorphism `ιₚ : ℂ → ℂ_p`. The complex number `periodFactor = P.periodFactor s` normalises the
 Taylor series of theta functions. If `w` has frame bound `M` and `piBar` has norm `M`, these
 forms are `𝔰 u_i† z = 𝔰 ∑ τ, conj (τ (u i)) * z_τ` for the resolution `u i = w i / piBar`,
 where `𝔰 = periodFactor * conj piBar`. -/
-noncomputable def Parameters.resolutionForms (P : Parameters) (s : ℕ) (w : J → P.E s) (i : J)
+noncomputable def _root_.CyclotomicTower.Parameters.resolutionForms (P : Parameters) (s : ℕ) (w : J → P.E s) (i : J)
     (x : P.Φ s × Unit) : ℂ_[p] :=
   ιₚ (Parameters.resolutionFormCoeff (P.periodFactor s) w (i, ()) x)
 
@@ -56,7 +62,7 @@ noncomputable def taylorScaleAt (s : ℕ) (piBar : 𝓞 P.K) : ℂ_[p] :=
 
 omit [Fintype J] in
 lemma phi_divPiMBarVectors {w : J → P.E s} (τ : P.Φ s) (i : J) :
-    New.Φ τ (divPiMBarVectors piBar w i ()) = New.Φ τ (w i) / piBar := by
+    NumberFields.Φ τ (divPiMBarVectors piBar w i ()) = NumberFields.Φ τ (w i) / piBar := by
   rw [divPiMBarVectors, map_div₀, P.phi_algebraMap]
 
 namespace IsSharpnessLevel
@@ -76,11 +82,11 @@ include hlevel in
 lemma isResolution_divPiMBarVectors {w : J → P.E s} {c : J → ℕ}
     (hw : IsTightFrame w c M) : IsResolution (divPiMBarVectors piBar w) c := by
   rintro ⟨σ, ⟨⟩⟩ ⟨τ, ⟨⟩⟩
-  have h_gram : ∑ i : J, c i * (New.Φ σ (w i) * conj (New.Φ τ (w i))) =
+  have h_gram : ∑ i : J, c i * (NumberFields.Φ σ (w i) * conj (NumberFields.Φ τ (w i))) =
       if σ = τ then (M : ℂ) else 0 := hw.sum_mul_conj σ τ
-  calc ∑ i : J, c i * (New.Φ σ (divPiMBarVectors piBar w i ()) * dagger (divPiMBarVectors piBar w i)
+  calc ∑ i : J, c i * (NumberFields.Φ σ (divPiMBarVectors piBar w i ()) * dagger (divPiMBarVectors piBar w i)
          (τ, ()))
-      = (∑ i : J, c i * (New.Φ σ (w i) * conj (New.Φ τ (w i)))) / M := by
+      = (∑ i : J, c i * (NumberFields.Φ σ (w i) * conj (NumberFields.Φ τ (w i)))) / M := by
         simp only [sum_div, dagger, phi_divPiMBarVectors, map_div₀, _root_.div_mul_div_comm,
           hlevel.mul_conj, mul_div_assoc]
     _ = if (σ, ()) = (τ, ()) then 1 else 0 := by simp [h_gram, ite_div, hlevel.2.1]
@@ -114,7 +120,7 @@ lemma isIntegralAbove_divPiMBarVectors {w : J → P.E s} {c : J → ℕ}
     simpa [mul_assoc, finiteImage, WeilData.α] using h_mem_Ô
   have h_eq : ((P.q₁ s) * M : ℕ) * divPiMBarVectors piBar w i () =
       (P.q₁ s) * w i * algebraMap P.K (P.E s) (star piBar : 𝓞 P.K) := by
-    apply (New.Φ (1 : P.Φ s)).injective
+    apply (NumberFields.Φ (1 : P.Φ s)).injective
     simp only [map_mul, map_natCast, cast_mul (P.q₁ s), phi_divPiMBarVectors, P.phi_algebraMap,
       coe_star_ringOfIntegers, QuadField.coe_star_eq_conj, ← hlevel.mul_conj]
     field [hlevel.coe_ne_zero]
@@ -153,13 +159,13 @@ lemma leastValLE_six_zero_of_inert {w : J → P.E s} {c : J → ℕ}
   have h_nonsplit : chiK P.d p ≠ 1 := by norm_num [h_inert]
   -- `∑ c_i τ(u_i) 𝔰 u_i† z = 𝔰 z_τ`, with integral coefficients `c_i τ(u_i)`
   let a (x : P.Φ s × Unit) (i : J) : valRingCp p :=
-    c i * ⟨ιₚ (New.Φ x.1 (divPiMBarVectors piBar w i x.2)),
-    (hlevel.isIntegralAbove_divPiMBarVectors hw h_nonsplit i x.2).norm_le_one (ιₚ.comp (New.Φ x.1))⟩
+    c i * ⟨ιₚ (NumberFields.Φ x.1 (divPiMBarVectors piBar w i x.2)),
+    (hlevel.isIntegralAbove_divPiMBarVectors hw h_nonsplit i x.2).norm_le_one (ιₚ.comp (NumberFields.Φ x.1))⟩
   refine P.cmCurve.leastValLE_zero_of_span c (hlevel.norm_taylorScale h_nonsplit) (a := a)
     (fun x y ↦ ?_) ν
   calc ∑ i, (a x i : ℂ_[p]) * P.resolutionForms s w i y
       = taylorScaleAt s piBar * ιₚ (∑ i, c i *
-          (New.Φ x.1 (divPiMBarVectors piBar w i x.2) * dagger (divPiMBarVectors piBar w i) y)) := by
+          (NumberFields.Φ x.1 (divPiMBarVectors piBar w i x.2) * dagger (divPiMBarVectors piBar w i) y)) := by
         simp [a, hlevel.resolutionForms_eq_smul, daggerForms, mul_sum, mul_assoc, mul_left_comm]
     _ = if x = y then taylorScaleAt s piBar else 0 := by
         simp [hlevel.isResolution_divPiMBarVectors hw x y, apply_ite ιₚ]
@@ -200,6 +206,6 @@ lemma norm_resolutionForms_le_one_of_tightFrame {w : J → P.E s} {c : J → ℕ
   Parameters.norm_periodFactor_mul_conj_le_one (hw.finiteImage_mem i) x.1
 
 
-end New
+end ThetaFunction
 
 end SharpnessFrame

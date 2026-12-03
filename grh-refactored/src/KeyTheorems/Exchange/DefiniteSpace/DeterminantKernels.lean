@@ -24,9 +24,9 @@ explicit products of determinants.
 
 * `Exchange.signedBlockDeterminantPoly`: the explicit polynomial for the pair of signs on `b` and on `n`.
 * `Exchange.realPairWeil_stackedDetProd`, `Exchange.realPairWeil_signedBlockDeterminantPoly`: the laws of
-  `New.Rows.stackedDetProd` and `Exchange.signedBlockDeterminantPoly` under the real Weil representation
-  `New.realPairWeil`.
-* `Exchange.standardFrameDeterminantPoly`: the matching of `New.Rows.stackedDetProd` with
+  `SchurModule.Rows.stackedDetProd` and `Exchange.signedBlockDeterminantPoly` under the real Weil representation
+  `Weil.realPairWeil`.
+* `Exchange.standardFrameDeterminantPoly`: the matching of `SchurModule.Rows.stackedDetProd` with
   `Exchange.signedBlockDeterminantPoly`.
 * `Exchange.exists_twistedClassSum_comparison`: a multiple, possibly zero, of the class
   sum equals a non-zero multiple of the integral over the group of the complementary space.
@@ -34,12 +34,12 @@ explicit products of determinants.
   constant, with the characters absorbed into the kernels and a free character for `I_a`.
 
 Notions from other files:
-* `New.GInf`: The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group
+* `UnitaryGroups.GInf`: The archimedean unitary group G_∞ for signs s: one copy of the complex unitary group
   U(diag s) for each infinite place of E.
-* `New.PairFock`, `New.Fock.polyVector`, `New.realPairWeil`: the Fock space of a pair of signs, the
+* `Weil.PairFock`, `Weil.Fock.polyVector`, `Weil.realPairWeil`: the Fock space of a pair of signs, the
   vector in it attached to a polynomial, and the real Weil representation of the pair on it.
-* `New.Rows.stackedDetProd`: The product over τ and k of the determinants of M_{τk} stacked over the
-  variable matrix x_τ (`New.Rows.stackedDet`), columns ordered by e.
+* `SchurModule.Rows.stackedDetProd`: The product over τ and k of the determinants of M_{τk} stacked over the
+  variable matrix x_τ (`SchurModule.Rows.stackedDet`), columns ordered by e.
 * `Exchange.AreMatched`: Φ lives on the rows `a` of k⁻¹ and Ψ on the columns `b` of k, for k in GL_n(O),
   and there the values differ by the factor χ(det k). Here the subring O is always `⊤`.
 * `Exchange.lValueProd`: The number (∏_{w ∈ S} Nw)^(e²) · ∏_{z=1}^{e} |L^S(z, ν)|², for a
@@ -60,9 +60,11 @@ Segal–Shale–Weil representations and harmonic polynomials, 1978; Böcherer�
 modular forms and theta series attached to quaternion algebras, 1991.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open PoincareMap
 
@@ -73,16 +75,16 @@ noncomputable section
 
 Let the pair be U(signs on `n`) × U(`a`). As seen by functionals invariant under U(`a`), a mean over
 a circle in the torus removes all variables but one square block, and averaging over U(`a`)
-(`New.determinantAverageCoeff_spec`) leaves a multiple of the product of determinants for the
+(`DiscreteSeries.determinantAverageCoeff_spec`) leaves a multiple of the product of determinants for the
 standard frame `(1 0)`. Polarisation passes from the unitary translates of that frame to all
 matrices, since the products of determinants lie in a module that is irreducible under the unitary
-group (`New.exists_pairedDetProd_eq_sum_unitary`).
+group (`DiscreteSeries.exists_pairedDetProd_eq_sum_unitary`).
 -/
 
 section RealMatching
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open NumberField Finset Matrix MvPolynomial Sum Fock Fintype Function Real ComplexOrder Rows
 
@@ -669,10 +671,10 @@ end RealMatching
 
 section ExplicitMatching
 
-open MeasureTheory New WeilData Fock Fintype Space NumberField Rows
+open MeasureTheory WeilData Fock Fintype Space NumberField Rows
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 variable {E : Type} [Field E] [CMType E] [WeilData E] {n m a b p l : Type}
   [Fintype n] [DecidableEq n] [Fintype m] [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]

@@ -7,16 +7,16 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 /-!
 # Couplings and the normal form
 
-* `New.coupling`, `New.couplingSum`, `New.HasNormalForm`: the couplings `Γ_e` and the normal form
+* `ThetaFunction.coupling`, `ThetaFunction.couplingSum`, `ThetaFunction.HasNormalForm`: the couplings `Γ_e` and the normal form
   `F(ϖ z) = W exp (c_ϖ Ξ)` with `W` integral, `c_ϖ = ϖ ^ (p + 1) / p` and
   `Ξ = ∑_{e ∈ S} ∑_j λ_{e j} Γ_e ^ p ^ j`, for any rule that assigns partners to places.
-* `New.HasNormalForm.rescale`: the normal form is kept, with other numbers `λ_{e j}`, under
+* `ThetaFunction.HasNormalForm.rescale`: the normal form is kept, with other numbers `λ_{e j}`, under
   `z ↦ α z` with `α` integral.
-* `New.HasNormalForm.norm_coeff_subst_le_one`: if `F` has the normal form and `Z` is integral
+* `ThetaFunction.HasNormalForm.norm_coeff_subst_le_one`: if `F` has the normal form and `Z` is integral
   without constant term, then `F(ϖ Z)` is integral in degrees at most `B` if the couplings `Γ_e(Z)`
   with `e ∈ S`, `e ≤ log_p B` are divisible by some `π` with `‖c_ϖ π‖ ≤ p ^ (-1 / (p - 1))`.
-* `New.HasNormalForm.of_dvd_sub`: it is enough to know the exponent modulo such a `π`.
-* `New.dvd_pderiv_couplingSum_sub`: the derivatives of `Ξ` modulo `p`, if `0 ∉ S`. They are not
+* `ThetaFunction.HasNormalForm.of_dvd_sub`: it is enough to know the exponent modulo such a `π`.
+* `ThetaFunction.dvd_pderiv_couplingSum_sub`: the derivatives of `Ξ` modulo `p`, if `0 ∉ S`. They are not
   needed for the divisibility bound, only for its sharpness.
 
 ## Notation
@@ -28,11 +28,13 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
   the elements `τ` of `Φ` are called places.
 -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open MvPowerSeries WithPiTopology IsLocalRing
 
-namespace New
+namespace ThetaFunction
 
 /-- A congruence between a scaled power and a scaled element descends after cancelling the
 unit if the scaling factor has the same first and `e`-th powers modulo `π`. -/
@@ -471,4 +473,4 @@ lemma support_of_residue_coeff_pderiv_ne_zero (hS : 0 ∉ S) {y : Φ × c} {d : 
   obtain ⟨x, hx⟩ := h_support
   exact ⟨e, e.property, x, (h_monomial x hx).1, (h_monomial x hx).2⟩
 
-end New
+end ThetaFunction

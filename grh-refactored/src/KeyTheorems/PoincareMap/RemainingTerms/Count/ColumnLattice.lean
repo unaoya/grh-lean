@@ -32,25 +32,27 @@ terms, shown for this proof.
 See `KeyTheorems.PoincareMap.RemainingTerms.Sum` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open MeasureTheory Matrix Module Fintype NumberField
 
 /-- If `P` has entries in a subring `R` stable under conjugation, the columns of `(P * M)ᴴ`
 belong to every `R`-submodule containing the columns of `Mᴴ`. -/
 lemma PoincareMap.col_conjTranspose_mul_mem {A : Type*} [CommRing A] [StarRing A]
-    {R : Subring A} [New.IsStarStable R] {m m' n : Type*} [Fintype m]
-    {M : Matrix m n A} {P : Matrix m' m A} (hP : New.IsIntMatrix R P)
+    {R : Subring A} [MatrixAlgebra.IsStarStable R] {m m' n : Type*} [Fintype m]
+    {M : Matrix m n A} {P : Matrix m' m A} (hP : MatrixAlgebra.IsIntMatrix R P)
     {K : Submodule R (n → A)} (hM : ∀ r : m, Mᴴ.col r ∈ K) (i : m') :
     (P * M)ᴴ.col i ∈ K := by
   rw [conjTranspose_mul]
-  exact New.colLattice_le hM ⟨Pᴴ.col i, fun r ↦ hP.conjTranspose r i, rfl⟩
+  exact MatrixAlgebra.colLattice_le hM ⟨Pᴴ.col i, fun r ↦ hP.conjTranspose r i, rfl⟩
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 section Columns
 

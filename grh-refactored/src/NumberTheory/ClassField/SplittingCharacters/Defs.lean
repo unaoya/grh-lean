@@ -9,11 +9,13 @@ A splitting character `υ` satisfies `υ(x̄) = υ(x)⁻¹`. It equals the produ
 archimedean phases on ideles whose finite component is a unit.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ClassField
 
 open NumberField
 
@@ -33,6 +35,6 @@ class SplittingChar where
   /-- Complex conjugation inverts υ: υ(x̄) = υ(x)⁻¹. -/
   υ_star (x : (𝔸 E)ˣ) : υ.1 (star x) = (υ.1 x)⁻¹
 
-end New
+end ClassField
 
 end

@@ -12,18 +12,18 @@ nonzero eigenform on V with Galois representation R. Its normalised representati
 case of interest is that det (1 − u(g)) = 0 for all g, the condition that defines weak lifts.
 
 Notions from other files:
-* `New.Parameters`, `New.Data`: the fixed parameters P and admissible data D over them (numerical
+* `CyclotomicTower.Parameters`, `New.Data`: the fixed parameters P and admissible data D over them (numerical
   scales, ranks, levels); D determines the CM field E = `D.E`.
-* `New.DescentPair`: places, weights and a hermitian space W of rank r, beside the definite space
-  V = `New.stdSpace` of rank n > r; `New.DescentPair.rankDiff` is t = n − r. The forms on V have
+* `ThetaLift.DescentPair`: places, weights and a hermitian space W of rank r, beside the definite space
+  V = `UnitaryGroups.stdSpace` of rank n > r; `ThetaLift.DescentPair.rankDiff` is t = n − r. The forms on V have
   the weight (`columnCount`, `detExp`): column numbers and a power of the determinant at each
   infinite place.
-* `New.Patching.Isotypic`: spaces of forms with given Hecke eigenvalues at almost all places; such a
+* `Selmer.Patching.Isotypic`: spaces of forms with given Hecke eigenvalues at almost all places; such a
   space `x` has Hecke polynomials `x.heckePolyAt w` and a Galois representation `x.galRep`.
 * `GoodTwists.Selmer.normalisedRep`: the twist of a Galois representation by the p-adic character
   χ = `GoodTwists.Selmer.normalizingAvatar`, the avatar of an algebraic Hecke character made from W.
 * `Ω`: a fixed algebraic closure of ℚ, so that Gal(Ω/E) is the absolute Galois group of E.
-* `New.mostFrobenii`: a filter on the triples of a place, a place of `Ω` over it and a geometric
+* `NumberFields.mostFrobenii`: a filter on the triples of a place, a place of `Ω` over it and a geometric
   Frobenius element there.
 * `ιℓ`: the fixed isomorphism ι from `ℂ` to `ℚ̄_p`.
 
@@ -47,12 +47,14 @@ Source: new. Chains of roots of Hecke polynomials for the weak lifts of this pro
 subspaces of forms.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 /-!
 ## The Hecke polynomial as a chain times an integral factor
@@ -415,8 +417,8 @@ end HeckeString
 /-!
 ## Hecke-stable subspaces of forms: orthogonal complements, eigenforms
 
-Hecke-stable subspaces Z of the space `New.DescentPair.FormV` of forms on the definite space V of a
-descent pair (`New.DescentPair`); `New.DescentPair.heckePolyOnForms` is the Hecke polynomial at a
+Hecke-stable subspaces Z of the space `ThetaLift.DescentPair.FormV` of forms on the definite space V of a
+descent pair (`ThetaLift.DescentPair`); `ThetaLift.DescentPair.heckePolyOnForms` is the Hecke polynomial at a
 split place as an operator.
 -/
 

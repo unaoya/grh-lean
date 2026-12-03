@@ -6,6 +6,8 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PartnerWeig
 
 /-! # Divisibility from diagram weights and partner places -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

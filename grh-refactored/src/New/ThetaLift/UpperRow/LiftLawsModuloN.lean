@@ -35,6 +35,11 @@ Notions from other files:
 * `compUpTo f j` is the composite `f (j - 1) ∘ ⋯ ∘ f 0` of a chain of linear maps.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.IsSplitLevel.LiftLaw
+end AutomorphicForm.IsSplitLevel.LiftLaw
+
 @[expose] public section
 
 open Exchange
@@ -53,14 +58,15 @@ variable {E n n' n'' : Type} [Field E] [CMType E]
 
 variable [WeilData E]
 
-namespace IsSplitLevel
+section  -- declarations of `AutomorphicForm.IsSplitLevel`
+open AutomorphicForm.IsSplitLevel
 
 variable [Λ : IsSplitLevel P N] (π : Rep ℂ (GL (n ⊕ Unit) (LocProd P)))
   (π' : Rep ℂ (GL (n' ⊕ Unit) (LocProd P)))
 
 /-- The rules for a lift `L Ψ` from `π` to `π'` that is linear in its datum `Ψ`, a function on
 matrices at `P`; the constant `γ` is the cost of the change of lattices `diagNInv`. -/
-structure LiftLaw (L : (Matrix (n' ⊕ Unit) (n ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π →ₗ[ℂ] π') (γ : ℂ) :
+structure _root_.AutomorphicForm.IsSplitLevel.LiftLaw (L : (Matrix (n' ⊕ Unit) (n ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π →ₗ[ℂ] π') (γ : ℂ) :
     Prop where
   /-- Integral invertible matrices move between the datum and the two representations with no
   factor. -/
@@ -83,7 +89,7 @@ omit [WeilData E] in
 /-- Let `L` be linear in its datum. If the datum is `g (r T)` for a function `r` of the matrix `T`
 modulo `N` with finitely many values, then the lift is the sum over the values `y` of `g y` times
 the lift by the indicator of `r T = y`. -/
-lemma liftFn_comp_eq_sum_smul {ι : Type} [Fintype ι] [DecidableEq ι]
+lemma _root_.AutomorphicForm.IsSplitLevel.liftFn_comp_eq_sum_smul {ι : Type} [Fintype ι] [DecidableEq ι]
     (r : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ι) (g : ι → ℂ) :
     L (liftFn fun T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) ↦ g (r T)) φ =
       ∑ y : ι, g y • L (liftFn fun T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) ↦
@@ -93,19 +99,19 @@ lemma liftFn_comp_eq_sum_smul {ι : Type} [Fintype ι] [DecidableEq ι]
 
 /-- The first index in `order` where the coordinate of `v` is nonzero, as returned by
 `List.find?`. -/
-def primitiveColumnPivot {ι R : Type*} [Zero R] [DecidableEq R]
+def _root_.AutomorphicForm.IsSplitLevel.primitiveColumnPivot {ι R : Type*} [Zero R] [DecidableEq R]
     (order : List ι) (v : ι → R) : Option ι :=
   order.find? fun a ↦ decide (v a ≠ 0)
 
 /-- The ordered search succeeds if the list contains an index with nonzero coordinate. -/
-lemma primitiveColumnPivot_isSome {ι R : Type*} [Zero R] [DecidableEq R]
+lemma _root_.AutomorphicForm.IsSplitLevel.primitiveColumnPivot_isSome {ι R : Type*} [Zero R] [DecidableEq R]
     {order : List ι} {v : ι → R} (h : ∃ a ∈ order, v a ≠ 0) :
     (primitiveColumnPivot order v).isSome := by
   obtain ⟨a, ha, hv⟩ := h
   exact List.find?_isSome.mpr ⟨a, ha, decide_eq_true hv⟩
 
 /-- The coordinate at the index returned by a successful search is nonzero. -/
-lemma primitiveColumnPivot_ne_zero {ι R : Type*} [Zero R] [DecidableEq R]
+lemma _root_.AutomorphicForm.IsSplitLevel.primitiveColumnPivot_ne_zero {ι R : Type*} [Zero R] [DecidableEq R]
     {order : List ι} {v : ι → R} (h : (primitiveColumnPivot order v).isSome) :
     v ((primitiveColumnPivot order v).get h) ≠ 0 := by
   have h_find : order.find? (fun a ↦ decide (v a ≠ 0)) =
@@ -115,7 +121,7 @@ lemma primitiveColumnPivot_ne_zero {ι R : Type*} [Zero R] [DecidableEq R]
 
 /-- An invertible matrix modulo the level whose last column is `y`. At each place `w`, use
 `pivot w` to complete the column `y · w`. -/
-def primitiveLastColumnGL (y : n ⊕ Unit → P → ZMod N) (pivot : P → n ⊕ Unit)
+def _root_.AutomorphicForm.IsSplitLevel.primitiveLastColumnGL (y : n ⊕ Unit → P → ZMod N) (pivot : P → n ⊕ Unit)
     (h_pivot : ∀ w, y (pivot w) w ≠ 0) : GL (n ⊕ Unit) (P → ZMod N) :=
   let g (w : P) : GL (n ⊕ Unit) (ZMod N) :=
     pivotColumnGL (fun a ↦ y a w) (.inr ()) (pivot w) (.mk0 _ (h_pivot w)) rfl
@@ -127,7 +133,7 @@ def primitiveLastColumnGL (y : n ⊕ Unit → P → ZMod N) (pivot : P → n ⊕
 
 omit [CMType E] [WeilData E] [IsSplitLevel P N] in
 /-- The assembled matrix has the specified last column. -/
-lemma primitiveLastColumnGL_smul (y : n ⊕ Unit → P → ZMod N) (pivot : P → n ⊕ Unit)
+lemma _root_.AutomorphicForm.IsSplitLevel.primitiveLastColumnGL_smul (y : n ⊕ Unit → P → ZMod N) (pivot : P → n ⊕ Unit)
     (h_pivot : ∀ w, y (pivot w) w ≠ 0) :
     primitiveLastColumnGL y pivot h_pivot • lastBasisVector = y := by
   funext a w
@@ -135,7 +141,8 @@ lemma primitiveLastColumnGL_smul (y : n ⊕ Unit → P → ZMod N) (pivot : P �
     congrFun (pivotColumnGL_smul_single (fun a ↦ y a w)
       (.inr ()) (pivot w) (.mk0 _ (h_pivot w)) rfl) a
 
-namespace LiftLaw
+section  -- declarations of `AutomorphicForm.IsSplitLevel.LiftLaw`
+open AutomorphicForm.IsSplitLevel.LiftLaw
 
 section
 
@@ -145,7 +152,7 @@ omit [WeilData E]
 function `f` of matrices modulo `N`, extended by zero off the integral matrices (`liftFn f`),
 preserves ramified vectors, because scalars pass through it.
 The name `mem_ramified` described preservation under the lift. -/
-lemma mem_scalarDifferenceVectors (H : LiftLaw π π' L γ)
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.mem_scalarDifferenceVectors (H : LiftLaw π π' L γ)
     (f : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ℂ)
     (hφ : φ ∈ scalarDifferenceVectors π) : L (liftFn f) φ ∈ scalarDifferenceVectors π' := by
   refine map_mem_scalarDifferenceVectors _ (fun x ψ ↦ ?_) hφ
@@ -158,7 +165,7 @@ lemma mem_scalarDifferenceVectors (H : LiftLaw π π' L γ)
 Then the lift by `f`, extended by zero off the integral matrices (`liftFn f`), annihilates ramified
 vectors: such a vector is `ψ - x ψ` for an integral unit scalar `x` that is `1` modulo `N` away from
 `w`. -/
-lemma apply_liftFn_eq_zero_of_smul_invariant (H : LiftLaw π π' L γ)
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.apply_liftFn_eq_zero_of_smul_invariant (H : LiftLaw π π' L γ)
     (hφ : φ ∈ scalarDifferenceVectors π) (w : P)
     {f : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ℂ}
     (hf : ∀ c : P → ZMod N, IsUnit c → (∀ w' : P, w' ≠ w → c w' = 1) →
@@ -177,7 +184,7 @@ scalar `x` that is `1` modulo `N` away from `w`. Let `r` map matrices modulo `N`
 `N` and commute with scalars, and let the vector `y` vanish at some place `w`. Then `φ` is
 annihilated by the lift whose datum is the indicator of the integral matrices with reduction `T`
 satisfying `r T = y`. -/
-lemma apply_liftFn_indicator_eq_zero (H : LiftLaw π π' L γ)
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.apply_liftFn_indicator_eq_zero (H : LiftLaw π π' L γ)
     (hφ : φ ∈ scalarDifferenceVectors π) {ι : Type}
     [DecidableEq (ι → P → ZMod N)] (r : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) → ι → P → ZMod N)
     (hr : ∀ (c : P → ZMod N) (T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N)), r (c • T) = c • r T)
@@ -196,7 +203,7 @@ an integral invertible matrix at `P`, and let `lastColDatum y` be the indicator 
 matrices with last column `y` modulo `N`. For every vector `φ` of `π`, the action of `inclGL k` on
 `π'` takes the lift of `φ` by `lastColDatum y` to the lift of `φ` by
 `lastColDatum (reductionGL k • y)`. -/
-lemma inclGL_lastColDatum (H : LiftLaw π π' L γ) (k : GL (n' ⊕ Unit) (O (F := LocProd P)))
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.inclGL_lastColDatum (H : LiftLaw π π' L γ) (k : GL (n' ⊕ Unit) (O (F := LocProd P)))
     (y : n' ⊕ Unit → P → ZMod N) :
     π'.ρ (inclGL k) (L (lastColDatum y) φ) = L (lastColDatum (reductionGL k • y)) φ := by
   -- The last column of `k T` is `k y` exactly if that of `T` is `y`.
@@ -215,7 +222,7 @@ an integral invertible matrix at `P`, with reduction `reductionGL k` modulo `N` 
 among all invertible matrices. Let `charDatum y` be `ψ_N` of the last row paired with `y` modulo `N`
 on integral matrices and zero elsewhere. For every vector `φ` of `π`, the lift of `π.ρ (inclGL k) φ`
 by `charDatum (reductionGL k • y)` is the lift of `φ` by `charDatum y`. -/
-lemma charDatum_inclGL (H : LiftLaw π π' L γ) (k : GL (n ⊕ Unit) (O (F := LocProd P)))
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.charDatum_inclGL (H : LiftLaw π π' L γ) (k : GL (n ⊕ Unit) (O (F := LocProd P)))
     (y : n ⊕ Unit → P → ZMod N) :
     L (charDatum (reductionGL k • y)) (π.ρ (inclGL k) φ) = L (charDatum y) φ := by
   have h_pair (T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N)) :
@@ -230,7 +237,7 @@ integral invertible matrices move freely between the datum and the two represent
 ramified: at each place `w` of `P` it is `ψ - x ψ` for an integral unit scalar `x` that is `1`
 modulo `N` away from `w`. Then the lift of `φ` does not change if `mirrorDatum` is restricted to the
 matrices whose corner entry is a unit modulo `N`. -/
-lemma mirrorDatum_eq_unitCorner (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.mirrorDatum_eq_unitCorner (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     L mirrorDatum φ = L (liftFn fun T : Matrix (n' ⊕ Unit) (n ⊕ Unit) (P → ZMod N) ↦
       if IsUnit (T (.inr ()) (.inr ())) then psiN (T (.inr ()) (.inr ())) else 0) φ := by
   -- The datum is `ψ_N` of the corner entry `t`; sort both sides by `t`.
@@ -251,7 +258,7 @@ datum `Ψ` and obey the lift law; in particular integral invertible matrices mov
 datum and the two representations. Let `φ` be ramified: at each place `w` of `P` it is `ψ - x ψ` for
 an integral unit scalar `x` that is `1` modulo `N` away from `w`. Then the mirror lift of `φ`, moved
 by `D = diagNInv = diag (1, …, 1, N⁻¹)`, is `Up` of the direct lift of `φ`. -/
-lemma mirror_eq_upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.mirror_eq_upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     π'.ρ Λ.diagNInv (L mirrorDatum φ) = upOperator π' (L directDatum φ) := by
   classical
   -- Sort by the last column `y`; its term is the translate of the direct lift by `lastRowColGL y`.
@@ -274,7 +281,7 @@ from `π'` to `π` at the cost `γ`, turning `lastRowDatum` into `directDatum`. 
 each place `w` of `P` it is `ψ - x ψ` for an integral unit scalar `x` that is `1` modulo `N` away
 from `w`. Then the lift of `φ` by `mirrorDatum`, moved by `D`, is `γ` times the direct lift
 `L directDatum` of `Up φ`. -/
-lemma mirror_eq_direct_upOperator (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.mirror_eq_direct_upOperator (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     π'.ρ Λ.diagNInv (L mirrorDatum φ) = γ • L directDatum (upOperator π φ) := by
   classical
   -- Sort by the last row `y`; its term is the lift by `lastRowDatum` after `lastRowColGL y`.
@@ -303,7 +310,7 @@ lemma mirror_eq_direct_upOperator (H : LiftLaw π π' L γ) (hφ : φ ∈ scalar
 `1` modulo `N` away from `w`. Then `Up` (`upOperator`) moves through the lift by `directDatum`, the
 indicator of the integral matrices whose last column is the last basis vector modulo `N`, at the
 cost of the factor `γ`. -/
-lemma upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.upOperator_direct (H : LiftLaw π π' L γ) (hφ : φ ∈ scalarDifferenceVectors π) :
     upOperator π' (L directDatum φ) = γ • L directDatum (upOperator π φ) :=
   (H.mirror_eq_upOperator_direct hφ).symm.trans (H.mirror_eq_direct_upOperator hφ)
 
@@ -314,7 +321,7 @@ representations. Let `φ` be ramified: at each place `w` of `P` it is `ψ - x ψ
 scalar `x` that is `1` modulo `N` away from `w`. Then the sum over `y` of
 `L' (charDatum y) (L (lastColDatum y) φ)` equals the number of primitive vectors times
 `L' mirrorDatum (L directDatum φ)`. -/
-lemma sum_charDatum_lastColDatum (H : LiftLaw π π' L γ) [DecidableEq n'']
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.sum_charDatum_lastColDatum (H : LiftLaw π π' L γ) [DecidableEq n'']
     {π'' : Rep ℂ (GL (n'' ⊕ Unit) (LocProd P))}
     {L' : (Matrix (n'' ⊕ Unit) (n' ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π' →ₗ[ℂ] π''} {γ' : ℂ}
     (H' : LiftLaw π' π'' L' γ') (hφ : φ ∈ scalarDifferenceVectors π) :
@@ -352,7 +359,7 @@ it is `ψ - x ψ` for an integral unit scalar `x` that is `1` modulo `N` away fr
 double lift of `φ` by `∑ y, lastColDatum y ⊗ charDatum y`, moved by `D`, is a scalar times the two
 direct lifts of `Up φ` (`upOperator`). The scalar is `γ' γ` times the number of primitive
 vectors. -/
-lemma glued_eq_direct_direct_upOperator (H : LiftLaw π π' L γ) [DecidableEq n'']
+lemma _root_.AutomorphicForm.IsSplitLevel.LiftLaw.glued_eq_direct_direct_upOperator (H : LiftLaw π π' L γ) [DecidableEq n'']
     {π'' : Rep ℂ (GL (n'' ⊕ Unit) (LocProd P))}
     {L' : (Matrix (n'' ⊕ Unit) (n' ⊕ Unit) (LocProd P) → ℂ) →ₗ[ℂ] π' →ₗ[ℂ] π''} {γ' : ℂ}
     (H' : LiftLaw π' π'' L' γ') (hφ : φ ∈ scalarDifferenceVectors π) :
@@ -371,15 +378,18 @@ lemma glued_eq_direct_direct_upOperator (H : LiftLaw π π' L γ) [DecidableEq n
     _ = (c • (γ' * γ)) • L' directDatum (L directDatum (upOperator π φ)) := by
         rw [map_smul, smul_smul γ' γ, smul_assoc]
 
-end LiftLaw
+end
 
-end IsSplitLevel
+end
 
 end
 
 /-! ## Chains of lifts -/
 
-namespace IsSplitLevel
+end New
+namespace AutomorphicForm.IsSplitLevel
+open New
+open Matrix Finset Function MulAction GeneralLinearGroup Exchange SemilocalField Valued WithZero
 
 variable {E : Type} [Field E] [CMType E] [WeilData E] {P : Finset (FinPlace E)}
   {N : ℕ} [Fact N.Prime] [Λ : IsSplitLevel P N]
@@ -493,7 +503,9 @@ lemma compUpTo_gluedLift_eq_smul (law : ∀ j : ℕ, LiftLaw (π j) (π (j + 1))
       rfl
     rw [compUpTo, LinearMap.comp_apply, ih, map_smul, prod_range_succ, mul_smul, h_pair]
 
-end IsSplitLevel
+end AutomorphicForm.IsSplitLevel
+namespace New
+open Matrix Finset Function MulAction GeneralLinearGroup Exchange SemilocalField Valued WithZero
 
 end New
 

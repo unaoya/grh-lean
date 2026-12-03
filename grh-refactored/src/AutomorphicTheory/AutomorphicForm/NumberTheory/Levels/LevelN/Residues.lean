@@ -13,13 +13,15 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Matri
 The places dividing `D.piN` form a split level at `D.N`. The residue operations describe integrality after translation and identify residues for the glued pair.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw
   SemilocalField
@@ -155,13 +157,16 @@ end Glued
 
 end IsSplitLevel
 
-end New
+end AutomorphicForm
 
 section ColumnDefs
 
 open Matrix Finset Subgroup Ideal Fintype
 
+namespace AutomorphicForm
+end AutomorphicForm
 namespace New.Data
+open AutomorphicForm
 
 variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
 
@@ -207,6 +212,8 @@ lemma card_piNPlaces : #D.piNPlaces = D.f := by
     e.cardinal_eq.symm
 
 end New.Data
+namespace AutomorphicForm
+end AutomorphicForm
 
 end ColumnDefs
 

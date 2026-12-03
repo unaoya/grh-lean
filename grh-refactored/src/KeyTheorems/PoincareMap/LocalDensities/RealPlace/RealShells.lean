@@ -15,14 +15,16 @@ Source: new. Summation of the shell estimates at a real place in the Poincaré m
 for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 section ComplexShells
 

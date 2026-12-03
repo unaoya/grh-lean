@@ -10,9 +10,11 @@ Relate the integral valuation to the norm and show that the p-adic Galois group 
 isometries.
 -/
 
+open Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -31,4 +33,4 @@ instance : IsIsometricSMul (Gp p) (PadicAlgCl p) where
   isometry_smul g :=
     AddMonoidHomClass.isometry_of_norm g fun x ↦ (spectralNorm_eq_of_equiv g x).symm
 
-end New
+end NumberFields

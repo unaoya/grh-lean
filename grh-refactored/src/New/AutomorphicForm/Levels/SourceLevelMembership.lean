@@ -9,6 +9,8 @@ public import New.AutomorphicForm.Levels.SourceLevel
 Membership in `levelX` amounts to membership in the chosen level and last-row congruences at the places of `piN`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

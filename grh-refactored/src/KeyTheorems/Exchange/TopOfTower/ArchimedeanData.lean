@@ -16,17 +16,17 @@ between the theta integrals of the pairs `(X, V' ⊕ W₁)` and `(X, V')`, where
   give the standard exchange with the coefficient evaluated at its real period weight.
 
 Notions from other files:
-* `New.Space.Splitting`: a decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ with dual isotropic frames l, k and
-  an isometric embedding i of V₀; `New.Space.Splitting.symm` exchanges k and l. It is adapted
-  (`New.Exchange.IsBaseAdapted`) if the frames are orthonormal at the infinite places and integral
+* `UnitaryGroups.Space.Splitting`: a decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ with dual isotropic frames l, k and
+  an isometric embedding i of V₀; `UnitaryGroups.Space.Splitting.symm` exchanges k and l. It is adapted
+  (`Weil.Exchange.IsBaseAdapted`) if the frames are orthonormal at the infinite places and integral
   at the finite ones.
-* `New.PairFock E s t`: the Fock space of matrices whose `(i, j)` coordinate has the sign
-  `t i * s j`, repeated at every infinite place. These signs are `New.homSigns s t`, and repeating
-  them at every place is `New.realSigns`.
-* `New.realPairWeil γ γ'`: the Weil representation on this Fock space, restricted to a pair of
+* `Weil.PairFock E s t`: the Fock space of matrices whose `(i, j)` coordinate has the sign
+  `t i * s j`, repeated at every infinite place. These signs are `Weil.homSigns s t`, and repeating
+  them at every place is `NumberFields.realSigns`.
+* `Weil.realPairWeil γ γ'`: the Weil representation on this Fock space, restricted to a pair of
   unitary groups at the infinite places, twisted by the powers of the determinants with exponents
   `γ` on the second and `-γ'` on the first.
-* `New.Exchange.IsSchwartzVector`: all moments of the Fock vector are finite.
+* `Weil.Exchange.IsSchwartzVector`: all moments of the Fock vector are finite.
 * `Exchange.realSlice`: the slice of a vector in the mixed Schrödinger–Fock model of an adapted
   splitting.
 * `Exchange.StandardExchangeAt`: the theta integrals on standard row and column data, with
@@ -41,12 +41,14 @@ See `KeyTheorems.Exchange.ExchangeIdentity` for related work. See
 `Lib.Adelic.Witt.IwasawaDecomposition` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix NumberField MeasureTheory Complex Fock Space Filter ContDiff Norms.Elementwise Finset
   Function Splitting Measure MixedModel GeneralLinearGroup ENNReal IsHermitianInvolution U

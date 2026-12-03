@@ -9,9 +9,9 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.FiniteImageTrac
 A tight frame of length `h` is a finite family of vectors `y` of the lattice `𝔞₀`, counted with
 multiplicities, such that `∑ y, (y† z) y = h z` for all `z`: a resolution of `h`.
 
-* `New.Parameters.pairedOrbitLength_spec`: a tight frame in `𝔞₀` of a length `h` prime to `q₁`,
-  namely `New.Parameters.dualResolutionFactor`.
-* `New.Parameters.frameCopies_spec`: this frame and the powers of `ζ` give tight
+* `CyclotomicTower.Parameters.pairedOrbitLength_spec`: a tight frame in `𝔞₀` of a length `h` prime to `q₁`,
+  namely `CyclotomicTower.Parameters.dualResolutionFactor`.
+* `CyclotomicTower.Parameters.frameCopies_spec`: this frame and the powers of `ζ` give tight
   frames of every length `m ≥ q₁ h + R (q₁ + h)` with multiplicities at least `R`.
 
 The powers of `ζ` are a tight frame of length `q₁`. The frame of length `h` comes from the powers of
@@ -36,6 +36,11 @@ polynomial of order `q₁`; `φ(q₁)` is the totient of `q₁`, `j` is the leas
 `2 ^ j ≥ q₁`, and `y'† y = ∑ τ, τ(y) conj τ(y')`.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.QuadField
+end NumberFields.QuadField
+
 @[expose] public section
 
 noncomputable section
@@ -44,7 +49,7 @@ section TightFrameExists
 
 open Finset ComplexConjugate NumberField
 
-namespace New
+namespace ThetaFunction
 
 /-- Taking each vector of a tight frame `k` times as often multiplies its length by `k`. -/
 lemma IsTightFrame.mul_left {E I : Type} [Field E] [CMType E] [WeilData E] [Fintype I] {w : I → E}
@@ -53,7 +58,9 @@ lemma IsTightFrame.mul_left {E I : Type} [Field E] [CMType E] [WeilData E] [Fint
   refine ⟨h_frame.finiteImage_mem, fun σ τ ↦ ?_⟩
   simp only [Nat.cast_mul, mul_assoc, ← mul_sum, h_frame.sum_mul_conj, mul_ite, mul_zero]
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 variable {P : Parameters} {s p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
 
@@ -98,9 +105,10 @@ lemma isTightFrame_zeta_pow (k : ℕ) :
       (k * P.q₁ s) := by
   simpa only [Pi.one_apply, mul_one] using (isTightFrame_pow isPrimitiveRoot_zeta).mul_left k
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
 
-end New
+end ThetaFunction
 
 end TightFrameExists
 
@@ -108,7 +116,7 @@ end
 
 open Polynomial Finset ComplexConjugate NumberField
 
-namespace New
+namespace ThetaFunction
 
 section Families
 
@@ -198,13 +206,15 @@ lemma IsTightFrame.pairedFrameLength_spec {w : I → E} {M : ℕ} [DecidableEq I
 
 end Families
 
+open NumberFields.QuadField in
 /-- Rational part of an imaginary quadratic number, as half its field trace. -/
-noncomputable def QuadField.rationalPart {d : ℕ} [PrimeSevenModEight d] (a : QuadField d) : ℚ :=
+noncomputable def _root_.NumberFields.QuadField.rationalPart {d : ℕ} [PrimeSevenModEight d] (a : QuadField d) : ℚ :=
   Algebra.trace ℚ (QuadField d) a / 2
 
+open NumberFields.QuadField in
 /-- Let `d` be a prime with `d ≡ 7 mod 8`. An element of `K = ℚ(√-d)` fixed by complex conjugation
 equals its rational part. -/
-lemma QuadField.rationalPart_spec {d : ℕ} [PrimeSevenModEight d] {a : QuadField d}
+lemma _root_.NumberFields.QuadField.rationalPart_spec {d : ℕ} [PrimeSevenModEight d] {a : QuadField d}
     (ha : star a = a) : algebraMap ℚ (QuadField d) (QuadField.rationalPart a) = a := by
   -- The maximal real subfield of the quadratic field `K` does not contain `√-d`, so it is `ℚ`.
   let R : IntermediateField ℚ (QuadField d) :=
@@ -241,7 +251,9 @@ lemma realIntegerCoord_spec {d : ℕ} [PrimeSevenModEight d] {z : ℂ}
   have hn : ((a : QuadField d) : ℂ) = n := by simp [← hq, ← hnq]
   simp [hn, realIntegerCoord]
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 variable {P : Parameters} {s : ℕ}
 
@@ -813,6 +825,7 @@ lemma ceilLogQ₁_le : P.ceilLogQ₁ s ≤ P.q₀ + 3 * s + 10 := by
         rw [show 4 = 2 ^ 2 from rfl, ← pow_mul]
         ring
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
 
-end New
+end ThetaFunction

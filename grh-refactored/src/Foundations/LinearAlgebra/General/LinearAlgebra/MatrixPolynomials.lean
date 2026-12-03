@@ -12,25 +12,27 @@ freeness condition on a family of integers.
 
 ## Main definitions and results
 
-* `New.Rows.variableMinor_ne_zero`: a minor of a matrix of variables with distinct rows and distinct
+* `MatrixAlgebra.Rows.variableMinor_ne_zero`: a minor of a matrix of variables with distinct rows and distinct
   columns is not zero.
-* `New.IsTraceNondeg r`: the trace form is non-degenerate on the span of the matrices `r g`.
-* `New.HasNoSmallRelations e`: here `e : Fin n → ℤ`, with `n` a natural number. A sum of at most
+* `MatrixAlgebra.IsTraceNondeg r`: the trace form is non-degenerate on the span of the matrices `r g`.
+* `MatrixAlgebra.HasNoSmallRelations e`: here `e : Fin n → ℤ`, with `n` a natural number. A sum of at most
   `(n + 1) ^ 2` of the integers `e i`, together with the number of terms, determines how often each
   `e i` occurs.
-* `New.det_eval_eq_zero_iff_not_linearIndependent`: over a field, finitely many functions
+* `MatrixAlgebra.det_eval_eq_zero_iff_not_linearIndependent`: over a field, finitely many functions
   `v j : X → k` are linearly dependent if and only if all the determinants `det (v j (x i))` vanish.
-* `New.charpoly_dvd_charpoly_aeval_comp`, `New.isUnit_aeval_iff_isCoprime`: the characteristic
+* `MatrixAlgebra.charpoly_dvd_charpoly_aeval_comp`, `MatrixAlgebra.isUnit_aeval_iff_isCoprime`: the characteristic
   polynomial of `Y` divides that of `q(Y)` composed with `q`, and `z(Y)` is invertible iff `z` is
   coprime to the characteristic polynomial of `Y`.
-* `New.exists_gl_map_eq_of_fixed`: an invertible matrix fixed by `σ` lifts along any injective
+* `MatrixAlgebra.exists_gl_map_eq_of_fixed`: an invertible matrix fixed by `σ` lifts along any injective
   ring map whose image contains the fixed points of `σ`.
 
 Notions from other files:
-* `New.twistedNorm τ p δ`: the product `δ · τ(δ) ⋯ τ^(p-1)(δ)` in a monoid `M`, for `τ : M → M`.
+* `MatrixAlgebra.twistedNorm τ p δ`: the product `δ · τ(δ) ⋯ τ^(p-1)(δ)` in a monoid `M`, for `τ : M → M`.
 -/
 
 /-! ## A nonvanishing minor of the matrix of variables -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -42,14 +44,14 @@ variable {Φ : Type*} {l : Type*} {n n' : Type*} [Fintype l] [DecidableEq l]
 
 /-- The minor `det (X (τ, i a, j b))`, with `a b : l`, of the matrix of variables attached to `τ`,
 taken in the rows `i` and the columns `j`. -/
-noncomputable def New.Rows.variableMinor (τ : Φ) (i : l → n') (j : l → n) :
+noncomputable def MatrixAlgebra.Rows.variableMinor (τ : Φ) (i : l → n') (j : l → n) :
     MvPolynomial (Φ × n' × n) ℂ :=
   (of fun a b : l ↦ (X (τ, i a, j b) : MvPolynomial (Φ × n' × n) ℂ)).det
 
 /-- If the row indices `i` and the column indices `j` are injective, then the determinant
 `variableMinor τ i j` of the matrix of variables `X (τ, i a, j b)` is a nonzero polynomial. -/
 @[simp↓]
-lemma New.Rows.variableMinor_ne_zero (τ : Φ) (i : l → n') (j : l → n) (hi : i.Injective)
+lemma MatrixAlgebra.Rows.variableMinor_ne_zero (τ : Φ) (i : l → n') (j : l → n) (hi : i.Injective)
     (hj : j.Injective) : variableMinor τ i j ≠ 0 := by
   -- The minor is the generic determinant, which is not zero, with variables renamed injectively.
   let f : l × l → Φ × n' × n := fun x ↦ (τ, x.map i j)
@@ -71,19 +73,19 @@ variable {k G n : Type} [Field k] [Group G] [Fintype n] [DecidableEq n]
 
 /-- The trace form is non-degenerate on the span of the matrices `r g`: any `x` in that span with
 `tr (x * r g) = 0` for all `g` is zero. -/
-def New.IsTraceNondeg (r : G →* GL n k) : Prop :=
+def MatrixAlgebra.IsTraceNondeg (r : G →* GL n k) : Prop :=
   ∀ x ∈ Submodule.span k (Set.range fun g : G ↦ (r g : Matrix n n k)),
     (∀ g : G, (x * r g).trace = 0) → x = 0
 
 /-- The integers `e i` are free: two vectors `α`, `β` of natural numbers with
 `∑ α i = ∑ β i ≤ (n + 1) ^ 2` and `∑ α i * e i = ∑ β i * e i` are equal. -/
-def New.HasNoSmallRelations {n : ℕ} (e : Fin n → ℤ) : Prop :=
+def MatrixAlgebra.HasNoSmallRelations {n : ℕ} (e : Fin n → ℤ) : Prop :=
   ∀ d : ℕ, d ≤ (n + 1) ^ 2 → {α : Fin n →₀ ℕ | Finsupp.degree α = d}.InjOn (Finsupp.weight e)
 
 /-- Functions `v j : X → k` to a field, indexed by the finite type `n`, are linearly dependent if
 and only if, for every family of points `x : n → X`, the determinant of the square evaluation
 matrix `of (flip v ∘ x)`, with entries `v j (x i)`, is zero. -/
-lemma New.det_eval_eq_zero_iff_not_linearIndependent {X : Type*} {v : n → X → k} :
+lemma MatrixAlgebra.det_eval_eq_zero_iff_not_linearIndependent {X : Type*} {v : n → X → k} :
     (∀ x : n → X, det (of (flip v ∘ x)) = 0) ↔ ¬LinearIndependent k v := by
   refine ⟨fun h_det h_indep ↦ ?_, fun h_dep x ↦ ?_⟩
   · -- If `v` is independent, the vectors `(v i x)_i` span `n → k`, so the determinant, which is
@@ -103,11 +105,11 @@ end TraceFormDefs
 /-!
 ## Polynomials evaluated at matrices, fixed matrices and twisted norms
 
-`New.star_aeval`, `New.map_aeval_matrix` and `New.aeval_semiconj` say that `z(Y)` is compatible
+`MatrixAlgebra.star_aeval`, `MatrixAlgebra.map_aeval_matrix` and `MatrixAlgebra.aeval_semiconj` say that `z(Y)` is compatible
 with star, with ring maps and with intertwining matrices.
 -/
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Polynomial GeneralLinearGroup Finset Algebra
 
@@ -227,4 +229,4 @@ lemma twistedNorm_diagGL {σ : R →+* R} (d : n → Rˣ) (p : ℕ) :
       diagonal_map (map_zero σ), diagonal_mul_diagonal]
     simp only [h_prod]
 
-end New
+end MatrixAlgebra

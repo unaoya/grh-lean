@@ -9,40 +9,45 @@ public import Foundations.Analysis.General.Measure.HaarNormalisation
 
 This file compares Haar measures under pushforward and computes the factors by which maps scale
 them. Mathlib's `distribHaarChar A g` is the factor by which `g` scales Haar measure on the additive
-group `A`. For a unit `a`, `New.genIndex a` is the inverse of this factor for multiplication by `a`.
-For a pair `R ⊆ A` with `New.IsAdelic R`, the indices of column lattices are expressed through
+group `A`. For a unit `a`, `Analysis.genIndex a` is the inverse of this factor for multiplication by `a`.
+For a pair `R ⊆ A` with `MatrixAlgebra.IsAdelic R`, the indices of column lattices are expressed through
 `genIndex` of determinants.
 
 ## Main definitions and results
 
-* `New.measure_smul_map_restrict_eq_smul_inv`: the pushforward under a homomorphism of a
+* `Analysis.measure_smul_map_restrict_eq_smul_inv`: the pushforward under a homomorphism of a
   bi-invariant measure restricted to a set `O`, compared with a left invariant measure on the
-  target. The condition on `O` is `New.HasStableLifts`.
-* `New.inv_distribHaarChar_eq_relIndex_div`: the inverse of the scaling factor is a ratio of
+  target. The condition on `O` is `Analysis.HasStableLifts`.
+* `Analysis.inv_distribHaarChar_eq_relIndex_div`: the inverse of the scaling factor is a ratio of
   relative indices of compact open subgroups.
-* `New.genIndex`: the generalised index of `a : R`, for a unit the inverse of the factor by which
+* `Analysis.genIndex`: the generalised index of `a : R`, for a unit the inverse of the factor by which
   `a` scales Haar measure on `R`, and `0` otherwise. Let `O` be a compact open subring and `a ∈ O`
-  a unit of `R`. Then it is the cardinality of `O / a O` (`New.genIndex_eq_card`).
-* `New.inv_distribHaarChar_GL_eq_genIndex_det`: `g : GL n R` scales Haar measure on `n → R` as
-  `det g` does on `R`, if `R` has a compact open subring with the property `New.IsValuationPair`.
-* `New.submoduleIndex_colLattice_div`: the ratio of the two indices between the column lattice of
+  a unit of `R`. Then it is the cardinality of `O / a O` (`Analysis.genIndex_eq_card`).
+* `Analysis.inv_distribHaarChar_GL_eq_genIndex_det`: `g : GL n R` scales Haar measure on `n → R` as
+  `det g` does on `R`, if `R` has a compact open subring with the property `MatrixAlgebra.IsValuationPair`.
+* `Analysis.submoduleIndex_colLattice_div`: the ratio of the two indices between the column lattice of
   an invertible matrix and the standard lattice is `genIndex` of the determinant.
-* `New.submoduleIndex_colLattice_intVectors`: if the matrix has entries in `R`, the index of its
+* `Analysis.submoduleIndex_colLattice_intVectors`: if the matrix has entries in `R`, the index of its
   column lattice in the standard lattice is `genIndex` of the determinant.
 
 Notions from other files:
-* `New.IsValuationPair O`: any two elements `a`, `b` of the ambient ring are `O`-multiples of
+* `MatrixAlgebra.IsValuationPair O`: any two elements `a`, `b` of the ambient ring are `O`-multiples of
   `(1 - e) a + e b` for some idempotent `e` of the subring `O`.
-* `New.IsAdelic R`: the subring `R` of `A` is open, compact, stable under `star` and satisfies
-  `New.IsValuationPair`, with further properties that are not used here.
+* `MatrixAlgebra.IsAdelic R`: the subring `R` of `A` is open, compact, stable under `star` and satisfies
+  `MatrixAlgebra.IsValuationPair`, with further properties that are not used here.
 -/
 
 /-!
 ## Units along non-unital ring maps and invertible matrices from spanning sets
 
-`New.unitsMapNonUnital` maps units along a ring map that need not preserve 1.
-`New.exists_GL_col_mem_of_span` picks the columns of an invertible matrix from a spanning set.
+`Analysis.unitsMapNonUnital` maps units along a ring map that need not preserve 1.
+`Analysis.exists_GL_col_mem_of_span` picks the columns of an invertible matrix from a spanning set.
 -/
+
+open Analysis MatrixAlgebra
+
+namespace MatrixAlgebra.IsIntMatrix
+end MatrixAlgebra.IsIntMatrix
 
 @[expose] public section
 
@@ -51,7 +56,7 @@ section NonUnitalUnits
 /-- For a ring homomorphism `f : K → R` that need not preserve `1`, the homomorphism of unit groups
 `x ↦ 1 + f (x - 1)`. -/
 @[simps! apply_val]
-def New.unitsMapNonUnital {K R : Type*} [Ring K] [Ring R] (f : K →ₙ+* R) : Kˣ →* Rˣ :=
+def Analysis.unitsMapNonUnital {K R : Type*} [Ring K] [Ring R] (f : K →ₙ+* R) : Kˣ →* Rˣ :=
   Units.map
     { toFun (x : K) := 1 + f (x - 1)
       map_one' := by simp
@@ -61,14 +66,14 @@ def New.unitsMapNonUnital {K R : Type*} [Ring K] [Ring R] (f : K →ₙ+* R) : K
 open Matrix Module Basis Submodule
 
 /-- The matrix and its inverse are the coordinate maps of the supplied basis. -/
-noncomputable def New.basisColumnGL {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+noncomputable def Analysis.basisColumnGL {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
     (b : Basis n K (n → K)) : GL n K :=
   Units.mkOfMulEqOne b.equivFun.symm.toLinearMap.toMatrix' b.equivFun.toLinearMap.toMatrix' (by
     rw [← LinearMap.toMatrix'_comp]
     simp)
 
 @[simp]
-lemma New.basisColumnGL_col {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+lemma Analysis.basisColumnGL_col {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
     (b : Basis n K (n → K)) (i : n) : (basisColumnGL b).val.col i = b i := by
   have h_single : b.equivFun (b i) = Pi.single i 1 := by
     funext j
@@ -81,7 +86,7 @@ lemma New.basisColumnGL_col {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
 /-- If a set `s` spans `n → K` over a field `K`, then some invertible matrix has all its columns
 in `s`.
 A supplied basis from the eligible columns gives the matrix `basisColumnGL`. -/
-lemma New.exists_GL_col_mem_of_span {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
+lemma Analysis.exists_GL_col_mem_of_span {K n : Type*} [Field K] [Fintype n] [DecidableEq n]
     (s : Set (n → K)) (h_span : ⊤ ≤ span K s) :
     ∃ U : GL n K, ∀ i : n, U.val.col i ∈ s := by
   -- take a basis chosen from `s`, reindexed by `n`, as the columns
@@ -99,7 +104,7 @@ section HaarModulus
 
 open MeasureTheory Measure Set Pointwise ENNReal Function AddSubgroup
 
-namespace New
+namespace Analysis
 
 section Invariant
 
@@ -126,7 +131,7 @@ def HasStableLifts (π : Z →* G) (O : Set Z) : Prop :=
   ∀ h : G, ∃ g : Z, π g = h ∧ (∀ x : Z, g * x ∈ O ↔ x ∈ O) ∧ ∀ x : Z, x * g ∈ O ↔ x ∈ O
 
 /-- Let `μ` be a bi-invariant measure on `Z`, `π : Z →* G` measurable, and `O` a measurable set
-preserved by the translations by suitable lifts of the elements of `G` (`New.HasStableLifts`). Then
+preserved by the translations by suitable lifts of the elements of `G` (`Analysis.HasStableLifts`). Then
 the pushforward of `μ.restrict O` gives every two-sided translate of a measurable set `S` the
 measure `μ (π ⁻¹' S ∩ O)`. -/
 @[to_additive]
@@ -145,7 +150,7 @@ lemma map_restrict_apply_preimage_mul_mul (μ : Measure Z) [μ.IsMulLeftInvarian
     measure_preimage_mul_right]
 
 /-- Let `μ` be a bi-invariant measure on `Z`, `π : Z →* G` measurable, and `O` a measurable set
-with `New.HasStableLifts π O`. Then the pushforward of `μ.restrict O` is left invariant. -/
+with `Analysis.HasStableLifts π O`. Then the pushforward of `μ.restrict O` is left invariant. -/
 @[to_additive]
 lemma isMulLeftInvariant_map_restrict (μ : Measure Z) [μ.IsMulLeftInvariant]
     [μ.IsMulRightInvariant] {π : Z →* G} (hπ : Measurable π) {O : Set Z} (hO : MeasurableSet O)
@@ -157,7 +162,7 @@ lemma isMulLeftInvariant_map_restrict (μ : Measure Z) [μ.IsMulLeftInvariant]
 variable [MeasurableInv G]
 
 /-- Let `μ` be an s-finite bi-invariant measure on `Z`, `η` an s-finite left invariant measure on
-`G`, `π : Z →* G` measurable, `O` a measurable set with `New.HasStableLifts π O`, and `K`
+`G`, `π : Z →* G` measurable, `O` a measurable set with `Analysis.HasStableLifts π O`, and `K`
 measurable in `G`. Then `η K` times the pushforward of `μ.restrict O` equals `μ (π ⁻¹' K ∩ O)`
 times `η.inv`, the image of `η` under inversion. -/
 @[to_additive measure_smul_map_restrict_eq_smul_neg]
@@ -177,7 +182,7 @@ lemma measure_smul_map_restrict_eq_smul_inv (μ : Measure Z) [SFinite μ] [μ.Is
   simpa (disch := fun_prop) [Measure.inv, lintegral_map, h_right] using h_int
 
 /-- Let `μ` be an s-finite bi-invariant measure on `Z`, `η` an s-finite left invariant measure on
-`G`, `π : Z →* G` measurable, `O` a measurable set with `New.HasStableLifts π O`, and `K`
+`G`, `π : Z →* G` measurable, `O` a measurable set with `Analysis.HasStableLifts π O`, and `K`
 measurable in `G`. Then `μ (π ⁻¹' K ∩ O)` times `η.inv`, the image of `η` under inversion, is left
 invariant. -/
 @[to_additive isAddLeftInvariant_measure_smul_neg]
@@ -192,7 +197,7 @@ lemma isMulLeftInvariant_measure_smul_inv (μ : Measure Z) [SFinite μ] [μ.IsMu
 
 /-- Let `μ` be an s-finite bi-invariant measure on `Z`, `η` an s-finite left invariant measure on
 `G`, `π : Z →* G` measurable, `K` measurable in `G`, and `O` a measurable set such that every
-element of `G` has a preimage under `π` whose translations preserve `O` (`New.HasStableLifts`).
+element of `G` has a preimage under `π` whose translations preserve `O` (`Analysis.HasStableLifts`).
 Then `η K` times the pushforward of `μ.restrict O` equals `μ (π ⁻¹' K ∩ O)` times `η.inv`, the
 image of `η` under inversion, and this measure is left invariant. -/
 @[to_additive]
@@ -394,7 +399,7 @@ private lemma inv_distribHaarChar_GL_eq_genIndex_det_of_smith (hO_open : IsOpen 
   simp [genIndex_eq_inv_distribHaarChar]
 
 /-- Let `R` be a locally compact Polish commutative ring with a compact open subring `O` satisfying
-`New.IsValuationPair` (any `a b : R` are `O`-multiples of `(1 - e) a + e b` for an idempotent `e`
+`MatrixAlgebra.IsValuationPair` (any `a b : R` are `O`-multiples of `(1 - e) a + e b` for an idempotent `e`
 of `O`). Then `g : GL n R` scales Haar measure on `n → R` by the same factor as
 `det g` scales Haar measure on `R`; the inverse of the latter factor is `genIndex (det g)`.
 With supplied valuation-pair operations, `inv_distribHaarChar_GL_eq_genIndex_det_of_ops` computes
@@ -416,25 +421,26 @@ lemma inv_distribHaarChar_GL_eq_genIndex_det (hO_open : IsOpen (O : Set R))
   exact inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g
     (split.exists_smith g.val)
 
+open MatrixAlgebra.IsIntMatrix in
 /-- Compute the modulus via the Smith factors for the supplied valuation pair operations. -/
 lemma inv_distribHaarChar_GL_eq_genIndex_det_of_ops (hO_open : IsOpen (O : Set R))
     (hO_compact : IsCompact (O : Set R)) (split : ValuationPairOps O) (g : GL n R) :
     (distribHaarChar (n → R) g : ℝ)⁻¹ = genIndex g.val.det :=
   inv_distribHaarChar_GL_eq_genIndex_det_of_smith hO_open hO_compact g (split.exists_smith g.val)
 
-end New
+end Analysis
 
 end HaarModulus
 
 /-!
 ## Integral matrices, the generalised index and indices of lattices
 
-`New.genIndex a = [R : R ∩ a R] / [a R : R ∩ a R]` for a unit `a` of `A` and a pair `R ⊆ A` with
-`New.IsAdelic R`.
-`New.colLattice R M` is the `R`-span of the columns of `M`. `New.submoduleIndex L L'` is the index
-of `L ⊓ L'` in `L'` (`0` if infinite). `New.IsIntMatrix R M` says that `M` has entries in `R`.
+`Analysis.genIndex a = [R : R ∩ a R] / [a R : R ∩ a R]` for a unit `a` of `A` and a pair `R ⊆ A` with
+`MatrixAlgebra.IsAdelic R`.
+`MatrixAlgebra.colLattice R M` is the `R`-span of the columns of `M`. `MatrixAlgebra.submoduleIndex L L'` is the index
+of `L ⊓ L'` in `L'` (`0` if infinite). `MatrixAlgebra.IsIntMatrix R M` says that `M` has entries in `R`.
 
-* `New.one_le_genIndex`, `New.genIndex_star`: the index is at least `1` on elements of `R` that are
+* `Analysis.one_le_genIndex`, `Analysis.genIndex_star`: the index is at least `1` on elements of `R` that are
   units of `A`, and it is invariant under `star`.
 -/
 
@@ -443,18 +449,19 @@ section GeneralisedIndex
 open Units AddSubgroup
 open scoped Pointwise
 
-namespace New
+namespace Analysis
 
 variable {A : Type*} [CommRing A] {R : Subring A} {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### Integral matrices -/
 
-lemma IsIntMatrix.det_mem {M : Matrix n n A} (hM : IsIntMatrix R M) : M.det ∈ R := by
+lemma _root_.MatrixAlgebra.IsIntMatrix.det_mem {M : Matrix n n A} (hM : IsIntMatrix R M) : M.det ∈ R := by
   let N : Matrix n n R := fun i j ↦ ⟨M i j, hM i j⟩
   have h_det : N.det = M.det := R.subtype.map_det N
   simp [← h_det]
 
-lemma IsIntMatrix.adjugate {M : Matrix n n A} (hM : IsIntMatrix R M) :
+open MatrixAlgebra.IsIntMatrix in
+lemma _root_.MatrixAlgebra.IsIntMatrix.adjugate {M : Matrix n n A} (hM : IsIntMatrix R M) :
     IsIntMatrix R M.adjugate := by
   let N : Matrix n n R := fun i j ↦ ⟨M i j, hM i j⟩
   have h_adj : N.adjugate.map R.subtype = M.adjugate := R.subtype.map_adjugate N
@@ -465,7 +472,7 @@ lemma IsIntMatrix.adjugate {M : Matrix n n A} (hM : IsIntMatrix R M) :
 variable [StarRing A] [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
   [PolishSpace A]
 
-/-- Let `R ⊆ A` satisfy `New.IsAdelic`, so that `R` is compact and open. The generalised index
+/-- Let `R ⊆ A` satisfy `MatrixAlgebra.IsAdelic`, so that `R` is compact and open. The generalised index
 `genIndex u` (the inverse of the factor by which `u` scales Haar measure on `A`) is at least `1` if
 `u ∈ R` is a unit of `A`. -/
 lemma one_le_genIndex [hR : IsAdelic R] {u : A} (hu : u ∈ R) (h_unit : IsUnit u) :
@@ -476,7 +483,7 @@ lemma one_le_genIndex [hR : IsAdelic R] {u : A} (hu : u ∈ R) (h_unit : IsUnit 
   rw [genIndex_eq_card h_open h_compact hu h_unit] at h_pos ⊢
   exact_mod_cast h_pos
 
-/-- Let `R ⊆ A` satisfy `New.IsAdelic`, so that `R` is compact, open and stable under `star`. Then
+/-- Let `R ⊆ A` satisfy `MatrixAlgebra.IsAdelic`, so that `R` is compact, open and stable under `star`. Then
 the generalised index `genIndex a` (the inverse of the factor by which `a` scales Haar measure on
 `A`, and `0` for a non-unit) is invariant under `star`. -/
 @[simp]
@@ -510,7 +517,7 @@ under `M` of the lattice `intVectors R n` of vectors with entries in `R`. -/
 lemma toAddSubgroup_colLattice (M : GL n A) :
     (colLattice R M.val).toAddSubgroup = M • (intVectors R n).toAddSubgroup := rfl
 
-/-- Let `R ⊆ A` satisfy `New.IsAdelic`, so that `R` is compact and open, and let `M` be invertible
+/-- Let `R ⊆ A` satisfy `MatrixAlgebra.IsAdelic`, so that `R` is compact and open, and let `M` be invertible
 over `A`. Let `L = colLattice R M` be the `R`-span of the columns of `M` and `L₀ = intVectors R n`
 the lattice of vectors with entries in `R`. Then the quotient of the indices
 `submoduleIndex L L₀ = [L₀ : L ∩ L₀]` and `submoduleIndex L₀ L = [L : L ∩ L₀]` is
@@ -525,7 +532,7 @@ lemma submoduleIndex_colLattice_div [hR : IsAdelic R] {M : GL n A} :
   exact (inv_distribHaarChar_eq_relIndex_div (intVectors R n).toAddSubgroup
     (isOpen_intVectors h_open) (isCompact_pi_infinite fun _ ↦ h_compact) M).symm
 
-/-- Let `R ⊆ A` satisfy `New.IsAdelic`, so that `R` is compact and open. The `R`-span
+/-- Let `R ⊆ A` satisfy `MatrixAlgebra.IsAdelic`, so that `R` is compact and open. The `R`-span
 `colLattice R M` of the columns of an invertible matrix `M` with entries in `R` has index
 `genIndex (det M)` (the inverse of the factor by which `det M` scales Haar measure on `A`) in the
 lattice `intVectors R n` of vectors with entries in `R`. -/
@@ -537,6 +544,6 @@ lemma submoduleIndex_colLattice_intVectors [hR : IsAdelic R] {M : GL n A}
     relIndex_eq_one.mpr (colLattice_le fun j i ↦ hM i j)
   rw [← submoduleIndex_colLattice_div, h_one, Nat.cast_one, div_one]
 
-end New
+end Analysis
 
 end GeneralisedIndex

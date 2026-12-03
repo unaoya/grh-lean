@@ -6,9 +6,11 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsA
 
 /-! # Galois characters from the norm-one torus -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace CyclotomicTower
 
 variable {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
   {C : Type*} [CommMonoid C]
@@ -16,7 +18,7 @@ variable {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
 /-- The Galois character `χ` comes from the norm-one torus: `χ(Art x) = η(x / x̄)` for an idele
 class character `η` of modulus `I` that is trivial on the local components at `S ∪ S̄`. Here `S`
 and `I` are sets of finite places of `E`, `S ∪ S̄` is `Set.conjClosure S`, `x̄` is `star x` and
-`Art` is the Artin map `New.artinMap`. -/
+`Art` is the Artin map `ClassField.artinMap`. -/
 structure IsFromU1 (S I : Set (FinPlace E)) (χ : Gal(Ω/E) →* C) where
   /-- `χ` is locally constant. -/
   isLocallyConstant : IsLocallyConstant χ
@@ -28,4 +30,4 @@ structure IsFromU1 (S I : Set (FinPlace E)) (χ : Gal(Ω/E) →* C) where
       (∀ w ∈ I \ S.conjClosure, Valued.v ((ideleAt w a).val - 1) < 1) → η a = 1) ∧
     ∀ (x : (𝔸f E)ˣ) (g : Gal(Ω/E)), artinMap Gal(Ω/E) x = g → χ g = η (x / star x)
 
-end New
+end CyclotomicTower

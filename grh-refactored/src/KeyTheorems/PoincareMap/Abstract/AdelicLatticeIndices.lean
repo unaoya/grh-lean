@@ -15,9 +15,11 @@ Source: undetermined. General facts on indices of scalar multiples of adelic lat
 is recorded here.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 

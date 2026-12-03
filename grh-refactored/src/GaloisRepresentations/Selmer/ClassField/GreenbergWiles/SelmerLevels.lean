@@ -7,32 +7,32 @@ public import NumberTheory.ClassField.Global.ExistenceTheorem
 
 This file prepares the counting of Selmer groups over a number field `K`. Here `G` is the profinite
 Galois group of an algebraically closed field `Ω` over `K`, and finite places of `Ω` are valuation
-subrings (`ClosurePlace`), and `B N` is the valuation of `N` at `B`. `New.DiscreteUnits Ω` is `Ωˣ`
-written additively, and `New.Z1` are the continuous 1-cocycles.
+subrings (`ClosurePlace`), and `B N` is the valuation of `N` at `B`. `NumberFields.DiscreteUnits Ω` is `Ωˣ`
+written additively, and `ClassField.Z1` are the continuous 1-cocycles.
 
 ## Main definitions and results
 
-* `New.IsLargeLevel.sUnits`, `New.IsLargeLevel.fixedSUnits`, `New.IsLargeLevel.fixedSUnitsRep`: the
+* `Selmer.IsLargeLevel.sUnits`, `Selmer.IsLargeLevel.fixedSUnits`, `Selmer.IsLargeLevel.fixedSUnitsRep`: the
   `N`-units of `Ω`, those fixed by an open normal subgroup `U`, and the latter as a representation
   of `G ⧸ U`.
-* `New.selmerZ1`: cocycles with local conditions.
-* `New.IsLargeLevel.SplitPlaces`: a family of distinct primes outside `N`, each with a Frobenius
+* `Selmer.selmerZ1`: cocycles with local conditions.
+* `Selmer.IsLargeLevel.SplitPlaces`: a family of distinct primes outside `N`, each with a Frobenius
   element in `U`. Here `N` is adapted to `U`: inertia above primes not dividing `N` lies in `U`, and
   the primes dividing `N` generate the class groups of the number fields between `K` and the fixed
   field of `U`.
-* `New.IsLargeLevel.dirichlet_fixedSUnits`: for an open normal subgroup `Q` of `G`, the `N`-units of
+* `Selmer.IsLargeLevel.dirichlet_fixedSUnits`: for an open normal subgroup `Q` of `G`, the `N`-units of
   the fixed field of `Q`, times `ℤ`, form a finitely generated group of rank at most the number of
   places of that field above `N` and infinity, and have linearly independent equivariant additive
   maps to `ℝ` indexed by these places.
 
 Notions from other files:
-* `New.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
+* `NumberFields.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
   open stabilisers.
-* `New.IsPlaceOver`: the valuation subring A of Ω lies over the prime w of E: an integer of E is in
+* `NumberFields.IsPlaceOver`: the valuation subring A of Ω lies over the prime w of E: an integer of E is in
   the maximal ideal of A exactly when it lies in w.
-* `New.IsFrob`: for a given q, σ stabilises A and σx ≡ x^q modulo the maximal ideal of A for every x
+* `NumberFields.IsFrob`: for a given q, σ stabilises A and σx ≡ x^q modulo the maximal ideal of A for every x
   in A.
-* `New.inertiaAbove`: for a set S of primes of K, the union of the inertia groups in Gal(Ω/K) of all
+* `ClassField.inertiaAbove`: for a set S of primes of K, the union of the inertia groups in Gal(Ω/K) of all
   valuation subrings of Ω over a prime in S.
 
 ## Relation to the literature
@@ -41,11 +41,18 @@ Known; see `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts
 sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace ClassField.DiscreteModule
+end ClassField.DiscreteModule
+namespace ClassField.DiscreteModule.Z1
+end ClassField.DiscreteModule.Z1
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Selmer
 
 variable {G K R X : Type} [Group G] [TopologicalSpace G] [Field K] [EmbeddedNumberField K]
   [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R]
@@ -60,7 +67,7 @@ open NeZero NumberField Pointwise MulSemiringAction Set QuotientGroup
 /-- The element `γ` of `G` acts as a standard generator of tame inertia of order `m` at the
 valuation subring `A`: it lies in the inertia group of `A`, and, for some uniformiser `π` of `K`
 for `A` and some `m`-th root `y` of `π`, the quotient `γ y / y` is the fixed primitive `m`-th root
-of unity `New.rootPowHom Ω m 1`. -/
+of unity `NumberFields.rootPowHom Ω m 1`. -/
 def IsTameGeneratorFor (A : ClosurePlace) (γ : G) : Prop :=
   γ ∈ inertiaGroup G A ∧
   ∃ (π : Kˣ) (y : DiscreteUnits Ω),
@@ -126,10 +133,11 @@ instance (Q : Subgroup G) [Q.Normal] : MulAction (G ⧸ Q) (MulAction.orbitRel.Q
     rintro ⟨a⟩ ⟨b⟩ ⟨x⟩
     exact congrArg _ (mul_smul a b x)
 
+open ClassField.DiscreteModule ClassField.DiscreteModule.Z1 in
 /-- A continuous 1-cocycle that vanishes on the inertia group and at a Frobenius element of a
 place `B` above the prime `v`, whose residue field has `v.q` elements, vanishes on the
 decomposition group of `B`. -/
-lemma DiscreteModule.Z1.eq_zero_on_decompGroup {M : DiscreteModule R G} (x : Z1 M.ρ)
+lemma _root_.ClassField.DiscreteModule.Z1.eq_zero_on_decompGroup {M : DiscreteModule R G} (x : Z1 M.ρ)
     {v : FinPlace K} {B : ClosurePlace} {φ : G} (h : IsPlaceOver B v) (hφ : IsFrob B v.q φ)
     (h_ine : ∀ g ∈ inertiaGroup G B, x.val g = 0) (h_frob : x.val φ = 0) :
     ∀ g ∈ decompGroup G B, x.val g = 0 := by
@@ -162,7 +170,7 @@ def selmerZ1 (S : Set (FinPlace K)) (A : FinPlace K → ClosurePlace)
 /-- Let `G` be a Galois group of `Ω` over a number field `K`, for instance an open subgroup of
 another such group, and `S` a finite set of primes of `K`. For a finite discrete `G`-module, only
 finitely many continuous cocycles vanish on the inertia group of every valuation subring of `Ω`
-that lies over a prime outside `S` (`New.IsPlaceOver`). This is usually deduced from the
+that lies over a prime outside `S` (`NumberFields.IsPlaceOver`). This is usually deduced from the
 Hermite–Minkowski theorem; the proof here uses class field theory. -/
 theorem finite_cocycles_unramified_outside (V : DiscreteModule R G) [Finite V]
     {S : Set (FinPlace K)} (hS : S.Finite) :
@@ -439,12 +447,12 @@ lemma SplitPlaces.mem_and_conj_mem (s : SplitPlaces m N I U ι) (g : G) (hg : g 
 
 end IsLargeLevel
 
-end New
+end Selmer
 
 /-!
 ## Places above N and infinity and the equivariant unit theorem
 
-For an open normal subgroup `Q` of `G`, `New.IsLargeLevel.fixedSUnits N Q` is the group of `N`-units
+For an open normal subgroup `Q` of `G`, `Selmer.IsLargeLevel.fixedSUnits N Q` is the group of `N`-units
 of `Ω` fixed by `Q`, written additively, with its action of `G ⧸ Q`. The unit theorem is stated for
 its product with `ℤ`: this summand shifts all the logarithms at infinity at once and makes up for
 the `- 1` in Dirichlet's rank.
@@ -455,7 +463,7 @@ section EquivariantUnits
 open Quot NumberField Pointwise MulAction InfinitePlace Units Matrix NeZero Function Module
   LinearMap Set Ideal
 
-namespace New
+namespace Selmer
 
 variable (G : Type)
   {K : Type} [Group G] [TopologicalSpace G] [Field K] [NumberField K] (N : ℕ) [NeZero N]
@@ -681,7 +689,7 @@ lemma IsLargeLevel.dirichlet_fixedSUnits (Q : OpenNormalSubgroup G) :
         finrank_prod_int_le_of_surjective (f := ε.toIntLinearMap) ε_onto
       _ = Nat.card (S ⊕ InfinitePlace F) := by simp [rank_eq]
 
-end New
+end Selmer
 
 end EquivariantUnits
 

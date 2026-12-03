@@ -6,12 +6,12 @@ public import KeyTheorems.GoodTwists.LocalLoss.CrystallineRanks
 /-!
 # The crystalline defect for lattices with jumps in windows
 
-This file gives local estimates at a place above p for the module `New.Period.crysCocycles` of
+This file gives local estimates at a place above p for the module `PadicHodge.Period.crysCocycles` of
 crystalline cocycles of a Galois lattice `L` over a coefficient ring `O`. Throughout, the instance
 `OverGp Γ p` gives a homomorphism j from `Γ` to G_p = Gal(ℚ̄_p / ℚ_p) with open image.
-`New.CoeffRing.normLength` normalises lengths so that `O / p` has length `1`. For a crystalline
-lattice, the defect `New.Lift.dualDefect` for a class of lattices is the length of the cocycles
-modulo those in the annihilator `New.Lift.cupOrthogonal` of the lattices in the class. This file
+`NumberFields.CoeffRing.normLength` normalises lengths so that `O / p` has length `1`. For a crystalline
+lattice, the defect `PadicHodge.Lift.dualDefect` for a class of lattices is the length of the cocycles
+modulo those in the annihilator `PadicHodge.Lift.cupOrthogonal` of the lattices in the class. This file
 uses the crystalline rank bounds to estimate the normalized defect of a lattice whose jumps lie
 in windows, under the size conditions `GoodTwists.Selmer.CrystallineSizes`.
 
@@ -20,20 +20,20 @@ in windows, under the size conditions `GoodTwists.Selmer.CrystallineSizes`.
 * `GoodTwists.Selmer.finrank_crysCocycles_eq_add_neg_jumps`: the rank is `rank L` plus the number of
   negative Hodge–Tate jumps at the embeddings that belong to the place.
 * `GoodTwists.Selmer.normLength_dualDefect_le_of_hasCupExponent`: if a power p^k carries the cocycles into
-  the annihilator of a class of lattices, as `New.Lift.HasCupExponent` says, then the defect is
+  the annihilator of a class of lattices, as `PadicHodge.Lift.HasCupExponent` says, then the defect is
   bounded in terms of k.
 * `GoodTwists.Selmer.normLength_dualDefect_le_of_crystallineSizes`: the defect is bounded in terms of the
   crystalline loss `GoodTwists.Selmer.crystallineLoss`, uniformly in `p`.
 
 Notions from other files:
-* `New.Lift.GalLattice`: A finite free O-module with a compatible ℤ_p-module structure, together
+* `PadicHodge.Lift.GalLattice`: A finite free O-module with a compatible ℤ_p-module structure, together
   with an O-linear representation of the group Γ on it.
-* `New.Period.IsPotentiallyCrystalline`: for a representation on T and the crystalline period ring
+* `PadicHodge.Period.IsPotentiallyCrystalline`: for a representation on T and the crystalline period ring
   B, the elements of B⊗T fixed by all g with j(g) near 1 span B⊗T over B.
-* `New.Period.crysCocycles`: Z_f(T), the module, over the coefficient ring, of maps c: Γ → T such
+* `PadicHodge.Period.crysCocycles`: Z_f(T), the module, over the coefficient ring, of maps c: Γ → T such
   that some y in B⊗T has 1⊗c(g) = gy − y for all g.
-* `New.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over ℚ̄_p (zero
-  if infinite) of the space `New.Period.hodgeTateMaps`.
+* `PadicHodge.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over ℚ̄_p (zero
+  if infinite) of the space `PadicHodge.Period.hodgeTateMaps`.
 
 ## Relation to the literature
 
@@ -43,14 +43,16 @@ proof.
 See `KeyTheorems.GoodTwists.LiftRepresentations.CrystallineDefect` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 /-!
 ## The defect of a crystalline lattice with jumps in a window
 
-`New.Lift.FitsWindows η ε b W U` says that the jump set `U` lies in the union of the low window
+`PadicHodge.Lift.FitsWindows η ε b W U` says that the jump set `U` lies in the union of the low window
 `[-η, η]` and the far window `ε [b, b + W]`.
 -/
 
@@ -58,7 +60,7 @@ section CrystallineBound
 
 open New Lift Nat Module Finset Period Real
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The crystalline loss `crystallineLoss h b p` is the `p`-adic valuation of `(2 b)!` times the
 `h³`-th power of the product of the positive integers in `(b - 30 h³, b + 30 h³]`. If `p ^ n`
 divides this number, then `n ≤ crystallineLoss h b p`. -/
@@ -68,7 +70,7 @@ lemma GoodTwists.Selmer.le_crystallineLoss_of_pow_dvd {p h b n : ℕ} [ThePrime 
   rwa [crystallineLoss, crystallineLossInteger,
     ← padicValNat_dvd_iff_le (by simp [factorial_ne_zero, prod_eq_zero_iff])]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The bound `2 b < p (crystallineLoss h b p + 1)` on the crystalline loss `crystallineLoss h b p`,
 the `p`-adic valuation of `(2 b)! (∏ k) ^ h³`, where `k` runs over the positive integers in
 `(b - 30 h³, b + 30 h³]`. The factor `(2 b)!` alone gives it. -/
@@ -82,7 +84,7 @@ lemma GoodTwists.Selmer.two_mul_lt_mul_crystallineLoss_succ {p : ℕ} [hp : TheP
   calc 2 * b < p * (2 * b / p + 1) := lt_mul_div_succ _ hp.out.pos
     _ ≤ p * (crystallineLoss h b p + 1) := by grw [h_div, h_val]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- If `p` divides some positive integer in `(b - 30 h³, b + 30 h³]`, then the crystalline loss
 `crystallineLoss h b p` is at least `h³`. -/
 lemma GoodTwists.Selmer.cube_le_crystallineLoss_of_dvd {p h b n : ℕ} [ThePrime p]
@@ -90,7 +92,7 @@ lemma GoodTwists.Selmer.cube_le_crystallineLoss_of_dvd {p h b n : ℕ} [ThePrime
   le_crystallineLoss_of_pow_dvd
     ((pow_dvd_pow_of_dvd (hℓ.trans (dvd_prod_of_mem _ hn)) _).mul_left _)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- If `H ≤ 4 b` and `2 log (4 b) < m`, then `⌊log_p H⌋ < m`, because `log p ≥ 1 / 2`. -/
 lemma GoodTwists.Selmer.natLog_lt_of_two_mul_log_lt {p H b m : ℕ} [hp : ThePrime p]
     (hm : 2 * Real.log (4 * b : ℝ) < m) (hH : H ≤ 4 * b) : p.log H < m := by
@@ -106,7 +108,7 @@ lemma GoodTwists.Selmer.natLog_lt_of_two_mul_log_lt {p H b m : ℕ} [hp : ThePri
     _ = 2 * Real.log (4 * b : ℝ) := by ring
     _ < m := hm
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Suppose that `p > G + δ + n` divides no integer in `(b - c, b + c]` and that `δ + n < c`. Then
 `NoMultipleNear p n a` holds for `a = b + δ` and for `a = G + δ`: `p` divides no nonzero integer
 within `n` of `0` or `± a`. -/
@@ -120,7 +122,7 @@ lemma GoodTwists.Selmer.noMultipleNear_of_forall_not_dvd {p n G b c δ a : ℕ} 
   simp only [abs_le, mem_Ioc] at hu ⊢
   omega
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The size conditions of the crystalline bound: `Q² ≪ h`, `h³ ≪ G`, `h³ G ≪ b`, `log b ≪ m` and
 `Q η ≪ h³`, with `δ < η`. Here `A ≪ B` stands for `99 A ≤ B`, except in the logarithmic one. -/
 structure GoodTwists.Selmer.CrystallineSizes (Q m h G b δ η W : ℕ) : Prop where
@@ -139,7 +141,7 @@ structure GoodTwists.Selmer.CrystallineSizes (Q m h G b δ η W : ℕ) : Prop wh
   /-- `Q η ≪ h³`, with room for `W Q` and `h`. -/
   low_le : 99 * ((η + W) * Q + η + h) ≤ h ^ 3
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The lattice `L` has few low jumps: at each embedding the negative members of `U` and `U'` are
 at most `-h / 2`, and at most `μ` jumps of `L` lie in `[-η, η]`. -/
 structure GoodTwists.Selmer.HasFewLowJumps {p : ℕ} [ThePrime p] {Γ : Type} [Group Γ] [OverGp Γ p]
@@ -151,7 +153,7 @@ structure GoodTwists.Selmer.HasFewLowJumps {p : ℕ} [ThePrime p] {Γ : Type} [G
   /-- At most `μ` jumps of `L` at `g`, counted with multiplicity, lie in `[-η, η]`. -/
   sum_jump_le (g : O →ₐ[ℤ_[p]] ℂ_[p]) : ∑ u ∈ Icc (-η : ℤ) η, jump L.ρ g u ≤ μ
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- `LettersReadThick k letter th ε Q h T s`: for embeddings `g` indexed by `ι`, with thickness
 `th g` and sign `ε g`, the value `letter g` in `ℂ_p` determines both by the functions `T` and `s`,
 at thick `g` and, if `Q < p`, at every `g`. Here `k` is a Kummer chart, the prime `p` is small if
@@ -175,7 +177,7 @@ structure GoodTwists.Selmer.LettersReadThick {p : ℕ} [ThePrime p] {Γ : GroupO
   not_thick_pow (hℓ : p ≤ Q) (z : ℂ_[p]) (a : ℕ) (ha : a ∈ Icc 1 (p.log (h ^ 3))) (a' : ℕ)
     (ha' : a' ∈ Icc 1 (p.log (h ^ 3))) (hz : T z) (hz' : T (z ^ p ^ a)) : ¬T (z ^ p ^ (a + a'))
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 open scoped Classical in
 /-- Let `k` be a Kummer chart of `Γ`. Its letters `i` are the units of `𝔽_{p^f}`, and
 `ω = theta (k.letterTeich i)` is the root of unity in `ℂ_p` that Fontaine's map `θ` gives to the
@@ -215,7 +217,7 @@ lemma GoodTwists.Selmer.fitsWindows_letterJumps {p : ℕ} [ThePrime p] [Γ : Gro
     rw [ite_eq_left (not_lt.1 hℓ)]
     omega
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Assume the size conditions `CrystallineSizes`, that the ramification index `e` of the Kummer
 chart `k` is at most `h`, and that `2 (b + δ) < h² K`. Then `20 (⌊log_p h³⌋ + 1 + d) · 2 G + ⌊log_p
 (2 (b + δ + 10 G))⌋ ≤ K`, where `d = k.differentBound` is `0` if `e = 1` and `v_p(e) + 1`
@@ -244,7 +246,7 @@ lemma GoodTwists.Selmer.CrystallineSizes.differentBound_mul_add_log_le {p : ℕ}
   grw [h_bracket, h_last]
   nlinarith only [hK, hb]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- For `p ≤ Q`, multiplying a crystalline cocycle of `L` by
 `p ^ (10⁴ K (⌊log_p h³⌋ + 1))` makes it cup-product orthogonal to the class for `U`.
 
@@ -303,7 +305,7 @@ lemma GoodTwists.Selmer.LettersReadThick.hasCupExponent_of_le {p : ℕ} [hp : Th
       h_depth (h_sizes.differentBound_mul_add_log_le he hK)
   exact h_exp.mono (by lia)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The exponent for large primes `p > Q` and large loss `v ≥ h³`. Let `Γ → G_p` be an open
 embedding and `p ≥ 7`. The hypothesis `h_sizes` is the list of inequalities `Q² ≪ h`, `m ≪ h`,
 `W Q ≪ h`, `h³ ≪ G`, `h³ G ≪ b`, `Q η ≪ h³`, `2 log (4 b) < m` and `δ < η`. `InClass ⊤ ⊥ U` is the
@@ -345,7 +347,7 @@ lemma GoodTwists.Selmer.CrystallineSizes.hasCupExponent_of_cube_le {p : ℕ} [Th
   have h_add : K + p.log (2 * (b + δ + (W + 4 * η))) ≤ K * m := by nlinarith only [h_log, hK_pos]
   exact h_exp.mono (Nat.mul_le_mul_left _ h_add)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- The gap condition for small loss. Under the size conditions `h_sizes`, let `2 b < p (v + 1)`
 with `v < h³`, and let `p` divide no integer in `(b - 30 h³, b + 30 h³]`. Then `p` divides no
 nonzero integer within `6 (2 (v + 1) + η + W)` of `0` or `± a`, for `a = b + δ` and `a = G + δ`. -/
@@ -360,7 +362,7 @@ lemma GoodTwists.Selmer.CrystallineSizes.noMultipleNear {p Q m h G b δ η W v a
   have h_lt : G + δ + 6 * (2 * (v + 1) + η + W) < p := by omega
   exact noMultipleNear_of_forall_not_dvd h_lt (by omega) h_not ha
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Let `Γ → G_p` be an open embedding, `p ≥ 7`, and `O` the ring of integers of a finite Galois
 extension of `ℚ_p`. The hypothesis `h_sizes` is the list of inequalities `Q² ≪ h`, `m ≪ h`,
 `W Q ≪ h`, `h³ ≪ G`, `h³ G ≪ b`, `Q η ≪ h³`, `2 log (4 b) < m` and `δ < η`. `InClass ⊤ ⊥ U` is the
@@ -439,7 +441,7 @@ lemma GoodTwists.Selmer.normLength_dualDefect_le_of_noMultipleNear {p : ℕ} [Th
       omega
     simp [h_vanish]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 open scoped Classical in
 /-- Let `Γ → G_p = Gal(ℚ̄_p / ℚ_p)` be an open embedding (`h_open`), `O` the ring of integers of a
 finite Galois extension of `ℚ_p`, and `L` a finite free `O`-module with an action of `Γ`. Each

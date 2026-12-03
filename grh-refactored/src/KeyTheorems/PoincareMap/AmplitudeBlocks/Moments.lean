@@ -20,13 +20,15 @@ The Bessel trace isolates the contribution that makes the map nearly isometric.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-!
 ## The operators `P_s` and `r_ψ(s)`, and the second moments

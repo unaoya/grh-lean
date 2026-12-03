@@ -10,25 +10,25 @@ Let `V` be a hermitian space presented as a part `X` plus a string of vectors. F
 The bounds are `q̄ ^ k Λ⁻ ⊆ Λ'⁻` and `q ^ k Λ'⁻ ⊆ Λ⁻`, for a finite adele `q` and a natural number
 `k`.
 
-* `New.Grading.finite_image_latticeMinus`: if `q` is invertible, finitely many `Λ'⁻` satisfy the
+* `UnitaryGroups.Grading.finite_image_latticeMinus`: if `q` is invertible, finitely many `Λ'⁻` satisfy the
   bounds.
-* `New.Grading.HasLatticeBounds.latticeMinus_componentOn`: under the bounds, `Λ'⁻` does not change
+* `UnitaryGroups.Grading.HasLatticeBounds.latticeMinus_componentOn`: under the bounds, `Λ'⁻` does not change
   when the components of `x` outside `Q ∪ Q̄` are replaced by `1`, for a set `Q` of places outside
   which `q` has valuation `1`.
-* `New.Grading.exists_finite_representatives`: let `E` contain a primitive root of unity of order
+* `UnitaryGroups.Grading.exists_finite_representatives`: let `E` contain a primitive root of unity of order
   5040, let `q` be invertible and have valuation `1` outside `Q`. Among the double cosets under the
   finite Bessel subgroup and the stabiliser of the standard lattice, those with bounded orbit have
   finitely many representatives, supported on `Q ∪ Q̄`.
 
 Notions from other files:
-* `New.Grading`: an indexing of the basis of `V` by `X` and a string of vectors, with Gram matrix
+* `UnitaryGroups.Grading`: an indexing of the basis of `V` by `X` and a string of vectors, with Gram matrix
   `1` on `X` and anti-diagonal on the string, which spans `X^⊥`; `stringProj` projects onto `X^⊥`.
   It gives each basis vector an integer grade; the part of a vector in a grade is its projection to
   the span of the basis vectors of that grade.
-* `New.Space.lattice`: the lattice of a point `x`, the vectors with integral coordinates (entries in
+* `UnitaryGroups.Space.lattice`: the lattice of a point `x`, the vectors with integral coordinates (entries in
   `Ô E`) in its frame, the columns of the matrix `V.xFin * x`, where `V.xFin` is the fixed
   invertible finite adelic matrix whose columns span the lattice of the point `1`.
-* `New.idem`: the finite adele that is `1` at the places of a set and `0` at the others.
+* `NumberFields.idem`: the finite adele that is `1` at the places of a set and `0` at the others.
 * `atPlace`: the component of a finite point at a place; `v`: the valuation of such a place.
 
 ## Relation to the literature
@@ -37,13 +37,15 @@ Known result: there are finitely many lattices between two given ones, and a lat
 by its local components. Source: O'Meara, Introduction to Quadratic Forms, §81.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Matrix Pointwise Valued
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 variable {E X ι : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι]
   [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε}
@@ -224,6 +226,6 @@ lemma exists_finite_representatives [Fintype X] [HasPrimitiveRoot5040 E] (q : (�
 
 end Grading
 
-end New
+end UnitaryGroups
 
 end

@@ -52,9 +52,11 @@ the inverse Galois problem, 2008; Arias-de-Reyna–Dieulefait–Shin–Wiese, Co
 symplectic Galois representations III, 2015.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open Exchange
 
@@ -62,7 +64,7 @@ open PoincareMap
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 section RowsExist
 

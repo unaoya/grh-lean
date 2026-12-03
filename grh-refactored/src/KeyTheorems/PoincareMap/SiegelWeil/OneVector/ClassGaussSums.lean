@@ -15,7 +15,7 @@ Notions from other files:
   volume `1` that is self-dual for `ψ`, an integral `τ` with `τ + τ̄ = 1`, a skew unit
   `δ = skewUnit`, a modulus and a measure `skewMeasure` on the skew elements, those with `b̄ = -b`.
 * `PoincareMap.Floors.IntegralPlace.latticeMultiple κ g`: the lattice `g L` in `κ → A`.
-* `New.IsUnimodular R J`: the matrix `J` is hermitian and invertible over `R`.
+* `MatrixAlgebra.IsUnimodular R J`: the matrix `J` is hermitian and invertible over `R`.
 * `PoincareMap.Floors.Place.IsDisintegration`: the measures `l t`, indexed by skew `t`, disintegrate a
   measure along `x ↦ x* J x`, with `l t` living over the value `δ⁻¹ t`.
 
@@ -39,12 +39,14 @@ Known result: bounds for local densities of hermitian forms by Gauss sums, part 
 for representing a number by a hermitian form. See `KeyTheorems.PoincareMap.SiegelWeil.OneVector.SiegelClassSum`.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors.IntegralPlace
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory ENNReal Fintype Place Set Function SemilocalField ComplexConjugate
 open scoped NNReal

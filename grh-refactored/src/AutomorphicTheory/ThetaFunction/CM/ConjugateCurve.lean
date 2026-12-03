@@ -5,42 +5,42 @@ public import AutomorphicTheory.ThetaFunction.CM.Integrality.GoodReduction
 /-!
 # Galois conjugates of CM curves: conjugate sections, isogenies and translates of θ
 
-Let `σ` be a field automorphism of `ℂ`, and let `C`, `C'` be CM data (`New.CMLattice`) with
+Let `σ` be a field automorphism of `ℂ`, and let `C`, `C'` be CM data (`ThetaFunction.CMLattice`) with
 `C'.a₁ = σ C.a₁`, so that their cubics y² + a₁xy = x³ + x are conjugate under `σ`. Write `θ`, `θ'`
-for their theta functions, and `New.taylorVia σ f` for the Taylor series of `f` at 0 with `σ`
+for their theta functions, and `ThetaFunction.taylorVia σ f` for the Taylor series of `f` at 0 with `σ`
 applied to its coefficients. The bare letter `σ` is the automorphism, while `C.σ` is the sigma
 function of the lattice of `C`. For `σ ∈ Aut(ℂ/K)` with `K = ℚ(√-d)` (`quadInt d` is the image of
 `𝓞_K` in `ℂ`, fixed by `σ`), a conjugate CM datum exists, and conjugation extends to isogenies and
-to translates of `θ`; this is a step towards `New.CMLattice.exists_complexMultiplicationData`.
+to translates of `θ`; this is a step towards `ThetaFunction.CMLattice.exists_complexMultiplicationData`.
 
 ## Main definitions and results
 
-* `New.thetaQuotient`: the quotient `θ' / σ θ` of power series, by which the theta functions differ.
-* `New.taylorAtZero_monomialSection`, `New.exists_sectionTransportPoint`: monomial sections, and hence
+* `ThetaFunction.thetaQuotient`: the quotient `θ' / σ θ` of power series, by which the theta functions differ.
+* `ThetaFunction.taylorAtZero_monomialSection`, `ThetaFunction.exists_sectionTransportPoint`: monomial sections, and hence
   all sections `f` of degree `m` of `C`, have conjugates with Taylor series `(θ' / σ θ) ^ m * σ f`;
   the second lemma transports points as well.
-* `New.CMLattice.exists_galConjugate_of_g₂_g₃`, `New.CMLattice.galConjugate`: a lattice with the
+* `ThetaFunction.CMLattice.exists_galConjugate_of_g₂_g₃`, `ThetaFunction.CMLattice.galConjugate`: a lattice with the
   invariants `σ g₂`, `σ g₃` carries a CM datum with the number `σ a₁`, and one such datum is chosen.
-* `New.CMLattice.thetaQuotient_eq_one`, `New.CMLattice.taylorAtZero_theta_eq_taylorVia`: for a CM
+* `ThetaFunction.CMLattice.thetaQuotient_eq_one`, `ThetaFunction.CMLattice.taylorAtZero_theta_eq_taylorVia`: for a CM
   datum `D` with invariant `σ a₁`, the Taylor series of the theta function is the conjugate of that
   of `θ`.
-* `New.CMLattice.exists_transportedThetaPeriod`: when the lattice of `C` is `Ω 𝓞_K` and
+* `ThetaFunction.CMLattice.exists_transportedThetaPeriod`: when the lattice of `C` is `Ω 𝓞_K` and
   `S` is a finite subset of `K`, there is a period `v` of `D` such that, for all `s ∈ S`, the Taylor
   series of the translate by `s v` of the theta function of `D` is the conjugate of that of the
   translate of `θ` by `s Ω`.
 
 Notions from other files:
-* `New.CMLattice.θ`: The twisted translate (`twistedTranslate 1 u f` is
+* `ThetaFunction.CMLattice.θ`: The twisted translate (`twistedTranslate 1 u f` is
   `z ↦ exp(−π(zū + |u|²/2)/area Λ) f(z + u)`) of the sigma function `C.σ` by the point t of order
   two, normalised to 1 at 0; it vanishes exactly on t + Λ.
-* `New.CMLattice.translatedX`, `New.CMLattice.translatedY`: The coordinates x(z) = ℘(z + t) − ℘(t)
+* `ThetaFunction.CMLattice.translatedX`, `ThetaFunction.CMLattice.translatedY`: The coordinates x(z) = ℘(z + t) − ℘(t)
   and y(z) = ½(℘′(z + t) − a₁x(z)) of the curve.
-* `New.CMLattice.sections`: The sections of degree m: theta functions for the lattice Λ with
+* `ThetaFunction.CMLattice.sections`: The sections of degree m: theta functions for the lattice Λ with
   hermitian form mH and multiplier χ^m, for the hermitian form H and multiplier χ of `θ`.
 * `PeriodPair.IsIsogeny`: L.IsIsogeny M a N says that a maps the periods of L to those of M and that
   a·ā·area(L) = N·area(M).
-* `New.CMLattice.monomialSection`: For j = (a, b, c), the section θ^a·(C.σ²)^b·G^c of degree
-  a + 2b + 3c, with C.σ the sigma function and G = `New.CMLattice.translatedYThetaCube`.
+* `ThetaFunction.CMLattice.monomialSection`: For j = (a, b, c), the section θ^a·(C.σ²)^b·G^c of degree
+  a + 2b + 3c, with C.σ the sigma function and G = `ThetaFunction.CMLattice.translatedYThetaCube`.
 
 ## Relation to the literature
 
@@ -55,9 +55,11 @@ and points are matched by transporting sections.
 The series of `x` and `y` are conjugate because they solve the same differential system.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 open PowerSeries CMLattice PeriodPair Submodule
 
@@ -113,7 +115,7 @@ lemma map_taylorAtZero_translatedX_and_translatedY (ha₁ : C'.a₁ = σ C.a₁)
 /-- Let the invariant `a₁` of the CM datum `C'` be the conjugate of that of `C` by the automorphism
 `σ` of `ℂ`. For exponents `j = (a, b, c)`, the Taylor series of the monomial section
 `θ' ^ a * (C'.σ ^ 2) ^ b * C'.translatedYThetaCube ^ c` of `C'` is the conjugate of the series of
-that of `C` times `(θ' / σ θ) ^ (a + 2 b + 3 c)`, where `θ' / σ θ` is `New.thetaQuotient`. -/
+that of `C` times `(θ' / σ θ) ^ (a + 2 b + 3 c)`, where `θ' / σ θ` is `ThetaFunction.thetaQuotient`. -/
 lemma taylorAtZero_monomialSection (ha₁ : C'.a₁ = σ C.a₁) (j : ℕ × ℕ × ℕ) :
     taylorAtZero (C'.monomialSection j) =
       thetaQuotient C σ C' ^ monomialDeg j * taylorVia σ (C.monomialSection j) := by
@@ -236,7 +238,7 @@ noncomputable def conjugateSection (m : ℕ) (f : ℂ → ℂ) (z : ℂ) : ℂ :
 /-- If the invariant `a₁` of `C'` is the `σ`-conjugate of that of `C`, a point `z` of `C'` has a
 matching point `u` of `C` and a factor `μ ≠ 0`: every section `f` of degree `m` of `C` (a theta
 function for its lattice) has a conjugate section `g` of `C'`, with Taylor series
-`(θ' / σ θ) ^ m * σ f`, where `θ' / σ θ` is `New.thetaQuotient`, and value `g z = μ ^ m * σ (f u)`.
+`(θ' / σ θ) ^ m * σ f`, where `θ' / σ θ` is `ThetaFunction.thetaQuotient`, and value `g z = μ ^ m * σ (f u)`.
 If `θ'` vanishes at `z`, then `u` is the point `t` of order two of `C`. -/
 lemma exists_sectionTransportPoint (ha₁ : C'.a₁ = σ C.a₁) (z : ℂ) :
     ∃ u : ℂ, let μ := conjugatePointFactor (C := C) (C' := C') σ z u
@@ -281,11 +283,11 @@ lemma exists_sectionTransportPoint (ha₁ : C'.a₁ = σ C.a₁) (z : ℂ) :
     refine ⟨by fun_prop, σ c • g, smul_mem _ _ hg, ?_, by simp [mul_left_comm, hg_val]⟩
     simp (disch := fun_prop) [Pi.smul_def, taylorVia, mul_left_comm, hg_ser]
 
-end New
+end ThetaFunction
 
 section ConjugateCurve
 
-namespace New
+namespace ThetaFunction
 
 open CMLattice PowerSeries
 
@@ -300,7 +302,7 @@ isogeny from `C` to `D` of degree `N`, that is `a Λ_C ⊆ Λ_D` and `|a|² area
 lattice) of degrees `2 N`, `N`, corresponding to the sections `D.σ (a * z) ^ 2` and `D.θ (a * z)` of
 `C`. They have the values 0 and 1 at 0. `A` vanishes at the point `t` of order two of `C'` only if
 `a` takes the point `t` of `C` to a period of `D`. The series of `B` is `(θ' / σ θ) ^ N` (see
-`New.thetaQuotient`) times the conjugate series of `D.θ (a * z)`. And `A / B ^ 2` is
+`ThetaFunction.thetaQuotient`) times the conjugate series of `D.θ (a * z)`. And `A / B ^ 2` is
 `D'.σ ^ 2 / D'.θ ^ 2` taken at `σ a * z`. -/
 lemma exists_conj_isogeny_sections {C' D' : CMLattice d'} {N : ℕ} (hC : C'.a₁ = σ C.a₁)
     (hD : D'.a₁ = σ D.a₁) (ha : C.IsIsogeny D.periodPair a N) :
@@ -439,7 +441,7 @@ lemma exists_galConjugate : ∃ C' : CMLattice d, C'.a₁ = σ C.a₁ := by
   exact ⟨C', h_a₁⟩
 
 /-- The conjugate curve: a chosen CM lattice whose number `a₁` is `σ C.a₁`, see
-`New.CMLattice.galConjugate_a₁`. -/
+`ThetaFunction.CMLattice.galConjugate_a₁`. -/
 noncomputable def galConjugate : CMLattice d := (C.exists_galConjugate σ).choose
 
 /-- For `d` a prime `≡ 7 mod 8` and `σ` an automorphism of `ℂ` fixing `QuadField d = ℚ(√-d)`, the
@@ -843,6 +845,6 @@ lemma exists_transportedThetaPeriod (hD : D.a₁ = σ C.a₁) (Ω : ℂ)
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end ConjugateCurve

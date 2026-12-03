@@ -6,7 +6,7 @@ public import GaloisRepresentations.PadicHodge.Lifting.TameChartData
 /-!
 # Cokernel bounds for Kisin modules on a tame chart
 
-A tame chart `New.Lift.TameChart` is a Kummer chart `New.Lift.KummerChart`, with coordinate `z` and
+A tame chart `PadicHodge.Lift.TameChart` is a Kummer chart `PadicHodge.Lift.KummerChart`, with coordinate `z` and
 exponent `e`, together with an element `s` of inertia. The power `s ^ k` multiplies `z` by `ξ ^ k`,
 for some `ξ` in Λ = W(𝔽_{p^f}) that is a primitive e-th root of unity modulo `p`. The degree of a
 polynomial that kills the operator induced by `s` bounds the power of `p` that kills the cokernel of
@@ -16,19 +16,19 @@ p^f − 1, when p does not divide f.
 
 ## Main definitions and results
 
-* `New.Lift.TameChart.tamePolynomialQuotient_spec`: if a polynomial `q` over `ℤ_p` kills the
+* `PadicHodge.Lift.TameChart.tamePolynomialQuotient_spec`: if a polynomial `q` over `ℤ_p` kills the
   operator β induced by `s`, then `q(s)` maps the Kisin module into `z` times
-  `New.Lift.KummerChart.JumpLattice.kisinAinf`.
-* `New.Lift.TameChart.killsCokernel_of_isKilledBy`: if `Y` is potentially crystalline and a monic
+  `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf`.
+* `PadicHodge.Lift.TameChart.killsCokernel_of_isKilledBy`: if `Y` is potentially crystalline and a monic
   `q` kills β on `Y`, then `p ^ κ` kills the cokernel, that is, multiplies the constants of `C` into
   the image, as soon as `m (deg q + 1) ≤ κ`, `e ≤ p ^ m` and `p` is large against `κ` and the jumps.
-* `New.Lift.exists_tameChart`: tame charts exist.
+* `PadicHodge.Lift.exists_tameChart`: tame charts exist.
 
 Notions from other files:
-* `New.Lift.WittFq`: The ring Λ = W(𝔽_{p^f}) of constants, 𝔽_{p^f} taken inside the tilt O^♭.
-* `New.Period.linearFrob`: For s in inertia, `linearFrob ρ s 0` is the B-linear operator β on B ⊗ T
+* `PadicHodge.Lift.WittFq`: The ring Λ = W(𝔽_{p^f}) of constants, 𝔽_{p^f} taken inside the tilt O^♭.
+* `PadicHodge.Period.linearFrob`: For s in inertia, `linearFrob ρ s 0` is the B-linear operator β on B ⊗ T
   (B = `Bmax`) that acts as s on the vectors fixed by the elements of Γ near 1.
-* `New.Lift.KummerChart.Letter`: A letter is a unit i of 𝔽_{p^f}. The coefficient ring O carries an
+* `PadicHodge.Lift.KummerChart.Letter`: A letter is a unit i of 𝔽_{p^f}. The coefficient ring O carries an
   element ζ with ζ^{p^f−1} = 1, and the letter-i part of W(C^♭) ⊗ L is where ζ acts as [i].
 
 ## Relation to the literature
@@ -38,14 +38,17 @@ Source: new. Cokernel bounds for Kisin modules on a tame chart, shown for this p
 See `GaloisRepresentations.PadicHodge.Lifting.CupOrthogonalityBounds` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 /-!
 ## Tame charts and the power of p killing the cokernel of Kisin modules
 
-Idea of the proof of `New.Lift.TameChart.killsCokernel_of_isKilledBy`: start from a power `z ^ ν`,
+Idea of the proof of `PadicHodge.Lift.TameChart.killsCokernel_of_isKilledBy`: start from a power `z ^ ν`,
 `ν < e`, in the ideal of multipliers and lower the exponent one step at a time.
 -/
 
@@ -443,4 +446,4 @@ end TameChart
 end TameKiller
 
 
-end New.Lift
+end PadicHodge.Lift

@@ -15,14 +15,16 @@ Source: new. Depth and mass bounds on the dyadic shells at a real place in the P
 estimate, shown for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 section ComplexShells
 

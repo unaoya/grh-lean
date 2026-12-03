@@ -8,6 +8,8 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 
 /-! # Neat levels, rigidity of signed frames, and class stabilisers -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
@@ -17,9 +19,9 @@ noncomputable section
 
 Rigidity of frames, used to show that the objects counted have no automorphisms at deep level. A
 matrix `x` over the finite adeles of the CM field `E` is a frame for the form `β`
-(`New.Variety.IsFrameFor`) if `xᴴ β x` is the scalar matrix of a unit of `Ô ℚ`.
-`New.Variety.IsSignedFrameFor x ℓ β` adds that `β` is positive definite at the infinite places other
-than the base place `v₀`, and `β * ℓ` is so at `v₀`. `New.Variety.ratConj y ℓ` is `ℓ` conjugated by
+(`UnitaryGroups.Variety.IsFrameFor`) if `xᴴ β x` is the scalar matrix of a unit of `Ô ℚ`.
+`UnitaryGroups.Variety.IsSignedFrameFor x ℓ β` adds that `β` is positive definite at the infinite places other
+than the base place `v₀`, and `β * ℓ` is so at `v₀`. `UnitaryGroups.Variety.ratConj y ℓ` is `ℓ` conjugated by
 the image of `y` under `Φ v₀`.
 -/
 
@@ -27,7 +29,8 @@ section NeatLevel
 
 open NumberField Fintype Matrix Multiset Ideal ComplexOrder AddMonoidHom Rat RingHom Module Algebra
 
-namespace New.Variety
+namespace UnitaryGroups.Variety
+open MatrixAlgebra.Variety NumberFields.Variety
 
 section
 
@@ -386,8 +389,8 @@ lemma IsSignedFrameFor.eq_one_of_congr_large_norm (h : IsSignedFrameFor x ℓ β
 
 variable (n 𝔑) in
 /-- The level 𝔑 is neat: 𝔑 ≠ 0 and, whenever `x` is a signed frame with `ℓ` for some form
-(`New.Variety.IsSignedFrame`), every y in GL_n(E) with x⁻¹yx in `levelGU n 𝔑` that fixes ℓ under
-`New.Variety.ratConj` equals 1. -/
+(`UnitaryGroups.Variety.IsSignedFrame`), every y in GL_n(E) with x⁻¹yx in `levelGU n 𝔑` that fixes ℓ under
+`UnitaryGroups.Variety.ratConj` equals 1. -/
 def IsNeat : Prop :=
   𝔑 ≠ 0 ∧
   ∀ {x : GL n (𝔸f E)} {ℓ : Matrix n n ℂ} {y : GL n E}, IsSignedFrame x ℓ →
@@ -498,7 +501,7 @@ lemma classAut_eq_bot {E : Type} [Field.{0} E] [CMType E] {w : ι → FinPlace E
   obtain ⟨hk, h_red⟩ := mem_levelOf.1 (hK hγ)
   simp [eq_one_of_reduceAt_eq_one hw h_large hk fun a ↦ congrFun h_red a]
 
-end New.Variety
+end UnitaryGroups.Variety
 
 end NeatLevel
 

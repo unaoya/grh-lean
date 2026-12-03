@@ -16,15 +16,21 @@ The rational cosets meeting the level condition are indexed by well-separated la
 A packing bound for these columns bounds the error in replacing the period by its identity term.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+
 @[expose] public section
 
 section DeepLevelPeriod
 
-open New MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
+open MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
   ComplexConjugate
 
 section RealSlices
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The product over the infinite places `w` of the conjugate of the Flensted-Jensen matrix
 coefficient `(l w).dsCoeff` of the doubled parameter `l w`, evaluated at `(α w)⁻¹ * g w * ω w`. -/
 noncomputable def New.Exchange.translatedCoeff {E : Type*} {n : Type} {s : n → ℤˣ} [Field E]
@@ -32,6 +38,7 @@ noncomputable def New.Exchange.translatedCoeff {E : Type*} {n : Type} {s : n →
     (α ω g : GInf E s) : ℂ :=
   ∏ w : NumberField.InfinitePlace E, conj ((l w).dsCoeff ((α w)⁻¹ * g w * ω w : USign s))
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The constant in the decay of the slices of `translatedCoeff l α ω`: the product over the
 infinite places `w` of `(2 (‖α w‖ ‖ω w‖)²) ^ A` and `16 ^ A` times the volume of the unit ball
 around `1` in `U(s)`. -/
@@ -42,6 +49,7 @@ noncomputable def New.Exchange.sliceConst {E : Type*} {n : Type} {s : n → ℤ�
       ‖(ω w : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ)‖) ^ 2) ^ A *
     (16 ^ A * volume.real {r : USign s | ‖(r : Matrix n n ℂ) - 1‖ ≤ 1})
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Decay of a translated matrix coefficient on `U(diag s)`: if `l` has a large gap for `2 A`, then
 the norm of `l.dsCoeff` at `α⁻¹ x ω` is at most `(2 (‖α‖ ‖ω‖)²) ^ A * (2 / ‖x‖) ^ A * ‖x‖⁻¹ ^ A`
 in the operator norm. -/
@@ -69,6 +77,7 @@ lemma New.Exchange.norm_dsCoeff_translate_le {n : Type} {s : n → ℤˣ} [Finty
     _ = (2 * (‖α.val.val‖ * ‖ω.val.val‖) ^ 2) ^ A * (2 / ‖x.val.val‖) ^ A * ‖x.val.val‖⁻¹ ^ A := by
       rw [mul_pow _ ‖x.val.val‖⁻¹, mul_pow _ (2 / ‖x.val.val‖)]
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Let `E` be a CM field. Let each parameter `l w` have a large gap for `2 A` (gap at least
 `500 N ^ 3 + 2 A` for `N = card n + 1`), and let `A > 8 N²`. Let `inl s 1` be the block embedding
 `r ↦ diag(r, 1)`. Let `t > 0` bound below the products over the infinite places `w` of the operator
@@ -129,6 +138,7 @@ lemma New.Exchange.integrable_translatedCoeff_and_integral_norm_le {E : Type*} {
 
 end RealSlices
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The product of an integrable function on the real group and the indicator function of the level
 `a ≠ 0` is integrable on the adelic group. -/
 lemma New.Exchange.integrable_mul_indicator {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
@@ -140,6 +150,7 @@ lemma New.Exchange.integrable_mul_indicator {E n : Type} {s : n → ℤˣ} [Fiel
       (isOpen_principalLevel ha).measurableSet
   exact hψ.mul_prod level_int
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The `L¹` norm of `ψ` times the indicator function of the level `a ≠ 0` is the `L¹` norm of
 `ψ` on the real group times the volume of the level. -/
 lemma New.Exchange.integral_norm_mul_indicator {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
@@ -150,6 +161,7 @@ lemma New.Exchange.integral_norm_mul_indicator {E n : Type} {s : n → ℤˣ} [F
   rw [integral_prod_mul fun r ↦ ‖ψ r‖]
   simp [(isOpen_principalLevel ha).measurableSet]
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- For `F` of level `a`, the integral of `ψ` times the indicator function of the level against the
 translate of `F` by `x` is the volume of the level times `realConv ψ F x`, the integral of
 `r ↦ ψ r * F (x * (r, 1))` over the real group (right convolution). -/
@@ -169,12 +181,14 @@ lemma New.Exchange.integral_mul_indicator_mul_eq_smul_realConv {E n : Type} {s :
     integral_indicator_const _ (isOpen_principalLevel ha).measurableSet, mul_smul_one]
   rfl
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The kernel of a Poincaré series: the function `φ` of the real part of `g` times the indicator
 function of the level `K` at its finite part. -/
 noncomputable def New.Exchange.poincareKernel {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (φ : GInf E s → ℂ) (K : Subgroup (Gf E n)) (g : G E s) : ℂ :=
   φ g.1 * indicator K 1 g.2
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Let `E` be a CM field and let the finite part of `g` have principal level `a`. Then the kernel
 of level `a` at `g (h ⊕ 1)` is the value of `φ` at the real part of `g (h ⊕ 1)` times the indicator
 function of the level `a` at the finite part of `h`. -/
@@ -191,6 +205,7 @@ lemma New.Exchange.poincareKernel_mul_inlLine {E n : Type} {s : n → ℤˣ} [Fi
     (mul_mem_cancel_left hg).trans (inlLine_snd_mem_principalLevel_iff h)
   by_cases h_mem : h.2 ∈ principalLevel n a <;> simp [poincareKernel, real_eq, h_mem, mem_iff]
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Decay of one term of a Poincaré series over a CM field `E`. The kernel `poincareKernel φ K g` is
 `φ` at the real part of `g` times the indicator function of `K` at its finite part. Here
 `φ = translatedCoeff l α ω` is the product over the infinite places `w` of the conjugated discrete
@@ -237,6 +252,7 @@ lemma New.Exchange.integral_norm_poincareKernel_le {E n : Type} {s : n → ℤˣ
     _ ≤ volume.real (principalLevel n a : Set (Gf E n)) * sliceConst A α ω * t⁻¹ ^ A := by
       grw [ψ_le, mul_comm, mul_assoc]
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The packing bound. Let the points `col i` of a real normed space of finite dimension at most
 `A - 2` have mutual distances at least `d²`, and let `‖col base‖ ≤ d` with `d ≥ 10`. Then the sum
 of `(d / ‖col i‖) ^ A` over `i ≠ base` converges and is at most `10 / d`. -/
@@ -264,6 +280,7 @@ lemma New.Exchange.tsum_div_norm_pow_le_of_separated {ι X : Type*} [NormedAddCo
       field
     _ ≤ 10 / d := pow_le_of_le_one (by positivity) ((div_le_one d_pos).2 hd_ten_le) (by omega)
 
+open DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- The error in replacing the deep-level Poincaré period by the level volume times
 `realConv ψ F x` is bounded by that volume times `sliceConst A α ω * S * (10 / d)`.
 Let `E` have a primitive root of unity of order `5040` and let `F` be automorphic on `V` of level `a ≠ 0`

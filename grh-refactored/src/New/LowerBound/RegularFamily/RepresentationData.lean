@@ -8,11 +8,14 @@ public import KeyTheorems.GoodTwists.LiftRepresentations.AttachedRepresentations
 # Representation hypotheses for the admissible data
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 variable {p : ℕ} [ThePrime p] {P : Parameters} {D : Data P}

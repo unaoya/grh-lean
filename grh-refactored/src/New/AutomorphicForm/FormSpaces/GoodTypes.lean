@@ -11,6 +11,8 @@ The group is the product of the general linear groups at the chosen places of th
 two level primes. The good projector is the sum of the idempotents of the good types.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL
@@ -34,7 +36,7 @@ abbrev chosenGL : Type := ∀ x : (i : Fin 2) × D.ChosenPlace i,
 open scoped Classical in
 /-- The finite set of families (c_w) of polynomials over the residue fields at the chosen places w
 above p₀, p₁. For each p_i, the tuple of the c_w with w above p_i lies in `FiniteGL.goodTuples` for the
-integer `New.Parameters.q₂` at s and the rank r. -/
+integer `CyclotomicTower.Parameters.q₂` at s and the rank r. -/
 def goodTupleFamilies :
     Finset
       ((x : (i : Fin 2) × D.ChosenPlace i) → Polynomial
@@ -74,7 +76,7 @@ variable {P : Parameters} (D : Data P)
 open scoped Classical in
 /-- The element `D.e₀` of the group algebra ℂ[𝖦], the sum of the idempotents `FiniteGL.tupleIdem` over
 the families in `D.goodTupleFamilies`, is a central idempotent (self-adjoint by
-`New.IsCentralProj.self_adjoint`). -/
+`MatrixAlgebra.IsCentralProj.self_adjoint`). -/
 lemma isCentralProj_e₀ : IsCentralProj D.e₀ := isCentralProj_sum_tupleIdem
 
 open scoped Classical in

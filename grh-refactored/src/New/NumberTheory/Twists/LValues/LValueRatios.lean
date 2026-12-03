@@ -12,6 +12,8 @@ public import New.NumberTheory.Twists.TameCharacters
 The local and global L-value identities used to compare the twists of a critical pair.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

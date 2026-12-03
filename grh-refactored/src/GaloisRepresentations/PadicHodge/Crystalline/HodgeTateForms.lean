@@ -6,25 +6,25 @@ public import GaloisRepresentations.PadicHodge.Crystalline.TateSen
 /-!
 # Semilinear forms of given weight: independence, finiteness, and jumps read off a basis
 
-`New.Period.hodgeTateMaps ρ γ u` is the `PadicAlgCl p`-space of `γ`-semilinear maps `f : T → ℂ_[p]`
+`PadicHodge.Period.hodgeTateMaps ρ γ u` is the `PadicAlgCl p`-space of `γ`-semilinear maps `f : T → ℂ_[p]`
 with `f (ρ g x) = χ(g) ^ (-u) • toGp g • f x` for `g` near `1`. Here `toGp` is the map to `Gp p`
 given by the instance `[OverGp Γ p]`, and the instance `[ThePrime p]` fixes `p` as a prime. For
 `toGp` of open image and `T` finite over `R`:
-* `New.Period.hodgeTateMaps.mem_span_same_weight`: a map of weight `u` in the `ℂ_[p]`-span of maps
+* `PadicHodge.Period.hodgeTateMaps.mem_span_same_weight`: a map of weight `u` in the `ℂ_[p]`-span of maps
   `f i` of weights `k i` lies in the `PadicAlgCl p`-span of those with `k i = u`;
-* `New.Period.finite_hodgeTateMaps`: each space has finite dimension;
-* `New.Period.hasJumps_of_basis`: the weights of a `ℂ_[p]`-basis of such maps are the jumps
-  (`New.Period.HasJumps`).
+* `PadicHodge.Period.finite_hodgeTateMaps`: each space has finite dimension;
+* `PadicHodge.Period.hasJumps_of_basis`: the weights of a `ℂ_[p]`-basis of such maps are the jumps
+  (`PadicHodge.Period.HasJumps`).
 
 The input is that an element of `ℂ_[p]` fixed near `1` is algebraic, and is zero if it is fixed
 after twisting by a nonzero power of `χ`.
 
 Notions from other files:
-* `New.Period.nearOne`: The filter 'near 1' on Γ: the pull-back along `toGp : Γ → G_p` of the filter
+* `PadicHodge.Period.nearOne`: The filter 'near 1' on Γ: the pull-back along `toGp : Γ → G_p` of the filter
   of neighbourhoods of the identity.
-* `New.cyclotomicGp`: The p-adic cyclotomic character χ of G_p = Gal(Q̄_p over Q_p) (`New.Gp`); for
+* `NumberFields.cyclotomicGp`: The p-adic cyclotomic character χ of G_p = Gal(Q̄_p over Q_p) (`NumberFields.Gp`); for
   `g : Γ`, `χ g` means χ applied to `toGp g`.
-* `New.Period.jump`, `New.Period.HasJumps`: the multiplicity of the jump u is the dimension over
+* `PadicHodge.Period.jump`, `PadicHodge.Period.HasJumps`: the multiplicity of the jump u is the dimension over
   `PadicAlgCl p` of `hodgeTateMaps ρ γ u`; a multiset J of integers gives the jumps if each u occurs
   in J with that multiplicity.
 
@@ -33,9 +33,12 @@ Notions from other files:
 Known; see `Lib.PadicHodge.Crystalline.Regularity` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 open Filter Module Submodule LinearMap Fintype Finset Set RingHomClass FaithfulSMul
 
@@ -74,7 +77,7 @@ lemma exists_algHom_lift [Algebra.IsAlgebraic ℤ_[p] R] :
 
 /-- Let R be algebraic over Z_p and let the s_i, for i in an index type ι, span T over R. If a
 γ-semilinear f: T → C_p satisfies f(g s_i) = χ(g)^(−u)·g f(s_i) for g near 1, for each i, then f
-lies in `New.Period.hodgeTateMaps` for u. -/
+lies in `PadicHodge.Period.hodgeTateMaps` for u. -/
 lemma mem_hodgeTateMaps_of_span [Algebra.IsAlgebraic ℤ_[p] R] {ι : Sort*} {s : ι → T}
     (hs : span R (Set.range s) = ⊤) {f : T →ₛₗ[toRingHom γ] ℂ_[p]} {u : ℤ}
     (h_gen : ∀ i : ι,
@@ -106,7 +109,7 @@ instance : Module.Finite ℂ_[p] (T →ₛₗ[toRingHom γ] ℂ_[p]) := by
 /-- Let `toGp` have open image (as the instance `OverGp Γ p` gives) and T be finite over R. Here
 `hodgeTateMaps ρ γ k` is the Q̄_p-space of γ-semilinear maps f : T → ℂ_p with f(ρ g x) = χ(g)^(−k) •
 toGp(g) • f(x) for g near 1, where χ is the cyclotomic character. If f_i lies in
-`New.Period.hodgeTateMaps` for k_i, and φ in `New.Period.hodgeTateMaps` for u lies in the ℂ_p-span
+`PadicHodge.Period.hodgeTateMaps` for k_i, and φ in `PadicHodge.Period.hodgeTateMaps` for u lies in the ℂ_p-span
 of the f_i, then φ lies in the ℚ̄_p-span of the f_i with k_i = u. -/
 lemma hodgeTateMaps.mem_span_same_weight {k : ι → ℤ} {f : ι → T →ₛₗ[toRingHom γ] ℂ_[p]}
     (hf : ∀ i : ι, f i ∈ hodgeTateMaps ρ γ (k i)) {u : ℤ} {φ : T →ₛₗ[toRingHom γ] ℂ_[p]}
@@ -152,7 +155,7 @@ lemma hodgeTateMaps.mem_span_same_weight {k : ι → ℤ} {f : ι → T →ₛ�
     simp [hc_zero]
 
 /-- If `toGp` has open image (as the instance `OverGp Γ p` gives) and T is finite over R, the
-ℚ̄_p-space `New.Period.hodgeTateMaps` for γ and u is finite-dimensional, for every integer u. -/
+ℚ̄_p-space `PadicHodge.Period.hodgeTateMaps` for γ and u is finite-dimensional, for every integer u. -/
 instance finite_hodgeTateMaps (u : ℤ) : Module.Finite (PadicAlgCl p) (hodgeTateMaps ρ γ u) := by
   -- Finitely many `f i` in the space have the same span over `ℂ_[p]` as the space itself; by
   -- `hodgeTateMaps.mem_span_same_weight` they span it over `PadicAlgCl p`.
@@ -163,8 +166,8 @@ instance finite_hodgeTateMaps (u : ℤ) : Module.Finite (PadicAlgCl p) (hodgeTat
   exact .of_fg ((fg_span (toFinite _)).of_le h_le)
 
 /-- Let `toGp` have open image (as the instance `OverGp Γ p` gives) and T be finite over R. If
-a ℂ_p-basis b of the γ-semilinear maps has each `b i` in `New.Period.hodgeTateMaps` for `u i`, then
-the `u i` are the jumps (`New.Period.HasJumps`). -/
+a ℂ_p-basis b of the γ-semilinear maps has each `b i` in `PadicHodge.Period.hodgeTateMaps` for `u i`, then
+the `u i` are the jumps (`PadicHodge.Period.HasJumps`). -/
 lemma hasJumps_of_basis [Fintype ι] {u : ι → ℤ} {b : Basis ι ℂ_[p] (T →ₛₗ[toRingHom γ] ℂ_[p])}
     (hb_mem : ∀ i : ι, b i ∈ hodgeTateMaps ρ γ (u i)) :
     HasJumps ρ γ (univ.val.map u) := by
@@ -181,4 +184,4 @@ lemma hasJumps_of_basis [Fintype ι] {u : ι → ℤ} {b : Basis ι ℂ_[p] (T �
   rw [jump, h_span, image_eq_range, finrank_span_eq_card h_indep, Multiset.count_map]
   simp [eq_comm, Fintype.card_subtype, card_def]
 
-end New.Period
+end PadicHodge.Period

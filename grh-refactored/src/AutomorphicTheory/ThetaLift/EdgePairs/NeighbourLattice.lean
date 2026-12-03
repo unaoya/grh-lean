@@ -80,11 +80,19 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace AutomorphicForm.Seesaw.IsSplitSquarefree
+end AutomorphicForm.Seesaw.IsSplitSquarefree
+namespace ThetaLift.Seesaw.PairIndex
+end ThetaLift.Seesaw.PairIndex
+
 @[expose] public section
 
 open Exchange
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw Weil.Seesaw
 
 noncomputable section
 
@@ -232,27 +240,32 @@ lemma conjTranspose_mul_one_add_smul_vecMulVec {R n : Type*} [CommRing R] [StarR
       simp [h_adj, add_mul, mul_add, smul_smul, h_sq, add_smul, add_assoc, mul_comm]
     _ = 1 := by simp [h_sum]
 
-lemma IsSplitSquarefree.isConjDisjoint (hπ : IsSplitSquarefree P (N : E) π) :
+open AutomorphicForm.Seesaw.IsSplitSquarefree in
+lemma _root_.AutomorphicForm.Seesaw.IsSplitSquarefree.isConjDisjoint (hπ : IsSplitSquarefree P (N : E) π) :
     Set.IsConjDisjoint (P : Set (FinPlace E)) :=
   Set.disjoint_left.2 hπ.star_notMem
 
-lemma IsSplitSquarefree.natCast_eq_mul_star (hπ : IsSplitSquarefree P (N : E) π) :
+open AutomorphicForm.Seesaw.IsSplitSquarefree in
+lemma _root_.AutomorphicForm.Seesaw.IsSplitSquarefree.natCast_eq_mul_star (hπ : IsSplitSquarefree P (N : E) π) :
     (N : 𝔸f E) = π * star (π : 𝔸f E) := by
   simpa using hπ.algebraMap_eq_mul_star
 
-lemma IsSplitSquarefree.mem_integralAdeles (hπ : IsSplitSquarefree P (N : E) π) :
+open AutomorphicForm.Seesaw.IsSplitSquarefree in
+lemma _root_.AutomorphicForm.Seesaw.IsSplitSquarefree.mem_integralAdeles (hπ : IsSplitSquarefree P (N : E) π) :
     (π : 𝔸f E) ∈ Ô E := by
   refine mem_Ô.2 fun w ↦ ?_
   rw [hπ.v_apply]
   split_ifs
   exacts [(WithZero.exp_le_exp.2 (by simp)).trans_eq WithZero.exp_zero, le_rfl]
 
-lemma IsSplitSquarefree.star_mem_integralAdeles (hπ : IsSplitSquarefree P (N : E) π) :
+open AutomorphicForm.Seesaw.IsSplitSquarefree in
+lemma _root_.AutomorphicForm.Seesaw.IsSplitSquarefree.star_mem_integralAdeles (hπ : IsSplitSquarefree P (N : E) π) :
     star (π : 𝔸f E) ∈ Ô E :=
   star_mem_Ô hπ.mem_integralAdeles
 
+open AutomorphicForm.Seesaw.IsSplitSquarefree in
 /-- If `π` is a uniformiser on `P` and a unit elsewhere, then `π⁻¹` is integral off `P`. -/
-lemma IsSplitSquarefree.one_sub_idem_mul_inv_mem (hπ : IsSplitSquarefree P (N : E) π) :
+lemma _root_.AutomorphicForm.Seesaw.IsSplitSquarefree.one_sub_idem_mul_inv_mem (hπ : IsSplitSquarefree P (N : E) π) :
     (1 - idem P) * (↑π⁻¹ : 𝔸f E) ∈ Ô E := by
   rw [← idem_compl, idem_mul_mem_Ô]
   intro w (hw : w ∉ P)
@@ -1115,4 +1128,4 @@ lemma neighbourCosetRep_spec {π : (𝔸f E)ˣ} {β : Ô E} {δ : 𝔸f E}
 
 end
 
-end New.Seesaw
+end ThetaLift.Seesaw

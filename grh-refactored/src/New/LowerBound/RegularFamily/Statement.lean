@@ -14,6 +14,8 @@ public import NumberTheory.ProductFormula.PrimePadicIso
 Denominator and inverse-ratio bounds control the twists used in the determinant comparison.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

@@ -5,6 +5,8 @@ public import AutomorphicTheory.ThetaLift.Chains.FlipScale
 
 /-! # Finite scaling for the glued spaces of the admissible data -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

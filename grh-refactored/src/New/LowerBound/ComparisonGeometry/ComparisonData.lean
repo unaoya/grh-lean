@@ -59,6 +59,8 @@ public import New.YoungDiagram.Grids.Parameters
 Index choices, carrier forms, and character data used in the lower-bound comparison.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -68,6 +70,7 @@ noncomputable section
 /-! ## Stacked determinants, the trivial modulus, the carrier φ° and the coefficients 𝖺 -/
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MvPolynomial WeilData NumberField
 
@@ -97,7 +100,7 @@ def carrierForm : G E ((1 : Fin ((2 : ℕ) * m) → ℤˣ) ⊕ᵥ (-1 : Fin m �
 variable {E}
 
 /-- The function `𝖺(h) c(det h)` on the finite adelic points of `U(I_{n'})`: the class sum over
-`U(I_m)` at the level `New.stdLevel` of the theta kernel with characters `c` and `1`, trivial
+`U(I_m)` at the level `UnitaryGroups.stdLevel` of the theta kernel with characters `c` and `1`, trivial
 modulus, constant finite datum and polynomial `1`, taken at archimedean component `1` on both
 groups. The coefficient `𝖺(h)` is the value for `c = 1`. -/
 def carrierCoeff (c : AutChar E) (h : Gf E n') : ℂ :=
@@ -338,18 +341,18 @@ def carrierTracePolynomial (bases : D.ShortRowBases) (rows : D.RowChoice) :
     renameRowsCols inr id (carrierClassMinorProduct bases rows)
 
 /-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
-and rows `i.2`. It is the integral, for the measure `New.Space.quotMeasure` on the unitary group
+and rows `i.2`. It is the integral, for the measure `UnitaryGroups.Space.quotMeasure` on the unitary group
 of the space `S` of signature `(2m, m)` modulo its rational points, of the carrier
 `New.Rows.carrierForm` times the theta kernel of `S` and `W′ = W_j ⊕ padding ⊕ W♭`, taken at
 `(g, 1, h♭)` with `h♭` the representative of the class. The characters are `υ^m` and
 `carrierChar j = ν♭ υ^m`, so the kernel is that with standard characters divided by `ν♭` on `U(S)`.
 The finite datum is the additive character `traceChar Λ` of the matrices modulo `ϖ²`. The
 polynomial is `P = New.Data.paddedMinorProd` on the padded `W_j` times the product of determinants
-`P♭ = New.pairedDetProd` on `W♭`, which pairs the chosen rows of `New.Data.shortRows` with the
+`P♭ = SchurModule.pairedDetProd` on `W♭`, which pairs the chosen rows of `New.Data.shortRows` with the
 variables in the positive columns.
 Formerly `choiceFn`. -/
-def traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
-  ∫ x : New.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
+def traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
+  ∫ x : UnitaryGroups.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
     modKernel (signedSpace D.E (1 ⊕ᵥ -1))
       -- the second space, with index set `FirstFactorIndex j`
       (((D.spaceW j).sum
@@ -474,12 +477,12 @@ def orderW (c : D.RowIndex) : ℤ :=
   else (untwistedDescentPair j).numbering c
 
 /-- The weight u of the conjugates of good forms: the highest weight of the lowest K-type
-(`New.HCParam.lowestKType`) of the parameter with the signs of W_j and the negated doubled parameter
+(`DiscreteSeries.HCParam.lowestKType`) of the parameter with the signs of W_j and the negated doubled parameter
 −`New.Data.paramW` at τ. -/
 abbrev conjHolomorphicWeight : HCParam (D.signsW j) :=
   (toHCParam (D.signsW j) (-D.paramW τ)).lowestKType
 
-/-- The weight u° on W_j of the kernel of the pair (W_j, V°), a `New.staircaseWeight`. Its diagram
+/-- The weight u° on W_j of the kernel of the pair (W_j, V°), a `ThetaLift.staircaseWeight`. Its diagram
 in the negative letters is μ⁻ = `(untwistedDescentPair j).colsMinus τ`, that of the j-th descent
 pair at τ. Its shift is j − ⌊m/2⌋. -/
 def kernelWeight : D.RowIndex → ℤ :=

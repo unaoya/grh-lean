@@ -15,18 +15,18 @@ overlap is a difference of functions from the charts.
 
 ## Main definitions and results
 
-* `New.Variety.exists_eq_basicOpen_of_isClopen_of_preimage_eq`: compatible clopens of the charts
+* `Existence.Variety.exists_eq_basicOpen_of_isClopen_of_preimage_eq`: compatible clopens of the charts
   come from `A`, assuming every pair in `B × C` agreeing in `D` comes from `A` (`hA_onto`) and `hI`.
-* `New.Variety.exists_eq_locConstSpec_map_sub_map`: under further hypotheses (`A`, `D` domains; `ℓ`
+* `Existence.Variety.exists_eq_locConstSpec_map_sub_map`: under further hypotheses (`A`, `D` domains; `ℓ`
   prime and a unit in `A`; `A`, `B`, `C` absolutely integrally closed; `hI`; `h_cases`), every
   locally constant `ZMod ℓ`-valued function on the overlap is a difference of functions from the
   charts.
 
 Notions from other files:
-* `New.Variety.IsAbsIntegrallyClosed`: A is absolutely integrally closed: every monic polynomial
+* `FormalSeries.Variety.IsAbsIntegrallyClosed`: A is absolutely integrally closed: every monic polynomial
   over A of positive degree has a root in A.
-* `New.ThePrime`: `ThePrime ℓ` fixes the prime `ℓ` (it extends `Fact ℓ.Prime`).
-* `New.Variety.locConstSpec`: For an abelian group Λ, the functor on commutative rings sending A to
+* `NumberFields.ThePrime`: `ThePrime ℓ` fixes the prime `ℓ` (it extends `Fact ℓ.Prime`).
+* `Existence.Variety.locConstSpec`: For an abelian group Λ, the functor on commutative rings sending A to
   the group of locally constant functions Spec A → Λ; it sends a ring map to pull-back along the map
   of spectra.
 
@@ -35,9 +35,12 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.ProperBaseChange.Theorem` for sources.
 -/
 
+open Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety NumberFields.Variety PadicHodge.Variety
 
 open PrimeSpectrum Polynomial CommRingCat Ideal.Quotient IsLocalization IsLocalRing
   IsAbsIntegrallyClosed Submodule
@@ -631,4 +634,4 @@ lemma exists_eq_locConstSpec_map_sub_map (hts : (t * s : D) = 1)
         (by rw [Algebra.smul_def, ← hG, add_sub_cancel])
     exact ⟨1 + ϖ • a, 1 + ϖ • b, w * (1 + ϖ • c), h_pow_eq, by simp [smul_def', h_zero _ hϖ]⟩
 
-end New.Variety
+end Existence.Variety

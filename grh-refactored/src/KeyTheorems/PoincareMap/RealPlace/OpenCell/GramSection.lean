@@ -5,9 +5,9 @@ public import KeyTheorems.PoincareMap.RealPlace.OpenCell.OpenCellSectionMatrix
 /-!
 # The Gram section γ_Z of the frame Gram matrix map on the unitary group G₁
 
-For `γ` in the unitary group `New.Shape.G₁`, let `Z(γ) = PoincareMap.realFrameGram γ = Fᴴ J₁ γ F` be the
+For `γ` in the unitary group `MatrixAlgebra.Shape.G₁`, let `Z(γ) = PoincareMap.realFrameGram γ = Fᴴ J₁ γ F` be the
 matrix of products of the frame `F = (e₁, …, e_ϱ, z)` with its translate by `γ`. Let
-`Ω = New.Shape.openCell` be the open set of invertible `Z` for which `ξ(Z) = inverseLastDiagonalEntry Z`, the last
+`Ω = MatrixAlgebra.Shape.openCell` be the open set of invertible `Z` for which `ξ(Z) = inverseLastDiagonalEntry Z`, the last
 diagonal entry of `Z⁻¹`, has absolute value less than `1`. The file writes down an explicit matrix
 `γ_Z` for `Z ∈ Ω` and proves that it is real differentiable with polynomial bounds.
 
@@ -27,21 +27,23 @@ diagonal entry of `Z⁻¹`, has absolute value less than `1`. The file writes do
   the section when `Z(γ) = Z ∈ Ω`.
 
 Notions from other files:
-* `New.Shape.BesselIndex`: the index set of the basis `e₁, …, e_ϱ`, `x_k` (`k ∈ κ`), `z`,
-  `e*₁, …, e*_ϱ`; `k₀ = New.Shape.k₀` is a distinguished index in `κ`.
-* `New.Shape.J₁`: the Gram matrix of the hermitian form defining `G₁`, with `ϱ` hyperbolic pairs
+* `MatrixAlgebra.Shape.BesselIndex`: the index set of the basis `e₁, …, e_ϱ`, `x_k` (`k ∈ κ`), `z`,
+  `e*₁, …, e*_ϱ`; `k₀ = MatrixAlgebra.Shape.k₀` is a distinguished index in `κ`.
+* `MatrixAlgebra.Shape.J₁`: the Gram matrix of the hermitian form defining `G₁`, with `ϱ` hyperbolic pairs
   `e_a, e*_a`, the identity on the span `X₀` of the `x_k` (`k ∈ κ`), and `h(z, z) = -1`.
-* `New.Shape.frameCols`, `New.Shape.dualFrameCols`: the matrices `F` and `F'` whose columns are the
+* `MatrixAlgebra.Shape.frameCols`, `MatrixAlgebra.Shape.dualFrameCols`: the matrices `F` and `F'` whose columns are the
   basis vectors `(e₁, …, e_ϱ, z)` and `(e*₁, …, e*_ϱ, x_{k₀})`.
-* `New.Shape.FrameMatrix`: the complex `(ϱ+1) × (ϱ+1)` matrices; `New.Shape.top` is the last index.
+* `MatrixAlgebra.Shape.FrameMatrix`: the complex `(ϱ+1) × (ϱ+1)` matrices; `MatrixAlgebra.Shape.top` is the last index.
 ## Relation to the literature
 
 Source: undetermined.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 

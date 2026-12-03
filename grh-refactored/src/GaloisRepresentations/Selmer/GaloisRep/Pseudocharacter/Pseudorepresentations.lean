@@ -8,26 +8,26 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 
 This file gives a criterion for the image of a lattice to span the matrix algebra over the
 coefficient ring `O`, using a tame pair with incongruent eigenvalues. It studies uniform
-approximation of eigensystems through `New.IsApproximatingMonoid`, and Newton's identities through
-`New.newtonPoly`. It proves that over an algebraically closed field of characteristic `0`, a
+approximation of eigensystems through `Selmer.IsApproximatingMonoid`, and Newton's identities through
+`Selmer.newtonPoly`. It proves that over an algebraically closed field of characteristic `0`, a
 function obeying every polynomial identity among traces is the trace of a representation. It also
 proves that a limit of traces of continuous representations is such a trace.
 
 ## Main definitions and results
 
-* `New.exists_rep_of_trace_identities`: over an algebraically closed field of characteristic `0`, a
+* `Selmer.exists_rep_of_trace_identities`: over an algebraically closed field of characteristic `0`, a
   function on `G` that obeys every polynomial identity among traces of homomorphisms `G → GL n k` is
-  the trace of such a homomorphism with non-degenerate trace form (`New.IsTraceNondeg`).
-* `New.GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace`: a limit, in the sense of
+  the trace of such a homomorphism with non-degenerate trace form (`MatrixAlgebra.IsTraceNondeg`).
+* `Selmer.GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace`: a limit, in the sense of
   `IsApproximatingMonoid` (uniform approximation by linear combinations), of traces of continuous
   representations is the trace of a continuous representation.
 
 Notions from other files:
-* `New.IsTraceNondeg`: Non-degeneracy of the trace form on the span of r(G): any x in that span with
+* `MatrixAlgebra.IsTraceNondeg`: Non-degeneracy of the trace form on the span of r(G): any x in that span with
   tr(x r(g)) = 0 for all g is zero.
-* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`, where the
+* `NumberFields.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`, where the
   class `ThePrime ℓ` records that ℓ is the fixed prime.
-* `New.Selmer.IsLatticeIn`: an `O`-valued representation `u` is conjugate in `GL n ℚ̄_ℓ` to a given
+* `Selmer.IsLatticeIn`: an `O`-valued representation `u` is conjugate in `GL n ℚ̄_ℓ` to a given
   ℓ-adic representation `r`.
 
 ## Relation to the literature
@@ -45,6 +45,11 @@ pseudo-caractères, J. Algebra 180 (1996); K. Conrad, Compact subgroups of GL_n(
 See also `Lib.GaloisRep.WeightCongruence`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer
+
+namespace Selmer.GaloisRep
+end Selmer.GaloisRep
+
 @[expose] public section
 
 noncomputable section
@@ -54,10 +59,10 @@ noncomputable section
 
 A criterion for residual absolute irreducibility, in the strong form that the image of the group
 spans the matrix algebra over the coefficient ring
-(`New.Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj`). In the application `γ` and `φ`
+(`Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj`). In the application `γ` and `φ`
 come from tame inertia and Frobenius at an auxiliary place. A spanning family has an absolutely
-irreducible reduction (`New.Selmer.eq_bot_or_eq_top_of_span_eq_top`), and its stable lattice is
-unique up to scalars (`New.Selmer.exists_eq_smul_of_conj_eq`).
+irreducible reduction (`Selmer.eq_bot_or_eq_top_of_span_eq_top`), and its stable lattice is
+unique up to scalars (`Selmer.exists_eq_smul_of_conj_eq`).
 -/
 
 section ResidualIrreducibility
@@ -92,7 +97,7 @@ private lemma commute_map_pow_mul_pow_map_inv_pow {G M : Type*} [Group G] [Group
 /-- If the differences `ζ ^ q ^ i - ζ ^ q ^ j` for distinct `i, j < d` have norm `1`, then the
 residues of the `ζ ^ q ^ i`, `i < d`, are pairwise distinct: a difference of norm `1` is a unit of
 `O`, so its residue is not zero. -/
-private lemma New.injective_residue_pow_pow_of_norm_sub_eq_one {ℓ : ℕ} [ThePrime ℓ]
+private lemma Selmer.injective_residue_pow_pow_of_norm_sub_eq_one {ℓ : ℕ} [ThePrime ℓ]
     {O : CoeffRing ℓ} {ζ : ↑O} {q d : ℕ}
     (h_dist : ∀ i < d, ∀ j < d, i ≠ j → ‖ζ.val ^ q ^ i - ζ ^ q ^ j‖ = 1) :
     Function.Injective fun j : Fin d ↦ residue O ζ ^ q ^ (j : ℕ) := by
@@ -112,12 +117,13 @@ private lemma Matrix.exists_eq_smul_one_of_commute_of_span_eq_top {R n ι : Type
     exact .span_left (forall_mem_range.mpr h_comm) _ (h_span.ge Submodule.mem_top)
   simpa [eq_comm, smul_one_eq_diagonal] using h_scalar
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- A tame pair with incongruent conjugate eigenvalues spans all matrices. Let `u` be an
 `O`-lattice in `R`, `d = card n`, let conjugation by `φ` raise `R γ` to the power `q`, let
 `R (γ ^ q ^ d) = R γ`, and let `R γ` have an eigenvalue `ζ ∈ O` whose powers `ζ ^ q ^ i`, `i < d`,
 differ by elements of norm `1`. Then (a) `u` spans all matrices over `O` and (b) `u (φ⁻¹ ^ d)` is
 a scalar: a case of Burnside's theorem, lifted to `O` by Nakayama's lemma. -/
-lemma New.Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj {G n : Type} [Group G]
+lemma Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj {G n : Type} [Group G]
     [Fintype n] [DecidableEq n] {γ φ : G} {q ℓ : ℕ} [ThePrime ℓ] {O : CoeffRing ℓ}
     {R : G →* GL n (PadicAlgCl ℓ)} {u : G →* Matrix n n O} {ζ : ↑O} (h_lattice : IsLatticeIn R u)
     (h_tame : R γ ^ q = R (φ⁻¹ * γ * φ))
@@ -197,10 +203,11 @@ lemma New.Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj {G n : Typ
     simpa only [map_mul, commute_iff_eq] using u_congr h_R
   exact Matrix.exists_eq_smul_one_of_commute_of_span_eq_top h_span h_comm
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- If the matrices `T g` span all of `M_n(O)` over a commutative ring `O`, then for every ring map
 `f` from `O` to a field `k`, the only subspaces of `kⁿ` stable under all `f (T g)` are `0` and `kⁿ`.
 For a local ring `O` this says that the reduction of `T` is absolutely irreducible. -/
-theorem New.Selmer.eq_bot_or_eq_top_of_span_eq_top {X n O k : Type} [Fintype n] [DecidableEq n]
+theorem Selmer.eq_bot_or_eq_top_of_span_eq_top {X n O k : Type} [Fintype n] [DecidableEq n]
     [CommRing O] [Field k] (f : O →+* k) {T : X → Matrix n n O}
     (h_span : span O (range T) = ⊤) (U : Submodule k (n → k))
     (h_stable : ∀ g : X, ∀ v ∈ U, (T g).map f *ᵥ v ∈ U) :
@@ -230,10 +237,11 @@ theorem New.Selmer.eq_bot_or_eq_top_of_span_eq_top {X n O k : Type} [Fintype n] 
   simp only [h_single]
   exact sum_mem fun i _ ↦ U.smul_mem _ (h_all _ v hv)
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Let the matrices `T g` span all of `M_n(O)` over a coefficient ring `O`, and let `a` in
 `GL_n(ℚ̄_ℓ)` conjugate each `T g` to a matrix `T' g` over `O`. Then `a` is a scalar times an element
 of `GL_n(O)`. So the lattice `a Oⁿ` is a multiple of `Oⁿ`. -/
-theorem New.Selmer.exists_eq_smul_of_conj_eq {X n : Type} [Fintype n] [DecidableEq n] {ℓ : ℕ}
+theorem Selmer.exists_eq_smul_of_conj_eq {X n : Type} [Fintype n] [DecidableEq n] {ℓ : ℕ}
     [ThePrime ℓ] {O : CoeffRing ℓ} {T T' : X → Matrix n n O} (h_span : span O (range T) = ⊤)
     (a : GL n (PadicAlgCl ℓ))
     (h_conj : ∀ g : X, a⁻¹.val * (T g).map O.val.val * a.val = (T' g).map O.val.val) :
@@ -296,9 +304,9 @@ end ResidualIrreducibility
 /-!
 ## Uniform approximation of eigensystems and pseudorepresentations
 
-* `New.IsApproximatingMonoid`: a closed submonoid of pairs of a value and a family of values, in
+* `Selmer.IsApproximatingMonoid`: a closed submonoid of pairs of a value and a family of values, in
   which each value is a uniform limit of linear combinations of the family.
-* `New.exists_isApproximatingMonoid_of_mem_uniformClosure`: an eigenfunction in the closure of the
+* `Selmer.exists_isApproximatingMonoid_of_mem_uniformClosure`: an eigenfunction in the closure of the
   span of eigenfunctions of operators that do not increase the sup norm gives such an approximation
   of its eigenvalues.
 -/
@@ -308,7 +316,7 @@ section Pseudorepresentation
 open Filter MvPolynomial Finset Submodule Metric Matrix MonoidAlgebra Ideal.Quotient LinearMap
   Module IsAlgClosed IsUniformAddGroup
 
-namespace New
+namespace Selmer
 
 variable {k K G n ι : Type} [Field k] [NormedField K] [Group G] [Fintype n] [DecidableEq n]
 
@@ -337,14 +345,14 @@ def IsApproximatingMonoid (s : Set.Ioi (0 : ℝ) → ℕ) (c : ∀ η : Set.Ioi 
   TendstoUniformly (fun (η : Set.Ioi (0 : ℝ)) (p : N) ↦ ∑ i : Fin (s η), c η i * p.val.snd ⟨η, i⟩)
     (fun p : N ↦ p.val.fst) atBot
 
-/-- The monoid `N` of an approximation `New.IsApproximatingMonoid s c N` is closed. -/
+/-- The monoid `N` of an approximation `Selmer.IsApproximatingMonoid s c N` is closed. -/
 lemma IsApproximatingMonoid.isClosed_carrier {s : Set.Ioi (0 : ℝ) → ℕ}
     {c : (η : Set.Ioi (0 : ℝ)) → Fin (s η) → K}
     {N : Submonoid (K × ((η : Set.Ioi (0 : ℝ)) × Fin (s η) → K))}
     (h_apx : IsApproximatingMonoid s c N) : IsClosed N.carrier :=
   And.left h_apx
 
-/-- In an approximation `New.IsApproximatingMonoid s c N`, the sum over `i` of
+/-- In an approximation `Selmer.IsApproximatingMonoid s c N`, the sum over `i` of
 `c η i * p.val.snd (η, i)` tends to `p.val.fst` as `η > 0` tends to `0`, uniformly over `p ∈ N`. -/
 lemma IsApproximatingMonoid.tendstoUniformly {s : Set.Ioi (0 : ℝ) → ℕ}
     {c : (η : Set.Ioi (0 : ℝ)) → Fin (s η) → K}
@@ -406,7 +414,7 @@ lemma exists_isApproximatingMonoid_of_mem_uniformClosure (hf : f ≠ 0)
   filter_upwards [eventually_lt_atBot (⟨ε, hε⟩ : Set.Ioi (0 : ℝ))] with η hη p
   exact (le_on_closure (h_dist η) (by fun_prop) (by fun_prop) p.prop).trans_lt hη
 
-/-- Given `New.IsApproximatingMonoid s c N`, let `B` be a polynomial in the variables `ι`, and let
+/-- Given `Selmer.IsApproximatingMonoid s c N`, let `B` be a polynomial in the variables `ι`, and let
 `f p x` be elements of `N`. Then the sum over `i` of `c η i` times the value of `B` at the `(η, i)`
 components of the `f p x` tends to the value of `B` at their first components, uniformly in `p`. -/
 lemma IsApproximatingMonoid.tendstoUniformly_eval {P : Type*} {s : Set.Ioi (0 : ℝ) → ℕ}
@@ -581,7 +589,7 @@ private lemma finite_quotient_pairingKernel (t : k[G] →ₗ[k] k)
 /-- A weak form of the Procesi–Taylor theorem: over an algebraically closed field `k` of
 characteristic `0`, a function `T : G → k` that satisfies every polynomial identity holding among
 the traces of homomorphisms `G →* GL n k` is the trace of such a homomorphism `r` with
-non-degenerate trace form (`New.IsTraceNondeg`). -/
+non-degenerate trace form (`MatrixAlgebra.IsTraceNondeg`). -/
 lemma exists_rep_of_trace_identities [IsAlgClosed k] [CharZero k] {T : G → k}
     (h_identities : ∀ B : MvPolynomial G k,
       (∀ x : G →* GL n k, eval (fun g : G ↦ (x g).val.trace) B = 0) → eval T B = 0) :
@@ -651,6 +659,7 @@ lemma exists_rep_of_trace_identities [IsAlgClosed k] [CharZero k] {T : G → k}
     _ = t (.single g 1) := rfl
     _ = T g := by simp [t, linearExtension]
 
+open NumberFields.GaloisRep in
 /-- A limit of traces is a trace. Let `N` be a closed submonoid of pairs `(t, φ)` on which
 `∑ i, c η i * φ (η, i)` tends to `t` uniformly as `η → 0` (`IsApproximatingMonoid s c N`). For each
 `g` let `F g` be a nontrivial filter on `N` along which `t` eventually lies in the complete set `L`
@@ -708,7 +717,7 @@ lemma GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace [TopologicalSpa
   obtain rfl : (fun g ↦ (R g).val.trace) = T := funext trace_R
   exact ⟨R, hR.continuous_of_trace T_cont, hR, fun g ↦ (point g).prop⟩
 
-end New
+end Selmer
 
 end Pseudorepresentation
 

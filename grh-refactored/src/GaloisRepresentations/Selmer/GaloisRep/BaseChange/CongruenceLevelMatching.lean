@@ -8,31 +8,31 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.ProfiniteRing
 /-!
 # Matching unit pairs at congruence levels and at unramified places of a step
 
-This file concerns base change along a step `E' / E` (`New.IsStep`): an extension of prime degree
+This file concerns base change along a step `E' / E` (`CyclotomicTower.IsStep`): an extension of prime degree
 with a character `μ` of the finite ideles of `E`. It constructs levels at which the unit functions
-match in the sense of `New.IsMatchingPair`.
+match in the sense of `Selmer.IsMatchingPair`.
 
 ## Main definitions and results
 
-* `New.cocyclesSplit_and_isMatchingPair_of_congruence`: at a principal congruence level over a
+* `Selmer.cocyclesSplit_and_isMatchingPair_of_congruence`: at a principal congruence level over a
   profinite ring with tame action, the cocycles split and the indicator functions of the level form
   a matching pair.
-* `New.IsStepUnramifiedAt`: `w` is unramified in `E'`, and `μ ∘ Nm` kills the local units above `w`.
-* `New.exists_isTameAtLevel_intAdeleMap`: `σ ≠ 1` is tame (`New.IsTameAtLevel`) on the integral
+* `Selmer.IsStepUnramifiedAt`: `w` is unramified in `E'`, and `μ ∘ Nm` kills the local units above `w`.
+* `Selmer.exists_isTameAtLevel_intAdeleMap`: `σ ≠ 1` is tame (`NumberFields.IsTameAtLevel`) on the integral
   adeles of `E'` at every `σ`-fixed level that vanishes at the totally ramified places dividing a
   fixed integer `C`.
-* `New.exists_isBaseChangeLevel`: below any open subgroup `H` over `E` there are local levels over
+* `Selmer.exists_isBaseChangeLevel`: below any open subgroup `H` over `E` there are local levels over
   `E'` whose groups above any set of places are `σ`-stable, have split cocycles, and carry matching
   indicator functions.
 
 Notions from other files:
-* `New.IsTameAtLevel`: the conditions on a ring endomorphism `τ` with `τ ^ p = 1` and a level `m`
+* `NumberFields.IsTameAtLevel`: the conditions on a ring endomorphism `τ` with `τ ^ p = 1` and a level `m`
   under which descent works.
-* `New.CocyclesSplit`: every `s` in `K` of twisted norm `1` under `τ` is a coboundary `t * (τ t)⁻¹`
+* `Selmer.CocyclesSplit`: every `s` in `K` of twisted norm `1` under `τ` is a coboundary `t * (τ t)⁻¹`
   on the support of `u`, for some `t ∈ K` that is `1` off it.
-* `New.IsMatchingPair`: a function `f` and a twisted function `φ` match, one characteristic
-  polynomial at a time, through a polynomial root (`New.IsNormRoot`).
-* `New.localLevel`: the elements of `New.Gf E n` whose component at each place of a set `S` lies in
+* `Selmer.IsMatchingPair`: a function `f` and a twisted function `φ` match, one characteristic
+  polynomial at a time, through a polynomial root (`Selmer.IsNormRoot`).
+* `UnitaryGroups.localLevel`: the elements of `UnitaryGroups.Gf E n` whose component at each place of a set `S` lies in
   a given local group, by default `GL_n` of the local integers, with no condition outside `S`.
 
 ## Relation to the literature
@@ -43,19 +43,21 @@ Known; see `GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfe
 /-!
 ## Matching pairs at a congruence level over a profinite ring
 
-The main lemma, `New.cocyclesSplit_and_isMatchingPair_of_congruence`, is the local input to the
+The main lemma, `Selmer.cocyclesSplit_and_isMatchingPair_of_congruence`, is the local input to the
 comparison of trace formulas in base change at places with a principal congruence level.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 section UnitPairs
 
-open Matrix Polynomial New U Set
+open Matrix Polynomial U Set
 
 /-- If `ι Y = v • (g - 1)` with `ι` injective, `ι` carries `τ` to `σ`, and `σ` fixes `v` and the
 characteristic polynomial of `g`, then `τ` fixes the characteristic polynomial of `Y`. -/
-lemma New.charpoly_map_eq_self_of_smul_sub_one {O R n : Type} [CommRing O] [CommRing R] [Fintype n]
+lemma Selmer.charpoly_map_eq_self_of_smul_sub_one {O R n : Type} [CommRing O] [CommRing R] [Fintype n]
     [DecidableEq n] {ι : O →+* R} (h_inj : (⇑ι).Injective) {τ : O →+* O} {σ : R →+* R}
     (hιτ : ∀ x : O, ι (τ x) = σ (ι x)) {v : R} (hσv : σ v = v) {Y : Matrix n n O} {g : Matrix n n R}
     (hY : Y.map ι = v • (g - 1)) (hg : g.charpoly.map σ = g.charpoly) :
@@ -73,7 +75,7 @@ lemma New.charpoly_map_eq_self_of_smul_sub_one {O R n : Type} [CommRing O] [Comm
 /-- Let `O` be integrally closed in `R`, and let `-C` be a matrix over `R` killed by a monic
 polynomial over `O`. If `M ∣ m` in `O`, then `det (1 + m • C)` is the image of an element of `O`
 that is `1` modulo `M`. -/
-lemma New.exists_det_one_add_smul_eq {O R k : Type} [CommRing O] [CommRing R] [Algebra O R]
+lemma Selmer.exists_det_one_add_smul_eq {O R k : Type} [CommRing O] [CommRing R] [Algebra O R]
     [Fintype k] [DecidableEq k] (h_closed : IsIntegrallyClosedIn O R) {C : Matrix k k R} {F : O[X]}
     (hF : F.Monic) (hC : aeval (-C) (F.map (algebraMap O R)) = 0) {m M : O} (hM : M ∣ m) :
     ∃ w : O, (1 + m • C).det = 1 + algebraMap O R (M * w) := by
@@ -92,7 +94,7 @@ lemma New.exists_det_one_add_smul_eq {O R k : Type} [CommRing O] [CommRing R] [A
 
 /-- Let `ι Y = v • (g - 1)`. For a polynomial `r` over `O`, the characteristic polynomial of `r Y`
 at `r (v • (B - 1))` is a multiple of the characteristic polynomial of `g` at `B`. -/
-lemma New.aeval_charpoly_dvd_of_smul_sub_one {O R n k : Type} [CommRing O] [CommRing R] [Fintype n]
+lemma Selmer.aeval_charpoly_dvd_of_smul_sub_one {O R n k : Type} [CommRing O] [CommRing R] [Fintype n]
     [DecidableEq n] [Fintype k] [DecidableEq k] {ι : O →+* R} {v : R} {Y : Matrix n n O}
     {g : Matrix n n R} (hY : Y.map ι = v • (g - 1)) (B : Matrix k k R) (r : O[X]) :
     aeval B g.charpoly ∣ aeval (aeval (v • (B - 1)) (r.map ι)) ((aeval Y r).charpoly.map ι) := by
@@ -103,7 +105,7 @@ lemma New.aeval_charpoly_dvd_of_smul_sub_one {O R n k : Type} [CommRing O] [Comm
 
 /-- For a unitary `γ`, a hermitian `v` and `a` with `a * v * v = v`, the matrix `B = v • (γ - 1)`
 satisfies `star B * (1 + a • B) = -B`. -/
-lemma New.star_smul_sub_one_mul_one_add_smul_eq_neg {R n : Type} [CommRing R] [StarRing R]
+lemma Selmer.star_smul_sub_one_mul_one_add_smul_eq_neg {R n : Type} [CommRing R] [StarRing R]
     [Fintype n] [DecidableEq n] {a v : R} (hav : a * v * v = v) (hv_star : star v = v)
     (γ : U (1 : Matrix n n R)) :
     star (v • (γ.val.val - 1)) * (1 + a • v • (γ.val.val - 1)) = -(v • (γ.val.val - 1)) := by
@@ -112,7 +114,7 @@ lemma New.star_smul_sub_one_mul_one_add_smul_eq_neg {R n : Type} [CommRing R] [S
   simp [← inv_val_eq_conjTranspose, smul_smul, mul_add, mul_sub, sub_mul, star]
   match_scalars <;> grind
 
-/-- The two support conditions of `New.IsMatchingPair` for the indicator functions of a subgroup
+/-- The two support conditions of `Selmer.IsMatchingPair` for the indicator functions of a subgroup
 `L` of `G`. Let `Nm : G → G` map `L` into itself, and let `γ ∈ L` imply `a ∈ L`. Then the
 indicator of `L` takes the same value at `j x` and at `a` whenever `j x = γ = Nm a`, and
 `a⁻¹ * δ ∈ L` whenever `Nm δ = γ` and `δ` lies in the support of the indicator of `L`. -/
@@ -130,7 +132,7 @@ lemma indicator_comp_eq_and_inv_mul_mem_of_mem_imp_mem {G A : Type*} [Group G] {
     have hδ_mem : δ ∈ L := by simpa using hδ_supp
     exact mul_mem (inv_mem (ha_mem (h_norm_mem hδ_mem))) hδ_mem
 
-/-- Roots for one matrix in `New.cocyclesSplit_and_isMatchingPair_of_congruence`
+/-- Roots for one matrix in `Selmer.cocyclesSplit_and_isMatchingPair_of_congruence`
 (`ι = algebraMap O R`). Let `O` be profinite and integrally closed in `R`. Let `τ` commute with
 `star`, be tame at levels `0` and `m = star m`, fix a `c` with `c - star c` a unit, and satisfy
 `ι ∘ τ = σ ∘ ι`. Let `v` be `star`- and `σ`-fixed with `ι m * v = ι u` and `ι u * v = v`. If
@@ -139,7 +141,7 @@ there are polynomials `z`, `z'` over `O` with the following property at `B' = v 
 root `B` of that polynomial: `1 + m z'` inverts `1 + m z`, and the twisted norm
 `T = (1 + m z) ⋯ τ^{p-1}(1 + m z)` has `(1 + m • B') * star T = T` if
 `star B' * (1 + m • B') = -B'`. -/
-lemma New.exists_twisted_root_of_smul_sub_one {O R n : Type} [CommRing O] [CommRing R]
+lemma Selmer.exists_twisted_root_of_smul_sub_one {O R n : Type} [CommRing O] [CommRing R]
     [Algebra O R] [StarRing O] {τ : O →+* O} {p : ℕ} {m c u : O} (hO : IsProfiniteRing O)
     (hτ_tame : IsTameAtLevel τ p 0) (hc : τ c = c) (h_unit : IsUnit (c - star c))
     (hm_star : star m = m) (hm_tame : IsTameAtLevel τ p m) (hτ : ∀ x : O, τ (star x) = star (τ x))
@@ -179,12 +181,12 @@ lemma New.exists_twisted_root_of_smul_sub_one {O R n : Type} [CommRing O] [CommR
   simpa only [h_norm hm_tame, tsub_self, pow_zero, one_mul, pow_one] using
     h_split (by simpa only [pow_one, neg_one_mul] using h_rel_B)
 
-/-- Determinants for one matrix in `New.exists_isNormRoot_and_mem_of_mem`, where `ι` is
+/-- Determinants for one matrix in `Selmer.exists_isNormRoot_and_mem_of_mem`, where `ι` is
 `algebraMap O R` and `m = u * M`. Let `O` be integrally closed in `R`, let `ι Y = v • (g - 1)`, let
 `B` be a root of the characteristic polynomial of `g`, and let `(1 + m z') (1 + m z)` be `1` at
 `B' = v • (B - 1)`. Then `det ((1 + m z) (B'))` is `1 + ι (M * w)` for some `w` over `O`, with
 inverse `1 + ι (M * w')` for some `w'` over `O`. -/
-lemma New.exists_det_one_add_smul_aeval_eq_of_smul_sub_one {O R n k : Type} [CommRing O]
+lemma Selmer.exists_det_one_add_smul_aeval_eq_of_smul_sub_one {O R n k : Type} [CommRing O]
     [CommRing R] [Algebra O R] [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k]
     (h_closed : IsIntegrallyClosedIn O R) {u M m : O} (hm_eq : u * M = m) {v : R}
     {Y : Matrix n n O} {g : Matrix n n R} (hY : Matrix.map Y (algebraMap O R) = v • (g - 1))
@@ -209,13 +211,13 @@ lemma New.exists_det_one_add_smul_aeval_eq_of_smul_sub_one {O R n k : Type} [Com
   exact ⟨w, w', mul_eq_one_symm h_inv, hw⟩
 
 /-- The root for one characteristic polynomial in
-`New.cocyclesSplit_and_isMatchingPair_of_congruence`, in its setting, with `u` and `v` `star`-fixed,
+`Selmer.cocyclesSplit_and_isMatchingPair_of_congruence`, in its setting, with `u` and `v` `star`-fixed,
 `σ v = v` and `u * m = m`. Suppose `Y s` over `O` has `ι (Y s) = v • (s - 1)` for each `s ∈ L`, and
 one `g ∈ L` has `1 + m • Y g` a unit and a `σ`-fixed characteristic polynomial `P`. Then some root
-`z` for `P` (`New.IsNormRoot`; among its conditions, its value at each matrix root `B` of `P` has
+`z` for `P` (`Selmer.IsNormRoot`; among its conditions, its value at each matrix root `B` of `P` has
 determinant in `D`) has `γ ∈ L → a ∈ L` for unitary `γ` of characteristic polynomial `P` and
 `a * (u • z)(γ)ᴴ = (u • z)(γ)`. -/
-lemma New.exists_isNormRoot_and_mem_of_mem {O R n : Type} [CommRing O] [CommRing R] [Algebra O R]
+lemma Selmer.exists_isNormRoot_and_mem_of_mem {O R n : Type} [CommRing O] [CommRing R] [Algebra O R]
     [StarRing O] {τ : O →+* O} {p : ℕ} {m c : O} (u : O) (hO : IsProfiniteRing O)
     (hτ_tame : IsTameAtLevel τ p 0) (hc : τ c = c) (h_unit : IsUnit (c - star c))
     (hm_star : star m = m) (hm_tame : IsTameAtLevel τ p m) (hτ : ∀ x : O, τ (star x) = star (τ x))
@@ -295,9 +297,9 @@ the levels `0` and `m = u * M` (`star m = m`), commute with `star`, and fix some
 `mapEnd hσ` applies `σ` to each entry of a unitary matrix. Let `L` be the `σ`-stable group of
 unitary `g` over `R` with `v • (g - 1)` over `O`, where `m * v = u` and `u * v = v`. Then (a) the
 cocycles in `L` split on the support of `u`, and (b) for any map `j : A → U 1`, the indicator of `L`
-and its pull-back along `j` form a matching pair (`New.IsMatchingPair`) for every `D` that holds the
+and its pull-back along `j` form a matching pair (`Selmer.IsMatchingPair`) for every `D` that holds the
 units `1 + ι (M * y)`. -/
-lemma New.cocyclesSplit_and_isMatchingPair_of_congruence {O R n : Type} [CommRing O] [CommRing R]
+lemma Selmer.cocyclesSplit_and_isMatchingPair_of_congruence {O R n : Type} [CommRing O] [CommRing R]
     [Algebra O R] [StarRing O] {τ : O →+* O} {p : ℕ} {m c : O} (u : O) (hO : IsProfiniteRing O)
     (hτ_tame : IsTameAtLevel τ p 0) (hc : τ c = c) (h_unit : IsUnit (c - star c))
     (hm_star : star m = m) (hm_tame : IsTameAtLevel τ p m) (hτ : ∀ x : O, τ (star x) = star (τ x))
@@ -320,7 +322,7 @@ lemma New.cocyclesSplit_and_isMatchingPair_of_congruence {O R n : Type} [CommRin
   -- An element `s ∈ L` has `v • (s - 1) = ι Y` with `Y` over `O`, and `1 + m • Y` is a unitary
   -- matrix over `O` that lifts the `u`-part `cutAt s` of `s`. Both claims are transported from `O`:
   -- the first is Hilbert 90 at level `m`, the second uses the root that
-  -- `New.exists_isNormRoot_and_mem_of_mem` gives.
+  -- `Selmer.exists_isNormRoot_and_mem_of_mem` gives.
   set ι : O →+* R := algebraMap O R
   have hι : ∀ x : O, ι (star x) = star (ι x) := algebraMap_star_comm
   have h_inj : (⇑ι).Injective := h_closed.algebraMap_injective
@@ -393,17 +395,17 @@ end UnitPairs
 /-!
 ## Unramified places of a step and levels with matching unit pairs
 
-`New.placesAbove E' S` is the set of places above `S` and its conjugates, `New.idem A` the adele
-that is `1` at the places of `A` and `0` elsewhere, `New.kerCompNorm E' μ` the kernel of `μ ∘ Nm`,
-`New.baseChangeGf` the inclusion of the unitary groups, `New.galoisGf σ` the Galois action, and
-`New.IsMatchingPairAbove` the matching condition `New.IsMatchingPair` above `S`.
+`Selmer.placesAbove E' S` is the set of places above `S` and its conjugates, `NumberFields.idem A` the adele
+that is `1` at the places of `A` and `0` elsewhere, `Selmer.kerCompNorm E' μ` the kernel of `μ ∘ Nm`,
+`Selmer.baseChangeGf` the inclusion of the unitary groups, `UnitaryGroups.galoisGf σ` the Galois action, and
+`Selmer.IsMatchingPairAbove` the matching condition `Selmer.IsMatchingPair` above `S`.
 -/
 
 section BaseChangeLevel
 
 open NumberField Matrix Set Valued Module Ideal Subtype
 
-namespace New
+namespace Selmer
 
 variable {E E' n : Type} [Field E] [CMType E] [Field E'] [Algebra E E']
 
@@ -461,9 +463,9 @@ structure IsBaseChangeLevel (H : Subgroup (Gf E n))
   eq_localIntGL (w : FinPlace E) (hw : IsStepUnramifiedAt E' μ w) (hH : maxCompactAt n w ≤ H)
     (u : FinPlace E') (hu : u ∈ placesAbove E' {w}) : K u = localIntGL n u
 
-end New
+end Selmer
 
-namespace New
+namespace Selmer
 
 variable {E E' n : Type} [Field E] [CMType E] [Field E'] [CMType E'] [Algebra E E']
   [Fintype n] [DecidableEq n] {σ : Gal(E'/E)} (hσ : σ ≠ 1)
@@ -910,6 +912,6 @@ lemma exists_isBaseChangeLevel {H : Subgroup (Gf E n)} (hH : H.IsOpen) :
   have huA : u ∈ A := hu.imp (fun h ↦ hw_good h) fun h ↦ hw_good h
   exact congruenceLevel_adeleOneOn_eq_localIntGL_of_mem _ huA
 
-end New
+end Selmer
 
 end BaseChangeLevel

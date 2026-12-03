@@ -48,6 +48,8 @@ public import New.YoungDiagram.Grids.Parameters
 Level moduli and tameness conditions for the twist characters.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

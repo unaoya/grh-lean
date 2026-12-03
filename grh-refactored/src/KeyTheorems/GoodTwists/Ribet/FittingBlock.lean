@@ -15,14 +15,16 @@ determinants.
 Source: new. Trace ideals and common Ribet elements for the families of this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 section RibetFirstOrder
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open IsDiscreteValuationRing Matrix Module Submodule Polynomial MonoidAlgebra Finset Sum
   CompleteLattice

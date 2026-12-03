@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Base
 
 /-! # Group objects and affine schemes over a base -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory AlgebraicGeometry Spec Over MorphismProperty AddMonObj
 
@@ -22,11 +24,11 @@ lemma exists_isPullback_SpecMap {X Y : Scheme} (f : X ⟶ Y) [IsAffineHom.{0} f]
     e.hom ≫ Limits.pullback.fst f i, ?_⟩
   exact .of_iso_pullback ⟨by simp [Limits.pullback.condition]⟩ e rfl (Spec.map_preimage _).symm
 
-end New.Variety
+end Existence.Variety
 
 noncomputable section
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Adjunction
   CommRingCat Over Equiv Obj AddMonObj AddGrpObj Functor
@@ -55,11 +57,11 @@ abbrev specOver (R B : Type) [CommRing.{0} R] [CommRing B] [Algebra R B] :
     Over (Spec (CommRingCat.of R)) :=
   Over.mk (Spec.map (ofHom (algebraMap R B)))
 
-end New
+end Existence
 
 end
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Adjunction
   CommRingCat Over Equiv Obj AddMonObj AddGrpObj Functor
@@ -75,9 +77,9 @@ attribute [instance] Hom.addCommGroup
 
 export AddMonObj (comp_add add_comp comp_nsmul nsmul_comp comp_zero)
 
-end New
+end Existence
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory AlgebraicGeometry
 
@@ -96,4 +98,4 @@ structure IsGaloisCovering {Δ : FiniteGrp.{0}} (a : Δ →* CategoryTheory.End 
   torsor (k : Type*) [Field k] [CharZero k] (x y : Spec (CommRingCat.of k) ⟶ W.left) :
       x ≫ c.1 = y ≫ c.1 → ∃! g : Δ, x ≫ (a g).asHom.1 = y
 
-end New.Variety
+end Existence.Variety

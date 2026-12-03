@@ -5,9 +5,12 @@ public import New.LowerBound.RegularFamily.SelmerHypothesesData
 
 /-! # Orders and cardinalities at the two admissible level primes -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 open Matrix Finset Topology NeZero Data FinPlace

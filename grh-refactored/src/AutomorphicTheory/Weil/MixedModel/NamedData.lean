@@ -7,34 +7,34 @@ public import AutomorphicTheory.Weil.Construction.ProductsAndTransport
 
 Let S be a set of finite places disjoint from its conjugate S̄. A Schwartz–Bruhat function Ψ above S
 names an operator `V.schrodingerOp S Ψ` on 𝒮(V). The box function names the projection P^S =
-`New.Space.projOn` S. Its translates name Heisenberg translates ϱ(αy₊) P^S of it, with α the finite
-idele of `New.WeilData`. Naming is compatible with products of data. For general g, Ψ is composed
+`UnitaryGroups.Space.projOn` S. Its translates name Heisenberg translates ϱ(αy₊) P^S of it, with α the finite
+idele of `Weil.WeilData`. Naming is compatible with products of data. For general g, Ψ is composed
 with g_f⁻¹ and the vector also changes.
 
 ## Main definitions and results
 
-* `New.Space.schrodingerOp`: sends ∑ c_y (translate of the indicator by y) to the operator ∑ c_y
-  ϱ(αy₊) P^S, with y₊ the part of y above S ∪ S̄ and P^S = `New.Space.projOn` S.
-* `New.Space.rho_schrodingerOp`: naming is equivariant for the Heisenberg operators of the parts of
+* `UnitaryGroups.Space.schrodingerOp`: sends ∑ c_y (translate of the indicator by y) to the operator ∑ c_y
+  ϱ(αy₊) P^S, with y₊ the part of y above S ∪ S̄ and P^S = `UnitaryGroups.Space.projOn` S.
+* `UnitaryGroups.Space.rho_schrodingerOp`: naming is equivariant for the Heisenberg operators of the parts of
   vectors above S ∪ S̄.
-* `New.Space.dataInner_schrodingerOp`: the inner product of two named vectors factors.
-* `New.Space.schrodingerOp_union`: for disjoint `S`, `T` with `S ∪ T` disjoint from its conjugate, a
+* `UnitaryGroups.Space.dataInner_schrodingerOp`: the inner product of two named vectors factors.
+* `UnitaryGroups.Space.schrodingerOp_union`: for disjoint `S`, `T` with `S ∪ T` disjoint from its conjugate, a
   product of functions names the composite.
-* `New.Space.omega_schrodingerOp`: for any `g`, `ω g (schrodingerOp Ψ f) = schrodingerOp (Ψ ∘ g_f⁻¹)
+* `UnitaryGroups.Space.omega_schrodingerOp`: for any `g`, `ω g (schrodingerOp Ψ f) = schrodingerOp (Ψ ∘ g_f⁻¹)
   u`, where `u` is `ω g` applied to the name of the box function composed with `g_f`, and `u` is
   fixed by `V.projOn S`.
-* `New.Space.omega_schrodingerOp_of_mem_supportedOn`: `g` supported on `S ∪ S̄` acts by
-  `Ψ ↦ Ψ ∘ g⁻¹`, times the conjugate of `New.chiAdelic` at the `S`-part of `det g`.
+* `UnitaryGroups.Space.omega_schrodingerOp_of_mem_supportedOn`: `g` supported on `S ∪ S̄` acts by
+  `Ψ ↦ Ψ ∘ g⁻¹`, times the conjugate of `Weil.chiAdelic` at the `S`-part of `det g`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with
   xᴴJx equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.Space.ϱ`: the Heisenberg operator of an adelic vector `y` on `𝒮 V`.
-* `New.Space.projOn`: the operator P^S on 𝒮(V), the mean over y in Ô^n of the finite Heisenberg
-  operators `New.Space.finHeisenbergOp` at the part of y above S ∪ S̄ (`S.conjClosure`).
-* `New.localInner`: the integral of conj(Ψ) Ψ′ over the finite adelic vectors integral off S,
+* `UnitaryGroups.Space.ϱ`: the Heisenberg operator of an adelic vector `y` on `𝒮 V`.
+* `UnitaryGroups.Space.projOn`: the operator P^S on 𝒮(V), the mean over y in Ô^n of the finite Heisenberg
+  operators `UnitaryGroups.Space.finHeisenbergOp` at the part of y above S ∪ S̄ (`S.conjClosure`).
+* `Weil.localInner`: the integral of conj(Ψ) Ψ′ over the finite adelic vectors integral off S,
   normalised so that Ô^n has mass one.
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄.
@@ -44,6 +44,11 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
@@ -52,15 +57,18 @@ noncomputable section
 ## Naming vectors by Schwartz–Bruhat functions at split places
 
 Transfer from the Schrödinger model at a set S of finite places to the space 𝒮(V) of the Weil
-representation. The Heisenberg group acts on functions above S by `New.schrodingerAct`. For S
-disjoint from its conjugate, a Schwartz–Bruhat function above S (`New.IsSchwartzBruhat`) is a
-combination of translates of the indicator `New.boxIndicator` of the vectors integral on S.
+representation. The Heisenberg group acts on functions above S by `Weil.schrodingerAct`. For S
+disjoint from its conjugate, a Schwartz–Bruhat function above S (`Weil.IsSchwartzBruhat`) is a
+combination of translates of the indicator `Weil.boxIndicator` of the vectors integral on S.
 
-`New.idem` S is the idempotent of S in the finite adeles. `New.finVec` y is the adelic vector with
+`NumberFields.idem` S is the idempotent of S in the finite adeles. `Weil.finVec` y is the adelic vector with
 finite part αy and zero real part.
 -/
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open NumberField MeasureTheory stdLattice Finset Complex AddChar Matrix IsSchwartzBruhat
 
@@ -84,7 +92,7 @@ def schrodingerOpFromRangeSection (S : Set (FinPlace E))
     sectionMap retraction
 
 /-- The linear map Ψ ↦ Ψ⊗ from functions on finite adelic vectors to operators on 𝒮(V):
-`New.Space.heisenbergCombination` of chosen coefficients c, with `New.schrodingerCombination` c = Ψ
+`UnitaryGroups.Space.heisenbergCombination` of chosen coefficients c, with `Weil.schrodingerCombination` c = Ψ
 when such exist. -/
 def schrodingerOp (S : Set (FinPlace E)) : ((n → 𝔸f E) → ℂ) →ₗ[ℂ] 𝒮 V →L[ℂ] 𝒮 V :=
   V.heisenbergCombination S ∘ₗ (exists_generalized_inverse (schrodingerCombination S)).choose
@@ -113,8 +121,8 @@ lemma commute_schrodingerOp {A : 𝒮 V →L[ℂ] 𝒮 V}
   ext f : 1
   simp [schrodingerOp, heisenbergCombination, Finsupp.sum, h_shift, h_proj]
 
-/-- For v in the Fock space and f in 𝒮(V), v⊗(Ψ⊗f) = Ψ⊗(v⊗f): the operators `New.Space.integrated` v
-and `New.Space.schrodingerOp` S Ψ commute. -/
+/-- For v in the Fock space and f in 𝒮(V), v⊗(Ψ⊗f) = Ψ⊗(v⊗f): the operators `UnitaryGroups.Space.integrated` v
+and `UnitaryGroups.Space.schrodingerOp` S Ψ commute. -/
 lemma integrated_schrodingerOp (v : Heisenberg.IsVacuum.Model (Fock.realHeisenberg (realSigns E s)))
     (f : 𝒮 V) :
     V.integrated v (V.schrodingerOp S Ψ f) = V.schrodingerOp S Ψ (V.integrated v f) := by
@@ -123,7 +131,7 @@ lemma integrated_schrodingerOp (v : Heisenberg.IsVacuum.Model (Fock.realHeisenbe
     exact (V.rho_integrated v u hy_real).symm
   exact DFunLike.congr_fun h_comm.eq f
 
-/-- Naming ignores the projection P^S = `New.Space.projOn` S: `V.schrodingerOp S Ψ` takes the same
+/-- Naming ignores the projection P^S = `UnitaryGroups.Space.projOn` S: `V.schrodingerOp S Ψ` takes the same
 value at `P^S f` as at `f`. -/
 lemma schrodingerOp_projOn (f : 𝒮 V) :
     V.schrodingerOp S Ψ (V.projOn S f) = V.schrodingerOp S Ψ f := by
@@ -157,7 +165,7 @@ lemma projOn_schrodingerOp_vacElem {T : Set (FinPlace E)} (hT : Disjoint S.conjC
 /-- For g ∈ GL_n(𝔸_f), take `localInner S` (∫ conj(Ψ) Ψ′ over the finite adelic vectors integral off
 S, for the Haar measure giving Ô^n mass one) of the indicator of vectors integral at S against its
 transform x ↦ indicator(g x). This equals `‖Δ_f(g_S)‖⁻²`, where `g_S` (`cutGL`) is `g` above `S` and
-`1` elsewhere. Here `Δ_f` (`New.glMultiplier`) is χ_f(det u) for the chosen u with uÔ^n = Ô^n ∩
+`1` elsewhere. Here `Δ_f` (`Weil.glMultiplier`) is χ_f(det u) for the chosen u with uÔ^n = Ô^n ∩
 g_S⁻¹Ô^n. -/
 lemma localInner_boxIndicator_mulVec (g : GL n (𝔸f E)) :
     localInner S (boxIndicator n S) (fun x : n → 𝔸f E ↦ boxIndicator n S (g.val *ᵥ x)) =
@@ -192,7 +200,7 @@ lemma localInner_boxIndicator_mulVec (g : GL n (𝔸f E)) :
 
 omit [DecidableEq n] in
 /-- Over the vectors x integral off S, the integral of F x = 1(x+m) χ(z*(x+m)_S) c 1(z), with 1 the
-indicator of integrality on S and χ = `New.stdLattice.selfDualAddChar`, is c if z is integral on S ∪
+indicator of integrality on S and χ = `Weil.stdLattice.selfDualAddChar`, is c if z is integral on S ∪
 S̄ and 0 otherwise. The integrand `F` is given by the equation `h`. -/
 lemma fourier_boxIndicator {F : (n → 𝔸f E) → ℂ} (m z : n → 𝔸f E) (c : ℂ)
     (h : ∀ x : n → 𝔸f E,
@@ -225,7 +233,7 @@ include hS
 /-- Let S be disjoint from its conjugate, let c, c′ be finitely supported coefficients indexed by
 finite adelic vectors y, and let f, f′ ∈ 𝒮(V). Set A_c = `V.heisenbergCombination S c`, the operator
 ∑ c_y ϱ(αy₊) P^S on 𝒮(V) with y₊ the part of y above S ∪ S̄, and Ψ_c = `schrodingerCombination S c`,
-the function ∑ c_y (`New.schrodingerAct` S y applied to the indicator of vectors integral on S),
+the function ∑ c_y (`Weil.schrodingerAct` S y applied to the indicator of vectors integral on S),
 where `schrodingerAct S y Φ` is x ↦ `selfDualAddChar E` (½ y*(2x + y)_S) · Φ(x + y). Then
 `dataInner` (the pairing ∫ f̄ f′) gives ⟨A_c f, A_{c′} f′⟩ = `localInner S` Ψ_c Ψ_{c′} · ⟨P^S f, P^S
 f′⟩, where `localInner S` is ∫ conj(Ψ) Ψ′ over the finite adelic vectors integral off S (Ô^n having
@@ -310,7 +318,7 @@ lemma schrodingerOpFromRangeSection_spec
 `schrodingerAct S y` of the indicator `boxIndicator n S` sends `f` to `V.ϱ (finVec y₊)` applied to
 P^S f = `V.projOn S f`, where y₊ = `idem S.conjClosure • y` is the part of `y` at S ∪ S̄.
 Multiplying by `semichar y₊` gives the same rule for `finHeisenbergOp y₊`, with the phase of
-`New.semichar_smul_schrodingerAct` on the left. -/
+`Weil.semichar_smul_schrodingerAct` on the left. -/
 @[local simp]
 lemma schrodingerOp_schrodingerAct_boxIndicator (y : n → 𝔸f E) (f : 𝒮 V) :
     V.schrodingerOp S (schrodingerAct S y (boxIndicator n S)) f =
@@ -318,7 +326,7 @@ lemma schrodingerOp_schrodingerAct_boxIndicator (y : n → 𝔸f E) (f : 𝒮 V)
   simpa [heisenbergCombination] using V.schrodingerOp_schrodingerCombination hS (.single y 1) f
 
 /-- For a set S of finite places disjoint from its conjugate, the indicator of the vectors
-integral at all places of S names the operator P^S = `New.Space.projOn` S. -/
+integral at all places of S names the operator P^S = `UnitaryGroups.Space.projOn` S. -/
 lemma schrodingerOp_boxIndicator : V.schrodingerOp S (boxIndicator n S) = V.projOn S := by
   simpa [schrodingerAct, ← heisenbergRep_right_rho] using
     funext (V.schrodingerOp_schrodingerAct_boxIndicator hS 0)
@@ -352,16 +360,18 @@ lemma dataInner_schrodingerOp [IsSchwartzBruhat S Ψ] [IsSchwartzBruhat S Ψ'] (
 
 attribute [irreducible] schrodingerOp
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 /-!
 ## Names under changes of coordinates and products of data
 
 Names on the vacuum are transported by a change of coordinates
-(`New.CoordChange.map_schrodingerOp`).
+(`Weil.CoordChange.map_schrodingerOp`).
 -/
 
-namespace New
+namespace Weil
 
 open NumberField Matrix Finset Submodule Space Heisenberg
 
@@ -406,10 +416,11 @@ lemma CoordChange.map_schrodingerOp {σ : ℂ →+* ℂ} [RingHomIsometric σ] (
   simp [hS, hS', h_finEquiv_idem_conj, apply_finVec, ← h_ϱ, Finsupp.sum,
     schrodingerOp_schrodingerAct_boxIndicator]
 
+open UnitaryGroups.Space in
 /-- The projection P^S commutes with products of data: the product `V.boxProd hs` (the product of
 the underlying functions, for a splitting `e : n₁ ⊕ n₂ ≃ n` of the coordinates compatible with the
 signs, `hs`) of the projected vectors of `V₁` and `V₂` is the projection of their product. -/
-lemma Space.boxProd_projOn (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
+lemma _root_.UnitaryGroups.Space.boxProd_projOn (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
     V.boxProd hs (V₁.projOn S f₁) (V₂.projOn S f₂) = V.projOn S (V.boxProd hs f₁ f₂) := by
   classical
   -- The coefficient function of a product is the product of the coefficient functions, and
@@ -421,28 +432,31 @@ lemma Space.boxProd_projOn (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
   -- of the part `x ∘ e ∘ .inl` at `a`; these agree only by unfolding)
   simpa [projOn_val, reindex_equiv e, ← ite_and, mem_integralBox] using! if_congr and_comm rfl rfl
 
+open UnitaryGroups.Space in
 /-- For any set `S` of finite places and any function `Ψ`, the operator `V.schrodingerOp S Ψ` maps
 the finite part `V.finitePart` (the span of the finite Heisenberg translates of the vacuum) into
 itself: if `f` lies in `V.finitePart`, so does `V.schrodingerOp S Ψ f`. -/
-lemma Space.schrodingerOp_mem_finitePart_of_mem (S : Set (FinPlace E)) (Ψ : (n → 𝔸f E) → ℂ)
+lemma _root_.UnitaryGroups.Space.schrodingerOp_mem_finitePart_of_mem (S : Set (FinPlace E)) (Ψ : (n → 𝔸f E) → ℂ)
     {f : 𝒮 V} (h : f ∈ V.finitePart) :
     V.schrodingerOp S Ψ f ∈ V.finitePart := by
   simp [schrodingerOp, heisenbergCombination, sum_smul_mem, rho_finVec_mem_finitePart,
     projOn_mem_finitePart h, Finsupp.sum]
 
-/-- `New.Space.schrodingerOp_mem_finitePart_of_mem`, with the membership of `f` in `V.finitePart` as
+open UnitaryGroups.Space in
+/-- `UnitaryGroups.Space.schrodingerOp_mem_finitePart_of_mem`, with the membership of `f` in `V.finitePart` as
 a default argument proved by `simp`. -/
-lemma Space.schrodingerOp_mem_finitePart (S : Set (FinPlace E)) (Ψ : (n → 𝔸f E) → ℂ) {f : 𝒮 V}
+lemma _root_.UnitaryGroups.Space.schrodingerOp_mem_finitePart (S : Set (FinPlace E)) (Ψ : (n → 𝔸f E) → ℂ) {f : 𝒮 V}
     (h : f ∈ V.finitePart := by simp [funext_iff]) :
     V.schrodingerOp S Ψ f ∈ V.finitePart :=
   Space.schrodingerOp_mem_finitePart_of_mem S Ψ h
 
+open UnitaryGroups.Space in
 /-- Let `S` be disjoint from its conjugate, `Ψ`, `Ψ'` Schwartz–Bruhat above `S`, and
 `e : n₁ ⊕ n₂ ≃ n` a splitting of the coordinates compatible with the signs (`hs`); write Ψ⊗ for the
 operator `schrodingerOp S Ψ` and vac for the vacuum `vacElem`. Then `V.boxProd hs` (the product of
 the underlying functions) of Ψ⊗vac in 𝒮(V₁) and Ψ'⊗vac in 𝒮(V₂) equals Θ⊗vac in 𝒮(V). Here
 `Θ x = Ψ x₁ * Ψ' x₂`, with x₁, x₂ the two blocks of coordinates of `x` given by `e`. -/
-lemma Space.boxProd_schrodingerOp {Θ : (n → 𝔸f E) → ℂ} (hS : S.IsConjDisjoint)
+lemma _root_.UnitaryGroups.Space.boxProd_schrodingerOp {Θ : (n → 𝔸f E) → ℂ} (hS : S.IsConjDisjoint)
     [hΨ : IsSchwartzBruhat S Ψ] [hΨ' : IsSchwartzBruhat S Ψ']
     (h : Θ = fun x : n → 𝔸f E ↦ Ψ (x ∘ e ∘ Sum.inl) * Ψ' (x ∘ e ∘ Sum.inr)) :
     V.boxProd hs (V₁.schrodingerOp S Ψ V₁.vacElem) (V₂.schrodingerOp S Ψ' V₂.vacElem) =
@@ -469,11 +483,14 @@ lemma Space.boxProd_schrodingerOp {Θ : (n → 𝔸f E) → ℂ} (hS : S.IsConjD
   simp [h, h_prod, h_join, hS, ← sum_fn, boxProd_rho, sum_mul, mul_sum, -smul_eq_mul, ← Pi.smul_def,
     Finsupp.sum, schrodingerOp_schrodingerAct_boxIndicator]
 
-end New
+end Weil
 
 /-! ## The Weil action on names and names over disjoint sets of places -/
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Matrix Gf stdLattice Finset
 
@@ -615,6 +632,8 @@ lemma omega_schrodingerOp_of_mem_supportedOn {g : Gf E n} (hg : g ∈ supportedO
     rw [← h_mult, mul_smul, ← h_proj_v, ← h_projOn_omega, smul_inv_smul₀ (finMultiplier_ne_zero g)]
   rw [h_omega_name, h_ω_v, map_smul, schrodingerOp_projOn]
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 end

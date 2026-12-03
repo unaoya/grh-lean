@@ -11,6 +11,8 @@ and the level prime. The logarithmically weighted sum of `gain p - g_p` is at mo
 there accounts for the level loss and rounding.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -6,6 +6,8 @@ public import New.JetEstimates.Sharpness.LevelFrame
 
 /-! # The sharpness bound at the admissible level and weights -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPowerSeries ComplexConjugate Real IsUltrametricDist Fintype Nat Finsupp

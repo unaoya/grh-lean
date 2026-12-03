@@ -5,10 +5,10 @@ public import New.LowerBound.ComparisonOperators.SparseThetaSums
 /-!
 ## Integrals of holomorphic discrete series coefficients and isolation
 
-Archimedean estimates on `New.GInf E s`, the product of the groups `U(diag s)` over the `f`
-infinite places. `New.holMinorsPi s k` is the basic function `Min^hol` of weight `k`, a product of
-quotients of principal minors, written `m_k`. For dominant `k` (`New.IsKDominant`) with a large gap
-between the two sign blocks (`New.HasHolGap`) it is a matrix coefficient of a holomorphic discrete
+Archimedean estimates on `UnitaryGroups.GInf E s`, the product of the groups `U(diag s)` over the `f`
+infinite places. `DiscreteSeries.holMinorsPi s k` is the basic function `Min^hol` of weight `k`, a product of
+quotients of principal minors, written `m_k`. For dominant `k` (`DiscreteSeries.IsKDominant`) with a large gap
+between the two sign blocks (`DiscreteSeries.HasHolGap`) it is a matrix coefficient of a holomorphic discrete
 series. Below, `u`, `u'` are two such weights, the entries of `u` at most `5 b` in modulus, and
 `b = D.b`, `n_* = New.Data.nStar D` for admissible data `D`.
 
@@ -18,6 +18,8 @@ series. Below, `u`, `u'` are two such weights, the entries of `u` at most `5 b` 
   `C |h| ^ (6 n_*)` is integrable against `m_u'`, with integral at most `C b ^ n_* ∫ |m_u|²`.
 * `New.Data.integrable_holMinorsPi`: `m_u` is integrable; the bound on its entries is not needed.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -30,6 +32,7 @@ section Isolation
 open MeasureTheory Matrix Norms.L2Operator Finset Fintype AddCircle NumberField
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-- A point of the archimedean unitary group has operator norm at least `1` at every place, so the
 largest of these norms is at least `1`. -/
@@ -46,7 +49,7 @@ open Rows DiscreteSeries
 
 /-- Let `D` be admissible data, with weight `b = D.b` and rank step `t = D.t`; in such data `b` is
 very large against `t`. For natural numbers `n ≤ t` and `L ≤ 10 b + t`, the constant
-`8 (2000 (n + L + 1)⁶) ^ (2 n²) 2 ^ (10 n³)` of `New.integral_tail_le` is at most
+`8 (2000 (n + L + 1)⁶) ^ (2 n²) 2 ^ (10 n³)` of `DiscreteSeries.integral_tail_le` is at most
 `2 ^ (13 t³) b ^ (14 t²)`. -/
 lemma eight_mul_pow_mul_two_pow_le {P : Parameters} (D : Data P) {n L : ℕ} (hn : n ≤ D.t)
     (hL : (L : ℝ) ≤ 2 * (5 * D.b) + D.t) :
@@ -410,10 +413,10 @@ theorem norm_apply_one_le_of_forall_isPeak (h_rank : card n ≤ D.t) (ho : IsPos
     (hu_gap : ∀ τ : D.Φ, HasHolGap s (u τ) D.holomorphicKernelGap)
     (hu'_gap : ∀ τ : D.Φ, HasHolGap s (u' τ) D.holomorphicKernelGap)
     (hu_le : ∀ (τ : D.Φ) (i : n), |(u τ i : ℝ)| ≤ 5 * D.b)
-    {F : New.G D.E s → ℂ} {z : New.G D.E s} {K₀ : GInf D.E s → ℂ} {C δ : ℝ}
+    {F : UnitaryGroups.G D.E s → ℂ} {z : UnitaryGroups.G D.E s} {K₀ : GInf D.E s → ℂ} {C δ : ℝ}
     (hF : Continuous F) (hF_hol : IsAdelicHol o u F) (hz : IsPeak F z)
     (hK₀_le : ∀ h : GInf D.E s, ‖K₀ h‖ ≤ C)
-    (h_orth : ∀ x : New.G D.E s, IsPeak F x → ∃ K : GInf D.E s → ℂ,
+    (h_orth : ∀ x : UnitaryGroups.G D.E s, IsPeak F x → ∃ K : GInf D.E s → ℂ,
       IsHolOfWeight s o (u - u') K ∧
       (∀ h : GInf D.E s, ‖K h - K₀ h‖ ≤ δ * maxOpNorm h ^ (6 * nStar D)) ∧
       ∫ h : GInf D.E s, star (F (x * (h, 1))) * K h * holMinorsPi s u' h = 0) :

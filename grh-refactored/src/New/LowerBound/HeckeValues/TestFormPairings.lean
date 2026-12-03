@@ -31,6 +31,8 @@ public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 # Local pairings with test forms
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -373,9 +375,9 @@ theorem inner_pointForm_kernelForm (hq : q.HasEmptyRow (Fin (2 * mainPair.z - 20
   -- Read the data of the four blocks modulo the same `𝔪`.
   let 𝔪 : Modulus D.E := X.levelModulus 2
   have h_first : 𝔪.ideal ≤ (X.levelModulus 1 false).ideal := by
-    simp [𝔪, New.LevelPlaces.levelModulus, sq, Ideal.mul_le_left.trans]
+    simp [𝔪, AutomorphicForm.LevelPlaces.levelModulus, sq, Ideal.mul_le_left.trans]
   have h_untwisted : 𝔪.ideal ≤ ((D.levelPlaces u).levelModulus 2).ideal := by
-    simp +instances [𝔪, New.LevelPlaces.levelModulus, levelPlaces, X, ↓prod_of_isEmpty,
+    simp +instances [𝔪, AutomorphicForm.LevelPlaces.levelModulus, levelPlaces, X, ↓prod_of_isEmpty,
       Ideal.mul_le_left.trans]
   let Ψ₀ (T : Matrix (Fin 12) Unit 𝔪.ResidueRing) : ℂ :=
     Pi.single (M := fun _ ↦ ℂ) x₀ 1 (T.map (Ideal.Quotient.factor h_first))
@@ -784,7 +786,7 @@ and the empty-row pair lifts in the other three blocks. Local sharpness and the 
 give the bound on its pairing. -/
 theorem mainPairTestCoefficient_spec {j : D.LiftIndex} {mainPair q₂ : D.CriticalPair}
     (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4))
-    (y : Fin 12 × Unit → 𝔸f D.E) (hy : Parameters.intVacuum D.twelveSpace (New.finVec y) ≠ 0) :
+    (y : Fin 12 × Unit → 𝔸f D.E) (hy : Parameters.intVacuum D.twelveSpace (Weil.finVec y) ≠ 0) :
     let c₀ := mainPairTestCoefficient hMainPair hq₂ y
     c₀ ≠ 0 ∧
       (∀ σ : ℂ ≃+* ℂ, ‖σ c₀‖ ≤ exp (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)) ∧

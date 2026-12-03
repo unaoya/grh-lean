@@ -10,11 +10,13 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.SmithAlgorithm
 Hermite and Smith forms control direct summands, generators and divisibility of columns.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open MvPolynomial Matrix IsLocalRing Function Module Finset Fintype Kronecker Pointwise Submodule
 
@@ -273,6 +275,6 @@ lemma exists_finset_card_le_smul_top_le_sup_span [Fintype X] [Fintype I] [Decida
 
 end LinearAlgebra
 
-end New
+end MatrixAlgebra
 
 end

@@ -9,6 +9,8 @@ public import New.Setting.Data
 The local weights collect the positive partner exponents for each prime.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -18,7 +20,7 @@ namespace New.Data
 variable {P : Parameters} (D : Data P) (p : ℕ)
 
 /-- The prime sum s_p(y, σ) = v(π_p) ∑_{e ∈ I_p} (y/p^e − w(u(−p^e) σ))⁺. Here v(π_p) is
-`New.piPrimeValuation` (1/2 if p = d, and 1 otherwise), I_p is `New.positivePartnerExponents` (the
+`ThetaFunction.piPrimeValuation` (1/2 if p = d, and 1 otherwise), I_p is `ThetaFunction.positivePartnerExponents` (the
 odd numbers if p is inert, all e ≥ 1 if p = d, none if p splits), and w is `New.Data.weight` (b on
 the set `New.Data.bPlaces`, a/x₁ elsewhere). The infinite places form the group (ℤ/q₁)^×, with
 q₁ = `New.Data.q₁`; u(ν) = `New.Data.placeOfInt` ν is the place given by the class of ν if ν is

@@ -7,11 +7,13 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosu
 
 /-! # Powers of p in modules and p-power roots of unity -/
 
+open ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 variable {p : ℕ} [ThePrime p]
 
@@ -19,9 +21,9 @@ variable {p : ℕ} [ThePrime p]
 action on the algebraic closure of Q_p. -/
 abbrev cyclotomicGp : Gp p →* ℤ_[p]ˣ := cyclotomicChar (Γ := Gp p) (PadicAlgCl p) p
 
-end New
+end NumberFields
 
-namespace New.Period
+namespace NumberFields.Period
 
 open Module Nat PadicInt LinearMap Function AddSubgroup
 
@@ -33,7 +35,7 @@ abbrev pPowMultiples (m : ℕ) : AddSubgroup T := (lsmul ℤ_[p] T (p ^ m)).rang
 
 /-- The additive homomorphism from ℤ_p/p^m to the multiplicative group of Q̄_p, written additively,
 that sends the class of a to ζ^a, where ζ is the primitive p^m-th root of unity chosen in
-`New.rootPowHom`. -/
+`NumberFields.rootPowHom`. -/
 def zmodPowToUnits (m : ℕ) : QuotSpan (p ^ m : ℤ_[p]) →+ DiscreteUnits (PadicAlgCl p) :=
   (rootPowHom (PadicAlgCl p) (p ^ m)).val.comp
     (Ideal.Quotient.lift (Ideal.span {(p : ℤ_[p]) ^ m}) (toZModPow m)
@@ -66,6 +68,6 @@ lemma nsmul_zmodPowToUnits (x : QuotSpan ((p : ℤ_[p]) ^ m)) : p ^ m • zmodPo
   rw [← map_nsmul, Selmer.nsmul_quot_eq_zero, map_zero]
   exact dvd_rfl
 
-end New.Period
+end NumberFields.Period
 
 end

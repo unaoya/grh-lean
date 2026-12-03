@@ -6,32 +6,32 @@ public import Foundations.Analysis.Adelic.QuotientMeasure.Basic
 /-!
 # Class sums as integrals over Γ\G, orbit unfolding and means over compact subgroups
 
-For subgroups `Γ`, `K` of a topological group `G`, `New.classSum Γ K f` is the sum of
+For subgroups `Γ`, `K` of a topological group `G`, `NumberFields.classSum Γ K f` is the sum of
 `f g / #(Γ ∩ g K g⁻¹)` over representatives `g` of `Γ \ G / K`, where
-`Γ ∩ g K g⁻¹ = New.classAut Γ K g`. The integral over `Γ \ G` with `vol K = 1` is defined from class
-sums as the finite sum `New.classIntegral`, also called the mean (it is an average when `Γ = ⊥` and
-`K` is the whole group). No measure theory is used. The mean `New.classIntegral` is used to average
+`Γ ∩ g K g⁻¹ = NumberFields.classAut Γ K g`. The integral over `Γ \ G` with `vol K = 1` is defined from class
+sums as the finite sum `NumberFields.classIntegral`, also called the mean (it is an average when `Γ = ⊥` and
+`K` is the whole group). No measure theory is used. The mean `NumberFields.classIntegral` is used to average
 smooth representations over compact subgroups.
 
 ## Main definitions and results
 
-* `New.classIntegral`: the class sum at the level `rightStabilizer f ⊓ K`, divided by its index in
+* `NumberFields.classIntegral`: the class sum at the level `rightStabilizer f ⊓ K`, divided by its index in
   `K`.
-* `New.HasFiniteType`: finitely many classes and finite stabilisers, with `K` open and compact.
-* `New.classSum_eq_relIndex_smul`: change of level, by double counting.
-* `New.classIntegral_eq_classSum_mul`, `New.classIntegral_eq_inv_smul_classSum`: for left
+* `NumberFields.HasFiniteType`: finitely many classes and finite stabilisers, with `K` open and compact.
+* `NumberFields.classSum_eq_relIndex_smul`: change of level, by double counting.
+* `NumberFields.classIntegral_eq_classSum_mul`, `NumberFields.classIntegral_eq_inv_smul_classSum`: for left
   Γ-invariant f, the mean can be computed at a smaller open level that fixes f, or one whose
   conjugate by some a lies in K and fixes f (then for the right translate of f by a).
-* `New.classIntegral_sum`: for smooth left Γ-invariant functions, the mean commutes with finite
+* `NumberFields.classIntegral_sum`: for smooth left Γ-invariant functions, the mean commutes with finite
   sums, additive maps and right translation.
-* `New.compactMean ρ H`: the mean over H. It is invariant under H on both sides
-  (`New.apply_compactMean`, `New.compactMean_apply`), projects onto the H-fixed vectors
-  (`New.compactMean_mem_levelSpace`, `New.compactMean_eq_self`), and is self-adjoint for an
-  invariant scalar product (`New.IsUnitary.compactMean_adjoint`).
+* `NumberFields.compactMean ρ H`: the mean over H. It is invariant under H on both sides
+  (`NumberFields.apply_compactMean`, `NumberFields.compactMean_apply`), projects onto the H-fixed vectors
+  (`NumberFields.compactMean_mem_levelSpace`, `NumberFields.compactMean_eq_self`), and is self-adjoint for an
+  invariant scalar product (`NumberFields.IsUnitary.compactMean_adjoint`).
 
 Notions from other files:
 * `Subgroup.FixesLeft`: `Γ.FixesLeft f` says that `f (γ * g) = f g` for all γ in Γ and g in G.
-* `New.levelSpace π K χ`: For a representation π of G, a subgroup K and a character χ of K (by
+* `NumberFields.levelSpace π K χ`: For a representation π of G, a subgroup K and a character χ of K (by
   default trivial), the submodule of vectors v with π(k)v = χ(k)v for all k in K.
 
 ## Relation to the literature
@@ -43,6 +43,11 @@ measure. Source: G. Shimura, Introduction to the Arithmetic Theory of Automorphi
 J. Voight, Lattice methods for algebraic modular forms on classical groups, arXiv 1209.2460.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace NumberFields.HasFiniteType
+end NumberFields.HasFiniteType
+
 @[expose] public section
 
 noncomputable section
@@ -51,7 +56,7 @@ section ClassMean
 
 open Pointwise DoubleCoset Finset SetLike Function MulAut Subgroup IsTopologicalGroup
 
-namespace New
+namespace NumberFields
 
 section Definitions
 
@@ -90,9 +95,9 @@ class HasFiniteType : Prop where
   /-- `K` is compact. -/
   isCompact : IsCompact (K : Set G)
 
--- `open New.HasFiniteType` turns the two finiteness fields into instances and gives every finite
+-- `open NumberFields.HasFiniteType` turns the two finiteness fields into instances and gives every finite
 -- type a `Fintype` instance.
-scoped[New.HasFiniteType] attribute [instance] HasFiniteType.finite_classes HasFiniteType.finite_aut
+scoped[NumberFields.HasFiniteType] attribute [instance] HasFiniteType.finite_classes HasFiniteType.finite_aut
   Fintype.ofFinite
 
 open HasFiniteType
@@ -406,7 +411,7 @@ lemma classIntegral_sum [H : HasFiniteType Γ K] {ι : Type*} {F : G → W'} (s 
   rw [classIntegral_eq_classSum_mul (hf_left i) (a i) (h_conj i hi) inf_le_left, map_rat_smul,
     map_classSum]
 
-end New
+end NumberFields
 
 end ClassMean
 
@@ -416,7 +421,7 @@ section Linearity
 
 open Finset MulAut Subgroup IsTopologicalGroup
 
-namespace New
+namespace NumberFields
 
 variable {G W W' : Type*} [Group G] {Γ K : Subgroup G} [AddCommGroup W] [Module ℚ W]
   [AddCommGroup W'] [Module ℚ W'] {f : G → W} [TopologicalSpace G] [IsTopologicalGroup G]
@@ -455,21 +460,21 @@ def smoothFunctions : Subrepresentation (rightRegular R G W) where
       (hf.preimage (continuous_conj _))
     simpa [mul_assoc] using hk (g * a)
 
-end New
+end NumberFields
 
 end Linearity
 
 /-!
 ## Unfolding class sums along an orbit
 
-`New.classSum_card_orbit`: under `New.HasFiniteType`, if `G` acts on a set and `H` is the stabiliser
+`NumberFields.classSum_card_orbit`: under `NumberFields.HasFiniteType`, if `G` acts on a set and `H` is the stabiliser
 of a point `e`, the class sum of the number of points of `Γ e ∩ g K e` is the class sum of `1` for
 the preimages of `Γ` and `K` in `H`.
 -/
 
 section OrbitClassSum
 
-open MulAction DoubleCoset Function Finset New.HasFiniteType
+open MulAction DoubleCoset Function Finset NumberFields.HasFiniteType
 
 open Classical in
 /-- Let `ι` embed `H` with image the stabiliser of `e`, let `Δ`, `L` be the preimages of `Γ`, `K`,
@@ -477,7 +482,7 @@ with `(Δ, L)` of finite type (finitely many classes, finite stabilisers, `L` co
 `ι h = a⁻¹ g k` with `a ∈ Γ`, `k ∈ K`. Among the `γ ∈ Γ` with `g⁻¹ γ (ι d) ∈ K`, those with
 `γ • e = a • e` are as many as the elements of `Δ ∩ h L h⁻¹` if `Δ h L = Δ d L`, and there are none
 otherwise. -/
-lemma New.card_filter_smul_eq_ite_card_classAut {G H X : Type*} [Group G] [Group H] [MulAction G X]
+lemma NumberFields.card_filter_smul_eq_ite_card_classAut {G H X : Type*} [Group G] [Group H] [MulAction G X]
     [TopologicalSpace H] {Γ K : Subgroup G} {Δ L : Subgroup H} [HasFiniteType Δ L] {e : X}
     {ι : H →* G} (hι : Injective ι) (he : stabilizer G e = ι.range) (hΔ : Δ = Γ.comap ι)
     (hL : L = K.comap ι) {g a k : G} {h d : H} (ha : a ∈ Γ) (hk : k ∈ K) (hh : ι h = a⁻¹ * g * k)
@@ -506,7 +511,7 @@ lemma New.card_filter_smul_eq_ite_card_classAut {G H X : Type*} [Group G] [Group
 open Classical in
 /-- The class sum of the function that is `#(Γ ∩ g K g⁻¹)` on the double coset `Γ g₀ K` and `0`
 elsewhere is `1`: only the class of `g₀` contributes, and its weight cancels. -/
-lemma New.classSum_ite_card_classAut {G : Type*} [Group G] [TopologicalSpace G] {Γ K : Subgroup G}
+lemma NumberFields.classSum_ite_card_classAut {G : Type*} [Group G] [TopologicalSpace G] {Γ K : Subgroup G}
     [HasFiniteType Γ K] (g₀ : G) :
     classSum Γ K (fun g : G ↦ ((if DoubleCoset.mk Γ K g = DoubleCoset.mk Γ K g₀ then
       Nat.card (classAut Γ K g) else 0 : ℕ) : ℝ)) = 1 := by
@@ -520,7 +525,7 @@ with `(Δ, L)` of finite type (finitely many classes, finite stabilisers, `L` co
 `S = Γ e ∩ g K e`. Let `T h` be the set of `γ ∈ Γ` with `g⁻¹ γ (ι h) ∈ K`. Then the indicator of
 `S` is the sum, over the classes `d` of `(Δ, L)` and the `γ ∈ T d`, of point masses
 `1 / #(Δ ∩ d L d⁻¹)` at `γ • e`. -/
-lemma New.indicator_orbit_eq_sum {G H X : Type*} [Group G] [Group H] [MulAction G X]
+lemma NumberFields.indicator_orbit_eq_sum {G H X : Type*} [Group G] [Group H] [MulAction G X]
     [TopologicalSpace H] {Γ K : Subgroup G} {Δ L : Subgroup H} [HasFiniteType Δ L] {e : X}
     {ι : H →* G} (hι : Injective ι) (he : stabilizer G e = ι.range) (hΔ : Δ = Γ.comap ι)
     (hL : L = K.comap ι) {g : G} {S : Set X}
@@ -556,7 +561,7 @@ preimages of `Γ`, `K`; both pairs have finite type (finitely many classes, fini
 compact open levels). Then the class sum for `(Γ, K)` of the number of points of `Γ e ∩ g K e`,
 that is `∑ #(Γ e ∩ g K e) / #(Γ ∩ g K g⁻¹)` over `Γ \ G / K`, is the class sum of `1` for
 `(Δ, L)`. -/
-lemma New.classSum_card_orbit (G H : Type*) {X : Type*} [Group G] [Group H] [MulAction G X]
+lemma NumberFields.classSum_card_orbit (G H : Type*) {X : Type*} [Group G] [Group H] [MulAction G X]
     [TopologicalSpace G] [TopologicalSpace H] {Γ K : Subgroup G} {Δ L : Subgroup H}
     [HasFiniteType Γ K] [HasFiniteType Δ L] (e : X) (ι : H →* G) (hι : Injective ι)
     (he : stabilizer G e = ι.range) (hΔ : Δ = Γ.comap ι) (hL : L = K.comap ι) :
@@ -590,11 +595,11 @@ end OrbitClassSum
 ## Smooth and unitary representations and the mean over a compact subgroup
 
 Averaging a smooth representation over a compact subgroup, without Haar measure: the mean is the
-finite average `New.classIntegral` of a function that is fixed by a subgroup of finite index.
+finite average `NumberFields.classIntegral` of a function that is fixed by a subgroup of finite index.
 
-* `New.map_compactMean_of_const`: a semilinear map that is constant on the `H`-orbit of `x` takes
+* `NumberFields.map_compactMean_of_const`: a semilinear map that is constant on the `H`-orbit of `x` takes
   the same value at the mean of `x`.
-* `New.map_compactMean_of_factor`: the case of `φ ∘ ρ g` with `φ` invariant under a subgroup `K`
+* `NumberFields.map_compactMean_of_factor`: the case of `φ ∘ ρ g` with `φ` invariant under a subgroup `K`
   and `H ⊆ (g⁻¹ K g) · Stab x`.
 -/
 
@@ -602,7 +607,7 @@ section CompactMean
 
 open Subgroup Topology ComplexOrder DoubleCoset Module
 
-namespace New
+namespace NumberFields
 
 section Unitary
 
@@ -746,20 +751,20 @@ lemma IsUnitary.compactMean_adjoint {B : V →ₗ⋆[ℂ] V →ₗ[ℂ] ℂ} (hB
         (map_compactMean_of_const (B (compactMean ρ H x)) h_right).symm
     _ = B x (compactMean ρ H y) := map_compactMean_of_const (B.flip (compactMean ρ H y)) h_left
 
-end New
+end NumberFields
 
 end CompactMean
 
 /-!
 ## Sums over coset representatives
 
-`New.sum_mul_out`: for `H` of finite index in `G` and `f` right `H`-invariant, the sum of `f` over
+`NumberFields.sum_mul_out`: for `H` of finite index in `G` and `f` right `H`-invariant, the sum of `f` over
 the chosen representatives `q.out` of the cosets `q` equals the sum of `f (a * q.out)`.
 -/
 
 /-- A sum over coset representatives of `G ⧸ H` of a right `H`-invariant function does not
 change under left translation. -/
-lemma New.sum_mul_out {G B : Type*} [Group G] [AddCommMonoid B] (H : Subgroup G) [Fintype (G ⧸ H)]
+lemma NumberFields.sum_mul_out {G B : Type*} [Group G] [AddCommMonoid B] (H : Subgroup G) [Fintype (G ⧸ H)]
     (f : G → B) (hf : ∀ᵉ (x : G) (y ∈ H), f (x * y) = f x) (a : G) :
     ∑ q : G ⧸ H, f (a * q.out) = ∑ q : G ⧸ H, f q.out := by
   -- `q ↦ a • q` permutes the cosets, and `(a • q).out = a * q.out * y` for some `y ∈ H`.
@@ -770,11 +775,11 @@ lemma New.sum_mul_out {G B : Type*} [Group G] [AddCommMonoid B] (H : Subgroup G)
 /-!
 ## Commutation, integrality and a bound for class sums
 
-Under `New.HasFiniteType`, the class sum commutes with a second class sum and with multiplication by
+Under `NumberFields.HasFiniteType`, the class sum commutes with a second class sum and with multiplication by
 a constant.
 -/
 
-namespace New
+namespace NumberFields
 
 open HasFiniteType Finset Nat
 
@@ -822,6 +827,6 @@ lemma classSum_le_card_mul_sq {f : G → ℝ} {M : ℝ} (h_sqrt : ∀ g : G, √
     classSum Γ K f ≤ Nat.card (DoubleCosets Γ K) * M ^ 2 :=
   classSum_le_card_mul (sq_nonneg M) fun g ↦ (Real.sqrt_le_iff.1 (h_sqrt g)).2
 
-end New
+end NumberFields
 
 end

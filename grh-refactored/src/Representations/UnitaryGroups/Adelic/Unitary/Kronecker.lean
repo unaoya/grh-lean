@@ -6,18 +6,20 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 /-!
 # The action x ↦ hxg⁻¹ on matrices as a map of unitary groups
 
-`New.U.kroneckerHom` sends `(g, h)` in `U S × U T` to the Kronecker product `h ⊗ₖ g⁻¹ᵀ`, the matrix
-of `x ↦ h x g⁻¹` on matrices indexed by pairs (row, column). Here `New.U J` is the group of
+`MatrixAlgebra.U.kroneckerHom` sends `(g, h)` in `U S × U T` to the Kronecker product `h ⊗ₖ g⁻¹ᵀ`, the matrix
+of `x ↦ h x g⁻¹` on matrices indexed by pairs (row, column). Here `MatrixAlgebra.U J` is the group of
 invertible `g` with `gᴴ J g = J`.
 
-* `New.kroneckerGL`: the Kronecker product of two invertible matrices, as an invertible matrix.
-* `New.U.kroneckerHom`: the homomorphism of unitary groups.
-* `New.map_kronecker`: applying a ring homomorphism entrywise commutes with the Kronecker product.
+* `NumberFields.kroneckerGL`: the Kronecker product of two invertible matrices, as an invertible matrix.
+* `MatrixAlgebra.U.kroneckerHom`: the homomorphism of unitary groups.
+* `UnitaryGroups.map_kronecker`: applying a ring homomorphism entrywise commutes with the Kronecker product.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 -/
+
+open Analysis MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -25,11 +27,11 @@ open Matrix Kronecker
 
 variable {m n R : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-attribute [local simp] New.kroneckerGL
+attribute [local simp] NumberFields.kroneckerGL
 
 /-- For SK = 1 and J = T ⊗ Kᵀ, the homomorphism (g, h) ↦ h ⊗ (g⁻¹)ᵀ from U(S) × U(T) to U(J). -/
 @[simps! apply_coe_val]
-noncomputable def New.U.kroneckerHom [CommRing R] [StarRing R] {S K : Matrix n n R}
+noncomputable def MatrixAlgebra.U.kroneckerHom [CommRing R] [StarRing R] {S K : Matrix n n R}
     {T : Matrix m m R} {J : Matrix (m × n) (m × n) R} (hS : S * K = 1) (h : J = T ⊗ₖ Kᵀ) :
     U S × U T →* U J :=
   MonoidHom.mk'
@@ -45,7 +47,7 @@ noncomputable def New.U.kroneckerHom [CommRing R] [StarRing R] {S K : Matrix n n
 
 /-- Applying a ring homomorphism `f` entrywise commutes with the Kronecker product:
 (A ⊗ B).map f = A.map f ⊗ B.map f. -/
-lemma New.map_kronecker {a b c d R S : Type*} [Ring R] [Ring S] (f : R →+* S) (A : Matrix a b R)
+lemma UnitaryGroups.map_kronecker {a b c d R S : Type*} [Ring R] [Ring S] (f : R →+* S) (A : Matrix a b R)
     (B : Matrix c d R) :
     (A ⊗ₖ B).map f = A.map f ⊗ₖ B.map f := by
   aesop

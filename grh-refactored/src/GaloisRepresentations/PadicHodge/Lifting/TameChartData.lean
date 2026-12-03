@@ -15,9 +15,12 @@ of ramification index `e` exists whenever `e ∣ p ^ f - 1` for a positive `f` p
 Source: new. Tame Kummer charts and their existence, as used in the local bounds of this proof.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 section TameChartStructure
 
@@ -268,4 +271,4 @@ lemma exists_tameChart {p e : ℕ} [hp : ThePrime p] [Γ : GroupOverGp p]
 
 end TameChartExists
 
-end New.Lift
+end PadicHodge.Lift

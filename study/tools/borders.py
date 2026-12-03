@@ -12,7 +12,7 @@
 2. 候補（機械的に拾ったもの。数学の内容は見ていない）
    - 土台の候補：自分の部分の外の、二つ以上の部分から使われ、合流点が組み立て（主不等式の側）まで上がる定理・定義。
    - 置き場所の候補：使う宣言が全部、置いてある部分とは別の一つの部分にあるもの。
-3. データによらない宣言：New の宣言のうち、主張（型）にも中身にも、パラメータ New.Parameters もデータ New.Data も
+3. データによらない宣言：New の宣言のうち、主張（型）にも中身にも、パラメータ CyclotomicTower.Parameters もデータ New.Data も
    （推移的にではなく、直接にも、型の閉包にも）現れないもの。「New にあるが、一般論として書かれている」ものの目安。
 4. フォルダの輪：New のフォルダ（三段目まで。例 New.UpperBound.Objects）の間の、定理への依存のグラフ。
    強連結成分（輪）と、理想の並び（土台 → jet の評価 → 上界 → 下界 → 張る理論 → 数論幾何 → 主不等式）に逆らう辺。
@@ -96,7 +96,7 @@ def main():
         return c.most_common(15)
     mis_pairs = collections.Counter((part(x), to) for _, x, to in misplaced)
     # --- 3. データによらない宣言 ---
-    P_, D_ = g.resolve("New.Parameters"), g.resolve("New.Data")
+    P_, D_ = g.resolve("CyclotomicTower.Parameters"), g.resolve("New.Data")
     dep_on = set()
     # 型か中身が（推移的に）Parameters か Data に届く宣言
     stack = [P_, D_]

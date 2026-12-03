@@ -14,6 +14,8 @@ from its coefficient at the identity. The sum of the two dimensions discarded
 is smaller than the principal-level dimension.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

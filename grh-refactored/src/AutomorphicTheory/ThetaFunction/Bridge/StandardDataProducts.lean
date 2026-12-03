@@ -13,15 +13,15 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.CyclotomicFrame
 /-!
 # Standard data as products of theta functions of the curve
 
-* `New.IsTightFrame.isResolution`: a tight frame of length `b²` gives a resolution of the identity
+* `ThetaFunction.IsTightFrame.isResolution`: a tight frame of length `b²` gives a resolution of the identity
   on `Eⁿ`.
-* `New.CMLattice.twistedTranslateThetaProdQuotient_spec`: a product of translates of `θ` by
+* `ThetaFunction.CMLattice.twistedTranslateThetaProdQuotient_spec`: a product of translates of `θ` by
   `δ`-division points, taken at `δ̄ z`, is a power of a product of copies of `θ` times an integral
   series.
-* `New.Parameters.isVacuumExpansion_of_fourierRepresentatives`: the integral vacuum is an
+* `CyclotomicTower.Parameters.isVacuumExpansion_of_fourierRepresentatives`: the integral vacuum is an
   integral combination of translates of a product of copies of `θ` along a tight frame.
-  `New.Parameters.IsVacuumExpansion` gives the properties of this expansion.
-* `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`: the theta function of standard data of
+  `CyclotomicTower.Parameters.IsVacuumExpansion` gives the properties of this expansion.
+* `CyclotomicTower.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`: the theta function of standard data of
   level `δ ≠ 0`, taken at `δ̄ (√(2π / √d) / Ω₀) z` with `d` and `Ω₀` as below, is the power `δ δ̄`
   of the product of `θ` along a resolution of the identity times an integral series in the
   parameters of these copies.
@@ -59,11 +59,13 @@ Notions from other files:
   `a` times the factor that keeps it a theta function.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open NumberField ComplexConjugate
 
-namespace New
+namespace ThetaFunction
 
 section Frames
 variable {E I n : Type} [DecidableEq n] [Field E] [CMType E]
@@ -142,7 +144,9 @@ lemma CMLattice.twistedTranslateThetaProdQuotient_spec {d : ℕ} [PrimeSevenModE
     PowerSeries.subst_mul (hasSubst_linearSeries _),
     PowerSeries.subst_pow (hasSubst_linearSeries _)]
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 open Space Fintype QuadField CMLattice
 
 section RationalTranslates
@@ -572,6 +576,7 @@ lemma mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod {δ : 𝓞 P.K} {N :
   rw [PowerSeries.map_subst (hasSubst_linearSeries _),
     map_linearSeries_smul_dagger_singleCoordDivVector w b hk]
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
 
-end New
+end ThetaFunction

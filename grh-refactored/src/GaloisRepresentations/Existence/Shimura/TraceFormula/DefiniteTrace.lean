@@ -15,36 +15,41 @@ forms supported on definite frames is written as a sum over orbits of triples.
 
 ## Main definitions and results
 
-* `New.trace_eq_weighted_sum`: the trace of the twisted Hecke operator `T` on a finite-dimensional
+* `Existence.trace_eq_weighted_sum`: the trace of the twisted Hecke operator `T` on a finite-dimensional
   space of algebraic forms, from representatives `r i` with weights `w i`.
-* `New.Variety.finite_isSignedFrame_classes`: for an open subgroup V, only finitely many double
+* `Existence.Variety.finite_isSignedFrame_classes`: for an open subgroup V, only finitely many double
   cosets GL_n(E) x (GU ∩ V) contain a signed frame.
-* `New.Variety.DefiniteForm`: the forms with values in a representation `ξ` of `GL n E` that
+* `Existence.Variety.DefiniteForm`: the forms with values in a representation `ξ` of `GL n E` that
   are left `GL n E`-equivariant, vanish off the definite frames and are right invariant under the
   level.
-* `New.Variety.DefiniteForm.rep`: the action of the Hecke algebra `New.Variety.heckeAlgebra` on it.
-* `New.Variety.finite_definiteForm`, `New.Variety.finite_support_countTerm_definite`,
-  `New.Variety.trace_definiteForm_eq_finsum_countTerm`: finite dimension, finite support and the
+* `Existence.Variety.DefiniteForm.rep`: the action of the Hecke algebra `Existence.Variety.heckeAlgebra` on it.
+* `Existence.Variety.finite_definiteForm`, `Existence.Variety.finite_support_countTerm_definite`,
+  `Existence.Variety.trace_definiteForm_eq_finsum_countTerm`: finite dimension, finite support and the
   trace formula.
 
 Notions from other files:
-* `New.levelSpace π K`: The vectors fixed by the subgroup `K` under the representation `π`; here
-  `π` is `New.rightRegular`, the action of `G` on functions `G → W` by right translation.
-* `New.Variety.GU`: The unitary similitudes: the `g ∈ GL_n(𝔸f E)` with `c • gᴴ g = ε • 1` for some
+* `NumberFields.levelSpace π K`: The vectors fixed by the subgroup `K` under the representation `π`; here
+  `π` is `NumberFields.rightRegular`, the action of `G` on functions `G → W` by right translation.
+* `UnitaryGroups.Variety.GU`: The unitary similitudes: the `g ∈ GL_n(𝔸f E)` with `c • gᴴ g = ε • 1` for some
   rational `c > 0` and unit `ε` of `Ẑ`, that is, the frames of the forms `c • 1`.
-* `New.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
+* `UnitaryGroups.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
   to `1` modulo `𝔑`.
-* `New.Variety.IsRegularHecke`: a(x⁻¹y⁻¹xK) ≠ 0 forces the characteristic polynomial of `y` to
+* `Existence.Variety.IsRegularHecke`: a(x⁻¹y⁻¹xK) ≠ 0 forces the characteristic polynomial of `y` to
   be separable.
-* `New.Variety.IsNeat`: The level 𝔑 is neat: 𝔑 ≠ 0 and, whenever `x` is a signed frame with `ℓ` for
-  some form (`New.Variety.IsSignedFrame`), every y in GL_n(E) with x⁻¹yx in `levelGU n 𝔑` that fixes
-  ℓ under `New.Variety.ratConj` equals 1.
+* `UnitaryGroups.Variety.IsNeat`: The level 𝔑 is neat: 𝔑 ≠ 0 and, whenever `x` is a signed frame with `ℓ` for
+  some form (`UnitaryGroups.Variety.IsSignedFrame`), every y in GL_n(E) with x⁻¹yx in `levelGU n 𝔑` that fixes
+  ℓ under `UnitaryGroups.Variety.ratConj` equals 1.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.TraceFormula.MarkedDefiniteSums` and
 `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace Existence.Variety.DefiniteClass
+end Existence.Variety.DefiniteClass
 
 @[expose] public section
 
@@ -61,12 +66,12 @@ through `W` by evaluation at representatives `r i`; the trace then moves over to
 
 section TraceFormula
 
-open Function LinearMap New Finset Variety
+open Function LinearMap Finset Variety
 
 /-- Let `S g` be finite sets of elements of `Γ` with `γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K`, empty for
 `g ∈ D`. Then for every `v ∈ W` the function `g ↦ ∑ γ ∈ S g, ρ γ v` is equivariant along `e`
 (it lies in `ρ.coindV e`), vanishes on `D` and is right `K`-invariant. -/
-private lemma New.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Field A] [Group G]
+private lemma Existence.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Field A] [Group G]
     [Group Γ] [AddCommGroup W] [Module A W] {e : Γ →* G} {ρ : Representation A Γ W}
     {K : Subgroup G} {D : Set G} (r : G) (S : G → Finset Γ)
     (h_mem_S : ∀ (g : G) (γ : Γ), γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K) (h_empty : ∀ g ∈ D, S g = ∅)
@@ -84,13 +89,13 @@ private lemma New.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Fie
   · simp [h_empty g hg]
   · simp [invariant]
 
-/-- The trace of one term of the trace formula `New.trace_eq_weighted_sum`. Let `J : W → M` be
+/-- The trace of one term of the trace formula `Existence.trace_eq_weighted_sum`. Let `J : W → M` be
 linear with `ι (J v) g = ∑ γ ∈ S g, ρ γ v`, where `γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K`; let `σ` be an
 automorphism of `G` preserving `K`, and let `T` send `F` to the right translate of `s ∘ F ∘ σ⁻¹` by
 the group ring element `a`. Then the trace of `T ∘ J ∘ (F ↦ F r) ∘ ι` on `M` is `∑ᶠ γ, cosetFn K a
 (r⁻¹ * σ (e γ) * σ r) * trace (s * ρ γ)`. Here `cosetFn K a x` is the sum of the coefficients `a g`
 over the `g` with `g K = x K`. -/
-private lemma New.trace_mul_comp_proj_comp_eq_finsum_cosetFn {A G Γ W M : Type*} [Field A]
+private lemma Existence.trace_mul_comp_proj_comp_eq_finsum_cosetFn {A G Γ W M : Type*} [Field A]
     [Group G] [Group Γ] [AddCommGroup W] [Module A W] [Module.Finite A W] [AddCommGroup M]
     [Module A M] [Module.Finite A M] {e : Γ →* G} {ρ : Representation A Γ W} {K : Subgroup G}
     (ι : M →ₗ[A] G → W) (r : G) (S : G → Finset Γ)
@@ -130,7 +135,7 @@ private lemma New.trace_mul_comp_proj_comp_eq_finsum_cosetFn {A G Γ W M : Type*
 For points `r i` of `G` and weights `w i` such that `S i g = {γ | e γ * r i ∈ g K}` is empty on `D`
 and `∑ i, w i * #(S i g) = 1` off `D`, `M` is finite-dimensional and `tr T` is the sum over `i` of
 `w i * ∑ᶠ γ, cosetFn K a ((r i)⁻¹ * σ (e γ) * σ (r i)) * tr (s * ρ γ)`; `cosetFn` = `∑ a_g [gK]`. -/
-lemma New.trace_eq_weighted_sum {A G Γ W M I : Type*} [Field A] [Group G] [Group Γ]
+lemma Existence.trace_eq_weighted_sum {A G Γ W M I : Type*} [Field A] [Group G] [Group Γ]
     [AddCommGroup W] [Module A W] [Module.Finite A W] [AddCommGroup M] [Module A M] [Fintype I]
     {e : Γ →* G} {ρ : Representation A Γ W} {K : Subgroup G} {D : Set G}
     (ι : M →ₗ[A] G → W) (hι_injective : Injective ι)
@@ -189,19 +194,20 @@ end TraceFormula
 /-!
 ## Finiteness of double cosets carrying signed frames
 
-An element `x` is a frame for a rational matrix β (`New.Variety.IsFrameFor`) if xᴴ β x is a unit of
-Ẑ times the identity. `New.Variety.IsSignedFrame x ℓ` asks for such a β that is positive definite at
+An element `x` is a frame for a rational matrix β (`UnitaryGroups.Variety.IsFrameFor`) if xᴴ β x is a unit of
+Ẑ times the identity. `UnitaryGroups.Variety.IsSignedFrame x ℓ` asks for such a β that is positive definite at
 all infinite places other than the base place v₀ given by `CMBase E`, and such that β ℓ is positive
 definite at v₀.
 -/
 
 section FiniteClasses
 
-open Matrix ComplexOrder QuotientGroup Units DoubleCoset Set New.Core
+open Matrix ComplexOrder QuotientGroup Units DoubleCoset Set NumberFields.Core UnitaryGroups.Core
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- An invertible self-adjoint complex matrix `B` is congruent to a unitary one: for
 `a = √|B⁻¹|`, built by the continuous functional calculus, the matrix `aᴴ B a` is unitary. -/
-lemma New.Variety.exists_star_mul_mul_mem_unitary {n : Type*} [Fintype n] [DecidableEq n]
+lemma Existence.Variety.exists_star_mul_mul_mem_unitary {n : Type*} [Fintype n] [DecidableEq n]
     (B : GL n ℂ) (hB : IsSelfAdjoint B.val) :
     ∃ a : GL n ℂ, (star a * B * a).val ∈ unitary (Matrix n n ℂ) := by
   -- The spectrum of `B` is finite, real and misses `0`, so every function on it is continuous, and
@@ -216,10 +222,11 @@ lemma New.Variety.exists_star_mul_mul_mem_unitary {n : Type*} [Fintype n] [Decid
     simp [a, star_trivial, cfc_mul, cfc_id', ← cfc_star, finite_real_spectrum.continuousOn, hB]
   exact ⟨a, by rwa [h_conj_eq, cfc_unitary_iff _ B.val]⟩
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- There is a compact set `B` of adelic matrices such that every frame `x` for an invertible
 rational form `J` (that is, `xᴴ J x` is a unit of `Ẑ` times `1`) can be completed by archimedean
 components `a` to an adelic matrix `g = (a, x)` whose Gram matrix `gᴴ J g` lies in `B`. -/
-private lemma New.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Field E] [CMBase E]
+private lemma Existence.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Field E] [CMBase E]
     [Fintype n] [DecidableEq n] :
     ∃ B : Set (GL n (𝔸 E)), IsCompact B ∧
       ∀ (J : GL n E) (x : GL n (𝔸f E)), IsFrameFor J.val x →
@@ -254,9 +261,10 @@ private lemma New.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Fie
   simp [box, matrix, ← map_inv, entry_norm_bound_of_unitary, ha, ite_mem,
     pi_norm_le_iff_of_nonneg, smul_def, Matrix.one_apply]
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- If `r` and `y` are frames for the same rational form `β` and lie in one coset of `V`, then
 `r` and `Y y`, for `Y` in `GL_n(E)`, lie in one double coset `GL_n(E) r (GU E n ⊓ V)`. -/
-private lemma New.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E] [CMBase E]
+private lemma Existence.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E] [CMBase E]
     [Fintype n] [DecidableEq n] {V : Subgroup (GL n (𝔸f E))} {β : Matrix n n E}
     {r y : GL n (𝔸f E)} (hr : IsFrameFor β r) (hy : IsFrameFor β y)
     (h_coset : (r : GL n (𝔸f E) ⧸ V) = (y : GL n (𝔸f E) ⧸ V)) (Y : GL n E) :
@@ -266,12 +274,13 @@ private lemma New.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E]
   have h_V : r⁻¹ * y ∈ V := QuotientGroup.eq.mp h_coset
   exact (DoubleCoset.eq ..).mpr ⟨toFinGL Y, ⟨Y, rfl⟩, r⁻¹ * y, ⟨h_GU, h_V⟩, by simp [mul_assoc]⟩
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- Let `V` be an open subgroup of `GL_n(𝔸f E)`. The elements `x` that are signed frames for some
-complex matrix `ℓ` (`New.Variety.IsSignedFrame`: `x` is a frame for some form `β` over `E` with
+complex matrix `ℓ` (`UnitaryGroups.Variety.IsSignedFrame`: `x` is a frame for some form `β` over `E` with
 positivity conditions) lie in finitely many double cosets `GL_n(E) x (GU E n ⊓ V)`. Here `GU E n` is
 the unitary similitudes `g` with `gᴴ g` a scalar finite idele of `ℚ`, and `GL_n(E)` acts on the left
 through its diagonal embedding `toFinGL`. -/
-lemma New.Variety.finite_isSignedFrame_classes {E n : Type} [Field E] [CMBase E] [Fintype n]
+lemma Existence.Variety.finite_isSignedFrame_classes {E n : Type} [Field E] [CMBase E] [Fintype n]
     [DecidableEq n] {V : Subgroup (GL n (𝔸f E))} (hV : V.IsOpen) :
     (DoubleCoset.mk toFinGL.range (GU E n ⊓ V) ''
       {x : GL n (𝔸f E) | ∃ ℓ : Matrix n n ℂ, IsSignedFrame x ℓ}).Finite := by
@@ -326,7 +335,7 @@ end FiniteClasses
 /-!
 ## Definite forms, their Hecke action and their trace
 
-Conventions: `New.Variety.IsSignedFrame x 1` says that `x` is a frame for a rational form that is
+Conventions: `UnitaryGroups.Variety.IsSignedFrame x 1` says that `x` is a frame for a rational form that is
 positive definite at every infinite place (a definite frame).
 -/
 
@@ -336,14 +345,15 @@ open Set DoubleCoset Quotient Submodule
 
 open scoped NumberField
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] [DecidableEq n] (𝔑 : 𝓞 E) {W : Type}
   [AddCommGroup W] [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
 
 /-- Forms on the definite frames: the functions `φ` from `GL n` of the finite adeles to `W`
 such that `φ (y x) = ξ y (φ x)` for `y` in `GL n E`; `φ x = 0` unless
-`New.Variety.IsSignedFrame x 1` holds, that is, unless `x` is a frame for a totally positive
+`UnitaryGroups.Variety.IsSignedFrame x 1` holds, that is, unless `x` is a frame for a totally positive
 definite rational form (the submodule `pi S ⊥` asks for vanishing on `S`); and `φ (x k) = φ x`
 for `k` in the principal level `levelGU n 𝔑`. -/
 abbrev DefiniteForm : Submodule ℂ (GL n (𝔸f E) → W) :=
@@ -380,9 +390,10 @@ whose chosen representative is a definite frame. -/
 abbrev DefiniteClass : Type :=
   {c : DoubleCosets toFinGL.range (levelGU n 𝔑) // IsSignedFrame c.out 1}
 
-end New.Variety
+end Existence.Variety
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] [DecidableEq n] {𝔑 : 𝓞 E} {W : Type}
   [AddCommGroup W] [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
@@ -606,7 +617,7 @@ lemma trace_definiteForm_eq_finsum_countTerm (hN : IsNeat n 𝔑) {a : heckeAlge
   rw [trace_definiteForm_eq_finsum_definiteClass ξ hN a, h_orbits]
   simp_rw [h_term]
 
-end New.Variety
+end Existence.Variety
 
 end DefiniteTrace
 

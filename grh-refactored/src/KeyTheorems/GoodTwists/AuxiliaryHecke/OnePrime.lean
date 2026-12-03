@@ -32,9 +32,9 @@ norms weighted by a homomorphism to `ℤ/m`.
   norm.
 
 Notions from other files:
-* `New.LocField w`, `New.LocInt w`, `New.ResField w`: for a finite place `w` of a number field, the
+* `NumberFields.LocField w`, `NumberFields.LocInt w`, `NumberFields.ResField w`: for a finite place `w` of a number field, the
   completion `E_w`, its ring of integers `O_w` and its residue field, which has `w.q` elements.
-* `New.localIntGL n w`: the subgroup `GL_n(O_w)` of `GL_n(E_w)`.
+* `UnitaryGroups.localIntGL n w`: the subgroup `GL_n(O_w)` of `GL_n(E_w)`.
 
 ## Relation to the literature
 
@@ -46,9 +46,10 @@ the auxiliary places, shown for this proof.
 ## Congruences, norms and the family
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New
 
 section NormsAndFamily
 

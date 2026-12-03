@@ -13,11 +13,13 @@ level of `b` when `a ∣ b` and that principal level is contained in `J`.
 Source: undetermined.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Subgroup
 
@@ -44,4 +46,4 @@ lemma principalLevel_le_lastRowCongruenceLevel {J : Subgroup (Gf E (n ⊕ Unit))
   have ha : g ∈ principalLevel (n ⊕ Unit) a := principalLevel_le_of_dvd hab hg
   exact mem_lastRowCongruenceLevel.2 ⟨hJ hg, ha.imp_right fun h _ j ↦ by simpa using h (.inr ()) j⟩
 
-end New
+end AutomorphicForm

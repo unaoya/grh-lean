@@ -32,11 +32,15 @@ All norms of matrices are Frobenius norms, and `ε : n → ℤˣ` is a vector of
 See `Representations.DiscreteSeries.LaplaceMethod` for related work.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Matrix Finset Norms.Frobenius Complex ComplexConjugate ComplexOrder
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
 
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {o : n → ℤ}
   {A B P Q X Y Z k u : Matrix n n ℂ} {δ ζ : ℝ} {p : n → Prop} [DecidablePred p]
@@ -649,4 +653,5 @@ theorem principalMinor_conj_triangularCorrectedExp_eq_cexp (ho : o.Injective)
       _ ≤ 10 ^ 5 * δ * (x ^ 2 + κ ^ 2) :=
           mul_sq_add_add_le_mul_sq_add_sq hδ_nonneg hκ_nonneg ((norm_nonneg _).trans hx_le) hζ_le
 
-end New.DiscreteSeries
+end
+end DiscreteSeries

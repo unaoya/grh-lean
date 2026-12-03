@@ -12,43 +12,43 @@ public import NumberTheory.ClassField.Global.AlbertBrauerHasseNoether
 # CM fields: complex conjugation, invariant ideles and splitting characters
 
 This file treats a CM field `L` over its maximal real subfield `L⁺`. The chosen complex conjugation
-`c = New.cmConj` of `Ω` acts on the Galois group `Gal(Ω/E)` of a CM field `E` by `g ↦ c g c`, and on
+`c = ClassField.cmConj` of `Ω` acts on the Galois group `Gal(Ω/E)` of a CM field `E` by `g ↦ c g c`, and on
 the places of `Ω`.
 
 ## Main definitions and results
 
-* `New.Cohomology.upsilon_eq_quadraticIdeleChar`: on the ideles fixed by conjugation (the ideles of
+* `CyclotomicTower.Cohomology.upsilon_eq_quadraticIdeleChar`: on the ideles fixed by conjugation (the ideles of
   `L⁺`), a splitting character is the quadratic character `η` of `L/L⁺`
-  (`New.Cohomology.quadraticIdeleChar`), which is `1` on the ideles `a z z̄` with `a = ā`
-  (`New.Cohomology.IsRealTimesNorm`) and `-1` on the others.
-* `New.nonempty_splittingChar`: a splitting character exists when `E` contains a primitive 5040-th
+  (`CyclotomicTower.Cohomology.quadraticIdeleChar`), which is `1` on the ideles `a z z̄` with `a = ā`
+  (`CyclotomicTower.Cohomology.IsRealTimesNorm`) and `-1` on the others.
+* `CyclotomicTower.nonempty_splittingChar`: a splitting character exists when `E` contains a primitive 5040-th
   root of unity and every root of unity of `E` is `δ / δ̄` for a unit `δ` of `𝓞 E` with
   `∏ w, Φ w δ = 1`.
-* `New.artinMap_star`, `New.IsPlaceOver.conjPlace_star`, `New.IsFrob.conjPlace_conjGal`,
-  `New.conjGal_mem_inertiaGroup_iff`: conjugation is compatible with the Artin map, places,
+* `CyclotomicTower.artinMap_star`, `NumberFields.IsPlaceOver.conjPlace_star`, `NumberFields.IsFrob.conjPlace_conjGal`,
+  `CyclotomicTower.conjGal_mem_inertiaGroup_iff`: conjugation is compatible with the Artin map, places,
   Frobenius elements and inertia.
-* `New.IsFromU1.apply_idOrConjInv`, `New.IsFromU1.eq_one_of_mem_decompGroup`,
-  `New.IsFromU1.eq_one_of_mem_inertiaAbove`: a character `χ` with `χ (Art x) = η (x / x̄)`
-  (`New.IsFromU1 S I χ`) is invariant under `g ↦ (c g c)⁻¹`, trivial on decomposition groups above
+* `CyclotomicTower.IsFromU1.apply_idOrConjInv`, `CyclotomicTower.IsFromU1.eq_one_of_mem_decompGroup`,
+  `CyclotomicTower.IsFromU1.eq_one_of_mem_inertiaAbove`: a character `χ` with `χ (Art x) = η (x / x̄)`
+  (`CyclotomicTower.IsFromU1 S I χ`) is invariant under `g ↦ (c g c)⁻¹`, trivial on decomposition groups above
   `S` and unramified outside `I` and its conjugates.
 
 Notions from other files:
-* `New.SplittingChar L`: a unitary Hecke character `υ` of `L` with `υ x̄ = (υ x)⁻¹` that is
+* `ClassField.SplittingChar L`: a unitary Hecke character `υ` of `L` with `υ x̄ = (υ x)⁻¹` that is
   `∏ τ, x_τ / |x_τ|` on the ideles whose finite part is a unit; `υ.atUniformizer w` is its value at
   the chosen uniformiser at the finite place `w`.
-* `New.Ω`: an algebraic closure of `ℚ`; the fields `E` with a Galois group `Gal(Ω/E)` carry an
-  embedding in it (`New.EmbeddedNumberField`).
-* `New.IsFromU1 S I χ`: `χ` is locally constant and `χ (Art x) = η (x / x̄)` for a character `η` of
+* `NumberFields.Ω`: an algebraic closure of `ℚ`; the fields `E` with a Galois group `Gal(Ω/E)` carry an
+  embedding in it (`NumberFields.EmbeddedNumberField`).
+* `CyclotomicTower.IsFromU1 S I χ`: `χ` is locally constant and `χ (Art x) = η (x / x̄)` for a character `η` of
   the finite ideles that is trivial on `Eˣ` and on the ideles that are units off `S ∪ S̄` and `≡ 1`
   at the places of `I` off `S ∪ S̄`.
 
 ## Relation to the literature
 
 Known result: Type A₀ Hecke characters and extension of a CM field's quadratic character. The
-results on `New.IsFromU1` concern characters of the norm-one torus of a CM field that are tamely
+results on `CyclotomicTower.IsFromU1` concern characters of the norm-one torus of a CM field that are tamely
 ramified off `S ∪ S̄`. A splitting character extends the quadratic character and is everywhere
 unramified of weight one; such an extension exists under the hypotheses of
-`New.nonempty_splittingChar`, but not for every CM field. Source: A. Weil, On a certain type of
+`CyclotomicTower.nonempty_splittingChar`, but not for every CM field. Source: A. Weil, On a certain type of
 characters of the idèle-class group of an algebraic number-field, Tokyo–Nikko symposium 1955 (1956);
 exposition A. Raghuram, Notes on the arithmetic of Hecke L-functions, arXiv:2207.03399, §4.
 
@@ -59,8 +59,8 @@ See also `NumberTheory.ClassField.Global.AlbertBrauerHasseNoether` and `NumberTh
 ## Invariant ideles and splitting characters at inert places
 
 Here `L⁺ = maximalRealSubfield L`, `star` (written `z ↦ z̄`) is complex conjugation on `L`, its
-finite adeles `𝔸f L` and its places, `New.CMType` chooses an embedding `Φ w` for each infinite
-place `w`, `New.principalIdele` is the diagonal map to the finite ideles, `adeleNorm K L` is the
+finite adeles `𝔸f L` and its places, `NumberFields.CMType` chooses an embedding `Φ w` for each infinite
+place `w`, `NumberFields.principalIdele` is the diagonal map to the finite ideles, `adeleNorm K L` is the
 norm of finite adeles from `L` to `K`, and `finAdeleIncl K L` is base change of finite adeles from
 `K` to `L`. For a character `χ` of `Gal(Ω/L⁺)`, `abelianLift χ (artinMap _ b)` is its value at
 the Artin symbol of the finite idele `b`, and `IsProGalois (ker χ) L Ω` says that `χ` cuts out
@@ -68,9 +68,21 @@ the Artin symbol of the finite idele `b`, and `IsProGalois (ker χ) L Ω` says t
 number.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace NumberFields.IsPlaceOver
+end NumberFields.IsPlaceOver
+namespace NumberFields.IsFrob
+end NumberFields.IsFrob
+namespace CyclotomicTower.Cohomology
+end CyclotomicTower.Cohomology
+namespace CyclotomicTower.Selmer
+end CyclotomicTower.Selmer
+
 @[expose] public section
 
-namespace New.Cohomology
+namespace CyclotomicTower.Cohomology
+open ClassField.Cohomology NumberFields.Cohomology
 
 open NumberField InfinitePlace Complex ComplexOrder Finset QZChar IsCMField IsTotallyReal
   SplittingChar Units Algebra FinPlace Function
@@ -567,28 +579,28 @@ end Restriction
 
 end CMTypeField
 
-end New.Cohomology
+end CyclotomicTower.Cohomology
 
 /-!
 ## Existence of a splitting character
 
-`New.nonempty_splittingChar` constructs a splitting character `New.SplittingChar E` of a CM field
-`E` that contains a primitive 5040-th root of unity (`New.HasPrimitiveRoot5040`) and in which every
+`CyclotomicTower.nonempty_splittingChar` constructs a splitting character `ClassField.SplittingChar E` of a CM field
+`E` that contains a primitive 5040-th root of unity (`NumberFields.HasPrimitiveRoot5040`) and in which every
 root of unity is `δ / δ̄` for a unit `δ` of `𝓞 E` with `∏ w, Φ w δ = 1`.
 
-The adeles `New.𝔸 E` have one factor `ℂ` for each infinite place, in which `E` is embedded by the
-chosen embedding `Φ w` of `New.CMType`.
+The adeles `NumberFields.𝔸 E` have one factor `ℂ` for each infinite place, in which `E` is embedded by the
+chosen embedding `Φ w` of `NumberFields.CMType`.
 -/
 
 section SplittingCharExists
 
-open NumberField Units Finset Complex ComplexOrder Embeddings New.Cohomology Circle Function
+open NumberField Units Finset Complex ComplexOrder Embeddings ClassField.Cohomology CyclotomicTower.Cohomology NumberFields.Cohomology Circle Function
   Submonoid
 
 /-- Suppose that every root of unity of `E` is `δ / δ̄` for a unit `δ` of `𝓞 E` with
 `∏ w, Φ w δ = 1`. Let `x = y b b̄` for `y ∈ E^×` and an idele `b` of `E`, where the finite part
 of `x` is a unit at every finite place. Then `∏_w x_w / |x_w| = 1`, over the infinite places `w`. -/
-private lemma New.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E] [CMType E]
+private lemma CyclotomicTower.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E] [CMType E]
     [HasPrimitiveRoot5040 E]
     (hE : ∀ y : E, IsOfFinOrder y → ∃ δ : (𝓞 E)ˣ,
       ∏ w : InfinitePlace E, Φ w (δ : E) = 1 ∧ y * star (δ : E) = δ)
@@ -645,12 +657,12 @@ private lemma New.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E]
     _ = 1 := by rw [norm_of_nonneg' h_pos.le, div_self h_pos.ne']
 
 /-- Let `E` be a CM field with a CM type `Φ` (a complex embedding `Φ w` inducing each infinite place
-`w`) that contains a primitive 5040-th root of unity (`New.HasPrimitiveRoot5040`). Suppose every
+`w`) that contains a primitive 5040-th root of unity (`NumberFields.HasPrimitiveRoot5040`). Suppose every
 root of unity `y` of `E` (written `IsOfFinOrder y`) equals `δ / δ̄` for some unit `δ` of `𝓞 E` with
-`∏ w, Φ w δ = 1`. Then `E` has a splitting character (`New.SplittingChar`), that is, a unitary Hecke
+`∏ w, Φ w δ = 1`. Then `E` has a splitting character (`ClassField.SplittingChar`), that is, a unitary Hecke
 character `υ` of `E` with `υ x̄ = (υ x)⁻¹` that equals `∏ x_τ / |x_τ|` (over the infinite places) on
 ideles whose finite part is a unit of `Ô`. -/
-lemma New.nonempty_splittingChar {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
+lemma CyclotomicTower.nonempty_splittingChar {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E]
     (hE : ∀ y : E, IsOfFinOrder y → ∃ δ : (𝓞 E)ˣ,
       ∏ w : InfinitePlace E, Φ w (δ : E) = 1 ∧ y * star (δ : E) = δ) :
     Nonempty (SplittingChar E) := by
@@ -674,7 +686,7 @@ lemma New.nonempty_splittingChar {E : Type} [Field E] [CMType E] [HasPrimitiveRo
     ((Units.map toAdele.toMonoidHom).coprod (MonoidHom.id (𝔸 E)ˣ * starMulAut.toMonoidHom)).range
   have h_glue (x : (𝔸 E)ˣ) (hU : x ∈ U) (hR : x ∈ R) : S x = 1 := by
     obtain ⟨⟨y, b⟩, hx_eq : Units.map toAdele.toMonoidHom y * (b * star b) = x⟩ := hR
-    have h_phase : phase x = 1 := New.prod_div_norm_eq_one_of_mem_idelesUnitOff hE hx_eq hU
+    have h_phase : phase x = 1 := CyclotomicTower.prod_div_norm_eq_one_of_mem_idelesUnitOff hE hx_eq hU
     exact Circle.ext (h_phase.trans Circle.coe_one.symm)
   let h_divisible : DivisibleBy (Additive Circle) ℤ :=
     Surjective.divisibleBy (fun t : ℝ ↦ .ofMul (exp t)) exp_surjective exp_zsmul
@@ -701,7 +713,7 @@ end SplittingCharExists
 
 /-! ## Complex conjugation on the Galois group, places and Artin map; characters from U(1) -/
 
-namespace New
+namespace CyclotomicTower
 
 variable {ℓ : ℕ} [ThePrime ℓ]
   {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
@@ -767,19 +779,21 @@ lemma conjPlace_conjPlace : conjPlace (conjPlace A) = A := by
   ext
   simp [conjPlace]
 
+open NumberFields.IsPlaceOver in
 /-- Let E be a CM field. If the valuation subring A of Ω lies over the finite place v of E, then
 the conjugate place of A under the chosen complex conjugation lies over the conjugate prime
 v̄. -/
-lemma IsPlaceOver.conjPlace_star (h : IsPlaceOver A v) : IsPlaceOver (conjPlace A) (star v) := by
+lemma _root_.NumberFields.IsPlaceOver.conjPlace_star (h : IsPlaceOver A v) : IsPlaceOver (conjPlace A) (star v) := by
   intro x
   have h_conj : cmConj.toRingHom (algebraMap E Ω (x : E)) = algebraMap E Ω (star (x : E)) :=
     cmConj_algebraMap (x : E)
   rw [conjPlace, comap_apply_lt_one_iff, h_conj, mem_star_place]
   exact h (star x)
 
+open NumberFields.IsFrob in
 /-- Conjugation maps a Frobenius element of exponent `q` at the place `A` to one at the conjugate
 place. -/
-lemma IsFrob.conjPlace_conjGal {q : ℕ} (hg : IsFrob A q g) :
+lemma _root_.NumberFields.IsFrob.conjPlace_conjGal {q : ℕ} (hg : IsFrob A q g) :
     IsFrob (conjPlace A) q (conjGal g) :=
   map cmConj_conjGal_smul hg
 
@@ -795,6 +809,7 @@ lemma conjGal_mem_inertiaGroup_iff :
     IsFrob.conjPlace_conjGal hg
   rwa [conjPlace_conjPlace, conjGal_conjGal] at h_frob
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 omit [NumberField.IsCMField E] in
 /-- The `ℓ`-adic cyclotomic character is unramified outside `ℓ`: it is `1` at every `g` that lies
 in the inertia group of a place of `Ω` above a finite place of `E` not dividing `ℓ`. -/
@@ -879,4 +894,4 @@ lemma IsFromU1.eq_one_of_mem_inertiaAbove (h : IsFromU1 S I χ) (g : Gal(Ω/E))
     have hw_ne_star_v : w ≠ star v := ne_of_mem_of_not_mem hw_I fun hv_I ↦ hv_not_mem (Or.inr hv_I)
     simp [ideleAt_locIdele_of_ne hw_ne_v, ideleAt_locIdele_of_ne hw_ne_star_v]
 
-end New
+end CyclotomicTower

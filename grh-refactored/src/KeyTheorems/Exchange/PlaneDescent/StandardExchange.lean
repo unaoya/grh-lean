@@ -6,14 +6,21 @@ public import AutomorphicTheory.Weil.DualPair.Flip
 public import KeyTheorems.Exchange.TopOfTower.ArchimedeanData
 public import KeyTheorems.Exchange.PlaneDescent.RemovingPlanes
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+namespace Weil.Exchange.IsSchwartzVector
+end Weil.Exchange.IsSchwartzVector
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-!
 ## The exchange identity for matched functions
@@ -64,10 +71,11 @@ private lemma nnnorm_adjointCoords_realEquiv (x : InfinitePlace E × b × n → 
   simp only [pi_nnnorm_le_iff, h_coord, Prod.forall, Prod.swap_prod_mk]
   exact forall_congr' fun _ ↦ forall_comm
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.IsSchwartzVector in
 /-- Let `V'`, `W` have signs `u`, `s` and let `y` be a vector of the real Fock space of `(V', W)` all
 of whose moments are finite. Then so are all moments of `adjointFockVector y`, the vector for `(W, V'⁻)`
 obtained by passing to adjoint maps; the opposite space `V'⁻` has signs `-u`. -/
-lemma _root_.New.Exchange.IsSchwartzVector.adjointFockVector {y : PairFock E u s} (hy : IsSchwartzVector y) :
+lemma _root_.Weil.Exchange.IsSchwartzVector.adjointFockVector {y : PairFock E u s} (hy : IsSchwartzVector y) :
     IsSchwartzVector (adjointFockVector y) := by
   -- The real part `f.realEquiv` of the change of coordinates preserves the norm and the measure.
   let f : CoordChange E (.id ℂ) (homSigns u s) (homSigns s (-u)) := adjointCoords E s u
@@ -85,7 +93,7 @@ lemma _root_.New.Exchange.IsSchwartzVector.adjointFockVector {y : PairFock E u s
         fun x ↦ (1 + ‖x‖ₑ) ^ N * ‖y x‖ₑ
     _ ≠ ⊤ := hy N
 
-/-- `New.G.neg` carries the rational points of `V'` onto those of the opposite space
+/-- `UnitaryGroups.G.neg` carries the rational points of `V'` onto those of the opposite space
 `V'⁻ = flipSpace V'`. -/
 lemma neg_mem_flipSpace_Gamma_iff (V' : Space E b u) (g : G E u) :
     G.neg g ∈ (flipSpace V').Γ ↔ g ∈ V'.Γ := by

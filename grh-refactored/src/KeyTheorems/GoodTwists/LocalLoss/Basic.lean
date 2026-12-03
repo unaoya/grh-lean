@@ -10,7 +10,7 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts -- s
 /-!
 # Crystalline relations and local embeddings
 
-For an embedding `e : E → ℚ̄_p` and `g : New.Gp p`,
+For an embedding `e : E → ℚ̄_p` and `g : NumberFields.Gp p`,
 `GoodTwists.Selmer.complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`. The sign `GoodTwists.Selmer.cmSign σ`
 records whether the CM type chooses the embedding `σ`.
 
@@ -23,7 +23,7 @@ records whether the CM type chooses the embedding `σ`.
   on a subrepresentation, given by its graph. Its domain contains the families `(u x g - 1)_x` and
   all multiples of a power of `a` (Artin–Rees).
 * `GoodTwists.Selmer.SummandCoordIndex`, `GoodTwists.Selmer.summandRep`: the summands of a lift, namely the main
-  summand and `t` powers of the inverse cyclotomic character (`New.Selmer.tateTwist`).
+  summand and `t` powers of the inverse cyclotomic character (`Selmer.tateTwist`).
 * `GoodTwists.Selmer.crysCocyclesAt`, `GoodTwists.Selmer.crysRelations`: the crystalline cocycles at `v`, and the
   union over the places `v` above `p` of the linear relations that hold on them, read as relations
   on functions on the global Galois group.
@@ -31,10 +31,10 @@ records whether the CM type chooses the embedding `σ`.
   values in `(O/p^M O)^n`, can miss these relations.
 
 Notions from other files:
-* `New.Gp`: The absolute Galois group G_p = Gal(Q̄_p over Q_p).
-* `New.Period.crysCocycles`: Z_f(T), the module of maps c: Γ → T such that some y in B⊗T, B = B_max,
+* `NumberFields.Gp`: The absolute Galois group G_p = Gal(Q̄_p over Q_p).
+* `PadicHodge.Period.crysCocycles`: Z_f(T), the module of maps c: Γ → T such that some y in B⊗T, B = B_max,
   has 1⊗c(g) = gy − y for all g.
-* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`.
+* `NumberFields.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`.
 
 ## Relation to the literature
 
@@ -44,18 +44,33 @@ this proof; sources of the inputs are in Lib.PadicHodge.BlochKato.
 See `GaloisRepresentations.PadicHodge.BlochKato` and `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace New.Selmer
+end New.Selmer
+namespace NumberFields.Selmer.IsCompletionGroup
+end NumberFields.Selmer.IsCompletionGroup
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
-namespace New.Selmer.IsCompletionGroup
-end New.Selmer.IsCompletionGroup
+namespace New
+namespace Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
+end New.Selmer
+namespace NumberFields.Selmer.IsCompletionGroup
+open New.Selmer
+end NumberFields.Selmer.IsCompletionGroup
+namespace New.Selmer
+end Selmer
+end New
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 variable {E : Type*} [Field E] in
 open scoped Classical in
@@ -125,8 +140,8 @@ end CocyclesAndSummands
   of `Gal(ℚ̄_p / ℚ_p)`.
 
 A relation is a finitely supported matrix-valued `f`, and `c` obeys it if `∑ γ, f γ • c γ = 0`.
-`New.relationsOn Z` is the set of relations that hold on `Z`, `New.obeying R B` the module of
-functions with values in `Bⁿ` that obey the relations `R`, and `New.relLength S T` the length of
+`NumberFields.relationsOn Z` is the set of relations that hold on `Z`, `NumberFields.obeying R B` the module of
+functions with values in `Bⁿ` that obey the relations `R`, and `NumberFields.relLength S T` the length of
 `S / (S ⊓ T)`.
 -/
 
@@ -137,7 +152,7 @@ variable (p : ℕ) [ThePrime p] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- A chosen embedding Ω → ℚ̄_p that induces the chosen place of Ω above v, together with the
 homomorphism to Gal(ℚ̄_p over ℚ_p) from the decomposition group of that place that goes with it in
-the sense of `New.GaloisRep.InducesPlace`. -/
+the sense of `NumberFields.GaloisRep.InducesPlace`. -/
 instance localChart : GaloisRep.PadicPlaceEmbedding E (placeOver v.1) p :=
   -- An embedding of `Ω` into `PadicAlgCl p` induces the place, which lies above `p`; it gives the
   -- open embedding of the decomposition group. Both chosen maps are read off the type of `loc`.
@@ -156,7 +171,7 @@ def coefficientEmbedding (O : CoeffRing p) (g : Gp p) : O →ₐ[ℤ_[p]] ℂ_[p
     |>.comp (g.toAlgHom.restrictScalars ℤ_[p])
     |>.comp O.val.val
 
-/-- The O-module Z_f at v: crystalline cocycles (`New.Period.crysCocycles`) of the decomposition
+/-- The O-module Z_f at v: crystalline cocycles (`PadicHodge.Period.crysCocycles`) of the decomposition
 group of the chosen place above v, with values in O^n acted on through u. -/
 def crysCocyclesAt : Submodule O (decompGroup Gal(Ω/E) (placeOver v.val) → n → ↑O) :=
   Period.crysCocycles
@@ -182,7 +197,7 @@ unity, `O` the ring of integers of a finite Galois extension of `ℚ_p` in `ℚ�
 representation of `Gal(Ω/E)` over `O`. A function `c : Gal(Ω/E) → (O/a)^n` obeys the relations
 `GoodTwists.Selmer.crysRelations u` if and only if, for every place `v` of `E` above `p`, its restriction
 to the decomposition group of the chosen place over `v` obeys every linear relation
-(`New.relationsOn`) that holds on the crystalline cocycles `GoodTwists.Selmer.crysCocyclesAt v u`. -/
+(`NumberFields.relationsOn`) that holds on the crystalline cocycles `GoodTwists.Selmer.crysCocyclesAt v u`. -/
 lemma obeying_crysRelations (u : Gal(Ω/E) →* Matrix n n O) {a : ↑O} :
     obeying (crysRelations u) (QuotSpan a) =
       ⨅ v : placesDividing E p, (obeying (relationsOn (crysCocyclesAt v u)) (QuotSpan a)).comap
@@ -196,7 +211,7 @@ end CrystallineConditions
 /-!
 ## Embeddings at a place above p, local degree and Tate twists
 
-`New.Selmer.IsCompletionGroup e j` says that `j` is an open embedding onto the elements that fix
+`NumberFields.Selmer.IsCompletionGroup e j` says that `j` is an open embedding onto the elements that fix
 `e E`.
 -/
 
@@ -234,21 +249,23 @@ lemma tateTwist_smul [CMFieldWithRoot5040 E] {O : CoeffRing p} {A : ClosurePlace
 
 variable [PadicIso p]
 
-open New.Selmer.IsCompletionGroup in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer NumberFields.Selmer.IsCompletionGroup in
+open NumberFields.Selmer.IsCompletionGroup in
 /-- Let `j : Γ → Gp p` be an open embedding whose image is the group of elements that fix `e E`
 pointwise (`IsCompletionGroup e j`). Then `g` and `g'` give the same complex embedding
 `ι⁻¹ ∘ g⁻¹ ∘ e` if and only if `g * g'⁻¹` is in the image of `j`. -/
-lemma _root_.New.Selmer.IsCompletionGroup.complexEmbeddingOf_eq_iff (hj : IsCompletionGroup e j) {g g' : Gp p} :
+lemma _root_.NumberFields.Selmer.IsCompletionGroup.complexEmbeddingOf_eq_iff (hj : IsCompletionGroup e j) {g g' : Gp p} :
     complexEmbeddingOf e g = complexEmbeddingOf e g' ↔ g * g'⁻¹ ∈ j.range := by
   have h_range : ∀ g : Gp p, g ∈ j.range ↔ ∀ x : E, g (e x) = e x := hj.2
   -- the left side says that `g⁻¹` and `g'⁻¹` agree on `e E`, the right that `g * g'⁻¹` fixes it
   simp [complexEmbeddingOf, g.symm_apply_eq, eq_comm, RingHom.ext_iff, h_range]
 
-open New.Selmer.IsCompletionGroup in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer New.Selmer NumberFields.Selmer.IsCompletionGroup in
+open NumberFields.Selmer.IsCompletionGroup in
 /-- Let `j : Γ → Gp p` be an open embedding whose image is the group of elements that fix `e E`
 pointwise. The index of this image is the number of distinct complex embeddings
 `complexEmbeddingOf e g = ι⁻¹ ∘ g⁻¹ ∘ e`, for `g` in `Gp p`. -/
-lemma _root_.New.Selmer.IsCompletionGroup.index_eq_card_range (hj : IsCompletionGroup e j) :
+lemma _root_.NumberFields.Selmer.IsCompletionGroup.index_eq_card_range (hj : IsCompletionGroup e j) :
     j.range.index = Nat.card (range (complexEmbeddingOf e)) := by
   -- Two elements give the same embedding iff their inverses lie in one coset of `j.range`.
   have h_left (g g' : Gp p) : leftRel j.range g g' ↔ ker (complexEmbeddingOf e) g⁻¹ g'⁻¹ := by

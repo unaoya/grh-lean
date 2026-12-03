@@ -8,6 +8,8 @@ public import New.NumberTheory.Twists.TameCharacters
 A place in `ϑ.Q` contains the norm of the conductor and does not contain the chosen-level modulus.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

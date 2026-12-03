@@ -12,6 +12,8 @@ The good projection and the lower chain at the last residue level give a sum of 
 with bounds on the number and size of the terms.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

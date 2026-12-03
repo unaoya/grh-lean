@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Polynomial.Taylor
 
 @[expose] public section
 
-namespace New
+namespace FormalSeries
 
 open MvPolynomial
 
@@ -21,4 +21,4 @@ noncomputable def shiftCoeff (σ : Type*) (x : R) :
   mapAlgHom (((uniqueAlgEquiv R Unit).arrowCongr (uniqueAlgEquiv R Unit)).symm
     (Polynomial.taylorAlgHom x))
 
-end New
+end FormalSeries

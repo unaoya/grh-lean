@@ -22,9 +22,11 @@ Bessel function. The translated Petersson products give the amplitude sums.
 Source: new. The Poincaré map of a Bessel series, defined for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -34,7 +36,7 @@ open MeasureTheory Matrix Complex Subgroup Finset PiLp
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ}
   [Field E] [CMType E] [HasPrimitiveRoot5040 E] [signFrame : DiscreteSeries.UnitarySignFrame 𝔰 ε]
@@ -49,7 +51,7 @@ variable {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.BesselIndex ε}
   {fitScale : (𝔸f E)ˣ} {fitChange : GL 𝔰.BesselIndex (𝔸f E)}
 
 variable (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord)
-  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : New.G E ε)
+  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : UnitaryGroups.G E ε)
 
 variable {X} [S.HasLevelAndSizeBounds]
 
@@ -80,7 +82,7 @@ theorem coe_poincareMap
   let y (a : S.Classes × S.BesselCoord) :
       levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel :=
     X.poincareBasisForm a
-  have hy (a : S.Classes × S.BesselCoord) (g : New.G E ε) :
+  have hy (a : S.Classes × S.BesselCoord) (g : UnitaryGroups.G E ε) :
       ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) = (y a : V.Form (typeKernel l ε)) g :=
     rfl
   have h_sum : X.poincareMap φ = ∑ a : S.Classes × S.BesselCoord, φ a • y a := by
@@ -101,7 +103,7 @@ end Series
 open scoped Classical in
 /-- Let the hermitian space V fit the admissible filling data S, and let 𝒫a be the Poincaré series
 (`X.poincareMap`) of the basis vector at a, as a form on V of type `typeKernel l ε`. For a = (c, i),
-a' = (c', i') and k in `New.stdLevel` with reduction s at the chosen places, the Petersson product
+a' = (c', i') and k in `UnitaryGroups.stdLevel` with reduction s at the chosen places, the Petersson product
 ⟨k𝒫a', 𝒫a⟩ is the volume of `S.stdPrincipalLevel` times the (i, i') entry of the amplitude sum, ∑_γ
 ∫ β_c(y) β_c'(γ⁻¹y) W_i(y) conj(W_i'(γ⁻¹y)) dy. Here γ runs over the rational points such that h_c⁻¹
 γ h_c' lies in `S.latticeStabilizer` and has reduction s, y runs over ∏_v `𝔰.G₁`,
@@ -135,7 +137,7 @@ theorem petersson_poincare {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.Besse
     obtain ⟨hk_mem, hk_red⟩ := (X.reduction_finiteEquiv_iff k s).2 ⟨k.property, hs⟩
     have h_one : (S.classRep c)⁻¹ * S.classRep c ∈ S.principalLevel := by simp
     have h_term (γ : S.G E) :
-        X.classSupportedBesselCoord (c', i') ((X.ratEquiv γ⁻¹ : New.G E ε) * ((x, X.classPoint c) * (1, k.1))) =
+        X.classSupportedBesselCoord (c', i') ((X.ratEquiv γ⁻¹ : UnitaryGroups.G E ε) * ((x, X.classPoint c) * (1, k.1))) =
           if γ ∈ S.termsOver c s c' then
             (S.classCutoff c' ((S.ratToInf γ)⁻¹ * X.realHomeomorph x)).toReal •
               S.besselFn .full ((S.ratToInf γ)⁻¹ * X.realHomeomorph x) i' else 0 := by
@@ -144,7 +146,7 @@ theorem petersson_poincare {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.Besse
     calc
       _ = ∑' γ : S.G E,
           X.classSupportedBesselCoord (c', i')
-            ((X.ratEquiv γ⁻¹ : New.G E ε) * ((x, X.classPoint c) * (1, k.1))) := by
+            ((X.ratEquiv γ⁻¹ : UnitaryGroups.G E ε) * ((x, X.classPoint c) * (1, k.1))) := by
         change (X.poincareMap (.single (c', i') 1)).val ((x, X.classPoint c) * (1, k.1)) = _
         rw [X.coe_poincareMap]
         simp [poincareSeries, ← ((Equiv.inv (S.G E)).trans X.ratEquiv.toEquiv).tsum_eq]
@@ -153,7 +155,7 @@ theorem petersson_poincare {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.Besse
         · exact tsum_congr fun γ ↦ by rw [h_term, ite_eq_left γ.property.2]
         · exact fun γ hγ ↦ ⟨trivial, by_contra fun h ↦ hγ ((h_term γ).trans (ite_eq_right h))⟩
   calc
-    _ = ∫ g : New.G E ε, star (z g) * X.poincareSeries (.single (c, i) 1) g ∂V.Γ.quotMeasure := by
+    _ = ∫ g : UnitaryGroups.G E ε, star (z g) * X.poincareSeries (.single (c, i) 1) g ∂V.Γ.quotMeasure := by
       rw [← X.coe_poincareMap]
       rfl
     _ = volume.real S.stdPrincipalLevel.carrier * ∫ x : GInf E ε,
@@ -182,7 +184,7 @@ open Matrix Fintype Subgroup AddChar Function Fin
 
 namespace PoincareMap.BesselSeriesData.MatchesGradedSpace
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open DiscreteSeries
 
@@ -208,9 +210,9 @@ theorem integral_poincareSeries_eq_period_of_average
     (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) :
     let g₀ := h.realHomeomorph.symm x₀
     let t := h.besselPeriodFunctional a u
-      ∀ (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) {y : New.G E ε → ℂ},
+      ∀ (ψ : levelSpace (algFormRep kw 0) S.sourceLevel) {y : UnitaryGroups.G E ε → ℂ},
         V.IsForm (star (typeKernel l ε)) y → HasLevel y S.stdPrincipalLevel.toSubgroup →
-        ∫ x : New.G E ε, (y * h.poincareSeries (h.sourceFormCoords ψ)) x ∂V.Γ.quotMeasure =
+        ∫ x : UnitaryGroups.G E ε, (y * h.poincareSeries (h.sourceFormCoords ψ)) x ∂V.Γ.quotMeasure =
           ∫ r : Y.besselGroup, Y.sourceFn t (algFormRep kw 0 η ψ.1) r *
             y (r.1 * (g₀, 1)) ∂Y.besselMeasure := by
   let g₀ := h.realHomeomorph.symm x₀

@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Base
 
 /-! # Weights at infinite places and Hecke polynomials -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Finset Fintype
 
@@ -24,11 +26,11 @@ theorem card_lt_add_card_gt_add_one {l : n → ℤ} (hl : l.Injective) (i : n) :
   have h_univ : insert i (below ∪ above) = univ := by grind [hl.eq_iff]
   rw [← card_union_of_disjoint h_disj, ← card_insert_of_notMem h_not, h_univ, card_univ]
 
-end New
+end MatrixAlgebra
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Finset Fintype
 
@@ -37,11 +39,11 @@ variable {n : Type} [Fintype n]
 /-- For an integer vector l and an index i, the number of indices j with l_j > l_i. -/
 def decreasingPosition (l : n → ℤ) (i : n) : ℕ := #{j : n | l i < l j}
 
-end New
+end MatrixAlgebra
 
 end
 
-namespace New
+namespace MatrixAlgebra
 
 variable {Φ : Type} {R : Type} [CommRing R] {n : Φ → Type}
 
@@ -62,9 +64,9 @@ lemma permArray_apply_ne (e : ∀ τ : Φ, n τ → ℕ) (x : ((τ : Φ) × n τ
     (h : e x.1.1 x.1.2 ≠ x.2) : (permArray e x : R) = 0 := by
   simp [permArray, h]
 
-end New
+end MatrixAlgebra
 
-namespace New
+namespace MatrixAlgebra
 
 open MvPolynomial
 
@@ -74,11 +76,11 @@ variable (m R : Type) [CommRing R]
 `i : ℕ`. -/
 abbrev MatrixPoly : Type := MvPolynomial (m × ℕ) R
 
-end New
+end MatrixAlgebra
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open MvPolynomial Module Finset Matrix Nat Sigma Finsupp Fintype Function
 
@@ -90,13 +92,13 @@ sum of `κ τ h` over `i < h < N τ`. -/
 def diagramWeight : Φ × ℕ →₀ ℕ :=
   ∑ τ : Φ, ∑ h ∈ range (N τ), κ τ h • ∑ i ∈ range h, Finsupp.single (τ, i) 1
 
-end New
+end MatrixAlgebra
 
 end
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open NumberField Polynomial Function
 
@@ -112,6 +114,6 @@ abbrev Weight : Type := (InfinitePlace E → ℕ → ℕ) × (InfinitePlace E �
 def heckePoly {R : Type} [CommRing R] (q N : ℕ) (t : ℕ → R) : R[X] :=
   ∑ j ∈ Finset.range (N + 1), C ((-1) ^ j * q ^ j.choose 2 * t j) * X ^ (N - j)
 
-end New
+end MatrixAlgebra
 
 end

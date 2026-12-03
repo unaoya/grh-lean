@@ -16,24 +16,26 @@ by a Heisenberg representation `ρ`. The file proves superposition and Schur's l
 
 ## Main definitions and results
 
-* `New.Heisenberg W`: a continuous alternating bicharacter `β`, the cocycle of a Heisenberg group.
-* `New.Heisenberg.IsVacuum`: a function `e` on `W` that plays the part of the matrix coefficient of
+* `Weil.Heisenberg W`: a continuous alternating bicharacter `β`, the cocycle of a Heisenberg group.
+* `Weil.Heisenberg.IsVacuum`: a function `e` on `W` that plays the part of the matrix coefficient of
   a vacuum vector (a Gaussian, or a lattice indicator times a semicharacter).
-* `New.Heisenberg.MultiplierAction`: a group `G` acting on `W` by symmetries, with a multiplier `Δ`
+* `Weil.Heisenberg.MultiplierAction`: a group `G` acting on `W` by symmetries, with a multiplier `Δ`
   that turns a double integral of `e` and `β` attached to the action into a given `c` (by default
   `1`).
-* `New.Heisenberg.IsVacuum.Model`: integrable v with v x = ∫ v y β(y, x) e(x - y), a Banach space
-  for the L¹ norm, with the representation `New.Heisenberg.IsVacuum.heisenbergRep`, the vector
-  `New.Heisenberg.IsVacuum.vacElem` and the form `New.Heisenberg.IsVacuum.modelInner`.
-* `New.Heisenberg.IsVacuum.form_eq_mul_modelInner`,
-  `New.Heisenberg.IsVacuum.eq_smul_one_of_commute`: Schur's lemma. An invariant form is a multiple
+* `Weil.Heisenberg.IsVacuum.Model`: integrable v with v x = ∫ v y β(y, x) e(x - y), a Banach space
+  for the L¹ norm, with the representation `Weil.Heisenberg.IsVacuum.heisenbergRep`, the vector
+  `Weil.Heisenberg.IsVacuum.vacElem` and the form `Weil.Heisenberg.IsVacuum.modelInner`.
+* `Weil.Heisenberg.IsVacuum.form_eq_mul_modelInner`,
+  `Weil.Heisenberg.IsVacuum.eq_smul_one_of_commute`: Schur's lemma. An invariant form is a multiple
   of the inner product, and a bounded operator that commutes with the representation is a scalar.
-  `New.Heisenberg.IsVacuum.integral_form_eq_mul_modelInner` treats a form given as an integral.
+  `Weil.Heisenberg.IsVacuum.integral_form_eq_mul_modelInner` treats a form given as an integral.
 
 ## Relation to the literature
 
 Known; see `Lib.Weil.Construction.WeilOperators` for sources.
 -/
+
+open Analysis MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -42,7 +44,7 @@ noncomputable section
 /-!
 ## Heisenberg cocycles, representations, vacua and multiplier actions
 
-* `New.Heisenberg.Rep`: isometric operators `ρ x` with `ρ x ∘ ρ y = β x y • ρ (x + y)`.
+* `Weil.Heisenberg.Rep`: isometric operators `ρ x` with `ρ x ∘ ρ y = β x y • ρ (x + y)`.
 -/
 
 section Heisenberg
@@ -53,7 +55,7 @@ variable (W : Type*) [AddCommGroup W] [TopologicalSpace W]
 
 /-- A continuous function β on W × W, W an abelian group with a topology, with values of modulus
 one, multiplicative in each variable, and β(x,x) = 1. -/
-structure New.Heisenberg where
+structure Weil.Heisenberg where
   /-- The bicharacter `β x y`, a complex-valued function on `W × W`. -/
   β : W → W → ℂ
   /-- `β` is multiplicative in its first variable. -/
@@ -67,7 +69,7 @@ structure New.Heisenberg where
   /-- `β` is jointly continuous on `W × W`. -/
   cont : Continuous fun p : W × W ↦ β p.1 p.2
 
-namespace New.Heisenberg
+namespace Weil.Heisenberg
 
 variable {W} [MeasurableSpace W]
   (H : Heisenberg W) (μ : outParam (Measure W)) (e : outParam (W → ℂ))
@@ -124,14 +126,14 @@ structure MultiplierAction (G : Type*) [Group G] [TopologicalSpace G] [DistribMu
       Δ g * Δ h * Δ (g * h)⁻¹ *
         ∫ x : W, ∫ y : W, e (h • x) * e ((g * h) • y) * β H x y * e (x + y) ∂μ ∂μ = c g h
 
-end New.Heisenberg
+end Weil.Heisenberg
 
 end Heisenberg
 
 /-!
 ## First properties of cocycles, representations and vacua
 
-* `New.Heisenberg.IsVacuum.integral_norm_sq_eq_one`, `New.Heisenberg.IsVacuum.norm_le_one`: a vacuum
+* `Weil.Heisenberg.IsVacuum.integral_norm_sq_eq_one`, `Weil.Heisenberg.IsVacuum.norm_le_one`: a vacuum
   has `L²` norm one and is bounded by one.
 -/
 
@@ -139,7 +141,7 @@ section HeisenbergBasic
 
 open MeasureTheory Complex
 
-namespace New.Heisenberg
+namespace Weil.Heisenberg
 
 variable {W : Type*} [AddCommGroup W] [TopologicalSpace W] {H : Heisenberg W}
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
@@ -206,7 +208,7 @@ lemma IsVacuum.norm_le_one (he : H.IsVacuum μ e) : ‖e x‖ ≤ 1 := by
       norm_integral_le_integral_norm _
     _ = 1 := by simpa only [h_integrand] using he.integral_norm_sq_eq_one
 
-end New.Heisenberg
+end Weil.Heisenberg
 
 end HeisenbergBasic
 
@@ -214,11 +216,11 @@ end HeisenbergBasic
 ## A Heisenberg representation twisted by a group element
 
 A group `G` acting on `W` and preserving the bicharacter `β` (a part of
-`New.Heisenberg.MultiplierAction`) twists any Heisenberg representation: `New.Heisenberg.Rep.moveBy`
+`Weil.Heisenberg.MultiplierAction`) twists any Heisenberg representation: `Weil.Heisenberg.Rep.moveBy`
 is `x ↦ ρ (g • x)`.
 -/
 
-namespace New.Heisenberg.Rep
+namespace Weil.Heisenberg.Rep
 
 variable {W : Type*} [AddCommGroup W] [TopologicalSpace W]
   {H : Heisenberg W} [MeasurableSpace W]
@@ -239,16 +241,16 @@ def moveBy : H.Rep X where
 @[simp]
 lemma moveBy_one : R.moveBy A 1 = R := by simp [moveBy]
 
-end New.Heisenberg.Rep
+end Weil.Heisenberg.Rep
 
 /-!
 ## The L¹ reproducing model of a vacuum and Schur's lemma
 
-* `New.Heisenberg.Rep.integrated`: the integrated action ∫ v y • R.ρ y f on any representation R.
-* `New.Heisenberg.IsVacuum.map_eq_integral`, `New.Heisenberg.IsVacuum.hom_ext` (superposition):
+* `Weil.Heisenberg.Rep.integrated`: the integrated action ∫ v y • R.ρ y f on any representation R.
+* `Weil.Heisenberg.IsVacuum.map_eq_integral`, `Weil.Heisenberg.IsVacuum.hom_ext` (superposition):
   every v is the integral of the translates of the vacuum against v, so these translates determine
   bounded maps.
-* `New.Heisenberg.IsVacuum.integrated_eq_smul`: in the model itself, the integrated action of v on
+* `Weil.Heisenberg.IsVacuum.integrated_eq_smul`: in the model itself, the integrated action of v on
   w is w(0) • v.
 -/
 
@@ -256,7 +258,7 @@ section Model
 
 open MeasureTheory ComplexConjugate Subtype LinearMap DFunLike
 
-namespace New.Heisenberg
+namespace Weil.Heisenberg
 
 variable {W : Type*} [AddCommGroup W] [TopologicalSpace W]
   (H : Heisenberg W) [MeasurableSpace W] [IsTopologicalAddGroup W] [BorelSpace W]
@@ -390,7 +392,7 @@ lemma continuous : Continuous v := by
 /-! ### The representation, the vacuum vector and the inner product -/
 
 /-- The Heisenberg representation on the model: y acts by the L¹ isometry that sends v to
-x ↦ β(y, x) v(x - y), see `New.Heisenberg.IsVacuum.heisenbergOp_apply`. -/
+x ↦ β(y, x) v(x - y), see `Weil.Heisenberg.IsVacuum.heisenbergOp_apply`. -/
 def heisenbergRep : H.Rep he.Model :=
   -- the twisted translation `x ↦ H.β y x * v (x - y)`, an isometry for the `L¹` norm
   let ρ (y : W) : he.Model →ₗᵢ[ℂ] he.Model :=
@@ -572,7 +574,7 @@ variable {H} [CompleteSpace X]
 /-! ### The integrated action -/
 
 /-- The integrated action of the model on a representation R in a complex Banach space X: the
-bounded bilinear map (v, f) ↦ ∫ v(y) • R.ρ y f dμ(y), see `New.Heisenberg.Rep.integrated_apply`. -/
+bounded bilinear map (v, f) ↦ ∫ v(y) • R.ρ y f dμ(y), see `Weil.Heisenberg.Rep.integrated_apply`. -/
 def Rep.integrated : he.Model →L[ℂ] X →L[ℂ] X :=
   he.kernelIntegral (RingHom.id ℂ) R.ρ (by fun_prop) (by simp [norm_map])
 
@@ -741,7 +743,7 @@ lemma form_eq_mul_modelInner [LocallyCompactSpace W] (B : Model H →L⋆[ℂ] M
 
 end IsVacuum
 
-end New.Heisenberg
+end Weil.Heisenberg
 
 end Model
 

@@ -13,9 +13,14 @@ Dividing the generator of `I * ∏_{w ∈ S} w` by an idele with the valuations 
 Source: undetermined.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New.Modulus
+namespace AutomorphicForm
+end AutomorphicForm
+namespace NumberFields.Modulus
+open AutomorphicForm
 
 open Finset NumberField UniqueFactorizationMonoid Multiset IsDedekindDomain.HeightOneSpectrum
 
@@ -48,4 +53,6 @@ lemma valued_generator_div_of_ideal_eq_mul_prod (𝔪 : Modulus E) {I : Ideal (�
     mul_comm, mul_right_inj' WithZero.exp_ne_zero] at h_val
   split_ifs at h_val ⊢ with hw <;> simp [h_val]
 
-end New.Modulus
+end NumberFields.Modulus
+namespace AutomorphicForm
+end AutomorphicForm

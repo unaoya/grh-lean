@@ -42,15 +42,17 @@ Source: new. The failure to be tied at the auxiliary primes, bounded for this pr
 See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Finset
 

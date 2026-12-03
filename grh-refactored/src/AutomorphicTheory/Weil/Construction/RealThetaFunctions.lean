@@ -11,20 +11,25 @@ The file gives its integral formula and the inner product of integrated Fock vec
 
 ## Main definitions and results
 
-* `New.Space.eq_zero_of_apply_realVec_eq_zero`: f is determined by its values on real vectors, by
+* `UnitaryGroups.Space.eq_zero_of_apply_realVec_eq_zero`: f is determined by its values on real vectors, by
   strong approximation and quasi-periodicity under rational vectors.
-* `New.Space.entireTheta`: the function Θ_f(y) = f(y) exp(|y|²/2).
-* `New.Space.entireTheta_eq_integral`, `New.Space.differentiable_entireTheta`: if all signs are +1
-  and inserting the Gaussian as real vector (`New.Space.projReal`) fixes f, then Θ_f is an integral
+* `UnitaryGroups.Space.entireTheta`: the function Θ_f(y) = f(y) exp(|y|²/2).
+* `UnitaryGroups.Space.entireTheta_eq_integral`, `UnitaryGroups.Space.differentiable_entireTheta`: if all signs are +1
+  and inserting the Gaussian as real vector (`UnitaryGroups.Space.projReal`) fixes f, then Θ_f is an integral
   against the kernel exp(∑ y_p conj w_p), hence entire.
-* `New.Space.theta_integrated_polyVector_eq_integral_entireTheta`: if all signs are +1, the theta
+* `UnitaryGroups.Space.theta_integrated_polyVector_eq_integral_entireTheta`: if all signs are +1, the theta
   value of v_P ⊗ f for a polynomial vector v_P is ∫ P(conj y) Θ_f(y) exp(−|y|²) dy.
 -/
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 /-! ## Inner products and theta values of real data -/
 
@@ -37,7 +42,7 @@ variable {E n : Type*}
   (V : Space E n s) (v w : IsVacuum.Model (realHeisenberg (realSigns E s))) (f f' : 𝒮 V)
 
 /-- For v in the Fock space, f in 𝒮(V) and a bounded linear map T from 𝒮(V) to a Banach space,
-T(v ⊗ f) = ∫ v(y) T(ϱ(y) f) dy, with y over real vectors in Fock coordinates (`New.realVec`). -/
+T(v ⊗ f) = ∫ v(y) T(ϱ(y) f) dy, with y over real vectors in Fock coordinates (`Weil.realVec`). -/
 lemma map_integrated_eq_integral_realVec {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
     [CompleteSpace Y] (T : 𝒮 V →L[ℂ] Y) :
     T (V.integrated v f) = ∫ y : NumberField.InfinitePlace E × n → ℂ,
@@ -77,9 +82,9 @@ lemma eq_zero_of_integrated_eq_zero (hf : V.projReal f ≠ 0) (h_zero : V.integr
     ((mul_eq_zero_iff_right fun h_self ↦ hf (V.eq_zero_of_dataInner_self h_self)).1 h_norm)
 
 /-- For `v` in the Fock space and `f` in 𝒮(V), `θ(v ⊗ f) = ∫ v(y) f(realVec y) dy`, where
-`v ⊗ f = ∫ v(y) ϱ(y)f dy` is `New.Space.integrated` and `f(x) = θ(ϱ(x)f)`. Here `y` runs over
+`v ⊗ f = ∫ v(y) ϱ(y)f dy` is `UnitaryGroups.Space.integrated` and `f(x) = θ(ϱ(x)f)`. Here `y` runs over
 complex vectors indexed by (infinite place, coordinate) with the measure
-`New.Fock.normalizedVolume`, and `realVec` turns `y` into an adelic vector by scaling the
+`Analysis.Fock.normalizedVolume`, and `realVec` turns `y` into an adelic vector by scaling the
 coordinates at `τ` by `(2π Im τ(ȷ))^(−1/2)`, with zero at the finite places. -/
 lemma theta_integrated :
     V.θ (V.integrated v f) = ∫ y : NumberField.InfinitePlace E × n → ℂ,
@@ -91,8 +96,8 @@ end RealData
 /-!
 ## The theta function on real vectors
 
-A datum f in `New.𝒮` V is applied to an adelic vector x as f(x) = θ(ϱ(x)f), θ the theta functional
-of V. Here this function is restricted to real vectors, `New.realVec` y, with y in complex Fock
+A datum f in `Weil.𝒮` V is applied to an adelic vector x as f(x) = θ(ϱ(x)f), θ the theta functional
+of V. Here this function is restricted to real vectors, `Weil.realVec` y, with y in complex Fock
 coordinates and finite part zero.
 -/
 
@@ -197,10 +202,10 @@ lemma differentiable_entireTheta (hs : s = 1) (h_projReal : V.projReal f = f) :
 /-- Let all signs be +1, let `P` be a complex polynomial in the Fock coordinates, and let `f` be an
 element of 𝒮(V). Then `θ(v_P ⊗ f) = ∫ P(conj y) Θ_f(y) exp(−|y|²) dy`, where
 `v_P(x) = P(ζ(x))·exp(−|x|²/2)`, with ζ the holomorphic coordinates (`holomorphicCoord`), here
-ζ(x) = conj x since all signs are +1, is the polynomial vector (`New.Fock.polyVector`) and
-`v ⊗ f = ∫ v(y) ϱ(y)f dy` (`New.Space.integrated`). Here `Θ_f(y) = θ(ϱ(y)f)·exp(|y|²/2)`
+ζ(x) = conj x since all signs are +1, is the polynomial vector (`Weil.Fock.polyVector`) and
+`v ⊗ f = ∫ v(y) ϱ(y)f dy` (`UnitaryGroups.Space.integrated`). Here `Θ_f(y) = θ(ϱ(y)f)·exp(|y|²/2)`
 (`entireTheta`), and `y` runs over complex vectors indexed by (infinite place, coordinate) with the
-measure `New.Fock.normalizedVolume`. -/
+measure `Analysis.Fock.normalizedVolume`. -/
 lemma theta_integrated_polyVector_eq_integral_entireTheta (hs : s = 1)
     (P : MvPolynomial (NumberField.InfinitePlace E × n) ℂ) (f : 𝒮 V) :
     V.θ (V.integrated (polyVector (realSigns E s) P) f) = ∫ y : NumberField.InfinitePlace E × n → ℂ,
@@ -225,4 +230,6 @@ lemma theta_integrated_polyVector_eq_integral_entireTheta (hs : s = 1)
         ring
 end EntireTheta
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil

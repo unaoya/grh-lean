@@ -9,13 +9,15 @@ Integral roots of unity of orders dividing 5040 give a fourth root and a quadrat
 The lemmas compute their trace, norm and conjugation.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
 open NumberField IsCMField
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
@@ -94,6 +96,6 @@ lemma skewUnitGenerator_spec {ζ : 𝓞 E} (hζ : IsPrimitiveRoot ζ 5040) :
 
 end HasPrimitiveRoot5040
 
-end New
+end NumberFields
 
 end

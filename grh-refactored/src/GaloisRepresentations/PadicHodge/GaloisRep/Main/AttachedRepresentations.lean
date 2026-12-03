@@ -12,38 +12,38 @@ This file sets up the statement that eigenforms on a definite unitary group have
 representations. Here `ιℓ` identifies `ℂ` with an algebraic closure of `ℚ_ℓ`, and `P` is a system of
 complex polynomials, one for each finite place. A continuous representation `ρ` with non-degenerate
 trace form, with an open map `j` to the Galois group, is attached to `P` when, along most Frobenius
-elements (the filter `New.mostFrobenii`), its characteristic polynomials approach `ιℓ (P w)`. The
+elements (the filter `NumberFields.mostFrobenii`), its characteristic polynomials approach `ιℓ (P w)`. The
 file shows that the characteristic polynomials are then determined by `P`, so two attached
 representations have the same traces. It also shows that the representation attached to an
 eigenform on the definite unitary group of rank one is the avatar of an algebraic Hecke character.
 
 ## Main definitions and results
 
-* `New.GaloisRep.Attached`: a representation `ρ` of a topological group `H`, together with a map `j`
+* `PadicHodge.GaloisRep.Attached`: a representation `ρ` of a topological group `H`, together with a map `j`
   from `H` to the Galois group (by default the identity), is attached to `P`. This means that `ρ` is
-  continuous, has a non-degenerate trace form (`New.IsTraceNondeg`), `j` is open, and along most
+  continuous, has a non-degenerate trace form (`MatrixAlgebra.IsTraceNondeg`), `j` is open, and along most
   Frobenius elements the characteristic polynomials of `ρ` approach `ιℓ (P w)`.
-* `New.GaloisRep.SphericalCompat`: the statement that an attached representation exists, and that
-  every attached representation satisfies `New.GaloisRep.IsCompatibleAt` (unramified or crystalline,
+* `PadicHodge.GaloisRep.SphericalCompat`: the statement that an attached representation exists, and that
+  every attached representation satisfies `PadicHodge.GaloisRep.IsCompatibleAt` (unramified or crystalline,
   Hodge–Tate jumps, Hecke polynomial) at a place `w` where the form is spherical.
-* `New.GaloisRep.Attached.tendsto_charpoly_coeff`: `ιℓ (P w)` tends to `det (X - ρ x)` as the
+* `PadicHodge.GaloisRep.Attached.tendsto_charpoly_coeff`: `ιℓ (P w)` tends to `det (X - ρ x)` as the
   Frobenius element at `w` tends to `j x`.
-* `New.GaloisRep.Attached.trace_eq`: two representations attached to `P` have the same traces.
-* `New.IsRankOneCharacter`: the infinity type of an algebraic Hecke character `θ` and its values at
+* `PadicHodge.GaloisRep.Attached.trace_eq`: two representations attached to `P` have the same traces.
+* `PadicHodge.IsRankOneCharacter`: the infinity type of an algebraic Hecke character `θ` and its values at
   split places are read off from a form on `U(1)` and its weight.
-* `New.GaloisRep.Attached.exists_det_eq_avatar`: in rank one, an attached representation is the
+* `PadicHodge.GaloisRep.Attached.exists_det_eq_avatar`: in rank one, an attached representation is the
   avatar of such a character `θ`.
 
 Notions from other files:
-* `New.Ω`: an algebraic closure of `ℚ`.
-* `New.Gf E n`: the finite adelic points of the definite unitary group of the CM field `E`.
-* `New.IsEigenform f P`: `f ≠ 0`, and at almost all `w` of prime norm, `w` is split and `f` is
-  spherical with Hecke polynomial `P w` (`New.HasHeckePolyAt`).
-* `New.mostFrobenii E`: a filter on triples `(w, A, s)` of a place `w` of prime norm, a place `A` of
-  `Ω` over `w` and a geometric Frobenius element `s` at `A` (`New.FrobeniusDatum`). "Most" means:
+* `NumberFields.Ω`: an algebraic closure of `ℚ`.
+* `UnitaryGroups.Gf E n`: the finite adelic points of the definite unitary group of the CM field `E`.
+* `PadicHodge.IsEigenform f P`: `f ≠ 0`, and at almost all `w` of prime norm, `w` is split and `f` is
+  spherical with Hecke polynomial `P w` (`AutomorphicForm.HasHeckePolyAt`).
+* `NumberFields.mostFrobenii E`: a filter on triples `(w, A, s)` of a place `w` of prime norm, a place `A` of
+  `Ω` over `w` and a geometric Frobenius element `s` at `A` (`NumberFields.FrobeniusDatum`). "Most" means:
   every non-empty open set of the Galois group has a non-empty open part `O` such that, for almost
   all `w`, the property holds for every triple with `s` in `O`.
-* `New.mostFrobeniiAt E g`: the same filter, refined by the condition that `s` lies near `g`.
+* `PadicHodge.mostFrobeniiAt E g`: the same filter, refined by the condition that `s` lies near `g`.
 
 ## Relation to the literature
 
@@ -52,9 +52,12 @@ Known; see `Lib.GaloisRep.Main.OddRank` for sources.
 
 /-! ## Attached representations and the existence statement -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type} [Field E] [NumberField E] [Algebra E Ω]
   [Fintype n] [DecidableEq n]
@@ -184,11 +187,11 @@ lemma isRoot_of_isRoot_charpoly {m K : Type*} [Fintype m] [DecidableEq m] [Field
     simpa [hP] using charpoly_dvd_charpoly_aeval_comp (Y := M) P
   exact eq_zero_of_pow_eq_zero (by simpa using hx.dvd h_dvd : P.eval x ^ Fintype.card m = 0)
 
-end New.GaloisRep
+end PadicHodge.GaloisRep
 
 /-! ## Characteristic polynomials and traces of attached representations -/
 
-namespace New
+namespace PadicHodge
 
 open Matrix Polynomial Filter Topology Metric IsUltrametricDist Units
 variable {ℓ : ℕ} [ThePrime ℓ] {E n H : Type} [Field E] [EmbeddedNumberField E] [Fintype n]
@@ -227,9 +230,10 @@ lemma continuous_coeff_charpoly (i : ℕ) :
     (MvPolynomial.continuous_eval _).comp (by fun_prop)
   exact h_eval.congr fun M ↦ charpoly.univ_coeff_eval₂Hom n (RingHom.id _) M.uncurry i
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep in
 /-- Here `E` is a number field embedded in `Ω` (`EmbeddedNumberField`). Let `ρ` be attached through
 an open map `j` to the system of polynomials `P` (`GaloisRep.Attached`). As the Frobenius element at
-`w` tends to `j x` (along most Frobenius data `(w, A, s)`, `New.mostFrobeniiAt`), the `i`-th
+`w` tends to `j x` (along most Frobenius data `(w, A, s)`, `PadicHodge.mostFrobeniiAt`), the `i`-th
 coefficient of `P w`, transported by `ιℓ`, tends to that of the characteristic polynomial of
 `ρ x`. -/
 lemma GaloisRep.Attached.tendsto_charpoly_coeff [PadicIso ℓ] (hρ : Attached P ρ j) (x : H) (i : ℕ) :
@@ -248,6 +252,7 @@ lemma GaloisRep.Attached.tendsto_charpoly_coeff [PadicIso ℓ] (hρ : Attached P
   -- every point of an ultrametric ball is a centre of it
   rwa [closedBall_eq_of_mem hz, mem_closedBall_iff_norm']
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep in
 /-- If `ρ` on `H` and `σ` on `G`, of the same rank, are attached to the same system `P` through maps
 `j`, `j'` to `Gal(Ω/E)`, then `ρ x` and `σ y` have the same trace whenever `j x = j' y`. -/
 lemma GaloisRep.Attached.trace_eq [PadicIso ℓ] {G : Type} [Group G] [TopologicalSpace G]
@@ -259,7 +264,7 @@ lemma GaloisRep.Attached.trace_eq [PadicIso ℓ] {G : Type} [Group G] [Topologic
       (by simpa only [hxy] using hσ.tendsto_charpoly_coeff y i)
   simp [h_char, trace_eq_sum_roots_charpoly]
 
-end New
+end PadicHodge
 
 /-!
 ## Rank one: the avatar of an algebraic Hecke character
@@ -267,21 +272,21 @@ end New
 The Galois representation attached to an eigenform on the definite unitary group of rank one is
 computed from a character extending the scalars by which elements act on the form. This is used
 to prove local-global compatibility for algebraic Hecke characters
-(`New.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040`).
+(`Selmer.GaloisRep.avatarCompatAt_of_hasPrimitiveRoot5040`).
 
-`New.AlgHeckeChar E` consists of pairs of a character of the finite ideles with open kernel and an
+`ClassField.AlgHeckeChar E` consists of pairs of a character of the finite ideles with open kernel and an
 infinity type that gives its values on principal ideles;
-`New.AlgHeckeChar.avatar` is its `ℓ`-adic avatar. `New.ofSplitPlace hw g` is the element of the
-finite adelic unitary group with component `g` at the split place `w`, and `New.rightRegular` is
-right translation. `New.scalarFin (Fin 1) (New.divStar x)` is the element `x / star x` of `U(1)`.
+`ClassField.AlgHeckeChar.avatar` is its `ℓ`-adic avatar. `UnitaryGroups.ofSplitPlace hw g` is the element of the
+finite adelic unitary group with component `g` at the split place `w`, and `NumberFields.rightRegular` is
+right translation. `Weil.scalarFin (Fin 1) (ClassField.divStar x)` is the element `x / star x` of `U(1)`.
 -/
 
-open Finset Matrix Fintype Filter Representation New
+open Finset Matrix Fintype Filter Representation
 open NumberField (InfinitePlace)
 
 /-- The scalars by which elements of a commutative group act on a non-zero vector `f` extend to a
 character of the whole group. -/
-lemma New.exists_character_of_eigenvalues {A V : Type*} [CommGroup A] [AddCommGroup V] [Module ℂ V]
+lemma PadicHodge.exists_character_of_eigenvalues {A V : Type*} [CommGroup A] [AddCommGroup V] [Module ℂ V]
     (ρ : Representation ℂ A V) {f : V} (hf : f ≠ 0) :
     ∃ χ : A →* ℂˣ, ∀ (x : A) (c : ℂ), ρ x f = c • f → χ x = c := by
   -- On the subgroup `H` of pairs `(x, c)` with `ρ x f = c • f`, `c` is determined by `x`; since
@@ -306,14 +311,14 @@ variable {E : Type} [Field E] [CMType E]
 
 /-- The map `x ↦ x / star x` (`divStar`) from the finite ideles of `E` to the norm-one adeles, read
 as scalar matrices in `U(1)` (`scalarFin`), is continuous. -/
-lemma New.continuous_scalarFin_divStar :
+lemma PadicHodge.continuous_scalarFin_divStar :
     Continuous fun x : (𝔸f E)ˣ ↦ scalarFin (Fin 1) (divStar x) :=
   (U.isClosedEmbedding_coe isUnit_one).continuous_iff.2 <|
     .matrix_diagonal (continuous_pi fun _ ↦ continuous_subtype_val.comp divStar.continuous)
 
 /-- At a split place `w`, the element `x / star x` of `U(1)` for the idele with component `x` at `w`
 and `1` elsewhere is the scalar matrix `x` embedded at `w`. -/
-lemma New.scalarFin_divStar_locIdele {w : FinPlace E} (hw : w.IsSplit) (x : (LocField w)ˣ) :
+lemma PadicHodge.scalarFin_divStar_locIdele {w : FinPlace E} (hw : w.IsSplit) (x : (LocField w)ˣ) :
     scalarFin (Fin 1) (divStar (locIdele w x)) = ofSplitPlace hw (.scalar (Fin 1) x) := by
   refine Subtype.ext (Units.ext ?_)
   change Matrix.diagonal (fun _ ↦ (locIdele w x).val * star (locIdele w x)⁻¹.val) = _
@@ -322,7 +327,7 @@ lemma New.scalarFin_divStar_locIdele {w : FinPlace E} (hw : w.IsSplit) (x : (Loc
 /-- Let `f` be a form on `U(1)` whose weight is the power `κ` of the determinant. For `x` in `Eˣ`,
 right translation by `x / star x` multiplies `f` by `∏ v, (star (Φ v x) / Φ v x) ^ κ v`, where
 `Φ v` is the embedding of the CM type at the infinite place `v`. -/
-lemma New.apply_mul_scalarFin_divStar_principalIdele {κ : InfinitePlace E → ℤ}
+lemma PadicHodge.apply_mul_scalarFin_divStar_principalIdele {κ : InfinitePlace E → ℤ}
     {f : Gf E (Fin 1) → WeylIndex (Fin 1) (0 : InfinitePlace E → ℕ → ℕ) → ℂ}
     (hf : f ∈ (stdSpace E (Fin 1)).AlgebraicForm (0, κ)) (x : Eˣ) :
     (fun g : Gf E (Fin 1) ↦ f (g * scalarFin (Fin 1) (divStar (principalIdele x)))) =
@@ -343,7 +348,7 @@ lemma New.apply_mul_scalarFin_divStar_principalIdele {κ : InfinitePlace E → �
 /-- If a function `f` on `U(1)` is spherical with Hecke polynomial `Q` at the split place `w`
 (`HasHeckePolyAt`), then right translation by a uniformiser `ϖ` of `E_w`, embedded at `w`
 (`ofSplitPlace`), multiplies `f` by the scalar `-Q(0)`. -/
-lemma New.HasHeckePolyAt.rightRegular_ofSplitPlace_scalar {M : Type} {f : Gf E (Fin 1) → M → ℂ}
+lemma AutomorphicForm.HasHeckePolyAt.rightRegular_ofSplitPlace_scalar {M : Type} {f : Gf E (Fin 1) → M → ℂ}
     {w : FinPlace E} {hw : w.IsSplit} {Q : Polynomial ℂ} (hQ : HasHeckePolyAt f w hw Q)
     {ϖ : (LocField w)ˣ} (hϖ : Valued.v ϖ.val = WithZero.exp (-1)) :
     rightRegular ℂ (Gf E (Fin 1)) (M → ℂ) (ofSplitPlace hw (.scalar (Fin 1) ϖ)) f = -Q.coeff 0 •
@@ -365,7 +370,7 @@ open scoped Classical in
 infinity type is `± κ`, and at a split place `w` its value at `locIdele w x`, the idele with
 component `x` at `w` and `1` elsewhere, is the scalar by which `x` acts on `f`, when there is
 one. -/
-structure New.IsRankOneCharacter (κ : InfinitePlace E → ℤ)
+structure PadicHodge.IsRankOneCharacter (κ : InfinitePlace E → ℤ)
     (f : Gf E (Fin 1) → WeylIndex (Fin 1) (0 : InfinitePlace E → ℕ → ℕ) → ℂ)
     (θ : AlgHeckeChar E) : Prop where
   /-- The exponent at `σ` is `± κ v` for the place `v` of `σ`, with `+` when `σ` is the embedding
@@ -382,12 +387,13 @@ structure New.IsRankOneCharacter (κ : InfinitePlace E → ℤ)
     (hx : Valued.v x.val = WithZero.exp (-1)) {Q : Polynomial ℂ} (hQ : HasHeckePolyAt f w hw Q) :
     θ.val.1 (locIdele w x) = -Q.coeff 0
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep in
 /-- Let `r` be attached to the Hecke polynomials `P` of an eigenform `f` on `U(1)` whose weight is
 the power `κ` of the determinant (`Attached`: their characteristic polynomials approximate `ιℓ P`
 at most Frobenius elements). Then `det r` is the `ℓ`-adic avatar (the associated Galois character)
 of an algebraic Hecke character `θ` whose infinity type and values at split places are read off from
-`κ` and `f` (`New.IsRankOneCharacter`). -/
-lemma New.GaloisRep.Attached.exists_det_eq_avatar {E : Type} [Field E] [CMType E]
+`κ` and `f` (`PadicHodge.IsRankOneCharacter`). -/
+lemma PadicHodge.GaloisRep.Attached.exists_det_eq_avatar {E : Type} [Field E] [CMType E]
     {κ : InfinitePlace E → ℤ} {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Algebra E Ω]
     {f : Gf E (Fin 1) → WeylIndex (Fin 1) (0 : InfinitePlace E → ℕ → ℕ) → ℂ}
     {P : FinPlace E → Polynomial ℂ} {r : GalRep ℓ E (Fin 1)} (hr : Attached P r)

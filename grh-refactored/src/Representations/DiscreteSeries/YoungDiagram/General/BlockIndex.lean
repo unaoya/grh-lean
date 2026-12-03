@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Speed
 
 /-! # Indices for repeated blocks -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 open Fintype
 
@@ -86,4 +88,4 @@ lemma BlockIndex.card {S T : Type u} [Fintype S] [Fintype T] (j : ℕ) :
     card (BlockIndex S T j) = card S + j * card T := by
   simp [card_congr (equivSum (.refl S) j)]
 
-end New
+end DiscreteSeries

@@ -24,18 +24,18 @@ set of finite places read as one ring.
   the group of integral isometries, and the fact that `F.groupMeasure` is a Haar measure.
 
 The form `h` has Gram matrix `T.splitGram`: `ϱ` hyperbolic planes and a middle block `T`. The number
-`ϱ` comes from the shape `𝔰`. `New.unitaryLevel integers g J` is the congruence subgroup `K(g)` of
+`ϱ` comes from the shape `𝔰`. `MatrixAlgebra.unitaryLevel integers g J` is the congruence subgroup `K(g)` of
 the unitary group (integral elements congruent to `1` modulo `g`), `P.modulus u` is the factor by
 which a unit `u` scales the volume, and `z` is the last vector of the frame e_0, …, e_(ϱ-1), z.
 
 Notions from other files:
 * `PoincareMap.latticeMiddleGram`: The Gram matrix of X₀ ⊕ Az in the basis x_i (i ≠ k₀), v, z, where
   v = x_{k₀}/p̄ + z/N and N = p p̄.
-* `New.idealZeta`: The ideal zeta sum ∑ [R : I]^(−s) over the ideals I of finite index in R, for a
+* `NumberFields.idealZeta`: The ideal zeta sum ∑ [R : I]^(−s) over the ideals I of finite index in R, for a
   natural number s, with values in [0, ∞].
 * `PoincareMap.Floors.HyperbolicBasis`: A basis of the middle block made of a first hyperbolic pair, `m`
   more pairs and an orthonormal part indexed by `ι`.
-* `New.Shape.Form.besselU`, `New.Shape.Form.besselH`: The block upper unitriangular isometries, and
+* `MatrixAlgebra.Shape.Form.besselU`, `MatrixAlgebra.Shape.Form.besselH`: The block upper unitriangular isometries, and
   the isometries that fix all basis vectors outside X₀.
 
 ## Relation to the literature
@@ -45,14 +45,16 @@ Source: new. Part of the proof of the Poincaré map estimate, shown for this pro
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ENNReal Sum Fintype PlaceData FloorGroups Pointwise Place
   SemilocalField Finset

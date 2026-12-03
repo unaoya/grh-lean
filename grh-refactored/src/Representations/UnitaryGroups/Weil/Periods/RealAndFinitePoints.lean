@@ -19,6 +19,8 @@ Notions used in the statements:
 * A level `K` (`IsLevel K`) is an open subgroup of `G_f` inside the standard compact subgroup.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open MeasureTheory Measure
@@ -27,7 +29,7 @@ noncomputable section
 
 /-- If the product `μ × η` of two nonzero σ-finite measures on groups `A` and `B` is right
 invariant, then both factors are right invariant. -/
-lemma New.isMulRightInvariant_of_prod {A B : Type*} [Group A] [MeasurableSpace A] [MeasurableMul A]
+lemma UnitaryGroups.isMulRightInvariant_of_prod {A B : Type*} [Group A] [MeasurableSpace A] [MeasurableMul A]
     [Group B] [MeasurableSpace B] [MeasurableMul B] {μ : Measure A} {η : Measure B}
     [SigmaFinite μ] [SigmaFinite η] [NeZero μ] [NeZero η]
     (h_prod : (μ.prod η).IsMulRightInvariant) :
@@ -61,7 +63,7 @@ lemma New.isMulRightInvariant_of_prod {A B : Type*} [Group A] [MeasurableSpace A
       simpa only [mul_one, Set.preimage_id'] using h_rect 1 b hU_meas hT
     exact (ENNReal.mul_right_inj hU_pos.ne' hU_fin.ne).1 h_right
 
-namespace New.Grading
+namespace UnitaryGroups.Grading
 
 variable {E ι X : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [DecidableEq X]
   {s : ℕ} {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} (Y : Grading V N X s)
@@ -195,6 +197,6 @@ lemma integral_eq_mul_integral_besselReal (K : Subgroup (Gf E ι)) [hK : IsLevel
         push_cast
         ring
 
-end New.Grading
+end UnitaryGroups.Grading
 
 end

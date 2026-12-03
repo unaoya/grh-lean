@@ -12,22 +12,24 @@ against `μ`, and the fibre integrals of a continuous function of compact suppor
 `B`. This file does not construct them. It defines the relation of being at most the fibre measure
 over a point and proves that it is kept by the usual operations on measures and maps.
 
-* `New.LeFibreMeasure`: a measure `l` is at most the fibre measure over a point `b`.
-* `New.LeFibreMeasure.of_coordinates`: a parametrisation `ψ t p` of a part of `X` with
+* `Analysis.LeFibreMeasure`: a measure `l` is at most the fibre measure over a point `b`.
+* `Analysis.LeFibreMeasure.of_coordinates`: a parametrisation `ψ t p` of a part of `X` with
   `π (ψ t p) = t` and a weight `w t p`, both continuous at `t = b` and dominated by `μ`, give such a
   measure.
-* `New.LeFibreMeasure.trans`: the relation for a pair of maps follows from the relations for the two
+* `Analysis.LeFibreMeasure.trans`: the relation for a pair of maps follows from the relations for the two
   steps, the second map being continuous.
-* `New.LeFibreMeasure.map_prod`: the relation is kept by a family of maps that respect `π`.
+* `Analysis.LeFibreMeasure.map_prod`: the relation is kept by a family of maps that respect `π`.
 
 ## Relation to the literature
 
 Fibre measures: Weil, Sur la formule de Siegel dans la théorie des groupes classiques, no. 6.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace Analysis
 
 open MeasureTheory Measure Filter Topology Set ENNReal
 
@@ -219,4 +221,4 @@ theorem map [OpensMeasurableSpace X'] [OpensMeasurableSpace B] {φ : X → X'} {
 
 end LeFibreMeasure
 
-end New
+end Analysis

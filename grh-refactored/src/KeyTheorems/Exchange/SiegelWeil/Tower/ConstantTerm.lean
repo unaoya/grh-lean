@@ -29,15 +29,15 @@ Where the target space is `V'`, it is split in the same way by `X : V'.Splitting
 the quotient of the adelic unitary group `G E t` of `V` by its rational points.
 
 Notions from other files:
-* `New.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ over E: isotropic frames l, k with
+* `UnitaryGroups.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ over E: isotropic frames l, k with
   l*Jk = 1, an isometry i from V₀ orthogonal to both, and rk V = rk V₀ + 2p.
-* `New.Space.Splitting.radicalElement`, `Exchange.lineRadical`, `Exchange.lineLevi`:
+* `UnitaryGroups.Space.Splitting.radicalElement`, `Exchange.lineRadical`, `Exchange.lineLevi`:
   elements of the unipotent radical and of the Levi factor of the stabiliser of the isotropic line.
-* `New.Space.Splitting.homSlice`: The term f[x], a datum on Hom(W, V), of a datum f on Hom(W', V)
+* `UnitaryGroups.Space.Splitting.homSlice`: The term f[x], a datum on Hom(W, V), of a datum f on Hom(W', V)
   at the value x on k; θ(f) is the sum of the θ(f[x]) over rational x, and
-  `New.Space.Splitting.thetaTerm` is θ((ω(g, h) f)[x]), with ω the Weil representation
-  `New.pairWeil` of the pair.
-* `New.pairTheta`, `New.Exchange.thetaIntegral`: the theta kernel θ(ω(g, h) f) and its integral
+  `UnitaryGroups.Space.Splitting.thetaTerm` is θ((ω(g, h) f)[x]), with ω the Weil representation
+  `Weil.pairWeil` of the pair.
+* `Weil.pairTheta`, `Weil.Exchange.thetaIntegral`: the theta kernel θ(ω(g, h) f) and its integral
   over h in [U(V)].
 * `Exchange.lineTerm`: for an adele ξ, the map `lineTerm A X true ξ` from data on Hom(W', V') to
   data on Hom(W, V) sends f to the zero term (the mean along the line of `X`) of the term
@@ -51,14 +51,16 @@ KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm.
 Known; see `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix MeasureTheory Measure Units MulAction Space Splitting Submodule Pointwise Function Equiv
   WeilData

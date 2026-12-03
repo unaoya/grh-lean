@@ -19,11 +19,13 @@ Known result: the elements of a group algebra that keep the vectors fixed by a s
 action on these vectors. The related class sums are in `NumberTheory.NumberFields.Adelic.Hecke.ClassSums`.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open MonoidAlgebra
 
@@ -98,6 +100,6 @@ lemma universalLevelAlgebra_le {M : Type} [AddCommGroup M] [Module ℂ M] (ρ : 
     universalLevelAlgebra K ≤ levelAlgebra ρ K :=
   fun _ ha ↦ mem_universalLevelAlgebra.mp ha M ρ
 
-end New
+end AutomorphicForm
 
 end

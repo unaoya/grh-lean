@@ -23,14 +23,16 @@ Source: undetermined. General facts on discriminants of lattices and sums over s
 index; no full reference is recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Filling
-open New.Filling
+open MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Module ENNReal
 

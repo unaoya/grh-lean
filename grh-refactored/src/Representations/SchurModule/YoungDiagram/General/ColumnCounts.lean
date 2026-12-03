@@ -4,9 +4,11 @@ public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 
 /-! # Truncated column counts -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace SchurModule
 
 open Finset Real Nat
 
@@ -53,4 +55,4 @@ lemma boxes_eq_sum :
 
 end
 
-end New
+end SchurModule

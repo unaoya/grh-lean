@@ -10,9 +10,9 @@ public import GaloisRepresentations.Existence.Shimura.Uniformisation.Holomorphic
 The existence half of the Appell–Humbert theorem, for a projective embedding N of a uniformised
 group A(ℂ) = V/L whose class satisfies the parallelogram law.
 
-* `New.Uniformisation.appell_humbert`: the coordinates of N are theta functions for some
+* `Existence.Uniformisation.appell_humbert`: the coordinates of N are theta functions for some
   Appell–Humbert data (L, B, χ) with positive Riemann form.
-* `New.exists_analyticAt_double_eq`, `New.exists_extension_double`, `New.induction_on_double`: the
+* `Existence.exists_analyticAt_double_eq`, `Existence.exists_extension_double`, `Existence.induction_on_double`: the
   doubling equation near 0, and its continuation to the whole space by halving.
 
 Idea: the parallelogram law gives a frame on A × A, and its values define a function c. After
@@ -20,20 +20,20 @@ multiplying c by exp q(z, z) for a suitable quadratic form q, the doubling equat
 σ(2z) = σ(z)⁴c(z) is solved near 0 and continued to V by halving. Then σ trivialises the pullback of
 N.
 
-`New.Uniformisation` A V is a surjective homomorphism e = `u.expMap` : V → A(ℂ), holomorphic and
-immersive, with kernel the lattice L = `u.lattice`. `New.HasThetaCoords` says that θ(z) gives
+`Existence.Uniformisation` A V is a surjective homomorphism e = `u.expMap` : V → A(ℂ), holomorphic and
+immersive, with kernel the lattice L = `u.lattice`. `Existence.HasThetaCoords` says that θ(z) gives
 homogeneous coordinates of e(z), each θ_i a theta function of type (B, χ): entire, with
 θ_i(z + l) = χ(l)·exp(B l z + B l l / 2)·θ_i(z) for l in L.
 
 Notions from other files:
-* `New.atGeneric`: For a family s of sections of A over Spec O, O a valuation ring of ℂ, the complex
+* `Existence.atGeneric`: For a family s of sections of A over Spec O, O a valuation ring of ℂ, the complex
   point of A given by s(z) at the generic point.
-* `New.LineBundle.IsHomogeneousCoords`: v is a vector of homogeneous coordinates of the point t for
+* `Existence.LineBundle.IsHomogeneousCoords`: v is a vector of homogeneous coordinates of the point t for
   L: t lands in U_j exactly when v_j is a unit, and then g_jk(t) = v_k/v_j.
-* `New.IsAppellHumbert`: Re B is symmetric, and on L one has |χ| = 1 and χ(l + m) = χ(l)χ(m)·exp(πi
+* `ThetaFunction.IsAppellHumbert`: Re B is symmetric, and on L one has |χ| = 1 and χ(l + m) = χ(l)χ(m)·exp(πi
   E(m, l)), E the Riemann form of B.
-* `New.IsPosRiemann`: The Riemann form E of B is positive: E(u, iu) > 0 for every u ≠ 0.
-* `New.Pic.ParallelogramLaw`: The parallelogram law for a class c in Pic A:
+* `ThetaFunction.IsPosRiemann`: The Riemann form E of B is positive: E(u, iu) > 0 for every u ≠ 0.
+* `Existence.Pic.ParallelogramLaw`: The parallelogram law for a class c in Pic A:
   (x+y)^*c + (x−y)^*c + 2·0^*c = 2(x^*c + y^*c) in Pic T for all T-points x, y of A and all
   S-schemes T.
 
@@ -49,13 +49,15 @@ Math. 78 (1963); A. Borel, Some finiteness properties of adele groups over numbe
 980 (1983).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open CategoryTheory CartesianMonoidalCategory Complex Over New LineBundle PointFn NormedAddGroup
+open CategoryTheory CartesianMonoidalCategory Complex Over LineBundle PointFn NormedAddGroup
 
 /-- For `f` analytic at `0`, the equation `g (2z) = 4 g z + f z` has a solution analytic at `0`, up
 to a quadratic form. -/
-lemma New.exists_analyticAt_double_eq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
+lemma Existence.exists_analyticAt_double_eq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     {f : V → ℂ} (hf : AnalyticAt ℂ f 0) :
     ∃ (g : V → ℂ) (q : V →L[ℂ] V →L[ℂ] ℂ),
       AnalyticAt ℂ g 0 ∧ ∀ᶠ z : V in nhds 0, g (z + z) = 4 * g z + f z + q z z := by
@@ -90,7 +92,7 @@ lemma New.exists_analyticAt_double_eq {V : Type*} [NormedAddCommGroup V] [Normed
   norm_num [G, h_snoc, add_comm]
 
 /-- For `r > 0` and `‖z‖ ≥ r`, halving `z` lowers `⌊‖z‖ / r⌋₊`. -/
-lemma New.floor_norm_half_div_lt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {r : ℝ}
+lemma Existence.floor_norm_half_div_lt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {r : ℝ}
     (hr : 0 < r) {z : V} (hz : ¬‖z‖ < r) :
     ⌊‖(2⁻¹ : ℂ) • z‖ / r⌋₊ < ⌊‖z‖ / r⌋₊ := by
   -- Halving divides `‖z‖ / r ≥ 1` by two, which lowers its floor.
@@ -101,7 +103,7 @@ lemma New.floor_norm_half_div_lt {V : Type*} [NormedAddCommGroup V] [NormedSpace
 
 /-- Induction by doubling: a property that holds on the ball of radius `r > 0` around `0` and
 passes from `z` to `z + z` holds on the whole space. -/
-lemma New.induction_on_double {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {r : ℝ}
+lemma Existence.induction_on_double {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {r : ℝ}
     (hr : 0 < r) {p : V → Prop} (h_small : ∀ z : V, ‖z‖ < r → p z)
     (h_double : ∀ z : V, p z → p (z + z)) (z : V) :
     p z := by
@@ -112,7 +114,7 @@ lemma New.induction_on_double {V : Type*} [NormedAddCommGroup V] [NormedSpace �
     · simpa [← two_smul ℂ, smul_smul] using h_double _ (ih _ (floor_norm_half_div_lt hr hz))
 
 /-- A solution of `σ (2z) = σ z ^ 4 * c z` on a ball around `0` extends to the whole space. -/
-lemma New.exists_extension_double {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {r : ℝ}
+lemma Existence.exists_extension_double {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {r : ℝ}
     (hr : 0 < r) {σ₀ c : V → ℂ}
     (h₀ : ∀ z : V, ‖z‖ < r → ‖z + z‖ < r → σ₀ (z + z) = σ₀ z ^ 4 * c z) :
     ∃ σ : V → ℂ, (∀ z : V, ‖z‖ < r → σ z = σ₀ z) ∧ ∀ z : V, σ (z + z) = σ z ^ 4 * c z := by
@@ -132,7 +134,7 @@ lemma New.exists_extension_double {V : Type*} [NormedAddCommGroup V] [NormedSpac
 have no zero, with `c 0 = 1` and `x ↦ c x * Φ (2a) (2x) / Φ a x ^ 4` analytic at `a`.
 Then the doubling equation `σ (2z) = σ z ^ 4 * exp (q z z) * c z` holds for some bilinear form `q`
 and some `σ` without zero such that `σ * Φ z` is analytic at `z`. -/
-private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGroup V]
+private lemma Existence.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] {Φ : V → V → ℂ} {c : V → ℂ} (Φ_zero : Φ 0 0 = 1)
     (Φ_ne : ∀ z : V, ∀ᶠ w : V in nhds z, Φ z w ≠ 0)
     (Φ_an : ∀ z : V, AnalyticAt ℂ (fun w : V ↦ Φ 0 w / Φ z w) z)
@@ -185,7 +187,7 @@ private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGrou
 
 /-- Let `W` be entire on `V × V` without zero, and let `y ↦ W (2x, 2y) / W (x, y) ^ 4` be periodic
 for the lattice `L`. Then the logarithmic derivative of `W` in the second variable is linear. -/
-private lemma New.exists_linear_logDeriv_of_periodic {V : Type} [FinComplexSpace V]
+private lemma Existence.exists_linear_logDeriv_of_periodic {V : Type} [FinComplexSpace V]
     {L : Submodule ℤ V} [IsFullRankLattice L] {W : V × V → ℂ} (W_ne : ∀ u : V × V, W u ≠ 0)
     (W_an : ∀ u : V × V, AnalyticAt ℂ W u)
     (h_per : ∀ x y : V, ∀ l ∈ L,
@@ -234,7 +236,7 @@ private lemma New.exists_linear_logDeriv_of_periodic {V : Type} [FinComplexSpace
 /-- Let `W` have no zero and a linear logarithmic derivative `T` in the second variable. A function
 `g` without zero, differentiable at `0`, with
 `g (x + y) * g (x - y) * W (l + x, y) = g x ^ 2 * W (x, y)` has constant logarithmic derivative. -/
-private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
+private lemma Existence.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     {W : V × V → ℂ} {T : V × V →L[ℂ] V →L[ℂ] ℂ} {g : V → ℂ} {l : V} (W_ne : ∀ u : V × V, W u ≠ 0)
     (hT : ∀ x y : V, HasFDerivAt (fun z : V ↦ W (x, z)) (W (x, y) • T (x, y)) y)
     (g_ne : ∀ z : V, g z ≠ 0) (g_diff : DifferentiableAt ℂ g 0)
@@ -264,7 +266,7 @@ private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [Norm
 /-- Let `σ` have no zero, satisfy `σ (2l) = σ l ^ 4 * exp (q l l)` on `L` for a bilinear form `q`,
 and have the factor of automorphy `exp (B l z) * σ l / σ 0`, with `Re B` symmetric. Then `B` and
 `l ↦ σ l / σ 0 / exp (B l l / 2)` are Appell–Humbert data. -/
-private lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {L : Submodule ℤ V}
+private lemma Existence.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {L : Submodule ℤ V}
     {σ : V → ℂ} {q : V →L[ℂ] V →L[ℂ] ℂ} {B : RealComplexForm V} (σ_ne : ∀ z : V, σ z ≠ 0)
     (σ_double : ∀ l ∈ L, σ (l + l) = σ l ^ 4 * exp (q l l))
     (σ_add : ∀ l ∈ L, ∀ z : V, σ (z + l) = σ z * exp (B l z) * σ l / σ 0)
@@ -305,7 +307,7 @@ private lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {
 
 /-- If theta functions of type (B, χ) are homogeneous coordinates of a projective embedding of a
 uniformised group, then the Riemann form of B is positive. -/
-private lemma New.Uniformisation.isPosRiemann_of_hasThetaCoords
+private lemma Existence.Uniformisation.isPosRiemann_of_hasThetaCoords
     {A : Over (AlgebraicGeometry.Spec (CommRingCat.of ℂ))} [AddObj A] {ι V : Type} [Finite ι]
     [FinComplexSpace V] (u : Uniformisation (O := ℂ) A V) {N : LineBundle A.left ι}
     (hN : IsProjEmbedding (ι := ι) N A.hom) {B : ThetaTori.LatticeForm u.lattice} {χ : V → ℂ}
@@ -328,7 +330,7 @@ zero near `z` and `(Φ (e 0) / Φ (e z)) ∘ e` analytic at `z`. Let `C` have no
 and let `C (e x) (e y)`, times `Φ` at `x - y` and `x + y` over `Φ²` at `x` and `y`, be analytic at
 each `(a, b)`. Then some `σ` without zero, with `σ * Φ (e z) ∘ e` analytic at `z`, has a factor
 of automorphy given by Appell–Humbert data. -/
-private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpace V]
+private lemma Existence.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpace V]
     {L : Submodule ℤ V} [IsFullRankLattice L] {G : Type*} [AddGroup G] {e : V →+ G}
     (hL : ∀ l ∈ L, e l = 0) {Φ C : G → G → ℂ} (Φ_self : ∀ x : G, Φ x x = 1)
     (Φ_ne : ∀ z : V, ∀ᶠ w : V in nhds z, Φ (e z) (e w) ≠ 0)
@@ -394,10 +396,10 @@ private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpa
 
 /-- The existence half of the Appell–Humbert theorem. Let e : V → A(ℂ) be a uniformisation with
 kernel L, and N a linear system that embeds A, whose class satisfies the parallelogram law
-`New.Pic.ParallelogramLaw`. Then there are Appell–Humbert data (L, B, χ) with positive Riemann form
+`Existence.Pic.ParallelogramLaw`. Then there are Appell–Humbert data (L, B, χ) with positive Riemann form
 and theta functions θ_i of type (B, χ) such that θ(z) is a vector of homogeneous coordinates of e(z)
 for N, for all z in V. -/
-lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommRingCat.of ℂ))}
+lemma Existence.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommRingCat.of ℂ))}
     [AddObj A] {ι V : Type} [Finite ι] [FinComplexSpace V] (u : Uniformisation (O := ℂ) A V)
     {N : LineBundle A.left ι} (hN : IsProjEmbedding (ι := ι) N A.hom)
     (h_par : N.picClass.ParallelogramLaw) :

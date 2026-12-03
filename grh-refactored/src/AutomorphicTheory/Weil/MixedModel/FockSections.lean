@@ -8,11 +8,11 @@ public import Foundations.Analysis.General.Analysis.FourierTransforms
 /-!
 # Mixed Schrödinger–Fock models and rapid sections with prescribed values
 
-A mixed model reads a vector `Φ` of a large Fock space `New.Fock.fockSpace` as a function
+A mixed model reads a vector `Φ` of a large Fock space `Weil.Fock.fockSpace` as a function
 `x ↦ h.slice x Φ` on `ℂ ^ p` with values in a smaller Fock space. An adapted splitting of a
-hermitian space induces one at the infinite places (`New.Space.Splitting.IsAdapted.mixedModel`). A
-vector is a Schwartz vector (`New.Exchange.IsSchwartzVector`) if all its moments `fockMoment N
-v = ∫⁻ y, (1 + ‖y‖) ^ N * ‖v y‖ ∂normalizedVolume` are finite; `New.Fock.realWeil` is the Weil
+hermitian space induces one at the infinite places (`UnitaryGroups.Space.Splitting.IsAdapted.mixedModel`). A
+vector is a Schwartz vector (`Weil.Exchange.IsSchwartzVector`) if all its moments `fockMoment N
+v = ∫⁻ y, (1 + ‖y‖) ^ N * ‖v y‖ ∂normalizedVolume` are finite; `Weil.Fock.realWeil` is the Weil
 representation.
 
 The file shows that the values of a mixed model decay rapidly. It also constructs Schwartz vectors
@@ -21,20 +21,20 @@ phase.
 
 ## Main definitions and results
 
-* `New.Fock.MixedModel`: the structure, described by the action of the Heisenberg operators
-  `New.Fock.realHeisenbergOp` and by the value of the vacuum.
-* `New.Fock.MixedModel.exists_fockMoment_slice_le`: the values decay rapidly in `x`, in the moments
-  `New.Fock.fockMoment`.
-* `New.Fock.MixedModel.sliceSection_spec`: if `τ` is smooth of compact support, `u`
+* `Weil.Fock.MixedModel`: the structure, described by the action of the Heisenberg operators
+  `Weil.Fock.realHeisenbergOp` and by the value of the vacuum.
+* `Weil.Fock.MixedModel.exists_fockMoment_slice_le`: the values decay rapidly in `x`, in the moments
+  `Weil.Fock.fockMoment`.
+* `Weil.Fock.MixedModel.sliceSection_spec`: if `τ` is smooth of compact support, `u`
   is a smooth unitary family and `ξ` is a Schwartz vector, then `x ↦ τ x • realWeil (u x) ξ` is
   `x ↦ h.slice x Φ` for a Schwartz vector `Φ`.
 
 Notions from other files:
-* `New.Fock.fockSpace`: the Fock space: integrable functions c on ℂ^ι with c(x) = ∫ c(y)β(y,x)e(x−y)
-  dy, e the Gaussian exp(−|x|²/2), under the L¹ norm for the measure `New.Fock.normalizedVolume` on
+* `Weil.Fock.fockSpace`: the Fock space: integrable functions c on ℂ^ι with c(x) = ∫ c(y)β(y,x)e(x−y)
+  dy, e the Gaussian exp(−|x|²/2), under the L¹ norm for the measure `Analysis.Fock.normalizedVolume` on
   ℂ^ι.
-* `New.Fock.vacVector`: the Gaussian exp(−|x|²/2) regarded as an element of the Fock space.
-* `New.Fock.realHeisenberg`: for signs ε, the Heisenberg datum on ℂ^ι given by the continuous
+* `Weil.Fock.vacVector`: the Gaussian exp(−|x|²/2) regarded as an element of the Fock space.
+* `Weil.Fock.realHeisenberg`: for signs ε, the Heisenberg datum on ℂ^ι given by the continuous
   unit-modulus bicharacter β(x,y) = exp((y*εx − x*εy)/2) = exp(i Im y*εx), where ε stands for
   `signMatrix ε`, the diagonal matrix of the signs.
 
@@ -43,9 +43,12 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis FormalSeries MatrixAlgebra NumberFields ThetaFunction Weil
+
 @[expose] public section
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 /-! ## Mixed Schrödinger–Fock models and rapid decay of their values -/
 
@@ -436,4 +439,4 @@ lemma MixedModel.sliceSection_spec {τ : (p → ℂ) → ℂ} (hτ : ContDiff �
 
 end RapidSections
 
-end New.Fock
+end Weil.Fock

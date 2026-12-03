@@ -7,6 +7,7 @@
 - --modules：列 old、new（モジュール名。ドット区切り）。パスの形（`New/PoincareMap/X`）と、フォルダの接頭辞
   （ファイルを丸ごと動かした時の、共通の親。`New.PoincareMap` → `KeyTheorems.PoincareMap`）にも当てる。
 - 置き換えは、語の境目で、長い名前から先に。既定は、数えるだけ。--apply で書き換える。
+- --skip-lines <正規表現>：当たる行は、書き換えない（例：names.json の、ほかの版での名前の行 `"grh":`）。
 - フォルダの接頭辞は、「古い接頭辞の下の全モジュールが、同じ新しい接頭辞に移る」ものだけ、使う。
   --src <src のフォルダ> を渡すと、古いフォルダが移った後の版にもう無いことを確かめる（一部だけ移ったフォルダは、置き換えない）。
 """
@@ -21,7 +22,7 @@ def read(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--decls"); ap.add_argument("--modules", nargs="*", default=[])
-    ap.add_argument("--src"); ap.add_argument("--files", nargs="+", required=True); ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--src"); ap.add_argument("--skip-lines"); ap.add_argument("--files", nargs="+", required=True); ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
     pairs = {}
     if a.decls:
@@ -53,11 +54,16 @@ def main():
     rp = re.compile(r"(?<![A-Za-z0-9_/])(" + "|".join(re.escape(x) for x in paths) + r")(?![A-Za-z0-9_])") if paths else None
     total = 0
     for f in a.files:
-        s = open(f, encoding="utf-8").read(); n = 0
-        if rx:
-            s, k = rx.subn(lambda m: table[m.group(1)], s); n += k
-        if rp:
-            s, k = rp.subn(lambda m: slash[m.group(1)], s); n += k
+        skip = re.compile(a.skip_lines) if a.skip_lines else None
+        out = []; n = 0
+        for line in open(f, encoding="utf-8").read().split("\n"):
+            if not (skip and skip.search(line)):
+                if rx:
+                    line, k = rx.subn(lambda m: table[m.group(1)], line); n += k
+                if rp:
+                    line, k = rp.subn(lambda m: slash[m.group(1)], line); n += k
+            out.append(line)
+        s = "\n".join(out)
         if n:
             print(f"{f}\t{n}")
             total += n

@@ -4,9 +4,11 @@ public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosed
 
 /-! # Absolutely integrally closed local rings from an algebraically closed field -/
 
+open FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace FormalSeries.Variety
 
 open IsLocalRing ValuationRing IsLocalization IsAbsIntegrallyClosed Ideal
 
@@ -25,7 +27,7 @@ variable {A : Type*} [CommRing A]
 instance [IsAbsIntegrallyClosedLocal A] : IsAlgClosed (ResidueField A) :=
   isAlgClosed (.of_surjective residue_surjective)
 
-/-- Let `f : E → B` satisfy `New.Variety.IsComparableRing`: any `a`, `b` in `B` have an idempotent
+/-- Let `f : E → B` satisfy `FormalSeries.Variety.IsComparableRing`: any `a`, `b` in `B` have an idempotent
 `e` of `E` with `a ∣ f e * b` and `b ∣ (1 - f e) * a`. Then an element `g` outside a maximal ideal
 `m` divides some `f e` outside `m` with `e` idempotent. -/
 lemma exists_dvd_idempotent_of_notMem {E B : Type*} [Mul E] [CommRing B] {f : E → B}
@@ -43,4 +45,4 @@ lemma exists_dvd_idempotent_of_notMem {E B : Type*} [Mul E] [CommRing B] {f : E 
   · -- `f e = f e * (b * g + d)` and `f e * d = g * a`.
     linear_combination ha - f e * h_one
 
-end New.Variety
+end FormalSeries.Variety

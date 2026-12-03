@@ -9,22 +9,22 @@ Tools that reduce a statement about finite `l`-power-torsion discrete `G`-module
 they serve the inequality of local duality (`NumberTheory.ClassField.LocalDuality.DualityInequality`) and the
 cocycle counts of `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts`.
 
-* `New.DiscreteModule.IsHigmanProjective`: Higman's criterion, some additive `τ` has `∑ g τ g⁻¹ = 1`
+* `ClassField.DiscreteModule.IsHigmanProjective`: Higman's criterion, some additive `τ` has `∑ g τ g⁻¹ = 1`
   over `G ⧸ Q`.
-* `New.DiscreteModule.FiniteKilledFixedInj`: the module is finite, killed by `n` and fixed by `Q`,
+* `ClassField.DiscreteModule.FiniteKilledFixedInj`: the module is finite, killed by `n` and fixed by `Q`,
   and `ρ z - m` is injective on it.
-* `New.DiscreteModule.diagonalPermModule`: the functions `Y → A` with the diagonal action of `G`.
-* `New.DiscreteModule.devissage_induction`: dévissage to modules killed by `l` and fixed by a normal
+* `ClassField.DiscreteModule.diagonalPermModule`: the functions `Y → A` with the diagonal action of `G`.
+* `ClassField.DiscreteModule.devissage_induction`: dévissage to modules killed by `l` and fixed by a normal
   subgroup `P`.
-* `New.DiscreteModule.exists_open_sylow`: an open `P ≥ U` of index prime to `l` whose elements have
+* `ClassField.DiscreteModule.exists_open_sylow`: an open `P ≥ U` of index prime to `l` whose elements have
   an `l`-power power in `U`.
-* `New.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective`: on the finite
+* `ClassField.DiscreteModule.IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective`: on the finite
   modules killed by `l` and fixed by `U` with `ρ z - 1` injective, `z` central modulo `U`, a
   function with values in `ℚ≥0` that is multiplicative in short exact sequences is `1` as soon as it
   is `1` on the modules with Higman's property.
 
 Notions from other files:
-* `New.DiscreteModule R G`: an `R`-module with the discrete topology and a continuous `R`-linear
+* `ClassField.DiscreteModule R G`: an `R`-module with the discrete topology and a continuous `R`-linear
   action `ρ` of the topological group `G`.
 
 ## Relation to the literature
@@ -38,9 +38,11 @@ induction from cyclic subgroups in the local Euler characteristic formula, Milne
 Theorems, I 2.10-2.12.
 -/
 
+open ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New.DiscreteModule
+namespace ClassField.DiscreteModule
 
 open MulAction Equiv QuotientGroup Finset Finite Submonoid Function commutatorElement Subgroup
   Module.End Fintype
@@ -622,4 +624,4 @@ lemma IsMultiplicative.eq_one_of_eq_one_on_isHigmanProjective (l : ℕ) [Fact l.
     Subtype.ext <| funext fun d ↦ (hyperplaneAction_toPerm_apply 0 g 0 d).trans (by simp)
   exact h_point.trans (eq_one_of_prod_quotient Δ f ⟨0, h_zero⟩ h_empty h_orbit h_prod ⊤)
 
-end New.DiscreteModule
+end ClassField.DiscreteModule

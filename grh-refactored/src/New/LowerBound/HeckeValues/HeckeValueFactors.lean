@@ -13,6 +13,8 @@ remaining lower interval for the lift and the two signed characters. Their lengt
 sum of squares of the three endpoints determine the factorization.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

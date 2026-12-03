@@ -14,32 +14,34 @@ of `E`.
 
 ## Main definitions and results
 
-* `New.Parameters`: a multiple `q₀` of `1680` and a prime `d ≡ q₀/2 - 1 mod q₀`. Then `d ≡ 7 mod 8`
-  and `(p / d) = 1` for each prime `p ∣ q₁` (`New.Parameters.chiK_eq_one_of_dvd`).
-* `New.Parameters.irreducible_cyclotomic`: the cyclotomic polynomial of order `q₁` is irreducible
+* `CyclotomicTower.Parameters`: a multiple `q₀` of `1680` and a prime `d ≡ q₀/2 - 1 mod q₀`. Then `d ≡ 7 mod 8`
+  and `(p / d) = 1` for each prime `p ∣ q₁` (`CyclotomicTower.Parameters.chiK_eq_one_of_dvd`).
+* `CyclotomicTower.Parameters.irreducible_cyclotomic`: the cyclotomic polynomial of order `q₁` is irreducible
   over `K`, so `Gal(E/K) = (ℤ/q₁)ˣ`. `E` embeds in `ℚ(ζ_{q₁ d})`, hence is abelian over `ℚ`.
-* `New.Parameters.galOfPlace`, `New.Parameters.placeMulEquiv`: the infinite places of `E` form a
+* `CyclotomicTower.Parameters.galOfPlace`, `CyclotomicTower.Parameters.placeMulEquiv`: the infinite places of `E` form a
   group, identified with `Gal(E/K)` and `(ℤ/q₁)ˣ`. Composing a fixed embedding of `E` in `ℂ` over
   `K` with these automorphisms gives one embedding for each infinite place, the CM type of `E`.
-* `New.Parameters.numInfPlaces_E`, `New.Parameters.card_placeClass_eq_one_eq_towerDeg`: there are
+* `CyclotomicTower.Parameters.numInfPlaces_E`, `CyclotomicTower.Parameters.card_placeClass_eq_one_eq_towerDeg`: there are
   `towerDeg s * φ(q₀)` places, `towerDeg s` of them of class `1` modulo `q₀`; this rests on
-  `cyclotomic q₁ = (cyclotomic q₀)(X ^ towerDeg s)` (`New.Parameters.expand_towerDeg_cyclotomic`).
-* `New.Parameters.zetaExponent_spec`: every root of unity of `E` is a power of `ζ`.
-* `New.Parameters.prod_phi_eq_norm`: the product of the images of `y` under the `K`-embeddings `Φ v`
+  `cyclotomic q₁ = (cyclotomic q₀)(X ^ towerDeg s)` (`CyclotomicTower.Parameters.expand_towerDeg_cyclotomic`).
+* `CyclotomicTower.Parameters.zetaExponent_spec`: every root of unity of `E` is a power of `ζ`.
+* `CyclotomicTower.Parameters.prod_phi_eq_norm`: the product of the images of `y` under the `K`-embeddings `Φ v`
   of `E` in `ℂ` is the norm of `y` from `E` to `K`.
 
 The basic facts on the field `E` are proved in `Lib` or in
 `NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeDecomposition`:
-* the ring of integers: `New.Parameters.adjoin_betaKInE_zetaInt_eq_top`, in the latter file;
+* the ring of integers: `CyclotomicTower.Parameters.adjoin_betaKInE_zetaInt_eq_top`, in the latter file;
 * the different of `E` over its real subfield and the places fixed by conjugation:
-  `New.differentIdeal_eq_top_of_add_star_eq_one`, `New.two_notMem_of_star_eq` and
-  `New.exists_sq_eq_q_of_star_eq` in `Lib`.
+  `NumberFields.differentIdeal_eq_top_of_add_star_eq_one`, `NumberFields.two_notMem_of_star_eq` and
+  `NumberFields.exists_sq_eq_q_of_star_eq` in `Lib`.
 
 Notions from other files:
-* `New.chiK d` is the Legendre symbol `(· / d)`, the character of `ℚ(√-d)` for `d ≡ 3 mod 4`.
-* `New.CMType E` is a choice, for each infinite place of the CM field `E`, of an embedding in `ℂ`
+* `NumberFields.chiK d` is the Legendre symbol `(· / d)`, the character of `ℚ(√-d)` for `d ≡ 3 mod 4`.
+* `NumberFields.CMType E` is a choice, for each infinite place of the CM field `E`, of an embedding in `ℂ`
   that induces it; `Φ v` is the embedding chosen at `v`.
 -/
+
+open ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -50,7 +52,7 @@ section Parameters
 open NumberField Polynomial IsCyclotomicExtension jacobiSym InfinitePlace IsAlgClosed cyclotomic
   NeZero IsMulCommutative
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 variable (P : Parameters) (s : ℕ)
 
@@ -85,7 +87,7 @@ corresponds to a in (ℤ/q₁)^× goes to the automorphism ζ ↦ ζ^a. -/
 def galOfPlace : P.Φ s ≃* Gal(P.E s/P.K) := Equiv.mulEquiv _
 
 /-- The group isomorphism from the group of infinite places of E to (ℤ/q₁)^×. It is the composite of
-`New.Parameters.galOfPlace` with the isomorphism Gal(E/K) ≅ (ℤ/q₁)^× given by the action on ζ. -/
+`CyclotomicTower.Parameters.galOfPlace` with the isomorphism Gal(E/K) ≅ (ℤ/q₁)^× given by the action on ζ. -/
 def placeMulEquiv : P.Φ s ≃* (ZMod (P.q₁ s))ˣ :=
   (P.galOfPlace s).trans (autEquivPow (P.E s) (P.irreducible_cyclotomic s))
 
@@ -103,7 +105,7 @@ def placeClass {s m : ℕ} (d : m ∣ P.q₁ s) : P.Φ s →* (ZMod m)ˣ :=
 def ζ : P.E s := zeta (P.q₁ s) P.K (P.E s)
 
 /-- The CM type of E: the embedding at the place v is a fixed embedding of E over K composed with
-the automorphism `New.Parameters.galOfPlace` s v. -/
+the automorphism `CyclotomicTower.Parameters.galOfPlace` s v. -/
 instance : CMType (P.E s) where
   Φ v := (lift.comp (P.galOfPlace s v).toAlgHom).toRingHom
   mk_Φ := (P.galOfPlace s).left_inv
@@ -114,18 +116,18 @@ on `K` to the inclusion of `K` in `ℂ`: `Φ v (algebraMap K E x) = x`. -/
 lemma phi_algebraMap (v : InfinitePlace (P.E s)) (x : P.K) :
     Φ v (algebraMap P.K (P.E s) x) = x := by simp [Φ]
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end Parameters
 
 /-!
 ## The order of Φ, classes of places and the action on roots of unity
 
-`New.Parameters.placeClass` is the class of a place modulo a divisor of `q₁`, and
-`New.Parameters.placeOfInt` is the place named by an integer prime to `q₁` (the identity for other
+`CyclotomicTower.Parameters.placeClass` is the class of a place modulo a divisor of `q₁`, and
+`CyclotomicTower.Parameters.placeOfInt` is the place named by an integer prime to `q₁` (the identity for other
 integers).
 
-* `New.Parameters.galOfPlace_zeta`, `New.Parameters.galOfPlace_placeOfInt_zeta`: a place acts on `ζ`
+* `CyclotomicTower.Parameters.galOfPlace_zeta`, `CyclotomicTower.Parameters.galOfPlace_placeOfInt_zeta`: a place acts on `ζ`
   by raising it to the power that names it.
 -/
 
@@ -133,7 +135,7 @@ section InfinitePlaces
 
 open IsCyclotomicExtension Finset Polynomial Complex Fintype ZMod NeZero
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 variable {P : Parameters} {s : ℕ}
 
@@ -156,7 +158,7 @@ lemma expand_towerDeg_cyclotomic :
     expand_pow_cyclotomic Nat.prime_three (P.three_dvd_q₀.mul_right _), mul_right_comm, mul_assoc]
 
 /-- The number of infinite places `Core.numInfPlaces` of E = K(ζ), ζ of order q₁ = 3^c 2^s q₀, is
-3^c 2^s φ(q₀), where 3^c 2^s = `New.towerDeg` s and φ is Euler's totient function. -/
+3^c 2^s φ(q₀), where 3^c 2^s = `CyclotomicTower.towerDeg` s and φ is Euler's totient function. -/
 lemma numInfPlaces_E (s : ℕ) : Core.numInfPlaces (P.E s) = towerDeg s * P.q₀.totient := by
   -- The places correspond to `(ZMod q₁)ˣ`; compare degrees in `expand_towerDeg_cyclotomic`.
   have h_deg : (P.q₁ s).totient = P.q₀.totient * towerDeg s := by
@@ -165,7 +167,7 @@ lemma numInfPlaces_E (s : ℕ) : Core.numInfPlaces (P.E s) = towerDeg s * P.q₀
 
 /-- Given that `P.q₀` divides `P.q₁ s` (`h_dvd`), exactly `towerDeg s = P.q₁ s / P.q₀` elements `v`
 of `P.Φ s`, the infinite places of `P.E s`, have class `1` modulo `P.q₀`
-(`New.Parameters.placeClass`). -/
+(`CyclotomicTower.Parameters.placeClass`). -/
 lemma card_placeClass_eq_one_eq_towerDeg (h_dvd : P.q₀ ∣ P.q₁ s) :
     #{v : P.Φ s | P.placeClass h_dvd v = 1} = towerDeg s := by
   -- The homomorphism `P.placeClass h_dvd` is onto `(ZMod q₀)ˣ`, so its kernel has index `φ(q₀)` in
@@ -192,7 +194,7 @@ lemma star_zeta : star (P.ζ s) = (P.ζ s)⁻¹ := by
   exact (Φ 1).injective (by simp [inv_eq_conj h_norm])
 
 /-- The automorphism attached to the place `v` raises `ζ` to the residue modulo `q₁` that names
-`v`, that is, the image of `v` in `(ℤ/q₁)ˣ` under `New.Parameters.placeMulEquiv`. -/
+`v`, that is, the image of `v` in `(ℤ/q₁)ˣ` under `CyclotomicTower.Parameters.placeMulEquiv`. -/
 lemma galOfPlace_zeta (v : P.Φ s) :
     P.galOfPlace s v (P.ζ s) = P.ζ s ^ (P.placeMulEquiv s v : ZMod (P.q₁ s)).val := by
   simp [placeMulEquiv, ζ]
@@ -208,7 +210,7 @@ lemma placeOfInt_pow {ν : ℤ} (i : ℕ) : P.placeOfInt s ν ^ i = P.placeOfInt
     simp [placeOfInt, h_unit, h_unit.pow i, h_eq]
   · cases i <;> simp [placeOfInt, h_unit]
 
-/-- For `ν` prime to `q₀`, the place named by `ν` (`New.Parameters.placeOfInt`) corresponds to the
+/-- For `ν` prime to `q₀`, the place named by `ν` (`CyclotomicTower.Parameters.placeOfInt`) corresponds to the
 residue of `ν` under the isomorphism of the group of places with `(ℤ/q₁)ˣ`. -/
 lemma placeMulEquiv_placeOfInt {ν : ℤ} (h_cop : IsCoprime ν P.q₀) :
     (P.placeMulEquiv s (P.placeOfInt s ν) : ZMod (P.q₁ s)) = ν := by
@@ -220,14 +222,14 @@ lemma placeMulEquiv_placeOfInt {ν : ℤ} (h_cop : IsCoprime ν P.q₀) :
       h_cop.symm, h_two, h_three]
   simp [placeOfInt, h_unit]
 
-/-- For `ν` prime to `q₀`, the place named by `ν` (`New.Parameters.placeOfInt`) has class `ν` modulo
+/-- For `ν` prime to `q₀`, the place named by `ν` (`CyclotomicTower.Parameters.placeOfInt`) has class `ν` modulo
 each divisor `m` of `q₁`, `placeClass` being the reduction to `(ℤ/m)ˣ` of `(ℤ/q₁)ˣ`. -/
 lemma placeClass_placeOfInt {ν : ℤ} (h_cop : IsCoprime ν P.q₀) {m : ℕ} {h_dvd : m ∣ P.q₁ s} :
     (P.placeClass h_dvd (P.placeOfInt s ν) : ZMod m) = ν := by
   simp [placeClass, unitsMap_val, placeMulEquiv_placeOfInt h_cop, h_dvd]
 
 /-- For an integer ν prime to q₀, the element of Gal(E/K) attached to the infinite place named by ν
-(`New.Parameters.placeOfInt`) sends the chosen primitive q₁-th root of unity ζ to ζ^ν. -/
+(`CyclotomicTower.Parameters.placeOfInt`) sends the chosen primitive q₁-th root of unity ζ to ζ^ν. -/
 lemma galOfPlace_placeOfInt_zeta {ν : ℤ} (h_cop : IsCoprime ν P.q₀) :
     P.galOfPlace s (P.placeOfInt s ν) (P.ζ s) = P.ζ s ^ ν := by
   -- The exponent in `galOfPlace_zeta` is `ν % q₁`, and `ζ ^ q₁ = 1`.
@@ -274,13 +276,13 @@ lemma placeClass_placeOfInt_eq_neg_one_iff {ν : ℤ} (h_dvd : P.q₀ ∣ P.q₁
   · have h_cop : IsCoprime ν P.q₀ := ((coe_int_isUnit_iff_isCoprime ..).1 (by simp [h])).symm
     simp [Units.ext_iff, placeClass_placeOfInt h_cop, h]
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end InfinitePlaces
 
 /-! ## Roots of unity of E and norms to K -/
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 variable {P : Parameters} {s : ℕ}
 
@@ -342,6 +344,6 @@ lemma prod_phi_eq_norm {y : P.E s} :
     exact ((P.galOfPlace s).toEquiv.prod_comp (· y)).symm
   simp [← phi_algebraMap P s 1 (Algebra.norm P.K y), h_norm, h_conj]
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end

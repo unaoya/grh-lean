@@ -7,33 +7,33 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
 # The primitive comparison theorem and finiteness of p-adic cohomology
 
 This file concerns a proper scheme `Y` over `R` that is charted over an algebraic closure `Ω` of `ℚ`
-(`New.Variety.IsCharted`). A p-adic test is a product of valuation rings over `O_C`, the integers of
+(`Existence.Variety.IsCharted`). A p-adic test is a product of valuation rings over `O_C`, the integers of
 `ℂ_p`, and `O^♭` is the tilt of `O_C`. The primitive comparison theorem compares the mod `p`
 cohomology of `Y`, tensored with `O^♭`, with the cohomology of its points in p-adic tests with
 tilted coefficients.
 
 ## Main definitions and results
 
-* `New.Variety.finite_and_primitive_comparison`: let `Y` be proper over `R` and charted over `Ω`,
+* `Existence.Variety.finite_and_primitive_comparison`: let `Y` be proper over `R` and charted over `Ω`,
   and assume `IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))`. Then `Y_Ω` has flat base change and
   finite mod `p` cohomology, and the comparison map is bijective.
-* `New.Variety.finite_padic_cohomology`: the cohomology with coefficients `ℤ_p` is finitely
-  generated; hence `New.Variety.ellAdicCohom R Ω n`, which is `ℚ_p ⊗` this module, is
+* `Existence.Variety.finite_padic_cohomology`: the cohomology with coefficients `ℤ_p` is finitely
+  generated; hence `Existence.Variety.ellAdicCohom R Ω n`, which is `ℚ_p ⊗` this module, is
   finite-dimensional at `Y`.
-* `New.Variety.ellAdicCohom.continuous_galoisAction`: the Galois action
-  `New.Variety.ellAdicCohom.galoisAction` is continuous, tested on a vector and a linear map to
+* `Existence.Variety.ellAdicCohom.continuous_galoisAction`: the Galois action
+  `Existence.Variety.ellAdicCohom.galoisAction` is continuous, tested on a vector and a linear map to
   `Q̄_p ^ N`. Modulo `p ^ k` a class is defined over finitely many elements of `Ω`, so it is fixed
   by an open subgroup.
 
 Notions from other files:
-* `New.Variety.genericTestOver`: The functor sending a p-adic test with ring R to R[1/p], a test
+* `Existence.Variety.genericTestOver`: The functor sending a p-adic test with ring R to R[1/p], a test
   over Ω with algebra structure through Ω → ℂ_p.
-* `New.Variety.primitiveMap`: The natural map O^♭ ⊗ LC(Spec S[1/p], 𝔽_p) → S^♭ on p-adic tests S,
-  with LC the locally constant functions; its source is `New.Variety.oFlatLocConst`.
-* `New.Variety.HasFlatBaseChange` N: M ⊗ Hⁿ(N, Φ) → Hⁿ(N, M ⊗ Φ) is bijective for flat M.
-* `New.Variety.testPoints`: For R → O_C, the functor sending an R-scheme X to the functor S ↦ X(S)
+* `Existence.Variety.primitiveMap`: The natural map O^♭ ⊗ LC(Spec S[1/p], 𝔽_p) → S^♭ on p-adic tests S,
+  with LC the locally constant functions; its source is `Existence.Variety.oFlatLocConst`.
+* `Existence.Variety.HasFlatBaseChange` N: M ⊗ Hⁿ(N, Φ) → Hⁿ(N, M ⊗ Φ) is bijective for flat M.
+* `Existence.Variety.testPoints`: For R → O_C, the functor sending an R-scheme X to the functor S ↦ X(S)
   of its points over R in p-adic tests.
-* `New.Variety.H`: `H N F n` is Extⁿ(N, F) among functors to abelian groups; for
+* `Existence.Variety.H`: `H N F n` is Extⁿ(N, F) among functors to abelian groups; for
   `N = freeAb X = ℤ[X]` it is the cohomology Hⁿ(X, F). `testIncl ⋙ X` restricts `X` to test rings.
 
 ## Relation to the literature
@@ -50,9 +50,12 @@ See also `GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap`.
 
 /-! ## The primitive comparison theorem and flat base change -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory TensorProduct Functor Period AlgebraTensorModule AlgebraicGeometry TotalH
   Function PadicTest Abelian.Ext ConcreteCategory Comparison DirectSum ULift CommRingCat Over
@@ -155,7 +158,7 @@ noncomputable def toGenericPoints [Algebra R OC]
 set_option backward.isDefEq.respectTransparency false
 
 /-- Let `Ω` be a field in which `ℓ` is invertible and `D` a compared theory on tests over `Ω`
-(`New.Variety.ComparedTheory`). Then `D.IsFiniteLerayHirsch` (the classes `D.comparison` form a
+(`Existence.Variety.ComparedTheory`). Then `D.IsFiniteLerayHirsch` (the classes `D.comparison` form a
 Leray–Hirsch basis and the total cohomology is finite) holds for `ℤ[X] = freeAb X` iff it holds for
 `ℤ[X] / ℤ[U]` (`relFreeAb`), where `U = offClosedFibre X` is the part of `X` away from the special
 fibre. Over a field `U` does not count: the maximal ideal of `Ω` is zero, so `U` has points only
@@ -344,7 +347,7 @@ lemma finite_and_primitive_comparison [IsAlgClosed Ω]
         (isoOfAppBijective (toGenericPoints Ω he Y) (·.bijective_generic_points))).1 h_lh)
       (freeAb.hom_ext fun _ _ ↦ rfl)
 
-end New.Variety
+end Existence.Variety
 
 /-! ## Finite generation of p-adic cohomology and continuity of the Galois action -/
 
@@ -352,7 +355,8 @@ section FiniteCohomology
 
 open CategoryTheory ModuleCat.Algebra
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 variable {p : ℕ} [ThePrime p]
   {R : CommRingCat} [Algebra R Ω]
@@ -430,6 +434,6 @@ lemma ellAdicCohom.continuous_galoisAction (n : ℕ) (K : Type*) [Field K] [Alge
   rw [h_eq]
   exact hk (Submodule.mem_map_of_mem Submodule.mem_top)
 
-end New.Variety
+end Existence.Variety
 
 end FiniteCohomology

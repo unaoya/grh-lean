@@ -19,9 +19,11 @@ Source: undetermined. General facts on a unitary realization of a representation
 unitary group; no reference is recorded here.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 

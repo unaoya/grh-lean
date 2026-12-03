@@ -8,35 +8,35 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumLattice
 # The integral vacuum θ°: integrality and bounds of its values, standard data at p
 
 Fix the parameters `P`, the field `E = P.E s` and a hermitian space `V` of rank `n` over it. The
-integral vacuum θ° = `New.Parameters.intVacuum` is the vacuum scaled by `vacuumScale ^ n`. The
-factor `New.Parameters.vacuumScale` is provided by
-`New.Parameters.vacuumBoundConst_spec` for the standard space of rank one. To obtain
+integral vacuum θ° = `CyclotomicTower.Parameters.intVacuum` is the vacuum scaled by `vacuumScale ^ n`. The
+factor `CyclotomicTower.Parameters.vacuumScale` is provided by
+`CyclotomicTower.Parameters.vacuumBoundConst_spec` for the standard space of rank one. To obtain
 it, a multiple of the vacuum is written as a sum of translates of one vector. For a standard space,
-the values of θ° at the points `New.finVec x` are integral at every prime, have bounded conjugates,
+the values of θ° at the points `Weil.finVec x` are integral at every prime, have bounded conjugates,
 and are not all zero. A vector `f` is read as the function `f y = θ(ϱ(y) f)` of adelic vectors `y`.
 
 ## Main definitions and results
 
-* `New.Parameters.standardData V δ`: the module of standard data at a prime `p`. Its scalars are the
+* `CyclotomicTower.Parameters.standardData V δ`: the module of standard data at a prime `p`. Its scalars are the
   complex numbers that the `p`-adic place sends to integers, and it is spanned by the translates
   `V.finHeisenbergOp x θ°`, for the `x` with `δ x` integral above `p`.
-* `New.Parameters.norm_intVacuum_le_one`: the values of θ° at the points `New.finVec x` are integral
+* `CyclotomicTower.Parameters.norm_intVacuum_le_one`: the values of θ° at the points `Weil.finVec x` are integral
   at every prime.
-* `New.Parameters.norm_ringEquiv_intVacuum_le`: their conjugates under the automorphisms of `ℂ` are
-  bounded; `New.Parameters.norm_gal_intVacuum_le` is the case of automorphisms over `K`.
-* `New.Parameters.norm_dataInner_self_le`: a bound for `f` at these points bounds its squared norm
-  `New.Space.dataInner f f`, the mean of `|f y| ^ 2` over adelic vectors modulo rational ones.
+* `CyclotomicTower.Parameters.norm_ringEquiv_intVacuum_le`: their conjugates under the automorphisms of `ℂ` are
+  bounded; `CyclotomicTower.Parameters.norm_gal_intVacuum_le` is the case of automorphisms over `K`.
+* `CyclotomicTower.Parameters.norm_dataInner_self_le`: a bound for `f` at these points bounds its squared norm
+  `UnitaryGroups.Space.dataInner f f`, the mean of `|f y| ^ 2` over adelic vectors modulo rational ones.
 
 Notions from other files:
-* `New.Parameters`: The fixed parameters: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a
+* `CyclotomicTower.Parameters`: The fixed parameters: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a
   prime `d` with `d ≡ q₀/2 - 1 mod q₀`.
-* `New.Parameters.E`: The field E = K(ζ) obtained from K = ℚ(√-d) by adjoining a primitive root of
+* `CyclotomicTower.Parameters.E`: The field E = K(ζ) obtained from K = ℚ(√-d) by adjoining a primitive root of
   unity ζ of order `P.q₁ s`.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.Space.vacElem`: The vacuum: the product of the Gaussian and a twisted indicator of a lattice,
+* `UnitaryGroups.Space.vacElem`: The vacuum: the product of the Gaussian and a twisted indicator of a lattice,
   as an element of 𝒮(V).
-* `New.Space.IsStd`: The space `V` is standard: all its signs are `+1` and its point is the identity
+* `UnitaryGroups.Space.IsStd`: The space `V` is standard: all its signs are `+1` and its point is the identity
   matrix.
 
 ## Relation to the literature
@@ -44,11 +44,19 @@ Notions from other files:
 Source: undetermined.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 /-! ## The integral vacuum in rank one -/
 
@@ -162,7 +170,7 @@ end RankOne
 /-!
 ## The integral vacuum θ° and the module of standard data at p
 
-These are the data to which the integrality of jets (`New.Parameters.norm_jet_jetSeries_le_one`)
+These are the data to which the integrality of jets (`CyclotomicTower.Parameters.norm_jet_jetSeries_le_one`)
 applies.
 -/
 
@@ -235,7 +243,7 @@ end StandardDataDefs
 /-!
 ## Integrality, bounds and nonvanishing of the values of θ°
 
-The point `New.finVec x` has finite part a fixed multiple of `x` and archimedean part zero.
+The point `Weil.finVec x` has finite part a fixed multiple of `x` and archimedean part zero.
 
 `Gal(ℂ/K)` is the group of automorphisms of `ℂ` over `K = ℚ(√-d)`.
 -/
@@ -273,9 +281,10 @@ lemma norm_gal_intVacuum_le {x : n → 𝔸f (P.E s)} (σ : Gal(ℂ/K P)) :
   gcongr with i
   exact (P.isVacuumScale_vacuumScale s).norm_gal_le σ _
 
+open UnitaryGroups.Space in
 /-- A bound on a vector of a standard space at points `finVec x` holds at every adelic point.
 Rational translations preserve its absolute value and reduce a dense set to those points. -/
-lemma _root_.New.Space.norm_apply_le_of_norm_apply_finVec_le {E n : Type} [Field E] [CMType E]
+lemma _root_.UnitaryGroups.Space.norm_apply_le_of_norm_apply_finVec_le {E n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {V : Space E n ε} [V.IsStd]
     {f : 𝒮 V} {M : ℝ} (h_bound : ∀ x : n → 𝔸f E, ‖f (finVec x)‖ ≤ M) :
     ∀ y : n → 𝔸 E, ‖f y‖ ≤ M := by
@@ -301,6 +310,8 @@ lemma norm_dataInner_self_le {f : 𝒮 V} {M : ℝ}
 
 end IntegralVacuum
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

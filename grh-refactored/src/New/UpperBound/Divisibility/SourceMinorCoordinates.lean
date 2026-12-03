@@ -7,6 +7,8 @@ import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
 
 /-! # Source coordinates and the norm of a local colength -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

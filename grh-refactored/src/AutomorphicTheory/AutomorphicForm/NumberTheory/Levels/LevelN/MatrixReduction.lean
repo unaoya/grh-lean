@@ -9,13 +9,15 @@ At one place of each conjugate pair above the split prime, the residue field is 
 The reduction homomorphism and its section describe integral matrices at these places.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix Finset Function MulAction GeneralLinearGroup Exchange SemilocalField Valued WithZero
 
@@ -135,6 +137,6 @@ end IsSplitLevel
 
 end
 
-end New
+end AutomorphicForm
 
 end

@@ -12,22 +12,22 @@ Let `ρ` be a smooth representation of `GL_N(F)`, where `F` has compact ring of 
 uniformiser `ϖ`. This file shows that conjugation by a monomial matrix carries one parahoric
 subgroup into another. With this it proves the quadratic relation for a simple transposition.
 It shows that some operator `U_t` with `t` strictly dominant is injective on the vectors fixed by
-`New.proIwahori`. For an exponent, it shows that the mean over `New.proIwahori` in the defining
+`AutomorphicForm.proIwahori`. For an exponent, it shows that the mean over `AutomorphicForm.proIwahori` in the defining
 identity can be dropped at diagonal matrices of units and at certain monomial translates.
 
 ## Main definitions and results
 
-* `New.quadratic_relation`: the quadratic relation for a simple transposition.
-* `New.exists_iwahoriHeckeHom_injective`: some operator `U_t` with `t` strictly dominant is
-  injective on the vectors fixed by `New.proIwahori`. Here `U_t = New.iwahoriHeckeHom ρ t` sends
-  such a vector `x` to the mean over `New.proIwahori` of `ρ(diag t) x`.
+* `AutomorphicForm.quadratic_relation`: the quadratic relation for a simple transposition.
+* `AutomorphicForm.exists_iwahoriHeckeHom_injective`: some operator `U_t` with `t` strictly dominant is
+  injective on the vectors fixed by `AutomorphicForm.proIwahori`. Here `U_t = AutomorphicForm.iwahoriHeckeHom ρ t` sends
+  such a vector `x` to the mean over `AutomorphicForm.proIwahori` of `ρ(diag t) x`.
 
 Notions from other files:
-* `New.proIwahori`: The pro-p Iwahori subgroup I₁ of GL_n(𝒪): matrices that are upper triangular
+* `AutomorphicForm.proIwahori`: The pro-p Iwahori subgroup I₁ of GL_n(𝒪): matrices that are upper triangular
   with ones on the diagonal modulo the maximal ideal.
-* `New.dominantTorus`: Dominant elements of the diagonal torus: the `t` with `v (t i) ≤ v (t j)` for
+* `AutomorphicForm.dominantTorus`: Dominant elements of the diagonal torus: the `t` with `v (t i) ≤ v (t j)` for
   `i ≤ j`.
-* `New.IsExponent`: `l (ρ(t) (mean of x over proIwahori)) = ξ(t) l(x)` for all dominant diagonal `t`
+* `AutomorphicForm.IsExponent`: `l (ρ(t) (mean of x over proIwahori)) = ξ(t) l(x)` for all dominant diagonal `t`
   and all `x`.
 
 ## Relation to the literature
@@ -39,13 +39,15 @@ Known; see `AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.SphericalExponents
 ## Monomial matrices and the quadratic relation
 
 Conjugation by a monomial matrix carries one parahoric subgroup into another
-(`New.conj_monomial_mem_blockParahoric`); with it the file proves the quadratic relation for a
+(`AutomorphicForm.conj_monomial_mem_blockParahoric`); with it the file proves the quadratic relation for a
 simple transposition.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix WithZero Valued Equiv Finset IsLocalRing Function Units
 
@@ -55,20 +57,20 @@ variable {F W : Type*} [Field F] [Valued F ℤᵐ⁰] [AddCommGroup W] [Module �
   {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)}
   {x : ρ} {c : ℕ → ℕ} {d : ℕ → ℕ} {g : GL (Fin N) F} {a b : Fin N} {φ : ρ →ₗ[ℂ] W}
 
-/-- An element `g` lies in `New.blockParahoric c` iff it lies in `GL_N` of the valuation ring and
+/-- An element `g` lies in `AutomorphicForm.blockParahoric c` iff it lies in `GL_N` of the valuation ring and
 its entry `g i j` has valuation less than 1 whenever `c j < c i`. -/
 @[grind]
 lemma mem_blockParahoric :
     g ∈ blockParahoric c ↔
       g ∈ intGL (Fin N) 𝒪[F] ∧ ∀ i j : Fin N, c j.val < c i.val → v (g i j) < 1 := .rfl
 
-/-- An element lies in `New.proIwahori` iff it lies in the parahoric `New.blockParahoric id` and
+/-- An element lies in `AutomorphicForm.proIwahori` iff it lies in the parahoric `AutomorphicForm.blockParahoric id` and
 every diagonal entry is congruent to 1 modulo the maximal ideal. -/
 lemma mem_proIwahori_iff_blockParahoric :
     g ∈ proIwahori ↔ g ∈ blockParahoric id ∧ ∀ i : Fin N, g i i ∈ {x : F | v (x - 1) < 1} :=
   and_assoc.symm
 
-/-- Let `c` and `d` be level functions `ℕ → ℕ` (see `New.blockParahoric`), and let `g` lie in the
+/-- Let `c` and `d` be level functions `ℕ → ℕ` (see `AutomorphicForm.blockParahoric`), and let `g` lie in the
 parahoric of level function `d`. Let `m = σ diag(t)`, with `σ` a permutation matrix. Suppose that
 for all `a`, `b` either `g_{σa,σb} = 0` or
 `log v(t_b) + [c(b) < c(a)] ≤ log v(t_a) + [d(σb) < d(σa)]`, where `log` gives the integer exponent
@@ -112,7 +114,7 @@ lemma conj_monomial_apply_self_mem (t : Fin N → Fˣ) (σ : Perm (Fin N)) {S : 
   exact hgS (σ i)
 
 /-- Let `g` lie in the parahoric of level function `d`, with diagonal entries in `S`, and let
-`m = σ diag(t)` satisfy the condition of `New.conj_monomial_mem_blockParahoric_of_mem`. Then
+`m = σ diag(t)` satisfy the condition of `AutomorphicForm.conj_monomial_mem_blockParahoric_of_mem`. Then
 `m⁻¹ g m` lies in the parahoric of level function `c`, with diagonal entries in `S`. -/
 lemma conj_monomial_mem_blockParahoric (t : Fin N → Fˣ) (σ : Perm (Fin N)) (S : Set F)
     (hg : g ∈ blockParahoric d ∧ ∀ i : Fin N, g i i ∈ S)
@@ -125,7 +127,7 @@ lemma conj_monomial_mem_blockParahoric (t : Fin N → Fˣ) (σ : Perm (Fin N)) (
   ⟨conj_monomial_mem_blockParahoric_of_mem t σ hg.left ht,
     conj_monomial_apply_self_mem t σ hg.right⟩
 
-/-- If `x` is fixed by `New.proIwahori` and `σ a < σ b`, then `ρ(σ⁻¹) x` is fixed by `1 + c E_ab`
+/-- If `x` is fixed by `AutomorphicForm.proIwahori` and `σ a < σ b`, then `ρ(σ⁻¹) x` is fixed by `1 + c E_ab`
 for integral `c`. -/
 lemma transvectionGL_apply_permGL_inv {h : a ≠ b} {σ : Perm (Fin N)}
     (hx : x ∈ levelSpace ρ.ρ proIwahori) (hσ : σ a < σ b) (c : F) (hc : v c ≤ 1) :
@@ -164,9 +166,9 @@ lemma swap_mul_transvectionGL (h : a ≠ b) (u : Fˣ) :
     diagonal_apply, apply_ite Units.val, Pi.mulSingle_apply]
   grind
 
-/-- For adjacent indices (`h : a ⋖ b`, that is `b = a + 1`) and `g` in `New.proIwahori` there is an
+/-- For adjacent indices (`h : a ⋖ b`, that is `b = a + 1`) and `g` in `AutomorphicForm.proIwahori` there is an
 integral `c` such that the transposition of `a` and `b` conjugates `g (1 + c E_ab)` into
-`New.proIwahori`. -/
+`AutomorphicForm.proIwahori`. -/
 lemma exists_swap_conj_mem_proIwahori (h : a ⋖ b) (hg : g ∈ proIwahori) :
     ∃ c : 𝒪[F],
       MulAut.conj (permGL (Equiv.swap a b)) (g * transvectionGL h.ne c.val) ∈ proIwahori := by
@@ -204,10 +206,10 @@ lemma v_mulSingle_neg_inv_mul_mulSingle_eq_one {u : Fˣ} (hu : v u.val = 1) (i :
   aesop (add simp Pi.mulSingle_apply)
 
 /-- The quadratic relation. Let `b = a + 1`, let `s` be the transposition of `a` and `b`, `q` the
-order of the residue field, and `φ` a linear map invariant under `New.proIwahori`. Let `x` be fixed
+order of the residue field, and `φ` a linear map invariant under `AutomorphicForm.proIwahori`. Let `x` be fixed
 by all `1 + r E_ba` with `r` integral. Let `φ (ρ(d) x) = c` for every diagonal `d` with `-u⁻¹` at
 `a`, `u` at `b` and `1` elsewhere, where `v u = 1`. Then
-`q φ (s (mean of x over New.proIwahori)) = φ (s x) + (q - 1) c`. -/
+`q φ (s (mean of x over AutomorphicForm.proIwahori)) = φ (s x) + (q - 1) c`. -/
 lemma quadratic_relation [CompactSpace 𝒪[F]] [IsSmoothRep ρ.ρ]
     (hab : a ⋖ b) (c : W) (hφ : ∀ k ∈ proIwahori, ∀ z : ρ, φ (ρ k z) = φ z)
     (hx : ∀ r : F, v r ≤ 1 → ρ (transvectionGL hab.ne' r) x = x)
@@ -274,28 +276,28 @@ lemma quadratic_relation [CompactSpace 𝒪[F]] [IsSmoothRep ρ.ρ]
       _ = _ := by simp [sum_ite, filter_ne', card_filter]
   simpa [h_mean] using map_compactMean_of_const (φ ∘ₗ ρ τ) h_const
 
-end New
+end AutomorphicForm
 
 /-!
 ## Injectivity of some U_t, and invariance properties of exponents
 
-Some `U_t` with `t` strictly dominant is injective. For an exponent, the mean over `New.proIwahori`
+Some `U_t` with `t` strictly dominant is injective. For an exponent, the mean over `AutomorphicForm.proIwahori`
 in its defining identity can be dropped in two cases: at diagonal matrices of units
-(`New.IsExponent.apply_diagGL_unit`) and at certain monomial translates
-(`New.IsExponent.apply_diagGL_apply_diagGL_mul_permGL`).
+(`AutomorphicForm.IsExponent.apply_diagGL_unit`) and at certain monomial translates
+(`AutomorphicForm.IsExponent.apply_diagGL_apply_diagGL_mul_permGL`).
 -/
 
 section IwahoriInjective
 
 open WithZero Valued Finset Equiv OrderDual
 
-namespace New
+namespace AutomorphicForm
 
 variable {F : Type*} [Field F] [Valued F ℤᵐ⁰]
   {N : ℕ} {ϖ : Fˣ} (ρ : Rep ℂ (GL (Fin N) F)) [IsSmoothRep ρ.ρ] (hϖ : v ϖ.val = exp (-1))
 
 /-- A diagonal matrix whose entries are units of the ring of integers conjugates every element of
-`New.proIwahori` into `New.proIwahori`. -/
+`AutomorphicForm.proIwahori` into `AutomorphicForm.proIwahori`. -/
 lemma diagGL_conj_mem_proIwahori_of_v_eq_one {t : Fin N → Fˣ} {k : GL (Fin N) F}
     (hk : k ∈ proIwahori) (ht : ∀ i : Fin N, v (t i).val = 1) :
     diagGL t * k * (diagGL t)⁻¹ ∈ proIwahori := by
@@ -304,7 +306,7 @@ lemma diagGL_conj_mem_proIwahori_of_v_eq_one {t : Fin N → Fˣ} {k : GL (Fin N)
 
 /-- Let `F` have a uniformiser `ϖ` (`v ϖ = exp (-1)`) and let `ρ` be a smooth representation of
 `GL_N(F)`. For dominant diagonal `t`, `U_t = iwahoriHeckeHom ρ t` acts on the vectors fixed by the
-pro-`p` Iwahori subgroup `New.proIwahori`: it applies `ρ (diagGL t)` and then takes the mean
+pro-`p` Iwahori subgroup `AutomorphicForm.proIwahori`: it applies `ρ (diagGL t)` and then takes the mean
 `compactMean` over `proIwahori`. There is a strictly dominant `t` (the valuations `v (t i)`, written
 multiplicatively, strictly increase) such that `U_t` is injective. It is a case of the Moy–Prasad
 and Morris injectivity of fixed vectors into the Jacquet module. -/
@@ -383,19 +385,19 @@ variable {ρ} {y z : ρ} {ξ : (Fin N → Fˣ) →* ℂˣ} {l : ρ →ₗ[ℂ] �
 
 /-! ### Exponents -/
 
-/-- An exponent `l` (with character `ξ`) does not change under the mean over `New.proIwahori`:
+/-- An exponent `l` (with character `ξ`) does not change under the mean over `AutomorphicForm.proIwahori`:
 this is its defining identity at `t = 1`. -/
 lemma IsExponent.apply_compactMean (hl : IsExponent ρ ξ l) :
     l (compactMean ρ.ρ proIwahori z) = l z := by simpa using hl (one_mem _) z
 
-/-- An exponent `l` (with character `ξ`) is invariant under `New.proIwahori`:
-`l (ρ k z) = l z` for `k` in `New.proIwahori`. -/
+/-- An exponent `l` (with character `ξ`) is invariant under `AutomorphicForm.proIwahori`:
+`l (ρ k z) = l z` for `k` in `AutomorphicForm.proIwahori`. -/
 lemma IsExponent.apply_proIwahori (hl : IsExponent ρ ξ l) (k : GL (Fin N) F) (hk : k ∈ proIwahori)
     (z : ρ) : l (ρ k z) = l z := by simp [← hl.apply_compactMean, hk]
 
 /-- Let `l` be an exponent with character `ξ`, and let `t` be a diagonal element all of whose
 entries are units of the ring of integers. Then `l (ρ(diag t) z) = ξ(t) · l z` for every vector `z`,
-so the mean over `New.proIwahori` can be dropped. -/
+so the mean over `AutomorphicForm.proIwahori` can be dropped. -/
 lemma IsExponent.apply_diagGL_unit (hl : IsExponent ρ ξ l) (ht : ∀ a : Fin N, v (t a).val = 1)
     (z : ρ) : l (ρ (diagGL t) z) = ξ t * l z := by
   -- `t` is dominant and normalises `proIwahori`, so the mean in the eigen-equation `hl` can be
@@ -405,13 +407,13 @@ lemma IsExponent.apply_diagGL_unit (hl : IsExponent ρ ξ l) (ht : ∀ a : Fin N
     ⟨k, diagGL_conj_mem_proIwahori_of_v_eq_one hk ht, by simp⟩).symm
 
 /-- Let `ρ` be a smooth complex representation of `GL_N(F)`, and let `l` be an exponent with
-character `ξ`: `l (ρ(t) (mean of z over New.proIwahori)) = ξ(t) l z` for all vectors `z` and all
+character `ξ`: `l (ρ(t) (mean of z over AutomorphicForm.proIwahori)) = ξ(t) l z` for all vectors `z` and all
 dominant diagonal `t`. Let `y` be fixed by a subgroup `K` containing every `g` of
 `blockParahoric c` (entries `g i j` in the maximal ideal whenever `c j < c i`) whose diagonal
 entries are `≡ 1` mod the maximal ideal; let `σ` be a permutation, `s` a diagonal torus element
 and `d` dominant, and suppose that for `σ b < σ a` either `v s_{σ b} ≤ v s_{σ a}`, or `c a ≤ c b`
 and `v s_{σ b} ≤ v s_{σ a} · exp 1`. Then at `x = ρ(diagGL s · permGL σ) y` the mean over
-`New.proIwahori` can be dropped: `l (ρ(diagGL d) x) = ξ(d) l x`. -/
+`AutomorphicForm.proIwahori` can be dropped: `l (ρ(diagGL d) x) = ξ(d) l x`. -/
 lemma IsExponent.apply_diagGL_apply_diagGL_mul_permGL (hl : IsExponent ρ ξ l)
     (hy : y ∈ levelSpace ρ.ρ K)
     (hK : ∀ {g : GL (Fin N) F}, g ∈ blockParahoric c ∧ (∀ i : Fin N, v (g i i - 1) < 1) → g ∈ K)
@@ -475,6 +477,6 @@ lemma IsExponent.apply_monomial_translate (hϖ : v ϖ.val = exp (-1)) {y : ρ}
         hl.apply_diagGL_apply_diagGL_mul_permGL hy hK σ hk fun a b _ ↦ .inl le_rfl
     _ = ξ (t₀ ^ k) * (ξ t * l (ρ (permGL σ) y)) := by simp [mul_assoc]
 
-end New
+end AutomorphicForm
 
 end IwahoriInjective

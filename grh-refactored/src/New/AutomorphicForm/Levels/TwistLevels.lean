@@ -31,6 +31,8 @@ public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 The place datum for a twist combines the chosen places with its support. The levels obtained by imposing those reductions are subgroups of the chosen level.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -42,7 +44,7 @@ open Ideal Seesaw
 variable {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
-/-- The system of places (`New.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places
+/-- The system of places (`AutomorphicForm.LevelPlaces`) formed by the chosen places above p₀, p₁ and the places
 of the modulus Q of ϑ. -/
 def levelPlaces : LevelPlaces D.E where
   ChosenIndex := (i : Fin 2) × D.ChosenPlace i
@@ -71,7 +73,7 @@ lemma liftTamePart_eq_one_of_notMem_levelPlaces (hw : w ∉ (D.levelPlaces ϑ).p
 
 /-- The modulus `ϖ^c Q` if `b` is `true` (the default) and `ϖ^c` if `b` is `false`. Here `ϖ` is the
 product of the chosen places above p₀, p₁, and `Q` is the product of the places of the modulus of
-`ϑ` (`New.LevelPlaces.levelModulus`). -/
+`ϑ` (`AutomorphicForm.LevelPlaces.levelModulus`). -/
 abbrev twistModulus (c : ℕ) (b : Bool := true) : Modulus D.E := (D.levelPlaces ϑ).levelModulus c b
 
 /-- For `c ≠ 0` some place divides the modulus `D.twistModulus ϑ c b`, which is `ϖ^c Q` or `ϖ^c`

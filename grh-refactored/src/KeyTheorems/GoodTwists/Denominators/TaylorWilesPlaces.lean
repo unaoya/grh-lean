@@ -18,12 +18,14 @@ Source: new. Choice of a triangle of places and of factors of Hecke polynomials 
 shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
 
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units

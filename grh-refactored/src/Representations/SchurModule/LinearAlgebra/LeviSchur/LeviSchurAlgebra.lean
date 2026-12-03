@@ -10,9 +10,11 @@ public import Representations.SchurModule.LinearAlgebra.LeviSchur.AdjointWeights
 Polynomial evaluations on the Levi subgroup span the operators of bounded degree.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New.Average
+namespace SchurModule.Average
 
 open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset Nat Fintype
 
@@ -388,6 +390,6 @@ lemma coe_largeWeightRep_apply {k : ℕ} {W O : Type} [CommRing W] [IsLocalRing 
 
 end SchurAlgebra
 
-end New.Average
+end SchurModule.Average
 
 end

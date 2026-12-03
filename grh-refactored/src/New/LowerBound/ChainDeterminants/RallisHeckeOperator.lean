@@ -11,6 +11,8 @@ public import New.ThetaLift.SingleLifts.AdjointThetaLift
 The determinant comparison identifies multiplicities on the source and the target of the lift.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

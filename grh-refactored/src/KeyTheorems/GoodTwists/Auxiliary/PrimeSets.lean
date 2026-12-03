@@ -13,9 +13,10 @@ Source: new. Conditions on the sets of auxiliary primes used in the construction
 shown for this proof.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 namespace GoodTwists
 

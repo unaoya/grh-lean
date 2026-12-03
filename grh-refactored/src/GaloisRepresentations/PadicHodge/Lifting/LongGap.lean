@@ -12,9 +12,9 @@ monic of degree `N`, and takes the `N`-th Taylor coefficient of `p ^ (4 δ)` tim
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.JumpLattice.constantsModE`: the constants modulo E^A, with exponents
-  `New.Lift.KummerChart.JumpLattice.shiftedStdOrders`.
-* `New.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_long_gap`: the long gap lemma. On an
+* `PadicHodge.Lift.KummerChart.JumpLattice.constantsModE`: the constants modulo E^A, with exponents
+  `PadicHodge.Lift.KummerChart.JumpLattice.shiftedStdOrders`.
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_long_gap`: the long gap lemma. On an
   unramified Kummer chart, if `E ^ s` kills the cokernel at `i` and `p ^ κ` kills it at
   `i.stepBack l`, the jumps at `i` and the `l - 1` letters before it are at most `g`, `3 ≤ p ^ l`,
   `A ≤ p ^ l * δ`, and there is the long gap `s + g * ∑ a < l, p ^ a < A`, then a constant of the
@@ -22,25 +22,25 @@ monic of degree `N`, and takes the `N`-th Taylor coefficient of `p ^ (4 δ)` tim
   at E at the very negative jumps.
 
 Notions from other files:
-* `New.Lift.KummerChart`: a ring `k.S` = Λ⟦z⟧ in A_inf, where Λ = `WittFq k.f` = W(𝔽_{p^f}), and a
+* `PadicHodge.Lift.KummerChart`: a ring `k.S` = Λ⟦z⟧ in A_inf, where Λ = `WittFq k.f` = W(𝔽_{p^f}), and a
   subgroup Γ' of Γ of index prime to p that fixes Λ. It is unramified (`IsUnramified`) if E = z + p
   and the ramification index `k.e` is 1. The number `k.differentBound` is 0 if `k.e = 1` and
   v_p(e) + 1 otherwise.
-* `New.Lift.KummerChart.Coeffs`: a ring of coefficients O, a finite free Z_p-algebra with an element
+* `PadicHodge.Lift.KummerChart.Coeffs`: a ring of coefficients O, a finite free Z_p-algebra with an element
   ζ such that ζ^{p^f−1} = 1; ζ cuts out the letters.
-* `New.Lift.KummerChart.Letter`: the letters of a Kummer chart, that is, the multiplicative group of
+* `PadicHodge.Lift.KummerChart.Letter`: the letters of a Kummer chart, that is, the multiplicative group of
   the field with p^f elements in the tilt of the ring of integers of C_p; `i.stepBack a` is the
   letter `a` Frobenius steps back.
-* `New.Lift.KummerChart.JumpLattice.withOrders`: for a lattice `L` with a finite set of jumps at
+* `PadicHodge.Lift.KummerChart.JumpLattice.withOrders`: for a lattice `L` with a finite set of jumps at
   each letter, the vectors of W(C^♭)⊗L at a letter whose value at φ^a E on the forms of jump u is
   divisible by t^{c(a,u)}; they are said to have the orders `c`.
-* `New.Lift.KummerChart.PairingSide`, `New.Lift.KummerChart.PairingSide.KillsCokernel`: one side of
+* `PadicHodge.Lift.KummerChart.PairingSide`, `PadicHodge.Lift.KummerChart.PairingSide.KillsCokernel`: one side of
   a pairing: lattices Y and C (`paramLattice`), an O-linear map `cocycleMap` from C to the
   crystalline cocycles Z_f(Y), and for each letter a finite set of integers that contains 0, the
   jumps. The extension `extensionLattice` of C by Y maps by `projTrivial` to `trivialLattice`, the
   lattice C with trivial action. `KillsCokernel`: `p ^ κ * E ^ s` multiplies the part of A_inf ⊗ C
   at a letter into the image of the standard module of level 0 of the extension.
-* `New.Lift.KummerChart.PairingSide.pointsOver`: `S.pointsOver c i e o d` is the set of the vectors
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver`: `S.pointsOver c i e o d` is the set of the vectors
   `x` of the Kisin module of the extension, with all φ^a E inverted, that lie over `p ^ e c` at `i`,
   have the orders `o` and have the depth `d`: every `g • x - x` with `g` in Γ' has exponents `d`.
 
@@ -54,9 +54,12 @@ gap, a specified coefficient gives a point whose image agrees with the required 
 the prescribed `E`-order.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 section LongGap
 
@@ -502,4 +505,4 @@ lemma PairingSide.pointsOver_nonempty_of_long_gap {l A κ s g δ N : ℕ} {i : k
 
 end LongGap
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart

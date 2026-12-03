@@ -4,23 +4,25 @@ public import AutomorphicTheory.ThetaFunction.Galois.JetConjugationData
 
 /-! # Galois conjugation on theta jets -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open Real Fintype MvPowerSeries New.Space New.stdLattice LinearMap Function Subtype NeZero
-  New.WeilData
+open Real Fintype MvPowerSeries UnitaryGroups.Space Weil.stdLattice LinearMap Function Subtype NeZero
+  Weil.WeilData
 
 /-- Galois conjugates of jets. Let `V` be a hermitian space over `E P s` that is standard: its signs
 `ε` at the infinite places are `+1` and its point, an adelic basis that diagonalizes the form, is
 the identity matrix.
 
 Let `σ` be an automorphism of `ℂ` over `K`. Then there are a scale `t`, a finite adele `b` and a
-`σ`-semilinear map `L` with the laws of `New.Parameters.IsJetConjugation`. First, `|t|² = 1/Ω` for
+`σ`-semilinear map `L` with the laws of `CyclotomicTower.Parameters.IsJetConjugation`. First, `|t|² = 1/Ω` for
 `Ω = P.bigOmega s = exp (γ - Re L'/L(1, χ_K)) * 2π / rd_E`, with `γ` Euler's constant, `χ_K` the
 quadratic character of `K` and `rd_E` the root discriminant of `E`. Next, `L` keeps the span
 `V.finitePart` of the finite translates of the vacuum; there it takes translation by `x` to
 translation by `b x`, and the jets of `L f` at scale `t` are the `σ`-conjugates of those of `f` at
 scale `P.jetScale s`. Finally `σ (selfDualAddChar z) = selfDualAddChar (b b̄ z)`. -/
-theorem New.Parameters.exists_isJetConjugation {P : Parameters} {s : ℕ} {n : Type}
+theorem CyclotomicTower.Parameters.exists_isJetConjugation {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε) [hV : V.IsStd]
     (σ : Gal(ℂ/K P)) :
     ∃ (t : ℂ) (b : 𝔸f (E P s)) (L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V), IsJetConjugation V σ t b L := by
@@ -81,7 +83,11 @@ theorem New.Parameters.exists_isJetConjugation {P : Parameters} {s : ℕ} {n : T
     { map_selfDualAddChar := hχ, map_mem {f} _ := (L f).property, map_rho {f} hf := hϱ f hf }
   exact ⟨t, B σ, V.finitePart.subtype ∘ₛₗ L, ht, h_scale, hJC⟩
 
-namespace New.Parameters.IsJetConjugation
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
+namespace IsJetConjugation
 
 /-- The conjugate of a translated integral vacuum, with the rank and packing contributions in the exponent. -/
 theorem norm_map_intVacuum_le_packing {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
@@ -155,4 +161,7 @@ theorem norm_map_intVacuum_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n] 
         gcongr
         exact le_add_of_nonneg_right (by positivity)
 
-end New.Parameters.IsJetConjugation
+end IsJetConjugation
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

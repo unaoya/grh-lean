@@ -5,8 +5,8 @@ public import GaloisRepresentations.Existence.General.Geometry.LineBundles
 /-!
 # Projective space, linear systems and projective embeddings, with Segre and Veronese
 
-This file treats projective space `New.ProjSpace ι = Proj ℤ[X i]` and maps to it through ring-valued
-points. A linear system (`New.LineBundle.IsLinearSystem`) is a line bundle given by a cover `U i`
+This file treats projective space `Existence.ProjSpace ι = Proj ℤ[X i]` and maps to it through ring-valued
+points. A linear system (`Existence.LineBundle.IsLinearSystem`) is a line bundle given by a cover `U i`
 and functions `g i j`. Each `g i j` is regular on all of `U i` and plays the part of `s j / s i`. A
 projective embedding is a linear system `L` on `X` with a proper morphism `s : X ⟶ S`. In it, two
 points of one chart with the same coordinates and the same image in `S` are equal. The file shows
@@ -14,41 +14,46 @@ that such embeddings determine morphisms and pass to closed subschemes and compo
 
 ## Main definitions and results
 
-* `New.ProjSpace.hyperplaneBundle`, `New.ProjSpace.isLinearSystem_hyperplaneBundle`: the standard
+* `Existence.ProjSpace.hyperplaneBundle`, `Existence.ProjSpace.isLinearSystem_hyperplaneBundle`: the standard
   charts with `g i j = X j / X i` form a linear system.
-* `New.LineBundle.IsHomogeneousCoords`: homogeneous coordinates of a point. Under a projective
+* `Existence.LineBundle.IsHomogeneousCoords`: homogeneous coordinates of a point. Under a projective
   embedding, a point that lies in some chart is determined by its coordinates and its image in the
-  base (`New.LineBundle.IsProjEmbedding.eq_of_isHomogeneousCoords`). A vector with a unit entry is a
+  base (`Existence.LineBundle.IsProjEmbedding.eq_of_isHomogeneousCoords`). A vector with a unit entry is a
   vector of coordinates of some point of projective space
-  (`New.ProjSpace.exists_isHomogeneousCoords`).
-* `New.LineBundle.IsProjEmbedding`, `New.isProjEmbedding_projSpace`: projective embeddings, by
+  (`Existence.ProjSpace.exists_isHomogeneousCoords`).
+* `Existence.LineBundle.IsProjEmbedding`, `Existence.isProjEmbedding_projSpace`: projective embeddings, by
   linear systems that separate points. Projective space over a base, with a finite index set, is
   one.
-* `New.LineBundle.exists_picClass_eq_pull_hyperplane`,
-  `New.LineBundle.IsLinearSystem.exists_hom_projSpace`: finite families of sections without common
+* `Existence.LineBundle.exists_picClass_eq_pull_hyperplane`,
+  `Existence.LineBundle.IsLinearSystem.exists_hom_projSpace`: finite families of sections without common
   zero, and finite linear systems, come from maps to projective space.
-* `New.LineBundle.IsProjEmbedding.exists_isClosedImmersion`: for finite `ι`, an embedding is a
+* `Existence.LineBundle.IsProjEmbedding.exists_isClosedImmersion`: for finite `ι`, an embedding is a
   closed immersion into ℙ^ι × S.
-* `New.LineBundle.isProjEmbedding_pi` (Segre), `New.LineBundle.IsProjEmbedding.pow` (Veronese): a
+* `Existence.LineBundle.isProjEmbedding_pi` (Segre), `Existence.LineBundle.IsProjEmbedding.pow` (Veronese): a
   proper scheme with finitely many jointly separating maps to embedded schemes embeds, and the
   `m`-th tensor power of a projective embedding is one for `m ≠ 0`.
 
 Notions from other files:
-* `New.PointFn`: a function on ring-valued points of X attaches an element of A to every point Spec
+* `Existence.PointFn`: a function on ring-valued points of X attaches an element of A to every point Spec
   A → X, for every ring A, with no compatibility required. It is regular on an open U if its value
   at Spec φ ≫ t is φ of its value at t, for every t landing in U and every ring map φ.
-* `New.LineBundle.IsSection`: the family (s_i) is a global section of L: each s_i is regular on U_i,
+* `Existence.LineBundle.IsSection`: the family (s_i) is a global section of L: each s_i is regular on U_i,
   and s_i = g_ij s_j at points landing in U_i and U_j.
-* `New.LandsIn`: the morphism t : Y → X lands in the open U, that is, t⁻¹U is all of Y.
-* `New.PointFn.ofSection`: a section s over U as a function on ring-valued points: its value at t :
+* `Existence.LandsIn`: the morphism t : Y → X lands in the open U, that is, t⁻¹U is all of Y.
+* `Existence.PointFn.ofSection`: a section s over U as a function on ring-valued points: its value at t :
   Spec A → X is t*s in A if t lands in U, and 0 otherwise.
 -/
+
+open Existence MatrixAlgebra
+
+namespace Existence.ProjSpace
+end Existence.ProjSpace
 
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Existence
 
 /-! ## Projective space, homogeneous coordinates and linear systems -/
 
@@ -204,9 +209,10 @@ structure IsLinearSystem (L : LineBundle X ι) : Prop where
   isHomogeneousCoords_transition {A : CommRingCat} {i : ι} {t : Spec A ⟶ X}
     (ht : LandsIn t (L.opens i)) : L.IsHomogeneousCoords t fun j : ι ↦ L.transition i j A t
 
+open Existence.ProjSpace in
 /-- The standard charts D₊(X_i) with the functions X_j/X_i form a linear system on projective
 space. -/
-lemma _root_.New.ProjSpace.isLinearSystem_hyperplaneBundle :
+lemma _root_.Existence.ProjSpace.isLinearSystem_hyperplaneBundle :
     (hyperplaneBundle ι).IsLinearSystem where
   isRegularOn_transition i j := isRegularOn_ofSection (coordSection i j)
   transition_eq_zero j t ht := dite_eq_right ht
@@ -326,9 +332,10 @@ lemma ne_zero [IsLocalRing A] (hv : L.IsHomogeneousCoords t v) : v ≠ 0 :=
 
 end IsHomogeneousCoords
 
+open Existence.ProjSpace in
 /-- For a vector `v` in `A ^ ι` with a unit entry `v i` there is a ring map `φ` from the sections
 over the chart D₊(X_i) to `A` that sends X_j/X_i to `v j / v i`. -/
-lemma _root_.New.ProjSpace.exists_hom_mul_coordSection_eq (hi : IsUnit (v i)) :
+lemma _root_.Existence.ProjSpace.exists_hom_mul_coordSection_eq (hi : IsUnit (v i)) :
     ∃ φ : Γ(ProjSpace ι, basicOpen (homogeneousSubmodule ι ℤ) (MvPolynomial.X i)) ⟶ A,
       ∀ j : ι, v i * φ (coordSection i j) = v j := by
   -- Substituting `v` makes `X i` a unit, so it extends to the localization at `X i`; restrict it
@@ -344,9 +351,10 @@ lemma _root_.New.ProjSpace.exists_hom_mul_coordSection_eq (hi : IsUnit (v i)) :
   change v i * ψ (e.inv (e.hom (coordFraction i j))) = v j
   simp [h_value, ev, mul_left_comm (v i), Ring.mul_inverse_cancel _ hi]
 
+open Existence.ProjSpace in
 /-- A vector `v` in `A ^ ι` with a unit entry `v i` is a vector of homogeneous coordinates of an
 `A`-valued point of projective space over `S` lying over any given point `b` of `S`. -/
-lemma _root_.New.ProjSpace.exists_isHomogeneousCoords (b : Spec A ⟶ S) (hi : IsUnit (v i)) :
+lemma _root_.Existence.ProjSpace.exists_isHomogeneousCoords (b : Spec A ⟶ S) (hi : IsUnit (v i)) :
     ∃ s : Spec A ⟶ ProjSpace ι ⨯ S, s ≫ snd = b ∧
       ((hyperplaneBundle ι).pull fst).IsHomogeneousCoords s v := by
   obtain ⟨φ, hφ⟩ := exists_hom_mul_coordSection_eq hi
@@ -398,9 +406,10 @@ protected lemma IsProjEmbedding.of_isPullback {T : Scheme} {p : Y ⟶ X} {t : Y 
     have h_over : (x ≫ p) ≫ s = (y ≫ p) ≫ s := by simp [h_sq.w, reassoc_of% h_base]
     exact h_sq.hom_ext (hL.eq_of_transition_eq hx hy h_coord h_over) h_base
 
+open Existence.ProjSpace in
 /-- The degree-zero localization of `ℤ[X]` at `X i` is generated as a ring by the fractions
 `X j / X i` (`coordFraction i j`). -/
-lemma _root_.New.ProjSpace.surjective_eval₂Hom_coordFraction (i : ι) :
+lemma _root_.Existence.ProjSpace.surjective_eval₂Hom_coordFraction (i : ι) :
     Function.Surjective (eval₂Hom
       (castRingHom (HomogeneousLocalization.Away (homogeneousSubmodule ι ℤ) (MvPolynomial.X i)))
       fun j : ι ↦ coordFraction i j) := by
@@ -419,8 +428,9 @@ lemma _root_.New.ProjSpace.surjective_eval₂Hom_coordFraction (i : ι) :
   rw [← HomogeneousLocalization.algebraMap_apply, map_eval₂Hom]
   simpa [φ, mk_eq_mk', eq_mk'_iff_mul_eq, mul_comm] using h_clear _
 
+open Existence.ProjSpace in
 /-- Two ring maps from the sections over the chart D₊(X_i) that agree on all X_j/X_i are equal. -/
-lemma _root_.New.ProjSpace.hom_ext_of_coordSection_eq
+lemma _root_.Existence.ProjSpace.hom_ext_of_coordSection_eq
     {f g : Γ(ProjSpace ι, basicOpen (homogeneousSubmodule ι ℤ) (MvPolynomial.X i)) ⟶ A}
     (h_coord : ∀ j : ι, f (coordSection i j) = g (coordSection i j)) : f = g := by
   -- The ring of sections is the degree-zero localization at `X i`, generated by the `X j / X i`.
@@ -430,8 +440,9 @@ lemma _root_.New.ProjSpace.hom_ext_of_coordSection_eq
   · simp
   · simpa [basicOpenIsoAway_hom] using h_coord j
 
+open Existence.ProjSpace in
 /-- Projective space with a finite index set is proper over `Spec ℤ`. -/
-lemma _root_.New.ProjSpace.isProper_specZIsTerminal_from [Finite κ] :
+lemma _root_.Existence.ProjSpace.isProper_specZIsTerminal_from [Finite κ] :
     IsProper (specZIsTerminal.from (ProjSpace κ)) := by
   -- `Proj` is proper over the spectrum of the degree zero part, which is finite over `ℤ`.
   let c : of ℤ ⟶ of (homogeneousSubmodule κ ℤ 0) := ofHom (algebraMap ℤ _)
@@ -444,7 +455,7 @@ lemma _root_.New.ProjSpace.isProper_specZIsTerminal_from [Finite κ] :
 
 /-- For a finite index set κ and a scheme S, the pull-back of O(1) to ℙ^κ × S is a projective
 embedding over S for the second projection. -/
-lemma _root_.New.isProjEmbedding_projSpace {κ : Type} [Finite κ] {S : Scheme} :
+lemma _root_.Existence.isProjEmbedding_projSpace {κ : Type} [Finite κ] {S : Scheme} :
     IsProjEmbedding (S := S) ((hyperplaneBundle κ).pull fst) snd := by
   -- It is the base change of projective space over `Spec ℤ`, the terminal scheme.
   suffices h : (hyperplaneBundle κ).IsProjEmbedding (specZIsTerminal.from (ProjSpace κ)) from
@@ -552,7 +563,7 @@ lemma picClass_eq_of_isHomogeneousCoords {N : LineBundle X κ} {s : κ → ι �
 the function of `s j` on the chart `L.opens i`. Suppose that they have no common zero at the
 field-valued points that factor through a surjective `p : Y ⟶ X`. Then there is a map `f` from `X`
 to projective space such that (a) `L` has the same class in the Picard group as the pull-back of
-O(1) = `New.ProjSpace.hyperplaneBundle κ` along `f` and (b) at each point `t` of `L.opens i` the
+O(1) = `Existence.ProjSpace.hyperplaneBundle κ` along `f` and (b) at each point `t` of `L.opens i` the
 values `s j i (t)` are homogeneous coordinates of `t` for that pull-back. -/
 lemma exists_picClass_eq_pull_hyperplane (p : Y ⟶ X) [Finite κ] [hp : Surjective p]
     {s : κ → ι → PointFn X} (hs : ∀ j : κ, L.IsSection (s j))
@@ -605,9 +616,9 @@ lemma IsLinearSystem.exists_hom_projSpace [Finite κ] (hN : N.IsLinearSystem) (s
 
 /-- The morphism `s : X ⟶ S` has a projective embedding with finitely many coordinates; then `X` is
 a closed subscheme of a projective space over `S`
-(`New.LineBundle.IsProjEmbedding.exists_isClosedImmersion`). -/
+(`Existence.LineBundle.IsProjEmbedding.exists_isClosedImmersion`). -/
 @[mk_iff]
-class inductive _root_.New.Variety.HasProjEmbedding (s : X ⟶ S) : Prop
+class inductive _root_.Existence.Variety.HasProjEmbedding (s : X ⟶ S) : Prop
   /-- A projective embedding with finitely many coordinates. -/
   | mk {I : Type} {P : LineBundle X I} [Finite I] (h : P.IsProjEmbedding s)
 
@@ -618,12 +629,12 @@ end ProjectiveSpace
 /-!
 ## Properties of projective embeddings
 
-`New.LineBundle.IsProjEmbedding L s` says three things. The line bundle `L` on `X` is a linear
+`Existence.LineBundle.IsProjEmbedding L s` says three things. The line bundle `L` on `X` is a linear
 system, so that `L.transition i j` is the affine coordinate `x_j / x_i` on the chart `L.opens i`.
 The morphism `s : X ⟶ S` is proper. Two ring-valued points of one chart with the same coordinates
 and the same image in `S` are equal.
 
-* `New.LineBundle.IsProjEmbedding.exists_affine_chart`: over an affine base the charts are affine,
+* `Existence.LineBundle.IsProjEmbedding.exists_affine_chart`: over an affine base the charts are affine,
   with coordinate rings generated by the coordinates.
 -/
 
@@ -750,19 +761,19 @@ end LineBundle.IsProjEmbedding
 
 end Embeddings
 
-end New
+end Existence
 
 /-!
 ## Tensor products and powers of line bundles
 
-`New.LineBundle` is a line bundle given by a cover with a cocycle. `New.LineBundle.picClass` is its
+`Existence.LineBundle` is a line bundle given by a cover with a cocycle. `Existence.LineBundle.picClass` is its
 class in the Picard group, written additively.
 
-* `New.LineBundle.pi`, `New.LineBundle.pow`: the product of a family, and the `m`-th power, indexed
+* `Existence.LineBundle.pi`, `Existence.LineBundle.pow`: the product of a family, and the `m`-th power, indexed
   by tuples.
 -/
 
-namespace New.LineBundle
+namespace Existence.LineBundle
 
 open CategoryTheory AlgebraicGeometry PointFn Finset Over Function TopologicalSpace
 
@@ -865,9 +876,9 @@ lemma IsProjEmbedding.pow {s : X ⟶ S} (h : L.IsProjEmbedding s) {m : ℕ} (hm 
   exact isProjEmbedding_pi (W := .mk s) (fun _ : Fin m ↦ 𝟙 _) (fun _ ↦ h)
     fun hxy ↦ by simpa using hxy ⟨0, hm.pos⟩
 
-end New.LineBundle
+end Existence.LineBundle
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory AlgebraicGeometry LineBundle PointFn Spec
 
@@ -879,6 +890,6 @@ the R-module H⁰(L) of global sections. -/
 def coordSection (j : ι) : L.H0 R :=
   ⟨fun i ↦ L.transition i j, h.isSection j, fun _ _ _ ht ↦ h.transition_eq_zero j ht⟩
 
-end New.Variety
+end Existence.Variety
 
 end

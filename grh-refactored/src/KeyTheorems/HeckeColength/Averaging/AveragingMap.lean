@@ -22,10 +22,10 @@ from the origin of the dual edge (`HeckeColength.FrobeniusCycle.allEdgesForms`).
 
 Substitute generic matrices, one copy for each letter, in `h`
 (`HeckeColength.FrobeniusCycle.substitutionOperator`). For a set `J` of copies, `Av_J h`
-(`HeckeColength.FrobeniusCycle.partialAverage`) is obtained by applying the average (`New.Average.IsAverage`)
+(`HeckeColength.FrobeniusCycle.partialAverage`) is obtained by applying the average (`SchurModule.Average.IsAverage`)
 in the copies `j ∈ J` and `p ^ c₀` times the evaluation at `1` in the others. Then
 `Av_∅ h = p ^ (N c₀) h`, and `Av` is `Av_J` for the set of all copies. A monomial in one copy is bad
-if its row weight for `New.rootVector a r`, `r = a + 1`, is above `2 c* P ^ ℓ`. The substitution in
+if its row weight for `MatrixAlgebra.rootVector a r`, `r = a + 1`, is above `2 c* P ^ ℓ`. The substitution in
 the frame `g ∈ G(W)` is the one formed from the factors
 `HeckeColength.FrobeniusCycle.conjFrobGenericMatrix g`.
 
@@ -49,7 +49,7 @@ Notions from other files:
   matrices on forms of degree `n` that are built from given factors `ψ s d`; with
   `HeckeColength.FrobeniusCycle.frobGenericMatrix` the factor is the entrywise power `P ^ d` of the copy
   `s - d` of the generic matrix, and odd letters take the cofactor matrix of the product.
-* `New.Average.IsAverage`: a linear form that is invariant under conjugation by the Levi subgroup
+* `SchurModule.Average.IsAverage`: a linear form that is invariant under conjugation by the Levi subgroup
   and vanishes on bad monomials. If a polynomial of bounded degree has all bad coefficients of its
   Levi conjugates in an ideal, the form agrees on it with a multiple of the evaluation at `1` modulo
   this ideal.
@@ -70,9 +70,10 @@ fields, 2009; Green, Polynomial representations of GL_n, 1980; Donkin, On Schur 
 algebras I, 1986.
 -/
 
+open New FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

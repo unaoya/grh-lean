@@ -8,32 +8,32 @@ public import NumberTheory.NumberFields.ClassField.Places.FrobeniusFilters
 /-!
 # Weights, Hecke polynomials, eigenforms and the filter of most Frobenii
 
-The automorphic side concerns functions `f` on the finite adelic points `New.Gf E n` of the definite
-unitary group, with values in a complex vector space, under right translation `New.rightRegular`. At
-a split place `w` (one with `star w ≠ w`), `GL n (E_w)` acts through `New.ofSplitPlace`, and
-`q = New.FinPlace.q w` is the order of the residue field. We define weights and their jumps, Hecke
-polynomials built from the eigenvalues of the Hecke operators `New.heckeSplit`, and eigenforms.
+The automorphic side concerns functions `f` on the finite adelic points `UnitaryGroups.Gf E n` of the definite
+unitary group, with values in a complex vector space, under right translation `NumberFields.rightRegular`. At
+a split place `w` (one with `star w ≠ w`), `GL n (E_w)` acts through `UnitaryGroups.ofSplitPlace`, and
+`q = NumberFields.FinPlace.q w` is the order of the residue field. We define weights and their jumps, Hecke
+polynomials built from the eigenvalues of the Hecke operators `UnitaryGroups.heckeSplit`, and eigenforms.
 
 ## Main definitions and results
 
-* `New.Weight`, `New.jumps`: weights, and the multiset of integers attached to an embedding.
-* `New.heckePoly`, `New.HasHeckePolyAt`: the polynomial made from the eigenvalues of the Hecke
-  operators `New.heckeSplit`, and the statement that `f` is spherical at `w` with this polynomial.
-* `New.IsEigenform`, `New.IsSphericalOff`: eigenforms at almost all places of prime norm, and at all
+* `MatrixAlgebra.Weight`, `AutomorphicForm.jumps`: weights, and the multiset of integers attached to an embedding.
+* `MatrixAlgebra.heckePoly`, `AutomorphicForm.HasHeckePolyAt`: the polynomial made from the eigenvalues of the Hecke
+  operators `UnitaryGroups.heckeSplit`, and the statement that `f` is spherical at `w` with this polynomial.
+* `PadicHodge.IsEigenform`, `AutomorphicForm.IsSphericalOff`: eigenforms at almost all places of prime norm, and at all
   split places outside a finite set and its conjugate.
-* `New.HasHeckePolyAt.isMonicOfDegree`: the Hecke polynomial of a nonzero spherical eigenvector
-  (`New.HasHeckePolyAt`) of rank `n` is monic of degree `n`.
-* `New.mostFrobenii`: the filter. `New.mostFrobeniiAt` adds that the Frobenius element `frob` tends
+* `AutomorphicForm.HasHeckePolyAt.isMonicOfDegree`: the Hecke polynomial of a nonzero spherical eigenvector
+  (`AutomorphicForm.HasHeckePolyAt`) of rank `n` is monic of degree `n`.
+* `NumberFields.mostFrobenii`: the filter. `PadicHodge.mostFrobeniiAt` adds that the Frobenius element `frob` tends
   to `g`.
-* `New.dense_of_mostFrobenii`: a property of most Frobenius elements holds on a dense set; hence the
-  filters `New.mostFrobeniiAt` are not trivial.
+* `PadicHodge.dense_of_mostFrobenii`: a property of most Frobenius elements holds on a dense set; hence the
+  filters `PadicHodge.mostFrobeniiAt` are not trivial.
 
 Notions from other files:
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
-* `New.IsPlaceOver`: The valuation subring A of Ω lies over the prime w of E: an integer of E is in
+* `NumberFields.IsPlaceOver`: The valuation subring A of Ω lies over the prime w of E: an integer of E is in
   the maximal ideal of A exactly when it lies in w.
-* `New.stdLevel`: The subgroup K_0 = G_f ∩ GL_n(Ô) of the finite adelic unitary group, the
+* `UnitaryGroups.stdLevel`: The subgroup K_0 = G_f ∩ GL_n(Ô) of the finite adelic unitary group, the
   stabiliser of the standard lattice Ô^n.
 
 ## Relation to the literature
@@ -42,6 +42,8 @@ Known; see `Lib.GaloisRep.Main.OddRank`, `GaloisRepresentations.Selmer.GaloisRep
 `NumberTheory.ClassField.Global.Chebotarev` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
@@ -49,7 +51,7 @@ noncomputable section
 /-!
 ## Weights, Hecke polynomials and eigenforms on the definite unitary group
 
-Besides the notions of the file head, this section defines `New.HasLabel`, a condition on the action
+Besides the notions of the file head, this section defines `PadicHodge.HasLabel`, a condition on the action
 of `GL n` of the residue field at `w`.
 -/
 
@@ -57,14 +59,14 @@ section FormDefs
 
 open NumberField Polynomial Function
 
-namespace New
+namespace PadicHodge
 
 variable {E n M : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
   (f : Gf E n → M → ℂ) {w : FinPlace E} (hw : star w ≠ w)
 
 /-- `f` is an eigenform for the system `P` of polynomials: `f ≠ 0`, and for all but finitely many
 places `w`, if the norm of `w` is prime then `w` is split (`star w ≠ w`) and `f` is spherical
-at `w` with Hecke polynomial `P w` (`New.HasHeckePolyAt`). Splitting is part of the assertion. -/
+at `w` with Hecke polynomial `P w` (`AutomorphicForm.HasHeckePolyAt`). Splitting is part of the assertion. -/
 def IsEigenform (P : FinPlace E → ℂ[X]) : Prop :=
   f ≠ 0 ∧
   ∀ᶠ w : FinPlace E in Filter.cofinite, w.q.Prime → ∃ hw : star w ≠ w, HasHeckePolyAt f w hw (P w)
@@ -80,27 +82,28 @@ def HasLabel (Ξ : GL n (ResField w) → ℂ) : Prop :=
     star (Ξ x) •
       rightRegular ℂ (Gf E n) (M → ℂ) (ofSplitPlace hw (surjInv reduceGL_surjective x).val) f ≠ 0
 
-end New
+end PadicHodge
 
 end FormDefs
 
 /-!
 ## Coefficients and monicity of Hecke polynomials; distinct jumps
 
-* `New.coeff_heckePoly`: the coefficients of
-  `New.heckePoly q N t = ∑ j, (-1) ^ j q ^ (j choose 2) t j X ^ (N - j)`.
+* `AutomorphicForm.coeff_heckePoly`: the coefficients of
+  `MatrixAlgebra.heckePoly q N t = ∑ j, (-1) ^ j q ^ (j choose 2) t j X ^ (N - j)`.
 -/
 
 section HeckePolyMonic
 
 open Polynomial Finset
 
-variable {E n : Type} {M : Type} [Field E] [New.CMType E] [Fintype n]
+variable {E n : Type} {M : Type} [Field E] [NumberFields.CMType E] [Fintype n]
 
+open PadicHodge in
 /-- Let `f ≠ 0` be a function on the finite adelic unitary group `Gf E n`, and let `P` be its Hecke
-polynomial at the split place `w` (`New.HasHeckePolyAt`). Then `P` is monic of degree
+polynomial at the split place `w` (`AutomorphicForm.HasHeckePolyAt`). Then `P` is monic of degree
 `Fintype.card n`. -/
-lemma New.HasHeckePolyAt.isMonicOfDegree [DecidableEq n] {f : Gf E n → M → ℂ} (hf : f ≠ 0)
+lemma AutomorphicForm.HasHeckePolyAt.isMonicOfDegree [DecidableEq n] {f : Gf E n → M → ℂ} (hf : f ≠ 0)
     {w : FinPlace E} {hw : star w ≠ w} {P : ℂ[X]} (hP : HasHeckePolyAt f w hw P) :
     P.IsMonicOfDegree (Fintype.card n) := by
   obtain ⟨hf_fix, t, rfl, ht⟩ := hP
@@ -110,9 +113,10 @@ lemma New.HasHeckePolyAt.isMonicOfDegree [DecidableEq n] {f : Gf E n → M → �
       one_smul]
   simp +contextual [isMonicOfDegree_iff, natDegree_le_iff_coeff_eq_zero, not_le.mpr, ht_zero]
 
+open PadicHodge in
 /-- The jumps of a weight at an embedding are distinct: the multiset `jumps κ N σ` has no
 repetition. -/
-lemma New.Weight.nodup_jumps {E : Type} [Field E] [CMType E] (κ : Weight E) (N : ℕ) (σ : E →+* ℂ) :
+lemma MatrixAlgebra.Weight.nodup_jumps {E : Type} [Field E] [CMType E] (κ : Weight E) (N : ℕ) (σ : E →+* ℂ) :
     (jumps κ N σ).Nodup := by
   -- `jumps κ N σ` is the image of `range N`; the map is injective since, for `i < j`, the jumps of
   -- index `i` and `j` differ.
@@ -136,11 +140,11 @@ section FrobeniusFilter
 
 open Filter Topology
 
-namespace New
+namespace PadicHodge
 
 variable (E : Type) [Field E] [EmbeddedNumberField E]
 
-/-- The filter of most Frobenii tending to `g`: `New.mostFrobenii` on data `(w, A, s)`, refined by
+/-- The filter of most Frobenii tending to `g`: `NumberFields.mostFrobenii` on data `(w, A, s)`, refined by
 the condition that `s` lies near `g`. -/
 noncomputable abbrev mostFrobeniiAt (g : Gal(Ω/E)) : Filter (FrobeniusDatum E) :=
   mostFrobenii E ⊓ comap (fun x : FrobeniusDatum E ↦ x.frob) (𝓝 g)
@@ -212,7 +216,7 @@ instance {g : Gal(Ω/E)} : NeBot (mostFrobeniiAt E g) :=
   neBot_inf_comap_iff_map.mpr
     (inf_neBot_iff.mpr fun _ h_most _ ↦ (dense_of_mostFrobenii h_most).inter_nhds_nonempty)
 
-end New
+end PadicHodge
 
 end FrobeniusFilter
 

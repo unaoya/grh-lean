@@ -15,19 +15,19 @@ finitely many degrees suffice.
 
 ## Main definitions and results
 
-* `New.Variety.ThetaNull.IsCutDegree`, `New.Variety.ThetaNull.eventually_isCutDegree`: for every
+* `Existence.Variety.ThetaNull.IsCutDegree`, `Existence.Variety.ThetaNull.eventually_isCutDegree`: for every
   large enough `d`, a monomial ideal with at most `σ i` standard monomials of degree `r ^ i` for all
   `i ≤ d` has at most `σ i` of them in every degree `r ^ i`.
-* `New.Variety.ThetaNull.eq_map_and_flat_of_isCutOut`: let `I₀` and the `I n` be cut out by the
+* `Existence.Variety.ThetaNull.eq_map_and_flat_of_isCutOut`: let `I₀` and the `I n` be cut out by the
   images of the same `A`-valued points along a local map `φ` and jointly injective maps `ψ n` to one
   field `K`, with `r > 1` and `i` such a bound. Let `T` be the polynomials over `A` that map into
   every `I n`. Then `I₀` is the reduction of `T`, and the quotient by `T` is flat.
-* `New.Variety.ThetaNull.IsCutOutAt`: at a field-valued point `t` of `S`, the vanishing ideals of a
-  set `Z` in the affine charts are cut out (`New.Variety.ThetaNull.IsCutOut`) by the values at `t`
+* `Existence.Variety.ThetaNull.IsCutOutAt`: at a field-valued point `t` of `S`, the vanishing ideals of a
+  set `Z` in the affine charts are cut out (`Existence.Variety.ThetaNull.IsCutOut`) by the values at `t`
   of given maps `P a` from `S` to projective space.
-* `New.Variety.ThetaNull.exists_isFlatClosure`: for points `θ n z` of projective space over complex
-  points `η n` of a reduced `S`, cut out (`New.Variety.ThetaNull.IsCutOutAt`) at each `η n` by
-  linear systems `P`, with `r > 1` and `i` a degree bound (`New.Variety.ThetaNull.IsCutDegree`),
+* `Existence.Variety.ThetaNull.exists_isFlatClosure`: for points `θ n z` of projective space over complex
+  points `η n` of a reduced `S`, cut out (`Existence.Variety.ThetaNull.IsCutOutAt`) at each `η n` by
+  linear systems `P`, with `r > 1` and `i` a degree bound (`Existence.Variety.ThetaNull.IsCutDegree`),
   where every point of `S` specialises to a geometric point at which some set is cut out, the
   reduced closure of the points over a finite dense set of the `η n` is flat over `S`, and every
   point of `S` specialises to a geometric point with reduced fibre.
@@ -35,10 +35,10 @@ finitely many degrees suffice.
 Notions from other files:
 * `AddSemigroupIdeal (J →₀ ℕ)` (Mathlib): a set of exponents that is closed under adding any
   exponent, that is, a monomial ideal.
-* `New.LineBundle` with `New.LineBundle.IsLinearSystem`: a map from a scheme to projective space,
+* `Existence.LineBundle` with `Existence.LineBundle.IsLinearSystem`: a map from a scheme to projective space,
   given by charts and the ratios of coordinates on them.
-* `New.IsDenseFamily`: a family of complex points of a scheme whose images are dense.
-* `New.Variety.AllSpecializeTo`: every point of a scheme S specialises to the image of some point
+* `Existence.IsDenseFamily`: a family of complex points of a scheme whose images are dense.
+* `Existence.Variety.AllSpecializeTo`: every point of a scheme S specialises to the image of some point
   over an algebraically closed field that satisfies a property Q of field-valued points.
 
 ## Relation to the literature
@@ -46,11 +46,14 @@ Notions from other files:
 Known; see `Lib.Shimura.ThetaModuli.UniversalFamily` for sources.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety.ThetaNull
+namespace Existence.Variety.ThetaNull
+open FormalSeries.Variety
 
 /-!
 ## Ideals cut out by points and a degree bound for monomial ideals
@@ -251,7 +254,7 @@ lemma IsCutOut.minors_eq_zero_iff {r i j n : ℕ} {σ : ℕ → ℕ} {c : J} {p 
     simp_rw [← map_smul (mkₐ k I)]
     rw [← map_sum, mkₐ_eq_mk, eq_zero_iff_mem, hI.mem_iff_vanish j hj _ h_form]
     simp [funext_iff]
-  refine (New.det_eval_eq_zero_iff_not_linearIndependent
+  refine (MatrixAlgebra.det_eval_eq_zero_iff_not_linearIndependent
     (v := fun b x ↦ eval (p x) (monomial (μ b) 1))).trans ?_
   simp only [Fintype.linearIndependent_iff, h_rel]
 
@@ -491,10 +494,10 @@ end CutOutIdeals
 /-!
 ## The flat projective closure of a dense family of theta points
 
-A map to projective space is a line bundle `New.LineBundle` with `New.LineBundle.IsLinearSystem`.
+A map to projective space is a line bundle `Existence.LineBundle` with `Existence.LineBundle.IsLinearSystem`.
 Its transition functions `transition i j` are the ratios of coordinates `s j / s i` on the chart
-`opens i`. `New.LineBundle.IsHomogeneousCoords` gives the homogeneous coordinates of a point.
-`New.IsSeparatingFamily ξ` adds to `New.IsDenseFamily ξ` that the scheme is reduced.
+`opens i`. `Existence.LineBundle.IsHomogeneousCoords` gives the homogeneous coordinates of a point.
+`Existence.IsSeparatingFamily ξ` adds to `Existence.IsDenseFamily ξ` that the scheme is reduced.
 -/
 
 section FlatClosure
@@ -505,7 +508,7 @@ open CategoryTheory AlgebraicGeometry Limits LineBundle MvPolynomial Scheme Ring
 /-- The ideals of a set `Z ⊂ K ^ J` are cut out at a point `t` of `S` with values in the field `K`
 by the maps `P a` to projective space. That is: for every choice of charts `l a` of the `P a` that
 contain `t` and every chart `c`, the vanishing ideal of the points `v ∈ Z` with `v c ≠ 0`, scaled to
-`v c = 1`, satisfies `New.Variety.ThetaNull.IsCutOut r i σ c` for the affine coordinates of the
+`v c = 1`, satisfies `Existence.Variety.ThetaNull.IsCutOut r i σ c` for the affine coordinates of the
 points `P a` at `t` (ranks `σ j` in the degrees `r ^ j`, and in the degrees `r ^ j` with `j ≤ i`
 the forms of the ideal are those that vanish at these points). -/
 def IsCutOutAt {J I K : Type} [Field K] {S : Scheme} (r i : ℕ) (σ : ℕ → ℕ) (P : I → LineBundle S J)
@@ -947,6 +950,6 @@ lemma exists_isFlatClosure {J W ι I κ : Type} {S : Scheme} {r i : ℕ} {σ : �
 
 end FlatClosure
 
-end New.Variety.ThetaNull
+end Existence.Variety.ThetaNull
 
 end

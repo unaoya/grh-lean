@@ -15,21 +15,21 @@ from bounds on the entries of its jet matrix.
 
 ## Main definitions and results
 
-* `New.Kernel.raises`: the additive monoid of data that multiply gauges by at most `max c 0`.
-* `New.Parameters.omega_mem_raises_of_schurJet_le`: a standard datum translated by `(1, x * d * y)`,
+* `ThetaLift.Kernel.raises`: the additive monoid of data that multiply gauges by at most `max c 0`.
+* `CyclotomicTower.Parameters.omega_mem_raises_of_schurJet_le`: a standard datum translated by `(1, x * d * y)`,
   with `d` diagonal at the places above `p` that define the gauge and `x`, `y` integral above `p`,
   raises gauges by at most `max B 0` for any bound `B` on the weighted entries of the jet matrices.
-* `New.Parameters.mem_raises_of_standardData`: an explicit bound for a standard datum itself.
-* `New.Parameters.smul_mem_raises_of_dvd`: if a multiple of a datum is standard and the scale is
+* `CyclotomicTower.Parameters.mem_raises_of_standardData`: an explicit bound for a standard datum itself.
+* `CyclotomicTower.Parameters.smul_mem_raises_of_dvd`: if a multiple of a datum is standard and the scale is
   `p`-integral, an explicit larger multiple of the datum does not increase the gauges.
 Notions from other files:
-* `New.Kernel`: an abstract theta kernel, that is, a representation `ω` of the finite points of the
+* `ThetaLift.Kernel`: an abstract theta kernel, that is, a representation `ω` of the finite points of the
   two unitary groups on data and an equivariant map `jetMap` from data to linear maps.
-* `New.thetaKernel`: the theta kernel of the definite pair `stdSpace E n`, `stdSpace E n'`; its jet
+* `ThetaLift.thetaKernel`: the theta kernel of the definite pair `stdSpace E n`, `stdSpace E n'`; its jet
   matrix is `schurJet κ (jetSeries _ c f)`, with derivatives scaled by `c`.
-* `New.weylGauge`: the `p`-adic sup norm of `g⁻¹` applied to `ιₚ ∘ ξ`, where `ιₚ : ℂ →+* ℂ_[p]` is
+* `AutomorphicForm.weylGauge`: the `p`-adic sup norm of `g⁻¹` applied to `ιₚ ∘ ξ`, where `ιₚ : ℂ →+* ℂ_[p]` is
   the chosen `p`-adic place.
-* `New.Parameters.standardData`: the span, over the ring of the complex `z` with `‖ιₚ z‖ ≤ 1`, of
+* `CyclotomicTower.Parameters.standardData`: the span, over the ring of the complex `z` with `‖ιₚ z‖ ≤ 1`, of
   the translates of the integral vacuum `intVacuum V = vacuumScale ^ card n • V.vacElem` by the
   vectors that `δ` makes integral above `p`.
 
@@ -41,6 +41,8 @@ See `New.UpperBound.Divisibility.LocalDivisibility` and
 
 /-! ## Standard data and the p-adic gauge of a theta kernel -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 section OneLift
@@ -51,7 +53,10 @@ variable {P : Parameters} {s : ℕ}
   {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
   {κ : NumberField.InfinitePlace (P.E s) → ℕ → ℕ} {e ea eb : NumberField.InfinitePlace (P.E s) → ℤ}
 
-namespace New.Parameters
+namespace ThetaLift
+end ThetaLift
+namespace CyclotomicTower.Parameters
+open ThetaLift
 
 /-- Let `E = P.E s` (a CM field) and `Gf` its finite adelic unitary group. Take the theta kernel
 (`thetaKernel`) of scale `c` and level `K`, for the standard definite spaces of ranks `n`, `n'` over
@@ -126,7 +131,7 @@ lemma omega_mem_raises_of_schurJet_le {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
       rw [← weylGauge_embFin (g := g * 1) (γ := γ), ← weylGauge_mul_of_mem_integralAbove (hk := hγ),
         one_mul, mul_one]
 
-/-- Take the theta kernel (`New.thetaKernel`) of scale `c * P.jetScale s`, at any level `K`, of the
+/-- Take the theta kernel (`ThetaLift.thetaKernel`) of scale `c * P.jetScale s`, at any level `K`, of the
 standard definite spaces of ranks `n`, `n'` over the CM field `P.E s`, with characters `a`, `b` of
 exponents `ea`, `eb` and weight `(κ, e)` (`IsLiftWeight`). Here `P.jetScale s` is the scale at
 which Taylor series of theta functions are taken and `P.d` is the prime with `P.K = ℚ(√(-P.d))`.
@@ -134,7 +139,7 @@ For an integer `δ ≠ 0` of `P.K`, a standard datum `Φ` for `δ` is a combinat
 integral under `ιₚ`, of translates of the integral vacuum by the vectors that `δ` makes integral
 above `p`. Such a `Φ` lies in `raises 1 1` of `(‖ιₚ c‖ / ‖ιₚ (star δ * P.d)‖) ^ L`, where
 `L = boxes κ (card n')` counts the boxes in columns of height below `card n'`: for all finite points
-`g`, `h`, its kernel translated by `(g, h)` multiplies the `p`-adic gauge (`New.weylGauge`) from
+`g`, `h`, its kernel translated by `(g, h)` multiplies the `p`-adic gauge (`AutomorphicForm.weylGauge`) from
 `g` to `h` by at most this factor. -/
 lemma mem_raises_of_standardData {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
     {a b : AutChar (E P s)} {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
@@ -187,12 +192,12 @@ lemma mem_raises_predictedDivisibility_factorialLoss {c : ℂ} {K : Subgroup (Gf
   simpa [N, diagonalWeight_one, eraseHeightOne_empty, fillingCharge_zero] using
     norm_schurJet_jetSeries_le_of_charges_factorialLoss hp hκ.1 hf hc ∅ 0 (by simp [IsChargeExponent]) i' i
 
-/-- Take the theta kernel (`New.thetaKernel`) of weight `(κ, e)`, with `κ` giving the column numbers
+/-- Take the theta kernel (`ThetaLift.thetaKernel`) of weight `(κ, e)`, with `κ` giving the column numbers
 of the diagrams, and of scale `c * P.jetScale s`, where `P.jetScale s` is the scale of Taylor series
 of theta functions and `‖ιₚ c‖ ≤ 1` for the chosen embedding `ιₚ : ℂ →+* ℂ_[p]`. Let `f` be a datum
 such that `d • f` is standard for the natural number `N ≠ 0`. If `d * (N * P.d) ^ L` divides `M`,
 where `L` is the number of boxes of `κ` in columns of height below `card n'`, then `M • f` does not
-increase the `p`-adic gauge `New.weylGauge` (`New.Kernel.raises` with bound `1`). -/
+increase the `p`-adic gauge `AutomorphicForm.weylGauge` (`ThetaLift.Kernel.raises` with bound `1`). -/
 lemma smul_mem_raises_of_dvd {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
     {a b : AutChar (E P s)} {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
     {ha : a.HasWeight ea ψ} {hb : b.HasWeight eb ψ'}
@@ -211,6 +216,8 @@ lemma smul_mem_raises_of_dvd {c : ℂ} {K : Subgroup (Gf (P.E s) n)}
   grw [hc]
   simpa [mul_pow, field, NeZero.ne] using norm_natCast_le_one ℂ_[p] q
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaLift
+end ThetaLift
 
 end OneLift

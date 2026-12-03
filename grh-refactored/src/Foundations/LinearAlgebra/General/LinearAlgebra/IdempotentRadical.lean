@@ -11,11 +11,13 @@ image of `ε`, then every translate of `g` by the radical is conjugate to `g` un
 (`semiconjBy_radicalHom_aeval_sub`).
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 open Matrix Polynomial Multiplicative
 
-namespace New
+namespace MatrixAlgebra
 
 variable {n k : Type*} [Fintype n] [DecidableEq n] [CommRing k] {ε : Matrix n n k}
 
@@ -187,4 +189,4 @@ lemma semiconjBy_radicalHom_aeval_sub (hε : IsIdempotentElem ε) {g x : GL n k}
     coe_radicalHom_of_mem hε (aeval_sub_aeval_mem_upperBlocks hg h_mem p)]
   exact semiconjBy_one_add_aeval_sub h_range h_fix h_mem
 
-end New
+end MatrixAlgebra

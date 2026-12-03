@@ -23,7 +23,7 @@ Notions from other files:
   bases are indexed by `D.GridIndex`.
 * `modKernel S T a b 𝔪 Ψ p` is the theta kernel of the pair `(S, T)` with characters `a`, `b` of
   `[U(1)]`, for a function `Ψ` on matrices modulo `𝔪` and a polynomial `p`. On a space of rank `k`
-  the character `a` gives the splitting character `New.AutChar.spaceChar`, the base change of `a`
+  the character `a` gives the splitting character `ClassField.AutChar.spaceChar`, the base change of `a`
   times `υ ^ (-k)`.
 * `D.GridForm false a b` holds the conjugate forms on `Y^a_b`, and `D.GridForm true a b` the forms
   on `Ỹ^b_a`. In sums over tuples of matrices, one for each edge, the letter `S` names the tuple.
@@ -34,6 +34,11 @@ Notions from other files:
 * `D.HasAbsUpToSomeNormPower c f`: `‖c ϑ‖² = C (Nm Q)ᵏ (f ϑ)²`, with `Q` the modulus of the twist `ϑ`
   and with `C`, `k` independent of `ϑ`.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
 
 @[expose] public section
 
@@ -51,17 +56,17 @@ variable {P : Parameters} (D : Data P) (j : ℕ)
 
 /-- The identification of the group of `Ỹ^(j+1)_j` with that of `Y^(j+1)_j`. -/
 def subdiagMap :
-    C(New.G D.E (D.gridSigns true 0 j (j + 1)), New.G D.E (D.gridSigns false 0 (j + 1) j)) where
+    C(UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1)), UnitaryGroups.G D.E (D.gridSigns false 0 (j + 1) j)) where
   toFun := (G.reindex (orderedSubdiagonalMatching (D := D) j).symm (orderedSubdiagonalMatching_spec (D := D) j)).symm
   continuous_toFun := G.continuous_reindex _ (by simp [← orderedSubdiagonalMatching_spec (D := D) j, comp_def])
 
 /-- The map `subdiagMap` is a right inverse of the renumbering of the group of `Y^(j+1)_j`. -/
-lemma reindex_subdiagMap (g : New.G D.E (D.gridSigns true 0 j (j + 1))) :
+lemma reindex_subdiagMap (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))) :
     G.reindex (orderedSubdiagonalMatching (D := D) j).symm (orderedSubdiagonalMatching_spec (D := D) j) (D.subdiagMap j g) = g :=
   (G.reindex (orderedSubdiagonalMatching (D := D) j).symm (orderedSubdiagonalMatching_spec (D := D) j)).apply_symm_apply g
 
 /-- The identification of the groups of `Ỹ^(j+1)_j` and `Y^(j+1)_j` preserves heights. -/
-lemma height_subdiagMap (g : New.G D.E (D.gridSigns true 0 j (j + 1))) :
+lemma height_subdiagMap (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))) :
     (D.gridSpace 0 false (j + 1) j).height (D.subdiagMap j g) =
       (D.gridSpace 0 true j (j + 1)).height g := by
   rw [D.gridSpace_subdiagEquiv j, ← Space.height_reindex
@@ -70,7 +75,7 @@ lemma height_subdiagMap (g : New.G D.E (D.gridSigns true 0 j (j + 1))) :
 
 /-- A function of moderate growth on the group of `S = Y^(j+1)_j`, as a weight for periods of a
 form on `Ỹ^(j+1)_j` against a form on `Y^(j+1)_j`. -/
-def subdiagWeight (θ : C(New.G D.E (D.gridSigns false 0 (j + 1) j), ℂ))
+def subdiagWeight (θ : C(UnitaryGroups.G D.E (D.gridSigns false 0 (j + 1) j), ℂ))
     (hθ : (D.gridSpace 0 false (j + 1) j).IsModerate θ) :
     ModerateWeight (D.gridSpace 0 true j (j + 1)) (D.gridSpace 0 false (j + 1) j) where
   weightFn := θ.comp (D.subdiagMap j)
@@ -109,7 +114,7 @@ group of `S`. -/
 lemma columnLineKernel_weightFn (j : ℕ) (ϑ : D.MFoldTwist)
     (v : Matrix (D.GridIndex false (j + 1) j) Unit (gridModulus ϑ).ResidueRing)
     (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ)
-    (g : New.G D.E (D.gridSigns true 0 j (j + 1))) :
+    (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))) :
     (columnLineKernel j ϑ v p).weightFn g =
       modKernel (signedSpace D.E fun _ : Unit ↦ (-1) ^ j) (D.gridSpace 0 false (j + 1) j) 1
         (gridChar ϑ false j (D.GridIndex false (j + 1) j)) (gridModulus ϑ) (Pi.single v 1) p
@@ -127,7 +132,7 @@ def rowLineKernel (j : ℕ) (ϑ : D.MFoldTwist)
     (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ) :
     ModerateWeight (D.gridSpace 0 true j (j + 1)) (D.gridSpace 0 false (j + 1) j) :=
   D.subdiagWeight j
-    ⟨fun x : New.G D.E (D.gridSigns false 0 (j + 1) j) ↦ modKernel (D.gridSpace 0 false (j + 1) j)
+    ⟨fun x : UnitaryGroups.G D.E (D.gridSigns false 0 (j + 1) j) ↦ modKernel (D.gridSpace 0 false (j + 1) j)
       (signedSpace D.E fun _ : Unit ↦ (-1) ^ (j + 1))
       (gridChar ϑ true j (D.GridIndex false (j + 1) j)) WeilData.upsilonU1 (gridModulus ϑ)
       (Pi.single v' 1) p x (1, (gridModulus ϑ).flipScalar ^ (j + 1)), by fun_prop [modKernel]⟩
@@ -141,7 +146,7 @@ polynomial `p`, taken at the image `subdiagMap g` of `g` in the group of `S` and
 lemma rowLineKernel_weightFn (j : ℕ) (ϑ : D.MFoldTwist)
     (v' : Matrix Unit (D.GridIndex false (j + 1) j) (gridModulus ϑ).ResidueRing)
     (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ)
-    (g : New.G D.E (D.gridSigns true 0 j (j + 1))) :
+    (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))) :
     (rowLineKernel j ϑ v' p).weightFn g =
       modKernel (D.gridSpace 0 false (j + 1) j) (signedSpace D.E fun _ : Unit ↦ (-1) ^ (j + 1))
         (gridChar ϑ true j (D.GridIndex false (j + 1) j)) WeilData.upsilonU1 (gridModulus ϑ)
@@ -246,7 +251,7 @@ lemma modKernel_eq_columnLineKernel_mul (ϑ : D.MFoldTwist) (hj : j < D.m)
     (X : Matrix (D.GridIndex true j (j + 1)) (D.GridIndex true j j) (gridModulus ϑ).ResidueRing)
     (A : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × D.GridIndex false j j) ℂ)
     (B : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ)
-    (h : New.G D.E (D.gridSigns false 0 j j)) (g : New.G D.E (D.gridSigns true 0 j (j + 1))) :
+    (h : UnitaryGroups.G D.E (D.gridSigns false 0 j j)) (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))) :
     modKernel (D.gridSpace 0 true j j) (D.gridSpace 0 true j (j + 1))
         (gridChar ϑ false j (D.GridIndex true j j))
         (gridChar ϑ false j (D.GridIndex true j (j + 1))) (gridModulus ϑ) (Pi.single X 1)
@@ -299,8 +304,8 @@ lemma rowLineKernel_mul_modKernel (ϑ : D.MFoldTwist) (hj : j < D.m)
       (gridModulus ϑ).ResidueRing)
     (A : MvPolynomial (D.Φ × D.GridIndex false (j + 1) (j + 1) × D.GridIndex false (j + 1) j) ℂ)
     (B : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ)
-    (g : New.G D.E (D.gridSigns true 0 j (j + 1)))
-    (h : New.G D.E (D.gridSigns false 0 (j + 1) (j + 1))) :
+    (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1)))
+    (h : UnitaryGroups.G D.E (D.gridSigns false 0 (j + 1) (j + 1))) :
     (rowLineKernel j ϑ (X.submatrix (D.gridDiagEquiv (j + 1)) (orderedSubdiagonalMatching (D := D) j).symm).toRows₂
           B).weightFn g *
         modKernel (D.gridSpace 0 false (j + 1) j) (D.gridSpace 0 false (j + 1) (j + 1))
@@ -399,12 +404,13 @@ lemma GridPeriodsProportionalTo.rowPeriod_mem_span (hj : j < D.m) {q : Bool → 
   exact (rowLineKernel_mul_modKernel x.1 hj (S (rowEdge true j (j + 1))) A p g g').trans
     (one_mul _).symm
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The theta kernel is linear in the function `Ψ` on matrices modulo `𝔪`: it is the sum of the
 kernels of the point masses, weighted by `Ψ`. -/
 lemma _root_.New.Exchange.modKernel_eq_sum_single {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype n']
     [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (𝔪 : Modulus E) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
-    (p : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ) (g : New.G E s) (h : New.G E s') :
+    (p : MvPolynomial (NumberField.InfinitePlace E × n' × n) ℂ) (g : UnitaryGroups.G E s) (h : UnitaryGroups.G E s') :
     modKernel S T a b 𝔪 Ψ p g h =
       ∑ v : Matrix n' n 𝔪.ResidueRing, Ψ v * modKernel S T a b 𝔪 (Pi.single v 1) p g h := by
   simp [modKernel, pairTheta, modDatum_eq_sum _ _ Ψ]
@@ -428,6 +434,7 @@ noncomputable def columnLineFactor (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist) : 
     (gridChar ϑ false j (D.GridIndex false (j + 1) j))
     (gridChar ϑ true j (D.GridIndex false (j + 1) j)) ((gridModulus ϑ).flipScalar ^ j)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The Fourier transform of a matrix point mass is the trace character evaluated against
 the indexing matrix. -/
 lemma _root_.New.Exchange.matrixFourier_single_apply {R a b : Type} [CommRing R]
@@ -446,7 +453,7 @@ lemma columnLineFactor_spec (D : Data P) (j : ℕ) :
       ∀ (ϑ : D.MFoldTwist)
         (v : Matrix (D.GridIndex false (j + 1) j) Unit (gridModulus ϑ).ResidueRing)
         (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ)
-        (g : New.G D.E (D.gridSigns true 0 j (j + 1))),
+        (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))),
         (columnLineKernel j ϑ v p).weightFn g =
           D.columnLineFactor j ϑ * ∑ v' : Matrix Unit (D.GridIndex false (j + 1) j) (gridModulus ϑ).ResidueRing,
             D.columnLineChar j ϑ (v' * v).trace * (rowLineKernel j ϑ v' (D.columnLinePolynomialFlip j p)).weightFn g := by
@@ -454,7 +461,7 @@ lemma columnLineFactor_spec (D : Data P) (j : ℕ) :
       ‖D.columnLineFactor j ϑ‖ ^ 2 * card (D.GridIndex false (j + 1) j → (gridModulus ϑ).ResidueRing) = 1 ∧
       ∀ (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ)
         (f : Matrix (D.GridIndex false (j + 1) j) Unit (gridModulus ϑ).ResidueRing → ℂ)
-        (h : New.G D.E (D.gridSigns false 0 (j + 1) j)),
+        (h : UnitaryGroups.G D.E (D.gridSigns false 0 (j + 1) j)),
         modKernel (signedSpace D.E fun _ : Unit ↦ (-1) ^ j) (D.gridSpace 0 false (j + 1) j) 1
             (gridChar ϑ false j (D.GridIndex false (j + 1) j)) (gridModulus ϑ) f p
             (1, (gridModulus ϑ).flipScalar ^ j) h =
@@ -528,7 +535,7 @@ lemma periodPairing_columnLineKernel_eq (hj : j < D.m) {ϑ : D.MFoldTwist}
     {p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ}
     {p' : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ}
     {ψ : AddChar (gridModulus ϑ).ResidueRing ℂ} {c : ℂ}
-    (h_line : ∀ g : New.G D.E (D.gridSigns true 0 j (j + 1)),
+    (h_line : ∀ g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1)),
       (columnLineKernel j ϑ v p).weightFn g =
       c * ∑ v' : Matrix Unit (D.GridIndex false (j + 1) j) (gridModulus ϑ).ResidueRing,
         ψ (v' * v).trace * (rowLineKernel j ϑ v' p').weightFn g)
@@ -539,7 +546,7 @@ lemma periodPairing_columnLineKernel_eq (hj : j < D.m) {ϑ : D.MFoldTwist}
         ψ (v' * v).trace *
           periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩) (rowLineKernel j ϑ v' p') z φ
             y := by
-  let F v' (g : New.G D.E (D.gridSigns true 0 j (j + 1))) : ℂ :=
+  let F v' (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))) : ℂ :=
     (rowLineKernel j ϑ v' p').weightFn g *
       (φ g * y ((rowLineKernel j ϑ v' p').comparisonMap g * (z, 1)))
   have h_int v' : Integrable (F v') (D.gridSpace 0 true j (j + 1)).quotMeasure := by
@@ -567,7 +574,7 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
     {σ : D.GridIndex false j j ⊕ D.GridIndex false (j + 1) (j + 1) ≃
       D.GridIndex false j (j + 1) ⊕ D.GridIndex false (j + 1) j}
     (h_line : ∀ (v : Matrix (D.GridIndex false (j + 1) j) Unit (gridModulus x.1).ResidueRing)
-      (g : New.G D.E (D.gridSigns true 0 j (j + 1))), (columnLineKernel j x.1 v p).weightFn g =
+      (g : UnitaryGroups.G D.E (D.gridSigns true 0 j (j + 1))), (columnLineKernel j x.1 v p).weightFn g =
         c * ∑ v' : Matrix Unit (D.GridIndex false (j + 1) j) (gridModulus x.1).ResidueRing,
           ψ (v' * v).trace * (rowLineKernel j x.1 v' p').weightFn g)
     (h_law : ∀ (f : D.GridForm false j (j + 1)) (l : D.GridForm false (j + 1) j →ₗ[ℂ] ℂ),

@@ -12,19 +12,21 @@ each such place is unramified. Inert primes and primes congruent to one modulo
 `q₁ d` give explicit special cases.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 /-!
 ## Decomposition of rational primes in E
 
-* `New.Parameters.intValuation_natCast_eq_exp_neg_one`: a prime not dividing `q₁ d` is unramified.
-* `New.Parameters.smul_eq_self_iff_of_inert`, `New.Parameters.smul_eq_star_iff_of_inert`,
-  `New.Parameters.q_eq_pow_lcm_of_inert`: the case `(p/d) = -1`, where `(p/d)` is `New.chiK d p`.
-* `New.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star`: in that case, for odd `n`, the `pⁿ`-th
+* `CyclotomicTower.Parameters.intValuation_natCast_eq_exp_neg_one`: a prime not dividing `q₁ d` is unramified.
+* `CyclotomicTower.Parameters.smul_eq_self_iff_of_inert`, `CyclotomicTower.Parameters.smul_eq_star_iff_of_inert`,
+  `CyclotomicTower.Parameters.q_eq_pow_lcm_of_inert`: the case `(p/d) = -1`, where `(p/d)` is `NumberFields.chiK d p`.
+* `CyclotomicTower.Parameters.natCast_dvd_pow_sub_galOfPlaceInt_star`: in that case, for odd `n`, the `pⁿ`-th
   power is modulo `p` complex conjugation followed by the Galois element named by `-pⁿ`.
 -/
 
@@ -62,7 +64,7 @@ lemma mem_asIdeal_smul_iff {v : P.Φ s} {w : FinPlace (P.E s)} {x : 𝓞 (P.E s)
 and the sign `(p/d) = chiK P.d p`. Let `p ∤ q₁ d` be prime and `e = ±1`. Then `(v, e)` is its
 `n`-th power exactly when, modulo a prime above `p`, `galOfPlaceInt v` acts as the `n`-th power of
 Frobenius, composed with complex conjugation if `e = -1`
-(`New.Parameters.map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow`). -/
+(`CyclotomicTower.Parameters.map_galOfPlaceInt_eq_pow_iff_eq_frobElem_pow`). -/
 @[simp]
 def frobElem (s p : ℕ) : P.Φ s × ℤ := (P.placeOfInt s (chiK P.d p * p), chiK P.d p)
 
@@ -443,6 +445,6 @@ lemma smul_ne_star (hp_modEq : p ≡ 1 [MOD P.q₁ s * P.d]) (hp_mem : (p : 𝓞
 
 end Decomposition
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end

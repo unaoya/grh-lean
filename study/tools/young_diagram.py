@@ -29,7 +29,7 @@ DIAGRAM = {"grh": "New.Data.columnCount", "grh-compact": "Data.κ"}
 THEORY = "AutomorphicTheory.AutomorphicForm.GLn.SchurModule"
 KEYS = {
     "grh": [("⓪ 正規形（多変数）", "Parameters.hasNormalForm_atRoot"),
-            ("① 大きさ", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
+            ("① 大きさ", "CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
             ("② 大きさ＝L 値", "New.Data.CriticalPair.exists_log_norm_map_norm_sq_trivialLift_eq_add_sum_jetSize"),
             ("③ 標準データの jet", "Parameters.norm_schurJet_jetSeries_le_of_charges"),
             ("③ の勘定", "Parameters.norm_jet_minorProd_le_of_charges"),
@@ -40,7 +40,7 @@ KEYS = {
             ("合成持ち上げの大きさ", "Data.weylNormSq_compositeLift_le"),
             ("A(a)", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),
             ("A(b)", "New.Data.targetIndexNorm_projectedPoincare_le"),
-            ("B", "New.exists_few_translates_finrank_map_ge"),
+            ("B", "MatrixAlgebra.exists_few_translates_finrank_map_ge"),
             ("下界 C", "New.Data.integral_forms_long_of_targetIndexNorm_le"),
             ("主不等式", "New.star_inequality")],
     "grh-compact": [("⓪ 正規形", "Parameters.thetaProducts_normal_form"),

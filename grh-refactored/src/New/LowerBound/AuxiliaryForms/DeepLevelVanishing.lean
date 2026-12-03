@@ -9,6 +9,8 @@ The stationary points at the infinite places satisfy the estimates needed for th
 restriction criterion.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -65,7 +67,7 @@ lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
     let g := D.gridRestrictionPoint
     ∀ y ∈ D.PrincipalForm (D.spaceY 0),
       (∀ φ ∈ D.GridLevelForm 0, (D.spaceY 0).petersson y.val
-        (fun x : New.G D.E (D.signsY 0) ↦
+        (fun x : UnitaryGroups.G D.E (D.signsY 0) ↦
           φ (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1)) * (g, 1))) =
             0) →
       y.val = 0 := by

@@ -10,35 +10,35 @@ public import Foundations.Analysis.General.ComplexGaussians.GaussianIntegral
 # The Fock model of the Weil representation of U(ε) at a real place
 
 For signs ε : ι → {±1}, this file builds the Fock model of the Weil representation of the unitary
-group U(ε) = `New.USign` ε. The polynomial vectors v_P(x) = P(ζ(x)) exp(−|x|²/2), where ζ =
-`New.Fock.holomorphicCoord` ε conjugates the positive coordinates, lie in the Fock space. Products
+group U(ε) = `MatrixAlgebra.USign` ε. The polynomial vectors v_P(x) = P(ζ(x)) exp(−|x|²/2), where ζ =
+`Weil.Fock.holomorphicCoord` ε conjugates the positive coordinates, lie in the Fock space. Products
 along splittings of the coordinates and over real places are compatible with polynomial vectors.
 
 ## Main definitions and results
 
-* `New.Fock.realMultiplier`, `New.Fock.norm_realMultiplier_le`: the multiplier of the Weil
+* `Weil.Fock.realMultiplier`, `Weil.Fock.norm_realMultiplier_le`: the multiplier of the Weil
   representation, the conjugate of the negative minor, is bounded by ‖u‖^{|ι|}.
-* `New.Fock.realAction`: the unitary group `U(ε)` acts on the datum in the sense of
-  `New.Heisenberg.MultiplierAction`, with multiplier `New.Fock.realMultiplier` (the conjugate
+* `Weil.Fock.realAction`: the unitary group `U(ε)` acts on the datum in the sense of
+  `Weil.Heisenberg.MultiplierAction`, with multiplier `Weil.Fock.realMultiplier` (the conjugate
   determinant of the negative block) and cocycle `1`.
-* `New.Fock.fockSpace`, `New.Fock.realWeil`, `New.Fock.realHeisenbergOp`, `New.Fock.vacVector`,
-  `New.Fock.fockInner`: the space, the Weil representation of U(ε), the Heisenberg action, the
+* `Weil.Fock.fockSpace`, `Weil.Fock.realWeil`, `Weil.Fock.realHeisenbergOp`, `Weil.Fock.vacVector`,
+  `Weil.Fock.fockInner`: the space, the Weil representation of U(ε), the Heisenberg action, the
   vacuum, the inner product.
-* `New.Fock.polyVector`: the vector v_P(x) = P(ζ(x)) exp(−|x|²/2) of a polynomial P. It lies in the
+* `Weil.Fock.polyVector`: the vector v_P(x) = P(ζ(x)) exp(−|x|²/2) of a polynomial P. It lies in the
   Fock space because derivatives of the Heisenberg action on the vacuum produce all polynomials.
-* `New.Fock.polyVector_injective`: P ↦ v_P is injective.
-* `New.Fock.piTensor`: the product of a family indexed by `T` (the real places), a vector on
+* `Weil.Fock.polyVector_injective`: P ↦ v_P is injective.
+* `Weil.Fock.piTensor`: the product of a family indexed by `T` (the real places), a vector on
   `T × ι`; it is compatible with polynomials and inner products.
-* `New.Fock.blockU`, `New.Fock.realWeil_piTensor`: block diagonal unitary matrices act factor by
+* `Weil.Fock.blockU`, `Weil.Fock.realWeil_piTensor`: block diagonal unitary matrices act factor by
   factor.
 
 Notions from other files:
-* `New.Heisenberg`: A continuous function β on W × W, W a topological abelian group, with values of
+* `Weil.Heisenberg`: A continuous function β on W × W, W a topological abelian group, with values of
   modulus one, multiplicative in each variable, and β(x,x) = 1.
-* `New.Fock.normalizedVolume`: Lebesgue measure on `ι → ℂ` divided by `π ^ card ι`.
-* `New.principalMinor`: the determinant of the block of a square matrix on the indices that
+* `Analysis.Fock.normalizedVolume`: Lebesgue measure on `ι → ℂ` divided by `π ^ card ι`.
+* `MatrixAlgebra.principalMinor`: the determinant of the block of a square matrix on the indices that
   satisfy a condition.
-* `New.Heisenberg.IsVacuum.modelSubmodule`: The complex subspace of integrable functions v on W
+* `Weil.Heisenberg.IsVacuum.modelSubmodule`: The complex subspace of integrable functions v on W
   satisfying the reproducing identity v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y) for every x, where β is the
   bicharacter, e the vacuum and μ the measure.
 
@@ -47,9 +47,14 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.Fock.OscillatorPair` for sources.
 -/
 
+open Analysis MatrixAlgebra NumberFields Weil
+
+namespace Weil.Fock
+end Weil.Fock
+
 @[expose] public section
 
-namespace New
+namespace Weil
 
 open Matrix Finset
 
@@ -64,9 +69,9 @@ character: for m the rank of the other space and γ = wt χ + m/2 this is l − 
 def shiftedEntry {ι : Type} (γ : ℤ) (m : ℕ) (l : ι → ℤ) (i : ι) : ℤ :=
   l i - 2 * γ + m
 
-end New
+end Weil
 
-namespace New
+namespace Weil
 
 variable {R C : Type}
 
@@ -91,18 +96,18 @@ structure FockDualPair (ε : R → ℤˣ) (ε' : C → ℤˣ) (ι : Sort*) where
   /-- The bijection that names the variable of row `r` and column `c`. -/
   varEquiv : R × C ≃ ι
 
-end New
+end Weil
 
 noncomputable section
 
 /-!
 ## The real Heisenberg datum and creation and annihilation operators
 
-* `New.Fock.realHeisenberg`, `New.Fock.realVac`: the bicharacter β(x,y) = exp(i Im y*εx) on ℂ^ι and
+* `Weil.Fock.realHeisenberg`, `Analysis.Fock.realVac`: the bicharacter β(x,y) = exp(i Im y*εx) on ℂ^ι and
   the Gaussian exp(−|x|²/2).
-* `New.Fock.posProj`, `New.Fock.holomorphicCoord`: the projection on the coordinates of sign +1, and
+* `Weil.Fock.posProj`, `Weil.Fock.holomorphicCoord`: the projection on the coordinates of sign +1, and
   the map that conjugates these coordinates.
-* `New.Fock.raiseOp`, `New.Fock.lowerOp`, `New.Fock.glOp`: the operators A_a, B_b on polynomials
+* `Weil.Fock.raiseOp`, `Weil.Fock.lowerOp`, `Weil.Fock.glOp`: the operators A_a, B_b on polynomials
   (one multiplies by the variable, the other differentiates, according to the sign) and A_a B_b.
 -/
 
@@ -110,7 +115,8 @@ section FockBasic
 
 open Matrix Complex MvPolynomial
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (ε : ι → ℤˣ) (x : ι → ℂ) (a b : ι)
 
@@ -161,31 +167,31 @@ def glOp : MvPolynomial ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ := raiseOp ε a *
 
 /-- For signs ε, the complex-linear map from ι×ι matrices to operators on polynomials, u ↦
 Σ_{a,b} u_{ab} A_a B_b. It is the derivative of the Weil representation on polynomial vectors
-(`New.Fock.hasDerivAt_realWeil`). -/
+(`Weil.Fock.hasDerivAt_realWeil`). -/
 def weilDeriv : Matrix ι ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ :=
   ∑ a : ι, ∑ b : ι, (entryLinearMap ℂ ℂ a b).smulRight (glOp ε a b)
 
 /-- For signs ε and x in ℂ^ι, the operator Σᵢ (conj(ζᵢ(x))·Xᵢ − ζᵢ(x)·∂/∂Xᵢ) on complex
 polynomials, where ζ = `holomorphicCoord ε`, written through `raiseOp` and `lowerOp`. It is the
 derivative dρ(x) of the Heisenberg action on polynomial vectors
-(`New.Fock.hasDerivAt_realHeisenbergOp`). -/
+(`Weil.Fock.hasDerivAt_realHeisenbergOp`). -/
 def heisenbergDeriv : MvPolynomial ι ℂ →ₗ[ℂ] MvPolynomial ι ℂ :=
   ∑ i : ι, (x i • raiseOp ε i - star (x i * ε i) • lowerOp ε i)
 
-end New.Fock
+end Weil.Fock
 
 end FockBasic
 
 /-!
 ## Positive and negative projections and the real multiplier
 
-Matrix facts for the unitary group U(ε) = `New.USign` ε of the diagonal matrix of signs ε.
-P₊ = `New.Fock.posProj` ε is the projection on the positive coordinates, and P₋ = 1 − P₊ the
+Matrix facts for the unitary group U(ε) = `MatrixAlgebra.USign` ε of the diagonal matrix of signs ε.
+P₊ = `Weil.Fock.posProj` ε is the projection on the positive coordinates, and P₋ = 1 − P₊ the
 projection on the negative coordinates.
 
-* `New.Fock.signMatrix_eq_posProj_sub`: the matrix of signs is P₊ − P₋.
-* `New.Fock.principalMinor_sign_eq_det`: the minor on the negative indices is det(P₊ + P₋u).
-* `New.Fock.norm_realMultiplier_le`: the multiplier, the conjugate of that minor, is at most
+* `Weil.Fock.signMatrix_eq_posProj_sub`: the matrix of signs is P₊ − P₋.
+* `Weil.Fock.principalMinor_sign_eq_det`: the minor on the negative indices is det(P₊ + P₋u).
+* `Weil.Fock.norm_realMultiplier_le`: the multiplier, the conjugate of that minor, is at most
   ‖u‖^{|ι|}.
 -/
 
@@ -193,7 +199,8 @@ section FockSignProjections
 
 open Matrix Fintype Norms.L2Operator
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} (u : USign ε)
 
@@ -254,30 +261,31 @@ theorem norm_realMultiplier_le : ‖realMultiplier u‖ ≤ ‖u.val.val‖ ^ ca
   · simp
   · exact pow_le_pow_right₀ (U.one_le_norm u) (card_subtype_le _)
 
-end New.Fock
+end Weil.Fock
 
 end FockSignProjections
 
 /-!
 ## The Gaussian vacuum
 
-* `New.Fock.beta_mul_realVac`: the translated Gaussian is the reproducing kernel `exp (ζ(y)* ζ(x))`
-  times two Gaussians, where `ζ = New.Fock.holomorphicCoord ε` conjugates the positive coordinates.
-* `New.Fock.integral_exp_holomorphicCoord`: the reproducing formula for exponentials, a Gaussian
+* `Weil.Fock.beta_mul_realVac`: the translated Gaussian is the reproducing kernel `exp (ζ(y)* ζ(x))`
+  times two Gaussians, where `ζ = Weil.Fock.holomorphicCoord ε` conjugates the positive coordinates.
+* `Weil.Fock.integral_exp_holomorphicCoord`: the reproducing formula for exponentials, a Gaussian
   integral.
-* `New.Fock.isVacuum_realVac`: the Gaussian is a vacuum, by these two formulas.
+* `Weil.Fock.isVacuum_realVac`: the Gaussian is a vacuum, by these two formulas.
 -/
 
 section FockVacuum
 
 open MeasureTheory Matrix Complex ComplexOrder Finset MvPolynomial
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 /-- For the Gaussian e and the real bicharacter β of signs ε, β(y,x) e(x − y) = e(x) e(y)
-exp(conj ζ(y) · ζ(x)), with ζ = `New.Fock.holomorphicCoord` ε the holomorphic coordinates. -/
+exp(conj ζ(y) · ζ(x)), with ζ = `Weil.Fock.holomorphicCoord` ε the holomorphic coordinates. -/
 lemma beta_mul_realVac (x y : ι → ℂ) :
     (realHeisenberg ε).β y x * realVac (x - y) =
       realVac x * realVac y * exp (star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε x) := by
@@ -295,7 +303,7 @@ lemma beta_mul_realVac (x y : ι → ℂ) :
 
 /-- For every real C, the function u ↦ exp(C‖u‖) exp(−|u|²/2) on ℂ^ι, with ‖u‖ the maximum norm
 and |u| the Euclidean norm, is integrable for the normalised Lebesgue measure
-`New.Fock.normalizedVolume`. -/
+`Analysis.Fock.normalizedVolume`. -/
 lemma integrable_exp_mul_realVac (C : ℝ) :
     Integrable (fun u : ι → ℂ ↦ Real.exp (C * ‖u‖) * ‖realVac u‖) (normalizedVolume ι) := by
   -- The wider Gaussian `exp (-|u|² / 4)` is integrable, since its integral is not zero.
@@ -317,9 +325,9 @@ lemma integrable_exp_mul_realVac (C : ℝ) :
     _ = Real.exp (C ^ 2) * ‖exp (-(4⁻¹ * star u ⬝ᵥ u))‖ := by
       simp [norm_exp, ← Real.exp_add, ← sub_eq_add_neg]
 
-/-- The reproducing formula of Fock space for an exponential. With ζ = `New.Fock.holomorphicCoord` ε
+/-- The reproducing formula of Fock space for an exponential. With ζ = `Weil.Fock.holomorphicCoord` ε
 z and F(ζ) = exp(c · ζ), the integral of F(ζ) exp(conj ζ · ζ₀) exp(−|z|²) over z in ℂ^ι, for the
-normalised Lebesgue measure `New.Fock.normalizedVolume`, is F(ζ₀). A case of Bargmann's reproducing
+normalised Lebesgue measure `Analysis.Fock.normalizedVolume`, is F(ζ₀). A case of Bargmann's reproducing
 formula for entire functions (Folland, *Harmonic Analysis in Phase Space*). -/
 lemma integral_exp_holomorphicCoord (c ζ₀ : ι → ℂ) :
     ∫ z : ι → ℂ, exp (c ⬝ᵥ holomorphicCoord ε z) * exp (star (holomorphicCoord ε z) ⬝ᵥ ζ₀) * exp
@@ -343,8 +351,8 @@ lemma integral_exp_holomorphicCoord (c ζ₀ : ι → ℂ) :
       (integral_gauss PosDef.one.isAccretive (p - star q))
   simp_rw [← exp_add, h_exponent, exp_add, integral_const_mul, h_gauss, det_one, inv_one, mul_one]
 
-/-- The Gaussian `New.Fock.realVac` is a vacuum for the Heisenberg datum `New.Fock.realHeisenberg ε`
-and the normalised measure `New.Fock.normalizedVolume`. -/
+/-- The Gaussian `Analysis.Fock.realVac` is a vacuum for the Heisenberg datum `Weil.Fock.realHeisenberg ε`
+and the normalised measure `Analysis.Fock.normalizedVolume`. -/
 instance isVacuum_realVac : (realHeisenberg ε).IsVacuum (normalizedVolume ι) realVac := by
   have h_cont : Continuous (realVac : (ι → ℂ) → ℂ) := by fun_prop [realVac]
   refine
@@ -413,19 +421,20 @@ lemma exists_norm_eval_le_exp (P : MvPolynomial ι ℂ) :
       exact h_mono d hd_support
     _ ≤ _ := by grw [← sum_mul, ← le_abs_self, Real.exp_nat_mul]
 
-end New.Fock
+end Weil.Fock
 
 end FockVacuum
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 /-!
 ## Unitary action on the real Heisenberg datum and sums of data
 
-* `New.Fock.realCoordSum`: a splitting of the index set splits the datum and the Gaussian.
-* `New.Fock.realAction`: the unitary group U(ε) acts on the datum, with multiplier
-  `New.Fock.realMultiplier` and trivial cocycle; the cocycle identity is
-  `New.Fock.realMultiplier_mul_integral_eq_one`, a Gaussian integral on ℂ^ι × ℂ^ι.
+* `Weil.Fock.realCoordSum`: a splitting of the index set splits the datum and the Gaussian.
+* `Weil.Fock.realAction`: the unitary group U(ε) acts on the datum, with multiplier
+  `Weil.Fock.realMultiplier` and trivial cocycle; the cocycle identity is
+  `Weil.Fock.realMultiplier_mul_integral_eq_one`, a Gaussian integral on ℂ^ι × ℂ^ι.
 -/
 
 section FockAction
@@ -487,8 +496,8 @@ private lemma det_fromBlocks_mul_fromBlocks_eq_realMultiplier_mul {ε : ι → �
 
 /-- The cocycle identity for the multiplier `realMultiplier`: for g and h in U(ε), the product
 `realMultiplier g * realMultiplier h * realMultiplier (g * h)⁻¹` times the double integral
-∫∫ e(h x) e(g h y) β(x, y) e(x + y) dx dy is 1. Here e is the Gaussian `New.Fock.realVac`, β the
-bicharacter of `New.Fock.realHeisenberg` ε, and both integrals are for `New.Fock.normalizedVolume`;
+∫∫ e(h x) e(g h y) β(x, y) e(x + y) dx dy is 1. Here e is the Gaussian `Analysis.Fock.realVac`, β the
+bicharacter of `Weil.Fock.realHeisenberg` ε, and both integrals are for `Analysis.Fock.normalizedVolume`;
 the double integral is a Gaussian integral on `ℂ^ι × ℂ^ι`. -/
 lemma realMultiplier_mul_integral_eq_one {ε : ι → ℤˣ} (g h : USign ε) :
     realMultiplier g * realMultiplier h * realMultiplier (g * h)⁻¹ *
@@ -551,7 +560,7 @@ lemma realMultiplier_mul_integral_eq_one {ε : ι → ℤˣ} (g h : USign ε) :
   simpa only [h_integrand, hA_det] using h_gauss
 
 /-- The linear action of the unitary group `U(ε)` on `ℂ^ι` preserves the bicharacter of
-`New.Fock.realHeisenberg ε` and the measure. Its multiplier is `New.Fock.realMultiplier g`, the
+`Weil.Fock.realHeisenberg ε` and the measure. Its multiplier is `Weil.Fock.realMultiplier g`, the
 conjugate of the determinant of the negative block of `g`, and its cocycle is trivial. -/
 def realAction (ε : ι → ℤˣ) :
     (realHeisenberg ε).MultiplierAction (normalizedVolume ι) realVac (USign ε) where
@@ -568,13 +577,13 @@ end FockAction
 /-!
 ## Fock space and polynomial vectors
 
-* `New.Fock.fockSpace`, `New.Fock.realWeil`, `New.Fock.realHeisenbergOp`, `New.Fock.vacVector`,
-  `New.Fock.fockInner`: the Fock space, the Weil representation of U(ε) and the Heisenberg action
+* `Weil.Fock.fockSpace`, `Weil.Fock.realWeil`, `Weil.Fock.realHeisenbergOp`, `Weil.Fock.vacVector`,
+  `Weil.Fock.fockInner`: the Fock space, the Weil representation of U(ε) and the Heisenberg action
   on it, the vacuum, the inner product.
-* `New.Fock.polyVector`, `New.Fock.polyVector_injective`: the vector v_P of a polynomial P, and
+* `Weil.Fock.polyVector`, `Weil.Fock.polyVector_injective`: the vector v_P of a polynomial P, and
   P ↦ v_P is injective.
-* `New.Fock.hasDerivAt_realHeisenbergOp`: the derivative of t ↦ `New.Fock.realHeisenbergOp`(tv)v_P
-  at 0 is v_Q, where Q is `New.Fock.heisenbergDeriv` ε v P.
+* `Weil.Fock.hasDerivAt_realHeisenbergOp`: the derivative of t ↦ `Weil.Fock.realHeisenbergOp`(tv)v_P
+  at 0 is v_Q, where Q is `Weil.Fock.heisenbergDeriv` ε v P.
 -/
 
 section FockSpace
@@ -586,33 +595,33 @@ variable {ι : Type _} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 /-! ### The Fock space and its operators -/
 
 /-- The Fock space: integrable functions c on ℂ^ι with c(x) = ∫ c(y)β(y,x)e(x−y) dy, under the L¹
-norm. Here β is the bicharacter of `New.Fock.realHeisenberg` ε and e is the Gaussian
+norm. Here β is the bicharacter of `Weil.Fock.realHeisenberg` ε and e is the Gaussian
 exp(−|x|²/2). -/
 abbrev fockSpace (ε : ι → ℤˣ) : Type _ := Model (realHeisenberg (ι := ι) ε)
 
 /-- The Weil representation of U(ε) on the Fock space 𝓕: u sends c to Δ(u) ∫ c(y) ρ(uy) e dy, where
-ρ is the Heisenberg action `New.Fock.realHeisenbergOp`, e is the Gaussian and Δ is the multiplier of
-`New.Fock.realAction`. -/
+ρ is the Heisenberg action `Weil.Fock.realHeisenbergOp`, e is the Gaussian and Δ is the multiplier of
+`Weil.Fock.realAction`. -/
 abbrev realWeil : USign ε →* fockSpace ε →L[ℂ] fockSpace ε := weilRep (realAction ε)
 
 /-- For x in ℂ^ι, the Heisenberg operator on the Fock space 𝓕 sending c to z ↦ β(x,z) c(z − x),
-where β is the bicharacter of `New.Fock.realHeisenberg` ε. -/
+where β is the bicharacter of `Weil.Fock.realHeisenberg` ε. -/
 abbrev realHeisenbergOp (x : ι → ℂ) : fockSpace ε →L[ℂ] fockSpace ε := heisenbergOp x
 
 /-- The Gaussian exp(−|x|²/2) regarded as an element of the Fock space. -/
 abbrev vacVector : fockSpace ε := vacElem
 
 /-- The bounded sesquilinear form on the Fock space, conjugate-linear in the first variable:
-(c, c′) ↦ ∫ c̄ c′ for the measure `New.Fock.normalizedVolume`. -/
+(c, c′) ↦ ∫ c̄ c′ for the measure `Analysis.Fock.normalizedVolume`. -/
 abbrev fockInner : fockSpace ε →L⋆[ℂ] fockSpace ε →L[ℂ] ℂ := modelInner
 
 /-! ### Differentiating the Heisenberg action -/
 
 /-- Let f(z, y) = (f₁, f₂) in ℂ^ι × ℂ be jointly continuous in z in the finite-dimensional space E
 and y = (s, x) in ℂ × ℂ^ι, holomorphic in z, with f₁ and f₂ homogeneous in y of degrees 1 and 2 for
-real scalars, and let a in E satisfy f(a, (s, x)) = (ζ(x), −|x|²/2), ζ = `New.Fock.holomorphicCoord`
-ε. Then the Fock-space-valued integral ∫ P(f₁) exp(f₂) `New.Fock.realHeisenbergOp`(x)
-`New.Fock.vacVector` dx, with f at (z, (1, x)) and for `New.Fock.normalizedVolume` (Lebesgue measure
+real scalars, and let a in E satisfy f(a, (s, x)) = (ζ(x), −|x|²/2), ζ = `Weil.Fock.holomorphicCoord`
+ε. Then the Fock-space-valued integral ∫ P(f₁) exp(f₂) `Weil.Fock.realHeisenbergOp`(x)
+`Weil.Fock.vacVector` dx, with f at (z, (1, x)) and for `Analysis.Fock.normalizedVolume` (Lebesgue measure
 divided by π^card ι), is complex differentiable in z at a. -/
 lemma differentiableAt_integral_smul_realHeisenbergOp (ε : ι → ℤˣ) {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E] (P : MvPolynomial ι ℂ)
@@ -675,8 +684,8 @@ lemma differentiableAt_integral_smul_realHeisenbergOp (ε : ι → ℤˣ) {E : T
       simp [norm_smul]
       ring
 
-/-- For v and l in ℂ^ι and ζ = `New.Fock.holomorphicCoord` ε, the value at l of the polynomial
-`New.Fock.heisenbergDeriv` ε v P is (conj ζ(v) · l) P(l) − ∑_i ζ_i(v) (∂_i P)(l). -/
+/-- For v and l in ℂ^ι and ζ = `Weil.Fock.holomorphicCoord` ε, the value at l of the polynomial
+`Weil.Fock.heisenbergDeriv` ε v P is (conj ζ(v) · l) P(l) − ∑_i ζ_i(v) (∂_i P)(l). -/
 private lemma eval_heisenbergDeriv (v l : ι → ℂ) (P : MvPolynomial ι ℂ) :
     eval l (heisenbergDeriv ε v P) = star (holomorphicCoord ε v) ⬝ᵥ l * eval l P -
       ∑ i : ι, holomorphicCoord ε v i * eval l (pderiv i P) := by
@@ -685,10 +694,10 @@ private lemma eval_heisenbergDeriv (v l : ι → ℂ) (P : MvPolynomial ι ℂ) 
   rcases units_eq_one_or (ε i) with h_sign | h_sign <;>
     simp [h_sign, holomorphicCoord_eq, raiseOp, lowerOp, mul_assoc, neg_add_eq_sub]
 
-/-- If v_P(x) = P(ζ(x))exp(−|x|²/2), ζ = `New.Fock.holomorphicCoord` ε, lies in the Fock space, then
+/-- If v_P(x) = P(ζ(x))exp(−|x|²/2), ζ = `Weil.Fock.holomorphicCoord` ε, lies in the Fock space, then
 for v in ℂ^ι so does v_Q, Q = ∑_i (conj(ζ_i(v)) X_i − ζ_i(v) ∂_i)P, and v_Q is the derivative at t =
-0 of t ↦ `New.Fock.realHeisenbergOp`(tv)v_P, t real. Here `hP_mem` and `h_mem` are the memberships
-of v_P and v_Q in `New.Heisenberg.IsVacuum.modelSubmodule`, the subspace that is the Fock space. -/
+0 of t ↦ `Weil.Fock.realHeisenbergOp`(tv)v_P, t real. Here `hP_mem` and `h_mem` are the memberships
+of v_P and v_Q in `Weil.Heisenberg.IsVacuum.modelSubmodule`, the subspace that is the Fock space. -/
 lemma exists_hasDerivAt_realHeisenbergOp {P : MvPolynomial ι ℂ} (v : ι → ℂ)
     (hP_mem : (fun x : ι → ℂ ↦ eval (holomorphicCoord ε x) P) * realVac ∈ modelSubmodule
       (realHeisenberg ε)) :
@@ -805,9 +814,9 @@ lemma polyVector_apply (P : MvPolynomial ι ℂ) (x : ι → ℂ) :
 @[simp]
 lemma polyVector_one : polyVector ε 1 = vacVector := by aesop
 
-/-- For v in ℂ^ι and a polynomial P with Fock vector v_P = `New.Fock.polyVector` ε P, the curve
-t ↦ `New.Fock.realHeisenbergOp`(tv)v_P (t real) has derivative at t = 0 equal to the Fock vector of
-the polynomial `New.Fock.heisenbergDeriv` ε v P = Σᵢ (conj(ζᵢ(v))·XᵢP − ζᵢ(v)·∂P/∂Xᵢ), where
+/-- For v in ℂ^ι and a polynomial P with Fock vector v_P = `Weil.Fock.polyVector` ε P, the curve
+t ↦ `Weil.Fock.realHeisenbergOp`(tv)v_P (t real) has derivative at t = 0 equal to the Fock vector of
+the polynomial `Weil.Fock.heisenbergDeriv` ε v P = Σᵢ (conj(ζᵢ(v))·XᵢP − ζᵢ(v)·∂P/∂Xᵢ), where
 ζ = `holomorphicCoord ε`. Here `realHeisenbergOp x` is the Heisenberg operator on the Fock space
 sending c to z ↦ β(x,z)c(z − x), with β the bicharacter of `realHeisenberg ε`. -/
 lemma hasDerivAt_realHeisenbergOp (v : ι → ℂ) (P : MvPolynomial ι ℂ) :
@@ -816,7 +825,7 @@ lemma hasDerivAt_realHeisenbergOp (v : ι → ℂ) (P : MvPolynomial ι ℂ) :
 
 attribute [irreducible] polyVector
 
-/-- The map P ↦ v_P = `New.Fock.polyVector` ε P from polynomials to the Fock space is injective. -/
+/-- The map P ↦ v_P = `Weil.Fock.polyVector` ε P from polynomials to the Fock space is injective. -/
 @[simp]
 lemma polyVector_injective : (⇑(polyVector ε)).Injective := by
   -- `holomorphicCoord ε` is an involution and `realVac` has no zero, so the two polynomials have
@@ -832,11 +841,11 @@ end FockSpace
 /-!
 ## Tensor products over coordinate splittings and real places
 
-* `New.Fock.realBoxProd`: the product of two vectors along a splitting `ι₁ ⊕ ι₂ ≃ ι` of the
+* `Weil.Fock.realBoxProd`: the product of two vectors along a splitting `ι₁ ⊕ ι₂ ≃ ι` of the
   coordinates; on polynomial vectors it multiplies the polynomials
-  (`New.Fock.realBoxProd_polyVector`).
-* `New.Fock.piTensor`: the product of a family of Fock vectors indexed by a finite type `T`, a
-  vector on `T × ι`; `New.Fock.blockU` and `New.Fock.realWeil_piTensor`: block diagonal unitary
+  (`Weil.Fock.realBoxProd_polyVector`).
+* `Weil.Fock.piTensor`: the product of a family of Fock vectors indexed by a finite type `T`, a
+  vector on `T × ι`; `Weil.Fock.blockU` and `Weil.Fock.realWeil_piTensor`: block diagonal unitary
   matrices act on such products factor by factor.
 -/
 
@@ -861,8 +870,8 @@ private lemma _root_.MeasurableEquiv.curry_apply_eq {α β γ : Type*} [Measurab
     (x : α × β → γ) (a : α) : MeasurableEquiv.curry α β γ x a = fun b : β ↦ x (a, b) := rfl
 
 omit [DecidableEq ι] [DecidableEq T] in
-/-- The product over T of copies of the measure `New.Fock.normalizedVolume` on ℂ^ι is the image of
-`New.Fock.normalizedVolume` on ℂ^(T × ι) under currying. -/
+/-- The product over T of copies of the measure `Analysis.Fock.normalizedVolume` on ℂ^ι is the image of
+`Analysis.Fock.normalizedVolume` on ℂ^(T × ι) under currying. -/
 @[local simp]
 lemma pi_normalizedVolume :
     Measure.pi (fun _ : T ↦ normalizedVolume ι) =
@@ -940,8 +949,8 @@ def blockU : (T → USign ε) →* USign fun p : T × ι ↦ ε p.2 :=
 lemma realMultiplier_blockU : realMultiplier (blockU u) = ∏ τ : T, realMultiplier (u τ) := by
   simp [realMultiplier]
 
-/-- The Weil representation of the block diagonal matrix `New.Fock.blockU` u acts on a product
-`New.Fock.piTensor` v factor by factor: each v_τ is sent to `New.Fock.realWeil` (u_τ) v_τ. -/
+/-- The Weil representation of the block diagonal matrix `Weil.Fock.blockU` u acts on a product
+`Weil.Fock.piTensor` v factor by factor: each v_τ is sent to `Weil.Fock.realWeil` (u_τ) v_τ. -/
 lemma realWeil_piTensor :
     realWeil (blockU u) (piTensor v) = piTensor fun τ : T ↦ realWeil (u τ) (v τ) := by
   ext x
@@ -956,7 +965,7 @@ lemma realWeil_piTensor :
     ← exp_sum, ← sum_div, MeasurableEquiv.curry_apply_eq]
 
 /-- For the splitting e : ι₁ ⊕ ι₂ ≃ ι and signs ε : ι → ℤˣ, ε₁ : ι₁ → ℤˣ, ε₂ : ι₂ → ℤˣ with ε ∘
-e = ε₁ ⊕ᵥ ε₂ (`he`), `New.Fock.realBoxProd` sends the Fock vectors of a polynomial P in the
+e = ε₁ ⊕ᵥ ε₂ (`he`), `Weil.Fock.realBoxProd` sends the Fock vectors of a polynomial P in the
 variables ι₁ and a polynomial Q in the variables ι₂ to the Fock vector of the product of P and Q,
 each renamed into the variables ι along e. -/
 lemma realBoxProd_polyVector (P : MvPolynomial ι₁ ℂ) (Q : MvPolynomial ι₂ ℂ) :
@@ -973,6 +982,6 @@ lemma realBoxProd_polyVector (P : MvPolynomial ι₁ ℂ) (Q : MvPolynomial ι�
 
 end FockTensor
 
-end New.Fock
+end Weil.Fock
 
 end

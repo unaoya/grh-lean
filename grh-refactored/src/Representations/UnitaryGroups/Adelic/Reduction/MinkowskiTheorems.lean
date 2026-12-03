@@ -10,32 +10,32 @@ public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 This file proves Minkowski's first theorem and the upper bound in his second theorem over the
 adeles, for the lattice attached to `y : GL n (𝔸 E)`. This lattice consists of the rational vectors
 `ξ` with `y⁻¹ ξ` integral at the finite places, measured by `y⁻¹ ξ` at the infinite places. Here
-`New.𝔸 E` is `ℂ ^ f × 𝔸f E` with `f = New.Core.numInfPlaces E`; here `[CMType E]` makes `E` a number
+`NumberFields.𝔸 E` is `ℂ ^ f × 𝔸f E` with `f = NumberFields.Core.numInfPlaces E`; here `[CMType E]` makes `E` a number
 field whose infinite places are all complex, each place `w` with a chosen embedding `Φ w : E → ℂ`.
-`New.toAdele` is the diagonal embedding, `New.ideleAbs` the adelic absolute value and `New.Ô` the
+`NumberFields.toAdele` is the diagonal embedding, `NumberFields.ideleAbs` the adelic absolute value and `NumberFields.Ô` the
 ring of integral finite adeles, and the unit box is `ball 0 1 ×ˢ Ô E` (sup norm) in each coordinate.
 
 ## Main definitions and results
 
-* `New.minkowski_first`: a lower bound for the number of rational `ξ` with `y⁻¹ ξ` in the unit box.
-* `New.Core.twoAtInfinity`, `New.Core.dyadicDiag`, `New.Core.profileBases`: the idele that is `2` at
+* `UnitaryGroups.minkowski_first`: a lower bound for the number of rational `ξ` with `y⁻¹ ξ` in the unit box.
+* `UnitaryGroups.Core.twoAtInfinity`, `UnitaryGroups.Core.dyadicDiag`, `UnitaryGroups.Core.profileBases`: the idele that is `2` at
   infinity, the diagonal matrices `D` of its powers, and the rational bases `Y` with `y⁻¹ Y D⁻¹` in
   a given set.
-* `New.Core.frameLattice`, `New.Core.frameLength`: the lattice of `y` and the Euclidean length of
+* `UnitaryGroups.Core.frameLattice`, `UnitaryGroups.Core.frameLength`: the lattice of `y` and the Euclidean length of
   `y⁻¹ ξ` at infinity.
-* `New.Core.minkowski_second_theorem`: the second theorem. The lattice contains a basis of `E ^ n`
+* `UnitaryGroups.Core.minkowski_second_theorem`: the second theorem. The lattice contains a basis of `E ^ n`
   for which `|det y|` times the product of the `2 f`-th powers of the lengths is bounded in terms of
   `f`, `n` and the discriminant. The proof takes successive minima and applies the first theorem to
   a box without nonzero lattice vectors.
-* `New.exists_basis_frameLength_le_two_zpow`: a bound of the same kind, with a larger constant, for
+* `UnitaryGroups.exists_basis_frameLength_le_two_zpow`: a bound of the same kind, with a larger constant, for
   the lengths rounded up to powers `2 ^ x j`.
-* `New.Core.encard_le_of_dyadic_box`: at most `C * 4 ^ (f * ∑ i, (x i)⁺)` rational vectors `ξ` have
+* `UnitaryGroups.Core.encard_le_of_dyadic_box`: at most `C * 4 ^ (f * ∑ i, (x i)⁺)` rational vectors `ξ` have
   the vector of the `twoAtInfinity E ^ (-x i) * ξ i` in a given compact set.
-* `New.Core.exists_eq_zero_of_zpow_mul_mem`: for a compact set `B` of adeles and all large `m`, no
+* `UnitaryGroups.Core.exists_eq_zero_of_zpow_mul_mem`: for a compact set `B` of adeles and all large `m`, no
   nonzero `a` in `E` has `twoAtInfinity E ^ m * a` in `B`.
 
 Notions from other files:
-* `New.ratVectors`: the image of `E ^ n` in `𝔸 E ^ n` under the diagonal embedding, as an additive
+* `NumberFields.ratVectors`: the image of `E ^ n` in `𝔸 E ^ n` under the diagonal embedding, as an additive
   subgroup.
 
 ## Relation to the literature
@@ -43,6 +43,11 @@ Notions from other files:
 Part of a known result: Reduction theory, here the adelic Minkowski theorems. For Mahler-Godement
 compactness and finite covolume see `Representations.UnitaryGroups.Adelic.Reduction.FiniteVolume`.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace UnitaryGroups.Core
+end UnitaryGroups.Core
 
 @[expose] public section
 
@@ -54,7 +59,7 @@ section MinkowskiFirst
 
 open Set ENNReal Fintype Matrix MeasureTheory Metric NumberField Measure
 
-namespace New
+namespace UnitaryGroups
 
 variable {E : Type*} [Field E] [CMType E] {n : Type*} [Fintype n] [DecidableEq n] (y : GL n (𝔸 E))
 
@@ -148,7 +153,7 @@ lemma exists_ne_zero_inv_mulVec_mem
       (((ofReal_lt_ofReal_iff ideleAbs_pos).2 h_det).trans_le (minkowski_first y))
   exact exists_ne_of_one_lt_encard h_count 0
 
-end New
+end UnitaryGroups
 
 end MinkowskiFirst
 
@@ -158,7 +163,8 @@ section MinkowskiSecond
 
 open NumberField Finset Fintype Prod Complex Int Matrix Real Function Metric
 
-namespace New.Core
+namespace UnitaryGroups.Core
+open NumberFields.Core
 
 variable (E : Type _) [Field E] [CMType E] {n : Type _} [Fintype n] [DecidableEq n]
 
@@ -657,7 +663,7 @@ vectors `ξ ∈ Eⁿ` with `y⁻¹ ξ` integral at all finite places) and has `f
 the Euclidean norm of the coordinates of `y⁻¹ ξ` at all infinite places together, `f` is the number
 of infinite places, `n` stands for `card n`, `rd` is the root discriminant and `|det y|` is the
 adelic absolute value. -/
-theorem _root_.New.exists_basis_frameLength_le_two_zpow (y : GL n (𝔸 E)) :
+theorem _root_.UnitaryGroups.exists_basis_frameLength_le_two_zpow (y : GL n (𝔸 E)) :
     ∃ (Y : Matrix n n E) (x : n → ℤ),
       Y.det ≠ 0 ∧
       (∀ j : n, Y j ∈ frameLattice y) ∧
@@ -776,17 +782,18 @@ lemma encard_le_of_dyadic_box {α : Type*} {B : Set (n → 𝔸 E)} (hB : IsComp
     lintegral_encard_rat_points D hK.measurableSet]
   exact (le_iInf fun v ↦ mod_cast h_count v).trans (iInf_le_lintegral _)
 
-end New.Core
+end UnitaryGroups.Core
 
 end MinkowskiSecond
 
 /-! ## Rational elements scaled into a compact set of adeles -/
 
+open NumberFields.Core in
 open Pointwise in
 /-- For a compact set `B` of adeles there is an integer `c` such that, for every integer `e < c`, an
 element `a` of `E` (embedded diagonally by `toAdele`) that lies in `B` after multiplication by
 `2 ^ (-e)` at the infinite places, that is by `twoAtInfinity E ^ (-e)`, is zero. -/
-lemma New.Core.exists_eq_zero_of_zpow_mul_mem {E : Type*} [Field E] [CMType E] {B : Set (𝔸 E)}
+lemma UnitaryGroups.Core.exists_eq_zero_of_zpow_mul_mem {E : Type*} [Field E] [CMType E] {B : Set (𝔸 E)}
     (hB : IsCompact B) :
     ∃ c : ℤ, ∀ e : ℤ, e < c → ∀ {a : E},
       (twoAtInfinity E ^ (-e)).val * toAdele a ∈ B → a = 0 := by

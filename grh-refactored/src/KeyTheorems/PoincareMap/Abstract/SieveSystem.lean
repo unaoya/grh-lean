@@ -31,9 +31,10 @@ this file concern related results.
 See `New.Spanning.MainTerm.GlobalSieve` for related work.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

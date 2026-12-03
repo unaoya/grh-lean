@@ -9,6 +9,8 @@ public import New.YoungDiagram.Weights.Weights
 The columns below the rank of the source carry at most `D.a` boxes at each infinite place.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

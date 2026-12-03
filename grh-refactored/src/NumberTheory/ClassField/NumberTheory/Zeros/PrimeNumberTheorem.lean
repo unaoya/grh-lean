@@ -31,11 +31,13 @@ the smoothed sum `∑_{n ≤ y} λ(n) (1/n - 1/y)` over the prime powers `n ≡ 
 `4` the primes that split in `ℚ(√-d)` have weight zero.
 -/
 
+open ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open ArithmeticFunction.vonMangoldt Complex Filter Finset MeasureTheory Nat Real Topology
 
-namespace New
+namespace ClassField
 
 variable {d : ℕ} [Fact d.Prime] {q : ℕ} [NeZero q]
 
@@ -222,4 +224,4 @@ theorem tendsto_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) :
     simpa only [pow_one, Real.norm_eq_abs] using eventually_abs_primeRemainder_le hd h_cop 1
   exact squeeze_zero_norm' h_le (tendsto_log_atTop.const_div_atTop 1)
 
-end New
+end ClassField

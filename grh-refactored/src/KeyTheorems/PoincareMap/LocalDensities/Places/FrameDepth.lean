@@ -19,12 +19,14 @@ bound on the matrix of the relative position.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ENNReal Sum Set Function FloorGroups Size Place TraceOne PlaceData
   HyperbolicBasis Finset

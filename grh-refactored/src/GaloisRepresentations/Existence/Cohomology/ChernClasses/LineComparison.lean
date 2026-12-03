@@ -9,11 +9,14 @@ A comparison with universal points preserves the Leray–Hirsch basis `(1, η)` 
 the projective line and identifies the corresponding cohomology maps.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory Fin TotalH Functor.Elements Finsupp
 open Function hiding comp comp_id id_comp
@@ -83,6 +86,6 @@ lemma bijective_iff_of_hasUniversalPoints {Y : C ⥤ Type 1} {Y' : C' ⥤ Type 1
 
 end TorsionCoeff.HasLineFormula
 
-end New.Variety
+end Existence.Variety
 
 end

@@ -10,7 +10,7 @@ public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentativ
 # Eichler-type unipotent elements, colouring bounds and reduced points
 
 This file gives explicit elements of the congruence subgroup `PoincareMap.BesselSeriesData.classUnipotent` of
-`New.Shape.Form.besselU` by Eichler's formula along isotropic basis vectors `e_a`. It also
+`MatrixAlgebra.Shape.Form.besselU` by Eichler's formula along isotropic basis vectors `e_a`. It also
 bounds weighted sums by colouring for the remaining terms.
 Finally, every point at the infinite places is moved to a reduced point by exactly one coset of
 unipotent elements, so that the indicator of the reduced points is a partition of unity in boxes.
@@ -30,7 +30,7 @@ unipotent elements, so that the indicator of the reduced points is a partition o
 Notions from other files:
 * `PoincareMap.BesselSeriesData.classUnipotent c`: the group `𝖴_c(M)` of rational unipotent elements that lie in the
   principal congruence subgroup at the class `c`; `PoincareMap.BesselSeriesData.classUnipotent₀ c` is its subgroup
-  fixing the frame `e_1, …, e_ϱ, z`, whose indices are given by `New.Shape.besselFrame`.
+  fixing the frame `e_1, …, e_ϱ, z`, whose indices are given by `MatrixAlgebra.Shape.besselFrame`.
 * `PoincareMap.BesselSeriesData.IsResidueDomain`: a measurable set `D` of representatives modulo `M 𝓞_E` of modulus
   at most `b ^ 26`; `PoincareMap.BesselSeriesData.reducedPoints D`: the points with all entries of their triangular
   matrix above the diagonal in `D`.
@@ -45,14 +45,16 @@ Source: new. Eichler-type unipotent elements and reduced points for the Poincar�
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-!
 ## Eichler-type elements of the unipotent congruence subgroups
@@ -60,7 +62,7 @@ open PoincareMap.Filling New.Filling
 Indices `𝔰.BesselIndex` come in three blocks: `.inl a` for `e_a`, a middle block, and
 `.inr (.inr a)` for the dual vector `e*_a`. The middle block has the indices of the vector `z` and
 those of the space `X₀`, given by `𝔰.indexX₀`. `S.ratGram` is the Gram matrix, `S.M` the level,
-`New.Filling.finAdeleMatrix` maps a rational matrix to the finite adeles, and `S.classCoord c`
+`NumberFields.Filling.finAdeleMatrix` maps a rational matrix to the finite adeles, and `S.classCoord c`
 passes to coordinates in the basis `PoincareMap.BesselSeriesData.classBasis c` of the lattice of the class `c`.
 -/
 
@@ -541,7 +543,7 @@ open NumberField Matrix Set ENNReal
 namespace PoincareMap
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-- Lift a single entry in the lattice to its elementary unitriangular matrix. -/
 def unitriangularEntryLift {R : Type*} [CommRing R] {n : ℕ}

@@ -20,6 +20,8 @@ Number Theory I, ch. 10. Form here: the transformation is proved in absolute val
 number appears.
 -/
 
+open New ClassField MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section

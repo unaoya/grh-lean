@@ -9,7 +9,7 @@ public import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Module Submodule LinearMap
 
@@ -34,6 +34,6 @@ theorem trace_restrict_eq_finrank_inf_of_eigenspaceProjection
     exact (h_proj q y hy).trans (ite_eq_left rfl)
   rw [h_restrict.trace, (comapSubtypeEquivOfLe inf_le_left).finrank_eq]
 
-end New
+end MatrixAlgebra
 
 end

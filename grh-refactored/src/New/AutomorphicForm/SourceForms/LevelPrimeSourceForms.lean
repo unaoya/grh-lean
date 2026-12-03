@@ -12,6 +12,8 @@ the source forms, and `UpIntegralForm` consists of forms sent by `Up ^ (ϱ + 1)`
 forms integral for `L_0`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -12,6 +12,8 @@ The point and linear form of the normalized local averages identify the
 Bessel period with the general Poincaré series.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -84,7 +86,7 @@ theorem poincareAt_besselPoint_besselForm :
   let ψ : D.SourceForm := D.centralRep (D.latticeScale 0) φ
   have h_back : algFormRep D.columnCount 0 (scalarFin (D.X 0) (D.latticeScale 0))⁻¹ ψ.1 = φ.1 :=
     (algFormRep D.columnCount 0).inv_self_apply _ φ.1
-  let f : New.G D.E (D.signsY 0) → ℂ := y.1
+  let f : UnitaryGroups.G D.E (D.signsY 0) → ℂ := y.1
   have hf_form : (D.spaceY 0).IsForm (typeKernel D.paramW (D.signsY 0)) f := y.1.2
   have hf_level : HasLevel (star f) D.filling.stdPrincipalLevel.toSubgroup := by
     intro k hk x
@@ -94,7 +96,7 @@ theorem poincareAt_besselPoint_besselForm :
   calc inner ℂ y (D.poincareAt g t φ)
       = ∫ r : (D.gradingY 0).besselGroup, (D.gradingY 0).sourceFn t φ.1 r *
           star f (r.1 * (g, 1)) ∂(D.gradingY 0).besselMeasure := D.inner_poincareAt g t φ y
-    _ = ∫ x : New.G D.E (D.signsY 0), (star f *
+    _ = ∫ x : UnitaryGroups.G D.E (D.signsY 0), (star f *
           D.filling_fits.poincareSeries (D.sourceFormCoords φ)) x
           ∂(D.spaceY 0).Γ.quotMeasure := by
         rw [← h_back]

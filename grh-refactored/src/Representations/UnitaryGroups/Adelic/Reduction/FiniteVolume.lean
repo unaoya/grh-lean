@@ -10,32 +10,32 @@ public import Representations.DiscreteSeries.Haar.CayleyChart
 
 This file develops reduction theory for `GL_n` over the adeles: every adelic frame `y` has a
 rational basis `Y` such that `y⁻¹ Y` lies in one fixed compact set after its columns are scaled by
-powers of `2` at the infinite places. For a hermitian space `V` (`New.Space`), a weighted Haar
+powers of `2` at the infinite places. For a hermitian space `V` (`UnitaryGroups.Space`), a weighted Haar
 measure on the adelic unitary group `G` computes integrals over `[G] = V.Γ \ G`.
 
 ## Main definitions and results
 
-* `New.Core.exists_isCompact_profileBases`: one compact set `M` bounds a reduced basis at every `y`.
-* `New.exists_isBoundedDualBasis`: Mahler's criterion for frames of forms that may vary. The
-  criterion for the unitary group of one space is `New.Space.mahler_criterion` in
+* `UnitaryGroups.Core.exists_isCompact_profileBases`: one compact set `M` bounds a reduced basis at every `y`.
+* `UnitaryGroups.exists_isBoundedDualBasis`: Mahler's criterion for frames of forms that may vary. The
+  criterion for the unitary group of one space is `UnitaryGroups.Space.mahler_criterion` in
   `Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums`.
-* `New.Space.quotMeasure`: for a space `V` with rational points `New.Space.Γ`, the measure
+* `UnitaryGroups.Space.quotMeasure`: for a space `V` with rational points `UnitaryGroups.Space.Γ`, the measure
   `Subgroup.quotMeasure` on `G` for counting measure on `Γ`. It integrates `Γ`-invariant functions
   over `[G] = Γ \ G`.
-* `New.Space.lintegral_encard_ne_top`: the count of rational `n × t` matrices is integrable over
+* `UnitaryGroups.Space.lintegral_encard_ne_top`: the count of rational `n × t` matrices is integrable over
   `V.Γ \ G` if `2 t < n`.
-* `New.Space.isFiniteMeasure_quotMeasure`: finite volume, the case `t = 0`.
+* `UnitaryGroups.Space.isFiniteMeasure_quotMeasure`: finite volume, the case `t = 0`.
 
 Notions from other files:
-* `New.𝔸`: the ring `ℂ ^ f × 𝔸_f`, one copy of `ℂ` for each infinite place of `E` times the finite
-  adeles. It is the adele ring of `E` when `E` is totally complex; `New.toAdele` embeds `E` in it.
-* `New.ideleAbs`: the module (adelic absolute value) of an idele.
-* `New.Core.twoAtInfinity`: the idele of `E` that is `2` at all infinite places and `1` at the
+* `NumberFields.𝔸`: the ring `ℂ ^ f × 𝔸_f`, one copy of `ℂ` for each infinite place of `E` times the finite
+  adeles. It is the adele ring of `E` when `E` is totally complex; `NumberFields.toAdele` embeds `E` in it.
+* `NumberFields.ideleAbs`: the module (adelic absolute value) of an idele.
+* `UnitaryGroups.Core.twoAtInfinity`: the idele of `E` that is `2` at all infinite places and `1` at the
   finite places.
-* `New.Core.profileBases M x y`: the `Y` in `GL_n(E)` with `y⁻¹ Y (D x)⁻¹ ∈ M`, where
-  `D x = New.Core.dyadicDiag x` is diagonal with entries `twoAtInfinity E ^ x i`. The integer vector
+* `UnitaryGroups.Core.profileBases M x y`: the `Y` in `GL_n(E)` with `y⁻¹ Y (D x)⁻¹ ∈ M`, where
+  `D x = UnitaryGroups.Core.dyadicDiag x` is diagonal with entries `twoAtInfinity E ^ x i`. The integer vector
   `x` is called the profile of such a basis.
-* `New.Space`: a matrix `J` over `E` and a point `x` in `GL_n(𝔸)` with `xᴴ J x` equal to `diag s` at
+* `UnitaryGroups.Space`: a matrix `J` over `E` and a point `x` in `GL_n(𝔸)` with `xᴴ J x` equal to `diag s` at
   the infinite places, for signs `s`, and `1` at the finite places.
 
 ## Relation to the literature
@@ -55,13 +55,16 @@ For the adelic points of unitary groups and their Haar measures, see
 
 /-! ## Reduced rational bases in a compact set of adelic matrices -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 section CompactBases
 
 open Matrix Set
 
-namespace New.Core
+namespace UnitaryGroups.Core
+open NumberFields.Core
 
 variable {E : Type*} [Field E] [CMType E] {n : Type*} [Fintype n] [DecidableEq n]
 
@@ -197,7 +200,7 @@ lemma exists_isCompact_profileBases :
       hvol.trans' (by simpa [field] using hy)
     exact (Int.zpow_le_iff_le_log (by simp [one_lt_pow₀]) (by positivity)).1 h_pow
 
-end New.Core
+end UnitaryGroups.Core
 
 end CompactBases
 
@@ -205,16 +208,16 @@ end CompactBases
 ## Mahler's criterion for frames of varying forms
 
 Let an adelic frame `y` of a rational form `J` have its Gram matrix in a compact set. Take the
-basis dual to a reduced basis at `y` (`New.Core.exists_isCompact_profileBases`), with some of its
+basis dual to a reduced basis at `y` (`UnitaryGroups.Core.exists_isCompact_profileBases`), with some of its
 columns set to zero. This matrix is bounded at `y` and has one of finitely many Gram matrices
-(`New.exists_isBoundedDualBasis`).
+(`UnitaryGroups.exists_isBoundedDualBasis`).
 -/
 
 section MahlerForms
 
-open Matrix New Core Units Set
+open Matrix Core Units Set
 
-namespace New
+namespace UnitaryGroups
 
 variable {E : Type*} [Field E] [CMType E] {n : Type*} [Fintype n] [DecidableEq n]
 
@@ -276,7 +279,7 @@ lemma star_dyadicDiag_inv_mul_projectionOff (x : n → ℤ) (s : Finset n) :
 /-- Mahler's criterion for frames of forms that may vary, by the dual of a reduced basis. Given a
 compact `K`, there are a finite `F` and compact `C`, `Cf` such that, for each invertible `J` over
 `E` and adelic frame `y` with `yᴴ J y ∈ K`, some rational basis `Y` and set `s` of its columns
-satisfy `New.IsBoundedDualBasis`. That is, the columns in `s` span an isotropic subspace; the
+satisfy `UnitaryGroups.IsBoundedDualBasis`. That is, the columns in `s` span an isotropic subspace; the
 basis dual to `Y`, with its columns in `s` set to zero, has its Gram matrix in `F` and lies in `C`
 in the coordinates of `y`; and the whole dual basis is bounded at the finite places by `Cf`. -/
 lemma exists_isBoundedDualBasis {K : Set (GL n (𝔸 E))} (hK : IsCompact K) :
@@ -345,14 +348,14 @@ lemma exists_isBoundedDualBasis {K : Set (GL n (𝔸 E))} (hK : IsCompact K) :
     isotropic := h_isotropic, frame_mem := h_frame, finitePart_mem := ⟨B, hB_mem, h_finite⟩
     gram_mem := ⟨(A, star y * J.map toAdele * y), ⟨h_frame, hy⟩, h_gram⟩ }⟩
 
-end New
+end UnitaryGroups
 
 end MahlerForms
 
 /-!
 ## Haar measure on the adelic unitary group and integration over [G]
 
-The `volume` on the adelic unitary group `New.G` is a Haar measure: `G` is a product whose first
+The `volume` on the adelic unitary group `UnitaryGroups.G` is a Haar measure: `G` is a product whose first
 factor `GInf` carries a product (pi) Haar measure, and `volume` on `G` is the product measure.
 -/
 
@@ -360,7 +363,7 @@ section GroupMeasure
 
 open MeasureTheory Measure NumberField
 
-namespace New
+namespace UnitaryGroups
 
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ}
@@ -380,21 +383,22 @@ noncomputable abbrev Space.quotMeasure {E : Type} [Field E] [CMType E]
     (V : Space E n s) : Measure (G E s) :=
   V.Γ.quotMeasure
 
-end New
+end UnitaryGroups
 
 end GroupMeasure
 
 /-! ## Finite volume of [G] and integrability of counts of rational matrices -/
 
-namespace New
+namespace UnitaryGroups
 
-open NumberField Matrix MeasureTheory New.Core Set ENNReal Finset Fintype Function
+open NumberField Matrix MeasureTheory NumberFields.Core UnitaryGroups.Core Set ENNReal Finset Fintype Function
 
 section
 
 variable {E n : Type*} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
   (V : Space E n s)
 
+open NumberFields.Core in
 omit [Fintype n] [DecidableEq n] in
 /-- If `θ - star θ` is invertible, then `S + θ • T` determines the hermitian matrices `S`, `T`. -/
 lemma Core.eq_of_add_smul_eq_of_hermitian {θ : E} (hθ : IsUnit (θ - star θ))
@@ -408,6 +412,7 @@ lemma Core.eq_of_add_smul_eq_of_hermitian {θ : E} (hθ : IsUnit (θ - star θ))
   obtain rfl : T = T' := hθ.smul_left_cancel.1 h_sub
   rw [add_right_cancel h_eq]
 
+open NumberFields.Core in
 /-- For a compact set `B` of adelic matrices there is a finite constant `C` such that, for all
 `x : n → ℤ`, at most `C * (2 ^ numInfPlaces E) ^ ∑ i, ∑ j, (x i + x j)₊` hermitian matrices `T`
 over `E` land in `B` when `T i j` is scaled by `2 ^ (-(x i + x j))` at the infinite places. Here
@@ -450,15 +455,18 @@ lemma Space.ideleAbs_det_x : ideleAbs V.x.det = 1 := by
   -- The rational `det J` has module `1` by the product formula, so `|det x| ^ 4 = 1`.
   simpa [J, field, pow_eq_one_iff_of_nonneg] using congrArg (fun g ↦ ideleAbs g.det) h_sq
 
+open NumberFields.Core in
 variable (E n) in
 /-- The invertible adelic matrices with entries in the closed unit box (absolute value at most `1`
 at the infinite places, integral at the finite places) and determinant of module at least `1`. -/
 def Core.unitBoxGL : Set (GL n (𝔸 E)) :=
   {A : GL n (𝔸 E) | A.val ∈ (Metric.closedBall 0 1 ×ˢ Ô E).matrix ∧ 1 ≤ ideleAbs A.det}
 
+open NumberFields.Core in
 lemma Core.isCompact_unitBoxGL : IsCompact (unitBoxGL E n) :=
   isCompact_setOf_le_ideleAbs_det isCompact_closedBall_prod_integral.matrix one_pos
 
+open NumberFields.Core in
 open Pointwise in
 /-- From one basis `Y` of profile `x` one gets many: with `T = ∑ (x i - x j)₊`, the number
 `2 ^ (2 * numInfPlaces E * T)` is at most `((2 * rootDiscr E) ^ numInfPlaces E) ^ card (n × n)`
@@ -544,6 +552,7 @@ lemma Space.exists_perm_natAbs_add_le {M : Set (GL n (𝔸 E))} (hM : IsCompact 
     simpa [sum_add_distrib, σ.sum_comp] using single_le_sum (fun j _ ↦ pair_ge j) (mem_univ i)
   grind [pair_ge i]
 
+open NumberFields.Core in
 omit [DecidableEq n] in
 /-- The inequality of exponents behind `Space.lintegral_encard_ne_top`. Write `ν = ∑ (-x i)₊`,
 `P = ∑ (x i + x j)₊` and `T = ∑ (x i - x j)₊`. Suppose `|x (σ i) + x i| ≤ B` for a permutation `σ`,
@@ -779,4 +788,4 @@ instance Space.isFiniteMeasure_quotMeasure : IsFiniteMeasure V.quotMeasure := by
   simpa [isFiniteMeasure_iff, lt_top_iff_ne_top, ENat.card, Cardinal.mk_eq_one] using
     V.lintegral_encard_ne_top (t := Empty) isCompact_univ (by simp [card_pos_iff])
 
-end New
+end UnitaryGroups

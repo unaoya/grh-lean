@@ -8,41 +8,41 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 
 This file proves that the slice map x ↦ f[x] = `D.slice x f` of a splitting `D` is continuous and
 integrable on `𝔸^p`. Take `g` with `g k = k a`, `a ∈ GL_p(𝔸)`, acting as `g₀` on `V₀`. Then ev
-ω(g) = χ_𝔸(det a)⁻¹ ω(g₀) ev, where ev is the zero term and χ_𝔸 = `New.chiAdelic`. The file then
+ω(g) = χ_𝔸(det a)⁻¹ ω(g₀) ev, where ev is the zero term and χ_𝔸 = `Weil.chiAdelic`. The file then
 proves that θ is invariant under the rational unitary group. When `V₀` is zero, the function
 x ↦ f[x] plays the part of a vector of the Schrödinger model on `𝔸^p`; this identification is not
 stated here, and the space L²(𝔸^p) is not used.
 
 ## Main definitions and results
 
-* `New.Space.Splitting.zeroTerm_omega_levi`: on the Levi subgroup, ev ω(g) = χ_𝔸(det a)⁻¹ ω(g₀) ev.
-  The modulus of the scalar comes from `New.Space.Splitting.integral_dataInner_slice`. Its phase
-  comes from `New.Space.Splitting.exists_hyperbolic_levi_multiplier_nonneg`.
-* `New.Space.theta_omega_ratEmbed`: θ is invariant under the rational unitary group, acting through
-  `New.Space.ratEmbed` and `New.Space.ω`. On a split space two opposite parabolic subgroups fix θ
-  and generate the group (`New.Space.theta_omega_ratEmbed_of_splitting`). The general case follows
+* `UnitaryGroups.Space.Splitting.zeroTerm_omega_levi`: on the Levi subgroup, ev ω(g) = χ_𝔸(det a)⁻¹ ω(g₀) ev.
+  The modulus of the scalar comes from `UnitaryGroups.Space.Splitting.integral_dataInner_slice`. Its phase
+  comes from `UnitaryGroups.Space.Splitting.exists_hyperbolic_levi_multiplier_nonneg`.
+* `UnitaryGroups.Space.theta_omega_ratEmbed`: θ is invariant under the rational unitary group, acting through
+  `UnitaryGroups.Space.ratEmbed` and `UnitaryGroups.Space.ω`. On a split space two opposite parabolic subgroups fix θ
+  and generate the group (`UnitaryGroups.Space.theta_omega_ratEmbed_of_splitting`). The general case follows
   by doubling: `V ⊕ V⁻` is split, and `γ` acts on it as `(γ, 1)`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ ιV₀ over E: isotropic frames l, k with
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ ιV₀ over E: isotropic frames l, k with
   l*Jk = 1, an isometry ι from V₀ orthogonal to both, and rk V = rk V₀ + 2p.
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄.
-* `New.Space.Splitting.zeroTerm`, `New.Space.Splitting.slice` (in `AutomorphicTheory.Weil.MixedModel.ZeroTerm`):
+* `UnitaryGroups.Space.Splitting.zeroTerm`, `UnitaryGroups.Space.Splitting.slice` (in `AutomorphicTheory.Weil.MixedModel.ZeroTerm`):
   the zero term ev : 𝒮 V → 𝒮 V₀, the integral of `f (ι y + k b)` over `b ∈ 𝔸^p`, and the slice
   f[x] = ev(ϱ(l x) f).
 
 ## Relation to the literature
 
 Known result: Schrödinger and mixed models of the Weil representation and the action of parabolic
-subgroups. Here the groups are adelic unitary groups of spaces `New.Space` over a CM field with
-`New.WeilData`, and the vectors have integrable coefficients instead of being Schwartz functions.
+subgroups. Here the groups are adelic unitary groups of spaces `UnitaryGroups.Space` over a CM field with
+`Weil.WeilData`, and the vectors have integrable coefficients instead of being Schwartz functions.
 The representation is normalised by its vacuum coefficient, so the formulas for the parabolic
 subgroup are proved rather than taken as the definition. Source: C. Mœglin, M.-F. Vignéras, J.-L.
 Waldspurger, Correspondances de Howe sur un corps p-adique, LNM 1291, 1987; S. Kudla, Splitting
@@ -62,18 +62,24 @@ Monatsh. Math. 92 (1981)); E. Zelenov, p-adic Heisenberg group and Maslov index,
 (real normalisation).
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New.Space.Splitting
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+namespace Splitting
 
 /-!
 ## Continuity and integrability of x ↦ f[x]
 
-Integrability follows from the bound `New.Space.Splitting.tsum_enorm_slice_le` on sums over
+Integrability follows from the bound `UnitaryGroups.Space.Splitting.tsum_enorm_slice_le` on sums over
 `E^p` and from compactness of `𝔸^p / E^p`.
 -/
 
@@ -107,7 +113,7 @@ lemma integrable_slice (f : 𝒮 V) : Integrable fun x : p → 𝔸 E ↦ D.slic
   refine ⟨by fun_prop, ?_⟩
   -- Unfold the integral into an integral over the quotient of sums over the lattice `E^p`.
   calc ∫⁻ x : p → 𝔸 E, ‖D.slice x f‖ₑ
-    _ ≤ _ := (lintegral_addOrbitMeasure_lintegral (H := New.ratVectors E p) (ν := .count)
+    _ ≤ _ := (lintegral_addOrbitMeasure_lintegral (H := NumberFields.ratVectors E p) (ν := .count)
         (D.continuous_slice f).enorm.measurable).ge
     _ < ⊤ := by
       refine IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _ ⟨C * ‖f‖₊, fun x ↦ ?_⟩
@@ -120,10 +126,10 @@ end MixedModelIntegrable
 /-!
 ## Intertwining on the parabolic subgroup
 
-The zero term ev = `New.Space.Splitting.zeroTerm` : 𝒮 V → 𝒮 V₀ is taken along the isotropic frame
+The zero term ev = `UnitaryGroups.Space.Splitting.zeroTerm` : 𝒮 V → 𝒮 V₀ is taken along the isotropic frame
 `k` of a splitting.
 
-`New.weilMultiplier` is the multiplier Δ in the definition of `ω`. `dataInner` is the scalar product
+`Weil.weilMultiplier` is the multiplier Δ in the definition of `ω`. `dataInner` is the scalar product
 on `𝒮`.
 -/
 
@@ -136,7 +142,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E] {n : Type*} [Fintype n] [
   (g₀ : G E s₀) (hi : D.iCoord * (g.adeleMatrix * D.iAdelic) = g₀.adeleMatrix) (a : GL p (𝔸 E))
   (hk : D.ActsOnFrame g a.val)
 
-/-- For a in GL_p(𝔸) and x the point of the space `New.hyperbolicSpace` of p hyperbolic planes
+/-- For a in GL_p(𝔸) and x the point of the space `UnitaryGroups.hyperbolicSpace` of p hyperbolic planes
 (signs `hyperbolicSigns p`: +1 on the first p and −1 on the last p coordinates; x is (1, −1; 1,
 1)/√2 at each infinite place and integral at the finite places), some g₁ in the adelic unitary group
 has matrix x⁻¹ diag(a*⁻¹, a) x. Moreover Δ(g₁)υ(det a) is a nonnegative real number, where Δ is the
@@ -234,7 +240,7 @@ lemma integral_dataInner_slice :
 include hk hi in
 /-- Suppose g sends the frame k to k·a for some a in GL_p(𝔸), and g acts on the V₀-part as g₀. Then
 there is a scalar c with ev(ω(g)f) = c·ω(g₀)(ev f) for all f in 𝒮(V), where ev is the zero term
-`New.Space.Splitting.zeroTerm`. -/
+`UnitaryGroups.Space.Splitting.zeroTerm`. -/
 lemma exists_zeroTerm_omega_eq_smul :
     ∃ c : ℂ, ∀ f : 𝒮 V, D.zeroTerm (V.ω g f) = c • V₀.ω g₀ (D.zeroTerm f) := by
   -- With `L = ω(g₀⁻¹) zeroTerm ω(g)`, the family `x ↦ L ϱ(lAdelic x)` obeys the same law as
@@ -336,7 +342,7 @@ lemma levi_mulVec_lAdelic_mulVec_conjTranspose_mulVec (x : p → 𝔸 E) :
 seal Finset.sum in
 /-- For the Levi element `D.levi (a, g₀)` attached to `a ∈ GL_p(𝔸)` and `g₀` in the group of `V₀`,
 one has ev ω(`D.levi (a, g₀)`) = χ_𝔸(det a)⁻¹ ω(g₀) ev. Here ev is the zero term
-`New.Space.Splitting.zeroTerm`, and `χ_𝔸 = υ |·|^(-1/2)`. -/
+`UnitaryGroups.Space.Splitting.zeroTerm`, and `χ_𝔸 = υ |·|^(-1/2)`. -/
 lemma zeroTerm_omega_levi (f : 𝒮 V) :
     D.zeroTerm (V.ω (D.levi (a, g₀)) f) = (chiAdelic a.det)⁻¹ • V₀.ω g₀ (D.zeroTerm f) := by
   -- The scalar `c` of `exists_zeroTerm_omega_eq_smul` is found from `integral_dataInner_slice`
@@ -505,9 +511,15 @@ lemma slice_omega_radicalElement_zero {z : Matrix p p (𝔸 E)} (hz : zᴴ = z) 
       simp [adelicHeisenberg, star_mulVec, hz, ← dotProduct_mulVec, star_j, ← mul_assoc, ← map_mul,
         h_coeff]
 
-end New.Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 /-! ## Invariance of θ under rational points -/
 
@@ -602,7 +614,7 @@ noncomputable def thetaBoxProdCoefficient (V : Space E n s) (V' : Space E m t) (
     (boxProd (V₁ := V) (V₂ := V') signs_comp_refl).flip y)
 
 /-- For a datum y of a second space V′, the functional f ↦ θ(f ⊠ y) is a multiple of the theta
-functional of V. Here θ is the theta functional of V ⊕ V′, and ⊠ = `New.Space.boxProd` is the
+functional of V. Here θ is the theta functional of V ⊕ V′, and ⊠ = `UnitaryGroups.Space.boxProd` is the
 tensor product 𝒮(V) × 𝒮(V′) → 𝒮(V ⊕ V′) for the evident splitting of the coordinates. -/
 lemma thetaBoxProdCoefficient_spec (y : 𝒮 V') :
     ∀ f : 𝒮 V, (V.sum V').θ (boxProd signs_comp_refl f y) = thetaBoxProdCoefficient V V' y * V.θ f := by
@@ -626,7 +638,7 @@ lemma thetaBoxProdCoefficient_spec (y : 𝒮 V') :
   exact DFunLike.congr_fun (V.isThetaFunctional_rawTheta.eq_smul h_inv) f
 
 variable (V V') in
-/-- The theta functional of V ⊕ V′ does not vanish on all products f ⊠ y (`New.Space.boxProd`) of
+/-- The theta functional of V ⊕ V′ does not vanish on all products f ⊠ y (`UnitaryGroups.Space.boxProd`) of
 data f of V and y of V′. -/
 lemma exists_theta_boxProd_ne_zero :
     ∃ (f : 𝒮 V) (y : 𝒮 V'), (V.sum V').θ (boxProd signs_comp_refl f y) ≠ 0 := by
@@ -671,6 +683,8 @@ lemma omega_ratEmbed_apply (γ : U V.J) (f : 𝒮 V) (x : n → 𝔸 E) :
 
 end RationalInvariance
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 end

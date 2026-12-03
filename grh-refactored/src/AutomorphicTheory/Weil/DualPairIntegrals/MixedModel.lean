@@ -7,30 +7,30 @@ public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
 # Mixed models and zero terms of a pair with one split space: Levi and radical laws
 
 Let V = range l ⊕ ιV₀ ⊕ range k be a splitting of a hermitian space V over V₀
-(`New.Space.Splitting`: isotropic dual frames k, l and an isometry ι, the field `i`, from V₀), and
+(`UnitaryGroups.Space.Splitting`: isotropic dual frames k, l and an isometry ι, the field `i`, from V₀), and
 let T be another space. The splitting induces splittings of Hom(V,T) and Hom(T,V). This file
-computes, for these, the zero term and the mixed model of the representation `New.pairWeil` of the
+computes, for these, the zero term and the mixed model of the representation `Weil.pairWeil` of the
 pair.
 
-* `New.Space.Splitting.homSource`, `New.Space.Splitting.homTarget`: the induced splittings of
+* `UnitaryGroups.Space.Splitting.homSource`, `UnitaryGroups.Space.Splitting.homTarget`: the induced splittings of
   Hom(V,T) over Hom(V₀,T) and of Hom(T,V) over Hom(T,V₀).
-* `New.Space.Splitting.homSlice`: the term f[x] of an adelic n' × p matrix x in the mixed model;
-  `New.Space.Splitting.hasSum_theta_homSlice`: θ(f) is the sum of the θ(f[T.x⁻¹x]) over rational
-  x; `New.Space.Splitting.symm_homSource_zeroTerm_eq_integral`: the integral of the terms over
+* `UnitaryGroups.Space.Splitting.homSlice`: the term f[x] of an adelic n' × p matrix x in the mixed model;
+  `UnitaryGroups.Space.Splitting.hasSum_theta_homSlice`: θ(f) is the sum of the θ(f[T.x⁻¹x]) over rational
+  x; `UnitaryGroups.Space.Splitting.symm_homSource_zeroTerm_eq_integral`: the integral of the terms over
   adelic x is the zero term for the splitting with k and l exchanged;
-  `New.Space.Splitting.homSlice_rho`: the law of f[x] under the Heisenberg operators.
-* `New.Space.Splitting.homSource_zeroTerm_pairWeil`,
-  `New.Space.Splitting.homTarget_zeroTerm_pairWeil`: the zero term of ω(g,h)f, resp. ω(h,g)f, when
+  `UnitaryGroups.Space.Splitting.homSlice_rho`: the law of f[x] under the Heisenberg operators.
+* `UnitaryGroups.Space.Splitting.homSource_zeroTerm_pairWeil`,
+  `UnitaryGroups.Space.Splitting.homTarget_zeroTerm_pairWeil`: the zero term of ω(g,h)f, resp. ω(h,g)f, when
   gk = km.
-* `New.Space.Splitting.homSlice_levi`, `New.Space.Splitting.homSlice_radicalElement`: the laws of
+* `UnitaryGroups.Space.Splitting.homSlice_levi`, `UnitaryGroups.Space.Splitting.homSlice_radicalElement`: the laws of
   f[x] under the Levi subgroup and under the radical of the stabiliser of range k.
 
 Notions from other files:
-* `New.pairWeil V T a b (g, h)`, written ω_{a,b}(g,h): the Weil representation of x ↦ h x g⁻¹ on the
+* `Weil.pairWeil V T a b (g, h)`, written ω_{a,b}(g,h): the Weil representation of x ↦ h x g⁻¹ on the
   data of Hom(V,T), twisted by a(det h) b(det g)⁻¹.
-* `New.Space.ϱ`: the Heisenberg operators on the data space 𝒮 of a space.
-* `New.Space.Splitting.zeroTerm` (ev): the mean of f(ιy + kb) over b in 𝔸^p / E^p;
-  `New.Space.Splitting.slice x f` is ev(ϱ(lx) f).
+* `UnitaryGroups.Space.ϱ`: the Heisenberg operators on the data space 𝒮 of a space.
+* `UnitaryGroups.Space.Splitting.zeroTerm` (ev): the mean of f(ιy + kb) over b in 𝔸^p / E^p;
+  `UnitaryGroups.Space.Splitting.slice x f` is ev(ϱ(lx) f).
 
 `kAdelic`, `iAdelic` and `lAdelic` are the frames in adelic coordinates; `kCoord`, `iCoord` and
 `lCoord` send kb + ιw + la to b, w and a. In formulas ȷ is `WeilData.j`, ψ is `stdAddChar`, υ is the
@@ -41,11 +41,16 @@ splitting character and * is the conjugate transpose.
 Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Matrix Kronecker WeilData G Fintype AutChar
 
@@ -159,13 +164,13 @@ section
 
 omit [WeilData E]
 
-/-- The adelic k-frame of the splitting `New.Space.Splitting.homSource` of Hom(V,T) is the Kronecker
-product of the inverse of `New.Space.dualFrame` of T with the transpose of `lCoord`. -/
+/-- The adelic k-frame of the splitting `UnitaryGroups.Space.Splitting.homSource` of Hom(V,T) is the Kronecker
+product of the inverse of `UnitaryGroups.Space.dualFrame` of T with the transpose of `lCoord`. -/
 lemma homSource_kAdelic : (D.homSource T).kAdelic = ↑T.dualFrame⁻¹ ⊗ₖ D.lCoordᵀ := by
   simp [kAdelic, hom, homSource, Matrix.mul_assoc, map_kronecker, map_J_inv, transpose_map, map_J,
     ← mul_kronecker_mul, ← transpose_mul, dualFrame, lCoord]
 
-/-- The adelic l-frame of the splitting `New.Space.Splitting.homSource` of Hom(V,T) is the Kronecker
+/-- The adelic l-frame of the splitting `UnitaryGroups.Space.Splitting.homSource` of Hom(V,T) is the Kronecker
 product of x_T⁻¹ with the transpose of `kCoord`, where x_T is the point of T. -/
 lemma homSource_lAdelic : (D.homSource T).lAdelic = ↑T.x⁻¹ ⊗ₖ D.kCoordᵀ := by
   simp [lAdelic, hom, homSource, Matrix.mul_assoc, map_kronecker, transpose_map, map_J,
@@ -191,8 +196,8 @@ end
 def homSlice (x : Matrix n' p (𝔸 E)) : 𝒮 (V.hom T) →L[ℂ] 𝒮 (V₀.hom T) :=
   (D.homSource T).zeroTerm ∘L ϱ (V.hom T) (matrixToVec (x * D.kCoord))
 
-/-- For a splitting `D` of V over V₀ and an adelic n′ × p matrix x, `New.Space.Splitting.homSlice`
-at x_T⁻¹x (x_T the point of T) equals `New.Space.Splitting.slice` at x, read as a vector on n′ × p,
+/-- For a splitting `D` of V over V₀ and an adelic n′ × p matrix x, `UnitaryGroups.Space.Splitting.homSlice`
+at x_T⁻¹x (x_T the point of T) equals `UnitaryGroups.Space.Splitting.slice` at x, read as a vector on n′ × p,
 for `homSource`. That is the splitting of Hom(V,T) over Hom(V₀,T) induced by `D`. A slice at x is
 the bounded map f ↦ ev(ϱ(lx)f) from 𝒮(Hom(V,T)) to 𝒮(Hom(V₀,T)). -/
 lemma homSlice_eq_slice (x : Matrix n' p (𝔸 E)) :
@@ -211,7 +216,7 @@ lemma hasSum_theta_homSlice (f : 𝒮 (V.hom T)) :
 
 /-- On Hom(V,T), the zero term for the splitting with k and l exchanged, that is along the maps
 killing l^⊥, is the integral over adelic x, in rational coordinates, of the terms of the mixed model
-(the terms f[x_T⁻¹x], by `New.Space.Splitting.homSlice_eq_slice`). -/
+(the terms f[x_T⁻¹x], by `UnitaryGroups.Space.Splitting.homSlice_eq_slice`). -/
 lemma symm_homSource_zeroTerm_eq_integral (f : 𝒮 (V.hom T)) :
     (D.symm.homSource T).zeroTerm f = ∫ x : n' × p → 𝔸 E, (D.homSource T).slice x f := by
   -- Replace the zero term by that of `H.symm`; it is a mean over the quotient by the rational
@@ -227,7 +232,7 @@ lemma symm_homSource_zeroTerm_eq_integral (f : 𝒮 (V.hom T)) :
   -- At each `x`, the values of the terms `f[ξ + x]` at `y` sum over rational `ξ` to the value of
   -- `f` at `ι y + l x`: the expansion `hasSum_theta_slice` of θ at the translate of `f`.
   have h_sum (x : n' × p → 𝔸 E) :
-      HasSum (fun ξ : New.ratVectors E (n' × p) ↦ H.slice (ξ +ᵥ x) f y)
+      HasSum (fun ξ : NumberFields.ratVectors E (n' × p) ↦ H.slice (ξ +ᵥ x) f y)
         (f (H.iAdelic *ᵥ y + H.lAdelic *ᵥ x)) := by
     refine (Equiv.ofInjective _ (toAdele (E := E)).injective.comp_left).hasSum_iff.mp ?_
     -- After reindexing, the index is a rational vector ξ, which acts by adding `toAdele ∘ ξ`.
@@ -239,7 +244,7 @@ lemma symm_homSource_zeroTerm_eq_integral (f : 𝒮 (V.hom T)) :
   have h_int := H.integrable_slice f
   -- Unfold the mean over the quotient by the rational vectors, which has volume one.
   have h_unfold :
-      quotMean (New.ratVectors E (n' × p)) (fun x ↦ f (H.iAdelic *ᵥ y + H.lAdelic *ᵥ x)) =
+      quotMean (NumberFields.ratVectors E (n' × p)) (fun x ↦ f (H.iAdelic *ᵥ y + H.lAdelic *ᵥ x)) =
         ∫ x, evalAt (H.slice x f) := by
     simpa [symm, kAdelic, lAdelic, iAdelic] using
       quotMean_tsum_eq_integral _ _ (evalAt.integrable_comp h_int)
@@ -247,7 +252,7 @@ lemma symm_homSource_zeroTerm_eq_integral (f : 𝒮 (V.hom T)) :
   rw [h_zeroTerm_symm, zeroTerm_apply]
   exact h_unfold.trans (evalAt.integral_comp_comm h_int)
 
-/-- For split V, y in Hom(V,T) and f[x] = `New.Space.Splitting.homSlice` x f:
+/-- For split V, y in Hom(V,T) and f[x] = `UnitaryGroups.Space.Splitting.homSlice` x f:
 (ϱ(y)f)[x] = ψ(½ȷ tr((yl)*ε'(2x + yk))) ϱ(yι) f[x + yk], with ε' the standard form of T. -/
 lemma homSlice_rho (x : Matrix n' p (𝔸 E)) (y : Matrix n' n (𝔸 E)) (f : 𝒮 (V.hom T)) :
     D.homSlice T x (ϱ (V.hom T) (matrixToVec y) f) =
@@ -262,11 +267,11 @@ lemma homSlice_rho (x : Matrix n' p (𝔸 E)) (y : Matrix n' n (𝔸 E)) (f : �
     conjTranspose_transpose_eq_transpose_conjTranspose, ← mul_kronecker_mul, ← transpose_mul] using
     (D.homSource T).isMixedLaw_slice (matrixToVec (T.x.val * x)) (matrixToVec y) f
 
-/-- The character `New.WeilData.upsilonU1` is υ on the norm-one ideles. -/
+/-- The character `Weil.WeilData.upsilonU1` is υ on the norm-one ideles. -/
 private lemma upsilonU1_apply (u : unitary (𝔸 E)) : upsilonU1.val u = υ.1 (Unitary.toUnits u) :=
   rfl
 
-/-- On a norm-one idele u, the character `New.chiAdelic` x ↦ υ(x)|x|^(−1/2) is υ: the idele norm
+/-- On a norm-one idele u, the character `Weil.chiAdelic` x ↦ υ(x)|x|^(−1/2) is υ: the idele norm
 of u is one. -/
 @[simp↓]
 lemma chiAdelic_toUnits (u : unitary (𝔸 E)) : chiAdelic (Unitary.toUnits u) = upsilonU1.val u := by
@@ -295,7 +300,7 @@ lemma det_eq_divStar_mul (g : G E s) (g₀ : G E s₀) (m : GL p (𝔸 E)) (hk :
 
 /-- Suppose g k = k m with m ∈ GL_p(𝔸) (`hk`), and g₀ is the block of g on ιV₀ (`hi`). On Hom(V,T),
 ev ω_{aυ^p,b}(g,h)f = χ_T(det m)⁻¹ |det m|^(n′/2) ω_{a,b}(g₀,h) ev f,
-with ev the zero term, n′ the rank of T and χ_T(x) = b(x/x̄)υ(x)^(−n′) (`New.AutChar.spaceChar`). -/
+with ev the zero term, n′ the rank of T and χ_T(x) = b(x/x̄)υ(x)^(−n′) (`ClassField.AutChar.spaceChar`). -/
 lemma homSource_zeroTerm_pairWeil (g : G E s) (g₀ : G E s₀) (m : GL p (𝔸 E))
     (hk : D.ActsOnFrame g m.val)
     (hi : D.iCoord * (g.adeleMatrix * D.iAdelic) = adeleMatrix (s := s₀) g₀) (h : G E s')
@@ -338,7 +343,7 @@ lemma homSource_zeroTerm_pairWeil (g : G E s) (g₀ : G E s₀) (m : GL p (𝔸 
 
 /-- Suppose g k = k m with m ∈ GL_p(𝔸) (`hk`), and g₀ is the block of g on ιV₀ (`hi`). On Hom(T,V),
 ev ω_{a,bυ^p}(h,g)f = χ(det m) |det m|^(n′/2) ω_{a,b}(h,g₀) ev f, with ev the zero term, n′ the rank
-of T and χ(x) = a(x/x̄)υ(x)^(−n′) (`New.AutChar.spaceChar`). -/
+of T and χ(x) = a(x/x̄)υ(x)^(−n′) (`ClassField.AutChar.spaceChar`). -/
 lemma homTarget_zeroTerm_pairWeil (g : G E s) (g₀ : G E s₀) (m : GL p (𝔸 E))
     (hk : D.ActsOnFrame g m.val)
     (hi : D.iCoord * (g.adeleMatrix * D.iAdelic) = adeleMatrix (s := s₀) g₀) (h : G E s')
@@ -377,9 +382,9 @@ lemma homTarget_zeroTerm_pairWeil (g : G E s) (g₀ : G E s₀) (m : GL p (𝔸 
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
-/-- For the Levi element g = `New.Space.Splitting.levi` (m, g₀), which has gk = km and gι = ιg₀:
+/-- For the Levi element g = `UnitaryGroups.Space.Splitting.levi` (m, g₀), which has gk = km and gι = ιg₀:
 (ω_{aυ^p,b}(g,h)f)[x] = χ_T(det m)⁻¹ |det m|^(n′/2) ω_{a,b}(g₀,h) f[h⁻¹xm],
-with f[x] = `New.Space.Splitting.homSlice` x f, n′ the rank of T and χ_T(y) = b(y/ȳ)υ(y)^(−n′). -/
+with f[x] = `UnitaryGroups.Space.Splitting.homSlice` x f, n′ the rank of T and χ_T(y) = b(y/ȳ)υ(y)^(−n′). -/
 lemma homSlice_levi (m : GL p (𝔸 E)) (g₀ : G E s₀) (h : G E s') (x : Matrix n' p (𝔸 E))
     (f : 𝒮 (V.hom T)) :
     D.homSlice T x (pairWeil V T (a * upsilonU1 ^ card p) b (D.levi (m, g₀), h) f) =
@@ -390,9 +395,9 @@ lemma homSlice_levi (m : GL p (𝔸 E)) (g₀ : G E s₀) (h : G E s') (x : Matr
   simp [D.homSource_zeroTerm_pairWeil T a b _ g₀ m, homSlice, levi, Matrix.mul_assoc,
     rho_pairWeil, Matrix.mul_add, Matrix.add_mul]
 
-/-- For the unipotent element u = `New.Space.Splitting.radicalElement` c z, which fixes k:
+/-- For the unipotent element u = `UnitaryGroups.Space.Splitting.radicalElement` c z, which fixes k:
 (ω_{a,b}(u,1)f)[x] = ψ(½ tr(z x*ε′x)) ϱ(x c* ε₀) f[x], where ε′, ε₀ are the standard forms of T
-and V₀ and f[x] = `New.Space.Splitting.homSlice` x f. -/
+and V₀ and f[x] = `UnitaryGroups.Space.Splitting.homSlice` x f. -/
 lemma homSlice_radicalElement (c : Matrix n₀ p (𝔸 E)) (z : Matrix p p (𝔸 E)) (x : Matrix n' p (𝔸 E))
     (f : 𝒮 (V.hom T)) :
     D.homSlice T x (pairWeil V T a b (D.radicalElement c z, 1) f) =
@@ -435,6 +440,8 @@ lemma homSlice_radicalElement (c : Matrix n₀ p (𝔸 E)) (z : Matrix p p (𝔸
 
 end Splitting
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 end

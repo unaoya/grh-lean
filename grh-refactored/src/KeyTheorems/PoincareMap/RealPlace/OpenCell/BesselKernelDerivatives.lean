@@ -13,9 +13,11 @@ under the integral adds a letter supplied by the original Bessel function.
 Source: undetermined.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section SobolevCell
 
@@ -25,7 +27,7 @@ open Complex ComplexOrder Set Metric Function Fintype Matrix MeasureTheory Subgr
 /-- The letters `((a, b), c, d)` that index the derivatives of a convolution on `G₁`: `(a, b)` is
 the matrix unit along which the function is differentiated, and `c`, `d` select the entries of `y`
 and `y⁻¹` that the weight gains. -/
-abbrev New.Shape.ConvolutionDerivIndex (𝔰 : Shape) : Type :=
+abbrev MatrixAlgebra.Shape.ConvolutionDerivIndex (𝔰 : Shape) : Type :=
   (𝔰.BesselIndex × 𝔰.BesselIndex) × 𝔰.BesselIndex × 𝔰.BesselIndex
 
 /-- The weight on `G₁` attached to a word, starting from `φ` at the empty word: the letter

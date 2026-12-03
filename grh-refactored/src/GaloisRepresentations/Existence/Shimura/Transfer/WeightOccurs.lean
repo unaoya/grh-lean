@@ -12,26 +12,26 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.HeckePolynomialCoef
 # Coefficient systems from weights and the degrees where Hecke eigensystems occur
 
 A weight `κ` gives a coefficient system on `GL_a(E)`. Its Hecke eigensystems occur in the degrees
-given by the jumps of `κ`, in the sense of `New.Variety.OccursInWeight`: the local terms of the
+given by the jumps of `κ`, in the sense of `Existence.Variety.OccursInWeight`: the local terms of the
 Lefschetz side do not all cancel.
 
 `Φ v` is the embedding that the CM type chooses at `v`, and `v₀` is the base infinite place fixed by
-`New.CMBase E`.
+`NumberFields.CMBase E`.
 
-* `New.Variety.occursInWeight_of_isTestEigenform`: the Hecke eigenvalues of a test eigenform occur,
+* `Existence.Variety.occursInWeight_of_isTestEigenform`: the Hecke eigenvalues of a test eigenform occur,
   if the character of the coefficients is given by a Schur polynomial and powers of the determinant.
-* `New.Variety.exists_isCoefficientSystem`: the coefficient system attached to a weight, and the
+* `Existence.Variety.exists_isCoefficientSystem`: the coefficient system attached to a weight, and the
   occurrence of the eigensystems of its test vectors.
 
 Notions from other files:
-* `New.Weight`: For `κ : Weight E` and an infinite place `v` of `E`, `κ.1 v h` is the number of
+* `MatrixAlgebra.Weight`: For `κ : Weight E` and an infinite place `v` of `E`, `κ.1 v h` is the number of
   columns of height `h` of a Young diagram, and `κ.2 v` is an integer exponent of the determinant.
-* `New.Variety.entryConj`: The endomorphism of the unitary group {g : gᴴg = 1} of matrices over R
+* `Existence.Variety.entryConj`: The endomorphism of the unitary group {g : gᴴg = 1} of matrices over R
   indexed by `n` that applies the involution of R to each entry.
-* `New.jumps`: The multiset {j − 1 − λ_j} if σ is in the CM type, else {λ_j + a − j}, 1 ≤ j ≤ a,
+* `AutomorphicForm.jumps`: The multiset {j − 1 − λ_j} if σ is in the CM type, else {λ_j + a − j}, 1 ≤ j ≤ a,
   with λ the highest weight of κ at σ.
-* `New.Space.weightRep`: The representation of the rational unitary group on coordinate vectors of
-  weight `(κ.1, κ.2)`, through its components at the infinite places and `New.conjWeylRep`.
+* `UnitaryGroups.Space.weightRep`: The representation of the rational unitary group on coordinate vectors of
+  weight `(κ.1, κ.2)`, through its components at the infinite places and `DiscreteSeries.conjWeylRep`.
 
 ## Relation to the literature
 
@@ -45,13 +45,16 @@ topological trace formula (2003), and Shimura, On the trace formula for Hecke op
 132 (1974).
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open NumberField Matrix Polynomial Fintype Finset IsAlgClosed LinearMap Submodule New.QuadField Fin
+open NumberField Matrix Polynomial Fintype Finset IsAlgClosed LinearMap Submodule NumberFields.QuadField Fin
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- An endomorphism of a finite-dimensional complex vector space all of whose positive powers have
 trace zero is nilpotent. -/
-lemma New.Variety.isNilpotent_of_trace_pow_succ_eq_zero {V : Type} [AddCommGroup V] [Module ℂ V]
+lemma Existence.Variety.isNilpotent_of_trace_pow_succ_eq_zero {V : Type} [AddCommGroup V] [Module ℂ V]
     [Module.Finite ℂ V] {f : Module.End ℂ V} (hf : ∀ k : ℕ, (f ^ (k + 1)).trace ℂ V = 0) :
     IsNilpotent f := by
   -- The powers of `f` have the traces of the powers of zero, so the characteristic polynomials
@@ -65,12 +68,14 @@ lemma New.Variety.isNilpotent_of_trace_pow_succ_eq_zero {V : Type} [AddCommGroup
     charpoly_eq_mul_of_trace_pow_add _ ∅ _ h_trace, charpoly_toMatrix, LinearMap.charpoly_zero,
     Finset.prod_empty, mul_one]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- For `a` odd, `rootCoeffEval` sends the variable `X 0` to minus the product of the `a` roots. -/
-lemma New.Variety.rootCoeffEval_X_zero_of_odd {a : ℕ} [NeZero a] (ha : Odd a) {R : Type}
+lemma Existence.Variety.rootCoeffEval_X_zero_of_odd {a : ℕ} [NeZero a] (ha : Odd a) {R : Type}
     [CommRing R] (r : Fin a → R) :
     rootCoeffEval (a := a) (univ.val.map r) (MvPolynomial.X 0) = -univ.prod r := by
   simp [rootCoeffEval, coeff_zero_eq_eval_zero, eval_prod, prod_neg, ha.neg_one_pow, -univ_val_map]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `E` be a CM field containing ℚ(i√d₀), and let `w₁` be a finite place of `E` that is split
 over the maximal real subfield and divides the level `𝔑`. Any product of the Hecke elements
 `τ_{w,j}` (`tauHecke`, in the Hecke algebra of level `K(𝔑)`) at places `w` safe for `𝔑` (among other
@@ -78,7 +83,7 @@ things, `𝔑 ∉ w` and `𝔑` lies in no place over the conjugate of the place
 of the group elements `[g]` with `g` a unitary similitude (`gᴴ g` a scalar finite idele of ℚ) whose
 component at `w₁` is trivial. Here the component is taken via `dualComponent w₁`, the inverse
 transpose of the `w₁`-component in `GL_a(E_{w₁})`. -/
-lemma New.Variety.prod_map_tauHecke_mem_spanOn {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma Existence.Variety.prod_map_tauHecke_mem_spanOn {E : Type} [Field E] [NumberField E] [IsCMField E]
     {a d₀ : ℕ} [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {w₁ : SplitFinPlace E} (hw₁ : 𝔑 ∈ w₁.val.asIdeal)
     (L : List (SafePlace 𝔑 × ℕ)) :
     (L.map tauHecke).prod.val ∈ spanOn ℂ (GU E (Fin a) ⊓ (dualComponent w₁).ker).carrier := by
@@ -113,10 +118,11 @@ lemma New.Variety.prod_map_tauHecke_mem_spanOn {E : Type} [Field E] [NumberField
     rw [uniformizerNorm, ← map_pow, ← map_inv, ← map_pow, ← map_inv]
     exact evalAt_centralScalar_of_ne h_below_ne _
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- A word `L` in the Hecke operators `tauHecke` at safe places acts on a common eigenvector `φ`
 of the operators `heckeSum`, with eigenvalues `θ`, by the product of the eigenvalues of its
 letters. -/
-lemma New.Variety.asAlgebraHom_prod_map_tauHecke_apply {E : Type} [Field E] [NumberField E]
+lemma Existence.Variety.asAlgebraHom_prod_map_tauHecke_apply {E : Type} [Field E] [NumberField E]
     [IsCMField E] {a d₀ : ℕ} [HasQuadSubfield d₀ E] {W : Type} [AddCommGroup W] [Module ℂ W]
     {𝔑 : 𝓞 E} {π : Representation ℂ (GL (Fin a) (𝔸f E)) W} {φ : W} {θ : SafePlace 𝔑 → ℕ → ℂ}
     (h_eig : ∀ (w : SafePlace 𝔑) (j : ℕ), π.asAlgebraHom (heckeSum (Fin a) ℂ w.val j) φ = θ w j • φ)
@@ -128,6 +134,7 @@ lemma New.Variety.asAlgebraHom_prod_map_tauHecke_apply {E : Type} [Field E] [Num
     have h_head : π.asAlgebraHom (tauHecke s).val φ = ↿θ s • φ := h_eig s.1 s.2
     simp [ih, h_head, smul_smul, mul_comm, -SubmonoidClass.coe_list_prod]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The local terms of a regular element `y`, summed over the marked eigenvalue. Let `q` be the
 Schur polynomial of `l` at `Φ v₀`, and `(-X 0) ^ m` (for `a` odd, the `m`-th power of the product of
 the roots) at the conjugate of `Φ v₀` and at the `Φ v` with `v ≠ v₀`. Let `μ k` be the numbered
@@ -137,7 +144,7 @@ taken as `r X` if the eigenline of `r` lies in the Lie algebra and as `r` otherw
 the marked root, at its conjugate all but one, at the other `Φ v` all, at their conjugates none.
 Then the sum is the product over `σ` of the values of `q σ` at the eigenvalues of `σ y`, times
 `∑ k, X ^ l k` shifted by a fixed power of `X`. -/
-lemma New.Variety.sum_basis_comp_mul_prod_rootCoeffEval_eq {E : Type} [Field E] [CMBase E] {a : ℕ}
+lemma Existence.Variety.sum_basis_comp_mul_prod_rootCoeffEval_eq {E : Type} [Field E] [CMBase E] {a : ℕ}
     [NeZero a] (ha : Odd a) {q : (E →+* ℂ) → MvPolynomial (Fin a) ℤ} {l : Fin a → ℕ} {m : ℕ}
     (hq : q (Φ v₀) = genericSchur l) (hq_conj : q (star (Φ v₀)) = (-MvPolynomial.X 0) ^ m)
     (hq_other : ∀ v : InfinitePlace E, v ≠ v₀ → q (Φ v) = (-MvPolynomial.X 0) ^ m)
@@ -202,13 +209,14 @@ lemma New.Variety.sum_basis_comp_mul_prod_rootCoeffEval_eq {E : Type} [Field E] 
         simp only [h_sum_marked, h_const, pow_add, ← mul_sum, map_mul]
         ring
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Comparison of trace formulas, for `a` odd and `𝔑` neat. Let the trace of `ξ y⁻¹` at regular `y`
 be the product of the values of `q σ` at the eigenvalues of `σ y` (`q` as in
 `sum_basis_comp_mul_prod_rootCoeffEval_eq`), and let `f` be regular of cuspidal type `χ` at `w₀`. If
-`f` is null (`New.Variety.IsNullHecke`) in the weight `l j + m (a - 1 + a (n - 1))`, `n` the number
+`f` is null (`Existence.Variety.IsNullHecke`) in the weight `l j + m (a - 1 + a (n - 1))`, `n` the number
 of infinite places of `E`, then `f` has trace zero on the definite forms with coefficients in
 `ξ`. -/
-lemma New.Variety.trace_definiteForm_rep_eq_zero_of_isNullHecke {E : Type} [Field E] [CMBase E]
+lemma Existence.Variety.trace_definiteForm_rep_eq_zero_of_isNullHecke {E : Type} [Field E] [CMBase E]
     {a : ℕ} [NeZero a] (ha : Odd a) {W : Type} [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
     {ξ : Representation ℂ (GL (Fin a) E) W} {q : (E →+* ℂ) → MvPolynomial (Fin a) ℤ}
     {l : Fin a → ℕ} {m : ℕ}
@@ -280,9 +288,10 @@ lemma New.Variety.trace_definiteForm_rep_eq_zero_of_isNullHecke {E : Type} [Fiel
   exact map_prod_rootCoeffEval_eq_zero h_degree algebraicIndependent_embedding_two_mul h_card L
     h_sum
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- `φ` is a definite form of level `𝔑` with coefficients in `ξ`, a test vector, and an
 eigenvector of the Hecke operators at the safe places with eigenvalues `θ`. -/
-structure New.Variety.IsTestEigenform {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+structure Existence.Variety.IsTestEigenform {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] {W : Type} [AddCommGroup W] [Module ℂ W] (𝔑 : 𝓞 E)
     (ξ : Representation ℂ (GL (Fin a) E) W) (φ : GL (Fin a) (𝔸f E) → W)
     (θ : SafePlace 𝔑 → ℕ → ℂ) : Prop where
@@ -297,15 +306,16 @@ structure New.Variety.IsTestEigenform {E : Type} [Field E] [CMBase E] {a d₀ : 
     (rightRegular ℂ (GL (Fin a) (𝔸f E)) W).asAlgebraHom (heckeSum (Fin a) ℂ w.val j) φ =
       θ w j • φ
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `a` be odd and `𝔑` neat. Suppose the trace of `ξ y⁻¹` at regular `y` is the product over `σ`
 of the values of `q σ` at the eigenvalues of `σ y`, where `q` is the Schur polynomial of `l` at
 `Φ v₀` and `(-X 0) ^ m` at the other `Φ v` and at the conjugate of `Φ v₀`. Let `θ` be the Hecke
 eigenvalues at the safe places of a test eigenform of level `𝔑` with coefficients in `ξ`. Then `θ`
-occurs (`New.Variety.OccursInWeight`, with parameter `∑ σ, deg (q σ) + 1`) in the weight
+occurs (`Existence.Variety.OccursInWeight`, with parameter `∑ σ, deg (q σ) + 1`) in the weight
 `l j + m (a - 1 + a (n - 1))` for every `j`, where `n` is the number of infinite places of `E`:
 every combination `p` of `tauHecke` words with `p θ = 1` has a Hecke multiple `b p` that is not null
 in that weight. -/
-lemma New.Variety.occursInWeight_of_isTestEigenform {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+lemma Existence.Variety.occursInWeight_of_isTestEigenform {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] [NeZero a] (ha : Odd a) {W : Type} [AddCommGroup W] [Module ℂ W]
     [Module.Finite ℂ W] {ξ : Representation ℂ (GL (Fin a) E) W}
     {q : (E →+* ℂ) → MvPolynomial (Fin a) ℤ} {l : Fin a → ℕ} {m : ℕ}
@@ -356,10 +366,11 @@ lemma New.Variety.occursInWeight_of_isTestEigenform {E : Type} [Field E] [CMBase
     rw [map_pow, hk, LinearMap.zero_apply]
   exact (hb k).left (congrArg Subtype.val h_kill)
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Inverting nonzero numbers `r i` and reversing their order in a generalized Vandermonde
 determinant amounts to replacing the exponents `w j` by `a - 1 - w j.rev`, up to the factor
 `(∏ r) ^ (1 - a)`. -/
-lemma New.Variety.det_inv_rev_zpow {a : ℕ} {r : Fin a → ℂ} (h_ne : ∀ i : Fin a, r i ≠ 0)
+lemma Existence.Variety.det_inv_rev_zpow {a : ℕ} {r : Fin a → ℂ} (h_ne : ∀ i : Fin a, r i ≠ 0)
     (w : Fin a → ℤ) :
     (of fun i j : Fin a ↦ (r i.rev)⁻¹ ^ w j).det =
       univ.prod r ^ (1 - a : ℤ) * (of fun i j : Fin a ↦ r i ^ (a - 1 - w j.rev)).det := by
@@ -367,9 +378,10 @@ lemma New.Variety.det_inv_rev_zpow {a : ℕ} {r : Fin a → ℂ} (h_ne : ∀ i :
     (of fun i j : Fin a ↦ r i ^ ((1 - a : ℤ) + (a - 1 - w j.rev)))]
   simp [← add_sub_assoc, submatrix]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The bialternant formula with integer exponents: if `l = m + k`, then the Schur polynomial of `l`
 at nonzero numbers `r i`, times the Vandermonde determinant, is `(∏ r) ^ m * det (r i ^ k j)`. -/
-lemma New.Variety.rootCoeffEval_genericSchur_mul_det_zpow {a : ℕ} {r : Fin a → ℂ}
+lemma Existence.Variety.rootCoeffEval_genericSchur_mul_det_zpow {a : ℕ} {r : Fin a → ℂ}
     (h_ne : ∀ i : Fin a, r i ≠ 0)
     {l : Fin a → ℕ} {m : ℕ} {k : Fin a → ℤ} (hl : ∀ j : Fin a, (l j : ℤ) = m + k j) :
     rootCoeffEval (univ.val.map r) (genericSchur l) * (of fun i j : Fin a ↦ r i ^ (j : ℤ)).det =
@@ -382,13 +394,14 @@ lemma New.Variety.rootCoeffEval_genericSchur_mul_det_zpow {a : ℕ} {r : Fin a �
   rw [← h_vandermonde, rootCoeffEval_genericSchur_mul_det, h_exponents, det_zpow_add h_ne,
     zpow_natCast]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- Weyl's character formula for a twist of `weylRep κ.1 κ.2`, for `a` odd. At the places `v` with
 `p v` the regular element `y` enters through `Φ v y⁻¹`, at the others through the transpose of
 its conjugate. The character, times the `m`-th power of the norm of `det y`, is the product of the
 values of `q σ` at the eigenvalues of `σ y`. Above each place one `q σ` gives `det ^ m`; the other
 is a Schur polynomial whose exponents come from those, `u v`, of Weyl's formula. -/
-lemma New.Variety.mul_trace_weylRep_eq_prod_rootCoeffEval {E : Type} [Field E] [CMType E] {a : ℕ}
+lemma Existence.Variety.mul_trace_weylRep_eq_prod_rootCoeffEval {E : Type} [Field E] [CMType E] {a : ℕ}
     [NeZero a]
     (ha : Odd a) (κ : Weight E) (p : InfinitePlace E → Prop) {u : InfinitePlace E → Fin a → ℤ}
     (hu : ∀ (v : InfinitePlace E) (j : Fin a),
@@ -460,10 +473,11 @@ lemma New.Variety.mul_trace_weylRep_eq_prod_rootCoeffEval {E : Type} [Field E] [
       map_pow, map_neg, rootCoeffEval_X_zero_of_odd ha, neg_neg, prod_mul_distrib]
     linear_combination -univ.prod (r (Φ v)) ^ m * h_bialternant
 
-/-- In the representation `weylRep κ.1 κ.2` of weight `κ` (`New.weylRep`), a family whose component
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
+/-- In the representation `weylRep κ.1 κ.2` of weight `κ` (`SchurModule.weylRep`), a family whose component
 at `v` is the scalar `t ^ ε v` acts by a power of `t`: the exponent is the sum of the `ε v` times
 the degree of the weight at `v`. -/
-lemma New.Variety.weylRep_of_scalar {E : Type} [Field E] [NumberField E] {a : ℕ} (κ : Weight E)
+lemma Existence.Variety.weylRep_of_scalar {E : Type} [Field E] [NumberField E] {a : ℕ} (κ : Weight E)
     {t : ℂ} (ht : t ≠ 0) {ε : InfinitePlace E → ℤ} {g : InfinitePlace E → GL (Fin a) ℂ}
     (hg : ∀ v : InfinitePlace E, (g v).val = t ^ ε v • 1) :
     weylRep κ.1 κ.2 g =
@@ -473,26 +487,30 @@ lemma New.Variety.weylRep_of_scalar {E : Type} [Field E] [NumberField E] {a : �
   simp [weylRep, hg, schur_smul, Units.smul_def, smul_smul, ← zpow_natCast, ← _root_.zpow_mul,
     ← DiscreteSeries.zpow_sum_of_ne_zero ht, ← zpow_add₀ ht, mul_add, sum_add_distrib, mul_assoc]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- The complex embeddings of `QuadField d₀` are `s₀` and its conjugate. -/
-lemma New.Variety.pair_star_eq_univ {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s₀ : QuadField d₀ →+* ℂ) :
+lemma Existence.Variety.pair_star_eq_univ {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s₀ : QuadField d₀ →+* ℂ) :
     ({star s₀, s₀} : Finset (QuadField d₀ →+* ℂ)) = univ := by
   exact eq_univ_of_card _ (by simp [Embeddings.card, finrank_eq_two])
 
-private lemma New.Variety.eq_star_or_eq {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s s₀ : QuadField d₀ →+* ℂ) :
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
+private lemma Existence.Variety.eq_star_or_eq {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s s₀ : QuadField d₀ →+* ℂ) :
     s = star s₀ ∨ s = s₀ := by
   classical
   simpa [← pair_star_eq_univ s₀] using mem_univ s
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Exactly one of `s` and its conjugate is `s₀`. -/
-lemma New.Variety.conjugate_eq_iff_ne {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s s₀ : QuadField d₀ →+* ℂ) :
+lemma Existence.Variety.conjugate_eq_iff_ne {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s s₀ : QuadField d₀ →+* ℂ) :
     ComplexEmbedding.conjugate s = s₀ ↔ s ≠ s₀ := by
   change star s = s₀ ↔ s ≠ s₀
   rcases eq_star_or_eq s s₀ with rfl | rfl <;> simp
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- An embedding of `E` restricts to `s₀` or to its conjugate. -/
-lemma New.Variety.apply_eq_ite_comp_eq {E : Type} [Field E] {d₀ : ℕ} [Fact (d₀ % 4 = 3)]
+lemma Existence.Variety.apply_eq_ite_comp_eq {E : Type} [Field E] {d₀ : ℕ} [Fact (d₀ % 4 = 3)]
     (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ) (σ : E →+* ℂ) (x : QuadField d₀) :
     σ (i x) = if σ.comp i = s₀ then s₀ x else star s₀ x := by
   have h_ne : star s₀ ≠ s₀ := by simp
@@ -501,31 +519,35 @@ lemma New.Variety.apply_eq_ite_comp_eq {E : Type} [Field E] {d₀ : ℕ} [Fact (
   · simp [h_star, h_ne]
   · simp [h_self]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- An extension to `GL (Fin a) E` of the embedding of the unitary group at the infinite places:
 `z` goes to `Φ v z` if `p v` holds, and to the inverse transpose of its conjugate if not. -/
-noncomputable def New.Variety.extendedEmbedding {E : Type} [Field E] [CMType E] {a : ℕ}
+noncomputable def Existence.Variety.extendedEmbedding {E : Type} [Field E] [CMType E] {a : ℕ}
     (p : InfinitePlace E → Prop) : GL (Fin a) E →* InfinitePlace E → GL (Fin a) ℂ :=
   MonoidHom.mk' (fun z v ↦ if p v then z.map (Φ v) else transposeGL (z⁻¹.map (star (Φ v))))
     (by simp +contextual [funext_iff, apply_ite, Units.ext_iff])
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The matrices of weight `κ` along `extendedEmbedding p`, twisted by the `-m`-th power of the
 norm of the determinant. -/
-noncomputable def New.Variety.twistedWeylMatrix {E : Type} [Field E] [CMType E] {a : ℕ}
+noncomputable def Existence.Variety.twistedWeylMatrix {E : Type} [Field E] [CMType E] {a : ℕ}
     (κ : Weight E) (p : InfinitePlace E → Prop) (m : ℕ) :
     GL (Fin a) E →* Matrix (WeylIndex (Fin a) κ.1) (WeylIndex (Fin a) κ.1) ℂ where
   toFun z := (∏ σ : E →+* ℂ, σ z⁻¹.val.det) ^ m • weylRep κ.1 κ.2 (extendedEmbedding p z)
   map_one' := by simp
   map_mul' := by simp [prod_mul_distrib, smul_smul, mul_pow]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The representation given by the matrices `twistedWeylMatrix κ p m`. -/
-noncomputable def New.Variety.twistedWeylRep {E : Type} [Field E] [CMType E] {a : ℕ}
+noncomputable def Existence.Variety.twistedWeylRep {E : Type} [Field E] [CMType E] {a : ℕ}
     (κ : Weight E) (p : InfinitePlace E → Prop) (m : ℕ) :
     Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ) :=
   toLinAlgEquiv'.toMonoidHom.comp (twistedWeylMatrix κ p m)
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- For unitary `y`, `twistedWeylRep κ p m y` is the action of `ȳ` in weight `κ`. -/
-lemma New.Variety.weightRep_entryConj_eq_twistedWeylRep {E : Type} [Field E] [CMType E] {a : ℕ}
+lemma Existence.Variety.weightRep_entryConj_eq_twistedWeylRep {E : Type} [Field E] [CMType E] {a : ℕ}
     (κ : Weight E) (p : InfinitePlace E → Prop) (m : ℕ) (y : U (1 : Matrix (Fin a) (Fin a) E)) :
     (stdSpace E (Fin a)).weightRep κ.1 κ.2 (entryConj y) = twistedWeylRep κ p m y.val := by
   -- The determinant has norm one, and both branches of the embedding at `v` are `Φ v y`; on the
@@ -542,13 +564,14 @@ lemma New.Variety.weightRep_entryConj_eq_twistedWeylRep {E : Type} [Field E] [CM
   refine LinearMap.ext fun w ↦ (stdSpace_weightRep_apply (entryConj y) w).trans ?_
   simp [twistedWeylRep, twistedWeylMatrix, prod_embeddings_eq_prod_pairs, h_norm, h_embedding]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `E` be a CM field with chosen embeddings `Φ v`, let `i : ℚ(i√d₀) →+* E`, and let `s₀` be a
 complex embedding of ℚ(i√d₀). Let `p v` mean that `Φ v` extends `s₀`, and consider the
 representation `twistedWeylRep κ p m` of `GL_a(E)` given by the matrices `twistedWeylMatrix κ p m`
 for the weight `κ`. Then there is one integer `A` such that, for every `x` in `(QuadField d₀)ˣ`, the
 scalar matrix `i(x̄)` acts by `s̄₀ x ^ (-A) * s₀ x ^ (-μ)`, where `μ` is `m * a` times the number of
 infinite places of `E`. -/
-lemma New.Variety.exists_twistedWeylRep_scalar {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
+lemma Existence.Variety.exists_twistedWeylRep_scalar {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
     [Fact (d₀ % 4 = 3)] (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ) (κ : Weight E) (m : ℕ) :
     ∃ A : ℤ, ∀ x : (QuadField d₀)ˣ,
       twistedWeylRep κ (fun v : InfinitePlace E ↦ (Φ v).comp i = s₀) m
@@ -587,12 +610,13 @@ lemma New.Variety.exists_twistedWeylRep_scalar {E : Type} [Field E] [CMType E] {
     OneHom.coe_mk, p, h_weight, h_twist, smul_smul, h_exponent]
   simp
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `i` embed the imaginary quadratic field `QuadField d₀` in `E`, and let `s₀` be a complex
 embedding of `QuadField d₀`. The representation `ξ` extends the weight `κ` to `GL (Fin a) E`. The
 centre acts through the exponents `A`, with `A s₀ = μ`. The eigenvalues of the test eigenforms with
 coefficients in `ξ` occur in the weights `z + μ`, for `z` a jump of `κ` at an embedding over `s₀`
-(`New.Variety.OccursInWeight` with the parameter `N + 1`). -/
-structure New.Variety.IsCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
+(`Existence.Variety.OccursInWeight` with the parameter `N + 1`). -/
+structure Existence.Variety.IsCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ) (κ : Weight E)
     (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)
     (A : (QuadField d₀ →+* ℂ) → ℤ) : Prop where
@@ -616,12 +640,13 @@ structure New.Variety.IsCoefficientSystem {E : Type} [Field E] [CMType E] {a d�
     {θ : SafePlace 𝔑 → ℕ → ℂ} (h_form : IsTestEigenform 𝔑 ξ φ θ) :
     OccursInWeight a (N + 1) θ (z + μ).toNat
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- The trace of `twistedWeylRep κ p m` at `y⁻¹` is the left side of
 `mul_trace_weylRep_eq_prod_rootCoeffEval`: the `m`-th power of the norm of `det y` times the trace
 of `weylRep κ.1 κ.2` at the family that is `Φ v y⁻¹` where `p v` holds and the transpose of the
 conjugate of `y` elsewhere. -/
-private lemma New.Variety.trace_twistedWeylRep_inv {E : Type} [Field E] [CMType E] {a : ℕ}
+private lemma Existence.Variety.trace_twistedWeylRep_inv {E : Type} [Field E] [CMType E] {a : ℕ}
     (κ : Weight E) (p : InfinitePlace E → Prop) (m : ℕ) (y : GL (Fin a) E) :
     (twistedWeylRep κ p m y⁻¹).trace ℂ (WeylIndex (Fin a) κ.1 → ℂ) =
       (∏ σ : E →+* ℂ, σ y.val.det) ^ m *
@@ -631,16 +656,17 @@ private lemma New.Variety.trace_twistedWeylRep_inv {E : Type} [Field E] [CMType 
     if p v then y⁻¹.map (Φ v) else transposeGL (y.map (star (Φ v))))).trace ℂ _ = _
   rw [trace_toLin'_eq, trace_smul, smul_eq_mul]
 
+open AutomorphicForm.Variety ClassField.Variety DiscreteSeries.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `a` be odd, `i` an embedding of the imaginary quadratic field `QuadField d₀` in `E` and `s₀`
 a complex embedding of `QuadField d₀`. A weight `κ` extends to a representation `ξ` of
 `GL (Fin a) E` on which the scalars from `(QuadField d₀)ˣ` (through `i`) act through exponents `A`
 with `A s₀ = μ`, and whose test eigenforms occur in the weights `z + μ` for `z` a jump of `κ` at an
-embedding over `s₀`, for some `N` (`New.Variety.IsCoefficientSystem`). The proof compares traces
+embedding over `s₀`, for some `N` (`Existence.Variety.IsCoefficientSystem`). The proof compares traces
 directly and does not pass through automorphic representations of `GL_n`.
 
 In the literature the same occurrence follows from the description, due to Labesse and to
 Moeglin–Waldspurger, of automorphic representations of unitary groups via `GL_n`. -/
-lemma New.Variety.exists_isCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
+lemma Existence.Variety.exists_isCoefficientSystem {E : Type} [Field E] [CMType E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] (ha : Odd a) (i : QuadField d₀ →+* E) (s₀ : QuadField d₀ →+* ℂ)
     (κ : Weight E) :
     ∃ (ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)) (μ N : ℕ)

@@ -6,40 +6,45 @@ public import GaloisRepresentations.Existence.PadicComparison.ToricTower
 /-!
 # Divided power envelopes, lifts modulo divided powers, and one divided power variable
 
-For a prime `p` (fixed by the class `New.ThePrime p`) and a `p`-torsion-free, `p`-adically
-complete ring `S` (`New.Variety.IsCompleteTorsionFree`), `New.Variety.pdIdeal S` is the ideal of the
+For a prime `p` (fixed by the class `NumberFields.ThePrime p`) and a `p`-torsion-free, `p`-adically
+complete ring `S` (`NumberFields.Variety.IsCompleteTorsionFree`), `Existence.Variety.pdIdeal S` is the ideal of the
 `x` with `n ! ∣ x ^ n` for all `n`. The file proves lifting results along `S → S ⧸ pdIdeal S`. It
 then constructs the divided power envelope of a subset `J` of `T` and proves its universal property.
 Finally it treats one divided power variable `z = t - v`.
 
 ## Main definitions and results
 
-* `New.Variety.IsCompleteTorsionFree.monoidHom_lift_bijective`,
-  `New.Variety.IsCompleteTorsionFree.existsUnique_witt_lift`: multiplicative maps from a perfect
+* `NumberFields.Variety.IsCompleteTorsionFree.monoidHom_lift_bijective`,
+  `NumberFields.Variety.IsCompleteTorsionFree.existsUnique_witt_lift`: multiplicative maps from a perfect
   monoid, and ring maps from a perfect ring via its Witt vectors, lift uniquely from `S ⧸ pdIdeal S`
   to `S`.
-* `New.Variety.IsCompletionBijective.comp_bijective`: maps to a `p`-complete ring extend uniquely
-  along a map that is bijective modulo every power of `p` (`New.Variety.IsCompletionBijective`).
-* `New.Variety.preEnvelope`, `New.Variety.Envelope`: adjoin the `x ^ n / n !`, `x ∈ J`, inside
-  `T ⊗ ℚ`, then complete; `New.Variety.Envelope.existsUnique_lift` is the universal property.
-* `New.Variety.exists_preEnvelope_basis`: if `T` has the `B`-basis `u a * v ^ n`, the uncompleted
+* `Existence.Variety.IsCompletionBijective.comp_bijective`: maps to a `p`-complete ring extend uniquely
+  along a map that is bijective modulo every power of `p` (`Existence.Variety.IsCompletionBijective`).
+* `Existence.Variety.preEnvelope`, `Existence.Variety.Envelope`: adjoin the `x ^ n / n !`, `x ∈ J`, inside
+  `T ⊗ ℚ`, then complete; `Existence.Variety.Envelope.existsUnique_lift` is the universal property.
+* `Existence.Variety.exists_preEnvelope_basis`: if `T` has the `B`-basis `u a * v ^ n`, the uncompleted
   envelope of `z = t - v` has the basis `u a * z ^ n / n !`.
-* `New.Variety.koszulExact_pd_line`: take an endomorphism `γ` that scales the unit `v` by `1 + q`
+* `Existence.Variety.koszulExact_pd_line`: take an endomorphism `γ` that scales the unit `v` by `1 + q`
   with `p ^ 3 ∣ q`. It must also scale each `u a` with `a ≠ 0` by `1 + η` with `p * η ∣ q`, and
   `u 0 = 1`. Then the sequence `0 → B → E → E → 0` given by `γ - 1` is exact after a base change
   that inverts `q`. The proof uses a shift `S` of the basis such that `(γ - 1) S` is `q * v` times
   `1 - p W` for an endomorphism `W`.
 
 Notions from other files:
-* `New.Variety.CrysTest`: the category of `p`-torsion-free, `p`-adically complete `S`-algebras
-  (`New.Variety.IsCompleteTorsionFree`); an object `E` is read as its underlying ring.
-* `New.Variety.KoszulExact`: for a map `i` and an endomorphism `g`, the map `i` is injective, every
+* `Existence.Variety.CrysTest`: the category of `p`-torsion-free, `p`-adically complete `S`-algebras
+  (`NumberFields.Variety.IsCompleteTorsionFree`); an object `E` is read as its underlying ring.
+* `Existence.Variety.KoszulExact`: for a map `i` and an endomorphism `g`, the map `i` is injective, every
   fixed point of `g` lies in the image of `i`, and `z ↦ g z - z` is onto.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.PadicComparison.Crystalline.ComparisonMap` for sources.
 -/
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
+
+namespace NumberFields.Variety.IsCompleteTorsionFree
+end NumberFields.Variety.IsCompleteTorsionFree
 
 @[expose] public section
 
@@ -52,7 +57,8 @@ section DividedPowerEnvelope
 open CategoryTheory CommAlgCat Ideal Quotient Nat Function Algebra TensorProduct Perfection
   WittVector IsScalarTower nonZeroDivisors AlgHom DFunLike
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 variable {p : ℕ} [hp : ThePrime p] {S : Type}
   {T : Type _} [CommRing S] [CommRing T] [Algebra S T] {x : T}
@@ -67,8 +73,9 @@ def frobModPd [Fact ¬IsUnit (p : S)] : S ⧸ pdIdeal S →+* ModP S p :=
   Ideal.Quotient.lift (pdIdeal S) ((frobenius _ p).comp (mk _)) fun _ hx ↦
     (eq_zero_iff_dvd ..).2 ((dvd_factorial Fin.pos' le_rfl).natCast.trans (hx p))
 
+open NumberFields.Variety.IsCompleteTorsionFree in
 /-- In a `p`-torsion-free, `p`-complete ring `S`, `p` has divided powers: `n !` divides `p ^ n`. -/
-lemma IsCompleteTorsionFree.p_mem_pdIdeal (h : IsCompleteTorsionFree S) : ↑p ∈ pdIdeal S := by
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.p_mem_pdIdeal (h : IsCompleteTorsionFree S) : ↑p ∈ pdIdeal S := by
   -- Write `n! = p ^ v * m` with `m` prime to `p`. Then `m` is a unit, since `p` lies in the
   -- Jacobson radical of the `p`-complete ring `S`, and `v ≤ n`.
   intro n
@@ -84,9 +91,10 @@ lemma IsCompleteTorsionFree.p_mem_pdIdeal (h : IsCompleteTorsionFree S) : ↑p �
     grind [factorization_def, hp.out]
   exact h_fact.trans (pow_dvd_pow _ (padicValNat_factorial_le p n))
 
+open NumberFields.Variety.IsCompleteTorsionFree in
 /-- If `S` is `p`-torsion-free and `p`-complete, the quotient map `S → S ⧸ pdIdeal S` is a local
 homomorphism: an element whose class is a unit is a unit. -/
-lemma IsCompleteTorsionFree.isLocalHom_pdQuotientMk (h : IsCompleteTorsionFree S) :
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.isLocalHom_pdQuotientMk (h : IsCompleteTorsionFree S) :
     IsLocalHom (pdQuotientMk S) := by
   -- If `x ∈ pdIdeal S` then `p ∣ p ! ∣ x ^ p`, so `x ^ p` lies in the Jacobson radical, which is a
   -- radical ideal.
@@ -94,10 +102,11 @@ lemma IsCompleteTorsionFree.isLocalHom_pdQuotientMk (h : IsCompleteTorsionFree S
     isRadical_jacobson _ ⟨p, h.complete.le_jacobson_bot _ ?_⟩
   grw [mem_span_singleton, ← hx p, ← dvd_factorial Fin.pos' le_rfl]
 
+open NumberFields.Variety.IsCompleteTorsionFree in
 /-- Let `S` be `p`-torsion-free and `p`-complete, and `M` a commutative monoid on which `x ↦ x ^ p`
 is bijective. Composition with the quotient map `S → S ⧸ pdIdeal S` is a bijection from `M →* S`
 to `M →* S ⧸ pdIdeal S`. -/
-lemma IsCompleteTorsionFree.monoidHom_lift_bijective (h : IsCompleteTorsionFree S) :
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.monoidHom_lift_bijective (h : IsCompleteTorsionFree S) :
     Bijective ((pdQuotientMk S).toMonoidHom.comp : (M →* S) → (M →* S ⧸ pdIdeal S)) := by
   -- Reduction factors as `S → S / p → S / pdIdeal S`; both steps are bijective on maps from `M`.
   have h_complete : IsAdicComplete (span {(p : S)}) S := h.complete
@@ -121,10 +130,11 @@ lemma IsCompleteTorsionFree.monoidHom_lift_bijective (h : IsCompleteTorsionFree 
       right_inv x := MonoidHom.ext fun m ↦ (h_right _).trans (h_root_pow x m) }
   exact ((liftMonoidHom p M S).symm.bijective.of_comp_iff _).mp (modP.trans modDp).bijective
 
+open NumberFields.Variety.IsCompleteTorsionFree in
 /-- Let `S` be `p`-torsion-free and `p`-complete, and `b` a perfect ring with `p = 0`. Each ring
 map `f : b → S ⧸ pdIdeal S` has a unique lift `g : W(b) → S`: the class of `g x` modulo
 `pdIdeal S` is `f` of the zeroth Witt coefficient of `x`, for every Witt vector `x`. -/
-lemma IsCompleteTorsionFree.existsUnique_witt_lift (h : IsCompleteTorsionFree S) {b : Type*}
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.existsUnique_witt_lift (h : IsCompleteTorsionFree S) {b : Type*}
     [CommRing b] [PerfectRing b p] (hp_zero : (p : b) = 0) (f : b →+* S ⧸ pdIdeal S) :
     ∃! g : WittVector p b →+* S, ∀ x : WittVector p b, pdQuotientMk S (g x) = f (x.coeff 0) := by
   have h_complete : IsAdicComplete (span {(p : S)}) S := h.complete
@@ -213,7 +223,7 @@ variable (S) (J : Set T)
 x in J and n ≥ 0. -/
 def preEnvelope : Subalgebra T (T ⊗[ℤ] ℚ) := adjoin T {(x ^ n) ⊗ₜ[ℤ] (n ! : ℚ)⁻¹ | (x ∈ J) (n : ℕ)}
 
-/-- The divided power envelope of T along J: the p-adic completion of `New.Variety.preEnvelope`, as
+/-- The divided power envelope of T along J: the p-adic completion of `Existence.Variety.preEnvelope`, as
 a p-torsion-free p-complete S-algebra. -/
 abbrev Envelope : CrysTest S where
   obj := CommAlgCat.of S (PrincipalCompletion (preEnvelope J) p)
@@ -267,7 +277,7 @@ lemma Envelope.existsUnique_lift {B : CrysTest S} (h : T →ₐ[S] B.obj)
     simpa using! hG'_t
 
 /-- For a subset J of the S-algebra T and x in J, the image of x in the envelope E of T along J
-lies in the ideal 𝔡(E) = `New.Variety.pdIdeal` E: n! divides its n-th power for every n. -/
+lies in the ideal 𝔡(E) = `Existence.Variety.pdIdeal` E: n! divides its n-th power for every n. -/
 lemma Envelope.algebraMap_mem_pdIdeal (hx : x ∈ J) :
     algebraMap T (Envelope S J) x ∈ pdIdeal (Envelope S J) := by
   -- Already in `preEnvelope J` the factorial `n!` divides `x ^ n`: the quotient is a generator.
@@ -276,7 +286,7 @@ lemma Envelope.algebraMap_mem_pdIdeal (hx : x ∈ J) :
   ext
   simp [natCast_def', factorial_ne_zero]
 
-end New.Variety
+end Existence.Variety
 
 end DividedPowerEnvelope
 
@@ -286,14 +296,15 @@ section DividedPowerLine
 
 open Module Submodule Nat Polynomial Function Set Algebra LinearMap TensorProduct algebraMap
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 variable {p : ℕ} [ThePrime p] {A : Type} [CommRing A] (B : CrysTest A)
   {T I : Type*} [CommRing T] [Algebra B T]
 
-/-- Let B be a p-torsion-free, p-adically complete A-algebra (`New.Variety.CrysTest`), T a
+/-- Let B be a p-torsion-free, p-adically complete A-algebra (`Existence.Variety.CrysTest`), T a
 B-algebra with a B-basis b indexed by I × ℕ with b(a, n) = u a * v ^ n, and z = t − v with t in B.
-Then the subalgebra `New.Variety.preEnvelope {z}` of T ⊗ ℚ, generated over T by the z ^ n / n!,
+Then the subalgebra `Existence.Variety.preEnvelope {z}` of T ⊗ ℚ, generated over T by the z ^ n / n!,
 contains elements y n with z ^ n = n! * y n, and the u a * y n form a B-basis c of it. -/
 lemma exists_preEnvelope_basis (z : T) (b : Basis (I × ℕ) B T) (u : I → T) {v : T} {t : B}
     (hb : ∀ (a : I) (n : ℕ), b (a, n) = u a * v ^ n) (hz : t - v = z) :
@@ -405,9 +416,10 @@ lemma exists_map_dividedPow_succ (E : CrysTest A) (γ : E →+* E) {x z : E} {y 
   refine ⟨z * k, ?_⟩
   linear_combination hk
 
+open NumberFields.Variety.IsCompleteTorsionFree in
 /-- If the B-algebra E is p-torsion-free and p-adically complete, then 1 − p • W is bijective for
 every B-linear endomorphism W of E. -/
-lemma IsCompleteTorsionFree.bijective_one_sub_smul {E : Type} [CommRing E] [Algebra B E]
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.bijective_one_sub_smul {E : Type} [CommRing E] [Algebra B E]
     (hE : IsCompleteTorsionFree E) (W : End B E) :
     Bijective (1 - (p : B) • W : End B E) := by
   refine ⟨fun x z hxz ↦ ?_, fun x ↦ ?_⟩
@@ -425,7 +437,7 @@ lemma IsCompleteTorsionFree.bijective_one_sub_smul {E : Type} [CommRing E] [Alge
 /-- Let `m : N → M` be a split injection (`κ ∘ m = id`) whose image `γ` fixes pointwise. Suppose
 that `γ S - S` is bijective for an endomorphism `S` and that `m ∘ κ' - V = S ∘ G` for a bijection
 `V`, an endomorphism `G` and a map `κ' : M → N`. Then `m` and `γ` are Koszul-exact
-(`New.Variety.KoszulExact`): `m` is injective, every fixed point of `γ` lies in the image of `m`,
+(`Existence.Variety.KoszulExact`): `m` is injective, every fixed point of `γ` lies in the image of `m`,
 and `γ - 1` is onto. -/
 lemma koszulExact_of_bijective_sub {K M N : Type*} [CommRing K] [AddCommGroup M] [Module K M]
     [AddCommGroup N] [Module K N] {m : N →ₗ[K] M} {κ κ' : M →ₗ[K] N} {γ S G V : End K M}
@@ -450,7 +462,7 @@ inclusion `m : B → E`. Let `κ : E → B` be a `B`-linear left inverse of `m`,
 `B`-linear endomorphisms of `E` with `γ ∘ S - S = q v (1 - p W)` and `m ∘ (q t κ) - q v = S ∘ G`,
 where `v` acts by multiplication. Then after base change to `K` the map `m ⊗ K` is injective, every
 fixed point of `γ ⊗ K` lies in its image, and `z ↦ (γ ⊗ K)(z) - z` is onto
-(`New.Variety.KoszulExact`); `ULift` only moves the modules to universe `1`. -/
+(`Existence.Variety.KoszulExact`); `ULift` only moves the modules to universe `1`. -/
 lemma koszulExact_baseChange_of_sub_comp_eq_smul {K : Type} [CommRing K] [Algebra A K]
     (E : CrysTest A) [Algebra B E] [IsScalarTower A B E] {v : E.obj} {t : B.obj} {q : A}
     (hv_unit : IsUnit v) (hq_unit : IsUnit (algebraMap A K q)) (γ : E →ₐ[B] E)
@@ -581,7 +593,7 @@ lemma koszulExact_pd_line {K : Type} [CommRing K] [Algebra A K] (E : CrysTest A)
       ring
   exact koszulExact_baseChange_of_sub_comp_eq_smul B E hv_unit hq_unit γ hκ_comp hγ_comp hS hG
 
-end New.Variety
+end Existence.Variety
 
 end DividedPowerLine
 

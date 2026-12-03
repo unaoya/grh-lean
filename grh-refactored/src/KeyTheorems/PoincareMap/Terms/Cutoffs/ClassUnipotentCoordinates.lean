@@ -16,15 +16,17 @@ Source: new. Row coordinates of the class unipotent groups of the Poincaré map 
 this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section UnipotentCovolume
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField MeasureTheory Matrix Complex Finset RealPlace Sum ENNReal Function Fintype
 

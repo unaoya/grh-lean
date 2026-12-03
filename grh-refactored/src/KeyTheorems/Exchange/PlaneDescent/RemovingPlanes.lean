@@ -24,11 +24,11 @@ any number of planes there is a space with an adapted splitting over a given spa
 Notions from other files:
 * `Exchange.StandardExchangeAt`: the equality of the theta integrals on standard row and column
   data with a specified coefficient. The bijection `σ : b ⊕ r ≃ n` orders the rows of the data.
-* `New.Space.Splitting`: a decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ over E: isotropic frames l, k with
+* `UnitaryGroups.Space.Splitting`: a decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ over E: isotropic frames l, k with
   l*Jk = 1, an isometry i from V₀ orthogonal to both, and rk V = rk V₀ + 2p.
 * `Exchange.realSlice A U x`: the slice at `x` of a real vector for `(W', U)` in the mixed model
   of the splitting `A` of `W'` over `W`, a real vector for `(W, U)`; at `x = 0` it is the zero term.
-* `New.stdColDatum χ z`: the standard datum `y ↦ χ⁻¹(det (z y))`, supported on the integral `y` for
+* `Weil.stdColDatum χ z`: the standard datum `y ↦ χ⁻¹(det (z y))`, supported on the integral `y` for
   which this determinant is a unit.
 
 ## Relation to the literature
@@ -39,12 +39,14 @@ Sources for ingredients are listed in Lib.Weil.DualPair.ThetaLiftConvergence.
 See `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-! ## Forms and theta integrals under change of point and sign -/
 

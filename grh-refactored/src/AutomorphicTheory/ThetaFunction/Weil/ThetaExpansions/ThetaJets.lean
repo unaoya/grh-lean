@@ -23,25 +23,25 @@ of a rational vector acts on theta functions as the opposite real translation.
 
 ## Main definitions and results
 
-* `New.Space.jetSeries`: the series of the theta values of `f` along the monomials; for standard `V`
+* `UnitaryGroups.Space.jetSeries`: the series of the theta values of `f` along the monomials; for standard `V`
   and `f` in the finite part it is the Taylor series of the theta function of `f`, scaled by `a`.
-* `New.schurJet`: the matrix of jets of a power series along the entries of the Schur matrix.
-* `New.Space.IsJetConjugate`: the jets of `f'` are the `σ`-conjugates of the jets of `f`, up to a
+* `ThetaFunction.schurJet`: the matrix of jets of a power series along the entries of the Schur matrix.
+* `UnitaryGroups.Space.IsJetConjugate`: the jets of `f'` are the `σ`-conjugates of the jets of `f`, up to a
   permutation of the infinite places.
-* `New.entireTheta_translate_finiteImage`: for standard `V`, `New.Space.entireTheta` turns
+* `ThetaFunction.entireTheta_translate_finiteImage`: for standard `V`, `UnitaryGroups.Space.entireTheta` turns
   translation by `finiteImage γ` into the twisted translation by `-realImage γ`.
-* `New.semichar_finiteImage`: the semicharacter at the finite image of a rational vector is the
+* `ThetaFunction.semichar_finiteImage`: the semicharacter at the finite image of a rational vector is the
   inverse of the canonical multiplier at minus its real image.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.Space.θ`, `New.Space.integrated`: The theta functional on the space `New.𝒮 V` of data, and
-  the datum v ⊗ f for v in the Fock space and f in `New.𝒮 V`.
-* `New.WeilData`: supplies the purely imaginary `j` (ȷ) in E, the finite idele `α` and the integer
+* `UnitaryGroups.Space.θ`, `UnitaryGroups.Space.integrated`: The theta functional on the space `Weil.𝒮 V` of data, and
+  the datum v ⊗ f for v in the Fock space and f in `Weil.𝒮 V`.
+* `Weil.WeilData`: supplies the purely imaginary `j` (ȷ) in E, the finite idele `α` and the integer
   `traceOne` (c₀) with c₀ + c̄₀ = 1.
-* `New.Space.entireTheta` sends `f` to `y ↦ f(y) exp(|y|²/2)` on real points; `New.Space.ϱ` is
-  Heisenberg translation; `New.Space.finitePart` is the span of the finite translates of the vacuum.
+* `UnitaryGroups.Space.entireTheta` sends `f` to `y ↦ f(y) exp(|y|²/2)` on real points; `UnitaryGroups.Space.ϱ` is
+  Heisenberg translation; `UnitaryGroups.Space.finitePart` is the span of the finite translates of the vacuum.
 
 ## Relation to the literature
 
@@ -52,6 +52,11 @@ unitary group and the invariant theta functional. See `AutomorphicTheory.Weil.Mi
 See also `AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift` and `AutomorphicTheory.Weil.DualPair.KernelLaws`.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
@@ -60,11 +65,11 @@ noncomputable section
 ## Standard spaces, Taylor series of theta functions and Schur jets
 
 A weight `κ` gives the number `κ τ h` of columns of height `h` at the place `τ`.
-`New.WeylIndexFamily (fun τ ↦ n) κ` indexes the coordinates of weight `κ` in rank `n` at each place.
-`New.schur κ z` is the matrix of `z` in these coordinates. `New.jet R P F` is `P(∂) F` at `0`.
+`SchurModule.WeylIndexFamily (fun τ ↦ n) κ` indexes the coordinates of weight `κ` in rank `n` at each place.
+`SchurModule.schur κ z` is the matrix of `z` in these coordinates. `FormalSeries.jet R P F` is `P(∂) F` at `0`.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open NumberField MvPolynomial Nat Finsupp Finset Fock
 
@@ -78,22 +83,24 @@ instance : ((stdSpace E n).hom (stdSpace E n')).IsStd where
     ext1
     simp [Space.hom]
 
+open UnitaryGroups.Space in
 /-- The series in which the coefficient of `z ^ α` is `a ^ |α| / α!` times the theta functional of
 `v ⊗ f`, where `v` is the Fock vector of the monomial `z ^ α`. If all signs of `V` are `+1` and `f`
 lies in the finite part, it is the Taylor series at `0` of `z ↦ V.entireTheta f (a • z)`; this is
-proved on each line through `0` in `New.Space.taylor_line_eq_subst_jetSeries`. -/
+proved on each line through `0` in `UnitaryGroups.Space.taylor_line_eq_subst_jetSeries`. -/
 @[simps! -isSimp apply]
-def Space.jetSeries (a : ℂ) : 𝒮 V →ₗ[ℂ] MvPowerSeries (InfinitePlace E × n) ℂ :=
+def _root_.UnitaryGroups.Space.jetSeries (a : ℂ) : 𝒮 V →ₗ[ℂ] MvPowerSeries (InfinitePlace E × n) ℂ :=
   LinearMap.pi fun α ↦
     (a ^ α.degree / α.prod fun _ k ↦ (k ! : ℂ)) •
       (V.θ ∘L V.integrated (polyVector (realSigns E s) (monomial α 1))).toLinearMap
 
+open UnitaryGroups.Space in
 /-- `V.jetSeries a f` is the power series in variables indexed by `InfinitePlace E × n` whose
 `z ^ α` coefficient is `a ^ |α| / α!` times `V.θ (V.integrated v f)`, with `v` the Fock vector of
 `z ^ α`. Its jet `P(∂) (V.jetSeries a f)` at `0` is `V.θ` of `v ⊗ f` (`V.integrated v f`), where `v`
 is the Fock vector of the polynomial `z ↦ P(a z)`. -/
 @[simp]
-lemma Space.jet_jetSeries_eq_theta (f : 𝒮 V) (P : MvPolynomial (InfinitePlace E × n) ℂ) (a : ℂ) :
+lemma _root_.UnitaryGroups.Space.jet_jetSeries_eq_theta (f : 𝒮 V) (P : MvPolynomial (InfinitePlace E × n) ℂ) (a : ℂ) :
     jet ℂ P (V.jetSeries a f) =
       V.θ
         (V.integrated (polyVector (realSigns E s) (aeval (fun i : InfinitePlace E × n ↦ a • X i) P))
@@ -121,11 +128,14 @@ def schurJet {Φ R : Type} [Fintype Φ] [DecidableEq Φ] [CommRing R] (κ : Φ �
   (LinearMap.mapMatrixLinear R ∘ₗ (jet R).flip).flip
     (schur κ fun τ : Φ ↦ Matrix.of fun (b : n') (c : n) ↦ X (τ, b, c))
 
-end New
+end ThetaFunction
 
 /-! ## Conjugate jets and the constant term -/
 
-namespace New.Space
+namespace ThetaFunction
+end ThetaFunction
+namespace UnitaryGroups.Space
+open ThetaFunction
 
 variable {E : Type} [Field E] [CMType E] [WeilData E]
   {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E n s}
@@ -145,7 +155,9 @@ lemma constantCoeff_jetSeries (t : ℂ) (f : 𝒮 V) :
   simp [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, jetSeries_apply,
     MvPowerSeries.coeff_apply]
 
-end New.Space
+end UnitaryGroups.Space
+namespace ThetaFunction
+end ThetaFunction
 
 /-!
 ## Rational vectors, translation of theta functions and the finite semicharacter
@@ -154,7 +166,7 @@ The laws for the translation and for the semicharacter follow from the invarianc
 cocycles under rational points.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open NumberField Complex Finset WeilData Space ComplexConjugate stdLattice Heisenberg ThetaTori
   Fock
@@ -287,6 +299,6 @@ lemma semichar_finiteImage {b : (InfinitePlace E × n → ℂ) →L[ℂ] Infinit
   rw [real_part, finite_part]
   exact eq_inv_of_mul_eq_one_right h_product
 
-end New
+end ThetaFunction
 
 end

@@ -6,38 +6,40 @@ public import NumberTheory.ClassField.GaloisCohomology.CartanMap
 /-!
 # The inequality of local Tate duality for orthogonal groups of cocycles
 
-Throughout, `k` is a local field with absolute Galois group `Γ` (`New.IsLocalGalois`) and `l` is a
+Throughout, `k` is a local field with absolute Galois group `Γ` (`NumberFields.IsLocalGalois`) and `l` is a
 prime. The inequality of local duality is proved as a count of cocycles, for a finite discrete
 module `M` and its dual `Hom(M, Ωˣ)`.
 
-* `New.card_mul_card_le_of_le_pairingAnnihilator`: for `M` killed by a power of `l`, orthogonal
+* `ClassField.card_mul_card_le_of_le_pairingAnnihilator`: for `M` killed by a power of `l`, orthogonal
   groups of cocycles in `Hom(M, Ωˣ)` and `M` have `#X · #W ≤ #M ^ (2 + d)`, where `O` is the
   valuation ring of `k` and `#(O / l) = l ^ d`, if `Γ` acts by elements of `l`-power order.
-* `New.DiscreteModule.HoldsCorestrictions.pairingAnnihilator_le`: annihilators descend from an open
+* `ClassField.DiscreteModule.HoldsCorestrictions.pairingAnnihilator_le`: annihilators descend from an open
   subgroup whose index is invertible on the module.
-* `New.DiscreteModule.local_duality_card_dvd`: for an open subgroup `U` of index prime to `#M`, a
+* `ClassField.DiscreteModule.local_duality_card_dvd`: for an open subgroup `U` of index prime to `#M`, a
   largest orthogonal pair of cocycle groups over `U` bounds `#L^⊥ · #L` for cocycle groups `L` over
   `Γ`.
 
-`New.Z1` is the group of continuous cocycles (not classes), `New.unitsModule` is `Ωˣ` written
+`ClassField.Z1` is the group of continuous cocycles (not classes), `ClassField.unitsModule` is `Ωˣ` written
 additively, `unitsRep` is the action of `Γ` on this `Ωˣ` (so `H2 unitsRep` is `H²(Γ, Ωˣ)`),
-`New.DiscreteModule.evalCup` is the cup product `Z¹(Hom(M, Ωˣ)) × Z¹(M) → H²(Ωˣ)`, and
-`New.pairingAnnihilator b L` is the annihilator of `L` in the right-hand group of the pairing `b`.
+`ClassField.DiscreteModule.evalCup` is the cup product `Z¹(Hom(M, Ωˣ)) × Z¹(M) → H²(Ωˣ)`, and
+`ClassField.pairingAnnihilator b L` is the annihilator of `L` in the right-hand group of the pairing `b`.
 
 Notions from other files:
-* `New.DiscreteModule`: A discrete Γ-module over R: an R-module with the discrete topology and a
+* `ClassField.DiscreteModule`: A discrete Γ-module over R: an R-module with the discrete topology and a
   continuous R-linear action of the topological group Γ.
-* `New.DiscreteModule.cartierDual`: For finite M, the discrete Γ-module Hom(M, Ω^×) of additive maps
-  to `New.unitsModule`, with (gf)(m) = g f(g⁻¹m).
+* `ClassField.DiscreteModule.cartierDual`: For finite M, the discrete Γ-module Hom(M, Ω^×) of additive maps
+  to `ClassField.unitsModule`, with (gf)(m) = g f(g⁻¹m).
 
 ## Relation to the literature
 
 Known; see `Lib.ClassField.LocalDuality.CrystallineDuality` for sources.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open DiscreteUnits Cohomology DFunLike DiscreteModule QZChar NeZero QZ Ideal AddSubgroup
   IsLocalGalois Nat Function
@@ -47,6 +49,7 @@ variable {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field k] [Field Ω] 
   {l r : ℕ} [Fact l.Prime] {R S : Type} [CommRing R] [CommRing S]
   {M : DiscreteModule R Γ} {N : DiscreteModule S Γ}
 
+open NumberFields.Cohomology in
 /-- Over a local field `k`, a continuous character `χ : Γ → ℚ/ℤ` whose cyclic class `δχ ∪ w` in
 `H²(Γ, Ωˣ)` vanishes for every `w` in `kˣ` is zero. -/
 lemma Cohomology.char_eq_zero_of_cyclicClass_eq_zero {χ : QZChar Γ}
@@ -318,7 +321,7 @@ lemma card_mul_card_le_of_orthogonal {d : ℕ} (Q : Subgroup Γ)
 /-- A divisibility form of local duality. Let `M` be finite and `U` an open subgroup of index prime
 to `#M`. Let `X'`, `W'` be groups of cocycles of `U` in `Hom(M, Ωˣ)` and `M` that are orthogonal
 under the cup product, with `#X' · #W'` largest among such pairs, and let `X`, `W` contain the
-coboundaries and corestrictions of `X'`, `W'` (`New.DiscreteModule.HoldsCorestrictions`). Then
+coboundaries and corestrictions of `X'`, `W'` (`ClassField.DiscreteModule.HoldsCorestrictions`). Then
 `#L^⊥ · #L` divides `#W · #X` for every group `L` of cocycles of `Γ` in `Hom(M, Ωˣ)`, where `L^⊥`
 is the annihilator of `L` among the cocycles in `M`. -/
 lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
@@ -338,7 +341,7 @@ lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
   obtain ⟨i, index_inv⟩ : ∃ i : ℤ, ∀ m : M, i • U.index • m = m :=
     ⟨_, (nsmulCoprime h_coprime).left_inv⟩
   -- `classOfInvariant` identifies `ℚ/ℤ` with `H²(Γ, Ωˣ)`.
-  let e : QZ ≃+ New.H2 unitsRep := AddEquiv.ofBijective _ J.classOfInvariant_bijective
+  let e : QZ ≃+ ClassField.H2 unitsRep := AddEquiv.ofBijective _ J.classOfInvariant_bijective
   have := (of_finite U).isLocalGalois.finite_Z1
   -- The orthogonality of `X'` and `W'`, read from the side of `X'`.
   have h_orth' : X' ≤ pairingAnnihilator (M.restrictTo U).evalCup.flip W' := fun x hx w hw ↦
@@ -374,4 +377,4 @@ lemma DiscreteModule.local_duality_card_dvd [Finite M] {U : OpenSubgroup Γ}
       (card_pairingAnnihilator_mul_card _ e X).symm
     _ ∣ Nat.card W * Nat.card X := mul_dvd_mul_right (card_dvd_of_le ann_X) _
 
-end New
+end ClassField

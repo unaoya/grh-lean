@@ -15,12 +15,14 @@ Source: new. Weighted bounds for partial correlations on the floors of the Poinc
 shown for this proof.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors.PlaceData
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory Measure ProbabilityTheory FloorGroups Set
 
@@ -229,7 +231,7 @@ end PoincareMap.Floors.PlaceData
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ENNReal Fintype FloorGroups ComplexConjugate InnerProductSpace
   PlaceData Finset Function RCLike Place

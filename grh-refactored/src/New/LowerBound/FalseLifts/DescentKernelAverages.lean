@@ -8,6 +8,8 @@ public import New.LowerBound.FalseLifts.DescentPointActions
 Theta pairings with residue data, their equivariance, and the hyperplane sums on the form space.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -20,7 +22,10 @@ namespace New
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-namespace DescentPair
+end New
+namespace ThetaLift.DescentPair
+open New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E r n : Type} [Field E] [CMType E] [DecidableEq n] [Fintype n]
   [Fintype r] [DecidableEq r] {O : DescentPair E r n}
@@ -263,7 +268,9 @@ def HyperplaneSumsAnnihilate (O : DescentPair E r n) [DecidableEq O.ChosenIndex]
       (piTensorElem fun j : O.ChosenIndex ↦ hyperplaneSum (O.tamePart (O.chosenPlace j)) (l j)) y =
         0
 
-end DescentPair
+end ThetaLift.DescentPair
+namespace New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 end New
 

@@ -10,15 +10,15 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 # Types of frames with a similitude, and the permutation of orbits that changes signs
 
 Let E be a CM field with CM type Φ and y ∈ GL_n(E). If the characteristic polynomial of y is
-separable, its roots under an embedding into ℂ are numbered by `New.Variety.numberedRoots`.
-`New.Variety.MarkedTriple` K Z is the set of triples (xK, y, μ), x ∈ GL_n(𝔸_f), y ∈ GL_n(E) and
+separable, its roots under an embedding into ℂ are numbered by `AutomorphicForm.Variety.numberedRoots`.
+`NumberFields.Variety.MarkedTriple` K Z is the set of triples (xK, y, μ), x ∈ GL_n(𝔸_f), y ∈ GL_n(E) and
 μ ∈ Z; z ∈ GL_n(E) acts on it by (xK, y, μ) ↦ (zxK, zyz⁻¹, μ).
 
-* `New.Variety.IsEllipticSimilitude`: y has irreducible characteristic polynomial and is a
+* `AutomorphicForm.Variety.IsEllipticSimilitude`: y has irreducible characteristic polynomial and is a
   similitude of a form β with multiplier ν, all of whose eigenvalues r satisfy r r̄ = ν.
-* `New.Variety.HasSignType`: y is an elliptic similitude of a form β whose Gram matrix in the finite
+* `AutomorphicForm.Variety.HasSignType`: y is an elliptic similitude of a form β whose Gram matrix in the finite
   frame x satisfies a given condition, with signs ε on the eigenvectors of y at each infinite place.
-* `New.Variety.exists_hasSignType_mul_iff`: for signs η of product 1, moving the frame by a suitable
+* `AutomorphicForm.Variety.exists_hasSignType_mul_iff`: for signs η of product 1, moving the frame by a suitable
   finite adelic matrix U changes the signs by η, and these moves permute the orbits of marked
   triples.
 
@@ -31,17 +31,20 @@ Notions from other files:
 Known; see `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TraceComparison` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 open Equiv NumberField Matrix Polynomial ComplexOrder Algebra InfinitePlace MulAction AdjoinRoot
   Finset RingHom Lagrange IsAlgClosed Function
 
-namespace New.Variety
+namespace AutomorphicForm.Variety
+open ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable {E n Z : Type} [Field E] [Fintype n] [DecidableEq n] {y : GL n E}
 
 /-- For y in GL_n(E) with separable characteristic polynomial P and an embedding t of E into ℂ,
-the numbering `New.Variety.numberedRoots` lists the complex roots of t(P), each once. -/
+the numbering `AutomorphicForm.Variety.numberedRoots` lists the complex roots of t(P), each once. -/
 lemma roots_eq_map_numberedRoots (h_sep : y.val.charpoly.Separable) (t : E →+* ℂ) :
     (y.val.charpoly.map t).roots = (univ : Finset n).val.map (numberedRoots t y.val.charpoly) := by
   -- A separable polynomial of degree `card n` has `card n` distinct complex roots, so they can be
@@ -79,9 +82,9 @@ structure IsEllipticSimilitude (ν : ℚ) (y : GL n E) (β : Matrix n n E) : Pro
 
 /-- The pair (y, x) has type ε for the multiplier ν and the condition F if there is a matrix β over
 E such that (a) y is an elliptic similitude of β with multiplier ν
-(`New.Variety.IsEllipticSimilitude`); (b) F holds for the Gram matrix xᴴβx over the finite adeles;
+(`AutomorphicForm.Variety.IsEllipticSimilitude`); (b) F holds for the Gram matrix xᴴβx over the finite adeles;
 (c) at each infinite place w, βp_w(y) is positive definite, p_w the polynomial interpolating the
-signs ε_w at the roots numbered by `New.Variety.numberedRoots`. -/
+signs ε_w at the roots numbered by `AutomorphicForm.Variety.numberedRoots`. -/
 def HasSignType (ε : InfinitePlace E → n → ℤˣ) (ν : ℚ) (y : GL n E) (F : Set (Matrix n n (𝔸f E)))
     (x : GL n (𝔸f E)) : Prop :=
   ∃ β : Matrix n n E,
@@ -95,7 +98,7 @@ def HasSignType (ε : InfinitePlace E → n → ℤˣ) (ν : ℚ) (y : GL n E) (
 irreducible, `ν ≠ 0`, `yᴴβy = νβ`, and under each embedding of the CM type every root `r` satisfies
 `r r̄ = ν`. Let `w` be an infinite place and `σ` a permutation of the index set. Write `g` and `B`
 for the images of `y` and `β` under the embedding of the CM type at `w`. Write `x_i` for the root
-numbered `σ(i)` by `New.Variety.numberedRoots`. There are an invertible `k` and numbers `d_i` with
+numbered `σ(i)` by `AutomorphicForm.Variety.numberedRoots`. There are an invertible `k` and numbers `d_i` with
 three properties. (a) `kᴴBk = diag(d)`. (b) For every polynomial `q`, `B·q(g)` is positive definite
 iff all `d_i q(x_i) > 0`. (c) For signs `t` with all `d_i t_i > 0`, some invertible `k` has
 `kᴴBk = diag(t)` and `k⁻¹gk = diag(x)`. -/
@@ -192,7 +195,7 @@ lemma posDef_mul_interpolate_iff {ν : ℚ} {β : Matrix n n E} (h : IsEllipticS
   simpa [r, -interpolate_apply, eval_interpolate_univ_node] using forall_congr' h_scalar
 
 /-- Let y be an elliptic similitude of a form with multiplier ν
-(`New.Variety.IsEllipticSimilitude`). Then every complex root r of the characteristic polynomial
+(`AutomorphicForm.Variety.IsEllipticSimilitude`). Then every complex root r of the characteristic polynomial
 satisfies r r̄ = ν, under every embedding of E into ℂ. -/
 lemma IsEllipticSimilitude.root_mul_star {ν : ℚ} {β : Matrix n n E}
     (h : IsEllipticSimilitude ν y β) (σ : E →+* ℂ) (r : ℂ)
@@ -333,7 +336,7 @@ lemma gram_aeval_eq_map_mul_aeval {ν : ℚ} {β : Matrix n n E}
 /-- For signs `η` of total product one and a polynomial `P` over `E` there is a polynomial `υ` over
 the finite adeles of `E` such that, for every `y` with characteristic polynomial `P`, the matrix
 `υ(y)` is a unit `U`, and for all `ν`, `ε`, `F` and `x` the pair `(y, x)` has type `εη`
-(`New.Variety.HasSignType`: an elliptic similitude with multiplier `ν` of some form whose Gram
+(`AutomorphicForm.Variety.HasSignType`: an elliptic similitude with multiplier `ν` of some form whose Gram
 matrix in the frame lies in `F` and whose signs at infinity are given) iff `(y, U x)` has type
 `ε`. -/
 lemma exists_aeval_hasSignType_mul_iff (P : E[X]) {η : InfinitePlace E → n → ℤˣ}
@@ -375,7 +378,7 @@ lemma exists_aeval_hasSignType_mul_iff (P : E[X]) {η : InfinitePlace E → n �
 1 for each μ. A marked triple (q, y, μ) is a coset q ∈ GL_n(𝔸_f)/`K`, y ∈ GL_n(E) and a mark μ;
 GL_n(E) acts by left translation on q and by conjugation on y. There is a permutation e of the
 orbits such that for every y ∈ GL_n(E) and mark μ some U ∈ GL_n(𝔸_f) satisfies: (a) for all ν, ε, F
-and x, the pair (y, x) has type εη_μ iff (y, Ux) has type ε (`New.Variety.HasSignType`: for some β,
+and x, the pair (y, x) has type εη_μ iff (y, Ux) has type ε (`AutomorphicForm.Variety.HasSignType`: for some β,
 y is an elliptic similitude of β with multiplier ν, F holds for xᴴβx, and signs ε hold at infinity);
 (b) U commutes with the image of every z ∈ GL_n(E) that commutes with y; (c) e sends the orbit of
 (q, y, μ) to the orbit of (Uq, y, μ). -/
@@ -413,4 +416,4 @@ lemma exists_hasSignType_mul_iff (η : Z → InfinitePlace E → n → ℤˣ)
   -- commutation is `h_conj` for a `z` with `z * y * z⁻¹ = y`
   simpa [← h_comm.eq, Commute] using h_conj z y μ
 
-end New.Variety
+end AutomorphicForm.Variety

@@ -11,6 +11,8 @@ change of the two definite points, the kernel of a coordinate transforms by the 
 action on the Weyl vector.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -23,10 +25,10 @@ section LineLeftSide
 
 open Matrix MvPolynomial New Rows Finset
 
-/-- The determinant product `New.Rows.stackedDetProd` of the matrices `New.Data.constantRows` for the rational matrix `Y` has its columns renamed. `f` renames the
+/-- The determinant product `SchurModule.Rows.stackedDetProd` of the matrices `New.Data.constantRows` for the rational matrix `Y` has its columns renamed. `f` renames the
 positive indices of W_j, the space of the `j`-th lift with indices `D.RowIndex`. `g` renames the
 indices `AddedIndex j` of W^add. The result equals the sum over `l` of the products of two factors:
-the letter polynomial (`New.letterPoly`) of the `l`-th unit vector in the letters of sign `1`,
+the letter polynomial (`AutomorphicForm.letterPoly`) of the `l`-th unit vector in the letters of sign `1`,
 renamed by `f`, and the `l`-th coordinate `New.Data.stackedDetProdCoords`, renamed by `g`. -/
 lemma New.Data.renameRowsCols_stackedDetProd_eq_sum {P : Parameters} {D : Data P}
     (j : D.LiftIndex) (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) {n : Type*} (f : D.RowIndex → n) (g : AddedIndex j → n) :

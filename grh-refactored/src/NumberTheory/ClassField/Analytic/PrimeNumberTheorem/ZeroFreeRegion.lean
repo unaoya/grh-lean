@@ -23,10 +23,12 @@ the 3-4-1 inequality gives directly. Source: Montgomery and Vaughan, Multiplicat
 2007, ch. 11.
 -/
 
+open ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Complex Real Filter Topology Metric
-namespace New
+namespace ClassField
 
 variable {N : ℕ} [NeZero N]
 
@@ -206,4 +208,4 @@ theorem eventually_norm_logDeriv_entireL_le (χ : DirichletCharacter ℂ N) :
     inv_tendsto.eventually (eventually_le_norm_regularL χ)] with l hl hN h_near s
   exact norm_logDeriv_entireL_le χ hl (by linarith [add_one_le_exp l]) fun _ ↦ h_near
 
-end New
+end ClassField

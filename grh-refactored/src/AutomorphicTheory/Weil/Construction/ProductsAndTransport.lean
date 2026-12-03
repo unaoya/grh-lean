@@ -7,31 +7,31 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.BlockEmbedd
 /-!
 # Products of data along a splitting of coordinates, and changes of coordinates
 
-This file forms the product f₁ ⊠ f₂ = `New.Space.boxProd` of data along a splitting of the
+This file forms the product f₁ ⊠ f₂ = `UnitaryGroups.Space.boxProd` of data along a splitting of the
 coordinates that is compatible with the signs. It uses the block diagonal embedding
-`New.G.blockEmb` of the two unitary groups. It shows that the product is compatible with the
+`UnitaryGroups.G.blockEmb` of the two unitary groups. It shows that the product is compatible with the
 Heisenberg operators, the vacua, the inner products, the insertion of real Fock vectors and the
 Weil representation of block diagonal elements. It defines the changes of coordinates
-`New.CoordChange` that keep the vacuum, and the transport `New.CoordChange.map` of data along them.
+`Weil.CoordChange` that keep the vacuum, and the transport `Weil.CoordChange.map` of data along them.
 It shows that the transport preserves norms and respects the Heisenberg operators, the vacuum,
 the insertion of a real vector, and the Weil representation up to a scalar.
 
 ## Main definitions and results
 
-* `New.Space.rho_boxProd`, `New.Space.boxProd_vacElem`,
-  `New.Space.omega_boxProd`, `New.Space.boxProd_integrated`: the product respects the Heisenberg
+* `UnitaryGroups.Space.rho_boxProd`, `UnitaryGroups.Space.boxProd_vacElem`,
+  `UnitaryGroups.Space.omega_boxProd`, `UnitaryGroups.Space.boxProd_integrated`: the product respects the Heisenberg
   operators, the vacua, the Weil representation of block diagonal elements and
   the insertion of real Fock vectors.
-* `New.CoordChange.map_rho`, `New.CoordChange.map_vacElem`, `New.CoordChange.map_omega`,
-  `New.CoordChange.map_integrated`: transport respects the Heisenberg operators, the vacuum, the
+* `Weil.CoordChange.map_rho`, `Weil.CoordChange.map_vacElem`, `Weil.CoordChange.map_omega`,
+  `Weil.CoordChange.map_integrated`: transport respects the Heisenberg operators, the vacuum, the
   Weil representation (up to a scalar) and the insertion of a real vector.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.Space.vacElem`: The vacuum: the function e (Gaussian times twisted lattice indicator) as an
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.Space.vacElem`: The vacuum: the function e (Gaussian times twisted lattice indicator) as an
   element of 𝒮(V).
 
 ## Relation to the literature
@@ -39,11 +39,13 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.Construction.VacuumProjections` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-!
 ## Products of data along a splitting of the coordinates
@@ -51,13 +53,13 @@ namespace New
 The coordinates split by a bijection e : n₁ ⊕ n₂ ≃ n under which the signs `s` become `s₁` followed
 by `s₂`.
 
-* `New.G.blockEmb`: the block diagonal embedding of the two unitary groups; it is a closed embedding
-  and, for the definite spaces `New.stdSpace`, detects rational points.
-* `New.Space.boxProd`: the bounded bilinear product f₁ ⊠ f₂ of data, the product of the underlying
+* `UnitaryGroups.G.blockEmb`: the block diagonal embedding of the two unitary groups; it is a closed embedding
+  and, for the definite spaces `UnitaryGroups.stdSpace`, detects rational points.
+* `UnitaryGroups.Space.boxProd`: the bounded bilinear product f₁ ⊠ f₂ of data, the product of the underlying
   functions. It respects the Heisenberg operators, the vacua, the inner products, the insertion of
   real Fock vectors and the Weil representation of block diagonal elements. A renaming of the
   coordinates is the case of an empty second summand.
-* `New.weilMultiplier_fromBlocks`: the multiplier `New.weilMultiplier` of the Weil representation is
+* `Weil.weilMultiplier_fromBlocks`: the multiplier `Weil.weilMultiplier` of the Weil representation is
   multiplicative on block diagonal elements.
 
 Throughout, the hypothesis `hs : s ∘ e = s₁ ⊕ᵥ s₂` says that e carries the signs s to s₁ followed by
@@ -93,12 +95,13 @@ lemma realSigns_comp_split :
           (Equiv.prodCongr (Equiv.refl (InfinitePlace E)) e) =
       realSigns E s₁ ⊕ᵥ realSigns E s₂ := by simp_all [funext_iff]
 
-namespace Space
+section  -- declarations of `UnitaryGroups.Space`
+open UnitaryGroups.Space
 
 /-- For a sign-compatible splitting of the coordinates, the bounded bilinear map 𝒮(V₁) × 𝒮(V₂) →
 𝒮(V), c₁ ⊠ c₂ = ∬ c₁(y₁)c₂(y₂) ϱ(y₁,0)ϱ(0,y₂)vac dy₁dy₂, where ϱ(y)c(x) = β(y,x)c(x−y). It is the
-product of the underlying functions, see `New.Space.boxProd_val`. -/
-def boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
+product of the underlying functions, see `UnitaryGroups.Space.boxProd_val`. -/
+def _root_.UnitaryGroups.Space.boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
   tmul
     { -- Join two vectors into one on `n₁ ⊕ n₂`, then relabel the coordinates along `e`.
       equiv :=
@@ -124,7 +127,7 @@ def boxProd : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V :=
 
 /-- On the underlying integrable functions, (f₁ ⊠ f₂)(x) = f₁(x₁) f₂(x₂), where x₁ and x₂ are the
 two parts of the vector x. -/
-lemma boxProd_val (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) (x : n → 𝔸 E) :
+lemma _root_.UnitaryGroups.Space.boxProd_val (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) (x : n → 𝔸 E) :
     (boxProd (V := V) hs f₁ f₂).val x = f₁.val (x ∘ e ∘ inl) * f₂.val (x ∘ e ∘ inr) :=
   tmul_apply _ f₁ f₂ x
 
@@ -132,13 +135,13 @@ lemma boxProd_val (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) (x : n → 𝔸 E) :
 signs (`hs`), and let f₁ ⊠ f₂ be the box product 𝒮(V₁) × 𝒮(V₂) → 𝒮(V). For an adelic vector x, the
 Heisenberg operator satisfies ϱ(x)(f₁ ⊠ f₂) = ϱ(x₁)f₁ ⊠ ϱ(x₂)f₂, where x₁ = x ∘ e ∘ inl and x₂ = x ∘
 e ∘ inr are the two parts of x. -/
-lemma rho_boxProd (x : n → 𝔸 E) (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
+lemma _root_.UnitaryGroups.Space.rho_boxProd (x : n → 𝔸 E) (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
     V.ϱ x (boxProd hs f₁ f₂) = boxProd hs (V₁.ϱ (x ∘ e ∘ inl) f₁) (V₂.ϱ (x ∘ e ∘ inr) f₂) :=
   heisenbergOp_tmul _ f₁ f₂ x
 
 /-- When the coordinates and signs of V split into those of V₁ and V₂, ϱ(y₁)f₁ ⊠ ϱ(y₂)f₂ = ϱ(y)(f₁ ⊠
 f₂), where y is the vector with parts y₁ and y₂. -/
-lemma boxProd_rho (y₁ : n₁ → 𝔸 E) (y₂ : n₂ → 𝔸 E) (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
+lemma _root_.UnitaryGroups.Space.boxProd_rho (y₁ : n₁ → 𝔸 E) (y₂ : n₂ → 𝔸 E) (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
     boxProd hs (V₁.ϱ y₁ f₁) (V₂.ϱ y₂ f₂) = V.ϱ ((y₁ ⊕ᵥ y₂) ∘ e.symm) (boxProd hs f₁ f₂) := by
   simp [rho_boxProd, comp_def]
 
@@ -147,14 +150,14 @@ lemma boxProd_rho (y₁ : n₁ → 𝔸 E) (y₂ : n₂ → 𝔸 E) (f₁ : 𝒮
 functions. It sends the pair of vacua of `V₁` and `V₂` (each a Gaussian times a twisted lattice
 indicator) to the vacuum `V.vacElem` of `V`. -/
 @[simp]
-lemma boxProd_vacElem : boxProd hs V₁.vacElem V₂.vacElem = V.vacElem := tmul_vacElem _
+lemma _root_.UnitaryGroups.Space.boxProd_vacElem : boxProd hs V₁.vacElem V₂.vacElem = V.vacElem := tmul_vacElem _
 
 /-- The product respects the insertion of real vectors:
-(v₁ ⊗ f₁) ⊠ (v₂ ⊗ f₂) = (v₁ ⊠ v₂) ⊗ (f₁ ⊠ f₂). Here v ⊗ f = `New.Space.integrated` v f inserts a
-vector v of the Fock space of the real coordinates, and v₁ ⊠ v₂ = `New.Fock.realBoxProd` is the
+(v₁ ⊗ f₁) ⊠ (v₂ ⊗ f₂) = (v₁ ⊠ v₂) ⊗ (f₁ ⊠ f₂). Here v ⊗ f = `UnitaryGroups.Space.integrated` v f inserts a
+vector v of the Fock space of the real coordinates, and v₁ ⊠ v₂ = `Weil.Fock.realBoxProd` is the
 product of Fock vectors along the splitting of the real coordinates given by
 `realSigns_comp_split`. -/
-lemma boxProd_integrated (v₁ : IsVacuum.Model (realHeisenberg (realSigns E s₁)))
+lemma _root_.UnitaryGroups.Space.boxProd_integrated (v₁ : IsVacuum.Model (realHeisenberg (realSigns E s₁)))
     (v₂ : IsVacuum.Model (realHeisenberg (realSigns E s₂))) (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
     boxProd hs (V₁.integrated v₁ f₁) (V₂.integrated v₂ f₂) =
       V.integrated (realBoxProd (realSigns_comp_split hs) v₁ v₂) (boxProd hs f₁ f₂) := by
@@ -177,8 +180,8 @@ variable {g : G E s} {g₁ : G E s₁} {g₂ : G E s₂}
 /-- If the matrix of g is block diagonal with blocks g₁, g₂ along a sign-compatible splitting e of
 the coordinates (`h_blocks`: relabelling rows and columns of `g.adeleMatrix` by `e` gives
 `fromBlocks g₁.adeleMatrix 0 0 g₂.adeleMatrix`), then Δ(g) = Δ(g₁)Δ(g₂) for Δ =
-`New.weilMultiplier`. -/
-lemma _root_.New.weilMultiplier_fromBlocks
+`Weil.weilMultiplier`. -/
+lemma _root_.Weil.weilMultiplier_fromBlocks
     (h_blocks : g.adeleMatrix.submatrix e e = fromBlocks g₁.adeleMatrix 0 0 g₂.adeleMatrix) :
     weilMultiplier g = weilMultiplier g₁ * weilMultiplier g₂ := by
   -- The real factors: a principal minor of a block diagonal matrix is the product of two minors.
@@ -199,10 +202,10 @@ lemma _root_.New.weilMultiplier_fromBlocks
   simp only [weilMultiplier, h_real, h_fin, Finset.prod_mul_distrib, mul_mul_mul_comm]
 
 /-- If the matrix of g is block diagonal with blocks g₁, g₂ for a sign-compatible splitting of
-the coordinates (`h_blocks`, as in `New.weilMultiplier_fromBlocks`), then
+the coordinates (`h_blocks`, as in `Weil.weilMultiplier_fromBlocks`), then
 ω(g)(f₁ ⊠ f₂) = ω(g₁)f₁ ⊠ ω(g₂)f₂. When `n₂` is empty, e is a renaming of the coordinates, and this
 is the rule that a renaming carries ω(g₁) to ω of the renamed element g. -/
-lemma omega_boxProd
+lemma _root_.UnitaryGroups.Space.omega_boxProd
     (h_blocks : g.adeleMatrix.submatrix e e = fromBlocks g₁.adeleMatrix 0 0 g₂.adeleMatrix)
     (f₁ : 𝒮 V₁) (f₂ : 𝒮 V₂) :
     V.ω g (boxProd hs f₁ f₂) = boxProd hs (V₁.ω g₁ f₁) (V₂.ω g₂ f₂) := by
@@ -216,20 +219,20 @@ lemma omega_boxProd
   simp only [zero_mulVec, add_zero, zero_add, elim_comp_inl, elim_comp_inr]
   rfl
 
-end Space
+end
 
 end DataProduct
 
 /-!
 ## Changes of coordinates that keep the vacuum
 
-A change of coordinates `New.CoordChange` is a map φ = A × B of adelic vectors whose finite part B
+A change of coordinates `Weil.CoordChange` is a map φ = A × B of adelic vectors whose finite part B
 keeps the standard lattice and turns x*x into −x*x, that keeps the vacuum and keeps the bicharacter
 β up to an isometric ring endomorphism σ of ℂ (in the uses, the identity or conjugation). The
 examples negate a space or move it to the other side of a dual pair. A plain renaming of the
-coordinates keeps x*x; it is covered by `New.Space.boxProd`.
+coordinates keeps x*x; it is covered by `UnitaryGroups.Space.boxProd`.
 
-* `New.CoordChange.map`, `New.CoordChange.realMap`: the σ-semilinear transport of data and of real
+* `Weil.CoordChange.map`, `Weil.CoordChange.realMap`: the σ-semilinear transport of data and of real
   Fock vectors.
 -/
 
@@ -292,7 +295,7 @@ lemma beta_phi :
     apply_adelicSum, beta_realEquiv, selfDualAddChar_finEquiv]
 
 omit [RingHomIsometric σ] in
-/-- A change of coordinates keeps the vacuum function: e(φx) = e(x) for e = `New.vacuumFn`. -/
+/-- A change of coordinates keeps the vacuum function: e(φx) = e(x) for e = `CyclotomicTower.vacuumFn`. -/
 lemma vacuumFn_apply : ∀ x : n → 𝔸 E, vacuumFn (D.φ x) = vacuumFn x := by
   -- `D.finEquiv` keeps the lattice and changes the sign of `x*x`, so it conjugates the finite
   -- vacuum, which is real.
@@ -342,7 +345,7 @@ lemma map_vacElem : D.map V₁.vacElem = V.vacElem :=
 
 /-- Let φ be a vacuum-preserving change of coordinates with twist σ. If φ(gx) = g₁φ(x) for all x and
 σ(Δ(g₁)) = c·Δ(g), then (ω(g₁)f)^φ = c·ω(g)(f^φ) for all f in 𝒮(V₁), where f^φ = `D.map f` and
-Δ = `New.weilMultiplier`. -/
+Δ = `Weil.weilMultiplier`. -/
 lemma map_omega {g : G E s} {g₁ : G E s₁}
     (h_phi_mulVec : ∀ x : n → 𝔸 E, D.φ (g.adeleMatrix *ᵥ x) = g₁.adeleMatrix *ᵥ D.φ x)
     {c : ℂ} (hc : σ (weilMultiplier g₁) = c * weilMultiplier g) (f : 𝒮 V₁) :
@@ -395,6 +398,6 @@ def starCoordEquiv {ι κ R : Type*} [Ring R] [TopologicalSpace R] [ContinuousMu
 
 end CoordChange
 
-end New
+end Weil
 
 end

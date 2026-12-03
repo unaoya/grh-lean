@@ -13,48 +13,48 @@ public import Representations.UnitaryGroups.ClassField.Local.AdelesAtPlaces
 /-!
 # Laws of the Weil action of a pair: translations, real points, levels, rational maps
 
-Let `S`, `T` be hermitian spaces (`New.Space`). A pair `p = (g, h)` of adelic points of their
-unitary groups acts on `Hom(S, T)` by `x ↦ h x g⁻¹` (`New.G.onHom`). It acts on the Weil
-representation of `Hom(S, T)` by `New.pairWeil S T a b p`, the Weil operator times
-`New.pairChar a b p = a (det h) / b (det g)`. The file proves that this action preserves the inner
+Let `S`, `T` be hermitian spaces (`UnitaryGroups.Space`). A pair `p = (g, h)` of adelic points of their
+unitary groups acts on `Hom(S, T)` by `x ↦ h x g⁻¹` (`UnitaryGroups.G.onHom`). It acts on the Weil
+representation of `Hom(S, T)` by `Weil.pairWeil S T a b p`, the Weil operator times
+`Weil.pairChar a b p = a (det h) / b (det g)`. The file proves that this action preserves the inner
 product. It also describes the action of the real points `(x, y)` of the two unitary groups of signs
 `s`, `s'` on the Fock space. It then writes maps, the Heisenberg cocycle and the Heisenberg
 operators of `Hom(V, V')` in rational coordinates and defines theta lifts.
 
 ## Main definitions and results
 
-* `New.pairWeil_of_mem_Gamma`: rational points (`New.Space.Γ`) act by `f ↦ f (h⁻¹ · g)`.
-* `New.pairTheta_mul`, `New.continuous_pairTheta`: the theta kernel `New.pairTheta` satisfies
+* `Weil.pairWeil_of_mem_Gamma`: rational points (`UnitaryGroups.Space.Γ`) act by `f ↦ f (h⁻¹ · g)`.
+* `Weil.pairTheta_mul`, `Weil.continuous_pairTheta`: the theta kernel `Weil.pairTheta` satisfies
   `pairTheta S T a b f (p * q) = pairTheta S T a b (pairWeil S T a b q f) p`, and it is continuous.
-* `New.realPairWeil γ γ'`: the representation on the Fock space `New.PairFock E s s'` of
+* `Weil.realPairWeil γ γ'`: the representation on the Fock space `Weil.PairFock E s s'` of
   `Hom(S, T)`. It is the oscillator operator of `z ↦ y z x⁻¹` times `det y ^ γ * det x ^ (-γ')` at
   each place.
-* `New.pairWeil_integrated`, `New.pairWeil_integrated_all`: on `New.Space.integrated _ v f`, the
-  vector `f` with its real vacuum replaced by `v`, real points act on `v` by `New.realPairWeil` and
+* `Weil.pairWeil_integrated`, `Weil.pairWeil_integrated_all`: on `UnitaryGroups.Space.integrated _ v f`, the
+  vector `f` with its real vacuum replaced by `v`, real points act on `v` by `Weil.realPairWeil` and
   finite points act on `f`.
-* `New.pairWeilSourceLevel` and `New.pairWeilTargetLevel` give open subgroups of the two finite
-  adelic unitary groups whose product fixes the finite datum under `New.pairWeil`.
-* `New.Space.IsThetaLift`: a family of maps between spaces of forms computes the theta integrals
+* `Weil.pairWeilSourceLevel` and `Weil.pairWeilTargetLevel` give open subgroups of the two finite
+  adelic unitary groups whose product fixes the finite datum under `Weil.pairWeil`.
+* `UnitaryGroups.Space.IsThetaLift`: a family of maps between spaces of forms computes the theta integrals
   between standard positive spaces.
 
 Notions from other files:
-* `New.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
+* `UnitaryGroups.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
   identity matrix at the finite places.
-* `New.GInf E s`: the real points, one complex unitary group `U(diag s)` for each infinite place;
-  `New.homSigns s s'` is the sign vector `(i, j) ↦ s' i * s j` of `Hom(S, T)`, and `New.realSigns`
+* `UnitaryGroups.GInf E s`: the real points, one complex unitary group `U(diag s)` for each infinite place;
+  `Weil.homSigns s s'` is the sign vector `(i, j) ↦ s' i * s j` of `Hom(S, T)`, and `NumberFields.realSigns`
   repeats a sign vector at every infinite place.
-* `New.Fock.realWeil`: The Weil representation of U(ε) on the Fock space `𝓕 ε`; its multiplier
-  `New.Fock.realMultiplier u` is the conjugate of the determinant of the negative block of u.
-* `New.blockDiagAlg ε`: the complex matrices that commute with `diag ε`, that is, the block
-  diagonal matrices for the partition of the indices by sign; `New.principalMinor y p` is the
+* `Weil.Fock.realWeil`: The Weil representation of U(ε) on the Fock space `𝓕 ε`; its multiplier
+  `Weil.Fock.realMultiplier u` is the conjugate of the determinant of the negative block of u.
+* `NumberFields.blockDiagAlg ε`: the complex matrices that commute with `diag ε`, that is, the block
+  diagonal matrices for the partition of the indices by sign; `MatrixAlgebra.principalMinor y p` is the
   determinant of the block of `y` on the indices that satisfy `p`.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
-  equal to diag(s) at the infinite places and 1 at the finite places; `New.Space.Γ` is the group
-  of rational points of its unitary group, inside `New.G`.
-* `New.AutChar E`: the continuous characters of the norm-one adeles `U(1)(𝔸)` that are trivial on
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+  equal to diag(s) at the infinite places and 1 at the finite places; `UnitaryGroups.Space.Γ` is the group
+  of rational points of its unitary group, inside `UnitaryGroups.G`.
+* `ClassField.AutChar E`: the continuous characters of the norm-one adeles `U(1)(𝔸)` that are trivial on
   rational points; `a`, `b` are such characters.
-* `New.Space.hom`: The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column);
-  `New.matrixToVec` reads a matrix as a vector on these pairs.
+* `UnitaryGroups.Space.hom`: The space `Hom(S, T)` of `n' × n` matrices, indexed by pairs (row, column);
+  `MatrixAlgebra.matrixToVec` reads a matrix as a vector on these pairs.
 
 ## Relation to the literature
 
@@ -62,17 +62,26 @@ Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence`, `AutomorphicT
 `AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift` and `AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.G
+end UnitaryGroups.G
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace ClassField.AutChar
+end ClassField.AutChar
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-!
 ## Basic laws, translation law and continuity of theta kernels
 
-* `New.G.onHom_mulVec`, `New.G.det_onHom`, `New.G.onHom_mem_Gamma`: matrix, determinant and
-  rationality of `New.G.onHom p`.
+* `UnitaryGroups.G.onHom_mulVec`, `UnitaryGroups.G.det_onHom`, `UnitaryGroups.G.onHom_mem_Gamma`: matrix, determinant and
+  rationality of `UnitaryGroups.G.onHom p`.
 -/
 
 section PairBasic
@@ -138,50 +147,59 @@ section
 variable {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E] (p : G E s × G E s')
   (g : G E s)
 
+open UnitaryGroups.G in
 @[simp]
-lemma G.adeleMatrix_onHom : (onHom p).adeleMatrix = p.2.adeleMatrix ⊗ₖ p.1⁻¹.adeleMatrixᵀ := rfl
+lemma _root_.UnitaryGroups.G.adeleMatrix_onHom : (onHom p).adeleMatrix = p.2.adeleMatrix ⊗ₖ p.1⁻¹.adeleMatrixᵀ := rfl
 
+open UnitaryGroups.G in
 /-- The image of a pair (g, h) in the unitary group of Hom(S,T) acts on an adelic vector x, read
 as an n′ × n matrix, by x ↦ hxg⁻¹. -/
-lemma G.onHom_mulVec (x : n' × n → 𝔸 E) :
+lemma _root_.UnitaryGroups.G.onHom_mulVec (x : n' × n → 𝔸 E) :
     (onHom p).adeleMatrix *ᵥ x =
       matrixToVec (p.2.adeleMatrix * vecToMatrix x * p.1⁻¹.adeleMatrix) := by simp
 
+open UnitaryGroups.G in
 @[fun_prop]
-lemma G.continuous_onHom : Continuous (onHom : G E s × G E s' → G E (homSigns s s')) := by
+lemma _root_.UnitaryGroups.G.continuous_onHom : Continuous (onHom : G E s × G E s' → G E (homSigns s s')) := by
   rw [continuous_iff]
   simp only [adeleMatrix_onHom]
   fun_prop [kroneckerMap]
 
+open UnitaryGroups.G in
 /-- The real components of `onHom p` are `Fock.pairHom`, the finite one is `U.kroneckerHom`. Here
 `p.1.1 w`, `p.2.1 w` are the components of `g` and `h` at the infinite place `w`, and `p.1.2`,
 `p.2.2` their finite components. -/
-lemma G.onHom_eq :
+lemma _root_.UnitaryGroups.G.onHom_eq :
     onHom p = (fun w : NumberField.InfinitePlace E ↦ Fock.pairHom s' s (p.1.1 w, p.2.1 w),
       U.kroneckerHom (one_mul 1) (by simp) (p.1.2, p.2.2)) := rfl
 
+open UnitaryGroups.G in
 /-- The finite component of `onHom (g, h)` is `h_f ⊗ₖ (g_f⁻¹)ᵀ`. -/
-lemma G.onHom_snd :
+lemma _root_.UnitaryGroups.G.onHom_snd :
     ((onHom p).2 : Matrix (n' × n) (n' × n) (𝔸f E)) =
       (p.2.2 : Matrix n' n' (𝔸f E)) ⊗ₖ ((p.1.2⁻¹ : Gf E n) : Matrix n n (𝔸f E))ᵀ := rfl
 
+open UnitaryGroups.G in
 @[simp]
-lemma G.coe_det : g.det.val = g.adeleMatrix.det := rfl
+lemma _root_.UnitaryGroups.G.coe_det : g.det.val = g.adeleMatrix.det := rfl
 
+open UnitaryGroups.G in
 /-- For finite points `g`, `h`, the image of the pair `((1, g), (1, h))` under `onHom` has
 infinite component `1`. -/
-lemma G.onHom_fin (g : Gf E n) (h : Gf E n') :
+lemma _root_.UnitaryGroups.G.onHom_fin (g : Gf E n) (h : Gf E n') :
     let k : G E (homSigns s s') := onHom ((1, g), 1, h)
     k = (1, k.2) := by
   simp [onHom_eq, mk_one_one, ← Pi.one_def]
 
+open UnitaryGroups.G in
 @[fun_prop]
-lemma G.continuous_det : Continuous (det : G E s → unitary (𝔸 E)) :=
+lemma _root_.UnitaryGroups.G.continuous_det : Continuous (det : G E s → unitary (𝔸 E)) :=
   continuous_adeleMatrix.matrix_det.subtype_mk fun g : G E s ↦ (det g).property
 
+open UnitaryGroups.G in
 /-- For (g, h) in the unitary groups of ranks n and n', the determinant of x ↦ hxg⁻¹ on
 Hom(S,T) is (det h)^n (det g)^(−n'). -/
-lemma G.det_onHom : (onHom p).det = p.2.det ^ card n * p.1.det⁻¹ ^ card n' := by
+lemma _root_.UnitaryGroups.G.det_onHom : (onHom p).det = p.2.det ^ card n * p.1.det⁻¹ ^ card n' := by
   ext1
   simp [← map_inv, det_kronecker]
 
@@ -197,17 +215,19 @@ end
 
 end
 
+open UnitaryGroups.Space in
 /-- For a rational n′ × n matrix x, the adelic vector attached to it in the space Hom(S,T) is
 the matrix x_T⁻¹ x x_S, with x_S, x_T the points of S and T. -/
-lemma Space.vecAtPoint_hom (x : Matrix n' n E) :
+lemma _root_.UnitaryGroups.Space.vecAtPoint_hom (x : Matrix n' n E) :
     (S.hom T).vecAtPoint (matrixToVec x) = matrixToVec (T.ratMap S x) :=
   -- the inverse of the point of `Hom(S, T)` is `x_T⁻¹ ⊗ₖ x_Sᵀ`, which acts by `y ↦ x_T⁻¹ y x_S`;
   -- the arguments are left to unification, since written out they make elaboration time out
   kronecker_mulVec_eq_matrixToVec ..
 
+open UnitaryGroups.G in
 /-- If `g` and `h` are rational points of the unitary groups of `S` and `T`, then the point of the
 unitary group of `Hom(S, T)` given by `x ↦ h x g⁻¹` is rational. -/
-lemma G.onHom_mem_Gamma {g : G E s} {h : G E s'} (hg : g ∈ S.Γ) (hh : h ∈ T.Γ) :
+lemma _root_.UnitaryGroups.G.onHom_mem_Gamma {g : G E s} {h : G E s'} (hg : g ∈ S.Γ) (hh : h ∈ T.Γ) :
     onHom (g, h) ∈ (S.hom T).Γ := by
   -- conjugated by the points of `T` and `S`, the matrices of `h` and `g⁻¹` are rational, and the
   -- entries of their Kronecker product are products of their entries
@@ -219,9 +239,10 @@ lemma G.onHom_mem_Gamma {g : G E s} {h : G E s'} (hg : g ∈ S.Γ) (hh : h ∈ T
 @[simp]
 lemma pairChar_apply : pairChar a b p = a.val p.2.det * (b.val p.1.det : ℂ)⁻¹ := mul_comm ..
 
+open ClassField.AutChar in
 /-- A character of `[U(1)]` is trivial on the determinants of rational points. -/
 @[simp]
-lemma AutChar.apply_det_ratEmbed (γ : U S.J) : a.val (S.ratEmbed γ).det = 1 := by
+lemma _root_.ClassField.AutChar.apply_det_ratEmbed (γ : U S.J) : a.val (S.ratEmbed γ).det = 1 := by
   -- `det (x⁻¹ γ x) = det γ` is rational
   have h_det : toAdele ((γ : GL n E) : Matrix n n E).det = ((S.ratEmbed γ).det : 𝔸 E) :=
     (map_det ..).trans (det_units_conj ..).symm
@@ -231,8 +252,8 @@ variable [WeilData E]
 
 /-! ### The Weil action of the pair and the theta kernel -/
 
-/-- For p = (g, h) in G(s) × G(s′), `New.pairWeil S T a b p` is the Weil representation ω of
-`S.hom T` at the element x ↦ hxg⁻¹ (`New.G.onHom p`), multiplied by the scalar
+/-- For p = (g, h) in G(s) × G(s′), `Weil.pairWeil S T a b p` is the Weil representation ω of
+`S.hom T` at the element x ↦ hxg⁻¹ (`UnitaryGroups.G.onHom p`), multiplied by the scalar
 `pairChar a b p` = a(det h) b(det g)⁻¹. -/
 @[local simp]
 lemma pairWeil_apply (f : 𝒮 (S.hom T)) :
@@ -293,9 +314,9 @@ end PairBasic
 Real points `(x, y)` of a pair of unitary groups of signs `s`, `s'` act on the Fock space of
 `Hom(S, T)`.
 
-* `New.realPairWeil_polyVector`: block diagonal points (`New.blockDiagAlg`) act on the vector
-  `New.Fock.polyVector _ P` of a polynomial `P` by a substitution and a character.
-* `New.realPairWeil_vacVector`: they act on the vacuum by that character.
+* `Weil.realPairWeil_polyVector`: block diagonal points (`NumberFields.blockDiagAlg`) act on the vector
+  `Weil.Fock.polyVector _ P` of a polynomial `P` by a substitution and a character.
+* `Weil.realPairWeil_vacVector`: they act on the vacuum by that character.
 -/
 
 section PairReal
@@ -337,7 +358,7 @@ def realPairWeil : GInf E s × GInf E s' →* PairFock E s s' →L[ℂ] PairFock
     simp [mul_zpow, prod_mul_distrib]
     module
 
-/-- The real Weil action `New.realPairWeil γ γ'` is jointly continuous in the real point and the
+/-- The real Weil action `Weil.realPairWeil γ γ'` is jointly continuous in the real point and the
 Fock vector. -/
 @[fun_prop]
 lemma continuous_realPairWeil :
@@ -356,7 +377,7 @@ private lemma principalMinor_eq_det_toSquareBlock {ι : Type} [Fintype ι] [Deci
     principalMinor y (ε · = σ) = (y.toSquareBlock ε σ).det := rfl
 
 /-- Let the isometry `u` of signs `s` be block diagonal for the partition of the indices by sign
-(it lies in `New.blockDiagAlg s`, the matrices that commute with the sign matrix). Then its
+(it lies in `NumberFields.blockDiagAlg s`, the matrices that commute with the sign matrix). Then its
 determinant is the product, over the signs `σ`, of its principal minors on the indices of
 sign `σ`. -/
 lemma det_eq_prod_principalMinor {u : USign s}
@@ -367,6 +388,7 @@ lemma det_eq_prod_principalMinor {u : USign s}
     fun i j h_lt ↦ mem_blockDiagAlg.mp hu i j h_lt.ne'
   simp only [h_tri.det_fintype, principalMinor_eq_det_toSquareBlock]
 
+open Analysis.Fock in
 /-- For a block diagonal isometry `u = diag(γ, z)` of the form with signs `ε` (`z` is the block on
 the negative coordinates), the multiplier of the real Weil representation is `det z⁻¹`. -/
 lemma Fock.realMultiplier_of_mem_blockDiagAlg {ι : Type} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
@@ -383,6 +405,7 @@ lemma Fock.realMultiplier_of_mem_blockDiagAlg {ι : Type} [Fintype ι] [Decidabl
   rw [realMultiplier, ← U.principalMinor_coe_inv]
   exact eq_inv_of_mul_eq_one_left h_mul.symm
 
+open Analysis.Fock in
 /-- A block diagonal isometry is a unitary matrix, so it preserves the Gaussian `realVac`, which
 depends on `y` only through `star y ⬝ᵥ y`. -/
 lemma Fock.realVac_mulVec_of_mem_blockDiagAlg {ι : Type} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
@@ -415,16 +438,18 @@ lemma vacuumFn_mulVec_of_mem_maxCompact {E : Type} [Field E] [CMType E]
   -- The finite vacuum depends only on membership in the lattice.
   rw [stdLattice.finVac, stdLattice.finVac, stdLattice.star_mulVec_dotProduct_mulVec, h_lattice]
 
+open UnitaryGroups.Space in
 /-- The maximal compact subgroup acts on data by substitution: for `k` in it, the coefficient
 `⟨ϱ(x) vac, ω(k) f⟩` is the multiplier of `k` times the coefficient `⟨ϱ(k⁻¹ x) vac, f⟩`. These
 coefficients are the values at `x` and `k⁻¹ x` of the functions underlying `ω(k) f` and `f`. -/
-lemma Space.dataInner_omega_of_mem_maxCompact {E : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.dataInner_omega_of_mem_maxCompact {E : Type} [Field E] [CMType E] [WeilData E]
     (V : Space E n s) {k : G E s} (hk : k ∈ maxCompact E s) (f : 𝒮 V) (x : n → 𝔸 E) :
     V.dataInner (V.ϱ x V.vacElem) (V.ω k f) =
       weilMultiplier k * V.dataInner (V.ϱ (k⁻¹.adeleMatrix *ᵥ x) V.vacElem) f := by
   rw [← V.val_eq_dataInner_rho_vacElem, ← V.val_eq_dataInner_rho_vacElem]
   exact weilRep_apply_of_vacuum_smul adelicAction k f (vacuumFn_mulVec_of_mem_maxCompact hk) x
 
+open Analysis.Fock in
 /-- Let `u = diag(γ, z)` be a block diagonal isometry of the form with signs `ε`, with `γ` on the
 positive and `z` on the negative coordinates. The real Weil representation of `u` acts on the Fock
 vector `polyVector ε P` of a polynomial `P` by `det z⁻¹` times the substitution
@@ -468,7 +493,7 @@ lemma Fock.realWeil_polyVector_of_mem_blockDiagAlg {ι : Type} [Fintype ι] [Dec
     ← realMultiplier_of_mem_blockDiagAlg hu, h_value]
 
 /-- The Kronecker product of matrices that are block diagonal for the signs `s'` and `s` is block
-diagonal for the product signs `New.homSigns s s'`. -/
+diagonal for the product signs `Weil.homSigns s s'`. -/
 private lemma kronecker_mem_blockDiagAlg {A : Matrix n' n' ℂ} {B : Matrix n n ℂ}
     (hA : A ∈ blockDiagAlg s') (hB : B ∈ blockDiagAlg s) :
     A ⊗ₖ B ∈ blockDiagAlg (homSigns s s') := by
@@ -557,7 +582,7 @@ lemma realPairWeil_polyVector {x : GInf E s} {y : GInf E s'}
 /-- Block diagonal points `x` of the source (signs `s`) and `y` of the target (signs `s'`) act on
 the real vacuum by a character. At the place `w`, the determinant of the block of sign `σ` of `y`
 has the exponent `γ w` minus the number of signs `-σ` in `s`; that of `x` has the number of signs
-`-σ` in `s'` minus `γ' w`. This is the case `P = 1` of `New.realPairWeil_polyVector`. -/
+`-σ` in `s'` minus `γ' w`. This is the case `P = 1` of `Weil.realPairWeil_polyVector`. -/
 lemma realPairWeil_vacVector {x : GInf E s} {y : GInf E s'}
     (hx : ∀ w : NumberField.InfinitePlace E, (x w : Matrix n n ℂ) ∈ blockDiagAlg s)
     (hy : ∀ w : NumberField.InfinitePlace E, (y w : Matrix n' n' ℂ) ∈ blockDiagAlg s') :
@@ -578,7 +603,7 @@ variable {E : Type} [Field E] [CMType E] {n n' : Type} [Fintype n] [DecidableEq 
   (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
   {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ}
 
-/-- The theta kernel of the pair: the action `New.pairWeil S T a b` with the theta functional. It is
+/-- The theta kernel of the pair: the action `Weil.pairWeil S T a b` with the theta functional. It is
 continuous and left invariant under the rational points of both groups. -/
 @[simps]
 abbrev pairThetaKer : ThetaKernel (𝒮 (S.hom T)) S T where
@@ -590,9 +615,9 @@ abbrev pairThetaKer : ThetaKernel (𝒮 (S.hom T)) S T where
 /-- Let `a` have weight `γ` and `b` weight `γ'` (`HasWeight`, tame parts `ψ`, `ψ'`): at a real point
 `z` of U(1), `a z = ∏_w z_w ^ γ w`, and likewise `b` with `γ'`. For a Fock vector `v` and `f` in
 𝒮(`S.hom T`), write v ⊗ f = ∫ v(y) ϱ(y)f dy for the integrated Heisenberg action
-(`New.Space.integrated`). Then for archimedean points x ∈ G_∞(s), y ∈ G_∞(s′), taken as adelic
+(`UnitaryGroups.Space.integrated`). Then for archimedean points x ∈ G_∞(s), y ∈ G_∞(s′), taken as adelic
 elements with trivial finite part, ω_{a,b}(x,y)(v ⊗ f) = (Ω(x,y)v) ⊗ f, where ω_{a,b} is
-`New.pairWeil S T a b` and Ω is `New.realPairWeil γ γ'`. -/
+`Weil.pairWeil S T a b` and Ω is `Weil.realPairWeil γ γ'`. -/
 lemma pairWeil_integrated [HasWeight a γ ψ] [HasWeight b γ' ψ'] (x : GInf E s) (y : GInf E s')
     (v : Model (realHeisenberg (realSigns E (homSigns s s')))) (f : 𝒮 (S.hom T)) :
     pairWeil S T a b ((x, 1), y, 1) (integrated (S.hom T) v f) =
@@ -602,8 +627,8 @@ lemma pairWeil_integrated [HasWeight a γ ψ] [HasWeight b γ' ψ'] (x : GInf E 
   simp [← Submonoid.one_def, pairWeil, G.onHom_eq, HasWeight.apply_eq, Prod.mk_one_one,
     omega_integrated, realPairWeil, prod_mul_distrib, pairHomInf, MonoidHom.pi]
 
-/-- Finite points `(k, k')` act on `v ⊗ f` (`New.Space.integrated`, `v` a vector of the Fock space
-`New.PairFock E s s'`) through `f`. -/
+/-- Finite points `(k, k')` act on `v ⊗ f` (`UnitaryGroups.Space.integrated`, `v` a vector of the Fock space
+`Weil.PairFock E s s'`) through `f`. -/
 @[simp]
 lemma pairWeil_integrated_fin (k : Gf E n) (k' : Gf E n')
     (v : Model (realHeisenberg (realSigns E (homSigns s s')))) (f : 𝒮 (S.hom T)) :
@@ -613,9 +638,9 @@ lemma pairWeil_integrated_fin (k : Gf E n) (k' : Gf E n')
 
 /-- Let the character `a` have weight `γ` (with tame part `ψ`). For a Fock vector `v` and `f` in
 𝒮(`S.hom T`), let v ⊗ f = ∫ v(y) ϱ(y)f dy be the integrated Heisenberg action
-(`New.Space.integrated`). For an archimedean point h ∈ G_∞(s′), taken with trivial finite part and
-paired with 1 in the first group, `New.pairWeil S T a b` sends v ⊗ f to (Ω(1,h)v) ⊗ f with
-Ω = `New.realPairWeil γ 0`; no weight of `b` is needed. -/
+(`UnitaryGroups.Space.integrated`). For an archimedean point h ∈ G_∞(s′), taken with trivial finite part and
+paired with 1 in the first group, `Weil.pairWeil S T a b` sends v ⊗ f to (Ω(1,h)v) ⊗ f with
+Ω = `Weil.realPairWeil γ 0`; no weight of `b` is needed. -/
 lemma pairWeil_integrated_right {S : Space E n s} {T : Space E n' s'} (a b : AutChar E)
     {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} {f : 𝒮 (S.hom T)} [ha : HasWeight a γ ψ]
     (h : GInf E s') (v : Model (realHeisenberg (realSigns E (homSigns s s')))) :
@@ -626,7 +651,7 @@ lemma pairWeil_integrated_right {S : Space E n s} {T : Space E n' s'} (a b : Aut
 
 /-- On `v ⊗ f`, for spaces `S`, `T` and characters `a`, `b` of weights `γ`, `γ'` (with tame parts
 `ψ`, `ψ'`), the real part `(x, y)` of a pair acts on the Fock vector `v` by
-`New.realPairWeil γ γ'`, and the finite part `(k, k')` acts on `f`. -/
+`Weil.realPairWeil γ γ'`, and the finite part `(k, k')` acts on `f`. -/
 lemma pairWeil_integrated_all {S : Space E n s} {T : Space E n' s'}
     {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ} {a b : AutChar E} [HasWeight a γ ψ]
     [HasWeight b γ' ψ'] (x : GInf E s) (k : Gf E n) (y : GInf E s') (k' : Gf E n')
@@ -731,21 +756,24 @@ lemma pairWeilLevels_spec (hf : f ∈ (S.hom T).finitePart) {k : Gf E n} {k' : G
 
 end FinitePairLevel
 
-end New
+end Weil
 
 /-!
 ## Maps in rational coordinates, Heisenberg cocycle and theta lifts
 
-A space (`New.Space`) has a Gram matrix `J` over `E` and an adelic point `x`. The Weil
+A space (`UnitaryGroups.Space`) has a Gram matrix `J` over `E` and an adelic point `x`. The Weil
 representation of `Hom(V, V')` is written in the adelic coordinates that the points give.
 
-* `New.Space.homAtPoint`: passes from a matrix `w` in rational coordinates to `x'⁻¹ w x`.
-* `New.Space.homBicharacter_eq`: the Heisenberg bicharacter in rational coordinates is the
+* `UnitaryGroups.Space.homAtPoint`: passes from a matrix `w` in rational coordinates to `x'⁻¹ w x`.
+* `UnitaryGroups.Space.homBicharacter_eq`: the Heisenberg bicharacter in rational coordinates is the
   standard character of a trace.
-* `New.Space.homHeisenbergOp`: the Heisenberg operator of a matrix in rational coordinates.
+* `UnitaryGroups.Space.homHeisenbergOp`: the Heisenberg operator of a matrix in rational coordinates.
 -/
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Matrix Prod
 
@@ -773,14 +801,14 @@ variable {E ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [F
   {V' : Space E ι' ε'} [A : WeilData E]
   (x y : Matrix ι' ι (𝔸 E)) (a : ∀ (n : Type) [Fintype n], AutChar E)
 
-/-- The representation `New.pairWeil` of U(V) × U(V′) on 𝒮(Hom(V, V′)) with the characters `a ι` and
+/-- The representation `Weil.pairWeil` of U(V) × U(V′) on 𝒮(Hom(V, V′)) with the characters `a ι` and
 `a ι′`, where ι, ι′ index the bases of V, V′. -/
 abbrev twistedPairWeil : G E ε × G E ε' →* 𝒮 (V.hom V') →L[ℂ] 𝒮 (V.hom V') :=
   pairWeil V V' (a ι) (a ι')
 
 /-- The Heisenberg bicharacter of `Hom(V, V')` at two adelic matrices `x`, `y` in rational
 coordinates is the standard additive character of `ȷ / 2` times the trace of `y^* x`. Here `y^*`
-(`New.Space.formAdjoint`) is the adjoint of `y` for the hermitian forms of `V` and `V'`, and `ȷ`
+(`UnitaryGroups.Space.formAdjoint`) is the adjoint of `y` for the hermitian forms of `V` and `V'`, and `ȷ`
 is the element of the Weil data. -/
 lemma homBicharacter_eq :
     V.homBicharacter V' x y =
@@ -788,9 +816,9 @@ lemma homBicharacter_eq :
   simp [homBicharacter, adelicHeisenberg, homAtPoint, kronecker_mulVec_eq_matrixToVec, formAdjoint,
     map_J_inv, map_J, V.x.val.trace_mul_cycle', Matrix.mul_assoc]
 
-/-- The finite coordinates (`New.finCoord`) of `New.Space.homAtPoint` of `x` form the matrix
+/-- The finite coordinates (`Weil.finCoord`) of `UnitaryGroups.Space.homAtPoint` of `x` form the matrix
 `α⁻¹ x'_f⁻¹ x_fin x_f`. Here `x_fin` is the finite part of `x`, `x_f` and `x'_f` are the finite
-parts of the points of `V` and `V'` (`New.Space.xFin`), and `α` is the finite idele of the Weil
+parts of the points of `V` and `V'` (`UnitaryGroups.Space.xFin`), and `α` is the finite idele of the Weil
 data. -/
 lemma finCoord_homAtPoint :
     finCoord (V.homAtPoint V' x) =
@@ -798,7 +826,7 @@ lemma finCoord_homAtPoint :
   funext c
   simp [homAtPoint, xFin, mul_apply, snd_sum, ← map_inv]
 
-/-- The Heisenberg operator ϱ on 𝒮(Hom(V, V′)) at `New.Space.homAtPoint` of an adelic matrix x :
+/-- The Heisenberg operator ϱ on 𝒮(Hom(V, V′)) at `UnitaryGroups.Space.homAtPoint` of an adelic matrix x :
 V → V′ given in rational coordinates. -/
 abbrev homHeisenbergOp : 𝒮 (V.hom V') →L[ℂ] 𝒮 (V.hom V') := (V.hom V').ϱ (V.homAtPoint V' x)
 
@@ -823,11 +851,13 @@ def IsThetaLift {O : Type*} (κ : NumberField.InfinitePlace E → ℕ → ℕ)
         algFormCoeff 1 t φ g ∂(stdSpace E ι).quotMeasure =
       algFormCoeff 1 t' (k o Φ φ) h
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 section FiniteWeilRepresentation
 
-namespace New
+namespace Weil
 
 open NumberField Matrix Space G Fintype
 
@@ -853,7 +883,7 @@ def pairWeilFinite : Gf E n × Gf E n' →* Module.End ℂ (V.hom T).finitePart 
     change _ = pairWeil V T a b _ (pairWeil V T a b _ f)
     simp [rep_apply_apply]
 
-end New
+end Weil
 
 end FiniteWeilRepresentation
 

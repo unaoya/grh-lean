@@ -16,6 +16,8 @@ clearing projections to lifted forms, and an allowance for main-pair line
 pairings. The finite sums are estimated before comparison with the global budgets.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -23,6 +25,7 @@ open GoodTwists
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
 namespace New.Selmer
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer ThetaLift.Selmer
 open GoodTwists.Selmer
 
 variable {P : Parameters}
@@ -161,6 +164,7 @@ noncomputable def regularDenominatorLogSumBound : ℝ :=
 
 end New.Data
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer ThetaLift.Selmer in
 /-- Let `natB` be the weight `b` of the data `D` as a natural number, and `halfGap = r ^ 8`. The
 product of the natural numbers `k` with `natB - 30 halfGap³ < k ≤ natB + 30 halfGap³` (truncated
 subtraction), which enters the crystalline loss `crystallineLoss`, is at most
@@ -177,6 +181,7 @@ lemma New.Selmer.prod_Ioc_natB_le_pow {P : Parameters} (D : Data P) :
       prod_le_pow_card _ _ _ fun k hk ↦ (Finset.mem_Ioc.1 hk).2
     _ ≤ (D.natB + 30 * hCube) ^ (60 * hCube) := Nat.pow_le_pow_right (by positivity) h_card
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer ThetaLift.Selmer in
 /-- The weighted sum of the local loss is bounded by the sum of the logarithms of the
 integers whose valuations define it, with the same coefficients. -/
 lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : Finset ℕ)

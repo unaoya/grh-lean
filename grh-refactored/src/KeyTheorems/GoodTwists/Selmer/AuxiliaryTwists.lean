@@ -15,12 +15,14 @@ Source: new. Tame generators and the smallness condition on auxiliary twists, de
 proof.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open PadicInt
 
@@ -37,7 +39,7 @@ def IsTameGeneratorFamily (ν : ℕ) (w : J → FinPlace E) (τ φ : J → Gal(�
 
 /-- The set of places `Q` is auxiliary for `S` (`GoodTwists.IsAuxiliary`: its places have prime norm, they
 and their conjugates are off `S`, and their conjugates are off `Q`), no place of `Q` lies above `p`,
-and `ψ` is anticyclotomic of modulus `Q` (`New.IsFromU1`: it comes from the norm-one torus).
+and `ψ` is anticyclotomic of modulus `Q` (`CyclotomicTower.IsFromU1`: it comes from the norm-one torus).
 Moreover, for some choice of tame generators `σ P` at places over the `P` in `Q`, the sum of the
 `p`-adic valuations of `ψ (σ P) - 1` is at most `c`. -/
 def IsAuxTwist (S : Finset (FinPlace E)) (Q : Finset (FinPlace E)) (ψ : Gal(Ω/E) →* PadicAlgCl p)

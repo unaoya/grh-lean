@@ -8,9 +8,11 @@ public import Foundations.PowerSeries.General.Algebra.MultivariatePolynomials
 Distinct powers of labelled variables give a nonzero monomial determinant.
 -/
 
+open FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace FormalSeries
 
 open MvPolynomial Matrix Finset Finsupp Fintype
 
@@ -43,6 +45,6 @@ lemma det_X_pow_ne_zero {ι σ R : Type*} [Fintype ι] [DecidableEq ι] [CommRin
     simp
   exact fun h_zero ↦ by simp [h_zero] at h_coeff
 
-end New
+end FormalSeries
 
 end

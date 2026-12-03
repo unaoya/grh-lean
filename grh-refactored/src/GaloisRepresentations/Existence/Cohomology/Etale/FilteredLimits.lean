@@ -14,29 +14,29 @@ are maps whose pull-backs to representable functors are representable.
 
 ## Main definitions and results
 
-* `New.Variety.ContinuousUpTo`: for a cone `c` over a cofiltered diagram `D` of set-valued functors,
+* `Existence.Variety.ContinuousUpTo`: for a cone `c` over a cofiltered diagram `D` of set-valued functors,
   the maps colim_j Hⁿ(D j) → Hⁿ(c.pt) satisfy the first `r` conditions of
-  `New.Variety.BijectiveUpTo`.
-* `New.Variety.ContinuousUpTo.of_cech`: the property descends along covers, by
-  `New.Variety.cech_descent_step`.
-* `New.Variety.continuousUpTo_locConstCoeff`: the cohomology of test rings, with locally constant
+  `Existence.Variety.BijectiveUpTo`.
+* `Existence.Variety.ContinuousUpTo.of_cech`: the property descends along covers, by
+  `Existence.Variety.cech_descent_step`.
+* `Existence.Variety.continuousUpTo_locConstCoeff`: the cohomology of test rings, with locally constant
   coefficients, commutes with filtered colimits.
-* `New.Variety.Envelope.exists_natTrans_isTest_and_factors`: a functorial map θ : A → E(A) to a test
+* `Existence.Variety.Envelope.exists_natTrans_isTest_and_factors`: a functorial map θ : A → E(A) to a test
   ring through which, for A in a given family, every map to a test ring factors.
-* `New.Variety.IsCohomContinuous`: continuity over X, for coefficients Λ. On a filtered inverse
+* `Existence.Variety.IsCohomContinuous`: continuity over X, for coefficients Λ. On a filtered inverse
   system of functors affine over X, the cohomology of the limit is the colimit of the cohomologies.
-  `New.Variety.IsCohomContinuous.of_isRelAffine` passes it to functors affine over X.
-* `New.Variety.IsCohomContinuous.of_hasCohomDenseImage`: continuity holds over Y if a representable
+  `Existence.Variety.IsCohomContinuous.of_isRelAffine` passes it to functors affine over X.
+* `Existence.Variety.IsCohomContinuous.of_hasCohomDenseImage`: continuity holds over Y if a representable
   functor h_T maps to Y by a map that is affine and has dense image.
 
 Notions from other files:
-* `New.Variety.IsTest`: A is a test ring: reduced, absolutely integrally closed, and any a, b admit
-  an idempotent e with a ∣ eb and b ∣ (1 − e)a. `New.Variety.TestRing` is their category.
-* `New.Variety.IsCover`: p: E → Y is a cover for F: the inclusion of the image of p in Y induces
+* `Existence.Variety.IsTest`: A is a test ring: reduced, absolutely integrally closed, and any a, b admit
+  an idempotent e with a ∣ eb and b ∣ (1 − e)a. `Existence.Variety.TestRing` is their category.
+* `Existence.Variety.IsCover`: p: E → Y is a cover for F: the inclusion of the image of p in Y induces
   bijections on Ext^n(Z[−],F) for all n.
-* `New.Variety.locConstCoeff`: For an abelian group Λ, the coefficient functor on test rings sending
+* `Existence.Variety.locConstCoeff`: For an abelian group Λ, the coefficient functor on test rings sending
   A to the group of locally constant functions Spec A → Λ.
-* `New.Variety.BijectiveUpTo`: for maps f_n : A_n → B_n, the first r of the conditions f₀
+* `Existence.Variety.BijectiveUpTo`: for maps f_n : A_n → B_n, the first r of the conditions f₀
   injective, f₀ surjective, f₁ injective, f₁ surjective, and so on.
 
 ## Relation to the literature
@@ -53,19 +53,22 @@ and limits from finitary functors on test rings); Bhatt, Mathew, The arc-topolog
 See also `GaloisRepresentations.Existence.Cohomology.ProperBaseChange.Theorem`.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-!
 ## The colimit condition for cohomology along cofiltered systems
 
-* `New.Variety.IsFilteredColimit`: a cocone of abelian groups is a filtered colimit, stated on
-  elements; by `New.Variety.isFilteredColimit_iff_bijective` this holds exactly when the map from
+* `Existence.Variety.IsFilteredColimit`: a cocone of abelian groups is a filtered colimit, stated on
+  elements; by `Existence.Variety.isFilteredColimit_iff_bijective` this holds exactly when the map from
   the colimit to the vertex is bijective.
-* `New.Variety.ContinuousUpTo` and `New.Variety.ContinuousUpTo.of_cech`: continuity of
+* `Existence.Variety.ContinuousUpTo` and `Existence.Variety.ContinuousUpTo.of_cech`: continuity of
   cohomology up to a level, and its descent along covers.
 -/
 
@@ -98,7 +101,7 @@ abbrev cohomologyFunctor (F : AbFunctor C) (n : ℕ) : (T ⥤ AbFunctor C)ᵒᵖ
 /-- Continuity of cohomology up to a level. For a cone `c` over a cofiltered system `D j` of
 set-valued functors, `ContinuousUpTo F c : ℕ → Prop` is a predicate on the level `r`:
 `ContinuousUpTo F c r` says that the canonical maps colim_j Extⁿ(ℤ[D j], F) → Extⁿ(ℤ[c.pt], F)
-satisfy the first `r` of the conditions of `New.Variety.BijectiveUpTo` (injective in degree 0,
+satisfy the first `r` of the conditions of `Existence.Variety.BijectiveUpTo` (injective in degree 0,
 surjective in degree 0, injective in degree 1, …). -/
 def ContinuousUpTo (F : AbFunctor C) (c : Cone D) : ℕ → Prop :=
   BijectiveUpTo fun n : ℕ ↦
@@ -107,7 +110,7 @@ def ContinuousUpTo (F : AbFunctor C) (c : Cone D) : ℕ → Prop :=
 attribute [local instance] preservesSmallestFilteredColimits_of_preservesFilteredColimits
 
 /-- A cocone `c` of abelian groups over a filtered diagram `X` is a filtered colimit in the sense of
-`New.Variety.IsFilteredColimit` if and only if the canonical map from the colimit of `X` to the
+`Existence.Variety.IsFilteredColimit` if and only if the canonical map from the colimit of `X` to the
 vertex of `c` is bijective. -/
 lemma isFilteredColimit_iff_bijective {X : J ⥤ Ab.{2}} {c : Cocone X} :
     IsFilteredColimit c ↔ Bijective (desc X c) := by
@@ -126,7 +129,7 @@ lemma isFilteredColimit_iff_bijective {X : J ⥤ Ab.{2}} {c : Cocone X} :
 
 /-- Cover lemma for continuity. Let `a` be a cone over a cofiltered system `A` of maps `E j ⟶ Y j`
 of set-valued functors, each a cover for the coefficients `F` (`hp`), whose vertex `E ⟶ Y` is a
-cover too (`hq`). If `New.Variety.ContinuousUpTo` holds at level `r` for the sources `E j`
+cover too (`hq`). If `Existence.Variety.ContinuousUpTo` holds at level `r` for the sources `E j`
 (`leftFunc`) and at level `r - 1` for each of their fibre powers over the `Y j` (`cechFunctor m`),
 then it holds at level `r` for the targets `Y j` (`rightFunc`). For a cone over a system `X j`,
 level `r` means that the maps colim_j Extⁿ(ℤ[X j], F) → Extⁿ(ℤ[vertex], F) meet the first `r`
@@ -222,11 +225,11 @@ end FilteredColimits
 /-!
 ## Acyclicity of test rings and filtered colimits of test rings
 
-* `New.Variety.isFilteredColimit_locConstSpec`: locally constant functions on the spectrum commute
+* `Existence.Variety.isFilteredColimit_locConstSpec`: locally constant functions on the spectrum commute
   with filtered colimits of rings.
-* `New.Variety.IsAcyclicOver.of_bijective`: `q : T ⟶ testIncl ⋙ reprBy B` is acyclic over `B` if `B`
+* `Existence.Variety.IsAcyclicOver.of_bijective`: `q : T ⟶ testIncl ⋙ reprBy B` is acyclic over `B` if `B`
   is a test ring and `q` is bijective on points.
-* `New.Variety.IsTest.filtered_colimit`: a filtered colimit of test rings is a test ring.
+* `Existence.Variety.IsTest.filtered_colimit`: a filtered colimit of test rings is a test ring.
 -/
 
 section AcyclicTests
@@ -290,7 +293,7 @@ def IsAcyclicOver (Λ : Ab) : Prop :=
 
 variable {q}
 
-/-- Naturality of `New.Variety.locConstClass`. Let `q : T ⟶ h_B`, `q' : T' ⟶ h_B'` and `e : T' ⟶ T`.
+/-- Naturality of `Existence.Variety.locConstClass`. Let `q : T ⟶ h_B`, `q' : T' ⟶ h_B'` and `e : T' ⟶ T`.
 If `f` on `Spec B` and `f'` on `Spec B'` have the same pull-back at every point `x` of `T'` (along
 `q (e x)` and `q' x`), then `e` pulls the class of `f` back to the class of `f'`. -/
 lemma map_locConstClass {e : T' ⟶ T} {f : (locConstSpec Λ).obj B} {f' : (locConstSpec Λ).obj B'}
@@ -317,7 +320,7 @@ lemma bijective_const_of_isDomain {Λ : Type*} [IsDomain B] :
     exact ⟨x ⊥, congrArg ULift.up (x.eq_const ⊥).symm⟩
 
 /-- If `T` over the domain `B` and `T'` over the domain `B'` both satisfy
-`New.Variety.IsAcyclicOver`, then every map `u : T' ⟶ T` induces bijections on cohomology: both have
+`Existence.Variety.IsAcyclicOver`, then every map `u : T' ⟶ T` induces bijections on cohomology: both have
 `H⁰ = Λ` and no higher groups. No compatibility of `u` with the maps to `h_B` and `h_B'` is
 needed. -/
 lemma IsAcyclicOver.isCohomEquiv (hB : IsDomain B) (hB' : IsDomain B') (u : T' ⟶ T)
@@ -404,8 +407,8 @@ test rings, by precomposition with the inclusion. -/
 abbrev onTests : (CommRingCat ⥤ Type 1) ⥤ TestRing ⥤ Type 1 := restrictAlong (D := Type 1) testIncl
 
 /-- Let `L` be a filtered diagram of test rings A_j, and A its colimit as a ring (a test ring by
-`New.Variety.IsTest.filtered_colimit`). Then the Λ-cohomology Hⁿ(h_A) on test rings is the colimit
-of the Hⁿ(h_{A_j}), for every n: `New.Variety.ContinuousUpTo` holds at every level `r` for the
+`Existence.Variety.IsTest.filtered_colimit`). Then the Λ-cohomology Hⁿ(h_A) on test rings is the colimit
+of the Hⁿ(h_{A_j}), for every n: `Existence.Variety.ContinuousUpTo` holds at every level `r` for the
 cone of the functors h_{A_j} restricted to test rings. -/
 lemma continuousUpTo_locConstCoeff (hL : ∀ j : J, IsTest (L j)) :
     ∀ r : ℕ, ContinuousUpTo (locConstCoeff Λ)
@@ -438,7 +441,7 @@ lemma continuousUpTo_locConstCoeff (hL : ∀ j : J, IsTest (L j)) :
 
 end AcyclicTests
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## A functorial test-ring envelope
@@ -446,13 +449,13 @@ end New.Variety
 There are too many test rings to take the product of all of them, so the maps from a given ring to
 test rings are cut down to a small family.
 
-* `New.Variety.Envelope.IsSolution`, `New.Variety.Envelope.IsSolutionClosed`: a list of equations,
+* `Existence.Variety.Envelope.IsSolution`, `Existence.Variety.Envelope.IsSolutionClosed`: a list of equations,
   and the injective ring maps whose image holds a solution of each solvable equation with
   coefficients in the image.
-* `New.Variety.Envelope.exists_isSolutionClosed`: every map B → V factors through such a subring of
+* `Existence.Variety.Envelope.exists_isSolutionClosed`: every map B → V factors through such a subring of
   V, which is a quotient of one polynomial ring over B (its variables
-  `New.Variety.Envelope.SolutionName` name solutions).
-* `New.Variety.Envelope.IsSolutionClosed.isTest`: such a subring of a test ring is a test ring.
+  `Existence.Variety.Envelope.SolutionName` name solutions).
+* `Existence.Variety.Envelope.IsSolutionClosed.isTest`: such a subring of a test ring is a test ring.
 -/
 
 section TestEnvelope
@@ -461,7 +464,8 @@ open CategoryTheory CommRingCat MvPolynomial Ideal.Quotient
 
 variable (B : Type _) {W V J : Type} [CommRing B] [CommRing W] [CommRing V] (g : W →+* V)
 
-namespace New.Variety.Envelope
+namespace Existence.Variety.Envelope
+open FormalSeries.Variety
 
 /-- x solves equation number o with coefficients a.
 * o = 0: x is idempotent, a₀ ∣ xa₁ and a₁ ∣ (1 − x)a₀.
@@ -480,7 +484,7 @@ inductive SolutionName
   | op (o : ℕ) (n : ℕ → ℕ) (P : ∀ k : ℕ, MvPolynomial (Fin (n k)) B)
       (t : ∀ k : ℕ, Fin (n k) → SolutionName)
 
-/-- g: W → V is injective, and every equation `New.Variety.Envelope.IsSolution` with coefficients in
+/-- g: W → V is injective, and every equation `Existence.Variety.Envelope.IsSolution` with coefficients in
 g(W) that has a solution in V has one in g(W). -/
 def IsSolutionClosed : Prop :=
   (⇑g).Injective ∧
@@ -489,8 +493,8 @@ def IsSolutionClosed : Prop :=
 variable {B g}
 
 /-- Every ring map φ : B → V extends to a ring map g from the polynomial ring over B in the names
-`New.Variety.Envelope.SolutionName`, such that the induced injection of the quotient by ker g into V
-satisfies the closure condition `New.Variety.Envelope.IsSolutionClosed`. -/
+`Existence.Variety.Envelope.SolutionName`, such that the induced injection of the quotient by ker g into V
+satisfies the closure condition `Existence.Variety.Envelope.IsSolutionClosed`. -/
 lemma exists_isSolutionClosed (φ : B →+* V) :
     ∃ g : MvPolynomial (SolutionName B) B →+* V, g.comp C = φ ∧ IsSolutionClosed g.kerLift := by
   -- Send the variable named `op o n P t` to a chosen solution of equation `o` with coefficients the
@@ -505,7 +509,7 @@ lemma exists_isSolutionClosed (φ : B →+* V) :
   use mk _ (X (.op o n P t))
   simpa [val, hP, eval₂_rename, Function.comp_def] using! Classical.epsilon_spec h_sol
 
-/-- If g : W → V is solution-closed (`New.Variety.Envelope.IsSolutionClosed`), then g x divides
+/-- If g : W → V is solution-closed (`Existence.Variety.Envelope.IsSolutionClosed`), then g x divides
 g y in V exactly when x divides y in W. -/
 lemma IsSolutionClosed.map_dvd_iff (h : IsSolutionClosed g) {x y : W} : g x ∣ g y ↔ x ∣ y := by
   obtain ⟨hg_inj, hg_closed⟩ := h
@@ -581,25 +585,26 @@ lemma exists_natTrans_isTest_and_factors (R : J → CommRingCat) :
   let q : Fam := ⟨⟨o, RingHom.ker g⟩, hg_closed.isTest A.property⟩
   exact ⟨ofHom (g.kerLift.comp (proj ⟨q, ofHom (algebraMap (R o) (Q q))⟩)), hom_ext hg_comp⟩
 
-end New.Variety.Envelope
+end Existence.Variety.Envelope
 
 end TestEnvelope
 
 /-!
 ## Relatively affine maps, zero loci and unit loci
 
-Relative representability for functors from rings to sets (`New.Variety.PointFunctor`):
-`New.Variety.IsRelAffine p` says that the pull-back of `p` along each point `reprBy A ⟶ Y` is
+Relative representability for functors from rings to sets (`Existence.Variety.PointFunctor`):
+`Existence.Variety.IsRelAffine p` says that the pull-back of `p` along each point `reprBy A ⟶ Y` is
 representable. This is the analogue of an affine morphism.
 
-* It is stable under pull-back and composition (`New.Variety.IsRelAffine.baseChange`,
-  `New.Variety.IsRelAffine.comp`).
-* `New.Variety.unitPoints_le_range_reprMap`: for a localisation `L` of `R` at `M`, the unit locus of
+* It is stable under pull-back and composition (`Existence.Variety.IsRelAffine.baseChange`,
+  `Existence.Variety.IsRelAffine.comp`).
+* `Existence.Variety.unitPoints_le_range_reprMap`: for a localisation `L` of `R` at `M`, the unit locus of
   `M` lies in the image of `reprBy L`.
-* `New.Variety.isRelAffine_zeroPoints`: the inclusion of a zero locus is relatively representable.
+* `Existence.Variety.isRelAffine_zeroPoints`: the inclusion of a zero locus is relatively representable.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory CommRingCat IsLocalization Ideal Quotient
 
@@ -672,20 +677,20 @@ lemma isRelAffine_ι_of_forall_map_mem_iff {U : Subfunctor Y}
   exact congrArg ULift.up (hom_ext (Ideal.Quotient.ringHom_ext h_on_L))
 
 /-- For `s : X ⟶ h_R` and a subset `I` of `R`, the inclusion of the zero locus
-`New.Variety.zeroPoints s I` (the points whose ring map `R → B` kills `I`) is relatively
+`Existence.Variety.zeroPoints s I` (the points whose ring map `R → B` kills `I`) is relatively
 representable. -/
 lemma isRelAffine_zeroPoints : IsRelAffine (zeroPoints s I).ι := by
   refine isRelAffine_ι_of_forall_map_mem_iff fun y ↦ ⟨baseRingMap s y '' I, ∅, fun B f ↦ ?_⟩
   -- a point lies in the zero locus when its ring map kills `I`; nothing needs to be inverted
   simp [zeroPoints]
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Continuity of cohomology from an affine atlas
 
-* `New.Variety.IsCohomContinuous.isFilteredColimit_antitoneFamily`,
-  `New.Variety.IsCohomContinuous.isFilteredColimit_adjoin`: the two forms used later, for a
+* `Existence.Variety.IsCohomContinuous.isFilteredColimit_antitoneFamily`,
+  `Existence.Variety.IsCohomContinuous.isFilteredColimit_adjoin`: the two forms used later, for a
   decreasing family of subfunctors and for base change to the finitely generated subalgebras of an
   algebra.
 -/
@@ -695,11 +700,12 @@ section ContinuityAtlas
 open CategoryTheory Limits IsLimit colimit Functor essImage Over Comma Subfunctor Subalgebra Algebra
   CostructuredArrow.CreatesConnected Types FilteredColimit Preorder
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {X Y W : PointFunctor} (s : X ⟶ Y)
 
-/-- Pull-back on cohomology (`New.Variety.TestCohomology.map`) is contravariantly functorial:
+/-- Pull-back on cohomology (`Existence.Variety.TestCohomology.map`) is contravariantly functorial:
 pulling back along `u ≫ s` is pulling back along `s`, then along `u`. Here x lies in Hⁿ(Y,
 Λ) = Extⁿ(ℤ[Y restricted along the inclusion `testIncl` of test rings], `locConstCoeff Λ`). -/
 lemma TestCohomology.map_comp (u : W ⟶ X) (s : X ⟶ Y) {Λ : Ab} {n : ℕ}
@@ -749,7 +755,7 @@ variable {Λ : Ab} {R : CommRingCat} {S : CommRingCat} (s : X ⟶ reprBy R) {T :
   {α : Type*} [Preorder α] {V : α → Subfunctor Y} (hV : Antitone V)
 
 /-- If q: X → Y is relatively representable (affine) and Λ-cohomology is continuous over Y, that is,
-turns filtered limits of functors affine over Y into colimits (`New.Variety.IsCohomContinuous`),
+turns filtered limits of functors affine over Y into colimits (`Existence.Variety.IsCohomContinuous`),
 then it is continuous over X. -/
 lemma IsCohomContinuous.of_isRelAffine {q : X ⟶ Y} (h : IsRelAffine q)
     (hY : IsCohomContinuous Λ Y) :
@@ -807,7 +813,7 @@ private lemma IsCohomContinuous.baseChange_cocone (h : IsCohomContinuous Λ X)
       ((opEquivOpUnder R).inverse ⋙ Over.post uliftCoyoneda ⋙ pullbackOver s) (IsColimit.op hc)))
     fun _ ↦ .baseChange (.map uliftCoyoneda _) isPullback_fibreProd) n)
 
-/-- Let s : X → h_R, let Λ-cohomology be continuous over X (`New.Variety.IsCohomContinuous`), let a
+/-- Let s : X → h_R, let Λ-cohomology be continuous over X (`Existence.Variety.IsCohomContinuous`), let a
 : R → S be a ring map and T an S-algebra. Then in each degree the cohomology of the base change X_T
 is the colimit of the cohomologies of the X_{T'}, where T' runs over the S-subalgebras of T
 generated by finite subsets. -/
@@ -850,7 +856,7 @@ lemma isCorepresentable_cech (m : ℕ) :
 representable. Suppose the image of `q` on test rings is cohomologically dense in `Y` for the
 coefficient functor of locally constant functions Spec A → Λ (`HasCohomDenseImage`). Then, for every
 filtered inverse system of functors affine over `Y`, the Λ-cohomology of the limit is the colimit of
-the cohomologies (`New.Variety.IsCohomContinuous`). -/
+the cohomologies (`Existence.Variety.IsCohomContinuous`). -/
 lemma IsCohomContinuous.of_hasCohomDenseImage {T : CommRingCat} {q : reprBy T ⟶ Y}
     (hq_rep : IsRelAffine (X := reprBy T) (Y := Y) q)
     (hq : HasCohomDenseImage Λ q) :
@@ -941,7 +947,7 @@ lemma IsCohomContinuous.of_hasCohomDenseImage {T : CommRingCat} {q : reprBy T �
           | succ k hk => exact (hk.comp (hp j)).baseChange isPullback_cech.flip
         exact (h_pr m).comp ((hp j).comp (hD j))
 
-end New.Variety
+end Existence.Variety
 
 end ContinuityAtlas
 

@@ -26,14 +26,14 @@ The imported notions used in the statements are these.
 
 ## Main definitions and results
 
-* `New.exists_val_coeff_le_val_eval`: at one integral point, finitely many polynomials are at least
+* `FormalSeries.exists_val_coeff_le_val_eval`: at one integral point, finitely many polynomials are at least
   as large as all their coefficients.
-* `New.norm_coeff_expSubst_le_one`: `exp g` is integral if `g(0) = 0` and `v(g) ≥ 1 / (p - 1)`,
+* `FormalSeries.norm_coeff_expSubst_le_one`: `exp g` is integral if `g(0) = 0` and `v(g) ≥ 1 / (p - 1)`,
   degree by degree.
-* `New.norm_coeff_expSubst_sub_one_le`, `New.IsSeriesGenerator.mem_of_expSubst_smul_eq`: for
+* `FormalSeries.norm_coeff_expSubst_sub_one_le`, `ThetaFunction.IsSeriesGenerator.mem_of_expSubst_smul_eq`: for
   `v(c) ≥ 1 / (p - 1)` and `g(0) = 0`, the number `c` divides `exp g - 1` if it divides `g`, and,
   for `c ≠ 0` and in a ring `𝒪[[T]]`, `c` divides `g` if it divides `exp g - 1`.
-* `New.IsSeriesGenerator.expSubst_mem_of_pow_mem`: if `g(0) = 0` and `(exp g) ^ m ∈ 𝒪[[T]]` with `m`
+* `ThetaFunction.IsSeriesGenerator.expSubst_mem_of_pow_mem`: if `g(0) = 0` and `(exp g) ^ m ∈ 𝒪[[T]]` with `m`
   prime to `p`, then `exp g ∈ 𝒪[[T]]`.
 
 ## Relation to the literature
@@ -52,16 +52,18 @@ Each polynomial is a constant times a polynomial with nonzero reduction. As the 
 infinite, there is a point at which none of the reductions vanishes.
 -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 section IntegralityPrinciple
 
-open Finset IsLocalRing MvPolynomial New.Variety.IsAbsIntegrallyClosed
+open Finset IsLocalRing MvPolynomial FormalSeries.Variety.IsAbsIntegrallyClosed
 open scoped NNRat
 
 /-- A nonzero polynomial cannot vanish everywhere on a grid with more points per direction than
 its total degree. -/
-lemma New.exists_eval_ne_zero_on_grid {F : Type*} [Field F] {d : ℕ}
+lemma FormalSeries.exists_eval_ne_zero_on_grid {F : Type*} [Field F] {d : ℕ}
     {P : MvPolynomial (Fin d) F} (hP : P ≠ 0) (S : Finset F)
     (h_degree : P.totalDegree < S.card) :
     ∃ x : Fin d → F, (∀ j, x j ∈ S) ∧ eval x P ≠ 0 := by
@@ -81,7 +83,7 @@ lemma New.exists_eval_ne_zero_on_grid {F : Type*} [Field F] {d : ℕ}
   exact h_lt.not_ge h_bound
 
 /-- The ordered grid can be searched by testing the product of the reduced polynomials. -/
-lemma New.exists_integralGridIndex {K : Type*} [Field K] (v : Valuation K NNReal)
+lemma FormalSeries.exists_integralGridIndex {K : Type*} [Field K] (v : Valuation K NNReal)
     {n d m M : ℕ} {g : Fin n → MvPolynomial (Fin d) v.valuationSubring}
     (points : Fin m → v.valuationSubring) (gridOrder : Fin M ≃ (Fin d → Fin m))
     (h_distinct : Function.Injective (residue v.valuationSubring ∘ points))
@@ -115,7 +117,7 @@ lemma New.exists_integralGridIndex {K : Type*} [Field K] (v : Valuation K NNReal
 
 /-- Search the supplied grid in order for a point where every normalized polynomial evaluates to a
 unit. The degree bound ensures the search terminates with a point. -/
-noncomputable def New.integralEvalPointOfGrid {K : Type*} [Field K] (v : Valuation K NNReal)
+noncomputable def FormalSeries.integralEvalPointOfGrid {K : Type*} [Field K] (v : Valuation K NNReal)
     [DecidableEq (ResidueField v.valuationSubring)]
     {n d m M : ℕ} {g : Fin n → MvPolynomial (Fin d) v.valuationSubring}
     (points : Fin m → v.valuationSubring) (gridOrder : Fin M ≃ (Fin d → Fin m))
@@ -139,7 +141,7 @@ private lemma val_coeff_le_val_eval_of_isUnit {K σ : Type*} [Field K]
     map_mul, h_le]
 
 /-- The point found on the grid realizes all the coefficient valuation bounds. -/
-lemma New.integralEvalPointOfGrid_spec {K : Type*} [Field K] (v : Valuation K NNReal)
+lemma FormalSeries.integralEvalPointOfGrid_spec {K : Type*} [Field K] (v : Valuation K NNReal)
     [DecidableEq (ResidueField v.valuationSubring)]
     {n d m M : ℕ} {f : Fin n → MvPolynomial (Fin d) K}
     {g : Fin n → MvPolynomial (Fin d) v.valuationSubring} {c : Fin n → K}
@@ -163,7 +165,7 @@ lemma New.integralEvalPointOfGrid_spec {K : Type*} [Field K] (v : Valuation K NN
 
 /-- Divide a polynomial by a specified nonzero coefficient of greatest valuation, so the
 normalized coefficients belong to the valuation ring. -/
-noncomputable def New.valuationNormalizedPolynomial {K σ : Type*} [Field K]
+noncomputable def FormalSeries.valuationNormalizedPolynomial {K σ : Type*} [Field K]
     (v : Valuation K NNReal) (f : MvPolynomial σ K) (k : σ →₀ ℕ)
     (h_max : ∀ i ∈ f.support, v.valuationSubring.valuation (f.coeff i) ≤
       v.valuationSubring.valuation (f.coeff k)) : MvPolynomial σ v.valuationSubring :=
@@ -176,7 +178,7 @@ noncomputable def New.valuationNormalizedPolynomial {K σ : Type*} [Field K]
         exact q.property⟩
 
 /-- The normalized polynomial has nonzero reduction and reconstructs the original polynomial. -/
-lemma New.valuationNormalizedPolynomial_spec {K σ : Type*} [Field K]
+lemma FormalSeries.valuationNormalizedPolynomial_spec {K σ : Type*} [Field K]
     (v : Valuation K NNReal) (f : MvPolynomial σ K) {k : σ →₀ ℕ} (hk : k ∈ f.support)
     (h_max : ∀ i ∈ f.support, v.valuationSubring.valuation (f.coeff i) ≤
       v.valuationSubring.valuation (f.coeff k)) :
@@ -210,7 +212,7 @@ lemma New.valuationNormalizedPolynomial_spec {K σ : Type*} [Field K]
 /-- Over an algebraically closed valued field there is an integral point at which each of finitely
 many polynomials takes a value at least as large as all its coefficients.
 For supplied integral grid points, `integralEvalPointOfGrid_spec` gives the evaluation bound. -/
-lemma New.exists_val_coeff_le_val_eval {K σ : Type*} {n : ℕ} [Field K] [IsAlgClosed K]
+lemma FormalSeries.exists_val_coeff_le_val_eval {K σ : Type*} {n : ℕ} [Field K] [IsAlgClosed K]
     (v : Valuation K NNReal) (f : Fin n → MvPolynomial σ K) :
     ∃ y : σ → v.valuationSubring,
       ∀ (i : Fin n) (m : σ →₀ ℕ),
@@ -254,7 +256,7 @@ section SeriesBounds
 
 open PowerSeries IsUltrametricDist
 
-namespace New
+namespace FormalSeries
 variable {p : ℕ} [Fact p.Prime]
 
 /-- If `g(0) = 0`, then `(exp g)' = exp g * g'`, where `exp g` is `expSubst g`. -/
@@ -497,6 +499,6 @@ lemma eq_of_pow_eq_pow_of_constantCoeff_eq_one {f g : ℂ_[p]⟦X⟧} {m : ℕ} 
   have h_sum_ne : S ≠ 0 := fun h ↦ hm (by simpa [h, eq_comm] using h_const)
   simpa [h_sum_ne, sub_eq_zero] using h_geom
 
-end New
+end FormalSeries
 
 end SeriesBounds

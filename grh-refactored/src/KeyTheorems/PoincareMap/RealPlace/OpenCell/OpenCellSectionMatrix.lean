@@ -16,9 +16,14 @@ derivative estimates.
 Source: undetermined.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace MatrixAlgebra.Shape
+end MatrixAlgebra.Shape
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -40,9 +45,10 @@ variable {𝔰 : Shape}
 The name `invCorner` referred to the bottom-right corner of the inverse matrix. -/
 def inverseLastDiagonalEntry (Z : 𝔰.FrameMatrix) : ℂ := Z⁻¹ 𝔰.top 𝔰.top
 
+open MatrixAlgebra.Shape in
 /-- The set Ω of invertible (ϱ+1)×(ϱ+1) complex matrices whose inverse has last diagonal entry of
 absolute value less than 1. -/
-def _root_.New.Shape.openCell : Set 𝔰.FrameMatrix :=
+def _root_.MatrixAlgebra.Shape.openCell : Set 𝔰.FrameMatrix :=
   {Z : 𝔰.FrameMatrix | det Z ≠ 0 ∧ ‖inverseLastDiagonalEntry Z‖ < 1}
 
 /-- For a (ϱ+1)×(ϱ+1) complex matrix Z, the real number ν(Z)² = 1 − |ξ|², ξ the last diagonal
@@ -50,7 +56,7 @@ entry of Z⁻¹.
 The name `oneSubNormSqInvCorner` referred to the squared norm of that corner. -/
 def oneSubSqNormInvLastDiagonal (Z : 𝔰.FrameMatrix) : ℝ := 1 - ‖inverseLastDiagonalEntry Z‖ ^ 2
 
-/-- Z lies in Ω (`New.Shape.openCell`), and ‖Z⁻¹‖, ‖Z‖ (operator norms) and 1/ν(Z) are at most P,
+/-- Z lies in Ω (`MatrixAlgebra.Shape.openCell`), and ‖Z⁻¹‖, ‖Z‖ (operator norms) and 1/ν(Z) are at most P,
 where ν(Z)² = 1 − |ξ|², ξ the last diagonal entry of Z⁻¹. -/
 structure IsBoundedInCell (Z : 𝔰.FrameMatrix) (P : ℝ) : Prop where
   /-- The matrix lies in Ω. -/

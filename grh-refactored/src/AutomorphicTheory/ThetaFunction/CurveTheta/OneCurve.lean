@@ -8,7 +8,7 @@ public import AutomorphicTheory.ThetaFunction.CM.Integrality.LogTheta
 /-!
 # Derivatives of integral expansions
 
-* `New.CMLattice.katz_divisibility_bound`: for every `n` some `g ∈ 𝒪[[y]]` has `v(g⁽ⁿ⁾(0)) ≤ γ_p n`,
+* `ThetaFunction.CMLattice.katz_divisibility_bound`: for every `n` some `g ∈ 𝒪[[y]]` has `v(g⁽ⁿ⁾(0)) ≤ γ_p n`,
   where `γ_p = 1 / (p - 1) - ρ_p`.
 
 The least valuation of `g⁽ⁿ⁾(0)` is superadditive in `n`, by the integrality of the group law, and
@@ -33,11 +33,13 @@ least valuations become greatest norms and sums become products.
 At inert primes the rate `γ_p` is that of Katz, Divisibilities, congruences, and Cartier duality.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Nat PowerSeries
 
-namespace New
+namespace ThetaFunction
 
 /-- Let `0 < b ≤ 1`, and let `c` be a submultiplicative sequence in `[0, 1]` with `c 0 = 1`. If
 `b ^ q ≤ c q` for arbitrarily large `q`, then `b ^ n ≤ c n` for all `n` (a form of Fekete's
@@ -337,4 +339,4 @@ lemma katz_divisibility_bound (n : ℕ) :
 
 end CMLattice
 
-end New
+end ThetaFunction

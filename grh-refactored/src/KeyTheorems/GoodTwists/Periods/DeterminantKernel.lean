@@ -9,7 +9,7 @@ public import New.ThetaLift.Kernels.DefiniteKernelSize
 /-!
 # The period of a determinant theta kernel (used in rank two for the L-value at z = 1)
 
-The period of a theta kernel for the pair `(I_n, I_n)` of standard definite spaces (`New.stdSpace`),
+The period of a theta kernel for the pair `(I_n, I_n)` of standard definite spaces (`UnitaryGroups.stdSpace`),
 with polynomial `∏ τ, det ^ c τ` and finite datum a character of the determinant modulo `𝔪`.
 
 * `GoodTwists.Rows.detKernel`, `GoodTwists.Rows.detPeriod`: the kernel on the finite adelic group and its class
@@ -18,17 +18,17 @@ with polynomial `∏ τ, det ^ c τ` and finite datum a character of the determi
   `GL_n(O/𝔪)`, of the kernel values for the indicator of the unit matrix.
 * `GoodTwists.Rows.detPeriod_insert`: if `α` has weight `-c` and tame part `ψ` trivial outside `𝔪`, adding
   a prime `v` to `𝔪` multiplies the period by `∏ l < card n, (1 - q ^ l X)`. Here `q` is the norm of
-  `v` and `X` is the inverse of the scalar `α.frobValue n v` (`New.AutChar.frobValue`).
+  `v` and `X` is the inverse of the scalar `α.frobValue n v` (`ClassField.AutChar.frobValue`).
 
-`New.stdClassSum K f` is the sum of `f g / #Aut g` over the classes of level `K`; `New.stdLevel` is
+`AutomorphicForm.stdClassSum K f` is the sum of `f g / #Aut g` over the classes of level `K`; `UnitaryGroups.stdLevel` is
 the stabiliser of the standard lattice; `α.HasWeight e ψ` says that `α` has weight `e` and tame part
 `ψ`; `𝔪.places` is the set of primes of the modulus `𝔪` and `𝔪.charOfTamePart ψ` the character
 modulo `𝔪` made of `ψ`.
 
 Notions from other files:
-* `New.Modulus`: a nonzero ideal of O_E prime to its complex conjugate, that is, never divisible by
+* `NumberFields.Modulus`: a nonzero ideal of O_E prime to its complex conjugate, that is, never divisible by
   both w and w̄.
-* `New.WeilData`: the fixed choices on the CM field E that define the Weil representations (a purely
+* `Weil.WeilData`: the fixed choices on the CM field E that define the Weil representations (a purely
   imaginary element, a self-dual finite idele and a splitting character).
 * `α.frobValue n v`: the number χ(ϖ) q ^ (N/2), where N is the cardinality of `n`, χ is the Hecke
   character `α.spaceChar N`, ϖ a uniformiser at `v` and q the norm of `v`.
@@ -40,14 +40,18 @@ Source: new. The period of a determinant theta kernel, computed for the twist me
 The rank-two period enters the twist measure in `New.LowerBound.RegularFamily.Twisting.ClassSums`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace GoodTwists.Rows
+end GoodTwists.Rows
+
 @[expose] public section
 
-open New
 
 open PoincareMap
 
 namespace GoodTwists.Rows
-open New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows New.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix Finset Fintype RingHom Space SiegelWeil Set
 
@@ -62,10 +66,10 @@ section Definitions
 variable (n) (α : AutChar E) (c : NumberField.InfinitePlace E → ℕ) (𝔪 : Modulus E)
   (ψ : (w : FinPlace E) → MulChar (ResField w) ℂ)
 
-/-- The theta kernel (`New.modKernelStdSpace`) of the pair (I_n, I_n) of standard definite spaces,
+/-- The theta kernel (`Weil.modKernelStdSpace`) of the pair (I_n, I_n) of standard definite spaces,
 at the point (1, h) with h finite adelic. Both characters of the pair are α, the datum is the
 function Ψ on matrices modulo 𝔪 and the polynomial is the product over τ of the c_τ-th powers of
-the determinant of the matrix of variables at τ (`New.Rows.variableMinor τ id id`). The character α
+the determinant of the matrix of variables at τ (`MatrixAlgebra.Rows.variableMinor τ id id`). The character α
 twists the Weil action, so the factor α(det h) is part of the kernel. -/
 noncomputable def detKernel (Ψ : Matrix n n 𝔪.ResidueRing → ℂ) : Gf E n → ℂ :=
   fun g ↦
@@ -113,7 +117,7 @@ lemma liftFn_charOfTamePart_det_eq_residueDatum {ψ : (w : FinPlace E) → MulCh
       fun S ↦ ∏ᶠ w, ψ _ (det (n := n) (S w))
 
 /-- Let `ψ` be a family of multiplicative characters `ψ w` of the residue fields of `E`. The residue
-datum (`New.residueDatum`) of a function at some places is that function of the reductions of an
+datum (`UnitaryGroups.residueDatum`) of a function at some places is that function of the reductions of an
 adelic matrix integral at these places, and `0` elsewhere. If the primes of `𝔪'` are those of `𝔪`
 and one new prime `v`, the datum of `S ↦ ∏ ψ w (det (S w))` over the primes `w` of `𝔪'` is the
 product of the datum of `ψ v ∘ det` at `v` and of the same datum over the primes of `𝔪`. -/

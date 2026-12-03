@@ -29,10 +29,10 @@ Notions from other files:
   the condition `V i`.
 * `GoodTwists.Selmer.tieRelations`: the ties `z(γ_w) = s • z(φ_w)` with slope `s` at the primes `w` of `J`
   and of `J̄`; `GoodTwists.Selmer.unionWithConj S J` is the set `S ∪ J ∪ J̄`.
-* `New.Selmer.localCocycles`: the restrictions to a decomposition group of the cocycles that obey
+* `Selmer.localCocycles`: the restrictions to a decomposition group of the cocycles that obey
   given relations.
-* `New.RelationSetting`: a finite Galois module with local conditions;
-  `New.RelationSetting.relations` is the module of relations at split primes, in place of dual
+* `Selmer.RelationSetting`: a finite Galois module with local conditions;
+  `Selmer.RelationSetting.relations` is the module of relations at split primes, in place of dual
   cocycles.
 
 ## Relation to the literature
@@ -43,14 +43,16 @@ for this proof.
 See `KeyTheorems.GoodTwists.Selmer.Descent` for related work.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer.SelmerDatum
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Module Matrix.Module Finset commutatorElement
 

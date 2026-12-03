@@ -13,9 +13,10 @@ Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divis
 this proof.
 -/
 
+open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

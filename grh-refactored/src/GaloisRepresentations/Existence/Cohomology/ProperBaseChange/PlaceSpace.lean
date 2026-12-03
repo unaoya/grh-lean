@@ -6,7 +6,7 @@ public import GaloisRepresentations.Existence.General.Geometry.ProperFunctors
 /-!
 # The space of places of residue fields and its properness over the base
 
-Spaces are functors from rings to sets (`New.Variety.PointFunctor`). For `s : Z ⟶ reprBy D` and a
+Spaces are functors from rings to sets (`Existence.Variety.PointFunctor`). For `s : Z ⟶ reprBy D` and a
 point `x ∈ Z(C)`, the ring map under `x` is `baseRingMap s x : D ⟶ C`. The space of places is a form
 of the Riemann–Zariski space. It is used to cover a proper functor `Z` over `D`.
 
@@ -17,19 +17,21 @@ places `W` of a valuative lift `z`, with `z.point ∈ Z(T)`, has as points over 
 maps `f : T → C`. Two maps are identified if they give the same point `Z.map f z.point` of `Z(C)`
 and the same ratios `(f (a t) : f (b t))`.
 
-* `New.Variety.IsProperOver`: properness, as a closed diagonal and a valuative criterion.
-* `New.Variety.ResiduePlace.placeSpace`: the space of places `W`.
-* `New.Variety.ResiduePlace.exists_isLocalHom_eq_projHom_comp`: a point of `W` in a local ring comes
+* `Existence.Variety.IsProperOver`: properness, as a closed diagonal and a valuative criterion.
+* `Existence.Variety.ResiduePlace.placeSpace`: the space of places `W`.
+* `Existence.Variety.ResiduePlace.exists_isLocalHom_eq_projHom_comp`: a point of `W` in a local ring comes
   from one place.
-* `New.Variety.ResiduePlace.isProperOver_placeSpace`: the space of places is proper over `D`.
+* `Existence.Variety.ResiduePlace.isProperOver_placeSpace`: the space of places is proper over `D`.
 
 Notions from other files:
-* `New.Variety.reprBy D`: the functor `Hom(D, −)` represented by `D`.
+* `Existence.Variety.reprBy D`: the functor `Hom(D, −)` represented by `D`.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.ProperBaseChange.Theorem` for sources.
 -/
+
+open Existence FormalSeries MatrixAlgebra
 
 @[expose] public section
 
@@ -37,7 +39,8 @@ noncomputable section
 
 open Pi CategoryTheory CommRingCat IsLocalRing RingHom Ideal ResidueField Set algebraMap
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {Z : CommRingCat ⥤ Type 1} {D P C C' : CommRingCat} (α : D ⟶ P) {s : Z ⟶ reprBy D}
   {F : Type} [Field.{0} F]
@@ -55,7 +58,7 @@ structure ResiduePlace where
 namespace ResiduePlace
 
 /-- For α: D → P, the product of the valuation rings O over all places (q, O) of
-`New.Variety.ResiduePlace`. -/
+`Existence.Variety.ResiduePlace`. -/
 abbrev prodValuationRing : CommRingCat := of (∀ j : ResiduePlace α, j.valuationSubring)
 
 variable {α} (s) (f : prodValuationRing α ⟶ C) (t : P) (j : ResiduePlace α)
@@ -205,7 +208,7 @@ lemma exists_algebraMap_residueField_comp_eq (g : P ⟶ of F) :
 
 /-- For a point `x` of the space of places over `C`, the subring of `P × C` of pairs `(t, c)` such
 that `x` gives `t` the finite value `c`. For any representative `f` of `x`, these are the pairs of
-`New.Variety.ResiduePlace.fractionGraph f`, that is, `f (numerator t) = f (denominator t) * c`. This
+`Existence.Variety.ResiduePlace.fractionGraph f`, that is, `f (numerator t) = f (denominator t) * c`. This
 does not depend on the choice of `f`. -/
 def placeGraph : Subring (P × C) :=
   x.1.lift fractionGraph (by
@@ -250,7 +253,7 @@ def placesFiniteOn : Subfunctor (killingPlaces z q).toFunctor :=
 variable {z J B x}
 
 /-- A point `x` of the space of places gives an element `t ∈ P` at most one finite value: if
-`(t, c)` and `(t, d)` both lie in `New.Variety.ResiduePlace.placeGraph x`, then `c = d`. -/
+`(t, c)` and `(t, d)` both lie in `Existence.Variety.ResiduePlace.placeGraph x`, then `c = d`. -/
 lemma placeGraph_unique {c d : C} (hc : (t, c) ∈ placeGraph x) (hd : (t, d) ∈ placeGraph x) :
     c = d := by
   obtain ⟨⟨f⟩⟩ := x
@@ -261,7 +264,7 @@ lemma placeGraph_unique {c d : C} (hc : (t, c) ∈ placeGraph x) (hd : (t, d) �
   exact h_unit.mul_left_cancel (hc_eq.symm.trans (mem_fractionGraph.mp hd))
 
 /-- For an ideal `I` of `P`, the inclusion of the places that give every `t ∈ I` the value `0`
-(`New.Variety.ResiduePlace.killingPlaces z I`) into the space of places is relatively affine. -/
+(`Existence.Variety.ResiduePlace.killingPlaces z I`) into the space of places is relatively affine. -/
 lemma isRelAffine_killingPlaces (I : Ideal P) : IsRelAffine (killingPlaces z I).ι := by
   refine isRelAffine_ι_of_forall_map_mem_iff ?_
   rintro C ⟨⟨f⟩⟩
@@ -306,7 +309,7 @@ lemma projHom_mem_killingPlaces {Z : CommRingCat ⥤ Type 1} {D P C : CommRingCa
 
 /-- For an ideal `J` of `D` and a subring `B` of `κ(q)`, the inclusion of the places that kill the
 maximal ideal `q` of `P`, are finite on `B` and whose structure map kills `J`
-(`New.Variety.ResiduePlace.placesFiniteOn z J B`) into the places that kill `q` is relatively
+(`Existence.Variety.ResiduePlace.placesFiniteOn z J B`) into the places that kill `q` is relatively
 affine. -/
 lemma isRelAffine_placesFiniteOn : IsRelAffine (placesFiniteOn z J B).ι := by
   refine isRelAffine_ι_of_forall_map_mem_iff ?_
@@ -534,6 +537,6 @@ lemma exists_eq_projHom_comp_of_le_finiteValueSubring {x : placeSpace z ⟨R⟩}
 
 end ResiduePlace
 
-end New.Variety
+end Existence.Variety
 
 end

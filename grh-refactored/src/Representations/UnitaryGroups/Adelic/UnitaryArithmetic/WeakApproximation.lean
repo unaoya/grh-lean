@@ -6,36 +6,36 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsA
 /-!
 # Closed matrix embedding of adelic unitary groups, discrete rational points, weak approximation
 
-This file concerns the adelic unitary group `New.G E s = G_∞ × G_f` over a CM field `E` (hypothesis
-`IsCMField E`; the discreteness instance and the `New.Space` results assume `CMType E` instead,
+This file concerns the adelic unitary group `UnitaryGroups.G E s = G_∞ × G_f` over a CM field `E` (hypothesis
+`IsCMField E`; the discreteness instance and the `UnitaryGroups.Space` results assume `CMType E` instead,
 which makes `E` a CM field), together with the rational points of a hermitian space `V` with signs
 `s`. When all signs are `1`, the finite parts of the rational points form a discrete subgroup of
 `G_f`.
 
 ## Main definitions and results
 
-* `New.G.isClosedEmbedding_adeleMatrix`: sending `g` to its adelic matrix is a closed embedding.
-  Hence a map into the group is continuous when its matrix is (`New.G.continuous_iff`), and elements
-  with the same matrix are equal (`New.G.ext_adeleMatrix`).
-* An instance: for a space `W` whose signs are all `1`, the group `New.Space.Γf` of finite parts of
+* `UnitaryGroups.G.isClosedEmbedding_adeleMatrix`: sending `g` to its adelic matrix is a closed embedding.
+  Hence a map into the group is continuous when its matrix is (`UnitaryGroups.G.continuous_iff`), and elements
+  with the same matrix are equal (`UnitaryGroups.G.ext_adeleMatrix`).
+* An instance: for a space `W` whose signs are all `1`, the group `UnitaryGroups.Space.Γf` of finite parts of
   the rational points is discrete in `G_f`.
-* `New.Space.cayleyMap`: a map from all rational matrices to the rational points, through the Cayley
+* `UnitaryGroups.Space.cayleyMap`: a map from all rational matrices to the rational points, through the Cayley
   transform of a rational skew matrix.
-* `New.Space.eventually_tendsto_cayleyMap`: for all but finitely many parameters `c`, the image of
+* `UnitaryGroups.Space.eventually_tendsto_cayleyMap`: for all but finitely many parameters `c`, the image of
   `A` under this map tends to `g` at a given place as `A + e • B` (`A` rational, `B` adelic) tends
   to `V.toRatCoords g`, if the place kills the adeles `e` and `star e`.
-* `New.Space.weak_approximation`: weak approximation. The consequence that a rational translate of a
-  finite adelic point is integral above a prime is `New.exists_mul_mem_integralAbove`, in
+* `UnitaryGroups.Space.weak_approximation`: weak approximation. The consequence that a rational translate of a
+  finite adelic point is integral above a prime is `AutomorphicForm.exists_mul_mem_integralAbove`, in
   `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge`.
 
 Notions from other files:
-* `New.G E s`: the adelic unitary group for the signs `s`; `New.G.adeleMatrix g` is the `n × n`
+* `UnitaryGroups.G E s`: the adelic unitary group for the signs `s`; `UnitaryGroups.G.adeleMatrix g` is the `n × n`
   matrix over the adeles of its element `g`.
-* `New.Space E n s`: a hermitian space with a point, given by a matrix `J` over `E` and `x` in
+* `UnitaryGroups.Space E n s`: a hermitian space with a point, given by a matrix `J` over `E` and `x` in
   `GL_n(𝔸)` with `xᴴ J x` equal to `diag s` at the infinite places and `1` at the finite places.
-* `New.Space.ratEmbed`, `New.Space.embFin`: `γ ↦ x⁻¹ γ x` from the rational unitary group of `J` to
-  `G`, and its finite part; their images are `New.Space.Γ` and `New.Space.Γf`.
-* `New.Space.toRatCoords`: `g ↦ x g x⁻¹` from `G` to the adelic unitary group of `J`.
+* `UnitaryGroups.Space.ratEmbed`, `UnitaryGroups.Space.embFin`: `γ ↦ x⁻¹ γ x` from the rational unitary group of `J` to
+  `G`, and its finite part; their images are `UnitaryGroups.Space.Γ` and `UnitaryGroups.Space.Γf`.
+* `UnitaryGroups.Space.toRatCoords`: `g ↦ x g x⁻¹` from `G` to the adelic unitary group of `J`.
 
 ## Relation to the literature
 
@@ -47,11 +47,16 @@ shares one adelic group.
 
 /-! ## Closed embedding into matrices and discreteness of rational points -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace UnitaryGroups.G
+end UnitaryGroups.G
+
 @[expose] public section
 
 open Exchange
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Topology U
 
@@ -95,22 +100,22 @@ instance {E : Type*} [Field E] [CMType E] (W : Space E n 1) : DiscreteTopology W
     (.mono_left ?_ (Set.rangeFactorization_surjective (f := W.embFin)).le_map_cofinite)
   exact h_fin
 
-end New
+end UnitaryGroups
 
 /-!
 ## Weak approximation at infinity and finitely many finite places
 
 Let `x` be the point of `V`. Then `V.toRatCoords g = x g x⁻¹` and `V.ratEmbed γ = x⁻¹ γ x`
-translate between `New.G` and the unitary group of `V.J`.
+translate between `UnitaryGroups.G` and the unitary group of `V.J`.
 
 The idea: let `γ = V.toRatCoords g` and take a rational `c` with `star c * c = 1` and `1 + c γ`
 invertible at the given places. The Cayley transform of `c γ` is skew for `V.J`, rational skew
 matrices `u` approach it, and the rational isometries `c⁻¹ (1 - u) (1 + u)⁻¹` approach `γ`; so
 their images under `V.ratEmbed` approach `g`. The matrices `u` come from rational matrices that
-approach `γ` (`New.Exchange.denseRange_rat_matrix_add`).
+approach `γ` (`UnitaryGroups.Exchange.denseRange_rat_matrix_add`).
 -/
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 open Matrix Topology Filter G Exchange Function Gf RingHom Algebra
 
@@ -131,14 +136,14 @@ instance : Infinite (unitary E) := by
   simpa [hz.ne_zero] using hkl
 
 /-- The Cayley transform `(1 - A) (1 + A)⁻¹` of a square matrix (`0` if `1 + A` is singular). -/
-noncomputable def _root_.New.cayleyTransform {K : Type*} [Field K] (A : Matrix n n K) :
+noncomputable def _root_.UnitaryGroups.cayleyTransform {K : Type*} [Field K] (A : Matrix n n K) :
     Matrix n n K :=
   (1 - A) * (1 + A)⁻¹
 
 /-- The Cayley transform is an involution where it is defined: if `2 ≠ 0` in `K` and `1 + A` is
 invertible and `C` is the transform of `A`, then `1 + C` is invertible and the transform of `C` is
 `A`. -/
-lemma _root_.New.cayleyTransform_cayleyTransform {K : Type*} [Field K] (h_two : (2 : K) ≠ 0)
+lemma _root_.UnitaryGroups.cayleyTransform_cayleyTransform {K : Type*} [Field K] (h_two : (2 : K) ≠ 0)
     {A : Matrix n n K} (hA : (1 + A).det ≠ 0) :
     (1 + cayleyTransform A).det ≠ 0 ∧ cayleyTransform (cayleyTransform A) = A := by
   -- `(1 + C) (1 + A) = 2` and `(1 - C) (1 + A) = 2 A`.
@@ -151,7 +156,7 @@ lemma _root_.New.cayleyTransform_cayleyTransform {K : Type*} [Field K] (h_two : 
     by rw [cayleyTransform, inv_eq_right_inv h_add, h_sub]⟩
 
 /-- The two factors of the Cayley transform commute. -/
-lemma _root_.New.cayleyTransform_eq_inv_mul {K : Type*} [Field K] (A : Matrix n n K) :
+lemma _root_.UnitaryGroups.cayleyTransform_eq_inv_mul {K : Type*} [Field K] (A : Matrix n n K) :
     cayleyTransform A = (1 + A)⁻¹ * (1 - A) := by
   have h_comm : (1 + A) * (1 - A) = (1 - A) * (1 + A) := by noncomm_ring
   obtain hA | hA := eq_or_ne (1 + A).det 0
@@ -162,7 +167,7 @@ lemma _root_.New.cayleyTransform_eq_inv_mul {K : Type*} [Field K] (A : Matrix n 
 /-- The Cayley transform of an isometry is skew. Here `B` stands for the conjugate transpose of
 `A`: if `B J A = J` with `J` and `1 + A` invertible, then `1 + B` is invertible and the
 transforms `A'`, `B'` satisfy `B' J = -J A'`. -/
-lemma _root_.New.cayleyTransform_mul_eq_neg {K : Type*} [Field K] {A B J : Matrix n n K}
+lemma _root_.UnitaryGroups.cayleyTransform_mul_eq_neg {K : Type*} [Field K] {A B J : Matrix n n K}
     (h_gram : B * J * A = J) (hJ : J.det ≠ 0) (hA : (1 + A).det ≠ 0) :
     (1 + B).det ≠ 0 ∧ cayleyTransform B * J = -(J * cayleyTransform A) := by
   have h_add : (1 + B) * J * A = J * (1 + A) := by simp [add_mul, mul_add, h_gram, add_comm]
@@ -177,18 +182,18 @@ lemma _root_.New.cayleyTransform_mul_eq_neg {K : Type*} [Field K] {A B J : Matri
     _ = -(J * cayleyTransform A) := by simp [h_cross, cayleyTransform, Matrix.mul_assoc, hB]
 
 /-- Inversion of matrices commutes with maps of fields. -/
-lemma _root_.New.map_nonsing_inv {K L : Type*} [Field K] [Field L] (φ : K →+* L)
+lemma _root_.UnitaryGroups.map_nonsing_inv {K L : Type*} [Field K] [Field L] (φ : K →+* L)
     (A : Matrix n n K) : A⁻¹.map φ = (A.map φ)⁻¹ := by
   have h_adj : A.adjugate.map φ = (A.map φ).adjugate := φ.map_adjugate A
   simp [inv_def, map_smul' φ _ _ φ.map_mul, φ.map_det, h_adj]
 
 /-- The Cayley transform commutes with maps of fields. -/
-lemma _root_.New.cayleyTransform_map {K L : Type*} [Field K] [Field L] (φ : K →+* L)
+lemma _root_.UnitaryGroups.cayleyTransform_map {K L : Type*} [Field K] [Field L] (φ : K →+* L)
     (A : Matrix n n K) : (cayleyTransform A).map φ = cayleyTransform (A.map φ) := by
   simp [cayleyTransform, map_nonsing_inv, Matrix.map_add, Matrix.map_sub]
 
 /-- The Cayley transform is continuous where `1 + A` is invertible. -/
-lemma _root_.New.continuousAt_cayleyTransform {K : Type*} [NormedField K] {A : Matrix n n K}
+lemma _root_.UnitaryGroups.continuousAt_cayleyTransform {K : Type*} [NormedField K] {A : Matrix n n K}
     (hA : (1 + A).det ≠ 0) : ContinuousAt cayleyTransform A := by
   have h_eq : (cayleyTransform : Matrix n n K → Matrix n n K) =
       fun X ↦ (1 - X) * ((1 + X).det⁻¹ • (1 + X).adjugate) := by
@@ -323,7 +328,7 @@ lemma eventually_tendsto_cayleyMap (g : G E s) (e : 𝔸 E) {K : Type*} [NormedF
 /-- For a finite set `T` of finite places, multiplying a finite adele `y` by the idempotent
 `idem T` (component `1` on `T` and `0` elsewhere) gives the sum over `w ∈ T` of the adeles
 `singleAdele w (evalAt w y)` with component `evalAt w y = y w` at `w` and `0` elsewhere. -/
-lemma _root_.New.idem_mul_eq_sum_singleAdele {T : Set (FinPlace E)} (hT : T.Finite) (y : 𝔸f E) :
+lemma _root_.UnitaryGroups.idem_mul_eq_sum_singleAdele {T : Set (FinPlace E)} (hT : T.Finite) (y : 𝔸f E) :
     idem T * y = ∑ w ∈ hT.toFinset, singleAdele w (evalAt w y) := by
   classical
   refine DFunLike.ext _ _ fun u ↦ ?_
@@ -332,12 +337,13 @@ lemma _root_.New.idem_mul_eq_sum_singleAdele {T : Set (FinPlace E)} (hT : T.Fini
     obtain rfl | h := eq_or_ne u w <;> simp [*]
   simp [h_single, idem_apply]
 
+open UnitaryGroups.G in
 /-- Convergence in `G` from convergence place by place: for an adele `a`, `a.1 w` is its component
 at an infinite place and `evalAt w a.2` at a finite one. If the matrices of `x i` tend to the
 matrix of `g` at every infinite place and at every place of the finite set `S` or conjugate to
 one (`S.conjClosure`), then `x i` tends to `g` once the components at all other finite places are
 replaced by `1` (`componentOn n S`). -/
-lemma _root_.New.G.tendsto_componentOn {S : Set (FinPlace E)} (hS : S.Finite) {ι : Type*}
+lemma _root_.UnitaryGroups.G.tendsto_componentOn {S : Set (FinPlace E)} (hS : S.Finite) {ι : Type*}
     {l : Filter ι} {x : ι → G E s} {g : G E s}
     (h_inf : ∀ w : NumberField.InfinitePlace E,
       Tendsto (fun i : ι ↦ (x i).adeleMatrix.map fun a : 𝔸 E ↦ a.1 w) l
@@ -412,4 +418,4 @@ lemma weak_approximation {S : Set (FinPlace E)} (hS : S.Finite) :
   -- `cayleyMap` is by definition in the range `V.Γ` of `V.ratEmbed`.
   exact ⟨(⟨x, _, rfl⟩, ⟨h, h_triv⟩), h_eq⟩
 
-end New.Space
+end UnitaryGroups.Space

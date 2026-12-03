@@ -2,11 +2,17 @@ module
 
 public import KeyTheorems.GoodTwists.LiftRepresentations.MainSummandWeights
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace New.Selmer
+end New.Selmer
+
 @[expose] public section
 
 noncomputable section
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 /-!
@@ -14,7 +20,7 @@ open GoodTwists.Selmer
 
 For `e : E → ℚ̄_p`, each `g` gives a complex embedding `GoodTwists.Selmer.complexEmbeddingOf e g`, and so
 an infinite place. The infinite places of `E` form a group identified with `(ℤ/q₁)ˣ` through the
-action on the root of unity `New.Parameters.ζ`.
+action on the root of unity `CyclotomicTower.Parameters.ζ`.
 
 The results use two properties of the set `D.bPlaces` of b-places: its members have class `-1`
 modulo `q₀` (`New.Data.placeClass_of_mem_bPlaces`) and it is sparse (`New.Data.sparse`).

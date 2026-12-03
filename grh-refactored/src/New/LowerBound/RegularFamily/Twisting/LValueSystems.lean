@@ -25,7 +25,7 @@ Notions from other files:
 * `New.Data.CriticalPair.ratio`: the ratio |L(z, (ντ^δ)⁻¹)| / |L(z, ν⁻¹)| for a tame character τ and
   a sign δ. Both L-functions omit the Euler factors at the chosen places and their conjugates; the
   numerator also omits those at the places of the modulus of τ and their conjugates.
-* `New.IsFromU1`: a Galois character `ψ` is a character for `Q` if `ψ(Art x) = η(x / x̄)` for an
+* `CyclotomicTower.IsFromU1`: a Galois character `ψ` is a character for `Q` if `ψ(Art x) = η(x / x̄)` for an
   idele class character `η` of modulus `Q` that is trivial at the places over `p`.
 * `New.Data.CriticalPair.IsTwistMeasure`: values, one for each tame character, that are an integral
   measure, take Euler factors when a place is added and give powers of the ratio at twists.
@@ -35,6 +35,8 @@ Notions from other files:
 See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -43,6 +45,7 @@ open New Finset WeilData HeckeChar Data AlgHeckeChar AutChar HasWeight Unitary
 open scoped NumberField
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p] [PadicIso p]

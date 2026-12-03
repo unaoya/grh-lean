@@ -1,4 +1,4 @@
-## grh-snapshot：一変数 `New.CMLattice.exponentAtRoot_spec` から多変数 `New.Parameters.hasNormalForm_atRoot` へ
+## grh-snapshot：一変数 `ThetaFunction.CMLattice.exponentAtRoot_spec` から多変数 `CyclotomicTower.Parameters.hasNormalForm_atRoot` へ
 
 この段の New の宣言 1（一変数の正規形は除く）。モジュールごと：
 
@@ -12,18 +12,18 @@
 
 | Lib の定理 | モジュール | 届く新しい宣言 | 使う New の宣言 |
 |---|---:|---:|---:|
-| `Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 192 | `Parameters.hasNormalForm_atRoot` |
-| `Parameters.norm_daggerForms_le_one` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 69 | `Parameters.hasNormalForm_atRoot` |
-| `CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 19 | `Parameters.hasNormalForm_atRoot` |
-| `CMLattice.rescale_thetaProd_eq_mul_expSubst` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 19 | `Parameters.hasNormalForm_atRoot` |
-| `dvd_sum_subst_sub_couplingSum` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 14 | `Parameters.hasNormalForm_atRoot` |
-| `HasNormalForm.of_dvd_sub` | AutomorphicTheory.ThetaFunction.General.CouplingNormalForm | 13 | `Parameters.hasNormalForm_atRoot` |
-| `Parameters.norm_pow_succ_div_mul_piPrimeInt` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 12 | `Parameters.hasNormalForm_atRoot` |
-| `Parameters.instNumberFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 9 | `Parameters.hasNormalForm_atRoot` |
-| `Parameters.instPrimeSevenModEight` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 6 | `Parameters.hasNormalForm_atRoot` |
-| `constantCoeff_linearSeries` | Foundations.PowerSeries.General.Algebra.IntegralPowerSeries | 2 | `Parameters.hasNormalForm_atRoot` |
+| `CyclotomicTower.Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 192 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `CyclotomicTower.Parameters.norm_daggerForms_le_one` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 69 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `ThetaFunction.CMLattice.rescale_mem_range_of_mem_multiSeriesRing` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 19 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `ThetaFunction.CMLattice.rescale_thetaProd_eq_mul_expSubst` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 19 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `ThetaFunction.dvd_sum_subst_sub_couplingSum` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 14 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `ThetaFunction.HasNormalForm.of_dvd_sub` | AutomorphicTheory.ThetaFunction.General.CouplingNormalForm | 13 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `CyclotomicTower.Parameters.norm_pow_succ_div_mul_piPrimeInt` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 12 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `CyclotomicTower.Parameters.instNumberFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 9 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `CyclotomicTower.Parameters.instPrimeSevenModEight` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 6 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
+| `FormalSeries.constantCoeff_linearSeries` | Foundations.PowerSeries.General.Algebra.IntegralPowerSeries | 2 | `CyclotomicTower.Parameters.hasNormalForm_atRoot` |
 
 大きいもの（届く新しい宣言が 100 以上）に根から届く道：
 
-- `Parameters.hasNormalForm_atRoot` → `Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling`
+- `CyclotomicTower.Parameters.hasNormalForm_atRoot` → `CyclotomicTower.Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling`
 

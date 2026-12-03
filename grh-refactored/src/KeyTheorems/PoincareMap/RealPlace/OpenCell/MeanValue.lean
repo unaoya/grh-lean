@@ -5,14 +5,14 @@ public import KeyTheorems.PoincareMap.RealPlace.OpenCell.GramFibreCoordinates
 /-!
 # The mean value inequality over the Gram matrix of two frames
 
-Let `G₁` be the real unitary group `New.Shape.G₁`, `e = (e₁, …, e_ϱ, z)` its frame, `R°` the fixer
-of the frame, the product of the unipotent group `𝖴⁰ = New.Shape.Form.besselU0` and the compact
+Let `G₁` be the real unitary group `MatrixAlgebra.Shape.G₁`, `e = (e₁, …, e_ϱ, z)` its frame, `R°` the fixer
+of the frame, the product of the unipotent group `𝖴⁰ = MatrixAlgebra.Shape.Form.besselU0` and the compact
 group `H = U(κ)`, and `γ_Z = PoincareMap.RealPlace.gramSection Z` the section of the map that sends `γ` to
-the matrix `Z` of the products of `e` with `γ e`, over the open set `Ω = New.Shape.openCell` of the
+the matrix `Z` of the products of `e` with `γ e`, over the open set `Ω = MatrixAlgebra.Shape.openCell` of the
 invertible `Z` whose inverse has last diagonal entry of absolute value less than `1`.
 
 On the frames `y = γ e` the fibre measure of the Gram map is compared with Haar measure in
-`New.LeGramFibre.mconv_fixerHaar_le`. This file bounds the same fibre measure from below, by `dZ`
+`DiscreteSeries.LeGramFibre.mconv_fixerHaar_le`. This file bounds the same fibre measure from below, by `dZ`
 times a measure on the frames whose products with `e` form the matrix `Z`. Such a frame is `y' Z`
 with `y'` dual to `e`. The first `ϱ` vectors of `y'` are moved by `𝖴⁰`, and the part of the last one
 in `X₀ = ℂ ^ κ` runs over a sphere.
@@ -20,7 +20,7 @@ in `X₀ = ℂ ^ κ` runs over a sphere.
 One can find the measure on the frames over `Z` by letting both frames vary and dividing two
 equalities of fibre measures, the one on pairs of frames, which are tuples of `2 (ϱ + 1)` vectors
 with an invertible Gram matrix, by the one on frames. Here a fibre measure enters only through the
-relation of being at most it (`New.LeFibreMeasure`); the measure over `Z` is computed directly in
+relation of being at most it (`Analysis.LeFibreMeasure`); the measure over `Z` is computed directly in
 coordinates as a lower bound, and the fibre measure on frames is used as an upper bound.
 
 * `PoincareMap.RealPlace.lintegral_eq_lintegral_complexSquaredRadiusDensity_mul_dualFrameOfGram`: Lebesgue measure on the
@@ -50,9 +50,11 @@ Part of the bound on the open cell for the Bessel integrals at a real place; see
 analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -196,7 +198,7 @@ theorem leGramFibre_gramSectionMeasure :
 `s, s'` in the fixer `R°` of the frame and `Z` in the open cell, with density `c 𝗀(Z) ^ (k - 1)`, is
 at most the integral of `f` over `G₁` for Haar measure. Here `γ_Z = PoincareMap.RealPlace.gramSection Z` is
 the element with the matrix `Z` of products of the frame `e` with `γ_Z e`, `k = |κ|`,
-`r = k + 2 ϱ + 1`, `c = New.Shape.openCellConst` is `vol U(k) / vol U(r)` times the area of the unit
+`r = k + 2 ϱ + 1`, `c = MatrixAlgebra.Shape.openCellConst` is `vol U(k) / vol U(r)` times the area of the unit
 sphere in `ℂ ^ k`, and `𝗀 = PoincareMap.RealPlace.gramDiscReal` is `|det Z|²` less the squared absolute
 value of the leading minor of order `ϱ`. -/
 theorem lintegral_gramSection_le {f : 𝔰.G₁ → ℝ≥0∞} (hf : Measurable f) :

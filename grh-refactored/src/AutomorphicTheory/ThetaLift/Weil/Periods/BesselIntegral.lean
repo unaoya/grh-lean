@@ -11,28 +11,28 @@ A hermitian space `V` is graded by `Y`, which presents it as `X` plus a string o
 `B` is its Bessel (Fourier–Jacobi) subgroup. For a second space `V'` graded by `Y'` with a string of
 length `s - 1`, the file determines which terms of a Fourier expansion over rational maps
 `w : V → V'` survive the unipotent twists. Each such `w` can be moved to a map of type
-`New.Grading.AgreesWithStringMap`, and if that map also survives with degrees `Y'.gradeOf`, then
+`UnitaryGroups.Grading.AgreesWithStringMap`, and if that map also survives with degrees `Y'.gradeOf`, then
 that map minus `Y.stringMap Y'` has degree `≥ 0`.
 
 ## Main definitions and results
 
-* `New.Grading.isCocompact_ratBessel`: the adelic group `B` is compact modulo its rational points.
-* `New.Grading.besselMeasure`: the measure that integrates over `B` modulo its rational points.
-* `New.Grading.integral_besselMeasure_eq_of_mean_spec`: such an integral is a fixed multiple of an
+* `UnitaryGroups.Grading.isCocompact_ratBessel`: the adelic group `B` is compact modulo its rational points.
+* `UnitaryGroups.Grading.besselMeasure`: the measure that integrates over `B` modulo its rational points.
+* `UnitaryGroups.Grading.integral_besselMeasure_eq_of_mean_spec`: such an integral is a fixed multiple of an
   integral over `U(X)` modulo its rational points, after averaging over the row of the unipotent
   part.
-* `New.Grading.Survives`: no unipotent twist kills the term at `w`.
-* `New.Grading.exists_agreesWithStringMap`: a rational `w` that is not killed can be moved by a
-  rational unitary element of `V'` to a map of type `New.Grading.AgreesWithStringMap`;
-  `New.Grading.agreesWithStringMap_mul_iff`: that element is unique up to `Y'.besselGroup`.
-* `New.Grading.hasDegreeGe_of_survives`: a map of type `New.Grading.AgreesWithStringMap` is killed
+* `UnitaryGroups.Grading.Survives`: no unipotent twist kills the term at `w`.
+* `UnitaryGroups.Grading.exists_agreesWithStringMap`: a rational `w` that is not killed can be moved by a
+  rational unitary element of `V'` to a map of type `UnitaryGroups.Grading.AgreesWithStringMap`;
+  `UnitaryGroups.Grading.agreesWithStringMap_mul_iff`: that element is unique up to `Y'.besselGroup`.
+* `UnitaryGroups.Grading.hasDegreeGe_of_survives`: a map of type `UnitaryGroups.Grading.AgreesWithStringMap` is killed
   unless `w - Y.stringMap Y'` has degree `≥ 0`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.eichlerMap`: `eichlerMap J x u ς` is v ↦ v + h(u, v)x − h(x, v)(u + ςx), h the form of J.
-* `New.Space.homBicharacter`: the phase `ψ ((j / 2) tr (y† x))` of two adelic maps `x`, `y`.
+* `UnitaryGroups.eichlerMap`: `eichlerMap J x u ς` is v ↦ v + h(u, v)x − h(x, v)(u + ςx), h the form of J.
+* `UnitaryGroups.Space.homBicharacter`: the phase `ψ ((j / 2) tr (y† x))` of two adelic maps `x`, `y`.
 
 ## Relation to the literature
 
@@ -42,25 +42,30 @@ Known; see `AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding` and `Representat
 /-!
 ## The Bessel subgroup, Eichler maps and integrals over [B]
 
-`Y : New.Grading V N X s` presents the hermitian space `V` as `X` plus a string of `s` vectors, with
-Gram matrix `gradedGram` built from a nonzero scalar `N : E`, graded by `New.Grading.gradeOf` (0 on
-`X`, `s - 1 - 2 i` on the string). `New.Grading.unipotent` is the unipotent group that raises
-grades, `New.Grading.inclX` embeds `U(X)`, and `New.Grading.besselGroup` is the Bessel
+`Y : UnitaryGroups.Grading V N X s` presents the hermitian space `V` as `X` plus a string of `s` vectors, with
+Gram matrix `gradedGram` built from a nonzero scalar `N : E`, graded by `UnitaryGroups.Grading.gradeOf` (0 on
+`X`, `s - 1 - 2 i` on the string). `UnitaryGroups.Grading.unipotent` is the unipotent group that raises
+grades, `UnitaryGroups.Grading.inclX` embeds `U(X)`, and `UnitaryGroups.Grading.besselGroup` is the Bessel
 (Fourier–Jacobi) subgroup `B` that contains both. `Y.genericConst` is a nonzero scalar of `E`
 carried by `Y`; with `c` for this scalar, the factors of `Y.shift` are `c`, `-N c` and `-N c²`.
 
 `G E ε` is the adelic group containing the isometries of `V`; `U(X)` is `G E (1 : X → ℤˣ)`, the
-group of the definite space `stdSpace E X`. `New.Space.ratCoordMatrix` is the matrix `x g x⁻¹` of
+group of the definite space `stdSpace E X`. `UnitaryGroups.Space.ratCoordMatrix` is the matrix `x g x⁻¹` of
 `g` in rational coordinates.
 
 `Subgroup.quotMeasure` is the measure that integrates invariant functions over the quotient by a
-subgroup (Haar measure times a cutoff). `New.IsContPeriodic` says that a function is continuous and
-periodic under a subgroup of translations, and `New.quotMean` is its mean over the quotient.
+subgroup (Haar measure times a cutoff). `Analysis.IsContPeriodic` says that a function is continuous and
+periodic under a subgroup of translations, and `Analysis.quotMean` is its mean over the quotient.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-namespace New.Grading
+namespace ThetaLift
+end ThetaLift
+namespace UnitaryGroups.Grading
+open ThetaLift
 
 open Space Matrix MeasureTheory Measure Subgroup Fintype
 
@@ -235,7 +240,7 @@ lemma exists_ratCoordMatrix_eq_eichlerMap (x y : ι → 𝔸 E) (k : ℤ)
     norm_num [star_mul', star_dotProduct_mulVec_comm herm y y, star_toAdele, ← add_mul, ← map_add]
   obtain ⟨u, hu⟩ : ∃ u : G E ε,
       V.ratCoordMatrix u = eichlerMap J x y (toAdele 2⁻¹ * star y ⬝ᵥ J *ᵥ y) :=
-    V.toRatCoords.surjective.exists.mp (New.exists_unitary_eq_eichlerMap herm h_iso h_orth half)
+    V.toRatCoords.surjective.exists.mp (UnitaryGroups.exists_unitary_eq_eichlerMap herm h_iso h_orth half)
   refine ⟨u, ?_, hu⟩
   -- `u - 1 = x (y* J) - (y + ς x) (x* J)`. Its entry `(i, l)` needs `x i ≠ 0` and `y (σ l) ≠ 0`, or
   -- `(y + ς x) i ≠ 0` and `x (σ l) ≠ 0`; either forces `grade i > grade l`.
@@ -262,7 +267,7 @@ quotient of B by its rational points: Haar measure times a chosen cutoff. -/
 noncomputable abbrev besselMeasure : Measure Y.besselGroup :=
   (Y.ratBessel.subgroupOf Y.besselGroup).quotMeasure haar
 
-/-- The measure `New.Grading.besselMeasure` is finite, since the rational points are cocompact in
+/-- The measure `UnitaryGroups.Grading.besselMeasure` is finite, since the rational points are cocompact in
 `B`. -/
 instance isFiniteMeasure_besselMeasure : IsFiniteMeasure Y.besselMeasure :=
   isFiniteMeasure_quotMeasure_of_cocompact _ Y.isCocompact_ratBessel
@@ -335,7 +340,7 @@ private lemma besselRow_eq_of_ratCoordMatrix_eq_eichlerMap {q : Type*} [Fintype 
 /-- Eichler maps translate the row. There is a continuous family `u b` of elements of the unipotent
 group, indexed by the row vectors `b`, such that the row of `n * u b` is `b` plus the row of `n`
 for every unipotent `n`; `u b` is the Eichler map of
-`New.Grading.besselRow_eq_of_ratCoordMatrix_eq_eichlerMap`. -/
+`UnitaryGroups.Grading.besselRow_eq_of_ratCoordMatrix_eq_eichlerMap`. -/
 private lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
     ∃ u : (q × X → 𝔸 E) → G E ε, Continuous u ∧ (∀ b : q × X → 𝔸 E, u b ∈ Y.unipotent) ∧
@@ -512,21 +517,26 @@ lemma integral_besselMeasure_eq_of_mean_spec {q : Type*} [Fintype q]
   rw [← f_quotMean]
   exact integral_add_sub_quotMean_eq_zero f_periodic (row n)
 
-end New.Grading
+end UnitaryGroups.Grading
+namespace ThetaLift
+end ThetaLift
 
 /-!
 ## Rational maps surviving unipotent twists
 
-`New.Grading.gradeOf` is the weight of a basis vector and `New.Grading.stringReversal` the dual
-index. `New.HasDegreeGe w' w d x` says that `x` raises weights by at least `d`.
-`New.Space.formAdjoint` is the adjoint `†`. `New.Grading.stringMap` is the standard map `T` of
-degree `-1`. `New.Grading.AgreesWithStringMap` is agreement with `T` in negative degree on the
+`UnitaryGroups.Grading.gradeOf` is the weight of a basis vector and `UnitaryGroups.Grading.stringReversal` the dual
+index. `UnitaryGroups.HasDegreeGe w' w d x` says that `x` raises weights by at least `d`.
+`UnitaryGroups.Space.formAdjoint` is the adjoint `†`. `UnitaryGroups.Grading.stringMap` is the standard map `T` of
+degree `-1`. `UnitaryGroups.Grading.AgreesWithStringMap` is agreement with `T` in negative degree on the
 vectors of positive weight.
 -/
 
 section SurvivingOrbit
 
-namespace New.Grading
+namespace ThetaLift
+end ThetaLift
+namespace UnitaryGroups.Grading
+open ThetaLift
 
 open Matrix WeilData Finset Space Finite
 
@@ -538,7 +548,7 @@ variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq �
 /-- The term at the rational map `w` survives the unipotent twists, for target weights `D`. Let `T`
 be `Y.stringMap Y'`, and take any `u` in `Y.unipotent` such that `u - 1` has degree at least `2` and
 `w (u - 1)` has degree at least `1` (weights `D` on the target), with `u` written in rational
-coordinates. Then `New.Space.homBicharacter` takes the same value at `(T u, T)` and at
+coordinates. Then `UnitaryGroups.Space.homBicharacter` takes the same value at `(T u, T)` and at
 `(w u, w)`. -/
 abbrev Survives (D : ι' → ℤ) (w : Matrix ι' ι (𝔸 E)) : Prop :=
   ∀ u ∈ Y.unipotent,
@@ -550,7 +560,7 @@ abbrev Survives (D : ι' → ℤ) (w : Matrix ι' ι (𝔸 E)) : Prop :=
 omit [Fintype X'] in
 /-- Let `T` be `Y.stringMap Y'`, the rational map V → V' that kills `X` and the last string vector
 and sends each other string vector to a multiple of the string vector of `V'` with the same number.
-Suppose that `w` survives the unipotent twists for target weights `D` (`New.Grading.Survives`:
+Suppose that `w` survives the unipotent twists for target weights `D` (`UnitaryGroups.Grading.Survives`:
 `homBicharacter` agrees at (T u, T) and (w u, w) for the relevant u in `Y.unipotent`). Then `T† T v`
 and `w† w v` (with † the form adjoint) have the same coordinate `k`, provided that `v p = 0` unless
 the weight of `p` is at least `1` and at least that of `k` plus `2` (`hv`); `(w v) p = 0` unless
@@ -649,7 +659,7 @@ lemma exists_gradeOf_succ_isUnit_stringMap (k : ι')
     grind [sum_eq_single k', sum_eq_zero]
 
 omit [WeilData E] in
-/-- Let `w` be of type `New.Grading.AgreesWithStringMap` and let `γ` lie in `Y.besselGroup`. Then
+/-- Let `w` be of type `UnitaryGroups.Grading.AgreesWithStringMap` and let `γ` lie in `Y.besselGroup`. Then
 `δ w γ` is again of type `AgreesWithStringMap` exactly when `δ` lies in `Y'.besselGroup`. Here `δ`
 and `γ` are taken in rational coordinates. -/
 lemma agreesWithStringMap_mul_iff {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (hγ : γ ∈ Y.besselGroup)
@@ -683,8 +693,8 @@ lemma agreesWithStringMap_mul_iff {w : Matrix ι' ι (𝔸 E)} {γ : G E ε} (h�
 each other string vector to a multiple of the same-numbered string vector of `V'`. Suppose `w`
 agrees with `T` at every entry `(b, a)` where `a` has positive grade and `b` has grade below that
 of `a`. Suppose also that `w` survives the unipotent twists with target weights `Y'.gradeOf`
-(`New.Grading.Survives`): for every `u` in `Y.unipotent` with `u - 1` of degree at least `2` and
-`w (u - 1)` of degree at least `1`, `New.Space.homBicharacter` takes the same value at `(T u, T)`
+(`UnitaryGroups.Grading.Survives`): for every `u` in `Y.unipotent` with `u - 1` of degree at least `2` and
+`w (u - 1)` of degree at least `1`, `UnitaryGroups.Space.homBicharacter` takes the same value at `(T u, T)`
 and at `(w u, w)`. Then `w - T` has degree at least `0`, i.e. its `(b, a)` entry vanishes whenever
 the grade of `b` (`Y'.gradeOf`) is less than the grade of `a` (`Y.gradeOf`). -/
 lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStringMap Y' w)
@@ -773,14 +783,14 @@ private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
     u_ne] at shift_eq
 
 /-- Let `w` be a rational map `V → V'`, meaning an adelic matrix coming from a matrix over `E`, that
-survives the unipotent twists with target weights `0` (`New.Grading.Survives`). That is, for every
+survives the unipotent twists with target weights `0` (`UnitaryGroups.Grading.Survives`). That is, for every
 `u` in `Y.unipotent` with `u - 1` of degree at least `2` and `w (u - 1)` of degree at least `1`,
-`New.Space.homBicharacter` takes the same value at `(T u, T)` and at `(w u, w)`. Here
+`UnitaryGroups.Space.homBicharacter` takes the same value at `(T u, T)` and at `(w u, w)`. Here
 `T = Y.stringMap Y'` is the rational map that kills `X` and the last string vector of `V` and sends
 each other string vector to a multiple of the same-numbered string vector of `V'`. Then some
 rational unitary `δ` of `V'` makes `δ w` (in rational coordinates) agree with `T` at every entry
 `(b, a)` where `a` has positive grade and `b` has grade below that of `a`
-(`New.Grading.AgreesWithStringMap`). -/
+(`UnitaryGroups.Grading.AgreesWithStringMap`). -/
 lemma exists_agreesWithStringMap (w : Matrix ι' ι (𝔸 E)) (hw : w ∈ ratMatrices E ι' ι)
     (survives : Y.Survives Y' 0 w) :
     ∃ δ ∈ V'.Γ, Y.AgreesWithStringMap Y' (V'.ratCoordMatrix δ * w) := by
@@ -830,6 +840,8 @@ lemma exists_agreesWithStringMap (w : Matrix ι' ι (𝔸 E)) (hw : w ∈ ratMat
       toAdele (T₀.submatrix id incl b ⟨a, ha_mem⟩) := by rw [hg]
   simpa [mul_apply, ratCoordMatrix, ratEmbed, ← hT₀, incl] using h_entry
 
-end New.Grading
+end UnitaryGroups.Grading
+namespace ThetaLift
+end ThetaLift
 
 end SurvivingOrbit

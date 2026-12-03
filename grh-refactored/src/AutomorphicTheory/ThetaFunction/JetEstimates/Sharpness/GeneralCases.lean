@@ -5,9 +5,11 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PartnerWeig
 
 /-! # Valuation bounds at split, inert and ramified primes from the frame and degrees -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 open MvPowerSeries Finset Nat Parameters CMLattice NumberField
 
@@ -249,4 +251,4 @@ theorem leastValLE_twelve_of_couplings {k : ℕ}
   · obtain ⟨T, e, j, h_small⟩ := hfit.2.2 p hk h_split
     exact (leastValLE_twelve_of_smallCouplings hlevel hw h_unit h_split h_small).mono (by linarith)
 
-end New
+end ThetaFunction

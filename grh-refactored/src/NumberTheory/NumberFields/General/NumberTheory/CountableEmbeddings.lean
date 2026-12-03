@@ -9,6 +9,8 @@ The relative Steinitz theorem matches embeddings of a countable ring in two alge
 closed fields of the cardinality of the complex numbers. It yields extensions into the complex numbers.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
@@ -25,7 +27,7 @@ open Cardinal IsAlgClosed
 
 A form of Steinitz's theorem (characteristic and cardinality determine an uncountable algebraically
 closed field up to isomorphism), refined so that the isomorphism respects the given embeddings. -/
-lemma New.exists_ringEquiv_extend {L : Type} {K : Type*} [Field L] [IsAlgClosed L] [CommRing K]
+lemma NumberFields.exists_ringEquiv_extend {L : Type} {K : Type*} [Field L] [IsAlgClosed L] [CommRing K]
     [Countable K] (h_mk : #ℂ = #L) (f : K →+* ℂ) (g : K →+* L)
     (hf : Function.Injective f) (hg : Function.Injective g) :
     ∃ σ : ℂ ≃+* L, ∀ a : K, σ (f a) = g a := by
@@ -69,7 +71,7 @@ open Cardinal
 
 /-- Let `D` be a countable ring, `K` a field with `#K ≤ #ℂ`, and `f : D → K`, `φ : D → ℂ`
 injective ring maps. Then `φ` extends along `f` to a ring map `ψ : K → ℂ`. -/
-lemma New.exists_ringHom_complex_extend {D : Type*} {K : Type} [CommRing D] [Countable D] [Field K]
+lemma NumberFields.exists_ringHom_complex_extend {D : Type*} {K : Type} [CommRing D] [Countable D] [Field K]
     {f : D →+* K} {φ : D →+* ℂ} (hf : Function.Injective f) (hφ : Function.Injective φ)
     (h_le : #K ≤ #ℂ) :
     ∃ ψ : K →+* ℂ, ψ.comp f = φ := by

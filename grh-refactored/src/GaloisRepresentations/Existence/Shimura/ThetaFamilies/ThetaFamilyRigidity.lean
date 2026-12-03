@@ -7,7 +7,7 @@ public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELThetaTori
 /-!
 # Theta objects of PEL moduli problems, their pull-backs, and rigidity over local rings
 
-The moduli problem for a PEL datum `D : New.PEL E` is studied through one family `New.ThetaFamily`.
+The moduli problem for a PEL datum `D : Existence.PEL E` is studied through one family `Existence.ThetaFamily`.
 An object is rigid if it satisfies a constancy and spanning condition over Noetherian local rings.
 Over a local Noetherian ring, rigidity yields a criterion for points in the kernel of the
 polarisation to vanish. It also yields the identification of objects related by compatible
@@ -15,26 +15,26 @@ homomorphisms.
 
 ## Main definitions and results
 
-* `New.ThetaFamily`: an abelian scheme with `𝓞 E`-action, theta coordinates and level points.
-* `New.ThetaObject`: a point of the base; its abelian scheme, bundle and level points are
+* `Existence.ThetaFamily`: an abelian scheme with `𝓞 E`-action, theta coordinates and level points.
+* `Existence.ThetaObject`: a point of the base; its abelian scheme, bundle and level points are
   pull-backs.
-* `New.ThetaObject.FullLevelStructure`, `New.ThetaObject.FullLevelStructure.exists_pullback`:
+* `Existence.ThetaObject.FullLevelStructure`, `Existence.ThetaObject.FullLevelStructure.exists_pullback`:
   trivialisations of all torsion, and their pull-back along a local homomorphism to `ℂ`.
-* `New.ThetaObject.HasSpanningCoords`: constant functions and spanning coordinates on every
+* `Existence.ThetaObject.HasSpanningCoords`: constant functions and spanning coordinates on every
   pull-back to a Noetherian local ring; such an object is called rigid.
-* `New.ThetaObject.HasSpanningCoords.eq_zero_of_pairing_eq_zero`: a criterion, in characteristic
+* `Existence.ThetaObject.HasSpanningCoords.eq_zero_of_pairing_eq_zero`: a criterion, in characteristic
   `l`, for a point in the kernel of the polarisation to be zero.
-* `New.ThetaObject.HasSpanningCoords.eq_and_comp_toFamily_eq_of_hom`: for two objects with the same
+* `Existence.ThetaObject.HasSpanningCoords.eq_and_comp_toFamily_eq_of_hom`: for two objects with the same
   map `𝓞 E → B`, a homomorphism that respects the action, the pairing and the level points
   identifies them.
 
 Notions from other files:
-* `New.PEL.levelTorsion`: the level module: the O_E-submodule of (𝔸_f / Ô)^rank of elements killed
+* `Existence.PEL.levelTorsion`: the level module: the O_E-submodule of (𝔸_f / Ô)^rank of elements killed
   by the level 𝔑.
-* `New.Pic.pairing`: for c in Pic A and T-points x, y of A, the class
+* `Existence.Pic.pairing`: for c in Pic A and T-points x, y of A, the class
   ⟨x, y⟩ = (x + y)^*c − x^*c − y^*c + 0^*c in Pic T.
-* `New.Variety.IsSectionLift`: a map H⁰(L) → H⁰(L') that is pull-back along f followed by some
-  isomorphism f^*L ≅ L'; `New.Variety.IsTranslationLift` is the case of a translation, L' = L.
+* `Existence.Variety.IsSectionLift`: a map H⁰(L) → H⁰(L') that is pull-back along f followed by some
+  isomorphism f^*L ≅ L'; `Existence.Variety.IsTranslationLift` is the case of a translation, L' = L.
 
 ## Relation to the literature
 
@@ -43,13 +43,15 @@ Known; see `Lib.Shimura.ThetaModuli.UniversalFamily`,
 for sources.
 -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 /-! ## Theta objects of a family and their pull-backs along base morphisms -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory NumberField Variety Over LineBundle
   OverMorphism Matrix Spec Pic
@@ -57,7 +59,7 @@ open CategoryTheory AlgebraicGeometry MonoidalCategory NumberField Variety Over 
 variable {E : Type} [Field E] [CMBase E] (D : PEL E)
 
 /-- A family for the PEL data `D`: an abelian scheme `total` with `𝓞 E`-action over an
-`𝓞 E`-scheme `S`, of relative dimension `New.Variety.abelianDim E D.Index`, with a line bundle
+`𝓞 E`-scheme `S`, of relative dimension `UnitaryGroups.Variety.abelianDim E D.Index`, with a line bundle
 `lineBundle` whose coordinates separate points and with level points `levelPoints`. Over local
 rings the coordinates are theta coordinates (`theta_law`), and the action on the Lie algebra
 satisfies a rank one condition (`signature`). An affine point of `S` over `𝓞 E` is determined by
@@ -135,7 +137,7 @@ respects the group law and the `𝓞 E`-action. -/
 lemma isGroupBaseChange : IsGroupBaseChange x x.toFamily := isGroupBaseChange_counit _
 
 /-- The abelian scheme of an object is smooth of relative dimension
-`New.Variety.abelianDim E D.Index`. -/
+`UnitaryGroups.Variety.abelianDim E D.Index`. -/
 instance smoothOfRelativeDimension :
     SmoothOfRelativeDimension (abelianDim E D.Index) x.groupScheme.hom := by
   -- `simp` writes the structure map of the pull-back as `pullback.snd`, which has the instance
@@ -240,7 +242,7 @@ def schemeMap : Over.map b x'.groupScheme ⟶ x.groupScheme :=
 lemma comp_toFamily : h.schemeMap.left ≫ x.toFamily.left = x'.toFamily.left :=
   x.isGroupBaseChange.isPullback.lift_fst _ _ _
 
-/-- For x' the pull-back of x along b, the map `New.ThetaObject.IsPullbackAlong.schemeMap` is a base
+/-- For x' the pull-back of x along b, the map `Existence.ThetaObject.IsPullbackAlong.schemeMap` is a base
 change along b that respects the group law and the `𝓞 E`-action. -/
 lemma isGroupBaseChange : IsGroupBaseChange b h.schemeMap := by
   -- The square of `h.schemeMap` followed by that of `x.toFamily` is the pull-back square of
@@ -319,7 +321,7 @@ lemma IsPullbackAlong.baseHom_eq_comp [CommRing K] {φ : R →+* K}
 
 /-- The properties of a logarithm at one point. Here `ω` maps the `C`-points of `y.groupScheme` to
 `C` for all rings `C`, `x` is a `C`-point, `ψ : C → C'` is a ring map and `b` is an integer.
-`New.ThetaObject.IsTangentLog` asks these properties when `ψ` is onto with square-zero kernel and
+`Existence.ThetaObject.IsTangentLog` asks these properties when `ψ` is onto with square-zero kernel and
 `x` vanishes modulo that kernel. -/
 structure IsTangentLogAt (b : ℤ)
     (ω : ∀ ⦃C : CommRingCat⦄ ⦃t : Spec C ⟶ Spec ⟨R⟩⦄, (Over.mk t ⟶ y.groupScheme) → C)
@@ -338,7 +340,7 @@ structure IsTangentLogAt (b : ℤ)
     (a : Over.mk t₁ ⟶ Over.mk t) : a.left = Spec.map χ → ω (a ≫ x) = χ (ω x)
 
 /-- `ω` is a logarithm of `y` along the line of the signature for `b`: it satisfies
-`New.ThetaObject.IsTangentLogAt` at every point that vanishes modulo a square-zero kernel. -/
+`Existence.ThetaObject.IsTangentLogAt` at every point that vanishes modulo a square-zero kernel. -/
 def IsTangentLog (b : ℤ)
     (ω : ∀ ⦃C : CommRingCat⦄ ⦃t : Spec C ⟶ Spec ⟨R⟩⦄, (Over.mk t ⟶ y.groupScheme) → C) : Prop :=
   ∀ ⦃C C' : CommRingCat⦄ ⦃ψ : C ⟶ C'⦄ [IsSqZeroExt ψ] ⦃t : Spec C ⟶ Spec ⟨R⟩⦄
@@ -348,11 +350,11 @@ variable [IsLocalRing R] {y}
 
 /-- Let `y` be an object of the family over a local ring `R` such that the ring map
 `y.baseHom : 𝓞 E → R` induced by `y` kills `β - b` for an integer `b`. Then `y` has a logarithm
-along the line of the signature for `b` (`New.ThetaObject.IsTangentLog`), the line of the Lie
+along the line of the signature for `b` (`Existence.ThetaObject.IsTangentLog`), the line of the Lie
 algebra that contains the image of `star D.β - b` (field `signature` of the family). This is a map
 `ω` that sends, for every ring `C` and every `t : Spec C ⟶ Spec R`, each `C`-point over `t` of the
 group scheme `y.groupScheme` to an element of `C`, and that satisfies
-`New.ThetaObject.IsTangentLogAt` at every point that vanishes modulo a square-zero kernel. -/
+`Existence.ThetaObject.IsTangentLogAt` at every point that vanishes modulo a square-zero kernel. -/
 lemma exists_isTangentLog {b : ℤ} (hb : y.baseHom (D.β - b) = 0) :
     ∃ ω : ∀ ⦃C : CommRingCat⦄ ⦃t : Spec C ⟶ Spec ⟨R⟩⦄, (Over.mk t ⟶ y.groupScheme) → C,
       y.IsTangentLog b ω := by
@@ -400,7 +402,7 @@ lemma exists_isTangentLog {b : ℤ} (hb : y.baseHom (D.β - b) = 0) :
     -- `using!`: the two sides agree only after unfolding `Over.map` and `pointEquiv`
     simpa using! congrFun h_comp k
 
-/-- The five properties of a logarithm (`New.ThetaObject.exists_isTangentLog`) as one conjunction:
+/-- The five properties of a logarithm (`Existence.ThetaObject.exists_isTangentLog`) as one conjunction:
 (a) equivariance, (b) kernel, (c) additivity, (d) infinitesimal values, (e) naturality. -/
 lemma exists_tangent_log {b : ℤ} (hb : y.baseHom (D.β - b) = 0) :
     ∃ ω : ∀ ⦃C : CommRingCat⦄ ⦃t : Spec C ⟶ Spec ⟨R⟩⦄, (Over.mk t ⟶ y.groupScheme) → C,
@@ -481,11 +483,11 @@ lemma FullLevelStructure.exists_pullback {φ : R →+* ℂ}
 
 end ThetaObject
 
-end New
+end Existence
 
 /-! ## Rigid objects; the theta structure of an object over a local ring -/
 
-namespace New.ThetaObject
+namespace Existence.ThetaObject
 
 open AlgebraicGeometry Variety
 
@@ -517,18 +519,18 @@ lemma isThetaStructure [IsLocalRing R] :
       x.isProjEmbedding.isLinearSystem x.thetaConstants :=
   (X.theta_law x x.isGroupBaseChange).choose_spec
 
-end New.ThetaObject
+end Existence.ThetaObject
 
 /-!
 ## Consequences of rigidity: the polarisation kernel and compatible maps
 
-Two consequences of rigidity for objects of a family `New.ThetaFamily` of abelian schemes embedded
+Two consequences of rigidity for objects of a family `Existence.ThetaFamily` of abelian schemes embedded
 by theta coordinates, over a local noetherian ring.
 
 For a class `c`, `c.atPoint y` is `y^* c`.
 -/
 
-namespace New.ThetaObject.HasSpanningCoords
+namespace Existence.ThetaObject.HasSpanningCoords
 
 open CategoryTheory AlgebraicGeometry Variety Over Category
 
@@ -537,12 +539,12 @@ variable {E k : Type} {B : Type} [Field E] [CMBase E] {D : PEL E} [Field k]
   {X : ThetaFamily D Z τ} {x : ThetaObject X (Spec ⟨k⟩)}
   [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
 
-/-- Let `x` be a rigid object (`New.ThetaObject.HasSpanningCoords`) over a field `k` of prime
+/-- Let `x` be a rigid object (`Existence.ThetaObject.HasSpanningCoords`) over a field `k` of prime
 characteristic `l`: on every pull-back of `x` to a noetherian local ring, the global functions on
 the abelian scheme are constant and the coordinates span the sections of the line bundle. Let `w` be
 a pull-back of `x` to `S`, and `y` a point of `w.groupScheme` with values in a local noetherian ring
 `B`. Suppose that (a) `l ^ m` kills the restriction of `y` to some nonempty affine scheme over
-`Spec B`, and (b) `y` is in the kernel of the polarisation: it pairs to zero (`New.Pic.pairing`)
+`Spec B`, and (b) `y` is in the kernel of the polarisation: it pairs to zero (`Existence.Pic.pairing`)
 with every point, after any base change. Then `y = 0`. -/
 lemma eq_zero_of_pairing_eq_zero (hx : x.HasSpanningCoords) {l : ℕ} [hl : Fact l.Prime] [CharP k l]
     {S : Scheme} {b : S ⟶ Spec (CommRingCat.of k)} {w : ThetaObject X S}
@@ -585,7 +587,7 @@ lemma eq_zero_of_pairing_eq_zero (hx : x.HasSpanningCoords) {l : ℕ} [hl : Fact
   exact EmbeddingLike.map_eq_zero_iff.mpr <| eq_zero_of_nsmul_eq_zero_of_comp_eq_zero
     x'.smoothOfRelativeDimension x'.isThetaStructure.isUnit_card h_card h_fibre
 
-/-- Rigidity. Let x be a rigid object (`New.ThetaObject.HasSpanningCoords`) over the field k, x₁ its
+/-- Rigidity. Let x be a rigid object (`Existence.ThetaObject.HasSpanningCoords`) over the field k, x₁ its
 pull-back along b to a local noetherian ring B, and x₂ another object over B. Let j : x₁ → x₂ be an
 O_E-linear homomorphism of the group schemes that respects the maps from O_E (`h_baseHom`), the
 pairings of the line bundles (`h_pairing`) and the level points (`h_levelPoints`). Then x₁ = x₂, and
@@ -621,6 +623,6 @@ lemma eq_and_comp_toFamily_eq_of_hom (hx : x.HasSpanningCoords) {x₁ x₂ : The
     simp [← levelPoints_comp_toFamily, ← h_levelPoints l, ← lineBundle.eq_1, h_pull]
   exact ⟨h_base, X.embeds.ext h_pull (by aesop)⟩
 
-end New.ThetaObject.HasSpanningCoords
+end Existence.ThetaObject.HasSpanningCoords
 
 end

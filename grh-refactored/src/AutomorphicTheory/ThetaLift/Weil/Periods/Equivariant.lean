@@ -6,28 +6,28 @@ public import Representations.UnitaryGroups.Weil.Periods.Grading
 /-!
 # The character `ψ_U` and the function `𝒲_φ`
 
-Let `Y` be a grading of the hermitian space `V` (`New.Grading`): a splitting of its basis into a
+Let `Y` be a grading of the hermitian space `V` (`UnitaryGroups.Grading`): a splitting of its basis into a
 set `X` and a string of `s` vectors. It gives the Bessel group `R = U ⋊ H`
-(`New.Grading.besselGroup`). Here `U` (`New.Grading.unipotent`) is the group of points whose matrix
+(`UnitaryGroups.Grading.besselGroup`). Here `U` (`UnitaryGroups.Grading.unipotent`) is the group of points whose matrix
 in rational coordinates, minus `1`, raises grades, and `H` is the unitary group of the standard
-definite space on `X`, embedded by `New.Grading.inclX`. Write `U^{≥2}` for the points whose matrix
+definite space on `X`, embedded by `UnitaryGroups.Grading.inclX`. Write `U^{≥2}` for the points whose matrix
 minus `1` raises grades by at least `2`.
 
-This file defines the projection `R → H` (`New.Grading.leviPart`) and the function
-`ψ_U (u) = ψ (½ ȷ tr (𝔢 u))` (`New.Grading.unipotentChar`). It shows that `ψ_U` is a character on
+This file defines the projection `R → H` (`UnitaryGroups.Grading.leviPart`) and the function
+`ψ_U (u) = ψ (½ ȷ tr (𝔢 u))` (`UnitaryGroups.Grading.unipotentChar`). It shows that `ψ_U` is a character on
 `U^{≥2}(𝔸)`, trivial on rational points and invariant under conjugation by `H(𝔸)`. It defines
-`ψ_U`-equivariant functions on `[R]` (`New.Grading.IsEquivariant`) and the function `𝒲_φ`
-(`New.Grading.sourceFn`) of an algebraic form `φ`. It shows that `𝒲_φ` is `ψ_U`-equivariant when `s`
+`ψ_U`-equivariant functions on `[R]` (`UnitaryGroups.Grading.IsEquivariant`) and the function `𝒲_φ`
+(`UnitaryGroups.Grading.sourceFn`) of an algebraic form `φ`. It shows that `𝒲_φ` is `ψ_U`-equivariant when `s`
 is odd, since then `U = U^{≥2}`, and that it is the only such function with its values on `H`.
 
 Notions from other files:
-* `New.Grading.gradeOf`: the grade of a basis index, `0` on `X` and `s - 1 - 2 i` on the string
+* `UnitaryGroups.Grading.gradeOf`: the grade of a basis index, `0` on `X` and `s - 1 - 2 i` on the string
   vector `i`.
-* `New.HasDegreeGe w' w d x`: the matrix `x` raises grades by at least `d`, that is `x b a = 0`
+* `UnitaryGroups.HasDegreeGe w' w d x`: the matrix `x` raises grades by at least `d`, that is `x b a = 0`
   whenever `w' b < w a + d`.
-* `New.Grading.shift`: the rational endomorphism `𝔢` of `V` that sends each string vector to a
+* `UnitaryGroups.Grading.shift`: the rational endomorphism `𝔢` of `V` that sends each string vector to a
   multiple of the next one and kills `X` and the last string vector.
-* `New.algFormCoeff 1 t φ`: the function `h ↦ t (conjWeylRep κ e h_∞⁻¹ (φ h_fin))` on `H(𝔸)` of an
+* `AutomorphicForm.algFormCoeff 1 t φ`: the function `h ↦ t (conjWeylRep κ e h_∞⁻¹ (φ h_fin))` on `H(𝔸)` of an
   algebraic form `φ` and a linear functional `t` on its values.
 
 ## Relation to the literature
@@ -35,11 +35,16 @@ Notions from other files:
 Known; see `AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open MeasureTheory Matrix
 noncomputable section
-namespace New.Grading
+namespace ThetaLift
+end ThetaLift
+namespace UnitaryGroups.Grading
+open ThetaLift
 variable {E ι X : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
   {s : ℕ} {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} (Y : Grading V N X s)
 
@@ -399,6 +404,8 @@ def besselReal : Subgroup (GInf E ε) := Y.besselGroup.comap (MonoidHom.inl (GIn
 instance : IsClosed (Y.besselReal : Set (GInf E ε)) :=
   (inferInstance : IsClosed (Y.besselGroup : Set (G E ε))).preimage (Continuous.prodMk_left 1)
 
-end New.Grading
+end UnitaryGroups.Grading
+namespace ThetaLift
+end ThetaLift
 
 end

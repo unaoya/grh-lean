@@ -9,38 +9,40 @@ public import Foundations.LinearAlgebra.Adelic.Unitary.Topology
 /-!
 # The additive character, Haar measures and the rational lattice in the adeles
 
-The adeles `New.𝔸` of a number field `E` are one copy of `ℂ` for each infinite place, times the
-finite adeles `New.𝔸f`; this is the adele ring when `E` is totally complex. `New.Ô` is the ring of
+The adeles `NumberFields.𝔸` of a number field `E` are one copy of `ℂ` for each infinite place, times the
+finite adeles `NumberFields.𝔸f`; this is the adele ring when `E` is totally complex. `NumberFields.Ô` is the ring of
 integral finite adeles. The file defines the standard additive character and the Haar measures
-used in Fourier analysis on `New.𝔸`. For a totally complex field `E`, it proves that `E`, embedded
-diagonally by `New.toAdele`, is a cocompact lattice of covolume one, and so are vectors and matrices
+used in Fourier analysis on `NumberFields.𝔸`. For a totally complex field `E`, it proves that `E`, embedded
+diagonally by `NumberFields.toAdele`, is a cocompact lattice of covolume one, and so are vectors and matrices
 over `E`. The proof uses a fundamental domain built from a fractional ideal.
 
 ## Main definitions and results
 
-* `New.ψf`: the character of the finite adeles that is trivial on `New.Ô` (`New.ψf_eq_one_of_mem`)
-  and is `𝐞 (tr a)` on `a ∈ E` (`New.ψf_coe`), where `𝐞 t = exp (2πi t)`. These two properties
+* `NumberFields.ψf`: the character of the finite adeles that is trivial on `NumberFields.Ô` (`NumberFields.ψf_eq_one_of_mem`)
+  and is `𝐞 (tr a)` on `a ∈ E` (`NumberFields.ψf_coe`), where `𝐞 t = exp (2πi t)`. These two properties
   define it, since every finite adele is an element of `E` plus an integral one.
-* `New.stdAddChar`: its product with `𝐞 (-∑_w 2 re x_w)`. Here `x_w` is the component of the adele
+* `NumberFields.stdAddChar`: its product with `𝐞 (-∑_w 2 re x_w)`. Here `x_w` is the component of the adele
   at the infinite place `w`.
-* `New.volume_Ô`: `volume` on the finite adeles gives `New.Ô` the mass `New.volÔ`. On a completion
-  `New.LocField w`, `volume` gives the local integers mass one (`New.volume_LocInt`). On the adeles
+* `NumberFields.volume_Ô`: `volume` on the finite adeles gives `NumberFields.Ô` the mass `NumberFields.volÔ`. On a completion
+  `NumberFields.LocField w`, `volume` gives the local integers mass one (`NumberFields.volume_LocInt`). On the adeles
   it is the product with Lebesgue measure on each `ℂ`.
-* `New.ratAdeles`, `New.ratVectors`, `New.ratMatrices`: the rational points, vectors and matrices.
-* `New.HasFundDomain`: a compact set contains a fundamental domain of volume one.
-* `New.IsCovolOneLattice`: a discrete cocompact subgroup whose quotient measure has mass one.
+* `NumberFields.ratAdeles`, `NumberFields.ratVectors`, `NumberFields.ratMatrices`: the rational points, vectors and matrices.
+* `NumberFields.HasFundDomain`: a compact set contains a fundamental domain of volume one.
+* `NumberFields.IsCovolOneLattice`: a discrete cocompact subgroup whose quotient measure has mass one.
 
 Notions from other files:
-* `New.LocField`, `New.LocInt`: The completion E_w of E at the finite place w and its ring of
+* `NumberFields.LocField`, `NumberFields.LocInt`: The completion E_w of E at the finite place w and its ring of
   integers.
-* `New.PlaceEmbedding E`: a choice, for each infinite place `w`, of a complex embedding `Φ w` of
-  `E` that induces `w`. The map `New.toAdele` uses these embeddings at the infinite places.
+* `NumberFields.PlaceEmbedding E`: a choice, for each infinite place `w`, of a complex embedding `Φ w` of
+  `E` that induces `w`. The map `NumberFields.toAdele` uses these embeddings at the infinite places.
 
 ## Relation to the literature
 
 For totally complex `E` the file proves a known result: a number field is a discrete subgroup of its
 adeles with compact quotient, here with a measure for which the covolume is one.
 -/
+
+open Analysis MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -49,9 +51,9 @@ noncomputable section
 /-!
 ## A fundamental domain for a fractional ideal and its volume
 
-`New.fractionalProductDomain` is the fractional ideal's fundamental parallelotope. Its
+`NumberFields.fractionalProductDomain` is the fractional ideal's fundamental parallelotope. Its
 product with the integral finite adeles is a fundamental domain for rational translations
-by `New.fractionalProductDomain_spec`.
+by `NumberFields.fractionalProductDomain_spec`.
 -/
 
 section FundamentalDomain
@@ -60,14 +62,14 @@ open MeasureTheory NumberField mixedEmbedding ZSpan nonZeroDivisors
 
 /-- The infinite part of a product fundamental domain, using the fractional ideal lattice
 basis from Mathlib. -/
-def New.fractionalProductDomain {I V : Type*} [Field I] [NumberField I]
+def NumberFields.fractionalProductDomain {I V : Type*} [Field I] [NumberField I]
     [NormedAddCommGroup V] [NormedSpace ℝ V] (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ)
     (e : mixedSpace I ≃ₗ[ℝ] V) : Set V :=
   fundamentalDomain ((fractionalIdealLatticeBasis I J).map e)
 
 open scoped Classical in
 /-- Measurability, boundedness, volume and the translation rule for the product domain. -/
-lemma New.fractionalProductDomain_spec {I V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+lemma NumberFields.fractionalProductDomain_spec {I V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [MeasureSpace V] [BorelSpace V] [AddCommGroup W] [Field I] [NumberField I] (j : I →+ V × W)
     (O : AddSubgroup W) (J : (FractionalIdeal (𝓞 I)⁰ I)ˣ) (hO : ∀ a : I, (j a).2 ∈ O ↔ a ∈ J.val)
     (h_approx : ∀ w : W, ∃ a : I, w - (j a).2 ∈ O)
@@ -112,14 +114,14 @@ end FundamentalDomain
 ## The standard additive character and the Haar measures on adeles
 
 Instances give the topological and measurable structure of the adeles, the finite adeles, the
-completions `New.LocField w` and the unitary groups `New.U J` of complex matrices.
+completions `NumberFields.LocField w` and the unitary groups `MatrixAlgebra.U J` of complex matrices.
 -/
 
 section AdditiveCharDefs
 
 open NumberField MeasureTheory Measure FourierTransform Algebra AddChar QuotientAddGroup
 
-namespace New
+namespace NumberFields
 
 variable (E : Type*) [Field E] [NumberField E]
 
@@ -154,7 +156,7 @@ def ψf : AddChar (𝔸f E) Circle :=
           fun a ha ↦ fourierChar_trace_eq_one E (algebraMap_mem_Ô.1 (by aesop))⟩)
       (mk' (Ô E).toAddSubgroup)
 
-/-- The standard additive character of `New.𝔸 E` (the adele ring when E is totally complex): the
+/-- The standard additive character of `NumberFields.𝔸 E` (the adele ring when E is totally complex): the
 product of exp(−2πi ∑_w 2 Re x_w) over the infinite places and ψ_f of the finite part. -/
 def stdAddChar : AddChar (𝔸 E) Circle where
   toFun x := 𝐞 (-∑ w : InfinitePlace E, 2 * (x.1 w).re) * ψf E x.2
@@ -216,12 +218,12 @@ deriving instance PolishSpace, LocallyCompactSpace, BorelSpace, IsTopologicalRin
 
 instance : SigmaFinite (volume (α := 𝔸 E)) := inferInstance
 
-/-- The measure `volume` on `New.𝔸 E` (the adeles, when E is totally complex) is an additive Haar
+/-- The measure `volume` on `NumberFields.𝔸 E` (the adeles, when E is totally complex) is an additive Haar
 measure. -/
 instance isAddHaarMeasure_𝔸 : IsAddHaarMeasure (volume (α := 𝔸 E)) :=
   prod.instIsAddHaarMeasure volume volume
 
-end New
+end NumberFields
 
 end AdditiveCharDefs
 
@@ -232,7 +234,7 @@ section RationalLattice
 open NumberField MeasureTheory InfinitePlace IsTotallyComplex Metric Matrix QuotientAddGroup
 open scoped Pointwise
 
-namespace New
+namespace NumberFields
 
 /-- A complex embedding `φ` is the chosen embedding `Φ` of its place or the conjugate of it. -/
 lemma Φ_mk_eq_or_star_eq {E : Type*} [Field E] [PlaceEmbedding E] (φ : E →+* ℂ) :
@@ -456,17 +458,17 @@ lemma adelicDomain_toAdele_spec :
   obtain ⟨he, h_emb⟩ := mixedEquiv_spec (E := E)
   exact adelicDomain_spec (RingHom.pi Φ : E →+* (InfinitePlace E → ℂ)) _ he h_emb
 
-/-- For totally complex `E` the rational points `New.ratAdeles E` form a lattice of covolume one in
+/-- For totally complex `E` the rational points `NumberFields.ratAdeles E` form a lattice of covolume one in
 the adeles of `E`: a discrete subgroup whose compact quotient has measure one. -/
 instance isCovolOneLattice_ratAdeles : IsCovolOneLattice (ratAdeles E) := by
   exact (adelicDomain_toAdele_spec (E := E)).isCovolOneLattice
 
-/-- For totally complex `E` and finite `n` the rational vectors `New.ratVectors E n` form a lattice
+/-- For totally complex `E` and finite `n` the rational vectors `NumberFields.ratVectors E n` form a lattice
 of covolume one in the adelic vectors indexed by `n`. -/
 instance isCovolOneLattice_ratVectors : IsCovolOneLattice (ratVectors E n) := by
   exact (adelicDomain_toAdele_spec (E := E)).pi.isCovolOneLattice
 
-/-- For totally complex `E` and finite `m`, `n` the rational matrices `New.ratMatrices E m n` form
+/-- For totally complex `E` and finite `m`, `n` the rational matrices `NumberFields.ratMatrices E m n` form
 a lattice of covolume one in the adelic `m × n` matrices. -/
 instance isCovolOneLattice_ratMatrices [Fintype m] : IsCovolOneLattice (ratMatrices E m n) := by
   exact (adelicDomain_toAdele_spec (E := E)).pi.pi.isCovolOneLattice
@@ -512,7 +514,7 @@ variable [StarAddMonoid B] [ContinuousStar B]
 
 instance : IsClosed (X := B) (selfAdjoint B) := isClosed_fixedPoints continuous_star
 
-end New
+end NumberFields
 
 end RationalLattice
 

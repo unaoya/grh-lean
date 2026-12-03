@@ -9,11 +9,13 @@ For the chosen complex conjugation `c` of `Ω`, the map `g ↦ c g c` preserves 
 when `E` is a CM field.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ClassField
 
 variable {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
 
@@ -39,11 +41,11 @@ lemma cmConj_algebraMap (x : E) : cmConj (algebraMap E Ω x) = algebraMap E Ω (
   exact j.injective (by rw [hj, h_star])
 
 /-- The endomorphism `g ↦ c g c` of `Gal(Ω/E)`, where `c` is the chosen complex conjugation
-`New.cmConj`. -/
+`ClassField.cmConj`. -/
 def conjGal : Gal(Ω/E) →* Gal(Ω/E) :=
   MonoidHom.mk' (fun g ↦ { cmConj * g.restrictScalars ℚ * cmConj with commutes' := by simp })
     (by aesop)
 
-end New
+end ClassField
 
 end

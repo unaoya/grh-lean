@@ -9,9 +9,11 @@ public import Foundations.LinearAlgebra.General.Groups.BesselGroups
 Evaluation at distinct residue classes spans the dual in bounded degree.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New.Average
+namespace SchurModule.Average
 
 open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset Nat Fintype
 
@@ -79,6 +81,6 @@ lemma eq_top_of_eval_monomial {W O σ : Type} [CommRing W] [IsLocalRing W] [Comm
   exact (hF_hom.mul (hg.map _)).eq_zero_of_forall_eval_eq_zero_of_le_card h_eval
     ((Nat.cast_le.2 hW).trans (Cardinal.natCast_toNat_le _))
 
-end New.Average
+end SchurModule.Average
 
 end

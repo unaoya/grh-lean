@@ -8,9 +8,15 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 Negating a sign vector complements its negative entries, and the counts add under disjoint union.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace MatrixAlgebra.Exchange
+end MatrixAlgebra.Exchange
+
 @[expose] public section
 
-namespace New.Exchange
+namespace MatrixAlgebra.Exchange
+open NumberFields.Exchange
 
 open Finset Fintype Equiv Matrix
 
@@ -25,4 +31,4 @@ lemma negCount_neg_add : negCount (-a) + negCount a = Fintype.card α := by
 lemma negCount_sumElim : negCount (a ⊕ᵥ b) = negCount a + negCount b :=
   (card_congr subtypeSum).trans card_sum
 
-end New.Exchange
+end MatrixAlgebra.Exchange

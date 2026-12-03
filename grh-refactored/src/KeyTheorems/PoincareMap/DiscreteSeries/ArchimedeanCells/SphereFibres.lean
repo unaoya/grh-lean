@@ -26,12 +26,14 @@ along spheres; no reference is recorded here.
 Elementary: polar coordinates.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory Measure ProbabilityTheory Matrix Real Fintype Set RealPlace
 

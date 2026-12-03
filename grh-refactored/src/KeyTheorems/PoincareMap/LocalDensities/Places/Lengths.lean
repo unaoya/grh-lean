@@ -73,17 +73,17 @@ formula acts on the orthonormal coordinates off both blocks.
   notions compared in `KeyTheorems.PoincareMap.LocalDensities.Places.TwoGauges`.
 
 Notions from other files:
-* `New.Shape.BesselIndex`: the index set of the basis e_a, x_i, z, e*_a (a < ϱ) of V; the x_i and z
+* `MatrixAlgebra.Shape.BesselIndex`: the index set of the basis e_a, x_i, z, e*_a (a < ϱ) of V; the x_i and z
   form the middle block.
-* `New.Shape.Form.splitGram`: the Gram matrix of ϱ hyperbolic planes and a middle space with Gram
-  matrix `T`; `New.Floors.IsHermitianUnit` says that it is hermitian and invertible, and `T.G` is
+* `MatrixAlgebra.Shape.Form.splitGram`: the Gram matrix of ϱ hyperbolic planes and a middle space with Gram
+  matrix `T`; `MatrixAlgebra.Floors.IsHermitianUnit` says that it is hermitian and invertible, and `T.G` is
   its unitary group.
-* `New.BesselIndex.level`, `PoincareMap.Floors.FloorGroups.floorOf`: e_a has level `a`, the middle block
+* `MatrixAlgebra.BesselIndex.level`, `PoincareMap.Floors.FloorGroups.floorOf`: e_a has level `a`, the middle block
   level `ϱ`, e*_a level `2ϱ - a`; both e_a and e*_a have floor `a`, z has floor `ϱ` and the x_i have
   floor `ϱ + 1`.
-* `New.Shape.Form.partialUnitriangularGroup`: the group R^(l), for l ≤ ϱ + 1 unitriangular on the
+* `MatrixAlgebra.Shape.Form.partialUnitriangularGroup`: the group R^(l), for l ≤ ϱ + 1 unitriangular on the
   first l vectors of the frame (e_0, …, e_(ϱ-1), e_ϱ = z).
-* `New.Shape.Form.unipotentBelow`: the group U_(<l) of the isometries that are unitriangular when
+* `MatrixAlgebra.Shape.Form.unipotentBelow`: the group U_(<l) of the isometries that are unitriangular when
   the basis vectors of floor at least l are all given the middle level `ϱ`.
 
 ## Relation to the literature
@@ -93,14 +93,19 @@ Source: new. Part of the proof of the Poincaré map estimate, shown for this pro
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for the global estimate.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace PoincareMap.Floors
+end PoincareMap.Floors
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 section Size
 

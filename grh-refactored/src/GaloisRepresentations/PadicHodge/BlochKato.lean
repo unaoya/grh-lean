@@ -9,43 +9,43 @@ public import NumberTheory.NumberFields.ClassField.Places.PadicRootsOfUnity
 # Bloch–Kato crystalline cocycles: reduction modulo p^m, rank and vanishing
 
 Let `T` be a finite free `ℤ_[p]`-module of rank d with an action `ρ` of a group Γ, and let
-j = `𝒥.toGp`, given by the structure `𝒥 : New.Period.OverGp Γ p`, map Γ with open image of index n
-to the absolute Galois group `New.Gp` of ℚ_p. The Bloch–Kato cocycles
-Z_f(T) = `New.Period.crysCocycles ρ` are the maps Γ → T that become coboundaries over the period
-ring B = `New.Period.Bmax`. χ = `New.Period.χ` is the cyclotomic character `New.cyclotomicGp`
+j = `𝒥.toGp`, given by the structure `𝒥 : ClassField.Period.OverGp Γ p`, map Γ with open image of index n
+to the absolute Galois group `NumberFields.Gp` of ℚ_p. The Bloch–Kato cocycles
+Z_f(T) = `PadicHodge.Period.crysCocycles ρ` are the maps Γ → T that become coboundaries over the period
+ring B = `PadicHodge.Period.Bmax`. χ = `PadicHodge.Period.χ` is the cyclotomic character `NumberFields.cyclotomicGp`
 composed with j. The file proves basic properties of Z_f(T), builds admissible extensions from
 crystalline cocycles of potentially crystalline representations, studies reduction modulo p^m, and
 computes the rank of Z_f(T) and its vanishing.
 
 ## Main definitions and results
 
-* `New.Period.IsPotentiallyCrystalline.exists_hodge_basis`: for potentially crystalline T, in a
+* `PadicHodge.Period.IsPotentiallyCrystalline.exists_hodge_basis`: for potentially crystalline T, in a
   ℤ_p-basis of T, an automorphism of B_dR^ι that makes the action of Γ coordinatewise and carries
   (B_dR^+)^ι to the lattice given by the jumps of T.
-* `New.Period.extensionRep`, `New.Period.isAdmissible_extensionRep`: the extension of a trivial
-  module by T given by cocycles in `New.Period.crysCocycles` is admissible along the same filter as
-  T (`New.Period.IsAdmissible`).
-* `New.Period.IsPotentiallyCrystalline.reducedCocycle`: for an equivariant additive map `q` from `T`
+* `PadicHodge.Period.extensionRep`, `PadicHodge.Period.isAdmissible_extensionRep`: the extension of a trivial
+  module by T given by cocycles in `PadicHodge.Period.crysCocycles` is admissible along the same filter as
+  T (`PadicHodge.Period.IsAdmissible`).
+* `PadicHodge.Period.IsPotentiallyCrystalline.reducedCocycle`: for an equivariant additive map `q` from `T`
   to a discrete module `V` with kernel `p ^ m T`, the map sending a crystalline cocycle `c` to the
   continuous cocycle `q ∘ c`.
-* `New.Period.crysCocycles.finrank_eq`: for potentially crystalline T, Z_f(T) is finitely generated
+* `PadicHodge.Period.crysCocycles.finrank_eq`: for potentially crystalline T, Z_f(T) is finitely generated
   over ℤ_p of rank d + n·(number of negative Hodge–Tate jumps).
-* `New.Period.IsPotentiallyCrystalline.exists_coboundary_eq_smul`: for potentially crystalline T
+* `PadicHodge.Period.IsPotentiallyCrystalline.exists_coboundary_eq_smul`: for potentially crystalline T
   with positive jumps, Z_f(T) is torsion modulo coboundaries.
-* `New.Period.crysCocycles.apply_eq_zero_of_cyclotomicGp`: let Γ act through χ^(−a) with a ≥ 0. Then
+* `PadicHodge.Period.crysCocycles.apply_eq_zero_of_cyclotomicGp`: let Γ act through χ^(−a) with a ≥ 0. Then
   crystalline cocycles vanish where the action is trivial. When a = 0 we also need j(s) to lie in
   inertia.
 
 Notions from other files:
-* `New.Period.IsPotentiallyCrystalline`: the elements of Bmax ⊗ T fixed by all g with j(g) near 1
+* `PadicHodge.Period.IsPotentiallyCrystalline`: the elements of Bmax ⊗ T fixed by all g with j(g) near 1
   span Bmax ⊗ T over Bmax.
-* `New.DiscreteModule`: A discrete Γ-module over R: an R-module with the discrete topology and a
+* `ClassField.DiscreteModule`: A discrete Γ-module over R: an R-module with the discrete topology and a
   continuous R-linear action of the topological group Γ.
-* `New.DiscreteModule.HoldsCorestrictions`: for a discrete Γ-module V, an open subgroup U of Γ and
+* `ClassField.DiscreteModule.HoldsCorestrictions`: for a discrete Γ-module V, an open subgroup U of Γ and
   groups of cocycles Y′ ≤ Z¹(U, V) and Y ≤ Z¹(Γ, V), the group Y contains every coboundary and a
   corestriction of each y in Y′: there is a cocycle F with values in the functions Γ/U → V whose
   Shapiro image is y and whose sum over Γ/U lies in Y.
-* `New.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over Q̄_p (zero
+* `PadicHodge.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over Q̄_p (zero
   if infinite) of the γ-semilinear f : T → ℂ_p with f(gx) = χ(g)^(−u)·g f(x) for g near 1.
 
 ## Relation to the literature
@@ -58,6 +58,11 @@ Festschrift I (1990), Prop. 3.8, Cor. 3.8.4; J. Bellaïche, An introduction to t
 Bloch and Kato, Clay Summer School notes (2009), Prop. 2.8, Thm 2.1.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace PadicHodge.Period.crysCocycles
+end PadicHodge.Period.crysCocycles
+
 @[expose] public section
 
 noncomputable section
@@ -65,14 +70,15 @@ noncomputable section
 /-!
 ## Crystalline cocycles: functoriality, coboundaries and saturation
 
-* `New.Period.crysCocycles.comp_mem`: an equivariant map carries crystalline cocycles to crystalline
+* `PadicHodge.Period.crysCocycles.comp_mem`: an equivariant map carries crystalline cocycles to crystalline
   cocycles.
-* `New.Period.crysCocycles.coboundary_mem`, `New.Period.crysCocycles.apply_mul`: `crysCocycles ρ`
+* `PadicHodge.Period.crysCocycles.coboundary_mem`, `PadicHodge.Period.crysCocycles.apply_mul`: `crysCocycles ρ`
   contains the coboundaries and, for `T` free over `ℤ_p`, consists of cocycles.
-* `New.Period.crysCocycles.mem_of_smul_mem`: `crysCocycles ρ` is saturated in the maps Γ → T.
+* `PadicHodge.Period.crysCocycles.mem_of_smul_mem`: `crysCocycles ρ` is saturated in the maps Γ → T.
 -/
 
-namespace New.Period.crysCocycles
+namespace PadicHodge.Period.crysCocycles
+open ClassField.Period NumberFields.Period
 
 open Module TensorProduct
 
@@ -135,19 +141,20 @@ lemma mem_of_smul_mem {a : ℤ_[p]} (ha : a ≠ 0) : a • c ∈ crysCocycles ρ
           algebraMap ℚ_[p] Bmax (a : ℚ_[p])⁻¹ • y := by
         rw [tensorAction_smul, smul_algebraMap, smul_sub]
 
-end New.Period.crysCocycles
+end PadicHodge.Period.crysCocycles
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 /-!
 ## Hodge bases and cocycle extensions of potentially crystalline representations
 
-* `New.Period.IsPotentiallyCrystalline.exists_hodge_basis`: a basis of B_dR ⊗ T adapted to the Hodge
+* `PadicHodge.Period.IsPotentiallyCrystalline.exists_hodge_basis`: a basis of B_dR ⊗ T adapted to the Hodge
   filtration in which the action of Γ is coordinatewise.
-* `New.Period.extensionRep`, `New.Period.isAdmissible_extensionRep`,
-  `New.Period.jump_extensionRep_le`: the extension of a trivial module by T given by crystalline
+* `PadicHodge.Period.extensionRep`, `PadicHodge.Period.isAdmissible_extensionRep`,
+  `PadicHodge.Period.jump_extensionRep_le`: the extension of a trivial module by T given by crystalline
   cocycles is admissible, and its Hodge–Tate jumps u ≠ 0 are at most those of T.
-* `New.Period.crysCocycles.eventually_eq_pow_smul`: a crystalline cocycle is divisible by p^m near
+* `PadicHodge.Period.crysCocycles.eventually_eq_pow_smul`: a crystalline cocycle is divisible by p^m near
   1, for every m.
 -/
 
@@ -422,7 +429,7 @@ abbrev IsPotentiallyCrystalline.reducedCocycle : crysCocycles ρ →+ Z1 V.ρ :=
   AddMonoidHom.codRestrict ((q.compLeft Γ).domRestrict (crysCocycles ρ)) (Z1 V.ρ) fun ⟨_, hx⟩ ↦
     h.comp_mem_Z1 hj e k hx
 
-/-- The kernel of `New.Period.IsPotentiallyCrystalline.reducedCocycle` is `p ^ m` times the
+/-- The kernel of `PadicHodge.Period.IsPotentiallyCrystalline.reducedCocycle` is `p ^ m` times the
 crystalline cocycles: a crystalline cocycle that is `p ^ m` times a function is `p ^ m` times a
 crystalline cocycle. Here `ρ` is the action of `Γ` on `T`, `q : T →+ V` maps to a discrete
 `Γ`-module `V` over `S`, and it is equivariant (`e`) with kernel `p ^ m T` (`k`), `hj` says that
@@ -446,7 +453,7 @@ lemma IsPotentiallyCrystalline.ker_reducedCocycle :
 /-- Let `𝒥.toGp` be an open embedding, `T` potentially crystalline, `Γ` compact, `q : T → V`
 equivariant and surjective with kernel `p ^ m T` and `U` an open subgroup of `Γ`. The reductions of
 the crystalline cocycles of `Γ` contain all coboundaries of `V` and a corestriction of each
-reduction of a crystalline cocycle of `U` (`New.DiscreteModule.HoldsCorestrictions`). -/
+reduction of a crystalline cocycle of `U` (`ClassField.DiscreteModule.HoldsCorestrictions`). -/
 lemma IsPotentiallyCrystalline.holdsCorestrictions
     (q_equivariant : ∀ (g : Γ) (x : T), q (ρ g x) = V.ρ g (q x))
     (q_ker : q.ker = pPowMultiples T m) [CompactSpace Γ] (q_surj : Surjective q)
@@ -497,7 +504,7 @@ lemma IsPotentiallyCrystalline.holdsCorestrictions
 
 end CocycleReduction
 
-end New.Period
+end PadicHodge.Period
 
 /-!
 ## Bloch–Kato cocycles: rank, finiteness and vanishing
@@ -506,7 +513,8 @@ The rank comes from the fundamental exact sequence of p-adic periods.
 -/
 
 section BlochKato
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 open Function Module IsScalarTower Submodule Multiset Bmax crysCocycles Algebra IsFractionRing
   LinearMap QuotientAddGroup NeZero algebraMap PadicInt Matrix
@@ -595,7 +603,7 @@ lemma exists_padicInt_eq_pow_smul_of_frobEnd_eq {ι : Type} [Fintype ι] [Decida
   exact algebraMap_apply ..
 
 omit [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] in
-/-- The side of the coboundaries in the rank count of `New.Period.crysCocycles.finrank_eq`. In the
+/-- The side of the coboundaries in the rank count of `PadicHodge.Period.crysCocycles.finrank_eq`. In the
 coordinates of a basis `ε` of `T`, let `D y = (g ↦ g y - y)` be the coboundary map on vectors over
 `Bmax` and `incl` the map from functions `Γ → T` to functions `Γ → ι → Bmax`. The vectors `y` whose
 coboundary `D y` comes from a function `Γ → T` form a module of rank `rk Z_f(T) + rk ker D`. -/
@@ -616,9 +624,9 @@ lemma rank_comap_coboundary_eq {ι : Type} [Fintype ι] [DecidableEq ι] (ε : B
   rfl
 
 /-- The side of the fundamental exact sequence in the rank count of
-`New.Period.crysCocycles.finrank_eq`. Let `k : ι → ℤ` and let `N` be a ℤ_p-linear automorphism of
+`PadicHodge.Period.crysCocycles.finrank_eq`. Let `k : ι → ℤ` and let `N` be a ℤ_p-linear automorphism of
 `ι → BdR` that carries the vectors with entries in `BdRPlus` exactly onto the `b` with each `b i` in
-`hodgeFil (-k i)`, as in (c) of `New.Period.IsPotentiallyCrystalline.exists_hodge_basis`; let `P` be
+`hodgeFil (-k i)`, as in (c) of `PadicHodge.Period.IsPotentiallyCrystalline.exists_hodge_basis`; let `P` be
 this image, `u` the map sending a vector over `Bmax` to `N` of its image in `ι → BdR`, and `w` the
 inclusion of vectors over `K = localFieldOf Γ` into `ι → BdR`. For a ℤ_p-submodule `Z` of
 `ι → Bmax`, the preimage of `Z × (range of w mod P)` under `Φ y = (φ y - y, u y mod P)`, with `φ`
@@ -866,7 +874,7 @@ lemma crysCocycles.apply_eq_zero_of_cyclotomicGp {a : ℕ}
       (isAdmissible_of_cyclotomicGp_zpow _ h_twist) h_pos hc
     simpa [hρs, ht] using (congrFun hx s).symm
 
-end New.Period
+end PadicHodge.Period
 
 end BlochKato
 

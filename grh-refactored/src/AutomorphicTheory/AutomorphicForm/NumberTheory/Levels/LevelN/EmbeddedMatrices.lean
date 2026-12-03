@@ -10,13 +10,15 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsA
 # Matrices supported at split places and determinant characters
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space
   SemilocalField
@@ -190,6 +192,6 @@ end
 
 end IsSplitLevel
 
-end New
+end AutomorphicForm
 
 end

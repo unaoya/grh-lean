@@ -6,36 +6,38 @@ public import GaloisRepresentations.Existence.General.Geometry.ProjectiveSpace
 # Dense families of complex points: reduced closures, separation of maps, and arcs
 
 Identities between functions or morphisms on a reduced scheme can be checked on a dense family of
-complex points. `New.IsDenseFamily ξ` says that the points `ξ z : Spec ℂ ⟶ X` have dense image, and
-`New.IsSeparatingFamily ξ` says that moreover `X` is reduced. Every family of complex points factors
+complex points. `Existence.IsDenseFamily ξ` says that the points `ξ z : Spec ℂ ⟶ X` have dense image, and
+`Existence.IsSeparatingFamily ξ` says that moreover `X` is reduced. Every family of complex points factors
 through its reduced closure, on which it is separating.
 
 ## Main definitions and results
 
-* `New.exists_reduced_closure`: any family of complex points of `X` factors through a closed
-  subscheme in which it is `New.IsSeparatingFamily`, namely the reduced closure.
-* `New.IsSeparatingFamily.pointFn_ext`, `New.IsSeparatingFamily.hom_ext`: regular functions, and
+* `Existence.exists_reduced_closure`: any family of complex points of `X` factors through a closed
+  subscheme in which it is `Existence.IsSeparatingFamily`, namely the reduced closure.
+* `Existence.IsSeparatingFamily.pointFn_ext`, `Existence.IsSeparatingFamily.hom_ext`: regular functions, and
   morphisms over `S` to a scheme separated over `S`, that agree at the points are equal.
-* `New.IsSeparatingFamily.exists_map_of_coords`: if a linear system on `X` gives the points `e z`
+* `Existence.IsSeparatingFamily.exists_map_of_coords`: if a linear system on `X` gives the points `e z`
   the same coordinates as a projective embedding of `G` gives points `p z`, then it comes from a
   morphism `X ⟶ G` that sends `e z` to `p z`.
-* `New.exists_valuative_arc_of_isDenseFamily` joins any point of a locally noetherian scheme with
+* `Existence.exists_valuative_arc_of_isDenseFamily` joins any point of a locally noetherian scheme with
   finitely many dense complex points to one of them by an arc `Spec V → S`, with `V` the ring of a
   valuation of `ℂ` in `ℝ≥0`.
 
 Notions from other files:
-* `New.PointFn X`: rules that attach an element of `A` to every ring-valued point `Spec A ⟶ X`.
+* `Existence.PointFn X`: rules that attach an element of `A` to every ring-valued point `Spec A ⟶ X`.
   It is regular on `U` (`IsRegularOn`) if, at points landing in `U`, it commutes with ring maps.
-* `New.LineBundle X ι`: an open cover `U_i` of `X` with transition functions `g_ij`.
-* `New.LineBundle.IsHomogeneousCoords`: `v` is a vector of homogeneous coordinates of the point `t`,
+* `Existence.LineBundle X ι`: an open cover `U_i` of `X` with transition functions `g_ij`.
+* `Existence.LineBundle.IsHomogeneousCoords`: `v` is a vector of homogeneous coordinates of the point `t`,
   that is, `t` lands in `U_j` exactly when `v_j` is a unit, and then `g_jk(t) = v_k / v_j`.
-* `New.LineBundle.IsLinearSystem`: the data of a map to projective space, the model being
+* `Existence.LineBundle.IsLinearSystem`: the data of a map to projective space, the model being
   `g_ij = s_j / s_i` on `U_i = {s_i ≠ 0}` for sections `s_i` without common zero.
-* `New.LineBundle.IsProjEmbedding`: a linear system on a proper `X ⟶ S` for which points in one
+* `Existence.LineBundle.IsProjEmbedding`: a linear system on a proper `X ⟶ S` for which points in one
   chart with the same affine coordinates and the same image in `S` are equal.
 -/
 
 /-! ## Reduced closures of families of complex points -/
+
+open Existence MatrixAlgebra
 
 @[expose] public section
 
@@ -45,7 +47,7 @@ open CategoryTheory AlgebraicGeometry Scheme IdealSheafData IsLocalRing
 
 /-- Let `i : Y ⟶ Z` be a closed immersion and `f : X ⟶ Z` with `X` reduced. If the preimage under
 `f` of the image of `i` is dense in `X`, then `f` factors through `i`. -/
-lemma New.exists_lift_of_dense_preimage {X Y Z : Scheme} [IsReduced X] (i : Y ⟶ Z)
+lemma Existence.exists_lift_of_dense_preimage {X Y Z : Scheme} [IsReduced X] (i : Y ⟶ Z)
     [IsClosedImmersion i] (f : X ⟶ Z) (h_dense : Dense (f ⁻¹' Set.range i)) :
     ∃ g : X ⟶ Y, g ≫ i = f := by
   -- The pull-back of the ideal of `i` has closed support containing a dense set, hence full
@@ -57,18 +59,18 @@ lemma New.exists_lift_of_dense_preimage {X Y Z : Scheme} [IsReduced X] (i : Y �
   exact ⟨_, IsClosedImmersion.lift_fac i f h_ker⟩
 
 /-- The images of the complex points `ξ z : Spec ℂ ⟶ X` form a dense subset of `X`. -/
-abbrev New.IsDenseFamily {Z : Type} {X : Scheme} (ξ : Z → (Spec (CommRingCat.of ℂ) ⟶ X)) : Prop :=
+abbrev Existence.IsDenseFamily {Z : Type} {X : Scheme} (ξ : Z → (Spec (CommRingCat.of ℂ) ⟶ X)) : Prop :=
   DenseRange fun z : Z ↦ ξ z (closedPoint ℂ)
 
 /-- `X` is reduced and the complex points `ξ z` are dense in it, so that regular functions are
 determined by their values at these points. -/
-def New.IsSeparatingFamily {Z : Type} {X : Scheme} (ξ : Z → (Spec (CommRingCat.of ℂ) ⟶ X)) :
+def Existence.IsSeparatingFamily {Z : Type} {X : Scheme} (ξ : Z → (Spec (CommRingCat.of ℂ) ⟶ X)) :
     Prop := AlgebraicGeometry.IsReduced X ∧ IsDenseFamily ξ
 
 /-- Reduced closure: complex points `ξ z : Spec ℂ ⟶ X` factor as `ξ z = i ∘ e z` through a closed
 immersion `i : Y ⟶ X`, with `Y` reduced and the points `e z` dense in `Y`
 (`IsSeparatingFamily e`). -/
-lemma New.exists_reduced_closure {Z : Type} {X : Scheme}
+lemma Existence.exists_reduced_closure {Z : Type} {X : Scheme}
     (ξ : Z → (Spec (CommRingCat.of ℂ) ⟶ X)) :
     ∃ (Y : Scheme) (i : Y ⟶ X) (e : Z → (Spec (CommRingCat.of ℂ) ⟶ Y)),
       IsClosedImmersion i ∧ (∀ z : Z, e z ≫ i = ξ z) ∧ IsSeparatingFamily e := by
@@ -96,7 +98,7 @@ end ReducedClosure
 
 /-! ## Functions and morphisms on reduced schemes determined by dense points -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry Limits Set Over LineBundle PointFn
 
@@ -189,7 +191,7 @@ lemma exists_map_of_coords {Z ι : Type} {S : Scheme} {η : Z → (Spec (CommRin
 
 end IsSeparatingFamily
 
-end New
+end Existence
 
 /-! ## Arcs from dense complex points to arbitrary points -/
 
@@ -199,7 +201,7 @@ open CategoryTheory AlgebraicGeometry Spec Scheme Set Ideal IsLocalRing MvPolyno
   IsLocalization.AtPrime CommRingCat ValuativeRel Valuation IsIntegrallyClosed LocalSubring
 
 /-- The extension of a prime ideal of `A` to a polynomial ring over `A` is prime. -/
-lemma New.isPrime_map_C_mvPolynomial {A σ : Type*} [CommRing A] (p : Ideal A) [p.IsPrime] :
+lemma Existence.isPrime_map_C_mvPolynomial {A σ : Type*} [CommRing A] (p : Ideal A) [p.IsPrime] :
     (p.map (C : A →+* MvPolynomial σ A)).IsPrime := by
   -- It is the kernel of the map to the polynomial ring over the domain `A ⧸ p`.
   rw [← p.mk_ker, ← ker_map]
@@ -207,7 +209,7 @@ lemma New.isPrime_map_C_mvPolynomial {A σ : Type*} [CommRing A] (p : Ideal A) [
 
 /-- A prime of a noetherian ring that is minimal over one element extends to a prime of height at
 most one in a polynomial ring in finitely many variables. -/
-lemma New.height_map_C_le_one {A σ : Type*} [CommRing A] [IsNoetherianRing A] [Finite σ] {x : A}
+lemma Existence.height_map_C_le_one {A σ : Type*} [CommRing A] [IsNoetherianRing A] [Finite σ] {x : A}
     {p : Ideal A} (hp : p ∈ (span {x} : Ideal A).minimalPrimes) :
     (p.map (C : A →+* MvPolynomial σ A)).height ≤ 1 := by
   obtain ⟨⟨hp_prime, hxp⟩, hp_min⟩ := hp
@@ -221,7 +223,7 @@ lemma New.height_map_C_le_one {A σ : Type*} [CommRing A] [IsNoetherianRing A] [
 
 /-- Let `p` be a prime of a noetherian domain `A` that is minimal over one element. A nonzero prime
 `J` of a polynomial ring over `A` that lies in the extension of `p` equals that extension. -/
-lemma New.eq_map_C_of_ne_bot_of_le_map_C {A σ : Type*} [CommRing A] [IsDomain A]
+lemma Existence.eq_map_C_of_ne_bot_of_le_map_C {A σ : Type*} [CommRing A] [IsDomain A]
     [IsNoetherianRing A] {x : A} {p : Ideal A} (hp : p ∈ (span {x} : Ideal A).minimalPrimes)
     {J : Ideal (MvPolynomial σ A)} [J.IsPrime] (hJ_ne : J ≠ ⊥) (hJ_le : J ≤ p.map C) :
     J = p.map C := by
@@ -245,7 +247,7 @@ lemma New.eq_map_C_of_ne_bot_of_le_map_C {A σ : Type*} [CommRing A] [IsDomain A
 /-- Let `V` be a valuation subring of a field in which every nonzero prime ideal contains the
 maximal ideal. Then the valuation of `V` is archimedean: every value is bounded by a
 power of any value above one. -/
-lemma New.exists_valuation_le_pow_of_maximalIdeal_le {K : Type*} [Field K] (V : ValuationSubring K)
+lemma Existence.exists_valuation_le_pow_of_maximalIdeal_le {K : Type*} [Field K] (V : ValuationSubring K)
     (hV : ∀ J : Ideal V, J.IsPrime → J ≠ ⊥ → maximalIdeal V ≤ J) (z : K)
     {y : K} (hy : 1 < V.valuation y) :
     ∃ n : ℕ, V.valuation z ≤ V.valuation y ^ n := by
@@ -270,7 +272,7 @@ lemma New.exists_valuation_le_pow_of_maximalIdeal_le {K : Type*} [Field K] (V : 
 
 /-- A valuation subring `V` of a field, in which every prime ideal with a nonzero element `c`
 contains the maximal ideal, is the ring of a valuation with values in `ℝ≥0`. -/
-lemma New.exists_nnreal_valuation {K : Type*} [Field K] (V : ValuationSubring K)
+lemma Existence.exists_nnreal_valuation {K : Type*} [Field K] (V : ValuationSubring K)
     (hV : ∀ J : Ideal V, J.IsPrime → ∀ c ∈ nonZeroDivisors V, c ∈ J → maximalIdeal V ≤ J) :
     ∃ v : Valuation K NNReal, v.valuationSubring = V := by
   -- The canonical valuation of the valuative relation of `V` is equivalent to that of `V`.
@@ -295,7 +297,7 @@ lemma New.exists_nnreal_valuation {K : Type*} [Field K] (V : ValuationSubring K)
 /-- Blowing up inside a valuation ring. Let `O ⟶ W` be a local map from a noetherian local ring to
 a valuation ring. Then `W` has a noetherian `O`-subalgebra `A` with a prime `p` that is minimal
 over one element and lies over the maximal ideal of `O`. -/
-lemma New.exists_subalgebra_minimalPrimes_span_singleton (O W : Type*) [CommRing O] [IsLocalRing O]
+lemma Existence.exists_subalgebra_minimalPrimes_span_singleton (O W : Type*) [CommRing O] [IsLocalRing O]
     [IsNoetherianRing O] [CommRing W] [IsDomain W] [ValuationRing W] [Algebra O W]
     [IsLocalHom (algebraMap O W)] :
     ∃ (A : Subalgebra O W) (x : A) (p : Ideal A), IsNoetherianRing A ∧
@@ -323,7 +325,7 @@ lemma New.exists_subalgebra_minimalPrimes_span_singleton (O W : Type*) [CommRing
 
 /-- Let `e` identify a ring `R` with a subring of a field `K`. Every prime `P` of `R` is the centre
 of a valuation subring `U` of `K` that contains `R`. -/
-lemma New.exists_valuationSubring_comap_maximalIdeal_eq {R K : Type*} [CommRing R] [Field K]
+lemma Existence.exists_valuationSubring_comap_maximalIdeal_eq {R K : Type*} [CommRing R] [Field K]
     {B : Subring K} (e : R ≃+* B) (P : Ideal R) [P.IsPrime] :
     ∃ (U : ValuationSubring K) (f : R →+* U),
       (∀ a : R, (f a : K) = e a) ∧ (maximalIdeal U).comap f = P := by
@@ -342,7 +344,7 @@ lemma New.exists_valuationSubring_comap_maximalIdeal_eq {R K : Type*} [CommRing 
 /-- Let `A` be a noetherian subring of a field `K` and `p` a prime of `A` that is minimal over one
 element. Then `A` lies in the ring of a valuation `v` of `K` with values in `ℝ≥0`, in such a way
 that `p` lies in the maximal ideal. -/
-lemma New.exists_nnreal_valuation_le_comap_maximalIdeal {A : Type*} (K : Type*) [CommRing A]
+lemma Existence.exists_nnreal_valuation_le_comap_maximalIdeal {A : Type*} (K : Type*) [CommRing A]
     [IsDomain A] [IsNoetherianRing A] [Field K] [Algebra A K] [FaithfulSMul A K] {x : A}
     {p : Ideal A} (hp : p ∈ (span {x} : Ideal A).minimalPrimes) :
     ∃ (v : Valuation K NNReal) (ψ : A →+* v.valuationSubring),
@@ -396,7 +398,7 @@ lemma New.exists_nnreal_valuation_le_comap_maximalIdeal {A : Type*} (K : Type*) 
 dense. For every point `s` of `S` there are an index `i`, a valuation `v` of `ℂ` with values in
 `ℝ≥0` and a morphism `a` from the spectrum of its valuation ring `V` to `S` that restricts to `η i`
 along `Spec ℂ ⟶ Spec V` (the map `specMap` of the inclusion) and sends the closed point to `s`. -/
-lemma New.exists_valuative_arc_of_isDenseFamily {S : Scheme} {ι : Type} [IsLocallyNoetherian S]
+lemma Existence.exists_valuative_arc_of_isDenseFamily {S : Scheme} {ι : Type} [IsLocallyNoetherian S]
     [Finite ι] (η : ι → (Spec (of ℂ) ⟶ S)) (hη : IsDenseFamily η) (s : S) :
     ∃ (i : ι) (v : Valuation ℂ NNReal) (a : Spec (of v.valuationSubring) ⟶ S),
       specMap v.valuationSubring.subtype ≫ a = η i ∧

@@ -10,15 +10,19 @@ The multiplier `χ_f(x) = υ(x)|x| ^ (-1 / 2)` has exponents `0` on the CM type 
 `-1` on its conjugate. Its algebraic character gives its values and their p-adic norms.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaFunction
 
 /-! ## The character `υ |·| ^ (-1 / 2)` on finite ideles -/
 
-namespace WeilData
+end ThetaFunction
+namespace Weil.WeilData
+open ThetaFunction
 
 open NumberField Finset Variety
 
@@ -95,8 +99,9 @@ lemma norm_map_chiFin {p : ℕ} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (x : (�
     simp [starRingEnd_apply (R := E), map_star_complex]
   simp [chiFinAlgebraic_exponent v, h_emb]
 
-end WeilData
+end Weil.WeilData
+namespace ThetaFunction
 
-end New
+end ThetaFunction
 
 end

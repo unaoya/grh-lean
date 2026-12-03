@@ -11,31 +11,31 @@ public import NumberTheory.CyclotomicTower.ClassField.Global.NormOneCharacters
 /-!
 # Selmer modules, Tate twists, components of cocycles and places above a prime
 
-`E` is a CM field and `Ω ⊇ E` is an algebraic closure of `ℚ`. The class `New.CMFieldWithRoot5040`
+`E` is a CM field and `Ω ⊇ E` is an algebraic closure of `ℚ`. The class `Selmer.CMFieldWithRoot5040`
 bundles these hypotheses on `E` with a primitive root of unity of order `5040`. Linear conditions on
-functions `Gal(Ω/E) → n → B` are sets of relations, and `New.obeying R B` is the module of functions
+functions `Gal(Ω/E) → n → B` are sets of relations, and `NumberFields.obeying R B` is the module of functions
 that obey all of `R`. Over `ℚ` we define modules of cocycles for the inverses of characters
 `Υ = cyc ^ e * ψ`, into which Selmer groups over cyclotomic fields decompose, and we prove basic
 facts on places of `Ω` above a rational prime for use with Gauss sums.
 
 ## Main definitions and results
 
-* `New.IsFromU1`: Galois characters that come from idele class characters through `x ↦ x / x̄`.
-* `New.selmerModule`: locally constant cocycles, unramified outside `S`, that obey the relations
+* `CyclotomicTower.IsFromU1`: Galois characters that come from idele class characters through `x ↦ x / x̄`.
+* `Selmer.selmerModule`: locally constant cocycles, unramified outside `S`, that obey the relations
   `L`.
-* `New.Selmer.tateTwist`, `New.Selmer.shaOdd`: the Tate twist `Λ(-e)` and a module of cocycles that
+* `Selmer.tateTwist`, `Selmer.shaOdd`: the Tate twist `Λ(-e)` and a module of cocycles that
   for `e ≠ 0` describes the odd part of `Ш¹`.
-* `New.cyclotomicPowDirichlet l e ψ`: the character of `Gal(Ω/ℚ)` with values in `Oˣ` that is the
+* `Selmer.cyclotomicPowDirichlet l e ψ`: the character of `Gal(Ω/ℚ)` with values in `Oˣ` that is the
   `e`-th power of the `l`-adic cyclotomic character times the Dirichlet character `ψ` modulo `N`.
   The latter is read through the action on `N`-th roots of unity.
-* `New.OddPart.component l e ψ ν`: the component for `Υ = cyc ^ e * ψ`, with values in `O / l ^ ν`.
+* `Selmer.OddPart.component l e ψ ν`: the component for `Υ = cyc ^ e * ψ`, with values in `O / l ^ ν`.
 
 Notions from other files:
-* `New.cyclotomicChar`, `New.cyclotomicCharIn Λ`: the `ℓ`-adic cyclotomic character `cyc`, with
+* `NumberFields.cyclotomicChar`, `NumberFields.cyclotomicCharIn Λ`: the `ℓ`-adic cyclotomic character `cyc`, with
   values in `ℤ_[ℓ]ˣ` and in `Λˣ`.
-* `New.cycloGalGroup`: The subgroup of Gal(ℚ̄/ℚ) fixing all N-th roots of unity: the absolute Galois
+* `NumberFields.cycloGalGroup`: The subgroup of Gal(ℚ̄/ℚ) fixing all N-th roots of unity: the absolute Galois
   group of ℚ(ζ_N).
-* `New.IsPlaceOver`: The valuation subring A of Ω lies over the prime w of E: an integer of E is in
+* `NumberFields.IsPlaceOver`: The valuation subring A of Ω lies over the prime w of E: an integer of E is in
   the maximal ideal of A exactly when it lies in w.
 * `Set.conjClosure`: The set S ∪ S̄ of the finite places in S and their complex conjugates.
 
@@ -47,16 +47,24 @@ Known; see `Lib.Cyclotomic.OddSha`, `NumberTheory.CyclotomicTower.ClassField.Glo
 sources.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
+namespace Selmer.OddPart
+end Selmer.OddPart
+namespace Selmer.Variety
+end Selmer.Variety
+
 @[expose] public section
 
-namespace New.Variety
+namespace Selmer.Variety
+open FormalSeries.Variety NumberFields.Variety UnitaryGroups.Variety
 
 open Nat
 
 /-- The factorial of a natural number is not zero. -/
 instance {n : ℕ} : NeZero n ! := ⟨factorial_ne_zero n⟩
 
-end New.Variety
+end Selmer.Variety
 
 open Nat in
 
@@ -70,16 +78,16 @@ noncomputable section
 /-!
 ## Selmer modules, Tate twists and the odd part of Ш
 
-* `New.cmConj`, `New.conjGal`: a chosen complex conjugation `c` and the map `g ↦ c g c`.
+* `ClassField.cmConj`, `ClassField.conjGal`: a chosen complex conjugation `c` and the map `g ↦ c g c`.
 -/
 
-namespace New
+namespace Selmer
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
   (E : Type) [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {C : Type*} [CommMonoid C]
 
 /-- `E` is a CM number field with an embedding into the algebraic closure `Ω` of `ℚ`, and it
-contains a primitive root of unity of order `7! = 5040` (`New.HasPrimitiveRoot5040`). -/
+contains a primitive root of unity of order `7! = 5040` (`NumberFields.HasPrimitiveRoot5040`). -/
 class CMFieldWithRoot5040 (E : Type*) [Field E] extends EmbeddedNumberField E,
   NumberField.IsCMField E, HasPrimitiveRoot5040 E
 
@@ -92,9 +100,11 @@ representation g ↦ ψ(g)·e(ρ(g)) over O'. -/
 def twistRep (e : O →+* O') (ψ : G →* O') (ρ : G →* Matrix n n O) : G →* Matrix n n O' :=
   smulMonoidHom.comp (ψ.prod (e.mapMatrix.toMonoidHom.comp ρ))
 
-end New
+end Selmer
 
-namespace New.Selmer
+namespace Selmer
+section  -- was `namespace Selmer`
+open MatrixAlgebra.Selmer NumberFields.Selmer
 
 variable (ℓ : ℕ) [Fact ℓ.Prime] (E : Type) [Field E] [EmbeddedNumberField E]
   [NumberField.IsCMField E] (Λ : Type) [CommRing Λ] [Algebra ℤ_[ℓ] Λ] (e ν : ℕ)
@@ -150,14 +160,16 @@ lemma mem_shaOdd {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [Field E] [EmbeddedNumb
       z ∈ selmerModule (tateTwist ℓ E Λ e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : Λ)) :=
   Iff.rfl
 
-end New.Selmer
+end
+end Selmer
 
-namespace New.OddPart
+namespace Selmer.OddPart
+open NumberFields.OddPart
 
 /-!
 ## Locally constant cocycles and the components for `Υ = cyc ^ e * ψ`
 
-* `New.OddPart.inertiaOff N l T`: inertia over `ℚ(μ_N)` at the places above neither `l` nor a prime
+* `Selmer.OddPart.inertiaOff N l T`: inertia over `ℚ(μ_N)` at the places above neither `l` nor a prime
   of `T`.
 -/
 
@@ -169,7 +181,7 @@ variable {O : Type*} [CommRing O] {N : ℕ} (l e : ℕ) [NeZero N] [Fact l.Prime
 /-- The character Υ = cyc^e·ψ of Gal(ℚ̄/ℚ) with values in O^×, for a prime `l`, a `ℤ_l`-algebra `O`
 and a Dirichlet character `ψ` modulo `N` with values in `O`: cyc is the l-adic cyclotomic
 character, and ψ is read through the action on N-th roots of unity. -/
-def _root_.New.cyclotomicPowDirichlet : Gal(Ω/ℚ) →* Oˣ :=
+def _root_.Selmer.cyclotomicPowDirichlet : Gal(Ω/ℚ) →* Oˣ :=
   cyclotomicCharIn (Γ := Gal(Ω/ℚ)) O Ω l ^ e * ψ.toUnitHom.comp (cyclotomicCharMod Ω N)
 
 /-- The O-module of locally constant maps x : Gal(Ω/ℚ) → B with x(gh) = x(g) + χ(g)x(h) (cocycles
@@ -190,10 +202,10 @@ def inertiaOff (N l : ℕ) [NeZero N] (T : Finset Nat.Primes) : Set Gal(Ω/ℚ) 
     (g ∈ cycloGalGroup N ∧ A.valuation l = 1 ∧ g ∈ inertiaGroup Gal(Ω/ℚ) A) ∧
     ∀ r ∈ T, ¬A.valuation (r : Ω) < 1}
 
-/-- The component attached to the character `Υ = cyc ^ e * ψ` (`New.cyclotomicPowDirichlet l e ψ`).
+/-- The component attached to the character `Υ = cyc ^ e * ψ` (`Selmer.cyclotomicPowDirichlet l e ψ`).
 It consists of the locally constant cocycles for `Υ⁻¹` on the absolute Galois group of `ℚ`, with
-values in `O / l ^ ν`. They vanish at `New.cmConj` and at the elements of `New.cycloGalGroup N` that
-lie in an inertia group at a place prime to `l` or in `New.Selmer.shaLocalSet l ℚ 1`. -/
+values in `O / l ^ ν`. They vanish at `ClassField.cmConj` and at the elements of `NumberFields.cycloGalGroup N` that
+lie in an inertia group at a place prime to `l` or in `Selmer.shaLocalSet l ℚ 1`. -/
 abbrev component (ν : ℕ) : Submodule O (Gal(Ω/ℚ) → QuotSpan ((l : O) ^ ν)) :=
   vanishingCocycles (cyclotomicPowDirichlet l e ψ)⁻¹ (QuotSpan (l ^ ν : O))
     (insert cmConj
@@ -257,6 +269,6 @@ lemma decompGroup_le_cycloGalGroup {q m : ℕ} [NeZero m] {B : ClosurePlace} [Fa
 
 end LocalBasics
 
-end New.OddPart
+end Selmer.OddPart
 
 end

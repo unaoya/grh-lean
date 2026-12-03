@@ -11,7 +11,7 @@ public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCatego
 # Semisimple representations: conjugacy, continuity, cancellation and stable lattices
 
 This file studies representations `r : G →* GL n k` over an algebraically closed field `k` of
-characteristic zero, with semisimplicity expressed by `New.IsTraceNondeg r`. It proves the
+characteristic zero, with semisimplicity expressed by `MatrixAlgebra.IsTraceNondeg r`. It proves the
 Wedderburn–Artin decomposition for maps with semiprime span and Clifford's theorem for
 restriction to a normal subgroup. It then shows that equal traces give conjugate
 representations, and that continuity follows from the trace. It treats twists by characters
@@ -20,24 +20,29 @@ constructs stable lattices over rings of integers `O`.
 
 ## Main definitions and results
 
-* `New.IsTraceNondeg.exists_conj_of_trace_eq`: equal traces give conjugate representations.
-* `New.IsTraceNondeg.continuous_of_trace`: continuity from the trace.
-* `New.IsTraceNondeg.exists_cancel_chars`: if two representations have the same trace after
+* `MatrixAlgebra.IsTraceNondeg.exists_conj_of_trace_eq`: equal traces give conjugate representations.
+* `MatrixAlgebra.IsTraceNondeg.continuous_of_trace`: continuity from the trace.
+* `MatrixAlgebra.IsTraceNondeg.exists_cancel_chars`: if two representations have the same trace after
   subtracting two families of characters with no common member, this common function is the trace
   of a representation.
-* `New.eventually_exists_isLatticeIn`: a continuous representation r of a compact group has a
+* `Selmer.eventually_exists_isLatticeIn`: a continuous representation r of a compact group has a
   lattice over every large enough O.
 
 Notions from other files:
-* `New.IsTraceNondeg`: Non-degeneracy of the trace form on the span of r(G): any x in that span with
+* `MatrixAlgebra.IsTraceNondeg`: Non-degeneracy of the trace form on the span of r(G): any x in that span with
   tr(x r(g)) = 0 for all g is zero.
-* `New.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`, where the
+* `NumberFields.CoeffRing`: Rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`, where the
   class `ThePrime ℓ` records that ℓ is the fixed prime.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Selmer.GaloisRep.Pseudocharacter.Pseudorepresentations` for sources.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace MatrixAlgebra.IsTraceNondeg
+end MatrixAlgebra.IsTraceNondeg
 
 @[expose] public section
 
@@ -47,19 +52,19 @@ noncomputable section
 ## Wedderburn–Artin, Clifford's theorem and conjugacy from traces
 
 For a map `ρ : G →* B` into a finite-dimensional algebra, semisimplicity is used in the form
-`New.HasSemiprimeSpan k ρ`. The Wedderburn–Artin theorem writes the restriction of `ρ` to a normal
-subgroup as an algebra map out of a product `New.PiMatrix` of matrix algebras. Maps out of such a
-product are compared through the matrix units `New.piMatrixUnit`.
+`Selmer.HasSemiprimeSpan k ρ`. The Wedderburn–Artin theorem writes the restriction of `ρ` to a normal
+subgroup as an algebra map out of a product `Selmer.PiMatrix` of matrix algebras. Maps out of such a
+product are compared through the matrix units `Selmer.piMatrixUnit`.
 
-* `New.exists_rep_of_trace`: a tracial form with natural values at the matrix units is a character.
-* `New.IsTraceNondeg.comp`: restriction to a normal subgroup stays semisimple (Clifford).
+* `Selmer.exists_rep_of_trace`: a tracial form with natural values at the matrix units is a character.
+* `MatrixAlgebra.IsTraceNondeg.comp`: restriction to a normal subgroup stays semisimple (Clifford).
 -/
 
 section SemisimpleReps
 
 open Matrix Submodule Fintype ConjAct IsArtinianRing Set Algebra Pi Units LinearMap
 
-namespace New
+namespace Selmer
 
 variable {k G H n N B : Type} [Field k] [Group G] [Fintype n] [DecidableEq n] [Fintype N]
   [DecidableEq N] {m : ℕ} {d : Fin m → ℕ}
@@ -139,11 +144,12 @@ lemma isIdempotentElem_map_piMatrixUnit (f : PiMatrix k d →ₐ[k] B) (i : Fin 
     IsIdempotentElem (f (piMatrixUnit i)) :=
   IsIdempotentElem.map (by simp [IsIdempotentElem, ← Pi.single_mul]) f
 
+open MatrixAlgebra.IsTraceNondeg in
 omit [∀ i, NeZero (d i)] in
 /-- Let `k` be algebraically closed of characteristic zero. If `r = f' ∘ s`, where the image of
 `s` spans a finite product of matrix algebras and `f'` is an algebra map to `M_n(k)`, then the
 trace form on the span of `r(G)` is non-degenerate. -/
-lemma IsTraceNondeg.of_span_piMatrix [CharZero k] [IsAlgClosed k]
+lemma _root_.MatrixAlgebra.IsTraceNondeg.of_span_piMatrix [CharZero k] [IsAlgClosed k]
     {s : G → PiMatrix k d} (s_span : span k (Set.range s) = ⊤) (hr : ∀ g : G, f' (s g) = r g) :
     IsTraceNondeg r := by
   -- Write `x = f' a`. The left ideal spanned by `a` is spanned by an idempotent `c * a`. Its image
@@ -332,10 +338,11 @@ lemma exists_wedderburn [CharZero k] (f : H →* G) (h_semiprime : HasSemiprimeS
     simpa [Set.range_comp, ← span_image, range_eq_top.2 e_surj] using
       congrArg (Submodule.map e.toLinearMap) ρA_span
 
+open MatrixAlgebra.IsTraceNondeg in
 /-- If the trace form of `r : G →* GL n k` is non-degenerate on the span of `r(G)`, then this span
 is semiprime: any `x` in it with `x * r g * x = 0` for all `g` is zero. This is the hypothesis of
-`New.exists_wedderburn`. -/
-lemma IsTraceNondeg.hasSemiprimeSpan (h : IsTraceNondeg r) :
+`Selmer.exists_wedderburn`. -/
+lemma _root_.MatrixAlgebra.IsTraceNondeg.hasSemiprimeSpan (h : IsTraceNondeg r) :
     HasSemiprimeSpan k ((coeHom (Matrix n n k)).comp r) := by
   -- If `x * r g * x = 0`, then `x * r g` has square zero, so its trace is zero.
   refine fun x hx h_zero ↦ h x hx fun g ↦ ?_
@@ -344,21 +351,23 @@ lemma IsTraceNondeg.hasSemiprimeSpan (h : IsTraceNondeg r) :
     ⟨2, by rw [sq, ← mul_assoc, h_sandwich, zero_mul]⟩
   exact (Matrix.isNilpotent_trace_of_isNilpotent h_nilpotent).eq_zero
 
+open MatrixAlgebra.IsTraceNondeg in
 /-- Clifford's theorem for the trace form. Let `k` be algebraically closed of characteristic zero.
 If the trace form of `r : G →* GL n k` is non-degenerate and `f : H →* G` has normal range, then
 the trace form of `r ∘ f` is non-degenerate. -/
-lemma IsTraceNondeg.comp [CharZero k]
+lemma _root_.MatrixAlgebra.IsTraceNondeg.comp [CharZero k]
     (h : IsTraceNondeg r) (f : H →* G) (h_normal : f.range.Normal) :
     IsTraceNondeg (r.comp f) := by
   -- the span of `r (f H)` is the image of a product of matrix algebras
   obtain ⟨b, d, hd, s, F, -, s_span, hF⟩ := exists_wedderburn _ f h.hasSemiprimeSpan h_normal
   exact of_span_piMatrix F s_span hF
 
+open MatrixAlgebra.IsTraceNondeg in
 /-- Brauer–Nesbitt in the form used here: over an algebraically closed field `k` of characteristic
 `0`, let `r` have non-degenerate trace form, `ρ : G →* B` into a finite-dimensional algebra have
 semiprime span, and `φ : B →ₐ[k] Matrix n n k`. If `r` and `φ ∘ ρ` have equal traces, then
 `r g * P = P * φ (ρ g)` for one invertible `P`. -/
-lemma IsTraceNondeg.exists_conj_of_trace_eq [CharZero k]
+lemma _root_.MatrixAlgebra.IsTraceNondeg.exists_conj_of_trace_eq [CharZero k]
     (hr : IsTraceNondeg r) (φ : B →ₐ[k] Matrix n n k)
     (hρ : HasSemiprimeSpan k ρ) (h_trace : ∀ g : G, (r g).val.trace = (φ (ρ g)).trace) :
     ∃ P : GL n k, ∀ g : G, (r g).val * P = P * φ (ρ g) := by
@@ -394,11 +403,12 @@ lemma IsTraceNondeg.exists_conj_of_trace_eq [CharZero k]
 
 /-! ### Continuity -/
 
+open MatrixAlgebra.IsTraceNondeg in
 omit [IsAlgClosed k] in
 /-- Let k be a field with a ring topology. Let r be a representation of a topological group into
 GL_n(k) whose trace form is non-degenerate on the span of its image. If the trace of r is
 continuous, then r is continuous. -/
-lemma IsTraceNondeg.continuous_of_trace [TopologicalSpace k] [IsTopologicalRing k]
+lemma _root_.MatrixAlgebra.IsTraceNondeg.continuous_of_trace [TopologicalSpace k] [IsTopologicalRing k]
     [TopologicalSpace G] [IsTopologicalGroup G] (h : IsTraceNondeg r)
     (h_trace : Continuous fun g : G ↦ (r g).val.trace) :
     Continuous r := by
@@ -420,17 +430,17 @@ lemma IsTraceNondeg.continuous_of_trace [TopologicalSpace k] [IsTopologicalRing 
     simp [along, L]
   exact mem_span.1 entry_mem ((continuousSubmodule ..).comap along) (range_subset_iff.2 L_cont)
 
-end New
+end Selmer
 
 end SemisimpleReps
 
 /-!
 ## Twists by characters and cancellation of characters
 
-* `New.twistByChar`, `New.IsTraceNondeg.twist`: the twist by a character, which keeps nondegeneracy.
+* `Selmer.twistByChar`, `MatrixAlgebra.IsTraceNondeg.twist`: the twist by a character, which keeps nondegeneracy.
 
-The proof of `New.IsTraceNondeg.exists_cancel_chars` decomposes both sides at once through a product
-of matrix algebras (`New.exists_wedderburn`). It then shows that the common virtual character has
+The proof of `MatrixAlgebra.IsTraceNondeg.exists_cancel_chars` decomposes both sides at once through a product
+of matrix algebras (`Selmer.exists_wedderburn`). It then shows that the common virtual character has
 multiplicities in `ℕ`.
 -/
 
@@ -443,11 +453,12 @@ variable {k G m n t : Type} [Field k] [Group G] [Fintype m] [DecidableEq m] [Fin
 
 /-- For a character μ of G and a matrix representation R over k, the representation g ↦
 μ(g)R(g). -/
-noncomputable abbrev New.twistByChar : G →* GL m k :=
+noncomputable abbrev Selmer.twistByChar : G →* GL m k :=
   MonoidHom.mk' (fun g ↦ μ g • R g) (by aesop (add simp smul_mul_smul))
 
+open Selmer in
 /-- Twisting by a character `μ` keeps the trace form non-degenerate on the span of the image. -/
-lemma New.IsTraceNondeg.twist {R : G →* GL m k} (h : IsTraceNondeg R) (μ : G →* kˣ) :
+lemma MatrixAlgebra.IsTraceNondeg.twist {R : G →* GL m k} (h : IsTraceNondeg R) (μ : G →* kˣ) :
     IsTraceNondeg (twistByChar μ R) := by
   -- Scaling each `R g` by the unit `μ g` changes neither the span nor which traces vanish.
   intro x hx h_trace
@@ -458,11 +469,12 @@ lemma New.IsTraceNondeg.twist {R : G →* GL m k} (h : IsTraceNondeg R) (μ : G 
   refine h x (span_le_span hx) fun g ↦ ?_
   simpa [twist_apply, smul_eq_zero_iff_eq] using h_trace g
 
+open Selmer in
 /-- Cancellation of characters over an algebraically closed field of characteristic `0`. Let `r 0`,
 `r 1` of dimension `card n + card t` have nondegenerate trace form, and let no character `ψ 0 i`
 equal a `ψ 1 j`. If `tr (r i) - ∑ j, ψ i j` is the same function `T` for `i = 0, 1`, then `T` is
 the trace of some `s` of dimension `card n` with nondegenerate trace form. -/
-lemma New.IsTraceNondeg.exists_cancel_chars [DecidableEq n] [CharZero k] [IsAlgClosed k]
+lemma MatrixAlgebra.IsTraceNondeg.exists_cancel_chars [DecidableEq n] [CharZero k] [IsAlgClosed k]
     (h_card : card m = card n + card t) {r : Fin 2 → G →* GL m k}
     (h_nondeg : ∀ i : Fin 2, IsTraceNondeg (r i))
     {ψ : Fin 2 → t → G →* kˣ} (h_ne : ∀ i j : t, ψ 0 i ≠ ψ 1 j) {T : G → k}
@@ -534,31 +546,33 @@ end CharacterCancellation
 /-!
 ## Stable lattices for ℓ-adic representations of compact groups
 
-* `New.Selmer.IsLatticeIn`: a representation u with values in matrices over O is conjugate to a
+* `Selmer.IsLatticeIn`: a representation u with values in matrices over O is conjugate to a
   given ℓ-adic representation r.
 
-Auerbach's lemma (`New.exists_auerbach`) gives a basis in which all entries have norm at most 1.
+Auerbach's lemma (`MatrixAlgebra.exists_auerbach`) gives a basis in which all entries have norm at most 1.
 Baire's theorem and compactness put them in one finite extension.
 -/
 
-namespace New
+namespace Selmer
 
 open Matrix Filter Set Prod IntermediateField InfiniteGalois Units CoeffRing
 
 variable {ℓ : ℕ} [ThePrime ℓ]
   {n : Type} [Fintype n] [DecidableEq n] {G : Type} [Group G] {O : CoeffRing ℓ}
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The `O`-valued representation `u` is a lattice in `r`: there is one `P` in `GL n ℚ̄_ℓ` with
 `P⁻¹ * r g * P = u g` for all `g` in `G`, where `u g` is read in `ℚ̄_ℓ` through the inclusion
 `O.val.val` of `O` into `ℚ̄_ℓ`. -/
-def Selmer.IsLatticeIn (r : G →* GL n (PadicAlgCl ℓ)) (u : G →* Matrix n n O) : Prop :=
+def IsLatticeIn (r : G →* GL n (PadicAlgCl ℓ)) (u : G →* Matrix n n O) : Prop :=
   ∃ P : GL n (PadicAlgCl ℓ), ∀ g : G, ↑(P⁻¹ * r g * P) = (u g).map O.val.val
 
 variable {r : G →* GL n (PadicAlgCl ℓ)} {u : G →* Matrix n n O}
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- If `u` is a lattice in `r`, then for every `g` the characteristic polynomial of `r g` is the
 image of that of `u g` under the inclusion `O.val.val` of `O` into `ℚ̄_ℓ`. -/
-lemma Selmer.IsLatticeIn.charpoly_eq_map (h_lattice : IsLatticeIn r u) (g : G) :
+lemma IsLatticeIn.charpoly_eq_map (h_lattice : IsLatticeIn r u) (g : G) :
     (r g).val.charpoly = (u g).charpoly.map O.val.val := by
   obtain ⟨P, hP⟩ : ∃ P : GL n (PadicAlgCl ℓ), ∀ g : G, ↑(P⁻¹ * r g * P) = (u g).map O.val.val :=
     h_lattice
@@ -653,6 +667,6 @@ lemma eventually_exists_isLatticeIn [TopologicalSpace G] [IsTopologicalGroup G] 
   -- `(P⁻¹)⁻¹ * r g * P⁻¹ = s g`, whose entries are those of `u g`
   exact ⟨u, P⁻¹, fun g ↦ by ext i j; simp [u, s]⟩
 
-end New
+end Selmer
 
 end

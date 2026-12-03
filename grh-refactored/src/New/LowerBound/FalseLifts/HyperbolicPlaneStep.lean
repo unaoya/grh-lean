@@ -7,11 +7,11 @@ public import AutomorphicTheory.ThetaLift.Weil.Periods.DescentVanishing
 /-!
 # Vanishing of theta descents from W to W plus hyperbolic planes
 
-`New.SiegelWeil.DescentsVanish W V a S Y` says that all theta descents of a function `Y` on
+`ThetaLift.SiegelWeil.DescentsVanish W V a S Y` says that all theta descents of a function `Y` on
 `U(V)(𝔸)` to `U(W)(𝔸)` vanish. The descents are twisted by the character `a` of `U(1)`, with data
 that are the vacuum at the places of `S` and their conjugates. This file proves the inductive step
 `New.SiegelWeil.descentsVanish_add_planes`: the vanishing passes from `W` to `W'`, the sum of `W`
-and hyperbolic planes, each plane multiplying `a` by `New.WeilData.upsilonU1`. This holds when `V`
+and hyperbolic planes, each plane multiplying `a` by `Weil.WeilData.upsilonU1`. This holds when `V`
 is definite of large rank and `Y` is killed by a Hecke polynomial at a suitable point.
 
 ## Main definitions and results
@@ -25,20 +25,20 @@ is definite of large rank and `Y` is killed by a Hecke polynomial at a suitable 
 ## The steps of the argument
 
 * The inductive step `New.SiegelWeil.descentsVanish_add_planes`: the zero term contributes nothing
-  (`New.SiegelWeil.DescentsVanish.integral_homSlice_eq_zero`), the rest is bounded
+  (`ThetaLift.SiegelWeil.DescentsVanish.integral_homSlice_eq_zero`), the rest is bounded
   (`New.SiegelWeil.norm_theta_sub_zeroTerm_le_after_translation`), the descent inherits a Hecke equation
   (`New.SiegelWeil.lift_eq_zero_of_heckePolyOp_eq_zero`), and its root is too small
   (`New.SiegelWeil.eq_zero_of_heckePolyOp_eq_zero`).
 
 Notions from other files:
-* `New.pairWeil`: the Weil representation of U(W) × U(V) on the data space 𝒮(Hom(W, V)), twisted by
-  two characters of U(1); `New.Space.θ` is the theta functional on that space.
-* `New.Space.projOn`: the projection whose fixed vectors are the data that are the vacuum at the
+* `Weil.pairWeil`: the Weil representation of U(W) × U(V) on the data space 𝒮(Hom(W, V)), twisted by
+  two characters of U(1); `UnitaryGroups.Space.θ` is the theta functional on that space.
+* `UnitaryGroups.Space.projOn`: the projection whose fixed vectors are the data that are the vacuum at the
   places of a set `S` and their conjugates. For `S` the complement of the places of the level and
   their conjugates, these are the test vectors.
-* `New.heckePolyOp`: the operator ∑ (−X)^i q^(i choose 2) T_{w,i}, q the order of the residue field
-  at w; `New.sphericalAt π w` is the space of vectors spherical at w.
-* `New.Space.Splitting`: `D : W'.Splitting W p` writes `W'` as `W` plus `card p` hyperbolic planes,
+* `AutomorphicForm.heckePolyOp`: the operator ∑ (−X)^i q^(i choose 2) T_{w,i}, q the order of the residue field
+  at w; `UnitaryGroups.sphericalAt π w` is the space of vectors spherical at w.
+* `UnitaryGroups.Space.Splitting`: `D : W'.Splitting W p` writes `W'` as `W` plus `card p` hyperbolic planes,
   with isotropic frame `D.k`; it is adapted (`IsBaseAdapted D`) if its adelic frames are orthonormal
   at the infinite and integral at the finite places. `D.homSource V` is the splitting of
   `Hom(W', V)` that it induces, `D.zeroTerm` is the constant term along the isotropic frame, and the
@@ -49,11 +49,19 @@ Notions from other files:
 See `New.LowerBound.ComparisonOperator.PeriodsOfFalseLifts` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace ThetaLift.SiegelWeil.DescentsVanish
+end ThetaLift.SiegelWeil.DescentsVanish
+namespace New.SiegelWeil
+end New.SiegelWeil
+
 @[expose] public section
 
 open Exchange
 
 namespace New.SiegelWeil
+open FormalSeries.SiegelWeil ThetaLift.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open Matrix MeasureTheory WeilData Exchange Space Splitting Finset Fintype Real G Fock
 
@@ -119,13 +127,14 @@ lemma projOn_homSlice_zero (D : W'.Splitting W p) [IsBaseAdapted D] {S : Set (Fi
     ((isAdapted_homSource D V).omega_projOn_adelic_of_isMixedLaw isMixedLaw_slice 0 φ
       (S := S)).symm
 
+open ThetaLift.SiegelWeil.DescentsVanish in
 /-- Let `D` split `W'` into `W` and `card p` hyperbolic planes, with adelic frames that are
 orthonormal at the infinite and integral at the finite places (`IsBaseAdapted`). Suppose that the
 integral of `Y` over the adelic quotient of `U(V)` against the theta kernel of the pair `W, V`,
 twisted by `a (det h)`, is zero for every datum that is vacuum at `S` (`DescentsVanish`). Then for
 such a datum `φ` on `Hom(W', V)` and every `g` in `U(W')(𝔸)`, the integral of `Y` against the zero
 term of the kernel of `φ` is zero. -/
-lemma DescentsVanish.integral_homSlice_eq_zero {S : Set (FinPlace E)}
+lemma _root_.ThetaLift.SiegelWeil.DescentsVanish.integral_homSlice_eq_zero {S : Set (FinPlace E)}
     (h_vanish : DescentsVanish W V a S Y) (D : W'.Splitting W p) [IsBaseAdapted D]
     {φ : 𝒮 (W'.hom V)} (hφ : ((W'.hom V).projOn S) φ = φ) (g : G E t) :
     ∫ h : G E (1 : n → ℤˣ), θ (W.hom V)
@@ -164,11 +173,11 @@ lemma norm_theta_sub_zeroTerm_le (D : W'.Splitting W Unit) {φ : 𝒮 (W'.hom V)
     (h_diff : ∀ b : n × Unit → 𝔸 E, ‖θ (W'.hom V) φ -
       θ (W'.hom V) (ϱ (W'.hom V) ((D.homSource V).kAdelic *ᵥ b) φ)‖ ≤ B) :
     ‖(θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm) φ‖ ≤ B := by
-  have h_periodic : IsContPeriodic (New.ratVectors E (n × Unit))
+  have h_periodic : IsContPeriodic (NumberFields.ratVectors E (n × Unit))
       fun b ↦ φ ((D.homSource V).kAdelic *ᵥ b) := by
     simpa using (D.homSource V).isContPeriodic_along_k φ 0
   have h_mean : (θ (W'.hom V) - θ (W.hom V) ∘L (D.homSource V).zeroTerm) φ =
-      quotMean (New.ratVectors E (n × Unit)) fun b ↦ θ (W'.hom V) φ -
+      quotMean (NumberFields.ratVectors E (n × Unit)) fun b ↦ θ (W'.hom V) φ -
         θ (W'.hom V) (ϱ (W'.hom V) ((D.homSource V).kAdelic *ᵥ b) φ) := by
     simp [quotMean, integral_sub, zeroTerm_apply, h_periodic.integrable_out]
   simpa only [h_mean] using norm_quotMean_le _ h_diff
@@ -269,7 +278,7 @@ lemma subspaceMean_theta_sub_zeroTerm_eq_zero (D : W'.Splitting W Unit) {d : Mat
     obtain ⟨z, rfl⟩ := (h_mem γ).1 hγ
     rw [vecAtPoint_hom, ← Matrix.mul_assoc]
     exact theta_sub_zeroTerm_rho_ratMap D z f
-  have h_int : Integrable (fun b : (n × Unit → 𝔸 E) ⧸ New.ratVectors E (n × Unit) ↦
+  have h_int : Integrable (fun b : (n × Unit → 𝔸 E) ⧸ NumberFields.ratVectors E (n × Unit) ↦
       φ (D'.kAdelic *ᵥ b.out)) (Measure.addHaarMeasure ⊤) := by
     simpa using (D'.isContPeriodic_along_k φ 0).integrable_out
   have h_term (b : n × Unit → 𝔸 E) :
@@ -372,13 +381,14 @@ lemma norm_theta_sub_zeroTerm_le_after_translation (D : W'.Splitting W Unit) (χ
       C' * (fockMoment i v).toReal
   simpa only [h_height, pow_zero, one_pow, mul_one, zero_add] using h_est
 
+open ThetaLift.SiegelWeil.DescentsVanish in
 /-- Let `D` be an adapted splitting of `W'` into `W` and one hyperbolic plane, and let `A` be a set
 of finite places disjoint from its conjugate. If the descents of the automorphic function `Y` to
 `W`, twisted by the character `a`, vanish for the data that are the vacuum off `A` and its
 conjugate, then the descent of `Y` to `W'` by a datum `v_P ⊗ Ψ ⊗ vac` is bounded. This datum is the
 vacuum `vacElem`, acted on by the function `Ψ`, Schwartz–Bruhat at `A` (`schrodingerOp`), and by the
 Fock vector `v_P` of the polynomial `P` (`integrated`). -/
-lemma DescentsVanish.bddAbove_lift {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
+lemma _root_.ThetaLift.SiegelWeil.DescentsVanish.bddAbove_lift {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
     (h_vanish : DescentsVanish W V a A.conjClosureᶜ Y) (hY : V.IsAutomorphic Y)
     (D : W'.Splitting W Unit) [IsBaseAdapted D]
     (P : MvPolynomial (NumberField.InfinitePlace E × n × m) ℂ) (Ψ : (n × m → 𝔸f E) → ℂ)
@@ -476,9 +486,10 @@ lemma lift_eq_zero_of_heckePolyOp_eq_zero (hY : V.IsAutomorphic Y) {w : FinPlace
   exact eq_zero_of_heckePolyOp_eq_zero hw hF_sph
     ((smul_eq_zero.1 h_hecke).resolve_left h_factor) h_small h_bdd
 
+open ThetaLift.SiegelWeil.DescentsVanish in
 /-- With no plane to split off, the zero term is the whole kernel: if `W'` splits over `W` along an
 empty frame and the descents of `Y` to `W` vanish, then so do those to `W'`. -/
-lemma DescentsVanish.of_isEmpty {S : Set (FinPlace E)} (h_vanish : DescentsVanish W V a S Y)
+lemma _root_.ThetaLift.SiegelWeil.DescentsVanish.of_isEmpty {S : Set (FinPlace E)} (h_vanish : DescentsVanish W V a S Y)
     (D : W'.Splitting W p) [IsBaseAdapted D] [IsEmpty p] : DescentsVanish W' V a S Y := by
   refine fun φ hφ ↦ funext fun g ↦ ?_
   have h_whole (ψ : 𝒮 (W'.hom V)) : θ (W.hom V) (D.homSlice V 0 ψ) = θ (W'.hom V) ψ := by

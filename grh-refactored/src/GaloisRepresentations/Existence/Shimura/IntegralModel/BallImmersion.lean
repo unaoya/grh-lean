@@ -8,33 +8,33 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.ModelExists
 # Balls immerse; holomorphy, arcs and complex points of the covers
 
 This file gives a local and global description of the covers
-`New.Variety.UniversalFamily.GraphClosure`. These are reduced closures `C.scheme` of the complex
-points `C.point a`. Here `a = (x, ℓ, P)` (`New.Variety.ModuliPoint`) is an adelic frame, a
+`Existence.Variety.UniversalFamily.GraphClosure`. These are reduced closures `C.scheme` of the complex
+points `C.point a`. Here `a = (x, ℓ, P)` (`Existence.Variety.ModuliPoint`) is an adelic frame, a
 reflection (1 on a line, −1 on a complement) and marked vectors.
 
-* `New.Variety.AnalyticFamily.isHolomorphicImmersionAt_of_holomorphicAt`: let the objects `x b'`
+* `Existence.Variety.AnalyticFamily.isHolomorphicImmersionAt_of_holomorphicAt`: let the objects `x b'`
   have models of the tori of an analytic family. Let `b` be in its domain. Suppose the uniformised
   points are holomorphic at `(b, z)` for every `z`. Then `x` is a holomorphic immersion at `b`.
-* `New.Variety.ModuliPoint.exists_finite_analyticFamily_isLevelIso`: at each nonzero level, finitely
+* `Existence.Variety.ModuliPoint.exists_finite_analyticFamily_isLevelIso`: at each nonzero level, finitely
   many analytic families reach every point up to isomorphism.
-* `New.Variety.UniversalFamily.isHolomorphicImmersionAt_datumPoint`,
-  `New.Variety.UniversalFamily.GraphClosure.holomorphicAt_point`: the points of an analytic family
+* `Existence.Variety.UniversalFamily.isHolomorphicImmersionAt_datumPoint`,
+  `Existence.Variety.UniversalFamily.GraphClosure.holomorphicAt_point`: the points of an analytic family
   depend holomorphically, and immersively, on the parameter.
-* `New.Variety.UniversalFamily.GraphClosure.exists_arc`,
-  `New.Variety.UniversalFamily.GraphClosure.exists_arc_centre_eq`: every point of `C.scheme`, and
+* `Existence.Variety.UniversalFamily.GraphClosure.exists_arc`,
+  `Existence.Variety.UniversalFamily.GraphClosure.exists_arc_centre_eq`: every point of `C.scheme`, and
   every complex point, is the centre of an arc of objects.
-* `New.Variety.UniversalFamily.GraphClosure.point_surjective`: suppose some map `c` sends each
+* `Existence.Variety.UniversalFamily.GraphClosure.point_surjective`: suppose some map `c` sends each
   `C.point a` to `U.datumPoint 1 a`. Then every complex point of `C.scheme` is some `C.point a`.
 
-`New.HolomorphicAt φ w` says that regular functions pull back along `φ` to functions analytic at
+`Existence.HolomorphicAt φ w` says that regular functions pull back along `φ` to functions analytic at
 `w`.
 
 Notions from other files:
-* `New.Variety.AnalyticFamily`: tori with a fixed frame over a domain `f.domain` in ℂⁿ⁻¹, with
+* `Existence.Variety.AnalyticFamily`: tori with a fixed frame over a domain `f.domain` in ℂⁿ⁻¹, with
   period maps `Q_b` analytic in `b`; the derivative of `Q` along `v` is ℂ-linear for the complex
   structure given by `Q_b` only if `v = 0` (`eq_zero_of_linear`).
-* `New.Variety.ModuliPoint.act`: `a.act g α = (x g, ℓ, α i • P i)` for `a = (x, ℓ, P)`.
-* `New.Variety.UniversalFamily.datumPoint`: for `a = (x, ℓ, P)`, a chosen complex point over `R` of
+* `Existence.Variety.ModuliPoint.act`: `a.act g α = (x g, ℓ, α i • P i)` for `a = (x, ℓ, P)`.
+* `Existence.Variety.UniversalFamily.datumPoint`: for `a = (x, ℓ, P)`, a chosen complex point over `R` of
   the fibre power of the family: an object modelled on `(x, ℓ)`, with its non-zero `𝔪`-torsion
   points and the points `P`.
 
@@ -43,6 +43,8 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.IntegralModel.TowerExistence` and `Lib.Shimura.ThetaModuli.UniversalFamily`
 for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -67,7 +69,8 @@ lemma fderiv_apply_eq_neg_of_eventually_eq_zero {F : Type*} [NormedAddCommGroup 
       (tendsto_inv₀_cobounded' (hδ.eventually_ne (by rwa [Ne, add_eq_zero_iff_eq_neg'])))
   exact h_zero.frequently h_ne_seq
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open CategoryTheory Over OverMorphism AlgebraicGeometry NumberField IsLocalRing ThetaObject Obj
   TorusModel Filter Cardinal IsGroupBaseChange LocallyOfFiniteType Set Submodule
@@ -357,7 +360,7 @@ lemma exists_arc (C : U.GraphClosure γ ν) (z : C.scheme.left) :
     simpa only [h_level h_rel] using
       (hb k q hq).mem_closed isClosed_closure (subset_closure (mem_range_self k))
   -- So an arc `α` starts at one of these points and has its centre at `z`.
-  obtain ⟨k, V, α, h_start, rfl⟩ := New.exists_valuative_arc_of_isDenseFamily _ h_dense z
+  obtain ⟨k, V, α, h_start, rfl⟩ := Existence.exists_valuative_arc_of_isDenseFamily _ h_dense z
   -- The closed point of `V` is the image of the point of its residue field.
   rw [← comap_closedPoint (residue V.valuationSubring)]
   refine ⟨_, α, (f k).ballPoint 0 (b k), _,
@@ -493,4 +496,4 @@ lemma point_surjective (C : U.GraphClosure γ ν)
 
 end UniversalFamily.GraphClosure
 
-end New.Variety
+end Existence.Variety

@@ -9,11 +9,13 @@ This module gives the standard dual pair, exchanges the rows and columns, and re
 signs, vacuum weight and termwise harmonicity condition.
 -/
 
+open Analysis MatrixAlgebra NumberFields Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 open Finset MvPolynomial
 
@@ -47,7 +49,7 @@ abbrev varSign : R × C → ℤˣ := pairSign T.globalSign ε ε'
 variable [Fintype C]
 
 /-- The weight of the vacuum (the constant polynomial `1`) at a row of sign `s` for the action
-`New.FockDualPair.oscRows`: `γ` minus the number of columns `c` with `σ * s * ε' c ≠ 1`. Each such
+`Weil.FockDualPair.oscRows`: `γ` minus the number of columns `c` with `σ * s * ε' c ≠ 1`. Each such
 column contributes `-∂ (X * 1) = -1` to `E r r 1`. -/
 def vacuumWeight (s : ℤˣ) : ℤ := T.rowShift - #{c : C | T.globalSign * s * ε' c ≠ 1}
 
@@ -58,4 +60,4 @@ def IsTermwiseHarmonic (Φ : MvPolynomial ι ℂ) : Prop :=
 
 end FockDualPair
 
-end New
+end Weil

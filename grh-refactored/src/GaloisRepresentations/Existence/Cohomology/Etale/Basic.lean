@@ -11,8 +11,8 @@ public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
 # Cohomology of functors as Ext: test rings, points, functoriality, coefficients
 
 Fix a category `C` of test objects and a coefficient functor `F : C ⥤ Ab`. A space is a functor
-`Y : C ⥤ Type 1`, and its cohomology is `New.Variety.H N F n = Extⁿ(N, F)` with `N = ℤ[Y]`, computed
-in the category `New.Variety.AbFunctor C` of functors `C ⥤ Ab`. Here `H.map` is pull-back in `N` and
+`Y : C ⥤ Type 1`, and its cohomology is `Existence.Variety.H N F n = Extⁿ(N, F)` with `N = ℤ[Y]`, computed
+in the category `Existence.Variety.AbFunctor C` of functors `C ⥤ Ab`. Here `H.map` is pull-back in `N` and
 `H.push` is push-forward in `F`. In the main case `C` is the category of test rings, a scheme is
 replaced by its functor of points, and `F` sends `A` to the locally constant functions `Spec A → Λ`
 for an abelian group `Λ`. The file proves stability properties of test rings, formal functoriality
@@ -21,29 +21,38 @@ congruence relations with Frobenius.
 
 ## Main definitions and results
 
-* `New.Variety.H N F n = Extⁿ(N, F)` and `New.Variety.freeAb` (the functor `Y ↦ ℤ[Y]`), with
-  pull-back `New.Variety.H.map` in `N` and push-forward `New.Variety.H.push` in `F`.
-* `New.Variety.IsCohomEquiv F α`: `α` is bijective on all `Extⁿ(-, F)`.
-  `New.Variety.IsCohomDense F U`: the subfunctor `U` gives such an equivalence over every point
-  `New.Variety.pointMap y`.
-* `New.Variety.IsTest`, `New.Variety.TestRing`: test rings and their category. A test ring is
+* `Existence.Variety.H N F n = Extⁿ(N, F)` and `Existence.Variety.freeAb` (the functor `Y ↦ ℤ[Y]`), with
+  pull-back `Existence.Variety.H.map` in `N` and push-forward `Existence.Variety.H.push` in `F`.
+* `Existence.Variety.IsCohomEquiv F α`: `α` is bijective on all `Extⁿ(-, F)`.
+  `Existence.Variety.IsCohomDense F U`: the subfunctor `U` gives such an equivalence over every point
+  `Existence.Variety.pointMap y`.
+* `Existence.Variety.IsTest`, `Existence.Variety.TestRing`: test rings and their category. A test ring is
   reduced and absolutely integrally closed, and divisibility in it is total after a partition by an
   idempotent.
-* `New.Variety.locConstCoeff`, `New.Variety.TestCohomology.map`: the coefficients A ↦ {locally
+* `Existence.Variety.locConstCoeff`, `Existence.Variety.TestCohomology.map`: the coefficients A ↦ {locally
   constant Spec A → Λ} on test rings, and pull-back on cohomology.
-* `New.Variety.IsTest.pi`, `New.Variety.IsTest.localization`, `New.Variety.IsTest.quotient`:
+* `Existence.Variety.IsTest.pi`, `Existence.Variety.IsTest.localization`, `Existence.Variety.IsTest.quotient`:
   products, localisations and quotients by radical ideals of test rings are test rings.
-* `New.Variety.H.dimension_shift_induction`: induction on classes by dimension shifting. Identities
+* `Existence.Variety.H.dimension_shift_induction`: induction on classes by dimension shifting. Identities
   between maps of `Ext` groups are checked in degree zero and on connecting maps.
 
 Notions from other files:
-* `New.Variety.IsAbsIntegrallyClosed`: A is absolutely integrally closed: every monic polynomial
+* `FormalSeries.Variety.IsAbsIntegrallyClosed`: A is absolutely integrally closed: every monic polynomial
   over A of positive degree has a root in A.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits` and `Lib.Cohomology.WoodsHole` for sources.
 -/
+
+open Existence FormalSeries MatrixAlgebra
+
+namespace FormalSeries.Variety.IsComparableRing
+end FormalSeries.Variety.IsComparableRing
+namespace Existence.Variety.CoeffAction
+end Existence.Variety.CoeffAction
+namespace Existence.Variety.H
+end Existence.Variety.H
 
 @[expose] public section
 
@@ -52,18 +61,19 @@ noncomputable section
 /-!
 ## Cohomology as Ext, comparisons and Zariski descent
 
-* `New.Variety.Comparison`: a comparison of two theories, with the induced map
-  `New.Variety.Comparison.pull`.
-* `New.Variety.HasPartitions` and `New.Variety.HasZariskiDescent`: for tests with rings `ι A`,
+* `Existence.Variety.Comparison`: a comparison of two theories, with the induced map
+  `Existence.Variety.Comparison.pull`.
+* `Existence.Variety.HasPartitions` and `Existence.Variety.HasZariskiDescent`: for tests with rings `ι A`,
   cutting along idempotents, and Zariski descent (a subfunctor that holds near every maximal ideal,
-  `New.Variety.IsZariskiLocallyTop`, is dense).
+  `Existence.Variety.IsZariskiLocallyTop`, is dense).
 -/
 
 section Defs
 
 open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAbelianGroup
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable (C : Type 1)
   {C' : Type 1} [Category.{0, 1} C] [Category.{0, 1} C']
@@ -185,7 +195,7 @@ def IsQuotientByElem {A B : C} (e : ι.obj A) π :=
   RingHom.ker (ι.map π).hom ≤ Ideal.span {e}
 
 /-- The tests `C`, with rings `ι A`, can be cut along idempotents, compatibly with the coefficients
-`F`: each idempotent e ≠ 1 of ι(A) has a `New.Variety.IsQuotientByElem` A → B, and
+`F`: each idempotent e ≠ 1 of ι(A) has a `Existence.Variety.IsQuotientByElem` A → B, and
 ι(A) ≅ ι(B₁) × ι(B₂) via maps A → B₁, B₂ implies F(A) ≅ F(B₁) × F(B₂). -/
 structure HasPartitions where
   /-- Every idempotent `e ≠ 1` of the ring of `A` is killed by a universal map `π : A ⟶ B`, and the
@@ -199,12 +209,12 @@ structure HasPartitions where
       Bijective fun x : F.obj A ↦ (F.map π₁ x, F.map π₂ x)
 
 /-- Zariski descent for `F`: a subfunctor `U` of `Y` that is locally everything
-(`New.Variety.IsZariskiLocallyTop`) is dense for `F` (`New.Variety.IsCohomDense`). -/
+(`Existence.Variety.IsZariskiLocallyTop`) is dense for `F` (`Existence.Variety.IsCohomDense`). -/
 def HasZariskiDescent : Prop :=
   ∀ ⦃Y : C ⥤ Type 1⦄ ⦃U : Subfunctor Y⦄, IsZariskiLocallyTop ι U → IsCohomDense F U
 
 /-- If the subfunctor `U` of `Y` is locally everything for the rings `ι A`
-(`New.Variety.IsZariskiLocallyTop`), then its restriction `U.whisker φ` along `φ : C' ⥤ C` is
+(`Existence.Variety.IsZariskiLocallyTop`), then its restriction `U.whisker φ` along `φ : C' ⥤ C` is
 locally everything for the rings `ι (φ A')`. -/
 lemma IsZariskiLocallyTop.whisker {ι : C ⥤ CommRingCat} {U : Subfunctor Y}
     (h : IsZariskiLocallyTop ι U) : IsZariskiLocallyTop (φ ⋙ ι) (U.whisker φ) := by
@@ -240,14 +250,14 @@ factor F_i. -/
 def piAbFunctor.π (i : ι) : piAbFunctor F ⟶ F i where
   app _ := ofHom (Pi.evalAddMonoidHom _ i)
 
-end New.Variety
+end Existence.Variety
 
 end Defs
 
 /-!
 ## Test rings, functors of points and locally constant coefficients
 
-* `New.Variety.PointFunctor`, `New.Variety.pointsToBase`: spaces, and the map from the functor of
+* `Existence.Variety.PointFunctor`, `Existence.Variety.pointsToBase`: spaces, and the map from the functor of
   points of a scheme over Spec R to h_R.
 -/
 
@@ -255,13 +265,14 @@ section TestCohomology
 
 open CategoryTheory AlgebraicGeometry PrimeSpectrum Spec ObjectProperty Subfunctor
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable (A : Type*) [CommRing A] (Λ : Ab.{0})
 
 /-! ### Test rings -/
 
-/-- The category of test rings (`New.Variety.IsTest`), as a full subcategory of commutative
+/-- The category of test rings (`Existence.Variety.IsTest`), as a full subcategory of commutative
 rings. -/
 abbrev TestRing : Type 1 := FullSubcategory (C := CommRingCat.{0}) (IsTest ·)
 
@@ -320,21 +331,22 @@ def unitPoints : Subfunctor X :=
 /-- For s: X → h_R and a ring map φ: R → B, the base change X_B = X ×_{h_R} h_B. -/
 abbrev baseChangeOf : CommRingCat ⥤ Type 1 := fibreProd s (reprMap φ)
 
-end New.Variety
+end Existence.Variety
 
 end TestCohomology
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-!
 ## Stability of test rings; local rings as valuation rings
 
 Stability properties of test rings, the rings on which points and cohomology are evaluated.
 
-* `New.Variety.isTest_of_preValuationRing`: an absolutely integrally closed domain in which of any
+* `Existence.Variety.isTest_of_preValuationRing`: an absolutely integrally closed domain in which of any
   two elements one divides the other is a test ring.
-* `New.Variety.IsTest.pi`, `New.Variety.IsTest.localization`, `New.Variety.IsTest.quotient`:
+* `Existence.Variety.IsTest.pi`, `Existence.Variety.IsTest.localization`, `Existence.Variety.IsTest.quotient`:
   products, localisations and quotients by radical ideals of test rings are test rings.
-* `New.Variety.IsTest.exists_valuationSubring_atPrime`: the local rings of a test ring are valuation
+* `Existence.Variety.IsTest.exists_valuationSubring_atPrime`: the local rings of a test ring are valuation
   rings of algebraically closed fields.
 -/
 
@@ -436,9 +448,10 @@ lemma IsTest.isComparableRing_of_associated (h : IsTest A)
     simpa [← mul_assoc] using f.map_dvd h_dvd_ba
   exact ⟨e, he_idem, h_dvd_yz, h_dvd_zy⟩
 
+open FormalSeries.Variety.IsComparableRing in
 /-- If any two elements of `B` are comparable by an idempotent `e` of `A` through `f`, then they are
 comparable by the idempotent `f e` of `B` itself. -/
-lemma IsComparableRing.id (h : IsComparableRing f) : IsComparableRing (id : B → B) := fun a b ↦
+lemma _root_.FormalSeries.Variety.IsComparableRing.id (h : IsComparableRing f) : IsComparableRing (id : B → B) := fun a b ↦
   have ⟨e, he_idem, h_dvd_ab, h_dvd_ba⟩ := h a b
   ⟨f e, he_idem.map f, h_dvd_ab, h_dvd_ba⟩
 
@@ -509,11 +522,11 @@ end TestRings
 /-!
 ## Functoriality of cohomology and induction by dimension shifting
 
-For a comparison `c = (φ, β)` (`New.Variety.Comparison`), `c.pull α` restricts along the functor
+For a comparison `c = (φ, β)` (`Existence.Variety.Comparison`), `c.pull α` restricts along the functor
 `φ`, pushes by `β` and pulls by `α`.
 
-* `New.Variety.Comparison.map_pull_eq_pull_map`, `New.Variety.Comparison.pull_push`,
-  `New.Variety.Comparison.pull_trans`: comparisons commute with pull-back and push-forward, and they
+* `Existence.Variety.Comparison.map_pull_eq_pull_map`, `Existence.Variety.Comparison.pull_push`,
+  `Existence.Variety.Comparison.pull_trans`: comparisons commute with pull-back and push-forward, and they
   compose.
 -/
 
@@ -688,7 +701,7 @@ lemma map_pull_eq_pull_map {a' : M' ⟶ N'} {a : N' ⟶ c.functor ⋙ N} {α : M
   simp [H.map, pull, H.push, mapExtAddHom, mapExactFunctor_comp, mapExactFunctor_mk₀, h_comm]
 
 /-- Comparison maps compose. Applying the comparison map of c along a and then that of c' along α'
-gives the comparison map of the composite `New.Variety.Comparison.trans` c c', taken along
+gives the comparison map of the composite `Existence.Variety.Comparison.trans` c c', taken along
 `α' ≫ whiskerLeft c'.functor a`, the map `a` restricted along the functor of c'. -/
 lemma pull_trans {α' : N'' ⟶ c'.functor ⋙ N'} (x : H N F n) :
     c'.pull α' n (c.pull a n x) = (c.trans c').pull (α' ≫ whiskerLeft c'.functor a) n x := by
@@ -704,12 +717,12 @@ end Comparison
 
 end Functoriality
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Module coefficients and points of an `R`-scheme in `k`-algebras
 
-* `New.Variety.algPoints`: a scheme `X` over `R` gives the functor `A ↦ X(A)` on commutative
+* `Existence.Variety.algPoints`: a scheme `X` over `R` gives the functor `A ↦ X(A)` on commutative
   `k`-algebras.
 -/
 
@@ -717,7 +730,8 @@ section AlgebraPoints
 
 open CategoryTheory AlgebraicGeometry CommRingCat Functor
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {k : Type} [CommRing k] {C : Type 1} [Category C] (F : C ⥤ ModuleCat k)
 
@@ -731,11 +745,12 @@ instance : CoeffAction k (moduleCoeff F) where
     .comp ⟨((whiskeringRight ..) (forget₂ .. ⋙ AddCommGrpCat.uliftFunctor)).mapEnd F, rfl, by tauto⟩
       (algebraMap ..)
 
-end New.Variety
+end Existence.Variety
 
 end AlgebraPoints
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Functor
 
@@ -745,11 +760,12 @@ variable {S : Type _} [CommRing S]
 instance (F : ModuleCat S ⥤ ModuleCat S) [F.Additive] : (moduleCoeff F).Additive :=
   instAdditiveComp ..
 
-end New.Variety
+end Existence.Variety
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory
 
@@ -759,21 +775,21 @@ is `u.down`. -/
 def Gm : AbFunctor CommRingCat :=
   liftCoeff (forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙ CommGrpCat.toAddCommGrp)
 
-end New.Variety
+end Existence.Variety
 
 end
 /-!
 ## Tangent polynomials at coincidences and congruence relations
 
 Maps `W ⟶ Z` of schemes over `R` are described through points with values in rings:
-`New.Variety.PointsIn X A` is `X(A)`. A tangent vector at `y ∈ W(k)` is a point of `W(k[ε])` over
+`Existence.Variety.PointsIn X A` is `X(A)`. A tangent vector at `y ∈ W(k)` is a point of `W(k[ε])` over
 `y`.
 
-* `New.Variety.IsTangentPoly`: a polynomial `P` with `P t = P 0 * det (1 - t (dc)⁻¹ du)` at a
+* `Existence.Variety.IsTangentPoly`: a polynomial `P` with `P t = P 0 * det (1 - t (dc)⁻¹ du)` at a
   coincidence `c y = u y`.
-* `New.Variety.IsNullFamily`: the local terms of a fixed point formula for a linear combination of
+* `Existence.Variety.IsNullFamily`: the local terms of a fixed point formula for a linear combination of
   maps add up to zero in weight `h`.
-* `New.Variety.CongruenceRelation`: a congruence relation between maps and Frobenius powers modulo
+* `Existence.Variety.CongruenceRelation`: a congruence relation between maps and Frobenius powers modulo
   `𝔭`.
 -/
 
@@ -781,7 +797,8 @@ section LocalTerms
 
 open CategoryTheory AlgebraicGeometry CommAlgCat TrivSqZeroExt Module
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {k M : Type} [CommRing k] [AddCommGroup M] [Module k M] [Module kᵐᵒᵖ M]
   [IsCentralScalar k M] {R : CommRingCat} [Algebra R k]
@@ -825,7 +842,7 @@ def IsTangentPoly {W Z : CommAlg k ⥤ Type 1} (d : ℕ) (c u : W ⟶ Z) (y : W.
 /-- The formal sum `∑ a_i [u_i]` of maps `u_i : W ⟶ Z` is null in weight `h`, for tangent
 polynomials of rank `d`: for every `c : W ⟶ Z`, let `S` be the set of coincidences `(i, y)` with
 `a_i ≠ 0`, `y ∈ W(k)` and `c(y) = u_i(y)`. If each `(i, y)` in `S` is given a tangent polynomial
-`P (i, y)` of rank `d` of `c, u_i` at `y` (`New.Variety.IsTangentPoly`) with `P(1) ≠ 0`, then `S`
+`P (i, y)` of rank `d` of `c, u_i` at `y` (`Existence.Variety.IsTangentPoly`) with `P(1) ≠ 0`, then `S`
 is finite and the sum over `S` of `a_i · (coefficient of degree h of P) / P(1)` is zero. -/
 def IsNullFamily {k I : Type} [Field k] [Algebra R k] (u : I → (W ⟶ Z)) (a : I →₀ k) (d h : ℕ) :
     Prop :=
@@ -842,7 +859,7 @@ def IsNullFamily {k I : Type} [Field k] [Algebra R k] (u : I → (W ⟶ Z)) (a :
 /-- A congruence relation between the maps `u_i : W ⟶ Z` and powers of Frobenius modulo `𝔭`: for
 every field `k` of characteristic `p` and every point `x : Spec k ⟶ W` whose ring map `R → k`
 sends every element of `𝔭` to zero, `∑ m_i [u_i(x) ∘ F^{a_i}] = 0` as a formal sum of points of `Z`
-(`New.Variety.Cancels`), where `F^{a_i}` is the `a_i`-th iterate of the Frobenius `y ↦ y^p` of
+(`Existence.Variety.Cancels`), where `F^{a_i}` is the `a_i`-th iterate of the Frobenius `y ↦ y^p` of
 `k`. -/
 def CongruenceRelation {I : Type*} [Fintype I] (m : I → ℤ) (𝔭 : Set R) (p : ℕ) [Fact (Nat.Prime p)]
     (a : I → ℕ) (u : I → (W ⟶ Z)) : Prop :=
@@ -850,24 +867,25 @@ def CongruenceRelation {I : Type*} [Fintype I] (m : I → ℤ) (𝔭 : Set R) (p
     (∀ r ∈ 𝔭, (Spec.preimage (x ≫ W.hom)).hom r = 0) →
     Cancels m fun i ↦ Spec.map (CommRingCat.ofHom (iterateFrobenius k p (a i))) ≫ x ≫ (u i).left
 
-end New.Variety
+end Existence.Variety
 
 end LocalTerms
 
 /-!
 ## Additive Yoneda and objectwise exactness for functors to abelian groups
 
-* `New.Variety.freeAb.desc`, `New.Variety.freeAb.hom_ext`: maps out of ℤ[Y] are natural families
+* `Existence.Variety.freeAb.desc`, `Existence.Variety.freeAb.hom_ext`: maps out of ℤ[Y] are natural families
   of elements indexed by the points of `Y`.
-* `New.Variety.homReprEquiv`: the additive Yoneda lemma; it follows that ℤ[h_A] is projective.
-* `New.Variety.exact_of_app`, `New.Variety.shortExact_of_app`: exactness is checked objectwise.
+* `Existence.Variety.homReprEquiv`: the additive Yoneda lemma; it follows that ℤ[h_A] is projective.
+* `Existence.Variety.exact_of_app`, `Existence.Variety.shortExact_of_app`: exactness is checked objectwise.
 -/
 
 section Representable
 
 open CategoryTheory NatTrans Function FreeAbelianGroup AddCommGrpCat ShortComplex QuotientAddGroup
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {C : Type _} [Category C]
   {F M N : C ⥤ Ab} {Y : C ⥤ Type 1} (A : C) (α : M ⟶ N) (U : Subfunctor Y)
@@ -903,7 +921,7 @@ lemma freeAb.map_of {E : C ⥤ Type 1} (u : E ⟶ Y) (A : C) (y : E.obj A) :
   rfl
 
 /-- The additive Yoneda lemma: maps ℤ[h_A] → F correspond to elements of F(A), compatibly with
-addition; here h_A = Hom(A, −) is the functor represented by `A` (`New.Variety.reprBy`). -/
+addition; here h_A = Hom(A, −) is the functor represented by `A` (`Existence.Variety.reprBy`). -/
 def homReprEquiv (F : C ⥤ Ab) : (freeAb (reprBy A) ⟶ F) ≃+ F A :=
   -- The universal property of `freeAb`, then the Yoneda lemma.
   ⟨(freeAb.homEquiv (reprBy A) F).trans uliftCoyonedaEquiv, by tauto⟩
@@ -1002,11 +1020,12 @@ lemma relFreeAb.hom_ext {f g : relFreeAb U ⟶ F}
   -- it, on generators
   exact (cancel_epi (abCoker.π (freeAb.map U.ι))).mp (freeAb.hom_ext h)
 
-end New.Variety
+end Existence.Variety
 
 end Representable
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory CoeffAction
 
@@ -1018,6 +1037,6 @@ abbrev ModShortExact (a : S) (q : moduleCoeff Φ ⟶ G) : Prop :=
   ∃ zero_comp : End.asHom (act a) ≫ q = 0,
     (ShortComplex.mk (End.asHom (act a)) q zero_comp).ShortExact
 
-end New.Variety
+end Existence.Variety
 
 end

@@ -7,15 +7,17 @@ public import AutomorphicTheory.ThetaLift.DescentPair.Basic
 
 In this section `n` indexes the basis of `W` and `n'` that of `V`.
 
-* `New.DescentPair.identityBlockIndicator`: the function Ψ¹, which is Ψ_bl with the character of the
+* `ThetaLift.DescentPair.identityBlockIndicator`: the function Ψ¹, which is Ψ_bl with the character of the
   determinant at each place of `Q` replaced by the indicator of the identity block.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 section AuxDatumLaw
 
@@ -26,8 +28,8 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Finty
 
 variable [WeilData E]
 
-/-- The finite datum Ψ_bl ⊗ vac on Hom(W, I_n): the block datum `New.DescentPair.residueBlockDatum`
-at the places of M and Q and the vacuum at the other finite places. It is the `New.vacuumDatum`, an
+/-- The finite datum Ψ_bl ⊗ vac on Hom(W, I_n): the block datum `ThetaLift.DescentPair.residueBlockDatum`
+at the places of M and Q and the vacuum at the other finite places. It is the `Weil.vacuumDatum`, an
 element of the finite part of the space of data, of the function of matrices modulo M²Q that applies
 the block datum to their reductions at these places; reading it modulo MQ gives the same vector. -/
 def DescentPair.blockDatum : (O.W.hom (stdSpace E n')).finitePart :=
@@ -57,7 +59,7 @@ lemma DescentPair.charV_detFin_eq_prod (k : stdLevel E n) :
 omit [WeilData E] in
 open scoped Classical in
 /-- Here M and Q are the families of places indexed by `O.ChosenIndex` and `O.TwistIndex`, ψ_w is
-`O.tamePart w`, and Ψ_bl = `New.DescentPair.residueBlockDatum`. The value of Ψ_bl at a family `X` of
+`O.tamePart w`, and Ψ_bl = `ThetaLift.DescentPair.residueBlockDatum`. The value of Ψ_bl at a family `X` of
 residue matrices is a sum over the families `A` of invertible matrices at `Q`. The term of `A` is
 `∏ ψ_w (det A_w)` if `X` is the inclusion matrix at `M` and `A` consists of the rows of `X` indexed
 by `O.incl`, and `0` if not. -/
@@ -83,8 +85,8 @@ lemma DescentPair.residueBlockDatum_eq_sum
 
 /-- The finite datum Ψ_bl ⊗ vac of a descent pair (W, V) is the sum, over A in ∏_{w ∈ Q} GL_n(k_w)
 (Q indexed by `O.TwistIndex`, n the rank of W), of the datum Ψ¹ ⊗ vac, moved by the element
-`New.LevelPlaces.twistResidueLift` A of U(W), a lift of A⁻¹. Here Ψ¹ =
-`New.DescentPair.identityBlockIndicator` is the indicator of the matrices modulo MQ that reduce to
+`AutomorphicForm.LevelPlaces.twistResidueLift` A of U(W), a lift of A⁻¹. Here Ψ¹ =
+`ThetaLift.DescentPair.identityBlockIndicator` is the indicator of the matrices modulo MQ that reduce to
 the inclusion matrix of `O.incl` at M and whose rows indexed by `O.incl` reduce to 1 at Q, and vac
 is the vacuum at the other finite places. -/
 lemma DescentPair.blockDatum_eq_sum_modDatum :
@@ -117,9 +119,9 @@ lemma DescentPair.blockDatum_eq_sum_modDatum :
 omit [WeilData E] in
 /-- Here M and Q are the families of places indexed by `O.ChosenIndex` and `O.TwistIndex`, and ψ_w
 is `O.tamePart w`. Let `k`, `k'` be families of invertible residue matrices of ranks `n`, `n'` and
-`j` an element of `New.descentResidueLevel`, such that `k' = diag(k, 1) j` at `M` and `k' = j` at
-`Q`. Replacing `X` by `k'⁻¹ X k` multiplies `New.DescentPair.residueBlockDatum` by
-`New.DescentPair.residueLevelChar j`, the product over `Q` of ψ_w⁻¹ of the corner determinant of
+`j` an element of `ThetaLift.descentResidueLevel`, such that `k' = diag(k, 1) j` at `M` and `k' = j` at
+`Q`. Replacing `X` by `k'⁻¹ X k` multiplies `ThetaLift.DescentPair.residueBlockDatum` by
+`ThetaLift.DescentPair.residueLevelChar j`, the product over `Q` of ψ_w⁻¹ of the corner determinant of
 `j`, times `∏ ψ_w (det k_w)` over `Q`. -/
 lemma DescentPair.residueBlockDatum_inv_mul_mul
     {k : ∀ i : O.ChosenIndex ⊕ O.TwistIndex, GL n (ResField (O.placeAt i))}
@@ -160,10 +162,10 @@ lemma DescentPair.residueBlockDatum_inv_mul_mul
 /-- Here M and Q are the places `O.chosenPlace` and those indexed by `O.TwistIndex`, and ψ_w is
 `O.tamePart w`. Let `k`, `k'` lie in `stdLevel`. Suppose the reduction `reduceFamily O.placeAt k'`
 is `firstBlockHom` of `reduceFamily O.chosenPlace k` times `j.val`. The element `j` lies in
-`New.descentResidueLevel`, so it fixes the basis vectors indexed by `O.incl` at `M` and preserves
+`ThetaLift.descentResidueLevel`, so it fixes the basis vectors indexed by `O.incl` at `M` and preserves
 the span of the others at `Q`. Then the Weil action `O.pairThetaKernel.ω (k, k')` multiplies
 Ψ_bl ⊗ vac = `O.blockDatum` by (∏ over `M` of ψ_w (det (k mod w)))⁻¹ times
-`New.DescentPair.residueLevelChar j`. -/
+`ThetaLift.DescentPair.residueLevelChar j`. -/
 lemma DescentPair.omega_blockDatum_eq_smul (k : stdLevel E n) (k' : stdLevel E n')
     (j : descentResidueLevel O.toLevelPlaces O.incl)
     (h_reduction : reduceFamily O.placeAt k' =
@@ -209,6 +211,6 @@ lemma DescentPair.omega_blockDatum_eq_smul (k : stdLevel E n) (k' : stdLevel E n
 
 end AuxDatumLaw
 
-end New
+end ThetaLift
 
 end

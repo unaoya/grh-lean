@@ -22,13 +22,15 @@ Source: Montgomery and Vaughan, Multiplicative Number Theory I, 2007, Section 6.
 integral is used in place of the Taylor coefficient.
 -/
 
+open ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Complex Filter MeasureTheory Metric Set Topology
 
 open scoped Nat Real
 
-namespace New
+namespace ClassField
 
 /-- Differentiation under the integral sign. Let `R` be measurable with `|R v| ≤ C e^v` for
 `v ≥ 0`, and let `Φ s` be its transform `∫₀^∞ R(v) e^{(1 - s) v} dv` in `re s > 2`. Then, for such
@@ -379,4 +381,4 @@ theorem eventually_abs_le_inv_pow_of_transform (hR : Measurable R)
     _ = (1 + 2 * L) / u / u ^ B := by field
     _ ≤ 1 / u ^ B := by grw [(div_le_one hu_pos).2 (by linarith : 1 + 2 * L ≤ u)]
 
-end New
+end ClassField

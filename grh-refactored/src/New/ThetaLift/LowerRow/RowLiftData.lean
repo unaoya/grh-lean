@@ -52,6 +52,8 @@ The point data define the kernels and their translates for the successive
 spaces `Y_j` of the lower chain.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -86,7 +88,7 @@ abbrev LevelReductionsY : Type :=
 
 /-- The datum `Υ_{j+1}` on `Hom(Y_j, Y_{j+1})`: at the level places (the chosen places and those of
 `ϑ.Q`) it is the indicator function of the inclusion matrix modulo their product, and at the other
-finite places it is the vacuum (`New.vacuumDatum`). -/
+finite places it is the vacuum (`Weil.vacuumDatum`). -/
 def pointDatumY : ((D.spaceY j).hom (D.spaceY (j + 1))).finitePart :=
   inclusionPointDatum (D.spaceY j) (D.spaceY (j + 1)) (D.twistModulus ϑ 1) (D.inclY j)
 
@@ -99,7 +101,7 @@ abbrev thetaKernelY :
 
 /-- The tame part of the character μ⁰_{j+1}ϑ^{j+1} of lift j + 1, a family of characters of the
 residue fields. -/
-abbrev chainTamePart : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ :=
+abbrev chainTamePart : (w : NumberFields.FinPlace D.E) → MulChar (ResField w) ℂ :=
   D.liftTamePart (TameChar.pow ϑ (j + 1)) (j + 1)
 
 /-- The ratio of the tame determinant characters on the residue reductions for one lift. -/
@@ -132,7 +134,7 @@ lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
   have h_char :
       pairChar (rankTwist (D.chainChar ϑ (j + 1)) (D.Y j))
           (rankTwist (D.chainChar ϑ (j + 1)) (D.Y (j + 1)))
-          (((1, k.val), 1, k'.val) : New.G D.E (D.signsY j) × New.G D.E (D.signsY (j + 1))) =
+          (((1, k.val), 1, k'.val) : UnitaryGroups.G D.E (D.signsY j) × UnitaryGroups.G D.E (D.signsY (j + 1))) =
         rowLiftResidueCharRatio ϑ j (reduceFamily (D.levelPlaces ϑ).placeAt k)
           (reduceFamily (D.levelPlaces ϑ).placeAt k') := by
     rw [rowLiftResidueCharRatio, Finset.prod_div_distrib]
@@ -178,7 +180,7 @@ variable {P : Parameters} {D : Data P}
 
 /-- For finite adelic points `y k` of the unitary groups, the datum `New.Data.pointDatumY ϑ k` on
 Hom(Y_k, Y_{k+1}) moved by `(y k, y (k + 1))` under the finite Weil representation
-`New.Seesaw.liftWeilFin` with the character `D.chainChar ϑ (k + 1)` of lift `k + 1`. -/
+`Weil.Seesaw.liftWeilFin` with the character `D.chainChar ϑ (k + 1)` of lift `k + 1`. -/
 def translatedPointDatumY (ϑ : D.TameChar) (y : ∀ _ : ℕ, _) (k : ℕ) :=
   liftWeilFin (D.chainChar ϑ (k + 1)) (y k, y (k + 1)) (pointDatumY ϑ k)
 
@@ -309,7 +311,7 @@ lemma isAdmissibleCombination_translatedPointDatumY (ϑ : D.TameChar) {y : ∀ k
   -- `g` of the finite unitary group of the space of maps.
   let V : Space D.E (D.Y (k + 1) × D.Y k) (homSigns (D.signsY k) (D.signsY (k + 1))) :=
     (D.spaceY k).hom (D.spaceY (k + 1))
-  let pair : New.G D.E (D.signsY k) × New.G D.E (D.signsY (k + 1)) := ((1, y k), (1, y (k + 1)))
+  let pair : UnitaryGroups.G D.E (D.signsY k) × UnitaryGroups.G D.E (D.signsY (k + 1)) := ((1, y k), (1, y (k + 1)))
   let g : Gf D.E (D.Y (k + 1) × D.Y k) := (G.onHom pair).2
   let c : ℂ := pairChar (rankTwist (D.chainChar ϑ (k + 1)) (D.Y k))
     (rankTwist (D.chainChar ϑ (k + 1)) (D.Y (k + 1))) pair

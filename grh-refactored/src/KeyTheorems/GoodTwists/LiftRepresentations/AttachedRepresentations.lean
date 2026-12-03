@@ -18,17 +18,17 @@ conditions can then be read after twisting by an avatar.
 ## Main definitions and results
 
 * `GoodTwists.Selmer.isConjSelfDual_of_attached`: a Galois representation `r` of rank `n` attached to a
-  Hecke eigenform (`New.GaloisRep.Attached`) satisfies `GoodTwists.Selmer.IsConjSelfDual`. In particular,
-  tr r(g^c) = χ(g)^(n-1) tr r(g⁻¹) with χ = `New.Selmer.cyclotomicInv`. The Hecke operators at w and
-  w̄ are dual (`New.heckeSplit_dual`), which gives the relation for most Frobenii. It passes to
-  every g along the filter `New.mostFrobeniiAt`.
+  Hecke eigenform (`PadicHodge.GaloisRep.Attached`) satisfies `GoodTwists.Selmer.IsConjSelfDual`. In particular,
+  tr r(g^c) = χ(g)^(n-1) tr r(g⁻¹) with χ = `Selmer.cyclotomicInv`. The Hecke operators at w and
+  w̄ are dual (`AutomorphicForm.heckeSplit_dual`), which gives the relation for most Frobenii. It passes to
+  every g along the filter `PadicHodge.mostFrobeniiAt`.
 * `GoodTwists.Selmer.isRepOfType_of_hasProductLabel`: the representation attached to a labelled eigenform
   is a representation of a type.
 
 Notions from other files:
 * `GoodTwists.Selmer.IsConjSelfDual`: `R` is continuous, has non-degenerate trace form, and is conjugate
   self-dual up to twist on traces, tr R(g^c) = χ(g)^(t-1) tr R(g⁻¹), with `g^c = c g c`
-  (`New.conjGal`) and χ = `New.Selmer.cyclotomicInv`.
+  (`ClassField.conjGal`) and χ = `Selmer.cyclotomicInv`.
 * `GoodTwists.Selmer.IsLiftSetting`: the descent pair `O` with the labels `c` is a lift setting for the
   twist `ϑ`.
 * `GoodTwists.Selmer.IsRepOfType`: `R` is a conjugate self-dual representation of level `S`, and inertia
@@ -43,9 +43,11 @@ For sources see `Lib.GaloisRep.Main.OddRank`, `Lib.PadicHodge.Crystalline.Regula
 `KeyTheorems.GoodTwists.LiftRepresentations.RowsFromEigensystems`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
@@ -53,7 +55,7 @@ noncomputable section
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 /-!
 ## Scaling the label polynomial
@@ -104,13 +106,13 @@ end GoodTwists
 
 section ConjugateSelfDual
 
-open Matrix Polynomial Filter Fintype New New.GaloisRep
+open Matrix Polynomial Filter Fintype New ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep
 
 variable {E : Type} [Field E] [CMType E]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Let a nonzero `f` in rank `k + 1` be spherical at the split place `w` with Hecke polynomial
-`Q w` and at `star w` with Hecke polynomial `Q (star w)` (`New.HasHeckePolyAt`). Then the constant
+`Q w` and at `star w` with Hecke polynomial `Q (star w)` (`AutomorphicForm.HasHeckePolyAt`). Then the constant
 coefficient of `Q w` times the `k`-th coefficient of `Q (star w)` is `q ^ k` times the linear
 coefficient of `Q w`, where `q` is the order of the residue field at `w`. -/
 lemma GoodTwists.Selmer.coeff_zero_mul_coeff_star {n M : Type} [Fintype n]
@@ -142,7 +144,7 @@ lemma GoodTwists.Selmer.coeff_zero_mul_coeff_star {n M : Type} [Fintype n]
   rw [h_zero, h_first, h_star, ← h_one]
   ring
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- Pulling back along complex conjugation transports attachment to the Hecke polynomials
 at the conjugate places. -/
 private lemma GoodTwists.Selmer.attached_conjGal_star {p : ℕ} [ThePrime p] [PadicIso p]
@@ -160,7 +162,7 @@ private lemma GoodTwists.Selmer.attached_conjGal_star {p : ℕ} [ThePrime p] [Pa
       y.isPlaceOver.conjPlace_star, by simpa [← hx] using y.isFrob_inv.conjPlace_conjGal⟩
   exact hy y' (by simp [y']) hx x rfl
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- At most Frobenius data, the coefficients at conjugate places satisfy the Hecke
 duality relation with the inverse cyclotomic character of the Frobenius element. -/
 private lemma GoodTwists.Selmer.eventually_hecke_coeff_zero_mul_coeff_star {p : ℕ} [ThePrime p] [PadicIso p]
@@ -176,8 +178,8 @@ private lemma GoodTwists.Selmer.eventually_hecke_coeff_zero_mul_coeff_star {p : 
     (coeff_zero_mul_coeff_star h_eigen.1 h_card (h_eig y.prime_q) (h_eig' (by simp [y.prime_q])))
   simpa [cyclotomicInv_frob y hℓ] using h_coeff
 
-open New.Selmer in
-/-- Let f be an eigenform in rank n for the system Q of Hecke polynomials (`New.IsEigenform`), and
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
+/-- Let f be an eigenform in rank n for the system Q of Hecke polynomials (`PadicHodge.IsEigenform`), and
 let r be an p-adic Galois representation attached to Q. Then r satisfies
 `GoodTwists.Selmer.IsConjSelfDual`: it is continuous, has non-degenerate trace form, and is conjugate
 self-dual on traces, tr r(cgc) = cyc(g)^{1−n} tr r(g⁻¹) for all g, with c complex conjugation and
@@ -238,7 +240,7 @@ is preserved.
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open NumberField IsCMField InfinitePlace Matrix Submodule Polynomial Fintype GaloisRep Period
 
@@ -262,7 +264,7 @@ lemma isTraceNondeg_transpose_inv {R R' : GalRep p E m} (h_nondeg : IsTraceNonde
   simpa [h_eq, ← trace_transpose_mul x] using h_trace g⁻¹
 
 /-- Composing a complex embedding `σ` with complex conjugation replaces each jump `u` of a weight
-`κ` in rank `k` (`New.jumps`) by `k - 1 - u`. -/
+`κ` in rank `k` (`AutomorphicForm.jumps`) by `k - 1 - u`. -/
 lemma count_jumps_comp_star (κ : Weight E) (k : ℕ) (σ : E →+* ℂ) (u : ℤ) :
     (jumps κ k (σ.comp starRingAut.toRingHom)).count u =
       (jumps κ k σ).count (-u - -(k.pred : ℤ)) := by

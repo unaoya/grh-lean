@@ -15,9 +15,11 @@ Source: new. Invariance of the frame discriminant under the Bessel unipotent gro
 proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 

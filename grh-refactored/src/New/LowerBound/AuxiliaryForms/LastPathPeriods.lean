@@ -6,7 +6,7 @@ public import New.LowerBound.AuxiliaryForms.LastPathClassSums
 # The branching pairing and the periods on the last path
 
 On the last path all spaces are positive definite. Forms are read as algebraic forms on the groups
-`New.stdSpace`, and theta lifts become algebraic. Branching from `GL (n + 1)` to `GL n` for
+`UnitaryGroups.stdSpace`, and theta lifts become algebraic. Branching from `GL (n + 1)` to `GL n` for
 interlacing parameters is an integral pairing with explicit bounds, so a period over the smaller
 definite group is a constant times an integral of this pairing over the finite points. This gives
 the finite sum `Ξ = New.Data.lastPathPeriod` to which all periods on the last path are proportional.
@@ -20,8 +20,8 @@ last path, which consists of the edges between the nodes `(z, j, m)`, `j ≤ m`.
 * `New.Exchange.IsBranchingPairing`: an integer matrix whose pairing is equivariant for block
   matrices, is bounded, and computes the period of two algebraic forms over the smaller definite
   group as a constant times the integral of the pairing of their values at finite points.
-* `New.Exchange.branchingPairingMatrix`: the branching matrix of `New.branchingMatrix` followed
-  by the normalized duality of `New.dualPairingMatrix`.
+* `New.Exchange.branchingPairingMatrix`: the branching matrix of `SchurModule.branchingMatrix` followed
+  by the normalized duality of `AutomorphicForm.dualPairingMatrix`.
 * `New.Data.lastPathPeriodTermCount`: for a path datum, `Ξ` is a sum of a controlled
   number of terms, each with the bound that holds for the pairings of the vectors reached by the
   lifts.
@@ -30,13 +30,13 @@ last path, which consists of the edges between the nodes `(z, j, m)`, `j ≤ m`.
   constant factor.
 
 Notions from other files:
-* `New.IsHCParam`: `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some
+* `DiscreteSeries.IsHCParam`: `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`, in some
   order; `κ` counts the columns of each height and `e` is the exponent of the determinant.
-* `New.ofAlgForm`: the function g ↦ ⟨v⁺, ρ(g_∞⁻¹) φ(g_f)⟩ on the adelic group attached to an
-  algebraic form φ, with v⁺ = `New.highestVector` for the parameter.
-* `New.classIntegral`: the integral over Γ \ G of a smooth left Γ-invariant function, for the Haar
+* `AutomorphicForm.ofAlgForm`: the function g ↦ ⟨v⁺, ρ(g_∞⁻¹) φ(g_f)⟩ on the adelic group attached to an
+  algebraic form φ, with v⁺ = `DiscreteSeries.highestVector` for the parameter.
+* `NumberFields.classIntegral`: the integral over Γ \ G of a smooth left Γ-invariant function, for the Haar
   measure that gives the level K volume 1, written as a sum over classes.
-* `New.StdClasses`: the double cosets of G_f by its rational points on the left and a level K on
+* `AutomorphicForm.StdClasses`: the double cosets of G_f by its rational points on the left and a level K on
   the right.
 * `New.Data`: the admissible data `D` for the fixed parameters `P`. They give the CM field `D.E`,
   its infinite places `D.Φ` and the number `m = D.m` of lifts in the chain.
@@ -46,6 +46,8 @@ Notions from other files:
   (`New.Data.gridModulus`), `𝔪₀ = ϖ Q` and `𝔟 = ϖ ^ b` (`New.Data.triangleModulus`). The level
   `J(𝔞)` consists of the integral finite points that reduce to `1` modulo `𝔞`.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -196,12 +198,12 @@ theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, E
   have h_term (S : EdgeTuple ϑ) :
       diagonalPeriodForm ϑ le_rfl g ((GridPath.row D.m D.m).formMap S false y)
           ((GridPath.row D.m D.m).formMap S true φ) = γ / levelIndex ϑ false 0 D.m * I S := by
-    suffices h_integral : ∫ x : New.G D.E (D.gridSigns false 0 D.m D.m),
+    suffices h_integral : ∫ x : UnitaryGroups.G D.E (D.gridSigns false 0 D.m D.m),
         ((GridPath.row D.m D.m).formMap S false y).1 x *
           ((GridPath.row D.m D.m).formMap S true φ).1
             (G.reindex (D.gridDiagEquiv D.m) (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
               (.sum (x, 1, (gridModulus ϑ).flipScalar ^ D.m)) *
-              ((g, 1) : New.G D.E (D.gridSigns true 0 D.m D.m)))
+              ((g, 1) : UnitaryGroups.G D.E (D.gridSigns true 0 D.m D.m)))
           ∂(D.gridSpace 0 false D.m D.m).quotMeasure = γ / levelIndex ϑ false 0 D.m * I S by
       rw [diagonalPeriodForm_apply]
       exact h_integral

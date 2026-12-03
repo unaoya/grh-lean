@@ -35,12 +35,14 @@ Cauchy–Schwarz and Plancherel; no reference is recorded here.
 Standard consequences of Fubini's theorem and the inequalities of Cauchy–Schwarz and Plancherel.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ProbabilityTheory ENNReal Fintype Set Sum
 

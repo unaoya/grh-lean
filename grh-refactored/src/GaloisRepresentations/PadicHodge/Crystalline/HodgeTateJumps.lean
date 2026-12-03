@@ -8,46 +8,46 @@ public import Foundations.Analysis.General.Measure.HaarModulus
 
 This file works with the period ring B_dR⁺, its uniformiser `t` and its residue map θ to ℂ_p. An
 invertible matrix `U` of de Rham periods with `N g · g U = U` for `g` near 1 is brought into the
-form `New.Period.hodgeMatrix W k` by an algebraic change of basis, and the columns of θ(W) are then
+form `PadicHodge.Period.hodgeMatrix W k` by an algebraic change of basis, and the columns of θ(W) are then
 Hodge–Tate vectors. From this the file builds Hodge–Tate frames of potentially crystalline
 representations, counts their jumps, and computes the jumps under base change, restriction of
 scalars, twists, duals and submodules of products.
 
 ## Main definitions and results
 
-* `New.Period.exists_isHodgeFrame`: an invertible `U` over B_dR with `N g · g U = U` becomes
+* `PadicHodge.Period.exists_isHodgeFrame`: an invertible `U` over B_dR with `N g · g U = U` becomes
   `hodgeMatrix W k`, with `W` invertible over B_dR⁺, after an algebraic change of basis of
   determinant 1.
-* `New.Period.IsPotentiallyCrystalline.exists_isHodgeTateFrame`: there is an invertible `P` over
-  `ℂ_[p]` whose columns are Hodge–Tate vectors of weights `k` (`New.Period.IsHodgeTateFrame`); the
+* `PadicHodge.Period.IsPotentiallyCrystalline.exists_isHodgeTateFrame`: there is an invertible `P` over
+  `ℂ_[p]` whose columns are Hodge–Tate vectors of weights `k` (`PadicHodge.Period.IsHodgeTateFrame`); the
   `k i` are the jumps, and the rows of `P⁻¹` form a basis of Hodge–Tate maps
-  (`New.Period.hodgeTateMaps`).
-* `New.Period.IsPotentiallyCrystalline.exists_hasJumps`: the number of jumps is the rank.
-* `New.Period.jump_baseChange`, `New.Period.IsPotentiallyCrystalline.sum_jump_eq_jump_overZp`:
+  (`PadicHodge.Period.hodgeTateMaps`).
+* `PadicHodge.Period.IsPotentiallyCrystalline.exists_hasJumps`: the number of jumps is the rank.
+* `PadicHodge.Period.jump_baseChange`, `PadicHodge.Period.IsPotentiallyCrystalline.sum_jump_eq_jump_overZp`:
   extension, restriction of scalars.
-* `New.Period.jump_twist_of_period`, `New.Period.jump_twist_cyclotomicGp`,
-  `New.Period.hasJumps_of_cyclotomicGp_zpow`: twists shift jumps.
-* `New.Period.exists_jump_of_jointly_injective`: a jump of a submodule of ∏ S_i is a jump of some
+* `PadicHodge.Period.jump_twist_of_period`, `PadicHodge.Period.jump_twist_cyclotomicGp`,
+  `PadicHodge.Period.hasJumps_of_cyclotomicGp_zpow`: twists shift jumps.
+* `PadicHodge.Period.exists_jump_of_jointly_injective`: a jump of a submodule of ∏ S_i is a jump of some
   S_i.
 
 Notions from other files:
-* `New.Period.BdRPlus`, `New.Period.BdR` (built for the prime p fixed by the instance `ThePrime p`,
+* `PadicHodge.Period.BdRPlus`, `PadicHodge.Period.BdR` (built for the prime p fixed by the instance `ThePrime p`,
   hence written without `p`): the discrete valuation ring B_dR⁺, with uniformiser `t`
-  (`New.Period.tPeriod`) and residue map θ to ℂ_p (`New.Period.thetaBdR`), and its fraction field
+  (`PadicHodge.Period.tPeriod`) and residue map θ to ℂ_p (`PadicHodge.Period.thetaBdR`), and its fraction field
   B_dR.
-* `New.cyclotomicGp`: The p-adic cyclotomic character χ of G_p = Gal(Q̄_p over Q_p) (`New.Gp`);
-  `New.Period.χ` is its composite with `toGp : Γ → G_p`, the map supplied by the class `OverGp Γ p`;
+* `NumberFields.cyclotomicGp`: The p-adic cyclotomic character χ of G_p = Gal(Q̄_p over Q_p) (`NumberFields.Gp`);
+  `PadicHodge.Period.χ` is its composite with `toGp : Γ → G_p`, the map supplied by the class `OverGp Γ p`;
   the "open image" of `toGp` assumed in the lemmas comes with this class.
-* `New.Period.nearOne`: The filter 'near 1' on Γ: the pull-back along `toGp` of the filter of
+* `PadicHodge.Period.nearOne`: The filter 'near 1' on Γ: the pull-back along `toGp` of the filter of
   neighbourhoods of the identity.
-* `New.Period.IsPotentiallyCrystalline`: ρ is potentially crystalline: the vectors of Bmax ⊗ T (Bmax
+* `PadicHodge.Period.IsPotentiallyCrystalline`: ρ is potentially crystalline: the vectors of Bmax ⊗ T (Bmax
   the crystalline period ring B_max, a ℤ_p-algebra on which G_p acts) fixed by `toGp g ⊗ ρ g` for
   `g` near 1 span Bmax ⊗ T.
-* `New.Period.hodgeTateMaps`, `New.Period.jump`: the space of γ-semilinear forms f on T with f(g
+* `PadicHodge.Period.hodgeTateMaps`, `PadicHodge.Period.jump`: the space of γ-semilinear forms f on T with f(g
   x) = χ(g)^(−u) · g f(x) for g near 1, and its dimension, the multiplicity of the jump u.
-* `New.Period.overZp`: A representation of Γ on a module T over a Z_p-algebra R, regarded as a
+* `ClassField.Period.overZp`: A representation of Γ on a module T over a Z_p-algebra R, regarded as a
   Z_p-linear representation.
-* `New.Period.HasJumps`: The property of a multiset J of integers that for every integer u the
+* `PadicHodge.Period.HasJumps`: The property of a multiset J of integers that for every integer u the
   multiplicity of the jump u of T at γ equals its count in J.
 
 ## Relation to the literature
@@ -55,22 +55,25 @@ Notions from other files:
 Known; see `Lib.PadicHodge.Crystalline.Regularity` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 /-!
 ## The Hodge frame of a Galois-invariant matrix of de Rham periods
 
-`New.Period.BdRPlus` is the discrete valuation ring B_dR⁺ with uniformiser `t`
-(`New.Period.tPeriod`; `New.Period.tUnit` as a unit of the field B_dR) and residue map
-`New.Period.thetaBdR` to ℂ_p. Galois acts on `t` by the cyclotomic character.
+`PadicHodge.Period.BdRPlus` is the discrete valuation ring B_dR⁺ with uniformiser `t`
+(`PadicHodge.Period.tPeriod`; `PadicHodge.Period.tUnit` as a unit of the field B_dR) and residue map
+`PadicHodge.Period.thetaBdR` to ℂ_p. Galois acts on `t` by the cyclotomic character.
 
-* `New.Period.hodgeMatrix W k`: the matrix `W · diag (t ^ k i)`.
+* `PadicHodge.Period.hodgeMatrix W k`: the matrix `W · diag (t ^ k i)`.
 
-Group elements are `toGp g` with `g` along a filter `F` coarser than `New.Period.nearOne Γ`.
+Group elements are `toGp g` with `g` along a filter `F` coarser than `PadicHodge.Period.nearOne Γ`.
 -/
 
 section HodgeFrame
@@ -293,12 +296,12 @@ end HodgeFrame
 /-!
 ## Hodge–Tate frames and jumps of potentially crystalline modules
 
-For `ρ` potentially crystalline (`New.Period.IsPotentiallyCrystalline`) on a free `R`-module with
+For `ρ` potentially crystalline (`PadicHodge.Period.IsPotentiallyCrystalline`) on a free `R`-module with
 basis `e`, with `R` algebraic over `ℤ_[p]` and `toGp` of open image, the Hodge–Tate decomposition is
 written in matrices.
 
-The frame is the image under θ (`New.Period.thetaBdR`) of a basis adapted to the Hodge filtration
-(`New.Period.exists_isHodgeFrame`).
+The frame is the image under θ (`PadicHodge.Period.thetaBdR`) of a basis adapted to the Hodge filtration
+(`PadicHodge.Period.exists_isHodgeFrame`).
 -/
 
 section HodgeTateFrame
@@ -329,7 +332,7 @@ lemma inv_mul_apply_of_isHodgeTateFrame {N : Matrix ι ι ℂ_[p]} {k : ι → �
 `ℂ_[p]` with `Q · γ(ρ g) = diag (χ(g) ^ (-k i)) · g(Q)` for `g` near `1`, where `ρ g` is written
 as a matrix in the basis `e`. Then the `k i` are the jumps of `ρ` at `γ`, and the `γ`-semilinear
 forms whose values on `e` are the rows of `Q` form a basis, the `i`-th in
-`New.Period.hodgeTateMaps` for the weight `k i`. -/
+`PadicHodge.Period.hodgeTateMaps` for the weight `k i`. -/
 lemma hasJumps_of_rows {γ : R →ₐ[ℤ_[p]] ℂ_[p]} (Q : GL ι ℂ_[p]) (k : ι → ℤ)
     (h_rows : ∀ᶠ g : Γ in nearOne Γ, ∀ i l : ι,
       ((Q : Matrix ι ι ℂ_[p]) * ((ρ g).toMatrix e e).map γ) i l =
@@ -456,13 +459,13 @@ end HodgeTateFrame
 ## Hodge–Tate jumps under operations on representations
 
 Here Γ maps to G_p by `toGp`, with open image, and acts on an R-module T; γ : R → ℂ_p is a
-ℤ_p-algebra map. `New.Period.hodgeTateMaps ρ γ u` is the Q̄_p-space of γ-semilinear forms f on T
-with f(g x) = χ(g)^(−u) · g f(x) for g near 1 (`New.Period.nearOne`), and `New.Period.jump ρ γ u`,
+ℤ_p-algebra map. `PadicHodge.Period.hodgeTateMaps ρ γ u` is the Q̄_p-space of γ-semilinear forms f on T
+with f(g x) = χ(g)^(−u) · g f(x) for g near 1 (`PadicHodge.Period.nearOne`), and `PadicHodge.Period.jump ρ γ u`,
 its dimension, is the multiplicity of the jump u; so χ^c has the jump −c.
 
-* `New.Period.jump_baseChange`, `New.Period.jump_twist_of_period`: extension of scalars, twists.
-* `New.Period.exists_jump_bound`: the jumps at γ are bounded.
-* `New.Period.jump_eq_of_pairing`: duals.
+* `PadicHodge.Period.jump_baseChange`, `PadicHodge.Period.jump_twist_of_period`: extension of scalars, twists.
+* `PadicHodge.Period.exists_jump_bound`: the jumps at γ are bounded.
+* `PadicHodge.Period.jump_eq_of_pairing`: duals.
 -/
 
 section Jumps
@@ -482,7 +485,7 @@ variable {p : ℕ} [ThePrime p]
 /-! ### Pull-back of forms, base change and twists -/
 
 /-- For a φ-semilinear map i: T' → T equivariant near 1, the Q̄_p-linear map f ↦ f∘i between the
-spaces `New.Period.hodgeTateMaps` for u, of T at γ and T' at γ' = γ∘φ. -/
+spaces `PadicHodge.Period.hodgeTateMaps` for u, of T at γ and T' at γ' = γ∘φ. -/
 def hodgeTateMaps.pull [RingHomCompTriple φ (toRingHom γ) γ'] (i : T' →ₛₗ[φ] T)
     (hi : ∀ᶠ g : Γ in nearOne Γ, ∀ x : T', i (σ g x) = ρ g (i x)) :
     hodgeTateMaps ρ γ u →ₗ[PadicAlgCl p] hodgeTateMaps σ γ' u where
@@ -886,6 +889,6 @@ end
 
 end Jumps
 
-end New.Period
+end PadicHodge.Period
 
 end

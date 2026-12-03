@@ -7,31 +7,31 @@ public import GaloisRepresentations.Selmer.GaloisRep.Main.ThetaLift
 # Isotypic spaces of eigenforms and attached Galois representations in every positive rank
 
 This file treats algebraic modular forms on a definite unitary group and their attached Galois
-representations. The statement `New.GaloisRep.SphericalCompat` asserts the existence of an attached
+representations. The statement `PadicHodge.GaloisRep.SphericalCompat` asserts the existence of an attached
 Galois representation and local–global compatibility at a place where the form is spherical.
 
 ## Overview of this theory
 
-Let `ℓ` be a prime and `ι : ℂ ≃ ℚ̄_ℓ` a fixed isomorphism. Let `E` be a CM field with `New.WeilData`
+Let `ℓ` be a prime and `ι : ℂ ≃ ℚ̄_ℓ` a fixed isomorphism. Let `E` be a CM field with `Weil.WeilData`
 (auxiliary adelic data). Let `f` be an eigenform of weight `κ`, with Hecke polynomials `P w` at
 finite places `w`, on the unitary group of the standard definite hermitian space of rank `n ≥ 1`. A
-continuous `r : Gal(Ω/E) → GL_n(ℚ̄_ℓ)` with non-degenerate trace form is `New.GaloisRep.Attached` to
+continuous `r : Gal(Ω/E) → GL_n(ℚ̄_ℓ)` with non-degenerate trace form is `PadicHodge.GaloisRep.Attached` to
 `P` if, for each `ε > 0`, `det (X - r s)` is coefficientwise within `ε` of `ι(P w)` for most
-Frobenii `s` at places `w` (`New.mostFrobenii`).
+Frobenii `s` at places `w` (`NumberFields.mostFrobenii`).
 
-* `New.GaloisRep.sphericalCompat_std`: such an `r` exists. If `f` has maximal level at `w`, every
+* `Selmer.GaloisRep.sphericalCompat_std`: such an `r` exists. If `f` has maximal level at `w`, every
   such `r` is unramified or crystalline above `w`, with the Hodge–Tate jumps of `κ`; for split `w`
-  the Hecke polynomial kills geometric Frobenius. `New.GaloisRep.Attached.trace_eq`: `P` determines
+  the Hecke polynomial kills geometric Frobenius. `PadicHodge.GaloisRep.Attached.trace_eq`: `P` determines
   `tr r`.
-* `New.GaloisRep.Attached.local_global_of_eigencharacter`: let `w` be split (`w̄ ≠ w`) and `A` a
+* `PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter`: let `w` be split (`w̄ ≠ w`) and `A` a
   place above it. Let `f` be a pro-`p` Iwahori eigenvector (`p` below `w`) with character
   `ξ = (ξᵢ)`, where `‖ξᵢ(ϖ)‖` is non-increasing for the uniformiser `ϖ`. Then `r` is of finite type
-  at `A` (`New.GaloisRep.IsFiniteTypeAt`) and has the jumps of `κ`. Also `∏ (X - ι ξᵢ(x))` kills, in
-  the sense of `New.GaloisRep.PolyKillsAt`, each `s` in the decomposition group with `s⁻¹` the
+  at `A` (`PadicHodge.GaloisRep.IsFiniteTypeAt`) and has the jumps of `κ`. Also `∏ (X - ι ξᵢ(x))` kills, in
+  the sense of `PadicHodge.GaloisRep.PolyKillsAt`, each `s` in the decomposition group with `s⁻¹` the
   `q^k`-th power on the residue field (`q` the residue cardinality, `k ≥ 0`). Here `x ∈ E_wˣ` has
   order `k` and local Artin symbol the class of `s`.
-* `New.GaloisRep.Attached.isLabelledAt`: the first two conclusions also hold if `f` has a
-  `New.HasProductLabel` at `w`. Then a polynomial built from the values of the label's tame
+* `PadicHodge.GaloisRep.Attached.isLabelledAt`: the first two conclusions also hold if `f` has a
+  `Selmer.HasProductLabel` at `w`. Then a polynomial built from the values of the label's tame
   characters kills each element of inertia, in the same sense.
 
 These replace base change to `GL_n` (Labesse), Galois representations with local–global
@@ -49,30 +49,30 @@ rank `2n + 1`, then cancel characters. `LocalGlobal`: tame base change down to t
 
 ## Main definitions and results
 
-* `New.GaloisRep.sphericalCompat_std`: `New.GaloisRep.SphericalCompat` holds in every positive rank
+* `Selmer.GaloisRep.sphericalCompat_std`: `PadicHodge.GaloisRep.SphericalCompat` holds in every positive rank
   n. The proof lifts the eigenform to the odd rank 2n + 1 along two different characters and cancels
   the n + 1 extra characters from each of the two representations.
-* `New.Patching.EigenformAt`: forms spherical at `w` with given eigenvalues (no condition if `w` is
+* `Selmer.Patching.EigenformAt`: forms spherical at `w` with given eigenvalues (no condition if `w` is
   not split).
-* `New.Patching.Isotypic`: the isotypic spaces, each the `liminf` of the `New.Patching.EigenformAt`
+* `Selmer.Patching.Isotypic`: the isotypic spaces, each the `liminf` of the `Selmer.Patching.EigenformAt`
   over the places. They are kept by operators supported at one place
-  (`New.Patching.Isotypic.map_mem`).
-* `New.Patching.Isotypic.iSupIndep_val`: the isotypic spaces are independent.
-* `New.Patching.Isotypic.galRep`, `New.Patching.Isotypic.attached_galRep`: a chosen Galois
+  (`Selmer.Patching.Isotypic.map_mem`).
+* `Selmer.Patching.Isotypic.iSupIndep_val`: the isotypic spaces are independent.
+* `Selmer.Patching.Isotypic.galRep`, `Selmer.Patching.Isotypic.attached_galRep`: a chosen Galois
   representation of an isotypic space, attached to its Hecke polynomials when the space is nonzero
-  (`New.Patching.Isotypic.exists_attached`, `New.Patching.Isotypic.attached_galRep_of_exists`).
+  (`Selmer.Patching.Isotypic.exists_attached`, `Selmer.Patching.Isotypic.attached_galRep_of_exists`).
 
 Notions from other files:
-* `New.WeilData`: Weil data on a stably unramified E: ȷ in E with ȷ = −ȷ̄, Im τȷ > 0 for every τ in
+* `Weil.WeilData`: Weil data on a stably unramified E: ȷ in E with ȷ = −ȷ̄, Im τȷ > 0 for every τ in
   the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed integers Ô are
   self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at uniformisers of
   the places w with w = w̄.
-* `New.AutChar.HasWeight μ e ψ`: the character μ of U(1)(𝔸) has weight e and tame part ψ, that is
+* `ClassField.AutChar.HasWeight μ e ψ`: the character μ of U(1)(𝔸) has weight e and tame part ψ, that is
   μ(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) when u has integral finite part. From it,
   `HasWeight.toAlgebraic k j` is the algebraic Hecke character μ(x/x̄) υ(x)^{−k} |x|^{j−k/2}, and
-  `New.heckeCoeff χ ∅ w` is the value of a Hecke character χ at the chosen uniformiser of w.
-* `New.IsTraceNondeg r`: the trace form on the span of the image of r is non-degenerate.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+  `ClassField.heckeCoeff χ ∅ w` is the value of a Hecke character χ at the chosen uniformiser of w.
+* `MatrixAlgebra.IsTraceNondeg r`: the trace form on the span of the image of r is non-degenerate.
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
 
 ## Relation to the literature
@@ -80,6 +80,8 @@ Notions from other files:
 Known; see `Lib.GaloisRep.Main.OddRank`, `NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters` and
 `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -90,23 +92,23 @@ noncomputable section
 /-!
 ## Attached Galois representations in every positive rank
 
-The local clauses are `New.GaloisRep.IsGoodAt` (unramified or crystalline),
-`New.GaloisRep.HasJumpsAt` (Hodge–Tate jumps) and `New.GaloisRep.PolyKillsAt` (a polynomial kills a
+The local clauses are `PadicHodge.GaloisRep.IsGoodAt` (unramified or crystalline),
+`PadicHodge.GaloisRep.HasJumpsAt` (Hodge–Tate jumps) and `PadicHodge.GaloisRep.PolyKillsAt` (a polynomial kills a
 Weil element: `P(r s) = 0` if ℓ is a unit at `A`, else `P` kills the Weil pairs of `s` along each
-local datum at `A`). `New.mostFrobenii` is the filter of most Frobenii of degree one; a
+local datum at `A`). `NumberFields.mostFrobenii` is the filter of most Frobenii of degree one; a
 `FrobeniusDatum` `y` gives a place `y.place` and a Frobenius element `y.frob` at it, and
 `mostFrobeniiAt E g` also lets `y.frob` tend to `g`.
 -/
 
 section SphericalAllRanks
 
-open New NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric
+open NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric
   Units
 open scoped Classical
 
 /-- The character of the finite ideles of an algebraic Hecke character `ω = (θ, n)`: its first
 component `θ`. -/
-abbrev New.AlgHeckeChar.heckeChar {E : Type} [Field E] [NumberField E] (ω : AlgHeckeChar E) :
+abbrev ClassField.AlgHeckeChar.heckeChar {E : Type} [Field E] [NumberField E] (ω : AlgHeckeChar E) :
     (𝔸f E)ˣ →* ℂˣ :=
   ω.val.1
 
@@ -117,7 +119,7 @@ every infinite place; and (b) for all integers `k`, `j`, `j'` and every split fi
 algebraic Hecke characters `toAlgebraic k j` from `μ 0` and `toAlgebraic k j'` from `μ 1` take
 different values at the uniformiser of `w`. Here `toAlgebraic k j` from `μ` is
 `x ↦ μ(x/x̄) υ(x)^{−k} |x|^{j−k/2}`. -/
-lemma New.AutChar.exists_pair_heckeCoeff_ne {E : Type} [Field E] [CMType E] [WeilData E]
+lemma ClassField.AutChar.exists_pair_heckeCoeff_ne {E : Type} [Field E] [CMType E] [WeilData E]
     (e : InfinitePlace E → ℤ) :
     ∃ (μ : Fin 2 → AutChar E) (c : Fin 2 → InfinitePlace E → ℤ)
         (h : ∀ i : Fin 2, (μ i).HasWeight (c i) 1),
@@ -167,13 +169,14 @@ lemma New.AutChar.exists_pair_heckeCoeff_ne {E : Type} [Field E] [CMType E] [Wei
     simpa [NeZero.ne] using congrArg (w.valuation E) hγ
   simpa [u, coe_divStar, locFullIdele, hw, ← map_inv, hγ_val, hn_pos.ne'] using h_unit w
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `r` be continuous with non-degenerate trace form, and let its trace be that of `ρ` minus the
 traces of the one-dimensional representations `χ l`. Let `ρ` and every `χ l` be continuous and
 unramified or crystalline at `A`, with jumps `J + ∑ l, j l` for `ρ` and `j l` for `χ l`. Then `r` is
 unramified or crystalline at `A` and has the jumps `J`. Moreover, every polynomial `P` that kills
 `s` at `A` for `ρ` and for every `χ l` kills it for `r` (`PolyKillsAt`: `P(r s) = 0` if ℓ is a unit
 at `A`, and otherwise `P` kills the Weil pairs of `s` along each local datum at `A`). -/
-lemma New.GaloisRep.isGoodAt_hasJumpsAt_of_trace_eq_sub {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ]
+lemma Selmer.GaloisRep.isGoodAt_hasJumpsAt_of_trace_eq_sub {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ]
     [PadicIso ℓ]
     [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
     [Fintype T] {r : GalRep ℓ E n} {ρ : GalRep ℓ E m} {χ : T → GalRep ℓ E (Fin 1)}
@@ -208,16 +211,18 @@ lemma New.GaloisRep.isGoodAt_hasJumpsAt_of_trace_eq_sub {ℓ : ℕ} {E n m T : T
       (fun _ _ ↦ Nat.lt_add_one _) (fun _ ↦ Option.forall.mpr ⟨hρ_kill, hχ_kill⟩) fun d ↦ ?_
     simp +instances [tendstoUniformly_iff, htr, mul_sub, mul_sum, a, σ]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- If `P` and `Q` kill `s` for `r` at `A`, so does `P + Q`. -/
-private lemma New.GaloisRep.PolyKillsAt.add {ℓ : ℕ} {E n : Type} [ThePrime ℓ] [Field E]
+private lemma PadicHodge.GaloisRep.PolyKillsAt.add {ℓ : ℕ} {E n : Type} [ThePrime ℓ] [Field E]
     [EmbeddedNumberField E] [Fintype n] [DecidableEq n] {r : GalRep ℓ E n} {A : ClosurePlace}
     {s : Gal(Ω/E)} {P Q : (PadicAlgCl ℓ)[X]} (hP : PolyKillsAt r A s P) (hQ : PolyKillsAt r A s Q) :
     PolyKillsAt r A s (P + Q) := by
   grind [PolyKillsAt, Period.IsKilledBy, eval₂_add]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- If `P * a` and `P * b` kill `s` for `r` at `A`, and `a` and `b` are coprime, then `P` kills
 `s`. -/
-lemma New.GaloisRep.PolyKillsAt.of_mul_of_isCoprime {ℓ : ℕ} {E n : Type} [ThePrime ℓ] [Field E]
+lemma PadicHodge.GaloisRep.PolyKillsAt.of_mul_of_isCoprime {ℓ : ℕ} {E n : Type} [ThePrime ℓ] [Field E]
     [EmbeddedNumberField E] [Fintype n] [DecidableEq n] {r : GalRep ℓ E n} {A : ClosurePlace}
     {s : Gal(Ω/E)} {P a b : (PadicAlgCl ℓ)[X]} (ha : PolyKillsAt r A s (P * a))
     (hb : PolyKillsAt r A s (P * b)) (hab : IsCoprime a b) :
@@ -228,12 +233,13 @@ lemma New.GaloisRep.PolyKillsAt.of_mul_of_isCoprime {ℓ : ℕ} {E n : Type} [Th
   rw [hP_eq]
   exact (ha.of_dvd (dvd_mul_right _ u)).add (hb.of_dvd (dvd_mul_right _ v))
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Let `ρ`, of rank `card n + card T`, be attached to the polynomials `P w * ∏ l, (X - c l w)`.
 Suppose that at most Frobenii `P w` is monic of degree `card n` (`hP_monic`) and `ιℓ (c l w)` is the
 value of the continuous character `ψ l` at the Frobenius element (`hψ_val`). Along Frobenii
 tending to `g`, minus the coefficient of degree `card n - 1` of `P w` (the sum of its roots) tends
 to `tr ρ g - ∑ l, ψ l g`. -/
-lemma New.GaloisRep.Attached.tendsto_trace_sub {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ] [PadicIso ℓ]
+lemma PadicHodge.GaloisRep.Attached.tendsto_trace_sub {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ] [PadicIso ℓ]
     [Field E] [EmbeddedNumberField E] [Fintype n] [Nonempty n] [Fintype m] [DecidableEq m]
     [Nonempty m] [Fintype T] {P : FinPlace E → ℂ[X]} {c : T → FinPlace E → ℂ} {ρ : GalRep ℓ E m}
     {ψ : T → Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ}
@@ -270,10 +276,11 @@ lemma New.GaloisRep.Attached.tendsto_trace_sub {ℓ : ℕ} {E n m T : Type} [The
       congrArg (fun z : ℂ ↦ -ιℓ z) h_next
   exact (h_charpoly.neg.sub h_chars).congr' (mem_inf_of_left h_coeff)
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Let `ρ` be attached to `P * R`, where at most Frobenii `ιℓ (R w)` is `∏ l, (X - ψ l s)`, with
 `s` the Frobenius element and `ψ l` continuous characters. A representation `r` with
 non-degenerate trace form and trace `tr ρ - ∑ l, ψ l` is attached to `P`. -/
-lemma New.GaloisRep.Attached.of_trace_sub {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ] [PadicIso ℓ]
+lemma PadicHodge.GaloisRep.Attached.of_trace_sub {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ] [PadicIso ℓ]
     [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
     [Fintype T] {P R : FinPlace E → ℂ[X]} {ρ : GalRep ℓ E m} {r : GalRep ℓ E n}
     {ψ : T → Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ} (hρ : Attached (P * R) ρ) (hψ : ∀ l : T, Continuous (ψ l))
@@ -301,12 +308,13 @@ lemma New.GaloisRep.Attached.of_trace_sub {ℓ : ℕ} {E n m T : Type} [ThePrime
     (norm_coeff_le_of_mul_monic (monic_prod_X_sub_C (fun l ↦ (ψ l y.frob).val) univ) ?_)
   simpa [sub_mul, hchar, ← hRy] using hy
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Let `ρ 0`, `ρ 1` be attached to the polynomials `P w * ∏ l, (X - c i l w)`. Suppose that at most
 Frobenii `P w` is monic of degree `card n` (`hP_monic`) and `ιℓ (c i l w)` is the value of the
 continuous character `ψ i l` at the Frobenius element (`hψ_val`), and that no `ψ 0 l` equals a
 `ψ 1 l'`. Then some representation of rank `card n` is attached to `P`, and every representation
 `r` attached to `P` has trace `tr ρ i - ∑ l, ψ i l` for both `i`. -/
-lemma New.GaloisRep.Attached.exists_attached_of_mul_prod {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ]
+lemma PadicHodge.GaloisRep.Attached.exists_attached_of_mul_prod {ℓ : ℕ} {E n m T : Type} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [EmbeddedNumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
     [Nonempty n] [Fintype m] [DecidableEq m] [Nonempty m] [Fintype T] {P : FinPlace E → ℂ[X]}
     {c : Fin 2 → T → FinPlace E → ℂ} {ρ : Fin 2 → GalRep ℓ E m}
@@ -338,10 +346,11 @@ lemma New.GaloisRep.Attached.exists_attached_of_mul_prod {ℓ : ℕ} {E n m T : 
     rw [trace_eq_neg_charpoly_coeff]
     exact tendsto_nhds_unique (hr.tendsto_charpoly_coeff g (Fintype.card n - 1)).neg (htrace g i)
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep Selmer.GaloisRep in
 /-- Let `σ` be attached to `Q` and let `ν` be a continuous character. Suppose that at most Frobenii
 `ν` takes the value `ιℓ (z w)`, `Q w` is monic of degree `card m`, and `Q w` with its roots
 multiplied by `z w` is `P w`. Then the twist of `σ` by `ν` is attached to `P`. -/
-lemma New.GaloisRep.Attached.twistByChar_of_scaleRoots_eq {ℓ : ℕ} {E m : Type} [ThePrime ℓ]
+lemma PadicHodge.GaloisRep.Attached.twistByChar_of_scaleRoots_eq {ℓ : ℕ} {E m : Type} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [EmbeddedNumberField E] [IsCMField E] [Fintype m] [DecidableEq m]
     {P Q : FinPlace E → ℂ[X]} {z : FinPlace E → ℂ} {σ : GalRep ℓ E m}
     {ν : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ} (hσ : Attached Q σ) (hν : Continuous ν)
@@ -361,6 +370,7 @@ lemma New.GaloisRep.Attached.twistByChar_of_scaleRoots_eq {ℓ : ℕ} {E m : Typ
   simpa [← hQ_scale, Units.smul_def, charpoly_smul_coeff, hQ_monic.natDegree_eq, ← hν_val,
     mul_comm (ιℓ _), ← mul_sub, hν_norm] using hy_frob
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `μ` be a character of `U(1)(𝔸)` with trivial tame part and weight `c ≤ κ.2`, and let `f` be
 an eigenform of weight `κ` on the standard definite space of rank `card n`, with Hecke polynomials
 `P`. Let `t > card n` with `card n + t` odd, and let `R v` be the product of the `X - z`, where `z`
@@ -370,7 +380,7 @@ runs over the values at the uniformiser of `v` of the `t` characters
 or crystalline, has the jumps of `κ` in rank `card n` together with those of the `t` characters,
 and for split `w`, where `f` has Hecke polynomial `Pw`, `ιℓ (Pw * R w)` kills every geometric
 Frobenius element. -/
-private lemma New.GaloisRep.exists_attached_mul_prod_X_sub_C {ℓ : ℕ} {E n : Type} [ThePrime ℓ]
+private lemma Selmer.GaloisRep.exists_attached_mul_prod_X_sub_C {ℓ : ℕ} {E n : Type} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [EmbeddedNumberField E] [CMType E] [Fintype n]
     [DecidableEq n] [Nonempty n] [WeilData E] {μ : AutChar E} {c : InfinitePlace E → ℤ}
     (hμ : μ.HasWeight c 1) {P : FinPlace E → ℂ[X]} {κ : Weight E}
@@ -457,6 +467,7 @@ private lemma New.GaloisRep.exists_attached_mul_prod_X_sub_C {ℓ : ℕ} {E n : 
     rw [← h_scale, Polynomial.comp, eval₂_map, scaleRoots_eval₂_mul]
     exact dvd_mul_left _ _
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `E` be a CM field with Weil data (a primitive 5040th root of unity, an element ȷ, an idele α
 and a splitting character υ), and let `n` be nonempty. Then `SphericalCompat E n (card n) w` holds:
 for every eigenform `f` of weight `κ` on the standard definite unitary space of rank `card n`, with
@@ -468,7 +479,7 @@ split, `ιℓ` of the Hecke polynomial kills every geometric Frobenius.
 A weak analogue of the Galois representations attached to conjugate self-dual cohomological cuspidal
 representations of GL_n (Shin, Chenevier–Harris, Barnet-Lamb–Gee–Geraghty–Taylor): forms on definite
 U(n), given Weil data, with local compatibility only at spherical places. -/
-lemma New.GaloisRep.sphericalCompat_std {ℓ : ℕ} {E n : Type} [ThePrime ℓ] [PadicIso ℓ] [Field E]
+lemma Selmer.GaloisRep.sphericalCompat_std {ℓ : ℕ} {E n : Type} [ThePrime ℓ] [PadicIso ℓ] [Field E]
     [EmbeddedNumberField E] [CMType E] [Fintype n] [DecidableEq n] [Nonempty n]
     [WeilData E] (w : FinPlace E) : SphericalCompat (ℓ := ℓ) E n (card n) w := by
   -- Lift `f` to the odd rank `n + t`, `t = n + 1`, along two characters `μ 0`, `μ 1`. After a twist
@@ -541,11 +552,11 @@ end SphericalAllRanks
 
 Decomposition of algebraic modular forms on a definite unitary group by their Hecke eigenvalues at
 almost all places. `V.AlgebraicForm κ` is the space of forms of weight `κ`, `V.formTranslation κ` the action
-of the finite adelic group on it by right translation, and `New.heckeSplit` the Hecke operator
+of the finite adelic group on it by right translation, and `UnitaryGroups.heckeSplit` the Hecke operator
 `T_{w,j}` at a split place `w`.
 -/
 
-namespace New.Patching
+namespace Selmer.Patching
 
 open NumberField Filter Submodule Set Gf GaloisRep Algebra Fintype
 open scoped Classical
@@ -567,7 +578,7 @@ lemma iota_ell_algebraMap (a : EllAdicIntegers) :
     ιℓ (algebraMap EllAdicIntegers ℂ a) = algebraMap EllAdicIntegers (PadicAlgCl ℓ) a :=
   ιℓ.right_inv _
 
-/-- The `New.Patching.EllAdicIntegers`-algebra of complex-linear endomorphisms of W that map the
+/-- The `Selmer.Patching.EllAdicIntegers`-algebra of complex-linear endomorphisms of W that map the
 submodule M into itself. -/
 def endPreserving {W : Type*} [AddCommGroup W] [Module ℂ W] [Module EllAdicIntegers W]
     [IsScalarTower EllAdicIntegers ℂ W] (M : Submodule EllAdicIntegers W) :
@@ -582,7 +593,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n]
 
 /-! ### Local eigenspaces and isotypic spaces -/
 
-/-- The `New.Patching.EllAdicIntegers`-algebra of operators on forms generated by the right
+/-- The `Selmer.Patching.EllAdicIntegers`-algebra of operators on forms generated by the right
 translations by elements of G_f supported at w and w̄. -/
 def localGroupAlgebra (w : FinPlace E) : Subalgebra EllAdicIntegers (V.AlgebraicForm κ →ₗ[ℂ] V.AlgebraicForm κ) :=
   adjoin EllAdicIntegers (V.formTranslation κ '' supportedOn n {w})
@@ -799,6 +810,6 @@ lemma Isotypic.attached_galRep [Algebra E Ω] [Nonempty n] [V.IsStd] [WeilData E
     (hf_ne : f ≠ 0) : Attached x.heckePolyAt x.galRep :=
   attached_galRep_of_exists (Isotypic.exists_attached hf hf_ne)
 
-end New.Patching
+end Selmer.Patching
 
 end

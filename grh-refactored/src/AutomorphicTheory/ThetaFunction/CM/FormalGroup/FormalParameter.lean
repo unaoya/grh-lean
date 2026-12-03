@@ -12,12 +12,12 @@ Let `d ≡ 7` mod `8` be a prime and `C` a lattice with complex multiplication b
 `ℂ_[p]`. Power series are in the variable `z`, which is `X` in the code; so the formal parameter is
 written `T`.
 
-* `New.CMLattice.isSeriesGenerator_formalParam`: the part `T` of `y` in degrees `≡ 1` mod `q - 1`
+* `ThetaFunction.CMLattice.isSeriesGenerator_formalParam`: the part `T` of `y` in degrees `≡ 1` mod `q - 1`
   generates `𝒪[[y]]`.
-* `New.CMLattice.scaledFormalSeries_spec`: for some `ϖ` of valuation `ρ_p` the series
+* `ThetaFunction.CMLattice.scaledFormalSeries_spec`: for some `ϖ` of valuation `ρ_p` the series
   `Y = T(ϖ z) / ϖ` is integral, and `Y - Y ^ q ≡ z`, `Y ≡ ∑ z ^ q ^ j` mod `π_p`. The proof writes
   `T(π_p z) = π_p T + b₁ T ^ q + ⋯` with a unit `b₁` and takes `ϖ ^ (q - 1) = -π_p / b₁`.
-* `New.CMLattice.rescale_mem_range_seriesToCp`, `New.CMLattice.norm_coeff_le_one_of_lt`: for
+* `ThetaFunction.CMLattice.rescale_mem_range_seriesToCp`, `ThetaFunction.CMLattice.norm_coeff_le_one_of_lt`: for
   `g ∈ 𝒪[[y]]` the series `g(ϖ z)` is integral, and `g` is integral in the degrees below `q`.
 
 ## Notation
@@ -33,15 +33,17 @@ written `T`.
 
 Known result: multiplication by `π_p` on the formal group of a curve with complex multiplication is
 an endomorphism in the sense of Lubin and Tate. That `b₁` is a unit follows from the bound for the
-height of the formal group (`New.CMLattice.insepDegree_piPrime_le`), and the scaling is an
+height of the formal group (`ThetaFunction.CMLattice.insepDegree_piPrime_le`), and the scaling is an
 elementary consequence. Lubin–Tate, Formal complex multiplication in local fields.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 open PowerSeries IsLocalRing
 
-namespace New
+namespace ThetaFunction
 variable {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [PadicPlace p]
 
 /-- If `ζ ^ (q - 1) = 1`, where `q = primeNorm d p`, then the pair `(ζ, ζ ^ (p + 1))` is a limit in
@@ -422,4 +424,4 @@ lemma norm_coeff_le_one_of_lt {g : ℂ_[p]⟦X⟧} (hg : g ∈ C.integralSeriesR
 
 end CMLattice
 
-end New
+end ThetaFunction

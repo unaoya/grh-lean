@@ -7,10 +7,10 @@ public import AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.VacuumCoef
 # The series of translates weighted by the coefficients of the vacuum
 
 This file extends the bound on the coefficients of the vacuum to all sets of places, by induction
-over the weights `New.SiegelWeil.stepWeight`. For `2 n < m` it proves that the coefficients are
-absolutely summable and that the series `New.SiegelWeil.rallisSeries` converges uniformly. It proves
+over the weights `ThetaLift.SiegelWeil.stepWeight`. For `2 n < m` it proves that the coefficients are
+absolutely summable and that the series `ThetaLift.SiegelWeil.rallisSeries` converges uniformly. It proves
 that the series keeps levels and forms, is multiplicative over the places and is injective. The last
-section defines the sum of the coefficients `New.SiegelWeil.vacuumSum` and writes it as a product
+section defines the sum of the coefficients `ThetaLift.SiegelWeil.vacuumSum` and writes it as a product
 over the pairs of conjugate places.
 
 Let `G_f` be the finite adelic unitary group of rank `n` over the CM field `E`, and let `A` be a set
@@ -36,10 +36,10 @@ the coefficients as a product over the pairs of conjugate places.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.summable_norm_vacuumCoeff`: the coefficients are absolutely summable.
-* `New.SiegelWeil.rallisSeries_form_level`: the series keeps forms and their levels.
-* `New.SiegelWeil.rallisSeries_union`: the series is multiplicative over the places.
-* `New.SiegelWeil.eq_zero_of_rallisSeries_eq_zero`: a function with series `0` is `0`.
+* `ThetaLift.SiegelWeil.summable_norm_vacuumCoeff`: the coefficients are absolutely summable.
+* `ThetaLift.SiegelWeil.rallisSeries_form_level`: the series keeps forms and their levels.
+* `ThetaLift.SiegelWeil.rallisSeries_union`: the series is multiplicative over the places.
+* `ThetaLift.SiegelWeil.eq_zero_of_rallisSeries_eq_zero`: a function with series `0` is `0`.
 
 Notions from other files:
 * `localLevel n A`: the points of `G_f` integral at the places of `A`; `stdLevel E n`: the points
@@ -48,11 +48,11 @@ Notions from other files:
 * `HasLevel y K`: right translation by each point of `K` fixes the function `y` on the adelic points
   `G E s`, the products of a point of `GInf E s` (the real points, the only part that depends on the
   signs `s : n → ℤˣ`) and a point of `Gf E n`.
-* `New.SiegelWeil.rallisSeries M b A y`: the series `∑ mc(q) R(q) y`, with coefficient
-  `New.SiegelWeil.vacuumCoeff M b` and right translation taken at `New.SiegelWeil.cosetRep q`.
-* `New.SiegelWeil.stepWeight n M w`: the number of steps at `w` to a neighbouring lattice times
+* `ThetaLift.SiegelWeil.rallisSeries M b A y`: the series `∑ mc(q) R(q) y`, with coefficient
+  `ThetaLift.SiegelWeil.vacuumCoeff M b` and right translation taken at `ThetaLift.SiegelWeil.cosetRep q`.
+* `ThetaLift.SiegelWeil.stepWeight n M w`: the number of steps at `w` to a neighbouring lattice times
   `q_w ^ (-M / 2)`.
-* `New.SiegelWeil.IsUnramifiedOn`: `b ∘ det` is trivial on the integral finite points supported on
+* `ThetaLift.SiegelWeil.IsUnramifiedOn`: `b ∘ det` is trivial on the integral finite points supported on
   `A` and its conjugate.
 
 ## Relation to the literature
@@ -60,16 +60,19 @@ Notions from other files:
 Part of a known result: non-vanishing of theta lifts in large rank. See
 `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData`. The series is the contribution of the unramified places to
 Rallis' inner product formula, left as a sum over cosets instead of being evaluated as an L-value;
-for the constant `1` in rank one it is evaluated in `New.vacuumSum_eq_L_div_eulerProd`. The count of
+for the constant `1` in rank one it is evaluated in `ThetaLift.vacuumSum_eq_L_div_eulerProd`. The count of
 lattices uses neighbours in Kneser's sense; see M. Greenberg and J. Voight, Lattice methods for
 algebraic modular forms on classical groups (2014), §5.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 noncomputable section
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open Matrix MeasureTheory Fintype Space Gf G WeilData NumberField Rows
 
@@ -668,4 +671,4 @@ lemma vacuumSum_eq_of_hasProd (h_rank : 2 * card n < card m)
   exact tendsto_nhds_unique_of_frequently_eq (tendsto_vacuumSum_inter h_rank hb) h_prod
     h_frequently
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil

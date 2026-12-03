@@ -5,9 +5,11 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 
 /-! # Two-sided substitution in polynomials in matrix entries -/
 
+open Analysis FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Rows
+namespace SchurModule.Rows
 
 open Matrix MvPolynomial
 
@@ -20,4 +22,4 @@ noncomputable abbrev twoSidedSubst (c : Φ → Matrix N N ℂ) (g : Φ → Matri
   aeval (R := ℂ) fun ((τ, a, b) : Φ × N × L) ↦
     ∑ i : N, ∑ j : L, (c τ i a * g τ b j) • X (R := ℂ) (τ, i, j)
 
-end New.Rows
+end SchurModule.Rows

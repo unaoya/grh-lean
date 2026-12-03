@@ -1,7 +1,7 @@
 {
  "title": "ポアンカレ写像（PoincareMap）の宣言は、データ D のどの成分に依存するか",
  "struct": "New.Data",
- "params": "New.Parameters",
+ "params": "CyclotomicTower.Parameters",
  "folders": [
   "KeyTheorems.PoincareMap"
  ],
@@ -129,7 +129,7 @@
   "scale_lemma": "New.Data.scale_inequalities",
   "structural": [
    "New.Data",
-   "New.Parameters",
+   "CyclotomicTower.Parameters",
    "New.Data.HasLogBound",
    "New.Data.HasLogUpper",
    "New.Data.HasLogLower",

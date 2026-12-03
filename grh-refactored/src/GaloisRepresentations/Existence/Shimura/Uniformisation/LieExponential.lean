@@ -7,36 +7,36 @@ public import GaloisRepresentations.Existence.Shimura.Uniformisation.Holomorphic
 /-!
 # Exponential of compact commutative Lie groups and uniformisation of abelian varieties
 
-The complex points `New.ComplexPoint A` of a scheme `A` over ℂ carry the classical topology. Here
+The complex points `Existence.ComplexPoint A` of a scheme `A` over ℂ carry the classical topology. Here
 `A` is an object of `Over (Spec ℂ)`, and a point is a morphism from `Spec ℂ` over it. A smooth
 scheme has holomorphic charts, and a projective variety has compact complex points. For an abelian
-variety A with a projective embedding (`New.LineBundle.IsProjEmbedding`), the group A(ℂ) is
+variety A with a projective embedding (`Existence.LineBundle.IsProjEmbedding`), the group A(ℂ) is
 therefore compact and commutative with a holomorphic chart at 0. An exponential map exists for any
 such group, and it gives a uniformisation of A by ℂᵈ, where d is the dimension of A.
 
 ## Main definitions and results
 
-* `New.exists_lie_exponential` constructs the exponential map of a compact commutative group with a
+* `Existence.exists_lie_exponential` constructs the exponential map of a compact commutative group with a
   chart at `0` in which addition is complex analytic. The value at `v` is a limit of `n • ψ (v / n)`
   along an ultrafilter on `ℕ`, which exists by compactness; no differential equation is solved.
-* `New.exists_holomorphic_chart`: a smooth scheme has a holomorphic chart at every complex point.
-* `New.LineBundle.IsProjEmbedding.compactSpace_complexPoint`: the complex points of a projective
+* `Existence.exists_holomorphic_chart`: a smooth scheme has a holomorphic chart at every complex point.
+* `Existence.LineBundle.IsProjEmbedding.compactSpace_complexPoint`: the complex points of a projective
   variety are compact.
-* `New.LineBundle.IsProjEmbedding.nonempty_uniformisation`: an abelian variety of dimension d is
+* `Existence.LineBundle.IsProjEmbedding.nonempty_uniformisation`: an abelian variety of dimension d is
   uniformised by ℂᵈ.
 
 Notions from other files:
-* `New.IsFullRankLattice L`: the `ℤ`-submodule `L` of `V` is discrete and spans `V` over `ℝ`. Here
+* `MatrixAlgebra.IsFullRankLattice L`: the `ℤ`-submodule `L` of `V` is discrete and spans `V` over `ℝ`. Here
   `V` is a `FinComplexSpace`, that is, a finite-dimensional complex normed space.
-* `New.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
+* `Existence.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
   over S and multiplication by every m ≠ 0 is surjective.
-* `New.Uniformisation`: a surjective homomorphism from a complex vector space V to the complex
+* `Existence.Uniformisation`: a surjective homomorphism from a complex vector space V to the complex
   points of A, with kernel a lattice, holomorphic and immersive, through which homomorphisms
   holomorphic at 0 factor ℂ-linearly.
-* `New.LineBundle.IsProjEmbedding`: The linear system N embeds the proper scheme X in projective
+* `Existence.LineBundle.IsProjEmbedding`: The linear system N embeds the proper scheme X in projective
   space: points in one chart with the same affine coordinates and the same base point are equal.
-* `New.HasGermAt`: For each open U of X containing φ(w₀) and each f regular on U: φ(w) lies in U for
-  w near w₀, and the function f∘φ satisfies Q. `New.HolomorphicAt` is the case where Q is
+* `Existence.HasGermAt`: For each open U of X containing φ(w₀) and each f regular on U: φ(w) lies in U for
+  w near w₀, and the function f∘φ satisfies Q. `Existence.HolomorphicAt` is the case where Q is
   analyticity at w₀.
 
 ## Relation to the literature
@@ -45,6 +45,8 @@ Known; see `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert
 -/
 
 /-! ## The exponential map of a compact commutative complex Lie group -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction Weil
 
 @[expose] public section
 
@@ -55,7 +57,7 @@ open Filter Topology Submodule AddSubgroup tangentConeAt Ultrafilter
 /-- Let `φ : G → V` be a chart at `0` of a commutative group `G` with inverse `ψ`: `ψ 0 = 0` and
 `φ ∘ ψ = id` near `0`. If addition read in the chart, `(v, w) ↦ φ (ψ v + ψ w)`, is analytic at `0`,
 then its strict derivative at `0` is `(v, w) ↦ v + w`: on each axis the map is `φ ∘ ψ`. -/
-lemma New.hasStrictFDerivAt_chart_add {G V : Type*} [AddCommGroup G] [FinComplexSpace V] {φ : G → V}
+lemma Existence.hasStrictFDerivAt_chart_add {G V : Type*} [AddCommGroup G] [FinComplexSpace V] {φ : G → V}
     {ψ : V → G} (ψ_zero : ψ 0 = 0) (h_right : φ ∘ ψ =ᶠ[𝓝 0] id)
     (h_add : AnalyticAt ℂ (fun p : V × V ↦ φ (ψ p.1 + ψ p.2)) 0) :
     HasStrictFDerivAt (𝕜 := ℂ) (fun p : V × V ↦ φ (ψ p.1 + ψ p.2)) (ContinuousLinearMap.coprod 1 1)
@@ -78,7 +80,7 @@ lemma New.hasStrictFDerivAt_chart_add {G V : Type*} [AddCommGroup G] [FinComplex
 /-- Multiples in a chart: as long as `n • b` is small, `n • ψ b` stays in the set `C` on which `ψ`
 inverts `φ`, and its coordinate is `n • b` up to a relative error `ε`. Here `φ 0 = 0`, `ψ 0 = 0`,
 addition read in the chart stays in `C` near `0`, and its strict derivative at `0` is addition. -/
-lemma New.exists_chart_nsmul_approx {G V : Type*} [AddCommGroup G] [FinComplexSpace V] {φ : G → V}
+lemma Existence.exists_chart_nsmul_approx {G V : Type*} [AddCommGroup G] [FinComplexSpace V] {φ : G → V}
     {ψ : V → G} (h0 : φ 0 = 0) (ψ_zero : ψ 0 = 0) {C : Set G} (zero_mem : 0 ∈ C)
     (hC : ∀ x ∈ C, ψ (φ x) = x) (add_mem_C : ∀ᶠ p : V × V in 𝓝 0, ψ p.1 + ψ p.2 ∈ C)
     (add_deriv :
@@ -123,7 +125,7 @@ lemma New.exists_chart_nsmul_approx {G V : Type*} [AddCommGroup G] [FinComplexSp
 /-- Let `e : V →+ G` be a homomorphism from a finite-dimensional complex space to a compact group
 that maps neighbourhoods of `0` onto neighbourhoods of `0` and has `0` as an isolated zero. Then its
 kernel is a full-rank lattice in `V`. -/
-lemma New.isFullRankLattice_ker_of_isolated {G V : Type*} [AddCommGroup G] [TopologicalSpace G]
+lemma Existence.isFullRankLattice_ker_of_isolated {G V : Type*} [AddCommGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] [CompactSpace G] [FinComplexSpace V] (e : V →+ G)
     (isolated : ∀ᶠ v : V in 𝓝[≠] 0, e v ≠ 0) (e_open : 𝓝 (0 : G) ≤ Filter.map e (𝓝 0)) :
     IsFullRankLattice e.ker.toIntSubmodule := by
@@ -152,7 +154,7 @@ private lemma tendsto_norm_natCast_hyperfilter :
 
 /-- For a map `ψ : V → G`, `x` is an exponential limit of `v` when some sequence `b` has
 `n • b n → v` and `n • ψ (b n) → x`, both along the hyperfilter of `ℕ`. -/
-private def New.IsExpLimit {G V : Type*} [AddCommGroup G] [TopologicalSpace G] [FinComplexSpace V]
+private def Existence.IsExpLimit {G V : Type*} [AddCommGroup G] [TopologicalSpace G] [FinComplexSpace V]
     (ψ : V → G) (v : V) (x : G) : Prop :=
   ∃ b : ℕ → V, Tendsto (fun n : ℕ ↦ (n : ℝ) • b n) (hyperfilter ℕ) (𝓝 v) ∧
     Tendsto (fun n : ℕ ↦ n • ψ (b n)) (hyperfilter ℕ) (𝓝 x)
@@ -160,7 +162,7 @@ private def New.IsExpLimit {G V : Type*} [AddCommGroup G] [TopologicalSpace G] [
 /-- Exponential limits add. Let `ψ` invert `φ` on `C`, with `φ 0 = 0`, `ψ 0 = 0`, addition read in
 the chart staying in `C` near `0` and having strict derivative `(v, w) ↦ v + w` at `0`. If `x` is an
 exponential limit of `v` and `y` one of `w`, then `x + y` is one of `v + w`. -/
-private lemma New.isExpLimit_add {G V : Type*} [AddCommGroup G] [TopologicalSpace G]
+private lemma Existence.isExpLimit_add {G V : Type*} [AddCommGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] [FinComplexSpace V] {φ : G → V} {ψ : V → G} (h0 : φ 0 = 0)
     (ψ_zero : ψ 0 = 0) {C : Set G} (hC_inv : ∀ x ∈ C, ψ (φ x) = x)
     (add_mem_C : ∀ᶠ p : V × V in 𝓝 0, ψ p.1 + ψ p.2 ∈ C)
@@ -188,7 +190,7 @@ private lemma New.isExpLimit_add {G V : Type*} [AddCommGroup G] [TopologicalSpac
 continuous, with `φ 0 = 0`, `ψ 0 = 0`, addition read in the chart staying in `C` near `0` and having
 strict derivative `(v, w) ↦ v + w` at `0`. If `x` is an exponential limit of a small `v`, then `x`
 lies in the chart and `φ x = v` up to a relative error `ε`. -/
-private lemma New.eventually_norm_sub_le_of_isExpLimit {G V : Type*} [AddCommGroup G]
+private lemma Existence.eventually_norm_sub_le_of_isExpLimit {G V : Type*} [AddCommGroup G]
     [TopologicalSpace G]
     [IsTopologicalAddGroup G] [FinComplexSpace V] {φ : G → V} {ψ : V → G} (h0 : φ 0 = 0)
     (ψ_zero : ψ 0 = 0) {C : Set G} (zero_mem : (0 : G) ∈ C) (C_closed : IsClosed C)
@@ -218,7 +220,7 @@ private lemma New.eventually_norm_sub_le_of_isExpLimit {G V : Type*} [AddCommGro
 /-- A homomorphism `e : V →+ G` read in the chart is analytic at `0`. Here addition read in the
 chart is analytic at `0`, `φ 0 = 0`, `e` stays in the chart near `0` (`ψ (φ (e v)) = e v`), and
 `φ ∘ e` has derivative the identity at `0`. -/
-private lemma New.analyticAt_chart_comp_of_hasFDerivAt {G V : Type*} [AddCommGroup G]
+private lemma Existence.analyticAt_chart_comp_of_hasFDerivAt {G V : Type*} [AddCommGroup G]
     [FinComplexSpace V] {φ : G → V} {ψ : V → G} (h0 : φ 0 = 0)
     (h_add : AnalyticAt ℂ (fun p : V × V ↦ φ (ψ p.1 + ψ p.2)) 0) (e : V →+ G)
     (e_chart : ∀ᶠ v : V in 𝓝 0, ψ (φ (e v)) = e v)
@@ -245,7 +247,7 @@ private lemma New.analyticAt_chart_comp_of_hasFDerivAt {G V : Type*} [AddCommGro
 /-- The universal property of exponential limits. Let `ψ` invert `φ` near `0`, with `φ 0 = 0`. For a
 homomorphism `γ : P →+ G`, continuous at `0` and with `φ ∘ γ` differentiable at `0`, `γ z` is an
 exponential limit of `F z`, where `F` is the derivative of `φ ∘ γ` at `0`. -/
-private lemma New.isExpLimit_fderiv_apply {G V P : Type*} [AddCommGroup G] [TopologicalSpace G]
+private lemma Existence.isExpLimit_fderiv_apply {G V P : Type*} [AddCommGroup G] [TopologicalSpace G]
     [FinComplexSpace V] [FinComplexSpace P] {φ : G → V} {ψ : V → G} (h0 : φ 0 = 0)
     (h_left : ∀ᶠ x : G in 𝓝 0, ψ (φ x) = x) (γ : P →+ G) (γ_cont : ContinuousAt γ 0)
     (γ_diff : DifferentiableAt ℂ (φ ∘ γ) 0) (z : P) :
@@ -267,7 +269,7 @@ lattice as kernel; (b) `ψ ∘ φ ∘ e = e` near `0`, and `φ ∘ e` analytic a
 identity; (c) image of finite index; (d) every homomorphism `γ` from a finite-dimensional complex
 normed space, continuous at `0` and differentiable at `0` in the chart, is `e ∘ F` for a continuous
 linear `F`. -/
-lemma New.exists_lie_exponential {G V : Type*} [AddCommGroup G] [TopologicalSpace G]
+lemma Existence.exists_lie_exponential {G V : Type*} [AddCommGroup G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] [CompactSpace G] [FinComplexSpace V] {φ : G → V} {ψ : V → G}
     (h0 : φ 0 = 0) (h_left : ∀ᶠ x : G in 𝓝 0, ψ (φ x) = x)
     (hφ_cont : ∀ᶠ x : G in 𝓝 0, ContinuousAt φ x) (h_right : φ ∘ ψ =ᶠ[𝓝 0] id)
@@ -357,7 +359,7 @@ end LieExponential
 
 /-! ## Classical topology, charts, compactness and uniformisation -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry Topology PointFn ProjSpace IsLocalRing Matrix Over Spec
   Function AnalyticAt TopologicalSpace ContinuousLinearMap.HasRightInverse ContinuousLinearEquiv
@@ -791,4 +793,4 @@ lemma LineBundle.IsProjEmbedding.nonempty_uniformisation [IsAbelianScheme A]
     exact h_univ γ (continuousAt_complexPoint_iff.mpr fun U f hf hU ↦
       (hγ hf hU).imp_right AnalyticAt.continuousAt) (h_chart γ.map_zero hγ).left.differentiableAt
 
-end New
+end Existence

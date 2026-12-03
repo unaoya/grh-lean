@@ -6,17 +6,17 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.ChartedSchemes
 /-!
 # Woods Hole (half of Atiyah–Bott): maps killed under λ_h on Hodge classes are h-null
 
-The main theorem, `New.Variety.ellAdicCohom.woods_hole`: if a combination `∑ b_i u_i` of maps
-`W → Y` kills all Hodge classes of `Y` under the Hodge–Tate map `λ_h` (`New.Variety.hodgeTateMap`),
+The main theorem, `Existence.Variety.ellAdicCohom.woods_hole`: if a combination `∑ b_i u_i` of maps
+`W → Y` kills all Hodge classes of `Y` under the Hodge–Tate map `λ_h` (`Existence.Variety.hodgeTateMap`),
 then for every `c : W → Y` the local terms of weight `h` at the coincidences of `c` and the `u_i`
-add up to zero (`New.Variety.IsNullFamily`). The proof pulls back the diagonal class of
-`New.Variety.exists_diagonal_local_terms`, writes it as a sum of cross products
-(`New.Variety.kunneth`) and takes the coefficient of `t ^ h` in the scaling parameter `t`: a linear
+add up to zero (`Existence.Variety.IsNullFamily`). The proof pulls back the diagonal class of
+`Existence.Variety.exists_diagonal_local_terms`, writes it as a sum of cross products
+(`Existence.Variety.kunneth`) and takes the coefficient of `t ^ h` in the scaling parameter `t`: a linear
 form does this (`Polynomial.exists_dual_eval_mul_eq_coeff_mul`), the pull-back of a cross product is
-`New.Variety.map_scaledGraph_baseChange_cross`, and
-`New.Variety.sum_mul_hodgeTateMap_scaledGraph_eq_zero` is the vanishing of the weighted sum.
-`New.Variety.HodgeH` is Hodge cohomology, `New.Variety.algPoints` the functor of points, and
-`New.Variety.HasAtlas` a finite cover by charts with `d` étale coordinates.
+`Existence.Variety.map_scaledGraph_baseChange_cross`, and
+`Existence.Variety.sum_mul_hodgeTateMap_scaledGraph_eq_zero` is the vanishing of the weighted sum.
+`Existence.Variety.HodgeH` is Hodge cohomology, `Existence.Variety.algPoints` the functor of points, and
+`Existence.Variety.HasAtlas` a finite cover by charts with `d` étale coordinates.
 
 ## Overview of this theory
 
@@ -26,24 +26,24 @@ functor `F` to abelian groups, is `Extⁿ(ℤ[X], F)`. Here `ℤ[X]` is the free
 
 On absolutely integrally closed rings `A` (every monic polynomial of positive degree has a root),
 locally constant functions on `Spec A` give `𝔽_ℓ`-cohomology. Their Witt vectors give
-`ℤ_ℓ`-cohomology. `New.Variety.ellAdicCohom` is `X ↦ ℚ_ℓ ⊗ Hⁿ(X ×_R Ω, ℤ_ℓ)`, for `X` over a ring
+`ℤ_ℓ`-cohomology. `Existence.Variety.ellAdicCohom` is `X ↦ ℚ_ℓ ⊗ Hⁿ(X ×_R Ω, ℤ_ℓ)`, for `X` over a ring
 `R` and an `R`-algebra `Ω`. Test objects may also be pairs `(B, M)` of a `k`-algebra `B` and a
-`B`-module `M`. On these, `New.Variety.HodgeH` of a functor `N` in degree `q` is `Ext^q` from
+`B`-module `M`. On these, `Existence.Variety.HodgeH` of a functor `N` in degree `q` is `Ext^q` from
 `(B, M) ↦ N(B ⊕ M)` to `(B, M) ↦ ⋀_B M`.
 
-* `New.Variety.IsProperOver.proper_base_change`: let `A` be an absolutely integrally closed local
+* `Existence.Variety.IsProperOver.proper_base_change`: let `A` be an absolutely integrally closed local
   domain that is a valuation ring, with `ℓ` a unit in `A`. Let `Y` be proper over `Spec A`. Then
   restriction from `Y` to its closed fibre is bijective on `𝔽_ℓ`-cohomology in every degree.
-* `New.Variety.isTestCohomEquiv_baseChangeTransition`: let `A` be a valuation ring of an algebraic
+* `Existence.Variety.isTestCohomEquiv_baseChangeTransition`: let `A` be a valuation ring of an algebraic
   closure `ℚ̄` of `ℚ`, with a prime `p` in its maximal ideal and `ℓ` a unit. Let `A` be an algebra
   over a ring `R`, and let `Y` over `R` be built from charts étale over tori
-  (`New.Variety.IsCharted`). Then pull-back `Hⁿ(Y_A, 𝔽_ℓ) → Hⁿ(Y_ℚ̄, 𝔽_ℓ)` is bijective for all `n`.
-* `New.Variety.ellAdicCohom.woods_hole`: let `R ⊆ E → k ⊆ ℚ̄_p`, with `E` a field of characteristic
+  (`Existence.Variety.IsCharted`). Then pull-back `Hⁿ(Y_A, 𝔽_ℓ) → Hⁿ(Y_ℚ̄, 𝔽_ℓ)` is bijective for all `n`.
+* `Existence.Variety.ellAdicCohom.woods_hole`: let `R ⊆ E → k ⊆ ℚ̄_p`, with `E` a field of characteristic
   0 and `k` algebraically closed. Let `Y` be proper and `W` projective over `R`. Let `Y` over `E`
   and `W` over `k` have atlases of dimension `d`. Let `uᵢ : W ⟶ Y` be maps, and let `bᵢ ∈ k` be
-  almost all zero. Let `λ_h` be the Hodge–Tate map `New.Variety.hodgeTateMap h`. Assume that
+  almost all zero. Let `λ_h` be the Hodge–Tate map `Existence.Variety.hodgeTateMap h`. Assume that
   `h > d`, or that `∑ bᵢ λ_h(uᵢ^* x) = 0`, read over `k`, for all `x` of degree at most `d` in
-  `HodgeH` of `Y` over `E`. Then `New.Variety.IsNullFamily` holds: for `c : W ⟶ Y`, if each
+  `HodgeH` of `Y` over `E`. Then `Existence.Variety.IsNullFamily` holds: for `c : W ⟶ Y`, if each
   coincidence `c y = uᵢ y`, `y ∈ W(k)`, has a tangent polynomial `P` with `P(1) ≠ 0`, the terms
   `bᵢ · (coefficient of degree h of P) / P(1)` add up to zero.
 
@@ -63,7 +63,7 @@ independent, by reduction to `ℙᵈ` and `ℙ¹`.
 ## This file
 
 Notions from other files:
-* `New.Variety.HodgeH.baseChange`: Base change: for an E-algebra k, the additive map from the Hodge
+* `Existence.Variety.HodgeH.baseChange`: Base change: for an E-algebra k, the additive map from the Hodge
   cohomology over E of N to that over k of N restricted to k-algebras.
 
 ## Relation to the literature
@@ -76,6 +76,8 @@ M. F. Atiyah, R. Bott, A Lefschetz fixed point formula for elliptic complexes II
 (1968) 451-491; G. Kondyrev, A. Prikhodko, Holomorphic Atiyah-Bott formula for correspondences,
 Arnold Math. J. (2022); SGA5 III 6.12.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
 
 @[expose] public section
 
@@ -99,12 +101,13 @@ lemma Polynomial.exists_dual_eval_mul_eq_coeff_mul (k : Type) [Field k] [Infinit
   refine ⟨L, fun Q a ↦ ?_⟩
   simpa [LinearMap.pi] using LinearMap.congr_fun hL (Q * C a)
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `f g : W ⟶ X` be maps from a functor on `k`-algebras to a functor on `E`-algebras restricted
 to `k`-algebras, and `t` in `k`. Pulling the cross product `x × y` of two Hodge classes of `X` back
 along `scaledGraph t f g` (`w ↦ (f (s_t w), g w)`, where `s_t : (a, m) ↦ (a, t m)` scales the module
 part of `A ⊕ M`), after base change to `k`, gives the cup product of the scaled pull-back
 `s_t f^* x` and of `g^* y`, restricted to the diagonal of `W`. -/
-lemma New.Variety.map_scaledGraph_baseChange_cross {E k : Type} [Field E] [CharZero E] [Field k]
+lemma Existence.Variety.map_scaledGraph_baseChange_cross {E k : Type} [Field E] [CharZero E] [Field k]
     [CharZero k] [Algebra E k] {X : CommAlg E ⥤ Type 1} {W : CommAlg k ⥤ Type 1}
     (f g : W ⟶ restrictAlg E k ⋙ X) (t : k) {d q q' : ℕ} (e : q' + q = d)
     (x : HodgeH (freeAb X) q) (y : HodgeH (freeAb X) q') :
@@ -131,6 +134,7 @@ lemma New.Variety.map_scaledGraph_baseChange_cross {E k : Type} [Field E] [CharZ
       (whiskerLeft _ (freeAbMap g)) freeAb.hom_ext
 
 -- Keeps definitional checks from unfolding the Ext groups.
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 seal CategoryTheory.Abelian.Ext in
 /-- The vanishing half of the Woods Hole argument. Let `u i : W ⟶ Y` be maps over `R` and `b i ∈ k`
 almost all zero. Assume that `Y` over `E` (`algPointsOf E R Y`, the functor of `E`-algebra points of
@@ -140,9 +144,9 @@ zero for the Hodge classes `x` of `Y` of degree at most `d`, where `λ_h` is the
 `λ_d`: total cohomology on pairs `(S, M)` of `Z[W](B_{S,M})` with coefficients `S[1/p]`. Let `L` be
 a linear form on `k → k` that reads off the coefficient of `t ^ h` on polynomial functions. Then for
 every class `z` of `Y × Y`, the sum over `i` of `b i` times `L` of `t ↦ φ (λ_d (Φ t i z))` is zero.
-Here `Φ t i z` is `z` pulled back along `(u i ∘ s_t, c)` (`New.Variety.scaledGraph`), with
+Here `Φ t i z` is `z` pulled back along `(u i ∘ s_t, c)` (`Existence.Variety.scaledGraph`), with
 `s_t : (a, m) ↦ (a, t m)` on the square-zero extension `B ⊕ M` of a `k`-algebra `B`. -/
-lemma New.Variety.sum_mul_hodgeTateMap_scaledGraph_eq_zero {p : ℕ} {A : Type*} {E k : Type}
+lemma Existence.Variety.sum_mul_hodgeTateMap_scaledGraph_eq_zero {p : ℕ} {A : Type*} {E k : Type}
     {d h : ℕ} {I : Type} [CommRing A] [Field E] [CharZero E] [Algebra A E] [Field k]
     [IsAlgClosed k] [EmbeddedInQpBar p k] [Algebra E k] {R : Subalgebra A E}
     {W Y : Over (Spec (CommRingCat.of R))} {u : I → (W ⟶ Y)} {b : I →₀ k}
@@ -207,16 +211,17 @@ lemma New.Variety.sum_mul_hodgeTateMap_scaledGraph_eq_zero {p : ℕ} {A : Type*}
       -univ_eq_attach, -LinearMap.smul_apply, -LinearMap.coe_smul, ← eval_X_pow (R := k),
       -eval_pow] using! fun hd ↦ congrArg M (h_wt hd)
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Half of the Atiyah–Bott formula. Let `Y` be proper and `W` projective over `R`, a subalgebra of
 `E`; let `R → E → k → ℚ̄_p` with `E`, `k` fields of characteristic 0 and `k` algebraically closed
 (`EmbeddedInQpBar p k`); let `Y` over `E` and `W` over `k` have atlases of dimension `d`
-(`New.Variety.HasAtlas`: finitely many charts with `d` étale coordinates). Let `u i : W ⟶ Y` be maps
+(`Existence.Variety.HasAtlas`: finitely many charts with `d` étale coordinates). Let `u i : W ⟶ Y` be maps
 and `b i ∈ k` almost all zero. Assume that `h > d`, or that `∑ b i • λ_h ((u i)^* x) = 0` for every
 Hodge class `x` of `Y` over `E` of degree `q ≤ d`, read over `k`, with `λ_h` the Hodge–Tate map
-`New.Variety.hodgeTateMap h`. Then `∑ b i [u i]` is `h`-null: for every `c : W ⟶ Y`, the local terms
-of weight `h` at the coincidences of `c` and the `u i` add up to zero (`New.Variety.IsNullFamily`).
+`Existence.Variety.hodgeTateMap h`. Then `∑ b i [u i]` is `h`-null: for every `c : W ⟶ Y`, the local terms
+of weight `h` at the coincidences of `c` and the `u i` add up to zero (`Existence.Variety.IsNullFamily`).
 -/
-lemma New.Variety.ellAdicCohom.woods_hole {p : ℕ} {A : Type*} {E k : Type} {d h : ℕ} {I : Type}
+lemma Existence.Variety.ellAdicCohom.woods_hole {p : ℕ} {A : Type*} {E k : Type} {d h : ℕ} {I : Type}
     [CommRing A] [Field E] [CharZero E] [Algebra A E] [Field k] [IsAlgClosed k]
     [EmbeddedInQpBar p k] [Algebra E k] {R : Subalgebra A E}
     {W Y : Over (Spec (CommRingCat.of R))} [IsProper Y.hom] {u : I → (W ⟶ Y)} {b : I →₀ k}

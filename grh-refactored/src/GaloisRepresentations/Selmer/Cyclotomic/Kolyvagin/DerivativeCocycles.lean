@@ -6,30 +6,30 @@ public import GaloisRepresentations.Selmer.Cyclotomic.Stickelberger
 /-!
 # Kolyvagin's derivative cocycles from Gauss sums, for one set of primes
 
-The main result, `New.OddPart.exists_isKolyvaginSystem`, constructs Kolyvagin's cocycles `κ S` with
-values in `O/lⁿ` from the Jacobi-type quotients `J` of `New.OddPart.exists_isJacobiFamily`. One
+The main result, `Selmer.OddPart.exists_isKolyvaginSystem`, constructs Kolyvagin's cocycles `κ S` with
+values in `O/lⁿ` from the Jacobi-type quotients `J` of `Selmer.OddPart.exists_isJacobiFamily`. One
 takes `lⁿ`-th roots `y` of `J`, forms the roots of unity `γ y / (g γ g⁻¹) y`, applies the derivative
 operators at the primes of `S` and sums against `aᵉ ψ(a)`. The local properties are read modulo a
 place, where roots of unity of order prime to it stay distinct.
 
-* `New.OddPart.IsKolyvaginSystem`: the properties of the cocycles `κ S`.
-* `New.OddPart.exists_isKolyvaginSystem`: a Kolyvagin system exists.
-* `New.OddPart.derivativeSum`: the derivative operators followed by the character sum.
+* `Selmer.OddPart.IsKolyvaginSystem`: the properties of the cocycles `κ S`.
+* `Selmer.OddPart.exists_isKolyvaginSystem`: a Kolyvagin system exists.
+* `Selmer.OddPart.derivativeSum`: the derivative operators followed by the character sum.
 
 Conventions: `Ω = ℚ̄` is an algebraic closure of `ℚ`, and its places are valuation subrings
 (`ClosurePlace`); `DiscreteUnits Ω` is `Ω^×` written additively, so `n • u` is `uⁿ`, and
-`galUnitsRep g` is the action of `g` on it; `New.QZ.ofZMod M a` is `a/M` in `ℚ/ℤ`;
+`galUnitsRep g` is the action of `g` on it; `NumberFields.QZ.ofZMod M a` is `a/M` in `ℚ/ℤ`;
 `QuotSpan (l ^ n : O)` is `O/lⁿ`; `floorDiff c x` is `⌊c ⟨x⟩⌋ - ⌊c ⟨-x⟩⌋`, where `⟨x⟩` is the
 representative of `x` in `[0, 1)`.
 
 Notions from other files:
-* `New.OddPart.principalUnits B`: the units of `Ω` congruent to `1` modulo the maximal ideal of `B`,
+* `Selmer.OddPart.principalUnits B`: the units of `Ω` congruent to `1` modulo the maximal ideal of `B`,
   as an additive subgroup of `DiscreteUnits Ω`.
-* `New.IsFrob B q σ`: `σ` stabilises `B`, and `σ x ≡ x ^ q` modulo the maximal ideal of `B` for
+* `NumberFields.IsFrob B q σ`: `σ` stabilises `B`, and `σ x ≡ x ^ q` modulo the maximal ideal of `B` for
   every `x` in `B`; for `q = 1` this says that `σ` lies in the inertia group of `B`.
-* `New.rootPowHom Ω m`: the map `ℤ/m → Ω^×`, `t ↦ ζᵗ`, for a fixed primitive `m`-th root of unity
+* `NumberFields.rootPowHom Ω m`: the map `ℤ/m → Ω^×`, `t ↦ ζᵗ`, for a fixed primitive `m`-th root of unity
   `ζ`; it is injective, and its image is the set of `m`-th roots of unity.
-* `New.cyclotomicPowDirichlet l e ψ`: the character `cycᵉ ψ` of `Gal(ℚ̄/ℚ)` with values in `Oˣ`,
+* `Selmer.cyclotomicPowDirichlet l e ψ`: the character `cycᵉ ψ` of `Gal(ℚ̄/ℚ)` with values in `Oˣ`,
   where `cyc` is the `l`-adic cyclotomic character.
 
 ## Relation to the literature
@@ -43,9 +43,15 @@ with a Tate twist: G. Banaszak, W. Gajda, Euler systems for higher K-theory of n
 Number Theory 58 (1996).
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
+namespace NumberFields.IsFrob
+end NumberFields.IsFrob
+
 @[expose] public section
 
-namespace New.OddPart
+namespace Selmer.OddPart
+open ClassField.OddPart NumberFields.OddPart
 
 open QZ Finset MulAut Function ZMod NeZero DiscreteUnits Cohomology Representation Multiplicative
   Selmer
@@ -67,10 +73,11 @@ private lemma mem_principalUnits_iff {x : DiscreteUnits Ω} :
 private lemma val_toMul_galUnitsRep : ((galUnitsRep g u).toMul : Ω) = g • (u.toMul : Ω) :=
   rfl
 
+open NumberFields.IsFrob in
 /-- Let `g` act as the `a`-th power modulo the maximal ideal of `B` (`IsFrob B a g`), and let
 the `m`-th power of `u` be a unit at `B`, where `m ≠ 0`. Then `g u / uᵃ` is a principal unit at
 `B`. -/
-lemma _root_.New.IsFrob.sub_nsmul_mem_principalUnits (hg : IsFrob B a g)
+lemma _root_.NumberFields.IsFrob.sub_nsmul_mem_principalUnits (hg : IsFrob B a g)
     (hu : B.valuation ((m • u).toMul : Ω) = 1) :
     galUnitsRep g u - a • u ∈ principalUnits B := by
   -- `u` is a unit at `B`, so `g u / u ^ a - 1` has the valuation of `g u - u ^ a`.
@@ -82,7 +89,7 @@ lemma _root_.New.IsFrob.sub_nsmul_mem_principalUnits (hg : IsFrob B a g)
   simpa [div_sub_one, h_unit] using h_cong
 
 /-- Roots of unity of order prime to the residue characteristic stay distinct modulo `B`. Let
-`μ = New.rootPowHom Ω m` be the fixed map `t ↦ ζᵗ` from `ℤ/m` to `Ω^×`. If `m` is a unit at `B`
+`μ = NumberFields.rootPowHom Ω m` be the fixed map `t ↦ ζᵗ` from `ℤ/m` to `Ω^×`. If `m` is a unit at `B`
 and `μ (a - b)` is a principal unit at `B`, then `a = b`. -/
 lemma eq_of_mem_principalUnits {a b : ZMod m} (hm : B m = 1)
     (h_mem : (rootPowHom Ω m).val (a - b) ∈ principalUnits B) :
@@ -392,7 +399,7 @@ end Derivative
 section CommutatorLog
 
 /-- The exponent `t` with `γ y / (g γ g⁻¹) y = ζᵗ`, for the fixed primitive `m`-th root of unity
-`ζ` of `New.rootPowHom`, when this quotient is an `m`-th root of unity (otherwise some value that
+`ζ` of `NumberFields.rootPowHom`, when this quotient is an `m`-th root of unity (otherwise some value that
 is of no use). -/
 noncomputable def commutatorLog (m : ℕ) [NeZero m] (γ : Gal(Ω/ℚ)) (y : DiscreteUnits Ω)
     (g : Gal(Ω/ℚ)) : ZMod m :=
@@ -621,7 +628,7 @@ structure IsKolyvaginSystem {V : Type} [AddCommGroup V] [Module O V] (χ : Gal(�
 ## The cocycles at one level
 
 In this section `y : ℚ/ℤ → Ω^×` is a family whose `lⁿ`-th powers `lⁿ • y` form a Jacobi family
-(`New.OddPart.IsJacobiFamily`) at a level `M` (for `x` killed by `M`: `σ J(x) = J(a x)` if `σ` acts
+(`Selmer.OddPart.IsJacobiFamily`) at a level `M` (for `x` killed by `M`: `σ J(x) = J(a x)` if `σ` acts
 on `μ_M` by `a`; `J x` is a unit at places prime to `p` and has order `floorDiff c x` at `B`), and
 `commutatorLog (l ^ n) γ (y x) g` is the exponent `t` with `γ y(x) / (g γ g⁻¹) y(x) = ζᵗ`, for the
 fixed primitive `lⁿ`-th root of unity `ζ`.
@@ -963,19 +970,19 @@ private lemma exists_mem_inertiaGroup_derivativeSum_insert_eq_of_isJacobiFamily
 end Cocycles
 
 /-- Kolyvagin's cocycles. Let `l` be a prime, `O` a `ℤ_l`-algebra, `ψ` a Dirichlet character mod
-`N ≠ 0` with values in `O`, and `Υ = cyc^(e+1) ψ` (`New.cyclotomicPowDirichlet`) the character of
+`N ≠ 0` with values in `O`, and `Υ = cyc^(e+1) ψ` (`Selmer.cyclotomicPowDirichlet`) the character of
 `Gal(ℚ̄/ℚ)` with `cyc` the `l`-adic cyclotomic character. Let `γ ∈ Gal(ℚ̄/ℚ)`, let `P` be a finite
 set of primes `≡ 1 mod c N lⁿ`, and let `B` be a place of `ℚ̄` above a prime `p ≡ 1 mod N lⁿ ∏ P`.
 Then there are maps `κ S` from `Gal(ℚ̄/ℚ)` to `O/lⁿ` (`QuotSpan (l ^ n : O)`), one for each finite
 set `S` of primes, with two properties.
-* They form a Kolyvagin system (`New.OddPart.IsKolyvaginSystem`). For `S ⊆ P`, `κ S` is a locally
+* They form a Kolyvagin system (`Selmer.OddPart.IsKolyvaginSystem`). For `S ⊆ P`, `κ S` is a locally
   constant `Υ`-cocycle, is unramified over `ℚ(ζ_N)` away from `l`, `p` and `S`, and vanishes at
   `γ`. For `q ∈ P ∖ S`, the value of `κ S` at a Frobenius at a place `A` above `q` is a value of
   `κ (S ∪ {q})` on the inertia group of `A`.
 * If `κ ∅` vanishes on the inertia group of `B`, then `Υ γ - 1` kills the twisted Stickelberger
   sum `∑ₐ m(a / N lⁿ) aᵉ ψ(a)` in `O/lⁿ`. Here `a` runs over the units mod `N lⁿ`, read as integers
   in `[0, N lⁿ)`; `ofZMod M a` is `a / M` in `ℚ/ℤ`; and `m(x) = ⌊c ⟨x⟩⌋ - ⌊c ⟨-x⟩⌋`
-  (`New.OddPart.floorDiff c x`), where `⟨x⟩` is the representative of `x` in `[0, 1)`. -/
+  (`Selmer.OddPart.floorDiff c x`), where `⟨x⟩` is the representative of `x` in `[0, 1)`. -/
 lemma exists_isKolyvaginSystem {O : Type} [CommRing O] {B : ClosurePlace} {N l n : ℕ} [NeZero N]
     [Fact l.Prime] [Algebra ℤ_[l] O] {ψ : DirichletCharacter O N} (e c : ℕ) (γ : Gal(Ω/ℚ))
     {P : Finset Nat.Primes} (hP_one : ∀ q ∈ P, (q : ℕ) ≡ 1 [MOD c * (N * l ^ n)])
@@ -1036,4 +1043,4 @@ lemma exists_isKolyvaginSystem {O : Type} [CommRing O] {B : ClosurePlace} {N l n
     cyclotomicPowDirichlet_sub_one_smul_sum_eq_zero_of_isJacobiFamily (hJ (N * l ^ n) hp_base) hpB
       hp_base⟩
 
-end New.OddPart
+end Selmer.OddPart

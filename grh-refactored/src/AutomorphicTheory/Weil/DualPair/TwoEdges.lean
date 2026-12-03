@@ -8,42 +8,42 @@ public import AutomorphicTheory.Weil.DualPair.Flip
 # Two edges V → V′ → V″ joined into one datum of the pair (V′, V⁻ ⊕ V″)
 
 This file joins data on two consecutive edges V → V′ → V″ into one datum of the pair
-(V′, V⁻ ⊕ V″), where V⁻ ⊕ V″ is `New.Seesaw.flipSum`. A datum on `Hom(V, V′)` is carried by the
+(V′, V⁻ ⊕ V″), where V⁻ ⊕ V″ is `Weil.Seesaw.flipSum`. A datum on `Hom(V, V′)` is carried by the
 adjoint to `Hom(V′, V⁻)` and multiplied with a datum on `Hom(V′, V″)`. The joining map is
-compatible with the theta functional `New.Space.θ`, with translations and with the Weil actions,
-which become `New.Seesaw.tripleWeil`. On the finite parts `New.Space.finitePart`, the spans of the
+compatible with the theta functional `UnitaryGroups.Space.θ`, with translations and with the Weil actions,
+which become `Weil.Seesaw.tripleWeil`. On the finite parts `UnitaryGroups.Space.finitePart`, the spans of the
 finite translates of the vacuum, it induces an injective map from the tensor product onto the
 finite part.
 
 ## Main definitions and results
 
-* `New.Seesaw.arrowProduct`: for two consecutive edges V → V′ → V″, the bounded bilinear map that
+* `Weil.Seesaw.arrowProduct`: for two consecutive edges V → V′ → V″, the bounded bilinear map that
   joins data on Hom(V, V′) and Hom(V′, V″) into one datum of the pair (V′, V⁻ ⊕ V″). It is
-  compatible with the theta functional up to a nonzero constant (`New.Seesaw.theta_arrowProduct`)
-  and with the Weil actions (`New.Seesaw.arrowProduct_twistedPairWeil`).
-* `New.Seesaw.homHeisenbergOp_arrowProduct`, `New.Seesaw.finHeisenbergOp_arrowProduct`: the
+  compatible with the theta functional up to a nonzero constant (`Weil.Seesaw.theta_arrowProduct`)
+  and with the Weil actions (`Weil.Seesaw.arrowProduct_twistedPairWeil`).
+* `Weil.Seesaw.homHeisenbergOp_arrowProduct`, `Weil.Seesaw.finHeisenbergOp_arrowProduct`: the
   joining map is compatible with translations.
-* `New.Seesaw.arrowTensor`: the induced map on the tensor product of the finite parts. It is
-  injective (`New.Seesaw.injective_arrowTensor`), with a left inverse
-  (`New.Seesaw.leftInverse_arrowTensor`), and its range is the finite part
-  (`New.Seesaw.range_arrowTensor`).
-* `New.Seesaw.theta_tripleWeil_rat_mul`: `θ` of `New.Seesaw.tripleWeil` is invariant under rational
+* `Weil.Seesaw.arrowTensor`: the induced map on the tensor product of the finite parts. It is
+  injective (`Weil.Seesaw.injective_arrowTensor`), with a left inverse
+  (`Weil.Seesaw.leftInverse_arrowTensor`), and its range is the finite part
+  (`Weil.Seesaw.range_arrowTensor`).
+* `Weil.Seesaw.theta_tripleWeil_rat_mul`: `θ` of `Weil.Seesaw.tripleWeil` is invariant under rational
   points in the first two groups.
 
 Notions from other files:
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄; its restriction to the norm-one ideles is
-  `New.WeilData.upsilonU1`.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+  `Weil.WeilData.upsilonU1`.
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.pairWeil`: The action ω_{a,b}(g, h) = χ_{a,b}(g, h) ω(x ↦ hxg⁻¹) on 𝒮(Hom(S, T)), where
-  χ_{a,b}(g, h) = a(det h) b(det g)⁻¹ is `New.pairChar`. The theta kernel `New.pairTheta` S T a b f
-  (g, h) is θ(ω_{a,b}(g, h) f), where θ is the theta functional `New.Space.θ`.
-* `New.Seesaw.flipSpace` (in `AutomorphicTheory.Weil.DualPair.Flip`): the opposite space V⁻ of V, with matrix −J
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `Weil.pairWeil`: The action ω_{a,b}(g, h) = χ_{a,b}(g, h) ω(x ↦ hxg⁻¹) on 𝒮(Hom(S, T)), where
+  χ_{a,b}(g, h) = a(det h) b(det g)⁻¹ is `Weil.pairChar`. The theta kernel `Weil.pairTheta` S T a b f
+  (g, h) is θ(ω_{a,b}(g, h) f), where θ is the theta functional `UnitaryGroups.Space.θ`.
+* `Weil.Seesaw.flipSpace` (in `AutomorphicTheory.Weil.DualPair.Flip`): the opposite space V⁻ of V, with matrix −J
   and the opposite signs.
 
 ## Relation to the literature
@@ -51,11 +51,13 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Seesaw
+namespace Weil.Seesaw
 
 open Prod Matrix TensorProduct Space WeilData Submodule Fintype LinearMap Weil
 
@@ -66,7 +68,7 @@ variable {E ι ι' ι'' : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [
   (t : (V.hom V').finitePart ⊗[ℂ] (V'.hom V'').finitePart)
 
 /-- For hermitian spaces V and V'', the orthogonal sum V⁻ ⊕ V'' of the opposite space
-V⁻ = `New.Seesaw.flipSpace V` and V''. -/
+V⁻ = `Weil.Seesaw.flipSpace V` and V''. -/
 abbrev flipSum (V : Space E ι ε) (V'' : Space E ι'' ε'') : Space E (ι ⊕ ι'') (-ε ⊕ᵥ ε'') :=
   (flipSpace V).sum V''
 
@@ -86,7 +88,7 @@ def tripleWeil (g : G E ε × G E ε' × G E ε'') :
       pairChar (upsilonU1 ^ card ι') (upsilonU1 ^ card ι) (g.2.1, g.1)) •
     (V'.hom (flipSum V V'')).ω (G.onHom (g.2.1, G.sum (g.1.neg, g.2.2)))
 
-/-- The linear map induced by `New.Seesaw.arrowProduct` from the tensor product of the finite parts
+/-- The linear map induced by `Weil.Seesaw.arrowProduct` from the tensor product of the finite parts
 𝒮_f of Hom(V,V') and Hom(V',V'') to the data on Hom(V', V⁻ ⊕ V''). -/
 def arrowTensor :
     (V.hom V').finitePart ⊗[ℂ] (V'.hom V'').finitePart →ₗ[ℂ] 𝒮 (V'.hom (flipSum V V'')) :=
@@ -98,7 +100,7 @@ normalised by the characters `rankTwist a` for the ranks of V and V'. -/
 abbrev liftWeilFin : Gf E ι × Gf E ι' →* Module.End ℂ ↥(V.hom V').finitePart :=
   pairWeilFinite V V' (rankTwist a ι) (rankTwist a ι')
 
-/-- `New.Seesaw.arrowProduct` applied: the product of the flip of f with f'. -/
+/-- `Weil.Seesaw.arrowProduct` applied: the product of the flip of f with f'. -/
 private lemma arrowProduct_apply :
     arrowProduct f f' =
       (V'.hom (flipSum V V'')).boxProd (homSigns_sum_target signs_comp_refl) (V₂ := V'.hom V'')
@@ -132,7 +134,7 @@ noncomputable def arrowProductPhase (V : Space E ι ε) (V' : Space E ι' ε') :
 
 variable (V V' V'') in
 /-- There is a constant `z ≠ 0` such that the theta functional of the joined datum
-`New.Seesaw.arrowProduct f f'` is `z` times the product of the theta functionals of `f` and `f'`. -/
+`Weil.Seesaw.arrowProduct f f'` is `z` times the product of the theta functionals of `f` and `f'`. -/
 lemma theta_arrowProduct :
     arrowProductPhase V V' ≠ 0 ∧ ∀ (f : 𝒮 (V.hom V')) (f' : 𝒮 (V'.hom V'')),
       (V'.hom (flipSum V V'')).θ (arrowProduct f f') =
@@ -200,7 +202,7 @@ lemma arrowProduct_vacElem :
   simp [arrowProduct]
 
 /-- Acting on `f` by `(g, g')` and on `f'` by `(g', g'')` and then joining is the same as joining
-and then acting by `New.Seesaw.tripleWeil` at `(g, g', g'')`. -/
+and then acting by `Weil.Seesaw.tripleWeil` at `(g, g', g'')`. -/
 lemma arrowProduct_twistedPairWeil (g' : G E ε') (g'' : G E ε'') :
     arrowProduct (twistedPairWeil (rankTwist a) (g, g') f)
         (twistedPairWeil (rankTwist b) (g', g'') f') =
@@ -223,7 +225,7 @@ private lemma eq_zero_of_forall_theta_rho_eq_zero {u : (V.hom V').finitePart}
   -- `θ (ϱ x f)` is the value `f x` (`theta_rho`), and data are determined by their values.
   Subtype.ext ((V.hom V').data_ext fun x ↦ by simpa [theta_rho] using h x)
 
-/-- The induced map `New.Seesaw.arrowTensor` on the tensor product of the finite parts is
+/-- The induced map `Weil.Seesaw.arrowTensor` on the tensor product of the finite parts is
 injective. -/
 lemma injective_arrowTensor :
     Function.Injective (arrowTensor (V := V) (V' := V') (V'' := V'')) := by
@@ -278,8 +280,8 @@ lemma range_arrowTensor : arrowTensor.range = (V'.hom (flipSum V V'')).finitePar
   let z₀ : (ι ⊕ ι'') × ι' → 𝔸f E := matrixToVec (flip y.curry ⊕ᵥ vecToMatrix x')
   exact (smul_mem_iff _ (by simp)).mp (subset_span ⟨z₀, rfl⟩)
 
-/-- `New.Seesaw.arrowTensor` intertwines the normalised Weil representations
-`New.Seesaw.liftWeilFin` of finite adelic points on the two factors with `New.Seesaw.tripleWeil`
+/-- `Weil.Seesaw.arrowTensor` intertwines the normalised Weil representations
+`Weil.Seesaw.liftWeilFin` of finite adelic points on the two factors with `Weil.Seesaw.tripleWeil`
 at the same points, for characters `a` and `b`. -/
 lemma arrowTensor_map_liftWeilFin (p : Gf E ι) (q : Gf E ι') (r : Gf E ι'') :
     arrowTensor (TensorProduct.map (liftWeilFin a (p, q)) (liftWeilFin b (q, r)) t) =
@@ -315,6 +317,6 @@ lemma theta_tripleWeil_rat_mul (f : 𝒮 (V'.hom (flipSum V V''))) :
       F (γ * g, δ * g', k) = F (g, g', k) :=
   fun _ hγ _ hδ g g' k ↦ theta_tripleWeil_mul_mul_eq_of_mem_Gamma a b f hγ hδ g g' k
 
-end New.Seesaw
+end Weil.Seesaw
 
 end

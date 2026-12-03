@@ -9,9 +9,11 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 The group of matrices preserving a complex form is sigma-compact.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 open Matrix U
 
@@ -20,4 +22,4 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 /-- The group U(J) of a matrix J is σ-compact. -/
 instance {J : Matrix n n ℂ} : SigmaCompactSpace (U J) := inferInstance
 
-end New
+end NumberFields

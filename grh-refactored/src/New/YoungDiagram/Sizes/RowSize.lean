@@ -13,6 +13,8 @@ The jet sizes of the rows sum to a main term from the long and short rows
 and a bound for the remaining boxes.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -24,7 +26,7 @@ section
 variable {P : Parameters} (D : Data P) (j : ℕ)
 
 /-- For each `i`, the `i`-th row length of the diagram with `D.columnCount τ u` columns of each
-height `u < n_{j+1}` (`New.diagramWeight`; `rankAt` gives the rank at `τ`) is row `i` of the diagram
+height `u < n_{j+1}` (`MatrixAlgebra.diagramWeight`; `rankAt` gives the rank at `τ`) is row `i` of the diagram
 `New.Data.liftDiagram` of lift `j + 1`. -/
 lemma cast_diagramWeight_columnCount (τ : D.Φ) (i : ℕ) :
     (diagramWeight (rankAt fun _ : D.Φ ↦ D.X (j + 1)) D.columnCount (τ, i) : ℤ) =

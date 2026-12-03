@@ -6,35 +6,37 @@ public import NumberTheory.ClassField.Global.ArtinReciprocity
 # Surjectivity of the Artin map, Hasse's norm theorem and norm groups of cyclic extensions
 
 Global class field theory for cyclic extensions of a number field `K`, deduced from the reciprocity
-law, the second inequality `New.second_inequality` and `New.albert_brauer_hasse_noether`.
+law, the second inequality `ClassField.second_inequality` and `ClassField.albert_brauer_hasse_noether`.
 
-* `New.artinMap_surjective`: the Artin map from the finite ideles onto `Γ^ab` is surjective.
-* `New.exists_isProGalois_ker_of_isCyclic`: a cyclic extension `L/K` is cut out by a character.
-* `New.hasse_norm`: Hasse's norm theorem, for totally positive elements.
-* `New.index_ker_abelianLift_comp_artinMap`, `New.abelianLift_artinMap_eq_one_iff`: if `χ` cuts out
+* `ClassField.artinMap_surjective`: the Artin map from the finite ideles onto `Γ^ab` is surjective.
+* `ClassField.exists_isProGalois_ker_of_isCyclic`: a cyclic extension `L/K` is cut out by a character.
+* `ClassField.hasse_norm`: Hasse's norm theorem, for totally positive elements.
+* `ClassField.index_ker_abelianLift_comp_artinMap`, `ClassField.abelianLift_artinMap_eq_one_iff`: if `χ` cuts out
   `L`, the kernel of `χ ∘ artinMap` has index `[L : K]` and consists of totally positive elements of
   `Kˣ` times norms from `L`.
 
 Notions from other files:
-* `New.Ω` is an algebraic closure of `ℚ`, and `New.EmbeddedNumberField K` is a number field `K`
-  with an embedding in `Ω`. `New.IsProGalois Γ K Ω` says that `Γ` is the profinite Galois group of
+* `NumberFields.Ω` is an algebraic closure of `ℚ`, and `NumberFields.EmbeddedNumberField K` is a number field `K`
+  with an embedding in `Ω`. `NumberFields.IsProGalois Γ K Ω` says that `Γ` is the profinite Galois group of
   `Ω/K`.
-* `New.artinMap Γ` is the global Artin map from the finite ideles `(𝔸f K)ˣ` of `K` to the
+* `ClassField.artinMap Γ` is the global Artin map from the finite ideles `(𝔸f K)ˣ` of `K` to the
   topological abelianisation `Γ^ab` of `Γ`, chosen so that a character takes at `artinMap Γ a` the
   product of its values at the local Artin symbols of the components of `a`.
-* A `χ : New.QZChar Γ` is a continuous character `Γ → ℚ/ℤ`; `New.QZChar.toHom χ` and
-  `New.QZChar.abelianLift χ` are its multiplicative forms on `Γ` and `Γ^ab`. "`χ` cuts out `L`" is
-  the instance `IsProGalois (ker χ) L Ω`, with `New.QZChar.ker`.
-* `New.IsTotallyPositive x`: every ring homomorphism `K → ℝ` sends `x` to a positive number.
+* A `χ : ClassField.QZChar Γ` is a continuous character `Γ → ℚ/ℤ`; `ClassField.QZChar.toHom χ` and
+  `ClassField.QZChar.abelianLift χ` are its multiplicative forms on `Γ` and `Γ^ab`. "`χ` cuts out `L`" is
+  the instance `IsProGalois (ker χ) L Ω`, with `ClassField.QZChar.ker`.
+* `NumberFields.IsTotallyPositive x`: every ring homomorphism `K → ℝ` sends `x` to a positive number.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.ClassField.Global.AlbertBrauerHasseNoether` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open Subgroup QZChar QuotientGroup Set Module Function IsScalarTower Algebra
 
@@ -263,4 +265,4 @@ lemma abelianLift_artinMap_eq_one_iff (a : (𝔸f K)ˣ) :
   rw [← hW_eq]
   simp [W, mem_sup, h_mem_P, eq_comm]
 
-end New
+end ClassField

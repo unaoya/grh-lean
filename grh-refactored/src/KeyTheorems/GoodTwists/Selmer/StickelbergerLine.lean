@@ -27,9 +27,9 @@ Notions from other files:
   primes `v, w ≠ P₀` of `J` one has `h_{P₀}(φ_v) = 1` and `h_w(φ_v) = 0`.
 * `GoodTwists.Selmer.groupRingEval`: the value of a function on `Gal(Ω/E)`, read on `Cl_Q` and extended
   linearly, at an element of the group ring of `Cl_Q`.
-* `New.ellVal`: the valuation `v` of `ℚ̄_p` with `v(p) = 1`, cut off at `0` from below;
-  `New.intQpBar` is its valuation ring.
-* `New.Selmer.gaussVal`: the Gauss valuation `v_ρ(g) = min_i (v(y_i) + ρ i)` of `g = ∑ y_i Y ^ i`.
+* `NumberFields.ellVal`: the valuation `v` of `ℚ̄_p` with `v(p) = 1`, cut off at `0` from below;
+  `NumberFields.intQpBar` is its valuation ring.
+* `NumberFields.Selmer.gaussVal`: the Gauss valuation `v_ρ(g) = min_i (v(y_i) + ρ i)` of `g = ∑ y_i Y ^ i`.
 
 ## Relation to the literature
 
@@ -37,15 +37,17 @@ Source: new. Stickelberger systems restricted to a line and the valuation bound 
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Finset Filter Polynomial
 

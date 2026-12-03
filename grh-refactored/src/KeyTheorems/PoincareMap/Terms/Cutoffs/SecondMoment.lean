@@ -13,9 +13,11 @@ unipotent covolume. The link moment also separates the terms by their links.
 Source: new. Second moments of the amplitude blocks of the Poincaré map, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -27,7 +29,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 section
 

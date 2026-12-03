@@ -15,22 +15,22 @@ It also defines the canonical multiplier and the normalised translations.
 
 ## Main definitions and results
 
-* `New.IsAppellHumbert.finrank_sq_eq_relIndex`: for Appell–Humbert data with positive `E`,
+* `ThetaFunction.IsAppellHumbert.finrank_sq_eq_relIndex`: for Appell–Humbert data with positive `E`,
   `(dim thetaSpace)² = [dual : L]`, the dimension is positive, and the twisted translations by the
   dual lattice span all endomorphisms of the space of theta functions; so the space is irreducible
-  (`New.IsAppellHumbert.thetaSpace_le_of_thetaShift_mem`, `New.IsAppellHumbert.schur_lemma`).
-* `New.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero`: for Appell–Humbert data with
+  (`ThetaFunction.IsAppellHumbert.thetaSpace_le_of_thetaShift_mem`, `ThetaFunction.IsAppellHumbert.schur_lemma`).
+* `ThetaFunction.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero`: for Appell–Humbert data with
   positive `E` and `n ≥ 2` the theta functions of type `(n B, χ ^ n)` have no common zero.
-* `New.ThetaTori.canonicalMultiplier`, `New.ThetaTori.normalizedShift`: a canonical multiplier
+* `ThetaFunction.ThetaTori.canonicalMultiplier`, `ThetaFunction.ThetaTori.normalizedShift`: a canonical multiplier
   `exp (πi E(b x, x))` for a linear map `b`, and the twisted translations divided by it, which, for
   Appell–Humbert data and `b` with `E (b u) w = E u w - E u (b w)`, obey a Heisenberg law
-  (`New.IsAppellHumbert.normalizedShift_normalizedShift`).
+  (`ThetaFunction.IsAppellHumbert.normalizedShift_normalizedShift`).
 
 Notions from other files:
-* `New.RealComplexForm.thetaSpace`: the entire `f` with
+* `MatrixAlgebra.RealComplexForm.thetaSpace`: the entire `f` with
   `f (z + l) = χ l * exp (B l z + B l l / 2) * f z` for `l ∈ L`.
-* `New.RealComplexForm.thetaShift`: translation by `a` twisted by `exp (-(B a z + B a a / 2))`.
-* `New.RealComplexForm.dualLattice`: the `v` in `V` with `E(v, l)` an integer for all `l` in `L`.
+* `MatrixAlgebra.RealComplexForm.thetaShift`: translation by `a` twisted by `exp (-(B a z + B a a / 2))`.
+* `MatrixAlgebra.RealComplexForm.dualLattice`: the `v` in `V` with `E(v, l)` an integer for all `l` in `L`.
 
 ## Relation to the literature
 
@@ -45,11 +45,13 @@ Abelian Varieties, 3.2.7, 4.1.5, 6.4; survey of proofs in D. Bump, A. Pekker, Pr
 See also `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert`.
 -/
 
+open Analysis MatrixAlgebra NumberFields ThetaFunction Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaFunction
 
 open FourierTransform Complex Module MeasureTheory QuotientAddGroup Fintype Quotient
   LinearMap.BilinForm Submodule Finset ComplexConjugate IsZLattice
@@ -474,7 +476,7 @@ lemma IsAppellHumbert.finrank_thetaSpace_pos : 0 < finrank ℂ (B.thetaSpace χ)
   exact finrank_pos_iff_exists_ne_zero.mpr ⟨⟨f, hf⟩, by simpa using hf_ne⟩
 
 /-- For Appell–Humbert data with positive Riemann form, the twisted translations
-`New.IsAppellHumbert.thetaShiftEnd` by representatives of the dual lattice modulo `L` are linearly
+`ThetaFunction.IsAppellHumbert.thetaShiftEnd` by representatives of the dual lattice modulo `L` are linearly
 independent endomorphisms of the space of theta functions. -/
 lemma IsAppellHumbert.linearIndependent_thetaShiftEnd_out :
     LinearIndependent ℂ fun q : B.dualLattice ⧸ (L.submoduleOf B.dualLattice).toAddSubgroup ↦
@@ -604,7 +606,7 @@ lemma IsAppellHumbert.thetaSpace_le_of_thetaShift_mem (hf : f ∈ B.thetaSpace �
 
 /-- Schur's lemma: for Appell–Humbert data (L, B, χ) with positive Riemann form, a linear
 endomorphism of the theta functions of type (B, χ) that commutes with the twisted
-translations `New.RealComplexForm.thetaShift` by the dual lattice is a scalar. -/
+translations `MatrixAlgebra.RealComplexForm.thetaShift` by the dual lattice is a scalar. -/
 lemma IsAppellHumbert.schur_lemma {Q : End ℂ (B.thetaSpace χ)}
     (h_comm : ∀ a : B.dualLattice, Commute (hB.thetaShiftEnd a) Q) :
     ∃ c : ℂ, Q = c • 1 := by
@@ -623,19 +625,19 @@ lemma IsAppellHumbert.exists_nsmul_mem_of_mem_dualLattice :
     fun a ha ↦ L.toAddSubgroup.nsmul_relIndex_mem ha⟩
   simpa [← hB.finrank_thetaSpace_sq] using hB.finrank_thetaSpace_pos.ne'
 
-end New
+end ThetaFunction
 
 /-!
 ## Multiples of a positive type have no base point
 
 Throughout, `L` is a full lattice in a finite-dimensional complex space `V`, and `(B, χ)` are
-Appell–Humbert data for `L` (`New.IsAppellHumbert`) whose Riemann form is positive
-(`New.IsPosRiemann`).
+Appell–Humbert data for `L` (`ThetaFunction.IsAppellHumbert`) whose Riemann form is positive
+(`ThetaFunction.IsPosRiemann`).
 -/
 
 section BasePointFree
 
-open New ThetaTori thetaSpace Complex
+open ThetaTori thetaSpace Complex
 
 variable {V : Type} [FinComplexSpace V]
   {L : Submodule ℤ V} [IsFullRankLattice L]
@@ -643,7 +645,7 @@ variable {V : Type} [FinComplexSpace V]
 
 /-- Let f and g be entire functions on a finite-dimensional complex space with f·g = 0. If f is not
 identically zero, then g is identically zero. -/
-lemma New.ThetaTori.eq_zero_of_differentiable_of_mul_eq_zero {f g : V → ℂ} (hf : Differentiable ℂ f)
+lemma ThetaFunction.ThetaTori.eq_zero_of_differentiable_of_mul_eq_zero {f g : V → ℂ} (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (h : f * g = 0) (hf_ne : f ≠ 0) :
     g = 0 := by
   -- `g` vanishes near a point where `f` does not, hence everywhere by the identity theorem.
@@ -656,7 +658,7 @@ lemma New.ThetaTori.eq_zero_of_differentiable_of_mul_eq_zero {f g : V → ℂ} (
 
 /-- For Appell–Humbert data (B, χ) with positive Riemann form and n ≥ 2, the theta functions of
 type (nB, χⁿ) have no common zero. -/
-lemma New.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero (hB : IsAppellHumbert B χ)
+lemma ThetaFunction.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero (hB : IsAppellHumbert B χ)
     [IsPosRiemann B] (z : V) (n : ℕ) (hn : n > 1) : ∃ f ∈ (n • B).thetaSpace (χ ^ n), f z ≠ 0 := by
   -- Take a nonzero theta function `f` of type `(B, χ)` and write the degree as `m + 1`, `m ≥ 1`.
   -- For any `a`, the product of the translates of `f ^ m` by `a` and of `f` by `-m a` has type
@@ -694,18 +696,18 @@ end BasePointFree
 /-!
 ## The canonical multiplier and normalised translations
 
-* `New.ThetaTori.canonicalMultiplier`: for a linear map `b`, the multiplier `exp (π i E(b x, x))`,
-  defined on all of `V`. By `New.ThetaTori.isAppellHumbert_canonicalMultiplier` it satisfies the
-  Appell–Humbert conditions `New.IsAppellHumbert` if b + b* = 1 (adjoint for `E`), the real part of
+* `ThetaFunction.ThetaTori.canonicalMultiplier`: for a linear map `b`, the multiplier `exp (π i E(b x, x))`,
+  defined on all of `V`. By `ThetaFunction.ThetaTori.isAppellHumbert_canonicalMultiplier` it satisfies the
+  Appell–Humbert conditions `ThetaFunction.IsAppellHumbert` if b + b* = 1 (adjoint for `E`), the real part of
   `B` is symmetric and `E(b L, L)` is integral.
-* `New.ThetaTori.normalizedShift`: the twisted translation `New.RealComplexForm.thetaShift B x`
+* `ThetaFunction.ThetaTori.normalizedShift`: the twisted translation `MatrixAlgebra.RealComplexForm.thetaShift B x`
   divided by this multiplier. The theta functions are the entire functions fixed by it along `L`
-  (`New.ThetaTori.mem_thetaSpace_iff_normalizedShift`). If b + b* = 1 and `B` admits some
+  (`ThetaFunction.ThetaTori.mem_thetaSpace_iff_normalizedShift`). If b + b* = 1 and `B` admits some
   Appell–Humbert multiplier, it obeys the Heisenberg law
-  `New.IsAppellHumbert.normalizedShift_normalizedShift`.
+  `ThetaFunction.IsAppellHumbert.normalizedShift_normalizedShift`.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open Complex Finset ThetaTori
 
@@ -789,6 +791,6 @@ lemma IsAppellHumbert.normalizedShift_normalizedShift
   simp only [normalizedShift, LinearMap.smul_apply, map_smul, h.thetaShift_thetaShift x y,
     smul_smul, h_mult]
 
-end New
+end ThetaFunction
 
 end

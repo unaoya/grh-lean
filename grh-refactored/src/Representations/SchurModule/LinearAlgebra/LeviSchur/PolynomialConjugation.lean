@@ -9,9 +9,11 @@ public import Foundations.LinearAlgebra.General.Groups.BesselGroups
 Conjugating by the Levi subgroup gives the conditions on an invariant linear form.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New.Average
+namespace SchurModule.Average
 
 open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset Nat Fintype
 
@@ -19,7 +21,7 @@ open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset N
 
 /-- Conjugation of the generic matrix: the `O`-algebra map that substitutes `ι(a⁻¹) * X * ι(a)` for
 `X`, so `X (i, j) ↦ ∑ s t, ι (a⁻¹ i s) * ι (a t j) • X (s, t)`. It is written as the linear
-substitution `New.linSubst` by the Kronecker product of `ι(a⁻¹)ᵀ` and `ι(a)`, whose entry at
+substitution `FormalSeries.linSubst` by the Kronecker product of `ι(a⁻¹)ᵀ` and `ι(a)`, whose entry at
 `((s, t), (i, j))` is that coefficient. -/
 noncomputable def conjSubst {k : ℕ} {W O : Type} [CommRing W] [CommRing O] (ι : W →+* O)
     (a : GL (Fin k) W) :
@@ -139,6 +141,6 @@ structure IsAverage {k : ℕ} {W O : Type} [CommRing W] [CommRing O] (τ : Fin k
       t < weight (fun v : Fin k × Fin k ↦ ρ v.1) α → (conjSubst ι a ψ).coeff α ∈ J) →
     I ψ - evalAtOne c ψ ∈ J
 
-end New.Average
+end SchurModule.Average
 
 end

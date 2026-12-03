@@ -29,13 +29,15 @@ Part of a known result: Comparison of simple trace formulas for unitary groups t
 real places. See `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TraceComparison`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open MeasureTheory Matrix Polynomial Filter Topology
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 /-- A monic polynomial that is neither irreducible nor a proper power is a product of two coprime
 polynomials of positive degree. -/
@@ -56,7 +58,9 @@ lemma exists_isCoprime_mul_of_not_irreducible {F : Type} [Field F] {R : F[X]} (h
   · exact h_red (by simpa using hQ_irred)
   · exact h_pow Q i hi_gt (mul_one _)
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
   (V : Space E n s) {B : ℕ} {k : GInf E s → ℂ}
@@ -257,8 +261,9 @@ theorem geometricSide_singleton_eq_zero (hB : 13 * Fintype.card n ^ 3 ≤ B)
     (mt (isUnit_map f).1 hA) (mt (isUnit_map f).1 hC) _ (V.geometricSide_translate hB hk _)
     h_fibre h_cusp)
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
 
-end New
+end AutomorphicForm
 
 end

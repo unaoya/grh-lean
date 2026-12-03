@@ -4,6 +4,8 @@ public import New.Setting.Sizes.Field
 
 /-! # Bounds for the weights of the lift tower -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

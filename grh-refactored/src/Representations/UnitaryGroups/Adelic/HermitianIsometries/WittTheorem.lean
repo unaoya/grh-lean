@@ -12,39 +12,39 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.ProfiniteRing
 # Witt's theorem over fields and over Ô; quasi-reflections, Eichler maps, frames
 
 `J` is a hermitian matrix over a commutative ring with involution, with form
-`h(u, v) = star u ⬝ᵥ J *ᵥ v`, and `New.U J` is the group of invertible `g` with `gᴴ * J * g = J`.
+`h(u, v) = star u ⬝ᵥ J *ᵥ v`, and `MatrixAlgebra.U J` is the group of invertible `g` with `gᴴ * J * g = J`.
 For invertible such `J`, Witt's theorem says that left invertible matrices with equal Gram matrices
-differ by an element of `New.U J`. It is proved over a field with nontrivial involution using
+differ by an element of `MatrixAlgebra.U J`. It is proved over a field with nontrivial involution using
 quasi-reflections. Let `E` be a CM field that contains a primitive root of unity of order 5040
-(`New.HasPrimitiveRoot5040 E`). Over its integral finite adeles `New.Ô E`, invertible hermitian
+(`NumberFields.HasPrimitiveRoot5040 E`). Over its integral finite adeles `NumberFields.Ô E`, invertible hermitian
 matrices have orthonormal bases, units fixed by conjugation are norms, and Witt's theorem is proved
 for the standard hermitian form and primitive matrices, with an integral unitary matrix. For the
 split form `T.splitGram` with `ϱ` hyperbolic planes and middle block `T`, the file then studies the
 frame `f = (e₁, …, e_ϱ, z)` (`𝔰.besselFrame`, whose last entry `𝔰.besselFrame 𝔰.top` is `z`) and the
-action of the unipotent group `New.Shape.Form.besselU` on it.
+action of the unipotent group `MatrixAlgebra.Shape.Form.besselU` on it.
 
 ## Main definitions and results
 
-* `New.quasiReflection`: the quasi-reflection along `v`, for a unit `σ` with `σ + star σ = h(v, v)`.
-* `New.witt_of_quasiReflection_mem`: left invertible `X`, `Y` with the same Gram matrix satisfy
-  `g * X = Y` for some `g` in any subgroup of `New.U J` that contains all quasi-reflections.
-* `New.witt`: the same with `g` in `New.U J`.
-* `New.exists_orthonormal_Ô`: a hermitian matrix invertible over `Ô` is `Ô`-congruent to `1`.
-* `New.witt_Ô`: Witt's theorem for primitive `n × k` matrices over `Ô`.
-* `New.exists_unitary_eq_eichlerMap`: for hermitian `J`, the Eichler map
-  `v ↦ v + h(u, v) x - h(x, v) (u + ς x)` (`New.eichlerMap`) is an isometry if `x` is isotropic, `u`
+* `UnitaryGroups.quasiReflection`: the quasi-reflection along `v`, for a unit `σ` with `σ + star σ = h(v, v)`.
+* `UnitaryGroups.witt_of_quasiReflection_mem`: left invertible `X`, `Y` with the same Gram matrix satisfy
+  `g * X = Y` for some `g` in any subgroup of `MatrixAlgebra.U J` that contains all quasi-reflections.
+* `UnitaryGroups.witt`: the same with `g` in `MatrixAlgebra.U J`.
+* `UnitaryGroups.exists_orthonormal_Ô`: a hermitian matrix invertible over `Ô` is `Ô`-congruent to `1`.
+* `UnitaryGroups.witt_Ô`: Witt's theorem for primitive `n × k` matrices over `Ô`.
+* `UnitaryGroups.exists_unitary_eq_eichlerMap`: for hermitian `J`, the Eichler map
+  `v ↦ v + h(u, v) x - h(x, v) (u + ς x)` (`UnitaryGroups.eichlerMap`) is an isometry if `x` is isotropic, `u`
   is orthogonal to `x` and `ς + star ς = h(u, u)`.
 
 Notions from other files:
-* `New.Shape`: the data `𝔰` of a number `ϱ` of hyperbolic planes and a finite index set `κ`. A
+* `MatrixAlgebra.Shape`: the data `𝔰` of a number `ϱ` of hyperbolic planes and a finite index set `κ`. A
   `T : 𝔰.Form A` is a square matrix indexed by `κ` and one more index `z`.
-* `New.Shape.Form.splitGram`: the Gram matrix of ϱ hyperbolic planes and a middle space with Gram
+* `MatrixAlgebra.Shape.Form.splitGram`: the Gram matrix of ϱ hyperbolic planes and a middle space with Gram
   matrix T: identity blocks pair the first and last ϱ indices, T is the middle block, all else is
   zero. Its unitary group is `T.G`.
-* `New.Shape.Form.frameGram`: the (ϱ+1) × (ϱ+1) matrix of the products h(f_j, γ f_l) of the frame f
-  with its image under γ, where h is the form `New.Shape.Form.splitGram T`.
-* `New.frameMatrix`: the submatrix of γ on the rows and columns of the frame.
-* `New.intGL`: for a subring O of R, the subgroup GL_n(O) of GL_n(R): matrices with entries in O
+* `MatrixAlgebra.Shape.Form.frameGram`: the (ϱ+1) × (ϱ+1) matrix of the products h(f_j, γ f_l) of the frame f
+  with its image under γ, where h is the form `MatrixAlgebra.Shape.Form.splitGram T`.
+* `MatrixAlgebra.frameMatrix`: the submatrix of γ on the rows and columns of the frame.
+* `MatrixAlgebra.intGL`: for a subring O of R, the subgroup GL_n(O) of GL_n(R): matrices with entries in O
   whose inverse has entries in O.
 
 ## Relation to the literature
@@ -56,8 +56,17 @@ Known; see `Lib.Adelic.Witt.IwasawaDecomposition`, `KeyTheorems.PoincareMap.Disc
 /-!
 ## Left invertible and primitive matrices, quasi-reflections
 
-* `New.IsPrimitiveMatrix`: a matrix and some left inverse of it have entries in a subring.
+* `MatrixAlgebra.IsPrimitiveMatrix`: a matrix and some left inverse of it have entries in a subring.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace MatrixAlgebra.HasLeftInv
+end MatrixAlgebra.HasLeftInv
+namespace MatrixAlgebra.IsPrimitiveMatrix
+end MatrixAlgebra.IsPrimitiveMatrix
+namespace UnitaryGroups.Filling
+end UnitaryGroups.Filling
 
 @[expose] public section
 
@@ -65,7 +74,7 @@ section QuasiReflection
 
 open Matrix IsLocalRing
 
-namespace New
+namespace UnitaryGroups
 
 variable {R n k : Type*} [DecidableEq k] [CommRing R] [Fintype n] [DecidableEq n]
   (O : Subring R) (X : Matrix n k R) [StarRing R] {J : Matrix n n R}
@@ -102,11 +111,11 @@ lemma quasiReflection_mulVec (hJ : Jᴴ = J) (hJ' : IsUnit J) (v : n → R) (σ 
     quasiReflection hJ hJ' v σ hσ *ᵥ x = x - ((↑σ⁻¹ : R) * star v ⬝ᵥ J *ᵥ x) • v := by
   simp [quasiReflection, sub_mulVec, smul_mulVec, vecMulVec_mulVec, dotProduct_mulVec, smul_smul]
 
-end New
+end UnitaryGroups
 
 end QuasiReflection
 
-namespace New
+namespace UnitaryGroups
 
 /-!
 ## Witt's theorem over a field with involution
@@ -125,19 +134,22 @@ open Matrix Finset
 variable {R n k : Type _} [Field R] [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k]
 variable {X Y : Matrix n k R}
 
+open MatrixAlgebra.HasLeftInv in
 omit [DecidableEq n] in
-lemma HasLeftInv.injective_mulVec (hX : HasLeftInv X) : X.mulVec.Injective :=
+lemma _root_.MatrixAlgebra.HasLeftInv.injective_mulVec (hX : HasLeftInv X) : X.mulVec.Injective :=
   let ⟨L, (hL : L * X = 1)⟩ := hX
   Function.LeftInverse.injective (g := L.mulVec) fun x ↦ by simp [hL]
 
+open MatrixAlgebra.HasLeftInv in
 /-- A matrix `X` over a field whose map `x ↦ X *ᵥ x` has trivial kernel has a left inverse. -/
-lemma HasLeftInv.of_ker_le_bot (h_ker : X.mulVecLin.ker ≤ ⊥) : HasLeftInv X := by
+lemma _root_.MatrixAlgebra.HasLeftInv.of_ker_le_bot (h_ker : X.mulVecLin.ker ≤ ⊥) : HasLeftInv X := by
   obtain ⟨g, hg⟩ := X.toLin'.exists_leftInverse_of_injective (le_bot_iff.1 h_ker)
   refine ⟨g.toMatrix', toLin'.injective ?_⟩
   rw [toLin'_mul, toLin'_toMatrix', hg, toLin'_one]
 
+open MatrixAlgebra.HasLeftInv in
 /-- A nonzero vector over a field, read as a matrix with one column, has a left inverse. -/
-lemma HasLeftInv.of_ne_zero {x : n → R} (h_ne : x ≠ 0) : HasLeftInv (replicateCol Unit x) := by
+lemma _root_.MatrixAlgebra.HasLeftInv.of_ne_zero {x : n → R} (h_ne : x ≠ 0) : HasLeftInv (replicateCol Unit x) := by
   obtain ⟨i, hi⟩ : ∃ i : n, x i ≠ 0 := Function.ne_iff.1 h_ne
   exact ⟨single () i (x i)⁻¹, by aesop⟩
 
@@ -156,11 +168,13 @@ lemma dualColumnRow_spec {L : Matrix k n R} (hL : L * X = 1) {A : Matrix n n R}
   change (L * X) j i = _
   rw [hL, one_apply]
 
+open MatrixAlgebra.Filling in
 /-- Write a supplied coordinate basis of a subspace as the columns of a matrix. -/
 noncomputable def Filling.columnBasisMatrix (L : Submodule R (n → R)) {d : ℕ}
     (e : (Fin d → R) ≃ₗ[R] L) : Matrix n (Fin d) R :=
   (L.subtype ∘ₗ e.toLinearMap).toMatrix'
 
+open MatrixAlgebra.Filling in
 /-- The matrix has a left inverse and its column space is the original subspace. -/
 lemma Filling.columnBasisMatrix_spec (L : Submodule R (n → R)) {d : ℕ}
     (e : (Fin d → R) ≃ₗ[R] L) :
@@ -172,11 +186,13 @@ lemma Filling.columnBasisMatrix_spec (L : Submodule R (n → R)) {d : ℕ}
   have h_range : f.range = L := by simp [f]
   exact ⟨.of_ker_le_bot (by rw [h_lin, h_ker]), by rw [colSpan, h_lin, h_range]⟩
 
+open MatrixAlgebra.Filling in
 /-- Express a supplied projection onto the subspace in the coordinates of its column basis. -/
 noncomputable def Filling.columnBasisLeftInverse (L : Submodule R (n → R)) {d : ℕ}
     (e : (Fin d → R) ≃ₗ[R] L) (P : (n → R) →ₗ[R] L) : Matrix (Fin d) n R :=
   (e.symm.toLinearMap ∘ₗ P).toMatrix'
 
+open MatrixAlgebra.Filling in
 /-- A projection fixing the subspace gives the left inverse in the chosen basis. -/
 lemma Filling.columnBasisLeftInverse_spec (L : Submodule R (n → R)) {d : ℕ}
     (e : (Fin d → R) ≃ₗ[R] L) (P : (n → R) →ₗ[R] L) (hP : P.comp L.subtype = LinearMap.id) :
@@ -185,6 +201,7 @@ lemma Filling.columnBasisLeftInverse_spec (L : Submodule R (n → R)) {d : ℕ}
     ← LinearMap.comp_assoc, LinearMap.comp_assoc L.subtype P e.symm.toLinearMap, hP]
   simp
 
+open MatrixAlgebra.Filling in
 /-- A subspace `L` of `n → R` has a basis written as the columns of an `n × d` matrix `x`, where `d`
 is the dimension of `L`: `x` has a left inverse and its column space is `L`.
 For a supplied basis, `Filling.columnBasisMatrix` and `Filling.columnBasisMatrix_spec` give a
@@ -196,8 +213,9 @@ lemma Filling.exists_hasLeftInv_colSpan_eq (L : Submodule R (n → R)) :
 
 variable [StarRing R] {J : Matrix n n R}
 
+open MatrixAlgebra.HasLeftInv in
 omit [DecidableEq n] in
-lemma HasLeftInv.of_isUnit_gram (h_gram : IsUnit (Xᴴ * J * X)) : HasLeftInv X :=
+lemma _root_.MatrixAlgebra.HasLeftInv.of_isUnit_gram (h_gram : IsUnit (Xᴴ * J * X)) : HasLeftInv X :=
   ⟨h_gram.unit⁻¹.val * (Xᴴ * J), by rw [Matrix.mul_assoc, h_gram.val_inv_mul]⟩
 
 /-- A trace lift using an element moved by the involution. -/
@@ -475,19 +493,19 @@ lemma witt (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R} (hJ : Jᴴ =
 
 end Witt
 
-end New
+end UnitaryGroups
 
 /-!
 ## Orthonormal bases and norms over Ô
 
 Two consequences of `E` containing a primitive root of unity of order `7! = 5040`
-(`New.HasPrimitiveRoot5040`), for the ring `New.Ô` of integral finite adeles of a CM field `E`. This
+(`NumberFields.HasPrimitiveRoot5040`), for the ring `NumberFields.Ô` of integral finite adeles of a CM field `E`. This
 hypothesis is stronger than `E/E⁺` being unramified at the finite places. It is used through an
 element `z` of `Ô E` with `z - star z` a unit (`New.exists_isUnit_sub_star_Ô`), which gives
-orthonormal frames over the profinite ring `Ô E` (`New.exists_fixed_frame_correction`).
+orthonormal frames over the profinite ring `Ô E` (`NumberFields.exists_fixed_frame_correction`).
 
-* `New.exists_orthonormal_Ô`: a hermitian matrix invertible over `Ô` is `Ô`-congruent to `1`.
-* `New.exists_unit_star_mul_self_eq`: a conjugation-invariant unit of `Ô` is a norm `star x * x`;
+* `UnitaryGroups.exists_orthonormal_Ô`: a hermitian matrix invertible over `Ô` is `Ô`-congruent to `1`.
+* `UnitaryGroups.exists_unit_star_mul_self_eq`: a conjugation-invariant unit of `Ô` is a norm `star x * x`;
   this is the case of `1 × 1` matrices.
 -/
 
@@ -495,7 +513,7 @@ section OrthonormalFrame
 
 open Matrix NumberField
 
-namespace New
+namespace UnitaryGroups
 
 variable {E n : Type*} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
 
@@ -530,24 +548,24 @@ lemma exists_orthonormal_frame_Ô [HasPrimitiveRoot5040 E] {b : Matrix n n (Ô E
     isTameAtLevel_one rfl hz (by simp) hb_unit hb_herm rfl
   exact ⟨orthonormalFrameOfCorrection b W, W, rfl, h_frame⟩
 
-end New
+end UnitaryGroups
 
 end OrthonormalFrame
 
 section OrthonormalAdelic
 
-open Matrix NumberField New
+open Matrix NumberField
 
 variable {E : Type _} {n : Type _} [Field E] [NumberField E] [Fintype n]
 variable [IsCMField E] [HasPrimitiveRoot5040 E]
 
 /-- Package the supplied orthonormal frame as an integral linear automorphism. -/
-def New.orthonormalFrameGL {A : Type*} [CommRing A] [StarRing A] [DecidableEq n]
+def UnitaryGroups.orthonormalFrameGL {A : Type*} [CommRing A] [StarRing A] [DecidableEq n]
     (B : GL n A) (g : Matrix n n A) (hg : gᴴ * B.val * g = 1) : GL n A :=
   ⟨g, gᴴ * B.val, mul_eq_one_symm hg, hg⟩
 
 /-- The supplied orthonormal frame remains orthonormal over the finite adeles. -/
-lemma New.orthonormalFrameGL_spec {A : Type*} [CommRing A] [StarRing A] [DecidableEq n]
+lemma UnitaryGroups.orthonormalFrameGL_spec {A : Type*} [CommRing A] [StarRing A] [DecidableEq n]
     (O : Subring A) [StarRing O] (h_star : ∀ x : O, O.subtype (star x) = star (O.subtype x))
     (B : GL n O) (g : Matrix n n O) (hg : gᴴ * B.val * g = 1) :
     let G := GeneralLinearGroup.map O.subtype (orthonormalFrameGL B g hg)
@@ -564,7 +582,7 @@ of integral finite adeles. A hermitian matrix `b` with entries in the finite ade
 An adelic variant, over all finite places at once, of the local fact that unimodular hermitian
 lattices in the unramified case have orthonormal bases (Kirschmer).
 For a supplied orthonormal frame, `orthonormalFrameGL` gives its integral invertible matrix. -/
-lemma New.exists_orthonormal_Ô [DecidableEq n] {b : Matrix n n (𝔸f E)}
+lemma UnitaryGroups.exists_orthonormal_Ô [DecidableEq n] {b : Matrix n n (𝔸f E)}
     (hb : IsUnimodular (Ô E) b) : ∃ k ∈ intGL n (Ô E), k.valᴴ * b * k.val = 1 := by
   -- `b` comes from an invertible hermitian matrix `B` over the ring `Ô E`, where
   -- `exists_orthonormal_frame_Ô` gives an orthonormal frame.
@@ -575,12 +593,12 @@ lemma New.exists_orthonormal_Ô [DecidableEq n] {b : Matrix n n (𝔸f E)}
   exact ⟨_, orthonormalFrameGL_spec (Ô E) (by simp) B g hg⟩
 
 /-- Recover the norm unit by inverting the supplied normalizing scalar. -/
-def New.normUnitOfNormalizer {A : Type*} [CommRing A] [StarRing A]
+def UnitaryGroups.normUnitOfNormalizer {A : Type*} [CommRing A] [StarRing A]
     (u c : A) (hc : star c * u * c = 1) : Aˣ :=
   .mkOfMulEqOne (star c * u) c hc
 
 /-- The recovered unit has the prescribed norm. -/
-lemma New.normUnitOfNormalizer_spec {A : Type*} [CommRing A] [StarRing A]
+lemma UnitaryGroups.normUnitOfNormalizer_spec {A : Type*} [CommRing A] [StarRing A]
     (u c : A) (hc : star c * u * c = 1) (hu : star u = u) :
     star (↑(normUnitOfNormalizer u c hc) : A) * ↑(normUnitOfNormalizer u c hc) = u := by
   change star (star c * u) * (star c * u) = u
@@ -594,7 +612,7 @@ conjugation-invariant finite adele `u` of `E` that is a local unit at every fini
 Units are norms in unramified extensions of local fields (cf. Jacobowitz, Kirschmer). This is the
 quadratic case of conjugation on `E`, at all finite places at once, split places included.
 A scalar normalizing the form gives a norm unit by `normUnitOfNormalizer`. -/
-lemma New.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
+lemma UnitaryGroups.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
     (hu_val : ∀ w : IsDedekindDomain.HeightOneSpectrum (𝓞 E), Valued.v (u w) = 1) :
     ∃ x : (Ô E)ˣ, star (x : 𝔸f E) * x = u := by
   -- The case of `1 × 1` matrices of `exists_orthonormal_frame_Ô`: some `c` has
@@ -613,20 +631,20 @@ end OrthonormalAdelic
 /-!
 ## Witt's theorem over Ô
 
-Witt's theorem for the standard hermitian form over the integral finite adeles `New.Ô E` of a CM
+Witt's theorem for the standard hermitian form over the integral finite adeles `NumberFields.Ô E` of a CM
 field `E`: primitive matrices with the same Gram matrix differ by an integral unitary matrix.
 
-* `New.isPrimitiveMatrix_iff`: a square matrix is primitive over `O` iff it lies in `New.intGL n O`.
+* `MatrixAlgebra.isPrimitiveMatrix_iff`: a square matrix is primitive over `O` iff it lies in `MatrixAlgebra.intGL n O`.
 
 The proof finds an invertible `a` with `a * X = Y` and `aᴴ * Y = X`. It then makes `a` unitary with
-an orthonormal frame of `aᴴ * a` (`New.exists_orthonormal_frame_Ô`).
+an orthonormal frame of `aᴴ * a` (`UnitaryGroups.exists_orthonormal_frame_Ô`).
 -/
 
 section WittAdelic
 
 open Matrix NumberField
 
-namespace New
+namespace UnitaryGroups
 
 variable {E n k : Type*} [Field E] [NumberField E] [IsCMField E]
 variable [Fintype n] [DecidableEq n]
@@ -648,10 +666,11 @@ lemma integralMatrixOf_leftInverse {R : Type*} [CommRing R] {O : Subring R}
   rw [Matrix.map_mul, Matrix.map_one _ (map_zero _) (map_one _)]
   exact hLX
 
+open MatrixAlgebra.IsPrimitiveMatrix in
 omit [DecidableEq n] [Fintype k] in
 /-- A matrix that is primitive over the subring `O` (it and some left inverse have entries in `O`)
 comes from a left invertible matrix over the ring `O`. -/
-lemma IsPrimitiveMatrix.exists_map_subtype_eq {R : Type*} [CommRing R] {O : Subring R}
+lemma _root_.MatrixAlgebra.IsPrimitiveMatrix.exists_map_subtype_eq {R : Type*} [CommRing R] {O : Subring R}
     {X : Matrix n k R} (h : IsPrimitiveMatrix O X) :
     ∃ Y : Matrix n k O, HasLeftInv Y ∧ Y.map O.subtype = X := by
   obtain ⟨hX, L, hL, hLX⟩ := h
@@ -831,21 +850,21 @@ lemma witt_Ô_of_orthonormal [HasPrimitiveRoot5040 E] {X Y : Matrix n k (𝔸f E
     ⟨h_int, Zᴴ, fun i j ↦ star_mem_Ô (h_int j i), h_gram⟩
   exact witt_Ô (h_prim hX_int hX_gram) (h_prim hY_int hY_gram) (hX_gram.trans hY_gram.symm)
 
-end New
+end UnitaryGroups
 
 end WittAdelic
 
 /-!
 ## The unipotent Bessel group acting on the frame
 
-The basis indices `New.Shape.BesselIndex` are `e₁, …, e_ϱ`, then the middle indices (those of `κ`
+The basis indices `MatrixAlgebra.Shape.BesselIndex` are `e₁, …, e_ϱ`, then the middle indices (those of `κ`
 and `z`), then `e*₁, …, e*_ϱ`.
 
-* `New.eq_one_of_mem_besselU_of_fix`: an element of `New.Shape.Form.besselU` that fixes ϱ vectors
+* `UnitaryGroups.eq_one_of_mem_besselU_of_fix`: an element of `MatrixAlgebra.Shape.Form.besselU` that fixes ϱ vectors
   whose coordinates at `e*₁, …, e*_ϱ` form the identity matrix is trivial.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 section FrameAction
 
@@ -863,7 +882,7 @@ lemma besselFrame_castSucc (a : Fin 𝔰.ϱ) : 𝔰.besselFrame (castSucc a) = i
 lemma besselFrame_top : 𝔰.besselFrame 𝔰.top = 𝔰.z := by simp [besselFrame]
 
 /-- The vector in position `a` of the frame (e₁, …, e_ϱ, z) has level `a`, where `level` is the
-grading of the basis indices for which `New.Shape.Form.besselU` is block unitriangular. -/
+grading of the basis indices for which `MatrixAlgebra.Shape.Form.besselU` is block unitriangular. -/
 lemma level_besselFrame (a : Fin (𝔰.ϱ + 1)) : level (𝔰.besselFrame a) = a := by
   induction a using lastCases <;> simp [level]
 
@@ -879,7 +898,7 @@ lemma le_level_inr (i : 𝔰.MiddleIndex ⊕ Fin 𝔰.ϱ) : 𝔰.ϱ ≤ level (i
     change 𝔰.ϱ ≤ 2 * 𝔰.ϱ - a
     omega
 
-/-- An element `x` of the block unitriangular group `New.Shape.Form.besselU` acts on the frame
+/-- An element `x` of the block unitriangular group `MatrixAlgebra.Shape.Form.besselU` acts on the frame
 (e₁, …, e_ϱ, z) by an upper unitriangular matrix: `frameMatrix x`, the submatrix of `x` on the
 frame, agrees with the identity on and below the diagonal. -/
 lemma frameMatrix_unitriangular (hx : x ∈ T.besselU) (a b : Fin (𝔰.ϱ + 1)) (hba : b ≤ a) :
@@ -957,7 +976,7 @@ lemma eq_one_of_mem_besselU_of_fix (hx' : x' ∈ T.besselU) {B : Matrix 𝔰.Bes
   ext (a | i) j
   exacts [h_inl a j, h_inr i j]
 
-/-- An element `x'` of the block unitriangular group `New.Shape.Form.besselU` maps the frame
+/-- An element `x'` of the block unitriangular group `MatrixAlgebra.Shape.Form.besselU` maps the frame
 (e₁, …, e_ϱ, z) into its span. So the frame columns of `M * x'` are those of `M` times
 `frameMatrix x'`, the submatrix of `x'` on the frame. The rows of `M` are indexed by an arbitrary
 type `m`, and `e : n → m` selects any family of them. -/
@@ -971,7 +990,7 @@ lemma submatrix_mul_besselFrame {m n : Type*} (hx' : x' ∈ T.besselU)
     simp [sum_univ_castSucc, apply_inr_of_mem_besselU hx', Matrix.mul_apply, frameMatrix]
 
 /-- The submatrix on the frame (e₁, …, e_ϱ, z) is multiplicative when the right factor lies in the
-block unitriangular group `New.Shape.Form.besselU`. -/
+block unitriangular group `MatrixAlgebra.Shape.Form.besselU`. -/
 lemma frameMatrix_mul (hx' : x' ∈ T.besselU) :
     frameMatrix (x * x') = frameMatrix x * frameMatrix x' := by
   simpa [frameMatrix] using
@@ -996,22 +1015,22 @@ lemma frameGram_inv_mul_mul (hx' : x' ∈ T.besselU) (hx : x ∈ T.besselU) :
 
 end FrameAction
 
-end New
+end UnitaryGroups
 
 /-!
 ## Eichler isometries and leading minors of the frame matrix
 
-Eichler maps in the unitary group `New.U J`, and the matrix `Z(γ) = T.frameGram γ` of the products
+Eichler maps in the unitary group `MatrixAlgebra.U J`, and the matrix `Z(γ) = T.frameGram γ` of the products
 of the frame with its image under `γ`.
 
-* `New.Filling.frameGram_inv`: `Z(γ⁻¹) = Z(γ)ᴴ` when the split form is hermitian and invertible.
+* `UnitaryGroups.Filling.frameGram_inv`: `Z(γ⁻¹) = Z(γ)ᴴ` when the split form is hermitian and invertible.
 -/
 
 section EichlerMaps
 
 open Matrix Fintype Fin
 
-namespace New
+namespace UnitaryGroups
 
 variable {A : Type*} [CommRing A] [StarRing A]
 variable {n : Type*} [Fintype n] [DecidableEq n]
@@ -1028,8 +1047,8 @@ lemma eichlerMap_mulVec {J : Matrix n n A} {x u : n → A} {ς : A} (v : n → A
   simp [eichlerMap, sub_mulVec, add_mulVec, vecMulVec_mulVec, dotProduct_mulVec]
 
 /-- Let `J` be hermitian, with form h(v, w) = vᴴ J w. Suppose `x` is isotropic for h, `u` is
-orthogonal to `x`, and `ς + star ς = h(u, u)`. Then the Eichler map `New.eichlerMap J x u ς` is the
-matrix of an element of the unitary group `New.U J`. -/
+orthogonal to `x`, and `ς + star ς = h(u, u)`. Then the Eichler map `UnitaryGroups.eichlerMap J x u ς` is the
+matrix of an element of the unitary group `MatrixAlgebra.U J`. -/
 lemma exists_unitary_eq_eichlerMap {J : Matrix n n A} {x u : n → A} {ς : A} (hJ : Jᴴ = J)
     (hxx : star x ⬝ᵥ J *ᵥ x = 0) (hux : star u ⬝ᵥ J *ᵥ x = 0)
     (hς : ς + star ς = star u ⬝ᵥ J *ᵥ u) :
@@ -1059,6 +1078,7 @@ lemma exists_unitary_eq_eichlerMap {J : Matrix n n A} {x u : n → A} {ς : A} (
 
 variable {𝔰 : Shape} {T : 𝔰.Form A} {γ : T.G}
 
+open MatrixAlgebra.Filling in
 /-- The matrix `T.frameGram γ` is `fᴴ J (γ f)`, where `J = T.splitGram` and `frameImage γ` consists
 of the columns of `γ` at the frame indices, so that `f = frameImage 1` is the frame itself. -/
 lemma Filling.frameGram_eq_frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) :
@@ -1067,6 +1087,7 @@ lemma Filling.frameGram_eq_frameImage (γ : Matrix 𝔰.BesselIndex 𝔰.BesselI
   ext i j
   simp [frameGram, Matrix.mul_apply, Matrix.one_apply]
 
+open MatrixAlgebra.Filling in
 /-- If the split form `T.splitGram` is hermitian and invertible, then `Z(γ⁻¹) = Z(γ)ᴴ` for unitary
 `γ`, where `Z(γ) = T.frameGram γ` is the matrix of the products `h(f_j, γ f_l)`. -/
 @[simp]
@@ -1089,6 +1110,6 @@ lemma exists_mulVec_eq_single_det {m : ℕ} (Z : Matrix (Fin (m + 1)) (Fin (m + 
   · change Z.adjugate (last m) (last m) = (Z.submatrix castSucc castSucc).det
     simp [adjugate_fin_succ_eq_det_submatrix]
 
-end New
+end UnitaryGroups
 
 end EichlerMaps

@@ -11,6 +11,11 @@ unramified Rallis series, multiplied by the real Petersson factor, the weight di
 the target level index and the mass of the finite block datum.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 open Exchange
@@ -19,7 +24,7 @@ open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix Finset Fintype SiegelWeil Rows Space LevelPlaces AutChar NumberField Module Gf
 
@@ -28,9 +33,10 @@ section
 variable {E r n : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r] [Fintype n]
   [WeilData E] {s : r → ℤˣ}
 
+open UnitaryGroups.Space in
 /-- The coefficient of the Rallis series against `x` is the sum of the vacuum coefficients
 times the pairings of `x` with the corresponding right translates of `y`. -/
-lemma Space.hasSum_cosetTerm_of_eq_rallisSeries (V : Space E r s) {e : GInf E s → ℂ}
+lemma _root_.UnitaryGroups.Space.hasSum_cosetTerm_of_eq_rallisSeries (V : Space E r s) {e : GInf E s → ℂ}
     {J : Subgroup (Gf E r)} (b : AutChar E) (A : Set (FinPlace E))
     (h_rank : 2 * card r < card n) (x : V.levelFormSubmodule e J 1)
     {y z : V.levelFormSubmodule e J 1}
@@ -43,8 +49,9 @@ lemma Space.hasSum_cosetTerm_of_eq_rallisSeries (V : Space E r s) {e : GInf E s 
   simp only [mul_one] at h_series
   rwa [h_inner]
 
+open UnitaryGroups.Space in
 /-- The Rallis series as an endomorphism of the forms of type `e` fixed by `J`. -/
-def Space.rallisOperatorAtLevel (V : Space E r s) (e : GInf E s → ℂ)
+def _root_.UnitaryGroups.Space.rallisOperatorAtLevel (V : Space E r s) (e : GInf E s → ℂ)
     (J : Subgroup (Gf E r)) (b : AutChar E) (A : Set (FinPlace E))
     (h_rank : 2 * card r < card n) (hb : IsUnramifiedOn b r A)
     (h_ge : stdLevel E r ⊓ supportedOn r A ≤ J) (h_le : J ≤ localLevel r A) :
@@ -68,8 +75,9 @@ def Space.rallisOperatorAtLevel (V : Space E r s) (e : GInf E s → ℂ)
       exact (h_sum x (a • y)).unique
         (((h_sum x y).mul_left a).congr_fun fun γ ↦ (term x γ).map_smul a y) }
 
+open UnitaryGroups.Space in
 /-- The function underlying the Rallis operator is the Rallis series of the underlying form. -/
-lemma Space.coe_rallisOperatorAtLevel_apply (V : Space E r s) (e : GInf E s → ℂ)
+lemma _root_.UnitaryGroups.Space.coe_rallisOperatorAtLevel_apply (V : Space E r s) (e : GInf E s → ℂ)
     (J : Subgroup (Gf E r)) (b : AutChar E) (A : Set (FinPlace E))
     (h_rank : 2 * card r < card n) (hb : IsUnramifiedOn b r A)
     (h_ge : stdLevel E r ⊓ supportedOn r A ≤ J) (h_le : J ≤ localLevel r A)
@@ -160,6 +168,6 @@ theorem adjoint_thetaLiftAtPrincipalLevel_comp_eq {l : InfinitePlace E → r →
 
 end DescentPair
 
-end New
+end ThetaLift
 
 end

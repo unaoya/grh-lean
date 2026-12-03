@@ -13,7 +13,7 @@ open Finset Real
 open scoped BigOperators
 
 /-- A finite sum of the logarithms weighted by `2⁻ˡ` is bounded by 2. -/
-lemma New.Selmer.sum_half_pow_mul_log_le (T : Finset ℕ) :
+lemma ClassField.Selmer.sum_half_pow_mul_log_le (T : Finset ℕ) :
     ∑ l ∈ T, (1 / 2 : ℝ) ^ l * log l ≤ 2 :=
   calc ∑ l ∈ T, (1 / 2 : ℝ) ^ l * log l ≤ ∑ l ∈ T, l * (1 / 2 : ℝ) ^ l :=
       sum_le_sum fun l _ ↦ by grw [log_le_self l.cast_nonneg, mul_comm]
@@ -22,7 +22,7 @@ lemma New.Selmer.sum_half_pow_mul_log_le (T : Finset ℕ) :
     _ = 2 := by norm_num
 
 /-- Bounds for two logarithmic sums combine with nonnegative coefficients. -/
-lemma New.Selmer.sum_mul_log_le_of_weighted_add (T : Finset ℕ) {f g : ℕ → ℝ}
+lemma ClassField.Selmer.sum_mul_log_le_of_weighted_add (T : Finset ℕ) {f g : ℕ → ℝ}
     {a b c d : ℝ} (ha : ∑ p ∈ T, f p * log p ≤ a) (hb : ∑ p ∈ T, g p * log p ≤ b)
     (hc : 0 ≤ c) (hd : 0 ≤ d) :
     ∑ p ∈ T, (c * f p + d * g p) * log p ≤ c * a + d * b := by

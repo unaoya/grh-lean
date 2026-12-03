@@ -28,14 +28,14 @@ subgroups.
 * `FiniteGL.Hall.skew_mul`: for cuspidal `c` and `d ≠ 0`, `FiniteGL.Hall.skew d c` is a derivation. It follows
   from Mackey's formula `FiniteGL.Hall.blockAverage_mul` and the degree-zero case
   `FiniteGL.Hall.rankInner_mul_of_isCuspidal`.
-* `FiniteGL.classInner_evalGL_prod`: the inner product `New.classInner` of a product with a class
-  function `Y` is a mean over the group `New.parabolic b` of matrices that are block upper
-  triangular for the levels `b : n → ι`; `New.blockHom b a` is the diagonal block of level `a`.
+* `FiniteGL.classInner_evalGL_prod`: the inner product `MatrixAlgebra.classInner` of a product with a class
+  function `Y` is a mean over the group `MatrixAlgebra.parabolic b` of matrices that are block upper
+  triangular for the levels `b : n → ι`; `MatrixAlgebra.blockHom b a` is the diagonal block of level `a`.
 
 Notions from other files:
-* `New.finMean`: the average of a complex function `f` on a finite set `G`: the sum of its values
+* `MatrixAlgebra.finMean`: the average of a complex function `f` on a finite set `G`: the sum of its values
   divided by the cardinality of `G`.
-* `New.classInner f h`: the average over a finite group of `conj (f g) * h g`.
+* `MatrixAlgebra.classInner f h`: the average over a finite group of `conj (f g) * h g`.
 
 ## Relation to the literature
 
@@ -45,9 +45,15 @@ the sources are listed in `Representations.FiniteGL.Green.TauFunctions`.
 Known; see `Representations.FiniteGL.Green.TauFunctions` and `Representations.FiniteGL.Green.CuspidalFunctions` for sources.
 -/
 
+open MatrixAlgebra
+
+namespace FiniteGL.Hall
+end FiniteGL.Hall
+namespace FiniteGL.StableSubspace
+end FiniteGL.StableSubspace
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

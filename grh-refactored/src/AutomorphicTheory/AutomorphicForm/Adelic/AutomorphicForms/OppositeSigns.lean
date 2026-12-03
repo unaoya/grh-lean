@@ -9,9 +9,14 @@ If `G.neg` carries the rational points of `W` to those of `S`, the pullback `F �
 preserves the type of a form and satisfies `∫ F ∂S.quotMeasure = ∫ (F ∘ G.neg) ∂W.quotMeasure`.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 open Matrix MeasureTheory G
 
@@ -53,4 +58,6 @@ lemma isForm_neg_iff_and_integral_neg (W : Space E n s) (S : Space E n (-s))
   obtain rfl : μ' = haarU (signMatrix (-s)) := Measure.map_id.symm.trans (h_haar (by simp)).map_eq
   exact ⟨fun _ _ ↦ Iff.rfl, fun _ ↦ rfl⟩
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm

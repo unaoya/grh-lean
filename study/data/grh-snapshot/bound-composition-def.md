@@ -8,7 +8,7 @@
 |---|---|---:|
 | `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6166 |
 | `Data.targetIndexNorm_projectedPoincare_le` | 上界 | 6384 |
-| `exists_few_translates_finrank_map_ge` | 上界 | 36 |
+| `MatrixAlgebra.exists_few_translates_finrank_map_ge` | 上界 | 36 |
 | `Data.integral_forms_long_of_targetIndexNorm_le` | 下界 | 21400 |
 
 上界の合併 7511、下界の合併 21400、上界だけ 761、下界だけ 14650、共通 6750。

@@ -10,9 +10,9 @@ public import Representations.UnitaryGroups.ClassField.Local.AdelesAtPlaces
 /-!
 # Terms of theta kernels at rational matrices and basic laws of theta integrals
 
-This file studies the theta kernel `New.pairTheta S T α β f` of a pair of hermitian spaces (S, T)
-and the theta integral `New.Exchange.thetaIntegral S T α β f`, which is its integral over `[U(T)]`.
-When S is split along an isotropic subspace (`New.Space.Splitting`), the terms of the kernel at
+This file studies the theta kernel `Weil.pairTheta S T α β f` of a pair of hermitian spaces (S, T)
+and the theta integral `Weil.Exchange.thetaIntegral S T α β f`, which is its integral over `[U(T)]`.
+When S is split along an isotropic subspace (`UnitaryGroups.Space.Splitting`), the terms of the kernel at
 rational matrices are invariant under (x, h) ↦ (γ x, γ h) for rational γ in U(T). Some results
 concern data with real part a Fock vector `v`, finite part `y ↦ φ (π y)` at the places `A` (where
 `π` reads the components at `A`), and the vacuum elsewhere. For such data the file describes how the
@@ -20,27 +20,27 @@ two unitary groups act.
 
 ## Main definitions and results
 
-* `New.Space.Splitting.exists_tsum_thetaTerm_le`: the terms are absolutely summable, with moderate
+* `UnitaryGroups.Space.Splitting.exists_tsum_thetaTerm_le`: the terms are absolutely summable, with moderate
   growth in h.
-* `New.Space.Splitting.exists_tsum_thetaTerm_schrodingerOp_le`: under a support condition on Ψ the
+* `UnitaryGroups.Space.Splitting.exists_tsum_thetaTerm_schrodingerOp_le`: under a support condition on Ψ the
   sum of their absolute values is bounded in h.
-* `New.Space.Splitting.hasIntegrableTerms_integrated_schrodingerOp`: so this sum is integrable over
-  the adelic quotient of U(T) (`New.Space.Splitting.HasIntegrableTerms`).
-* `New.Exchange.ReadsAt.pairWeil_localDatum_of_mem_stdLevel`, `New.Exchange.thetaIntegral_pairWeil`:
+* `UnitaryGroups.Space.Splitting.hasIntegrableTerms_integrated_schrodingerOp`: so this sum is integrable over
+  the adelic quotient of U(T) (`UnitaryGroups.Space.Splitting.HasIntegrableTerms`).
+* `Weil.Exchange.ReadsAt.pairWeil_localDatum_of_mem_stdLevel`, `Weil.Exchange.thetaIntegral_pairWeil`:
   how the two unitary groups act.
-* `New.Exchange.IsTargetBounded`: a growth bound on the kernel, under which the integral is linear
-  in the datum (`New.Exchange.exists_linear_thetaIntegral`) and automorphic
-  (`New.Exchange.IsTargetBounded.isAutFunction_thetaIntegral`).
-* `New.Exchange.ReadsAt.isTargetBounded`: the bound holds when `F ≠ 0`, `v` has all moments finite
+* `Weil.Exchange.IsTargetBounded`: a growth bound on the kernel, under which the integral is linear
+  in the datum (`Weil.Exchange.exists_linear_thetaIntegral`) and automorphic
+  (`Weil.Exchange.IsTargetBounded.isAutFunction_thetaIntegral`).
+* `Weil.Exchange.ReadsAt.isTargetBounded`: the bound holds when `F ≠ 0`, `v` has all moments finite
   and `φ` is locally constant of compact support and vanishes off the right invertible matrices.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.pairWeil`: The action ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) on 𝒮(Hom(S, T)).
-* `New.Space.integrated`, `New.Space.schrodingerOp`: The operators f ↦ v ⊗ f for a Fock vector v and
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `Weil.pairWeil`: The action ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) on 𝒮(Hom(S, T)).
+* `UnitaryGroups.Space.integrated`, `UnitaryGroups.Space.schrodingerOp`: The operators f ↦ v ⊗ f for a Fock vector v and
   f ↦ Ψ ⊗ f for a function Ψ on finite adelic vectors.
 
 ## Relation to the literature
@@ -51,16 +51,25 @@ Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 /-!
 ## Terms of the theta kernel at rational matrices
 
-Let S be split along an isotropic subspace (`New.Space.Splitting`, with frames k, l and complement
-i). For a rational matrix x, `New.Space.Splitting.thetaTerm` is the term θ((ω(g, h) f)[x]) of the
-theta kernel of the pair (S, T), where the slice f ↦ f[x] is `New.Space.Splitting.homSlice`.
+Let S be split along an isotropic subspace (`UnitaryGroups.Space.Splitting`, with frames k, l and complement
+i). For a rational matrix x, `UnitaryGroups.Space.Splitting.thetaTerm` is the term θ((ω(g, h) f)[x]) of the
+theta kernel of the pair (S, T), where the slice f ↦ f[x] is `UnitaryGroups.Space.Splitting.homSlice`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
 
 @[expose] public section
 
 open Exchange
 
-namespace New.Space.Splitting
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+namespace Splitting
 
 open Complex Matrix ENNReal ContinuousLinearMap
 
@@ -81,7 +90,7 @@ argument; without it y = 1. -/
 abbrev HasIntegrableTerms (y : G E s' → ℂ := fun _ : G E s' ↦ 1) : Prop :=
   ∫⁻ h : G E s', ∑' x : Matrix n' p E, ‖D.thetaTerm T a b f g x h * y h‖ₑ ∂T.quotMeasure < ⊤
 
-/-- For a rational point γ of U(T), the term `New.Space.Splitting.thetaTerm` is unchanged when (x,
+/-- For a rational point γ of U(T), the term `UnitaryGroups.Space.Splitting.thetaTerm` is unchanged when (x,
 h) is replaced by (γ x, γ h). -/
 lemma thetaTerm_ratEmbed_mul :
     D.thetaTerm T a b f g ((γ : Matrix n' n' E) * x) (T.ratEmbed γ * h) =
@@ -100,7 +109,7 @@ lemma thetaTerm_ratEmbed_mul :
 open scoped Matrix.Norms.L2Operator in
 /-- For fixed g there are C and B such that every point h of U(T) has a rational translate γ h with
 ‖ω(g, γ h)‖ ≤ C ht(h)^B. -/
-lemma _root_.New.exists_mem_norm_pairWeil_le_mul_height_pow (S : Space E n s) (T : Space E n' s')
+lemma _root_.Weil.exists_mem_norm_pairWeil_le_mul_height_pow (S : Space E n s) (T : Space E n' s')
     (a b : AutChar E) (g : G E s) :
     ∃ (C : ℝ) (B : ℕ), 0 ≤ C ∧ ∀ h : G E s', ∃ γ ∈ T.Γ,
       ‖pairWeil S T a b (g, γ * h)‖ ≤ C * T.height h ^ B := by
@@ -196,7 +205,7 @@ omit [WeilData E] in
 /-- A multiple of a rational matrix `c` by a nonzero integer has its columns in
 `(S.move g).latticeBall Z` for some Z: their coordinates at the point of S moved by g are integral
 at the finite places and of norm ≤ Z at the infinite places. -/
-lemma _root_.New.Space.exists_smul_col_mem_latticeBall {q : Type} [Fintype q] (c : Matrix n q E) :
+lemma _root_.UnitaryGroups.Space.exists_smul_col_mem_latticeBall {q : Type} [Fintype q] (c : Matrix n q E) :
     ∃ (d : ℕ) (Z : ℝ), d ≠ 0 ∧ ∀ j : q, ((d : E) • c).col j ∈ (S.move g).latticeBall Z := by
   let x (i : n × q) := (S.coordMatrix g c i.1 i.2).2
   let d := minimumCommonDenominator x
@@ -215,7 +224,7 @@ omit [WeilData E] in
 to the columns of `c` at `g` is right invertible after a ring map `φ`, then the pairing (finite part
 of `T.coordMatrix k x`)ᴴ · y · (finite part of `S.coordMatrix g (d • c)`) is nonzero for every
 nonzero natural `d`. -/
-lemma _root_.New.Space.coordMatrix_mul_natCast_smul_ne_zero {q : Type} [Fintype q] [DecidableEq q]
+lemma _root_.UnitaryGroups.Space.coordMatrix_mul_natCast_smul_ne_zero {q : Type} [Fintype q] [DecidableEq q]
     {R : Type*} [CommRing R] [Nontrivial R] (φ : 𝔸f E →+* R) {x : Matrix n' Unit E} (hx : x ≠ 0)
     (k : G E s') {g : G E s} {c : Matrix n q E} {d : ℕ} (hd : d ≠ 0) {y : n' × n → 𝔸f E}
     (hy : HasLeftInv ((vecToMatrix y * (S.coordMatrix g c).map Prod.snd).map φ)ᵀ) :
@@ -335,17 +344,21 @@ lemma hasIntegrableTerms_integrated_schrodingerOp {P : Set (FinPlace E)} (hP : S
   exact IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal _
     ⟨C, fun k ↦ by simpa only [mul_one] using h_le k⟩
 
-end New.Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 /-!
 ## The theta integral: group actions, linearity and automorphy
 
-`New.Exchange.IsSchwartzVector v` says that all moments of the Fock vector `v` are finite.
-`New.schwartzBruhat U` is the space of locally constant functions with compact support that vanish
+`Weil.Exchange.IsSchwartzVector v` says that all moments of the Fock vector `v` are finite.
+`NumberFields.schwartzBruhat U` is the space of locally constant functions with compact support that vanish
 outside `U`.
 -/
 
-namespace New.Exchange
+namespace Weil.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 open Matrix MeasureTheory Space CompactlyCoherentSpace
 
@@ -369,7 +382,7 @@ lemma map_evalPlaces_eq_atPlaces {P : Finset (FinPlace E)} (g : Gf E n) :
 /-- The components at `P` of the conjugate transpose of `g` are those of `g⁻¹`. -/
 lemma transpose_map_star_eq_atPlaces_inv {P : Finset (FinPlace E)} (g : Gf E n) :
     (g.val.val.map ((evalPlaces P).comp (starRingEnd (𝔸f E))))ᵀ = (atPlaces P g⁻¹).val := by
-  have h_inv : g⁻¹.val.val = g.val.valᴴ := New.U.inv_val_eq_conjTranspose g
+  have h_inv : g⁻¹.val.val = g.val.valᴴ := MatrixAlgebra.U.inv_val_eq_conjTranspose g
   rw [← map_evalPlaces_eq_atPlaces, h_inv]
   rfl
 
@@ -430,7 +443,7 @@ lemma thetaIntegralOfExtension_spec (α β : AutChar E) {I : (G E s' → ℂ) �
     .of_bound (by fun_prop) _ (.of_forall (h_bound α β g))
   exact hI _ h_int
 
-/-- On the data that satisfy `New.Exchange.IsTargetBounded` the theta integral agrees with a linear
+/-- On the data that satisfy `Weil.Exchange.IsTargetBounded` the theta integral agrees with a linear
 map. -/
 lemma exists_linear_thetaIntegral (α β : AutChar E) :
     ∃ Λ : 𝒮 (S.hom T) →ₗ[ℂ] G E s → ℂ, ∀ {f : 𝒮 (S.hom T)}, IsTargetBounded S T f →
@@ -484,7 +497,7 @@ lemma thetaIntegral_pairWeil (p : G E s × G E s') (g : G E s) :
 
 /-! ### Automorphy, and data that satisfy the growth bound -/
 
-/-- Under `New.Exchange.IsTargetBounded` the theta integral is continuous and left invariant under
+/-- Under `Weil.Exchange.IsTargetBounded` the theta integral is continuous and left invariant under
 the rational points. -/
 lemma IsTargetBounded.isAutFunction_thetaIntegral (hf : IsTargetBounded S T f) :
     IsAutFunction S (thetaIntegral S T α β f) := by
@@ -502,7 +515,7 @@ lemma IsTargetBounded.isAutFunction_thetaIntegral (hf : IsTargetBounded S T f) :
 /-- Let `π` read the components at `A` in a ring `F ≠ 0`. If `v` has all moments finite and `φ` is
 locally constant of compact support and vanishes off the right invertible matrices, then the datum
 `localDatum S T v φ r` (real part `v`, `y ↦ φ (π y)` at `A`, the vacuum elsewhere) satisfies
-`New.Exchange.IsTargetBounded`. -/
+`Weil.Exchange.IsTargetBounded`. -/
 lemma ReadsAt.isTargetBounded (r : ReadsAt A π) [Nontrivial F] (hv : IsSchwartzVector v)
     (hφ : φ ∈ schwartzBruhat fun x : Matrix n' n F ↦ HasLeftInv xᵀ) :
     IsTargetBounded S T (localDatum S T v φ r) := by
@@ -520,4 +533,4 @@ lemma ReadsAt.isTargetBounded (r : ReadsAt A π) [Nontrivial F] (hv : IsSchwartz
   -- The characters only contribute a factor of modulus one to the kernel.
   simpa [pairWeil, pairTheta, Circle.norm_coe] using h_decay v g h (hv M)
 
-end New.Exchange
+end Weil.Exchange

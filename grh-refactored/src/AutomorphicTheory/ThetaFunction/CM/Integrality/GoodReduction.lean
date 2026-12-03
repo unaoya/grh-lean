@@ -6,32 +6,32 @@ public import AutomorphicTheory.ThetaFunction.CM.Sigma.Basic
 /-!
 # CM lattices as multiples of fractional ideals, and good reduction of CM curves
 
-Let `K = ℚ(√-d) ⊂ ℂ` (`New.QuadField`), where `d` is a prime `≡ 7 mod 8` (`New.PrimeSevenModEight`).
-We show that the lattice of every datum `New.CMLattice d` is a multiple `u 𝔞` of a fractional ideal
+Let `K = ℚ(√-d) ⊂ ℂ` (`NumberFields.QuadField`), where `d` is a prime `≡ 7 mod 8` (`NumberFields.PrimeSevenModEight`).
+We show that the lattice of every datum `ThetaFunction.CMLattice d` is a multiple `u 𝔞` of a fractional ideal
 of `K` and that every ideal gives one, and we compute the covolumes. We then follow isogenies of
 degree two through the class group. This shows that the discriminant of a CM lattice, normalised by
 `℘''(t) = 2`, is a unit at every prime, as it is for a curve with good reduction.
 
 ## Main definitions and results
 
-* `New.CMLattice.latticeModule`: the lattice of a datum as an `𝓞 K`-module;
-  `New.QuadField.scaledIdeal`: `(u, 𝔞) ↦ u 𝔞`.
-* `New.CMLattice.latticeScaleAndIdeal_spec`: the lattice of every datum has the form
+* `ThetaFunction.CMLattice.latticeModule`: the lattice of a datum as an `𝓞 K`-module;
+  `NumberFields.QuadField.scaledIdeal`: `(u, 𝔞) ↦ u 𝔞`.
+* `ThetaFunction.CMLattice.latticeScaleAndIdeal_spec`: the lattice of every datum has the form
   `u 𝔞`.
-* `New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal`: every `𝔞` has a multiple `u 𝔞` that
+* `NumberFields.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal`: every `𝔞` has a multiple `u 𝔞` that
   is the lattice of a datum.
-* `New.QuadField.area_eq_of_eq_scaledIdeal`: the covolume of `u 𝔞` is `|u|² N(𝔞) √d / 2`.
+* `NumberFields.QuadField.area_eq_of_eq_scaledIdeal`: the covolume of `u 𝔞` is `|u|² N(𝔞) √d / 2`.
 * `PeriodPair.IsOrderTwo.scaledDisc_sum_prod`, `PeriodPair.IsOrderTwo.scaledDisc_mul_of_isogeny`:
   identities for the discriminants `s(u)` of a lattice scaled to `℘''(u) = 2` at the points `u` of
   order two.
-* `New.CMLattice.norm_scaledDisc_le_one`, `New.CMLattice.prod_scaledDisc_t`: for a family of data,
+* `ThetaFunction.CMLattice.norm_scaledDisc_le_one`, `ThetaFunction.CMLattice.prod_scaledDisc_t`: for a family of data,
   one in each ideal class, the numbers `s(u)` are integral, and those at the points `t` have the
   product `±1`.
-* `New.CMLattice.norm_disc_eq_one`: the discriminant `a₁⁴ - 64` of a CM lattice is a unit at every
+* `ThetaFunction.CMLattice.norm_disc_eq_one`: the discriminant `a₁⁴ - 64` of a CM lattice is a unit at every
   prime.
 
 Notions from other files:
-* `New.CMLattice d`: a period lattice `Λ` stable under `𝓞 K`, with a point `t` of order two and a
+* `ThetaFunction.CMLattice d`: a period lattice `Λ` stable under `𝓞 K`, with a point `t` of order two and a
   number `a₁`.
 * `PeriodPair.area`: the area `|Im(ω̄₁ω₂)|` of the fundamental parallelogram spanned by the periods
   `ω₁`, `ω₂` of a period pair.
@@ -48,6 +48,11 @@ number is the discriminant `a₁⁴ - 64`. Source: Kubert, Lang, Modular Units. 
 `s(u)` are the 24-th powers of Weber's functions. Source: Birch, Weber's class invariants, 1969.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.QuadField
+end NumberFields.QuadField
+
 @[expose] public section
 
 noncomputable section
@@ -55,13 +60,13 @@ noncomputable section
 /-!
 ## CM lattices and multiples of fractional ideals
 
-A datum `New.CMLattice d` is a lattice `Λ` stable under `𝓞 K` with a point `t` of order two such
+A datum `ThetaFunction.CMLattice d` is a lattice `Λ` stable under `𝓞 K` with a point `t` of order two such
 that `ω t, ω̄ t ∉ Λ`, scaled to `℘''(t) = 2`, and a square root `a₁` of `12 ℘(t)`. The number
-`ω = (1 + √-d) / 2` is `New.quadGen` in `ℂ` and `New.QuadField.betaK` in `𝓞 K`; `quadInt d` is the
+`ω = (1 + √-d) / 2` is `NumberFields.quadGen` in `ℂ` and `NumberFields.QuadField.betaK` in `𝓞 K`; `quadInt d` is the
 image of `𝓞 K` in `ℂ`.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open Complex Set PeriodPair NumberField Module FractionalIdeal nonZeroDivisors Submodule CMLattice
   QuadField RingOfIntegers NeZero Basis
@@ -74,9 +79,10 @@ def CMLattice.latticeModule [PrimeSevenModEight d]
   toAddSubmonoid := C.Λ.1
   smul_mem' y _ hx := C.mul_mem_of_quadInt ⟨y, rfl⟩ hx
 
+open NumberFields.QuadField in
 /-- The monoid homomorphism (u, 𝔞) ↦ u𝔞 from pairs of a nonzero complex number and a nonzero
 fractional ideal of K to 𝓞_K-submodules of ℂ. -/
-def QuadField.scaledIdeal (d : ℕ) :
+def _root_.NumberFields.QuadField.scaledIdeal (d : ℕ) :
     ℂˣ × (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ →* Submodule (𝓞 (QuadField d)) ℂ :=
   MonoidHom.coprod
     -- `u` goes to the span of `u`
@@ -90,13 +96,15 @@ def QuadField.scaledIdeal (d : ℕ) :
 variable {C : CMLattice d}
   {x : ℂˣ × (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ}
 
+open NumberFields.QuadField in
 /-- Membership in `u 𝔞`, for `x = (u, 𝔞)`: `z = u y` for some `y` in `𝔞`. -/
-lemma QuadField.mem_scaledIdeal {x : ℂˣ × (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ}
+lemma _root_.NumberFields.QuadField.mem_scaledIdeal {x : ℂˣ × (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ}
     {z : ℂ} : z ∈ scaledIdeal d x ↔ ∃ y ∈ x.2.val, (x.1 : ℂ) * (y : QuadField d) = z := by
   simp [scaledIdeal, mem_span_singleton_mul]
+open NumberFields.QuadField in
 /-- For a ℤ-basis b₀, b₁ of a fractional ideal of K = ℚ(√−d) and a nonzero complex number c, the
 numbers cb₀, cb₁ are linearly independent over ℝ. -/
-lemma QuadField.linearIndependent_mul_basis [PrimeSevenModEight d]
+lemma _root_.NumberFields.QuadField.linearIndependent_mul_basis [PrimeSevenModEight d]
     {𝔠 : (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ} (b : Basis (Fin 2) ℤ 𝔠.1) (c : ℂˣ) :
     LinearIndependent ℝ ![(c * b 0 : ℂ), c * b 1] := by
   -- If `b 0 / b 1` were real, so would be `ω = ω b 1 / b 1`.
@@ -114,9 +122,10 @@ lemma QuadField.linearIndependent_mul_basis [PrimeSevenModEight d]
     (by simp [b.ne_zero]) (by linear_combination h_omega - m * ha)
   simpa [quadGen, NeZero.ne] using congrArg im h_real
 
+open NumberFields.QuadField in
 /-- If the real part of a is that of ω = (1 + √−d)/2, then multiplication by a/2 does not map a
 lattice into itself. -/
-lemma QuadField.not_lattice_le_comap_half (L : PeriodPair) {a : ℂ} (ha : a.re = (quadGen d).re) :
+lemma _root_.NumberFields.QuadField.not_lattice_le_comap_half (L : PeriodPair) {a : ℂ} (ha : a.re = (quadGen d).re) :
     ¬L.lattice ≤ L.lattice.comap (.mulLeft ℤ (a / 2)) := by
   -- If `a / 2` maps the lattice into itself, so does `a / 2 + 1`, and both have integral norm; but
   -- the norms differ by `re a + 1 = 3 / 2`.
@@ -162,11 +171,12 @@ lemma exists_mem_lattice_quadGen_mul_half_notMem (L : PeriodPair) :
   simpa [not_subset, mul_comm_div] using
     AddSubgroupClass.subset_union.not.2 (not_or_intro h_half h_half_conj)
 
+open NumberFields.QuadField in
 /-- For `d` a prime ≡ 7 mod 8 and `K = ℚ(√-d)`, every nonzero fractional ideal 𝔠 of K has a multiple
 u𝔠, u ∈ ℂ^×, that is the lattice of a CM datum. Such a datum is a lattice stable under 𝓞_K with a
 point t of order two such that ℘''(t) = 2 and ωt, ω̄t are not in it, where ω = (1 + √-d)/2, together
 with a square root of 12℘(t). -/
-lemma QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal [PrimeSevenModEight d]
+lemma _root_.NumberFields.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal [PrimeSevenModEight d]
     (𝔠 : (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ) :
     ∃ (C : CMLattice d) (u : ℂˣ), latticeModule C = scaledIdeal d (u, 𝔠) := by
   -- `𝔠` is a lattice `L 1` in `ℂ`. Neither `ω / 2` nor `ω̄ / 2` preserves it, so some `t = l / 2`,
@@ -216,19 +226,22 @@ lemma QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal [PrimeSevenModEigh
       a₁_sq := cpow_ofNat_inv_pow _ 2 }
   exact ⟨C, c, Submodule.ext (mem_iff c)⟩
 
+open NumberFields.QuadField in
 /-- A fractional ideal of trivial class admits a principal generator. -/
-lemma QuadField.exists_principalGenerator_of_mk_eq_one
+lemma _root_.NumberFields.QuadField.exists_principalGenerator_of_mk_eq_one
     {𝔠 : (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ}
     (h𝔠 : ClassGroup.mk (QuadField d) 𝔠 = 1) :
     ∃ γ : (QuadField d)ˣ, toPrincipalIdeal (𝓞 (QuadField d)) (QuadField d) γ = 𝔠 := by
   simpa using congrArg (ClassGroup.equiv (QuadField d)) h𝔠
 
+open NumberFields.QuadField in
 /-- The inverse of a principal generator, as a complex lattice scale. -/
-def QuadField.principalInverseScale (γ : (QuadField d)ˣ) : ℂˣ :=
+def _root_.NumberFields.QuadField.principalInverseScale (γ : (QuadField d)ˣ) : ℂˣ :=
   γ⁻¹.map (QuadField d).val
 
+open NumberFields.QuadField in
 /-- The inverse scale cancels its principal fractional ideal on any lattice. -/
-lemma QuadField.principalInverseScale_spec
+lemma _root_.NumberFields.QuadField.principalInverseScale_spec
     {𝔠 : (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ}
     {γ : (QuadField d)ˣ} (hγ : toPrincipalIdeal (𝓞 (QuadField d)) (QuadField d) γ = 𝔠)
     (N : Submodule (𝓞 (QuadField d)) ℂ) :
@@ -283,18 +296,20 @@ lemma CMLattice.exists_latticeModule_eq_scaledIdeal_mul
   obtain ⟨D, u, hD⟩ := QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal (𝔠 * 𝔞)
   exact ⟨D, u / v, by simp [hC, hD, ← map_mul]⟩
 
+open NumberFields.QuadField in
 /-- If the lattice Λ of C is u𝔞, with x = (u, 𝔞), then multiplication by u is an additive
 isomorphism 𝔞 ≅ Λ. -/
-def QuadField.latticeEquiv (h : latticeModule C = scaledIdeal d x) : x.2 ≃+ C.Λ :=
+def _root_.NumberFields.QuadField.latticeEquiv (h : latticeModule C = scaledIdeal d x) : x.2 ≃+ C.Λ :=
   AddEquiv.ofBijective
     (AddHom.mk (fun y ↦ ⟨x.1 * y, h.ge (mem_scaledIdeal.2 ⟨y, y.2, rfl⟩)⟩)
       (fun y z ↦ Subtype.ext (by simp [mul_add])))
     ⟨fun y z hyz ↦ Subtype.ext (by simpa using congrArg Subtype.val hyz),
       fun z ↦ by simpa [mem_scaledIdeal, Subtype.ext_iff] using h.le z.2⟩
 
+open NumberFields.QuadField in
 /-- Let d be a prime ≡ 7 mod 8. If the lattice of C equals u𝔞, with x = (u, 𝔞), u ∈ ℂ^× and 𝔞 a
 nonzero fractional ideal of K = ℚ(√−d), then its area is |u|²·N(𝔞)·√d/2. -/
-lemma QuadField.area_eq_of_eq_scaledIdeal {C : CMLattice d}
+lemma _root_.NumberFields.QuadField.area_eq_of_eq_scaledIdeal {C : CMLattice d}
     {x : ℂˣ × (FractionalIdeal (𝓞 (QuadField d))⁰ (QuadField d))ˣ}
     (hC : latticeModule C = scaledIdeal d x) :
     C.area = ‖x.1.val‖ ^ 2 * absNorm x.2.val * √d / 2 := by
@@ -323,7 +338,7 @@ lemma QuadField.area_eq_of_eq_scaledIdeal {C : CMLattice d}
     normSq, Complex.sq_norm, -Real.sq_sqrt]
   ring
 
-end New
+end ThetaFunction
 
 /-!
 ## Good reduction of the CM curve
@@ -337,7 +352,6 @@ section GoodReduction
 open NumberField Finset ComplexConjugate nonZeroDivisors
 
 namespace PeriodPair
-open New
 variable {L L' : PeriodPair} {u u₁ u₂ u₃ : ℂ}
 
 /-- `u` represents a point of order two on `ℂ / L`. -/
@@ -522,7 +536,7 @@ lemma IsOrderTwo.scaledDisc_mul_of_isogeny {L L' : PeriodPair} {u₁ u₂ u₃ :
 
 end PeriodPair
 
-namespace New
+namespace ThetaFunction
 
 open PeriodPair QuadField Submodule
 variable {p : ℕ} [Fact p.Prime] {x y : ℂ_[p]}
@@ -846,7 +860,7 @@ lemma norm_lt_one_of_eq_mul_add_mul {p : ℕ} [Fact p.Prime] {x y : ℂ_[p]} (hx
   · exact (norm_mul x u).trans_lt ((mul_le_of_le_one_left (norm_nonneg u) hx).trans_lt hu)
   · exact (norm_mul y v).trans_lt ((mul_le_of_le_one_left (norm_nonneg v) hy).trans_lt hv)
 
-end New
+end ThetaFunction
 
 end GoodReduction
 

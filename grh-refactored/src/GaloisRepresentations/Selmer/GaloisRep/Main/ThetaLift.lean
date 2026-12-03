@@ -12,13 +12,13 @@ also records how the monic and the reciprocal normalisations of the Hecke polyno
 
 ## Main definitions and results
 
-* `New.exists_theta_lift_heckePoly`: the theta lift of a nonzero form is a nonzero form whose Hecke
+* `Selmer.exists_theta_lift_heckePoly`: the theta lift of a nonzero form is a nonzero form whose Hecke
   polynomial at split places is the twisted old one times a string of linear factors.
 
 Notions from other files:
-* `New.AutChar.HasWeight`: `b.HasWeight c 1` says that `b u = ∏_v u_v ^ c v` whenever `u` has
+* `ClassField.AutChar.HasWeight`: `b.HasWeight c 1` says that `b u = ∏_v u_v ^ c v` whenever `u` has
   integral finite part.
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄.
@@ -36,10 +36,12 @@ Harris, Soudry, Taylor, Invent. Math. 112 (1993) for theta lifts with a varying 
 /-!
 ## The monic Hecke polynomial and the reciprocal one
 
-The two normalisations of the Hecke polynomial at a place `w` agree: `New.heckePoly` (monic of
-degree `n` if `t 0 = 1`) at `x ≠ 0` is `x ^ n` times the reciprocal one, `New.heckePolyEval`, at
+The two normalisations of the Hecke polynomial at a place `w` agree: `MatrixAlgebra.heckePoly` (monic of
+degree `n` if `t 0 = 1`) at `x ≠ 0` is `x ^ n` times the reciprocal one, `AutomorphicForm.heckePolyEval`, at
 `x⁻¹`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -49,7 +51,7 @@ open PoincareMap
 `x ^ n` times the reciprocal one, `heckePolyEval`, at `x⁻¹`, where `n = card n`:
 `∑ (-1)^j q^(j choose 2) t j x^(n - j) = x^n ∑ (-x⁻¹)^j q^(j choose 2) t j`, with `q` the norm of
 `w` and `j` running from `0` to `n`. -/
-lemma New.eval_heckePoly {E n : Type*} [Field E] [NumberField E] [Fintype n] (w : FinPlace E)
+lemma Selmer.eval_heckePoly {E n : Type*} [Field E] [NumberField E] [Fintype n] (w : FinPlace E)
     (t : ℕ → ℂ) {x : ℂ} (hx_ne : x ≠ 0) :
     (heckePoly w.q (Fintype.card n) t).eval x = x ^ Fintype.card n * heckePolyEval n w t x⁻¹ := by
   -- Term by term, `x ^ (n - j) = x ^ n * x⁻¹ ^ j` for `j ≤ n`.
@@ -61,15 +63,15 @@ lemma New.eval_heckePoly {E n : Type*} [Field E] [NumberField E] [Fintype n] (w 
 /-!
 ## Theta lift to a larger definite group and Hecke polynomials
 
-`New.stdSpace E n` is the sum of `n` norm forms. `New.AlgForm n κ e` and `New.Space.AlgebraicForm` are
-smooth algebraic forms of a given weight. `New.maxCompactAt n w` is the maximal compact subgroup at
-`w` and `w̄`. `New.HasHeckePolyAt f w hw P` says that `f` is a spherical Hecke eigenform at the
+`UnitaryGroups.stdSpace E n` is the sum of `n` norm forms. `AutomorphicForm.AlgForm n κ e` and `UnitaryGroups.Space.AlgebraicForm` are
+smooth algebraic forms of a given weight. `UnitaryGroups.maxCompactAt n w` is the maximal compact subgroup at
+`w` and `w̄`. `AutomorphicForm.HasHeckePolyAt f w hw P` says that `f` is a spherical Hecke eigenform at the
 split place `w` with Hecke polynomial `P`. For a character `b` of `U(1)`, `hb.toAlgebraic k j`
-(`New.AutChar.HasWeight.toAlgebraic`) is the algebraic Hecke character
-`b (x / x̄) υ ^ (-k) |x| ^ (j - k / 2)`. `New.heckeCoeff ψ ∅ w` is `ψ` at a uniformiser.
+(`ClassField.AutChar.HasWeight.toAlgebraic`) is the algebraic Hecke character
+`b (x / x̄) υ ^ (-k) |x| ^ (j - k / 2)`. `ClassField.heckeCoeff ψ ∅ w` is `ψ` at a uniformiser.
 -/
 
-namespace New
+namespace Selmer
 
 open NumberField Space SiegelWeil Fintype
 
@@ -519,4 +521,4 @@ lemma exists_theta_lift_heckePoly [Nonempty n] {κ κ' : InfinitePlace E → ℕ
       (by simp [CharUnramifiedAt]) (hb.charUnramifiedAt rfl rfl) hw h_vac h_arr hy_sph
   exact exists_hasHeckePolyAt_scaleRoots_eq hb hw hF hF_sph
 
-end New
+end Selmer

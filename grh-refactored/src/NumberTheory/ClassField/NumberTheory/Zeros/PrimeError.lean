@@ -10,20 +10,20 @@ Let `d` be a prime and `χ_K = (·/d)` the Legendre symbol. We study the remaind
 sum over the prime powers `n ≡ 1` modulo `q` with `χ_K(n) ≠ 1`. Its Laplace transform sees the zeros
 of the Dirichlet `L`-functions modulo `q` and of their twists by `χ_K`.
 
-* `New.lambdaKResidueClass`: the weight `λ(n) = Λ(n) (1 - χ_K(n))` on `n ≡ 1` modulo `q`; it is
+* `ClassField.lambdaKResidueClass`: the weight `λ(n) = Λ(n) (1 - χ_K(n))` on `n ≡ 1` modulo `q`; it is
   nonnegative.
-* `New.logDerivMean`: the mean `G_q` over the characters `ψ` modulo `q` of the differences of the
-  logarithmic derivatives of `New.entireL (New.quadTwist ψ d)` and `New.entireL ψ`, less `1 / φ(q)`.
-* `New.primeRemainder`: `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - re G_q(1)`.
-* `New.LSeries_lambdaKResidueClass_eq_add_logDerivMean`: for odd `d` prime to `q`, the Dirichlet
+* `ClassField.logDerivMean`: the mean `G_q` over the characters `ψ` modulo `q` of the differences of the
+  logarithmic derivatives of `NumberFields.entireL (NumberFields.quadTwist ψ d)` and `NumberFields.entireL ψ`, less `1 / φ(q)`.
+* `ClassField.primeRemainder`: `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - re G_q(1)`.
+* `ClassField.LSeries_lambdaKResidueClass_eq_add_logDerivMean`: for odd `d` prime to `q`, the Dirichlet
   series of `λ` is `s / (φ(q) (s - 1)) + G_q(s)` in `re s > 1`.
-* `New.isPolar_primeRemainder`: for `d ≡ 7` modulo `8` prime to `q`, the transform of
+* `ClassField.isPolar_primeRemainder`: for `d ≡ 7` modulo `8` prime to `q`, the transform of
   `v ↦ R_q(e ^ v)` has at most simple poles in `re s > 0`, none at `1`, and at `s ≠ 1` with the
   residue `(n(s) - n'(s)) / (φ(q) s (1 - s))`, where `n(s)` and `n'(s)` are the sums of the orders
   at `s` of these `L`-functions and of their twists.
 
-Here `New.entireL ψ` is `L(s, ψ)`, times `s - 1` if `ψ` is principal, `New.quadTwist ψ d` is the
-character `ψ χ_K`, and `New.chowlaSelbergConst d` is, for odd `d`, `γ - re L'/L(1, χ_K)`, with `γ`
+Here `NumberFields.entireL ψ` is `L(s, ψ)`, times `s - 1` if `ψ` is principal, `NumberFields.quadTwist ψ d` is the
+character `ψ χ_K`, and `NumberFields.chowlaSelbergConst d` is, for odd `d`, `γ - re L'/L(1, χ_K)`, with `γ`
 Euler's constant.
 
 ## Relation to the literature
@@ -32,6 +32,8 @@ The transform of a weighted prime sum in a residue class is computed by orthogon
 and partial summation. Source: Davenport, Multiplicative Number Theory.
 -/
 
+open ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -39,7 +41,7 @@ noncomputable section
 open ArithmeticFunction DirichletCharacter Complex Finset Filter MeasureTheory Nat Real Topology
   vonMangoldt
 
-namespace New
+namespace ClassField
 
 variable (d : ℕ) [Fact d.Prime] (q : ℕ)
 
@@ -464,6 +466,6 @@ lemma isPolar_primeRemainder (hd : d % 8 = 7) (h_cop : q.Coprime d) :
       h_sub.mul (tendsto_primeRemainderLaplace_one hd_ne h_cop)
   · exact tendsto_logDerivMean_residue c (ne_zero_of_re_pos hρ) hρ₁
 
-end New
+end ClassField
 
 end

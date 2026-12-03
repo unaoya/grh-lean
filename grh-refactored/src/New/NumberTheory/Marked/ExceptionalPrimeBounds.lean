@@ -6,6 +6,8 @@ public import New.NumberTheory.PrimeSums.PrimeLossBounds
 # Numerical bounds for the degree and the residue field at exceptional primes
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

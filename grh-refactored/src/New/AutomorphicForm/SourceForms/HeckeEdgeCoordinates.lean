@@ -31,8 +31,8 @@ four steps:
 * `HeckeColength.Columns.HeckeEdges.heckeSplit_apply_rep`: The Hecke operator as a sum over edges.
 
 Notions from other files:
-* `New.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
-  sum `y (M) + p ^ j₀ • M` has index dividing `p ^ i` in `M` (in the sense of `New.ColengthDvd`):
+* `MatrixAlgebra.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
+  sum `y (M) + p ^ j₀ • M` has index dividing `p ^ i` in `M` (in the sense of `MatrixAlgebra.ColengthDvd`):
   `y` is onto on `M` modulo `p ^ j₀` up to an index `p ^ i`.
 * `New.Data.IsMarked`: a marked set `Λ` of primes of `E` is disjoint from its complex conjugate,
   each of its primes is induced by an a-place (an element of `D.aPlaces`), `p` is exceptional
@@ -47,6 +47,11 @@ Notions from other files:
 
 See `New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator` for related work.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Columns
+end New.Columns
 
 @[expose] public section
 

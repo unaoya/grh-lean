@@ -29,11 +29,19 @@ At an adapted point the finite part of a zero term carries Heisenberg translatio
 along the isotropic frame to the corresponding translation on the reduced space.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.Splitting
+end UnitaryGroups.Space.Splitting
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw Weil.Seesaw
 
 section FiniteZeroTerm
 
@@ -167,14 +175,15 @@ lemma zeroTermFinAtLatticeComponent_spec (D : V.Splitting V₀ p) (g : G E s)
     mulVec_injective_of_isUnit t.isUnit.star ?_⟩
   simp only [mulVec_sub, ← hv, h_solve, sub_self, mulVec_zero]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- The finite part of the isotropic frame, in the coordinates of the lattice. Its columns span the
 isotropic subspace `I`. -/
-noncomputable abbrev _root_.New.Space.Splitting.isotropicBasisFin (D : V.Splitting V₀ p) :
+noncomputable abbrev _root_.UnitaryGroups.Space.Splitting.isotropicBasisFin (D : V.Splitting V₀ p) :
     Matrix n p (𝔸f E) :=
   D.kAdelic.map snd
 
 end FiniteZeroTerm
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 end

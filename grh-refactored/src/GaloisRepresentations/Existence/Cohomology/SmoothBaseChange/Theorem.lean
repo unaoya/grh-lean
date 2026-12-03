@@ -9,13 +9,13 @@ public import GaloisRepresentations.Existence.PadicComparison.Duality.GoodPairs
 
 From local charts to whole varieties, for cohomology computed on test rings.
 
-* `New.Variety.algToBaseChange`, `New.Variety.isBijective_algToBaseChange`: the cohomology of the
+* `Existence.Variety.algToBaseChange`, `Existence.Variety.isBijective_algToBaseChange`: the cohomology of the
   base change `Y_A` on all test rings agrees with that of `Y` on tests over `A`
-  (`New.Variety.TestOver`).
-* `New.Variety.ComparedTheory.mem_of_isClosedClass_of_isCharting`: a class of functors governed by
-  `New.Variety.ComparedTheory.IsFiniteLerayHirsch` that contains the point contains every functor
-  charted by pieces étale over tori (`New.Variety.IsCharting`).
-* `New.Variety.isTestCohomEquiv_baseChangeTransition`: let `A` be a valuation ring of an algebraic
+  (`Existence.Variety.TestOver`).
+* `Existence.Variety.ComparedTheory.mem_of_isClosedClass_of_isCharting`: a class of functors governed by
+  `Existence.Variety.ComparedTheory.IsFiniteLerayHirsch` that contains the point contains every functor
+  charted by pieces étale over tori (`Existence.Variety.IsCharting`).
+* `Existence.Variety.isTestCohomEquiv_baseChangeTransition`: let `A` be a valuation ring of an algebraic
   closure `Ω` of `ℚ`, of residue characteristic `p ≠ ℓ`, and let `Y` be charted; then the mod `ℓ`
   cohomology of `Y_A` and of `Y_Ω` agree.
 
@@ -25,12 +25,12 @@ coefficients is finite and computes that of the theory `D`. The functor
 which the maximal ideal of `A` generates the unit ideal.
 
 Notions from other files:
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
   free abelian group on Y(A).
-* `New.Variety.IsClosedClass`: A closed class P of functors D → Ab: (a) P contains every zero
+* `Existence.Variety.IsClosedClass`: A closed class P of functors D → Ab: (a) P contains every zero
   functor N (written `𝟙 N = 0`); (b) for a short exact sequence 0 → X₁ → X₂ → X₃ → 0 with X₁ in P,
   the middle term X₂ is in P exactly when the quotient X₃ is.
-* `New.Variety.geomPoints`: The functor of points of the base change `X ×_R Ω` of a scheme `X` over
+* `Existence.Variety.geomPoints`: The functor of points of the base change `X ×_R Ω` of a scheme `X` over
   `R`.
 
 ## Relation to the literature
@@ -45,9 +45,12 @@ duality in abstract 6-functor formalisms (arXiv 2301.03821) and Li-Reinecke-Zavy
 2410.08200).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory AlgebraicGeometry ObjectProperty Function Ideal nonZeroDivisors Algebra
   PrimeSpectrum CommRingCat Set Localization TensorProduct IsSmoothAt Comparison
@@ -73,7 +76,7 @@ noncomputable def algToBaseChange :
 
 /-- Let `Y` be over `Spec R` and `A` an `R`-algebra. For any coefficient `F` on test rings, the map
 induced by `algToBaseChange`, from the cohomology of the base change `Y_A` to the cohomology of the
-points of `Y` on tests over `A` (`New.Variety.TestOver`: test rings with an `A`-algebra structure),
+points of `Y` on tests over `A` (`Existence.Variety.TestOver`: test rings with an `A`-algebra structure),
 is bijective in every degree. -/
 lemma isBijective_algToBaseChange (F : AbFunctor TestRing) :
     (Comparison.restrict (TestOver.toTest A) F).IsBijective
@@ -112,7 +115,7 @@ variable {C : Type _} [Category C] {ℓ : ℕ} {R : CommRingCat} {A : Type} [Com
 compared theory along `g`, and `P` a closed class of functors on tests over `A` that contains
 `ℤ[Hom(A, -)]` and holds at `ℤ[Y]`, for each functor `Y` on tests over `A`, exactly when
 `D.IsFiniteLerayHirsch` holds for `ℤ[Y] / ℤ[offClosedFibre Y]`. If the functor `X` on `k`-algebras
-is charted by some `V` (`New.Variety.IsCharting`: `V` is Zariski locally all of `X`, and `ℤ[V]` lies
+is charted by some `V` (`Existence.Variety.IsCharting`: `V` is Zariski locally all of `X`, and `ℤ[V]` lies
 in every closed class containing `ℤ[Spec R]` for each chart `R` of `X` étale over a torus), then `P`
 holds at `ℤ[X]`, restricted to tests over `A`. -/
 lemma ComparedTheory.mem_of_isClosedClass_of_isCharting [PreValuationRing A]
@@ -200,10 +203,10 @@ private lemma maximalIdeal_le_radical_span {A : ClosurePlace} {p : ℕ} [Fact p.
     (hp : A.valuation p < 1) (a : A⁰) : IsLocalRing.maximalIdeal A ≤ radical (span {(a : A)}) := by
   -- `A` comes from `PadicAlgCl p`, whose valuation has rank one: a nonzero `a` divides a power of
   -- any nonunit.
-  obtain ⟨j, hj⟩ : ∃ j : Ω →+* PadicAlgCl p, (New.intQpBar p).comap j = A :=
+  obtain ⟨j, hj⟩ : ∃ j : Ω →+* PadicAlgCl p, (NumberFields.intQpBar p).comap j = A :=
     exists_comap_intQpBar_eq hp
   subst hj
-  have h_int : (Valued.v.comap j).Integers ((New.intQpBar p).comap j) :=
+  have h_int : (Valued.v.comap j).Integers ((NumberFields.intQpBar p).comap j) :=
     Valuation.integer.integers _
   -- A power of a value below one drops below any positive value. So a nonunit `b` (valuation
   -- below one) has a power `b ^ n` of valuation at most that of `a` (positive): `a ∣ b ^ n`.
@@ -214,7 +217,7 @@ private lemma maximalIdeal_le_radical_span {A : ClosurePlace} {p : ℕ} [Fact p.
 
 /-- Let `A` be a valuation ring of `Ω` (a `ClosurePlace`) with the prime `p` in its maximal ideal,
 and `ℓ` a unit in `A`. For a functor `X` on tests over `A`, restriction of the mod `ℓ` cohomology
-from tests over `A` to tests over `Ω` (`New.Variety.TestOver.restrictScalars`) is bijective on
+from tests over `A` to tests over `Ω` (`Existence.Variety.TestOver.restrictScalars`) is bijective on
 `ℤ[X]` exactly when `ℤ[X] / ℤ[offClosedFibre X]` has no cohomology. -/
 private lemma isBijective_restrict_restrictScalars_iff {A : ClosurePlace} {p : ℕ} [Fact p.Prime]
     (hp : A.valuation p < 1) [InvertsPrime A ℓ] {X : TestOver A ⥤ Type 1} :
@@ -325,4 +328,4 @@ lemma isTestCohomEquiv_baseChangeTransition [ThePrime ℓ]
   refine IsBijective.eqv ((h_Ω.trans_iff ?_).1 (h_A.trans h_Y rfl :))
   exact freeAb.hom_ext fun _ _ ↦ rfl
 
-end New.Variety
+end Existence.Variety

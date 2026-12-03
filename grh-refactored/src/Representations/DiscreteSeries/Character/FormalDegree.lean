@@ -6,30 +6,30 @@ public import Representations.DiscreteSeries.Character.OpenOrbitIntegral
 /-!
 # Harish-Chandra's formula for formal degrees and stable orbital integrals
 
-`New.Orbital.formalDegree_eq_weylDimensionPoly` is Harish-Chandra's formula for the formal degree of
-a discrete series of `G = U(diag ε)`, and `New.Orbital.neg_one_pow_mul_sum_integral_dsKernel` gives
-the stable sum of the orbital integrals of `New.HCParam.dsKernel` over the compact torus, both for a
-parameter `l = 2λ` of gap `500 n³ + 10 n⁵`; `New.Orbital.harish_chandra_degree_and_orbital` states
-the two together. By `New.Orbital.exists_laurent_orbital_integral` the orbital integral times a
+`DiscreteSeries.Orbital.formalDegree_eq_weylDimensionPoly` is Harish-Chandra's formula for the formal degree of
+a discrete series of `G = U(diag ε)`, and `DiscreteSeries.Orbital.neg_one_pow_mul_sum_integral_dsKernel` gives
+the stable sum of the orbital integrals of `DiscreteSeries.HCParam.dsKernel` over the compact torus, both for a
+parameter `l = 2λ` of gap `500 n³ + 10 n⁵`; `DiscreteSeries.Orbital.harish_chandra_degree_and_orbital` states
+the two together. By `DiscreteSeries.Orbital.exists_laurent_orbital_integral` the orbital integral times a
 product of roots is a Laurent polynomial; it is identified by comparing monomials of low level
-(`New.Orbital.orbital_eq_char_sub_offOrbitIntegral`, `New.Orbital.coeff_eq_zero_of_low_level`).
+(`DiscreteSeries.Orbital.orbital_eq_char_sub_offOrbitIntegral`, `DiscreteSeries.Orbital.coeff_eq_zero_of_low_level`).
 The formal degree, with its constant, is read off from one coefficient in this comparison. The
-orbital integrals converge absolutely by `New.Orbital.integrable_dsCoeff_conj`.
+orbital integrals converge absolutely by `DiscreteSeries.Orbital.integrable_dsCoeff_conj`.
 
-Conventions: `New.HCParam.rootProd l r` is the product of `x_a - x_b` over the pairs with
-`r (ε a) (ε b)` and `l b < l a`, and `New.HCParam.lowerCount l r a` counts these `b`;
-`New.Orbital.alternant ε κ` is the alternant over the permutations that preserve the signs `ε`;
-`New.Orbital.torusEval x` evaluates a Laurent polynomial at a point `x` of the torus.
+Conventions: `DiscreteSeries.HCParam.rootProd l r` is the product of `x_a - x_b` over the pairs with
+`r (ε a) (ε b)` and `l b < l a`, and `DiscreteSeries.HCParam.lowerCount l r a` counts these `b`;
+`DiscreteSeries.Orbital.alternant ε κ` is the alternant over the permutations that preserve the signs `ε`;
+`DiscreteSeries.Orbital.torusEval x` evaluates a Laurent polynomial at a point `x` of the torus.
 
 Notions from other files:
-* `New.Orbital.oppositePairs`: The finite set of pairs of indices (a,b) with ε_a = +1 and ε_b = −1.
-* `New.weylDimensionPoly`: The product of `λ i - λ j` over the pairs with `λ j < λ i`, divided by
+* `DiscreteSeries.Orbital.oppositePairs`: The finite set of pairs of indices (a,b) with ε_a = +1 and ε_b = −1.
+* `DiscreteSeries.weylDimensionPoly`: The product of `λ i - λ j` over the pairs with `λ j < λ i`, divided by
   `∏_{i < card n} i!`, for `l = 2λ`.
-* `New.HCParam.formalDegree`: For signs ε and l=2λ, the reciprocal of the integral over U(diag ε) of
+* `DiscreteSeries.HCParam.formalDegree`: For signs ε and l=2λ, the reciprocal of the integral over U(diag ε) of
   the squared modulus of the matrix coefficient `l.dsCoeff`, for the compact dual measure.
-* `New.HCParam.kTypeChar`: `l.compactForm.lowestKType.kTypeChar` is the character of U(n) of
+* `DiscreteSeries.HCParam.kTypeChar`: `l.compactForm.lowestKType.kTypeChar` is the character of U(n) of
   highest weight λ − ρ.
-* `New.HCParam.HasGap`, `New.HCParam.HasLargeGap`: l=2λ has distinct entries ≡ n−1 mod 2, and
+* `DiscreteSeries.HCParam.HasGap`, `DiscreteSeries.HCParam.HasLargeGap`: l=2λ has distinct entries ≡ n−1 mod 2, and
   |λ_i−λ_j| ≥ h whenever ε_i ≠ ε_j; `HasLargeGap A` is the gap h = 500n³+A.
 
 ## Relation to the literature
@@ -44,9 +44,11 @@ characters, Acta Math. 116 (1966), Thm 16 (with part I, Acta Math. 113 (1965), T
 Representation Theory of Semisimple Groups (1986), Thm 12.7.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Orbital
+namespace DiscreteSeries.Orbital
 
 open Finset AddMonoidAlgebra Equiv Fintype Matrix HCParam
 
@@ -593,4 +595,4 @@ theorem harish_chandra_degree_and_orbital {ε : n → ℤˣ} {l : HCParam ε} [N
         #{σ : Perm n | ε ∘ σ = ε} * star (l.compactForm.lowestKType.kTypeChar (diagTorusK x)) :=
   ⟨formalDegree_eq_weylDimensionPoly hg, fun _ ↦ neg_one_pow_mul_sum_integral_dsKernel hg⟩
 
-end New.Orbital
+end DiscreteSeries.Orbital

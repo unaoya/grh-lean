@@ -38,15 +38,17 @@ Notions from other files:
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open NumberField Matrix Set ENNReal
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-- Let `V` be an abelian group and a standard Borel space with measurable translations. Let `L` be
 a countable subgroup and `B` a measurable set that meets every coset of `L` in a finite nonempty
@@ -208,7 +210,7 @@ lemma mem_boxedPoints_of_reducedIndicator_ne_zero {y : InfinitePlace E → 𝔰.
     y ∈ S.boxedPoints :=
   ⟨mem_of_indicator_ne_zero hy, h_cut⟩
 
-/-- The group `New.Shape.Form.besselU0` consists of the elements of the Bessel unipotent group
+/-- The group `MatrixAlgebra.Shape.Form.besselU0` consists of the elements of the Bessel unipotent group
 `besselU` that fix each frame vector. If every component of `u` lies in `besselU0`, then `u * y` is
 boxed if and only if `y` is. -/
 lemma mul_mem_boxedPoints_iff {y u : InfinitePlace E → 𝔰.G₁}

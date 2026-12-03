@@ -6,35 +6,35 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basi
 # A basis of minor products for Borel semi-invariants over any ring, by induction on rows
 
 Polynomials are in variables `X (a, i)`, where `a` is a row with colour `c a` and `i : ℕ` is a
-column (`New.MatrixPoly`). For finitely many rows and `l = New.GL.columnWeight τ h`, the module
-`New.nabla R c l` of Borel semi-invariants has a basis of products of minors that does not depend on
+column (`MatrixAlgebra.MatrixPoly`). For finitely many rows and `l = SchurModule.GL.columnWeight τ h`, the module
+`SchurModule.nabla R c l` of Borel semi-invariants has a basis of products of minors that does not depend on
 the ring `R`. The proof takes leading terms in one row: bordering lifts a family of minor products,
 and a leading-term analysis describes the leading term of a semi-invariant.
 
 ## Main definitions and results
 
-* `New.GL.HasLeadingTerm F γ G`: `F` is `G` times the monomial of exponent `γ` plus smaller terms;
-  `New.GL.rowExpansion x` expands in row `x`.
-* `New.GL.columnWeight`, `New.GL.ColouredTableau`, `New.GL.minorProduct`: the weight of a family of
+* `SchurModule.GL.HasLeadingTerm F γ G`: `F` is `G` times the monomial of exponent `γ` plus smaller terms;
+  `SchurModule.GL.rowExpansion x` expands in row `x`.
+* `SchurModule.GL.columnWeight`, `SchurModule.GL.ColouredTableau`, `SchurModule.GL.minorProduct`: the weight of a family of
   coloured columns, its fillings by rows, and the product of the minors of a filling.
-* `New.GL.interlacing l`: the exponents `γ` with `γ i ≤ l i - l (i + 1)` (truncated subtraction).
+* `SchurModule.GL.interlacing l`: the exponents `γ` with `γ i ≤ l i - l (i + 1)` (truncated subtraction).
   For antitone `l`, these are the `γ ≤ l` such that `l - γ` interlaces `l`.
-* `New.GL.exists_bordering`: a filling that avoids `x` is lifted to one whose product of minors has,
+* `SchurModule.GL.exists_bordering`: a filling that avoids `x` is lifted to one whose product of minors has,
   in the variables of row `x`, leading term `X ^ γ` times the old product.
-* `New.GL.degree_rowExpansion_mem_interlacing`: the leading exponent of a Borel semi-invariant in
-  the variables of one row `x` lies in `New.GL.interlacing` of its weight at the colour of `x`.
-* `New.GL.HasLeadingTerm.leadingCoeff_mem_nabla`: the leading coefficient of a semi-invariant in row
+* `SchurModule.GL.degree_rowExpansion_mem_interlacing`: the leading exponent of a Borel semi-invariant in
+  the variables of one row `x` lies in `SchurModule.GL.interlacing` of its weight at the colour of `x`.
+* `SchurModule.GL.HasLeadingTerm.leadingCoeff_mem_nabla`: the leading coefficient of a semi-invariant in row
   `x` is a semi-invariant in the other rows, of the weight lowered by that exponent.
-* `New.GL.exists_isStdMinorFamily`: some finite family of fillings has products of minors that are
+* `SchurModule.GL.exists_isStdMinorFamily`: some finite family of fillings has products of minors that are
   linearly independent and span the semi-invariants of its weight over every ring, recorded as
-  `New.GL.IsStdMinorFamily`.
+  `SchurModule.GL.IsStdMinorFamily`.
 
 Notions from other files:
-* `New.nabla`: For a row colouring c and weight l, the module of Borel semi-invariants: polynomials
+* `SchurModule.nabla`: For a row colouring c and weight l, the module of Borel semi-invariants: polynomials
   f with f(yβ) = ∏β_{τ,ii}^{l(τ,i)} f(y) for generic upper triangular matrices β_τ, one per colour.
-* `New.minor`: For an h-tuple I of rows, the polynomial determinant of the h×h matrix of variables
+* `MatrixAlgebra.minor`: For an h-tuple I of rows, the polynomial determinant of the h×h matrix of variables
   in rows I and the first h columns.
-* `New.GL.alternant`: For x in ℂ^N and l : ℕ → ℕ, the alternant det(x_i^{l(N−1−j)+j}), 0 ≤ i, j < N,
+* `SchurModule.GL.alternant`: For x in ℂ^N and l : ℕ → ℕ, the alternant det(x_i^{l(N−1−j)+j}), 0 ≤ i, j < N,
   if l(N) = 0, and zero otherwise.
 
 ## Relation to the literature
@@ -51,6 +51,8 @@ Invent. Math. 56 (1980); Akin, Buchsbaum, Weyman, Schur functors and Schur compl
 See also `Representations.DiscreteSeries.Character.WeylCharacterFormula`.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
 noncomputable section
@@ -61,7 +63,7 @@ section Bordering
 
 open MvPolynomial Finset MonomialOrder Finsupp Matrix Fin
 
-namespace New.GL
+namespace SchurModule.GL
 
 variable {Φ J m R ι : Type} [DecidableEq m] [CommRing R]
   {F : ι → MvPolynomial ℕ R} {δ : ι → ℕ →₀ ℕ} {G : ι → R} {t : Finset ι} {γ : ℕ →₀ ℕ} {a : R}
@@ -73,12 +75,12 @@ highest index first, so that x₀ ≺ x₁ ≺ …. -/
 def columnOrder : MonomialOrder ℕ := lex (σ := ℕᵒᵈ)
 
 /-- If the exponents `γ` and `δ` agree in the columns beyond `i` and `γ i < δ i`, then `γ` is
-below `δ` in `New.GL.columnOrder`. -/
+below `δ` in `SchurModule.GL.columnOrder`. -/
 lemma columnOrder_lt_of_eq_above {γ : ℕ →₀ ℕ} (i : ℕ) (δ : ℕ →₀ ℕ) (h_eq : ∀ j > i, γ j = δ j)
     (h_lt : γ i < δ i) : γ ≺[columnOrder] δ :=
   ⟨OrderDual.toDual i, h_eq, h_lt⟩
 
-/-- No monomial of F exceeds x^γ in the order `New.GL.columnOrder`, and the coefficient of x^γ in F
+/-- No monomial of F exceeds x^γ in the order `SchurModule.GL.columnOrder`, and the coefficient of x^γ in F
 is G (G = 0 is allowed). -/
 abbrev HasLeadingTerm (F : MvPolynomial ℕ R) (γ : ℕ →₀ ℕ) (G : R) : Prop :=
   columnOrder.degree F ≼[columnOrder] γ ∧ F.coeff γ = G
@@ -177,7 +179,7 @@ variable (S : Type) [CommRing S] (I : ColouredTableau c τ h)
 the minor with rows I_j on the first h_j columns. -/
 def minorProduct : MatrixPoly m S := ∏ j : J, minor S fun s ↦ (I j s).1
 
-/-- The weight `New.diagramWeight N κ` equals the weight `New.GL.columnWeight` of the family having
+/-- The weight `MatrixAlgebra.diagramWeight N κ` equals the weight `SchurModule.GL.columnWeight` of the family having
 `κ τ h` columns of colour `τ` and height `h`, for every `τ` and `h < N τ`: its columns are the
 triples `⟨τ, h, j⟩` with `j < κ τ h`, of colour `τ` and height `h`. -/
 lemma diagramWeight_eq_columnWeight [Fintype Φ] (N : Φ → ℕ) (κ : Φ → ℕ → ℕ) :
@@ -189,8 +191,8 @@ lemma diagramWeight_eq_columnWeight [Fintype Φ] (N : Φ → ℕ) (κ : Φ → �
 
 omit [DecidableEq m] in
 /-- For an assignment I of h_j rows of colour τ_j to each column j, the product of minors
-`New.GL.minorProduct` of I is a Borel semi-invariant: it lies in `New.nabla` for the weight
-`New.GL.columnWeight` of τ, h. -/
+`SchurModule.GL.minorProduct` of I is a Borel semi-invariant: it lies in `SchurModule.nabla` for the weight
+`SchurModule.GL.columnWeight` of τ, h. -/
 lemma minorProduct_mem_nabla : minorProduct R I ∈ nabla R c (columnWeight τ h) := by
   -- each minor is a semi-invariant, and semi-invariants form a graded monoid
   rw [minorProduct, columnWeight]
@@ -198,7 +200,7 @@ lemma minorProduct_mem_nabla : minorProduct R I ∈ nabla R c (columnWeight τ h
   exact fun j _ ↦ minor_mem_nabla fun s ↦ (I j s).prop
 
 /-- Bordering one minor: take a tuple `I` of `k` rows other than `x` and append the row `x` if
-`e = 1`. After `New.GL.rowExpansion x`, the new minor has leading term `X k ^ e` times the old
+`e = 1`. After `SchurModule.GL.rowExpansion x`, the new minor has leading term `X k ^ e` times the old
 minor, where `X k` is the variable of row `x` in column `k`. -/
 lemma hasLeadingTerm_rowExpansion_minor_border {k e : ℕ} (I : Fin k → {a : m // a ≠ x})
     (he_le_one : e ≤ 1) :
@@ -369,7 +371,7 @@ lemma alternant_succ {N : ℕ} (hl_anti : Antitone l) (i : Fin (N + 1)) (x : Fin
       ← rev_bijective.sum_comp (l · - _), -val_rev]
     grind
 
-end New.GL
+end SchurModule.GL
 
 end Bordering
 
@@ -390,7 +392,7 @@ private lemma MvPolynomial.aevalTower_apply {S R A σ : Type*} [CommSemiring S] 
     (p : MvPolynomial σ R) : aevalTower g y p = eval₂ (g : R →+* A) y p :=
   rfl
 
-namespace New.GL
+namespace SchurModule.GL
 
 /-- Let the exponents `n` and `γ` agree outside the columns `i` and `i + 1` and have the same sum
 `n i + n (i + 1) = γ i + γ (i + 1)`, in the pointwise form that a comparison of coefficients
@@ -605,14 +607,14 @@ lemma HasLeadingTerm.leadingCoeff_mem_nabla
   rw [← h_semi, h_lead.coeff_eq] at h_rhs
   exact h_reg.right h_rhs
 
-end New.GL
+end SchurModule.GL
 
 end Interlacing
 
 /-!
 ## The basis theorem and the character identity
 
-The proof of `New.GL.exists_isStdMinorFamily` is an induction on the number of rows by leading
+The proof of `SchurModule.GL.exists_isStdMinorFamily` is an induction on the number of rows by leading
 terms in one row.
 -/
 
@@ -620,7 +622,7 @@ section MinorBasis
 
 open MvPolynomial Finset MonomialOrder Submodule Finsupp Nat
 
-namespace New.GL
+namespace SchurModule.GL
 
 /-- A standard family of fillings `I` for rows coloured by `c` and columns `j` of colour `τ j` and
 height `h j`: each `I i` (a `ColouredTableau`) gives column `j` an `h j`-tuple of rows of colour
@@ -880,7 +882,7 @@ lemma exists_isStdMinorFamily {Φ J m : Type} [Fintype m] [Fintype J] (c : m →
     rw [h_lowered, ← h_rest]
     simp [h_monomial, ← univ.mul_sum, mul_assoc]
 
-end New.GL
+end SchurModule.GL
 
 end MinorBasis
 

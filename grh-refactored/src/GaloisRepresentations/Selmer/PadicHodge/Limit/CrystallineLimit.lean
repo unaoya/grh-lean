@@ -9,39 +9,39 @@ public import NumberTheory.ClassField.GaloisCohomology.PadicRepresentations
 /-!
 # Uniform period bounds and limits of crystalline lattices with bounded jumps
 
-Let `A = New.Period.Amax` and `B = New.Period.Bmax`, with tensor products over `ℤ_p`. A continuous,
+Let `A = PadicHodge.Period.Amax` and `B = PadicHodge.Period.Bmax`, with tensor products over `ℤ_p`. A continuous,
 trace-nondegenerate `p`-adic limit of continuous crystalline representations with jumps in `[0, h]`
 is crystalline. The limit is formulated through representations of the group ring `ℤ_p[G]`,
 restricted along a multiplicative map from a local Galois group.
 
 ## Main definitions and results
 
-* `New.Period.IsCrystallineUpTo`: crystalline with all Hodge–Tate jumps (`New.Period.jump`) in [0,
+* `Selmer.Period.IsCrystallineUpTo`: crystalline with all Hodge–Tate jumps (`PadicHodge.Period.jump`) in [0,
   h].
-* `New.Period.PadicRep`: a matrix representation of Γ over Q̄_p, bundled with its index set.
-* `New.Lift.uniform_period_bound`: one element `a` of the period ring `A = New.Period.Amax` bounds
+* `ClassField.Period.PadicRep`: a matrix representation of Γ over Q̄_p, bundled with its index set.
+* `Selmer.Lift.uniform_period_bound`: one element `a` of the period ring `A = PadicHodge.Period.Amax` bounds
   the denominators of the periods of all crystalline `ℤ_p`-lattices with Hodge–Tate jumps in
-  `[0, h]` (`New.Period.IsCrystallineUpTo`). The element `a` is chosen for the given `Γ`, with its
+  `[0, h]` (`Selmer.Period.IsCrystallineUpTo`). The element `a` is chosen for the given `Γ`, with its
   `OverGp Γ p` instance (the map `toGp` to `G_p`), and for the given `h`.
-* `New.Period.exists_finite_groupRing_quotient`: the image of `ℤ_p[G]` in finitely many continuous
+* `Selmer.Period.exists_finite_groupRing_quotient`: the image of `ℤ_p[G]` in finitely many continuous
   representations is a finite free `ℤ_p`-algebra with the properties
-  `New.Period.IsFiniteGroupRingQuotient`.
-* `New.Period.isCrystalline_of_trace_limit`: the limit theorem.
+  `Selmer.Period.IsFiniteGroupRingQuotient`.
+* `Selmer.Period.isCrystalline_of_trace_limit`: the limit theorem.
 
 Notions from other files:
-* `New.Period.IsCrystalline`: T is crystalline: the elements of B⊗T fixed by all of Γ span B⊗T over
+* `PadicHodge.Period.IsCrystalline`: T is crystalline: the elements of B⊗T fixed by all of Γ span B⊗T over
   B.
-* `New.Period.Amax`: Colmez's period ring A_max, the p-adic completion of A_inf[X]/(pX − ξ).
-* `New.Period.Bmax`: The period ring B = B^+[1/μ] (Colmez's B_max, used in place of Fontaine's
-  B_cris), over which crystalline representations are defined; B^+ = A[1/p] is `New.Period.BPlus`.
-* `New.IsTraceNondeg`: for a representation r, any x in the span of r(G) with tr(x r(g)) = 0 for all
+* `PadicHodge.Period.Amax`: Colmez's period ring A_max, the p-adic completion of A_inf[X]/(pX − ξ).
+* `PadicHodge.Period.Bmax`: The period ring B = B^+[1/μ] (Colmez's B_max, used in place of Fontaine's
+  B_cris), over which crystalline representations are defined; B^+ = A[1/p] is `PadicHodge.Period.BPlus`.
+* `MatrixAlgebra.IsTraceNondeg`: for a representation r, any x in the span of r(G) with tr(x r(g)) = 0 for all
   g is zero.
 * `OverGp Γ p`: a group Γ with a homomorphism `toGp` to G_p = Gal(Q̄_p/Q_p) whose image is open.
-* `New.Period.fixedPeriods ρ B F`: the elements of B ⊗ T fixed by `toGp g ⊗ ρ g` for F-almost all g.
-* `New.Lift.Chart` c with `c.IsChartOf j`: a chart W(F_q)⟦X⟧ → A_inf with coefficients `WittFq c.f`,
+* `PadicHodge.Period.fixedPeriods ρ B F`: the elements of B ⊗ T fixed by `toGp g ⊗ ρ g` for F-almost all g.
+* `PadicHodge.Lift.Chart` c with `c.IsChartOf j`: a chart W(F_q)⟦X⟧ → A_inf with coefficients `WittFq c.f`,
   sending X to z; `IsChartOf j` says that every g in G_p that fixes `WittFq c.f` pointwise and fixes
   θ(z) lies in j(Γ).
-* `New.Lift.AdicBasis I A`: for an ideal I of a ring Λ and a Λ-module A, a topological basis of A
+* `NumberFields.Lift.AdicBasis I A`: for an ideal I of a ring Λ and a Λ-module A, a topological basis of A
   for the I-adic topology, with coordinate forms.
 
 ## Relation to the literature
@@ -51,9 +51,17 @@ Known; see `Lib.PadicHodge.Limit.TraceLimit` and `Lib.PadicHodge.RadiusLemma` fo
 
 /-! ## Crystalline modules with Hodge–Tate jumps in [0, h] -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer
+
+namespace Selmer.Lift
+end Selmer.Lift
+namespace Selmer.Period
+end Selmer.Period
+
 @[expose] public section
 
-namespace New.Period
+namespace Selmer.Period
+open ClassField.Period NumberFields.Period PadicHodge.Period
 
 open TensorProduct Module
 
@@ -79,21 +87,22 @@ noncomputable abbrev applyVec {m : Type*} [Fintype m] (u : T →ₗ[ℤ_[p]] Mat
     (v : m → PadicAlgCl p) : T →ₗ[ℤ_[p]] m → PadicAlgCl p :=
   (Matrix.mulVecBilin ℤ_[p] ℤ_[p]).flip v ∘ₗ u
 
-end New.Period
+end Selmer.Period
 
 /-! ## The uniform period bound -/
 
 section UniformBound
 
-open New.Period TensorProduct Matrix Module Submodule MulSemiringAction Function algebraMap
+open ClassField.Period NumberFields.Period PadicHodge.Period Selmer.Period TensorProduct Matrix Module Submodule MulSemiringAction Function algebraMap
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift in
 /-- **Uniform period bound.** For `Γ` over `G_p` with open image (instance `OverGp Γ p`) and `h : ℕ`
 there is `a` in `A = Amax`, a unit in `B = Bmax`, such that for every crystalline `ρ` on `T` with
 basis `e` and jumps in `[0, h]`: (a) each `a ⊗ t` lies in the `A`-span of the invariants of `A ⊗ T`;
 (b) some `U`, `U'` over `A` have `U U' = a · 1` and `ρ(g) · g(U) = U`, with `ρ(g)` the matrix of
 `ρ g` in `e`: the columns of `U` are invariant vectors.
 Known result: Dwork's trick (an integral crystalline comparison with a uniform denominator). -/
-lemma New.Lift.uniform_period_bound {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ] [OverGp Γ p] (h : ℕ) :
+lemma Selmer.Lift.uniform_period_bound {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ] [OverGp Γ p] (h : ℕ) :
     ∃ a : Amax, IsUnit (a : Bmax) ∧
       ∀ {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] [DecidableEq ι]
         (e : Basis ι ℤ_[p] T) {ρ : Representation ℤ_[p] Γ T}, IsCrystallineUpTo h ρ →
@@ -193,14 +202,15 @@ end UniformBound
 A continuous, trace-nondegenerate `p`-adic limit of continuous crystalline representations with
 jumps in `[0, h]` is crystalline.
 
-Representations of a compact group `G` are extended to the group ring (`New.Period.groupRingHom`)
+Representations of a compact group `G` are extended to the group ring (`Selmer.Period.groupRingHom`)
 and restricted along a multiplicative map `w : Δ →* ℤ_p[G]` from a local Galois group
-(`New.Period.viaGroupRing`).
+(`Selmer.Period.viaGroupRing`).
 -/
 
 section CrystallineLimit
 
-namespace New.Period
+namespace Selmer.Period
+open ClassField.Period NumberFields.Period PadicHodge.Period
 
 open TensorProduct Matrix MonoidAlgebra Submodule Finset LinearMap Algebra Module Lift nsmulRange
   NeZero ContinuousMap Set Metric IsLocalRing PadicInt WittVector
@@ -712,6 +722,6 @@ lemma isCrystalline_of_trace_limit [IsTopologicalGroup G]
     mapsTo_span (f := periodTensorMap A Bmax (applyVec (u ()).toLinearMap v))
       (fun y hy ↦ fixedPeriods.periodTensorMap_mem (by simp [hu]) hy) hδ_span
 
-end New.Period
+end Selmer.Period
 
 end CrystallineLimit

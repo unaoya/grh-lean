@@ -15,9 +15,10 @@ Source: new. Lattice basis, frame discriminant and link for the Bessel series, d
 proof.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

@@ -21,6 +21,8 @@ the lifts are integral away from the twist modulus and their conjugates for
 the trivial twist are bounded. The restrictions still span the source space.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -150,7 +152,7 @@ lemma span_isShort_eq_top_gridLevelForm : span ℂ {φ : D.GridLevelForm D.m |
     (D.lastPathDetExp true 0))
       (principalLevel (D.LastPathIndex true 0) D.gridLevelGen) |
         IsIntegralAndWeylNormSqLe (exp (D.x ^ 99 * D.b ^ 2)) φ.1} = ⊤ := by
-    refine New.span_isShort_eq_top
+    refine AutomorphicForm.span_isShort_eq_top
       (D.classAut_eq_bot_of_le_chosenLevel
         (D.principalLevel_le_chosenLevel piM_dvd_gridLevelGen) h_card)
       P.conductor_mem_differentIdeal (by grw [boxes_lastPathColumns_le_natB_mul true zero_le,

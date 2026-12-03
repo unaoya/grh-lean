@@ -14,23 +14,25 @@ automorphism `P.galOfPlace s v`. This file builds the Weil data of `E`.
 
 ## Main definitions and results
 
-* `New.Parameters.α`: the idele with component 1/P'(ζ) at the places that divide
-  `New.Parameters.betaKInE` and 1 elsewhere.
-* `New.Parameters.instWeilDataE`: the Weil data, with ȷ = −1/√−d.
-* `New.Parameters.ideleAbs_alpha_eq_prod`: the idele norm of `α` is the product of the absolute
+* `CyclotomicTower.Parameters.α`: the idele with component 1/P'(ζ) at the places that divide
+  `CyclotomicTower.Parameters.betaKInE` and 1 elsewhere.
+* `CyclotomicTower.Parameters.instWeilDataE`: the Weil data, with ȷ = −1/√−d.
+* `CyclotomicTower.Parameters.ideleAbs_alpha_eq_prod`: the idele norm of `α` is the product of the absolute
   values of the relative different at the infinite places.
 
 Notions from other files:
-* `New.Parameters`: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with
-  `d ≡ q₀/2 - 1 mod q₀`; `New.Parameters.q₁` is `3 ^ c * 2 ^ s * q₀`, with `c = ⌊log₃ s⌋ + 5`.
-* `New.Parameters.Φ`: `P.Φ s` is the group of infinite places of `E`. It is distinct from the bare
-  `Φ` of the CM type of `E` (`New.CMType`): `Φ v : E →+* ℂ` is the embedding over `K` inducing `v`.
-* `New.WeilData`: an imaginary element ȷ, a finite idele α and a splitting character υ.
-* `New.chiFin`: the character x ↦ υ(x)|x|^(−1/2) of the finite ideles of `E`, x being extended by
+* `CyclotomicTower.Parameters`: a multiple `q₀` of `1680 = 16 · 3 · 5 · 7` and a prime `d` with
+  `d ≡ q₀/2 - 1 mod q₀`; `CyclotomicTower.Parameters.q₁` is `3 ^ c * 2 ^ s * q₀`, with `c = ⌊log₃ s⌋ + 5`.
+* `CyclotomicTower.Parameters.Φ`: `P.Φ s` is the group of infinite places of `E`. It is distinct from the bare
+  `Φ` of the CM type of `E` (`NumberFields.CMType`): `Φ v : E →+* ℂ` is the embedding over `K` inducing `v`.
+* `Weil.WeilData`: an imaginary element ȷ, a finite idele α and a splitting character υ.
+* `Weil.chiFin`: the character x ↦ υ(x)|x|^(−1/2) of the finite ideles of `E`, x being extended by
   1 at infinity.
-* `New.Parameters.relDifferentGen`: P'(ζ), the value at `ζ` of the derivative of the cyclotomic
+* `CyclotomicTower.Parameters.relDifferentGen`: P'(ζ), the value at `ζ` of the derivative of the cyclotomic
   polynomial of order `q₁`; it generates the different of `E/K`.
 -/
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -39,14 +41,14 @@ noncomputable section
 /-!
 ## The idele α and the Weil data of E
 
-* `New.Parameters.v_alpha_mul_star_mul_relDifferentGen`: α·ᾱ·P'(ζ) is a unit at every finite place.
+* `CyclotomicTower.Parameters.v_alpha_mul_star_mul_relDifferentGen`: α·ᾱ·P'(ζ) is a unit at every finite place.
 -/
 
 section WeilDataOfE
 
 open Ideal NumberField RingOfIntegers Polynomial IsDedekindDomain.HeightOneSpectrum NeZero Nat
 
-namespace New
+namespace CyclotomicTower
 
 /-- The multiplicative map `E → 𝔸f E` that puts `x` at the places of `S` and `1` at the other
 places. With `e` the idempotent of `S` it is `x ↦ e x + (1 - e)`. -/
@@ -70,9 +72,9 @@ lemma diagonalAtPlaces_apply {E : Type*} [Field E] [NumberField E] (S : Set (Fin
     diagonalAtPlaces S x w = if w ∈ S then algebraMap E (𝔸f E) x w else 1 := by
   by_cases hw : w ∈ S <;> simp [hw]
 
-end New
+end CyclotomicTower
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 variable {P : Parameters} {s : ℕ}
 
@@ -340,13 +342,13 @@ lemma v_weilData_j_mul_alpha_mul_star (w : FinPlace (P.E s)) :
       WithZero.exp (multiplicity w.asIdeal (differentIdeal ℤ (𝓞 (P.E s))) : ℤ) :=
   WeilData.self_dual w
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end WeilDataOfE
 
 /-! ## The idele norm and the additive character -/
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 open NumberField Finset Circle InfinitePlace
 
@@ -374,6 +376,6 @@ images under a multiplicative map `ι` to a normed field have norm one. -/
     [MonoidHomClass F ℂ R] (ι : F) (z : 𝔸f (P.E s)) : ‖ι (stdLattice.selfDualAddChar (P.E s) z)‖ = 1 :=
   ((ι : ℂ →* R).isOfFinOrder (isOfFinOrder_ψf _)).norm_eq_one
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end

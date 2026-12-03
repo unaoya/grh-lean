@@ -6,35 +6,35 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 /-!
 # Norm bound for Schur matrices and basic facts on the weight representations
 
-Let `S(z) = New.schur κ z` be the Schur matrix of rectangular complex matrices `z τ` of size
-`n' τ × n τ`, assuming `New.FitsRanks n n' κ`. Let `G` and `G'` be the integral Gram matrices
-`New.weylGram` for `n` and for `n'`. The file gives a formula for `S(w)ᴴ G' S(z)` and bounds the
+Let `S(z) = SchurModule.schur κ z` be the Schur matrix of rectangular complex matrices `z τ` of size
+`n' τ × n τ`, assuming `MatrixAlgebra.FitsRanks n n' κ`. Let `G` and `G'` be the integral Gram matrices
+`SchurModule.weylGram` for `n` and for `n'`. The file gives a formula for `S(w)ᴴ G' S(z)` and bounds the
 norm of `S(z)` for these forms. It then proves base change, integrality and invariance of the Gram
-pairing for the matrices `New.weylRep` and the action `New.Space.weightRep` of the rational unitary
-group of `New.stdSpace`.
+pairing for the matrices `SchurModule.weylRep` and the action `UnitaryGroups.Space.weightRep` of the rational unitary
+group of `UnitaryGroups.stdSpace`.
 
 ## Main definitions and results
 
-* `New.GL.schur_conjTranspose_weylGram_schur`: `S(w)ᴴ G' S(z) = ∏ det(wᴴ z) ^ d · G S(wᴴ z)`, with
-  `d = New.schurDetExp n n' κ` the number of columns of height `#(n τ)` if `#(n τ) < #(n' τ)`, and
+* `AutomorphicForm.GL.schur_conjTranspose_weylGram_schur`: `S(w)ᴴ G' S(z) = ∏ det(wᴴ z) ^ d · G S(wᴴ z)`, with
+  `d = MatrixAlgebra.schurDetExp n n' κ` the number of columns of height `#(n τ)` if `#(n τ) < #(n' τ)`, and
   `0` otherwise.
-* `New.weylNormSq_schur_le`: there are numbers `ρ τ i ≥ 0` (in the proof, the squares of the sorted
+* `AutomorphicForm.weylNormSq_schur_le`: there are numbers `ρ τ i ≥ 0` (in the proof, the squares of the sorted
   singular values). Their sum over `i < #(n τ)` is at most the sum of the squared absolute values of
   the entries of `z τ`. The Schur matrix multiplies the squared norm by at most the product of the
-  `ρ τ i`, to the powers given by the weight `New.diagramWeight`.
-* `New.stdSpace_weightRep_apply`, `New.map_weightRep`: γ acts by `New.weylRep` at the matrices
+  `ρ τ i`, to the powers given by the weight `MatrixAlgebra.diagramWeight`.
+* `AutomorphicForm.stdSpace_weightRep_apply`, `AutomorphicForm.map_weightRep`: γ acts by `SchurModule.weylRep` at the matrices
   Φ_τ(γ̄), also after a ring map σ out of ℂ. Here Φ_τ is the embedding that the CM type chooses at
   τ.
-* `New.gramForm_conjWeylRep`, `New.gramForm_map_weightRep`: the Gram pairing `New.gramForm` is
+* `AutomorphicForm.gramForm_conjWeylRep`, `AutomorphicForm.gramForm_map_weightRep`: the Gram pairing `DiscreteSeries.gramForm` is
   invariant under the compact unitary groups, and under rational γ after any ring endomorphism σ of
   ℂ.
 
 Notions from other files:
-* `New.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
+* `SchurModule.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
   coordinates of b'_i(zy) in the family b_j(y)·∏_τ det(y_τ)^{d_τ}. Here b'_i and b_j are the
-  standard basis polynomials in the rows n' and n, and d is given by `New.schurDetExp`.
-* `New.conjWeylRep`: The action of ∏_τ U(s) on coordinate vectors of weight κ by `New.weylRep` at
-  the complex conjugate matrices; `New.Space.weightRep` is its restriction to rational points.
+  standard basis polynomials in the rows n' and n, and d is given by `MatrixAlgebra.schurDetExp`.
+* `DiscreteSeries.conjWeylRep`: The action of ∏_τ U(s) on coordinate vectors of weight κ by `SchurModule.weylRep` at
+  the complex conjugate matrices; `UnitaryGroups.Space.weightRep` is its restriction to rational points.
 
 ## Relation to the literature
 
@@ -48,14 +48,19 @@ ch. 5; Howe, Perspectives on invariant theory, 1995.
 /-!
 ## Adjoint formula for Schur matrices and the norm bound
 
-The Hermitian forms are `New.weylNormSq` (`ξ ↦ re (ξ* G ξ)`), and `z τ` has size `n' τ × n τ`.
-`New.FitsRanks n n' κ` is assumed: `#(n τ) ≤ #(n' τ)`, and `κ τ` has no column of height strictly
+The Hermitian forms are `SchurModule.weylNormSq` (`ξ ↦ re (ξ* G ξ)`), and `z τ` has size `n' τ × n τ`.
+`MatrixAlgebra.FitsRanks n n' κ` is assumed: `#(n τ) ≤ #(n' τ)`, and `κ τ` has no column of height strictly
 between the two.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.GL
+end AutomorphicForm.GL
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open Finset Matrix ComplexOrder MatrixOrder «GL» Complex
 
@@ -63,6 +68,7 @@ variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
   {n n' : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)]
   [∀ τ : Φ, Fintype (n' τ)] [∀ τ : Φ, DecidableEq (n' τ)] {κ : Φ → ℕ → ℕ}
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The adjoint formula: let `w`, `z` be families of complex `n' τ × n τ` matrices, and assume
 `FitsRanks n n' κ`: at each `τ`, `#(n τ) ≤ #(n' τ)` and `κ τ h = 0` for `#(n τ) < h < #(n' τ)`. Let
 `G` and `G'` be the integer Gram matrices `weylGram` for `n` and `n'`, taken in `ℂ`, and let
@@ -274,19 +280,19 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' 
       rw [← mul_assoc, ← NNReal.coe_mul]
       exact mul_le_mul_of_nonneg_right (mod_cast h_le) (weylNormSq_nonneg ξ)
 
-end New
+end AutomorphicForm
 
 /-!
 ## Base change, integrality and invariant metric of weight representations
 
-`New.weylRep κ e g` is ∏_τ det(g_τ)^e_τ times the Schur matrix of g.
+`SchurModule.weylRep κ e g` is ∏_τ det(g_τ)^e_τ times the Schur matrix of g.
 -/
 
 section WeightRepBasic
 
 open Matrix ComplexConjugate Units
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {T R S : Type} [CommRing R] [CommRing S] [Fintype T] [DecidableEq T]
@@ -294,14 +300,14 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   (γ : U (stdSpace E n).J) (v : WeylIndex n κ → ℂ)
 
 /-- Base change: applying a ring map f entrywise to the matrices g_τ applies f entrywise to the
-matrix `New.weylRep` κ e g (∏_τ det(g_τ)^{e_τ} times the Schur matrix of g). -/
+matrix `SchurModule.weylRep` κ e g (∏_τ det(g_τ)^{e_τ} times the Schur matrix of g). -/
 lemma weylRep_map {κ : T → ℕ → ℕ} {e : T → ℤ} (f : R →+* S) (g : T → GL n R) :
     weylRep κ e (fun τ : T ↦ GeneralLinearGroup.map f (g τ)) = (weylRep κ e g).map f := by
   -- `coe_units_zpow` is left out: with it this simp call does not close the goal.
   exact ext (by simp [weylRep, schur_map, ← map_zpow, Units.smul_def, f.map_det, -coe_units_zpow])
 
 /-- Integrality: if every g_τ is an invertible matrix over the subring A (with inverse over A,
-`New.intGL`), then every entry of `New.weylRep` κ e g lies in A. -/
+`MatrixAlgebra.intGL`), then every entry of `SchurModule.weylRep` κ e g lies in A. -/
 lemma weylRep_entry_mem {κ : T → ℕ → ℕ} {e : T → ℤ} (A : Subring R) {g : T → GL n R}
     (h_mem_intGL : ∀ τ : T, g τ ∈ intGL n A) (i j : WeylIndexFamily (fun _ : T ↦ n) κ) :
     weylRep κ e g i j ∈ A := by
@@ -320,7 +326,7 @@ lemma stdSpace_ratEmbed_apply (w : NumberField.InfinitePlace E) :
   erw [Subtype.coe_mk]
   aesop
 
-/-- On the definite space `New.stdSpace`, γ acts by `New.weylRep` at the family of matrices
+/-- On the definite space `UnitaryGroups.stdSpace`, γ acts by `SchurModule.weylRep` at the family of matrices
 Φ_τ(γ̄). -/
 lemma stdSpace_weightRep_apply :
     (stdSpace E n).weightRep κ e γ v =
@@ -352,7 +358,7 @@ lemma gramForm_conjWeylRep {κ : T → ℕ → ℕ} {e : T → ℤ} (x : T → U
     simp [GL.schur_conjTranspose_weylGram_schur .refl, h_unitary]
   simp [h_rep, gramForm, star_mulVec, dotProduct_mulVec, h_gram, ← mul_assoc, h_factor]
 
-/-- After a ring map σ out of ℂ, γ acts by `New.weylRep` at the matrices σ(Φ_τ(γ̄)). -/
+/-- After a ring map σ out of ℂ, γ acts by `SchurModule.weylRep` at the matrices σ(Φ_τ(γ̄)). -/
 lemma map_weightRep (σ : ℂ →+* R) (γ : U (stdSpace E n).J) (v : WeylIndex n κ → ℂ) :
     σ ∘ (stdSpace E n).weightRep κ e γ v =
       weylRep κ e (fun τ : NumberField.InfinitePlace E ↦
@@ -378,6 +384,6 @@ lemma gramForm_map_weightRep (σ : ℂ →+* ℂ) (γ : U (stdSpace E n).J) (u v
     exact map_star_complex (σ.comp (Φ τ)) _
   rw [h_rep, h_rep, gramForm_conjWeylRep]
 
-end New
+end AutomorphicForm
 
 end WeightRepBasic

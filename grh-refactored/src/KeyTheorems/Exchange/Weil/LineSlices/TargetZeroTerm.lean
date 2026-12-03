@@ -25,7 +25,7 @@ vectors in the mixed models of the Weil representation at the real places.
   place act on zero terms when `2 ∣ card n`.
 
 Notions from other files:
-* `New.Space.Splitting V' V p`: a decomposition of `V'` into isotropic frames `l`, `k` with `p`
+* `UnitaryGroups.Space.Splitting V' V p`: a decomposition of `V'` into isotropic frames `l`, `k` with `p`
   columns and an isometric copy of `V`; `kAdelic`, `lAdelic`, `iAdelic` are its adelic frames, and
   `IsBaseAdapted` says that together they are orthonormal at the infinite places and integral at the
   finite places.
@@ -44,14 +44,16 @@ Source: known. The sources are listed in Lib.Weil.MixedModel.ZeroTerm.
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-!
 ## The zero term along `Hom(W, B)` at the real places

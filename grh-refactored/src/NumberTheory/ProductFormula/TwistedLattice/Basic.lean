@@ -13,9 +13,10 @@ Each twist gives a linear lift and an integral submodule of the lift space at ea
 Source: new. Definitions and estimates set up for this proof.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

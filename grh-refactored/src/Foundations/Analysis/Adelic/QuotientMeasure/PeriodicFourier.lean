@@ -9,13 +9,15 @@ A family of continuous unitary characters that separates points of the quotient 
 Fourier inversion and a vanishing criterion for periodic functions.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 section PeriodicFourier
 
 open MeasureTheory ContinuousMap Set Submodule Complex QuotientAddGroup DFunLike
 
-namespace New
+namespace Analysis
 
 variable {B : Type*} [AddCommGroup B] [TopologicalSpace B]
 
@@ -214,6 +216,6 @@ lemma eq_zero_of_quotMean_mul_eq_zero [hχ : IsDualFamily B₀ χ] (hF : IsContP
 
 end IsDualFamily
 
-end New
+end Analysis
 
 end PeriodicFourier

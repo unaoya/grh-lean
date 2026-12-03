@@ -9,6 +9,11 @@ The standard data specify the group, the ramified places, and the hypotheses use
 the representations and labels of the regular family.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Selmer
+end New.Selmer
+
 @[expose] public section
 
 open GoodTwists
@@ -16,6 +21,7 @@ open GoodTwists
 open FiniteGL
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 open Matrix.GeneralLinearGroup Polynomial Units GaloisRep AlgHeckeChar WeilData AutChar.HasWeight
@@ -24,7 +30,7 @@ section StandardLevel
 
 variable {P : Parameters} (D : Data P) (p : ℕ) [ThePrime p]
 
-/-- `D.E` is a `New.CMFieldWithRoot5040`. Its embedding in `Ω` factors through the cyclotomic field
+/-- `D.E` is a `Selmer.CMFieldWithRoot5040`. Its embedding in `Ω` factors through the cyclotomic field
 of conductor `D.cyclotomicConductor`. -/
 noncomputable instance : CMFieldWithRoot5040 D.E :=
   {((cycloField _).val.comp P.toCycloField).toAlgebra with}
@@ -68,7 +74,7 @@ variable [PadicIso p]
 
 /-- The p-adic avatar, through ι, of the base change to E of ϑ⁻¹: a character of the absolute
 Galois group of E with values in ℚ̄_p. Here ι is the isomorphism of ℂ with ℚ̄_p that the instance
-`New.PadicIso p` fixes. -/
+`NumberFields.PadicIso p` fixes. -/
 noncomputable def _root_.New.Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl p :=
   (coeHom (PadicAlgCl p)).comp (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar
 
@@ -82,6 +88,7 @@ For the level places L = `D.levelPlaces ϑ`, the chosen places of L are chosen i
 `New.Data.IsChosen`, lie above p₀ or p₁ and are outside the modulus of ϑ.
 -/
 
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Each chosen place of the level places `D.levelPlaces ϑ` is chosen in the sense of
 `New.Data.IsChosen`, the tame part of `ϑ` is trivial there, and it lies above `p₀` or `p₁`. -/
 lemma New.Selmer.isChosen_chosenPlace {P : Parameters} {D : Data P} (ϑ : D.TameChar)
@@ -94,6 +101,7 @@ lemma New.Selmer.isChosen_chosenPlace {P : Parameters} {D : Data P} (ϑ : D.Tame
   ⟨h_chosen, ϑ.tamePart_eq_one_of_isChosen h_chosen, h_chosen.mem_placesAboveM⟩
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 /-- Main-summand conditions specialized to the level and weights of the admissible data. -/

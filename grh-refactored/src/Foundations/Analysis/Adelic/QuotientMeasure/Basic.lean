@@ -9,25 +9,25 @@ public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 # Quotient measures via cutoffs: unfolding, covolume, unimodularity, periodic means
 
 A group `H` with a measure `ν` acts on a measure space `(X, μ)`. Integration over `H \ X` is done on
-`X` itself. A cutoff (`New.IsCutoff ν β`) is a measurable `β : X → [0, ∞]` with
+`X` itself. A cutoff (`Analysis.IsCutoff ν β`) is a measurable `β : X → [0, ∞]` with
 `∫ β (h • x) dν(h) = 1` for every `x`. For a discrete subgroup `Γ` of a group `G` with counting
 measure, and a Haar measure `μ` on `G`, `Γ.quotMeasure μ` integrates over `Γ \ G`, and its total
 mass is the covolume of `Γ`.
 
 ## Main definitions and results
 
-* `New.orbitMeasure`: the measure `β μ` on `X`, for the chosen weight `β = New.chosenCutoff ν`. It
-  is meant for `H`-invariant integrands, and for actions where a cutoff exists (`New.HasCutoff`);
-  then `β` is a cutoff (`New.isCutoff_chosenCutoff`).
-* `New.IsCutoff.measurePreserving`, `New.measurePreserving_orbitMeasure`: the map `(x, h) ↦ h • x`
+* `Analysis.orbitMeasure`: the measure `β μ` on `X`, for the chosen weight `β = Analysis.chosenCutoff ν`. It
+  is meant for `H`-invariant integrands, and for actions where a cutoff exists (`Analysis.HasCutoff`);
+  then `β` is a cutoff (`Analysis.isCutoff_chosenCutoff`).
+* `Analysis.IsCutoff.measurePreserving`, `Analysis.measurePreserving_orbitMeasure`: the map `(x, h) ↦ h • x`
   carries `(β μ) × ν` to `μ`; the other results on unfolding follow from this and Fubini's theorem.
-* `New.identDistrib_orbitMeasure_of_unfold`, `New.identDistrib_orbitMeasure`: invariant functions
+* `Analysis.identDistrib_orbitMeasure_of_unfold`, `Analysis.identDistrib_orbitMeasure`: invariant functions
   have the same distribution for every measure that unfolds to `μ`. So the choice of cutoff does not
   matter when `ν` is inversion invariant and `μ` is invariant, both s-finite.
-* `New.integral_quotMeasure_tsum`: `∫_{Γ\G} ∑_γ f(γ g) = ∫_G f`.
-* `New.isMulRightInvariant_of_finite_covolume`: a group with a discrete subgroup of finite covolume
+* `Analysis.integral_quotMeasure_tsum`: `∫_{Γ\G} ∑_γ f(γ g) = ∫_G f`.
+* `Analysis.isMulRightInvariant_of_finite_covolume`: a group with a discrete subgroup of finite covolume
   is unimodular.
-* `New.quotMean_tsum_eq_integral`: the mean of `x ↦ ∑ γ, F (γ + x)` is `∫ F dμ` divided by the
+* `Analysis.quotMean_tsum_eq_integral`: the mean of `x ↦ ∑ γ, F (γ + x)` is `∫ F dμ` divided by the
   covolume.
 
 ## Relation to the literature
@@ -50,6 +50,11 @@ Intégration VII, 1963.
 The definitions have additive versions, except `Subgroup.FixesLeft`.
 -/
 
+open Analysis MatrixAlgebra
+
+namespace Analysis.IsDualFamily
+end Analysis.IsDualFamily
+
 @[expose] public section
 
 section
@@ -60,14 +65,14 @@ variable {S : Type} [Group S] [MeasurableSpace S]
 
 /-- The sublevel set `{s | f s ≤ r}` of a continuous function `f` has nonzero measure when
 `f 1 < r`, for a measure `ν` that is positive on nonempty open sets. -/
-lemma New.measure_sublevel_ne_zero (ν : Measure S) [TopologicalSpace S] [ν.IsOpenPosMeasure]
+lemma Analysis.measure_sublevel_ne_zero (ν : Measure S) [TopologicalSpace S] [ν.IsOpenPosMeasure]
     {f : S → ℝ} {r : ℝ} (h_one : f 1 < r := by simp) (hf : Continuous f := by fun_prop) :
     ν {s : S | f s ≤ r} ≠ 0 :=
   (ν.measure_pos_of_mem_nhds (hf.tendsto 1 (ge_mem_nhds h_one))).ne'
 
 end
 
-namespace New
+namespace Analysis
 
 open MeasureTheory Matrix Matrix.Norms.Operator
 
@@ -99,7 +104,7 @@ lemma intertwiningMean_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopolo
     _ = ∫ g, S y * (S g * M * R g⁻¹) ∂ν := by simp [Matrix.mul_assoc, ← R.map_mul y⁻¹]
     _ = S y * B := h_lin (mulLinearMap ℂ (S y))
 
-end New
+end Analysis
 
 section QuotientMeasureDefs
 
@@ -108,19 +113,19 @@ open MeasureTheory Measure
 variable {H X G : Type*} [MeasurableSpace H] [MeasurableSpace X] [SMul H X] (ν : Measure H)
   (μ : Measure X) [Group G] (N : Subgroup G)
 
-namespace New
+namespace Analysis
 
 /-- The property that β: X → [0, ∞] is measurable and ∫_H β(hx) dν(h) = 1 for every x in X. -/
 @[to_additive IsAddCutoff]
 def IsCutoff (β : X → ENNReal) : Prop := Measurable β ∧ ∀ x : X, ∫⁻ h : H, β (h • x) ∂ν = 1
 
 /-- A chosen weight for the action of `H`, with measure `ν`, on `X`. It is a cutoff when the action
-has one (`New.isCutoff_chosenCutoff`); otherwise it is an unspecified function. -/
+has one (`Analysis.isCutoff_chosenCutoff`); otherwise it is an unspecified function. -/
 @[to_additive chosenAddCutoff]
 noncomputable abbrev chosenCutoff : X → ENNReal := Classical.epsilon (IsCutoff ν)
 
-/-- The measure βμ on X for the weight β = `New.chosenCutoff ν`. When a cutoff exists
-(`New.HasCutoff`), ν is inversion invariant and μ is H-invariant, both s-finite, integrating an
+/-- The measure βμ on X for the weight β = `Analysis.chosenCutoff ν`. When a cutoff exists
+(`Analysis.HasCutoff`), ν is inversion invariant and μ is H-invariant, both s-finite, integrating an
 H-invariant function against it gives the integral over H\X, for every choice of cutoff. -/
 @[to_additive addOrbitMeasure]
 noncomputable abbrev orbitMeasure : Measure X := μ.withDensity (chosenCutoff ν)
@@ -164,14 +169,14 @@ noncomputable abbrev _root_.Subgroup.quotMeasure [MeasurableSpace G]
     (μ : Measure G := by volume_tac) : Measure G :=
   orbitMeasure (@count N _) μ
 
-end New
+end Analysis
 
 end QuotientMeasureDefs
 
 /-!
 ## Independence of the cutoff and unfolding
 
-* `New.lintegral_orbitMeasure_lintegral`: unfolding for lower integrals,
+* `Analysis.lintegral_orbitMeasure_lintegral`: unfolding for lower integrals,
   `∫_{H\X} ∫_H f(h • x) = ∫_X f`.
 -/
 
@@ -183,14 +188,14 @@ variable {H X W Y : Type*} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSp
   [MeasurableSpace Y] [NormedAddCommGroup W] [NormedSpace ℝ W] [BorelSpace W]
   {F : X → Y} {f : X → W}
 
-namespace New
+namespace Analysis
 
 to_additive_name_hint Quot AddQuot
 
 /-- A measure that unfolds to `μ` computes the quotient measure. Suppose that the action of `H` on
 `X` has a cutoff for `ν` (a weight with integral one over each orbit), let `σ` carry `ρ` to `ν`, and
 let `(z, l) ↦ σ l • T z` carry `m × ρ` to `μ`, with `T` measurable. Then a measurable `H`-invariant
-function `F` has the same distribution under `New.orbitMeasure ν μ` (`μ` weighted by a chosen
+function `F` has the same distribution under `Analysis.orbitMeasure ν μ` (`μ` weighted by a chosen
 cutoff) as `F ∘ T` under `m`. -/
 @[to_additive identDistrib_addOrbitMeasure_of_unfold]
 lemma identDistrib_orbitMeasure_of_unfold [SMul H X] [MeasurableSMul₂ H X] {ν : Measure H}
@@ -307,7 +312,7 @@ lemma measurePreserving_orbitMeasure [IsInvInvariant ν] [c : HasCutoff ν X] :
 
 /-- Let the action of H on X have a cutoff for the inversion invariant measure ν and let the
 invariant measure μ be positive on nonempty open sets. An H-stable property that holds almost
-everywhere for the quotient measure `New.orbitMeasure` holds on a dense subset of X. -/
+everywhere for the quotient measure `Analysis.orbitMeasure` holds on a dense subset of X. -/
 lemma dense_of_ae_orbitMeasure [IsInvInvariant ν] [c : HasCutoff ν X] [TopologicalSpace X]
     [BorelSpace X] [μ.IsOpenPosMeasure]
     {p : X → Prop} (h_stable : ∀ (h : H) (x : X), p x → p (h • x))
@@ -334,22 +339,22 @@ lemma lintegral_orbitMeasure_lintegral [IsInvInvariant ν] [c : HasCutoff ν X] 
   rw [← (measurePreserving_orbitMeasure (ν := ν)).lintegral_comp hf]
   exact lintegral_lintegral (by fun_prop)
 
-end New
+end Analysis
 
 end QuotientMeasure
 
 /-!
 ## Existence of cutoffs and unfolding a sum over a discrete subgroup
 
-* `New.hasCutoff_of_proper`: a proper action on a σ-compact Hausdorff space has a cutoff.
-* `New.hasCutoff_count`: a discrete subgroup `Γ` acting on `G` by left translation has a cutoff.
+* `Analysis.hasCutoff_of_proper`: a proper action on a σ-compact Hausdorff space has a cutoff.
+* `Analysis.hasCutoff_count`: a discrete subgroup `Γ` acting on `G` by left translation has a cutoff.
 -/
 
 section CutoffExistence
 
 open MeasureTheory Measure Set ENNReal
 
-namespace New
+namespace Analysis
 
 variable {I H X G : Type*} [MeasurableSpace I] [MeasurableSpace H] [Countable I] [Group G]
   [MeasurableSingletonClass I] [MeasurableSingletonClass H] [MeasurableSpace X] [TopologicalSpace G]
@@ -515,24 +520,24 @@ lemma integral_quotMeasure_tsum {f : G → ℂ} (hf : Integrable f μ) :
       ∫ g : G, ∑' γ : Γ, f (γ * g) ∂Γ.quotMeasure μ = ∫ g : G, f g ∂μ :=
   ⟨integrable_quotMeasure_tsum Γ hf, integral_quotMeasure_tsum_eq Γ hf⟩
 
-end New
+end Analysis
 
 end CutoffExistence
 
 /-!
 ## Transport along equivariant measure preserving maps
 
-Integrals over a quotient `H \ X` are integrals against the measure `New.orbitMeasure ν μ`, which is
+Integrals over a quotient `H \ X` are integrals against the measure `Analysis.orbitMeasure ν μ`, which is
 `μ` weighted by a chosen cutoff. It depends on that choice, so only invariant functions have a well
 defined distribution; results are stated with `IdentDistrib`.
 
-* `New.identDistrib_orbitMeasure_comp`: change of variables along an equivariant measure preserving
+* `Analysis.identDistrib_orbitMeasure_comp`: change of variables along an equivariant measure preserving
   map.
 -/
 
 section QuotientTransport
 
-open MeasureTheory ProbabilityTheory New
+open MeasureTheory ProbabilityTheory
 
 variable {H X H' Y Z : Type*} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSpace H']
   [MeasurableSpace Y] [MeasurableSpace Z] [Group H] [MulAction H X] [MeasurableInv H]
@@ -543,7 +548,7 @@ variable {H X H' Y Z : Type*} [MeasurableSpace H] [MeasurableSpace X] [Measurabl
 `T (h • x) = σ h • T x`. For a measurable `H'`-invariant `F` on `Y`, the function `F ∘ T` on `H \ X`
 and the function `F` on `H' \ Y` have the same distribution. -/
 @[to_additive identDistrib_addOrbitMeasure_comp]
-lemma New.identDistrib_orbitMeasure_comp [SMul H' Y] [MeasurableSMul₂ H' Y] {ν' : Measure H'}
+lemma Analysis.identDistrib_orbitMeasure_comp [SMul H' Y] [MeasurableSMul₂ H' Y] {ν' : Measure H'}
     {μ' : Measure Y} [HasCutoff ν' Y] {σ : H → H'} (hσ : MeasurePreserving σ ν ν') {T : X → Y}
     (hT : MeasurePreserving T μ μ') (h_equiv : ∀ (a : H) (x : X), T (a • x) = (σ a : H') • T x)
     {F : Y → Z} (hF_inv : ∀ (a : H') (y : Y), F (a • y) = F y) (hF : Measurable F := by fun_prop) :
@@ -561,7 +566,7 @@ lemma New.identDistrib_orbitMeasure_comp [SMul H' Y] [MeasurableSMul₂ H' Y] {�
 /-- If `μ` is right invariant on the group `X` and `(h • x) * g = h • (x * g)`, then right
 translation by `g` does not change the distribution on `H \ X` of a measurable `H`-invariant
 function. -/
-lemma New.identDistrib_orbitMeasure_mul_right [Group X] [MeasurableMul₂ X] [IsScalarTower H X X]
+lemma Analysis.identDistrib_orbitMeasure_mul_right [Group X] [MeasurableMul₂ X] [IsScalarTower H X X]
     [μ.IsMulRightInvariant] (g : X) {F : X → Z} (hF_inv : ∀ (h : H) (y : X), F (h • y) = (F y : Z))
     (hF : Measurable F := by fun_prop) :
     IdentDistrib (fun x : X ↦ F (x * g)) F (orbitMeasure ν μ) (orbitMeasure ν μ) :=
@@ -573,14 +578,14 @@ end QuotientTransport
 /-!
 ## Unimodularity and finite covolume of cocompact discrete subgroups
 
-* `New.isFiniteMeasure_quotMeasure_of_cocompact`: a cocompact discrete subgroup has finite covolume.
+* `Analysis.isFiniteMeasure_quotMeasure_of_cocompact`: a cocompact discrete subgroup has finite covolume.
 -/
 
 section Unimodular
 
 open MeasureTheory Set Measure NeZero
 
-namespace New
+namespace Analysis
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
@@ -703,11 +708,11 @@ lemma rightHaarScale_spec (μ : Measure G) [IsHaarMeasure μ] [μ.IsMulRightInva
       (le_iSup_of_le ⟨V, hV_meas, hV_pos, hV_fin⟩ le_rfl)
   rwa [h_scale]
 
-end New
+end Analysis
 
 end Unimodular
 
-namespace New
+namespace Analysis
 
 /-!
 ## The mean of a periodic function over a compact quotient
@@ -716,7 +721,7 @@ The mean of a periodic function on a topological abelian group `B` over a compac
 for the Haar probability measure. Functions stay on `B`; they are read on the quotient through
 chosen representatives `q.out`.
 
-* `New.quotMean_quotMean`: the mean may be computed in two steps, along a continuous homomorphism
+* `Analysis.quotMean_quotMean`: the mean may be computed in two steps, along a continuous homomorphism
   from a product `A × A'` onto `B`.
 -/
 
@@ -853,7 +858,7 @@ Let `B₀` be a discrete cocompact subgroup of a locally compact abelian group `
 `μ`. The measure `B₀.quotMeasure μ` on `B`, assumed finite, plays the role of the restriction of
 `μ` to a fundamental domain; its mass is the covolume of `B₀`.
 
-* `New.average_quotMeasure_eq_quotMean`: the mean `New.quotMean` of a continuous periodic function
+* `Analysis.average_quotMeasure_eq_quotMean`: the mean `Analysis.quotMean` of a continuous periodic function
   over `B ⧸ B₀` is its average against `B₀.quotMeasure μ`.
 -/
 
@@ -915,4 +920,4 @@ lemma quotMean_tsum_eq_integral {F G : B → ℂ} (hF : Integrable F μ) (hG : I
 
 end PeriodicUnfolding
 
-end New
+end Analysis

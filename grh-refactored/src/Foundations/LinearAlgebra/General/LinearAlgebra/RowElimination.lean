@@ -5,9 +5,11 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteForm
 
 /-! # Elementary row operations and an ordered column sweep -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.ValuationPairOps
+namespace MatrixAlgebra.ValuationPairOps
 
 open Matrix
 
@@ -119,4 +121,4 @@ lemma exists_clearCol (split : ValuationPairOps R) (y : Matrix n k A) (a : k)
   exact ⟨split.clearCol y a i₀ l, by
     simpa only [← ht, List.mem_toFinset] using split.clearCol_spec y a l hl⟩
 
-end New.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps

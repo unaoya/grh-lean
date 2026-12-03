@@ -16,9 +16,10 @@ Source: undetermined. Standard facts on embeddings of `ℂ` into a `p`-adic fiel
 recorded here.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

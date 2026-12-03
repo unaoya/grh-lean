@@ -8,7 +8,7 @@ public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 /-!
 # Integrality and size of definite theta kernels
 
-This file studies the theta kernels `New.modKernelStdSpace` of a pair of standard definite spaces
+This file studies the theta kernels `Weil.modKernelStdSpace` of a pair of standard definite spaces
 `I_L`, `I_N`, whose real datum is determined by a polynomial `Q`. The kernels are evaluated at
 finite points. It bounds their finite-place valuations and the conjugates of homogeneous
 polynomial inputs on polydiscs, using the normalization in
@@ -21,21 +21,24 @@ polynomial inputs on polydiscs, using the normalization in
   sizes of the input, their conjugates are bounded.
 
 Notions from other files:
-* `New.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
-* `New.Gf`, `New.integralAbove`: the finite adelic unitary group, and its subgroup of points whose
+* `UnitaryGroups.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
+* `UnitaryGroups.Gf`, `AutomorphicForm.integralAbove`: the finite adelic unitary group, and its subgroup of points whose
   components at all primes above `p` are integral invertible matrices.
-* `New.modKernelStdSpace`: the theta kernel of the datum made of a function `Ψ` on matrices modulo
+* `Weil.modKernelStdSpace`: the theta kernel of the datum made of a function `Ψ` on matrices modulo
   `𝔪` and the Fock vector of a polynomial `Q`, for the Weil action twisted by two characters of
   `U(1)`.
-* `New.Space.jetSeries`, `New.jet`: the Taylor series of a theta function in Fock's coordinates, and
+* `UnitaryGroups.Space.jetSeries`, `FormalSeries.jet`: the Taylor series of a theta function in Fock's coordinates, and
   the pairing `P(∂) F (0)` of a polynomial `P` with a power series `F`.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MvPolynomial Real Fintype Finset Space Parameters RingHom NeZero
 open NumberField

@@ -9,42 +9,42 @@ public import Representations.UnitaryGroups.Adelic.Unitary.StandardSpaces
 /-!
 # Automorphic forms on standard definite spaces as algebraic forms
 
-On a standard definite space (`New.Space.IsStd`: all signs `1` and point `x = 1`), this file
-identifies automorphic forms with smooth algebraic forms. Let `ρ = New.conjWeylRep κ e` be the
+On a standard definite space (`UnitaryGroups.Space.IsStd`: all signs `1` and point `x = 1`), this file
+identifies automorphic forms with smooth algebraic forms. Let `ρ = DiscreteSeries.conjWeylRep κ e` be the
 representation of the compact group `G_∞` of weight `(κ, e)`, `d` its dimension, and
-`v⁺ = New.highestVector` its highest unit vector when `l` matches the weight. An algebraic form
-`φ` (`New.AlgForm`, vector valued on `G_f`) gives `φ♮ = New.ofAlgForm l s φ` with
+`v⁺ = DiscreteSeries.highestVector` its highest unit vector when `l` matches the weight. An algebraic form
+`φ` (`AutomorphicForm.AlgForm`, vector valued on `G_f`) gives `φ♮ = AutomorphicForm.ofAlgForm l s φ` with
 `φ♮ (x, g) = ⟨v⁺, ρ(x⁻¹) φ(g)⟩`. The inverse map sends a form `y` to
 `y♭ g = d ∫ y(x, g) ρ(x) v⁺ dx`. This file also writes integrals over `Γ \ G` as class sums over
 `Γ \ G_f`.
 
 ## Main definitions and results
 
-* `New.Space.toAlgForm`: the two maps are inverse between forms of type `New.typeKernel l` (fixed by
+* `UnitaryGroups.Space.toAlgForm`: the two maps are inverse between forms of type `AutomorphicForm.typeKernel l` (fixed by
   `realConv k y (x, g) = ∫ k(z) y(xz, g) dz` for `k = typeKernel l 1`, which is
   `z ↦ d ⟨v⁺, ρ(z) v⁺⟩`) and smooth algebraic forms, by Schur orthogonality, when `l` matches the
-  weight (`New.IsHCParam`).
-* `New.Space.toAlgForm_formRep`, `New.Space.algFormEquiv`, `New.hasHeckePolynomial_toAlgForm_iff`:
+  weight (`DiscreteSeries.IsHCParam`).
+* `UnitaryGroups.Space.toAlgForm_formRep`, `UnitaryGroups.Space.algFormEquiv`, `AutomorphicForm.hasHeckePolynomial_toAlgForm_iff`:
   the equivalence commutes with `G_f`, so it respects levels and Hecke eigenvalues.
-* `New.Space.integral_eq_classIntegral_of_isLevel`,
-  `New.Space.integral_mul_eq_classIntegral_toAlgFormFun`, `New.Space.integral_mul_eq_classIntegral`:
-  integrals over `Γ \ G`, in particular against `φ♮`, as class sums `New.classIntegral` over
+* `UnitaryGroups.Space.integral_eq_classIntegral_of_isLevel`,
+  `UnitaryGroups.Space.integral_mul_eq_classIntegral_toAlgFormFun`, `UnitaryGroups.Space.integral_mul_eq_classIntegral`:
+  integrals over `Γ \ G`, in particular against `φ♮`, as class sums `NumberFields.classIntegral` over
   `Γ \ G_f`.
-* `New.Space.classSum_gramForm_eq_mul_petersson`: for two algebraic forms that transform under a
+* `UnitaryGroups.Space.classSum_gramForm_eq_mul_petersson`: for two algebraic forms that transform under a
   level by one character with values of finite order, the class sum of their Gram pairings is a
   multiple of the Petersson product of the associated functions.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s), for the signs s, at the infinite places and 1 at the finite places.
-* `New.Space.IsAutomorphic`: a function on `G = G_∞ × G_f` that is continuous, left invariant under
+* `UnitaryGroups.Space.IsAutomorphic`: a function on `G = G_∞ × G_f` that is continuous, left invariant under
   rational points and right invariant under an open subgroup of `G_f`.
-* `New.algFormCoeff s L φ`: the function `(x, g) ↦ L (ρ(x⁻¹) φ(g))`; it is `New.ofAlgForm l s φ` for
-  `L = ⟨v⁺, ·⟩`, where `⟨·, ·⟩ = New.gramForm`.
-* `New.stdLevelIndex K`: the index `[stdLevel : K ∩ stdLevel]` in the standard level
-  `stdLevel = New.stdLevel E n`; a level (`New.IsLevel K`) is an open subgroup `K ≤ stdLevel`.
-* `New.classIntegral Γ K f`: the integral of `f` over `Γ \ G_f` for `vol K = 1`, as a finite sum; in
-  this file `Γ = New.stdRatPoints`, the rational points of the standard space.
+* `AutomorphicForm.algFormCoeff s L φ`: the function `(x, g) ↦ L (ρ(x⁻¹) φ(g))`; it is `AutomorphicForm.ofAlgForm l s φ` for
+  `L = ⟨v⁺, ·⟩`, where `⟨·, ·⟩ = DiscreteSeries.gramForm`.
+* `UnitaryGroups.stdLevelIndex K`: the index `[stdLevel : K ∩ stdLevel]` in the standard level
+  `stdLevel = UnitaryGroups.stdLevel E n`; a level (`UnitaryGroups.IsLevel K`) is an open subgroup `K ≤ stdLevel`.
+* `NumberFields.classIntegral Γ K f`: the integral of `f` over `Γ \ G_f` for `vol K = 1`, as a finite sum; in
+  this file `Γ = UnitaryGroups.stdRatPoints`, the rational points of the standard space.
 
 ## Relation to the literature
 
@@ -52,13 +52,15 @@ Known result: algebraic modular forms as functions on the adelic group. For the 
 `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField MeasureTheory Fintype Subgroup DiscreteSeries
 
@@ -81,7 +83,13 @@ lemma continuous_conjWeylMatrix (κ : InfinitePlace E → ℕ → ℕ) (e : Infi
   simp only [h_entry]
   exact (continuous_apply a).comp (continuous_conjWeylRep (Pi.single b 1))
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
+open NumberField MeasureTheory Fintype Subgroup DiscreteSeries
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+  {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ} {l : InfinitePlace E → n → ℤ} {s : n → ℤˣ}
+  {V : Space E n s} {φ : AlgForm n κ e}
 
 /-! ### The maps `φ ↦ φ♮` and `y ↦ y♭` -/
 
@@ -95,7 +103,7 @@ lemma algFormCoeff_algFormRep (L : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ) (a 
 variable (φ) in
 /-- Let V be standard and φ an algebraic form of weight (κ, e) (so its stabiliser under right
 translation is open). For every linear functional L, the function g ↦ L(ρ(g_∞⁻¹) φ(g_f)) on G
-(`New.algFormCoeff`) is automorphic. -/
+(`AutomorphicForm.algFormCoeff`) is automorphic. -/
 lemma isAutomorphic_algFormCoeff [hV : V.IsStd] {L : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ} :
     V.IsAutomorphic (algFormCoeff s L φ) := by
   induction hV
@@ -239,7 +247,7 @@ lemma ofAlgForm_toAlgForm [V.IsStd] (h : IsHCParam (n := n) κ e l)
     ofAlgForm l s (V.toAlgForm h y) = y :=
   congrArg Subtype.val ((V.toAlgForm h).left_inv y)
 
-/-- For `l` twice the Harish-Chandra parameter of `(κ, e)`, the isomorphism `New.Space.toAlgForm`
+/-- For `l` twice the Harish-Chandra parameter of `(κ, e)`, the isomorphism `UnitaryGroups.Space.toAlgForm`
 from forms of type `typeKernel l s` on a standard space to smooth algebraic forms of weight
 `(κ, e)` commutes with right translation by `G_f`. -/
 @[local simp]
@@ -320,7 +328,7 @@ variable (V) in
 algebraic form, as a function on G_f, does. (`HasHeckePolynomial`: fixed by the standard group at w
 and an eigenvector of the Hecke operators there, as prescribed by p; `WeilData E`: the auxiliary
 element, idele and splitting character fixed on E.) -/
-lemma _root_.New.hasHeckePolynomial_toAlgForm_iff [V.IsStd] (h : IsHCParam (n := n) κ e l)
+lemma _root_.AutomorphicForm.hasHeckePolynomial_toAlgForm_iff [V.IsStd] (h : IsHCParam (n := n) κ e l)
     [WeilData E] {y : V.Form (FormKernel.ofWeight V κ e h)} {w : FinPlace E} {p : ℂ → ℂ}
     {hw : star w ≠ w} :
     HasHeckePolynomial (rightRegular ℂ (Gf E n) (WeylIndex n κ → ℂ)) hw p (V.toAlgForm h y).val ↔
@@ -459,8 +467,13 @@ theorem classSum_gramForm_eq_mul_petersson [hV : V.IsStd] (h : IsHCParam (n := n
   rw [h_pet, ← classIntegral_eq_classSum h_fix]
   field_simp
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+open NumberField MeasureTheory Fintype Subgroup DiscreteSeries
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+  {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ} {l : InfinitePlace E → n → ℤ} {s : n → ℤˣ}
+  {V : Space E n s} {φ : AlgForm n κ e}
 
-end New
+end AutomorphicForm
 
 end

@@ -14,13 +14,15 @@ use the Siegel estimate to sum the squared class sums.
 Source: new. The Siegel estimate over heads in the main-term bound, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
@@ -68,7 +70,7 @@ open MeasureTheory Real Finset Matrix Filter Fintype RingHom Complex
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 

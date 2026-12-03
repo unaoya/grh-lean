@@ -11,33 +11,35 @@ variety on which the Hodge–Tate map is shown not to kill the class of a point.
 
 ## Main definitions and results
 
-* `New.Variety.projSpace`: `A ↦` unimodular vectors in `A ^ (d + 1)` modulo units of `A`.
-* `New.Variety.projSpace.stdChart`, `New.Variety.projSpace.hasAtlas`: the `d + 1` standard charts
+* `Existence.Variety.projSpace`: `A ↦` unimodular vectors in `A ^ (d + 1)` modulo units of `A`.
+* `Existence.Variety.projSpace.stdChart`, `Existence.Variety.projSpace.hasAtlas`: the `d + 1` standard charts
   form an atlas.
-* `New.Variety.projSpace.lineProductMap`: a map `ℙ^d × ℙ¹ → ℙ^(d+1)`, used for induction on the
-  dimension; `New.Variety.projSpace.isUnit_mul_sum_of_mul_eq_zero` and
-  `New.Variety.projSpace.exists_eq_map_affinePoint_of_mul_eq_zero` describe the points where all
+* `Existence.Variety.projSpace.lineProductMap`: a map `ℙ^d × ℙ¹ → ℙ^(d+1)`, used for induction on the
+  dimension; `Existence.Variety.projSpace.isUnit_mul_sum_of_mul_eq_zero` and
+  `Existence.Variety.projSpace.exists_eq_map_affinePoint_of_mul_eq_zero` describe the points where all
   its coordinates but the first vanish.
-* `New.Variety.CutsOutLocus.IsNoetherNormalization.pullback_injective`: pull-back along the
+* `Existence.Variety.CutsOutLocus.IsNoetherNormalization.pullback_injective`: pull-back along the
   projection to `ℙ^d` of a subfunctor of `Y × ℙ^d` that contains the graph of a Noether
   normalisation is injective on cohomology of `p`-adic tests.
 
 Notions from other files:
-* `New.Variety.unimodular`: the subfunctor of affine `d`-space of vectors whose entries generate
+* `Existence.Variety.unimodular`: the subfunctor of affine `d`-space of vectors whose entries generate
   the unit ideal.
-* `New.Variety.IsCoordsWithUnit L x v`: `v` is a vector of homogeneous coordinates, for the line
+* `Existence.Variety.IsCoordsWithUnit L x v`: `v` is a vector of homogeneous coordinates, for the line
   bundle `L`, of the point `x` of `Y`, and some entry of `v` is a unit.
-* `New.Variety.CutsOutLocus.IsHomogeneousSolution k g v`: every homogeneous polynomial over `k` that
+* `Existence.Variety.CutsOutLocus.IsHomogeneousSolution k g v`: every homogeneous polynomial over `k` that
   vanishes at `g` vanishes at `v`.
-* `New.Variety.CutsOutLocus.IsNoetherNormalization Λ g`: the values at `g` of the linear forms
+* `Existence.Variety.CutsOutLocus.IsNoetherNormalization Λ g`: the values at `g` of the linear forms
   `Λ 0, …, Λ d` satisfy no non-zero homogeneous relation, and the cone of `g` is integral over them.
-* `New.Variety.IsTest`: a test ring: reduced, absolutely integrally closed, and any `a`, `b`
+* `Existence.Variety.IsTest`: a test ring: reduced, absolutely integrally closed, and any `a`, `b`
   admit an idempotent `e` with `a ∣ e * b` and `b ∣ (1 - e) * a`.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.PointClass.LinearIndependence` for sources.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
 
 @[expose] public section
 
@@ -53,10 +55,11 @@ variable (k : Type) [Field k] (d : ℕ)
 
 /-! ### Points of projective space -/
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Projective `d`-space over `k`: the functor sending `A` to the unimodular vectors in
 `A ^ (d + 1)` modulo units of `A`. These are the points of the scheme `ℙ^d` whose line bundle is
 trivial; no sheafification is made. -/
-def New.Variety.projSpace (d : ℕ) : CommAlg k ⥤ Type 1 where
+def Existence.Variety.projSpace (d : ℕ) : CommAlg k ⥤ Type 1 where
   -- Unimodular vectors of length `d + 1`, up to scaling by a unit.
   obj A := Quot ((MulAction.orbitRel Aˣ (Fin (d + 1) → A)).comap
     (·.1.1 : @unimodular k _ (d + 1) A → Fin (d + 1) → A))
@@ -70,7 +73,8 @@ def New.Variety.projSpace (d : ℕ) : CommAlg k ⥤ Type 1 where
     ext ⟨⟩
     rfl
 
-namespace New.Variety.projSpace
+namespace Existence.Variety.projSpace
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 variable {k d} {A : CommAlg k} {v w : Fin (d + 1) → A} (i : Fin (d + 1))
 
@@ -168,7 +172,7 @@ private lemma exists_isUnit_coord_of_mul_eq_zero [CharZero k] [IsLocalRing A] {u
 
 /-- Let `v`, `u` be unimodular vectors over a local algebra over a field of characteristic `0`,
 of lengths `d + 1` and `2`, with `(u 1 - i * u 0) * v i = 0` for all `i`. Then the first
-coordinate `u 0 * ∑ i, v i` of `New.Variety.projSpace.lineProductMap` at `([v], [u])` is a unit. -/
+coordinate `u 0 * ∑ i, v i` of `Existence.Variety.projSpace.lineProductMap` at `([v], [u])` is a unit. -/
 lemma isUnit_mul_sum_of_mul_eq_zero [CharZero k] [IsLocalRing A] {u : Fin 2 → A}
     (hv : span (Set.range v) = ⊤) (hu : span (Set.range u) = ⊤)
     (h_mul_eq_zero : ∀ i : Fin (d + 1), (u 1 - i * u 0) * v i = 0) :
@@ -222,7 +226,7 @@ def stdChart : EtaleChart d (projSpace k d) where
 
 /-- Projective `d`-space has an atlas of dimension `d`: finitely many charts whose images contain
 every field-valued point, and for any two points an ideal whose vanishing locus is where they agree.
-The standard charts `New.Variety.projSpace.stdChart` contain every field-valued point. Two points
+The standard charts `Existence.Variety.projSpace.stdChart` contain every field-valued point. Two points
 `[v]` and `[w]` agree exactly where all `v a * w b - w a * v b` vanish, so the space is
 separated. -/
 instance hasAtlas : HasAtlas d (projSpace k d) where
@@ -280,16 +284,16 @@ def lineProductMap [CharZero k] : projSpace k d ⊗ projSpace k 1 ⟶ projSpace 
     ext ⟨⟨v⟩, ⟨w⟩⟩
     exact mk_eq_mk_iff_cross_mul.mpr (by simp [forall_fin_succ])
 
-end New.Variety.projSpace
+end Existence.Variety.projSpace
 
 end ProjectiveSpace
 
 /-!
 ## Injectivity of pull-back along a Noether normalisation
 
-The proof of `New.Variety.CutsOutLocus.IsNoetherNormalization.pullback_injective` is a transfer
-argument (`New.Variety.exists_transfer_map`) over the Galois hull
-`New.Variety.CutsOutLocus.IsNoetherNormalization.exists_galois_closure`; its two density conditions
+The proof of `Existence.Variety.CutsOutLocus.IsNoetherNormalization.pullback_injective` is a transfer
+argument (`Existence.Variety.exists_transfer_map`) over the Galois hull
+`Existence.Variety.CutsOutLocus.IsNoetherNormalization.exists_galois_closure`; its two density conditions
 are checked near each maximal ideal of a test ring.
 -/
 
@@ -297,10 +301,11 @@ section NormalizationPullback
 
 open MvPolynomial CategoryTheory Ideal Function MonoidalCategory CartesianMonoidalCategory
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- A test ring `A` over `k` with a prime `m` has a geometric point `κ` that sees `A` near `m`:
 finitely many equations that hold under `κ` hold in `A` after multiplication by one element
 outside `m`. -/
-lemma New.Variety.CutsOutLocus.exists_geometric_point_near_prime {k A : Type} [Field k] [CommRing A]
+lemma Existence.Variety.CutsOutLocus.exists_geometric_point_near_prime {k A : Type} [Field k] [CommRing A]
     [Algebra k A] (hA : IsTest A) (m : Ideal A) [m.IsPrime] :
     ∃ (K : Type) (_ : Field K) (_ : IsAlgClosed K) (_ : Algebra k K) (κ : A →ₐ[k] K),
       ∀ {σ : Type} [Finite σ] {r s : σ → A},
@@ -317,12 +322,13 @@ lemma New.Variety.CutsOutLocus.exists_geometric_point_near_prime {k A : Type} [F
       (funext fun l ↦ Subtype.ext (h_eq l))
   exact ⟨a, ha, fun l ↦ congrFun h_smul l⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `f : k[X] → B` be finite and injective, `A` a test ring (reduced, absolutely integrally
 closed, and any `a`, `b` admit an idempotent `e` with `a ∣ e b` and `b ∣ (1 − e) a`) with a prime
 `m`, and `w` a point of affine space over `A`. Near `m` the point lifts to `B`: there are `a ∉ m`
 and a map of sets `s : B → A` such that, for each `ψ : A → C` that inverts `a`, `ψ ∘ s` is a
 `k`-algebra map `v` with `v ∘ f ∘ X = ψ ∘ w`. -/
-lemma New.Variety.CutsOutLocus.exists_lift_near_prime {k A B σ : Type} [Field k] [CommRing A]
+lemma Existence.Variety.CutsOutLocus.exists_lift_near_prime {k A B σ : Type} [Field k] [CommRing A]
     [Algebra k A] [CommRing B] [Algebra k B] [Finite σ] (hA : IsTest A) (m : Ideal A) [m.IsPrime]
     {f : MvPolynomial σ k →ₐ[k] B} (h_fin : f.toRingHom.Finite) (h_inj : Function.Injective f)
     (w : σ → A) :
@@ -379,9 +385,10 @@ lemma New.Variety.CutsOutLocus.exists_lift_near_prime {k A B σ : Type} [Field k
   · simpa [θ, q] using h_fac (.C (X j))
   · simpa [surjInv_eq] using h_fac (surjInv h_surj x)
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Suppose that some solution `v` of the homogeneous equations of `g` has `v i ≠ 0`. Then every
 solution `u` whose coordinate `u i` is a unit is a coordinate vector of a point of `Y`. -/
-lemma New.Variety.CutsOutLocus.exists_point_of_isUnit_coord {k ι F : Type} [Field k] [Field F]
+lemma Existence.Variety.CutsOutLocus.exists_point_of_isUnit_coord {k ι F : Type} [Field k] [Field F]
     {R : CommRingCat} [Algebra R k] [Finite ι] [Algebra k F] {Y : Over (AlgebraicGeometry.Spec R)}
     {L : LineBundle Y.left ι} [Fact (L.IsProjEmbedding Y.hom)] {ξ : PointsIn Y (CommAlgCat.of k F)}
     {g : ι → F} (hξ : IsCoordsWithUnit L ξ g) {A C : CommAlg k} {v : ι → A} {u : ι → C} {i : ι}
@@ -393,11 +400,12 @@ lemma New.Variety.CutsOutLocus.exists_point_of_isUnit_coord {k ι F : Type} [Fie
   obtain ⟨φ, -, hφ⟩ := h_rep hu h_unit
   exact ⟨y.map φ, hφ⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- The Galois cover of a Noether normalisation, as a functor on `k`-algebras. A point over `A` is
 a family `y` of points of `Y` indexed by `G` with a map `v : B → A` of `k`-algebras, such that
 `v ∘ b σ` is a coordinate vector of `y σ` with a unit entry for each `σ`, and the values
 `v (f (X j))` generate the unit ideal. -/
-private def New.Variety.CutsOutLocus.galoisCover {k ι G : Type} [Field k] {R : CommRingCat}
+private def Existence.Variety.CutsOutLocus.galoisCover {k ι G : Type} [Field k] {R : CommRingCat}
     [Algebra R.carrier k] [Finite ι] {Y : Over (AlgebraicGeometry.Spec R)}
     (L : LineBundle Y.left ι) [Fact (L.IsProjEmbedding Y.hom)] {B : CommAlg k} {d : ℕ}
     (f : MvPolynomial (Fin (d + 1)) k →ₐ[k] B) (b : G → ι → B) : CommAlg k ⥤ Type 1 :=
@@ -411,6 +419,7 @@ private def New.Variety.CutsOutLocus.galoisCover {k ι G : Type} [Field k] {R : 
         ⟨(_, φ.hom.comp x.val.snd), fun σ ↦ (x.property.left σ).comp φ,
           unimodular.map φ (a := ⟨_⟩) x.property.right⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `L` embed `Y` in projective space, and let `ξ` be an `F`-point of `Y` with coordinates `g`,
 some `g i` a unit. Take a prime `m` of a test ring `A`, i.e. `A` is reduced and absolutely
 integrally closed, and any `a, b` admit an idempotent `e` with `a ∣ e b` and `b ∣ (1 − e) a`. A
@@ -419,7 +428,7 @@ cover of a Noether normalisation. Here `f : k[X₀, …, X_d] → B` is finite a
 `b σ` solves the homogeneous equations of `g` and is taken by `Λ` to `f ∘ X`. For some `a ∉ m`,
 after every `ψ : A → C` that inverts `a`, there are `v : B → C` with `v ∘ f ∘ X = ψ ∘ w` and points
 of `Y` with coordinate vectors `v ∘ b σ`. -/
-lemma New.Variety.CutsOutLocus.exists_cover_point_near_prime {k ι F G : Type} [Field k] [Field F]
+lemma Existence.Variety.CutsOutLocus.exists_cover_point_near_prime {k ι F G : Type} [Field k] [Field F]
     [Fintype G] {R : CommRingCat} [Algebra R k] [Finite ι] [Algebra k F]
     {Y : Over (AlgebraicGeometry.Spec R)} {L : LineBundle Y.left ι} [Fact (L.IsProjEmbedding Y.hom)]
     {ξ : PointsIn Y (CommAlgCat.of k F)} {g : ι → F} (hξ : IsCoordsWithUnit L ξ g) {d : ℕ}
@@ -468,13 +477,14 @@ lemma New.Variety.CutsOutLocus.exists_cover_point_near_prime {k ι F G : Type} [
   choose y hy using h_point
   exact ⟨y, v', hy, hv'⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Near a prime `m` of a test ring `A` (reduced, absolutely integrally closed, and any `a`, `b`
 admit an idempotent `e` with `a ∣ e b` and `b ∣ (1 − e) a`), two families of points over one point
 of projective space differ by a shift in the finite group `G`, given that `h_conj` says this at
 geometric points. If `u • v₀ ∘ f ∘ X = v₁ ∘ f ∘ X` for a unit `u`, and `y₀ σ`, `y₁ σ` are points of
 `Y` with coordinate vectors `v₀ ∘ b σ`, `v₁ ∘ b σ`, then for some `a ∉ m` and `τ ∈ G`, `y₀ (τ * ρ)`
 and `y₁ ρ` agree after every `ψ : A → C` that inverts `a`. -/
-lemma New.Variety.CutsOutLocus.exists_map_mul_eq_map_near_prime {k ι G : Type} [Field k] [Group G]
+lemma Existence.Variety.CutsOutLocus.exists_map_mul_eq_map_near_prime {k ι G : Type} [Field k] [Group G]
     [Finite G] {R : CommRingCat} [Algebra R k] [Finite ι] {Y : Over (AlgebraicGeometry.Spec R)}
     {L : LineBundle Y.left ι} [Fact (L.IsProjEmbedding Y.hom)] {d : ℕ} {B : CommAlg k}
     {f : MvPolynomial (Fin (d + 1)) k →ₐ[k] B} {b : G → ι → B}
@@ -509,11 +519,12 @@ lemma New.Variety.CutsOutLocus.exists_map_mul_eq_map_near_prime {k ι G : Type} 
   rw [← h_coord]
   exact (hy₁ ρ).comp ψ
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `ν ≫ α = n • l` for maps `α : N' ⟶ N`, `ν : Q ⟶ N'` and `l : Q ⟶ N` of abelian functors,
 where `n ≠ 0` and `l` is an equivalence for a coefficient functor `F` (`IsCohomEquiv`: each
 `H.map F l m`, pull-back on the cohomology `H^m(·, F)`, is bijective) on which the field `k` of
 characteristic zero acts. Then pull-back along `α` is injective on `H^m(·, F)`. -/
-lemma New.Variety.injective_H_map_of_comp_eq_nsmul {C : Type 1} [Category C] (k : Type) [Field k]
+lemma Existence.Variety.injective_H_map_of_comp_eq_nsmul {C : Type 1} [Category C] (k : Type) [Field k]
     [CharZero k] {F : AbFunctor C} [CoeffAction k F] {N N' Q : AbFunctor C} {α : N' ⟶ N}
     {ν : Q ⟶ N'} {l : Q ⟶ N} {n : ℕ} (hn : n ≠ 0) (h_comp : ν ≫ α = n • l)
     (h_l : IsCohomEquiv F l) (m : ℕ) :
@@ -529,13 +540,14 @@ lemma New.Variety.injective_H_map_of_comp_eq_nsmul {C : Type 1} [Category C] (k 
   rw [h_fun]
   exact (nsmul_right_injective hn).comp (h_l m).injective
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Pull-back along a Noether normalisation is injective on cohomology. Let `Y` be embedded in
 projective space by `L`, `ξ` a point of `Y` over a field with coordinates `g`, and `Λ` a Noether
 normalisation of `g`. Let `O ⊆ Γ ⊆ Y × ℙ^d` contain `(x, [Λ(v)])` for every coordinate vector `v` of
 `x` solving the homogeneous equations of `g` (`hO`). Then pull-back along `O → ℙ^d` is injective on
 `H^n` on `p`-adic tests with coefficients `genericCoeff` (a test with ring R ↦ R[1/p]), taking the
 free abelian groups on points with values in `genericOver` (R ↦ R[1/p] as a `k`-algebra). -/
-lemma New.Variety.CutsOutLocus.IsNoetherNormalization.pullback_injective {p : ℕ} {k ι F : Type}
+lemma Existence.Variety.CutsOutLocus.IsNoetherNormalization.pullback_injective {p : ℕ} {k ι F : Type}
     [Field k] [EmbeddedInQpBar p k] [Field F] {R : CommRingCat} [Algebra R.carrier k] [Finite ι]
     [Algebra k F] {g : ι → CommAlgCat.of k F} {d n : ℕ} {Y : Over (AlgebraicGeometry.Spec R)}
     {Λ : Fin (d + 1) → ↥(homogeneousSubmodule ι k 1)} {L : LineBundle Y.left ι}

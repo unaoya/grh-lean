@@ -11,18 +11,18 @@ This file proves estimates for complex matrices and computes the complex Gaussia
 
 ## Main definitions and results
 
-* `New.norm_apply_le_l2_opNorm`, `New.l2_opNorm_le_of_apply`: the operator norm bounds the entries,
+* `Analysis.norm_apply_le_l2_opNorm`, `Analysis.l2_opNorm_le_of_apply`: the operator norm bounds the entries,
   and for an `m × n` matrix it is at most `|m| |n|` times a bound for the entries.
-* `New.ostrowski_taussky`: the Ostrowski–Taussky inequality, in the form
+* `Analysis.ostrowski_taussky`: the Ostrowski–Taussky inequality, in the form
   `|det H| ≤ 2 ^ card n |det Θ|` when `0 ≤ H ≤ Θ + Θᴴ`.
 * `Matrix.IsAccretive`: the matrices `A` with `A + Aᴴ` positive definite. Positive definite matrices
   are accretive (`Matrix.PosDef.isAccretive`), and accretive matrices have nonzero determinant
   (`Matrix.IsAccretive.det_ne_zero`).
-* `New.Fock.normalizedVolume`: Lebesgue measure divided by `π ^ card ι`, so that `exp (-|x|²)` has
+* `Analysis.Fock.normalizedVolume`: Lebesgue measure divided by `π ^ card ι`, so that `exp (-|x|²)` has
   integral `1`.
-* `New.Fock.map_mulVec_addHaar_eq_smul`, `New.lintegral_eq_norm_det_sq_mul_lintegral_mulVec`: the
+* `Analysis.Fock.map_mulVec_addHaar_eq_smul`, `Analysis.lintegral_eq_norm_det_sq_mul_lintegral_mulVec`: the
   change of variables by an invertible complex matrix `u`, whose real Jacobian is `‖det u‖ ^ 2`.
-* `New.Fock.integral_gauss`: if `A` is accretive, the integral of `exp (-x* A (x - a))` is
+* `Analysis.Fock.integral_gauss`: if `A` is accretive, the integral of `exp (-x* A (x - a))` is
   `(det A)⁻¹`.
 
 ## Relation to the literature
@@ -32,11 +32,13 @@ The Ostrowski–Taussky inequality and the complex Gaussian integral are known r
 
 /-! ## Operator norm, matrix entries and the Ostrowski–Taussky inequality -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Fock
+namespace Analysis.Fock
 
 open Matrix Complex
 
@@ -45,11 +47,11 @@ variable {ι : Type*} [Fintype ι] (x : ι → ℂ)
 /-- The function on ℂ^ι sending x to exp(−|x|²/2). -/
 def realVac : ℂ := Complex.exp (-(star x ⬝ᵥ x) / 2)
 
-end New.Fock
+end Analysis.Fock
 
 end
 
-namespace New
+namespace Analysis
 
 open Matrix Norms.L2Operator ComplexOrder Fintype
 
@@ -110,7 +112,7 @@ lemma ostrowski_taussky {Θ H : Matrix n n ℂ} (hH : H.PosSemidef)
   have h_norm : ‖M.det‖ = 2 ^ card n * ‖Θ.det‖ / ‖H.det‖ := by simp [M, ← two_smul ℂ, field]
   rwa [h_norm, one_le_div (norm_pos_iff.2 h_det)] at h_prod
 
-end New
+end Analysis
 
 /-! ## Accretive matrices, normalised measure on `ι → ℂ` and the complex Gaussian integral -/
 
@@ -120,19 +122,22 @@ open MeasureTheory Matrix Complex Finset ComplexOrder MatrixOrder PiLp CStarAlge
 
 variable {ι : Type _} [Fintype ι] (x : ι → ℂ) {A : Matrix ι ι ℂ}
 
+open Analysis in
 /-- A complex square matrix `A` is (strictly) accretive if `A + Aᴴ` is positive definite. -/
 def Matrix.IsAccretive (A : Matrix ι ι ℂ) : Prop := (A + Aᴴ).PosDef
 
+open Analysis in
 omit [Fintype ι] in
 lemma Matrix.PosDef.isAccretive (hA : A.PosDef) : A.IsAccretive := hA.add hA.conjTranspose
 
+open Analysis in
 lemma Matrix.IsAccretive.det_ne_zero [DecidableEq ι]
     (hA : A.IsAccretive) : A.det ≠ 0 := fun h_det ↦ by
   have h_le : ‖(A + Aᴴ).det‖ ≤ 2 ^ Fintype.card ι * ‖A.det‖ :=
-    New.ostrowski_taussky hA.posSemidef (by simpa using PosSemidef.zero)
+    Analysis.ostrowski_taussky hA.posSemidef (by simpa using PosSemidef.zero)
   simp [h_det, hA.det_pos.ne'] at h_le
 
-namespace New.Fock
+namespace Analysis.Fock
 
 /-- Lebesgue measure on `ι → ℂ` divided by `π ^ card ι`. -/
 noncomputable def normalizedVolume (ι : Type*) [Fintype ι] : Measure (ι → ℂ) :=
@@ -154,7 +159,7 @@ lemma map_mulVec_addHaar_eq_smul [DecidableEq ι]
 
 /-- Change of variables on `ι → ℂ`: for a complex square matrix `u` with `det u ≠ 0` and any
 `g : (ι → ℂ) → [0, ∞]`, one has `∫ g(y) dy = |det u|² ∫ g(u y) dy` (lower Lebesgue integrals). -/
-lemma _root_.New.lintegral_eq_norm_det_sq_mul_lintegral_mulVec [DecidableEq ι]
+lemma _root_.Analysis.lintegral_eq_norm_det_sq_mul_lintegral_mulVec [DecidableEq ι]
     (u : Matrix ι ι ℂ) (hu : u.det ≠ 0) (g : (ι → ℂ) → ENNReal) :
     ∫⁻ y : ι → ℂ, g y = ENNReal.ofReal (‖u.det‖ ^ 2) * ∫⁻ y : ι → ℂ, g (u *ᵥ y) := by
   have h_emb : MeasurableEmbedding (fun y : ι → ℂ ↦ u *ᵥ y) :=
@@ -250,6 +255,6 @@ lemma integral_gauss [DecidableEq ι] (hA : A.IsAccretive) (a : ι → ℂ) :
       simp [normalizedVolume, P, h_prod, NNReal.smul_def, field]
     _ = (Pᴴ * diagonal d * P).det⁻¹ := by simp [h_det, field]
 
-end New.Fock
+end Analysis.Fock
 
 end GaussianIntegral

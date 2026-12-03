@@ -12,29 +12,29 @@ Polynomial vectors in the Fock model of a pair of unitary groups with signs `s` 
 coefficients, their weights and the span of their translates. Then the reproducing formula, whose
 hypotheses these facts supply.
 
-* `New.Rows.linSubst_variableMinor`, `New.Rows.polyMatrixCoeff_eq_holMinorsPi_mul_conj`: a minor of
+* `ThetaLift.Rows.linSubst_variableMinor`, `ThetaLift.Rows.polyMatrixCoeff_eq_holMinorsPi_mul_conj`: a minor of
   variables is scaled by a principal minor of the group element. For a polynomial in the variables
   of sign `1` that is scaled in this way, the coefficient at `(u, 1)` is its value at `(1, 1)` times
   a function `holMinorsPi` times the conjugate of another.
-* `New.Rows.prod_variableMinor_mem_holomorphicData`,
-  `New.Rows.letterPoly_highestVector_mem_holomorphicData`: two families of nonzero holomorphic
+* `ThetaLift.Rows.prod_variableMinor_mem_holomorphicData`,
+  `ThetaLift.Rows.letterPoly_highestVector_mem_holomorphicData`: two families of nonzero holomorphic
   vectors.
-* `New.Rows.realPairWeil_mem_span_pairedDetProd`: the definite second group moves a power of a minor
+* `ThetaLift.Rows.realPairWeil_mem_span_pairedDetProd`: the definite second group moves a power of a minor
   into the span of the products of minors of Y times the matrix of variables, for any invertible
   matrix Y over E.
-* `New.Rows.reproducing_formula_modKernel`: at each point, convolution with `holMinorsPi s u` is a
+* `ThetaLift.Rows.reproducing_formula_modKernel`: at each point, convolution with `holMinorsPi s u` is a
   finite combination of values of theta lifts to a definite group of rank above `2 * card n`.
 
 Notions from other files:
-* `New.PairFock E s s'`: the Fock space of `n' × n` matrices at every infinite place, with the signs
-  `New.homSigns s s'`, that is `s'(i) s(j)`, repeated at every place by `New.realSigns`.
-* `New.Fock.polyVector`: the linear map P ↦ v_P from complex polynomials to the Fock space,
+* `Weil.PairFock E s s'`: the Fock space of `n' × n` matrices at every infinite place, with the signs
+  `Weil.homSigns s s'`, that is `s'(i) s(j)`, repeated at every place by `NumberFields.realSigns`.
+* `Weil.Fock.polyVector`: the linear map P ↦ v_P from complex polynomials to the Fock space,
   v_P(x) = P(ζ(x))exp(−|x|²/2), where ζ(x)_i is x̄_i at positive and x_i at negative coordinates.
-* `New.realPairWeil γ e`: the real Weil representation of the pair of unitary groups, twisted by
+* `Weil.realPairWeil γ e`: the real Weil representation of the pair of unitary groups, twisted by
   `det ^ (-e)` on the first group and `det ^ γ` on the second.
-* `New.Rows.holomorphicData s s' O u γ e`: the Fock vectors all of whose coefficients are
+* `ThetaLift.Rows.holomorphicData s s' O u γ e`: the Fock vectors all of whose coefficients are
   holomorphic of weight `u` on the first group, for the order `O` of its coordinates.
-* `New.holMinorsPi s u`: the product over the infinite places of the quotients of minors of weight
+* `DiscreteSeries.holMinorsPi s u`: the product over the infinite places of the quotients of minors of weight
   `u`, a function on the product of the unitary groups of signs `s`.
 
 ## Relation to the literature
@@ -49,13 +49,16 @@ Fourier-Jacobi-Entwicklung Siegelscher Eisensteinreihen, Math. Z. 183 (1983); J.
 See also `AutomorphicTheory.Weil.Fock.OscillatorPair` and `Lib.Weil.DualPair.HolomorphicData`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 open PoincareMap
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 open MeasureTheory Set Matrix Fock SiegelWeil MvPolynomial Finset Submodule NumberField Sum
   Heisenberg.IsVacuum Fintype ComplexConjugate Space Function Exchange Complex
@@ -144,7 +147,7 @@ lemma polyMatrixCoeff_eq_holMinorsPi_mul_conj (s : n → ℤˣ) (s' : n' → ℤ
     have h_neg {k : InfinitePlace E × n' × n} (hk : σ k ≠ 1) : pderiv k P = 0 :=
       pderiv_eq_zero_of_notMem_vars fun hk' ↦ hk (mem_supported.1 hP hk')
     by_cases hj : σ j = 1
-    · rw [New.pderiv_comm, h_neg (h.trans_eq hj), map_zero]
+    · rw [FormalSeries.pderiv_comm, h_neg (h.trans_eq hj), map_zero]
     · rw [h_neg hj, map_zero]
   let t : ℂ := ∏ w : InfinitePlace E, principalMinor (u⁻¹ w) (fun k : n ↦ s k = 1) ^ ν w *
     principalMinor (u⁻¹ w) (fun k : n ↦ s k = -1) ^ c w
@@ -397,7 +400,7 @@ lemma lift_modDatum_eq_zero_of_mem_span {E : Type} [Field E] [CMType E] [WeilDat
 over `E` of signs `s`. Assume: (a) `𝔪 = (N)` has a prime divisor, and the characters `c` and `b`
 have weights `γ'` and `γ` and trivial tame part; (b) `u` is `K`-dominant for `O` and
 `holMinorsPi s u` (the product over infinite places `w` of the quotients of minors `holMinors` of
-weight `u w`) is integrable; (c) the definite space `New.stdSpace` of rank `card n'` has more than
+weight `u w`) is integrable; (c) the definite space `UnitaryGroups.stdSpace` of rank `card n'` has more than
 twice the rank of `S`; (d) `Q₀ ≠ 0` and its Fock vector is holomorphic of weight `u` for the
 character weights `γ'` and `γ`; (e) for each class `p` of level `N` of the unitary group of this
 definite space, the span of the Fock vectors of the `Q p i` contains the translates of that of `Q₀`
@@ -461,4 +464,4 @@ lemma reproducing_formula_modKernel (ho : IsPosFirstOrder s O) {E : Type} [Field
       hψ lift_zero
   exact congrFun conv_zero x
 
-end New.Rows
+end ThetaLift.Rows

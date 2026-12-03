@@ -24,14 +24,14 @@ and `nextDatum p`, and a second identity follows by applying the rule to a Fouri
   transforms of the weights, with a constant of known modulus in place of the group orders.
 
 Notions from other files:
-* `New.firstCols e k`, `New.invLastRows e k`: for `k` invertible and indices split by
+* `MatrixAlgebra.firstCols e k`, `MatrixAlgebra.invLastRows e k`: for `k` invertible and indices split by
   `e : b ⊕ a ≃ n`, the columns `b` of `k` and the rows `a` of `k⁻¹`.
 * `Exchange.AreMatched ⊤ e χ Φ Ψ`: `Φ` vanishes off the matrices `invLastRows e k`, `Ψ` vanishes off the
   matrices `firstCols e k`, and `Φ (invLastRows e k) = χ (det k) Ψ (firstCols e k)` for all `k`.
-* `New.inclMatrix R u`: for a map `u : m → n` of index sets, the `n × m` matrix whose `j`-th column
+* `MatrixAlgebra.inclMatrix R u`: for a map `u : m → n` of index sets, the `n × m` matrix whose `j`-th column
   is the standard basis vector of index `u j`.
-* `New.Exchange.matrixFourier ψ f`: the function `ρ ↦ ∑ v, f v * ψ (tr (ρ v))`.
-* `New.Exchange.IsPrimitiveMulChar χ`: for every `a ≠ 0` some `χ (1 + c * a)` is neither `0` nor
+* `Analysis.Exchange.matrixFourier ψ f`: the function `ρ ↦ ∑ v, f v * ψ (tr (ρ v))`.
+* `Analysis.Exchange.IsPrimitiveMulChar χ`: for every `a ≠ 0` some `χ (1 + c * a)` is neither `0` nor
   `1`.
 
 ## Relation to the literature
@@ -42,9 +42,11 @@ proof.
 See `New.LowerBound.Exchange.OneSquare` and `New.LowerBound.ChainDeterminants.ChainGramForms` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
@@ -53,7 +55,7 @@ section SquareLaw
 open Matrix Finset Fintype Equiv Function MulChar
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 variable {R : Type} [Fintype R]
   {a b N n : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype N]
@@ -230,8 +232,8 @@ end SquareLaw
 `Exchange.SquareLaw.squareLawFourierFactor_spec` is the second of two identities
 over a finite ring `R` deduced from the square law `Exchange.SquareLaw`. It is the first,
 `Exchange.SquareLaw.sum_eq_nextDatum`, applied to a Fourier transform
-(`New.Exchange.matrixFourier`); the Gauss sum of `χ ∘ det`
-(`New.Exchange.matrixGaussConstant_spec`) gives the constant, through
+(`Analysis.Exchange.matrixFourier`); the Gauss sum of `χ ∘ det`
+(`Analysis.Exchange.matrixGaussConstant_spec`) gives the constant, through
 `Exchange.nextDatumFourierFactor_spec`.
 -/
 
@@ -240,7 +242,7 @@ section SquareLawFourier
 open Matrix Finset Fintype
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-- Let `ψ` be a primitive additive character. For a function `p` on `n × a` matrices, `nextDatum p`
 is the function on `(n ⊕ b) × (a ⊕ b)` matrices that takes at each `(η s; 0 1)`, with `η` of size

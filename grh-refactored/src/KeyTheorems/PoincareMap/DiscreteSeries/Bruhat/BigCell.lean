@@ -5,7 +5,7 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
 /-!
 # The big cell: Bruhat decomposition of terms with non-zero leading minors, and its freeness
 
-The big cell of the Bruhat decomposition for the unipotent group `𝖴` = `New.Shape.Form.besselU`
+The big cell of the Bruhat decomposition for the unipotent group `𝖴` = `MatrixAlgebra.Shape.Form.besselU`
 (isometries that are block upper unitriangular in the basis below), over a ring with involution. The
 existence of the decomposition is proved assuming an element `τ` with `τ + star τ = 1` (`TraceOne`).
 
@@ -18,16 +18,16 @@ existence of the decomposition is proved assuming an element `τ` with `τ + sta
   form that is unimodular over a subring `R` closed under `star` (`IsStarStable R`), the factors of
   an element of `GL(R)` whose leading minors are units of `R` lie in `GL(R)`.
 
-`Z(γ)` = `New.Shape.Form.frameGram T γ` is the matrix of products of the frame
+`Z(γ)` = `MatrixAlgebra.Shape.Form.frameGram T γ` is the matrix of products of the frame
 `(e_0, …, e_{ϱ-1}, z)` with its image, indexed by `Fin n`; its last index `𝔰.top` is the one of `z`.
 `PoincareMap.Floors.FloorGroups.weylElem j p` (`w_p`) sends `e_a` to `p a • e*_a` and `e*_a` to
-`(star (p a))⁻¹ • e_a` on the first `j` hyperbolic pairs, and `New.Shape.Form.floorGroup j` is the
+`(star (p a))⁻¹ • e_a` on the first `j` hyperbolic pairs, and `MatrixAlgebra.Shape.Form.floorGroup j` is the
 group of isometries that fix these pairs. The floor `j` is the `j`-th hyperbolic pair `(e_j, e*_j)`.
 
 Notions from other files:
-* `New.Shape.BesselIndex`: The index set of the basis: `inl a` for e_a, `inr (inl _)` for the middle
+* `MatrixAlgebra.Shape.BesselIndex`: The index set of the basis: `inl a` for e_a, `inr (inl _)` for the middle
   vectors, among them z, and `inr (inr a)` for e*_a.
-* `New.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
+* `MatrixAlgebra.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
   matrix T: identity blocks pair the first and last ϱ indices, T is the middle block, all else is
   zero.
 
@@ -40,14 +40,16 @@ This is a case of the known Bruhat decomposition of a unitary group on its big c
 `Lib.DiscreteSeries.Bruhat.ComplexPlace`.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
-open Matrix PoincareMap.Floors New.Floors FloorGroups Sum Function Fin
+open Matrix PoincareMap.Floors MatrixAlgebra.Floors FloorGroups Sum Function Fin
 
 namespace PoincareMap.Filling
-open New.Filling
+open MatrixAlgebra.Filling UnitaryGroups.Filling
 
 variable {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} {γ σ : T.G} {p q : ℕ → Aˣ}
 

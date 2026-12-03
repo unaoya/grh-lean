@@ -8,10 +8,10 @@ public import Foundations.Analysis.Adelic.QuotientMeasure.Basic
 Let `Λ → R` be a homomorphism from a countable group to a subgroup `R` of a group `G`, and let `F`
 on `R × G` be invariant under the diagonal action of `Λ`. The integral of `F` over
 `Λ \ (R × G)` may be computed as an integral over `R × (Λ \ G)` or over `(Λ \ R) × G`
-(`New.integral_cutoff_swap`).
+(`Analysis.integral_cutoff_swap`).
 
 Notions from other files:
-* `New.orbitMeasure ν μ`: the measure `μ` weighted by a chosen cutoff; it computes integrals over
+* `Analysis.orbitMeasure ν μ`: the measure `μ` weighted by a chosen cutoff; it computes integrals over
   the quotient.
 
 ## Relation to the literature
@@ -20,11 +20,13 @@ A consequence of a known result: the integral over a quotient does not depend on
 `Foundations.Analysis.Adelic.QuotientMeasure.Basic`.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 open MeasureTheory Measure
 
-namespace New
+namespace Analysis
 
 /-- Let `ν` be an inversion invariant measure on a group `H`, `μ` an `H`-invariant measure on `X`
 and `β` a cutoff, that is, a measurable weight with `∫_H β (h • x) dν = 1` for every `x`. A
@@ -98,4 +100,4 @@ lemma integrable_mul_comp_inv_mul {G : Type*} [Group G] [MeasurableSpace G] [Mea
       (by fun_prop) (.of_forall fun s ↦ map_mul_left_eq_self μ (g * (s : G)⁻¹))
   exact h_shear.integrable_comp_of_integrable (ha.mul_prod he)
 
-end New
+end Analysis

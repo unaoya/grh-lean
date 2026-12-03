@@ -8,35 +8,37 @@ public import Representations.SchurModule.GLn.Branching.IntegralMap
 
 This file takes an algebraic form `ψ` on a definite unitary group of rank `m + 1`, a finite point
 `u` of rank one and an automorphic `Φ(x, g) = L_g(ρ₀(x) c)` on the block subgroup of rank `m`.
-It turns the integral of `Φ(h) ψ_t(diag(h, u))` into a class sum (`New.classIntegral`) over the
-finite adelic points. Here `ψ_t = New.algFormCoeff 1 t ψ`, and `ρ`, `ρ₀` are the representations
-`New.conjWeylRep` of weights `(κ, e)` and `(κ₀, e₀)`. The archimedean integral gives an
+It turns the integral of `Φ(h) ψ_t(diag(h, u))` into a class sum (`NumberFields.classIntegral`) over the
+finite adelic points. Here `ψ_t = AutomorphicForm.algFormCoeff 1 t ψ`, and `ρ`, `ρ₀` are the representations
+`DiscreteSeries.conjWeylRep` of weights `(κ, e)` and `(κ₀, e₀)`. The archimedean integral gives an
 intertwiner from weight `(κ, e)` to weight `(κ₀, e₀)`, which multiplicity one for branching
-(`New.SpansBranchingMaps`) makes a multiple of the given matrix `A`.
+(`SchurModule.SpansBranchingMaps`) makes a multiple of the given matrix `A`.
 
 ## Main definitions and results
 
-* `New.Seesaw.integral_algFormCoeff_blockEmb_std`: the period over a block subgroup as a class sum.
-* `New.Seesaw.isAutomorphic_algFormCoeff_blockEmb`: for a finite point `u` of rank one, the
+* `AutomorphicForm.Seesaw.integral_algFormCoeff_blockEmb_std`: the period over a block subgroup as a class sum.
+* `AutomorphicForm.Seesaw.isAutomorphic_algFormCoeff_blockEmb`: for a finite point `u` of rank one, the
   restriction `h ↦ ψ_t(diag(h, u))` to a block is automorphic on the smaller standard space.
 
 Notions from other files:
-* `New.Space.IsAutomorphic`: a function on `G = G_∞ × G_f` that is continuous, left invariant under
+* `UnitaryGroups.Space.IsAutomorphic`: a function on `G = G_∞ × G_f` that is continuous, left invariant under
   rational points and right invariant under an open subgroup of `G_f`.
-* `New.algFormCoeff s L φ`: the function `(x, g) ↦ L (ρ(x⁻¹) φ(g))`; it is `New.ofAlgForm l s φ` for
-  `L = ⟨v⁺, ·⟩`, where `⟨·, ·⟩ = New.gramForm`.
-* `New.classIntegral Γ K f`: the integral of `f` over `Γ \ G_f` for `vol K = 1`, as a finite sum.
+* `AutomorphicForm.algFormCoeff s L φ`: the function `(x, g) ↦ L (ρ(x⁻¹) φ(g))`; it is `AutomorphicForm.ofAlgForm l s φ` for
+  `L = ⟨v⁺, ·⟩`, where `⟨·, ·⟩ = DiscreteSeries.gramForm`.
+* `NumberFields.classIntegral Γ K f`: the integral of `f` over `Γ \ G_f` for `vol K = 1`, as a finite sum.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.AutomorphicAsAlgebraic` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Seesaw
+namespace AutomorphicForm.Seesaw
 
 open NumberField MeasureTheory Matrix Space
 
@@ -230,6 +232,6 @@ lemma integral_algFormCoeff_blockEmb_std {σ : ι ⊕ Unit ≃ X}
     _ = ∫ x, Φ (x, g) * algFormCoeff 1 t ψ (j ((x, g), 1, u)) :=
       integral_congr_ae (.of_forall h_integrand)
 
-end New.Seesaw
+end AutomorphicForm.Seesaw
 
 end

@@ -12,20 +12,20 @@ the pairing of two sides and the standard orders for their points.
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.PairingSide.pointsOver`: points of the extension over `p ^ e c`, with
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver`: points of the extension over `p ^ e c`, with
   orders and a depth.
-* `New.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_killsCokernel`,
-  `New.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_costs`: points exist, and their depth can
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_killsCokernel`,
+  `PadicHodge.Lift.KummerChart.PairingSide.pointsOver_nonempty_of_costs`: points exist, and their depth can
   be raised at a cost in powers of `p`.
 
 Notions from other files:
-* `New.Lift.KummerChart.Letter`: the letters of a Kummer chart, that is, the multiplicative group of
+* `PadicHodge.Lift.KummerChart.Letter`: the letters of a Kummer chart, that is, the multiplicative group of
   the field with p^f elements in O^♭.
-* `New.Lift.KummerChart.PairingSide`: lattices Y and C with an O-linear map `cocycleMap` from C to
+* `PadicHodge.Lift.KummerChart.PairingSide`: lattices Y and C with an O-linear map `cocycleMap` from C to
   the crystalline cocycles of Y, and for each letter a finite set of jumps that contains 0.
-* `New.Lift.Pairing`: a pairing of Y and L modulo p^m, that is, an O-linear ψ: Y ⊗ L → O(1) with
+* `PadicHodge.Lift.Pairing`: a pairing of Y and L modulo p^m, that is, an O-linear ψ: Y ⊗ L → O(1) with
   gψ − ψ = p^m c(g) for a crystalline cocycle c, and a Z_p-linear f: O → Z_p.
-* `New.Lift.Pairing.IsSafe`: the pair (w, y) is safe for κ if p^κ times the pairing of the first
+* `PadicHodge.Lift.Pairing.IsSafe`: the pair (w, y) is safe for κ if p^κ times the pairing of the first
   components of w and y lies in the image of W(𝔪^♭).
 
 ## Relation to the literature
@@ -35,22 +35,25 @@ Source: new. Points of paired Kummer chart lattices and their depths, shown for 
 See `GaloisRepresentations.PadicHodge.Lifting.SafeMoves` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 /-- The system of orders that is `-u` on the line `u` at every level `a`, raised by `t` at the
 level `0`. -/
 @[grind] def raisedOrdersAtZero (t : ℤ) (a : ℕ) (u : ℤ) : ℤ := (if a = 0 then t else 0) - u
 
-end New.Lift
+end PadicHodge.Lift
 
 /-!
 ## Points of a side and safe-move criteria for pairings
 
-A side `S` (`New.Lift.KummerChart.PairingSide`) is a lattice `Y` with crystalline cocycles indexed
+A side `S` (`PadicHodge.Lift.KummerChart.PairingSide`) is a lattice `Y` with crystalline cocycles indexed
 by a lattice `C`. These cocycles define the extension `S.extensionLattice` of the trivial lattice
 `S.trivialLattice` by `S.kerLattice` (that is, `Y`). All of these are taken over `W(C^♭)` and cut
 into letters `i`.
@@ -64,7 +67,8 @@ The invariant forms `L.forms` are the `Ainf`-linear maps `μ` from `W(C^♭) ⊗
 that letter into `hodgeFil (-u)`, where `hodgeFil n` is `tⁿ B_dR⁺`.
 -/
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 open Period Submodule FrobGroup Module Finset JumpLattice Pairing Equiv Fintype LinearMap Algebra
 
@@ -762,6 +766,6 @@ end Points
 
 end PairingSide
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart
 
 end

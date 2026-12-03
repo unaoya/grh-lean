@@ -10,31 +10,31 @@ public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.ParahoricStructu
 /-!
 # Hecke operators of GL_n at a finite place and local criteria for principal level
 
-Let w be a finite place with uniformiser ϖ, let K = `New.localIntGL` = GL_n(O_w), and let k_w be the
-residue field. `New.basicDoubleCoset` n w j is the set of g with g and ϖ g⁻¹ integral and det g of
-order j. T_j = `New.heckeGL` is the action of its indicator function with vol K = 1. On K-fixed
+Let w be a finite place with uniformiser ϖ, let K = `UnitaryGroups.localIntGL` = GL_n(O_w), and let k_w be the
+residue field. `UnitaryGroups.basicDoubleCoset` n w j is the set of g with g and ϖ g⁻¹ integral and det g of
+order j. T_j = `UnitaryGroups.heckeGL` is the action of its indicator function with vol K = 1. On K-fixed
 vectors, T_j is computed as a sum over subspaces of k_w^n, and T_i and T_j are related when
 n = i + j.
 
 ## Main definitions and results
 
-* `New.basicCosetRep`, `New.basicDoubleCoset_eq`: a representative for each subspace;
-  `New.basicDoubleCoset` is one double coset.
-* `New.heckeGL_eq_sum`: on K-fixed vectors, T_j is a sum over the subspaces of dimension j.
-* `New.heckeGL_dual`: for n = i + j, T_j is ϖ times the operator of the inverse coset of T_i.
-* `New.sub_one_mem_span_iff_atPlace`: for an integral point, a congruence modulo `a` is tested at
+* `AutomorphicForm.basicCosetRep`, `AutomorphicForm.basicDoubleCoset_eq`: a representative for each subspace;
+  `UnitaryGroups.basicDoubleCoset` is one double coset.
+* `AutomorphicForm.heckeGL_eq_sum`: on K-fixed vectors, T_j is a sum over the subspaces of dimension j.
+* `AutomorphicForm.heckeGL_dual`: for n = i + j, T_j is ϖ times the operator of the inverse coset of T_i.
+* `AutomorphicForm.sub_one_mem_span_iff_atPlace`: for an integral point, a congruence modulo `a` is tested at
   the primes dividing `a`.
-* `New.inf_supportedOn_le_principalLevel`: integral points supported on primes that, with their
+* `AutomorphicForm.inf_supportedOn_le_principalLevel`: integral points supported on primes that, with their
   conjugates, do not divide `a` have principal level `a`.
-* `New.block_embFin`: the block matrix `diag (γ, 1)`, relabelled along `ε`, commutes with the
+* `AutomorphicForm.block_embFin`: the block matrix `diag (γ, 1)`, relabelled along `ε`, commutes with the
   embedding into finite adeles.
 
 Notions from other files:
-* `New.levelSpace`: For a representation π of G, a subgroup K and a character χ of K, the submodule
+* `NumberFields.levelSpace`: For a representation π of G, a subgroup K and a character χ of K, the submodule
   of vectors v with π(k)v = χ(k)v for all k in K.
-* `New.heckeFun`: For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives
+* `NumberFields.heckeFun`: For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives
   g of G/K (zero if infinitely many terms are nonzero): the action of f for vol K = 1.
-* `New.U.block`: The block diagonal embedding U(1_m) × U(1_l) → U(1_n) of unitary groups of identity
+* `MatrixAlgebra.U.block`: The block diagonal embedding U(1_m) × U(1_l) → U(1_n) of unitary groups of identity
   matrices, along a bijection of the disjoint union of m and l with n.
 
 ## Relation to the literature
@@ -45,6 +45,8 @@ cosets, indexed by the subspaces of dimension j of k_w^n.
 See also `Lib.Adelic.Unitary.CongruenceLevels`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
@@ -52,8 +54,8 @@ noncomputable section
 /-!
 ## Basic double cosets of GL_n at a place, indexed by subspaces
 
-For g in `New.basicDoubleCoset` n w j, the coset K g is determined by the kernel of g mod w
-(`New.residueKer`), a subspace of k_w^n of dimension j. Every such subspace occurs.
+For g in `UnitaryGroups.basicDoubleCoset` n w j, the coset K g is determined by the kernel of g mod w
+(`AutomorphicForm.residueKer`), a subspace of k_w^n of dimension j. Every such subspace occurs.
 
 Valuations are multiplicative: `v x ≤ 1` means integral and `v ϖ = exp (-1)`.
 -/
@@ -62,7 +64,7 @@ section HeckeGL
 
 open Matrix IsLocalRing Module Valued DoubleCoset Set Finset WithZero Projectivization
 
-namespace New
+namespace AutomorphicForm
 
 section
 
@@ -86,7 +88,7 @@ variable {n : Type*} {A W E : Type*} [Fintype n] [DecidableEq n] [Field E] [Numb
 attribute [-simp] WithZero.inv_exp
 attribute [local simp] WithZero.exp_neg
 
-/-- A matrix g lies in `New.localCongruence` n w m exactly when it lies in GL_n(O_w) and every
+/-- A matrix g lies in `UnitaryGroups.localCongruence` n w m exactly when it lies in GL_n(O_w) and every
 entry of g - 1 has valuation at most exp (-(m + 1)), that is, lies in 𝔭^(m+1). -/
 lemma mem_localCongruence {m : ℕ} :
     g ∈ localCongruence n w m ↔
@@ -108,7 +110,7 @@ lemma mem_localCongruence_zero :
         simp [← lt_mul_exp_iff_le]
 
 /-- Every neighbourhood s of 1 contains, for all sufficiently large m, the group
-`New.localCongruence` of matrices congruent to 1 modulo 𝔭^(m+1), 𝔭 the prime at w. -/
+`UnitaryGroups.localCongruence` of matrices congruent to 1 modulo 𝔭^(m+1), 𝔭 the prime at w. -/
 lemma eventually_localCongruence_subset {s : Set (GL n (LocField w))} (hs : s ∈ nhds 1) :
     ∀ᶠ m : ℕ in Filter.atTop, (localCongruence n w m : Set (GL n (LocField w))) ⊆ s := by
   -- It suffices that the levels `𝔭 ^ (m + 1)` eventually lie in each basic ball around `0`.
@@ -152,14 +154,14 @@ lemma pow_pow_mem_localCongruence {q : ℕ} (hq : (q : NumberField.RingOfInteger
 /-! ### Reduction of matrices and the kernel of the reduction -/
 
 /-- The kernel, in column vectors over the residue field at w, of the entrywise reduction
-`New.residueOrZero` of the matrix z. -/
+`UnitaryGroups.residueOrZero` of the matrix z. -/
 abbrev residueKer (z : Matrix m n (LocField w)) : Submodule (ResField w) (n → ResField w) :=
   (z.map residueOrZero).mulVecLin.ker
 
 lemma residueOrZero_coe (y : LocInt w) : residueOrZero y.val = residue (LocInt w) y :=
   dite_eq_left y.prop
 
-/-- `New.residueOrZero` x vanishes exactly when x is not a unit of the local integers, that is
+/-- `UnitaryGroups.residueOrZero` x vanishes exactly when x is not a unit of the local integers, that is
 when v x ≠ 1. -/
 @[simp]
 lemma residueOrZero_eq_zero {x : LocField w} : residueOrZero x = 0 ↔ v x ≠ 1 := by
@@ -172,7 +174,7 @@ lemma residueOrZero_eq_zero_iff_lt {x : LocField w} (hx_le : v x ≤ 1) :
   residueOrZero_eq_zero.trans hx_le.lt_iff_ne.symm
 
 omit [DecidableEq n] in
-/-- For matrices z and y with integral entries, the entrywise reduction `New.residueOrZero` of
+/-- For matrices z and y with integral entries, the entrywise reduction `UnitaryGroups.residueOrZero` of
 z * y is the product of the reductions of z and of y. -/
 lemma map_residueOrZero_mul {y : Matrix n n (LocField w)} (hz : ∀ (i : m) (j : n), v (z i j) ≤ 1)
     (hy : ∀ i j : n, v (y i j) ≤ 1) :
@@ -202,7 +204,7 @@ lemma index_stabilizer_line {F : Type*} [Field F] [Finite F] (i : n) {H : Subgro
 /-! ### The double cosets and their parametrisation by subspaces -/
 
 /-- For a uniformiser ϖ of E_w and a set s of indices, the diagonal matrix with ϖ on s and 1
-elsewhere lies in the double coset `New.basicDoubleCoset` n w #s. -/
+elsewhere lies in the double coset `UnitaryGroups.basicDoubleCoset` n w #s. -/
 lemma diagGL_ite_mem_basicDoubleCoset (hϖ : v ϖ.val = exp (-1)) (s : Finset n) :
     diagGL (fun i : n ↦ if i ∈ s then ϖ else 1) ∈ basicDoubleCoset n w #s := by
   classical
@@ -221,15 +223,15 @@ lemma finrank_residueKer_diagGL (hϖ : v ϖ.val = exp (-1)) (s : Finset n) :
   simp +decide [apply_ite, hϖ, ite_apply, rank_diagonal, ← card_compl]
 
 /-- For a uniformiser ϖ of E_w and a set s of indices, the diagonal matrix with ϖ on s and 1
-elsewhere lies in the double coset `New.basicDoubleCoset` with j = #s, and the kernel of its
+elsewhere lies in the double coset `UnitaryGroups.basicDoubleCoset` with j = #s, and the kernel of its
 reduction has dimension #s. -/
 lemma diagGL_mem_basicDoubleCoset (hϖ : v ϖ.val = exp (-1)) (s : Finset n) :
     diagGL (fun i : n ↦ if i ∈ s then ϖ else 1) ∈ basicDoubleCoset n w #s ∧
       finrank (ResField w) (residueKer (diagGL fun i : n ↦ if i ∈ s then ϖ else 1).val) = #s :=
   ⟨diagGL_ite_mem_basicDoubleCoset hϖ s, finrank_residueKer_diagGL hϖ s⟩
 
-/-- The set `New.basicDoubleCoset` n w j is stable under multiplication on both sides by elements
-of GL_n(O_w) = `New.localIntGL` n w. -/
+/-- The set `UnitaryGroups.basicDoubleCoset` n w j is stable under multiplication on both sides by elements
+of GL_n(O_w) = `UnitaryGroups.localIntGL` n w. -/
 lemma mul_mul_mem_basicDoubleCoset (hg : g ∈ basicDoubleCoset n w j) {k k' : GL n (LocField w)}
     (hk : k ∈ localIntGL n w) (hk' : k' ∈ localIntGL n w) :
     k * g * k' ∈ basicDoubleCoset n w j := by
@@ -278,7 +280,7 @@ lemma v_mul_inv_le_one_iff (hg : g ∈ basicDoubleCoset n w j) :
     rw [h_entry]
     exact v_uniformizer_inv_mul_le_one_iff.mpr h_lt
 
-/-- For g in `New.basicDoubleCoset` n w j and g' in `New.basicDoubleCoset` n w i, the element
+/-- For g in `UnitaryGroups.basicDoubleCoset` n w j and g' in `UnitaryGroups.basicDoubleCoset` n w i, the element
 g g'⁻¹ lies in GL_n(O_w) if and only if g and g' have the same kernel mod w. -/
 lemma mul_inv_mem_localIntGL_iff (hg : g ∈ basicDoubleCoset n w j)
     (hg' : g' ∈ basicDoubleCoset n w i) :
@@ -296,7 +298,7 @@ lemma mul_inv_mem_localIntGL_iff (hg : g ∈ basicDoubleCoset n w j)
   -- so that `h_left` and `h_right` apply as stated.
   simp [mem_intGL, mem_LocInt, -coe_units_inv, h_left, h_right, le_antisymm_iff, and_comm]
 
-/-- Let g lie in `New.basicDoubleCoset` n w j and let U have the same dimension as the kernel of g
+/-- Let g lie in `UnitaryGroups.basicDoubleCoset` n w j and let U have the same dimension as the kernel of g
 mod w. Then some k in the same double coset has kernel U mod w and lies in g GL_n(O_w). -/
 lemma exists_residueKer_eq_and_inv_mul_mem_localIntGL (hg : g ∈ basicDoubleCoset n w j)
     (h_finrank : finrank (ResField w) (residueKer g.val) = finrank (ResField w) U) :
@@ -334,7 +336,7 @@ lemma exists_card_eq_finrank : ∃ s : Finset n, #s = finrank (ResField w) U := 
   exact ⟨s, hs⟩
 
 /-- Every subspace U of k_w^n is the kernel of the reduction modulo w of some element of
-`New.basicDoubleCoset` n w j with j = dim U. -/
+`UnitaryGroups.basicDoubleCoset` n w j with j = dim U. -/
 lemma exists_mem_basicDoubleCoset_residueKer_eq :
     ∃ k ∈ basicDoubleCoset n w (finrank (ResField w) U), residueKer k.val = U := by
   -- Start from the diagonal matrix with `ϖ` on a set `s` of `dim U` indices, and move the kernel
@@ -350,7 +352,7 @@ lemma exists_mem_basicDoubleCoset_residueKer_eq :
   exact ⟨k, hk_mem, hk_ker⟩
 
 /-- For a subspace U of k_w^n (k_w the residue field at w), a chosen element of the double coset
-`New.basicDoubleCoset` n w j of diag(ϖ 1_j, 1), j = dim U, whose reduction modulo w has kernel U.
+`UnitaryGroups.basicDoubleCoset` n w j of diag(ϖ 1_j, 1), j = dim U, whose reduction modulo w has kernel U.
 As U runs over the subspaces of dimension j, these elements represent the cosets K g in that
 double coset, K = GL_n(O_w). -/
 def basicCosetRep : GL n (LocField w) :=
@@ -363,14 +365,14 @@ lemma basicCosetRep_mem_basicDoubleCoset :
 lemma residueKer_basicCosetRep : residueKer (basicCosetRep U).val = U :=
   (exists_mem_basicDoubleCoset_residueKer_eq U).choose_spec.right
 
-/-- The representative `New.basicCosetRep` U lies in `basicDoubleCoset` d with d = dim U, that is,
+/-- The representative `AutomorphicForm.basicCosetRep` U lies in `basicDoubleCoset` d with d = dim U, that is,
 in GL_n(O_w) diag(ϖ 1_d, 1) GL_n(O_w). The kernel of its reduction modulo w is U. -/
 lemma basicCosetRep_mem_and_residueKer_eq :
     basicCosetRep U ∈ basicDoubleCoset n w (finrank (ResField w) U) ∧
     residueKer (basicCosetRep U).val = U :=
   ⟨basicCosetRep_mem_basicDoubleCoset U, residueKer_basicCosetRep U⟩
 
-/-- For g in `New.basicDoubleCoset` n w j, the kernel of the reduction of g modulo w has
+/-- For g in `UnitaryGroups.basicDoubleCoset` n w j, the kernel of the reduction of g modulo w has
 dimension j. -/
 lemma finrank_residueKer (hg : g ∈ basicDoubleCoset n w j) :
     finrank (ResField w) (residueKer g.val) = j := by
@@ -387,7 +389,7 @@ lemma finrank_residueKer (hg : g ∈ basicDoubleCoset n w j) :
   obtain ⟨-, -, hg_det⟩ := hg
   simpa [h_det_rep, hg_det, inv_mul_eq_one₀] using h_det
 
-/-- For every g in the set `New.basicDoubleCoset` of index j, that set is the double coset GL_n(O_w)
+/-- For every g in the set `UnitaryGroups.basicDoubleCoset` of index j, that set is the double coset GL_n(O_w)
 g GL_n(O_w). -/
 lemma basicDoubleCoset_eq (hg : g ∈ basicDoubleCoset n w j) :
     basicDoubleCoset n w j = doubleCoset g (localIntGL n w) (localIntGL n w) := by
@@ -419,8 +421,8 @@ lemma transposeGL_mem_basicDoubleCoset :
 
 /-! ### The Hecke operators on vectors fixed by GL_n(O_w) -/
 
-/-- The indicator function of `New.basicDoubleCoset` n w j is invariant on both sides under
-K = GL_n(O_w) and is nonzero on finitely many cosets g K (`New.IsHeckeFunction`). -/
+/-- The indicator function of `UnitaryGroups.basicDoubleCoset` n w j is invariant on both sides under
+K = GL_n(O_w) and is nonzero on finitely many cosets g K (`NumberFields.IsHeckeFunction`). -/
 @[simp]
 lemma isHeckeFunction_basicDoubleCoset (j : ℕ) :
     IsHeckeFunction (localIntGL n w) ((basicDoubleCoset n w j).indicator
@@ -430,17 +432,17 @@ lemma isHeckeFunction_basicDoubleCoset (j : ℕ) :
   · rw [basicDoubleCoset_eq hg]
     exact isHeckeFunction_doubleCoset (isOpen_localIntGL w) g
 
-/-- The function g ↦ 1_D(g⁻¹), D = `New.basicDoubleCoset` n w j, is invariant under right
+/-- The function g ↦ 1_D(g⁻¹), D = `UnitaryGroups.basicDoubleCoset` n w j, is invariant under right
 multiplication by GL_n(O_w). -/
 lemma indicator_basicDoubleCoset_mul_inv (j : ℕ) (g : GL n (LocField w)) (k : localIntGL n w) :
     (basicDoubleCoset n w j).indicator (1 : GL n (LocField w) → A) (g * k)⁻¹ =
       (basicDoubleCoset n w j).indicator 1 g⁻¹ := by
   simp
 
-/-- Let x be fixed by K = GL_n(O_w), and let D = `New.basicDoubleCoset` j, which is K diag(ϖ 1_j, 1)
+/-- Let x be fixed by K = GL_n(O_w), and let D = `UnitaryGroups.basicDoubleCoset` j, which is K diag(ϖ 1_j, 1)
 K for j ≤ n. Then the Hecke operator `heckeFun` of the function g ↦ 1_D(g⁻¹) sends x to ∑_U
 π(γ_U⁻¹)x. The sum runs over the j-dimensional subspaces U of k_w^n (k_w the residue field), and
-γ_U = `New.basicCosetRep` U is the chosen element of D whose reduction modulo w has kernel U. -/
+γ_U = `AutomorphicForm.basicCosetRep` U is the chosen element of D whose reduction modulo w has kernel U. -/
 lemma heckeFun_basicDoubleCoset_inv {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w)) :
     heckeFun π (localIntGL n w) (fun g : GL n (LocField w) ↦
       (basicDoubleCoset n w j).indicator 1 g⁻¹) x =
@@ -481,7 +483,7 @@ lemma heckeFun_basicDoubleCoset_inv {x : W} (hx : x ∈ levelSpace (A := A) π (
 
 /-- Let T_j = `heckeGL` j be the Hecke operator of the double coset K diag(ϖ 1_j, 1) K,
 K = GL_n(O_w). On a K-fixed vector x, T_j x is the sum of π(γ_Uᵀ) x over the j-dimensional subspaces
-U of k_w^n. Here γ_U = `New.basicCosetRep` U is the chosen element of that double coset whose
+U of k_w^n. Here γ_U = `AutomorphicForm.basicCosetRep` U is the chosen element of that double coset whose
 reduction modulo w has kernel U. -/
 lemma heckeGL_eq_sum {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w)) :
     heckeGL π j x =
@@ -511,8 +513,8 @@ lemma heckeGL_eq_sum {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w)
         (isHeckeFunction_basicDoubleCoset j).left invTransposeGL.surjective h_Kw h_twist h_indicator
     _ = _ := heckeFun_basicDoubleCoset_inv hx'
 
-/-- Let ϖ be a uniformiser of E_w and n = i + j. Then ϖ x lies in `New.basicDoubleCoset` n w j
-exactly when x⁻¹ lies in `New.basicDoubleCoset` n w i: the two integrality conditions are
+/-- Let ϖ be a uniformiser of E_w and n = i + j. Then ϖ x lies in `UnitaryGroups.basicDoubleCoset` n w j
+exactly when x⁻¹ lies in `UnitaryGroups.basicDoubleCoset` n w i: the two integrality conditions are
 exchanged, and det (ϖ x) has order n = i + j plus that of det x. -/
 lemma scalar_mul_mem_basicDoubleCoset_iff (hϖ : Valued.v ϖ.val = exp (-1))
     (hn : Fintype.card n = i + j) (x : GL n (LocField w)) :
@@ -541,8 +543,8 @@ lemma heckeGL_dual {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w))
           x) =
       heckeGL π j x := by
   classical
-  -- Acting by `ϖ⁻¹` on `T_j x` translates the indicator function of `New.basicDoubleCoset` n w j
-  -- by `ϖ`, which turns it into `g ↦ 1_D(g⁻¹)`, D = `New.basicDoubleCoset` n w i.
+  -- Acting by `ϖ⁻¹` on `T_j x` translates the indicator function of `UnitaryGroups.basicDoubleCoset` n w j
+  -- by `ϖ`, which turns it into `g ↦ 1_D(g⁻¹)`, D = `UnitaryGroups.basicDoubleCoset` n w i.
   have h_right_inv (g : GL n (LocField w)) (k : localIntGL n w) :
       (basicDoubleCoset n w j).indicator (1 : GL n (LocField w) → A) (g * k) =
         (basicDoubleCoset n w j).indicator 1 g := by
@@ -561,7 +563,7 @@ lemma heckeGL_dual {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w))
   rw [eq_comm, ← π.inv_apply_eq_iff]
   exact h_shift.symm
 
-/-- On a GL_n(O_w)-fixed vector x, the Hecke operator T_0 = `New.heckeGL` π 0 acts as the
+/-- On a GL_n(O_w)-fixed vector x, the Hecke operator T_0 = `UnitaryGroups.heckeGL` π 0 acts as the
 identity. -/
 lemma heckeGL_zero {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w)) :
     heckeGL π 0 x = x := by
@@ -574,7 +576,7 @@ lemma heckeGL_zero {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w)) 
   have h_Kw : γ ∈ localIntGL n w := mem_intGL_iff_det.mpr ⟨h_int, by simpa using h_det⟩
   simp [heckeGL_eq_sum hx, filter_eq', ← hγ, mem_levelSpace.mp hx ⟨_, h_Kw⟩]
 
-end New
+end AutomorphicForm
 
 end HeckeGL
 
@@ -584,12 +586,12 @@ section PrincipalLevelCriteria
 
 open NumberField Matrix Valued
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n n' : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
   [Fintype n'] {a : 𝓞 E}
 
-/-- Let `g` be in `New.stdLevel E n`. The `(i, j)` entry of `g - 1` lies in the `Ô`-ideal generated
+/-- Let `g` be in `UnitaryGroups.stdLevel E n`. The `(i, j)` entry of `g - 1` lies in the `Ô`-ideal generated
 by `a` if and only if a local condition holds at every finite place `u` with `a ∈ u`. The condition
 is that the valuation of the `(i, j)` entry of `g_u - 1` is at most the valuation of `a` at `u`. -/
 lemma sub_one_mem_span_iff_atPlace {g : Gf E n} {i j : n} (hg : g ∈ stdLevel E n) :
@@ -604,8 +606,8 @@ lemma sub_one_mem_span_iff_atPlace {g : Gf E n} {i j : n} (hg : g ∈ stdLevel E
   aesop (add simp Matrix.one_apply)
 
 /-- Suppose that for every place `w` in `S`, neither `w` nor its conjugate `star w` contains `a`.
-Then every element of `New.stdLevel E n` lying in `New.Gf.supportedOn n S` lies in
-`New.principalLevel n a`. -/
+Then every element of `UnitaryGroups.stdLevel E n` lying in `UnitaryGroups.Gf.supportedOn n S` lies in
+`UnitaryGroups.principalLevel n a`. -/
 lemma inf_supportedOn_le_principalLevel {S : Set (FinPlace E)}
     (h_not_mem : ∀ w ∈ S, a ∉ w.asIdeal ∧ a ∉ (star w).asIdeal) :
     stdLevel E n ⊓ Gf.supportedOn n S ≤ principalLevel n a := by
@@ -617,10 +619,10 @@ lemma inf_supportedOn_le_principalLevel {S : Set (FinPlace E)}
   have hu_star : star u ∉ S := fun hu_S ↦ (h_not_mem _ hu_S).right (by rwa [star_star])
   simp [Gf.mem_supportedOn.mp h_supp u (fun hu_S ↦ (h_not_mem u hu_S).left hu) hu_star]
 
-/-- Let `γ` be in the unitary group `U` (`New.U`) of the standard space of `E` with basis `n`.
-Form the block matrix `diag (γ, 1)`, relabelled along `ε : n ⊕ Unit ≃ n'` by `New.U.block`. This
+/-- Let `γ` be in the unitary group `U` (`MatrixAlgebra.U`) of the standard space of `E` with basis `n`.
+Form the block matrix `diag (γ, 1)`, relabelled along `ε : n ⊕ Unit ≃ n'` by `MatrixAlgebra.U.block`. This
 block construction commutes with the embedding into the finite adelic group: on the left
-`New.Space.embFin`, on the right `New.stdEmbFin`. -/
+`UnitaryGroups.Space.embFin`, on the right `UnitaryGroups.stdEmbFin`. -/
 lemma block_embFin {E : Type} [Field E] [CMType E]
     [DecidableEq n'] (ε : n ⊕ Unit ≃ n') (γ : U (stdSpace E n).J) :
     U.block ε ((stdSpace E n).embFin γ, 1) = stdEmbFin (U.block ε (γ, 1)) := by
@@ -631,7 +633,7 @@ lemma block_embFin {E : Type} [Field E] [CMType E]
   -- Entrywise, both are `diag (γ, 1)` with entries mapped to the finite adeles.
   simp [U.block_val, stdSpace_embFin, ← submatrix_map, fromBlocks_map]
 
-end New
+end AutomorphicForm
 
 end PrincipalLevelCriteria
 

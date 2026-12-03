@@ -5,6 +5,8 @@ public import KeyTheorems.HeckeColength.TruncatedEdgeColength
 
 /-! # The edge colength bound in source value coordinates -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open HeckeColength

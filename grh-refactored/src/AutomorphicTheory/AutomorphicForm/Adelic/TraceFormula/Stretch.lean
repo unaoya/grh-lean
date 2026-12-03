@@ -11,7 +11,7 @@ Let `y, y'` be vectors of the lattice of `V.move x` whose lengths have product a
 for a constant `c` that depends only on `V` and the compact set, because a non-zero algebraic
 integer has norm at least `1`.
 
-* `New.Space.exists_one_le_pow_mul_prod_norm`: the lower bound.
+* `UnitaryGroups.Space.exists_one_le_pow_mul_prod_norm`: the lower bound.
 
 Notions from other files:
 * `Space E n s`: a matrix `V.J` of a hermitian form on `E^n`, for `E` a field with a CM type
@@ -26,11 +26,16 @@ Notions from other files:
   unitary group of the form `V.J` over `E`, in the basis `V.x`.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 open NumberField Matrix Fintype Norms.L2Operator
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
   (V : Space E n s)
@@ -112,4 +117,6 @@ theorem exists_one_le_pow_mul_prod_norm {Ω : Set (Gf E n)} (hΩ : IsCompact Ω)
     _ = (c * δ) ^ Core.numInfPlaces E * ∏ w : InfinitePlace E, ‖(t.1 w : Matrix n n ℂ)‖ := by
         rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm

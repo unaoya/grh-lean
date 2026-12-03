@@ -34,6 +34,8 @@ Notions from other files:
   and the direction amount `D.directionAmount` is `∑_τ (s_∞(κ(τ)) - s_fin(κ(τ), τ))`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -339,7 +341,7 @@ lemma jetSize_sub_mainPrimeSum_le {P : Parameters} (D : Data P) :
 chain, `a = D.a` is the product `x b` of the integer scales `x` and `b` of the data `D`,
 `log b = D.logB`, and the level `N = D.N` is a prime. Further
 `s_∞(a) = D.jetSize a = log a! + a log (M / Ω)`, with `M = D.M` the product of the two primes of the
-principal level and `Ω` the period `New.Parameters.bigOmega` of the field `D.E`, and
+principal level and `Ω` the period `CyclotomicTower.Parameters.bigOmega` of the field `D.E`, and
 `s_main = D.mainPrimeSum` is the expected mean of the prime sums `D.primeSum a τ` over the infinite
 places `τ ∈ D.aPlaces`. -/
 lemma mul_jetSize_sub_mainPrimeSum_sub_le {P : Parameters} (D : Data P) :

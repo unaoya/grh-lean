@@ -10,36 +10,41 @@ public import AutomorphicTheory.Weil.DualPair.WeilAction
 This file proves growth estimates for theta kernels `(g, h) ↦ θ (ω (g, h) φ)` on the product of
 the adelic groups of two spaces `S` and `T`, for a representation `ω`, a functional `θ` and a
 vector `φ`. Using reduction theory, it first bounds the norm of `ω (g₀, γ g)`, for fixed `g₀` and
-a suitable rational translate `γ g`, by a power of the height `New.Space.height` of `g`. The lift
-`New.Space.lift` of a function `y` integrates the kernel against `y g` over `[S] = Γ_S \ G_S`.
+a suitable rational translate `γ g`, by a power of the height `UnitaryGroups.Space.height` of `g`. The lift
+`UnitaryGroups.Space.lift` of a function `y` integrates the kernel against `y g` over `[S] = Γ_S \ G_S`.
 For `y` of rapid decay the lift converges, the lifts from `S` and from `T` are transposes of each
 other, and the adjoint of the lift for the Petersson products is the descent.
 
 ## Main definitions and results
 
-* `New.ThetaKernel.moderate_growth_spec`: the kernel grows at most like a power of the heights
-  `New.Space.height`.
-* `New.ThetaKernel.integrable_theta_mul`, `New.ThetaKernel.liftBilin`,
-  `New.ThetaKernel.liftFunctional_apply`: for `y` of rapid decay (`New.Space.RapidAutomorphicForm`) the lift
+* `AutomorphicForm.ThetaKernel.moderate_growth_spec`: the kernel grows at most like a power of the heights
+  `UnitaryGroups.Space.height`.
+* `AutomorphicForm.ThetaKernel.integrable_theta_mul`, `AutomorphicForm.ThetaKernel.liftBilin`,
+  `AutomorphicForm.ThetaKernel.liftFunctional_apply`: for `y` of rapid decay (`UnitaryGroups.Space.RapidAutomorphicForm`) the lift
   converges, is bilinear in `φ` and `y`, and is continuous in `φ`.
-* `New.ThetaKernel.integral_mul_lift_eq_integral_mul_lift_swap`,
-  `New.ThetaKernel.petersson_lift_eq_petersson_descent`: the lifts from `S` and from `T` are
+* `AutomorphicForm.ThetaKernel.integral_mul_lift_eq_integral_mul_lift_swap`,
+  `AutomorphicForm.ThetaKernel.petersson_lift_eq_petersson_descent`: the lifts from `S` and from `T` are
   transposes of each other, and the descent is the adjoint of the lift.
 
 Notions from other files:
-* `New.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
+* `UnitaryGroups.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
   identity matrix at the finite places.
-* `New.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+* `UnitaryGroups.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
   diag(s) at the infinite places and 1 at the finite places; Γ = x⁻¹U(J)(E)x.
-* `New.Space.IsAutomorphic`, `New.Space.IsRapid`: a function F is automorphic if it is continuous,
+* `UnitaryGroups.Space.IsAutomorphic`, `UnitaryGroups.Space.IsRapid`: a function F is automorphic if it is continuous,
   left Γ-invariant and right invariant under an open subgroup of G_f; it is rapid if |F(g)|·ht(g)^B
-  is bounded for every B, and moderate (`New.Space.IsModerate`) if |F(g)| ≤ C·ht(g)^A for some C and
+  is bounded for every B, and moderate (`UnitaryGroups.Space.IsModerate`) if |F(g)| ≤ C·ht(g)^A for some C and
   A.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.DualPair.KernelDecay` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
 
 @[expose] public section
 
@@ -50,14 +55,17 @@ noncomputable section
 /-!
 ## Bounds on the operators of a theta kernel
 
-Let `Θ` be a theta kernel (`New.ThetaKernel`) for spaces `S` and `V`, acting by ω on a Banach space.
+Let `Θ` be a theta kernel (`AutomorphicForm.ThetaKernel`) for spaces `S` and `V`, acting by ω on a Banach space.
 -/
 
-namespace New.ThetaKernel
+namespace Weil
+end Weil
+namespace AutomorphicForm.ThetaKernel
+open Weil
 
 open Matrix Space G Norms.L2Operator Prod
 open NumberField (InfinitePlace)
-open DiscreteSeries (exists_conj_mem_dilationGroup)
+open AutomorphicForm.DiscreteSeries (exists_conj_mem_dilationGroup)
 
 variable {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Fintype n']
   [DecidableEq n'] {s : n → ℤˣ} {t : n' → ℤˣ}
@@ -74,11 +82,12 @@ lemma exists_norm_le_of_isCompact {K : Set (G E s × G E t)} (hK : IsCompact K) 
       hK.exists_bound_of_continuousOn (f := fun k ↦ Θ.ω k φ) (by fun_prop)
   simpa only [Subtype.forall] using banach_steinhaus orbit_bdd
 
+open UnitaryGroups.Space in
 /-- One step of reduction: for `g` an adelic point of the unitary group of `V`, there is an
 archimedean point `y` with operator norm at most `2` at every infinite place such that the height of
 `g (y,1)⁻¹` is at most half the height of `g`, or at most `2`. Height is 1/λ, where λ is the first
 minimum, cut off at 1, of `V` moved by `g`. -/
-theorem _root_.New.Space.exists_height_mul_inv_le_max (V : Space E n' t) (g : G E t) :
+theorem _root_.UnitaryGroups.Space.exists_height_mul_inv_le_max (V : Space E n' t) (g : G E t) :
     ∃ y : GInf E t, (∀ τ : InfinitePlace E, ‖((y τ : GL n' ℂ) : Matrix n' n' ℂ)‖ ≤ 2) ∧
       V.height (g * (y, 1)⁻¹) ≤ max (V.height g / 2) 2 := by
   -- The point `y` doubles the lattice vectors of length below `1` and at most halves the others.
@@ -146,11 +155,12 @@ theorem _root_.New.Space.exists_height_mul_inv_le_max (V : Space E n' t) (g : G 
       rcases min_choice (2 * W.firstMinimum) 2⁻¹ with h_eq | h_eq <;>
         simp [h_eq, height, W, div_eq_mul_inv]
 
+open UnitaryGroups.Space in
 /-- Reduction theory with a height bound: there is a compact set `Ω` such that every `g` has a
 rational `γ` and a real point `x` with `γ g x⁻¹ ∈ Ω` and operator norm at most the height of `g`
 at every infinite place. Here `x` is the product of a list `l` of real points of norm at most `2`,
 and `2 ^ l.length` is at most the height of `g`. -/
-theorem _root_.New.Space.exists_reduction_norm_le_height (V : Space E n' t) :
+theorem _root_.UnitaryGroups.Space.exists_reduction_norm_le_height (V : Space E n' t) :
     ∃ Ω : Set (G E t), IsCompact Ω ∧ ∀ g : G E t, ∃ γ ∈ V.Γ, ∃ l : List (GInf E t),
       γ * g * (l.prod, 1)⁻¹ ∈ Ω ∧
       (∀ τ : InfinitePlace E, ‖((l.prod τ : GL n' ℂ) : Matrix n' n' ℂ)‖ ≤ V.height g) ∧
@@ -224,7 +234,7 @@ omit [CMType E] in
 through a scalar of modulus one, has at `(y, y')` operator norm at most the norm of the vacuum times
 `(‖y‖ ‖y'‖) ^ (n n')`, where the norm of a real point is the product of the operator norms of its
 components at the infinite places. -/
-theorem _root_.New.norm_realPairWeil_le [NumberField E] (γ γ' : InfinitePlace E → ℤ)
+theorem _root_.Weil.norm_realPairWeil_le [NumberField E] (γ γ' : InfinitePlace E → ℤ)
     (y : GInf E s) (y' : GInf E t) :
     ‖realPairWeil γ γ' (y, y')‖ ≤ ‖(Fock.vacVector : PairFock E s t)‖ *
       ((∏ τ : InfinitePlace E, ‖((y τ : GL n ℂ) : Matrix n n ℂ)‖) *
@@ -252,7 +262,7 @@ on `S`, `T`, `a`, `b` and `Ξ`, such that for every `z` in `Ξ` and all archimed
 `pairWeil S T a b (z ((y, 1), (y', 1)))` has norm at most `C (‖y‖ ‖y'‖) ^ (n n')`. Here the norm of
 an archimedean point is the product of the operator norms of its components at the infinite places,
 and the exponent is the product of the cardinalities of `n` and `n'`. -/
-theorem _root_.New.exists_norm_pairWeil_mul_real_le [WeilData E] (S : Space E n s)
+theorem _root_.Weil.exists_norm_pairWeil_mul_real_le [WeilData E] (S : Space E n s)
     (T : Space E n' t) (a b : AutChar E) {Ξ : Set (G E s × G E t)} (hΞ : IsCompact Ξ) :
     ∃ C : ℝ, ∀ z ∈ Ξ, ∀ (y : GInf E s) (y' : GInf E t),
       ‖pairWeil S T a b (z * ((y, 1), (y', 1)))‖ ≤ C *
@@ -278,9 +288,11 @@ theorem _root_.New.exists_norm_pairWeil_mul_real_le [WeilData E] (S : Space E n 
   grw [Fock.norm_realMultiplier_le, Fock.norm_pairHom_le, Fintype.card_prod,
     mul_comm (Fintype.card n')]
 
-end New.ThetaKernel
+end AutomorphicForm.ThetaKernel
+namespace Weil
+end Weil
 
-namespace New
+namespace Weil
 
 /-! ## Convergence and adjointness of theta lifts of rapid functions -/
 
@@ -294,16 +306,18 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Finty
   {S : Space E n s} {T : Space E n' t} {φ : X} {y : G E s → ℂ} {y' : G E t → ℂ}
   (K : ThetaKernel X S T)
 
+open UnitaryGroups.Space in
 /-- The theta lift from S with datum φ is the function h ↦ ∫_{Γ_S\G} θ(ω(g, h)φ) y(g) dg on the
 group of T. -/
-def Space.lift (φ : X) (y : G E s → ℂ) (h : G E t) : ℂ :=
+def _root_.UnitaryGroups.Space.lift (φ : X) (y : G E s → ℂ) (h : G E t) : ℂ :=
   ∫ g : G E s, K.θ (K.ω (g, h) φ) * y g ∂S.quotMeasure
 
+open UnitaryGroups.Space in
 variable (S T) in
 /-- A continuous function `weightFn` of moderate growth on the adelic unitary group of `S`, with a
 continuous map `comparisonMap` to the group of `T` whose heights are bounded by a constant times the
 heights in `S`. -/
-structure Space.ModerateWeight where
+structure _root_.UnitaryGroups.Space.ModerateWeight where
   /-- The weight function, continuous on the group of `S`. -/
   weightFn : C(G E s, ℂ)
   /-- A continuous map from the group of `S` to the group of `T`. -/
@@ -319,13 +333,14 @@ with datum `φ` at `h k` is the lift with datum `K.ω (1, k) φ` at `h`. -/
 lemma lift_mul_right (h k : G E t) : lift K φ y (h * k) = lift K (K.ω (1, k) φ) y h := by
   simp [lift, rep_apply_apply]
 
-namespace ThetaKernel
+section  -- declarations of `AutomorphicForm.ThetaKernel`
+open AutomorphicForm.ThetaKernel
 
 /-- The theta kernel for the pair `T`, `S`. It uses the representation `(h, g) ↦ ω (g, h)` of the
 pair of groups in the other order, and the same functional `K.θ`. Its lifts are the transposed
 lifts of `K`. -/
 @[simps]
-abbrev swap : ThetaKernel X T S where
+abbrev _root_.AutomorphicForm.ThetaKernel.swap : ThetaKernel X T S where
   ω := K.ω.comp MulEquiv.prodComm.toMonoidHom
   θ := K.θ
   continuous := by
@@ -335,7 +350,7 @@ abbrev swap : ThetaKernel X T S where
 
 omit [CompleteSpace X] in
 /-- The kernel `g ↦ θ (ω (g, h) φ)` is left invariant under the rational points `S.Γ`. -/
-lemma theta_rat_mul {h : G E t} :
+lemma _root_.AutomorphicForm.ThetaKernel.theta_rat_mul {h : G E t} :
     ∀ γ ∈ S.Γ, ∀ g : G E s, K.θ (K.ω (γ * g, h) φ) = K.θ (K.ω (g, h) φ) :=
   fun γ hγ g ↦ by simpa only [one_mul] using K.rat_mul hγ (one_mem _) g h φ
 
@@ -343,33 +358,33 @@ omit [CompleteSpace X] in
 /-- If the datum `φ` is fixed by `ω ((1, k), 1)` for `k` in an open subgroup `L` of `G_f`, the
 kernel `g ↦ θ (ω (g, h) φ)` is automorphic for `S`: continuous, left invariant under `S.Γ`, and of
 some level. -/
-lemma isAutomorphic (L : OpenSubgroup (Gf E n)) (hL_fix : ∀ k ∈ L, K.ω ((1, k), 1) φ = φ)
+lemma _root_.AutomorphicForm.ThetaKernel.isAutomorphic (L : OpenSubgroup (Gf E n)) (hL_fix : ∀ k ∈ L, K.ω ((1, k), 1) φ = φ)
     (h : G E t) : S.IsAutomorphic fun g : G E s ↦ K.θ (K.ω (g, h) φ) := by
   refine ⟨by fun_prop, K.theta_rat_mul, L, fun k hk g ↦ ?_⟩
   nth_rw 2 [← hL_fix k hk]
   simp [rep_apply_apply]
 
 /-- The exponents that control both sides of the Weil action after rational translation. -/
-def IsGrowthExponent (A : ℕ) : Prop :=
+def _root_.AutomorphicForm.ThetaKernel.IsGrowthExponent (A : ℕ) : Prop :=
   (∀ g : G E s, ∃ γ ∈ S.Γ, ‖K.swap.ω (1, γ * g)‖ ≤ 2 ^ A * S.height g ^ A) ∧
     ∀ h : G E t, ∃ δ ∈ T.Γ, ‖K.ω (1, δ * h)‖ ≤ 2 ^ A * T.height h ^ A
 
 /-- The least exponent for the two rationally translated actions. -/
-noncomputable def growthExponent : ℕ :=
+noncomputable def _root_.AutomorphicForm.ThetaKernel.growthExponent : ℕ :=
   sInf {A | K.IsGrowthExponent A}
 
 /-- The norm of the theta functional times the two height constants. -/
-noncomputable def growthBound : ℝ :=
+noncomputable def _root_.AutomorphicForm.ThetaKernel.growthBound : ℝ :=
   ‖K.θ‖ * 2 ^ K.growthExponent * 2 ^ K.growthExponent
 
 /-- Rational reduction gives the bound at the least common growth exponent. -/
-lemma growthExponent_spec : K.IsGrowthExponent K.growthExponent :=
+lemma _root_.AutomorphicForm.ThetaKernel.growthExponent_spec : K.IsGrowthExponent K.growthExponent :=
   Nat.sInf_mem (s := {A | K.IsGrowthExponent A})
     ((K.swap.eventually_exists_norm_omega_le_mul_height_pow 1).and
       (K.eventually_exists_norm_omega_le_mul_height_pow 1)).exists
 
 /-- The kernel is bounded by its growth constant times the datum norm and the height power. -/
-lemma moderate_growth_spec (g : G E s) (h : G E t) (φ : X) :
+lemma _root_.AutomorphicForm.ThetaKernel.moderate_growth_spec (g : G E s) (h : G E t) (φ : X) :
     ‖K.θ (K.ω (g, h) φ)‖ ≤ K.growthBound * ‖φ‖ * (S.height g * T.height h) ^ K.growthExponent := by
   let A := K.growthExponent
   obtain ⟨h_left, h_right⟩ := K.growthExponent_spec
@@ -383,7 +398,7 @@ lemma moderate_growth_spec (g : G E s) (h : G E t) (φ : X) :
 
 /-- For fixed `h` and `φ`, the kernel `g ↦ θ (ω (g, h) φ)` has moderate growth on the group of
 `S`: it is at most a constant times a power of the height. -/
-lemma isModerate (φ : X) (h : G E t) : S.IsModerate fun g : G E s ↦ K.θ (K.ω (g, h) φ) := by
+lemma _root_.AutomorphicForm.ThetaKernel.isModerate (φ : X) (h : G E t) : S.IsModerate fun g : G E s ↦ K.θ (K.ω (g, h) φ) := by
   let A := K.swap.growthExponent
   let C := K.swap.growthBound
   exact ⟨C * ‖φ‖ * T.height h ^ A, A, fun g ↦ by
@@ -394,12 +409,12 @@ section
 omit [CompleteSpace X]
 
 /-- The lift is left invariant under the rational points `T.Γ`. -/
-lemma fixesLeft_lift : T.Γ.FixesLeft (lift K φ y) :=
+lemma _root_.AutomorphicForm.ThetaKernel.fixesLeft_lift : T.Γ.FixesLeft (lift K φ y) :=
   fun γ hγ h ↦ by simp [← K.rat_mul (one_mem _) hγ _ h, lift]
 
 /-- Equivariance of the theta lift: for a theta kernel and y automorphic on the group of S, the
 lift of y with datum φ, at hl, equals the lift of g ↦ y(gk) with datum ω(k, l)φ, at h. -/
-lemma lift_equivariant (hy : S.IsAutomorphic y) (φ : X) (k : G E s) (l h : G E t) :
+lemma _root_.AutomorphicForm.ThetaKernel.lift_equivariant (hy : S.IsAutomorphic y) (φ : X) (k : G E s) (l h : G E t) :
     lift K φ y (h * l) = lift K (K.ω (k, l) φ) (fun g : G E s ↦ y (g * k)) h := by
   obtain ⟨hy_cont, hy_rat, -⟩ := hy
   -- Translate the variable of integration by `k`; the integrand is left invariant under `S.Γ`.
@@ -412,7 +427,7 @@ lemma lift_equivariant (hy : S.IsAutomorphic y) (φ : X) (k : G E s) (l h : G E 
 
 /-- For `y` automorphic, the lift with datum `ω (k, 1) φ` is the lift of `g ↦ y (g k⁻¹)` with
 datum `φ`. -/
-lemma lift_omega_left (hy : S.IsAutomorphic y) (k : G E s) :
+lemma _root_.AutomorphicForm.ThetaKernel.lift_omega_left (hy : S.IsAutomorphic y) (k : G E s) :
     lift K (K.ω (k, 1) φ) y = lift K φ fun g : G E s ↦ y (g * k⁻¹) := by
   funext h
   have h_eq : lift K (K.ω (k, 1) φ) y (h * 1) =
@@ -425,7 +440,7 @@ end
 /-- For `y` automorphic of rapid decay for `S` (`S.RapidAutomorphicForm`), the integrand
 `θ (ω (g, h) φ) y (g)` of the lift is bounded in `g`: there are `C` and `A` with
 `|θ (ω (g, h) φ) y (g)| ≤ ht(h)^A |C| ‖φ‖` for all `φ`, `g` and `h`. -/
-lemma exists_norm_theta_mul_le (hy : y ∈ S.RapidAutomorphicForm) :
+lemma _root_.AutomorphicForm.ThetaKernel.exists_norm_theta_mul_le (hy : y ∈ S.RapidAutomorphicForm) :
     ∃ (C : ℝ) (A : ℕ), ∀ (φ : X) (g : G E s) (h : G E t),
       ‖K.θ (K.ω (g, h) φ) * y g‖ ≤ T.height h ^ A * |C| * ‖φ‖ := by
   -- The kernel grows like a power `A` of both heights; the decay of `y` absorbs the height of `g`.
@@ -446,17 +461,17 @@ lemma exists_norm_theta_mul_le (hy : y ∈ S.RapidAutomorphicForm) :
 
 /-- For `y` automorphic of rapid decay for `S`, the integrand `g ↦ θ (ω (g, h) φ) y (g)` of the
 lift is integrable on `S.Γ \ G`. -/
-lemma integrable_theta_mul (hy : y ∈ S.RapidAutomorphicForm) (φ : X) (h : G E t) :
+lemma _root_.AutomorphicForm.ThetaKernel.integrable_theta_mul (hy : y ∈ S.RapidAutomorphicForm) (φ : X) (h : G E t) :
     Integrable (fun g : G E s ↦ K.θ (K.ω (g, h) φ) * y g) S.quotMeasure := by
   obtain ⟨hy_aut, hy_rapid⟩ : S.IsAutomorphic y ∧ S.IsRapid y := hy
   exact (hy_rapid.mul (K.isModerate φ h)).integrable (.mul (by fun_prop) hy_aut.continuous)
 
 variable (hr : y ∈ S.RapidAutomorphicForm) in
 include hr in
-/-- The theta lift (φ, y) ↦ `New.Space.lift` K φ y as a ℂ-bilinear map from X and rapidly
+/-- The theta lift (φ, y) ↦ `UnitaryGroups.Space.lift` K φ y as a ℂ-bilinear map from X and rapidly
 decaying automorphic functions for S to functions on the group of T. The definition also takes an
 argument `hr : y ∈ S.RapidAutomorphicForm` for a function `y` that the map does not use. -/
-def liftBilin : X →ₗ[ℂ] S.RapidAutomorphicForm.1 →ₗ[ℂ] G E t → ℂ :=
+def _root_.AutomorphicForm.ThetaKernel.liftBilin : X →ₗ[ℂ] S.RapidAutomorphicForm.1 →ₗ[ℂ] G E t → ℂ :=
   LinearMap.mk₂ ℂ (fun φ y ↦ lift K φ y)
     (by simp [add_mul, funext_iff, integral_add, integrable_theta_mul, lift])
     (by simp [funext_iff, lift, ← integral_const_mul, ← mul_assoc])
@@ -464,17 +479,17 @@ def liftBilin : X →ₗ[ℂ] S.RapidAutomorphicForm.1 →ₗ[ℂ] G E t → ℂ
     (by simp [funext_iff, mul_left_comm, lift, ← integral_const_mul])
 
 /-- The functional in the Schwartz datum at `h`, integrated over the source quotient. -/
-noncomputable def liftFunctional (y : G E s → ℂ) (h : G E t) : X →L[ℂ] ℂ :=
+noncomputable def _root_.AutomorphicForm.ThetaKernel.liftFunctional (y : G E s → ℂ) (h : G E t) : X →L[ℂ] ℂ :=
   strongIntegral S.quotMeasure fun g ↦ y g • K.θ ∘L K.ω (g, h)
 
 /-- Evaluation of the functional gives the theta lift for rapidly decreasing input. -/
-lemma liftFunctional_apply (hy : y ∈ S.RapidAutomorphicForm) (φ : X) (h : G E t) :
+lemma _root_.AutomorphicForm.ThetaKernel.liftFunctional_apply (hy : y ∈ S.RapidAutomorphicForm) (φ : X) (h : G E t) :
     lift K φ y h = K.liftFunctional y h φ := by
   simp [liftFunctional, strongIntegral_apply, mul_comm (y _), integrable_theta_mul, hy, lift]
 
 /-- The theta lift of an automorphic function `y` of rapid decay for `S`, with any datum `φ`, is a
 continuous function on the group of `T`. -/
-lemma continuous_lift (hy : y ∈ S.RapidAutomorphicForm) : Continuous (lift K φ y) := by
+lemma _root_.AutomorphicForm.ThetaKernel.continuous_lift (hy : y ∈ S.RapidAutomorphicForm) : Continuous (lift K φ y) := by
   -- The value at `h` is the value at `1` of the lift with datum `K.ω (1, h) φ`, and the value at
   -- `1` is a continuous linear functional of the datum.
   let L := K.liftFunctional y
@@ -488,7 +503,7 @@ lemma continuous_lift (hy : y ∈ S.RapidAutomorphicForm) : Continuous (lift K �
 
 /-- The theta lift of an automorphic function `y` of rapid decay for `S` has moderate growth on the
 group of `T`: its norm is at most a constant times a power of the height. -/
-lemma isModerate_lift (hy : y ∈ S.RapidAutomorphicForm) : T.IsModerate (lift K φ y) := by
+lemma _root_.AutomorphicForm.ThetaKernel.isModerate_lift (hy : y ∈ S.RapidAutomorphicForm) : T.IsModerate (lift K φ y) := by
   -- The integrand is bounded by a constant times a power of the height of `h`, and the quotient
   -- `[S]` has finite volume.
   obtain ⟨C, A, h_bound⟩ : ∃ (C : ℝ) (A : ℕ), ∀ (ψ : X) (g : G E s) (h : G E t),
@@ -503,7 +518,7 @@ lemma isModerate_lift (hy : y ∈ S.RapidAutomorphicForm) : T.IsModerate (lift K
 
 /-- For y, y' automorphic of rapid decay on S, T, the Petersson product of y' with the lift of y
 is linear in the datum. -/
-lemma isLinearMap_petersson_lift (hy : y ∈ S.RapidAutomorphicForm) (hy' : y' ∈ T.RapidAutomorphicForm) :
+lemma _root_.AutomorphicForm.ThetaKernel.isLinearMap_petersson_lift (hy : y ∈ S.RapidAutomorphicForm) (hy' : y' ∈ T.RapidAutomorphicForm) :
     IsLinearMap ℂ fun φ : X ↦ T.petersson y' (lift K φ y) := by
   let L := K.liftFunctional y
   have hL : ∀ (φ : X) (h : G E t), lift K φ y h = L h φ :=
@@ -518,10 +533,10 @@ lemma isLinearMap_petersson_lift (hy : y ∈ S.RapidAutomorphicForm) (hy' : y' �
       integral_add (h_int φ) (h_int φ')
   · simp only [petersson, hL, map_smul, smul_eq_mul, mul_left_comm _ c, integral_const_mul]
 
-/-- Let y and F be of rapid decay for S and U, and w a `New.Space.ModerateWeight` from U to T, with
+/-- Let y and F be of rapid decay for S and U, and w a `UnitaryGroups.Space.ModerateWeight` from U to T, with
 weight function `M = w.weightFn` and map `j = w.comparisonMap`. Then
 `(v, g) ↦ M(v) F(v) θ(ω(g, j v) φ) y(g)` is integrable for the product of the quotient measures. -/
-lemma integrable_prod_weightFn (hy : y ∈ S.RapidAutomorphicForm) {m : Type} [Fintype m] [DecidableEq m]
+lemma _root_.AutomorphicForm.ThetaKernel.integrable_prod_weightFn (hy : y ∈ S.RapidAutomorphicForm) {m : Type} [Fintype m] [DecidableEq m]
     {u : m → ℤˣ} {F : G E u → ℂ} {U : Space E m u} (w : U.ModerateWeight T)
     (hF : F ∈ U.RapidAutomorphicForm) (φ : X) :
     Integrable (fun p : G E u × G E s ↦ (⇑w.weightFn * F) p.1 *
@@ -544,7 +559,7 @@ lemma integrable_prod_weightFn (hy : y ∈ S.RapidAutomorphicForm) {m : Type} [F
 
 /-- For a kernel (ω, θ), y automorphic and rapid on S, and y' automorphic and rapid on T, ∫_{[T]}
 y'·(lift of y by φ) equals ∫_{[S]} y·(transposed lift of y' by φ). -/
-lemma integral_mul_lift_eq_integral_mul_lift_swap (hy : y ∈ S.RapidAutomorphicForm)
+lemma _root_.AutomorphicForm.ThetaKernel.integral_mul_lift_eq_integral_mul_lift_swap (hy : y ∈ S.RapidAutomorphicForm)
     (hy' : y' ∈ T.RapidAutomorphicForm) :
     ∫ h : G E t, y' h * lift K φ y h ∂T.quotMeasure =
       ∫ g : G E s, y g * lift K.swap φ y' g ∂S.quotMeasure := by
@@ -562,16 +577,16 @@ lemma integral_mul_lift_eq_integral_mul_lift_swap (hy : y ∈ S.RapidAutomorphic
 
 /-- On automorphic functions of rapid decay, the adjoint of the lift for the Petersson products is
 the descent, which sends `y'` to the conjugate of the transposed lift of the conjugate of `y'`. -/
-lemma petersson_lift_eq_petersson_descent (hy : y ∈ S.RapidAutomorphicForm)
+lemma _root_.AutomorphicForm.ThetaKernel.petersson_lift_eq_petersson_descent (hy : y ∈ S.RapidAutomorphicForm)
     (hy' : y' ∈ T.RapidAutomorphicForm) :
     T.petersson y' (lift K φ y) = S.petersson (star (lift K.swap φ (star y'))) y := by
   simpa only [petersson, starRingEnd_apply, Pi.star_apply, star_star, mul_comm (y _)] using
     K.integral_mul_lift_eq_integral_mul_lift_swap hy (star_mem_rapidAutomorphicForm hy')
 
-end ThetaKernel
+end
 
 end Lift
 
-end New
+end Weil
 
 end

@@ -6,39 +6,39 @@ public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbert
 /-!
 # Flensted-Jensen's integral, analyticity of c_λ and its Casimir eigenvalue
 
-This file studies the coefficient c_λ = `New.HCParam.dsCoeff l`, with `l = 2λ`, on the group
+This file studies the coefficient c_λ = `DiscreteSeries.HCParam.dsCoeff l`, with `l = 2λ`, on the group
 `U(diag ε)`, where `K = U(diag ε) ∩ U(n)`. It proves that c_λ is complex analytic, so defines a
-smooth function `New.HCParam.dsCoeffSmooth` in `New.SmoothU`. For a parameter with a gap
-(`New.HCParam.HasGap`, assumed in all results listed below), Flensted-Jensen's integral over `K`,
+smooth function `DiscreteSeries.HCParam.dsCoeffSmooth` in `DiscreteSeries.SmoothU`. For a parameter with a gap
+(`DiscreteSeries.HCParam.HasGap`, assumed in all results listed below), Flensted-Jensen's integral over `K`,
 which gives c_λ, does not depend on the admissible block diagonal factor, and c_λ is an
 eigenfunction of the Casimir operator of `gl_n`.
 
 ## Main definitions and results
 
-* `New.flenstedJensen_eq_of_accretive`, `New.dsCoeff_eq_flenstedJensen`: any block diagonal `a` with
+* `DiscreteSeries.flenstedJensen_eq_of_accretive`, `DiscreteSeries.dsCoeff_eq_flenstedJensen`: any block diagonal `a` with
   `a⁻¹ g` accretive (`Matrix.IsAccretive`: `z + zᴴ` positive definite) gives the same value. The
   integrand is a density on the flag variety of `K_ℂ`; polarization makes the integral locally
   constant, and the admissible `a` form a convex set.
-* `New.flenstedJensen_eq_integral_of_eq_mul_mul_conjTranspose`,
-  `New.dsCoeff_eq_integral_of_eq_mul_mul_conjTranspose`: the value as an integral over `K` for any
+* `DiscreteSeries.flenstedJensen_eq_integral_of_eq_mul_mul_conjTranspose`,
+  `DiscreteSeries.dsCoeff_eq_integral_of_eq_mul_mul_conjTranspose`: the value as an integral over `K` for any
   splitting `g = p z qᴴ` with `p`, `q` block diagonal and `z` accretive.
-* `New.DiscreteSeries.splitCoeff_triangular_mul_mul_triangular`,
-  `New.DiscreteSeries.flenstedJensen_triangular_mul_mul_triangular`: block diagonal triangular
+* `DiscreteSeries.splitCoeff_triangular_mul_mul_triangular`,
+  `DiscreteSeries.flenstedJensen_triangular_mul_mul_triangular`: block diagonal triangular
   factors, lower on the left and upper on the right, come out as characters.
-* `New.casimir_dsCoeffSmooth`: the function c_λ (`New.HCParam.dsCoeffSmooth`, l = 2λ) on U(diag ε)
+* `DiscreteSeries.casimir_dsCoeffSmooth`: the function c_λ (`DiscreteSeries.HCParam.dsCoeffSmooth`, l = 2λ) on U(diag ε)
   is an eigenfunction of the Casimir operator Σ_{a,b} E_ab E_ba of gl_n, acting by right derivatives
-  (`New.rightDeriv`), with eigenvalue `New.HCParam.casimirValue` l = |λ|² − |ρ|². Near a point c_λ
-  is an average over k in K = `New.maxCompactU` of functions that are lowest weight vectors of
+  (`DiscreteSeries.rightDeriv`), with eigenvalue `DiscreteSeries.HCParam.casimirValue` l = |λ|² − |ρ|². Near a point c_λ
+  is an average over k in K = `MatrixAlgebra.maxCompactU` of functions that are lowest weight vectors of
   weight λ + ρ (highest vectors for the roots positive for −l) in the basis k E_ab k⁻¹ of gl_n, and
   the Casimir operator does not depend on the basis.
 
 Notions from other files:
-* `New.USign`: For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε).
-* `New.SmoothU`: Smooth functions on `U(diag ε)`: the restrictions of the smooth functions on all
+* `MatrixAlgebra.USign`: For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε).
+* `DiscreteSeries.SmoothU`: Smooth functions on `U(diag ε)`: the restrictions of the smooth functions on all
   matrices.
-* `New.HCParam.HasGap`: the entries of `l = 2λ` are distinct, of the parity of `card n - 1`, and
+* `DiscreteSeries.HCParam.HasGap`: the entries of `l = 2λ` are distinct, of the parity of `card n - 1`, and
   those with different signs differ by at least `2h`.
-* `New.blockDiagAlg ε`: the matrices that commute with `diag ε`, the block diagonal matrices.
+* `NumberFields.blockDiagAlg ε`: the matrices that commute with `diag ε`, the block diagonal matrices.
 
 ## Relation to the literature
 
@@ -48,24 +48,26 @@ Known; see `Representations.DiscreteSeries.FlenstedJensen.PsiKTypes` for sources
 /-!
 ## Flensted-Jensen's integral and analyticity of the coefficient
 
-Flensted-Jensen's integral `New.HCParam.flenstedJensen l a z` is the integral over
+Flensted-Jensen's integral `DiscreteSeries.HCParam.flenstedJensen l a z` is the integral over
 `K = U(diag ε) ∩ U(n)` of `m_Λ(a k) * conj m_Λ(k) / m_{-λ-ρ}(kᴴ z k)`, normalised by `∫ |m_Λ|²`,
-where `m_w = New.weightMinors w` is a product of principal minors, `Λ = New.HCParam.lowestKType l`
-and `λ + ρ = New.paramAddRho l`. The function `New.HCParam.dsCoeff l g` is its value at
-`(a, a⁻¹ g)` with `a = New.blockDiagPart ε g` the block diagonal part of `g`.
+where `m_w = MatrixAlgebra.weightMinors w` is a product of principal minors, `Λ = DiscreteSeries.HCParam.lowestKType l`
+and `λ + ρ = DiscreteSeries.paramAddRho l`. The function `DiscreteSeries.HCParam.dsCoeff l g` is its value at
+`(a, a⁻¹ g)` with `a = MatrixAlgebra.blockDiagPart ε g` the block diagonal part of `g`.
 
 For a parameter of some gap the value is the same for every block diagonal `a` with `a⁻¹ g`
 accretive: these `a` form a convex set, so it is enough that the derivative in `a` vanishes. Up to
-the normalising constant the integral is `I(a, 1)`, where `I = New.HCParam.splittingIntegral l g` is
+the normalising constant the integral is `I(a, 1)`, where `I = DiscreteSeries.HCParam.splittingIntegral l g` is
 analytic at each pair `(p, r)` with `r g⁻¹ p` accretive. For a parameter of some gap the integrand
 of `I` is a density for the triangular subgroup of `K_ℂ`, so `I(p x, xᴴ r) = I(p, r)` for invertible
 block diagonal `x`. Polarization of this invariance shows that the derivative of `I` in `p` vanishes
 in the block diagonal directions.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory Finset ComplexConjugate ComplexOrder DiscreteSeries Norms.L2Operator
   ContinuousMap
@@ -83,8 +85,9 @@ theorem twoRho_lt_twoRho {l : n → ℤ} {a b : n} (hab : l a < l b) : twoRho l 
   rw [h_sum, h_sum]
   exact sum_lt_sum (fun j _ ↦ by split_ifs <;> lia) ⟨a, mem_univ a, by split_ifs <;> lia⟩
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 @[fun_prop]
-theorem DiscreteSeries.analyticAt_matrix_inv {s : Matrix n n ℂ} (hs : s.det ≠ 0) :
+theorem analyticAt_matrix_inv {s : Matrix n n ℂ} (hs : s.det ≠ 0) :
     AnalyticAt ℂ (·⁻¹) s := by
   obtain ⟨u, rfl⟩ : IsUnit s := (isUnit_iff_isUnit_det s).2 hs.isUnit
   simpa only [funext nonsing_inv_eq_ringInverse] using analyticAt_inverse (𝕜 := ℂ) u
@@ -126,7 +129,7 @@ theorem fderiv_eq_of_borel_equivariant (ε : n → ℤˣ) {s v : Matrix n n ℂ}
 /-! ### Analyticity of the coefficient -/
 
 /-- Let `a` be analytic at the matrix `g` with `(a g)⁻¹ g` accretive (positive definite Hermitian
-part). Then the integrand of `New.HCParam.flenstedJensen l (a x) ((a x)⁻¹ * x)`, made of the
+part). Then the integrand of `DiscreteSeries.HCParam.flenstedJensen l (a x) ((a x)⁻¹ * x)`, made of the
 products of principal minors `weightMinors` of weights `Λ = l.lowestKType` and `-(λ + ρ)`, is an
 analytic family in `x` near `g`: it is given by an analytic function with values in `C(K, ℂ)`,
 `K = maxCompactU ε` being the compact group `U(diag ε) ∩ U(n)`. -/
@@ -238,13 +241,15 @@ theorem flenstedJensen_eq_splittingIntegral {g a : Matrix n n ℂ} (ha_acc : (a�
     weightMinors_neg (ha_acc.conjTranspose_mul_mul (GeneralLinearGroup.det_ne_zero _)).det_ne_zero,
     h_inv, conj_weightMinors, mul_one]
 
-lemma DiscreteSeries.conjTranspose_mem_blockDiagAlg {X : Matrix n n ℂ} (hX : X ∈ blockDiagAlg ε) :
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
+lemma conjTranspose_mem_blockDiagAlg {X : Matrix n n ℂ} (hX : X ∈ blockDiagAlg ε) :
     Xᴴ ∈ blockDiagAlg ε :=
   mem_blockDiagAlg.2 fun i j hij ↦ by simp [mem_blockDiagAlg.1 hX j i hij.symm]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- The adjoint of an invertible matrix that is lower triangular for the order `o` is invertible
 and upper triangular for `o`. -/
-lemma DiscreteSeries.isBorelMatrix_conjTranspose {o : n → ℤ} {X : Matrix n n ℂ}
+lemma isBorelMatrix_conjTranspose {o : n → ℤ} {X : Matrix n n ℂ}
     (hX : IsBorelMatrix (-o) X) : IsBorelMatrix o Xᴴ :=
   ⟨fun i j hij ↦ by simp [hX.left (neg_lt_neg hij)], by simpa using hX.right⟩
 
@@ -474,11 +479,11 @@ theorem flenstedJensen_eq_integral_of_eq_mul_mul_conjTranspose {h : ℕ} (hl : l
 variable (ε) in
 /-- The set of the matrices `g` for which `z = a⁻¹ g` is accretive (`z + zᴴ > 0`) for some `a` that
 is block diagonal for the signs `ε`; such an `a` is invertible. These are the products `p z qᴴ` with
-`p`, `q` invertible and block diagonal and `z` accretive; see `New.mem_splittable_iff`. -/
+`p`, `q` invertible and block diagonal and `z` accretive; see `DiscreteSeries.mem_splittable_iff`. -/
 def splittable : Set (Matrix n n ℂ) :=
   {g : Matrix n n ℂ | ∃ a ∈ blockDiagAlg ε, (a⁻¹ * g).IsAccretive}
 
-/-- A matrix lies in `New.splittable ε` if and only if it is a product `p z qᴴ` with `p`, `q`
+/-- A matrix lies in `DiscreteSeries.splittable ε` if and only if it is a product `p z qᴴ` with `p`, `q`
 invertible and block diagonal for the signs `ε` and `z` accretive. -/
 theorem mem_splittable_iff {g : Matrix n n ℂ} :
     g ∈ splittable ε ↔ ∃ p ∈ blockDiagAlg ε, ∃ q ∈ blockDiagAlg ε, ∃ z : Matrix n n ℂ,
@@ -500,7 +505,7 @@ theorem eventually_isAccretive_inv_mul {a g : Matrix n n ℂ} (h_acc : (a⁻¹ *
   (continuous_const_mul a⁻¹).continuousAt.eventually h_acc.setOf_mem_nhds
 
 open scoped Classical in
-/-- The coefficient on the set `New.splittable ε` of products: Flensted-Jensen's integral at
+/-- The coefficient on the set `DiscreteSeries.splittable ε` of products: Flensted-Jensen's integral at
 `(a, a⁻¹ g)` for a chosen block diagonal `a` with `a⁻¹ g` accretive, and `0` off this set. -/
 noncomputable def HCParam.splitCoeff (l : HCParam ε) (g : Matrix n n ℂ) : ℂ :=
   if h_mem : g ∈ splittable ε then l.flenstedJensen h_mem.choose (h_mem.choose⁻¹ * g) else 0
@@ -566,11 +571,11 @@ theorem dsCoeff_eq_integral_of_eq_mul_mul_conjTranspose {m : ℕ} (hl : l.HasGap
   exact splitCoeff_mul_mul_conjTranspose hl hp hq hp_det hq_det hz
 
 /-- For a parameter `l` of gap `h`, the coefficient `l.splitCoeff` is holomorphic on the open set
-`New.splittable ε` of the products `p z qᴴ` with `p`, `q` invertible and block diagonal and `z`
+`DiscreteSeries.splittable ε` of the products `p z qᴴ` with `p`, `q` invertible and block diagonal and `z`
 accretive (`z + zᴴ > 0`). On this set, `l.splitCoeff g` is Flensted-Jensen's integral at
 `(a, a⁻¹ g)` for a block diagonal `a` with `a⁻¹ g` accretive. This is a corollary of the
 independence of the splitting; on the group itself the later proofs use
-`New.HCParam.analyticAt_dsCoeff`. -/
+`DiscreteSeries.HCParam.analyticAt_dsCoeff`. -/
 theorem analyticOnNhd_splitCoeff {h : ℕ} (hl : l.HasGap h) :
     AnalyticOnNhd ℂ l.splitCoeff (splittable ε) := by
   -- Near `g` one factor `a` serves for all points, and for fixed `a` the integral is analytic.
@@ -582,11 +587,13 @@ theorem analyticOnNhd_splitCoeff {h : ℕ} (hl : l.HasGap h) :
   exact ((isAnalyticFamily_flenstedJensen l (a := fun _ ↦ a) analyticAt_const
     ha_acc).analyticAt_integral (haarK ε)).div_const
 
-end New
+end DiscreteSeries
 
 /-! ## Triangular factors -/
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
 
 open Matrix MeasureTheory ComplexConjugate ComplexOrder
 
@@ -595,7 +602,7 @@ variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {h : ℕ}
 /-- Let `l = 2λ` be a parameter of gap `h` (in particular with distinct entries), and let `b'` and
 `b` be block diagonal and invertible, with `b'` lower and `b` upper triangular in the order of
 decreasing `l`. Let `c = l.splitCoeff` be Flensted-Jensen's integral at `(a, a⁻¹ g)` for a block
-diagonal `a` with `a⁻¹ g` accretive, on the open set `New.splittable ε` of the products `p z qᴴ`
+diagonal `a` with `a⁻¹ g` accretive, on the open set `DiscreteSeries.splittable ε` of the products `p z qᴴ`
 with `p`, `q` invertible and block diagonal and `z` accretive (`z + zᴴ > 0`). Then for `g` in this
 set, `c (b' g b) = b' ^ Λ b ^ Λ c g`, where `b ^ Λ = ∏ i, b i i ^ Λ i` and `Λ = l.lowestKType` is
 the highest weight of the lowest `K`-type. -/
@@ -645,7 +652,8 @@ theorem flenstedJensen_triangular_mul_mul_triangular {l : HCParam ε} (hl : l.Ha
   exact splitCoeff_triangular_mul_mul_triangular hl hb'_mem hb' hb_mem hb
     ⟨1, one_mem _, by simpa using hy⟩
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 /-! ## c_λ as a smooth function on U(diag ε) -/
 
@@ -653,12 +661,12 @@ section PsiSmooth
 
 open Set Matrix.Norms.L2Operator
 
-variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (l : New.HCParam (n := n) ε)
+variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (l : DiscreteSeries.HCParam (n := n) ε)
 
 /-- The function c_λ, l = 2λ, regarded as an element of the space of smooth complex functions on
 U(diag ε). -/
 @[simps]
-noncomputable def New.HCParam.dsCoeffSmooth : SmoothU ε ℂ :=
+noncomputable def DiscreteSeries.HCParam.dsCoeffSmooth : SmoothU ε ℂ :=
   ⟨(l.dsCoeff ·),
     -- Multiply `dsCoeff` by a smooth cutoff that is `1` on the closed image of the group and is
     -- supported where `dsCoeff` is analytic.
@@ -676,7 +684,7 @@ noncomputable def New.HCParam.dsCoeffSmooth : SmoothU ε ℂ :=
 continuous map `f : X → U(diag ε)` is continuous. Here c_λ(g) = Ξ(a, a⁻¹g), with `a` the block
 diagonal part of `g` and Ξ Flensted-Jensen's normalised integral. -/
 @[fun_prop]
-lemma New.continuous_dsCoeff {X : Type*} [TopologicalSpace X] {f : X → USign ε}
+lemma DiscreteSeries.continuous_dsCoeff {X : Type*} [TopologicalSpace X] {f : X → USign ε}
     (hf : Continuous f) : Continuous (fun x : X ↦ l.dsCoeff (f x)) :=
   (SmoothU.continuous l.dsCoeffSmooth).comp hf
 
@@ -684,7 +692,7 @@ end PsiSmooth
 
 /-! ## The Casimir eigenvalue of c_λ -/
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix Filter Norms.L2Operator ContinuousMap GlModule U HCParam
 
@@ -785,7 +793,7 @@ mod 2, and `|λ i - λ j| ≥ h` whenever `ε i ≠ ε j`. Then the Casimir oper
 of gl_n, acting on smooth functions on U(diag ε) by complexified right derivatives, satisfies
 Ωc_λ = (|λ|² − |ρ|²) c_λ. Here c_λ is `HCParam.dsCoeffSmooth l`, ρ is the half sum of the roots
 positive for `l`, and the eigenvalue is `HCParam.casimirValue l`. The operator
-`New.GlModule.casimirK` sums over the pairs with equal signs; for the constant sign vector 1 these
+`DiscreteSeries.GlModule.casimirK` sums over the pairs with equal signs; for the constant sign vector 1 these
 are all pairs, so `casimirK 1` is Ω.
 
 This proves the Casimir eigenvalue formula of Harish-Chandra's discrete series in the case of the
@@ -836,4 +844,4 @@ theorem casimir_dsCoeffSmooth [DecidableEq n] {l : HCParam (n := n) ε} [hl : l.
   rw [h_casimir, f_eigen, map_smul, SetLike.val_smul, Pi.smul_apply, psi_eq.eq_of_nhds,
     Function.comp_apply]
 
-end New
+end DiscreteSeries

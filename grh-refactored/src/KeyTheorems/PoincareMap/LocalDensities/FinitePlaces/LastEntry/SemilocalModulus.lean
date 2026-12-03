@@ -14,12 +14,14 @@ Source: undetermined. General facts on the product formula for the modulus of a 
 reference is recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open NumberField ENNReal Filling
 

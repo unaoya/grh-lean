@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Base
 
 /-! # Infinite-place embeddings and elementary instances for number fields -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open NumberField
 
@@ -16,11 +18,11 @@ variable (E n : Type) [Field E]
 the infinite places of `E`. -/
 abbrev RealVectors : Type := n → InfinitePlace E → ℂ
 
-end New.Variety
+end NumberFields.Variety
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -35,11 +37,11 @@ variable {E} in
 @[simp]
 lemma volÔ_ne_zero : volÔ E ≠ 0 := by simp [volÔ, discr_ne_zero]
 
-end New
+end NumberFields
 
 end
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -49,11 +51,11 @@ variable (E : Type*) [Field E] {n : Type*} (s : n → ℤˣ)
 coordinate, ignoring the place. -/
 abbrev realSigns : InfinitePlace E × n → ℤˣ := fun p ↦ s p.2
 
-end New
+end NumberFields
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -66,7 +68,7 @@ class PlaceEmbedding where
   /-- The embedding Φ w induces the place w. -/
   mk_Φ (w : InfinitePlace E) : InfinitePlace.mk (Φ w) = w
 
-export PlaceEmbedding (Φ mk_Φ)
+export NumberFields.PlaceEmbedding (Φ mk_Φ)
 
 attribute [simp] mk_Φ
 
@@ -108,11 +110,11 @@ conjugate of φ x. -/
 
 end CMConjugation
 
-end New
+end NumberFields
 
 end
 
-namespace New
+namespace NumberFields
 
 open NumberField IsCMField
 
@@ -121,14 +123,14 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 variable (E) in
 /-- The CM field `E` contains a primitive root of unity of order `7! = 5040`. Then the integers of
 `E` contain an element `i` with `i² = -1` and `ī = -i`
-(`New.HasPrimitiveRoot5040.fourthRoot_spec`), and an element `ω` with `ω + ω̄ = 1` and
-`ω ω̄ = 2` (`New.HasPrimitiveRoot5040.quadraticPeriod_spec`).
+(`NumberFields.HasPrimitiveRoot5040.fourthRoot_spec`), and an element `ω` with `ω + ω̄ = 1` and
+`ω ω̄ = 2` (`NumberFields.HasPrimitiveRoot5040.quadraticPeriod_spec`).
 So `y = i ω` has `y - ȳ = i`, a unit
-(`New.HasPrimitiveRoot5040.skewUnitGenerator_spec`), and `E` is unramified at the finite places
+(`NumberFields.HasPrimitiveRoot5040.skewUnitGenerator_spec`), and `E` is unramified at the finite places
 over its maximal real subfield `E⁺`. In the comments such a field `E` is called stably unramified.
 A place over `2` divides exactly one of `ω`, `ω̄`, so it is not fixed by conjugation. -/
 class HasPrimitiveRoot5040 [IsCMField E] : Prop where
   /-- `E` contains a primitive root of unity of order `7! = 5040`. -/
   exists_primitive_root : ∃ ζ : E, IsPrimitiveRoot ζ 5040
 
-end New
+end NumberFields

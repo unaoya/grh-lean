@@ -11,9 +11,9 @@ public import New.ThetaLift.UpperRow.ColumnLiftData
 
 This file bounds the p-adic gauge of a chain of theta lifts using its expansion over classes.
 It also gives gauge bounds for the restriction
-`New.Data.restrictToY` to `Y_m`, and describes the values of source forms. `New.weylGauge` is the
+`New.Data.restrictToY` to `Y_m`, and describes the values of source forms. `AutomorphicForm.weylGauge` is the
 gauge of a vector at a finite point `g`: a maximum of p-adic absolute values read through the
-embedding ι of `[PadicPlace p]`. `New.GaugeLe d c φ` says that `φ g` has gauge at most `c` at
+embedding ι of `[PadicPlace p]`. `AutomorphicForm.GaugeLe d c φ` says that `φ g` has gauge at most `c` at
 `g * d` for all `g`.
 
 ## Main definitions and results
@@ -36,12 +36,14 @@ Notions from other files:
   at every place of its set Q.
 * `New.Data.Translations`: Tuples (x_j) of finite adelic matrices with rows X_{j+1} and columns X_j,
   the translations that define the data of a chain.
-* `New.IsJointlyInvariant`: the tensor ∑_x L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint
+* `ThetaLift.IsJointlyInvariant`: the tensor ∑_x L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint
   action of the levels K_j, j < m.
 * `New.Data.translateDatum`: The j-th datum of the tuple x: the normalised vacuum of Hom(X_j,
   X_{j+1}) translated by the finite Heisenberg operator of x_j.
 * `New.Data.piNPlaces`: the set of primes dividing `π`, where `π π̄ = N`.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -67,7 +69,7 @@ variable {D} {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
 
 /-- An admissible translate is integral, up to the factor `star D.piM`, at the places prime to
 `ϑ.normQ * N`. For a prime `p ≠ N` coprime to `ϑ.normQ`, the datum of `x` at `j` lies in
-`New.Parameters.standardData` (the span of the translates of the integral vacuum by points that `δ`
+`CyclotomicTower.Parameters.standardData` (the span of the translates of the integral vacuum by points that `δ`
 makes integral above `p`) for `δ = D.piMBar`, and for every `δ` if `p` does not divide
 `D.M = p₀ p₁`. -/
 lemma translateDatum_mem_standardData
@@ -101,7 +103,7 @@ end StandardData
 /-!
 ## Valuation bound for chains with data changed by commuting operators
 
-`New.Kernel.raises` collects the data whose kernel multiplies gauges by at most a constant.
+`ThetaLift.Kernel.raises` collects the data whose kernel multiplies gauges by at most a constant.
 -/
 
 section ChainValuation

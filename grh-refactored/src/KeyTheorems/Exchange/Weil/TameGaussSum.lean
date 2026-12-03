@@ -5,12 +5,12 @@ public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 /-!
 # Tame local characters, integral frames and the local Gauss sum
 
-`F` is a ring satisfying `New.SemilocalField`, modelled on a finite product of non-archimedean local
-fields. Its integers are `O`, of volume one, and `ϖ` is a uniformiser. `New.invOnUnits χ` is `χ⁻¹`
-on the units of `O` and zero elsewhere. `New.TameLocalChar χ` says that on `O`, `New.invOnUnits χ`
+`F` is a ring satisfying `NumberFields.SemilocalField`, modelled on a finite product of non-archimedean local
+fields. Its integers are `O`, of volume one, and `ϖ` is a uniformiser. `NumberFields.invOnUnits χ` is `χ⁻¹`
+on the units of `O` and zero elsewhere. `NumberFields.TameLocalChar χ` says that on `O`, `NumberFields.invOnUnits χ`
 is a primitive character `η` of a finite ring `R` composed with a surjection `π` from `O` onto `R`
 with kernel `ϖ O`. The file proves basic facts on such characters, introduces integral frames, and
-shows that the Fourier transform of `New.invOnUnits χ` over `O` is γ·χ(ϖ t) when ϖ t is an integral
+shows that the Fourier transform of `NumberFields.invOnUnits χ` over `O` is γ·χ(ϖ t) when ϖ t is an integral
 unit and zero otherwise, for some constant γ with ‖γ‖² = 1 / card R.
 
 The quadratic Gauss sum that gives the product rule of the Weil representation at the finite places
@@ -27,12 +27,12 @@ is a different one; it is in `AutomorphicTheory.Weil.Construction.FiniteCocycle`
   elsewhere.
 
 Notions from other files:
-* `New.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
+* `NumberFields.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
   locally compact ring with Haar measure, compact open subring O of volume one, a topologically
-  nilpotent invertible ϖ in O, and `New.IsValuationPair O`.
-* `New.HasIntegralConductor`: The additive character ψ is continuous and has conductor O: ψ is
+  nilpotent invertible ϖ in O, and `MatrixAlgebra.IsValuationPair O`.
+* `NumberFields.HasIntegralConductor`: The additive character ψ is continuous and has conductor O: ψ is
   trivial on tO exactly when t lies in O.
-* `New.IsIntegralUnit` x: x lies in O and has an inverse in O. `New.IsIntMatrix` O M: every entry of
+* `NumberFields.IsIntegralUnit` x: x lies in O and has an inverse in O. `MatrixAlgebra.IsIntMatrix` O M: every entry of
   the matrix M lies in O.
 
 ## Relation to the literature
@@ -43,7 +43,7 @@ Source: variant of known. T. Kondo, J. Math. Soc. Japan 15 (1963); E. Lamprecht,
 Known result: Gauss sums of a character of the determinant over matrix rings. Only one-dimensional
 ramified characters are treated, and the exact value is not computed. For matrices over a finite
 ring, the eigen-relation, the vanishing at singular index and the modulus are proved in another file
-(`New.Exchange.matrixGaussConstant_spec`, used here). This file proves the scalar case
+(`Analysis.Exchange.matrixGaussConstant_spec`, used here). This file proves the scalar case
 over the integers of a product of local fields, with the modulus. Source: T. Kondo, On Gaussian sums
 attached to the general linear groups over finite fields, J. Math. Soc. Japan 15 (1963) 244–255; for
 the scalar case over finite rings, E. Lamprecht, Math. Nachr. 9 (1953), see K. Conrad, Gauss and
@@ -54,22 +54,28 @@ See also `AutomorphicTheory.Weil.MixedModel.ZeroTerm`.
 
 /-! ## First facts on tame local characters -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace NumberFields.TameLocalChar
+end NumberFields.TameLocalChar
+
 @[expose] public section
 
-open New New.Exchange
+open Analysis.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 namespace Exchange
 section  -- declarations of `New.TameLocalChar`
-open New.TameLocalChar
-open New.TameLocalChar
+open NumberFields.TameLocalChar
+open NumberFields.TameLocalChar
 
 open SemilocalField
 
 variable {F : Type} [SemilocalField F] {χ : MulChar F ℂ} [h : TameLocalChar χ]
 
+open NumberFields.TameLocalChar in
 /-- For a tame character χ and s in O, the function `invOnUnits χ` (χ⁻¹ on the units of O, zero
 elsewhere) is unchanged by adding ϖ s: it is invariant under translation by ϖ O. -/
-lemma _root_.New.TameLocalChar.invOnUnits_uniformizer_mul_add {s : F} (hs : s ∈ O) (x : F) :
+lemma _root_.NumberFields.TameLocalChar.invOnUnits_uniformizer_mul_add {s : F} (hs : s ∈ O) (x : F) :
     invOnUnits χ ((ϖ : Fˣ) * s + x) = invOnUnits χ x := by
   have h_mem : ((ϖ : Fˣ) : F) * s ∈ O := mul_mem ϖ_mem hs
   by_cases hx : x ∈ O
@@ -85,8 +91,9 @@ lemma _root_.New.TameLocalChar.invOnUnits_uniformizer_mul_add {s : F} (hs : s �
   · -- Off `O` both sides vanish, since `ϖ * s + x` is not in `O` either.
     simp [invOnUnits, IsIntegralUnit, add_mem_cancel_left h_mem, hx]
 
+open NumberFields.TameLocalChar in
 /-- A tame character χ has absolute value 1 at every unit t of O. -/
-lemma _root_.New.TameLocalChar.norm_eq_one {t : F} (ht : IsIntegralUnit t) : ‖χ t‖ = 1 := by
+lemma _root_.NumberFields.TameLocalChar.norm_eq_one {t : F} (ht : IsIntegralUnit t) : ‖χ t‖ = 1 := by
   -- `(χ t)⁻¹` is the value of `h.resChar` at a unit of the finite residue ring, so a root of unity.
   have h_inv_eq : (χ t)⁻¹ = h.resChar (h.reduction ⟨t, ht.left⟩) := by
     rw [← h.isPrimitive_resChar_and_invOnUnits_eq.right, invOnUnits, ite_eq_left ht]
@@ -96,9 +103,10 @@ lemma _root_.New.TameLocalChar.norm_eq_one {t : F} (ht : IsIntegralUnit t) : ‖
     exact h.resChar.toMonoidHom.isOfFinOrder h_unit.isOfFinOrder
   simpa using h_ord.norm_eq_one
 
+open NumberFields.TameLocalChar in
 /-- For a tame character χ, the function `invOnUnits χ` (χ⁻¹ on the units of O, zero elsewhere) is
 locally constant. -/
-lemma _root_.New.TameLocalChar.isLocallyConstant_invOnUnits : IsLocallyConstant (invOnUnits χ) := by
+lemma _root_.NumberFields.TameLocalChar.isLocallyConstant_invOnUnits : IsLocallyConstant (invOnUnits χ) := by
   -- The function is unchanged by adding an element of `ϖ * O`, a neighbourhood of zero.
   have h_nhds : {y : F | ((ϖ⁻¹ : Fˣ) : F) * y ∈ O} ∈ nhds 0 :=
     (isOpen_O.preimage_of_continuous (f := fun y ↦ ((ϖ⁻¹ : Fˣ) : F) * y)).mem_nhds (by simp)
@@ -111,7 +119,7 @@ end Exchange
 /-! ## Integral frames and the local Gauss sum -/
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 open Matrix MeasureTheory SemilocalField Fintype
 
@@ -313,7 +321,7 @@ end Exchange
 /-!
 ## Multiplicativity of the character cut off to units
 
-`Exchange.invOnUnits_mul`: `New.invOnUnits χ` is multiplicative on `O`, since a product in `O` is a unit
+`Exchange.invOnUnits_mul`: `NumberFields.invOnUnits χ` is multiplicative on `O`, since a product in `O` is a unit
 exactly when both factors are.
 -/
 

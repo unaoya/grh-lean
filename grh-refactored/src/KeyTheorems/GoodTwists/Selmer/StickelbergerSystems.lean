@@ -19,18 +19,18 @@ characters for `Q` change by Euler factors when `Q` grows to an auxiliary set. A
   constant.
 
 Notions from other files:
-* `New.Ω`: the algebraic closure of `ℚ` into which every number field in this file is embedded;
-  `Gal(Ω/E)` is the absolute Galois group of `E`, and `New.ClosurePlace` is the type of places
+* `NumberFields.Ω`: the algebraic closure of `ℚ` into which every number field in this file is embedded;
+  `Gal(Ω/E)` is the absolute Galois group of `E`, and `NumberFields.ClosurePlace` is the type of places
   (valuation subrings) of `Ω`.
-* `New.IsFromU1 S I χ`, for sets `S` and `I` of finite places of a CM field `E`: the Galois
+* `CyclotomicTower.IsFromU1 S I χ`, for sets `S` and `I` of finite places of a CM field `E`: the Galois
   character `χ` is locally constant and satisfies `χ(Art y) = η(y / ȳ)` for an idele class
   character `η` that is trivial on the local components at `S` and its conjugates and has
   modulus `I` away from these places.
 * `GoodTwists.IsAuxiliary S Q`: the places of `Q` have prime norm, neither they nor their conjugates lie in
   `S`, and their conjugates lie outside `Q`.
-* `New.ellVal`: the valuation `v` on `ℚ̄_p` with `v p = 1`, cut off below at `0`; `New.intQpBar p`
+* `NumberFields.ellVal`: the valuation `v` on `ℚ̄_p` with `v p = 1`, cut off below at `0`; `NumberFields.intQpBar p`
   is the ring `ℤ̄_p` of integral elements.
-* `New.artinMap`: the Artin map from the finite ideles to the abelianised Galois group.
+* `ClassField.artinMap`: the Artin map from the finite ideles to the abelianised Galois group.
 
 ## Relation to the literature
 
@@ -39,14 +39,24 @@ Source: new. Stickelberger systems, defined for this proof.
 See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.IsFromU1
+end CyclotomicTower.IsFromU1
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
-namespace New.IsFromU1
-end New.IsFromU1
+namespace New
+end New
+namespace CyclotomicTower.IsFromU1
+open New
+end CyclotomicTower.IsFromU1
+namespace New
+end New
 
 namespace GoodTwists
 
@@ -59,38 +69,42 @@ section Characters
 variable {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {C C' : Type*}
   [CommMonoid C] [CommMonoid C'] {S I I' : Set (FinPlace E)} {χ χ' : Gal(Ω/E) →* C}
 
-open New.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
 /-- Enlarging the modulus: let the character `χ` of the absolute Galois group `Gal(Ω/E)` satisfy
 `χ(Art y) = η(y / ȳ)` for an idele class character `η` of modulus `I` that is trivial at the places
 of `S` and their conjugates (`IsFromU1 S I χ`). Then the same holds for any modulus `I'` that
 contains `I`. -/
-lemma _root_.New.IsFromU1.mono (hχ : IsFromU1 S I χ) (h_subset : I ⊆ I') : IsFromU1 S I' χ := by
+lemma _root_.CyclotomicTower.IsFromU1.mono (hχ : IsFromU1 S I χ) (h_subset : I ⊆ I') : IsFromU1 S I' χ := by
   obtain ⟨η, η_principal, η_unit, η_artin⟩ := hχ.exists_ideleChar
   exact ⟨hχ.isLocallyConstant, η, η_principal,
     fun a ha h_one ↦ η_unit a ha fun w ⟨hw_mem, hw⟩ ↦ h_one w ⟨h_subset hw_mem, hw⟩, η_artin⟩
 
-open New.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
 /-- Let the Galois character `χ` with values in a commutative monoid `C` satisfy
 `χ(Art y) = η(y / ȳ)` for an idele class character `η` of modulus `I` that is trivial at the places
 of `S` and their conjugates (`IsFromU1 S I χ`). For a homomorphism `f : C → C'` the same holds for
 `f ∘ χ`, with `f ∘ η` in place of `η`. -/
-lemma _root_.New.IsFromU1.map (hχ : IsFromU1 S I χ) (f : C →* C') : IsFromU1 S I (f.comp χ) := by
+lemma _root_.CyclotomicTower.IsFromU1.map (hχ : IsFromU1 S I χ) (f : C →* C') : IsFromU1 S I (f.comp χ) := by
   obtain ⟨η, η_principal, η_unit, η_artin⟩ := hχ.exists_ideleChar
   exact ⟨hχ.isLocallyConstant.comp f, f.comp η, fun x ↦ by simp [η_principal],
     fun a ha h_one ↦ by simp [η_unit a ha h_one], fun x g hx ↦ by simp [η_artin x g hx]⟩
 
-open New.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
 /-- The trivial Galois character comes from the trivial idele class character, so it satisfies
 `IsFromU1 S I` for all sets `S` and `I` of places. -/
-lemma _root_.New.IsFromU1.one : IsFromU1 S I (1 : Gal(Ω/E) →* C) :=
+lemma _root_.CyclotomicTower.IsFromU1.one : IsFromU1 S I (1 : Gal(Ω/E) →* C) :=
   ⟨IsLocallyConstant.const 1, 1, by simp⟩
 
-open New.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
+open CyclotomicTower.IsFromU1 in
 /-- If the Galois characters `χ` and `χ'` of `Gal(Ω/E)` both satisfy `IsFromU1 S I`, that is, they
 come by `y ↦ y / ȳ` from idele class characters of modulus `I` that are trivial at the places of `S`
 and their conjugates, then so does their product `χ * χ'`; it comes from the product of these idele
 class characters. -/
-lemma _root_.New.IsFromU1.mul (hχ : IsFromU1 S I χ) (hχ' : IsFromU1 S I χ') : IsFromU1 S I (χ * χ') := by
+lemma _root_.CyclotomicTower.IsFromU1.mul (hχ : IsFromU1 S I χ) (hχ' : IsFromU1 S I χ') : IsFromU1 S I (χ * χ') := by
   obtain ⟨η, η_principal, η_unit, η_artin⟩ := hχ.exists_ideleChar
   obtain ⟨η', η'_principal, η'_unit, η'_artin⟩ := hχ'.exists_ideleChar
   exact ⟨hχ.isLocallyConstant.mul hχ'.isLocallyConstant, η * η', by simp [*],
@@ -110,7 +124,7 @@ lemma IsAuxiliary.mono {E : Type} [Field E] [EmbeddedNumberField E] [NumberField
   exact ⟨hvS, h_prime, fun h_mem ↦ h_star_notMem (h_subset h_mem), h_starS⟩
 
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
 
 section ClassGroup
 
@@ -151,13 +165,14 @@ variable {Q}
 def galoisLift (c : U1ClassGroup Q) : Gal(Ω/E) :=
   (artinMap Gal(Ω/E) (Function.surjInv (divStarClass_surjective Q) c)).out
 
+open CyclotomicTower.IsFromU1 in
 /-- Let `E` be a CM field, `Gal(Ω/E)` its absolute Galois group, and `Q` a finite set of places of
 `E`. Let the character `χ` of `Gal(Ω/E)` satisfy `χ(Art y) = η(y / ȳ)` for an idele class character
 `η` of modulus `Q` that is trivial at the places of `S` and their conjugates (`IsFromU1 S Q χ`). If
 the image of `g` in the abelianised Galois group is the Artin symbol of the idele `y`, then `χ` has
 the same value at `g` and at `galoisLift (divStarClass Q y)`, the chosen Galois element for the
 class of `y / ȳ` in `Cl_Q`. -/
-lemma _root_.New.IsFromU1.apply_galoisLift {C : Type*} [CommMonoid C] {S : Set (FinPlace E)}
+lemma _root_.CyclotomicTower.IsFromU1.apply_galoisLift {C : Type*} [CommMonoid C] {S : Set (FinPlace E)}
     {χ : Gal(Ω/E) →* C} (hχ : IsFromU1 S Q χ) {y : (𝔸f E)ˣ} {g : Gal(Ω/E)}
     (hy : artinMap Gal(Ω/E) y = g) : χ (galoisLift (divStarClass Q y)) = χ g := by
   -- On norm-one ideles the idele character of `χ` factors through a homomorphism `η'` on `Cl_Q`;

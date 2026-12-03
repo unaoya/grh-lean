@@ -4,9 +4,15 @@ public import AutomorphicTheory.Weil.DualPair.Defs
 
 /-! # Matrix coefficients of the Weil representation -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace Weil.SiegelWeil
+end Weil.SiegelWeil
+
 @[expose] public section
 
-namespace New.SiegelWeil
+namespace Weil.SiegelWeil
+open UnitaryGroups.SiegelWeil
 
 open Space
 
@@ -19,6 +25,6 @@ variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Decidable
 noncomputable abbrev weilMatrixCoeff (b : AutChar E) (f : 𝒮 (S.hom T)) (f' : 𝒮 (S.hom T) := f) (g : G E s) : ℂ :=
   dataInner (S.hom T) f' (pairWeil S T 1 b (g, 1) f)
 
-end New.SiegelWeil
+end Weil.SiegelWeil
 
 end

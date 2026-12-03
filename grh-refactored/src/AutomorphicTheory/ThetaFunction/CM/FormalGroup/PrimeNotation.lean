@@ -23,17 +23,17 @@ The statements use the following notions, for primes `p` and `d`; from `piPrime_
 
 ## Main definitions and results
 
-* `New.piPrime`, `New.piPrimeValuation`: the number `π_p`, which is `√-d` for `p = d` and `p`
+* `ThetaFunction.piPrime`, `ThetaFunction.piPrimeValuation`: the number `π_p`, which is `√-d` for `p = d` and `p`
   otherwise, and its valuation `v(π_p)`, which is `1 / 2` for `p = d` and `1` otherwise.
-* `New.varpiValuation`, `New.gammaPrime`: the numbers `ρ_p = v(π_p) / (q_p - 1)` and
+* `ThetaFunction.varpiValuation`, `ThetaFunction.gammaPrime`: the numbers `ρ_p = v(π_p) / (q_p - 1)` and
   `γ_p = 1 / (p - 1) - ρ_p`.
-* `New.partnerExponents`, `New.positivePartnerExponents`: the sets `I_p°` and `I_p`. The set `I_p°`
+* `ThetaFunction.partnerExponents`, `ThetaFunction.positivePartnerExponents`: the sets `I_p°` and `I_p`. The set `I_p°`
   consists of the odd numbers if `p` is inert, of all numbers if `p = d`, and is empty if `p`
   splits; `I_p` consists of its positive elements.
-* `New.hasSum_gammaPrime`: `γ_p = v(π_p) ∑_{e ∈ I_p} p⁻ᵉ`.
-* `New.piPrime_mul_conj`, `New.norm_piPrime`, `New.norm_piPrime_eq_rpow_pow`: the norm of `π_p` at a
+* `ThetaFunction.hasSum_gammaPrime`: `γ_p = v(π_p) ∑_{e ∈ I_p} p⁻ᵉ`.
+* `ThetaFunction.piPrime_mul_conj`, `ThetaFunction.norm_piPrime`, `ThetaFunction.norm_piPrime_eq_rpow_pow`: the norm of `π_p` at a
   non-split prime, its valuation, and the relation `v(π_p) = (q_p - 1) ρ_p`.
-* `New.exists_mul_conj_eq_pow`: for a prime `p` that splits in `K` there is an `α` in the ring of
+* `ThetaFunction.exists_mul_conj_eq_pow`: for a prime `p` that splits in `K` there is an `α` in the ring of
   integers with `α ᾱ` a positive power of `p` and `ᾱ` a `p`-adic unit; the proof takes a generator
   of a power of the prime of `K` induced by the `p`-adic place.
 
@@ -44,13 +44,18 @@ The existence of `α` follows from the finiteness of the class group. The number
 the sets of exponents are notation, and the sum for `γ_p` is a geometric series.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace NumberFields.QuadField
+end NumberFields.QuadField
+
 @[expose] public section
 
 section PrimeNotation
 
 open ComplexConjugate
 
-namespace New
+namespace ThetaFunction
 /-- The number `π_p`, as a complex number: `√-d = I * √d` if `p = d`, and `p` otherwise. -/
 noncomputable def piPrime (d p : ℕ) : ℂ := if p = d then .I * √d else p
 
@@ -86,7 +91,7 @@ instance (d p : ℕ) [Fact d.Prime] [Fact p.Prime] : NeZero (primeNorm d p - 1) 
 /-! ### The numbers `v(π_p)`, `ρ_p` and `γ_p` -/
 
 /-- The valuation `v(π_p)` of the number `π_p = piPrime d p`, with `v(p) = 1`: it is `1 / 2` if
-`p = d`, and `1` otherwise (see `New.norm_piPrime`). -/
+`p = d`, and `1` otherwise (see `ThetaFunction.norm_piPrime`). -/
 noncomputable def piPrimeValuation (d p : ℕ) : ℝ := if p = d then 1 / 2 else 1
 
 lemma piPrimeValuation_self (d : ℕ) : piPrimeValuation d d = 1 / 2 := ite_eq_left rfl
@@ -175,7 +180,7 @@ lemma gammaPrime_le_one (d p : ℕ) [Fact d.Prime] [Fact p.Prime] : gammaPrime d
 /-- The set `I_p°` of exponents at a prime `p`: the odd numbers if the Legendre symbol `chiK d p` is
 `-1`, all numbers if `p = d`, and none otherwise; for `d ≡ 7 mod 8` these cases are `p` inert,
 ramified, split in `ℚ(√-d)`. The partners of an infinite place `τ` are the places `-p ^ e τ`
-(`New.Parameters.partner`) with `e` in this set. -/
+(`CyclotomicTower.Parameters.partner`) with `e` in this set. -/
 def partnerExponents (d p : ℕ) [Fact d.Prime] : Set ℕ := {e : ℕ | p = d ∨ chiK d p = -1 ∧ Odd e}
 
 /-- The set `I_p` of the positive elements of `I_p° = partnerExponents d p`: the odd numbers if
@@ -351,7 +356,7 @@ lemma piPrimeInt_dvd_natCast (d : ℕ) {p : ℕ} [PrimeSevenModEight d] [Fact p.
     exact ⟨-piPrimeInt p, Subtype.ext (by simp [coe_piPrimeInt, ← sq, h_sq])⟩
   · exact ⟨1, Subtype.ext (by simp [coe_piPrimeInt, piPrime, hd])⟩
 
-end New
+end ThetaFunction
 
 end PrimeNotation
 
@@ -361,11 +366,12 @@ section SplitGenerator
 
 open NumberField ComplexConjugate
 
-namespace New
+namespace ThetaFunction
+open NumberFields.QuadField in
 /-- Let `d ≡ 7 mod 8` and `p` be primes with Legendre symbol `chiK d p = (p / d) = 1`, and let `w`
 be a prime of `K = QuadField d = ℚ(√-d)` that contains `p`. Then `w` differs from its complex
 conjugate `star w`. Here `FinPlace` is the type of nonzero prime ideals of the ring of integers. -/
-lemma QuadField.star_ne_of_chiK_eq_one {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
+lemma _root_.NumberFields.QuadField.star_ne_of_chiK_eq_one {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
     (hp : chiK d p = 1) (w : FinPlace (QuadField d))
     (hw : (p : 𝓞 (QuadField d)) ∈ w.asIdeal) : star w ≠ w := by
   intro h_star
@@ -417,6 +423,6 @@ lemma exists_mul_conj_eq_pow {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime] [
   refine ⟨h, (a : QuadField d), h_ne, ⟨a, rfl⟩, ?_, by simpa [σ] using h_unit⟩
   simpa using congr_arg (fun x : 𝓞 (QuadField d) ↦ ((x : QuadField d) : ℂ)) h_norm
 
-end New
+end ThetaFunction
 
 end SplitGenerator

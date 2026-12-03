@@ -12,6 +12,8 @@ public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 Compatibility of the individual good lifts with maps on their Hecke eigenspaces.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL

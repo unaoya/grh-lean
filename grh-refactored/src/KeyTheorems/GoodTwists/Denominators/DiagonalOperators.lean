@@ -17,15 +17,19 @@ Source: undetermined. General facts on integral combinations of diagonal operato
 recorded here.
 -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
+
 @[expose] public section
 
-open New
 
 section DeterminantBound
 
 open Module Matrix Finset Real NormedField Submodule MvPolynomial
 
-open New.Selmer in
+open NumberFields.Selmer in
 /-- For a square array `l a k` of elements of `ℚ̄_p` there are coefficients `d a` of norm at most
 one such that, for every `k`, the combination `∑ a, l a k * d a` has norm at least `‖l k k‖`. -/
 lemma GoodTwists.Selmer.exists_integral_combination_norm_ge {p : ℕ} [ThePrime p] {m : ℕ}
@@ -44,7 +48,7 @@ lemma GoodTwists.Selmer.exists_integral_combination_norm_ge {p : ℕ} [ThePrime 
   rw [← h_coeff]
   simpa [F] using NNReal.coe_mono (hd k (.single k 1))
 
-open New.Selmer in
+open NumberFields.Selmer in
 /-- The diagonal operator for a linear combination of eigenvalue lists is the same
 linear combination of their operators in the given basis. -/
 lemma GoodTwists.Selmer.diagonal_toLin_sum_smul {Z : Type} [AddCommGroup Z] [Module ℂ Z]
@@ -56,7 +60,7 @@ lemma GoodTwists.Selmer.diagonal_toLin_sum_smul {Z : Type} [AddCommGroup Z] [Mod
   refine b.ext fun k ↦ ?_
   simp only [h_apply, LinearMap.sum_apply, LinearMap.smul_apply, smul_smul, Finset.sum_smul]
 
-open New.Selmer in
+open NumberFields.Selmer in
 /-- Let `Good` be a set of operators on `Z` that contains every combination of `m` of its members
 with `p`-adically integral coefficients. If for each `k` the operator that is diagonal in the basis
 `b` with eigenvalues `l k` lies in `Good`, then some operator in `Good`, diagonal in `b`, has
@@ -81,7 +85,7 @@ lemma GoodTwists.Selmer.exists_diagonal_mem_norm_ge {p : ℕ} [ThePrime p] [Padi
   exact ⟨μ, by simpa only [h_sum] using h_comb _ d h_good hd_int,
     fun k ↦ by simpa only [hμ] using hd k⟩
 
-open New.Selmer in
+open NumberFields.Selmer in
 /-- Let `Λ` be an operator on a complex space `Z` of finite dimension `N`, and `ιℓ` the fixed
 isomorphism from `ℂ` to `ℚ̄_p`. If `c * ιℓ μ` has norm at least `ε` for every eigenvalue `μ` of
 `Λ`, then `c ^ N * ιℓ (det Λ)` has norm at least `ε ^ N`. -/

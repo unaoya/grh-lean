@@ -42,6 +42,8 @@ Petersson norms, 2006; Coates–Liang–Sujatha, Tate–Shafarevich group for el
 2010 (after Katz, 1977); Y.-S. Lee, Hida family of theta lift from U(1) to definite U(2), 2024.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -129,7 +131,7 @@ lemma norm_padic_normalizedMainPairReciprocal_le
     {j : D.LiftIndex} {p q q₂ : D.CriticalPair}
     (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z))
     (hq₂ : q₂.HasEmptyRow (Fin 4)) (y : Fin 12 × Unit → 𝔸f D.E)
-    (hy : Parameters.intVacuum D.twelveSpace (New.finVec y) ≠ 0)
+    (hy : Parameters.intVacuum D.twelveSpace (Weil.finVec y) ≠ 0)
     (ι : PrimePadicIso) (ϑ : D.Twist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)
     {β' ρ : ℝ}
     (h_pairing : ∀ {Ξ Ξ' : (lValueData hp.hasLiftRank ϑ).descentPair.FormV},

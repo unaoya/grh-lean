@@ -15,12 +15,16 @@ Source: undetermined. General facts on multiplication between quotients O/a and 
 is recorded here.
 -/
 
-@[expose] public section
-
-open New
+open MatrixAlgebra NumberFields
 
 namespace GoodTwists.Selmer
-open New.Selmer
+end GoodTwists.Selmer
+
+@[expose] public section
+
+
+namespace GoodTwists.Selmer
+open NumberFields.Selmer
 
 open IsLocalRing LinearMap
 

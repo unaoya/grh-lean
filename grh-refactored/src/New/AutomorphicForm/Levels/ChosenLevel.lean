@@ -11,6 +11,8 @@ In bounded rank its stabilisers are trivial, and the stabiliser orders at integr
 divide the chosen group order.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

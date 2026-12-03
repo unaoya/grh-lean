@@ -10,7 +10,7 @@ field, the places, the scales and the primes in turn.
 
 ## Main definitions and results
 
-* `New.Parameters.IsAdmissibleData`: admissible data, with explicit values of the ranks and scales
+* `CyclotomicTower.Parameters.IsAdmissibleData`: admissible data, with explicit values of the ranks and scales
   and any `b`-places and primes that have the required properties.
 * `New.eventually_exists_data_of_isAdmissibleData`: at every large `x` such data are the fields
   (`New.Data.HasFields`) of the data `New.Data`.
@@ -51,6 +51,15 @@ Siegel–Walfisz theorem. That lemma needs an upper bound for the start of a win
 bound for `log N₋` is used as well.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+namespace CyclotomicTower.Parameters.IsAdmissibleData
+end CyclotomicTower.Parameters.IsAdmissibleData
+namespace CyclotomicTower.Parameters.IsLargeScale
+end CyclotomicTower.Parameters.IsLargeScale
+
 @[expose] public section
 
 namespace New
@@ -59,12 +68,13 @@ open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
 /-! ### Admissible data -/
 
+open CyclotomicTower.Parameters in
 /-- The admissible data at the integer `x` and the real `W`. The ranks `m`, `r`, the exponent `s`
 and the scales `x₁ = ⌊exp W⌋` and `b` are determined by `x` and `W`; the set `T` of `b`-places (the
 infinite places of `P.E s` that get the weight `b`), the
 primes `p₀ = g 0`, `p₁ = g 1`, `N` and the elements `α`, `β` with `α ᾱ = p₀ p₁` and `β β̄ = N` are
 any with the listed properties. -/
-structure Parameters.IsAdmissibleData (P : Parameters) (x : ℕ) (W : ℝ) (m r s b : ℕ)
+structure _root_.CyclotomicTower.Parameters.IsAdmissibleData (P : Parameters) (x : ℕ) (W : ℝ) (m r s b : ℕ)
     (T : Finset (P.Φ s)) (g : Fin 2 → ℕ) (α : 𝓞 P.K) (N : ℕ) (β : 𝓞 (P.E s)) : Prop where
   /-- `m` is the least power of `2` with `m ≥ √x`. -/
   isLeast_m : IsLeast {n : ℕ | (∃ j : ℕ, n = 2 ^ j) ∧ √x ≤ n} m
@@ -130,10 +140,11 @@ structure Data.HasFields {P : Parameters} (D : Data P) (x : ℕ) (W : ℝ) (m r 
   /-- The integer of `E` whose product with its conjugate is the level is `β`. -/
   piN_heq : D.piN ≍ β
 
+open CyclotomicTower.Parameters in
 /-- `W` is a large scale for `y` with exponent `n`: `W` is small against `x = exp y` and large
 against the parameters, `n` and the multiples of `y` and `y ^ n` listed below; `n` is so large that
 `q₂² ≤ W ^ n` for `s ≤ 32 y` (`Parameters.q₂_sq_le`). -/
-structure Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop where
+structure _root_.CyclotomicTower.Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop where
   /-- `(e W ^ 6) ^ 100 ≤ x`. -/
   log_W_le : 100 * (6 * log W + 1) ≤ y
   /-- `log W` is large against `P.constantBound`, a bound for the constants that depend on `q₀` and
@@ -154,17 +165,19 @@ structure Parameters.IsLargeScale (P : Parameters) (n : ℕ) (y W : ℝ) : Prop 
   /-- The loss in the size of that set. -/
   mul_two_pow_le : (sparsePlaceLogFactor 3 : ℕ) * y * n * 2 ^ n ≤ W
 
+open CyclotomicTower.Parameters in
 /-- First positive integer strictly larger than the scale threshold. -/
-noncomputable def Parameters.largeScaleRank (P : Parameters) (ε : ℝ) : ℕ :=
+noncomputable def _root_.CyclotomicTower.Parameters.largeScaleRank (P : Parameters) (ε : ℝ) : ℕ :=
   ⌊99 * (P.q₀ : ℝ) * P.d / (ε / 6)⌋₊ + 1
 
+open CyclotomicTower.Parameters in
 /-- For `0 < ε < 1 / 100` and `n = P.largeScaleRank ε`, the value `W = x ^ (ε / 6)` is a
 large scale for `y = log x` with exponent `n` at every sufficiently large integer `x`. The scale
 satisfies `0 < n`, `100 (6 log W + 1) ≤ y`,
 `99 q₀ d y ≤ n log W`, and `W` is at least `2 · 10⁶ y`, `(5184 y) ^ n`, `7776 y n 2 ^ n`, `n + 1`,
 `2 h + 2` with `h` the class number of `K = P.K`, and `exp (10¹² c)`, where `c = P.constantBound`
 bounds the constants that depend on `q₀ = P.q₀` and `d = P.d` only. -/
-lemma Parameters.largeScaleRank_spec (P : Parameters) {ε : ℝ} (hε : 0 < ε)
+lemma _root_.CyclotomicTower.Parameters.largeScaleRank_spec (P : Parameters) {ε : ℝ} (hε : 0 < ε)
     (hε_lt : ε < 1 / 100) :
     ∀ᶠ x : ℕ in atTop, P.IsLargeScale (P.largeScaleRank ε) (log x) ((x : ℝ) ^ (ε / 6)) := by
   have hε_six : 0 < ε / 6 := by positivity
@@ -195,7 +208,11 @@ lemma Parameters.largeScaleRank_spec (P : Parameters) {ε : ℝ} (hε : 0 < ε)
       pow_le := by rwa [mul_pow]
       mul_two_pow_le := by linarith only [h_count] }
 
-namespace Parameters.IsLargeScale
+end New
+namespace CyclotomicTower.Parameters
+open New
+open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
+namespace IsLargeScale
 
 variable {P : Parameters} {n s : ℕ} {y W : ℝ}
 
@@ -247,7 +264,10 @@ lemma firstMultiple_log_log_bounds (h_scale : P.IsLargeScale n y W) (hs : s ≤ 
       hq₁_le
   exact ⟨⟨⟨hb_dvd, hb_lt⟩, hb_min⟩, exp_log ((exp_pos (W ^ 6)).trans hb_lt), h_log⟩
 
-end Parameters.IsLargeScale
+end IsLargeScale
+end CyclotomicTower.Parameters
+namespace New
+open Finset Behrend Real Filter NumberField ClassGroup NeZero QuadField
 
 /-- Numerical bounds needed for the fields of the explicit datum in `IsAdmissibleData.toData`. -/
 structure AdmissibleFieldBounds (P : Parameters) (x m r s b : ℕ) (W : ℝ) : Prop where
@@ -269,12 +289,13 @@ structure AdmissibleFieldBounds (P : Parameters) (x m r s b : ℕ) (W : ℝ) : P
   floor_lower : W - 1 ≤ log ⌊exp W⌋₊
   logB_mem : log b ∈ Set.Icc (W ^ 6) (W ^ 6 + 1)
 
+open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
 /-- Let `W` be a large scale for `log x`, and let admissible data at `x` and `W` be given. A term
 `D : Data P` bundles such objects and scales `x`, `x₁` with the inequalities `(log b) ^ 100 ≤ x`,
 `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b`, `(log x₁) ^ 6 ≤ log b`, `10¹² P.constantBound ≤ log log b`,
 `m ∈ [√x, 2 √x]` and `r ∈ [x⁵, 3 x⁵]`. There is a `D` whose fields equal the given objects, with
 `x₁ = ⌊exp W⌋` (`Data.HasFields`). Moreover `W - 1 ≤ log x₁` and `W ^ 6 ≤ log b ≤ W ^ 6 + 1`. -/
-lemma Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
+lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :
     AdmissibleFieldBounds P x m r s b W := by
@@ -327,9 +348,10 @@ lemma Parameters.IsAdmissibleData.toData_bounds {P : Parameters} {x n m r s b N 
     hx₁_lower,
     h_log_b⟩
 
+open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
 /-- The reduction data `D : Data P` with the given ranks, scales, levels, and defining integers. -/
 
-noncomputable def Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
+noncomputable def _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) : Data P :=
   let bounds := h_adm.toData_bounds h_scale
@@ -365,9 +387,10 @@ noncomputable def Parameters.IsAdmissibleData.toData {P : Parameters} {x n m r s
     levelPrime_mem i := by simpa only [bounds.exp_logB] using h_adm.levelPrime_mem i
     piMBar_mul_star := h_adm.α_mul_star, piN_mul_star := h_adm.β_mul_star }
 
+open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsAdmissibleData in
 /-- The data `D = h_adm.toData h_scale` have the specified fields and satisfy `W - 1 ≤ D.logX₁`
 and `D.logB ∈ [W ^ 6, W ^ 6 + 1]`. -/
-lemma Parameters.IsAdmissibleData.toData_spec {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
+lemma _root_.CyclotomicTower.Parameters.IsAdmissibleData.toData_spec {P : Parameters} {x n m r s b N : ℕ} {W : ℝ}
     {T : Finset (P.Φ s)} {g : Fin 2 → ℕ} {α : 𝓞 P.K} {β : 𝓞 (P.E s)}
     (h_adm : P.IsAdmissibleData x W m r s b T g α N β) (h_scale : P.IsLargeScale n (log x) W) :
     let D := h_adm.toData h_scale
@@ -394,6 +417,7 @@ theorem eventually_exists_data_of_isAdmissibleData (P : Parameters) {ε : ℝ} (
   obtain ⟨hD, hX, hB⟩ := h_adm.toData_spec hx
   exact ⟨D, hD, hX, by simpa only [rpow_div_six_pow_six] using hB⟩
 
+open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsLargeScale in
 /-- Let `W` be a large scale for `y = log x` with exponent `n`. Let the windows `[U, U + W]` with
 `W ≤ U ≤ W ^ (n + 7)` hold logarithms of primes `≡ 1` modulo the powers `(q₀ d) ^ k ≤ W ^ (n + 7)`,
 `k > 1`. Then admissible data exist at `x` and `W`: the least powers `m ≥ √x` of `2` and `r ≥ x⁵` of
@@ -402,7 +426,7 @@ set `T` of at least `towerDeg s / log b` infinite places of `E = P.E s` of class
 distinct primes `g 0`, `g 1` in `[b¹⁰, b¹¹]` and a prime `N` with `log N` in the interval of length
 `√(log b)` that starts at `P.logLevelMin`, all `≡ 1` modulo `(q₀ d) ^ (2 (s + 6))`; and integers `α`
 of `K = P.K = ℚ(√-d)` and `β` of `E` with `α ᾱ = g 0 * g 1` and `β β̄ = N`. -/
-lemma Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : ℕ} {W : ℝ}
+lemma _root_.CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData {P : Parameters} {x n : ℕ} {W : ℝ}
     (h_scale : P.IsLargeScale n (log x) W)
     (h_window : ∀ k : ℕ, 1 < k → ((P.q₀ * P.d : ℕ) : ℝ) ^ k ≤ W ^ (n + 7) →
       ∀ U ∈ Set.Icc W (W ^ (n + 7)), ∃ p : ℕ,

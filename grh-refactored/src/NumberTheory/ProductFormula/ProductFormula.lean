@@ -29,7 +29,7 @@ The definition of `Z(ξ)` assumes that `V` has a finite-dimensional inner produc
 Notions from other files:
 * `ProductFormula.PrimePadicIso`: pairs `ι` of a prime `p = ι.prime` and an isomorphism `ι.iso : ℂ ≃ ℚ̄_p`,
   written `ι ∣ p`. A number `x` is integral at `ι` if `‖ι.iso x‖ ≤ 1`.
-* `New.formGram G v`: the matrix of the products `v_i* G v_k`.
+* `MatrixAlgebra.formGram G v`: the matrix of the products `v_i* G v_k`.
 
 ## Relation to the literature
 
@@ -41,9 +41,10 @@ Algebraic leaves of algebraic foliations over number fields, 2001; Laurent, Line
 logarithms and interpolation determinants, 1994.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

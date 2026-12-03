@@ -6,11 +6,13 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
 # Spherical Hecke actions on fixed vectors
 -/
 
+open Analysis AutomorphicForm MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open MonoidAlgebra Representation
 
@@ -41,6 +43,6 @@ def sphericalHeckeAlgebra :
     Subalgebra ℂ (∀ i, Module.End ℂ (levelSpace (ρ i) J)) :=
   (sphericalHeckeActionAtLevel H J ρ).range
 
-end New
+end AutomorphicForm
 
 end

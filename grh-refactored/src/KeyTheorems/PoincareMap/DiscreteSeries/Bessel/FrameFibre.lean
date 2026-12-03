@@ -6,27 +6,27 @@ public import Representations.DiscreteSeries.Haar.GramFibre
 /-!
 # Haar measure of G₁ and the fibre measure on frames
 
-The group `New.Shape.G₁` is the unitary group of the form `New.Shape.J₁`, of rank `r`, with basis
+The group `MatrixAlgebra.Shape.G₁` is the unitary group of the form `MatrixAlgebra.Shape.J₁`, of rank `r`, with basis
 `e_a`, `x_i`, `z`, `e*_a`: there are `ϱ` hyperbolic pairs `e_a, e*_a`, the span `X₀` of the `x_i` is
 positive definite of rank `k`, and `z` is negative. The frame is `e_0, …, e_{ϱ-1}, z`, and 𝖴⁰ is the
-unipotent group `New.Shape.Form.besselU0` that fixes it. The file compares Haar measure of G₁ with
+unipotent group `MatrixAlgebra.Shape.Form.besselU0` that fixes it. The file compares Haar measure of G₁ with
 the fibre measure of the Gram map on tuples of vectors.
 
 Notions from other files:
-* `New.LeGramFibre J E m` says that the image of `m` under `g ↦ g E` is at most the fibre measure of
+* `DiscreteSeries.LeGramFibre J E m` says that the image of `m` under `g ↦ g E` is at most the fibre measure of
   the Gram map `E' ↦ E'ᴴ J E'` over the Gram matrix of `E`.
-* `New.LeFibreMeasure μ ν π b l` says that `l` is at most the fibre measure `dμ / dν` of `π` over
+* `Analysis.LeFibreMeasure μ ν π b l` says that `l` is at most the fibre measure `dμ / dν` of `π` over
   `b`.
-* `New.volU j` is `vol U(j)`; the measure `volume` on G₁ is Haar measure, normalised through the
+* `DiscreteSeries.volU j` is `vol U(j)`; the measure `volume` on G₁ is Haar measure, normalised through the
   compact dual, and on the unitary group H = U(X₀) it is the Haar measure of mass one.
 
 Main results:
-* `New.LeGramFibre.mconv_embedH_le`: tuples with the Gram matrix of the basis vectors outside `X₀`.
+* `DiscreteSeries.LeGramFibre.mconv_embedH_le`: tuples with the Gram matrix of the basis vectors outside `X₀`.
   These vectors have fixer `H = U(X₀)`; if their image under `m` is below the fibre measure, then
   `m ∗ dh` is at most `vol U(r) / (2 ^ (r - k) vol U(k))` times Haar measure of G₁.
 * `PoincareMap.RealPlace.lintegral_eq_unipotent_coords`: Lebesgue measure on the `ϱ`-tuples dual to
   `e_0, …, e_{ϱ-1}` and orthogonal to `z`, in coordinates given by 𝖴⁰ and the Gram matrix.
-* `New.LeGramFibre.mconv_fixerHaar_le`: frames. The standard frame has fixer 𝖴⁰ H, with the measure
+* `DiscreteSeries.LeGramFibre.mconv_fixerHaar_le`: frames. The standard frame has fixer 𝖴⁰ H, with the measure
   `ds = PoincareMap.RealPlace.fixerHaar`; if the image of the frame under `m` is below the fibre measure,
   then `m ∗ ds` is at most `vol U(r) / (2 ^ (ϱ + 1) vol U(k))` times Haar measure of G₁.
 
@@ -40,9 +40,16 @@ the unitary group. The file proves the inequality that is used. Siegel, Über di
 der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace DiscreteSeries.LeGramFibre
+end DiscreteSeries.LeGramFibre
+namespace MatrixAlgebra.Shape
+end MatrixAlgebra.Shape
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -106,6 +113,7 @@ theorem leFibreMeasure_definiteCols :
     Matrix.mul_one, embedH_mul_definiteCols] using
     h_haar.map (φ := φ) (by fun_prop) (by fun_prop) (by fun_prop)
 
+open DiscreteSeries.LeGramFibre in
 /-- The fibre measure on tuples with a definite complement. `G₁` is the unitary group of the
 hermitian form with Gram matrix `J₁`: ϱ hyperbolic pairs, the identity on `X₀` (basis `x_i`,
 `i ∈ κ`) and `h(z, z) = −1`. Let `e` enumerate the basis, indexed by `BesselIndex`, with the `x_i`
@@ -116,7 +124,7 @@ probability measure of `H = U(X₀)`, embedded in `G₁` by `embedH`, is at most
 `vol U(r) / (vol U(k) 2 ^ (2 ϱ + 1))` times Haar measure of `G₁`, normalised through its compact
 dual. Here `inclMatrix ℂ f` has the basis vectors with indices `f j` as columns and `volU j` is
 `vol U(j)`. -/
-theorem _root_.New.LeGramFibre.mconv_embedH_le (e : n ⊕ 𝔰.κ ≃ 𝔰.BesselIndex)
+theorem _root_.DiscreteSeries.LeGramFibre.mconv_embedH_le (e : n ⊕ 𝔰.κ ≃ 𝔰.BesselIndex)
     (he : ∀ i : 𝔰.κ, e (Sum.inr i) = 𝔰.indexX₀ i) {m : Measure 𝔰.G₁} [SFinite m]
     (hm : LeGramFibre 𝔰.J₁ (inclMatrix ℂ (e ∘ Sum.inl)) m) :
     m ∗ₘ volume.map embedH ≤ ENNReal.ofReal (volU 𝔰.r / volU 𝔰.k / 2 ^ (2 * 𝔰.ϱ + 1)) • volume := by
@@ -162,9 +170,10 @@ theorem _root_.New.LeGramFibre.mconv_embedH_le (e : n ⊕ 𝔰.κ ≃ 𝔰.Besse
 
 /-! ### Coordinates adapted to the frame -/
 
+open MatrixAlgebra.Shape in
 /-- The matrix with the columns `e_0, …, e_{ϱ-1}` and `x_i`; they span the vectors orthogonal to the
 frame `e_0, …, e_{ϱ-1}, z` for the form `J₁`. -/
-abbrev _root_.New.Shape.freeCols (𝔰 : Shape) : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ 𝔰.κ) ℂ :=
+abbrev _root_.MatrixAlgebra.Shape.freeCols (𝔰 : Shape) : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ ⊕ 𝔰.κ) ℂ :=
   fromCols 𝔰.isotropicCols 𝔰.definiteCols
 
 /-- The columns of `frameCols`, the frame vectors `e_0, …, e_{ϱ-1}, z`, are orthonormal for the
@@ -240,7 +249,7 @@ theorem lintegral_eq_unipotent_coords {K : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ)
 /-! ### Frames -/
 
 /-- The dual vectors `e*_a`, the columns of `dualCols`. On `ϱ`-tuples `y`, the image under
-`u ↦ u (e*_0, …, e*_{ϱ-1})` of `2^(-ϱ)` times Haar measure `New.Shape.besselHaar₀` of the unipotent
+`u ↦ u (e*_0, …, e*_{ϱ-1})` of `2^(-ϱ)` times Haar measure `MatrixAlgebra.Shape.besselHaar₀` of the unipotent
 group 𝖴⁰ is at most the fibre measure (`LeFibreMeasure`) of the map that sends `y` to its products
 with the frame `e_0, …, e_{ϱ-1}, z` (columns of `frameCols`), and to the coordinates `gramCoords` of
 its Gram matrix, over the image of `(e*_0, …, e*_{ϱ-1})`. -/
@@ -287,7 +296,7 @@ theorem leFibreMeasure_dualCols :
     using h_linear.trans h_gram (by fun_prop)
 
 /-- The measure `ds = du dh` on the fixer 𝖴⁰ H of the frame, as a measure on `G₁`: the image under
-`(u, h) ↦ u h` of the Haar measure `New.Shape.besselHaar₀` on 𝖴⁰ and the Haar measure of mass one on
+`(u, h) ↦ u h` of the Haar measure `MatrixAlgebra.Shape.besselHaar₀` on 𝖴⁰ and the Haar measure of mass one on
 `H = U(X₀)`. -/
 def fixerHaar (𝔰 : Shape) : Measure 𝔰.G₁ := 𝔰.besselHaar₀.map Subtype.val ∗ₘ volume.map embedH
 
@@ -295,12 +304,13 @@ instance : SFinite (fixerHaar 𝔰) := by
   unfold fixerHaar
   infer_instance
 
+open DiscreteSeries.LeGramFibre in
 /-- The fibre measure on frames. If the image of `m` under `g ↦ g F`, with `F = frameCols` the frame
 `e_0, …, e_{ϱ-1}, z`, is at most the Gram map's fibre measure (`LeGramFibre`), then the convolution
 of `m` with the measure `fixerHaar 𝔰` on the fixer 𝖴⁰ H of the frame is at most
 `vol U(r) / (vol U(k) 2 ^ (ϱ + 1))` times Haar measure of `G₁`, normalised through its compact
 dual. Here `r` is the rank, `k` the dimension of `X₀`, and `volU j` is `vol U(j)`. -/
-theorem _root_.New.LeGramFibre.mconv_fixerHaar_le {m : Measure 𝔰.G₁} [SFinite m]
+theorem _root_.DiscreteSeries.LeGramFibre.mconv_fixerHaar_le {m : Measure 𝔰.G₁} [SFinite m]
     (hm : LeGramFibre 𝔰.J₁ 𝔰.frameCols m) :
     m ∗ₘ fixerHaar 𝔰 ≤ ENNReal.ofReal (volU 𝔰.r / volU 𝔰.k / 2 ^ (𝔰.ϱ + 1)) • volume := by
   -- Add the dual vectors to the frame; the complement of the tuple so obtained is definite.

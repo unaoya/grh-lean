@@ -34,14 +34,16 @@ Source: new. Part of the proof of the Poincaré map estimate: the sum over the s
 shown for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory ENNReal Fintype PlaceData Finset Place
 

@@ -8,40 +8,40 @@ public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbert
 /-!
 # Exponentials in U(diag ε) and holomorphic extension of coefficients of highest vectors
 
-The group is `New.USign ε = U(diag ε)` with compact subgroup `New.maxCompactU ε = U(diag ε) ∩ U(n)`.
+The group is `MatrixAlgebra.USign ε = U(diag ε)` with compact subgroup `MatrixAlgebra.maxCompactU ε = U(diag ε) ∩ U(n)`.
 Every element of the compact subgroup is an exponential, and every element of the group is a product
 of two exponentials, so each element is joined to `1` by an analytic path in the group. A function
 `F` on a product of copies of this group is holomorphic of weight `u` for the order `o`
-(`New.IsHolOfWeight ε o u F ε'`) if it extends analytically to products `h * b` of tuples by
+(`DiscreteSeries.IsHolOfWeight ε o u F ε'`) if it extends analytically to products `h * b` of tuples by
 `F' (h * b) = (∏ τ, diagChar (u τ) (b τ)) * F h`. Here each `b τ` is triangular for `o`, and `h τ`,
 `b τ` are block diagonal for `ε'` (no condition for `ε' = 1`). For injective `o`, products of
-principal minors `New.weightMinors` of dominant weights (`weightMinors l g` is the product over
+principal minors `MatrixAlgebra.weightMinors` of dominant weights (`weightMinors l g` is the product over
 integers `t` of the principal minor of `g` on `{i | t ≤ l i}`, divided by `det g` when `t ≤ 0`) and
 coefficients of highest vectors are such functions. For dominant weights the file computes their
 weighted means over circles and, for a single copy of the group, their integrals against
-`conj (weightMinors w)` over `New.maxCompactU ε`.
+`conj (weightMinors w)` over `MatrixAlgebra.maxCompactU ε`.
 
 ## Main definitions and results
 
-* `New.exists_expU_eq_maxCompactU`: an element of the compact subgroup
-  `New.maxCompactU ε = U(diag ε) ∩ U(n)` is the exponential of a block diagonal element of the Lie
+* `DiscreteSeries.exists_expU_eq_maxCompactU`: an element of the compact subgroup
+  `MatrixAlgebra.maxCompactU ε = U(diag ε) ∩ U(n)` is the exponential of a block diagonal element of the Lie
   algebra (take the logarithm by the functional calculus).
-* `New.exists_eq_expU_mul_expU`: every element of the group is a product of two exponentials, by the
-  polar decomposition `New.exists_polar`.
-* `New.isHolOfWeight_weightMinors`, `New.HCParam.IsKHighest.isHolOfWeight_coeffMap`: products of
-  principal minors `New.weightMinors` and coefficients of highest vectors are holomorphic of a
-  weight (`New.IsHolOfWeight`).
-* `New.IsHolOfWeight.integral_mul_conj_weightMinors`: the integral of `F` against
-  `conj (weightMinors w)` over the compact group `New.maxCompactU ε`.
+* `DiscreteSeries.exists_eq_expU_mul_expU`: every element of the group is a product of two exponentials, by the
+  polar decomposition `MatrixAlgebra.exists_polar`.
+* `DiscreteSeries.isHolOfWeight_weightMinors`, `DiscreteSeries.HCParam.IsKHighest.isHolOfWeight_coeffMap`: products of
+  principal minors `MatrixAlgebra.weightMinors` and coefficients of highest vectors are holomorphic of a
+  weight (`DiscreteSeries.IsHolOfWeight`).
+* `DiscreteSeries.IsHolOfWeight.integral_mul_conj_weightMinors`: the integral of `F` against
+  `conj (weightMinors w)` over the compact group `MatrixAlgebra.maxCompactU ε`.
 
 Notions from other files:
-* `New.unitaryLie J`, `New.expU`: the Lie algebra of U(J), made of the matrices `X` with
+* `MatrixAlgebra.unitaryLie J`, `MatrixAlgebra.expU`: the Lie algebra of U(J), made of the matrices `X` with
   `Xᴴ J + J X = 0`, and its exponential map to U(J).
-* `New.blockDiagAlg ε`: the matrices that commute with `diag ε` (`New.signMatrix ε`), that is the
+* `NumberFields.blockDiagAlg ε`: the matrices that commute with `diag ε` (`MatrixAlgebra.signMatrix ε`), that is the
   block diagonal matrices for the signs `ε`.
-* `New.IsBorelMatrix o b`: `b` is invertible and `b i j = 0` whenever `o j < o i`.
-* `New.diagChar w b`: the product `∏ i, b i i ^ w i` of powers of the diagonal entries.
-* `New.IsKDominant ε o w`: `w j ≤ w i` whenever `ε i = ε j` and `o i < o j`.
+* `MatrixAlgebra.IsBorelMatrix o b`: `b` is invertible and `b i j = 0` whenever `o j < o i`.
+* `DiscreteSeries.diagChar w b`: the product `∏ i, b i i ^ w i` of powers of the diagonal entries.
+* `DiscreteSeries.IsKDominant ε o w`: `w j ≤ w i` whenever `ε i = ε j` and `o i < o j`.
 
 ## Relation to the literature
 
@@ -55,6 +55,11 @@ Source: Harish-Chandra, Representations of semisimple Lie groups IV-VI, Amer. J.
 
 /-! ## Exponentials in U(diag ε) and its maximal compact subgroup -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.IsBorelMatrix
+end MatrixAlgebra.IsBorelMatrix
+
 @[expose] public section
 
 section ExpSurjective
@@ -65,7 +70,7 @@ variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
 
 /-- Every `k` in `K = U(diag ε) ∩ U(n)` is `exp X` for some `X` in the Lie algebra of `U(diag ε)`
 that commutes with `diag ε`. -/
-theorem New.exists_expU_eq_maxCompactU (k : maxCompactU ε) :
+theorem DiscreteSeries.exists_expU_eq_maxCompactU (k : maxCompactU ε) :
     ∃ X : unitaryLie (signMatrix ε),
       expU X = (k : USign ε) ∧ (X : Matrix n n ℂ) ∈ blockDiagAlg ε := by
   -- A unitary matrix is the exponential of its logarithm `cfc (arg · * I) k`; the logarithm is
@@ -90,7 +95,7 @@ theorem New.exists_expU_eq_maxCompactU (k : maxCompactU ε) :
     DiscreteSeries.mem_blockDiagAlg_iff_commute.2 h_log_comm.symm⟩
 
 /-- Every element of `U(diag ε)` is a product of two exponentials. -/
-theorem New.exists_eq_expU_mul_expU (g : USign ε) :
+theorem DiscreteSeries.exists_eq_expU_mul_expU (g : USign ε) :
     ∃ X Y : unitaryLie (signMatrix ε), g = expU X * expU Y := by
   -- in the polar decomposition `g = k * expU Y` the factor `k` is an exponential too
   obtain ⟨k, z, -, g_eq, Y, exp_Y⟩ := exists_polar g
@@ -103,10 +108,10 @@ end ExpSurjective
 ## Holomorphic functions of weight u: coefficients of highest vectors and circle means
 
 The extension of coefficients and the circle mean both use a local factorisation `y = a * b` near
-`1` with `b` triangular, which the inverse function theorem gives (`New.exists_borel_chart`).
+`1` with `b` triangular, which the inverse function theorem gives (`DiscreteSeries.exists_borel_chart`).
 -/
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix Finset Complex Topology Circle Filter DiscreteSeries MeasureTheory Metric
   ComplexConjugate Norms.L2Operator ContinuousLinearMap U
@@ -204,10 +209,11 @@ theorem hasFDerivAt_of_rays [CompleteSpace X]
     simp [curveIntegral_segment, AffineMap.lineMap, ftc]
   simpa [integral_eq] using HasFDerivAt.curveIntegral_segment_source (a := 0) hD_cont
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- The product of principal minors `weightMinors w` is continuous along a continuous family of
 invertible matrices. -/
 @[fun_prop]
-theorem DiscreteSeries.continuous_weightMinors {X : Type*} {w : n → ℤ} [TopologicalSpace X]
+theorem continuous_weightMinors {X : Type*} {w : n → ℤ} [TopologicalSpace X]
     {f : X → Matrix n n ℂ} (hf : Continuous f) (h_det : ∀ a : X, (f a).det ≠ 0) :
     Continuous fun a : X ↦ weightMinors w (f a) :=
   continuous_iff_continuousAt.2 fun a ↦
@@ -302,9 +308,10 @@ theorem isHolOfWeight_weightMinors {u : Φ → n → ℤ} (ho : o.Injective) (a 
   exact (analyticAt_weightMinors (det_ahb τ)).comp_of_eq
     (analyticAt_const.mul ((proj (R := ℂ) (φ := fun _ : Φ ↦ Matrix n n ℂ) τ).analyticAt _)) rfl
 
+open MatrixAlgebra.IsBorelMatrix in
 /-- Let `o` be injective. An element of `U(diag ε)` that is triangular for the order `o` is
 diagonal, with entries `exp (θ i * I)` of norm one. -/
-theorem IsBorelMatrix.exists_eq_diagonal_exp (ho : o.Injective) {t : USign ε}
+theorem _root_.MatrixAlgebra.IsBorelMatrix.exists_eq_diagonal_exp (ho : o.Injective) {t : USign ε}
     (ht : IsBorelMatrix o t) :
     ∃ θ : n → ℝ, (t : Matrix n n ℂ) = diagonal fun i : n ↦ cexp (θ i * I) := by
   -- The inverse of `t` is triangular and equals `signMatrix * tᴴ * signMatrix`: so `t` vanishes on
@@ -343,7 +350,7 @@ theorem HCParam.IsKHighest.apply_triangular (ho : o.Injective) {ρ : GlModule n 
   simp [ρ.apply_eq_sum Y, sum_smul, row]
 
 /-- Let `x` be a highest vector of weight `u` for the order `-o` and the blocks of `ε'` (see
-`New.HCParam.IsKHighest.apply_triangular`), with `o` injective, and let `c` be a coefficient map for
+`DiscreteSeries.HCParam.IsKHighest.apply_triangular`), with `o` injective, and let `c` be a coefficient map for
 `ρ` (`s ↦ c (h * expU (s • Y)) v` has derivative `c (h * expU (s • Y)) (ρ Y v)` for `Y` in the Lie
 algebra). Right multiplication by an element `t` of `U(diag ε)` that is triangular for `o`
 multiplies `c h x` by `diagChar u t = ∏ i, t i i ^ u i`. -/
@@ -371,7 +378,7 @@ theorem HCParam.IsKHighest.coef_mul_triangular (ho : o.Injective) {ρ : GlModule
     (fun s ↦ (deriv_zero s).differentiableAt) (fun s ↦ (deriv_zero s).deriv) 1 0
   simpa [f, lam, exp_Y, hθ, exp_sum, exp_int_mul, diagChar] using f_const
 
-/-- Under the hypotheses of `New.HCParam.IsKHighest.coef_mul_triangular` (`x` highest of weight
+/-- Under the hypotheses of `DiscreteSeries.HCParam.IsKHighest.coef_mul_triangular` (`x` highest of weight
 `u`, `c` a coefficient map), the vector `diagChar u b • c h x` depends only on the product `h * b`
 of `h` in `U(diag ε)` and an invertible triangular matrix `b`. -/
 theorem HCParam.IsKHighest.diagChar_smul_coeffMap_eq (ho : o.Injective) {ρ : GlModule n M}
@@ -571,7 +578,7 @@ lemma isBorelMatrix_one_add_lowerMask (ho : o.Injective) (Z : Matrix n n ℂ) :
 
 /-- Let `o` be injective, `w` dominant within the blocks of `ε` (`w j ≤ w i` whenever `ε i = ε j`
 and `o i < o j`) and `P` a neighbourhood of `1`. Then each block diagonal `x` (commuting with
-`diag ε`) near `1` has a circle factorisation (`New.IsCircleFactorization`), and its entire curve
+`diag ε`) near `1` has a circle factorisation (`DiscreteSeries.IsCircleFactorization`), and its entire curve
 `A` maps the closed unit disc into `P`. Such a factorisation is an entire curve `A` from `1` and a
 fixed block diagonal `b`, triangular for `o`, with `diag (s ^ o) * x = A s * (diag (s ^ o) * b)` for
 `|s| = 1`, where the diagonal of `b` gives `weightMinors w x`. -/
@@ -625,9 +632,9 @@ lemma eventually_exists_isCircleFactorization (ho : o.Injective) {w : n → ℤ}
       diagonal_mul_eq := on_circle }, hx_near⟩
 
 /-- The circle mean at a point with a circle factorisation, for injective `o`. Let `F'` extend `F`
-to products `h * b` with factor `∏ τ, diagChar (u τ) (b τ)`, as in `New.IsHolOfWeight`, with blocks
+to products `h * b` with factor `∏ τ, diagChar (u τ) (b τ)`, as in `DiscreteSeries.IsHolOfWeight`, with blocks
 given by `ε'`. Let each `g τ` be block diagonal with circle factorisation
-`diag (s ^ o) * g τ = A τ s * (diag (s ^ o) * b τ)` (`New.IsCircleFactorization`), and let `F'` be
+`diag (s ^ o) * g τ = A τ s * (diag (s ^ o) * b τ)` (`DiscreteSeries.IsCircleFactorization`), and let `F'` be
 analytic along `A` over the closed unit disc. Then for `q` analytic on the disc the mean over
 `|s| = 1` of `F (diag (s ^ o) * g) * ((∏ τ, ∏ i, (s ^ o i) ^ u τ i)⁻¹ * q s)` is
 `q 0 * (∏ τ, weightMinors (u τ) (g τ)) * F 1`. -/
@@ -780,4 +787,4 @@ theorem IsHolOfWeight.integral_mul_conj_weightMinors {F : (Unit → USign ε) �
           h_mean
     _ = w.kTypeNormSq * F 1 := by simp [← integral_complex_ofReal, integral_mul_const, conj_mul']
 
-end New
+end DiscreteSeries

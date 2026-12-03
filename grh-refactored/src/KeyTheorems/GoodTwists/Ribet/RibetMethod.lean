@@ -33,9 +33,11 @@ Source: undetermined. Amitsur's formula for block matrices and a general form of
 reference is recorded here.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists
 

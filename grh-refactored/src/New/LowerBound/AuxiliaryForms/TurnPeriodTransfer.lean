@@ -43,6 +43,8 @@ Notions from other files:
   ring: `∑ Ψ L' = C ∑ Φ L` for all matched `Φ`, `Ψ`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

@@ -10,11 +10,13 @@ Minors and row substitutions act on the arrays of variables. Diagram weights als
 the rank condition, the determinant exponent and the Harish-Chandra parameter.
 -/
 
+open FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Finset MvPolynomial Matrix
 
@@ -77,4 +79,4 @@ def rowSubst (z : (τ : Φ) → Matrix (n' τ) (n τ) R) :
 
 end Substitutions
 
-end New
+end MatrixAlgebra

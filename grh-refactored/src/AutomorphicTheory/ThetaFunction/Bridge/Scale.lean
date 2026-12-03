@@ -29,16 +29,20 @@ The statements use these notions:
 ## Relation to the literature
 
 The modulus of `jetScale` is computed from the formula of Chowla and Selberg,
-`New.CMLattice.chowla_selberg`.
+`ThetaFunction.CMLattice.chowla_selberg`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 open NumberField ComplexConjugate MvPolynomial
 
-namespace New
+namespace ThetaFunction
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 /-- Let `y = u j` be a vector over the field `E = P.E s` of the parameters at the index `s`, a
 cyclotomic extension of `K = P.K = ℚ(i√d)`, and `α = P.α s` their idele. Let `ιₚ : ℂ → ℂ_p` be the
@@ -61,6 +65,7 @@ lemma norm_periodFactor_mul_daggerForms_le_one {P : Parameters} {s : ℕ} {n : T
   rw [daggerForms_eq_weightEmbedding, norm_periodFactor_mul_weightEmbedding_eq]
   exact h_int
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
 
-end New
+end ThetaFunction

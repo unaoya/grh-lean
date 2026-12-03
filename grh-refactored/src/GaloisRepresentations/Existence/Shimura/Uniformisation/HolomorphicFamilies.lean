@@ -10,8 +10,8 @@ public import GaloisRepresentations.Existence.General.Geometry.HolomorphicJets
 /-!
 # Holomorphic families of complex points, jets, uniformisations and theta coordinates
 
-Except in `New.Uniformisation.hasSignature_iff`, where `O` is any commutative ring acting on `A`,
-`O` is a valuation ring with fraction field `ℂ` (`New.ValuativeArc`), for example `ℂ` itself. This
+Except in `Existence.Uniformisation.hasSignature_iff`, where `O` is any commutative ring acting on `A`,
+`O` is a valuation ring with fraction field `ℂ` (`Existence.ValuativeArc`), for example `ℂ` itself. This
 file develops calculus for families of complex points of schemes over `O` without an
 analytification: holomorphic families, jets and a chain rule. These notions are applied to a
 uniformisation `V / L ≅ A(O)` of a commutative group scheme `A`, which yields a count of its torsion
@@ -20,31 +20,31 @@ their behaviour under operations on line bundles.
 
 ## Main definitions and results
 
-* `New.HolomorphicAt.exists_isJet`, `New.IsJet.unique`, `New.isJet_comp_iff`: jets exist and are
+* `Existence.HolomorphicAt.exists_isJet`, `Existence.IsJet.unique`, `Existence.isJet_comp_iff`: jets exist and are
   unique, and they obey the chain rule.
-* `New.HolomorphicAt.isFirstOrderConst_of_nsmul`: on a smooth commutative group scheme, if `n • φ`
+* `Existence.HolomorphicAt.isFirstOrderConst_of_nsmul`: on a smooth commutative group scheme, if `n • φ`
   is constant to first order in a direction, for some `n ≠ 0`, then so is `φ`.
-* `New.Uniformisation.hasSignature_iff`: the condition `New.HasSignature` on the matrices of the
+* `Existence.Uniformisation.hasSignature_iff`: the condition `Existence.HasSignature` on the matrices of the
   action of `O` in algebraic coordinates holds iff the space `V` of a uniformisation has a common
   eigenvector `Y ≠ 0` of the maps `F a`, with eigenvalues `ρ a`, such that `F b - ρ c` maps `V` into
   the line of `Y`.
-* `New.Uniformisation.card_torsion`: A(O) has m^(2 dim V) points killed by m ≠ 0.
-* `New.HasThetaCoords.pull`, `New.HasThetaCoords.pow`, `New.HasThetaCoords.pull_translate`,
-  `New.HasThetaCoords.mul`: pull-back, power, translation and tensor product.
-* `New.HasThetaCoords.riemannForm_eq_of_isFrame`: if `N ⊗ M⁻¹` has a frame, the Riemann forms and
+* `Existence.Uniformisation.card_torsion`: A(O) has m^(2 dim V) points killed by m ≠ 0.
+* `Existence.HasThetaCoords.pull`, `Existence.HasThetaCoords.pow`, `Existence.HasThetaCoords.pull_translate`,
+  `Existence.HasThetaCoords.mul`: pull-back, power, translation and tensor product.
+* `Existence.HasThetaCoords.riemannForm_eq_of_isFrame`: if `N ⊗ M⁻¹` has a frame, the Riemann forms and
   the multipliers of `N` and `M` agree, and along the family the frame is a constant times
   exp((B − B′)(z, z)/2)·θ′/θ.
 
 Notions from other files:
-* `New.PointFn`: a function on the points of a scheme X; it assigns to each point Spec R → X, for
+* `Existence.PointFn`: a function on the points of a scheme X; it assigns to each point Spec R → X, for
   every ring R, an element of R, with no compatibility required.
-* `New.LandsIn`: the point t : Spec R → X lands in the open U when all of Spec R maps into U.
-* `New.IsAppellHumbert`: Appell–Humbert data (B, χ) for a lattice L: Re B is symmetric, and on L one
+* `Existence.LandsIn`: the point t : Spec R → X lands in the open U when all of Spec R maps into U.
+* `ThetaFunction.IsAppellHumbert`: Appell–Humbert data (B, χ) for a lattice L: Re B is symmetric, and on L one
   has |χ| = 1 and χ(l + m) = χ(l)χ(m)·exp(πi E(m, l)), where E(u, v) = Im(B(u, v) − B(v, u))/(2π) is
-  the Riemann form of B (`New.RealComplexForm.riemannForm`).
-* `New.RealComplexForm.thetaSpace`: the entire functions f on V with f(z + l) = χ(l)·exp(B(l,
+  the Riemann form of B (`MatrixAlgebra.RealComplexForm.riemannForm`).
+* `MatrixAlgebra.RealComplexForm.thetaSpace`: the entire functions f on V with f(z + l) = χ(l)·exp(B(l,
   z) + B(l, l)/2)·f(z) for l in L.
-* `New.LineBundle.IsHomogeneousCoords`, `New.LineBundle.IsLinearSystem`: v is a vector of
+* `Existence.LineBundle.IsHomogeneousCoords`, `Existence.LineBundle.IsLinearSystem`: v is a vector of
   homogeneous coordinates of the point t for the line bundle N when t lands in the chart U_j exactly
   when v_j is a unit, and then g_jk(t) = v_k/v_j. N is a linear system when each transition function
   g_ij is regular on U_i and zero at the points outside U_i, and the g_ij(t), j varying, are
@@ -55,17 +55,19 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert` and `Lib.Shimura.ArcExtension` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Existence
 
 /-!
 ## Complex points over a valuation ring, holomorphic families and uniformisations
 
 The analytic vocabulary for schemes over a valuation ring `O` with fraction field `ℂ`
-(`New.ValuativeArc`; the case `O = ℂ` is included).
+(`Existence.ValuativeArc`; the case `O = ℂ` is included).
 -/
 
 section Uniformisation
@@ -131,7 +133,7 @@ variable (A) [AddObj A] {X : Scheme} {ι P : Type} {T M : Type _} [FinComplexSpa
 
 /-! ### Uniformisations and theta coordinates -/
 
-/-- A uniformisation of A by V, for a commutative group object A over Spec O (`New.AddObj`), O a
+/-- A uniformisation of A by V, for a commutative group object A over Spec O (`Existence.AddObj`), O a
 valuation ring of ℂ, and a finite-dimensional complex space V: a surjective homomorphism from V to
 the sections of A over O whose kernel is a full-rank lattice, which is a holomorphic immersion on
 complex points, and through which every homomorphism holomorphic at 0 factors ℂ-linearly. -/
@@ -158,7 +160,7 @@ attribute [instance] Uniformisation.isFullRankLattice
 attribute [simp, grind =] Uniformisation.eq_zero_iff
 
 /-- Theta coordinates for a family φ : P → X(ℂ) of complex points and a lattice L in P: the line
-bundle N is a linear system (`New.LineBundle.IsLinearSystem`), (B, χ) are Appell–Humbert data
+bundle N is a linear system (`Existence.LineBundle.IsLinearSystem`), (B, χ) are Appell–Humbert data
 for L, with B a form on P, and θ(z) gives homogeneous coordinates of φ(z), each θ_i being a theta
 function of type (B, χ). -/
 structure HasThetaCoords (N : LineBundle X ι) (B : ThetaTori.LatticeForm L) (χ : P → ℂ)
@@ -178,15 +180,15 @@ end Uniformisation
 ## Germs, jets and tangent vectors of families of complex points
 
 Families `φ` of complex points of a scheme are treated without an analytification. Sections over an
-open set are functions on ring-valued points (`New.PointFn.ofSection`), and they are pulled back
-along `φ`. For `New.HolomorphicAt`, `Q` is analyticity at `w₀`.
+open set are functions on ring-valued points (`Existence.PointFn.ofSection`), and they are pulled back
+along `φ`. For `Existence.HolomorphicAt`, `Q` is analyticity at `w₀`.
 
-* `New.HasGermAt.of_isHomogeneousCoords`, `New.HasGermAt.of_jointly_mono`: on a projective scheme,
-  `HasGermAt` can be tested on homogeneous coordinates (`New.LineBundle.IsHomogeneousCoords`) or on
+* `Existence.HasGermAt.of_isHomogeneousCoords`, `Existence.HasGermAt.of_jointly_mono`: on a projective scheme,
+  `HasGermAt` can be tested on homogeneous coordinates (`Existence.LineBundle.IsHomogeneousCoords`) or on
   maps that separate points.
-* `New.HolomorphicAt.exists_isJet`, `New.IsJet.unique`, `New.isJet_comp_iff`: a holomorphic
+* `Existence.HolomorphicAt.exists_isJet`, `Existence.IsJet.unique`, `Existence.isJet_comp_iff`: a holomorphic
   family has exactly one jet for each linear map on differentials, and jets obey the chain rule.
-* `New.HolomorphicAt.isFirstOrderConst_of_nsmul`, `New.Uniformisation.hasSignature_iff`: on a
+* `Existence.HolomorphicAt.isFirstOrderConst_of_nsmul`, `Existence.Uniformisation.hasSignature_iff`: on a
   smooth commutative group scheme, if `n • φ` is constant to first order in a direction for some
   `n ≠ 0`, so is `φ`; and the signature condition on the tangent action can be read on the space
   of a uniformisation.
@@ -497,26 +499,26 @@ lemma Uniformisation.hasSignature_iff {O : Type} {d : ℕ} [CommRing O] [ModuleO
 
 end HolomorphicFamily
 
-end New
+end Existence
 
 /-!
 ## Linear lifts, lattice indices and counting torsion points
 
-A uniformisation (`New.Uniformisation`) identifies the sections of A with V modulo its period
+A uniformisation (`Existence.Uniformisation`) identifies the sections of A with V modulo its period
 lattice `lattice`, the kernel of `expMap`.
 
-* `New.Uniformisation.linear_ext`: a continuous ℂ-linear map into V is determined by its composite
+* `Existence.Uniformisation.linear_ext`: a continuous ℂ-linear map into V is determined by its composite
   with the uniformising map.
-* `New.relIndex_comap_eq_det_mul_conj_det`: for an injective ℂ-linear F preserving a lattice L, the
+* `Existence.relIndex_comap_eq_det_mul_conj_det`: for an injective ℂ-linear F preserving a lattice L, the
   index of L in F⁻¹(L) is |det F|².
-* `New.Uniformisation.card_torsion`: A(O) has m^(2 dim V) points killed by m ≠ 0.
+* `Existence.Uniformisation.card_torsion`: A(O) has m^(2 dim V) points killed by m ≠ 0.
 -/
 
 section TorsionOfTorus
 
 open Int Complex AddSubgroup LinearMap ComplexConjugate CategoryTheory MonoidalCategory Module
 
-namespace New
+namespace Existence
 
 variable {O : Type} [CommRing O] [ValuativeArc O]
   {A : Over (AlgebraicGeometry.Spec (CommRingCat.of O))} [AddObj A] {V : Type} {V' : Type*}
@@ -590,26 +592,26 @@ lemma Uniformisation.card_torsion (u : Uniformisation A V) {m : ℕ} (hm : m ≠
   rw [h_card, ← Nat.cast_inj (R := ℂ), h_index, h_det]
   simp [pow_mul, sq]
 
-end New
+end Existence
 
 end TorsionOfTorus
 
 /-!
 ## Theta coordinates under operations on line bundles
 
-Line bundles `New.LineBundle` are given by a cover and a cocycle; a section `w` is a family of
+Line bundles `Existence.LineBundle` are given by a cover and a cocycle; a section `w` is a family of
 functions on points, one for each chart, and a frame is a section that vanishes nowhere.
 
-* `New.Uniformisation.atGeneric_add`, `New.Uniformisation.atGeneric_add_of_mem`: on complex
+* `Existence.Uniformisation.atGeneric_add`, `Existence.Uniformisation.atGeneric_add_of_mem`: on complex
   points the uniformising map turns addition into translation and is periodic for its lattice.
-* `New.HasThetaCoords.pull`, `New.HasThetaCoords.pow`, `New.HasThetaCoords.pull_translate`,
-  `New.HasThetaCoords.mul`: theta coordinates under pull-back, powers, translation and tensor
+* `Existence.HasThetaCoords.pull`, `Existence.HasThetaCoords.pow`, `Existence.HasThetaCoords.pull_translate`,
+  `Existence.HasThetaCoords.mul`: theta coordinates under pull-back, powers, translation and tensor
   product.
-* `New.HasThetaCoords.exists_theta_of_isSection`: a section of `N ⊗ M⁻¹` is given by a theta
+* `Existence.HasThetaCoords.exists_theta_of_isSection`: a section of `N ⊗ M⁻¹` is given by a theta
   function of the quotient type.
 -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory Complex Finset LineBundle Submodule
 
@@ -798,6 +800,6 @@ lemma riemannForm_eq_of_isFrame (h : HasThetaCoords L e N B χ θ)
 
 end HasThetaCoords
 
-end New
+end Existence
 
 end

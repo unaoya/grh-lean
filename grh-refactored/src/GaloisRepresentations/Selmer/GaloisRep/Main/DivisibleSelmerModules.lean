@@ -6,7 +6,7 @@ public import GaloisRepresentations.Selmer.General.Algebra.BlockFittingBound
 /-!
 # Selmer modules with divisible coefficients
 
-`O` is a discrete valuation ring and `New.Selmer.DivisibleQuot O` is the module `Frac(O) / O`. For a
+`O` is a discrete valuation ring and `Selmer.DivisibleQuot O` is the module `Frac(O) / O`. For a
 matrix-valued function `ρ` on the Galois group `Gal(Ω/E)` of `Ω` over the number field `E`
 (`EmbeddedNumberField E`) with entries in `O` and `a ≠ 0`, the Selmer module with coefficients in
 `O / a` is identified with the `a`-torsion of the Selmer module with coefficients in `Frac(O) / O`,
@@ -14,18 +14,18 @@ so it is no longer than the latter.
 
 ## Main definitions and results
 
-* `New.Selmer.comp_mem_selmerModule_iff`, `New.Selmer.selmerModuleMapOfInjective`: an injective map
+* `Selmer.comp_mem_selmerModule_iff`, `Selmer.selmerModuleMapOfInjective`: an injective map
   of coefficient modules preserves and reflects the Selmer conditions, and so maps Selmer modules
   injectively.
-* `New.Selmer.length_torsionBy_selmerModule`: if the map identifies `O / a` with the `a`-torsion of
+* `Selmer.length_torsionBy_selmerModule`: if the map identifies `O / a` with the `a`-torsion of
   the coefficients, the Selmer module with coefficients in `O / a` has the length of the `a`-torsion
   of the other.
-* `New.Selmer.divisibleSelmerLength`, `New.Selmer.length_le_divisibleSelmerLength`: the length of
+* `Selmer.divisibleSelmerLength`, `Selmer.length_le_divisibleSelmerLength`: the length of
   the Selmer module with coefficients in `Frac(O) / O` (for `E` with `CMFieldWithRoot5040 E`), which
   bounds the lengths of those with coefficients in `O / a`.
 
 Notions from other files:
-* `New.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
+* `Selmer.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
   unramified outside `S` and obey the linear relations `L`.
 
 ## Relation to the literature
@@ -34,11 +34,15 @@ Known. The comparison of Selmer groups with coefficients in `O / a` and in `Frac
 standard; here it is immediate, because cocycles are counted and not classes.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Selmer
+namespace Selmer
+section  -- was `namespace Selmer`
+open MatrixAlgebra.Selmer NumberFields.Selmer
 
 section SelmerLevels
 
@@ -170,6 +174,7 @@ lemma length_le_divisibleSelmerLength {a : O} (ha : a ≠ 0) :
 
 end DivisibleLength
 
-end New.Selmer
+end
+end Selmer
 
 end

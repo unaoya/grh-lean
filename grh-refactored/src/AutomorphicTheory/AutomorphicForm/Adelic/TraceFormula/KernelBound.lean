@@ -14,9 +14,9 @@ Here `‖y_∞‖` is the product of the operator norms at the infinite places, 
 The translates `g⁻¹ γ x B` of a small box `B` are disjoint, the majorant at the base point of each
 is at most a bounded multiple of its values there, and it is integrable.
 
-* `New.tsum_mul_measure_le_lintegral`: a sum over disjoint translates against an integral.
-* `New.Space.exists_levelBox_disjoint`: the translates of the box `New.levelBox` are disjoint.
-* `New.Space.exists_tsum_majorant_le`: the bound for the sum of `New.Space.majorant`.
+* `AutomorphicForm.tsum_mul_measure_le_lintegral`: a sum over disjoint translates against an integral.
+* `UnitaryGroups.Space.exists_levelBox_disjoint`: the translates of the box `AutomorphicForm.levelBox` are disjoint.
+* `UnitaryGroups.Space.exists_tsum_majorant_le`: the bound for the sum of `UnitaryGroups.Space.majorant`.
 
 Notions from other files:
 * `G E s = GInf E s × Gf E n` is the adelic unitary group: one copy of the real unitary group
@@ -35,13 +35,15 @@ Known result: Sum over the rational points of a majorant of a test function, bou
 the height. This is the standard estimate for the kernel of a trace formula.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open NumberField MeasureTheory Matrix Fintype Norms.L2Operator ENNReal
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 /-- If the translates `y i * B` are disjoint and `f x ≤ c * f (x * z)` for `z ∈ B`, then the sum of
 the values `f (y i)`, times the measure of `B`, is at most `c` times the integral of `f`. -/
@@ -155,7 +157,10 @@ lemma exists_le_mul_volume_levelBox {J : Subgroup (Gf E n)} (hJ : IsOpen (J : Se
           volume (levelBox E s D⁻¹ J) := by
       rw [h_box, pow_mul, ENNReal.ofReal_pow (by positivity), mul_pow, mul_assoc]
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Nonempty n] {s : n → ℤˣ}
 
 variable (V : Space E n s)
 
@@ -348,8 +353,10 @@ theorem exists_tsum_majorant_le (φ : TestFunction (Gf E n)) : ∃ C ≥ (0 : �
         simp only [cover, hd]
         ring_nf
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Nonempty n] {s : n → ℤˣ}
 
-end New
+end AutomorphicForm
 
 end

@@ -8,6 +8,11 @@ public import Representations.DiscreteSeries.YoungDiagram.General.RegularParamet
 # Interlacing weights and the last path datum
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+
 @[expose] public section
 
 open Exchange
@@ -17,6 +22,7 @@ noncomputable section
 /-! ## Branching pairing of interlacing weights of GL(n+1) and GL(n) -/
 
 namespace New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix Finset Fintype «GL» Space Seesaw Real
 open NumberField (InfinitePlace)
@@ -249,7 +255,7 @@ structure IsBranchingPairing [DecidableEq n'] [DecidableEq n]
   product of the Gram norms. -/
   norm_le : ∀ M : ℕ, boxes κ (Fintype.card n') ≤ M →
     ∀ (v' : WeylIndex n κ' → ℂ) (v : WeylIndex n' κ → ℂ),
-      ‖v' ⬝ᵥ B.map (↑) *ᵥ v‖ ≤ ((M ^ M) ^ 3 : ℕ) * √(New.weylNormSq v') * √(New.weylNormSq v)
+      ‖v' ⬝ᵥ B.map (↑) *ᵥ v‖ ≤ ((M ^ M) ^ 3 : ℕ) * √(SchurModule.weylNormSq v') * √(SchurModule.weylNormSq v)
   /-- The pairing gives the periods over the group of rank `n`. Read algebraic forms `η`, `φ` as
   functions on the adelic groups by `ofAlgForm`. The coefficient at a real point `g` is `C g`.
   Let `V` be standard (`IsStd`: all signs are `1` and its point is the
@@ -571,7 +577,7 @@ lemma integral_eq_lastPathPairing (g : GInf D.E (D.gridSigns true 0 D.m D.m)) :
     ∀ (V : Space D.E (D.LastPathIndex false D.m) (D.gridSigns false 0 D.m D.m)) [V.IsStd]
         (η : D.LastPathForm false D.m) (φ : D.LastPathForm true D.m) (u : Gf D.E Unit)
         (K : Subgroup (Gf D.E (D.LastPathIndex false D.m))) [IsLevel K],
-      ∫ x : New.G D.E (D.gridSigns false 0 D.m D.m),
+      ∫ x : UnitaryGroups.G D.E (D.gridSigns false 0 D.m D.m),
         ofAlgForm (-D.gridParam false 0 D.m D.m) (D.gridSigns false 0 D.m D.m) η x *
           ofAlgForm (-D.gridParam true 0 D.m D.m) (D.gridSigns true 0 D.m D.m) φ
             (G.reindex (D.gridDiagEquiv D.m) (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)

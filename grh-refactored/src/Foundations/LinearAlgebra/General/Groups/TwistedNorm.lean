@@ -9,9 +9,11 @@ The twisted norm multiplies the initial iterates of a map in order. The lemmas d
 its first and last factors, its naturality under monoid homomorphisms, and twisted conjugation.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 section TwistedNorm
 
@@ -71,4 +73,4 @@ lemma twistedNorm_succ' (δ : M) : twistedNorm τ (p + 1) δ = δ * τ (twistedN
 
 end TwistedNorm
 
-end New
+end MatrixAlgebra

@@ -5,9 +5,14 @@ public import NumberTheory.NumberFields.Adelic.Adeles.Modulus
 
 /-! # Pair splitting in semilocal products and finite quotients -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New.ValuationPairOps
+namespace NumberFields
+end NumberFields
+namespace MatrixAlgebra.ValuationPairOps
+open NumberFields
 
 open NumberField
 
@@ -45,4 +50,6 @@ noncomputable def residueRingOfOrder [IsCMField E] (𝔪 : Modulus E)
     | none => exact (List.find?_eq_none.1 h_find _ h_mem h_valid).elim
     | some t => simp)
 
-end New.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps
+namespace NumberFields
+end NumberFields

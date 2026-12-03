@@ -11,7 +11,7 @@ The group `R(F_∞)` is the product of the groups `R` at the infinite places. So
 the local Bessel functions, each an integral over `R`, is one integral over `R(F_∞)`.
 
 Notions from other files:
-* `GInf E ε` is `G(F_∞)`, one copy of `U(diag ε)` for each infinite place of `E`, and `New.G E ε` is
+* `GInf E ε` is `G(F_∞)`, one copy of `U(diag ε)` for each infinite place of `E`, and `UnitaryGroups.G E ε` is
   the adelic group `G(F_∞) × G(𝔸_f)` of the hermitian space `V`. The group `𝔰.G₁` is the complex
   unitary group of `ϱ` hyperbolic planes, the positive form with basis `𝔰.κ` and a negative vector.
 * `S.MatchesGradedSpace V l kw Y η fitScale fitChange`: the grading `Y` of `V` is standardly indexed, the Bessel system of the
@@ -44,9 +44,11 @@ proof.
 For the second moments of the Poincaré series, see `New.PoincareMap.SecondMoment.Moments`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open MeasureTheory Measure Matrix ComplexConjugate NumberField
 
@@ -83,7 +85,7 @@ lemma coe_unitSignEquiv {n : Type} [Fintype n] [DecidableEq n] (u : USign (1 : n
 
 namespace BesselSeriesData.MatchesGradedSpace
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open RealPlace DiscreteSeries
 
@@ -127,7 +129,7 @@ lemma isEmbedding_realCoords
 the adelic unitary group of `S` by `h.adelicEquiv`. Then its component in `G₁` at each infinite
 place `v` lies in `besselU`, the block upper unitriangular subgroup of `G₁`. -/
 lemma adelicToInf_mem_besselU
-    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : New.G E ε} (hg : g ∈ Y.unipotent)
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : UnitaryGroups.G E ε} (hg : g ∈ Y.unipotent)
     (v : InfinitePlace E) :
     S.adelicToInf (h.adelicEquiv g) v ∈ besselU :=
   -- The diagonal change of basis at `v` keeps a matrix unitriangular.
@@ -135,12 +137,12 @@ lemma adelicToInf_mem_besselU
     ((h.mem_unipotent_iff_mem_besselU.mp hg).map_mem_agreeWithOneOn _)
 
 /-- Suppose the hermitian space `V` of signs `ε` with grading `Y` fits the filling data `S` (the
-hypothesis `h`), so that `h.adelicEquiv` identifies the adelic unitary group `New.G E ε` of `V` with
+hypothesis `h`), so that `h.adelicEquiv` identifies the adelic unitary group `UnitaryGroups.G E ε` of `V` with
 that of `S`. A point `g` with trivial finite part lies in the unipotent group `Y.unipotent` if, at
 each infinite place, the component in `G₁` (`adelicToInf`) of its image under `h.adelicEquiv` lies
 in `besselU`, the block upper unitriangular subgroup of `G₁`. -/
 lemma mem_unipotent_of_snd_eq_one
-    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : New.G E ε} (h_fin : g.2 = 1)
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : UnitaryGroups.G E ε} (h_fin : g.2 = 1)
     (h_inf : ∀ v : InfinitePlace E, S.adelicToInf (h.adelicEquiv g) v ∈ besselU) :
     g ∈ Y.unipotent := by
   refine h.mem_unipotent_iff_mem_besselU.mpr (mem_besselU.2 fun a b hab ↦ Prod.ext ?_ ?_)
@@ -162,7 +164,7 @@ the definite form on `𝔰.κ`, embedded by `Y.inclX`. The component in `G₁` a
 `(s, 1) * (Y.inclX a)⁻¹` is `realCoords s v`, the component of `(s, 1)`, times the inverse of the
 component `a.1 v` of `a`, embedded in `G₁` by `embedH`. -/
 lemma adelicToInf_mul_inv_inclX (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (s : GInf E ε)
-    (a : New.G E (1 : 𝔰.κ → ℤˣ)) (v : InfinitePlace E) :
+    (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) (v : InfinitePlace E) :
     S.adelicToInf (h.adelicEquiv ((s, 1) * (Y.inclX a)⁻¹)) v =
       h.realCoords s v * (embedH (unitSignEquiv 𝔰.κ (a.1 v)))⁻¹ := by
   rw [map_mul, map_mul, map_inv, map_inv, h.adelicToInf_inclX]
@@ -294,7 +296,7 @@ product of the two level primes and `ϖ = S.deltaE` is the chosen generator of t
 On `R(𝔸)` this is a character that is trivial on `H(𝔸)`; it extends `ψ_U` when the constant
 `c = Y.genericConst` of `ψ_U` satisfies `ȷ * c = -(M ϖ)⁻¹`, where `ȷ = WeilData.j` is the purely
 imaginary element of `E` fixed by the Weil data. -/
-def besselChar (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (r : New.G E ε) : ℂ :=
+def besselChar (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (r : UnitaryGroups.G E ε) : ℂ :=
   stdAddChar E (toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum (h.adelicEquiv r))
 
 /-- Suppose `V` fits `S`. Let `s` be a point of `GInf E ε = ∏_v U(diag ε)`, so that `(s, 1)` is the

@@ -5,38 +5,38 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsA
 /-!
 # Principal levels and levels defined by reductions in the finite adelic unitary group
 
-Let G_f = `New.Gf` be the finite adelic unitary group of the CM field E. Let Ô = `New.Ô` be the
-integral finite adeles of E. Let K₀ = `New.stdLevel` be the elements of G_f lying in GL_n(Ô). This
+Let G_f = `UnitaryGroups.Gf` be the finite adelic unitary group of the CM field E. Let Ô = `NumberFields.Ô` be the
+integral finite adeles of E. Let K₀ = `UnitaryGroups.stdLevel` be the elements of G_f lying in GL_n(Ô). This
 file studies open subgroups (levels) of K₀ of two kinds. The first is the principal level of a
 nonzero integer a of E. It consists of the g in K₀ with all entries of g - 1 in aÔ. The second is
-the level `New.levelOf w H` of the elements whose reductions at a family of places w_i lie in a
+the level `UnitaryGroups.levelOf w H` of the elements whose reductions at a family of places w_i lie in a
 subgroup H. If the places are finitely many, distinct, and none is conjugate to any w_j, then
 reduction is onto the product. For a character χ of H, the vectors on which this level acts through
 reduction and χ carry an action of the groups that normalise H and fix χ.
 
 ## Main definitions and results
 
-* `New.exists_congruenceGL_subset`: every neighbourhood of `1` in `GL n` of the finite adeles
-  contains a principal congruence subgroup of integer level. Here `New.Ô` is the ring of integral
-  finite adeles, and `New.congruenceGL I id` is the group of matrices in `GL n` of it that are `1`
+* `UnitaryGroups.exists_congruenceGL_subset`: every neighbourhood of `1` in `GL n` of the finite adeles
+  contains a principal congruence subgroup of integer level. Here `NumberFields.Ô` is the ring of integral
+  finite adeles, and `MatrixAlgebra.congruenceGL I id` is the group of matrices in `GL n` of it that are `1`
   modulo `I`.
-* `New.principalLevel`, `New.isOpen_principalLevel`: the principal level of an integer a, open for
+* `UnitaryGroups.principalLevel`, `UnitaryGroups.isOpen_principalLevel`: the principal level of an integer a, open for
   a ≠ 0.
-* `New.levelOf`: the k in K₀ whose reductions at a family of places w_i lie in a subgroup H of ∏
-  GL_n(k_{w_i}); it is open for a finite family (`New.isOpen_levelOf`).
-* `New.exists_reduceFamily_eq`, `New.relIndex_levelOf`: if the w_i are finitely many, distinct, and
+* `UnitaryGroups.levelOf`: the k in K₀ whose reductions at a family of places w_i lie in a subgroup H of ∏
+  GL_n(k_{w_i}); it is open for a finite family (`UnitaryGroups.isOpen_levelOf`).
+* `UnitaryGroups.exists_reduceFamily_eq`, `UnitaryGroups.relIndex_levelOf`: if the w_i are finitely many, distinct, and
   none is conjugate to a w_j, reduction is onto the product and the level has index [∏ GL_n : H].
-* `New.relIndex_principalLevel_le`: the index of the principal level of `a ≠ 0` is at most
+* `UnitaryGroups.relIndex_principalLevel_le`: the index of the principal level of `a ≠ 0` is at most
   `N(a) ^ (n ^ 2)`, where `N(a)` is the norm of `a`.
-* `New.levelRep`: a group that normalises `H` and fixes `χ` acts on the vectors on which the level
-  `New.levelOf w H` acts through reduction and `χ`.
+* `UnitaryGroups.levelRep`: a group that normalises `H` and fixes `χ` acts on the vectors on which the level
+  `UnitaryGroups.levelOf w H` acts through reduction and `χ`.
 
 Notions from other files:
-* `New.Gf.atPlace`, `New.stdLevel.reduceAt`: The component at w of an element of G_f, and the
+* `UnitaryGroups.Gf.atPlace`, `UnitaryGroups.stdLevel.reduceAt`: The component at w of an element of G_f, and the
   reduction modulo w of an element of K₀. Elements of `trivialOn n P` have component 1 at each place
   in P.
-* `New.ResField`: The residue field of the completion E_w of E at the finite place w.
-* `New.levelSpace`: The vectors v with π(k)v = χ(k)v for all k in the level.
+* `NumberFields.ResField`: The residue field of the completion E_w of E at the finite place w.
+* `NumberFields.levelSpace`: The vectors v with π(k)v = χ(k)v for all k in the level.
 
 ## Relation to the literature
 
@@ -46,11 +46,16 @@ the unitary group of the identity form. Source: V. Platonov, A. Rapinchuk, Algeb
 number theory, ch. 3 and 5; B. H. Gross, Algebraic modular forms, Israel J. Math. 113 (1999) 61-93.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace UnitaryGroups.Variety
+end UnitaryGroups.Variety
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix IsLocalRing Module Valued DoubleCoset Set Finset WithZero Projectivization
 
@@ -61,14 +66,14 @@ O_w. -/
 def localCongruence (m : ℕ) : Subgroup (GL n (LocField w)) :=
   congruenceGL (v.leSubmodule (exp (-m.succ))) id
 
-end New
+end UnitaryGroups
 
 /-! ## Principal congruence subgroups in adelic GL_n -/
 
 /-- Every neighbourhood of `1` in `GL n` of the finite adeles of `E` contains a principal congruence
-subgroup. This is the group `New.congruenceGL` of level `M` times the integral finite adeles
-`New.Ô E`, for some nonzero natural number `M`. -/
-lemma New.exists_congruenceGL_subset {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n]
+subgroup. This is the group `MatrixAlgebra.congruenceGL` of level `M` times the integral finite adeles
+`NumberFields.Ô E`, for some nonzero natural number `M`. -/
+lemma UnitaryGroups.exists_congruenceGL_subset {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n]
     [DecidableEq n] {s : Set (GL n (𝔸f E))} (hs : s ∈ nhds 1) :
     ∃ M : ℕ, M ≠ 0 ∧
       ∀ g : GL n (𝔸f E), g ∈ congruenceGL (Ô E ∙ (M : 𝔸f E)) (id : n → n) → g ∈ s := by
@@ -85,12 +90,12 @@ lemma New.exists_congruenceGL_subset {E : Type*} [Field E] [NumberField E] {n : 
     simpa [Subring.smul_def, mul_comm] using hMU a a.2
   exact (h_freq.and_eventually (eventually_congruenceGL_subset Filter.map_comap_le hs)).exists
 
-namespace New
+namespace UnitaryGroups
 
 /-!
 ## Reduction at places, principal levels and levels defined by reductions
 
-`star w` is the complex conjugate place; `New.ofSplitPlace` puts a matrix of GL_n(E_w) into G_f at a
+`star w` is the complex conjugate place; `UnitaryGroups.ofSplitPlace` puts a matrix of GL_n(E_w) into G_f at a
 place w ≠ `star w`, with component 1 away from w and `star w`.
 -/
 
@@ -157,9 +162,9 @@ lemma stdLevel.map_eq_one {g : stdLevel E n} :
 
 /-! ### Principal levels -/
 
-/-- The principal level K(a) for an integer a of E is the subgroup of g in K₀ = `New.stdLevel` such
+/-- The principal level K(a) for an integer a of E is the subgroup of g in K₀ = `UnitaryGroups.stdLevel` such
 that every entry of g - 1 is a·y for some y in Ô. It is the principal congruence subgroup
-`New.congruenceGL` of level aÔ intersected with G_f, here the unitary group `U 1` of the identity
+`MatrixAlgebra.congruenceGL` of level aÔ intersected with G_f, here the unitary group `U 1` of the identity
 form, a subgroup of GL_n of the finite adeles; `Subgroup.copy` only restates the carrier so that
 membership unfolds to the displayed condition. -/
 def principalLevel : Subgroup (Gf E n) :=
@@ -185,6 +190,7 @@ lemma map_eq_one_of_mem_principalLevel {k : Gf E n} (hk : k ∈ principalLevel n
   obtain ⟨y, hy, h_entry⟩ := (mem_principalLevel.1 hk).2 i j
   exact ⟨⟨y, hy⟩, Subtype.ext h_entry⟩
 
+open NumberFields.Variety in
 omit [IsCMField E] in
 /-- For a nonzero integer a, the congruence subgroup of GL_n of the finite adeles of level aÔ is
 open. -/
@@ -213,7 +219,7 @@ lemma principalLevel_le_of_dvd (hab : a ∣ b) : principalLevel n b ≤ principa
   obtain ⟨y, hy, h_entry⟩ := h_cong i j
   exact ⟨c * y, mul_mem (algebraMap_mem_Ô.2 c.2) hy, by simp [h_entry, mul_assoc]⟩
 
-/-- Every neighbourhood of 1 in G_f contains the principal level `New.principalLevel` of some
+/-- Every neighbourhood of 1 in G_f contains the principal level `UnitaryGroups.principalLevel` of some
 nonzero natural number M. -/
 lemma exists_principalLevel_subset {s : Set (Gf E n)} (hs : s ∈ nhds 1) :
     ∃ M : ℕ, M ≠ 0 ∧ (principalLevel n (M : 𝓞 E) : Set (Gf E n)) ⊆ s := by
@@ -285,7 +291,7 @@ lemma mem_levelOf {g : Gf E n} :
     g ∈ levelOf w H ↔ ∃ h : g ∈ stdLevel E n, reduceFamily w ⟨g, h⟩ ∈ H := by
   simp [levelOf]
 
-/-- The homomorphism from the level `New.levelOf` w H to H given by reduction modulo the places
+/-- The homomorphism from the level `UnitaryGroups.levelOf` w H to H given by reduction modulo the places
 w_i. -/
 def levelOf.reduction (w : ι → FinPlace E) (H : Subgroup (∀ i : ι, GL n (ResField (w i)))) :
     levelOf w H →* H :=
@@ -330,7 +336,7 @@ lemma relIndex_ne_zero_of_isLevel (K : Subgroup (Gf E n)) [IsLevel K] :
 
 /-- For distinct places `w i`, none conjugate to a `w j` (`IsConjApart w`, whose field `star_ne`
 says that `w i` is split), a matrix `k` in `localIntGL n (w i)` = GL_n(O_{w i}) put at the split
-place `w i` by `New.ofSplitPlace` reduces to `reduceGL k`, the reduction of `k` modulo `w i`, at
+place `w i` by `UnitaryGroups.ofSplitPlace` reduces to `reduceGL k`, the reduction of `k` modulo `w i`, at
 `w i` and to `1` at the other places of the family. -/
 lemma reduceFamily_ofSplitPlace [Finite ι] [IsConjApart w] [DecidableEq ι] (i : ι)
     (k : localIntGL n (w i)) :
@@ -411,7 +417,7 @@ lemma exists_reduceFamily_eq [Finite ι] [IsConjApart w] (s : ∀ i : ι, GL n (
   exact ⟨g, hg_supp, hg⟩
 
 /-- For finitely many distinct places w_i, none conjugate to a w_j, the index of the level
-`New.levelOf` w H in K₀ is the index of H in ∏ GL_n(k_{w_i}). -/
+`UnitaryGroups.levelOf` w H in K₀ is the index of H in ∏ GL_n(k_{w_i}). -/
 lemma relIndex_levelOf [Finite ι] [h : IsConjApart w] :
     (levelOf w H).relIndex (stdLevel E n) = H.index := by
   -- The level is the preimage of `H` under the surjection `reduceFamily w`.
@@ -424,9 +430,9 @@ end LevelsAtPlaces
 /-!
 ## Index bounds for principal levels and auxiliary facts on Ô and integers
 
-* `New.relIndex_principalLevel_le`: the principal level of `a ≠ 0` has index at most
+* `UnitaryGroups.relIndex_principalLevel_le`: the principal level of `a ≠ 0` has index at most
   `N(a) ^ (n ^ 2)` in K₀.
-* `New.bijective_quot_Ô`, `New.card_Ô_quot_span`: `𝓞 / J ≃ Ô / I` when the ideal `I` of `Ô`
+* `UnitaryGroups.bijective_quot_Ô`, `UnitaryGroups.card_Ô_quot_span`: `𝓞 / J ≃ Ô / I` when the ideal `I` of `Ô`
   contracts to `J` and `J` contains a nonzero integer. For `a ≠ 0`, `Ô / a Ô` has `N(a)` elements.
 * Further lemmas on characters of nonarchimedean groups, on divisibility by an integer in `Ô` and
   on products of distinct places.
@@ -529,7 +535,7 @@ lemma principalLevel_subgroupOf_stdLevel_eq_ker [IsCMField E] :
   simp [mem_subgroupOf, eq_zero_iff_dvd, -map_sub, principalLevel, Subgroup.copy, map_eq_one,
     Matrix.one_apply, dvd_def, Subtype.ext_iff, IsScalarTower.algebraMap_apply (𝓞 E) E (𝔸f E)]
 
-/-- For a nonzero integer a of E, the index of the principal level K(a) in K₀ = `New.stdLevel` is at
+/-- For a nonzero integer a of E, the index of the principal level K(a) in K₀ = `UnitaryGroups.stdLevel` is at
 most N(a)^(n²). Here N(a) is the absolute norm of (a) and n in the exponent is the size of the index
 type. -/
 lemma relIndex_principalLevel_le (ha_ne : a ≠ 0) [IsCMField E] :
@@ -546,9 +552,9 @@ end CongruenceLevel
 /-!
 ## Action on vectors of a level through lifts
 
-* `New.liftResidue`: a chosen lift of an element of the product, supported at the `w i` and their
+* `UnitaryGroups.liftResidue`: a chosen lift of an element of the product, supported at the `w i` and their
   conjugates.
-* `New.apply_liftResidue_eq`: on vectors of level `levelOf w H` and character `χ` composed with
+* `UnitaryGroups.apply_liftResidue_eq`: on vectors of level `levelOf w H` and character `χ` composed with
   reduction, all lifts act alike.
 -/
 
@@ -558,8 +564,8 @@ variable {n ι A W E : Type*} [Fintype n] [DecidableEq n] [Field E] [NumberField
   [NumberField.IsCMField E] {w : ι → FinPlace E} [CommRing A] [AddCommGroup W] [Module A W]
   {π : Representation A (Gf E n) W} {H : Subgroup (∀ i : ι, GL n (ResField (w i)))} {χ : H →* A}
 
-/-- An element `k` of `New.stdLevel E n` with reduction `x ∈ H` acts on vectors of level
-`New.levelOf w H` and character `χ` by the scalar `χ x`. -/
+/-- An element `k` of `UnitaryGroups.stdLevel E n` with reduction `x ∈ H` acts on vectors of level
+`UnitaryGroups.levelOf w H` and character `χ` by the scalar `χ x`. -/
 lemma levelSpace_levelOf_apply {v : W}
     (hv : v ∈ levelSpace π (levelOf w H) (χ.comp (levelOf.reduction w H))) (k : stdLevel E n)
     (x : H) (hk : stdLevel.reduceFamily w k = x.val) :
@@ -582,8 +588,8 @@ lemma liftResidue_mem_supportedOn : (liftResidue s).val ∈ Gf.supportedOn n (Se
 lemma reduceFamily_liftResidue : stdLevel.reduceFamily w (liftResidue s) = s :=
   (exists_reduceFamily_eq s).choose_spec.2
 
-/-- On a vector `v` of level `New.levelOf w H` and character `χ`, the chosen lift of `s` acts as any
-`k` in `New.stdLevel E n` with reduction `s` does. -/
+/-- On a vector `v` of level `UnitaryGroups.levelOf w H` and character `χ`, the chosen lift of `s` acts as any
+`k` in `UnitaryGroups.stdLevel E n` with reduction `s` does. -/
 lemma apply_liftResidue_eq (v : levelSpace π (levelOf w H) (χ.comp (levelOf.reduction w H)))
     (k : stdLevel E n) {s : ∀ i : ι, GL n (ResField (w i))} (hk : stdLevel.reduceFamily w k = s) :
     π (liftResidue s).val v = π k v := by
@@ -593,7 +599,7 @@ lemma apply_liftResidue_eq (v : levelSpace π (levelOf w H) (χ.comp (levelOf.re
   simpa using congr_arg (π k.val) h_fix
 
 /-- If s normalises H and fixes χ, then π of the chosen lift of s maps vectors of level
-`New.levelOf` w H and character χ to vectors of the same kind. -/
+`UnitaryGroups.levelOf` w H and character χ to vectors of the same kind. -/
 lemma map_liftResidue_mem_levelSpace {s : ∀ i : ι, GL n (ResField (w i))}
     (h_norm : ∀ x : H, ∃ hx : s⁻¹ * x * s ∈ H, χ ⟨s⁻¹ * x * s, hx⟩ = χ x) {v : W}
     (hv : v ∈ levelSpace π (levelOf w H) (χ.comp (levelOf.reduction w H))) :
@@ -616,8 +622,8 @@ lemma map_liftResidue_mem_levelSpace {s : ∀ i : ι, GL n (ResField (w i))}
 
 variable (π χ) in
 /-- For finitely many distinct places w_i, none conjugate to a w_j, and φ : S → ∏ GL_n(k_{w_i})
-normalising H and fixing χ, the representation s ↦ π(`New.liftResidue` φ(s)) of S on vectors of
-level `New.levelOf` w H and character χ. -/
+normalising H and fixing χ, the representation s ↦ π(`UnitaryGroups.liftResidue` φ(s)) of S on vectors of
+level `UnitaryGroups.levelOf` w H and character χ. -/
 noncomputable def levelRep {S : Type*} [Group S] (φ : S →* (i : ι) → GL n (ResField (w i)))
     (h : ∀ (s : S) (x : H), ∃ hx : (φ s)⁻¹ * x * φ s ∈ H, χ ⟨(φ s)⁻¹ * x * φ s, hx⟩ = χ x) :
     Representation A S (levelSpace π (levelOf w H) (χ.comp (levelOf.reduction w H))) where
@@ -635,6 +641,6 @@ noncomputable def levelRep {S : Type*} [Group S] (φ : S →* (i : ι) → GL n 
 
 end FiniteGroupAction
 
-end New
+end UnitaryGroups
 
 end

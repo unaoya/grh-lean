@@ -22,7 +22,7 @@ Here `O` is a descent pair with the space `W = O.W` of rank `r`. `N` indexes `V�
 `V°`, `z : r ↪ m` marks `r` basis vectors of `V°`, and `a` indexes the rows of a matrix `s` modulo
 `ϖ²`, the linear forms on `V″` on which a finer congruence is imposed. The idele `ϖ = O.genIdele`
 generates the product of the chosen places `O.chosenPlace i`, and `Q` is the product of the places
-`O.twistPlace i`. We write `(1; 0)` for an inclusion matrix `New.inclMatrix` with `r` columns.
+`O.twistPlace i`. We write `(1; 0)` for an inclusion matrix `MatrixAlgebra.inclMatrix` with `r` columns.
 The datum of the theta lift from `W` to `V` asks for `x ≡ (1; 0)` modulo `ϖ`. A product datum asks
 for conditions modulo `ϖ²` on the two blocks of `x`. The lattice that connects them is spanned by
 the columns of the matrix that is `(1; 0)` on both summands, by `L″_s = {u | s u ≡ 0 modulo ϖ}` in
@@ -36,23 +36,32 @@ handled through the integral matrix `ϖ γ⁻¹`.
 * `New.Rows.DividedSplitting.congruenceGroup`: the invertible `r × r` matrices modulo `ϖ²` that are
   `1` modulo `ϖ`.
 * `New.Rows.DividedSplitting.productForm`: the form supported on the class of `(h, h°) γ` with the
-  product of two vectors as its value. The product of vectors is `New.Rows.cartanProduct`.
+  product of two vectors as its value. The product of vectors is `AutomorphicForm.Rows.cartanProduct`.
 * The datum. `New.Rows.DividedSplitting.exists_isGlued`: for every `s` there is a lattice glued for
   `s`. `New.Rows.DividedSplitting.IsGlued.indicator_eq_sum`: the datum of the lift at `γ⁻¹ x` is the
   sum of the translates of the product datum under the congruence group.
 
 Notions from other files:
-* `New.DescentPair`: A descent pair: chosen places and twist places, a space W of rank r with
+* `ThetaLift.DescentPair`: A descent pair: chosen places and twist places, a space W of rank r with
   numbered basis vectors, an embedding of indices into n > r, two diagrams given by their numbers of
   columns of each height, and a character μ whose tame part, a character `O.tamePart w` of the
   residue field at each place w, is trivial off these places.
-* `New.LevelPlaces.levelModulus`: `levelModulus c` is the modulus ϖ^c·Q, and `levelModulus c false`
+* `AutomorphicForm.LevelPlaces.levelModulus`: `levelModulus c` is the modulus ϖ^c·Q, and `levelModulus c false`
   is ϖ^c.
-* `New.inclMatrix`: For a map u: m → n of index sets, the n×m matrix whose j-th column is the
+* `MatrixAlgebra.inclMatrix`: For a map u: m → n of index sets, the n×m matrix whose j-th column is the
   standard basis vector e_{u(j)}.
-* `New.Rows.liftMod`: A chosen lift of an invertible matrix modulo an ideal to an integral point of
+* `Weil.Rows.liftMod`: A chosen lift of an invertible matrix modulo an ideal to an integral point of
   G_f that is 1 outside the places dividing the ideal and their conjugates.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace AutomorphicForm.LevelPlaces
+end AutomorphicForm.LevelPlaces
+namespace ThetaLift.DescentPair
+end ThetaLift.DescentPair
+namespace New.Rows
+end New.Rows
 
 @[expose] public section
 
@@ -61,6 +70,7 @@ open Exchange
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-!
 ## Residue rings modulo ϖ² and ϖ²Q and the divided splitting
@@ -78,8 +88,9 @@ section
 variable {E r n N m a : Type} [Field E] [NumberField E] [IsCMField E] [Fintype r] [DecidableEq r]
   [Fintype n] [DecidableEq n] [Fintype N] [Fintype m] {S : LevelPlaces E}
 
+open AutomorphicForm.LevelPlaces in
 /-- The modulus `ϖ²`, the square of the product of the chosen places of `S`. -/
-abbrev _root_.New.LevelPlaces.chosenModulusSq (S : LevelPlaces E) : Modulus E :=
+abbrev _root_.AutomorphicForm.LevelPlaces.chosenModulusSq (S : LevelPlaces E) : Modulus E :=
   S.levelModulus 2 false
 
 /-- The ideal `ϖ² Q` is contained in `ϖ²`, where `ϖ` generates the product of the chosen places
@@ -125,7 +136,7 @@ lemma atPlace_twistPlace_eq_one [DecidableEq n]
 
 /-- A splitting `N ⊕ m ≃ n` of the indices of `V = V″ ⊕ V°` with embeddings of `r` and of `a` in
 `N`, with `O.incl` landing in `N` through the embedding of `r`. The diagram `O.colsPlus` for `V″`
-and the diagram `O.colsMinus` for `V°` satisfy `New.Rows.HasColumnsBelow`: each column of height
+and the diagram `O.colsMinus` for `V°` satisfy `AutomorphicForm.Rows.HasColumnsBelow`: each column of height
 below the rank of `V` has height below the rank of the summand. -/
 structure DividedSplitting (z : r ↪ m) extends ε : N ⊕ m ≃ n where
   /-- The `r` indices of `V″` that form the top block of a datum. -/
@@ -139,12 +150,14 @@ structure DividedSplitting (z : r ↪ m) extends ε : N ⊕ m ≃ n where
   none with `#m ≤ h < #n`. -/
   hasColumnsBelow : HasColumnsBelow n N O.colsPlus ∧ HasColumnsBelow n m O.colsMinus
 
+open ThetaLift.DescentPair in
 /-- The integral idele `ϖ` that generates the product of the chosen places of `O`. It equals `1` at
 all other places. -/
-def _root_.New.DescentPair.genIdele : (𝔸f E)ˣ := (O.levelModulus 1 false).generator
+def _root_.ThetaLift.DescentPair.genIdele : (𝔸f E)ˣ := (O.levelModulus 1 false).generator
 
+open ThetaLift.DescentPair in
 /-- The idele `ϖ = O.genIdele` as an element of the ring `Ô E` of integral finite adeles. -/
-abbrev _root_.New.DescentPair.genIntAdele : Ô E :=
+abbrev _root_.ThetaLift.DescentPair.genIntAdele : Ô E :=
   ⟨O.genIdele, (generator_spec (O.levelModulus 1 false)).1⟩
 
 variable {N m a O} {z : r ↪ m}
@@ -230,8 +243,8 @@ end DividedSplitting
 /-!
 ## The conjugate kernel vector and the kernel summed over classes
 
-The theta kernels (`New.modKernelStdSpace`) of the space `O.W` of a descent pair `O`
-(`New.DescentPair`) with the standard definite space `I_m` on the indices `m` are packaged in two
+The theta kernels (`Weil.modKernelStdSpace`) of the space `O.W` of a descent pair `O`
+(`ThetaLift.DescentPair`) with the standard definite space `I_m` on the indices `m` are packaged in two
 ways.
 
 * `New.Rows.kernelVector`: the vector of conjugate kernels for a basis of polynomials in the columns
@@ -239,7 +252,7 @@ ways.
 * `New.Rows.kernelClassSum`: the kernel with the polynomial of a vector `y h` in the columns of sign
   `1`, summed over the classes `h` of level `New.Rows.rowFixingLevel`. It is used for `V″`.
 
-`New.fockLetters` and `New.letterPoly` substitute for each variable the sum of the variables at the
+`AutomorphicForm.fockLetters` and `AutomorphicForm.letterPoly` substitute for each variable the sum of the variables at the
 basis vectors of `O.W` of a given sign and number.
 -/
 

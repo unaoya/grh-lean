@@ -8,9 +8,9 @@ public import AutomorphicTheory.ThetaFunction.CM.Integrality.IsogenyIntegrality
 
 For `α ∈ 𝒪_K` let `o(α)` be the order in `y` of `y(α z) ∈ 𝒪[[y]]` modulo the maximal ideal of `𝒪`.
 
-* `New.CMLattice.insepDegree_le`: `o(α) ≤ α ᾱ` for `α ≠ 0`, since `x(α z)` is, up to a unit, an
+* `ThetaFunction.CMLattice.insepDegree_le`: `o(α) ≤ α ᾱ` for `α ≠ 0`, since `x(α z)` is, up to a unit, an
   integral polynomial in `x` with a unit coefficient in a degree at most `α ᾱ`.
-* `New.CMLattice.insepDegree_piPrime_le`: `o(π_p) ≤ q_p` for every prime `p`.
+* `ThetaFunction.CMLattice.insepDegree_piPrime_le`: `o(π_p) ≤ q_p` for every prime `p`.
 
 ## Notation
 
@@ -33,11 +33,13 @@ varieties, arXiv 1311.5454, Theorem 1.1; Bluher, Formal groups, elliptic curves,
 of Couveignes, ANTS-III, LNCS 1423 (1998), 3.2 and 6.1 (numbering of arXiv math/9708215).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open PowerSeries IsLocalRing ComplexConjugate
 
-namespace New
+namespace ThetaFunction
 
 /-- Over a field, the order of `f(g)` is the product of the orders of `f` and `g`, for a power
 series `g` without constant term. -/
@@ -390,4 +392,4 @@ lemma insepDegree_piPrime_le : C.insepDegree (p := p) (piPrime d p) ≤ primeNor
 
 end CMLattice
 
-end New
+end ThetaFunction

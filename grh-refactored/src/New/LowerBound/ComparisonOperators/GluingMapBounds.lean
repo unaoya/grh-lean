@@ -9,11 +9,14 @@ public import New.LowerBound.ComparisonOperators.GluingMap
 The integral and archimedean bounds for the gluing map and its product forms.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
 

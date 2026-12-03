@@ -9,29 +9,29 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.LocalIdeleComponents
 # Finite ideles, principal ideles and the class group; finite index of open subgroups
 
 The finite ideles of a number field `K` are the units `(𝔸f K)ˣ` of the finite adeles. They embed in
-the units of the adeles `New.𝔸 K`, the pairs of a map `NumberField.InfinitePlace K → ℂ` and a finite
-adele, with component `1` at the infinite places. `New.FinPlace K` is the set of finite places, and
-`New.LocField v` is the completion at `v`. The file proves basic properties of principal, local and S-unit ideles. It then relates the finite ideles to fractional ideals and the class
+the units of the adeles `NumberFields.𝔸 K`, the pairs of a map `NumberField.InfinitePlace K → ℂ` and a finite
+adele, with component `1` at the infinite places. `NumberFields.FinPlace K` is the set of finite places, and
+`NumberFields.LocField v` is the completion at `v`. The file proves basic properties of principal, local and S-unit ideles. It then relates the finite ideles to fractional ideals and the class
 group, and deduces that every open subgroup containing the totally positive elements of `Kˣ` has
 finite index.
 
 ## Main definitions and results
 
-* `New.principalIdele`, `New.locIdele`, `New.ideleAt`: the principal idele of an element of `Kˣ`,
+* `NumberFields.principalIdele`, `NumberFields.locIdele`, `NumberFields.ideleAt`: the principal idele of an element of `Kˣ`,
   the idele with one given component and `1` elsewhere, and the component at a place.
-* `New.idelesUnitOff`: the ideles that are units outside `S`; open (`New.isOpen_idelesUnitOff`), and
-  compact for `S = ∅` (`New.isCompact_idelesUnitOff_empty`).
-* `New.ideleDivisor`: the divisor map, with kernel the ideles that are units everywhere.
-* `New.ideleClassGroup`: the map to the class group whose kernel is `Kˣ` times these
+* `NumberFields.idelesUnitOff`: the ideles that are units outside `S`; open (`NumberFields.isOpen_idelesUnitOff`), and
+  compact for `S = ∅` (`NumberFields.isCompact_idelesUnitOff_empty`).
+* `NumberFields.ideleDivisor`: the divisor map, with kernel the ideles that are units everywhere.
+* `NumberFields.ideleClassGroup`: the map to the class group whose kernel is `Kˣ` times these
   units.
-* `New.exists_sup_idelesUnitOff_eq_top`: for a suitable finite `S`, every idele is a principal idele
+* `NumberFields.exists_sup_idelesUnitOff_eq_top`: for a suitable finite `S`, every idele is a principal idele
   times a unit outside `S`.
-* `New.finiteIndex_idele_subgroup_of_isOpen`: an open subgroup that contains the totally positive
+* `NumberFields.finiteIndex_idele_subgroup_of_isOpen`: an open subgroup that contains the totally positive
   elements of `Kˣ` has finite index.
 
 Notions from other files:
-* `New.Ô K`: the integral finite adeles, whose component at every place lies in its ring of
-  integers; `New.uniformizer w` is a chosen uniformiser of the completion at `w`.
+* `NumberFields.Ô K`: the integral finite adeles, whose component at every place lies in its ring of
+  integers; `NumberFields.uniformizer w` is a chosen uniformiser of the completion at `w`.
 * `S.unit K` (Mathlib): the `S`-units, the `x` in `Kˣ` of valuation `1` at every finite place
   outside `S`.
 
@@ -40,11 +40,13 @@ Notions from other files:
 Known; see `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
   (E : Type) [Field E] [NumberField E]
@@ -55,7 +57,7 @@ def placesDividing (N : ℕ) : Set (FinPlace E) := {v : FinPlace E | ↑N ∈ v.
 /-- Only finitely many places of `E` divide the prime `ℓ`. -/
 instance : Fintype (placesDividing E ℓ) := (finite_natCast_mem ℓ).fintype
 
-end New
+end NumberFields
 
 end
 
@@ -64,16 +66,16 @@ noncomputable section
 /-!
 ## Finite ideles: principal and local ideles, S-unit ideles, positivity
 
-`New.mem_of_locIdele_mem` and `New.eventually_unramified` rest on
-`New.exists_finset_cover_mulSupport_ideleAt`, which comes from the compactness of
-`New.idelesUnitOff ∅`.
+`NumberFields.mem_of_locIdele_mem` and `NumberFields.eventually_unramified` rest on
+`NumberFields.exists_finset_cover_mulSupport_ideleAt`, which comes from the compactness of
+`NumberFields.idelesUnitOff ∅`.
 -/
 
 section Ideles
 
 open IsDedekindDomain Set Units FiniteAdeleRing
 
-namespace New
+namespace NumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -191,7 +193,7 @@ lemma eventually_unramified {C : Type*} [CommGroup C] (ψ : (𝔸f K)ˣ →* C) 
 
 /-! ### Totally positive elements -/
 
-end New
+end NumberFields
 
 end Ideles
 
@@ -207,7 +209,7 @@ section IdeleClasses
 open NumberField IsDedekindDomain FractionalIdeal WithZero Subgroup ClassGroup HeightOneSpectrum
   Function Units FiniteAdeleRing Valued
 
-namespace New
+namespace NumberFields
 
 variable {K : Type*} [Field K] [NumberField K] {R S : Set (FinPlace K)}
 
@@ -239,7 +241,7 @@ private lemma count_idelePrimeProduct (a : (𝔸f K)ˣ) (w : FinPlace K) :
 private lemma idelePrimeProduct_eq_iff (a : (𝔸f K)ˣ)
     (I : (FractionalIdeal (nonZeroDivisors (𝓞 K)) K)ˣ) :
     idelePrimeProduct a = I ↔ ∀ w : FinPlace K, (v (a.val w))⁻¹ = exp (count K w I.val) := by
-  simp [New.fractionalIdeal_count_ext_iff, count_idelePrimeProduct, isUnit_iff.mp, ← exp_inj (M := ℤ)]
+  simp [NumberFields.fractionalIdeal_count_ext_iff, count_idelePrimeProduct, isUnit_iff.mp, ← exp_inj (M := ℤ)]
 
 /-- The product of prime powers is multiplicative in the idele. -/
 lemma idelePrimeProduct_mul (a b : (𝔸f K)ˣ) :
@@ -435,7 +437,7 @@ instance : NonarchimedeanGroup (𝔸f K)ˣ :=
   .nonarchimedean_of_emb (idelesUnitOff ∅).subtype
     (isOpen_idelesUnitOff ∅).isOpenEmbedding_subtypeVal
 
-end New
+end NumberFields
 
 end IdeleClasses
 

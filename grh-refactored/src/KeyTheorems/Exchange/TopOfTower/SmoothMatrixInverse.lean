@@ -11,9 +11,10 @@ Source: undetermined. A general fact on smooth cutoff of complex matrix inversio
 recorded here.
 -/
 
+open Analysis FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-open New
 
 namespace Exchange
 

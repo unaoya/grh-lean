@@ -5,7 +5,7 @@ public import AutomorphicTheory.Weil.Fock.Basic
 /-!
 # Moments on Fock space, approximation by polynomial vectors, bounds for functionals
 
-The Fock space `New.Fock.fockSpace` consists of functions on ℂ^ι reproduced by the Gaussian. This
+The Fock space `Weil.Fock.fockSpace` consists of functions on ℂ^ι reproduced by the Gaussian. This
 file defines weighted L¹ norms ∫ (1 + ‖y‖)^N |v y| dy on it, with values in [0, ∞], and proves
 growth estimates that justify integrals and limits at the real places. Vectors whose moments are all
 finite are approximated in all these norms by polynomial vectors. A functional controlled by its
@@ -13,30 +13,30 @@ differences under short Heisenberg translations is then bounded by moments.
 
 ## Main definitions and results
 
-* `New.Fock.fockMoment`: the weighted L¹ norm ∫ (1 + ‖y‖)^N |v y| dy, with values in [0, ∞];
-  `New.Exchange.IsSchwartzVector`: all these norms are finite (a Schwartz vector).
-* `New.Fock.fockMoment_realHeisenbergOp_le`, `New.Fock.fockMoment_realWeil_le`,
-  `New.Fock.fockMoment_integral_le`: bounds under the Heisenberg translations
-  `New.Fock.realHeisenbergOp`, the Weil representation `New.Fock.realWeil`, and integrals of
+* `Weil.Fock.fockMoment`: the weighted L¹ norm ∫ (1 + ‖y‖)^N |v y| dy, with values in [0, ∞];
+  `Weil.Exchange.IsSchwartzVector`: all these norms are finite (a Schwartz vector).
+* `Weil.Fock.fockMoment_realHeisenbergOp_le`, `Weil.Fock.fockMoment_realWeil_le`,
+  `Weil.Fock.fockMoment_integral_le`: bounds under the Heisenberg translations
+  `Weil.Fock.realHeisenbergOp`, the Weil representation `Weil.Fock.realWeil`, and integrals of
   vectors.
-* `New.Fock.fockMoment_polyVector_ne_top`, `New.Fock.tendsto_fockMomentPolynomial`: the vectors
-  polynomial times Gaussian (`New.Fock.polyVector`) have finite norms, and approximate in all norms
+* `Weil.Fock.fockMoment_polyVector_ne_top`, `Weil.Fock.tendsto_fockMomentPolynomial`: the vectors
+  polynomial times Gaussian (`Weil.Fock.polyVector`) have finite norms, and approximate in all norms
   at once every vector whose norms are finite.
-* `New.Fock.heisenbergPolynomialBound_spec`: for a functional ℓ controlled by its
+* `Weil.Fock.heisenbergPolynomialBound_spec`: for a functional ℓ controlled by its
   differences under translations of size at most t ≤ 1, the value at the translate by z of a
   polynomial vector is at most C ‖ℓ‖ tᴺ (1 + ‖z‖)ᴺ.
-* `New.Fock.heisenbergMomentBound_spec`: the bound ‖ℓ v‖ ≤ C ‖ℓ‖ tᴺ times the
+* `Weil.Fock.heisenbergMomentBound_spec`: the bound ‖ℓ v‖ ≤ C ‖ℓ‖ tᴺ times the
   N-th moment of v, for every vector v.
 
 Notions from other files:
-* `New.Fock.fockSpace`: the Fock space of integrable functions c on ℂ^ι with c(x) = ∫ c(y) β(y,x)
+* `Weil.Fock.fockSpace`: the Fock space of integrable functions c on ℂ^ι with c(x) = ∫ c(y) β(y,x)
   e(x−y) dy, where e is the Gaussian exp(−|x|²/2), under the L¹ norm.
-* `New.Fock.realHeisenberg`: For signs ε, the Heisenberg datum on ℂ^ι given by the continuous
+* `Weil.Fock.realHeisenberg`: For signs ε, the Heisenberg datum on ℂ^ι given by the continuous
   unit-modulus bicharacter β(x,y) = exp((y*εx − x*εy)/2) = exp(i Im y*εx).
-* `New.Fock.realHeisenbergOp` y: the Heisenberg translation c ↦ (z ↦ β(y,z) c(z − y)) on the Fock
+* `Weil.Fock.realHeisenbergOp` y: the Heisenberg translation c ↦ (z ↦ β(y,z) c(z − y)) on the Fock
   space.
-* `New.Fock.vacVector`: the Gaussian `New.Fock.realVac` as a vector of the Fock space.
-* `New.Fock.holomorphicCoord` ε x: the holomorphic coordinates of x, x̄ᵢ where εᵢ = 1 and xᵢ
+* `Weil.Fock.vacVector`: the Gaussian `Analysis.Fock.realVac` as a vector of the Fock space.
+* `Weil.Fock.holomorphicCoord` ε x: the holomorphic coordinates of x, x̄ᵢ where εᵢ = 1 and xᵢ
   otherwise.
 
 ## Relation to the literature
@@ -50,9 +50,15 @@ Known; see `AutomorphicTheory.Weil.Fock.OscillatorPair` for sources.
 The common device: a vector v is the integral of the translates of the vacuum weighted by v.
 -/
 
+open Analysis MatrixAlgebra NumberFields Weil
+
+namespace Weil.Exchange
+end Weil.Exchange
+
 @[expose] public section
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 open MeasureTheory Matrix Heisenberg.IsVacuum Norms.Operator Complex Filter Finset Real
 
@@ -107,8 +113,9 @@ lemma fockMoment_realHeisenbergOp_le (y : ι → ℂ) :
     _ = (1 + ‖y‖ₑ) ^ N * fockMoment N v := by
       simp [fockMoment, mul_pow, mul_assoc, lintegral_const_mul']
 
+open Weil.Exchange in
 /-- The Fock vector v is a Schwartz vector: all its moments `fockMoment N v` are finite. -/
-def _root_.New.Exchange.IsSchwartzVector : Prop := ∀ N : ℕ, fockMoment N v ≠ ⊤
+def _root_.Weil.Exchange.IsSchwartzVector : Prop := ∀ N : ℕ, fockMoment N v ≠ ⊤
 
 variable {v}
 
@@ -449,26 +456,27 @@ lemma fockMoment_realWeil_le (u : USign ε) :
       grw [fockMoment_integral_le]
     _ ≤ _ := by grw [lintegral_fockMoment_smul_le h_point]
 
-end New.Fock
+end Weil.Fock
 
 /-!
 ## Bounds for functionals controlled by short differences
 
 The hypothesis: ℓ is a bounded functional whose values are controlled by its differences under
-Heisenberg translations `New.Fock.realHeisenbergOp` of size at most t.
+Heisenberg translations `Weil.Fock.realHeisenbergOp` of size at most t.
 -/
 
 section MomentDifference
 
 open Complex MeasureTheory ENNReal Matrix
 
+open Analysis.Fock in
 /-- The derivative of a translate of a polynomial vector along a line. Let `ρ` be the Heisenberg
 translation `realHeisenbergOp` and `v_P = polyVector ε P` the product of a polynomial and the
 Gaussian. For `y`, `z` in `ℂ^ι`, the curve `s ↦ ρ(s y) ρ(z) v_P` has the derivative
 `ρ(s y) ρ(z) v_Q` with `Q = κ P + heisenbergDeriv ε y P`. Here `heisenbergDeriv ε y` is the
 derivative of `ρ(s y)` at `0` on polynomials, and `κ = z* ε y - y* ε z`, with `ε` the diagonal
 matrix of signs, comes from commuting `ρ(s y)` with `ρ(z)`. -/
-lemma New.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp {ι : Type*} [Fintype ι] [DecidableEq ι]
+lemma Weil.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → ℤˣ} (y z : ι → ℂ) (P : MvPolynomial ι ℂ) (s : ℝ) :
     HasDerivAt (fun r : ℝ ↦ realHeisenbergOp (r • y) (realHeisenbergOp z (polyVector ε P)))
       (realHeisenbergOp (s • y) (realHeisenbergOp z (polyVector ε
@@ -504,17 +512,19 @@ lemma New.Fock.hasDerivAt_realHeisenbergOp_realHeisenbergOp {ι : Type*} [Fintyp
   rw [funext fun r : ℝ ↦ h_line r (realHeisenbergOp z (polyVector ε P))]
   exact (HasDerivAt.comp_sub_const s s (by rwa [sub_self])).map_clm (realHeisenbergOp (s • y))
 
+open Analysis.Fock in
 /-- The bound for the derivatives of a translated polynomial vector, defined recursively by
 the norms of the vector and of the polynomials obtained by raising and lowering each coordinate. -/
-noncomputable def New.Fock.heisenbergPolynomialBound {ι : Type*} [Fintype ι] [DecidableEq ι]
+noncomputable def Weil.Fock.heisenbergPolynomialBound {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ε : ι → ℤˣ) : ℕ → MvPolynomial ι ℂ → ℝ
   | 0, P => ‖polyVector ε P‖
   | N + 1, P => (∑ i : ι, (2 * heisenbergPolynomialBound ε N P +
       heisenbergPolynomialBound ε N (raiseOp ε i P) +
       heisenbergPolynomialBound ε N (lowerOp ε i P))) * 2 ^ N
 
+open Analysis.Fock in
 /-- The recursive bound for a polynomial vector is nonnegative. -/
-lemma New.Fock.heisenbergPolynomialBound_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]
+lemma Weil.Fock.heisenbergPolynomialBound_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ε : ι → ℤˣ) (N : ℕ) (P : MvPolynomial ι ℂ) :
     0 ≤ heisenbergPolynomialBound ε N P := by
   induction N generalizing P with
@@ -524,8 +534,9 @@ lemma New.Fock.heisenbergPolynomialBound_nonneg {ι : Type*} [Fintype ι] [Decid
     exact mul_nonneg (Finset.sum_nonneg fun i _ ↦ by
       linarith [ih P, ih (raiseOp ε i P), ih (lowerOp ε i P)]) (by positivity)
 
+open Analysis.Fock in
 /-- Each derivative gains a factor `t` and costs a factor `1 + ‖z‖`. -/
-lemma New.Fock.heisenbergPolynomialBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
+lemma Weil.Fock.heisenbergPolynomialBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → ℤˣ} (N : ℕ) (P : MvPolynomial ι ℂ) :
     ∀ (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ), 0 ≤ t → t ≤ 1 →
       (∀ (f : fockSpace ε) (B : ℝ),
@@ -597,14 +608,16 @@ lemma New.Fock.heisenbergPolynomialBound_spec {ι : Type*} [Fintype ι] [Decidab
         simp only [m, mul_pow]
         ring
 
+open Analysis.Fock in
 /-- The bound for moments uses the recursive bound on the vacuum polynomial and the vacuum norm. -/
-noncomputable def New.Fock.heisenbergMomentBound {ι : Type*} [Fintype ι] [DecidableEq ι]
+noncomputable def Weil.Fock.heisenbergMomentBound {ι : Type*} [Fintype ι] [DecidableEq ι]
     (ε : ι → ℤˣ) (N : ℕ) : NNReal :=
   ⟨heisenbergPolynomialBound ε N 1, heisenbergPolynomialBound_nonneg ε N 1⟩ +
     ‖(vacVector : fockSpace ε)‖₊
 
+open Analysis.Fock in
 /-- A functional bounded by its translation differences is controlled by the moment of its input. -/
-lemma New.Fock.heisenbergMomentBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
+lemma Weil.Fock.heisenbergMomentBound_spec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {ε : ι → ℤˣ} (N : ℕ) (t : ℝ) (ℓ : fockSpace ε →L[ℂ] ℂ) {v : fockSpace ε} (ht : 0 ≤ t)
     (h_diff : t < 1 → ∀ (f : fockSpace ε) (B : ℝ),
         (∀ y : ι → ℂ, ‖y‖ ≤ t → ‖ℓ f - ℓ (realHeisenbergOp y f)‖ ≤ B) → ‖ℓ f‖ ≤ B) :

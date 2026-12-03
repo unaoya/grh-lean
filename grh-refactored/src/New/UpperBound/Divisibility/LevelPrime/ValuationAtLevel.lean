@@ -6,6 +6,8 @@ public import New.UpperBound.Divisibility.LevelPrime.LevelPrimeLiftValuation
 # Divisibility of the composite lift at the level prime
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

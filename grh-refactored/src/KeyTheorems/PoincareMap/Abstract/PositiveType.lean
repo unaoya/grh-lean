@@ -13,7 +13,7 @@ vectors `u a` of a complex inner product space.
 
 Notions from other files:
 
-* `New.invTransposeGL` is the automorphism `g ↦ (gᵀ)⁻¹` of `GL n R`.
+* `MatrixAlgebra.invTransposeGL` is the automorphism `g ↦ (gᵀ)⁻¹` of `GL n R`.
 
 ## Main definitions and results
 
@@ -32,9 +32,10 @@ is recorded here.
 See `KeyTheorems.PoincareMap.AmplitudeBlocks.Moments` for related work.
 -/
 
+open Analysis Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New
 
 open scoped BigOperators
 open InnerProductSpace Finset EuclideanSpace Complex Matrix WithLp Fintype AddChar

@@ -4,11 +4,16 @@ public import Foundations.LinearAlgebra.Base
 
 /-! # Constructions on set-valued and abelian-group-valued functors -/
 
+open MatrixAlgebra
+
+namespace CategoryTheory.Subfunctor
+end CategoryTheory.Subfunctor
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory Functor AddCommGrpCat AddMonoidHom Function Abelian Ext FreeAbelianGroup
 
@@ -118,11 +123,11 @@ def sigma : C ⥤ Type 1 :=
 
 end
 
-end New.Variety
+end Existence.Variety
 
 end
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory Limits Subfunctor Types
 
@@ -131,4 +136,4 @@ variable {C : Type _} [Category C] {Y E : C ⥤ Type 1} {g : E ⟶ Y}
 lemma mono_of_app_injective (h : ∀ A : C, Function.Injective (g A)) : Mono g := by
   simpa [g.mono_iff_mono_app, mono_iff_injective] using h
 
-end New.Variety
+end Existence.Variety

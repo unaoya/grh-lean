@@ -37,10 +37,10 @@ Notions from other files:
   of k to k^×, inverse to a ↦ θ_a restricted to k, with θ_a taken for Q = |k|.
 * `FiniteGL.Hall.rankInner`: For complex functions F, H on similarity classes, the average over GL_n(k)
   of the conjugate of F times H.
-* `New.IsIrreducibleChar`: `f` is an irreducible character, stated as three conditions: (a) `f` is a
-  character, (b) `New.classInner f f = 1`, and (c) for every class function `h` and every `y`,
-  `f 1 * New.classInner f (h (· * y)) = New.classInner f h * f y`.
-* `New.IsFaithfulMulChar`: K is algebraically closed and the character T of Kˣ is injective.
+* `MatrixAlgebra.IsIrreducibleChar`: `f` is an irreducible character, stated as three conditions: (a) `f` is a
+  character, (b) `MatrixAlgebra.classInner f f = 1`, and (c) for every class function `h` and every `y`,
+  `f 1 * MatrixAlgebra.classInner f (h (· * y)) = MatrixAlgebra.classInner f h * f y`.
+* `MatrixAlgebra.IsFaithfulMulChar`: K is algebraically closed and the character T of Kˣ is injective.
 * `FiniteGL.thetaChar`: The character θ_x = T^a of K, where a is a chosen natural number with
   T(x) = exp(2πi/(Q−1))^a.
 
@@ -52,9 +52,10 @@ Source: known. Green 1955; the sources are listed in
 Known; see `Representations.FiniteGL.Green.TauFunctions` for sources.
 -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 /-- For `v ≠ 0`, the map `u ↦ u vᵀ` from vectors to matrices is injective. -/
 private lemma Matrix.vecMulVec_left_injective_of_ne_zero {m p R : Type*} [Field R] {v : p → R}
@@ -212,7 +213,7 @@ lemma skew_greenTau_labelChar_eq_zero (hc : IsLabel r c) {d : ℕ} (hP : Irreduc
     rw [map_mul, labelChar_eq_greenTau T hQ_irred hQ_monic, h_deriv, h_skew_Q,
       ih fun h_dvd ↦ h_not_dvd_mul (h_dvd.mul_left Q), zero_mul, mul_zero, add_zero]
 
-/-- Let T be faithful (`New.IsFaithfulMulChar`) and c a label of degree r with c(1) ≠ 0. Then
+/-- Let T be faithful (`MatrixAlgebra.IsFaithfulMulChar`) and c a label of degree r with c(1) ≠ 0. Then
 ⟨Ξ_c, A * 1⟩ = ⟨Ξ_c, A⟩ on GL_r(k) for every class function A, where * is parabolic induction and 1
 the constant function. -/
 lemma rankInner_labelChar_mul_constOne (hc : IsLabel r c) (h_eval_one : c.eval 1 ≠ 0) (A : Hall k) :
@@ -402,8 +403,8 @@ lemma isClassFunction_labelIdem_coeff (c : Polynomial k) :
 
 /-- Let χ be a multiplicative character of k whose name x_χ ∈ kˣ (`FiniteGL.charName`) is not a root of
 the polynomial c, and let l be a nonzero vector. Here e_c = `labelIdem n c` is ∑ (Ξ_c(1)/|G|)·conj
-Ξ_c(g)·g in ℂ[G], G = GL_n(k), with Ξ_c formed with `New.faithfulChar` k, a fixed injective
-multiplicative character of an algebraically closed field over k (`New.IsFaithfulMulChar`), when c
+Ξ_c(g)·g in ℂ[G], G = GL_n(k), with Ξ_c formed with `MatrixAlgebra.faithfulChar` k, a fixed injective
+multiplicative character of an algebraically closed field over k (`MatrixAlgebra.IsFaithfulMulChar`), when c
 is a label of degree
 |n|, and is 0 otherwise. Then the sum of χ(det h)⁻¹ h over the invertible h = 1 + u lᵀ (the matrices
 that fix the hyperplane l ⬝ᵥ x = 0 pointwise), multiplied on the right by e_c, is zero. -/
@@ -503,7 +504,7 @@ noncomputable def tupleIdem : MonoidAlgebra ℂ ((i : ι) → GL n (k i)) :=
 
 /-- Let `c = (c_w)` be a tuple of polynomials over the finite fields `k w`, and let `tupleIdem n c`
 be the tensor product of the label idempotents `e_{c_w}`, an element of the complex group algebra of
-`∏_w GL_n(k w)`. This element is a central idempotent (`New.IsCentralProj`): it is idempotent and
+`∏_w GL_n(k w)`. This element is a central idempotent (`MatrixAlgebra.IsCentralProj`): it is idempotent and
 its coefficients form a class function on `∏_w GL_n(k w)`. -/
 lemma isCentralProj_tupleIdem : IsCentralProj (tupleIdem n c) :=
   .piTensorElem fun w ↦ ⟨labelIdem_orthogonal.idem (c w), isClassFunction_labelIdem_coeff (c w)⟩
@@ -521,7 +522,7 @@ lemma tupleIdem_orthogonal : OrthogonalIdempotents (tupleIdem (k := k) n) := by
 /-- Let `tupleIdem n c` be the tensor product of the label idempotents `e_{c_w}` for a tuple
 `c = (c_w)` of polynomials over the finite fields `k w`, an element of the complex group algebra of
 `∏_w GL_n(k w)`. For any finite set `s` of such tuples, the sum of `tupleIdem n c` over `c ∈ s` is a
-central idempotent of this algebra (`New.IsCentralProj`): it is idempotent and its coefficients form
+central idempotent of this algebra (`MatrixAlgebra.IsCentralProj`): it is idempotent and its coefficients form
 a class function. -/
 lemma isCentralProj_sum_tupleIdem {s : Finset ((w : ι) → Polynomial (k w))} :
     IsCentralProj (∑ c ∈ s, tupleIdem (k := k) n c) :=

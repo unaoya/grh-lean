@@ -11,32 +11,34 @@ compares a CM field `E` with its maximal real subfield E⁺ (`maximalRealSubfiel
 trace, the norm, the different and the discriminant.
 
 * `star` is complex conjugation on the CM field `E` and on its integers `𝓞 E`.
-* `Φ v` is the complex embedding chosen at the infinite place `v`: by `New.PlaceEmbedding` in
-  general, and by `New.CMType`, which extends it, for CM fields.
-* `New.volÔ E` is `2 ^ r₂ / √|disc E|`, with `r₂` the number of complex places of `E`.
+* `Φ v` is the complex embedding chosen at the infinite place `v`: by `NumberFields.PlaceEmbedding` in
+  general, and by `NumberFields.CMType`, which extends it, for CM fields.
+* `NumberFields.volÔ E` is `2 ^ r₂ / √|disc E|`, with `r₂` the number of complex places of `E`.
 
 ## Main definitions and results
 
-* `New.differentIdeal_eq_span_of_dvd`: a criterion for `f'(x)` to generate the different and for
+* `NumberFields.differentIdeal_eq_span_of_dvd`: a criterion for `f'(x)` to generate the different and for
   `𝓞 L = A[x]`.
-* `New.mem_maximalRealSubfield_iff_star_eq`, `New.trace_maximalRealSubfield_eq_add_star`,
-  `New.norm_maximalRealSubfield_eq_mul_star`: E⁺ is the fixed field of conjugation, and the trace
+* `NumberFields.mem_maximalRealSubfield_iff_star_eq`, `NumberFields.trace_maximalRealSubfield_eq_add_star`,
+  `NumberFields.norm_maximalRealSubfield_eq_mul_star`: E⁺ is the fixed field of conjugation, and the trace
   and norm from `E` to E⁺ are `x + x̄` and `x x̄`.
-* `New.differentIdeal_eq_top`, `New.abs_discr_eq_discr_maximalRealSubfield_sq`: under
-  `New.HasPrimitiveRoot5040` the relative different is trivial and |disc E| = (disc E⁺)².
-* `New.volÔ_eq`: the mass `New.volÔ` of the integral finite adeles in terms of the root
+* `NumberFields.differentIdeal_eq_top`, `NumberFields.abs_discr_eq_discr_maximalRealSubfield_sq`: under
+  `NumberFields.HasPrimitiveRoot5040` the relative different is trivial and |disc E| = (disc E⁺)².
+* `NumberFields.volÔ_eq`: the mass `NumberFields.volÔ` of the integral finite adeles in terms of the root
   discriminant.
-* `New.mixedEquivMaximalRealSubfield`: the Minkowski space of E⁺ as real functions on the
+* `NumberFields.mixedEquivMaximalRealSubfield`: the Minkowski space of E⁺ as real functions on the
   infinite places of `E`.
-* `New.Variety.prod_embeddings_eq_prod_pairs`: a product over the complex embeddings of a totally
+* `NumberFields.Variety.prod_embeddings_eq_prod_pairs`: a product over the complex embeddings of a totally
   complex field, grouped into conjugate pairs.
 -/
 
 /-! ## Differents and root discriminants -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 open NumberField Polynomial Fintype Ideal Module Algebra Real InfinitePlace
 
@@ -96,7 +98,7 @@ lemma abs_discr_eq_rootDiscr_pow [IsTotallyComplex K] :
   simp [← pow_mul', ← finrank_eq_two_mul_card_infinitePlace, rootDiscr_def,
     rpow_inv_natCast_pow, finrank_pos.ne']
 
-end New
+end NumberFields
 
 /-! ## The maximal real subfield: trace, norm, different and discriminant -/
 
@@ -104,7 +106,7 @@ section RealSubfield
 
 open NumberField MeasureTheory Algebra InfinitePlace IsCMField IsTotallyReal Submodule Finset
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
@@ -244,7 +246,7 @@ lemma mixedEquivMaximalRealSubfield_spec {E : Type*} [Field E] [CMType E]
     change embedding_of_isReal (σ v).prop a = (φ a).re
     rw [← h_emb, ← embedding_of_isReal_apply (σ v).prop, Complex.ofReal_re]
 
-end New
+end NumberFields
 
 end RealSubfield
 
@@ -254,7 +256,7 @@ section Embeddings
 
 open NumberField Polynomial ComplexEmbedding InfinitePlace Finset IsTotallyComplex
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 @[simp, grind]
 lemma conjugate_ne_self {E : Type*} [Field E] [IsTotallyComplex E] (σ : E →+* ℂ) :
@@ -281,6 +283,6 @@ lemma roots_map_conjugate {E : Type*} [Field E] [IsTotallyComplex E] (P : E[X]) 
   simp only [h_conj, ← Polynomial.map_map, (IsAlgClosed.splits (P.map σ)).roots_map,
     starRingEnd_apply]
 
-end New.Variety
+end NumberFields.Variety
 
 end Embeddings

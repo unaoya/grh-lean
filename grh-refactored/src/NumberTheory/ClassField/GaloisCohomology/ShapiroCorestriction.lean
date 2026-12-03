@@ -13,32 +13,34 @@ symbols `(χ, w)`, and the fact that a class in `H²` that dies on `U` is killed
 
 ## Main definitions and results
 
-* `New.DiscreteModule.shapiroZ1`, `New.DiscreteModule.shapiroH2`: restrict a cocycle to `U` and
+* `ClassField.DiscreteModule.shapiroZ1`, `ClassField.DiscreteModule.shapiroH2`: restrict a cocycle to `U` and
   evaluate it at the coset `U`.
-* `New.DiscreteModule.shapiro_H0`, `New.DiscreteModule.shapiro_H1`,
-  `New.DiscreteModule.shapiroH2_injective`: the parts of Shapiro's lemma that are used. In degree
+* `ClassField.DiscreteModule.shapiro_H0`, `ClassField.DiscreteModule.shapiro_H1`,
+  `ClassField.DiscreteModule.shapiroH2_injective`: the parts of Shapiro's lemma that are used. In degree
   zero, every `Γ`-invariant function is `x ↦ x.out y` for some `U`-invariant `y`. In degree one, a
   cocycle whose image is a coboundary is itself a coboundary. In degree two, the map is injective.
-* `New.DiscreteModule.corestrictH0`: the norm from `U`.
-  `New.DiscreteModule.cyclicClass_corestrictH0` gives the projection formula: if `α` restricts on
+* `ClassField.DiscreteModule.corestrictH0`: the norm from `U`.
+  `ClassField.DiscreteModule.cyclicClass_corestrictH0` gives the projection formula: if `α` restricts on
   `U` to `(χ|U, w)`, then `(χ, N w)` is `[Γ : U] α`.
-* `New.DiscreteModule.mem_of_prime_step`: a class `α` in `H²(Γ, M)` lies in a subgroup `S` if it
+* `ClassField.DiscreteModule.mem_of_prime_step`: a class `α` in `H²(Γ, M)` lies in a subgroup `S` if it
   dies on an open normal subgroup `W` and the vanishing of `α - s` (some `s ∈ S`) can be lifted
   through normal steps of prime index. The proof climbs a chain of `l`-subgroups of a finite
   quotient `Γ ⧸ W`, as in Sylow's theorem.
-* `New.DiscreteModule.HoldsCorestrictions`: a group of cocycles of `Γ` contains the coboundaries and
+* `ClassField.DiscreteModule.HoldsCorestrictions`: a group of cocycles of `Γ` contains the coboundaries and
   corestrictions of a given group of cocycles of an open subgroup `U`; it is used in local duality.
 
 Notions from other files:
-* `New.cyclicClass`: The symbol (χ, w) = δχ ∪ w in H²(G,M) of a continuous character χ: G → ℚ/ℤ
-  (`New.QZChar`) and an invariant w. It is the class of (g,h) ↦ carry(χ(g), χ(h))·w.
-* `New.H2`: Continuous cohomology H²(G,M): continuous 2-cocycles of ρ modulo coboundaries of
+* `ClassField.cyclicClass`: The symbol (χ, w) = δχ ∪ w in H²(G,M) of a continuous character χ: G → ℚ/ℤ
+  (`ClassField.QZChar`) and an invariant w. It is the class of (g,h) ↦ carry(χ(g), χ(h))·w.
+* `ClassField.H2`: Continuous cohomology H²(G,M): continuous 2-cocycles of ρ modulo coboundaries of
   continuous 1-cochains.
 
 ## Relation to the literature
 
 Known; see `Lib.ClassField.GaloisCohomology.KummerCyclicClasses` for sources.
 -/
+
+open ClassField Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -47,9 +49,9 @@ noncomputable section
 /-!
 ## Shapiro's lemma, norms and corestriction for open subgroups
 
-Corestriction on `H²` is not defined as a map. `New.DiscreteModule.mapH2_sum_eq_index_smul`
+Corestriction on `H²` is not defined as a map. `ClassField.DiscreteModule.mapH2_sum_eq_index_smul`
 expresses corestriction after restriction through a class `β` with values in the functions
-`Γ ⧸ U → M`. This class is summed over the cosets by `New.DiscreteModule.sum`.
+`Γ ⧸ U → M`. This class is summed over the cosets by `ClassField.DiscreteModule.sum`.
 -/
 
 section Corestriction
@@ -57,16 +59,16 @@ section Corestriction
 open QuotientGroup MulAction Function AddMonoidHom Fintype
 
 variable {R Γ : Type} {H : Type*} [CommRing R] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
-  [Group H] {M : New.DiscreteModule R Γ} [CompactSpace Γ] (U : OpenSubgroup Γ) [TopologicalSpace H]
+  [Group H] {M : ClassField.DiscreteModule R Γ} [CompactSpace Γ] (U : OpenSubgroup Γ) [TopologicalSpace H]
   (φ : H →ₜ* Γ)
 
 /-- For a continuous homomorphism φ: H → Γ, the additive map from continuous ℚ/ℤ-valued
 characters of Γ to those of H, χ ↦ χ∘φ. -/
-def New.QZChar.comap : QZChar Γ →+ QZChar H := pairMapZ1 φ LinearMap.id
+def ClassField.QZChar.comap : QZChar Γ →+ QZChar H := pairMapZ1 φ LinearMap.id
 
 /-- The character obtained by composing the quotient map with a cyclic numbering and the
 standard character of `ZMod`. -/
-noncomputable def New.QZChar.ofCyclicQuotient [U.Normal]
+noncomputable def ClassField.QZChar.ofCyclicQuotient [U.Normal]
     (e : (Γ ⧸ U.toSubgroup) ≃* Multiplicative (ZMod (Nat.card (Γ ⧸ U.toSubgroup)))) :
     ↥(QZChar Γ) :=
   let f : Γ → ZMod (Nat.card (Γ ⧸ U.toSubgroup)) :=
@@ -74,7 +76,7 @@ noncomputable def New.QZChar.ofCyclicQuotient [U.Normal]
   ofZModCocycle _ ⟨f, by fun_prop, fun g k ↦ by simp [f]⟩
 
 /-- The kernel is exactly the open normal subgroup defining the quotient. -/
-lemma New.QZChar.ofCyclicQuotient_ker [U.Normal]
+lemma ClassField.QZChar.ofCyclicQuotient_ker [U.Normal]
     (e : (Γ ⧸ U.toSubgroup) ≃* Multiplicative (ZMod (Nat.card (Γ ⧸ U.toSubgroup)))) :
     ker (QZChar.ofCyclicQuotient U e) = U.toSubgroup := by
   refine Subgroup.ext fun g ↦ ?_
@@ -86,13 +88,13 @@ lemma New.QZChar.ofCyclicQuotient_ker [U.Normal]
 
 /-- An open normal subgroup with cyclic quotient is the kernel of a continuous character.
 The generator of the quotient supplies the cyclic numbering. -/
-lemma New.QZChar.exists_ker_eq_of_isCyclic [U.Normal] (h_cyclic : IsCyclic (Γ ⧸ U.toSubgroup)) :
+lemma ClassField.QZChar.exists_ker_eq_of_isCyclic [U.Normal] (h_cyclic : IsCyclic (Γ ⧸ U.toSubgroup)) :
     ∃ χ : ↥(QZChar Γ), ker χ = U.toSubgroup := by
   obtain ⟨g, hg⟩ := h_cyclic.exists_generator
   let e := (zmodMulEquivOfGenerator hg rfl).symm
   exact ⟨QZChar.ofCyclicQuotient U e, QZChar.ofCyclicQuotient_ker U e⟩
 
-namespace New.DiscreteModule
+namespace ClassField.DiscreteModule
 
 /-! ### The Shapiro maps and the norm -/
 
@@ -112,7 +114,7 @@ abbrev shapiroZ1 : ↥(Z1 (M.funModule U).ρ) →+ ↥(Z1 (M.restrictTo U).ρ) :
 
 /-- The linear map H²(Γ, Fun(Γ/U,M)) → H²(U,M) given by restriction to U followed by evaluation
 at the identity coset. -/
-abbrev shapiroH2 : New.H2 (M.funModule U).ρ →ₗ[R] New.H2 (M.restrictTo U).ρ :=
+abbrev shapiroH2 : ClassField.H2 (M.funModule U).ρ →ₗ[R] ClassField.H2 (M.restrictTo U).ρ :=
   pairMapH2 (ρ := (M.funModule U).ρ) (subgroupIncl U.1) (LinearMap.proj ⟦1⟧)
     (M.funModule_apply_one U)
 
@@ -140,7 +142,7 @@ lemma exists_coset_section :
 /-- Shapiro's lemma in degree zero. A `Γ`-invariant element `F` of the module of functions
 `Γ ⧸ U → M` (an equivariant function) is `x ↦ x.out y` for some `U`-invariant `y` in `M`, where
 `x.out` is the chosen representative of the coset `x`. This is the function summed in the norm
-`New.DiscreteModule.corestrictH0`, so the sum of `F` is the norm of `y`. -/
+`ClassField.DiscreteModule.corestrictH0`, so the sum of `F` is the norm of `y`. -/
 lemma shapiro_H0 (F : (M.funModule U).H0) :
     ∃ y : (M.restrictTo U).H0, (fun x : Γ ⧸ U.toSubgroup ↦ M.ρ x.out y) = F.val := by
   -- Take for `y` the value of `F` at the coset `U`.
@@ -214,7 +216,7 @@ lemma index_smul_eq_sum_const (m : M.V) : U.index • m = M.sum U fun _ : Γ ⧸
 /-- Corestriction after restriction is multiplication by the index. If `β` is a class with values
 in the functions `Γ ⧸ U → M` whose Shapiro image is the restriction of `α` to `U`, then summing
 `β` over the cosets gives `[Γ : U] α`. -/
-lemma mapH2_sum_eq_index_smul (β : New.H2 (M.funModule U).ρ) (α : M.H2) :
+lemma mapH2_sum_eq_index_smul (β : ClassField.H2 (M.funModule U).ρ) (α : M.H2) :
     M.resH2 U α = M.shapiroH2 U β → (M.sum U).mapH2 β = U.index • α := by
   refine α.ind' fun x h_res ↦ ?_
   -- The restriction of the class of `x` is the Shapiro image of `x` with values in the constant
@@ -291,7 +293,7 @@ lemma resH2_cyclicClass_eq_zero {χ : ↥(QZChar Γ)} {k : ℕ} {r : M.V} {U : S
   fun h_w h_U ↦
     resH2_cyclicClass_eq_zero_of_nsmul_eq h_w (fun g ↦ (h_U g).left) fun g ↦ (h_U g).right
 
-end New.DiscreteModule
+end ClassField.DiscreteModule
 
 end Corestriction
 
@@ -301,7 +303,7 @@ section SylowReduction
 
 open QuotientGroup QuotientAddGroup Subgroup
 
-namespace New.DiscreteModule
+namespace ClassField.DiscreteModule
 
 variable {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
   {M : DiscreteModule R Γ} [CompactSpace Γ]
@@ -403,7 +405,7 @@ lemma mem_of_prime_step (S : AddSubgroup M.H2) {α : M.H2} {W : OpenSubgroup Γ}
   have L_le : L ≤ K := K_max ⟨n + 1, dies_L, card_L⟩ K_le
   exact l_prime.ne_one (index_eq.symm.trans (relIndex_eq_one.mpr L_le))
 
-end New.DiscreteModule
+end ClassField.DiscreteModule
 
 end SylowReduction
 

@@ -7,8 +7,10 @@ public import New.YoungDiagram.Grids.GridCentres
 
 `hasBlockEntriesAndSigns_gridParam` identifies the parameter and signs of a node with those
 of its centre system. Each step inserts one block and satisfies
-`New.ParamsCorrespond` for the weights at the two ends.
+`ThetaLift.ParamsCorrespond` for the weights at the two ends.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

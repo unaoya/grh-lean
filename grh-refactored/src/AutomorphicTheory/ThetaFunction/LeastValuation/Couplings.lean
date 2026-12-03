@@ -12,16 +12,16 @@ series over `ℂ_[p]`.
 
 ## Main definitions and results
 
-* `New.IsCouplingFamily`: each selected coupling `z_τ ^ p ^ e τ * z_(τ⁺)` has `e τ` odd and has
+* `ThetaFunction.IsCouplingFamily`: each selected coupling `z_τ ^ p ^ e τ * z_(τ⁺)` has `e τ` odd and has
   strictly the lowest exponent among such couplings of selected places with the same partner.
-* `New.powerDegree`, `New.partnerDegree`: the degrees `ν'` and `ν''` of the two parts of a product
+* `ThetaFunction.powerDegree`, `ThetaFunction.partnerDegree`: the degrees `ν'` and `ν''` of the two parts of a product
   of couplings, with their values at a place and their total degrees.
-* `New.pairExponent`, `New.couplingSubst`: the exponent of `z' ^ ν' * z'' ^ ν''`, and the
+* `ThetaFunction.pairExponent`, `ThetaFunction.couplingSubst`: the exponent of `z' ^ ν' * z'' ^ ν''`, and the
   substitution `z_0 = δ_0 z' + z''`, `z_c = δ_c z'`.
-* `New.IsCouplingFamily.norm_coeff_pairExponent`: the valuation of the coefficient of
+* `ThetaFunction.IsCouplingFamily.norm_coeff_pairExponent`: the valuation of the coefficient of
   `z' ^ ν' * z'' ^ ν''` in `F(z' + z'') ∏_(c ≠ 0) F(δ_c z')` for `F = W exp (κ Ξ)`, where `κ` is a
   scalar of negative valuation.
-* `New.CMLattice.leastValLE_six_of_isCouplingFamily`: at an inert prime `p > 2` the least valuation
+* `ThetaFunction.CMLattice.leastValLE_six_of_isCouplingFamily`: at an inert prime `p > 2` the least valuation
   `val₆` on six copies satisfies `val₆(ν) ≤ -|j|` and `v(ν'! ν''!) + val₆(ν) ≤ γ_p |ν| - |j|`, where
   `ν = ν' + ν''` and `γ_p = gammaPrime d p = 1 / (p - 1) - varpiValuation d p`.
 
@@ -43,9 +43,11 @@ Notions from other files:
 
 /-! ## Families of couplings -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 section families
 
@@ -93,13 +95,13 @@ lemma degree_partnerDegree {pr : ℕ → Φ → Φ} {Φ₀ : Finset Φ} {e j : �
 
 end families
 
-end New
+end ThetaFunction
 
 /-! ## The coefficient of a product of couplings in a product of copies -/
 
 open MvPowerSeries Finset Nat
 
-namespace New
+namespace ThetaFunction
 
 section steps
 open IsLocalRing
@@ -609,4 +611,4 @@ lemma leastValLE_partnerDegree_of_isCouplingFamily [PadicPlace p] {J Φ : Type}
 
 end CMLattice
 
-end New
+end ThetaFunction

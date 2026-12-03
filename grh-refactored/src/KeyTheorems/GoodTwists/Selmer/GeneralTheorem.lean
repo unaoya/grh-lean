@@ -29,7 +29,7 @@ Notions from other files:
 * `GoodTwists.Selmer.TwistPolynomials T Y s₀ r N`: an auxiliary set `Q` of at most `s₀ / 2` primes,
   homomorphisms `λ_𝔮` to `ℤ / p ^ N` for `𝔮 ∈ Q`, and for each datum and system a polynomial in
   variables indexed by `Q` with a point whose coordinates have valuation at least `r`.
-* `New.ellVal`: the valuation `v` on `PadicAlgCl p` with `v(p) = 1`, read in `[0, ∞]`.
+* `NumberFields.ellVal`: the valuation `v` on `PadicAlgCl p` with `v(p) = 1`, read in `[0, ∞]`.
 
 ## Relation to the literature
 
@@ -37,14 +37,16 @@ Source: new. One anticyclotomic twist whose first powers have short Selmer group
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Finset Filter Module MvPolynomial IsDiscreteValuationRing IsLocalRing
 

@@ -11,6 +11,8 @@ public import Representations.SchurModule.YoungDiagram.General.ColumnCounts
 The counts separate columns of height one from the other columns below a fixed rank.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

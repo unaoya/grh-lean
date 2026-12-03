@@ -93,6 +93,8 @@ Sém. Bourbaki 430, 1973; van Frankenhuijsen, The Riemann hypothesis for functio
 finite field, 2008.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

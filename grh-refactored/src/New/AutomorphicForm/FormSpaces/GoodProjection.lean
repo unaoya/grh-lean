@@ -49,6 +49,8 @@ Translate a principal-level form on Y₀ and apply the good idempotent, with the
 chosen finite group as the normalizing factor.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

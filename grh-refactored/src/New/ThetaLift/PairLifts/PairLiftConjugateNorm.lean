@@ -15,6 +15,8 @@ twist. A conjugate of the squared norm is a multiple of the squared norm of the 
 conjugate character, and this is an `L`-value times explicit factors.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -27,14 +29,14 @@ open Real Fintype New Parameters LValueData NumberField Module
 
 /-- For `σ ∈ Aut(ℂ/K)` the map `star ∘ σ ∘ star` lies in `Aut(ℂ/K)`, and it permutes the infinite
 places of `P.E s`, the CM field of index `s` in the tower over `K`, as `σ` does (`placePerm`). -/
-noncomputable def New.Parameters.starConjugateEmbedding {P : Parameters} (σ : Gal(ℂ/K P)) : Gal(ℂ/K P) :=
+noncomputable def CyclotomicTower.Parameters.starConjugateEmbedding {P : Parameters} (σ : Gal(ℂ/K P)) : Gal(ℂ/K P) :=
   { starRingAut * σ.toRingEquiv * starRingAut with
     commutes' := fun x ↦ by simpa using congrArg star (σ.commutes (star x)) }
 
 /-- Conjugating an embedding by complex conjugation preserves its permutation of infinite places. -/
-lemma New.Parameters.starConjugateEmbedding_spec {P : Parameters} (s : ℕ)
+lemma CyclotomicTower.Parameters.starConjugateEmbedding_spec {P : Parameters} (s : ℕ)
     (σ : Gal(ℂ/K P)) :
-    let σ' := New.Parameters.starConjugateEmbedding σ
+    let σ' := CyclotomicTower.Parameters.starConjugateEmbedding σ
     (∀ x : ℂ, σ' x = star (σ (star x))) ∧ placePerm s σ' = placePerm s σ := by
   have h_comm (x : K P) : star (σ (star (x : ℂ))) = x := by
     simpa using congrArg star (σ.commutes (star x))

@@ -13,6 +13,13 @@ integer of `K`. For a prime congruent to one modulo four, the sum of two
 squares gives the norm element in `E`.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+namespace CyclotomicTower.Parameters.IsLevelPrimeInWindow
+end CyclotomicTower.Parameters.IsLevelPrimeInWindow
+
 @[expose] public section
 
 namespace New
@@ -64,11 +71,12 @@ lemma firstRepeatedPrimeClass_spec {K : Type*} [Field K] [NumberField K]
     rw [h_first]
     exact ⟨hne, by simpa only [h_iff, heq] using h_principal ij.2⟩
 
+open CyclotomicTower.Parameters in
 /-- The conditions on each of the two primes `p₀`, `p₁` of admissible data, whose product
 `M = p₀ p₁` is called the principal level: `p` is a prime `≡ 1` modulo `q₂² = P.q₂ s ^ 2` in
 `[b ^ 10, b ^ 11]`, where `b = exp L`. The former name `IsPrincipalLevelPrime` referred to the
 prime as a factor of the principal level. -/
-structure Parameters.IsLevelPrimeInWindow (P : Parameters) (s : ℕ) (L : ℝ) (p : ℕ) : Prop where
+structure _root_.CyclotomicTower.Parameters.IsLevelPrimeInWindow (P : Parameters) (s : ℕ) (L : ℝ) (p : ℕ) : Prop where
   /-- `p` is prime. -/
   prime : p.Prime
   /-- `p ≡ 1` modulo `q₂²`. -/
@@ -76,9 +84,10 @@ structure Parameters.IsLevelPrimeInWindow (P : Parameters) (s : ℕ) (L : ℝ) (
   /-- `p` lies in `[b ^ 10, b ^ 11]`. -/
   mem_Icc : (p : ℝ) ∈ Set.Icc (exp L ^ 10) (exp L ^ 11)
 
+open CyclotomicTower.Parameters CyclotomicTower.Parameters.IsLevelPrimeInWindow in
 /-- The product `M = p₀ p₁` of the two primes of the principal level lies in `[b ^ 20, b ^ 22]`,
 where `b = exp L`. -/
-lemma Parameters.IsLevelPrimeInWindow.mul_mem_Icc {P : Parameters} {s p₀ p₁ : ℕ} {L : ℝ}
+lemma _root_.CyclotomicTower.Parameters.IsLevelPrimeInWindow.mul_mem_Icc {P : Parameters} {s p₀ p₁ : ℕ} {L : ℝ}
     (hp₀ : P.IsLevelPrimeInWindow s L p₀) (hp₁ : P.IsLevelPrimeInWindow s L p₁) :
     ((p₀ * p₁ : ℕ) : ℝ) ∈ Set.Icc (exp L ^ 20) (exp L ^ 22) :=
   ⟨by grw [Nat.cast_mul, ← hp₀.mem_Icc.1, ← hp₁.mem_Icc.1, ← pow_add],
@@ -239,11 +248,12 @@ lemma exists_indexPair_norm_of_splitPrimes (d : ℕ) [PrimeSevenModEight d]
     simp [N, ← absNorm_span_eq_mul_star, ← hα, (h_split ij.1).1, (h_split ij.2).2.1]⟩
   exact ⟨ij.1, ij.2, hij, by simpa [N] using primePairNormElement_spec d h_norm⟩
 
+open CyclotomicTower.Parameters in
 /-- The primes `p₀`, `p₁`. Let `0 < W` and `(2 h + 2) W ≤ L`, with `h` the class number of `K`.
 If each window `[U, U + W]` with `10 L ≤ U ≤ 11 L` holds the logarithm of a prime `≡ 1` modulo
 `q₂² = P.q₂ s ^ 2`, there are two distinct such primes `p₀`, `p₁` in `[b ^ 10, b ^ 11]`,
 `b = exp L`, whose product is the norm `α ᾱ` of an integer `α` of `K`. -/
-lemma Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (hW : 0 < W)
+lemma _root_.CyclotomicTower.Parameters.exists_prime_pair_norm (P : Parameters) (s : ℕ) {W L : ℝ} (hW : 0 < W)
     (h_classNumber_le : (2 * classNumber P.K + 2) * W ≤ L)
     (h_window : ∀ U ∈ Set.Icc (10 * L) (11 * L), ∃ p : ℕ,
       p.Prime ∧ p ≡ 1 [MOD P.q₂ s ^ 2] ∧ log p ∈ Set.Icc U (U + W)) :
@@ -313,12 +323,14 @@ lemma squareCoordinates_spec {N : ℕ} (hN : N.Prime) (h_mod : N ≡ 1 [MOD 4]) 
     have hfirst : firstSquareCoordinate N = k := congrArg (fun o ↦ o.getD 0) he
     simpa [secondSquareCoordinate, hfirst] using (beq_iff_eq.mp hk)
 
+open CyclotomicTower.Parameters in
 /-- Gaussian integer of norm N, using the explicit tower root. -/
-noncomputable def Parameters.primeNormElement (P : Parameters) (s N : ℕ) :
+noncomputable def _root_.CyclotomicTower.Parameters.primeNormElement (P : Parameters) (s N : ℕ) :
     𝓞 (P.E s) := firstSquareCoordinate N + secondSquareCoordinate N * HasPrimitiveRoot5040.fourthRoot (P.towerRoot5040_spec s).toInteger
 
+open CyclotomicTower.Parameters in
 /-- The product with the conjugate is the given prime. -/
-lemma Parameters.primeNormElement_spec (P : Parameters) (s : ℕ) {N : ℕ}
+lemma _root_.CyclotomicTower.Parameters.primeNormElement_spec (P : Parameters) (s : ℕ) {N : ℕ}
     (hN : N.Prime) (h_mod : N ≡ 1 [MOD 4]) :
     P.primeNormElement s N * star (P.primeNormElement s N) = N := by
   obtain ⟨hi_sq, hi_star⟩ := HasPrimitiveRoot5040.fourthRoot_spec (P.towerRoot5040_spec s).toInteger_isPrimitiveRoot

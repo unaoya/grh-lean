@@ -33,9 +33,9 @@ so the weights telescope along a path and leave the scaled index weight of its l
 weight. For an odd letter the cofactor matrix changes its sign, which again gives this multiple of
 the defect weight, and multiplies the loss by at most `k`. What remains, the defect divided by `q`,
 has size at most `1`, as `2 n ≤ q`. `HeckeColength.FrobeniusCycle.substitutionOperator_mem` carries this out
-for all terms at once. An element has level `t` in a filtration `G` (`New.IsRealFiltration`) if it
+for all terms at once. An element has level `t` in a filtration `G` (`FormalSeries.IsRealFiltration`) if it
 lies in `G t`, and the levels of the entries are bounded from the levels of the factors. The main
-filtrations used are `New.gaussFiltration (New.adicFiltration w) ω`: divisibility of coefficients by
+filtrations used are `FormalSeries.gaussFiltration (FormalSeries.adicFiltration w) ω`: divisibility of coefficients by
 powers of `w`, shifted by weights `ω` of the variables. They also absorb the error terms, which are
 multiples of `p` (`HeckeColength.FrobeniusCycle.conjFrobGenericMatrix_mem_gaussFiltration`). With `0` in place
 of `w` the level bounds the weights of the monomials that occur.
@@ -47,9 +47,9 @@ Notions from other files:
   `± P ^ ((s - i) mod N) / (q - 1)` for `b = a, a'` (with the sign `+` at `a'` for even and at `a`
   for odd `s`, and `1` added to the positive weight at `s = i`), and `0` for other `b`. The defect
   of a monomial at the letter `i` is the sum of these weights over its variables.
-* `New.exponentOf`: a family `β` of exponent vectors, one for each letter, as one exponent vector on
+* `SchurModule.exponentOf`: a family `β` of exponent vectors, one for each letter, as one exponent vector on
   the variables `(b, s)`.
-* `New.levi W (HeckeColength.twoBlock k r)`: the block diagonal matrices in `GL_k(W)` with blocks of sizes `r`
+* `MatrixAlgebra.levi W (HeckeColength.twoBlock k r)`: the block diagonal matrices in `GL_k(W)` with blocks of sizes `r`
   and `k - r`.
 
 ## Notation
@@ -67,9 +67,10 @@ powers for `GL₂` over finite fields.
 [Ghate and Jana, Modular representations of GL₂ over finite fields using calculus](https://arxiv.org/abs/2308.10246).
 -/
 
+open New FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
@@ -133,14 +134,14 @@ lemma letterConj_one_apply (s : ZMod N) (M : Matrix (Fin k) (Fin k) O) :
     T.letterConj (1 : GL (Fin k) W) s M = M := by
   simp [letterConj_apply]
 
-/-- The weight of the index `b`: the entry at `b` of `ρ = New.rootVector a a'`, divided by
+/-- The weight of the index `b`: the entry at `b` of `ρ = MatrixAlgebra.rootVector a a'`, divided by
 `P ^ ℓ`. -/
 def indexWeight (ℓ : ℕ) (a a' b : Fin k) : ℝ :=
   rootVector a a' b / (T.P ^ ℓ : ℝ)
 
 /-- The weight at the copy `i` of a monomial `ν` in the entries of all the generic matrices. For a
 monomial in one matrix let `row` and `col` be the sums of the entries of
-`ρ = New.rootVector a a'` over its row indices and over its column indices. The weight is
+`ρ = MatrixAlgebra.rootVector a a'` over its row indices and over its column indices. The weight is
 `P ^ (-ℓ)` times the sum of `row` at the copy `i` and of `P ^ (-u) (row - col)` at the copies
 `i - u`, `0 < u < N`. -/
 def copyWeight (ℓ : ℕ) (a a' : Fin k) (i : ZMod N) (ν : ZMod N × Fin k × Fin k →₀ ℕ) : ℝ :=

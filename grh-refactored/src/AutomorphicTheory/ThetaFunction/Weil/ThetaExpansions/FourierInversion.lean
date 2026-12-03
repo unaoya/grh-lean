@@ -8,12 +8,12 @@ public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaDictiona
 Let `δ` be integral with `δ δ̄` a nonzero natural number and let `r` be the number of elements of
 `InfinitePlace E × n`, that is, the number of infinite places times the rank.
 
-* `New.Space.thetaFourierReconstruction`: recover the vector in `V.finitePart` whose theta function
+* `UnitaryGroups.Space.thetaFourierReconstruction`: recover the vector in `V.finitePart` whose theta function
   is the given theta function for `δ̄ 𝔞₀ⁿ`, using the two representative systems and a reference point.
-* `New.Space.weilFourierCoefficient_spec`: if the theta function of `φ` is one for `δ̄ 𝔞₀ⁿ` and `y` runs over
+* `UnitaryGroups.Space.weilFourierCoefficient_spec`: if the theta function of `φ` is one for `δ̄ 𝔞₀ⁿ` and `y` runs over
   `δ⁻¹ 𝔞₀ⁿ⧸𝔞₀ⁿ`, the signed sums of translates of `ρ(-y) φ` over `𝔞₀ⁿ⧸δ̄ 𝔞₀ⁿ` are multiples
   `c_y vac` of the vacuum, and `∑ c_y ρ(y) vac = (δ δ̄) ^ r φ`, with `ρ` the finite translation.
-* `New.Space.norm_mul_vacElem_le_one_of_eq_sum`: if the values of `φ` at the vectors `finVec x` are
+* `UnitaryGroups.Space.norm_mul_vacElem_le_one_of_eq_sum`: if the values of `φ` at the vectors `finVec x` are
   integral at a prime, then so are those of such a multiple `c_y vac`.
 
 Here `φ` lies in `𝒮 V`. In the first two results the space `V` is standard (`V.IsStd`: all signs are
@@ -39,11 +39,16 @@ principal polarization. The proof is by Fourier inversion on a finite abelian gr
 Mumford, Tata lectures on theta I.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 open NumberField Complex ComplexConjugate Pointwise
 
-namespace New
+namespace ThetaFunction
 
 open WeilData stdLattice Space
 
@@ -325,13 +330,13 @@ lemma IsThetaFunction.sum_ratShift_sum_signedShift
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
     (hδ_ne : δ ≠ 0) (hF : IsThetaFunction (star δ • idealLattice E n) F) :
-    ∑ i : Y, New.ratShift (-y i) (∑ j : Γ, signedShift (-γ j) (New.ratShift (y i) F)) =
+    ∑ i : Y, ThetaFunction.ratShift (-y i) (∑ j : Γ, signedShift (-γ j) (ThetaFunction.ratShift (y i) F)) =
       (Fintype.card Y : ℂ) • F := by
   -- Conjugating `S_(-γ)` by `T_y` multiplies it by a character of `y`; summing over `y` leaves
   -- only the `γ` in `δ̄ 𝔞₀ⁿ`.
   classical
   have h_conj (x z : n → E) :
-      New.ratShift (-z) (signedShift x (New.ratShift z F)) = ratPhase x z • signedShift x F := by
+      ThetaFunction.ratShift (-z) (signedShift x (ThetaFunction.ratShift z F)) = ratPhase x z • signedShift x F := by
     rw [signedShift_apply, ratShift_comm x, map_smul, map_smul, ratShift_neg_ratShift,
       signedShift_apply, smul_comm]
   obtain ⟨j₀, hj₀ : ∀ j, γ j ∈ star δ • idealLattice E n ↔ j = j₀⟩ := hγ.exists_mem_iff_eq
@@ -340,20 +345,22 @@ lemma IsThetaFunction.sum_ratShift_sum_signedShift
     _ = (Fintype.card Y : ℂ) • signedShift (-γ j₀) F := by
         simp [fun j ↦ sum_ratPhase_inv_smul hy hδ_ne (neg_mem (hγ.mem j)), hj₀]
     _ = (Fintype.card Y : ℂ) • F := by rw [hF.signedShift_eq _ (neg_mem ((hj₀ j₀).2 rfl))]
+open UnitaryGroups.Space in
 /-- The Fourier coefficient of the theta function, read by evaluating the averaged translate and
 the vacuum at a reference point. -/
-noncomputable def Space.thetaFourierCoefficient {ε : n → ℤˣ} (V : Space E n ε)
+noncomputable def _root_.UnitaryGroups.Space.thetaFourierCoefficient {ε : n → ℤˣ} (V : Space E n ε)
     (γ : Γ → n → E) (F : (InfinitePlace E × n → ℂ) → ℂ) (y : n → E)
     (q : InfinitePlace E × n → ℂ) : ℂ :=
   (∑ j : Γ, signedShift (-γ j) (ratShift y F) q) / entireTheta V.vacElem q
 
+open UnitaryGroups.Space in
 /-- Fourier inversion for theta functions in a standard space `V` (all signs are `+1`, the point is
 the identity). Let `δ` be integral with `δ δ̄ = N ≠ 0` and `F` a theta function for `δ̄ 𝔞₀ⁿ`, where
 `𝔞₀ⁿ = idealLattice E n`: `F` is entire and fixed by the signed translations `signedShift` along
 `δ̄ 𝔞₀ⁿ`. Let `y`, `γ` represent `δ⁻¹ 𝔞₀ⁿ⧸𝔞₀ⁿ` and `𝔞₀ⁿ⧸δ̄ 𝔞₀ⁿ`. With `T_y = ratShift y`, the sum
 of the `signedShift (-γ) (T_y F)` is a multiple `c_y ϑ` of the theta function `ϑ` of the vacuum, and
 `∑ c_y T_(-y) ϑ = N ^ r F`, with `r` the number of elements of `InfinitePlace E × n`. -/
-lemma Space.thetaFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
+lemma _root_.UnitaryGroups.Space.thetaFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
     (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N)
@@ -385,13 +392,15 @@ lemma Space.thetaFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [
     _ = (N : ℂ) ^ Fintype.card (InfinitePlace E × n) • F := by
         rw [(card_representatives_idealLattice hy hγ hδ hN_ne hN).1, Nat.cast_pow]
 
+open UnitaryGroups.Space in
 /-- The Fourier coefficient of a Weil vector is the inner product of the vacuum with the
 finite average of its translated vectors. -/
-noncomputable def Space.weilFourierCoefficient {ε : n → ℤˣ} (V : Space E n ε)
+noncomputable def _root_.UnitaryGroups.Space.weilFourierCoefficient {ε : n → ℤˣ} (V : Space E n ε)
     (γ : Γ → n → E) (φ : 𝒮 V) (y : n → E) : ℂ :=
   V.dataInner V.vacElem
     (∑ j : Γ, V.finHeisenbergOp (finiteImage (γ j)) (V.ϱ (finVec (finiteImage (-y))) φ))
 
+open UnitaryGroups.Space in
 /-- Fourier inversion in a standard space `V` (all signs are `+1`, the point is the identity). Let
 `δ` be integral with `δ δ̄ = N ≠ 0` and let the theta function `entireTheta φ` of a vector `φ` of
 `𝒮 V` be entire and fixed by the signed translations along `δ̄ 𝔞₀ⁿ`, where `𝔞₀ⁿ = idealLattice E n`.
@@ -405,7 +414,7 @@ and `finVec` multiplies by it) and infinite part zero, and `r` is the number of 
 This is used instead of the upper bound in Frobenius's formula for the dimension of a space of
 classical theta functions (the Pfaffian of the Riemann form), for the lattice `δ̄ 𝔞₀ⁿ` and theta
 functions of the form `entireTheta φ` only. -/
-theorem Space.weilFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
+theorem _root_.UnitaryGroups.Space.weilFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
     (hδ : (δ : 𝔸f E) ∈ Ô E) (hN_ne : N ≠ 0) (hN : δ * star δ = N) {φ : 𝒮 V}
@@ -434,17 +443,19 @@ theorem Space.weilFourierCoefficient_spec {ε : n → ℤˣ} (V : Space E n ε) 
 
 end Inversion
 
+open UnitaryGroups.Space in
 /-- Reconstruct the Weil vector of a theta function from the supplied representatives and
 a reference point of the vacuum theta function. -/
-noncomputable def Space.thetaFourierReconstruction {ε : n → ℤˣ} (V : Space E n ε)
+noncomputable def _root_.UnitaryGroups.Space.thetaFourierReconstruction {ε : n → ℤˣ} (V : Space E n ε)
     {Y Γ : Type} [Fintype Y] [Fintype Γ] (y : Y → n → E) (γ : Γ → n → E)
     (N : ℕ) (F : (InfinitePlace E × n → ℂ) → ℂ)
     (q : InfinitePlace E × n → ℂ) : 𝒮 V :=
   ((N : ℂ) ^ Fintype.card (InfinitePlace E × n))⁻¹ •
     ∑ i : Y, V.thetaFourierCoefficient γ F (y i) q • V.ϱ (finVec (finiteImage (y i))) V.vacElem
 
+open UnitaryGroups.Space in
 /-- The reconstructed vector lies in the finite part and has the given theta function. -/
-lemma Space.thetaFourierReconstruction_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
+lemma _root_.UnitaryGroups.Space.thetaFourierReconstruction_spec {ε : n → ℤˣ} (V : Space E n ε) [V.IsStd]
     {Y Γ : Type} [Fintype Y] [Fintype Γ] {y : Y → n → E} {γ : Γ → n → E}
     (hy : IsRepresentativeSystem y (δ⁻¹ • idealLattice E n) (idealLattice E n))
     (hγ : IsRepresentativeSystem γ (idealLattice E n) (star δ • idealLattice E n))
@@ -469,8 +480,9 @@ noncomputable def finTranslatePhase (a b x : n → 𝔸f E) : 𝔸f E :=
 noncomputable def finTranslatePoint (a b x : n → 𝔸f E) : n → 𝔸f E :=
   x + (a + b)
 
+open UnitaryGroups.Space in
 /-- The sum of finite translated vectors evaluates at the translated points with character phases. -/
-lemma Space.sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {J : Type}
+lemma _root_.UnitaryGroups.Space.sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {J : Type}
     [Fintype J] (a : J → n → 𝔸f E) (b x : n → 𝔸f E) (φ : 𝒮 V) :
     (∑ j : J, V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ)) (finVec x) =
       ∑ j : J, selfDualAddChar E (finTranslatePhase (a j) b x) *
@@ -485,12 +497,13 @@ lemma Space.sum_finHeisenbergOp_apply_eq {ε : n → ℤˣ} (V : Space E n ε) {
   rw [← theta_rho]
   simp only [map_sum, theta_rho, h_term, finTranslatePoint, w]
 
+open UnitaryGroups.Space in
 /-- Let the values of a vector `φ` of `𝒮 V` at the points `finVec x` with infinite part zero be
 integral at `p`, that is, of norm at most `1` under the embedding `ιₚ : ℂ → ℂ_[p]` given by the
 instance `PadicPlace p`. If a multiple `c • vac` of the vacuum `V.vacElem` is a sum of signed
 translates `V.finHeisenbergOp (a j)` of the translate `V.ϱ (finVec b) φ`, then the values of
 `c • vac` at these points are integral too. -/
-lemma Space.norm_mul_vacElem_le_one_of_eq_sum {ε : n → ℤˣ} (V : Space E n ε) {p : ℕ}
+lemma _root_.UnitaryGroups.Space.norm_mul_vacElem_le_one_of_eq_sum {ε : n → ℤˣ} (V : Space E n ε) {p : ℕ}
     [Fact p.Prime] [PadicPlace p] {φ : 𝒮 V} (hφ : ∀ x : n → 𝔸f E, ‖ιₚ (φ (finVec x))‖ ≤ 1)
     {c : ℂ} {J : Type} [Fintype J] {a : J → n → 𝔸f E} {b : n → 𝔸f E}
     (hc : c • V.vacElem = ∑ j : J, V.finHeisenbergOp (a j) (V.ϱ (finVec b) φ)) (x : n → 𝔸f E) :
@@ -506,4 +519,4 @@ lemma Space.norm_mul_vacElem_le_one_of_eq_sum {ε : n → ℤˣ} (V : Space E n 
   rw [map_mul, norm_mul, h_root j, one_mul]
   exact hφ (z j)
 
-end New
+end ThetaFunction

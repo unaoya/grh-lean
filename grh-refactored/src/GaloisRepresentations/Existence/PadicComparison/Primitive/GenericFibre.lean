@@ -9,27 +9,29 @@ public import GaloisRepresentations.PadicHodge.Cohomology.Etale.PadicTestAlgebra
 # The ring R[1/p] of a p-adic test and the square-zero extension W(R♭)[1/p]/(ker θ)²
 
 Let `c` be a p-adic test with ring R = `c.ProdRing`, a product of valuation rings over O_C. Put K =
-R[1/p] (`New.Variety.PadicTest.GenericRing`) and B = W(R♭)[1/p]/(ker θ)², where θ is Fontaine's map.
+R[1/p] (`Existence.Variety.PadicTest.GenericRing`) and B = W(R♭)[1/p]/(ker θ)², where θ is Fontaine's map.
 Since p is not a zero divisor in R, the map R → K is injective. B is a square-zero extension of K by
 K, and the map ℚ̄_p → K lifts uniquely to B over ℤ_p. Both constructions are functorial in `c`.
 
 ## Main definitions and results
 
-* `New.Variety.genericOver`, `New.Variety.thickeningOver`: `c ↦ K` and `c ↦ B` as functors to
+* `Existence.Variety.genericOver`, `Existence.Variety.thickeningOver`: `c ↦ K` and `c ↦ B` as functors to
   `k`-algebras.
-* `New.Variety.thickeningOver.exact_mulMu_proj`: `0 → K → B → K → 0` is exact; the first map comes
-  from multiplication by `μ` (`New.Period.mu`).
-* `New.Variety.exists_periodAlg_iso_genericAlg`, `New.Variety.hasZariskiDescent_genericOver`: `K` as
+* `Existence.Variety.thickeningOver.exact_mulMu_proj`: `0 → K → B → K → 0` is exact; the first map comes
+  from multiplication by `μ` (`PadicHodge.Period.mu`).
+* `Existence.Variety.exists_periodAlg_iso_genericAlg`, `Existence.Variety.hasZariskiDescent_genericOver`: `K` as
   a completed tensor product; Zariski descent.
 
 Notions from other files:
-* `New.Variety.PadicTest.TiltRing`: The tilt R♭, the inverse limit of R/p along Frobenius.
-* `New.Period.Ainf`: The ring A_inf of p-typical Witt vectors over the tilt O♭ of O_C.
+* `Existence.Variety.PadicTest.TiltRing`: The tilt R♭, the inverse limit of R/p along Frobenius.
+* `PadicHodge.Period.Ainf`: The ring A_inf of p-typical Witt vectors over the tilt O♭ of O_C.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap` for sources.
 -/
+
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
 
 @[expose] public section
 
@@ -37,7 +39,8 @@ noncomputable section
 
 /-! ## The ring R[1/p] and injectivity of R → R[1/p] -/
 
-namespace New.Variety.PadicTest
+namespace Existence.Variety.PadicTest
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 variable {p : ℕ} [ThePrime p] (c : PadicTest)
 
@@ -54,13 +57,14 @@ lemma eq_zero_of_algebraMap_genericRing (x : c.ProdRing)
     IsLocalization.Away.exists_of_eq (p : c.ProdRing) (hx.trans (map_zero _).symm)
   exact c.isLeftRegular_p.pow n hn
 
-end New.Variety.PadicTest
+end Existence.Variety.PadicTest
 
 /-! ## The square-zero extension W(R♭)[1/p]/(ker θ)² of R[1/p] -/
 
 section GenericFibreTests
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory Function Ideal WittVector Period Algebra IsLocalization RingHom PadicTest
   Functor CommAlgCat Quot FormallySmooth FormallyUnramified
@@ -343,8 +347,8 @@ def thickeningOver : PadicTest ⥤ CommAlg k where
     exact congrArg (⟦·⟧) (by simpa using! .symm (IsLocalization.map_map ..))
 
 /-- Let `Θ : C ⥤ PadicTest` and let `F : AbFunctor C`, a functor from `C` to abelian groups, be
-additive on idempotent partitions (`New.Variety.HasPartitions`) for the rings `R` of the tests
-`Θ(X)`. Then `F` satisfies Zariski descent (`New.Variety.HasZariskiDescent`) for the rings
+additive on idempotent partitions (`Existence.Variety.HasPartitions`) for the rings `R` of the tests
+`Θ(X)`. Then `F` satisfies Zariski descent (`Existence.Variety.HasZariskiDescent`) for the rings
 `R[1/p]`. -/
 lemma hasZariskiDescent_genericOver {C : Type 1} [Category C] (Θ : C ⥤ PadicTest) {F : AbFunctor C}
     (h : HasPartitions (Θ ⋙ ringFunctor) F) :
@@ -490,7 +494,7 @@ def teichmullerLift : tilt c →* thickeningOver c :=
 
 end thickeningOver
 
-end New.Variety
+end Existence.Variety
 
 end GenericFibreTests
 

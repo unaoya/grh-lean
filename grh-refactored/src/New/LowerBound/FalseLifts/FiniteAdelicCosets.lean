@@ -8,6 +8,8 @@ public import New.LowerBound.FalseLifts.HyperplaneSums -- shake: keep
 Finite covers by congruence cosets and expansions of compactly supported, locally constant data.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -340,7 +342,10 @@ lemma antitone_factorialBox : Antitone (factorialBox m S) := by
 
 end SmallCosets
 
-namespace IsSchwartzBruhat
+end New
+namespace Weil.IsSchwartzBruhat
+open New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E m : Type} [Field E] [CMType E] [Fintype m] [DecidableEq m]
   {S : Set (FinPlace E)} (Ψ : (m → 𝔸f E) → ℂ) [hΨ : IsSchwartzBruhat S Ψ]
@@ -398,7 +403,9 @@ lemma mem_of_eventually_coset (P : Submodule ℂ ((m → 𝔸f E) → ℂ))
     mem_factorialBox_iff_exists.2 ⟨0, zero_mem _, by simp [smul_sub, smul_smul, idem_mul_self]⟩
   exact ⟨p, hp, by simpa using add_mem h_idem hpy⟩
 
-end IsSchwartzBruhat
+end Weil.IsSchwartzBruhat
+namespace New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 end New
 

@@ -9,17 +9,17 @@ public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
 The analytic input to the bound for the odd part of Ш: one nonzero integer X of controlled size
 that, times c ^ (e + 1) - 1, lies in all the Stickelberger ideals for N and e.
 
-* `New.OddPart.IsStickelbergerBound`: the two properties required of X, as a structure.
-* `New.OddPart.exists_isStickelbergerBound`: such an X exists with X ≤ 2 ^ (N + e + 3) ^ 6, for
+* `Selmer.OddPart.IsStickelbergerBound`: the two properties required of X, as a structure.
+* `Selmer.OddPart.exists_isStickelbergerBound`: such an X exists with X ≤ 2 ^ (N + e + 3) ^ 6, for
   e ≥ 1.
 
 The idea: the generalised Bernoulli numbers of all characters mod N, corrected where they vanish for
 reasons of parity, are the eigenvalues of one integer matrix. Its determinant is nonzero
-(`New.OddPart.sum_mul_bernoulli_ne_zero`), is divisible by each eigenvalue, and is bounded by
+(`Selmer.OddPart.sum_mul_bernoulli_ne_zero`), is divisible by each eigenvalue, and is bounded by
 the Fourier series of the Bernoulli polynomial. Voronoi's congruence
-(`New.OddPart.voronoi_congruence_bernoulli`) links the Bernoulli numbers to the Stickelberger sums;
+(`Selmer.OddPart.voronoi_congruence_bernoulli`) links the Bernoulli numbers to the Stickelberger sums;
 it rests on a congruence for power sums along an arithmetic progression
-(`New.OddPart.exists_sq_dvd_factorial_mul_sum_pow_sub`).
+(`Selmer.OddPart.exists_sq_dvd_factorial_mul_sum_pow_sub`).
 
 ## Relation to the literature
 
@@ -34,11 +34,14 @@ Modern Number Theory, 2nd ed. 1990; for the untwisted statement also M. Eberl, K
 Archive of Formal Proofs 2024.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 open Finset DirichletCharacter Matrix Nat Polynomial Complex NeZero ZMod Real
 
-namespace New.OddPart
+namespace Selmer.OddPart
+open NumberFields.OddPart
 
 variable (N e : ℕ) [NeZero N]
 
@@ -384,7 +387,7 @@ lemma mul_sub_one_mul_le_two_pow_of_le {d : ℕ}
     lia
 
 /-- For `N, e ≥ 1` there is an integer `1 ≤ X ≤ 2^{(N+e+3)^6}` with the Stickelberger property
-`New.OddPart.IsStickelbergerBound N e X`, namely a divisibility condition for each prime together
+`Selmer.OddPart.IsStickelbergerBound N e X`, namely a divisibility condition for each prime together
 with a congruence for the Stickelberger sums. It comes from one integer matrix over the units mod
 `N` whose eigenvalues are built from the twisted Bernoulli sums; Voronoi's congruence links these
 sums to the Stickelberger sums.
@@ -460,4 +463,4 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) :
   rw [hu, h_parity]
   linear_combination -2 * u * hv
 
-end New.OddPart
+end Selmer.OddPart

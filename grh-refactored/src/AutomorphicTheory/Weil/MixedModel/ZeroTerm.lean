@@ -10,7 +10,7 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 
 This file works with a splitting (Witt decomposition) `D` of `V = (range l ⊕ range k) ⊥ ι V₀`.
 A vector `f` of `𝒮 V` is applied to an adelic vector `x` through its theta function:
-`f x = θ (ϱ(x) f)` (`New.Space.theta_rho`). The file defines the zero term ev = `D.zeroTerm` :
+`f x = θ (ϱ(x) f)` (`UnitaryGroups.Space.theta_rho`). The file defines the zero term ev = `D.zeroTerm` :
 𝒮 V → 𝒮 V₀ and the slices f[x] = `D.slice x f` = ev(ϱ(l x) f), and proves that the slices obey
 the mixed law. It shows that zero terms can be taken in stages and that the zero term depends only
 on `ι` and the span of `k`. It studies families obeying the mixed law at adapted points, bounds
@@ -18,26 +18,26 @@ sums of slices over rational points and writes θ_V as the sum of θ_{V₀} over
 
 ## Main definitions and results
 
-* `New.Space.Splitting.zeroTerm`: the zero term `𝒮 V → 𝒮 V₀`, the mean of `f (ι y + k b)` over
-  `b ∈ 𝔸^p / E^p`; `New.Space.Splitting.slice x` is `D.zeroTerm ∘L V.ϱ (D.lAdelic *ᵥ x)`.
-* `New.Space.Splitting.tsum_enorm_slice_le`, `New.Space.Splitting.hasSum_theta_slice`:
+* `UnitaryGroups.Space.Splitting.zeroTerm`: the zero term `𝒮 V → 𝒮 V₀`, the mean of `f (ι y + k b)` over
+  `b ∈ 𝔸^p / E^p`; `UnitaryGroups.Space.Splitting.slice x` is `D.zeroTerm ∘L V.ϱ (D.lAdelic *ᵥ x)`.
+* `UnitaryGroups.Space.Splitting.tsum_enorm_slice_le`, `UnitaryGroups.Space.Splitting.hasSum_theta_slice`:
   over the rational points `ξ`, `∑_ξ ‖f[ξ]‖ ≤ M ‖f‖` and `θ_V f = ∑_ξ θ_{V₀} (f[ξ])`.
-* `New.Space.Splitting.IsAdapted.sliceVacuumCoefficient_spec`: for `g` adapted to `t`, the slices of
+* `UnitaryGroups.Space.Splitting.IsAdapted.sliceVacuumCoefficient_spec`: for `g` adapted to `t`, the slices of
   ω(g) vac are a nonzero constant times `‖vacuumFn (tᴴ x)‖ ^ 2` times the vacuum of `V₀`. The case
   of any `g` when `V₀` is zero needs the Iwasawa decomposition and is
-  `New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty`, in
+  `UnitaryGroups.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty`, in
   `AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTerms`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ ιV₀ over E: isotropic frames l, k with
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ ιV₀ over E: isotropic frames l, k with
   l*Jk = 1, an isometry ι from V₀ orthogonal to both, and rk V = rk V₀ + 2p.
-* `New.Space.Splitting.IsMixedLaw`: The law T x (ϱ(la + ιw + kb) f) = β(2x + a, b) ϱ(w) T (x + a) f
+* `UnitaryGroups.Space.Splitting.IsMixedLaw`: The law T x (ϱ(la + ιw + kb) f) = β(2x + a, b) ϱ(w) T (x + a) f
   of a mixed Schrödinger model, for maps `T x : 𝒮 V → 𝒮 V₀` with `x` in `𝔸^p`.
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄.
@@ -47,11 +47,17 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ThetaInvariance` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Space.Splitting
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+namespace Splitting
 
 /-!
 ## The zero term and the slices
@@ -71,7 +77,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E]
 /-- For a splitting, f in 𝒮(V) and an adelic vector y of V₀, the function b ↦ f(ιy + kb) on 𝔸^p
 is continuous and periodic under E^p. -/
 lemma isContPeriodic_along_k (y : n₀ → 𝔸 E) :
-    IsContPeriodic (New.ratVectors E p) fun b : p → 𝔸 E ↦ f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) := by
+    IsContPeriodic (NumberFields.ratVectors E p) fun b : p → 𝔸 E ↦ f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) := by
   refine ⟨by fun_prop, fun γ hγ x ↦ ?_⟩
   -- The vector `k γ` is rational, so `f` is quasi-periodic under it; at `z = ι y + k x` the factor
   -- `β (k γ) z` is 1, as `k` is orthogonal to itself and to `ι`.
@@ -85,7 +91,7 @@ lemma isContPeriodic_along_k (y : n₀ → 𝔸 E) :
 linear map from `𝒮 V` to `𝒮 V₀`. -/
 lemma exists_zeroTerm :
     ∃ L : 𝒮 V →L[ℂ] 𝒮 V₀, ∀ (f : 𝒮 V) (y : n₀ → 𝔸 E), L f y =
-      quotMean (New.ratVectors E p) fun b : p → 𝔸 E ↦ f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) := by
+      quotMean (NumberFields.ratVectors E p) fun b : p → 𝔸 E ↦ f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) := by
   -- Take a point g that splits the coordinates of V into those of the hyperbolic space and of V₀.
   -- The mean ℓ along range k, read through ω(g), satisfies ℓ(w ⊠ v) = c(w) θ(v). So L ω(g) has
   -- to be c ⊠ 1, which is bounded on the translated vacua and hence extends to 𝒮(V).
@@ -96,14 +102,14 @@ lemma exists_zeroTerm :
   have h_coord (w : n₀ → 𝔸 E) : D.iAdelic *ᵥ w = g.adeleMatrix *ᵥ (0 ⊕ᵥ w) ∘ e.symm := by
     simpa [adaptedFrameMatrix, submatrix_mulVec_equiv, frameAt, fromCols_mul_fromBlocks] using
       congrArg (mulVec · (0 ⊕ᵥ w)) hg
-  let F (q : (p → 𝔸 E) ⧸ New.ratVectors E p) : 𝒮 V →L[ℂ] ℂ :=
+  let F (q : (p → 𝔸 E) ⧸ NumberFields.ratVectors E p) : 𝒮 V →L[ℂ] ℂ :=
     V.rawTheta ∘L V.ϱ (D.iAdelic *ᵥ 0 + D.kAdelic *ᵥ q.out) ∘L V.ω g
   obtain ⟨ℓ, hℓ⟩ : ∃ ℓ : 𝒮 V →L[ℂ] ℂ, ∀ f,
-      ℓ f = quotMean (New.ratVectors E p) fun b ↦ V.ω g f (D.iAdelic *ᵥ 0 + D.kAdelic *ᵥ b) :=
+      ℓ f = quotMean (NumberFields.ratVectors E p) fun b ↦ V.ω g f (D.iAdelic *ᵥ 0 + D.kAdelic *ᵥ b) :=
     ⟨_, strongIntegral_apply _ F fun f ↦ (D.isContPeriodic_along_k _ 0).integrable_out⟩
   -- Translating along the coordinates of V₀ moves the base point of the mean.
   have h_shift (y : n₀ → 𝔸 E) (f : 𝒮 V) : ℓ (V.ϱ ((0 ⊕ᵥ y) ∘ e.symm) f) =
-      quotMean (New.ratVectors E p) fun b ↦ V.ω g f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) := by
+      quotMean (NumberFields.ratVectors E p) fun b ↦ V.ω g f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) := by
     simp [hℓ, ← h_coord, D.beta_eq_coords, add_comm, omega_rho]
   have h_prod (y : n₀ → 𝔸 E) (w : 𝒮 (hyperbolicSpace E p)) (v : 𝒮 V₀) :
       boxProd hs w (V₀.ϱ y v) = V.ϱ ((0 ⊕ᵥ y) ∘ e.symm) (boxProd hs w v) := by
@@ -148,7 +154,7 @@ noncomputable def zeroTerm : 𝒮 V →L[ℂ] 𝒮 V₀ := D.exists_zeroTerm.cho
 
 /-- The zero term of f at y is the mean of f(ιy + kb) over b in 𝔸^p / E^p. -/
 lemma zeroTerm_apply (y : n₀ → 𝔸 E) : D.zeroTerm f y =
-    quotMean (New.ratVectors E p) fun b : p → 𝔸 E ↦ f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) :=
+    quotMean (NumberFields.ratVectors E p) fun b : p → 𝔸 E ↦ f (D.iAdelic *ᵥ y + D.kAdelic *ᵥ b) :=
   D.exists_zeroTerm.choose_spec f y
 
 /-- For a Witt decomposition `D` of `V` with isotropic frame `k` and complement `V₀`, the zero term
@@ -166,7 +172,7 @@ lemma zeroTerm_rho_iAdelic : D.zeroTerm (V.ϱ (D.iAdelic *ᵥ x) f) = V₀.ϱ x 
   simp [zeroTerm_apply, D.beta_eq_coords, add_right_comm, mulVec_add]
 
 /-- The slice at x in 𝔸^p: the bounded map f ↦ f[x] = ev(ϱ(lx)f) from 𝒮(V) to 𝒮(V₀), where ev is the
-zero term `New.Space.Splitting.zeroTerm`. -/
+zero term `UnitaryGroups.Space.Splitting.zeroTerm`. -/
 noncomputable def slice (x : p → 𝔸 E) : 𝒮 V →L[ℂ] 𝒮 V₀ := D.zeroTerm ∘L V.ϱ (D.lAdelic *ᵥ x)
 
 lemma slice_zero : D.slice 0 = D.zeroTerm := by
@@ -175,16 +181,22 @@ lemma slice_zero : D.slice 0 = D.zeroTerm := by
 
 /-- For a Witt decomposition `D` of `V` as `(l E^p ⊕ k E^p) ⊥ ι V₀`, the slices
 `D.slice x : f ↦ f[x]` (x in 𝔸^p) satisfy the mixed Schrödinger law
-`New.Space.Splitting.IsMixedLaw`: (ϱ(la + ιw + kb)f)[x] = ψ(½ȷ b*(2x + a)) ϱ(w) f[x + a], for x, a,
+`UnitaryGroups.Space.Splitting.IsMixedLaw`: (ϱ(la + ιw + kb)f)[x] = ψ(½ȷ b*(2x + a)) ϱ(w) f[x + a], for x, a,
 b in 𝔸^p, w an adelic vector of V₀ and f in 𝒮(V). Here the phase is the bicharacter `β (2 x + a) b`
 of `adelicHeisenberg E 1`, and ȷ = −ȷ̄ is the element of E from the Weil data. -/
 @[simp]
 lemma isMixedLaw_slice : D.IsMixedLaw D.slice :=
   isMixedLaw_comp_rho _ D.zeroTerm_rho_kAdelic D.zeroTerm_rho_iAdelic
 
-end New.Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 /-! ## Zero terms in stages and independence of the splitting -/
 
@@ -212,7 +224,7 @@ variable [Fintype p] [DecidableEq p] {V V₀} (D : V.Splitting V₀ p) (D' : V�
 
 omit [DecidableEq p] [Fintype q] [DecidableEq q] in
 lemma map_mulVec_mem_ratVectors (c : Matrix q p E) :
-    ∀ b ∈ New.ratVectors E p, c.map toAdele *ᵥ b ∈ New.ratVectors E q := by
+    ∀ b ∈ NumberFields.ratVectors E p, c.map toAdele *ᵥ b ∈ NumberFields.ratVectors E q := by
   rintro _ ⟨a, rfl⟩
   exact ⟨c *ᵥ a, funext (toAdele.map_mulVec c a)⟩
 
@@ -235,15 +247,15 @@ lemma zeroTerm_comp [WeilData E]
     .mk' (fun a ↦ a.2 ⊕ᵥ a.1) (by simp [funext_iff])
   have hφ : Continuous φ :=
     Homeomorph.sumArrowHomeomorphProdArrow.continuous_invFun.comp continuous_swap
-  have h_rat : ∀ a ∈ New.ratVectors E q, ∀ b ∈ New.ratVectors E p,
-      φ (a, b) ∈ New.ratVectors E (p ⊕ q) := by simp_all [φ, mem_ratVectors]
+  have h_rat : ∀ a ∈ NumberFields.ratVectors E q, ∀ b ∈ NumberFields.ratVectors E p,
+      φ (a, b) ∈ NumberFields.ratVectors E (p ⊕ q) := by simp_all [φ, mem_ratVectors]
   have h_point (a : q → 𝔸 E) (b : p → 𝔸 E) :
       (D.comp D').iAdelic *ᵥ y + (D.comp D').kAdelic *ᵥ φ (a, b) =
         D.iAdelic *ᵥ (D'.iAdelic *ᵥ y + D'.kAdelic *ᵥ a) + D.kAdelic *ᵥ b := by
     simp [φ, iAdelic, ratMap, comp, Matrix.mul_assoc, kAdelic, fromCols_map, mulVec_add,
       add_right_comm, add_assoc]
-  rw [zeroTerm_apply, ← quotMean_quotMean (New.ratVectors E q) (isContPeriodic_along_k f _)
-    (New.ratVectors E p) φ hφ h_rat fun b ↦ ⟨(b ∘ Sum.inr, b ∘ Sum.inl), Sum.elim_comp_inl_inr b⟩]
+  rw [zeroTerm_apply, ← quotMean_quotMean (NumberFields.ratVectors E q) (isContPeriodic_along_k f _)
+    (NumberFields.ratVectors E p) φ hφ h_rat fun b ↦ ⟨(b ∘ Sum.inr, b ∘ Sum.inl), Sum.elim_comp_inl_inr b⟩]
   simp only [h_point, zeroTerm_apply]
 
 /-- If the frame k′ of a second splitting D′ of V over V₀ has no l-coordinate in D and both
@@ -281,36 +293,42 @@ lemma zeroTerm_congr [WeilData E] (D : V.Splitting V₀ p) (D' : V.Splitting V�
   -- The change of frame is the rational Gram matrix `D'.lᴴ * V.J * D.k`.
   have h_change : D'.kCoord * D.kAdelic = (D'.lᴴ * V.J * D.k).map toAdele :=
     V.gram_at_point_eq_map D'.l D.k
-  have h_rat : ∀ a ∈ New.ratVectors E p, (D'.kCoord * D.kAdelic) *ᵥ a ∈ New.ratVectors E q := by
+  have h_rat : ∀ a ∈ NumberFields.ratVectors E p, (D'.kCoord * D.kAdelic) *ᵥ a ∈ NumberFields.ratVectors E q := by
     simpa only [h_change] using map_mulVec_mem_ratVectors (D'.lᴴ * V.J * D.k)
   -- Pull the mean over `𝔸^q / E^q` back along the change of frame.
   ext f y
-  rw [zeroTerm_apply, ← quotMean_comp (New.ratVectors E p) φ (isContPeriodic_along_k f _) h_rat
+  rw [zeroTerm_apply, ← quotMean_comp (NumberFields.ratVectors E p) φ (isContPeriodic_along_k f _) h_rat
     h_surj (toLin' _).continuous_on_pi]
   simp [φ, hiA, h_span_symm, zeroTerm_apply]
 
 end Splitting
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
-namespace New.Space.Splitting
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+namespace Splitting
 
 /-!
 ## Vacua and named finite data in the mixed model at adapted points
 
 This section treats any family `T` of maps that obeys the law of a mixed Schrödinger model of a
-splitting `V = l Eᵖ ⊕ V₀ ⊕ k Eᵖ` (`New.Space.Splitting.IsMixedLaw`), at a point `g` adapted to `t`
-(`New.Space.Splitting.IsAdapted`). The slices `New.Space.Splitting.slice` are such a family.
+splitting `V = l Eᵖ ⊕ V₀ ⊕ k Eᵖ` (`UnitaryGroups.Space.Splitting.IsMixedLaw`), at a point `g` adapted to `t`
+(`UnitaryGroups.Space.Splitting.IsAdapted`). The slices `UnitaryGroups.Space.Splitting.slice` are such a family.
 
-* `New.Space.Splitting.IsAdapted.omega_projOn_adelic_of_isMixedLaw`: the values of `T` on a
+* `UnitaryGroups.Space.Splitting.IsAdapted.omega_projOn_adelic_of_isMixedLaw`: the values of `T` on a
   vector that is a vacuum above a set `S` of finite places and its conjugate.
-* `New.Space.Splitting.IsAdapted.mixedVacuumCoefficient_spec`: the law determines the values
+* `UnitaryGroups.Space.Splitting.IsAdapted.mixedVacuumCoefficient_spec`: the law determines the values
   of `T` on ω(g) vac up to a constant.
-* `New.Space.Splitting.IsAdapted.omega_schrodingerOp_of_isMixedLaw`: the datum named by `Ψ` becomes
-  the datum named by the partial Fourier transform `New.Space.Splitting.sliceDatum` of `Ψ`.
+* `UnitaryGroups.Space.Splitting.IsAdapted.omega_schrodingerOp_of_isMixedLaw`: the datum named by `Ψ` becomes
+  the datum named by the partial Fourier transform `UnitaryGroups.Space.Splitting.sliceDatum` of `Ψ`.
 
 `S.conjClosure` is the union of `S` and its conjugate, `idem S • x` the part of `x` above `S`,
-`New.integralBox n S` the vectors integral on `S`, `New.finVec x` the adelic vector `(0, α x)`,
+`Weil.integralBox n S` the vectors integral on `S`, `Weil.finVec x` the adelic vector `(0, α x)`,
 and `half` the finite adele `1/2`.
 -/
 
@@ -513,7 +531,7 @@ to `t` (`g⁻¹ (l (t⁻¹)ᴴ, k t, ι)` has orthonormal columns at every infin
 entries) and `T` obeying the law of a mixed Schrödinger model (`D.IsMixedLaw`), let `F = ω(g) P f`,
 where `P = V.projOn S` is the mean of the finite Heisenberg operators over `Ô^n` above `S ∪ S̄` and
 `S̄` is the set of conjugate places. For an adelic point `y`, the value `T (t⁻¹ᴴ y) F` vanishes
-unless the finite coordinate `α⁻¹ y_f` (`New.finCoord`) is integral at every place of `S ∪ S̄`. In
+unless the finite coordinate `α⁻¹ y_f` (`Weil.finCoord`) is integral at every place of `S ∪ S̄`. In
 that case it equals `V₀.projOn S (T (t⁻¹ᴴ y') F)`, where `y'` is `y` with its finite part above
 `S ∪ S̄` removed. -/
 lemma IsAdapted.omega_projOn_adelic_of_isMixedLaw {E : Type u_1} {n : Type u_2} {n₀ : Type u_3}
@@ -607,7 +625,7 @@ lemma IsAdapted.mixedVacuumCoefficient_spec {E : Type u_1} {n : Type u_3} {n₀ 
 
 /-- Let `S` be disjoint from its conjugate `S̄`, `Ψ` Schwartz–Bruhat above `S` and `g` adapted to
 `t`. The value of `ω(g) (Ψ ⊗ f)` at the finite point `x` is `Ψ_x ⊗` applied to the value of
-`ω(g) P f` at the part of `x` off `S ∪ S̄`. Here `⊗` is `New.Space.schrodingerOp`, and
+`ω(g) P f` at the part of `x` off `S ∪ S̄`. Here `⊗` is `UnitaryGroups.Space.schrodingerOp`, and
 `P = V.projOn S` is the mean of the finite Heisenberg operators over `Ô^n` above `S ∪ S̄`.
 `Ψ_x` (`sliceDatum`) is y ↦ ∫ ψ_f(ȷαᾱ x*b_S) Ψ(g⁻¹(l t*⁻¹x + ιy + ktb)) db over `b` integral off
 `S`, with `α` the finite idele of the Weil data. The value at the finite point `x` means the value
@@ -691,7 +709,7 @@ end MixedModelNames
 /-!
 ## Sums over rational points, θ as a sum of slices, and the slices of the vacuum
 
-* `New.Space.Splitting.exists_tsum_slice_le`: a bound on `∑_ξ ‖f[φ ξ]‖` along any additive map
+* `UnitaryGroups.Space.Splitting.exists_tsum_slice_le`: a bound on `∑_ξ ‖f[φ ξ]‖` along any additive map
   `φ`. The bound is `#(φ⁻¹B) · M · ‖f‖`, with a compact `B` and a constant `M` that are independent
   of `φ` and `f`; it may be infinite.
 -/
@@ -753,13 +771,13 @@ lemma hasSum_theta_slice :
     HasSum (fun x : p → E ↦ V₀.θ (D.slice (toAdele ∘ x) f)) (V.θ f) := by
   -- Fourier inversion at 0 for the periodic function b ↦ f(k b) on 𝔸^p: the numbers
   -- θ(`D.slice ξ f`) are its Fourier coefficients for the characters b ↦ β(b, ξ)².
-  have h_dual : IsDualFamily (New.ratVectors E p) fun ξ b ↦
+  have h_dual : IsDualFamily (NumberFields.ratVectors E p) fun ξ b ↦
       (adelicHeisenberg E 1).β b ((stdSpace E p).vecAtPoint ξ) ^ 2 := by
     convert (stdSpace E p).isDualFamily_beta_sq
     ext
     simp [mem_ratVectors_iff]
   have h_coeff (ξ : p → E) : V₀.θ (D.slice (toAdele ∘ ξ) f) =
-      quotMean (New.ratVectors E p) fun b : p → 𝔸 E ↦
+      quotMean (NumberFields.ratVectors E p) fun b : p → 𝔸 E ↦
         (adelicHeisenberg E 1).β b ((stdSpace E p).vecAtPoint ξ) ^ 2 *
           f (D.iAdelic *ᵥ 0 + D.kAdelic *ᵥ b) := by
     -- The theta functional of V₀ is evaluation at 0.
@@ -845,6 +863,9 @@ lemma IsAdapted.slice_omega_eq_integral {g : G E s} {t : GL p (𝔸 E)}
 
 end RationalSums
 
-end New.Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 end

@@ -7,10 +7,10 @@ public import Mathlib.RingTheory.Ideal.Colon
 /-!
 # The imaginary quadratic field ℚ(√−d): characters, Frobenius and splitting of primes
 
-This file studies the imaginary quadratic field `K = ℚ(√-d)` (`New.QuadField`) for `d ≡ 3 mod 4`,
-realised inside `ℂ`, and the Dirichlet characters attached to it. Throughout, `New.chiK d p` is the
-Legendre symbol `(p / d)` of `p` modulo the prime `d`, and `New.QuadField.betaK d` is the algebraic
-integer `(1 + √-d) / 2`. A finite place of `K` (`New.FinPlace`) is a nonzero prime of its ring of
+This file studies the imaginary quadratic field `K = ℚ(√-d)` (`NumberFields.QuadField`) for `d ≡ 3 mod 4`,
+realised inside `ℂ`, and the Dirichlet characters attached to it. Throughout, `NumberFields.chiK d p` is the
+Legendre symbol `(p / d)` of `p` modulo the prime `d`, and `NumberFields.QuadField.betaK d` is the algebraic
+integer `(1 + √-d) / 2`. A finite place of `K` (`NumberFields.FinPlace`) is a nonzero prime of its ring of
 integers. Below, `w` is a finite place that contains the rational prime `p`, and `w.q` is its
 absolute norm. For a prime `d ≡ 7 mod 8` the file determines the ring of integers and the different
 of `K`. For `d ≡ 3 mod 4` it shows how a rational prime `p` decomposes in `K`. It also proves two
@@ -18,22 +18,24 @@ consequences of lifting the exponent at `2` for integers, which do not involve `
 
 ## Main definitions and results
 
-* `New.chiK`, `New.quadTwist`: the Legendre symbol `(·/d)` as an integer-valued character, and its
+* `NumberFields.chiK`, `NumberFields.quadTwist`: the Legendre symbol `(·/d)` as an integer-valued character, and its
   product with a complex character `χ` modulo `N`, a character modulo `N * d`.
-* `New.QuadField`: the field. For `d ≡ 3` modulo `4` it is a quadratic CM field
-  (the degree is `New.QuadField.finrank_eq_two`). For a prime `d ≡ 3` modulo `4` it embeds in any
+* `NumberFields.QuadField`: the field. For `d ≡ 3` modulo `4` it is a quadratic CM field
+  (the degree is `NumberFields.QuadField.finrank_eq_two`). For a prime `d ≡ 3` modulo `4` it embeds in any
   field of characteristic zero with a primitive `d`-th root of unity
-  (`New.QuadField.embOfPrimitiveRoot`).
-* `New.QuadField.different_eq_span_and_adjoin_betaK`: for a prime `d ≡ 7` modulo `8`, the integers
+  (`NumberFields.QuadField.embOfPrimitiveRoot`).
+* `NumberFields.QuadField.different_eq_span_and_adjoin_betaK`: for a prime `d ≡ 7` modulo `8`, the integers
   of `K` are `ℤ[(1 + √-d) / 2]` and the different is `(√-d)`.
-* `New.FinPlace.q_eq_pow_inertiaDeg`, `New.FinPlace.inertiaDeg_dvd_iff_forall_pow_eq`: the norm of
+* `NumberFields.FinPlace.q_eq_pow_inertiaDeg`, `NumberFields.FinPlace.inertiaDeg_dvd_iff_forall_pow_eq`: the norm of
   `w` is `p ^ f` with `f` the residue degree, and `f` is the order of Frobenius;
-  `New.FinPlace.exists_q_eq_pow` states both together.
-* `New.QuadField.q_eq_iff_chiK_ne_neg_one`: for `d` a prime `≡ 7 mod 8`
-  (`New.PrimeSevenModEight`), `w` has degree one iff the Legendre symbol `(p / d)` is not `-1`.
-* `New.QuadField.span_eq_or_exists_span_eq_mul`: `p` is inert in `K`, or it is the product of two
-  places of degree one; `New.QuadField.cofactorPlace_spec` describes all the places above `p`.
+  `NumberFields.FinPlace.exists_q_eq_pow` states both together.
+* `NumberFields.QuadField.q_eq_iff_chiK_ne_neg_one`: for `d` a prime `≡ 7 mod 8`
+  (`NumberFields.PrimeSevenModEight`), `w` has degree one iff the Legendre symbol `(p / d)` is not `-1`.
+* `NumberFields.QuadField.span_eq_or_exists_span_eq_mul`: `p` is inert in `K`, or it is the product of two
+  places of degree one; `NumberFields.QuadField.cofactorPlace_spec` describes all the places above `p`.
 -/
+
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -49,7 +51,7 @@ section QuadField
 
 open NumberField Complex Polynomial InfinitePlace Module IntermediateField AddChar
 
-namespace New
+namespace NumberFields
 
 instance (d : Nat.Primes) : Fact d.val.Prime := ⟨d.prop⟩
 
@@ -76,7 +78,7 @@ def entireL : ℂ → ℂ := if χ = 1 then DirichletCharacter.LFunctionTrivChar
 
 /-- The real number `γ - Re L'/L(1, χ_K)`, with `γ` Euler's constant. The character is written as
 the twist by `(·/d)` of the character modulo `1`, which for `d ≡ 3 mod 4` is `χ_K` at level
-`1 * d`. For odd `d` it is not principal, so `New.entireL` of it is its `L`-function. -/
+`1 * d`. For odd `d` it is not principal, so `NumberFields.entireL` of it is its `L`-function. -/
 def chowlaSelbergConst : ℝ :=
   Real.eulerMascheroniConstant - (logDeriv (entireL (quadTwist (N := 1) 1 d)) 1).re
 end Characters
@@ -269,11 +271,11 @@ lemma different_eq_span_and_adjoin_betaK [PrimeSevenModEight d] :
 
 end QuadField
 
-end New
+end NumberFields
 
 end QuadField
 
-namespace New
+namespace NumberFields
 
 open Complex NumberField
 
@@ -284,7 +286,7 @@ def quadGen (d : ℕ) : ℂ := (1 + I * √d) / 2
 def quadInt (d : ℕ) : Subring ℂ :=
   ((algebraMap (QuadField d) ℂ).comp (algebraMap (𝓞 (QuadField d)) (QuadField d))).range
 
-end New
+end NumberFields
 
 /-! ## Residue degrees, Frobenius, and 2-adic lifting the exponent -/
 
@@ -294,7 +296,7 @@ open NumberField Ideal Ideal.Quotient FiniteField legendreSym CharP ZMod Int
 
 attribute [local instance] Quotient.field ZMod.algebra
 
-namespace New
+namespace NumberFields
 
 variable (F : Type*) [Field F] [NumberField F] (d p : ℕ) [hp : Fact p.Prime]
 
@@ -513,7 +515,7 @@ lemma two_pow_le_of_pow_eq_one {q : ℤ} (hq_one : 1 < q.natAbs) {o s : ℕ} (ho
   · exact key (x := q - 1) (by grind) (by grind) h_dvd
   · exact key (x := q + 1) (by grind) (by grind) h_dvd
 
-end New
+end NumberFields
 
 end PrimesInK
 
@@ -524,7 +526,7 @@ section QuadFieldSplitting
 open Ideal IsDedekindDomain HeightOneSpectrum Quotient
 open scoped NumberField
 
-namespace New.QuadField
+namespace NumberFields.QuadField
 
 variable {d p : ℕ} [Fact (d % 4 = 3)] [hp : Fact p.Prime] (w : FinPlace (QuadField d))
 
@@ -662,7 +664,7 @@ lemma cofactorPlace_spec (hw : (p : 𝓞 (QuadField d)) ∈ w.asIdeal) :
     rw [h_place]
     exact ⟨w.mem_asIdeal_iff_of_span_eq_mul h_span, .inr ⟨norm_w, norm_J, h_span⟩⟩
 
-end New.QuadField
+end NumberFields.QuadField
 
 end QuadFieldSplitting
 

@@ -9,12 +9,14 @@ The bounds apply to a compactly supported smooth amplitude multiplied by an expo
 The order of decay comes from repeated integration by parts in the frequency direction.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 /-!
 ## Decay of Fourier transforms by integration by parts
 
-The estimate `New.exists_pow_mul_norm_fourier_le` is proved by induction on the order of decay, with
+The estimate `Analysis.exists_pow_mul_norm_fourier_le` is proved by induction on the order of decay, with
 one integration by parts at each step. Two lemmas prepare that step: a lower bound for the factor
 by which the integration by parts multiplies the Fourier transform, and the product rule for
 `g * exp (h / a)`.
@@ -26,7 +28,7 @@ open Complex Real SchwartzMap FourierTransform ContDiff MeasureTheory LineDeriv
 
 /-- For a vector `b` of a real inner product space and `v = ‖b‖⁻¹ • b` (which is `0` if `b = 0`),
 the number `i + 2 π i ⟪b, v⟫` has norm at least `1 + ‖b‖`: its imaginary part is `1 + 2 π ‖b‖`. -/
-lemma New.one_add_norm_le_norm_I_add_inner {V : Type*} [NormedAddCommGroup V]
+lemma Analysis.one_add_norm_le_norm_I_add_inner {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (b : V) :
     1 + ‖b‖ ≤ ‖(Complex.I + 2 * π * Complex.I * inner ℝ b (‖b‖⁻¹ • b) : ℂ)‖ := by
   have h_inner : inner ℝ b (‖b‖⁻¹ • b) = ‖b‖ := by simp [inner_smul_right, field, sq]
@@ -35,6 +37,7 @@ lemma New.one_add_norm_le_norm_I_add_inner {V : Type*} [NormedAddCommGroup V]
     _ = (Complex.I + 2 * π * Complex.I * inner ℝ b (‖b‖⁻¹ • b) : ℂ).im := by simp [h_inner]
     _ ≤ _ := im_le_norm _
 
+open Analysis in
 /-- The product rule for the derivative of `g * exp (h / a)` in the direction `v`. -/
 lemma fderiv_mul_exp_div_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {g h : E → ℂ} {x : E} (hg : DifferentiableAt ℝ g x) (hh : DifferentiableAt ℝ h x) (a : ℂ)
@@ -52,7 +55,7 @@ lemma fderiv_mul_exp_div_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 transform of `c (s, ·) * exp (q (s, ·) / a)` at any `b`, times `(‖a‖ * (1 + ‖b‖)) ^ M`, has norm at
 most `C * D`. Proof: induction on `M`, for all parameter spaces `T`. One integration by parts in the
 direction `v` of `b` gives a function of the same kind, with `v` and `a` as further parameters. -/
-lemma New.exists_pow_mul_norm_fourier_le {n T : Type} [Fintype n] [NormedAddCommGroup T]
+lemma Analysis.exists_pow_mul_norm_fourier_le {n T : Type} [Fintype n] [NormedAddCommGroup T]
     [NormedSpace ℝ T] [ProperSpace T] {K : Set (EuclideanSpace ℂ n)} (hK : IsCompact K) (M : ℕ)
     {c q : T × EuclideanSpace ℂ n → ℂ} (hc : ContDiff ℝ ∞ c) (hq : ContDiff ℝ ∞ q)
     (h_zero : ∀ (s : T) (x : EuclideanSpace ℂ n), x ∉ K → c (s, x) = 0) :

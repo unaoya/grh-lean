@@ -21,34 +21,34 @@ invariantly by an integer matrix.
 
 ## Main definitions and results
 
-* `New.GL.hodgeStarMatrix`: the product of the Hodge stars of the columns, a signed bijection
+* `AutomorphicForm.GL.hodgeStarMatrix`: the product of the Hodge stars of the columns, a signed bijection
   between basis tensors that replaces each column by its complement.
-* `New.GL.dualityMatrix`: the integer matrix by which the star maps one Weyl module to
+* `AutomorphicForm.GL.dualityMatrix`: the integer matrix by which the star maps one Weyl module to
   the other.
-* `New.GL.IsDualIsometry`, `New.GL.dualityMatrix_isometry`: this matrix is unimodular, isometric and
-  equivariant; `New.exists_dual_isometry` states these properties as one conjunction.
-* `New.GL.MixedCartanEmbedding`: the integer matrix of the embedding and the four properties asked
-  of it; `New.GL.weylEvalAt` is the evaluation vector at the array `New.permArray` of a map of rows.
-* `New.mixedWeight`: the weight with `kp τ i + km τ (card n - i)` columns of height `i`.
-* `New.nonempty_mixedCartanEmbedding`, `New.mixedCartan`: such an embedding exists for this weight,
+* `AutomorphicForm.GL.IsDualIsometry`, `AutomorphicForm.GL.dualityMatrix_isometry`: this matrix is unimodular, isometric and
+  equivariant; `AutomorphicForm.exists_dual_isometry` states these properties as one conjunction.
+* `AutomorphicForm.GL.MixedCartanEmbedding`: the integer matrix of the embedding and the four properties asked
+  of it; `AutomorphicForm.GL.weylEvalAt` is the evaluation vector at the array `MatrixAlgebra.permArray` of a map of rows.
+* `AutomorphicForm.mixedWeight`: the weight with `kp τ i + km τ (card n - i)` columns of height `i`.
+* `AutomorphicForm.nonempty_mixedCartanEmbedding`, `AutomorphicForm.mixedCartan`: such an embedding exists for this weight,
   and a chosen one.
-* `New.Rows.cartanProduct`: the product; `New.Rows.mixedCartan_mulVec_cartanProduct`: `mixedCartan`
+* `AutomorphicForm.Rows.cartanProduct`: the product; `AutomorphicForm.Rows.mixedCartan_mulVec_cartanProduct`: `mixedCartan`
   sends it to the tensor of the factors.
-* `New.dualPairingMatrix` and `New.dualPairingMatrix_spec`: the invariant pairing computes
-  `New.ofAlgForm` at
-  `-l`. It is invertible up to the hook number. It is isometric for the Gram norms `New.weylNormSq`.
+* `AutomorphicForm.dualPairingMatrix` and `AutomorphicForm.dualPairingMatrix_spec`: the invariant pairing computes
+  `AutomorphicForm.ofAlgForm` at
+  `-l`. It is invertible up to the hook number. It is isometric for the Gram norms `SchurModule.weylNormSq`.
 
 Notions from other files:
-* `New.permArray`: For maps e_τ from rows to natural numbers, the array over R whose entry at row
+* `MatrixAlgebra.permArray`: For maps e_τ from rows to natural numbers, the array over R whose entry at row
   (τ,a), column i is 1 if e_τ(a)=i and 0 otherwise.
-* `New.nablaFamily`: The module of Borel semi-invariant polynomials of weight `New.diagramWeight`,
-  in which `New.nablaBasis` gives coordinates (`New.sum_coords_nablaBasis`).
-* `New.weylRep`: The monoid homomorphism from ∏_τ GL(n_τ,R) to square matrices sending g to ∏_τ
+* `SchurModule.nablaFamily`: The module of Borel semi-invariant polynomials of weight `MatrixAlgebra.diagramWeight`,
+  in which `SchurModule.nablaBasis` gives coordinates (`SchurModule.sum_coords_nablaBasis`).
+* `SchurModule.weylRep`: The monoid homomorphism from ∏_τ GL(n_τ,R) to square matrices sending g to ∏_τ
   det(g_τ)^{e_τ} times the Schur matrix of g, for integers e_τ.
-* `New.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
+* `SchurModule.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
   coordinates of b'_i(zy) in the family b_j(y)·∏_τ det(y_τ)^{d_τ}. Here b'_i and b_j are the
-  standard basis polynomials in the rows n' and n, and d is given by `New.schurDetExp`.
-* `New.weylEval`: The vector of values of the basis minor products at an array y.
+  standard basis polynomials in the rows n' and n, and d is given by `MatrixAlgebra.schurDetExp`.
+* `SchurModule.weylEval`: The vector of values of the basis minor products at an array y.
 
 ## Relation to the literature
 
@@ -60,18 +60,25 @@ Representation Theory, 1991, section 15.5; Jantzen 2003; for Jacobi's identity, 
 Introduction to Algebraic Combinatorics, Thm 6.4.48.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.IsHCParam
+end DiscreteSeries.IsHCParam
+namespace AutomorphicForm.Rows
+end AutomorphicForm.Rows
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 /-!
 ## A unimodular isometry between the Weyl lattices of dual weights
 
-Coordinates refer to the basis `New.nablaBasis` of products of minors, indexed by
-`New.WeylIndexFamily`, and `New.weylGram` is the Gram matrix. Throughout, `rankAt n τ` is `|n_τ|`,
+Coordinates refer to the basis `SchurModule.nablaBasis` of products of minors, indexed by
+`SchurModule.WeylIndexFamily`, and `SchurModule.weylGram` is the Gram matrix. Throughout, `rankAt n τ` is `|n_τ|`,
 the number of rows at `τ`, and `e'` is the enumeration `e` reversed. The diagrams `κ` and `κ'` are
 complementary if `κ'_τ(h) = κ_τ(|n_τ| - h)` for `1 ≤ h < |n_τ|`. Basis tensors are indexed by
-`New.ColumnFilling`, and the Weyl modules lie in the tensors through `New.fillingMatrix`.
+`SchurModule.ColumnFilling`, and the Weyl modules lie in the tensors through `SchurModule.fillingMatrix`.
 -/
 
 section Duality
@@ -81,6 +88,7 @@ open ComplexOrder Finset Matrix MvPolynomial «GL» SetLike Equiv
 variable {Φ : Type} {n : Φ → Type} [Fintype Φ] [∀ τ, Fintype (n τ)]
   [∀ τ, DecidableEq (n τ)] {κ κ' : Φ → ℕ → ℕ}
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- Jacobi's formula for complementary minors: split the indices by `ρ` and permute the rows by
 `π`; for invertible `A`, the minor of `A` on the second part is, up to the sign of `π`,
 `det A` times the minor of `A⁻¹ᵀ` on the first part. -/
@@ -110,12 +118,14 @@ lemma GL.sign_mul_det_complementary_minor {R m a b : Type*} [CommRing R] [Fintyp
   rw [h_det, hB, hM, ← mul_assoc, ← mul_assoc, ← Int.cast_mul, Int.units_coe_mul_self, Int.cast_one,
     one_mul]
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- Put a family of square matrices in the enumerated columns of an array. -/
 noncomputable def GL.arrayOfSquarePart {R : Type} [CommRing R]
     (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (A : ∀ τ : Φ, Matrix (n τ) (n τ) R) : (Σ τ : Φ, n τ) × ℕ → R :=
   fun ⟨⟨τ, b⟩, t⟩ ↦ ∑ a with e τ a = t, A τ b a
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 omit [Fintype Φ] in
 /-- The square part of the array constructed from a family of matrices is that family. -/
 lemma GL.squarePart_arrayOfSquarePart {R : Type} [CommRing R]
@@ -124,6 +134,7 @@ lemma GL.squarePart_arrayOfSquarePart {R : Type} [CommRing R]
   ext τ b a
   simp [arrayOfSquarePart, squarePart, Fin.val_inj, filter_eq']
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The value at `(τ, 0)` of the weight of the diagram `κ` counts the columns of height `h` with
 `0 < h < N τ`; the factor `min 1 h` drops the term `h = 0`. -/
 lemma GL.diagramWeight_zero_eq_sum_min_mul (N : Φ → ℕ) (κ : Φ → ℕ → ℕ) (τ : Φ) :
@@ -135,11 +146,13 @@ lemma GL.diagramWeight_zero_eq_sum_min_mul (N : Φ → ℕ) (κ : Φ → ℕ →
 
 variable [DecidableEq Φ]
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 lemma GL.map_intCast_mul {R a b c : Type*} [CommRing R] [Fintype b] (A : Matrix a b ℤ)
     (B : Matrix b c ℤ) :
     (A * B).map (Int.cast : ℤ → R) = A.map (Int.cast : ℤ → R) * B.map (Int.cast : ℤ → R) :=
   Matrix.map_mul (f := Int.castRingHom R)
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- If `c'` counts the columns of the diagram complementary to that of `c`, then `c` counts those
 of the diagram complementary to that of `c'`. -/
 lemma GL.complementary_columns_symm {N : ℕ} {c c' : ℕ → ℕ}
@@ -147,6 +160,7 @@ lemma GL.complementary_columns_symm {N : ℕ} {c c' : ℕ → ℕ}
   intro h hh
   rw [hc _ (by grind), Nat.sub_sub_self (mem_Ico.1 hh).2.le]
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- A product over the columns of a diagram with `c h` columns of height `h < N` may be taken over
 those of the complementary diagram, which has `c' h = c (N - h)` columns of height `h`: the factors
 of matching columns agree, and the factors of empty columns are `1`. -/
@@ -201,12 +215,14 @@ noncomputable def complementaryMinorRowEquiv {N a b : ℕ} (hab : a + b = N)
     rw [← Set.range_eq_univ, Set.Sum.elim_range, range_columnComplement, Set.union_compl_self]
   ⟨f, Fintype.bijInv h_bij, Fintype.leftInverse_bijInv h_bij, Fintype.rightInverse_bijInv h_bij⟩
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The sign of the permutation between the split column and row orders in Jacobi's formula. -/
 noncomputable def GL.columnComplementSign {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
     (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a) : ℤˣ :=
   Equiv.Perm.sign ((complementaryMinorColumnEquiv hab e).symm.trans
     ((complementaryMinorRowEquiv hab I).trans pos.symm))
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- Jacobi's identity with the sign of the two numberings and the given row sequence. -/
 lemma GL.columnComplementSign_spec {m : Type*} [Fintype m] [DecidableEq m] {N a b : ℕ}
     (hab : a + b = N) (e pos : m ≃ Fin N) (I : IncreasingMap N a)
@@ -260,7 +276,7 @@ lemma fillingComplement_apply
 
 omit [∀ τ, DecidableEq (n τ)] in
 /-- For complementary diagrams `κ`, `κ'`, replacing every column by its complement
-(`New.fillingComplement`) is a bijection from the fillings of `κ` to those of `κ'`. -/
+(`AutomorphicForm.fillingComplement`) is a bijection from the fillings of `κ` to those of `κ'`. -/
 lemma fillingComplement_bijective
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
     (fillingComplement hκ).Bijective := by
@@ -282,6 +298,7 @@ lemma fillingComplement_bijective
   · exact Fintype.card_le_of_injective _ (h_injective hκ)
   · exact Fintype.card_le_of_injective _ (h_injective fun τ ↦ complementary_columns_symm (hκ τ))
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The integer Hodge star on column fillings, given by the column complements and their signs. -/
 noncomputable def GL.hodgeStarMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
@@ -291,6 +308,7 @@ noncomputable def GL.hodgeStarMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ
       columnComplementSign (Nat.add_sub_of_le h.is_le') (e τ) (rowEquivFin n τ) (T τ h j) ^
         min 1 (h : ℕ) : ℤˣ) : ℤ) else 0
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The Hodge star is an isometry and transforms the tensors of the inverse transpose by the
 determinant factor. -/
 lemma GL.hodgeStarMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
@@ -362,17 +380,19 @@ lemma GL.hodgeStarMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
       simp [fillingMatrixOver_mulVec_weylEval, _root_.mul_pow, h_empty, prod_mul_distrib, ← pow_mul,
         prod_pow_eq_pow_sum, diagramWeight_zero_eq_sum_min_mul, h_filling]
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- Apply the Hodge star on tensors, followed by the integral left inverse of the Weyl embedding. -/
 noncomputable def GL.dualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
     Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ') ℤ :=
   fillingMatrixLeftInverse * (hodgeStarMatrix e hκ * fillingMatrix n κ')
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The star maps one Weyl module to the other. Let `κ`, `κ'` be complementary diagrams and `e'`
 the enumeration `e` of the rows reversed. The Hodge star matrix `P` on tensors satisfies `Pᵀ P = 1`
-and restricts to `J = dualityMatrix e hκ` along the embeddings `New.fillingMatrix`. Over any
+and restricts to `J = dualityMatrix e hκ` along the embeddings `SchurModule.fillingMatrix`. Over any
 commutative ring and for every invertible `g`, `J S_κ'(g) ev_e = ∏_τ det (g_τ)^(λ_τ) S_κ(g⁻¹ᵀ) ev_{e'}`. Here `S` is
-`New.schur`, `ev_e` is the evaluation vector at the frame `permArray e`, and `λ_τ` is the value at
+`SchurModule.schur`, `ev_e` is the evaluation vector at the frame `permArray e`, and `λ_τ` is the value at
 `(τ, 0)` of the weight of the diagram `κ`. -/
 lemma GL.dualityMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (h_rev : ∀ (τ : Φ) (a : n τ), e' τ a = (e τ a).rev)
@@ -418,10 +438,11 @@ lemma GL.dualityMatrix_spec (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
       weylEval n κ' (permArray e) = _
     simp only [map_intCast_mul, ← mulVec_mulVec, h_tensor R g hg, mulVec_smul, h_left]
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- For an enumeration `e` of the rows, the integer matrix `J`, from coordinates of weight `κ'` to
 those of weight `κ`, identifies the lattice of weight `κ'` with that of weight `κ` composed with
 `g ↦ g⁻¹ᵀ` (this is the dual only over `ℚ`, since the Gram matrix is not unimodular): it is
-unimodular and isometric for the Gram matrices `New.weylGram`, sends the evaluation vector at the
+unimodular and isometric for the Gram matrices `SchurModule.weylGram`, sends the evaluation vector at the
 frame `e` to that at the reversed frame, and intertwines `g` with its inverse transpose up to a
 power of the determinant. -/
 structure GL.IsDualIsometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
@@ -436,11 +457,12 @@ structure GL.IsDualIsometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     J.map (Int.cast : ℤ → R) *ᵥ weylEval n κ' (permArray e) =
       weylEval n κ (permArray fun (τ : Φ) (a : n τ) ↦ (e τ a).rev)
   /-- Over a field of characteristic zero, `S_κ(g⁻¹ᵀ) J = ∏_τ det (g_τ)^(-d_τ) J S_κ'(g)` for
-  invertible `g`, where `S` is `New.schur` and `d_τ = ∑_{1 ≤ h < |n_τ|} κ_τ(h)`. -/
+  invertible `g`, where `S` is `SchurModule.schur` and `d_τ = ∑_{1 ≤ h < |n_τ|} κ_τ(h)`. -/
   equivariant {R : Type} [Field R] [CharZero R] (g : ∀ τ : Φ, GL (n τ) R) :
     schur κ (fun τ : Φ ↦ (g τ)⁻¹.valᵀ) * J.map (Int.cast : ℤ → R) =
       J.map (Int.cast : ℤ → R) * weylRep κ' (fun τ : Φ ↦ -(∑ h ∈ Ico 1 (rankAt n τ), κ τ h : ℕ)) g
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The inverse duality matrix is the same construction with the diagrams exchanged and the
 enumeration reversed. -/
 noncomputable def GL.inverseDualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
@@ -448,8 +470,9 @@ noncomputable def GL.inverseDualityMatrix (e : ∀ τ : Φ, n τ ≃ Fin (rankAt
     Matrix (WeylIndexFamily n κ') (WeylIndexFamily n κ) ℤ :=
   dualityMatrix (fun τ ↦ (e τ).trans Fin.revPerm) (fun τ ↦ complementary_columns_symm (hκ τ))
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- Suppose `κ' τ h = κ τ (|n_τ| - h)` for `1 ≤ h < |n_τ|` at every place `τ`. Then for every
-enumeration `e` of the rows, `J = dualityMatrix e hκ` has the properties `New.GL.IsDualIsometry`.
+enumeration `e` of the rows, `J = dualityMatrix e hκ` has the properties `AutomorphicForm.GL.IsDualIsometry`.
 It is unimodular and isometric for the Gram matrices, sends the evaluation vector at the frame `e` to that at the reversed frame,
 and intertwines `g` with its inverse transpose up to a power of the determinant. This is the
 description of the dual of a Weyl module by the Hodge star in each column. -/
@@ -510,11 +533,11 @@ lemma GL.dualityMatrix_isometry (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
 
 /-- Let `e'` be the enumeration `e` of the rows reversed, and let `κ'_τ(h) = κ_τ(|n_τ| - h)` for
 `1 ≤ h < |n_τ|`. There are integer matrices `J` and `K`, inverse to each other, such that `J` is an
-isometry for the Gram matrices `New.weylGram`, and over every field of characteristic zero `J`
+isometry for the Gram matrices `SchurModule.weylGram`, and over every field of characteristic zero `J`
 sends the evaluation vector at the frame `e` to that at `e'` and satisfies
-`S_κ(g⁻¹ᵀ) J = J W(g)`, where `S` is `New.schur` and `W = New.weylRep κ' (-d)` is
+`S_κ(g⁻¹ᵀ) J = J W(g)`, where `S` is `SchurModule.schur` and `W = SchurModule.weylRep κ' (-d)` is
 `∏_τ det(g_τ)^(-d_τ)` times `S_κ'`, with `d_τ = ∑_{1 ≤ h < |n_τ|} κ_τ(h)`. These are the fields of
-`New.GL.IsDualIsometry` written out. -/
+`AutomorphicForm.GL.IsDualIsometry` written out. -/
 lemma exists_dual_isometry (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (h_rev : e' = fun τ : Φ ↦ (e τ).trans Fin.revPerm)
     (hκ : ∀ τ : Φ, ∀ h ∈ Ico 1 (rankAt n τ), κ' τ h = κ τ (rankAt n τ - h)) :
@@ -533,6 +556,7 @@ lemma exists_dual_isometry (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
   exact ⟨GL.dualityMatrix e hκ, GL.inverseDualityMatrix e hκ, hJK, hKJ, hJ.gram_eq,
     fun R _ _ ↦ ⟨hJ.mulVec_weylEval R, hJ.equivariant⟩⟩
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- Let the column counts of `κ'` be those of `κ` reversed. Then the hook number
 `hookNumber κ' (rankAt n)` of `κ'`, by which the matrix of Fock pairings inverts the Gram matrix of
 `κ'`, times the inverse of the Gram matrix of `κ` is an integer matrix. -/
@@ -554,6 +578,7 @@ lemma GL.exists_weylGram_mul_eq_hookNumber_dual_smul
     _ = hookNumber κ' (rankAt n) • 1 := by
         rw [h_gram, h_fock, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, h_inv]
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- The hook number of the dual weight clears denominators. Let `κ'` be `κ` with its column counts
 reversed, `κ' τ h = κ τ (|n_τ| - h)` for `1 ≤ h < |n_τ|`, and let `f` be a Borel semi-invariant
 polynomial of weight `κ` over a commutative ring `R` (`f ∈ nablaFamily R n κ`). Then
@@ -578,8 +603,8 @@ end Duality
 /-!
 ## Integral embedding of a mixed weight into a tensor product with an inverse-transpose twist
 
-The embedding is the product of the multiplication table `New.GL.comulMatrix` of the bases of minor
-products and the duality matrix `New.GL.dualityMatrix`. Here `WeylIndex n κ` is
+The embedding is the product of the multiplication table `SchurModule.GL.comulMatrix` of the bases of minor
+products and the duality matrix `AutomorphicForm.GL.dualityMatrix`. Here `WeylIndex n κ` is
 `WeylIndexFamily (fun _ : Φ ↦ n) κ`, with the same rows `n` at every place.
 -/
 
@@ -594,13 +619,15 @@ variable {Φ : Type _} (n : Type _) [Fintype Φ] [DecidableEq Φ] [Fintype n] [D
 subtraction of natural numbers. -/
 abbrev mixedWeight (τ : Φ) (i : ℕ) : ℕ := kp τ i + km τ (Fintype.card n - i)
 
-/-- The vector of values of the basis of weight `κ` (`New.weylEval`) at the array over `R` that
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
+/-- The vector of values of the basis of weight `κ` (`SchurModule.weylEval`) at the array over `R` that
 has, for every index `τ`, a `1` in row `(τ, a)` and column `p (equivFin n a)` and `0` elsewhere
-(`New.permArray`). -/
+(`MatrixAlgebra.permArray`). -/
 noncomputable abbrev GL.weylEvalAt (R : Type) [CommRing R] (κ : Φ → ℕ → ℕ)
     (p : Fin (Fintype.card n) → ℕ) : WeylIndex n κ → R :=
   weylEval (R := R) (fun _ : Φ ↦ n) κ (permArray fun (_ : Φ) (a : n) ↦ p (Fintype.equivFin n a))
 
+open MatrixAlgebra.GL NumberFields.GL SchurModule.GL in
 /-- For rows `n` and weights `kp`, `km` and `l`, the integer matrix `M` embeds the lattice of weight
 `l` into the tensor product of those of weights `kp` and `km`: it has an integral left inverse, is
 an isometry for the Gram matrices, and over every field of characteristic zero it matches the
@@ -617,7 +644,7 @@ structure GL.MixedCartanEmbedding where
     matrixᵀ * weylGram (fun _ : Φ ↦ n) kp ⊗ₖ weylGram (fun _ : Φ ↦ n) km * matrix =
       weylGram (fun _ : Φ ↦ n) l
   /-- Over a field of characteristic zero, M ev₁ = ev₁ ⊗ ev_{w₀}: `M` sends the evaluation vector
-  `New.GL.weylEvalAt` of weight `l` at the identity to the tensor of that of weight `kp` at the
+  `AutomorphicForm.GL.weylEvalAt` of weight `l` at the identity to the tensor of that of weight `kp` at the
   identity and that of weight `km` at the reversal w₀. Here `(vecMulVec x y).vec` has the entry
   `x j * y i` at `(i, j)`. -/
   top (R : Type) [Field R] [CharZero R] :
@@ -637,7 +664,7 @@ structure GL.MixedCartanEmbedding where
 /-- For rows `n` and column multiplicities `kp`, `km`, let `mixedWeight n kp km` be the weight with
 `kp τ i + km τ (card n - i)` columns of height `i` (truncated subtraction). Then there is an integer
 matrix embedding its lattice into the tensor product of the lattices of weights `kp` and `km`, in
-the sense of `New.GL.MixedCartanEmbedding`. That is, the matrix has an integral left inverse, is an
+the sense of `AutomorphicForm.GL.MixedCartanEmbedding`. That is, the matrix has an integral left inverse, is an
 isometry for the Gram matrices, and over every field of characteristic zero matches the evaluation
 vectors and intertwines the Schur matrices up to a power of the determinant. -/
 lemma nonempty_mixedCartanEmbedding :
@@ -694,15 +721,15 @@ lemma nonempty_mixedCartanEmbedding :
         simp [hJ_law, K, weylRep, ← (_ ⊗ₖ _).mul_assoc, ← mul_kronecker_mul,
           ← comulMatrix_equivariant, kronecker_smul, Matrix.mul_assoc] }
 
-/-- A chosen embedding with the properties `New.GL.MixedCartanEmbedding`, from the lattice of the
-weight `New.mixedWeight n kp km`, with `kp τ i + km τ (card n - i)` columns of height `i`, into the
+/-- A chosen embedding with the properties `AutomorphicForm.GL.MixedCartanEmbedding`, from the lattice of the
+weight `AutomorphicForm.mixedWeight n kp km`, with `kp τ i + km τ (card n - i)` columns of height `i`, into the
 tensor product of the lattices of weights `kp` and `km`. -/
 noncomputable def mixedCartan : MixedCartanEmbedding n kp km (mixedWeight n kp km) :=
   (nonempty_mixedCartanEmbedding n kp km).some
 
 end MixedCartan
 
-end New
+end AutomorphicForm
 
 /-!
 ## The Cartan product in the mixed Weyl module
@@ -710,14 +737,15 @@ end New
 A splitting `ε : N ⊕ m ≃ n` of the letters `n` gives a product of a vector of weight `kp` in the
 letters `N` and a vector of weight `km` in the letters `m`, with values in the mixed weight.
 
-* `New.Rows.HasColumnsBelow`: `card N ≤ card n`, and the weight has no column of height h with
+* `AutomorphicForm.Rows.HasColumnsBelow`: `card N ≤ card n`, and the weight has no column of height h with
   `card N ≤ h < card n`.
-* `New.Rows.cartanProduct`: the product, moved by a tuple `g` of invertible matrices.
-* `New.Rows.mixedCartan_mulVec_cartanProduct`: `New.mixedCartan` sends the product to the tensor
+* `AutomorphicForm.Rows.cartanProduct`: the product, moved by a tuple `g` of invertible matrices.
+* `AutomorphicForm.Rows.mixedCartan_mulVec_cartanProduct`: `AutomorphicForm.mixedCartan` sends the product to the tensor
   product of the two factors.
 -/
 
-namespace New.Rows
+namespace AutomorphicForm.Rows
+open MatrixAlgebra.Rows UnitaryGroups.Rows
 
 open Finset Matrix Fintype Kronecker Sum «GL»
 
@@ -727,7 +755,7 @@ variable {Φ n N m R L : Type} [CommRing R] [Fintype Φ] [DecidableEq Φ] [Finty
 omit [Fintype n] in
 /-- Casting an integer matrix product entrywise to `R` and applying it to `v` is applying the
 casts of the two factors in turn. -/
-lemma _root_.New.map_intCast_mul_mulVec (A : Matrix n m ℤ) (B : Matrix m N ℤ) (v : N → R) :
+lemma _root_.AutomorphicForm.map_intCast_mul_mulVec (A : Matrix n m ℤ) (B : Matrix m N ℤ) (v : N → R) :
     (A * B).map (↑) *ᵥ v = A.map (↑) *ᵥ B.map (↑) *ᵥ v := by
   simp [← Int.coe_castRingHom]
 
@@ -744,7 +772,7 @@ lemma mixedCartanLeftInv_mul [DecidableEq n] :
     mixedCartanLeftInv n kp km * (mixedCartan n kp km).matrix = 1 :=
   (mixedCartan n kp km).hasLeftInv.choose_spec
 
-/-- The chosen integral left inverse of `New.mixedCartan` undoes it over any ring. -/
+/-- The chosen integral left inverse of `AutomorphicForm.mixedCartan` undoes it over any ring. -/
 lemma mixedCartanLeftInv_mulVec_mixedCartan_mulVec [DecidableEq n]
     {η : WeylIndex n (mixedWeight n kp km) → R} :
     (mixedCartanLeftInv n kp km).map ((↑) : ℤ → R) *ᵥ
@@ -769,7 +797,7 @@ lemma _root_.Matrix.star_vec_transpose_vecMulVec_dotProduct {ι κ S : Type} [Co
   simp only [dotProduct, Fintype.sum_prod_type, Finset.sum_mul_sum, Pi.star_apply, vec,
     transpose_apply, vecMulVec_apply, star_mul', mul_mul_mul_comm]
 
-/-- Let `n × N` matrices act on the weight `kp` (`New.FitsRanks`: `card N ≤ card n` and `kp` has no
+/-- Let `n × N` matrices act on the weight `kp` (`MatrixAlgebra.FitsRanks`: `card N ≤ card n` and `kp` has no
 column of height strictly between the two). Over an ultrametric normed field, the Schur matrix
 of such matrices with entries of norm at most `1` does not increase the sup norm. -/
 lemma norm_schur_mulVec_le [DecidableEq n] [DecidableEq N]
@@ -784,21 +812,21 @@ lemma norm_schur_mulVec_le [DecidableEq n] [DecidableEq N]
     exact (schur kp A₀ i j).prop
   exact (norm_mulVec_le h_entry v).trans_eq (one_mul ‖v‖)
 
-/-- `New.FitsRanks` holds and `New.schurDetExp` vanishes: `card N ≤ card n`, and `kp τ h = 0` for
+/-- `MatrixAlgebra.FitsRanks` holds and `MatrixAlgebra.schurDetExp` vanishes: `card N ≤ card n`, and `kp τ h = 0` for
 every column height `h` with `card N ≤ h < card n`. -/
 abbrev HasColumnsBelow {Φ : Type} (n N : Type) [Fintype n] [Fintype N] (kp : Φ → ℕ → ℕ) : Prop :=
   FitsRanks (fun _ : Φ ↦ N) (fun _ : Φ ↦ n) kp ∧
     schurDetExp (fun _ : Φ ↦ N) (fun _ : Φ ↦ n) kp = 0
 
 omit [Fintype Φ] [DecidableEq Φ] in
-/-- If `HasColumnsBelow n N kp`, then `kp` fits the ranks (`New.FitsRanks`): `card N ≤ card n`,
+/-- If `HasColumnsBelow n N kp`, then `kp` fits the ranks (`MatrixAlgebra.FitsRanks`): `card N ≤ card n`,
 and `kp` has no column of height strictly between the two. -/
 lemma HasColumnsBelow.fitsRanks (hkp : HasColumnsBelow n N kp) :
     FitsRanks (fun _ : Φ ↦ N) (fun _ : Φ ↦ n) kp :=
   hkp.left
 
 omit [Fintype Φ] [DecidableEq Φ] in
-/-- If `HasColumnsBelow n N kp`, then the determinant exponent `New.schurDetExp` of `kp` for
+/-- If `HasColumnsBelow n N kp`, then the determinant exponent `MatrixAlgebra.schurDetExp` of `kp` for
 `n × N` matrices is zero. -/
 lemma HasColumnsBelow.schurDetExp_eq_zero (hkp : HasColumnsBelow n N kp) :
     schurDetExp (fun _ : Φ ↦ N) (fun _ : Φ ↦ n) kp = 0 :=
@@ -818,7 +846,7 @@ noncomputable def cartanProduct (g : Φ → GL n R) :
     (((mixedCartanLeftInv n kp km).map (↑)).mulVecLin ∘ₗ
       LinearMap.pi fun p : WeylIndex n kp × WeylIndex n km ↦ entryLinearMap R R p.1 p.2)
 
-/-- `cartanProduct ε g y η` is the left inverse of `New.mixedCartan` applied to the tensor
+/-- `cartanProduct ε g y η` is the left inverse of `AutomorphicForm.mixedCartan` applied to the tensor
 product of the Schur images of `y` and `η`. -/
 lemma cartanProduct_apply (g : Φ → GL n R) (y : WeylIndex N kp → R) (η : WeylIndex m km → R) :
     cartanProduct ε g y η = (mixedCartanLeftInv n kp km).map (↑) *ᵥ
@@ -962,7 +990,7 @@ lemma weylRep_mulVec_cartanProduct (hkp : HasColumnsBelow n N kp) (hkm : HasColu
 
 /-- Let ε : N ⊕ m ≃ n split the letters, and let `kp`, `km` satisfy `HasColumnsBelow`: card N, card
 m ≤ card n, and there are no columns of height from card N (resp. card m) up to below card n. Then
-for y, η of weights kp, km, the squared Gram norm `New.weylNormSq` of their product
+for y, η of weights kp, km, the squared Gram norm `SchurModule.weylNormSq` of their product
 `cartanProduct ε 1 y η` at g = 1 is `weylNormSq y * weylNormSq η`. -/
 lemma weylNormSq_cartanProduct (hkp : HasColumnsBelow n N kp) (hkm : HasColumnsBelow n m km)
     (ε : N ⊕ m ≃ n) (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → ℂ) :
@@ -1003,26 +1031,26 @@ lemma weylNormSq_cartanProduct (hkp : HasColumnsBelow n N kp) (hkm : HasColumnsB
         rw [h_norm hkp (ε.injective.comp inl_injective),
           h_norm hkm (ε.injective.comp inr_injective)]
 
-end New.Rows
+end AutomorphicForm.Rows
 
 /-!
 ## The invariant integral pairing of opposite weights
 
-`New.IsHCParam κ e l` says that `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`.
-`New.ofAlgForm` passes from vector-valued algebraic forms to functions on the adelic group.
+`DiscreteSeries.IsHCParam κ e l` says that `l` lists twice the Harish-Chandra parameter of the weight `(κ, e)`.
+`AutomorphicForm.ofAlgForm` passes from vector-valued algebraic forms to functions on the adelic group.
 -/
 
 section DualWeights
 
 open NumberField Matrix Finset Fintype
 
-namespace New
+namespace AutomorphicForm
 
 section Parameter
 
 variable {Φ n : Type} [Fintype Φ] [Fintype n] {κ κ' : Φ → ℕ → ℕ} {e e' : Φ → ℤ} {l : Φ → n → ℤ}
 
-/-- In rank `N`, for `p + 1 < N`, entries `p` and `p + 1` of the parameter `New.hcParameter`
+/-- In rank `N`, for `p + 1 < N`, entries `p` and `p + 1` of the parameter `MatrixAlgebra.hcParameter`
 differ by twice the number `κ w (p + 1)` of columns of height `p + 1`, plus two. -/
 lemma hcParameter_sub_succ {N p : ℕ} (w : Φ) (hp : p + 1 < N) :
     hcParameter κ e N w p - hcParameter κ e N w (p + 1) = 2 * κ w (p + 1) + 2 := by
@@ -1034,10 +1062,11 @@ lemma hcParameter_sub_succ {N p : ℕ} (w : Φ) (hp : p + 1 < N) :
   push_cast
   ring
 
-/-- If `l` and `-l` list the parameters (`New.IsHCParam`) of `(κ, e)` and `(κ', e')`, then each
+open DiscreteSeries.IsHCParam in
+/-- If `l` and `-l` list the parameters (`DiscreteSeries.IsHCParam`) of `(κ, e)` and `(κ', e')`, then each
 parameter is the negative of the other read backwards: for `p + q + 1 = card n`, entry `p` of the
 parameter of `(κ', e')` is minus entry `q` of that of `(κ, e)`. -/
-lemma IsHCParam.hcParameter_rev (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ' e' (-l)) (w : Φ)
+lemma _root_.DiscreteSeries.IsHCParam.hcParameter_rev (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ' e' (-l)) (w : Φ)
     {p q : ℕ} (hpq : p + q + 1 = card n) :
     hcParameter κ' e' (card n) w p = -hcParameter κ e (card n) w q := by
   classical
@@ -1056,9 +1085,10 @@ lemma IsHCParam.hcParameter_rev (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ' 
   rw [← hi_val, ← hi_rev]
   exact (hl_neg.eq_hcParameter w i).symm
 
+open DiscreteSeries.IsHCParam in
 /-- If `l` and `-l` list the parameters of `(κ, e)` and `(κ', e')`, the diagrams are dual: for
 `1 ≤ j < card n`, `κ` has as many columns of height `j` as `κ'` has of height `card n - j`. -/
-lemma IsHCParam.columns_eq_of_neg (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ' e' (-l)) (w : Φ)
+lemma _root_.DiscreteSeries.IsHCParam.columns_eq_of_neg (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ' e' (-l)) (w : Φ)
     {j : ℕ} (hj : j ∈ Ico 1 (card n)) : κ w j = κ' w (card n - j) := by
   obtain ⟨hj_pos, hj_lt⟩ := mem_Ico.mp hj
   obtain ⟨q, rfl⟩ : ∃ q : ℕ, j = q + 1 := ⟨j - 1, by omega⟩
@@ -1076,9 +1106,10 @@ lemma IsHCParam.columns_eq_of_neg (hl : IsHCParam κ e l) (hl_neg : IsHCParam κ
   rw [hp]
   omega
 
+open DiscreteSeries.IsHCParam in
 /-- If `l` and `-l` list the parameters of `(κ, e)` and `(κ', e')`, the determinant exponents
 add up to minus the length of the first row of `κ'`: `e' w + e w = -∑_{1 ≤ j < card n} κ' w j`. -/
-lemma IsHCParam.add_eq_neg_sum_of_neg [Nonempty n] (hl : IsHCParam κ e l)
+lemma _root_.DiscreteSeries.IsHCParam.add_eq_neg_sum_of_neg [Nonempty n] (hl : IsHCParam κ e l)
     (hl_neg : IsHCParam κ' e' (-l)) (w : Φ) : e' w + e w = -∑ j ∈ Ico 1 (card n), (κ' w j : ℤ) := by
   -- Compare the first entry of the parameter of `-l` with the last entry of that of `l`.
   obtain ⟨q, hq⟩ : ∃ q : ℕ, card n = q + 1 := Nat.exists_eq_succ_of_ne_zero card_ne_zero
@@ -1128,10 +1159,10 @@ noncomputable def dualPairingMatrix [Nonempty n] (hl : IsHCParam κ e l)
       (hl.columns_eq_of_neg hl_neg)
 
 /-- Let `l` list twice the Harish-Chandra parameter of `(κ, e)`, and `-l` that of `(κ', e')`, in the
-sense of `New.IsHCParam`: at each place the entries are distinct values of `hcParameter` at
+sense of `DiscreteSeries.IsHCParam`: at each place the entries are distinct values of `hcParameter` at
 positions `< card n`. Then `A = dualPairingMatrix hl hl_neg` makes `v' ⬝ᵥ A *ᵥ v` a duality between
-the weights `(κ', e')` and `(κ, e)`, normalised at the highest vector of `l` (`New.IsDualPairing`). It
-does so invariantly, computing `New.ofAlgForm` at `-l`, invertibly up to the hook number, and
+the weights `(κ', e')` and `(κ, e)`, normalised at the highest vector of `l` (`AutomorphicForm.IsDualPairing`). It
+does so invariantly, computing `AutomorphicForm.ofAlgForm` at `-l`, invertibly up to the hook number, and
 isometrically. -/
 lemma dualPairingMatrix_spec [Nonempty n] (hl : IsHCParam κ e l)
     (hl_neg : IsHCParam κ' e' (-l)) :
@@ -1206,6 +1237,6 @@ lemma dualPairingMatrix_spec [Nonempty n] (hl : IsHCParam κ e l)
         -- `J` has integer entries, so `star (J *ᵥ v) ⬝ᵥ w = star v ⬝ᵥ Jᵀ *ᵥ w`.
         simp [star_mulVec_dotProduct, conjTranspose, transpose_map, Function.comp_def]
 
-end New
+end AutomorphicForm
 
 end DualWeights

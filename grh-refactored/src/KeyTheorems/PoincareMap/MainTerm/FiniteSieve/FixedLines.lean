@@ -32,13 +32,15 @@ Decomposing the level by place gives the product of local measures.
 Source: new. Fixed-line conditions in the finite sieve of the main-term bound, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Finset Fintype MeasureTheory Valued Floors ENNReal Subgroup Pi
   IntegralPlace
@@ -94,7 +96,7 @@ variable {S : BesselSeriesData E 𝔰}
 /-- The level `M = S.ideleM`, the product of the two level primes as a finite idele, lies in the
 maximal ideal at every chosen place `w`. -/
 theorem v_ideleM_lt_one {i : Fin 2} (w : S.chosenPlaces i) : v (S.ideleM.val w) < 1 := by
-  obtain ⟨h_zero, -⟩ : New.reduceAt w (S.M : Ô E) = 0 ∧ New.reduceAt w (star (S.M : Ô E)) = 0 :=
+  obtain ⟨h_zero, -⟩ : NumberFields.reduceAt w (S.M : Ô E) = 0 ∧ NumberFields.reduceAt w (star (S.M : Ô E)) = 0 :=
     (S.M_dvd_iff S.M).1 dvd_rfl ⟨i, w⟩
   rw [reduceAt_eq_zero, SubringClass.coe_natCast] at h_zero
   rwa [ideleM_val]
@@ -103,7 +105,7 @@ theorem v_ideleM_lt_one {i : Fin 2} (w : S.chosenPlaces i) : v (S.ideleM.val w) 
 the level `M = S.ideleM`, then `r` vanishes modulo `w`. -/
 theorem reduceAt_eq_zero_of_inv_ideleM_smul {i : Fin 2} (w : S.chosenPlaces i) {r : Ô E}
     (hr : v ((S.ideleM⁻¹ • (r : 𝔸f E)) w) ≤ 1) :
-    New.reduceAt w r = 0 := by
+    NumberFields.reduceAt w r = 0 := by
   have h_adele : (r : 𝔸f E) = S.ideleM.val * S.ideleM⁻¹ • (r : 𝔸f E) := by simp [Units.smul_def]
   have h_factor : (r : 𝔸f E) w = S.ideleM.val w * (S.ideleM⁻¹ • (r : 𝔸f E)) w := by
     simpa only [map_mul, evalAt_apply] using congrArg (evalAt (w : FinPlace E)) h_adele
@@ -119,7 +121,7 @@ theorem mem_of_inv_ideleM_mem_integralOff {T₀ : Finset (FinPlace E)}
   by_contra hw
   have h_int : v ((S.ideleM⁻¹ • ((1 : Ô E) : 𝔸f E)) w) ≤ 1 := by
     simpa [Units.smul_def] using (mem_integralOff T₀).1 hT w hw
-  have h_zero : New.reduceAt w (1 : Ô E) = 0 := reduceAt_eq_zero_of_inv_ideleM_smul w h_int
+  have h_zero : NumberFields.reduceAt w (1 : Ô E) = 0 := reduceAt_eq_zero_of_inv_ideleM_smul w h_int
   simp at h_zero
 
 /-- Let `F` be a filling datum at `T`: a large lattice datum on the product of the completions at

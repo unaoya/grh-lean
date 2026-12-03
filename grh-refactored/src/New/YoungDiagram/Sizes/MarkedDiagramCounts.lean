@@ -7,6 +7,8 @@ public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 # Bounds for the low columns inducing marked places
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

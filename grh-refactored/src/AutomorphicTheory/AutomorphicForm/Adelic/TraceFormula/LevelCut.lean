@@ -33,15 +33,17 @@ Notions from other files:
   `A` commutes with `T⁺` and `T⁻`, and `d, c > 0`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Module LinearMap MonoidAlgebra InnerProductSpace
 
-open Variety (spanOn)
+open NumberFields.Variety (spanOn)
 
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
   {w : FinPlace E}
@@ -385,7 +387,7 @@ theorem trace_eq_of_trace_cutLevel_eq (hw : w.IsSplit) (hK : maxCompactAt n w �
   exact h_trace l m _ _ (coe_offAction_pow_mul_raiseAt_pow_apply hw ρ hK i a₁ (l + 1) (m + 1))
     (coe_offAction_pow_mul_raiseAt_pow_apply hw ρ' hK i a₂ (l + 1) (m + 1))
 
-end New
+end AutomorphicForm
 
 
 end

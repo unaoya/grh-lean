@@ -5,13 +5,15 @@ public import AutomorphicTheory.Weil.Construction.AdelicRepresentation
 
 /-! # The mixed Schrödinger model for an isotropic splitting -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 open NumberField Matrix WeilData Exchange Fintype G Function
 
@@ -21,7 +23,16 @@ variable {E : Type*} [Field E] [CMType E] {n n₁ : Type*} [Fintype n] [Decidabl
   {s₀ : n₀ → ℤˣ} {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p) {a : Matrix p p (𝔸 E)}
   (c : Matrix n₀ p (𝔸 E)) (b : Matrix p p (𝔸 E))
 
-namespace Space.Splitting
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+open NumberField Matrix WeilData Exchange Fintype G Function
+variable {E : Type*} [Field E] [CMType E] {n n₁ : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+  [Fintype n₁] [DecidableEq n₁] {s₁ : n₁ → ℤˣ} {g : G E s} {V₁ : Space E n₁ s₁} {V : Space E n s}
+  [WeilData E] {n₀ p q : Type*} [Fintype n₀] [DecidableEq n₀] [Fintype p] [DecidableEq p]
+  {s₀ : n₀ → ℤˣ} {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p) {a : Matrix p p (𝔸 E)}
+  (c : Matrix n₀ p (𝔸 E)) (b : Matrix p p (𝔸 E))
+namespace Splitting
 
 /-! ### The law of the mixed model -/
 
@@ -46,8 +57,16 @@ lemma IsMixedLaw.apply_rho_lAdelic_mulVec {T : (p → 𝔸 E) → 𝒮 V →L[�
   -- The `k`- and `V₀`-coordinates of `l c` vanish and its `l`-coordinate is `c`.
   simp [hT x, mulVec_mulVec]
 
-end Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace Weil
+open NumberField Matrix WeilData Exchange Fintype G Function
+variable {E : Type*} [Field E] [CMType E] {n n₁ : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+  [Fintype n₁] [DecidableEq n₁] {s₁ : n₁ → ℤˣ} {g : G E s} {V₁ : Space E n₁ s₁} {V : Space E n s}
+  [WeilData E] {n₀ p q : Type*} [Fintype n₀] [DecidableEq n₀] [Fintype p] [DecidableEq p]
+  {s₀ : n₀ → ℤˣ} {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p) {a : Matrix p p (𝔸 E)}
+  (c : Matrix n₀ p (𝔸 E)) (b : Matrix p p (𝔸 E))
 
-end New
+end Weil
 
 end

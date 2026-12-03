@@ -16,6 +16,8 @@ For the trivial twist, the number of terms, the class numbers, the norms of the
 two chains of lifts and the branching pairing bound control its conjugates.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists

@@ -9,34 +9,34 @@ public import NumberTheory.ClassField.GaloisCohomology.PadicRepresentations
 # Crystalline and potentially crystalline representations and admissibility
 
 This file concerns a representation `ρ` of a group `Γ` on an `R`-module `T`. The group `Γ` carries a
-homomorphism `j` (the field `toGp` of `New.Period.OverGp`) with open image in the Galois group
-`New.Gp p` of `ℚ_[p]`. Tensor products are over `ℤ_[p]` and the period ring is `New.Period.Bmax`;
+homomorphism `j` (the field `toGp` of `ClassField.Period.OverGp`) with open image in the Galois group
+`NumberFields.Gp p` of `ℚ_[p]`. Tensor products are over `ℤ_[p]` and the period ring is `PadicHodge.Period.Bmax`;
 the class `ThePrime p` makes `p` a prime (it supplies the `Fact p.Prime` needed by `OverGp`).
 
-"Near `1`" means along the filter `New.Period.nearOne`, which takes the place of passing to a finite
-extension. Let `B` be a `ℤ_[p]`-algebra with an action of `New.Gp p`. The diagonal action
-`New.Period.tensorAction` of `g` on `B ⊗ T` is `j(g) ⊗ ρ(g)`. For a filter `F` on `Γ`,
-`New.Period.fixedPeriods ρ B F` is the set of elements of `B ⊗ T` fixed by the diagonal action for
-`F`-almost all `g`. `New.Period.IsAdmissible ρ F` says that for `B = Bmax` this set spans `B ⊗ T`
+"Near `1`" means along the filter `PadicHodge.Period.nearOne`, which takes the place of passing to a finite
+extension. Let `B` be a `ℤ_[p]`-algebra with an action of `NumberFields.Gp p`. The diagonal action
+`PadicHodge.Period.tensorAction` of `g` on `B ⊗ T` is `j(g) ⊗ ρ(g)`. For a filter `F` on `Γ`,
+`PadicHodge.Period.fixedPeriods ρ B F` is the set of elements of `B ⊗ T` fixed by the diagonal action for
+`F`-almost all `g`. `PadicHodge.Period.IsAdmissible ρ F` says that for `B = Bmax` this set spans `B ⊗ T`
 over `B`.
 
 ## Main definitions and results
 
-* `New.Period.IsCrystalline`, `New.Period.IsPotentiallyCrystalline`: the vectors of `Bmax ⊗ T` fixed
-  by `Γ`, or fixed near `1` (`New.Period.Dpcris`), span `Bmax ⊗ T`.
-* `New.Period.crysCocycles`: the functions `Γ → T` that become coboundaries in `Bmax ⊗ T`.
-* `New.Period.hodgeTateMaps`, `New.Period.HasJumps`: Hodge–Tate maps `T → ℂ_[p]` of weight `u` along
+* `PadicHodge.Period.IsCrystalline`, `PadicHodge.Period.IsPotentiallyCrystalline`: the vectors of `Bmax ⊗ T` fixed
+  by `Γ`, or fixed near `1` (`PadicHodge.Period.Dpcris`), span `Bmax ⊗ T`.
+* `PadicHodge.Period.crysCocycles`: the functions `Γ → T` that become coboundaries in `Bmax ⊗ T`.
+* `PadicHodge.Period.hodgeTateMaps`, `PadicHodge.Period.HasJumps`: Hodge–Tate maps `T → ℂ_[p]` of weight `u` along
   `γ : R → ℂ_[p]`, and the multiset of weights counted with the dimensions of these spaces.
-* `New.Period.IsWeilPair`, `New.Period.linearFrob`, `New.Period.IsKilledBy`: the action of `φ ^ m s`
+* `NumberFields.Period.IsWeilPair`, `PadicHodge.Period.linearFrob`, `PadicHodge.Period.IsKilledBy`: the action of `φ ^ m s`
   on `Dpcris`, extended linearly, and the polynomials over `R` that annihilate it.
-* `New.Period.IsAdmissible.tate_twist`, `New.Period.isAdmissible_of_cyclotomicGp_zpow`: twists by
-  powers of the cyclotomic character, through the unit of `New.Period.exists_tate_twist_unit`.
-* `New.Period.equivFun_tensorAction`: in the coordinates given by a finite basis `e` of `T`, the
-  diagonal action is `New.Period.coordAction`.
+* `PadicHodge.Period.IsAdmissible.tate_twist`, `PadicHodge.Period.isAdmissible_of_cyclotomicGp_zpow`: twists by
+  powers of the cyclotomic character, through the unit of `PadicHodge.Period.exists_tate_twist_unit`.
+* `PadicHodge.Period.equivFun_tensorAction`: in the coordinates given by a finite basis `e` of `T`, the
+  diagonal action is `PadicHodge.Period.coordAction`.
 
 Notions from other files:
-* `New.Period.Bmax`: the period ring B⁺[1/μ] (Colmez's B_max), used here in place of B_cris.
-* `New.Period.FrobGal`: the monoid ℕ × `Gp p`; on the period rings with a Frobenius `φ`, the pair
+* `PadicHodge.Period.Bmax`: the period ring B⁺[1/μ] (Colmez's B_max), used here in place of B_cris.
+* `PadicHodge.Period.FrobGal`: the monoid ℕ × `Gp p`; on the period rings with a Frobenius `φ`, the pair
   `(n, g)` acts as `φ ^ n ∘ g`.
 
 ## Relation to the literature
@@ -45,11 +45,14 @@ Known; see `Lib.PadicHodge.Crystalline.Regularity`, `GaloisRepresentations.Padic
 `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 /-! ## Crystalline representations, Hodge–Tate weights and linear Frobenius -/
 
@@ -64,7 +67,7 @@ class GroupOverGp (p : outParam ℕ) [Fact p.Prime] where
   G : Type
   /-- The group structure on `G`. -/
   [group : Group G]
-  /-- The homomorphism from `G` to `New.Gp p` with open image. -/
+  /-- The homomorphism from `G` to `NumberFields.Gp p` with open image. -/
   [overGp : OverGp G p]
 
 attribute [instance_reducible, instance] GroupOverGp.group GroupOverGp.overGp
@@ -157,7 +160,7 @@ abbrev IsPotentiallyCrystalline : Prop := IsAdmissible ρ (nearOne Γ)
 
 /-- The element `y` of `ℂ_p ⊗ T` (over `ℤ_p`) has Hodge–Tate weight `u`:
 `(j(g) ⊗ ρ(g)) y = χ(j(g)) ^ (-u) • y` for all `g` in `Γ`, with `χ` the cyclotomic character. -/
-def _root_.New.HasHodgeTateWeight (y : ℂ_[p] ⊗[ℤ_[p]] T) : Prop :=
+def _root_.PadicHodge.HasHodgeTateWeight (y : ℂ_[p] ⊗[ℤ_[p]] T) : Prop :=
   ∀ g : Γ,
     tensorAction ℂ_[p] (toGp g) (ρ g) y = ((cyclotomicGp (toGp g) ^ (-u) : ℤ_[p]ˣ) : ℤ_[p]) • y
 
@@ -196,7 +199,7 @@ def hodgeTateMaps : Submodule (PadicAlgCl p) (T →ₛₗ[toRingHom γ] ℂ_[p])
     simp [hg, h_fix, Algebra.smul_def c, ← PadicComplex.coe_eq, smul_coe_Cp]
 
 /-- The multiplicity of the Hodge–Tate jump `u` at `γ`: the dimension over Q̄_p (zero if infinite)
-of the space `New.Period.hodgeTateMaps ρ γ u`. -/
+of the space `PadicHodge.Period.hodgeTateMaps ρ γ u`. -/
 def jump : ℕ := finrank (PadicAlgCl p) (hodgeTateMaps ρ γ u)
 
 /-- The multiset `J` of integers lists the Hodge–Tate jumps of `ρ` at `γ`: for every integer `u`,
@@ -243,10 +246,10 @@ end Frobenius
 /-!
 ## The filter near 1, fixed fields and embeddings of Q̄_p in ℂ_p
 
-* `New.Period.flat_padicInt_of_algebra_padic`: a `ℚ_p`-algebra is flat over `ℤ_p`.
-* `New.Period.nearOne_eq_nhds_one`: if `toGp` is an open embedding, the filter near `1` on `Γ` is
+* `NumberFields.Period.flat_padicInt_of_algebra_padic`: a `ℚ_p`-algebra is flat over `ℤ_p`.
+* `PadicHodge.Period.nearOne_eq_nhds_one`: if `toGp` is an open embedding, the filter near `1` on `Γ` is
   the filter of neighbourhoods of `1`.
-* `New.Period.localFieldOf`: the subfield of Q̄_p fixed by the image of `toGp`.
+* `PadicHodge.Period.localFieldOf`: the subfield of Q̄_p fixed by the image of `toGp`.
 -/
 
 section NearOne
@@ -291,7 +294,7 @@ lemma nhds_one_le_map_nearOne : 𝓝 1 ≤ map toGp (nearOne Γ) := by
 
 end NearOne
 
-end New.Period
+end PadicHodge.Period
 
 /-!
 ## An order instance, and base change of bilinear pairings
@@ -300,7 +303,8 @@ The ideals of `O^♭` are linearly ordered, and a `ℤ_p`-bilinear pairing exten
 compatibly with maps `ψ ⊗ f`.
 -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period TensorProduct LinearMap
 
@@ -331,7 +335,7 @@ lemma baseChangePairing_map_of_map_mul {ψ : A →ₗ[ℤ_[p]] A'} {f : T →ₗ
     | add y₁ y₂ hy₁ hy₂ => simp only [map_add, hy₁, hy₂]
     | _ => simp [baseChangePairing, smul_tmul', h_equiv, hψ_mul]
 
-/-- `New.Lift.baseChangePairing_map_of_map_mul` in the form in which `simp` proves the
+/-- `PadicHodge.Lift.baseChangePairing_map_of_map_mul` in the form in which `simp` proves the
 multiplicativity `hψ_mul` of `ψ` by default. -/
 lemma baseChangePairing_map {ψ : A →ₗ[ℤ_[p]] A'} {f : T →ₗ[ℤ_[p]] T} {f' : T' →ₗ[ℤ_[p]] T'}
     {f'' : T'' →ₗ[ℤ_[p]] T''} (h_equiv : ∀ (t : T) (t' : T'), b (f t) (f' t') = f'' (b t t'))
@@ -340,19 +344,20 @@ lemma baseChangePairing_map {ψ : A →ₗ[ℤ_[p]] A'} {f : T →ₗ[ℤ_[p]] T
     baseChangePairing b (map ψ f x) (map ψ f' y) = map ψ f'' (baseChangePairing b x y) :=
   baseChangePairing_map_of_map_mul b h_equiv hψ_mul x y
 
-end New.Lift
+end PadicHodge.Lift
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 /-!
 ## Admissibility: equivariant maps, finer filters, pull-back, Tate twists
 
-* `New.Period.periodTensorMap`, `New.Period.tensorAction_periodTensorMap`: the map `b ⊗ x ↦ b ⊗ f x`
+* `PadicHodge.Period.periodTensorMap`, `PadicHodge.Period.tensorAction_periodTensorMap`: the map `b ⊗ x ↦ b ⊗ f x`
   and the diagonal actions.
-* `New.Period.fixedPeriods.periodTensorMap_mem`,
-  `New.Period.IsAdmissible.periodTensorMap_mem_span_fixedPeriods`: transfer along equivariant maps.
-* `New.Period.IsAdmissible.mono`, `New.Period.IsAdmissible.tate_twist`,
-  `New.Period.IsPotentiallyCrystalline.comp`: finer filters, Tate twists and pull-back.
+* `PadicHodge.Period.fixedPeriods.periodTensorMap_mem`,
+  `PadicHodge.Period.IsAdmissible.periodTensorMap_mem_span_fixedPeriods`: transfer along equivariant maps.
+* `PadicHodge.Period.IsAdmissible.mono`, `PadicHodge.Period.IsAdmissible.tate_twist`,
+  `PadicHodge.Period.IsPotentiallyCrystalline.comp`: finer filters, Tate twists and pull-back.
 -/
 
 section Admissible
@@ -390,7 +395,7 @@ lemma tensorAction_smul (b : B) (x : B ⊗[ℤ_[p]] T) :
   | _ => simp [tensorAction, smul_tmul']
 
 /-- Let `f : T → T'` be `ℤ_p`-linear with `f ∘ g = g' ∘ f`. Then for every `m` in `M`,
-`New.Period.periodTensorMap` commutes with the actions `b ⊗ x ↦ m b ⊗ g x` on `B ⊗ T` and
+`PadicHodge.Period.periodTensorMap` commutes with the actions `b ⊗ x ↦ m b ⊗ g x` on `B ⊗ T` and
 `b ⊗ x ↦ m b ⊗ g' x` on `B' ⊗ T'`. This needs the action of `M` on `B'` to be compatible with the
 `B`-algebra structure of `B'`. -/
 lemma tensorAction_periodTensorMap {g : End R T} {g' : End R' T'}
@@ -597,7 +602,7 @@ end Admissible
 /-!
 ## The action on B ⊗ T in the coordinates of a basis of T
 
-* `New.Period.coordAction`: apply `toGp g` to each coordinate, then multiply by the matrix of `ρ g`.
+* `PadicHodge.Period.coordAction`: apply `toGp g` to each coordinate, then multiply by the matrix of `ρ g`.
 -/
 
 section PeriodCoordinates
@@ -616,7 +621,7 @@ noncomputable def repMatrix : Γ →* Matrix ι ι ℤ_[p] :=
   (toMatrixAlgEquiv e).toMonoidHom.comp (overZp ρ)
 
 /-- The action on `B ⊗ T` in coordinates. `g` acts on a vector `y : ι → B` by applying `toGp g` to
-each coordinate. It then multiplies by the matrix `New.Period.repMatrix ρ e g`, read over `B`. -/
+each coordinate. It then multiplies by the matrix `PadicHodge.Period.repMatrix ρ e g`, read over `B`. -/
 noncomputable def coordAction : Representation ℤ_[p] Γ (ι → B) where
   toFun g := ((repMatrix ρ e g).map (algebraMap ℤ_[p] B)).mulVecLin ∘ₗ
     actionRep ℤ_[p] (ι → B) toGp g
@@ -626,7 +631,7 @@ noncomputable def coordAction : Representation ℤ_[p] Γ (ι → B) where
 
 /-- For a `ℤ_[p]`-algebra `B` with an action of `Gp p` and a finite `ℤ_[p]`-basis `e` of `T`, the
 map `b ⊗ x ↦ j(g) b ⊗ ρ(g) x` on `B ⊗ T` becomes, in the coordinates given by `e`, the action
-`New.Period.coordAction` built from the matrices `New.Period.repMatrix ρ e g`. -/
+`PadicHodge.Period.coordAction` built from the matrices `PadicHodge.Period.repMatrix ρ e g`. -/
 lemma equivFun_tensorAction (g : Γ) (y : TensorProduct ℤ_[p] B T) :
     (e.baseChange B).equivFun (tensorAction B (toGp g) (ρ g) y) =
       coordAction ρ e g ((e.baseChange B).equivFun y) := by
@@ -640,6 +645,6 @@ lemma equivFun_tensorAction (g : Γ) (y : TensorProduct ℤ_[p] B T) :
 
 end PeriodCoordinates
 
-end New.Period
+end PadicHodge.Period
 
 end

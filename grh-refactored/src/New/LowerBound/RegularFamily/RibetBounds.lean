@@ -7,11 +7,14 @@ public import New.LowerBound.RegularFamily.CrystallineDefectData
 
 /-! # Odd classes and valuation allowances for the admissible level -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
 
 namespace New.Selmer
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
 open GoodTwists.Selmer
 
 open Matrix Polynomial Fintype Module Filter ENNReal Finset CoeffRing

@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Base
 
 /-! # Squared norms proportional up to a common modulus power -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open Finset
 
@@ -71,4 +73,4 @@ lemma HasAbsUpToNormPower.norm_div_eq {k : ℤ} (h : HasAbsUpToNormPower q c f k
     h_sq, hC]
   ring
 
-end New
+end ClassField

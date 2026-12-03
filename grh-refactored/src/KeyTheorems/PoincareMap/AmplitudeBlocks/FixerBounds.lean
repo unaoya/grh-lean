@@ -16,9 +16,11 @@ part gives an upper bound for the full second moment of the amplitude blocks.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -30,7 +32,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-! ### The second moment over the whole group -/
 
@@ -60,7 +62,7 @@ lemma card_inScalarCoset_le : #{s : S.ResidueGL | ∃ ζ : Ô E, S.InScalarCoset
   let toRange (s : {s : S.ResidueGL // ∃ ζ : Ô E, S.InScalarCoset ζ s}) : Set.range act :=
     ⟨fun i w ↦ (s.val i w).val, by
       obtain ⟨ζ, t, ht, h_eq⟩ := s.prop
-      exact ⟨(fun _ w ↦ New.reduceAt w.1 ζ, ⟨t, ht⟩), funext₂ fun i w ↦ (h_eq i w).symm⟩⟩
+      exact ⟨(fun _ w ↦ NumberFields.reduceAt w.1 ζ, ⟨t, ht⟩), funext₂ fun i w ↦ (h_eq i w).symm⟩⟩
   have h_inj : toRange.Injective := fun s t h ↦
     Subtype.ext (funext₂ fun i w ↦ Units.ext (congrFun₂ (congrArg Subtype.val h) i w))
   have h_surj : (Set.rangeFactorization act).Surjective := by

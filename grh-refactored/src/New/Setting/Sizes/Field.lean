@@ -5,13 +5,18 @@ public import New.Setting.Sizes.Magnitudes
 
 /-! # Bounds on the different and the root discriminant -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 /-! ## Bounds for the different and the root discriminant at infinity -/
 
-namespace New.Parameters
+namespace New
+end New
+namespace CyclotomicTower.Parameters
+open New
 
 open Real Polynomial NeZero Finset NumberField
 
@@ -57,7 +62,9 @@ lemma differentCyclotomicFactor_spec (v : P.Φ s) :
   rw [constantBound, ← add_assoc]
   exact le_add_of_nonneg_left (by positivity)
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace New
+end New
 
 namespace New.Data
 

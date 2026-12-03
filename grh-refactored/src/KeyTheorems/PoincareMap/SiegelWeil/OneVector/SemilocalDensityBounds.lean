@@ -7,7 +7,7 @@ public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.ClassGaussSums
 
 Let `A` be a finite place in the sense of `PoincareMap.Floors.IntegralPlace`, which may be a product of
 several completions, with ring of integers `R` and modulus `modulus`. Let `L` be the lattice of
-integral vectors, let the character `ψ` be trivial on traces, and let `ζ_R(μ) = New.idealZeta R μ`
+integral vectors, let the character `ψ` be trivial on traces, and let `ζ_R(μ) = NumberFields.idealZeta R μ`
 be at most `2`. No uniformizer is assumed: the Gauss sums are summed over the ideals of `R`.
 
 * `PoincareMap.Floors.IntegralPlace.measure_residueClass_le_idealZeta`: for a unimodular hermitian form of
@@ -36,12 +36,14 @@ Known result: bounds for local densities of hermitian forms by Gauss sums, part 
 for representing a number by a hermitian form. See `KeyTheorems.PoincareMap.SiegelWeil.OneVector.SiegelClassSum`.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors.IntegralPlace
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory ENNReal Fintype FloorGroups Place Set Function SemilocalField
 

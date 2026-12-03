@@ -10,13 +10,13 @@ This file proves that an automorphic function on a unitary group with a hyperbol
 under level and torus hypotheses. This is the step that makes the period of a theta lift between
 spaces of equal rank a constant. Strong approximation gives invariance under two opposite unipotent
 radicals, Witt's theorem reaches the rational points of the Levi factor, and weak approximation
-with the Iwasawa decomposition gives all points. `New.Exchange.IsAutFunction W D` says that `D` is
+with the Iwasawa decomposition gives all points. `Weil.Exchange.IsAutFunction W D` says that `D` is
 continuous on the adelic unitary group of `W` and left invariant under rational points, and
 `H : W.Splitting W₀ Unit` splits off a hyperbolic plane.
 
 ## Main definitions and results
 
-* `New.Exchange.IsAutFunction.apply_eq_apply_one`: an automorphic function on a unitary group with a
+* `Weil.Exchange.IsAutFunction.apply_eq_apply_one`: an automorphic function on a unitary group with a
   hyperbolic plane is constant if it is right invariant under `Gf.supportedOn n S` for a nonempty
   set `S` of finite places, has level `stdLevel` away from `S`, and satisfies a hypothesis on the
   torus of the plane.
@@ -26,11 +26,11 @@ continuous on the adelic unitary group of `W` and left invariant under rational 
   on `R ∪ R̄` (`closurePart R`) of a Levi element with `W₀`-block `γ`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.Space.Splitting.levi`: The homomorphism GL_p(𝔸) × G(V₀) → G(V) sending (m, g₀) to the element
+* `UnitaryGroups.Space.Splitting.levi`: The homomorphism GL_p(𝔸) × G(V₀) → G(V) sending (m, g₀) to the element
   with k ↦ km, ι ↦ ιg₀, l ↦ l m*⁻¹.
-* `New.Space.Splitting.radicalElement`: `P.radicalElement 0 b`, written `n(b)`, is the unipotent
+* `UnitaryGroups.Space.Splitting.radicalElement`: `P.radicalElement 0 b`, written `n(b)`, is the unipotent
   element with k ↦ k and l ↦ l − k(½ȷ⁻¹(b + b*)), where ȷ is the purely imaginary element of
   `WeilData E`.
 
@@ -53,13 +53,15 @@ Source: M. Kneser, Starke Approximation in algebraischen Gruppen I, J. reine ang
 Publ. 61 (2013).
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 section EqualRankConstant
 
-open New Matrix WeilData Space Splitting G Gf MulAction Set
+open Matrix WeilData Space Splitting G Gf MulAction Set
 
 variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype m]
   [DecidableEq m] {s : n → ℤˣ} {s₀ : m → ℤˣ} {W : Space E n s} {W₀ : Space E m s₀}
@@ -162,6 +164,7 @@ lemma Exchange.exists_torus_mul_rational_fixes {D : G E s → ℂ}
   exact (mem_Γ γ).1 hγ'Γ
 
 -- Keeps definitional checks from unfolding the finite sums.
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 seal Finset.sum in
 /-- Let `H` split a hyperbolic plane off `W` with complement `W₀`, and let `D` be continuous on the
 adelic unitary group of `W` and left invariant under rational points (`IsAutFunction`). Let `S` be a
@@ -174,7 +177,7 @@ A weak substitute for strong approximation for special unitary groups (Kneser, P
 constancy of `D` is concluded, for isotropic `W` and under the hypothesis on the torus. The
 approximation inputs of the proof are additive strong approximation in unipotent radicals and weak
 approximation in unitary groups. -/
-lemma New.Exchange.IsAutFunction.apply_eq_apply_one {S : Set (FinPlace E)}
+lemma Weil.Exchange.IsAutFunction.apply_eq_apply_one {S : Set (FinPlace E)}
     {D : G E s → ℂ} (hD : IsAutFunction W D) (hS : S.Nonempty)
     (h_on : HasLevel D (Gf.supportedOn n S)) (hK : HasLevel D (stdLevel E n ⊓ Gf.trivialOn n S))
     -- invariance under the radical implies invariance under the torus on the Levi subgroup

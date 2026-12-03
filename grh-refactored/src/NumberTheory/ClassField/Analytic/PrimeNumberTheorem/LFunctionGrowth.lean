@@ -21,6 +21,8 @@ here for `𝖿_χ` and with a square in place of the first power. Source: Montgo
 Multiplicative Number Theory I, 2007, Lemma 10.15.
 -/
 
+open ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -29,7 +31,7 @@ open Complex Real Set Filter Topology MeasureTheory Metric Asymptotics Dirichlet
   HadamardThreeLines
 open scoped Classical
 
-namespace New
+namespace ClassField
 
 section Transform
 
@@ -387,6 +389,6 @@ lemma norm_deriv_regularL_le (hl : 10 ^ 10 ≤ l) (hN : N ≤ rexp l) (h_re : 1 
       norm_deriv_le_of_forall_mem_sphere_norm_le (by positivity) h_diff h_sphere
     _ = 2 * l ^ 3 := by field
 
-end New
+end ClassField
 
 end

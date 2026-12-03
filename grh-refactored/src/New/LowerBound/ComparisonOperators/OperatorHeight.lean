@@ -10,6 +10,15 @@ public import New.LowerBound.HeckeValues.MainPairReciprocal
 # Compression of the comparison operator
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace AutomorphicForm.LevelPlaces
+end AutomorphicForm.LevelPlaces
+namespace AutomorphicForm.LevelPlaces.LevelForm
+end AutomorphicForm.LevelPlaces.LevelForm
+namespace ThetaLift.DescentPair
+end ThetaLift.DescentPair
+
 @[expose] public section
 
 open GoodTwists
@@ -59,29 +68,32 @@ lemma norm_map_det_le_pow {K L : Type} [NormedField K] [AddCommGroup L] [Module 
     (Polynomial.isRoot_of_mem_roots hα)).exists_hasEigenvector
   exact h_eigen α z hz
 
+open AutomorphicForm.LevelPlaces AutomorphicForm.LevelPlaces.LevelForm in
 /-- Multiplying a form on the space `V` of a descent pair `O` by `c` multiplies its squared norm
 `normSqAt` at an automorphism `σ` of `ℂ` by `‖σ c‖ ^ 2`. -/
-lemma _root_.New.LevelPlaces.LevelForm.normSqAt_smul {E r n : Type} [Field E] [CMType E]
+lemma _root_.AutomorphicForm.LevelPlaces.LevelForm.normSqAt_smul {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     (c : ℂ) (φ : O.FormV) (σ : ℂ ≃+* ℂ) :
     (c • φ).normSqAt σ = ‖σ c‖ ^ 2 * φ.normSqAt σ := by
   rw [normSqAt, normSqAt, mul_classSum]
   exact congrArg _ (funext fun g ↦ weylNormSq_comp_smul (φ g) σ c)
 
+open AutomorphicForm.LevelPlaces AutomorphicForm.LevelPlaces.LevelForm in
 /-- The squared norm `φ.normSqAt σ` of a form (the weighted sum over classes of the squared norms
 of the values after applying `σ`) is not negative. -/
-lemma _root_.New.LevelPlaces.LevelForm.normSqAt_nonneg {E r n : Type} [Field E] [CMType E]
+lemma _root_.AutomorphicForm.LevelPlaces.LevelForm.normSqAt_nonneg {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     (φ : O.FormV) (σ : ℂ ≃+* ℂ) :
     0 ≤ φ.normSqAt σ := by
   rw [normSqAt, classSum]
   exact finsum_nonneg fun _ ↦ smul_nonneg (by positivity) (weylNormSq_nonneg _)
 
+open AutomorphicForm.LevelPlaces AutomorphicForm.LevelPlaces.LevelForm in
 /-- Let `E` be a CM field with a CM type and Weil data, and `O` a descent pair over `E`: the datum
 of a lift from a hermitian space `W` with basis indexed by `r` to the standard space `V` with basis
 indexed by `n`. For `φ ≠ 0` in `O.FormV`, the algebraic forms on `V` of the weight and level of `O`,
 the squared norm `φ.normSqAt σ` is positive at every automorphism `σ` of `ℂ`. -/
-lemma _root_.New.LevelPlaces.LevelForm.normSqAt_pos {E r n : Type} [Field E] [CMType E]
+lemma _root_.AutomorphicForm.LevelPlaces.LevelForm.normSqAt_pos {E r n : Type} [Field E] [CMType E]
     [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] {O : DescentPair E r n}
     {φ : O.FormV} (hφ : φ ≠ 0) (σ : ℂ ≃+* ℂ) :
     0 < φ.normSqAt σ := by
@@ -93,11 +105,12 @@ lemma _root_.New.LevelPlaces.LevelForm.normSqAt_pos {E r n : Type} [Field E] [CM
   exact classSum_pos (c := c) (by simp)
     (weylGramOver_posDef.re_dotProduct_pos (by simpa [funext_iff] using hc : σ ∘ φ c.out ≠ 0))
 
+open ThetaLift.DescentPair in
 /-- A nonzero form `φ` in the space `O.FormV` of forms on `V` of a descent pair `O` over the CM
 field `E` can be scaled to valuation `0` at a place `ι` (an embedding `ι.ιₚ` of `ℂ` into `ℂ_[p]`):
 there is `c ≠ 0` such that `c • φ` is integral at `ι`, and `α • c • φ` is integral only if
 `‖ι.ιₚ α‖ ≤ 1`. -/
-lemma _root_.New.DescentPair.exists_smul_mem_integralForm_maximal {E r n : Type} [Field E]
+lemma _root_.ThetaLift.DescentPair.exists_smul_mem_integralForm_maximal {E r n : Type} [Field E]
     [CMType E] [WeilData E] [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair E r n} {φ : O.FormV} (hφ : φ ≠ 0) {p : ℕ} [Fact p.Prime] (ι : PadicPlace p) :
     ∃ c : ℂ, c ≠ 0 ∧ c • φ ∈ IntegralForm ι ∧

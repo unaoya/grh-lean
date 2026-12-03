@@ -4,12 +4,14 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 
 /-! # Rational representatives for finite adelic congruences -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open NumberField Set Filter
 open scoped Topology
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E]
 
@@ -86,4 +88,4 @@ lemma finAdeleVectorRepresentative_spec {k : ℕ} {n : Type*}
   obtain ⟨hN, h_small⟩ := minimumCompactMultiplier_spec E hK h_zero
   exact finAdeleVectorRepresentativeModulo_mem basis x hN h_small
 
-end New
+end NumberFields

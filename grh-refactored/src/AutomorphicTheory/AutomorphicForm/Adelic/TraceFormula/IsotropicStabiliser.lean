@@ -17,11 +17,13 @@ Notions from other files:
   form the unipotent radical.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 open Matrix Polynomial
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [Fintype n] [DecidableEq n]
 
@@ -242,4 +244,4 @@ lemma charpoly_radical_mul (h : IsIsotropicFrame J X Y) {ν γ : U J}
 
 end IsIsotropicFrame
 
-end New
+end AutomorphicForm

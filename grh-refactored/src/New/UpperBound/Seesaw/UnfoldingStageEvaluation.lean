@@ -22,21 +22,21 @@ unfolding step then gives an equivariant function on the next group `R_j`.
   `New.Data.exists_unfoldStage_eq_algFormCoeff` evaluates it after each double lift.
 
 Notions from other files:
-* `New.Seesaw.DoubleLiftData.doubleBesselMeanFactor_spec`: take the product of two
-  constant terms. Integrate it over the Bessel subgroup `New.Grading.besselGroup` of `Y'`, and over
+* `ThetaLift.Seesaw.DoubleLiftData.doubleBesselMeanFactor_spec`: take the product of two
+  constant terms. Integrate it over the Bessel subgroup `UnitaryGroups.Grading.besselGroup` of `Y'`, and over
   that of `Y` against an equivariant function `W`. The result is an integral over the unitary group
   of `X`. Its integrand is `W` times a constant times a theta integral over the unitary group of
-  `X'`. The theta integral is of the datum translated by `New.Seesaw.stackedStringMap` and cut down
-  along `New.Seesaw.DoubleLiftData.splitting`.
-* `New.Grading`: A presentation of a hermitian space as a definite part `X` (grade 0) plus a string
+  `X'`. The theta integral is of the datum translated by `ThetaLift.Seesaw.stackedStringMap` and cut down
+  along `ThetaLift.Seesaw.DoubleLiftData.splitting`.
+* `UnitaryGroups.Grading`: A presentation of a hermitian space as a definite part `X` (grade 0) plus a string
   of `s` graded basis vectors; `Y.inclX` embeds the unitary group of `X`.
-* `New.Seesaw.DoubleLiftData`: For gradings `Y, Y', Y''` of `V, V', V''`, it identifies the
+* `ThetaLift.Seesaw.DoubleLiftData`: For gradings `Y, Y', Y''` of `V, V', V''`, it identifies the
   grade-zero part of V⁻ ⊕ V'' with X⁻ ⊕ X'' plus hyperbolic planes.
-* `New.Space.Splitting.zeroTerm`: For a splitting with frames `i`, `k`, the map that sends a datum f
+* `UnitaryGroups.Space.Splitting.zeroTerm`: For a splitting with frames `i`, `k`, the map that sends a datum f
   to y ↦ the mean of f(i y + k b) over adelic vectors b modulo rational ones.
-* `New.Seesaw.flipSum`: For hermitian spaces V and V'', the orthogonal sum V⁻ ⊕ V'' of V with its
+* `Weil.Seesaw.flipSum`: For hermitian spaces V and V'', the orthogonal sum V⁻ ⊕ V'' of V with its
   form negated and V''.
-* `New.Seesaw.stackedStringMap`: The adelic map (T*, T') from V' to V⁻ ⊕ V'', where
+* `ThetaLift.Seesaw.stackedStringMap`: The adelic map (T*, T') from V' to V⁻ ⊕ V'', where
   `T = Y.stringMap Y'` and `T' = Y'.stringMap Y''`.
 
 ## Relation to the literature
@@ -48,14 +48,16 @@ See `New.UpperBound.Seesaw.SeesawIdentity` for related work. See
 /-!
 ## Two unfolding steps and the double lift of the finite evaluation
 
-Notation as in `New.UpperBound.Seesaw.EdgePairEvaluation`. `D : New.Seesaw.DoubleLiftData X'' q Y Y'
-Y''` describes three graded spaces `V, V', V''` with definite parts. `New.Seesaw.arrowProduct` joins
-data on `Hom (V, V')` and `Hom (V', V'')`, and `New.Seesaw.tripleWeil` is the joint Weil action.
-`New.stdSpace E X` is the standard definite space on `X`, and `(stdSpace E X).quotMeasure`
-integrates over its unitary group modulo rational points. `New.Grading.constTermAtStringMap` is the
-constant term at the map `Y.stringMap Y'` along maps of positive degree. `New.algFormCoeff 1 t φ` is
+Notation as in `New.UpperBound.Seesaw.EdgePairEvaluation`. `D : ThetaLift.Seesaw.DoubleLiftData X'' q Y Y'
+Y''` describes three graded spaces `V, V', V''` with definite parts. `Weil.Seesaw.arrowProduct` joins
+data on `Hom (V, V')` and `Hom (V', V'')`, and `Weil.Seesaw.tripleWeil` is the joint Weil action.
+`UnitaryGroups.stdSpace E X` is the standard definite space on `X`, and `(stdSpace E X).quotMeasure`
+integrates over its unitary group modulo rational points. `UnitaryGroups.Grading.constTermAtStringMap` is the
+constant term at the map `Y.stringMap Y'` along maps of positive degree. `AutomorphicForm.algFormCoeff 1 t φ` is
 the coefficient of an algebraic form `φ` at a linear form `t`.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -81,8 +83,8 @@ noncomputable def movedDatum (k : ℕ) : 𝒮 ((D.spaceY k).hom (D.spaceY (k + 1
 
 /-- The action of `(g, h)` on the moved datum of lift `k + 1` is that of `(g * g_k, h)` on the
 original datum, where `g_k = (ξ k, y k)`. -/
-lemma twistedPairWeil_movedDatum (k : ℕ) (g : New.G D.E (D.signsY k))
-    (h : New.G D.E (D.signsY (k + 1))) :
+lemma twistedPairWeil_movedDatum (k : ℕ) (g : UnitaryGroups.G D.E (D.signsY k))
+    (h : UnitaryGroups.G D.E (D.signsY (k + 1))) :
     twistedPairWeil (rankTwist (D.chainChar ϑ (k + 1))) (g, h) (movedDatum ϑ ξ y k) =
       twistedPairWeil (rankTwist (D.chainChar ϑ (k + 1))) (g * (ξ k, y k), h) (datumY ϑ k) := by
   rw [movedDatum, rep_apply_apply, mk_mul_mk, mul_one]
@@ -91,8 +93,8 @@ lemma twistedPairWeil_movedDatum (k : ℕ) (g : New.G D.E (D.signsY k))
 may be moved into the datum: it is the constant term at `(g, g')` of `datumY` acted on by
 `(g_k, a)`, where `g_k = (ξ k, y k)`. -/
 lemma constTermAtStringMap_movedDatum {k : ℕ} {hk : k ≤ 2 * D.ϱ + 1} {X : Type} {s : ℕ} [Fintype X]
-    [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) (g : New.G D.E (D.signsY k))
-    (g' a : New.G D.E (D.signsY (k + 1))) :
+    [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) (g : UnitaryGroups.G D.E (D.signsY k))
+    (g' a : UnitaryGroups.G D.E (D.signsY (k + 1))) :
     (D.gradingY k hk).constTermAtStringMap Y' (rankTwist (D.chainChar ϑ (k + 1)))
         (movedDatum ϑ ξ y k) g (g' * a) =
       (D.gradingY k hk).constTermAtStringMap Y' (rankTwist (D.chainChar ϑ (k + 1)))
@@ -111,7 +113,7 @@ noncomputable def unfoldStageOn :
 
 /-- The function `𝒲_{k+1}` on `U(Y_{k+1})` that the first `k + 1` unfolding steps leave. -/
 noncomputable def unfoldStage (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s : ℕ} [Fintype X]
-    [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) : New.G D.E (D.signsY (k + 1)) → ℂ :=
+    [DecidableEq X] (Y' : Grading (D.spaceY (k + 1)) D.N X s) : UnitaryGroups.G D.E (D.signsY (k + 1)) → ℂ :=
   (D.gradingY k hk).unfoldStep Y' (rankTwist (D.chainChar ϑ (k + 1))) (movedDatum ϑ ξ y k)
     (unfoldStageOn ϑ t φ ξ y k hk)
 
@@ -145,7 +147,7 @@ lemma unfoldStage_update {l : ℕ} (a : GInf D.E (D.signsY l)) (b : Gf D.E (D.Y 
     update_of_ne hkl.ne]
 
 /-- The function `unfoldStageOn` on the Bessel group `R_k` of `D.gradingY k hk` is equivariant under
-the unipotent character and invariant under the rational points (`New.Grading.IsEquivariant`). -/
+the unipotent character and invariant under the rational points (`UnitaryGroups.Grading.IsEquivariant`). -/
 lemma isEquivariant_unfoldStageOn (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
     (D.gradingY k hk).IsEquivariant (unfoldStageOn ϑ t φ ξ y k hk) := by
   induction k with
@@ -185,11 +187,11 @@ lemma integral_unfoldStageOn (ϑ : D.TameChar)
     (ξ : ∀ k : ℕ, GInf D.E (D.signsY k)) (y : ∀ k : ℕ, Gf D.E (D.Y k))
     (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} [Fintype X] [DecidableEq X]
     (Y' : Grading (D.spaceY (k + 1)) D.N X (2 * D.ϱ + 1 - (k + 1)))
-    {z : New.G D.E (D.signsY (k + 1)) → ℂ}
+    {z : UnitaryGroups.G D.E (D.signsY (k + 1)) → ℂ}
     (hz_aut : (D.spaceY (k + 1)).IsAutomorphic z) (hz_rapid : (D.spaceY (k + 1)).IsRapid z) :
     Integrable (unfoldStage ϑ t φ ξ y k hk Y' * z) Y'.ratBessel.quotMeasure ∧
       ∫ r : (D.gradingY k hk).besselGroup, unfoldStageOn ϑ t φ ξ y k hk r *
-        ∫ h : New.G D.E (D.signsY (k + 1)), θ ((D.spaceY k).hom (D.spaceY (k + 1)))
+        ∫ h : UnitaryGroups.G D.E (D.signsY (k + 1)), θ ((D.spaceY k).hom (D.spaceY (k + 1)))
           (twistedPairWeil (rankTwist (D.chainChar ϑ (k + 1))) (r.1 * (ξ k, y k), h) (datumY ϑ k)) *
             z h ∂(D.spaceY (k + 1)).quotMeasure ∂(D.gradingY k hk).besselMeasure =
       Y'.ratBessel.quotMeasure[unfoldStage ϑ t φ ξ y k hk Y' * z] := by
@@ -204,7 +206,7 @@ noncomputable def doubleLiftRealFactor (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     [Fintype X] [DecidableEq X] [Fintype q] [DecidableEq q]
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi) Y)
-    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+    (gₐ : UnitaryGroups.G D.E (homSigns (D.signsY (2 * i + 1))
       (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
     (x : GInf D.E (D.signsY (2 * i + 2))) :=
   let v := realPairWeil (D.gridWeight true (2 * i) (D.Y (2 * i)))
@@ -236,7 +238,7 @@ lemma zeroTerm_eq_integrated (ξ : ∀ k : ℕ, GInf D.E (D.signsY k))
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+    (gₐ : UnitaryGroups.G D.E (homSigns (D.signsY (2 * i + 1))
       (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
     (hgₐ : R.splitting.IsAdapted gₐ 1)
     (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2))) :
@@ -269,7 +271,7 @@ private lemma unfoldStage_eq_doubleIntegral_of_sourceFn (ξ : ∀ k : ℕ, GInf 
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+    (gₐ : UnitaryGroups.G D.E (homSigns (D.signsY (2 * i + 1))
       (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
     (hgₐ : R.splitting.IsAdapted gₐ 1)
     (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2)))
@@ -278,7 +280,7 @@ private lemma unfoldStage_eq_doubleIntegral_of_sourceFn (ξ : ∀ k : ℕ, GInf 
     (y : ∀ k : ℕ, Gf D.E (D.Y k))
     (ψ : AlgForm (E := D.E) (D.X (2 * i)) D.columnCount (D.lastEntry (2 * i)))
     (hψ : unfoldStageOn ϑ t φ ξ y (2 * i) hi.le = (D.gradingY (2 * i) hi.le).sourceFn l ψ)
-    (g : New.G D.E (1 : X → ℤˣ)) :
+    (g : UnitaryGroups.G D.E (1 : X → ℤˣ)) :
     let z := doubleBesselMeanFactor (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
     let v := doubleLiftRealFactor ξ i hi R gₐ x
     unfoldStage ϑ t φ ξ y (2 * i + 1) hi Y (Y.inclX g * (x, y (2 * i + 2))) =
@@ -319,7 +321,7 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+    (gₐ : UnitaryGroups.G D.E (homSigns (D.signsY (2 * i + 1))
       (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
     (hgₐ : R.splitting.IsAdapted gₐ 1)
     (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2)))
@@ -329,7 +331,7 @@ lemma exists_unfoldStage_eq_algFormCoeff_of_sourceFn (ξ : ∀ k : ℕ, GInf D.E
         (y : ∀ k : ℕ, Gf D.E (D.Y k))
         (ψ : AlgForm (E := D.E) (D.X (2 * i)) D.columnCount (D.lastEntry (2 * i))),
       unfoldStageOn ϑ t φ ξ y (2 * i) hi.le = (D.gradingY (2 * i) hi.le).sourceFn l ψ →
-      ∀ g : New.G D.E (1 : X → ℤˣ),
+      ∀ g : UnitaryGroups.G D.E (1 : X → ℤˣ),
         unfoldStage ϑ t φ ξ y (2 * i + 1) hi Y (Y.inclX g * (x, y (2 * i + 2))) =
         algFormCoeff 1 l'' (liftInPairs (fun j : ℕ ↦ (D.liftKernel ϑ j).lift) i
           (evaluatedDatum ϑ y i) ψ) (R.embX g) := by
@@ -395,13 +397,13 @@ lemma exists_unfoldStage_eq_algFormCoeff (t : (WeylIndex (D.X 0) D.columnCount �
     {Y : Grading (D.spaceY (2 * i + 2)) D.N X s}
     (R : DoubleLiftData (D.X (2 * i + 2)) q (D.gradingY (2 * i) hi.le) (D.gradingY (2 * i + 1) hi)
       Y)
-    (gₐ : New.G D.E (homSigns (D.signsY (2 * i + 1))
+    (gₐ : UnitaryGroups.G D.E (homSigns (D.signsY (2 * i + 1))
       (Sum.elim (-D.signsY (2 * i)) (D.signsY (2 * i + 2)))))
     (hgₐ : R.splitting.IsAdapted gₐ 1)
     (hR : D.doubleLiftEvalY i = R.finEval gₐ) (x : GInf D.E (D.signsY (2 * i + 2))) :
     ∃ l : (WeylIndex (D.X (2 * i + 2)) D.columnCount → ℂ) →ₗ[ℂ] ℂ,
       ∀ (ϑ : D.TameChar) (φ : D.SourceForm) (y : ∀ k : ℕ, Gf D.E (D.Y k))
-        (g : New.G D.E (1 : X → ℤˣ)),
+        (g : UnitaryGroups.G D.E (1 : X → ℤˣ)),
       unfoldStage ϑ t φ ξ y (2 * i + 1) hi Y (Y.inclX g * (x, y (2 * i + 2))) =
         algFormCoeff 1 l (doubleLiftChain (D.liftKernel ϑ) (evaluatedDatum ϑ y) (i + 1) φ)
           (R.embX g) := by

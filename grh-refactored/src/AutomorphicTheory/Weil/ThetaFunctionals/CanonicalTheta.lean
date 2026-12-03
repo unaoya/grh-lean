@@ -6,42 +6,50 @@ public import AutomorphicTheory.Weil.MixedModel.ThetaInvariance
 /-!
 # Independence of the theta functional of the chosen group element; transport and sums
 
-The theta functional `New.Space.θ` of a space `V` is defined by transporting a theta functional of
-the standard space `New.signedSpace E s` along a chosen group element. Such a functional exists by
-`New.exists_isThetaFunctional_signedSpace`.
+The theta functional `UnitaryGroups.Space.θ` of a space `V` is defined by transporting a theta functional of
+the standard space `UnitaryGroups.signedSpace E s` along a chosen group element. Such a functional exists by
+`Weil.exists_isThetaFunctional_signedSpace`.
 
-* `New.CoordChange.thetaOmegaPhase_spec`: a vacuum-preserving change of coordinates
-  (`New.CoordChange`) that respects rational vectors transports theta functionals, up to a factor of
+* `Weil.CoordChange.thetaOmegaPhase_spec`: a vacuum-preserving change of coordinates
+  (`Weil.CoordChange`) that respects rational vectors transports theta functionals, up to a factor of
   modulus one.
-* `New.Space.exists_mapsTo_ratVectors`: a group element that matches the rational vectors of two
+* `UnitaryGroups.Space.exists_mapsTo_ratVectors`: a group element that matches the rational vectors of two
   spaces exists, by Landherr's theorem.
-* `New.Space.theta_omega_eq_of_mapsTo_ratVectors`: `θ` does not depend on the chosen element, since
+* `UnitaryGroups.Space.theta_omega_eq_of_mapsTo_ratVectors`: `θ` does not depend on the chosen element, since
   two choices differ by a rational point.
-* `New.Space.theta_omega_rho_vacElem_eq_prod_lineTheta`: with any element that matches the rational
+* `UnitaryGroups.Space.theta_omega_rho_vacElem_eq_prod_lineTheta`: with any element that matches the rational
   vectors, `θ ∘ ω(g)` of the translates of the vacuum is a product of the rank one theta functions
-  `New.lineTheta`.
-* `New.Space.theta_move`: moving the point of `V` by `γ` changes `θ` to `θ ∘ ω(γ)`.
-* `New.Space.theta_boxProd`: `θ` is multiplicative on orthogonal sums.
+  `Weil.lineTheta`.
+* `UnitaryGroups.Space.theta_move`: moving the point of `V` by `γ` changes `θ` to `θ ∘ ω(γ)`.
+* `UnitaryGroups.Space.theta_boxProd`: `θ` is multiplicative on orthogonal sums.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.signedSpace`: the standard space with matrix diag(s), a sum of lines.
-* `New.Space.IsThetaFunctional`: A theta functional of V: a bounded θ on
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.signedSpace`: the standard space with matrix diag(s), a sum of lines.
+* `UnitaryGroups.Space.IsThetaFunctional`: A theta functional of V: a bounded θ on
   `Model (adelicHeisenberg E s)`, invariant under the rational Heisenberg operators, with
   |θ(ρ(x)vac)|² of mean 1 over 𝔸^n modulo rational points.
-* `New.Space.boxProd`: For a splitting of the coordinates, the product 𝒮(V₁) × 𝒮(V₂) → 𝒮(V).
+* `UnitaryGroups.Space.boxProd`: For a splitting of the coordinates, the product 𝒮(V₁) × 𝒮(V₂) → 𝒮(V).
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace Weil.CoordChange
+end Weil.CoordChange
+
 @[expose] public section
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Function Matrix G
 
@@ -50,17 +58,19 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n n₁ n₂ : Type*} [Fin
   {σ : ℂ →+* ℂ} [RingHomIsometric σ] (D : CoordChange E σ s₁ s) {W V : Space E n s}
   (V₁ : Space E n₁ s₁)
 
+open Weil.CoordChange in
 /-- The mixed vacuum mean for transport along a coordinate change. -/
-noncomputable def _root_.New.CoordChange.thetaOmegaPhase (V : Space E n s) (g : G E s) : ℂ :=
+noncomputable def _root_.Weil.CoordChange.thetaOmegaPhase (V : Space E n s) (g : G E s) : ℂ :=
   quotMean V₁.ratVectors fun x ↦
     V₁.rawTheta (V₁.ϱ x V₁.vacElem) * starRingEnd ℂ (σ (V.rawTheta (V.ω g (D.map (V₁.ϱ x V₁.vacElem)))))
 
+open Weil.CoordChange in
 /-- Let `σ` be an isometric ring endomorphism of ℂ that is an involution. Let `D` be a change of
 adelic coordinates `D.φ` from 𝔸^n to 𝔸^{n₁} that keeps the Heisenberg bicharacter up to `σ`, with
 induced map `D.map : 𝒮 V₁ → 𝒮 V`, and let `g : G E s` be such that `g • x` is a rational vector of
 `V` whenever `D.φ x` is a rational vector of `V₁`. Then there is `c : ℂ` with `‖c‖ = 1` such that
 `V₁.θ f = c * σ (V.θ (V.ω g (D.map f)))` for all `f : 𝒮 V₁`. -/
-lemma _root_.New.CoordChange.thetaOmegaPhase_spec [RingHomInvPair σ σ] (V : Space E n s)
+lemma _root_.Weil.CoordChange.thetaOmegaPhase_spec [RingHomInvPair σ σ] (V : Space E n s)
     (g : G E s) (hΓ : ∀ x : n → 𝔸 E, D.φ x ∈ V₁.ratVectors → g • x ∈ V.ratVectors) :
     ‖D.thetaOmegaPhase V₁ V g‖ = 1 ∧ ∀ f : 𝒮 V₁, V₁.θ f = D.thetaOmegaPhase V₁ V g * σ (V.θ (V.ω g (D.map f))) := by
   -- f ↦ ω(g) (D.map f) intertwines the Heisenberg operators along g φ⁻¹ and keeps the norm of the
@@ -135,7 +145,7 @@ lemma theta_omega_eq_of_mapsTo_ratVectors {g : G E s}
     rfl
   -- These vectors are the columns of `V.x * (g * g₀).adeleMatrix * V.x⁻¹`.
   have h_rat (i : n) :
-      V.x *ᵥ g.adeleMatrix *ᵥ g₀.adeleMatrix *ᵥ V.vecAtPoint (Pi.single i 1) ∈ New.ratVectors E n :=
+      V.x *ᵥ g.adeleMatrix *ᵥ g₀.adeleMatrix *ᵥ V.vecAtPoint (Pi.single i 1) ∈ NumberFields.ratVectors E n :=
     V.mem_ratVectors_iff.mp (h_maps _ (h_exists.choose_spec _ ⟨Pi.single i 1, rfl⟩))
   have h_entry : ∀ j i : n, (V.x * (g * g₀).adeleMatrix * V.x⁻¹) i j ∈ toAdele.range := by
     simpa [Pi.apply_single fun _ ↦ toAdele (E := E), vecAtPoint, comp_def, mem_ratVectors,
@@ -237,4 +247,6 @@ lemma theta_boxProd [DecidableEq n₂] {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e =
     V₁.ext_of_vacElem g₁ fun y₁ ↦ V₂.ext_of_vacElem g₂ (h_vac y₁)
   simpa using DFunLike.congr_fun (DFunLike.congr_fun h_forms f₁) f₂
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil

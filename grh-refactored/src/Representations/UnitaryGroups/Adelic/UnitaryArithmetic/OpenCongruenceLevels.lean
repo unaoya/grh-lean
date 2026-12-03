@@ -8,9 +8,11 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 The standard congruence subgroup at a finite place is open in the local unitary group.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix IsLocalRing Valued WithZero
 
@@ -18,7 +20,7 @@ variable {E n : Type*} [Field E] [NumberField E] [Fintype n] [DecidableEq n] {w 
 
 attribute [local simp] WithZero.exp_neg
 
-/-- The congruence subgroups `New.localCongruence` n w m are open in GL_n(E_w). -/
+/-- The congruence subgroups `UnitaryGroups.localCongruence` n w m are open in GL_n(E_w). -/
 lemma isOpen_localCongruence {m : ℕ} : (localCongruence n w m).IsOpen := by
   refine isOpen_congruenceGL (isOpen_integer _) ?_
   -- The level is the closed ball of radius `v (ϖ ^ (m + 1))`, which is open.
@@ -30,6 +32,6 @@ lemma isOpen_localCongruence {m : ℕ} : (localCongruence n w m).IsOpen := by
   rw [h_ball]
   exact isOpen_closedBall _ ((uniformizer w ^ m.succ).isUnit.map v.restrict).ne_zero
 
-end New
+end UnitaryGroups
 
 end

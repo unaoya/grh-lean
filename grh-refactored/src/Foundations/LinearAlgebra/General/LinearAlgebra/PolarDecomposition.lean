@@ -15,24 +15,26 @@ The last gives a condition under which a Hermitian form takes the value `1` on a
 
 ## Main definitions and results
 
-* `New.exists_orthonormal_mul`: the columns of a complex matrix with a left inverse
-  (`New.HasLeftInv`) become orthonormal after right multiplication by an invertible matrix `b` that
+* `MatrixAlgebra.exists_orthonormal_mul`: the columns of a complex matrix with a left inverse
+  (`MatrixAlgebra.HasLeftInv`) become orthonormal after right multiplication by an invertible matrix `b` that
   is block triangular for a given weight `wt` on the columns: `b i j = 0` whenever `wt j < wt i`.
-* `New.exists_polar`: `g = k * z` with `k` unitary and `z` positive definite and an exponential.
-* `New.isAccretive_blockDiagPart_inv_mul`: the block diagonal part of `g` is invertible and
+* `MatrixAlgebra.exists_polar`: `g = k * z` with `k` unitary and `z` positive definite and an exponential.
+* `MatrixAlgebra.isAccretive_blockDiagPart_inv_mul`: the block diagonal part of `g` is invertible and
   `(blockDiagPart ε g)⁻¹ * g` is accretive.
-* `New.normalizeHermitianVector_spec`: a vector of positive Hermitian value can be normalized
+* `MatrixAlgebra.normalizeHermitianVector_spec`: a vector of positive Hermitian value can be normalized
   to have value `1`.
 
 Notions from other files:
-* `New.signMatrix ε`: the diagonal matrix of the signs `ε`; `New.USign ε` is its unitary group, the
+* `MatrixAlgebra.signMatrix ε`: the diagonal matrix of the signs `ε`; `MatrixAlgebra.USign ε` is its unitary group, the
   invertible complex matrices `g` with `gᴴ * signMatrix ε * g = signMatrix ε`.
-* `New.unitaryLie J`: the Lie algebra of this group for `J = signMatrix ε`: the real vector space
-  of complex matrices `X` with `Xᴴ * J + J * X = 0`; `New.expU X` is `exp X` in the group.
+* `MatrixAlgebra.unitaryLie J`: the Lie algebra of this group for `J = signMatrix ε`: the real vector space
+  of complex matrices `X` with `Xᴴ * J + J * X = 0`; `MatrixAlgebra.expU X` is `exp X` in the group.
 * `Matrix.IsAccretive z`: the matrix `z + zᴴ` is positive definite.
 -/
 
 /-! ## Gram–Schmidt with a block triangular change of basis -/
+
+open Analysis MatrixAlgebra
 
 @[expose] public section
 
@@ -41,7 +43,7 @@ section GramSchmidt
 open Matrix InnerProductSpace
 
 /-- Apply ordered Gram–Schmidt to the columns of an injective matrix. -/
-noncomputable def New.orderedGramSchmidtMatrix {n k : Type*} [Fintype n] [Fintype k]
+noncomputable def MatrixAlgebra.orderedGramSchmidtMatrix {n k : Type*} [Fintype n] [Fintype k]
     [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
     (hX : Function.Injective X.toEuclideanLin) : Matrix k k ℂ :=
   let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
@@ -50,7 +52,7 @@ noncomputable def New.orderedGramSchmidtMatrix {n k : Type*} [Fintype n] [Fintyp
   of fun i j ↦ gramSchmidtNormed ℂ B j i
 
 /-- The ordered Gram–Schmidt matrix makes the columns orthonormal. -/
-lemma New.orderedGramSchmidtMatrix_orthonormal {n k : Type*} [Fintype n] [Fintype k]
+lemma MatrixAlgebra.orderedGramSchmidtMatrix_orthonormal {n k : Type*} [Fintype n] [Fintype k]
     [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
     (hX : Function.Injective X.toEuclideanLin) :
     (X * orderedGramSchmidtMatrix hX)ᴴ * (X * orderedGramSchmidtMatrix hX) = 1 := by
@@ -63,7 +65,7 @@ lemma New.orderedGramSchmidtMatrix_orthonormal {n k : Type*} [Fintype n] [Fintyp
   exact h_gram.trans (gram_eq_one_iff_orthonormal.2 (gramSchmidtNormed_orthonormal B.linearIndependent))
 
 /-- The square change of basis, with its explicit left inverse, as a general linear element. -/
-noncomputable def New.orderedOrthonormalMultiplier {n k : Type*} [Fintype n] [Fintype k]
+noncomputable def MatrixAlgebra.orderedOrthonormalMultiplier {n k : Type*} [Fintype n] [Fintype k]
     [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
     (hX : Function.Injective X.toEuclideanLin) : GL k ℂ :=
   let G := orderedGramSchmidtMatrix hX
@@ -71,7 +73,7 @@ noncomputable def New.orderedOrthonormalMultiplier {n k : Type*} [Fintype n] [Fi
     rw [Matrix.mul_assoc, orderedGramSchmidtMatrix_orthonormal hX]))⁻¹
 
 /-- If weights are nondecreasing in the chosen order, the change of basis is block triangular. -/
-lemma New.orderedOrthonormalMultiplier_spec {n k α : Type*} [Fintype n] [Fintype k]
+lemma MatrixAlgebra.orderedOrthonormalMultiplier_spec {n k α : Type*} [Fintype n] [Fintype k]
     [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] [LinearOrder α] {wt : k → α}
     (hwt : Monotone wt) {X : Matrix n k ℂ} (hX : Function.Injective X.toEuclideanLin) :
     (orderedOrthonormalMultiplier hX).val.BlockTriangular wt ∧
@@ -91,7 +93,7 @@ lemma New.orderedOrthonormalMultiplier_spec {n k α : Type*} [Fintype n] [Fintyp
 columns with values in a linear order, then there is an invertible matrix b, block upper triangular
 for wt, such that the columns of X b are orthonormal.
 An order refining the weights gives the multiplier `orderedOrthonormalMultiplier`. -/
-lemma New.exists_orthonormal_mul {n k α : Type*} [Fintype n] [Fintype k] [DecidableEq k]
+lemma MatrixAlgebra.exists_orthonormal_mul {n k α : Type*} [Fintype n] [Fintype k] [DecidableEq k]
     [LinearOrder α] (wt : k → α) {X : Matrix n k ℂ} (hX : HasLeftInv X) :
     ∃ b : GL k ℂ, b.val.BlockTriangular wt ∧ (X * b.val)ᴴ * (X * b.val) = 1 := by
   obtain ⟨L, hL⟩ : ∃ L : Matrix k n ℂ, L * X = 1 := hX
@@ -111,14 +113,14 @@ end GramSchmidt
 
 section PolarDecomposition
 
-open New Matrix Norms.L2Operator ComplexOrder MatrixOrder CFC IsHermitianInvolution U
+open Matrix Norms.L2Operator ComplexOrder MatrixOrder CFC IsHermitianInvolution U
 
 variable {n : Type _} [Fintype n] [DecidableEq n]
 
 /-- Polar decomposition in `USign ε = U(diag ε)`, the unitary group of the diagonal form with signs
 ε: every g is kz with k in `maxCompactU ε`, the subgroup of unitary matrices, and z positive
 definite and in the range of `expU`, the exponential map on the Lie algebra of the group. -/
-theorem New.exists_polar {ε : n → ℤˣ} (g : USign ε) :
+theorem MatrixAlgebra.exists_polar {ε : n → ℤˣ} (g : USign ε) :
     ∃ (k : maxCompactU ε) (z : USign ε), z.val.val.PosDef ∧ g = k * z ∧ z ∈ Set.range expU := by
   -- Put `P = gᴴ g`, `L = log P`, `J = signMatrix ε`. The map `X ↦ -J⁻¹ Xᴴ J` fixes `L`, as
   -- `x ↦ (J⁻¹ xᴴ J)⁻¹` fixes `P`; so `L` is in the Lie algebra. Take `z = exp (L / 2)` and
@@ -202,7 +204,7 @@ theorem Matrix.IsAccretive.det_ne_zero_and_inv_mul {z k : Matrix n n ℂ}
 part B of g (the entries g_ij with ε_i = ε_j) is invertible and B⁻¹ g is accretive: the sum of
 B⁻¹ g and its conjugate transpose is positive definite. -/
 @[simp]
-theorem New.isAccretive_blockDiagPart_inv_mul {ε : n → ℤˣ} (g : USign ε) :
+theorem MatrixAlgebra.isAccretive_blockDiagPart_inv_mul {ε : n → ℤˣ} (g : USign ε) :
     (blockDiagPart ε g).det ≠ 0 ∧ ((blockDiagPart ε g)⁻¹ * g).IsAccretive := by
   -- With `J = signMatrix ε` the block diagonal part is `(g + J g J) / 2` and `J g J = g⁻¹ᴴ`, so
   -- `g⁻¹ * blockDiagPart ε g = (1 + g⁻¹ g⁻¹ᴴ) / 2` is positive definite; now invert it.
@@ -222,12 +224,12 @@ section HermitianRepresentsOne
 open Matrix ComplexOrder
 
 /-- Rescale a supplied vector by the inverse square root of its real form value. -/
-noncomputable def New.normalizeHermitianVector {m : Type*} [Fintype m]
+noncomputable def MatrixAlgebra.normalizeHermitianVector {m : Type*} [Fintype m]
     (β : Matrix m m ℂ) (v : m → ℂ) : m → ℂ :=
   ((√((star v ⬝ᵥ β *ᵥ v).re))⁻¹ : ℂ) • v
 
 /-- A vector of positive form value normalizes to form value one in the same subspace. -/
-lemma New.normalizeHermitianVector_spec {m : Type*} [Fintype m] {β : Matrix m m ℂ}
+lemma MatrixAlgebra.normalizeHermitianVector_spec {m : Type*} [Fintype m] {β : Matrix m m ℂ}
     (hβ : β.IsHermitian) (S : Submodule ℂ (m → ℂ)) {v : m → ℂ}
     (hv : v ∈ S) (h_pos : 0 < (star v ⬝ᵥ β *ᵥ v).re) :
     let w := normalizeHermitianVector β v

@@ -16,13 +16,15 @@ unity.
 Source: new. Letters of Kummer charts for a CM field, used in the local bounds of this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- A relation between two letters determines the action on roots of unity: if `ζ` in `O` is a
 primitive `N`-th root of unity and `g' ζ = (g ζ) ^ n`, then `g' g⁻¹` raises every `N`-th root of
 unity to the power `n`. -/
@@ -35,7 +37,7 @@ lemma GoodTwists.Selmer.smul_eq_pow_of_coefficientEmbedding_eq_pow {p N n : ℕ}
   have h_smul : (g' * g⁻¹) • g ζ = g ζ ^ n := by simpa [coefficientEmbedding, ← map_pow] using h_pow
   exact cyclotomicCharMod_eq_iff.mp (cyclotomicCharMod_eq_of_isPrimitiveRoot h_prim h_smul)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Let `𝒥.toGp : Γ → G_p` be an open embedding onto the elements of `G_p = Gal(ℚ̄_p / ℚ_p)` that
 fix `e E`. Let `k` be a Kummer chart of `Γ` (a subring `W(𝔽_{p^f})⟦z⟧` of `A_inf` adapted to `Γ`)
 that is unramified, with `f = k.f`, and let `ζ` in `O` be a primitive `(p ^ f - 1)`-th root of
@@ -60,7 +62,7 @@ lemma GoodTwists.Selmer.complexEmbeddingOf_eq_of_coefficientEmbedding_eq {E : Ty
   have h_mem : g * g'⁻¹ ∈ 𝒥.toGp.range := k.chart_isChartOf _ ⟨h_const, h_z⟩
   exact h_group.complexEmbeddingOf_eq_iff.mpr h_mem
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- If a Frobenius `F` for `p ^ f` (`IsFrob (intQpBar p) (p ^ f) F`) fixes a primitive `N`-th root
 of unity `z`, then `z ^ p ^ v` is an `(p ^ f - 1)`-th root of unity. Here `v = N.factorization p` is
 the `p`-adic valuation of `N`, so `z ^ p ^ v` has order prime to `p`. -/
@@ -77,7 +79,7 @@ lemma GoodTwists.Selmer.pow_ordProj_pow_sub_one_eq_one {p N : ℕ} [hp : ThePrim
     rw [pow_sub_one_mul (NeZero.ne _), ← h_frob, hξ, map_pow, h_fix]
   exact (mul_eq_right₀ (pow_ne_zero _ (hz.ne_zero (NeZero.ne N)))).1 h_mul
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- For an embedding of a CM field into `ℚ̄_p`, the letters of a Kummer chart record membership
 in a specified set of infinite places and the corresponding CM sign. When inertia fixes the
 field, the letters distinguish its complex embeddings. At the other primes the sign on the

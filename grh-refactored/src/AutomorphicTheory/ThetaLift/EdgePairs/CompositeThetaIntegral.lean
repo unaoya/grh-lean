@@ -9,9 +9,12 @@ public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation -- shake: keep
 On definite unitary groups a double theta integral gives a coefficient of the composite lift.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw Weil.Seesaw
 
 open Matrix MeasureTheory Space Subtype Fintype Splitting Grading LinearMap MvPolynomial
   Subgroup Fock CoordChange Finset
@@ -182,4 +185,4 @@ lemma integral_theta_tripleWeil_eq_lift_comp {κ : NumberField.InfinitePlace E �
   rw [hJ, integral_prod _ (hF _)] at h_eval
   simpa [F, Λ, IsLinearMap.mk', integral_const_mul] using h_eval
 
-end New.Seesaw
+end ThetaLift.Seesaw

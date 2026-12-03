@@ -7,16 +7,16 @@ public import GaloisRepresentations.Existence.General.Algebra.ValuationSubringCo
 
 This file sets up the vocabulary of Galois theory used by the cohomology files. A Galois group is an
 abstract group `Γ` acting on a field `Ω`, and a place of `Ω` is a valuation subring `A`.
-`New.IsFrob A q σ` says that `σ` stabilises `A` and that `σ • x - x ^ q` lies in the maximal ideal
+`NumberFields.IsFrob A q σ` says that `σ` stabilises `A` and that `σ • x - x ^ q` lies in the maximal ideal
 for every `x` in `A`. Inertia is the case `q = 1`.
 
-* `New.IsProGalois`, `New.IsLocalGalois`: `Γ` is the profinite Galois group of `Ω / K`; in the local
+* `NumberFields.IsProGalois`, `NumberFields.IsLocalGalois`: `Γ` is the profinite Galois group of `Ω / K`; in the local
   case `Ω` is moreover algebraically closed of characteristic `0`, `Γ` stabilises `A`, and `A ∩ K`
-  (`New.valRingBelow`) is a discrete valuation ring with finite residue field.
-* `New.decompGroup`, `New.inertiaGroup`, `New.IsFrob`, `New.IsPlaceOver`: decomposition group,
+  (`NumberFields.valRingBelow`) is a discrete valuation ring with finite residue field.
+* `NumberFields.decompGroup`, `NumberFields.inertiaGroup`, `NumberFields.IsFrob`, `NumberFields.IsPlaceOver`: decomposition group,
   inertia group, Frobenius elements, and places over a nonzero prime of the ring of integers
   `𝓞 K` of a field `K`.
-* `New.IsComplexConj`, `New.cyclotomicChar`, `New.cyclotomicCharIn`: complex conjugations and the
+* `NumberFields.IsComplexConj`, `NumberFields.cyclotomicChar`, `NumberFields.cyclotomicCharIn`: complex conjugations and the
   `l`-adic cyclotomic character.
 
 Notions from Mathlib used in the statements:
@@ -31,13 +31,15 @@ Notions from Mathlib used in the statements:
 Known; see `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
 open NumberField Pointwise MulAction Units MulSemiringAction ValuationSubring SetLike
 
-namespace New
+namespace NumberFields
 
 /-- The field `Ω` is an algebraic closure of `ℚ`: it has characteristic zero, is algebraically
 closed and is algebraic over `ℚ`. -/
@@ -46,7 +48,7 @@ def Ω : Type := AlgebraicClosure ℚ
 
 instance : Algebra.IsAlgebraic ℚ Ω := AlgebraicClosure.isAlgebraic ℚ
 
-/-- The type of valuation subrings of `New.Ω`, the algebraic closure of `ℚ`. -/
+/-- The type of valuation subrings of `NumberFields.Ω`, the algebraic closure of `ℚ`. -/
 abbrev ClosurePlace : Type := ValuationSubring Ω
 
 /-- The element c of Γ is a complex conjugation: for some embedding j : Ω → ℂ, j(cx) is the
@@ -110,7 +112,7 @@ def unitsRep : Representation ℤ Γ (DiscreteUnits Ω) :=
 
 /-- `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal ideal for all
 `x ∈ A`. For `q` the order of the residue field of the base this is an arithmetic Frobenius;
-for `q = 1` it is membership in the inertia group `New.inertiaGroup`. -/
+for `q = 1` it is membership in the inertia group `NumberFields.inertiaGroup`. -/
 def IsFrob (q : ℕ) (σ : Γ) : Prop :=
   σ ∈ decompGroup Γ A ∧ ∀ x : Ω, A.valuation x ≤ 1 → A.valuation (σ • x - x ^ q) < 1
 
@@ -118,9 +120,9 @@ def IsFrob (q : ℕ) (σ : Γ) : Prop :=
 an element of `𝓞 K` is in the maximal ideal of `A` exactly when it lies in `v`. -/
 def IsPlaceOver : Prop := ∀ x : 𝓞 K, A.valuation (algebraMap K Ω x) < 1 ↔ x ∈ v.asIdeal
 
-end New
+end NumberFields
 
-namespace New
+namespace NumberFields
 
 variable (O : Type*) {Γ : Type*} {K Ω : outParam Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ Ω] (l : ℕ) [Fact l.Prime] [CommRing O] [Algebra ℤ_[l] O]
@@ -252,6 +254,6 @@ def cyclotomicChar : Γ →* ℤ_[l]ˣ := (cyclotomicCharacter Ω l).comp (toRin
 abbrev cyclotomicCharIn : Γ →* Oˣ := (map (algebraMap ℤ_[l] O).toMonoidHom).comp
   (cyclotomicChar (Γ := Γ) Ω l)
 
-end New
+end NumberFields
 
 end

@@ -10,20 +10,20 @@ public import Foundations.LinearAlgebra.General.Topology
 This file gives versions of Hilbert's theorem 90, with congruence conditions, for a ring
 endomorphism `σ` of finite order of a finite, Artinian or profinite ring. It proves Hilbert 90 for
 `GL n` and for units at level `m`, and the surjectivity of the norm onto fixed units `≡ 1 mod m`.
-`New.IsTameAtLevel σ p m` means: `σ ^ p = 1` with `0 < p`, `σ m = m`, some element has trace `1`
+`NumberFields.IsTameAtLevel σ p m` means: `σ ^ p = 1` with `0 < p`, `σ m = m`, some element has trace `1`
 modulo `m`, and no `σ ^ i` with `0 < i < p` is trivial modulo a prime not containing `m`.
-`New.IsProfiniteRing R` means: every sequence `x` has a unique `L` with `x N ≡ L` modulo each
+`NumberFields.IsProfiniteRing R` means: every sequence `x` has a unique `L` with `x N ≡ L` modulo each
 natural number `M ≠ 0`, for `N` in a set of the hyperfilter.
-`New.twistedNorm τ p δ` is the twisted norm `δ · τ δ ⋯ τ^(p-1) δ` of `δ` in a monoid.
+`MatrixAlgebra.twistedNorm τ p δ` is the twisted norm `δ · τ δ ⋯ τ^(p-1) δ` of `δ` in a monoid.
 
 ## Main definitions and results
 
-* `New.IsTameAtLevel.hilbert90_gl`, `New.IsTameAtLevel.hilbert90_unit`: a cocycle `≡ 1 mod m` is a
+* `NumberFields.IsTameAtLevel.hilbert90_gl`, `NumberFields.IsTameAtLevel.hilbert90_unit`: a cocycle `≡ 1 mod m` is a
   coboundary of an element `≡ 1 mod m`, for `GL n` and for units.
-* `New.IsTameAtLevel.exists_prod_range_pow_apply_eq`: a fixed unit `≡ 1 mod m` is the norm of a unit
+* `NumberFields.IsTameAtLevel.exists_prod_range_pow_apply_eq`: a fixed unit `≡ 1 mod m` is the norm of a unit
   `≡ 1 mod m`.
-* `New.IsProfiniteRing.factorialResidueLimitAlgHom` transports solutions from the factorial
-  quotients to the profinite ring. `New.IsTameAtLevel.factorialQuotients_spec` verifies that these
+* `NumberFields.IsProfiniteRing.factorialResidueLimitAlgHom` transports solutions from the factorial
+  quotients to the profinite ring. `NumberFields.IsTameAtLevel.factorialQuotients_spec` verifies that these
   quotients are finite and retain the tame action.
 
 ## Relation to the literature
@@ -37,13 +37,15 @@ Galois theory and Galois cohomology of commutative rings, Mem. AMS 52, 1965; for
 P. Scholze, The Langlands-Kottwitz approach for some simple Shimura varieties, 2013, Lemma 2.2.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 section TameDescent
 
 open Matrix Finset Filter Subgroup Nat Function Ideal Quotient MulEquiv Algebra
 
-namespace New
+namespace NumberFields
 
 variable {R n B V : Type*} [CommRing R] [CommRing B] [Fintype n] [DecidableEq n]
   {σ : R →+* R} {p : ℕ} {m x : R} {θ : B →+* B} [AddCommGroup V] [Module R V]
@@ -104,7 +106,7 @@ lemma iterate_mul_apply :
     simp only [RingHom.coe_pow, iterate_succ_apply']
     ring
 
-/-- If Gal(L/K) is finite, every K-automorphism σ of the field L is tame (`New.IsTameAtLevel`) at
+/-- If Gal(L/K) is finite, every K-automorphism σ of the field L is tame (`NumberFields.IsTameAtLevel`) at
 level 1, with exponent the order of σ. -/
 lemma isTameAtLevel_gal {K L : Type*} [Field K] [Field L] [Algebra K L] (σ : Gal(L/K))
     [Finite Gal(L/K)] :
@@ -125,7 +127,7 @@ lemma isTameAtLevel_one : IsTameAtLevel 1 1 m :=
   ⟨rfl, ⟨1, by simp⟩, one_pow 1, one_pos, fun i ⟨_, _⟩ ↦ by omega⟩
 
 /-- If a ring endomorphism `σ` of a commutative ring `R` has `σ ^ 2 = 1`, some `x - σ x` is a unit,
-and `σ m = m`, then `σ` acts tamely (`New.IsTameAtLevel`) at level `m` with exponent `2`. -/
+and `σ m = m`, then `σ` acts tamely (`NumberFields.IsTameAtLevel`) at level `m` with exponent `2`. -/
 lemma IsTameAtLevel.of_sq_eq_one_of_isUnit_sub (hσ : σ ^ 2 = 1) (hx : IsUnit (x - σ x))
     (hm : σ m = m) :
     IsTameAtLevel σ 2 m := by
@@ -149,7 +151,7 @@ lemma isFixedPt_prod_range_pow_apply (hσ : σ ^ p = 1) : IsFixedPt σ (∏ i �
 
 /-! ### Profinite rings -/
 
-/-- If `R` is profinite (`New.IsProfiniteRing`) and `B` is an additive retract of `R`, through
+/-- If `R` is profinite (`NumberFields.IsProfiniteRing`) and `B` is an additive retract of `R`, through
 additive maps `i : B → R` and `r : R → B` with `r (i x) = x`, then `B` is profinite. -/
 lemma IsProfiniteRing.of_retract (hR : IsProfiniteRing R) (i : B →+ R) (r : R →+ B)
     (hri : ∀ x : B, r (i x) = x) : IsProfiniteRing B := by
@@ -173,7 +175,7 @@ lemma IsProfiniteRing.of_retract (hR : IsProfiniteRing R) (i : B →+ R) (r : R 
   rw [← hiy, hri y]
 
 omit [DecidableEq n] in
-/-- If `R` is profinite (`New.IsProfiniteRing`), so is every ring `B` that is isomorphic as an
+/-- If `R` is profinite (`NumberFields.IsProfiniteRing`), so is every ring `B` that is isomorphic as an
 additive group to `n → R`, through `coords`, for a finite type `n`. -/
 lemma IsProfiniteRing.of_addEquiv_pi (hR : IsProfiniteRing R) (coords : B ≃+ (n → R)) :
     IsProfiniteRing B := by
@@ -193,7 +195,7 @@ lemma IsProfiniteRing.of_addEquiv_pi (hR : IsProfiniteRing R) (coords : B ≃+ (
       exact (hL' M hM).mono fun N hN ↦ by simpa using pi_dvd_iff.mp hN k
   exact h_pi.of_retract coords.toAddMonoidHom coords.symm coords.left_inv
 
-/-- If `R` is profinite (`New.IsProfiniteRing`) and `σ` is tame at level `0`, so that `σ ^ p = 1`
+/-- If `R` is profinite (`NumberFields.IsProfiniteRing`) and `σ` is tame at level `0`, so that `σ ^ p = 1`
 and some element of `R` has trace `1`, then the subring `σ.eqLocus 1` of elements fixed by `σ` is
 profinite. -/
 lemma IsProfiniteRing.eqLocus (hR : IsProfiniteRing R) (h_tame : IsTameAtLevel σ p 0) :
@@ -550,7 +552,7 @@ lemma IsTameAtLevel.tameAverage_spec (h_tame : IsTameAtLevel σ p m)
       simp [add_smul, mul_smul, add_assoc]
 
 /-- Hilbert 90 for `GL n` at level `m` over an Artinian ring `R`, the main case of
-`New.IsTameAtLevel.hilbert90_gl`. Let `σ` be tame at level `m`, meaning `σ m = m`, `σ ^ p = 1` with
+`NumberFields.IsTameAtLevel.hilbert90_gl`. Let `σ` be tame at level `m`, meaning `σ m = m`, `σ ^ p = 1` with
 `0 < p`, some `e` has `∑ i < p, (σ ^ i) e ≡ 1 mod m`, and for `0 < i < p` every prime ideal modulo
 which `σ ^ i` is the identity contains `m`. If `c = 1 + m • Y` is invertible with
 `c · σ c ⋯ σ^(p-1) c = 1` (`σ` applied entrywise), then `c · σ k = k` for an invertible
@@ -716,7 +718,7 @@ lemma IsTameAtLevel.hilbert90_unit (h_tame : IsTameAtLevel σ p m)
   have h_det := hilbert90Det_spec hx.unit k W hk hW
   exact ⟨k.det, by simpa only [hx.unit_spec] using h_det⟩
 
-/-- The case of `New.IsTameAtLevel.exists_prod_range_pow_apply_eq` where `R` is finite. Let `σ` be
+/-- The case of `NumberFields.IsTameAtLevel.exists_prod_range_pow_apply_eq` where `R` is finite. Let `σ` be
 tame at level `m`, meaning `σ m = m`, `σ ^ p = 1` with `0 < p`, some `e` has
 `∑ i < p, (σ ^ i) e ≡ 1 mod m`, and for `0 < i < p` every prime ideal modulo which `σ ^ i` is the
 identity contains `m`. Then every `σ`-fixed unit `x ≡ 1 mod m` is the norm `∏ i < p, (σ ^ i) z` of a
@@ -852,6 +854,6 @@ lemma IsTameAtLevel.exists_prod_range_pow_apply_eq (h_tame : IsTameAtLevel σ p 
     (h_tame_quotient N).exists_norm_of_finite (hx.map _) (hx_fixed N) (map_dvd _ hx_one)
   exact ⟨factorialUnitLimit Λ z, factorialUnitLimit_norm_spec Λ hΛ z hz hz_inv hz_norm⟩
 
-end New
+end NumberFields
 
 end TameDescent

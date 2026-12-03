@@ -15,10 +15,10 @@ of unity `ζ_j` of `p`-power order with `v(ζ_j - 1) ≤ ρ` such that `v(P_i((�
   of all points at a time.
 
 Notions from other files:
-* `New.ThePrime p`: the class saying that `p` is prime and is the prime in scope.
-* `New.ellVal`: the valuation `v(x) = max (-log_p |x|) 0` on `ℚ̄_p`, with `v p = 1` and `v 0 = ∞`;
-  `New.intQpBar p` is the ring `ℤ̄_p` of integral elements.
-* `New.Selmer.gaussVal`: the Gauss valuation `v_ρ(g) = min_i (v(y_i) + ρ i)` of `g = ∑ y_i Y ^ i`.
+* `NumberFields.ThePrime p`: the class saying that `p` is prime and is the prime in scope.
+* `NumberFields.ellVal`: the valuation `v(x) = max (-log_p |x|) 0` on `ℚ̄_p`, with `v p = 1` and `v 0 = ∞`;
+  `NumberFields.intQpBar p` is the ring `ℤ̄_p` of integral elements.
+* `NumberFields.Selmer.gaussVal`: the Gauss valuation `v_ρ(g) = min_i (v(y_i) + ρ i)` of `g = ∑ y_i Y ^ i`.
 
 ## Relation to the literature
 
@@ -33,14 +33,18 @@ infinitesimal p-adic multiplicative Manin–Mumford conjecture, 2018; Kurihara, 
 Selmer groups of elliptic curves and modular symbols, 2014.
 -/
 
+open MatrixAlgebra NumberFields
+
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open NumberFields.Selmer
 
 open Finset Polynomial Filter
 

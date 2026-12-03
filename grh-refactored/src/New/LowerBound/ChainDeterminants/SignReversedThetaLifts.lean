@@ -10,6 +10,13 @@ Change signs in the source, identify the automorphic forms by an isometry and co
 ordinary lift against the transposed lift on the opposite space.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+namespace ThetaLift.Exchange.IsEdgeFamily
+end ThetaLift.Exchange.IsEdgeFamily
+
 @[expose] public section
 
 open Exchange
@@ -66,6 +73,7 @@ lemma formNegEquiv_formRep (l : NumberField.InfinitePlace E → N → ℤ) (k : 
       S.neg.formRep (FormKernel.ofHC l (-s)) k (formNegEquiv S l y) :=
   rfl
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The transposed lift `modTransposedLift S T α Φ Ψ e' e y` is linear in `Ψ`: it is the sum over
 matrices `x` of `Ψ x` times the transposed lift for the indicator function `Pi.single x 1` of
 `x`. -/
@@ -77,6 +85,7 @@ lemma Exchange.modTransposedLift_eq_sum (α : ∀ (M : Type) [Fintype M], AutCha
   rw [modTransposedLift, modDatum_eq_sum]
   simp
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The theta lift of a function `y`, with finite datum `Ψ` modulo `𝔪` and polynomial `Φ` at
 infinity, is the integral of `y` against the theta kernel `modKernel`. -/
 lemma Exchange.lift_modDatum_apply (α β : AutChar E) {𝔪 : Modulus E}
@@ -87,10 +96,11 @@ lemma Exchange.lift_modDatum_apply (α β : AutChar E) {𝔪 : Modulus E}
       ∫ g : G E s, modKernel S T α β 𝔪 Ψ Φ g h * y g ∂S.quotMeasure :=
   rfl
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange New.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
 /-- Let `Φ` make an edge (`IsEdgeFamily`) with types `k` on `S`, `k'` on `T` and flag `d`. The
 transposed lift to `S` of a form `x` on `T` of the conjugate type `k' !d` is the integral of `x`
 over the quotient of `T` against the theta kernel `modKernel`. -/
-lemma Exchange.IsEdgeFamily.modTransposedLift_apply {α : I → ∀ (M : Type) [Fintype M], AutChar E}
+lemma _root_.ThetaLift.Exchange.IsEdgeFamily.modTransposedLift_apply {α : I → ∀ (M : Type) [Fintype M], AutChar E}
     {k : Bool → GInf E s → ℂ} {k' : Bool → GInf E s' → ℂ} {d : Bool}
     {Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ} (h_edge : IsEdgeFamily α k k' d Φ)
     (j : I) {𝔪 : Modulus E} (Ψ : Matrix N' N 𝔪.ResidueRing → ℂ) (x : T.Form (k' !d)) (g : G E s) :
@@ -98,6 +108,7 @@ lemma Exchange.IsEdgeFamily.modTransposedLift_apply {α : I → ∀ (M : Type) [
       ∫ h : G E s', modKernel S T (α j N) (α j N') 𝔪 Ψ Φ g h * x.val h ∂T.quotMeasure :=
   congrFun ((h_edge.isArrow_swap S T Ψ j).coe_formLift x) g
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange New.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
 /-- Let the polynomial `Φ` make an edge (`IsEdgeFamily`) for the characters `α j`, `j : I`, and the
 pairs `k`, `k'` of conjugate cuspidal types: its Fock vector matches the types `k d` and `k' d` in
 the real Weil representation. Fix `j`, a function `Ψ` on matrices modulo `𝔪`, a finite adelic point
@@ -105,7 +116,7 @@ the real Weil representation. Fix `j`, a function `Ψ` on matrices modulo `𝔪`
 right translate (`formRep`) of `x` by `u⁻¹` is the integral of `x` over the automorphic quotient of
 `T` against the right translate by `u` of `modKernel`, the theta kernel with characters `α j N`,
 `α j N'` of the Schwartz function that is `Φ` at infinity, `Ψ` at `𝔪` and the vacuum elsewhere. -/
-lemma Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply
+lemma _root_.ThetaLift.Exchange.IsEdgeFamily.modTransposedLift_formRep_inv_apply
     {α : I → ∀ (M : Type) [Fintype M], AutChar E}
     {k : Bool → GInf E s → ℂ} {k' : Bool → GInf E s' → ℂ} {d : Bool}
     {Φ : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ} (h_edge : IsEdgeFamily α k k' d Φ)
@@ -131,7 +142,7 @@ lemma pairWeil_flipScalar (α β : AutChar E) (𝔪 : Modulus E) (φ : 𝒮 (S.h
 /-- The character `(α M)⁻¹ υⁿ` on a space with index type `M` of cardinality `n`, where
 `υ = upsilonU1` is the splitting character of the Weil data, restricted to the norm-one ideles. The
 conjugate of a theta kernel with characters `α` is a multiple of a kernel from the opposite space
-with these characters (`New.conj_modKernel_eq_mul_modKernel_neg`). -/
+with these characters (`Weil.conj_modKernel_eq_mul_modKernel_neg`). -/
 def oppositeChar (α : ∀ (M : Type) [Fintype M], AutChar E) (M : Type) [Fintype M] : AutChar E :=
   (α M)⁻¹ * upsilonU1 ^ card M
 
@@ -146,16 +157,18 @@ instance oppositeChar_hasWeight (α : ∀ (M : Type) [Fintype M], AutChar E)
   rw [oppositeChar_eq]
   infer_instance
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Multiply the conjugate of the finite datum translated by `normNegOne⁻¹`
 by the source-sign phase and the Petersson factor of the supplied real convolver. -/
 noncomputable def Exchange.adjointThetaDatum (k : GInf E s' → ℂ) (α : C_c(GInf E s', ℂ))
     {𝔪 : Modulus E} (Ψ : Matrix N' N 𝔪.ResidueRing → ℂ) : Matrix N' N 𝔪.ResidueRing → ℂ :=
   thetaNegSourcePhase S T • realConvPeterssonFactor k α • fun x ↦ conj (Ψ (𝔪.normNegOne⁻¹ • x))
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange New.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange ThetaLift.Exchange.IsEdgeFamily in
 /-- The transposed lift with `adjointThetaDatum` is adjoint to the original lift after
 identifying forms on the opposite space by `formNegEquiv`. The real convolution relation
 is supplied for the conjugate polynomial and the polynomial of the opposite edge. -/
-theorem Exchange.IsEdgeFamily.inner_modLift_eq_inner_modTransposedLift
+theorem _root_.ThetaLift.Exchange.IsEdgeFamily.inner_modLift_eq_inner_modTransposedLift
     {l : NumberField.InfinitePlace E → N → ℤ} {a : I → ∀ (M : Type) [Fintype M], AutChar E}
     {k' : Bool → GInf E s' → ℂ} {Φ Φ' : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ}
     (h_edge : IsEdgeFamily a (kernelPair l s) k' false Φ)

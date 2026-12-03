@@ -6,13 +6,15 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Resid
 # The Up operator on a marked lattice
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix Finset Function MulAction GeneralLinearGroup Exchange SemilocalField Valued WithZero
 
@@ -128,6 +130,6 @@ end IsSplitLevel
 
 end
 
-end New
+end AutomorphicForm
 
 end

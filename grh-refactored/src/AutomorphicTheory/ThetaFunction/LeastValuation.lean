@@ -9,9 +9,11 @@ The three estimates concern a family of couplings, a form with unit coefficients
 a family of forms that spans the coordinates over the valuation ring.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 open MvPowerSeries Finset Nat
 
@@ -169,4 +171,4 @@ lemma leastValLE_zero_of_span [DecidableEq X] (C : CMLattice d) {μ : J → X �
 
 end Coefficients
 
-end New.CMLattice
+end ThetaFunction.CMLattice

@@ -4,11 +4,16 @@ public import New.Setting.Data
 
 /-! # Cyclotomic classes of infinite places -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Nat
 
+namespace CyclotomicTower
+end CyclotomicTower
 namespace New.Data
+open CyclotomicTower
 
 open Parameters
 
@@ -30,3 +35,5 @@ lemma ne_d_of_placeClass_eq (D : Data P) {p e : ℕ} {σ : D.Φ}
   exact d_pow_ne_neg_one e (by simpa [neg_eq_iff_eq_neg] using h_eq_one)
 
 end New.Data
+namespace CyclotomicTower
+end CyclotomicTower

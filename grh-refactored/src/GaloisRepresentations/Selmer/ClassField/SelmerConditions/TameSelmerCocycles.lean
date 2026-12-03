@@ -9,30 +9,30 @@ public import NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacte
 
 The file concerns locally constant cocycles of `Gal(Ω/E)`, where `Ω` is the fixed algebraic closure
 of `ℚ` and the number field `E` is embedded in it (`EmbeddedNumberField E`), with values in `B ^ n`
-for a matrix action `ρ`. It describes membership in the Selmer modules `New.selmerModule ρ S L B`
+for a matrix action `ρ`. It describes membership in the Selmer modules `Selmer.selmerModule ρ S L B`
 and how they depend on `S` and `L`. It then studies such cocycles at a place where `ρ` is tamely
 ramified, for `B` killed by `ℓ ^ M` with `ℓ ^ M` prime to the place.
 
 ## Main definitions and results
 
-* `New.Selmer.mem_selmerModule_iff`: membership spelled out as the cocycle identity, vanishing on
+* `Selmer.mem_selmerModule_iff`: membership spelled out as the cocycle identity, vanishing on
   inertia outside `S`, the relations `L` and local constancy.
-* `New.Selmer.mem_selmerModule_of_eq_zero_on_inertiaAbove`: a member for `(S, L)` is a member for
+* `Selmer.mem_selmerModule_of_eq_zero_on_inertiaAbove`: a member for `(S, L)` is a member for
   `(T, K)` when `K ⊆ L` and it vanishes on inertia at the places of `S` outside `T`. The case
-  `S ⊆ T` is `New.Selmer.mem_selmerModule_of_subset`.
-* `New.Selmer.cocycle_eq_zero_on_inertia_of_tameGenerator`: a cocycle that vanishes at the tame
+  `S ⊆ T` is `Selmer.mem_selmerModule_of_subset`.
+* `Selmer.cocycle_eq_zero_on_inertia_of_tameGenerator`: a cocycle that vanishes at the tame
   generator vanishes on inertia.
-* `New.Selmer.length_localCocycles_le`: a bound for the length of the local cocycles
-  `New.Selmer.localCocycles`.
-* `New.Selmer.conjSideDetects_spec`: at a place prime to `ℓ` or at its complex conjugate, where
+* `Selmer.length_localCocycles_le`: a bound for the length of the local cocycles
+  `Selmer.localCocycles`.
+* `Selmer.conjSideDetects_spec`: at a place prime to `ℓ` or at its complex conjugate, where
   `ρ` is unramified, vanishing at two elements detects vanishing on the decomposition group.
 
 Notions from other files:
-* `New.IsPlaceOver A P`: the place `A` of `Ω` lies above the place `P` of the number field.
-* `New.IsPlaceOver.tameGenerator`: a chosen generator of tame inertia at `A`.
-* `New.IsFrob A q φ`: `φ` fixes `A` and acts as `x ↦ x ^ q` on its residue field; `P.q` is the order
+* `NumberFields.IsPlaceOver A P`: the place `A` of `Ω` lies above the place `P` of the number field.
+* `NumberFields.IsPlaceOver.tameGenerator`: a chosen generator of tame inertia at `A`.
+* `NumberFields.IsFrob A q φ`: `φ` fixes `A` and acts as `x ↦ x ^ q` on its residue field; `P.q` is the order
   of the residue field of `P`.
-* `New.idOrConjInv b g`: `g` if `b` is true, `(conjGal g)⁻¹` otherwise, where `conjGal g` is the
+* `CyclotomicTower.idOrConjInv b g`: `g` if `b` is true, `(conjGal g)⁻¹` otherwise, where `conjGal g` is the
   conjugate of `g` by a chosen complex conjugation.
 
 ## Relation to the literature
@@ -43,16 +43,20 @@ Known; see `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts
 sources.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Selmer
+namespace Selmer
+section  -- was `namespace Selmer`
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
 
 /-!
 ## Membership and monotonicity of Selmer modules
 
-`New.selmerModule ρ S L B` is the module of locally constant cocycles `Gal(Ω/E) → B ^ n` for the
-map `ρ` to matrices. They vanish on the inertia groups outside `S` (`New.inertiaAbove`) and obey
-the linear relations `L`: the function `c` is in `New.obeying L B` if it annihilates each formal
+`Selmer.selmerModule ρ S L B` is the module of locally constant cocycles `Gal(Ω/E) → B ^ n` for the
+map `ρ` to matrices. They vanish on the inertia groups outside `S` (`ClassField.inertiaAbove`) and obey
+the linear relations `L`: the function `c` is in `NumberFields.obeying L B` if it annihilates each formal
 combination of group elements with matrix coefficients in `L`.
 -/
 
@@ -109,8 +113,8 @@ end SelmerMembership
 
 Locally constant cocycles `c` of `Gal(Ω/E)` for a matrix representation `ρ`, with values in `n → B`,
 `B` killed by `ℓ ^ M`, at a place `A` of `Ω` where `ρ` is tamely ramified. The idea is to apply the
-structure of tame inertia (`New.IsPlaceOver.tame_inertia`) to the affine action
-`New.Selmer.affineAction`, `v ↦ c g + ρ g • v`.
+structure of tame inertia (`NumberFields.IsPlaceOver.tame_inertia`) to the affine action
+`Selmer.affineAction`, `v ↦ c g + ρ g • v`.
 -/
 
 section TameCocycles
@@ -326,4 +330,5 @@ lemma conjSideDetects_spec [NumberField.IsCMField E] [DecidableEq (FinPlace E)]
 
 end TameCocycles
 
-end New.Selmer
+end
+end Selmer

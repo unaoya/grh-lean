@@ -10,32 +10,32 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.WeightsAndPolynomi
 # Schur modules: semi-invariants, minors, Fock pairing, Schur and Gram matrices
 
 This file sets up a polynomial model of the representations of products of general linear groups
-over any commutative ring `R`. The variables `X (a, i)` of `New.MatrixPoly m R` form an array with
+over any commutative ring `R`. The variables `X (a, i)` of `MatrixAlgebra.MatrixPoly m R` form an array with
 rows `a : m` and columns `i : ℕ`. A colour map `c` assigns each row a place `τ`, and a weight `κ`
-gives the number `κ τ h` of columns of height `h` at `τ`. `New.nabla R c l` consists of the `f` with
+gives the number `κ τ h` of columns of height `h` at `τ`. `SchurModule.nabla R c l` consists of the `f` with
 `f(y b) = ∏ b(τ, i, i) ^ l(τ, i) · f(y)` for upper triangular `b`, one matrix for each colour, and a
 chosen set of products of minors is taken as its basis. The Weyl module is the dual module, written
-in the dual basis as `New.WeylIndexFamily n κ → R`; `Lib.GLn.SchurModule.TensorModel` embeds it into
+in the dual basis as `SchurModule.WeylIndexFamily n κ → R`; `Lib.GLn.SchurModule.TensorModel` embeds it into
 a tensor product of exterior powers. Left substitution `f ↦ f(z y)` and the Fock pairing
 `⟨p, q⟩ = p(∂) q (0)` are the main tools. The rows of the Schur matrix expand the substituted basis
 elements, so it acts on the Weyl module, and the Gram matrix is the coefficient matrix of the kernel
-`New.weylKernel` in the basis.
+`SchurModule.weylKernel` in the basis.
 
 ## Main definitions and results
 
-* `New.jet`, `New.fockPairing`: the pairing `P(∂) F` at `0`, with power series and with polynomials;
-  `New.fockPairing_linSubst` computes adjoints of linear substitutions.
-* `New.nabla`, `New.nablaFamily`: the semi-invariants under upper triangular matrices acting on
+* `FormalSeries.jet`, `FormalSeries.fockPairing`: the pairing `P(∂) F` at `0`, with power series and with polynomials;
+  `SchurModule.fockPairing_linSubst` computes adjoints of linear substitutions.
+* `SchurModule.nabla`, `SchurModule.nablaFamily`: the semi-invariants under upper triangular matrices acting on
   columns.
-* `New.tableauPoly`, `New.IsTableauBasis`, `New.nablaBasis`: products of minors, and a chosen basis
+* `SchurModule.tableauPoly`, `SchurModule.IsTableauBasis`, `SchurModule.nablaBasis`: products of minors, and a chosen basis
   among them.
-* `New.schur`, `New.weylGram`, `New.weylEval`: the matrix of `f ↦ f(z y)`, the Gram matrix and the
+* `SchurModule.schur`, `SchurModule.weylGram`, `SchurModule.weylEval`: the matrix of `f ↦ f(z y)`, the Gram matrix and the
   evaluation vectors in that basis.
-* `New.mem_nabla`, `New.minor_mem_nabla`, `New.rowSubst_mem_nabla`: membership as an identity over
-  all algebras; minors are members; left substitution `f ↦ f(z y)` (`New.rowSubst`) keeps the
+* `SchurModule.mem_nabla`, `SchurModule.minor_mem_nabla`, `SchurModule.rowSubst_mem_nabla`: membership as an identity over
+  all algebras; minors are members; left substitution `f ↦ f(z y)` (`MatrixAlgebra.rowSubst`) keeps the
   weight.
-* `New.fockPairing_comm`, `New.fockPairing_rowSubst`, `New.fockPairing_star_self_pos`: the pairing
-  `⟨p, q⟩ = p(∂) q (0)` is symmetric, the adjoint of `New.rowSubst z` is substitution by the
+* `SchurModule.fockPairing_comm`, `SchurModule.fockPairing_rowSubst`, `SchurModule.fockPairing_star_self_pos`: the pairing
+  `⟨p, q⟩ = p(∂) q (0)` is symmetric, the adjoint of `MatrixAlgebra.rowSubst z` is substitution by the
   transposes, and `⟨p̄, p⟩ > 0` for `p ≠ 0`.
 
 ## Relation to the literature
@@ -43,9 +43,11 @@ elements, so it acts on the Weyl module, and the Gram matrix is the coefficient 
 Known; see `Lib.GLn.SchurModule.MinorBasis` for sources.
 -/
 
+open FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace SchurModule
 
 variable {n : Type _} [Fintype n]
 
@@ -60,7 +62,7 @@ theorem increasingIndexEquiv_lt_iff {l : n → ℤ} (hl : l.Injective)
   let _ : LinearOrder n := .lift' l hl
   exact (monoEquivOfFin n rfl).lt_iff_lt
 
-end New
+end SchurModule
 
 noncomputable section
 
@@ -75,7 +77,7 @@ section Defs
 
 open MvPolynomial Module Finset Matrix Nat Sigma Finsupp Fintype Function
 
-namespace New
+namespace SchurModule
 
 variable {σ Φ m R : Type} [CommRing R] [Fintype Φ] [DecidableEq Φ]
   (n n' : Φ → Type) [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)]
@@ -110,7 +112,7 @@ def nabla (l : Φ × ℕ →₀ ℕ) : Submodule R (MatrixPoly m R) :=
     ((l.prod fun p j ↦ X (R := R) (p.fst, p.snd, p.snd) ^ j) • (aeval X).toLinearMap)
 
 /-- For a filling `T` with entries in `σ` and a map `e : σ → m` to the rows, the product over
-the columns of `T` of the minors `New.minor` whose rows are the `e`-images of the column's
+the columns of `T` of the minors `MatrixAlgebra.minor` whose rows are the `e`-images of the column's
 entries. -/
 def tableauPoly (e : σ → m) (T : Tableau σ N k) : MatrixPoly m R :=
   ∏ h : Fin N, ∏ j : Fin (k h), minor (m := m) R (e ∘ T h j)
@@ -123,7 +125,7 @@ def GL.alternant (x : Fin N → ℂ) (l : ℕ → ℕ) : ℂ :=
 /-- The set `s` of fillings is a standard set, in two parts: (a) over every commutative ring the
 minor products of `s` form a basis of the span of all minor products; (b) for every enumeration `e`
 of the rows and every `x : m → ℂ`, `(Σ_{T∈s} x^T) a_0(x) = a_λ(x)`. Here `x^T` is the product of `x`
-over the entries of `T`, `a` is the alternant `New.GL.alternant`, and `λ(i)` is the sum of `k(h)`
+over the entries of `T`, `a` is the alternant `SchurModule.GL.alternant`, and `λ(i)` is the sum of `k(h)`
 over `i < h < N`. -/
 def IsTableauBasis (s : Finset (Tableau m N k)) : Prop :=
   -- (a) the minor products of `s` are a basis of the span of all minor products
@@ -151,7 +153,7 @@ lemma IsTableauBasis.mem_span {s : Finset (Tableau m N k)} (hs : IsTableauBasis 
 
 /-- The Weyl character formula for a standard set `s`: for every enumeration `e : Fin M ≃ m` of
 the rows and every `x : m → ℂ`, `(Σ_{T ∈ s} x^T) a_0(x) = a_λ(x)`, where `x^T` is the product of
-`x` over the entries of `T`, `a` is `New.GL.alternant` and `λ i` is the sum of `k h` over
+`x` over the entries of `T`, `a` is `SchurModule.GL.alternant` and `λ i` is the sum of `k h` over
 `i < h < N`. -/
 lemma IsTableauBasis.weyl_character_formula {s : Finset (Tableau m N k)} (hs : IsTableauBasis s)
     (M : ℕ) (e : Fin M ≃ m) (x : m → ℂ) :
@@ -234,7 +236,7 @@ variable {R n n'} (y : (Σ τ : Φ, n τ) × ℕ → R) (α : σ →₀ ℕ) (a 
 instance : CoeOut (∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) (∀ τ : Φ, n τ → ℕ) := ⟨(· · ·)⟩
 
 /-- The R-linear map sending a coordinate vector ξ to the polynomial Σ_i ξ_i b_i, where the b_i are
-the basis products of minors `New.nablaBasis`. -/
+the basis products of minors `SchurModule.nablaBasis`. -/
 abbrev GL.nablaCombination : (WeylIndexFamily n κ → R) →ₗ[R] MatrixPoly ((τ : Φ) × n τ) R :=
   Fintype.linearCombination R (nablaBasis R n κ)
 
@@ -308,7 +310,7 @@ def tableauWeight {κ : Φ → ℕ → ℕ} (i : WeylIndexFamily n κ) (τ : Φ)
 variable (n)
 
 /-- For an array `y` over `R`, the polynomial `f(yᵀx)` in `x`, where `f` is the product of leading
-minors `New.highestPoly`. Block `τ` uses the first `|n_τ|` columns of `y`. It is the pairing of the
+minors `SchurModule.highestPoly`. Block `τ` uses the first `|n_τ|` columns of `y`. It is the pairing of the
 tensors of `x` and `y` (`weylKernel_eq_sum_fillingPoly`). -/
 def weylKernel : MatrixPoly ((τ : Φ) × n τ) R :=
   rowSubst (fun τ ↦ of fun i a ↦ y (⟨τ, a⟩, i.val)) (highestPoly R κ (rankAt n))
@@ -350,7 +352,7 @@ lemma sum_weylGram_smul_eq_weylKernel_of_exists {Φ : Type} [Fintype Φ] [Decida
   simp only [h_row, hG]
 
 variable {n} in
-/-- The integer Gram matrix `New.weylGram` for the row type n and column counts κ, with its entries
+/-- The integer Gram matrix `SchurModule.weylGram` for the row type n and column counts κ, with its entries
 mapped into R. -/
 abbrev weylGramOver {κ : Φ → ℕ → ℕ} : Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) R :=
   (weylGram n κ).map (Int.cast : ℤ → R)
@@ -386,7 +388,7 @@ lemma pderiv_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix m σ 
       apply_ite, mul_comm, add_comm]
 
 /-- For an `m × σ` matrix `z` over the commutative ring `R`, the substitutions by `z` and by `zᵀ`
-(`New.linSubst`) are adjoint for the Fock form `⟨p, q⟩ = p(∂) q (0)`. -/
+(`FormalSeries.linSubst`) are adjoint for the Fock form `⟨p, q⟩ = p(∂) q (0)`. -/
 lemma fockPairing_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix m σ R) [Fintype σ]
     [DecidableEq σ] (f : MvPolynomial m R) (g : MvPolynomial σ R) :
     fockPairing R f (linSubst z g) = fockPairing R (linSubst zᵀ f) g := by
@@ -440,7 +442,7 @@ lemma sum_monomials_eq_of_isHomogeneous (hf : f.IsHomogeneous a) :
     hf.coeff_eq_zero (d := d)
 
 /-- The a-th symmetric power: the homomorphism sending a square matrix A to the matrix, in the
-monomial basis, of `New.linSubst` A on forms of degree a. -/
+monomial basis, of `FormalSeries.linSubst` A on forms of degree a. -/
 def symPowMatrix (a : ℕ) : Matrix σ σ R →* Matrix (Monomials σ a) (Monomials σ a) R where
   toFun A := of fun β α ↦ (linSubst A (monomial α.1 1)).coeff β.1
   map_one' := by simp [eq_comm, one_apply, ← ext_iff]
@@ -468,15 +470,15 @@ def polyOfCoeffs : ((S → Monomials σ a) → R) →ₗ[R] MvPolynomial (σ × 
 lemma symPowMatrix_map : symPowMatrix a (A.map ψ) = (symPowMatrix a A).map ψ := by
   simp [symPowMatrix, ← coeff_map, map_linSubst, ← ext_iff]
 
-end New
+end SchurModule
 
 end Defs
 
 /-!
 ## Semi-invariants, substitution, the Fock pairing and change of coefficients
 
-* `New.diagramWeight_apply`: the weight in closed form.
-* The pairings and the polynomials `New.nablaBasis`, `New.highestPoly`, `New.detPow` commute with
+* `MatrixAlgebra.diagramWeight_apply`: the weight in closed form.
+* The pairings and the polynomials `SchurModule.nablaBasis`, `SchurModule.highestPoly`, `SchurModule.detPow` commute with
   change of the coefficient ring.
 -/
 
@@ -484,7 +486,7 @@ section Nabla
 
 open Finset MvPolynomial Matrix Sigma SetLike
 
-namespace New
+namespace SchurModule
 
 variable {σ : Type} {Φ m : Type} {R S : Type}
   {l : Φ × ℕ →₀ ℕ} [CommRing R] [CommRing S]
@@ -494,9 +496,9 @@ variable {σ : Type} {Φ m : Type} {R S : Type}
 
 /-! ### Semi-invariants -/
 
-/-- `f` lies in `New.nabla R c l` (it is a semi-invariant of weight `l` for the row colouring `c`)
+/-- `f` lies in `SchurModule.nabla R c l` (it is a semi-invariant of weight `l` for the row colouring `c`)
 iff for every `R`-algebra `S` and all arrays `b`, `y` over `S` we have
-`f(y b) = ∏ b(τ, i, i) ^ l(τ, i) · f(y)`. Here `y b` is `New.borelMul c b y`, the array with
+`f(y b) = ∏ b(τ, i, i) ^ l(τ, i) · f(y)`. Here `y b` is `SchurModule.borelMul c b y`, the array with
 `(a, j)` entry `Σ_{i ≤ j} y(a, i) b(c a, i, j)`, so only the upper triangular part of `b` is
 used. -/
 lemma mem_nabla :
@@ -558,7 +560,7 @@ lemma minor_mem_nabla {h : ℕ} {τ : Φ} {I : Fin h → m} (hI : ∀ s : Fin h,
 omit [∀ τ : Φ, Fintype (n' τ)] in
 /-- Colour the row `(τ, a)` by `τ` (the colouring `fst`). If `f` is a Borel semi-invariant of
 weight `l` in the rows `(τ, b)`, `b : n' τ`, then its substitution `f ↦ f(z y)` by the matrices
-`z τ` of size `n' τ × n τ` (`New.rowSubst`) is a Borel semi-invariant of the same weight in the
+`z τ` of size `n' τ × n τ` (`MatrixAlgebra.rowSubst`) is a Borel semi-invariant of the same weight in the
 rows `(τ, a)`, `a : n τ`. -/
 lemma rowSubst_mem_nabla {f : MatrixPoly ((τ : Φ) × n' τ) R} (hf : f ∈ nabla R fst l) :
     rowSubst z f ∈ nabla R fst l := by
@@ -688,7 +690,7 @@ lemma map_detPow (e : Φ → ℕ) : MvPolynomial.map φ (detPow R n e) = detPow 
 @[simp]
 lemma detPow_zero : detPow R n 0 = 1 := by simp [detPow]
 
-end New
+end SchurModule
 
 end Nabla
 

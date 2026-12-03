@@ -12,6 +12,8 @@ The chosen places above each of the two primes have the same cardinality as the
 infinite places. Their residue groups give the order bound used at the principal level.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -20,7 +20,7 @@ polynomial that kills Frobenius on it. Suppose moreover that the `T i s` commute
 with `Γ`, and that `γ : ℚ̄_ℓ → ℂ_ℓ` agrees with `a ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)`. If `u` is not a Hodge–Tate jump
 of `r` at `γ`, then some polynomial in `T` that is `1` at the conjugate eigenvalues `a ∘ θ` kills
 the vectors of weight `u`. These results are applied to the `ℓ`-adic cohomology of a
-`New.Variety.Model` to obtain a Galois representation from a system `θ` of Hecke eigenvalues.
+`Existence.Variety.Model` to obtain a Galois representation from a system `θ` of Hecke eigenvalues.
 
 ## Overview of this theory
 
@@ -30,23 +30,23 @@ infinite place of a CM type `Φ` of `E`, and let `𝔑` be a nonzero neat level 
 `w` and `ū`. The unitary similitude group, of rank `n ≥ 1`, has signature `(1, n - 1)` at `v₀` and
 is definite at the other infinite places.
 
-* `New.Variety.exists_model`: an integral model `Z` of Kuga–Sato type for this group, with level
+* `Existence.Variety.exists_model`: an integral model `Z` of Kuga–Sato type for this group, with level
   covers and the congruence relation at safe places. It lives over a localisation `R ⊆ E` of `𝓞_E`
   whose maximal ideals lie over primes good for the PEL data. The inputs are PEL data
-  (`New.Variety.exists_pel`) and a family of abelian schemes over such `R`
-  (`New.Variety.ThetaNull.nonempty_universalFamily`), for which no universal property is proved. If
+  (`Existence.Variety.exists_pel`) and a family of abelian schemes over such `R`
+  (`Existence.Variety.ThetaNull.nonempty_universalFamily`), for which no universal property is proved. If
   `E` contains a primitive root of unity of order `7! = 5040`, the PEL data exist for a suitable CM
   type and for every nonzero `𝔑` divisible by an integer `N ≠ 0`, which can be taken prime to any
   given finite set of places.
-* `New.Variety.exists_isCoefficientSystem`: let `n` be odd, `κ` a weight, and `Φ` a CM type in which
+* `Existence.Variety.exists_isCoefficientSystem`: let `n` be odd, `κ` a weight, and `Φ` a CM type in which
   `Φ v₀` differs on `K₀` from every other `Φ v`. Take a Hecke eigenform of neat level on the
   definite side, with coefficients in an extension of the weight `κ` to `GL_n(E)` that the theorem
   supplies. At one split place it is of cuspidal type. At another split place it is spherical, and
   there the level is pro-`p` Iwahori, `p` being the residue characteristic of that place. Then its
-  Hecke eigenvalues `θ` at safe places occur, in the sense of `New.Variety.OccursInWeight`, in
-  weight `z + μ` for each jump `z` of `κ` at `Φ v₀`. The jumps are integers given by `New.jumps`.
+  Hecke eigenvalues `θ` at safe places occur, in the sense of `Existence.Variety.OccursInWeight`, in
+  weight `z + μ` for each jump `z` of `κ` at `Φ v₀`. The jumps are integers given by `AutomorphicForm.jumps`.
   Here `μ ∈ ℕ` does not depend on the form or the level.
-* `New.Variety.Model.exists_galois_rep`: let `ℓ` be a prime, `ιℓ : ℂ ≃ ℚ̄_ℓ`, and `θ` a system of
+* `Existence.Variety.Model.exists_galois_rep`: let `ℓ` be a prime, `ιℓ : ℂ ≃ ℚ̄_ℓ`, and `θ` a system of
   Hecke eigenvalues at safe places. Let `R` be a localisation of `𝓞_E` at elements prime to the safe
   places. Take a model `Z` over `R` and weights `h ≥ 0` in which `θ` occurs. Then there is a
   continuous `ρ : Gal(Ē/E) → GL_m(ℚ̄_ℓ)` of undetermined dimension `m`; the proof cuts it out of the
@@ -73,27 +73,27 @@ here.
 
 ## Main definitions and results
 
-* `New.Variety.IsEigenQuotient`, `New.Variety.exists_isEigenQuotient`: the definition; existence and
+* `Existence.Variety.IsEigenQuotient`, `Existence.Variety.exists_isEigenQuotient`: the definition; existence and
   continuity.
-* `New.Variety.IsEigenQuotient.isCrystalline`: `r` is crystalline if the `ρ i` are.
-* `New.Variety.IsEigenQuotient.isKilledBy`: a relation between `T` and Frobenius gives a polynomial
+* `Existence.Variety.IsEigenQuotient.isCrystalline`: `r` is crystalline if the `ρ i` are.
+* `Existence.Variety.IsEigenQuotient.isKilledBy`: a relation between `T` and Frobenius gives a polynomial
   that kills Frobenius on `r`.
-* `New.Variety.IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero`: let the `ρ i` be
+* `Existence.Variety.IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero`: let the `ρ i` be
   crystalline and the `T i s` commute with each other and with `Γ`. If `u` is not a Hodge–Tate jump
   of `r` at an embedding `γ` given by `a ∈ Gal(ℚ̄_ℓ/ℚ_ℓ)`, some polynomial in `T` that is `1` at
   `a ∘ θ` kills the vectors of weight `u`.
 
 Notions from other files:
-* `New.Period.IsCrystalline`: T is crystalline: the elements of B⊗T fixed by all of Γ span B⊗T over
+* `PadicHodge.Period.IsCrystalline`: T is crystalline: the elements of B⊗T fixed by all of Γ span B⊗T over
   B.
-* `New.HasHodgeTateWeight`: The element y of C_p⊗T (over Z_p) has Hodge–Tate weight u:
+* `PadicHodge.HasHodgeTateWeight`: The element y of C_p⊗T (over Z_p) has Hodge–Tate weight u:
   (j(g)⊗ρ(g))y = χ(j(g))^(−u)·y for all g in Γ, with χ the cyclotomic character.
-* `New.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over Q̄_p (zero
-  if infinite) of the space `New.Period.hodgeTateMaps` of forms of weight u: γ-semilinear f :
+* `PadicHodge.Period.jump`: The multiplicity of the Hodge–Tate jump u at γ: the dimension over Q̄_p (zero
+  if infinite) of the space `PadicHodge.Period.hodgeTateMaps` of forms of weight u: γ-semilinear f :
   T → C_p with f(gx) = χ(g)^(−u)·g f(x) for g near 1.
-* `New.Period.IsKilledBy`: The polynomial P over R kills (s, m): T is potentially crystalline and
+* `PadicHodge.Period.IsKilledBy`: The polynomial P over R kills (s, m): T is potentially crystalline and
   P(β_{s,m}) = 0 on B⊗T, the coefficients acting through T.
-* `New.Period.linearFrob`: β_{s,m}: a chosen B-linear endomorphism of B⊗T agreeing with φ^m
+* `PadicHodge.Period.linearFrob`: β_{s,m}: a chosen B-linear endomorphism of B⊗T agreeing with φ^m
   j(s) ⊗ ρ(s) on D_pcris(T), if one exists (arbitrary otherwise).
 
 ## Relation to the literature
@@ -110,18 +110,21 @@ Shimura varieties, J. reine angew. Math. 524 (2000).
 /-!
 ## The largest quotient on which Hecke operators act by an eigensystem
 
-In `New.Variety.IsEigenQuotient.isCrystalline`, `New.Variety.IsEigenQuotient.isKilledBy` and
-`New.Variety.IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero`, the instance
+In `Existence.Variety.IsEigenQuotient.isCrystalline`, `Existence.Variety.IsEigenQuotient.isKilledBy` and
+`Existence.Variety.IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero`, the instance
 `[OverGp Γ ℓ]` gives a map `toGp : Γ → Gal(ℚ̄_ℓ/ℚ_ℓ)` with open image. B denotes the period ring
-`New.Period.Bmax`. In the notions glossed in the head, `T` is the module (`V i` or `ℚ̄_ℓ ^ N`), `j`
+`PadicHodge.Period.Bmax`. In the notions glossed in the head, `T` is the module (`V i` or `ℚ̄_ℓ ^ N`), `j`
 is `toGp`, and `(s, m)` is `(g, f)`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
 section EigenQuotient
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 open Polynomial TensorProduct Period Submodule Module LinearMap IsScalarTower nonZeroDivisors
   ModuleCat.Algebra DFinsupp
@@ -376,30 +379,31 @@ lemma IsEigenQuotient.exists_sum_baseChange_eq_zero_of_jump_eq_zero [Fintype ι]
     simp [Λ, ψ]
   rw [hφ, flip_apply, b.ext (f₁ := Λ (cT y)) (f₂ := 0) h_basis, LinearMap.zero_apply]
 
-end New.Variety
+end Existence.Variety
 
 end EigenQuotient
 
 /-!
 ## The Galois representation attached to a Hecke eigensystem of a model
 
-The result `New.Variety.Model.exists_galois_rep` builds a Galois representation from a system `θ` of
+The result `Existence.Variety.Model.exists_galois_rep` builds a Galois representation from a system `θ` of
 Hecke eigenvalues. In the proof, this representation is the largest quotient
-(`New.Variety.IsEigenQuotient`) of the `ℓ`-adic cohomology of the base of a `New.Variety.Model` on
+(`Existence.Variety.IsEigenQuotient`) of the `ℓ`-adic cohomology of the base of a `Existence.Variety.Model` on
 which the Hecke operators act by `θ`. The Hecke polynomial comes from the congruence relation of the
 model. The jumps come from the Lefschetz formula and the Hodge–Tate map.
 -/
 
 section GaloisRep
 
-open Matrix Polynomial New GaloisRep Period Variety Finset Module IsLocalization Submodule
+open Matrix Polynomial GaloisRep Period Variety Finset Module IsLocalization Submodule
   ellAdicCohom LinearMap Flat Filter IsEigenQuotient ModuleCat.Algebra Int
 
 open scoped NumberField
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- If `R` is the localization of `𝓞 E` at a set `M` of denominators prime to `w`, then `R` is
 integral at every place `A` of `Ω` above `w`. -/
-lemma New.Variety.algebraMap_mem_of_isLocalization {E : Type} [Field E] [NumberField E]
+lemma Existence.Variety.algebraMap_mem_of_isLocalization {E : Type} [Field E] [NumberField E]
     [Algebra E Ω] {R : Subalgebra (𝓞 E) E} {M : Submonoid (𝓞 E)} [IsLocalization M R]
     {w : FinPlace E} (hM : M ≤ w.asIdeal.primeCompl) {A : ClosurePlace} (hA : IsPlaceOver A w)
     (x : R) :
@@ -414,15 +418,16 @@ lemma New.Variety.algebraMap_mem_of_isLocalization {E : Type} [Field E] [NumberF
   refine A.mem_of_valuation_le_one _ (le_of_mul_le_of_one_le_left ?_ hm_unit)
   rwa [← map_mul, ← map_mul]
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Let `X` be a Kuga–Sato tower over `R` with base `Z`, at a neat level (`hN`), with `R` mapping
 into `A` (`hR`). Let `T n` act on `V^n(Z)`, `n ≤ 2 * X.dimension`. Assume (`hT_word`) that for each
 word `L` and each `b` spanned by `GUPlus`, at all large levels the coset sum of leg pull-backs over
 `b * τ_L` equals the coset sum over `b` of pull-backs composed with `T_L`. Let `ε` identify `ℂ` with
 the algebraic closure of `ℚ_[ℓ]` compatibly with `A`. If the combination of words `c(T)` kills all
 vectors of Hodge–Tate weight `h` (`hc_kill`), then for every `b` in the Hecke algebra the product
-`b * c(τ)` is `h`-null (`New.Variety.IsNullHecke`: its Lefschetz sums in weight `h` vanish). Here
+`b * c(τ)` is `h`-null (`Existence.Variety.IsNullHecke`: its Lefschetz sums in weight `h` vanish). Here
 `c(τ) = ∑ L, ε⁻¹ (c L) • τ_L` is the same combination of the Hecke elements. -/
-lemma New.Variety.Model.isNullHecke_mul_of_kills_weight {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+lemma Existence.Variety.Model.isNullHecke_mul_of_kills_weight {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
     (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
     [Algebra E Ω] {A : ClosurePlace} [place : PadicPlaceEmbedding E A ℓ]
@@ -478,15 +483,16 @@ lemma New.Variety.Model.isNullHecke_mul_of_kills_weight {E : Type} [Field E] [CM
       smul_comm (ε.symm _), cosetSum, baseChange_comp, smul_sum] using
       congr(cosetSum (fun g ↦ Θ (baseChange _ _ $(hc_kill n v hv_weight))) b.val)
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- Let `T` be Hecke operators on the cohomology groups `V^n(Z)` of the model `X` that
 act through the legs of the levels `l w` (`hT`) and commute with the Galois action (`hT_gal`). Let
 `A` be a place of `Ω` at which `R` is integral (`hR`) and the cohomology is crystalline
 (`h_crys`), and let `(r, F)` be the largest quotient on which `T` acts by `ιℓ ∘ θ`, as a
-representation of the decomposition group of `A` (`New.Variety.IsEigenQuotient`). If every member
+representation of the decomposition group of `A` (`Existence.Variety.IsEigenQuotient`). If every member
 of `J` is a weight `h ≥ 0` in which `θ` occurs, then every member of `J` is a Hodge–Tate jump of
 `r` at `A` for the embedding `algebraMap E ℂ`. -/
-lemma New.Variety.Model.jumpsRelAt_of_isEigenQuotient {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+lemma Existence.Variety.Model.jumpsRelAt_of_isEigenQuotient {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
     (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
     [Algebra E Ω] [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ) (J : Multiset ℤ)
@@ -539,12 +545,13 @@ lemma New.Variety.Model.jumpsRelAt_of_isEigenQuotient {E : Type} [Field E] [CMBa
     X.isNullHecke_mul_of_kills_weight hN hR ε hε T
       (fun n L _ hb ↦ (hT n).eventually_cosetSum_mul_prod ℂ L hb) hc_kill b
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Eichler–Shimura away from `ℓ`. Let the Hecke operators `T` on the cohomology groups `V^n(Z)` of
 the model `X` act through the legs of the levels `l w` (`hT_pull`), whose pull-backs along the leg
 `X.leg i ⟦1⟧` are injective (`h_inj`), and let `(r, F)` be the largest quotient on which `T` acts by
 `ιℓ ∘ θ`. Let `A` lie above the safe place `w`, with `R` integral at `A` and `ℓ` a unit at `A`. Then
 the Hecke polynomial of `θ` at `w` kills `r s` for every geometric Frobenius `s` at `A`. -/
-lemma New.Variety.Model.aeval_heckePoly_eq_zero_of_isEigenQuotient {E : Type} [Field E] [CMBase E]
+lemma Existence.Variety.Model.aeval_heckePoly_eq_zero_of_isEigenQuotient {E : Type} [Field E] [CMBase E]
     {a d₀ : ℕ} [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
     (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] [ThePrime ℓ] [Algebra E Ω]
     (M : Submonoid (𝓞 E)) [IsLocalization M R] [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ)
@@ -612,6 +619,7 @@ lemma New.Variety.Model.aeval_heckePoly_eq_zero_of_isEigenQuotient {E : Type} [F
     congruence_relation hR (by simpa [ValuationSubring.valuation_eq_one_iff]) ht_val hs_t _
       _ _ (h_cong hq) x
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Eichler–Shimura at `ℓ`. Let `T` act on `V^n(Z) = H^n(X.base)` as follows: over `Bmax`, `T(w, j)`
 followed by pull-back along `X.leg (l w) ⟦1⟧` equals the sum of pull-backs along the legs at
 `invHeckeIsogeny w c`, over subspaces `c` of dimension `j` (`hT_pull_cris`). Pull-backs along
@@ -619,7 +627,7 @@ followed by pull-back along `X.leg (l w) ⟦1⟧` equals the sum of pull-backs a
 `ιℓ ∘ θ` for the decomposition group of `A` over the safe place `w`, with `R` integral at `A` and
 crystalline cohomology. Then for `s` a geometric Frobenius at `A` and `(s, k)` a Weil pair, the
 Hecke polynomial of `ιℓ ∘ θ` at `w` kills `decompRep r A` at `(s, k)`. -/
-lemma New.Variety.Model.isKilledBy_heckePoly_of_isEigenQuotient {E : Type} [Field E] [CMBase E]
+lemma Existence.Variety.Model.isKilledBy_heckePoly_of_isEigenQuotient {E : Type} [Field E] [CMBase E]
     {a d₀ : ℕ} [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
     (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] [ThePrime ℓ] [Algebra E Ω]
     (M : Submonoid (𝓞 E)) [IsLocalization M R] [PadicIso ℓ] (θ : SafePlace 𝔑 → ℕ → ℂ)
@@ -685,15 +693,16 @@ lemma New.Variety.Model.isKilledBy_heckePoly_of_isEigenQuotient {E : Type} [Fiel
   simpa [← baseChange_eq_lTensor, hT_pull_cris, sum_filter, sum_comm, (finrank_le _).trans_eq,
     ↓LinearMap.sum_apply, smul_sum] using! LinearMap.congr_fun h_rel y
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 open scoped Classical in
 /-- The Galois representation cut out of the cohomology of the model `X` by the system `θ` of Hecke
 eigenvalues. Let `R` be the localization of `𝓞 E` at `M`, prime to every safe place, and `J` a set
-of weights `h ≥ 0` in which `θ` occurs (`New.Variety.OccursInWeight`: no combination `c` of Hecke
+of weights `h ≥ 0` in which `θ` occurs (`Existence.Variety.OccursInWeight`: no combination `c` of Hecke
 words with `c(θ) = 1` makes every `b * c(τ)` `h`-null). Some continuous `ℓ`-adic representation `ρ`
 then satisfies `IsSphericalAbove` at each safe place `w`: `ρ` is unramified or crystalline above
 `w`, has each `h ∈ J` as a jump at `algebraMap E ℂ`, and the Hecke polynomial of `θ` at `w` kills
 geometric Frobenius. -/
-lemma New.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
+lemma Existence.Variety.Model.exists_galois_rep {E : Type} [Field E] [CMBase E] {a d₀ : ℕ}
     [HasQuadSubfield d₀ E] {𝔑 : 𝓞 E} {ν : ℕ} {R : Subalgebra (𝓞 E) E}
     (X : Model (Fin a) d₀ 𝔑 ν R) {ℓ : ℕ} [NeZero a] (hN : IsNeat (Fin a) 𝔑) [ThePrime ℓ]
     [Algebra E Ω] (M : Submonoid (𝓞 E))

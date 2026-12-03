@@ -15,9 +15,11 @@ by conjugation.
 Source: undetermined.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace Weil
 
 open NumberField Valued
 
@@ -56,4 +58,4 @@ lemma WeilArithmeticData.j_ne_zero : (j : E) ≠ 0 := by
   obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
   simpa [hj] using im_pos w
 
-end New
+end Weil

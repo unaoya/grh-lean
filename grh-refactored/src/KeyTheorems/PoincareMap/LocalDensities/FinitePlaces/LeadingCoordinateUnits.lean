@@ -15,14 +15,16 @@ Source: undetermined. General facts on diagonal entries of block triangular matr
 lattice vectors; no reference is recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ENNReal Fintype FloorGroups InnerProductSpace Subgroup
   IntegralPlace Place Set PlaceData Size SemilocalField QuotientGroup Finset

@@ -4,11 +4,17 @@ public import AutomorphicTheory.Weil.DualPair.Flip
 
 /-! # Finite scaling under negation of a Hermitian form -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace ThetaLift.Seesaw
+end ThetaLift.Seesaw
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open Weil.Seesaw
 
 open WeilData Weil
 
@@ -27,6 +33,6 @@ lemma coe_flipScale :
     (flipScale E : 𝔸f E) = star (normNegOne (E := E) : 𝔸f E) * ↑(star α * α⁻¹ : (𝔸f E)ˣ) := by
   simp [flipScale, val_flipIdele, mul_assoc]
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 end

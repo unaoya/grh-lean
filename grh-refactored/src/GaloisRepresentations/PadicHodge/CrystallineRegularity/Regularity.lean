@@ -5,7 +5,7 @@ public import GaloisRepresentations.PadicHodge.PeriodRatios.FixedRatios
 /-!
 # Regularity of B_max, closure of admissibility, and crystalline descent from inertia
 
-This file proves the regularity of the period ring `B = New.Period.Bmax` and shows that
+This file proves the regularity of the period ring `B = PadicHodge.Period.Bmax` and shows that
 representations admissible along a filter have bases of fixed elements. It proves closure
 properties of crystalline and potentially crystalline representations under subobjects, quotients
 of tensor products and twisted duals. It also shows that a potentially crystalline representation
@@ -13,25 +13,25 @@ is crystalline when the linear Frobenius operators are trivial on inertia.
 
 ## Main definitions and results
 
-* `New.Period.fontaine_regularity`, `New.Period.IsAdmissible.exists_basis`: regularity of `B`; bases
+* `PadicHodge.Period.fontaine_regularity`, `PadicHodge.Period.IsAdmissible.exists_basis`: regularity of `B`; bases
   of fixed elements.
-* `New.Period.IsAdmissible.of_jointly_injective`, `New.Period.IsKilledBy.of_jointly_injective`:
+* `PadicHodge.Period.IsAdmissible.of_jointly_injective`, `PadicHodge.Period.IsKilledBy.of_jointly_injective`:
   subobjects of finite sums.
-* `New.Period.linearFrob_apply`, `New.Period.linearFrob_mul`,
-  `New.Period.linearFrob_twist_cyclotomicGp`,
-  `New.Period.IsPotentiallyCrystalline.eventually_linearFrob_eq_one`: the operators are
+* `PadicHodge.Period.linearFrob_apply`, `PadicHodge.Period.linearFrob_mul`,
+  `PadicHodge.Period.linearFrob_twist_cyclotomicGp`,
+  `PadicHodge.Period.IsPotentiallyCrystalline.eventually_linearFrob_eq_one`: the operators are
   multiplicative and change by a power of `p` under Tate twists. They are trivial on inertia near
   `1` if `T` is finite free.
-* `New.Period.IsAdmissible.of_bilinear`, `New.Period.linearFrob_baseChangePairing`: quotients of
+* `PadicHodge.Period.IsAdmissible.of_bilinear`, `PadicHodge.Period.linearFrob_baseChangePairing`: quotients of
   tensor products.
-* `New.Period.IsAdmissible.of_pairing`: twisted duals.
-* `New.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`: descent from inertia.
+* `PadicHodge.Period.IsAdmissible.of_pairing`: twisted duals.
+* `PadicHodge.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`: descent from inertia.
 
 Notions from other files:
-* `New.Period.BPlus`, `New.Period.Bmax`: B⁺ = A_max[1/p] and B = B⁺[1/μ], μ = [ε] − 1.
-* `New.Period.nearOne`: The filter 'near 1' on Γ: the pull-back along j: Γ → G_p of the filter of
+* `PadicHodge.Period.BPlus`, `PadicHodge.Period.Bmax`: B⁺ = A_max[1/p] and B = B⁺[1/μ], μ = [ε] − 1.
+* `PadicHodge.Period.nearOne`: The filter 'near 1' on Γ: the pull-back along j: Γ → G_p of the filter of
   neighbourhoods of the identity.
-* `New.Period.IsWeilPair`: (s, m) is a Weil pair if s acts on the residue field of the integers of
+* `NumberFields.Period.IsWeilPair`: (s, m) is a Weil pair if s acts on the residue field of the integers of
   Q̄_p as x ↦ x^(1/p^m); m = 0 means that s is in inertia.
 
 ## Relation to the literature
@@ -50,18 +50,24 @@ See also `GaloisRepresentations.PadicHodge.PeriodRings.DeRhamPeriods` and `Galoi
 /-!
 ## Closure properties of admissible representations
 
-Closure properties of admissible representations for the period ring `B = New.Period.Bmax`. The
-group `Γ` comes with a map `toGp` to `G_p` with open image (`New.Period.OverGp`).
-`New.Period.fixedPeriods ρ B F` is the set of elements of `B ⊗ T` fixed by `g` along the filter `F`.
-`New.Period.IsAdmissible` says that these elements span: this is crystalline for `F = ⊤` and
-potentially crystalline (`New.Period.IsPotentiallyCrystalline`) for `F = nearOne Γ`. For a Weil pair
-`(s, m)` (`New.Period.IsWeilPair`), `New.Period.linearFrob` is the operator `β` that extends
-`φ ^ m s` linearly. `New.Period.IsKilledBy` says that `T` is potentially crystalline and `P(β) = 0`.
+Closure properties of admissible representations for the period ring `B = PadicHodge.Period.Bmax`. The
+group `Γ` comes with a map `toGp` to `G_p` with open image (`ClassField.Period.OverGp`).
+`PadicHodge.Period.fixedPeriods ρ B F` is the set of elements of `B ⊗ T` fixed by `g` along the filter `F`.
+`PadicHodge.Period.IsAdmissible` says that these elements span: this is crystalline for `F = ⊤` and
+potentially crystalline (`PadicHodge.Period.IsPotentiallyCrystalline`) for `F = nearOne Γ`. For a Weil pair
+`(s, m)` (`NumberFields.Period.IsWeilPair`), `PadicHodge.Period.linearFrob` is the operator `β` that extends
+`φ ^ m s` linearly. `PadicHodge.Period.IsKilledBy` says that `T` is potentially crystalline and `P(β) = 0`.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace NumberFields.Period.IsWeilPair
+end NumberFields.Period.IsWeilPair
 
 @[expose] public section
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 open TensorProduct Filter Submodule Finsupp Module LinearMap Function Polynomial Lift Free
   Bmax Multiplicative IsPrincipal Multiset
@@ -120,9 +126,10 @@ lemma map_eq_zero_of_roots {K A : Type*} [Field K] [IsAlgClosed K] [CharZero K] 
     Multiset.le_iff_subset (nodup_roots h_sep)]
   exact fun y hy ↦ (mem_roots hP).mpr (h_roots y ((isRoot_of_mem_roots hy).dvd hQ))
 
+open NumberFields.Period.IsWeilPair in
 /-- If `(toGp s, 0)` is a Weil pair, that is, `toGp s` lies in inertia, then so is
 `(toGp s⁻¹, 0)`. -/
-lemma IsWeilPair.inv : IsWeilPair (toGp s) 0 → IsWeilPair (toGp s⁻¹) 0 := by
+lemma _root_.NumberFields.Period.IsWeilPair.inv : IsWeilPair (toGp s) 0 → IsWeilPair (toGp s⁻¹) 0 := by
   simp [isWeilPair_zero_iff]
 
 open AlgebraTensorModule in
@@ -326,10 +333,11 @@ section
 Here `hs : IsWeilPair (toGp s) m` says that `(toGp s, m)` is a Weil pair: `toGp s` acts on the
 residue field of the integers of `Q̄_p` as `x ↦ x ^ (1 / p ^ m)`. -/
 
+open NumberFields.Period.IsWeilPair in
 /-- Let `(toGp s, m)` be a Weil pair. If `b` in `Bmax` is fixed by `toGp g` for all `g` near `1`,
 then `φ ^ m` composed with `toGp s`, the action of the pair `(ofAdd m, toGp s)` of `FrobGal`,
 fixes `b`. -/
-lemma IsWeilPair.smul_eq_of_fixed_nearOne (hs : IsWeilPair (toGp s) m) {b : Bmax}
+lemma _root_.NumberFields.Period.IsWeilPair.smul_eq_of_fixed_nearOne (hs : IsWeilPair (toGp s) m) {b : Bmax}
     (h_fixed : ∀ᶠ g : Γ in nearOne Γ, toGp g • b = b) :
     (ofAdd m, toGp s) • b = b := by
   -- By `exists_witt_ratio` with denominator `1`, `p ^ n * b` is a Witt vector `w` over a finite
@@ -705,20 +713,21 @@ lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
   simpa [eval₂_eq_sum_range, ← linearFrob_pow, pow_mem, (commute_coeffEnd_linearFrob hρ ..).eq, *,
     isWeilPair_zero_iff] using h_pair_zero
 
-end New.Period
+end PadicHodge.Period
 
 /-!
 ## Crystalline descent from inertia
 
-`New.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`: if `ρ` is potentially
-crystalline (`New.Period.IsPotentiallyCrystalline`) and `New.Period.linearFrob ρ s 0 = 1` for every
-`s` with `toGp s` in inertia, then `ρ` is crystalline (`New.Period.IsCrystalline`).
+`PadicHodge.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes`: if `ρ` is potentially
+crystalline (`PadicHodge.Period.IsPotentiallyCrystalline`) and `PadicHodge.Period.linearFrob ρ s 0 = 1` for every
+`s` with `toGp s` in inertia, then `ρ` is crystalline (`PadicHodge.Period.IsCrystalline`).
 -/
 
 section CrystallineDescent
 
 open Submodule Subgroup IsIntegral Module.End NonarchimedeanGroup
 
+open ClassField.Period NumberFields.Period in
 /-- Descent: let `ρ` be a potentially crystalline representation of `Γ`, where `toGp : Γ → Gp p` has
 open image. Suppose that for every `s` with `toGp s` in inertia (`IsWeilPair (toGp s) 0`),
 `linearFrob ρ s 0` is the identity; this map is the `Bmax`-linear endomorphism of `Bmax ⊗ T` that
@@ -728,7 +737,7 @@ unramified, so its integers are Witt vectors, which lie in `Bmax`.
 
 A variant of the criterion that a potentially crystalline representation is crystalline when inertia
 fixes its D_pcris. -/
-lemma New.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes {p : ℕ} [ThePrime p]
+lemma PadicHodge.Period.IsPotentiallyCrystalline.isCrystalline_of_inertia_fixes {p : ℕ} [ThePrime p]
     {Γ R T : Type*} [Group Γ] [CommRing R] [AddCommGroup T] [Module R T] [Algebra ℤ_[p] R]
     [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 : OverGp Γ p] {ρ : Representation R Γ T}
     (h : IsPotentiallyCrystalline ρ)

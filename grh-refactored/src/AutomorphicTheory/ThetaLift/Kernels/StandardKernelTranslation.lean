@@ -9,13 +9,19 @@ public import Representations.SchurModule.YoungDiagram.General.DeterminantProduc
 
 /-! # Rational translation of the theta kernel on a standard space -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace ThetaLift.Rows
+end ThetaLift.Rows
+
 @[expose] public section
 
 open PoincareMap
 
 noncomputable section
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open MatrixAlgebra.Rows SchurModule.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MvPolynomial Real Fintype Finset Space Parameters RingHom NeZero
 open NumberField (InfinitePlace)
@@ -70,7 +76,7 @@ lemma modKernelStdSpace_embFin_mul {a b : AutChar E} {e e' : InfinitePlace E →
   simp [modKernel, pairTheta, modDatum, pairWeil_integrated_fin, S, T]
 
 
-end New.Rows
+end ThetaLift.Rows
 
 end
 

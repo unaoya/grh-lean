@@ -6,9 +6,15 @@ public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddin
 
 /-! # CM types over a base field and splitting in imaginary quadratic subfields -/
 
+open MatrixAlgebra NumberFields
+
+namespace ClassField.Variety
+end ClassField.Variety
+
 @[expose] public section
 
-namespace New.Variety
+namespace ClassField.Variety
+open NumberFields.Variety
 
 open NumberField Fintype Matrix Multiset Ideal ComplexOrder AddMonoidHom Rat RingHom Module Algebra
 
@@ -27,9 +33,9 @@ instance [h : HasPrimitiveRoot5040 E] : Nontrivial (InfinitePlace E) := by
     finrank_eq_two_mul_card_infinitePlace E
   exact one_lt_card_iff_nontrivial.1 (by omega)
 
-end New.Variety
+end ClassField.Variety
 
-namespace New.GaloisRep
+namespace ClassField.GaloisRep
 
 open NumberField Filter Ideal IsCyclotomicExtension.Rat Set Finset
 
@@ -44,35 +50,34 @@ lemma eventually_notMem_star_notMem (ℓ : ℕ) [NeZero ℓ] (S : Finset (FinPla
     (finite_natCast_mem (K := E) ℓ).eventually_cofinite_notMem] with w h h_star h_ℓ
   exact ⟨h, by simpa using h_star, h_ℓ⟩
 
-end New.GaloisRep
+end ClassField.GaloisRep
 
 section
 
-open New
 
 /-- The number d is 3 mod 4, and the field E is an algebra over the imaginary quadratic field
 ℚ(i√d). -/
-class New.HasQuadSubfield (d : outParam ℕ) (E : semiOutParam Type)
+class ClassField.HasQuadSubfield (d : outParam ℕ) (E : semiOutParam Type)
     [semiOutParam (Field E)] extends Fact (d % 4 = 3), Algebra (QuadField d) E
 
 end
 
 section
 
-open NumberField New
+open NumberField
 
 variable {d : ℕ} [Fact (d % 4 = 3)]
 
 /-- The prime u of ℚ(√−d) contains an element x = (1 + √−d)/2 − b, b ∈ ℤ, that is coprime to its
 conjugate x̄; here `QuadField.betaK d` is (1 + √−d)/2. -/
-def New.GaloisRep.IsSplitPrimeToDisc (u : FinPlace (QuadField d)) : Prop :=
+def ClassField.GaloisRep.IsSplitPrimeToDisc (u : FinPlace (QuadField d)) : Prop :=
   ∃ b : ℤ,
     let x : 𝓞 (QuadField d) := QuadField.betaK d - b
     x ∈ u.asIdeal ∧ IsCoprime x (star x)
 
 end
 
-namespace New
+namespace ClassField
 
 open NumberField
 
@@ -84,6 +89,6 @@ class CMTypeOver (K L : Type*) [Field K] [Field L] [Algebra K L]
   embedding chosen at the place below. -/
   eq_chosen_iff (σ : L →+* ℂ) :
       σ = Φ (InfinitePlace.mk σ) ↔
-        σ.comp (algebraMap K L) = New.Φ (InfinitePlace.comap (InfinitePlace.mk σ) (algebraMap K L))
+        σ.comp (algebraMap K L) = NumberFields.Φ (InfinitePlace.comap (InfinitePlace.mk σ) (algebraMap K L))
 
-end New
+end ClassField

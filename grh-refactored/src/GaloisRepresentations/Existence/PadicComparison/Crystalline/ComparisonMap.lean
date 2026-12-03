@@ -7,52 +7,52 @@ public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCo
 /-!
 # Crystalline comparison: bijectivity on étale charts and spanning of period cohomology
 
-Write A_inf = `New.Period.Ainf`, A_max = `New.Period.Amax`, B_max = `New.Period.Bmax`, and 𝔡(B) =
-`New.Variety.pdIdeal` B for the ideal of the x with n! ∣ x^n for all n. Here ξ = `New.Period.xi`
+Write A_inf = `PadicHodge.Period.Ainf`, A_max = `PadicHodge.Period.Amax`, B_max = `PadicHodge.Period.Bmax`, and 𝔡(B) =
+`Existence.Variety.pdIdeal` B for the ideal of the x with n! ∣ x^n for all n. Here ξ = `PadicHodge.Period.xi`
 generates the kernel of θ : A_inf → O_C. Fix an action of A_inf on A_max satisfying
-`New.Variety.CrysPeriodAlgebra`. For a functor P on O_C-algebras, the crystalline comparison
+`Existence.Variety.CrysPeriodAlgebra`. For a functor P on O_C-algebras, the crystalline comparison
 compares two cohomologies. The first is that of D ↦ P(D/𝔡(D)) on p-torsion-free p-complete
 A_max-algebras D, with coefficients B_max ⊗ D. The second is that of P on p-adic tests. Finally, let
 S be a complete discrete valuation ring with uniformiser p, let O_C be an algebra over a ring R with
 a map R → S/𝔡(S), let A_max be an S-algebra, and assume a given natural map from D ↦ D/𝔡(D) (as
 R-algebras via O_C → A_max/𝔡(A_max)) to D ↦ D/𝔡(D) (via R → S/𝔡(S)) on p-torsion-free p-complete
 A_max-algebras is an isomorphism; let V be a subfunctor of a functor X on R-algebras with
-`New.Variety.IsCharting` V (V covers X and is built from charts étale over tori). Then the classes
+`Existence.Variety.IsCharting` V (V covers X and is built from charts étale over tori). Then the classes
 pulled back from D ↦ V(D/𝔡) on p-torsion-free p-complete S-algebras span the period cohomology of V
 over B_max when it is finite.
 
 ## Main definitions and results
 
-* `New.Variety.CrysPeriodAlgebra`: the properties of an A_inf-algebra structure on A_max that the
+* `Existence.Variety.CrysPeriodAlgebra`: the properties of an A_inf-algebra structure on A_max that the
   comparison needs.
-* `New.Variety.exists_crysPeriodAlgebra`: for each y in O_C with p ∣ y^N, there is an algebra
-  structure as in `New.Variety.CrysPeriodAlgebra` that is equivariant for Frobenius and Galois and
+* `Existence.Variety.exists_crysPeriodAlgebra`: for each y in O_C with p ∣ y^N, there is an algebra
+  structure as in `Existence.Variety.CrysPeriodAlgebra` that is equivariant for Frobenius and Galois and
   whose map O_C → A_max/𝔡(A_max) kills y.
-* `New.Variety.HasCrysComparison`: the comparison along `New.Variety.crysThickening` and
-  `New.Variety.testToPdReduction` is bijective in every degree.
-* `New.Variety.hasCrysComparison_of_witt`, `New.Variety.hasCrysComparison_of_etale`:
-  `New.Variety.HasCrysComparison` holds for P = Hom_{A_inf}(T, −), with scalars restricted from O_C
+* `Existence.Variety.HasCrysComparison`: the comparison along `Existence.Variety.crysThickening` and
+  `Existence.Variety.testToPdReduction` is bijective in every degree.
+* `Existence.Variety.hasCrysComparison_of_witt`, `Existence.Variety.hasCrysComparison_of_etale`:
+  `Existence.Variety.HasCrysComparison` holds for P = Hom_{A_inf}(T, −), with scalars restricted from O_C
   to A_inf, when the A_inf-algebra T maps to W(b), for a perfect π-torsion-free O^♭-algebra b, by a
   map bijective on p-adic completions. It also holds for P = Hom(B, −) with B étale over O_C[G],
   where G is a ℚ≥0-module.
-* `New.Variety.hasCrysComparison_chart`: the comparison holds for Hom_R(B, −) on O_C-algebras when B
+* `Existence.Variety.hasCrysComparison_chart`: the comparison holds for Hom_R(B, −) on O_C-algebras when B
   is étale over R[X_1, …, X_d], each X_i going to a unit t_i. Adjoining all roots of the t_i reduces
-  it to `New.Variety.hasCrysComparison_of_etale`.
-* `New.Variety.span_range_crysComparison_pull_eq_top`: for S a complete discrete valuation ring with
+  it to `Existence.Variety.hasCrysComparison_of_etale`.
+* `Existence.Variety.span_range_crysComparison_pull_eq_top`: for S a complete discrete valuation ring with
   uniformiser p, the classes pulled back from the cohomology of D ↦ V(D/𝔡) span the period
   cohomology of V over B_max when it is finite.
 
 Notions from other files:
-* `New.OC`: The ring of integers O_C of the field C_p of p-adic complex numbers.
-* `New.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p;
-  π = p♭ = `New.Variety.pFlat` is ξ mod p, the zeroth Witt coefficient of ξ.
-* `New.Variety.PadicTest`: A p-adic test: a non-empty family of cells (`New.Variety.IsCell`) with a
+* `PadicHodge.OC`: The ring of integers O_C of the field C_p of p-adic complex numbers.
+* `PadicHodge.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p;
+  π = p♭ = `Existence.Variety.pFlat` is ξ mod p, the zeroth Witt coefficient of ξ.
+* `Existence.Variety.PadicTest`: A p-adic test: a non-empty family of cells (`Existence.Variety.IsCell`) with a
   ring map from O_C to their product S (`ProdRing`); S^♭ is the tilt of S and θ : W(S^♭) → S is
   Fontaine's map.
-* `New.Period.Amax`: Colmez's period ring A_max, the p-adic completion of A_inf[X]/(pX − ξ).
-* `New.Variety.compatibleRoots`: The functor of characters ℚ≥0 → A on O_C-algebras A, with the twist
-  by s ↦ (ε^s)^♯ as an endomorphism (a functor on O_C-algebras × Bℕ, `New.Variety.TimesBNat`).
-* `New.Variety.IsLine`: A map Y → U from a functor with an endomorphism is a line if the cohomology
+* `PadicHodge.Period.Amax`: Colmez's period ring A_max, the p-adic completion of A_inf[X]/(pX − ξ).
+* `Existence.Variety.compatibleRoots`: The functor of characters ℚ≥0 → A on O_C-algebras A, with the twist
+  by s ↦ (ε^s)^♯ as an endomorphism (a functor on O_C-algebras × Bℕ, `Existence.Variety.TimesBNat`).
+* `Existence.Variety.IsLine`: A map Y → U from a functor with an endomorphism is a line if the cohomology
   of U maps bijectively to that of Y on the product with Bℕ.
 
 ## Relation to the literature
@@ -68,21 +68,24 @@ for the line lemma, Andreatta–Brinon, Acyclicité géométrique de B_cris rela
 Helv. 88.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 /-!
 ## Frobenius-twisted actions of A_inf on A_max and their existence
 
-The crystalline comparison uses A_max = `New.Period.Amax` as an algebra over A_inf =
-`New.Period.Ainf` through a structure as in `New.Variety.CrysPeriodAlgebra`;
-`New.Variety.exists_crysPeriodAlgebra` builds one from the usual map composed with a power of
+The crystalline comparison uses A_max = `PadicHodge.Period.Amax` as an algebra over A_inf =
+`PadicHodge.Period.Ainf` through a structure as in `Existence.Variety.CrysPeriodAlgebra`;
+`Existence.Variety.exists_crysPeriodAlgebra` builds one from the usual map composed with a power of
 Frobenius.
 
-* `New.Variety.integersToPdQuotient`: the ring map O_C → A_max/𝔡(A_max) induced by such an algebra
+* `Existence.Variety.integersToPdQuotient`: the ring map O_C → A_max/𝔡(A_max) induced by such an algebra
   structure.
 -/
 
@@ -101,9 +104,9 @@ abbrev crysPeriodCoeff : AbFunctor (CrysTest Amax) :=
   moduleCoeff (asModules (ObjectProperty.ι _) ⋙ tensorWith Bmax Bmax)
 
 /-- Conditions on an A_inf-algebra structure on A_max: A_max is p-torsion-free and p-complete, p
-divides the image of ξ, the image of τ becomes a unit in B_max (`New.Variety.IsPeriodRingPair`), p³
+divides the image of ξ, the image of τ becomes a unit in B_max (`Existence.Variety.IsPeriodRingPair`), p³
 divides the image of μ, and the image of μ becomes a unit in B_max. Here μ = [ε] − 1
-(`New.Period.mu`) and τ = [ε^{1/p}] − 1 (`New.Period.tau`), so that ξτ = μ. -/
+(`PadicHodge.Period.mu`) and τ = [ε^{1/p}] − 1 (`PadicHodge.Period.tau`), so that ξτ = μ. -/
 class CrysPeriodAlgebra extends Algebra Ainf Amax, IsPeriodRingPair p Amax Bmax where
   /-- The image of μ in A_max is divisible by p³. -/
   p_cube_dvd_mu : (p : Amax) ^ 3 ∣ algebraMap mu
@@ -120,7 +123,7 @@ def integersToPdQuotient [h : CrysPeriodAlgebra] : OC →+* Amax ⧸ pdIdeal Ama
         (mem_of_dvd (pdIdeal Amax) (by grw [h.dvd_xi, theta_eq_zero_iff_xi_dvd.mp ha])
           h.p_mem_pdIdeal)⟩
 
-/-- For t in O^♭, the map `New.Variety.integersToPdQuotient` sends the untilt t^♯ of t to the class
+/-- For t in O^♭, the map `Existence.Variety.integersToPdQuotient` sends the untilt t^♯ of t to the class
 of the image of the Teichmüller lift [t] under the algebra structure h. -/
 lemma integersToPdQuotient_untilt [h : CrysPeriodAlgebra] (t : OFlat) :
     integersToPdQuotient t.untilt = h.algebraMap (teichmuller p t) := by
@@ -128,10 +131,10 @@ lemma integersToPdQuotient_untilt [h : CrysPeriodAlgebra] (t : OFlat) :
   exact theta.liftOfSurjective_comp_apply ..
 
 /-- For every N and every y in O_C with p dividing y^N, there is an A_inf-algebra structure on
-A_max, satisfying `New.Variety.CrysPeriodAlgebra`, such that (a) ℤ_p acts on A_max through A_inf as
+A_max, satisfying `Existence.Variety.CrysPeriodAlgebra`, such that (a) ℤ_p acts on A_max through A_inf as
 it does directly, (b) the structure map commutes with the action of the monoid
-`New.Period.FrobGal` generated by Frobenius and G_p, and (c) the map O_C → A_max/𝔡(A_max) of
-`New.Variety.integersToPdQuotient` kills y. -/
+`PadicHodge.Period.FrobGal` generated by Frobenius and G_p, and (c) the map O_C → A_max/𝔡(A_max) of
+`Existence.Variety.integersToPdQuotient` kills y. -/
 lemma exists_crysPeriodAlgebra {N : ℕ} {y : OC} (hy : ↑p ∣ y ^ N) :
     ∃ h : CrysPeriodAlgebra,
       -- (a)
@@ -181,8 +184,8 @@ end CrystallinePeriod
 /-!
 ## The comparison map and its bijectivity for étale algebras over O_C[G]
 
-* `New.Variety.crysThickening`: a test S goes to D_S, the p-adic completion of A_max ⊗ W(S^♭).
-* `New.Variety.testToPdReduction`: the O_C-algebra map S → D_S/𝔡(D_S) with θ(x) ↦ 1 ⊗ x.
+* `Existence.Variety.crysThickening`: a test S goes to D_S, the p-adic completion of A_max ⊗ W(S^♭).
+* `Existence.Variety.testToPdReduction`: the O_C-algebra map S → D_S/𝔡(D_S) with θ(x) ↦ 1 ⊗ x.
 -/
 
 section CrystallineEtale
@@ -202,7 +205,7 @@ def crysThickening : PadicTest ⥤ CrysTest Amax :=
 
 /-- The quotient map E → E/𝔡(E), natural in the p-torsion-free p-complete A_max-algebra E, as a map
 of A_inf-algebras; A_inf acts on E through the algebra structure h and on E/𝔡(E) through θ and
-`New.Variety.integersToPdQuotient`. -/
+`Existence.Variety.integersToPdQuotient`. -/
 def toPdReduction :
     ObjectProperty.ι _ ⋙ restrictAlg Ainf Amax ⟶
       pdReduction integersToPdQuotient ⋙ restrictAlg Ainf OC where
@@ -215,9 +218,9 @@ def toPdReduction :
 
 /-- For a p-adic test with ring S, the O_C-algebra map S → D/𝔡(D), where D is the p-adic completion
 of A_max ⊗ W(S^♭): the inverse of the isomorphism O_C ⊗ W(S^♭) ≅ S
-(`New.Variety.PadicTest.thetaIso`) followed by the map O_C ⊗ W(S^♭) → D/𝔡(D) induced by W(S^♭) → D
-and `New.Variety.toPdReduction`. It sends θ(x) to the class of 1 ⊗ x
-(`New.Variety.testToPdReduction_theta`). -/
+(`Existence.Variety.PadicTest.thetaIso`) followed by the map O_C ⊗ W(S^♭) → D/𝔡(D) induced by W(S^♭) → D
+and `Existence.Variety.toPdReduction`. It sends θ(x) to the class of 1 ⊗ x
+(`Existence.Variety.testToPdReduction_theta`). -/
 @[irreducible]
 def testToPdReduction : algFunctor ⟶ crysThickening ⋙ pdReduction integersToPdQuotient :=
   -- The `Ainf`-algebra map `W A → Amax ⊗ W A → periodAlg A`, to be applied to the tilt `A` of the
@@ -230,7 +233,7 @@ def testToPdReduction : algFunctor ⟶ crysThickening ⋙ pdReduction integersTo
     (baseChangeTranspose ..).invFun
       (tilt.whiskerLeft toAm ≫ by exact crysThickening.whiskerLeft toPdReduction)
 
-/-- For a p-adic test `c` with ring S and x in W(S^♭), `New.Variety.testToPdReduction` sends θ(x), θ
+/-- For a p-adic test `c` with ring S and x in W(S^♭), `Existence.Variety.testToPdReduction` sends θ(x), θ
 Fontaine's map, to the class of 1 ⊗ x in D/𝔡(D), D the p-adic completion of A_max ⊗ W(S^♭) over
 A_inf. Here `.of _ _` is the map `AdicCompletion.of` into D and `Quot.mk _` the class modulo
 𝔡(D). -/
@@ -245,19 +248,19 @@ lemma testToPdReduction_theta (c : PadicTest) (x : WittVector p (PreTilt c.ProdR
   rfl
 
 /-- For a functor P from O_C-algebras to types, `HasCrysComparison P` says that restriction along
-`New.Variety.crysThickening` and `New.Variety.testToPdReduction` is bijective in every degree. It
+`Existence.Variety.crysThickening` and `Existence.Variety.testToPdReduction` is bijective in every degree. It
 goes from the cohomology of D ↦ P(D/𝔡(D)) on p-torsion-free p-complete A_max-algebras D, with
 coefficients B_max ⊗ D, to that of S ↦ P(S) on p-adic tests, with coefficients B_max ⊗ D_S,
 D_S = `crysThickening` S. -/
 def HasCrysComparison : CommAlg OC ⥤ Type 1 → Prop :=
   (Comparison.restrict crysThickening crysPeriodCoeff).IsBijectiveOn testToPdReduction
 
-/-- Let E be a p-torsion-free p-complete A_max-algebra, 𝔡(E) the ideal `New.Variety.pdIdeal`, and b
+/-- Let E be a p-torsion-free p-complete A_max-algebra, 𝔡(E) the ideal `Existence.Variety.pdIdeal`, and b
 a perfect O^♭-algebra, with A_inf acting on A_max through the standing structure
 `h : CrysPeriodAlgebra`. Then every A_inf-algebra map from the Witt vectors W(b) to E/𝔡(E) lifts
 uniquely to an A_inf-algebra map W(b) → E. Here A_inf acts on E/𝔡(E) through θ and
 `integersToPdQuotient`, and the lift means that composing with the quotient map
-`New.Variety.toPdReduction` : E → E/𝔡(E) is a bijection. -/
+`Existence.Variety.toPdReduction` : E → E/𝔡(E) is a bijection. -/
 lemma bijective_comp_toPdReduction_app (E : CrysTest Amax) (b : CommAlg OFlat) [PerfectRing b p] :
     Bijective fun g : wittFunctor.obj b ⟶ (restrictAlg Ainf Amax).obj E.obj ↦
       g ≫ toPdReduction.app E := by
@@ -287,9 +290,9 @@ lemma bijective_comp_toPdReduction_app (E : CrysTest Amax) (b : CommAlg OFlat) [
   exact ext_apply (RingHom.congr_fun hg_eq_w)
 
 open scoped TensorProduct in
-/-- Let b be a perfect π-torsion-free O^♭-algebra (π = ξ mod p, `New.Variety.pFlat`), and let
+/-- Let b be a perfect π-torsion-free O^♭-algebra (π = ξ mod p, `Existence.Variety.pFlat`), and let
 k : T → W(b) be an A_inf-algebra map that induces a bijection of p-adic completions. Then the
-crystalline comparison `New.Variety.HasCrysComparison` is bijective for S ↦ Hom_{A_inf}(T, S) on
+crystalline comparison `Existence.Variety.HasCrysComparison` is bijective for S ↦ Hom_{A_inf}(T, S) on
 O_C-algebras, with scalars restricted to A_inf. -/
 lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree)
     {T : CommAlg (WittVector p OFlat)} (k : T ⟶ wittFunctor.obj b.obj)
@@ -443,9 +446,9 @@ open AddMonoidAlgebra Algebra TensorProduct AlgebraMonoidAlgebra in
 /-- Let G be a commutative (additive) monoid that is a module over ℚ≥0, and B an O_C-algebra étale
 over the monoid algebra O_C[G] compatibly with O_C, with A_max carrying the standing structure
 `CrysPeriodAlgebra`. Then for P = Hom(B, −), restriction along `crysThickening` and
-`testToPdReduction` is bijective in every degree (`New.Variety.HasCrysComparison`). The map goes
+`testToPdReduction` is bijective in every degree (`Existence.Variety.HasCrysComparison`). The map goes
 from the cohomology of D ↦ Hom(B, D/𝔡(D)) on p-torsion-free p-complete A_max-algebras D, with
-coefficients B_max ⊗ D and 𝔡 the ideal `New.Variety.pdIdeal`, to the cohomology of S ↦ Hom(B, S) on
+coefficients B_max ⊗ D and 𝔡 the ideal `Existence.Variety.pdIdeal`, to the cohomology of S ↦ Hom(B, S) on
 p-adic tests. -/
 lemma hasCrysComparison_of_etale (G : Type) [AddCommMonoid.{0} G] [Module ℚ≥0 G] (B : CommAlg OC)
     [Algebra OC[G] B] [IsScalarTower OC OC[G] B] [Etale OC[G] B] :
@@ -484,7 +487,7 @@ end CrystallineEtale
 /-!
 ## Root systems of a unit form a line on p-torsion-free p-complete A_max-algebras
 
-Here 𝔡(D) is the ideal `New.Variety.pdIdeal` of the x with n! ∣ x^n for all n, and a unit is taken
+Here 𝔡(D) is the ideal `Existence.Variety.pdIdeal` of the x with n! ∣ x^n for all n, and a unit is taken
 in D/𝔡(D).
 -/
 
@@ -495,7 +498,7 @@ open Nat AddMonoidAlgebra CategoryTheory Function Period SModEq WittVector NNRat
 variable {p : ℕ} [ThePrime p]
 /-- Let a ∈ ℚ≥0 have denominator greater than 1, so that a is not an integer. Then
 p · ([ε^a] − 1) divides μ = [ε] − 1 in A_max, where [ε^a] is the Teichmüller lift of ε^a
-(`New.Variety.epsPowNNRat`) mapped from A_inf to A_max by the algebra structure that
+(`Existence.Variety.epsPowNNRat`) mapped from A_inf to A_max by the algebra structure that
 `CrysPeriodAlgebra` fixes. -/
 lemma CrysPeriodAlgebra.p_mul_teichmuller_sub_one_dvd {p : ℕ} [ThePrime p] [h : CrysPeriodAlgebra]
     {a : ℚ≥0} (ha : 1 < a.den) :
@@ -673,7 +676,7 @@ private lemma koszulExact_lineEnvelope {p : ℕ} [ThePrime p] [h : CrysPeriodAlg
     exact h.p_mul_teichmuller_sub_one_dvd h_den
 
 /-- Let A be a p-torsion-free p-complete A_max-algebra (with the standing structure
-`CrysPeriodAlgebra`) and y a unit of A/𝔡(A), where 𝔡 is the ideal `New.Variety.pdIdeal` and
+`CrysPeriodAlgebra`) and y a unit of A/𝔡(A), where 𝔡 is the ideal `Existence.Variety.pdIdeal` and
 `pdReduction` sends D to D/𝔡(D), an O_C-algebra through `integersToPdQuotient`. On such algebras D,
 let Y(D) be the pairs of a map f : A → D and a character s : ℚ≥0 → D/𝔡(D) with s(1) = f(y), with the
 twist multiplying s by the image of a ↦ (ε^a)^♯. Then forgetting s induces a bijection, in every
@@ -840,10 +843,10 @@ lemma compatibleRootsAreLines_padicTest [h : CrysPeriodAlgebra] :
       PadicTest.isPerfectTorsionFree_tilt (fun X ↦ X.fst.isPerfectTorsionFree_tilt)
       ((coeffCompBijective_id_iff_restrict (.refl _)).mpr h_line)) :)
 
-/-- Crystalline comparison on a chart. Assume `New.Variety.CrysPeriodAlgebra`, let O_C be an
+/-- Crystalline comparison on a chart. Assume `Existence.Variety.CrysPeriodAlgebra`, let O_C be an
 R-algebra, and let t_1, …, t_d be units of the R-algebra B such that the map R[X_1, …, X_d] → B,
 X_i ↦ t_i (`polyEval t`), is étale. Then the functor of R-algebra maps from B to O_C-algebras
-satisfies `New.Variety.HasCrysComparison`: restriction from p-complete p-torsion-free A_max-algebras
+satisfies `Existence.Variety.HasCrysComparison`: restriction from p-complete p-torsion-free A_max-algebras
 to p-adic tests is bijective on cohomology. -/
 lemma hasCrysComparison_chart [h : CrysPeriodAlgebra] {R : Type} [CommRing R] [Algebra R OC] {d : ℕ}
     {B : CommAlg R} (t : Fin d → B) (ht : Etale (polyEval t)) (hu : ∀ i : Fin d, IsUnit (t i)) :
@@ -894,7 +897,7 @@ end CrystallineChart
 Here S is a ring with a map r : R → S/𝔡(S), O_C is an R-algebra, A_max an S-algebra, and V a
 subfunctor of a functor X on R-algebras.
 
-* `New.Variety.crysComparison`, `New.Variety.toCrysPoints`: the comparison from p-torsion-free
+* `Existence.Variety.crysComparison`, `Existence.Variety.toCrysPoints`: the comparison from p-torsion-free
   p-complete S-algebras to p-adic tests, and the map from V on p-adic tests to D ↦ V(D/𝔡).
 -/
 
@@ -908,9 +911,9 @@ variable {p : ℕ} [ThePrime p]
   {r : R →+* S ⧸ pdIdeal S} {X : CommAlg R ⥤ Type 1} (V : Subfunctor X)
 
 /-- Flat base change for the maps from an S/𝔡(S)-algebra to reductions modulo divided powers. Here
-𝔡 is the ideal `New.Variety.pdIdeal` of the x with n! ∣ x^n for all n, and G is a commutative
+𝔡 is the ideal `Existence.Variety.pdIdeal` of the x with n! ∣ x^n for all n, and G is a commutative
 S/𝔡(S)-algebra. The free abelian group on the functor B ↦ Hom(G, B/𝔡(B)), on p-torsion-free
-p-complete S-algebras B, has flat base change (`New.Variety.HasFlatBaseChange`): its cohomology
+p-complete S-algebras B, has flat base change (`Existence.Variety.HasFlatBaseChange`): its cohomology
 commutes with tensoring by flat modules. -/
 lemma HasFlatBaseChange.pdReduction_reprBy (G : CommAlg (S ⧸ pdIdeal S)) :
     HasFlatBaseChange (freeAb.obj (pdReduction (RingHom.id (S ⧸ pdIdeal S)) ⋙ reprBy G)) := by
@@ -1001,13 +1004,13 @@ lemma HasFlatBaseChange.pdReduction_reprBy (G : CommAlg (S ⧸ pdIdeal S)) :
   simp [← h_inj.eq_iff, _root_.funext_iff, MvPolynomial.algHom_ext_iff, k, h_lift_pointMap]
 
 /-- Flat base change for the points of V modulo divided powers. Suppose that V satisfies
-`New.Variety.IsCharting` (V covers X and is built from charts étale over tori). Then the free
+`Existence.Variety.IsCharting` (V covers X and is built from charts étale over tori). Then the free
 abelian group on D ↦ V(D/𝔡(D)), on p-torsion-free p-complete S-algebras D, has flat base change
-(`New.Variety.HasFlatBaseChange`). Here D/𝔡(D) is an R-algebra through r : R → S/𝔡(S). -/
+(`Existence.Variety.HasFlatBaseChange`). Here D/𝔡(D) is an R-algebra through r : R → S/𝔡(S). -/
 lemma hasFlatBaseChange_freeAb_pdReduction_of_isCharting (hV : IsCharting V) :
     HasFlatBaseChange (freeAb.obj (pdReduction r ⋙ V.toFunctor)) := by
   algebraize [r]
-  -- It holds on each chart by `New.Variety.HasFlatBaseChange.pdReduction_reprBy`.
+  -- It holds on each chart by `Existence.Variety.HasFlatBaseChange.pdReduction_reprBy`.
   obtain ⟨-, h_charts⟩ := hV
   exact h_charts _ (HasFlatBaseChange.isClosedClass.comap (restrictAlong _)) fun b _ ↦
     ((HasFlatBaseChange.isClosedClass.comap
@@ -1053,7 +1056,7 @@ abbrev crysComparison :
   Comparison.of (F := moduleCoeff (asModules (ι _))) (crysThickening ⋙ CrysTest.restrictScalars S :)
     (tensorWith.mk Bmax (1 : Bmax) (asModules (crysThickening ⋙ ι _)))
 
-/-- The natural map V(c) → V(D/𝔡(D)) on p-adic tests c induced by `New.Variety.testToPdReduction`
+/-- The natural map V(c) → V(D/𝔡(D)) on p-adic tests c induced by `Existence.Variety.testToPdReduction`
 followed by i, which passes from the R-structure through O_C to the one through r, D the completion
 of A_max ⊗ W(c^♭) viewed over S. -/
 def toCrysPoints :
@@ -1108,7 +1111,7 @@ attribute [-instance] addCommGroupH in
 /-- Completing the coefficients is bijective on cohomology, under a finiteness condition. Let S be a
 p-torsion-free p-complete discrete valuation ring with uniformiser p, over which A_max is a flat
 algebra. Let N be a functor to abelian groups on p-torsion-free p-complete S-algebras D that has
-flat base change (`New.Variety.HasFlatBaseChange`). Let L D be the p-adic completion of A_max ⊗_S D
+flat base change (`Existence.Variety.HasFlatBaseChange`). Let L D be the p-adic completion of A_max ⊗_S D
 (`crysBaseChange`). Suppose that B_max ⊗ H^m(N, L D) is a finite B_max-module in every degree m.
 Then the map H^n(N, A_max ⊗_S D) → H^n(N, L D) induced by the completion is bijective. -/
 private lemma bijective_pullₗ_toCrysBaseChange [IsDomain S] [IsDiscreteValuationRing S]
@@ -1190,7 +1193,7 @@ reduced along `r`. Let `V` be a subfunctor of the functor `X` on R-algebras with
 Suppose that for every degree, the cohomology of V on p-adic tests c (products of cells with a map
 from O_C) is a finite B_max-module, with coefficients B_max ⊗ D, where D is the completed
 A_max ⊗ W(c^♭). Then in each degree n it is spanned over B_max by the classes pulled back along
-`New.Variety.crysComparison` from H^n of D ↦ V(D/𝔡(D)). -/
+`Existence.Variety.crysComparison` from H^n of D ↦ V(D/𝔡(D)). -/
 lemma span_range_crysComparison_pull_eq_top (hi_iso : IsIso i) [IsDomain S]
     [IsDiscreteValuationRing S] (hS : IsCompleteTorsionFree S) (hV : IsCharting V)
     (hp : Irreducible (p : S))
@@ -1278,6 +1281,6 @@ lemma span_range_crysComparison_pull_eq_top (hi_iso : IsIso i) [IsDomain S]
 
 end CrystallineClasses
 
-end New.Variety
+end Existence.Variety
 
 end

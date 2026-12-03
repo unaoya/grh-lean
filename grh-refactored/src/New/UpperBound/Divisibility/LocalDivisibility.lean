@@ -46,10 +46,10 @@ row, the exponents below are built from the following numbers.
   divides the power specified by the Up operator.
 
 Notions from other files:
-* `New.GaugeLe d c φ`: for every `g`, the p-adic gauge of the value `φ g` at `g * d` is at most `c`.
-* `New.ColengthDvd M N z`: the index of `N` in `M` divides `z`, that is, each finite family in `M`
+* `AutomorphicForm.GaugeLe d c φ`: for every `g`, the p-adic gauge of the value `φ g` at `g * d` is at most `c`.
+* `MatrixAlgebra.ColengthDvd M N z`: the index of `N` in `M` divides `z`, that is, each finite family in `M`
   has combinations in `N` by a matrix whose determinant divides `z`.
-* `New.IsOntoUpToColength p M n y c`: the endomorphism `y` keeps `M`, and `y (M) + p ^ n • M` has
+* `MatrixAlgebra.IsOntoUpToColength p M n y c`: the endomorphism `y` keeps `M`, and `y (M) + p ^ n • M` has
   index dividing `p ^ l` in `M` for some natural number `l ≤ c`.
 * `New.Data.allowedLoss`: twice the loss at a small nonsplit prime, the glued weights and Fourier
   denominators at the level prime, and zero elsewhere.
@@ -74,6 +74,8 @@ Rallis, Langlands' functoriality and the Weil representation, 1982; V. Lafforgue
 valuations p-adiques des valeurs propres des opérateurs de Hecke, 2011; Z. Liu, Test Schwartz
 functions at p for theta lifts of Hida families, arXiv 2510.21644, 2025.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

@@ -11,6 +11,8 @@ public import New.LowerBound.ChainDeterminants.RallisHeckeOperator
 The Rallis inner-product formula controls the determinant and the norm of the successive lifts.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -70,7 +72,7 @@ good forms on `W_j = D.spaceW j`. Then its volume `normDet ^ 2 = det(u* u)` is `
 times a determinant, where `targetDim` is the dimension of the target forms. That determinant is the
 one of `rallisOnGood`, the series of Rallis' formula for the `j`-th lift for `ϑ`, acting as a
 spherical Hecke operator on the target forms, the good forms on `Y₀ = D.spaceY 0`. Here `c_Q` is the
-constant `New.DescentPair.twistFactor` of `D.descentPair ϑ j`, the pair of spaces and the data of
+constant `ThetaLift.DescentPair.twistFactor` of `D.descentPair ϑ j`, the pair of spaces and the data of
 that lift. -/
 lemma normDet_goodLift_sq_eq (j : D.LiftIndex) :
     let A := D.singleLiftGramConstant j

@@ -9,38 +9,38 @@ public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.TorusModel
 # The universal family: models along arcs, rigid fibres and points of linear data
 
 This file studies the universal abelian scheme 𝒜 → S of PEL data D and describes its complex points
-by linear algebra. Over an arc `O` (`New.ValuativeArc`, a valuation ring with fraction field `ℂ`), a
-description of the generic fibre as a complex torus (`New.ThetaObject.TorusModel`) is also a
+by linear algebra. Over an arc `O` (`Existence.ValuativeArc`, a valuation ring with fraction field `ℂ`), a
+description of the generic fibre as a complex torus (`Existence.ThetaObject.TorusModel`) is also a
 description of the object over `O`. The geometric fibres of such a modelled object are rigid
-(`New.ThetaObject.HasSpanningCoords`): on each of their pull-backs to a noetherian local ring `B`,
-global functions come from the base (`New.HasConstFunctions`), and the coordinates span the sections
+(`Existence.ThetaObject.HasSpanningCoords`): on each of their pull-backs to a noetherian local ring `B`,
+global functions come from the base (`Existence.HasConstFunctions`), and the coordinates span the sections
 of the line bundle `N` of the object over `B`. A linear datum a = (x, ℓ, P)
-(`New.Variety.ModuliPoint`) consists of an adelic frame x, a reflection ℓ of ℂⁿ (1 on a line, −1 on
+(`Existence.Variety.ModuliPoint`) consists of an adelic frame x, a reflection ℓ of ℂⁿ (1 on a line, −1 on
 a complement), and vectors P_i.
 
 ## Main definitions and results
 
-* `New.Variety.UniversalFamily`: the universal object, with the standing hypotheses.
-* `New.ThetaFamily.IsPointOf`, `New.Variety.UniversalFamily.datumPoint`: the point of a fibre power
+* `Existence.Variety.UniversalFamily`: the universal object, with the standing hypotheses.
+* `Existence.ThetaFamily.IsPointOf`, `Existence.Variety.UniversalFamily.datumPoint`: the point of a fibre power
   of 𝒜 given by a fibre modelled on a, its non-zero 𝔪-torsion points and the images of the P_i.
-* `New.ThetaFamily.IsPointOf.eq_iff`, `New.Variety.UniversalFamily.datumPoint_eq_iff`: two such
-  points are equal exactly when the data are isomorphic (`New.Variety.ModuliPoint.IsLevelIso`) at
-  level K(𝔑) ∩ K(𝔪), where K is the principal level `New.Variety.levelGU` and 𝔑 the level of D. Here
+* `Existence.ThetaFamily.IsPointOf.eq_iff`, `Existence.Variety.UniversalFamily.datumPoint_eq_iff`: two such
+  points are equal exactly when the data are isomorphic (`Existence.Variety.ModuliPoint.IsLevelIso`) at
+  level K(𝔑) ∩ K(𝔪), where K is the principal level `UnitaryGroups.Variety.levelGU` and 𝔑 the level of D. Here
   a ≅ b via z in GL_n(E) means: b.x⁻¹ z a.x lies in the level group, z conjugates a's reflection to
   b's, and z P_i − b.P_i lies in the lattice of b.x.
-* `New.Variety.UniversalFamily.GraphClosure`: the closure of the graph of finitely many translations
+* `Existence.Variety.UniversalFamily.GraphClosure`: the closure of the graph of finitely many translations
   a ↦ a·(g_j, 1).
-* `New.Variety.UniversalFamily.smooth_and_isDenseFamily_and_exists_comp_eq_act`: at level 1 the
+* `Existence.Variety.UniversalFamily.smooth_and_isDenseFamily_and_exists_comp_eq_act`: at level 1 the
   fibre power is smooth over R, and the points of linear data are dense in it.
 
 Notions from other files:
-* `New.ThetaObject`: an object of the family X over a scheme T: a morphism from T to the base of X;
+* `Existence.ThetaObject`: an object of the family X over a scheme T: a morphism from T to the base of X;
   `x.IsPullbackAlong f y` means x = f ≫ y, the pull-back of y along f.
-* `New.Variety.ModuliPoint.act`: a·(g, α) = (x g, ℓ, α_i P_i) for a = (x, ℓ, P), an adelic
+* `Existence.Variety.ModuliPoint.act`: a·(g, α) = (x g, ℓ, α_i P_i) for a = (x, ℓ, P), an adelic
   similitude g and integers α_i of E.
-* `New.ThetaObject.TorusModel.π`: for a model m, the map from (E ⊗ ℝ)ⁿ to the sections of the
-  object; `m.fullStructure.torsionPoint` labels the torsion sections by `New.AdelicTorsion`.
-* `New.Variety.NonzeroTorsion`: for a non-zero element 𝔪 of O_E, the set of non-zero elements of
+* `Existence.ThetaObject.TorusModel.π`: for a model m, the map from (E ⊗ ℝ)ⁿ to the sections of the
+  object; `m.fullStructure.torsionPoint` labels the torsion sections by `NumberFields.AdelicTorsion`.
+* `Existence.Variety.NonzeroTorsion`: for a non-zero element 𝔪 of O_E, the set of non-zero elements of
   (𝔸_f / Ô)ⁿ ≅ (E / O_E)ⁿ killed by 𝔪.
 
 ## Relation to the literature
@@ -58,6 +58,8 @@ base); M. Bolognesi, A. Massarenti, Comment. Math. Helv. 91 (2016), Lemma 4.1 (o
 See also `Lib.Shimura.ArcExtension` and `GaloisRepresentations.Existence.Shimura.IntegralModel.TowerExistence`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -66,7 +68,7 @@ noncomputable section
 
 section ModelAlongArc
 
-open CategoryTheory AlgebraicGeometry New.ValuativeArc
+open CategoryTheory AlgebraicGeometry Existence.ValuativeArc
 open scoped CategoryTheory.MonoidalCategory
 
 /-- Let `O` be a valuation ring with fraction field `ℂ`, `y` an object over `O` and `x` its
@@ -74,7 +76,7 @@ pull-back `h_pull` to the generic point. A model `m` of `x` on the period map `Y
 `Y.realEquiv` of `(E ⊗ ℝ)ⁿ` with `V` and a Hermitian form `Y.automorphyForm`) gives a model `m'` of
 `y` on `Y` whose sections `m'.π w` restrict to `m.π w` followed by the map of `h_pull`. A case of
 the extension of homomorphisms and line bundles of abelian schemes from the generic fibre. -/
-lemma New.ThetaObject.TorusModel.exists_torusModel_of_isPullbackAlong {E V : Type} [Field E]
+lemma Existence.ThetaObject.TorusModel.exists_torusModel_of_isPullbackAlong {E V : Type} [Field E]
     [CMBase E]
     [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ}
     {Z : Scheme} {τ : Z ⟶ Spec (CommRingCat.of (NumberField.RingOfIntegers E))} {O : Type}
@@ -157,13 +159,13 @@ end ModelAlongArc
 /-!
 ## Rigidity of the geometric fibres of a modelled object
 
-The idea: Serre's theorem `New.Variety.eventually_span_coordSection` gives the sections of
+The idea: Serre's theorem `Existence.Variety.eventually_span_coordSection` gives the sections of
 `[c]^* N ≅ N ^ (c ^ 2)` for large `c`, and the trace over the `c`-torsion brings them down to `N`.
 -/
 
 section RigidFibres
 
-open CategoryTheory AlgebraicGeometry Submodule New Variety LineBundle Set Nat IsLocalRing Spec
+open CategoryTheory AlgebraicGeometry Submodule Variety LineBundle Set Nat IsLocalRing Spec
 open scoped CategoryTheory.MonoidalCategory
 
 variable {E O W : Type} [Field E] [CMBase E] [CommRing O] [ValuativeArc O] [FinComplexSpace W]
@@ -189,7 +191,7 @@ lattice `L`, theta coordinates `a.θ z i` indexed by `i : D.dualTorsion`), `c �
 `L`-periodic is a theta function along `v`: `ω_i (v z) = f z / θ_i z` where `θ_i z ≠ 0`, for a theta
 function `f` for the Hermitian form `Y.automorphyForm` of the period map and the multiplier
 `a.χ`. -/
-lemma New.ThetaObject.TorusModel.exists_mem_thetaSpace_of_periodic (a : y.TorusModel Y) {c : ℕ}
+lemma Existence.ThetaObject.TorusModel.exists_mem_thetaSpace_of_periodic (a : y.TorusModel Y) {c : ℕ}
     (hc0 : c ≠ 0) (v : W → (𝟙_ (Over (Spec (CommRingCat.of O))) ⟶ y.groupScheme))
     (hv_eq : ∀ z : W, v z = a.uniformisation.expMap ((c : ℂ)⁻¹ • z))
     (ω : (y.lineBundle.pull (c • 𝟙 y.groupScheme).left).H0 O)
@@ -215,11 +217,11 @@ lemma New.ThetaObject.TorusModel.exists_mem_thetaSpace_of_periodic (a : y.TorusM
   simpa using hθv.exists_theta_of_isSection (hθv.pow 0) hω_sec hv_hol
     fun l hl z q ↦ h_per l hl z q.fst
 
-/-- In the setting of `New.ThetaObject.TorusModel.exists_mem_thetaSpace_of_periodic`, let `ω` be
+/-- In the setting of `Existence.ThetaObject.TorusModel.exists_mem_thetaSpace_of_periodic`, let `ω` be
 given by `f` along `v`, that is, `ω_i (v z) = f z / θ_i z` where `θ_i z ≠ 0`. If a section `w` of
 `N` is given by `β • f` along `expMap`, for some `β` in `O`, then its pull-back along multiplication
 by `c` is `β • ω`: the two agree at the points `v z`, which are dense. -/
-lemma New.ThetaObject.TorusModel.pullSections_eq_smul_of_theta (a : y.TorusModel Y) {c : ℕ}
+lemma Existence.ThetaObject.TorusModel.pullSections_eq_smul_of_theta (a : y.TorusModel Y) {c : ℕ}
     (hc0 : c ≠ 0) (v : W → (𝟙_ (Over (Spec (CommRingCat.of O))) ⟶ y.groupScheme))
     (hv_eq : ∀ z : W, v z = a.uniformisation.expMap ((c : ℂ)⁻¹ • z))
     (ω : (y.lineBundle.pull (c • 𝟙 y.groupScheme).left).H0 O)
@@ -258,7 +260,7 @@ over `O` on a complex torus (uniformisation `expMap` with lattice `L`, line bund
 multiplication `[c]`. A section `ω` of `[c]^* N` whose components `ω_i`, `i : D.dualTorsion`,
 evaluated at the generic ℂ-points `v z` are `L`-periodic in `z` lies in the image under `Λ` of the
 `O`-span of the coordinate sections of `N`. -/
-lemma New.ThetaObject.TorusModel.mem_map_span_of_periodic {E O W : Type} [Field E] [CMBase E]
+lemma Existence.ThetaObject.TorusModel.mem_map_span_of_periodic {E O W : Type} [Field E] [CMBase E]
     [CommRing O] [ValuativeArc O] [FinComplexSpace W] {D : PEL E} {Z : Scheme}
     {τ : Z ⟶ Spec (CommRingCat.of (NumberField.RingOfIntegers E))} {X : ThetaFamily D Z τ}
     {y : ThetaObject X (Spec (CommRingCat.of O))} {g : GL D.Index (𝔸f E)}
@@ -339,7 +341,7 @@ lemma New.ThetaObject.TorusModel.mem_map_span_of_periodic {E O W : Type} [Field 
 `z` with `c • z = 0`, and `M = [c]^* N` (`N = y.lineBundle`), which `h_transl` identifies with its
 pull-backs along the translations by these sections. The trace of a section of `M`, the sum of these
 pull-backs, is the pull-back along `[c]` of an `O`-linear combination of the coordinates of `N`. -/
-lemma New.ThetaObject.TorusModel.sum_pullSections_translation_mem_map_span
+lemma Existence.ThetaObject.TorusModel.sum_pullSections_translation_mem_map_span
     (a : y.TorusModel Y) {c : ℕ} (hc0 : c ≠ 0) {n : ℕ}
     (F : Fin n ≃ {z : 𝟙_ (Over (Spec (CommRingCat.of O))) ⟶ y.groupScheme // c • z = 0})
     (h_transl : ∀ i : Fin n, y.lineBundle.pull (c • 𝟙 y.groupScheme).left =
@@ -412,7 +414,7 @@ pull-back of `y` along `b`, with global functions on `x.groupScheme` constant on
 be a unit in `B`, and suppose that the coordinates of the pull-back to `x` of `N ^ (c ^ 2)` span its
 sections, where `N` is the line bundle of `y`. Then the coordinates of `x` span its sections over
 `B`. -/
-lemma New.ThetaObject.TorusModel.span_coordSection_eq_top_of_isPullbackAlong
+lemma Existence.ThetaObject.TorusModel.span_coordSection_eq_top_of_isPullbackAlong
     (a : y.TorusModel Y) [IsLocalRing B] (hx : x.IsPullbackAlong (Spec.map b) y)
     (h_cst : HasConstFunctions x.groupScheme.hom) {c : ℕ} (hc0 : c ≠ 0) (hc_unit : IsUnit (c : B))
     (h_span : span B (range (coordSection (X := x.groupScheme)
@@ -486,7 +488,7 @@ with the `𝓞 E`-action, level points and theta coordinates). The pull-back `x�
 `χ : O →+* k`, `k` algebraically closed, satisfies `HasSpanningCoords`: on its pull-backs to
 noetherian local rings, global functions are constant on fibres and the coordinates span the
 sections. A case of the spanning of the sections of an ample bundle by theta functions. -/
-lemma New.ThetaObject.TorusModel.hasSpanningCoords_of_specMap_comp_eq {E O W : Type} [Field E]
+lemma Existence.ThetaObject.TorusModel.hasSpanningCoords_of_specMap_comp_eq {E O W : Type} [Field E]
     [CMBase E] [CommRing O] [ValuativeArc O] [FinComplexSpace W] {D : PEL E} {Z : Scheme}
     {τ : Z ⟶ Spec (CommRingCat.of (NumberField.RingOfIntegers E))} {X : ThetaFamily D Z τ}
     {y : ThetaObject X (Spec ⟨O⟩)} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ}
@@ -534,7 +536,7 @@ end RigidFibres
 
 /-! ## The universal family, its fibre powers and points of linear data -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry Limits MonoidalCategory CartesianMonoidalCategory NumberField
   Variety ThetaFamily Submodule Matrix ThetaObject Obj Over Fintype nonZeroDivisors TorusModel
@@ -544,6 +546,7 @@ attribute [local instance low] Fintype.ofFinite
 
 variable {E : Type} [Field E] [CMBase E]
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- A universal object for the PEL data D: a theta family 𝒜 → S with S projective and smooth of
 relative dimension n - 1 over R, where n = `card D.Index`, and a dense set of complex points of S
 whose fibres are uniformised by tori. The points are indexed by pairs a = (f, b) of an analytic
@@ -631,8 +634,9 @@ lemma ThetaObject.pointOf_hom : y.pointOf Q ≫ hom (fibrePower κ) = y := by si
 lemma ThetaObject.pointOf_proj (i : κ) : y.pointOf Q ≫ proj i = (Q i).left ≫ y.toFamily.left :=
   congrArg Hom.left (Pi.lift_comp_π _ i)
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- For every point a at infinite level there is a complex point t over R of the fibre power of the
-family that is the point of a with its 𝔪-torsion (`New.ThetaFamily.IsPointOf`). -/
+family that is the point of a with its 𝔪-torsion (`Existence.ThetaFamily.IsPointOf`). -/
 lemma Variety.UniversalFamily.exists_isPointOf (U : UniversalFamily D R) (𝔪 : (𝓞 E)⁰)
     (a : ModuliPoint E D.Index ν) :
     ∃ t :
@@ -645,8 +649,9 @@ lemma Variety.UniversalFamily.exists_isPointOf (U : UniversalFamily D R) (𝔪 :
   rw [← hf.ballPoint_zero]
   exact ⟨homMk _, U.model (f, 0), rfl⟩
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- For a point a = (x, ℓ, P) at infinite level, a chosen complex point over R of the fibre power of
-the family that is the point of a with its 𝔪-torsion (`New.ThetaFamily.IsPointOf`): an object
+the family that is the point of a with its 𝔪-torsion (`Existence.ThetaFamily.IsPointOf`): an object
 modelled on (x, ℓ), with its non-zero 𝔪-torsion points and the images of the vectors P i. -/
 def Variety.UniversalFamily.datumPoint (𝔪 : (𝓞 E)⁰) (a : ModuliPoint E D.Index ν) :
     specOver R ℂ ⟶ (Over.map U.base.hom) (U.family.fibrePower (NonzeroTorsion 𝔪 D.Index ⊕ Fin ν)) :=
@@ -672,7 +677,7 @@ variable {t : Spec ⟨O⟩ ⟶ (X.fibrePower (NonzeroTorsion 𝔪 D.Index ⊕ Fi
   {u : Spec (CommRingCat.of ℂ) ⟶ (U.family.fibrePower (NonzeroTorsion 𝔪 D.Index ⊕ Fin ν)).left}
 
 /-- Let t be an O-point of the fibre power of `X.total` over the arc O. If its generic point
-`genericPt ≫ t` is the point of a with its 𝔪-torsion (`New.ThetaFamily.IsPointOf`), then so is t. -/
+`genericPt ≫ t` is the point of a with its 𝔪-torsion (`Existence.ThetaFamily.IsPointOf`), then so is t. -/
 lemma ThetaFamily.IsPointOf.of_generic (h_generic : IsPointOf 𝔪 a (genericPt ≫ t)) :
     IsPointOf 𝔪 a t := by
   -- The object `x` behind the generic point is the generic fibre of the object `t ≫ hom _` over
@@ -748,7 +753,7 @@ lemma eq_of_polarisationForm_eq {β β' : Matrix D.Index D.Index E}
   simpa [hξ, mul_assoc, mul_comm c, sub_eq_zero] using
     h_form (toRealVectors (Pi.single j c)) (toRealVectors (Pi.single i (star D.ξ⁻¹)))
 
-/-- One direction of `New.ThetaFamily.IsPointOf.eq_iff`: if z in GL_n(E) is an isomorphism of level
+/-- One direction of `Existence.ThetaFamily.IsPointOf.eq_iff`: if z in GL_n(E) is an isomorphism of level
 K(𝔑) ∩ K(𝔪) from a to b (`b.frame⁻¹ * toFinGL z * a.frame` in both level groups, `ratConj z` taking
 a's reflection to b's, `m'.π` equal on z·(a.markedPoint i) and b.markedPoint i) for the torus models
 m of x and m' of x', then x = x' and the two models give the same points of the family at the
@@ -797,7 +802,7 @@ lemma ThetaObject.TorusModel.eq_and_comp_toFamily_eq_of_mem_levelGU
     fun i ↦ by rw [← hp, ← comp_left_assoc, hπ, hP]⟩
 
 /-- Let s and u be complex points of the fibre power of `X.total` that are the points of a and of b
-with their 𝔪-torsion (`New.ThetaFamily.IsPointOf`). Then s = u exactly when some z in GL_n(E) is an
+with their 𝔪-torsion (`Existence.ThetaFamily.IsPointOf`). Then s = u exactly when some z in GL_n(E) is an
 isomorphism from a to b at level K(𝔑) ∩ K(𝔪), where 𝔑 is the level of D. -/
 lemma ThetaFamily.IsPointOf.eq_iff
     {u : Spec (CommRingCat.of ℂ) ⟶ (X.fibrePower (NonzeroTorsion 𝔪 D.Index ⊕ Fin ν)).left}
@@ -886,6 +891,7 @@ lemma ThetaFamily.IsPointOf.eq_iff
     exact ⟨hx, fun s hs _ ↦ h_tors s hs, h_marked⟩
 
 namespace Variety.UniversalFamily
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 /-! ### Closures of graphs, smoothness and density -/
 
@@ -902,7 +908,7 @@ lemma isPointOf_datumPoint : U.family.IsPointOf 𝔪 a (datumPoint 𝔪 a).left 
   (U.exists_isPointOf 𝔪 a).choose_spec
 
 /-- The point of a with its 𝔪-torsion is unique: every such point u is
-`New.Variety.UniversalFamily.datumPoint 𝔪 a`, as the identity is an isomorphism from a to itself
+`Existence.Variety.UniversalFamily.datumPoint 𝔪 a`, as the identity is an isomorphism from a to itself
 at every level. -/
 lemma IsPointOf.eq_datumPoint (h_pt : U.family.IsPointOf 𝔪 a u) : u = (datumPoint 𝔪 a).left := by
   have h_iso : a.IsLevelIso (levelGU D.Index D.level ⊓ levelGU D.Index 𝔪) 1 a := by
@@ -951,7 +957,7 @@ lemma GraphClosure.exists_level_point_eq (C : U.GraphClosure γ ν) :
   exact datumPoint_eq_iff.mpr ⟨z, h_iso_γ⟩
 
 /-- For κ with m elements, the κ-fold fibre power of the abelian scheme 𝒜 over the base S is smooth
-over S of relative dimension m times the dimension of 𝒜 (`New.Variety.abelianDim`). -/
+over S of relative dimension m times the dimension of 𝒜 (`UnitaryGroups.Variety.abelianDim`). -/
 lemma smooth_fibrePower {m : ℕ} (e : κ ≃ Fin m) :
     SmoothOfRelativeDimension (m * abelianDim E D.Index) (U.family.fibrePower κ).hom := by
   -- Build one `m`-fold product by induction, one binary product at a time.
@@ -1055,6 +1061,6 @@ lemma smooth_and_isDenseFamily_and_exists_comp_eq_act (ν : ℕ) :
 end Variety.UniversalFamily
 
 
-end New
+end Existence
 
 end

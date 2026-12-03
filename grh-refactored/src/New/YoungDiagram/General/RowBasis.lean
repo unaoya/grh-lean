@@ -14,6 +14,8 @@ of rank `k`, and one middle vector. The row space at stage `j` adds `j` blocks o
 Source: undetermined.
 -/
 
+open DiscreteSeries MatrixAlgebra
+
 @[expose] public section
 
 namespace New

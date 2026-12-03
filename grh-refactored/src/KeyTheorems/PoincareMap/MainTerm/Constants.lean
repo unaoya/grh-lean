@@ -14,9 +14,11 @@ The sieve constants and the constants from the Siegel estimate give the main-ter
 Source: new. Constants of the main-term bound of the Poincaré map estimate, set up for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section MainTermEstimate
 
@@ -24,7 +26,7 @@ open MeasureTheory Real Finset Matrix Filter Fintype RingHom Complex
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 

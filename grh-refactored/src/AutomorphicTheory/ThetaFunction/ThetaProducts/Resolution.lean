@@ -23,18 +23,18 @@ The following imported notions occur in the statements.
 
 ## Main definitions and results
 
-* `New.dagger`: the coefficients of the linear form `y† z` of a vector `y` in `Eⁿ`;
-  `New.daggerForms`: the same for a family of vectors, read in `ℂ_p`.
-* `New.IsResolution`: families of vectors `u j`, taken `m j` times, with
+* `ThetaFunction.dagger`: the coefficients of the linear form `y† z` of a vector `y` in `Eⁿ`;
+  `ThetaFunction.daggerForms`: the same for a family of vectors, read in `ℂ_p`.
+* `ThetaFunction.IsResolution`: families of vectors `u j`, taken `m j` times, with
   `z = ∑ m j (u j† z) u j` (Parseval frames).
-* `New.IsIntegralAbove`: elements of `E` that are integral at all places above `p`; they are
+* `ThetaFunction.IsIntegralAbove`: elements of `E` that are integral at all places above `p`; they are
   quotients of elements of `𝓞 E` by natural numbers prime to `p`
-  (`New.IsIntegralAbove.coprimeDenominator_spec`).
-* `New.CMLattice.thetaProd`: the product of copies of `θ` along linear forms.
-* `New.CMLattice.rescale_thetaProd`, `New.CMLattice.rescale_mem_multiSeriesRing`: scaling the
+  (`ThetaFunction.IsIntegralAbove.coprimeDenominator_spec`).
+* `ThetaFunction.CMLattice.thetaProd`: the product of copies of `θ` along linear forms.
+* `ThetaFunction.CMLattice.rescale_thetaProd`, `ThetaFunction.CMLattice.rescale_mem_multiSeriesRing`: scaling the
   variables scales the linear forms in a product of copies of `θ` and in an integral series in
   copies of the parameter.
-* `New.CMLattice.pderiv_mem_multiSeriesRing`: for integral linear forms, partial derivatives
+* `ThetaFunction.CMLattice.pderiv_mem_multiSeriesRing`: for integral linear forms, partial derivatives
   preserve the ring of such series.
 
 ## Relation to the literature
@@ -44,13 +44,15 @@ A resolution of the identity is a Parseval frame.
 
 /-! ## Resolutions of the identity, integrality above a prime, and products of theta series -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section Resolution
 
 open NumberField ComplexConjugate IsDedekindDomain
 
-namespace New
+namespace ThetaFunction
 variable {E n J : Type} [DecidableEq n] [Field E] [CMType E] [Fintype J]
 
 /-- The vectors `u j` of `Eⁿ`, taken `m j` times, are a resolution of the identity:
@@ -175,7 +177,7 @@ noncomputable def CMLattice.thetaProd [PadicPlace p] {d : ℕ} (C : CMLattice d)
     [Fintype X] (μ : J → X → ℂ_[p]) (m : J → ℕ) : MvPowerSeries X ℂ_[p] :=
   ∏ j : J, (taylorVia ιₚ C.θ).subst (linearSeries (μ j)) ^ m j
 
-end New
+end ThetaFunction
 
 end Resolution
 
@@ -185,7 +187,7 @@ section ThetaRing
 
 open MvPowerSeries
 
-namespace New
+namespace ThetaFunction
 
 section LinearForms
 variable {R X : Type} [CommRing R]
@@ -264,6 +266,6 @@ lemma pderiv_mem_multiSeriesRing [PrimeSevenModEight d]
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end ThetaRing

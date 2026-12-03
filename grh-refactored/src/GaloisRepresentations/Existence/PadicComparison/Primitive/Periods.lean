@@ -9,32 +9,32 @@ public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCo
 The primitive comparison, passed from coefficients modulo `p` to period coefficients. For a `p`-adic
 test `c` with ring `R`, let `L` be the ring of locally constant `𝔽_p`-valued functions on
 `Spec R[1/p]` (for a test ring `A`, the same ring on `Spec A`; a `p`-adic test gives `A = R[1/p]`).
-`New.Variety.primitiveMap` is the natural map of `O♭`-algebras from `O♭ ⊗ L` to the tilt `R♭`; on
+`Existence.Variety.primitiveMap` is the natural map of `O♭`-algebras from `O♭ ⊗ L` to the tilt `R♭`; on
 `1 ⊗ L` it restricts to `locConstToTilt : L → R♭`, `ℓ ↦ primitiveMap (1 ⊗ ℓ)`. Let `S` be an
 `A_inf`-algebra and `K` an `S`-algebra, and let `Ψ` be isomorphic (by `θ`) to the period
 coefficients `c ↦ K ⊗ (S ⊗ W(R♭))^`, where `^` is `p`-adic completion.
 
-* `New.Variety.primitivePeriodMap`: the natural map `K ⊗ W(L) → Ψ` induced by
-  `New.Variety.primitiveMap`.
-* `New.Variety.primitivePeriodMap_isBijective`: this map is bijective on cohomology under several
+* `Existence.Variety.primitivePeriodMap`: the natural map `K ⊗ W(L) → Ψ` induced by
+  `Existence.Variety.primitiveMap`.
+* `Existence.Variety.primitivePeriodMap_isBijective`: this map is bijective on cohomology under several
   conditions. `S` and `K` form a period ring pair, and `K` is flat over `S`. `N` and `N'` have flat
   base change. The cohomology of `N` with coefficients `ℤ_p` is finite over `ℤ_[p]`. The map that
-  `New.Variety.primitiveMap` induces on the coefficients `b ↦ b ⊗ (O♭ ⊗ S) ⊗ 𝔪` is bijective on
+  `Existence.Variety.primitiveMap` induces on the coefficients `b ↦ b ⊗ (O♭ ⊗ S) ⊗ 𝔪` is bijective on
   cohomology.
-* `New.Variety.exists_primitive_period_comparison`: the same, in existential form.
+* `Existence.Variety.exists_primitive_period_comparison`: the same, in existential form.
 
 Notions from other files:
-* `New.Variety.CoeffCompBijective β α F`: the comparison of cohomology groups along `β` and `α` is
+* `Existence.Variety.CoeffCompBijective β α F`: the comparison of cohomology groups along `β` and `α` is
   bijective in every degree for the coefficients `F`.
-* `New.Variety.HasFlatBaseChange N`: the cohomology of `N` commutes with flat extension of the
+* `Existence.Variety.HasFlatBaseChange N`: the cohomology of `N` commutes with flat extension of the
   coefficients.
-* `New.Variety.IsPeriodRingPair`: `S` is `p`-torsion-free and `p`-complete, `p` divides the image of
+* `Existence.Variety.IsPeriodRingPair`: `S` is `p`-torsion-free and `p`-complete, `p` divides the image of
   `ξ` in `S`, and `τ` is a unit in `K`.
-* `New.Variety.almostCoeff`: for an `O♭`-module `N`, the functor `b ↦ b ⊗ N ⊗ 𝔪` on `O♭`-algebras,
+* `Existence.Variety.almostCoeff`: for an `O♭`-module `N`, the functor `b ↦ b ⊗ N ⊗ 𝔪` on `O♭`-algebras,
   `𝔪` the maximal ideal of `O♭`.
-* `New.Variety.oFlatLocConst`: the functor from test rings to `O♭`-algebras sending `A` to
+* `Existence.Variety.oFlatLocConst`: the functor from test rings to `O♭`-algebras sending `A` to
   `O♭ ⊗_{𝔽_p} LC(A)`, `LC(A)` the locally constant functions `Spec A → 𝔽_p`.
-* `New.Variety.ellAdicCoeff`: the coefficient `ℤ_ℓ` (here `ℓ = p`): a test ring `A` goes to the Witt
+* `Existence.Variety.ellAdicCoeff`: the coefficient `ℤ_ℓ` (here `ℓ = p`): a test ring `A` goes to the Witt
   vectors of the ring of locally constant functions `Spec A → 𝔽_ℓ`.
 
 ## Relation to the literature
@@ -42,9 +42,15 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
+namespace NumberFields.Variety.IsReductionMod
+end NumberFields.Variety.IsReductionMod
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory TensorProduct Functor Period PadicTest AlgebraTensorModule WittVector PadicInt
   ZMod Comparison
@@ -60,9 +66,10 @@ noncomputable local instance : Algebra ℤ_[p] b := .compHom _ (constantCoeff.co
 
 local instance : IsScalarTower ℤ_[p] (ZMod p) b := .of_compHom ..
 
+open NumberFields.Variety.IsReductionMod in
 /-- Let `q` and `π` be additive maps on `X` with kernel the multiples of `m`, and `q` onto. If
 `π ∘ j` is a reduction modulo `m` (onto, with kernel the multiples of `m`), then so is `q ∘ j`. -/
-lemma IsReductionMod.comp_of_exact_of_comp {W X Y Z : Type*} [SMul ℕ W] [AddCommGroup X]
+lemma _root_.NumberFields.Variety.IsReductionMod.comp_of_exact_of_comp {W X Y Z : Type*} [SMul ℕ W] [AddCommGroup X]
     [AddCommGroup Y] [AddCommGroup Z] {m : ℕ} {q : X →+ Y} {π : X →+ Z} {j : W → X}
     (hq : IsReductionMod m q) (hπ : Function.Exact (fun x : X ↦ m • x) π)
     (hj : IsReductionMod m (π ∘ j)) :
@@ -170,11 +177,12 @@ lemma isPerfectTorsionFree_oFlatLocConst (A : TestRing) :
   -- `O♭ ⊗ LC(A)` is torsion-free over the domain `O♭`, and `pFlat ≠ 0`.
   exact .of_ne_zero (M := _ ⊗ _) pFlat_ne_zero
 
+open NumberFields.Variety.IsReductionMod in
 /-- Let `S` be an `A_inf`-algebra, `A` a test ring and `L` the ring of locally constant functions
 `Spec A → 𝔽_p`. The map `S ⊗ W(L) → S ⊗ W(O♭ ⊗ L)` (`wittLocConstBaseChange`) is bijective
 modulo `p`: followed by a reduction `q` modulo `p` of the target (`IsReductionMod p q`: `q` onto,
 with kernel the multiples of `p`), it is a reduction modulo `p` of the source. -/
-lemma IsReductionMod.comp_wittLocConstBaseChange {p : ℕ} [ThePrime p] {S : Type} [CommRing S]
+lemma _root_.NumberFields.Variety.IsReductionMod.comp_wittLocConstBaseChange {p : ℕ} [ThePrime p] {S : Type} [CommRing S]
     [Algebra Ainf S] [Algebra ℤ_[p] S] [IsScalarTower ℤ_[p] Ainf S] (A : TestRing)
     {Y : Type} [AddCommGroup Y]
     {q : (oFlatLocConst ⋙ wittFunctor ⋙ algBaseChange S).obj A →+ Y} (hq : IsReductionMod p q) :
@@ -322,4 +330,4 @@ lemma exists_primitive_period_comparison {p : ℕ} [ThePrime p] {S : Type} [Comm
         (ofModuleHom genericTest γ).IsBijective α :=
   ⟨primitivePeriodMap K θ, primitivePeriodMap_app_tmul K θ, primitivePeriodMap_isBijective K θ hS⟩
 
-end New.Variety
+end Existence.Variety

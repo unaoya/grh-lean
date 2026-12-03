@@ -8,7 +8,7 @@ public import Mathlib.Data.Int.Basic
 
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 variable {k : ℕ}
 
@@ -18,4 +18,4 @@ other entries are `0` (for `a ≠ a'`). For `a' = a + 1` it is minus the simple 
 def rootVector (a a' b : Fin k) : ℤ :=
   (if b = a' then 1 else 0) - if b = a then 1 else 0
 
-end New
+end MatrixAlgebra

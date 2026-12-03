@@ -6,11 +6,13 @@ public import AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm
 
 /-! # Bounds on Schur jet entries from bounds on products of minors -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPolynomial Matrix Fintype
 
-namespace New
+namespace ThetaFunction
 
 section SchurEntries
 variable {p : ℕ} [Fact p.Prime] {Φ n n' R : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n]
@@ -105,4 +107,4 @@ lemma mul_norm_schurJet_le_of_minorProd_bound
 
 end SchurEntries
 
-end New
+end ThetaFunction

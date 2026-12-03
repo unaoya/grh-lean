@@ -10,7 +10,7 @@ public import KeyTheorems.PoincareMap.LocalDensities.RealPlace.HeisenbergHaar
 /-!
 # Floor measures at the complex place: Haar measure, place datum and gauge
 
-The group `New.Shape.G₁` is the unitary group of the complex form with basis `e_a`, `x_i` (`i : κ`),
+The group `MatrixAlgebra.Shape.G₁` is the unitary group of the complex form with basis `e_a`, `x_i` (`i : κ`),
 `z`, `e*_a`. Here the `e_a, e*_a` are `ϱ` hyperbolic pairs, the `x_i` are orthonormal and
 `h(z, z) = -1`. The filling argument at a place needs a place datum (`PoincareMap.Floors.PlaceData`) and a
 gauge (`PoincareMap.Floors.Gauge`). A place datum consists of measures on the floors of a tower of
@@ -25,7 +25,7 @@ and the docstrings call it a real place.
 * `PoincareMap.Floors.RealPlaceSizes.haarRatio`,
   `PoincareMap.Floors.RealPlaceSizes.haarRatio_ne_zero_and_groupMeasure_eq_smul`: the product measure
   `PoincareMap.Floors.PlaceData.groupMeasure` over all floors is a finite positive multiple of the Haar
-  measure, and the multiple is bounded by a ratio of volumes `New.volU` of compact unitary groups.
+  measure, and the multiple is bounded by a ratio of volumes `DiscreteSeries.volU` of compact unitary groups.
   The bound (`PoincareMap.Floors.RealPlaceSizes.inv_groupMeasure_le`) compares two descriptions of the fibre
   measure of the Gram map on tuples `(y_0, y*_0, …, y_(ϱ-1), y*_(ϱ-1), y_ϱ)`: by Haar measure, and
   by choosing the vectors in turn.
@@ -42,7 +42,7 @@ Notions from other files:
   under `c ↦ (cellChart 𝔰 l c)⁻¹`; the chart is a Weyl element below the top floor ϱ.
 * `PoincareMap.Floors.PlaceData.floorMeasure`: the measure θ_l of floor l of place data; `groupMeasure` is
   𝖬 = (η_{ϱ+1} ∗ θ_{ϱ+1}) ∗ ⋯ ∗ (η₀ ∗ θ₀), with η_l = `Place.heisenbergMeasure l`.
-* `New.LeGramFibre J E m`: the law of `g E` under `m` is at most the fibre measure of the Gram map
+* `DiscreteSeries.LeGramFibre J E m`: the law of `g E` under `m` is at most the fibre measure of the Gram map
   on the tuples with the Gram matrix of `E`.
 
 ## Relation to the literature
@@ -53,16 +53,18 @@ this proof.
 See `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 /-!
 ## The place datum and the gauge at the complex place
 
-`∗ₘ` is convolution of measures. In comments 𝖴 is the unipotent group `New.Shape.Form.besselU` and H
+`∗ₘ` is convolution of measures. In comments 𝖴 is the unipotent group `MatrixAlgebra.Shape.Form.besselU` and H
 the image of `U(κ)` in `G₁`.
 -/
 
@@ -70,7 +72,7 @@ section RealPlaceGauge
 
 namespace PoincareMap
 namespace Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory Measure Matrix Real Metric Fintype ENNReal RealPlace Sum Norms.L2Operator
   FloorGroups WithLp

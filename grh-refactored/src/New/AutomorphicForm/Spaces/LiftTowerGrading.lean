@@ -10,6 +10,8 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.StandardLines
 The space `Y_k` has definite part `X_k` and a string indexed by the remaining basis vectors.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -22,7 +24,7 @@ variable {P : Parameters} {D : Data P}
 /-- The grading of `Y_k` as `X_k` plus a string of length `2 ϱ + 1 - k`, indexed by
 `D.indexEquivY k`. As `D.m = 2 ϱ + 2`, the hypothesis says `k < D.m` and the length is
 `D.m - 1 - k`. The constant of the generic character, `-(j * (D.M * P.deltaE D.towerExp))⁻¹` with
-`j` the purely imaginary element of `New.WeilData`, does not depend on `k`. -/
+`j` the purely imaginary element of `Weil.WeilData`, does not depend on `k`. -/
 def gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1 := by omega) :
     Grading (D.spaceY k) D.N (D.X k) (2 * D.ϱ + 1 - k) where
   indexEquiv := D.indexEquivY k (by grind)
@@ -93,7 +95,7 @@ lemma v_gradingY_genericConst_eq_ideleA_mul_star {k : ℕ} {hk : k ≤ 2 * D.ϱ 
 `s = 2 ϱ + 1 - k` vectors. Let `a = D.ideleA`, let `π = D.piNIdele` be the principal idele of the
 integer `D.piN` of `E` with `π π̄ = D.N`, and let `u = D.latticeScale k = (a / ā) ^ ⌈(2 ϱ + 2 -
 k) / 2⌉`. Then the finite adelic basis `xFin` of `Y_k` spans the same lattice over `Ô` as the
-following basis `New.gradedLatticeBasis`. For odd `s`, multiply the string vectors by `u` and
+following basis `AutomorphicForm.gradedLatticeBasis`. For odd `s`, multiply the string vectors by `u` and
 replace `y` by `y / π̄ + u z / (π π̄)`, with `z` the middle vector of the string. For even `s`,
 multiply the first half of the string by `u / a` and the second half by `u ā`. All other vectors are
 unchanged. -/

@@ -10,11 +10,13 @@ public import Representations.DiscreteSeries.YoungDiagram.General.RegularParamet
 Short forms have integral values and a uniform archimedean bound over all conjugates. Short delta forms span the space of forms at the chosen level.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Matrix Finset Fintype Submodule Space Rows Norms.L2Operator MvPolynomial
 
@@ -29,7 +31,7 @@ def IsIntegralAndWeylNormSqLe (B : ℝ) (φ : AlgForm n κ e) : Prop :=
   ∀ (σ : ℂ ≃+* ℂ) (g : Gf E n), weylNormSq (σ ∘ φ.val g) ≤ B
 
 /-- The evaluation vector `weylEval n κ y` has norm at most one when all entries of `y` in
-ℂ_p do. Its coordinates evaluate the products of minors `New.nablaBasis`, which have integer
+ℂ_p do. Its coordinates evaluate the products of minors `SchurModule.nablaBasis`, which have integer
 coefficients. -/
 lemma norm_weylEval_le_one_of_integral {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {y : (Σ _ : InfinitePlace E, n) × ℕ → ℂ_[p]}
@@ -53,14 +55,14 @@ lemma weylRep_mul_weylRep_zero {R : Type} [CommRing R] (G Z : InfinitePlace E �
 
 /-- Let g lie in G_f = `Gf E n`, the unitary group of rank n over the finite adeles of the CM field
 E. A family h of invertible matrices h_τ, indexed by the infinite places τ, acts in weight (κ, e)
-(`New.weylRep`) by ∏_τ det(h_τ)^(e_τ) times its action on the Weyl module whose Young diagram at τ
+(`SchurModule.weylRep`) by ∏_τ det(h_τ)^(e_τ) times its action on the Weyl module whose Young diagram at τ
 has κ τ h columns of height h.
 
 Let Y₀ and Y_τ be invertible matrices over E such that g⁻¹Y₀ and each g^(−e_τ)Y_τ are integral
 (entries in Ô), and let the entries of y be integral elements of ℂ_p. Act on the evaluation vector
 at y by Y₀ in weight (κ, 0), multiply by ∏_τ det Y_τ, and act by g⁻¹ in weight (κ, e): the result
-has coordinates of absolute value at most 1. Here E goes to ℂ_p by `New.weightEmbedding` at τ, for
-the chosen embedding ιₚ of ℂ, and its finite adeles by the extension `New.adeleExtension` of that
+has coordinates of absolute value at most 1. Here E goes to ℂ_p by `NumberFields.weightEmbedding` at τ, for
+the chosen embedding ιₚ of ℂ, and its finite adeles by the extension `NumberFields.adeleExtension` of that
 map. -/
 lemma norm_weylRep_mulVec_det_smul_weylEval_le_one {p : ℕ} [Fact p.Prime] [PadicPlace p]
     {g : Gf E n} {Y₀ : GL n E} {Y : InfinitePlace E → GL n E}
@@ -172,9 +174,9 @@ lemma weylNormSq_det_smul_weylRep_mulVec_weylEval_le [Nonempty n] {R B : ℝ} {M
 /-- Let K be a level of the finite adelic unitary group G_f that is free: Γ ∩ gKg⁻¹ is trivial for
 every g, where Γ is the group of rational points. Let x be in G_f and let v be a coordinate vector
 of weight (κ, e). Suppose that for every prime p and every embedding ι of ℂ in ℂ_p the coordinates
-of x⁻¹·ι(v) have absolute value at most 1 (`New.weylGauge`), and that every conjugate of v under
-Aut(ℂ) has squared norm at most B (`New.weylNormSq`). Then the delta form at x made from v is
-B-short (`New.IsIntegralAndWeylNormSqLe`): its values are integral at every p-adic embedding and their conjugates have
+of x⁻¹·ι(v) have absolute value at most 1 (`AutomorphicForm.weylGauge`), and that every conjugate of v under
+Aut(ℂ) has squared norm at most B (`SchurModule.weylNormSq`). Then the delta form at x made from v is
+B-short (`AutomorphicForm.IsIntegralAndWeylNormSqLe`): its values are integral at every p-adic embedding and their conjugates have
 squared norm at most B. The delta form is supported on ΓxK, and its value at y is the sum of γ⁻¹·v
 over the rational γ with x⁻¹γy ∈ K. -/
 lemma isShort_deltaForm {K : Subgroup (Gf E n)} [IsLevel K]
@@ -281,6 +283,6 @@ lemma span_isShort_eq_top {K : Subgroup (Gf E n)} [IsLevel K] [Nonempty n]
     (hY_int c.out) (fun τ ↦ hY_int (c.out ^ e τ))
     (hY_le c.out) (fun τ ↦ hY_le (c.out ^ e τ)) _
 
-end New
+end AutomorphicForm
 
 end

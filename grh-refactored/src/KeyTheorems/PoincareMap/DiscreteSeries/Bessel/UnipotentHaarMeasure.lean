@@ -6,11 +6,11 @@ public import Representations.DiscreteSeries.UnitaryLieActions.RightDerivatives
 /-!
 # Haar measures on the Bessel unipotent groups 𝖴⁰ ⊆ 𝖴 and σ-finiteness on G₁
 
-Let `𝔰` be a shape and let 𝖴⁰ ⊆ 𝖴 be the Bessel unipotent subgroups (`New.Shape.Form.besselU0`,
-`New.Shape.Form.besselU`) of the unitary group `𝔰.G₁`, which is `(𝔰.middleGram 1).G` (so 𝖴⁰ is
+Let `𝔰` be a shape and let 𝖴⁰ ⊆ 𝖴 be the Bessel unipotent subgroups (`MatrixAlgebra.Shape.Form.besselU0`,
+`MatrixAlgebra.Shape.Form.besselU`) of the unitary group `𝔰.G₁`, which is `(𝔰.middleGram 1).G` (so 𝖴⁰ is
 `(𝔰.middleGram 1).besselU0`). The elements of 𝖴 are block upper unitriangular for the levels of the
-basis indices, and 𝖴⁰ also fixes the frame e_0, …, e_{ϱ-1}, z. The measures `New.Shape.besselHaar₀`
-on 𝖴⁰ and `New.Shape.besselHaar` on 𝖴 are images of Lebesgue measure under explicit
+basis indices, and 𝖴⁰ also fixes the frame e_0, …, e_{ϱ-1}, z. The measures `MatrixAlgebra.Shape.besselHaar₀`
+on 𝖴⁰ and `MatrixAlgebra.Shape.besselHaar` on 𝖴 are images of Lebesgue measure under explicit
 parametrisations.
 
 ## Main definitions and results
@@ -21,8 +21,8 @@ parametrisations.
 * `PoincareMap.RealPlace.measurePreserving_freeEntries_besselHaar₀`,
   `PoincareMap.RealPlace.measurePreserving_freeEntries_besselHaar`: the free entries carry these measures to
   Lebesgue measure.
-* `PoincareMap.RealPlace.isUnimodularHaar_besselHaar₀`: `New.Shape.besselHaar₀` is a two-sided Haar measure
-  (`PoincareMap.RealPlace.IsUnimodularHaar`). An instance gives the same for `New.Shape.besselHaar`.
+* `PoincareMap.RealPlace.isUnimodularHaar_besselHaar₀`: `MatrixAlgebra.Shape.besselHaar₀` is a two-sided Haar measure
+  (`PoincareMap.RealPlace.IsUnimodularHaar`). An instance gives the same for `MatrixAlgebra.Shape.besselHaar`.
 * `PoincareMap.RealPlace.eichlerVectors`, `PoincareMap.RealPlace.eichlerScalars`: the matrices ω and μ that describe
   an element of 𝖴⁰ as an Eichler map with matrix entries (`PoincareMap.RealPlace.eichlerMatrix`).
 * `PoincareMap.RealPlace.homogeneousBall`: the balls ‖ω‖ ≤ ρ, ‖μ‖ ≤ ρ² in 𝖴⁰. Radii add under multiplication
@@ -32,9 +32,9 @@ parametrisations.
   (`PoincareMap.RealPlace.IsTube`).
 
 Notions from other files:
-* `New.Shape.G₁`: The unitary group of the complex hermitian form made of ϱ hyperbolic planes, the
+* `MatrixAlgebra.Shape.G₁`: The unitary group of the complex hermitian form made of ϱ hyperbolic planes, the
   standard positive form on κ, and one vector z with h(z, z) = −1.
-* `New.Shape.BesselIndex`: The index set of the basis e_a; x_i (i in κ), z; e*_a, where a runs over
+* `MatrixAlgebra.Shape.BesselIndex`: The index set of the basis e_a; x_i (i in κ), z; e*_a, where a runs over
   `Fin ϱ`. The level is a at e_a, ϱ on the middle block and 2ϱ − a at e*_a (a counted from 0).
 
 ## Relation to the literature
@@ -60,9 +60,11 @@ dilations (`PoincareMap.RealPlace.exists_dilation`) conjugate each element of �
 prescribing entries.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section UnipotentMeasure
 
@@ -90,7 +92,7 @@ lemma continuous_embedH : Continuous (embedH (𝔰 := 𝔰)) := by
   fun_prop
 
 /-- The measure ν on the subgroup S of G₁ is a σ-finite left Haar measure that is also right
-invariant, invariant under inversion, and satisfies `New.HasCutoff` for the action of S on G₁: some
+invariant, invariant under inversion, and satisfies `Analysis.HasCutoff` for the action of S on G₁: some
 measurable weight on G₁ has integral one over each orbit. -/
 class IsUnimodularHaar {S : Subgroup 𝔰.G₁} (ν : Measure S) : Prop extends ν.IsHaarMeasure,
   ν.IsMulRightInvariant, ν.IsInvInvariant, SigmaFinite ν, HasCutoff ν 𝔰.G₁
@@ -140,7 +142,7 @@ theorem exists_dilation {T : ℝ} (hT : 1 ≤ T) :
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum Finset.prod Finset.univ in
 /-- Let `S` be a subgroup of G₁ cut out by asking that the entries at the positions `P` be those of
-`1`, and let the Bessel subgroup `New.Shape.Form.besselS` normalise `S`; each of its elements is an
+`1`, and let the Bessel subgroup `MatrixAlgebra.Shape.Form.besselS` normalise `S`; each of its elements is an
 element of 𝖴 times an element `toBesselH w`. Conjugation by an element `s` of the Bessel subgroup
 preserves every Haar measure of `S`. -/
 lemma measurePreserving_conj_bessel {S : Subgroup 𝔰.G₁} {P : 𝔰.BesselIndex → 𝔰.BesselIndex → Prop}
@@ -366,7 +368,7 @@ lemma sum_isFreeEntry₀_add_sum_diag (w : Fin 𝔰.ϱ × 𝔰.BesselIndex → �
 open scoped Classical in
 /-- For q = (a, b) in `𝔰.UnipotentParams`, with a a complex ϱ×κ matrix and b a real ϱ×ϱ matrix, take
 the matrix X(aWᴴ + (sk b)Dᴴ) from the linear part of `PoincareMap.RealPlace.unipotentOf`. Here X, W, D have
-columns e_i, x_i, e*_i, and sk is `New.skewOfReal`, the skew-hermitian matrix with real coordinates
+columns e_i, x_i, e*_i, and sk is `MatrixAlgebra.skewOfReal`, the skew-hermitian matrix with real coordinates
 b. Its coordinates `PoincareMap.RealPlace.freeEntries` at the free entries of 𝖴⁰ (`IsFreeEntry₀`: row e_a
 with column x_i or e*_b for a < b, plus the imaginary parts at (e_a, e*_a)) are given by a volume
 preserving ℝ-linear isomorphism `E` from `𝔰.UnipotentParams` onto
@@ -461,7 +463,7 @@ lemma exists_freeEntries_unipotentOf_eq_shear :
 
 /-- The free-entry coordinates (`PoincareMap.RealPlace.freeEntries` at `PoincareMap.RealPlace.IsFreeEntry₀`: the
 entries in row e_a and column x_i or e*_b with b > a, together with the imaginary parts at
-(e_a, e*_a)) are injective on the unipotent group 𝖴⁰ (`New.Shape.Form.besselU0`) of G₁. -/
+(e_a, e*_a)) are injective on the unipotent group 𝖴⁰ (`MatrixAlgebra.Shape.Form.besselU0`) of G₁. -/
 theorem injective_freeEntries_besselU0 :
     Injective fun u : (𝔰.middleGram (1 : ℂ)).besselU0 ↦
       freeEntries IsFreeEntry₀ (u : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) := by
@@ -479,7 +481,7 @@ theorem injective_freeEntries_besselU0 :
 open scoped Classical in
 /-- The free-entry coordinates (`PoincareMap.RealPlace.freeEntries` at `PoincareMap.RealPlace.IsFreeEntry₀`: the
 entries in row e_a and column x_i or e*_b with b > a, together with the imaginary parts at (e_a,
-e*_a)) carry `New.Shape.besselHaar₀`, the image of Lebesgue measure under
+e*_a)) carry `MatrixAlgebra.Shape.besselHaar₀`, the image of Lebesgue measure under
 `PoincareMap.RealPlace.unipotentOf`, to Lebesgue measure. -/
 theorem measurePreserving_freeEntries_besselHaar₀ :
     MeasurePreserving (fun u : (𝔰.middleGram (1 : ℂ)).besselU0 ↦
@@ -494,15 +496,15 @@ theorem measurePreserving_freeEntries_besselHaar₀ :
     (hE.comp h_shear).congr (by fun_prop) (.of_forall fun q ↦ (h_coord q).symm)
   exact .map_of_comp h_param (by fun_prop) (by fun_prop)
 
-/-- `New.Shape.besselHaar₀` is a two-sided Haar measure on 𝖴⁰ with a cutoff for the action on G₁,
+/-- `MatrixAlgebra.Shape.besselHaar₀` is a two-sided Haar measure on 𝖴⁰ with a cutoff for the action on G₁,
 in the sense of `PoincareMap.RealPlace.IsUnimodularHaar`. -/
 instance isUnimodularHaar_besselHaar₀ : IsUnimodularHaar 𝔰.besselHaar₀ :=
   .of_freeEntries mem_besselU0_iff_apply isFreeEntry₀_iff_level besselS_le_normalizer_besselU0
     inf_le_left injective_freeEntries_besselU0 measurePreserving_freeEntries_besselHaar₀
 
 /-- Call e_a, for a < ϱ, the first ϱ basis vectors of the Bessel basis e, x_i, z, e*
-(`New.Shape.BesselIndex`). The coordinates `PoincareMap.RealPlace.freeEntries` at
-`PoincareMap.RealPlace.IsFreeEntry` are injective on the Bessel unipotent group 𝖴 (`New.Shape.Form.besselU`)
+(`MatrixAlgebra.Shape.BesselIndex`). The coordinates `PoincareMap.RealPlace.freeEntries` at
+`PoincareMap.RealPlace.IsFreeEntry` are injective on the Bessel unipotent group 𝖴 (`MatrixAlgebra.Shape.Form.besselU`)
 of G₁. These are the complex entries in row e_a and column e_b or e*_b with b > a, or any column
 x_i, z of the middle block, together with the imaginary parts at (e_a, e*_a). -/
 theorem injective_freeEntries_besselU :
@@ -582,12 +584,12 @@ lemma exists_measurableEquiv_freeEntries_eq_prod :
   rw [← besselFrame_castSucc, castSucc_castPred]
 
 open scoped Classical in
-/-- Let 𝖴 be the Bessel unipotent group of G₁ (`New.Shape.Form.besselU` for
-`New.Shape.middleGram 1`). Its elements are the isometries of the hermitian form made of ϱ
+/-- Let 𝖴 be the Bessel unipotent group of G₁ (`MatrixAlgebra.Shape.Form.besselU` for
+`MatrixAlgebra.Shape.middleGram 1`). Its elements are the isometries of the hermitian form made of ϱ
 hyperbolic planes (basis e_a, e*_a), the standard positive form on κ and a vector z with
 h(z, z) = −1, that are block upper unitriangular in the basis e_0, …, e_{ϱ-1}, x_i, z,
 e*_{ϱ-1}, …, e*_0. The free-entry coordinates (`PoincareMap.RealPlace.freeEntries` at
-`PoincareMap.RealPlace.IsFreeEntry`) carry `New.Shape.besselHaar` on 𝖴 to Lebesgue measure. These
+`PoincareMap.RealPlace.IsFreeEntry`) carry `MatrixAlgebra.Shape.besselHaar` on 𝖴 to Lebesgue measure. These
 coordinates are the complex entries in row e_a and column e_b or e*_b with b > a, or any middle
 column x_i or z, together with the imaginary parts of the entries at (e_a, e*_a). -/
 theorem measurePreserving_freeEntries_besselHaar :
@@ -622,7 +624,7 @@ theorem measurePreserving_freeEntries_besselHaar :
     h_regroup.comp_left_iff.1 (h_skew.congr (by fun_prop) (.of_forall h_eq))
   exact .map_of_comp h_entries (by fun_prop) (by fun_prop)
 
-/-- `New.Shape.besselHaar` is a two-sided Haar measure on 𝖴 with a cutoff for the action on G₁, in
+/-- `MatrixAlgebra.Shape.besselHaar` is a two-sided Haar measure on 𝖴 with a cutoff for the action on G₁, in
 the sense of `PoincareMap.RealPlace.IsUnimodularHaar`. -/
 instance : IsUnimodularHaar 𝔰.besselHaar :=
   .of_freeEntries mem_besselU isFreeEntry_iff_level besselS_le_normalizer_besselU le_rfl
@@ -654,7 +656,7 @@ lemma eichlerMatrix_mul (ω ω' : Matrix 𝔰.κ (Fin 𝔰.ϱ) ℂ) (μ μ' : Ma
   abel
 
 /-- For q = (a, b), the element `PoincareMap.RealPlace.unipotentOf q` is the Eichler map with ω = aᴴ and
-μ = ½ a aᴴ − sk b, where sk is `New.skewOfReal`. So b gives the skew-hermitian part of μ. -/
+μ = ½ a aᴴ − sk b, where sk is `MatrixAlgebra.skewOfReal`. So b gives the skew-hermitian part of μ. -/
 lemma coe_unipotentOf_eq_eichlerMatrix (q : 𝔰.UnipotentParams) :
     (unipotentOf q).val.val = eichlerMatrix q.1ᴴ ((2⁻¹ : ℂ) • (q.1 * q.1ᴴ) - skewOfReal q.2) := by
   rw [eichlerMatrix, val_unipotentOf_coe, conjTranspose_conjTranspose, ← neg_sub (skewOfReal q.2),
@@ -857,7 +859,7 @@ lemma mem_homogeneousBall_of_mul_mem_smul {ρ T : ℝ} {u : (𝔰.middleGram (1 
 
 /-- `B` is a tube of size `T` along 𝖴⁰ with base `Ω`: a compact set in G₁ of norm at most `T ^ 10`
 that contains the `Ω`-translates of the elements of norm at most `T` and meets every orbit of 𝖴⁰ in
-measure at most three times that of `Ω`. The measure is `New.Shape.besselHaar₀`, and norms are
+measure at most three times that of `Ω`. The measure is `MatrixAlgebra.Shape.besselHaar₀`, and norms are
 operator norms of matrices. -/
 structure IsTube (T : ℝ) (B : Set 𝔰.G₁) (Ω : Set (𝔰.middleGram (1 : ℂ)).besselU0) : Prop where
   /-- The tube is compact. -/
@@ -880,7 +882,7 @@ structure IsTube (T : ℝ) (B : Set 𝔰.G₁) (Ω : Set (𝔰.middleGram (1 : �
       3 * 𝔰.besselHaar₀ Ω
 
 /-- Let `B` be a tube of size `T` along 𝖴⁰ with base `Ω` (`PoincareMap.RealPlace.IsTube`). For every y in
-G₁, the `New.Shape.besselHaar₀`-measure of {u ∈ 𝖴⁰ : u·y ∈ B}, written as the integral of the
+G₁, the `MatrixAlgebra.Shape.besselHaar₀`-measure of {u ∈ 𝖴⁰ : u·y ∈ B}, written as the integral of the
 indicator of `B`, is at most 3 times the measure of `Ω`. -/
 lemma IsTube.lintegral_indicator_le {T : ℝ} {B : Set 𝔰.G₁}
     {Ω : Set (𝔰.middleGram (1 : ℂ)).besselU0} (h_tube : IsTube T B Ω) (y : 𝔰.G₁) :
@@ -949,7 +951,7 @@ section RealMeasures
 
 open MeasureTheory
 
-/-- A Haar measure on `New.Shape.G₁` is σ-finite. -/
+/-- A Haar measure on `MatrixAlgebra.Shape.G₁` is σ-finite. -/
 instance PoincareMap.sigmaFinite_G₁ {𝔰 : Shape} {μ : Measure 𝔰.G₁} [μ.IsHaarMeasure] : SigmaFinite μ :=
   inferInstance
 

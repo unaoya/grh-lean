@@ -9,6 +9,8 @@ A form orthogonal to the restrictions vanishes by halving a bound on its norm.
 The cusp and the unfolded period give the two halving estimates.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -23,6 +25,7 @@ variable {P : Parameters} {D : Data P} (n : Type) [Fintype n] [DecidableEq n] [N
 
 variable {n A} {β m : ℝ}
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- If the first minimum of `V.move x` is below `(m⁻² / (D.M κ²)) ^ card n`, then
 a form bounded by `S` satisfies `‖y x‖ ≤ S / 2`. Here `κ = cuspConst D.E n D.cyclotomicConductor`,
 and `y` has type `l` and principal level `D.M`. The parameters `l w` have large gaps for
@@ -74,6 +77,7 @@ lemma New.Exchange.norm_le_half_of_firstMinimum_lt {l : NumberField.InfinitePlac
     _ = S / 8 := by field
     _ ≤ S / 2 := by linarith
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 omit [Nonempty n] in
 /-- Let `y` be a function on the group of `V` whose Petersson product with `x ↦ φ ((x ⊕ 1) ω)` is
 zero for all forms `φ` on `Z = V ⊕ ⟨1⟩` of type `l'` and level `K`, where the parameters `l' w` have
@@ -121,6 +125,7 @@ lemma New.Exchange.poincare_period_translatedCoeff_eq_zero
       simp_rw [petersson, conj_Q, tsum_mul_right, ← integral_const_mul, mul_assoc]
     _ = 0 := by rw [← conj_petersson, h_orth Q.val Q.prop, map_zero]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 omit [Nonempty n] in
 /-- Assume the size conditions `HasDeepLevelSizes D n A L N β m` and large gaps for `2 A` of the
 parameters `l' w`. Let `y` be automorphic on `V`, of the deep level
@@ -163,6 +168,7 @@ lemma New.Exchange.norm_realConv_translatedCoeff_le
   -- The positive volume `vol` of the level cancels.
   simpa [slice, vol, measureReal_pos_of_isLevel, abs_of_pos, mul_assoc] using key
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Let the parameter `l` have large gaps for `4 * A` (`HasLargeGap`), let `16 ≤ β` and
 `‖ω‖ ^ 2 ≤ β`. Then the norm of the kernel `dsKernel l r`, times
 `(2 (‖inl s 1 r * ω‖ ‖ω‖)²) ^ A * 16 ^ A`, is at most
@@ -192,6 +198,7 @@ lemma New.Exchange.norm_dsKernel_mul_pow_le {l : HCParam s} (h_gap : l.HasLargeG
       congr 2
       field
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Let the parameters `l w` have large gaps for `4 A`, so that their formal degrees are positive,
 and let `ω` be a real point, with a component `ω w` in `U(s ⊕ᵥ 1)` at each infinite place `w`. Pair
 the conjugate of the kernel `typeKernel l s`, divided by the value of the kernel at `1`, with the
@@ -213,6 +220,7 @@ lemma New.Exchange.integral_translatedCoeff_mul_eq_prod
   simp [translatedCoeff, field, typeKernel, dsKernel, prod_mul_distrib, prod_eq_zero_iff, ne_of_gt,
     formalDegree_pos (h_gap _)]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 omit [Nonempty n] in
 /-- Right translation of the point by the real point `u` moves `u ⊕ 1` into the left argument of
 the translated coefficient. -/
@@ -225,6 +233,7 @@ lemma New.Exchange.realConv_translatedCoeff_mul
   -- The products stay in the group, where `(inl u)⁻¹ * inl u` cancels.
   simp [translatedCoeff, mul_assoc, -Subgroup.coe_mul, -MulMemClass.coe_mul]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Let `y` be a form on `V` of type `l` and of the deep level `D.gridLevelGen`, bounded by `S` and
 orthogonal to `x ↦ φ ((x ⊕ 1) ω)` for all forms `φ` on `V ⊕ ⟨1⟩` of type `l'` and deep level. Assume
 the size conditions for the deep level, large gaps of the parameters, bounded entries of `l`, that
@@ -306,6 +315,7 @@ lemma New.Exchange.norm_le_half_of_le_firstMinimum {l : NumberField.InfinitePlac
   grw [← hβ₁₆] at norm_le
   linarith
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The vanishing criterion at a real point `ω` of `GInf D.E (s ⊕ᵥ 1)`. Assume the following. First,
 the size conditions `HasDeepLevelSizes D n A L N β m`. Second, large gaps of the parameters: entries
 of `l w / 2` with different signs differ by at least `500 n³ + 4 A`, and likewise for `l'` with
@@ -352,12 +362,14 @@ theorem New.Exchange.eq_zero_of_petersson_translate_eq_zero
   exact funext fun x ↦
     norm_le_zero_iff.1 (le_of_halving hy.norm_le_formSupNorm le_rfl (fun S _ hS x ↦ .inl (half S hS x)) x)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Transport the archimedean point `ω` along the equality from the signs of `V ⊕ ⟨1⟩` to the
 target signs `t`. -/
 def New.Exchange.peterssonRestrictPoint {t : n ⊕ Unit → ℤˣ} (h_signs : s ⊕ᵥ 1 = t)
     (ω : GInf D.E (s ⊕ᵥ (1 : Unit → ℤˣ))) : GInf D.E t :=
   h_signs ▸ ω
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange in
 variable (n A β) in
 /-- Let `l` be the parameters of the forms on `V` and `l'` those of the forms on `V ⊕ ⟨1⟩`, whose
 signs `t` are `s ⊕ᵥ 1`. Assume large gaps for `4 A` of `l w` and for `2 A` of `l' w`, `|l w i| ≤ L`,

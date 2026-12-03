@@ -10,6 +10,8 @@ public import New.NumberTheory.PrimeSums.PrimeSums
 Regrouping the contributing prime powers gives the bounds on the weighted sum.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

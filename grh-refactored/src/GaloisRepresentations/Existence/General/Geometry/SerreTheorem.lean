@@ -7,28 +7,28 @@ public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
 /-!
 # Absolute Frobenius, Serre's theorem on sections of powers, and projective embeddings
 
-A line bundle (`New.LineBundle`) is an open cover `U i` with a cocycle `g i j`, and `L.picClass` is
-its class in the additively written Picard group. `New.LineBundle.IsLinearSystem` says that the
+A line bundle (`Existence.LineBundle`) is an open cover `U i` with a cocycle `g i j`, and `L.picClass` is
+its class in the additively written Picard group. `Existence.LineBundle.IsLinearSystem` says that the
 transition functions behave like the affine coordinates `s j / s i` of a map to a projective space.
 The file shows that the absolute `l ^ f`-Frobenius multiplies the class of a linear system by
 `l ^ f`.
 
 ## Main definitions and results
 
-* `New.Variety.absFrobenius f X`: the absolute `l ^ f`-Frobenius of a scheme `X` over a field of
+* `Existence.Variety.absFrobenius f X`: the absolute `l ^ f`-Frobenius of a scheme `X` over a field of
   characteristic `l`. It acts on `B`-valued points through `x ↦ x ^ l ^ f` on `B`
-  (`New.Variety.comp_absFrobenius`), commutes with all morphisms and fixes the underlying space.
-* The instance `New.isProper_pi`: the product in `Over S` of a finite family of proper schemes over
+  (`Existence.Variety.comp_absFrobenius`), commutes with all morphisms and fixes the underlying space.
+* The instance `Existence.isProper_pi`: the product in `Over S` of a finite family of proper schemes over
   `S` is proper over `S`.
-* `New.Variety.HasProjEmbedding.of_isClosedImmersion_pi`: if finitely many `S`-schemes have
+* `Existence.Variety.HasProjEmbedding.of_isClosedImmersion_pi`: if finitely many `S`-schemes have
   projective embeddings over `S`, so does every closed subscheme of their fibre product.
 
 Notions from other files:
-* `New.LineBundle.pull`, `New.LineBundle.pow`: the pull-back of a line bundle along a morphism, and
+* `Existence.LineBundle.pull`, `Existence.LineBundle.pow`: the pull-back of a line bundle along a morphism, and
   its `m`-th tensor power, whose charts are indexed by `m`-tuples of indices.
-* `New.LineBundle.IsProjEmbedding`: a linear system on a proper scheme whose affine coordinates
+* `Existence.LineBundle.IsProjEmbedding`: a linear system on a proper scheme whose affine coordinates
   `g i j` separate the ring-valued points of each chart `U i` over the base.
-* `New.Variety.coordSection`: the `j`-th coordinate `s j` of a linear system as a global section.
+* `Existence.Variety.coordSection`: the `j`-th coordinate `s j` of a linear system as a global section.
 
 ## Relation to the literature
 
@@ -36,11 +36,14 @@ Known result: a case of the surjectivity half of Serre's theorem on sections of 
 projective embedding.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 universe u v
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-! ## The absolute Frobenius and classes of linear systems -/
 
@@ -125,7 +128,7 @@ lemma picClass_pull_absFrobenius {ι : Type} {L : LineBundle X.left ι} (hL : L.
 
 end AbsoluteFrobenius
 
-end New.Variety
+end Existence.Variety
 
 /-! ## Finite products of proper schemes -/
 
@@ -134,7 +137,7 @@ section ProperProduct
 open CategoryTheory AlgebraicGeometry Limits MorphismProperty
 
 /-- A finite product of proper schemes over `S` is proper over `S`. -/
-instance New.isProper_pi {S : Scheme} {J : Type*} [Finite J] {A : J → Over S}
+instance Existence.isProper_pi {S : Scheme} {J : Type*} [Finite J] {A : J → Over S}
     [h : ∀ l : J, IsProper (A l).hom] : IsProper (∏ᶜ A).hom := by
   -- Form the product in the category of proper schemes over `S`; the forgetful functor to
   -- `Over S` preserves it.
@@ -150,11 +153,12 @@ end ProperProduct
 /-!
 ## Projective embeddings of composites and products
 
-The property `New.Variety.HasProjEmbedding` (proper, with a finite linear system that separates
+The property `Existence.Variety.HasProjEmbedding` (proper, with a finite linear system that separates
 points over the base) passes to composites.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory AlgebraicGeometry LineBundle Limits
 
@@ -181,4 +185,4 @@ lemma HasProjEmbedding.of_isClosedImmersion_pi {S : Scheme} {ι : Type} {W : Ove
   rw [← i.w]
   exact ⟨h_prod.comp i.left⟩
 
-end New.Variety
+end Existence.Variety

@@ -20,13 +20,17 @@ Notions from other files:
   `l` and `k`.
 -/
 
+open Analysis DiscreteSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
 open Finset Matrix ComplexConjugate
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open MatrixAlgebra.DiscreteSeries
 
 variable {n m X : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
 
@@ -503,6 +507,7 @@ lemma IsStationary.phase_eq (hP : IsStationary l k e e' d v i₀) {Y : Matrix n 
   rw [HCParam.phase, h_split, hP.adjoint_weight_mul_eq, hσ, hσ']
   ring
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end

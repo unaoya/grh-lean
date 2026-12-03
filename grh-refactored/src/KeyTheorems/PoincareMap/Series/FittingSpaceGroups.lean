@@ -26,9 +26,11 @@ Source: new. Identification of the groups of a graded fitting space with those o
 shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -38,7 +40,7 @@ open MeasureTheory Matrix Complex Subgroup Finset PiLp
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ}
   [Field E] [CMType E] [HasPrimitiveRoot5040 E] [signFrame : DiscreteSeries.UnitarySignFrame 𝔰 ε]
@@ -85,7 +87,7 @@ variable {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.BesselIndex ε}
   {fitScale : (𝔸f E)ˣ} {fitChange : GL 𝔰.BesselIndex (𝔸f E)}
 
 variable (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord)
-  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : New.G E ε)
+  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : UnitaryGroups.G E ε)
 
 /-! ### Identifying the groups of `V` and of `S` -/
 
@@ -101,14 +103,14 @@ theorem J_eq_ratGram (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
   lia
 
 /-- The isomorphism from the rational points of the unitary group of S onto the discrete
-subgroup Γ of V, given by `New.Space.ratEmbed`. -/
+subgroup Γ of V, given by `UnitaryGroups.Space.ratEmbed`. -/
 def ratEquiv : S.G E ≃* V.Γ :=
   MulEquiv.trans (MulEquiv.subgroupCongr (congrArg U X.J_eq_ratGram.symm))
     (V.ratEmbed.ofInjective V.ratEmbed_injective)
 
 /-- The isomorphism, given by the point of V, from the standard adelic group of signs ε onto the
 adelic points of the unitary group of S. -/
-def adelicEquiv : New.G E ε ≃* S.G (𝔸 E) :=
+def adelicEquiv : UnitaryGroups.G E ε ≃* S.G (𝔸 E) :=
   V.toRatCoords.trans (MulEquiv.subgroupCongr (by simp [X.J_eq_ratGram, map_splitGram_ratMiddle]))
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -151,7 +153,7 @@ def realHomeomorph : (NumberField.InfinitePlace E → USign ε) ≃ₜ
 
 /-- The homeomorphism `X.realHomeomorph` turns left translation by g into left translation by the
 infinite part of `X.adelicEquiv g`. -/
-theorem realHomeomorph_mul (g' : New.G E ε) :
+theorem realHomeomorph_mul (g' : UnitaryGroups.G E ε) :
     X.realHomeomorph (g * g').1 = S.adelicToInf (X.adelicEquiv g) * X.realHomeomorph g'.1 := by
   -- At each place both sides are products of the same change-of-basis matrices.
   ext v : 2
@@ -198,7 +200,7 @@ theorem finiteEquiv_mem_latticeStabilizer_iff {k : Gf E 𝔰.BesselIndex} :
 
 /-- The image of k under `PoincareMap.BesselSeriesData.MatchesGradedSpace.finiteEquiv` lies in the lattice stabilizer
 `PoincareMap.BesselSeriesData.latticeStabilizer` with reduction s if and only if k lies in the integral subgroup
-`New.stdLevel` with reduction s at the chosen places. Here s is a family of matrices over the
+`UnitaryGroups.stdLevel` with reduction s at the chosen places. Here s is a family of matrices over the
 residue fields of these places. -/
 theorem reduction_finiteEquiv_iff (k : Gf E 𝔰.BesselIndex) (s : S.ResidueGL) :
     (∃ h : X.finiteEquiv k ∈ S.latticeStabilizer, S.reduction ⟨X.finiteEquiv k, h⟩ = s) ↔

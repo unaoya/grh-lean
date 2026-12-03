@@ -8,8 +8,8 @@ public import Foundations.LinearAlgebra.General.Topology
 # Adelic unitary groups over a CM field: levels, hermitian spaces, lattices and mass
 
 This file defines unitary groups over the adeles of a CM field `E`, with signs `s` at the infinite
-places. `New.Gf` is the finite adelic unitary group of the identity form, `New.stdLevel` is its
-integral subgroup K_0, and `New.G` is the product G_∞ × G_f. A level is an open subgroup of K_0.
+places. `UnitaryGroups.Gf` is the finite adelic unitary group of the identity form, `UnitaryGroups.stdLevel` is its
+integral subgroup K_0, and `UnitaryGroups.G` is the product G_∞ × G_f. A level is an open subgroup of K_0.
 Given a CM type of `E` (`CMType E`, which fixes a complex embedding at each infinite place), a
 hermitian space with a point is a form J over E together with an adelic matrix x such that xᴴJx is
 diag(s) at the infinite places and 1 at the finite ones; it yields a rational subgroup and a
@@ -29,9 +29,9 @@ Notions from earlier files:
 
 ## Main definitions and results
 
-* `New.Gf`: the finite adelic unitary group G_f.
-* `New.G`: the adelic unitary group G = G_∞ × G_f.
-* `New.mass`: the mass of the genus of O_E^l.
+* `UnitaryGroups.Gf`: the finite adelic unitary group G_f.
+* `UnitaryGroups.G`: the adelic unitary group G = G_∞ × G_f.
+* `UnitaryGroups.mass`: the mass of the genus of O_E^l.
 
 ## Relation to the literature
 
@@ -39,9 +39,18 @@ Known; see `Lib.Adelic.Unitary.WeakApproximation` and `Lib.Adelic.Witt.IwasawaDe
 sources.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
+namespace UnitaryGroups.G
+end UnitaryGroups.G
+namespace UnitaryGroups.Gf
+end UnitaryGroups.Gf
+
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix
 
@@ -50,7 +59,7 @@ variable (p : Type _)
 /-- The sign function on two copies of p that is +1 on the first copy and −1 on the second. -/
 abbrev hyperbolicSigns : p ⊕ p → ℤˣ := 1 ⊕ᵥ -1
 
-end New
+end UnitaryGroups
 
 noncomputable section
 
@@ -58,7 +67,7 @@ section SpaceDefs
 
 open NumberField MeasureTheory Measure Matrix GeneralLinearGroup WithZero Filter Valued
 
-namespace New
+namespace UnitaryGroups
 
 section Components
 
@@ -252,7 +261,7 @@ abbrev GInf : Type _ := InfinitePlace E → USign s
 matrix at the finite places. -/
 abbrev G : Type _ := GInf E s × Gf E n
 
-/-- Elements of `New.Gf` are viewed in `New.G` with component 1 at the infinite places. -/
+/-- Elements of `UnitaryGroups.Gf` are viewed in `UnitaryGroups.G` with component 1 at the infinite places. -/
 instance : Coe (Gf E n) (G E s) := ⟨(1, ·)⟩
 
 /-- The diagonal adelic matrix that is diag(s) at every infinite place and the identity at the
@@ -272,8 +281,8 @@ F(g·(1, k)) = F(g) for all k ∈ K and all g ∈ G. -/
 abbrev HasLevel {W : Sort*} {S : Type*} [Membership _ S] (F : G E s → W) (K : S) :=
   ∀ k ∈ K, ∀ g : G E s, F (g * (1, k)) = F g
 
-/-- The j-th Hecke operator on a representation π of GL_n(E_w): the action (`New.heckeFun`) of
-the indicator function of `New.basicDoubleCoset` j, for K = GL_n(O_w). -/
+/-- The j-th Hecke operator on a representation π of GL_n(E_w): the action (`NumberFields.heckeFun`) of
+the indicator function of `UnitaryGroups.basicDoubleCoset` j, for K = GL_n(O_w). -/
 def heckeGL {A W : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W]
     (π : Representation A (GL n (LocField w)) W) (j : ℕ) : Module.End A W :=
   heckeFun π (localIntGL n w) ((basicDoubleCoset n w j).indicator 1)
@@ -357,8 +366,8 @@ place outside S ∪ S̄. -/
 def Gf.supportedOn : Subgroup (Gf E n) :=
   ⨅ w : FinPlace E, ⨅ _ : w ∉ S ∧ star w ∉ S, (atPlace (n := n) w).ker
 
-/-- The elements of `New.Gf` whose component at each `w ∈ S` lies in the subgroup `K w`, with no
-condition outside `S`; by default `K w` is `New.localIntGL`, the integral matrices with integral
+/-- The elements of `UnitaryGroups.Gf` whose component at each `w ∈ S` lies in the subgroup `K w`, with no
+condition outside `S`; by default `K w` is `UnitaryGroups.localIntGL`, the integral matrices with integral
 inverse. -/
 def localLevel (K : (w : FinPlace E) → Subgroup (GL n (LocField w)) := fun w ↦ localIntGL n w) :
     Subgroup (Gf E n) where
@@ -382,7 +391,7 @@ variable {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n] [Decidabl
 
 /-- Reduction modulo w: the homomorphism from K_0 = G_f ∩ GL_n(Ô) to GL_n of the residue field
 at w. -/
-def stdLevel.reduceAt (w : FinPlace E) : stdLevel E n →* GL n (ResField w) := map n (New.reduceAt w)
+def stdLevel.reduceAt (w : FinPlace E) : stdLevel E n →* GL n (ResField w) := map n (NumberFields.reduceAt w)
 
 /-- An element of the finite adelic unitary group G_f lies in `localLevel n S K` iff its component
 at each place `w ∈ S` lies in the subgroup `K w` of GL_n(E_w). -/
@@ -391,7 +400,7 @@ lemma mem_localLevel {S : Set (FinPlace E)} {K : (w : FinPlace E) → Subgroup (
   .rfl
 
 /-- An element of the finite adelic unitary group G_f lies in its integral subgroup K_0 =
-`New.stdLevel` iff its entries lie in the integral finite adeles `Ô E`. -/
+`UnitaryGroups.stdLevel` iff its entries lie in the integral finite adeles `Ô E`. -/
 lemma mem_stdLevel {g : Gf E n} : g ∈ stdLevel E n ↔ ∀ i j : n, g.val i j ∈ Ô E := by
   -- The inverse of a unitary matrix is its conjugate transpose, and `Ô E` is stable under `star`.
   rw [stdLevel, Subgroup.mem_subgroupOf]
@@ -406,14 +415,14 @@ lemma isCompact_stdLevel : IsCompact (stdLevel E n : Set (Gf E n)) :=
 /-- The subgroup K of the finite adelic unitary group G_f is a level: it is open and contained
 in K_0 = G_f ∩ GL_n(Ô). -/
 class IsLevel (K : Subgroup (Gf E n)) : Prop where
-  /-- K lies in K_0 = `New.stdLevel`. -/
+  /-- K lies in K_0 = `UnitaryGroups.stdLevel`. -/
   le : K ≤ stdLevel E n
   /-- K is open. -/
   isOpen : K.IsOpen
 
 instance : IsLevel (stdLevel E n) := ⟨le_rfl, isOpen_stdLevel⟩
 
-/-- For a subgroup K of G_f, the index [K₀ : K ∩ K₀], where K₀ = `New.stdLevel`; it is 0 if the
+/-- For a subgroup K of G_f, the index [K₀ : K ∩ K₀], where K₀ = `UnitaryGroups.stdLevel`; it is 0 if the
 index is infinite. -/
 abbrev stdLevelIndex (K : Subgroup (Gf E n)) : ℕ := K.relIndex (stdLevel E n)
 
@@ -430,7 +439,7 @@ def mkAdelicGL : (InfinitePlace E → GL n ℂ) × GL n (𝔸f E) →* GL n (�
       map_mul' g h := Matrix.ext fun i j ↦ by simp [Matrix.mul_apply, ← prod_mk_sum, funext_iff] }
 
 /-- The isomorphism from G = G_∞ × G_f to the unitary group over the adeles of the form that is
-diag(s) at the infinite places and 1 at the finite ones, `New.stdForm`. -/
+diag(s) at the infinite places and 1 at the finite ones, `UnitaryGroups.stdForm`. -/
 def G.toUnitary : G E s ≃* U (stdForm E s) where
   toFun g :=
     ⟨mkAdelicGL (fun v ↦ g.1 v, g.2), by
@@ -491,7 +500,7 @@ lemma IsLevel.isCompact {K : Subgroup (Gf E n)} [h : IsLevel K] : IsCompact (K :
 
 instance [h : IsLevel K] : CompactSpace K := isCompact_iff_compactSpace.1 h.isCompact
 
-/-- The Haar measure on `New.Gf` that gives `New.stdLevel` mass one. -/
+/-- The Haar measure on `UnitaryGroups.Gf` that gives `UnitaryGroups.stdLevel` mass one. -/
 instance : MeasureSpace (Gf E n) where
   volume := haarMeasure ⟨⟨_, isCompact_stdLevel⟩, by simp [isOpen_stdLevel.interior_eq]⟩
 
@@ -584,13 +593,13 @@ abbrev stdRatPoints : Subgroup (Gf E n) := (stdSpace E n).Γf
 
 end Levels
 
-end New
+end UnitaryGroups
 
 end SpaceDefs
 
 /-! ## An element z of a CM field with z − star z invertible -/
 
-namespace New
+namespace UnitaryGroups
 
 variable {E : Type*} [Field E] [NumberField E]
 
@@ -643,25 +652,26 @@ lemma exists_isUnit_sub_star [h : NumberField.IsCMField E] : ∃ z : E, IsUnit (
     DFunLike.ne_iff.mp h.complexConj_ne_one
   exact ⟨z, (sub_ne_zero.mpr hz.symm).isUnit⟩
 
-end New
+end UnitaryGroups
 
 end
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix U
 
 variable {R n : Type*} [CommRing R] [Fintype n] [DecidableEq n] [StarRing R]
 
+open MatrixAlgebra.U in
 /-- The endomorphism of the unitary group `{g : gᴴ g = 1}` over `R` given by applying entrywise a
 ring endomorphism `σ` commuting with the involution. -/
-noncomputable abbrev U.mapEnd {σ : R →+* R} (hσ : ∀ x : R, σ (star x) = star (σ x)) :
+noncomputable abbrev _root_.MatrixAlgebra.U.mapEnd {σ : R →+* R} (hσ : ∀ x : R, σ (star x) = star (σ x)) :
     U (1 : Matrix n n R) →* U (1 : Matrix n n R) :=
   map σ hσ (one_map_ringHom σ)
 
-end New
+end UnitaryGroups
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix G Function
 
@@ -673,9 +683,9 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*} [Fintyp
 lemma G.conjTranspose_adeleMatrix_mul_stdForm_mul_adeleMatrix :
     g.adeleMatrixᴴ * stdForm E s * g.adeleMatrix = stdForm E s := g.toUnitary.prop
 
-end New
+end UnitaryGroups
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix
 
@@ -689,9 +699,9 @@ def Exchange.IsOrthoIntegral {E : Type _} [Field E] [NumberField E] (M : Matrix 
   (∀ w : InfinitePlace E, (M.map (evalInf w))ᴴ * M.map (evalInf w) = 1) ∧
   ∀ (i : m) (k : n), (M i k).2 ∈ Ô E
 
-end New
+end UnitaryGroups
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix NumberField Gf Set RingHom
 
@@ -709,4 +719,4 @@ the finite adelic unitary group. -/
 noncomputable def heckeSplit (hw : w.IsSplit) (j : ℕ) : Module.End A W :=
   heckeGL (π.comp (ofSplitPlace hw)) j
 
-end New
+end UnitaryGroups

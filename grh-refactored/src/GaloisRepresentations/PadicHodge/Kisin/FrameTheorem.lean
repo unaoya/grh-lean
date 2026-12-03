@@ -17,32 +17,32 @@ element `E = z ^ e * unit + p`, and `k.frobE m` is `φ ^ m E`; `phiInvToBdR 0` i
 
 ## Overview of this theory
 
-A chart (`New.Lift.Chart`) is a `Λ`-algebra map `Λ⟦X⟧ → A_inf`, with `Λ = W(𝔽_{p^f})`. It sends `X`
+A chart (`PadicHodge.Lift.Chart`) is a `Λ`-algebra map `Λ⟦X⟧ → A_inf`, with `Λ = W(𝔽_{p^f})`. It sends `X`
 to a non-unit Teichmüller lift `z = [ϖ^♭]`. It sends some `X^e V + p`, with `V` a unit, to a
-generator `E` of `ker θ`. `S` is its image. `B⁺` (`New.Period.BPlus`) receives `A_inf` and maps to
-`B_max` (`New.Period.Bmax`) and `B_dR`. Its `S`-subalgebra `S_B` (`New.Lift.Chart.bicommutant`) is
+generator `E` of `ker θ`. `S` is its image. `B⁺` (`PadicHodge.Period.BPlus`) receives `A_inf` and maps to
+`B_max` (`PadicHodge.Period.Bmax`) and `B_dR`. Its `S`-subalgebra `S_B` (`PadicHodge.Lift.Chart.bicommutant`) is
 the `p`-adic closure of `S[E/p]` with `p` inverted
-(`New.Lift.Chart.adjoinEDivPClosure_eq_bicommutant`). Put `μ = [ε] - 1`, with `ε` a compatible
+(`PadicHodge.Lift.Chart.adjoinEDivPClosure_eq_bicommutant`). Put `μ = [ε] - 1`, with `ε` a compatible
 system of `p`-power roots of unity, and `τ = φ⁻¹ μ`.
 
 * Let `K` be the field fixed by an open subgroup `G_K` of `Gal(ℚ̄_p/ℚ_p)`. There is a Kummer chart
-  (`New.Lift.KummerChart`) with `Λ` and `θ z` fixed by `G_K` and `e f = [K : ℚ_p]`
-  (`New.Lift.exists_kummerChart`).
+  (`PadicHodge.Lift.KummerChart`) with `Λ` and `θ z` fixed by `G_K` and `e f = [K : ℚ_p]`
+  (`PadicHodge.Lift.exists_kummerChart`).
 * Let `c` be a chart for `G_K` (`IsChartOf`). Let `T` be a crystalline `ℤ_p`-lattice with action
-  `ρ`, whose jumps (the `k` with `New.Period.jump` nonzero) lie in `[-a, b]`. In a basis of `T`
+  `ρ`, whose jumps (the `k` with `PadicHodge.Period.jump` nonzero) lie in `[-a, b]`. In a basis of `T`
   there are three objects. The first is `P`, invertible over `B_max`, with `ρ(g) · g P = P`. The
   second is a unit `v` with `E τ v = μ`. The third is `U` over `B⁺`, whose image in `B_max` is
   `(E τ)^a P`. This `U` satisfies the predicate `IsPeriodMatrix` with height `a + b` and Frobenius
-  factor `v^a` (`New.Lift.Chart.IsChartOf.exists_isPeriodMatrixOf`).
+  factor `v^a` (`PadicHodge.Lift.Chart.IsChartOf.exists_isPeriodMatrixOf`).
 * Take such a `U` of height `h` and factor `v`. There are `Q` and `Q'` over `A_inf`, `Z` over `S_B`
   and `B` over `S` with `Q Q' = τ^h`, `U Z = E^h Q` and `φ Q = v Q B`
-  (`New.Lift.Chart.IsPeriodMatrix.exists_frame`).
+  (`PadicHodge.Lift.Chart.IsPeriodMatrix.exists_frame`).
 * On a Kummer chart, let `h = jumpBound`. Let `N` be the `S`-module `kisinModule` and `M` its
   `A_inf`-span `kisinAinf`. Then `τ^h` maps `M` into `ainfLattice` and back, and `E^h φ N ⊆ N`. Take
   a crystalline form `λ` (`crysForms`, valued in `B_dR`). Then `E^h λ(N)` lies in the image of
   `S_B`. Suppose `d ∈ A_inf` is such that `d ∣ E^m r` in `B⁺` forces `d ∣ r`. Then `x ∈ M` lies in
   `d M` once, for one `n`, `E^n λ(x) ∈ d B⁺` for all such `λ`
-  (`New.Lift.KummerChart.JumpLattice.mem_smul_kisinAinf_of_crysForms`).
+  (`PadicHodge.Lift.KummerChart.JumpLattice.mem_smul_kisinAinf_of_crysForms`).
 
 This is a substitute, in the form needed here, for part of Kisin's theorem on the module of a
 crystalline lattice (Kisin 2006; Bhatt–Morrow–Scholze 2018). The inclusion `E^n N ⊆ S φ N` and an
@@ -57,25 +57,25 @@ frame. `KummerChartDeRham`: the different, and values in `B_dR`. `Modules`: `M`,
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.JumpLattice.frame_theorem`: a relation `∑ c i • v i = 0` among vectors of
+* `PadicHodge.Lift.KummerChart.JumpLattice.frame_theorem`: a relation `∑ c i • v i = 0` among vectors of
   `L.valueFieldPoints L.fracSpan` still holds after applying any `k.S`-linear `f : Ainf → k.S` to
-  the coefficients (`New.Lift.KummerChart.JumpLattice.FrameProperties`).
-* `New.Lift.KummerChart.JumpLattice.valueFieldPoints_frobKisinAinf_eq_span`: the vectors of
+  the coefficients (`PadicHodge.Lift.KummerChart.JumpLattice.FrameProperties`).
+* `PadicHodge.Lift.KummerChart.JumpLattice.valueFieldPoints_frobKisinAinf_eq_span`: the vectors of
   `φ ^ l (L.kisinAinf)` on which all forms in `L.forms` take values in `k.valueField 0` form the
   `S`-span of `φ ^ l N`.
-* `New.Lift.KummerChart.JumpLattice.smul_mem_kisinAinf`: an element `g` that conjugates `Γ'` into
-  itself preserves the module `New.Lift.KummerChart.JumpLattice.kisinAinf`. The reason is that
+* `PadicHodge.Lift.KummerChart.JumpLattice.smul_mem_kisinAinf`: an element `g` that conjugates `Γ'` into
+  itself preserves the module `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf`. The reason is that
   conjugation by `g` keeps forms `Γ'`-equivariant
-  (`New.Lift.KummerChart.JumpLattice.conjForm_mem_forms`).
+  (`PadicHodge.Lift.KummerChart.JumpLattice.conjForm_mem_forms`).
 
 Notions from other files:
-* `New.Lift.KummerChart.JumpLattice`: A finite free O-module with an action of Γ, crystalline over
+* `PadicHodge.Lift.KummerChart.JumpLattice`: A finite free O-module with an action of Γ, crystalline over
   Γ', together with a finite set of integers for each embedding of O in `ℂ_[p]` that contains the
   jumps at that embedding. It also carries finite sets of integers indexed by `Letter`, which this
   file does not use directly.
-* `New.Lift.KummerChart.JumpLattice.Ambient`: The module W(C^♭)⊗L for the lattice underlying L;
+* `PadicHodge.Lift.KummerChart.JumpLattice.Ambient`: The module W(C^♭)⊗L for the lattice underlying L;
   `DiagTensor.mk 1 t` is the vector 1 ⊗ t.
-* `New.Lift.KummerChart.JumpLattice.kisinAinf`: The x in A_inf[1/τ] ⊗ L with μ(φ^n x) in B_dR^+ for
+* `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf`: The x in A_inf[1/τ] ⊗ L with μ(φ^n x) in B_dR^+ for
   all n ≥ 1 and all μ in `L.forms`, where τ = [ε^{1/p}] − 1. The Kisin module consists of those x on
   which all forms in `L.forms` take values in the subfield `k.valueField 0` of B_dR.
 
@@ -86,11 +86,14 @@ Known; see `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame` and `Galoi
 
 /-! ## The frame theorem: spanning and bounded height -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 section FrameTheorem
 
-namespace New.Lift.KummerChart.JumpLattice
+namespace PadicHodge.Lift.KummerChart.JumpLattice
+open ClassField.Lift NumberFields.Lift
 
 open Period Pointwise Submodule Set FrobGroup Module FaithfulSMul Matrix Algebra MulSemiringAction
   Finset LinearMap TensorProduct algebraMap
@@ -171,7 +174,7 @@ instance : IsTorsionFree Ainf L.Ambient := .trans_faithfulSMul _ WittCFlat (_ �
 
 The proof of `frame_theorem` reads everything off a frame of `L` (`Frame`): the period matrix
 `(E * τ) ^ a • M` of `L`, with `a = L.jumpBound`, and the frame `Q`, `Q'`, `Z`, `Y`, `B` that
-`New.Lift.Chart.IsPeriodMatrix.exists_frame` gives for it. -/
+`PadicHodge.Lift.Chart.IsPeriodMatrix.exists_frame` gives for it. -/
 
 /-- The vector `∑ i, t i • (1 ⊗ e i)` of `L.ainfLattice` with coordinates `t` in the basis
 `e = finBasis ℤ_[p] L.Carrier`. -/
@@ -187,8 +190,8 @@ private noncomputable def frobPowToBdR (m : ℕ) : Bmax →+* BdR :=
   (algebraMap Bmax BdR).comp (toRingHom FrobGal Bmax (.ofAdd m, 1))
 
 /-- A frame of the lattice `L`, with `a = L.jumpBound`: a period matrix `U` made from an invertible
-matrix `M` (`New.Lift.Chart.IsPeriodMatrixOf`), the matrices `Q`, `Q'`, `Z`, `Y`, `B` of
-`New.Lift.Chart.IsPeriodMatrix.exists_frame`, and vectors `n i` such that `τ ^ a • n i` is the
+matrix `M` (`PadicHodge.Lift.Chart.IsPeriodMatrixOf`), the matrices `Q`, `Q'`, `Z`, `Y`, `B` of
+`PadicHodge.Lift.Chart.IsPeriodMatrix.exists_frame`, and vectors `n i` such that `τ ^ a • n i` is the
 vector of `L.ainfLattice` with coordinates the column `i` of `Q`. -/
 private structure Frame (L : JumpLattice O) where
   /-- An invertible matrix over `Bmax` with invariant columns. -/
@@ -233,7 +236,7 @@ private structure Frame (L : JumpLattice O) where
 /-- Every lattice has a frame. -/
 private lemma nonempty_frame : Nonempty (Frame L) := by
   -- The period matrix comes from the crystalline basis, the frame from
-  -- `New.Lift.Chart.IsPeriodMatrix.exists_frame`, and `n i` from the fact that `τ ^ a` acts
+  -- `PadicHodge.Lift.Chart.IsPeriodMatrix.exists_frame`, and `n i` from the fact that `τ ^ a` acts
   -- bijectively on `W(C♭) ⊗ L`, as `p` does not divide `τ`.
   obtain ⟨h_adm, -, -⟩ := L.inClass
   obtain ⟨M, U, v, hM⟩ := isChartOf.exists_isPeriodMatrixOf L.jumpBound L.jumpBound
@@ -996,13 +999,14 @@ theorem mem_kisinModule_iff_crysForms {x : L.Ambient} :
   rw [hx_coord]
   exact sum_mem fun i _ ↦ L.kisinModule.smul_mem (k.coord₀ (u i)) (hv_mem i)
 
-end New.Lift.KummerChart.JumpLattice
+end PadicHodge.Lift.KummerChart.JumpLattice
 
 end FrameTheorem
 
 /-! ## Galois elements normalising a subgroup -/
 
-namespace New.Lift.KummerChart.JumpLattice
+namespace PadicHodge.Lift.KummerChart.JumpLattice
+open ClassField.Lift NumberFields.Lift
 
 open Period Submodule FrobGroup
 
@@ -1076,4 +1080,4 @@ lemma smul_mem_kisinAinf {g : GroupOverGp.G} (hg : ∀ γ ∈ k.subgroup, g * γ
       ((FrobGroup.commute_phi (inr g)).pow_left (n + 1)).eq
     rwa [smul_smul, h_comm, ← smul_smul]
 
-end New.Lift.KummerChart.JumpLattice
+end PadicHodge.Lift.KummerChart.JumpLattice

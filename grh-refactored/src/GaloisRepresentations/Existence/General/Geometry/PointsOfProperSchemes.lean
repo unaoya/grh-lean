@@ -12,42 +12,42 @@ public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
 # Functors of points of proper schemes: closed loci, atlases and descent of relations
 
 Schemes over `Spec R` are studied through their functors of points. The functor of points of a
-proper scheme is proper and separated. On comparable rings (`New.Variety.IsComparableRing`), its
+proper scheme is proper and separated. On comparable rings (`FormalSeries.Variety.IsComparableRing`), its
 points all come from one affine scheme. If the scheme is smooth of relative dimension `d` after base
 change to `k`, it also has an étale atlas.
 
 ## Main definitions and results
 
-* `New.Variety.exists_ideal_le_ker_iff_factors`: for a closed immersion `i : Z ⟶ X` and a point `a`
+* `Existence.Variety.exists_ideal_le_ker_iff_factors`: for a closed immersion `i : Z ⟶ X` and a point `a`
   of `X` with values in `S`, one ideal `I` of `S` describes the ring maps `γ : S →+* B` along which
   `a` lands in `Z`, namely those that kill `I`. It is finitely generated if `i` is of finite
   presentation.
-* `New.Variety.exists_locallyOfFiniteType_forall_factors`: a proper scheme `X` over `Spec R`
+* `Existence.Variety.exists_locallyOfFiniteType_forall_factors`: a proper scheme `X` over `Spec R`
   receives a morphism `Spec T ⟶ X` from one affine scheme, locally of finite type, through which
-  every point with values in a comparable ring (`New.Variety.IsComparableRing`) factors.
-* `New.Variety.isProperOver_pointsToBase`: the functor of points of `X` over `R` satisfies
-  `New.Variety.IsProperOver`.
-* `New.Variety.isSeparatedFunctor_algPointsOf`: for an `R`-algebra `k` and a proper scheme `W` over
+  every point with values in a comparable ring (`FormalSeries.Variety.IsComparableRing`) factors.
+* `Existence.Variety.isProperOver_pointsToBase`: the functor of points of `X` over `R` satisfies
+  `Existence.Variety.IsProperOver`.
+* `Existence.Variety.isSeparatedFunctor_algPointsOf`: for an `R`-algebra `k` and a proper scheme `W` over
   `Spec R`, the points of `W` with values in `k`-algebras form a separated functor
-  (`New.Variety.IsSeparatedFunctor`).
-* `New.Variety.hasAtlas_algPointsOf`: if moreover `W` is smooth of relative dimension `d` after base
+  (`Existence.Variety.IsSeparatedFunctor`).
+* `Existence.Variety.hasAtlas_algPointsOf`: if moreover `W` is smooth of relative dimension `d` after base
   change to `k`, the functor has an atlas of dimension `d`.
-* `New.Variety.isAffinelyCovered_algPointsOf`: on rings satisfying `New.Variety.IsComparableRing`,
+* `Existence.Variety.isAffinelyCovered_algPointsOf`: on rings satisfying `FormalSeries.Variety.IsComparableRing`,
   one affine scheme surjects onto the points of a proper `W`.
-* `New.Variety.exists_hom_of_rel` builds a homomorphism A → B of commutative group objects over S
+* `Existence.Variety.exists_hom_of_rel` builds a homomorphism A → B of commutative group objects over S
   from a homomorphism f : W → B and a relation between T-points of W and of A. The relation is
   stable under pull-back and subtraction, compatible with f, and defined on an fpqc cover of A.
 
 Notions from other files:
-* `New.Variety.IsComparableRing`, applied to the identity map of a ring: for any a, b in the ring
+* `FormalSeries.Variety.IsComparableRing`, applied to the identity map of a ring: for any a, b in the ring
   there is an idempotent e with a ∣ e * b and b ∣ (1 - e) * a.
-* `New.Variety.pointsToBase`: For a morphism s: X → Spec R, the map from the functor of points of X
+* `Existence.Variety.pointsToBase`: For a morphism s: X → Spec R, the map from the functor of points of X
   to the functor A ↦ Hom(R, A) that sends x ∈ X(A) to the ring map R → A of s∘x.
-* `New.Variety.HasAtlas`: X is separated and has finitely many charts, each with exactly d étale
+* `Existence.Variety.HasAtlas`: X is separated and has finitely many charts, each with exactly d étale
   coordinates, that contain every field-valued point.
-* `New.Variety.IsOpenSubfunctor`: V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A
+* `Existence.Variety.IsOpenSubfunctor`: V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A
   such that, for φ: A → B, φ(x) ∈ V(B) iff φ(I)B = B.
-* `New.IsAdditive`: The morphism f : A → B of commutative group objects is a homomorphism: composing
+* `Existence.IsAdditive`: The morphism f : A → B of commutative group objects is a homomorphism: composing
   with f is additive on U-points for every U.
 
 ## Relation to the literature
@@ -58,13 +58,15 @@ sources.
 
 /-! ## Morphisms of spectra over a base and algebra maps -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 section SpecOver
 
 open CategoryTheory AlgebraicGeometry CommRingCat Over OverMorphism
 
-namespace New.specOver
+namespace Existence.specOver
 
 variable {R C D E : Type} [CommRing R] [CommRing C] [CommRing D] [CommRing E] [Algebra R C]
   [Algebra R D] [Algebra R E] (φ : C →ₐ[R] D) (ψ : D →ₐ[R] E)
@@ -88,7 +90,7 @@ lemma map_bijective : (map : (C →ₐ[R] D) → (specOver R D ⟶ specOver R C)
     { toFun φ := (CommAlgCat.ofHom φ).op, invFun f := f.unop.hom }
   exact (toOp.trans (algSpec.fullyFaithful (R := .of R)).homEquiv).bijective
 
-end New.specOver
+end Existence.specOver
 
 end SpecOver
 
@@ -98,7 +100,8 @@ section FactorisationIdeal
 
 open CategoryTheory AlgebraicGeometry Ideal.Quotient Limits.pullback CommRingCat Spec RingHom
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-- A ring map `γ : S →+* B` kills the ideal `I` if and only if `Spec γ` factors through
 `Spec (S ⧸ I) ⟶ Spec S`. -/
@@ -141,7 +144,7 @@ lemma exists_ideal_le_ker_iff_factors {S : Type} [CommRing S] {X Z : Scheme} (i 
     rintro ⟨l, hl⟩
     exact ⟨lift l _ hl ≫ e.hom, by grind [lift_snd]⟩
 
-end New.Variety
+end Existence.Variety
 
 end FactorisationIdeal
 
@@ -154,11 +157,12 @@ open CategoryTheory Limits AlgebraicGeometry CommRingCat Scheme Spec terminal Id
 
 variable {X : Scheme} {R : CommRingCat} (s : X ⟶ Spec R)
 
+open FormalSeries.Variety in
 /-- If X is proper over Spec R, there is a morphism a: Spec T → X, locally of finite type, through
 which every morphism Spec O → X factors, for all rings O whose identity map satisfies
-`New.Variety.IsComparableRing`: any two elements are comparable for divisibility after a partition
+`FormalSeries.Variety.IsComparableRing`: any two elements are comparable for divisibility after a partition
 by an idempotent. -/
-lemma New.Variety.exists_locallyOfFiniteType_forall_factors [IsProper s] :
+lemma Existence.Variety.exists_locallyOfFiniteType_forall_factors [IsProper s] :
     ∃ (T : CommRingCat) (a : Spec T ⟶ X),
       LocallyOfFiniteType a ∧
       ∀ O : CommRingCat,
@@ -206,12 +210,13 @@ lemma New.Variety.exists_locallyOfFiniteType_forall_factors [IsProper s] :
     simp [piece]
   exact ⟨preimage (glued ≫ toSpecΓ _), by simpa using h_glued⟩
 
+open FormalSeries.Variety in
 /-- If `s : X ⟶ Spec R` is a proper morphism of schemes, then the functor of points `A ↦ X(A)` with
-its structure map `pointsToBase s` is proper over `R` (`New.Variety.IsProperOver`). The locus where
+its structure map `pointsToBase s` is proper over `R` (`Existence.Variety.IsProperOver`). The locus where
 two points agree is cut out by an ideal. There are a ring `T` and a point `a ∈ X(T)` such that each
 point of `X` in an algebraically closed field `K` that maps `R` into a valuation ring `O` of `K` is
 the image of `a` under some `T → O ⊆ K`. -/
-lemma New.Variety.isProperOver_pointsToBase [IsProper s] : IsProperOver (pointsToBase s) := by
+lemma Existence.Variety.isProperOver_pointsToBase [IsProper s] : IsProperOver (pointsToBase s) := by
   have : X.IsSeparated := by
     rw [X.isSeparated_iff, ← comp_from s]
     infer_instance
@@ -251,9 +256,9 @@ end ProperSchemes
 ## Separatedness, affine covers and étale atlases for points
 
 The passage from schemes to functors of points: for a scheme `W` over `Spec R` and an `R`-algebra
-`k`, `New.Variety.algPointsOf k R W` sends a `k`-algebra `A` to `W(A)`.
+`k`, `Existence.Variety.algPointsOf k R W` sends a `k`-algebra `A` to `W(A)`.
 
-* `New.Variety.isOpenSubfunctor_of_landsIn`: the points that land in an open subset form an open
+* `Existence.Variety.isOpenSubfunctor_of_landsIn`: the points that land in an open subset form an open
   subfunctor.
 -/
 
@@ -262,7 +267,8 @@ section ProperAtlas
 open CategoryTheory AlgebraicGeometry Limits PrimeSpectrum Spec pullback Over Category RingHom
   CommAlgCat HasRingHomProperty ULift
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {k : Type} [CommRing k] {R : CommRingCat} [Algebra R k] {W : Over (Spec R)}
 
@@ -454,9 +460,9 @@ lemma hasAtlas_algPointsOf (d : ℕ) [IsProper W.hom]
 end SmoothAtlas
 
 /-- Let `ι` be a functor to `k`-algebras whose values are comparable rings
-(`New.Variety.IsComparableRing`). If `W` is proper over `Spec R`, its functor of points is
+(`FormalSeries.Variety.IsComparableRing`). If `W` is proper over `Spec R`, its functor of points is
 separated, and one point with values in a `k`-algebra `B` gives, along the maps `B → ι c`, all the
-points of `W` with values in each `ι c` (`New.Variety.IsAffinelyCovered`). -/
+points of `W` with values in each `ι c` (`Existence.Variety.IsAffinelyCovered`). -/
 lemma isAffinelyCovered_algPointsOf {C : Type 1} [Category C] {ι : C ⥤ CommAlg k}
     (h_comparable : ∀ c : C, IsComparableRing (id : ι c → ι c)) (W : Over (Spec R))
     [IsProper W.hom] : IsAffinelyCovered ι (algPointsOf k R W) := by
@@ -485,26 +491,27 @@ lemma isAffinelyCovered_algPointsOf {C : Type 1} [Category C] {ι : C ⥤ CommAl
     rw [hφ, reassoc_of% hu, hx'_fst]
   exact ⟨⟨φ⟩, PointsIn.eq_of_left_eq (x := y.map φ) h_fst⟩
 
-end New.Variety
+end Existence.Variety
 
 end ProperAtlas
 
 /-!
 ## Homomorphisms from relations total on an fpqc cover
 
-`New.Variety.exists_hom_of_rel` uses that representable functors are sheaves for the fpqc topology.
+`Existence.Variety.exists_hom_of_rel` uses that representable functors are sheaves for the fpqc topology.
 -/
 
 section RelationDescent
 
 open CategoryTheory GrothendieckTopology Sheaf Precoverage CartesianMonoidalCategory AddGrpObj
 
+open FormalSeries.Variety in
 /-- fpqc descent: let f : W → B be a homomorphism of commutative group objects over S and R a
 relation between T-points of W and of A. Suppose R is stable under pull-back and under subtraction,
 and x ≫ f = 0 whenever x is related to 0. If every member of an fpqc cover P of A is related to
 some point of W, then there is a homomorphism F : A → B with y ≫ F = x ≫ f whenever x is related
 to y. -/
-lemma New.Variety.exists_hom_of_rel {S : AlgebraicGeometry.Scheme} {A B W : Over S} [AddObj A]
+lemma Existence.Variety.exists_hom_of_rel {S : AlgebraicGeometry.Scheme} {A B W : Over S} [AddObj A]
     [AddObj B] [AddObj W] (f : W ⟶ B) [IsAdditive f] (R : ∀ {T : Over S}, (T ⟶ W) → (T ⟶ A) → Prop)
     (h_nat : ∀ {T' T : Over S} {x : T ⟶ W} {y : T ⟶ A} (a : T' ⟶ T),
       R x y → R (T := T') (a ≫ x) (a ≫ y))

@@ -9,24 +9,26 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosu
 Elementary facts on the inclusion of a coefficient ring into `ℤ̄_ℓ`, and a divisibility statement
 for geometric sums in a ring with a divisibility-reflecting map to `ℤ̄_ℓ`.
 
-* `New.CoeffRing.toIntQpBar`: the inclusion, which reflects divisibility
-  (`New.CoeffRing.dvd_of_toIntQpBar_dvd`).
-* `New.Selmer.pow_dvd_geom_sum`: for `α` near `1`, a high power of `ℓ` divides `∑ i < ℓ ^ N, α ^ i`.
+* `NumberFields.CoeffRing.toIntQpBar`: the inclusion, which reflects divisibility
+  (`NumberFields.CoeffRing.dvd_of_toIntQpBar_dvd`).
+* `NumberFields.Selmer.pow_dvd_geom_sum`: for `α` near `1`, a high power of `ℓ` divides `∑ i < ℓ ^ N, α ^ i`.
 
 Notions from other files:
-* `New.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`;
-  `New.CoeffRing.normLength` rescales `ℕ∞`-valued lengths over such a ring, a uniformiser `ϖ` having
+* `NumberFields.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_ℓ` inside `ℚ̄_ℓ`;
+  `NumberFields.CoeffRing.normLength` rescales `ℕ∞`-valued lengths over such a ring, a uniformiser `ϖ` having
   length `v(ϖ)`, so that lengths over different rings are comparable.
-* `New.ellVal`: the valuation `v` on `ℚ̄_ℓ` with `v ℓ = 1`, cut off below at `0`; `New.intQpBar ℓ`
+* `NumberFields.ellVal`: the valuation `v` on `ℚ̄_ℓ` with `v ℓ = 1`, cut off below at `0`; `NumberFields.intQpBar ℓ`
   is the ring `ℤ̄_ℓ` of integral elements; throughout, the instance `ThePrime ℓ` fixes `ℓ` as the
   prime in play.
 -/
+
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open Finset IsDiscreteValuationRing
 
@@ -104,6 +106,6 @@ lemma pow_dvd_geom_sum {O : Type*} [CommRing O] (f : O →+* intQpBar ℓ)
 
 end Selmer
 
-end New
+end NumberFields
 
 end

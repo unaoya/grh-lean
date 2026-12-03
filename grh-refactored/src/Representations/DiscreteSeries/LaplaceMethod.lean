@@ -27,7 +27,7 @@ Notions from other files:
   `l = 2λ : HCParam ε`, given by Flensted-Jensen's integral and normalised to take the value `1`
   at the identity; `l.lowestKType` is the highest weight of its lowest `K`-type. On the maximal
   compact subgroup it is the coefficient at the highest weight vector of this `K`-type
-  (`New.dsCoeff_of_mem_maxCompactU`).
+  (`DiscreteSeries.dsCoeff_of_mem_maxCompactU`).
 * A parameter `l = 2λ` indexed by `n` has gap `A` if its entries are distinct and congruent to
   `card n - 1` mod 2, and `|λ a - λ b| ≥ A` whenever `ε a ≠ ε b`; `l.HasLargeGap h` says that `l`
   has gap `500 (card n)³ + h`.
@@ -57,13 +57,20 @@ the Gan–Gross–Prasad conjecture for U(p,q), 2017; B. Sun, Matrix coefficient
 induced representations, 2007.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+
 @[expose] public section
 
 section LaplaceMethod
 
-open Matrix Fintype Complex Real MeasureTheory ComplexConjugate New.HCParam
+open Matrix Fintype Complex Real MeasureTheory ComplexConjugate DiscreteSeries.HCParam
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries
 
 /-- Let `a, c, t ∈ [0, 1]`. If `u` is within `a / 10 + t` of `a` and `v` within `c / 10 + t` of `c`,
 then `u v` is within `0.21 a c + 4 t` of `a c`. -/
@@ -232,12 +239,13 @@ lemma isProperMap_sum {n m S : Type} [Fintype n] [DecidableEq n] [Fintype m] [De
     exact isClosedEmbedding_U.isProperMap.comp hj
   exact isProperMap_of_comp_of_t2 h_cont (by fun_prop [toBlocks₁₁]) h_comp
 
+open DiscreteSeries.HCParam in
 open Norms.L2Operator in
 /-- Suppose the phase at `s` is imaginary and both parameters have large gaps and entries
 bounded by `L`. The Laplace integrand has modulus at least `1 / 4` when
 `card n + card m + L ≤ β` and the block diagonal sum of `j s` is within `(200 β⁵)⁻¹`
 of the identity in operator norm. -/
-lemma _root_.New.HCParam.one_div_four_le_norm_laplaceIntegrand_of_re_eq_zero
+lemma _root_.DiscreteSeries.HCParam.one_div_four_le_norm_laplaceIntegrand_of_re_eq_zero
     {n m S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] [Group S]
     [Nonempty n] [Nonempty m] {ε : n → ℤˣ} {η : m → ℤˣ} {l : HCParam ε} {k : HCParam η}
     {β : ℝ} {L h : ℕ} {j : S →* USign ε × USign η} {φ : S → ℂ} {s : S}
@@ -582,6 +590,7 @@ theorem IsLaplaceDatum.laplace_method [TopologicalSpace S] [BorelSpace S]
       le_pow_mul_of_le hβ16 hN_pos measureReal_nonneg (norm_nonneg _) h_cover_real h_int⟩
   simpa [Large, J, norm_coe_sum_eq_max] using hs
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end LaplaceMethod

@@ -9,27 +9,29 @@ Let `J` be a hermitian matrix. The Gram map sends a tuple of vectors, the column
 matrix `Y`, to the hermitian matrix `T = Yᴴ J Y`. Tuples carry Lebesgue measure `dY`, and hermitian
 matrices the product `dT` of the Lebesgue measures of the entries on and above the diagonal.
 
-* `New.joinCols`, `New.joinCol`: joining two groups of columns into one matrix; this preserves
-  volume (`New.measurePreserving_joinCols`, `New.measurePreserving_joinCol`).
-* `New.hermOfReal`, `New.gramCoords`: real coordinates on hermitian matrices, and the Gram map in
+* `DiscreteSeries.joinCols`, `DiscreteSeries.joinCol`: joining two groups of columns into one matrix; this preserves
+  volume (`DiscreteSeries.measurePreserving_joinCols`, `DiscreteSeries.measurePreserving_joinCol`).
+* `DiscreteSeries.hermOfReal`, `DiscreteSeries.gramCoords`: real coordinates on hermitian matrices, and the Gram map in
   these coordinates.
-* `New.lintegral_eq_skewOfReal_add_hermOfReal`: Lebesgue measure on matrices `Z = S + T / 2` of size
+* `DiscreteSeries.lintegral_eq_skewOfReal_add_hermOfReal`: Lebesgue measure on matrices `Z = S + T / 2` of size
   `n`, with `S` skew-hermitian and `T` hermitian, is `2 ^ (-n) dS dT`.
-* `New.exists_measurePreserving_hermBlocks`, `New.exists_measurePreserving_hermCorner`: cutting a
+* `DiscreteSeries.exists_measurePreserving_hermBlocks`, `DiscreteSeries.exists_measurePreserving_hermCorner`: cutting a
   hermitian matrix into the corresponding blocks preserves volume.
 
 Notions from other files:
-* `New.skewOfReal`: the skew-hermitian matrix with given real coordinates, normalised so that
+* `MatrixAlgebra.skewOfReal`: the skew-hermitian matrix with given real coordinates, normalised so that
   Lebesgue measure in the coordinates is that of the entries on and above the diagonal.
-* `New.skewCoords`: the real-linear left inverse of `New.skewOfReal`, inverse to it on
+* `MatrixAlgebra.skewCoords`: the real-linear left inverse of `MatrixAlgebra.skewOfReal`, inverse to it on
   skew-hermitian matrices.
 -/
+
+open Analysis DiscreteSeries MatrixAlgebra
 
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory Measure Complex Fintype ENNReal Norms.L2Operator Filter Topology
 
@@ -445,6 +447,6 @@ theorem exists_measurePreserving_hermCorner [Fintype n] [Fintype n₁] [Decidabl
     (measurePreserving_toCorner.symm (toCorner n₁).toMeasurableEquiv)).comp φ_vol, fun t ↦ ?_⟩
   simp [φ_apply, toCorner_symm_apply]
 
-end New
+end DiscreteSeries
 
 end

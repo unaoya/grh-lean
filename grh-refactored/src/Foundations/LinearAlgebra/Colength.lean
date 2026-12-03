@@ -9,22 +9,24 @@ import GaloisRepresentations.Selmer.General.Algebra.SharpMinors
 A substitute for the colength of one module in another, and the bookkeeping of such colengths under
 images, preimages, sums of submodules and products of endomorphisms.
 
-* `New.ColengthDvd`: every finite family in `M` is carried into `N` by a square matrix whose
+* `MatrixAlgebra.ColengthDvd`: every finite family in `M` is carried into `N` by a square matrix whose
   determinant divides `z`; read it as "the colength of `N` in `M` divides `z`" or, over a valuation
   ring, "`N` has colength at most `v(z)` in `M`". `N ≤ M` is not required.
-* `New.ColengthDvd.comap`, `New.ColengthDvd.map`, `New.ColengthDvd.trans`, `New.ColengthDvd.comp`:
+* `MatrixAlgebra.ColengthDvd.comap`, `MatrixAlgebra.ColengthDvd.map`, `MatrixAlgebra.ColengthDvd.trans`, `MatrixAlgebra.ColengthDvd.comp`:
   it passes along linear maps, and the bounds multiply along chains and compositions.
-* `New.IsOntoUpToColength`, `New.IsOntoUpToColength.prod`: endomorphisms that keep `M` and are onto
+* `MatrixAlgebra.IsOntoUpToColength`, `MatrixAlgebra.IsOntoUpToColength.prod`: endomorphisms that keep `M` and are onto
   modulo `p ^ n` up to a colength dividing `p ^ l` with `l ≤ c`; the bounds `c` add under products.
-* `New.ColengthDvd.of_det_dvd`: over a valuation domain the image of a square matrix `A` has
+* `MatrixAlgebra.ColengthDvd.of_det_dvd`: over a valuation domain the image of a square matrix `A` has
   colength dividing every multiple of `det A`, by the Smith normal form.
-* `New.ColengthDvd.relLength_le`, `New.IsOntoUpToColength.colengthExponent_spec`: over a discrete
-  valuation ring `New.ColengthDvd` bounds a length.
+* `MatrixAlgebra.ColengthDvd.relLength_le`, `MatrixAlgebra.IsOntoUpToColength.colengthExponent_spec`: over a discrete
+  valuation ring `MatrixAlgebra.ColengthDvd` bounds a length.
 -/
+
+open MatrixAlgebra NumberFields Selmer
 
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Submodule Finset Pointwise Module
 
@@ -32,7 +34,7 @@ variable {O U V ι : Type*} [CommRing O] [AddCommGroup U] [Module O U] [AddCommG
   {M N P : Submodule O V} {M' N' : Submodule O U} {z z' a : O}
 
 variable (M N z) in
-/-- `New.ColengthDvd M N z`, for submodules `M`, `N` of `V` and `z : O`, is read as "the colength of
+/-- `MatrixAlgebra.ColengthDvd M N z`, for submodules `M`, `N` of `V` and `z : O`, is read as "the colength of
 `N` in `M` divides `z`" (over a valuation ring: it is at most `v(z)`). It needs no bases and no
 inclusion `N ≤ M`: for every finite family `Φ k` (`k : Fin n`) of vectors of `M` there is a square
 matrix `m` indexed by `Fin n` with `det m ∣ z` such that all `∑ k, m i k • Φ k` lie in `N`. -/
@@ -350,4 +352,4 @@ lemma colengthDvd_mul_mul_of_smul_top_le (d' A d : Matrix E E O) {a : O} {s : Fi
 
 end MatrixProducts
 
-end New
+end MatrixAlgebra

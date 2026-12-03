@@ -31,7 +31,7 @@ and the denominator of ζ.
   degree `d`, and one integer `H ≤ (d ^ d) ^ 3` clears its denominators.
 
 Notions from other files:
-* `New.toPoly`, `New.weylNormSq`: the polynomial of a coordinate vector of weight κ, and the squared
+* `SchurModule.toPoly`, `SchurModule.weylNormSq`: the polynomial of a coordinate vector of weight κ, and the squared
   norm of the vector for the Gram matrix of κ. Here `κ τ h` counts the columns of height `h` at `τ`.
 * `New.Data.DetIndex`: the columns of μ⁺ at the place τ. The number of those of height h < r₊ is
   `(untwistedDescentPair j).colsPlus τ h`, and Δ′ = `D.reducedHalfGap` have height r₊.
@@ -45,6 +45,8 @@ Notions from other files:
 
 See `New.LowerBound.ComparisonOperator.FirstFactorBounds` for related work.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -260,7 +262,7 @@ namespace New.Data
 
 `modKernelStdSpace S a b 𝔪 Ψ P` is the theta kernel of a space `S` and a standard definite space,
 with characters `a`, `b`, a function `Ψ` on matrices modulo `𝔪` and a polynomial `P`.
-`New.stdClassSum K` is the class sum of level `K` on a standard definite space. `New.inclMatrix` is
+`AutomorphicForm.stdClassSum K` is the class sum of level `K` on a standard definite space. `MatrixAlgebra.inclMatrix` is
 the matrix of a map of index sets.
 -/
 
@@ -356,7 +358,7 @@ abbrev forgetTwist : (D.twistModulus ϑ 2).ResidueRing →+* (D.untwistedModulus
 /-- The datum Ψ^add on matrices `z` modulo ϖ²Q with columns in W^add, for the matrix Λ = `u` modulo
 ϖ² (`D.untwistedModulus 2`, ϖ the product of the chosen places). It is `0` unless
 the columns on E^{3m−j} and W♭ are those of the identity matrix on `FirstFactorIndex j`. In that
-case it is ψ_Λ^inv(z′), the sum over `g` in GL_{3m}(O_E/ϖ²) of ψ_Λ (`New.Rows.traceChar u`,
+case it is ψ_Λ^inv(z′), the sum over `g` in GL_{3m}(O_E/ϖ²) of ψ_Λ (`ThetaLift.Rows.traceChar u`,
 y ↦ ψ(tr(y Λ)) for a primitive additive character ψ) at z′ g, where z′ consists of the columns on
 E^{3m} modulo ϖ². -/
 def addedDatum (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
@@ -394,7 +396,7 @@ end LineDefs
 /-!
 ## The polynomial map ζ
 
-The polynomial P_V, which is `New.Rows.stackedDetProd` for the constant rows at `j`, `i` and `Y`, is
+The polynomial P_V, which is `SchurModule.Rows.stackedDetProd` for the constant rows at `j`, `i` and `Y`, is
 a product of determinants det(𝖼; X z). Each has `2 m` constant rows `𝖼` stacked over rows of
 variables, one row for each index in `D.FirstFactorIndex j`.
 -/

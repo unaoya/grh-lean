@@ -10,6 +10,8 @@ The prime sum measures the guaranteed divisibility of a derivative in one direct
 The direction amount sums the derivative size less this divisibility over the infinite places.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

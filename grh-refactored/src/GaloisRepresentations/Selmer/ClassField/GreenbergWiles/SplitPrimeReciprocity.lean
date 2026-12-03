@@ -12,31 +12,31 @@ generators `γ i` of inertia satisfy linear relations.
 
 ## Main definitions and results
 
-* `New.DiscreteModule.trivialisedCocycles`: pairs `(f, z)` of a continuous `z : G → V` vanishing on
+* `ClassField.DiscreteModule.trivialisedCocycles`: pairs `(f, z)` of a continuous `z : G → V` vanishing on
   `I` and `f : X → V` with `g • f x = f (g • x) + z g`; so `z` is the coboundary of `f x` on the
   stabiliser of `x`.
-* `New.DiscreteModule.trivialisedCocycles.exists_mem_of_orbit_reps`,
-  `New.DiscreteModule.trivialisedCocycles.corestrict_mem`: such pairs are built from data at one
+* `ClassField.DiscreteModule.trivialisedCocycles.exists_mem_of_orbit_reps`,
+  `ClassField.DiscreteModule.trivialisedCocycles.corestrict_mem`: such pairs are built from data at one
   point per orbit, and by corestriction.
-* `New.DiscreteModule.trivialisedCocycles.hasFewCocycles_of_isShortExact`: the bound `(#V) ^ k` for
-  the number of such pairs (`New.DiscreteModule.HasFewCocycles`) passes from the ends of a short
+* `ClassField.DiscreteModule.trivialisedCocycles.hasFewCocycles_of_isShortExact`: the bound `(#V) ^ k` for
+  the number of such pairs (`ClassField.DiscreteModule.HasFewCocycles`) passes from the ends of a short
   exact sequence to the middle term.
-* `New.IsLargeLevel.SplitPlaces.exists_powerResidueSymbols` (as one conjunction,
+* `Selmer.IsLargeLevel.SplitPlaces.exists_powerResidueSymbols` (as one conjunction,
   `power_residue_reciprocity`): the `m`-th power residue symbols of the `N`-units of the field of
   `U` give linear relations among these values when `V` is trivial on `U`. If the field of `U` is
   totally complex, solutions of the relations give such cocycles.
 
 Notions from other files:
-* `New.DiscreteModule R G`: an `R`-module `V` with the discrete topology and a continuous `R`-linear
-  action `ρ` of `G`; `New.DiscreteModule.restrictTo` restricts the action to a subgroup.
-* `New.Z1`: the `R`-module of continuous 1-cocycles of `ρ`, that is, of continuous maps
+* `ClassField.DiscreteModule R G`: an `R`-module `V` with the discrete topology and a continuous `R`-linear
+  action `ρ` of `G`; `ClassField.DiscreteModule.restrictTo` restricts the action to a subgroup.
+* `ClassField.Z1`: the `R`-module of continuous 1-cocycles of `ρ`, that is, of continuous maps
   `f : G → M` with `f (g * h) = f g + ρ g (f h)`.
-* `New.IsLargeLevel.SplitPlaces`: Split places for `U`. The subgroup `U` fixes the `m`-th roots of
+* `Selmer.IsLargeLevel.SplitPlaces`: Split places for `U`. The subgroup `U` fixes the `m`-th roots of
   unity, and `m` divides `N`.
-* `New.IsLargeLevel.fixedSUnits`: The N-units of the fixed field of U; `fixedSUnitsRep` is the
+* `Selmer.IsLargeLevel.fixedSUnits`: The N-units of the fixed field of U; `fixedSUnitsRep` is the
   action of G / U on them.
-* `New.IsTameGeneratorFor`: γ lies in the inertia group of A, and γy/y is the root of unity
-  `New.rootPowHom Ω m 1` for some m-th root y of some uniformiser π of K for A.
+* `Selmer.IsTameGeneratorFor`: γ lies in the inertia group of A, and γy/y is the root of unity
+  `NumberFields.rootPowHom Ω m 1` for some m-th root y of some uniformiser π of K for A.
 
 ## Relation to the literature
 
@@ -45,13 +45,21 @@ Known; see `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts
 
 /-! ## Cocycles trivialised at places and corestriction -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
+namespace ClassField.DiscreteModule.trivialisedCocycles
+end ClassField.DiscreteModule.trivialisedCocycles
+
 @[expose] public section
 
 section TrivialisedCocycles
 
 open Function QuotientGroup MulAction Quotient Set Nat AddSubgroup
 
-namespace New.DiscreteModule
+namespace Selmer
+end Selmer
+namespace ClassField.DiscreteModule
+open Selmer
 
 variable {R G : Type} [CommRing R] [Group G] [TopologicalSpace G] (X : Type) [MulAction G X]
   (I : Set G) (V : DiscreteModule R G) {A B C : DiscreteModule R G} {ι : A.Hom B} {π : B.Hom C}
@@ -69,7 +77,7 @@ def trivialisedCocycles : AddSubgroup ((X → V) × (G → V)) :=
     abel
 
 variable {X I V} in
-/-- Membership in `New.DiscreteModule.trivialisedCocycles`, written out. -/
+/-- Membership in `ClassField.DiscreteModule.trivialisedCocycles`, written out. -/
 lemma mem_trivialisedCocycles {f : X → V} {z : G → V} :
     (f, z) ∈ V.trivialisedCocycles X I ↔
       Continuous z ∧ (∀ (g : G) (x : X), V.ρ g (f x) = f (g • x) + z g) ∧ ∀ g ∈ I, z g = 0 :=
@@ -82,7 +90,7 @@ abbrev HasFewCocycles (k : ℕ) : Prop :=
 namespace trivialisedCocycles
 
 /-- For an equivariant map u : A → B, the additive map between the groups
-`New.DiscreteModule.trivialisedCocycles` of A and B that composes both components of a pair of
+`ClassField.DiscreteModule.trivialisedCocycles` of A and B that composes both components of a pair of
 functions with u. -/
 def map (u : A.Hom B) : A.trivialisedCocycles X I →+ B.trivialisedCocycles X I :=
   AddMonoidHom.mk'
@@ -104,7 +112,7 @@ lemma card_eq_of_isShortExact (h_ses : A.IsShortExact ι π) :
       Nat.card (A.trivialisedCocycles X I) * Nat.card (map X I π).range := by
   obtain ⟨hι_inj, hι_exact, -⟩ := h_ses
   -- The maps induced on trivialised cocycles are again injective and exact in the middle.
-  have h_inj : Injective (map X I ι) := by simp [Injective, map, hι_inj.comp_left.eq_iff]
+  have h_inj : Injective (map X I ι) := by simp [Injective, ClassField.DiscreteModule.trivialisedCocycles.map, hι_inj.comp_left.eq_iff]
   have h_exact : Exact (map X I ι) (map X I π) := by
     rintro ⟨⟨f, z⟩, h_cont, h_triv, h_zero⟩
     constructor
@@ -264,7 +272,9 @@ lemma hasFewCocycles_of_isShortExact (h_ses : A.IsShortExact ι π) (hA : A.HasF
 
 end trivialisedCocycles
 
-end New.DiscreteModule
+end ClassField.DiscreteModule
+namespace Selmer
+end Selmer
 
 end TrivialisedCocycles
 
@@ -276,14 +286,14 @@ normal subgroup `U` of `G = Gal(Ω/K)`, and tame generators `γ i` of inertia at
 `s.valuationSubring i`. We describe the values `z (γ i)` of cocycles `z` that are trivialised above
 `N` and infinity and vanish on the inertia `I` at all other primes off `N`.
 
-`New.DiscreteUnits Ω` is `Ωˣ` written additively (as the discrete module `unitsModule G`;
+`NumberFields.DiscreteUnits Ω` is `Ωˣ` written additively (as the discrete module `unitsModule G`;
 `(unitsModule G).H0` is its `G`-invariants, and `ofBase` maps the units of the fixed field onto
-them), so `m • r = y` means `r ^ m = y`, `unitsRep g r - r` is `g r / r`, and `New.rootPowHom Ω m a`
+them), so `m • r = y` means `r ^ m = y`, `unitsRep g r - r` is `g r / r`, and `NumberFields.rootPowHom Ω m a`
 is `ζ ^ a` for a fixed primitive `m`-th root of unity `ζ`, and `cyclotomicCharMod Ω m g` is the
 `c : ZMod m` with `g ζ = ζ ^ c`.
 -/
 
-namespace New
+namespace Selmer
 
 variable {G K R : Type} [Group G] [TopologicalSpace G] [Field K] [EmbeddedNumberField K]
   [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R] {m N : ℕ} [NeZero m]
@@ -539,7 +549,7 @@ private lemma snd_eq_zero_of_mem_decompGroup (h_triv : V.TrivialOn U.toOpenSubgr
     (.inl ⟨_, u.isPlaceOver_placeOver.valuation_natCast_lt_one_iff.mpr hu⟩) q
     (congrArg Sum.inl (Subtype.ext hq))
 
-/-- Part (b) of `New.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: a trivialised cocycle
+/-- Part (b) of `Selmer.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: a trivialised cocycle
 `(f, z)` for the places above `N` and infinity, with `z` zero at all `γ i`, vanishes on `U`. -/
 private lemma IsLargeLevel.SplitPlaces.snd_eq_zero_of_snd_generators_eq_zero {γ : ι → G}
     (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i))
@@ -618,7 +628,7 @@ private lemma IsLargeLevel.SplitPlaces.sum_ord_smul_kummer_frob_eq_zero [Fintype
     exact .inr ⟨⟨r, h_unit, fun q hq ↦
       h_I q ((S.mem_inertia_iff q).2 ⟨u, hN, hu, _, h_place u, hq⟩)⟩, χ_ine (h_place u) hN⟩
 
-/-- Part (c) of `New.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: for a trivialised
+/-- Part (c) of `Selmer.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: for a trivialised
 cocycle `(f, z)` for the places above `N` and infinity, each `N`-unit `y` gives the relation
 `∑ b (g y) i • g⁻¹ z (γ i) = 0`, summed over `i` and `g ∈ G / U`. It is Artin's law for the
 character `κ y` and the idele of an `x` in the field of `U` whose Kummer character is `l ∘ z`. -/
@@ -687,7 +697,7 @@ private lemma IsLargeLevel.SplitPlaces.sum_symbol_smul_snd_generators_eq_zero {�
 
 variable [NeZero N]
 
-/-- The cocycle of part (d) of `New.IsLargeLevel.SplitPlaces.power_residue_reciprocity`. Let `x` in
+/-- The cocycle of part (d) of `Selmer.IsLargeLevel.SplitPlaces.power_residue_reciprocity`. Let `x` in
 the field of `U` be a local `m`-th power above `N`, a unit at the other primes outside the lifted
 family `liftToFixedField s`, and of order `cyclotomicCharMod Ω m g * f (i, g)` at its prime of index
 `(i, g)`. Then `z = κ x • a` is trivialised at the places above `N` and infinity, and its
@@ -769,10 +779,10 @@ private lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_valuati
     | H g => simp [(eq_one_iff (N := Q) _).mpr, hγ_mem]
   simp [← h_value, γ', h_coset]
 
-/-- Part (d) of `New.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: let the field of `U` be
+/-- Part (d) of `Selmer.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: let the field of `U` be
 totally complex. A family `f` that satisfies the relations of the symbols `b` gives, for each
 `a : V`, a trivialised cocycle with `z (γ i) = ∑ g, g (f (i, g) • a)`. The hypothesis `h_idele` is
-the converse half of Kummer theory for `κ` (`New.exists_kummer_chars`) at the primes above `N`: an
+the converse half of Kummer theory for `κ` (`ClassField.exists_kummer_chars`) at the primes above `N`: an
 idele whose Artin symbol is killed by `κ u` for all `N`-units `u` is principal times an `m`-th power
 above `N` that is a unit off `N`. -/
 private lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_sum_symbol_mul_eq_zero
@@ -868,8 +878,8 @@ structure IsLargeLevel.SplitPlaces.PowerResidueSymbols [Fintype ι] (γ : ι →
 
 /-- Power residue reciprocity at split primes. Let `U` act trivially on the `ℤ/m`-module `V`, and
 let `γ i` be tame generators of inertia at `s.valuationSubring i`. Then some power residue symbols
-`b` have the properties of `New.IsLargeLevel.SplitPlaces.PowerResidueSymbols`. Cosets act on `V`
-through their representatives `out`. The proof is by Kummer theory (`New.exists_kummer_chars`) and
+`b` have the properties of `Selmer.IsLargeLevel.SplitPlaces.PowerResidueSymbols`. Cosets act on `V`
+through their representatives `out`. The proof is by Kummer theory (`ClassField.exists_kummer_chars`) and
 Artin's law.
 
 The Greenberg–Wiles bounds on cocycle counts in this development use this statement in place of
@@ -906,8 +916,8 @@ theorem IsLargeLevel.SplitPlaces.exists_powerResidueSymbols (γ : ι → G)
     (fun α hα ↦ h_idele (finite_natCast_mem _) (s.principal_sup_idelesUnitOff F le_rfl)
       (fun u ↦ u.asIdeal.mem_of_dvd s.dvd_level.natCast) α hα) hb
 
-/-- `New.IsLargeLevel.SplitPlaces.exists_powerResidueSymbols` as one conjunction: its clauses
-(a)–(d) are the four fields of `New.IsLargeLevel.SplitPlaces.PowerResidueSymbols`, in order. Here
+/-- `Selmer.IsLargeLevel.SplitPlaces.exists_powerResidueSymbols` as one conjunction: its clauses
+(a)–(d) are the four fields of `Selmer.IsLargeLevel.SplitPlaces.PowerResidueSymbols`, in order. Here
 `s.φ i` is a Frobenius element in `U` at a place over the `i`-th split prime. A pair `P` is a map
 `f` on the places of `Ω` above `N` and infinity together with a continuous `z = P.snd` vanishing on
 `I`, with `g f(x) = f(g x) + z g`.
@@ -940,4 +950,4 @@ lemma IsLargeLevel.SplitPlaces.power_residue_reciprocity (γ : ι → G)
     fun P hP ↦ ⟨h_symbols.snd_eq_zero_of_forall_snd_eq_zero P hP, h_symbols.sum_smul_eq_zero P hP⟩,
     fun h_complex f hf a ↦ h_symbols.exists_mem_trivialisedCocycles h_complex f hf a⟩
 
-end New
+end Selmer

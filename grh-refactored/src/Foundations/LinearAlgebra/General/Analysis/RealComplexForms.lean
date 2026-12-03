@@ -8,12 +8,14 @@ public import Foundations.LinearAlgebra.General.Topology
 A real-complex form on `V` is an element of `V →L[ℝ] V →L[ℂ] ℂ`.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 /-- The continuous complex-valued forms B(u, v) on V that are real-linear in u and
 complex-linear in v. -/
 abbrev RealComplexForm (V : Type*) [FinComplexSpace V] : Type _ := V →L[ℝ] V →L[ℂ] ℂ
 
-end New
+end MatrixAlgebra

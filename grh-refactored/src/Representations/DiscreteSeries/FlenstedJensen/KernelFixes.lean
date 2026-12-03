@@ -5,40 +5,40 @@ public import Representations.DiscreteSeries.FlenstedJensen.SquareIntegrability
 /-!
 # The idempotent e_λ, the operator π(e_λ), and rigidity of highest vectors of type Λ
 
-The file studies the function `e_λ = New.HCParam.dsKernel l = deg_λ · conj c_λ` on `U(diag ε)`,
-where `l = 2λ`, and the operator `π(f) = New.integratedRep π f = ∫ f(g) π(g) dg`. In the main
-results `λ` has gap `500 n³ + A` (`New.HCParam.HasLargeGap`), `π` has growth `‖g‖ ^ A` and an
-invariant positive definite sesquilinear form `B` on `X` (`New.IsUnitaryRep`), and the `gl n`-module
-`ρ` on a complex space `M` is its derivative along a linear map `ι : M → X` (`New.IsDerivedAction`).
+The file studies the function `e_λ = DiscreteSeries.HCParam.dsKernel l = deg_λ · conj c_λ` on `U(diag ε)`,
+where `l = 2λ`, and the operator `π(f) = DiscreteSeries.integratedRep π f = ∫ f(g) π(g) dg`. In the main
+results `λ` has gap `500 n³ + A` (`DiscreteSeries.HCParam.HasLargeGap`), `π` has growth `‖g‖ ^ A` and an
+invariant positive definite sesquilinear form `B` on `X` (`DiscreteSeries.IsUnitaryRep`), and the `gl n`-module
+`ρ` on a complex space `M` is its derivative along a linear map `ι : M → X` (`DiscreteSeries.IsDerivedAction`).
 
-* `New.coeff_eq_dsCoeff_of_isKHighest` (rigidity): a `K`-highest vector `x` of weight
-  `Λ = New.HCParam.lowestKType l` with Casimir value at least
-  `κ_λ = New.HCParam.casimirValue l = |λ|² − |ρ|²` (ρ here the half-sum of positive roots) has the
+* `DiscreteSeries.coeff_eq_dsCoeff_of_isKHighest` (rigidity): a `K`-highest vector `x` of weight
+  `Λ = DiscreteSeries.HCParam.lowestKType l` with Casimir value at least
+  `κ_λ = DiscreteSeries.HCParam.casimirValue l = |λ|² − |ρ|²` (ρ here the half-sum of positive roots) has the
   matrix coefficient `B x (π g x) = B x x c_λ(g)`.
-* `New.integratedRep_fix_of_isKHighest`: if `‖g‖ ^ A f` is integrable and `f * e_λ = e_λ`, then
+* `DiscreteSeries.integratedRep_fix_of_isKHighest`: if `‖g‖ ^ A f` is integrable and `f * e_λ = e_λ`, then
   `π(f)` fixes such a vector.
-* `New.exists_integration_by_parts`, `New.integratedRep_dsKernel_casimir`: integration by parts, and
+* `DiscreteSeries.exists_integration_by_parts`, `DiscreteSeries.integratedRep_dsKernel_casimir`: integration by parts, and
   `π(e_λ) Ω = κ_λ π(e_λ)`.
-* `New.re_integratedRep_dsKernel_pos`, `New.integratedRep_eq_zero_of_notMem_rootCone`: a condition
+* `DiscreteSeries.re_integratedRep_dsKernel_pos`, `DiscreteSeries.integratedRep_eq_zero_of_notMem_rootCone`: a condition
   under which `π(e_λ)` does not kill a vector, and one under which it does.
-* `New.HCParam.HasLargeGap.isIdempotentKernel_dsKernel`,
-  `New.HCParam.HasLargeGap.exists_bump_conv_dsKernel`: `e_λ` is a minimal idempotent, reproduced by
+* `DiscreteSeries.HCParam.HasLargeGap.isIdempotentKernel_dsKernel`,
+  `DiscreteSeries.HCParam.HasLargeGap.exists_bump_conv_dsKernel`: `e_λ` is a minimal idempotent, reproduced by
   a bump function.
 
 `ρ.casimirK 1` is the Casimir operator `Ω = ∑ E_ab E_ba` of all of `gl n` (all signs equal).
 
 Notions from other files:
-* `New.HCParam.IsKHighest`: `x` is a `K`-highest vector of weight `ν`: each `E a a` acts on it by
+* `DiscreteSeries.HCParam.IsKHighest`: `x` is a `K`-highest vector of weight `ν`: each `E a a` acts on it by
   `ν a`, and it is killed by the compact raising operators, the `E a b` with `ε a = ε b` and
   `l b < l a`.
-* `New.HCParam.lowestKType`: the integer vector Λ = λ+ρ−2ρ_c for a parameter l = 2λ, the highest
+* `DiscreteSeries.HCParam.lowestKType`: the integer vector Λ = λ+ρ−2ρ_c for a parameter l = 2λ, the highest
   weight of the lowest K-type.
-* `New.HCParam.dsCoeff`, `New.HCParam.DsModule`: The function c_λ, and the module U(𝔤)c_λ it
-  generates under right derivatives (action `New.HCParam.dsAction`, generator
-  `New.HCParam.dsGenerator`).
-* `New.weightMinors`, `New.HCParam.kTypeNormSq`: The coefficient m_ν of a highest vector of weight ν
+* `DiscreteSeries.HCParam.dsCoeff`, `DiscreteSeries.HCParam.DsModule`: The function c_λ, and the module U(𝔤)c_λ it
+  generates under right derivatives (action `DiscreteSeries.HCParam.dsAction`, generator
+  `DiscreteSeries.HCParam.dsGenerator`).
+* `MatrixAlgebra.weightMinors`, `DiscreteSeries.HCParam.kTypeNormSq`: The coefficient m_ν of a highest vector of weight ν
   (a product of principal minors), and ∫_K |m_ν|².
-* `New.HCParam.rootCone`: The cone of the positive roots for the order given by l.
+* `DiscreteSeries.HCParam.rootCone`: The cone of the positive roots for the order given by l.
 
 ## Relation to the literature
 
@@ -47,9 +47,11 @@ Known; see `Representations.DiscreteSeries.Rigidity.HighestVectorsAndFiltration`
 sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory ComplexConjugate Complex DiscreteSeries Norms.L2Operator ComplexOrder
   GlModule Submodule WithLp HCParam
@@ -63,7 +65,7 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 @[fun_prop]
 theorem continuous_dsKernel : Continuous l.dsKernel := by fun_prop [dsKernel]
 
-/-- For `l = 2λ` a parameter of some gap `h` (`New.HCParam.HasGap`),
+/-- For `l = 2λ` a parameter of some gap `h` (`DiscreteSeries.HCParam.HasGap`),
 `conj ((-l).dsKernel x) = l.dsKernel x` for every `x` in `U(diag ε)`. That is, `conj(e_{−λ}) = e_λ`
 for the kernel `e_λ = deg_λ · conj(c_λ)` given by `dsKernel`. -/
 lemma conj_dsKernel_neg {h : ℕ} (hg : l.HasGap h) (x : USign ε) :
@@ -95,7 +97,7 @@ theorem re_integral_pos [NeZero ν] {f : W → ℂ} (hf_int : Integrable f ν)
   simpa [Function.support_eq_univ fun w : W ↦ (hf_pos w).ne'] using NeZero.ne ν
 
 omit [Nonempty n] in
-/-- Let l be a parameter of any gap, π a representation as in `New.IsUnitaryRep` with derivative ρ
+/-- Let l be a parameter of any gap, π a representation as in `DiscreteSeries.IsUnitaryRep` with derivative ρ
 along ι, and v in M a K-highest vector of weight ν, with ν K-dominant for the order −l (ν b ≤ ν a
 whenever ε a = ε b and l b < l a). Then for every continuous linear functional φ on X, ∫_K
 conj(m_ν(k)) φ(π(k)ιv) dk = (∫_K |m_ν|²) φ(ιv), with m_ν = `weightMinors ν` and ∫_K
@@ -117,7 +119,7 @@ theorem HCParam.IsKHighest.integral_conj_weightMinors_mul (hu : IsUnitaryRep A �
   simpa [mul_comm] using
     h_hol.integral_mul_conj_weightMinors h_gap.neg.1 hν ((h_cont v).comp (continuous_apply ()))
 
-/-- If `π` is a representation as in `New.IsUnitaryRep` of growth exponent `A` and
+/-- If `π` is a representation as in `DiscreteSeries.IsUnitaryRep` of growth exponent `A` and
 `g ↦ f g * ‖g‖ ^ A` is integrable on `U(diag ε)`, then so is each `g ↦ f g • π g x`. -/
 theorem integrable_smul_rep (hu : IsUnitaryRep A π B)
     (hf : Integrable fun g : USign ε ↦ f g * ‖g.val.val‖ ^ A) (x : X) :
@@ -132,7 +134,7 @@ theorem integrable_smul_rep (hu : IsUnitaryRep A π B)
 variable [CompleteSpace X]
 
 include hu hf in
-/-- If `g ↦ f g * ‖g‖ ^ A` is integrable and `π` is as in `New.IsUnitaryRep` with exponent `A`, then
+/-- If `g ↦ f g * ‖g‖ ^ A` is integrable and `π` is as in `DiscreteSeries.IsUnitaryRep` with exponent `A`, then
 a continuous linear map `T` takes `π(f) x` to the integral of `g ↦ f g • T (π g x)`. -/
 theorem map_integratedRep (T : X →L[ℂ] Y) (x : X) :
     T (integratedRep π f x) = ∫ g : USign ε, f g • T (π g x) := by
@@ -142,7 +144,7 @@ theorem map_integratedRep (T : X →L[ℂ] Y) (x : X) :
 
 /-- For n ≥ 1 (`Nonempty n`) and a doubled parameter l = 2λ for the signs ε with gap 500n³+A
 (`HasLargeGap`), the function `l.dsKernel` on U(diag ε), e_λ(g) = deg_λ·conj(c_λ(g)), is an
-idempotent kernel in the sense of `New.IsIdempotentKernel`. That is, it is continuous and
+idempotent kernel in the sense of `Analysis.IsIdempotentKernel`. That is, it is continuous and
 integrable, e(g⁻¹) = conj e(g), e(1) ≠ 0, and ∫ e(z) e(x⁻¹z⁻¹y) dz = e(x⁻¹) e(y)/e(1). -/
 theorem HCParam.HasLargeGap.isIdempotentKernel_dsKernel (hg : l.HasLargeGap A) :
     IsIdempotentKernel l.dsKernel where
@@ -167,7 +169,7 @@ theorem HCParam.HasLargeGap.isIdempotentKernel_dsKernel (hg : l.HasLargeGap A) :
 /-- For `n ≥ 1` and `λ = l / 2` with gap `500 n³ + A`, let `e_λ = l.dsKernel`. Then there is a
 smooth compactly supported `α` on `U(diag ε)` with `∫ α(x⁻¹) e_λ(x⁻¹ g) dx = e_λ(g)` for all `g`. So
 `β * e_λ = e_λ` for the function `β(x) = α(x⁻¹)`; the inverse comes from the convention of
-`New.DiscreteSeries.smear`. -/
+`DiscreteSeries.smear`. -/
 theorem HCParam.HasLargeGap.exists_bump_conv_dsKernel (hg : l.HasLargeGap A) :
     ∃ α : Bumps ε, ∀ g : USign ε,
       ∫ x : USign ε, α.val.val x⁻¹ * l.dsKernel (x⁻¹ * g) = l.dsKernel g := by
@@ -181,7 +183,7 @@ theorem HCParam.HasLargeGap.exists_bump_conv_dsKernel (hg : l.HasLargeGap A) :
   simpa [↓← dsCoeff_inv, mul_left_comm, dsKernel, integral_const_mul, ne_of_gt] using h_eval
 
 /-- Integration by parts. Let `λ = l / 2` have gap `500 n³ + A`, and let `π` be as in
-`New.IsUnitaryRep` with derivative `ρ` along `ι`. Let `(-l).DsModule` be the space U(𝔤)c_{−λ}
+`DiscreteSeries.IsUnitaryRep` with derivative `ρ` along `ι`. Let `(-l).DsModule` be the space U(𝔤)c_{−λ}
 generated by c_{−λ} under right derivatives, with gl_n-action `dsAction`. Then there is a linear map
 `P` from this space to bounded operators on `X` such that (a) `P(c_{−λ})` is `π(e_λ)`, the
 integrated operator `x ↦ ∫ e_λ(g) π(g) x dg` of `e_λ = l.dsKernel` = deg_λ · conj(c_λ); (b)
@@ -246,7 +248,7 @@ theorem exists_integration_by_parts (hg : l.HasLargeGap A) (hu : IsUnitaryRep A 
 `U(diag ε)` on `X` with `IsUnitaryRep A π B` (strongly continuous, `‖π g‖ ≤ C‖g‖^A`, `B` hermitian,
 positive definite and invariant) whose derivative along `ι` is the `gl n`-module `ρ`. Then
 `π(e_λ) ι(Ω v) = κ_λ π(e_λ) ι(v)` for every `v`. Here `π(e_λ) = integratedRep π l.dsKernel`,
-`Ω = ρ.casimirK 1` is the Casimir operator of `gl n`, and `κ_λ = New.HCParam.casimirValue l`. -/
+`Ω = ρ.casimirK 1` is the Casimir operator of `gl n`, and `κ_λ = DiscreteSeries.HCParam.casimirValue l`. -/
 theorem integratedRep_dsKernel_casimir (hg : l.HasLargeGap A) (hu : IsUnitaryRep A π B)
     (hd : IsDerivedAction π ι ρ) :
     integratedRep π l.dsKernel (ι (ρ.casimirK 1 v)) =
@@ -267,7 +269,7 @@ theorem integratedRep_dsKernel_casimir (hg : l.HasLargeGap A) (hu : IsUnitaryRep
         simp [hP_eq, h_generator, casimirValue, twoRho_neg]
 
 omit [CompleteSpace X] [Nonempty n] in
-/-- For `π` as in `New.IsUnitaryRep` with derivative `ρ` along `ι`, the weight `ν` of a `K`-highest
+/-- For `π` as in `DiscreteSeries.IsUnitaryRep` with derivative `ρ` along `ι`, the weight `ν` of a `K`-highest
 vector `v` with `ι v ≠ 0` is `K`-dominant for the order `-l`: if `ε a = ε b` and `l b < l a`, then
 `ν b ≤ ν a`. -/
 theorem HCParam.IsKHighest.isKDominant_of_isUnitaryRep (hu : IsUnitaryRep A π B)
@@ -283,12 +285,12 @@ theorem HCParam.IsKHighest.isKDominant_of_isUnitaryRep (hu : IsUnitaryRep A π B
     simp_all [ρ.apply_apply_eq_swap_add_bracket, IsKHighest, sub_smul]
   simp_all [hu.pos (ι v) hv_ne]
 
-/-- Let `λ = l / 2` have gap `500 n³ + A`, let `π` be as in `New.IsUnitaryRep` with derivative `ρ`
-along `ι`, and let `v` be `K`-highest of weight `ν`. Suppose `ν - New.HCParam.lowestKType l` lies
-outside `New.HCParam.rootCone l`, the cone of integer vectors `β` with `o ⬝ᵥ β ≤ 0` for every
+/-- Let `λ = l / 2` have gap `500 n³ + A`, let `π` be as in `DiscreteSeries.IsUnitaryRep` with derivative `ρ`
+along `ι`, and let `v` be `K`-highest of weight `ν`. Suppose `ν - DiscreteSeries.HCParam.lowestKType l` lies
+outside `DiscreteSeries.HCParam.rootCone l`, the cone of integer vectors `β` with `o ⬝ᵥ β ≤ 0` for every
 integer `o` strictly reversing the order of `l`; this cone contains all sums of the roots
 `e_a − e_b` with `l b < l a`. Then `π(e_λ)` kills every translate `π y (ι v)`, where
-`e_λ = New.HCParam.dsKernel l` is `g ↦ deg_λ · conj(c_λ(g))` and `π(e_λ) x = ∫ e_λ(g) π(g) x dg`. -/
+`e_λ = DiscreteSeries.HCParam.dsKernel l` is `g ↦ deg_λ · conj(c_λ(g))` and `π(e_λ) x = ∫ e_λ(g) π(g) x dg`. -/
 theorem integratedRep_eq_zero_of_notMem_rootCone (hg : l.HasLargeGap A)
     (hu : IsUnitaryRep A π B) (hd : IsDerivedAction π ι ρ) {ν : n → ℤ}
     (hv : l.IsKHighest ρ ν v) (hν_cone : ν - l.lowestKType ∉ l.rootCone) (y : USign ε) :
@@ -347,10 +349,10 @@ theorem integratedRep_eq_zero_of_notMem_rootCone (hg : l.HasLargeGap A)
   simpa [h_self] using hu.pos w h_ne
 
 /-- Let `λ = l / 2` have gap `500 n³ + A`, let `π` be a representation of `U(diag ε)` with invariant
-positive form `B` and growth exponent `A` (`New.IsUnitaryRep`), and let `ρ` be its derivative along
-`ι`. Let `v` be `K`-highest of weight `Λ = New.HCParam.lowestKType l` and `x = ι v`. If
+positive form `B` and growth exponent `A` (`DiscreteSeries.IsUnitaryRep`), and let `ρ` be its derivative along
+`ι`. Let `v` be `K`-highest of weight `Λ = DiscreteSeries.HCParam.lowestKType l` and `x = ι v`. If
 `B x (π z x) > 0` for every positive definite `z` in `U(diag ε)`, then `Re B x (π(e_λ) x) > 0`,
-where `e_λ = New.HCParam.dsKernel l` is the function `g ↦ deg_λ · conj(c_λ(g))` and
+where `e_λ = DiscreteSeries.HCParam.dsKernel l` is the function `g ↦ deg_λ · conj(c_λ(g))` and
 `π(e_λ) x = ∫ e_λ(g) π(g) x dg`. -/
 theorem re_integratedRep_dsKernel_pos (hg : l.HasLargeGap A) (hu : IsUnitaryRep A π B)
     (hd : IsDerivedAction π ι ρ) (hv : l.IsKHighest ρ l.lowestKType v)
@@ -437,7 +439,7 @@ theorem re_integratedRep_dsKernel_pos (hg : l.HasLargeGap A) (hu : IsUnitaryRep 
 
 omit [Nonempty n] in
 /-- Let two `gl n`-modules on inner product spaces have inner products invariant under `𝔲(ε)` and
-Casimir operator at least `New.HCParam.casimirValue l` (`New.IsUnitaryCasimirGe`). Then the
+Casimir operator at least `DiscreteSeries.HCParam.casimirValue l` (`DiscreteSeries.IsUnitaryCasimirGe`). Then the
 componentwise action on their orthogonal direct sum is a `gl n`-module with the same property. -/
 theorem IsUnitaryCasimirGe.exists_prodL2 {H₁ H₂ : Type*} [NormedAddCommGroup H₁]
     [InnerProductSpace ℂ H₁] [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂]
@@ -466,10 +468,10 @@ omit [CompleteSpace X] [Nonempty n] in
 is strongly continuous with `‖π g‖ ≤ C‖g‖^A`, and `B` is a hermitian, positive definite,
 `π`-invariant bounded form. Let `ρ` be the `gl n`-module on `M` that is the derivative of `π` along
 `ι`, let `j` carry `B` to the inner product of `H`, and let `ι (Ω v) = c • ι v` with
-`Ω = ρ.casimirK 1` and `c ≥ κ_λ = New.HCParam.casimirValue l = |λ|² − |ρ|²`, where `l = 2λ` and this
+`Ω = ρ.casimirK 1` and `c ≥ κ_λ = DiscreteSeries.HCParam.casimirValue l = |λ|² − |ρ|²`, where `l = 2λ` and this
 `ρ` is the half-sum of positive roots, not the module. Then `ρ` descends to a `gl n`-module `σ` on
 the range of `j ∘ ι`, compatible with `ρ`, and the submodule generated by `j (ι v)` is as in
-`New.IsUnitaryCasimirGe`: its inner product is invariant under `𝔲(ε)` and its Casimir operator is at
+`DiscreteSeries.IsUnitaryCasimirGe`: its inner product is invariant under `𝔲(ε)` and its Casimir operator is at
 least `κ_λ`. -/
 theorem exists_isUnitaryCasimirGe_generatedModule (hu : IsUnitaryRep A π B)
     (hd : IsDerivedAction π ι ρ) {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -510,10 +512,10 @@ theorem exists_isUnitaryCasimirGe_generatedModule (hu : IsUnitaryRep A π B)
 attribute [-simp] Complex.coe_smul coe_inner Subtype.forall in
 omit [CompleteSpace X] in
 /-- Rigidity. Let `λ` have gap `500 n³ + A`, let `π` be a representation of `U(diag ε)` with
-invariant positive form `B` and growth exponent `A` (`New.IsUnitaryRep`), and `ρ` its derivative
-along `ι`. Let `v` be `K`-highest of weight `New.HCParam.lowestKType l` with `ι (Ω v) = c • ι v` for
-the Casimir operator `Ω` of `gl n`, where `c ≥ New.HCParam.casimirValue l`. Then
-`B (ι v) (π g (ι v)) = B (ι v) (ι v) c_λ(g)` for all `g`, where `c_λ = New.HCParam.dsCoeff l`.
+invariant positive form `B` and growth exponent `A` (`DiscreteSeries.IsUnitaryRep`), and `ρ` its derivative
+along `ι`. Let `v` be `K`-highest of weight `DiscreteSeries.HCParam.lowestKType l` with `ι (Ω v) = c • ι v` for
+the Casimir operator `Ω` of `gl n`, where `c ≥ DiscreteSeries.HCParam.casimirValue l`. Then
+`B (ι v) (π g (ι v)) = B (ι v) (ι v) c_λ(g)` for all `g`, where `c_λ = DiscreteSeries.HCParam.dsCoeff l`.
 
 A variant of Parthasarathy's criterion recognizing a discrete series by its lowest `K`-type `μ`: for
 a large gap, with a Casimir bound in place of the absence of the types `μ - α`, as an equality of
@@ -595,11 +597,11 @@ theorem coeff_eq_dsCoeff_of_isKHighest (hg : l.HasLargeGap A) (hu : IsUnitaryRep
   rw [coef_apply, x_norm_sq] at h_zero
   simpa [d, x, jι, sub_eq_zero] using h_zero
 
-/-- Let `λ = l / 2` have gap `500 n³ + A`, let `π`, `B` be as in `New.IsUnitaryRep` with
+/-- Let `λ = l / 2` have gap `500 n³ + A`, let `π`, `B` be as in `DiscreteSeries.IsUnitaryRep` with
 exponent `A`, `ρ` the derivative of `π` along `ι`, and `‖g‖ ^ A • f g` integrable. Suppose (a)
-`f * e_λ = e_λ` for `e_λ = New.HCParam.dsKernel l`; (b) `v` is `K`-highest of weight
-`New.HCParam.lowestKType l`; (c) `ι (Ω v) = c • ι v` for the Casimir operator `Ω = ρ.casimirK 1`,
-with `c ≥ New.HCParam.casimirValue l`. Then `π(f) = ∫ f(g) π(g) dg` fixes `ι v`. -/
+`f * e_λ = e_λ` for `e_λ = DiscreteSeries.HCParam.dsKernel l`; (b) `v` is `K`-highest of weight
+`DiscreteSeries.HCParam.lowestKType l`; (c) `ι (Ω v) = c • ι v` for the Casimir operator `Ω = ρ.casimirK 1`,
+with `c ≥ DiscreteSeries.HCParam.casimirValue l`. Then `π(f) = ∫ f(g) π(g) dg` fixes `ι v`. -/
 theorem integratedRep_fix_of_isKHighest (hg : l.HasLargeGap A) (hu : IsUnitaryRep A π B)
     (hd : IsDerivedAction π ι ρ) (hf : Integrable fun g : USign ε ↦ f g * ‖g.val.val‖ ^ A)
     (hv : l.IsKHighest ρ l.lowestKType v) (hv_casimir : ι (ρ.casimirK 1 v) = ofReal c • ι v)
@@ -624,4 +626,4 @@ theorem integratedRep_fix_of_isKHighest (hg : l.HasLargeGap A) (hu : IsUnitaryRe
     _ = 0 := by simp only [map_integratedRep hu hf, h_orth, smul_zero, integral_zero, sub_zero]
   simpa [h_zero] using hu.pos d (sub_ne_zero.2 h_ne)
 
-end New
+end DiscreteSeries

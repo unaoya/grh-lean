@@ -11,29 +11,29 @@ public import GaloisRepresentations.Existence.General.Algebra.CommutativeAlgebra
 # Divided power ideal, p-adic test rings, tilt, Witt vectors and reduction modulo p
 
 This file sets up basic objects of the p-adic and crystalline comparison, for a prime p.
-O_C = `New.OC` is the ring of integers of ℂ_p, O♭ = `New.Period.OFlat` is its tilt, and
-ξ = `New.Period.xi` generates ker θ in A_inf = W(O♭). The prime p is implicit in `New.Period.OFlat`
-and `New.Period.xi`. The file defines the ideal 𝔡(S) of the x with n! ∣ x^n for all n, and
+O_C = `PadicHodge.OC` is the ring of integers of ℂ_p, O♭ = `PadicHodge.Period.OFlat` is its tilt, and
+ξ = `PadicHodge.Period.xi` generates ker θ in A_inf = W(O♭). The prime p is implicit in `PadicHodge.Period.OFlat`
+and `PadicHodge.Period.xi`. The file defines the ideal 𝔡(S) of the x with n! ∣ x^n for all n, and
 categories of p-complete p-torsion-free test rings. Finally, it collects the commutative algebra of
 flatness, reduction modulo an element and Witt vectors that is used throughout the p-adic
 comparison.
 
 ## Main definitions and results
 
-* `New.Variety.pdIdeal`: the ideal 𝔡(S) of the x with n! ∣ x^n for all n.
-  `New.Variety.pdIdeal_le_comap`: ring maps send 𝔡(B) into 𝔡(k).
-* `New.Variety.IsCompleteTorsionFree` and `New.Variety.CrysTest`: p-torsion-free p-complete rings,
-  and the category of such S-algebras. `New.Variety.CrysTest.restrictScalars` restricts scalars.
-* `New.Variety.baseChangeMap`, `New.Variety.HasFlatBaseChange`: the map M ⊗ H^n(N, Φ) → H^n(N,
+* `Existence.Variety.pdIdeal`: the ideal 𝔡(S) of the x with n! ∣ x^n for all n.
+  `Existence.Variety.pdIdeal_le_comap`: ring maps send 𝔡(B) into 𝔡(k).
+* `NumberFields.Variety.IsCompleteTorsionFree` and `Existence.Variety.CrysTest`: p-torsion-free p-complete rings,
+  and the category of such S-algebras. `Existence.Variety.CrysTest.restrictScalars` restricts scalars.
+* `Existence.Variety.baseChangeMap`, `Existence.Variety.HasFlatBaseChange`: the map M ⊗ H^n(N, Φ) → H^n(N,
   M ⊗ Φ), and the statement that it is bijective for flat M.
-* `New.Variety.IsCell`, `New.Variety.PadicTest`: cells, and p-adic tests, which are non-empty
-  products S of cells with a map from O_C = `New.OC`.
-* `New.Variety.PadicTest.tilt`, `New.Variety.algCompletion`, `New.Variety.wittFunctor`,
-  `New.Variety.periodAlg`: tilt, p-adic completion, Witt vectors, and the completion of T ⊗ W(b)
+* `Existence.Variety.IsCell`, `Existence.Variety.PadicTest`: cells, and p-adic tests, which are non-empty
+  products S of cells with a map from O_C = `PadicHodge.OC`.
+* `Existence.Variety.PadicTest.tilt`, `Existence.Variety.algCompletion`, `PadicHodge.Variety.wittFunctor`,
+  `Existence.Variety.periodAlg`: tilt, p-adic completion, Witt vectors, and the completion of T ⊗ W(b)
   over A_inf.
 
 Notions from other files:
-* `New.Variety.Comparison`: A comparison from F on C to F' on C': a functor φ: C' → C with a natural
+* `Existence.Variety.Comparison`: A comparison from F on C to F' on C': a functor φ: C' → C with a natural
   transformation β: F∘φ → F'.
 
 ## Relation to the literature
@@ -43,11 +43,19 @@ Known; see `GaloisRepresentations.Existence.PadicComparison.Crystalline.Comparis
 sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace NumberFields.Variety.IsReductionMod
+end NumberFields.Variety.IsReductionMod
+namespace Existence.Variety.PadicTest
+end Existence.Variety.PadicTest
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## The divided power ideal and p-complete p-torsion-free test rings
@@ -83,12 +91,12 @@ into `pdIdeal k`. -/
 lemma pdIdeal_le_comap : pdIdeal B ≤ comap f (pdIdeal k) :=
   fun x hx n ↦ by simpa using map_dvd f (hx n)
 
-/-- The quotient map S → S/𝔡(S), where 𝔡(S) = `New.Variety.pdIdeal` S is the ideal of the x with n!
+/-- The quotient map S → S/𝔡(S), where 𝔡(S) = `Existence.Variety.pdIdeal` S is the ideal of the x with n!
 dividing x^n for all n. -/
 abbrev pdQuotientMk : S →+* S ⧸ pdIdeal S := Ideal.Quotient.mk (pdIdeal S)
 
 /-- For a ring homomorphism f: B → k, the induced homomorphism B/𝔡(B) → k/𝔡(k), where 𝔡 is the ideal
-`New.Variety.pdIdeal`. -/
+`Existence.Variety.pdIdeal`. -/
 abbrev pdQuotientMap : B ⧸ pdIdeal B →+* k ⧸ pdIdeal k :=
   quotientMap (pdIdeal k) f (pdIdeal_le_comap f)
 
@@ -97,7 +105,7 @@ complete. -/
 abbrev CrysTest : Type 1 := FullSubcategory fun A : CommAlg S ↦ IsCompleteTorsionFree A
 
 /-- For a ring map r: k → B/𝔡(B), the functor A ↦ A/𝔡(A) from p-torsion-free p-complete B-algebras
-to k-algebras, with 𝔡 the ideal `New.Variety.pdIdeal`. -/
+to k-algebras, with 𝔡 the ideal `Existence.Variety.pdIdeal`. -/
 def pdReduction (r : k →+* B ⧸ pdIdeal B) : CrysTest B ⥤ CommAlg k := by
   -- `A ⧸ pdIdeal A` is a `k`-algebra through `k → B ⧸ pdIdeal B → A ⧸ pdIdeal A`.
   let (A : CrysTest B) := ((pdQuotientMap (algebraMap B A.1)).comp r).toAlgebra
@@ -134,7 +142,7 @@ end CrystallineTests
 ## The test category and coefficient functors
 
 The test category and the coefficient functors of the p-adic comparison theorems. Cohomology
-`New.Variety.H` N F n is an Ext group of functors C → Ab, and `New.Variety.moduleCoeff` makes a
+`Existence.Variety.H` N F n is an Ext group of functors C → Ab, and `Existence.Variety.moduleCoeff` makes a
 functor to modules into coefficients.
 -/
 
@@ -199,7 +207,7 @@ def baseChangeMap (n : ℕ) :
       -- By `push_comp`, as `tensorWith.mk T (t • m) Φ` is `tensorWith.mk T m Φ` followed by `t`.
       exact .symm (push_comp ..).symm
 
-/-- The abelian-group-valued functor N : `New.Variety.AbFunctor` C on C has flat base change: M ⊗_S
+/-- The abelian-group-valued functor N : `Existence.Variety.AbFunctor` C on C has flat base change: M ⊗_S
 H^n(N, Φ) → H^n(N, M ⊗_S Φ) is bijective for all n, all functors Φ to S-modules and all S-flat M. -/
 def HasFlatBaseChange : Prop :=
   ∀ (S T M : Type) [CommRing S] [CommRing T] [Algebra S T] [AddCommGroup M] [Module S M]
@@ -228,13 +236,13 @@ variable (S) [Algebra Ainf T]
 /-! ### Cells and p-adic tests -/
 
 /-- A cell: a p-adically complete, absolutely integrally closed valuation ring T (a domain) in which
-p is not zero. By `New.Variety.not_isUnit_p`, p is then not a unit in T. -/
+p is not zero. By `PadicHodge.Variety.not_isUnit_p`, p is then not a unit in T. -/
 class IsCell extends IsDomain T, ValuationRing T, IsAdicComplete (span {(p : T)}) T,
   IsAbsIntegrallyClosed T where
   /-- `p` is not zero in `T`. -/
   p_ne_zero : (p : T) ≠ 0
 
-/-- A p-adic test: a non-empty family of cells (`New.Variety.IsCell`) with a ring map from O_C to
+/-- A p-adic test: a non-empty family of cells (`Existence.Variety.IsCell`) with a ring map from O_C to
 their product. -/
 structure PadicTest {p : ℕ} [ThePrime p] where
   /-- The index set of the product. -/
@@ -286,7 +294,7 @@ abbrev TiltRing : Type := PreTilt c.ProdRing p
 
 instance : Algebra OFlat c.TiltRing := (tiltMap c.structureMap).toAlgebra
 
-/-- For g in the Galois group `New.Gp` p, which acts on O_C by ring automorphisms, the endofunctor
+/-- For g in the Galois group `NumberFields.Gp` p, which acts on O_C by ring automorphisms, the endofunctor
 of p-adic tests that keeps the ring S and precomposes its structure map O_C → S with the action of
 g. -/
 def twist (g : Gp p) : PadicTest ⥤ PadicTest where
@@ -361,7 +369,7 @@ end PadicTests
 /-!
 ## Flatness, reduction modulo an element and Witt vectors
 
-* `New.Variety.pFlat`: the nonzero nonunit p♭ = ξ mod p of O♭. `New.Variety.IsPerfectTorsionFree` is
+* `Existence.Variety.pFlat`: the nonzero nonunit p♭ = ξ mod p of O♭. `Existence.Variety.IsPerfectTorsionFree` is
   the class of perfect, p♭-torsion-free O♭-algebras.
 -/
 
@@ -385,18 +393,20 @@ deriving instance Algebra (ZMod p), IsScalarTower (ZMod p) OFlat for @CFlat p _
 /-- The element p♭ = ξ mod p of O^♭ = A_inf/p, the zeroth Witt coefficient of ξ. -/
 def pFlat : OFlat := constantCoeff xi
 
-/-- The O^♭-algebra b is perfect and p♭-torsion-free, where p♭ = ξ mod p (`New.Variety.pFlat`). -/
+/-- The O^♭-algebra b is perfect and p♭-torsion-free, where p♭ = ξ mod p (`Existence.Variety.pFlat`). -/
 abbrev IsPerfectTorsionFree (b : CommAlg OFlat) : Prop := PerfectRing b p ∧ IsSMulRegular b pFlat
 
 /-! ### Reduction modulo an integer, flatness and torsion -/
 
-/-- A reduction map modulo `m` (`New.Variety.IsReductionMod`) is onto. -/
-lemma IsReductionMod.surjective {R A B : Type*} [SMul R A] [Zero B] {m : R} {g : A → B}
+open NumberFields.Variety.IsReductionMod in
+/-- A reduction map modulo `m` (`NumberFields.Variety.IsReductionMod`) is onto. -/
+lemma _root_.NumberFields.Variety.IsReductionMod.surjective {R A B : Type*} [SMul R A] [Zero B] {m : R} {g : A → B}
     (h_red : IsReductionMod m g) : Surjective g := h_red.left
 
-/-- For a reduction map `g` modulo `m` (`New.Variety.IsReductionMod`), `g x = 0` exactly when
+open NumberFields.Variety.IsReductionMod in
+/-- For a reduction map `g` modulo `m` (`NumberFields.Variety.IsReductionMod`), `g x = 0` exactly when
 `x = m • y` for some `y`. -/
-lemma IsReductionMod.exact {R A B : Type*} [SMul R A] [Zero B] {m : R} {g : A → B}
+lemma _root_.NumberFields.Variety.IsReductionMod.exact {R A B : Type*} [SMul R A] [Zero B] {m : R} {g : A → B}
     (h_red : IsReductionMod m g) : Exact (m • ·) g := h_red.right
 
 private lemma subsingleton_wittVector {q : ℕ} {R : Type*} [CommRing R] [Subsingleton R] :
@@ -404,7 +414,7 @@ private lemma subsingleton_wittVector {q : ℕ} {R : Type*} [CommRing R] [Subsin
   ⟨fun x y ↦ WittVector.ext fun n ↦ Subsingleton.elim (x.coeff n) (y.coeff n)⟩
 
 /-- For a perfect algebra `S` over a domain `M` of characteristic `p`, the zeroth Witt coefficient
-`W(S) → S` is reduction modulo `p` (`New.Variety.IsReductionMod`). -/
+`W(S) → S` is reduction modulo `p` (`NumberFields.Variety.IsReductionMod`). -/
 lemma isReductionMod_constantCoeff [IsDomain M] [CharP M p] [PerfectRing S p] :
     IsReductionMod p (constantCoeff : WittVector p S →+* S) := by
   refine ⟨constantCoeff_surjective p, ?_⟩
@@ -446,9 +456,9 @@ lemma coeff_lt_eq_zero_iff_exists_p_pow_smul_eq [IsDomain M] [CharP M p] [Perfec
     simp [mul_comm, ← mem_span_singleton', mem_span_p_pow_iff_le_coeff_eq_zero]
 
 /-- Four facts on the Witt vectors `W(S)` of a perfect algebra `S` over a domain `M` of
-characteristic `p`, bundled: `New.Variety.isReductionMod_constantCoeff`,
-`New.Variety.isCompleteTorsionFree_wittVector`, `New.Variety.ker_constantCoeff_eq_span_p` and
-`New.Variety.coeff_lt_eq_zero_iff_exists_p_pow_smul_eq`. -/
+characteristic `p`, bundled: `Existence.Variety.isReductionMod_constantCoeff`,
+`Existence.Variety.isCompleteTorsionFree_wittVector`, `Existence.Variety.ker_constantCoeff_eq_span_p` and
+`Existence.Variety.coeff_lt_eq_zero_iff_exists_p_pow_smul_eq`. -/
 lemma isReductionMod_constantCoeff_and_isCompleteTorsionFree [IsDomain M] [CharP M p]
     [PerfectRing S p] :
     IsReductionMod p (constantCoeff : WittVector p S →+* S) ∧
@@ -469,18 +479,20 @@ lemma pFlat_ne_zero : pFlat ≠ 0 := not_p_dvd_xi ∘ Witt.p_dvd_iff.mpr
 vector is a unit exactly when its zeroth coefficient is. -/
 lemma not_isUnit_pFlat : ¬IsUnit pFlat := prime_xi.not_isUnit ∘ isUnit_iff_isUnit_constantCoeff.mpr
 
+open NumberFields.Variety.IsReductionMod in
 /-- Reduction modulo `m` is kept by tensoring on the left: if `f : M → M'` is reduction modulo `m`
-(`New.Variety.IsReductionMod`: onto, with kernel `m M`), then so is `L ⊗ f`. -/
-lemma IsReductionMod.lTensor (h_red : IsReductionMod m f) : IsReductionMod m (f.lTensor L) := by
+(`NumberFields.Variety.IsReductionMod`: onto, with kernel `m M`), then so is `L ⊗ f`. -/
+lemma _root_.NumberFields.Variety.IsReductionMod.lTensor (h_red : IsReductionMod m f) : IsReductionMod m (f.lTensor L) := by
   -- Tensoring is right exact, and `L ⊗ (m • –)` is multiplication by `m`.
   have h_exact : Exact ((m : End S M).lTensor L) (f.lTensor L) :=
     lTensor_exact L h_red.exact h_red.surjective
   have h_smul : (m : End S M).lTensor L = m := map_natCast (End.lTensorAlgHom S M L) m
   exact ⟨lTensor_surjective L h_red.surjective, by rwa [h_smul] at h_exact⟩
 
-/-- If `f : M → M'` is reduction modulo `m` (`New.Variety.IsReductionMod`) and `m` kills `L`, then
+open NumberFields.Variety.IsReductionMod in
+/-- If `f : M → M'` is reduction modulo `m` (`NumberFields.Variety.IsReductionMod`) and `m` kills `L`, then
 `f ⊗ L` is bijective. -/
-lemma IsReductionMod.bijective_rTensor (h_red : IsReductionMod m f) (h_kills : ∀ y : L, m • y = 0) :
+lemma _root_.NumberFields.Variety.IsReductionMod.bijective_rTensor (h_red : IsReductionMod m f) (h_kills : ∀ y : L, m • y = 0) :
     Bijective (f.rTensor L) := by
   -- The kernel is the image of `(m • –) ⊗ L`, which vanishes as `m` kills `L`.
   have h_exact : Exact ((m : End S M).rTensor L) (f.rTensor L) :=
@@ -498,7 +510,7 @@ lemma isTorsionFree_of_dvd_pow [IsDomain S] {π : S} (hπ_reg : IsSMulRegular L 
   have h_reg : IsSMulRegular L (s * t) := by simpa only [hs, mul_comm] using hπ_reg.pow n
   exact h_reg.of_mul
 
-/-- Let O = S/m and M' = M/m (`New.Variety.IsReductionMod`), with M' flat over O. If the S-modules M
+/-- Let O = S/m and M' = M/m (`NumberFields.Variety.IsReductionMod`), with M' flat over O. If the S-modules M
 and L have no m-torsion, then L ⊗_S M has no m-torsion either. -/
 lemma isSMulRegular_tensor_of_flat_mod {O : Type} [CommRing O] [Algebra S O] [Module O M']
     [IsScalarTower S O M'] [Flat O M'] (hO_red : IsReductionMod m (Algebra.linearMap S O))
@@ -535,6 +547,6 @@ lemma isSMulRegular_tensor_of_flat_mod {O : Type} [CommRing O] [Algebra S O] [Mo
 
 end ReductionModP
 
-end New.Variety
+end Existence.Variety
 
 end

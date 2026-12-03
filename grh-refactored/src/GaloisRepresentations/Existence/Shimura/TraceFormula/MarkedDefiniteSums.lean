@@ -8,11 +8,11 @@ public import GaloisRepresentations.Existence.Shimura.MarkedOrbits.MarkedPairs
 /-!
 # For a function with a cuspidal type at one place, marked and definite orbit sums agree
 
-* `New.Variety.finsum_orbits_eq_zero_of_free_of_blocks`: a sum over orbits vanishes if it vanishes
+* `Existence.Variety.finsum_orbits_eq_zero_of_free_of_blocks`: a sum over orbits vanishes if it vanishes
   on each block of a partition that the group permutes, with finite support there, and the
   stabiliser of each point where it is non-zero is trivial.
-* `New.Variety.finsum_markedTerm_eq_finsum_definiteTerm`: the marked and the definite sums agree for
-  every weight; `New.Variety.finsum_countTerm_marked_eq_definite` says this in terms of `countTerm`.
+* `Existence.Variety.finsum_markedTerm_eq_finsum_definiteTerm`: the marked and the definite sums agree for
+  every weight; `Existence.Variety.finsum_countTerm_marked_eq_definite` says this in terms of `countTerm`.
 
 Idea: both sums run over the classes of triples `(xK, y, μ)` under `GL n E`. Classes with
 irreducible characteristic polynomial are matched by a change of signs. For a reducible one, an
@@ -21,16 +21,16 @@ translation along it multiplies the terms by a value of the character that is no
 zero on each block.
 
 Notions from other files:
-* `New.Variety.MarkedTriple`: triples `(xK, y, μ)` of an adelic coset, an element `y` of `GL n E`
+* `NumberFields.Variety.MarkedTriple`: triples `(xK, y, μ)` of an adelic coset, an element `y` of `GL n E`
   and an index `μ` of an eigenvalue of `y`.
-* `New.Variety.countTerm`: the term `f(x⁻¹ y⁻¹ x K) * u(charpoly y, μ)` of the class of
+* `Existence.Variety.countTerm`: the term `f(x⁻¹ y⁻¹ x K) * u(charpoly y, μ)` of the class of
   `(xK, y, μ)` if `IsSignedFrame x (eigenReflection ε y μ)` holds (the sign condition), else `0`;
   `ε = True` gives the marked count and `ε = False` the definite count.
-* `New.Variety.conjAtSplit`: places an element of `GL n` over the completion at a split place `w₀`
-  in the adelic similitude group; `New.Variety.dualComponent` is a left inverse.
-* `New.Variety.IsRegularHecke`: `f(x⁻¹ y⁻¹ x K) ≠ 0` forces the characteristic polynomial of `y` to
+* `Existence.Variety.conjAtSplit`: places an element of `GL n` over the completion at a split place `w₀`
+  in the adelic similitude group; `Existence.Variety.dualComponent` is a left inverse.
+* `Existence.Variety.IsRegularHecke`: `f(x⁻¹ y⁻¹ x K) ≠ 0` forces the characteristic polynomial of `y` to
   be separable.
-* `New.Variety.IsCuspidalType`: for every idempotent matrix `e ≠ 0, 1`, the character `χ` is
+* `Existence.Variety.IsCuspidalType`: for every idempotent matrix `e ≠ 0, 1`, the character `χ` is
   non-trivial on the elements of `J` in the unipotent group `1 + e M_n (1 - e)`.
 
 ## Relation to the literature
@@ -44,13 +44,16 @@ and Clozel, Simple algebras, base change and the advanced theory of the trace fo
 §2, after Deligne and Kazhdan.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Function NumberField Matrix Polynomial Set MulAction Pointwise Multiplicative
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 /-! ### Sums over blocks and cosets -/
 
@@ -849,6 +852,6 @@ lemma finsum_countTerm_marked_eq_definite (hN : IsNeat n 𝔑) (hn : Odd (Fintyp
 
 end Comparison
 
-end New.Variety
+end Existence.Variety
 
 end

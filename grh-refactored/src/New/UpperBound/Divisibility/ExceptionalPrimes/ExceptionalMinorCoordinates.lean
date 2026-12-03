@@ -6,6 +6,8 @@ import New.UpperBound.Divisibility.ExceptionalPrimes.MarkOperator
 
 /-! # Coordinates of the marked Hecke image at exceptional primes -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

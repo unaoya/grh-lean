@@ -15,6 +15,8 @@ matching on the diagonal after adding one point to the smaller grid.
 Source: undetermined.
 -/
 
+open New Analysis DiscreteSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section

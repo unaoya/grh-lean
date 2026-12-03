@@ -10,6 +10,8 @@ A main pair at the stage `1 ≤ j ≤ m` has tame part `ω^j` for `ω = D.chiMLo
 is nontrivial precisely at the chosen places because its order there exceeds `m`.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

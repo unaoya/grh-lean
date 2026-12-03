@@ -16,31 +16,31 @@ of characters then gives the source term explicitly.
 
 ## Main definitions and results
 
-* `New.Space.Splitting.IsAdapted.mixedModel`: the mixed Schrödinger–Fock model v ↦ v[a]
-  (`New.Fock.MixedModel`) at the infinite places that D induces.
+* `UnitaryGroups.Space.Splitting.IsAdapted.mixedModel`: the mixed Schrödinger–Fock model v ↦ v[a]
+  (`Weil.Fock.MixedModel`) at the infinite places that D induces.
 * `Exchange.zeroTerm_integrated`: the zero term of v ⊗ f is v[0] ⊗ (zero term of f°).
 * `Exchange.slice_integrated`: the slice at `(t⁻¹)ᴴ x` of v ⊗ f is the real slice of v at
   the real part of x tensored with the slice of f° at the finite part.
-* `New.Exchange.ReadsAt.lift`: a chosen continuous additive section of the map `π` that reads the
+* `Weil.Exchange.ReadsAt.lift`: a chosen continuous additive section of the map `π` that reads the
   components at `S`.
 * `Exchange.slice_localDatum`: if `Φ` factors in an adapted frame, a slice is a scalar times
   a named vector.
 * `Exchange.adaptedFrame`: a base-adapted splitting gives, through `π`, an integral frame over
   `F` in three blocks.
-* `New.Exchange.ReadsAt.homSlice_localDatum`: the source term of `v ⊗ Φ` for `Φ` that is standard
+* `Weil.Exchange.ReadsAt.homSlice_localDatum`: the source term of `v ⊗ Φ` for `Φ` that is standard
   in that frame at the matrices whose first block is `π` of the finite part of the given point.
 
 Notions from other files:
-* `New.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ ιV₀ over E: isotropic frames l, k with
+* `UnitaryGroups.Space.Splitting`: A decomposition V = (lE^p ⊕ kE^p) ⊥ ιV₀ over E: isotropic frames l, k with
   l*Jk = 1 for the hermitian form J of V, an isometry ι from V₀ orthogonal to both, and
   rk V = rk V₀ + 2p.
-* `New.Space.Splitting.IsAdapted`: `D.IsAdapted g t` says that the matrix g⁻¹(l tᴴ⁻¹, k t, ι) of
+* `UnitaryGroups.Space.Splitting.IsAdapted`: `D.IsAdapted g t` says that the matrix g⁻¹(l tᴴ⁻¹, k t, ι) of
   adelic frames has orthonormal columns at the infinite places and integral finite part.
-* `New.𝔸`: The product of one copy of ℂ for each infinite place of E with the finite adeles 𝔸_f:
+* `NumberFields.𝔸`: The product of one copy of ℂ for each infinite place of E with the finite adeles 𝔸_f:
   the adele ring of E when E is totally complex.
-* `New.Space.Splitting.slice`: the slice `f ↦ f[x]` at `x ∈ 𝔸^p`, a bounded map from 𝒮(V) to
+* `UnitaryGroups.Space.Splitting.slice`: the slice `f ↦ f[x]` at `x ∈ 𝔸^p`, a bounded map from 𝒮(V) to
   𝒮(V₀).
-* `New.Exchange.IsBaseAdapted`: The adelic frame (l, k, ι) of the splitting has orthonormal columns
+* `Weil.Exchange.IsBaseAdapted`: The adelic frame (l, k, ι) of the splitting has orthonormal columns
   at every infinite place and integral entries at every finite place.
 * `Exchange.IntegralFrame`: An integral invertible matrix cut into column blocks (K I L), with
   its integral inverse cut into row blocks K′, I′, L′. `adaptedFrame h D` is the frame (k, ι, l) of
@@ -53,20 +53,33 @@ Source: known. The sources are listed in Lib.Weil.MixedModel.ZeroTerm.
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.Splitting
+end UnitaryGroups.Space.Splitting
+namespace UnitaryGroups.Space.Splitting.IsAdapted
+end UnitaryGroups.Space.Splitting.IsAdapted
+namespace New.Exchange
+end New.Exchange
+namespace Weil.Exchange.ReadsAt
+end Weil.Exchange.ReadsAt
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-!
 ## The real mixed model of an adapted splitting
 
-Conventions: `New.Space.integrated V v f` = v ⊗ f is the integral of v(y) ϱ(y) f over the real
-vectors y, so it puts the Fock vector v in place of the real vacuum. f° = `New.Space.projReal V f`
+Conventions: `UnitaryGroups.Space.integrated V v f` = v ⊗ f is the integral of v(y) ϱ(y) f over the real
+vectors y, so it puts the Fock vector v in place of the real vacuum. f° = `UnitaryGroups.Space.projReal V f`
 is the real vacuum projection.
 -/
 
@@ -125,12 +138,13 @@ lemma eq_of_integrated_zeroTerm_eq (hD : D.IsAdapted 1 t) {v u : fockSpace (real
   simpa [h_kill, -map_sub] using
     (V₀.dataInner_integrated (v - u) (v - u) V₀.vacElem V₀.vacElem).symm
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting UnitaryGroups.Space.Splitting.IsAdapted in
 /-- The mixed Schrödinger–Fock model at the infinite places of a splitting `D` adapted at `1` in
 the basis `t`. Its three blocks of directions are the real parts of `l tᴴ⁻¹`, `ι` and `k t`. The
 slice at `a` is the translation by `l tᴴ⁻¹ a` followed by the map of Fock spaces that the zero term
-induces (`New.Space.Splitting.fockSlice`). -/
+induces (`UnitaryGroups.Space.Splitting.fockSlice`). -/
 @[local simp]
-noncomputable def _root_.New.Space.Splitting.IsAdapted.mixedModel (h : D.IsAdapted 1 t) :
+noncomputable def _root_.UnitaryGroups.Space.Splitting.IsAdapted.mixedModel (h : D.IsAdapted 1 t) :
     MixedModel (realSigns E s) (realSigns E s₀) (InfinitePlace E × p) := by
   -- `T` is the map of Fock spaces with `D.zeroTerm (V.integrated v f) = V₀.integrated (T v)
   -- (D.zeroTerm (V.projReal f))` (`hT`). The two laws of `slice` are tested against such vectors by
@@ -221,7 +235,7 @@ end AdaptedMixedModel
 
 `Exchange.lineTermReal` is the map of Fock spaces that the operator `Exchange.lineTerm`
 induces at the infinite places: a slice of the real mixed model
-`New.Space.Splitting.IsAdapted.mixedModel` of the splitting `Exchange.lineTermSplitting`, taken
+`UnitaryGroups.Space.Splitting.IsAdapted.mixedModel` of the splitting `Exchange.lineTermSplitting`, taken
 at a point supported on the last coordinate.
 -/
 
@@ -257,8 +271,8 @@ end Exchange
 /-!
 ## The real slice of a datum in the mixed model
 
-For an adapted splitting `D` of `X` into a hyperbolic part and `W₁` (`New.Space.Splitting`,
-`New.Exchange.IsBaseAdapted`), a vector of the Fock space `New.PairFock` of the pair `(X, V)` is
+For an adapted splitting `D` of `X` into a hyperbolic part and `W₁` (`UnitaryGroups.Space.Splitting`,
+`Weil.Exchange.IsBaseAdapted`), a vector of the Fock space `Weil.PairFock` of the pair `(X, V)` is
 read in the mixed model as a function of a matrix `x` with values in the Fock space of `(W₁, V)`.
 -/
 
@@ -273,15 +287,15 @@ noncomputable def Exchange.realSlice {E : Type} [Field E] [CMType E] [WeilData E
   (isAdapted_homSource D V).mixedModel.slice fun p ↦ (matrixToVec x p.2).1 p.1
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-!
 ## Slices of named data in the mixed model
 
 A vector of the global model is named by a function `Φ` of the components at a set `S` of finite
-places (`New.Exchange.namedVector`). The components are read by a ring map `π : 𝔸f E →+* F`
-(`New.Exchange.ReadsAt`) into a product of local fields `F` with integers `O`
-(`New.SemilocalField`).
+places (`Weil.Exchange.namedVector`). The components are read by a ring map `π : 𝔸f E →+* F`
+(`Weil.Exchange.ReadsAt`) into a product of local fields `F` with integers `O`
+(`NumberFields.SemilocalField`).
 -/
 
 section NamedSlices
@@ -294,41 +308,49 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n n' r r' : Type} {p : Ty
   {t' : r' → ℤˣ} {W : Space E n s} {W' : Space E n' s'} {T : Space E r t} {T' : Space E r' t'}
   {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F}
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 /-- A chosen continuous additive section of `π` that takes `π x` to `idem S * x`, where `idem S` is
 the idempotent of `𝔸f E` that is 1 at the places of `S` and 0 elsewhere
 (`ReadsAt.continuous_lift_and_apply_lift`). -/
-def _root_.New.Exchange.ReadsAt.lift (h : ReadsAt S π) : F →+ 𝔸f E := h.exists_section.2.choose
+def _root_.Weil.Exchange.ReadsAt.lift (h : ReadsAt S π) : F →+ 𝔸f E := h.exists_section.2.choose
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
-lemma _root_.New.Exchange.ReadsAt.continuous_lift_and_apply_lift (h : ReadsAt S π) :
+lemma _root_.Weil.Exchange.ReadsAt.continuous_lift_and_apply_lift (h : ReadsAt S π) :
     Continuous h.lift ∧ (∀ y : F, π (h.lift y) = y) ∧ ∀ x : 𝔸f E, h.lift (π x) = idem S * x :=
   h.exists_section.2.choose_spec
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
-lemma _root_.New.Exchange.ReadsAt.continuous_lift (h : ReadsAt S π) : Continuous h.lift :=
+lemma _root_.Weil.Exchange.ReadsAt.continuous_lift (h : ReadsAt S π) : Continuous h.lift :=
   h.continuous_lift_and_apply_lift.1
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
-lemma _root_.New.Exchange.ReadsAt.apply_lift (h : ReadsAt S π) (y : F) : π (h.lift y) = y := by
+lemma _root_.Weil.Exchange.ReadsAt.apply_lift (h : ReadsAt S π) (y : F) : π (h.lift y) = y := by
   obtain ⟨-, h_section, -⟩ := h.continuous_lift_and_apply_lift
   exact h_section y
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
-lemma _root_.New.Exchange.ReadsAt.lift_apply (h : ReadsAt S π) (x : 𝔸f E) : h.lift (π x) = idem S * x := by
+lemma _root_.Weil.Exchange.ReadsAt.lift_apply (h : ReadsAt S π) (x : 𝔸f E) : h.lift (π x) = idem S * x := by
   obtain ⟨-, -, h_idem⟩ := h.continuous_lift_and_apply_lift
   exact h_idem x
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 /-- The additive character `y ↦ selfDualAddChar E (σ y)` of `F` (`selfDualAddChar E` is the
 character of `𝔸f E` for which `Ô E` is self-dual), where `σ = h.lift` is a chosen section of `π`
 with `σ (π x) = idem S * x`. -/
-def _root_.New.Exchange.ReadsAt.ψ (h : ReadsAt S π) : AddChar F ℂ := (selfDualAddChar E).compAddMonoidHom h.lift
+def _root_.Weil.Exchange.ReadsAt.ψ (h : ReadsAt S π) : AddChar F ℂ := (selfDualAddChar E).compAddMonoidHom h.lift
 
-lemma _root_.New.Exchange.ReadsAt.psi_apply (h : ReadsAt S π) (z : 𝔸f E) : h.ψ (π z) = selfDualAddChar E (idem S * z) :=
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
+lemma _root_.Weil.Exchange.ReadsAt.psi_apply (h : ReadsAt S π) (z : 𝔸f E) : h.ψ (π z) = selfDualAddChar E (idem S * z) :=
   congrArg (selfDualAddChar E) (h.lift_apply z)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 /-- If `π` reads the components at `S`, the induced character `h.ψ` of `F` has conductor the ring
 of integers `O`: it is continuous, and `h.ψ (t * ·)` is trivial on `O` exactly for `t ∈ O`. -/
-lemma _root_.New.Exchange.ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) : HasIntegralConductor h.ψ := by
+lemma _root_.Weil.Exchange.ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) : HasIntegralConductor h.ψ := by
   refine ⟨continuous_selfDualAddChar.comp h.continuous_lift, fun t ↦ ?_⟩
   -- Write `t = π x`; the claim becomes the self-duality of `Ô E` for `idem S * x`.
   have π_surj : Function.Surjective π := fun y ↦ ⟨h.lift y, h.apply_lift y⟩
@@ -346,11 +368,12 @@ lemma _root_.New.Exchange.ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) : 
           rw [← map_mul, h.psi_apply, mul_mul_mul_comm, idem_mul_self]
       _ = 1 := h_triv (idem S * u) ((h.mem_iff u).1 hs)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] [DecidableEq p] in
 /-- If `π : 𝔸f E →+* F` reads the components at `S`, then applying it coordinatewise carries the
 Haar measure of finite adelic vectors (mass one on the integral vectors), restricted to the
 vectors integral at the places outside `S`, to the volume on `p → F`. -/
-lemma _root_.New.Exchange.ReadsAt.measurePreserving_comp (h : ReadsAt S π) :
+lemma _root_.Weil.Exchange.ReadsAt.measurePreserving_comp (h : ReadsAt S π) :
     MeasurePreserving (fun b : p → 𝔸f E ↦ π ∘ b)
       ((latticeMeasure E p).restrict (integralBox p Sᶜ)) volume := by
   have π_cont : Continuous π := h.exists_section.1
@@ -374,12 +397,13 @@ lemma _root_.New.Exchange.ReadsAt.measurePreserving_comp (h : ReadsAt S π) :
       isOpen_integralBox.measurableSet h_lift (.univ_pi fun _ ↦ isCompact_O.measurableSet)
   simpa [volume_O, volume_pi, latticeMeasure_stdLattice] using h_proportional
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 open scoped Classical in
 /-- Suppose that at the points with coordinates `(π x, z, y)` in the frame `D.frameAt 1 u` a
 continuous function `Φ` is the product of the `f i (z i)`, cut off to `O`, times `Ψ y`. Then the
 partial Fourier integral `sliceDatum` of `Φ` at the finite part of `x` is the product of the Fourier
 integrals of the `f i` over `O` times `Ψ`. -/
-lemma _root_.New.Exchange.ReadsAt.sliceDatum_eq_prod_setIntegral_smul (h : ReadsAt S π)
+lemma _root_.Weil.Exchange.ReadsAt.sliceDatum_eq_prod_setIntegral_smul (h : ReadsAt S π)
     {D : (W'.hom T').Splitting (W.hom T) p} {u : GL p (𝔸 E)} {Φ : Matrix r' n' F → ℂ}
     (hΦ_cont : Continuous Φ) (x : p → 𝔸 E) {Ψ : Matrix r n F → ℂ} (f : p → F → ℂ)
     (h_prod : ∀ (y : Matrix r n F) (z : p → F),
@@ -508,9 +532,9 @@ end NamedSlices
 /-!
 ## Slices of data standard in an integral frame
 
-`New.Exchange.ReadsAt.homSlice_localDatum` computes the term `New.Space.Splitting.homSlice` of a
-datum `v ⊗ Φ` (`New.Exchange.localDatum`) for a base-adapted splitting `D`
-(`New.Exchange.IsBaseAdapted`), when the function `Φ` of the components at `S` agrees with a
+`Weil.Exchange.ReadsAt.homSlice_localDatum` computes the term `UnitaryGroups.Space.Splitting.homSlice` of a
+datum `v ⊗ Φ` (`Weil.Exchange.localDatum`) for a base-adapted splitting `D`
+(`Weil.Exchange.IsBaseAdapted`), when the function `Φ` of the components at `S` agrees with a
 standard datum (`Exchange.IntegralFrame.stdDatum`) of the integral frame of `D` on the matrices
 with the given first block.
 -/
@@ -565,20 +589,22 @@ lemma IntegralFrame.stdDatum_blocks (A : IntegralFrame F m n b) (G : Matrix a (b
     mul_fromCols,
     A.blocks_mul_K k l w, hI, hL]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 open scoped Classical in
 /-- Orthogonality of characters: the integral of `t ↦ h.ψ (c * t)` over `O` is `1` if `c` lies in
 `O` and `0` otherwise, since `h.ψ` has conductor `O` and `O` has volume one. -/
-lemma _root_.New.Exchange.ReadsAt.setIntegral_psi_mul (h : ReadsAt S π) (c : F) :
+lemma _root_.Weil.Exchange.ReadsAt.setIntegral_psi_mul (h : ReadsAt S π) (c : F) :
     ∫ t : F in (O : Subring F), h.ψ (c * t) = if c ∈ O then 1 else 0 := by
   obtain ⟨-, h_conductor⟩ := h.hasIntegralConductor_psi
   simpa [volume_O, Measure.real, h_conductor] using
     setIntegral_char (ν := volume) (M := O.toAddSubgroup) isOpen_O (χ := fun t ↦ h.ψ (c * t))
       fun s t ↦ by rw [mul_add, h.ψ.map_add_eq_mul]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 omit [WeilData E] in
 /-- A finite adele `c` is integral exactly when it is integral off `S` and its conjugate, on the
 conjugate of `S` (read by `π (star c)`), and on `S` (read by `π c`). -/
-lemma _root_.New.Exchange.ReadsAt.mem_Ô_iff (h : ReadsAt S π) (c : 𝔸f E) :
+lemma _root_.Weil.Exchange.ReadsAt.mem_Ô_iff (h : ReadsAt S π) (c : 𝔸f E) :
     c ∈ Ô E ↔ idem S.conjClosureᶜ * c ∈ Ô E ∧ π (Star.star c) ∈ O ∧ π c ∈ O := by
   have h_star : π (Star.star c) ∈ O ↔ idem (Star.star ⁻¹' S) * c ∈ Ô E := h.star.mem_iff c
   rw [h_star, h.mem_iff, idem_mul_mem_Ô, idem_mul_mem_Ô, idem_mul_mem_Ô, mem_Ô]
@@ -588,6 +614,7 @@ lemma _root_.New.Exchange.ReadsAt.mem_Ô_iff (h : ReadsAt S π) (c : 𝔸f E) :
   · exact hw.elim (h_on w) (h_conj w)
   · exact h_off w hw
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 open scoped Classical in
 /-- Let `Φ` be a Schwartz–Bruhat function, and write `y` for the finite part of `x`. Suppose that
 on the matrices `w` whose first block in the frame of `D` is `π y`, the function `Φ` is `G` of the
@@ -595,7 +622,7 @@ first two blocks if `w` is integral and `0` otherwise (`stdDatum`). Then `D.homS
 by the map that is the given point on the `k`-frame, then take the zero term) of `v ⊗ Φ`
 (`localDatum`) at `scaleIdele E • x` is zero unless `y` is integral; then it is `vacuumFactor`
 times the real slice of `v` at `x` tensored with the function `z ↦ G (π y, z)` on integral `z`. -/
-lemma _root_.New.Exchange.ReadsAt.homSlice_localDatum [Fintype a] [DecidableEq a]
+lemma _root_.Weil.Exchange.ReadsAt.homSlice_localDatum [Fintype a] [DecidableEq a]
     (D : X.Splitting W₁ b) (V : Space E a t) (h : ReadsAt S π)
     [IsBaseAdapted D] {G : Matrix a (b ⊕ n) F → ℂ} {Φ : Matrix a m F → ℂ} {U : Set (Matrix a m F)}
     (hΦ : Φ ∈ schwartzBruhat U) (x : Matrix a b (𝔸 E)) (v : PairFock E r t)

@@ -10,37 +10,42 @@ public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 Functions on finite adelic vectors that only see the components at a set `S` of finite places, and
 the action of the Heisenberg group on them when `S` is disjoint from its conjugate.
 
-* `New.IsSchwartzBruhat S Ψ`: `Ψ` is Schwartz–Bruhat above `S`. Examples are the indicator
-  `New.boxIndicator` of the vectors integral on `S` and the coset functions `New.cosetIndicator`.
-* `New.IsSchwartzBruhat.eq_sum_cosetIndicator`, `New.IsSchwartzBruhat.mem_of_cosets`: such a
+* `Weil.IsSchwartzBruhat S Ψ`: `Ψ` is Schwartz–Bruhat above `S`. Examples are the indicator
+  `Weil.boxIndicator` of the vectors integral on `S` and the coset functions `Weil.cosetIndicator`.
+* `Weil.IsSchwartzBruhat.eq_sum_cosetIndicator`, `Weil.IsSchwartzBruhat.mem_of_cosets`: such a
   function is a finite linear combination of coset functions.
-* `New.schrodingerAct`: the Schrödinger model, with the Heisenberg law
-  `New.schrodingerAct_schrodingerAct`. `New.semichar_smul_schrodingerAct` gives its form in the
+* `Weil.schrodingerAct`: the Schrödinger model, with the Heisenberg law
+  `Weil.schrodingerAct_schrodingerAct`. `Weil.semichar_smul_schrodingerAct` gives its form in the
   normalisation that represents the lattice, and its vacuum is the box function
-  (`New.schrodingerAct_boxIndicator`).
-* `New.Space.mem_range_schrodingerCombination`: every Schwartz–Bruhat function above `S` is a finite
+  (`Weil.schrodingerAct_boxIndicator`).
+* `UnitaryGroups.Space.mem_range_schrodingerCombination`: every Schwartz–Bruhat function above `S` is a finite
   combination of Heisenberg translates of the box function.
 
 Notions from other files:
-* `New.idem S`: the finite adele with component 1 at the places of `S` and 0 elsewhere, so that
+* `NumberFields.idem S`: the finite adele with component 1 at the places of `S` and 0 elsewhere, so that
   `idem S • x` is the part of `x` at `S`.
-* `New.stdLattice.selfDualAddChar`: a character of the finite adeles for which `Ô^n` is its own dual
+* `Weil.stdLattice.selfDualAddChar`: a character of the finite adeles for which `Ô^n` is its own dual
   under the pairing `selfDualAddChar E (y* x)`.
 * `Set.conjClosure`: the set `S ∪ S̄` of the places in `S` and their complex conjugates;
   `Set.IsConjDisjoint S` says that `S` and `S̄` are disjoint.
-* `New.stdLattice.half` is `1 / 2`, `New.stdLattice.traceOneAdele` an integer `c₀` with
-  `c₀ + c̄₀ = 1`, and `New.stdLattice.semichar x` is `selfDualAddChar E (c₀ / 2 * x* x)`.
+* `Weil.stdLattice.half` is `1 / 2`, `Weil.stdLattice.traceOneAdele` an integer `c₀` with
+  `c₀ + c̄₀ = 1`, and `Weil.stdLattice.semichar x` is `selfDualAddChar E (c₀ / 2 * x* x)`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 open Matrix SemilocalField
 
@@ -63,9 +68,9 @@ lemma isPrimitiveMatrix_iff_int_and_unit_det {A : Matrix n n F} :
     fun ⟨hA, _, c, hc, h⟩ ↦
       ⟨hA, c • A.adjugate, hA.adjugate.smul hc, by simp [adjugate_mul, smul_smul, h]⟩⟩
 
-end New
+end Weil
 
-namespace New
+namespace Weil
 
 open NumberField Filter MeasureTheory Matrix ComplexConjugate AddSubgroup QuotientAddGroup
   OpenAddSubgroup Quotient stdLattice Submodule AddChar Set Prod
@@ -170,7 +175,7 @@ lemma schrodingerAct_apply [WeilData E] (y x : n → 𝔸f E) (f : (n → 𝔸f 
   rfl
 
 /-- The linear map sending finitely supported coefficients c_y to the function ∑ c_y
-`New.schrodingerAct` S y applied to the indicator of vectors integral on S. -/
+`Weil.schrodingerAct` S y applied to the indicator of vectors integral on S. -/
 abbrev schrodingerCombination [WeilData E] : ((n → 𝔸f E) →₀ ℂ) →ₗ[ℂ] (n → 𝔸f E) → ℂ :=
   Finsupp.lift ((n → 𝔸f E) → ℂ) ℂ (n → 𝔸f E) (schrodingerAct S · (boxIndicator n S))
 
@@ -283,7 +288,7 @@ lemma eq_sum_cosetIndicator (t : (𝔸f E)ˣ)
 
 open scoped Pointwise in
 /-- For `Ψ` Schwartz–Bruhat above `S` (instance `hΨ`) and a continuous `F`, the product `F Ψ` is
-integrable on the vectors integral off `S`, for the measure `New.latticeMeasure` that gives `Ô^n`
+integrable on the vectors integral off `S`, for the measure `Weil.latticeMeasure` that gives `Ô^n`
 mass one. -/
 lemma integrableOn_mul {F : (n → 𝔸f E) → ℂ} (hF : Continuous F) :
     IntegrableOn (fun x : n → 𝔸f E ↦ F x * Ψ x) (integralBox n Sᶜ) (latticeMeasure E n) := by
@@ -390,7 +395,7 @@ omit [DecidableEq n]
 
 include hS in
 /-- The Heisenberg law, for `S` disjoint from its conjugate (hypothesis `hS`): the operators compose
-up to the bicharacter `β` of `New.stdLattice.finHeisenberg` at the parts of `y` and `y'` at
+up to the bicharacter `β` of `Weil.stdLattice.finHeisenberg` at the parts of `y` and `y'` at
 `S ∪ S̄`. -/
 lemma schrodingerAct_schrodingerAct (y y' : n → 𝔸f E) (f : (n → 𝔸f E) → ℂ) :
     schrodingerAct S y (schrodingerAct S y' f) =
@@ -552,6 +557,7 @@ instance (y : n → 𝔸f E) : IsSchwartzBruhat S (schrodingerAct S y Ψ) := by
 
 /-! ### Translates of the box function span -/
 
+open UnitaryGroups.Space in
 /-- Let `E` be a CM number field with Weil data (instances `CMType E`, `WeilData E`; they fix the
 character in `schrodingerAct`), `n` a finite index type and `S` a set of finite places of `E`
 disjoint from its complex conjugate. Let `Φ` be a function on finite adelic `n`-vectors that is
@@ -560,7 +566,7 @@ compact support there. Then `Φ` is a finite combination of Heisenberg translate
 function: there are finitely supported coefficients `c` with
 `Φ = ∑ c y • schrodingerAct S y (boxIndicator n S)`, which is `schrodingerCombination S c`. Here
 `boxIndicator n S` is the indicator of the vectors integral at every place of `S`. -/
-lemma _root_.New.Space.mem_range_schrodingerCombination {S : Set (FinPlace E)}
+lemma _root_.UnitaryGroups.Space.mem_range_schrodingerCombination {S : Set (FinPlace E)}
     (hS : S.IsConjDisjoint) {Φ : (n → 𝔸f E) → ℂ} (hΦ : IsSchwartzBruhat S Φ) :
     ∃ c : (n → 𝔸f E) →₀ ℂ, schrodingerCombination S c = Φ := by
   classical
@@ -644,6 +650,6 @@ lemma _root_.New.Space.mem_range_schrodingerCombination {S : Set (FinPlace E)}
 
 end IsSchwartzBruhat
 
-end New
+end Weil
 
 end

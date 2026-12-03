@@ -11,7 +11,7 @@ Let `d ≡ 7` modulo `8` be a prime, `C` a lattice with complex multiplication b
 `θ(π_p z) / θ(z) ^ q_p` is `1` modulo `π_p` in `𝒪[[y]]`. For `g = -log θ` it follows that
 `q_p g(z) - g(π_p z)` lies in `π_p 𝒪[[y]]`. Independently of this congruence, it shows by a
 recursion that at an inert prime the coefficient of `z ^ (p - 1)` in `x` is a unit; this is used in
-the last step for the exponent on one curve (`New.CMLattice.norm_coeff_exponentSeries_eq_one`).
+the last step for the exponent on one curve (`ThetaFunction.CMLattice.norm_coeff_exponentSeries_eq_one`).
 
 Notions from other files:
 * `chiK d p` is the Legendre symbol `(p / d)`: it is `1`, `-1`, `0` when `p` is split, inert,
@@ -29,11 +29,11 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.CMLattice.thetaRescaleQuotientSubOneDivPrime_spec`: at a non-split prime `p` the
+* `ThetaFunction.CMLattice.thetaRescaleQuotientSubOneDivPrime_spec`: at a non-split prime `p` the
   quotient `θ(π_p z) / θ(z) ^ q_p` is `1` modulo `π_p` in `𝒪[[y]]`.
-* `New.CMLattice.negLogThetaFrobeniusQuotient_spec`: `q_p g(z) - g(π_p z) ∈ π_p 𝒪[[y]]` for
+* `ThetaFunction.CMLattice.negLogThetaFrobeniusQuotient_spec`: `q_p g(z) - g(π_p z) ∈ π_p 𝒪[[y]]` for
   `g = -log θ`.
-* `New.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`: at an inert prime `p` the coefficient
+* `ThetaFunction.CMLattice.norm_coeff_taylorVia_translatedX_eq_one`: at an inert prime `p` the coefficient
   of `z ^ (p - 1)` in the series `x` is a unit.
 -/
 
@@ -44,13 +44,15 @@ The quotient `θ(π_p z) / θ(z) ^ q_p` is a polynomial in `x` of degree less th
 congruence can be checked below the degree `q_p`, where `π_p g` is integral.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section FrobeniusCongruence
 
 open PowerSeries IsUltrametricDist
 
-namespace New
+namespace ThetaFunction
 variable {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
 
 variable [PadicPlace p]
@@ -226,7 +228,7 @@ lemma negLogThetaFrobeniusQuotient_spec (hp : chiK d p ≠ 1) :
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end FrobeniusCongruence
 
@@ -241,7 +243,7 @@ section SupersingularCoeff
 
 open PowerSeries IsUltrametricDist
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 section Derivatives
 variable {d : ℕ} (C : CMLattice d)
@@ -377,6 +379,6 @@ lemma norm_coeff_taylorVia_translatedX_eq_one (hp : chiK d p = -1) :
     C.norm_coeff_pow_taylorVia_translatedX_lt_one hp hp_eq h_lt le_rfl
   simp [show p - 1 = 2 * m by omega, C.coeff_two_mul_taylorVia_translatedX_pow m] at h_last
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 end SupersingularCoeff

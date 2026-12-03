@@ -8,21 +8,29 @@ public import AutomorphicTheory.Weil.DualPair.TwoEdges
 
 /-! # Stability of standard data under the finite Weil action -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace ClassField.AutChar
+end ClassField.AutChar
+namespace ClassField.AutChar.HasWeight
+end ClassField.AutChar.HasWeight
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaFunction
 
 variable {E : Type} [Field E] [CMType E] {p : ℕ} {n : Type} [Fintype n] [DecidableEq n]
   [Fact p.Prime]
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- Let the automorphic character `a` of the norm-one adeles have weight `e` (its exponents at the
 infinite places) and tame part `ψ` (its characters of the residue fields), and let the finite adelic
-unitary point `g` be integral above `p`. Then the value of `a` at `New.detFin s g`, the determinant
+unitary point `g` be integral above `p`. Then the value of `a` at `UnitaryGroups.detFin s g`, the determinant
 of `(1, g)` in the unitary group of signature `s`, has norm `1` under every ring homomorphism
 `ι : ℂ → ℂ_p`. -/
-lemma AutChar.HasWeight.norm_apply_detFin_eq_one {ι : ℂ →+* ℂ_[p]} {g : Gf E n} {a : AutChar E}
+lemma _root_.ClassField.AutChar.HasWeight.norm_apply_detFin_eq_one {ι : ℂ →+* ℂ_[p]} {g : Gf E n} {a : AutChar E}
     {e : NumberField.InfinitePlace E → ℤ} {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     {s : n → ℤˣ} [ha : a.HasWeight e ψ] (hg : g ∈ integralAbove n p) :
     ‖ι (a.val (detFin s g))‖ = 1 := by
@@ -37,16 +45,19 @@ lemma AutChar.HasWeight.norm_apply_detFin_eq_one {ι : ℂ →+* ℂ_[p]} {g : G
   simp only [ha.norm_padic_eq_prod ι (detFin s g) (by simp [funext_iff]), h_unit, one_zpow,
     Finset.prod_const_one]
 
-end New
+end ThetaFunction
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open Finset Complex Matrix Space Submodule NumberField
 
 open Valued in
 /-- Let `E` be a CM field with Weil data, of which only the splitting character `υ` (a Hecke
-character of `E`) is used. For `g` in the finite adelic unitary group `New.Gf E n` of matrices
-indexed by `n`, the multiplier `New.finMultiplier g` is `υ(det u) |det u|^(-1/2)`, where `u` is a
+character of `E`) is used. For `g` in the finite adelic unitary group `UnitaryGroups.Gf E n` of matrices
+indexed by `n`, the multiplier `Weil.finMultiplier g` is `υ(det u) |det u|^(-1/2)`, where `u` is a
 chosen invertible finite adelic matrix with `u Ôⁿ = Ôⁿ ∩ g⁻¹ Ôⁿ`. If `g` and `g⁻¹` are integral at
 the places above the prime `p`, its image under every ring homomorphism `ι : ℂ → ℂ_p` has norm
 `1`. -/
@@ -159,6 +170,8 @@ lemma omega_mem_standardData {g : Gf (P.E s) n} (hg : g ∈ integralAbove n p)
   | add f f' _ _ hf hf' => simpa using add_mem hf hf'
   | smul c f _ hf => simpa using smul_mem _ c hf
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

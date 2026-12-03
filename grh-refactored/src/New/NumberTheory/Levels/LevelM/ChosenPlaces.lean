@@ -26,10 +26,10 @@ is `D.logX`.
   chosen place it is the q₂-th power of a character `New.Data.chiMLocalRoot` of order q₂².
 * `New.Data.chiZero`, `New.Data.chiM`: characters of U(1)(𝔸) of weight -w₀ and trivial tame part,
   and of weight 0 and tame part `New.Data.chiMLocal`. By
-  `New.AutChar.exists_hasWeight_of_prod_eq_one` they exist because the formula of
-  `New.AutChar.HasWeight` gives 1 on the integral rational points of U(1), which are q₁-th roots of
+  `ClassField.AutChar.exists_hasWeight_of_prod_eq_one` they exist because the formula of
+  `ClassField.AutChar.HasWeight` gives 1 on the integral rational points of U(1), which are q₁-th roots of
   unity (`New.Data.exists_char_hasWeight`).
-* `New.Data.hasLogBound_deltaE`: at every infinite place the generator `New.Parameters.deltaE` of
+* `New.Data.hasLogBound_deltaE`: at every infinite place the generator `CyclotomicTower.Parameters.deltaE` of
   the different has absolute value in `[x ^ 10, x ^ 12]`.
 * `New.Data.rootDisc_mem_Icc`, `New.Data.hasLogBound_rootDisc`: so does the root discriminant
   `New.Data.rootDisc`, their geometric mean. The class `D.HasLogBound u F l` says `|F| ≤ exp l` for
@@ -40,14 +40,16 @@ Notions from other files:
 * `New.Data.E`: The field E = K(ζ), ζ a primitive root of unity of order q₁, a multiple of q₀ that
   depends on the exponent s = `D.towerExp` of the data; `New.Data.Φ` is the type of its infinite
   places.
-* `New.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
+* `ClassField.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
   the CM field E, trivial on elements coming from E.
-* `New.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
+* `ClassField.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
   trivial, and μ(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) whenever u has integral finite part.
-* `New.Parameters.q₂`: The natural number q₂ = (q₀d)^(s+6); q₂² divides p_i - 1.
+* `CyclotomicTower.Parameters.q₂`: The natural number q₂ = (q₀d)^(s+6); q₂² divides p_i - 1.
 * `New.Data.liftWeight`: The number w_j(σ) = κ(σ) + (j + 1/2) Δ, with κ = `New.Data.weight`, the gap
   Δ = `New.Data.gap` and Δ/2 = `New.Data.halfGap`.
 -/
+
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -313,18 +315,18 @@ lemma zetaExponent_integral_spec {γ : unitary D.E} (hγ : IsIntegral ℤ (γ : 
   exact (zetaExponent_spec h_order).2
 
 /-- For every k, the product ∏_v γ_v^{w₀(v)} over the infinite places v of E is 1 at γ = ζ^k. Here
-γ_v = `New.Φ v γ` is the image of γ under the complex embedding chosen at v, and
+γ_v = `NumberFields.Φ v γ` is the image of γ under the complex embedding chosen at v, and
 ζ = `P.ζ D.towerExp` is the primitive root of unity of order q₁ = `D.q₁` in E. The exponent
 w₀(v) = `D.liftWeight 0 v` is the natural number κ(v) + r⁸, where κ(v) = `D.weight v` is a multiple
 of q₁ given with the data and r⁸ = `D.halfGap` does not depend on v. -/
 lemma prod_phi_zeta_pow_pow_liftWeight_zero_eq_one (k : ℕ) :
-    ∏ v : D.Φ, New.Φ v (P.ζ D.towerExp ^ k) ^ D.liftWeight 0 v = 1 := by
+    ∏ v : D.Φ, NumberFields.Φ v (P.ζ D.towerExp ^ k) ^ D.liftWeight 0 v = 1 := by
   -- The weight `D.liftWeight 0` is `halfGap` mod `q₁` at every place, and `ζ` has norm `1` to `K`.
   have h_weight (v : D.Φ) : D.liftWeight 0 v ≡ D.halfGap [MOD D.q₁] := by
     simpa [liftWeight_eq] using (D.q₁_dvd_weight v).modEq_zero_nat.add_right D.halfGap
   have h_pow : (P.ζ D.towerExp ^ k) ^ D.q₁ = 1 := by
     rw [pow_right_comm, isPrimitiveRoot_zeta.pow_eq_one, one_pow]
-  calc _ = ∏ v : D.Φ, New.Φ v ((P.ζ D.towerExp ^ k) ^ D.halfGap) :=
+  calc _ = ∏ v : D.Φ, NumberFields.Φ v ((P.ζ D.towerExp ^ k) ^ D.halfGap) :=
         prod_congr rfl fun v _ ↦ by rw [← map_pow, pow_eq_pow_of_modEq (h_weight v) h_pow]
     _ = Algebra.norm P.K ((P.ζ D.towerExp ^ k) ^ D.halfGap) := prod_phi_eq_norm
     _ = 1 := by simp [norm_zeta_eq_one]
@@ -347,7 +349,7 @@ lemma exists_char_hasWeight (a n : ℕ) :
   have hk : P.ζ D.towerExp ^ k = γ := D.zetaExponent_integral_spec (algebraMap_mem_Ô.1 hγ)
   have hγ_pow : (γ : D.E) ^ D.q₁ = 1 := by
     rw [← hk, pow_right_comm, isPrimitiveRoot_zeta.pow_eq_one, one_pow]
-  have h_inf : ∏ v : D.Φ, New.Φ v (γ : D.E) ^ (-a * D.liftWeight 0 v : ℤ) = 1 := by
+  have h_inf : ∏ v : D.Φ, NumberFields.Φ v (γ : D.E) ^ (-a * D.liftWeight 0 v : ℤ) = 1 := by
     simp_rw [mul_comm (-a : ℤ), zpow_mul, zpow_natCast, prod_zpow, ← hk,
       D.prod_phi_zeta_pow_pow_liftWeight_zero_eq_one, one_zpow]
   rw [h_inf, one_mul]

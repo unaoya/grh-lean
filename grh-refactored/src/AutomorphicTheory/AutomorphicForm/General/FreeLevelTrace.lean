@@ -10,9 +10,11 @@ In the coordinates given by evaluation at double-coset representatives, right
 translation moving every class has zero diagonal blocks and hence zero trace.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open DoubleCoset Filter Function LinearMap Module HasFiniteType
 
@@ -64,6 +66,6 @@ theorem trace_eq_zero_of_rightTranslation_moves_classes [Module.Finite ℂ W]
     rw [LinearMap.trace_comp_comm', h_diagonal c, map_zero]
   exact (LinearMap.trace_conj' T coords).symm.trans h_trace
 
-end New
+end AutomorphicForm
 
 end

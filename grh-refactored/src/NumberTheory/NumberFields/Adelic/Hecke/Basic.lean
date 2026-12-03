@@ -8,25 +8,25 @@ public import Foundations.Analysis.General.Measure.HaarNormalisation
 
 For an abstract group `G` with subgroups `Γ`, `K`, `H` and a representation `π` over a commutative
 semiring, this file defines the level space of `K`, Hecke operators and weighted class sums over
-`Γ \ G / K`. The Hecke operator `New.heckeFun π K f = ∑ f(g) π(g)` sums over chosen representatives
+`Γ \ G / K`. The Hecke operator `NumberFields.heckeFun π K f = ∑ f(g) π(g)` sums over chosen representatives
 `g` of `G ⧸ K` and is applied to vectors fixed by `K`. When `f (g * k) = f g` for `k ∈ K` and `v` is
 such a vector, the term `f g • π g v` depends only on the coset `g K`. The file proves that, under
 this condition, the value at `v` does not depend on the choice of representatives.
 
 ## Main definitions and results
 
-* `New.levelSpace`: the vectors on which `K` acts through a character `χ`.
-* `New.projectedLevelSpace`: the image of an idempotent acting on the vectors of level `K`
+* `NumberFields.levelSpace`: the vectors on which `K` acts through a character `χ`.
+* `NumberFields.projectedLevelSpace`: the image of an idempotent acting on the vectors of level `K`
   and character `χ`.
-* `New.heckeFun`, `New.heckeCoset`: the operator `∑ f(g) π(g)` over chosen representatives of
+* `NumberFields.heckeFun`, `NumberFields.heckeCoset`: the operator `∑ f(g) π(g)` over chosen representatives of
   `G / K`, and its value on the indicator function of a double coset `K g K`.
-* `New.classAut`, `New.classSum`: the stabiliser `Γ ∩ g K g⁻¹`, and the sum over `Γ \ G / K`
+* `NumberFields.classAut`, `NumberFields.classSum`: the stabiliser `Γ ∩ g K g⁻¹`, and the sum over `Γ \ G / K`
   weighted by the inverse orders of the stabilisers.
-* `New.relIndex_mul_measure_inf`, `New.measure_inter_eq_inv_relIndex`: for `K` compact and `H` open,
+* `Analysis.relIndex_mul_measure_inf`, `NumberFields.measure_inter_eq_inv_relIndex`: for `K` compact and `H` open,
   the volume of `H ∩ K` times the index `[K : H ∩ K]` is the volume of `K`.
-* `New.heckeFun_eq_sum`, `New.heckeFun_eq_sum_pullback`: on a vector fixed by `K`, the sum over any
+* `NumberFields.heckeFun_eq_sum`, `NumberFields.heckeFun_eq_sum_pullback`: on a vector fixed by `K`, the sum over any
   other system of representatives.
-* `New.heckeFun_heckeFun`: on a vector fixed by `K`, the composite of two operators is the operator
+* `NumberFields.heckeFun_heckeFun`: on a vector fixed by `K`, the composite of two operators is the operator
   of a convolution.
 
 ## Relation to the literature
@@ -34,11 +34,13 @@ this condition, the value at `v` does not depend on the choice of representative
 Known; see `NumberTheory.NumberFields.Adelic.Hecke.ClassSums` for sources.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open MonoidAlgebra Submodule QuotientGroup Representation
 
@@ -47,9 +49,9 @@ variable {G : Type*} (k : Type*) [Group G] [CommRing k]
 /-- The submodule of the group ring k[G] spanned by the basis elements [g] for g in D. -/
 def spanOn (D : Set G) : Submodule k k[G] := span k (of k G '' D)
 
-end New.Variety
+end NumberFields.Variety
 
-namespace New
+namespace NumberFields
 
 /-!
 ## Level spaces, Hecke operators, class sums and volumes
@@ -105,7 +107,7 @@ lemma mem_projectedLevelSpace_iff {χ : K →* A} {P : Module.End A (levelSpace 
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
 (zero if infinitely many terms are nonzero). Let f be right K-invariant and supported on finitely
 many cosets gK. On a vector fixed by K the value does not depend on the representatives
-(`New.heckeFun_eq_sum`), and it is the action of f for the measure with vol K = 1. -/
+(`NumberFields.heckeFun_eq_sum`), and it is the action of f for the measure with vol K = 1. -/
 def heckeFun (f : G → A) : Module.End A W := ∑ᶠ q : G ⧸ K, f q.out • π q.out
 
 /-- The Hecke operator of the double coset KgK: the sum of π(h) over chosen representatives h of
@@ -240,9 +242,9 @@ end HeckeDefs
 /-!
 ## Coset sums, transport and composition of Hecke operators
 
-* `New.heckeFun_comp`, `New.heckeFun_comp_inv_mul`: transport of `New.heckeFun` along a group
+* `NumberFields.heckeFun_comp`, `NumberFields.heckeFun_comp_inv_mul`: transport of `NumberFields.heckeFun` along a group
   homomorphism, and its behaviour under left translation.
-* `New.heckeFun_mem_levelSpace`: when the image under an operator lies in a level space.
+* `NumberFields.heckeFun_mem_levelSpace`: when the image under an operator lies in a level space.
 -/
 
 section HeckeBasic
@@ -433,6 +435,6 @@ lemma IsHeckeFunction.heckeFun_mem (hv : v ∈ levelSpace (A := A) π K) (hb : I
 
 end HeckeBasic
 
-end New
+end NumberFields
 
 end

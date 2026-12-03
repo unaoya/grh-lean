@@ -8,11 +8,16 @@ public import AutomorphicTheory.Weil.DualPair.FiniteAction
 # Norm-one ideles from local units
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
+namespace AutomorphicForm
+end AutomorphicForm
 namespace New.Data
+open AutomorphicForm
 
 open NumberField Valued
 
@@ -75,5 +80,7 @@ lemma valuation_divStar_locIdele_pow_sub_one_lt_one_iff (w : FinPlace E)
   simpa [coe_divStar, ← map_inv, h_split, ← WithZero.exp_add] using h_order
 
 end New.Data
+namespace AutomorphicForm
+end AutomorphicForm
 
 end

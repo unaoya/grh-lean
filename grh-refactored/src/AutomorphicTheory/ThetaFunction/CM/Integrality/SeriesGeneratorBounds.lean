@@ -10,11 +10,13 @@ These bounds apply to the subring of integral series in a given parameter.
 They describe substitution into the subring and membership detected by exponentials or powers.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open PowerSeries IsUltrametricDist
 
-namespace New
+namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -79,4 +81,4 @@ lemma expSubst_mem_of_pow_mem {B : Subring ℂ_[p]⟦X⟧} {T : ℂ_[p]⟦X⟧}
 
 end IsSeriesGenerator
 
-end New
+end ThetaFunction

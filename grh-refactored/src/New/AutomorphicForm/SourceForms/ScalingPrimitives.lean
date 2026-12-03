@@ -9,6 +9,8 @@ On the kernel of the cyclic sum, the explicit primitive writes the form as a
 difference of a form and its translate by the scaling generator.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New

@@ -11,16 +11,16 @@ then at the corner of a cube.
 
 ## Main definitions and results
 
-* `New.encard_le_of_separated`: at most `(1 + 2R/m)^d` such points lie in the ball `‖x‖ ≤ R`,
+* `Analysis.encard_le_of_separated`: at most `(1 + 2R/m)^d` such points lie in the ball `‖x‖ ≤ R`,
   where `R ≥ 0`, by comparing volumes.
-* `New.tsum_le_of_separated`: if `u i ≥ 1`, `‖f i‖ ≤ R * u i`, `R ≥ 0`, `d < A` and
+* `Analysis.tsum_le_of_separated`: if `u i ≥ 1`, `‖f i‖ ≤ R * u i`, `R ≥ 0`, `d < A` and
   `A ≤ c (A - d)`, then `∑ u i ^ (-A) ≤ (1 + 2R/m)^d * c`, by the layer bound
-  `New.DiscreteSeries.integral_rpow_neg_le_of_measure_le`.
-* `New.tsum_inv_pow_le_of_separated`: if the points satisfy `‖f i‖ ≥ m` and `n ≥ d + 2`, then
+  `Analysis.DiscreteSeries.integral_rpow_neg_le_of_measure_le`.
+* `Analysis.tsum_inv_pow_le_of_separated`: if the points satisfy `‖f i‖ ≥ m` and `n ≥ d + 2`, then
   `∑ ‖f i‖⁻¹ ^ n ≤ (5/m)^n`.
-* `New.sobolev_trace`: if `‖g'‖ ≤ b` pointwise on `[0, ε]`, where `0 < ε ≤ 1`, then
+* `Analysis.sobolev_trace`: if `‖g'‖ ≤ b` pointwise on `[0, ε]`, where `0 < ε ≤ 1`, then
   `‖g 0‖² ≤ ∫₀^ε (2/ε) (‖g‖² + b²)`.
-* `New.sobolev_trace_cube`: its iteration over the coordinates of a cube `[0, ε] ^ D` and a
+* `Analysis.sobolev_trace_cube`: its iteration over the coordinates of a cube `[0, ε] ^ D` and a
   parameter space, for functions `f i` indexed by the words `i` in a finite alphabet, where the
   norms of the partial derivatives of `f i` are bounded by `Λ ∑ l, ‖f (l :: i)‖`, the sum over the
   letters `l`.
@@ -28,13 +28,15 @@ then at the corner of a cube.
 
 /-! ## Packing bounds and sums over separated points -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 section Packing
 
 open Module MeasureTheory Measure Metric
 
-namespace New
+namespace Analysis
 
 variable {V I : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {f : I → V} {m R A c : ℝ}
@@ -110,7 +112,7 @@ lemma tsum_inv_pow_le_of_separated (hm : 0 < m) (hf : Pairwise fun i j : I ↦ m
       norm_num
     _ ≤ 5 ^ n := by grw [← mul_pow, show ((1 + 2) * (1 + 2⁻¹) : ℝ) ≤ 5 by norm_num]
 
-end New
+end Analysis
 
 end Packing
 
@@ -123,7 +125,7 @@ open MeasureTheory Function Set ENNReal Fintype Measure
 /-- One-dimensional Sobolev trace inequality: let `g` take values in a real inner product space,
 let `0 < ε ≤ 1`, and suppose that at every `t ∈ [0, ε]` it has a derivative of norm at most `b t`.
 Then `‖g 0‖² ≤ ∫₀^ε (2/ε) (‖g t‖² + (b t)²) dt`. -/
-lemma New.sobolev_trace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {g : ℝ → E}
+lemma Analysis.sobolev_trace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {g : ℝ → E}
     {b : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε) (hε_le : ε ≤ 1)
     (h_deriv : ∀ t ∈ Icc 0 ε, ∃ c : E, HasDerivAt g c t ∧ ‖c‖ ≤ b t) :
     ‖g 0‖ₑ ^ 2 ≤ ∫⁻ t : ℝ in Icc 0 ε, ENNReal.ofReal (2 / ε * (‖g t‖ ^ 2 + b t ^ 2)) := by
@@ -159,7 +161,7 @@ lemma New.sobolev_trace {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
 `0 < ε ≤ 1`, and suppose that, for almost all `ω`, the function `t ↦ g t ω` has at every point `t`
 of `[0, ε]` a derivative of norm at most `Λ ∑ l, ‖h l t ω‖`. Then
 `∫ ‖g 0 ω‖² dω ≤ ∫₀^ε (2/ε) (∫ ‖g t ω‖² dω + |L| Λ² ∑ l, ∫ ‖h l t ω‖² dω) dt`. -/
-lemma New.lintegral_sobolev_trace {Ω I L : Type*} [MeasurableSpace Ω] {σ : Measure Ω} [SFinite σ]
+lemma Analysis.lintegral_sobolev_trace {Ω I L : Type*} [MeasurableSpace Ω] {σ : Measure Ω} [SFinite σ]
     [Fintype L] [Fintype I] {g : ℝ → Ω → EuclideanSpace ℂ I}
     {h : L → ℝ → Ω → EuclideanSpace ℂ I} (hg : Measurable ↿g) (hh : ∀ l : L, Measurable ↿(h l))
     {ε Λ : ℝ} (hε : 0 < ε) (hε_le : ε ≤ 1)
@@ -189,7 +191,7 @@ Let `0 < ε ≤ 1`. Assume that for almost all `ω` every partial derivative of 
 `x` with its coordinate `d` changed to `t`), and that the integral of `‖f i‖²` over the cube and
 `ω` is at most `K` for all words `i` of length at most `|D|`. Then, for the empty word `[]`,
 `∫ ‖f [] 0 ω‖² dω ≤ (2 (1 + (|L| Λ)²) / ε) ^ |D| * K`. -/
-lemma New.sobolev_trace_cube {Ω I L D : Type*} [MeasurableSpace Ω] {σ : Measure Ω} [SFinite σ]
+lemma Analysis.sobolev_trace_cube {Ω I L D : Type*} [MeasurableSpace Ω] {σ : Measure Ω} [SFinite σ]
     [Fintype L] [Fintype I] [Fintype D] [DecidableEq D]
     (f : List L → (D → ℝ) → Ω → EuclideanSpace ℂ I) (h_meas : ∀ i : List L, Measurable ↿(f i))
     {ε Λ : ℝ} {K : ℝ≥0∞} (hε : 0 < ε) (hε_le : ε ≤ 1)
@@ -204,7 +206,7 @@ lemma New.sobolev_trace_cube {Ω I L D : Type*} [MeasurableSpace Ω] {σ : Measu
       ENNReal.ofReal ((2 / ε * (1 + (card L * Λ) ^ 2)) ^ card D) * K := by
   -- Remove the variable coordinates one at a time: induction on the set `s` of coordinates
   -- integrated over, the others being `0`. Each coordinate costs the factor `c` by
-  -- `New.lintegral_sobolev_trace`.
+  -- `Analysis.lintegral_sobolev_trace`.
   set c : ℝ := 2 / ε * (1 + (card L * Λ) ^ 2)
   let normSq (i : List L) (x : D → ℝ) : ℝ≥0∞ := ∫⁻ ω, ‖f i x ω‖ₑ ^ 2 ∂σ
   let μ (_ : D) : Measure ℝ := volume.restrict (Icc 0 ε)

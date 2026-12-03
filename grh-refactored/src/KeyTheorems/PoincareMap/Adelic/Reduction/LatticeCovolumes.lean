@@ -8,8 +8,8 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 /-!
 # Lattice indices, primitive matrices, Jacobi's identity and covolumes of fundamental domains
 
-The first part is lattice algebra over an adelic pair `R ⊆ A` (`New.IsAdelic`; among its conditions,
-`R` is open and compact in `A`), modelled on `New.Ô` inside the finite adeles. The file proves
+The first part is lattice algebra over an adelic pair `R ⊆ A` (`MatrixAlgebra.IsAdelic`; among its conditions,
+`R` is open and compact in `A`), modelled on `NumberFields.Ô` inside the finite adeles. The file proves
 results on indices and determinants under integral base change. For a CM field `E`, it then gives
 tools for computing, coordinate by coordinate, the covolume of an arithmetic subgroup of a unipotent
 group.
@@ -36,13 +36,13 @@ group.
   primitive 5040th root of unity.
 
 Notions from other files:
-* `New.genIndex`: on units the inverse of the factor by which multiplication scales Haar measure,
-  and `0` elsewhere; `New.submoduleIndex M M'`: the index of `M ∩ M'` in `M'`, as additive groups
+* `Analysis.genIndex`: on units the inverse of the factor by which multiplication scales Haar measure,
+  and `0` elsewhere; `MatrixAlgebra.submoduleIndex M M'`: the index of `M ∩ M'` in `M'`, as additive groups
   (`0` if infinite).
-* `New.IsPrimitiveMatrix`: a matrix with entries in `R` and a left inverse with entries in `R`.
-* `New.colLattice`: the `R`-module spanned by the columns of `M`; `New.preimageLattice`: the
+* `MatrixAlgebra.IsPrimitiveMatrix`: a matrix with entries in `R` and a left inverse with entries in `R`.
+* `MatrixAlgebra.colLattice`: the `R`-module spanned by the columns of `M`; `MatrixAlgebra.preimageLattice`: the
   `R`-module of vectors `v` over `A` such that `M v` has entries in `R`.
-* `New.Variety.classLattice g S Q`: the image, under the CM embedding followed by the linear map
+* `NumberFields.Variety.classLattice g S Q`: the image, under the CM embedding followed by the linear map
   `Q`, of the group of `y` in `Eⁿ` such that the class of `g⁻¹ y` in `(𝔸_f/Ô)ⁿ` lies in `S`.
 
 ## Relation to the literature
@@ -53,9 +53,10 @@ New.PoincareMap.RemainingTerms.Lattices.SiegelLemma.
 Known; see `Lib.Adelic.Adeles.Basic` and `New.PoincareMap.RemainingTerms.Lattices.SiegelLemma` for sources.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New
 
 namespace PoincareMap
 
@@ -74,7 +75,7 @@ variable {A : Type*} [CommRing A] {R : Subring A}
 
 omit [Fintype σ] [DecidableEq σ] [DecidableEq τ] in
 /-- If `P` maps `D` into `K` and `K'` lies in `P M + K`, then the index of `K` in `K'` divides the
-index of `D` in `M` (indices in the sense of `New.submoduleIndex`). -/
+index of `D` in `M` (indices in the sense of `MatrixAlgebra.submoduleIndex`). -/
 lemma Filling.submoduleIndex_dvd_of_le (hD : D ≤ K.comap P) (hK' : K' ≤ M.map P ⊔ K) :
     submoduleIndex K K' ∣ submoduleIndex D M := by
   -- The index of `K` in `K'` divides the index of `K` in `M.map P ⊔ K`, which is the index of

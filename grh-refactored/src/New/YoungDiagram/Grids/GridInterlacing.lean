@@ -12,6 +12,8 @@ added blocks above a given bound. The cardinality estimate for any node with
 `i, j ≤ m` also follows from the lengths of those blocks.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

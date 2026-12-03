@@ -13,16 +13,16 @@ algebraic facts serve to extract values of Schur polynomials from vanishing line
 
 ## Main definitions and results
 
-* `New.q_binomial_submodule`: the sum of `New.heckePolyCoeff X U` over the subspaces `U` of `W` is
-  `New.SiegelWeil.qPochhammer q (dim W) X`.
-* `New.Variety.genericSchur`, `New.Variety.rootCoeffEval`: the Schur polynomial in the coefficients,
+* `FormalSeries.q_binomial_submodule`: the sum of `FormalSeries.heckePolyCoeff X U` over the subspaces `U` of `W` is
+  `FormalSeries.SiegelWeil.qPochhammer q (dim W) X`.
+* `FormalSeries.Variety.genericSchur`, `FormalSeries.Variety.rootCoeffEval`: the Schur polynomial in the coefficients,
   and evaluation at the coefficients of the monic polynomial with a given multiset of roots.
-* `New.Variety.rootCoeffEval_genericSchur_mul_det`: the value times the Vandermonde determinant is
+* `FormalSeries.Variety.rootCoeffEval_genericSchur_mul_det`: the value times the Vandermonde determinant is
   `det (r i ^ l j)`.
-* `New.Variety.sum_lagrange_smul_rootCoeffEval`: for distinct elements r₁, …, r_a of a field,
+* `FormalSeries.Variety.sum_lagrange_smul_rootCoeffEval`: for distinct elements r₁, …, r_a of a field,
   summing s_l(r₁, …, X rᵢ, …) against the Lagrange factors ∏_{k ≠ i} (X rᵢ − r_k)/(rᵢ − r_k)
   gives s_l(r)·∑ⱼ X^(l j).
-* `New.Variety.map_prod_rootCoeffEval_eq_zero`: a linear form that kills the families
+* `FormalSeries.Variety.map_prod_rootCoeffEval_eq_zero`: a linear form that kills the families
   j ↦ ∏_{i, σ} ∏_{t ∈ x(j, σ)} (1 − c(i, σ)(α) t) for all α, with the c(i, σ) algebraically
   independent, kills the products over σ of polynomials of bounded degree in the coefficients of
   ∏_{t ∈ x(j, σ)} (X − t).
@@ -34,6 +34,8 @@ bialternant formula for Schur polynomials.
 -/
 
 /-! ## The q-binomial theorem over the subspaces of a finite vector space -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -47,18 +49,18 @@ attribute [local instance low] Fintype.ofFinite
 /-- The product of `1 - q ^ l * X` over `0 ≤ l < m`. For `q` the norm of a split place, it is the
 Hecke polynomial of the trivial representation in rank `m`. -/
 @[simp]
-noncomputable abbrev New.SiegelWeil.qPochhammer (q m : ℕ) (X : ℂ) : ℂ :=
+noncomputable abbrev FormalSeries.SiegelWeil.qPochhammer (q m : ℕ) (X : ℂ) : ℂ :=
   ∏ l ∈ range m, (1 - (q : ℂ) ^ l * X)
 
 /-- The number `(-X) ^ d * q ^ (d choose 2)` attached to a subspace `U` of `k^n` of dimension `d`,
 where `q` is the number of elements of `k`. -/
-noncomputable abbrev New.heckePolyCoeff {n k : Type*} [Field k] (X : ℂ) (U : Submodule k (n → k)) :
+noncomputable abbrev FormalSeries.heckePolyCoeff {n k : Type*} [Field k] (X : ℂ) (U : Submodule k (n → k)) :
     ℂ :=
   (-X) ^ finrank k U * (Nat.card k : ℂ) ^ (finrank k U).choose 2
 
 /-- If `W` covers `H` in the lattice of subspaces, then a subspace `U ≤ W` is spanned by `U ⊓ H` and
 any vector of `U` outside `H`. -/
-lemma New.inf_sup_span_singleton_of_covBy {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
+lemma FormalSeries.inf_sup_span_singleton_of_covBy {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
     {H W U : Submodule k V} (hHW : H ⋖ W) (hU : U ≤ W) {v : V} (hv : v ∈ U) (hvH : v ∉ H) :
     U ⊓ H ⊔ k ∙ v = U := by
   have span_le : k ∙ v ≤ U := by simpa
@@ -69,7 +71,7 @@ lemma New.inf_sup_span_singleton_of_covBy {k V : Type*} [Field k] [AddCommGroup 
 
 /-- If `W` covers `H` in the lattice of subspaces, then `U ⊓ H` has codimension one in every
 subspace `U ≤ W` that is not contained in `H`. -/
-lemma New.finrank_eq_finrank_inf_add_one_of_covBy {k V : Type*} [Field k] [AddCommGroup V]
+lemma FormalSeries.finrank_eq_finrank_inf_add_one_of_covBy {k V : Type*} [Field k] [AddCommGroup V]
     [Module k V] [FiniteDimensional k V] {H W U : Submodule k V} (hHW : H ⋖ W) (hU : U ≤ W)
     (hUH : ¬U ≤ H) : finrank k U = finrank k ↥(U ⊓ H) + 1 := by
   obtain ⟨v, hv, hvH⟩ : ∃ v ∈ U, v ∉ H := Set.not_subset.1 hUH
@@ -79,7 +81,7 @@ lemma New.finrank_eq_finrank_inf_add_one_of_covBy {k V : Type*} [Field k] [AddCo
 open scoped Classical in
 /-- If `W` covers `H` and `v` is a vector of `W` outside `H`, then `U ↦ U ⊓ H` is a bijection from
 the subspaces `U ≤ W` containing `v` onto the subspaces of `H`; stated for sums of a function. -/
-lemma New.sum_inf_eq_sum_of_covBy {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
+lemma FormalSeries.sum_inf_eq_sum_of_covBy {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
     [Fintype (Submodule k V)] {H W : Submodule k V} (hHW : H ⋖ W) {v : V} (hvW : v ∈ W)
     (hvH : v ∉ H) (f : Submodule k V → ℂ) :
     ∑ U : Submodule k V with v ∈ U ∧ U ≤ W, f (U ⊓ H) = ∑ U : Submodule k V with U ≤ H, f U := by
@@ -97,7 +99,7 @@ field with `q` elements, and for `X : ℂ`, the sum of `(-X) ^ dim U * q ^ (dim 
 
 A variant of the finite q-binomial theorem as in Macdonald, with a sum over subspaces in place of
 Gaussian binomial coefficients. -/
-lemma New.q_binomial_submodule (n k : Type*) [Finite n] [Field k] [Finite k]
+lemma FormalSeries.q_binomial_submodule (n k : Type*) [Finite n] [Field k] [Finite k]
     (W : Submodule k (n → k)) (X : ℂ) :
     ∑ U : Submodule k (n → k) with U ≤ W, heckePolyCoeff X U =
       SiegelWeil.qPochhammer (Nat.card k) (finrank k W) X := by
@@ -162,7 +164,7 @@ end QBinomial
 /-- Let `S` be a finite set and `ψ` a map. If for `t ∈ S` the value `F (ψ t)` divided by the size of
 the fibre of `ψ` in `S` through `t` is `G t / D`, and `G` has sum zero over `S`, then `F` has sum
 zero over `ψ '' S`. -/
-lemma New.Variety.finsum_image_eq_zero_of_fibers {T C : Type*} {S : Set T} (hS : S.Finite)
+lemma FormalSeries.Variety.finsum_image_eq_zero_of_fibers {T C : Type*} {S : Set T} (hS : S.Finite)
     (ψ : T → C) {G : T → ℂ} {F : C → ℂ} {D : ℂ} (h_sum : ∑ᶠ t ∈ S, G t = 0)
     (h_ratio : ∀ t ∈ S, F (ψ t) / Nat.card {s ∈ S | ψ s = ψ t} = G t / D) :
     ∑ᶠ c ∈ ψ '' S, F c = 0 := by
@@ -190,7 +192,7 @@ section SchurPolynomial
 
 open Matrix Polynomial Finset Fin Lagrange
 
-namespace New.Variety
+namespace FormalSeries.Variety
 
 variable {a : ℕ} (l : Fin a → ℕ) {R S : Type} [CommRing R] [CommRing S]
   (r : Fin a → R) (s : Multiset R)
@@ -244,7 +246,7 @@ lemma rootCoeffEval_genericSchur_mul_det [IsDomain R] :
     simp [mul_apply, mul_comm, eval₂_finsetSum]
   rw [hφ_eq, genericSchur, mul_comm, AlgHom.map_det, ← det_mul, h_mul]
 
-end New.Variety
+end FormalSeries.Variety
 
 end SchurPolynomial
 
@@ -254,7 +256,7 @@ section SchurExtraction
 
 open NumberField Matrix Submodule Polynomial Finset Lagrange Multiset Set SetLike Fintype
 
-namespace New.Variety
+namespace FormalSeries.Variety
 
 variable {a : ℕ} {ι S K R : Type _} [Fintype S] [Field K] [CommRing R] [Algebra K R]
 
@@ -415,6 +417,6 @@ lemma map_prod_rootCoeffEval_eq_zero [Fintype ι] {A : Type*} {q : S → MvPolyn
   simpa [prod_fn] using le_ker
     (Finset.prod_hom_rel (r := fun f N ↦ f ∈ N) ⟨1, by simp⟩ fun σ _ _ ↦ mul_mem_mul (eval_mem σ))
 
-end New.Variety
+end FormalSeries.Variety
 
 end SchurExtraction

@@ -4,6 +4,8 @@ public import New.YoungDiagram.Grids.GridNodes
 
 /-! # Cardinalities and signs at grid corners -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

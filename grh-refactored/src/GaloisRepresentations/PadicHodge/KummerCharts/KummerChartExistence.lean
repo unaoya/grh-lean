@@ -6,7 +6,7 @@ public import GaloisRepresentations.PadicHodge.KummerCharts.Charts
 /-!
 # Witt coefficients, the Frobenius group action and existence of Kummer charts
 
-Let Λ = `New.Lift.WittFq f` be the ring of Witt vectors of the field with p^f elements inside O^♭,
+Let Λ = `PadicHodge.Lift.WittFq f` be the ring of Witt vectors of the field with p^f elements inside O^♭,
 with p implicit, and let θ be Fontaine's map from A_inf to O_C. The group ℤ × Γ acts on O^♭, A_inf
 and W(C^♭), where (n, g) acts as φ^n j(g) and φ is the bijective Frobenius. A local field is given
 by `Γ : GroupOverGp p`, a group with a homomorphism j = `toGp` to `Gp p` of open image; the field is
@@ -16,17 +16,17 @@ moves z to every [ε]^l z.
 
 ## Main definitions and results
 
-* `New.Lift.wittToQpBar`: the restriction of θ to Λ, with values in the algebraic closure of
-  `ℚ_[p]`; it is injective (`New.Lift.wittToQpBar_injective`).
-* `New.Lift.FrobGroup`: the group ℤ × Γ, with Frobenius `New.Lift.FrobGroup.φ`.
-* `New.Lift.KummerChart`: a Kummer chart; `New.Lift.KummerChart.IsUnramified`: it is unramified.
-* `New.Lift.exists_kummerChart`: every such field has a Kummer chart, with ef the degree of the
+* `PadicHodge.Lift.wittToQpBar`: the restriction of θ to Λ, with values in the algebraic closure of
+  `ℚ_[p]`; it is injective (`PadicHodge.Lift.wittToQpBar_injective`).
+* `PadicHodge.Lift.FrobGroup`: the group ℤ × Γ, with Frobenius `PadicHodge.Lift.FrobGroup.φ`.
+* `PadicHodge.Lift.KummerChart`: a Kummer chart; `PadicHodge.Lift.KummerChart.IsUnramified`: it is unramified.
+* `PadicHodge.Lift.exists_kummerChart`: every such field has a Kummer chart, with ef the degree of the
   field.
 
 Notions from other files:
-* `New.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p, where O_C is the ring
+* `PadicHodge.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p, where O_C is the ring
   of integers of C_p.
-* `New.Lift.Chart`: A Λ-algebra map Λ[[X]] → A_inf with image S, sending X to a non-unit Teichmüller
+* `PadicHodge.Lift.Chart`: A Λ-algebra map Λ[[X]] → A_inf with image S, sending X to a non-unit Teichmüller
   lift z and a series X^e A + p, A a unit, to an element E that generates ker θ.
 
 ## Relation to the literature
@@ -35,11 +35,14 @@ Known; see `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame` and `Galoi
 for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 /-! ## Embedding the Witt coefficients in ℚ̄_p by θ -/
 
@@ -64,7 +67,7 @@ lemma wittToQpBar_injective : Function.Injective (wittToQpBar (p := p) (𝔣 := 
     ((⊥ : Ideal _).comap (wittToQpBar (p := p) (𝔣 := 𝔣)))).le
 
 /-- An element g of G_p fixes the image in A_inf of c ∈ Λ if and only if g fixes the image of c
-in Q̄_p under `New.Lift.wittToQpBar`. -/
+in Q̄_p under `PadicHodge.Lift.wittToQpBar`. -/
 lemma smul_algebraMap_wittFq_eq_iff :
     g • algebraMap (WittFq 𝔣) Ainf c = algebraMap (WittFq 𝔣) Ainf c ↔
       g (wittToQpBar c) = wittToQpBar c := by
@@ -191,7 +194,7 @@ end FrobeniusGroup
 
 Here z = [u] is the Teichmüller lift of some u in O^♭, and `epsTilt` is ε = (1, ζ_p, ζ_{p²}, …).
 
-* `New.Lift.exists_smul_teichmuller_eq`: the compactness step from roots of π to compatible towers
+* `PadicHodge.Lift.exists_smul_teichmuller_eq`: the compactness step from roots of π to compatible towers
   of roots.
 -/
 
@@ -286,7 +289,7 @@ lemma exists_smul_teichmuller_eq (C : Subgroup (Gp p)) [hC : IsClosed (C : Set (
 /-- A Kummer chart for j : Γ → G_p with open image: a chart S = Λ⟦z⟧ ⊂ A_inf, Λ = W(𝔽_{p^f}), and a
 subgroup Γ' (the field `subgroup`) of Γ of index prime to p, with four properties. The image j(Γ')
 fixes Λ and θ(z), and it contains every element of G_p that fixes Λ and θ(z). Γ' contains all g with
-j(g) close enough to 1, that is, ∀ᶠ g in `New.Period.nearOne` Γ, g ∈ Γ'. For each l ≥ 0 some g in Γ'
+j(g) close enough to 1, that is, ∀ᶠ g in `PadicHodge.Period.nearOne` Γ, g ∈ Γ'. For each l ≥ 0 some g in Γ'
 has g z = [ε]^l z. -/
 class KummerChart extends chart : Chart where
   /-- The subgroup `Γ'` of `Γ` whose fixed field the chart belongs to. -/
@@ -317,7 +320,7 @@ variable {Γ} [k : KummerChart Γ]
 def KummerChart.differentBound : ℕ := if k.e = 1 then 0 else padicValNat p k.e + 1
 
 /-- The Kummer chart is unramified: E = z + p and the ramification index e is 1. The third
-condition d = 0 follows from e = 1 by the definition of `New.Lift.KummerChart.differentBound`; it is
+condition d = 0 follows from e = 1 by the definition of `PadicHodge.Lift.KummerChart.differentBound`; it is
 recorded for convenience. -/
 def KummerChart.IsUnramified : Prop := k.E = k.z + p ∧ k.e = 1 ∧ k.differentBound = 0
 
@@ -491,6 +494,6 @@ lemma exists_kummerChart (Γ : Type) [Group Γ] [𝒥 : OverGp Γ p] :
 
 end KummerChartExists
 
-end New.Lift
+end PadicHodge.Lift
 
 end

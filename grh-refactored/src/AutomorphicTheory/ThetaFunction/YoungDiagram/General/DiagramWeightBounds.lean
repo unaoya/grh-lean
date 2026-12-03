@@ -4,6 +4,8 @@ public import Representations.SchurModule.YoungDiagram.General.ColumnCounts
 
 /-! # Bounds on the weights of columns and boxes -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset
@@ -15,14 +17,14 @@ marked), `r σ` the number of columns of height other than one, and `B σ` the s
 that is, their number of boxes. The term is the real number
 `min (t σ / p ^ e) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e) (B σ')`.
 The former name `deductionTerm` referred to the term's role in the total valuation deduction. -/
-noncomputable def New.columnBoxOverlapBound {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
+noncomputable def ThetaFunction.columnBoxOverlapBound {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
     (ev : Finset Φ) (σ σ' : Φ) (e : ℕ) : ℝ :=
-  let t (σ : Φ) : ℕ := New.heightOneColumns (New.eraseHeightOne κ ev) n' σ
-  let r (σ : Φ) : ℕ := New.lowColumnCount κ n' σ
-  let B (σ : Φ) : ℕ := New.lowBoxCount κ n' σ
+  let t (σ : Φ) : ℕ := SchurModule.heightOneColumns (SchurModule.eraseHeightOne κ ev) n' σ
+  let r (σ : Φ) : ℕ := SchurModule.lowColumnCount κ n' σ
+  let B (σ : Φ) : ℕ := SchurModule.lowBoxCount κ n' σ
   min (t σ / p ^ e : ℝ) (r σ' + t σ') + r σ / p ^ e + min (B σ / p ^ e : ℝ) (B σ')
 
-namespace New
+namespace ThetaFunction
 
 open Finset Real Nat
 
@@ -38,4 +40,4 @@ def DiagramWeightBounds (κ : Φ → ℕ → ℕ) (W : Φ → ℕ) (A : Finset �
   (∀ τ, (k * W τ : ℝ) ≤ lowBoxCount κ N τ ∧
     (lowBoxCount κ N τ : ℝ) ≤ k * W τ + ε)
 
-end New
+end ThetaFunction

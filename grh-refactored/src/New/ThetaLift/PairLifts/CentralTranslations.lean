@@ -57,6 +57,8 @@ this action by the character of the lift fixes the lift of the constant function
 commutes with the Hecke operators at split places off the level.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

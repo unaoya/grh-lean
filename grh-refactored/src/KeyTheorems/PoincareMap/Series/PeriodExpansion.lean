@@ -49,9 +49,11 @@ for this proof.
 Unfolding a Poincaré series against an automorphic form is standard.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -61,7 +63,7 @@ open Matrix Fintype Subgroup AddChar Function Fin
 
 namespace PoincareMap.BesselSeriesData.MatchesGradedSpace
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open DiscreteSeries
 
@@ -77,7 +79,7 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 
 then its image `h.ratEquiv u` lies in the unipotent group `Y.unipotent` of `Y`. -/
 lemma ratEquiv_mem_unipotent
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {u : S.G E} (hu : u ∈ besselU) :
-    (h.ratEquiv u : New.G E ε) ∈ Y.unipotent := by
+    (h.ratEquiv u : UnitaryGroups.G E ε) ∈ Y.unipotent := by
   rw [h.mem_unipotent_iff_mem_besselU, h.adelicEquiv_ratEquiv]
   exact hu.map_mem_agreeWithOneOn toAdele
 
@@ -86,7 +88,7 @@ lemma ratEquiv_mem_unipotent
 `besselS`. -/
 lemma mem_besselS_of_ratEquiv_mem_besselGroup
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {σ : S.G E}
-    (hσ : (h.ratEquiv σ : New.G E ε) ∈ Y.besselGroup) : σ ∈ besselS := by
+    (hσ : (h.ratEquiv σ : UnitaryGroups.G E ε) ∈ Y.besselGroup) : σ ∈ besselS := by
   rw [h.mem_besselGroup_iff_mem_besselS, h.adelicEquiv_ratEquiv] at hσ
   -- The equations that define `besselS` descend from the adeles to `E`.
   intro a b hab
@@ -95,7 +97,7 @@ lemma mem_besselS_of_ratEquiv_mem_besselGroup
   exact toAdele.injective (by simpa [Matrix.one_apply] using h_entry)
 
 /-- The character `h.besselChar` is multiplicative on the Bessel group `R(𝔸)`. -/
-lemma besselChar_mul (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {r r' : New.G E ε}
+lemma besselChar_mul (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {r r' : UnitaryGroups.G E ε}
     (hr : r ∈ Y.besselGroup) (hr' : r' ∈ Y.besselGroup) :
     h.besselChar (r * r') = h.besselChar r * h.besselChar r' := by
   rw [h.mem_besselGroup_iff_mem_besselS] at hr hr'
@@ -105,7 +107,7 @@ lemma besselChar_mul (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {
 /-- The identification `h.adelicEquiv` of the adelic groups of `V` and `S` carries the inclusion
 `Y.inclX` of `H(𝔸)` to the standard inclusion `toBesselH`. -/
 lemma adelicEquiv_inclX
-    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     h.adelicEquiv (Y.inclX a) =
       toBesselH 𝔰 (S.N : 𝔸 E) ⟨(G.toUnitary a).1, by simpa using (G.toUnitary a).2⟩ := by
   refine Subtype.ext (Units.ext ?_)
@@ -114,15 +116,15 @@ lemma adelicEquiv_inclX
 /-- The character `h.besselChar` of `R(𝔸)` is trivial on the image under `Y.inclX` of the adelic
 unitary group `H(𝔸)` of the standard definite space on `κ`: `h.besselChar (Y.inclX a) = 1`. -/
 lemma besselChar_inclX
-    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     h.besselChar (Y.inclX a) = 1 := by
   rw [besselChar, h.adelicEquiv_inclX, simpleRootSum_eq_zero_of_mem_besselH (toBesselH_mem _),
     mul_zero, map_zero_eq_one, Circle.coe_one]
 
 /-- For `r` in the Bessel group `Y.besselGroup` and any adelic point `a` of the unitary group of the
 standard definite space, `h.besselChar` takes the same value at `r * (Y.inclX a)⁻¹` as at `r`. -/
-lemma besselChar_mul_inv_inclX (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {r : New.G E ε}
-    (hr : r ∈ Y.besselGroup) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+lemma besselChar_mul_inv_inclX (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {r : UnitaryGroups.G E ε}
+    (hr : r ∈ Y.besselGroup) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     h.besselChar (r * (Y.inclX a)⁻¹) = h.besselChar r := by
   rw [← map_inv, h.besselChar_mul hr (Y.inclX_mem_besselGroup _), besselChar_inclX, mul_one]
 
@@ -151,7 +153,7 @@ sum `simpleRootSum` of the entries of `r` at the simple roots, read in the adeli
 `ȷ c = -(M ϖ)⁻¹`, with `ȷ = WeilData.j`. Then `h.besselChar u = ψ_U u` for every `u` in
 `Y.unipotent`, the unipotent radical of the Bessel group. -/
 lemma besselChar_eq_unipotentChar [WeilData E] (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
-    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) {u : New.G E ε}
+    (hj_genericConst : WeilData.j * Y.genericConst = -(S.M * S.deltaE : E)⁻¹) {u : UnitaryGroups.G E ε}
     (hu : u ∈ Y.unipotent) :
     h.besselChar u = Y.unipotentChar u := by
   -- With `σ` the sum of the entries at the simple roots, the trace is `c * (σ - star σ)`, and
@@ -214,7 +216,7 @@ lemma inv_classPoint_mul_mem_iff
 in the Bessel group `Y.besselGroup`. -/
 lemma ratEquiv_classUnipotent_mem_besselGroup
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
-    (u : S.classUnipotent c) : (h.ratEquiv u : New.G E ε) ∈ Y.besselGroup :=
+    (u : S.classUnipotent c) : (h.ratEquiv u : UnitaryGroups.G E ε) ∈ Y.besselGroup :=
   Y.unipotent_le_besselGroup (h.ratEquiv_mem_unipotent (mem_inf.mp u.2).1)
 
 /-- The point `(s, h_c)` of `R(𝔸)`, for a class `c` and a real point `s` of `R`. -/
@@ -226,7 +228,7 @@ def classSection
 /-- The homomorphism `u ↦ u_∞` from `U_c = S.classUnipotent c` to `R(F_∞)`. -/
 def classUnipotentToReal (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (c : S.Classes) :
     S.classUnipotent c →* Y.besselReal where
-  toFun u := ⟨(h.ratEquiv u : New.G E ε).1, Y.fst_mem_besselReal
+  toFun u := ⟨(h.ratEquiv u : UnitaryGroups.G E ε).1, Y.fst_mem_besselReal
     ⟨h.ratEquiv u, Y.unipotent_le_besselGroup (h.ratEquiv_mem_unipotent (mem_inf.mp u.2).1)⟩⟩
   map_one' := by simp
   map_mul' := by simp
@@ -248,7 +250,7 @@ using `h_c⁻¹ u_f h_c`. The name `classPointCorrection` referred to this chang
 noncomputable def classPointConjFinite
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
     (u : S.classUnipotent c) : Y.besselFin :=
-  ⟨(h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c),
+  ⟨(h.classPoint c)⁻¹ * ((h.ratEquiv u : UnitaryGroups.G E ε).2 * h.classPoint c),
     mul_mem (inv_mem (h.classPoint_mem_besselFin c))
       (mul_mem (Y.snd_mem_besselFin (h.ratEquiv_classUnipotent_mem_besselGroup u))
         (h.classPoint_mem_besselFin c))⟩
@@ -258,12 +260,12 @@ noncomputable def classPointConjFinite
 lemma classPointConjFinite_spec (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {c : S.Classes}
     (u : S.classUnipotent c) :
     (h.classPointConjFinite u : Gf E 𝔰.BesselIndex) ∈ S.stdPrincipalLevel ∧
-      ∀ x : GInf E ε, (h.ratEquiv u : New.G E ε) * (x, h.classPoint c) =
+      ∀ x : GInf E ε, (h.ratEquiv u : UnitaryGroups.G E ε) * (x, h.classPoint c) =
         (h.classUnipotentToReal c u * x, h.classPoint c) *
           (1, (h.classPointConjFinite u : Gf E 𝔰.BesselIndex)) := by
   obtain ⟨-, hu_level⟩ := mem_inf.mp u.2
   refine ⟨?_, fun x ↦ by simp [classPointConjFinite, classUnipotentToReal, Prod.mul_def]⟩
-  change (h.classPoint c)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * h.classPoint c) ∈ S.stdPrincipalLevel
+  change (h.classPoint c)⁻¹ * ((h.ratEquiv u : UnitaryGroups.G E ε).2 * h.classPoint c) ∈ S.stdPrincipalLevel
   rw [inv_classPoint_mul_mem_iff, map_mul, finiteEquiv_eq_conj_adelicToFin, adelicEquiv_ratEquiv]
   simpa [classPoint, ratToFin, mul_assoc] using hu_level
 
@@ -333,7 +335,7 @@ on `R(F_∞)` be measurable, left invariant under `U_c` and integrable over `U_c
 lemma integral_classCutoff_integral_mul [WeilData E]
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds] (c : S.Classes)
     {e : GInf E ε → ℂ} (he_cont : Continuous e) (he : Integrable e) (g₀ : GInf E ε)
-    {y : New.G E ε → ℂ} (hy : V.IsForm e y)
+    {y : UnitaryGroups.G E ε → ℂ} (hy : V.IsForm e y)
     (hy_level : HasLevel y S.stdPrincipalLevel.toSubgroup)
     {W : Y.besselReal → ℂ} (hW : Measurable W)
     (hW_inv : ∀ (u : S.classUnipotent c) (s : Y.besselReal),
@@ -380,7 +382,7 @@ lemma integral_classCutoff_integral_mul [WeilData E]
 /-- The finite part of a point of the unipotent group of `Y`, in the lattice basis of `S`, lies in
 the Bessel unipotent group `besselU`. -/
 lemma adelicToFin_adelicEquiv_mem_besselU
-    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {u : New.G E ε}
+    (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {u : UnitaryGroups.G E ε}
     (hu : u ∈ Y.unipotent) : S.adelicToFin (h.adelicEquiv u) ∈ besselU :=
   toLatticeBasis_mem_besselU.mpr ((h.mem_unipotent_iff_mem_besselU.mp hu).map_mem_agreeWithOneOn _)
 
@@ -393,7 +395,7 @@ noncomputable def finiteLeviFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.bes
 /-- Remove the Levi factor of `k` on the right and adjoin the real identity.
 The name `principalUnipotentFactor` referred to the principal-level application in
 `principalLevelFactors_spec`. -/
-noncomputable def finiteUnipotentFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : New.G E ε :=
+noncomputable def finiteUnipotentFactor {k : Gf E 𝔰.BesselIndex} (hk : k ∈ Y.besselFin) : UnitaryGroups.G E ε :=
   (1, k * (Y.inclXFin (finiteLeviFactor hk))⁻¹)
 
 /-- Component identities from `exists_eq_unipotent_mul_inclX`. -/
@@ -403,10 +405,10 @@ lemma principalLevelFactors_spec
     let a := finiteLeviFactor hk
     let u := finiteUnipotentFactor hk
     u ∈ Y.unipotent ∧ a ∈ S.sourceLevel ∧
-      h.besselChar u = 1 ∧ ((1, k) : New.G E ε) = u * Y.inclX (1, a) := by
+      h.besselChar u = 1 ∧ ((1, k) : UnitaryGroups.G E ε) = u * Y.inclX (1, a) := by
   -- Take the finite parts of the two factors of `(1, k)` in `R = U ⋊ H`.
   let a : Gf E 𝔰.κ := (Y.leviPart ⟨(1, k), hk⟩).2
-  let u : New.G E ε := (1, k * (Y.inclXFin a)⁻¹)
+  let u : UnitaryGroups.G E ε := (1, k * (Y.inclXFin a)⁻¹)
   have hu : u ∈ Y.unipotent := by
     have h_snd : (Y.inclX (Y.leviPart ⟨(1, k), hk⟩)).2 = Y.inclXFin a :=
       (congrArg Prod.snd (Y.inclX_mk_one_snd _)).symm
@@ -427,7 +429,7 @@ lemma principalLevelFactors_spec
       (h.adelicToFin_adelicEquiv_mem_besselU hu) η <| by
       rw [← finiteEquiv_eq_conj_adelicToFin]
       simpa using mul_mem hk' (inv_mem ha)
-  change u ∈ Y.unipotent ∧ a ∈ S.sourceLevel ∧ h.besselChar u = 1 ∧ ((1, k) : New.G E ε) = u * Y.inclX (1, a)
+  change u ∈ Y.unipotent ∧ a ∈ S.sourceLevel ∧ h.besselChar u = 1 ∧ ((1, k) : UnitaryGroups.G E ε) = u * Y.inclX (1, a)
   refine ⟨hu, HasLevelAndSizeBounds.sourceLevel_eq.ge ha, ?_, by simp [u, Y.inclX_inr]⟩
   -- The real part of `u` is trivial, so the adelic character at `u` is the finite character.
   have h_real : S.adelicToInf (h.adelicEquiv u) = 1 := by
@@ -473,11 +475,11 @@ lemma exists_ratBessel_mul_mem_coset
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
     [S.HasLevelAndSizeBounds] (r : Y.besselGroup) :
     ∃ γ ∈ Y.ratBessel, ∃ c : S.Classes,
-      (h.classPoint c)⁻¹ * (γ * r : New.G E ε).snd ∈ S.stdPrincipalLevel := by
+      (h.classPoint c)⁻¹ * (γ * r : UnitaryGroups.G E ε).snd ∈ S.stdPrincipalLevel := by
   -- Write `r = n a` and `a_fin η = δ c k` with `δ` rational, `c` a class and `k` in the level of
   -- the source forms, and approximate `n` by a rational unipotent `u`. Then `γ = δ⁻¹ u⁻¹` serves.
-  let a : New.G E (1 : 𝔰.κ → ℤˣ) := Y.leviPart r
-  let n : New.G E ε := r * (Y.inclX a)⁻¹
+  let a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ) := Y.leviPart r
+  let n : UnitaryGroups.G E ε := r * (Y.inclX a)⁻¹
   obtain ⟨c, δ, k, h_dec⟩ : ∃ (c : S.Classes) (δ : U (stdSpace E 𝔰.κ).J) (k : S.sourceLevel),
       a.2 * η = stdEmbFin δ * c.out * k :=
     exists_eq_map_mul_rep_mul stdEmbFin S.sourceLevel (fun c ↦ c.out_eq) _
@@ -488,9 +490,9 @@ lemma exists_ratBessel_mul_mem_coset
   let u := besselUApprox basis h_unip (S.inclHFin (a.2 * η))
   obtain ⟨hu, h_approx⟩ : u ∈ besselU ∧ err u ∈ S.principalLevel :=
     besselUApprox_spec basis h_unip (S.inclHFin (a.2 * η))
-  let δ' : New.G E (1 : 𝔰.κ → ℤˣ) := (stdSpace E 𝔰.κ).ratEmbed δ⁻¹
+  let δ' : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ) := (stdSpace E 𝔰.κ).ratEmbed δ⁻¹
   have hδ'_fin : δ'.2 = (stdEmbFin δ)⁻¹ := map_inv stdEmbFin δ
-  have hu_rat : (h.ratEquiv u⁻¹ : New.G E ε) ∈ Y.ratBessel := mem_inf.mpr
+  have hu_rat : (h.ratEquiv u⁻¹ : UnitaryGroups.G E ε) ∈ Y.ratBessel := mem_inf.mpr
     ⟨(h.ratEquiv u⁻¹).2, Y.unipotent_le_besselGroup (h.ratEquiv_mem_unipotent (inv_mem hu))⟩
   refine ⟨Y.inclX δ' * h.ratEquiv u⁻¹, mul_mem (Y.inclX_mem_ratBessel ⟨δ⁻¹, rfl⟩) hu_rat, c, ?_⟩
   -- Seen from the class `c`, the moved point is `k` divided by the error of the approximation.
@@ -510,11 +512,11 @@ lemma exists_ratBessel_mul_mem_coset
 `γ = h.ratEquiv u` for some `u` in `U_c`. -/
 lemma eq_and_exists_classUnipotent_of_mem_coset
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange) [S.HasLevelAndSizeBounds]
-    {c d : S.Classes} {g γ : New.G E ε} (hg : (h.classPoint d)⁻¹ * g.2 ∈ S.stdPrincipalLevel)
+    {c d : S.Classes} {g γ : UnitaryGroups.G E ε} (hg : (h.classPoint d)⁻¹ * g.2 ∈ S.stdPrincipalLevel)
     (hγ : γ ∈ Y.ratBessel) (hγg : (h.classPoint c)⁻¹ * (γ * g).2 ∈ S.stdPrincipalLevel) :
-    c = d ∧ ∃ u : S.classUnipotent c, (h.ratEquiv u : New.G E ε) = γ := by
+    c = d ∧ ∃ u : S.classUnipotent c, (h.ratEquiv u : UnitaryGroups.G E ε) = γ := by
   obtain ⟨hγ_rat, hγ_bessel⟩ : γ ∈ V.Γ ∧ γ ∈ Y.besselGroup := mem_inf.mp hγ
-  obtain ⟨σ, rfl⟩ : ∃ σ : S.G E, (h.ratEquiv σ : New.G E ε) = γ :=
+  obtain ⟨σ, rfl⟩ : ∃ σ : S.G E, (h.ratEquiv σ : UnitaryGroups.G E ε) = γ :=
     ⟨h.ratEquiv.symm ⟨γ, hγ_rat⟩, by simp⟩
   have h_mem_level : S.translateByClassReps c d σ ∈ S.principalLevel := by
     rw [inv_classPoint_mul_mem_iff] at hg hγg
@@ -533,8 +535,8 @@ open scoped Classical in
 def classWeight
     (h : S.MatchesGradedSpace V l kw Y η fitScale fitChange)
     (c : S.Classes) (r : Y.besselGroup) : ENNReal :=
-  if (h.classPoint c)⁻¹ * (r : New.G E ε).2 ∈ S.stdPrincipalLevel then
-    S.classCutoff c (h.realHomeomorph (r : New.G E ε).1)
+  if (h.classPoint c)⁻¹ * (r : UnitaryGroups.G E ε).2 ∈ S.stdPrincipalLevel then
+    S.classCutoff c (h.realHomeomorph (r : UnitaryGroups.G E ε).1)
   else
     0
 
@@ -556,7 +558,7 @@ lemma isCutoff_sum_classWeight
   refine ⟨by fun_prop, fun r ↦ ?_⟩
   rw [lintegral_count]
   -- Move `r` into `G(F_∞) × h_d J`.
-  wlog hr : ∃ d : S.Classes, (h.classPoint d)⁻¹ * (r : New.G E ε).2 ∈ S.stdPrincipalLevel
+  wlog hr : ∃ d : S.Classes, (h.classPoint d)⁻¹ * (r : UnitaryGroups.G E ε).2 ∈ S.stdPrincipalLevel
     generalizing r with h_moved
   · obtain ⟨γ, hγ, hγr⟩ := h.exists_ratBessel_mul_mem_coset r
     let γ' : Y.ratBessel.subgroupOf Y.besselGroup := ⟨⟨γ, (mem_inf.mp hγ).2⟩, hγ⟩
@@ -568,18 +570,18 @@ lemma isCutoff_sum_classWeight
     have hu := h.ratEquiv_classUnipotent_mem_besselGroup u
     ⟨⟨h.ratEquiv u, hu⟩, (h.ratEquiv u).2, hu⟩
   have hι : Injective ι := fun u u' h_eq ↦ Subtype.ext <| h.ratEquiv.injective <|
-    Subtype.ext (congrArg (fun γ ↦ (γ.1 : New.G E ε)) h_eq)
+    Subtype.ext (congrArg (fun γ ↦ (γ.1 : UnitaryGroups.G E ε)) h_eq)
   have h_ne (γ) (c : S.Classes) (hc : h.classWeight c (γ • r) ≠ 0) : c = d ∧ γ ∈ Set.range ι := by
     obtain ⟨rfl, u, hu⟩ := h.eq_and_exists_classUnipotent_of_mem_coset hd γ.2
       (by_contra fun h_not ↦ hc (ite_eq_right h_not))
     exact ⟨rfl, u, Subtype.ext (Subtype.ext hu)⟩
   have h_term (u : S.classUnipotent d) : h.classWeight d (ι u • r) =
-      S.classCutoff d (h.realHomeomorph (h.classUnipotentToReal d u * (r : New.G E ε).1)) := by
+      S.classCutoff d (h.realHomeomorph (h.classUnipotentToReal d u * (r : UnitaryGroups.G E ε).1)) := by
     let k := h.classPointConjFinite u
     obtain ⟨hk, h_eq⟩ := h.classPointConjFinite_spec u
-    have h_fin : (h.ratEquiv u : New.G E ε).2 * h.classPoint d = h.classPoint d * k :=
+    have h_fin : (h.ratEquiv u : UnitaryGroups.G E ε).2 * h.classPoint d = h.classPoint d * k :=
       congrArg Prod.snd (h_eq 1)
-    have h_mem : (h.classPoint d)⁻¹ * ((h.ratEquiv u : New.G E ε).2 * (r : New.G E ε).2) ∈
+    have h_mem : (h.classPoint d)⁻¹ * ((h.ratEquiv u : UnitaryGroups.G E ε).2 * (r : UnitaryGroups.G E ε).2) ∈
         S.stdPrincipalLevel := by
       simpa [eq_mul_inv_of_mul_eq h_fin, mul_assoc] using mul_mem hk hd
     exact ite_eq_left h_mem

@@ -6,33 +6,33 @@ public import GaloisRepresentations.Existence.PadicComparison.Descent.PerfectAlg
 /-!
 # Almost coefficients, v-descent for perfect algebras and acyclicity of tilt points
 
-The tilt O♭ (`New.Period.OFlat`) has maximal ideal 𝔪 (`New.Variety.MaxIdealFlat`) and contains p♭
-(`New.Variety.pFlat`); N is an O♭-module killed by p♭. The coefficient functor
-`New.Variety.almostCoeff N` sends an O♭-algebra b to b ⊗ N ⊗ 𝔪, a case of
-`New.Variety.tensorCoeff`.
+The tilt O♭ (`PadicHodge.Period.OFlat`) has maximal ideal 𝔪 (`Existence.Variety.MaxIdealFlat`) and contains p♭
+(`Existence.Variety.pFlat`); N is an O♭-module killed by p♭. The coefficient functor
+`Existence.Variety.almostCoeff N` sends an O♭-algebra b to b ⊗ N ⊗ 𝔪, a case of
+`Existence.Variety.tensorCoeff`.
 For these coefficients, a map of perfect O♭-algebras that is onto on points in tilts of tests is a
 cover. By Čech descent, the points of a perfect algebra in tilts are acyclic. Auxiliary results
 treat 𝔪² = 𝔪 and Witt vectors of O♭-algebras.
 
 ## Main definitions and results
 
-* `New.Variety.isCover_of_points`: if p^♭ kills N, a map b → b' of perfect O^♭-algebras that is onto
-  on points with values in tilts of tests is a cover (`New.Variety.IsCover`) for the coefficients
+* `Existence.Variety.isCover_of_points`: if p^♭ kills N, a map b → b' of perfect O^♭-algebras that is onto
+  on points with values in tilts of tests is a cover (`Existence.Variety.IsCover`) for the coefficients
   D ↦ D ⊗ N ⊗ 𝔪.
-* `New.Variety.isAcyclicAt_perfectTilt`: for N killed by p♭, the points of a perfect O♭-algebra in
-  tilts of tests are acyclic (`New.Variety.IsAcyclicAt`) for the coefficients b ↦ b ⊗ N ⊗ 𝔪. This
+* `Existence.Variety.isAcyclicAt_perfectTilt`: for N killed by p♭, the points of a perfect O♭-algebra in
+  tilts of tests are acyclic (`Existence.Variety.IsAcyclicAt`) for the coefficients b ↦ b ⊗ N ⊗ 𝔪. This
   holds on the category of perfect O♭-algebras.
-* `New.Variety.isAcyclicOnPerfect_almostCoeff`: the same on all O♭-algebras, for b perfect.
+* `Existence.Variety.isAcyclicOnPerfect_almostCoeff`: the same on all O♭-algebras, for b perfect.
 
 Notions from other files:
-* `New.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p, where O_C is the ring
+* `PadicHodge.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p, where O_C is the ring
   of integers of C_p.
-* `New.Variety.moduleCoeff`, `New.Variety.tensorWith`: A functor Φ to S-modules regarded as
+* `Existence.Variety.moduleCoeff`, `Existence.Variety.tensorWith`: A functor Φ to S-modules regarded as
   coefficients for cohomology, and M ⊗_S Φ for an S-module M.
-* `New.Variety.pFlat`: The element p^♭ = ξ mod p of O^♭ = A_inf/p, the zeroth Witt coefficient of
+* `Existence.Variety.pFlat`: The element p^♭ = ξ mod p of O^♭ = A_inf/p, the zeroth Witt coefficient of
   the generator ξ of the kernel of θ.
-* `New.Variety.PadicTest`: A non-empty family of cells (`New.Variety.IsCell`) with a ring map from
-  O_C = `New.OC` to their product; `TiltRing` is the tilt of the product.
+* `Existence.Variety.PadicTest`: A non-empty family of cells (`Existence.Variety.IsCell`) with a ring map from
+  O_C = `PadicHodge.OC` to their product; `TiltRing` is the tilt of the product.
 
 ## Relation to the literature
 
@@ -46,16 +46,19 @@ points argument O. Gabber, S. Kelly, Points in algebraic geometry, J. Pure Appl.
 Theorem 2.3.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Almost coefficient functors and idempotence of 𝔪
 
-`New.Variety.MaxIdealFlat.exists_smul_eq` is a sharp form of 𝔪² = 𝔪: every element of 𝔪 is s • k
+`Existence.Variety.MaxIdealFlat.exists_smul_eq` is a sharp form of 𝔪² = 𝔪: every element of 𝔪 is s • k
 with k in 𝔪 and s nilpotent modulo a given t ≠ 0.
 -/
 
@@ -112,7 +115,7 @@ noncomputable def wittConstCoeff : wittFunctor.obj b →ₗ[Ainf] b :=
   AlgHom.toLinearMap { toRingHom := constantCoeff, commutes' _ := rfl }
 
 /-- If the A_inf-module 𝒜 has no p-torsion and the O^♭-algebra b is perfect without p♭-torsion
-(`New.Variety.IsPerfectTorsionFree`), then 𝒜 ⊗ W(b), over A_inf, has no p-torsion. -/
+(`Existence.Variety.IsPerfectTorsionFree`), then 𝒜 ⊗ W(b), over A_inf, has no p-torsion. -/
 lemma isSMulRegular_tensor_witt {𝒜 : Type} [AddCommGroup 𝒜] [Module Ainf 𝒜]
     (h𝒜_reg : IsSMulRegular 𝒜 p) {b : CommAlg OFlat} (hb : IsPerfectTorsionFree b) :
     IsSMulRegular (𝒜 ⊗[Ainf] wittFunctor.obj b) p := by
@@ -137,15 +140,15 @@ end WittTensorRegular
 ## v-descent for almost coefficients
 
 * Suppose a relative class z with coefficients E ⊗ D ⊗ N ⊗ 𝔪 is nonzero, of least degree. It is
-  pushed along maps E → E' (`New.Variety.tensorPush`) and stays nonzero up to a valuation ring V
-  (`New.Variety.exists_maximal_tensorPush_ne_zero`,
-  `New.Variety.exists_perfect_valuationRing_factor`);
-* `New.Variety.exists_faithfullyFlat_padicTest`, `New.Variety.tensorPush_quotient_ne_zero`: to a
+  pushed along maps E → E' (`Existence.Variety.tensorPush`) and stays nonzero up to a valuation ring V
+  (`Existence.Variety.exists_maximal_tensorPush_ne_zero`,
+  `Existence.Variety.exists_perfect_valuationRing_factor`);
+* `Existence.Variety.exists_faithfullyFlat_padicTest`, `Existence.Variety.tensorPush_quotient_ne_zero`: to a
   quotient of V over which the tilt of a test is faithfully flat;
-* `New.Variety.faithfullyFlat_descent`: there it vanishes, as this point of b lifts to b'.
+* `Existence.Variety.faithfullyFlat_descent`: there it vanishes, as this point of b lifts to b'.
 
-`New.Variety.PerfectAlg` S is the category of perfect S-algebras, `New.Variety.H` K F n is Ext^n(K,
-F) for functors to abelian groups, and `New.Variety.relFreeAb` U = ℤ[Y]/ℤ[U], for a subfunctor U of
+`Existence.Variety.PerfectAlg` S is the category of perfect S-algebras, `Existence.Variety.H` K F n is Ext^n(K,
+F) for functors to abelian groups, and `Existence.Variety.relFreeAb` U = ℤ[Y]/ℤ[U], for a subfunctor U of
 Y, gives relative cohomology. For an object X, h_X = Hom(X, −).
 -/
 
@@ -336,7 +339,7 @@ lemma eq_of_tensorPush_eq {y : H K (moduleCoeff (Φ ⋙ tensorWith S M)) n} (h_e
 
 open WidePushout in
 /-- Let S be an O^♭-algebra and φ: b → d a map of perfect S-algebras. On perfect S-algebras, the
-(m+1)-fold fibre power of h_d over h_b (`New.Variety.cech`) is representable: there are a perfect
+(m+1)-fold fibre power of h_d over h_b (`Existence.Variety.cech`) is representable: there are a perfect
 S-algebra D and a point z of the fibre power at D such that, for every A, the map h_D(A) → fibre
 power at A induced by z is bijective. -/
 lemma exists_repr_cech (m : ℕ) :
@@ -367,7 +370,7 @@ through φ] from perfect S-algebras to abelian groups. -/
 abbrev relFreeAbOfHom : PerfectAlg S ⥤ Ab := relFreeAb (Subfunctor.range (reprMap φ))
 
 /-- Let S be an O^♭-algebra, φ: b → d a map of perfect S-algebras, and Q the functor
-D ↦ ℤ[Hom(b,D)]/ℤ[maps factoring through φ] (`New.Variety.relFreeAbOfHom φ`). Let Φ be a functor
+D ↦ ℤ[Hom(b,D)]/ℤ[maps factoring through φ] (`Existence.Variety.relFreeAbOfHom φ`). Let Φ be a functor
 from perfect S-algebras to S-modules, and V → A a map of S-algebras with A flat over V. If x in
 H^n(Q, V ⊗_S Φ) maps to zero in H^n(Q, A ⊗_S Φ) under the map induced by V → A (`tensorPush`), then
 1 ⊗ x = 0 in A ⊗_V H^n(Q, V ⊗_S Φ). -/
@@ -424,7 +427,7 @@ variable {N} {z : H (relFreeAbOfHom φ) (moduleCoeff (perfectAlmostCoeff N ⋙ t
 
 /-! ### Reduction to valuation rings -/
 
-/-- Let z be a class in H^n(Q, D ↦ a ⊗_S D ⊗ N ⊗ 𝔪), Q = `New.Variety.relFreeAbOfHom φ`, and c a
+/-- Let z be a class in H^n(Q, D ↦ a ⊗_S D ⊗ N ⊗ 𝔪), Q = `Existence.Variety.relFreeAbOfHom φ`, and c a
 non-empty chain of relations on a, each t in c of the form f, g ↦ ψ_t(f) ∣ ψ_t(g) for a map
 ψ_t: a → B_t of perfect S-algebras whose push-forward keeps z nonzero. Then some map χ: a → L of
 perfect S-algebras keeps z nonzero, and every relation in c implies χ(f) ∣ χ(g). -/
@@ -478,9 +481,9 @@ private lemma exists_tensorPush_ne_zero_of_isChain {c : Set (a.obj → a.obj →
     exact (monoidOf M).map_dvd_map.mpr ⟨e, he, h_dvd⟩
 
 /-- Let φ: b → d be a map of perfect S-algebras, a a perfect S-algebra, N an O^♭-module,
-Q = ℤ[h_b]/ℤ[im h_d] (`New.Variety.relFreeAbOfHom φ`) and z ≠ 0 a class in H^n(Q, D ↦ a ⊗_S
+Q = ℤ[h_b]/ℤ[im h_d] (`Existence.Variety.relFreeAbOfHom φ`) and z ≠ 0 a class in H^n(Q, D ↦ a ⊗_S
 D ⊗ N ⊗ 𝔪). Consider the relations f, g ↦ ψ(f) ∣ ψ(g) on a, for the maps ψ: a → B of S-algebras, B
-perfect, whose push-forward (`New.Variety.tensorPush`) keeps z nonzero. Among them there is a
+perfect, whose push-forward (`Existence.Variety.tensorPush`) keeps z nonzero. Among them there is a
 maximal one m, for the order of implication between relations. -/
 lemma exists_maximal_tensorPush_ne_zero (hz : z ≠ 0) :
     ∃ m : a.obj → a.obj → Prop,
@@ -670,8 +673,8 @@ def perfectAlgAlong {b d : PerfectAlg S} (φ : b ⟶ d) : PerfectAlg b.obj :=
 
 /-- Let S be a perfect O^♭-algebra, φ: b → d a map of perfect S-algebras, a a perfect
 S-algebra, and z ≠ 0 a class in H^n(ℤ[h_b]/ℤ[im h_d], D ↦ a ⊗_S D ⊗ N ⊗ 𝔪)
-(`New.Variety.relFreeAbOfHom φ`). Suppose that these groups vanish in every degree m < n for every
-perfect S-algebra E in place of a. Then z stays nonzero (`New.Variety.tensorPush`) along some map
+(`Existence.Variety.relFreeAbOfHom φ`). Suppose that these groups vanish in every degree m < n for every
+perfect S-algebra E in place of a. Then z stays nonzero (`Existence.Variety.tensorPush`) along some map
 ψ: a → B of S-algebras, B perfect, such that of any two images under ψ one divides the other. -/
 lemma exists_tensorPush_ne_zero_and_dvd_total [PerfectRing S p]
     (h_below : ∀ m < n, ∀ E : PerfectAlg S,
@@ -735,7 +738,7 @@ lemma exists_tensorPush_ne_zero_and_dvd_total [PerfectRing S p]
 a b-algebra through y; `structureMap` is the map from b, seen as a b-algebra over itself, to b').
 Suppose that for every n and every perfect b-algebra E the relative cohomology H^n(ℤ[h_b]/ℤ[im
 h_{b'}], D ↦ E ⊗_b D ⊗ N ⊗ 𝔪) of this map of b-algebras vanishes. Then h_{b'} → h_b is a cover
-(`New.Variety.IsCover`) for the coefficients D ↦ D ⊗ N ⊗ 𝔪 on perfect O^♭-algebras. -/
+(`Existence.Variety.IsCover`) for the coefficients D ↦ D ⊗ N ⊗ 𝔪 on perfect O^♭-algebras. -/
 private lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg OFlat} (y : b ⟶ b')
     (h_van : ∀ (n : ℕ) (E : PerfectAlg b.obj),
       Subsingleton
@@ -783,8 +786,8 @@ private lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg OFlat} (
     ext
 
 /-- Let p^♭ kill N and let y : b → b' be a map of perfect O^♭-algebras such that every
-map from b to the tilt of a test (`New.Variety.PadicTest`) factors through y. Then h_{b'} → h_b is a
-cover (`New.Variety.IsCover`) for the coefficients D ↦ D ⊗ N ⊗ 𝔪; here h_b = Hom(b, –) on perfect
+map from b to the tilt of a test (`Existence.Variety.PadicTest`) factors through y. Then h_{b'} → h_b is a
+cover (`Existence.Variety.IsCover`) for the coefficients D ↦ D ⊗ N ⊗ 𝔪; here h_b = Hom(b, –) on perfect
 O^♭-algebras, and ι includes them into all O^♭-algebras. This is v-descent for these
 coefficients. -/
 lemma isCover_of_points (hN : ∀ x : N, pFlat • x = 0) {b b' : PerfectAlg OFlat} (y : b ⟶ b')
@@ -832,8 +835,8 @@ end VDescent
 /-!
 ## Acyclicity of points in tilts
 
-`New.Variety.IsAcyclicAt φ F B` says that the functor Hom(B, φ –) with coefficients F∘φ has
-cohomology F(B), in degree 0. `New.Variety.IsAcyclicOnPerfect F` says this for the tilt functor and
+`Existence.Variety.IsAcyclicAt φ F B` says that the functor Hom(B, φ –) with coefficients F∘φ has
+cohomology F(B), in degree 0. `Existence.Variety.IsAcyclicOnPerfect F` says this for the tilt functor and
 every perfect O♭-algebra B.
 -/
 
@@ -939,6 +942,6 @@ lemma isAcyclicOnPerfect_almostCoeff (hN : ∀ x : N, pFlat • x = 0) :
 
 end AlmostAcyclic
 
-end New.Variety
+end Existence.Variety
 
 end

@@ -43,7 +43,7 @@ Notions from other files:
   λ = `New.Data.logLevelTarget`.
 * `New.Data.liftKernel`: The theta kernel of the lift from forms on X_j (`New.Data.FormX`) to forms
   on X_{j+1}. The finite unitary groups of X_j and X_{j+1} act on its data by ω.
-* `New.chain`, `New.doubleLiftChain`, `New.TensorChain.lift`: The chain of theta lifts with data
+* `ThetaLift.chain`, `ThetaLift.doubleLiftChain`, `MatrixAlgebra.TensorChain.lift`: The chain of theta lifts with data
   Φ_0, Φ_1, …, the same chain taken in pairs with data in S_{2i} ⊗ S_{2i+1}, and the chain with a
   tensor of data.
 * `New.Data.IsMarked`: Λ is disjoint from its conjugate, each prime of Λ is induced by an a-place,
@@ -53,6 +53,8 @@ Notions from other files:
 
 See `New.UpperBound.Divisibility.LevelPrime.ValuationAtLevel` for related work.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

@@ -14,6 +14,8 @@ twist when the source vectors satisfy the composite-lift bounds. The ramified so
 defined at each embedding.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

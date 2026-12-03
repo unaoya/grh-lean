@@ -7,36 +7,41 @@ public import GaloisRepresentations.Existence.General.Geometry.EtaleCharts
 # Hodge cohomology on algebras with free modules; universal points of charts
 
 This file makes the pairs (A, M) of a k-algebra A and a free module M = A^ι
-(`New.Variety.HodgeTest`) into a category and defines Hodge cohomology on it. A morphism is a
+(`Existence.Variety.HodgeTest`) into a category and defines Hodge cohomology on it. A morphism is a
 k-algebra map a together with an a-semilinear map of the modules. A functor of points N on
 k-algebras is evaluated on the square-zero extension A ⊕ M, which sees tangent vectors.
 
-* `New.Variety.HodgeTest.sqZeroExt`, `New.Variety.exteriorAlg`: the functors (A, M) ↦ A ⊕ M
+* `Existence.Variety.HodgeTest.sqZeroExt`, `Existence.Variety.exteriorAlg`: the functors (A, M) ↦ A ⊕ M
   and (A, M) ↦ ⋀_A M.
-* `New.Variety.HodgeH`: Hodge cohomology, Ext^q from N(A ⊕ M) to ⋀_A M in functors on pairs, with
-  pull-back `New.Variety.HodgeH.map`, scaling `New.Variety.HodgeH.scale` and base change
-  `New.Variety.HodgeH.baseChange`.
-* `New.Variety.HodgeTest.existsUnique_lift_away`: maps out of (A[1/g], A[1/g]^ι) are the maps
+* `Existence.Variety.HodgeH`: Hodge cohomology, Ext^q from N(A ⊕ M) to ⋀_A M in functors on pairs, with
+  pull-back `Existence.Variety.HodgeH.map`, scaling `Existence.Variety.HodgeH.scale` and base change
+  `Existence.Variety.HodgeH.baseChange`.
+* `Existence.Variety.HodgeTest.existsUnique_lift_away`: maps out of (A[1/g], A[1/g]^ι) are the maps
   out of (A, A^ι) that invert g.
-* `New.Variety.EtaleChart.univPoint`, `New.Variety.EtaleChart.exists_univPoint`: for a chart with
+* `Existence.Variety.EtaleChart.univPoint`, `Existence.Variety.EtaleChart.exists_univPoint`: for a chart with
   ring R and d étale coordinates, the point through which the pair (R, R^d) represents
   (A, M) ↦ Hom(R, A ⊕ M).
 
 Notions from other files:
-* `New.Variety.HodgeTest`: a pair (A, M) as above, given by A and a finite ordered index set ι.
-* `New.Variety.moduleCoeff`: a functor F from C to k-modules, regarded as a functor to abelian
+* `Existence.Variety.HodgeTest`: a pair (A, M) as above, given by A and a finite ordered index set ι.
+* `Existence.Variety.moduleCoeff`: a functor F from C to k-modules, regarded as a functor to abelian
   groups, so that it can serve as the coefficients of cohomology.
-* `New.Variety.Comparison`: a functor φ : C' ⥤ C with a map φ ⋙ F ⟶ F' of coefficients; its `pull`
+* `Existence.Variety.Comparison`: a functor φ : C' ⥤ C with a map φ ⋙ F ⟶ F' of coefficients; its `pull`
   along α : N' ⟶ φ ⋙ N maps Ext^n(N, F) to Ext^n(N', F').
-* `New.Variety.EtaleChart`: a chart of X: a k-algebra R with finitely many étale coordinates and a
+* `Existence.Variety.EtaleChart`: a chart of X: a k-algebra R with finitely many étale coordinates and a
   point y in X(R) that embeds Spec R as an open subfunctor.
-* `New.Variety.pointMap`: the map h_A → Y corresponding to a point y of Y(A) by the Yoneda lemma;
-  here h_A = `New.Variety.reprBy A` is the functor of maps out of A.
+* `Existence.Variety.pointMap`: the map h_A → Y corresponding to a point y of Y(A) by the Yoneda lemma;
+  here h_A = `Existence.Variety.reprBy A` is the functor of maps out of A.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` for sources.
 -/
+
+open Existence FormalSeries MatrixAlgebra
+
+namespace CategoryTheory.Functor
+end CategoryTheory.Functor
 
 @[expose] public section
 
@@ -44,7 +49,8 @@ noncomputable section
 
 open CategoryTheory Functor Function Module ExteriorAlgebra TrivSqZeroExt CommAlgCat Pi
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -397,11 +403,12 @@ as abelian groups: k is flat over ℤ, and every k-vector space is flat over k. 
 instance [CharZero k] (F : C ⥤ ModuleCat k) : HasFlatValues (moduleCoeff (k := k) (C := C) F) :=
   ⟨fun c : C ↦ Module.Flat.trans ℤ k (ULift (F.obj c))⟩
 
-end New.Variety
+end Existence.Variety
 
 end
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open ExteriorAlgebra CliffordAlgebra
 
@@ -418,4 +425,4 @@ noncomputable def contraction : ExteriorAlgebra T M →ₛₗ[a] ExteriorAlgebra
   map_add' := by simp
   map_smul' := by simp
 
-end New.Variety
+end Existence.Variety

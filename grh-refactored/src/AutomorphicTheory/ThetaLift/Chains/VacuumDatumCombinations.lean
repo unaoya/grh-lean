@@ -9,19 +9,25 @@ public import AutomorphicTheory.Weil.DualPair.KernelLaws
 
 /-! # Expansion of vacuum data in Heisenberg translates -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
-namespace New
+namespace ThetaLift
 
 open Finset Space Seesaw
 
 variable (P : Parameters) {s : ℕ}
 
+open CyclotomicTower.Parameters in
 /-- An admissible combination `f = ∑ r x • V.finHeisenbergOp x (intVacuum V)` of size `B` is a
 vacuum combination of size `B`. Admissible means that `r` has support in `A`, that each `d * r x` is
 integral at the primes not dividing `q`, and, since the argument `True` turns this condition on,
 that `∑ ‖σ (r x)‖ ≤ B` for every automorphism `σ` of `ℂ`. Only the last condition is kept. -/
-lemma Parameters.isVacuumCombination_of_isAdmissibleCombination {n : Type*} [Fintype n]
+lemma _root_.CyclotomicTower.Parameters.isVacuumCombination_of_isAdmissibleCombination {n : Type*} [Fintype n]
     [DecidableEq n] {ε : n → ℤˣ} {V : Space (P.E s) n ε} {A : Set (n → 𝔸f (P.E s))} {q d : ℕ}
     {B : ℝ} {f : 𝒮 V}
     (hf : IsAdmissibleCombination (fun x : n → 𝔸f (P.E s) ↦ V.finHeisenbergOp x (intVacuum V)) A q d
@@ -30,9 +36,12 @@ lemma Parameters.isVacuumCombination_of_isAdmissibleCombination {n : Type*} [Fin
   let ⟨r, hr, h_expand⟩ := hf
   ⟨r, hr.sum_norm_le trivial, h_expand⟩
 
-end New
+end ThetaLift
 
-namespace New.Parameters
+namespace ThetaLift
+end ThetaLift
+namespace CyclotomicTower.Parameters
+open ThetaLift
 
 open NumberField Fintype Ideal Seesaw Function
 
@@ -179,4 +188,6 @@ lemma isAdmissibleCombination_vacuumDatum_indicator (y₀ : Matrix n' n 𝔪.Res
   rw [sum_eq_single (matrixToVec y₀) fun x hx ↦ by simp [h_other x hx]]
   simp [vecToMatrix_matrixToVec]
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaLift
+end ThetaLift

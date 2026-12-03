@@ -7,31 +7,31 @@ public import GaloisRepresentations.PadicHodge.PeriodRings.CrystallineRings
 # The cyclotomic action on μ, the period t, and the de Rham field B_dR
 
 This file studies the Galois and Frobenius actions on Fontaine's period rings for `ℂ_[p]`. We write
-A_inf = `New.Period.Ainf` (Witt vectors of `OFlat`, the tilt of the integers of `ℂ_[p]`),
-ε = `New.Period.epsTilt` (a compatible system of `p`-power roots of unity in the tilt), μ = [ε] − 1,
-ξ for the generator of the kernel of θ, φ for Frobenius (`New.Period.frobEnd`) and χ for the
-cyclotomic character `New.cyclotomicGp`. Let B_dR⁺ = `New.Period.BdRPlus`, the ξ-adic completion of
-B⁺ = `New.Period.BPlus`. The fraction field B_dR of B_dR⁺ contains B = B⁺[1/μ] and Q̄_p
+A_inf = `PadicHodge.Period.Ainf` (Witt vectors of `OFlat`, the tilt of the integers of `ℂ_[p]`),
+ε = `PadicHodge.Period.epsTilt` (a compatible system of `p`-power roots of unity in the tilt), μ = [ε] − 1,
+ξ for the generator of the kernel of θ, φ for Frobenius (`PadicHodge.Period.frobEnd`) and χ for the
+cyclotomic character `NumberFields.cyclotomicGp`. Let B_dR⁺ = `PadicHodge.Period.BdRPlus`, the ξ-adic completion of
+B⁺ = `PadicHodge.Period.BPlus`. The fraction field B_dR of B_dR⁺ contains B = B⁺[1/μ] and Q̄_p
 equivariantly.
 
 ## Main definitions and results
 
-* `New.Lift.mu_sq_dvd_smul_mu_sub`: in `New.Period.Ainf`, the Witt vectors of the tilt of the
-  integers of `ℂ_[p]`, an element `g` of the Galois group `New.Gp p` sends `μ = [ε] - 1` to `χ(g) μ`
-  modulo `μ ^ 2`. Here `ε` is `New.Period.epsTilt` and `χ` is the cyclotomic character. The
+* `PadicHodge.Lift.mu_sq_dvd_smul_mu_sub`: in `PadicHodge.Period.Ainf`, the Witt vectors of the tilt of the
+  integers of `ℂ_[p]`, an element `g` of the Galois group `NumberFields.Gp p` sends `μ = [ε] - 1` to `χ(g) μ`
+  modulo `μ ^ 2`. Here `ε` is `PadicHodge.Period.epsTilt` and `χ` is the cyclotomic character. The
   divisibility `μ ^ 2 ∣ g μ - χ(g) μ` holds in `A_inf` itself; the proof checks it modulo every
   power of the ideal `(p, ξ)`, where `ξ` generates the kernel of Fontaine's map `θ`.
-* `New.Period.exists_tPeriod`: some unit multiple `t` of `p μ` has `φ t = p t` and `g t = χ(g) t`.
-* `New.Period.BdR`: the fraction field of B_dR⁺; G_p acts on it and B embeds in it equivariantly.
+* `PadicHodge.Period.exists_tPeriod`: some unit multiple `t` of `p μ` has `φ t = p t` and `g t = χ(g) t`.
+* `PadicHodge.Period.BdR`: the fraction field of B_dR⁺; G_p acts on it and B embeds in it equivariantly.
 * An embedding of Q̄_p in B_dR⁺, got by lifting along θ since Q̄_p is formally étale over ℚ_p;
-  `New.Period.thetaBdR_algebraMap_padicAlgCl` says it is a section of θ,
-  `New.Period.BdR.smul_algebraMap_padicAlgCl` that it is G_p-equivariant.
-* `New.Period.Bmax.fundamental_sequence_surjective`: (φ − 1, inclusion) maps B onto
+  `PadicHodge.Period.thetaBdR_algebraMap_padicAlgCl` says it is a section of θ,
+  `PadicHodge.Period.BdR.smul_algebraMap_padicAlgCl` that it is G_p-equivariant.
+* `PadicHodge.Period.Bmax.fundamental_sequence_surjective`: (φ − 1, inclusion) maps B onto
   B × B_dR / B_dR⁺, the surjectivity in the fundamental exact sequence.
 
 Notions from other files:
-* `New.Period.Amax`: The ring A, the p-adic completion of A_inf[ξ/p]; B⁺ = A[1/p].
-* `New.Period.mu`, `New.Period.tau`, `New.Period.xi`: The elements μ = [ε] − 1, τ = [ε^{1/p}] − 1
+* `PadicHodge.Period.Amax`: The ring A, the p-adic completion of A_inf[ξ/p]; B⁺ = A[1/p].
+* `PadicHodge.Period.mu`, `PadicHodge.Period.tau`, `PadicHodge.Period.xi`: The elements μ = [ε] − 1, τ = [ε^{1/p}] − 1
   and ξ = Σ_{0 ≤ i < p} [ε^{1/p}]^i of A_inf; ξτ = μ and φ(τ) = μ.
 
 ## Relation to the literature
@@ -39,11 +39,16 @@ Notions from other files:
 Known result: Fontaine's period rings and the fundamental exact sequence. Here Colmez's B_max
 replaces B_cris and the period t is built without logarithms. The part of Fontaine's regularity that
 is used, namely that the invariants of the fraction field of B already lie in B, is proved in
-`Lib.PadicHodge.Crystalline.Regularity` (`New.Period.fontaine_regularity`). Source: P. Colmez,
+`Lib.PadicHodge.Crystalline.Regularity` (`PadicHodge.Period.fontaine_regularity`). Source: P. Colmez,
 Théorie d'Iwasawa des représentations de de Rham d'un corps local, Ann. of Math. 148 (1998),
 III.2-III.3; J.-M. Fontaine, Le corps des périodes p-adiques, Astérisque 223 (1994); X. Caruso, An
 introduction to p-adic period rings (2019), §3.
 -/
+
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace PadicHodge.Lift
+end PadicHodge.Lift
 
 @[expose] public section
 
@@ -51,7 +56,8 @@ noncomputable section
 
 /-! ## The action of G_p on μ modulo μ² -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open NumberFields.Lift
 
 open Period Ideal WittVector SModEq Ainf
 
@@ -115,14 +121,15 @@ lemma mu_sq_dvd_smul_mu_sub (g : Gp p) : mu ^ 2 ∣ g • mu - (cyclotomicGp g :
   rw [h_eq]
   exact sub_mem h_pow (mem_of_dvd _ h_lin (pow_mem_pow (subset_span (by simp)) m))
 
-end New.Lift
+end PadicHodge.Lift
 
-namespace New.Period
+namespace PadicHodge.Period
+open NumberFields.Period
 
 /-!
 ## The period t with φt = pt and gt = χ(g)t
 
-The period is constructed without logarithms, in `New.Period.Amax`, the `p`-adic completion of
+The period is constructed without logarithms, in `PadicHodge.Period.Amax`, the `p`-adic completion of
 `A_inf[ξ / p]`.
 -/
 
@@ -237,9 +244,9 @@ end PeriodT
 ## The field B_dR, the embedding of Q̄_p, and the fundamental sequence
 
 The de Rham period field and its relation to the crystalline ring. Notation:
-B⁺ = `New.Period.BPlus`, B = B⁺[1/μ] = `New.Period.Bmax`, B_dR⁺ = `New.Period.BdRPlus` (the ξ-adic
-completion of B⁺), with θ : B_dR⁺ → ℂ_p (`New.Period.thetaBdR`) and the Frobenius φ on B
-(`New.Period.frobEnd`).
+B⁺ = `PadicHodge.Period.BPlus`, B = B⁺[1/μ] = `PadicHodge.Period.Bmax`, B_dR⁺ = `PadicHodge.Period.BdRPlus` (the ξ-adic
+completion of B⁺), with θ : B_dR⁺ → ℂ_p (`PadicHodge.Period.thetaBdR`) and the Frobenius φ on B
+(`PadicHodge.Period.frobEnd`).
 -/
 
 section BdR
@@ -442,6 +449,6 @@ lemma Bmax.fundamental_sequence_surjective (a : Bmax) (β : BdR) :
 
 end BdR
 
-end New.Period
+end PadicHodge.Period
 
 end

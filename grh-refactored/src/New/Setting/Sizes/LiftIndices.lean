@@ -8,6 +8,8 @@ public import New.Setting.Sizes.Magnitudes
 The basis of `X_j` contains `D.n j` indices, including a distinguished last index.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

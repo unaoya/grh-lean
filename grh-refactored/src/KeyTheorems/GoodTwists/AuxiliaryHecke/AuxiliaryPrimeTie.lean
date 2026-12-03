@@ -15,9 +15,16 @@ Source: new. The top coefficient of a Ribet polynomial clears the denominator of
 the lifts; shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Patching
+end New.Patching
+namespace Selmer.Patching.BaseLevel
+end Selmer.Patching.BaseLevel
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open Pi Fintype Polynomial Nat Group Submodule ComplexOrder
 
@@ -25,15 +32,23 @@ attribute [local instance low] Fintype.ofFinite
 
 attribute [local instance 1100] RingHomClass.toAddMonoidHomClass MonoidHomClass.toMulHomClass
 
-namespace New.Patching.BaseLevel
-end New.Patching.BaseLevel
+namespace New
+namespace Patching
+open AutomorphicForm.Patching Selmer.Patching
+end New.Patching
+namespace Selmer.Patching.BaseLevel
+open New.Patching
+end Selmer.Patching.BaseLevel
+namespace New.Patching
+end Patching
+end New
 
 namespace GoodTwists
 namespace Patching
 section  -- declarations of `New.Patching.BaseLevel`
-open New.Patching.BaseLevel
-open New.Patching
-open New.Patching.BaseLevel
+open Selmer.Patching.BaseLevel
+open AutomorphicForm.Patching Selmer.Patching
+open Selmer.Patching.BaseLevel
 
 variable {p : ℕ} [ThePrime p] [PadicIso p] {E : Type} [Field E] [CMType E]
   [Algebra E Ω] {n : Type} [Fintype n] [DecidableEq n]
@@ -49,10 +64,11 @@ omit [Nonempty n] [V.IsStd] [WeilData E]
 
 /-! ### From the top coefficient to the denominator -/
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 /-- For `A` and `δ₀` in the Hecke algebra, an integral scalar `n₀` and the constant `c` of the base
 data, `δ₀ - n₀` divides `(c² A δ₀) ^ k - (n₀ c²) ^ k A ^ k` in the Hecke algebra. -/
-lemma _root_.New.Patching.BaseLevel.sub_dvd_pow_sub_smul_pow (A δ₀ : D.heckeAlgebra Q.place) (n₀ : EllAdicIntegers) (k : ℕ) :
+lemma _root_.Selmer.Patching.BaseLevel.sub_dvd_pow_sub_smul_pow (A δ₀ : D.heckeAlgebra Q.place) (n₀ : EllAdicIntegers) (k : ℕ) :
     δ₀ - algebraMap EllAdicIntegers (D.heckeAlgebra Q.place) n₀ ∣
       (c ^ 2 • (A * δ₀)) ^ k - (n₀ * c ^ 2) ^ k • A ^ k := by
   have h_base : c ^ 2 • (A * δ₀) - (n₀ * c ^ 2) • A =
@@ -62,11 +78,12 @@ lemma _root_.New.Patching.BaseLevel.sub_dvd_pow_sub_smul_pow (A δ₀ : D.heckeA
   rw [← _root_.smul_pow]
   exact (Dvd.intro _ h_base.symm).trans (sub_dvd_pow_sub_pow ..)
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 /-- Let `A`, `δ₀` and `s` be in the Hecke algebra, which acts on forms through `heckeAction`, and
 let `c` be the common multiple of the stabiliser orders in the base data `D`. If `δ₀ y = n₀ y` for
 a form `y`, then `(c² A δ₀) ^ i s y = (n₀ c²) ^ i A ^ i s y`. -/
-lemma _root_.New.Patching.BaseLevel.heckeAction_pow_apply {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers}
+lemma _root_.Selmer.Patching.BaseLevel.heckeAction_pow_apply {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers}
     {y : D.FormOfLevel Q.place} (hy : (heckeAction δ₀).val y = n₀ • y) (i : ℕ)
     (s : D.heckeAlgebra Q.place) :
     (heckeAction ((c ^ 2 • (A * δ₀)) ^ i * s)).val y =
@@ -84,12 +101,13 @@ lemma _root_.New.Patching.BaseLevel.heckeAction_pow_apply {A δ₀ : D.heckeAlge
 
 end
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] in
 /-- Assume that the auxiliary places are off the level of `D`. Let `Nm` be the sum of the action
 `residueRep` of the finite group `∏ GL_n(𝔽_{w j})` and `δ = c² A δ₀`, with `A`, `δ₀` in the Hecke
 algebra. If the forms `u`, `l`, `y` satisfy `Nm u = d c l` and `A δ₀ l = n₀ A y`, then
 `Nm δ s u = n₀ c² d c A s y` for all `s` in the Hecke algebra. -/
-lemma _root_.New.Patching.BaseLevel.norm_mul_heckeAction_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.norm_mul_heckeAction_apply (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.FormOfLevel Q.place} {d : ℕ}
     (hu : (∑ g : (j : J) → GL (Fin (card n)) (ResField (Q.place j)), D.residueRep Q g).val u =
       d • c • l)
@@ -113,6 +131,7 @@ lemma _root_.New.Patching.BaseLevel.norm_mul_heckeAction_apply (hQ : ∀ j : J, 
         push_cast
         ring_nf
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] in
 open Finset in
 /-- In the sum over subsets, the term indexed by `univ` supplies the norm at the top coefficient.
@@ -120,7 +139,7 @@ Assume that the auxiliary places are off the level of `D`, whose common multiple
 `δ = c² A δ₀`, and let `Y ∅ = δ ^ i`. If `Nm u = d c l`, `A δ₀ l = n₀ A y`, `δ₀ y = n₀ y` and the
 Hecke elements `coef S` kill `y` for `S ≠ J`, then `∑ S, Y Sᶜ Nm δ (coef S)` sends `u` to
 `(n₀ c²) ^ (i + 1) d c A ^ (i + 1) (coef J) y`. -/
-lemma _root_.New.Patching.BaseLevel.sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.sum_mul_residueRep_apply_eq_smul (h_offLevel : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIntegers} {u l y : D.FormOfLevel Q.place}
     {d i : ℕ}
     (hu : (∑ g : (j : J) → GL (Fin (Fintype.card n)) (ResField (Q.place j)),
@@ -156,6 +175,7 @@ lemma _root_.New.Patching.BaseLevel.sum_mul_residueRep_apply_eq_smul (h_offLevel
     _ = n₁ ^ (i + 1) • d • c • (heckeAction (A ^ (i + 1) * coef univ)).1 y := by
       rw [smul_comm c, smul_comm d, smul_smul, ← _root_.pow_succ']
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 open Finset in
 /-- The top coefficient `𝒟_J` clears denominators. Assume that the places `Q.place j` are off the
 level of `D`, and `N x` is the twist of `x.galRep` by a character `a` that is trivial at the tame
@@ -172,7 +192,7 @@ satisfy `A δ₀ l = n₀ A y`, `δ₀ y = n₀ y` and `𝒟_S y = 0` for `S ≠
 divides `p ^ ν`, where `i₀ = #J + 1`, then `d c A ^ i₀ 𝒟_J y` is integral. In the application `𝒟`
 is Ribet's element, `A` is the indicator function of the congruent systems (so `A ^ i₀ = A`), and
 `y` is the projection of `l` to the lifts. -/
-theorem _root_.New.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+theorem _root_.Selmer.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {H : J → EllAdicIntegers[X]} {t : ℕ} (ht : t ≠ 0) (A δ₀ : D.heckeAlgebra Q.place)
     (n₀ : EllAdicIntegers)
@@ -256,11 +276,12 @@ theorem _root_.New.Patching.BaseLevel.smul_top_coeff_mem_ellIntegralForm (hQ : �
   rw [integral]
   exact (heckeAction (A ^ (i + 1)) * G - μ' • W).2 u (Ψ.2 (d • l) hd)
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [Fintype J] [DecidableEq J] in
 /-- If `f` multiplies every `β i` into the ideal `I`, it multiplies
 `∏ k, (value k - β (g k)) - ∏ k, value k` into `I`: that difference lies in the ideal spanned by
 the `β i`. -/
-private lemma _root_.New.Patching.BaseLevel.C_prod_sub_prod_mul_mem {R : Type*} [CommRing R] {ι K : Type*} [Fintype K]
+private lemma _root_.Selmer.Patching.BaseLevel.C_prod_sub_prod_mul_mem {R : Type*} [CommRing R] {ι K : Type*} [Fintype K]
     {I : Ideal (MvPolynomial J R)} {f : MvPolynomial J R} {β : ι → R}
     (hI : ∀ i : ι, .C (β i) * f ∈ I) (g : K → ι) (value : K → R) :
     .C (∏ k, (value k - β (g k)) - ∏ k, value k) * f ∈ I := by
@@ -272,17 +293,19 @@ private lemma _root_.New.Patching.BaseLevel.C_prod_sub_prod_mul_mem {R : Type*} 
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   simp [map_prod, h_zero_mod]
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] [DecidableEq J] [V.IsStd] [WeilData E] in
 /-- A Hecke polynomial evaluated coefficientwise at each system. -/
-noncomputable def _root_.New.Patching.BaseLevel.heckePolynomialFamily : MvPolynomial J (D.heckeAlgebra Q.place) →ₐ[EllAdicIntegers]
+noncomputable def _root_.Selmer.Patching.BaseLevel.heckePolynomialFamily : MvPolynomial J (D.heckeAlgebra Q.place) →ₐ[EllAdicIntegers]
     D.Eigensystem Q.place → MvPolynomial J (PadicAlgCl p) :=
   AlgHom.pi fun x ↦
     MvPolynomial.mapAlgHom ((evalAlgHom _ _ x).comp (D.heckeAlgebra Q.place).val)
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 /-- A representative in the tied ideal of the evaluated family `β * f` is the polynomial
 `C β * f`, since evaluation at all systems determines each Hecke coefficient. -/
-lemma _root_.New.Patching.BaseLevel.C_mul_mem_tiedIdeal_of_eval_eq (hN : IsGalRepTwist N a) (H : J → EllAdicIntegers[X])
+lemma _root_.Selmer.Patching.BaseLevel.C_mul_mem_tiedIdeal_of_eval_eq (hN : IsGalRepTwist N a) (H : J → EllAdicIntegers[X])
     {β : D.heckeAlgebra Q.place} {F f : MvPolynomial J (D.heckeAlgebra Q.place)}
     (hF : F ∈ tiedIdeal Q hN H)
     (h_at : ∀ x, heckePolynomialFamily Q F x =
@@ -294,6 +317,7 @@ lemma _root_.New.Patching.BaseLevel.C_mul_mem_tiedIdeal_of_eval_eq (hN : IsGalRe
       congrArg (·.coeff d) (h_at x)
   rwa [← h_eq]
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [DecidableEq J] in
 open Function Finset Selmer in
 /-- A trace ideal (`IsTraceIdeal`) is a module `𝒥` of families of polynomials, one for each system,
@@ -310,7 +334,7 @@ Let `N x` be the twist of `x.galRep` by the character `a` (`hN`), let `m` be any
 algebra `𝕋`, and one polynomial `f` over `𝕋` multiplies every `β i` into `tiedIdeal`, the ideal of
 `𝕋[α]` spanned by the same two kinds of traces. On `𝓧` the `δ i` and the coefficients of `f` below
 `∏ α j` vanish, and the top coefficient of `f` at `π` satisfies the same bound. -/
-lemma _root_.New.Patching.BaseLevel.exists_heckeAlgebra_ribetElement (hN : IsGalRepTwist N a) {ι : Type}
+lemma _root_.Selmer.Patching.BaseLevel.exists_heckeAlgebra_ribetElement (hN : IsGalRepTwist N a) {ι : Type}
     (δ : ι → D.Eigensystem Q.place → PadicAlgCl p)
     (𝓧 : Set (D.Eigensystem Q.place)) (π : 𝓧) (H : J → EllAdicIntegers[X]) {m : PadicAlgCl p}
     {bound : ENNReal}
@@ -365,10 +389,11 @@ lemma _root_.New.Patching.BaseLevel.exists_heckeAlgebra_ribetElement (hN : IsGal
   exact ⟨β, f, fun _ ↦ rfl, h_mul_mem, fun i x hx ↦ h_zero i ⟨x, hx⟩,
     fun x hx ↦ h_low ⟨x, hx⟩, h_top⟩
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 omit [Nonempty n] in
 open Finset Selmer in
 /-- The top coefficient of the specified Ribet polynomial, restricted by the congruence indicator. -/
-noncomputable def _root_.New.Patching.BaseLevel.tiedTopCoefficient (hN : IsGalRepTwist N a)
+noncomputable def _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient (hN : IsGalRepTwist N a)
     (h_int : ∀ (x : D.Eigensystem Q.place) (σ : Gal(Ω/E)) (i : ℕ),
       ‖(N x σ).val.charpoly.coeff i‖ ≤ 1)
     (π : D.Eigensystem Q.place) (f : MvPolynomial J (D.heckeAlgebra Q.place)) :
@@ -377,10 +402,11 @@ noncomputable def _root_.New.Patching.BaseLevel.tiedTopCoefficient (hN : IsGalRe
     ⟨congruenceIndicator (N := N) π, congruenceIndicator_spec hN h_int π⟩
   A ^ (card J + 1) * f.coeff (∑ j : J, Finsupp.single j 1)
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 open Finset Selmer in
 /-- The top coefficient of the given polynomial satisfies the valuation bound at `π` and
 clears the denominator of the projection onto the lifted forms. -/
-lemma _root_.New.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {ι : Type} (δ : ι → D.Eigensystem Q.place → PadicAlgCl p)
     {K : Type} [Fintype K] (sel : K → ι) (liftValue : K → EllAdicIntegers)
@@ -460,6 +486,7 @@ lemma _root_.New.Patching.BaseLevel.tiedTopCoefficient_spec (hQ : ∀ j : J, D.I
   obtain ⟨hA_ne, hδ₀_ne⟩ := mul_ne_zero_iff.1 h_ne
   exact h_chain j x hx (by rwa [← hδ₀_apply]) (by_contra fun h_far ↦ hA_ne (A_zero x h_far))
 
+open AutomorphicForm.Patching Selmer.Patching New.Patching Selmer.Patching.BaseLevel in
 open Finset Selmer in
 /-- Assume that the places `Q.place j` are off the level of `D`, and `N x` is the twist of
 `x.galRep` by a character `a` that is trivial at the tame generators. Let `c` be the common multiple
@@ -476,7 +503,7 @@ the `N x` has a common Ribet element for the `δ i` at `π` whose coefficient `r
 Then there is a function `s` on systems with `v (m s π) ≤ bound` such that, for every natural number
 `d`, the form `d c s y` is integral whenever `l` and `y` are forms of base level, `d l` is integral,
 `y` is supported on `𝓧` and agrees with `l` at the systems where `δ₀ ≠ 0`. -/
-lemma _root_.New.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
+lemma _root_.Selmer.Patching.BaseLevel.exists_diagOp_mem_ellIntegralForm (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
     (hN : IsGalRepTwist N a) (ha : ∀ j : J, a (Q.frobData j).isPlaceOver.tameGenerator = 1)
     {ι : Type} (δ : ι → D.Eigensystem Q.place → PadicAlgCl p)
     {K : Type} [Fintype K] (sel : K → ι) (liftValue : K → EllAdicIntegers)

@@ -14,9 +14,11 @@ of normalized orbital integrals.
 Source: new. The local sieve bounds of a cut Bessel function, shown for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -30,7 +32,7 @@ k = |κ|: (a) J is a system `PoincareMap.SieveSystem`, in which each J_i (i < n)
 over a common entry and the integrals twisted by the character e^(c − c̄) are bounded, with
 |J_0| ≤ (1 + b^(−10))/deg, weights `PoincareMap.headWeight` with exponent n⁶ that vanish unless the products
 of the first entries have modulus at most b^(60n²), and decay Θ b^(2000n⁹) ℓ_{k−n⁷}(1/|ξ|), where
-Θ = `New.Shape.scaledVolumeRatio` and ℓ_j(r) = r^j min(1, r)⁶ (`PoincareMap.dampedPower`); (b) if σ fixes
+Θ = `MatrixAlgebra.Shape.scaledVolumeRatio` and ℓ_j(r) = r^j min(1, r)⁶ (`PoincareMap.dampedPower`); (b) if σ fixes
 the hyperbolic basis vectors (σ in `floorGroup ϱ`) and the last entries p_ϱ, q_ϱ both equal h(z,
 σz), then J_n(p, q) is the inner product of the tensors `PoincareMap.normalizedOrbitalIntegral` of W and σ
 at p and at q. -/

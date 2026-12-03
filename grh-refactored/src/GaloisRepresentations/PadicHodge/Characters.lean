@@ -12,37 +12,37 @@ kill local Galois elements for a representation `r` and its twist `r ⊗ χ`.
 
 ## Main definitions and results
 
-* `New.GaloisRep.localConditions_twist`: how the local conditions `New.GaloisRep.IsFiniteTypeAt`
-  (finite type), `New.GaloisRep.IsGoodAt` (unramified, or crystalline above `ℓ`),
-  `New.GaloisRep.JumpsRelAt` (Hodge–Tate jumps) and `New.GaloisRep.PolyKillsAt` (a polynomial kills
+* `PadicHodge.GaloisRep.localConditions_twist`: how the local conditions `PadicHodge.GaloisRep.IsFiniteTypeAt`
+  (finite type), `PadicHodge.GaloisRep.IsGoodAt` (unramified, or crystalline above `ℓ`),
+  `PadicHodge.GaloisRep.JumpsRelAt` (Hodge–Tate jumps) and `PadicHodge.GaloisRep.PolyKillsAt` (a polynomial kills
   an element) behave when a representation is multiplied by a character. It collects the four
   lemmas `IsFiniteTypeAt.twist`, `IsGoodAt.twist`, `JumpsRelAt.twist` and `PolyKillsAt.twist`.
-* `New.Period.isPotentiallyCrystalline_of_unramified_char`: take a continuous `p`-adic character `ν`
+* `PadicHodge.Period.isPotentiallyCrystalline_of_unramified_char`: take a continuous `p`-adic character `ν`
   of an open subgroup of `G_p`, trivial on inertia near `1`. An algebra on which `ν` acts by scalars
   is potentially crystalline (`IsPotentiallyCrystalline.of_unramified_char`) with the jumps of the
   trivial action (`jump_eq_jump_one_of_unramified_char`). Weil elements act on its Weil–Deligne
   representation through `ν` (`isKilledBy_X_sub_C_of_unramified_char`).
-* `New.GaloisRep.localConditions_char_of_finite_image_inertia`: the conditions for a character with
+* `PadicHodge.GaloisRep.localConditions_char_of_finite_image_inertia`: the conditions for a character with
   finite image on inertia, collected from `IsFiniteTypeAt.scalar_of_finite_image_inertia`,
   `hasJumpsAt_zero_of_finite_image_inertia` and `polyKillsAt_X_sub_C_of_finite_image_inertia`.
-* `New.GaloisRep.AvatarCompatAt`: local-global compatibility for the ℓ-adic avatar
-  `New.AlgHeckeChar.avatar` of an algebraic Hecke character θ of a totally complex field E;
-  `New.GaloisRep.AvatarCompatAt.isSphericalAbove_of_unramified` is its consequence where θ is
+* `PadicHodge.GaloisRep.AvatarCompatAt`: local-global compatibility for the ℓ-adic avatar
+  `ClassField.AlgHeckeChar.avatar` of an algebraic Hecke character θ of a totally complex field E;
+  `PadicHodge.GaloisRep.AvatarCompatAt.isSphericalAbove_of_unramified` is its consequence where θ is
   unramified.
-* `New.GaloisRep.avatarCompatAt_of_type_eq_zero`: it holds at a place w of E if the infinity type
+* `PadicHodge.GaloisRep.avatarCompatAt_of_type_eq_zero`: it holds at a place w of E if the infinity type
   vanishes at the embeddings over w.
 
 Notions from other files:
-* `New.AlgHeckeChar`: The type of algebraic Hecke characters of K: pairs (θ, n) of a character of
-  the finite ideles and its infinity type, as in `New.algHeckeChars`.
-* `New.Period.IsPotentiallyCrystalline`: the elements of `Bmax ⊗ T` fixed by all `g` near `1`
-  (`New.Period.Dpcris`) span `Bmax ⊗ T` over `Bmax`.
-* `New.GaloisRep.HasJumpsAt`: For each local datum at `A` with embedding `e`, each `g` in
+* `ClassField.AlgHeckeChar`: The type of algebraic Hecke characters of K: pairs (θ, n) of a character of
+  the finite ideles and its infinity type, as in `ClassField.algHeckeChars`.
+* `PadicHodge.Period.IsPotentiallyCrystalline`: the elements of `Bmax ⊗ T` fixed by all `g` near `1`
+  (`PadicHodge.Period.Dpcris`) span `Bmax ⊗ T` over `Bmax`.
+* `PadicHodge.GaloisRep.HasJumpsAt`: For each local datum at `A` with embedding `e`, each `g` in
   `Gal(ℚ̄_ℓ/ℚ_ℓ)` and the embedding `γ` of `ℚ̄_ℓ` in `ℂ_ℓ` given by `g`, the Hodge–Tate jumps of
   `r` at `γ`, with multiplicity, are `J` at the embedding `ι_ℓ⁻¹ ∘ g⁻¹ ∘ e` of `E` in `ℂ`.
-* `New.Period.IsKilledBy`: `T` is potentially crystalline and the polynomial `P` kills
-  `New.Period.linearFrob ρ s k`, the `Bmax`-linear extension of `φ ^ k s ⊗ ρ s` from `Dpcris`.
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `PadicHodge.Period.IsKilledBy`: `T` is potentially crystalline and the polynomial `P` kills
+  `PadicHodge.Period.linearFrob ρ s k`, the `Bmax`-linear extension of `φ ^ k s ⊗ ρ s` from `Dpcris`.
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
 
 ## Relation to the literature
@@ -58,20 +58,23 @@ See also `Lib.ClassField.Avatar.LocalGlobalCompatibility` and
 `Lib.PadicHodge.Crystalline.Regularity`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 /-!
 ## Local conditions at a place and closure properties of killing polynomials
 
 The local conditions on a representation `r` of `Gal(Ω/E)` at a place `A` of `Ω` used here are:
-* `New.GaloisRep.IsFiniteTypeAt`: trivial on inertia near `1` away from `ℓ`, potentially
+* `PadicHodge.GaloisRep.IsFiniteTypeAt`: trivial on inertia near `1` away from `ℓ`, potentially
   crystalline above `ℓ`;
-* `New.GaloisRep.IsGoodAt`: unramified away from `ℓ`, crystalline above `ℓ`;
-* `New.GaloisRep.PolyKillsAt`: a polynomial kills `r s` away from `ℓ` and, above `ℓ`, kills
+* `PadicHodge.GaloisRep.IsGoodAt`: unramified away from `ℓ`, crystalline above `ℓ`;
+* `PadicHodge.GaloisRep.PolyKillsAt`: a polynomial kills `r s` away from `ℓ` and, above `ℓ`, kills
   `linearFrob` of each Weil pair `(s, k)`, its action on the Weil–Deligne representation.
 -/
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 open Polynomial Period IsCrystalline PadicPlaceEmbedding
 
@@ -124,15 +127,16 @@ lemma PolyKillsAt.of_dvd {s : Gal(Ω/E)} {P Q : (PadicAlgCl ℓ)[X]} (hP : PolyK
   refine ⟨h_pcr, ?_⟩
   rw [eval₂_mul_noncomm _ _ fun _ ↦ commute_coeffEnd_linearFrob h_pcr hk _, h_kill, zero_mul]
 
-end New.GaloisRep
+end PadicHodge.GaloisRep
 
 /-! ## Local conditions of the twist of a representation by a character -/
 
 section LocalTwist
 
-open Matrix Polynomial New.Period Multiset
+open Matrix Polynomial ClassField.Period NumberFields.Period PadicHodge.Period Multiset
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 variable {ℓ : ℕ} [ThePrime ℓ] {E m : Type} [Field E] [Algebra E Ω] [Fintype m] [DecidableEq m]
   {r r' : GalRep ℓ E m} {A : ClosurePlace} {μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ}
@@ -310,7 +314,7 @@ lemma localConditions_twist (A : ClosurePlace)
   ⟨fun hr hμ ↦ hr.twist h_twist hμ, fun hr hμ ↦ hr.twist h_twist hμ,
     fun hr hμ ↦ hr.twist h_twist hμ, fun hr hμ ↦ hr.twist h_twist hμ⟩
 
-end New.GaloisRep
+end PadicHodge.GaloisRep
 
 end LocalTwist
 
@@ -320,15 +324,16 @@ end LocalTwist
 Let `Γ` be a topological group and `toGp`, from the instance `𝒥 : OverGp Γ p`, the given
 homomorphism from `Γ` to `G_p`. If `toGp` is an open embedding, a continuous `p`-adic character `ν`
 of `Γ` that is trivial on inertia near `1` is potentially crystalline. The monoid
-`New.Period.FrobGal = ℕ × G_p` acts on `New.Period.Ainf`, the pair `(k, s)` as `φ ^ k s`.
-`New.Period.IsWeilPair s k` says that `s` acts on the residue field as `x ↦ x ^ (1 / p ^ k)`.
+`PadicHodge.Period.FrobGal = ℕ × G_p` acts on `PadicHodge.Period.Ainf`, the pair `(k, s)` as `φ ^ k s`.
+`NumberFields.Period.IsWeilPair s k` says that `s` acts on the residue field as `x ↦ x ^ (1 / p ^ k)`.
 
-* `New.Period.exists_unramified_period`: a case of Lang's theorem, a unit `y` of `A_inf ⊗ T`, for a
+* `PadicHodge.Period.exists_unramified_period`: a case of Lang's theorem, a unit `y` of `A_inf ⊗ T`, for a
   finite free `ℤ_p`-algebra `T` and `a ∈ T`, with `φ ^ k s y = y` and `s y = a ^ k y` for every Weil
   pair `(s, k)`, when `1 - a` is nilpotent modulo `p`.
 -/
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 open Polynomial Filter Function Algebra TensorProduct Module Multiplicative Ideal Topology
   IsScalarTower Subgroup LinearMap IsAdicComplete Selmer PadicComplex
@@ -733,17 +738,18 @@ lemma isPotentiallyCrystalline_of_unramified_char (h_emb : IsOpenEmbedding 𝒥.
     jump_eq_jump_one_of_unramified_char h_emb hν hν_inertia hρ,
     fun _ _ hs ↦ isKilledBy_X_sub_C_of_unramified_char h_emb hν hν_inertia hρ hs⟩
 
-end New.Period
+end PadicHodge.Period
 
 /-!
 ## Local conditions for characters and for avatars with vanishing type
 
-The local conditions `New.GaloisRep.IsFiniteTypeAt`, `New.GaloisRep.IsGoodAt`,
-`New.GaloisRep.HasJumpsAt` and `New.GaloisRep.PolyKillsAt` for characters, at a valuation subring A
+The local conditions `PadicHodge.GaloisRep.IsFiniteTypeAt`, `PadicHodge.GaloisRep.IsGoodAt`,
+`PadicHodge.GaloisRep.HasJumpsAt` and `PadicHodge.GaloisRep.PolyKillsAt` for characters, at a valuation subring A
 of Ω over a place w of E.
 -/
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 open NumberField Matrix.GeneralLinearGroup Polynomial Period QuotientGroup AlgHeckeChar
 
@@ -882,7 +888,7 @@ def AvatarCompatAt : Prop :=
         localArtin Gal(Ω/E) A w x = (⟨s, inv_mem h.1⟩ : decompGroup Gal(Ω/E) A) ∧
         PolyKillsAt r A s (X - C (ιℓ (θ.character (locIdele w x))))
 
-/-- Local-global compatibility `New.GaloisRep.AvatarCompatAt` holds at w for the ℓ-adic avatar r of
+/-- Local-global compatibility `PadicHodge.GaloisRep.AvatarCompatAt` holds at w for the ℓ-adic avatar r of
 an algebraic Hecke character θ of a totally complex E whose exponent n_σ vanishes for every σ with
 ισ inducing w (`inducedPrime σ = w`). That is, at every A over w: r is of finite type; its jump at τ
 is −n(τ); and for m = 0, 1, each s whose inverse is a Frobenius for q^m (q the norm of w) is killed
@@ -923,7 +929,7 @@ if ℓ is a unit at A, crystalline above ℓ). (b) Its Hodge–Tate jump multipl
 `Eq` against the sets {−n(τ)}. (c) X − ι(θ(ϖ_w)) kills every geometric Frobenius at A, ϖ_w being the
 chosen uniformiser (`heckeCoeff`). -/
 lemma AvatarCompatAt.isSphericalAbove_of_unramified {θ : AlgHeckeChar E} (h_av : AvatarCompatAt w θ)
-    (h_unr : New.CharUnramifiedAt θ.character w) :
+    (h_unr : ClassField.CharUnramifiedAt θ.character w) :
     IsSphericalAbove ((scalar (Fin 1)).comp (avatar θ)) Eq (fun τ : E →+* ℂ ↦ {-θ.infinityType τ}) w
       (X - C (ιℓ (heckeCoeff θ.character ∅ w))) := by
   intro A hA
@@ -937,4 +943,4 @@ lemma AvatarCompatAt.isSphericalAbove_of_unramified {θ : AlgHeckeChar E} (h_av 
     obtain ⟨x, hx, -, hs_poly⟩ := h_kill s 1 le_rfl (by simpa using hs)
     simpa [h_unr.apply_locIdele_eq_zpow x, hx, heckeCoeff] using hs_poly
 
-end New.GaloisRep
+end PadicHodge.GaloisRep

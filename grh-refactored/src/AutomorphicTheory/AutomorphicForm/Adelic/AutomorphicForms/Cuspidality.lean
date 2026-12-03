@@ -9,45 +9,45 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 /-!
 # Cuspidality bounds, unipotent reduction, rapid decay and finite dimension of forms
 
-This file studies forms of type `e` (`New.Space.IsForm`) on the adelic unitary group of a hermitian
-space `V`, for a cusp kernel `e` (`New.IsCuspKernel`). At a point with a short lattice vector,
+This file studies forms of type `e` (`UnitaryGroups.Space.IsForm`) on the adelic unitary group of a hermitian
+space `V`, for a cusp kernel `e` (`AutomorphicForm.IsCuspKernel`). At a point with a short lattice vector,
 short vectors span a cusp: a rational isotropic subspace whose radical is covered by its rational
 points times a small real ball and a level. A bounded continuous function that is fixed by `e` and
 invariant under the rational points of a unipotent radical, of finite covolume, has mean zero along
-the radical (`New.Space.integral_unipotentRadical_eq_zero`, in
+the radical (`UnitaryGroups.Space.integral_unipotentRadical_eq_zero`, in
 `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.UnipotentRadical`). The rational points are cocompact in the radical
 of a rational isotropic subspace, so forms are cuspidal. Forms then decay faster than every power
 of the height, and those of a fixed level span a finite-dimensional space.
 
 ## Main definitions and results
 
-* `New.Space.exists_cuspFrame`: let `N ≠ 0` be a natural number in the different of `E`, `M ≠ 0` and
-  `0 < δ ≤ 1`. If the first minimum is less than `(δ / (M κ²))ⁿ`, with `κ = New.cuspConst E n N`,
+* `UnitaryGroups.Space.exists_cuspFrame`: let `N ≠ 0` be a natural number in the different of `E`, `M ≠ 0` and
+  `0 < δ ≤ 1`. If the first minimum is less than `(δ / (M κ²))ⁿ`, with `κ = AutomorphicForm.cuspConst E n N`,
   short lattice vectors span a rational isotropic subspace `A ≠ 0` and its orthogonal
-  (`New.Space.CuspFrame`), and `N_A` lies in `(Γ ∩ N_A) Z_δ J(M)` (`New.Space.RadicalCovered`),
+  (`UnitaryGroups.Space.CuspFrame`), and `N_A` lies in `(Γ ∩ N_A) Z_δ J(M)` (`UnitaryGroups.Space.RadicalCovered`),
   where `Z_δ` is the real ball of radius `δ` about `1` and `J(M)` is the principal level `M`.
-* `New.Space.IsCuspidal`, `New.Space.IsForm.isCuspidal`: cuspidal functions; forms are cuspidal.
-* `New.Space.IsCuspidal.norm_le_of_firstMinimum_lt`: at such a point `g`, a cuspidal function of
+* `UnitaryGroups.Space.IsCuspidal`, `UnitaryGroups.Space.IsForm.isCuspidal`: cuspidal functions; forms are cuspidal.
+* `UnitaryGroups.Space.IsCuspidal.norm_le_of_firstMinimum_lt`: at such a point `g`, a cuspidal function of
   level `M` is at most its oscillation under real right translations of size `δ`.
-* `New.Space.exists_norm_mul_height_pow_le`, `New.Space.IsForm.mem_rapidAutomorphicForm`: forms decay
+* `UnitaryGroups.Space.exists_norm_mul_height_pow_le`, `UnitaryGroups.Space.IsForm.mem_rapidAutomorphicForm`: forms decay
   faster than every power of the height, uniformly at a fixed level.
-* `New.Space.finite_levelSpace`: the forms of a fixed level span a finite-dimensional space.
+* `UnitaryGroups.Space.finite_levelSpace`: the forms of a fixed level span a finite-dimensional space.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places (in the coordinates x⁻¹ X this
   form is the adelic matrix `stdForm E s`); `V.Γ` is its group of rational points in the adelic
   group G = G_∞ × G_f, and `V.move g` has the point xg.
-* `New.realConv`, `New.Space.IsForm`: R(k)F(g) = ∫ k(x) F(gx) dx over G_∞ (`New.GInf`, one copy of
+* `AutomorphicForm.realConv`, `UnitaryGroups.Space.IsForm`: R(k)F(g) = ∫ k(x) F(gx) dx over G_∞ (`UnitaryGroups.GInf`, one copy of
   U(diag s) for each infinite place of E), for k on G_∞ and F on G. For integrable e, a form of
   type e is a bounded automorphic function fixed by R(e). Here e is a cusp kernel
-  (`New.IsCuspKernel`): a minimal idempotent for convolution on G_∞ that decays polynomially and
+  (`AutomorphicForm.IsCuspKernel`): a minimal idempotent for convolution on G_∞ that decays polynomially and
   is reproduced by a compactly supported function.
-* `New.Space.height`: the height ht(g) = 1/λ, with λ the first minimum cut off at 1
-  (`New.Space.firstMinimum`) of the moved space `V.move g`.
-* `New.unipotentRadical` (in `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.UnipotentRadical`): the adelic unipotent
+* `UnitaryGroups.Space.height`: the height ht(g) = 1/λ, with λ the first minimum cut off at 1
+  (`UnitaryGroups.Space.firstMinimum`) of the moved space `V.move g`.
+* `AutomorphicForm.unipotentRadical` (in `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.UnipotentRadical`): the adelic unipotent
   radical of the stabiliser of the span of the columns of an isotropic matrix.
-* `New.Reduction.radicalElem` (in `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.UnipotentRadical`): the matrix
+* `AutomorphicForm.Reduction.radicalElem` (in `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.UnipotentRadical`): the matrix
   `1 + 2 (T - Tᴴ - Tᴴ J T) J`; for hermitian `J` and `T = w aᴴ` with `aᴴ J a = aᴴ J w = 0`, it
   preserves `J`, fixes `a` and acts trivially on `a^⊥ / a`.
 
@@ -71,16 +71,27 @@ through N. Wallach, On the constant term of a square integrable automorphic form
 
 /-! ## The cusp of a point with a short vector; cuspidal functions -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.CuspFrame
+end UnitaryGroups.Space.CuspFrame
+namespace UnitaryGroups.Space.IsForm
+end UnitaryGroups.Space.IsForm
+namespace UnitaryGroups.Space.IsCuspidal
+end UnitaryGroups.Space.IsCuspidal
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField MeasureTheory Matrix Norms.L2Operator Finset Fintype Submodule G
 
-open Reduction (IsIntBounded radicalElem exists_radicalElem_mul_eq)
+open AutomorphicForm.Reduction (IsIntBounded radicalElem exists_radicalElem_mul_eq)
 
 /-- The constant `κ = 8 f n · rd + 48 n⁶ f² N + 1` in the bound
-`New.Space.IsForm.norm_le_of_firstMinimum_lt`, where `f` is the number of infinite places, `rd` the
+`UnitaryGroups.Space.IsForm.norm_le_of_firstMinimum_lt`, where `f` is the number of infinite places, `rd` the
 root discriminant of `E`, and `N` a natural number (in the bound, a nonzero natural number in the
 different of `E`). -/
 noncomputable def cuspConst (E n : Type) [Field E] [CMType E] [Fintype n] (N : ℕ) : ℝ :=
@@ -99,7 +110,13 @@ lemma Reduction.IsIntBounded.mono {r t : ℝ} {a : Matrix n n (𝔸 E)} (ha : Is
     (h_le : r ≤ t) : IsIntBounded t a :=
   ⟨ha.1, fun w ↦ (ha.2 w).trans h_le⟩
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
+open NumberField MeasureTheory Matrix Norms.L2Operator Finset Fintype Submodule G
+open AutomorphicForm.Reduction (IsIntBounded radicalElem exists_radicalElem_mul_eq)
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+  {V : Space E n s} {F : G E s → ℂ} {B : ℕ} {e : GInf E s → ℂ}
 
 /-- The rational matrix `X` in the adelic coordinates `x⁻¹ X` given by the point `x` of `W`, in
 which the form of `W` is `stdForm E s`. -/
@@ -197,7 +214,12 @@ lemma mem_dilationGroup_of_ratEmbed_mem_radical {ν : U W.J} (hν : W.ratEmbed �
     rw [← adelicCoords_gram, ← adelicCoords_gram, ← h_act]
     exact h_trivial _ _ (adelicCoords_gram_eq_zero hv) (adelicCoords_gram_eq_zero hw)
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+open NumberField MeasureTheory Matrix Norms.L2Operator Finset Fintype Submodule G
+open AutomorphicForm.Reduction (IsIntBounded radicalElem exists_radicalElem_mul_eq)
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+  {V : Space E n s} {F : G E s → ℂ} {B : ℕ} {e : GInf E s → ℂ}
 
 /-- Pairing from both ends: if the square of a product of `k` real numbers is below `c ^ k` with
 `0 ≤ c`, then at some pair of opposite indices `i`, `i.rev` with `m i ≤ m i.rev`, the two
@@ -230,10 +252,11 @@ lemma rank_of_apply_min {K ι : Type*} [Field K] [Fintype ι] {k : ℕ} (e : ι 
     finrank_span_eq_card (b := fun l : Set.Iic j ↦ y l) (hy.comp _ Subtype.val_injective)]
   simp
 
+open UnitaryGroups.Space in
 /-- Minkowski's basis of a space of rank `k`. Let `1 ≤ κ` and `8 f k · rd ≤ κ`, where `f` is the
 number of infinite places and `rd` is the root discriminant of `E`. The lattice of `W` contains a
 basis, ordered by length, whose lengths have product at most `κ ^ k`. -/
-lemma Space.exists_basis_prod_norm_le (W : Space E n s) {k : ℕ} (hk : Fintype.card n = k) {κ : ℝ}
+lemma _root_.UnitaryGroups.Space.exists_basis_prod_norm_le (W : Space E n s) {k : ℕ} (hk : Fintype.card n = k) {κ : ℝ}
     (hκ : 1 ≤ κ) (h_discr : 8 * (Core.numInfPlaces E * Fintype.card n) * rootDiscr E ≤ κ) :
     ∃ y : Fin k → n → E,
       LinearIndependent E y ∧
@@ -254,9 +277,10 @@ lemma Space.exists_basis_prod_norm_le (W : Space E n s) {k : ℕ} (hk : Fintype.
     _ ≤ κ ^ (card n * (2 * Core.numInfPlaces E)) := pow_le_pow_right₀ hκ (by nlinarith)
     _ = (κ ^ card n) ^ (2 * Core.numInfPlaces E) := pow_mul ..
 
+open UnitaryGroups.Space in
 /-- If lattice vectors `y j` of length at most `r` span `E ^ n`, the length of every nonzero lattice
 vector times `r` is at least `1`. -/
-lemma Space.one_le_norm_mul_of_span_eq_top (W : Space E n s) {ξ : n → E} (hξ : ξ ∈ W.baseLattice)
+lemma _root_.UnitaryGroups.Space.one_le_norm_mul_of_span_eq_top (W : Space E n s) {ξ : n → E} (hξ : ξ ∈ W.baseLattice)
     (hξ_ne : ξ ≠ 0) {ι : Type*} {y : ι → n → E} (h_span : span E (Set.range y) = ⊤)
     (hy_mem : ∀ j : ι, y j ∈ W.baseLattice) {r : ℝ} (hy_le : ∀ j : ι, ‖W.archCoords (y j)‖ ≤ r) :
     1 ≤ ‖W.archCoords ξ‖ * r := by
@@ -269,13 +293,14 @@ lemma Space.one_le_norm_mul_of_span_eq_top (W : Space E n s) {ξ : n → E} (hξ
   obtain ⟨u, rfl⟩ : ∃ u : n → E, W.J *ᵥ u = v := mulVec_surjective_iff_isUnit.2 W.isUnit_J v
   exact LinearMap.congr_fun h_orth u
 
+open UnitaryGroups.Space in
 /-- A short lattice vector gives a cusp. Let `W` be a space over the CM field `E` in dimension `n`.
 Let `1 ≤ κ`, `0 ≤ θ * κ ≤ 1` and `8 f n · rd ≤ κ`, where `f` is the number of infinite places and
 `rd` is the root discriminant of `E`. If the first minimum of `W` (cut off at `1`) is below `θ ^ n`,
-there is a cusp of size `θ * κ` (`New.Space.CuspFrame`): a nonzero rational isotropic subspace `A`,
+there is a cusp of size `θ * κ` (`UnitaryGroups.Space.CuspFrame`): a nonzero rational isotropic subspace `A`,
 with `A` spanned by lattice vectors of length at most `x` and `A^⊥` spanned by lattice vectors of
 length at most `y`, where `x * y ≤ θ * κ`. -/
-lemma Space.nonempty_cuspFrame (W : Space E n s) {θ κ : ℝ}
+lemma _root_.UnitaryGroups.Space.nonempty_cuspFrame (W : Space E n s) {θ κ : ℝ}
     (h_short : W.firstMinimum < θ ^ Fintype.card n) (hκ : 1 ≤ κ) (hθκ_nonneg : 0 ≤ θ * κ)
     (hθκ_le : θ * κ ≤ 1) (h_discr : 8 * (Core.numInfPlaces E * card n) * rootDiscr E ≤ κ) :
     Nonempty (W.CuspFrame (θ * κ)) := by
@@ -387,10 +412,11 @@ lemma exists_isIntBounded_sub_map {N : ℕ} [NeZero N]
   exact ⟨f, fun c ↦ ⟨fun i j ↦ f_int (c i j),
     fun w ↦ l2_opNorm_le_of_apply fun i j ↦ by simpa using f_near (c i j) w⟩⟩
 
+open UnitaryGroups.Space in
 /-- If `Y e + 2 M b Xᴴ J = 1` over `E`, so that the orthogonal of the columns of
 `X` lies in the span of those of `Y`, the same relation holds for their images in the adelic frame
 of `W`, in which the form is `stdForm E s`. -/
-lemma Space.adelicCoords_mul_add_mul_eq_one (W : Space E n s) {X Y e b : Matrix n n E} {M : ℕ}
+lemma _root_.UnitaryGroups.Space.adelicCoords_mul_add_mul_eq_one (W : Space E n s) {X Y e b : Matrix n n E} {M : ℕ}
     (h_one : Y * e + algebraMap E (Matrix n n E) (2 * M) * b * (Xᴴ * W.J) = 1) :
     W.adelicCoords Y * (e.map toAdele * W.x.val) +
       2 * W.adelicCoords b * M * (W.adelicCoords X)ᴴ * stdForm E s = 1 := by
@@ -399,28 +425,31 @@ lemma Space.adelicCoords_mul_add_mul_eq_one (W : Space E n s) {X Y e b : Matrix 
       diagonal_natCast, two_mul, mul_add, add_mul, mul_assoc]
     using congrArg (fun Z : Matrix n n E ↦ W.x⁻¹.val * Z.map toAdele * W.x.val) h_one
 
+open UnitaryGroups.Space in
 /-- The rational matrix `radicalElem W.J (P Xᴴ)`, read in the adelic frame of `W`, is the element
 `radicalElem` for the standard form with the adelic coordinates of `P` and `X` as parameters. -/
-lemma Space.map_radicalElem (W : Space E n s) (P X : Matrix n n E) :
+lemma _root_.UnitaryGroups.Space.map_radicalElem (W : Space E n s) (P X : Matrix n n E) :
     (radicalElem W.J (P * Xᴴ)).map toAdele =
       W.x.val * radicalElem (stdForm E s) (W.adelicCoords P * (W.adelicCoords X)ᴴ) * W.x⁻¹.val := by
   simp [Space.adelicCoords, radicalElem, W.map_J, Matrix.map_add, Matrix.map_sub, two_mul, mul_sub,
     mul_add, sub_mul, add_mul, mul_assoc]
 
+open UnitaryGroups.Space in
 /-- Let `p` and `a` be the adelic coordinates of rational matrices `P` and `X`. A point `x` with
 matrix `radicalElem (stdForm E s) (p aᴴ)` is a rational point of `W`. -/
-lemma Space.mem_Gamma_of_adeleMatrix_eq_radicalElem (W : Space E n s) (P X : Matrix n n E)
+lemma _root_.UnitaryGroups.Space.mem_Gamma_of_adeleMatrix_eq_radicalElem (W : Space E n s) (P X : Matrix n n E)
     {x : G E s}
     (hx : x.adeleMatrix = radicalElem (stdForm E s) (W.adelicCoords P * (W.adelicCoords X)ᴴ)) :
     x ∈ W.Γ :=
   W.mem_Gamma_iff_range.2 (mem_ratMatrices.1 ⟨_, (W.map_radicalElem P X).trans (by rw [hx])⟩)
 
+open UnitaryGroups.Space in
 /-- Reduction by a rational point. Let `Xᴴ J X = Xᴴ J Y = 0` and `Y e + 2 M b Xᴴ J = 1` over `E`,
 so that the columns of `X` span an isotropic subspace `A` and those of `Y` span `A^⊥`, and let `a`,
 `y` be the adelic coordinates of `X`, `Y`. Let `r` be any map from adelic to rational matrices (a
 rounding). For `u` in the radical `N_A` there are adelic matrices `c`, `d` and a rational point `γ`
 of `N_A` such that `γ u` is `radicalElem` of `M (y (c - r c) - a (d - r d)) aᴴ`. -/
-lemma Space.exists_mem_Gamma_adeleMatrix_mul_eq_radicalElem (W : Space E n s)
+lemma _root_.UnitaryGroups.Space.exists_mem_Gamma_adeleMatrix_mul_eq_radicalElem (W : Space E n s)
     {X Y e b : Matrix n n E} {M : ℕ}
     (hX : Xᴴ * (W.J * X) = 0) (hXY : Xᴴ * (W.J * Y) = 0)
     (h_one : Y * e + algebraMap E (Matrix n n E) (2 * M) * b * (Xᴴ * W.J) = 1)
@@ -462,11 +491,12 @@ lemma exists_orthogonal_one_sub (J X : Matrix n n E) :
     simpa only [← mulVec_mulVec, LinearMap.toMatrix'_mulVec, toLin'_apply] using hσ v
   exact ⟨halfGeneralizedInverse σ.toMatrix', halfGeneralizedInverse_spec J X σ.toMatrix' h_inv⟩
 
+open UnitaryGroups.Space in
 /-- Let `A` be a rational isotropic subspace of the hermitian space `W`, spanned by the columns of
 `X`. The group `Γ ∩ N_A` of rational points is cocompact in the adelic unipotent radical `N_A`.
 
 A case of the compactness of `N(F) \ N(𝔸)` for a unipotent group `N` over a number field `F`. -/
-theorem Space.isCocompact_radical (W : Space E n s) {X : Matrix n n E} (hX : Xᴴ * (W.J * X) = 0) :
+theorem _root_.UnitaryGroups.Space.isCocompact_radical (W : Space E n s) {X : Matrix n n E} (hX : Xᴴ * (W.J * X) = 0) :
     (W.Γ.subgroupOf (W.radical X)).IsCocompact := by
   -- A point of the radical has two adelic matrices as parameters. A rational point of the radical
   -- moves both into a compact set `C`, because `E` is cocompact in its adeles. The parameters
@@ -503,15 +533,16 @@ theorem Space.isCocompact_radical (W : Space E n s) {X : Matrix n n E} (hX : X�
     ext_adeleMatrix (by rw [hγu, one_smul, adeleMatrix_ofMatrix])
   exact ⟨⟨γ, hγ_rad⟩, hγ_rat, _, ⟨hr c, hr d⟩, h_prod⟩
 
+open UnitaryGroups.Space UnitaryGroups.Space.CuspFrame in
 /-- Reduction in the radical of a cusp. Let `N ≠ 0` lie in the different of `E`, let `M ≠ 0` and
-`0 < δ ≤ 1`, and let `κ = New.cuspConst E n N = 8 f n · rd + 48 n⁶ f² N + 1` (`f` the number of
+`0 < δ ≤ 1`, and let `κ = AutomorphicForm.cuspConst E n N = 8 f n · rd + 48 n⁶ f² N + 1` (`f` the number of
 infinite places, `rd` the root discriminant of `E`). Let `A` be a cusp of `W` of size `δ / (M κ)`: a
 nonzero rational isotropic subspace, spanned by the columns of `A.isotropicCols`, with `A` spanned
 by lattice vectors of length at most `x` and `A^⊥` spanned by lattice vectors of length at most `y`,
 where `x * y ≤ δ / (M κ)`. Then the radical `N_A` lies in `(Γ ∩ N_A) Z_δ K(M)`
-(`New.Space.RadicalCovered`), where `Γ` is the group of rational points of `W`, `Z_δ` is the real
+(`UnitaryGroups.Space.RadicalCovered`), where `Γ` is the group of rational points of `W`, `Z_δ` is the real
 ball of radius `δ` about `1`, and `K(M)` is the principal level `M`. -/
-lemma Space.CuspFrame.radicalCovered {W : Space E n s} {N : ℕ} [NeZero N]
+lemma _root_.UnitaryGroups.Space.CuspFrame.radicalCovered {W : Space E n s} {N : ℕ} [NeZero N]
     (hN_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {M : ℕ} (hM : M ≠ 0) {δ : ℝ} (hδ_pos : 0 < δ)
     (hδ_le : δ ≤ 1) (A : W.CuspFrame (δ / (M * cuspConst E n N))) :
     W.RadicalCovered A.isotropicCols δ (principalLevel n M) := by
@@ -547,15 +578,16 @@ lemma Space.CuspFrame.radicalCovered {W : Space E n s} {N : ℕ} [NeZero N]
       _ = δ / 6 / M := by field_simp
   exact ⟨γ, hγ, dist_le_and_mem_principalLevel_of_adeleMatrix_eq hM hδ_pos hδ_le T_small hγu⟩
 
+open UnitaryGroups.Space in
 /-- A point with a short vector lies high in a cusp. Let `N ≠ 0` lie in the different of `E`, let
 `M ≠ 0` and `0 < δ ≤ 1`. Suppose the first minimum (cut off at 1) of the lattice of `W` is less than
-`(δ / (M κ²))ⁿ`, where `κ = New.cuspConst E n N`. Then there is a cusp `A` of size `δ` whose radical
+`(δ / (M κ²))ⁿ`, where `κ = AutomorphicForm.cuspConst E n N`. Then there is a cusp `A` of size `δ` whose radical
 `N_A` lies in `(Γ ∩ N_A) Z_δ J(M)`. Such a cusp is a nonzero rational isotropic subspace, spanned by
 the columns of `A.isotropicCols`, with `A` and `A^⊥` spanned by lattice vectors of lengths at most
 `a`, `b` where `a b ≤ δ`. Here `Γ` is the group of rational points of `W`, `Z_δ` is the real ball of
 radius `δ` about `1` and `J(M)` is the principal level `M`. For `W = V.move g` this is the inclusion
 `N_A g ⊆ (Γ ∩ N_A) g Z_δ J(M)`. -/
-theorem Space.exists_cuspFrame (W : Space E n s) {N : ℕ} [NeZero N]
+theorem _root_.UnitaryGroups.Space.exists_cuspFrame (W : Space E n s) {N : ℕ} [NeZero N]
     (hN_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {M : ℕ} (hM : M ≠ 0) {δ : ℝ} (hδ_pos : 0 < δ)
     (hδ_le : δ ≤ 1) (h_short : W.firstMinimum < (δ / (M * cuspConst E n N ^ 2)) ^ Fintype.card n) :
     ∃ A : W.CuspFrame δ, W.RadicalCovered A.isotropicCols δ (principalLevel n M) := by
@@ -571,13 +603,14 @@ theorem Space.exists_cuspFrame (W : Space E n s) {N : ℕ} [NeZero N]
   exact ⟨{ A with length_mul_le := A.length_mul_le.trans h_le },
     A.radicalCovered hN_diff hM hδ_pos hδ_le⟩
 
+open UnitaryGroups.Space in
 /-- Let `A ≠ 0` be the rational isotropic subspace spanned by the columns of `X`, let `J` be a
 compact open subgroup of `Gf E n` inside the standard level, called a level, and let
-`N_A g ⊆ (Γ ∩ N_A) g Z_δ J` (`New.Space.RadicalCovered`), with `Z_δ` the real ball of radius `δ`
+`N_A g ⊆ (Γ ∩ N_A) g Z_δ J` (`UnitaryGroups.Space.RadicalCovered`), with `Z_δ` the real ball of radius `δ`
 about `1`. A bounded continuous function `F` that is fixed by a cusp kernel `e` and by `J`, and left
 invariant under the rational points of the radical `N_A`, is bounded at `g y`, for `y` real, by its
 oscillation `D` on `g Z_δ y`. -/
-theorem Space.norm_le_of_oscillation [Nonempty n] (he : IsCuspKernel B e) {X : Matrix n n E}
+theorem _root_.UnitaryGroups.Space.norm_le_of_oscillation [Nonempty n] (he : IsCuspKernel B e) {X : Matrix n n E}
     (hX_ne : X ≠ 0) (hX : Xᴴ * (V.J * X) = 0) {J : Subgroup (Gf E n)} [hJ : IsLevel J] {δ : ℝ}
     {g : G E s} (h_cover : (V.move g).RadicalCovered X δ J) (h_cont : Continuous F) {T : ℝ}
     (hT : ∀ x : G E s, ‖F x‖ ≤ T) (h_fix : realConv e F = F) (h_level : HasLevel F J)
@@ -600,34 +633,37 @@ theorem Space.norm_le_of_oscillation [Nonempty n] (he : IsCuspKernel B e) {X : M
     rw [h_split, h_level k hk, dist_eq_norm]
     exact hD z hz
 
+open UnitaryGroups.Space in
 /-- A continuous function `F` on `Γ \ G`, with `Γ = V.Γ` the group of rational points, is cuspidal
 if its constant terms vanish: the integral of `F (u g)` over `u ∈ (Γ ∩ N_A) \ N_A` is zero for every
 point `g` and every rational isotropic subspace `A ≠ 0`, with unipotent radical `N_A`. -/
-structure Space.IsCuspidal (V : Space E n s) (F : G E s → ℂ) : Prop where
+structure _root_.UnitaryGroups.Space.IsCuspidal (V : Space E n s) (F : G E s → ℂ) : Prop where
   /-- `F` is continuous. -/
   continuous : Continuous F
   /-- `F` is left invariant under the rational points. -/
   rat_mul : V.Γ.FixesLeft F
   /-- The integral is written in the frame at `g`, over `v = g⁻¹ u g`, and `A` is spanned by the
   columns of `X`. It is taken against the quotient measure, which is finite because the quotient is
-  compact (`New.Space.isCocompact_radical`). -/
+  compact (`UnitaryGroups.Space.isCocompact_radical`). -/
   integral_eq_zero (g : G E s) (X : Matrix n n E) (hX_ne : X ≠ 0) (hX : Xᴴ * (V.J * X) = 0) :
     ∫ v : (V.move g).radical X, F (g * v)
       ∂((V.move g).Γ.subgroupOf ((V.move g).radical X)).quotMeasure .haar = 0
 
+open UnitaryGroups.Space in
 /-- A function that is left invariant under the rational points of `V`, read in the frame at `g`, is
 left invariant under the rational points of `V.move g`. -/
-lemma Space.fixesLeft_move (hF : V.Γ.FixesLeft F) (g : G E s) :
+lemma _root_.UnitaryGroups.Space.fixesLeft_move (hF : V.Γ.FixesLeft F) (g : G E s) :
     (V.move g).Γ.FixesLeft fun x : G E s ↦ F (g * x) := by
   rintro _ ⟨ν, rfl⟩ x
   simpa only [V.ratEmbed_move g ν, mul_assoc, mul_inv_cancel_left] using hF _ ⟨ν, rfl⟩ (g * x)
 
+open UnitaryGroups.Space UnitaryGroups.Space.IsForm in
 /-- Let `e` be a cusp kernel of order `B` on `G_∞`: a minimal idempotent with ‖x‖^(B+1) e(x)
 integrable, ‖x‖^B e(x) bounded, and α ∗ e = e for some continuous compactly supported α. Let `F` be
 a form of type `e` for `V`, that is, a bounded automorphic function fixed by right convolution with
 `e`. Then `F` is cuspidal: its constant terms along the unipotent radicals of nonzero rational
 isotropic subspaces vanish. -/
-theorem Space.IsForm.isCuspidal (hF : V.IsForm e F) (he : IsCuspKernel B e) : V.IsCuspidal F := by
+theorem _root_.UnitaryGroups.Space.IsForm.isCuspidal (hF : V.IsForm e F) (he : IsCuspKernel B e) : V.IsCuspidal F := by
   refine ⟨hF.continuous, hF.rat_mul, fun g X hX_ne hX ↦ ?_⟩
   have : Nonempty n := (Function.ne_iff.1 hX_ne).nonempty
   let T := formSupNorm F
@@ -642,12 +678,13 @@ theorem Space.IsForm.isCuspidal (hF : V.IsForm e F) (he : IsCuspKernel B e) : V.
     (Space.adelicCoords_gram_eq_zero (W := V.move g) hX) (Space.adelicCoords_evalInf_ne_zero hX_ne)
     h_fin hF.continuous hT (hF.realConv_eq he.integrable) h_inv 1
 
+open UnitaryGroups.Space UnitaryGroups.Space.IsCuspidal in
 /-- High in a cusp, a cuspidal function is bounded by its oscillation. Let `F` be a cuspidal
-function of level `New.principalLevel n M` with `M ≠ 0`. Let `N ≠ 0` be a natural number in the
+function of level `UnitaryGroups.principalLevel n M` with `M ≠ 0`. Let `N ≠ 0` be a natural number in the
 different of `E`, and let `0 < δ ≤ 1`. Suppose the first minimum of the lattice at `g` is less than
-`(δ / (M κ²))ⁿ`, where `κ = New.cuspConst E n N`. If `‖F (g x) - F g‖ ≤ C` for every real `x` with
+`(δ / (M κ²))ⁿ`, where `κ = AutomorphicForm.cuspConst E n N`. If `‖F (g x) - F g‖ ≤ C` for every real `x` with
 `dist x 1 ≤ δ`, then `‖F g‖ ≤ C`. -/
-theorem Space.IsCuspidal.norm_le_of_firstMinimum_lt (hF : V.IsCuspidal F) {N : ℕ} [NeZero N]
+theorem _root_.UnitaryGroups.Space.IsCuspidal.norm_le_of_firstMinimum_lt (hF : V.IsCuspidal F) {N : ℕ} [NeZero N]
     (hN_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {M : ℕ} (hM : M ≠ 0)
     (h_level : HasLevel F (principalLevel n M)) {δ : ℝ} (hδ_pos : 0 < δ) (hδ_le : δ ≤ 1)
     {g : G E s} {C : ℝ}
@@ -666,12 +703,13 @@ theorem Space.IsCuspidal.norm_le_of_firstMinimum_lt (hF : V.IsCuspidal F) {N : �
   rw [h_split, h_level k hk, dist_eq_norm]
   exact hC z hz
 
+open UnitaryGroups.Space UnitaryGroups.Space.IsForm in
 /-- High in a cusp, a form is bounded by its oscillation. Let `F` be a form of type `e`, with `e` a
 cusp kernel, and of principal level `M ≠ 0`. Let `N ≠ 0` lie in the different of `E`, and let
 `0 < δ ≤ 1`. If the first minimum of the lattice at `g` is less than `(δ / (M κ²))ⁿ`, where
-`κ = New.cuspConst E n N`, then `‖F g‖` is at most the oscillation `C` of `F` at `g` under real
+`κ = AutomorphicForm.cuspConst E n N`, then `‖F g‖` is at most the oscillation `C` of `F` at `g` under real
 right translations of size `δ`. -/
-theorem Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he : IsCuspKernel B e) {N : ℕ}
+theorem _root_.UnitaryGroups.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he : IsCuspKernel B e) {N : ℕ}
     [NeZero N] (hN_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {M : ℕ} (hM : M ≠ 0)
     (h_level : HasLevel F (principalLevel n M)) {δ : ℝ} (hδ_pos : 0 < δ) (hδ_le : δ ≤ 1)
     {g : G E s} {C : ℝ}
@@ -679,7 +717,7 @@ theorem Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he : IsCusp
     (hC : ∀ x : GInf E s, dist x 1 ≤ δ → ‖F (g * (x, 1)) - F g‖ ≤ C) : ‖F g‖ ≤ C :=
   (hF.isCuspidal he).norm_le_of_firstMinimum_lt hN_diff hM h_level hδ_pos hδ_le h_short hC
 
-end New
+end AutomorphicForm
 
 /-! ## Rapid decay, finite dimension at each level, and projection to type `e` -/
 
@@ -687,7 +725,10 @@ section FiniteDimension
 
 open NumberField MeasureTheory Set Ideal Matrix Matrix.Norms.L2Operator
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {V : Space E n s} {e : GInf E s → ℂ} {F : G E s → ℂ} {B : ℕ}
@@ -759,7 +800,7 @@ lemma exists_norm_sub_le_half (he : IsCuspKernel B e) (j : ℕ) : ∃ δ₀ : �
 seal Finset.univ in
 /-- Rapid decay in a cusp. For a cusp kernel `e` and `j ≥ 0` there is `δ₀ > 0` with the following
 property. Let `J` be a level, `W` a space, and let `A ≠ 0` be a rational isotropic subspace of it,
-spanned by the columns of `X`, with `N_A g ⊆ (Γ ∩ N_A) g Z_δ J` (`New.Space.RadicalCovered`; `N_A`
+spanned by the columns of `X`, with `N_A g ⊆ (Γ ∩ N_A) g Z_δ J` (`UnitaryGroups.Space.RadicalCovered`; `N_A`
 is the unipotent radical, `Γ` the group of rational points, `Z_δ` the real ball of radius `δ` about
 `1`). If a continuous function `f` bounded by `T` is left invariant under `Γ ∩ N_A` and fixed by
 `J` and by `e`, then `|f g| ≤ (δ / δ₀) ^ j T`. -/
@@ -811,7 +852,7 @@ theorem exists_norm_le_of_radicalCovered (he : IsCuspKernel B e) [Nonempty n] (j
 
 /-- For an open subgroup `J` there is `κ > 0` such that for every space `V` and point `g` there is
 `δ > 0` with `δ ^ n = κ / V.height g` and, if `δ ≤ 1` (the height is at least `κ`), a cusp `A` of
-size `δ` at `g` whose radical satisfies `N_A g ⊆ (Γ ∩ N_A) g Z_δ J` (`New.Space.RadicalCovered`). -/
+size `δ` at `g` whose radical satisfies `N_A g ⊆ (Γ ∩ N_A) g Z_δ J` (`UnitaryGroups.Space.RadicalCovered`). -/
 theorem exists_cuspFrame_of_height [Nonempty n] (J : OpenSubgroup (Gf E n)) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (V : Space E n s) (g : G E s), ∃ δ : ℝ, 0 < δ ∧
       δ ^ Fintype.card n * V.height g = κ ∧
@@ -828,7 +869,7 @@ theorem exists_cuspFrame_of_height [Nonempty n] (J : OpenSubgroup (Gf E n)) :
   refine ⟨δ, hδ_pos, by rw [hδ, div_mul_cancel₀ _ h_pos.ne'], fun hδ_le ↦ ?_⟩
   have h_short : (V.move g).firstMinimum < (δ / c) ^ Fintype.card n :=
     calc _ < 2 * (V.move g).firstMinimum := lt_two_mul_self (V.move g).firstMinimum_pos
-      _ = (δ / c) ^ Fintype.card n := by simp [div_pow, hδ, height, field]
+      _ = (δ / c) ^ Fintype.card n := by simp [div_pow, hδ, UnitaryGroups.Space.height, field]
   obtain ⟨A, h_cover⟩ := (V.move g).exists_cuspFrame (absNorm_mem _) hM hδ_pos hδ_le h_short
   exact ⟨A, fun u hu ↦ (h_cover u hu).imp fun γ ⟨hγ, h_inf, h_fin⟩ ↦ ⟨hγ, h_inf, hMJ h_fin⟩⟩
 
@@ -846,7 +887,7 @@ theorem exists_norm_mul_height_pow_le (he : IsCuspKernel B e) (K : OpenSubgroup 
   -- `κ`.
   cases isEmpty_or_nonempty n
   · -- If `n` is empty the lattice has no nonzero vector, so the height is `1`.
-    exact ⟨1, by simp +contextual [height, firstMinimum, funext_iff]⟩
+    exact ⟨1, by simp +contextual [UnitaryGroups.Space.height, firstMinimum, funext_iff]⟩
   let J : OpenSubgroup (Gf E n) := K ⊓ ⟨stdLevel E n, isOpen_stdLevel⟩
   have : IsLevel J.toSubgroup := ⟨inf_le_right, J.isOpen⟩
   obtain ⟨δ₀, hδ₀, h_decay⟩ := exists_norm_le_of_radicalCovered he (Fintype.card n * A)
@@ -957,6 +998,8 @@ theorem isForm_realConv (he : IsCuspKernel B e) (hF : V.IsAutomorphic F)
     W.closed_of_finiteDimensional.mem_of_tendsto tendsto_avg (.of_forall trunc_mem)
   exact hΦ_form
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm
 
 end FiniteDimension

@@ -16,9 +16,9 @@ public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentativ
 The terms `γ` of the count in the filling theorem are rational elements of the unitary group.
 The data are `S : PoincareMap.BesselSeriesData E 𝔰` for a shape `𝔰`, with the size hypotheses
 `PoincareMap.BesselSeriesData.HasLevelAndSizeBounds`, which compare all constants with powers of the large parameter `b`.
-For the frame `(e₁, …, e_ϱ, z)`, `New.frameImage γ` is the matrix of its image under `γ`, and
+For the frame `(e₁, …, e_ϱ, z)`, `MatrixAlgebra.frameImage γ` is the matrix of its image under `γ`, and
 `S.frameProducts γ` is the Gram matrix of the frame against its image, with leading minors
-`New.leadingMinor`. This file describes how the flags of the frame and of its image under `γ` meet,
+`MatrixAlgebra.leadingMinor`. This file describes how the flags of the frame and of its image under `γ` meet,
 defines the cell rank and nearness of `γ`, proves a norm identity for `S.termDisc γ`, bounds the
 Gram entries of near terms by powers of `S.b`, and shows that the Gram entries of terms are
 algebraic integers.
@@ -42,7 +42,7 @@ Notions from other files:
   x_i (i in κ), z; e*₁, …, e*_ϱ.
 * `PoincareMap.BesselSeriesData.termDisc`: 𝗀(γ) = |D_{ϱ+1}|² − N²|D_ϱ|², with D_l the leading minors of
   `PoincareMap.BesselSeriesData.frameProducts γ`.
-* `New.Shape.Form.besselU`, `New.Shape.Form.besselU0`: the Bessel unipotent group 𝖴 of isometries
+* `MatrixAlgebra.Shape.Form.besselU`, `MatrixAlgebra.Shape.Form.besselU0`: the Bessel unipotent group 𝖴 of isometries
   that are block upper unitriangular and trivial on the middle block, and its elements that fix each
   vector of the frame.
 * `PoincareMap.BesselSeriesData.mainSecondMoment`, `PoincareMap.BesselSeriesData.identitySecondMoment`: the numbers
@@ -55,9 +55,11 @@ Source: new. Cell ranks, nearness and integrality of the terms of the Poincaré 
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -105,7 +107,7 @@ def HasNormOneCommonFrameTail (j : ℕ) (γ : T.G) : Prop :=
 
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-! ### Forms, coordinates, cell ranks and nearness -/
 
@@ -174,7 +176,7 @@ end FlagsAndCellRanks
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Subgroup Real NumberField Matrix Finset ComplexOrder Complex Fin Floors FloorGroups Nat
 
@@ -187,7 +189,7 @@ variable {R : Type} [CommRing R] [StarRing R] {𝔰 : Shape} {T : 𝔰.Form R} {
 /-- The frame columns of a product s s' are s times those of s'. -/
 lemma frameImage_mul : frameImage (s * s').val.val = s.val.val * frameImage s'.val.val := rfl
 
-/-- Multiplying γ on the right by an element u of `New.Shape.Form.besselU0`, which fixes the frame
+/-- Multiplying γ on the right by an element u of `MatrixAlgebra.Shape.Form.besselU0`, which fixes the frame
 (e₁, …, e_ϱ, z), does not change the image of the frame. -/
 lemma frameImage_mul_of_mem_besselU0 (hu : u ∈ besselU0) :
     frameImage (γ * u).val.val = frameImage γ.val.val := by
@@ -388,7 +390,7 @@ lemma gramDiscReal_realFrameGram_ratToInf {γ : S.G E} (v : InfinitePlace E) :
 
 /-! ### Passing to the infinite and the finite places; the Bessel group; sizes of constants -/
 
-/-- The image of an element of `New.Shape.Form.besselU0` at an infinite place lies in the
+/-- The image of an element of `MatrixAlgebra.Shape.Form.besselU0` at an infinite place lies in the
 corresponding subgroup of the complex unitary group `𝔰.G₁`. -/
 lemma ratToInf_mem_besselU0 (hu : u ∈ besselU0) (v : InfinitePlace E) :
     S.ratToInf u v ∈ besselU0 :=

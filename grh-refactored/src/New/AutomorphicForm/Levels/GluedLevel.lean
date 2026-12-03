@@ -41,6 +41,11 @@ isometries to an overlattice: the congruence on `h` plays the part of the condit
 preserve the gluing.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Grading
+end UnitaryGroups.Grading
+
 @[expose] public section
 
 open PoincareMap
@@ -52,11 +57,13 @@ variable {E X ι : Type _} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [F
   [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N (X ⊕ Unit) s)
   {a π : (𝔸f E)ˣ}
 
+open UnitaryGroups.Grading in
 /-- Rows of the frame in glued lattice coordinates corresponding to the definite block. -/
-noncomputable def Grading.gluedFrameRows (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E)) :
+noncomputable def _root_.UnitaryGroups.Grading.gluedFrameRows (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E)) :
     Matrix (X ⊕ Unit) ι (𝔸f E) :=
   ((gradedLatticeBasis Y.indexEquiv a π u)⁻¹ * V.xFin.val).submatrix (Y.indexEquiv ∘ Sum.inl) id
 
+open UnitaryGroups.Grading in
 /-- Let the grading `Y` split the index set `ι` of a basis of the hermitian space `V` over `E` into
 `X ⊕ Unit` and a string of `s` vectors with a fixed Gram matrix depending on `N`. It gives the map
 `Y.inclXFin` from the finite adelic unitary group `Gf E (X ⊕ Unit)` to `Gf E ι`, that of `V` in the
@@ -68,7 +75,7 @@ Then there is an integral matrix `R` such that the image of every `h` is the mat
 Here `M = h - 1` if `s` is even; if `s` is odd, the last row (index `Sum.inr ()`) of `h - 1` is
 divided by `π` and its last column by `star π` (`scaleAt p o` is the diagonal matrix with `p` at
 `o` and `1` elsewhere). -/
-lemma Grading.gluedFrameRows_spec {u : unitary (𝔸f E)} (hL : Y.SpansLattice a π u) :
+lemma _root_.UnitaryGroups.Grading.gluedFrameRows_spec {u : unitary (𝔸f E)} (hL : Y.SpansLattice a π u) :
     let R := Y.gluedFrameRows a π u
     IsIntMatrix (Ô E) R ∧ ∀ h : Gf E (X ⊕ Unit),
       (Y.inclXFin h).val.val - 1 = Rᴴ * ((if Odd s then
@@ -117,6 +124,7 @@ lemma Grading.gluedFrameRows_spec {u : unitary (𝔸f E)} (hL : Y.SpansLattice a
     Matrix.mul_assoc _ (V.J.map _), h_block, h_restrict, hD]
   split <;> simp [conjTranspose_mul, Matrix.mul_assoc, Pi.star_def, apply_ite star]
 
+open UnitaryGroups.Grading in
 /-- Suppose that the frame `V.xFin` of `V` spans the glued lattice, the `Ô`-span of the explicit
 basis `gradedLatticeBasis Y.indexEquiv a π u` (`SpansLattice`). Suppose also that `N = π π̄` and
 that the idele `π` is a uniformizer at the places of `P`, a set without conjugate pairs, and a unit
@@ -125,7 +133,7 @@ elsewhere (`IsSplitSquarefree`).
 If a unitary `h` on `X ⊕ Unit` is integral and its last row (index `Sum.inr ()`) is that of `1`
 modulo `π` (`congruenceGL`), then its image `Y.inclXFin h` in `Gf E ι` stabilizes the glued lattice:
 in the coordinates of `V.xFin` this is `Ô^ι`, with stabilizer `stdLevel E ι`. -/
-lemma Grading.inclXFin_mem_stdLevel {P : Finset (FinPlace E)} {u : unitary (𝔸f E)}
+lemma _root_.UnitaryGroups.Grading.inclXFin_mem_stdLevel {P : Finset (FinPlace E)} {u : unitary (𝔸f E)}
     {h : Gf E (X ⊕ Unit)} (hL : Y.SpansLattice a π u) (hπ : IsSplitSquarefree P N π)
     (h_cong : h.val ∈ congruenceGL (Ô E ∙ π.val) Sum.inr) :
     Y.inclXFin h ∈ stdLevel E ι := by
@@ -157,6 +165,7 @@ lemma mem_levelOf_bot [NumberField E] [NumberField.IsCMField E] {I : Type} {w : 
   exact exists_congr fun hg ↦ forall_congr' fun i ↦
     (stdLevel.map_eq_one ι).trans (forall₂_congr fun b c ↦ reduceAt_eq_zero)
 
+open UnitaryGroups.Grading in
 /-- Suppose that the frame `V.xFin` of `V` spans the glued lattice, the `Ô`-span of the explicit
 basis `gradedLatticeBasis Y.indexEquiv a π u` (`SpansLattice`), that `N = π π̄` with `π` a
 uniformizer at the places of `P` and a unit elsewhere, `P` being without conjugate pairs
@@ -165,7 +174,7 @@ uniformizer at the places of `P` and a unit elsewhere, `P` being without conjuga
 If a unitary `h` on `X ⊕ Unit` is integral, its last row (index `Sum.inr ()`) is that of `1` modulo
 `π` (`congruenceGL`) and it is congruent to `1` at every `w i`, then so is its image `Y.inclXFin h`
 in the coordinates of `V.xFin`: it is integral and congruent to `1` at every `w i`. -/
-lemma Grading.inclXFin_mem_levelOf {P : Finset (FinPlace E)} {u : unitary (𝔸f E)}
+lemma _root_.UnitaryGroups.Grading.inclXFin_mem_levelOf {P : Finset (FinPlace E)} {u : unitary (𝔸f E)}
     {h : Gf E (X ⊕ Unit)} {I : Type} {w : I → FinPlace E} (hL : Y.SpansLattice a π u)
     (hπ : IsSplitSquarefree P N π) (h_cong : h.val ∈ congruenceGL (Ô E ∙ π.val) Sum.inr)
     (hw : ∀ i : I, w i ∉ P) (hw_star : ∀ i : I, star (w i) ∉ P) (h_level : h ∈ levelOf w ⊥) :

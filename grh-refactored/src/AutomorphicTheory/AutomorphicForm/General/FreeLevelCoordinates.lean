@@ -12,11 +12,13 @@ coordinates for automorphic forms and yields the dimension formula. Representati
 above a prime also give a coordinate criterion for integrality.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula
 
-namespace New
+namespace AutomorphicForm
 
 open DoubleCoset Filter Function Module HasFiniteType
 
@@ -40,9 +42,9 @@ theorem finrank_levelSpace_smoothFormRep_pos [Module.Finite ℂ W]
   rw [finrank_levelSpace_smoothFormRep h_free]
   exact Nat.mul_pos Nat.card_pos h_weight
 
-end New
+end AutomorphicForm
 
-namespace New.LevelPlaces
+namespace AutomorphicForm.LevelPlaces
 
 open DoubleCoset NumberField LevelForm
 
@@ -89,6 +91,6 @@ lemma mem_integralForm_iff_norm_valueCoordAt_le_one
       _ = weylGauge κ e (r c) (φ (r c)) := weylGauge_embFin (r c) γ
       _ ≤ 1 := h_gauge
 
-end New.LevelPlaces
+end AutomorphicForm.LevelPlaces
 
 end

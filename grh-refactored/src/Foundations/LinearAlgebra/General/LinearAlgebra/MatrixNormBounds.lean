@@ -9,12 +9,12 @@ This file collects norm estimates for linear maps and matrices.
 
 ## Main definitions and results
 
-* `New.exists_auerbach`: linear forms indexed by a compact space that vanish together only at `0`,
+* `MatrixAlgebra.exists_auerbach`: linear forms indexed by a compact space that vanish together only at `0`,
   with images in a normed field depending continuously on the index, contain the coordinate forms
   of a basis on whose vectors all forms of the family take values of image norm at most `1`. These
   forms are chosen to maximise the norm of the image of their determinant; Cramer's rule gives the
   bound.
-* `New.norm_mulVec_le_of_nonneg`, `New.norm_mulVec_le`: over an ultrametric field, a matrix whose
+* `MatrixAlgebra.norm_mulVec_le_of_nonneg`, `MatrixAlgebra.norm_mulVec_le`: over an ultrametric field, a matrix whose
   entries have norm at most `c ≥ 0` multiplies the sup norm of a vector by at most `c`, whatever its
   size.
 
@@ -25,6 +25,8 @@ Known result: Auerbach's lemma, here for a compact family of linear forms.
 
 /-! ## Auerbach's lemma for a compact family of linear forms -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 section Auerbach
@@ -32,14 +34,14 @@ section Auerbach
 open Module Basis
 
 /-- The primal basis dual to the supplied independent spanning evaluation forms. -/
-noncomputable def New.dualFrameOfEvaluations {K U A ι : Type*} [Field K] [AddCommGroup U] [Module K U]
+noncomputable def MatrixAlgebra.dualFrameOfEvaluations {K U A ι : Type*} [Field K] [AddCommGroup U] [Module K U]
     [Module.Finite K U] [Fintype ι] [DecidableEq ι] (ℓ : A → Dual K U) (S : ι → A)
     (h_indep : LinearIndependent K (ℓ ∘ S))
     (h_top : Submodule.span K (Set.range (ℓ ∘ S)) = ⊤) : Basis ι K U :=
   (Basis.mk h_indep h_top.ge).dualBasis.map (evalEquiv K U).symm
 
 /-- A determinant-maximizing family gives the coordinate bound for the dual basis. -/
-lemma New.dualFrameOfEvaluations_spec {K U A L ι : Type*} [Field K] [AddCommGroup U] [Module K U]
+lemma MatrixAlgebra.dualFrameOfEvaluations_spec {K U A L ι : Type*} [Field K] [AddCommGroup U] [Module K U]
     [Module.Finite K U] [Fintype ι] [DecidableEq ι] [NormedField L]
     (b : Basis ι K U) (ℓ : A → Dual K U) (φ : K →+* L) (S : ι → A)
     (h_indep : LinearIndependent K (ℓ ∘ S))
@@ -69,7 +71,7 @@ basis `z` such that the coordinates of `z` are the forms `ℓ (S k)` and `‖φ 
 all `a`, `k`. The result depends on the basis `b` only through its index type `ι`. The topology
 `topA` of `A` is implicit: it is found from the continuity hypothesis.
 A determinant-maximizing family gives its dual frame through `dualFrameOfEvaluations`. -/
-lemma New.exists_auerbach {K U A L ι : Type*} [Field K] [AddCommGroup U] [Module K U]
+lemma MatrixAlgebra.exists_auerbach {K U A L ι : Type*} [Field K] [AddCommGroup U] [Module K U]
     [Module.Finite K U] [Fintype ι] {topA : TopologicalSpace A} [CompactSpace A] [NormedField L]
     (b : Basis ι K U) (ℓ : A → Dual K U) (h_sep : ∀ v : U, (∀ a : A, ℓ a v = 0) → v = 0)
     (φ : K →+* L) (hℓ_cont : ∀ v : U, Continuous fun a : A ↦ φ (ℓ a v)) :
@@ -107,7 +109,7 @@ end Auerbach
 
 /-- Over an ultrametric normed field, a matrix whose entries have norm at most `c ≥ 0` multiplies
 the sup norm of a vector by at most `c`, whatever the size of the matrix. -/
-lemma New.norm_mulVec_le_of_nonneg {K l m : Type*} [NormedField K] [IsUltrametricDist K]
+lemma MatrixAlgebra.norm_mulVec_le_of_nonneg {K l m : Type*} [NormedField K] [IsUltrametricDist K]
     [Fintype l] [Fintype m] {M : Matrix l m K} {c : ℝ} (hc : 0 ≤ c)
     (hM : ∀ (i : l) (j : m), ‖M i j‖ ≤ c) (x : m → K) :
     ‖M.mulVec x‖ ≤ c * ‖x‖ := by
@@ -118,10 +120,10 @@ lemma New.norm_mulVec_le_of_nonneg {K l m : Type*} [NormedField K] [IsUltrametri
   exact (norm_mul_le _ _).trans (mul_le_mul (hM i j) (norm_le_pi_norm x j) (norm_nonneg _) hc)
 
 /-- If all entries of a matrix `M` over an ultrametric normed field have norm at most `c`, then
-`‖M.mulVec x‖ ≤ c * ‖x‖` in the sup norm. This is the form of `New.norm_mulVec_le_of_nonneg` for
+`‖M.mulVec x‖ ≤ c * ‖x‖` in the sup norm. This is the form of `MatrixAlgebra.norm_mulVec_le_of_nonneg` for
 explicit constants: the hypothesis `0 ≤ c` comes last and is proved by `simp` when omitted. -/
-lemma New.norm_mulVec_le {K l m : Type*} [NormedField K] [IsUltrametricDist K] [Fintype l]
+lemma MatrixAlgebra.norm_mulVec_le {K l m : Type*} [NormedField K] [IsUltrametricDist K] [Fintype l]
     [Fintype m] {M : Matrix l m K} {c : ℝ} (hM : ∀ (i : l) (j : m), ‖M i j‖ ≤ c) (x : m → K)
     (hc : 0 ≤ c := by simp) :
     ‖M.mulVec x‖ ≤ c * ‖x‖ :=
-  New.norm_mulVec_le_of_nonneg hc hM x
+  MatrixAlgebra.norm_mulVec_le_of_nonneg hc hM x

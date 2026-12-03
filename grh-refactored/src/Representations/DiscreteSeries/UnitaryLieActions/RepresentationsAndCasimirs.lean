@@ -6,30 +6,30 @@ public import Representations.DiscreteSeries.Weil.Construction.MatrixRepresentat
 /-!
 # gl_n-modules, unitary representations of U(J) and a Casimir bound on K-highest vectors
 
-This file treats representations of the unitary group `New.U J` (the matrices g with gᴴJg = J) and
-modules over `gl n` (`New.GlModule`), where `E_ab` acts by `New.GlModule.E`. Signs `ε : n → ℤˣ` fix
+This file treats representations of the unitary group `MatrixAlgebra.U J` (the matrices g with gᴴJg = J) and
+modules over `gl n` (`DiscreteSeries.GlModule`), where `E_ab` acts by `DiscreteSeries.GlModule.E`. Signs `ε : n → ℤˣ` fix
 the compact subgroup `K`. They split `gl n` into 𝔨, spanned by the `E_ab` with `ε_a = ε_b`, and 𝔭,
-spanned by the others. An integer vector `l` (a `New.HCParam ε`, read as 2λ) orders the indices, and
-`E_ab` raises when `l_b < l_a`. For a symmetric relation r on the indices, `New.twoRho l r` is the
-sum of the roots e_a − e_b with r(a, b) that are positive for this order. `New.GlModule.casimirK` is
+spanned by the others. An integer vector `l` (a `DiscreteSeries.HCParam ε`, read as 2λ) orders the indices, and
+`E_ab` raises when `l_b < l_a`. For a symmetric relation r on the indices, `DiscreteSeries.twoRho l r` is the
+sum of the roots e_a − e_b with r(a, b) that are positive for this order. `DiscreteSeries.GlModule.casimirK` is
 the sum of `E_ab E_ba` over the pairs with `ε_a = ε_b`. For the constant sign it is the full Casimir
-operator of `gl n`. κ_λ = |λ|² − |ρ|² is `New.HCParam.casimirValue l`, where ρ in this formula is
+operator of `gl n`. κ_λ = |λ|² − |ρ|² is `DiscreteSeries.HCParam.casimirValue l`, where ρ in this formula is
 the half sum of the positive roots.
 
 ## Main definitions and results
 
-* `New.GlModule`: a module over the Lie algebra of complex matrices; `New.GlModule.E` is the action
-  of an elementary matrix, `New.GlModule.casimir` and `New.GlModule.casimirK` are Casimir operators.
-* `New.IsUnitaryRep`: a representation on a normed space that is strongly continuous, of polynomial
+* `DiscreteSeries.GlModule`: a module over the Lie algebra of complex matrices; `DiscreteSeries.GlModule.E` is the action
+  of an elementary matrix, `DiscreteSeries.GlModule.casimir` and `DiscreteSeries.GlModule.casimirK` are Casimir operators.
+* `DiscreteSeries.IsUnitaryRep`: a representation on a normed space that is strongly continuous, of polynomial
   growth, and preserves a positive definite hermitian form.
-* `New.IsDerivedAction`, `New.GlModule.IsCoeffMap`: the module is the derivative of a
-  representation, or of a family of linear maps indexed by the group, along `New.expU` (the matrix
+* `DiscreteSeries.IsDerivedAction`, `DiscreteSeries.GlModule.IsCoeffMap`: the module is the derivative of a
+  representation, or of a family of linear maps indexed by the group, along `MatrixAlgebra.expU` (the matrix
   exponential).
-* `New.IsUnitaryCasimirGe`: the inner product is invariant, ⟨E_ab v, w⟩ = ε_a ε_b ⟨v, E_ba w⟩, and
+* `DiscreteSeries.IsUnitaryCasimirGe`: the inner product is invariant, ⟨E_ab v, w⟩ = ε_a ε_b ⟨v, E_ba w⟩, and
   the full Casimir operator is bounded below by κ_λ.
-* `New.HCParam.IsKHighest.casimirK_eq_smul`: if `l.HasGap g`, the Casimir operator of 𝔨 acts on a
-  K-highest vector by `New.HCParam.casimirKValue`.
-* `New.HCParam.IsKHighest.sum_card_sq_add_mul_nonneg`: if `l.HasGap g`, the inner product is
+* `DiscreteSeries.HCParam.IsKHighest.casimirK_eq_smul`: if `l.HasGap g`, the Casimir operator of 𝔨 acts on a
+  K-highest vector by `DiscreteSeries.HCParam.casimirKValue`.
+* `DiscreteSeries.HCParam.IsKHighest.sum_card_sq_add_mul_nonneg`: if `l.HasGap g`, the inner product is
   invariant and the full Casimir operator is bounded below by κ_λ, a nonzero K-highest vector of
   weight Λ + ν gives Σ_a (n² + ν_a(ν_a + l_a)) ≥ 0, that is, |ν|² + 2⟨ν, λ⟩ ≥ −n³.
 
@@ -39,6 +39,8 @@ Lowest K-type and Casimir value are known to determine a discrete series coeffic
 vectors. See `Representations.DiscreteSeries.Rigidity.HighestVectorsAndFiltration`.
 -/
 
+open Analysis DiscreteSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -46,7 +48,7 @@ noncomputable section
 /-!
 ## Modules over gl_n and unitary representations of unitary groups
 
-* `New.HCParam.IsKHighest`, `New.HCParam.rootCone`: `K`-highest vectors and the cone of positive
+* `DiscreteSeries.HCParam.IsKHighest`, `DiscreteSeries.HCParam.rootCone`: `K`-highest vectors and the cone of positive
   roots.
 -/
 
@@ -54,7 +56,7 @@ section RepresentationDefs
 
 open Matrix Module Norms.L2Operator
 
-namespace New
+namespace DiscreteSeries
 
 variable {n : Type} [Fintype.{0} n] [DecidableEq n]
   {X M : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [AddCommGroup M] [Module ℂ M]
@@ -118,17 +120,17 @@ variable (ε) in
 index pairs with ε_a = ε_b. -/
 abbrev GlModule.casimirK : End ℂ M := ρ.casimir fun a b ↦ ε a = ε b
 
-end New
+end DiscreteSeries
 
 end RepresentationDefs
 
 /-!
 ## Invariant inner products, twists and the filtration M_s
 
-* `New.HCParam.casimirKValue`: the number |ν + ρ_c|² − |ρ_c|², with 2ρ_c given by `New.twoRho`.
+* `DiscreteSeries.HCParam.casimirKValue`: the number |ν + ρ_c|² − |ρ_c|², with 2ρ_c given by `DiscreteSeries.twoRho`.
 -/
 
-namespace New
+namespace DiscreteSeries
 
 variable {n : Type _} [Fintype n] [DecidableEq n]
   {M H : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -169,16 +171,16 @@ def filtration : ℕ → Submodule ℂ M
 
 end GlModule
 
-end New
+end DiscreteSeries
 
 /-!
 ## Commutation relations and Casimir operators on the filtration
 
-* `New.GlModule.casimirK_one_adTwist`: the full Casimir operator is unchanged by the twist
-  `New.GlModule.adTwist`.
+* `DiscreteSeries.GlModule.casimirK_one_adTwist`: the full Casimir operator is unchanged by the twist
+  `DiscreteSeries.GlModule.adTwist`.
 -/
 
-namespace New.GlModule
+namespace DiscreteSeries.GlModule
 
 open Matrix Finset Submodule SetLike Module
 
@@ -308,16 +310,16 @@ theorem casimirK_generatedModule (hx : ρ.casimirK 1 x = c • x) (y : ↥(ρ.fi
   -- A restricted operator is the operator itself on the underlying vector.
   rfl
 
-end New.GlModule
+end DiscreteSeries.GlModule
 
 /-!
 ## Casimir values on K-highest vectors and the bound for weights Λ + ν
 
-The Casimir operators evaluated on K-highest vectors (`New.HCParam.IsKHighest`: E_aa x = ν_a x, and
+The Casimir operators evaluated on K-highest vectors (`DiscreteSeries.HCParam.IsKHighest`: E_aa x = ν_a x, and
 E_ab x = 0 when ε_a = ε_b and l_b < l_a).
 -/
 
-namespace New
+namespace DiscreteSeries
 
 open Finset Complex InnerProductSpace GlModule
 
@@ -370,7 +372,7 @@ theorem GlModule.casimir_eq_diag_add_twoRho_add (σ : GlModule n M) {l : n → �
 
 /-- If `l.HasGap g` (the entries of l are distinct, of the parity of n − 1, and at least 2g apart
 where the signs differ; only distinctness is used here), the Casimir operator of 𝔨 acts on a
-K-highest vector of weight ν by |ν + ρ_c|² − |ρ_c|² (`New.HCParam.casimirKValue`). -/
+K-highest vector of weight ν by |ν + ρ_c|² − |ρ_c|² (`DiscreteSeries.HCParam.casimirKValue`). -/
 theorem HCParam.IsKHighest.casimirK_eq_smul {x : M} [hg : l.HasGap g] (hx : l.IsKHighest σ ν x) :
     σ.casimirK ε x = (l.casimirKValue ν : ℂ) • x := by
   -- Order the sum by `casimir_eq_diag_add_twoRho_add`: its last part kills `x`, and the diagonal
@@ -384,7 +386,7 @@ theorem HCParam.IsKHighest.casimirK_eq_smul {x : M} [hg : l.HasGap g] (hx : l.Is
   simp [h_raising, h_weight, casimirKValue, mul_add, add_smul, mul_comm, smul_smul,
     sum_add_distrib, sum_smul]
 
-/-- If ρ satisfies `New.IsUnitaryCasimirGe` (only the invariance of the inner product is used),
+/-- If ρ satisfies `DiscreteSeries.IsUnitaryCasimirGe` (only the invariance of the inner product is used),
 ⟨x, `ρ.casimir r` x⟩ is the sum of ε_a ε_b ‖E_ba x‖² over the pairs with r(a, b). -/
 theorem IsUnitaryCasimirGe.inner_casimir {x : H} (h_unitary : IsUnitaryCasimirGe l ρ)
     (r : n → n → Prop) [DecidableRel r] : ⟪x, ρ.casimir r x⟫_ℂ =
@@ -393,7 +395,7 @@ theorem IsUnitaryCasimirGe.inner_casimir {x : H} (h_unitary : IsUnitaryCasimirGe
 
 /-- Casimir bound. Let l = 2λ satisfy `l.HasGap g`: distinct entries of the parity of n − 1, at
 least 2g apart where the signs differ. Let ρ be a module with an invariant inner product such that
-Re⟨y, Ωy⟩ ≥ κ_λ‖y‖² for all y (together these are `New.IsUnitaryCasimirGe`); Ω is the full
+Re⟨y, Ωy⟩ ≥ κ_λ‖y‖² for all y (together these are `DiscreteSeries.IsUnitaryCasimirGe`); Ω is the full
 Casimir operator and κ_λ = |λ|² − |ρ_G|², with ρ_G the half sum of the roots positive for l. Let
 x ≠ 0 be K-highest of weight Λ + ν, with Λ = `l.lowestKType` = λ + ρ_G − 2ρ_c. Then
 Σ_a (n² + ν_a(ν_a + l_a)) ≥ 0, that is, |ν|² + 2⟨ν, λ⟩ ≥ −n³. -/
@@ -440,6 +442,6 @@ theorem HCParam.IsKHighest.sum_card_sq_add_mul_nonneg {x : H} (h_unitary : IsUni
       rw [casimirValue, ← sum_sub_distrib]
       exact sum_le_sum fun a _ ↦ by linarith [h_entry_le a]
 
-end New
+end DiscreteSeries
 
 end

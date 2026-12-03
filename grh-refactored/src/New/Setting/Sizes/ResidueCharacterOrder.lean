@@ -8,6 +8,8 @@ public import New.Setting.Sizes.ScaleAndTowerBounds
 The auxiliary order `q₂` is bounded in terms of the logarithm of the largest scale.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

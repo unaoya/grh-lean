@@ -32,11 +32,13 @@ Known result: Test functions with a deeper level at an auxiliary split place, by
 components there. It serves `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CuspidalComparison`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 open NumberField MonoidAlgebra
 
-namespace New
+namespace AutomorphicForm
 
 open Variety
 
@@ -151,4 +153,4 @@ lemma exists_atPlace_eq_of_convIndicator_ne_zero
   | add u u' _ _ hu hu' => simp [mapDomain_add, add_mul, hu, hu']
   | smul c u _ hu => simp [mapDomain_smul, hu]
 
-end New
+end AutomorphicForm

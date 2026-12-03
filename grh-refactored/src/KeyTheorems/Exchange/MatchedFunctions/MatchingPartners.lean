@@ -6,9 +6,9 @@ public import KeyTheorems.Exchange.SiegelWeil.Tower.LineGaussSums
 # Matched functions, sections over GL cosets and same-section pairs of matrix functions
 
 This file studies functions on matrices over a finite product F of non-archimedean local fields with
-integers O (`New.SemilocalField`). For k in GL_n(F) and n = b ⊔ a, write y_k = `New.firstCols e k`
-for the block of columns b of k and x_k = `New.invLastRows e k` for the block of rows a of k⁻¹. A
-matrix is primitive (`New.IsPrimitiveMatrix O`) if it is integral with an integral left inverse.
+integers O (`NumberFields.SemilocalField`). For k in GL_n(F) and n = b ⊔ a, write y_k = `MatrixAlgebra.firstCols e k`
+for the block of columns b of k and x_k = `MatrixAlgebra.invLastRows e k` for the block of rows a of k⁻¹. A
+matrix is primitive (`MatrixAlgebra.IsPrimitiveMatrix O`) if it is integral with an integral left inverse.
 
 ## Main definitions and results
 
@@ -23,17 +23,17 @@ matrix is primitive (`New.IsPrimitiveMatrix O`) if it is integral with an integr
   k) times that of Ψ at y_k; GL_n(F) acts on them (`Exchange.sameSectionPairs.translate_mem`).
 * `Exchange.sameSectionPairs.exists_linear_factor`: a linear map of Φ that is invariant under Φ ↦ χ(det
   g) Φ(g ·) depends, on same-section pairs, only on Ψ.
-* `Exchange.AreMatched.mem_sameSectionPairs`: for tame `χ` (`New.TameLocalChar`) and locally constant
+* `Exchange.AreMatched.mem_sameSectionPairs`: for tame `χ` (`NumberFields.TameLocalChar`) and locally constant
   `Ψ`, matched functions over O form a same-section pair (`Exchange.sameSectionPairs`).
 
 Notions from other files:
-* `Exchange.AreMatched`: Φ vanishes off the matrices x_k = `New.invLastRows` (last rows of k⁻¹), Ψ off
-  the y_k = `New.firstCols` (first columns of k), k in GL_n(O), and Φ(x_k) = χ(det k) Ψ(y_k).
-* `New.TameLocalChar`: A finite ring R, a surjection π: O → R with kernel ϖO, and a primitive
-  character η (`New.Exchange.IsPrimitiveMulChar`) with η∘π equal to χ⁻¹ on units, 0 on non-units.
-* `New.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
+* `Exchange.AreMatched`: Φ vanishes off the matrices x_k = `MatrixAlgebra.invLastRows` (last rows of k⁻¹), Ψ off
+  the y_k = `MatrixAlgebra.firstCols` (first columns of k), k in GL_n(O), and Φ(x_k) = χ(det k) Ψ(y_k).
+* `NumberFields.TameLocalChar`: A finite ring R, a surjection π: O → R with kernel ϖO, and a primitive
+  character η (`Analysis.Exchange.IsPrimitiveMulChar`) with η∘π equal to χ⁻¹ on units, 0 on non-units.
+* `NumberFields.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
   locally compact ring with Haar measure, compact open subring O of volume one, a topologically
-  nilpotent ϖ in O that is invertible in F, and `New.IsValuationPair O`.
+  nilpotent ϖ in O that is invertible in F, and `MatrixAlgebra.IsValuationPair O`.
 
 ## Relation to the literature
 
@@ -44,9 +44,11 @@ See `New.Exchange.ExplicitMatching.DefiniteExchange` and
 `KeyTheorems.Exchange.ExchangeIdentity` for related work. See `NumberTheory.NumberFields.Adelic.Hecke.ClassSums` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
@@ -59,7 +61,7 @@ minors makes the block determinant functions matched functions.
 
 section BlockPartners
 
-open Matrix MulChar Function Exchange New.Exchange
+open Matrix MulChar Function Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-- Cut the `a × n` matrix `x = (x₁ x₂)` by columns along `e`, with `x₂` square. The value of this
 function at `x` is `χ⁻¹(det x₂) f(x₂⁻¹ x₁)`; it is zero unless `x₂` is invertible. -/
@@ -166,7 +168,7 @@ end BlockPartners
 /-! ## Sections over GL cosets and the space of same-section pairs -/
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix schwartzBruhat SemilocalField
 

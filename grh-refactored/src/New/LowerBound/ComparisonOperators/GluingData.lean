@@ -14,11 +14,14 @@ public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 The form tuples on the second factor, the split index space, and the lattices used by the gluing map.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
 

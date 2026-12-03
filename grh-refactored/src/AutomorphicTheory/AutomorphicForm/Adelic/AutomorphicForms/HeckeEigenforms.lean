@@ -12,36 +12,36 @@ public import Representations.UnitaryGroups.Adelic.Unitary.SphericalVectors
 
 This file concerns algebraic modular forms. These are functions on a group that transform on the
 left by a representation of a group `Γ` embedded in it, and on the right by a character of a level.
-`New.levelSpace π K χ` is the space of vectors on which `K` acts through `χ`.
+`NumberFields.levelSpace π K χ` is the space of vectors on which `K` acts through `χ`.
 
 ## Main definitions and results
 
-* `New.deltaForm`: the form supported on one double coset, made from a vector. Its values are sums
-  over the finite sets `New.transporter` (`New.deltaForm_apply`); `New.classSum_deltaForm` gives the
+* `AutomorphicForm.deltaForm`: the form supported on one double coset, made from a vector. Its values are sums
+  over the finite sets `AutomorphicForm.transporter` (`AutomorphicForm.deltaForm_apply`); `AutomorphicForm.classSum_deltaForm` gives the
   class sum of its values under an invariant family of additive maps `W →+ ℂ`.
-* `New.freeLevelEquiv`, `New.finrank_levelSpace_smoothFormRep`: at a sufficiently small level, also
-  called free (all `New.classAut` trivial), forms are arbitrary families of values, so the dimension
+* `AutomorphicForm.freeLevelEquiv`, `AutomorphicForm.finrank_levelSpace_smoothFormRep`: at a sufficiently small level, also
+  called free (all `NumberFields.classAut` trivial), forms are arbitrary families of values, so the dimension
   is the class number times `finrank ℂ W`.
-* `New.Space.exists_isUnitary_formTranslation`: right translation `New.Space.formTranslation` on the
-  forms `New.Space.AlgebraicForm` of weight `κ` has an invariant positive definite scalar product.
-* `New.Space.finite_formTranslation_levelSpace`: the eigenforms of an open level for
-  `New.Space.formTranslation` form a finite-dimensional space.
-* `New.hasHeckePolyAt_iff`: a form has a Hecke polynomial at a split place exactly when it is
+* `UnitaryGroups.Space.exists_isUnitary_formTranslation`: right translation `UnitaryGroups.Space.formTranslation` on the
+  forms `UnitaryGroups.Space.AlgebraicForm` of weight `κ` has an invariant positive definite scalar product.
+* `UnitaryGroups.Space.finite_formTranslation_levelSpace`: the eigenforms of an open level for
+  `UnitaryGroups.Space.formTranslation` form a finite-dimensional space.
+* `AutomorphicForm.hasHeckePolyAt_iff`: a form has a Hecke polynomial at a split place exactly when it is
   spherical there and an eigenvector of the Hecke operators there, the polynomial being formed from
   the eigenvalues.
-* `New.le_span_isSphericalOff`: a finite-dimensional Hecke-stable space of forms fixed by the
+* `AutomorphicForm.le_span_isSphericalOff`: a finite-dimensional Hecke-stable space of forms fixed by the
   integral points trivial at `S` is spanned by simultaneous eigenforms.
 
 Notions from other files:
-* `New.Space E n ε`: a hermitian space with a point, given by a matrix J over a field E with a CM
+* `UnitaryGroups.Space E n ε`: a hermitian space with a point, given by a matrix J over a field E with a CM
   structure (`CMType E`) and x in GL_n(𝔸) with xᴴJx equal to diag(ε) at the infinite places and 1 at
   the finite places; the signs `ε = 1` give the definite spaces.
-* `New.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
-  with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep` for
-  a weight κ : `New.Weight E`; values lie in `WeylIndex n κ.1 → ℂ`.
-* `New.HasFiniteType Γ K`: `K` is compact and open, `Γ \ G / K` is finite and every group
-  `New.classAut Γ K g`, which is `Γ ∩ g K g⁻¹`, is finite.
-* `New.classSum Γ K f`: the sum over the classes `c`, with representative `g_c`, of
+* `UnitaryGroups.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
+  with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `UnitaryGroups.Space.weightRep` for
+  a weight κ : `MatrixAlgebra.Weight E`; values lie in `WeylIndex n κ.1 → ℂ`.
+* `NumberFields.HasFiniteType Γ K`: `K` is compact and open, `Γ \ G / K` is finite and every group
+  `NumberFields.classAut Γ K g`, which is `Γ ∩ g K g⁻¹`, is finite.
+* `NumberFields.classSum Γ K f`: the sum over the classes `c`, with representative `g_c`, of
   `f g_c / #(Γ ∩ g_c K g_c⁻¹)`.
 
 ## Relation to the literature
@@ -56,14 +56,16 @@ subgroups and level structures, `Lib.Adelic.Unitary.CongruenceLevels`.
 
 Algebraic forms on a group `G` are defined for a homomorphism `e : Γ →* G` (assumed injective from
 the delta forms on), a representation `ρ` of `Γ` on a complex vector space `W`, a level `K ≤ G` and
-a character `χ` of `K`. They are the vectors of `New.levelSpace` for the representation
-`New.smoothFormRep` of `G` by right translation. Each form is a smooth function `φ : G → W`. For an
+a character `χ` of `K`. They are the vectors of `NumberFields.levelSpace` for the representation
+`AutomorphicForm.smoothFormRep` of `G` by right translation. Each form is a smooth function `φ : G → W`. For an
 element `φ` of the subtype `levelSpace (smoothFormRep e ρ) K χ`, `φ.val.val` is the function.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open DoubleCoset Finset Function LinearMap HasFiniteType Module
 
@@ -259,8 +261,8 @@ noncomputable def freeLevelEquiv (h_free : ∀ g : G, classAut e.range K g = ⊥
 variable {e ρ χ}
 
 /-- Let `e` be injective, `χ` trivial near `1` and `K` of finite type for `e(Γ)`
-(`New.HasFiniteType`). If additive maps `L g : W →+ ℂ` satisfy
-`L (e γ * x * k) (χ k • ρ γ v) = L x v` for all `γ` and `k`, then the class sum (`New.classSum`,
+(`NumberFields.HasFiniteType`). If additive maps `L g : W →+ ℂ` satisfy
+`L (e γ * x * k) (χ k • ρ γ v) = L x v` for all `γ` and `k`, then the class sum (`NumberFields.classSum`,
 over `e(Γ) \ G / K`, weighted by the inverse orders of the stabilisers) of `g ↦ L g (δ g)` is
 `L x v`, where `δ = deltaForm e ρ χ x v` is the form supported on `e(Γ) x K` made from `v`. -/
 lemma classSum_deltaForm (L : G → W →+ ℂ) {x : G} {v : W}
@@ -291,7 +293,7 @@ instance finite_levelSpace_smoothFormRep [Module.Finite ℂ W] :
     Module.Finite ℂ (levelSpace (smoothFormRep e ρ) K χ) :=
   .of_injective (evalClassReps e ρ χ Quot.out) (evalClassReps_injective Quot.out_eq)
 
-/-- Let `e : Γ →* G` be injective, `K` a level of finite type for `e(Γ)` (`New.HasFiniteType`), `χ`
+/-- Let `e : Γ →* G` be injective, `K` a level of finite type for `e(Γ)` (`NumberFields.HasFiniteType`), `χ`
 a character of `K` trivial near `1` and `ρ` a finite-dimensional representation of `Γ` on `W`. If
 all stabilisers `classAut e.range K g = e(Γ) ∩ g K g⁻¹` are trivial, the space of smooth
 `φ : G → W` with `φ (e γ * g * k) = χ k • ρ γ (φ g)` has dimension the number of double cosets
@@ -302,7 +304,7 @@ lemma finrank_levelSpace_smoothFormRep [Module.Finite ℂ W]
       Nat.card (DoubleCosets e.range K) * finrank ℂ W := by
   simp [(freeLevelEquiv e ρ χ h_free Quot.out_eq).finrank_eq, finrank_pi_fintype]
 
-end New
+end AutomorphicForm
 
 /-! ## Unitarity of right translation and finiteness at open level -/
 
@@ -310,14 +312,17 @@ section FormRepresentation
 
 open Submodule Subgroup ComplexOrder
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [Fintype n] [DecidableEq n] [CMType E] (V : Space E n 1)
   (κ : Weight E)
 
 /-- For a definite hermitian space `V` and a weight `κ`, the forms of weight `κ` on `V` carry a
 sesquilinear form `B` that is positive definite and invariant under right translation by the finite
-adelic unitary group (`New.IsUnitary`). -/
+adelic unitary group (`NumberFields.IsUnitary`). -/
 lemma exists_isUnitary_formTranslation :
     ∃ B : V.AlgebraicForm κ →ₗ⋆[ℂ] V.AlgebraicForm κ →ₗ[ℂ] ℂ, IsUnitary (V.formTranslation κ) B := by
   -- The inner product is the mean over `Γ \ G_f` of the Gram pairing of the values.
@@ -343,7 +348,7 @@ lemma exists_isUnitary_formTranslation :
 `Module.Finite ℂ (levelSpace (algFormRep κ e) K χ)`, when `(stdRatPoints, K)` has finite type.
 Evaluation at representatives of the finitely many double cosets `Γ ∖ G_f / K` is injective
 and takes values in a finite product of the weight space `WeylIndex n κ → ℂ`. -/
-instance _root_.New.finite_levelSpace_algFormRep {K : Subgroup (Gf E n)}
+instance _root_.AutomorphicForm.finite_levelSpace_algFormRep {K : Subgroup (Gf E n)}
     [HasFiniteType (stdRatPoints (E := E) (n := n)) K]
     (κ : NumberField.InfinitePlace E → ℕ → ℕ) (e : NumberField.InfinitePlace E → ℤ) (χ : K →* ℂ) :
     Module.Finite ℂ (levelSpace (algFormRep κ e) K χ) :=
@@ -375,7 +380,9 @@ lemma finite_formTranslation_levelSpace {K : Subgroup (Gf E n)} (hK : K.IsOpen) 
     fun _ h k ↦ h ⟨k, k.property.left⟩
   exact finiteDimensional_of_le h_le
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm
 
 end FormRepresentation
 
@@ -384,15 +391,15 @@ end FormRepresentation
 
 The forms here live on a definite unitary space and have maximal level off a finite set `S`.
 
-`New.Gf` is the finite adelic unitary group, `New.stdLevel` its integral points,
-`New.maxCompactAt n w` those supported at `w, w̄`, `New.Gf.trivialOn n S` the elements trivial at
+`UnitaryGroups.Gf` is the finite adelic unitary group, `UnitaryGroups.stdLevel` its integral points,
+`UnitaryGroups.maxCompactAt n w` those supported at `w, w̄`, `UnitaryGroups.Gf.trivialOn n S` the elements trivial at
 `S`.
 
-* `New.exists_inf_trivialOn_le`: an open subgroup contains the integral points trivial at some
+* `AutomorphicForm.exists_inf_trivialOn_le`: an open subgroup contains the integral points trivial at some
   finite set `S`, which avoids each `w, w̄` for which the subgroup contains `maxCompactAt n w`.
 -/
 
-namespace New
+namespace AutomorphicForm
 
 open Submodule Gf
 
@@ -447,7 +454,7 @@ lemma eventually_maxCompactAt_le {K : Subgroup (Gf E n)} (hK : K.IsOpen) :
 
 variable {V : Space E n 1} {κ : Weight E} {S : Finset (FinPlace E)} {f : V.AlgebraicForm κ} {w : FinPlace E}
 
-/-- A form f has Hecke polynomial P at a split place w (`New.HasHeckePolyAt`) if and only if f is in
+/-- A form f has Hecke polynomial P at a split place w (`AutomorphicForm.HasHeckePolyAt`) if and only if f is in
 `sphericalAt` at w (is fixed by the integral points K_w supported at w, w̄) and there are scalars
 t_j with T_{w,j} f = t_j f for the Hecke operators T_{w,j} = `heckeSplit (V.formTranslation κ) hw j`
 at w acting on forms (they commute with the inclusion of forms in functions) and P = Σ_{j ≤ N}
@@ -509,4 +516,4 @@ lemma le_span_isSphericalOff (M : Submodule ℂ (V.AlgebraicForm κ))
       h_eigen w ⟨hw, hS, hS_star⟩ hw⟩
   exact subset_span ⟨hf, _, by simpa using hf_ne, h_fixed, h_poly⟩
 
-end New
+end AutomorphicForm

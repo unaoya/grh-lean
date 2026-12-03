@@ -8,7 +8,7 @@ public import Representations.DiscreteSeries.FlenstedJensen.KernelFixes
 # Convolution over real points, cusp kernels, the Petersson product and Poincaré series
 
 Let G = G_∞ × G_f be the adelic unitary group, and let R(α)F(g) = ∫ α(x) F(gx) dx over G_∞ be right
-convolution over the real points (`New.realConv`). For integrable α, R(α) preserves bounded
+convolution over the real points (`AutomorphicForm.realConv`). For integrable α, R(α) preserves bounded
 automorphic functions, and convolving with an idempotent kernel e produces forms of type e. The
 product of discrete series kernels over the infinite places is a cusp kernel under a gap condition.
 For the Petersson product, right translation is unitary, and a cusp kernel e projects every real
@@ -17,32 +17,32 @@ term, is a form.
 
 ## Main definitions and results
 
-* `New.continuous_realConv`, `New.Space.isAutomorphic_realConv`: for integrable α, R(α)F is
+* `AutomorphicForm.continuous_realConv`, `UnitaryGroups.Space.isAutomorphic_realConv`: for integrable α, R(α)F is
   continuous when F is bounded, measurable and has an open level, and it is automorphic and bounded
   when F is also invariant under the rational points.
-* `New.Space.exists_form_eq_realConv`: convolving with an idempotent kernel gives a form of type e.
-* `New.IsCuspKernel`: minimal idempotents e on G_∞ with a moment of order B + 1 and decay of order
+* `UnitaryGroups.Space.exists_form_eq_realConv`: convolving with an idempotent kernel gives a form of type e.
+* `AutomorphicForm.IsCuspKernel`: minimal idempotents e on G_∞ with a moment of order B + 1 and decay of order
   B, and with α ∗ e = e for some continuous compactly supported α.
-* `New.isCuspKernel_typeKernel`: the product kernel `New.typeKernel` over the infinite places is
+* `AutomorphicForm.isCuspKernel_typeKernel`: the product kernel `AutomorphicForm.typeKernel` over the infinite places is
   such a kernel when the parameters satisfy a gap condition.
-* `New.Space.IsForm.realConv_translate`, `New.Space.IsForm.petersson_real_translate`: `e` projects
+* `UnitaryGroups.Space.IsForm.realConv_translate`, `UnitaryGroups.Space.IsForm.petersson_real_translate`: `e` projects
   each real translate of a form to a multiple of the form.
-* `New.Space.exists_form_eq_tsum_of_fixesLeft`: if an absolutely bounded sum of measurable functions
+* `UnitaryGroups.Space.exists_form_eq_tsum_of_fixesLeft`: if an absolutely bounded sum of measurable functions
   is left invariant under `V.Γ` and has level `K`, projecting each term by R(e) gives a form of type
-  `e`; `New.Space.exists_form_eq_tsum` is the case of a sum over `V.Γ` of translates of one
-  function. `New.levelSpace (V.formRep e) K` is the space of forms of type `e` fixed by the open
+  `e`; `UnitaryGroups.Space.exists_form_eq_tsum` is the case of a sum over `V.Γ` of translates of one
+  function. `NumberFields.levelSpace (V.formRep e) K` is the space of forms of type `e` fixed by the open
   subgroup `K` of the finite points.
 
 Notions from other files:
-* `New.Space.IsAutomorphic`: continuous, left invariant under the rational points `V.Γ`, and right
+* `UnitaryGroups.Space.IsAutomorphic`: continuous, left invariant under the rational points `V.Γ`, and right
   invariant under some open subgroup of G_f.
-* `New.HCParam.dsKernel`: for a parameter l = 2λ, the function e_λ on U(diag s), the formal degree
-  times the conjugate of the discrete series coefficient c_λ (`New.HCParam.dsCoeff`).
-* `New.IsIdempotentKernel` (part of `New.IsCuspKernel`): e is continuous and integrable, e(g⁻¹) is
+* `DiscreteSeries.HCParam.dsKernel`: for a parameter l = 2λ, the function e_λ on U(diag s), the formal degree
+  times the conjugate of the discrete series coefficient c_λ (`DiscreteSeries.HCParam.dsCoeff`).
+* `Analysis.IsIdempotentKernel` (part of `AutomorphicForm.IsCuspKernel`): e is continuous and integrable, e(g⁻¹) is
   the conjugate of e(g), e(1) ≠ 0, and ∫ e(z)e(x⁻¹z⁻¹y) dz = e(x⁻¹)e(y)/e(1).
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.Space.quotMeasure`: the measure on `G` that computes integrals over `Γ \ G`.
+* `UnitaryGroups.Space.quotMeasure`: the measure on `G` that computes integrals over `Γ \ G`.
 
 ## Relation to the literature
 
@@ -53,13 +53,20 @@ projected to forms, from the theory of cusp forms. For sources see
 
 /-! ## Convolution over the real points; cusp kernels -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace Analysis.IsIdempotentKernel
+end Analysis.IsIdempotentKernel
+
 @[expose] public section
 
 section RealConvolution
 
 open MeasureTheory Finset Matrix.Norms.L2Operator CompactlySupported Asymptotics
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type _} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} {V : Space E n s} {F : G E s → ℂ} {α : GInf E s → ℂ}
@@ -84,7 +91,7 @@ theorem le_prod_opNorm [Nonempty n] (g : GInf E s) :
   rw [← mul_prod_erase univ _ (mem_univ w)]
   exact le_mul_of_one_le_right (norm_nonneg _) (one_le_prod₀ fun v _ ↦ h_one v)
 
-/-- A cusp kernel of order B on G_∞: a minimal idempotent e (`New.IsIdempotentKernel`) such that,
+/-- A cusp kernel of order B on G_∞: a minimal idempotent e (`Analysis.IsIdempotentKernel`) such that,
 with ‖x‖ = ∏_w ‖x_w‖ for the operator norms, (a) ‖x‖^(B+1) e(x) is integrable, (b) α ∗ e = e for
 some continuous compactly supported α, and (c) ‖x‖^B e(x) is bounded. -/
 structure IsCuspKernel (B : ℕ) (e : GInf E s → ℂ) extends IsIdempotentKernel e where
@@ -116,7 +123,7 @@ theorem IsCuspKernel.star {B : ℕ} {e : GInf E s → ℂ} (he : IsCuspKernel B 
 
 /-- For n nonempty, suppose that at every infinite place w the integer vector l_w = 2λ_w, read by
 `toHCParam` as a doubled parameter for the signs s, is a parameter with gap 500|n|³ + B
-(`HasLargeGap B`). Then `New.typeKernel` l s, the product over the infinite places of the discrete
+(`HasLargeGap B`). Then `AutomorphicForm.typeKernel` l s, the product over the infinite places of the discrete
 series kernels e_(l_w), is an idempotent kernel on G_∞. That is, it is continuous and integrable,
 e(g⁻¹) = conj(e(g)), e(1) ≠ 0, and ∫ e(z) e(x⁻¹z⁻¹y) dz = e(x⁻¹) e(y) / e(1). -/
 theorem isIdempotentKernel_typeKernel [Nonempty n] {l : NumberField.InfinitePlace E → n → ℤ}
@@ -137,7 +144,7 @@ theorem isIdempotentKernel_typeKernel [Nonempty n] {l : NumberField.InfinitePlac
 seal Finset.univ in
 /-- Let E be a CM field, n nonempty and s a family of signs. Suppose every l_w = 2λ_w is a
 Harish-Chandra parameter whose entries λ_i, λ_j of different signs s are at least 500|n|³ + B apart.
-Then `New.typeKernel` l s, the product over the infinite places of the discrete series kernels
+Then `AutomorphicForm.typeKernel` l s, the product over the infinite places of the discrete series kernels
 e_(l_w), is a cusp kernel of order B: a minimal idempotent e on G_∞ such that, with ‖x‖ = ∏_w ‖x_w‖
 the product of operator norms, ‖x‖^(B+1) e(x) is integrable, α ∗ e = e for some continuous compactly
 supported α, and ‖x‖^B e(x) is bounded. -/
@@ -179,15 +186,17 @@ theorem isCuspKernel_typeKernel [Nonempty n] {l : NumberField.InfinitePlace E �
   rw [h_prod, norm_prod, ← prod_pow, ← prod_mul_distrib]
   exact prod_le_prod₀ (fun _ _ ↦ by positivity) fun w _ ↦ h_place w (g w)
 
+open UnitaryGroups.Space in
 @[simp]
-theorem Space.formRep_apply (k : Gf E n) (y : V.Form α) (g : G E s) :
+theorem _root_.UnitaryGroups.Space.formRep_apply (k : Gf E n) (y : V.Form α) (g : G E s) :
     V.formRep α k y g = y (g * (1, k)) :=
   rfl
 
+open UnitaryGroups.Space in
 /-- A form of type `α` (a bounded automorphic function fixed by `realConv α` when α is integrable)
 lies in `levelSpace (V.formRep α) J`, the vectors fixed by the subgroup `J` of G_f, if and only if
 it has level `J`, that is, is invariant under right translation by `J`. -/
-lemma Space.mem_levelSpace_formRep_iff {J : Subgroup (Gf E n)} {y : V.Form α} :
+lemma _root_.UnitaryGroups.Space.mem_levelSpace_formRep_iff {J : Subgroup (Gf E n)} {y : V.Form α} :
     y ∈ levelSpace (V.formRep α) J ↔ HasLevel y J := by
   have h_fix (k : Gf E n) : V.formRep α k y = y ↔ ∀ g : G E s, y (g * (1, k)) = y g :=
     Subtype.ext_iff.trans funext_iff
@@ -311,12 +320,13 @@ theorem IsCuspKernel.exists_realConv_realConv_eq {B : ℕ} {e : GInf E s → ℂ
   refine ⟨α, hα, fun F hF ↦ ?_⟩
   simpa [hα, Prod.mk_one_one] using realConv_realConv hF α.integrable he.integrable 1
 
+open Analysis.IsIdempotentKernel in
 /-- Rank one formula for operators. Let α be an idempotent kernel on G_∞ (continuous, integrable,
 α(g⁻¹) = conj(α(g)), α(1) ≠ 0, and ∫ α(z) α(x⁻¹z⁻¹y) dz = α(x⁻¹) α(y) / α(1)), x a real point, and F
 on G bounded and measurable. Then applying R(α)F(g) = ∫_{G_∞} α(z) F(gz) dz, then right translation
 by (x, 1), then R(α) again gives conj(α(x))/α(1) times R(α)F. For the kernel e_λ of a discrete
 series the factor is the coefficient c_λ(x). -/
-theorem IsIdempotentKernel.realConv_translate_realConv (hα : IsIdempotentKernel α)
+theorem _root_.Analysis.IsIdempotentKernel.realConv_translate_realConv (hα : IsIdempotentKernel α)
     (hF : IsBoundedMeasurable F) (x : GInf E s) (g : G E s) :
     realConv α (fun g' : G E s ↦ realConv α F (g' * (x, 1))) g =
       starRingEnd ℂ (α x) / α 1 * realConv α F g := by
@@ -328,9 +338,10 @@ theorem IsIdempotentKernel.realConv_translate_realConv (hα : IsIdempotentKernel
     _ = α x⁻¹ / α 1 * realConv α F g := by simp [realConv, ← integral_const_mul, mul_assoc]
     _ = starRingEnd ℂ (α x) / α 1 * realConv α F g := by rw [hα.apply_inv]
 
+open UnitaryGroups.Space in
 /-- For bounded measurable `F`, `F'` and integrable `α`, the convolution in the right argument may
 be taken out of the Petersson product `V.petersson`, the integral of `conj F' * F` over `Γ \ G`. -/
-theorem Space.petersson_realConv_right (hF : IsBoundedMeasurable F) (hα : Integrable α)
+theorem _root_.UnitaryGroups.Space.petersson_realConv_right (hF : IsBoundedMeasurable F) (hα : Integrable α)
     {F' : G E s → ℂ} (hF' : IsBoundedMeasurable F') :
     V.petersson F' (realConv α F) =
       ∫ x : GInf E s, α x * V.petersson F' fun g : G E s ↦ F (g * (x, 1)) := by
@@ -352,10 +363,11 @@ theorem continuous_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBoundedMeasurabl
   rw [ContinuousAt, ← tendsto_sub_nhds_zero_iff, ← map_mul_left_nhds_one g]
   exact Filter.tendsto_map' (h_small.tendsto_zero_of_tendsto tendsto_const_nhds)
 
+open UnitaryGroups.Space in
 /-- If F on G is measurable, bounded, left Γ-invariant and right invariant under an open
 subgroup of G_f, and α is integrable on G_∞, then R(α)F is automorphic (continuous,
 Γ-invariant, with a level) and bounded. -/
-theorem Space.isAutomorphic_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBoundedMeasurable F)
+theorem _root_.UnitaryGroups.Space.isAutomorphic_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBoundedMeasurable F)
     (hF_rat : V.Γ.FixesLeft F) (hF_level : HasLevel F K) (hα : Integrable α) :
     V.IsAutomorphic (realConv α F) ∧ IsBoundedMeasurable (realConv α F) := by
   obtain ⟨C, hC⟩ := hF.bounded
@@ -367,13 +379,14 @@ theorem Space.isAutomorphic_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBounded
   have h_cont : Continuous (realConv α F) := continuous_realConv K hF hF_level hα
   exact ⟨⟨h_cont, h_rat, K, hasLevel_realConv K hF_level⟩, .of_continuous ⟨_, h_bound⟩ h_cont⟩
 
-/-- Let α be an idempotent kernel on G_∞ (`New.IsIdempotentKernel`: continuous, integrable,
+open UnitaryGroups.Space in
+/-- Let α be an idempotent kernel on G_∞ (`Analysis.IsIdempotentKernel`: continuous, integrable,
 α(g⁻¹) = conj(α(g)), α(1) ≠ 0, and ∫ α(z) α(x⁻¹z⁻¹y) dz = α(x⁻¹) α(y) / α(1)). Let K be an open
 subgroup of G_f, and F on G bounded, measurable, left invariant under the subgroup `V.Γ` and right
 invariant under K. Then R(α)F(g) = ∫_{G_∞} α(x) F(gx) dx is a form of type α (automorphic, bounded
 and fixed by R(α)) fixed by right translation by K, that is an element of
-`New.levelSpace (V.formRep α) K`. -/
-theorem Space.exists_form_eq_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBoundedMeasurable F)
+`NumberFields.levelSpace (V.formRep α) K`. -/
+theorem _root_.UnitaryGroups.Space.exists_form_eq_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBoundedMeasurable F)
     (hF_rat : V.Γ.FixesLeft F) (hF_level : HasLevel F K) (hα : IsIdempotentKernel α) :
     ∃ y : levelSpace (V.formRep α) K.toSubgroup, (y.val : G E s → ℂ) = realConv α F := by
   obtain ⟨h_aut, h_bdd⟩ := isAutomorphic_realConv K hF hF_rat hF_level hα.integrable
@@ -384,27 +397,30 @@ theorem Space.exists_form_eq_realConv (K : OpenSubgroup (Gf E n)) (hF : IsBounde
   exact ⟨⟨⟨realConv α F, h_aut, h_bdd.bounded, fun _ ↦ h_fix⟩,
     mem_levelSpace_formRep_iff.2 (hasLevel_realConv K hF_level)⟩, rfl⟩
 
-end New
+end AutomorphicForm
 
 end RealConvolution
 
 /-!
 ## The Petersson product under translation and convolution
 
-The product `New.Space.petersson F F'` is the integral of `conj F * F'` over `Γ \ G`. A form of type
-`e` (`New.Space.IsForm`) is a bounded automorphic function fixed by `realConv e` when `e` is
+The product `UnitaryGroups.Space.petersson F F'` is the integral of `conj F * F'` over `Γ \ G`. A form of type
+`e` (`UnitaryGroups.Space.IsForm`) is a bounded automorphic function fixed by `realConv e` when `e` is
 integrable.
 
-In `New.Space.IsForm.realConv_translate`, `New.Space.IsForm.petersson_real_translate` and
-`New.Space.IsForm.petersson_realConv_realConv`, `e` is taken to be a cusp kernel
-(`New.IsCuspKernel`), though of its properties only those of an idempotent kernel are used.
+In `UnitaryGroups.Space.IsForm.realConv_translate`, `UnitaryGroups.Space.IsForm.petersson_real_translate` and
+`UnitaryGroups.Space.IsForm.petersson_realConv_realConv`, `e` is taken to be a cusp kernel
+(`AutomorphicForm.IsCuspKernel`), though of its properties only those of an idempotent kernel are used.
 -/
 
 section Petersson
 
 open MeasureTheory ComplexConjugate InnerProductSpace
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} {V : Space E n s} {e : GInf E s → ℂ} {F F' : G E s → ℂ} {B : ℕ}
@@ -550,7 +566,9 @@ theorem IsForm.petersson_realConv_realConv (he : IsCuspKernel B e) (h : V.IsForm
       simp [← integral_conj]
     _ = _ := by simp [h_right, mul_assoc, ← integral_const_mul, ← integral_mul_const]
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm
 
 end Petersson
 
@@ -558,7 +576,7 @@ end Petersson
 
 section Poincare
 
-open MeasureTheory ENNReal New
+open MeasureTheory ENNReal
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} {V : Space E n s} {e : GInf E s → ℂ}
 
@@ -566,7 +584,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 left invariant under the rational points `V.Γ` and right invariant under the open subgroup `K` of
 the finite points. Then the sum of the right convolutions of the `W i` with the idempotent kernel
 `e` is an element of `levelSpace (V.formRep e) K`, that is a form of type `e` fixed by `K`. -/
-theorem New.Space.exists_form_eq_tsum_of_fixesLeft (he : IsIdempotentKernel e)
+theorem UnitaryGroups.Space.exists_form_eq_tsum_of_fixesLeft (he : IsIdempotentKernel e)
     (K : OpenSubgroup (Gf E n)) {ι : Type*} [Countable ι] {W : ι → G E s → ℂ}
     (hW_meas : ∀ i : ι, Measurable (W i))
     (h_invariant : V.Γ.FixesLeft fun g : G E s ↦ ∑' i : ι, W i g)
@@ -597,7 +615,7 @@ theorem New.Space.exists_form_eq_tsum_of_fixesLeft (he : IsIdempotentKernel e)
 be the sum over `V.Γ` of the left translates of one function `c` that is right invariant under the
 open subgroup `K` of the finite points. Then the sum of the right convolutions of the `W i` with
 the idempotent kernel `e` is a form of type `e` fixed by `K`. -/
-theorem New.Space.exists_form_eq_tsum (he : IsIdempotentKernel e) (K : OpenSubgroup (Gf E n))
+theorem UnitaryGroups.Space.exists_form_eq_tsum (he : IsIdempotentKernel e) (K : OpenSubgroup (Gf E n))
     {ι : Type*} [Countable ι] {W : ι → G E s → ℂ} (hW_meas : ∀ i : ι, Measurable (W i))
     {c : G E s → ℂ} (hc_level : HasLevel c K)
     (h_sum : ∀ g : G E s, ∑' γ : V.Γ, c (γ.val * g) = ∑' i : ι, W i g) {M : ℝ≥0∞} (hM : M ≠ ⊤)

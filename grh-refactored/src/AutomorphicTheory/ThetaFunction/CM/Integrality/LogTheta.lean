@@ -26,14 +26,14 @@ modulo `8` (`PrimeSevenModEight d`). The main imported notions are the following
 
 ## Main definitions and results
 
-* `New.CMLattice.derivative_derivative_negLogTheta`: `g'' = g''(0) + x`.
-* `New.CMLattice.rescale_translatedY_mem_of_mem_normPairClosure`,
-  `New.CMLattice.expSubst_sub_rescale_mem`: for a limit `(δ, s)` of pairs `(α, α ᾱ)` with `α` an
+* `ThetaFunction.CMLattice.derivative_derivative_negLogTheta`: `g'' = g''(0) + x`.
+* `ThetaFunction.CMLattice.rescale_translatedY_mem_of_mem_normPairClosure`,
+  `ThetaFunction.CMLattice.expSubst_sub_rescale_mem`: for a limit `(δ, s)` of pairs `(α, α ᾱ)` with `α` an
   integer of `K`, the series `y(δ z)` and `exp (s g(z) - g(δ z))` lie in `𝒪[[y]]`.
-* `New.CMLattice.norm_sqrt_mul_coeff_two_negLogTheta_le_one`: `√-d g''(0)` is integral.
-* `New.CMLattice.multiSeriesRing`: for linear forms `μ_i`, the ring `𝒪[[y(μ_i z)]]` of integral
+* `ThetaFunction.CMLattice.norm_sqrt_mul_coeff_two_negLogTheta_le_one`: `√-d g''(0)` is integral.
+* `ThetaFunction.CMLattice.multiSeriesRing`: for linear forms `μ_i`, the ring `𝒪[[y(μ_i z)]]` of integral
   power series in the series `y(μ_i z)`.
-* `New.CMLattice.translatedY_add_mem_multiSeriesRing`: the group law is integral.
+* `ThetaFunction.CMLattice.translatedY_add_mem_multiSeriesRing`: the group law is integral.
 
 ## Relation to the literature
 
@@ -50,13 +50,15 @@ Silverman, The Arithmetic of Elliptic Curves, IV.1 and IV.2.
 The addition formula for `θ`, differentiated twice, gives `g'' = g''(0) + x`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section NegLogTheta
 
 open PowerSeries WithPiTopology ComplexConjugate
 
-namespace New
+namespace ThetaFunction
 
 /-- The series `f(a z)` depends continuously on `a`, coefficient by coefficient. -/
 lemma continuous_rescale {p : ℕ} [Fact p.Prime] (f : ℂ_[p]⟦X⟧) :
@@ -375,7 +377,7 @@ lemma norm_sqrt_mul_coeff_two_negLogTheta_le_one :
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end NegLogTheta
 
@@ -385,7 +387,7 @@ section LogTheta
 
 open PowerSeries
 
-namespace New
+namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -394,7 +396,7 @@ constant coefficient as a power series. -/
 @[simp] lemma mvPowerSeries_constantCoeff_eq (g : ℂ_[p]⟦X⟧) :
     MvPowerSeries.constantCoeff g = constantCoeff g := rfl
 
-end New
+end ThetaFunction
 
 end LogTheta
 
@@ -409,7 +411,7 @@ section EulerAdditionFormula
 
 open MvPowerSeries Finset Fin
 
-namespace New
+namespace ThetaFunction
 
 section LinearForms
 variable {R X : Type} [CommRing R] [Fintype X]
@@ -704,6 +706,6 @@ lemma translatedY_add_mem_multiSeriesRing [PrimeSevenModEight d] :
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end EulerAdditionFormula

@@ -9,12 +9,12 @@ This file treats forms on the definite space `V = V″ ⊕ V°` glued, in
 `New.LowerBound.ComparisonOperator.GluedLattices`, from a vector for `V″` and a vector for `V°`
 across a change of lattice at the chosen places.
 
-The data are a descent pair `O` (`New.DescentPair`), with the space `W = O.W` of rank `r`, and a
+The data are a descent pair `O` (`ThetaLift.DescentPair`), with the space `W = O.W` of rank `r`, and a
 splitting `V : New.Rows.DividedSplitting N m a O z`. Here `N` indexes `V″`, `m` indexes `V°`,
 `z : r ↪ m` marks `r` basis vectors of `V°`, and `a` indexes the rows of a matrix `s` modulo `ϖ²`,
 the linear forms on `V″` on which a finer congruence is imposed. The idele `ϖ = O.genIdele`
 generates the product of the chosen places `O.chosenPlace i`, and `Q` is the product of the places
-`O.twistPlace i`. We write `(1; 0)` for an inclusion matrix `New.inclMatrix` with `r` columns.
+`O.twistPlace i`. We write `(1; 0)` for an inclusion matrix `MatrixAlgebra.inclMatrix` with `r` columns.
 
 The datum of the theta lift from `W` to `V` asks for `x ≡ (1; 0)` modulo `ϖ`. A product datum asks
 for conditions modulo `ϖ²` on the two blocks of `x`. The lattice that connects them is spanned by
@@ -39,19 +39,19 @@ of a lift are read off. It also bounds the p-adic gauge of the Cartan product at
   `V.ε : N ⊕ m ≃ n`) is at most `‖M‖⁻¹ ^ V.denominatorExponent` times their gauges.
 
 Notions from other files:
-* `New.DescentPair`: A descent pair: chosen places and twist places, a space W of rank r with
+* `ThetaLift.DescentPair`: A descent pair: chosen places and twist places, a space W of rank r with
   numbered basis vectors, an embedding of indices into n > r, two diagrams given by their numbers of
   columns of each height, and a character μ whose tame part, a character `O.tamePart w` of the
   residue field at each place w, is trivial off these places.
-* `New.LevelPlaces.levelModulus`, `New.Rows.liftMod`: `levelModulus c` is the modulus ϖ^c·Q, and
+* `AutomorphicForm.LevelPlaces.levelModulus`, `Weil.Rows.liftMod`: `levelModulus c` is the modulus ϖ^c·Q, and
   `levelModulus c false` is ϖ^c. `liftMod` is a chosen lift of an invertible matrix modulo an
   ideal to an integral point of G_f that is 1 outside the places dividing the ideal and their
   conjugates.
-* `New.inclMatrix`: For a map u: m → n of index sets, the n×m matrix whose j-th column is the
+* `MatrixAlgebra.inclMatrix`: For a map u: m → n of index sets, the n×m matrix whose j-th column is the
   standard basis vector e_{u(j)}.
-* `New.modKernel`: The theta kernel at (g, h) of the datum given by a function on matrices modulo an
+* `Weil.modKernel`: The theta kernel at (g, h) of the datum given by a function on matrices modulo an
   ideal and the Fock vector of a polynomial.
-* `New.WeylIndex`: `WeylIndex n κ` indexes the standard basis of the vectors of weight κ in n
+* `SchurModule.WeylIndex`: `WeylIndex n κ` indexes the standard basis of the vectors of weight κ in n
   letters. Here `κ τ h` is the number of columns of height h at the infinite place τ.
 
 ## Relation to the literature
@@ -59,6 +59,8 @@ Notions from other files:
 See `New.LowerBound.ComparisonOperator.GluingMaps` and
 `New.LowerBound.ComparisonOperator.FirstFactorBounds` for related work.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -69,6 +71,7 @@ open FiniteGL
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-!
 ## The descent of product forms
@@ -423,12 +426,13 @@ that `M` is divisible by `ϖ`.
   costs. On `V″`, where the columns of the diagram are long, it costs `card a` for each column,
   whatever the height.
 
-The gauge `New.weylGauge κ e g ξ` is the largest `p`-adic absolute value of a coordinate of `g⁻¹`
+The gauge `AutomorphicForm.weylGauge κ e g ξ` is the largest `p`-adic absolute value of a coordinate of `g⁻¹`
 applied to `ι ∘ ξ` in the weight `(κ, e)`. The place `ι` is not a positional argument. It comes from
 the `PadicPlace p` instance, or it is given by name as `(ι := …)`.
 -/
 
 namespace New.Rows.DividedSplitting
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix ComplexConjugate Finset Fintype IsUltrametricDist Ideal Modulus
 

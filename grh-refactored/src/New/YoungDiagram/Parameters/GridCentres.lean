@@ -13,6 +13,8 @@ has two families of centres, and a descent pair uses one down centre.
 Source: undetermined.
 -/
 
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule Weil
+
 @[expose] public section
 
 namespace New

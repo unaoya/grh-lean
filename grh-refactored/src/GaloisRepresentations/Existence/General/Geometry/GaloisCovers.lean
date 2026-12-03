@@ -19,40 +19,42 @@ coverings to be étale or smooth.
 
 ## Main definitions and results
 
-* `New.exists_ringEquiv_extend`: two embeddings of a countable ring, into `ℂ` and into an
+* `NumberFields.exists_ringEquiv_extend`: two embeddings of a countable ring, into `ℂ` and into an
   algebraically closed field of the same cardinality, are matched by an isomorphism of the fields
   (Steinitz's classification, relative to the ring).
-* `New.exists_ringHom_complex_extend` lets one view a point over a field of cardinality at most that
+* `NumberFields.exists_ringHom_complex_extend` lets one view a point over a field of cardinality at most that
   of ℂ as a complex point, compatibly with given embeddings of a countable base ring in the field
   and in ℂ.
-* `New.Variety.exists_generic_member`: if `X` is locally of finite type over a countable ring and
+* `Existence.Variety.exists_generic_member`: if `X` is locally of finite type over a countable ring and
   `φ` is a holomorphic family of complex points of `X` on a connected open set `U`, some `φ b`
   specialises, in the Zariski topology, to every `φ c`.
-* `New.Variety.ReducedClosure`: the reduced closure in a finite product of schemes over `S` of a
-  family of complex points; `New.Variety.ReducedClosure.exists_lift` constructs maps between two
+* `Existence.Variety.ReducedClosure`: the reduced closure in a finite product of schemes over `S` of a
+  family of complex points; `Existence.Variety.ReducedClosure.exists_lift` constructs maps between two
   such closures.
-* `New.Variety.isGaloisCovering_of_complex_points`: over a countable domain whose maps to fields of
+* `Existence.Variety.isGaloisCovering_of_complex_points`: over a countable domain whose maps to fields of
   characteristic 0 are injective, a surjective map from a proper to a separated scheme, with a
   finite group acting simply transitively on its fibres of complex points, is a Galois covering.
-* `New.Variety.IsGaloisCovering.smoothOfRelativeDimension_baseChange`: for a Galois covering
+* `Existence.Variety.IsGaloisCovering.smoothOfRelativeDimension_baseChange`: for a Galois covering
   `W → Z` over a domain `R`, with `W` proper and reduced and `Z` separated and smooth, the base
   change of `W` to a field of characteristic 0 containing `R` is smooth.
 
 Notions from other files:
-* `New.Variety.IsGaloisCovering`: Δ is a finite group of automorphisms of W over c : W → Z, c is
+* `Existence.Variety.IsGaloisCovering`: Δ is a finite group of automorphisms of W over c : W → Z, c is
   surjective, and Δ acts simply transitively on the fibres of c on points with values in fields of
   characteristic 0.
-* `New.LandsIn t U`: the morphism t lands in the open U, that is, the preimage of U is everything.
-* `New.HolomorphicAt φ w`: for every function regular on an open set containing φ w, the nearby
+* `Existence.LandsIn t U`: the morphism t lands in the open U, that is, the preimage of U is everything.
+* `Existence.HolomorphicAt φ w`: for every function regular on an open set containing φ w, the nearby
   members of the family φ land in that open set and the function pulls back to one analytic at w.
   The parameter space is a finite-dimensional complex normed space (`FinComplexSpace`).
-* `New.IsSeparatingFamily ξ`: the scheme is reduced and the complex points ξ z are dense in it.
+* `Existence.IsSeparatingFamily ξ`: the scheme is reduced and the complex points ξ z are dense in it.
 
 ## Relation to the literature
 
 The isomorphisms of fields come from Steinitz's theorem, and the étaleness criterion is that of
 Chase–Harrison–Rosenberg.
 -/
+
+open Existence FormalSeries MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -61,10 +63,10 @@ noncomputable section
 /-!
 ## A faithful character of the units of the algebraic closure of a finite field
 
-`New.faithfulChar k` is chosen among the injective multiplicative characters from the algebraic
-closure of the finite field `k` to `ℂ`. `New.exists_injective_mulChar` shows that such a character
+`MatrixAlgebra.faithfulChar k` is chosen among the injective multiplicative characters from the algebraic
+closure of the finite field `k` to `ℂ`. `Existence.exists_injective_mulChar` shows that such a character
 exists, using Teichmüller lifts to Witt vectors, so the chosen character is injective
-(`New.faithfulChar_injective`).
+(`Existence.faithfulChar_injective`).
 -/
 
 section FaithfulChar
@@ -72,7 +74,7 @@ section FaithfulChar
 open WittVector Algebra IsIntegral Function RingHom
 
 /-- The algebraic closure of a finite field has an injective multiplicative character to `ℂ`. -/
-theorem New.exists_injective_mulChar (k : Type*) [Field k] [Finite k] :
+theorem Existence.exists_injective_mulChar (k : Type*) [Field k] [Finite k] :
     ∃ T : MulChar (AlgebraicClosure k) ℂ, Injective T := by
   -- Teichmüller lifts are integral over `ℤ`, and the ring `R` of Witt vectors integral over
   -- `ℤ` is a domain of characteristic zero, so it embeds in `ℂ`.
@@ -110,13 +112,14 @@ theorem New.exists_injective_mulChar (k : Type*) [Field k] [Finite k] :
 /-- For a finite field `k` the character `faithfulChar k`, chosen among the multiplicative
 characters from the algebraic closure of `k` to `ℂ`, is injective, so it is faithful
 (`IsFaithfulMulChar`). -/
-instance New.faithfulChar_injective {k : Type*} [Field k] [Finite k] :
+instance Existence.faithfulChar_injective {k : Type*} [Field k] [Finite k] :
     IsFaithfulMulChar (AlgebraicClosure k) (faithfulChar k) where
   injective := Classical.epsilon_spec (exists_injective_mulChar k)
 
 end FaithfulChar
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-!
 ## Zariski generic members of holomorphic families of complex points
@@ -407,7 +410,7 @@ lemma etale_of_simply_transitive {A : Type*} {B : Type} {G : Type*} [CommRing A]
 characteristic 0 are injective. Let `W` be proper over `R`, `Z` separated, and `c : W ⟶ Z`
 surjective and invariant under an action `s` of a finite group `Δ` on `W` that is simply transitive
 on the fibres of `c` on complex points (`specOver R ℂ` is `Spec ℂ` over `Spec R`). Then `c` is a
-Galois covering with group `Δ` in the sense of `New.Variety.IsGaloisCovering`: simple transitivity
+Galois covering with group `Δ` in the sense of `Existence.Variety.IsGaloisCovering`: simple transitivity
 holds for points with values in any field of characteristic 0. -/
 lemma isGaloisCovering_of_complex_points {R : CommRingCat} [IsDomain R] {W Z : Over (Spec R)}
     [IsProper W.hom] [IsSeparated Z.hom] {c : W ⟶ Z} {Δ : FiniteGrp}
@@ -761,6 +764,6 @@ lemma IsGaloisCovering.smoothOfRelativeDimension_baseChange {R : CommRingCat} [I
 
 end GaloisCovers
 
-end New.Variety
+end Existence.Variety
 
 end

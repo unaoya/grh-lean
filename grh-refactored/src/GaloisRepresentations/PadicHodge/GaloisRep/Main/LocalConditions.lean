@@ -8,10 +8,10 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 /-!
 # Local conditions on ℓ-adic Galois representations and their passage to retracts
 
-This file defines local conditions on an `ℓ`-adic representation `r` of `Gal(Ω/E)` (`New.GalRep`) at
+This file defines local conditions on an `ℓ`-adic representation `r` of `Gal(Ω/E)` (`PadicHodge.GalRep`) at
 a place `A` of `Ω`, that is a `ClosurePlace`: a valuation subring of the fixed field `Ω`, with
 valuation `A.valuation`. For `A` above `ℓ`, each condition is stated along the local data
-`New.GaloisRep.PadicPlaceEmbedding E A ℓ`. These data consist of an embedding of `Ω` in `ℚ̄_ℓ` that
+`PadicHodge.GaloisRep.PadicPlaceEmbedding E A ℓ`. These data consist of an embedding of `Ω` in `ℚ̄_ℓ` that
 induces `A`, and a map with open image from the decomposition group to the Galois group of `ℚ_ℓ`.
 This map respects Frobenius elements, inertia and the cyclotomic character. Finite type and killing
 polynomials pass from a representation to one that embeds in it near the identity. This covers
@@ -19,27 +19,27 @@ subrepresentations, restriction to open subgroups and conjugation by automorphis
 
 ## Main definitions and results
 
-* `New.GaloisRep.IsGoodAt`: unramified, or crystalline.
-* `New.GaloisRep.IsFiniteTypeAt`: trivial on an open part of inertia, or potentially crystalline.
-* `New.GaloisRep.PolyKillsAt`: the polynomial `P` kills `s`.
-* `New.GaloisRep.JumpsRelAt`, `New.GaloisRep.HasJumpsAt`: the Hodge–Tate jumps compared with
+* `PadicHodge.GaloisRep.IsGoodAt`: unramified, or crystalline.
+* `PadicHodge.GaloisRep.IsFiniteTypeAt`: trivial on an open part of inertia, or potentially crystalline.
+* `PadicHodge.GaloisRep.PolyKillsAt`: the polynomial `P` kills `s`.
+* `PadicHodge.GaloisRep.JumpsRelAt`, `PadicHodge.GaloisRep.HasJumpsAt`: the Hodge–Tate jumps compared with
   multisets `J`.
-* `New.GaloisRep.IsSphericalAbove`: the three conditions that hold at a spherical place `w` of `E`.
-* `New.GaloisRep.isFiniteTypeAt_of_retract`, `New.GaloisRep.polyKillsAt_of_retract`,
-  `New.GaloisRep.jumpsRelAt_of_retract` (under an extra hypothesis), bundled in
-  `New.GaloisRep.local_clauses_of_retract`: finite type, killing polynomials and jumps pass from
+* `PadicHodge.GaloisRep.IsSphericalAbove`: the three conditions that hold at a spherical place `w` of `E`.
+* `PadicHodge.GaloisRep.isFiniteTypeAt_of_retract`, `PadicHodge.GaloisRep.polyKillsAt_of_retract`,
+  `PadicHodge.GaloisRep.jumpsRelAt_of_retract` (under an extra hypothesis), bundled in
+  `PadicHodge.GaloisRep.local_clauses_of_retract`: finite type, killing polynomials and jumps pass from
   `r'` to a representation `r` that embeds in `r'` near the identity.
 
 Notions from other files:
-* `New.Gp`: The absolute Galois group G_p = Gal(Q̄_p over Q_p).
-* `New.Period.IsCrystalline`: The elements of B⊗T fixed by the whole group (for
-  `New.Period.IsPotentiallyCrystalline`: by the elements near 1) span B⊗T over the period ring B.
-* `New.Period.IsWeilPair`: (s, m) with s in G_p acting on the residue field as x ↦ x^(1/p^m).
-* `New.Period.IsKilledBy`: T is potentially crystalline and P(β_{s,m}) = 0 on B⊗T, where β_{s,m} is
-  the operator `New.Period.linearFrob` of the pair (s, m).
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `NumberFields.Gp`: The absolute Galois group G_p = Gal(Q̄_p over Q_p).
+* `PadicHodge.Period.IsCrystalline`: The elements of B⊗T fixed by the whole group (for
+  `PadicHodge.Period.IsPotentiallyCrystalline`: by the elements near 1) span B⊗T over the period ring B.
+* `NumberFields.Period.IsWeilPair`: (s, m) with s in G_p acting on the residue field as x ↦ x^(1/p^m).
+* `PadicHodge.Period.IsKilledBy`: T is potentially crystalline and P(β_{s,m}) = 0 on B⊗T, where β_{s,m} is
+  the operator `PadicHodge.Period.linearFrob` of the pair (s, m).
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
-* `New.inertiaGroup`: the σ with `New.IsFrob A 1 σ`.
+* `NumberFields.inertiaGroup`: the σ with `NumberFields.IsFrob A 1 σ`.
 
 ## Relation to the literature
 
@@ -52,9 +52,15 @@ Known; see `Lib.GaloisRep.Main.OddRank` and `NumberTheory.NumberFields.ClassFiel
 All conditions except those on jumps also have a clause for `A` not above `ℓ` (`A.valuation ℓ = 1`).
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
+namespace PadicHodge.GaloisRep
+end PadicHodge.GaloisRep
+
 @[expose] public section
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 open Period
 
@@ -62,12 +68,12 @@ variable (ℓ : ℕ) [ThePrime ℓ] (E m : Type) [Fintype m] [DecidableEq m] [Fi
 
 /-- A homomorphism from Gal(Ω/E) to the invertible matrices over ℚ̄_ℓ with rows and columns
 indexed by m; continuity is not part of the definition. -/
-abbrev _root_.New.GalRep : Type := Gal(Ω/E) →* GL m (PadicAlgCl ℓ)
+abbrev _root_.PadicHodge.GalRep : Type := Gal(Ω/E) →* GL m (PadicAlgCl ℓ)
 
 /-- An embedding of Ω in ℚ̄_ℓ that induces the place A, together with a homomorphism with open image
 from the decomposition group of A to Gal(ℚ̄_ℓ/ℚ_ℓ) that goes with it (j(g)(e x) = e(g x) for g in
 the decomposition group, the valuation ring of ℚ̄_ℓ pulls back along e to A, and j is an open
-embedding) in the sense of `New.GaloisRep.InducesPlace`. -/
+embedding) in the sense of `NumberFields.GaloisRep.InducesPlace`. -/
 class PadicPlaceEmbedding (A : ClosurePlace) (ℓ : outParam ℕ) [ThePrime ℓ] extends OverGp
   (decompGroup Gal(Ω/E) A) ℓ where
   /-- The embedding of Ω in ℚ̄_ℓ. -/
@@ -86,7 +92,7 @@ noncomputable abbrev decompRep :
 
 /-- The representation r is good at the place A of Ω: r is trivial on the inertia group of A if ℓ
 is a unit at A, and its restriction to the decomposition group of A is crystalline along every
-local datum `New.GaloisRep.PadicPlaceEmbedding E A ℓ` (an embedding in Q̄_ℓ inducing A). -/
+local datum `PadicHodge.GaloisRep.PadicPlaceEmbedding E A ℓ` (an embedding in Q̄_ℓ inducing A). -/
 def IsGoodAt : Prop :=
   -- when `ℓ` is a unit at `A`: trivial on the inertia group
   (A.valuation ℓ = 1 → ∀ s ∈ inertiaGroup Gal(Ω/E) A, r s = 1) ∧
@@ -105,7 +111,7 @@ def IsFiniteTypeAt : Prop :=
   ∀ [PadicPlaceEmbedding E A ℓ], IsPotentiallyCrystalline (decompRep r A)
 
 /-- The polynomial P kills the element s of Gal(Ω/E) at the place A for r: P(r(s)) = 0 if ℓ is a
-unit at A, and `New.Period.IsKilledBy` holds for every Weil pair (j s, k) with s in the
+unit at A, and `PadicHodge.Period.IsKilledBy` holds for every Weil pair (j s, k) with s in the
 decomposition group, along every local datum (e, j) at A.
 
 Of the Weil–Deligne representation of r at A (Fontaine's, for A above ℓ), this records only which
@@ -120,10 +126,10 @@ def PolyKillsAt (s : Gal(Ω/E)) (P : Polynomial (PadicAlgCl ℓ)) : Prop :=
 datum at `A` with embedding `e`, each `γ` that agrees with an element `g` of `Gal(ℚ̄_ℓ/ℚ_ℓ)`, and
 each integer `u`, the relation `R` holds between two multiplicities. The first is the multiplicity
 of `u` in `J` at the embedding `ιℓ⁻¹ ∘ g⁻¹ ∘ e` of `E` in `ℂ`. The second is the multiplicity of `u`
-as a jump of `r` at `γ`. For `R = (· = ·)` the jumps are exactly `J` (`New.GaloisRep.HasJumpsAt`).
-For `R = New.GaloisRep.OccursIn` every member of `J` is a jump. The condition holds vacuously if
-there is no local datum at `A`. Here `ιℓ : ℂ ≃+* ℚ̄_ℓ` is the isomorphism fixed by `New.PadicIso ℓ`,
-and `New.Period.jump` is the dimension of the space of Hodge–Tate maps of weight `u`. -/
+as a jump of `r` at `γ`. For `R = (· = ·)` the jumps are exactly `J` (`PadicHodge.GaloisRep.HasJumpsAt`).
+For `R = Existence.GaloisRep.OccursIn` every member of `J` is a jump. The condition holds vacuously if
+there is no local datum at `A`. Here `ιℓ : ℂ ≃+* ℚ̄_ℓ` is the isomorphism fixed by `NumberFields.PadicIso ℓ`,
+and `PadicHodge.Period.jump` is the dimension of the space of Hodge–Tate maps of weight `u`. -/
 def JumpsRelAt : Prop :=
   -- for every local datum at `A`, and for every `γ` induced by an element `g` of `Gp ℓ`
   ∀ ⦃L : PadicPlaceEmbedding E A ℓ⦄ ⦃γ : PadicAlgCl ℓ →ₐ[ℤ_[ℓ]] ℂ_[ℓ]⦄ ⦃g : Gp ℓ⦄,
@@ -138,8 +144,8 @@ def JumpsRelAt : Prop :=
 jumps of `r` at `g`, with multiplicity, are `J` at the embedding `ιℓ⁻¹ ∘ g⁻¹ ∘ e` of `E` in `ℂ`. -/
 abbrev HasJumpsAt : Prop := JumpsRelAt r A Eq J
 
-/-- At every place A of Ω above the finite place w of E (`New.IsPlaceOver A w`): r is good at A
-(`New.GaloisRep.IsGoodAt`), its jump multiplicities are related to J by R, and P kills every
+/-- At every place A of Ω above the finite place w of E (`NumberFields.IsPlaceOver A w`): r is good at A
+(`PadicHodge.GaloisRep.IsGoodAt`), its jump multiplicities are related to J by R, and P kills every
 geometric Frobenius s at A, that is every s whose inverse is an arithmetic Frobenius for the
 residue field size `w.q` of w. -/
 def IsSphericalAbove (P : Polynomial (PadicAlgCl ℓ)) : Prop :=
@@ -151,19 +157,20 @@ def IsSphericalAbove (P : Polynomial (PadicAlgCl ℓ)) : Prop :=
     -- (c) `P` kills every geometric Frobenius element
     ∀ s : Gal(Ω/E), IsFrob A w.q s⁻¹ → PolyKillsAt r A s P
 
-end New.GaloisRep
+end PadicHodge.GaloisRep
 
 /-!
 ## Local embeddings and Frobenii, inertia and the cyclotomic character
 
-Take the data `New.GaloisRep.PadicPlaceEmbedding E A ℓ`. The map of the decomposition group of `A`
+Take the data `PadicHodge.GaloisRep.PadicPlaceEmbedding E A ℓ`. The map of the decomposition group of `A`
 into Gal(ℚ̄_ℓ over ℚ_ℓ) respects Frobenius elements
-(`New.GaloisRep.PadicPlaceEmbedding.isFrob_iff`). It respects inertia
-(`New.GaloisRep.PadicPlaceEmbedding.isWeilPair_zero_iff`). It respects the cyclotomic character
-(`New.GaloisRep.PadicPlaceEmbedding.cyclotomicGp_eq_cyclotomicChar`).
+(`PadicHodge.GaloisRep.PadicPlaceEmbedding.isFrob_iff`). It respects inertia
+(`PadicHodge.GaloisRep.PadicPlaceEmbedding.isWeilPair_zero_iff`). It respects the cyclotomic character
+(`PadicHodge.GaloisRep.PadicPlaceEmbedding.cyclotomicGp_eq_cyclotomicChar`).
 -/
 
-namespace New.GaloisRep.PadicPlaceEmbedding
+namespace PadicHodge.GaloisRep.PadicPlaceEmbedding
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 variable {ℓ : ℕ} [ThePrime ℓ]
   {E : Type} [Field E] [Algebra E Ω]
@@ -212,20 +219,20 @@ lemma cyclotomicGp_eq_cyclotomicChar (g : decompGroup Gal(Ω/E) A) :
   have h_e_smul (x : Ω) : h.e (g.val • x) = h.toGp g • h.e x := (h_equivariant g x).symm
   exact (cyclotomicChar_eq_of_equivariant ℓ h_e_smul).symm
 
-end New.GaloisRep.PadicPlaceEmbedding
+end PadicHodge.GaloisRep.PadicPlaceEmbedding
 
 /-!
 ## Passage of local conditions to retracts and open embeddings
 
-`New.GaloisRep.isFiniteTypeAt_of_retract`, `New.GaloisRep.jumpsRelAt_of_retract` and
-`New.GaloisRep.polyKillsAt_of_retract` move local conditions from a Galois representation `r'` to a
+`PadicHodge.GaloisRep.isFiniteTypeAt_of_retract`, `PadicHodge.GaloisRep.jumpsRelAt_of_retract` and
+`PadicHodge.GaloisRep.polyKillsAt_of_retract` move local conditions from a Galois representation `r'` to a
 representation `r` that embeds in it near the identity (for jumps, isomorphically near the
 identity), possibly over another number field. They also cover isomorphic representations.
 -/
 
 section LocalTransfer
 
-open Matrix Topology New.Period
+open Matrix Topology ClassField.Period NumberFields.Period PadicHodge.Period
 
 /-- If `P' * P = 1`, then `P *ᵥ x = 0` only for `x = 0`. -/
 private lemma Matrix.eq_zero_of_mulVec_eq_zero_of_mul_eq_one {R m m' : Type*} [CommRing R]
@@ -235,7 +242,8 @@ private lemma Matrix.eq_zero_of_mulVec_eq_zero_of_mul_eq_one {R m m' : Type*} [C
 
 /-! ### Local data read through conjugation by an automorphism `c` of `Ω` -/
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 variable {ℓ : ℕ} [ThePrime ℓ] {E E' m m' : Type} [Fintype m] [DecidableEq m] [Fintype m']
   [DecidableEq m'] [Field E] [Algebra E Ω] [Field E'] [EmbeddedNumberField E'] {A : ClosurePlace}
@@ -253,7 +261,7 @@ private lemma apply_mem_decompGroup_iff
   rw [mem_decompGroup_iff, mem_decompGroup_iff, c.surjective.forall]
   simp [hφ]
 
-/-- For `φ` conjugation by `c` as in `New.GaloisRep.apply_mem_decompGroup_iff`: if `φ g` lies in
+/-- For `φ` conjugation by `c` as in `PadicHodge.GaloisRep.apply_mem_decompGroup_iff`: if `φ g` lies in
 the inertia group of `A`, then `g` lies in that of `A.comap c`. -/
 private lemma mem_inertiaGroup_comap_of_apply_mem_inertiaGroup
     (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) {g : Gal(Ω/E')}
@@ -332,7 +340,7 @@ private lemma toLin'_decompRep_comp_of_mem
       decompRep r' B g (P.toLin'.restrictScalars ℤ_[ℓ] x) := by
   simp [mulVec_mulVec, h_comm g hg]
 
-/-- With `P` and `S` as in `New.GaloisRep.toLin'_decompRep_comp_of_mem` and `S` a neighbourhood of
+/-- With `P` and `S` as in `PadicHodge.GaloisRep.toLin'_decompRep_comp_of_mem` and `S` a neighbourhood of
 `1`: the same holds at the elements near `1` along the local datum `L.comap c hφ`. -/
 private lemma PadicPlaceEmbedding.eventually_toLin'_decompRep
     (L : PadicPlaceEmbedding E A ℓ) (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x))
@@ -448,7 +456,7 @@ lemma isFiniteTypeAt_of_retract (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x)
     let _ : PadicPlaceEmbedding E' (A.comap ↑c) ℓ := L.comap c hφ
     exact L.isPotentiallyCrystalline_decompRep_of_comap c hφ hS h_comm hP h_potCrys_r'
 
-/-- Let `φ`, `P`, `P'` and `S` be as in `New.GaloisRep.isFiniteTypeAt_of_retract`, without asking
+/-- Let `φ`, `P`, `P'` and `S` be as in `PadicHodge.GaloisRep.isFiniteTypeAt_of_retract`, without asking
 `φ` to be open, let also `P * P' = 1`, and let `i : E → E'` satisfy `c (i x) = x` on `E`. If the
 jumps of `r'` at `A.comap c` are related by `R` to `J` read on the restrictions `σ ∘ i`, then
 the jumps of `r` at `A` are related by `R` to `J`. -/
@@ -471,7 +479,7 @@ lemma jumpsRelAt_of_retract [PadicIso ℓ] (i : E →+* E')
     L.jump_decompRep_comap c hφ hS h_comm hP hP_right γ u
   rwa [RingHom.comp_assoc, h_emb, h_jump] at h_r'
 
-/-- Let `φ`, `P`, `P'` and `S` be as in `New.GaloisRep.isFiniteTypeAt_of_retract`, without asking
+/-- Let `φ`, `P`, `P'` and `S` be as in `PadicHodge.GaloisRep.isFiniteTypeAt_of_retract`, without asking
 `φ` to be open, and let `s ∈ S`. A polynomial `Q` that kills `s` for `r'` at `A.comap c` kills
 `φ s` for `r` at `A`. -/
 lemma polyKillsAt_of_retract (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x))
@@ -493,8 +501,9 @@ lemma polyKillsAt_of_retract (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = 
     have hk' : IsWeilPair (L'.toGp ⟨s, (apply_mem_decompGroup_iff c hφ s).mp hφs⟩) k := hk
     exact L.isKilledBy_decompRep_of_comap c hφ hS h_comm hP hs hk' (h_kills_above hk')
 
-end New.GaloisRep
+end PadicHodge.GaloisRep
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep in
 /-- Let `c` be an automorphism of `Ω` that carries `i : E → E'` to the inclusion of `E`, and let
 `φ : Gal(Ω/E') → Gal(Ω/E)` be conjugation by `c`, an open embedding. Let `P` have a left inverse
 `P'` and intertwine `r ∘ φ` with `r'` on a neighbourhood `S` of `1`. Put `A' = c⁻¹ A`. Then: (a) if
@@ -506,7 +515,7 @@ restrictions `σ ∘ i` of the embeddings `σ` of `E'` in `ℂ`) to `r`; (c) a p
 
 This is the form in which the compatibility of Weil–Deligne representations and Hodge–Tate weights
 with subrepresentations, restriction and conjugation is used; it goes from `r'` to `r` only. -/
-lemma New.GaloisRep.local_clauses_of_retract {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E E' m m' : Type}
+lemma PadicHodge.GaloisRep.local_clauses_of_retract {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E E' m m' : Type}
     [Fintype m] [DecidableEq m] [Fintype m'] [DecidableEq m'] {P : Matrix m' m (PadicAlgCl ℓ)}
     {P' : Matrix m m' (PadicAlgCl ℓ)} [Field E] [Algebra E Ω] [Field E'] [EmbeddedNumberField E']
     {r : GalRep ℓ E m} {r' : Gal(Ω/E') →* GL m' (PadicAlgCl ℓ)} {A : ClosurePlace} (c : Ω ≃+* Ω)

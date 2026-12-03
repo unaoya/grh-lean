@@ -11,36 +11,36 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Norm
 # The module of an idele, Haar measure scaling and the norm map on finite adeles
 
 This file studies the module of an idele of a number field `E`, its relation to Haar measure, and
-its behaviour under norms. Here `New.𝔸 E` has one copy of `ℂ` for each infinite place. The module
-`New.ideleAbs` is therefore the product of the squared norms at the infinite places and of the norms
-at the finite places. The generalised index `New.genIndex a` of a finite idele, defined through the
+its behaviour under norms. Here `NumberFields.𝔸 E` has one copy of `ℂ` for each infinite place. The module
+`NumberFields.ideleAbs` is therefore the product of the squared norms at the infinite places and of the norms
+at the finite places. The generalised index `Analysis.genIndex a` of a finite idele, defined through the
 scaling of Haar measure, is the inverse of its module; it is `[Ô : a Ô]` when `a` is integral. For
-an extension `L / K` of number fields, the algebra norm `New.adeleNorm` on finite adeles preserves
+an extension `L / K` of number fields, the algebra norm `NumberFields.adeleNorm` on finite adeles preserves
 the module.
 
 ## Main definitions and results
 
-* `New.ideleAbs`: the module is multiplicative, and it is a continuous positive character
-  (`New.continuous_ideleAbs`, `New.ideleAbs_pos`).
-* `New.ideleAbs_toAdele`: the product formula for the diagonal embedding `New.toAdele`, for a
+* `NumberFields.ideleAbs`: the module is multiplicative, and it is a continuous positive character
+  (`NumberFields.continuous_ideleAbs`, `NumberFields.ideleAbs_pos`).
+* `NumberFields.ideleAbs_toAdele`: the product formula for the diagonal embedding `NumberFields.toAdele`, for a
   totally complex `E`.
-* `New.finIdeleAbs`: the module `∏ ‖x_w‖` of a finite idele; `New.finIdeleAbs_principalIdele` is the
+* `NumberFields.finIdeleAbs`: the module `∏ ‖x_w‖` of a finite idele; `NumberFields.finIdeleAbs_principalIdele` is the
   finite part of the product formula.
-* `New.genIndex_eq_inv_finIdeleAbs`, `New.genIndex_eq_inv_norm`: for a finite idele, or an element
-  of `E_wˣ`, the index `New.genIndex` is the inverse of its module.
-* `New.map_mulVec_haar_finAdele`, `New.volume_map_mulVec_adele`, `New.volume_map_mul_mul_adele`:
+* `NumberFields.genIndex_eq_inv_finIdeleAbs`, `NumberFields.genIndex_eq_inv_norm`: for a finite idele, or an element
+  of `E_wˣ`, the index `Analysis.genIndex` is the inverse of its module.
+* `NumberFields.map_mulVec_haar_finAdele`, `NumberFields.volume_map_mulVec_adele`, `NumberFields.volume_map_mul_mul_adele`:
   pushing Haar measure forward along `x ↦ a x` or `x ↦ a x b` divides it by the module of the
   determinant of that map.
-* `New.finIdeleAbs_adeleNorm`: the norm keeps the module `New.finIdeleAbs` of a finite idele.
+* `NumberFields.finIdeleAbs_adeleNorm`: the norm keeps the module `NumberFields.finIdeleAbs` of a finite idele.
 
 Notions from other files:
-* `New.𝔸f E`, `New.Ô E`: the finite adeles of `E`, and the subring of those that are integral at
+* `NumberFields.𝔸f E`, `NumberFields.Ô E`: the finite adeles of `E`, and the subring of those that are integral at
   every finite place.
-* `New.FinPlace E`, `New.LocField w`: the finite places of `E` and the completion `E_w`; `w.q` is
+* `NumberFields.FinPlace E`, `NumberFields.LocField w`: the finite places of `E` and the completion `E_w`; `w.q` is
   the order of the residue field at `w`, and `w.below K` is the place of a subfield `K` below `w`.
-* `New.locIdele w x`: the finite idele with component `x` at `w` and `1` elsewhere.
-* `New.idelesUnitOff S`: the finite ideles that are units at all places outside `S`.
-* `New.genIndex a`: the inverse of the factor by which multiplication by a unit `a` scales Haar
+* `NumberFields.locIdele w x`: the finite idele with component `x` at `w` and `1` elsewhere.
+* `NumberFields.idelesUnitOff S`: the finite ideles that are units at all places outside `S`.
+* `Analysis.genIndex a`: the inverse of the factor by which multiplication by a unit `a` scales Haar
   measure, and `0` for a non-unit.
 
 ## Relation to the literature
@@ -54,9 +54,11 @@ and to supports.
 /-!
 ## The module of an idele and the product formula
 
-* `New.ideleAbs_star`, `New.ideleAbs_eq_one_of_mem_unitary`: for a CM field, the module is invariant
+* `NumberFields.ideleAbs_star`, `NumberFields.ideleAbs_eq_one_of_mem_unitary`: for a CM field, the module is invariant
   under conjugation, and unitary ideles have module `1`.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -64,7 +66,7 @@ section AdelicAbs
 
 open NumberField FinitePlace MonoidHom Valued
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] {x : (𝔸 E)ˣ}
 
@@ -153,15 +155,15 @@ lemma ideleAbs_eq_one_of_mem_unitary (hx : (x : 𝔸 E) ∈ unitary (𝔸 E)) : 
   have h_sq : ideleAbs x ^ 2 = 1 := by simpa [sq] using congrArg ideleAbs h_norm
   exact (pow_eq_one_iff_of_nonneg ideleAbs_pos.le two_ne_zero).1 h_sq
 
-end New
+end NumberFields
 
 end AdelicAbs
 
 /-!
 ## Scaling of Haar measure by the module
 
-The index `New.genIndex` is first compared with the module. Both are multiplicative, so at a single
-place `w` it is enough, by `New.eq_norm_inv_of_uniformizer`, to treat uniformisers, whose index is
+The index `Analysis.genIndex` is first compared with the module. Both are multiplicative, so at a single
+place `w` it is enough, by `NumberFields.eq_norm_inv_of_uniformizer`, to treat uniformisers, whose index is
 the order `w.q` of the residue field.
 
 Conventions: `v` is the multiplicative valuation, `exp (-1)` on uniformisers.
@@ -172,7 +174,7 @@ section AdelicModulus
 open NumberField Fintype MeasureTheory RingHom Matrix Prod Measure WithZero Valued LinearMap Units
   Valuation IsUniformizer IsRankOneDiscrete Subgroup FinitePlace Algebra
 
-namespace New
+namespace NumberFields
 
 variable {E n : Type*} [Field E] [NumberField E] [Fintype n] [DecidableEq n] {w : FinPlace E}
 
@@ -203,7 +205,7 @@ lemma eq_norm_inv_of_uniformizer (χ : (LocField w)ˣ →* ℝ)
 
 /-- For finite adeles `a`, `b` there is an idempotent `e` of `Ô`, the ring of integral finite
 adeles, such that both lie in the `Ô`-module generated by the patch `a - e * (a - b)`
-(`New.IsValuationPair`). -/
+(`MatrixAlgebra.IsValuationPair`). -/
 lemma isValuationPair_Ô : IsValuationPair (Ô E) := by
   -- The idempotent `idem S` is `1` at the places in `S` and `0` elsewhere.
   -- Patch along the places where `v (a w) ≤ v (b w)`: the patch is `b w` there and `a w` elsewhere,
@@ -222,7 +224,7 @@ instance [IsCMField E] : IsStarStable (Ô E) := ⟨star_mem_Ô⟩
 
 /-! ### The module of a finite idele -/
 
-/-- The module `|x|` of a finite idele `x`: the module `New.ideleAbs` of the idele with finite part
+/-- The module `|x|` of a finite idele `x`: the module `NumberFields.ideleAbs` of the idele with finite part
 `x` and component `1` at the infinite places. -/
 noncomputable def finIdeleAbs : (𝔸f E)ˣ →* ℝ := ideleAbs.comp finIdeleIncl
 
@@ -308,7 +310,7 @@ lemma genIndex_eq_inv_norm (a : (LocField w)ˣ) : genIndex a.val = ‖a.val‖�
 /-! ### Linear maps and Haar measure -/
 
 /-- For a finite index type `n` and `a` in `GL_n` of the finite adeles, `x ↦ a x` pushes a Haar
-measure `μ` on vectors forward to `μ` divided by the module `New.finIdeleAbs` of the finite idele
+measure `μ` on vectors forward to `μ` divided by the module `NumberFields.finIdeleAbs` of the finite idele
 `det a`. -/
 lemma map_mulVec_haar_finAdele (μ : Measure (n → 𝔸f E)) [IsAddHaarMeasure μ] (a : GL n (𝔸f E)) :
     μ.map (fun x : n → 𝔸f E ↦ a.val *ᵥ x) = ENNReal.ofReal (finIdeleAbs a.det)⁻¹ • μ := by
@@ -323,7 +325,7 @@ lemma map_mulVec_haar_finAdele (μ : Measure (n → 𝔸f E)) [IsAddHaarMeasure 
 
 /-- For `a` in `GL_n` of the adeles `𝔸 E`, with `n` a finite index type, the map `x ↦ a x` pushes
 the Haar measure `volume` on adelic `n`-vectors forward to itself divided by the module
-`New.ideleAbs` (the adelic absolute value) of `det a`. -/
+`NumberFields.ideleAbs` (the adelic absolute value) of `det a`. -/
 lemma volume_map_mulVec_adele (a : GL n (𝔸 E)) :
     volume.map (fun x : n → 𝔸 E ↦ a.val *ᵥ x) = ENNReal.ofReal (ideleAbs a.det)⁻¹ • volume := by
   -- Split vectors into their infinite and finite parts; `a` scales each factor of the measure.
@@ -386,14 +388,14 @@ lemma volume_map_mul_mul_adele (a : GL n (𝔸 E)) (b : GL Unit (𝔸 E)) :
   exact map_addHaar_eq_smul_of_semiconj _ vecEquiv h_semiconj (by fun_prop)
     (volume_map_mulVec_adele c)
 
-end New
+end NumberFields
 
 end AdelicModulus
 
 /-!
 ## The generalised index of a field element
 
-* `New.genIndex_natCast`: for a natural number `k` and a CM field `E` it is `(k ^ r) ^ 2`, with
+* `NumberFields.genIndex_natCast`: for a natural number `k` and a CM field `E` it is `(k ^ r) ^ 2`, with
   `r` the number of infinite places of `E`.
 -/
 
@@ -401,19 +403,19 @@ section IndexOfRationals
 
 variable {E : Type*} [Field E] [NumberField E]
 
-/-- For a number field `E`, the generalised index `New.genIndex` of `x : E`, as a finite adele, is
+/-- For a number field `E`, the generalised index `Analysis.genIndex` of `x : E`, as a finite adele, is
 the absolute value of the norm of `x` to `ℚ`. -/
 @[simp]
-lemma New.genIndex_algebraMap (x : E) : genIndex (x : 𝔸f E) = |↑(Algebra.norm ℚ x)| := by
+lemma NumberFields.genIndex_algebraMap (x : E) : genIndex (x : 𝔸f E) = |↑(Algebra.norm ℚ x)| := by
   obtain rfl | hx := eq_or_ne x 0
   · simp [genIndex.map_nonunit]
   · -- `genIndex` is the inverse of `finIdeleAbs` on ideles, which the product formula computes
     simpa using genIndex_eq_inv_finIdeleAbs (principalIdele (Units.mk0 x hx))
 
-/-- For a natural number `k` the generalised index `New.genIndex` of `k` as a finite adele is
+/-- For a natural number `k` the generalised index `Analysis.genIndex` of `k` as a finite adele is
 `(k ^ r) ^ 2`, with `r = Core.numInfPlaces E` the number of infinite places of the CM field `E`. The
 reason is that the norm of `k` is `k ^ [E : ℚ]` and `[E : ℚ] = 2r`. -/
-lemma New.genIndex_natCast [NumberField.IsCMField E]
+lemma NumberFields.genIndex_natCast [NumberField.IsCMField E]
     (k : ℕ) : genIndex (k : 𝔸f E) = (k ^ Core.numInfPlaces E) ^ 2 := by
   simpa [Algebra.norm_natCast, finrank_eq_two_mul_card_infinitePlace, pow_mul'] using
     genIndex_algebraMap (k : E)
@@ -424,7 +426,7 @@ end IndexOfRationals
 ## The norm map on finite adeles
 
 For an extension `L / K` of number fields the finite adeles of `L` are a finite free module over
-those of `K` (`New.adeleBasis`), so they have an algebra norm `New.adeleNorm`. It is continuous and
+those of `K` (`NumberFields.adeleBasis`), so they have an algebra norm `NumberFields.adeleNorm`. It is continuous and
 extends the field norm, so identities can be checked on the dense field.
 -/
 
@@ -432,7 +434,7 @@ section AdeleNorm
 
 open Module Algebra NumberField Units
 
-namespace New
+namespace NumberFields
 
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
@@ -531,25 +533,26 @@ lemma adeleNorm_star (z : 𝔸f L) : adeleNorm K L (star z) = star (adeleNorm K 
 lemma units_map_adeleNorm_star (w : (𝔸f L)ˣ) :
     map (adeleNorm K L) (star w) = star (w.map (adeleNorm K L)) := Units.ext (adeleNorm_star w.val)
 
-end New
+end NumberFields
 
 end AdeleNorm
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
 variable {E : Type*} [Field E] [NumberField E]
 
 /-- The norm of the idele that is `x` at the place `w` and `1` elsewhere
-(`New.locFullIdele`) is the absolute value of `x` in the completion at `w`. -/
+(`NumberFields.locFullIdele`) is the absolute value of `x` in the completion at `w`. -/
 lemma ideleAbs_locFullIdele (w : FinPlace E) (x : (LocField w)ˣ) :
     ideleAbs (locFullIdele w x) = ‖x.val‖ := finIdeleAbs_locIdele x
 
-end New
+end NumberFields
 
 
-namespace New.Cohomology
+namespace NumberFields.Cohomology
+open ClassField.Cohomology
 
 open NumberField InfinitePlace Complex ComplexOrder Finset IsCMField IsTotallyReal Units Algebra
   FinPlace Function
@@ -569,9 +572,9 @@ lemma finAdeleIncl_adeleNorm_eq_mul_star (y : 𝔸f L) :
     (f := fun y ↦ finAdeleIncl (maximalRealSubfield L) L (adeleNorm (maximalRealSubfield L) L y))
     (g := fun y ↦ y * star y) h_on_L (x := y)
 
-end New.Cohomology
+end NumberFields.Cohomology
 
-namespace New
+namespace NumberFields
 
 open Ideal NumberField Units NeZero Algebra
 
@@ -590,13 +593,13 @@ lemma adeleNorm_mem_closure {y : 𝔸f L} {v : IsDedekindDomain.HeightOneSpectru
   exact map_mem_closure h_cont (denseRange_algebraMap_finAdele y)
     (Set.mapsTo_range_iff.mpr fun x ↦ ⟨x, (h_on_L x).symm⟩)
 
-end New
+end NumberFields
 
 /-!
 ## Preservation of the module by the norm, and local norms
 
-* `New.norm_localNorm`, `New.v_localNorm`: for an idele with one component `y` at `w`
-  (`New.locIdele`), the norm at the place below has absolute value `‖y‖` and valuation `v y ^ f`,
+* `NumberFields.norm_localNorm`, `NumberFields.v_localNorm`: for an idele with one component `y` at `w`
+  (`NumberFields.locIdele`), the norm at the place below has absolute value `‖y‖` and valuation `v y ^ f`,
   where `f` is the residue degree.
 
 The local statements follow from the global one, which rests on the product formula and the
@@ -607,12 +610,12 @@ section NormAbsValue
 
 open NumberField WithZeroMulInt FinitePlace Algebra Valued HeightOneSpectrum
 
-namespace New
+namespace NumberFields
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   {w : FinPlace L}
 
-/-- The norm from `L` to `K` keeps the module `New.finIdeleAbs`, the product of the normalised
+/-- The norm from `L` to `K` keeps the module `NumberFields.finIdeleAbs`, the product of the normalised
 absolute values of the components, of a finite idele. -/
 lemma finIdeleAbs_adeleNorm (y : (𝔸f L)ˣ) :
     finIdeleAbs (Units.map (adeleNorm K L) y) = finIdeleAbs y := by
@@ -651,6 +654,6 @@ lemma v_localNorm {f : ℕ} (hf : (w.below K).q ^ f = w.q) (y : (LocField w)ˣ) 
   refine (toNNReal_strictMono (one_lt_absNorm_nnreal (w.below K))).injective (NNReal.eq ?_)
   simpa [norm_def, toNNReal_neg_apply, ← hf, ← zpow_natCast, zpow_comm] using norm_localNorm y
 
-end New
+end NumberFields
 
 end NormAbsValue

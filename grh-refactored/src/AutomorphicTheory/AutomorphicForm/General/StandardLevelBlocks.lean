@@ -4,9 +4,15 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceL
 
 /-! # Block sums in the standard level and their reduction -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace AutomorphicForm.Rows
+end AutomorphicForm.Rows
+
 @[expose] public section
 
-namespace New.Rows
+namespace AutomorphicForm.Rows
+open MatrixAlgebra.Rows
 
 open Matrix NumberField
 
@@ -26,4 +32,4 @@ lemma map_stdLevel_block [DecidableEq m] [DecidableEq N] {R : Type*} [CommRing R
       reindexGL ε (blockGL (stdLevel.map N f k, stdLevel.map m f l)) := by
   simp [Units.ext_iff, ← ext_iff, reindex_equiv ε, ← ZeroMemClass.zero_def]
 
-end New.Rows
+end AutomorphicForm.Rows

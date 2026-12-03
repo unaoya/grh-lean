@@ -10,24 +10,26 @@ public import Representations.SchurModule.YoungDiagram.General.DeterminantProduc
 
 This file studies polynomials in the entries of variable matrices `x_τ`, one for each `τ : Φ`, with
 rows indexed by `N` and columns by `L`. It studies how these polynomials transform under the
-two-sided linear substitutions `New.Rows.twoSidedSubst`, `x_τ ↦ c_τᵀ x_τ g_τᵀ`. It treats products
+two-sided linear substitutions `SchurModule.Rows.twoSidedSubst`, `x_τ ↦ c_τᵀ x_τ g_τᵀ`. It treats products
 of determinants of constant matrices stacked over `x_τ`. It also treats the coordinates of a
 polynomial in its first `p` columns, where `p` is a number of columns.
 
 ## Main definitions and results
 
-* `New.Rows.stackedDetProd`, `New.Rows.twoSidedSubst_stackedDetProd`: a product of determinants of
-  constant matrices stacked over `x_τ` (`New.Rows.stackedDet`). The substitution sends the product
+* `SchurModule.Rows.stackedDetProd`, `SchurModule.Rows.twoSidedSubst_stackedDetProd`: a product of determinants of
+  constant matrices stacked over `x_τ` (`SchurModule.Rows.stackedDet`). The substitution sends the product
   for the matrices `M τ k * (g τ)ᵀ` to a scalar multiple of the product for the matrices `M τ k`.
-* `New.Rows.firstColsCoord`, `New.Rows.twoSidedSubst_firstColsCoord`: the coordinates of a
+* `SchurModule.Rows.firstColsCoord`, `SchurModule.Rows.twoSidedSubst_firstColsCoord`: the coordinates of a
   polynomial in its first `p` columns; if the substitution with column matrices
   `fromBlocks 1 0 0 (g τ)` (fixing the first `p` columns) sends `F'` to a multiple of `F`, the
-  coordinates of `F'` and `F` are related by the Schur matrix (`New.schur`).
+  coordinates of `F'` and `F` are related by the Schur matrix (`SchurModule.schur`).
 
 Notions from other files:
-* `New.nablaBasis`, `New.schur`: products of minors indexed by families of standard fillings
-  (`New.WeylIndexFamily`), and the matrix of a substitution of rows in these polynomials.
+* `SchurModule.nablaBasis`, `SchurModule.schur`: products of minors indexed by families of standard fillings
+  (`SchurModule.WeylIndexFamily`), and the matrix of a substitution of rows in these polynomials.
 -/
+
+open Analysis FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
@@ -41,7 +43,7 @@ variable {Φ a L N : Type} [Fintype a] [DecidableEq a] [Fintype N] [DecidableEq 
   [DecidableEq L]
 
 /-- Pair splitting over `ℂ` uses ordinary field division. -/
-def New.complexPairSplit : ValuationPairOps (⊤ : Subring ℂ) :=
+def SchurModule.complexPairSplit : ValuationPairOps (⊤ : Subring ℂ) :=
   ValuationPairOps.ofValuationRing (fun x y : ℂ ↦ x / y) (fun x y h ↦ by
     by_cases hy : y = 0
     · obtain ⟨z, rfl⟩ := h
@@ -49,24 +51,24 @@ def New.complexPairSplit : ValuationPairOps (⊤ : Subring ℂ) :=
     · rw [mul_comm, div_mul_cancel₀ _ hy])
 
 /-- Clear the first block of columns in `Zᴴ`, using the ordered blocks transported by `e`. -/
-def New.detFromColsReduction (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
+def SchurModule.detFromColsReduction (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) : GL L ℂ :=
   complexPairSplit.clearColsOfOrder ((rows.map Sum.inl ++ cols.map Sum.inr).map e.symm)
     cols Zᴴ (Function.Embedding.inr.trans e.symm.toEmbedding)
 
 /-- The first block of the adjoint of the computed reduction matrix. -/
-def New.detFromColsLeftFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
+def SchurModule.detFromColsLeftFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) : Matrix a L ℂ :=
   ((detFromColsReduction e Z rows cols).val.submatrix id e.symm).toCols₁ᴴ
 
 /-- The determinant of the fixed block divided by the determinant of the adjoint reduction. -/
-def New.detFromColsScalarFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
+def SchurModule.detFromColsScalarFactor (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) : ℂ :=
   let V := detFromColsReduction e Z rows cols
   ((V.val.submatrix id e.symm).toCols₂ᴴ * Z).det / star V.val.det
 
 /-- The computed factors express the determinant for every first block. -/
-lemma New.detFromColsFactors_spec (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
+lemma SchurModule.detFromColsFactors_spec (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
     (rows : List a) (cols : List N) (hr : ∀ i, i ∈ rows) (hc : ∀ i, i ∈ cols)
     (hn : cols.Nodup) (X : Matrix L a ℂ) :
     ((fromCols X Z).submatrix id e).det =
@@ -96,7 +98,7 @@ lemma New.detFromColsFactors_spec (e : L ≃ a ⊕ N) (Z : Matrix L N ℂ)
   rw [det_transpose, div_mul_eq_mul_div, eq_div_iff (star_ne_zero.2 V.det_ne_zero)]
   linear_combination h_det
 
-namespace New.Rows
+namespace SchurModule.Rows
 
 /-- Rewrites a polynomial in matrix entries `x_{τ,i,j}` as a polynomial in the first `p` columns,
 with coefficients polynomials in the entries of the columns indexed by `L`. -/
@@ -107,7 +109,7 @@ def inFirstCols {p : ℕ} :
     Sum.elim (fun i : Fin p ↦ X ⟨⟨τ, a⟩, i.val⟩) (fun l : L ↦ C (X (τ, a, l))) b
 
 /-- The product over `τ` and `k` of the determinants of `M τ k` stacked over the variable matrix
-`x_τ` (`New.Rows.stackedDet`), columns ordered by `e`. -/
+`x_τ` (`SchurModule.Rows.stackedDet`), columns ordered by `e`. -/
 def stackedDetProd (e : a ⊕ N ≃ L) [Fintype Φ] {ι : Φ → Type} [∀ τ : Φ, Fintype (ι τ)]
     (M : (τ : Φ) → ι τ → Matrix a L ℂ) : MvPolynomial (Φ × N × L) ℂ :=
   ∏ τ : Φ, ∏ k : ι τ, stackedDet τ (M τ k) e
@@ -140,7 +142,7 @@ lemma twoSidedSubst_stackedDetProd (e : a ⊕ N ≃ L) [Fintype Φ] {ι : Φ →
   simp only [stackedDetProd, map_prod, h_factor, prod_smul, prod_const, card_univ]
 
 /-- The coordinate `l` of `F` in the first `p` columns: regard `F` as a polynomial in these
-columns (`New.Rows.inFirstCols`), pair it with the basis polynomial `l` of weight `κ` (a product of
+columns (`SchurModule.Rows.inFirstCols`), pair it with the basis polynomial `l` of weight `κ` (a product of
 minors, `nablaBasis`) by the form `⟨P, Q⟩ = P(∂) Q (0)` (`fockPairing`) and divide by the hook
 number. This is the integer `⟨f, f⟩` for the product `f` of the leading principal minors with
 exponents `κ`, at the ranks `rankAt (fun _ ↦ N) τ = card N`. The result is a polynomial in the
@@ -194,7 +196,7 @@ lemma twoSidedSubst_firstColsCoord {p : ℕ} [Fintype Φ] (c : Φ → Matrix N N
   rw [h_smul, firstColsCoord, h_adjoint]
   simp only [firstColsCoord, map_sum, map_smul, h_pass, smul_sum, smul_comm (schur ..), R, v]
 
-end New.Rows
+end SchurModule.Rows
 
 end StackedDeterminants
 

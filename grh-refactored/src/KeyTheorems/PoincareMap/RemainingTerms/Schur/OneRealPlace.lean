@@ -5,7 +5,7 @@ public import KeyTheorems.PoincareMap.RemainingTerms.Schur.FrameProjectionVolume
 /-!
 # The weight of Schur's test at one real place
 
-`New.Shape.G₁` is the unitary group of the form `New.Shape.J₁`, which consists of `ϱ` hyperbolic
+`MatrixAlgebra.Shape.G₁` is the unitary group of the form `MatrixAlgebra.Shape.J₁`, which consists of `ϱ` hyperbolic
 planes, a positive part `X₀` indexed by `κ` and one negative vector `z`. The frame is
 `f = (e₁, …, e_ϱ, z)`, `A` is the span of the `e_a`, and `V₋` is the `-1` eigenspace of `J₁`. The
 weight is a power `ν(y) ^ (-(k + i))`, `k = dim X₀`, of the ratio of the volumes of the projections
@@ -17,7 +17,7 @@ Since `ν` for `γ` at `g y` is `ν` for `g⁻¹ γ` at `y`, the point `y` stays
 replaced by `g⁻¹ γ`.
 
 Notions from other files:
-* `New.Shape.frameCols`, `New.Shape.definiteCols`: the matrices with the vectors of the frame,
+* `MatrixAlgebra.Shape.frameCols`, `MatrixAlgebra.Shape.definiteCols`: the matrices with the vectors of the frame,
   respectively the basis of `X₀`, as columns.
 * `PoincareMap.realFrameGram γ`: the matrix of the products of `f` with `γ f`.
 * `PoincareMap.HasNormOneCommonFrameTail j γ`: at each index from `j` on, the flags of `f` and `γ f` share a
@@ -39,9 +39,11 @@ Source: new. The weight of the Schur test at one real place, part of the Poincar
 shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 

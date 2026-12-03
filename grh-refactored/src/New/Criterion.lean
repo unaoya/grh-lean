@@ -28,6 +28,8 @@ Chebyshev's conjecture, arXiv 2411.07436, 2024; Montgomery–Vaughan, Multiplica
 §15.1–15.2, 2007; Landau, Über einen Satz von Tschebyschef, 1905.
 -/
 
+open New ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Complex Filter Nat Real Set MeasureTheory Topology

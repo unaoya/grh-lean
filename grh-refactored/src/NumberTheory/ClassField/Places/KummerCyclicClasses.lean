@@ -8,9 +8,9 @@ public import NumberTheory.NumberFields.ClassField.Places.LocalFields
 # Cup products, Hilbert 90, Kummer cocycles and cyclic symbols in Galois cohomology
 
 This file studies the Galois cohomology of `Ωˣ` for a group Γ acting on a field Ω. The group `Ωˣ` is
-written additively (`New.DiscreteUnits`, with action `New.unitsRep`). In the last two sections Γ is
-the profinite Galois group of Ω/K (`New.IsProGalois`). Take a continuous character χ : Γ → ℚ/ℤ with
-kernel U and a Γ-invariant w in `Ωˣ`. The symbol (χ, w) = `New.cyclicClass ρ χ w` is the class in H²
+written additively (`NumberFields.DiscreteUnits`, with action `NumberFields.unitsRep`). In the last two sections Γ is
+the profinite Galois group of Ω/K (`NumberFields.IsProGalois`). Take a continuous character χ : Γ → ℚ/ℤ with
+kernel U and a Γ-invariant w in `Ωˣ`. The symbol (χ, w) = `ClassField.cyclicClass ρ χ w` is the class in H²
 of (g, h) ↦ carry(χ(g), χ(h))·w. The file first treats cup products of 1-cocycles, annihilators of
 pairings, and a descent lemma for semilinear actions. Finally it shows that the classes vanishing on
 U are the symbols (χ, w), and that (χ, w) = 0 exactly when w is a norm from U, that is, a field norm
@@ -18,36 +18,36 @@ from the field cut out by χ.
 
 ## Main definitions and results
 
-* `New.cupProduct`, `New.cupProduct_flip`: the cup product of 1-cocycles, with values in `H²`, and
-  its anticommutativity; `New.DiscreteModule.evalCup` is the case of the evaluation pairing.
-* `New.Period.mem_span_fixed`: for a semilinear action, a vector fixed by a subgroup U of finite
+* `ClassField.cupProduct`, `ClassField.cupProduct_flip`: the cup product of 1-cocycles, with values in `H²`, and
+  its anticommutativity; `ClassField.DiscreteModule.evalCup` is the case of the evaluation pairing.
+* `ClassField.Period.mem_span_fixed`: for a semilinear action, a vector fixed by a subgroup U of finite
   index is a linear combination of invariant vectors, provided every element outside U moves some
   U-fixed scalar. The invariant vectors are traces over the finitely many cosets, and Dedekind's
   independence of characters shows that their span contains the vector.
-* `New.hilbert90_unitsRep`: Hilbert 90, every continuous 1-cocycle with values in `Ωˣ` is a
+* `ClassField.hilbert90_unitsRep`: Hilbert 90, every continuous 1-cocycle with values in `Ωˣ` is a
   coboundary.
-* `New.exists_kummer_cocycle`: if `Γ` fixes the `n`-th roots of unity (`ζ ^ k` is
-  `New.rootPowHom Ω n k` for a chosen primitive `n`-th root of unity `ζ`), an invariant `x = a ^ n`
+* `ClassField.exists_kummer_cocycle`: if `Γ` fixes the `n`-th roots of unity (`ζ ^ k` is
+  `NumberFields.rootPowHom Ω n k` for a chosen primitive `n`-th root of unity `ζ`), an invariant `x = a ^ n`
   gives a homomorphism `f : Γ → ℤ/n` with `g a / a = ζ ^ f g`.
-* `New.mk_eq_neg_cyclicClass_ofZModCocycle`: the cup product of `g ↦ g a / a` with `ξ : Γ → ℤ/n` is
+* `ClassField.mk_eq_neg_cyclicClass_ofZModCocycle`: the cup product of `g ↦ g a / a` with `ξ : Γ → ℤ/n` is
   minus the cyclic class of `ξ / n` and `a ^ n`.
-* `New.QZChar.cyclicClass_spec`: the classes in `H²(Γ, Ωˣ)` that die on `U` are the symbols `(χ, w)`
-  of `New.cyclicClass` with `w` in `Kˣ` (embedded in `Ωˣ` by `New.DiscreteUnits.ofBase`), and
+* `ClassField.QZChar.cyclicClass_spec`: the classes in `H²(Γ, Ωˣ)` that die on `U` are the symbols `(χ, w)`
+  of `ClassField.cyclicClass` with `w` in `Kˣ` (embedded in `Ωˣ` by `NumberFields.DiscreteUnits.ofBase`), and
   `(χ, w) = 0` exactly when `w` is a norm from `U`. The two hard directions are
-  `New.QZChar.exists_eq_cyclicClass_of_resH2_eq_zero` and
-  `New.QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero`.
+  `ClassField.QZChar.exists_eq_cyclicClass_of_resH2_eq_zero` and
+  `ClassField.QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero`.
 
 Notions from other files:
-* `New.DiscreteModule R Γ`: an `R`-module `V` with the discrete topology and a continuous `R`-linear
-  action `ρ` of Γ; `New.Z1 ρ` and `New.Z2 ρ` are its continuous 1- and 2-cocycles.
-* `New.unitsRep`: the ℤ-linear representation of Γ on Ω^× (written additively) coming from the
+* `ClassField.DiscreteModule R Γ`: an `R`-module `V` with the discrete topology and a continuous `R`-linear
+  action `ρ` of Γ; `ClassField.Z1 ρ` and `ClassField.Z2 ρ` are its continuous 1- and 2-cocycles.
+* `NumberFields.unitsRep`: the ℤ-linear representation of Γ on Ω^× (written additively) coming from the
   action of Γ on the field Ω by ring automorphisms.
-* `New.DiscreteModule.H2`: The continuous cohomology H²(Γ,A) of a discrete Γ-module A: 2-cocycles
+* `ClassField.DiscreteModule.H2`: The continuous cohomology H²(Γ,A) of a discrete Γ-module A: 2-cocycles
   modulo the functions (g,h) ↦ g c(h) − c(gh) + c(g) with c continuous.
-* `New.QZ` is ℚ/ℤ. `New.QZ.carry`: for a, b in ℚ/ℤ, the integer part (0 or 1) of the sum of their
-  representatives in [0,1); `New.cyclicClass ρ χ w` is the class of the cocycle (g,h) ↦ carry(χ(g),
+* `NumberFields.QZ` is ℚ/ℤ. `NumberFields.QZ.carry`: for a, b in ℚ/ℤ, the integer part (0 or 1) of the sum of their
+  representatives in [0,1); `ClassField.cyclicClass ρ χ w` is the class of the cocycle (g,h) ↦ carry(χ(g),
   χ(h))·w.
-* `New.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
+* `NumberFields.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
   open stabilisers.
 
 ## Relation to the literature
@@ -60,6 +60,13 @@ are used. Shapiro's lemma and corestriction (summation of functions on a coset s
 Atiyah–Wall in Cassels–Fröhlich (1967), IV §8.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields
+
+namespace NumberFields.IsProGalois
+end NumberFields.IsProGalois
+namespace ClassField.Period
+end ClassField.Period
+
 @[expose] public section
 
 noncomputable section
@@ -67,11 +74,14 @@ noncomputable section
 /-!
 ## Elementary lemmas on the multiplicative group written additively
 
-`New.DiscreteUnits Ω` is the group `Ωˣ` written additively, and `(x.toMul : Ω)` is the field element
+`NumberFields.DiscreteUnits Ω` is the group `Ωˣ` written additively, and `(x.toMul : Ω)` is the field element
 underlying `x`.
 -/
 
-namespace New.DiscreteUnits
+namespace ClassField
+end ClassField
+namespace NumberFields.DiscreteUnits
+open ClassField
 
 variable {Ω Γ K : Type*} [Field Ω] (x : DiscreteUnits Ω)
   (a : Ω) [Group Γ] [Field K] [Algebra K Ω] [MulSemiringAction Γ Ω] [SMulCommClass Γ K Ω]
@@ -80,7 +90,7 @@ variable {Ω Γ K : Type*} [Field Ω] (x : DiscreteUnits Ω)
 lemma ext {x y : DiscreteUnits Ω} (h : x.toMul.val = y.toMul.val) : x = y := Units.ext h
 
 /-- A non-zero element a of the field Ω, viewed as an element of the additively written
-multiplicative group `New.DiscreteUnits` Ω. -/
+multiplicative group `NumberFields.DiscreteUnits` Ω. -/
 def ofNeZero (ha : a ≠ 0) : DiscreteUnits Ω := Units.mk0 a ha
 
 @[simp]
@@ -102,18 +112,20 @@ lemma exists_nsmul (x : DiscreteUnits Ω) [IsAlgClosed Ω] {n : ℕ} (hn : n ≠
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq (x.toMul : Ω) hn.pos
   exact ⟨Additive.ofMul (Units.ofPow x.toMul z hn hz), ext hz⟩
 
-end New.DiscreteUnits
+end NumberFields.DiscreteUnits
+namespace ClassField
+end ClassField
 
 /-!
 ## Cup products, Hom modules and orders of annihilators
 
 Orders are `Nat.card`, which is `0` for infinite groups.
 
-* `New.DiscreteModule.cartierDual`: additive maps `M → Ωˣ` for finite `M`, with
+* `ClassField.DiscreteModule.cartierDual`: additive maps `M → Ωˣ` for finite `M`, with
   `g • f = g ∘ f ∘ g⁻¹`.
 -/
 
-namespace New
+namespace ClassField
 
 open Function AddSubgroup QuotientAddGroup AddMonoidHom DFunLike Nat DiscreteModule
 
@@ -136,7 +148,7 @@ instance [Finite A] : Finite (A →+ DiscreteUnits Ω) :=
   .of_equiv (Multiplicative A →* Ωˣ) toMultiplicativeLeft.symm
 
 /-- For Ω algebraically closed, `Ωˣ` written additively is divisible by every non-zero integer,
-since every unit has `n`-th roots (`New.DiscreteUnits.exists_nsmul`). -/
+since every unit has `n`-th roots (`NumberFields.DiscreteUnits.exists_nsmul`). -/
 instance : DivisibleBy (DiscreteUnits Ω) ℤ :=
   @AddGroup.divisibleByIntOfDivisibleByNat _ _
     (divisibleByOfSMulRightSurj _ _ (swap (·.exists_nsmul)))
@@ -152,7 +164,7 @@ def pairingAnnihilator (L : AddSubgroup A) : AddSubgroup B :=
   (b.comp (AddSubgroup.subtype L)).flip.ker.copy {y : B | ∀ x ∈ L,
     b x y = 0} (by aesop (add simp ext_iff))
 
-/-- Let `β : A × B → C` be biadditive and let `e` identify ℚ/ℤ (`New.QZ`) with `C`. The index in
+/-- Let `β : A × B → C` be biadditive and let `e` identify ℚ/ℤ (`NumberFields.QZ`) with `C`. The index in
 `B` of the right kernel `{y | ∀ x, β x y = 0}` divides the index in `A` of the left kernel
 `{x | ∀ y, β x y = 0}`. -/
 lemma index_ker_flip_dvd (e : QZ ≃+ C) (β : A →+ B →+ C) : β.flip.ker.index ∣ β.ker.index := by
@@ -167,7 +179,7 @@ lemma index_ker_flip_dvd (e : QZ ≃+ C) (β : A →+ B →+ C) : β.flip.ker.in
     _ ∣ Nat.card (A ⧸ β.ker →+ QZ) := card_dvd_of_injective (kerLift f) (kerLift_injective f)
     _ = β.ker.index := card_hom_QZ (A ⧸ β.ker)
 
-/-- Let `b : A × B → C` be biadditive and let `e` identify ℚ/ℤ (`New.QZ`) with `C`. For a subgroup
+/-- Let `b : A × B → C` be biadditive and let `e` identify ℚ/ℤ (`NumberFields.QZ`) with `C`. For a subgroup
 `L` of `A` with annihilator `L^⊥ = pairingAnnihilator b L` in `B`,
 `#L^⊥ · #L = #B · #(L ∩ left kernel of b)`, where `#` is `Nat.card` (`0` for infinite groups). -/
 lemma card_pairingAnnihilator_mul_card (b : A →+ B →+ C) (e : QZ ≃+ C) (L : AddSubgroup A) :
@@ -191,7 +203,7 @@ instance : TopologicalSpace (A →+ B) := ⊥
 instance : DiscreteTopology (A →+ B) := ⟨rfl⟩
 
 /-- For a finite discrete Γ-module `M`, the discrete Γ-module `Hom(M, Ω^×)` of additive maps to
-`New.unitsModule`, on which `g` acts by `(g f)(m) = g f(g⁻¹ m)`. -/
+`ClassField.unitsModule`, on which `g` acts by `(g f)(m) = g f(g⁻¹ m)`. -/
 abbrev DiscreteModule.cartierDual [Finite M] : DiscreteModule ℤ Γ :=
   let W : DiscreteModule ℤ Γ := unitsModule Γ
   of (V := M →+ W)
@@ -228,16 +240,16 @@ def cupProduct : Z1 M.ρ →+ Z1 N.ρ →+ W.H2 :=
       (by simp [ext_iff, funext_iff])).compr₂ (QuotientAddGroup.mk' _)
 
 /-- For a finite discrete Γ-module `M`, the cup product `Z¹(Hom(M, Ω^×)) × Z¹(M) → H²(Ω^×)` of the
-evaluation pairing `(f, m) ↦ f m` (`Hom(M, Ω^×)` is `New.DiscreteModule.cartierDual`). -/
+evaluation pairing `(f, m) ↦ f m` (`Hom(M, Ω^×)` is `ClassField.DiscreteModule.cartierDual`). -/
 abbrev DiscreteModule.evalCup [Finite M] :
     ↥(Z1 M.cartierDual.ρ) →+ ↥(Z1 M.ρ) →+ (unitsModule Γ).H2 :=
   cupProduct (unitsModule Γ) M.cartierDual M (AddMonoidHom.id M.cartierDual.V) (by simp)
 
 /-- Anticommutativity of the cup product. Let `Γ` be a group with a topology and let `W`, `M`, `N`
-be discrete Γ-modules (`New.DiscreteModule`: a discrete module `V` with a continuous linear action
+be discrete Γ-modules (`ClassField.DiscreteModule`: a discrete module `V` with a continuous linear action
 `ρ` of `Γ`). Let `b : M × N → W` be biadditive and equivariant, `b (g m) (g n) = g (b m n)`. Let
-`x` and `y` be continuous 1-cocycles (`New.Z1`) with values in `M` and `N`. The cup product
-`New.cupProduct W M N b h_equivariant x y` is the class in `H²(Γ, W)` of the 2-cocycle
+`x` and `y` be continuous 1-cocycles (`ClassField.Z1`) with values in `M` and `N`. The cup product
+`ClassField.cupProduct W M N b h_equivariant x y` is the class in `H²(Γ, W)` of the 2-cocycle
 `(g, h) ↦ b (x g) (g (y h))`. The flipped pairing `b.flip : (n, m) ↦ b m n` is equivariant too,
 and the cup product of `y` and `x` for `b.flip` is minus the cup product of `x` and `y` for `b`. -/
 lemma cupProduct_flip {R R' S Γ : Type} [CommRing R] [CommRing R'] [CommRing S] [Group Γ]
@@ -264,7 +276,7 @@ lemma cupProduct_flip {R R' S Γ : Type} [CommRing R] [CommRing R'] [CommRing S]
   rw [AddMonoidHom.flip_apply, h_expand, map_neg]
   abel
 
-end New
+end ClassField
 
 /-! ## Galois descent from a subgroup of finite index -/
 
@@ -272,10 +284,11 @@ section GaloisDescentSpan
 
 open Submodule Subgroup FixedPoints QuotientGroup Quotient MulDistribMulAction MulAction Pi
 
+open NumberFields.Period in
 /-- Galois descent. Let `G` act on the field `A`, let `τ` be semilinear along `j : Γ →* G`, and let
 `U` have finite index in `G` and be the fixer of its own fixed scalars. A vector `y` fixed by every
 `g` with `j g ∈ U` lies in the `A`-span of the vectors fixed by all of `Γ`. -/
-lemma New.Period.mem_span_fixed {G Γ A V R : Type*} [Group G] [Group Γ] [Field A]
+lemma ClassField.Period.mem_span_fixed {G Γ A V R : Type*} [Group G] [Group Γ] [Field A]
     [AddCommGroup V] [Module A V] [MulSemiringAction G A] [Semiring R] [Module R V] (j : Γ →* G)
     {U : Subgroup G} [Finite (G ⧸ U)] (τ : Representation R Γ V)
     (h_semilin : ∀ (g : Γ) (a : A) (x : V), τ g (a • x) = (j g • a) • τ g x) {y : V}
@@ -330,12 +343,12 @@ end GaloisDescentSpan
 /-!
 ## Hilbert 90, Kummer cocycles and their cup products
 
-`Ωˣ` is written additively (`New.DiscreteUnits`), so `n • a` is `a ^ n` and `g a - a` is `g a / a`;
-`New.unitsModule Γ` is `Ωˣ` as a discrete `Γ`-module, with the action `New.unitsRep`. `New.Z1` of a
+`Ωˣ` is written additively (`NumberFields.DiscreteUnits`), so `n • a` is `a ^ n` and `g a - a` is `g a / a`;
+`ClassField.unitsModule Γ` is `Ωˣ` as a discrete `Γ`-module, with the action `NumberFields.unitsRep`. `ClassField.Z1` of a
 trivial module consists of the continuous homomorphisms.
 -/
 
-namespace New
+namespace ClassField
 
 open DFunLike Set Submodule DistribSMul Function QZ DiscreteUnits QZChar IntermediateField Period
   DiscreteModule NeZero
@@ -355,7 +368,7 @@ instance isGalois_fixedFieldOf (U : Subgroup Γ) [U.Normal] : IsGalois K (fixedF
 /-- The cup product of a Kummer cocycle with a character mod `n`. Let `w` in `Ωˣ` be `Γ`-invariant
 with `a ^ n = w`, and let `ξ : Γ → ℤ/n` be a continuous homomorphism. If the 2-cocycle `z` is
 `(g, h) ↦ (g a / a) ^ ξ(h)`, then its class is minus the symbol `(ξ / n, w)`. Here
-`New.QZChar.ofZModCocycle n ξ` is the character `ξ / n : Γ → ℚ/ℤ`, and `New.cyclicClass ρ χ w` is
+`ClassField.QZChar.ofZModCocycle n ξ` is the character `ξ / n : Γ → ℚ/ℤ`, and `ClassField.cyclicClass ρ χ w` is
 the class of `(g, h) ↦ carry(χ(g), χ(h)) • w`. -/
 lemma mk_eq_neg_cyclicClass_ofZModCocycle {n : ℕ} [NeZero n]
     {w : ↥(unitsRep (Γ := Γ) (Ω := Ω)).invariants} {a : DiscreteUnits Ω} (ha : n • a = ↑w)
@@ -382,7 +395,7 @@ lemma mk_eq_neg_cyclicClass_ofZModCocycle {n : ℕ} [NeZero n]
 
 include K
 
-/-- Hilbert's Theorem 90. Let `Γ` act on `Ω` as the Galois group of `Ω / K` (`New.IsProGalois`).
+/-- Hilbert's Theorem 90. Let `Γ` act on `Ω` as the Galois group of `Ω / K` (`NumberFields.IsProGalois`).
 Every continuous 1-cocycle `f` of `Γ` with values in `Ωˣ` is a coboundary: `f g = g m / m` for some
 `m`, written additively as `unitsRep g m - m`. -/
 lemma hilbert90_unitsRep : ∃ m : DiscreteUnits Ω, ∀ g : Γ, f.val g = unitsRep g m - m := by
@@ -419,7 +432,7 @@ lemma hilbert90_unitsRep : ∃ m : DiscreteUnits Ω, ∀ g : Γ, f.val g = units
 group of `Ω / K`, fix the `n`-th roots of unity (`h_cyc`: the cyclotomic character mod `n` is
 trivial). For `x` in `Ωˣ` fixed by `Γ` there are an `n`-th root `a` of `x` and a continuous
 homomorphism `f : Γ → ℤ/n` such that `g b / b = ζ ^ f(g)` for every `n`-th root `b` of `x`. Here
-`ζ ^ k` is `New.rootPowHom Ω n k`, for a chosen primitive `n`-th root of unity `ζ`. -/
+`ζ ^ k` is `NumberFields.rootPowHom Ω n k`, for a chosen primitive `n`-th root of unity `ζ`. -/
 lemma exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n : ℕ} [NeZero n]
     (h_cyc : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) (x : (unitsModule Γ).H0) :
     ∃ᵉ (a : (unitsModule Γ).V) (f : ↥(Z1 (Representation.trivial ℤ Γ (ZMod n)))),
@@ -458,18 +471,18 @@ lemma exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n : ℕ} [NeZero n]
       _ = unitsRep g a - a := hc g
       _ = unitsRep g b - b := h_cob_eq
 
-end New
+end ClassField
 
 /-!
 ## Symbols of cyclic extensions and norms
 
 Let `χ : Γ → ℚ/ℤ` be a continuous character with kernel `U`. The proofs use Hilbert's Theorem 90
-(`New.hilbert90_unitsRep`) for `U` and Shapiro's lemma.
+(`ClassField.hilbert90_unitsRep`) for `U` and Shapiro's lemma.
 -/
 
 section CyclicNorm
 
-namespace New
+namespace ClassField
 
 open QZChar DiscreteUnits DiscreteModule Algebra IsGalois Function Quotient QuotientGroup
   MulSemiringAction
@@ -478,10 +491,11 @@ variable {Γ K Ω L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [Field Ω
   [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] [Field L] [Algebra K L] [Algebra L Ω]
   [IsScalarTower K L Ω]
 
+open NumberFields.IsProGalois in
 include K in
 /-- Let `U` be the closed subgroup of `Γ` of the elements that fix `L`, embedded in `Ω` by
-`algebraMap L Ω`. Then `U` acts on `Ω` as the Galois group of `Ω / L` (`New.IsProGalois`). -/
-lemma IsProGalois.of_fixingSubgroup_eq {U : Subgroup Γ}
+`algebraMap L Ω`. Then `U` acts on `Ω` as the Galois group of `Ω / L` (`NumberFields.IsProGalois`). -/
+lemma _root_.NumberFields.IsProGalois.of_fixingSubgroup_eq {U : Subgroup Γ}
     (hU : fixingSubgroup Γ (Set.range (algebraMap L Ω)) = U) [IsClosed (U : Set Γ)] :
     IsProGalois U L Ω := by
   -- The topological conditions come from the closed subgroup `U` as the Galois group of its
@@ -531,8 +545,8 @@ private lemma hilbert90_funModule (U : OpenSubgroup Γ)
 Galois group of the extension `Ω/K` (`IsProGalois`), and `H²(Γ, Ωˣ)` the continuous cohomology of
 `Ωˣ`, written additively. Let `χ : Γ → ℚ/ℤ` be a continuous character with kernel `U`, an open
 subgroup of `Γ`. If a class `x` in `H²(Γ, Ωˣ)` restricts to zero on `U`, then `x` is the symbol
-`(χ, w)` (`New.cyclicClass`) of some `w` in `Kˣ`, where `w` is embedded in `Ωˣ` by
-`New.DiscreteUnits.ofBase`. -/
+`(χ, w)` (`ClassField.cyclicClass`) of some `w` in `Kˣ`, where `w` is embedded in `Ωˣ` by
+`NumberFields.DiscreteUnits.ofBase`. -/
 lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (unitsModule Γ).H2)
     (hx : (unitsModule Γ).resH2 (OpenSubgroup.mk (ker χ) (isOpen_ker χ)) x = 0) :
     ∃ w : Kˣ, x = cyclicClass unitsRep χ (DiscreteUnits.ofBase Γ Ω (Additive.ofMul w)) := by
@@ -610,8 +624,8 @@ include K in
 /-- A symbol that vanishes is a norm. Let `Γ` be the profinite Galois group of the extension `Ω/K`
 (`IsProGalois`), acting on `Ωˣ` (written additively), and let `χ : Γ → ℚ/ℤ` be a continuous
 character with kernel `U`, an open subgroup of `Γ`. Let `w` be a `Γ`-invariant element of `Ωˣ`. If
-the symbol `(χ, w)` (`New.cyclicClass`) is zero in `H²(Γ, Ωˣ)`, then `w` is the norm
-`New.DiscreteModule.corestrictH0 U y` of some `U`-invariant element `y` of `Ωˣ`, that is, the sum of
+the symbol `(χ, w)` (`ClassField.cyclicClass`) is zero in `H²(Γ, Ωˣ)`, then `w` is the norm
+`ClassField.DiscreteModule.corestrictH0 U y` of some `U`-invariant element `y` of `Ωˣ`, that is, the sum of
 `g y` over the cosets `gU`. -/
 lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
     (w : (unitsModule Γ).H0) (hw : cyclicClass (unitsModule Γ).ρ χ w = 0) :
@@ -676,7 +690,7 @@ lemma QZChar.exists_corestrictH0_eq_of_cyclicClass_eq_zero (χ : ↥(QZChar Γ))
 /-- Let `χ : Γ → ℚ/ℤ` be a continuous character and `U` its kernel, an open subgroup of `Γ`. A class
 in `H²(Γ, Ωˣ)` dies on `U` exactly when it is a symbol `(χ, w)` with `w` in `Kˣ`; and for a
 `Γ`-invariant `w` in `Ωˣ` the symbol `(χ, w)` is zero exactly when `w` is a norm
-`New.DiscreteModule.corestrictH0 U y` of a `U`-invariant `y`. -/
+`ClassField.DiscreteModule.corestrictH0 U y` of a `U`-invariant `y`. -/
 lemma QZChar.cyclicClass_spec (χ : ↥(QZChar Γ)) :
     let U := OpenSubgroup.mk (ker χ) (isOpen_ker χ)
     -- (a) the classes that die on `U` are the symbols of `χ` with elements of `Kˣ`
@@ -706,7 +720,7 @@ variable [IsAlgClosed Ω] [Module.Finite K L] [Algebra.IsSeparable K L]
 
 /-- Let the open subgroup `U` of `Γ` act on `Ω` as the Galois group of `Ω / L`, with `L / K` finite
 separable and `Ω` algebraically closed. Then the norm from `U` to `Γ`
-(`New.DiscreteModule.corestrictH0`) of a unit `y` of `L` is its field norm to `K`. -/
+(`ClassField.DiscreteModule.corestrictH0`) of a unit `y` of `L` is its field norm to `K`. -/
 lemma corestrictH0_ofBase_eq_norm (U : OpenSubgroup Γ) [IsProGalois U.toSubgroup L Ω] (y : Lˣ) :
     (unitsModule Γ).corestrictH0 U (DiscreteUnits.ofBase U.toSubgroup Ω (Additive.ofMul y)) =
       DiscreteUnits.ofBase Γ Ω (Additive.ofMul (y.map (Algebra.norm K))) := by
@@ -732,7 +746,7 @@ lemma corestrictH0_ofBase_eq_norm (U : OpenSubgroup Γ) [IsProGalois U.toSubgrou
   exact Finset.prod_bijective res res_bij (by simp) fun x _ ↦ rfl
 
 /-- If the kernel of the character `χ : Γ → ℚ/ℤ` is the Galois group of `Ω / L` (`J`), with `L / K`
-finite separable and `Ω` algebraically closed, then the symbol `(χ, x)` (`New.cyclicClass`) of `x`
+finite separable and `Ω` algebraically closed, then the symbol `(χ, x)` (`ClassField.cyclicClass`) of `x`
 in `Kˣ` vanishes exactly when `x` is the norm of a unit of `L`. -/
 lemma cyclicClass_eq_zero_iff_norm {χ : QZChar Γ} [J : IsProGalois (ker χ) L Ω] (x : Kˣ) :
     cyclicClass unitsRep χ (DiscreteUnits.ofBase Γ Ω (Additive.ofMul x)) = 0 ↔
@@ -744,7 +758,7 @@ lemma cyclicClass_eq_zero_iff_norm {χ : QZChar Γ} [J : IsProGalois (ker χ) L 
   refine (ofBase_bijective (K := L) _).surjective.exists.trans ?_
   simp [corestrictH0_ofBase_eq_norm, DiscreteUnits.ext_iff, Units.ext_iff]
 
-end New
+end ClassField
 
 end CyclicNorm
 

@@ -8,9 +8,11 @@ public import Foundations.LinearAlgebra.Base
 Injectivity of restriction bounds the dimension of a space of functions.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Finset Module Function
 
@@ -27,6 +29,6 @@ lemma finrank_le_card_of_forall_exists_ne_zero {K ι : Type*} [Field K]
   obtain ⟨β, hβ, h_value⟩ := hS F F.property h_ne
   exact h_value (by simpa [res] using congrFun hF ⟨β, hβ⟩)
 
-end New
+end MatrixAlgebra
 
 end

@@ -5,15 +5,15 @@ public import AutomorphicTheory.ThetaFunction.CM.Sigma.Basic
 /-!
 # Kronecker's first limit formula
 
-`New.kronecker_limit` computes the first two terms at `s = 1` of the Epstein zeta function of a
+`ThetaFunction.kronecker_limit` computes the first two terms at `s = 1` of the Epstein zeta function of a
 lattice in `ℂ`, in terms of its area and of the discriminant `g₂³ - 27 g₃²`. The Epstein function is
 not continued analytically: only real `s` with `1 < s < 2` occur, and a right derivative at `1`.
 
 For the lattice `ℤ τ + ℤ`, each row `∑ n, |m τ + n|^(-2s)` with `m ≥ 1` is compared with the
-integral `∫ |m τ + t|^(-2s) dt` (`New.hasSum_shiftedTerm`). The errors `New.meanError` sum to a
+integral `∫ |m τ + t|^(-2s) dt` (`ThetaFunction.hasSum_shiftedTerm`). The errors `ThetaFunction.meanError` sum to a
 function continuous on `[1, 2]`, the integrals to a multiple of `ζ(2s - 1)`, which has a simple pole
 at 1. At `s = 1` the cotangent series expresses the errors through `log |∏ (1 - q ^ n)|`
-(`New.tsum_meanError_one`).
+(`ThetaFunction.tsum_meanError_one`).
 
 Notions from other files:
 * `PeriodPair.area`: The area |Im(ω̄₁ω₂)| of the fundamental parallelogram spanned by the periods
@@ -28,13 +28,15 @@ Theorem 1; for a proof of this shape, F. Chamizo, A simple evaluation of a theta
 Kronecker limit formula and a formula of Ramanujan, Ramanujan J. (2022), Prop. 3.1.
 -/
 
+open Analysis FormalSeries MatrixAlgebra NumberFields ThetaFunction Weil
+
 @[expose] public section
 
 open Complex Nat Equiv MeasureTheory Set Real Function Periodic ModularForm intervalIntegral
 
 /-- The series `∑ m^(-s)` for real `s > 1`, in terms of the entire function `riemannZeta₀`, which is
 `ζ(s) - 1 / (s - 1)` for `s ≠ 1`. -/
-lemma New.hasSum_pnat_rpow_neg (s : ℝ) (hs : 1 < s) :
+lemma ThetaFunction.hasSum_pnat_rpow_neg (s : ℝ) (hs : 1 < s) :
     HasSum (fun m : ℕ+ ↦ (m : ℝ) ^ (-s)) ((s - 1)⁻¹ + (riemannZeta₀ s).re) := by
   have h_pnat : HasSum (fun m : ℕ+ ↦ LSeries.term 1 s m) (riemannZeta s) :=
     hasSum_pnat_iff.mpr (by simpa [LSeriesHasSum] using LSeriesHasSum_one (s := s) (by simpa))
@@ -44,7 +46,7 @@ lemma New.hasSum_pnat_rpow_neg (s : ℝ) (hs : 1 < s) :
 
 /-- For `a > 2`, `|a - b| ≤ 1` and `1 ≤ s ≤ 2`, the values of `t ↦ t^(-2s)` at `a` and `b` differ
 by at most `4 (a / 2)^(-3)`, by the mean value theorem. -/
-lemma New.norm_rpow_sub_rpow_le {a b s : ℝ} (ha : 2 < a) (hab : |a - b| ≤ 1) (hs : s ∈ Icc 1 2) :
+lemma ThetaFunction.norm_rpow_sub_rpow_le {a b s : ℝ} (ha : 2 < a) (hab : |a - b| ≤ 1) (hs : s ∈ Icc 1 2) :
     ‖a ^ (-2 * s) - b ^ (-2 * s)‖ ≤ 4 * (2⁻¹ * a) ^ (-3 : ℝ) := by
   obtain ⟨hs_one, hs_two⟩ := hs
   have h_pos (t : ℝ) (ht : t ∈ Ici (2⁻¹ * a)) : 0 < t := by linarith [mem_Ici.1 ht]
@@ -67,15 +69,15 @@ lemma New.norm_rpow_sub_rpow_le {a b s : ℝ} (ha : 2 < a) (hab : |a - b| ≤ 1)
 
 /-- The factor `√π Γ(s - 1/2) / Γ(s) * y^(1 - 2s)`. For `s > 1/2` it is the value of Euler's beta
 integral `∫ |z + t|^(-2s) dt` over the real line when `im z = y > 0`. -/
-noncomputable def New.betaFactor (y s : ℝ) : ℝ :=
+noncomputable def ThetaFunction.betaFactor (y s : ℝ) : ℝ :=
   √π * Real.Gamma (s - 1 / 2) / Real.Gamma s * y ^ (1 - 2 * s)
 
-lemma New.betaFactor_one (y : ℝ) : betaFactor y 1 = π / y := by
+lemma ThetaFunction.betaFactor_one (y : ℝ) : betaFactor y 1 = π / y := by
   norm_num [betaFactor, Real.Gamma_one_half_eq, rpow_neg_one, pi_pos.le, div_eq_mul_inv]
 
 /-- The derivative at `s = 1` of the value `√π Γ(s - 1/2) / Γ(s) * y^(1 - 2s)` of Euler's beta
 integral; the Euler constants from `Γ'(1/2)` and `Γ'(1)` cancel. -/
-lemma New.hasDerivAt_betaFactor {y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.hasDerivAt_betaFactor {y : ℝ} (hy : 0 < y) :
     HasDerivAt (betaFactor y) (-2 * π / y * (Real.log 2 + Real.log y)) 1 := by
   have hΓ : HasDerivAt (fun s : ℝ ↦ Real.Gamma (s - 1 / 2))
       (-√π * (eulerMascheroniConstant + 2 * Real.log 2)) 1 :=
@@ -89,13 +91,13 @@ lemma New.hasDerivAt_betaFactor {y : ℝ} (hy : 0 < y) :
   field
 
 /-- The powers `q^(j+1)` of `q = exp (2 π i (x + i y))` have modulus less than one for `y > 0`. -/
-lemma New.norm_eta_q_lt_one {x y : ℝ} (hy : 0 < y) (j : ℕ) : ‖eta_q j ⟨x, y⟩‖ < 1 := by
+lemma ThetaFunction.norm_eta_q_lt_one {x y : ℝ} (hy : 0 < y) (j : ℕ) : ‖eta_q j ⟨x, y⟩‖ < 1 := by
   simp [pow_lt_one₀, norm_qParam_lt_one, hy]
 
 /-- For `y > 0` and `q = exp (2 π i (x + i y))`, so that `eta_q m ⟨x, y⟩ = q^(m+1)`, the double
 series `∑ q^((m+1)(j+1)) / (m+1)` converges absolutely, and it is minus a logarithm of
 `∏ (1 - q^(j+1))`. -/
-lemma New.tprod_one_sub_eta_q {x y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.tprod_one_sub_eta_q {x y : ℝ} (hy : 0 < y) :
     let c (m j : ℕ) : ℂ := eta_q m ⟨x, y⟩ ^ j.succ / ofReal m.succ
     Summable (uncurry c) ∧ ∏' j : ℕ, (1 - eta_q j ⟨x, y⟩) = cexp (-∑' m : ℕ, ∑' j : ℕ, c m j) := by
   intro c
@@ -115,7 +117,7 @@ lemma New.tprod_one_sub_eta_q {x y : ℝ} (hy : 0 < y) :
 
 /-- For `τ = x + i y` with `y > 0`, the series `∑ |m τ + n| ^ r` over `(m, n) ∈ ℤ²` converges for
 `r < -2`; its term at `(0, 0)` is `0` in Lean. -/
-lemma New.summable_norm_mul_add_rpow {x y r : ℝ} (hy : 0 < y) (hr : r < -2) :
+lemma ThetaFunction.summable_norm_mul_add_rpow {x y r : ℝ} (hy : 0 < y) (hr : r < -2) :
     Summable fun p : ℤ × ℤ ↦ ‖p.1 * (⟨x, y⟩ : ℂ) + p.2‖ ^ r := by
   have h_vec : Summable fun v : Fin 2 → ℤ ↦ ‖v 0 * (⟨x, y⟩ : ℂ) + v 1‖ ^ (- -r) :=
     .of_nonneg_of_le (fun _ ↦ by positivity)
@@ -124,26 +126,26 @@ lemma New.summable_norm_mul_add_rpow {x y r : ℝ} (hy : 0 < y) (hr : r < -2) :
   simpa [comp_def] using (finTwoArrowEquiv ℤ).symm.summable_iff.2 h_vec
 
 /-- The term `|m τ + n + u|^(-2s)`, for `τ = x + i y`, `p = (m, n)` and a real shift `u`. -/
-noncomputable def New.shiftedTerm (x y : ℝ) (p : ℕ+ × ℤ) (s u : ℝ) : ℝ :=
+noncomputable def ThetaFunction.shiftedTerm (x y : ℝ) (p : ℕ+ × ℤ) (s u : ℝ) : ℝ :=
   ‖p.1 * (⟨x, y⟩ : ℂ) + (ofReal u + p.2)‖ ^ (-2 * s)
 
 /-- The term `|m τ + n|^(-2s)` minus the mean of `|m τ + n + u|^(-2s)` over `u ∈ [0, 1]`, for
 `τ = x + i y` and `p = (m, n)`. -/
-noncomputable def New.meanError (x y : ℝ) (p : ℕ+ × ℤ) (s : ℝ) : ℝ :=
+noncomputable def ThetaFunction.meanError (x y : ℝ) (p : ℕ+ × ℤ) (s : ℝ) : ℝ :=
   ∫ u in 0..1, shiftedTerm x y p s 0 - shiftedTerm x y p s u
 
-lemma New.continuous_uncurry_shiftedTerm {x y : ℝ} (hy : 0 < y) (p : ℕ+ × ℤ) :
+lemma ThetaFunction.continuous_uncurry_shiftedTerm {x y : ℝ} (hy : 0 < y) (p : ℕ+ × ℤ) :
     Continuous (uncurry (shiftedTerm x y p)) :=
   .rpow (by fun_prop) (by fun_prop) fun _ ↦ .inl ((im_le_norm _).trans_lt' (by simpa)).ne'
 
-lemma New.continuous_meanError {x y : ℝ} (hy : 0 < y) (p : ℕ+ × ℤ) :
+lemma ThetaFunction.continuous_meanError {x y : ℝ} (hy : 0 < y) (p : ℕ+ × ℤ) :
     Continuous (meanError x y p) := by
   have := continuous_uncurry_shiftedTerm (x := x) hy p
   unfold meanError
   fun_prop
 
 /-- The series of the errors `meanError x y p s` converges uniformly for `s ∈ [1, 2]`. -/
-lemma New.tendstoUniformlyOn_sum_meanError {x y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.tendstoUniformlyOn_sum_meanError {x y : ℝ} (hy : 0 < y) :
     TendstoUniformlyOn (fun (A : Finset (ℕ+ × ℤ)) (s : ℝ) ↦ ∑ p ∈ A, meanError x y p s)
       (fun s : ℝ ↦ ∑' p : ℕ+ × ℤ, meanError x y p s) .atTop (Icc 1 2) := by
   -- When `|m τ + n| > 2` (all but finitely many terms), the error is at most
@@ -166,18 +168,18 @@ lemma New.tendstoUniformlyOn_sum_meanError {x y : ℝ} (hy : 0 < y) :
   exact tendstoUniformlyOn_tsum_of_cofinite_eventually ((h_major.mul_left 4).mul_right _)
     ((h_major.tendsto_cofinite_zero.eventually_lt_const one_pos).mono h_bound)
 
-lemma New.summable_meanError {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Icc (1 : ℝ) 2) :
+lemma ThetaFunction.summable_meanError {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Icc (1 : ℝ) 2) :
     Summable fun p : ℕ+ × ℤ ↦ meanError x y p s :=
   HasSum.summable ((tendstoUniformlyOn_sum_meanError hy).tendsto_at hs)
 
-lemma New.continuousOn_tsum_meanError {x y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.continuousOn_tsum_meanError {x y : ℝ} (hy : 0 < y) :
     ContinuousOn (fun s : ℝ ↦ ∑' p : ℕ+ × ℤ, meanError x y p s) (Icc 1 2) :=
   (tendstoUniformlyOn_sum_meanError hy).continuousOn (.of_forall fun _ ↦
     (continuous_finsetSum _ fun p _ ↦ continuous_meanError hy p).continuousOn)
 
 /-- Euler's beta integral along the row `m`: `∫ |m τ + t|^(-2s) dt` over the real line, where
 `τ = x + i y`; it equals `betaFactor y s * m ^ (1 - 2s)`. -/
-lemma New.integral_shiftedTerm {x y s : ℝ} (hy : 0 < y) (hs : 1 / 2 < s) (m : ℕ+) :
+lemma ThetaFunction.integral_shiftedTerm {x y s : ℝ} (hy : 0 < y) (hs : 1 / 2 < s) (m : ℕ+) :
     ∫ t : ℝ, shiftedTerm x y (m, 0) s t = betaFactor y s * m ^ (1 - 2 * s) := by
   have : 0 < s := by linarith
   have : 0 < s - 1 / 2 := by linarith
@@ -197,7 +199,7 @@ lemma New.integral_shiftedTerm {x y s : ℝ} (hy : 0 < y) (hs : 1 / 2 < s) (m : 
 
 /-- The row `∑ n, |m τ + n|^(-2s)` (for `τ = x + i y`) is the sum of its errors
 `meanError x y (m, n) s` plus the beta integral `betaFactor y s * m ^ (1 - 2s)`. -/
-lemma New.hasSum_shiftedTerm {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Icc (1 : ℝ) 2) (m : ℕ+) :
+lemma ThetaFunction.hasSum_shiftedTerm {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Icc (1 : ℝ) 2) (m : ℕ+) :
     HasSum (fun n : ℤ ↦ shiftedTerm x y (m, n) s 0)
       (∑' n : ℤ, meanError x y (m, n) s + betaFactor y s * m ^ (1 - 2 * s)) := by
   -- Cutting `ℝ` into unit intervals turns the beta integral into the sum of the means.
@@ -222,7 +224,7 @@ lemma New.hasSum_shiftedTerm {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Icc (1 : ℝ
 are `|(m+1) τ + n|^(-2)` minus the mean of `|(m+1) τ + n + u|^(-2)` over `u ∈ [0, 1]`. Their sum
 over `n : ℤ` is `2 π / y` times the real part of `∑ j, q^((m+1)(j+1)) / (m+1)`, where
 `q = exp (2 π i τ)`, so that `eta_q m τ = q^(m+1)`. -/
-lemma New.tsum_meanError_row_one {x y : ℝ} (hy : 0 < y) (m : ℕ) :
+lemma ThetaFunction.tsum_meanError_row_one {x y : ℝ} (hy : 0 < y) (m : ℕ) :
     ∑' n : ℤ, meanError x y (m.succPNat, n) 1 =
       2 * π / y * (∑' j : ℕ, eta_q m ⟨x, y⟩ ^ j.succ / ofReal m.succ).re := by
   -- For `z = (m+1) τ`, `im (1 / (z - n) + 1 / (z + n)) = -im z * (|z - n|⁻² + |z + n|⁻²)`, so
@@ -261,7 +263,7 @@ lemma New.tsum_meanError_row_one {x y : ℝ} (hy : 0 < y) (m : ℕ) :
 
 /-- At `s = 1` the errors sum to `-2 π / y * log |∏ (1 - q^(j+1))|`, `q = exp (2 π i τ)`,
 `τ = x + i y`; the errors are `meanError x y p 1` summed over `p : ℕ+ × ℤ`. -/
-lemma New.tsum_meanError_one {x y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.tsum_meanError_one {x y : ℝ} (hy : 0 < y) :
     ∑' p : ℕ+ × ℤ, meanError x y p 1 =
       -2 * π / y * Real.log ‖∏' j : ℕ, (1 - eta_q j ⟨x, y⟩)‖ := by
   let c (m j : ℕ) : ℂ := eta_q m ⟨x, y⟩ ^ j.succ / ofReal m.succ
@@ -275,13 +277,13 @@ lemma New.tsum_meanError_one {x y : ℝ} (hy : 0 < y) :
   ring
 
 /-- The part of `∑ |m τ + n|^(-2s)`, `τ = x + i y`, without a pole at `s = 1`. For `1 < s < 2` it
-is the sum minus `betaFactor y s / (s - 1)` (`New.sub_one_mul_tsum_norm_mul_add_rpow`). -/
-noncomputable def New.regularPart (x y s : ℝ) : ℝ :=
+is the sum minus `betaFactor y s / (s - 1)` (`ThetaFunction.sub_one_mul_tsum_norm_mul_add_rpow`). -/
+noncomputable def ThetaFunction.regularPart (x y s : ℝ) : ℝ :=
   2 * (∑' p : ℕ+ × ℤ, meanError x y p s + (2 * s - 1)⁻¹ + (riemannZeta₀ (2 * s)).re +
     betaFactor y s * (riemannZeta₀ (2 * s - 1)).re)
 
 /-- The regular part of the sum is continuous from the right at `s = 1`. -/
-lemma New.continuousWithinAt_regularPart {x y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.continuousWithinAt_regularPart {x y : ℝ} (hy : 0 < y) :
     ContinuousWithinAt (regularPart x y) (Ioi 1) 1 := by
   have h_error : ContinuousWithinAt (fun s : ℝ ↦ ∑' p : ℕ+ × ℤ, meanError x y p s) (Ioi 1) 1 :=
     (continuousOn_tsum_meanError hy 1 (by simp)).mono_of_mem_nhdsWithin
@@ -291,7 +293,7 @@ lemma New.continuousWithinAt_regularPart {x y : ℝ} (hy : 0 < y) :
   unfold regularPart
   fun_prop (disch := norm_num)
 
-lemma New.regularPart_one {x y : ℝ} (hy : 0 < y) :
+lemma ThetaFunction.regularPart_one {x y : ℝ} (hy : 0 < y) :
     regularPart x y 1 = 2 * (-2 * π / y * Real.log ‖∏' j : ℕ, (1 - eta_q j ⟨x, y⟩)‖ + π ^ 2 / 6 +
       π / y * eulerMascheroniConstant) := by
   norm_num [regularPart, tsum_meanError_one hy, betaFactor_one, riemannZeta₀, riemannZeta_two, sq]
@@ -300,7 +302,7 @@ lemma New.regularPart_one {x y : ℝ} (hy : 0 < y) :
 `regularPart x y s + betaFactor y s / (s - 1)`, where
 `betaFactor y s = √π Γ(s - 1/2) / Γ(s) * y^(1 - 2s)` and `regularPart` is the part without a pole at
 `s = 1`; the equation is stated multiplied by `s - 1`. -/
-lemma New.sub_one_mul_tsum_norm_mul_add_rpow {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Ioo (1 : ℝ) 2) :
+lemma ThetaFunction.sub_one_mul_tsum_norm_mul_add_rpow {x y s : ℝ} (hy : 0 < y) (hs : s ∈ Ioo (1 : ℝ) 2) :
     (s - 1) * ∑' p : ℤ × ℤ, ‖p.1 * (⟨x, y⟩ : ℂ) + p.2‖ ^ (-2 * s) =
       (s - 1) * regularPart x y s + betaFactor y s := by
   -- Sum by rows: the row `0` is `2 ζ(2s)` (its term `n = 0` is `0 ^ (-2s) = 0`), and the rows
@@ -336,7 +338,7 @@ derivative `F 1 * (2 γ - log (A / (k π²)) - (log |Δ|) / 6)` at `1`, `γ` bei
 the term `l = 0` is `0`, since `0 ^ (-s) = 0` in Lean. For `k = 1` this is the expansion
 `∑ (|l|² / A)^(-s) = π / (s - 1) + π (2 γ - log (A |Δ|^(1/6) / π²)) + o(1)` as `s` decreases to
 `1`. -/
-lemma New.kronecker_limit (L : PeriodPair) (k : ℝ) (hk : 0 < k) :
+lemma ThetaFunction.kronecker_limit (L : PeriodPair) (k : ℝ) (hk : 0 < k) :
     ∃ F : ℝ → ℝ,
       -- (a) the value at 1
       F 1 = π * k ∧

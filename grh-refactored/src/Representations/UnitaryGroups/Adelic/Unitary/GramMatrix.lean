@@ -6,27 +6,29 @@ public import Representations.UnitaryGroups.Adelic.Unitary.StrongApproximation
 /-!
 # The Gram matrix of a space is invertible and hermitian; group elements from isometries
 
-Let `E` be a number field and `s : n → ℤˣ` a family of signs. The standard form `New.stdForm E s`
+Let `E` be a number field and `s : n → ℤˣ` a family of signs. The standard form `UnitaryGroups.stdForm E s`
 is its own inverse. It is hermitian when `E` has a CM type (`CMType E`), and then the Gram matrix
 of a space is invertible and hermitian. For a CM field, matrices that preserve the standard form
 give elements of the adelic unitary group.
 
 ## Notation
 
-* `New.𝔸 E`: the adeles of `E`, with the diagonal embedding `New.toAdele : E →+* 𝔸 E`, given at
+* `NumberFields.𝔸 E`: the adeles of `E`, with the diagonal embedding `NumberFields.toAdele : E →+* 𝔸 E`, given at
   the infinite places by the chosen CM type of `E`.
-* `New.stdForm E s`: the diagonal adelic matrix with the signs `s` at the infinite places and `1`
+* `UnitaryGroups.stdForm E s`: the diagonal adelic matrix with the signs `s` at the infinite places and `1`
   at the finite places.
-* `New.Space E n s`: a matrix `J` over `E` with an invertible adelic matrix `x` such that
-  `xᴴ * J.map toAdele * x` is `New.stdForm E s`.
-* `New.G E s`: the adelic unitary group of the standard form; `New.G.adeleMatrix` is the matrix of
+* `UnitaryGroups.Space E n s`: a matrix `J` over `E` with an invertible adelic matrix `x` such that
+  `xᴴ * J.map toAdele * x` is `UnitaryGroups.stdForm E s`.
+* `UnitaryGroups.G E s`: the adelic unitary group of the standard form; `UnitaryGroups.G.adeleMatrix` is the matrix of
   an element.
 
 ## Main definitions and results
 
-* `New.Space.isUnit_J`, `New.Space.isHermitian_J`: `J` is invertible and hermitian.
-* `New.G.ofMatrix`: the group element given by a matrix that preserves the standard form.
+* `UnitaryGroups.Space.isUnit_J`, `UnitaryGroups.Space.isHermitian_J`: `J` is invertible and hermitian.
+* `UnitaryGroups.G.ofMatrix`: the group element given by a matrix that preserves the standard form.
 -/
+
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -36,7 +38,7 @@ section SpaceGram
 
 open NumberField Matrix
 
-namespace New
+namespace UnitaryGroups
 section
 
 variable {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
@@ -119,11 +121,11 @@ lemma conjTranspose_mul_J_mul_swap (V : Space E n s) {a b : Type*} (X : Matrix n
 
 end Space
 
-end New
+end UnitaryGroups
 
 end SpaceGram
 
-namespace New
+namespace UnitaryGroups
 
 open scoped Matrix
 
@@ -144,4 +146,4 @@ adelic matrix `m` satisfies `mᴴ S m = S`, the element `G.ofMatrix m h` of the 
 lemma G.adeleMatrix_ofMatrix (m : Matrix n n (𝔸 E)) (h : mᴴ * stdForm E s * m = stdForm E s) :
     (ofMatrix m h).adeleMatrix = m := rfl
 
-end New
+end UnitaryGroups

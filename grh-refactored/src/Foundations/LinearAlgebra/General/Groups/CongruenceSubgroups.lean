@@ -8,12 +8,12 @@ public import Foundations.LinearAlgebra.Base
 The file opens with a few general facts on induction, reindexing, compact, open and closed sets, and
 integrability.
 
-* `New.intGL`, `New.congruenceGL`: the matrices of `GL n R` that are invertible over a subring `O`,
-  and the congruence subgroups among them; `New.intGL.toMatrix` reads such a matrix over `O`, and
-  `New.intGL.map` applies a ring map out of `O`.
-* `New.U`: the unitary group of a matrix `J`, the `g` in `GL n R` with `gᴴ * J * g = J`, with change
-  of ring `New.U.map`, change of basis `New.U.conj` and determinant `New.U.det`.
-* `New.U.isClosedEmbedding_coe`: for invertible `J`, `U J` is closed in the space of matrices; with
+* `MatrixAlgebra.intGL`, `MatrixAlgebra.congruenceGL`: the matrices of `GL n R` that are invertible over a subring `O`,
+  and the congruence subgroups among them; `MatrixAlgebra.intGL.toMatrix` reads such a matrix over `O`, and
+  `MatrixAlgebra.intGL.map` applies a ring map out of `O`.
+* `MatrixAlgebra.U`: the unitary group of a matrix `J`, the `g` in `GL n R` with `gᴴ * J * g = J`, with change
+  of ring `MatrixAlgebra.U.map`, change of basis `MatrixAlgebra.U.conj` and determinant `MatrixAlgebra.U.det`.
+* `MatrixAlgebra.U.isClosedEmbedding_coe`: for invertible `J`, `U J` is closed in the space of matrices; with
   the bound on the entries of a unitary matrix, this gives that the complex unitary group of the
   identity matrix is compact.
 
@@ -22,9 +22,11 @@ structures on matrices, the Polish instance on unitary groups and the Borel inst
 ones, local compactness of unitary groups, and the additive Haar measure on matrices.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix
 
@@ -40,7 +42,7 @@ def matrixToVec (x : Matrix m' m R) (p : m' × m) : R := x p.1 p.2
 lemma matrixToVec_apply (x : Matrix m' m R) (p : m' × m) :
     matrixToVec x p = x p.1 p.2 := rfl
 
-/-- A vector on pairs (row, column) as a matrix; inverse to `New.matrixToVec`. -/
+/-- A vector on pairs (row, column) as a matrix; inverse to `MatrixAlgebra.matrixToVec`. -/
 def vecToMatrix (y : m' × m → R) : Matrix m' m R := of fun i j ↦ y (i, j)
 
 /-- The matrix entry in row `i` and column `j` is the vector coordinate at `(i, j)`. -/
@@ -48,7 +50,7 @@ def vecToMatrix (y : m' × m → R) : Matrix m' m R := of fun i j ↦ y (i, j)
 lemma vecToMatrix_apply (y : m' × m → R) (i : m') (j : m) :
     vecToMatrix y i j = y (i, j) := rfl
 
-end New
+end MatrixAlgebra
 
 noncomputable section
 
@@ -67,32 +69,32 @@ section Reindex
 variable {F : Sort*} {α β : Type*} [EquivLike F α β]
 
 /-- A statement `∀ y, p y` about `β` is reindexed along an equivalence `e` from `α` to `β`. -/
-lemma New.forall_reindex_equiv (e : F) {p : β → Prop} : (∀ y : β, p y) ↔ ∀ x : α, p (e x) :=
+lemma MatrixAlgebra.forall_reindex_equiv (e : F) {p : β → Prop} : (∀ y : β, p y) ↔ ∀ x : α, p (e x) :=
   (EquivLike.surjective e).forall
 
 /-- A statement `∃ y, p y` about `β` is reindexed along an equivalence `e` from `α` to `β`. -/
-lemma New.exists_reindex_equiv (e : F) {p : β → Prop} : (∃ y : β, p y) ↔ ∃ x : α, p (e x) :=
+lemma MatrixAlgebra.exists_reindex_equiv (e : F) {p : β → Prop} : (∃ y : β, p y) ↔ ∃ x : α, p (e x) :=
   (EquivLike.surjective e).exists
 
 /-- A finite sum over `β` is reindexed along an equivalence `e` from `α` to `β`. -/
-lemma New.sum_reindex_equiv [Fintype α] [Fintype β] {M : Type*} [AddCommMonoid M] (e : F)
+lemma MatrixAlgebra.sum_reindex_equiv [Fintype α] [Fintype β] {M : Type*} [AddCommMonoid M] (e : F)
     (f : β → M) : ∑ i : β, f i = ∑ i : α, f (e i) := ((EquivLike.bijective e).sum_comp f).symm
 
 /-- A finite product over `β` is reindexed along an equivalence `e` from `α` to `β`. -/
-lemma New.prod_reindex_equiv [Fintype α] [Fintype β] {M : Type*} [CommMonoid M] (e : F)
+lemma MatrixAlgebra.prod_reindex_equiv [Fintype α] [Fintype β] {M : Type*} [CommMonoid M] (e : F)
     (f : β → M) : ∏ i : β, f i = ∏ i : α, f (e i) := ((EquivLike.bijective e).prod_comp f).symm
 
 /-- For an equivalence `e` from `α` to `β`, statements `∀ y, p y` and `∃ y, p y` about `β`, and
 finite sums and products over `β` of values in a type of universe 0, become those over `α` of the
 composite with `e`. The four rules are joined so that `simp` takes them as one argument. -/
-lemma New.reindex_equiv (e : F) :
+lemma MatrixAlgebra.reindex_equiv (e : F) :
     (∀ {p : β → Prop}, (∀ y : β, p y) ↔ ∀ x : α, p (e x)) ∧
     (∀ {p : β → Prop}, (∃ y : β, p y) ↔ ∃ x : α, p (e x)) ∧
     ∀ [Fintype α] [Fintype β] {M : Type} (f : β → M),
       (∀ [AddCommMonoid M], ∑ i : β, f i = ∑ i : α, f (e i)) ∧
       ∀ [CommMonoid M], ∏ i : β, f i = ∏ i : α, f (e i) :=
-  ⟨New.forall_reindex_equiv e, New.exists_reindex_equiv e,
-    fun f ↦ ⟨New.sum_reindex_equiv e f, New.prod_reindex_equiv e f⟩⟩
+  ⟨MatrixAlgebra.forall_reindex_equiv e, MatrixAlgebra.exists_reindex_equiv e,
+    fun f ↦ ⟨MatrixAlgebra.sum_reindex_equiv e f, MatrixAlgebra.prod_reindex_equiv e f⟩⟩
 
 end Reindex
 
@@ -136,11 +138,11 @@ lemma HasCompactSupport.integrable (hc : HasCompactSupport f) (hf : Continuous f
 
 /-- A continuous function from a compact space `X` to a normed group is integrable for every measure
 ν on `X` that is finite on compact sets. Continuity is proved automatically by default. -/
-lemma New.DiscreteSeries.integrable_of_compactSpace [CompactSpace X]
+lemma MatrixAlgebra.DiscreteSeries.integrable_of_compactSpace [CompactSpace X]
     (hf : Continuous f := by fun_prop (disch := simp)) : Integrable f ν :=
   HasCompactSupport.integrable (.of_compactSpace f) hf
 
-namespace New
+namespace MatrixAlgebra
 
 section Matrices
 
@@ -577,6 +579,6 @@ instance : (volume (α := Matrix m n A)).IsAddHaarMeasure := isAddHaarMeasure_pi
 
 end Topology
 
-end New
+end MatrixAlgebra
 
 end

@@ -8,25 +8,25 @@ public import Mathlib.Data.List.MinMax
 /-!
 # The Gauss valuation of a polynomial over the ring of integers of ℚ̄_ℓ
 
-The function `New.ellVal` agrees with the valuation `v` only on integral elements of `ℚ̄_ℓ`, so
+The function `NumberFields.ellVal` agrees with the valuation `v` only on integral elements of `ℚ̄_ℓ`, so
 almost everything is stated over their ring `ℤ̄_ℓ`. The first sections collect the rules of `v`
 there and show that monic polynomials split, that every nonnegative rational number is the valuation
 of some element, and that the residue field is algebraically closed. For a rational number `ρ ≥ 0`,
 called the radius, and `g = ∑ y_i Y ^ i` put `v_ρ(g) = min_i (v(y_i) + ρ i)`.
 
-* `New.Selmer.gaussVal`, `New.Selmer.gaussVal_le_eval`: `v(g(y)) ≥ v_ρ(g)` if `v(y) ≥ ρ`.
-* `New.Selmer.exists_forall_ellVal_eval_eq_gaussVal`: for finitely many polynomials equality holds
+* `NumberFields.Selmer.gaussVal`, `NumberFields.Selmer.gaussVal_le_eval`: `v(g(y)) ≥ v_ρ(g)` if `v(y) ≥ ρ`.
+* `NumberFields.Selmer.exists_forall_ellVal_eval_eq_gaussVal`: for finitely many polynomials equality holds
   at one such point.
-* `New.Selmer.gaussVal_mul`, `New.Selmer.gaussVal_eq_add_sum_roots`: `v_ρ` is additive on products,
+* `NumberFields.Selmer.gaussVal_mul`, `NumberFields.Selmer.gaussVal_eq_add_sum_roots`: `v_ρ` is additive on products,
   and it is given by `v₀(g)` and the valuations of the integral roots.
-* `New.Selmer.exists_one_add_pow_eq`: a solution of `(1 + x') ^ j = 1 + x` of large valuation.
-* `New.Selmer.le_ellVal_geom_sum`, `New.Selmer.ellVal_pow_sub_one_le`: bounds for the valuations of
+* `NumberFields.Selmer.exists_one_add_pow_eq`: a solution of `(1 + x') ^ j = 1 + x` of large valuation.
+* `NumberFields.Selmer.le_ellVal_geom_sum`, `NumberFields.Selmer.ellVal_pow_sub_one_le`: bounds for the valuations of
   geometric sums of elements near `1` and of `ζ ^ j - 1` for roots of unity `ζ` of `ℓ`-power order.
 
 Notions from other files:
-* `New.ellVal`: the valuation `v` on `ℚ̄_ℓ` with `v ℓ = 1`, cut off below at `0`; `New.intQpBar ℓ`
+* `NumberFields.ellVal`: the valuation `v` on `ℚ̄_ℓ` with `v ℓ = 1`, cut off below at `0`; `NumberFields.intQpBar ℓ`
   is the ring `ℤ̄_ℓ` of integral elements, and `x.1` is `x` as an element of `ℚ̄_ℓ`.
-* `New.ThePrime ℓ`: `ℓ` is prime.
+* `NumberFields.ThePrime ℓ`: `ℓ` is prime.
 
 ## Relation to the literature
 
@@ -34,11 +34,13 @@ Known result: Gauss norms and Gauss's lemma for polynomials over the integral el
 Source: Bosch, Güntzer, Remmert, Non-Archimedean Analysis.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Selmer
+namespace NumberFields.Selmer
 
 open Polynomial Finset IsLocalRing
 
@@ -668,6 +670,6 @@ lemma ellVal_pow_sub_one_le (hρ : ρ < 1) {m j h : ℕ} (hj : j ∈ Set.Icc 1 m
     _ ≤ m * (Nat.totient (ℓ ^ (k + 1)) : ℝ≥0∞)⁻¹ := by gcongr
     _ ≤ (ρ : ℝ≥0) := h_ratio
 
-end New.Selmer
+end NumberFields.Selmer
 
 end

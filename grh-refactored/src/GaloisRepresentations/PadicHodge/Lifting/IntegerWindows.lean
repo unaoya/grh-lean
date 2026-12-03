@@ -5,8 +5,8 @@ public import Foundations.LinearAlgebra.Base
 /-!
 # Integer windows and p-adic valuation sums
 
-`New.Lift.FitsWindows` places integers in a central interval and one signed far interval.
-`New.Lift.NoMultipleNear` excludes nonzero multiples of `p` from the windows around
+`PadicHodge.Lift.FitsWindows` places integers in a central interval and one signed far interval.
+`PadicHodge.Lift.NoMultipleNear` excludes nonzero multiples of `p` from the windows around
 `0`, `b` and `-b`. The counting bounds sum the valuations of the integers in one window
 or the union of two windows by counting multiples of powers of `p`.
 
@@ -16,13 +16,15 @@ Source: undetermined. Elementary counts of p-adic valuations of integers in wind
 recorded here.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
 open Finset Int
 
-namespace New.Lift
+namespace PadicHodge.Lift
 
 /-- Every element of `U` lies in the low window `[-η, η]` or in the far window `ε [b, b + W]`, where
 `ε` is a sign. -/
@@ -133,4 +135,4 @@ lemma sum_twoWindows_le {n p d : ℕ} {c : ℤ} (hp : p.Prime) (m H : ℕ) (hn :
     omega
   grw [sum_add_distrib, sum_const, smul_eq_mul, h_val, h_card]
 
-end New.Lift
+end PadicHodge.Lift

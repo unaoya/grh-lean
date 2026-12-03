@@ -12,14 +12,21 @@ public import KeyTheorems.Exchange.ExchangeIdentity
 Source: new. Point data and kernels for the square of theta lifts, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+namespace Weil.Exchange.IsTameFor
+end Weil.Exchange.IsTameFor
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open MeasureTheory Matrix Fintype Fock Space WeilData Rows NumberField
 
@@ -77,11 +84,12 @@ lemma hasLeftInv_of_areMatched {𝔪 : Modulus E} {σ : n ⊕ n' ≃ n₁ ⊕ n�
   obtain ⟨k, -, rfl⟩ := h_matched.supp_right y hy
   exact ⟨_, invFirstRows_mul_firstCols σ k⟩
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.IsTameFor in
 /-- Let the character `ν` of `[U(1)]` be tame of weight `μ` for `(𝔪, χ)`: `𝔪 ≠ 1`, `ν` has weight
 `μ` at the infinite places, its tame part is nontrivial exactly at the places dividing `𝔪`, and `χ`
 is the character of the residue ring that the tame part defines. Then the inverse of
 `rankTwist ν⁻¹ N = ν⁻¹ * upsilonU1 ^ (card N / 2)` is tame for `(𝔪, χ)`, of weight `μ - ⌊N / 2⌋`. -/
-lemma _root_.New.Exchange.IsTameFor.inv_rankTwist_inv {𝔪 : Modulus E} {ν : AutChar E} {μ : InfinitePlace E → ℤ}
+lemma _root_.Weil.Exchange.IsTameFor.inv_rankTwist_inv {𝔪 : Modulus E} {ν : AutChar E} {μ : InfinitePlace E → ℤ}
     {χ : MulChar 𝔪.ResidueRing ℂ} (h_tame : IsTameFor 𝔪 ν μ χ) (N : Type) [Fintype N] :
     IsTameFor 𝔪 (rankTwist ν⁻¹ N)⁻¹ (-rankTwistInverseWeight (card N) μ) χ := by
   -- inverting turns `χ` into `χ⁻¹`; a power of `upsilonU1` changes only the weight

@@ -5,37 +5,42 @@ public import AutomorphicTheory.Weil.WeilData
 
 /-! # CM steps with Weil data and a prescribed local character -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace Selmer.GaloisRep
+end Selmer.GaloisRep
+
 @[expose] public section
 
 /-!
 ## Lifting Weil data to CM extensions unramified at non-split places
 
-Weil data (`New.WeilData E`) on a CM field `E` consist of an element `j = -j̄` with positive
+Weil data (`Weil.WeilData E`) on a CM field `E` consist of an element `j = -j̄` with positive
 imaginary part under the CM type `Φ` and with `(1 - j⁻¹) / 2` integral, a finite idele `α` such that
-`j α ᾱ` generates the inverse different, and a splitting character `υ` (`New.SplittingChar`) that is
+`j α ᾱ` generates the inverse different, and a splitting character `υ` (`ClassField.SplittingChar`) that is
 `-1` at the uniformisers of the places fixed by conjugation.
 -/
 
 section WeilDataExtension
 
 open NumberField WithZero Valued Ideal IsDedekindDomain HeightOneSpectrum FiniteMultiplicity Finset
-  New WeilData RingHom
+ WeilData RingHom
 
-/-- Let the CM type of `L` restrict to that of `E` (`New.CMTypeOver E L`). Then the embedding `Φ u`
+/-- Let the CM type of `L` restrict to that of `E` (`ClassField.CMTypeOver E L`). Then the embedding `Φ u`
 of `L` into `ℂ` that the CM type chooses at the infinite place `u` extends the embedding chosen at
 the place of `E` below `u`. -/
-lemma New.Φ_algebraMap_eq_Φ_comap {E L : Type} [Field E] [CMType E] [Field L] [Algebra E L]
+lemma Selmer.Φ_algebraMap_eq_Φ_comap {E L : Type} [Field E] [CMType E] [Field L] [Algebra E L]
     [h : CMTypeOver E L] (u : InfinitePlace L) (r : E) :
     Φ u (algebraMap E L r) = Φ (u.comap (algebraMap E L)) r := by
   have h_comp : (Φ u).comp (algebraMap E L) = Φ (u.comap (algebraMap E L)) := by
     simpa only [mk_Φ] using (h.eq_chosen_iff (Φ u)).mp (by rw [mk_Φ])
   exact RingHom.congr_fun h_comp r
 
-/-- Let the CM type of `L` restrict to that of `E` (`New.CMTypeOver E L`), and let `w` be an
+/-- Let the CM type of `L` restrict to that of `E` (`ClassField.CMTypeOver E L`), and let `w` be an
 infinite place of `E`. The embeddings `Φ u` chosen at the places `u` of `L` above `w` are exactly
 the embeddings of `L` that extend `Φ w`; so for `x` in `L` the product of the `Φ u x` is `Φ w` of
 the norm of `x` from `L` to `E`. -/
-lemma New.prod_Φ_eq_Φ_norm {E L : Type} [Field E] [CMType E] [Field L] [Algebra E L]
+lemma Selmer.prod_Φ_eq_Φ_norm {E L : Type} [Field E] [CMType E] [Field L] [Algebra E L]
     [h : CMTypeOver E L] (w : InfinitePlace E) (x : L) :
     ∏ u : InfinitePlace L with u.comap (algebraMap E L) = w, Φ u x = Φ w (Algebra.norm E x) := by
   algebraize [Φ w]
@@ -55,12 +60,12 @@ lemma New.prod_Φ_eq_Φ_norm {E L : Type} [Field E] [CMType E] [Field L] [Algebr
   · simp
   · simp
 
-/-- Let the CM type of `L` restrict to that of `E` (`New.CMTypeOver E L`), and let `E` carry a
-splitting character `υ` (`New.SplittingChar`: a unitary Hecke character with `υ x̄ = (υ x)⁻¹` that
+/-- Let the CM type of `L` restrict to that of `E` (`ClassField.CMTypeOver E L`), and let `E` carry a
+splitting character `υ` (`ClassField.SplittingChar`: a unitary Hecke character with `υ x̄ = (υ x)⁻¹` that
 is `∏ x_τ / |x_τ|` on ideles whose finite part is a unit of `Ô`). Then `L` has a splitting
 character: `υ` composed with the norm of ideles from `L` to `E`, which at an infinite place `w` of
 `E` is the product of the components at the places of `L` above `w`. -/
-lemma New.nonempty_splittingChar_of_cmTypeOver {E L : Type} [Field E] [CMType E] [Field L]
+lemma Selmer.nonempty_splittingChar_of_cmTypeOver {E L : Type} [Field E] [CMType E] [Field L]
     [Algebra E L] [CMTypeOver E L] [SplittingChar E] :
     Nonempty (SplittingChar L) := by
   -- the norm of adeles: at an infinite place, the product over the places above it
@@ -94,7 +99,7 @@ lemma New.nonempty_splittingChar_of_cmTypeOver {E L : Type} [Field E] [CMType E]
 
 /-- The different of a CM field `L` is invariant under complex conjugation: a finite place `u`
 and its conjugate `star u` have the same multiplicity in it. -/
-lemma New.multiplicity_star_differentIdeal {L : Type} [Field L] [CMType L] (u : FinPlace L) :
+lemma Selmer.multiplicity_star_differentIdeal {L : Type} [Field L] [CMType L] (u : FinPlace L) :
     multiplicity (star u).asIdeal (differentIdeal ℤ (𝓞 L)) =
       multiplicity u.asIdeal (differentIdeal ℤ (𝓞 L)) := by
   -- Take an idele `g` with the order of the different at every place; `g y` is integral exactly
@@ -124,7 +129,7 @@ lemma New.multiplicity_star_differentIdeal {L : Type} [Field L] [CMType L] (u : 
 /-- Let `u` be a finite place of `L` that does not divide the relative different of `L / E`. Then
 the multiplicity of `u` in the different of `L` is the ramification index of `u` over the place
 `w` of `E` below it times the multiplicity of `w` in the different of `E`. -/
-lemma New.multiplicity_differentIdeal_eq_ramificationIdx'_mul_of_not_dvd {E L : Type} [Field E]
+lemma Selmer.multiplicity_differentIdeal_eq_ramificationIdx'_mul_of_not_dvd {E L : Type} [Field E]
     [NumberField E] [Field L] [NumberField L] [Algebra E L] (u : FinPlace L)
     (h_not_dvd : ¬u.asIdeal ∣ differentIdeal (𝓞 E) (𝓞 L)) :
     multiplicity u.asIdeal (differentIdeal ℤ (𝓞 L)) =
@@ -139,11 +144,12 @@ lemma New.multiplicity_differentIdeal_eq_ramificationIdx'_mul_of_not_dvd {E L : 
     emultiplicity_map_eq_ramificationIdx'_mul _ (u.below E).irreducible u.irreducible, prime,
     differentIdeal_ne_bot, of_prime_left]
 
+open Selmer in
 /-- Let `E` carry Weil data and let the finite place `w` be fixed by complex conjugation. Then the
 log of the valuation of `j` at `w` is the multiplicity of `w` in the different of `E` minus twice
 the log of the valuation of `α` at `w` (this is the condition `self_dual` at `w`, where `α` and
 `star α` have the same order). -/
-lemma New.WeilData.log_valuation_j_of_star_eq {E : Type} [Field E] [CMType E] [WeilData E]
+lemma Weil.WeilData.log_valuation_j_of_star_eq {E : Type} [Field E] [CMType E] [WeilData E]
     (w : FinPlace E) (hw_fix : star w = w) :
     (w.valuation E j).log =
       multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)) - 2 * (v (α.val w)).log := by
@@ -167,7 +173,7 @@ element `ȷ = −ȷ̄` with `Im τȷ > 0` and `(1 − ȷ⁻¹)/2` integral, a fi
 self-dual for the standard additive character, and a splitting character equal to `−1` at
 uniformisers of places fixed by conjugation. If no finite prime of `L` fixed by complex conjugation
 divides the relative different ideal of `𝓞 L` over `𝓞 E`, then `L` also carries Weil data. -/
-lemma New.nonempty_weilData_of_not_dvd_differentIdeal {E L : Type} [Field E] [CMType E] [Field L]
+lemma Selmer.nonempty_weilData_of_not_dvd_differentIdeal {E L : Type} [Field E] [CMType E] [Field L]
     [Algebra E L] [h : CMTypeOver E L] [WeilData E] [HasPrimitiveRoot5040 L]
     (h_unram : ∀ u : FinPlace L, star u = u → ¬u.asIdeal ∣ differentIdeal (𝓞 E) (𝓞 L)) :
     Nonempty (WeilData L) := by
@@ -246,16 +252,17 @@ end WeilDataExtension
 
 section GrunwaldStep
 
-open New NumberField Valued QZChar
+open NumberField Valued QZChar
 
+open ClassField.GaloisRep NumberFields.GaloisRep in
 /-- Let `A` be a place of the algebraic closure `Ω` (a valuation subring), `w` a finite place of
 `E`, `χ` a character of `E_wˣ` (`LocField w`) with values in `ℚ/ℤ`, `ν` a Galois character of `E`
 with `E' = stepField ν` the fixed field of the kernel of `symmetrise ν`, and `u` a finite place of
-`E'`. The predicate says that `E' / E` is a step (`New.IsStep`: CM, Galois of prime degree, an
+`E'`. The predicate says that `E' / E` is a step (`CyclotomicTower.IsStep`: CM, Galois of prime degree, an
 integer of trace `1`, for `ideleChar ν = exp (2πi ν ∘ Art)`) of degree `p` and `E'` has Weil data,
 that `u` is split, lies below `A` and is the only place of `E'` above `w`, and that under the local
 Artin map at `w` the character `ν` is trivial and `symmetrise ν` is `χ`. -/
-structure New.GaloisRep.IsStepOfLocalChar {E : Type} [Field E] [EmbeddedNumberField E] [CMType E]
+structure Selmer.GaloisRep.IsStepOfLocalChar {E : Type} [Field E] [EmbeddedNumberField E] [CMType E]
     {w : FinPlace E} (A : ClosurePlace) (χ : (LocField w)ˣ →* Multiplicative QZ) (p : ℕ)
     (ν : QZChar Gal(Ω/E)) (u : FinPlace (stepField ν)) : Prop where
   /-- The field `E'` has Weil data. -/
@@ -276,10 +283,11 @@ structure New.GaloisRep.IsStepOfLocalChar {E : Type} [Field E] [EmbeddedNumberFi
   abelianLift_symmetrise_artinAt (x : (LocField w)ˣ) :
     abelianLift (symmetrise ν) (artinAt Gal(Ω/E) w x) = χ x
 
+open ClassField.GaloisRep NumberFields.GaloisRep in
 /-- Let `χ` be a character of `E_wˣ` (`LocField w`) with values in `ℚ/ℤ` that is killed by `p` and
 kills the `(q - 1)`-th powers of units, `q = w.q` being the norm of `w`. If `w` lies above `p`,
 then `χ` kills the units of `E_w`, since `p` divides `q` and so is prime to `q - 1`. -/
-lemma New.GaloisRep.apply_eq_one_of_natCast_mem_asIdeal {E : Type} [Field E] [NumberField E]
+lemma Selmer.GaloisRep.apply_eq_one_of_natCast_mem_asIdeal {E : Type} [Field E] [NumberField E]
     {w : FinPlace E} {p : ℕ} (hp : p.Prime) (χ : (LocField w)ˣ →* Multiplicative QZ)
     (hχ_pow : ∀ x : (LocField w)ˣ, χ x ^ p = 1)
     (h_tame : ∀ x : (LocField w)ˣ, v x.val = 1 → χ (x ^ (w.q - 1)) = 1)
@@ -289,12 +297,13 @@ lemma New.GaloisRep.apply_eq_one_of_natCast_mem_asIdeal {E : Type} [Field E] [Nu
   have h_cop : p.Coprime (w.q - 1) := .of_dvd_left h_dvd (by simp)
   exact (pow_eq_one_iff_of_coprime h_cop).mp ⟨hχ_pow x, by rw [← map_pow, h_tame x hx]⟩
 
+open ClassField.GaloisRep NumberFields.GaloisRep in
 /-- The local behaviour of the Galois character `ν` of `E` that Grunwald's theorem gives in the
-proof of `New.GaloisRep.exists_isStepOfLocalChar`, for a character `χ` of `E_wˣ` (`LocField w`)
+proof of `Selmer.GaloisRep.exists_isStepOfLocalChar`, for a character `χ` of `E_wˣ` (`LocField w`)
 and a number `p`: `ν` is killed by `p`; under the local Artin map at `w` it is trivial and
 `symmetrise ν` is `χ`; and it kills the local units at every finite place that is fixed by
 complex conjugation or lies above `p`. -/
-private structure New.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
+private structure Selmer.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] (w : FinPlace E) (χ : (LocField w)ˣ →* Multiplicative QZ) (p : ℕ)
     (ν : QZChar Gal(Ω/E)) : Prop where
   /-- The character `ν` is killed by `p`. -/
@@ -309,11 +318,12 @@ private structure New.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNum
     (hu : star u = u ∨ (p : 𝓞 E) ∈ u.asIdeal) (hx : v x.val = 1) :
     abelianLift ν (artinMap Gal(Ω/E) (locIdele u x)) = 1
 
+open ClassField.GaloisRep NumberFields.GaloisRep in
 /-- Let `w` be a split finite place of the CM field `E`, `p` a prime, and `χ` a character of `E_wˣ`
 killed by `p` that kills the `(w.q - 1)`-th powers of units (`E` also satisfies
-`New.HasPrimitiveRoot5040`). Then some Galois character of `E` has the local behaviour of
-`New.GaloisRep.IsGrunwaldChar`. -/
-private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
+`NumberFields.HasPrimitiveRoot5040`). Then some Galois character of `E` has the local behaviour of
+`Selmer.GaloisRep.IsGrunwaldChar`. -/
+private lemma Selmer.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] [HasPrimitiveRoot5040 E] {w : FinPlace E} {p : ℕ} (hw : w.IsSplit) (hp : p.Prime)
     (χ : (LocField w)ˣ →* Multiplicative QZ) (hχ_pow : ∀ x : (LocField w)ˣ, χ x ^ p = 1)
     (h_tame : ∀ x : (LocField w)ˣ, v x.val = 1 → χ (x ^ (w.q - 1)) = 1) :
@@ -360,14 +370,15 @@ private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [Embedded
     · rw [ideleAt_locIdele_of_ne hwu, map_one]
   exact ⟨ν, hν, hν_w, h_sym_w, hν_unit⟩
 
+open ClassField.GaloisRep NumberFields.GaloisRep in
 /-- Grunwald's theorem for CM extensions of prime degree. Let `E` be a CM field with Weil data. Let
 `w` be a split finite place of `E` (one that differs from its conjugate) lying below the place `A`
 of `Ω`. Let `χ ≠ 1` be a character of `E_wˣ` that is killed by the prime `p` and kills the
 `(q - 1)`-th powers of units, `q = w.q` being the norm of `w`. Then there are a Galois character `ν`
 of `E` and a place `u` of `stepField ν` (the fixed field of the kernel of `g ↦ ν g + ν gᶜ`) forming
-a step of degree `p` with local character `χ` at `w` (`New.GaloisRep.IsStepOfLocalChar`). This says
+a step of degree `p` with local character `χ` at `w` (`Selmer.GaloisRep.IsStepOfLocalChar`). This says
 that `stepField ν / E` is a step of degree `p`, `stepField ν` has Weil data, and `u` is split. -/
-lemma New.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumberField E]
+lemma Selmer.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] [WeilData E] {w : FinPlace E} {A : ClosurePlace} {p : ℕ} (hw : w.IsSplit)
     (hA : IsPlaceOver A w) (hp : p.Prime) (χ : (LocField w)ˣ →* Multiplicative QZ) (hχ_ne : χ ≠ 1)
     (hχ_pow : ∀ x : (LocField w)ˣ, χ x ^ p = 1)
@@ -435,8 +446,9 @@ lemma New.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumbe
       abelianLift_artinAt := hν.abelianLift_artinAt,
       abelianLift_symmetrise_artinAt := hν.abelianLift_symmetrise_artinAt }⟩
 
-/-- `New.GaloisRep.exists_isStepOfLocalChar` with `χ ≠ 1` given by a point `x₀` where `χ x₀ ≠ 1`. -/
-lemma New.GaloisRep.exists_step_of_local_char {E : Type} [Field E] [EmbeddedNumberField E]
+open ClassField.GaloisRep NumberFields.GaloisRep in
+/-- `Selmer.GaloisRep.exists_isStepOfLocalChar` with `χ ≠ 1` given by a point `x₀` where `χ x₀ ≠ 1`. -/
+lemma Selmer.GaloisRep.exists_step_of_local_char {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] {w : FinPlace E} {A : ClosurePlace} [WeilData E] {p : ℕ} (hw : w.IsSplit)
     (hA : IsPlaceOver A w) (hp : p.Prime) (χ : (LocField w)ˣ →* Multiplicative QZ)
     {x₀ : (LocField w)ˣ} (hx₀ : χ x₀ ≠ 1) (hχ_pow : ∀ x : (LocField w)ˣ, χ x ^ p = 1)

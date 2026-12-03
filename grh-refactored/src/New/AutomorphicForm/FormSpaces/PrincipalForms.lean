@@ -27,6 +27,8 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEig
 The principal forms have trivial character at the chosen level. The good and target forms are images of the action of the idempotent `e₀`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

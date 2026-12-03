@@ -10,38 +10,38 @@ public import GaloisRepresentations.Existence.Shimura.Uniformisation.LieExponent
 /-!
 # Objects modelled on complex tori and their homomorphisms as rational matrices
 
-This file models the objects of a PEL family `X` (`New.ThetaFamily`) over a valuation ring with
+This file models the objects of a PEL family `X` (`Existence.ThetaFamily`) over a valuation ring with
 fraction field ℂ on complex tori `V` modulo a lattice given by a polarised period map. It then
 describes homomorphisms of modelled objects by matrices `z ∈ GL_n(E)`.
 
 ## Main definitions and results
 
-* `New.ThetaObject.TorusModel`: `y.groupScheme` is uniformised by `V` modulo that lattice, with
+* `Existence.ThetaObject.TorusModel`: `y.groupScheme` is uniformised by `V` modulo that lattice, with
   theta coordinates.
-* `New.ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily`: a dense map given by theta
+* `Existence.ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily`: a dense map given by theta
   functions is a uniformisation.
-* `New.ThetaObject.TorusModel.fullStructure`: a model trivialises all torsion, compatibly with the
-  Weil pairing. `New.ThetaObject.TorusModel.exists_unit_on_roots_of_unity` supplies the unit of Ẑ
+* `Existence.ThetaObject.TorusModel.fullStructure`: a model trivialises all torsion, compatibly with the
+  Weil pairing. `Existence.ThetaObject.TorusModel.exists_unit_on_roots_of_unity` supplies the unit of Ẑ
   through which a ring homomorphism `O → ℂ` acts on roots of unity.
-* `New.ThetaObject.TorusModel.exists_isTranslationLift_of_dualLattice` (with its parts
-  `New.ThetaObject.TorusModel.card_nsmul_mem_of_mem_dualLattice` and
-  `New.ThetaObject.TorusModel.exists_isTranslationLift_of_mem_dualLattice`),
-  `New.ThetaObject.TorusModel.multiplier_eq_canonicalMultiplier`: translations by the dual lattice
+* `Existence.ThetaObject.TorusModel.exists_isTranslationLift_of_dualLattice` (with its parts
+  `Existence.ThetaObject.TorusModel.card_nsmul_mem_of_mem_dualLattice` and
+  `Existence.ThetaObject.TorusModel.exists_isTranslationLift_of_mem_dualLattice`),
+  `Existence.ThetaObject.TorusModel.multiplier_eq_canonicalMultiplier`: translations by the dual lattice
   lift to `y.lineBundle`, and the multiplier of the theta coordinates is the canonical one.
-* `New.ThetaObject.TorusModel.exists_matrix_of_hom`: a linear `ψ` of multiplier `μ ≠ 0` comes from a
+* `Existence.ThetaObject.TorusModel.exists_matrix_of_hom`: a linear `ψ` of multiplier `μ ≠ 0` comes from a
   `z`.
-* `New.ThetaObject.TorusModel.exists_isIsogenyOfMatrix`,
-  `New.ThetaObject.TorusModel.exists_isogeny`: a `z` with `z ℓ z⁻¹ = ℓ'` and `g'⁻¹ z g` an integral
-  similitude of multiplier `μ` gives an isogeny (`New.ThetaObject.TorusModel.IsIsogenyOfMatrix`);
+* `Existence.ThetaObject.TorusModel.exists_isIsogenyOfMatrix`,
+  `Existence.ThetaObject.TorusModel.exists_isogeny`: a `z` with `z ℓ z⁻¹ = ℓ'` and `g'⁻¹ z g` an integral
+  similitude of multiplier `μ` gives an isogeny (`Existence.ThetaObject.TorusModel.IsIsogenyOfMatrix`);
   objects with models have the same map from `𝓞 E`
-  (`New.ThetaObject.TorusModel.baseHom_eq_baseHom`).
+  (`Existence.ThetaObject.TorusModel.baseHom_eq_baseHom`).
 
 Notions from other files:
-* `New.ThetaTori.PeriodMap`: the linear part of a model: a real isomorphism Q from (E ⊗ ℝ)ⁿ onto V,
+* `Existence.ThetaTori.PeriodMap`: the linear part of a model: a real isomorphism Q from (E ⊗ ℝ)ⁿ onto V,
   a form β with frame g, and a form B on V whose Riemann form pulls back to
-  `New.Variety.polarisationForm`.
-* `New.Variety.frameCoords`: the map y ↦ g⁻¹y from Eⁿ to n-tuples of finite adeles.
-* `New.Variety.realVecAction`: the action of a matrix A over E on (E ⊗ ℝ)ⁿ, through Φ_v(A) at the
+  `Existence.Variety.polarisationForm`.
+* `NumberFields.Variety.frameCoords`: the map y ↦ g⁻¹y from Eⁿ to n-tuples of finite adeles.
+* `NumberFields.Variety.realVecAction`: the action of a matrix A over E on (E ⊗ ℝ)ⁿ, through Φ_v(A) at the
   infinite place v.
 
 ## Relation to the literature
@@ -53,17 +53,19 @@ for sources.
 /-!
 ## Theta uniformisation, Weil pairing and canonical multiplier
 
-Complex tori as models of the objects of a PEL family `X` (`New.ThetaFamily`). An object `y` over a
-valuation ring `O` with fraction field ℂ (`New.ValuativeArc`) is an `O`-point of the base of `X`. It
+Complex tori as models of the objects of a PEL family `X` (`Existence.ThetaFamily`). An object `y` over a
+valuation ring `O` with fraction field ℂ (`Existence.ValuativeArc`) is an `O`-point of the base of `X`. It
 carries an abelian scheme `y.groupScheme`, a linear system `y.lineBundle` and level points
-`y.levelPoints`. A polarised period map (`New.ThetaTori.PeriodMap`) is an isomorphism
+`y.levelPoints`. A polarised period map (`Existence.ThetaTori.PeriodMap`) is an isomorphism
 `Q : (E ⊗ ℝ)ⁿ ≃ V` with a form `B`. Its lattice consists of the `Q (toRealVectors z)` for `z ∈ Eⁿ`
 with `g⁻¹ z` integral.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace Existence
 
 open CategoryTheory Complex LinearMap Submodule NumberField LineBundle Variety ThetaTori Set
   AlgebraicGeometry Polynomial AddChar IsIntegrallyClosed
@@ -100,6 +102,7 @@ structure ThetaObject.TorusModel where
   /-- The kernel of the uniformisation is the period lattice. -/
   lattice_eq : uniformisation.lattice = Y.periodLattice
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Let `A` be an abelian scheme over `ℂ` embedded in projective space by `N`, and let
 `e : V → A(ℂ)` be additive with image dense in the reduced scheme `A`, killing `Y.periodLattice`,
 along which `N` has theta coordinates `Y.thetaCoord` of type `(Y.automorphyForm, Y.multiplier)`. Let
@@ -194,12 +197,13 @@ lemma ThetaTori.PeriodMap.multiplier_eq_of_pullback {A : Over (Spec (CommRingCat
       G (z + l) = (χ' * χ⁻¹) l * Complex.exp ((B' + -B') l z + (B' + -B') l l / 2) * G z := hG
   simpa [hG_const, hG_zero, hM.isAppellHumbert.ne_zero hl, field, eq_comm] using hG_shift l hl 0
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Let `A` be an abelian scheme over `ℂ`, smooth of relative dimension `d`, embedded in projective
 space by `N` whose class satisfies the parallelogram law. Let the homomorphism `e : V → A(ℂ)` have
 dense image in `A` (with `A` reduced), kill `Y.periodLattice` and carry `Y.thetaCoord` as
 homogeneous coordinates. Then there is a uniformisation `u` of `A` by `V` with (a) theta coordinates
 `Y.thetaCoord` of type `(Y.automorphyForm, Y.multiplier)`, (b) map `e` and kernel `Y.periodLattice`;
-and (c) `d = New.Variety.abelianDim E D.Index`, which is `|D.Index|` times the number of infinite
+and (c) `d = UnitaryGroups.Variety.abelianDim E D.Index`, which is `|D.Index|` times the number of infinite
 places of `E`. -/
 lemma ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily
     {A : Over (Spec (CommRingCat.of ℂ))}
@@ -288,9 +292,9 @@ lemma ThetaTori.PeriodMap.exists_uniformisation_of_isSeparatingFamily
   refine ⟨F_equiv.symm.toContinuousLinearEquiv ∘L F', fun w ↦ ?_⟩
   simp [he, hF']
 
-end New
+end Existence
 
-namespace New.ThetaObject.TorusModel
+namespace Existence.ThetaObject.TorusModel
 
 open CategoryTheory Complex LinearMap Submodule NumberField LineBundle Variety ThetaTori Set
   AlgebraicGeometry Polynomial AddChar IsIntegrallyClosed
@@ -415,13 +419,13 @@ noncomputable def fullStructure : y.FullLevelStructure where
       (D.mem_dualTorsion _).1, Y.riemannForm_eq, -nsmul_eq_mul, ← frameTorsionClass_apply,
       Circle.ext_iff] using h_repr
 
-/-- The torsion point of a class under `New.ThetaObject.TorusModel.fullStructure` is the section at
+/-- The torsion point of a class under `Existence.ThetaObject.TorusModel.fullStructure` is the section at
 the period of its chosen rational lift `ratLift g`. -/
 private lemma fullStructure_torsionPoint_apply (s : AdelicTorsion E D.Index) :
     m.fullStructure.torsionPoint s = m.uniformisation.expMap (Y.periodPoint (ratLift g s)) :=
   rfl
 
-/-- `New.ThetaObject.TorusModel.fullStructure` sends the class of g⁻¹z to the section at the period
+/-- `Existence.ThetaObject.TorusModel.fullStructure` sends the class of g⁻¹z to the section at the period
 of z for every z in Eⁿ, not only for the chosen representative of the class. -/
 lemma torsionPoint_frameTorsionClass (z : D.Index → E) :
     m.fullStructure.torsionPoint (Variety.frameTorsionClass g z) =
@@ -525,7 +529,7 @@ lemma multiplier_eq_canonicalMultiplier (l : V) (hl : l ∈ m.uniformisation.lat
     ring
   exact mul_left_cancel₀ h_ne h_eq
 
-end New.ThetaObject.TorusModel
+end Existence.ThetaObject.TorusModel
 
 /-!
 ## Homomorphisms of modelled objects and rational matrices
@@ -534,7 +538,7 @@ Objects `x`, `x'` over a valuation ring `O` with fraction field `ℂ` are modell
 `(g, ℓ)` and `(g', ℓ')`, with `g`, `g'` adelic frames and `ℓ`, `ℓ'` complex matrices.
 -/
 
-namespace New.ThetaObject.TorusModel
+namespace Existence.ThetaObject.TorusModel
 
 open CategoryTheory AlgebraicGeometry NumberField Matrix Category LineBundle ThetaTori Variety
   LinearMap Function
@@ -805,4 +809,4 @@ lemma exists_isogeny (z : GL D.Index E) (hz : ratConj z ℓ = ℓ') (m : x.Torus
   exact ⟨baseHom_eq_baseHom m m', ψ, hψ.isIsogeny, hψ.isLinear, hψ.pull_picClass,
     hψ.torsionPoint_comp, hψ.π_comp⟩
 
-end New.ThetaObject.TorusModel
+end Existence.ThetaObject.TorusModel

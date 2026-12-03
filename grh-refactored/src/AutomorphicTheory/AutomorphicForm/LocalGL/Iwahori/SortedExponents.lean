@@ -10,35 +10,35 @@ public import Representations.FiniteGL.Green.TauFunctions
 Let `ρ` be a smooth representation of `GL_N(F)`, where `F` has compact ring of integers and a
 uniformiser `ϖ` with `v ϖ = exp (-1)`. An exponent is sorted when the absolute values `‖θ i ϖ‖` of
 its characters do not increase. This file shows that the characters of an exponent that is nonzero
-on a suitable pro-p Iwahori fixed vector (see `New.IsExponent.exists_sorted`) can be reordered so
+on a suitable pro-p Iwahori fixed vector (see `AutomorphicForm.IsExponent.exists_sorted`) can be reordered so
 that it is sorted, and that for unitary `ρ` an eigenvector in a span of translates with
 finite-dimensional pro-p Iwahori fixed part gives an exponent. Let `ρ` be unitary, and let the
-vectors fixed by `New.proIwahori` in the span of the translates of any vector form a
+vectors fixed by `AutomorphicForm.proIwahori` in the span of the translates of any vector form a
 finite-dimensional space. For such `ρ`, this file constructs eigenvectors with sorted characters. It
 does so from a vector of parahoric type and from a vector with a nonzero projection along characters
 of determinants.
 
 ## Main definitions and results
 
-* `New.IsExponent.exists_sorted`: the characters of an exponent nonzero on a pro-p Iwahori fixed
+* `AutomorphicForm.IsExponent.exists_sorted`: the characters of an exponent nonzero on a pro-p Iwahori fixed
   `τ`-eigenvector `x` of the integral torus, which permutations preserving `τ` scale, can be
   reordered so that the absolute values `‖θ i ϖ‖` do not increase.
-* `New.IsIwahoriEigen.exists_isExponent`: in the unitary case an eigenvector in a span of translates
+* `AutomorphicForm.IsIwahoriEigen.exists_isExponent`: in the unitary case an eigenvector in a span of translates
   with finite-dimensional pro-p Iwahori fixed part gives an exponent.
-* `New.exists_sorted_isIwahoriEigen_of_diagGL_smul`, `New.exists_sorted_of_detChar`: eigenvectors
+* `AutomorphicForm.exists_sorted_isIwahoriEigen_of_diagGL_smul`, `AutomorphicForm.exists_sorted_of_detChar`: eigenvectors
   with sorted characters, from a vector of parahoric type and from a vector with a nonzero
   projection along characters of determinants.
 
 Notions from other files:
-* `New.proIwahori`: The pro-p Iwahori subgroup I₁ of GL_n(𝒪): matrices that are upper triangular
+* `AutomorphicForm.proIwahori`: The pro-p Iwahori subgroup I₁ of GL_n(𝒪): matrices that are upper triangular
   with ones on the diagonal modulo the maximal ideal.
-* `New.dominantTorus`: Dominant elements of the diagonal torus: the `t` with `v (t i) ≤ v (t j)` for
+* `AutomorphicForm.dominantTorus`: Dominant elements of the diagonal torus: the `t` with `v (t i) ≤ v (t j)` for
   `i ≤ j`.
-* `New.IsExponent`: `l (ρ(t) (mean of x over proIwahori)) = ξ(t) l(x)` for all dominant diagonal `t`
+* `AutomorphicForm.IsExponent`: `l (ρ(t) (mean of x over proIwahori)) = ξ(t) l(x)` for all dominant diagonal `t`
   and all `x`.
-* `New.IsIwahoriEigen`: x is a nonzero vector fixed by the pro-p Iwahori subgroup I₁ with
+* `AutomorphicForm.IsIwahoriEigen`: x is a nonzero vector fixed by the pro-p Iwahori subgroup I₁ with
   `U_t x = ξ(t) x` for all dominant t, where `U_t` is `ρ(t)` followed by the mean over I₁.
-* `New.torusChar`: For characters θ_i of Fˣ, the character t ↦ ∏ θ_i(t_i) |t_i|^(N-1-i) of the
+* `AutomorphicForm.torusChar`: For characters θ_i of Fˣ, the character t ↦ ∏ θ_i(t_i) |t_i|^(N-1-i) of the
   diagonal torus.
 
 ## Relation to the literature
@@ -49,19 +49,21 @@ Known; see `AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.SphericalExponents
 /-!
 ## Sorting exponents, and sorted exponents from a parahoric type
 
-The vector `x` is fixed by `New.proIwahori`, and the integral torus acts on it by `τ`. Every
+The vector `x` is fixed by `AutomorphicForm.proIwahori`, and the integral torus acts on it by `τ`. Every
 permutation matrix whose permutation preserves the values of `τ` on units at each index acts on `x`
 by a scalar. By the roots of an exponent for `torusChar θ` we mean the values `θ i ϖ`.
 
-* `New.IsExponent.exists_sorted`: an exponent that is nonzero at `x` can be moved, along a
+* `AutomorphicForm.IsExponent.exists_sorted`: an exponent that is nonzero at `x` can be moved, along a
   permutation, to one whose roots `θ i ϖ` do not increase in absolute value.
-* `New.IsIwahoriEigen.exists_isExponent`: for unitary `ρ`, an eigenvector of the operators
+* `AutomorphicForm.IsIwahoriEigen.exists_isExponent`: for unitary `ρ`, an eigenvector of the operators
   `iwahoriHeckeHom ρ t` gives an exponent.
-* `New.exists_sorted_isIwahoriEigen_of_diagGL_smul`: let `ρ` be unitary, and let the
-  `New.proIwahori`-invariants in the span of the translates of `x` have finite dimension. Then a
+* `AutomorphicForm.exists_sorted_isIwahoriEigen_of_diagGL_smul`: let `ρ` be unitary, and let the
+  `AutomorphicForm.proIwahori`-invariants in the span of the translates of `x` have finite dimension. Then a
   nonzero such `x` gives an exponent, and an eigenvector for a reordering of its characters sorted
   by the absolute values `‖θ i ϖ‖`.
 -/
+
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -72,7 +74,7 @@ section SortedExponents
 open Matrix WithZero Valued Equiv Module Units Pi Submodule ComplexOrder Submonoid.LocalizationMap
   Filter.Germ
 
-namespace New
+namespace AutomorphicForm
 
 variable {F : Type*} [Field F] [Valued F ℤᵐ⁰] {N : ℕ}
   {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ]
@@ -169,7 +171,7 @@ private lemma div_stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) {i j :
 variable [CompactSpace 𝒪[F]]
 
 /-- Let `l` be an exponent and `j = i + 1`. On a vector `z` fixed by the transvections `1 + a E_ij`
-with `a` integral, the form `l ∘ ρ (swap i j)` does not see the mean over `New.proIwahori`. -/
+with `a` integral, the form `l ∘ ρ (swap i j)` does not see the mean over `AutomorphicForm.proIwahori`. -/
 private lemma IsExponent.apply_permGL_swap_compactMean_of_forall_transvectionGL
     {ξ : (Fin N → Fˣ) →* ℂˣ} (hl : IsExponent ρ ξ l) {i j : Fin N} (hcov : i ⋖ j) {z : ρ}
     (hz : ∀ a : F, v a ≤ 1 → ρ (transvectionGL hcov.ne a) z = z) :
@@ -185,7 +187,7 @@ private lemma IsExponent.apply_permGL_swap_compactMean_of_forall_transvectionGL
   exact ⟨_, hc, h_fix⟩
 
 /-- The quadratic relation at the vector `U_w z`, for `w = stepTorus ϖ j` and `j = i + 1`. Here
-`U_w` is the mean over `New.proIwahori` followed by `ρ (diagGL w)`, and `q` is the order of the
+`U_w` is the mean over `AutomorphicForm.proIwahori` followed by `ρ (diagGL w)`, and `q` is the order of the
 residue field. Let `l` be an exponent for `ξ` that takes the value `κ` at the translates of `U_w z`
 by the diagonal `d` with `-u⁻¹` at `i`, `u` at `j` and `1` elsewhere, for units `u`. Then
 `q l (s (mean of U_w z)) = ξ (w ∘ swap i j) l (s (mean of z)) + (q - 1) κ`, with `s = ρ (swap i j)`.
@@ -222,7 +224,7 @@ private lemma IsExponent.quadratic_relation_stepTorus {ξ : (Fin N → Fˣ) →*
     hκ u hu (v_mulSingle_neg_inv_mul_mulSingle_eq_one hu)
 
 /-- Let `l` be an exponent for `torusChar θ`, let `j = i + 1` and let `z` lie in the kernel of
-`l`. Then the form `l ∘ ρ (swap i j) ∘ (mean over New.proIwahori)` is an eigenform at `z` of
+`l`. Then the form `l ∘ ρ (swap i j) ∘ (mean over AutomorphicForm.proIwahori)` is an eigenform at `z` of
 the operator `U_t` (the mean followed by `ρ (diagGL t)`) for dominant `t`, with the exchanged
 character `torusChar (θ ∘ swap i j)`. -/
 private lemma IsExponent.swap_compactMean_apply_diagGL_of_apply_eq_zero
@@ -293,9 +295,9 @@ private lemma IsExponent.apply_mulSingle_eq_or_apply_permGL_inv_eq_zero
   simpa [apply_ite, hl.apply_diagGL_unit, hε, hτ, mulSingle_apply, mulSingle_comp_equiv,
     diagGL_mem_intGL] using h_comm
 
-/-- Let `l` be an exponent for `ξ`, let `j = i + 1`, let `x` be fixed by `New.proIwahori`, and put
+/-- Let `l` be an exponent for `ξ`, let `j = i + 1`, let `x` be fixed by `AutomorphicForm.proIwahori`, and put
 `y = ρ (permGL (σ * swap i j)⁻¹) x`. If `l` vanishes at `y` but not at `ρ (swap i j) y`, then
-`l ∘ ρ (swap i j)` does not vanish at the mean of `y` over `New.proIwahori`. -/
+`l ∘ ρ (swap i j)` does not vanish at the mean of `y` over `AutomorphicForm.proIwahori`. -/
 private lemma IsExponent.apply_permGL_swap_compactMean_ne_zero {ξ : (Fin N → Fˣ) →* ℂˣ}
     (hl : IsExponent ρ ξ l) (hx : x ∈ levelSpace ρ.ρ proIwahori) {σ : Perm (Fin N)}
     {i j : Fin N} (hcov : i ⋖ j) (hl_y : l (ρ (permGL (σ * Equiv.swap i j)⁻¹) x) = 0)
@@ -322,7 +324,7 @@ private lemma IsExponent.apply_permGL_swap_compactMean_ne_zero {ξ : (Fin N → 
 attribute [-simp] WithZero.inv_exp
 attribute [local simp] WithZero.exp_neg
 
-/-- Sorting an exponent. Let `ϖ` be a uniformiser, let `x` be fixed by `New.proIwahori` (`hx`), let
+/-- Sorting an exponent. Let `ϖ` be a uniformiser, let `x` be fixed by `AutomorphicForm.proIwahori` (`hx`), let
 the integral torus act on `x` by `τ` (`hτ`), and let every permutation matrix whose permutation
 preserves `τ` on units act on `x` by a scalar (`hP`). Let `l` be an exponent for `torusChar θ` with
 `l x ≠ 0`. Here an exponent (`IsExponent`) for `ξ` is a form with
@@ -425,7 +427,7 @@ lemma IsExponent.exists_sorted (hϖ : v ϖ.val = exp (-1)) (hx : x ∈ levelSpac
       field, pow_succ, ← sub_eq_iff_eq_add, -Fin.val_rev, normAbsChar] using h_quad
   simp [NeZero.ne, h_root, q] at hf
 
-/-- Let `x` be fixed by `New.proIwahori`, let `l` be an exponent for `torusChar θ` that vanishes at
+/-- Let `x` be fixed by `AutomorphicForm.proIwahori`, let `l` be an exponent for `torusChar θ` that vanishes at
 every permuted vector `ρ (permGL σ) x`, and let `s` be strictly dominant. Then for every `z` in the
 span of the translates of `x`, `l` vanishes at `ρ (diagGL (s ^ n)) z` for all large `n`. -/
 private lemma IsExponent.eventually_apply_diagGL_pow_eq_zero (hl : IsExponent ρ (torusChar θ) l)
@@ -473,7 +475,7 @@ private lemma exists_mul_powers_eq_of_strictMono {s : Fin N → Fˣ}
   exact ⟨(⟨s ^ k * t, hk⟩, ⟨⟨s, hs.monotone⟩ ^ k, k, rfl⟩), mul_comm t (s ^ k)⟩
 
 /-- An eigenvector gives an exponent. Let `ρ` be a smooth representation of `GL_N(F)` with a
-positive definite invariant form `B` (`hB`), and suppose the I₁-invariants (`New.proIwahori`) in the
+positive definite invariant form `B` (`hB`), and suppose the I₁-invariants (`AutomorphicForm.proIwahori`) in the
 span of the translates of `x` are finite-dimensional. If this span contains a non-zero I₁-fixed `y`
 with `U_t y = ξ(t) y` for all dominant `t` (`U_t` = mean over I₁ after `ρ (diagGL t)`), then it
 contains a `w` with `B w w ≠ 0` such that `B w` is an exponent for `ξ`, i.e.
@@ -519,7 +521,7 @@ lemma IsIwahoriEigen.exists_isExponent {B : ρ →ₗ⋆[ℂ] ρ →ₗ[ℂ] ℂ
   simpa [← hB.compactMean_adjoint, iwahoriHeckeHom, LinearMap.domRestrict₁₂_apply] using
     LinearMap.congr_fun (hw_eig ⟨t, ht⟩) ⟨_, compactMean_mem_levelSpace z⟩
 
-/-- Let `ρ` be unitary (`hB`), `ϖ` a uniformiser, and `x ≠ 0` fixed by `New.proIwahori`, where the
+/-- Let `ρ` be unitary (`hB`), `ϖ` a uniformiser, and `x ≠ 0` fixed by `AutomorphicForm.proIwahori`, where the
 span of the translates of `x` has finite-dimensional `proIwahori`-invariants. Let the integral torus
 act on `x` by `τ` (`hτ`), and let each permutation matrix whose permutation preserves `τ` on units
 act on `x` by a scalar (`hP`). Then some `θ` has (a) an exponent for `torusChar θ` nonzero at `x`,
@@ -628,7 +630,7 @@ lemma exists_sorted_isIwahoriEigen_of_diagGL_smul (hϖ : v ϖ.val = exp (-1))
   exact ⟨θ, ⟨_, hl, hwx⟩, hθτ, σ, anti, y', hy', by simpa, y'.prop,
     fun t ht ↦ congrArg Subtype.val (hy'_eigen ⟨t, ht⟩)⟩
 
-end New
+end AutomorphicForm
 
 end SortedExponents
 
@@ -641,8 +643,8 @@ congruence subgroup, so that `GL_N` of the residue field acts on the span of its
 parabolic induction (`FiniteGL.Hall`), of distinct characters of determinants (`FiniteGL.detChar`), then the
 span of its translates contains a sorted eigenvector for the pro-`p` Iwahori operators, provided
 that the pro-`p` Iwahori invariants of every cyclic subrepresentation have finite dimension
-(`New.exists_sorted_of_detChar`). The proof passes to a vector on which a parahoric subgroup acts by
-a character and applies `New.exists_sorted_isIwahoriEigen_of_diagGL_smul`.
+(`AutomorphicForm.exists_sorted_of_detChar`). The proof passes to a vector on which a parahoric subgroup acts by
+a character and applies `AutomorphicForm.exists_sorted_isIwahoriEigen_of_diagGL_smul`.
 -/
 
 section ExponentOfLabel
@@ -655,7 +657,7 @@ attribute [local instance low] Fintype.ofFinite
 /-- An index set ordered by `e` can be cut into consecutive blocks of prescribed sizes `m a`: there
 is a map `b` to the blocks that grows with `e` (`Monovary e b`) and whose fibre over `a` has `m a`
 elements. -/
-lemma New.exists_monovary_card_fiber {n : Type*} {N r : ℕ} [Fintype n] (e : n ≃ Fin N)
+lemma AutomorphicForm.exists_monovary_card_fiber {n : Type*} {N r : ℕ} [Fintype n] (e : n ≃ Fin N)
     {m : Fin r → ℕ} (hm : ∑ a : Fin r, m a = N) :
     ∃ b : n → Fin r, Monovary e b ∧ (fun a : Fin r ↦ card {i // b i = a}) = m := by
   -- Sort a map `Fin N → Fin r` whose fibres have the sizes `m a`.
@@ -671,7 +673,7 @@ lemma New.exists_monovary_card_fiber {n : Type*} {N r : ℕ} [Fintype n] (e : n 
 
 /-- Reading a matrix of `GL (Fin N)` of the valuation ring along `e : n ≃ Fin N` gives a matrix of
 `GL n` of the valuation ring. -/
-private lemma New.reindexGL_symm_mem_intGL {F : Type*} [Field F] [Valued F ℤᵐ⁰] {N : ℕ}
+private lemma AutomorphicForm.reindexGL_symm_mem_intGL {F : Type*} [Field F] [Valued F ℤᵐ⁰] {N : ℕ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {g : GL (Fin N) F}
     (hg : g ∈ intGL (Fin N) 𝒪[F]) : (reindexGL e).symm g ∈ intGL n 𝒪[F] := by
   obtain ⟨k, rfl⟩ := hg
@@ -683,7 +685,7 @@ characters `χ a ∘ det` in the sizes of the fibres of `b` (`rankPart k` takes 
 `evalGL g` the value at `g`), be nonzero. Then the span of the translates of `x` contains a nonzero
 `y` on which each integral `g` whose reduction lies in `parabolic b` acts by the product of the
 `χ a` of the determinants of its diagonal blocks. -/
-private lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [Field F]
+private lemma AutomorphicForm.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [Field F]
     [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {x : ρ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {r : ℕ}
     {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ} (b : n → Fin r)
@@ -728,7 +730,7 @@ private lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [
 /-- Let `g` be a matrix of `GL (Fin N)` of the valuation ring whose entry `(i, j)` has valuation
 less than `1` whenever `c (e⁻¹ j) < c (e⁻¹ i)`. Then `g`, read as a matrix indexed by `n` and
 reduced modulo the maximal ideal, is block upper triangular for `c`. -/
-private lemma New.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one {F : Type*}
+private lemma AutomorphicForm.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one {F : Type*}
     [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {n : Type*} [Fintype n] [DecidableEq n]
     (e : n ≃ Fin N) {k : ℕ} (c : n → Fin k) (g : GL (Fin N) F) (hg : g ∈ intGL (Fin N) 𝒪[F])
     (h_low : ∀ i j : Fin N, c (e.symm j) < c (e.symm i) → v (g i j) < 1) :
@@ -743,7 +745,7 @@ private lemma New.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one {
 lies in `parabolic b` act on `y` by the product of the `χ a` of the determinants of its diagonal
 blocks. Then each integral `g` whose reduction is upper triangular for the order `e` acts on `y` by
 the product of the `χ (b i)` of the diagonal entries of its reduction. -/
-private lemma New.reindexGL_apply_eq_prod_smul_of_blockTriangular {F : Type*} [Field F]
+private lemma AutomorphicForm.reindexGL_apply_eq_prod_smul_of_blockTriangular {F : Type*} [Field F]
     [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {y : ρ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {r : ℕ}
     {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ} {b : n → Fin r} (hb : Monovary e b)
@@ -769,15 +771,15 @@ private lemma New.reindexGL_apply_eq_prod_smul_of_blockTriangular {F : Type*} [F
 
 /-- Let every integral `g` that is upper triangular modulo the maximal ideal act on `y` by the
 product of the `f i` of the residues of its diagonal entries, where `R : F → 𝓀[F]` extends the
-residue map. Then `y` is fixed by `New.proIwahori`. -/
-private lemma New.mem_levelSpace_proIwahori_of_forall_apply_eq_prod_smul {F : Type*} [Field F]
+residue map. Then `y` is fixed by `AutomorphicForm.proIwahori`. -/
+private lemma AutomorphicForm.mem_levelSpace_proIwahori_of_forall_apply_eq_prod_smul {F : Type*} [Field F]
     [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {y : ρ}
     {R : F → 𝓀[F]} (hR : ∀ a : 𝒪[F], R a = residue 𝒪[F] a)
     (f : Fin N → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ)
     (h_upper : ∀ g : GL (Fin N) F, g ∈ intGL (Fin N) 𝒪[F] → (∀ i j : Fin N, j < i → v (g i j) < 1) →
       ρ g y = (∏ i : Fin N, f i (R (g i i))) • y) :
     y ∈ levelSpace ρ.ρ proIwahori := by
-  -- An element of `New.proIwahori` is integral and upper triangular modulo the maximal ideal, with
+  -- An element of `AutomorphicForm.proIwahori` is integral and upper triangular modulo the maximal ideal, with
   -- diagonal entries congruent to `1`.
   rintro ⟨g, hg⟩
   obtain ⟨hg_par, hg_diag⟩ := mem_proIwahori_iff_blockParahoric.mp hg
@@ -792,7 +794,7 @@ integral `g : intGL n 𝒪[F]` whose reduction lies in `parabolic b` act on `y` 
 `χ a` of the determinants of its diagonal blocks. Then each `g` in `GL (Fin N)` of the valuation
 ring that is upper triangular modulo the maximal ideal acts on `y` by the product of the
 `χ (b (e⁻¹ i))` of the residues `R (g i i)` of its diagonal entries. -/
-private lemma New.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+private lemma AutomorphicForm.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {y : ρ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {r : ℕ}
     {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ} {b : n → Fin r} (hb : Monovary e b)
@@ -817,7 +819,7 @@ private lemma New.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [
 
 /-- If `χ` is injective and the characters `χ a` and `χ a'` of the residue field agree at the
 residue of every unit of the valuation ring, then `a = a'`. -/
-private lemma New.eq_of_forall_mulChar_residue_eq {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+private lemma AutomorphicForm.eq_of_forall_mulChar_residue_eq {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {r : ℕ} {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ}
     (hχ : Injective χ) {a a' : Fin r}
     (h_eq : ∀ u : 𝒪[F]ˣ, χ a (residue 𝒪[F] u) = χ a' (residue 𝒪[F] u)) : a = a' := by
@@ -837,17 +839,17 @@ lemma Polynomial.prod_X_sub_C_eq_prod_pow_of_card_fiber {A ι κ : Type*} [CommR
   simpa using (prod_fiberwise' c fun a ↦ X - C (g a)).symm
 
 /-- Let `ρ` be smooth and unitary (`B` is an invariant scalar product), with finite-dimensional
-`New.proIwahori`-invariants in each cyclic subrepresentation, and let `ϖ` be a uniformiser. Let the
+`AutomorphicForm.proIwahori`-invariants in each cyclic subrepresentation, and let `ϖ` be a uniformiser. Let the
 characters `χ a` of the residue field be distinct and `∑ m a = N`, and let `Y` be the Hall-algebra
 (`FiniteGL.Hall`) product of the class functions `χ a ∘ det` on matrices of size `m a`. Let `x` be fixed
 by the integral matrices that reduce to `1`, let `s` be a section of the reduction map, and suppose
 `∑ conj (Y g) • ρ (s g) x ≠ 0`; here matrices are indexed by `n` and moved to `Fin N` along `e`.
-Then the span of the translates of `x` contains a nonzero `New.proIwahori`-fixed `y` with
-`(mean over I₁) (ρ t y) = torusChar θ t • y` for all dominant diagonal `t` (`New.IsIwahoriEigen`),
+Then the span of the translates of `x` contains a nonzero `AutomorphicForm.proIwahori`-fixed `y` with
+`(mean over I₁) (ρ t y) = torusChar θ t • y` for all dominant diagonal `t` (`AutomorphicForm.IsIwahoriEigen`),
 where `torusChar θ t = ∏ i, θ i (t i) * |t i| ^ (N - 1 - i)`, and `‖θ i ϖ‖` does not increase with
 `i`. There is also a labelling `c` of the indices, taking each label `a` exactly `m a` times, such
 that `θ i t` is `χ (c i)` of the residue of `t` for every unit `t`. -/
-lemma New.exists_sorted_of_detChar {F : Type*} [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]]
+lemma AutomorphicForm.exists_sorted_of_detChar {F : Type*} [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]]
     {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {ϖ : Fˣ} {B : ρ →ₗ⋆[ℂ] ρ →ₗ[ℂ] ℂ} {x : ρ}
     (hϖ : v ϖ.val = WithZero.exp (-1))
     [∀ z : ρ, Module.Finite ℂ ((cyclicSpan ρ.ρ z).submoduleOf (levelSpace ρ.ρ proIwahori 1))]

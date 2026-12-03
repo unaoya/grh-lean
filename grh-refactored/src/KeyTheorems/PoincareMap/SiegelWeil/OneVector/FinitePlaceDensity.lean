@@ -17,9 +17,9 @@ elements) with a compact open ring of integers `R` of volume `1`.
 
 * `PoincareMap.Floors.IntegralPlace.exists_content`, `PoincareMap.Floors.IntegralPlace.contentIndex`: the content of
   a vector with a unit entry, and its index.
-* `PoincareMap.Floors.IntegralPlace.lintegral_contentIndex_pow_le`: if `New.idealZeta integers μ ≤ 2` and
+* `PoincareMap.Floors.IntegralPlace.lintegral_contentIndex_pow_le`: if `NumberFields.idealZeta integers μ ≤ 2` and
   the dimension is large enough, the integral of a power of the index of a block of coordinates over
-  the vectors v with βv integral is at most `New.idealZeta integers μ` times a power of
+  the vectors v with βv integral is at most `NumberFields.idealZeta integers μ` times a power of
   `(modulus β)⁻¹`.
 * `PoincareMap.Floors.IntegralPlace.topEichler`, `PoincareMap.Floors.IntegralPlace.orbitPoint_topEichler`: an
   explicit isometry `g` of `T.splitGram` with `FloorGroups.orbitPoint 𝔰.top g` (that is `g⁻¹ z` for
@@ -27,7 +27,7 @@ elements) with a compact open ring of integers `R` of volume `1`.
   such that h(u, y) = `y l` for all `y` and `u l = 0`. The equation holds if h(e, e) = h(z, z) and
   `e l` is a unit.
 * `PoincareMap.Floors.IntegralPlace.ascConv_mconv_unfolding`: the mass of a coset of the congruence subgroup
-  `New.unitaryLevel`.
+  `MatrixAlgebra.unitaryLevel`.
 * `PoincareMap.Floors.IntegralPlace.setIntegral_eq_slab`,
   `PoincareMap.Floors.Place.IsDisintegration.setLIntegral_slab`: orthogonality of characters reduces the cut
   double integral to the mass of a slab, and that mass is an integral of masses of quadrics.
@@ -39,12 +39,12 @@ elements) with a compact open ring of integers `R` of volume `1`.
   `l t`. Its norm is always at most this integral.
 
 Notions from other files:
-* `New.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
+* `MatrixAlgebra.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
   matrix T: identity blocks pair the first and last ϱ indices, T is the middle block, all else is
   zero.
-* `New.idealZeta`: The ideal zeta sum ∑ [R : I]^(−s) over the ideals I of finite index in R, for a
+* `NumberFields.idealZeta`: The ideal zeta sum ∑ [R : I]^(−s) over the ideals I of finite index in R, for a
   natural number s, with values in [0, ∞].
-* `New.Shape.BesselIndex`: The index set of the basis e₁, …, e_ϱ, x_i (i in κ), z, e*₁, …, e*_ϱ.
+* `MatrixAlgebra.Shape.BesselIndex`: The index set of the basis e₁, …, e_ϱ, x_i (i in κ), z, e*₁, …, e*_ϱ.
 
 ## Relation to the literature
 
@@ -55,12 +55,14 @@ Known; see `KeyTheorems.PoincareMap.SiegelWeil.OneVector.SiegelClassSum`, `Lib.A
 `Lib.Adelic.Witt.IwasawaDecomposition` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ENNReal Sum Ring Fintype FloorGroups Place Set Function
   SemilocalField
@@ -71,7 +73,7 @@ variable (A : Type) [SemilocalField A] [StarRing A]
 
 /-- A finite place: a place `A` with its ring of integers `integers`, the subring `O` of the
 semilocal field `A`. The subring `integers` is open and compact of volume `1`, is stable under
-conjugation and locally a valuation ring (`New.IsAdelic`), and is self-dual for the character `ψ`.
+conjugation and locally a valuation ring (`MatrixAlgebra.IsAdelic`), and is self-dual for the character `ψ`.
 The data of the place are normalised to `integers`: the element `element` of trace `1` is integral,
 `skewUnit` is a unit of `integers`, the Plancherel constant `kernelBound` is `1`, and the skew
 elements of `integers` have `skewMeasure` `1`. The modulus `modulus x` is the inverse of the
@@ -266,7 +268,7 @@ theorem measurable_contentIndex {i : ι} : Measurable (P.contentIndex i) := by
 through σ. Suppose |κ| = s + k with k ≥ μ, and put d = |n| + k, so that d = |ι| − s. The integral of
 the s-th power of the content index (`PoincareMap.Floors.IntegralPlace.contentIndex`) of these coordinates
 over the w with βw integral is at most ζ_O(μ)·md(β)^(−d), where md is the modulus, O is the ring of
-integers, GL_ι(O) is `intGL ι integers` and ζ_O is `New.idealZeta integers`. -/
+integers, GL_ι(O) is `intGL ι integers` and ζ_O is `NumberFields.idealZeta integers`. -/
 theorem lintegral_contentIndex_pow_le {s μ : ℕ} (hμ : idealZeta P.integers μ ≤ 2) {n : Type*}
     {k d : ℕ} [Fintype n] (σ : n ⊕ κ ≃ ι) (i : κ) {V : GL ι A} (β : Aˣ) (hV : V ∈ intGL ι integers)
     (hd : card n + k = d ∧ card κ = s + k ∧ μ ≤ k)

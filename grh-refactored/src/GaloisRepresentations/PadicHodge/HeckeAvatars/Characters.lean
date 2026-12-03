@@ -10,16 +10,21 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 # p-adic avatars of algebraic Hecke characters
 
 Let `K` be a totally complex number field with absolute Galois group `Γ`, and fix `ι : ℂ ≃ ℚ̄_p`. An
-algebraic Hecke character (`New.AlgHeckeChar`) is a pair `(θ, n)`: a character of the finite ideles
+algebraic Hecke character (`ClassField.AlgHeckeChar`) is a pair `(θ, n)`: a character of the finite ideles
 with open kernel (`θ.character` in the code) and integers `n σ` (`θ.infinityType σ`), with
 `θ x = ∏ σ, σ x ^ (-n σ)` on `Kˣ`. Correcting `ι ∘ θ` at the places above `p` gives a character that
-is trivial on `Kˣ`, so it comes from `Γ` by `New.artinMapLiftOfPrincipal`.
+is trivial on `Kˣ`, so it comes from `Γ` by `ClassField.artinMapLiftOfPrincipal`.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace ClassField.AlgHeckeChar
+end ClassField.AlgHeckeChar
 
 @[expose] public section
 
 
-namespace New
+namespace PadicHodge
 
 open NumberField Subgroup Finset
 
@@ -75,7 +80,12 @@ lemma exists_avatar :
     rw [MonoidHom.mul_apply, hμ _ x g hx, hμ θ x g hx, hμ θ' x g hx, hψ_mul]
   exact ⟨.mk' μ hμ_mul, fun θ ↦ ⟨hμ_cont θ, fun x g hg ↦ by simp [ψ, hμ θ x g hg]⟩⟩
 
-namespace AlgHeckeChar
+end PadicHodge
+namespace ClassField.AlgHeckeChar
+open PadicHodge
+open NumberField Subgroup Finset
+variable {K : Type} [Field K] [EmbeddedNumberField K] {p : ℕ} [Fact p.Prime] [PadicIso p]
+  [IsTotallyComplex K] (θ : AlgHeckeChar K)
 
 /-- The p-adic avatar: a chosen homomorphism sending the algebraic Hecke character (θ, n) to the
 continuous character μ of Γ with μ(Art x) = ι(θ(x)) ∏_σ (ισ)(x)^{n_σ}. Here ι is `ιℓ` and (ισ)(x) is
@@ -127,11 +137,16 @@ lemma avatar_localArtin {A : ValuationSubring Ω} {v : IsDedekindDomain.HeightOn
       simp [adeleExtension, locIdele_apply_of_ne hσ, -RingEquiv.toRingHom_eq_coe]
   rw [θ.avatar_apply_of_artinMap_eq h_artin, prod_eq_one fun σ _ ↦ h_factor σ, mul_one]
 
-end AlgHeckeChar
+end ClassField.AlgHeckeChar
+namespace PadicHodge
+open NumberField Subgroup Finset
+variable {K : Type} [Field K] [EmbeddedNumberField K] {p : ℕ} [Fact p.Prime] [PadicIso p]
+  [IsTotallyComplex K] (θ : AlgHeckeChar K)
 
-end New
+end PadicHodge
 
-namespace New.GaloisRep
+namespace PadicHodge.GaloisRep
+open NumberFields.GaloisRep
 
 open NumberField Matrix.GeneralLinearGroup Polynomial Period QuotientGroup AlgHeckeChar
 
@@ -139,19 +154,21 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E : Type} [Field E] [Embedde
   {A : ClosurePlace} {w : FinPlace E}
 variable [IsTotallyComplex E] (θ : AlgHeckeChar E)
 
+open ClassField.AlgHeckeChar in
 /-- If w ∤ ℓ and θ is unramified at w, the ℓ-adic avatar of θ at a geometric Frobenius at A over
 w equals ι of the value of θ at the local idele of the chosen uniformiser at w. -/
-lemma _root_.New.AlgHeckeChar.avatar_frob (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal)
-    (h_unr : New.CharUnramifiedAt θ.character w) {s : Gal(Ω/E)} (hs : IsFrob A w.q s⁻¹) :
+lemma _root_.ClassField.AlgHeckeChar.avatar_frob (hA : IsPlaceOver A w) (hℓ : ↑ℓ ∉ w.asIdeal)
+    (h_unr : ClassField.CharUnramifiedAt θ.character w) {s : Gal(Ω/E)} (hs : IsFrob A w.q s⁻¹) :
     (avatar θ s).val = ιℓ (heckeCoeff θ.character ∅ w) := by
   -- The class of `s` is the local Artin symbol of an `x` with the valuation of a uniformiser.
   obtain ⟨x, hx, hxs⟩ := hA.exists_localArtin_eq_of_isFrob hs
   -- Off `ℓ` the avatar at `s` is `ιℓ (θ x)`, and `θ x` depends only on the valuation of `x`.
   simp [hx, h_unr.apply_locIdele_eq_zpow x, heckeCoeff, θ.avatar_localArtin hA (.inl hℓ) hxs]
 
-/-- For most geometric Frobenius elements s at places w (the filter `New.mostFrobenii`), the avatar
+open ClassField.AlgHeckeChar in
+/-- For most geometric Frobenius elements s at places w (the filter `NumberFields.mostFrobenii`), the avatar
 of θ at s is ι of the value of θ at the chosen uniformiser at w. -/
-lemma _root_.New.AlgHeckeChar.eventually_avatar_frob :
+lemma _root_.ClassField.AlgHeckeChar.eventually_avatar_frob :
     ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
       (avatar θ y.frob).val = ιℓ (heckeCoeff θ.character ∅ y.place) := by
   -- Almost all places are unramified for `θ` and prime to `ℓ`.
@@ -161,4 +178,4 @@ lemma _root_.New.AlgHeckeChar.eventually_avatar_frob :
   exact eventually_mostFrobenii h_good fun y ⟨h_unr, hℓ⟩ ↦
     θ.avatar_frob y.isPlaceOver hℓ h_unr y.isFrob_inv
 
-end New.GaloisRep
+end PadicHodge.GaloisRep

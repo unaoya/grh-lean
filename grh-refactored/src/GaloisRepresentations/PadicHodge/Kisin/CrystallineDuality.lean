@@ -14,35 +14,35 @@ jointly injective maps. It also defines pairings `Y × L → ℤ/p^m(1)` and the
 `(Y ⊗ L)^∨(1)` that they give. At `ℓ`, it proves local duality statements for potentially
 crystalline lattices: a perfect `ℤ_[ℓ]`-pairing of a lattice with its dual, the sizes of the
 crystalline cocycles modulo `ℓ ^ m` and a divisibility of indices. Here Z_f denotes the crystalline
-cocycles `New.Period.crysCocycles`.
+cocycles `PadicHodge.Period.crysCocycles`.
 
 ## Main definitions and results
 
-* `New.Lift.InClass`: the class of lattices given by admissibility, allowed jumps and polynomials
+* `PadicHodge.Lift.InClass`: the class of lattices given by admissibility, allowed jumps and polynomials
   that kill inertia.
-* `New.Lift.Pairing`: an `O(1)`-valued form on `Y ⊗ L` whose coboundary is `p ^ m` times a
+* `PadicHodge.Lift.Pairing`: an `O(1)`-valued form on `Y ⊗ L` whose coboundary is `p ^ m` times a
   crystalline cocycle.
-* `New.Lift.cupOrthogonal`: the functions `Γ → L` whose cup products with crystalline cocycles of
+* `PadicHodge.Lift.cupOrthogonal`: the functions `Γ → L` whose cup products with crystalline cocycles of
   the lattices of a class are coboundaries.
-* `New.Lift.dualDefect`: the length of the crystalline cocycles of `L` modulo those in
-  `New.Lift.cupOrthogonal`.
-* `New.Period.IsPotentiallyCrystalline.index_mul_index_dual`: the sizes of Z_f(L) and Z_f(L') modulo
+* `PadicHodge.Lift.dualDefect`: the length of the crystalline cocycles of `L` modulo those in
+  `PadicHodge.Lift.cupOrthogonal`.
+* `PadicHodge.Period.IsPotentiallyCrystalline.index_mul_index_dual`: the sizes of Z_f(L) and Z_f(L') modulo
   `ℓ ^ m`.
-* `New.Period.IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal`: a divisibility of indices from
+* `PadicHodge.Period.IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal`: a divisibility of indices from
   local Tate duality, which bounds the cocycles of `L / ℓ ^ m` orthogonal to a subgroup of Z_f(L').
 
 Notions from other files, for a representation `ρ` of `Γ` on an `O`-module `T`:
-* `New.Period.IsAdmissible ρ F`: the elements of `Bmax ⊗ T` fixed by `F`-almost all `g` span
-  `Bmax ⊗ T` over `Bmax`; `New.Period.nearOne Γ` is the pull-back to `Γ` of the neighbourhoods of
+* `PadicHodge.Period.IsAdmissible ρ F`: the elements of `Bmax ⊗ T` fixed by `F`-almost all `g` span
+  `Bmax ⊗ T` over `Bmax`; `PadicHodge.Period.nearOne Γ` is the pull-back to `Γ` of the neighbourhoods of
   `1` in `G_p`.
-* `New.Period.IsPotentiallyCrystalline ρ`: `ρ` is admissible along `New.Period.nearOne Γ`.
-* `New.Period.IsKilledBy ρ s m Q`: `ρ` is potentially crystalline and `Q` evaluated at the linear
-  Frobenius `New.Period.linearFrob ρ s m` is zero.
-* `New.Period.IsWeilPair s 0`: `s` lies in the inertia group of `G_p`.
-* `New.Period.jump ρ γ u`: the multiplicity of the Hodge–Tate jump `u : ℤ` of `ρ` at the
+* `PadicHodge.Period.IsPotentiallyCrystalline ρ`: `ρ` is admissible along `PadicHodge.Period.nearOne Γ`.
+* `PadicHodge.Period.IsKilledBy ρ s m Q`: `ρ` is potentially crystalline and `Q` evaluated at the linear
+  Frobenius `PadicHodge.Period.linearFrob ρ s m` is zero.
+* `NumberFields.Period.IsWeilPair s 0`: `s` lies in the inertia group of `G_p`.
+* `PadicHodge.Period.jump ρ γ u`: the multiplicity of the Hodge–Tate jump `u : ℤ` of `ρ` at the
   `ℤ_[p]`-algebra map `γ : O → ℂ_[p]`. It is the dimension over Q̄_p (zero if infinite) of the space
   of `γ`-semilinear maps f : T → ℂ_p with f(gx) = χ(g)^(−u)·g f(x) for g near 1.
-* `New.Period.HasJumps ρ γ J`: for every integer `u`, the multiplicity `jump ρ γ u` equals the
+* `PadicHodge.Period.HasJumps ρ γ J`: for every integer `u`, the multiplicity `jump ρ γ u` equals the
   number of times `u` occurs in the multiset `J`.
 
 ## Relation to the literature
@@ -50,7 +50,7 @@ Notions from other files, for a representation `ρ` of `Γ` on an `O`-module `T`
 Known result: Local Tate duality in degree 1 as an upper bound for orthogonal cocycle groups. Only
 an inequality is proved. The bound is proved by Kummer theory and dévissage when `Γ` acts by
 elements of `ℓ`-power order. For a general finite module `M`,
-`New.DiscreteModule.local_duality_card_dvd` gives only a divisibility, by descent from an open
+`ClassField.DiscreteModule.local_duality_card_dvd` gives only a divisibility, by descent from an open
 subgroup `U` of index prime to `#M`. It takes as a hypothesis a largest orthogonal pair of cocycle
 groups over `U`, and this file supplies that pair for the reductions of crystalline cocycles
 (`h_orth`, `h_max` in `card_pairingAnnihilator_mul_card_dvd`). Perfectness of the duality and the
@@ -60,6 +60,13 @@ Duality Theorems (2nd ed. 2006), I 2.3, 2.8.
 
 See also `Lib.PadicHodge.Crystalline.Regularity` and `Lib.PadicHodge.ArtinSchreierSequence`.
 -/
+
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
+namespace PadicHodge.Lift.GalLattice
+end PadicHodge.Lift.GalLattice
+namespace PadicHodge.Selmer
+end PadicHodge.Selmer
 
 @[expose] public section
 
@@ -73,7 +80,8 @@ on twisted duals, tensor products and jointly injective maps assume that `O` is 
 over `ℤ_[p]`.
 -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 section
 
@@ -117,9 +125,9 @@ abbrev GalLattice.tateDual : GalLattice O Γ := mk (L.Carrier →ₗ[O] O) (L.ρ
 /-- The lattice `Y` lies in the class given by a filter `F` on `Γ`, a relation `K`, and finite sets
 `U g` of integers for the `ℤ_[p]`-algebra maps `g : O → ℂ_[p]`. The periods of `Y` fixed by almost
 all elements of `Γ` for the supremum of `F` and the filter 'near 1' span
-(`New.Period.IsAdmissible`); every Hodge–Tate jump of `Y` at `g` lies in `U g`; and if `K s Q` holds
+(`PadicHodge.Period.IsAdmissible`); every Hodge–Tate jump of `Y` at `g` lies in `U g`; and if `K s Q` holds
 and `toGp s` is in inertia, the polynomial `Q` over `O` kills `s` on the periods of `Y`
-(`New.Period.IsKilledBy`). For `K = ⊥` the last condition is empty. -/
+(`PadicHodge.Period.IsKilledBy`). For `K = ⊥` the last condition is empty. -/
 def InClass : Prop :=
   IsAdmissible Y.ρ (nearOne Γ ⊔ F) ∧
   (∀ (g : O →ₐ[ℤ_[p]] ℂ_[p]) (u : ℤ), jump Y.ρ g u ≠ 0 → u ∈ U g) ∧
@@ -184,9 +192,9 @@ def Pairing.IsCupCoboundary [TopologicalSpace Γ] (a : Γ → Y.Carrier) (c : Γ
 
 /-- The annihilator `L^{⊥𝒬}` of a class `𝒬` of lattices: the `O`-module of functions `c : Γ → L`
 (not assumed to be cocycles) such that for every lattice `Y` in `𝒬`, every `m`, every pairing
-`P : Y × L → ℤ/p^m(1)` (`New.Lift.Pairing`) and every crystalline cocycle `a` of `Y`
-(`New.Period.crysCocycles`), the cup product of `a` and `c` under `P` is a coboundary
-(`New.Lift.Pairing.IsCupCoboundary`). -/
+`P : Y × L → ℤ/p^m(1)` (`PadicHodge.Lift.Pairing`) and every crystalline cocycle `a` of `Y`
+(`PadicHodge.Period.crysCocycles`), the cup product of `a` and `c` under `P` is a coboundary
+(`PadicHodge.Lift.Pairing.IsCupCoboundary`). -/
 def cupOrthogonal [TopologicalSpace Γ] (𝒬 : GalLattice O Γ → Prop) (L : GalLattice O Γ) :
     Submodule O (Γ → L.Carrier) where
   carrier := {c : Γ → L | ∀ (Y : GalLattice O Γ) (P : Pairing Y L), 𝒬 Y →
@@ -398,7 +406,7 @@ lemma exists_isKilledBy_tateDual_tensor (h : InClass F K U Y) (h' : InClass F K'
     aeval_modByMonic_eq_self_of_root, eval₂_map, ← mk_X, -map_eq_zero, ← aeval_def, ← map_pow,
     aeval_X_pow, LinearMap.ext_iff, ← linearFrob_pow]
 
-end New.Lift
+end PadicHodge.Lift
 
 /-!
 ## Perfect pairings and local duality for crystalline cocycles
@@ -410,7 +418,7 @@ identifies `L'` equivariantly with the `ℤ_[ℓ]`-dual of `L`, twisted by the c
 
 section CrystallineDuality
 
-namespace New
+namespace PadicHodge
 
 open Period Lift Module LE Submodule Function crysCocycles NeZero AddSubgroup Multiset Topology Nat
   Algebra LinearMap IsDiscreteValuationRing PadicInt MulAction Equiv DFunLike IsLocalGalois Selmer
@@ -418,6 +426,7 @@ open Period Lift Module LE Submodule Function crysCocycles NeZero AddSubgroup Mu
 variable {ℓ : ℕ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ]
   {L L' : GalLattice R Γ}
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- There is a `ℤ_[ℓ]`-linear form `f` on `R` such that `(φ, x) ↦ f (φ x)` is a perfect pairing
 over `ℤ_[ℓ]` between the `R`-dual of the lattice `L` and `L`. -/
 lemma Selmer.exists_perfect_pairing :
@@ -447,6 +456,7 @@ lemma Selmer.exists_perfect_pairing :
   · simp [inv, D, ← t.eq_symm_apply, DFunLike.ext_iff, h_gen (ψ _), mul_comm]
   · simpa [inv, D] using (h_gen (t (l ∘ₗ .smulRight LinearMap.id x)) 1).symm
 
+open ClassField.Period NumberFields.Period in
 /-- The crystalline cocycles Z_f(L), Z_f(L') (`crysCocycles`) of two potentially crystalline
 lattices in duality `b` have complementary sizes: the orders of Z_f(L) / ℓᵐ Z_f(L) and Z_f(L') / ℓᵐ
 Z_f(L') multiply to `(ℓ ^ m) ^ (d (n + 2))`. Here `d` is the rank of `L` over `ℤ_[ℓ]`, and `n` is
@@ -491,6 +501,7 @@ lemma Period.IsPotentiallyCrystalline.index_mul_index_dual [𝒥 : OverGp Γ ℓ
   -- Each index is `ℓᵐ` to the power of the rank.
   simp [← pow_add, ← pow_mul, ← mul_add, h_sum, mul_assoc]
 
+open ClassField.Period NumberFields.Period in
 /-- The pairing `b` reduced modulo `ℓᵐ` gives a map from `L'` onto the dual `Hom(V, Q̄_ℓ^×)` of
 `V = L / ℓᵐ L`, with kernel `ℓᵐ L'`. -/
 lemma Period.exists_dual_reduction (b : L' ≃ₗ[ℤ_[ℓ]] Dual ℤ_[ℓ] L) {m : ℕ} {V : Type}
@@ -533,6 +544,7 @@ lemma Period.exists_dual_reduction (b : L' ≃ₗ[ℤ_[ℓ]] Dual ℤ_[ℓ] L) {
 
 variable [TopologicalSpace Γ] [𝒥 : OverGp Γ ℓ]
 
+open ClassField.Period NumberFields.Period in
 /-- Division by `l ≠ 0`: some additive `E : ℤ_ℓ → Q̄_ℓ^×`, killed by a power of `ℓ`, takes at `l z`
 the value of `zmodPowToUnits m` at the class of `z`. -/
 lemma Period.exists_div_rootOfUnity (m : ℕ) {l : ℤ_[ℓ]} (hl : l ≠ 0) :
@@ -550,6 +562,7 @@ lemma Period.exists_div_rootOfUnity (m : ℕ) {l : ℤ_[ℓ]} (hl : l ≠ 0) :
   refine ⟨E, i + m, hE, fun z ↦ ?_⟩
   simp [← E.map_nsmul, pow_add, ← hv, mul_assoc, hE, u]
 
+open ClassField.Period NumberFields.Period in
 /-- The cup product `(g, h) ↦ b (g c(h)) (a g)` of maps `a : Γ → L` and `c : Γ → L'`, reduced
 modulo `ℓᵐ` and embedded in `Q̄_ℓ^×` by `zmodPowToUnits m`. -/
 noncomputable def Period.cupModPow (b : L' ≃ₗ[ℤ_[ℓ]] Dual ℤ_[ℓ] L) (m : ℕ) (a : Γ → L) (c : Γ → L')
@@ -557,6 +570,7 @@ noncomputable def Period.cupModPow (b : L' ≃ₗ[ℤ_[ℓ]] Dual ℤ_[ℓ] L) (
   zmodPowToUnits m
     (Ideal.Quotient.mk (Ideal.span {(ℓ : ℤ_[ℓ]) ^ m}) (b (L'.ρ x.fst (c x.snd)) (a x.fst)))
 
+open ClassField.Period NumberFields.Period in
 /-- A map `s : Γ → V`, with `q : L → V` a reduction modulo `ℓᵐ`, is a continuous cocycle that is
 orthogonal under the cup product to the group `H` of maps `Γ → L'`. -/
 structure Period.IsCupOrthogonal (b : L' ≃ₗ[ℤ_[ℓ]] Dual ℤ_[ℓ] L) (m : ℕ)
@@ -567,6 +581,7 @@ structure Period.IsCupOrthogonal (b : L' ≃ₗ[ℤ_[ℓ]] Dual ℤ_[ℓ] L) (m 
   /-- The cup products of some lift of `s` with the elements of `H` are 2-coboundaries. -/
   exists_lift : ∃ a : Γ → L, q ∘ a = s ∧ ∀ c ∈ H, cupModPow b m a c ∈ B2 (unitsRep.comp 𝒥.toGp)
 
+open ClassField.Period NumberFields.Period in
 /-- Let `L`, `L'` be potentially crystalline lattices over `R`, and let `b : L' ≃ Dual L` be a
 pairing with `b (ρ' g x) (ρ g y) = χ g • b x y`. Let `q : L → V` be a `Γ`-equivariant map to a
 finite discrete `Γ`-module, and let `U` be a subgroup whose `OverGp` structure is the restriction of
@@ -608,6 +623,7 @@ lemma Period.IsPotentiallyCrystalline.exists_twist_jump_pos (hL : IsPotentiallyC
     obtain ⟨h_bound, -⟩ : -(a : ℤ) ≤ k - N ∧ k - N ≤ a := ha (k - N) (h_shift.trans_ne hk)
     nlinarith [Nat.card_pos (α := Perm V)]
 
+open ClassField.Period NumberFields.Period in
 /-- Suppose `𝒥.toGp` is an open embedding, `L` and `L'` are potentially crystalline, and `b`
 identifies `L'` with the `ℤ_[ℓ]`-dual of `L` so that `b (g x) (g y) = χ g • b x y`. If every
 Hodge–Tate jump `k` of `L'` with nonzero multiplicity (over `ℤ_[ℓ]`, at the inclusion into `ℂ_[ℓ]`)
@@ -639,6 +655,7 @@ lemma Period.IsPotentiallyCrystalline.cup_mem_B2_of_jump_pos [IsTopologicalGroup
   rw [← map_cyclotomicGp_smul E hE_tors]
   simpa [apply_mul hw, sub_add, hE, hb, Units.smul_def] using h_cob
 
+open ClassField.Period NumberFields.Period in
 /-- Suppose `𝒥.toGp` is an open embedding, `L` and `L'` are potentially crystalline, and `b`
 identifies `L'` with the `ℤ_[ℓ]`-dual of `L` so that `b (g x) (g y) = χ g • b x y`. Let `q : L → V`
 and `r : L' → V'` be `Γ`-equivariant additive maps into discrete modules, with kernels `ℓ^m L` and
@@ -662,6 +679,7 @@ lemma Period.IsPotentiallyCrystalline.card_range_reducedCocycle_mul [IsTopologic
   rw [← index_ker, ker_reducedCocycle, ← index_ker, ker_reducedCocycle,
     hL.index_mul_index_dual hL' b hb]
 
+open ClassField.Period NumberFields.Period in
 omit [TopologicalSpace Γ] in
 /-- In the local field cut out by `toGp`, of degree `n` over `ℚ_ℓ` (`n` is the index of the image of
 `𝒥.toGp`), the integers modulo `ℓ` have `ℓⁿ` elements. -/
@@ -672,6 +690,7 @@ lemma Period.card_quotient_span_localFieldOf :
   simp [(of_finite ⟨𝒥.toGp.range, 𝒥.isOpen_range.out⟩).card_quotient,
     isUniformiser_ell.card_quotient_span_eq_pow isLocalGalois_padic 1, residueCard_padic]
 
+open ClassField.Period NumberFields.Period in
 /-- For an additive map `f` and a subgroup `H` of its source, the size of the range of `f` divides
 the size of the image of `H` times the index of `H`. -/
 lemma Period.card_range_dvd_card_map_mul_index {A B : Type} [AddCommGroup A] [AddCommGroup B]
@@ -685,6 +704,7 @@ lemma Period.card_range_dvd_card_map_mul_index {A B : Type} [AddCommGroup A] [Ad
 local instance instMulSemiringActionPadicAlgCl : MulSemiringAction Γ (PadicAlgCl ℓ) :=
   MulSemiringAction.compHom (PadicAlgCl ℓ) 𝒥.toGp
 
+open ClassField.Period NumberFields.Period in
 /-- The reduction `r` of the pairing `b` modulo `ℓᵐ` is an equivariant map from `L'` to the dual
 `Hom(V, Q̄_ℓ^×)` of `V`. Here `Γ` acts on `Q̄_ℓ` through `𝒥.toGp`. -/
 lemma Period.dual_reduction_equivariant [IsLocalGalois Γ (fixedFieldOf 𝒥.toGp.range) (intQpBar ℓ)]
@@ -705,6 +725,7 @@ lemma Period.dual_reduction_equivariant [IsLocalGalois Γ (fixedFieldOf 𝒥.toG
         map_cyclotomicGp_smul u (fun _ ↦ nsmul_zmodPowToUnits _) (b x y) (𝒥.toGp g)
     _ = unitsRep (𝒥.toGp g) (r x (V.ρ g⁻¹ (q (L.ρ g y)))) := by simp [← hq_equivariant, hru]
 
+open ClassField.Period NumberFields.Period in
 /-- Local duality for potentially crystalline Galois lattices `L`, `L'` (`hL`, `hL'`), with
 `b : L' ≃ Hom(L, ℤ_ℓ)` satisfying `b (g x) (g y) = χ g • b x y`, and `𝒥.toGp` an open embedding
 (`hj`). Let `V = L / ℓᵐ L` (via `q`), whose dual is `L' / ℓᵐ L'` through `r` (the reduction of `b`).
@@ -783,6 +804,7 @@ lemma Period.IsPotentiallyCrystalline.card_pairingAnnihilator_mul_card_dvd
     _ = ((ℓ ^ m) ^ finrank ℤ_[ℓ] L) ^ (2 + 𝒥.toGp.range.index) :=
         card_range_reducedCocycle_mul (L := ⟨L, σ⟩) (L' := ⟨L', σ'⟩) hj hσ hσ' b hbσ ..
 
+open ClassField.Period NumberFields.Period in
 /-- The inequality of local duality. Suppose `𝒥.toGp` is an open embedding of `Γ` into the Galois
 group of `ℚ_ℓ`, `L` and `L'` are potentially crystalline lattices in perfect equivariant duality `b`
 into `ℤ_ℓ(1)`, and `q` presents the finite module `V = L / ℓᵐ L` as a `Γ`-module. Let `A` be the
@@ -854,7 +876,7 @@ lemma Period.IsPotentiallyCrystalline.relIndex_dvd_of_orthogonal [IsTopologicalG
     left_ne_zero_of_mul (ne_zero_of_dvd_ne_zero (NeZero.ne N) h_key)
   exact (mul_dvd_mul_iff_left h_ne).mp (h_key.trans h_count)
 
-end New
+end PadicHodge
 
 end CrystallineDuality
 

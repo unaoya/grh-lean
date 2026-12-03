@@ -6,11 +6,11 @@ public import KeyTheorems.PoincareMap.RealPlace.LargeFunction
 # The Bessel function at a real place: decay and cut
 
 The file concerns Bessel functions (`PoincareMap.IsBesselFunction`) on the real unitary group
-G₁ = `New.Shape.G₁`: bounded functions to ℂ^I that transform on the left by a character of the
-unipotent group 𝖴 = `New.Shape.Form.besselU` and by `rep` under H = U(κ). Throughout, p is a unitary
-frame that diagonalises the form, c_λ = `New.HCParam.dsCoeffInFrame` is the discrete series
-coefficient of a parameter l = 2λ with large gap (`New.HCParam.HasLargeGap`), v is a unit vector of
-ℂ^I, and e = deg·c_λ with deg = `New.HCParam.formalDegree`. F is reproduced by e if F * e = F for
+G₁ = `MatrixAlgebra.Shape.G₁`: bounded functions to ℂ^I that transform on the left by a character of the
+unipotent group 𝖴 = `MatrixAlgebra.Shape.Form.besselU` and by `rep` under H = U(κ). Throughout, p is a unitary
+frame that diagonalises the form, c_λ = `DiscreteSeries.HCParam.dsCoeffInFrame` is the discrete series
+coefficient of a parameter l = 2λ with large gap (`DiscreteSeries.HCParam.HasLargeGap`), v is a unit vector of
+ℂ^I, and e = deg·c_λ with deg = `DiscreteSeries.HCParam.formalDegree`. F is reproduced by e if F * e = F for
 the convolution `PoincareMap.convolve`: (F * e)(y) = ∫ e(a⁻¹) F(ya) da. The measure of 𝖴∖G₁ is
 `PoincareMap.besselQuotMeasure`. G₁ consists of r × r matrices with r = `𝔰.r`, ‖g‖ is the operator norm, and
 n = `𝔰.n` = ϱ + 1 with ϱ the number of hyperbolic planes of the form.
@@ -23,8 +23,8 @@ n = `𝔰.n` = ϱ + 1 with ϱ the number of hyperbolic planes of the form.
 
 Notions from other files:
 * `PoincareMap.besselLength`: for y in G₁, the infimum of ‖sy‖ + 1 over s in the Bessel subgroup S = 𝖴H
-  (`New.Shape.Form.besselS`).
-* `New.Shape.besselGraph`: the group 𝖴H as a graph, the pairs (g, k) in G₁ × U(κ) with k⁻¹g in 𝖴.
+  (`MatrixAlgebra.Shape.Form.besselS`).
+* `MatrixAlgebra.Shape.besselGraph`: the group 𝖴H as a graph, the pairs (g, k) in G₁ × U(κ) with k⁻¹g in 𝖴.
 * `PoincareMap.DiscreteSeries.besselAverage`: the function y ↦ ∫_S c_λ(x⁻¹ s y) π(s)⁻¹ v ds, where π is the
   character on 𝖴 and `rep` on H.
 * `PoincareMap.scaledBesselLength`: the larger of 1 and the length divided by b^(6n).
@@ -44,9 +44,11 @@ discrete series, 2015; Miličić, Asymptotic behavior of matrix coefficients of 
 See `New.BesselPoincare.LocalBesselSystems` for related work.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 

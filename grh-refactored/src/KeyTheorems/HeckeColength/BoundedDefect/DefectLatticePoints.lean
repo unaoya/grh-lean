@@ -31,7 +31,7 @@ the number of all flags.
 ## Main definitions and results
 
 * `HeckeColength.FrobeniusCycle.defectCone`: the real vectors of bounded defect along the simple roots.
-* `New.powerPacking`: a family of forms in the `m`-th powers of the variables, packed into one
+* `FormalSeries.powerPacking`: a family of forms in the `m`-th powers of the variables, packed into one
   polynomial.
 * `HeckeColength.FrobeniusCycle.exists_defectSlabDegrees`: the dimension of the forms of
   bounded defect is at most a number of flags times the volume of the part of a slab in which
@@ -41,7 +41,7 @@ the number of all flags.
   exponents.
 
 Notions from other files:
-* `New.parahoric`: The parahoric subgroup of a labelling τ: matrices in GL_k(W), W local, whose
+* `MatrixAlgebra.parahoric`: The parahoric subgroup of a labelling τ: matrices in GL_k(W), W local, whose
   (i,j) entry lies in the maximal ideal whenever τ(i) < τ(j).
 * `HeckeColength.FrobeniusCycle.defectConditions`: The forms F such that, for every g block diagonal with
   blocks of sizes a', k − a' and every β of defect above h along (a, a') at some letter, the
@@ -73,9 +73,10 @@ finite fields, Sém. Bourbaki 430, 1973; Okounkov, Brunn–Minkowski inequality 
 The lower Iwahori subgroup is `parahoric W Fin.val`.
 -/
 
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
+
 @[expose] public section
 
-open New
 
 section FlagsAndVolume
 

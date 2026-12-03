@@ -14,11 +14,15 @@ scale before multiplication by `π_p`.
 Source: undetermined.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace CyclotomicTower
 
-namespace CMLattice
+end CyclotomicTower
+namespace ThetaFunction.CMLattice
+open CyclotomicTower
 
 variable {d p : ℕ} [PrimeSevenModEight d] [Fact p.Prime]
 
@@ -32,7 +36,8 @@ lemma varpiValuation_mul_add_one_of_inert (h_inert : chiK d p = -1) :
   rw [varpiValuation_of_inert h_inert, h_factor]
   field_simp [sub_ne_zero.2 hp.ne']
 
-end CMLattice
+end ThetaFunction.CMLattice
+namespace CyclotomicTower
 
 /-- Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation
 `ρ_p = varpiValuation d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if
@@ -56,4 +61,4 @@ lemma norm_pow_succ_div_mul_piPrimeInt (d : ℕ) [PrimeSevenModEight d] {p : ℕ
     Real.rpow_add (by positivity), Real.rpow_add (by positivity), Real.rpow_one, div_inv_eq_mul,
     ← Real.rpow_mul_natCast (by positivity), Nat.cast_add, Nat.cast_one]
 
-end New
+end CyclotomicTower

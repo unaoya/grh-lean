@@ -8,9 +8,14 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basi
 Adic and Gauss filtrations control the coefficients of polynomial substitutions and matrix products.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
+namespace FormalSeries.IsRealFiltration
+end FormalSeries.IsRealFiltration
+
 @[expose] public section
 
-namespace New
+namespace FormalSeries
 
 /-! ### Filtrations and Gauss weights -/
 
@@ -211,6 +216,6 @@ lemma le_weight_of_mem_gaussFiltration_zero {σ : Type*} {ω : σ → ℝ} {t : 
 
 end MatrixBounds
 
-end New
+end FormalSeries
 
 end

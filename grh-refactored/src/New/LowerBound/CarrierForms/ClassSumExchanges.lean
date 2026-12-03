@@ -14,6 +14,8 @@ public import New.NumberTheory.Twists.CriticalPairs
 Successive exchanges identify the comparison integral with the carrier form.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -80,7 +82,7 @@ lemma exponent_add_mainPairPoint_le_liftWeight (v : D.Φ) :
   have h_w : D.k + D.t + 1 ≤ D.liftWeight j v := D.k_add_t_add_one_le_liftWeight j v
   grind [mainPairPoint]
 
-lemma chiMLocal_zpow_eq_one_of_not_isChosen (n : ℤ) (w : New.FinPlace D.E) (hw : ¬D.IsChosen w) :
+lemma chiMLocal_zpow_eq_one_of_not_isChosen (n : ℤ) (w : NumberFields.FinPlace D.E) (hw : ¬D.IsChosen w) :
     (D.chiMLocal ^ n) w = 1 := by
   rw [Pi.pow_apply, D.chiMLocal_eq_one_of_not_isChosen hw, one_zpow]
 
@@ -138,16 +140,17 @@ noncomputable def heckeValueProd (ϑ : D.Twist) : ℂ :=
 end New.Data
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-!
 ## Equal-rank theta class sums and the twisted carrier identity
 
-The first two exchanges, for characters that are tame for a modulus 𝔪 (`New.Exchange.IsTameFor`).
+The first two exchanges, for characters that are tame for a modulus 𝔪 (`Weil.Exchange.IsTameFor`).
 Here m is positive. The two exchange lemmas also assume that m is even; the lemma on conjugating a
 constant class sum does not.
 
 Notation: θ_{a,b}[Ψ,P] is the theta kernel with characters a, b, a function Ψ on matrices mod 𝔪 and
-a polynomial P. I_m is the standard definite space, `New.stdClassSum` is the class sum on it, and
+a polynomial P. I_m is the standard definite space, `AutomorphicForm.stdClassSum` is the class sum on it, and
 `stdLevel` is the integral level. υ is the splitting character restricted to U(1).
 -/
 
@@ -408,8 +411,8 @@ abbrev enlargedSpace : Space D.E (FirstFactorIndex j) (padSigns j ⊕ᵥ 1) :=
     (stdSpace D.E (Fin (2 * D.m + (D.m - j)))))).sum (stdSpace D.E D.FlatIndex)
 
 /-- The point `(g, 1, 1, h♭)` of `U(W')`, with `h♭` the class of the index `i`. -/
-abbrev enlargedPoint (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) :
-    New.G D.E (n := FirstFactorIndex j) (padSigns j ⊕ᵥ 1) :=
+abbrev enlargedPoint (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) :
+    UnitaryGroups.G D.E (n := FirstFactorIndex j) (padSigns j ⊕ᵥ 1) :=
   .sum (.sum (g, 1), (1, i.rowChoice.classRep))
 
 /-- The list of the positive, then the negative basis vectors of `W = E^{3m} ⊕ W'`. -/
@@ -473,7 +476,7 @@ definite space on `FirstFactorIndex j`. The characters are `twistedChiMPow ϑ j 
 and the polynomial is `stackedDetProd` of the constant rows `constantRows` of `i`, read through the
 bijection `posEquiv j` between its column indices and the positive part of the basis. It is taken at
 the point `(h', g, 1, 1, h♭)` of `U(W)` and the point `h` of `U(V″)`. -/
-def thirdExchangeKernel (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j))
+def thirdExchangeKernel (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j))
     (Ψ : Matrix (FirstFactorIndex j) (D.CarrierIndex ⊕ FirstFactorIndex j)
       (D.twistModulus ϑ 2).ResidueRing → ℂ)
     (h' : Gf D.E D.CarrierIndex) (h : Gf D.E (FirstFactorIndex j)) : ℂ :=
@@ -486,7 +489,7 @@ def thirdExchangeKernel (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G
 /-- The left side of the third exchange: the class sum over `U(V″)` of the kernel with the datum
 `(x' x″) ↦ χ' (det x″) ψ^inv_Λ (x″⁻¹ x')`, summed over the classes `h'` of `E^{3m}` against the
 coefficients `carrierCoeff` at `h'`. -/
-def thirdExchangeLeftSide (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) : ℂ :=
+def thirdExchangeLeftSide (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
   stdClassSum (stdLevel D.E D.CarrierIndex) fun h' ↦ carrierCoeff D.m (twistedChiMPow ϑ j) h' *
     stdClassSum (stdLevel D.E (FirstFactorIndex j)) (thirdExchangeKernel (bases := bases) ϑ j i g (fun x ↦
       twistedChiMod ϑ j x.toCols₂.det *
@@ -554,7 +557,7 @@ lemma matchedPoly_constantRows (bases : D.ShortRowBases) (i : D.RowChoice) :
 -- Keeps definitional checks from unfolding `Finset.prod`.
 seal Finset.prod in
 /-- Let `D` be admissible data over the CM field `D.E`, `ϑ` a twist, `j` a lift index, `g` a point
-of the adelic group `New.G D.E (D.signsW j)` of `W_j = D.spaceW j`, and `i : ChoiceIndex j` a
+of the adelic group `UnitaryGroups.G D.E (D.signsW j)` of `W_j = D.spaceW j`, and `i : ChoiceIndex j` a
 choice: a matrix `Λ = i.matrix` modulo `ϖ²` (`ϖ` the product of the chosen places), a class `h♭` of
 the definite group `U(W♭)` and lists of rows. The left side integrates, over the unitary group of
 the space `S = signedSpace` of signature `(2m, m)` modulo its rational points (`quotMeasure`), the
@@ -570,8 +573,8 @@ integral with the datum `ψ_Λ` modulo `ϖ²`, and the left side is `#GL_{3m}(�
 carrier has full level, so every translate gives the same integral.
 Formerly `integral_carrierForm_mul_eq_card_mul_choiceFn`. -/
 lemma integral_carrierForm_mul_eq_card_mul_traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j)
-    (g : New.G D.E (D.signsW j)) :
-    ∫ x : New.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
+    (g : UnitaryGroups.G D.E (D.signsW j)) :
+    ∫ x : UnitaryGroups.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
       modKernel (signedSpace D.E (1 ⊕ᵥ -1)) (enlargedSpace j) (upsilonU1 ^ D.m) (carrierChar j)
         (D.twistModulus ϑ 2) (invariantTraceChar ϑ j i.matrix)
         (carrierTracePolynomial j bases i.rowChoice)
@@ -601,7 +604,7 @@ The right-hand side is the integral of `carrierForm` against a theta kernel.
 Formerly `exists_mul_thirdExchangeLeftSide_eq_choiceFn`. -/
 lemma exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases : D.ShortRowBases) : ∃ (C : ℂ) (c : D.Twist → ℂ), ∀ ϑ : D.Twist,
     ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧
-    ∀ (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)),
+    ∀ (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)),
       c ϑ * thirdExchangeLeftSide (bases := bases) ϑ j i g = traceDatumCarrierPeriod (bases := bases) j i g := by
   -- Apply `exists_classSum_eq_thetaIntegral_up_to_scale` to `W = E^{3m} ⊕ W'`, `V″` and the space
   -- of signature `(2m, m)`, and sum it over the classes of `E^{3m}`;
@@ -689,7 +692,7 @@ counts `colsPlus`. The coordinates of this vector are formed from the kernels at
 of `W` other than `W_j`. -/
 lemma stdClassSum_thirdExchangeKernel_productDatum (bases : D.ShortRowBases) {a : Type} [Fintype a]
     (w : Matrix a (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing) (i : ChoiceIndex j)
-    (g : New.G D.E (D.signsW j)) (h : Gf D.E (FirstFactorIndex j)) :
+    (g : UnitaryGroups.G D.E (D.signsW j)) (h : Gf D.E (FirstFactorIndex j)) :
     stdClassSum (stdLevel D.E D.CarrierIndex) (fun h' : Gf D.E D.CarrierIndex ↦ carrierCoeff D.m
       (twistedChiMPow ϑ j) h' * thirdExchangeKernel (bases := bases) ϑ j i g (productDatum ϑ j w i.matrix) h' h) =
     modKernelStdSpace (D.spaceW j) (D.descentPair ϑ j).charW (firstFactorChar ϑ j)
@@ -733,7 +736,7 @@ lemma stdClassSum_thirdExchangeKernel_productDatum (bases : D.ShortRowBases) {a 
       renameRowsCols_stackedDetProd_eq_sum j _ (D.shortRows (bases := bases) _) inl (inr ∘ inr)
   · -- the points, entry by entry
     apply G.ext_adeleMatrix
-    simp [← ext_iff, Prod.ext_iff, funext_iff, New.U.sum, regroupEquiv, Matrix.one_apply]
+    simp [← ext_iff, Prod.ext_iff, funext_iff, MatrixAlgebra.U.sum, regroupEquiv, Matrix.one_apply]
     aesop (add simp regroupEquiv)
 
 -- Keeps definitional checks from unfolding `Finset.prod`.
@@ -753,7 +756,7 @@ right the level is `rowFixingLevel`, cut out by the matrices that are `1` in the
 lemma stdClassSum_thirdExchangeKernel_eq_productDatum (bases : D.ShortRowBases) {a : Type} [Fintype a]
     {w : Matrix a (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing} {i : ChoiceIndex j}
     {u : Matrix D.CarrierIndex a (D.untwistedModulus 2).ResidueRing} (hw : u * w = i.matrix)
-    (g : New.G D.E (D.signsW j)) (h' : Gf D.E D.CarrierIndex) :
+    (g : UnitaryGroups.G D.E (D.signsW j)) (h' : Gf D.E D.CarrierIndex) :
     stdClassSum (stdLevel D.E (FirstFactorIndex j)) (thirdExchangeKernel (bases := bases) ϑ j i g
       (fun x : Matrix (FirstFactorIndex j) (D.CarrierIndex ⊕ FirstFactorIndex j)
         (D.twistModulus ϑ 2).ResidueRing ↦
@@ -779,7 +782,7 @@ with the vectors `leftSideSeries ϑ j i h`. -/
 lemma thirdExchangeLeftSide_eq_kernelClassSum (bases : D.ShortRowBases) {a : Type} [Fintype a]
     {w : Matrix a (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing} {i : ChoiceIndex j}
     {u : Matrix D.CarrierIndex a (D.untwistedModulus 2).ResidueRing} (hw : u * w = i.matrix)
-    (g : New.G D.E (D.signsW j)) :
+    (g : UnitaryGroups.G D.E (D.signsW j)) :
     thirdExchangeLeftSide (bases := bases) ϑ j i g = kernelClassSum (D.descentPair ϑ j) (firstFactorChar ϑ j) w
       (.trans .inl .inl)
       (leftSideSeries (bases := bases) ϑ j i) g := by
@@ -804,11 +807,11 @@ open Matrix Rows Function Exchange
 open NumberField (InfinitePlace)
 variable {P : Parameters} {D : Data P} {j : D.LiftIndex}
 
-/-- A good form `F` on `W_j`, as a function on `U(W_j)`, lies in `New.Rows.rapidOfLevel` for every
+/-- A good form `F` on `W_j`, as a function on `U(W_j)`, lies in `ThetaLift.Rows.rapidOfLevel` for every
 level `a` divisible by `New.Data.piM`: it is automorphic of level `a` and rapidly decreasing. -/
 lemma goodForm_mem_rapidOfLevel (F : D.GoodForm (D.spaceW j))
     {a : NumberField.RingOfIntegers D.E} (ha : D.piM ∣ a) :
-    (F : New.G D.E (D.signsW j) → ℂ) ∈ rapidOfLevel (D.spaceW j) a := by
+    (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) ∈ rapidOfLevel (D.spaceW j) a := by
   obtain ⟨⟨⟨f, hf_form⟩, hf_principal⟩, -⟩ := F
   have h_level : HasLevel f D.chosenLevel := Space.mem_levelSpace_formRep_iff.1 hf_principal
   exact ⟨hf_form.mem_rapidAutomorphicForm D.isCuspKernel_typeKernel_paramW,
@@ -855,7 +858,7 @@ lemma polyVector_letterPoly_mem_holomorphicData (ξ : WeylIndexFamily
 `kernelClassSum` for the trivial twist, at the level cut out by the rows of `Λ = i.matrix`.
 Formerly `exists_choiceFn_eq_mul_kernelClassSum`. -/
 lemma exists_traceDatumCarrierPeriod_eq_mul_kernelClassSum (bases : D.ShortRowBases) (i : ChoiceIndex j) :
-    ∃ c : ℂ, traceDatumCarrierPeriod (bases := bases) j i = fun g : New.G D.E (D.signsW j) ↦
+    ∃ c : ℂ, traceDatumCarrierPeriod (bases := bases) j i = fun g : UnitaryGroups.G D.E (D.signsW j) ↦
       c * kernelClassSum (D.descentPair (1 : D.Twist) j) (firstFactorChar (1 : D.Twist) j) i.matrix
         (.trans .inl .inl) (leftSideSeries (bases := bases) (1 : D.Twist) j i) g := by
   obtain ⟨C, c, h_third⟩ := exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod (bases := bases) j
@@ -866,7 +869,7 @@ lemma exists_traceDatumCarrierPeriod_eq_mul_kernelClassSum (bases : D.ShortRowBa
 is automorphic of level `D.piM ^ 2` and rapidly decreasing.
 Formerly `mul_choiceFn_mem_rapidOfLevel`. -/
 lemma mul_traceDatumCarrierPeriod_mem_rapidOfLevel (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j)) (i : ChoiceIndex j) :
-    (F : New.G D.E (D.signsW j) → ℂ) * traceDatumCarrierPeriod (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
+    (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) * traceDatumCarrierPeriod (bases := bases) j i ∈ rapidOfLevel (D.spaceW j) (D.piM ^ 2) := by
   -- `𝖥_i` is a finite combination of kernels of `(W_j, V″)` with data modulo `ϖ²`.
   obtain ⟨c, h_series⟩ := exists_traceDatumCarrierPeriod_eq_mul_kernelClassSum (bases := bases) i
   simp only [h_series, kernelClassSum, classSum, finsum_eq_sum_of_fintype,

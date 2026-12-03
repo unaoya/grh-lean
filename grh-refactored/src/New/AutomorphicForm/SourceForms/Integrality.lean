@@ -11,6 +11,8 @@ The integral ramified source consists of those forms whose gauge is at most one
 at every prime and every p-adic place.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

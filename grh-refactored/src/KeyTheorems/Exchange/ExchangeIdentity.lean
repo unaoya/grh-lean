@@ -24,14 +24,14 @@ these give the exchange theorem for finite data given by functions on matrices o
 * `Exchange.exchange_identity`: the exchange theorem for matched finite data and all compatible splitting characters.
 
 Notions from other files:
-* `New.PairFock E s t` is the Fock space of real data for a pair of spaces with signs `s`, `t`. A
-  vector is a Schwartz vector (`New.Exchange.IsSchwartzVector`) if all its moments `fockMoment N v`
+* `Weil.PairFock E s t` is the Fock space of real data for a pair of spaces with signs `s`, `t`. A
+  vector is a Schwartz vector (`Weil.Exchange.IsSchwartzVector`) if all its moments `fockMoment N v`
   are finite.
-* `New.Exchange.thetaIntegral S T a b f` is the function g ↦ ∫ θ^{S,T}_{a,b}(f)(g,h) dh on U(S), the
-  integral of the theta kernel `New.pairTheta` over [U(T)]. `Exchange.ramifiedThetaIntegral` and
+* `Weil.Exchange.thetaIntegral S T a b f` is the function g ↦ ∫ θ^{S,T}_{a,b}(f)(g,h) dh on U(S), the
+  integral of the theta kernel `Weil.pairTheta` over [U(T)]. `Exchange.ramifiedThetaIntegral` and
   `Exchange.conjugateRamifiedThetaIntegral` are its cases for a datum v ⊗ Φ: Φ is read at the ramified places of a
   tame character, or Φ of the transpose is read at their conjugates.
-* `New.Exchange.SplitTameChar.semilocalChar` is the character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as
+* `Weil.Exchange.SplitTameChar.semilocalChar` is the character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as
   an idele supported on S, extended by 0 to non-invertible elements.
 * `Exchange.lValueProd` is the number `L_*(e)` = (∏_{w ∈ S} Nw)^(e²) · ∏_{z=1}^{e}
   |L^S(z, ν)|²; `Exchange.lValueProdInt` extends it to integers by `L_*(-e) = L_*(e)⁻¹`.
@@ -50,7 +50,7 @@ Notions from other files:
 Source: new. The exchange identity for matched functions, shown for this proof. The references below
 concern ingredients.
 
-Let V and V' be hermitian spaces of type `New.Space` over a CM field with `New.WeilData` whose ranks
+Let V and V' be hermitian spaces of type `UnitaryGroups.Space` over a CM field with `Weil.WeilData` whose ranks
 and negative signs add up to those of W, which has q negative signs, with 2q + 2 ≤ rk W and rk
 V − rk V' = 2e ≥ 0, and let the weights μ satisfy rk W ≤ 2μ + 2q. Then theta integrals over U(V) and
 U(V') agree on matched ramified data up to a nonzero constant c, so theta lifts can be exchanged.
@@ -63,16 +63,18 @@ The regularized Siegel–Weil formula (second term identity) and the Rallis inne
 2014.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open FiniteGL
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 section ExchangeTheorem
 

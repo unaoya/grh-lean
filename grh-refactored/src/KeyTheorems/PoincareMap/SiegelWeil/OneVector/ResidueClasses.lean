@@ -22,12 +22,14 @@ Source: undetermined. General facts on classes modulo a lattice at a finite plac
 recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors.IntegralPlace
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory ENNReal Fintype Place Set Function SemilocalField
 

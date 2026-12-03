@@ -8,46 +8,46 @@ public import Mathlib.Data.Fintype.Inv
 # Schur matrices, the standard basis of ∇, its weights and the highest vector
 
 Polynomials are taken in the entries of an array y with rows (τ, a). Here κ_τ(h) is the number of
-columns of height h at the place τ; `New.rankAt n τ` = |n_τ|, and
-λ = `New.diagramWeight (rankAt n) κ` has λ(τ, k) = Σ_{k<h<|n_τ|} κ_τ(h). The products
-b_i = `New.nablaBasis` of minors of y along standard fillings form a basis of the module
-∇ = `New.nablaFamily` of Borel semi-invariants. The Schur matrix S_κ(z) = `New.schur κ z` of a
+columns of height h at the place τ; `FormalSeries.rankAt n τ` = |n_τ|, and
+λ = `MatrixAlgebra.diagramWeight (rankAt n) κ` has λ(τ, k) = Σ_{k<h<|n_τ|} κ_τ(h). The products
+b_i = `SchurModule.nablaBasis` of minors of y along standard fillings form a basis of the module
+∇ = `SchurModule.nablaFamily` of Borel semi-invariants. The Schur matrix S_κ(z) = `SchurModule.schur κ z` of a
 family of matrices z_τ records the expansion of b'_i(zy); for square z this gives a polynomial
-representation of ∏_τ GL(n_τ), which `New.weylRep` twists by integer powers of determinants. For one
+representation of ∏_τ GL(n_τ), which `SchurModule.weylRep` twists by integer powers of determinants. For one
 place and a one-row shape, S_κ over ℂ is a symmetric power, and, over a topological ring, S_κ(z) is
 continuous in z for square z.
 
 ## Main definitions and results
 
-* `New.linearIndependent_nablaBasis`, `New.range_nablaCombination`: the b_i form a basis of ∇ over
+* `SchurModule.linearIndependent_nablaBasis`, `SchurModule.range_nablaCombination`: the b_i form a basis of ∇ over
   every commutative ring.
-* `New.sum_schur_smul_nablaBasis`, `New.GL.schur_eq_of_expansion`: row i of S_κ(z) is characterised
+* `SchurModule.sum_schur_smul_nablaBasis`, `SchurModule.GL.schur_eq_of_expansion`: row i of S_κ(z) is characterised
   by the expansion of b'_i(zy) in the products b_j(y) ∏_τ det(y_τ)^{d_τ}, with
-  d = `New.schurDetExp`.
-* `New.schur_map`, `New.schur_mul_left`, `New.schur_mul_right`, `New.schur_apply_eq_prod`: base
+  d = `MatrixAlgebra.schurDetExp`.
+* `SchurModule.schur_map`, `SchurModule.schur_mul_left`, `SchurModule.schur_mul_right`, `SchurModule.schur_apply_eq_prod`: base
   change, multiplicativity, and the product over the places τ.
-* `New.schur_diagonal`, `New.weyl_character`: diagonal matrices and Weyl's character formula.
-* `New.weylRep κ e` is the matrix representation of `∏ τ, GL (n τ) R` of weight `(κ, e)`: the Schur
-  matrix `New.schur κ g` twisted by the powers `det (g τ) ^ e τ`, with integer exponents `e τ`.
-* `New.map_nablaBasis_eq_map_weylKernel_mul_weylEval`: fix enumerations e_τ of the rows. Let φ be a
-  linear form with φ(b_i) ≠ 0 only if λ(τ, e_τ(a)) ≤ `New.tableauWeight` i τ a for every row (τ, a).
-  Then φ(b_i) = φ(k)·b_i(y). Here y is the permutation array of e (`New.permArray`), and k is the
-  kernel `New.weylKernel` at y, a substitution (`New.rowSubst`) of the product `New.highestPoly` of
+* `SchurModule.schur_diagonal`, `SchurModule.weyl_character`: diagonal matrices and Weyl's character formula.
+* `SchurModule.weylRep κ e` is the matrix representation of `∏ τ, GL (n τ) R` of weight `(κ, e)`: the Schur
+  matrix `SchurModule.schur κ g` twisted by the powers `det (g τ) ^ e τ`, with integer exponents `e τ`.
+* `SchurModule.map_nablaBasis_eq_map_weylKernel_mul_weylEval`: fix enumerations e_τ of the rows. Let φ be a
+  linear form with φ(b_i) ≠ 0 only if λ(τ, e_τ(a)) ≤ `SchurModule.tableauWeight` i τ a for every row (τ, a).
+  Then φ(b_i) = φ(k)·b_i(y). Here y is the permutation array of e (`MatrixAlgebra.permArray`), and k is the
+  kernel `SchurModule.weylKernel` at y, a substitution (`MatrixAlgebra.rowSubst`) of the product `SchurModule.highestPoly` of
   leading minors, with value k(y) = 1. So on the span of the b_i, φ is determined by its value on k.
 
 Notions from other files:
-* `New.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
+* `SchurModule.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
   coordinates of b'_i(zy) in the family b_j(y)·∏_τ det(y_τ)^{d_τ}. Here b'_i and b_j are the
-  standard basis polynomials in the rows n' and n, and d is given by `New.schurDetExp`.
-* `New.rowSubst`: For matrices z_τ of size n'_τ×n_τ, the algebra homomorphism f ↦ f(zy) sending
+  standard basis polynomials in the rows n' and n, and d is given by `MatrixAlgebra.schurDetExp`.
+* `MatrixAlgebra.rowSubst`: For matrices z_τ of size n'_τ×n_τ, the algebra homomorphism f ↦ f(zy) sending
   variable y_{(τ,b),i} to Σ_a z_τ(b,a) y_{(τ,a),i}.
-* `New.WeylIndexFamily`: The type of families choosing, for each place τ, a filling in the chosen
+* `SchurModule.WeylIndexFamily`: The type of families choosing, for each place τ, a filling in the chosen
   standard set with rows n_τ, heights below |n_τ| and multiplicities κ_τ.
-* `New.schurDetExp`: The natural number κ_τ(|n_τ|) if |n_τ| < |n'_τ|, and 0 otherwise, as a function
+* `MatrixAlgebra.schurDetExp`: The natural number κ_τ(|n_τ|) if |n_τ| < |n'_τ|, and 0 otherwise, as a function
   of the place τ.
-* `New.FitsRanks`: For row families n and n', the condition, at every place τ, that |n_τ| ≤ |n'_τ|
+* `MatrixAlgebra.FitsRanks`: For row families n and n', the condition, at every place τ, that |n_τ| ≤ |n'_τ|
   and κ_τ(h) = 0 for |n_τ| < h < |n'_τ|.
-* `New.detPow`: The product over places τ of the determinant of the variables in all rows of block τ
+* `SchurModule.detPow`: The product over places τ of the determinant of the variables in all rows of block τ
   (fixed enumeration) and first |n_τ| columns, raised to e_τ.
 
 ## Relation to the literature
@@ -58,12 +58,17 @@ Known; see `Lib.GLn.SchurModule.MinorBasis` for sources.
 /-!
 ## The standard basis of ∇ and Schur matrices
 
-Rectangular z_τ, of size n'_τ × n_τ, are allowed under the condition `New.FitsRanks`.
+Rectangular z_τ, of size n'_τ × n_τ, are allowed under the condition `MatrixAlgebra.FitsRanks`.
 -/
+
+open FormalSeries MatrixAlgebra SchurModule
+
+namespace MatrixAlgebra.FitsRanks
+end MatrixAlgebra.FitsRanks
 
 @[expose] public section
 
-namespace New
+namespace SchurModule
 
 open MvPolynomial Finset Matrix «GL» Submodule Equiv Fintype Function Sigma
 
@@ -94,11 +99,11 @@ lemma prod_tableauPoly_mem_nabla [DecidableEq Φ]
   exact minorProduct_mem_nabla I
 
 /-- Let ι be a finite alphabet and fix a shape with `k h` columns of height h for each h < M. A
-filling (`New.Tableau ι M k`) assigns to each column an h-tuple in ι, with no ordering condition.
+filling (`SchurModule.Tableau ι M k`) assigns to each column an h-tuple in ι, with no ordering condition.
 Some finite set s of fillings satisfies two conditions: (a) over every commutative ring, the minor
 products of the fillings in s form a basis of the span of all minor products; (b) for every
 enumeration e of ι and every x : ι → ℂ, (Σ_{T∈s} x^T)·a_0(x) = a_λ(x), where x^T is the product of x
-over the entries of T, a is the alternant `New.GL.alternant`, and λ(i) = Σ_{i<h<M} k(h). -/
+over the entries of T, a is the alternant `SchurModule.GL.alternant`, and λ(i) = Σ_{i<h<M} k(h). -/
 lemma exists_isTableauBasis {ι : Type} [Fintype ι] {M : ℕ} {k : ℕ → ℕ} :
     ∃ s : Finset (Tableau ι M k), IsTableauBasis s := by
   classical
@@ -143,7 +148,7 @@ lemma isTableauBasis_epsilon {ι : Type} [Fintype ι] {M : ℕ} {k : ℕ → ℕ
     IsTableauBasis (Classical.epsilon IsTableauBasis : Finset (Tableau ι M k)) :=
   Classical.epsilon_spec exists_isTableauBasis
 
-/-- The minor products of the chosen fillings `New.BasisTableau` are linearly independent over
+/-- The minor products of the chosen fillings `SchurModule.BasisTableau` are linearly independent over
 every ring. -/
 lemma linearIndependent_basisTableau {ι : Type} [Fintype ι] [DecidableEq ι] {M : ℕ} {k : ℕ → ℕ}
     (R : Type) [CommRing R] :
@@ -239,7 +244,7 @@ omit [Fintype Φ]
   [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, Fintype (n' τ)] [∀ τ : Φ, DecidableEq (n' τ)] in
 /-- For I a tuple of |n_τ| rows of n'_τ, the substitution y ↦ zy sends the minor on rows I
 (determinant of the variables in rows (τ, I a) and columns 0, …, |n_τ|−1) to det(z_τ[I, ·]) times
-the minor on the rows of n_τ, both taken in the fixed enumeration `New.GL.rowEquivFin n τ` of
+the minor on the rows of n_τ, both taken in the fixed enumeration `SchurModule.GL.rowEquivFin n τ` of
 n_τ. -/
 lemma GL.rowSubst_minor (z : ∀ τ : Φ, Matrix (n' τ) (n τ) R) (τ : Φ)
     (I : Fin (Fintype.card (n τ)) → n' τ) :
@@ -341,7 +346,7 @@ lemma nabla_le_span_nablaBasis_mul_detPow (e : Φ → ℕ) :
     minorProduct, tableauPoly, prod_univ_sum, prod_smul, sum_mul, smul_sum,
     ← mul_smul] using! h_prod
 
-/-- The map `New.GL.nablaCombination` κ, which sends coefficients to the linear combination of the
+/-- The map `SchurModule.GL.nablaCombination` κ, which sends coefficients to the linear combination of the
 basis minor products b_i, is injective. -/
 lemma GL.nablaCombination_injective : Injective (nablaCombination (R := R) (n := n) κ) :=
   linearIndependent_nablaBasis.fintypeLinearCombination_injective
@@ -361,8 +366,8 @@ lemma range_nablaCombination : (nablaCombination κ).range = nablaFamily R n κ 
     simpa [nablaFamily, nablaCombination] using
       nabla_le_span_nablaBasis_mul_detPow (R := R) (n := n) (κ := κ) 0
 
-/-- For f in ∇ = `New.nablaFamily`, the coordinates chosen by `invFun` of the linear combination map
-`New.GL.nablaCombination` give back f as a combination of the basis products b_i. -/
+/-- For f in ∇ = `SchurModule.nablaFamily`, the coordinates chosen by `invFun` of the linear combination map
+`SchurModule.GL.nablaCombination` give back f as a combination of the basis products b_i. -/
 lemma sum_coords_nablaBasis {f : MatrixPoly (Sigma n) R} (hf : f ∈ nablaFamily R n κ) :
     ∑ i : WeylIndexFamily n κ, invFun (nablaCombination κ) f i • nablaBasis R n κ i = f :=
   invFun_eq (range_nablaCombination.ge hf)
@@ -406,10 +411,11 @@ lemma GL.coord_mem_of_coeff_mem (A : AddSubgroup R) (e : Φ → ℕ) {f : Matrix
 
 /-! ### Characterisation of Schur matrices and diagonal matrices -/
 
+open MatrixAlgebra.FitsRanks in
 omit [Fintype Φ] [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- A family of row types fits itself: no height lies strictly between |n_τ| and |n_τ|. -/
 @[simp]
-lemma FitsRanks.refl : FitsRanks n n κ := by grind
+lemma _root_.MatrixAlgebra.FitsRanks.refl : FitsRanks n n κ := by grind
 
 omit [Fintype Φ] [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- For equal row families no extra power of the determinants occurs. -/
@@ -417,8 +423,8 @@ omit [Fintype Φ] [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 lemma schurDetExp_self : schurDetExp n n κ = 0 := funext (by simp [schurDetExp])
 
 /-- Let M be a matrix whose row i gives coordinates of b'_i(zy) in the family
-b_j(y)·∏_τ det(y_τ)^{d_τ}, with b, b' the basis products `New.nablaBasis` for the rows n and n' and
-d = `New.schurDetExp`. Then M is the Schur matrix S_κ(z): the family is linearly independent, so
+b_j(y)·∏_τ det(y_τ)^{d_τ}, with b, b' the basis products `SchurModule.nablaBasis` for the rows n and n' and
+d = `MatrixAlgebra.schurDetExp`. Then M is the Schur matrix S_κ(z): the family is linearly independent, so
 these coordinates are unique. -/
 lemma GL.schur_eq_of_expansion {M : Matrix (WeylIndexFamily n' κ) (WeylIndexFamily n κ) R}
     {z : ∀ τ : Φ, Matrix (n' τ) (n τ) R}
@@ -446,7 +452,7 @@ lemma schur_diagonal_eq_prod :
 
 /-- Weyl's character formula over ℂ, for polynomial weights and with the Vandermonde denominator
 cleared. Let e_τ enumerate the a_τ rows at each place τ, let x_τ be complex numbers indexed by these
-rows, and let λ = `New.diagramWeight`, so λ(τ, k) = Σ_{k<h<|n_τ|} κ_τ(h). The trace of the Schur
+rows, and let λ = `MatrixAlgebra.diagramWeight`, so λ(τ, k) = Σ_{k<h<|n_τ|} κ_τ(h). The trace of the Schur
 matrix `schur κ` of the diagonal matrices diag(x_τ), times the product over τ of the Vandermonde
 determinants of x_τ ∘ e_τ, is the product over τ of the determinants of the matrices with (i, j)
 entry x_τ(e_τ(i))^{λ(τ, a_τ − 1 − j) + j}. -/
@@ -542,7 +548,7 @@ lemma schur_map (h_fits : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' τ) (n
   simpa [rowSubst, map_bind₁, minor, ← C_mul', RingHom.map_det] using
     congrArg (MvPolynomial.map (φ : R →+* S)) (sum_schur_smul_nablaBasis h_fits z i)
 
-/-- Entrywise form of `New.schur_map`: φ applied to an entry of S_κ(z) is the same entry of the
+/-- Entrywise form of `SchurModule.schur_map`: φ applied to an entry of S_κ(z) is the same entry of the
 Schur matrix of the matrices with entries φ(z_τ(a, b)). -/
 lemma map_schur (h_fits : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' τ) (n τ) R)
     [FunLike F R S] [RingHomClass F R S] (φ : F) (i : WeylIndexFamily n' κ)
@@ -653,7 +659,7 @@ lemma schur_smul (h_fits : FitsRanks n n' κ) (t : Φ → R) (z : ∀ τ : Φ, M
   -- A scalar is a diagonal matrix, whose Schur matrix is again a scalar.
   simp [smul_eq_diagonal_mul, schur_mul_left h_fits, sum_range, ← pow_mul, ← prod_pow_eq_pow_sum]
 
-end New
+end SchurModule
 
 /-! ## Schur representations twisted by determinants -/
 
@@ -661,7 +667,7 @@ end New
 the number of columns of height h < |n_τ| at the place τ, and the integer e_τ is the last entry of
 μ_τ. The monoid homomorphism sends a family g of invertible matrices g_τ ∈ GL(n_τ, R) to ∏_τ
 det(g_τ)^{e_τ} times the Schur matrix S_κ(g). -/
-noncomputable def New.weylRep {Φ R : Type} [CommRing R] [Fintype Φ] [DecidableEq Φ]
+noncomputable def SchurModule.weylRep {Φ R : Type} [CommRing R] [Fintype Φ] [DecidableEq Φ]
     {n : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] (κ : Φ → ℕ → ℕ)
     (e : Φ → ℤ) :
     ((τ : Φ) → GL (n τ) R) →* Matrix (WeylIndexFamily n κ) (WeylIndexFamily n κ) R :=
@@ -674,17 +680,17 @@ noncomputable def New.weylRep {Φ R : Type} [CommRing R] [Fintype Φ] [Decidable
 /-!
 ## Weights of the basis, evaluation vectors, the highest basis vector, one-row shapes
 
-Weights of the standard basis b_i = `New.nablaBasis` of the module ∇ = `New.nablaFamily`.
+Weights of the standard basis b_i = `SchurModule.nablaBasis` of the module ∇ = `SchurModule.nablaFamily`.
 
-* `New.sum_tableauWeight_le`: the weight of each b_i is dominated by the partition
-  λ = `New.diagramWeight`.
-* `New.schur_mulVec_weylEval`: the Schur matrix of z carries the vector of values b_j(y)
-  (`New.weylEval`) to the vector of values at zy, up to a power of determinants of y.
-* `New.map_nablaBasis_eq_map_weylKernel_mul_weylEval`: a linear form that sees only basis vectors of
-  highest weight is determined by its value on the kernel `New.weylKernel`.
+* `SchurModule.sum_tableauWeight_le`: the weight of each b_i is dominated by the partition
+  λ = `MatrixAlgebra.diagramWeight`.
+* `SchurModule.schur_mulVec_weylEval`: the Schur matrix of z carries the vector of values b_j(y)
+  (`SchurModule.weylEval`) to the vector of values at zy, up to a power of determinants of y.
+* `SchurModule.map_nablaBasis_eq_map_weylKernel_mul_weylEval`: a linear form that sees only basis vectors of
+  highest weight is determined by its value on the kernel `SchurModule.weylKernel`.
 -/
 
-namespace New
+namespace SchurModule
 
 variable {Φ : Type}
   {R : Type} [CommRing R] [Fintype Φ]
@@ -694,7 +700,7 @@ variable {Φ : Type}
 
 open MvPolynomial Finset Matrix «GL» Equiv Fintype
 
-/-- Let i be a family of chosen standard fillings (`New.WeylIndexFamily`). At a place τ, the column
+/-- Let i be a family of chosen standard fillings (`SchurModule.WeylIndexFamily`). At a place τ, the column
 j of height h of the filling i_τ is an h-tuple of rows; its entries are distinct. -/
 lemma tableau_col_injective [DecidableEq Φ] (i : WeylIndexFamily n κ) (τ : Φ) (h : Fin (rankAt n τ))
     (j : Fin (κ τ h)) :
@@ -710,16 +716,16 @@ lemma tableau_col_injective [DecidableEq Φ] (i : WeylIndexFamily n κ) (τ : Φ
   exact prod_eq_zero (mem_univ τ) (prod_eq_zero (mem_univ h) (prod_eq_zero (mem_univ j) h_minor))
 
 omit [Fintype Φ] in
-/-- Let i be a family of chosen standard fillings (`New.WeylIndexFamily`) and τ a place. The number
-`New.tableauWeight i τ a` of entries of i_τ equal to the row a, summed over all rows a, is the
+/-- Let i be a family of chosen standard fillings (`SchurModule.WeylIndexFamily`) and τ a place. The number
+`SchurModule.tableauWeight i τ a` of entries of i_τ equal to the row a, summed over all rows a, is the
 number of boxes Σ_{h<|n_τ|} h·κ_τ(h). -/
 lemma sum_tableauWeight (i : WeylIndexFamily n κ) (τ : Φ) :
     ∑ a : n τ, tableauWeight i τ a = ∑ h ∈ range (rankAt n τ), h * κ τ h := by
   simp [sum_comm, sum_range, mul_comm, tableauWeight, sum_card_fiberwise_eq_card_filter]
 
-/-- Let i be a family of chosen standard fillings (`New.WeylIndexFamily`) and A a set of rows at the
-place τ. Write λ = `New.diagramWeight`, so λ(τ,k) = Σ_{k<h<|n_τ|} κ_τ(h).
-(a) The number of entries of i_τ lying in A (counted by `New.tableauWeight`) is at most
+/-- Let i be a family of chosen standard fillings (`SchurModule.WeylIndexFamily`) and A a set of rows at the
+place τ. Write λ = `MatrixAlgebra.diagramWeight`, so λ(τ,k) = Σ_{k<h<|n_τ|} κ_τ(h).
+(a) The number of entries of i_τ lying in A (counted by `SchurModule.tableauWeight`) is at most
 Σ_{k<|A|} λ(τ,k).
 (b) If equality holds, every entry of a column of height h ≤ |A| lies in A. -/
 lemma sum_tableauWeight_le [DecidableEq Φ] (i : WeylIndexFamily n κ) (τ : Φ) (A : Finset (n τ)) :
@@ -759,7 +765,7 @@ lemma sum_tableauWeight_le [DecidableEq Φ] (i : WeylIndexFamily n κ) (τ : Φ)
 omit [Fintype Φ] [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, Fintype (n' τ)]
   [∀ τ : Φ, DecidableEq (n' τ)] in
 /-- Let z_τ be matrices of size n'_τ×n_τ, y an array over R with rows (τ, a), and f a polynomial
-in an array with rows (τ, b). Then `New.rowSubst z f` evaluated at y is f evaluated at the product
+in an array with rows (τ, b). Then `MatrixAlgebra.rowSubst z f` evaluated at y is f evaluated at the product
 array zy, whose entry at row (τ, b) and column k is Σ_a z_τ(b,a)·y((τ,a),k). -/
 lemma GL.eval_rowSubst (z : ∀ τ : Φ, Matrix (n' τ) (n τ) R) (y : ((τ : Φ) × n τ) × ℕ → R)
     (f : MatrixPoly ((τ : Φ) × n' τ) R) :
@@ -786,11 +792,11 @@ lemma schur_mulVec_weylEval [DecidableEq Φ]
   -- Evaluate at `y` the expansion `b'_i(zy) = Σ_j S(z)_{ij} b_j(y) ∏ det(y_τ)^{d_τ}` of
   -- `sum_schur_smul_nablaBasis`, one row `i` at a time.
   funext i
-  simpa [weylEval, GL.eval_rowSubst, mulVec, dotProduct, mul_sum, mul_rotate'] using
+  simpa [weylEval, GL.eval_rowSubst, mulVec, dotProduct, mul_sum, mul_rotate', mul_comm, mul_left_comm] using
     congrArg (eval y) (sum_schur_smul_nablaBasis h_fits z i)
 
-/-- Suppose the sizes fit κ (`New.FitsRanks`) and the determinant exponents `New.schurDetExp` are
-all zero. Then the Schur matrix S_κ(z) carries the evaluation vector `New.weylEval` at y to the
+/-- Suppose the sizes fit κ (`MatrixAlgebra.FitsRanks`) and the determinant exponents `MatrixAlgebra.schurDetExp` are
+all zero. Then the Schur matrix S_κ(z) carries the evaluation vector `SchurModule.weylEval` at y to the
 evaluation vector at the product array zy. -/
 lemma schur_mulVec_weylEval_of_schurDetExp_eq_zero [DecidableEq Φ] (h_fits : FitsRanks n n' κ)
     (h_detExp : schurDetExp n n' κ = 0) (z : (τ : Φ) → Matrix (n' τ) (n τ) R)
@@ -801,16 +807,16 @@ lemma schur_mulVec_weylEval_of_schurDetExp_eq_zero [DecidableEq Φ] (h_fits : Fi
   simp [← schur_mulVec_weylEval h_fits, h_detExp]
 
 omit [∀ τ : Φ, DecidableEq (n τ)] in
-/-- For every array y over R with rows (τ, a), the kernel `New.weylKernel` at y lies in the module
-∇ = `New.nablaFamily` of Borel semi-invariants: it is a substitution of the product of leading
-minors `New.highestPoly`. -/
+/-- For every array y over R with rows (τ, a), the kernel `SchurModule.weylKernel` at y lies in the module
+∇ = `SchurModule.nablaFamily` of Borel semi-invariants: it is a substitution of the product of leading
+minors `SchurModule.highestPoly`. -/
 lemma weylKernel_mem_nablaFamily [DecidableEq Φ] (y : ((τ : Φ) × n τ) × ℕ → R) :
     weylKernel n κ y ∈ nablaFamily R n κ := by
   rw [weylKernel, highestPoly]
   exact rowSubst_mem_nabla _ prod_tableauPoly_mem_nabla
 
 /-- Let e_τ enumerate the rows at each place τ, and let y be the permutation array of e
-(`New.permArray`): y((τ,a),k) is 1 if e_τ(a) = k and 0 otherwise. The kernel `New.weylKernel` at
+(`MatrixAlgebra.permArray`): y((τ,a),k) is 1 if e_τ(a) = k and 0 otherwise. The kernel `SchurModule.weylKernel` at
 y, evaluated at y, equals 1. -/
 lemma GL.eval_weylKernel_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) :
     (weylKernel n κ (permArray fun (τ : Φ) (a : n τ) ↦ (e τ a : ℕ))).eval
@@ -821,10 +827,10 @@ lemma GL.eval_weylKernel_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     tableauPoly, minor, AlgHom.map_det, Matrix.map, RingHom.map_det]
 
 /-- Let e_τ enumerate the rows at each place τ, and let y be the permutation array of e
-(`New.permArray`). Let i be a family of chosen standard fillings (`New.WeylIndexFamily`) in which
+(`MatrixAlgebra.permArray`). Let i be a family of chosen standard fillings (`SchurModule.WeylIndexFamily`) in which
 every entry of a column of height k of i_τ has position below k in the enumeration e_τ. Then the
-basis vector b_i = `New.nablaBasis` is its value b_i(y) (`New.weylEval`) times the kernel
-`New.weylKernel` at y. -/
+basis vector b_i = `SchurModule.nablaBasis` is its value b_i(y) (`SchurModule.weylEval`) times the kernel
+`SchurModule.weylKernel` at y. -/
 lemma nablaBasis_eq_weylEval_smul_weylKernel_of_lt (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (i : WeylIndexFamily n κ)
     (h_lt : ∀ (τ : Φ) (k : Fin (rankAt n τ)) (j : Fin (κ τ k)) (s : Fin k),
@@ -852,9 +858,9 @@ lemma nablaBasis_eq_weylEval_smul_weylKernel_of_lt (e : ∀ τ : Φ, n τ ≃ Fi
     aesop
 
 /-- Let e_τ enumerate the rows at each place τ, and let y be the permutation array of e
-(`New.permArray`). If, for a family i of chosen standard fillings, some entry of a column of height
+(`MatrixAlgebra.permArray`). If, for a family i of chosen standard fillings, some entry of a column of height
 k of i_τ has position at least k in the enumeration e_τ, then the value b_i(y) of the basis vector
-(`New.weylEval`) is zero. -/
+(`SchurModule.weylEval`) is zero. -/
 lemma weylEval_permArray_eq_zero_of_le (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (i : WeylIndexFamily n κ) (τ : Φ) (k : Fin (rankAt n τ)) (j : Fin (κ τ k)) (s : Fin k)
     (h_le : k ≤ e τ ((i τ).val k j s)) :
@@ -872,11 +878,11 @@ lemma weylEval_permArray_eq_zero_of_le (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n 
   exact prod_eq_zero (mem_univ τ) (prod_eq_zero (mem_univ k) (prod_eq_zero (mem_univ j) h_minor))
 
 /-- Let e_τ enumerate the rows at each place τ, let i be a family of chosen standard fillings
-(`New.WeylIndexFamily`) with basis vector b_i = `New.nablaBasis`, and let φ be an R-linear form on
+(`SchurModule.WeylIndexFamily`) with basis vector b_i = `SchurModule.nablaBasis`, and let φ be an R-linear form on
 polynomials. Suppose that φ(b_i) ≠ 0 only when, at each row (τ, a), the number of entries of i_τ
-equal to a (`New.tableauWeight`) is at least λ(τ, e_τ(a)), where λ = `New.diagramWeight`. Then
-φ(b_i) = φ(k)·b_i(y), where y is the permutation array of e (`New.permArray`), k is the kernel
-`New.weylKernel` at y, and b_i(y) = `New.weylEval`. -/
+equal to a (`SchurModule.tableauWeight`) is at least λ(τ, e_τ(a)), where λ = `MatrixAlgebra.diagramWeight`. Then
+φ(b_i) = φ(k)·b_i(y), where y is the permutation array of e (`MatrixAlgebra.permArray`), k is the kernel
+`SchurModule.weylKernel` at y, and b_i(y) = `SchurModule.weylEval`. -/
 lemma map_nablaBasis_eq_map_weylKernel_mul_weylEval [DecidableEq Φ]
     (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     (i : WeylIndexFamily n κ) (φ : MatrixPoly (Σ τ : Φ, n τ) R →ₗ[R] R)
@@ -1020,15 +1026,15 @@ lemma oneRowMonomialEquiv_spec {a : ℕ} {m σ : Type} [Fintype m] [DecidableEq 
   rw [← h_bij.sum_comp (fun β : Monomials σ a ↦ f.coeff β • monomial (β : σ →₀ ℕ) 1)] at h_subst
   simpa [f, hφ, monomial_eq, reindex_equiv q, symPowMatrix, linSubst, rowSubst] using h_subst
 
-end New
+end SchurModule
 
 /-! ## Continuity of Schur matrices -/
 
-/-- Over a topological ring R, the Schur matrix S_κ(g) = `New.schur κ g` of a family g of square
-matrices g_τ of size n_τ is continuous in g: by base change (`New.schur_map`) each of its entries is
+/-- Over a topological ring R, the Schur matrix S_κ(g) = `SchurModule.schur κ g` of a family g of square
+matrices g_τ of size n_τ is continuous in g: by base change (`SchurModule.schur_map`) each of its entries is
 a polynomial in the entries of g. -/
 @[fun_prop]
-lemma New.continuous_schur {Φ : Type} {n : Φ → Type} {κ : Φ → ℕ → ℕ} {R : Type} [Fintype Φ]
+lemma SchurModule.continuous_schur {Φ : Type} {n : Φ → Type} {κ : Φ → ℕ → ℕ} {R : Type} [Fintype Φ]
     [DecidableEq Φ] [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] [CommRing R]
     [TopologicalSpace R] [IsTopologicalRing R] :
     Continuous (schur κ : (∀ τ : Φ, Matrix (n τ) (n τ) R) →

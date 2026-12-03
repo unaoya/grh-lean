@@ -10,6 +10,8 @@ public import NumberTheory.ProductFormula.ProductFormula
 The volume estimate for the target lattice and injectivity of the lift on it.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

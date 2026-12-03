@@ -14,25 +14,25 @@ ED = sys.argv[1] if len(sys.argv) > 1 else "grh"  # 版（既定は grh）
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from depgraph import Graph, md_table, STUDY  # noqa: E402
 
-ROOT = "New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul"
+ROOT = "CyclotomicTower.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul"
 
 # 部品：名前 → (役割, 根の宣言)
 PARTS = collections.OrderedDict([
     ("A 枠から θ の積の引き戻し", ("(a) 恒等式：タイトなフレームの一次写像で θ の積を引き戻し、テータ関数にして、ヴェイユのモデルのベクトル F を作る",
-        ["New.Parameters.exists_isResolutionProduct_of_isTightFrame"])),
+        ["CyclotomicTower.Parameters.exists_isResolutionProduct_of_isTightFrame"])),
     ("B 真空の展開（フーリエ反転）", ("(a) 恒等式＋(b) 係数の整数性：整な真空を F の平行移動の p 整な一次結合に書く",
-        ["New.Parameters.intVacuum_eq_sum_of_fourierRepresentatives"])),
+        ["CyclotomicTower.Parameters.intVacuum_eq_sum_of_fourierRepresentatives"])),
     ("C 一つの曲線の整数性", ("(b) 整数性：θ の平行移動を δ̄ 倍した点で読むと θ^N × 整な級数",
-        ["New.CMLattice.twistedTranslateThetaProdQuotient_spec"])),
+        ["ThetaFunction.CMLattice.twistedTranslateThetaProdQuotient_spec"])),
     ("D フレームの存在（p と素な長さ）", ("(c) と前提：長さが p と素なタイトなフレーム",
-        ["New.Parameters.isTightFrame_sumElim_inv_pow_orbit"])),
+        ["CyclotomicTower.Parameters.isTightFrame_sumElim_inv_pow_orbit"])),
     ("E 分解の整数性", ("(c) 恒等の分解 u_j が p の上で整",
-        ["New.Parameters.finiteImage_singleCoordDivVector_mem", "New.IsTightFrame.isResolution"])),
+        ["CyclotomicTower.Parameters.finiteImage_singleCoordDivVector_mem", "ThetaFunction.IsTightFrame.isResolution"])),
     ("F つなぎ", ("有理点への置き換え、周期への写り、thetaMultiples への所属",
-        ["New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter",
-         "New.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice",
-         "New.Parameters.mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod",
-         "New.Parameters.finHeisenbergOp_rho_eq_smul"])),
+        ["CyclotomicTower.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter",
+         "CyclotomicTower.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice",
+         "CyclotomicTower.Parameters.mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod",
+         "CyclotomicTower.Parameters.finHeisenbergOp_rho_eq_smul"])),
 ])
 
 

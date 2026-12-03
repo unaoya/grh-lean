@@ -15,41 +15,48 @@ public import Foundations.Analysis.General.ComplexGaussians.GaussianIntegral
 This file treats the modulus `M ^ c Q`, where `M` and `Q` are the products of two families of places
 (the chosen places and the twist places) and `c` is a natural number. For a principal modulus
 `(star g)` and a vector `x` with `g x` integral, it writes the translate of the vacuum by `x` as a
-combination of the data `New.modDatum` of indicator functions of classes.
+combination of the data `Weil.modDatum` of indicator functions of classes.
 
 ## Main definitions and results
 
-* `New.Rows.places_levelModulus`: for `c ≠ 0` the places dividing `M ^ c Q` are the places of `M`
+* `Weil.Rows.places_levelModulus`: for `c ≠ 0` the places dividing `M ^ c Q` are the places of `M`
   and of `Q`.
-* `New.isSchwartzBruhat_residueDatum`: the function `New.residueDatum w f` (`f` of the reductions
+* `Weil.isSchwartzBruhat_residueDatum`: the function `UnitaryGroups.residueDatum w f` (`f` of the reductions
   at the places `w i` on matrices integral there, `0` elsewhere) is Schwartz–Bruhat
-  (`New.IsSchwartzBruhat`) if no `w i` is conjugate to a `w j`.
-* `New.Rows.liftFn_eq_residueDatum`, `New.exists_modulus_places_eq`: it is the lift of a function
-  modulo a modulus `New.Modulus`, an ideal prime to its conjugate, with the same set of places;
+  (`Weil.IsSchwartzBruhat`) if no `w i` is conjugate to a `w j`.
+* `Weil.Rows.liftFn_eq_residueDatum`, `Weil.exists_modulus_places_eq`: it is the lift of a function
+  modulo a modulus `NumberFields.Modulus`, an ideal prime to its conjugate, with the same set of places;
   such a modulus exists if no `w i` is conjugate to a `w j`.
-* `New.finVecModDatumPhase_spec`: if `𝔪 = (star g)` and `g x` is integral, the
-  translate of the vacuum by `x` is a combination of the data `New.modDatum` of the indicator
+* `Weil.finVecModDatumPhase_spec`: if `𝔪 = (star g)` and `g x` is integral, the
+  translate of the vacuum by `x` is a combination of the data `Weil.modDatum` of the indicator
   functions of classes modulo `𝔪`, with coefficients obtained by applying
-  `New.stdLattice.selfDualAddChar` to `New.finVecModDatumPhase` for a section of reduction.
+  `Weil.stdLattice.selfDualAddChar` to `Weil.finVecModDatumPhase` for a section of reduction.
 
 Notions from other files:
-* `New.Modulus.liftFn`: A function Ψ of vectors mod 𝔪, read on finite adelic vectors: Ψ of the
-  reduction if the vector is integral at the places of 𝔪 (`New.Modulus.places`), and 0 otherwise.
+* `NumberFields.Modulus.liftFn`: A function Ψ of vectors mod 𝔪, read on finite adelic vectors: Ψ of the
+  reduction if the vector is integral at the places of 𝔪 (`NumberFields.Modulus.places`), and 0 otherwise.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.LevelPlaces
+end AutomorphicForm.LevelPlaces
+namespace NumberFields.Modulus
+end NumberFields.Modulus
+
 @[expose] public section
 
-namespace New
+namespace Weil
 
 /-!
 ## The level modulus of a set of chosen places and its places
 
-For chosen places `S` (`New.LevelPlaces`: two finite families, with products `M` and `Q`, no place
-conjugate to itself or to another), `New.LevelPlaces.levelModulus S c b` is the modulus `M ^ c Q` or
+For chosen places `S` (`AutomorphicForm.LevelPlaces`: two finite families, with products `M` and `Q`, no place
+conjugate to itself or to another), `AutomorphicForm.LevelPlaces.levelModulus S c b` is the modulus `M ^ c Q` or
 `M ^ c`, according to `b`.
 -/
 
@@ -59,6 +66,7 @@ open Matrix NumberField Ideal IsPrime Set Finset Rows
 
 variable {E : Type} [Field E] [NumberField E] {ι : Type*} [Fintype ι] {u : ι → FinPlace E}
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- The product of finitely many places `u i` of `E` is contained in the prime of a place `w` if and
 only if `w` is one of the `u i`. -/
 lemma Rows.prod_places_le_iff {w : FinPlace E} :
@@ -67,9 +75,10 @@ lemma Rows.prod_places_le_iff {w : FinPlace E} :
 
 variable [IsCMField E] (S : LevelPlaces E)
 
+open AutomorphicForm.LevelPlaces in
 /-- The modulus M^c·Q if b is true and M^c otherwise, with M and Q the products of the places
-`New.LevelPlaces.chosenPlace` and `New.LevelPlaces.twistPlace` of S. -/
-noncomputable def LevelPlaces.levelModulus (c : ℕ) (b := true) : Modulus E where
+`AutomorphicForm.LevelPlaces.chosenPlace` and `AutomorphicForm.LevelPlaces.twistPlace` of S. -/
+noncomputable def _root_.AutomorphicForm.LevelPlaces.levelModulus (c : ℕ) (b := true) : Modulus E where
   ideal :=
     (∏ i : S.ChosenIndex, (S.chosenPlace i).1) ^ c *
       if b then ∏ i : S.TwistIndex, (S.twistPlace i).1 else 1
@@ -89,19 +98,22 @@ noncomputable def LevelPlaces.levelModulus (c : ℕ) (b := true) : Modulus E whe
     obtain ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ := And.intro (h_place w hw) (h_place (star w) hw')
     exact h_conj i j (by rw [hi, hj])
 
+open AutomorphicForm.LevelPlaces in
 /-- The modulus M·Q is the product of the chosen places and the twist places of S. -/
-lemma LevelPlaces.ideal_levelModulus_one :
+lemma _root_.AutomorphicForm.LevelPlaces.ideal_levelModulus_one :
     (S.levelModulus 1).ideal =
       ∏ i : S.ChosenIndex ⊕ S.TwistIndex, ((S.chosenPlace ⊕ᵥ S.twistPlace) i).asIdeal := by
   simp [LevelPlaces.levelModulus]
 
+open AutomorphicForm.LevelPlaces in
 /-- The modulus M is the product of the chosen places of S. -/
-lemma LevelPlaces.ideal_levelModulus_one_false :
+lemma _root_.AutomorphicForm.LevelPlaces.ideal_levelModulus_one_false :
     (S.levelModulus 1 false).ideal = ∏ i : S.ChosenIndex, (S.chosenPlace i).asIdeal := by
   simp [LevelPlaces.levelModulus]
 
 variable {S}
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- Let `S` be a choice of chosen places and twist places of `E`, with products `M` and `Q`. For
 `c ≠ 0` (the instance `NeZero c`), the places that divide the modulus `S.levelModulus c = M ^ c Q`
 are the chosen places and the twist places. -/
@@ -114,21 +126,24 @@ lemma Rows.places_levelModulus {c : ℕ} [NeZero c] :
   rw [w.isPrime.mul_le, pow_le_iff (NeZero.ne c), prod_places_le_iff, prod_places_le_iff]
   simp
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- For c ≠ 0 and a place dividing M or Q, the reduction from the residue ring modulo M^c·Q to the
 residue field at that place. -/
 noncomputable abbrev Rows.levelResidueAt {c : ℕ} [NeZero c] (i : S.ChosenIndex ⊕ S.TwistIndex) :
     (S.levelModulus c).ResidueRing →+* ResField ((S.chosenPlace ⊕ᵥ S.twistPlace) i) :=
   modulusResidue (S.levelModulus c) (places_levelModulus.ge ⟨i, rfl⟩)
 
+open NumberFields.Modulus in
 /-- If the ideal of 𝔪 is the product of the primes u i, then every u i divides 𝔪. -/
-lemma Modulus.mem_places_of_ideal_eq_prod {𝔪 : Modulus E}
+lemma _root_.NumberFields.Modulus.mem_places_of_ideal_eq_prod {𝔪 : Modulus E}
     (h𝔪 : 𝔪.ideal = ∏ i : ι, (u i).asIdeal) (i : ι) : u i ∈ 𝔪.places :=
   h𝔪.trans_le (prod_places_le_iff.2 ⟨i, rfl⟩)
 
+open NumberFields.Modulus in
 /-- The injectivity in the Chinese remainder theorem: if the ideal of 𝔪 is the product of the
 distinct primes u i, two matrices over O_E/𝔪 are equal if and only if their reductions at every
 u i are equal. -/
-lemma Modulus.matrix_eq_iff_map_modulusResidue_eq {𝔪 : Modulus E} (hu : u.Injective)
+lemma _root_.NumberFields.Modulus.matrix_eq_iff_map_modulusResidue_eq {𝔪 : Modulus E} (hu : u.Injective)
     (h𝔪 : 𝔪.ideal = ∏ i : ι, (u i).asIdeal) {a b : Type*} {x y : Matrix a b 𝔪.ResidueRing} :
     x = y ↔
       ∀ i : ι,
@@ -161,6 +176,7 @@ variable {n n' E : Type} [Field E] [NumberField E] [IsCMField E]
   (f : ((i : ι) → Matrix n' n (ResField (w i))) → ℂ) [Fintype n] [DecidableEq n] [Fintype n']
   [DecidableEq n'] {x : n' × n → 𝔸f E} {𝔪 : Modulus E}
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- For a place `w` dividing the modulus `𝔪` and an element `k` of the integral finite adelic
 unitary group `stdLevel E n`, reducing `k` modulo `𝔪` (`reductionGL`) and then modulo `w`
 (`modulusResidue`) is the reduction `stdLevel.reduceAt w k` of `k` at `w`. -/
@@ -171,9 +187,10 @@ lemma Rows.reductionGL_map_modulusResidue (𝔪 : Modulus E) {w : FinPlace E} (h
   ext i j
   exact modulusResidue_reduction 𝔪 h _
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
 omit [DecidableEq n] [DecidableEq n'] in
-/-- If the places of `𝔪` are the `w i`, then `New.residueDatum w f` (`f` of the reductions at the
-`w i` on matrices integral there, `0` elsewhere) is the lift `New.Modulus.liftFn` to adelic vectors
+/-- If the places of `𝔪` are the `w i`, then `UnitaryGroups.residueDatum w f` (`f` of the reductions at the
+`w i` on matrices integral there, `0` elsewhere) is the lift `NumberFields.Modulus.liftFn` to adelic vectors
 of the function that sends a matrix `T` modulo `𝔪` to `f` of the reductions `modulusResidue` of `T`
 at the `w i`; `vecToMatrix` reads a vector indexed by `n' × n` as a matrix. -/
 lemma Rows.liftFn_eq_residueDatum {𝔪 : Modulus E} (h_places : places 𝔪 = range w)
@@ -226,7 +243,7 @@ variable {n n' E : Type} [Field E] [CMType E] {ι : Type*} [Fintype ι] {w : ι 
   (V : Space E n s) (V' : Space E n' s')
 
 omit [WeilData E] in
-/-- If no `w i` is conjugate to a `w j`, then `New.residueDatum w f` (`f` of the reductions at the
+/-- If no `w i` is conjugate to a `w j`, then `UnitaryGroups.residueDatum w f` (`f` of the reductions at the
 `w i` on matrices integral there, `0` elsewhere) is Schwartz–Bruhat at the places `w i`: it depends
 only on the components there and, as a function of these, is locally constant of compact support. -/
 lemma isSchwartzBruhat_residueDatum (hw : ∀ i j : ι, star (w i) ≠ w j) :
@@ -235,12 +252,12 @@ lemma isSchwartzBruhat_residueDatum (hw : ∀ i j : ι, star (w i) ≠ w j) :
   rw [← h𝔪, ← liftFn_eq_residueDatum h𝔪 f]
   exact isSchwartzBruhat_liftFn 𝔪 _
 
-/-- The datum `New.modDatum` of a function `Ψ` on matrices modulo `𝔪` with the Gaussian
+/-- The datum `Weil.modDatum` of a function `Ψ` on matrices modulo `𝔪` with the Gaussian
 `Fock.vacVector` as real part is what the operator `schrodingerOp` of the lift of `Ψ` (`vecToMatrix`
 reads vectors as matrices) makes of the vacuum `vacElem` of `V.hom V' = Hom(V, V')`. Here
 `V : Space E n s` and `V' : Space E n' s'` have signs `s`, `s'` (units ±1), and `E` carries a CM
 type (`CMType E`) and Weil data (`WeilData E`). For a function `Φ` on finite adelic vectors,
-`New.Space.schrodingerOp W P Φ` is the operator on `𝒮 W` (the space on which `W.ϱ` acts, which
+`UnitaryGroups.Space.schrodingerOp W P Φ` is the operator on `𝒮 W` (the space on which `W.ϱ` acts, which
 contains the vacuum `vacElem`) that realizes `Φ` at the places `P`: the combination of Heisenberg
 translations whose counterpart in the Schrödinger model at `P` carries the indicator of the integral
 vectors to `Φ`, if there is one. -/
@@ -325,4 +342,4 @@ lemma finVecModDatumPhase_spec {g : 𝓞 E} (h_ideal : 𝔪.ideal = span {star g
 
 end ResidueDataApi
 
-end New
+end Weil

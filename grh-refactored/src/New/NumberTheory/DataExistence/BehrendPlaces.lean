@@ -12,6 +12,11 @@ The resulting powers specify infinite places of class `-1`. The estimates
 bound the size of the set and exclude the prescribed three-term configurations.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
 namespace New
@@ -115,14 +120,16 @@ lemma behrendExponents_spec {n H L o : ℕ} (hL : 0 < L) (ho : (L * H) ^ n ≤ o
   exact (eq_of_add_mul_eq_of_sum_sq_eq hα hα' (fun l ↦ mod_cast congrFun h_mean l)
     (hu_sq.trans hv_sq.symm) (hv_sq.trans hw_sq.symm)).imp (congrArg _) (congrArg _)
 
+open CyclotomicTower.Parameters in
 /-- Two-adic exponent of the base conductor. -/
-def Parameters.baseTwoExponent (P : Parameters) : ℕ := P.q₀.factorization 2
+def _root_.CyclotomicTower.Parameters.baseTwoExponent (P : Parameters) : ℕ := P.q₀.factorization 2
 
+open CyclotomicTower.Parameters in
 /-- The infinite places `P.Φ s` of `E = P.E s` form the group `(ℤ/q₁)ˣ`, `q₁ = P.q₁ s`;
 `P.placeOfInt s ν` is the place of the residue of an integer `ν` prime to `q₁`, and `P.placeClass`
 reduces a place modulo a divisor of `q₁`. The place of `g = 1 + 3 l₀ q₀`, where `q₀ = P.q₀` and
 `l₀ = 3 ^ (⌊log₃ s⌋ + 4)`, has order `2 ^ s` modulo some power `2 ^ (s + v)` that divides `q₁`. -/
-lemma Parameters.baseTwoExponent_spec (P : Parameters) (s : ℕ) :
+lemma _root_.CyclotomicTower.Parameters.baseTwoExponent_spec (P : Parameters) (s : ℕ) :
     let v := P.baseTwoExponent
     (2 ^ (s + v) ∣ P.q₁ s) ∧ ∀ hv : 2 ^ (s + v) ∣ P.q₁ s,
       orderOf (P.placeClass hv (P.placeOfInt s (3 * l₀ s * P.q₀ + 1 : ℕ))) = 2 ^ s := by
@@ -147,9 +154,10 @@ lemma Parameters.baseTwoExponent_spec (P : Parameters) (s : ℕ) :
   push_cast
   ring_nf
 
+open CyclotomicTower.Parameters in
 /-- Let `y` be a place whose class modulo the part of `q₁` prime to the prime `ℓ` is `± ℓ ^ i`.
 Then the square of its class modulo every divisor of `q₁` prime to `ℓ` is `ℓ ^ (2 i)`. -/
-lemma Parameters.placeClass_sq_eq (P : Parameters) {s ℓ i q : ℕ} (hℓ : ℓ.Prime) {y : P.Φ s} {ε : ℤˣ}
+lemma _root_.CyclotomicTower.Parameters.placeClass_sq_eq (P : Parameters) {s ℓ i q : ℕ} (hℓ : ℓ.Prime) {y : P.Φ s} {ε : ℤˣ}
     (hy : (P.placeClass (Nat.ordCompl_dvd (P.q₁ s) ℓ) y).val = (ε : ℤ) * ℓ ^ i) (hq : q ∣ P.q₁ s)
     (h_coprime : ℓ.Coprime q) : (P.placeClass hq y).val ^ 2 = (ℓ : ZMod q) ^ (2 * i) := by
   have h_dvd : q ∣ ordCompl[ℓ] (P.q₁ s) :=
@@ -172,16 +180,18 @@ lemma modEq_orderOf_of_div_pow_eq {G : Type*} [CommGroup G] {g : G} {e₁ e₂ e
         simpa only [← pow_mul, ← pow_add, mul_comm e₂] using h_eq
     _ = g ^ (a * e₁ + b * e₃ + e₁ * b) := by ring_nf
 
+open CyclotomicTower.Parameters in
 /-- Places obtained by applying the Behrend exponents to the chosen generator. -/
-noncomputable def Parameters.behrendPlaces (P : Parameters) (s n H : ℕ) : Finset (P.Φ s) :=
+noncomputable def _root_.CyclotomicTower.Parameters.behrendPlaces (P : Parameters) (s n H : ℕ) : Finset (P.Φ s) :=
   let g := P.placeOfInt s (3 * l₀ s * P.q₀ + 1 : ℕ)
   (behrendExponents n H (2 * l₀ s)).image fun e ↦ P.placeOfInt s (-1) * g ^ e
 
+open CyclotomicTower.Parameters in
 /-- If `(2 l₀ H) ^ n ≤ 2 ^ s` and `2 l₀ (L + 1) < 2 ^ s`, the set `P.behrendPlaces s n H`
 has at least `H ^ n / (n H ^ 2)` places of class `-1` modulo `q₀`. It is sparse for primes `ℓ ≤ L`
 because it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`,
 modulo the part of `q₁` prime to `ℓ`. -/
-lemma Parameters.behrendPlaces_spec (P : Parameters) {s n H L : ℕ}
+lemma _root_.CyclotomicTower.Parameters.behrendPlaces_spec (P : Parameters) {s n H L : ℕ}
     (h_room : (2 * l₀ s * H) ^ n ≤ 2 ^ s) (hL : 2 * l₀ s * (L + 1) < 2 ^ s) :
     let T := P.behrendPlaces s n H
     (∀ σ ∈ T, P.placeClass (P.q₀.dvd_mul_right (towerDeg s)) σ = -1) ∧
@@ -262,16 +272,18 @@ open scoped Classical in
 noncomputable def sparseBoxExponent (s n : ℕ) (W : ℝ) : ℕ :=
   lastIndex s fun k ↦ (2 ^ n : ℝ) ^ k ≤ 2 ^ s / W ∧ 2 ^ s / W < (2 ^ n : ℝ) ^ (k + 1)
 
+open CyclotomicTower.Parameters in
 /-- Sparse set at the specified weight scale. -/
-noncomputable def Parameters.sparsePlaces (P : Parameters) (s n : ℕ) (W : ℝ) : Finset (P.Φ s) :=
+noncomputable def _root_.CyclotomicTower.Parameters.sparsePlaces (P : Parameters) (s n : ℕ) (W : ℝ) : Finset (P.Φ s) :=
   P.behrendPlaces s n (2 ^ sparseBoxExponent s n W)
 
+open CyclotomicTower.Parameters in
 /-- **A large sparse set of places.** The infinite places `P.Φ s` of `E = P.E s` form the group
 `(ℤ/q₁)ˣ`. Let `0 < n`, `1 ≤ W ≤ 2 ^ s ≤ W ^ n`, `(2 l₀) ^ n ≤ W`, `3 l₀ n 2 ^ n ≤ W ^ 3` and
 `2 l₀ (L + 1) < 2 ^ s`. The set `P.sparsePlaces s n W` has at least `towerDeg s / W ^ 6` places
 of class `-1` modulo `q₀` and is sparse for the primes `ℓ ≤ L`. It has no places `σ, τ, ρ` with
 `τ / σ ≡ ± ℓ ^ i` and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`. -/
-lemma Parameters.sparsePlaces_spec (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 0 < n) (hW : 1 ≤ W)
+lemma _root_.CyclotomicTower.Parameters.sparsePlaces_spec (P : Parameters) {s n L : ℕ} {W : ℝ} (hn : 0 < n) (hW : 1 ≤ W)
     (h_lower : W ≤ 2 ^ s) (h_upper : 2 ^ s ≤ W ^ n) (h_room : (2 * l₀ s) ^ n ≤ W)
     (h_count : 3 * l₀ s * n * 2 ^ n ≤ W ^ 3) (hL : 2 * l₀ s * (L + 1) < 2 ^ s) :
     let T := P.sparsePlaces s n W

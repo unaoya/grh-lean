@@ -12,6 +12,8 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 The graded construction gives `spaceY j` and its finite change of basis. The signed spaces `spaceW j` use the target indices.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -19,9 +21,9 @@ open Exchange
 noncomputable section
 
 /-- The bijection from κ plus a string of length 2ϱ + 1 to the basis indices
-`New.Shape.BesselIndex`: κ goes to the x_i, and the string index a goes to e_a if a < ϱ, to z if
+`MatrixAlgebra.Shape.BesselIndex`: κ goes to the x_i, and the string index a goes to e_a if a < ϱ, to z if
 a = ϱ and to e*_{2ϱ−a} if a > ϱ (e and e* numbered from 0). -/
-def New.Shape.besselIndexEquiv (𝔰 : Shape) : 𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex where
+def MatrixAlgebra.Shape.besselIndexEquiv (𝔰 : Shape) : 𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex where
   toFun
     | .inl i => .inr (.inl (.inl i))
     | .inr a =>
@@ -66,7 +68,7 @@ the idele `New.Data.ideleA`. -/
 def latticeScale : unitary (𝔸f D.E) := divStar D.ideleA ^ ((D.m - j + 1) / 2)
 
 /-- For j < m, a bijection from the indices of X_j plus 2ϱ + 1 − j string indices to those of Y_j:
-`New.Shape.besselIndexEquiv` for j = 0, an arbitrary one (the two sides have the same number of
+`MatrixAlgebra.Shape.besselIndexEquiv` for j = 0, an arbitrary one (the two sides have the same number of
 elements) otherwise. -/
 def indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j
   | 0, _ => D.shape.besselIndexEquiv
@@ -106,14 +108,14 @@ lemma exists_space_isStd_of_le_and_gram_eq_of_lt :
   have h_card : Exchange.negCount (D.signsY j) = (2 * D.ϱ + 1 - j + 1) / 2 :=
     (D.negCount_gridSigns false 0 j).trans (by grind)
   let A := gradedGramFrame (D.indexEquivY j hj) orderX D.N h_card
-  have h_A (w : D.Φ) : A.conjTranspose * J.map (New.Φ w) * A = signMatrix (D.signsY j) :=
-    (gradedGramFrame_spec (D.indexEquivY j hj) orderX (New.Φ w) D.N_prime.pos h_card).1
+  have h_A (w : D.Φ) : A.conjTranspose * J.map (NumberFields.Φ w) * A = signMatrix (D.signsY j) :=
+    (gradedGramFrame_spec (D.indexEquivY j hj) orderX (NumberFields.Φ w) D.N_prime.pos h_card).1
   have h_det (w : D.Φ) : A.det ≠ 0 :=
     (A.isUnit_iff_isUnit_det.mp
       (isUnit_of_mul_isUnit_right (.of_mul_eq_one _ (by rw [h_A w, signMatrix_mul_self])))).ne_zero
   let y (w : D.Φ) : GL (D.Y j) ℂ :=
     Matrix.GeneralLinearGroup.mkOfDetNeZero A (h_det w)
-  have hy (w : D.Φ) : (y w).val.conjTranspose * J.map (New.Φ w) * (y w).val = signMatrix (D.signsY j) :=
+  have hy (w : D.Φ) : (y w).val.conjTranspose * J.map (NumberFields.Φ w) * (y w).val = signMatrix (D.signsY j) :=
     h_A w
   -- At the finite places, the lattice with basis `L` is unimodular, so has an orthonormal basis
   -- `L * l` with `l` integral.

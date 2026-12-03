@@ -5,13 +5,13 @@ public import NumberTheory.ClassField.Global.NormTheorems
 /-!
 # Chebotarev: Frobenii at primes of degree one in every nonempty open set
 
-The qualitative form of Chebotarev's theorem used in the proof: `New.chebotarev`. It is reduced to a
-cyclic extension, where it follows from the second inequality `New.second_inequality`.
+The qualitative form of Chebotarev's theorem used in the proof: `ClassField.chebotarev`. It is reduced to a
+cyclic extension, where it follows from the second inequality `ClassField.second_inequality`.
 
 Notions from other files:
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
-* `New.IsPlaceOver`: `IsPlaceOver A v` says that the valuation subring `A` of `Ω` lies over the
+* `NumberFields.IsPlaceOver`: `IsPlaceOver A v` says that the valuation subring `A` of `Ω` lies over the
   prime `v` of `K`: an integer of `K` is in the maximal ideal of `A` exactly when it lies in `v`.
 
 ## Relation to the literature
@@ -22,16 +22,18 @@ group, and no density value is given. Source: J. S. Milne, Class Field Theory, V
 reduction); Stevenhagen–Lenstra, Chebotarëv and his density theorem, Math. Intelligencer 18 (1996).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open QuotientGroup Subgroup New QZChar Nat
+open QuotientGroup Subgroup QZChar Nat
 
 /-- Chebotarev's theorem, existence form (no density is given). Let `W` be a nonempty open subset of
 the absolute Galois group `Gal(Ω/K)` of the number field `K`, and `S` a finite set of finite places
 of `K`. Then (a) some place `v ∉ S` has prime norm `v.q` (the size of its residue field), with a
-place `A` of `Ω` over it (a valuation subring, `New.IsPlaceOver`); (b) some arithmetic Frobenius
+place `A` of `Ω` over it (a valuation subring, `NumberFields.IsPlaceOver`); (b) some arithmetic Frobenius
 at `A` for `v.q` lies in `W`; (c) every arithmetic Frobenius at `A` for `v.q` lies in `W`. -/
-lemma New.chebotarev {K : Type} [Field K] [NumberField K] [Algebra K Ω] {W : Set Gal(Ω/K)}
+lemma ClassField.chebotarev {K : Type} [Field K] [NumberField K] [Algebra K Ω] {W : Set Gal(Ω/K)}
     (hW : IsOpen W) (hW_ne : W.Nonempty) {S : Set (FinPlace K)} (hS : S.Finite) :
     -- (a)
     ∃ v : FinPlace K, v ∉ S ∧

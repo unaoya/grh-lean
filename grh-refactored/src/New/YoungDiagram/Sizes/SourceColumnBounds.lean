@@ -5,6 +5,8 @@ public import New.YoungDiagram.Weights.WeightColumns
 
 /-! # Bounds on source column counts -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

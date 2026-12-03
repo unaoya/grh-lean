@@ -4,9 +4,14 @@ public import Foundations.LinearAlgebra.Speed
 
 /-! # The blocks present at a grid node -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
+namespace DiscreteSeries
+end DiscreteSeries
 namespace New.Data
+open DiscreteSeries
 
 open Finset
 
@@ -31,3 +36,5 @@ lemma gridBlocks_succ_right_eq_insert_first (o i j : ℕ) :
   ext (l | l) <;> grind [gridBlocks, inl_mem_disjSum, inr_mem_disjSum]
 
 end New.Data
+namespace DiscreteSeries
+end DiscreteSeries

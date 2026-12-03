@@ -4,9 +4,14 @@ public import Foundations.LinearAlgebra.Speed
 
 /-! # Signs of base indices -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
+namespace DiscreteSeries
+end DiscreteSeries
 namespace New.Data
+open DiscreteSeries
 
 /-- The sign `(-1) ^ (o + a + min (a - o) j)`, with the subtraction truncated at zero
 (`New.Data.entrySign_eq_neg_one_pow`). In `New.Data.gridSigns` it is the sign, at the node `(i, j)`
@@ -44,3 +49,5 @@ lemma entrySign_eq_ite (j a : ℕ) :
   grind [entrySign_eq_neg_one_pow, neg_one_pow_eq_ite]
 
 end New.Data
+namespace DiscreteSeries
+end DiscreteSeries

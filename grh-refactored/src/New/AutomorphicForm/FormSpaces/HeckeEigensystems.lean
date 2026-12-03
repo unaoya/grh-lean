@@ -52,6 +52,8 @@ are independent and span the principal forms in finite dimension. A product inde
 coordinates acts by an explicit scalar on each eigenspace.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

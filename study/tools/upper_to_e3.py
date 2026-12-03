@@ -27,7 +27,7 @@ from jet_estimates_graph import reduce_edges  # noqa: E402
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = {
     "grh": dict(roots=["New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top", "New.Data.targetIndexNorm_projectedPoincare_le",
-                       "New.exists_few_translates_finrank_map_ge"],
+                       "MatrixAlgebra.exists_few_translates_finrank_map_ge"],
                 targets=["Parameters.norm_schurJet_jetSeries_le_of_charges"]),
     "grh-compact": dict(roots=["Data.exists_family_covolumeSq_le"], targets=["Data.IsGoodDatum.mem_raises"]),
 }

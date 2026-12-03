@@ -9,35 +9,35 @@ public import GaloisRepresentations.PadicHodge.Lifting.TameCharts
 /-!
 # From sides to lattices: few low jumps, b-letters and tame types
 
-Bounds for the power of p that makes the crystalline cocycles `New.Period.crysCocycles` of a lattice
-L orthogonal (`New.Lift.cupOrthogonal`, under cup product) to a class of lattices
-`New.Lift.InClass`. The class is given by admissibility, jump sets and polynomials that kill
-inertia. The estimates themselves are proved for sides (`New.Lift.KummerChart.PairingSide`) over a
-Kummer chart `New.Lift.KummerChart`. This file passes to lattices.
+Bounds for the power of p that makes the crystalline cocycles `PadicHodge.Period.crysCocycles` of a lattice
+L orthogonal (`PadicHodge.Lift.cupOrthogonal`, under cup product) to a class of lattices
+`PadicHodge.Lift.InClass`. The class is given by admissibility, jump sets and polynomials that kill
+inertia. The estimates themselves are proved for sides (`PadicHodge.Lift.KummerChart.PairingSide`) over a
+Kummer chart `PadicHodge.Lift.KummerChart`. This file passes to lattices.
 
-* `New.Lift.KummerChart.universalSide`,
-  `New.Lift.KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary`: the side of all
+* `PadicHodge.Lift.KummerChart.universalSide`,
+  `PadicHodge.Lift.KummerChart.pow_smul_mem_cupOrthogonal_of_isScaledCupCoboundary`: the side of all
   crystalline cocycles of L, and orthogonality from the relation
-  `New.Lift.Pairing.IsScaledCupCoboundary` for all paired sides.
-* `New.Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le`: the defect `New.Lift.dualDefect` is 0
+  `PadicHodge.Lift.Pairing.IsScaledCupCoboundary` for all paired sides.
+* `PadicHodge.Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le`: the defect `PadicHodge.Lift.dualDefect` is 0
   if there is no small negative jump, and is bounded if there are few low jumps.
-* `New.Lift.KummerChart.hasCupExponent_any_pattern`,
-  `New.Lift.KummerChart.hasCupExponent_sparse_thick`: explicit exponents (`New.Lift.HasCupExponent`)
+* `PadicHodge.Lift.KummerChart.hasCupExponent_any_pattern`,
+  `PadicHodge.Lift.KummerChart.hasCupExponent_sparse_thick`: explicit exponents (`PadicHodge.Lift.HasCupExponent`)
   for any pattern of b-letters and for sparse b-letters.
-* `New.Lift.hasCupExponent_of_isTameType`: an explicit exponent for tame inertial types
-  (`New.Lift.IsTameType`).
+* `PadicHodge.Lift.hasCupExponent_of_isTameType`: an explicit exponent for tame inertial types
+  (`PadicHodge.Lift.IsTameType`).
 
-Jumps lie in windows `New.Lift.FitsWindows` = [−η, η] ∪ ε[b, b + W]. An embedding g of O lies
+Jumps lie in windows `PadicHodge.Lift.FitsWindows` = [−η, η] ∪ ε[b, b + W]. An embedding g of O lies
 over the letter i if g ζ = θ(ω(i)), where ζ is a root of unity in O and ω(i) is the Teichmüller lift
-of i. The jump set `New.Lift.KummerChart.letterJumps` at i collects 0 and the sets U g for the g
+of i. The jump set `PadicHodge.Lift.KummerChart.letterJumps` at i collects 0 and the sets U g for the g
 over i.
 
 Notions from other files:
-* `New.Lift.KummerChart.LetterRoot`: The elements ζ of O with ζ^q = 1, where q = p^f − 1 is the
+* `PadicHodge.Lift.KummerChart.LetterRoot`: The elements ζ of O with ζ^q = 1, where q = p^f − 1 is the
   number of letters of the chart.
-* `New.Lift.KummerChart.Letter`: The letters of a Kummer chart: the multiplicative group of the
+* `PadicHodge.Lift.KummerChart.Letter`: The letters of a Kummer chart: the multiplicative group of the
   field with p^f elements in the tilt of the ring of integers of C_p.
-* `New.Period.theta`: Fontaine's ring homomorphism θ from A_inf to the ring of integers of C_p,
+* `PadicHodge.Period.theta`: Fontaine's ring homomorphism θ from A_inf to the ring of integers of C_p,
   sending the Teichmüller lift [x] to x^♯.
 
 ## Relation to the literature
@@ -48,7 +48,7 @@ shown for this proof. The references below concern ingredients.
 Over Q_p, take potentially crystalline lattices of tame inertial type with weights in two windows
 small against p. For these, a power of p makes Bloch–Kato classes cup to zero with those of
 congruent dual lattices. The exponent, used in the Selmer bound, depends on the sizes of the types
-and windows but not on the ramification index (`New.Lift.hasCupExponent_of_isTameType`).
+and windows but not on the ramification index (`PadicHodge.Lift.hasCupExponent_of_isTameType`).
 Small ramification, the tame potentially Barsotti–Tate case and Kisin modules with descent data for
 generic tame types are treated in the literature. Related work: Iovita–Marmora, Continuity of the
 finite Bloch–Kato cohomology, 2015;
@@ -59,7 +59,7 @@ Work over unramified p-adic fields with p ≥ 5, where p divides no non-zero int
 large weights. There, crystalline classes modulo those cupping to zero with congruent dual lattices
 have length O(1 + large weight/p) per low weight plus O(rank × (window width + 1)), times the
 residue degree and the length of O/p, and zero length under the jump exclusions in
-`New.Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le`. This bounds the loss above p in the
+`PadicHodge.Lift.KummerChart.dualDefect_eq_zero_and_dualDefect_le`. This bounds the loss above p in the
 Selmer bound. No loss for weights below p−1, exact Breuil–Kisin sequences for
 weights of one sign, and torsion located by weights modulo p are known in the literature. Related
 work: Iovita–Marmora, Continuity of the finite Bloch–Kato cohomology, 2015; Čoupek–Gazaki–Marmora,
@@ -67,9 +67,12 @@ Exactness of Breuil–Kisin functors, 2026; Gao–Liu, Integral filtered Sen the
 2024.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period Polynomial Module Finset KummerChart JumpLattice Function IsLocalRing Topology Selmer
   Filter
@@ -93,9 +96,9 @@ noncomputable def KummerChart.letterJumps (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → F
   insert 0 (Finset.biUnion {g : O →ₐ[ℤ_[p]] ℂ_[p] | g ζ = (theta (k.letterTeich i) : ℂ_[p])} U)
 
 /-- Let the sets of the filter F contain the subgroup `k.subgroup` of the chart, and let L lie in
-the class (`New.Lift.InClass`) along F with jump sets U. The side (a lattice with jump sets at the
+the class (`PadicHodge.Lift.InClass`) along F with jump sets U. The side (a lattice with jump sets at the
 letters and a parametrised module of cocycles) is formed by L, the parameter lattice Z_f(L) of all
-crystalline cocycles, and the jump sets `New.Lift.KummerChart.letterJumps` of U at the letters.
+crystalline cocycles, and the jump sets `PadicHodge.Lift.KummerChart.letterJumps` of U at the letters.
 Membership in the class makes L potentially crystalline, so Z_f(L) is finitely generated. -/
 noncomputable abbrev KummerChart.universalSide {F : Filter Γ}
     (hF : Filter.map k.subgroup.subtype ⊤ ≤ F) (h : InClass F ⊥ U L) : PairingSide ⟨O, ζ⟩ :=
@@ -530,4 +533,4 @@ lemma hasCupExponent_of_isTameType [TopologicalSpace Γ] (ho : IsOpenEmbedding �
     grw [d.differentBound_le_one]
     lia
 
-end New.Lift
+end PadicHodge.Lift

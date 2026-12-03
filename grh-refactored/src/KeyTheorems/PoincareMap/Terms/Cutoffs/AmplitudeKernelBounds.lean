@@ -15,9 +15,11 @@ Source: new. Bounds for the Bessel kernels and amplitudes of the Poincaré map e
 this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section AmplitudeBounds
 
@@ -25,7 +27,7 @@ open Fintype NumberField
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : BesselSeriesData E 𝔰} {γ : S.G E}
   {side : FullOrCut}

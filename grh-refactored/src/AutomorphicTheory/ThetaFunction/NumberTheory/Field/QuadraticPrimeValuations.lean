@@ -12,9 +12,11 @@ norm estimates in `ℂ_[p]`. The reduction modulo `π_p` of its valuation ring i
 and has characteristic `p`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 section FrobeniusCongruence
 
@@ -189,4 +191,4 @@ lemma isUnit_of_piPrimeInt_dvd_sub {a b : valRingCp p} (ha : IsUnit a)
 
 end Reduction
 
-end New
+end ThetaFunction

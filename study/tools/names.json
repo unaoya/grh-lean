@@ -16,7 +16,7 @@
  },
  "B": {
   "label": "B 十分な数",
-  "name": "New.exists_few_translates_finrank_map_ge",
+  "name": "MatrixAlgebra.exists_few_translates_finrank_map_ge",
   "group": "上界",
   "editions": {
    "grh": "New.Data.enough_forms"
@@ -89,7 +89,7 @@
  },
  "e1": {
   "label": "① 大きさの上界",
-  "name": "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination",
+  "name": "CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination",
   "group": "jet の評価"
  },
  "e2": {
@@ -102,17 +102,17 @@
  },
  "e3p": {
   "label": "③′ 持ち上げ一本の付値",
-  "name": "New.Parameters.mem_raises_predictedDivisibility_factorialLoss",
+  "name": "CyclotomicTower.Parameters.mem_raises_predictedDivisibility_factorialLoss",
   "group": "jet の評価"
  },
  "e3": {
   "label": "③ 付値の下界",
-  "name": "New.Parameters.norm_schurJet_jetSeries_le_of_charges",
+  "name": "CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges",
   "group": "jet の評価"
  },
  "dict": {
   "label": "辞書",
-  "name": "New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul",
+  "name": "CyclotomicTower.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul",
   "group": "jet の評価"
  },
  "e4": {
@@ -126,25 +126,25 @@
  },
  "nf": {
   "label": "⓪ 正規形（多変数）",
-  "name": "New.Parameters.hasNormalForm_atRoot",
+  "name": "CyclotomicTower.Parameters.hasNormalForm_atRoot",
   "group": "jet の評価"
  },
  "conj": {
   "label": "jet のガロア共役",
-  "name": "New.Parameters.exists_isJetConjugation",
+  "name": "CyclotomicTower.Parameters.exists_isJetConjugation",
   "group": "jet の評価"
  },
  "AlgForm": {
   "label": "",
-  "name": "New.AlgForm"
+  "name": "AutomorphicForm.AlgForm"
  },
  "CMLattice": {
   "label": "",
-  "name": "New.CMLattice"
+  "name": "ThetaFunction.CMLattice"
  },
  "exists_prod_twistedTranslate_eq_thetaProd_mul": {
   "label": "",
-  "name": "New.CMLattice.twistedTranslateThetaProdQuotient_spec"
+  "name": "ThetaFunction.CMLattice.twistedTranslateThetaProdQuotient_spec"
  },
  "Data": {
   "label": "",
@@ -248,7 +248,7 @@
  },
  "thetaLift": {
   "label": "",
-  "name": "New.DescentPair.thetaLift"
+  "name": "ThetaLift.DescentPair.thetaLift"
  },
  "elementary_divisors": {
   "label": "",
@@ -256,19 +256,19 @@
  },
  "sum_chain_eq_sum_kernelProduct": {
   "label": "",
-  "name": "New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct"
+  "name": "ThetaLift.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct"
  },
  "isResolution": {
   "label": "",
-  "name": "New.IsTightFrame.isResolution"
+  "name": "ThetaFunction.IsTightFrame.isResolution"
  },
  "Kernel": {
   "label": "",
-  "name": "New.Kernel"
+  "name": "ThetaLift.Kernel"
  },
  "lift": {
   "label": "",
-  "name": "New.Kernel.lift"
+  "name": "ThetaLift.Kernel.lift"
  },
  "LValueData.liftKernel": {
   "label": "",
@@ -283,15 +283,15 @@
  },
  "Parameters": {
   "label": "",
-  "name": "New.Parameters"
+  "name": "CyclotomicTower.Parameters"
  },
  "cmCurve": {
   "label": "",
-  "name": "New.Parameters.cmCurve"
+  "name": "CyclotomicTower.Parameters.cmCurve"
  },
  "exists_coprime_isTightFrame_sq": {
   "label": "",
-  "name": "New.Parameters.squareFrameVector_spec",
+  "name": "CyclotomicTower.Parameters.squareFrameVector_spec",
   "editions": {
    "grh": "New.Parameters.isTightFrame_sumElim_inv_pow_orbit"
   },
@@ -299,63 +299,63 @@
  },
  "exists_finHeisenbergOp_rho_eq_smul": {
   "label": "",
-  "name": "New.Parameters.finHeisenbergOp_rho_eq_smul",
+  "name": "CyclotomicTower.Parameters.finHeisenbergOp_rho_eq_smul",
   "editions": {
    "grh": "New.Parameters.finHeisenbergOp_rho_eq_smul"
   },
-  "note": "置き換えの候補：New.Parameters.finHeisenbergOp_rho_eq_smul、New.Parameters.heisenbergTranslationPhase"
+  "note": "置き換えの候補：CyclotomicTower.Parameters.finHeisenbergOp_rho_eq_smul、CyclotomicTower.Parameters.heisenbergTranslationPhase"
  },
  "hasNormalForm_jetSeries_atRoot": {
   "label": "",
-  "name": "New.Parameters.hasNormalForm_jetSeries_atRoot"
+  "name": "CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot"
  },
  "intVacuum_eq_sum_of_fourierRepresentatives": {
   "label": "",
-  "name": "New.Parameters.intVacuum_eq_sum_of_fourierRepresentatives"
+  "name": "CyclotomicTower.Parameters.intVacuum_eq_sum_of_fourierRepresentatives"
  },
  "exists_isResolutionProduct_of_isTightFrame": {
   "label": "",
-  "name": "New.Parameters.exists_isResolutionProduct_of_isTightFrame"
+  "name": "CyclotomicTower.Parameters.exists_isResolutionProduct_of_isTightFrame"
  },
  "exists_rho_finiteImage_eq_and_mem_integralAfter": {
   "label": "",
-  "name": "New.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter"
+  "name": "CyclotomicTower.Parameters.exists_rho_finiteImage_family_eq_and_mem_integralAfter"
  },
  "finiteImage_singleCoordDivVector_mem": {
   "label": "",
-  "name": "New.Parameters.finiteImage_singleCoordDivVector_mem"
+  "name": "CyclotomicTower.Parameters.finiteImage_singleCoordDivVector_mem"
  },
  "intVacuum": {
   "label": "",
-  "name": "New.Parameters.intVacuum"
+  "name": "CyclotomicTower.Parameters.intVacuum"
  },
  "mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod": {
   "label": "",
-  "name": "New.Parameters.mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod"
+  "name": "CyclotomicTower.Parameters.mem_formsWithIntegralJetQuotient_of_jetSeries_eq_prod"
  },
  "mul_neg_sum_mul_conj_mem_cmCurve_lattice": {
   "label": "",
-  "name": "New.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice"
+  "name": "CyclotomicTower.Parameters.mul_neg_sum_mul_conj_mem_cmCurve_lattice"
  },
  "norm_jet_minorProd_le_of_hasNormalForm": {
   "label": "",
-  "name": "New.Parameters.norm_jet_minorProd_le_of_charges"
+  "name": "CyclotomicTower.Parameters.norm_jet_minorProd_le_of_charges"
  },
  "entireTheta": {
   "label": "",
-  "name": "New.Space.entireTheta"
+  "name": "UnitaryGroups.Space.entireTheta"
  },
  "jetSeries": {
   "label": "",
-  "name": "New.Space.jetSeries"
+  "name": "UnitaryGroups.Space.jetSeries"
  },
  "Space.lift": {
   "label": "",
-  "name": "New.Space.lift"
+  "name": "UnitaryGroups.Space.lift"
  },
  "vacElem": {
   "label": "",
-  "name": "New.Space.vacElem"
+  "name": "UnitaryGroups.Space.vacElem"
  },
  "TwistedLattice": {
   "label": "",
@@ -363,11 +363,11 @@
  },
  "WeylIndex": {
   "label": "",
-  "name": "New.WeylIndex"
+  "name": "SchurModule.WeylIndex"
  },
  "chain": {
   "label": "",
-  "name": "New.chain"
+  "name": "ThetaLift.chain"
  },
  "grh": {
   "label": "",
@@ -375,27 +375,27 @@
  },
  "jet": {
   "label": "",
-  "name": "New.jet"
+  "name": "FormalSeries.jet"
  },
  "kernelProduct": {
   "label": "",
-  "name": "New.kernelProduct"
+  "name": "ThetaLift.kernelProduct"
  },
  "schur": {
   "label": "",
-  "name": "New.schur"
+  "name": "SchurModule.schur"
  },
  "schurJet": {
   "label": "",
-  "name": "New.schurJet"
+  "name": "ThetaFunction.schurJet"
  },
  "thetaKernel": {
   "label": "",
-  "name": "New.thetaKernel"
+  "name": "ThetaLift.thetaKernel"
  },
  "vacuumScaleExists": {
   "label": "整な真空の尺度の存在",
-  "name": "New.Parameters.vacuumBoundConst_spec",
+  "name": "CyclotomicTower.Parameters.vacuumBoundConst_spec",
   "editions": {
    "grh": "New.Parameters.exists_mul_vacElem_integral_bounded"
   },

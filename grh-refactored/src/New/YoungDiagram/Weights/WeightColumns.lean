@@ -13,6 +13,8 @@ at height one and at the ranks in the chain. For branching from `X_m` to
 columns lose one box.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

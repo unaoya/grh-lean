@@ -15,9 +15,11 @@ Source: new. Moving near frames within the level subgroup, part of the count of 
 shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 /-!
 ## Moving frames by the unipotent group of the level
@@ -34,7 +36,7 @@ open Matrix Finset Fin Pointwise
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 section Skew
 

@@ -6,6 +6,8 @@ public import New.LowerBound.RegularFamily.LocalExponents
 
 /-! # Crystalline local estimates at the admissible weights -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -14,6 +16,7 @@ open FiniteGL
 
 open New Selmer Period Lift CoeffRing Module Nat NeZero NumberField Data Finset
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- The high-weight places and root of unity of admissible data meet the hypotheses for
 reading membership and signs from the Kummer letters. -/
 lemma New.Selmer.eventually_exists_lettersReadThick_of_admissibleData {P : Parameters} {D : Data P} {p : ℕ}
@@ -46,6 +49,7 @@ lemma New.Selmer.eventually_exists_lettersReadThick_of_admissibleData {P : Param
     exact notMem_bPlaces_of_short_arc h_mem₀ h_mem₂ h_act₀ h_act₁ hℓ hb_pos hb_lt
       (h_short.trans_lt (mul_lt_l₀ D.towerExp))
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- Let `j : Γ → Gp p` identify `Γ` with the completion group of an embedding `e` of `D.E`
 (`IsCompletionGroup e j`). If `p ≡ 1` modulo `D.cyclotomicConductor`, then all of `Gp p` fixes the
 image of `E`, so `j` is onto. -/
@@ -58,9 +62,10 @@ lemma New.Selmer.mem_range_of_modEq_one {P : Parameters} {D : Data P} {p : ℕ} 
     exists_apply_eq_pow (P.not_dvd_q₁_mul_d_of_modEq_one hℓ) hz g
   simp [ha, pow_eq_pow_of_modEq (hℓ.pow a) hz]
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- Let `p = D.levelPrime n` be one of the two level primes of the data `D`, let `r = D.r` be the
 rank, `t = D.t = 5 r` and `0 < x ≤ t`. The number `3 r² ((r + t) r + 1)² + 150 (h₂² + 4 t + 2)` is
-the exponent of `p` that `New.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
+the exponent of `p` that `PadicHodge.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
 Twice this number is at most `defectBound D p / x`, with
 `defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where `m = D.m`,
 `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the
@@ -82,6 +87,7 @@ lemma New.Selmer.two_mul_tame_exponent_le_defectBound {P : Parameters} (D : Data
       grw [defectBound, ← h_val, ← le_self_add, hx_le]
       simp
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- Let `t = D.t = 5 D.r` and `0 < x ≤ t`. Then
 `10⁵ (ρ ⌊2 λ / (k t)⌋ m + ⌊ρ m / (k x)⌋ λ) ≤ ρ · defectBound D p / x`, with
 `defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where `m = D.m`,
@@ -118,6 +124,7 @@ lemma New.Selmer.crystalline_bound_le_defectBound {P : Parameters} (D : Data P) 
       rw [defectBound, ← hv]
       field_simp
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- The data satisfy the size conditions `CrystallineSizes` with `Q = D.k * D.t`, `m = D.m`,
 `h = D.halfGap`, `G = D.offWeight`, `b = D.natB`, `η = h² + 1`, `W = 4 D.t` and the shift
 `δ = i D.gap + h - 2 D.t`, for `i ≤ D.m`; each condition is a comparison of logarithmic scales. -/
@@ -130,6 +137,7 @@ lemma New.Selmer.crystallineSizes_data {P : Parameters} (D : Data P) {i : ℕ} (
   exact ⟨D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound,
     D.nat_le_of_hasLogBound, D.lt_of_hasLogBound, h_shift, D.nat_le_of_hasLogBound⟩
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- The bound of `GoodTwists.Selmer.normLength_dualDefect_le_of_isSummandClass`, with the clauses of
 `GoodTwists.Selmer.IsSummandClass` as separate hypotheses. Let `𝒥.toGp : Γ → G_p` be an open embedding onto
 the elements of `G_p = Gal(ℚ̄_p / ℚ_p)` that fix `e E`, where `E = D.E`. Let the multisets `J σ`,

@@ -30,6 +30,8 @@ public import New.AutomorphicForm.Levels.GluedLevel
 The level of `X_j` imposes the last-row congruence on the chosen level. It contains the principal level of `D.piM * D.piN` and is free at stage zero.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -53,7 +55,7 @@ lemma principalLevel_le_levelX : principalLevel (D.X j) (D.piM * D.piN) ≤ D.le
   principalLevel_le_lastRowCongruenceLevel (D.principalLevel_le_chosenLevel (by simp))
     (dvd_mul_left ..)
 
-/-- The level of stage j is a level: it lies in `New.stdLevel` and is open. -/
+/-- The level of stage j is a level: it lies in `UnitaryGroups.stdLevel` and is open. -/
 instance isLevel_levelX {j : ℕ} : IsLevel (D.levelX j) where
   le := inf_le_of_left_le levelOf_le_stdLevel
   isOpen := isOpen_mono (D.principalLevel_le_levelX j) (isOpen_principalLevel (by simp))

@@ -9,6 +9,8 @@ The other files of `Lib` and `New`, except `Foundations.LinearAlgebra.Speed`, im
 with it the speed settings of `Foundations.LinearAlgebra.Speed`.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 variable {A : Type*} [Semiring A]

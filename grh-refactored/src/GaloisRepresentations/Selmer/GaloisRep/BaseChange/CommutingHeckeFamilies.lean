@@ -10,32 +10,32 @@ public import GaloisRepresentations.Selmer.GaloisRep.BaseChange.Defs
 # Steps E'/E of base change and commuting families of Hecke operators
 
 This file sets up base change along an extension `E'/E` of prime degree. It records
-place-by-place properties of base change `New.baseChangeGf` and of the Galois action
-`New.galoisGf` on the finite adelic unitary group. It defines matching pairs of test functions at
+place-by-place properties of base change `Selmer.baseChangeGf` and of the Galois action
+`UnitaryGroups.galoisGf` on the finite adelic unitary group. It defines matching pairs of test functions at
 the places above a set `S` of places. It relates operators on fixed vectors to functions on the
 group through a common element of the group ring, and builds commuting families of local and
 spherical Hecke operators.
 
 ## Main definitions and results
 
-* `New.IsStep`: the extension `E'/E` with a character `μ` of the finite ideles of `E` that detects
+* `CyclotomicTower.IsStep`: the extension `E'/E` with a character `μ` of the finite ideles of `E` that detects
   norms: `μ (z z̄) = 1` exactly when `z` is a principal idele times a norm from `E'`.
-* `New.IsMatched`: the places of `E` that split completely in `E'` and at which `μ` is trivial.
-* `New.placesAbove E' S`: the places of `E'` above `S ∪ S̄`; `New.IsMatchingPairAbove`: matching
-  pairs of functions (`New.IsMatchingPair`) at these places.
-* `New.IsLocalRetraction`, `New.isLocalRetraction_ofSplitPlace`: a group `A` that is a retract of
+* `Selmer.IsMatched`: the places of `E` that split completely in `E'` and at which `μ` is trivial.
+* `Selmer.placesAbove E' S`: the places of `E'` above `S ∪ S̄`; `Selmer.IsMatchingPairAbove`: matching
+  pairs of functions (`Selmer.IsMatchingPair`) at these places.
+* `Selmer.IsLocalRetraction`, `Selmer.isLocalRetraction_ofSplitPlace`: a group `A` that is a retract of
   the finite adelic unitary group at a set `S` of places; GL_n of the completion at a split place is
   one.
-* `New.exists_isHeckeFunctionRelation`: the Hecke operators of `A` and spherical operators away from
+* `Selmer.exists_isHeckeFunctionRelation`: the Hecke operators of `A` and spherical operators away from
   `S` commute on the vectors fixed by the level, and their products are operators of functions.
 
 Notions from other files:
-* `New.adeleNorm`: for an extension `L/K` of number fields, the norm from the finite adeles of `L`
+* `NumberFields.adeleNorm`: for an extension `L/K` of number fields, the norm from the finite adeles of `L`
   to the finite adeles of `K`, as a multiplicative map.
-* `New.Gf.supportedOn`, `New.Gf.trivialOn`: the elements with component `1` at every place outside
+* `UnitaryGroups.Gf.supportedOn`, `UnitaryGroups.Gf.trivialOn`: the elements with component `1` at every place outside
   `S ∪ S̄`, and those with component `1` at every place of `S`.
-* `New.localLevel`: the elements whose component at each `w ∈ S` lies in `K w`; by default `K w` is
-  `New.localIntGL`, the integral matrices with integral inverse.
+* `UnitaryGroups.localLevel`: the elements whose component at each `w ∈ S` lies in `K w`; by default `K w` is
+  `UnitaryGroups.localIntGL`, the integral matrices with integral inverse.
 
 ## Relation to the literature
 
@@ -46,9 +46,18 @@ sources.
 /-!
 ## Steps, compatible CM types and matched places
 
-* `New.CMTypeOver`: a CM type of the larger field that restricts to the given one.
-* `New.kerCompNorm`: the ideles of `E'` whose norm is killed by `μ`.
+* `ClassField.CMTypeOver`: a CM type of the larger field that restricts to the given one.
+* `Selmer.kerCompNorm`: the ideles of `E'` whose norm is killed by `μ`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence MatrixAlgebra NumberFields Selmer UnitaryGroups
+
+namespace CyclotomicTower.IsStep
+end CyclotomicTower.IsStep
+namespace UnitaryGroups.Gf
+end UnitaryGroups.Gf
+namespace Selmer.Variety
+end Selmer.Variety
 
 @[expose] public section
 
@@ -56,7 +65,7 @@ section StepDefs
 
 open NumberField
 
-namespace New
+namespace Selmer
 
 variable {E : Type}
   (E' : Type) [Field E] [NumberField E] [IsCMField E] [Field E'] [NumberField E'] [Algebra E E']
@@ -74,21 +83,21 @@ def IsMatched (w : FinPlace E) : Prop :=
   -- (b) every place `u` above `w` has the norm of `w` and is moved by every `σ ≠ 1`
   ∀ u : FinPlace E', u.below E = w → u.q = w.q ∧ ∀ σ ≠ (1 : Gal(E'/E)), u.comap σ ≠ u
 
-end New
+end Selmer
 
 end StepDefs
 
-namespace New
+namespace Selmer
 
 /-!
 ## Base change and Galois action place by place
 
-* `New.atPlace_galoisGf`, `New.atPlace_baseChangeGf`: local components;
-  `New.baseChangeGf_mem_stdLevel`, `New.baseChangeGf_mem_supportedOn`: base change respects
+* `Selmer.atPlace_galoisGf`, `Selmer.atPlace_baseChangeGf`: local components;
+  `Selmer.baseChangeGf_mem_stdLevel`, `Selmer.baseChangeGf_mem_supportedOn`: base change respects
   integrality and supports.
 
-`g.atPlace w` is the component at `w`; `New.Gf.supportedOn n S` consists of the elements trivial
-outside `S ∪ S̄`, `New.Gf.trivialOn n S` of those trivial on `S`; `New.idem S` is the indicator
+`g.atPlace w` is the component at `w`; `UnitaryGroups.Gf.supportedOn n S` consists of the elements trivial
+outside `S ∪ S̄`, `UnitaryGroups.Gf.trivialOn n S` of those trivial on `S`; `NumberFields.idem S` is the indicator
 adele of `S`.
 -/
 
@@ -116,9 +125,9 @@ lemma atPlace_galoisGf (g : Gf E' n) {v : FinPlace E'} h :
   subst h
   rfl
 
-/-- The condition `New.IsMatchingPair` for `σ` on the finite adeles of `E'`, the degree `[E' : E]`,
+/-- The condition `Selmer.IsMatchingPair` for `σ` on the finite adeles of `E'`, the degree `[E' : E]`,
 the idempotent of the places above `S ∪ S̄`, the ideles killed by `μ ∘ Nm`, and the base change map
-`New.baseChangeGf`. -/
+`Selmer.baseChangeGf`. -/
 abbrev IsMatchingPairAbove :
     Subgroup (U (1 : Matrix n n (𝔸f E'))) → (Gf E n → ℂ) → (U (1 : Matrix n n (𝔸f E')) → ℂ) →
       Prop :=
@@ -180,10 +189,12 @@ lemma adeleMap_idem_placesAbove :
   ext1 u
   aesop (add simp [adeleMap_apply, idem_apply, placesAbove])
 
-lemma IsStep.isClopen_kerCompNorm (hμ : IsStep E' μ) : IsClopen (kerCompNorm E' μ).carrier :=
+open CyclotomicTower.IsStep in
+lemma _root_.CyclotomicTower.IsStep.isClopen_kerCompNorm (hμ : IsStep E' μ) : IsClopen (kerCompNorm E' μ).carrier :=
   OpenSubgroup.isClopen ⟨kerCompNorm E' μ, hμ.isOpen_ker.preimage_of_continuous⟩
 
-lemma IsStep.exists_gal_ne_one (hμ : IsStep E' μ) : ∃ σ : Gal(E'/E), σ ≠ 1 := by
+open CyclotomicTower.IsStep in
+lemma _root_.CyclotomicTower.IsStep.exists_gal_ne_one (hμ : IsStep E' μ) : ∃ σ : Gal(E'/E), σ ≠ 1 := by
   -- The order of the Galois group is the degree, which is prime.
   refine Fintype.exists_ne_of_one_lt_card ?_ 1
   simpa [← card_aut_eq_finrank] using hμ.out.one_lt
@@ -202,9 +213,9 @@ end BaseChangePlaces
 ## Operators on fixed vectors coming from one group ring element
 
 Bookkeeping for the trace formula. For a representation `π` of `G` and a subgroup `K`,
-`New.IsOperatorOf π K T f` says that the operator `T` on the `K`-fixed vectors and the function `f`
+`Selmer.IsOperatorOf π K T f` says that the operator `T` on the `K`-fixed vectors and the function `f`
 on `G` come from one element `a` of the group ring: `T` is the action of `a`, and `f` is read from
-its image `New.Variety.cosetFn K a` in `ℂ[G ⧸ K]`.
+its image `Existence.Variety.cosetFn K a` in `ℂ[G ⧸ K]`.
 -/
 
 section HeckeOperatorOfFunction
@@ -215,6 +226,7 @@ variable {G G' W : Type*} [Group G] [Group G'] [AddCommGroup W] [Module ℂ W]
   (π : Representation ℂ G W) (K : Subgroup G) {J : Subgroup G'} {f : G → ℂ} {F : G' → ℂ}
   (T : Module.End ℂ (levelSpace π K))
 
+open AutomorphicForm.Variety ClassField.Variety Existence.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety in
 /-- The left regular representation of `G` on functions `G → ℂ`: `(g • F) x = F (g⁻¹ * x)`. -/
 def Variety.leftTranslation : Representation ℂ G (G → ℂ) where
   toFun g := LinearMap.funLeft ℂ ℂ fun x ↦ g⁻¹ * x
@@ -255,9 +267,9 @@ end HeckeOperatorOfFunction
 /-!
 ## Local retracts and commuting families of Hecke operators
 
-* `New.exists_isHeckeFunctionRelation`: commuting local and spherical Hecke operators on the vectors
+* `Selmer.exists_isHeckeFunctionRelation`: commuting local and spherical Hecke operators on the vectors
   fixed by the level, with the functions of their products.
-* `New.exists_remaining_places`: the places not above `S ∪ S̄` are cut into those above `T ∪ T̄`,
+* `Selmer.exists_remaining_places`: the places not above `S ∪ S̄` are cut into those above `T ∪ T̄`,
   where the level is maximal, and the rest.
 -/
 
@@ -310,7 +322,7 @@ noncomputable abbrev heckeFamily : J ⊕ X × ℕ → Module.End ℂ W :=
 variable (S) in
 /-- Fixed by `L` means fixed by `L₀` and by the part of `L` that is trivial on `S`. `A` preserves
 the vectors fixed by that part and commutes with the spherical operators. The operators of
-`New.heckeFamily` preserve the `L`-fixed vectors and commute there. -/
+`Selmer.heckeFamily` preserve the `L`-fixed vectors and commute there. -/
 structure IsCommutingHeckeFamily : Prop where
   /-- Fixed by `L` means fixed by `L₀` and by the part of `L` that is trivial on `S`. -/
   levelSpace_eq : levelSpace π L = levelSpace (π.comp a) L₀ ⊓ levelSpace π (trivialOn n S ⊓ L)
@@ -327,7 +339,7 @@ structure IsCommutingHeckeFamily : Prop where
     Commute ((heckeFamily π a L₀ F hu i).restrict (heckeFamily_mem i))
       ((heckeFamily π a L₀ F hu j).restrict (heckeFamily_mem j))
 
-/-- Let `family` be operators on the `L`-fixed vectors, indexed as in `New.heckeFamily`. The
+/-- Let `family` be operators on the `L`-fixed vectors, indexed as in `Selmer.heckeFamily`. The
 relation `R k t φ` records operators `t` of the functions `(F k ∘ r) · φ · 1_C`. It holds for the
 local operator of index `k` with `φ = 1_B`. Composing `t` with the local operator of index `i`
 changes `k` to `j`, if the operator of `F i` composed with that of `F k` is that of `F j`. Composing
@@ -352,10 +364,10 @@ structure IsHeckeFunctionRelation (family : J ⊕ X × ℕ → Module.End ℂ (l
 
 variable {π L₀ B C F}
 
-/-- Let `A` be a retract at `S`, and let `L ≤ New.stdLevel` be the level given by `L₀` through `r`
+/-- Let `A` be a retract at `S`, and let `L ≤ UnitaryGroups.stdLevel` be the level given by `L₀` through `r`
 and by a subgroup `N` that contains the image of `a`. Let `F j` be `L₀`-bi-invariant functions with
 commuting operators, and let `u x` be split places off `S ∪ S̄` where `L` is maximal. Then
-`New.IsCommutingHeckeFamily` holds. In particular, the local and the spherical operators act on the
+`Selmer.IsCommutingHeckeFamily` holds. In particular, the local and the spherical operators act on the
 `L`-fixed vectors and commute. -/
 lemma isCommutingHeckeFamily_of_isLocalRetraction {N : Subgroup (Gf E n)}
     (h_retract : IsLocalRetraction a r S)
@@ -433,11 +445,11 @@ lemma isCommutingHeckeFamily_of_isLocalRetraction {N : Subgroup (Gf E n)}
     exact heckeSplit_comm (hu x) (hu y) m m'
       (levelSpace_anti (h_max x) hv) (levelSpace_anti (h_max y) hv)
 
-/-- Let `A` be a retract at `S`, and let `L ≤ New.stdLevel` be `L₀.comap r ⊓ (B ⊓ C)`, where `a`
+/-- Let `A` be a retract at `S`, and let `L ≤ UnitaryGroups.stdLevel` be `L₀.comap r ⊓ (B ⊓ C)`, where `a`
 maps `A` into `B ⊓ C`. Let `F j` be `L₀`-bi-invariant functions with commuting operators, and let
-`u x` be split places off `S ∪ S̄` where `L` is maximal. Then `New.IsCommutingHeckeFamily` holds, so
+`u x` be split places off `S ∪ S̄` where `L` is maximal. Then `Selmer.IsCommutingHeckeFamily` holds, so
 the local and the spherical operators act on the `L`-fixed vectors and commute. Also, some `R`
-satisfies `New.IsHeckeFunctionRelation` for the restricted operators. That is, `R k t φ` records
+satisfies `Selmer.IsHeckeFunctionRelation` for the restricted operators. That is, `R k t φ` records
 operators `t` of the functions `(F k ∘ r) · φ · 1_C`, holds for the local operator of index `k` with
 `φ = 1_B`, and is carried along by composing with local and spherical operators. -/
 lemma exists_isHeckeFunctionRelation (h_retract : IsLocalRetraction a r S)
@@ -507,7 +519,7 @@ lemma exists_isHeckeFunctionRelation (h_retract : IsLocalRetraction a r S)
 end Family
 
 /-- Let `u` be the only place of `E'` above `w`, both split. Then (a) `GL_n(E_w)` is a retract at
-`{w}` (`New.IsLocalRetraction`), (b) `GL_n(E'_u)` is a retract at the places above `w` and its
+`{w}` (`Selmer.IsLocalRetraction`), (b) `GL_n(E'_u)` is a retract at the places above `w` and its
 conjugate, and (c) an element is integral at these places iff its component at `u` is integral. -/
 lemma isLocalRetraction_ofSplitPlace (n : Type*) [Fintype n] [DecidableEq n] {w : FinPlace E}
     {u : FinPlace E'} (h_unique : ∀ v : FinPlace E', v.below E = w ↔ v = u) (hu : u.IsSplit)
@@ -531,9 +543,10 @@ lemma isLocalRetraction_ofSplitPlace (n : Type*) [Fintype n] [DecidableEq n] {w 
     show ∀ x : Gf E' n, atPlace u x ∈ localIntGL n u ↔ atPlace u x ∈ intGL n Valued.v.integer
     exact fun x ↦ Iff.rfl
 
+open UnitaryGroups.Gf in
 /-- If no place of `T` lies in `S` or in its conjugate, the elements supported on `S ∪ S̄` are
 trivial at the places of `T`. -/
-lemma Gf.supportedOn_le_trivialOn (H : ∀ w ∈ T, w ∉ S ∧ star w ∉ S) :
+lemma _root_.UnitaryGroups.Gf.supportedOn_le_trivialOn (H : ∀ w ∈ T, w ∉ S ∧ star w ∉ S) :
     supportedOn n S ≤ trivialOn n T :=
   biInf_mono H
 
@@ -618,4 +631,4 @@ lemma exists_remaining_places (H : ∀ w ∈ T, w ∉ S ∧ star w ∉ S)
 
 end BaseChangeHeckeFamily
 
-end New
+end Selmer

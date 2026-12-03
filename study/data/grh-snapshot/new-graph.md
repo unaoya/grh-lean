@@ -6,15 +6,15 @@
 - New → New の辺：49841。New → Lib の辺：51076
 - 輪（2 つ以上のノードの強連結成分）：46
     - 18 ノード：`Exchange.IntegralFrame`、`Exchange.IntegralFrame.BlockRelations`、`Exchange.IntegralFrame.BlockRelations.dualK_mul_L`、`Exchange.IntegralFrame.BlockRelations.dualL_mul_L`、`Exchange.IntegralFrame.BlockRelations.isIntMatrix_L`、`Exchange.IntegralFrame.BlockRelations.isIntMatrix_dualK` …
-    - 13 ノード：`New.Heisenberg.IsVacuum`、`New.Heisenberg.IsVacuum.Model`、`New.Heisenberg.IsVacuum.apply_neg`、`New.Heisenberg.IsVacuum.apply_zero`、`New.Heisenberg.IsVacuum.conj_apply`、`New.Heisenberg.IsVacuum.cont` …
+    - 13 ノード：`Weil.Heisenberg.IsVacuum`、`Weil.Heisenberg.IsVacuum.Model`、`Weil.Heisenberg.IsVacuum.apply_neg`、`Weil.Heisenberg.IsVacuum.apply_zero`、`Weil.Heisenberg.IsVacuum.conj_apply`、`Weil.Heisenberg.IsVacuum.cont` …
     - 8 ノード：`New.GridPath`、`New.GridPath.brecOn.go`、`New.GridPath.ctorElim`、`New.GridPath.ctorElimType`、`New.GridPath.ctorIdx`、`New.GridPath.down.elim` …
-    - 7 ノード：`New.DiscreteModule`、`New.DiscreteModule.V`、`New.DiscreteModule.addCommGroup`、`New.DiscreteModule.continuous`、`New.DiscreteModule.moduleR`、`New.DiscreteModule.topologicalSpace` …
-    - 7 ノード：`New.LineBundle`、`New.LineBundle.cover`、`New.LineBundle.opens`、`New.LineBundle.regular`、`New.LineBundle.transition`、`New.LineBundle.transition_self` …
-    - 5 ノード：`New.Space`、`New.Space.J`、`New.Space.gram_point`、`New.Space.map_J`、`New.Space.x`
-    - 5 ノード：`New.IsPadicAt`、`New.IsPadicAt.comap_eq`、`New.IsPadicAt.continuous`、`New.IsPadicAt.map_algebraMap`、`New.IsPadicAt.valRingBelow_eq`
-    - 4 ノード：`New.ValuativeArc`、`New.ValuativeArc.genericPt`、`New.ValuativeArc.genericPt_eq`、`New.ValuativeArc.toAlgebra`
-    - 4 ノード：`New.Lift.DiagTensor`、`New.Lift.DiagTensor.instIsScalarTowerOfWittCFlat`、`New.Lift.DiagTensor.instModule`、`New.Lift.instAddCommGroupDiagTensor`
-    - 3 ノード：`New.Gf`、`New.Gf.atPlace`、`New.instGroupGf`
+    - 7 ノード：`ClassField.DiscreteModule`、`ClassField.DiscreteModule.V`、`ClassField.DiscreteModule.addCommGroup`、`ClassField.DiscreteModule.continuous`、`ClassField.DiscreteModule.moduleR`、`ClassField.DiscreteModule.topologicalSpace` …
+    - 7 ノード：`Existence.LineBundle`、`Existence.LineBundle.cover`、`Existence.LineBundle.opens`、`Existence.LineBundle.regular`、`Existence.LineBundle.transition`、`Existence.LineBundle.transition_self` …
+    - 5 ノード：`UnitaryGroups.Space`、`UnitaryGroups.Space.J`、`UnitaryGroups.Space.gram_point`、`UnitaryGroups.Space.map_J`、`UnitaryGroups.Space.x`
+    - 5 ノード：`NumberFields.IsPadicAt`、`NumberFields.IsPadicAt.comap_eq`、`NumberFields.IsPadicAt.continuous`、`NumberFields.IsPadicAt.map_algebraMap`、`NumberFields.IsPadicAt.valRingBelow_eq`
+    - 4 ノード：`Existence.ValuativeArc`、`Existence.ValuativeArc.genericPt`、`Existence.ValuativeArc.genericPt_eq`、`Existence.ValuativeArc.toAlgebra`
+    - 4 ノード：`PadicHodge.Lift.DiagTensor`、`PadicHodge.Lift.DiagTensor.instIsScalarTowerOfWittCFlat`、`PadicHodge.Lift.DiagTensor.instModule`、`PadicHodge.Lift.instAddCommGroupDiagTensor`
+    - 3 ノード：`UnitaryGroups.Gf`、`UnitaryGroups.Gf.atPlace`、`UnitaryGroups.instGroupGf`
 
 ## 1. New のフォルダの間の辺
 
@@ -268,10 +268,10 @@ New.grh  [3572]  (OneSidedBound)
               New.Rows.stdClassSum_gramForm_eq_zero  [138]  (LowerBound.FalseLifts.KernelPeriodVanishing)
                 New.Rows.integral_conj_pairTheta_mul_algFormCoeff_eq_zero  [137]  (LowerBound.FalseLifts.KernelPeriodVanishing)
                   New.Rows.descentsVanish_hyperbolicSum  [132]  (LowerBound.FalseLifts.DescentTowerVanishing)
-                    New.DescentPair.descentsVanish_of_hyperplaneSumsAnnihilate  [110]  (LowerBound.FalseLifts.InitialDescentVanishing)
-                      New.DescentPair.eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio  [42]  (LowerBound.FalseLifts.DescentKernelAverages)
-                        New.DescentPair.eq_smul_translatedBlockFn  [15]  (LowerBound.FalseLifts.DescentPointActions)
-                      New.DescentPair.descentPairing_eq_zero_of_not_hasIntegralBlockRatio  [38]  (LowerBound.FalseLifts.InitialDescentVanishing)
+                    ThetaLift.DescentPair.descentsVanish_of_hyperplaneSumsAnnihilate  [110]  (LowerBound.FalseLifts.InitialDescentVanishing)
+                      ThetaLift.DescentPair.eventually_descentPairing_eq_zero_of_hasIntegralBlockRatio  [42]  (LowerBound.FalseLifts.DescentKernelAverages)
+                        ThetaLift.DescentPair.eq_smul_translatedBlockFn  [15]  (LowerBound.FalseLifts.DescentPointActions)
+                      ThetaLift.DescentPair.descentPairing_eq_zero_of_not_hasIntegralBlockRatio  [38]  (LowerBound.FalseLifts.InitialDescentVanishing)
                     New.SiegelWeil.descentsVanish_add_planes  [19]  (LowerBound.FalseLifts.HyperbolicPlaneStep)
             New.Data.exists_transfersPeriods_first_last  [126]  (LowerBound.AuxiliaryForms.DiagonalTurns)
               New.Data.exists_transfersPeriods_of_turn  [99]  (LowerBound.AuxiliaryForms.DiagonalTurns)
@@ -311,7 +311,7 @@ New.grh  [3572]  (OneSidedBound)
                   New.Data.gaugeLe_compositeLift_at_N  [60]  (UpperBound.Divisibility.LevelPrime.ValuationAtLevel)
                     New.Data.gluedDoubleLiftChainFactor_spec  [38]  (ThetaLift.UpperRow.LiftsAtLevelPrime)
                       New.Data.doubleLiftChain_eq_smul_chain  [33]  (ThetaLift.UpperRow.LiftsAtLevelPrime)
-                        New.IsSplitLevel.compUpTo_gluedLift_eq_smul  [24]  (ThetaLift.UpperRow.LiftLawsModuloN)
+                        AutomorphicForm.IsSplitLevel.compUpTo_gluedLift_eq_smul  [24]  (ThetaLift.UpperRow.LiftLawsModuloN)
                     New.Data.gaugeLe_compositeLift_at_N_mul  [16]  (UpperBound.Divisibility.LevelPrime.ValuationAtLevel)
                   New.Data.le_divisibilityBound_sub_liftDiagramLoss  [16]  (UpperBound.Divisibility.GainComparison)
             New.Data.exists_sourceColengthNorms  [72]  (UpperBound.ProjectedPoincareLocalBounds)
@@ -333,9 +333,9 @@ New.grh  [3572]  (OneSidedBound)
           New.Data.sum_allowedLoss_mul_log_le  [24]  (UpperBound.Divisibility.PrimeLossTotals)
       New.eventually_exists_data_scales  [126]  (OneSidedBound)
         New.eventually_exists_data  [125]  (NumberTheory.DataExistence.Existence)
-          New.Parameters.IsLargeScale.exists_isAdmissibleData  [50]  (NumberTheory.DataExistence.Existence)
+          CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData  [50]  (NumberTheory.DataExistence.Existence)
           New.eventually_exists_data_of_isAdmissibleData  [37]  (NumberTheory.DataExistence.Existence)
-            New.Parameters.IsAdmissibleData.toData  [28]  (NumberTheory.DataExistence.Existence)
+            CyclotomicTower.Parameters.IsAdmissibleData.toData  [28]  (NumberTheory.DataExistence.Existence)
 ```
 
 根の直下で、支配する数が 15 未満のもの：0（合計 0 宣言）。これらは複数の関所から共有されている宣言。

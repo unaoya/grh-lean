@@ -8,7 +8,7 @@ public import GaloisRepresentations.Selmer.GaloisRep.QuadraticDescent.QuadraticS
 /-!
 # Attached Galois representations in odd rank: the split case
 
-This file proves that eigenforms on the definite space `New.stdSpace` of odd rank have attached
+This file proves that eigenforms on the definite space `UnitaryGroups.stdSpace` of odd rank have attached
 Galois representations in the split case. Here `E` is a CM field containing a primitive 5040th
 root of unity and `ℚ(√−D)`, with `D ≡ 3 mod 4`. The spherical place `u` and the places above `ℓ`
 lie over split primes of `ℚ(√−D)`. The proof is an ℓ-adic limit argument. For it, the file
@@ -16,26 +16,26 @@ constructs places apart from given places and levels of a given type at a split 
 
 ## Main definitions and results
 
-* `New.GaloisRep.sphericalCompat_of_split`: in odd rank, eigenforms have attached Galois
+* `Selmer.GaloisRep.sphericalCompat_of_split`: in odd rank, eigenforms have attached Galois
   representations compatible at a spherical place `u`, when `u` and the places above `ℓ` lie over
   split primes of `ℚ(√−D)`. The eigenvalues of f are ℓ-adic limits of combinations of eigenvalues
-  of forms that satisfy the hypotheses of `New.GaloisRep.exists_rep_of_cuspidal_type`. The limit of
+  of forms that satisfy the hypotheses of `Selmer.GaloisRep.exists_rep_of_cuspidal_type`. The limit of
   the traces of their representations is the trace of a representation attached to f
-  (`New.GaloisRep.Attached`), and the local properties at `u` pass to the limit.
-* `New.GaloisRep.exists_isTypeLevel`: Let `v` and `x` be split places with `v` apart from `x` and
+  (`PadicHodge.GaloisRep.Attached`), and the local properties at `u` pass to the limit.
+* `Selmer.GaloisRep.exists_isTypeLevel`: Let `v` and `x` be split places with `v` apart from `x` and
   its conjugate, `H` an open subgroup, and `ϑ` a character of the matrices `≡ 1` modulo `v` that is
   trivial on those `≡ 1` modulo `v ^ 2`. Then there is a level of type `ϑ` at `v` that lies in `H`
   away from `v` and `x`.
 
 Notions from other files:
-* `New.IsEigenform`: f ≠ 0, and almost all places w of prime norm are split and f has the Hecke
+* `PadicHodge.IsEigenform`: f ≠ 0, and almost all places w of prime norm are split and f has the Hecke
   polynomial P w at w.
-* `New.GaloisRep.Attached` P r i: r is continuous with non-degenerate trace form, i (by default the
+* `PadicHodge.GaloisRep.Attached` P r i: r is continuous with non-degenerate trace form, i (by default the
   identity) is an open map to Gal(Ω/E), and at most Frobenius elements the characteristic
   polynomials of r are ℓ-adically close to those given by P.
-* `New.InducesPlacePair` w τ: the place of E that the ℓ-adic embedding belonging to the infinite
+* `Selmer.InducesPlacePair` w τ: the place of E that the ℓ-adic embedding belonging to the infinite
   place τ induces is w or its conjugate.
-* `New.GaloisRep.IsSplitPrimeToDisc` u: the place u of ℚ(√−D) contains some (1 + √−D)/2 − b
+* `ClassField.GaloisRep.IsSplitPrimeToDisc` u: the place u of ℚ(√−D) contains some (1 + √−D)/2 − b
   (b an integer) that is coprime to its conjugate; in particular u is split.
 
 ## Relation to the literature
@@ -43,17 +43,20 @@ Notions from other files:
 Known; see `Lib.GaloisRep.Main.OddRank` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section OddRank
 
-open Matrix Polynomial Filter Finset Metric Nat New.Gf
+open Matrix Polynomial Filter Finset Metric Nat UnitaryGroups.Gf
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- The finite place `x` of `E` is induced by the `ℓ`-adic embedding `θ`, lies over the same split
 place of `QuadField D` as `z`, and is apart from `y` and `u` up to conjugation. The infinite place
 of the complex embedding `ιℓ⁻¹ ∘ θ` of `E` induces `x` or its conjugate, and induces neither `u` nor
-its conjugate (`New.InducesPlacePair`). -/
-structure New.GaloisRep.IsPlaceApart {ℓ : ℕ} {E : Type} (D : ℕ) [ThePrime ℓ] [PadicIso ℓ]
+its conjugate (`Selmer.InducesPlacePair`). -/
+structure Selmer.GaloisRep.IsPlaceApart {ℓ : ℕ} {E : Type} (D : ℕ) [ThePrime ℓ] [PadicIso ℓ]
     [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield D E]
     (z y u x : FinPlace E) (θ : Ω →+* PadicAlgCl ℓ) : Prop where
   /-- The restriction of `θ` to `E` induces `x`. -/
@@ -77,10 +80,11 @@ structure New.GaloisRep.IsPlaceApart {ℓ : ℕ} {E : Type} (D : ℕ) [ThePrime 
   /-- The conjugate of `x` is not `u`. -/
   star_ne_right : star x ≠ u
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `z` lie above `ℓ` and over a split place of `QuadField D`, and let `y` and `u` be any places
 of `E`. Over the place below `z` there is a place `x`, induced by an `ℓ`-adic embedding `θ`, that
-is apart from `y` and `u` up to conjugation (`New.GaloisRep.IsPlaceApart`). -/
-lemma New.GaloisRep.exists_place_apart {ℓ : ℕ} {E : Type} {D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+is apart from `y` and `u` up to conjugation (`Selmer.GaloisRep.IsPlaceApart`). -/
+lemma Selmer.GaloisRep.exists_place_apart {ℓ : ℕ} {E : Type} {D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] [HasQuadSubfield D E]
     {z : FinPlace E} (hz : ↑ℓ ∈ z.asIdeal) (z_split : IsSplitPrimeToDisc (z.below (QuadField D)))
     (y u : FinPlace E) :
@@ -120,7 +124,7 @@ lemma New.GaloisRep.exists_place_apart {ℓ : ℕ} {E : Type} {D : ℕ} [ThePrim
 /-- If `ιℓ` takes the values of a nonzero `f` into a field `L`, it does so with the coefficient
 `a - 1` of a Hecke polynomial `Q` of `f`: the eigenvalues are sums of values divided by a
 nonzero value. -/
-lemma New.HasHeckePolyAt.coeff_pred_mem {ℓ : ℕ} {E : Type} {a : ℕ} {M : Type} [ThePrime ℓ]
+lemma AutomorphicForm.HasHeckePolyAt.coeff_pred_mem {ℓ : ℕ} {E : Type} {a : ℕ} {M : Type} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] {f : Gf E (Fin a) → M → ℂ} {w : FinPlace E} {hw : star w ≠ w}
     {Q : ℂ[X]} (h_hecke : HasHeckePolyAt f w hw Q) {L : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ)}
     (hL : ∀ (g : Gf E (Fin a)) (i : M), ιℓ (f g i) ∈ L) {g₀ : Gf E (Fin a)} {i₀ : M}
@@ -137,13 +141,14 @@ lemma New.HasHeckePolyAt.coeff_pred_mem {ℓ : ℕ} {E : Type} {a : ℕ} {M : Ty
   rw [coeff_heckePoly, map_mul]
   exact mul_mem (by simp [-Int.cast_mul]) (c_mem _)
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let the continuous `r i` have characteristic polynomials `Q i` at most Frobenius elements. Let
-the monoid `N` of an approximation (`New.IsApproximatingMonoid`: on it the first component is the
+the monoid `N` of an approximation (`Selmer.IsApproximatingMonoid`: on it the first component is the
 uniform limit of the combinations, with coefficients `t`, of the others) contain the pairs formed
 by the coefficients of `P` and of the `Q i`, with the sign changed. If `P` is monic of degree `a`
 and these coefficients of `P` in degree `a - 1` lie in a complete set, some `R` is attached to `P`,
 and the pairs of the traces of `R` and of the `r i` lie in `N`. -/
-lemma New.GaloisRep.exists_attached_of_isApproximatingMonoid {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
+lemma Selmer.GaloisRep.exists_attached_of_isApproximatingMonoid {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] {s : Set.Ioi (0 : ℝ) → ℕ}
     {t : (η : Set.Ioi 0) → Fin (s η) → PadicAlgCl ℓ}
     {N : Submonoid (PadicAlgCl ℓ × ((η : Set.Ioi 0) × Fin (s η) → PadicAlgCl ℓ))}
@@ -212,7 +217,7 @@ lemma New.GaloisRep.exists_attached_of_isApproximatingMonoid {ℓ : ℕ} {E : Ty
 /-- The `ℓ`-adic model `padicModel κ κ 1 f` of a nonzero `f` (from weight `κ` to itself, with matrix
 `1`; applying `weylRep κ` at the `ℓ`-adic components of `g` to it gives back `ιℓ ∘ f g`) is
 nonzero. -/
-lemma New.padicModel_one_ne_zero {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E]
+lemma Selmer.padicModel_one_ne_zero {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E]
     [CMType E] {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ} (hf : f ≠ 0) :
     padicModel (l := ℓ) κ κ 1 f ≠ 0 := by
   intro h_zero
@@ -224,10 +229,10 @@ lemma New.padicModel_one_ne_zero {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
     simp [padicModel, ← map_mul]
   simpa [h_zero, ← Pi.zero_def] using h_apply.symm
 
-/-- A free family of integers (`New.HasNoSmallRelations`: for small `d`, two choices of `d` entries
+/-- A free family of integers (`MatrixAlgebra.HasNoSmallRelations`: for small `d`, two choices of `d` entries
 with repetition that have the same sum coincide) stays free when it is multiplied by `ε ≠ 0` and
 shifted by `c`. -/
-lemma New.HasNoSmallRelations.const_add_mul {n : ℕ} {e : Fin n → ℤ} (he : HasNoSmallRelations e)
+lemma MatrixAlgebra.HasNoSmallRelations.const_add_mul {n : ℕ} {e : Fin n → ℤ} (he : HasNoSmallRelations e)
     (c : ℤ) {ε : ℤ} (hε : ε ≠ 0) :
     HasNoSmallRelations fun i : Fin n ↦ c + ε * e i := by
   intro d hd α hα β hβ h_eq
@@ -239,9 +244,9 @@ lemma New.HasNoSmallRelations.const_add_mul {n : ℕ} {e : Fin n → ℤ} (he : 
   exact he d hd hα hβ (mul_left_cancel₀ hε (add_left_cancel h_eq))
 
 /-- Let `κ_h` be the entries of the weight `κ` at the infinite place of `σ`. If the `a` integers
-`-∑_{j < h < a} (κ_h + 1)`, for `j < a`, form a free family (`New.HasNoSmallRelations`), then the
+`-∑_{j < h < a} (κ_h + 1)`, for `j < a`, form a free family (`MatrixAlgebra.HasNoSmallRelations`), then the
 jumps of `κ` at `σ` contain a free family of `a` integers. -/
-lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]
+lemma MatrixAlgebra.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [CMType E]
     {κ : Weight E} {σ : E →+* ℂ}
     (h_free : HasNoSmallRelations fun j : Fin a ↦
       -∑ h ∈ Finset.Ioo ↑j a, (κ.1 (NumberField.InfinitePlace.mk σ) h + 1)) :
@@ -260,12 +265,13 @@ lemma New.HasNoSmallRelations.exists_mem_jumps {E : Type} {a : ℕ} [Field E] [C
   · refine ⟨_, h_free.const_add_mul (κ.2 τ) (neg_ne_zero.2 one_ne_zero), fun i ↦ Multiset.mem_map.2
       ⟨i, Multiset.mem_range.2 i.2, (ite_eq_right hσ).trans (by linarith [h_sum i])⟩⟩
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `v` be a split place, `V` an open subgroup, and `ϑ` a character of the matrices `≡ 1`
 modulo `v` that is trivial on those `≡ 1` modulo `v ^ 2`. There are a level `K` and a character
 `χ` of `K`, trivial near `1`, such that an integral point that is `1` at `v` lies in `K` exactly
 when it lies in `V`, and is then killed by `χ`, while the matrices `≡ 1` modulo `v`, placed at `v`,
 lie in `K` and `χ` is `ϑ` on them. -/
-lemma New.GaloisRep.exists_isLevel_of_localCongruence_hom {E : Type} {a : ℕ} [Field E] [CMType E]
+lemma Selmer.GaloisRep.exists_isLevel_of_localCongruence_hom {E : Type} {a : ℕ} [Field E] [CMType E]
     {v : FinPlace E} (v_split : v.IsSplit) (V : OpenSubgroup (Gf E (Fin a)))
     {ϑ : localCongruence (Fin a) v 0 →* ℂ}
     (ϑ_one : ∀ k : localCongruence (Fin a) v 0, k.val ∈ localCongruence (Fin a) v 1 → ϑ k = 1) :
@@ -298,6 +304,7 @@ lemma New.GaloisRep.exists_isLevel_of_localCongruence_hom {E : Type} {a : ℕ} [
   exact ⟨K.1, χ, ⟨inf_le_right, K.2⟩, χ_near, K_off, χ_off,
     fun j ↦ ⟨⟨_, j_mem j⟩, rfl, by simp [χ]⟩⟩
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `N` be a closed monoid of pairs `(x, φ)` such that `∑ i, t η i * φ (η, i)` tends to `x`
 uniformly on `N` as `η → 0`. Let `ρ` and the `r i` be continuous, let `ρ` have a non-degenerate
 trace form, and let `N` contain the pairs of traces of `ρ` and of the `r i`. Let each `r i` be
@@ -306,7 +313,7 @@ spherical above `u` (good, with the jumps of `κ`, and `ιℓ (Q i)` kills geome
 contain a nonzero multiple of each pair of coefficients of `X` and the `Q i`. Then `ρ` is compatible
 with `f` at every place `A` over `u` (`IsCompatibleAt`: unramified or crystalline, with the jumps of
 `κ`, and `ιℓ X` kills geometric Frobenii). -/
-lemma New.GaloisRep.isCompatibleAt_of_isApproximatingMonoid {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
+lemma Selmer.GaloisRep.isCompatibleAt_of_isApproximatingMonoid {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] {s : Set.Ioi (0 : ℝ) → ℕ}
     {t : (η : Set.Ioi 0) → Fin (s η) → PadicAlgCl ℓ}
     {N : Submonoid (PadicAlgCl ℓ × ((η : Set.Ioi 0) × Fin (s η) → PadicAlgCl ℓ))}
@@ -353,11 +360,12 @@ lemma New.GaloisRep.isCompatibleAt_of_isApproximatingMonoid {ℓ : ℕ} {E : Typ
     simpa [tr, d, mul_assoc, hc] using
       apx.tendstoUniformly_eval (c⁻¹ • .X 0 * .X 1) fun g ↦ ![d, tr g]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `x` be a split place and `H` an open subgroup. There is a finite set `S` of places such that
 the integral points trivial at `S` have their part off `x` (the point times the inverse of its
 component at `x`, placed at `x`) in `H`. It avoids `x` and its conjugate, and also `w` and its
 conjugate when `w` is apart from them and `H` contains `maxCompactAt _ w`. -/
-private lemma New.GaloisRep.exists_inf_trivialOn_le_offPartComap {E : Type} {a : ℕ} [Field E]
+private lemma Selmer.GaloisRep.exists_inf_trivialOn_le_offPartComap {E : Type} {a : ℕ} [Field E]
     [CMType E] {x : FinPlace E} (x_split : x.IsSplit) (H : OpenSubgroup (Gf E (Fin a))) :
     ∃ S : Finset (FinPlace E),
       x ∉ S ∧
@@ -377,9 +385,10 @@ private lemma New.GaloisRep.exists_inf_trivialOn_le_offPartComap {E : Type} {a :
   have g_x : atPlace x g = 1 := by simp [mem_supportedOn.1 hg.2 x, x_ne, star_ne]
   simpa [g_x, offPartComap] using le_H hg
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- The level `K` with its character `χ` has the type `ϑ` at the split place `v`, lies in `H` away
 from `v` and `x`, and is spherical off the finite set `U`, which contains `v` and avoids `x`. -/
-private structure New.GaloisRep.IsTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
+private structure Selmer.GaloisRep.IsTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
     {v : FinPlace E} (v_split : v.IsSplit) (ϑ : localCongruence (Fin a) v 0 →* ℂ) (x : FinPlace E)
     (H : Subgroup (Gf E (Fin a))) (K : Subgroup (Gf E (Fin a))) (χ : K →* ℂ)
     (U : Finset (FinPlace E)) : Prop where
@@ -408,10 +417,11 @@ private structure New.GaloisRep.IsTypeLevel {E : Type} {a : ℕ} [Field E] [CMTy
     (x_ne : x ≠ w) (star_x_ne : star x ≠ w) (le_H : maxCompactAt (Fin a) w ≤ H) :
     w ∉ U ∧ star w ∉ U
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `v` and `x` be split places with `v` apart from `x` and its conjugate, `H` an open subgroup,
 and `ϑ` a character of the matrices `≡ 1` modulo `v` that is trivial on those `≡ 1` modulo `v ^ 2`.
 Then there is a level of type `ϑ` at `v` that lies in `H` away from `v` and `x`. -/
-private lemma New.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
+private lemma Selmer.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
     {v x : FinPlace E} (v_split : v.IsSplit) (x_split : x.IsSplit) (x_ne : x ≠ v)
     (star_x_ne : star x ≠ v) (H : OpenSubgroup (Gf E (Fin a)))
     {ϑ : localCongruence (Fin a) v 0 →* ℂ}
@@ -436,9 +446,10 @@ private lemma New.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [C
     have star_w_ne : star w ≠ v := fun h ↦ star_v_ne (star_eq_iff_star_eq.mp h)
     exact ⟨by simp [w_off, v_ne.symm], by simp [star_w_off, star_w_ne]⟩
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- For a level `K` with character `χ` that is spherical off `U`, the forms of type `χ` and weight
-`μ` are spanned by those that are Hecke eigenforms off `U` (`New.IsSphericalOff`). -/
-private lemma New.GaloisRep.IsTypeLevel.levelSpace_le_span {E : Type} {a : ℕ} [Field E]
+`μ` are spanned by those that are Hecke eigenforms off `U` (`AutomorphicForm.IsSphericalOff`). -/
+private lemma Selmer.GaloisRep.IsTypeLevel.levelSpace_le_span {E : Type} {a : ℕ} [Field E]
     [CMType E] {v x : FinPlace E} {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
     {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
     (hK : IsTypeLevel v_split ϑ x H K χ U) (μ : Weight E) :
@@ -457,15 +468,16 @@ private lemma New.GaloisRep.IsTypeLevel.levelSpace_le_span {E : Type} {a : ℕ} 
   exact heckeSplit_mem_levelSpace hy j (levelSpace_le_sphericalAt y_off star_off (le_sph hg))
     hK.isLevel.le hg
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `a` be odd, and let `v` and `x` lie over the split place of `QuadField D` below `z`, apart
 from `u` and from each other. Let `u` lie over a split place of `QuadField D` prime to `D`, and let
 `u = z` if `u` is above `ℓ`. Let the level `K` with character `χ` have the cuspidal type `ϑ` at `v`,
 and let the form `g` of type `χ` and weight `μ` have Hecke polynomials `Q` off `U`. Let `μ` agree
 with `κ` at the infinite places that induce `u` or its conjugate and be free at the others (the
-integers `-∑_{j < h < a} (μ_h + 1)` satisfy `New.HasNoSmallRelations`). Then a continuous
+integers `-∑_{j < h < a} (μ_h + 1)` satisfy `MatrixAlgebra.HasNoSmallRelations`). Then a continuous
 representation has characteristic polynomials `Q` at most Frobenius elements and, if `u` and its
 conjugate are off `U`, satisfies the spherical clause at `u` with the jumps of `κ`. -/
-private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
+private lemma Selmer.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]
     [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}
     (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)
@@ -508,12 +520,13 @@ private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a 
   obtain ⟨h_columns, h_det⟩ := μ_eq _ (inducesPlacePair_mk u σ hσ)
   simp [jumps, h_columns, h_det]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `f` be an eigenform with polynomials `P`, and let the continuous `r i` have characteristic
 polynomials `Q i` at most Frobenius elements. Let the monoid `N` of an approximation contain, at
 each split place `w` prime to `ℓ` with `w` and its conjugate off `U`, the pairs formed by the
 coefficients of the Hecke polynomial of `f` and of the `Q i w`, with the sign changed. Then some `R`
 is attached to `P`, and the pairs of the traces of `R` and of the `r i` lie in `N`. -/
-private lemma New.GaloisRep.exists_attached_of_coeff_mem {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
+private lemma Selmer.GaloisRep.exists_attached_of_coeff_mem {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a]
     {s : Set.Ioi (0 : ℝ) → ℕ} {t : (η : Set.Ioi 0) → Fin (s η) → PadicAlgCl ℓ}
     {N : Submonoid (PadicAlgCl ℓ × ((η : Set.Ioi 0) × Fin (s η) → PadicAlgCl ℓ))}
@@ -561,15 +574,16 @@ private lemma New.GaloisRep.exists_attached_of_coeff_mem {ℓ : ℕ} {E : Type} 
     most_frob
 
 -- Keeps definitional checks from unfolding the finite sums.
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 seal Finset.univ in
 /-- Let `E` be a CM field containing a primitive 5040th root of unity and `ℚ(√−D)`, with
 `D ≡ 3 mod 4`, and let `a` be odd. Suppose `u` and every place above `ℓ` lie over primes of `ℚ(√−D)`
-that split (`New.GaloisRep.IsSplitPrimeToDisc`). Then every eigenform of any weight on the standard
+that split (`ClassField.GaloisRep.IsSplitPrimeToDisc`). Then every eigenform of any weight on the standard
 definite unitary group of rank `a` has an attached Galois representation. If the form is spherical
 at `u`, every representation attached to its Hecke polynomials satisfies the local conditions
-`IsCompatibleAt` at every place of `Ω` over `u` (`New.GaloisRep.SphericalCompat`): it is good there,
+`IsCompatibleAt` at every place of `Ω` over `u` (`PadicHodge.GaloisRep.SphericalCompat`): it is good there,
 has the jumps of the weight and, if `u` is split, the Hecke polynomial kills geometric Frobenius. -/
-lemma New.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
+lemma Selmer.GaloisRep.sphericalCompat_of_split {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ] [PadicIso ℓ]
     [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E] (ha : Odd a)
     [HasQuadSubfield D E] {u : FinPlace E}
     (hsp : ∀ v : FinPlace E,

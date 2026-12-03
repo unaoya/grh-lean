@@ -53,6 +53,8 @@ public import New.YoungDiagram.Grids.Parameters
 The decreasing position of each Harish–Chandra parameter is its basis number.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

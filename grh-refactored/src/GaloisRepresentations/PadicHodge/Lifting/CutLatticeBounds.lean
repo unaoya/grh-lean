@@ -15,9 +15,12 @@ Source: new. Cuts and lattice bounds giving the scaled cup coboundary criterion,
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 section SparseThickLetters
 
@@ -607,4 +610,4 @@ end PairingSide
 
 end SparseThickLetters
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart

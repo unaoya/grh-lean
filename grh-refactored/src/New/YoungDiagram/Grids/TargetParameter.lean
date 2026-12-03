@@ -9,6 +9,8 @@ public import New.YoungDiagram.Indices.LiftRanks
 The doubled target parameter has gap `D.gap` for the signs of both the initial `Y` space and `W_j`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

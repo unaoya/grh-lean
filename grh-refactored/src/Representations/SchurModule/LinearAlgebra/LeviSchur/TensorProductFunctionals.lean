@@ -8,11 +8,13 @@ public import Representations.SchurModule.LinearAlgebra.LeviSchur.PolynomialConj
 Tensor products of linear forms act on the polynomial blocks and on their monomials.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace SchurModule
 
 open MvPolynomial Matrix IsLocalRing Function Module PiTensorProduct Finset Fintype Ideal Average
 
@@ -147,6 +149,6 @@ lemma tensorDualExcept_mem_restrictTotalDegree (l : ι → Dual R (MvPolynomial 
 
 end TensorDual
 
-end New
+end SchurModule
 
 end

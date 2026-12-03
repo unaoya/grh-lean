@@ -43,11 +43,14 @@ Hida family of theta lift from U(1) to definite U(2), 2024; Prasanna, Integralit
 Petersson norms and level-lowering congruences, 2006.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
 

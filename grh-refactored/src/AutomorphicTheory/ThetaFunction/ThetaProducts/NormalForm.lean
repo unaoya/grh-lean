@@ -23,25 +23,27 @@ a normal form for `∏ θ(u_j† z) ^ m j` times an integral series in the `y(u�
 
 ## Main definitions and results
 
-* `New.Parameters.norm_pow_sub_conj_partner_le`: for `e` in `I_p°`, modulo `π_p`, the `p ^ e`-th
+* `CyclotomicTower.Parameters.norm_pow_sub_conj_partner_le`: for `e` in `I_p°`, modulo `π_p`, the `p ^ e`-th
   power at a place `τ` is complex conjugation at its partner `-p ^ e τ`.
-* `New.Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling`: at a non-split `p`, for a
+* `CyclotomicTower.Parameters.piPrimeInt_dvd_sum_linearSeries_sub_coupling`: at a non-split `p`, for a
   resolution of the identity by vectors `u` integral above `p`, the sum
   `∑ m j * (u_j† z) ^ p ^ e * (u_j† z)` is the coupling `Γ_e` modulo `π_p` for `e` in `I_p°`.
-* `New.Parameters.hasNormalForm_atRoot`: at a non-split prime `p`, for a resolution of the identity
+* `CyclotomicTower.Parameters.hasNormalForm_atRoot`: at a non-split prime `p`, for a resolution of the identity
   by vectors `u` integral above `p`, the product `∏ θ(u_j† z) ^ m j` times an integral series in the
   `y(u† z)` has the normal form.
 
 Notions from other files:
-* `New.piPrime`, `New.piPrimeInt`: the number `π_p`, which is `√-d` if `p = d` and `p` otherwise, in
+* `ThetaFunction.piPrime`, `ThetaFunction.piPrimeInt`: the number `π_p`, which is `√-d` if `p = d` and `p` otherwise, in
   `ℂ` and in the valuation ring (through the embedding `ιₚ : ℂ → ℂ_p`).
-* `New.chiK`, `New.partnerExponents`: the character `χ_K`, with `χ_K(p) ≠ 1` at non-split `p`, and
+* `NumberFields.chiK`, `ThetaFunction.partnerExponents`: the character `χ_K`, with `χ_K(p) ≠ 1` at non-split `p`, and
   the set `I_p°` of exponents `e`: the odd ones if `p` is inert, all if `p = d`, none if `p` splits.
-* `New.IsResolution`: the vectors `u` with multiplicities `m` satisfy `z = ∑ m j (u_j† z) u_j`,
+* `ThetaFunction.IsResolution`: the vectors `u` with multiplicities `m` satisfy `z = ∑ m j (u_j† z) u_j`,
   where `u† z = ∑ conj (τ(u_c)) z_(τ,c)`.
-* `New.coupling`, `New.HasNormalForm`: `Γ_e = ∑ z_(τ,c) ^ p ^ e * z_(τ',c)` with `τ'` the partner
+* `ThetaFunction.coupling`, `ThetaFunction.HasNormalForm`: `Γ_e = ∑ z_(τ,c) ^ p ^ e * z_(τ',c)` with `τ'` the partner
   of `τ`, and `F(ϖ z) = W exp (c_ϖ ∑ λ_{e j} Γ_e ^ p ^ j)` with `W` integral.
 -/
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -56,7 +58,7 @@ section Partner
 
 open MvPowerSeries ComplexConjugate NumberField Finset
 
-namespace New
+namespace ThetaFunction
 
 /-- An element of the valuation ring of `ℂ_p` is divisible by `π_p` (`√-d` if `p = d`, else `p`)
 exactly when its norm is at most that of `π_p`. -/
@@ -74,7 +76,9 @@ noncomputable def ringOfIntegersToValRing {E : Type*} [Field E] {p : ℕ} [Fact 
 lemma coe_ringOfIntegersToValRing {E : Type*} [Field E] {p : ℕ} [Fact p.Prime]
     (φ : E →+* ℂ_[p]) (x : 𝓞 E) : (ringOfIntegersToValRing φ x : ℂ_[p]) = φ x := rfl
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 /-- Let `p` be non-split in `K = ℚ(√-d)` (`χ_K(p) ≠ 1`) and let `ϖ` have valuation
 `ρ_p = varpiValuation P.d p`, which is `1 / (p² - 1)` if `p` is inert and `1 / (2 p - 2)` if
@@ -83,7 +87,7 @@ namespace Parameters
 lemma norm_pow_succ_div_mul_piPrimeInt (P : Parameters) {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hp : chiK P.d p ≠ 1) {ϖ : ℂ_[p]} (hϖ : ‖ϖ‖ = p ^ (-varpiValuation P.d p)) :
     ‖ϖ ^ (p + 1) / p * (piPrimeInt P.d : valRingCp p)‖ = p ^ (-(1 / (p - 1)) : ℝ) :=
-  New.norm_pow_succ_div_mul_piPrimeInt P.d hp hϖ
+  CyclotomicTower.norm_pow_succ_div_mul_piPrimeInt P.d hp hϖ
 
 /-- Modulo `π_p`, the map obtained from the partner and conjugation is the `p ^ e`-th
 power of the map at `τ` on the integers of `P.E s`. -/
@@ -232,9 +236,10 @@ lemma piPrimeInt_dvd_sum_linearSeries_sub_coupling (P : Parameters) (s : ℕ) {p
   rw [← mul_sub, ← sub_mul]
   exact ((h_pow j).mul_right _).mul_left _
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
 
-end New
+end ThetaFunction
 
 end Partner
 
@@ -249,7 +254,7 @@ section NormalForm
 
 open MvPowerSeries WithPiTopology
 
-namespace New
+namespace ThetaFunction
 variable {p : ℕ} [Fact p.Prime]
 
 /-- Let `π ∣ p`, let `Ξ` be a series in one variable congruent to
@@ -369,7 +374,10 @@ lemma rescale_thetaProd_eq_mul_expSubst {κ : ℂ_[p]} {W Ξ : PowerSeries (valR
 
 end CMLattice
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
+variable {p : ℕ} [Fact p.Prime]
 
 /-- Let `E = P.E s` be `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined, `p` a
 prime not split in `K` (`chiK P.d p ≠ 1`), `I_p° = partnerExponents P.d p`, and for an infinite
@@ -416,8 +424,10 @@ lemma hasNormalForm_atRoot (P : Parameters) (s : ℕ) [PadicPlace p] {ϖ : ℂ_[
   refine .of_dvd_sub (P.norm_pow_succ_div_mul_piPrimeInt hp hϖ).le ?_ h_congr h_prod
   simp [PowerSeries.constantCoeff_subst_eq_zero (hL _) Ξ hΞ_zero]
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+variable {p : ℕ} [Fact p.Prime]
 
-end New
+end ThetaFunction
 
 end NormalForm

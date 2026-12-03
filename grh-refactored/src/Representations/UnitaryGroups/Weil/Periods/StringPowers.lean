@@ -6,28 +6,30 @@ public import Representations.UnitaryGroups.Weil.Periods.PointLattice
 # The string of a graded space as the powers `𝔢 ^ i`
 
 The orthogonal complement of `X` in a graded space with a string of `s` vectors behaves like
-`E[𝔢] / (𝔢 ^ s)`: the vector called `𝔢 ^ i` is `New.Grading.stringPower`, a multiple of the string
+`E[𝔢] / (𝔢 ^ s)`: the vector called `𝔢 ^ i` is `UnitaryGroups.Grading.stringPower`, a multiple of the string
 vector with number `i`. That vector has grade `s - 1 - 2 * i`.
 
-* `New.Grading.stringMap_mulVec_stringPower`: the map `New.Grading.stringMap` between neighbouring
+* `UnitaryGroups.Grading.stringMap_mulVec_stringPower`: the map `UnitaryGroups.Grading.stringMap` between neighbouring
   spaces is the projection `E[𝔢] / (𝔢 ^ s) → E[𝔢] / (𝔢 ^ (s - 1))`.
-* `New.Grading.exists_stringSum_eq`, `New.Grading.stringMapFin_stringSum`: over the finite adeles
+* `UnitaryGroups.Grading.exists_stringSum_eq`, `UnitaryGroups.Grading.stringMapFin_stringSum`: over the finite adeles
   the `𝔢 ^ i` span the complement of `X` (the vectors fixed by the projection
-  `New.Grading.stringProj` to the span of the string vectors), and `New.Grading.stringMapFin`
+  `UnitaryGroups.Grading.stringProj` to the span of the string vectors), and `UnitaryGroups.Grading.stringMapFin`
   keeps the coordinates in `𝔢 ^ i` for `i < s - 1`.
 
 Notions from other files:
-* `New.Space E ι ε`: a hermitian matrix `V.J` over `E`, indexed by `ι`, with an adelic point;
-* `New.Grading V N X s`: an identification `X ⊕ Fin s ≃ ι` under which string vector `i` pairs only
+* `UnitaryGroups.Space E ι ε`: a hermitian matrix `V.J` over `E`, indexed by `ι`, with an adelic point;
+* `UnitaryGroups.Grading V N X s`: an identification `X ⊕ Fin s ≃ ι` under which string vector `i` pairs only
   with string vector `s - 1 - i`, to `1` (to `-N` in the middle), a constant `c = star c ≠ 0`, and
   the fact `N = star N ≠ 0`;
-* `New.Grading.shift`: the matrix, with entries in `E` seen as adeles by the diagonal embedding
+* `UnitaryGroups.Grading.shift`: the matrix, with entries in `E` seen as adeles by the diagonal embedding
   `toAdele`, that kills `X` and the last string vector and raises the number of any other string
   vector by one, up to a factor;
-* `New.Grading.stringMap`, `New.Grading.stringMapFin`: the map that kills `X` and the string vector
+* `UnitaryGroups.Grading.stringMap`, `UnitaryGroups.Grading.stringMapFin`: the map that kills `X` and the string vector
   `s - 1` and keeps the number of any other string vector, up to a factor, and its part at the
   finite adeles;
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -35,7 +37,7 @@ open Matrix
 
 noncomputable section
 
-namespace New.Grading
+namespace UnitaryGroups.Grading
 
 variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
   [DecidableEq ι'] [DecidableEq X] [DecidableEq X']
@@ -188,6 +190,6 @@ lemma stringMapFin_stringSum {Y' : Grading V' N X' (s - 1)} (hc : Y'.genericCons
       refine (Finset.sum_subset (by simp) fun i _ hi ↦ ?_).symm
       simp [Y'.stringPower_eq_zero (show s - 1 ≤ i by simpa using hi)]
 
-end New.Grading
+end UnitaryGroups.Grading
 
 end

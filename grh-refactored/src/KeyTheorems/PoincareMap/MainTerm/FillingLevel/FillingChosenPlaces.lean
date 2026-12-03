@@ -15,13 +15,15 @@ that fail to be units in the product of completions.
 Source: new. Chosen places of the filling data and a measure bound at them, shown for this proof.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Finset Fintype MeasureTheory Valued Floors ENNReal Subgroup Pi
   IntegralPlace

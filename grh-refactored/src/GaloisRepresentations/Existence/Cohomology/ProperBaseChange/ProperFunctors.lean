@@ -10,43 +10,43 @@ public import GaloisRepresentations.Existence.General.Geometry.PointsOfProperSch
 # Local-to-global principle, density criteria and proper functors for cohomology on test rings
 
 This file studies the cohomology `Hⁿ(Y) = Extⁿ(ℤ[Y], F)` of set-valued functors `Y` on rings,
-computed on test rings, with `F = New.Variety.locConstCoeff Λ` the locally constant `Λ`-valued
+computed on test rings, with `F = Existence.Variety.locConstCoeff Λ` the locally constant `Λ`-valued
 functions. Two criteria for density, for affine maps and for finitely many affine subfunctors, are
 tested on points in valuation rings of algebraically closed fields.
 
 ## Main definitions and results
 
-* `New.Variety.IsTestCohomEquiv.of_connected`: the local-to-global principle. A map
-  `u : X ⟶ Y` that induces isomorphisms on cohomology (`New.Variety.IsTestCohomEquiv`) over every
+* `Existence.Variety.IsTestCohomEquiv.of_connected`: the local-to-global principle. A map
+  `u : X ⟶ Y` that induces isomorphisms on cohomology (`Existence.Variety.IsTestCohomEquiv`) over every
   connected piece of `Y` induces them over `Y`. This needs `X` and `Y` cohomologically continuous
-  (`New.Variety.IsCohomContinuous`). The pieces are loci `U a` of a zero-locus family `U` with
+  (`Existence.Variety.IsCohomContinuous`). The pieces are loci `U a` of a zero-locus family `U` with
   `U (span {e}) ⊔ U (span {1 - e})` dense for every idempotent `e`.
-* `New.Variety.IsRelAffine.hasCohomDenseImage_of_lifts`: an affine map that is onto on such points
+* `Existence.Variety.IsRelAffine.hasCohomDenseImage_of_lifts`: an affine map that is onto on such points
   has dense image.
-* `New.Variety.IsCohomDense.of_affine_cover`: `U` is dense if each such point lies in one of
+* `Existence.Variety.IsCohomDense.of_affine_cover`: `U` is dense if each such point lies in one of
   finitely many affine subfunctors whose points in test rings belong to `U`.
-* `New.Variety.IsProperOver.hasCohomDenseImage_of_surjective`: a map of proper functors, onto on
-  geometric points, has dense image (`New.Variety.IsCohomDense`) for locally constant coefficients
-  `New.Variety.locConstCoeff Λ`.
+* `Existence.Variety.IsProperOver.hasCohomDenseImage_of_surjective`: a map of proper functors, onto on
+  geometric points, has dense image (`Existence.Variety.IsCohomDense`) for locally constant coefficients
+  `Existence.Variety.locConstCoeff Λ`.
 * A density criterion for finitely many maps `P i : Y ⟶ Z` into a proper functor:
-  `New.Variety.IsProperOver.isCohomDense_of_coincidences`. It is
-  `New.Variety.IsCohomDense.of_affine_cover` for the closed loci on which prescribed pairs of the
+  `Existence.Variety.IsProperOver.isCohomDense_of_coincidences`. It is
+  `Existence.Variety.IsCohomDense.of_affine_cover` for the closed loci on which prescribed pairs of the
   maps agree.
-* `New.Variety.ellAdicCohom.transfer`: let `c : W ⟶ Y` be a Galois covering of proper schemes with
+* `Existence.Variety.ellAdicCohom.transfer`: let `c : W ⟶ Y` be a Galois covering of proper schemes with
   finite group `Δ`. Then the `ℓ`-adic cohomology of `Y` embeds in that of `W` and reaches all
   `Δ`-invariant classes.
 
 Notions from other files:
-* `New.Variety.IsRelAffine`: The property of a map X → Y of set-valued functors on rings that its
+* `Existence.Variety.IsRelAffine`: The property of a map X → Y of set-valued functors on rings that its
   pull-back along every point h_A → Y is representable, of the form h_B → h_A.
-* `New.Variety.IsCohomDense`: The subfunctor U of Y is dense for F: for every point h_A → Y, the
+* `Existence.Variety.IsCohomDense`: The subfunctor U of Y is dense for F: for every point h_A → Y, the
   inclusion of the preimage of U in h_A is an equivalence for F.
-* `New.Variety.reprBy`: The functor h_A = Hom(A,−) represented by the object A.
-* `New.Variety.IsTest`: a test ring A is reduced and absolutely integrally closed, and any a, b ∈ A
+* `Existence.Variety.reprBy`: The functor h_A = Hom(A,−) represented by the object A.
+* `Existence.Variety.IsTest`: a test ring A is reduced and absolutely integrally closed, and any a, b ∈ A
   admit an idempotent e with a ∣ eb and b ∣ (1 − e)a.
-* `New.Variety.IsProperOver`: The functor Z on rings is proper over D: its diagonal is closed, and
+* `Existence.Variety.IsProperOver`: The functor Z on rings is proper over D: its diagonal is closed, and
   it satisfies a valuative criterion for valuation rings of algebraically closed fields.
-* `New.Variety.locConstCoeff`: For an abelian group Λ, the coefficient functor on test rings sending
+* `Existence.Variety.locConstCoeff`: For an abelian group Λ, the coefficient functor on test rings sending
   A to the group of locally constant functions Spec A → Λ.
 
 ## Relation to the literature
@@ -64,15 +64,21 @@ Here `U.whisker testIncl` is `U` restricted to test rings, `homOfLe h` is the in
 by `h : U ≤ W`, and `TestCohomology.map Λ f n` is the pull-back `Hⁿ(W) → Hⁿ(U)` along `f`.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace Existence.Variety
+end Existence.Variety
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory Subfunctor Function Ideal Abelian.Ext LongExactSeq
 
 variable {Λ : Ab.{0}} {R : Type} [CommRing R] {X Y : PointFunctor} {U V W : Subfunctor Y}
 
-/-- If the inclusion of the subfunctor `U` into `Y` is relatively affine (`New.Variety.IsRelAffine`:
+/-- If the inclusion of the subfunctor `U` into `Y` is relatively affine (`Existence.Variety.IsRelAffine`:
 its pull-back along every point is representable), so is the inclusion of its preimage under any
 `f : X ⟶ Y`. -/
 lemma IsRelAffine.preimage (h : IsRelAffine U.ι) (f : X ⟶ Y) : IsRelAffine (U.preimage f).ι := by
@@ -346,7 +352,7 @@ end IsZeroLocusFamily
 
 /-- Let `s : X ⟶ reprBy S` be a map to the functor `h_S` represented by the ring `S`. The
 subfunctors `zeroPoints s J` of points whose ring map `S → A` kills the ideal `J` form a family
-of zero loci (`New.Variety.IsZeroLocusFamily`). -/
+of zero loci (`Existence.Variety.IsZeroLocusFamily`). -/
 lemma isZeroLocusFamily_zeroPoints {S : CommRingCat} (s : X ⟶ reprBy S) :
     IsZeroLocusFamily fun J : Ideal S ↦ zeroPoints s J where
   isRelAffine J := isRelAffine_zeroPoints s J
@@ -490,13 +496,13 @@ lemma IsTestCohomEquiv.of_connected (hX : IsCohomContinuous Λ X)
         (bijective_prod_map_sup_span_of_isCohomDense hU (h_dense e he_idem) u a n).injective ?_⟩
       exact Prod.ext ((h_nat le_sup_left.hom x).trans hx₁) ((h_nat le_sup_left.hom x).trans hx₂)
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Density criteria tested on points in valuation rings
 
 Each local ring of a test ring is a valuation ring of an algebraically closed field
-(`New.Variety.IsTest.exists_valuationSubring_atPrime`). This is why it suffices to test the
+(`Existence.Variety.IsTest.exists_valuationSubring_atPrime`). This is why it suffices to test the
 criteria on points in such valuation rings.
 -/
 
@@ -504,7 +510,8 @@ section ValuativeDensity
 
 open CategoryTheory CommRingCat Ideal Subfunctor Function Pi RingHom
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-- Let `p : X ⟶ Y` be a map of functors on rings that is relatively representable (`IsRelAffine`:
 its pull-back along every point `reprBy A ⟶ Y` is representable). Suppose that `p` is onto on
@@ -635,20 +642,21 @@ lemma IsCohomDense.of_affine_cover {Y : CommRingCat ⥤ Type 1} {Λ : Ab}
   -- the component of `π` at `i` is `φ i`
   exact congr(π ≫ ofHom $hu)
 
-end New.Variety
+end Existence.Variety
 
 end ValuativeDensity
 
 /-!
 ## Proper functors on rings: base change, dense images, continuity
 
-Formal properties of proper functors on rings. `New.Variety.IsProperOver s`, for `s : Z ⟶ reprBy D`,
+Formal properties of proper functors on rings. `Existence.Variety.IsProperOver s`, for `s : Z ⟶ reprBy D`,
 says that equality of two points is cut out by an ideal (`diagonal_closed`), and that one point of
 `Z` specialises to every geometric point whose structure map lands in a valuation ring, through that
 ring (`valuative_cover`).
 -/
 
-namespace New.Variety.IsProperOver
+namespace Existence.Variety.IsProperOver
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory CartesianMonoidalCategory CommRingCat Functor ResiduePlace Pi Limits
 
@@ -719,8 +727,9 @@ lemma of_isPullback (h : IsProperOver s) {V W : PointFunctor} {b : W ⟶ reprBy 
     hR_glue (of O) ⟨l⟩ ⟨f⟩ (hW.injective_map_valuationSubring O h_generic)
   exact ⟨k, (h_ext _ _ _).2 ⟨by simpa [hx_snd] using hl, by simpa [hx_fst] using hf⟩⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- The functor represented by a ring `R` is proper over `R`, through the identity map. -/
-lemma _root_.New.Variety.isProperOver_id_reprBy {R : CommRingCat.{0}} :
+lemma _root_.Existence.Variety.isProperOver_id_reprBy {R : CommRingCat.{0}} :
     IsProperOver (𝟙 (reprBy R)) := by
   refine ⟨fun C x y ↦ ⟨⨆ d : R, .span {x.down.hom d - y.down.hom d}, fun C' f ↦ ?_⟩, R, ⟨𝟙 R⟩,
     fun O z hz ↦ ⟨ofHom (z.down.hom.codRestrict O hz), rfl⟩⟩
@@ -845,10 +854,11 @@ lemma isCohomContinuous (h : IsProperOver s) : IsCohomContinuous Λ Z := by
     exact ⟨⟨u⟩, h.injective_map_valuationSubring O h_generic⟩
   exact .of_hasCohomDenseImage (h.isRelAffine_pointMap a) h_dense
 
-end New.Variety.IsProperOver
+end Existence.Variety.IsProperOver
 
 /-! ## Density of subfunctors holding the points that keep the coincidences at a geometric point -/
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 open CategoryTheory in
 /-- Let `Z` be proper over `D` via `s` (`IsProperOver`: closed diagonal plus a uniform valuative
 criterion), let `P i : Y ⟶ Z` be finitely many maps, and let `U` be a subfunctor of `Y` restricted
@@ -858,7 +868,7 @@ coincidences of `z`: whenever `P i` and `P j` agree at `z` they agree at `x`. Th
 (`IsCohomDense`) for the coefficients `locConstCoeff Λ` (A ↦ locally constant functions Spec A → Λ):
 for every point h_A → Y, the inclusion of the preimage of `U` into h_A induces bijections on all
 `Ext^n(−, locConstCoeff Λ)`. -/
-lemma New.Variety.IsProperOver.isCohomDense_of_coincidences {Λ : Ab}
+lemma Existence.Variety.IsProperOver.isCohomDense_of_coincidences {Λ : Ab}
     {Y Z : CommRingCat ⥤ Type 1} {D : CommRingCat} {s : Z ⟶ reprBy D}
     (h : IsProperOver s) {U : Subfunctor (testIncl ⋙ Y)}
     {J : Type} [Finite J] (P : J → (Y ⟶ Z))
@@ -904,11 +914,12 @@ open CategoryTheory AlgebraicGeometry Fintype Set
 
 attribute [local instance low] Fintype.ofFinite
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `c : W ⟶ Y` be a Galois covering of proper `R`-schemes (`IsGaloisCovering`: `Δ` acts on `W`
 over `Y` through `a`, `c` is onto, and `Δ` acts simply transitively on fibres over fields of
 characteristic zero), and `Ω` the fixed algebraic closure of `ℚ` as an `R`-algebra. After base
 change to `Ω` (`geomPoints`), `c` has dense image for locally constant `Λ`-valued coefficients. -/
-lemma New.Variety.IsGaloisCovering.hasCohomDenseImage_geomPoints {R : CommRingCat}
+lemma Existence.Variety.IsGaloisCovering.hasCohomDenseImage_geomPoints {R : CommRingCat}
     [Algebra R Ω] {W Y : Over (Spec R)} {c : W ⟶ Y} {Δ : FiniteGrp.{0}} {a : Δ →* End W}
     [IsProper W.hom] [IsProper Y.hom] (h : IsGaloisCovering c a) (Λ : Ab.{0}) :
     HasCohomDenseImage Λ ((geomPoints R Ω).map c) := by
@@ -924,10 +935,11 @@ lemma New.Variety.IsGaloisCovering.hasCohomDenseImage_geomPoints {R : CommRingCa
     congr(ULift.up (Spec.preimage $h_over))
   exact ⟨⟨(⟨x⟩, ω), h_base.trans hy⟩, Subtype.ext (Prod.ext (congrArg ULift.up hx) rfl)⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `c : W ⟶ Y` be a Galois covering of `R`-schemes with finite group `Δ` and `W` proper. After
 base change to `Ω` (`geomPoints`), the pairs in `W ×_Y W` whose `Δ`-orbits agree up to a permutation
 of `Δ` (`permutedPairs`) are dense, for locally constant `Λ`-valued coefficients. -/
-lemma New.Variety.IsGaloisCovering.isCohomDense_permutedPairs {R : CommRingCat}
+lemma Existence.Variety.IsGaloisCovering.isCohomDense_permutedPairs {R : CommRingCat}
     [Algebra R Ω] {W Y : Over (Spec R)} {c : W ⟶ Y} {Δ : FiniteGrp.{0}} {a : Δ →* End W}
     [IsProper W.hom] (h : IsGaloisCovering c a) (Λ : Ab.{0}) :
     IsCohomDense (locConstCoeff Λ)
@@ -957,13 +969,14 @@ lemma New.Variety.IsGaloisCovering.isCohomDense_permutedPairs {R : CommRingCat}
     Subtype.ext (Prod.ext (congrArg ULift.up (h_mul g)) h_ω)
   exact (hx (0, g * d) (1, g) h_z).symm
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 open TensorProduct in
 /-- Let `c : W ⟶ Y` be a Galois covering of proper `R`-schemes with finite group `Δ` acting through
 `a` (`IsGaloisCovering`: `Δ` acts over `Y`, `c` is onto, and `Δ` acts simply transitively on the
 fibres over fields of characteristic zero), `Ω` the fixed algebraic closure of `ℚ` as an `R`-algebra
 and `ℓ` a prime. Then pull-back along `c` on `ℓ`-adic cohomology `ellAdicCohom R Ω n` is (a)
 injective, and (b) every class on `W` fixed by `Δ` lies in its image. -/
-lemma New.Variety.ellAdicCohom.transfer {R : CommRingCat} [Algebra R.carrier Ω]
+lemma Existence.Variety.ellAdicCohom.transfer {R : CommRingCat} [Algebra R.carrier Ω]
     {W Y : Over (Spec R)} {c : W ⟶ Y} {Δ : FiniteGrp.{0}} {a : Δ.toGrp →* End W} [IsProper W.hom]
     [IsProper Y.hom] (h : IsGaloisCovering c a) (ℓ : ℕ) [ThePrime ℓ] (n : ℕ) :
     Function.Injective ((ellAdicCohom (ℓ := ℓ) R Ω n).map c.op) ∧

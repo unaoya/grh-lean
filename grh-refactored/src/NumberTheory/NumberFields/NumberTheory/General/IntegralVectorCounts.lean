@@ -10,9 +10,15 @@ The complex embeddings separate integral vectors. A packing bound controls the n
 with uniformly bounded entries.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace NumberFields.Filling
+end NumberFields.Filling
+
 @[expose] public section
 
-namespace New.Filling
+namespace NumberFields.Filling
+open MatrixAlgebra.Filling
 
 open NumberField Set ENNReal
 
@@ -46,4 +52,4 @@ lemma encard_le_of_isIntegral_norm_le {α ι E : Type*} [Fintype ι] {A : Set α
   grw [encard_le_of_separated one_pos hr h_separated h_bounded]
   simp [Module.finrank_pi_fintype]
 
-end New.Filling
+end NumberFields.Filling

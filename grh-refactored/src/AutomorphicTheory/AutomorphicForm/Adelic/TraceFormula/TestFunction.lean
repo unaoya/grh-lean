@@ -26,11 +26,13 @@ Notions from other files:
 Known; see `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TraceComparison` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 open NumberField Polynomial Matrix Finset IsLocalRing Multiplicative
 
-namespace New
+namespace AutomorphicForm
 
 section Group
 
@@ -252,4 +254,4 @@ lemma HasSimpleZero.charpoly_ne_pow {g : GL n (LocField w)} (hg : HasSimpleZero 
       ← charpoly_map, ← h_red, h_simple]
   exact hj.ne' (Nat.eq_one_of_mul_eq_one_right h_count)
 
-end New
+end AutomorphicForm

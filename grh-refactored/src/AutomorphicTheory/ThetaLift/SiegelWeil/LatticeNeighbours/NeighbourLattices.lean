@@ -9,7 +9,7 @@ public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 
 Let E be a CM field with Weil data (`WeilData E`, used here for a primitive 5040th root of unity,
 hence √-1, and an element of trace 1), so that every finite place of its real subfield is split or
-inert; let L = Ô^n be the standard lattice (`New.stdLattice`) with the form ⟨x, z⟩ = x* z, and w a
+inert; let L = Ô^n be the standard lattice (`Weil.stdLattice`) with the form ⟨x, z⟩ = x* z, and w a
 finite place of E with uniformiser ϖ and residue field k_w of order q_w. A vector x that is
 supported at w, lies outside L, and has ϖx ∈ L and ⟨x, x⟩ integral defines a neighbour L₁ = L₀ + Ôx
 of L, where L₀ = {z ∈ L : ⟨x, z⟩ integral}. A quasi-reflection ρ supported on w and its conjugate
@@ -27,21 +27,21 @@ plane (L + Ôx)/L₀.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.IsNeighbourVector`, `New.SiegelWeil.MapsNeighbour`: the vector x, and the relation
+* `ThetaLift.SiegelWeil.IsNeighbourVector`, `ThetaLift.SiegelWeil.MapsNeighbour`: the vector x, and the relation
   ρL₁ ⊆ L.
-* `New.SiegelWeil.neighbourResidues`: the residue classes that tell apart the neighbours with the
-  same line; `New.SiegelWeil.card_neighbourResidues_le_one` and
-  `New.SiegelWeil.card_neighbourResidues_sq_le` bound their number.
-* `New.SiegelWeil.exists_family_mapsNeighbour`: a family of ρ, indexed by lines and residue classes,
+* `ThetaLift.SiegelWeil.neighbourResidues`: the residue classes that tell apart the neighbours with the
+  same line; `ThetaLift.SiegelWeil.card_neighbourResidues_le_one` and
+  `ThetaLift.SiegelWeil.card_neighbourResidues_sq_le` bound their number.
+* `ThetaLift.SiegelWeil.exists_family_mapsNeighbour`: a family of ρ, indexed by lines and residue classes,
   serves all x.
-* `New.SiegelWeil.exists_isNeighbourVector_mulVec`: a lattice γL ≠ L holds such a vector.
-* `New.SiegelWeil.q_mul_norm_finMultiplier_mul_sq_le`: one step lowers the index.
+* `ThetaLift.SiegelWeil.exists_isNeighbourVector_mulVec`: a lattice γL ≠ L holds such a vector.
+* `ThetaLift.SiegelWeil.q_mul_norm_finMultiplier_mul_sq_le`: one step lowers the index.
 
 Notions from other files:
-* `New.stdLattice E n`: the standard lattice Ô^n, where `Ô E` is the ring of integral finite adeles
+* `Weil.stdLattice E n`: the standard lattice Ô^n, where `Ô E` is the ring of integral finite adeles
   in the finite adele ring `𝔸f E`; `singleAdele w a` is the finite adele with component a at w and 0
   elsewhere, so `singleAdele w c • x` is the multiple c x at w.
-* `New.finMultiplier γ`: its squared absolute value is the index [L : L ∩ γ⁻¹L].
+* `Weil.finMultiplier γ`: its squared absolute value is the index [L : L ∩ γ⁻¹L].
 
 ## Relation to the literature
 
@@ -51,9 +51,11 @@ step, taken at w or at its conjugate. Source: M. Greenberg, J. Voight, Lattice m
 modular forms on classical groups (2014), section 5.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
 
 open NumberField Matrix WithZero Valued IsLocalRing
 
@@ -700,4 +702,4 @@ theorem q_mul_norm_finMultiplier_mul_sq_le [WeilData E] {z : n → 𝔸f E} (hz 
   gcongr
 end Reflection
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil

@@ -5,44 +5,47 @@ public import GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixBasis
 /-!
 # Kummer charts: the different, the primes φ^a E of A_inf and their images in B_dR
 
-Fix a Kummer chart `k` (`New.Lift.KummerChart`) with ring `S ⊆ A_inf` and distinguished element `E`.
+Fix a Kummer chart `k` (`PadicHodge.Lift.KummerChart`) with ring `S ⊆ A_inf` and distinguished element `E`.
 The file studies the elements p_a = φ^a E and δ = zτ of A_inf and bounds the different of the chart.
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.exists_derivative_dvd_p_pow`: a bound for the different.
-* `New.Lift.phiInvToBdR`: the map `r ↦ φ^{-a} r` from `A_inf` to `B_dR`.
-* `New.Lift.KummerChart.phiInvToBdR_mem_hodgeFil_one_iff`,
-  `New.Lift.KummerChart.phiInvToBdR_frobE_zpow_mem_hodgeFil`: it sends `r` to an element of positive
+* `PadicHodge.Lift.KummerChart.exists_derivative_dvd_p_pow`: a bound for the different.
+* `PadicHodge.Lift.phiInvToBdR`: the map `r ↦ φ^{-a} r` from `A_inf` to `B_dR`.
+* `PadicHodge.Lift.KummerChart.phiInvToBdR_mem_hodgeFil_one_iff`,
+  `PadicHodge.Lift.KummerChart.phiInvToBdR_frobE_zpow_mem_hodgeFil`: it sends `r` to an element of positive
   order exactly when `φ^a E` divides `r`, and the `m`-th power of the image of `φ^a E` has order at
   least `m`.
-* `New.Lift.KummerChart.valueField`: the subfield `𝒦_a` of `B_dR` in which values are taken.
-* `New.Lift.KummerChart.sum_phiInvToBdR_map_mul_mem_of_mem_valueField`: `S`-linear maps `A_inf → S`
+* `PadicHodge.Lift.KummerChart.valueField`: the subfield `𝒦_a` of `B_dR` in which values are taken.
+* `PadicHodge.Lift.KummerChart.sum_phiInvToBdR_map_mul_mem_of_mem_valueField`: `S`-linear maps `A_inf → S`
   preserve linear relations over `𝒦_a`.
-* `New.Lift.KummerChart.smul_sub_mem_hodgeFil_of_valueField`: if `φ^a E` divides `gs − s` for all
+* `PadicHodge.Lift.KummerChart.smul_sub_mem_hodgeFil_of_valueField`: if `φ^a E` divides `gs − s` for all
   `s` in `S`, then `g` fixes the elements of `𝒦_a` of order at least `0` modulo `t`; more generally,
   the same holds for the sums `∑ l, t l s` and `∑ l, t l x`, with the `t l` in the Galois monoid.
 
 Notions from other files:
-* `New.Period.Ainf`: the ring A_inf of p-typical Witt vectors over the tilt O^♭ of the ring O_C of
+* `PadicHodge.Period.Ainf`: the ring A_inf of p-typical Witt vectors over the tilt O^♭ of the ring O_C of
   integers of C_p.
-* `New.Period.tau`, `New.Period.xi`: τ = [ε^(1/p)] − 1, with φ τ = μ = [ε] − 1, and ξ = μ/τ.
-* `New.Lift.FrobGroup`: the group ℤ × Γ, acting on A_inf by (n, g) ↦ φ^n j(g).
-* `New.Lift.Chart.S`, `New.Lift.Chart.bicommutant`: for a chart, the Λ-subalgebra S of A_inf that is
+* `PadicHodge.Period.tau`, `PadicHodge.Period.xi`: τ = [ε^(1/p)] − 1, with φ τ = μ = [ε] − 1, and ξ = μ/τ.
+* `PadicHodge.Lift.FrobGroup`: the group ℤ × Γ, acting on A_inf by (n, g) ↦ φ^n j(g).
+* `PadicHodge.Lift.Chart.S`, `PadicHodge.Lift.Chart.bicommutant`: for a chart, the Λ-subalgebra S of A_inf that is
   the image of the chart's map Λ[[X]] → A_inf, with `k.coord₀ : A_inf → S` an S-linear retraction of
   A_inf onto S, and the subalgebra S_B of B^+, the closure of S[E/p] with p inverted.
-* `New.Period.hodgeFil`: the step Fil^n = t^n B_dR^+ of the filtration of B_dR, for n in ℤ.
+* `PadicHodge.Period.hodgeFil`: the step Fil^n = t^n B_dR^+ of the filtration of B_dR, for n in ℤ.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 open Period Polynomial FrobGroup ValuationRing NeZero
 
@@ -232,11 +235,12 @@ lemma zTau_mul_E_dvd_smul_sub (s : k.S) : k.zTau * k.E ∣ g • s - s := by
   rw [hη, map_mul, ← mul_sub_one]
   exact mul_dvd_mul_left _ h_mu
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart
 
 /-! ## The fields 𝒦_a in B_dR and linearity of coordinate maps over them -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period Algebra IntermediateField algebraAdjoinAdjoin BdRPlus Submodule FrobGroup Finset
 
@@ -479,6 +483,6 @@ lemma smul_sub_mem_hodgeFil_of_valueField {m : ℕ} (t : Fin m → k.galMonoid)
 
 end KummerChart
 
-end New.Lift
+end PadicHodge.Lift
 
 end

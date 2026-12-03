@@ -7,10 +7,10 @@ public import AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.RallisSeri
 /-!
 # Rallis' inner product formula for sharp data and injectivity of the theta lift
 
-This file proves Rallis' inner product formula for the theta lift `New.Space.lift` from `U(S)` to
-`U(T)` when `rk T > 2 rk S`, for data `v ⊗ F` with `F` sharp (`New.SiegelWeil.IsSharp`). It starts
-from `New.SiegelWeil.inner_product_formula`. For `v` an edge from type `e`, the lift is injective
-on `J`-invariant forms of type `e`. The file then derives `IsSharp` from `New.SiegelWeil.IsSharpFn`,
+This file proves Rallis' inner product formula for the theta lift `UnitaryGroups.Space.lift` from `U(S)` to
+`U(T)` when `rk T > 2 rk S`, for data `v ⊗ F` with `F` sharp (`ThetaLift.SiegelWeil.IsSharp`). It starts
+from `ThetaLift.SiegelWeil.inner_product_formula`. For `v` an edge from type `e`, the lift is injective
+on `J`-invariant forms of type `e`. The file then derives `IsSharp` from `ThetaLift.SiegelWeil.IsSharpFn`,
 a condition on a level `J` and a function `Ψ` on matrices modulo 𝔪, if all signs of `S` agree or
 𝔪 ≠ (1), with `S₀` the set of places of 𝔪𝔪̄ and the mass `c` the mean of `|Ψ|²` over the index of
 `J`. Finally it computes the vacuum sum in rank one as a partial Hecke L-value over a partial
@@ -18,34 +18,34 @@ Euler product.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.IsSharp.petersson_lift_eq_integral`: for a sharp datum the Petersson product
-  (`New.Space.petersson`) of two lifts is a real integral against the series
-  `New.SiegelWeil.rallisSeries` of the places off `S₀`. The finite points are cut into cosets in
-  `New.SiegelWeil.IsSharp.hasSum_integral_weilMatrixCoeff_mul`.
-* `New.SiegelWeil.petersson_formLift_eq_rallisSeries`: for `v` an edge (`New.IsEdge`) from
+* `ThetaLift.SiegelWeil.IsSharp.petersson_lift_eq_integral`: for a sharp datum the Petersson product
+  (`UnitaryGroups.Space.petersson`) of two lifts is a real integral against the series
+  `ThetaLift.SiegelWeil.rallisSeries` of the places off `S₀`. The finite points are cut into cosets in
+  `ThetaLift.SiegelWeil.IsSharp.hasSum_integral_weilMatrixCoeff_mul`.
+* `ThetaLift.SiegelWeil.petersson_formLift_eq_rallisSeries`: for `v` an edge (`ThetaLift.IsEdge`) from
   type `e`, the lift is injective on `J`-invariant forms of type `e`, and the product of two lifts
-  is a multiple of the pairing with the series; `New.SiegelWeil.rallis_inner_product_cosetTerm_spec`
+  is a multiple of the pairing with the series; `ThetaLift.SiegelWeil.rallis_inner_product_cosetTerm_spec`
   expands the series.
-* `New.SiegelWeil.IsSharpFn.isSharp`: if all signs of `S` agree or 𝔪 ≠ (1), a function on matrices
-  modulo 𝔪 that is sharp for a level J (`New.SiegelWeil.IsSharpFn`) gives a finite datum whose
+* `ThetaLift.SiegelWeil.IsSharpFn.isSharp`: if all signs of `S` agree or 𝔪 ≠ (1), a function on matrices
+  modulo 𝔪 that is sharp for a level J (`ThetaLift.SiegelWeil.IsSharpFn`) gives a finite datum whose
   matrix coefficient is constant on J and zero at the other points integral off 𝔪𝔪̄
-  (`New.SiegelWeil.IsSharp`). `New.SiegelWeil.isSharp_vacuumDatum_of_mul_eq_one` is the case of the
+  (`ThetaLift.SiegelWeil.IsSharp`). `ThetaLift.SiegelWeil.isSharp_vacuumDatum_of_mul_eq_one` is the case of the
   principal level.
-* `New.vacuumSum_eq_L_div_eulerProd`: in rank one and for target rank 2k with k > 1, the sum
-  `New.SiegelWeil.vacuumSum` of the vacuum coefficient over the cosets at the places off a set and
+* `ThetaLift.vacuumSum_eq_L_div_eulerProd`: in rank one and for target rank 2k with k > 1, the sum
+  `ThetaLift.SiegelWeil.vacuumSum` of the vacuum coefficient over the cosets at the places off a set and
   its conjugate, where the tame part is trivial, is a partial Hecke L-value at k over the partial
-  Euler product of the signs `New.placeSign` (a partial value of ζ_F at 2k if E is unramified
+  Euler product of the signs `ThetaLift.placeSign` (a partial value of ζ_F at 2k if E is unramified
   over its real subfield F).
 
 Notions from other files:
-* `New.Space.integrated`: the datum v ⊗ F = ∫ v(y) ϱ(y) F dy, for v in the Fock model and ϱ the
+* `UnitaryGroups.Space.integrated`: the datum v ⊗ F = ∫ v(y) ϱ(y) F dy, for v in the Fock model and ϱ the
   Heisenberg operators of the real vectors y.
-* `New.IsEdge`: what the formula uses of the real vector v and the types e, e'. The vector of the
+* `ThetaLift.IsEdge`: what the formula uses of the real vector v and the types e, e'. The vector of the
   joint harmonic of corresponding parameters is an edge between the types of these parameters
-  (`New.ParamsCorrespond.isEdge_jointHarmonic`).
-* `New.Modulus.liftFn`: a function of vectors modulo 𝔪, read on finite adelic vectors: its value at
+  (`ThetaLift.ParamsCorrespond.isEdge_jointHarmonic`).
+* `NumberFields.Modulus.liftFn`: a function of vectors modulo 𝔪, read on finite adelic vectors: its value at
   the reduction if the components at the places of 𝔪 are integral, and 0 otherwise.
-* `New.SiegelWeil.IsSharp` (from `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Doubling`): `F` is a vacuum off a
+* `ThetaLift.SiegelWeil.IsSharp` (from `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Doubling`): `F` is a vacuum off a
   set `S₀` of places; at the finite points integral off `S₀` the coefficient `⟨F, ω(g) F⟩` is
   `⟨F, F⟩` on `J ∩ stdLevel E n` and zero otherwise, and `⟨F, F⟩` over the index of
   `J ∩ stdLevel E n` in `stdLevel E n` is the mass `c`.
@@ -73,6 +73,8 @@ liftings and Hecke L-functions, J. reine angew. Math. 485 (1997); Harris, Li, Sk
 inner product formula and p-adic L-functions (2005); Finis, Ann. of Math. 163 (2006).
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -84,17 +86,18 @@ noncomputable section
 /-!
 ## Rallis' inner product formula for sharp data, and injectivity
 
-Rallis' inner product formula for the theta lift `New.Space.lift` from `U(S)` to `U(T)` in the range
-`rk T > 2 rk S`, for data `φ = v ⊗ F` (`New.Space.integrated`) with `v` in the Fock space and `F` a
-sharp finite datum (`New.SiegelWeil.IsSharp`): a vacuum off a set `S₀` of places, whose matrix
+Rallis' inner product formula for the theta lift `UnitaryGroups.Space.lift` from `U(S)` to `U(T)` in the range
+`rk T > 2 rk S`, for data `φ = v ⊗ F` (`UnitaryGroups.Space.integrated`) with `v` in the Fock space and `F` a
+sharp finite datum (`ThetaLift.SiegelWeil.IsSharp`): a vacuum off a set `S₀` of places, whose matrix
 coefficient at the points integral off `S₀` is supported on `J ∩ stdLevel E n` and constant there,
 of mass `c`.
 
-The proofs start from the doubling formula `New.SiegelWeil.inner_product_formula`, an integral over
+The proofs start from the doubling formula `ThetaLift.SiegelWeil.inner_product_formula`, an integral over
 `U(S)(𝔸)`.
 -/
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open MeasureTheory Fock Space Fintype Set
 
@@ -203,7 +206,7 @@ lemma IsSharp.isUnramifiedOn (hF : IsSharp b S₀ F J c) [b.HasWeight γ' ψ] :
 /-- Cutting an integral over a group into cosets. Let `μ` be left invariant on `H`, let `L` be a
 measurable subgroup with countably many cosets, represented by the points `r q`. The integral of an
 integrable `Φ` is the sum over the cosets `q` of the integrals of `g ↦ Φ (r q * g)` over `L`. -/
-lemma _root_.New.hasSum_setIntegral_mul_coset {H : Type*} [Group H] [MeasurableSpace H]
+lemma _root_.ThetaLift.hasSum_setIntegral_mul_coset {H : Type*} [Group H] [MeasurableSpace H]
     [MeasurableMul H] {μ : Measure H} [μ.IsMulLeftInvariant] {L : Subgroup H} [Countable (H ⧸ L)]
     (hL : MeasurableSet (L : Set H)) {r : H ⧸ L → H} (hr : ∀ q : H ⧸ L, (r q : H ⧸ L) = q)
     {Φ : H → ℂ} (hΦ : Integrable Φ μ) :
@@ -482,22 +485,23 @@ lemma rallis_inner_product_cosetTerm_spec {γ : NumberField.InfinitePlace E → 
   rw [h_norm y']
   exact h_series.mul_left (C * c)
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil
 
 /-!
 ## Sharp data modulo 𝔪 and the vacuum sum in rank one
 
-A modulus 𝔪 (`New.Modulus`) is a nonzero ideal of O_E prime to its conjugate; `𝔪.ResidueRing` is
+A modulus 𝔪 (`NumberFields.Modulus`) is a nonzero ideal of O_E prime to its conjugate; `𝔪.ResidueRing` is
 O_E/𝔪 and `𝔪.places` the set of places dividing 𝔪.
 -/
 
-namespace New
+namespace ThetaLift
 
 open HeckeChar Gf Matrix Fintype Valued Rows Space Modulus SiegelWeil WeilData Finset NumberField
 variable {E n m : Type} [Field E] [CMType E] {𝔪 : Modulus E} [Fintype n] [DecidableEq n]
   [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : m → ℤˣ} [WeilData E] {w : FinPlace E}
   {ν : AutChar E}
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- A function `Ψ ≠ 0` on matrices modulo `𝔪` is sharp for a group `J` with `J(𝔪) ≤ J ≤ K₀` if `J`
 fixes `Ψ ⊗ vac` and, for a fixed matrix `A`, the matrix `A x` lies in the image of `J` whenever
 `Ψ x ≠ 0`. Here `K₀ = stdLevel E n` is the group of integral points, `J(𝔪)` consists of those that
@@ -522,6 +526,7 @@ section IsSharpFn
 variable {S : Space E n s} {T : Space E m t} {b : AutChar E} {J : Subgroup (Gf E n)}
   {Ψ : Matrix m n 𝔪.ResidueRing → ℂ}
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- If `Ψ` is sharp for `J`, then at a place of `𝔪` every matrix in the support of the lift of `Ψ`
 to finite adelic vectors is primitive: integral with an integral left inverse. -/
 lemma SiegelWeil.IsSharpFn.isPrimitiveMatrix (hΨ : IsSharpFn S T b 𝔪 J Ψ) {w : FinPlace E}
@@ -535,6 +540,7 @@ lemma SiegelWeil.IsSharpFn.isPrimitiveMatrix (hΨ : IsSharpFn S T b 𝔪 J Ψ) {
     rw [Matrix.mul_assoc, ← hk, Units.inv_mul]
   exact ⟨_, h_inv⟩
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `Ψ` be sharp for `J` and let the integral point `g` lie outside `J`. Then `x` and `x ḡ`,
 where `ḡ` is `g` modulo `𝔪`, are not both in the support of `Ψ`. -/
 lemma SiegelWeil.IsSharpFn.eq_zero_or_eq_zero (hΨ : IsSharpFn S T b 𝔪 J Ψ) {g : stdLevel E n}
@@ -550,6 +556,7 @@ lemma SiegelWeil.IsSharpFn.eq_zero_or_eq_zero (hΨ : IsSharpFn S T b 𝔪 J Ψ) 
   have h_mem : k₂.val⁻¹ * (k₁.val * g.val) ∈ J := hΨ.principal_le ⟨_, red_eq, rfl⟩
   exact hg (by simpa [mul_mem_cancel_left, hk₁_mem, hk₂_mem] using h_mem)
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- An integral finite point `k` of `U(S)` sends the datum `Ψ ⊗ vac` to `b(det k)⁻¹` times the datum
 of `x ↦ Ψ (x k̄)`, where `k̄` is `k` modulo `𝔪`. -/
 lemma SiegelWeil.pairWeil_stdLevel_vacuumDatum (S : Space E n s) (T : Space E m t) (b : AutChar E)
@@ -559,6 +566,7 @@ lemma SiegelWeil.pairWeil_stdLevel_vacuumDatum (S : Space E n s) (T : Space E m 
   simpa [vacuumDatum, Prod.mk_one_one] using pairWeil_modDatum_stdLevel S T 1 b 𝔪 k 1 Ψ
     Fock.vacVector
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `Ψ` be sharp for `J` and let the integral point `g` lie outside `J`. Then the matrix
 coefficient at `g` of the datum `Ψ ⊗ vac` is zero. -/
 lemma SiegelWeil.IsSharpFn.weilMatrixCoeff_eq_zero_of_mem_stdLevel_of_notMem
@@ -571,6 +579,7 @@ lemma SiegelWeil.IsSharpFn.weilMatrixCoeff_eq_zero_of_mem_stdLevel_of_notMem
   rw [weilMatrixCoeff, pairWeil_stdLevel_vacuumDatum]
   simp [vacuumDatum, h_sum, ↓ isConjDisjoint_places, ↓ dataInner_schrodingerOp, ↓ localInner_liftFn]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `Ψ` be sharp for `J` and let the finite point `g` be integral off `𝔪 𝔪̄` but not everywhere.
 Then the matrix coefficient at `g` of the datum `Ψ ⊗ vac` is zero. -/
 lemma SiegelWeil.IsSharpFn.weilMatrixCoeff_eq_zero_of_notMem_stdLevel (hΨ : IsSharpFn S T b 𝔪 J Ψ)
@@ -598,6 +607,7 @@ lemma SiegelWeil.IsSharpFn.weilMatrixCoeff_eq_zero_of_notMem_stdLevel (hΨ : IsS
     (omega_schrodingerOp 𝔪.isConjDisjoint_places _ p _).2,
     map_smul, dataInner_schrodingerOp 𝔪.isConjDisjoint_places, h_local, zero_mul, smul_zero]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- The coefficient of a sharp datum. Let the signs of `S` agree or `𝔪 ≠ (1)`, and let `Ψ` be sharp
 for `J` relative to `b` (`IsSharpFn`): `Ψ ≠ 0` is a function on `m × n` matrices modulo `𝔪`,
 `J(𝔪) ≤ J ≤ K₀` with `K₀ = stdLevel E n`, `J` fixes `Ψ ⊗ vac`, and for a fixed matrix `A` the matrix
@@ -638,6 +648,7 @@ lemma SiegelWeil.IsSharpFn.isSharp (hΨ : IsSharpFn S T b 𝔪 J Ψ)
 
 end IsSharpFn
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `b` have weight `γ` and tame part `ψ` trivial at every finite place not dividing `𝔪`. Let
 `F ≠ 0` be a function on `m × n` matrices modulo `𝔪` with `A * x = 1` whenever `F x ≠ 0`. Then `F`
 is sharp (`IsSharpFn`) for the principal level `J(𝔪) = 𝔪.levelOfSubgroup ⊥`, the points of
@@ -662,6 +673,7 @@ lemma SiegelWeil.isSharpFn_of_mul_eq_one (S : Space E n s) (T : Space E m t) (b 
   change pairWeil S T 1 b ((1, k.val), 1) (vacuumDatum S T 𝔪 F).1 = (vacuumDatum S T 𝔪 F).1
   simp [pairWeil_stdLevel_vacuumDatum, h_red, hb.apply_det_eq_charOfTamePart hψ k]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- The case of the principal level. Let the signs of `S` agree or `𝔪 ≠ (1)`, let `b` have trivial
 tame part off `𝔪`, and let `F ≠ 0` be supported in `{x | A x = 1}`. Then the datum
 `vacuumDatum S T 𝔪 F`, which is `F` at `𝔪` and the vacuum elsewhere, satisfies `IsSharp` for
@@ -889,7 +901,7 @@ omit [DecidableEq m] in
 sum `vacuumSum` of the coefficients `vacuumCoeff (2 k) (ν υ ^ k)` over the cosets at the places off
 `D` is `L^D(k)` divided by the Euler product at `k` of the signs `placeSign` off `D`. Here `υ` is
 the splitting character (`upsilonU1` on `U(1)`), and `L^D = ν⁻¹.L S` is the `L`-function of the base
-change of `ν⁻¹` without the factors at `D`, equal to `ν.L S` (`New.AutChar.HasWeight.L_inv`). If `E`
+change of `ν⁻¹` without the factors at `D`, equal to `ν.L S` (`ClassField.AutChar.HasWeight.L_inv`). If `E`
 is unramified over its real subfield `F` off `D`, the denominator is the value at `2 k` of the zeta
 function of `F` without the places below `D`. -/
 theorem vacuumSum_eq_L_div_eulerProd {k : ℕ} (hν : ν.HasWeight l ψ) {S : Set (FinPlace E)}
@@ -928,6 +940,6 @@ theorem vacuumSum_eq_L_div_eulerProd {k : ℕ} (hν : ν.HasWeight l ψ) {S : Se
   rw [h_rank, vacuumSum_pair hν (hψ_off w hw) (hψ_off _ hw_star) hk]
   exact prod_congr rfl (by simp [h_loc_eq w hw, h_loc_eq _ hw_star])
 
-end New
+end ThetaLift
 
 end

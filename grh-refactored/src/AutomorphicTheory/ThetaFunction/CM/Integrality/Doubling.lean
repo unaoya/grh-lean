@@ -23,13 +23,13 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.doublingForms c`: the pair of quartic forms of doubling.
-* `New.CMLattice.sigma_two_mul_eq`: `σ(2 z) = x' θ ^ 4` off `t + Λ`.
-* `New.CMLattice.theta_two_mul`, `New.CMLattice.sigma_two_mul_sq`: `θ(2 z)` and `σ(2 z) ^ 2` as
+* `ThetaFunction.doublingForms c`: the pair of quartic forms of doubling.
+* `ThetaFunction.CMLattice.sigma_two_mul_eq`: `σ(2 z) = x' θ ^ 4` off `t + Λ`.
+* `ThetaFunction.CMLattice.theta_two_mul`, `ThetaFunction.CMLattice.sigma_two_mul_sq`: `θ(2 z)` and `σ(2 z) ^ 2` as
   polynomials in `θ` and `σ`.
-* `New.norm_doublingForms`: if `c` is integral and `c ^ 4 - 64` is a unit, the forms raise the
+* `ThetaFunction.norm_doublingForms`: if `c` is integral and `c ^ 4 - 64` is a unit, the forms raise the
   maximum norm of a pair to the fourth power.
-* `New.norm_det_eq_one_of_iterate_doublingForms`: a criterion for two pairs to reduce to distinct
+* `ThetaFunction.norm_det_eq_one_of_iterate_doublingForms`: a criterion for two pairs to reduce to distinct
   points of the projective line over the residue field.
 
 ## Relation to the literature
@@ -50,13 +50,15 @@ The formula `θ(2 z) = θ ^ 4 - σ ^ 4` is the addition formula for `θ` on the 
 `c₀ = (T_t σ)(0)` is a fourth root of unity.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section Doubling
 
 open Complex ComplexConjugate PeriodPair
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 variable {d : ℕ} (C : CMLattice d)
 
 /-- Multiplication by `2` is an isogeny of degree `4` from the lattice of `C` to itself: it maps
@@ -182,7 +184,7 @@ lemma sigma_two_mul_sq (z : ℂ) :
   rw [C.sigma_two_mul_eq hz, mul_pow, C.deriv_translatedX_sq hz, hσ, pow_mul (C.σ z) 2 2, hσ]
   ring
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 end Doubling
 
@@ -197,7 +199,7 @@ section DoublingForms
 
 open IsLocalRing
 
-namespace New
+namespace ThetaFunction
 
 section Forms
 variable {R S : Type*} [CommRing R] [CommRing S]
@@ -363,6 +365,6 @@ lemma norm_det_eq_one_of_iterate_doublingForms {c : ℂ_[p]} (hc : ‖c‖ ≤ 1
     · simp [h_iter, red, h_snd]
   exact norm_map_subtype_eq_one_iff_map_residue_ne_zero.1 h_norm h_zero
 
-end New
+end ThetaFunction
 
 end DoublingForms

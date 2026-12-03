@@ -9,25 +9,25 @@ public import GaloisRepresentations.Selmer.PadicHodge.Limit.CrystallineLimit
 
 The multiplicities of Hodge–Tate jumps can be read from traces with uniformly bounded denominators,
 which lets jumps pass to `p`-adic limits of representations. These bounded denominators are used to
-prove `New.GaloisRep.local_clauses_of_trace_limit`.
+prove `Selmer.GaloisRep.local_clauses_of_trace_limit`.
 
 ## Overview of this theory
 
-One period ring `B = New.Period.Bmax` defines crystalline and potentially crystalline
+One period ring `B = PadicHodge.Period.Bmax` defines crystalline and potentially crystalline
 representations `T` of a group `Γ` mapping to `G_p = Gal(ℚ̄_p/ℚ_p)`, such as `G_K` with `K/ℚ_p`
 finite. This ring is Colmez's `B_max`, not Fontaine's `B_cris`, and their comparison is not
 formalised. `B` also gives a linear Frobenius and the crystalline cocycles `Z_f(T)`. The Hodge–Tate
 jumps of `T` form a multiset of integers, defined via `ℂ_p ⊗ T`.
 
-* `New.Period.ax_mem_closure_fixedField`, `New.Period.tate_eq_zero_of_cyclotomicGp_twist`: for a
+* `PadicHodge.Period.ax_mem_closure_fixedField`, `PadicHodge.Period.tate_eq_zero_of_cyclotomicGp_twist`: for a
   subgroup `J` of `G_p`, `ℂ_p^J` lies in the closure of `ℚ̄_p^J`. An element of `ℂ_p(i)`, `i ≠ 0`,
   fixed by an open subgroup is `0`.
-* `New.Period.IsAdmissible.of_jointly_injective`: being crystalline, or potentially crystalline,
+* `PadicHodge.Period.IsAdmissible.of_jointly_injective`: being crystalline, or potentially crystalline,
   passes to subrepresentations of finite direct sums.
-* `New.Period.crysCocycles.finrank_eq`: let `T` be a potentially crystalline `ℤ_p`-lattice with
+* `PadicHodge.Period.crysCocycles.finrank_eq`: let `T` be a potentially crystalline `ℤ_p`-lattice with
   jumps `J`. Then `Z_f(T)` is finitely generated of rank `rk T + n · #(negative jumps)`, where `n`
   is the index of the image of `Γ` in `G_p`.
-* `New.GaloisRep.local_clauses_of_trace_limit`: let `r` be a continuous Galois representation with
+* `Selmer.GaloisRep.local_clauses_of_trace_limit`: let `r` be a continuous Galois representation with
   non-degenerate trace form. Let its trace be a uniform limit of linear combinations of traces of
   continuous representations unramified or crystalline at a place `A`. Require finitely many
   approximations, or the same jumps for all terms. Then `r` is unramified or crystalline at `A`. Its
@@ -42,7 +42,7 @@ the Bloch–Kato rank formula. For local–global compatibility of automorphic G
 only the passage to limits is proved, with `r` given. Crystalline means that the invariants span
 `B ⊗ T`.
 
-In place of the Weil–Deligne representation stands `New.Period.linearFrob`. For `s ∈ Γ` and `m ∈ ℕ`,
+In place of the Weil–Deligne representation stands `PadicHodge.Period.linearFrob`. For `s ∈ Γ` and `m ∈ ℕ`,
 it is a chosen `B`-linear endomorphism of `B ⊗ T`. It agrees with `φ^m s ⊗ s` on `D_pcris(T)` when
 one exists, where `φ` is the Frobenius of `B`. In place of `H¹_f` stands the rank of `Z_f(T)`.
 
@@ -54,19 +54,19 @@ Organisation of `Lib.PadicHodge`. (1) `PeriodRings`: Ax's theorem, `A_inf`, Font
 
 ## Main definitions and results
 
-* `New.Period.exists_uniform_trace_sum_eq_jump`: the multiplicity of one jump is `t` times a sum of
+* `Selmer.Period.exists_uniform_trace_sum_eq_jump`: the multiplicity of one jump is `t` times a sum of
   traces with coefficients of norm at most `1`, where `t` is the same for every crystalline lattice
   with jumps in `[0, n]` and depends only on `Γ`, `n` and the jump.
 
 Notions from other files:
-* `New.GaloisRep.HasJumpsAt`: For each local datum at `A` with embedding `e` and each `g` in
+* `PadicHodge.GaloisRep.HasJumpsAt`: For each local datum at `A` with embedding `e` and each `g` in
   `Gal(ℚ̄_ℓ/ℚ_ℓ)`, the Hodge–Tate jumps of `r` at `g`, with multiplicity, are `J` at the embedding
   `ι_ℓ⁻¹ ∘ g⁻¹ ∘ e` of `E` in `ℂ`.
-* `New.Period.IsKilledBy`: the form of `PolyKillsAt` above ℓ. For a Weil pair (s, k), with s acting
+* `PadicHodge.Period.IsKilledBy`: the form of `PolyKillsAt` above ℓ. For a Weil pair (s, k), with s acting
   on residues as x ↦ x^(1/ℓ^k), it says that the representation T is potentially crystalline. It
   also says that P kills the operator β = `linearFrob` on `Bmax ℓ` ⊗ T, which acts as φ^k s on the
   elements fixed by all g near 1.
-* `New.Period.IsPotentiallyCrystalline`: the elements of B⊗T fixed by all g with j(g) near 1 span
+* `PadicHodge.Period.IsPotentiallyCrystalline`: the elements of B⊗T fixed by all g with j(g) near 1 span
   B⊗T over B.
 
 ## Relation to the literature
@@ -85,22 +85,30 @@ pseudorepresentations, Forum Math. Sigma 7 (2019).
 ## Bounded denominators of Hodge–Tate projectors for jumps in [0, n]
 
 Here the instance `𝒥 : OverGp Γ p` gives a map from `Γ` to the absolute Galois group of `ℚ_p`.
-`New.Period.IsCrystallineUpTo n ρ` says that `ρ` is crystalline with all jumps in `[0, n]`.
-`New.Period.jump` is the multiplicity of a jump.
+`Selmer.Period.IsCrystallineUpTo n ρ` says that `ρ` is crystalline with all jumps in `[0, n]`.
+`PadicHodge.Period.jump` is the multiplicity of a jump.
 -/
+
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
+
+namespace Selmer.Period
+end Selmer.Period
+namespace Selmer.GaloisRep
+end Selmer.GaloisRep
 
 @[expose] public section
 
 section HodgeTateProjectors
 
-open Module Matrix IsScalarTower RingHom Function Algebra Submodule.Quotient New.Period.BdRPlus
+open Module Matrix IsScalarTower RingHom Function Algebra Submodule.Quotient PadicHodge.Period.BdRPlus
   algebraMap
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- Bounded denominators in `BdRPlus`. Let `R` be a coefficient ring (the integers of a finite
 Galois extension of `ℚ_p` in `ℚ̄_p`) and let `e ∈ Amax` be nonzero in `BdR`. Then some
 `κ ∈ BdRPlus` with `θ κ ≠ 0`, where `θ = thetaBdR : BdRPlus → ℂ_p`, has `‖θ (κ * z)‖ ≤ 1` for
 every `z` such that `e • z` is the image of some `y` under the map `Amax ⊗ R → BdRPlus`. -/
-lemma New.Period.exists_norm_thetaBdR_mul_le {p : ℕ} [ThePrime p] (R : CoeffRing p) {e : Amax}
+lemma Selmer.Period.exists_norm_thetaBdR_mul_le {p : ℕ} [ThePrime p] (R : CoeffRing p) {e : Amax}
     (he_ne_zero : algebraMap Amax BdR e ≠ 0) :
     ∃ κ : BdRPlus,
       thetaBdR κ ≠ 0 ∧
@@ -148,17 +156,19 @@ lemma New.Period.exists_norm_thetaBdR_mul_le {p : ℕ} [ThePrime p] (R : CoeffRi
   rw [h_theta, ← mem_valRingCp]
   exact (thetaAmax a'').prop
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- The diagonal matrix with entry `1` at the indices `i` with `k i = w` and `0` elsewhere: the
 projector onto the coordinates of Hodge–Tate weight `w`. -/
-private def New.Period.jumpProjector {α A : Type*} [DecidableEq α] [Ring A] (w : ℤ) (k : α → ℤ) :
+private def Selmer.Period.jumpProjector {α A : Type*} [DecidableEq α] [Ring A] (w : ℤ) (k : α → ℤ) :
     Matrix α α A :=
   diagonal fun i ↦ if w = k i then 1 else 0
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- Trace formula for the multiplicity of a jump. Let `W · diag (t ^ k)` be a Hodge frame of `T`,
 basis `ε` (`IsHodgeFrame` for `⊤`: fixed by the twisted action of `Γ`, `W` a unit over `BdRPlus`),
 and `z = W · P · W⁻¹ · x`, where `P = jumpProjector w k` keeps the coordinates of weight `w`. For
 `r` potentially crystalline and `ℤ_p`-linear `u` with `u (g y) = r g * u y`, `u x = 1`, the sum over
 `s` of `thetaBdR (z s) * γ (trace (u (ε s)))` is the multiplicity of the jump `w` of `r` at `γ`. -/
-private lemma New.Period.sum_thetaBdR_mul_trace_eq_jump_of_isHodgeFrame {p : ℕ} [ThePrime p]
+private lemma Selmer.Period.sum_thetaBdR_mul_trace_eq_jump_of_isHodgeFrame {p : ℕ} [ThePrime p]
     {Γ : Type} [Group Γ] [OverGp Γ p] {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι]
     [DecidableEq ι] (ε : Basis ι ℤ_[p] T) {ρ : Representation ℤ_[p] Γ T} (x : T) (w : ℤ)
     {U : Matrix ι ι BdR} {Y : SpecialLinearGroup ι (PadicAlgCl p)} {W : (Matrix ι ι BdRPlus)ˣ}
@@ -226,11 +236,12 @@ private lemma New.Period.sum_thetaBdR_mul_trace_eq_jump_of_isHodgeFrame {p : ℕ
   simp only [Matrix.sum_apply, Matrix.smul_apply, h_entry, smul_eq_mul, diagonal_mul, jumpProjector]
   exact h_span φ (hodgeTateMaps.mem_span_same_weight hβ φ.prop (β.mem_span _))
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- Integrality of the projection onto one jump. Let `U * Y = W · diag (t ^ k)` be a Hodge frame
 (`IsHodgeFrame`) with `det Y = 1` and `U * U' = e • 1`, and let `y` over `Amax ⊗ R` map to `Y`
 under `O`. Then `e` times the projection `W · P · W⁻¹ · x` onto the coordinates of weight `w`
 (`P = jumpProjector w k`) is the image under `O` of `M x`, with `M = U · y · P · adj y · U'`. -/
-private lemma New.Period.map_mulVec_apply_eq_smul_of_isHodgeFrame {p : ℕ} [ThePrime p] {Γ : Type}
+private lemma Selmer.Period.map_mulVec_apply_eq_smul_of_isHodgeFrame {p : ℕ} [ThePrime p] {Γ : Type}
     [Group Γ] [OverGp Γ p] {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι]
     [DecidableEq ι] (ε : Basis ι ℤ_[p] T) {ρ : Representation ℤ_[p] Γ T} (x : T) (w : ℤ)
     {R : CoeffRing p} (O : TensorProduct ℤ_[p] Amax R →ₐ[Amax] BdRPlus) {e : Amax}
@@ -265,12 +276,13 @@ private lemma New.Period.map_mulVec_apply_eq_smul_of_isHodgeFrame {p : ℕ} [The
   simp [↓map_mul, O.map_adjugate, comp_def, ← map_det, hy, hY_det, hUU', M, h_conj.eq,
     mul_assoc, mul_adjugate, -mapMatrix_apply, ← U.map_mul, map_smul',
     -TensorProduct.algebraMap_apply, smul_mulVec]
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- Hodge–Tate projectors of lattices with jumps in `[0, n]` have bounded denominators (`𝒥` maps `Γ`
 to `Gp p` with open image). Some `t ∈ ℂ_p`, depending on `Γ`, `n`, `w` only, serves each crystalline
 `T` with jumps in `[0, n]`, basis `ε`, `x ∈ T`. Some `z` has (a) `‖z s‖ ≤ 1` and (b) for potentially
 crystalline `r` and `ℤ_p`-linear `u` with `u (g y) = r g * u y`, `u x = 1`,
 `t * ∑ s, z s * γ (trace (u (ε s)))` is the multiplicity of the jump `w` of `r` at `γ`. -/
-lemma New.Period.exists_uniform_trace_sum_eq_jump {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ]
+lemma Selmer.Period.exists_uniform_trace_sum_eq_jump {p : ℕ} [ThePrime p] (Γ : Type) [Group Γ]
     [𝒥 : OverGp Γ p] (n : ℕ) (w : ℤ) :
     ∃ t : ℂ_[p],
       ∀ {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] (ε : Basis ι ℤ_[p] T)
@@ -334,24 +346,25 @@ end HodgeTateProjectors
 /-!
 ## Goodness, jumps and killing polynomials at limits of traces
 
-The conditions are `New.GaloisRep.IsGoodAt` (unramified off ℓ, crystalline above ℓ),
-`New.GaloisRep.JumpsRelAt` (a relation on the multiplicities of the Hodge–Tate jumps) and
-`New.GaloisRep.PolyKillsAt` (a polynomial kills a given element). Off ℓ these are linear relations
+The conditions are `PadicHodge.GaloisRep.IsGoodAt` (unramified off ℓ, crystalline above ℓ),
+`PadicHodge.GaloisRep.JumpsRelAt` (a relation on the multiplicities of the Hodge–Tate jumps) and
+`PadicHodge.GaloisRep.PolyKillsAt` (a polynomial kills a given element). Off ℓ these are linear relations
 in the group ring, which pass to the limit because the trace form is non-degenerate
-(`New.IsTraceNondeg`). Above ℓ one first bounds all jumps, so that the periods have bounded
+(`MatrixAlgebra.IsTraceNondeg`). Above ℓ one first bounds all jumps, so that the periods have bounded
 denominators, and then reduces to such relations.
 -/
 
 section LocalLimit
 
-open Matrix Polynomial MonoidAlgebra Finset Module Metric IsUltrametricDist Submodule Set New.Period
+open Matrix Polynomial MonoidAlgebra Finset Module Metric IsUltrametricDist Submodule Set ClassField.Period NumberFields.Period PadicHodge.Period Selmer.Period
   hodgeTateMaps TensorProduct Function LinearMap Amax Filter
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- If the combinations of the traces of the `ρ η x` with coefficients `a η x` tend uniformly on `G`
 to `b` times the trace of `r`, they do so uniformly on the group ring `ℤ_ℓ[G]`: for each `ε > 0`,
 eventually along `F` the error is at most `ε` at every `y`. Representations act on the group ring
 by `groupRingHom`, their linear extension; `⟨r⟩` is `r` as a `PadicRep`. -/
-lemma New.GaloisRep.eventually_trace_sub_sum_mem_closedBall {ℓ : ℕ} [ThePrime ℓ] {G m I : Type}
+lemma Selmer.GaloisRep.eventually_trace_sub_sum_mem_closedBall {ℓ : ℕ} [ThePrime ℓ] {G m I : Type}
     [Group G] [Fintype m] [DecidableEq m] {r : G →* GL m (PadicAlgCl ℓ)} {ι : I → Type}
     [∀ η : I, Fintype (ι η)] {F : Filter I} {a : (η : I) → ι η → PadicAlgCl ℓ}
     {ρ : (η : I) → ι η → PadicRep G ℓ} {b : PadicAlgCl ℓ}
@@ -369,12 +382,13 @@ lemma New.GaloisRep.eventually_trace_sub_sum_mem_closedBall {ℓ : ℕ} [ThePrim
     norm_sum_le_of_forall_le_of_nonneg hε.le fun g _ ↦ (norm_smul ..).trans_le
       ((mul_le_of_le_one_left (by simp) (y.coeff g).prop).trans (mem_ball_iff_norm.mp (hη g)).le)
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Linear relations pass to the limit. Let `r` have non-degenerate trace form, `F` be a proper
 filter, `S` a finite set of indices `l`, and let the traces of the `ρ η x` weighted by `a * c l`
 tend uniformly to `b l` times the trace of `r`. If the group ring elements `y θ l` satisfy the
 relation with coefficients `c l θ x` in each `ρ θ x`, and their combination with coefficients `b l`
 has a value `M` in `r` that does not depend on `θ`, then `M = 0`. -/
-lemma New.GaloisRep.matrix_eq_zero_of_relation_of_limit {ℓ : ℕ} [ThePrime ℓ] {G m I : Type}
+lemma Selmer.GaloisRep.matrix_eq_zero_of_relation_of_limit {ℓ : ℕ} [ThePrime ℓ] {G m I : Type}
     [Group G] [Fintype m] [DecidableEq m] {r : G →* GL m (PadicAlgCl ℓ)} {ι : I → Type}
     [∀ η : I, Fintype (ι η)] (F : Filter I) [NeBot F] (hr_nondeg : IsTraceNondeg r)
     (a : (η : I) → ι η → PadicAlgCl ℓ) (ρ : (η : I) → ι η → PadicRep G ℓ) (S : Finset ℕ)
@@ -405,12 +419,13 @@ lemma New.GaloisRep.matrix_eq_zero_of_relation_of_limit {ℓ : ℕ} [ThePrime �
     simpa [err, ← hM_eq θ, sum_mul, mul_sum, mul_assoc, S.sum_comm] using h_rel
   exact (tendsto_const_nhds_iff.mp (h_lim.congr h_const)).trans sum_const_zero
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let the maps `x ↦ u o x *ᵥ v` intertwine a lattice `lat` with potentially crystalline `σ o`,
 let `(toGp s, k)` be a Weil pair (`s` acts on residues as `x ↦ x ^ (1 / ℓ ^ k)`), and let `y` lie in
 the `Amax`-span of the invariant periods of `lat` (elements of `Amax ⊗ T` fixed by `Γ`). Then one
 `y' ∈ Amax ⊗ T` represents `linearFrob` of `s` on the image of `y` in every `σ o`; here
 `periodTensorMap Amax Bmax f` is the map `a ⊗ x ↦ a ⊗ f x` into `Bmax ⊗ _`. -/
-lemma New.GaloisRep.exists_periodTensorMap_eq_linearFrob {ℓ : ℕ} [ThePrime ℓ] {Γ T κ : Type}
+lemma Selmer.GaloisRep.exists_periodTensorMap_eq_linearFrob {ℓ : ℕ} [ThePrime ℓ] {Γ T κ : Type}
     [Group Γ] [OverGp Γ ℓ] [AddCommGroup T] [Module ℤ_[ℓ] T] {n : κ → Type} [∀ o : κ, Fintype (n o)]
     {lat : Representation ℤ_[ℓ] Γ T}
     {σ : (o : κ) → Representation (PadicAlgCl ℓ) Γ (n o → PadicAlgCl ℓ)}
@@ -439,7 +454,8 @@ lemma New.GaloisRep.exists_periodTensorMap_eq_linearFrob {ℓ : ℕ} [ThePrime �
     obtain ⟨y₀', h'⟩ := h
     exact ⟨t • y₀', fun o v ↦ by simp [h', map_smul_of_tower]⟩
 
-namespace New.GaloisRep
+namespace Selmer.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep
 
 variable {ℓ : ℕ} [ThePrime ℓ] {E m I : Type} [Field E] [EmbeddedNumberField E] [Fintype m]
   [DecidableEq m] {ι : I → Type} [∀ η : I, Fintype (ι η)]
@@ -522,8 +538,9 @@ namespace IsTraceLimit
 variable [PadicIso ℓ] {r : GalRep ℓ E m} {A : ClosurePlace} {F : Filter I}
   {a : (η : I) → ι η → PadicAlgCl ℓ} {ρ : (η : I) → ι η → PadicRep Gal(Ω/E) ℓ}
 
+open ClassField.Period NumberFields.Period PadicHodge.Period Selmer.Period in
 /-- `Amax` has a `p`-adic basis, for the ideal of `ℤ_p` generated by `p`. -/
-lemma _root_.New.Period.nonempty_adicBasis_span_natCast (p : ℕ) [ThePrime p] :
+lemma _root_.Selmer.Period.nonempty_adicBasis_span_natCast (p : ℕ) [ThePrime p] :
     Nonempty (Lift.AdicBasis (Ideal.span {(p : ℤ_[p])}) Amax) := by
   rw [← PadicInt.maximalIdeal_eq_span_p]
   exact nonempty_adicBasis _ PadicInt.maximalIdeal_eq_span_p
@@ -918,6 +935,6 @@ lemma local_clauses_of_trace_limit [PadicIso ℓ] {r : GalRep ℓ E m} {A : Clos
   ⟨h.isGoodAt, h.jumpsRelAt h_jump h_rel, fun _ _ _ _ hP hQ h_coeff ↦
     h.polyKillsAt hP (fun η i ↦ (hQ η i).left) (fun η i ↦ (hQ η i).right) h_coeff⟩
 
-end New.GaloisRep
+end Selmer.GaloisRep
 
 end LocalLimit

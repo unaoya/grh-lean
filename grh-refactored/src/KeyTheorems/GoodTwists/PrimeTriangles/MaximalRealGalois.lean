@@ -15,14 +15,16 @@ Source: undetermined. General facts on restriction from a CM field to its maxima
 reference is recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open NumberField Cohomology IsCMField Function Fintype PadicInt Subgroup Finset DiscreteModule QZ
 
@@ -60,7 +62,7 @@ def toGalPlus : Gal(Ω/E) →* Gal(Ω/maximalRealSubfield E) :=
   AlgEquiv.restrictScalarsHom (maximalRealSubfield E)
 
 variable (E) in
-/-- The chosen complex conjugation `c` (`New.cmConj`) as an element of `G_F`. -/
+/-- The chosen complex conjugation `c` (`ClassField.cmConj`) as an element of `G_F`. -/
 def conjPlus : Gal(Ω/maximalRealSubfield E) :=
   { cmConj with
     commutes' x := by

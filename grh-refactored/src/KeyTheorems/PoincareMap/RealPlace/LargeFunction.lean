@@ -16,11 +16,13 @@ Source: new. Integrals of Bessel averages and a lower bound at the stationary po
 proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -30,7 +32,7 @@ open Matrix Complex Norms.L2Operator ComplexConjugate Finset Fin RealPlace Filli
   IsHermitianInvolution MeasureTheory Subgroup
 
 namespace DiscreteSeries
-open New.DiscreteSeries
+open Analysis.DiscreteSeries DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries
 
 variable {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ}
 
@@ -60,7 +62,7 @@ end PoincareMap
 /-! ## The Bessel integral -/
 
 namespace PoincareMap.DiscreteSeries
-open New.DiscreteSeries
+open Analysis.DiscreteSeries DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries
 
 open Matrix Fintype Complex Norms.L2Operator MeasureTheory ComplexConjugate ENNReal HCParam
   InnerProductSpace ContinuousLinearMap

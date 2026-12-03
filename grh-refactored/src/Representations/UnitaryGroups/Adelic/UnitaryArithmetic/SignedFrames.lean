@@ -5,6 +5,11 @@ public import NumberTheory.NumberFields.General.NumberTheory.CMBase
 
 /-! # Adelic signed frames and principal levels of similitudes -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace UnitaryGroups.Variety
+end UnitaryGroups.Variety
+
 @[expose] public section
 
 noncomputable section
@@ -12,9 +17,9 @@ noncomputable section
 /-!
 ## Adelic frames, the similitude group and the signature condition
 
-* `New.Variety.GU`, `New.Variety.GUPlus`: the finite adelic similitudes, and those whose inverse is
+* `UnitaryGroups.Variety.GU`, `UnitaryGroups.Variety.GUPlus`: the finite adelic similitudes, and those whose inverse is
   integral.
-* `New.Variety.IsSignedFrame.mul`: `New.Variety.IsSignedFrame x J` is kept by
+* `UnitaryGroups.Variety.IsSignedFrame.mul`: `UnitaryGroups.Variety.IsSignedFrame x J` is kept by
   `(x, J) ↦ (z x g, z J z⁻¹)` for `z ∈ GL_n(E)` and a similitude `g`.
 -/
 
@@ -22,11 +27,12 @@ section Frames
 
 open NumberField ConjAct Matrix GeneralLinearGroup ComplexOrder Pointwise
 
-namespace New
+namespace UnitaryGroups
 
 variable (E : Type) [Field E] [NumberField E] (n : Type) [Fintype n] [IsCMField E]
 
 namespace Variety
+open NumberFields.Variety
 
 variable {E n} [DecidableEq n] (β : Matrix n n E) (x : GL n (𝔸f E))
 
@@ -83,9 +89,10 @@ def GUPlus : Submonoid (GL n (𝔸f E)) :=
 
 end Variety
 
-end New
+end UnitaryGroups
 
-namespace New.Variety
+namespace UnitaryGroups.Variety
+open NumberFields.Variety
 
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] [DecidableEq n]
   {β : Matrix n n E} (x : GL n (𝔸f E)) (z : GL n E) (J : Matrix n n ℂ)
@@ -154,11 +161,12 @@ lemma IsSignedFrame.mul {x : GL n (𝔸f E)} {J : Matrix n n ℂ} (h : IsSignedF
   rw [h_eq]
   exact (z⁻¹.map (Φ w)).isUnit.posDef_star_left_conjugate_iff.mpr ((h_pos w).smul hc)
 
-end New.Variety
+end UnitaryGroups.Variety
 
 end Frames
 
-namespace New.Variety
+namespace UnitaryGroups.Variety
+open NumberFields.Variety
 
 open NumberField
 
@@ -179,6 +187,6 @@ variable {E : Type} [Field.{0} E] [CMBase E] {n : Type} [Fintype.{0} n] [Decidab
 lemma levelGU_le_GU {𝔑 : 𝓞 E} : levelGU n 𝔑 ≤ GU E n :=
   inf_le_left
 
-end New.Variety
+end UnitaryGroups.Variety
 
 end

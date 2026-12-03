@@ -12,41 +12,41 @@ public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.SchurEnt
 /-!
 # Divisibility of the jets of a series with the normal form along products of minors
 
-* `New.minorProd`, `New.predictedDivisibility`: products of minors, and the divisibility predicted
+* `SchurModule.minorProd`, `ThetaFunction.predictedDivisibility`: products of minors, and the divisibility predicted
   by their shape.
-* `New.Parameters.norm_jet_minorProd_le_of_charges`: the count with charges. The columns of height
+* `CyclotomicTower.Parameters.norm_jet_minorProd_le_of_charges`: the count with charges. The columns of height
   one at a set of marked places are removed from the prediction, and powers `p ^ w` of `p` on the
-  rows, the charges, pay for them. The exponents `w` satisfy the condition of `New.IsChargeExponent`
-  for pairs of columns that occur in `κ`, and `New.fillingCharge` is their sum over the boxes.
-* `New.mul_norm_schurJet_le_of_minorProd_bound`: an entry of the Schur matrix may be replaced by
+  rows, the charges, pay for them. The exponents `w` satisfy the condition of `ThetaFunction.IsChargeExponent`
+  for pairs of columns that occur in `κ`, and `ThetaFunction.fillingCharge` is their sum over the boxes.
+* `ThetaFunction.mul_norm_schurJet_le_of_minorProd_bound`: an entry of the Schur matrix may be replaced by
   a product of minors of `z y` with `y` integral.
 
 A linear substitution makes the couplings that matter in the degree of the jet divisible by `π_p`,
 so that the series becomes integral in that degree. Legendre's bound applies, and the chain rule
 gives the factor whose valuation is deducted. Each box gains about `γ_p`, and the deduction is
-`v(π_p)` times a sum of numbers `New.columnBoxOverlapBound`. The argument is carried out once, with charges
-(`New.Parameters.norm_jet_minorProd_le_of_charges`), including the case with no marked places
+`v(π_p)` times a sum of numbers `ThetaFunction.columnBoxOverlapBound`. The argument is carried out once, with charges
+(`CyclotomicTower.Parameters.norm_jet_minorProd_le_of_charges`), including the case with no marked places
 and zero charge exponents.
 
 Notions from other files:
 * `valRingCp p`: the valuation ring of `ℂ_[p]`; its elements are called integral, and a lower bound
   for a valuation is written as an upper bound for the norm.
-* `New.jet R Q F`: the number `(Q(∂) F)(0)`, for a polynomial `Q` and a power series `F`.
-* `New.WeylIndex n κ`, `New.schur`, `New.schurJet`: `κ τ h` is the number of columns of height `h`
+* `FormalSeries.jet R Q F`: the number `(Q(∂) F)(0)`, for a polynomial `Q` and a power series `F`.
+* `SchurModule.WeylIndex n κ`, `SchurModule.schur`, `ThetaFunction.schurJet`: `κ τ h` is the number of columns of height `h`
   of a diagram at the place `τ`. The standard fillings of these diagrams index the Schur matrix of a
   family of matrices `z_τ`, and `schurJet κ F` is the matrix of jets of `F` along its entries.
-* `New.coupling pr e`: the series `Γ_e = ∑ z_(τ, c) ^ p ^ e * z_(pr e τ, c)`, where `pr e τ` is the
-  partner of the place `τ`. `New.columnBoxOverlapBound p κ N marked τ τ' e` is the real number
+* `ThetaFunction.coupling pr e`: the series `Γ_e = ∑ z_(τ, c) ^ p ^ e * z_(pr e τ, c)`, where `pr e τ` is the
+  partner of the place `τ`. `ThetaFunction.columnBoxOverlapBound p κ N marked τ τ' e` is the real number
   `min (t / p ^ e) (r' + t') + r / p ^ e + min (B / p ^ e) B'`. Only heights below `N` count: `t`
   is the number of columns of height one at `τ` (zero if `τ ∈ marked`), `r` that of the low columns
   (the other ones) and `B` that of their boxes. The primed letters refer to `τ'`.
-* For `K = ℚ(√-d)`: `χ_K = New.chiK d`, `π_p = New.piPrimeInt d` has valuation
-  `v(π_p) = New.piPrimeValuation d p`, `ρ_p = New.varpiValuation d p`, and
-  `γ_p = New.gammaPrime d p = 1 / (p - 1) - ρ_p`. The set `I_p° = New.partnerExponents d p` consists
+* For `K = ℚ(√-d)`: `χ_K = NumberFields.chiK d`, `π_p = ThetaFunction.piPrimeInt d` has valuation
+  `v(π_p) = ThetaFunction.piPrimeValuation d p`, `ρ_p = ThetaFunction.varpiValuation d p`, and
+  `γ_p = ThetaFunction.gammaPrime d p = 1 / (p - 1) - ρ_p`. The set `I_p° = ThetaFunction.partnerExponents d p` consists
   of the odd numbers if `p` is inert and of all numbers if `p = d`, and
-  `I_p = New.positivePartnerExponents d p` of its positive elements. `New.Parameters.partner` is the
+  `I_p = ThetaFunction.positivePartnerExponents d p` of its positive elements. `CyclotomicTower.Parameters.partner` is the
   partner `-p ^ e τ` of `τ`.
-* `New.HasNormalForm`: `F(ϖ z)` is an integral series times the exponential of `ϖ ^ (p + 1) / p`
+* `ThetaFunction.HasNormalForm`: `F(ϖ z)` is an integral series times the exponential of `ϖ ^ (p + 1) / p`
   times an integral combination of the powers `Γ_e ^ p ^ j`.
 
 ## Relation to the literature
@@ -60,11 +60,13 @@ special values of real analytic Eisenstein series, 1988; Bannai–Kobayashi–Ya
 convergence of the p-adic sigma function, 2017.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPolynomial Matrix Fintype
 
-namespace New
+namespace ThetaFunction
 
 /-- If the coefficients of `X_o ^ (p ^ e) * X_q` are divisible by `π` after replacing
 each `(∑_o z x o * X_o) ^ (p ^ e)` by the sum of its individual powers, then the original
@@ -219,7 +221,9 @@ lemma norm_jet_columnDetProd_subst {κ : Φ → ℕ → ℕ} (i' : WeylIndex n' 
 
 end Couplings
 
-namespace Parameters
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 variable (P : Parameters) (s : ℕ) {p : ℕ} [Fact p.Prime] [PadicPlace p] {n n' : Type} [Fintype n]
   [Fintype n'] {κ : P.Φ s → ℕ → ℕ} {ϖ : ℂ_[p]} {l : ℕ → ℕ → valRingCp p}
   {F : MvPowerSeries (P.Φ s × n' × n) ℂ_[p]}
@@ -326,6 +330,7 @@ theorem norm_jet_minorProd_le_of_charges [DecidableEq n'] (hp : chiK P.d p ≠ 1
     (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
   linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N B]
 
-end Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
 
-end New
+end ThetaFunction

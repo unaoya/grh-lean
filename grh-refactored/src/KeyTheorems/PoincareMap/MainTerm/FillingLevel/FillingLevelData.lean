@@ -15,13 +15,15 @@ records the lattice, the congruence subgroup, and the additive character.
 Source: new. Filling data at a finite level, defined for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField MeasureTheory Matrix ENNReal Fintype Floors FloorGroups Function
   ComplexOrder SemilocalField Measure Filter Complex Set
@@ -127,7 +129,7 @@ lemma extendLocalGL_unitary (y : U (S.latticeMiddle (LocProd T)).splitGram) :
 
 /-- Every element `y` of the unitary group over the completions at `T` is the projection of a finite
 adelic element `x` that is integral off `T`. Moreover, `x` lies in the unipotent group
-`New.Shape.Form.besselU` if `y` does. It lies in `New.Shape.Form.besselH` if `y` does. -/
+`MatrixAlgebra.Shape.Form.besselU` if `y` does. It lies in `MatrixAlgebra.Shape.Form.besselH` if `y` does. -/
 noncomputable def integralOffLift (y : U (S.latticeMiddle (LocProd T)).splitGram) :
     U (S.latticeMiddle (𝔸f E)).splitGram :=
   ⟨extendLocalGL T 𝔰.BesselIndex y, extendLocalGL_unitary y⟩

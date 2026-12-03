@@ -5,10 +5,10 @@ public import KeyTheorems.Exchange.MatchedFunctions.MatchingPartners
 /-!
 # Criteria for a function with a matched function to lie in a stable space; vanishing of lifts
 
-Let χ be tame (`New.TameLocalChar`), and let P be a GL_n(F)-stable space of Schwartz–Bruhat
+Let χ be tame (`NumberFields.TameLocalChar`), and let P be a GL_n(F)-stable space of Schwartz–Bruhat
 functions on n × b matrices. Let Ψ be a locally constant function that has a matched function
 (`Exchange.AreMatched`). The file gives two criteria for Ψ ∈ P in terms of the standard data
-`New.stdColDatum χ s`, the function y ↦ χ⁻¹(det s y) for integral y with det s y a unit of O, and 0
+`Weil.stdColDatum χ s`, the function y ↦ χ⁻¹(det s y) for integral y with det s y a unit of O, and 0
 otherwise.
 
 ## Main definitions and results
@@ -19,26 +19,26 @@ otherwise.
   shears of a standard datum and P contains what certain functionals kill in M, then Ψ ∈ P; a Gauss
   sum of the shears lies in P, and `Exchange.match_mem_of_stdColDatum` applies to it.
 * `Exchange.IsEquivariantLift.shearInvariant_stdColDatum`: the partial means
-  (`New.Space.Splitting.partialMean`) of the coefficients of the image of the standard datum of the
+  (`UnitaryGroups.Space.Splitting.partialMean`) of the coefficients of the image of the standard datum of the
   frame are invariant under the local shears along one more isotropic line.
-* `Exchange.IsSelfDualOrNonrepresentedPair`, `New.Space.Splitting.CentreCoeffVanishesOnSelfDualOrNonrepresented`: the pairs of an index
+* `Exchange.IsSelfDualOrNonrepresentedPair`, `UnitaryGroups.Space.Splitting.CentreCoeffVanishesOnSelfDualOrNonrepresented`: the pairs of an index
   and a Levi component at which vanishing at self-dual lattices is tested, and that vanishing.
 * `Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched`: `𝒟` vanishes on every locally
   constant datum with a matched function, once the image of the standard datum of the frame vanishes
   at self-dual lattices.
 
 Notions from other files:
-* `New.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
+* `NumberFields.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
   locally compact ring with Haar measure, compact open subring O of volume one, a topologically
-  nilpotent invertible ϖ in O, and `New.IsValuationPair O`.
-* `New.schwartzBruhat`: The space of locally constant, compactly supported complex functions that
+  nilpotent invertible ϖ in O, and `MatrixAlgebra.IsValuationPair O`.
+* `NumberFields.schwartzBruhat`: The space of locally constant, compactly supported complex functions that
   vanish outside a given set.
-* `New.HasIntegralConductor`: The additive character ψ is continuous and has conductor O: ψ is
+* `NumberFields.HasIntegralConductor`: The additive character ψ is continuous and has conductor O: ψ is
   trivial on tO exactly when t lies in O.
 * `Exchange.IntegralFrame.stdDatum`: For a function G, the function equal to G(x·(K I)) at
   integral x and 0 elsewhere, with K and I two of the column blocks K, I, L of the frame.
-* `New.Space.Splitting.partialMean`: the mean of a Fourier coefficient over the shifts of one more
-  isotropic vector; `New.Space.Splitting.ShearInvariant` is its invariance under local shears.
+* `UnitaryGroups.Space.Splitting.partialMean`: the mean of a Fourier coefficient over the shifts of one more
+  isotropic vector; `UnitaryGroups.Space.Splitting.ShearInvariant` is its invariance under local shears.
 
 ## Relation to the literature
 
@@ -48,12 +48,14 @@ functions to lie in stable spaces.
 
 /-! ## Stable spaces containing a standard datum -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix MeasureTheory SemilocalField schwartzBruhat IsIntMatrix Finset Function
 
@@ -489,15 +491,15 @@ end Exchange
 ## Vanishing of an equivariant lift on the data with a matched function
 
 `Exchange.IsEquivariantLift` says that `𝒟` maps local data at the places `𝔠.ramifiedPlaces`
-equivariantly to automorphic functions. `New.Space.Splitting.centreCoeff` is the Fourier coefficient
+equivariantly to automorphic functions. `UnitaryGroups.Space.Splitting.centreCoeff` is the Fourier coefficient
 along the centre of the unipotent radical of the parabolic subgroup attached to a splitting
-`New.Space.Splitting`. The standard datum of the frame of a splitting `D` is `New.stdColDatum` of
+`UnitaryGroups.Space.Splitting`. The standard datum of the frame of a splitting `D` is `Weil.stdColDatum` of
 the dual block `dualL` of `adaptedFrame 𝔠.readsAt D`.
 -/
 
 section StandardCoefficients
 
-open Matrix Prod New Exchange SemilocalField G Space Splitting Gf RingHom WeilData
+open Matrix Prod Exchange SemilocalField G Space Splitting Gf RingHom WeilData
 
 /-- Let `𝒟` be an equivariant lift on `M`: a linear map from functions of `m × b` matrices over the
 completions at the ramified places `S = 𝔠.ramifiedPlaces` of the character `𝔠` to functions on
@@ -577,11 +579,12 @@ lemma Exchange.IsEquivariantLift.apply_eq_zero_of_centreCoeff_eq_zero
       using! ((hΛ Ψ₀ h_frame).2 w).2
   · exact (hΛ Ψ₀ h_frame).1.trans (h_coeff T hT hP g hg)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Let `S` be the set of finite places outside `𝔠.ramifiedPlaces` and its conjugate and let `e` be
 the idempotent adele `idemAdele S.conjClosure`, which is `1` on `S` and `0` elsewhere. If `P` is
 integral at the places of `S` and their conjugates and the hermitian `Q` is integral at
 `𝔠.ramifiedPlaces`, then `e • P + (1 - e) • Q` has integral finite part. -/
-lemma New.Exchange.SplitTameChar.isIntMatrix_glue_hermitian {E : Type} [Field E] [CMType E]
+lemma Weil.Exchange.SplitTameChar.isIntMatrix_glue_hermitian {E : Type} [Field E] [CMType E]
     {μ : NumberField.InfinitePlace E → ℤ} (𝔠 : SplitTameChar E μ) {ι : Type*} [Fintype ι]
     {S : Set (FinPlace E)} (hS : S = (𝔠.ramifiedPlaces : Set (FinPlace E)).conjClosureᶜ)
     {P Q : Matrix ι ι (𝔸 E)} (hQ : Qᴴ = Q) (P_int : IsIntMatrix (closureIntegers S) P)
@@ -625,7 +628,7 @@ index `j • T` (`j` is the fixed skew element of `WeilData E`), vanishes at eac
 of `q ∈ GL_b(𝔸)` and `g ∈ U(W₁)`) for which `(T, q)` is a test pair for `V'`
 (`IsSelfDualOrNonrepresentedPair`).
 The former name `VanishesAtSelfDual` emphasized the tests at the self-dual lattices. -/
-def New.Space.Splitting.CentreCoeffVanishesOnSelfDualOrNonrepresented
+def UnitaryGroups.Space.Splitting.CentreCoeffVanishesOnSelfDualOrNonrepresented
     {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
     [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
     {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s}
@@ -644,7 +647,7 @@ the finite part of `Y` times some `k ∈ GL_b(Ô)` is unitary, or (b) `T` is inv
 infinite place not of the form `aᴴ diag(t') a`. Let `det β ≠ 0`, and let the columns of `q * k`,
 with `k ∈ GL_b(Ô)`, be orthonormal for `β` at the finite places. Then the coefficient at `j • β`
 vanishes at `D.radicalElement l z * D.levi (scaleIdele E • q, g)`. -/
-lemma New.Space.Splitting.centreCoeff_eq_zero_of_orthonormal
+lemma UnitaryGroups.Space.Splitting.centreCoeff_eq_zero_of_orthonormal
     {E : Type} [Field E] [CMType E] [H : WeilData E] {n b m : Type}
     [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b] [Fintype m] [DecidableEq m]
     {s : n → ℤˣ} {r : m → ℤˣ} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b)
@@ -779,7 +782,7 @@ lemma Exchange.IsEquivariantLift.partialMean_lineShear
 omit H in
 /-- If an adelic unitary point fixes the isotropic frame multiplied by `e`, right multiplication
 by that point fixes the dual coordinates multiplied by the conjugate `star e`. -/
-lemma New.Space.Splitting.star_smul_lCoord_eq_of_mem_frameStabilizer
+lemma UnitaryGroups.Space.Splitting.star_smul_lCoord_eq_of_mem_frameStabilizer
     (D : X.Splitting W₁ b) {e : 𝔸 E} {g : G E r} (hg : g ∈ D.frameStabilizer e) :
     star e • D.lCoord = star e • (D.lCoord * g.adeleMatrix) := by
   have h_conj : (g.adeleMatrix * e • D.kAdelic)ᴴ * (stdForm E r * g.adeleMatrix) =

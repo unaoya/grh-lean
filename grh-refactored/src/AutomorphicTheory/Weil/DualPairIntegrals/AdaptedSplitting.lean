@@ -6,49 +6,54 @@ public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
 /-!
 # Adapted splittings: hyperbolic polarisation, Hom spaces, composition and stages
 
-A splitting `D : V'.Splitting V p` (`New.Space.Splitting`) writes a hermitian space `V'` as `V` plus
+A splitting `D : V'.Splitting V p` (`UnitaryGroups.Space.Splitting`) writes a hermitian space `V'` as `V` plus
 `p` hyperbolic planes, by dual isotropic frames `D.l`, `D.k` and an isometry `D.i`. An adelic matrix
-is `New.Exchange.IsOrthoIntegral` if it has orthonormal columns at the infinite places and integral
-finite part. The splitting `D` is adapted, `New.Exchange.IsBaseAdapted D`, if its adelic frame
+is `UnitaryGroups.Exchange.IsOrthoIntegral` if it has orthonormal columns at the infinite places and integral
+finite part. The splitting `D` is adapted, `Weil.Exchange.IsBaseAdapted D`, if its adelic frame
 `(l, k, i)` has this property.
 
 ## Main definitions and results
 
-* `New.hyperbolicSplitting`: the hyperbolic space `New.hyperbolicSpace E p` splits
-  (`New.Space.Splitting`) over the zero space `New.stdSpace E Empty`. Here `l` is the first `p`
+* `Weil.hyperbolicSplitting`: the hyperbolic space `UnitaryGroups.hyperbolicSpace E p` splits
+  (`UnitaryGroups.Space.Splitting`) over the zero space `UnitaryGroups.stdSpace E Empty`. Here `l` is the first `p`
   basis vectors and `k` is the last `p` basis vectors.
-* `New.Exchange.removePlanes`: the tautological splitting over V of the sum
-  `New.Exchange.hyperbolicSum` of hyperbolic planes and V. An instance shows that the tautological
+* `Weil.Exchange.removePlanes`: the tautological splitting over V of the sum
+  `UnitaryGroups.Exchange.hyperbolicSum` of hyperbolic planes and V. An instance shows that the tautological
   splitting is adapted.
-* `New.Exchange.adaptedHomBasis`: the change of basis `(x⁻¹)ᴴ ⊗ 1` given by the adelic frame `x` of
+* `Weil.Exchange.adaptedHomBasis`: the change of basis `(x⁻¹)ᴴ ⊗ 1` given by the adelic frame `x` of
   `T`.
-* `New.Exchange.homSlice_eq_adapted_slice`: the term `A.homSlice T x` is a mixed term of
+* `Weil.Exchange.homSlice_eq_adapted_slice`: the term `A.homSlice T x` is a mixed term of
   `A.homSource T`, after the change of basis `adaptedHomBasis p T`.
-* `New.Exchange.isAdapted_homSource`: if `A` is adapted, `A.homSource T` is adapted in the basis
+* `Weil.Exchange.isAdapted_homSource`: if `A` is adapted, `A.homSource T` is adapted in the basis
   `adaptedHomBasis p T`.
-* `New.Exchange.singlePlaneSplitting_spec`,
-  `New.Exchange.outerPlaneSplitting_spec`: an adapted splitting with a single plane
+* `Weil.Exchange.singlePlaneSplitting_spec`,
+  `Weil.Exchange.outerPlaneSplitting_spec`: an adapted splitting with a single plane
   (`e : Unit ≃ p`) can be reindexed by `Unit`. An adapted splitting can be factored through `V` plus
   some of the planes.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.Space.Splitting.IsAdapted`: `D.IsAdapted g t` says that the matrix g⁻¹(l tᴴ⁻¹, k t, ι) of
+* `UnitaryGroups.Space.Splitting.IsAdapted`: `D.IsAdapted g t` says that the matrix g⁻¹(l tᴴ⁻¹, k t, ι) of
   adelic frames (`frameAt`) is `IsOrthoIntegral`.
-* `New.Space.Splitting.homSource`: From a splitting (k, l, ι) of V over V₀, the splitting of
+* `UnitaryGroups.Space.Splitting.homSource`: From a splitting (k, l, ι) of V over V₀, the splitting of
   Hom(V,T) over Hom(V₀,T) with frames J_T⁻¹⊗(kᴴJ)ᵀ, 1⊗(lᴴJ)ᵀ, 1⊗(J₀⁻¹ιᴴJ)ᵀ.
-* `New.Space.Splitting.comp`: From splittings of V over V₀ (rank p) and V₀ over V₁ (rank q), the
+* `UnitaryGroups.Space.Splitting.comp`: From splittings of V over V₀ (rank p) and V₀ over V₁ (rank q), the
   splitting of V over V₁ with frames (k, ik'), (l, il') and embedding ii'.
-* `New.Space.Splitting.kCoord`, `lCoord`: the adelic matrices lᴴε, kᴴε (ε = `stdForm`), which send
+* `UnitaryGroups.Space.Splitting.kCoord`, `lCoord`: the adelic matrices lᴴε, kᴴε (ε = `stdForm`), which send
   la + ιw + kb to b and to a; `iCoord`, built from ιᴴε and the signs, sends it to w.
-* `New.Space.Splitting.homSlice`: `A.homSlice T x` is the zero term of `A.homSource T` after the
+* `UnitaryGroups.Space.Splitting.homSlice`: `A.homSlice T x` is the zero term of `A.homSource T` after the
   Heisenberg operator of the map `x * A.kCoord` in `Hom(W', T)`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Exchange.IsOrthoIntegral
+end UnitaryGroups.Exchange.IsOrthoIntegral
 
 @[expose] public section
 
@@ -63,7 +68,7 @@ lemma Matrix.submatrix_conjTranspose_mul_mul {α m k l : Type*} [Fintype m]
 
 /-- The splitting of hyperbolic space of rank 2p over the zero space. Here l is the first p basis
 vectors and k is the last p basis vectors. -/
-noncomputable def New.hyperbolicSplitting (E p : Type*) [Field E] [CMType E] [WeilData E]
+noncomputable def Weil.hyperbolicSplitting (E p : Type*) [Field E] [CMType E] [WeilData E]
     [Fintype p] [DecidableEq p] : (hyperbolicSpace E p).Splitting (stdSpace E Empty) p where
   k := Matrix.fromRows 0 1
   l := Matrix.fromRows 1 0
@@ -82,7 +87,8 @@ noncomputable def New.hyperbolicSplitting (E p : Type*) [Field E] [CMType E] [We
   gram_il := by simp
   card_eq := by simp +arith
 
-namespace New.Exchange
+namespace Weil.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 /-! ## Adapted splittings and the removal of all hyperbolic planes -/
 
@@ -162,10 +168,11 @@ lemma homSlice_eq_adapted_slice [WeilData E] (x : Matrix r p (𝔸 E)) :
   simp [slice, homSlice, kronecker_mulVec_eq_matrixToVec, homSource_lAdelic, adaptedHomBasis,
     kroneckerGL, star_eq_conjTranspose, conjTranspose_kronecker, ← mul_kronecker_mul]
 
+open UnitaryGroups.Exchange.IsOrthoIntegral in
 omit [Fintype n] [DecidableEq n'] [DecidableEq r] [Fintype p] in
 /-- If `M` and `B` are `IsOrthoIntegral`, so is the Kronecker product of `M` and the entrywise
 conjugate `Bᴴᵀ` of `B`. -/
-lemma IsOrthoIntegral.kronecker {B : Matrix r p (𝔸 E)} (hM : IsOrthoIntegral M)
+lemma _root_.UnitaryGroups.Exchange.IsOrthoIntegral.kronecker {B : Matrix r p (𝔸 E)} (hM : IsOrthoIntegral M)
     (hB : IsOrthoIntegral B) : IsOrthoIntegral (M ⊗ₖ Bᴴᵀ) := by
   have hM_inf (w : NumberField.InfinitePlace E) : (M.map (evalInf w))ᴴ * M.map (evalInf w) = 1 :=
     hM.left w
@@ -345,4 +352,4 @@ instance [hD : IsBaseAdapted D] {r : n₁ → ℤˣ} {W : Space E n₁ r} {A : V
 
 end AdaptedStages
 
-end New.Exchange
+end Weil.Exchange

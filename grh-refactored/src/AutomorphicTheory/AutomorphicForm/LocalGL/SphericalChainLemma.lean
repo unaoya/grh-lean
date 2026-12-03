@@ -12,21 +12,21 @@ of w, and x ≠ 0 a vector fixed by GL_N(O_w) = `localIntGL` with eigenvalues t_
 operators `heckeGL ρ j`. Its Hecke polynomial is P = `heckePoly q N t`, where
 `heckePoly q m t` = Σ_{j ≤ m} (−1)^j q^(j(j−1)/2) t_j X^(m−j).
 
-* `New.Patching.HasRootChain`: P(dX) is (X − 1)(X − q)⋯(X − q^(t−1)) times a divisor of a given
+* `AutomorphicForm.Patching.HasRootChain`: P(dX) is (X − 1)(X − q)⋯(X − q^(t−1)) times a divisor of a given
   polynomial.
-* `New.Patching.isRoot_chain_of_norm`: a root c with |c|² q^k = q^N starts a chain c, cq, …,
+* `AutomorphicForm.Patching.isRoot_chain_of_norm`: a root c with |c|² q^k = q^N starts a chain c, cq, …,
   cq^(k−1) of roots.
-* `New.Patching.pairing_aeval_heckeCoset_eq_zero`: of a chain of roots, the operator U of diag(ϖ, 1,
+* `AutomorphicForm.Patching.pairing_aeval_heckeCoset_eq_zero`: of a chain of roots, the operator U of diag(ϖ, 1,
   …, 1) at the level `proIwahori` sees only the top one. If P is a chain with top root c' times S,
   then x is orthogonal to (U − c') S(U) y for every y fixed by `proIwahori`.
-* `New.Patching.chain_lemma`: the common source of both results, with a lower bound for the top root
-  of a chain (`New.Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul`).
+* `AutomorphicForm.Patching.chain_lemma`: the common source of both results, with a lower bound for the top root
+  of a chain (`AutomorphicForm.Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul`).
 
 Notions from other files:
-* `New.heckeGL`: The j-th Hecke operator on a representation π of GL_n(E_w): the action
-  (`New.heckeFun`) of the indicator function of `New.basicDoubleCoset` j, for K = GL_n(O_w).
-* `New.proIwahori`: The pro-p Iwahori subgroup of GL_n(O_w): matrices that are upper triangular with
-  ones on the diagonal modulo the maximal ideal. `New.partialHecke ρ r m x` is a partial Hecke sum
+* `UnitaryGroups.heckeGL`: The j-th Hecke operator on a representation π of GL_n(E_w): the action
+  (`NumberFields.heckeFun`) of the indicator function of `UnitaryGroups.basicDoubleCoset` j, for K = GL_n(O_w).
+* `AutomorphicForm.proIwahori`: The pro-p Iwahori subgroup of GL_n(O_w): matrices that are upper triangular with
+  ones on the diagonal modulo the maximal ideal. `AutomorphicForm.partialHecke ρ r m x` is a partial Hecke sum
   of translates of x, with `partialHecke ρ 0 m x = heckeGL ρ m x` and `partialHecke ρ r 0 x = x`.
 
 ## Relation to the literature
@@ -41,13 +41,15 @@ linear group (non-archimedean case), Ann. ENS 19 (1986); Bernstein, P-invariant 
 GL(N), LNM 1041 (1983) for the inequality at the ends of segments.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open ComplexOrder Finset Module New Pi Polynomial Valued Complex
+open ComplexOrder Finset Module Pi Polynomial Valued Complex
 
 /-- P has the chain of roots d, dq, …, dq^{t−1}, and the other factor divides e after scaling:
 P(dX) equals (X − 1)(X − q)⋯(X − q^{t−1}) times a divisor of the polynomial e. -/
-def New.Patching.HasRootChain (P e : ℂ[X]) (q d : ℂ) (t : ℕ) : Prop :=
+def AutomorphicForm.Patching.HasRootChain (P e : ℂ[X]) (q d : ℂ) (t : ℕ) : Prop :=
   ∃ S : ℂ[X], P.comp (C d * X) = (∏ i ∈ range t, (X - C (q ^ i))) * S ∧ S ∣ e
 
 variable {E : Type _} [Field E] [NumberField E] {w : FinPlace E} {N : ℕ} [NeZero N]
@@ -57,7 +59,7 @@ variable {E : Type _} [Field E] [NumberField E] {w : FinPlace E} {N : ℕ} [NeZe
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- If `U'` is adjoint to `U` on a set `S` that `U` keeps, then on `S` the conjugate of `G`,
 evaluated at `U'`, is adjoint to `G (U)`. -/
-lemma New.Patching.adjoint_aeval_map_starRingEnd {U U' : End ℂ ρ} (S : Set ρ)
+lemma AutomorphicForm.Patching.adjoint_aeval_map_starRingEnd {U U' : End ℂ ρ} (S : Set ρ)
     (adj : ∀ y ∈ S, U y ∈ S ∧ ∀ a : ρ, B (U' a) y = B a (U y)) (G : ℂ[X]) (a : ρ) :
     ∀ y ∈ S, B (aeval U' (G.map (starRingEnd ℂ)) a) y = B a (aeval U G y) := by
   induction G using recOnHorner generalizing a with
@@ -68,7 +70,7 @@ lemma New.Patching.adjoint_aeval_map_starRingEnd {U U' : End ℂ ρ} (S : Set ρ
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- Let `x` be fixed by `GL_N(O_w)` and `ϖ` a uniformiser. Then `x` is the translate by
 `diag(ϖ⁻¹, …, ϖ⁻¹)` of the top partial Hecke sum `partialHecke ρ 0 N x`. -/
-private lemma New.Patching.eq_apply_partialHecke_zero_top
+private lemma AutomorphicForm.Patching.eq_apply_partialHecke_zero_top
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1)) :
     x = ρ.ρ (diagGL fun _ : Fin N ↦ ϖ⁻¹) (partialHecke ρ.ρ 0 N x) := by
@@ -83,7 +85,7 @@ private lemma New.Patching.eq_apply_partialHecke_zero_top
 omit [IsSmoothRep ρ.ρ] in
 /-- Let `x` be fixed by `GL_N(O_w)` and `ϖ` a uniformiser. Then `x` is the translate by
 `diag(1, ϖ⁻¹, …, ϖ⁻¹)` of the top partial Hecke sum `partialHecke ρ 1 (N - 1) x`. -/
-private lemma New.Patching.eq_apply_partialHecke_one_top
+private lemma AutomorphicForm.Patching.eq_apply_partialHecke_one_top
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1)) :
     x = ρ.ρ (diagGL fun i : Fin N ↦ if i = 0 then 1 else ϖ⁻¹)
@@ -99,10 +101,10 @@ private lemma New.Patching.eq_apply_partialHecke_one_top
 /-- Let `x` be fixed by `GL_N(O_w)`, let `ϖ` be a uniformiser (valuation `exp (-1)`), and let `a` be
 the inverse of `ρ(diag(ϖ, 1, …, 1))`. Write `M(y)` for the mean of `ρ` over `proIwahori` applied to
 `y`, and let `partialHecke ρ r m x` be the partial Hecke sum of `ρ g x` over the cosets in
-`New.partialCosets r m`. If `1 + (i + 1 + j) = N`, the count of `New.partialHecke_hyperplane_count`,
+`AutomorphicForm.partialCosets r m`. If `1 + (i + 1 + j) = N`, the count of `AutomorphicForm.partialHecke_hyperplane_count`,
 read in the dual representation, gives `q^(N-1) • M(a (partialHecke ρ 1 (i+1) x)) = q^j • (M(a
 (partialHecke ρ 0 (i+1) x)) - partialHecke ρ 1 i x)`, where `q = w.q`. -/
-lemma New.Patching.compactMean_apply_inv_partialHecke_one_succ
+lemma AutomorphicForm.Patching.compactMean_apply_inv_partialHecke_one_succ
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1)) {i j : ℕ} (h_sum : 1 + (i + 1 + j) = N) :
     (w.q ^ (N - 1) : ℂ) • compactMean ρ.ρ proIwahori
@@ -161,7 +163,7 @@ lemma New.Patching.compactMean_apply_inv_partialHecke_one_succ
 omit [IsSmoothRep ρ.ρ] in
 /-- Let `x` be fixed by `GL_N(O_w)` and `ϖ` a uniformiser. The inverse of `ρ(diag(ϖ, 1, …, 1))`
 carries the top partial Hecke sum `partialHecke ρ 0 N x` to `partialHecke ρ 1 (N - 1) x`. -/
-lemma New.Patching.apply_inv_partialHecke_zero_top
+lemma AutomorphicForm.Patching.apply_inv_partialHecke_zero_top
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1)) :
     ρ.ρ (diagGL (mulSingle 0 ϖ))⁻¹ (partialHecke ρ.ρ 0 N x) = partialHecke ρ.ρ 1 (N - 1) x := by
@@ -177,7 +179,7 @@ lemma New.Patching.apply_inv_partialHecke_zero_top
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- Let `x` be fixed by `GL_N(O_w)` and `ϖ` a uniformiser. The top partial Hecke sum
 `partialHecke ρ 0 N x` vanishes only for `x = 0`. -/
-lemma New.Patching.eq_zero_of_partialHecke_zero_top
+lemma AutomorphicForm.Patching.eq_zero_of_partialHecke_zero_top
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1))
     (h_top : partialHecke ρ.ρ 0 N x = 0) : x = 0 := by
@@ -186,11 +188,11 @@ lemma New.Patching.eq_zero_of_partialHecke_zero_top
 variable (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) in
 include hx in
 /-- Let x be fixed by GL_N(O_w) (`hx`) and ϖ a uniformiser, and let a be the inverse of ρ(diag(ϖ, 1,
-…, 1)). Then (a) the count of `New.partialHecke_hyperplane_count`, read in the dual representation,
+…, 1)). Then (a) the count of `AutomorphicForm.partialHecke_hyperplane_count`, read in the dual representation,
 gives, for i + 1 + j = N − 1, a recursion between the mean over `proIwahori` of a applied to the
 partial Hecke sums `partialHecke ρ 0` and `partialHecke ρ 1`; (b) a carries `partialHecke ρ 0 N x`
 to `partialHecke ρ 1 (N - 1) x`; (c) `partialHecke ρ 0 N x` vanishes only for x = 0. -/
-lemma New.Patching.partialHecke_hyperplane_count_dual {ϖ : (LocField w)ˣ}
+lemma AutomorphicForm.Patching.partialHecke_hyperplane_count_dual {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1)) :
     let a : ρ →ₗ[ℂ] ρ := ρ.ρ (diagGL (mulSingle 0 ϖ))⁻¹
     -- (a)
@@ -211,7 +213,7 @@ omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- Suppose that `P (U)` kills `y`, and that `(P / (X - c)) (U)` still kills `y` for every root
 `c ≠ 0` of `P` for which `q * c` is also a root. Let `P = (∏ i < k, (d X - q ^ i)) * R`. If
 `q ^ k / d` is a root of `P`, then `R (U)` kills `y`: the chain `q ^ i / d`, `i < k`, cancels. -/
-lemma New.Patching.aeval_cofactor_eq_zero {U : End ℂ ρ} {y : ρ} {P : ℂ[X]} {q d : ℂ} (hq : 1 < q)
+lemma AutomorphicForm.Patching.aeval_cofactor_eq_zero {U : End ℂ ρ} {y : ρ} {P : ℂ[X]} {q d : ℂ} (hq : 1 < q)
     (aeval_P : aeval U P y = 0)
     (two_roots :
       ∀ {c : ℂ} (F : ℂ[X]), (X - C c) * F = P → P.IsRoot (q * c) → c ≠ 0 → aeval U F y = 0)
@@ -241,7 +243,7 @@ lemma New.Patching.aeval_cofactor_eq_zero {U : End ℂ ρ} {y : ρ} {P : ℂ[X]}
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- If `R (U)` kills every `T j` and the adjoint `U'` of `U` keeps the span of `T 0, …, T n`, then
 the conjugate of `R`, evaluated at `U'`, kills `T 0`. -/
-lemma New.Patching.aeval_conj_eq_zero {U U' : End ℂ ρ} {T : ℕ → ρ} {R : ℂ[X]} {n : ℕ} {a : ℂ}
+lemma AutomorphicForm.Patching.aeval_conj_eq_zero {U U' : End ℂ ρ} {T : ℕ → ρ} {R : ℂ[X]} {n : ℕ} {a : ℂ}
     {b c : ℕ → ℂ} (hB : ∀ f ≠ (0 : ρ), 0 < B f f) (adj : ∀ y z : ρ, B (U' y) z = B y (U z))
     (kills_T : ∀ j : ℕ, aeval U R (T j) = 0) (U'_first : U' (T 0) = a • T n)
     (rec_U' : ∀ i < n, U' (T i.succ) = b i • (c i • U' (T 0) - T i)) :
@@ -261,7 +263,7 @@ lemma New.Patching.aeval_conj_eq_zero {U U' : End ℂ ρ} {T : ℕ → ρ} {R : 
 
 /-- The Hecke polynomial of degree `m + 1` is `X` times that of degree `m`, plus the constant
 `(-1) ^ (m + 1) * q ^ ((m + 1).choose 2) * t (m + 1)`. -/
-private lemma New.Patching.heckePoly_succ (q m : ℕ) :
+private lemma AutomorphicForm.Patching.heckePoly_succ (q m : ℕ) :
     heckePoly q (m + 1) t =
       X * heckePoly q m t + ((-1) ^ (m + 1) * q ^ (m + 1).choose 2 * t (m + 1)) • 1 := by
   ext k
@@ -273,7 +275,7 @@ omit [NeZero N] [IsSmoothRep ρ.ρ] in
 /-- Let `U (T j) = q ^ j • (t (j + 1) • T 0 - T (j + 1))` for all `j`, and `t 0 • T 0 = T 0`. Then
 the Hecke polynomial of degree `m`, evaluated at `U`, sends `T 0` to
 `(-1) ^ m * q ^ (m.choose 2)` times `T m`. -/
-private lemma New.Patching.aeval_heckePoly_apply (U : End ℂ ρ) (T : ℕ → ρ) {q : ℕ}
+private lemma AutomorphicForm.Patching.aeval_heckePoly_apply (U : End ℂ ρ) (T : ℕ → ρ) {q : ℕ}
     (ht_zero : t 0 • T 0 = T 0)
     (rec_U : ∀ j : ℕ, U (T j) = (q : ℂ) ^ j • (t j.succ • T 0 - T j.succ)) (m : ℕ) :
     aeval U (heckePoly q m t) (T 0) = ((-1) ^ m * q ^ m.choose 2 : ℂ) • T m := by
@@ -293,10 +295,10 @@ omit [NeZero N] [IsSmoothRep ρ.ρ] in
 polynomial of degree `m`, with `p m (U) (T 0) = (-1) ^ m * q ^ (m.choose 2) • T m`, let
 `T (n + 1) = 0`, and let `U' (T (i + 1)) = q ^ (n - i - 1) • ((t (i + 1) / q ^ n) • U' (T 0) - T i)`
 for `i < n` and `U' (T 0) = q ^ n • (t (n + 1))⁻¹ • T n`, as in
-`New.Patching.chain_lemma_of_adjoint`. For `m ≤ n + 1` and `c : ℂ` there is a polynomial `D` with
+`AutomorphicForm.Patching.chain_lemma_of_adjoint`. For `m ≤ n + 1` and `c : ℂ` there is a polynomial `D` with
 `(X - c) * D = p m - p m (c)` and `U' ((c • D + p m) (U) (T 0)) = (p m (q * c) / q ^ m) • U' (T 0) +
 (q ^ n / q) • D (U) (T 0)`. -/
-private lemma New.Patching.exists_mul_eq_sub_eval_and_apply (U U' : End ℂ ρ) (T : ℕ → ρ) {q n : ℕ}
+private lemma AutomorphicForm.Patching.exists_mul_eq_sub_eval_and_apply (U U' : End ℂ ρ) (T : ℕ → ρ) {q n : ℕ}
     (q_ne : (q : ℂ) ≠ 0) (ht_last : t n.succ ≠ 0) (T_last : T (n + 1) = 0)
     (rec_U' : ∀ i < n,
       U' (T i.succ) = (q : ℂ) ^ (n - i.succ) • ((t i.succ / q ^ n) • U' (T 0) - T i))
@@ -325,11 +327,11 @@ private lemma New.Patching.exists_mul_eq_sub_eval_and_apply (U U' : End ℂ ρ) 
         linear_combination (norm := match_scalars <;> field) c • hU'
 
 omit [NeZero N] [IsSmoothRep ρ.ρ] in
-/-- The root bound behind `New.Patching.chain_lemma_of_adjoint`. Let `B` be positive definite, `U'`
+/-- The root bound behind `AutomorphicForm.Patching.chain_lemma_of_adjoint`. Let `B` be positive definite, `U'`
 adjoint to `U`, `x ≠ 0`, `1 < q` and `a ≠ 0`. Let `z` be an eigenvector of `U` for `c` with
 `c • U' z = (a / q ^ (n + 1)) • U' x + (q ^ n / q) • z` and
 `c * B x z * (q ^ (n + 1) - 1) = a * B x x`. Then `q ^ (n + 1) / q ^ 2 ≤ ‖c‖ ^ 2`. -/
-private lemma New.Patching.le_norm_sq_of_pairing {U U' : End ℂ ρ} {x z : ρ} {c a : ℂ} {q n : ℕ}
+private lemma AutomorphicForm.Patching.le_norm_sq_of_pairing {U U' : End ℂ ρ} {x z : ρ} {c a : ℂ} {q n : ℕ}
     (hB : ∀ f ≠ (0 : ρ), 0 < B f f) (adj : ∀ a y : ρ, B (U' a) y = B a (U y)) (hq : 1 < (q : ℂ))
     (hx_ne : x ≠ 0) (ha : a ≠ 0) (U_z : U z = c • z)
     (U'_z : c • U' z = (a / q ^ (n + 1)) • U' x + (q ^ n / q : ℂ) • z)
@@ -362,7 +364,7 @@ omit [NeZero N] [IsSmoothRep ρ.ρ] in
 `P` such that `q * c` is not a root satisfies `q^(n+1) / q^2 ≤ ‖c‖^2`; and (b) if `d ≠ 0`, `q^k / d`
 is a root of `P`, and `P = (∏_{i<k} (d X - q^i)) * R`, then `R` with complex-conjugated
 coefficients, evaluated at `U'`, kills `T 0`. -/
-lemma New.Patching.chain_lemma_of_adjoint (U U' : End ℂ ρ) (T : ℕ → ρ)
+lemma AutomorphicForm.Patching.chain_lemma_of_adjoint (U U' : End ℂ ρ) (T : ℕ → ρ)
     (hB : ∀ f ≠ (0 : ρ), 0 < B f f)
     (adj : ∀ a y : ρ, B (U' a) y = B a (U y)) (adj' : ∀ a y : ρ, B (U a) y = B a (U' y)) {q n : ℕ}
     (hP_def : P = heckePoly q n.succ t) (hq : 1 < (q : ℂ)) (hT_ne : T 0 ≠ 0)
@@ -447,7 +449,7 @@ c = 1/d, then x is orthogonal to ((dX − q^k) · R(dX))(U) y for every y fixed 
 
 The root bound also follows from Tadić's classification of unitary spherical representations of
 GL_N; the proof here is direct and does not use the classification. -/
-lemma New.Patching.chain_lemma (hB : IsUnitary ρ.ρ B)
+lemma AutomorphicForm.Patching.chain_lemma (hB : IsUnitary ρ.ρ B)
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w))
     (hx_ne : x ≠ 0) (hP_eq : P = heckePoly w.q N t) (ht : ∀ j : ℕ, heckeGL ρ.ρ j x = t j • x)
     {ϖ : (LocField w)ˣ} (hϖ : v ϖ.val = WithZero.exp (-1)) :
@@ -525,7 +527,7 @@ lemma New.Patching.chain_lemma (hB : IsUnitary ρ.ρ B)
 /-- The top root of a chain is large. Let x ≠ 0 be a spherical Hecke eigenvector in a smooth unitary
 representation of GL_N(E_w), with Hecke polynomial P. If P(c) = 0 and P(qc) ≠ 0, then
 |c|² ≥ q^(N−2), written q^N / q² to avoid subtraction. -/
-lemma New.Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul (hB : IsUnitary ρ.ρ B)
+lemma AutomorphicForm.Patching.le_norm_sq_of_isRoot_of_not_isRoot_mul (hB : IsUnitary ρ.ρ B)
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) (hx_ne : x ≠ 0) (hP_eq : P = heckePoly w.q N t)
     (ht : ∀ j : ℕ, heckeGL ρ.ρ j x = t j • x) {c : ℂ} (hc : P.IsRoot c)
     (hqc : ¬P.IsRoot (w.q * c)) :
@@ -539,7 +541,7 @@ Hecke polynomial P. If P(c) = 0 and |c|² q^k = q^N, then c, cq, …, cq^(k−1)
 This also follows from Tadić's classification of the unitary spherical representations of GL_N; the
 proof here is direct, from `le_norm_sq_of_isRoot_of_not_isRoot_mul` and the symmetry y ↦ q^(N−1)/ȳ
 of the roots of P. -/
-lemma New.Patching.isRoot_chain_of_norm (hB : IsUnitary ρ.ρ B)
+lemma AutomorphicForm.Patching.isRoot_chain_of_norm (hB : IsUnitary ρ.ρ B)
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) (hx_ne : x ≠ 0) (hP_eq : P = heckePoly w.q N t)
     (ht : ∀ j : ℕ, heckeGL ρ.ρ j x = t j • x) {c : ℂ} {k : ℕ} (hc : P.IsRoot c)
     (h_norm : ‖c‖ ^ 2 * w.q ^ k = w.q ^ N) {i : ℕ} (hi : i < k) :
@@ -621,7 +623,7 @@ lemma New.Patching.isRoot_chain_of_norm (hB : IsUnitary ρ.ρ B)
 smooth unitary representation of GL_N(E_w), with Hecke polynomial P, and let U be the Hecke operator
 of diag(ϖ, 1, …, 1) for the group `proIwahori`. If d ≠ 0 and P(X/d) = ∏_{i ≤ k} (X − q^i) · S with S
 dividing R, then x is orthogonal to ((dX − q^k) · R(dX))(U) y for every y fixed by `proIwahori`. -/
-lemma New.Patching.pairing_aeval_heckeCoset_eq_zero (hB : IsUnitary ρ.ρ B)
+lemma AutomorphicForm.Patching.pairing_aeval_heckeCoset_eq_zero (hB : IsUnitary ρ.ρ B)
     (hx : x ∈ levelSpace ρ.ρ (localIntGL (Fin N) w)) (hx_ne : x ≠ 0) (hP_eq : P = heckePoly w.q N t)
     (ht : ∀ j : ℕ, heckeGL ρ.ρ j x = t j • x) {ϖ : (LocField w)ˣ}
     (hϖ : v ϖ.val = WithZero.exp (-1)) {d : ℂ} (hd : d ≠ 0) {k : ℕ} {R : ℂ[X]}

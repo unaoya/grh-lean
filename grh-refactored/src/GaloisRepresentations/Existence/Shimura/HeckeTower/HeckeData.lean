@@ -20,36 +20,36 @@ inside a large place are neat.
 
 ## Main definitions and results
 
-* `New.Variety.fixedToEigen`: the elements that send `K`-fixed vectors to eigenvectors of a
+* `Existence.Variety.fixedToEigen`: the elements that send `K`-fixed vectors to eigenvectors of a
   subgroup, in every representation.
-* `New.Variety.MarkedTriple`, `New.Variety.countTerm`: triples (coset, rational matrix, mark) and
-  the term that an orbit of triples contributes; `New.Variety.IsRegularHecke`: only separable
+* `NumberFields.Variety.MarkedTriple`, `Existence.Variety.countTerm`: triples (coset, rational matrix, mark) and
+  the term that an orbit of triples contributes; `Existence.Variety.IsRegularHecke`: only separable
   matrices contribute.
-* `New.Variety.IsSafe`, `New.Variety.invHeckeIsogeny`, `New.Variety.heckeSum`: the safe split places
+* `Existence.Variety.IsSafe`, `Existence.Variety.invHeckeIsogeny`, `Existence.Variety.heckeSum`: the safe split places
   and the Hecke elements that appear in the congruence relation.
-* `New.Variety.localTerm`: the local term of a fixed point, a polynomial whose coefficients are
+* `Existence.Variety.localTerm`: the local term of a fixed point, a polynomial whose coefficients are
   built from the roots of the characteristic polynomial.
-* `New.Variety.IsSignedFrameFor.similitude_and_root_norm`: an automorphism scales the form, and its
+* `UnitaryGroups.Variety.IsSignedFrameFor.similitude_and_root_norm`: an automorphism scales the form, and its
   eigenvalues have equal moduli.
-* `New.Variety.IsSignedFrameFor.eq_one_of_congr_large_norm`: if such an automorphism is congruent to
+* `UnitaryGroups.Variety.IsSignedFrameFor.eq_one_of_congr_large_norm`: if such an automorphism is congruent to
   `1` modulo an ideal of large norm, it is `1`.
-* `New.Variety.eventually_isNeat`: hence levels inside a large place are neat.
+* `UnitaryGroups.Variety.eventually_isNeat`: hence levels inside a large place are neat.
 
 Notions from other files:
-* `New.levelSpace`: For a representation π of G, a subgroup K and a character χ of K, the submodule
+* `NumberFields.levelSpace`: For a representation π of G, a subgroup K and a character χ of K, the submodule
   of vectors v with π(k)v = χ(k)v for all k in K; for χ = 1, the K-fixed vectors.
-* `New.ofSplitPlace`: For a split place w, the homomorphism sending g in GL_n(E_w) to the unitary
+* `UnitaryGroups.ofSplitPlace`: For a split place w, the homomorphism sending g in GL_n(E_w) to the unitary
   finite adelic matrix with component g at w and 1 off w, w̄.
-* `New.Variety.GU`: The unitary similitudes: the frames of the scalar forms `c • 1`, `c > 0`
-  rational. `New.Variety.GUPlus`: those whose inverse has integral entries.
-* `New.Gf`: The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1;
-  `New.stdLevel` is its subgroup of integral points, `New.stdSpace E n` the definite space with form
+* `UnitaryGroups.Variety.GU`: The unitary similitudes: the frames of the scalar forms `c • 1`, `c > 0`
+  rational. `UnitaryGroups.Variety.GUPlus`: those whose inverse has integral entries.
+* `UnitaryGroups.Gf`: The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1;
+  `UnitaryGroups.stdLevel` is its subgroup of integral points, `UnitaryGroups.stdSpace E n` the definite space with form
   `1`.
-* `New.basicCosetRep U`: for a subspace U of k_wⁿ of dimension r (k_w the residue field at w), a
+* `AutomorphicForm.basicCosetRep U`: for a subspace U of k_wⁿ of dimension r (k_w the residue field at w), a
   chosen g in GL_n(E_w) with g and ϖg⁻¹ integral, det g of valuation r, and U the kernel of the
   reduction of g.
-* `New.levelOf w H`: the elements of `New.stdLevel` whose reductions modulo the places `w i` lie in
-  `H`; `New.classAut Γ K g`: the stabiliser Γ ∩ gKg⁻¹ of the coset gK.
+* `UnitaryGroups.levelOf w H`: the elements of `UnitaryGroups.stdLevel` whose reductions modulo the places `w i` lie in
+  `H`; `NumberFields.classAut Γ K g`: the stabiliser Γ ∩ gKg⁻¹ of the coset gK.
 
 ## Relation to the literature
 
@@ -57,28 +57,41 @@ Known; see `GaloisRepresentations.Existence.Shimura.HeckeTower.Model`, `GaloisRe
 `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace NumberFields.Variety.spanOn
+end NumberFields.Variety.spanOn
+namespace ClassField.GaloisRep.IsSplitPrimeToDisc
+end ClassField.GaloisRep.IsSplitPrimeToDisc
+namespace Existence.GaloisRep
+end Existence.GaloisRep
+namespace Existence.Variety
+end Existence.Variety
+
 @[expose] public section
 
-namespace New.GaloisRep
+namespace Existence.GaloisRep
+open ClassField.GaloisRep
 
 /-- Occurrence, as a relation between multiplicities: if m is nonzero, so is n. -/
 abbrev OccursIn (m n : ℕ) : Prop := m ≠ 0 → n ≠ 0
 
-end New.GaloisRep
+end Existence.GaloisRep
 
 noncomputable section
 
 /-!
 ## The Hecke algebra inside the group ring, acting on fixed vectors
 
-* `New.Variety.cosetFn`: the map `k[G] → k[G / K]`, `[g] ↦ [gK]`.
+* `Existence.Variety.cosetFn`: the map `k[G] → k[G / K]`, `[g] ↦ [gK]`.
 -/
 
 section GroupRingOperators
 
 open MonoidAlgebra Submodule QuotientGroup Representation
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable {G : Type*} (k : Type*) [Group G] [CommRing k] (K : Subgroup G)
 
@@ -122,9 +135,10 @@ lemma single_one_mem_levelSpace :
   -- `κ • (1 K) = κ K = 1 K` as `κ ∈ K`
   simp [← mk_mul_of_mem 1 κ.property]
 
+open NumberFields.Variety.spanOn in
 /-- If `a` is supported on `D`, its image in `k[G / K]` is supported on the cosets of elements of
 `D`. -/
-lemma spanOn.exists_mem_of_cosetFn_ne_zero (ha : a ∈ spanOn k D) {q : G ⧸ K} :
+lemma _root_.NumberFields.Variety.spanOn.exists_mem_of_cosetFn_ne_zero (ha : a ∈ spanOn k D) {q : G ⧸ K} :
     cosetFn K a q ≠ 0 → ∃ d ∈ D, (d : G ⧸ K) = q := by
   -- The elements whose function vanishes at `q` form a submodule, which contains `of k G d`
   -- whenever the coset of `d` is not `q`.
@@ -138,7 +152,7 @@ lemma spanOn.exists_mem_of_cosetFn_ne_zero (ha : a ∈ spanOn k D) {q : G ⧸ K}
   | add x y hx_mem hy_mem hx hy => simp_all
   | smul r x hx_mem hx => simp_all
 
-end New.Variety
+end Existence.Variety
 
 end GroupRingOperators
 
@@ -146,9 +160,9 @@ end GroupRingOperators
 ## Marked triples, safe places and Hecke elements in the fixed point count
 
 `Φ v` is the embedding chosen by the CM type at the infinite place `v`, and `v₀` is the one place at
-which the hermitian forms may be indefinite. `New.Variety.IsSignedFrame x J` says that the adelic
+which the hermitian forms may be indefinite. `UnitaryGroups.Variety.IsSignedFrame x J` says that the adelic
 matrix `x` is a frame for a rational form β that is positive definite off `v₀`, with β J positive
-definite at `v₀`. `New.Variety.toFinGL` embeds rational matrices in adelic ones.
+definite at `v₀`. `NumberFields.Variety.toFinGL` embeds rational matrices in adelic ones.
 -/
 
 section HeckeData
@@ -158,10 +172,11 @@ open NumberField Cardinal Polynomial Module Matrix.GeneralLinearGroup Prod MulAc
 variable (E : Type) [Field.{0} E] [NumberField E] [IsCMField E]
   {n : Type} [Fintype.{0} n] [DecidableEq n] {d d₀ : ℕ} [Fact (d % 4 = 3)]
 
-/-- Let the place w of ℚ(√−d) satisfy `New.GaloisRep.IsSplitPrimeToDisc`. Then w̄ ≠ w, the order
+open Existence.GaloisRep in
+/-- Let the place w of ℚ(√−d) satisfy `ClassField.GaloisRep.IsSplitPrimeToDisc`. Then w̄ ≠ w, the order
 `w.q` of the residue field of w is prime, and the places of ℚ(√−d) that contain `w.q` are exactly
 w and w̄. -/
-lemma New.GaloisRep.IsSplitPrimeToDisc.isSplit_and_prime_q {w : FinPlace (QuadField d)}
+lemma ClassField.GaloisRep.IsSplitPrimeToDisc.isSplit_and_prime_q {w : FinPlace (QuadField d)}
     (h_split : IsSplitPrimeToDisc w) :
     w.IsSplit ∧
     w.q.Prime ∧
@@ -192,7 +207,8 @@ lemma New.GaloisRep.IsSplitPrimeToDisc.isSplit_and_prime_q {w : FinPlace (QuadFi
     · exact h_norm
   exact ⟨h_ne, hp, fun u ↦ (h_over u).symm⟩
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 /-- The finite places w of E with w̄ ≠ w, that is, those split over the maximal real subfield. -/
 abbrev SplitFinPlace : Type := {w : FinPlace E // w.IsSplit}
@@ -248,7 +264,7 @@ def conjAtSplit : GL n (LocField (v : FinPlace E)) →* GL n (𝔸f E) :=
     (MonoidHom.comp (N := Gf E n) (U 1).subtype (ofSplitPlace v.property))
 
 /-- For a split place v, the homomorphism sending an adelic matrix to the inverse transpose of
-its component at v, in GL_n(E_v); a left inverse of `New.Variety.conjAtSplit` at v. -/
+its component at v, in GL_n(E_v); a left inverse of `Existence.Variety.conjAtSplit` at v. -/
 def dualComponent : GL n (𝔸f E) →* GL n (LocField (v : FinPlace E)) :=
   (invTransposeGL (n := n)).symm.toMonoidHom.comp (Matrix.GeneralLinearGroup.map (evalAt v.val))
 
@@ -278,7 +294,7 @@ abbrev centralScalar : (𝔸f (QuadField d₀))ˣ →* GL n (𝔸f E) :=
 
 end
 
-/-- Safe places w of E: the place u of ℚ(√−d₀) below w satisfies `New.GaloisRep.IsSplitPrimeToDisc`,
+/-- Safe places w of E: the place u of ℚ(√−d₀) below w satisfies `ClassField.GaloisRep.IsSplitPrimeToDisc`,
 and 𝔑 lies neither in w nor in any place above ū. -/
 def IsSafe (w : FinPlace E) : Prop :=
   GaloisRep.IsSplitPrimeToDisc (w.below (QuadField d₀)) ∧
@@ -286,13 +302,13 @@ def IsSafe (w : FinPlace E) : Prop :=
   ∀ v : FinPlace E, v.below (QuadField d₀) = star (w.below (QuadField d₀)) → 𝔑 ∉ v.asIdeal
 
 /-- The split places of E that are safe for K₀ and the level 𝔑, in the sense of
-`New.Variety.IsSafe`. -/
+`Existence.Variety.IsSafe`. -/
 abbrev SafePlace {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] [HasQuadSubfield d₀ E]
     (𝔑 : 𝓞 E) : Type := {w : SplitFinPlace E // IsSafe 𝔑 w}
 
 /-- For a subspace U of k_vⁿ (k_v the residue field) of dimension r, the scalar matrix of the
-conjugate of the (-r)-th power of `New.Variety.uniformizerNorm` at v, times
-`New.Variety.conjAtSplit` of the transpose of `New.basicCosetRep` U. -/
+conjugate of the (-r)-th power of `Existence.Variety.uniformizerNorm` at v, times
+`Existence.Variety.conjAtSplit` of the transpose of `AutomorphicForm.basicCosetRep` U. -/
 def invHeckeIsogeny {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] [HasQuadSubfield d₀ E]
     (v : SplitFinPlace E)
     (U : Submodule (ResField (v : FinPlace E)) (n → ResField (v : FinPlace E))) :
@@ -308,12 +324,12 @@ variable {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] (n : Type) [Fint
   [DecidableEq n] [HasQuadSubfield d₀ E] (k : Type*) [CommRing k] (v : SplitFinPlace E) (𝔑 : 𝓞 E)
 
 /-- The element τ_{v,j} of the group ring over k: the sum of the elements
-`New.Variety.invHeckeIsogeny` over all j-dimensional subspaces U of k_vⁿ. -/
+`Existence.Variety.invHeckeIsogeny` over all j-dimensional subspaces U of k_vⁿ. -/
 def heckeSum (j : ℕ) : MonoidAlgebra k (GL n (𝔸f E)) :=
   ∑ U ∈ {U : Submodule (ResField v.val) (n → ResField v.val) | finrank (ResField v.val) U = j},
     MonoidAlgebra.of k (GL n (𝔸f E)) (invHeckeIsogeny v U)
 
-/-- The Hecke algebra of level K = `New.Variety.levelGU` for 𝔑. It is the subalgebra of elements
+/-- The Hecke algebra of level K = `UnitaryGroups.Variety.levelGU` for 𝔑. It is the subalgebra of elements
 ∑ a_g [g] of k[GL_n(𝔸_f)] that are supported on `GUPlus E n` and whose function ∑ a_g 1_{gK} is
 left K-invariant. -/
 def heckeAlgebra : Subalgebra k (MonoidAlgebra k (GL n (𝔸f E))) :=
@@ -337,7 +353,7 @@ open scoped Classical in
 orbit and a chosen representative `x` of the coset `q`. It is `f(x⁻¹ y⁻¹ x K) * ω(charpoly y, μ)`
 if `x` is a signed frame for `eigenReflection ε y μ`, and `0` otherwise. So `ε = True` gives
 the marked count and `ε = False` the definite count. The value does not depend on the two choices;
-see `New.Variety.countTerm_mk` in `Lib.Shimura.Transfer.MarkedPairs`. -/
+see `Existence.Variety.countTerm_mk` in `Lib.Shimura.Transfer.MarkedPairs`. -/
 def countTerm (ε : Prop) {𝔑 : 𝓞 E} (f : heckeAlgebra n ℂ 𝔑) (ω : E[X] → n → ℂ)
     (c : orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n)) : ℂ :=
   let (q, y, μ) := c.out
@@ -375,30 +391,32 @@ def lieRoots (σ : E →+* ℂ) : Multiset ℂ[X] :=
 
 /-- For P : E[X] and α : Fin ν → 𝓞 E, with μ the `j`-th listed root of the image of P under Φ v₀:
 the polynomial L(μX), with L the Lagrange basis polynomial that is 1 at μ and 0 at the other listed
-roots, times ∏ (1 − σ(α i) η), over all i, all embeddings σ and all η in `New.Variety.lieRoots` at
+roots, times ∏ (1 − σ(α i) η), over all i, all embeddings σ and all η in `Existence.Variety.lieRoots` at
 σ. -/
 def localTerm (j : n) : ℂ[X] :=
   let r : n ↪ ℂ := numberedRoots (Φ v₀) P
   (Lagrange.basis Finset.univ r j).comp (X * C (r j)) *
     ∏ i : Fin ν, ∏ σ : E →+* ℂ, ((lieRoots P (r j) σ).map fun x : ℂ[X] ↦ 1 - C (σ (α i)) * x).prod
 
-end New.Variety
+end Existence.Variety
 
 end HeckeData
 
 
 end
 
-namespace New.GaloisRep
+namespace Existence.GaloisRep
+open ClassField.GaloisRep
 
 open NumberField Filter Ideal IsCyclotomicExtension.Rat Set Finset
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {d : ℕ} [HasQuadSubfield d E]
 
+open ClassField.GaloisRep.IsSplitPrimeToDisc in
 /-- Let E contain a primitive 5040th root of unity and contain K = ℚ(√−d), let u be a split place of
-K prime to d (`New.GaloisRep.IsSplitPrimeToDisc`), and let a, b be places of E. Then some place v of
+K prime to d (`ClassField.GaloisRep.IsSplitPrimeToDisc`), and let a, b be places of E. Then some place v of
 E lies above u such that neither v nor its conjugate equals a or b. -/
-lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
+lemma _root_.ClassField.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
     {u : FinPlace (QuadField d)} (hu : IsSplitPrimeToDisc u) (a b : FinPlace E) :
     ∃ v : FinPlace E, v.below (QuadField d) = u ∧ v ≠ a ∧ star v ≠ a ∧ v ≠ b ∧ star v ≠ b := by
   classical
@@ -442,4 +460,4 @@ lemma IsSplitPrimeToDisc.exists_place_above_ne [U : HasPrimitiveRoot5040 E]
   have h63 : u.q ∣ 63 := h_dvd 63 80 6 rfl (by decide +kernel) (by decide +kernel)
   exact hp.not_dvd_one (Nat.dvd_gcd h80 h63)
 
-end New.GaloisRep
+end Existence.GaloisRep

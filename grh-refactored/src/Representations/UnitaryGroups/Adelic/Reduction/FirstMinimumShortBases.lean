@@ -13,30 +13,30 @@ a height on the adelic unitary group, against which growth and decay are measure
 
 ## Main definitions and results
 
-* `New.weak_transference`: if `m ≥ 1`, `Λ` has a nonzero vector shorter than `2 m / ρ`.
-* `New.weak_transference_covering_radius`: every vector is within `m ^ 2 / ρ` of `Λ`.
-* `New.Space.archCoords`, `New.Space.firstMinimum`, `New.Space.height`: the archimedean coordinates
+* `UnitaryGroups.weak_transference`: if `m ≥ 1`, `Λ` has a nonzero vector shorter than `2 m / ρ`.
+* `UnitaryGroups.weak_transference_covering_radius`: every vector is within `m ^ 2 / ρ` of `Λ`.
+* `UnitaryGroups.Space.archCoords`, `UnitaryGroups.Space.firstMinimum`, `UnitaryGroups.Space.height`: the archimedean coordinates
   of a rational vector, the first minimum of the lattice cut off at `1`, and the inverse of the
   first minimum of the moved space `V.move g`, the height at `g`.
-* `New.Space.IsModerate`, `New.Space.IsRapid`: moderate growth and rapid decay against the height.
-* `New.Space.form_eq_zero_of_norm_mul_lt_one`, `New.Space.firstMinimum_move_eq_one`,
-  `New.Space.firstMinimum_pos`: lattice vectors whose lengths have product below `1` are orthogonal;
+* `UnitaryGroups.Space.IsModerate`, `UnitaryGroups.Space.IsRapid`: moderate growth and rapid decay against the height.
+* `UnitaryGroups.Space.form_eq_zero_of_norm_mul_lt_one`, `UnitaryGroups.Space.firstMinimum_move_eq_one`,
+  `UnitaryGroups.Space.firstMinimum_pos`: lattice vectors whose lengths have product below `1` are orthogonal;
   the minimum is `1` in a definite space, and positive in any space as the lattice is discrete. The
-  comparison of heights on `Γ g Ξ` for compact `Ξ` is `New.Space.exists_height_le_mul` in
+  comparison of heights on `Γ g Ξ` for compact `Ξ` is `UnitaryGroups.Space.exists_height_le_mul` in
   `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Basic`.
-* `New.Space.exists_short_basis`: the lattice contains a basis of vectors of length at most a
+* `UnitaryGroups.Space.exists_short_basis`: the lattice contains a basis of vectors of length at most a
   constant over the first minimum.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over a CM field E (class
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over a CM field E (class
   `CMType E`) and x in GL_n(𝔸) with xᴴJx equal to diag(s) at the infinite places and 1 at the finite
   places; `V.move g` is (J, xg).
-* `New.G`: the adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
+* `UnitaryGroups.G`: the adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
   identity matrix at the finite places.
-* `New.Space.vecAtPoint`: for a space (J, x), the adelic coordinates x⁻¹y of a vector y in E^n.
-* `New.Space.baseLattice`: for a space (J, x), the lattice E^n ∩ x_f Ô^n, as an additive subgroup of
+* `UnitaryGroups.Space.vecAtPoint`: for a space (J, x), the adelic coordinates x⁻¹y of a vector y in E^n.
+* `UnitaryGroups.Space.baseLattice`: for a space (J, x), the lattice E^n ∩ x_f Ô^n, as an additive subgroup of
   E^n.
-* `New.Space.sum`: for spaces V, W with signs s, t, the space with concatenated signs whose matrix
+* `UnitaryGroups.Space.sum`: for spaces V, W with signs s, t, the space with concatenated signs whose matrix
   and point are the block diagonal sums of those of V and W.
 
 ## Relation to the literature
@@ -51,6 +51,11 @@ transference theorems from generalized tail bounds, SIAM J. Discrete Math. 33 (2
 
 See also `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidality` and `Representations.UnitaryGroups.Adelic.Reduction.FiniteVolume`.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace UnitaryGroups.Rows
+end UnitaryGroups.Rows
 
 @[expose] public section
 
@@ -68,7 +73,7 @@ section Transference
 
 open Module Submodule MeasureTheory LinearMap.BilinForm Matrix
 
-namespace New
+namespace UnitaryGroups
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -229,14 +234,14 @@ lemma span_norm_le_eq_top_of_covering [Module.Finite ℝ E] {S : Set E} {r : ℝ
   rw [norm_sub_sq_real, h_orth, hu_norm] at h_sq
   nlinarith [sq_nonneg ‖x‖]
 
-end New
+end UnitaryGroups
 
 end Transference
 
 /-!
 ## Dilations, first minimum, height, moderate and rapid functions
 
-* `New.dilationGroup`: pairs `(g, c)` of a unitary matrix `g` and a unit `c` such that `g` scales
+* `UnitaryGroups.dilationGroup`: pairs `(g, c)` of a unitary matrix `g` and a unit `c` such that `g` scales
   the columns of a matrix `A` by `c` and satisfies `wᴴ J (g v) = wᴴ J v` for `v`, `w` orthogonal to
   `A`, that is, acts trivially on the orthogonal complement modulo its radical.
 -/
@@ -245,7 +250,7 @@ section Height
 
 open NumberField Matrix
 
-namespace New
+namespace UnitaryGroups
 
 variable {n : Type _} [Fintype n] [DecidableEq n]
   {R : Type _} [CommRing R] [StarRing R] {m : Type _} (A : Matrix n m R)
@@ -303,7 +308,7 @@ of the lattice `V.baseLattice` and `‖y‖` is the norm of `V.archCoords y`. -/
 def firstMinimum : ℝ :=
   sInf (insert 1 ((fun y : n → E ↦ ‖V.archCoords y‖) '' {y ∈ V.baseLattice | y ≠ 0}))
 
-/-- The height `ht(g) = 1 / λ`, with `λ` the first minimum cut off at 1 (`New.Space.firstMinimum`)
+/-- The height `ht(g) = 1 / λ`, with `λ` the first minimum cut off at 1 (`UnitaryGroups.Space.firstMinimum`)
 of the moved space `V.move g`. -/
 def height (g : G E s) : ℝ := (V.move g).firstMinimum⁻¹
 
@@ -318,27 +323,27 @@ def IsRapid (F : G E s → ℂ) : Prop := ∀ B : ℕ, ∃ C : ℝ, ∀ g : G E 
 
 end Space
 
-end New
+end UnitaryGroups
 
 end Height
 
 /-!
 ## The first minimum: bounds, positivity, orthogonality of short vectors
 
-A space `V` (`New.Space`) with point `x` gives a lattice `New.Space.baseLattice` in `E ^ n` and a
-length `‖V.archCoords y‖` (`New.Space.archCoords`), from the finite and the infinite part of the
-coordinates `x⁻¹ y` (`New.Space.vecAtPoint`) respectively.
+A space `V` (`UnitaryGroups.Space`) with point `x` gives a lattice `UnitaryGroups.Space.baseLattice` in `E ^ n` and a
+length `‖V.archCoords y‖` (`UnitaryGroups.Space.archCoords`), from the finite and the infinite part of the
+coordinates `x⁻¹ y` (`UnitaryGroups.Space.vecAtPoint`) respectively.
 
-* `New.Space.form_eq_zero_of_norm_mul_lt_one`: lattice vectors with product of lengths below `1` are
-  orthogonal, as the value of the form is an algebraic integer (`New.Space.isIntegral_form`) that
-  is small at every infinite place (`New.Space.norm_form_le_norm_archCoords_mul`).
+* `UnitaryGroups.Space.form_eq_zero_of_norm_mul_lt_one`: lattice vectors with product of lengths below `1` are
+  orthogonal, as the value of the form is an algebraic integer (`UnitaryGroups.Space.isIntegral_form`) that
+  is small at every infinite place (`UnitaryGroups.Space.norm_form_le_norm_archCoords_mul`).
 -/
 
 section FirstMinimum
 
 open EuclideanSpace Matrix Finset ComplexOrder Norms.L2Operator Prod
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 variable {E : Type*} [Field E] [CMType E] {n : Type _} [Fintype n] [DecidableEq n]
 variable {s : n → ℤˣ} {V : Space E n s}
@@ -373,7 +378,7 @@ lemma vecAtPoint_move (g : G E s) (ξ : n → E) :
 
 /-- For a rational isometry `γ` of `V` and `g` in `G`, the coordinates of `γ y` at `γ g` are the
 coordinates of `y` at `g`. Here `γ` enters `G` as x⁻¹γx, with x the point of `V`
-(`New.Space.ratEmbed`), and the coordinates at `g` are those in the moved space `V.move g`. -/
+(`UnitaryGroups.Space.ratEmbed`), and the coordinates at `g` are those in the moved space `V.move g`. -/
 lemma move_ratEmbed_mul_vecAtPoint_mulVec (γ : U V.J) (g : G E s) (y : n → E) :
     (V.move (V.ratEmbed γ * g)).vecAtPoint ((γ : Matrix n n E) *ᵥ y) =
       (V.move g).vecAtPoint y :=
@@ -387,7 +392,7 @@ lemma move_ratEmbed_mul_vecAtPoint_mulVec (γ : U V.J) (g : G E s) (y : n → E)
 /-- For a space `V` = (J, x), a rational isometry `γ` of J (an element of `U V.J`), and `g` in the
 adelic unitary group `G E s` of the standard form (diag(s) at the infinite places, 1 at the finite
 places), we have L_{γg} = γ L_g. Here L_g = E^n ∩ x_f g_f Ô^n is the base lattice of the moved space
-`V.move g`, and `γ` enters `G E s` as x⁻¹γx (`New.Space.ratEmbed`). -/
+`V.move g`, and `γ` enters `G E s` as x⁻¹γx (`UnitaryGroups.Space.ratEmbed`). -/
 lemma baseLattice_move_ratEmbed_mul (γ : U V.J) (g : G E s) :
     ((V.move (V.ratEmbed γ * g)).baseLattice : Set (n → E)) =
       (fun y : n → E ↦ (γ : Matrix n n E) *ᵥ y) '' (V.move g).baseLattice := by
@@ -406,7 +411,7 @@ lemma baseLattice_move_ratEmbed_mul (γ : U V.J) (g : G E s) :
 adelic unitary group `G E s` of the standard form (diag(s) at the infinite places, 1 at the finite
 places), and `y` in E^n, we have ‖γy‖_{γg} = ‖y‖_g. Here ‖y‖_g is the norm of the archimedean
 coordinates of `y` in the moved space `V.move g`, and `γ` enters `G E s` as x⁻¹γx
-(`New.Space.ratEmbed`), since x carries the form J to the standard one. -/
+(`UnitaryGroups.Space.ratEmbed`), since x carries the form J to the standard one. -/
 lemma norm_archCoords_move_ratEmbed_mul_mulVec (γ : U V.J) (g : G E s) (y : n → E) :
     ‖(V.move (V.ratEmbed γ * g)).archCoords ((γ : Matrix n n E) *ᵥ y)‖ =
       ‖(V.move g).archCoords y‖ := by
@@ -669,7 +674,7 @@ lemma firstMinimum_pos : 0 < V.firstMinimum := by
   · exact hl_least _ (Set.mem_insert_of_mem _ ⟨y, ⟨⟨hy, h_short⟩, hy_ne⟩, rfl⟩)
   · exact hl_one.trans h_long
 
-end New.Space
+end UnitaryGroups.Space
 
 end FirstMinimum
 
@@ -686,7 +691,7 @@ section ShortBasis
 
 open NumberField Matrix Submodule Fintype Finset RealInnerProductSpace Prod
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 variable {E n : Type*} [Field E] [CMType E]
 variable [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
@@ -938,9 +943,9 @@ lemma exists_short_basis (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
       Y.val.col j ∈ V.latticeBall (shortBasisConst E n N / V.firstMinimum) := by
   exact exists_GL_col_mem_of_span _ (V.span_latticeBall_shortBasis h_diff).ge
 
-/-- Short bases in the standard space `New.stdSpace`, which has all signs `1` and so is definite.
+/-- Short bases in the standard space `UnitaryGroups.stdSpace`, which has all signs `1` and so is definite.
 Let `N ≠ 0` be a natural number in the different of `E` and `g` a finite adelic unitary matrix. Some
-`Y` in `GL n E` has `g⁻¹ Y` integral (all entries in `Ô E`, `New.IsIntMatrix`) and entries of
+`Y` in `GL n E` has `g⁻¹ Y` integral (all entries in `Ô E`, `MatrixAlgebra.IsIntMatrix`) and entries of
 absolute value at most `6 N (f n)²` at every complex embedding, where `f` is the number of infinite
 places. -/
 lemma exists_short_basis_stdSpace (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) (g : Gf E n) :
@@ -971,7 +976,7 @@ lemma exists_short_basis_stdSpace (h_diff : (N : 𝓞 E) ∈ differentIdeal ℤ 
     _ ≤ shortBasisConst E n N / P.firstMinimum := h_norm j
     _ ≤ shortBasisConst E n N := div_le_self (Nat.cast_nonneg _) h_min
 
-end New.Space
+end UnitaryGroups.Space
 
 end ShortBasis
 
@@ -979,12 +984,13 @@ end ShortBasis
 
 section FirstMinimumSum
 
-open Function New Space EuclideanSpace
+open Function Space EuclideanSpace
 
-/-- The shortest vector length, cut off at 1 (`New.Space.firstMinimum`), of the lattice of V ⊕ W
-(`New.Space.sum`) moved by the block sum `G.sum (g, h)` is at least the minimum of those of V moved
+open MatrixAlgebra.Rows in
+/-- The shortest vector length, cut off at 1 (`UnitaryGroups.Space.firstMinimum`), of the lattice of V ⊕ W
+(`UnitaryGroups.Space.sum`) moved by the block sum `G.sum (g, h)` is at least the minimum of those of V moved
 by g and W moved by h. -/
-lemma New.Rows.inf_le_firstMinimum_sum {E n n' : Type*} [Field E] [CMType E] [Fintype n]
+lemma UnitaryGroups.Rows.inf_le_firstMinimum_sum {E n n' : Type*} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Fintype n'] [DecidableEq n'] {s : n → ℤˣ} {s' : n' → ℤˣ} {g : G E s}
     {h : G E s'} {V : Space E n s} {W : Space E n' s'} :
     (V.move g).firstMinimum ⊓ (W.move h).firstMinimum ≤
@@ -1011,20 +1017,20 @@ end FirstMinimumSum
 /-!
 ## Effective approximation of adeles by elements of E
 
-`New.exists_principal_near_of_mem_differentIdeal`: every adele of the CM field `E` differs from an
+`UnitaryGroups.exists_principal_near_of_mem_differentIdeal`: every adele of the CM field `E` differs from an
 element of `E` by an adele that is integral at the finite places and of explicitly bounded size at
 the infinite ones. The bound comes from the covering radius of the dual of the lattice `𝓞 E`.
 -/
 
 section RationalNear
 
-open NumberField New.Space
+open NumberField UnitaryGroups.Space
 
 /-- Let `d ≠ 0` lie in the different of the CM field `E`, and let `f = Core.numInfPlaces E` be the
 number of infinite places. For every adele `(z, y)` there is `a` in `E` such that `y - a` lies
 in the ring `Ô E` of integral finite adeles and `‖z w - Φ w a‖ ≤ (2 * f) ^ 2 * ‖Φ w d‖` at all
 infinite places `w`, where `Φ w` is the chosen complex embedding at `w`. -/
-lemma New.exists_principal_near_of_mem_differentIdeal {E : Type} [Field E] [CMType E] {d : 𝓞 E}
+lemma UnitaryGroups.exists_principal_near_of_mem_differentIdeal {E : Type} [Field E] [CMType E] {d : 𝓞 E}
     (hd : d ≠ 0) (hd_diff : d ∈ differentIdeal ℤ (𝓞 E)) (z : InfinitePlace E → ℂ) (y : 𝔸f E) :
     ∃ a : E,
       y - algebraMap E (𝔸f E) a ∈ Ô E ∧

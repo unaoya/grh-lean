@@ -13,22 +13,22 @@ Mayer–Vietoris sequence of locally constant `ZMod ℓ`-valued functions on the
 
 ## Main definitions and results
 
-* `New.Variety.absIntegrallyClosedSubrings`: the absolutely integrally closed subrings of `K`
+* `Existence.Variety.absIntegrallyClosedSubrings`: the absolutely integrally closed subrings of `K`
   containing the image of `γ`.
-* `New.Variety.absIntegrallyClosedSubrings.quotientFunctor`: the functor `B ↦ B / J B` on these
+* `Existence.Variety.absIntegrallyClosedSubrings.quotientFunctor`: the functor `B ↦ B / J B` on these
   subrings.
-* `New.Variety.absIntegrallyClosedSubrings.exists_isSplitting_isMayerVietorisExact`: the two larger
+* `Existence.Variety.absIntegrallyClosedSubrings.exists_isSplitting_isMayerVietorisExact`: the two larger
   rings and a short exact Mayer–Vietoris sequence of locally constant `ZMod ℓ`-valued functions on
   the spectra modulo `J`.
 
 Notions from other files:
-* `New.Variety.IsAbsIntegrallyClosed`: A is absolutely integrally closed: every monic polynomial
+* `FormalSeries.Variety.IsAbsIntegrallyClosed`: A is absolutely integrally closed: every monic polynomial
   over A of positive degree has a root in A.
-* `New.ThePrime`: `ThePrime ℓ` fixes the prime `ℓ` (it extends `Fact ℓ.Prime`).
-* `New.Variety.locConstSpec`: For an abelian group Λ, the functor on commutative rings sending A to
+* `NumberFields.ThePrime`: `ThePrime ℓ` fixes the prime `ℓ` (it extends `Fact ℓ.Prime`).
+* `Existence.Variety.locConstSpec`: For an abelian group Λ, the functor on commutative rings sending A to
   the group of locally constant functions Spec A → Λ; it sends a ring map to pull-back along the map
   of spectra.
-* `New.Variety.IsLineChartCase` (in `GaloisRepresentations.Existence.Cohomology.ProperBaseChange.LineCharts`): the condition on
+* `Existence.Variety.IsLineChartCase` (in `GaloisRepresentations.Existence.Cohomology.ProperBaseChange.LineCharts`): the condition on
   the chart `R[1 / a]` of a line modulo an ideal `I` of `R`.
 
 ## Relation to the literature
@@ -36,11 +36,17 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.ProperBaseChange.Theorem` for sources.
 -/
 
+open Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace FormalSeries.Variety.IsAbsIntegrallyClosed
+end FormalSeries.Variety.IsAbsIntegrallyClosed
+
 @[expose] public section
 
 section SubringSplitting
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory CommRingCat Subring Ideal.Quotient IsLocalization Away PrimeSpectrum Fact
   LocallyConstant IsLocalRing Ideal LocalSubring
@@ -110,11 +116,12 @@ variable [IsAlgClosed K] in
 local instance [a : IsAbsIntegrallyClosed S] : IsIntegrallyClosedIn S K :=
   isIntegrallyClosedIn_iff.mpr ⟨S.subtype_injective, a.mem_range_of_isIntegralElem⟩
 
+open FormalSeries.Variety.IsAbsIntegrallyClosed in
 /-- Let `S ≤ T` be subrings of `K` with `S` absolutely integrally closed, and let `y ∈ T` be the
 inverse of `x ∈ S`. If `T` lies in every absolutely integrally closed subring that contains `S` and
 `y`, then `T` is the localisation of `S` away from `x`. Here `T` is an `S`-algebra through the
 inclusion. -/
-lemma IsAbsIntegrallyClosed.isLocalization_away {S T : Subring K} [h : Fact (S ≤ T)]
+lemma _root_.FormalSeries.Variety.IsAbsIntegrallyClosed.isLocalization_away {S T : Subring K} [h : Fact (S ≤ T)]
     (hS : IsAbsIntegrallyClosed S) (x : S) {y : K} (hy : y ∈ T) (h_inv : (x : K) * y = 1)
     (h_min : ∀ {U : Subring K}, IsAbsIntegrallyClosed U → S ≤ U → y ∈ U → T ≤ U) :
     IsLocalization.Away x T := by
@@ -159,6 +166,7 @@ lemma _root_.Subring.exists_notMem_and_inv_notMem_of_not_isUnit {F : Type*} [Fie
       simpa only [h_inv] using S.sub_mem S.one_mem h_mem
     exact Subring.isUnit_of_inv_mem (1 - b) h_sub_ne_zero h_inv_mem
 
+open FormalSeries.Variety.IsAbsIntegrallyClosed in
 /-- Let `K` be an algebraically closed field, `S` an absolutely integrally closed subring of `K`
 that is not a valuation ring of `K`, and `I` an ideal of `S`. Then there is `t ∈ K` with `t ∉ S` and
 `t⁻¹ ∉ S` such that either `1 - t` is the inverse of some `b ∈ S`, and `b * (b - 1) ∈ I` or the
@@ -166,7 +174,7 @@ equation `ε + r * ε ^ 2 = 1` has a solution `ε ∈ S` for every `r ∈ I` (`I
 `S` is local (`IsAbsIntegrallyClosedLocal S`).
 
 These are the two cases that `exists_eq_locConstSpec_map_sub_map` allows. -/
-lemma IsAbsIntegrallyClosed.exists_notMem_and_inv_notMem [IsAlgClosed K]
+lemma _root_.FormalSeries.Variety.IsAbsIntegrallyClosed.exists_notMem_and_inv_notMem [IsAlgClosed K]
     (hS : IsAbsIntegrallyClosed S) (I : Ideal S) (h_not_val : ¬∀ x : K, x ∈ S ∨ x⁻¹ ∈ S) :
     ∃ t : K, t ∉ S ∧ t⁻¹ ∉ S ∧
       ((∃ b : S, b * (1 - t) = 1 ∧ IsLineChartCase I b) ∨ IsAbsIntegrallyClosedLocal S) := by
@@ -229,10 +237,11 @@ lemma mem_integralClosureAdjoin [IsAlgClosed K]
   have := isAbsIntegrallyClosed_integralClosureAdjoin S s
   exact (integralClosureAdjoin_le_iff.mp le_rfl).right
 
+open FormalSeries.Variety.IsAbsIntegrallyClosed in
 /-- Let `S` be an absolutely integrally closed subring of `K`, and `t ∈ K` with `b * (1 - t) = 1`
 for some `b ∈ S`. Then the integral closure of `S[t]` is the localisation of `S` away from `b`; it
 is an `S`-algebra through the inclusion. -/
-lemma IsAbsIntegrallyClosed.isLocalization_away_integralClosureAdjoin [IsAlgClosed K]
+lemma _root_.FormalSeries.Variety.IsAbsIntegrallyClosed.isLocalization_away_integralClosureAdjoin [IsAlgClosed K]
     {S : Subring K}
     (hS : IsAbsIntegrallyClosed S) {t : K} [h : Fact (S ≤ integralClosureAdjoin S t)] (b : S)
     (hb : b * (1 - t) = 1) : IsLocalization.Away b (integralClosureAdjoin S t) := by
@@ -537,6 +546,6 @@ lemma absIntegrallyClosedSubrings.exists_isSplitting_isMayerVietorisExact [IsAlg
       (exists_mem_extendedIdeal_dvd J γ B) h_ideal₁ h_ideal₂ h_ideal₃ h_le₁ h_le₂ hX₁ hX₂ h_eq
   exact ⟨(basicOpen (mk (extendedIdeal J γ B) k)).carrier, isOpen_basicOpen, hkX₁, hkX₂⟩
 
-end New.Variety
+end Existence.Variety
 
 end SubringSplitting

@@ -8,11 +8,13 @@ public import AutomorphicTheory.Weil.DualPair.FiniteAction
 At a finite place `w`, the global scalar `scalarFin n ν` is the diagonal matrix with entry `ν.1 w`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix Gf
 
@@ -23,6 +25,6 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     ((scalarFin n ν).atPlace w).1 = diagonal fun _ : n ↦ ν.1 w :=
   diagonal_map rfl
 
-end New
+end AutomorphicForm
 
 end

@@ -16,9 +16,10 @@ Source: undetermined. A form of the product formula for rational numbers; no ref
 here.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 open Algebra Module Real Finset Filter IntermediateField AdjoinSimple Padic PadicAlgCl
 

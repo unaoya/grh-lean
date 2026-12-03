@@ -11,13 +11,13 @@ Let `Λ'` be the lattice `V.lattice x` of a finite point `x` of a graded space a
 of the point `1`. The file proves lattice steps of the induction for the bounds
 `Q̄ ^ k Λ⁻ ⊆ Λ'⁻ ⊆ Q ^ (-k) Λ⁻`, where `q` generates `Q`.
 
-* `New.Grading.smul_latticeMinus_le_of_map_latticePlus`: if `sh Λ⁺` is `a` times the `Λ⁻` of the
+* `UnitaryGroups.Grading.smul_latticeMinus_le_of_map_latticePlus`: if `sh Λ⁺` is `a` times the `Λ⁻` of the
   next space, then the upper bound on one space and an inclusion `(q̄ / a) sh Λ'⁺ ⊆ Λ''⁻`, with
   `Λ''` the lattice of a point on the next space, give the lower bound on the next space.
-* `New.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt`: for a grading over `X ⊕ Unit`,
+* `UnitaryGroups.Grading.SpansLattice.hasLatticeBounds_or_latticeSplitsAt`: for a grading over `X ⊕ Unit`,
   duality turns the lower bound into both bounds, unless `s` is odd and `Λ'` splits along `X ⊕ Unit`
   at a place above `N`.
-* `New.Grading.LatticeSplitsAt.conj_scalarFin_mem`: if `Λ'` splits along `X` at a place `w ≠ w̄`,
+* `UnitaryGroups.Grading.LatticeSplitsAt.conj_scalarFin_mem`: if `Λ'` splits along `X` at a place `w ≠ w̄`,
   then the integral scalings of `X` supported at `w` and `w̄` preserve `Λ'`.
 
 Notions from other files:
@@ -25,7 +25,7 @@ Notions from other files:
 * `Gf E ι`: the finite adelic unitary group in the variables `ι`, whose elements are the finite
   points. The lattice `V.lattice x` is spanned over `Ô E` by the columns of `V.xFin * x`, where
   `V.xFin` is the finite frame of the hermitian space `V`.
-* `New.Grading V N X s`: a splitting of the basis `ι` of `V` into an orthonormal part `X` of grade
+* `UnitaryGroups.Grading V N X s`: a splitting of the basis `ι` of `V` into an orthonormal part `X` of grade
   `0` and a string of `s` vectors, where vector `i` pairs only with vector `s - 1 - i`, to `1`,
   except that the middle vector (for odd `s`) pairs with itself to `-N`.
 * `Y.latticePlus x`, `Y.latticeMinus x`: the projection `Λ'⁺` of the lattice of `x` to `X^⊥` and
@@ -36,6 +36,8 @@ Notions from other files:
 
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -51,7 +53,13 @@ variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq �
   [DecidableEq ι'] [Fintype X] [DecidableEq X] [DecidableEq X']
   {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
 
-namespace Grading
+end New
+namespace UnitaryGroups.Grading
+open New
+open Seesaw Gf Space
+variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [DecidableEq X']
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
 
 section Splitting
 
@@ -264,7 +272,12 @@ lemma SpansLattice.hasBoundedOrbit_zero {Y : Grading V N (X ⊕ Unit) s} {a π :
   · simp [h_minus]
   · simp [h_minus]
 
-end Grading
+end UnitaryGroups.Grading
+namespace New
+open Seesaw Gf Space
+variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [DecidableEq X']
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
 
 end New
 

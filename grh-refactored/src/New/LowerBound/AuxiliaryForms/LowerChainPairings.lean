@@ -14,6 +14,8 @@ finite point. The resulting formula expresses this value against a test vector
 by the last-path period, with one coefficient for all twists, forms and points.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -68,7 +70,7 @@ lemma integral_lowerChainUpTo_eq_lastPathPeriod (D : Data P) {c : D.MFoldTwist �
     (y' : D.GridForm false 0 D.m) (φ : D.GridLevelForm D.m) :
     let r := D.transposedChainPeterssonMap D.gridRestrictionPoint
     stdLevelIndex (D.levelY ϑ D.m) *
-        ∫ x : New.G D.E (D.signsY D.m), y' x * D.lowerChainUpTo ϑ D.m (r φ) x
+        ∫ x : UnitaryGroups.G D.E (D.signsY D.m), y' x * D.lowerChainUpTo ϑ D.m (r φ) x
           ∂(D.spaceY D.m).quotMeasure =
       D.firstPathIntegralFactor β *
         (lastPathPeriod (D.lastPathDatumFromFirst ϑ) (fun z : Bool ↦ z.rec y' φ.val) / c ϑ) := by
@@ -223,7 +225,7 @@ matrix coefficients of irreducible representations of compact groups, here for t
 paired with its dual. -/
 lemma integral_lastPathConjDelta_mul (y : D.PrincipalForm (D.spaceY 0)) :
     stdLevelIndex (D.levelY ϑ D.m) *
-        ∫ g : New.G D.E (D.signsY D.m),
+        ∫ g : UnitaryGroups.G D.E (D.signsY D.m),
           lastPathConjDelta ϑ x v g * D.lowerChainUpTo ϑ D.m y g ∂(D.spaceY D.m).quotMeasure =
       (v ⬝ᵥ D.dualPairing.map (↑) *ᵥ (D.lowerChain ϑ y).val x) /
         card (WeylIndex (D.Y D.m) D.columnsY) := by
@@ -235,7 +237,7 @@ lemma integral_lastPathConjDelta_mul (y : D.PrincipalForm (D.spaceY 0)) :
     .mk' (fun w ↦ w ⬝ᵥ D.dualPairing.map (↑) *ᵥ (D.lowerChain ϑ y).1 g) fun w w' ↦
       add_dotProduct w w' _
   let f (g : Gf D.E (D.Y D.m)) : ℂ := L g ((lastPathDelta ϑ x v).1.1 g)
-  have h_integral : ∫ g : New.G D.E (D.signsY D.m),
+  have h_integral : ∫ g : UnitaryGroups.G D.E (D.signsY D.m),
       lastPathConjDelta ϑ x v g * D.lowerChainUpTo ϑ D.m y g ∂(D.spaceY D.m).quotMeasure =
         (card (WeylIndex (D.Y D.m) D.columnsY) * stdLevelIndex (D.levelY ϑ D.m) : ℂ)⁻¹ *
           classIntegral stdRatPoints (D.levelY ϑ D.m) f := by
@@ -255,7 +257,7 @@ lemma integral_lastPathConjDelta_mul (y : D.PrincipalForm (D.spaceY 0)) :
     have h_pair := integral_mul_eq_classIntegral (V := D.spaceY D.m)
       (φ := D.lowerChain ϑ y) D.isHCParam_paramY (D.levelY ϑ D.m) h_auto B
       (D.isDualPairing_dualPairing.ofAlgForm_eq_bilin (D.signsY D.m) δ)
-    have h_product := congrArg₂ (fun a b : New.G D.E (D.signsY D.m) → ℂ ↦
+    have h_product := congrArg₂ (fun a b : UnitaryGroups.G D.E (D.signsY D.m) → ℂ ↦
       ∫ g, a g * b g ∂(D.spaceY D.m).quotMeasure) h_delta h_chain
     exact h_product.symm.trans h_pair
   have h_sum : classSum stdRatPoints (D.levelY ϑ D.m) f = L x v := by

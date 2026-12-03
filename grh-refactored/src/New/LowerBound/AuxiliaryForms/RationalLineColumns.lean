@@ -12,24 +12,26 @@ The last column determines the coset by the unitary group fixing the added line.
 Deep principal level separates these columns in the archimedean metric.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
+open MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
   ComplexConjugate
 
 /-- The embedding `h ↦ h ⊕ 1` of the unitary group of signs `s` in that of signs `s ⊕ 1`. Its
 image fixes the last basis vector. -/
-noncomputable def New.G.inlLine (E : Type) {n : Type} (s : n → ℤˣ) [Field E] [CMType E]
+noncomputable def UnitaryGroups.G.inlLine (E : Type) {n : Type} (s : n → ℤˣ) [Field E] [CMType E]
     [Fintype n] [DecidableEq n] : G E s →* G E (s ⊕ᵥ (1 : Unit → ℤˣ)) :=
   sum.comp (.inl (G E s) (G E 1))
 
 /-- The infinite component of the embedding is the block diagonal matrix with last entry 1. -/
-lemma New.G.inlLine_fst {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+lemma UnitaryGroups.G.inlLine_fst {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (h : G E s) :
     (inlLine E s h).1 = inl s 1 ∘ h.1 := rfl
 
 /-- The block matrix `h ⊕ 1` has principal level `a` if and only if `h` has. -/
-lemma New.G.inlLine_snd_mem_principalLevel_iff {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+lemma UnitaryGroups.G.inlLine_snd_mem_principalLevel_iff {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] {a : NumberField.RingOfIntegers E} (h : G E s) :
     (inlLine E s h).2 ∈ principalLevel (n ⊕ Unit) a ↔ h.2 ∈ principalLevel n a := by
   have zero_dvd (c : 𝔸f E) : ∃ y ∈ Ô E, 0 = c * y := ⟨0, by simp⟩
@@ -38,7 +40,7 @@ lemma New.G.inlLine_snd_mem_principalLevel_iff {E n : Type} {s : n → ℤˣ} [F
 
 /-- The adelic coordinates of the rational vector `y` at the reference point of `V ⊕ ⟨1⟩` are
 the last column of `γ`. The added line is the standard line `signedSpace E 1`. -/
-def New.Space.IsLastColumn {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n]
+def UnitaryGroups.Space.IsLastColumn {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
     (γ : G E (s ⊕ᵥ (1 : Unit → ℤˣ))) (y : n ⊕ Unit → E) : Prop :=
   (V.sum (signedSpace (n := Unit) E 1)).vecAtPoint y =
@@ -46,7 +48,7 @@ def New.Space.IsLastColumn {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [
 
 /-- The last column at a translated point. The right factor `k ⊕ 1` fixes the final basis vector,
 while the inverse of `u` changes the coordinates. -/
-lemma New.Space.IsLastColumn.vecAtPoint_move {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+lemma UnitaryGroups.Space.IsLastColumn.vecAtPoint_move {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] {V : Space E n s}
     {γ : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y : n ⊕ Unit → E} (h : V.IsLastColumn γ y)
     (k : G E s) (u : G E (s ⊕ᵥ (1 : Unit → ℤˣ))) :
@@ -70,14 +72,14 @@ lemma New.Space.IsLastColumn.vecAtPoint_move {E n : Type} {s : n → ℤˣ} [Fie
     _ = _ := by simp only [mulVec_mulVec, adeleMatrix_mul, Matrix.mul_assoc]
 
 /-- Take the last column of the inverse image under the rational point embedding. -/
-noncomputable def New.Space.rationalLineLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
+noncomputable def UnitaryGroups.Space.rationalLineLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
     (γ : (V.sum (signedSpace (n := Unit) E 1)).Γ) : n ⊕ Unit → E :=
   let Z := V.sum (signedSpace (n := Unit) E 1)
   ((MonoidHom.ofInjective Z.ratEmbed_injective).symm γ).val.val.col (.inr ())
 
 /-- The computed column agrees with the adelic coordinates at every point. -/
-lemma New.Space.rationalLineLastColumn_spec {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.rationalLineLastColumn_spec {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
     (γ : (V.sum (signedSpace (n := Unit) E 1)).Γ) :
     V.IsLastColumn γ (V.rationalLineLastColumn γ) := by
@@ -99,7 +101,7 @@ lemma New.Space.rationalLineLastColumn_spec {E n : Type} {s : n → ℤˣ} [Fiel
 
 /-- If `γ` and `γ'` have the same last column `y` (`V.IsLastColumn`), then `γ⁻¹ * γ'` lies in the
 image of `inlLine E s`. -/
-lemma New.Space.IsLastColumn.inv_mul_mem_range {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.IsLastColumn.inv_mul_mem_range {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] {V : Space E n s}
     {γ γ' : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y : n ⊕ Unit → E} (hγ : V.IsLastColumn γ y)
     (hγ' : V.IsLastColumn γ' y) : γ⁻¹ * γ' ∈ (inlLine E s).range := by
@@ -125,7 +127,7 @@ lemma New.Space.IsLastColumn.inv_mul_mem_range {E n : Type} {s : n → ℤˣ} [F
 `(x ⊕ 1)⁻¹ γ' (k' ⊕ 1)` have finite part of level `a ≠ 0`. If `|a| ≥ R ≥ 0` at all infinite
 places, the distance of `y` and `y'` at the point `x ⊕ 1` is at least `R` times the first minimum
 of `V` at `x`: the least length of a nonzero lattice vector there, cut off at `1`. -/
-lemma New.Space.IsLastColumn.le_norm_archCoords_sub {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.IsLastColumn.le_norm_archCoords_sub {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E]
     {V : Space E n s} {γ γ' : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y y' : n ⊕ Unit → E}
     (hγ : V.IsLastColumn γ y) (hγ' : V.IsLastColumn γ' y') (h_ne : y ≠ y')
@@ -174,7 +176,7 @@ lemma New.Space.IsLastColumn.le_norm_archCoords_sub {E n : Type} {s : n → ℤ�
 /-- If `y` is the last column of `1` in `V ⊕ ⟨1⟩` (`hy : V.IsLastColumn 1 y`), then in the space
 moved to the point `x ⊕ 1` the length of `y` (the norm of `archCoords y`) is at most the number of
 infinite places of `E`. -/
-lemma New.Space.IsLastColumn.norm_archCoords_one_le {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.IsLastColumn.norm_archCoords_one_le {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E]
     {V : Space E n s} {y : n ⊕ Unit → E}
     (hy : V.IsLastColumn 1 y) (x : G E s) :
@@ -186,7 +188,7 @@ lemma New.Space.IsLastColumn.norm_archCoords_one_le {E n : Type} {s : n → ℤ�
 
 /-- At the point `x ⊕ 1`, the last column of `γ` has length at most the number of infinite places
 times the product of the local operator norms of `(x ⊕ 1)⁻¹ γ (k ⊕ 1)`, for every `k`. -/
-lemma New.Space.IsLastColumn.norm_archCoords_le {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.IsLastColumn.norm_archCoords_le {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] {V : Space E n s}
     {γ : G E (s ⊕ᵥ (1 : Unit → ℤˣ))} {y : n ⊕ Unit → E} (hy : V.IsLastColumn γ y) (x k : G E s) :
     ‖((V.sum (signedSpace (n := Unit) E 1)).move (inlLine E s x)).archCoords y‖ ≤

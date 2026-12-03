@@ -13,13 +13,16 @@ level `a` and jump `u` lie in `hodgeFil (c a u)`.
 Source: new. Orders on localized Kisin lattices, part of the local loss bound of this proof.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
 section ExponentLattices
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 open Period MulAction Pointwise Submodule Set FrobGroup NeZero MulSemiringAction Polynomial Finset
   Algebra LinearMap
@@ -819,7 +822,7 @@ lemma zTauUnit_inv_smul_sub_mem_withOrders {x : L.Ambient} {g : k.galMonoid}
 
 end JumpLattice
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart
 
 end ExponentLattices
 

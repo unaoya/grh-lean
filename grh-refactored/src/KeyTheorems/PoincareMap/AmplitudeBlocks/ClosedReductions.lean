@@ -15,9 +15,11 @@ closed reductions when each vector stabilizer carries little mass.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -29,7 +31,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-- Let the filling `S` be admissible (`HasLevelAndSizeBounds`). For `l < n = ϱ + 1` we have
 `p₀ ^ (l + r / 2) ≤ b ^ (6 k)`. Here `p₀ = levelPrime 0`, `b = S.b`, `k = |κ|`, and `r` is the rank

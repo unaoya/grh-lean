@@ -5,6 +5,8 @@ public import New.YoungDiagram.General.TowerWeights
 
 /-! # The target parameter of the lift tower -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

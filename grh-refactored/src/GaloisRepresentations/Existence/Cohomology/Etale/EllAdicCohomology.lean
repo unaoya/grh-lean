@@ -10,20 +10,20 @@ public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 `ℓ`-adic cohomology is defined as `Ext` on test rings, with coefficients in the Witt vectors of the
 locally constant `𝔽_ℓ`-valued functions on the spectrum.
 
-* `New.Variety.ellAdicCoeff`: the coefficient `ℤ_ℓ`; `New.Variety.ellAdicPull`: pull-back on
+* `Existence.Variety.ellAdicCoeff`: the coefficient `ℤ_ℓ`; `Existence.Variety.ellAdicPull`: pull-back on
   cohomology, over `ℚ_ℓ`.
-* `New.Variety.ellAdicCohom`, `New.Variety.ellAdicCohom.galoisAction`: cohomology of the base change
+* `Existence.Variety.ellAdicCohom`, `Existence.Variety.ellAdicCohom.galoisAction`: cohomology of the base change
   to `Ω`, and the action of `Γ`.
-* `New.Variety.exists_ellAdicCoeff_modShortExact_pow`,
-  `New.Variety.exists_ellAdicCoeff_modShortExact`: reduction modulo `ℓ ^ k` and `ℓ`; completeness.
-* `New.Variety.finite_H_ellAdicCoeff`, `New.Variety.IsCohomEquiv.bijective_ellAdicPull`: finiteness
+* `Existence.Variety.exists_ellAdicCoeff_modShortExact_pow`,
+  `Existence.Variety.exists_ellAdicCoeff_modShortExact`: reduction modulo `ℓ ^ k` and `ℓ`; completeness.
+* `Existence.Variety.finite_H_ellAdicCoeff`, `Existence.Variety.IsCohomEquiv.bijective_ellAdicPull`: finiteness
   and bijectivity lift from `𝔽_ℓ`.
 
 Notions from other files:
-* `New.Variety.ModShortExact`: `ModShortExact a q` says that `0 → Φ → Φ → G → 0`, formed by
+* `Existence.Variety.ModShortExact`: `ModShortExact a q` says that `0 → Φ → Φ → G → 0`, formed by
   multiplication by `a` and by `q`, is short exact.
-* `New.Variety.TestRing`: The category of test rings (`New.Variety.IsTest`), as a full subcategory
-  of commutative rings; `New.Variety.testIncl` is its inclusion functor.
+* `Existence.Variety.TestRing`: The category of test rings (`Existence.Variety.IsTest`), as a full subcategory
+  of commutative rings; `Existence.Variety.testIncl` is its inclusion functor.
 
 ## Relation to the literature
 
@@ -31,11 +31,14 @@ Known; see `GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits`, `G
 `GaloisRepresentations.Existence.PadicComparison.Primitive.ComparisonTheorem` for sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory AlgebraicGeometry CommRingCat LocallyConstant WittVector Function AddCommGrpCat
   TensorProduct Pi
@@ -203,6 +206,6 @@ lemma IsCohomEquiv.bijective_ellAdicPull {M N : AbFunctor TestRing} {α : M ⟶ 
   -- `ellAdicPull` is the base change of this map to `ℚ_ℓ`
   exact map_bijective (f := 1) bijective_id (hZ n)
 
-end New.Variety
+end Existence.Variety
 
 end

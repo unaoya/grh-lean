@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.Base
 
 /-! # Tame ring actions and profiniteness for Hilbert 90 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 section TameAtLevel
 
@@ -34,4 +36,4 @@ divisible by every `M ≠ 0`. -/
 def IsProfiniteRing (R : Type*) [CommRing R] : Prop :=
   ∀ x : ℕ → R, ∃! L : R, ∀ M ≠ (0 : ℕ), ∀ᶠ N : ℕ in Filter.hyperfilter ℕ, Nat.cast M ∣ x N - L
 
-end New
+end NumberFields

@@ -22,6 +22,8 @@ theta liftings for orthogonal groups, 2009; Jiang–Wu, On (χ,b)-factors of cus
 representations of unitary groups I, 2016; Rallis, On the Howe duality conjecture, 1984.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -31,6 +33,7 @@ open PoincareMap
 section MemberOrthogonality
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MeasureTheory ComplexConjugate Sum Fintype SiegelWeil Exchange Space DescentPair
   WeilData Fock Gf G ThetaKernel AutChar Prod

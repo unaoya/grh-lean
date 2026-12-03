@@ -15,9 +15,11 @@ Source: new. Part of the description of the terms of the Poincaré map estimate,
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -90,7 +92,7 @@ lemma PoincareMap.det_updateRow_of_mulVec_eq_single {R n : Type*} [CommRing R] [
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape}
 

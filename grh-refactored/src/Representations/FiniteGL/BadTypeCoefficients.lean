@@ -37,9 +37,10 @@ The characters of the finite general linear groups, 1955; Dudko, Plancherel meas
 arXiv 0806.1345, 2008; Lidl–Niederreiter, Finite Fields, ch. 3, 1983.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 section BadShare
 

@@ -24,13 +24,15 @@ Source: new. Poisson bounds for the global sieve in the main term of the Poincar
 shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField ENNReal Finset Fintype MeasureTheory Measure Real AddSubgroup Matrix ComplexOrder
   SemilocalField Complex
@@ -164,7 +166,7 @@ end
 the components at the infinite places, times the standard character `ψf E` of the finite adeles at
 the finite part `x.2`. -/
 lemma coe_stdAddChar_apply {E : Type*} [Field E] [NumberField E] (x : 𝔸 E) :
-    (New.stdAddChar E x : ℂ) = fourierChar (-∑ v : InfinitePlace E, 2 * (x.1 v).re) * ψf E x.2 :=
+    (NumberFields.stdAddChar E x : ℂ) = fourierChar (-∑ v : InfinitePlace E, 2 * (x.1 v).re) * ψf E x.2 :=
   Circle.coe_mul _ _
 
 /-- The character `wave c = exp (c - conj c)` at `c = 2πi w` is `exp (2πi * 2 Re w)`. -/
@@ -179,7 +181,7 @@ of the characters `wave c = exp (c - conj c)` at the infinite places and of `S.c
 character `x ↦ ψ_f(-x / ϖ)` on the product of the completions at `T`. -/
 lemma stdAddChar_div_deltaE {y : E} (hy : y ∈ ratIntegralOff T) {z : 𝔸 E}
     (hz : z.2 ∈ integralOff T) :
-    (New.stdAddChar E (toAdele (y / S.deltaE) * -z) : ℂ) =
+    (NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) : ℂ) =
       (∏ v : InfinitePlace E, wave (2 * π * .I / Φ v S.deltaE * Φ v y * z.1 v)) *
         S.charOnPlaces T (ratToPlaces T y * evalPlaces T z.2) := by
   let w (v : InfinitePlace E) : ℂ := Φ v y / Φ v S.deltaE * z.1 v
@@ -207,7 +209,7 @@ components at `T` removed). If the Fourier transform of `G` at `y / ϖ` is not z
 integral off `T`. -/
 lemma mem_ratIntegralOff_of_transform_ne_zero {G : 𝔸 E → ℂ}
     (hG : ∀ a ∈ Ô E, ∀ z : 𝔸 E, G ((0, a - adeleOfLocal T (evalPlaces T a)) + z) = G z) {y : E}
-    (hy : ∫ z : 𝔸 E, New.stdAddChar E (toAdele (y / S.deltaE) * -z) * G z ≠ 0) :
+    (hy : ∫ z : 𝔸 E, NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) * G z ≠ 0) :
     y ∈ ratIntegralOff T := by
   -- Translation multiplies the transform by a value of the character, so these values are `1`;
   -- and `Ô E` is its own dual.
@@ -215,9 +217,9 @@ lemma mem_ratIntegralOff_of_transform_ne_zero {G : 𝔸 E → ℂ}
     ← S.forall_selfDualChar_mul_eq_one_iff]
   rintro ⟨a, ha⟩
   let a' : 𝔸 E := (0, a - adeleOfLocal T (evalPlaces T a))
-  have h_shift : ∫ z, New.stdAddChar E (toAdele (y / S.deltaE) * -z) * G z =
-      New.stdAddChar E (toAdele (y / S.deltaE) * -a') *
-        ∫ z, New.stdAddChar E (toAdele (y / S.deltaE) * -z) * G z := by
+  have h_shift : ∫ z, NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) * G z =
+      NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -a') *
+        ∫ z, NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) * G z := by
     rw [← integral_const_mul, ← integral_add_left_eq_self _ a']
     congr with z
     rw [hG a ha, neg_add, mul_add, AddChar.map_add_eq_mul, Circle.coe_mul, mul_assoc]
@@ -230,7 +232,7 @@ lemma mem_ratIntegralOff_of_transform_ne_zero {G : 𝔸 E → ℂ}
       div_eq_mul_inv, map_mul, map_neg]
     ring
   rw [selfDualChar_apply, h_arg, ← (mul_eq_right₀ hy).1 h_shift.symm]
-  simp [New.stdAddChar, a']
+  simp [NumberFields.stdAddChar, a']
 
 /-- The function on the adeles that reads `F` after scaling by `r` at the infinite places and
 projecting to `T`, on the adeles that are integral off `T`, and is zero elsewhere. -/
@@ -307,7 +309,7 @@ of `F` at the point `ξ` given by `y` and the scales `2πi / (Φ v ϖ * r v)`. -
 lemma integral_stdAddChar_mul_extendToAdeles (hr : ∀ v : InfinitePlace E, 0 < r v)
     (hF : Integrable F) {y : E} (hy : y ∈ ratIntegralOff T) {ξ : (InfinitePlace E → ℂ) × LocProd T}
     (hξ : ξ = ratPoint T (fun v : InfinitePlace E ↦ 2 * π * .I / Φ v S.deltaE / r v) y) :
-    ∫ z : 𝔸 E, New.stdAddChar E (toAdele (y / S.deltaE) * -z) * (extendToAdeles T r F z : ℂ) =
+    ∫ z : 𝔸 E, NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) * (extendToAdeles T r F z : ℂ) =
       (volÔ E / ∏ v : InfinitePlace E, r v ^ 2 : ℝ) •
         ∫ x : (InfinitePlace E → ℂ) × LocProd T, S.globalChar T (ξ * x) * F x := by
   -- Pull the right side back along `m` to an integral over `U`, and compare the integrands.
@@ -320,7 +322,7 @@ lemma integral_stdAddChar_mul_extendToAdeles (hr : ∀ v : InfinitePlace E, 0 < 
     measurePreserving_scale_evalPlaces T hr
   have hψ_cont : Continuous ψ := (S.continuous_globalChar T).comp (continuous_const_mul ξ)
   have h_char {z : 𝔸 E} (hz : z.2 ∈ integralOff T) :
-      New.stdAddChar E (toAdele (y / S.deltaE) * -z) = ψ (m z) := by
+      NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) = ψ (m z) := by
     have h_arg (v : InfinitePlace E) :
         (ξ * m z).1 v = 2 * π * .I / Φ v S.deltaE * Φ v y * z.1 v := by
       have h_ne : (r v : ℂ) ≠ 0 := ofReal_ne_zero.2 (hr v).ne'
@@ -373,7 +375,7 @@ lemma sum_ratPoint_le_mul_add_integral_of_fourier_le {r : InfinitePlace E → �
   let G : 𝔸 E → ℝ := extendToAdeles T r F
   let f : E → (InfinitePlace E → ℂ) × LocProd T := ratPoint T fun v ↦
     2 * π * .I / Φ v S.deltaE / r v
-  let FG (y : E) : ℂ := ∫ z, New.stdAddChar E (toAdele (y / S.deltaE) * -z) * (G z : ℂ)
+  let FG (y : E) : ℂ := ∫ z, NumberFields.stdAddChar E (toAdele (y / S.deltaE) * -z) * (G z : ℂ)
   let FF (y : E) : ℂ := ∫ x, S.globalChar T (f y * x) * F x
   have h_supp (y : E) (hy : ‖FG y‖ ≠ 0) : y ∈ ratIntegralOff T :=
     S.mem_ratIntegralOff_of_transform_ne_zero T
@@ -405,7 +407,7 @@ lemma sum_ratPoint_le_mul_add_integral_of_fourier_le {r : InfinitePlace E → �
       _ ≤ _ := by grw [← mul_sum, ← sum_mul, h_freq, mul_add, add_comm]
   -- The frequencies are reindexed by `y ↦ y / ϖ`.
   have h_all (Y : Finset E) :
-      ∑ y ∈ Y, ‖∫ z, New.stdAddChar E (toAdele y * -z) * (G z : ℂ)‖ ≤ c * (ε * M + ∫ x, F x) := by
+      ∑ y ∈ Y, ‖∫ z, NumberFields.stdAddChar E (toAdele y * -z) * (G z : ℂ)‖ ≤ c * (ε * M + ∫ x, F x) := by
     simpa [FG, S.deltaE_ne_zero] using
       h_bound (Y.map (Equiv.mulRight₀ _ S.deltaE_ne_zero).toEmbedding)
   let ι : Eˣ ↪ ratAdeles E :=

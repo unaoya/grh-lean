@@ -6,31 +6,31 @@ public import AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel
 /-!
 # The mean along a unipotent radical vanishes; reduction in the radical
 
-This file defines the adelic unipotent radical `New.unipotentRadical` of the stabiliser of the
+This file defines the adelic unipotent radical `AutomorphicForm.unipotentRadical` of the stabiliser of the
 span of the columns of an isotropic adelic matrix. A bounded continuous function that is fixed by
-right convolution with a cusp kernel `e` (`New.IsCuspKernel`) and invariant under the rational
+right convolution with a cusp kernel `e` (`AutomorphicForm.IsCuspKernel`) and invariant under the rational
 points of the radical, of finite covolume, has mean zero along the radical. From this it derives a
 bound by the oscillation for such functions. It also gives the matrix algebra for the reduction
-step, `New.Reduction.radicalElem` and `New.Reduction.IsIntBounded`, which moves an adelic point of a
+step, `AutomorphicForm.Reduction.radicalElem` and `AutomorphicForm.Reduction.IsIntBounded`, which moves an adelic point of a
 unipotent radical close to `1` by a rational element.
 
 ## Main definitions and results
 
-* `New.Space.integral_unipotentRadical_eq_zero`: the mean along the radical vanishes.
-* `New.unipotentRadical`: the points `g` of the adelic unitary group that fix the span `A` of the
+* `UnitaryGroups.Space.integral_unipotentRadical_eq_zero`: the mean along the radical vanishes.
+* `AutomorphicForm.unipotentRadical`: the points `g` of the adelic unitary group that fix the span `A` of the
   columns of `a` pointwise and satisfy `uᴴ J (g v) = uᴴ J v` for all `u`, `v` in `A^⊥`, where
   `J = stdForm E s`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places (in the coordinates x⁻¹ X this
   form is the adelic matrix `stdForm E s`); `V.Γ` is its group of rational points in the adelic
   group G = G_∞ × G_f, and `V.move g` has the point xg.
-* `New.realConv`: R(k)F(g) = ∫ k(x) F(gx) dx over G_∞ (`New.GInf`, one copy of U(diag s) for each
+* `AutomorphicForm.realConv`: R(k)F(g) = ∫ k(x) F(gx) dx over G_∞ (`UnitaryGroups.GInf`, one copy of U(diag s) for each
   infinite place of E), for k on G_∞ and F on G.
-* `New.IsCuspKernel`: a minimal idempotent for convolution on G_∞ that decays polynomially and is
+* `AutomorphicForm.IsCuspKernel`: a minimal idempotent for convolution on G_∞ that decays polynomially and is
   reproduced by a compactly supported function.
-* `New.dilationGroup a`: the pairs (g, c) such that g is the scalar c on the columns of a and
+* `UnitaryGroups.dilationGroup a`: the pairs (g, c) such that g is the scalar c on the columns of a and
   wᴴ J (g v) = wᴴ J v for all v, w orthogonal to these columns.
 
 ## Relation to the literature
@@ -40,13 +40,15 @@ Known; see `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidalit
 
 /-! ## The mean along a unipotent radical vanishes -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section Cuspidal
 
 open Subgroup MeasureTheory Matrix Real Set Norms.L2Operator Metric NumberField
 
-namespace New
+namespace AutomorphicForm
 
 /-- An element `x` of the unitary group of `J` is a dilation along `A` by the factor `1` if and only
 if it fixes `A` and `wᴴ J x v = wᴴ J v` for all `v`, `w` orthogonal to `A`. -/
@@ -211,7 +213,9 @@ theorem IsCuspKernel.integral_mul_eq_zero {E n : Type} {s : n → ℤˣ} [Field 
     choose z z_near z_dil using h_place
     exact ⟨z, hδW (dist_pi_le_iff'.2 z_near), mem_P.2 z_dil⟩
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} {s : n → ℤˣ} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Nonempty n]
   (W : Space E n s) {F : G E s → ℂ} {B : ℕ} {e : GInf E s → ℂ} {a : Matrix n n (𝔸 E)} {g : G E s}
@@ -314,9 +318,10 @@ theorem norm_le_of_dist_le (he : IsCuspKernel B e) (ha_iso : aᴴ * (stdForm E s
   exact W.integral_unipotentRadical_eq_zero he ha_iso ha_ne
     (W.isFiniteMeasure_quotMeasure_of_isCompact hK h_cover) h_cont hC h_fix h_inv y
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
 
-end New
+end AutomorphicForm
 
 end Cuspidal
 
@@ -327,7 +332,7 @@ Algebra for the reduction step, which moves an adelic point of a unipotent radic
 rational element. The algebra is done for square matrices over a commutative ring `R` with
 involution and a hermitian unit `J`.
 
-* `New.Reduction.IsIntBounded`: adelic matrices that are integral at the finite places and of
+* `AutomorphicForm.Reduction.IsIntBounded`: adelic matrices that are integral at the finite places and of
   operator norm at most `r` at the infinite ones, with the behaviour of the bound under `star`,
   multiples, products and differences.
 -/
@@ -336,7 +341,7 @@ section UnipotentReduction
 
 open RightActions RingHom Matrix Norms.L2Operator Subgroup
 
-namespace New.Reduction
+namespace AutomorphicForm.Reduction
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [StarRing R]
   {J a y e : Matrix n n R}
@@ -347,7 +352,7 @@ it preserves `J`, fixes `a` and acts trivially on `a^⊥ / a`. -/
 noncomputable def radicalElem (J T : Matrix n n R) : Matrix n n R :=
   1 + 2 * ((T - Tᴴ - Tᴴ * J * T) * J)
 
--- In this namespace `simp` unfolds `New.Reduction.radicalElem`.
+-- In this namespace `simp` unfolds `AutomorphicForm.Reduction.radicalElem`.
 attribute [scoped simp] radicalElem
 
 /-- If `J` is hermitian and `aᴴ J w = 0`, then `aᴴ J w z = 0` and `wᴴ J a z = 0` for all `z`. -/
@@ -482,6 +487,6 @@ lemma IsIntBounded.sub (ha : IsIntBounded r a) (hb : IsIntBounded t b) :
   ⟨by simpa only [map_sub] using sub_mem ha.1 hb.1,
     fun w ↦ by simpa only [map_sub] using norm_sub_le_of_le (ha.2 w) (hb.2 w)⟩
 
-end New.Reduction
+end AutomorphicForm.Reduction
 
 end UnipotentReduction

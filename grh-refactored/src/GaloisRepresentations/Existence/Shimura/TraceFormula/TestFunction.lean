@@ -8,26 +8,26 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.Model
 
 A test vector has a cuspidal type at one split place and is spherical at another.
 
-* `New.Variety.exists_local_hecke_element`: a Hecke element that averages against a character at one
+* `Existence.Variety.exists_local_hecke_element`: a Hecke element that averages against a character at one
   place.
-* `New.Variety.exists_test_function`: the test function `b₁ b₀`, with `b₀` averaging against the
+* `Existence.Variety.exists_test_function`: the test function `b₁ b₀`, with `b₀` averaging against the
   type at `w₀` and `b₁` acting as a central translate of an injective operator `U_t` at `w₁`.
 
-Conventions: `New.Variety.levelGU` is the principal level `K(𝔑)`, `New.Variety.conjAtSplit` embeds
-`GL(E_w)` at a split place `w` into the adelic group, `New.Variety.GU` is the group of similitudes
-of the standard form, `New.proIwahori` is the pro-p Iwahori subgroup, and `New.Variety.heckeAlgebra`
+Conventions: `UnitaryGroups.Variety.levelGU` is the principal level `K(𝔑)`, `Existence.Variety.conjAtSplit` embeds
+`GL(E_w)` at a split place `w` into the adelic group, `UnitaryGroups.Variety.GU` is the group of similitudes
+of the standard form, `AutomorphicForm.proIwahori` is the pro-p Iwahori subgroup, and `Existence.Variety.heckeAlgebra`
 is the Hecke algebra inside the group ring, acting through `asAlgebraHom`.
 
 Notions from other files:
-* `New.Variety.SplitFinPlace`: The finite places w of E with w̄ ≠ w, that is, those split over the
+* `Existence.Variety.SplitFinPlace`: The finite places w of E with w̄ ≠ w, that is, those split over the
   maximal real subfield.
-* `New.Variety.IsRegularHecke`: f is regular if f(x⁻¹y⁻¹x) ≠ 0, with y in GL_n(E) and x adelic,
+* `Existence.Variety.IsRegularHecke`: f is regular if f(x⁻¹y⁻¹x) ≠ 0, with y in GL_n(E) and x adelic,
   forces the characteristic polynomial of y to be separable.
-* `New.Variety.dualComponent`: The inverse transpose of the component at a split place; a left
-  inverse of `New.Variety.conjAtSplit`.
-* `New.iwahoriHeckeHom`: t ↦ U_t, the mean over `New.proIwahori` composed with the action of a
-  dominant diagonal t, on the vectors fixed by `New.proIwahori`.
-* `New.Variety.GUPlus`: The monoid of similitudes `g` whose inverse has integral entries, that is,
+* `Existence.Variety.dualComponent`: The inverse transpose of the component at a split place; a left
+  inverse of `Existence.Variety.conjAtSplit`.
+* `AutomorphicForm.iwahoriHeckeHom`: t ↦ U_t, the mean over `AutomorphicForm.proIwahori` composed with the action of a
+  dominant diagonal t, on the vectors fixed by `AutomorphicForm.proIwahori`.
+* `UnitaryGroups.Variety.GUPlus`: The monoid of similitudes `g` whose inverse has integral entries, that is,
   which enlarge the standard lattice.
 
 ## Relation to the literature
@@ -35,11 +35,14 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.TraceFormula.MarkedDefiniteSums` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open NumberField Matrix Polynomial Submodule Set Subgroup Valued
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {a : ℕ} {𝔑 : 𝓞 E}
   {W : Type} [AddCommGroup W] [Module ℂ W]
@@ -184,7 +187,7 @@ def strictlyDominantAt (w : SplitFinPlace E) : Set (GL (Fin a) (𝔸f E)) :=
   {g : GL (Fin a) (𝔸f E) | ∃ s : Fin a → (LocField w.val)ˣ, StrictMono (fun i ↦ v (s i).val) ∧
     ∃ k l : proIwahori, dualComponent w g = k.val * diagGL s * l.val}
 
-/-- The set `New.Variety.strictlyDominantAt w` is closed under products. -/
+/-- The set `Existence.Variety.strictlyDominantAt w` is closed under products. -/
 lemma mul_mem_strictlyDominantAt {w : SplitFinPlace E} {g g' : GL (Fin a) (𝔸f E)}
     (hg : g ∈ strictlyDominantAt w) (hg' : g' ∈ strictlyDominantAt w) :
     g * g' ∈ strictlyDominantAt w := by
@@ -391,4 +394,4 @@ theorem exists_test_function {w₀ w₁ : SplitFinPlace E}
   rw [h_begin, MulMemClass.coe_mul, map_mul]
   exact hb₀_type (asAlgebraHom_mem_levelSpace_of_mem_levelSpace _ hx)
 
-end New.Variety
+end Existence.Variety

@@ -10,8 +10,8 @@ public import Foundations.Analysis.Adelic.QuotientMeasure.Basic
 /-!
 # Haar measure on U(J): U(n) has mass one, covering bounds for norm balls
 
-The measure `volume` on `U J` is the compact dual measure `New.haarU J`, normalised by
-`New.volU n = ∏ i < n, 2 π ^ (i + 1) / i!`, the product of the areas of the unit spheres of
+The measure `volume` on `U J` is the compact dual measure `DiscreteSeries.haarU J`, normalised by
+`DiscreteSeries.volU n = ∏ i < n, 2 π ^ (i + 1) / i!`, the product of the areas of the unit spheres of
 `ℂ, …, ℂ ^ n`. The first part shows that U(n) has mass one, by computing the image of Lebesgue
 measure under the Gram map in two ways. For the second part let `J` be a hermitian involution of
 size `n`, `j : S →* U J` a proper homomorphism, and `ν` a right invariant measure on `S` that is
@@ -20,24 +20,24 @@ throughout.
 
 ## Main definitions and results
 
-* `New.exists_hasGramDensity`: near the identity, the image of Lebesgue measure under the
+* `DiscreteSeries.exists_hasGramDensity`: near the identity, the image of Lebesgue measure under the
   Gram map `Y ↦ Yᴴ Y` of square matrices is `volU n / 2 ^ n` times Lebesgue measure. One column
   ranges over a sphere, and the parts of the other columns orthogonal to it form a square matrix of
   size `n - 1`.
-* `New.isProbabilityMeasure_haarU`: for `J = 1` the measure has mass one, by comparison with the
-  polar formula `New.IsGramSection.lintegral_eq`. The same holds for the sign matrix with all signs
+* `DiscreteSeries.isProbabilityMeasure_haarU`: for `J = 1` the measure has mass one, by comparison with the
+  polar formula `DiscreteSeries.IsGramSection.lintegral_eq`. The same holds for the sign matrix with all signs
   equal to 1.
-* `New.DiscreteSeries.measure_ball_le_covering`: for `D, R ≥ 1` the set `‖j s * y‖ ≤ R` has at most
+* `DiscreteSeries.measure_ball_le_covering`: for `D, R ≥ 1` the set `‖j s * y‖ ≤ R` has at most
   `(3 D R²) ^ (2 n²)` times the measure of the ball `‖j s - 1‖ ≤ 1 / D`.
-* `New.DiscreteSeries.integral_decay_le`, `New.DiscreteSeries.lintegral_decay_le`: for `n ≥ 1` and a
+* `DiscreteSeries.integral_decay_le`, `DiscreteSeries.lintegral_decay_le`: for `n ≥ 1` and a
   natural number `c > 8 n²` the function `(2 / ‖j s * y‖) ^ c` is integrable, with integral at most
   `16 ^ c` times the measure of `‖j s - 1‖ ≤ 1`.
 
 Notions from other files:
-* `New.gramCoords J Y`: the real coordinates `skewCoords (I • (Yᴴ J Y))` of the hermitian matrix
+* `DiscreteSeries.gramCoords J Y`: the real coordinates `skewCoords (I • (Yᴴ J Y))` of the hermitian matrix
   `Yᴴ J Y`: with `x = I • (Yᴴ J Y)` they are `(x a b).re + (x a b).im`, divided by `√2` for `a ≠ b`.
-* `New.U J`: the group of matrices `g` with `gᴴ J g = J`; thus `U 1` is the unitary group.
-* `New.sphereDensity k r`: the number `2 π ^ k r ^ (k - 1) / (k - 1)!`.
+* `MatrixAlgebra.U J`: the group of matrices `g` with `gᴴ J g = J`; thus `U 1` is the unitary group.
+* `DiscreteSeries.sphereDensity k r`: the number `2 π ^ k r ^ (k - 1) / (k - 1)!`.
 
 ## Relation to the literature
 
@@ -52,9 +52,11 @@ group, Invent. Math. 130 (1997).
 
 /-! ## U(n) has mass one -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory Measure Fintype Real Complex Set ComplexOrder
 
@@ -128,7 +130,7 @@ lemma measurePreserving_normSq_sphereDensity [Nonempty κ] :
     ENNReal.ofReal_mul (by positivity), ← pow_mul, ENNReal.ofReal_pow (by positivity)]
 
 /-- The real coordinates of the hermitian matrix `w wᴴ` of rank at most one, in the same convention
-as `New.gramCoords`. -/
+as `DiscreteSeries.gramCoords`. -/
 noncomputable def outerCoords (w : n → ℂ) : Matrix n n ℝ := skewCoords (I • vecMulVec w (star w))
 
 @[fun_prop]
@@ -311,7 +313,7 @@ theorem exists_hasGramDensity :
     exact ⟨_, h_open.preimage φ.continuous, by simpa [h_one, outerCoords] using hW_one,
       by simpa only [h_const] using hW.succ e φ_vol (apply_gramCoords_joinCol e φ_apply)⟩
 
-/-- The compact unitary group `U(n)` has total mass one for the measure `New.haarU 1`, which is
+/-- The compact unitary group `U(n)` has total mass one for the measure `DiscreteSeries.haarU 1`, which is
 the `volume` of `U 1`. -/
 instance isProbabilityMeasure_haarU :
     IsProbabilityMeasure (volume : Measure (U (1 : Matrix n n ℂ))) where
@@ -345,7 +347,7 @@ instance : IsProbabilityMeasure (α := U (signMatrix (n := n) 1)) volume := by
   rw! [signMatrix_one]
   infer_instance
 
-end New
+end DiscreteSeries
 
 /-!
 ## Covering bounds for norm balls in U(J) and integrals of (2/‖j s y‖)^c
@@ -356,7 +358,7 @@ integral bound integrates it over the level sets of the norm.
 
 section HaarCovering
 
-open New U MeasureTheory ENNReal Fintype Matrix.Norms.L2Operator
+open U MeasureTheory ENNReal Fintype Matrix.Norms.L2Operator
 
 variable {n : Type} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ} [IsHermitianInvolution J]
   {S : Type} [Group S] [MeasurableSpace S]
@@ -366,7 +368,9 @@ instance : ProperSpace (U J) where
   isCompact_closedBall x r :=
     isClosedEmbedding_U.isCompact_preimage (isCompact_closedBall (x : Matrix n n ℂ) r)
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
 
 /-- Covering bound. For `D, R ≥ 1` and `3 D R² ≤ K`, the set where `‖j s * y‖ ≤ R` has measure
 at most `K ^ (2 n²)` times the measure of the set where `‖j s - 1‖ ≤ 1 / D`. Here `ν` is a
@@ -479,6 +483,7 @@ theorem lintegral_decay_le (ν : Measure S) [MeasurableMul S] [ν.IsMulRightInva
         rw [ENNReal.ofReal_mul (by positivity),
           ofReal_measureReal (measure_ball_ne_top_of_isProperMap ν hj 1)]
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end HaarCovering

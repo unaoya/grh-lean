@@ -15,14 +15,18 @@ Source: new. Cocycles obeying matrix-difference relations and their Artin–Rees
 method in this proof.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Matrix LinearMap Module Submodule Finsupp Ideal
 

@@ -12,6 +12,8 @@ public import NumberTheory.ProductFormula.PrimePadicIso
 An explicit multiplier with separate archimedean and p-adic bounds.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

@@ -23,13 +23,13 @@ that each step lowers the sum of the lengths by at least `1`.
   the tied Selmer groups of finitely many data short.
 
 Throughout, `E` is a number field with a chosen embedding into the algebraic closure `Ω` of `ℚ`
-(`New.EmbeddedNumberField`). From the first prime on, `E` is a CM field, `p` is a prime
-(`New.ThePrime`) and `S₀` is a finite set of finite places of `E`; for the Selmer data, `O` is the
-integer ring of a finite extension of `ℚ_p` (`New.PadicIntegerRing`).
+(`NumberFields.EmbeddedNumberField`). From the first prime on, `E` is a CM field, `p` is a prime
+(`NumberFields.ThePrime`) and `S₀` is a finite set of finite places of `E`; for the Selmer data, `O` is the
+integer ring of a finite extension of `ℚ_p` (`NumberFields.PadicIntegerRing`).
 
 Notions from other files:
-* `New.selmerModule ρ S K B`: locally constant cocycles for `ρ` with values in `Bⁿ`, unramified
-  outside `S` and obeying the linear relations `K`; `New.QuotSpan a` is the ring `O / a`.
+* `Selmer.selmerModule ρ S K B`: locally constant cocycles for `ρ` with values in `Bⁿ`, unramified
+  outside `S` and obeying the linear relations `K`; `NumberFields.QuotSpan a` is the ring `O / a`.
 * `GoodTwists.Selmer.SelmerDatum p S₀ g₀ O n`: a Galois lattice `T = Oⁿ` with local conditions, unramified
   outside a set `T.places ⊆ S₀`, on which `det(g - 1) ≠ 0` for `g = g₀, g₀^{-c}`.
   `T.tiedSelmer R J x i a` is its Selmer group modulo `a`, unramified outside `T.places ∪ R ∪ R̄`,
@@ -58,14 +58,16 @@ relative Selmer groups, and lifting irreducible Galois representations, 2021; Ma
 Diophantine stability, 2018; Darmon–Diamond–Taylor, Fermat's Last Theorem, 1995.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Module IsLocalRing LinearMap
 

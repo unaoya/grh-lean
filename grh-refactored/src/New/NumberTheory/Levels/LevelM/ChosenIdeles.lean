@@ -8,6 +8,8 @@ public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 Chosen local uniformisers define the ideles attached to the chosen places.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -37,7 +39,7 @@ lemma chosenIdele_apply_of_not_isChosen (hw : ¬D.IsChosen w) : D.chosenIdele.va
   have h_not_le : ¬span {D.piM} ≤ w.asIdeal := by rwa [span_singleton_le_iff_mem]
   exact (Modulus.generator_spec _).right.left w h_not_le
 
-/-- The finite idele α/β, with α the idele of the Weil data (`New.WeilData`) and β the
+/-- The finite idele α/β, with α the idele of the Weil data (`Weil.WeilData`) and β the
 conjugate of `chosenIdele`, which generates the ideal (π₀π₁); it generates the fractional ideal
 𝔞 = 𝔞₀/π₀π₁, where 𝔞₀ is the ideal of α. -/
 def ideleA : (𝔸f D.E)ˣ := WeilData.α / star D.chosenIdele

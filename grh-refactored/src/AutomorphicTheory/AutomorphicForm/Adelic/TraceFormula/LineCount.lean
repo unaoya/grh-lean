@@ -21,9 +21,11 @@ Notions from other files:
 Standard linear algebra.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix Finset
 
@@ -328,4 +330,4 @@ lemma KeepsLine.rootMultiplicity_charpoly (hM : KeepsLine i M) (h_zero : M i i =
 
 end Shape
 
-end New
+end AutomorphicForm

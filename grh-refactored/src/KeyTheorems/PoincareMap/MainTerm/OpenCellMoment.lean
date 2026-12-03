@@ -35,7 +35,7 @@ Notions from other files:
   `reduction` is onto, and size inequalities hold between b, M and ϖ, κ_v, N, the constant
   `scaledSiegelConst`, the second moments, the number of Bessel coordinates and an index.
 * `PoincareMap.BesselSeriesData.mainSecondMoment`: The real number `sourceDim`² / (`besselDegree` · mass), with the
-  mass `New.mass` of the genus of the standard lattice of rank dim V.
+  mass `UnitaryGroups.mass` of the genus of the standard lattice of rank dim V.
 * `PoincareMap.BesselSeriesData.termsOver` c s c': The terms over (c, s, c'): rational γ such that h_c⁻¹ γ h_c' lies
   in the stabiliser K of the lattice and has reduction s.
 
@@ -53,9 +53,11 @@ Relative trace formulae toward Bessel and Fourier–Jacobi periods, 2014; Siegel
 Theorie der quadratischen Formen, 1935.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section MainTermEstimate
 
@@ -63,7 +65,7 @@ open MeasureTheory Real Finset Matrix Filter Fintype RingHom Complex
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 

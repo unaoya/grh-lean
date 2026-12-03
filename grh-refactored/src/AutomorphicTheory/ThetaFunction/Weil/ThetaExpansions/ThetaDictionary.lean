@@ -13,15 +13,15 @@ public import AutomorphicTheory.Weil.HeisenbergRepresentation.HeisenbergModel
 For rational vectors `γ` in `Eⁿ`, with real images in `ℂ^(Φ × n)`, this file defines the Riemann
 form, the translations `T_γ` of functions on `ℂ^(Φ × n)` and the theta functions for a lattice.
 
-* `New.ratShift_ratShift`, `New.mem_star_smul_idealLattice_iff`, `New.signedShift_add`: the law of
+* `ThetaFunction.ratShift_ratShift`, `ThetaFunction.mem_star_smul_idealLattice_iff`, `ThetaFunction.signedShift_add`: the law of
   composition of the translations `T_γ`, the duality of `δ̄ 𝔞₀ⁿ` and `δ⁻¹ 𝔞₀ⁿ` for the Riemann form,
   and the signs that make the translations a homomorphism on `𝔞₀ⁿ`.
-* `New.Space.entireTheta_rho`: for a standard space, the Heisenberg translation `V.ϱ (finVec x)`,
+* `UnitaryGroups.Space.entireTheta_rho`: for a standard space, the Heisenberg translation `V.ϱ (finVec x)`,
   with `x = α⁻¹ γ` the finite image of a rational vector `γ`, acts on theta functions as `T_(-γ)`.
-* `New.Space.range_apply_finVec_eq_range_ratShift_entireTheta`: for a standard space and `φ` in the
+* `UnitaryGroups.Space.range_apply_finVec_eq_range_ratShift_entireTheta`: for a standard space and `φ` in the
   finite part, the values of `φ` at the finite adelic vectors are the values
   `T_γ (entireTheta φ) 0`.
-* `New.Space.isThetaFunction_iff`: for a standard space, the theta functions for `𝔞₀ⁿ` are the
+* `UnitaryGroups.Space.isThetaFunction_iff`: for a standard space, the theta functions for `𝔞₀ⁿ` are the
   multiples of the theta function of the vacuum, because the Riemann form on `𝔞₀ⁿ` is unimodular.
 
 Here `ℂ^(Φ × n)` stands for `InfinitePlace E × n → ℂ`, and `Φ w` is the embedding of `E` in `ℂ` that
@@ -45,11 +45,16 @@ functions. A principal polarization has one theta function up to a factor. Sourc
 functions, old and new, Theorem 3.5.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 open NumberField Complex ComplexConjugate Pointwise
 
-namespace New
+namespace ThetaFunction
 
 open WeilData stdLattice Space ThetaTori
 
@@ -373,45 +378,51 @@ section StandardSpace
 variable {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
   {F : (InfinitePlace E × n → ℂ) → ℂ} {ε : n → ℤˣ} (V : Space E n ε)
 
+open UnitaryGroups.Space in
 /-- The theta function of a vector, as a linear map. -/
-noncomputable def Space.entireThetaHom : 𝒮 V →ₗ[ℂ] (InfinitePlace E × n → ℂ) → ℂ where
+noncomputable def _root_.UnitaryGroups.Space.entireThetaHom : 𝒮 V →ₗ[ℂ] (InfinitePlace E × n → ℂ) → ℂ where
   toFun := entireTheta
   map_add' φ φ' := funext fun z ↦ by simp [entireTheta, add_div]
   map_smul' c φ := funext fun z ↦ by simp [entireTheta, mul_div_assoc]
 
-lemma Space.entireThetaHom_apply (φ : 𝒮 V) : V.entireThetaHom φ = entireTheta φ := rfl
+open UnitaryGroups.Space in
+lemma _root_.UnitaryGroups.Space.entireThetaHom_apply (φ : 𝒮 V) : V.entireThetaHom φ = entireTheta φ := rfl
 
+open UnitaryGroups.Space in
 /-- A vector `φ` in the space `𝒮 V` of the Weil representation of `V` is determined by its theta
 function `entireTheta φ` on `ℂ^(Φ × n)`. -/
-lemma Space.injective_entireThetaHom : Function.Injective V.entireThetaHom := by
+lemma _root_.UnitaryGroups.Space.injective_entireThetaHom : Function.Injective V.entireThetaHom := by
   refine (injective_iff_map_eq_zero _).2 fun φ hφ ↦ eq_zero_of_apply_realVec_eq_zero fun z ↦ ?_
   -- The denominator in the theta function is an exponential, so it does not vanish.
   simpa [entireThetaHom, entireTheta, Fock.realVac] using congrFun hφ z
 
+open UnitaryGroups.Space in
 /-- Let `V` be a space over a CM field `E` with Weil data. The theta function of its vacuum
 `V.vacElem` (the Gaussian times the twisted lattice indicator, as a vector of `𝒮 V`) is not
 identically zero. Here the theta function `entireTheta φ` of a vector `φ` sends `y` to the value of
 `φ` at the real adelic vector `y` divided by the Gaussian `exp (-|y|² / 2)`. -/
-lemma Space.entireTheta_vacElem_ne_zero : entireTheta V.vacElem ≠ 0 := fun h_zero ↦ by
+lemma _root_.UnitaryGroups.Space.entireTheta_vacElem_ne_zero : entireTheta V.vacElem ≠ 0 := fun h_zero ↦ by
   simpa [V.injective_entireThetaHom (h_zero.trans (map_zero _).symm)] using
     V.dataInner_vacElem_vacElem
 
 variable [V.IsStd]
 
+open UnitaryGroups.Space in
 /-- Let `V` be a standard space, meaning that all its signs are `+1` and its point is the identity,
 and let `γ` be a vector of `Eⁿ` with finite image `x = α⁻¹ γ`. For every vector `φ` of `𝒮 V`, the
 theta function of the translate of `φ` by the adelic vector `finVec x`, with finite part `α x = γ`
 and real part zero, is `ratShift (-γ)` of the theta function `entireTheta φ`, that is, its
 translate by minus the real image of `γ`, twisted by the exponential factor of the standard
 Hermitian form. -/
-lemma Space.entireTheta_rho (γ : n → E) (φ : 𝒮 V) :
+lemma _root_.UnitaryGroups.Space.entireTheta_rho (γ : n → E) (φ : 𝒮 V) :
     entireTheta (V.ϱ (finVec (finiteImage γ)) φ) = ratShift (-γ) (entireTheta φ) := by
   rw [entireTheta_translate_finiteImage γ V fockForm_apply, ratShift, realImage_neg]
 
+open UnitaryGroups.Space in
 /-- Let `V` be a standard space and let `φ` lie in its finite part, the span of the finite
 translates of the vacuum. The values of `φ` at the finite adelic vectors are the values at `0` of
 the translates `T_γ = ratShift γ` of the theta function of `φ`, for the rational vectors `γ`. -/
-lemma Space.range_apply_finVec_eq_range_ratShift_entireTheta {φ : 𝒮 V} (hφ : φ ∈ V.finitePart) :
+lemma _root_.UnitaryGroups.Space.range_apply_finVec_eq_range_ratShift_entireTheta {φ : 𝒮 V} (hφ : φ ∈ V.finitePart) :
     Set.range (fun x : n → 𝔸f E ↦ φ (finVec x)) =
       Set.range (fun γ : n → E ↦ ratShift γ (entireTheta φ) 0) := by
   -- The value of `φ` at `finVec (finiteImage (-γ))` is the value at `0` of the theta function of
@@ -433,13 +444,14 @@ lemma Space.range_apply_finVec_eq_range_ratShift_entireTheta {φ : 𝒮 V} (hφ 
   · rintro _ ⟨γ, rfl⟩
     exact ⟨finiteImage (-γ), (h_value γ).symm⟩
 
+open UnitaryGroups.Space in
 /-- Let `V` be a standard space (all signs `+1`, point the identity matrix), `φ` a vector of its
 Weil representation `𝒮 V`, and `γ` any vector of `Eⁿ` with finite image `x = α⁻¹ γ`, where `α` is
 the idele of the Weil data. The operator `V.finHeisenbergOp x` is the Heisenberg action `ϱ(α x)`
 scaled by the semicharacter `semichar x`. It sends the theta function `entireTheta φ` to
 `signedShift (-γ)` of it, namely its translate by `T_(-γ)` times the semicharacter at the finite
 image of `-γ`. -/
-lemma Space.entireTheta_finHeisenbergOp (γ : n → E) (φ : 𝒮 V) :
+lemma _root_.UnitaryGroups.Space.entireTheta_finHeisenbergOp (γ : n → E) (φ : 𝒮 V) :
     entireTheta (V.finHeisenbergOp (finiteImage γ) φ) = signedShift (-γ) (entireTheta φ) := by
   have h_smul : entireTheta (V.finHeisenbergOp (finiteImage γ) φ) =
       semichar (finiteImage γ) • entireTheta (V.ϱ (finVec (finiteImage γ)) φ) := by
@@ -447,8 +459,9 @@ lemma Space.entireTheta_finHeisenbergOp (γ : n → E) (φ : 𝒮 V) :
       map_smul]
   rw [h_smul, V.entireTheta_rho, signedShift_apply, map_neg, semichar_neg]
 
+open UnitaryGroups.Space in
 /-- For a standard space `V`, the theta function of the vacuum is a theta function for `𝔞₀ⁿ`. -/
-lemma Space.isThetaFunction_vacElem :
+lemma _root_.UnitaryGroups.Space.isThetaFunction_vacElem :
     IsThetaFunction (idealLattice E n) (entireTheta V.vacElem) := by
   refine ⟨differentiable_entireTheta (IsStd.signs_eq_one V) V.projReal_vacElem, fun γ hγ ↦ ?_⟩
   rw [← neg_neg γ, ← V.entireTheta_finHeisenbergOp,
@@ -538,11 +551,12 @@ lemma finrank_thetaSpace_realLattice
     h_sq.trans (AddSubgroup.relIndex_eq_one.2 (dualLattice_fockForm_le_realLattice h_AH))
   exact (pow_eq_one_iff.1 h_one).resolve_right two_ne_zero
 
+open UnitaryGroups.Space in
 /-- Let `V` be a standard space over the CM field `E` (all signs `+1`, point the identity matrix).
 A function `F` on `ℂ^(Φ × n)` is a theta function for the lattice `𝔞₀ⁿ` of `Eⁿ`, that is, entire
 and fixed by its signed translations, exactly when it is a multiple of the theta function of the
 vacuum vector of `V`. -/
-theorem Space.isThetaFunction_iff :
+theorem _root_.UnitaryGroups.Space.isThetaFunction_iff :
     IsThetaFunction (idealLattice E n) F ↔ ∃ c : ℂ, c • entireTheta V.vacElem = F := by
   -- The theta functions are those of the Hermitian form `B` on `ℂ^(Φ × n)` for the image of
   -- `𝔞₀ⁿ`. As this lattice is unimodular, their space is spanned by that of the vacuum.
@@ -566,4 +580,4 @@ theorem Space.isThetaFunction_iff :
 
 end StandardSpace
 
-end New
+end ThetaFunction

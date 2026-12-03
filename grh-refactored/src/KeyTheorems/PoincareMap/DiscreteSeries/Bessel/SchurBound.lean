@@ -8,27 +8,27 @@ public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.Basic
 This file collects tools for estimating integrals of Bessel functions. It writes σ(u) + conj σ(u⁻¹),
 for the sum σ(u) of simple root entries, as a trace against a fixed matrix. It proves abstract `L²`
 bounds for convolutions on a unimodular group, and shows that norms of Bessel functions are
-invariant under the Bessel subgroup `S = New.Shape.Form.besselS`.
+invariant under the Bessel subgroup `S = MatrixAlgebra.Shape.Form.besselS`.
 
 ## Main definitions and results
 
 * `PoincareMap.Filling.besselCharMatrix`, `PoincareMap.Filling.trace_besselCharMatrix_mul`: a fixed matrix C with
-  tr(C u) = σ(u) + conj σ(u⁻¹) for every isometry u of the form `New.Shape.Form.splitGram`.
-* `New.IsBoundedMeasurable.integral_inner_translate`: if `F * ψ = F` for an idempotent kernel `ψ`
+  tr(C u) = σ(u) + conj σ(u⁻¹) for every isometry u of the form `MatrixAlgebra.Shape.Form.splitGram`.
+* `Analysis.IsBoundedMeasurable.integral_inner_translate`: if `F * ψ = F` for an idempotent kernel `ψ`
   with `ψ 1 = d`, the inner products of the right translates of `F` are values of `ψ / d` times
   `‖F‖²`.
-* `New.IsIdempotentKernel.enorm_integral_convolve_sq_le`: Schur's bound for a family of vectors of a
+* `Analysis.IsIdempotentKernel.enorm_integral_convolve_sq_le`: Schur's bound for a family of vectors of a
   Hilbert space with these inner products.
-* `New.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le`: the bound for `F * x` convolved once
+* `Analysis.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le`: the bound for `F * x` convolved once
   more with an integrable function.
 * `PoincareMap.IsBesselFunction.enorm_besselS_mul`: the norm of `W (s y)` equals that of `W y` for `s` in
   `S`.
 
 Notions from other files:
 * `PoincareMap.convolve F x`: The function `y ↦ ∫ x a⁻¹ • F (y * a)`.
-* `New.IsIdempotentKernel ψ`: `ψ` is continuous and integrable, `ψ g⁻¹ = conj (ψ g)`, `ψ 1 ≠ 0`,
+* `Analysis.IsIdempotentKernel ψ`: `ψ` is continuous and integrable, `ψ g⁻¹ = conj (ψ g)`, `ψ 1 ≠ 0`,
   and `ψ * δ_t * ψ = (ψ t⁻¹ / ψ 1) ψ`.
-* `New.orbitMeasure ρ volume`: A measure on `G` against which a left `S`-invariant function has the
+* `Analysis.orbitMeasure ρ volume`: A measure on `G` against which a left `S`-invariant function has the
   same integral as on `S \ G`.
 
 ## Relation to the literature
@@ -45,23 +45,30 @@ sources.
 ## The sum of the simple root entries as a trace against a fixed matrix
 
 Let σ(u) = `PoincareMap.simpleRootSum` u be the sum of the entries of u just above the diagonal on the frame
-(e_0, …, e_{ϱ-1}, z) (`New.Shape.besselFrame`). Here A is a commutative star ring.
+(e_0, …, e_{ϱ-1}, z) (`MatrixAlgebra.Shape.besselFrame`). Here A is a commutative star ring.
 -/
+
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace Analysis.IsIdempotentKernel
+end Analysis.IsIdempotentKernel
+namespace Analysis.IsBoundedMeasurable
+end Analysis.IsBoundedMeasurable
 
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 namespace Filling
-open New.Filling
+open MatrixAlgebra.Filling UnitaryGroups.Filling
 
 open Matrix Finset
 
 
 /-- The matrix C, indexed by the Bessel index set, for which tr(C u) is the sum of the entries
 u_{j,j+1} on the frame (e_0, …, e_{ϱ-1}, z) plus the entries of J u in row `besselFrame a.succ` and
-column `eStar a`, for a : Fin ϱ. Here J = `New.Shape.Form.splitGram` T. -/
+column `eStar a`, for a : Fin ϱ. Here J = `MatrixAlgebra.Shape.Form.splitGram` T. -/
 noncomputable def besselCharMatrix {A : Type*} {𝔰 : Shape} [CommRing A] (T : 𝔰.Form A) :
     Matrix 𝔰.BesselIndex 𝔰.BesselIndex A :=
   of fun y x ↦
@@ -70,7 +77,7 @@ noncomputable def besselCharMatrix {A : Type*} {𝔰 : Shape} [CommRing A] (T : 
         if eStar a = y then T.splitGram (𝔰.besselFrame a.succ) x else 0)
 
 variable {A : Type} {𝔰 : Shape} [CommRing A] {T : 𝔰.Form A} [StarRing A]
-/-- For u in `T.G`, an isometry of the form, so J u = (u⁻¹)ᴴ J for J = `New.Shape.Form.splitGram` T,
+/-- For u in `T.G`, an isometry of the form, so J u = (u⁻¹)ᴴ J for J = `MatrixAlgebra.Shape.Form.splitGram` T,
 tr(Cu) = σ(u) + conj σ(u⁻¹), where C = `PoincareMap.Filling.besselCharMatrix` T and σ = `PoincareMap.simpleRootSum`
 sums the entries u_{j,j+1} on the frame. -/
 lemma trace_besselCharMatrix_mul (u : T.G) :
@@ -93,7 +100,7 @@ lemma trace_besselCharMatrix_mul (u : T.G) :
     simp [mul_apply]
   simp [h_trace, h_dual, simpleRootSum, sum_add_distrib]
 
-/-- On the Bessel subgroup S (`New.Shape.Form.besselS`), σ(u⁻¹) = −σ(u), where σ is the sum
+/-- On the Bessel subgroup S (`MatrixAlgebra.Shape.Form.besselS`), σ(u⁻¹) = −σ(u), where σ is the sum
 `PoincareMap.simpleRootSum` of the entries just above the diagonal on the frame. -/
 lemma simpleRootSum_inv (u : T.G) (hu : u ∈ besselS) : simpleRootSum u⁻¹ = -simpleRootSum u := by
   -- `simpleRootSum` is additive on `besselS` and vanishes at `1 ∈ besselH`.
@@ -133,9 +140,10 @@ lemma lintegral_enorm_sq (hF_int : Integrable F ν) (h_top : MemLp F ∞ ν) :
   have h_sq_int := hF_int.norm.mul_of_top_left h_top.norm
   simpa [sq] using (ofReal_integral_norm_eq_lintegral_enorm h_sq_int).symm
 
+open Analysis.IsIdempotentKernel in
 /-- Schur's orthogonality relation for an idempotent kernel `ψ`:
 `∫ ψ a⁻¹ * ψ (g * (a * y)) da = ψ g / ψ 1 * ψ y`, where `ψ a⁻¹ = conj (ψ a)`. -/
-theorem _root_.New.IsIdempotentKernel.integral_inv_mul_translate [(volume : Measure G).IsMulRightInvariant]
+theorem _root_.Analysis.IsIdempotentKernel.integral_inv_mul_translate [(volume : Measure G).IsMulRightInvariant]
     [LocallyCompactSpace G] [PolishSpace G] (hψ : IsIdempotentKernel ψ) (g y : G) :
     ∫ a : G, ψ a⁻¹ * ψ (g * (a * y)) = ψ g / ψ 1 * ψ y := by
   -- The convolution identity of the kernel, after the substitution `a ↦ a⁻¹`.
@@ -161,10 +169,11 @@ theorem integrable_convolve (hx : Integrable x) (hz : Integrable z) :
     Integrable (convolve x z) :=
   (integral_skew_product (map_mul_right_eq_self _) (hz.comp_inv.mul_prod hx)).1
 
+open Analysis.IsBoundedMeasurable in
 /-- On a second countable locally compact group G with two-sided Haar measure, for F : G → E
 bounded and strongly measurable, E a Hilbert space, and x integrable, y ↦ ∫ x(a⁻¹) F(ya) da
 is continuous. -/
-theorem _root_.New.IsBoundedMeasurable.continuous_convolve (hF : IsBoundedMeasurable F)
+theorem _root_.Analysis.IsBoundedMeasurable.continuous_convolve (hF : IsBoundedMeasurable F)
     (hx : Integrable x) : Continuous (convolve F x) := by
   -- `convolve F x y` pairs the translate by `y` of `a ↦ x a⁻¹` in `L¹` with `F` in `L^∞`, and
   -- translation is continuous in `L¹`.
@@ -181,26 +190,29 @@ theorem _root_.New.IsBoundedMeasurable.continuous_convolve (hF : IsBoundedMeasur
       rw [← integral_mul_left_eq_self _ y]
       simp [convolve]
 
+open Analysis.IsBoundedMeasurable in
 /-- The convolution of a bounded strongly measurable function with an integrable function is
 bounded and strongly measurable. -/
-theorem _root_.New.IsBoundedMeasurable.convolve_right (hF : IsBoundedMeasurable F) (hx : Integrable x) :
+theorem _root_.Analysis.IsBoundedMeasurable.convolve_right (hF : IsBoundedMeasurable F) (hx : Integrable x) :
     IsBoundedMeasurable (convolve F x) := by
   obtain ⟨C, hC⟩ := hF.bounded
   refine ⟨(hF.continuous_convolve hx).stronglyMeasurable, ∫ a : G, ‖x a⁻¹‖ * C, fun y ↦
     norm_integral_le_of_norm_le (hx.comp_inv.norm.mul_const C) (.of_forall fun a ↦ ?_)⟩
   grw [norm_smul, hC]
 
+open Analysis.IsBoundedMeasurable in
 omit [(volume : Measure G).IsMulRightInvariant] [LocallyCompactSpace G] [PolishSpace G]
   [(volume : Measure G).IsHaarMeasure] [CompleteSpace E] in
 /-- For bounded strongly measurable `F` and integrable `x`, the function `a ↦ x a • F (y * a)` is
 integrable. -/
-theorem _root_.New.IsBoundedMeasurable.integrable_smul (hF : IsBoundedMeasurable F) (hx : Integrable x)
+theorem _root_.Analysis.IsBoundedMeasurable.integrable_smul (hF : IsBoundedMeasurable F) (hx : Integrable x)
     (y : G) : Integrable fun a : G ↦ x a • F (y * a) :=
   hx.smul_of_top_left (hF.comp (measurable_const_mul y)).memLp_top
 
+open Analysis.IsBoundedMeasurable in
 /-- Convolution is associative, `(F * x) * z = F * (x * z)`, for bounded strongly measurable `F`
 and integrable `x` and `z`. -/
-theorem _root_.New.IsBoundedMeasurable.convolve_assoc (hF : IsBoundedMeasurable F) (hx : Integrable x)
+theorem _root_.Analysis.IsBoundedMeasurable.convolve_assoc (hF : IsBoundedMeasurable F) (hx : Integrable x)
     (hz : Integrable z) : convolve (convolve F x) z = convolve F (convolve x z) := by
   ext y
   -- Second part of `integral_conv`: two successive averages of the bounded function `F (y * ·)`
@@ -212,11 +224,12 @@ theorem _root_.New.IsBoundedMeasurable.convolve_assoc (hF : IsBoundedMeasurable 
 
 section Translates
 
+open Analysis.IsBoundedMeasurable in
 omit [CompleteSpace E] [SFinite ν] in
 /-- Let `F` be bounded and strongly measurable, with `F (s * y) = c s • F y` for `s` in the subgroup
 `S`, where `|c g| = 1` for all `g : G`. Then a right translation does not change the distribution
-of `‖F‖` for the measure `ν` on `G` that integrates over `S \ G` (`New.orbitMeasure`). -/
-theorem _root_.New.IsBoundedMeasurable.identDistrib_norm_translate (hν : orbitMeasure ρ volume = ν)
+of `‖F‖` for the measure `ν` on `G` that integrates over `S \ G` (`Analysis.orbitMeasure`). -/
+theorem _root_.Analysis.IsBoundedMeasurable.identDistrib_norm_translate (hν : orbitMeasure ρ volume = ν)
     (hc : ∀ s : G, ‖c s‖ = 1) (hF : IsBoundedMeasurable F)
     (hF_left : ∀ s ∈ S, ∀ y : G, F (s * y) = c s • F y) (g : G) :
     ProbabilityTheory.IdentDistrib (fun y : G ↦ ‖F (y * g)‖) (fun y : G ↦ ‖F y‖) ν ν := by
@@ -225,11 +238,12 @@ theorem _root_.New.IsBoundedMeasurable.identDistrib_norm_translate (hν : orbitM
     hF.stronglyMeasurable.norm.measurable
   rw [Subgroup.smul_def, smul_eq_mul, hF_left _ s.2, norm_smul, hc, one_mul]
 
+open Analysis.IsBoundedMeasurable in
 omit [CompleteSpace E] in
 /-- If `x` is integrable and `F` is bounded, transforms under `S` by factors `c s` of modulus one
 and is integrable for the measure `ν` of `S \ G`, then `(a, y) ↦ x a⁻¹ • F (y * a)` is integrable
 for `volume.prod ν`. -/
-theorem _root_.New.IsBoundedMeasurable.integrable_prod_translate (hν : orbitMeasure ρ volume = ν)
+theorem _root_.Analysis.IsBoundedMeasurable.integrable_prod_translate (hν : orbitMeasure ρ volume = ν)
     (hc : ∀ s : G, ‖c s‖ = 1) (hF : IsBoundedMeasurable F)
     (hF_left : ∀ s ∈ S, ∀ y : G, F (s * y) = c s • F y) (hF_int : Integrable F ν)
     (hx : Integrable x) :
@@ -246,11 +260,12 @@ theorem _root_.New.IsBoundedMeasurable.integrable_prod_translate (hν : orbitMea
   · simp only [norm_smul, integral_const_mul, (shift _).integral_eq]
     exact hx.comp_inv.norm.mul_const _
 
+open Analysis.IsBoundedMeasurable in
 /-- Let `F` be bounded, integrable for the measure `ν` of `S \ G` and transform under `S` by
 factors `c s` of modulus one, and let `x` be integrable. Then the `ν`-pairing with a bounded
 strongly measurable function `h` commutes with the convolution `F * x` (`PoincareMap.convolve`):
 `∫ ⟪h y, (F * x) y⟫ ∂ν = ∫ x a⁻¹ * (∫ ⟪h y, F (y * a)⟫ ∂ν) da`. -/
-theorem _root_.New.IsBoundedMeasurable.integral_inner_convolve (hν : orbitMeasure ρ volume = ν)
+theorem _root_.Analysis.IsBoundedMeasurable.integral_inner_convolve (hν : orbitMeasure ρ volume = ν)
     (hc : ∀ s : G, ‖c s‖ = 1) (hF : IsBoundedMeasurable F)
     (hF_left : ∀ s ∈ S, ∀ y : G, F (s * y) = c s • F y) (hF_int : Integrable F ν)
     (hx : Integrable x) {h : G → E} (hh : IsBoundedMeasurable h) :
@@ -268,11 +283,12 @@ theorem _root_.New.IsBoundedMeasurable.integral_inner_convolve (hν : orbitMeasu
     _ = ∫ a, ∫ y, ⟪h y, x a⁻¹ • F (y * a)⟫_ℂ ∂ν := (integral_integral_swap h_int).symm
     _ = _ := by simp only [inner_smul_right, integral_const_mul]
 
+open Analysis.IsBoundedMeasurable in
 /-- Let `F * ψ = F` for an idempotent kernel `ψ` with `ψ 1 = d`, where `F` is bounded, transforms
 under `S` by factors `c s` of modulus one and is integrable for the measure `ν` of `S \ G`. Then
 the inner product in `L²(ν)` of the right translates of `F` by `a` and `b` is `ψ (a⁻¹ b) / d`
 times the squared norm of `F`. -/
-theorem _root_.New.IsBoundedMeasurable.integral_inner_translate (hν : orbitMeasure ρ volume = ν)
+theorem _root_.Analysis.IsBoundedMeasurable.integral_inner_translate (hν : orbitMeasure ρ volume = ν)
     (hc : ∀ s : G, ‖c s‖ = 1) (hF : IsBoundedMeasurable F) {d : ℝ}
     (hF_left : ∀ s ∈ S, ∀ y : G, F (s * y) = c s • F y) (hF_int : Integrable F ν)
     (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hF_conv : convolve F ψ = F) (a b : G) :
@@ -322,17 +338,19 @@ theorem _root_.New.IsBoundedMeasurable.integral_inner_translate (hν : orbitMeas
 
 end Translates
 
+open Analysis.IsBoundedMeasurable in
 /-- The average of the values of `F * x` against an integrable function `z` is the value at `1` of
 the convolution of `F` with `x * (a ↦ z a⁻¹)`. -/
-theorem _root_.New.IsBoundedMeasurable.integral_smul_convolve (hF : IsBoundedMeasurable F)
+theorem _root_.Analysis.IsBoundedMeasurable.integral_smul_convolve (hF : IsBoundedMeasurable F)
     (hx : Integrable x) (hz : Integrable z) :
     ∫ g : G, z g • convolve F x g = convolve F (convolve x fun a : G ↦ z a⁻¹) 1 := by
   rw [← hF.convolve_assoc hx hz.comp_inv]
   simp [convolve]
 
+open Analysis.IsBoundedMeasurable in
 /-- For bounded strongly measurable `F` and integrable `x`, the inner product with a fixed vector
 commutes with the integral `convolve F x g = ∫ x a⁻¹ • F (g * a)`. -/
-theorem _root_.New.IsBoundedMeasurable.inner_convolve (hF : IsBoundedMeasurable F) (hx : Integrable x)
+theorem _root_.Analysis.IsBoundedMeasurable.inner_convolve (hF : IsBoundedMeasurable F) (hx : Integrable x)
     (u : E) (g : G) : ⟪u, convolve F x g⟫_ℂ = ∫ a : G, x a⁻¹ * ⟪u, F (g * a)⟫_ℂ := by
   simp [convolve, ← integral_inner (hF.integrable_smul hx.comp_inv g), inner_smul_right]
 
@@ -350,10 +368,12 @@ theorem continuous_of_inner_eq {w : G → E} {k : G → ℂ} (hk : Continuous k)
   have h_cont : Continuous fun b : G ↦ √(2 * (k 1).re - 2 * (k (b⁻¹ * a)).re) := by fun_prop
   simpa [h_norm] using h_cont.tendsto a
 
+open Analysis.IsIdempotentKernel in
+open Analysis.IsIdempotentKernel in
 /-- Schur's orthogonality relation on `G`: if `ψ` is a bounded idempotent kernel with `ψ 1 = d` and
 `x` is integrable with `ψ * x = x`, then `∫ x (a⁻¹ g) * conj (x (b⁻¹ g)) dg` is
 `ψ (a⁻¹ * b) / d` times the squared `L²` norm of `x`. -/
-theorem _root_.New.IsIdempotentKernel.integral_mul_conj_translate (hx : Integrable x)
+theorem _root_.Analysis.IsIdempotentKernel.integral_mul_conj_translate (hx : Integrable x)
     (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hψ_bdd : IsBoundedMeasurable ψ)
     (hx_conv : convolve ψ x = x) (a b : G) :
     ∫ g : G, x (a⁻¹ * g) * starRingEnd ℂ (x (b⁻¹ * g)) =
@@ -380,7 +400,7 @@ omit [(volume : Measure G).IsMulRightInvariant] [LocallyCompactSpace G]
   [(volume : Measure G).IsHaarMeasure] [CompleteSpace E] in
 /-- If `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q` for an idempotent kernel `ψ` with `ψ 1 = d`, then `w` is
 strongly measurable and bounded: it is continuous and `‖w a‖ ^ 2 = q`. -/
-theorem _root_.New.IsIdempotentKernel.isBoundedMeasurable_of_inner_eq (hψ : IsIdempotentKernel ψ)
+theorem _root_.Analysis.IsIdempotentKernel.isBoundedMeasurable_of_inner_eq (hψ : IsIdempotentKernel ψ)
     (hψ_one : ψ 1 = d) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) : IsBoundedMeasurable w := by
   have w_cont : Continuous w :=
@@ -390,10 +410,11 @@ theorem _root_.New.IsIdempotentKernel.isBoundedMeasurable_of_inner_eq (hψ : IsI
     simp [← hψ_one, hψ.apply_one_ne_zero]
   exact ⟨w_cont.stronglyMeasurable, √q, fun a ↦ Real.le_sqrt_of_sq_le (h_norm a).le⟩
 
+open Analysis.IsIdempotentKernel in
 /-- Let `ψ` be an idempotent kernel with `ψ 1 = d`, `x` integrable with `ψ * x = x`, and
 `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`. Then the coefficient of `convolve w x g` with `w a` is
 `q / d * x (a⁻¹ * g)`. -/
-theorem _root_.New.IsIdempotentKernel.inner_convolve_eq (hx : Integrable x) (hψ : IsIdempotentKernel ψ)
+theorem _root_.Analysis.IsIdempotentKernel.inner_convolve_eq (hx : Integrable x) (hψ : IsIdempotentKernel ψ)
     (hψ_one : ψ 1 = d) (hx_conv : convolve ψ x = x) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) (a g : G) :
     ⟪w a, convolve w x g⟫_ℂ = q / d * x (a⁻¹ * g) := by
@@ -404,10 +425,11 @@ theorem _root_.New.IsIdempotentKernel.inner_convolve_eq (hx : Integrable x) (hψ
       simp [hw, convolve, ← integral_const_mul, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
     _ = q / d * x (a⁻¹ * g) := by rw [hx_conv]
 
+open Analysis.IsIdempotentKernel in
 /-- For an idempotent kernel `ψ` with `ψ 1 = d`, an integrable `x` with `ψ * x = x` and vectors
 with `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`, the squared norm of `convolve w x 1` is
 `‖x‖₂ ^ 2 * q / d`. -/
-theorem _root_.New.IsIdempotentKernel.norm_convolve_sq (hx : Integrable x) (hψ : IsIdempotentKernel ψ)
+theorem _root_.Analysis.IsIdempotentKernel.norm_convolve_sq (hx : Integrable x) (hψ : IsIdempotentKernel ψ)
     (hψ_one : ψ 1 = d) (hx_conv : convolve ψ x = x) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) :
     ‖convolve w x 1‖ ^ 2 = (∫ y : G, ‖x y‖ ^ 2) / d * q := by
@@ -427,10 +449,11 @@ theorem _root_.New.IsIdempotentKernel.norm_convolve_sq (hx : Integrable x) (hψ 
       simp only [h_point, integral_complex_ofReal, integral_mul_const, integral_div,
         integral_inv_eq_self fun y : G ↦ ‖x y‖ ^ 2]
 
+open Analysis.IsIdempotentKernel in
 /-- Let `ψ` be an idempotent kernel with `ψ 1 = d`, `x` integrable with `ψ * x = x`, and
 `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`. For `u` in the span of the `w a`, the coefficient
 `g ↦ ⟪u, convolve w x g⟫` is integrable. -/
-theorem _root_.New.IsIdempotentKernel.integrable_inner_convolve (hx : Integrable x)
+theorem _root_.Analysis.IsIdempotentKernel.integrable_inner_convolve (hx : Integrable x)
     (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hx_conv : convolve ψ x = x) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) {u : E}
     (hu : u ∈ Submodule.span ℂ (Set.range w)) :
@@ -443,11 +466,12 @@ theorem _root_.New.IsIdempotentKernel.integrable_inner_convolve (hx : Integrable
   | add u u' _ _ h h' => simpa only [inner_add_left] using h.fun_add h'
   | smul t u _ h => simpa only [inner_smul_left] using h.const_mul _
 
+open Analysis.IsIdempotentKernel in
 /-- Schur's orthogonality relation for the translates of `v = convolve w x 1` and finite
 combinations `u`, `u'` of the vectors `w a`: `∫ ⟪u, convolve w x g⟫ * ⟪convolve w x g, u'⟫ dg` is
 `‖v‖ ^ 2 / d * ⟪u, u'⟫`. Here `ψ` is a bounded idempotent kernel with `ψ 1 = d`, `x` is integrable
 with `ψ * x = x`, and `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`. -/
-theorem _root_.New.IsIdempotentKernel.integral_inner_convolve_mul (hx : Integrable x)
+theorem _root_.Analysis.IsIdempotentKernel.integral_inner_convolve_mul (hx : Integrable x)
     (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hψ_bdd : IsBoundedMeasurable ψ)
     (hx_conv : convolve ψ x = x) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) {u u' : E}
@@ -501,11 +525,12 @@ theorem enorm_sq_le_of_forall_mem_inner_sq_le {H : Submodule ℂ E} {V : E} {B :
   · simp [h_zero]
   exact (ENNReal.mul_le_mul_iff_left h_ne (by simp)).1 h_self
 
+open Analysis.IsIdempotentKernel in
 /-- **Schur's bound.** Let `ψ` be a bounded idempotent kernel with `ψ 1 = d`, `x` integrable with
 `ψ * x = x`, and `⟪w a, w b⟫ = ψ (a⁻¹ * b) / d * q`. The average of the translates of
 `v = convolve w x 1` against an integrable function `z` has squared norm at most
 `‖v‖ ^ 2 ‖z‖₂ ^ 2 / d`. -/
-theorem _root_.New.IsIdempotentKernel.enorm_integral_convolve_sq_le (hx : Integrable x)
+theorem _root_.Analysis.IsIdempotentKernel.enorm_integral_convolve_sq_le (hx : Integrable x)
     (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hψ_bdd : IsBoundedMeasurable ψ)
     (hx_conv : convolve ψ x = x) {w : G → E} {q : ℝ}
     (hw : ∀ a b : G, ⟪w a, w b⟫_ℂ = ψ (a⁻¹ * b) / d * q) (hz : Integrable z) :
@@ -551,20 +576,22 @@ end Orbit
 
 /-! ### Schur's bound in `L²(S ∖ G)` -/
 
+open Analysis.IsBoundedMeasurable in
 omit [SFinite ν] [CompleteSpace E] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [(volume : Measure G).IsMulRightInvariant] [LocallyCompactSpace G] [PolishSpace G] [BorelSpace G]
   [(volume : Measure G).IsHaarMeasure] [InnerProductSpace ℂ E] in
 /-- A bounded measurable function that is integrable for `ν` is square integrable for `ν`. -/
-theorem _root_.New.IsBoundedMeasurable.memLp_two {f : G → E} (hf : IsBoundedMeasurable f)
+theorem _root_.Analysis.IsBoundedMeasurable.memLp_two {f : G → E} (hf : IsBoundedMeasurable f)
     (h_int : Integrable f ν) : MemLp f 2 ν :=
   (memLp_two_iff_integrable_sq_norm h_int.1).2
     ((h_int.norm.mul_of_top_left hf.memLp_top.norm).congr (.of_forall fun _ ↦ (sq _).symm))
 
+open Analysis.IsIdempotentKernel in
 omit [IsTopologicalGroup G] [(volume : Measure G).IsMulRightInvariant] [LocallyCompactSpace G]
   [PolishSpace G] [BorelSpace G] [(volume : Measure G).IsHaarMeasure] in
 /-- The value at `1` of an idempotent kernel, if real, is nonnegative: it is the integral of the
 squared absolute value of the kernel. -/
-theorem _root_.New.IsIdempotentKernel.apply_one_nonneg (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) :
+theorem _root_.Analysis.IsIdempotentKernel.apply_one_nonneg (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) :
     0 ≤ d := by
   have h : (d : ℂ) = (∫ g : G, ‖ψ g‖ ^ 2 : ℝ) := by
     simpa [hψ_one, hψ.apply_inv, Complex.mul_conj', ← integral_complex_ofReal] using
@@ -572,6 +599,7 @@ theorem _root_.New.IsIdempotentKernel.apply_one_nonneg (hψ : IsIdempotentKernel
   rw [Complex.ofReal_injective h]
   positivity
 
+open Analysis.IsBoundedMeasurable in
 /-- Schur's bound in `L²(S ∖ G)`, for the vector `F * x` in the closed span of the right translates
 of `F`, where `G` is a locally compact Polish group with Haar measure `volume`. Here
 `ν = orbitMeasure ρ volume` is a measure on `G` that integrates over `S ∖ G`, for an s-finite,
@@ -580,7 +608,7 @@ is integrable for `ν` and transforms under `S` by factors `c s` of modulus one;
 idempotent kernel with `ψ 1 = d` and `F * ψ = F`; the integrable `x` has `ψ * x = x`; and `z` is any
 integrable function on `G`. The squared `ν`-norm of `(F * x) * (a ↦ z a⁻¹)` is then at most
 `‖x‖₂ ^ 2 ‖F‖₂ ^ 2 ‖z‖₂ ^ 2 / d ^ 2`. -/
-theorem _root_.New.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le
+theorem _root_.Analysis.IsBoundedMeasurable.lintegral_sq_convolve_convolve_le
     (hν : orbitMeasure ρ volume = ν) (hc : ∀ s : G, ‖c s‖ = 1) (hF : IsBoundedMeasurable F)
     {d : ℝ} (hF_left : ∀ s ∈ S, ∀ y : G, F (s * y) = c s • F y) (hF_int : Integrable F ν)
     (hx : Integrable x) (hψ : IsIdempotentKernel ψ) (hψ_one : ψ 1 = d) (hF_conv : convolve F ψ = F)
@@ -641,9 +669,9 @@ end BesselSchurBound
 ## Left invariance of norms of Bessel functions under the Bessel subgroup
 
 A Bessel function (`PoincareMap.IsBesselFunction rep W`) is a bounded strongly measurable vector-valued
-function on `New.Shape.G₁` that transforms on the left by a character under the unipotent group
-`New.Shape.Form.besselU` and by the unitary representation `rep` under `PoincareMap.RealPlace.embedH`.
-Together these generate the Bessel subgroup `S = New.Shape.Form.besselS`.
+function on `MatrixAlgebra.Shape.G₁` that transforms on the left by a character under the unipotent group
+`MatrixAlgebra.Shape.Form.besselU` and by the unitary representation `rep` under `PoincareMap.RealPlace.embedH`.
+Together these generate the Bessel subgroup `S = MatrixAlgebra.Shape.Form.besselS`.
 -/
 
 namespace PoincareMap

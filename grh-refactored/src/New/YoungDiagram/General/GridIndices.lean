@@ -13,6 +13,8 @@ Their index types have successive numberings induced from a numbering of that ba
 Source: undetermined.
 -/
 
+open DiscreteSeries MatrixAlgebra
+
 @[expose] public section
 
 namespace New

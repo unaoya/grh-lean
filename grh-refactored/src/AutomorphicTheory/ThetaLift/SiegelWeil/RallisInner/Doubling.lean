@@ -7,33 +7,33 @@ public import AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries.VacuumCoef
 /-!
 # Doubling: clean data, the doubling identity and the inner product formula
 
-This file defines the doubled datum `New.SiegelWeil.doubleDatum` on `Hom(S ⊕ S⁻, T)`, clean data
-(`New.SiegelWeil.IsClean`) and sharp data (`New.SiegelWeil.IsSharp`), for hermitian spaces `S`,
+This file defines the doubled datum `ThetaLift.SiegelWeil.doubleDatum` on `Hom(S ⊕ S⁻, T)`, clean data
+(`ThetaLift.SiegelWeil.IsClean`) and sharp data (`ThetaLift.SiegelWeil.IsSharp`), for hermitian spaces `S`,
 `T` of ranks `n`, `m`. It applies Siegel–Weil to `S ⊕ S⁻` to prove the doubling identity for
 `2 n < m`. It then integrates that identity to the inner product formula before the choice of a
 sharp datum. It also computes the coefficient of a vacuum at points supported above a set of
-places (`New.SiegelWeil.weilMatrixCoeff_mul`) and constructs an integral isotropic frame.
-Conventions: `New.G E s` is the adelic unitary group, a pair of an archimedean and a finite part;
-`New.pairWeil S T a b` is the twisted Weil representation of `U(S) × U(T)` on the data
-`𝒮 (S.hom T)`, with inner product `New.Space.dataInner`; `New.localLevel n A` consists of the
-finite points that are integral at the places of `A`, and `New.stdLevel E n` of those integral at
+places (`ThetaLift.SiegelWeil.weilMatrixCoeff_mul`) and constructs an integral isotropic frame.
+Conventions: `UnitaryGroups.G E s` is the adelic unitary group, a pair of an archimedean and a finite part;
+`Weil.pairWeil S T a b` is the twisted Weil representation of `U(S) × U(T)` on the data
+`𝒮 (S.hom T)`, with inner product `UnitaryGroups.Space.dataInner`; `UnitaryGroups.localLevel n A` consists of the
+finite points that are integral at the places of `A`, and `UnitaryGroups.stdLevel E n` of those integral at
 all places, the stabiliser of `Ô ^ n`.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.integral_conj_theta_mul_theta`: the doubling identity for `2 n < m`:
-  apply Siegel–Weil (`New.SiegelWeil.siegel_weil`) to `S ⊕ S⁻`; for a clean datum
-  (`New.SiegelWeil.IsClean`) only the Lagrangians that are graphs of isometries contribute
-  (`New.SiegelWeil.exists_graph_eq_of_zeroTerm_ne_zero`, `New.SiegelWeil.zeroTerm_graphSplitting`).
-* `New.SiegelWeil.inner_product_formula`: Rallis' inner product formula, obtained by integrating
+* `ThetaLift.SiegelWeil.integral_conj_theta_mul_theta`: the doubling identity for `2 n < m`:
+  apply Siegel–Weil (`ThetaLift.SiegelWeil.siegel_weil`) to `S ⊕ S⁻`; for a clean datum
+  (`ThetaLift.SiegelWeil.IsClean`) only the Lagrangians that are graphs of isometries contribute
+  (`ThetaLift.SiegelWeil.exists_graph_eq_of_zeroTerm_ne_zero`, `ThetaLift.SiegelWeil.zeroTerm_graphSplitting`).
+* `ThetaLift.SiegelWeil.inner_product_formula`: Rallis' inner product formula, obtained by integrating
   the doubling identity against two functions on `[U(S)]`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by signs s, a matrix J over E and x in GL_n(𝔸)
+* `UnitaryGroups.Space`: a hermitian space with a point, given by signs s, a matrix J over E and x in GL_n(𝔸)
   with xᴴJx equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.SiegelWeil.Lagrangian.zeroTerm`: the term of a Lagrangian L in the Siegel–Weil formula, the
+* `ThetaLift.SiegelWeil.Lagrangian.zeroTerm`: the term of a Lagrangian L in the Siegel–Weil formula, the
   value at 0 in the Schrödinger model of a complete splitting along L.
-* `New.Space.projOn`: the mean of the finite Heisenberg operators of the integral vectors above a
+* `UnitaryGroups.Space.projOn`: the mean of the finite Heisenberg operators of the integral vectors above a
   set A of places and its conjugate; the data that it fixes are the vacua above A.
 
 ## Relation to the literature
@@ -45,6 +45,8 @@ S. Rallis, L-functions and the oscillator representation, LNM 1245 (1987); J.-S.
 Eischen–Harris–Li–Skinner 4.1.4.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -55,7 +57,8 @@ section InnerProductFormula
 
 open Matrix MeasureTheory Filter ComplexConjugate Kronecker
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open WeilData Fintype Space Prod Lagrangian G Splitting Gf stdLattice Valued
 
@@ -115,7 +118,7 @@ def cosetTerm (M : ℕ) (b : AutChar E) (A : Set (FinPlace E)) {e : GInf E s →
 `Ψ ⊗ f = (S.hom T).schrodingerOp A Ψ f`, where `A` is a set of places disjoint from its conjugate,
 `Ψ` is Schwartz–Bruhat above `A`, and at some place `w` every matrix `y` with `Ψ y ≠ 0` has a left
 inverse. In both cases the only Lagrangians with a nonzero term are graphs
-(`New.SiegelWeil.exists_graph_eq_of_zeroTerm_ne_zero`). -/
+(`ThetaLift.SiegelWeil.exists_graph_eq_of_zeroTerm_ne_zero`). -/
 def IsClean (F : 𝒮 (S.hom T)) : Prop :=
   (∀ i j : n, s i = s j) ∨
   ∃ (A : Set (FinPlace E)) (Ψ : (m × n → 𝔸f E) → ℂ) (w : FinPlace E) (f : 𝒮 (S.hom T)),
@@ -130,7 +133,7 @@ equals `⟨F, F⟩` if `g ∈ J ∩ K₀` and is zero otherwise, and the quotien
 `[K₀ : J ∩ K₀]` is the constant `c`. Also `⟨F, F⟩ ≠ 0`, and for each vector `v` of the Fock model
 the datum `v ⊗ F = integrated (S.hom T) v F` is clean and a vacuum off `S₀`. The datum `Ψ ⊗ vac` of
 a sharp function `Ψ` modulo `𝔪` has these properties if `𝔪 ≠ (1)` or all signs of `S` agree
-(`New.SiegelWeil.IsSharpFn.isSharp`). -/
+(`ThetaLift.SiegelWeil.IsSharpFn.isSharp`). -/
 structure IsSharp (b : AutChar E) (S₀ : Set (FinPlace E)) (F : 𝒮 (S.hom T)) (J : Subgroup (Gf E n))
     (c : ℂ) : Prop where
   /-- The inner product `⟨F, F⟩` is not zero. -/
@@ -658,7 +661,7 @@ lemma exists_integral_isotropic_frame (h_rank : 2 * card n ≤ card m) :
     exact h_entry.trans (by simp [ε, star_normNegOne_mul_self])
   · simp [col, funext_iff, eq_comm, Pi.single_apply]
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil
 
 end InnerProductFormula
 

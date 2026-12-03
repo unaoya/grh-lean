@@ -6,7 +6,7 @@ public import AutomorphicTheory.Weil.DualPair.WeilAction
 /-!
 # Weil representation of unitary pairs: finite action, sums, negation and change of point
 
-This file studies the Weil representation `New.pairWeil` S T a b of a pair of unitary groups on
+This file studies the Weil representation `Weil.pairWeil` S T a b of a pair of unitary groups on
 data on Hom(S,T). Here S and T are hermitian spaces of ranks n and n′, Hom(S,T) is the space of
 n′ × n matrices, and θ denotes the theta functional. The file describes the action of finite points
 on named data. It also describes the behaviour of the action and of θ when a space is split as a
@@ -14,27 +14,36 @@ sum, when the form of one space is negated, and when a point is moved.
 
 ## Main definitions and results
 
-* `New.pairWeil_schrodingerOp_of_mem_supportedOn`: a pair supported on `A` and its conjugate
-  (`New.Gf.supportedOn`) replaces `Ψ` by `Ψ (h⁻¹ · g)`, up to an explicit scalar.
-* `New.pairWeil_schrodingerOp_of_mem`: an integral pair (`New.stdLevel`) moves `Ψ` and the vector
+* `Weil.pairWeil_schrodingerOp_of_mem_supportedOn`: a pair supported on `A` and its conjugate
+  (`UnitaryGroups.Gf.supportedOn`) replaces `Ψ` by `Ψ (h⁻¹ · g)`, up to an explicit scalar.
+* `Weil.pairWeil_schrodingerOp_of_mem`: an integral pair (`UnitaryGroups.stdLevel`) moves `Ψ` and the vector
   together.
-* `New.conj_weilMultiplier_of_eq_neg`, `New.thetaNegSourcePhase_spec`: negation conjugates the
-  multiplier and θ, up to a factor; `New.pairWeil_negSource`: it intertwines the actions of the pair
+* `Weil.conj_weilMultiplier_of_eq_neg`, `Weil.thetaNegSourcePhase_spec`: negation conjugates the
+  multiplier and θ, up to a factor; `Weil.pairWeil_negSource`: it intertwines the actions of the pair
   once the characters are changed.
 
 Notions from other files:
-* `New.pairWeil`: The representation ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(`onHom` (g, h)); the
-  scalar is `New.pairChar a b (g, h)`.
-* `New.weilMultiplier`: Δ(g) = Δ_f(g_f) ∏_τ conj(det d_τ), with d_τ the block of g_τ on the negative
+* `Weil.pairWeil`: The representation ω_{a,b}(g, h) = a(det h) b(det g)⁻¹ ω(`onHom` (g, h)); the
+  scalar is `Weil.pairChar a b (g, h)`.
+* `Weil.weilMultiplier`: Δ(g) = Δ_f(g_f) ∏_τ conj(det d_τ), with d_τ the block of g_τ on the negative
   coordinates.
-* `New.Space.boxProd`: the product f₁ ⊠ f₂ of data on two blocks of coordinates.
-* `New.Space.ϱ`, `New.Space.ω`, `New.Space.vacElem`: The Heisenberg operators, the Weil
-  representation and the vacuum vector of the space of data `New.𝒮 V`.
+* `UnitaryGroups.Space.boxProd`: the product f₁ ⊠ f₂ of data on two blocks of coordinates.
+* `UnitaryGroups.Space.ϱ`, `UnitaryGroups.Space.ω`, `UnitaryGroups.Space.vacElem`: The Heisenberg operators, the Weil
+  representation and the vacuum vector of the space of data `Weil.𝒮 V`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.G
+end UnitaryGroups.G
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace Weil.SiegelWeil
+end Weil.SiegelWeil
 
 @[expose] public section
 
@@ -44,18 +53,18 @@ open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-!
 ## Action of finite points of a pair on named data
 
-The action `New.pairWeil S T a b` of a pair `(g, h)`, finite or integral at `A`, on named data. Let
+The action `Weil.pairWeil S T a b` of a pair `(g, h)`, finite or integral at `A`, on named data. Let
 `A` be a set of finite places disjoint from its conjugate. A Schwartz–Bruhat function `Ψ` above `A`
-(`New.IsSchwartzBruhat`) names the operator `(S.hom T).schrodingerOp A Ψ` on the space of data of
+(`Weil.IsSchwartzBruhat`) names the operator `(S.hom T).schrodingerOp A Ψ` on the space of data of
 Hom(S, T).
 
-* `New.pairWeil_eq_smul_of_projOn_eq`, `New.SiegelWeil.projOn_pairWeil`: the action on vectors that
-  are vacua above `A` (fixed by `New.Space.projOn`).
+* `Weil.pairWeil_eq_smul_of_projOn_eq`, `Weil.SiegelWeil.projOn_pairWeil`: the action on vectors that
+  are vacua above `A` (fixed by `UnitaryGroups.Space.projOn`).
 -/
 
 section PairFinite
@@ -70,6 +79,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E]
 
 /-! ### Supports, integrality and determinants -/
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- For unitary `g`, the determinant on the conjugate of `A` is `x̄⁻¹`, with `x = detOn A g` the
 idele equal to `det g` on `A` and to `1` elsewhere. -/
 lemma Exchange.detOn_preimage_star (g : Gf E n) :
@@ -81,23 +91,26 @@ lemma onHom_snd_inv_mulVec {p : G E s × G E s'} (x : n' × n → 𝔸f E) :
     (G.onHom p).2⁻¹.val.val *ᵥ x = matrixToVec (p.2.2⁻¹.val.val * vecToMatrix x * p.1.2.val.val) :=
   kronecker_mulVec_eq_matrixToVec ..
 
+open UnitaryGroups.G in
 @[simp]
-lemma G.onHom_atPlace {p : G E s × G E s'} {w : FinPlace E} :
+lemma _root_.UnitaryGroups.G.onHom_atPlace {p : G E s × G E s'} {w : FinPlace E} :
     ((onHom p).2.atPlace w).val = (p.2.2.atPlace w).val ⊗ₖ (p.1.2⁻¹.atPlace w).valᵀ := rfl
 
+open UnitaryGroups.G in
 /-- If the finite parts of both members of a pair are supported on `A` and its conjugate, so is the
 finite part of their image `x ↦ h x g⁻¹` under `G.onHom`. -/
 @[simp↓]
-lemma G.onHom_mem_supportedOn {A : Set (FinPlace E)} {p : G E s × G E s'}
+lemma _root_.UnitaryGroups.G.onHom_mem_supportedOn {A : Set (FinPlace E)} {p : G E s × G E s'}
     (hg : p.1.2 ∈ supportedOn n A) (hh : p.2.2 ∈ supportedOn n' A) :
     (onHom p).2 ∈ supportedOn (n' × n) A := by
   simp only [supportedOn, Subgroup.mem_iInf, MonoidHom.mem_ker] at hg hh ⊢
   exact fun w hw ↦ Units.ext (by simp [onHom_atPlace, hg w hw, hh w hw])
 
+open UnitaryGroups.G in
 /-- If both members of a pair are integral at the place `w`, that is, lie in `localIntGL`, so is
 their image under `G.onHom`. -/
 @[simp]
-lemma G.onHom_atPlace_mem {p : G E s × G E s'} {w : FinPlace E}
+lemma _root_.UnitaryGroups.G.onHom_atPlace_mem {p : G E s × G E s'} {w : FinPlace E}
     (hg : p.1.2.atPlace w ∈ localIntGL n w) (hh : p.2.2.atPlace w ∈ localIntGL n' w) :
     (onHom p).2.atPlace w ∈ localIntGL (n' × n) w := by
   simp_all [mem_intGL, ← map_inv, ← Prod.snd_inv, mul_mem]
@@ -114,10 +127,11 @@ noncomputable def scalarFin : unitary (𝔸f E) →* Gf E n :=
 lemma Seesaw.commute_scalarFin {ν : unitary (𝔸f E)} (g : Gf E n) : Commute (scalarFin n ν) g :=
   Subtype.ext (scalar_commute ..)
 
+open UnitaryGroups.G in
 /-- Let `A` be disjoint from its conjugate. For `g` supported on `A` and its conjugate, the
 determinant `detFin s g` of the adelic point `(1, g)` is `divStar x = x / x̄` with `x = detOn A g`,
 the idele equal to `det g` on `A` and to `1` elsewhere. -/
-lemma G.detFin_of_mem_supportedOn {A : Set (FinPlace E)} (hA : Set.IsConjDisjoint A) {g : Gf E n}
+lemma _root_.UnitaryGroups.G.detFin_of_mem_supportedOn {A : Set (FinPlace E)} (hA : Set.IsConjDisjoint A) {g : Gf E n}
     (hg : g ∈ supportedOn n A) : detFin s g = divStar (detOn A g.val) := by
   -- `g` is `1` outside the disjoint sets `A` and `star ⁻¹' A`, so `det g` is a product of two parts
   have h_split :
@@ -131,15 +145,17 @@ lemma G.detFin_of_mem_supportedOn {A : Set (FinPlace E)} (hA : Set.IsConjDisjoin
     · simp [↓det_atPlace, hw, hw_star, mem_supportedOn.1 hg w hw hw_star]
   exact Subtype.ext (by rwa [Exchange.detOn_preimage_star] at h_split)
 
+open UnitaryGroups.G in
 /-- The adelic point with trivial real part and scalar finite part `ν` has matrix `(1, ν)` times the
 identity. -/
-lemma G.adeleMatrix_scalarFin (ν : unitary (𝔸f E)) :
+lemma _root_.UnitaryGroups.G.adeleMatrix_scalarFin (ν : unitary (𝔸f E)) :
     adeleMatrix (s := s) (1, scalarFin n ν) = ((1, ν.val) : 𝔸 E) • 1 := by
   aesop (add simp [scalarFin, Matrix.one_apply])
 
+open UnitaryGroups.G in
 /-- Take the pair of scalar finite points `ν` in `U(S)` and `ν'` in `U(T)`, with trivial archimedean
-parts. `New.G.onHom` sends it to the scalar finite point `ν' / ν` on `Hom(S, T)`. -/
-lemma G.onHom_scalarFin (ν ν' : unitary (𝔸f E)) :
+parts. `UnitaryGroups.G.onHom` sends it to the scalar finite point `ν' / ν` on `Hom(S, T)`. -/
+lemma _root_.UnitaryGroups.G.onHom_scalarFin (ν ν' : unitary (𝔸f E)) :
     (onHom ((1, scalarFin n ν), 1, scalarFin n' ν') : G E (homSigns s s')) =
       (1, scalarFin (n' × n) (ν' / ν)) := by
   apply ext_adeleMatrix
@@ -191,6 +207,7 @@ lemma pairWeil_eq_smul_of_projOn_eq {g : Gf E n} {h : Gf E n'} {f : 𝒮 (S.hom 
       (by simp_all [mem_stdLevel_iff])]
   simp
 
+open UnitaryGroups.SiegelWeil in
 /-- If the finite part of the image `onHom p` is integral at the places of `A` (lies in
 `localIntGL`), then `pairWeil S T a b p` maps a vector fixed by the projection `projOn A` onto vacua
 above `A` to a vector that is again fixed by it. -/
@@ -235,12 +252,13 @@ lemma pairWeil_schrodingerOp_of_mem_supportedOn (hA : A.IsConjDisjoint) {Ψ : (n
     (onHom_mem_supportedOn hg hh), smul_smul, h_scalar]
   simp only [onHom_snd_inv_mulVec]
 
+open UnitaryGroups.Space in
 /-- Let `A` be a set of finite places disjoint from its conjugate, `Φ` a Schwartz–Bruhat function of
 finite adelic vectors above `A`, and Φ⊗ = `schrodingerOp A Φ` the operator on `𝒮 S` that is the
 combination of Heisenberg operators whose coefficients have `schrodingerCombination` equal to Φ. If
 `g` is an adelic unitary whose finite part `g_f` lies in GL_n(O_w) at every w ∈ A, then `ω g` sends
 Φ⊗ f to (Φ ∘ g_f⁻¹)⊗ (ω g f) for every f. -/
-lemma Space.omega_schrodingerOp_of_mem (hA : A.IsConjDisjoint) {Φ : (n → 𝔸f E) → ℂ}
+lemma _root_.UnitaryGroups.Space.omega_schrodingerOp_of_mem (hA : A.IsConjDisjoint) {Φ : (n → 𝔸f E) → ℂ}
     [IsSchwartzBruhat A Φ] {g : G E s} (hg : ∀ w ∈ A, g.2.atPlace w ∈ localIntGL n w) (f : 𝒮 S) :
     S.ω g (S.schrodingerOp A Φ f) = S.schrodingerOp A (fun x : n → 𝔸f E ↦ Φ (↑g.2⁻¹ *ᵥ x))
       (S.ω g f) := by
@@ -274,10 +292,10 @@ end PairFinite
 /-!
 ## Pairs under sums of spaces, negation of a form and change of point
 
-* `New.negSource`: the change of coordinates `x ↦ (1, u⁻¹) x` from Hom(S⁻,T) to Hom(S,T), with
+* `Weil.negSource`: the change of coordinates `x ↦ (1, u⁻¹) x` from Hom(S⁻,T) to Hom(S,T), with
   u ∈ Ô of norm −1 and S⁻ = `S.neg` the space with the negated form; `negSource.map` pulls data
   on Hom(S,T) back to data on Hom(S⁻,T).
-* `New.theta_boxProd_target`, `New.theta_boxProd_source`: θ of a product f ⊠ f' of data is
+* `Weil.theta_boxProd_target`, `Weil.theta_boxProd_source`: θ of a product f ⊠ f' of data is
   θ(f)θ(f').
 -/
 
@@ -292,11 +310,12 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
   {V₂ : Space E n₂ s₂} {T : Space E n' s'} (a b b' : AutChar E) {g : G E s} {g₁ : G E s₁}
   {g₂ : G E s₂}
 
+open UnitaryGroups.Space in
 omit [WeilData E] in
 /-- A vector x on pairs of indices is a rational point of Hom(S,T) exactly when the matrix
 x_T · x · x_S⁻¹ has rational entries, x_S = `S.x` and x_T = `T.x` being the points of S and T, their
 matrices in GL(𝔸); the point of Hom(S,T) is x_T ⊗ (x_S⁻¹)ᵀ. -/
-lemma Space.mem_ratVectors_hom {x : n' × n → 𝔸 E} :
+lemma _root_.UnitaryGroups.Space.mem_ratVectors_hom {x : n' × n → 𝔸 E} :
     x ∈ (S.hom T).ratVectors ↔ T.x.val * vecToMatrix x * S.x⁻¹.val ∈ ratMatrices E n' n := by
   simp [mem_ratVectors_iff, hom, kronecker_mulVec_eq_matrixToVec, mem_ratVectors, mem_ratMatrices]
 
@@ -330,7 +349,7 @@ of V, meaning its matrix x in GL_n(𝔸) with xᴴJx = diag(s) at the infinite p
 places, becomes block diagonal when reindexed along e, with blocks the points of V₁ and V₂. Then for
 data f on Hom(T,V₁) and f' on Hom(T,V₂), θ on Hom(T,V) of the product f ⊠ f' is θ(f)θ(f'); the
 product is taken along the splitting of the coordinates of Hom(T,V) induced by e, which keeps the
-signs by `New.homSigns_sum_target`. -/
+signs by `Weil.homSigns_sum_target`. -/
 lemma theta_boxProd_target (hs : s ∘ e = s₁ ⊕ᵥ s₂) (T : Space E n' s')
     (h_block : V.x.val.submatrix e e = fromBlocks V₁.x 0 0 V₂.x)
     (f : 𝒮 (T.hom V₁)) (f' : 𝒮 (T.hom V₂)) :
@@ -339,7 +358,7 @@ lemma theta_boxProd_target (hs : s ∘ e = s₁ ⊕ᵥ s₂) (T : Space E n' s')
   theta_boxProd _ (by simp_all [Space.hom, ← ext_iff]) f f'
 
 /-- For data f on Hom(V₁,T) and f' on Hom(V₂,T), θ on Hom(V₁ ⊕ V₂, T) of the product f ⊠ f' is
-θ(f)θ(f'). The product is taken along the splitting `New.homSigns_sum_source` of the coordinates. It
+θ(f)θ(f'). The product is taken along the splitting `Weil.homSigns_sum_source` of the coordinates. It
 is induced by the identity of the index set n₁ ⊕ n₂ of V₁ ⊕ V₂. -/
 lemma theta_boxProd_source (f : 𝒮 (V₁.hom T)) (f' : 𝒮 (V₂.hom T)) :
     ((V₁.sum V₂).hom T).θ (boxProd homSigns_sum_source f f') = (V₁.hom T).θ f * (V₂.hom T).θ f' :=
@@ -411,8 +430,9 @@ noncomputable def negSource : CoordChange E conj (homSigns s s') (homSigns (-s) 
     simp [stdLattice, intVectors, mem_Ô, Units.smul_def, Subring.smul_def, isUnit_Ô.1,
       ContinuousAddEquiv.mk']
 
+open UnitaryGroups.G in
 omit [WeilData E] in
-lemma G.neg_snd : g.neg.2 = g.2 := by
+lemma _root_.UnitaryGroups.G.neg_snd : g.neg.2 = g.2 := by
   -- Comparing matrix entries, rather than `rfl`, keeps the kernel from unfolding the groups.
   refine Subtype.ext (Units.ext (Matrix.ext fun i j ↦ ?_))
   rw [← adeleMatrix_snd, adeleMatrix_neg, adeleMatrix_snd]
@@ -447,15 +467,16 @@ lemma conj_weilMultiplier_of_eq_neg {g : G E s} {t : n → ℤˣ} {g₁ : G E t}
     Finset.prod_congr rfl fun w _ ↦ h_real w, Finset.prod_mul_distrib]
   ring
 
+open UnitaryGroups.G in
 omit [WeilData E] in
 @[simp]
-lemma G.det_neg : g.neg.det = g.det := by simp [Subtype.ext_iff]
+lemma _root_.UnitaryGroups.G.det_neg : g.neg.det = g.det := by simp [Subtype.ext_iff]
 
 /-- Let S⁻ = `S.neg` be the space with signs −s and matrix −J. Let `negSource.map` be the antilinear
 map from data on Hom(S,T) to data on Hom(S⁻,T) induced by the change of coordinates x ↦ (1, u⁻¹)x,
 with u in Ô of norm −1. This map carries ω_{a,b}(g,h) f to ω_{a⁻¹υ^n, b⁻¹υ^(n')}(g⁻,h) applied to
 the image of f; these are the characters that belong to the inverse splitting characters. Here υ is
-`New.WeilData.upsilonU1`, g⁻ = `New.G.neg` g is the element of signs −s with the same matrix as g,
+`Weil.WeilData.upsilonU1`, g⁻ = `UnitaryGroups.G.neg` g is the element of signs −s with the same matrix as g,
 and n, n' are the ranks of S and T. -/
 lemma pairWeil_negSource (h : G E s') (f : 𝒮 (S.hom T)) :
     pairWeil S.neg T (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card n') (g.neg, h)
@@ -503,11 +524,12 @@ lemma thetaNegSourcePhase_spec :
 
 /-! ### Change of point -/
 
+open UnitaryGroups.Space in
 open Kronecker in
 /-- Change of point for a pair. If the points of `S` and `T` are moved by `γ` and `γ'`, the theta
 kernel for the characters `a` (of `det h`) and `b` (of `det g⁻¹`) at `(g, h)` becomes
 `b (det γ) a (det γ')⁻¹` times the old kernel at `(γ g, γ' h)`. -/
-lemma Space.pairTheta_move (S : Space E n s) (T : Space E n' s') (a b : AutChar E) (γ g : G E s)
+lemma _root_.UnitaryGroups.Space.pairTheta_move (S : Space E n s) (T : Space E n' s') (a b : AutChar E) (γ g : G E s)
     (γ' h : G E s') (f : 𝒮 (S.hom T)) :
     pairTheta (S.move γ) (T.move γ') a b f (g, h) =
       b.val γ.det * (a.val γ'.det : ℂ)⁻¹ * pairTheta S T a b f (γ * g, γ' * h) := by
@@ -533,6 +555,6 @@ lemma Space.pairTheta_move (S : Space E n s) (T : Space E n' s') (a b : AutChar 
 
 end PairSumNegation
 
-end New
+end Weil
 
 end

@@ -5,32 +5,32 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Tens
 /-!
 # The Weyl kernel and its Gram matrix: the hook number bound, positivity, Schur's lemma
 
-This file studies the reproducing kernel `K(x, y) = f(yᵀ x)` (`New.weylKernel`), where
-`f = New.highestPoly` is the product of leading principal minors. `G = New.weylGram` is the integer
-Gram matrix of `K` in the basis `b_i = New.nablaBasis` (products of minors) of the semi-invariants
-`New.nablaFamily`. The hook number `New.hookNumber κ N = ⟨f, f⟩ = f(∂) f(0)` is the Fock pairing
+This file studies the reproducing kernel `K(x, y) = f(yᵀ x)` (`SchurModule.weylKernel`), where
+`f = SchurModule.highestPoly` is the product of leading principal minors. `G = SchurModule.weylGram` is the integer
+Gram matrix of `K` in the basis `b_i = SchurModule.nablaBasis` (products of minors) of the semi-invariants
+`SchurModule.nablaFamily`. The hook number `SchurModule.hookNumber κ N = ⟨f, f⟩ = f(∂) f(0)` is the Fock pairing
 of `f` with itself. It is positive and at most `(L ^ L) ^ 3` when the diagrams have at most `L`
-boxes in total (`New.hookNumber_pos`, `New.hookNumber_le`). This file also proves that the unitary
+boxes in total (`SchurModule.hookNumber_pos`, `SchurModule.hookNumber_le`). This file also proves that the unitary
 group is Zariski dense, and derives Schur's lemma for the Schur matrices.
 
 ## Main definitions and results
 
-* `New.toPoly_weylEval`, `New.toPoly_schur`: `New.toPoly`, `ξ ↦ ∑ (G ξ)_i b_i`, sends the vector
-  `ev_y = (b_i(y))` (`New.weylEval`) to `K(·, y)`. It turns the Schur matrix of `z` into
-  substitution of `zᵀ`, applied after multiplying by the determinant powers `New.detPow` with
-  exponents `New.schurDetExp`.
-* `New.fillingMatrix_transpose_mul_self`: `G` is the matrix of the form restricted from tensors.
+* `SchurModule.toPoly_weylEval`, `SchurModule.toPoly_schur`: `SchurModule.toPoly`, `ξ ↦ ∑ (G ξ)_i b_i`, sends the vector
+  `ev_y = (b_i(y))` (`SchurModule.weylEval`) to `K(·, y)`. It turns the Schur matrix of `z` into
+  substitution of `zᵀ`, applied after multiplying by the determinant powers `SchurModule.detPow` with
+  exponents `MatrixAlgebra.schurDetExp`.
+* `SchurModule.fillingMatrix_transpose_mul_self`: `G` is the matrix of the form restricted from tensors.
   Hence `G` is symmetric, positive definite, and makes the Schur matrices of `g` and `gᵀ` adjoint
-  (`New.weylGram_isSymm`, `New.weylGramOver_posDef`, `New.weylGramOver_mul_schur`).
-* `New.mem_range_scalar_of_commute_schur`: a matrix that commutes with `New.schur κ g` for all
+  (`SchurModule.weylGram_isSymm`, `SchurModule.weylGramOver_posDef`, `SchurModule.weylGramOver_mul_schur`).
+* `SchurModule.mem_range_scalar_of_commute_schur`: a matrix that commutes with `SchurModule.schur κ g` for all
   unitary `g` is scalar.
 
 Notions from other files:
-* `New.WeylIndexFamily n κ`: families that choose, for each place `τ`, a standard filling with rows
+* `SchurModule.WeylIndexFamily n κ`: families that choose, for each place `τ`, a standard filling with rows
   `n τ`; they index the basis `b_i`.
-* `New.schur κ z`: the Schur matrix `S_κ(z)` of matrices `z τ` of size `n' τ × n τ`. Row `i`
+* `SchurModule.schur κ z`: the Schur matrix `S_κ(z)` of matrices `z τ` of size `n' τ × n τ`. Row `i`
   holds the coordinates of `b'_i(z y)` in the products `b_j(y) · ∏_τ det(y_τ)^{d_τ}`, where `b'` is
-  the basis for the rows `n'` and `d = New.schurDetExp n n' κ`.
+  the basis for the rows `n'` and `d = MatrixAlgebra.schurDetExp n n' κ`.
 
 ## Relation to the literature
 
@@ -40,9 +40,11 @@ Known; see `AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm` and `Au
 /-!
 ## Positivity and a bound for the hook number
 
-* `New.hookNumber_pos`, `New.hookNumber_le`: the hook number is positive, and at most
+* `SchurModule.hookNumber_pos`, `SchurModule.hookNumber_le`: the hook number is positive, and at most
   `(L ^ L) ^ 3` when the diagrams have at most `L` boxes in total.
 -/
+
+open Analysis FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
@@ -50,11 +52,11 @@ section Hook
 
 open MvPolynomial Finset Matrix Finsupp Nat RingHom
 
-namespace New
+namespace SchurModule
 
 variable {Φ : Type} [Fintype Φ] {κ : Φ → ℕ → ℕ} {N : Φ → ℕ} {L : ℕ}
 
-/-- The hook number, the Fock pairing of `New.highestPoly ℤ κ N` with itself, is positive. -/
+/-- The hook number, the Fock pairing of `SchurModule.highestPoly ℤ κ N` with itself, is positive. -/
 @[simp]
 lemma hookNumber_pos : 0 < hookNumber κ N := by
   -- `highestPoly ℤ κ N` is nonzero, since its value at the identity array is `1`.
@@ -135,21 +137,21 @@ lemma hookNumber_le (h_degree : ∑ τ : Φ, ∑ h ∈ range (N τ), h * κ τ h
   rw [← pow_mul, mul_comm, hookNumber, highestPoly]
   exact fockPairing_tableauPoly_le T h_degree
 
-end New
+end SchurModule
 
 end Hook
 
 /-!
 ## The kernel and the Gram matrix
 
-Linear identities are tested on the vectors `weylEval n κ y` (`New.GL.ext_weylEval`). An array `y`
-has rows `(τ, a)` and columns in `ℕ`; `New.diagramWeight` is the partition with `κ τ h` columns of
+Linear identities are tested on the vectors `weylEval n κ y` (`SchurModule.GL.ext_weylEval`). An array `y`
+has rows `(τ, a)` and columns in `ℕ`; `MatrixAlgebra.diagramWeight` is the partition with `κ τ h` columns of
 height `h`.
 -/
 
 section Gram
 
-open MvPolynomial Module New «GL» ComplexOrder Sigma Function Fintype Equiv Finset Matrix
+open MvPolynomial Module «GL» ComplexOrder Sigma Function Fintype Equiv Finset Matrix
 
 variable {Φ : Type}
   {R S : Type _} [CommRing R] [CommRing S] [Fintype Φ] [DecidableEq Φ]
@@ -159,7 +161,8 @@ variable {Φ : Type}
   (N : Φ → ℕ) (ι : ∀ τ : Φ, n τ ⊕ Unit ≃ n' τ) (g : ∀ τ : Φ, Matrix (n τ) (n τ) R)
   (ξ η : WeylIndexFamily n κ → R) (s : Φ → R) (y : (Σ τ : Φ, n τ) × ℕ → R)
 
-namespace New.GL
+namespace SchurModule.GL
+open MatrixAlgebra.GL
 
 /-! ### Evaluation vectors and the kernel -/
 
@@ -168,7 +171,7 @@ namespace New.GL
 def squarePart (τ : Φ) : Matrix (n τ) (n τ) R := of fun a b : n τ ↦ y (⟨τ, a⟩, e τ b)
 
 /-- Every evaluation vector `ev_y` is the image of the evaluation vector at the permutation array
-of `e` under the Schur matrix of the square part `New.GL.squarePart e y` of `y`. -/
+of `e` under the Schur matrix of the square part `SchurModule.GL.squarePart e y` of `y`. -/
 lemma schur_squarePart_mulVec :
     schur κ (squarePart e y) *ᵥ weylEval n κ (permArray fun (τ : Φ) (i : n τ) ↦ (e τ i : ℕ)) =
       weylEval n κ y := by
@@ -244,7 +247,7 @@ end
 
 omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- Multiplying `y` on the right by the upper triangular part of `b` scales the kernel `K(·, y)`
-by `∏ b(τ, i, i) ^ λ(τ, i)`, with `λ = New.diagramWeight (rankAt n) κ`. -/
+by `∏ b(τ, i, i) ^ λ(τ, i)`, with `λ = MatrixAlgebra.diagramWeight (rankAt n) κ`. -/
 lemma weylKernel_borelMul (b : Φ × ℕ × ℕ → R) :
     weylKernel n κ (borelMul fst b y) =
       ((diagramWeight (rankAt n) κ).prod fun (p : Φ × ℕ) (k : ℕ) ↦ b (p.1, p.2, p.2) ^ k) •
@@ -286,7 +289,7 @@ lemma diagramWeight_eq_succ_add (τ : Φ) (i : ℕ) :
 /-- The kernel `weylKernel n κ y` is the polynomial f(yᵀx) in x, with f the product of leading
 minors; here y is the permutation array of `e` (entry 1 at row (τ,a), column `e τ a`, else 0). If
 `g τ a b = 0` whenever `e τ a < e τ b`, substituting x ↦ g x in the kernel (`rowSubst g`) scales it
-by `∏ g τ a a ^ λ(τ, e τ a)`, with `λ = New.diagramWeight (rankAt n) κ`. -/
+by `∏ g τ a a ^ λ(τ, e τ a)`, with `λ = MatrixAlgebra.diagramWeight (rankAt n) κ`. -/
 lemma rowSubst_weylKernel_permArray (hg_tri : ∀ τ : Φ, (g τ)ᵀ.BlockTriangular (e τ)) :
     rowSubst g (weylKernel n κ (permArray fun (τ : Φ) (i : n τ) ↦ (e τ i : ℕ))) =
       (∏ τ : Φ, ∏ a : n τ, g τ a a ^ diagramWeight (rankAt n) κ (τ, e τ a)) •
@@ -349,7 +352,8 @@ lemma toPoly_weylEval : toPoly n κ (weylEval n κ y) = weylKernel n κ y := by
     simp [← h_gram, ← eval_map, aeval_def, mulVec, dotProduct, weylEval]
   simp [← hK_at_y, hc_at_y, toPoly, linearCombination_apply]
 
-/-- The Gram matrix `New.weylGram` does not depend on the labelling of the places: for a bijection
+open MatrixAlgebra.GL in
+/-- The Gram matrix `SchurModule.weylGram` does not depend on the labelling of the places: for a bijection
 `p` from `Φ` to `Ψ`, the Gram matrix of `(n, κ)` is that of the data transported to `Ψ`, with rows
 and columns reindexed along `p`. -/
 lemma GL.weylGram_eq_submatrix {Ψ : Type} [Fintype Ψ] [DecidableEq Ψ] (κ : Φ → ℕ → ℕ) (p : Φ ≃ Ψ) :
@@ -409,7 +413,7 @@ lemma fillingMatrix_transpose_mul_self :
     ← fillingMatrixOver_int, nablaCombination_transpose_mulVec]
   simp only [fillingMatrixOver_mulVec_weylEval]
 
-/-- The Gram matrix `weylGramOver` over `R`, which is the integer matrix `New.weylGram` mapped into
+/-- The Gram matrix `weylGramOver` over `R`, which is the integer matrix `SchurModule.weylGram` mapped into
 `R`, equals FᵀF. Here F = `fillingMatrixOver R n κ` is the integer matrix `fillingMatrix` mapped
 into `R`. Thus the Gram matrix is that of the form restricted from tensors. -/
 lemma weylGramOver_eq_transpose_mul :
@@ -449,7 +453,7 @@ lemma weylGramOver_posDef :
   exact PosDef.conjTranspose_mul_self F h_inj
 
 /-- For a family `g` of square matrices `g τ`, let `G = weylGramOver` be the integer Gram matrix
-`New.weylGram` for rows `n` and column counts `κ`, mapped into `R` and indexed by
+`SchurModule.weylGram` for rows `n` and column counts `κ`, mapped into `R` and indexed by
 `WeylIndexFamily n κ`. Let `schur κ g` be the Schur matrix S_κ(g) of `g` acting on the Weyl module.
 Then G·S_κ(g) = S_κ(gᵀ)ᵀ·G, so the Schur matrices of `g` and of the transposes `(g τ)ᵀ` are adjoint
 for the form with Gram matrix G. -/
@@ -468,8 +472,9 @@ lemma weylGramOver_mul_schur :
 
 /-! ### Schur matrices and substitution -/
 
+open MatrixAlgebra.GL in
 /-- If the ranks fit `κ`, then `c ᵥ* S_κ(z) = x` if and only if the substitution `y ↦ z y` sends
-`Σ_i c_i b'_i` to `(Σ_j x_j b_j) · ∏_τ det(y_τ)^{d_τ}`, with `d = New.schurDetExp n n' κ`. -/
+`Σ_i c_i b'_i` to `(Σ_j x_j b_j) · ∏_τ det(y_τ)^{d_τ}`, with `d = MatrixAlgebra.schurDetExp n n' κ`. -/
 lemma GL.vecMul_schur_eq_iff (h_fits : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' τ) (n τ) R)
     {c : WeylIndexFamily n' κ → R} {x : WeylIndexFamily n κ → R} :
     c ᵥ* schur κ z = x ↔
@@ -538,28 +543,28 @@ lemma toPoly_injective : Function.Injective (toPoly (R := R) n κ) := by
   rw [nablaCombination_weylGramOver_mulVec, hξ, map_zero]
 
 /-- Let `toPoly n κ` be the map on the Weyl module `WeylIndexFamily n κ → ℂ` sending ξ to Σ_i (Gξ)_i
-b_i. Here G is the Gram matrix `weylGramOver` (the integer matrix `New.weylGram` mapped into ℂ), and
+b_i. Here G is the Gram matrix `weylGramOver` (the integer matrix `SchurModule.weylGram` mapped into ℂ), and
 b_i = `nablaBasis ℂ n κ i` are the basis minor products. Over ℂ, its range is exactly the module
-`New.nablaFamily ℂ n κ` of Borel semi-invariant polynomials of the weight given by κ. -/
+`SchurModule.nablaFamily ℂ n κ` of Borel semi-invariant polynomials of the weight given by κ. -/
 lemma range_toPoly : (toPoly n κ).range = nablaFamily ℂ n κ :=
   -- The Gram matrix is invertible, so the range is that of `nablaCombination κ`, the span of the
   -- basis.
   ((toLinearEquiv' _ weylGramOver_posDef.isUnit.invertible).range_comp _).trans
     range_nablaCombination
 
-end New
+end SchurModule
 
 end Gram
 
 /-!
 ## Zariski density of the unitary group and Schur's lemma
 
-`New.weylEval n κ y` is the vector of the values at the array `y` of the basis minor products.
+`SchurModule.weylEval n κ y` is the vector of the values at the array `y` of the basis minor products.
 -/
 
 section SchurLemma
 
-namespace New
+namespace SchurModule
 
 open MvPolynomial Matrix «GL» RingHom Function
 
@@ -570,6 +575,7 @@ section Density
 
 open Complex Norms.L2Operator NormedSpace ComplexStarModule
 
+open MatrixAlgebra.GL in
 /-- For a complex polynomial P in the entries of a family of square matrices, its value
 `evalMatrix g P` at the family `g` is an entire function of `g`. -/
 lemma GL.analyticOnNhd_evalMatrix {P : MvPolynomial ((τ : Φ) × n τ × n τ) ℂ} :
@@ -577,6 +583,7 @@ lemma GL.analyticOnNhd_evalMatrix {P : MvPolynomial ((τ : Φ) × n τ × n τ) 
   -- `evalMatrix g P` is `P` evaluated at the entries of `g`, which are linear functions of `g`.
   .eval_linearMap ⟨⟨_, by tauto⟩, by tauto⟩ P
 
+open MatrixAlgebra.GL in
 /-- The unitary group is Zariski dense. Let P be a complex polynomial in the entries of a family
 of square matrices `g τ`, and write `evalMatrix g P` for its value at `g`. If P vanishes at every
 family of unitary matrices (`(g τ)ᴴ * g τ = 1` for all τ), then it vanishes at every family x. -/
@@ -610,6 +617,7 @@ end Density
 
 variable [DecidableEq Φ]
 
+open MatrixAlgebra.GL in
 /-- Over a field `K` of characteristic zero, let `v₀` be the frame vector of the enumerations `e`,
 the evaluation vector at the permutation array of `e`. Two linear maps that agree on
 `schur κ g *ᵥ v₀` for all tuples `g` of invertible matrices are equal.
@@ -686,6 +694,6 @@ lemma mem_range_scalar_of_commute_schur {T : Matrix (WeylIndexFamily n κ) (Weyl
   refine ⟨c, toLin'.injective (ext_schur_weylEval (rowEquivFin n) fun g ↦ ?_)⟩
   simpa [v, ← mulVec_mulVec] using (h_translate fun τ ↦ (g τ).val).symm
 
-end New
+end SchurModule
 
 end SchurLemma

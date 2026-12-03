@@ -33,11 +33,13 @@ unitary representations with nonzero cohomology, Duke Math. J. 61 (1990); A. Pau
 for the dual pairs (U(p,q), U(r,s)), Canad. J. Math. 51 (1999), 636–657.
 -/
 
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 open Fintype Finset
 
@@ -433,6 +435,6 @@ theorem isBlockRule_iff_of_character_conj {e : ℤ} (hle : card n ≤ card n')
 
 end BlockRule
 
-end New
+end Weil
 
 end

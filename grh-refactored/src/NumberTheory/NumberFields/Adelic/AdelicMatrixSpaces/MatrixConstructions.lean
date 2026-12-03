@@ -6,26 +6,33 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 
 /-! # Constructions on matrices and the diagonal adelic embedding -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
+namespace NumberFields.GL
+end NumberFields.GL
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Exchange
+namespace NumberFields.Exchange
 
 open Finset Fintype
 
 variable {α : Type*} [Fintype α] (a : α → ℤˣ)
 
 /-- The number of indices `i` with sign `a i = -1`. It is additive over `a ⊕ᵥ b`, the sign vector
-`Sum.elim a b` on `α ⊕ β` (`New.Exchange.negCount_sumElim`). -/
+`Sum.elim a b` on `α ⊕ β` (`MatrixAlgebra.Exchange.negCount_sumElim`). -/
 @[local simp]
 def negCount : ℕ := Fintype.card {x // a x = -1}
 
-end New.Exchange
+end NumberFields.Exchange
 
 end
 
-namespace New
+namespace NumberFields
 
 open Matrix Module
 
@@ -38,9 +45,9 @@ lemma card_sub_rank_eq_finrank_ker {k : Type*} [Field k] (x : Matrix m n k) :
     Fintype.card n - x.rank = finrank k x.mulVecLin.ker := by
   grind [finrank_pi, rank, x.mulVecLin.finrank_range_add_finrank_ker]
 
-end New
+end NumberFields
 
-namespace New
+namespace NumberFields
 
 open Finset Units Equiv Matrix WithZero Valued IsLocalRing PEquiv
 
@@ -50,11 +57,11 @@ variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 to e_{σ(i)}. -/
 abbrev permGL : Perm n →* GL n R := permMatrixHom.toHomUnits
 
-end New
+end NumberFields
 
 section
 
-open New U MeasureTheory ENNReal Fintype Matrix.Norms.L2Operator
+open U MeasureTheory ENNReal Fintype Matrix.Norms.L2Operator
 
 variable {n : Type} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ} [IsHermitianInvolution J]
 
@@ -65,7 +72,7 @@ end
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open Complex Matrix NormedSpace Topology U Norms.L2Operator VectorField ContDiff Ring Module
 
@@ -80,16 +87,17 @@ def smoothMatrixFunctions : Submodule ℂ (Matrix n n ℂ → E) where
   zero_mem' := contDiff_const (n := ∞)
   smul_mem' c _ := ContDiff.const_smul (n := ∞) c
 
+open MatrixAlgebra.U in
 @[fun_prop]
-theorem U.continuous_mat : Continuous fun g : U J ↦ (g.val.val : Matrix n n ℂ) := by fun_prop
+theorem _root_.MatrixAlgebra.U.continuous_mat : Continuous fun g : U J ↦ (g.val.val : Matrix n n ℂ) := by fun_prop
 
-end New
+end NumberFields
 
 end
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open Matrix Norms.L2Operator
 
@@ -110,11 +118,12 @@ def diagTorus (t : n → Circle) : USign ε :=
 lemma diagTorus_val (t : n → Circle) :
     (diagTorus (ε := ε) t).val.val = Matrix.diagonal (fun i ↦ (t i : ℂ)) := rfl
 
-end New
+end NumberFields
 
 end
 
-namespace New.GL
+namespace NumberFields.GL
+open MatrixAlgebra.GL
 
 open Matrix
 
@@ -127,11 +136,11 @@ reindexed by `n' τ` through the bijection `ι τ : n τ ⊕ Unit ≃ n' τ`. -/
 noncomputable def blockScalar (τ : Φ) : Matrix (n' τ) (n' τ) R :=
   ((g τ).fromBlocks 0 0 (diagonal fun _ ↦ s τ)).reindex (ι τ) (ι τ)
 
-end New.GL
+end NumberFields.GL
 
 noncomputable section
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open NumberField Matrix GeneralLinearGroup
 
@@ -141,13 +150,13 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 abbrev toFinGL {E : Type} [Field E] [NumberField E] : GL n E →* GL n (𝔸f E) :=
   GeneralLinearGroup.map (algebraMap E (𝔸f E))
 
-end New.Variety
+end NumberFields.Variety
 
 end
 
 noncomputable section
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open NumberField Matrix GeneralLinearGroup Prod MulAction
 
@@ -155,7 +164,7 @@ variable {n : Type} [Fintype n] [DecidableEq n]
   {E : Type} [Field.{0} E] [NumberField E] (K : Subgroup (GL n (𝔸f E)))
 
 /-- Triples (xK, y, z): a coset of `K` in GL_n of the finite adeles, an element `y` of GL_n(E), and
-a mark `z : Z`. In `New.Variety.countTerm` the type of marks is `Z = n`, the index of an eigenvalue
+a mark `z : Z`. In `Existence.Variety.countTerm` the type of marks is `Z = n`, the index of an eigenvalue
 of `y`; the default is `Z = ℂ`. GL_n(E) acts by left multiplication on the coset, by
 conjugation on `y`, and trivially on the mark. -/
 def MarkedTriple (Z : Type := ℂ) : Type := (GL n (𝔸f E) ⧸ K) × GL n E × Z
@@ -164,7 +173,7 @@ instance {Z : Type} : MulAction (GL n E) (MarkedTriple K Z) :=
   @mulAction _ _ _ _ (.compHom _ toFinGL)
     (@mulAction _ _ _ _ (.compHom _ MulAut.conj) (.ofEndHom 1))
 
-end New.Variety
+end NumberFields.Variety
 
 end
 
@@ -177,7 +186,7 @@ variable {m n R : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 /-- The Kronecker product x ⊗ y of invertible matrices x and y over a commutative semiring, as
 an invertible matrix with inverse x⁻¹ ⊗ y⁻¹. -/
 @[local simp]
-noncomputable def New.kroneckerGL [CommSemiring R] (x : GL m R) (y : GL n R) : GL (m × n) R where
+noncomputable def NumberFields.kroneckerGL [CommSemiring R] (x : GL m R) (y : GL n R) : GL (m × n) R where
   val := x ⊗ₖ y
   inv := x⁻¹.val ⊗ₖ y⁻¹.val
   val_inv := by simp [← mul_kronecker_mul]

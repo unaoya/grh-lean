@@ -9,11 +9,13 @@ The jet pairing on power series gives a bilinear pairing of polynomials. The coe
 formula and commutation with coefficient maps are recorded here.
 -/
 
+open FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace FormalSeries
 
 open Finset Finsupp Matrix Module MvPolynomial Nat
 
@@ -77,4 +79,4 @@ lemma map_linSubst :
     MvPolynomial.map ψ (linSubst A f) = linSubst (A.map ψ) (MvPolynomial.map ψ f) := by
   simp [linSubst, map_bind₁, ← C_mul']
 
-end New
+end FormalSeries

@@ -9,9 +9,11 @@ Compare the Gram pairing of vectors in adelic coordinates with the adelic image 
 rational Gram pairing.
 -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 open Matrix
 
@@ -25,6 +27,6 @@ lemma gram_at_point_eq_map {a b : Type*} (A : Matrix n a E) (B : Matrix n b E) :
       (Aᴴ * V.J * B).map toAdele := by
   simp [map_J, Matrix.mul_assoc]
 
-end New.Space
+end UnitaryGroups.Space
 
 end

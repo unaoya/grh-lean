@@ -9,13 +9,13 @@ public import Representations.UnitaryGroups.Weil.Periods.PointLattice
 `Y` and `Y'` present the spaces `V` and `V'` as a block plus a string, of lengths `s` and `s - 1`,
 and `sh = Y.stringMap Y'` is the shift between the strings, of degree `-1`.
 
-* `New.Grading.IsGraded.mulVec_mem_of_homogeneous`: a homogeneous part of a map between graded
+* `UnitaryGroups.Grading.IsGraded.mulVec_mem_of_homogeneous`: a homogeneous part of a map between graded
   lattices maps the first lattice into the second.
-* `New.Grading.exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap`: let the constant term of
+* `UnitaryGroups.Grading.exists_mapsTo_lattice_hasDegreeGe_sub_smul_stringMap`: let the constant term of
   `t ⊗ f` at `sh` not vanish at `(x, x')`, with `f` fixed by the Heisenberg operators of
   `b Ô ^ (ι' × ι)`; then modulo degree at least `0` the multiple `(b̄ / α) sh` maps the lattice of
   `x` into that of `x'`.
-* `New.Grading.smul_map_stringMapFin_latticePlus_le`: at graded points this multiple of `sh` maps
+* `UnitaryGroups.Grading.smul_map_stringMapFin_latticePlus_le`: at graded points this multiple of `sh` maps
   `Λ'⁺` of the first point into `Λ'⁻` of the second.
 
 Notions from other files:
@@ -37,13 +37,20 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.Splitting
+end UnitaryGroups.Space.Splitting
+
 @[expose] public section
 
 open Matrix Pointwise Kronecker
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Seesaw Space WeilData
 
@@ -52,11 +59,12 @@ variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq �
   {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
   {Y : Grading V N X s} {Y' : Grading V' N X' (s - 1)}
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let `D` be a Witt decomposition of the Hermitian space `V` into two dual isotropic subspaces,
 with bases indexed by `p`, and an isometric image of `V'` orthogonal to both. The columns of `D.k`
 are the basis of the first isotropic subspace, and `D.isotropicBasisFin` is this basis over the
 finite adeles, written in lattice coordinates. Its adjoint is `D.kᴴ * V.J * V.xFin`. -/
-lemma Space.Splitting.conjTranspose_isotropicBasisFin {p : Type} [Fintype p] [DecidableEq p]
+lemma _root_.UnitaryGroups.Space.Splitting.conjTranspose_isotropicBasisFin {p : Type} [Fintype p] [DecidableEq p]
     (D : V.Splitting V' p) : D.isotropicBasisFinᴴ = (D.kᴴ * V.J).map (algebraMap E (𝔸f E)) *
       V.xFin.val := by
   -- By definition `D.isotropicBasisFin` is the finite component of the product `V.x⁻¹ * D.k` over
@@ -68,7 +76,14 @@ lemma Space.Splitting.conjTranspose_isotropicBasisFin {p : Type} [Fintype p] [De
   rw [h_frame, conjTranspose_mul, h_dual, Matrix.map_mul, Matrix.mul_assoc,
     conjTranspose_map _ fun a ↦ (star_algebraMap_finAdele a).symm]
 
-namespace Grading
+end ThetaLift
+namespace UnitaryGroups.Grading
+open ThetaLift
+open Seesaw Space WeilData
+variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [DecidableEq X']
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
+  {Y : Grading V N X s} {Y' : Grading V' N X' (s - 1)}
 
 omit [Fintype X] in
 /-- Let the bases of `V` and `V'` carry the integer grades `Y.gradeOf` and `Y'.gradeOf`, and let `W`
@@ -356,8 +371,14 @@ lemma smul_map_stringMapFin_latticePlus_le [Fintype X'] {μ : (n : Type) → [Fi
   rw [stringMapFin_stringProj, mem_latticeMinus, map_smul, stringProj_stringMapFin]
   exact ⟨by simpa [stringMapFin, smul_mulVec] using h_mem, rfl⟩
 
-end Grading
+end UnitaryGroups.Grading
+namespace ThetaLift
+open Seesaw Space WeilData
+variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [DecidableEq X']
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
+  {Y : Grading V N X s} {Y' : Grading V' N X' (s - 1)}
 
-end New
+end ThetaLift
 
 end

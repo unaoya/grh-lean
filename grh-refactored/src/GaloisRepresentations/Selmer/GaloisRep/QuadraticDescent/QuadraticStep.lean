@@ -8,31 +8,31 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 /-!
 # Split places over ℚ(√−d) and quadratic steps with prescribed splitting
 
-Let `K = ℚ(√-d)` (`New.QuadField` d, d ≡ 3 mod 4). For a CM field `E` containing `K`, we study the
-places of `E` above split places of `K` prime to `d` (`New.GaloisRep.IsSplitPrimeToDisc`). For
+Let `K = ℚ(√-d)` (`NumberFields.QuadField` d, d ≡ 3 mod 4). For a CM field `E` containing `K`, we study the
+places of `E` above split places of `K` prime to `d` (`ClassField.GaloisRep.IsSplitPrimeToDisc`). For
 stably unramified `E`, above each such place of `K` one can be chosen so that neither it nor its
 conjugate equals one of two given places. We also construct a quadratic step `E'` over any stably
-unramified CM field `E` (`New.HasPrimitiveRoot5040`: `E` contains a primitive 5040th root of unity).
+unramified CM field `E` (`NumberFields.HasPrimitiveRoot5040`: `E` contains a primitive 5040th root of unity).
 The field `E'` contains `ℚ(√-D)` and has prescribed behaviour at the places over a given integer
 `n`.
 
 ## Main definitions and results
 
-* `New.GaloisRep.IsSplitPrimeToDisc.isSplit_of_below`: such a place differs from its complex
+* `ClassField.GaloisRep.IsSplitPrimeToDisc.isSplit_of_below`: such a place differs from its complex
   conjugate.
-* `New.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`: if E satisfies
-  `New.HasPrimitiveRoot5040`, each such place of K has a place of E above it such that neither it
+* `ClassField.GaloisRep.IsSplitPrimeToDisc.exists_place_above_ne`: if E satisfies
+  `NumberFields.HasPrimitiveRoot5040`, each such place of K has a place of E above it such that neither it
   nor its conjugate equals one of two given places.
-* `New.GaloisRep.exists_isQuadraticStep`, `New.GaloisRep.exists_isStep_hasQuadSubfield`: the step
+* `Selmer.GaloisRep.exists_isQuadraticStep`, `Selmer.GaloisRep.exists_isStep_hasQuadSubfield`: the step
   `E' = stepField χ`, for a character `χ` of `Gal(Ω/E)`, with the idele character of `χ`
-  (`New.GaloisRep.IsQuadraticStep`).
+  (`Selmer.GaloisRep.IsQuadraticStep`).
 
 Notions from other files:
-* `New.GaloisRep.IsSplitPrimeToDisc`: The prime u of ℚ(√−d) contains an element x = (1 + √−d)/2 − b,
+* `ClassField.GaloisRep.IsSplitPrimeToDisc`: The prime u of ℚ(√−d) contains an element x = (1 + √−d)/2 − b,
   b ∈ ℤ, that is coprime to its conjugate x̄.
-* `New.IsStep`: A step `E'/E`: `E` is stably unramified, and `E'` is a CM field Galois over `E` of
+* `CyclotomicTower.IsStep`: A step `E'/E`: `E` is stably unramified, and `E'` is a CM field Galois over `E` of
   prime degree.
-* `New.QZChar`: Continuous characters of a group with values in `New.QZ` = ℚ/ℤ; `QZ.mk r` is the
+* `ClassField.QZChar`: Continuous characters of a group with values in `NumberFields.QZ` = ℚ/ℤ; `QZ.mk r` is the
   class of `r : ℚ`, so `QZ.mk 2⁻¹` is `1 / 2`.
 
 ## Relation to the literature
@@ -40,15 +40,23 @@ Notions from other files:
 Known; see `Lib.GaloisRep.Main.OddRank` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace ClassField.GaloisRep.IsSplitPrimeToDisc
+end ClassField.GaloisRep.IsSplitPrimeToDisc
+namespace Selmer.GaloisRep
+end Selmer.GaloisRep
+
 @[expose] public section
 
-namespace New.GaloisRep
+namespace Selmer.GaloisRep
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep
 
 /-!
 ## Places above split primes of ℚ(√−d)
 
-`star w` is the complex conjugate of a place `w`, `New.FinPlace.q w` its norm and
-`New.FinPlace.below w` the place below it; `w.IsSplit` says that `star w ≠ w`.
+`star w` is the complex conjugate of a place `w`, `NumberFields.FinPlace.q w` its norm and
+`NumberFields.FinPlace.below w` the place below it; `w.IsSplit` says that `star w ≠ w`.
 -/
 
 section SplitPlaceCount
@@ -58,9 +66,10 @@ open NumberField Filter Ideal IsCyclotomicExtension.Rat Set Finset
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {d : ℕ} [HasQuadSubfield d E]
   {w : FinPlace E}
 
+open ClassField.GaloisRep.IsSplitPrimeToDisc in
 /-- A place `w` of `E` above a split place of `ℚ(√−d)` prime to `d`
-(`New.GaloisRep.IsSplitPrimeToDisc`) is split: it differs from its complex conjugate. -/
-lemma IsSplitPrimeToDisc.isSplit_of_below (hw : IsSplitPrimeToDisc (w.below (QuadField d))) :
+(`ClassField.GaloisRep.IsSplitPrimeToDisc`) is split: it differs from its complex conjugate. -/
+lemma _root_.ClassField.GaloisRep.IsSplitPrimeToDisc.isSplit_of_below (hw : IsSplitPrimeToDisc (w.below (QuadField d))) :
     w.IsSplit := by
   grind [below_star, isSplit_and_prime_q]
 
@@ -69,7 +78,7 @@ end SplitPlaceCount
 /-!
 ## Existence of a quadratic step
 
-`New.QZChar.stepField χ` is the field cut out by the character `symmetrise χ : g ↦ χ g + χ gᶜ`,
+`ClassField.QZChar.stepField χ` is the field cut out by the character `symmetrise χ : g ↦ χ g + χ gᶜ`,
 where `gᶜ` is the conjugate of `g` by complex conjugation `cmConj` on `Ω`, an algebraic closure of ℚ
 into which `E` is embedded (`EmbeddedNumberField E`).
 -/
@@ -234,8 +243,9 @@ lemma exists_real_twist {E : Type*} [Field E] [NumberField E] [IsCMField E] [Has
   · -- `s ≡ α` and `star s ≡ 1`, so `α * t * star α ^ 2 ≡ D ^ 2 ≡ 1`.
     exact .inl ⟨star α, by grind [=_ Quotient.eq_zero_iff_mem]⟩
 
+open ClassField.GaloisRep.IsSplitPrimeToDisc in
 /-- A place of `ℚ(√-D)` that contains `(D + 1) / 4` is split and prime to `D`. -/
-lemma IsSplitPrimeToDisc.of_mem {D : ℕ} [Fact (D % 4 = 3)] {v : FinPlace (QuadField D)}
+lemma _root_.ClassField.GaloisRep.IsSplitPrimeToDisc.of_mem {D : ℕ} [Fact (D % 4 = 3)] {v : FinPlace (QuadField D)}
     (hv_mem : ↑((D + 1) / 4) ∈ v.asIdeal) :
     IsSplitPrimeToDisc v := by
   -- With `betaK = (1 + √-D) / 2`, the prime `v` contains `betaK * (1 - betaK)`, hence `betaK` or
@@ -413,7 +423,7 @@ structure IsQuadraticStep (E : Type) [Field E] [EmbeddedNumberField E] [IsCMFiel
 `n ≠ 0`, there are a `ℚ/ℤ`-valued character `χ` of `Gal(Ω/E)` and `D ≡ 3 (mod 4)` with the following
 properties. The field `stepField χ`, the fixed field of the kernel of `g ↦ χ g + χ gᶜ` (`gᶜ` is the
 conjugate of `g` by complex conjugation), contains `ℚ(√-D)`. Moreover `χ` and `D` form a quadratic
-step over `E` for `n` (`New.GaloisRep.IsQuadraticStep`): `stepField χ` is a step over `E` with
+step over `E` for `n` (`Selmer.GaloisRep.IsQuadraticStep`): `stepField χ` is a step over `E` with
 prescribed splitting and ramification at the places over `n`. -/
 lemma exists_isQuadraticStep (E : Type) [Field E] [EmbeddedNumberField E] [IsCMField E]
     [HasPrimitiveRoot5040 E] (n : ℕ) (hn : n ≠ 0) :
@@ -499,7 +509,7 @@ lemma exists_isQuadraticStep (E : Type) [Field E] [EmbeddedNumberField E] [IsCMF
 `G_E = Gal(Ω/E)` and `D ≡ 3 (mod 4)` such that `E' = stepField χ` contains `ℚ(√-D)` and has the
 properties (a)–(d) below, where `U` is the kernel of `symmetrise χ` and `N = U ⊓ ker χ`;
 `inertiaAbove S` holds the inertia groups at the places of `Ω` above places in `S`. These are the
-fields of `New.GaloisRep.IsQuadraticStep`, written out. -/
+fields of `Selmer.GaloisRep.IsQuadraticStep`, written out. -/
 lemma exists_isStep_hasQuadSubfield (E : Type) [Field E] [EmbeddedNumberField E] [IsCMField E]
     [HasPrimitiveRoot5040 E] (n : ℕ) (hn : n ≠ 0) :
     ∃ χ : QZChar Gal(Ω/E),
@@ -527,4 +537,4 @@ lemma exists_isStep_hasQuadSubfield (E : Type) [Field E] [EmbeddedNumberField E]
 
 end QuadraticStep
 
-end New.GaloisRep
+end Selmer.GaloisRep

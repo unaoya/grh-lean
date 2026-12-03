@@ -8,20 +8,20 @@ public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 
 The file proves inequalities and identities for complex matrices. The norm of a matrix is the `L²`
 operator norm, and `≤` between matrices is the positive semidefinite order. It also studies a
-hermitian involution `J` and its unitary group `New.U J`, the group of invertible matrices `g` with
+hermitian involution `J` and its unitary group `MatrixAlgebra.U J`, the group of invertible matrices `g` with
 `gᴴ * J * g = J`, with real coordinates on skew-hermitian matrices. For signs `ε i = ±1`,
-`New.signMatrix ε` is their diagonal matrix and `New.USign ε` its unitary group.
+`MatrixAlgebra.signMatrix ε` is their diagonal matrix and `MatrixAlgebra.USign ε` its unitary group.
 
 ## Main definitions and results
 
-* `New.norm_det_le_norm_det_of_posSemidef`: `0 ≤ P ≤ Q` implies `|det P| ≤ |det Q|`.
-* `New.norm_det_sq_le_of_posSemidef`: if the block matrix with rows `(P, A)` and `(B, Q)` is
+* `MatrixAlgebra.norm_det_le_norm_det_of_posSemidef`: `0 ≤ P ≤ Q` implies `|det P| ≤ |det Q|`.
+* `MatrixAlgebra.norm_det_sq_le_of_posSemidef`: if the block matrix with rows `(P, A)` and `(B, Q)` is
   positive semidefinite, then `|det A|² ≤ |det P| |det Q|`.
-* `New.principalMinor`: the principal minor on the indices satisfying a predicate `p`.
-* `New.jacobi_complementary_minor`: Jacobi's theorem, the principal minors of `x⁻¹` from the
+* `MatrixAlgebra.principalMinor`: the principal minor on the indices satisfying a predicate `p`.
+* `MatrixAlgebra.jacobi_complementary_minor`: Jacobi's theorem, the principal minors of `x⁻¹` from the
   complementary principal minors of `x`.
-* `New.IsHermitianInvolution J`: `J` is hermitian and `J * J = 1`. Examples are `1` and the diagonal
-  matrices of signs `New.signMatrix ε`.
+* `MatrixAlgebra.IsHermitianInvolution J`: `J` is hermitian and `J * J = 1`. Examples are `1` and the diagonal
+  matrices of signs `MatrixAlgebra.signMatrix ε`.
 
 ## Relation to the literature
 
@@ -29,6 +29,11 @@ Known; see `Representations.DiscreteSeries.Haar.TotalMass` for sources.
 -/
 
 /-! ## Positive semidefinite matrices -/
+
+open Analysis MatrixAlgebra
+
+namespace MatrixAlgebra.IsHermitianInvolution
+end MatrixAlgebra.IsHermitianInvolution
 
 @[expose] public section
 
@@ -38,7 +43,7 @@ noncomputable section
 
 open Matrix MeasureTheory Finset Fintype Equiv Int ComplexConjugate Norms.Operator
 
-namespace New
+namespace MatrixAlgebra
 
 variable {n : Type} [Fintype n] [DecidableEq n] (J : Matrix n n ℂ)
 
@@ -59,14 +64,14 @@ def entryMask (r : n → n → Prop) [DecidableRel r] : Matrix n n ℂ →L[ℂ]
        map_add' := by aesop
        map_smul' := by aesop } : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ)
 
-end New
+end MatrixAlgebra
 
 end
 
 end
 
 
-namespace New.GL
+namespace MatrixAlgebra.GL
 
 open Matrix Complex ComplexOrder
 
@@ -83,9 +88,9 @@ lemma posDef_cauchy_schwarz {ι : Type*} [Fintype ι] {M : Matrix ι ι ℂ} (h_
     inner_mul_inner_self_le y x
   rwa [norm_inner_symm y x, ← sq, h_inner, h_inner, h_inner] at h_cs
 
-end New.GL
+end MatrixAlgebra.GL
 
-namespace New
+namespace MatrixAlgebra
 
 /-- The structure of ring with involution on a commutative ring R given by a ring endomorphism
 whose square is the identity. -/
@@ -96,9 +101,9 @@ abbrev starRingOfInvolution {R : Type*} [CommRing R] (star : R →+* R)
   star_mul := by grind
   star_add := by grind
 
-end New
+end MatrixAlgebra
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix
 
@@ -111,13 +116,13 @@ lemma star_dotProduct_mulVec_comm (hJ : Jᴴ = J) (u v : n → R) :
     star (star u ⬝ᵥ J *ᵥ v) = star v ⬝ᵥ J *ᵥ u := by
   grind [star_dotProduct, star_mulVec_dotProduct]
 
-end New
+end MatrixAlgebra
 
 section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Norms.L2Operator
 
@@ -127,7 +132,7 @@ variable {n : Type} [Fintype n] [DecidableEq n] (o : n → ℤ) (b : Matrix n n 
 injective o it is upper triangular in the order given by o. -/
 def IsBorelMatrix : Prop := b.BlockTriangular o ∧ b.det ≠ 0
 
-end New
+end MatrixAlgebra
 
 end
 
@@ -141,7 +146,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {P Q : Matrix ι ι ℂ}
 
 /-- If `P` and `Q - P` are positive semidefinite complex square matrices, that is `0 ≤ P ≤ Q` in
 the Loewner order, then `|det P| ≤ |det Q|`. -/
-lemma New.norm_det_le_norm_det_of_posSemidef (hP : P.PosSemidef) (h_le : (Q - P).PosSemidef) :
+lemma MatrixAlgebra.norm_det_le_norm_det_of_posSemidef (hP : P.PosSemidef) (h_le : (Q - P).PosSemidef) :
     ‖P.det‖ ≤ ‖Q.det‖ := by
   -- The Ostrowski–Taussky bound `|det H| ≤ 2 ^ card ι * |det Θ|` (for `0 ≤ H ≤ Θ + Θᴴ`) at
   -- `H = 2 P` and `Θ = Q`; the factors `2 ^ card ι` cancel.
@@ -152,7 +157,7 @@ lemma New.norm_det_le_norm_det_of_posSemidef (hP : P.PosSemidef) (h_le : (Q - P)
 /-- Cauchy–Schwarz inequality for determinants: if the complex block matrix with rows `(P, A)` and
 `(B, Q)`, all blocks square of the same size, is positive semidefinite, then
 `|det A|² ≤ |det P| * |det Q|`. -/
-lemma New.norm_det_sq_le_of_posSemidef {A B : Matrix ι ι ℂ} (h : (fromBlocks P A B Q).PosSemidef) :
+lemma MatrixAlgebra.norm_det_sq_le_of_posSemidef {A B : Matrix ι ι ℂ} (h : (fromBlocks P A B Q).PosSemidef) :
     ‖A.det‖ ^ 2 ≤ ‖P.det‖ * ‖Q.det‖ := by
   by_cases hQ : Q.det = 0
   · -- A vector `v` killed by `Q` makes `(0, v)` isotropic for the block matrix, hence killed by it;
@@ -174,7 +179,7 @@ lemma New.norm_det_sq_le_of_posSemidef {A B : Matrix ι ι ℂ} (h : (fromBlocks
   rwa [h_left, div_le_iff₀ (norm_pos_iff.2 hQ)] at h_det
 
 /-- Normalize the reversed LDL factors to orthogonalize the basis in descending order. -/
-noncomputable def New.lowerTriangularOrthonormalizer {m : ℕ}
+noncomputable def MatrixAlgebra.lowerTriangularOrthonormalizer {m : ℕ}
     {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) : Matrix (Fin m) (Fin m) ℂ :=
   let hH := hG.submatrix Fin.revPerm.injective
   let L := LDL.lowerInv hH
@@ -182,7 +187,7 @@ noncomputable def New.lowerTriangularOrthonormalizer {m : ℕ}
   (Lᴴ * diagonal r).submatrix Fin.revPerm Fin.revPerm
 
 /-- The reversed LDL change of basis is lower triangular and normalizes the positive form. -/
-lemma New.lowerTriangularOrthonormalizer_spec {m : ℕ}
+lemma MatrixAlgebra.lowerTriangularOrthonormalizer_spec {m : ℕ}
     {G : Matrix (Fin m) (Fin m) ℂ} (hG : G.PosDef) :
     (∀ a b : Fin m, a < b → lowerTriangularOrthonormalizer hG a b = 0) ∧
       (lowerTriangularOrthonormalizer hG)ᴴ * G * lowerTriangularOrthonormalizer hG = 1 := by
@@ -219,19 +224,19 @@ end PosSemidefDet
 /-!
 ## Principal minors and Jacobi's complementary minor theorem
 
-* `New.principalMinor_eq_det`: the principal minor of `x` on the indices satisfying `p` is the
+* `MatrixAlgebra.principalMinor_eq_det`: the principal minor of `x` on the indices satisfying `p` is the
   determinant of the matrix with the rows of `x` on `p` and those of `1` off `p`. Most identities of
   this section are reduced to determinants in this way.
-* `New.U.principalMinor_coe_inv`, `New.U.principalMinor_compl`: inverse and complementary minors in
-  `New.USign ε`. This is the group of `g` in `GL n ℂ` with `gᴴ J g = J`, for the diagonal matrix
-  `J = New.signMatrix ε` of signs `ε i = ±1`.
+* `MatrixAlgebra.U.principalMinor_coe_inv`, `MatrixAlgebra.U.principalMinor_compl`: inverse and complementary minors in
+  `MatrixAlgebra.USign ε`. This is the group of `g` in `GL n ℂ` with `gᴴ J g = J`, for the diagonal matrix
+  `J = MatrixAlgebra.signMatrix ε` of signs `ε i = ±1`.
 -/
 
 section PrincipalMinors
 
 open Matrix ComplexOrder ComplexConjugate MatrixOrder Fintype Norms.L2Operator CStarAlgebra
 
-namespace New
+namespace MatrixAlgebra
 
 variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
 
@@ -398,7 +403,7 @@ theorem U.principalMinor_compl :
 theorem norm_det_le_norm_pow : ‖x.det‖ ≤ ‖x‖ ^ card n := by
   simpa using norm_principalMinor_le_pow (x := x) (p := fun _ ↦ True)
 
-end New
+end MatrixAlgebra
 
 end PrincipalMinors
 
@@ -408,7 +413,7 @@ noncomputable section
 
 open Matrix MeasureTheory Finset Fintype Equiv Int ComplexConjugate Norms.Operator
 
-namespace New
+namespace MatrixAlgebra
 
 variable {n : Type} [Fintype n] [DecidableEq n] (l : n → ℤ) (g : Matrix n n ℂ)
 
@@ -417,18 +422,18 @@ with `t ≤ 0` divided by `det g`. For invertible `g` almost all factors are `1`
 weight `l` it is the coefficient of a highest vector of weight `l`. -/
 def weightMinors : ℂ := ∏ᶠ t : ℤ, principalMinor g (fun i ↦ t ≤ l i) / if t ≤ 0 then g.det else 1
 
-end New
+end MatrixAlgebra
 
 end
 
 end
 
-namespace New
+namespace MatrixAlgebra
 
 /-!
 ## Hermitian involutions and coordinates on skew-hermitian matrices
 
-* `New.skewOfReal`, `New.skewCoords`: real coordinates on skew-hermitian matrices. The `n²`
+* `MatrixAlgebra.skewOfReal`, `MatrixAlgebra.skewCoords`: real coordinates on skew-hermitian matrices. The `n²`
   coordinates are held in a real `n × n` matrix.
 -/
 
@@ -471,7 +476,7 @@ noncomputable def skewOfReal : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℂ where
     grind
 
 /-- The real coordinates of a complex matrix `x`: the entries `Re x a b + Im x a b`, divided by `√2`
-off the diagonal. It is a left inverse of `New.skewOfReal`, and a two-sided one on skew-hermitian
+off the diagonal. It is a left inverse of `MatrixAlgebra.skewOfReal`, and a two-sided one on skew-hermitian
 `x`. -/
 noncomputable def skewCoords : Matrix n n ℂ →ₗ[ℝ] Matrix n n ℝ where
   toFun x := of fun a b ↦ ((x a b).re + (x a b).im) / if a = b then 1 else √2
@@ -501,7 +506,7 @@ end
 /-!
 ## Norms and determinants in the unitary group of a hermitian involution
 
-* `New.U.norm_det`: the determinant of `g` in `New.U J` has absolute value `1`.
+* `MatrixAlgebra.U.norm_det`: the determinant of `g` in `MatrixAlgebra.U J` has absolute value `1`.
 -/
 
 section UnitaryNorm
@@ -556,4 +561,4 @@ lemma isClosedEmbedding_U : IsClosedEmbedding fun g : U J ↦ (g : Matrix n n �
 
 end
 
-end New
+end MatrixAlgebra

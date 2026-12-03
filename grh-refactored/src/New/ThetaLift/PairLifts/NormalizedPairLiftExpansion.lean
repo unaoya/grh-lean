@@ -9,6 +9,8 @@ public import AutomorphicTheory.Weil.DualPair.KernelLaws
 
 /-! # Expansion of the normalized pair lift in kernel values -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

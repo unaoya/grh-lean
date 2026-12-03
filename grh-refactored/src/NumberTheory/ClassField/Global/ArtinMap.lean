@@ -5,26 +5,26 @@ public import NumberTheory.ClassField.Local.ArtinMap
 /-!
 # The global Artin map: product of local symbols, continuity, splitting and norms
 
-Γ is the Galois group of an algebraic closure Ω of a number field K (`New.IsProGalois`), and
-`New.QZChar.abelianLift χ` is a continuous character χ : Γ → ℚ/ℤ seen on Γ^ab, written
-multiplicatively. `New.artinAt` and `New.artinMap` are the local and global Artin maps with values
-in Γ^ab; `New.decompGroup` and `New.inertiaGroup` are the decomposition and inertia groups of a
+Γ is the Galois group of an algebraic closure Ω of a number field K (`NumberFields.IsProGalois`), and
+`ClassField.QZChar.abelianLift χ` is a continuous character χ : Γ → ℚ/ℤ seen on Γ^ab, written
+multiplicatively. `ClassField.artinAt` and `ClassField.artinMap` are the local and global Artin maps with values
+in Γ^ab; `NumberFields.decompGroup` and `NumberFields.inertiaGroup` are the decomposition and inertia groups of a
 valuation subring A.
 
-* `New.IsPlaceOver.range_abelianLift_comp_artinAt`,
-  `New.IsPlaceOver.artinAt_units_trivial_iff_inertiaGroup_le`: the local symbols at v give the
+* `NumberFields.IsPlaceOver.range_abelianLift_comp_artinAt`,
+  `NumberFields.IsPlaceOver.artinAt_units_trivial_iff_inertiaGroup_le`: the local symbols at v give the
   values of χ on the decomposition group; those of units vanish iff χ kills inertia.
-* `New.IsPlaceOver.q_eq_and_comap_ne_self_of_decompGroup_le`: v splits completely in a Galois
+* `NumberFields.IsPlaceOver.q_eq_and_comap_ne_self_of_decompGroup_le`: v splits completely in a Galois
   extension L of K whose group Gal(Ω/L) contains the decomposition group.
-* `New.abelianLift_artinMap_eq_finprod`: the global symbol is the product of the local symbols.
-* `New.continuous_artinMap`: the global Artin map is continuous.
-* `New.artinMap_map_adeleNorm`: the Artin maps of K and of an extension L are compatible with the
+* `ClassField.abelianLift_artinMap_eq_finprod`: the global symbol is the product of the local symbols.
+* `ClassField.continuous_artinMap`: the global Artin map is continuous.
+* `ClassField.artinMap_map_adeleNorm`: the Artin maps of K and of an extension L are compatible with the
   norm.
 
 Notions from other files:
-* `New.IsPlaceOver A v`: the valuation subring A of Ω lies over the finite place v of K.
-* `New.ideleAt v a` is the component at v of a finite idele a; `New.locIdele v x` is the finite
-  idele with component x at v and 1 elsewhere; `New.idelesUnitOff S` is the group of finite ideles
+* `NumberFields.IsPlaceOver A v`: the valuation subring A of Ω lies over the finite place v of K.
+* `NumberFields.ideleAt v a` is the component at v of a finite idele a; `NumberFields.locIdele v x` is the finite
+  idele with component x at v and 1 elsewhere; `NumberFields.idelesUnitOff S` is the group of finite ideles
   that are units at every place outside S.
 
 ## Relation to the literature
@@ -32,9 +32,11 @@ Notions from other files:
 Known; see `NumberTheory.ClassField.Global.AlbertBrauerHasseNoether` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open Module QZChar Set FinPlace IsGalois
 
@@ -51,7 +53,11 @@ private lemma QZChar.mem_ker_iff_abelianLift_eq_one [IsTopologicalGroup Γ] (χ 
     g ∈ ker χ ↔ abelianLift χ (g : TopologicalAbelianization Γ) = 1 :=
   Iff.rfl
 
-namespace IsPlaceOver
+end ClassField
+namespace NumberFields.IsPlaceOver
+open ClassField
+open Module QZChar Set FinPlace IsGalois
+variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K]
 
 /- `A` is a place of `Ω` over the finite place `v` of `K` (hypothesis `h`), `χ` a character of
 `Γ`, `L ⊂ Ω` a finite Galois extension of `K`, and `U` the subgroup Gal(Ω/L) of `Γ`. -/
@@ -113,12 +119,12 @@ lemma q_eq_and_comap_ne_self_of_decompGroup_le (h_dec : decompGroup Γ A ≤ U) 
 /-- Let `A` be a place of `Ω` over `v`. The values of a character `χ` on the local symbols at `v`
 are its values on the decomposition group of `A`. -/
 lemma range_abelianLift_comp_artinAt :
-    ((abelianLift χ).comp (New.artinAt Γ v)).range = (decompGroup Γ A).map (toHom χ) := by
+    ((abelianLift χ).comp (ClassField.artinAt Γ v)).range = (decompGroup Γ A).map (toHom χ) := by
   apply le_antisymm
   · -- The local symbol of `x` is the class of some `g` in the decomposition group.
     rintro _ ⟨x, rfl⟩
     obtain ⟨g, hg⟩ := QuotientGroup.mk_surjective (localArtin Γ A v x)
-    have h_art : New.artinAt Γ v x = ((g : Γ) : TopologicalAbelianization Γ) :=
+    have h_art : ClassField.artinAt Γ v x = ((g : Γ) : TopologicalAbelianization Γ) :=
       h.artinAt_eq_of_localArtin_eq hg.symm
     refine ⟨g, g.property, ?_⟩
     rw [MonoidHom.comp_apply, h_art, toHom_eq_abelianLift]
@@ -138,20 +144,20 @@ lemma range_abelianLift_comp_artinAt :
 /-- A property of local symbols of units holds at every element of inertia. -/
 lemma of_artinAt_units {g : Γ} (hg : g ∈ inertiaGroup Γ A) {P : Γ → Prop}
     (h_unit : ∀ x : (LocField v)ˣ, Valued.v x.val = 1 → ∀ g' : Γ,
-      New.artinAt Γ v x = g' → P g') : P g := by
+      ClassField.artinAt Γ v x = g' → P g') : P g := by
   obtain ⟨x, hx_unit, hx_art⟩ := h.exists_localArtin_eq_of_mem_inertiaGroup hg
   exact h_unit x hx_unit g (h.artinAt_eq_of_localArtin_eq hx_art)
 
 /-- Let `A` be a place of `Ω` over `v`. A character `χ` kills all local symbols at `v` exactly when
 it is trivial on the decomposition group of `A`. -/
 lemma artinAt_trivial_iff_decompGroup_le :
-    (∀ x : (LocField v)ˣ, abelianLift χ (New.artinAt Γ v x) = 1) ↔ decompGroup Γ A ≤ ker χ := by
+    (∀ x : (LocField v)ˣ, abelianLift χ (ClassField.artinAt Γ v x) = 1) ↔ decompGroup Γ A ≤ ker χ := by
   simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_comp_artinAt, Subgroup.eq_bot_iff_forall]
 
 /-- A character trivial on inertia kills the local symbol of every unit. -/
 lemma abelianLift_artinAt_unit_eq_one (h_ine : inertiaGroup Γ A ≤ ker χ)
     {x : (LocField v)ˣ} (hx : Valued.v x.val = 1) :
-    abelianLift χ (New.artinAt Γ v x) = 1 := by
+    abelianLift χ (ClassField.artinAt Γ v x) = 1 := by
   obtain ⟨g, hg_ine, hg_art⟩ := h.exists_mem_inertiaGroup_localArtin_eq (Γ := Γ) hx
   rw [h.artinAt_eq_of_localArtin_eq hg_art, ← mem_ker_iff_abelianLift_eq_one]
   exact h_ine hg_ine
@@ -162,7 +168,7 @@ lemma abelianLift_artinAt_unit_eq_one (h_ine : inertiaGroup Γ A ≤ ker χ)
 This is one side of the mutual annihilation of unramified classes (Milne, Arithmetic Duality
 Theorems, I.2.6), for global characters. -/
 lemma artinAt_units_trivial_iff_inertiaGroup_le :
-    (∀ x : (LocField v)ˣ, Valued.v x.val = 1 → abelianLift χ (New.artinAt Γ v x) = 1) ↔
+    (∀ x : (LocField v)ˣ, Valued.v x.val = 1 → abelianLift χ (ClassField.artinAt Γ v x) = 1) ↔
       inertiaGroup Γ A ≤ ker χ := by
   -- The symbols of the units are exactly the classes of the elements of the inertia group.
   refine ⟨fun h_unit g hg ↦ ?_, fun h_ine x hx ↦ ?_⟩
@@ -180,12 +186,12 @@ This is a form of the local reciprocity map in the unramified case (Serre, Local
 Uniformisers go to geometric Frobenius, hence the minus sign. -/
 lemma abelianLift_artinAt_of_inertiaGroup_le_ker (h_unr : inertiaGroup Γ A ≤ ker χ) {φ : Γ}
     (hφ : IsFrob A v.q φ) (x : Kˣ) :
-    abelianLift χ (New.artinAt Γ v (ideleAt v (principalIdele x))) =
+    abelianLift χ (ClassField.artinAt Γ v (ideleAt v (principalIdele x))) =
       Multiplicative.ofAdd ((v.valuation K x).log • χ.val φ) := by
   let π := uniformizer v
   have hπ_val : Valued.v π.val = WithZero.exp (-1) := v_uniformizer v
   obtain ⟨ψ, hψ, hπ_art⟩ := h.exists_isFrob_localArtin_eq_inv (Γ := Γ) hπ_val
-  have h_art_π : New.artinAt Γ v π = (((ψ : Γ)⁻¹ : Γ) : TopologicalAbelianization Γ) :=
+  have h_art_π : ClassField.artinAt Γ v π = (((ψ : Γ)⁻¹ : Γ) : TopologicalAbelianization Γ) :=
     h.artinAt_eq_of_localArtin_eq hπ_art
   have h_same : χ.val (ψ : Γ) = χ.val φ := by
     have hχ : toHom χ ((ψ : Γ)⁻¹ * φ) = 1 := h_unr (hψ.inv_mul_mem_inertiaGroup hφ)
@@ -201,7 +207,10 @@ lemma abelianLift_artinAt_of_inertiaGroup_le_ker (h_unr : inertiaGroup Γ A ≤ 
     simpa [u, ideleAt, hπ_val] using h_cancel
   simpa [u, h_art_π, h_same, mul_inv_eq_one] using h.abelianLift_artinAt_unit_eq_one χ h_unr hu
 
-end IsPlaceOver
+end NumberFields.IsPlaceOver
+namespace ClassField
+open Module QZChar Set FinPlace IsGalois
+variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumberField K]
 
 /-! ### The global Artin map -/
 
@@ -325,4 +334,4 @@ lemma artinMap_map_adeleNorm {Γ' : Type} [Group Γ'] [TopologicalSpace Γ'] [Mu
       = abelianLift (comap φ χ) (artinMap Γ' y) := hy_mem
     _ = abelianLift χ (φ g') := congrArg (abelianLift (comap φ χ)) hy
 
-end New
+end ClassField

@@ -9,16 +9,18 @@ The finite image is scaled by the inverse of the Weil idele. Tight frames in the
 lattice can be indexed with multiplicities or by repeating each vector.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
 /-!
 ## Tight frames in the lattice 𝔞₀
 
-For a CM field `E` with CM type `Φ` (`New.CMType`) and the finite idele `α` of `New.WeilData`,
-`𝔞₀ = E ∩ α Ô` is a lattice in `ℂ^Φ`; `New.Ô` is the ring of integral finite adeles.
+For a CM field `E` with CM type `Φ` (`NumberFields.CMType`) and the finite idele `α` of `Weil.WeilData`,
+`𝔞₀ = E ∩ α Ô` is a lattice in `ℂ^Φ`; `NumberFields.Ô` is the ring of integral finite adeles.
 -/
 
-namespace New
+namespace ThetaFunction
 
 variable {E I : Type} [Field E] [CMType E] [WeilData E] (w : I → E) [Fintype I]
 
@@ -44,4 +46,4 @@ lemma IsTightFrame.repeat_vectors {m : I → ℕ} {M : ℕ} (hw : IsTightFrame w
     IsTightFrame (fun x : Σ i : I, Fin (m i) ↦ w x.1) 1 M :=
   ⟨fun x ↦ hw.finiteImage_mem x.1, fun σ τ ↦ by simpa [Fintype.sum_sigma] using hw.sum_mul_conj σ τ⟩
 
-end New
+end ThetaFunction

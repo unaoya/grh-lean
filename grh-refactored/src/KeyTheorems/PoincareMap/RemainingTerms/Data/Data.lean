@@ -33,15 +33,17 @@ Source: new. Definitions of the data of terms and pairs of terms in the Poincar�
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Module Pointwise
 
@@ -211,7 +213,7 @@ lemma isIntMatrix_conjTranspose_mul_of_classCoordX₀ {σ τ : Type} {m : Matrix
 
 /-- For a subspace `V` of the definite space `X₀` and the lattice `Λ` of the class `c`, the real
 number `S.latticeDisc c V` is at least `1`. It is the square root of the generalised index
-(`New.genIndex`) of the Gram determinant of a basis of `Λ ∩ V` over `Ô E`: for an integral
+(`Analysis.genIndex`) of the Gram determinant of a basis of `Λ ∩ V` over `Ô E`: for an integral
 determinant this is the square root of the norm of the ideal that it generates, which is at least
 `1`. -/
 lemma one_le_latticeDisc (V : Submodule E (𝔰.κ → E)) : 1 ≤ S.latticeDisc c V :=

@@ -10,6 +10,11 @@ public import Foundations.PowerSeries.General.Algebra.AbsIntegrallyClosedLocalIn
 The graded lattice basis combines the positive block and the string. Its Gram matrix is unimodular, and the ordered frame puts the complex Gram matrix into the prescribed signs.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Grading
+end UnitaryGroups.Grading
+
 @[expose] public section
 
 open Exchange
@@ -20,7 +25,7 @@ section LatticeAndTorsionDefs
 
 open Matrix Valued
 
-namespace New
+namespace AutomorphicForm
 
 variable {E R X' ι : Type*} [DecidableEq X'] [Field E] [CMType E] [Fintype ι]
   [DecidableEq ι] {ε : ι → ℤˣ} {s : ℕ} {N : E} [CommRing R] [StarRing R] {V : Space E ι ε}
@@ -38,18 +43,19 @@ def gradedLatticeBasis (e : (X' ⊕ Unit) ⊕ Fin s ≃ ι) (a π : Rˣ) (u : un
       (diagonal fun b : Fin s ↦
         (u : R) * if Odd s then 1 else if 2 * (b : ℕ) < s then (a⁻¹ : Rˣ).val else star (a : R)))
 
+open UnitaryGroups.Grading in
 /-- Let `Y` present the hermitian space `V` as `X' ⊕ Unit` plus a string of `s` vectors. The
 condition says that the finite frame `V.xFin` spans the same `Ô`-lattice as the basis
-`New.gradedLatticeBasis Y.indexEquiv a π u`: the two differ by some `k` in `GL(Ô)`. -/
-def Grading.SpansLattice (Y : Grading V N (X' ⊕ Unit) s) (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E)) :
+`AutomorphicForm.gradedLatticeBasis Y.indexEquiv a π u`: the two differ by some `k` in `GL(Ô)`. -/
+def _root_.UnitaryGroups.Grading.SpansLattice (Y : Grading V N (X' ⊕ Unit) s) (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E)) :
     Prop :=
   ∃ k ∈ intGL ι (Ô E), V.xFin.val = gradedLatticeBasis Y.indexEquiv a π u * k.val
 
-end New
+end AutomorphicForm
 
 end LatticeAndTorsionDefs
 
-namespace New.Seesaw
+namespace AutomorphicForm.Seesaw
 
 open Matrix Fintype Exchange
 
@@ -115,7 +121,7 @@ lemma map_gradedGram (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {S : Type*} [CommRing S
     (gradedGram e r).map f = gradedGram e (f r) := by
   simp [gradedGram, ← ext_iff, reindex_equiv e, apply_ite f, one_apply]
 
-/-- The image of the graded Gram matrix `New.gradedGram e N`, with `N` a natural number, under a
+/-- The image of the graded Gram matrix `UnitaryGroups.gradedGram e N`, with `N` a natural number, under a
 ring homomorphism `f` into a star ring is hermitian. -/
 lemma isHermitian_map_gradedGram_natCast (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {S : Type*} [CommRing S]
     [StarRing R] (f : S →+* R) :
@@ -131,10 +137,10 @@ lemma isHermitian_map_gradedGram_natCast (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {S 
 
 variable [Fintype X] [Fintype ι]
 
-/-- Let `e` index `X ⊕ Unit` and a string of `s` vectors by `ι`. Let `J = New.gradedGram e N` be the
+/-- Let `e` index `X ⊕ Unit` and a string of `s` vectors by `ι`. Let `J = UnitaryGroups.gradedGram e N` be the
 form that is the identity on `X ⊕ Unit` and pairs string vectors `b` and `s - 1 - b` to `1`, or to
 `-N` if they are equal, carried from `S` to the star ring `R` by `f`; write `π̄ = star π` and
-`ā = star a`. The columns of `B = New.gradedLatticeBasis e a π u` are the basis vectors, changed as
+`ā = star a`. The columns of `B = AutomorphicForm.gradedLatticeBasis e a π u` are the basis vectors, changed as
 follows. For odd `s`, the string vectors are multiplied by `u` and the vector `y` of `Unit` becomes
 `y / π̄ + u z / (π π̄)`, with `z` the middle string vector. For even `s`, the first half of the
 string is multiplied by `u a⁻¹` and the second half by `u ā`. If `N = π π̄` in `R`, then `Bᴴ J B`
@@ -184,10 +190,10 @@ lemma gram_gradedLatticeBasis_eq_gluedGram (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {
 
 variable [DecidableEq ι]
 
-/-- Let `e` index `X ⊕ Unit` and a string of `s` vectors by `ι`. Let `J = New.gradedGram e N` be the
+/-- Let `e` index `X ⊕ Unit` and a string of `s` vectors by `ι`. Let `J = UnitaryGroups.gradedGram e N` be the
 form that is the identity on `X ⊕ Unit` and pairs string vectors `b` and `s - 1 - b` to `1`, or to
 `-N` if they are equal, carried from `S` to the star ring `R` by `f`. For units `a`, `π` and a
-unitary `u` of `R`, the columns of `B = New.gradedLatticeBasis e a π u` are the basis vectors,
+unitary `u` of `R`, the columns of `B = AutomorphicForm.gradedLatticeBasis e a π u` are the basis vectors,
 changed as follows. For odd `s`, the string vectors are multiplied by `u` and the vector `y` of
 `Unit` becomes `y / π̄ + u z / (π π̄)`, with `z` the middle string vector. For even `s`, the first
 half of the string is multiplied by `u a⁻¹` and the second half by `u ā`. If `N = π π̄` in `R`,
@@ -227,7 +233,7 @@ def stringFrame (s N : ℕ) : Matrix (Fin s) (Fin s) ℂ :=
 to `-N` if they are equal, with `N` a positive integer. Let `σ = stringSign s` be `-1` at the first
 `⌊(s + 1) / 2⌋` indices and `1` at the others. The frame `stringFrame s N` has column `b` equal to
 `(σ b • e_b + e_{s - 1 - b}) / √2`, or to `e_b / √N` if `b = s - 1 - b`. Its Gram matrix is the
-diagonal matrix `New.signMatrix σ` of the signs `σ b`. -/
+diagonal matrix `MatrixAlgebra.signMatrix σ` of the signs `σ b`. -/
 lemma gram_stringFrame_eq_signMatrix {s N : ℕ} (hN : 0 < N) :
     (stringFrame s N)ᴴ *
         (of fun a b : Fin s ↦ if a = b.rev then (if a = b then -(N : ℂ) else 1) else 0) *
@@ -346,6 +352,6 @@ lemma gradedGramFrame_spec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (orderX : X ≃ F
     simp [hN1, fromBlocks_conjTranspose, fromBlocks_multiply,
       conjTranspose_stringFrame_one_mul_self]
 
-end New.Seesaw
+end AutomorphicForm.Seesaw
 
 end

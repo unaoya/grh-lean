@@ -8,6 +8,8 @@ public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 # Block triangular levels and characters
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

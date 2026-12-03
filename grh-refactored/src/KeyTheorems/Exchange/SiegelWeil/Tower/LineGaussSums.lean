@@ -8,7 +8,7 @@ public import AutomorphicTheory.Weil.Construction.SchwartzBruhat
 /-!
 # Standard partners, shear invariance, Gauss sums along lines and coefficients of lifts
 
-Let `s` be an integral `b × n` matrix over a semilocal field (`New.SemilocalField`) with compact
+Let `s` be an integral `b × n` matrix over a semilocal field (`NumberFields.SemilocalField`) with compact
 open subring `O`, and let `χ` be a character; where `χ` is tame (`TameLocalChar`), `invOnUnits χ` is
 locally constant and `χ` has absolute value one on units of `O`. The file constructs the standard
 pair of partners attached to `s`. Finally it describes the Fourier coefficients `H.centreCoeff T`
@@ -17,7 +17,7 @@ along a splitting `H` of a hermitian space `X` of an equivariant lift `𝒟`
 
 ## Main definitions and results
 
-* `New.stdColDatum`: `y ↦ χ⁻¹ (det (s y))` for integral `y` with `det (s y)` a unit of `O`, else
+* `Weil.stdColDatum`: `y ↦ χ⁻¹ (det (s y))` for integral `y` with `det (s y)` a unit of `O`, else
   zero.
 * `Exchange.stdRowDatum`: `x ↦ χ⁻¹ (det (s; x))` if `s` stacked on `x` lies in `GL_n(O)`, else zero.
 * `Exchange.areMatched_stdRowDatum_stdColDatum`: these two are partners (`Exchange.AreMatched`): they are
@@ -25,7 +25,7 @@ along a splitting `H` of a hermitian space `X` of an equivariant lift `𝒟`
   there differ by the factor `χ (det k)`.
 * `Exchange.map_shear_stdColDatum_eq`: if a linear form is invariant, on a space `M` of
   Schwartz–Bruhat functions, under the shears `y ↦ y + u z s y`, then it takes the same value on the
-  standard datum `New.stdColDatum χ s` and on its composite with `y ↦ y + u r y`, when both lie in
+  standard datum `Weil.stdColDatum χ s` and on its composite with `y ↦ y + u r y`, when both lie in
   `M`, `s` is integral, `s u = 0` and `r u = 0`.
 * `Exchange.lineTerm_localDatum_spec`: the operator `Exchange.lineTerm`, the term along a
   line split off each of two hermitian spaces, sends a standard datum for the large pair of spaces
@@ -40,16 +40,16 @@ along a splitting `H` of a hermitian space `X` of an equivariant lift `𝒟`
   product of `T` with the inverse of the idele `invDifferentIdele E`.
 
 Notions from other files:
-* `New.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
+* `NumberFields.SemilocalField`: Conditions met by a finite product of non-archimedean local fields: a
   locally compact ring with Haar measure, compact open subring O of volume one, a topologically
-  nilpotent invertible ϖ in O, and `New.IsValuationPair O`.
-* `New.schwartzBruhat`: The space of locally constant, compactly supported complex functions that
+  nilpotent invertible ϖ in O, and `MatrixAlgebra.IsValuationPair O`.
+* `NumberFields.schwartzBruhat`: The space of locally constant, compactly supported complex functions that
   vanish outside a given set.
-* `New.invOnUnits`: `χ⁻¹` on the units of `O`, zero elsewhere.
-* `New.Space.Splitting.centreCoeff`: `H.centreCoeff T D g` is the mean of
+* `NumberFields.invOnUnits`: `χ⁻¹` on the units of `O`, zero elsewhere.
+* `UnitaryGroups.Space.Splitting.centreCoeff`: `H.centreCoeff T D g` is the mean of
   `ψ (tr (T M)) * D (H.radicalCentre M * g)` over adelic matrices `M` modulo rational ones;
   `H.radicalCentre M` has matrix `1 + H.kAdelic * (M - Mᴴ) * H.lCoord`.
-* `New.Exchange.SplitTameChar`: A character ν of the idele classes of norm one with positive weight
+* `Weil.Exchange.SplitTameChar`: A character ν of the idele classes of norm one with positive weight
   at every infinite place, whose tame part is non-trivial exactly on a non-empty finite set S of
   places disjoint from its conjugate.
 
@@ -62,9 +62,14 @@ Known; see `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm` and
 `KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.schwartzBruhat
+end NumberFields.schwartzBruhat
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
@@ -92,10 +97,11 @@ lemma _root_.Membership.mem.transpose_mem_schwartzBruhat (h : Ψ ∈ schwartzBru
     (fun y : Matrix b n F ↦ Ψ yᵀ) ∈ schwartzBruhat fun x : Matrix b n F ↦ HasLeftInv xᵀ :=
   schwartzBruhat.comp h transpose transpose_transpose fun _ hx ↦ hx
 
+open NumberFields.schwartzBruhat in
 omit [DecidableEq n] in
 /-- A locally constant function that vanishes off the primitive matrices has compact support and
 vanishes off the matrices with a left inverse. -/
-lemma _root_.New.schwartzBruhat.mem_of_support_isPrimitiveMatrix (h : IsLocallyConstant Ψ)
+lemma _root_.NumberFields.schwartzBruhat.mem_of_support_isPrimitiveMatrix (h : IsLocallyConstant Ψ)
     (hs : ∀ y : Matrix n b F, Ψ y ≠ 0 → IsPrimitiveMatrix O y) :
     Ψ ∈ schwartzBruhat HasLeftInv := by
   refine ⟨h, isCompact_O.matrix.closure_of_subset fun y hy ↦ (hs y hy).1, fun y hy ↦ ?_⟩
@@ -211,7 +217,7 @@ end Exchange
 
 section ShearInvariance
 
-open MeasureTheory New SemilocalField
+open MeasureTheory SemilocalField
 
 /-- Let `F` be a semilocal field with integer ring `O`, and `χ` a multiplicative character of `F`.
 Let `s` be a `b × n` matrix over `O`, and `u` a column and `r` a row with `s u = 0` and `r u = 0`.
@@ -277,7 +283,7 @@ end ShearInvariance
 /-! ## Terms along a line as Gauss sums -/
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix WeilData MeasureTheory SemilocalField Space Splitting Fintype
 
@@ -523,7 +529,7 @@ Here `S = 𝔠.ramifiedPlaces`, and `componentsAt 𝔠` takes the components of 
 
 namespace Exchange
 namespace IsEquivariantLift
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix G Space.Splitting
 
@@ -540,7 +546,7 @@ at `S`. -/
 lemma components_of_mat_eq_one_add (g : G E r) (C C' : Matrix m m (𝔸 E))
     (hg : g.adeleMatrix = 1 + ((idemAdele 𝔠.ramifiedPlaces : 𝔸 E) • C - star
       (idemAdele 𝔠.ramifiedPlaces : 𝔸 E) • C')) :
-    ((1, g.2) : G E r) = g ∧ g.2 ∈ New.Gf.supportedOn m 𝔠.ramifiedPlaces ∧
+    ((1, g.2) : G E r) = g ∧ g.2 ∈ UnitaryGroups.Gf.supportedOn m 𝔠.ramifiedPlaces ∧
       (atPlaces 𝔠.ramifiedPlaces g.2).1 = (1 + C).map (componentsAt 𝔠) := by
   refine ⟨?_, ?_, ?_⟩
   · -- both idempotents vanish at infinity

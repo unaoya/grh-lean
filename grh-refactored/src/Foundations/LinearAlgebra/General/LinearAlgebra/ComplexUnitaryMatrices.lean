@@ -10,11 +10,13 @@ The exponential maps the unitary Lie algebra into the unitary group. The closed 
 embedding gives a test for continuity.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix IsHermitianInvolution Topology
 
@@ -72,4 +74,4 @@ theorem continuous_U_iff_matrix {X : Type*} [TopologicalSpace X] {f : X → U J}
     Continuous f ↔ Continuous fun x : X ↦ (f x : Matrix n n ℂ) :=
   isClosedEmbedding_U.continuous_iff
 
-end New
+end MatrixAlgebra

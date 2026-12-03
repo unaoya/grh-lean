@@ -7,11 +7,13 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.ValuationPairBasic
 
 /-! # Moduli and reduction on the integral finite adeles -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open NumberField Ideal
 
@@ -71,9 +73,9 @@ end Modulus
 
 end
 
-end New
+end NumberFields
 
-namespace New.Modulus
+namespace NumberFields.Modulus
 
 open NumberField Finset RingHom Ideal Quotient Function
 
@@ -210,6 +212,6 @@ lemma factor_reduction {𝔫 : Modulus E} (h_le : 𝔫.ideal ≤ 𝔪.ideal) :
 
 end
 
-end New.Modulus
+end NumberFields.Modulus
 
 end

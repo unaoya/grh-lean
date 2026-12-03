@@ -8,17 +8,17 @@ public import Representations.UnitaryGroups.Weil.Periods.Grading
 # The lattice of a finite point of a graded space
 
 A finite point `x` of the unitary group of a hermitian space `V` gives a self-dual lattice
-`New.Space.lattice` over `Ô`, spanned by the orthonormal frame `V.xFin * x`. A grading
-(`New.Grading`) writes `V = X ⊕ X^⊥`, where `X^⊥` is spanned by the string. The lattice has an
-intersection `Λ'⁻` with `X^⊥` (`New.Grading.latticeMinus`) and a projection `Λ'⁺` to `X^⊥`
-(`New.Grading.latticePlus`); `Λ⁻` is the intersection for the point `1`.
+`UnitaryGroups.Space.lattice` over `Ô`, spanned by the orthonormal frame `V.xFin * x`. A grading
+(`UnitaryGroups.Grading`) writes `V = X ⊕ X^⊥`, where `X^⊥` is spanned by the string. The lattice has an
+intersection `Λ'⁻` with `X^⊥` (`UnitaryGroups.Grading.latticeMinus`) and a projection `Λ'⁺` to `X^⊥`
+(`UnitaryGroups.Grading.latticePlus`); `Λ⁻` is the intersection for the point `1`.
 
-* `New.Space.mem_lattice_iff_formFin`: the lattice of a point is self-dual.
-* `New.Space.lattice_eq_iff`: two points have the same lattice if and only if they differ by an
+* `UnitaryGroups.Space.mem_lattice_iff_formFin`: the lattice of a point is self-dual.
+* `UnitaryGroups.Space.lattice_eq_iff`: two points have the same lattice if and only if they differ by an
   integral unitary matrix.
-* `New.Grading.mem_latticeMinus_iff_formFin`, `New.Grading.mem_latticePlus_iff_formFin`: the
+* `UnitaryGroups.Grading.mem_latticeMinus_iff_formFin`, `UnitaryGroups.Grading.mem_latticePlus_iff_formFin`: the
   intersection and the projection are dual to each other.
-* `New.Grading.exists_lattice_inclXFin_mul_eq`: lattices of points with the same intersection with
+* `UnitaryGroups.Grading.exists_lattice_inclXFin_mul_eq`: lattices of points with the same intersection with
   `X^⊥` are conjugate under the unitary group of `X`, assuming `[HasPrimitiveRoot5040 E]`.
 
 Notions from other files:
@@ -37,13 +37,15 @@ Sources: O'Meara, Introduction to Quadratic Forms; Jacobowitz, Hermitian forms o
 (1962).
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Matrix Pointwise
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 section
 
@@ -219,7 +221,7 @@ structure HasLatticeBounds (q : 𝔸f E) (k : ℕ) (x : Gf E ι) : Prop where
   upper : q ^ k • Y.latticeMinus x ≤ Y.latticeMinus 1
 
 /-- The orbit of `x` under the finite Bessel subgroup has a point whose lattice is graded and
-satisfies the bounds `New.Grading.HasLatticeBounds`. -/
+satisfies the bounds `UnitaryGroups.Grading.HasLatticeBounds`. -/
 def HasBoundedOrbit (q : 𝔸f E) (k : ℕ) (x : Gf E ι) : Prop :=
   ∃ r ∈ Y.besselFin, Y.IsGraded (V.lattice (r * x)) ∧ Y.HasLatticeBounds q k (r * x)
 
@@ -543,6 +545,6 @@ lemma exists_lattice_inclXFin_mul_eq [HasPrimitiveRoot5040 E]
 
 end Grading
 
-end New
+end UnitaryGroups
 
 end

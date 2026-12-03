@@ -8,11 +8,13 @@ public import Foundations.LinearAlgebra.General.Topology
 
 /-! # Torsion classes and lattices in finite adelic frames -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -36,16 +38,16 @@ def torsionClass {E : Type} [Field E] [NumberField E] : (n → 𝔸f E) →ₗ[�
 
 end Variety
 
-end New
+end NumberFields
 
 /-!
 ## Torsion classes of adelic vectors
 
-* `New.torsionClass_eq_iff`: two vectors have the same class exactly when their difference is
+* `NumberFields.torsionClass_eq_iff`: two vectors have the same class exactly when their difference is
   integral at every entry.
 -/
 
-namespace New
+namespace NumberFields
 
 open Matrix Variety QuotientAddGroup
 
@@ -84,13 +86,13 @@ lemma torsionClass_mulVec_eq_zero (h_mem : ∀ i j : n, h i j ∈ Ô E) (hx : to
   intro i
   simpa [mulVec, dotProduct] using sum_mem fun j _ ↦ mul_mem (h_mem i j) (hx j)
 
-end New
+end NumberFields
 
 section FrameLattices
 
 open NumberField Matrix
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 variable (E n : Type) [Field E] [CMBase E] [Fintype n] [DecidableEq n]
 
@@ -139,22 +141,22 @@ variable {E : Type} [Field E] [CMType E] (g : GL n (𝔸f E)) in
 def frameLattice : AddSubgroup (RealVectors E n) :=
   (classLattice g ⊥ (ContinuousLinearEquiv.refl ℝ (RealVectors E n))).toAddSubgroup
 
-end New.Variety
+end NumberFields.Variety
 
 end FrameLattices
 
 /-!
 ## Lattices of rational vectors with given torsion class
 
-Rational vectors `y ∈ Eⁿ` have a torsion class `New.Variety.frameTorsionClass g y`, the class of
-`g⁻¹ y` in `(𝔸_f / Ô)ⁿ`, and an image `New.Variety.toRealVectors y` in `(E ⊗ ℝ)ⁿ` by the CM type.
+Rational vectors `y ∈ Eⁿ` have a torsion class `NumberFields.Variety.frameTorsionClass g y`, the class of
+`g⁻¹ y` in `(𝔸_f / Ô)ⁿ`, and an image `NumberFields.Variety.toRealVectors y` in `(E ⊗ ℝ)ⁿ` by the CM type.
 -/
 
 section PeriodLattice
 
 open NumberField Matrix Function Submodule Set
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 section
 
@@ -278,20 +280,20 @@ instance [DiscreteTopology (classLattice g S Q)] : IsZLattice ℝ (classLattice 
   exact (smul_mem_iff (span ℝ (classLattice g S Q : Set V)) (Nat.cast_ne_zero.mpr hm)).mp
     (subset_span ⟨m • y, h_class, h_image⟩)
 
-end New.Variety
+end NumberFields.Variety
 
 end PeriodLattice
 
 section TorsionMatrix
 
-open Set Matrix New NumberField Pointwise
+open Set Matrix NumberField Pointwise
 
 variable {E n : Type} [Field E] [NumberField E] [Fintype n] (φ : (n → E) →ₗ[𝓞 E] AdelicTorsion E n)
 
 /-- An `𝓞 E`-linear map `φ` from `Eⁿ` to the torsion module `(𝔸f / Ô)ⁿ` is given by a matrix
 `h` of finite adeles: `φ y` is the class of `h y`. Here `frameCoords 1 y` is `y` as an adelic
 vector. -/
-lemma New.Variety.exists_matrix_torsionClass_eq [DecidableEq n] :
+lemma NumberFields.Variety.exists_matrix_torsionClass_eq [DecidableEq n] :
     ∃ h : Matrix n n (𝔸f E), ∀ y : n → E, torsionClass (h *ᵥ frameCoords 1 y) = φ y := by
   -- Column `j` of the matrix is an adelic vector `a` with
   -- `torsionClass (x • a) = φ (Pi.single j x)` for all `x`. It is found by compactness: these are

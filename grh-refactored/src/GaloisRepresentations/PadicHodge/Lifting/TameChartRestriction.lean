@@ -6,7 +6,7 @@ public import GaloisRepresentations.PadicHodge.Lifting.TameChartData
 # Crystallinity over a tame chart
 
 If `X ^ d.e - 1` kills inertia on the potentially crystalline periods, then inertia in the
-chart subgroup acts trivially on them. A lattice in `New.Lift.InClass` therefore becomes crystalline
+chart subgroup acts trivially on them. A lattice in `PadicHodge.Lift.InClass` therefore becomes crystalline
 over that subgroup, with the same bounds on its Hodge–Tate jumps. The ramification index used for
 tame types is the least common multiple of the `p ^ i - 1` for `1 ≤ i ≤ r`.
 
@@ -16,9 +16,12 @@ Source: undetermined. General facts on crystallinity after restriction to a subg
 inertia; no reference is recorded here.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period Polynomial Module Finset KummerChart JumpLattice Function IsLocalRing Topology Selmer
   Filter
@@ -103,4 +106,4 @@ ramification index. -/
 lemma TameChart.differentBound_le_one (d : TameChart Γ) : d.differentBound ≤ 1 := by
   grind [KummerChart.differentBound, padicValNat.eq_zero_of_not_dvd d.tame]
 
-end New.Lift
+end PadicHodge.Lift

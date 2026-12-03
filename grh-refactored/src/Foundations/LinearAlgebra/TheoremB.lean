@@ -18,12 +18,14 @@ subspace span most of the target.
 | `t` | Finite set of group elements chosen in the conclusion |
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 open Module Finset
 open scoped InnerProductSpace
 
-namespace New
+namespace MatrixAlgebra
 
 /-- Given a central orthogonal projection onto a nonzero target, a near isometry after projection
 and a second-moment bound with the same error `ε`, few projected translates span all but a fraction
@@ -55,4 +57,4 @@ theorem exists_few_translates_finrank_map_ge
   obtain ⟨t, h_count, h_rank⟩ := h_spread.exists_few_le_finrank_iSup_range hT₀ hε hε_lt
   exact ⟨t, h_count, sub_le_iff_le_add.mpr (h_rank.trans (finrank_biSup_range_le translates t U))⟩
 
-end New
+end MatrixAlgebra

@@ -7,33 +7,33 @@ public import GaloisRepresentations.Existence.Cohomology.Hodge.GrothendieckSymbo
 
 The class of the diagonal in Hodge cohomology, for a functor of points `X` on `k`-algebras.
 
-* `New.Variety.exists_diagonal_class`: if `k` has characteristic zero and `X` has an atlas of
+* `Existence.Variety.exists_diagonal_class`: if `k` has characteristic zero and `X` has an atlas of
   dimension `d`, there is a class `δ` of degree `d` on `X × X` relative to the complement of the
   diagonal that is, near the diagonal, the symbol `[df / f]` of the differences of chart
   coordinates. It is glued from such symbols.
 
-`New.Variety.HasAtlas d X`: `X` is separated and its field points lie in finitely many affine charts
-`New.Variety.EtaleChart d X` with `d` étale coordinates. `HodgeH (relFreeAb U) q` is Hodge
-cohomology relative to the subfunctor `U`. `New.Variety.IsLocalSymbol ξ y P g m` says three things:
+`Existence.Variety.HasAtlas d X`: `X` is separated and its field points lie in finitely many affine charts
+`Existence.Variety.EtaleChart d X` with `d` étale coordinates. `HodgeH (relFreeAb U) q` is Hodge
+cohomology relative to the subfunctor `U`. `Existence.Variety.IsLocalSymbol ξ y P g m` says three things:
 `g` cuts out `P` at the point `y`; `y` maps the part of `Spec R` off the preimage of `P` into `U`;
 and `ξ` pulls back along `y` to `m • [dg / g]`. Here `[dg / g]` is the pull-back of
-`New.Variety.symbolClass` along `g`. `P` is a predicate on points, not the subfunctor that `ξ` is
+`Existence.Variety.symbolClass` along `g`. `P` is a predicate on points, not the subfunctor that `ξ` is
 relative to; that subfunctor is the implicit `U`. For the diagonal class, `P` is the diagonal
 `x.1 = x.2`, while `δ` is relative to its complement.
 
 Notions from other files:
-* `New.Variety.CutsOutLocus`: The elements `f i` of `R` cut out the locus where the point `x` of
+* `Existence.Variety.CutsOutLocus`: The elements `f i` of `R` cut out the locus where the point `x` of
   `X(R)` satisfies `P`: a map `α : R ⟶ C` kills every `f i` exactly when the image of `x` in `X(C)`
   satisfies `P`.
-* `New.Variety.IsOpenSubfunctor`: V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A
+* `Existence.Variety.IsOpenSubfunctor`: V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A
   such that, for φ: A → B, φ(x) ∈ V(B) iff φ(I)B = B.
-* `New.Variety.EtaleChart`: A chart of X: a k-algebra R with finitely many étale coordinates and a
+* `Existence.Variety.EtaleChart`: A chart of X: a k-algebra R with finitely many étale coordinates and a
   point y in X(R) that embeds Spec R as an open subfunctor, its `locus`.
-* `New.Variety.offDiagonal`: The complement of the diagonal in X × X: pairs of points whose values
+* `Existence.Variety.offDiagonal`: The complement of the diagonal in X × X: pairs of points whose values
   in every field are distinct.
-* `New.Variety.relFreeAb`: For a subfunctor U of a set-valued functor V, the functor to abelian
+* `Existence.Variety.relFreeAb`: For a subfunctor U of a set-valued functor V, the functor to abelian
   groups ℤ[V]/ℤ[U].
-* `New.Variety.HodgeH`: Hodge cohomology: for a functor N from k-algebras to abelian groups, Ext^q
+* `Existence.Variety.HodgeH`: Hodge cohomology: for a functor N from k-algebras to abelian groups, Ext^q
   from (A, M) ↦ N(A ⊕ M) to (A, M) ↦ ⋀_A M, in functors on pairs.
 
 ## Relation to the literature
@@ -41,9 +41,12 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` for sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory MonoidalCategory Ideal Set EtaleChart
 
@@ -283,4 +286,4 @@ lemma exists_diagonal_class [CharZero k] (hX : HasAtlas d X) :
     rw [h_diff]
     exact (hδ i).map χ
 
-end New.Variety
+end Existence.Variety

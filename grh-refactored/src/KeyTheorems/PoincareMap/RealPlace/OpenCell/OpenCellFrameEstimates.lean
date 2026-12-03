@@ -22,9 +22,11 @@ Source: undetermined.
 Norms of matrices are `L²` operator norms.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 namespace RealPlace
@@ -121,7 +123,7 @@ open Finset Fintype Subgroup Matrix PoincareMap.RealPlace MeasureTheory Norms.L2
 
 /-- The pairs `(h, v)` with `h` in the unitary group `U(κ)` of the positive definite middle part and
 `v` in the frame-fixing unipotent subgroup `besselU0` of `G₁`. -/
-abbrev New.Shape.FixerFactors (𝔰 : Shape) : Type :=
+abbrev MatrixAlgebra.Shape.FixerFactors (𝔰 : Shape) : Type :=
   U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0
 
 /-- The matrix `dualFrameCoefficientsInFrame Zᴴ Z` is a coefficient matrix in the formula `gramSectionMatrixOfPair Z Zᴴ` for

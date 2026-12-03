@@ -14,28 +14,33 @@ This file defines theta functions on a finite-dimensional complex vector space `
 `L` and a form `B`. The form has type `ThetaTori.LatticeForm L`, which is `RealComplexForm V`
 tagged with `L` and imposes no condition. `B` is real linear in the first argument and complex
 linear in the second, and is not assumed hermitian. The file also defines the Riemann form
-`E = New.RealComplexForm.riemannForm B`, Appell–Humbert data, twisted translations and the dual
+`E = MatrixAlgebra.RealComplexForm.riemannForm B`, Appell–Humbert data, twisted translations and the dual
 lattice, and proves their first properties. Under the assumption that `L` is a full lattice, it
 treats factors of automorphy, positive Riemann forms and theta functions without zeros. Below,
-`𝐞 t` is `exp (2πi t)` (`New.coe_fourierChar_eq_exp`).
+`𝐞 t` is `exp (2πi t)` (`Analysis.coe_fourierChar_eq_exp`).
 
 ## Main definitions and results
 
-* `New.RealComplexForm.thetaSpace`: the entire `f` with
+* `MatrixAlgebra.RealComplexForm.thetaSpace`: the entire `f` with
   `f (z + l) = χ l * exp (B l z + B l l / 2) * f z` for `l ∈ L`. Products and powers of theta
-  functions are theta functions (`New.thetaSpace.mul`, `New.thetaSpace.pow`).
-* `New.IsAppellHumbert`: Appell–Humbert data; then `riemannForm B` is integral on `L`
-  (`New.IsAppellHumbert.le_dualLattice`).
-* `New.RealComplexForm.thetaShift`: translation by `a` twisted by `exp (-(B a z + B a a / 2))`. Two
+  functions are theta functions (`ThetaFunction.thetaSpace.mul`, `ThetaFunction.thetaSpace.pow`).
+* `ThetaFunction.IsAppellHumbert`: Appell–Humbert data; then `riemannForm B` is integral on `L`
+  (`ThetaFunction.IsAppellHumbert.le_dualLattice`).
+* `MatrixAlgebra.RealComplexForm.thetaShift`: translation by `a` twisted by `exp (-(B a z + B a a / 2))`. Two
   of these commute, for Appell–Humbert data, up to `𝐞 (E u v)`
-  (`New.IsAppellHumbert.thetaShift_comm`). Those by vectors of the dual lattice
-  `New.RealComplexForm.dualLattice` preserve, for such data, the theta functions
-  (`New.IsAppellHumbert.thetaShift_mem_of_mem_dualLattice`).
+  (`ThetaFunction.IsAppellHumbert.thetaShift_comm`). Those by vectors of the dual lattice
+  `MatrixAlgebra.RealComplexForm.dualLattice` preserve, for such data, the theta functions
+  (`ThetaFunction.IsAppellHumbert.thetaShift_mem_of_mem_dualLattice`).
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.DimensionFormula` for sources.
 -/
+
+open Analysis MatrixAlgebra NumberFields Weil
+
+namespace MatrixAlgebra.RealComplexForm
+end MatrixAlgebra.RealComplexForm
 
 @[expose] public section
 
@@ -50,7 +55,7 @@ the dual lattice) and their first properties.
 
 section ThetaSpace
 
-namespace New
+namespace ThetaFunction
 
 open Complex LinearMap Submodule FourierTransform
 open scoped Real
@@ -60,21 +65,23 @@ instance {V V' : Type*} [FinComplexSpace V] [FinComplexSpace V'] : FinComplexSpa
 variable {V V' : Type*} [FinComplexSpace V] [FinComplexSpace V'] {L : Submodule ℤ V}
   (φ : V' →L[ℂ] V) (B : RealComplexForm V) (χ : V → ℂ) (u v : V)
 
-/-- The type `New.RealComplexForm` V of forms on V, tagged with a subgroup L of V (the lattice).
-`New.RealComplexForm.thetaSpace` and `New.RealComplexForm.dualLattice` read L from the type. No
+/-- The type `MatrixAlgebra.RealComplexForm` V of forms on V, tagged with a subgroup L of V (the lattice).
+`MatrixAlgebra.RealComplexForm.thetaSpace` and `MatrixAlgebra.RealComplexForm.dualLattice` read L from the type. No
 condition is imposed. -/
 abbrev ThetaTori.LatticeForm (_ : Submodule ℤ V) : Type _ := RealComplexForm V
 
 /-! ### Definitions -/
 
+open MatrixAlgebra.RealComplexForm in
 /-- The pull-back (u, v) ↦ B(φu, φv) of the form B along the complex-linear map φ. -/
 @[simps! apply_apply]
-def RealComplexForm.pullForm : V' →L[ℝ] V' →L[ℂ] ℂ :=
+def _root_.MatrixAlgebra.RealComplexForm.pullForm : V' →L[ℝ] V' →L[ℂ] ℂ :=
   (φ.precomp ℂ).restrictScalars ℝ ∘L B ∘L φ.restrictScalars ℝ
 
+open MatrixAlgebra.RealComplexForm in
 /-- The space of theta functions of type (B, χ) for L: entire f on V with
 f(z + l) = χ(l)·exp(B(l,z) + B(l,l)/2)·f(z) for l in L. -/
-def RealComplexForm.thetaSpace (B : ThetaTori.LatticeForm L) : Submodule ℂ (V → ℂ) :=
+def _root_.MatrixAlgebra.RealComplexForm.thetaSpace (B : ThetaTori.LatticeForm L) : Submodule ℂ (V → ℂ) :=
   ofLinearComb
     {f : V → ℂ |
       Differentiable ℂ f ∧
@@ -83,18 +90,20 @@ def RealComplexForm.thetaSpace (B : ThetaTori.LatticeForm L) : Submodule ℂ (V 
       simp +contextual [field]
       fun_prop)
 
+open MatrixAlgebra.RealComplexForm in
 /-- The Riemann form of B: the alternating real form E(u, v) = Im(B(u,v) − B(v,u))/(2π). It is
 additive in B, as a map from forms to real bilinear forms on V. -/
-def RealComplexForm.riemannForm : RealComplexForm V →+ LinearMap.BilinForm ℝ V :=
+def _root_.MatrixAlgebra.RealComplexForm.riemannForm : RealComplexForm V →+ LinearMap.BilinForm ℝ V :=
   AddMonoidHom.mk'
     (fun B ↦
       mk₂ ℝ (fun u v ↦ (B u v - B v u).im / (2 * π)) (by simp; grind) (by simp; grind)
         (by simp; grind) (by simp; grind))
     (by simp [ext_iff₂]; grind)
 
+open MatrixAlgebra.RealComplexForm in
 /-- The complex number exp(2πi E(u, v)) of modulus one, where E is the Riemann form
-`New.RealComplexForm.riemannForm` of B. -/
-abbrev RealComplexForm.riemannPhase : ℂ := 𝐞 (B.riemannForm u v)
+`MatrixAlgebra.RealComplexForm.riemannForm` of B. -/
+abbrev _root_.MatrixAlgebra.RealComplexForm.riemannPhase : ℂ := 𝐞 (B.riemannForm u v)
 
 lemma riemannForm_def : B.riemannForm u v = (B u v - B v u).im / (2 * π) := rfl
 
@@ -116,21 +125,23 @@ class IsPosRiemann : Prop where
   /-- E(u, iu) > 0 for every u ≠ 0. -/
   riemannForm_pos : ∀ u ≠ (0 : V), 0 < B.riemannForm u (I • u)
 
+open MatrixAlgebra.RealComplexForm in
 /-- The twisted translation by `a`, a complex-linear map on all functions `V → ℂ`:
 `thetaShift B a f z = exp (-(B a z + B a a / 2)) * f (z + a)`. The factor is the inverse of the
-exponential in `New.RealComplexForm.thetaSpace`, so for `a ∈ L` it multiplies a theta function by
+exponential in `MatrixAlgebra.RealComplexForm.thetaSpace`, so for `a ∈ L` it multiplies a theta function by
 `χ a`. -/
 @[simps! -isSimp apply]
-def RealComplexForm.thetaShift (a : V) : (V → ℂ) →ₗ[ℂ] V → ℂ :=
+def _root_.MatrixAlgebra.RealComplexForm.thetaShift (a : V) : (V → ℂ) →ₗ[ℂ] V → ℂ :=
   (fun z ↦ Complex.exp (-(B a z + B a a / 2))) • funLeft ℂ ℂ (· + a)
 
+open MatrixAlgebra.RealComplexForm in
 /-- The dual of L for the Riemann form E of B: the v in V with E(v, l) an integer for all l in
 L. -/
-def RealComplexForm.dualLattice (B : ThetaTori.LatticeForm L) : Submodule ℤ V :=
+def _root_.MatrixAlgebra.RealComplexForm.dualLattice (B : ThetaTori.LatticeForm L) : Submodule ℤ V :=
   (B.riemannForm.dualSubmodule L).copy {v : V | ∀ l ∈ L, ∃ n : ℤ, B.riemannForm v l = n}
     (by simp [BilinForm.dualSubmodule, eq_comm])
 
-export RealComplexForm (pullForm pullForm_apply_apply riemannForm thetaShift thetaShift_apply
+export MatrixAlgebra.RealComplexForm (pullForm pullForm_apply_apply riemannForm thetaShift thetaShift_apply
   thetaSpace)
 
 /-- A form B with B(u, v) = B(v, u) is complex linear in both arguments, hence holomorphic. -/
@@ -426,7 +437,7 @@ lemma IsAppellHumbert.thetaShift_mem_of_mem_dualLattice (ha : a ∈ B.dualLattic
   simpa only [h_one, mul_one] using apply_add_of_mem_thetaSpace h_mem hl z
 
 /-- Let (B, χ) be Appell–Humbert data and `a` a vector in the dual lattice of L. This is the twisted
-translation `New.RealComplexForm.thetaShift` by `a`, as an endomorphism of the theta functions of
+translation `MatrixAlgebra.RealComplexForm.thetaShift` by `a`, as an endomorphism of the theta functions of
 type (B, χ). -/
 abbrev IsAppellHumbert.thetaShiftEnd (a : B.dualLattice) : B.thetaSpace χ →ₗ[ℂ] B.thetaSpace χ :=
   (B.thetaShift a).restrict fun _ ↦ hB.thetaShift_mem_of_mem_dualLattice a.prop
@@ -454,7 +465,7 @@ lemma thetaSpace.pow (hf : f ∈ B.thetaSpace χ) (n : ℕ) : f ^ n ∈ (n • B
   simp only [Pi.pow_apply, apply_add_of_mem_thetaSpace hf hl z, ← h_exp]
   ring
 
-end New
+end ThetaFunction
 
 end ThetaSpace
 
@@ -464,16 +475,16 @@ end ThetaSpace
 `L` is a full lattice in a finite-dimensional complex space `V`, and the form `B` is real-linear in
 the first variable and complex-linear in the second.
 
-* `New.exists_factor_of_automorphy`: if `f` has no zero and each quotient `w ↦ f (l + w) / f w` has
+* `ThetaFunction.exists_factor_of_automorphy`: if `f` has no zero and each quotient `w ↦ f (l + w) / f w` has
   constant logarithmic derivative, then for some `B` with symmetric real part
   `f (z + l) = f z * exp (B l z) * f l / f 0`.
-* `New.IsPosRiemann.isDualFamily`: for a positive Riemann form `E` the characters
+* `ThetaFunction.IsPosRiemann.isDualFamily`: for a positive Riemann form `E` the characters
   `x ↦ exp (2πi E(x, a))`, `a` in the dual lattice, separate the points of `V ⧸ L`.
-* `New.IsAppellHumbert.eq_exp_of_ne_zero`: a theta function without zeros is
+* `ThetaFunction.IsAppellHumbert.eq_exp_of_ne_zero`: a theta function without zeros is
   `f 0 * exp (B z z / 2)`.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open FourierTransform Complex Module MeasureTheory QuotientAddGroup Fintype Quotient
   LinearMap.BilinForm Submodule Finset ComplexConjugate IsZLattice
@@ -577,7 +588,7 @@ lemma IsPosRiemann.eventually_add_neg :
   simpa [smul_comm I, hu, norm_smul] using hA (‖u‖⁻¹ • u) h_unit
 
 /-- If the Riemann form of `B` is positive (instance `hp`), the dual lattice
-`New.RealComplexForm.dualLattice` is a full lattice in `V`. -/
+`MatrixAlgebra.RealComplexForm.dualLattice` is a full lattice in `V`. -/
 scoped instance IsAppellHumbert.isFullRankLattice_dualLattice :
     IsFullRankLattice B.dualLattice := by
   -- The dual lattice is the `ℤ`-span of the basis dual to a basis of `L`.
@@ -711,6 +722,6 @@ lemma IsAppellHumbert.eq_exp_of_ne_zero (hf_ne : ∀ z : V, f z ≠ 0) :
 
 omit hf
 
-end New
+end ThetaFunction
 
 end

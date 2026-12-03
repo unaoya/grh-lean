@@ -15,6 +15,8 @@ public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 # Divisibility of one lift at a neighboring point
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -26,7 +28,7 @@ open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 /-- The finite place induced by the CM embedding at an infinite place. -/
 noncomputable def inducedPlaceAt {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
     (τ : P.Φ s) : FinPlace (P.E s) :=
-  placeOfEmb (ιₚ.comp (New.Φ τ))
+  placeOfEmb (ιₚ.comp (NumberFields.Φ τ))
 
 
 /-- Marked primes are disjoint from their conjugates, have uniformizer `p`, and partner infinite

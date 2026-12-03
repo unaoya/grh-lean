@@ -8,6 +8,8 @@ public import New.NumberTheory.Twists.TameCharacters
 Increasing the derivative order adds a factorial increment and a term linear in `log (M / Ω)`.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

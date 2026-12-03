@@ -58,9 +58,10 @@ See also `Representations.FiniteGL.Green.TauFunctions`.
 
 /-! ## Crapo's lemma, the inverse μ of 𝟙, and cuspidality of C_η -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 namespace FiniteGL.Hall
 

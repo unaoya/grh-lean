@@ -7,11 +7,19 @@ public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 
 /-! # Jets of the theta function along lines -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Space
+namespace ThetaFunction
+end ThetaFunction
+namespace UnitaryGroups.Space
+open ThetaFunction
 
 open MvPowerSeries MeasureTheory Fock NormedSpace Finset
 
@@ -113,7 +121,7 @@ lemma eq_zero_of_jetSeries_eq_zero (hf : f ∈ V.finitePart) {a : ℂ} (ha : a �
 
 /-- The Taylor series at `0` of a finite product of entire functions `x ↦ G i (c i * x)` is the
 product of the Taylor series of the `G i`, with `c i • X` substituted for the variable. -/
-lemma _root_.New.taylorAtZero_prod_comp_mul {I : Type*} {G : I → ℂ → ℂ}
+lemma _root_.ThetaFunction.taylorAtZero_prod_comp_mul {I : Type*} {G : I → ℂ → ℂ}
     (hG : ∀ i : I, Differentiable ℂ (G i)) (c : I → ℂ) (t : Finset I) :
     taylorAtZero (fun x : ℂ ↦ ∏ i ∈ t, G i (c i * x)) =
       ∏ i ∈ t, (taylorAtZero (G i)).subst (c i • (PowerSeries.X : PowerSeries ℂ)) := by
@@ -162,16 +170,19 @@ lemma jetSeries_eq_prod_of_entireTheta_smul (hf : f ∈ V.finitePart) {I : Type*
       rw [taylorAtZero_prod_comp_mul hG, map_prod]
       simp only [h_factor]
 
-end New.Space
+end UnitaryGroups.Space
+namespace ThetaFunction
+end ThetaFunction
 
-namespace New
+namespace ThetaFunction
 
 open NumberField MvPolynomial MvPowerSeries
 
+open UnitaryGroups.Space in
 /-- Multiplying the scale `b` of the series `V.jetSeries b f` by `a` scales its variables by `a`.
 The coefficient of `z ^ α` in `V.jetSeries b f` is `b ^ |α| / α!` times the theta functional of
 `v ⊗ f`, where `v` is the Fock vector of `z ^ α`. -/
-lemma Space.jetSeries_mul_eq_rescale {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+lemma _root_.UnitaryGroups.Space.jetSeries_mul_eq_rescale {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
     [DecidableEq n] {ε : n → ℤˣ} (V : Space E n ε) (a b : ℂ) (f : 𝒮 V) :
     V.jetSeries (a * b) f =
       rescale (fun _ : NumberField.InfinitePlace E × n ↦ a) (V.jetSeries b f) := by
@@ -180,6 +191,7 @@ lemma Space.jetSeries_mul_eq_rescale {E n : Type} [Field E] [CMType E] [WeilData
   simp only [coeff_apply, jetSeries_apply]
   ring
 
+open UnitaryGroups.Space in
 /-- Let `E` be a CM number field with a chosen CM type (`CMType`) and the data of its Weil
 representation (`WeilData`). For a homogeneous polynomial `Q` of degree `l` and a vector `f` of
 the Weil representation `𝒮 V` of the hermitian space `V` with signs `ε`, the derivative at zero
@@ -189,7 +201,7 @@ along `Q` of the series `V.jetSeries a f` is `a ^ l θ(v_Q ⊗ f)`. Here `θ` is
 bilinear map that integrates the action of the real Heisenberg group on `f` against `v_Q`. The
 series `V.jetSeries a f` has one variable for each such pair; its coefficient at the monomial
 `z ^ α` is `a ^ |α| / α! * θ(v_{z ^ α} ⊗ f)`. -/
-lemma Space.jet_jetSeries_of_isHomogeneous {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.jet_jetSeries_of_isHomogeneous {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {ε : n → ℤˣ} (V : Space E n ε)
     {Q : MvPolynomial (InfinitePlace E × n) ℂ} {l : ℕ} (hQ : Q.IsHomogeneous l) (a : ℂ) (f : 𝒮 V) :
     jet ℂ Q (V.jetSeries a f) =
@@ -198,6 +210,6 @@ lemma Space.jet_jetSeries_of_isHomogeneous {E n : Type} [Field E] [CMType E] [We
   rw [← mul_one a, jetSeries_mul_eq_rescale, jet_rescale hQ, jet_jetSeries_eq_theta, mul_one]
   simp only [one_smul, aeval_X_left_apply]
 
-end New
+end ThetaFunction
 
 end

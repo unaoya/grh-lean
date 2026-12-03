@@ -26,17 +26,17 @@ absolute Galois group of `ℚ_p` (`OverGp Γ p`), `R` is the integer ring of a f
   relations that hold on the crystalline cocycles of the lattice `L` of `ρ ∘ η`.
 
 Notions from other files:
-* `New.Lift.InClass F K U`: the class of `Γ`-lattices `Y` over `R` (`GalLattice R Γ`) with three
+* `PadicHodge.Lift.InClass F K U`: the class of `Γ`-lattices `Y` over `R` (`GalLattice R Γ`) with three
   properties: the periods of `Y` that are fixed by almost all elements of `Γ` near `1` and along the
   filter `F` on `Γ` span; at each algebra map `ι : R → ℂ_p` the Hodge–Tate jumps of `Y` lie in the
   finite set `U ι`; and on the periods of `Y` the polynomial `Q` over `R`, evaluated at the action
   of an element `s` of `Γ`, is zero whenever `s` is in inertia and `K s Q` holds. Such lattices
   are potentially crystalline.
-* `New.Period.crysCocycles`: the module `Z_f(T)` of maps `c : Γ → T` that become coboundaries in
+* `PadicHodge.Period.crysCocycles`: the module `Z_f(T)` of maps `c : Γ → T` that become coboundaries in
   `Bmax ⊗ T`.
-* `New.Lift.cupOrthogonal 𝒬 L`: the maps `c : Γ → L` whose cup product with every crystalline
+* `PadicHodge.Lift.cupOrthogonal 𝒬 L`: the maps `c : Γ → L` whose cup product with every crystalline
   cocycle of every `Y` in `𝒬` is a coboundary, for every `k` and every pairing `Y × L → ℤ/ℓᵏ(1)`
-  given by a `New.Lift.Pairing`.
+  given by a `PadicHodge.Lift.Pairing`.
 * `GoodTwists.Selmer.ribetCocycles u ρ a`: the cocycles for `ρ` with values modulo `a` that obey the
   linear relations among the families `(u x g - 1)_x`.
 
@@ -58,14 +58,16 @@ for this proof.
 See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open New Matrix Period Lift Module Function Topology Submodule crysCocycles Ideal.Quotient
   NeZero LinearMap LE DistribSMul
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Let `Γ` be a group with a map to the absolute Galois group of `ℚ_p` with open image
 (`OverGp Γ p`), let `R` be the integer ring of a finite extension of `ℚ_p`, and let `Γ` act through
 the matrix representation `σ` on vectors over `R / p ^ m`. A map `s` from `Γ` to such vectors comes
@@ -79,7 +81,7 @@ def GoodTwists.Selmer.ComesFromClass {p : ℕ} [ThePrime p] {R Γ d : Type} [Com
   ∃ Y : GalLattice R Γ, 𝒬 Y ∧ ∃ t : Y →ₗ[R] d → QuotSpan (p ^ m : R),
     (∀ (g : Γ) (x : Y), t (Y.ρ g x) = σ g • t x) ∧ ∃ a ∈ crysCocycles Y.ρ, t ∘ a = s
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- A vector over `R` reduces to `0` modulo `p ^ m` exactly if it lies in `p ^ m R ^ d`. -/
 lemma GoodTwists.Selmer.ker_compLeft_mkQ_eq_pPowMultiples {p : ℕ} [ThePrime p] {R d : Type} [CommRing R]
     [Algebra ℤ_[p] R] (m : ℕ) :
@@ -92,7 +94,7 @@ lemma GoodTwists.Selmer.ker_compLeft_mkQ_eq_pPowMultiples {p : ℕ} [ThePrime p]
     (LinearMap.range (mul.compLeft d)).toAddSubgroup
   rw [LinearMap.ker_compLeft, ker_mkQ, LinearMap.range_compLeft, hmul]
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Let the map `𝒥.toGp` from `Γ` to the absolute Galois group of `ℚ_p` be an open embedding, and
 let `R` be the integer ring of a finite extension of `ℚ_p`. Let `InClass F K U` be the class of
 potentially crystalline `Γ`-lattices `Y` over `R` such that `Bmax ⊗ Y` is spanned by the periods
@@ -176,7 +178,7 @@ lemma GoodTwists.Selmer.relLength_le_of_comesFromClass {p : ℕ} [ThePrime p] {R
   change relLength N A ≤ relLength (crysCocycles L.tateDual.ρ) H
   exact length_le_of_card_dvd p index_dvd
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Let `Γ` be a group with a map to the absolute Galois group of `ℚ_p` with open image
 (`OverGp Γ p`), and let `R` be the integer ring of a finite extension of `ℚ_p`. Let `InClass F K U`
 be the class of potentially crystalline `Γ`-lattices `Y` over `R` such that `Bmax ⊗ Y` is spanned by
@@ -226,7 +228,7 @@ lemma GoodTwists.Selmer.comesFromClass_of_mem_ribetCocycles {p : ℕ} [ThePrime 
     rw [← cob_eq]
     exact coboundary_mem y₀
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer in
 /-- Let the map `𝒥.toGp` from `Γ` to the absolute Galois group of `ℚ_p` be an open embedding, let
 `R` be the integer ring of a finite extension of `ℚ_p`, and let `η : Γ →* G`. Let `u x` (`x : X`)
 and `ρ` be matrix representations of `G` over `R` of sizes `n` and `d`. Let the lattices of all

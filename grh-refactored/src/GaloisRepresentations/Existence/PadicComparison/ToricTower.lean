@@ -6,45 +6,45 @@ public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
 /-!
 # Wang sequence on C × Bℕ, lines, and root systems of units via periodic sequences
 
-Write Bℕ for the one-object category of the monoid ℕ. A functor on C × Bℕ (`New.Variety.TimesBNat`)
+Write Bℕ for the one-object category of the monoid ℕ. A functor on C × Bℕ (`Existence.Variety.TimesBNat`)
 is a functor Y on C with an endomorphism γ. Its cohomology plays the part of that of the homotopy
 quotient by γ. Cohomology is Hⁿ(Y, F) = Extⁿ(ℤ[Y], F) in functors to abelian groups. Y is a line
-over a functor U on C (`New.Variety.IsLine`) if a map from Y to U is bijective on cohomology. Root
+over a functor U on C (`Existence.Variety.IsLine`) if a map from Y to U is bijective on cohomology. Root
 systems of a unit are defined on O_C-algebras, twisted by the character s ↦ (ε^s)^♯. For a unit `v`
-of a `p`-adic test (`New.Variety.PadicTest`: its ring `ProdRing` is a product of cells `Cell j`,
+of a `p`-adic test (`Existence.Variety.PadicTest`: its ring `ProdRing` is a product of cells `Cell j`,
 `TiltRing` is its tilt, and `algFunctor` sends it to `ProdRing` as an O_C-algebra), they form a line
 for the coefficients `tilt ⋙ moduleCoeff (tensorCoeff M)`, provided `moduleCoeff (tensorCoeff M)` is
-acyclic on perfect rings (`New.Variety.IsAcyclicOnPerfect`). This is proved by representing them,
+acyclic on perfect rings (`Existence.Variety.IsAcyclicOnPerfect`). This is proved by representing them,
 through tilting, by the ring of periodic sequences. There the twist becomes the shift.
 
 ## Main definitions and results
 
-* `New.Variety.TimesBNat.shortExact_wangComplex`: the short exact sequence
-  0 → ℤ[Y × ℕ] → ℤ[Y × ℕ] → ℤ[Y] → 0 (`New.Variety.TimesBNat.wangComplex`;
-  `New.Variety.TimesBNat.shortExact_induced` is the same with the two maps written out). Its long
+* `Existence.Variety.TimesBNat.shortExact_wangComplex`: the short exact sequence
+  0 → ℤ[Y × ℕ] → ℤ[Y × ℕ] → ℤ[Y] → 0 (`Existence.Variety.TimesBNat.wangComplex`;
+  `Existence.Variety.TimesBNat.shortExact_induced` is the same with the two maps written out). Its long
   exact sequence is the Wang sequence, since Y × ℕ on C × Bℕ has the cohomology of Y on C
-  (`New.Variety.TimesBNat.isLine_fst`).
-* `New.Variety.IsLine.of_acyclic`: a criterion for Y to be a line over a representable functor
+  (`Existence.Variety.TimesBNat.isLine_fst`).
+* `Existence.Variety.IsLine.of_acyclic`: a criterion for Y to be a line over a representable functor
   Hom(A, −), in terms of the kernel and cokernel of γ - 1 on coefficients
-  (`New.Variety.KoszulExact`).
-* `New.Variety.compatibleRoots`: A ↦ characters ℚ≥0 → A, that is, elements with a compatible system
+  (`Existence.Variety.KoszulExact`).
+* `Existence.Variety.compatibleRoots`: A ↦ characters ℚ≥0 → A, that is, elements with a compatible system
   of n-th roots for all n ≥ 1.
-* `New.Variety.CompatibleRootsAreLines`: the property of coefficients F and a functor ψ to
-  O_C-algebras that the root systems of every unit of every ψ(A) form a line (`New.Variety.IsLine`)
+* `Existence.Variety.CompatibleRootsAreLines`: the property of coefficients F and a functor ψ to
+  O_C-algebras that the root systems of every unit of every ψ(A) form a line (`Existence.Variety.IsLine`)
   over Hom(A, −).
-* `New.Variety.periodicSeq.koszulExact_shift`: in characteristic `p`, the constants contain the
-  kernel of the shift minus the identity, and this map is onto (`New.Variety.KoszulExact`). This
+* `Existence.Variety.periodicSeq.koszulExact_shift`: in characteristic `p`, the constants contain the
+  kernel of the shift minus the identity, and this map is onto (`Existence.Variety.KoszulExact`). This
   also holds after tensoring with a module.
-* `New.Variety.PadicTest.isLine_compatibleRoots`: if `moduleCoeff (tensorCoeff M)` is acyclic on
-  perfect rings (`New.Variety.IsAcyclicOnPerfect`), root systems of `v` have flat base change
-  (`New.Variety.HasFlatBaseChange`) and form a line (`New.Variety.IsLine`) for the coefficients
+* `Existence.Variety.PadicTest.isLine_compatibleRoots`: if `moduleCoeff (tensorCoeff M)` is acyclic on
+  perfect rings (`Existence.Variety.IsAcyclicOnPerfect`), root systems of `v` have flat base change
+  (`Existence.Variety.HasFlatBaseChange`) and form a line (`Existence.Variety.IsLine`) for the coefficients
   `tilt ⋙ moduleCoeff (tensorCoeff M)`.
 
 Notions from other files:
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
   free abelian group on Y(A).
-* `New.OC`: The ring of integers O_C of the field C_p of p-adic complex numbers.
-* `New.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p, where O_C is the ring
+* `PadicHodge.OC`: The ring of integers O_C of the field C_p of p-adic complex numbers.
+* `PadicHodge.Period.OFlat`: The ring O^♭, the inverse limit of O_C/p along x ↦ x^p, where O_C is the ring
   of integers of C_p.
 
 ## Relation to the literature
@@ -56,6 +56,13 @@ for rigid-analytic varieties, Forum Math. Pi 1 (2013), Lemmas 4.5 and 5.5; Bhatt
 2018, Lemma 7.3; Stacks project, tag 0EBS; G. Faltings, p-adic Hodge theory, J. Amer. Math. Soc. 1
 (1988).
 -/
+
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
+
+namespace Existence.Variety.TimesBNat
+end Existence.Variety.TimesBNat
+namespace Existence.Variety.periodicSeq
+end Existence.Variety.periodicSeq
 
 @[expose] public section
 
@@ -72,7 +79,8 @@ section WangSequence
 
 open CategoryTheory Function FreeAbelianGroup AddCommGrpCat
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 variable (C : Type 1) {C' : Type 1} [Category C] [Category C'] {F : AbFunctor C} {F' : AbFunctor C'}
   {U : C ⥤ Type 1}
@@ -154,7 +162,7 @@ lemma TimesBNat.shiftEnd_naturality {D D' : TimesBNat C} (f : D ⟶ D') :
 
 /-- For Y on C × Bℕ with endomorphism γ, the sequence 0 → ℤ[Y × ℕ] → ℤ[Y × ℕ] → ℤ[Y] → 0 is short
 exact. Here Y × ℕ is the product of the restriction of Y to C, pulled back to C × Bℕ, with
-`New.Variety.TimesBNat.natWithShift`; the first map is (x, k) ↦ (γ x, k) - (x, k + 1), the second is
+`Existence.Variety.TimesBNat.natWithShift`; the first map is (x, k) ↦ (γ x, k) - (x, k + 1), the second is
 (x, k) ↦ γ^k x, and `w` is the proof that their composite is zero. -/
 lemma TimesBNat.shortExact_induced :
     ∃ w, ShortExact (ShortComplex.mk
@@ -200,7 +208,7 @@ lemma TimesBNat.shortExact_induced :
 
 /-- The first map of the Wang sequence, ℤ[Y × ℕ] → ℤ[Y × ℕ], `(x, k) ↦ (γ x, k) - (x, k + 1)` with
 `γ = shiftEnd Y 1`. Here Y × ℕ is the restriction of Y to C, pulled back to C × Bℕ, times
-`New.Variety.TimesBNat.natWithShift`. -/
+`Existence.Variety.TimesBNat.natWithShift`. -/
 def TimesBNat.wangSub :
     freeAb.obj ((fst C ⋙ incl C ⋙ Y) ⊗ natWithShift) ⟶
       freeAb.obj ((fst C ⋙ incl C ⋙ Y) ⊗ natWithShift) :=
@@ -238,8 +246,8 @@ abbrev KoszulExact {A : Sort*} {B : Type*} [Sub B] (i : A → B) (g : B → B) :
 `Hom(E, ψ −)`, let `q : Y → Hom(A, −)` be induced by `i : ψ A → E` (`hq_eq_comp`), and let the
 generator of ℕ act on `Y` by `g : E → E` (`h_shift_square`: through `e` it is `reprMap g`,
 precomposition with `g` on `reprBy E = Hom(E, −)`). Suppose that restriction along `ψ` is bijective
-on the cohomology of `Hom(E, −)` with coefficients `F'` (`New.Variety.IsAcyclicAt`), and that
-`F'(i)` and `F'(g)` satisfy `New.Variety.KoszulExact`: `F'(i)` is injective, every fixed point of
+on the cohomology of `Hom(E, −)` with coefficients `F'` (`Existence.Variety.IsAcyclicAt`), and that
+`F'(i)` and `F'(g)` satisfy `Existence.Variety.KoszulExact`: `F'(i)` is injective, every fixed point of
 `F'(g)` lies in the image of `F'(i)`, and `z ↦ F'(g) z − z` is onto. Then `q` is a line: for every
 `n`, the map `Hⁿ(Hom(A, −), F' ∘ ψ) → Hⁿ(Y, F' ∘ ψ)` is bijective. -/
 lemma IsLine.of_acyclic {Y : TimesBNat C ⥤ Type 1} {ψ : C ⥤ C'} {A : C} {E : C'}
@@ -315,19 +323,20 @@ lemma IsLine.of_acyclic {Y : TimesBNat C ⥤ Type 1} {ψ : C ⥤ C'} {A : C} {E 
       (contravariant hS _).f_injective_of_g_surjective fun m _ ↦ hf_surj m
     exact ⟨fun _ _ ↦ hg_inj ((h_high n).elim _ _)⟩
 
-end New.Variety
+end Existence.Variety
 
 end WangSequence
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 /-!
 ## Compatible root systems twisted by ε
 
-`New.Period.epsPow` is the chosen homomorphism s ↦ ε^s from ℚ to the tilt O^♭ of O_C. The symbol ♯
+`PadicHodge.Period.epsPow` is the chosen homomorphism s ↦ ε^s from ℚ to the tilt O^♭ of O_C. The symbol ♯
 is Mathlib's `PreTilt.untilt`.
 
-* `New.Variety.compatibleRoots.atOne`: the value at 1. The twist does not change it, since ε^♯ = 1.
+* `Existence.Variety.compatibleRoots.atOne`: the value at 1. The twist does not change it, since ε^♯ = 1.
 -/
 
 section RootSystems
@@ -337,7 +346,7 @@ open TimesBNat CategoryTheory Period PreTilt MonoidHom SingleObj
 variable {p : ℕ} [ThePrime p]
 
 /-- The character s ↦ ε^s of ℚ≥0 with values in O^♭, the restriction of the chosen character
-`New.Period.epsPow` of ℚ. -/
+`PadicHodge.Period.epsPow` of ℚ. -/
 abbrev epsPowNNRat : Multiplicative ℚ≥0 →* OFlat :=
   epsPow.comp NNRat.coeHom.toAddMonoidHom.toMultiplicative
 
@@ -384,7 +393,7 @@ abbrev compatibleRootsAt {A : C} (y : (ψ ⋙ underlyingSet).obj A) :
   fibreProd ((ψ.prod (𝟭 (SingleObj (Multiplicative ℕ)))).whiskerLeft compatibleRoots.atOne)
     ((TimesBNat.fst C).whiskerLeft (pointMap (Y := ψ ⋙ underlyingSet) (A := A) y))
 
-/-- For every object A and unit y of ψ(A), the root systems of y (`New.Variety.compatibleRootsAt`)
+/-- For every object A and unit y of ψ(A), the root systems of y (`Existence.Variety.compatibleRootsAt`)
 form a line over Hom(A, −). That is, the projection to Hom(A, −) is bijective on cohomology with
 coefficients F. -/
 abbrev CompatibleRootsAreLines : Prop :=
@@ -396,13 +405,13 @@ end RootSystems
 /-!
 ## Periodic sequences and root systems of a unit of a test
 
-A root system of a unit `v` of a `p`-adic test (`New.Variety.PadicTest`) is a character of `ℚ≥0`
+A root system of a unit `v` of a `p`-adic test (`Existence.Variety.PadicTest`) is a character of `ℚ≥0`
 with value `v` at `1`.
 
-* `New.Variety.periodicSeq.koszulExact_shift`: the constants contain the kernel of the shift minus
+* `Existence.Variety.periodicSeq.koszulExact_shift`: the constants contain the kernel of the shift minus
   the identity, and this map is onto.
-* `New.Variety.periodicSeq.existsUnique_hom`: the universal property, over one domain.
-* `New.Variety.PadicTest.isLine_compatibleRoots`: the root systems of a unit have flat base change
+* `Existence.Variety.periodicSeq.existsUnique_hom`: the universal property, over one domain.
+* `Existence.Variety.PadicTest.isLine_compatibleRoots`: the root systems of a unit have flat base change
   and form a line.
 -/
 
@@ -436,7 +445,7 @@ open periodicSeq Multiplicative NeZero NNRat IsCell Submonoid Equiv MonoidalCate
 
 variable {R} {M : ModuleCat OFlat} {D E : Type*} [CommRing D] [IsDomain D] [CommRing E] [IsDomain E]
 
-/-- A sequence `f` with a positive period `n` is periodic in the sense of `New.Variety.periodicSeq`:
+/-- A sequence `f` with a positive period `n` is periodic in the sense of `Existence.Variety.periodicSeq`:
 for `m ≥ n` the number `m !` is a multiple of `n`, hence a period. -/
 lemma periodicSeq.mem_of_periodic {f : ℕ → R} (n : ℕ) (hn_pos : 0 < n) (h_periodic : Periodic f n) :
     f ∈ periodicSeq R := by
@@ -584,7 +593,7 @@ lemma periodicSeq.perfectRing [ExpChar R p] [PerfectRing R p] : PerfectRing (per
       simp [periodicSeq, e, -RingEquiv.toEquiv_eq_coe]
     exact (e.subtypeEquiv h_mem).bijective
 
-/-- Every ring map `g` from `O_C` to a cell `T` (`New.Variety.IsCell`: a `p`-adically complete,
+/-- Every ring map `g` from `O_C` to a cell `T` (`Existence.Variety.IsCell`: a `p`-adically complete,
 absolutely integrally closed valuation domain in which `p ≠ 0`) is injective. -/
 lemma injective_of_isCell {T : Type} [CommRing T] [IsCell p T] (g : OC →+* T) :
     Function.Injective g := by
@@ -834,6 +843,6 @@ lemma PadicTest.isLine_compatibleRoots
 
 end KummerTorsor
 
-end New.Variety
+end Existence.Variety
 
 end

@@ -31,7 +31,7 @@ Notions from other files:
 * `GoodTwists.IsAuxPrimeDataAt`: for auxiliary data at a prime `P`, says that they consist of a place
   over `P`, a Frobenius, the tame generator `γ` and a character with value `1` at `γ` that is
   unramified outside `P` and its conjugate and kills the decomposition groups above a given set.
-* `New.idOrConjInv`: `g` if `b` is true, and `g^{-c} = (conjGal g)⁻¹` if `b` is false.
+* `CyclotomicTower.idOrConjInv`: `g` if `b` is true, and `g^{-c} = (conjGal g)⁻¹` if `b` is false.
 
 ## Relation to the literature
 
@@ -44,14 +44,16 @@ Known result: Sah's lemma, by which cocycles vanishing at an element that acts b
 See `KeyTheorems.GoodTwists.Selmer.Descent` for related work.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 section Data
 
@@ -285,7 +287,7 @@ lemma evalConjPair_apply (g : Gal(Ω/E)) (z : Gal(Ω/E) → n → B) (index : Bo
     evalConjPair (O := O) g z index = z (idOrConjInv index.1 g) index.2 := rfl
 
 /-- Let `z ∈ selmerModule ρ S L B`: a locally constant cocycle that is unramified outside `S` and
-obeys the relations `L`. If `S ⊆ P ∪ Q` and `K ⊆ L`, then `z` is a Selmer cocycle (`New.selmerZ1`)
+obeys the relations `L`. If `S ⊆ P ∪ Q` and `K ⊆ L`, then `z` is a Selmer cocycle (`Selmer.selmerZ1`)
 for the following conditions: unramified outside `P ∪ Q`, and for each `v ∈ P` the restriction to
 the decomposition group at the chosen place `A v` is that of a cocycle obeying `K`
 (`localCocycles`). -/

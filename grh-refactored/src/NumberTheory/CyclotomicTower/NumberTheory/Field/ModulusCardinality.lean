@@ -5,9 +5,14 @@ public import AutomorphicTheory.Weil.DualPair.LevelModulus
 
 /-! # Cardinality of a residue ring modulo an ideal -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.Modulus
+end NumberFields.Modulus
+
 @[expose] public section
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 open NumberField Fintype Ideal
 
@@ -20,10 +25,11 @@ lemma absNorm_span_natCast_eq_pow_numInfPlaces (k : ℕ) :
     absNorm (span {(k : 𝓞 (P.E s))}) = k ^ (2 * Core.numInfPlaces (P.E s)) := by
   rw [absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace]
 
+open NumberFields.Modulus in
 /-- If a positive integer `k` lies in the ideal of the modulus `𝔪`, then the residue ring
 `𝔪.ResidueRing` has at most `k ^ (2 * Core.numInfPlaces (P.E s))` elements. Here
 `Core.numInfPlaces (P.E s)` is the number of infinite places of the CM field `P.E s`. -/
-lemma _root_.New.Modulus.card_residueRing_le {k : ℕ} (hk_mem : (k : 𝓞 (P.E s)) ∈ 𝔪.ideal)
+lemma _root_.NumberFields.Modulus.card_residueRing_le {k : ℕ} (hk_mem : (k : 𝓞 (P.E s)) ∈ 𝔪.ideal)
     (hk : 0 < k) : Nat.card 𝔪.ResidueRing ≤ k ^ (2 * Core.numInfPlaces (P.E s)) := by
   -- The left side is the norm of `𝔪.ideal`, which divides the norm of the ideal `(k)`.
   have h_dvd : absNorm 𝔪.ideal ∣ absNorm (span {(k : 𝓞 (E P s))}) :=
@@ -31,4 +37,4 @@ lemma _root_.New.Modulus.card_residueRing_le {k : ℕ} (hk_mem : (k : 𝓞 (P.E 
   rw [absNorm_span_natCast_eq_pow_numInfPlaces] at h_dvd
   exact Nat.le_of_dvd (by positivity) h_dvd
 
-end New.Parameters
+end CyclotomicTower.Parameters

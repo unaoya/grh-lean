@@ -6,6 +6,8 @@ public import New.AutomorphicForm.SourceForms.LevelPrimeColength
 # Colength at the level prime
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

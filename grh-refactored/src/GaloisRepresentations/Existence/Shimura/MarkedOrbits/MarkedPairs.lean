@@ -6,34 +6,34 @@ public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 /-!
 # Eigenline reflections of a separable matrix, and the term of the count at a marked triple
 
-Invariance properties of the terms of the point count `New.Variety.countTerm`, a function on
+Invariance properties of the terms of the point count `Existence.Variety.countTerm`, a function on
 GL_n(E)-orbits of triples (coset xK, rational matrix y, index μ of a root), the type
 `MarkedTriple (levelGU n 𝔑) n`.
 
-* `New.Variety.isReflection_markedReflection` and
-  `New.Variety.exists_eq_markedReflection_iff_of_ratConj_eq` (bundled as
-  `New.Variety.isReflection_markedReflection_and_exists_eq_iff`): for y with separable
-  characteristic polynomial, the matrices `New.Variety.markedReflection y i` are reflections, and
+* `Existence.Variety.isReflection_markedReflection` and
+  `Existence.Variety.exists_eq_markedReflection_iff_of_ratConj_eq` (bundled as
+  `Existence.Variety.isReflection_markedReflection_and_exists_eq_iff`): for y with separable
+  characteristic polynomial, the matrices `Existence.Variety.markedReflection y i` are reflections, and
   each reflection that commutes with y equals exactly one of them.
-* `New.Variety.countTerm_mk`: the term of an orbit may be computed at any representative.
-* `New.Variety.finsum_countTerm_eq_sum`: the weighted count as a finite sum over the support of the
+* `Existence.Variety.countTerm_mk`: the term of an orbit may be computed at any representative.
+* `Existence.Variety.finsum_countTerm_eq_sum`: the weighted count as a finite sum over the support of the
   count of weight 1.
 
-`New.Variety.IsReflection J` says J = u wᵀ - 1 with w · u = 2. `New.Variety.ratConj z` conjugates by
+`UnitaryGroups.Variety.IsReflection J` says J = u wᵀ - 1 with w · u = 2. `UnitaryGroups.Variety.ratConj z` conjugates by
 Φ_{v₀}(z), the image of z in GL_n(ℂ) under the fixed embedding Φ v₀ : E → ℂ used throughout.
-`New.Variety.IsSignedFrame x J` says that x is a frame for a rational form whose signature is given
+`UnitaryGroups.Variety.IsSignedFrame x J` says that x is a frame for a rational form whose signature is given
 by J.
 
 Notions from other files:
-* `New.Variety.heckeAlgebra`: the Hecke algebra of level K(𝔑): the subalgebra of elements ∑ a_g [g]
+* `Existence.Variety.heckeAlgebra`: the Hecke algebra of level K(𝔑): the subalgebra of elements ∑ a_g [g]
   of ℂ[GL_n(𝔸_f)] that are supported on `GUPlus E n` and whose function ∑ a_g 1_{gK} is left
   K(𝔑)-invariant.
-* `New.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
+* `UnitaryGroups.Variety.levelGU`: the principal level K(𝔑), the similitudes in `GL_n(Ô E)` that are congruent
   to `1` modulo `𝔑`.
-* `New.Variety.toFinGL`: The diagonal embedding of GL_n(E) in GL_n of the finite adeles of E.
-* `New.Variety.heckeCosetFn f`: for f = ∑ a_g [g] in the Hecke algebra, the function ∑ a_g 1_{gK} on
+* `NumberFields.Variety.toFinGL`: The diagonal embedding of GL_n(E) in GL_n of the finite adeles of E.
+* `Existence.Variety.heckeCosetFn f`: for f = ∑ a_g [g] in the Hecke algebra, the function ∑ a_g 1_{gK} on
   the cosets of the level `K`.
-* `New.Variety.eigenReflection ε y μ`: if `ε` holds, the matrix `New.Variety.markedReflection y μ`,
+* `Existence.Variety.eigenReflection ε y μ`: if `ε` holds, the matrix `Existence.Variety.markedReflection y μ`,
   a polynomial in Φ_{v₀}(y) that is `1` on the eigenline of the `μ`-th listed root of the
   characteristic polynomial and `-1` on the other eigenlines; if `ε` fails, the identity.
 
@@ -43,16 +43,19 @@ Known; see `GaloisRepresentations.Existence.Shimura.Transfer.WeightOccurs` and `
 sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 open NumberField Finset Matrix Polynomial Lagrange MulAction Quotient ConjAct
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable {E n : Type} [Field E] [CMBase E] [Fintype n] [DecidableEq n] {x g : GL n (𝔸f E)}
   {ℓ : Matrix n n ℂ} {y : GL n E} {𝔑 : 𝓞 E} {f : heckeAlgebra n ℂ 𝔑}
 
-/-- For y, z in GL_n(E), conjugating the eigenline reflection `New.Variety.eigenReflection` of y by
+/-- For y, z in GL_n(E), conjugating the eigenline reflection `Existence.Variety.eigenReflection` of y by
 Φ_{v₀}(z) gives the eigenline reflection of zyz⁻¹. -/
 lemma ratConj_eigenReflection {ε : Prop} {μ : n} (z : GL n E) :
     ratConj z (eigenReflection ε y μ) = eigenReflection ε (z * y * z⁻¹) μ := by
@@ -233,4 +236,4 @@ lemma countTerm_mk {ε : Prop} {μ : n} {w : E[X] → n → ℂ} :
   rw [hk_out, h_aut, h_charpoly, ← ratConj_eigenReflection, mul_assoc,
     ← isSignedFrame_mul_iff z (inv_mem (Subgroup.mem_inf.mp hk_level).left), mul_inv_cancel_right]
 
-end New.Variety
+end Existence.Variety

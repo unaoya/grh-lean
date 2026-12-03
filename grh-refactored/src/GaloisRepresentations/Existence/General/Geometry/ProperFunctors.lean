@@ -9,13 +9,15 @@ Properness for a functor over a representable functor consists of a closed diago
 a single affine cover for points over valuation rings.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
 open CategoryTheory CommRingCat RingHom Ideal
 
-namespace New.Variety
+namespace Existence.Variety
 
 variable {Z : CommRingCat ⥤ Type 1} {D C : CommRingCat} {s : Z ⟶ reprBy D}
   {F : Type} [Field.{0} F]
@@ -58,6 +60,6 @@ lemma IsProperOver.injective_map_valuationSubring (hs : IsProperOver s) (U : Val
     (Z.map (ofHom U.subtype) ·).Injective := fun _ _ hxy ↦
   hs.ext_of_jointly_injective (fun _ : Unit ↦ ofHom U.subtype) (by simp) fun _ ↦ hxy
 
-end New.Variety
+end Existence.Variety
 
 end

@@ -13,6 +13,8 @@ The main row lengths come from one long row and a block of equally long short ro
 Source: undetermined.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section

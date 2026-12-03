@@ -22,9 +22,14 @@ KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure.
 Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure` for sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.Shape
+end MatrixAlgebra.Shape
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open Matrix MeasureTheory Subgroup
 
@@ -36,31 +41,36 @@ open RealPlace Filling
 
 variable (𝔰 : Shape)
 
-lemma _root_.New.Shape.embedH_mem_besselS (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) : embedH h ∈ besselS :=
+open MatrixAlgebra.Shape in
+lemma _root_.MatrixAlgebra.Shape.embedH_mem_besselS (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) : embedH h ∈ besselS :=
   mem_partialUnitriangularGroup_of_mem_floorGroup (toBesselH_mem h)
 
+open MatrixAlgebra.Shape in
 /-- For `h` in `U(κ)` and `g` in `G₁`, conjugation by `embedH h`, the image of `h` in `G₁`,
 preserves the unipotent group `besselU`: `embedH h * g * (embedH h)⁻¹ ∈ besselU` if and only if
 `g ∈ besselU`. -/
-lemma _root_.New.Shape.embedH_conj_mem_besselU_iff (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (g : 𝔰.G₁) :
+lemma _root_.MatrixAlgebra.Shape.embedH_conj_mem_besselU_iff (h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) (g : 𝔰.G₁) :
     embedH h * g * (embedH h)⁻¹ ∈ besselU ↔ g ∈ besselU :=
   (mem_normalizer_iff.1 (besselS_le_normalizer_besselU (𝔰.embedH_mem_besselS h)) g).symm
 
+open MatrixAlgebra.Shape in
 /-- The group `R = U ⋊ H`, as the subgroup of `G₁ × U(κ)` of pairs `(g, h)` with
 `(embedH h)⁻¹ g` in the unipotent group `besselU`. -/
-def _root_.New.Shape.besselGraph : Subgroup (𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :=
+def _root_.MatrixAlgebra.Shape.besselGraph : Subgroup (𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)) :=
   .ofDiv {s : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) | (embedH s.2)⁻¹ * s.1 ∈ besselU} ⟨1, by simp⟩
     fun s hs t ht ↦ by
     -- For `s = h u` and `t = h' u'`, the unipotent part of `s t⁻¹` is `h' u u'⁻¹ h'⁻¹`.
     simpa [mul_assoc] using (𝔰.embedH_conj_mem_besselU_iff t.2 _).2 (mul_mem hs (inv_mem ht))
 
-lemma _root_.New.Shape.mem_besselGraph {𝔰 : Shape} {s : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)} :
+open MatrixAlgebra.Shape in
+lemma _root_.MatrixAlgebra.Shape.mem_besselGraph {𝔰 : Shape} {s : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)} :
     s ∈ 𝔰.besselGraph ↔ (embedH s.2)⁻¹ * s.1 ∈ besselU := Iff.rfl
 
+open MatrixAlgebra.Shape in
 /-- A pair `s = (g, h)` lies in `R = besselGraph` if and only if `g (embedH h)⁻¹` lies in the
 unipotent group `besselU`: as the image `H` of `U(κ)` under `embedH` normalizes this group, the
 factor in `H` may be taken on either side. -/
-lemma _root_.New.Shape.mem_besselGraph_iff_mul_inv_mem {𝔰 : Shape} {s : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)} :
+lemma _root_.MatrixAlgebra.Shape.mem_besselGraph_iff_mul_inv_mem {𝔰 : Shape} {s : 𝔰.G₁ × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)} :
     s ∈ 𝔰.besselGraph ↔ s.1 * (embedH s.2)⁻¹ ∈ besselU := by
   rw [Shape.mem_besselGraph, ← 𝔰.embedH_conj_mem_besselU_iff s.2, mul_inv_cancel_left]
 
@@ -70,29 +80,33 @@ instance : IsClosed (SetLike.coe 𝔰.besselGraph) :=
 instance : SecondCountableTopology 𝔰.besselGraph :=
   TopologicalSpace.Subtype.secondCountableTopology (SetLike.coe 𝔰.besselGraph)
 
+open MatrixAlgebra.Shape in
 /-- The coordinates `(u, h) ↦ (h u, h)` on `R`, with inverse `(g, h) ↦ (h⁻¹ g, h)`. -/
 @[simps! apply_coe]
-def _root_.New.Shape.besselGraphChart :
+def _root_.MatrixAlgebra.Shape.besselGraphChart :
     (𝔰.middleGram (1 : ℂ)).besselU × U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) ≃ₜ 𝔰.besselGraph where
   toFun q := ⟨(embedH q.2 * q.1.1, q.2), by simp [Shape.mem_besselGraph]⟩
   invFun s := (⟨(embedH s.1.2)⁻¹ * s.1.1, s.2⟩, s.1.2)
   left_inv q := by simp
   right_inv s := by simp
 
+open MatrixAlgebra.Shape in
 /-- The measure `du dh` on `R`. -/
-def _root_.New.Shape.besselGraphMeasure : Measure 𝔰.besselGraph :=
+def _root_.MatrixAlgebra.Shape.besselGraphMeasure : Measure 𝔰.besselGraph :=
   (𝔰.besselHaar.prod volume).map 𝔰.besselGraphChart
 
 instance : 𝔰.besselGraphMeasure.IsOpenPosMeasure :=
   𝔰.besselGraphChart.continuous.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
 
+open MatrixAlgebra.Shape in
 /-- The measure `du dh` on `R` is finite on compact sets. -/
-instance _root_.New.Shape.besselGraphMeasure_finiteOnCompacts :
+instance _root_.MatrixAlgebra.Shape.besselGraphMeasure_finiteOnCompacts :
     IsFiniteMeasureOnCompacts 𝔰.besselGraphMeasure :=
   Measure.IsFiniteMeasureOnCompacts.map _ 𝔰.besselGraphChart
 
+open MatrixAlgebra.Shape in
 /-- The measure `du dh` on `R` (`besselGraphMeasure`) is invariant under right multiplication. -/
-instance _root_.New.Shape.besselGraphMeasure_isMulRightInvariant :
+instance _root_.MatrixAlgebra.Shape.besselGraphMeasure_isMulRightInvariant :
     𝔰.besselGraphMeasure.IsMulRightInvariant := by
   -- Right multiplication by `h' u'` sends `(u, h)` to `(h'⁻¹ u h' u', h h')`, and conjugation by
   -- `h'⁻¹` preserves `du`.
@@ -109,8 +123,9 @@ instance _root_.New.Shape.besselGraphMeasure_isMulRightInvariant :
     ((h_conj.mul_right _ u').prod (measurePreserving_mul_right volume h')) h_semiconj
     (by fun_prop)).map_eq
 
+open MatrixAlgebra.Shape in
 /-- The measure `du dh` on `R` (`besselGraphMeasure`) is invariant under left multiplication. -/
-instance _root_.New.Shape.besselGraphMeasure_isMulLeftInvariant :
+instance _root_.MatrixAlgebra.Shape.besselGraphMeasure_isMulLeftInvariant :
     𝔰.besselGraphMeasure.IsMulLeftInvariant := by
   -- Left multiplication by `h' u'` sends `(u, h)` to `(c h * u, h' h)` with `c h = h⁻¹ u' h`: over
   -- each `h` this is a left translation of `U`.
@@ -131,7 +146,7 @@ instance _root_.New.Shape.besselGraphMeasure_isMulLeftInvariant :
 instance : 𝔰.besselGraphMeasure.IsHaarMeasure where
 
 namespace DiscreteSeries
-open New.DiscreteSeries
+open Analysis.DiscreteSeries DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries
 
 variable {𝔰}
 

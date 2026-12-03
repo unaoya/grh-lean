@@ -36,11 +36,11 @@ size `q`; for `x` in `k`, `thetaChar T |k| x` at the norm from `k'` is `thetaCha
 Notions from other files:
 * `FiniteGL.Hall.evalGL`: for `F : Hall k` and `g : GL n k`, the value of `F` at the similarity class of
   the endomorphism of `n → k` given by `g`.
-* `New.blockHom b a`: the homomorphism sending a block upper triangular invertible matrix (for the
+* `MatrixAlgebra.blockHom b a`: the homomorphism sending a block upper triangular invertible matrix (for the
   level function `b`) to its diagonal block of level `a`.
-* `New.classInner f h`: the inner product of complex functions on a finite set, the average of
+* `MatrixAlgebra.classInner f h`: the inner product of complex functions on a finite set, the average of
   `conj (f g) * h g`; `FiniteGL.Hall.rankInner n F H` is the same over `GL_n(k)` for functions on
-  classes, `F.mulMoebius` is `F` times `μ`, and `New.finMean f` is the average of `f` over a finite
+  classes, `F.mulMoebius` is `F` times `μ`, and `MatrixAlgebra.finMean f` is the average of `f` over a finite
   type.
 
 ## Relation to the literature
@@ -69,9 +69,10 @@ A criterion for the element `∑ conj (χ g) g` of a parabolically induced chara
 vector, in terms of the sum over the block upper triangular matrices.
 -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 namespace FiniteGL
 
@@ -640,8 +641,8 @@ lemma DescendsTo.card_mul_classInner {F G : Hall k} {Φ Ψ : GalSemidirect k k' 
   set π : GalSemidirect k k' n →* Gal(k'/k) := rightHom with hπ
   set coset : Gal(k'/k) → ℂ := fun σ ↦
     π.ker.index * finMean fun s ↦ if π s = σ then starRingEnd ℂ (Φ s) * Ψ s else 0 with h_coset
-  have h_one : coset 1 = New.classInner (Φ ∘ inl) (Ψ ∘ inl) := by
-    simp [h_coset, hπ, New.classInner, index_ker, ↓rightHom_surjective,
+  have h_one : coset 1 = MatrixAlgebra.classInner (Φ ∘ inl) (Ψ ∘ inl) := by
+    simp [h_coset, hπ, MatrixAlgebra.classInner, index_ker, ↓rightHom_surjective,
       rightHom_eq_right, field]
   have h_other (σ : Gal(k'/k)) (hσ : σ ∈ univ.erase 1) :
       coset σ = rankInner (Fintype.card n) F G := by
@@ -650,11 +651,11 @@ lemma DescendsTo.card_mul_classInner {F G : Hall k} {Φ Ψ : GalSemidirect k k' 
     rw [← classInner_evalGL]
     exact h_root.index_mul_finMean_eq_classInner (hΦF σ h_fixed) (hΨG σ h_fixed)
       (fun s x _ ↦ hΦ s x) fun s x _ ↦ hΨ s x
-  calc Nat.card Gal(k'/k) * New.classInner Φ Ψ
+  calc Nat.card Gal(k'/k) * MatrixAlgebra.classInner Φ Ψ
     _ = ∑ σ, coset σ := by
-      simp [h_coset, hπ, New.classInner, index_ker, rightHom_surjective, ← mul_sum, ← finMean_sum,
+      simp [h_coset, hπ, MatrixAlgebra.classInner, index_ker, rightHom_surjective, ← mul_sum, ← finMean_sum,
         -rightHom_eq_right]
-    _ = New.classInner (Φ ∘ inl) (Ψ ∘ inl) +
+    _ = MatrixAlgebra.classInner (Φ ∘ inl) (Ψ ∘ inl) +
         (Nat.card Gal(k'/k) - 1) * rankInner (Nat.card n) F G := by
       rw [← add_sum_erase _ _ (mem_univ 1), h_one, sum_congr rfl h_other]
       simp [Fintype.card_pos]

@@ -25,13 +25,13 @@ Notions from other files:
 
 ## Main definitions and results
 
-* `New.CMLattice.torsionValue`, `New.CMLattice.HasIntegralValues`: the torsion value `G[u]` and the
+* `ThetaFunction.CMLattice.torsionValue`, `ThetaFunction.CMLattice.HasIntegralValues`: the torsion value `G[u]` and the
   property that all of these are integral at torsion points.
-* `New.CMLattice.norm_a₁_le_one`: `a₁` is integral, because `a₁ ^ 4 - 64` is a unit.
-* `New.CMLattice.torsionValue_mul`, `New.CMLattice.torsionValue_comp_isogeny`,
-  `New.CMLattice.torsionValue_twistedTranslate`: the rules for products, pull-backs and translates.
-* `New.CMLattice.max_norm_torsionValue`: `max (|σ[u]|_p, |θ[u]|_p) = 1` at torsion points.
-* `New.CMLattice.hasIntegralValues_monomialSection`: monomials have integral torsion values.
+* `ThetaFunction.CMLattice.norm_a₁_le_one`: `a₁` is integral, because `a₁ ^ 4 - 64` is a unit.
+* `ThetaFunction.CMLattice.torsionValue_mul`, `ThetaFunction.CMLattice.torsionValue_comp_isogeny`,
+  `ThetaFunction.CMLattice.torsionValue_twistedTranslate`: the rules for products, pull-backs and translates.
+* `ThetaFunction.CMLattice.max_norm_torsionValue`: `max (|σ[u]|_p, |θ[u]|_p) = 1` at torsion points.
+* `ThetaFunction.CMLattice.hasIntegralValues_monomialSection`: monomials have integral torsion values.
 
 ## Relation to the literature
 
@@ -44,9 +44,11 @@ Known result: the integrality of Siegel functions at torsion points. Source: Kub
 
 /-! ## Integrality of the coefficient `a₁` -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime]
 
@@ -73,7 +75,7 @@ lemma norm_a₁_le_one [PadicPlace p] : ‖ιₚ C.a₁‖ ≤ 1 := by
   rwa [sub_add_cancel, mem_valRingCp_iff_norm_le_one, norm_pow,
     pow_le_one_iff_of_nonneg (norm_nonneg _) four_ne_zero] at h_pow
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 /-!
 ## Torsion values and their norms
@@ -88,7 +90,7 @@ section TorsionValues
 open Complex ComplexConjugate
 open scoped Real
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 variable {d : ℕ} (C : CMLattice d)
 
 /-- `u` lies in `ℚ Λ`, that is, it represents a torsion point of `ℂ / Λ`. -/
@@ -438,6 +440,6 @@ lemma hasIntegralValues_monomialSection [PrimeSevenModEight d] (x : ℕ × ℕ �
     (C.hasIntegralValues_theta.pow a).mul <| ((C.hasIntegralValues_sigma.pow 2).pow b).mul
       (C.hasIntegralValues_translatedYThetaCube.pow c)
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 end TorsionValues

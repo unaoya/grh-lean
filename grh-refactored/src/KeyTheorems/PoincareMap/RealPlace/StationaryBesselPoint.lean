@@ -15,9 +15,18 @@ period is large.
 Source: new. A point where the Bessel period is large, shown for this proof.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace New.DiscreteSeries
+end New.DiscreteSeries
+namespace DiscreteSeries.IsPosition
+end DiscreteSeries.IsPosition
+namespace DiscreteSeries.IsSteep
+end DiscreteSeries.IsSteep
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -34,7 +43,7 @@ open Matrix Complex Norms.L2Operator ComplexConjugate Finset Fin RealPlace Filli
   IsHermitianInvolution MeasureTheory Subgroup
 
 namespace DiscreteSeries
-open New.DiscreteSeries
+open Analysis.DiscreteSeries DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries
 
 variable {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ}
 
@@ -152,7 +161,8 @@ lemma norm_frame_mulVec_le {M : ℝ} (hM : 0 ≤ M) {w : 𝔰.BesselIndex → �
   grw [CStarRing.norm_of_mem_unitary p.mem_unitary, one_mul, EuclideanSpace.norm_eq, h_sum,
     Real.sqrt_mul (Nat.cast_nonneg _), Real.sqrt_sq hM]
 
-lemma _root_.New.DiscreteSeries.IsPosition.gram_eq_frameCols (hP : IsPosition ε 1 𝔰.ϱ v i₀)
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries New.DiscreteSeries DiscreteSeries.IsPosition in
+lemma _root_.DiscreteSeries.IsPosition.gram_eq_frameCols (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) :
     (p.matrix.val * fromCols i₀ v)ᴴ * 𝔰.J₁ * (p.matrix.val * fromCols i₀ v) =
       (fromCols 𝔰.definiteCols 𝔰.frameCols)ᴴ * 𝔰.J₁ * fromCols 𝔰.definiteCols 𝔰.frameCols := by
@@ -171,8 +181,9 @@ lemma _root_.New.DiscreteSeries.IsPosition.gram_eq_frameCols (hP : IsPosition ε
   simp [← Matrix.ext_iff, mul_apply, splitGram, middleGram, forall_fin_succ',
     Matrix.one_apply]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries New.DiscreteSeries DiscreteSeries.IsPosition in
 /-- The ordered Witt transport carrying a normalized position to the specified frame. -/
-noncomputable def _root_.New.DiscreteSeries.IsPosition.framePoint (hP : IsPosition ε 1 𝔰.ϱ v i₀)
+noncomputable def _root_.DiscreteSeries.IsPosition.framePoint (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) : 𝔰.G₁ :=
   wittTransportOrdered isHermitian.eq IsHermitianInvolution.isUnit Complex.I (by simp)
     (IsPosition.positionCoordinates ε 1 v i₀ * p.matrix⁻¹.val)
@@ -180,6 +191,7 @@ noncomputable def _root_.New.DiscreteSeries.IsPosition.framePoint (hP : IsPositi
     (List.ofFn (Fintype.equivFin (𝔰.κ ⊕ Fin (𝔰.ϱ + 1))).symm)
     (hP.gram_eq_frameCols h_norm)
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries New.DiscreteSeries DiscreteSeries.IsPosition in
 /-- Take a position (`IsPosition`) of `H = U(X₀)` in `U(ε)`: independent vectors `v₁, …, v_n` (the
 columns of `v`) whose products for the form `signMatrix ε` vanish except that of `v_n` with itself,
 and an isometry `i₀` of `X₀` into their orthogonal complement. Let `v_n` have norm `-1`. Let
@@ -188,7 +200,7 @@ of modulus at most `M ≥ 1`, and the product of `w a` and `w b` is `0` for `a +
 for `a + b = 2 n - 2`. With `x = hP.framePoint h_norm` and `p` the frame of signs `ε`,
 `x p` takes `i₀` to the inclusion of `X₀` and `v₁, …, v_n` to `e₁, …, e_ϱ, z`.
 The length `besselLength x`, the infimum of `‖s x‖ + 1` in the Bessel group, is at most `8 n √r M`. -/
-lemma _root_.New.DiscreteSeries.IsPosition.framePoint_spec (hP : IsPosition ε 1 𝔰.ϱ v i₀)
+lemma _root_.DiscreteSeries.IsPosition.framePoint_spec (hP : IsPosition ε 1 𝔰.ϱ v i₀)
     (h_norm : (vᴴ * signMatrix ε * v) (last 𝔰.ϱ) (last 𝔰.ϱ) = -1) {M : ℝ} (hM : 1 ≤ M)
     {w : ℕ → 𝔰.BesselIndex → ℂ} (hw : ∀ a : Fin (𝔰.ϱ + 1), w a = v.col a)
     (hw_le : ∀ a ≤ 2 * 𝔰.ϱ, ∀ i : 𝔰.BesselIndex, ‖w a i‖ ≤ M)
@@ -336,9 +348,10 @@ lemma mul_sqrt_mul_pow_le_pow {B b : ℝ} {a : ℕ} (hB : 1 ≤ B) (hb : 3 * B +
     _ ≤ b * b ^ (4 * (𝔰.ϱ + 1)) := by gcongr
     _ ≤ b ^ (5 * 𝔰.n) := (pow_succ' b _).ge.trans (pow_le_pow_right₀ hb_one (by lia))
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries New.DiscreteSeries DiscreteSeries.IsSteep in
 open scoped Classical in
 omit p in
-lemma _root_.New.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec {X : Type} [Fintype X] {l : HCParam ε}
+lemma _root_.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec {X : Type} [Fintype X] {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
     {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
@@ -364,9 +377,10 @@ lemma _root_.New.DiscreteSeries.IsSteep.stationaryBesselMatrices_spec {X : Type}
       hX_zero (by simp) (Subsingleton.strictMono _) a.cast_nonneg (by simp [e', ha])
   exact ⟨hP, by simpa using h_norm, h_pow_le⟩
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries New.DiscreteSeries DiscreteSeries.IsSteep in
 open scoped Classical in
 /-- The Bessel point at the stationary position determined by the two parameters. -/
-noncomputable def _root_.New.DiscreteSeries.IsSteep.stationaryBesselPoint {X : Type} [Fintype X] {l : HCParam ε}
+noncomputable def _root_.DiscreteSeries.IsSteep.stationaryBesselPoint {X : Type} [Fintype X] {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B : ℝ}
     {a : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)
@@ -374,6 +388,7 @@ noncomputable def _root_.New.DiscreteSeries.IsSteep.stationaryBesselPoint {X : T
   (h_steep.stationaryBesselMatrices_spec τ ha hB).1.toIsPosition.framePoint
     (h_steep.stationaryBesselMatrices_spec τ ha hB).2.1
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries UnitaryGroups.DiscreteSeries New.DiscreteSeries DiscreteSeries.IsSteep in
 /-- Split the coordinates of `G₁` into `X` and `2 n` more (by `e`), and those of `H` into `X` and
 one more (by `τ`). Let the parameter `l` of `U(ε)` be steep with bound `B ≥ 1` (its lowest `K`-type
 has weight `0` on `X` and decreasing weight in `[-3 B, -B]` on the others, where the signs
@@ -388,7 +403,7 @@ period. The period is the integral over `s` in `R`, with image `t` in `H`, of `c
 the conjugate of `c_u(t)` times `exp (conj σ - σ)`. Here `c_l = l.dsCoeff` and `c_u = u.dsCoeff` are
 the discrete series coefficients, and `σ = simpleRootSum s` is the sum of the entries of `s` just
 above the diagonal on the frame `e₁, …, e_ϱ, z`. -/
-theorem _root_.New.DiscreteSeries.IsSteep.stationaryBesselPoint_spec {X : Type} [Fintype X] {l : HCParam ε}
+theorem _root_.DiscreteSeries.IsSteep.stationaryBesselPoint_spec {X : Type} [Fintype X] {l : HCParam ε}
     {u : HCParam (1 : 𝔰.κ → ℤˣ)} {e : X ⊕ Fin (2 * 𝔰.ϱ + 2) ≃ 𝔰.BesselIndex} {B b β : ℝ}
     {a L excess : ℕ} (h_steep : IsSteep l B e) (τ : X ⊕ Unit ≃ 𝔰.κ)
     (ha : ∀ i : 𝔰.κ, u.lowestKType i = if i = τ (Sum.inr ()) then (a : ℤ) else 0)

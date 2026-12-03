@@ -3,6 +3,8 @@ module
 
 public import New.Main
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 /-- **The Riemann Hypothesis**, as stated in Mathlib. -/

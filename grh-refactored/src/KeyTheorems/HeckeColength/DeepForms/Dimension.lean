@@ -24,7 +24,7 @@ Notions from other files:
   `q = P ^ N` elements.
 * `HeckeColength.FrobeniusCycle.deepIndicator`: the indicator of the variables `(b, s)` that are deep for `r`,
   that is, `s` is even and `r ≤ b`, or `s` is odd and `b < r`.
-* `New.Exponents N k n`, `New.polyOfCoeffs`: the exponents of the monomials in the variables
+* `FormalSeries.Exponents N k n`, `SchurModule.polyOfCoeffs`: the exponents of the monomials in the variables
   `(b, s)` of degree `n` in each letter, and the polynomial with given coefficients at them.
 * `HeckeColength.FrobeniusCycle.polyAction`: the action of `GL_k(W)` on polynomials in the variables `(b, s)`.
 
@@ -49,9 +49,10 @@ this proof.
 See `KeyTheorems.HeckeColength.BoundedDefect.DefectCount` for related work.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

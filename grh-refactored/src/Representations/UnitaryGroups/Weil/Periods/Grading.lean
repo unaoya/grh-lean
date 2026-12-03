@@ -7,47 +7,47 @@ public import Representations.UnitaryGroups.Adelic.Unitary.FiniteFrameGram
 /-!
 # Graded hermitian spaces X ⊕ J_s, Bessel subgroups, the map T, and c_λ in a frame
 
-A hermitian space `V = X ⊕ J_s` is presented (`New.Grading`) as a space `X` with an orthonormal
+A hermitian space `V = X ⊕ J_s` is presented (`UnitaryGroups.Grading`) as a space `X` with an orthonormal
 basis plus a string of `s` vectors with antidiagonal Gram matrix, whose entries are 1 except `-N`
 for the middle vector (`N = N̄ ≠ 0`). The weight, also called grade, is `0` on `X` and `s - 1 - 2i`
 on the `i`-th string vector. The grading defines three objects in `U(V)(𝔸)`: the unipotent subgroup
-`New.Grading.unipotent`, which raises weights; the embedding `New.Grading.inclX` of `U(X)`; and the
-Bessel subgroup `New.Grading.besselGroup`. These are described by matrix entries in rational
+`UnitaryGroups.Grading.unipotent`, which raises weights; the embedding `UnitaryGroups.Grading.inclX` of `U(X)`; and the
+Bessel subgroup `UnitaryGroups.Grading.besselGroup`. These are described by matrix entries in rational
 coordinates. For a second graded space `V' = X' ⊕ J_(s-1)` the map `T : V → V'`
-(`New.Grading.stringMap`) is studied, and separately the matrix coefficient c_λ of a discrete series
+(`UnitaryGroups.Grading.stringMap`) is studied, and separately the matrix coefficient c_λ of a discrete series
 is transported to `U(J)` through a frame.
 
 ## Main definitions and results
 
-* `New.Grading`: a presentation of `V` in this form, with a constant `genericConst` for the generic
+* `UnitaryGroups.Grading`: a presentation of `V` in this form, with a constant `genericConst` for the generic
   character.
-* `New.Grading.stringMap`: the map between two graded spaces that kills `X` and sends each string
+* `UnitaryGroups.Grading.stringMap`: the map between two graded spaces that kills `X` and sends each string
   vector to a multiple of the string vector with the same number (to `0` if there is none). It has
-  degree at least `-1` when `s' = s - 1`. `New.Grading.AgreesWithStringMap` is partial agreement
+  degree at least `-1` when `s' = s - 1`. `UnitaryGroups.Grading.AgreesWithStringMap` is partial agreement
   with it.
-* `New.Grading.besselProj`, `New.Grading.besselUnipotentFactor`: taking the X-block is a homomorphism from
-  `New.Grading.besselGroup` onto U(X) with kernel `New.Grading.unipotent`, split by
-  `New.Grading.inclX`.
-* `New.isIdempotentKernel_dsCoeffInFrame`: for λ with a large gap, the formal degree times
-  `New.HCParam.dsCoeffInFrame l` is an idempotent kernel on `U J` (Schur orthogonality).
-* `New.Grading.hasDegreeGe_zero_mul_stringMap_mul_sub`: the Bessel subgroups
-  `New.Grading.besselGroup` of both spaces fix `T` modulo degree at least `0`.
-* `New.Grading.formAdjoint_stringMap_mul_stringMap_eq_shift`,
-  `New.Grading.stringMap_mul_formAdjoint_stringMap_eq_shift`: `T† T` is the shift
-  `New.Grading.shift` of `V`, and `T T†` is that of `V'` when the two constants agree;
-  `New.Grading.formAdjoint_stringMap_mul_stringMap` states both.
+* `UnitaryGroups.Grading.besselProj`, `UnitaryGroups.Grading.besselUnipotentFactor`: taking the X-block is a homomorphism from
+  `UnitaryGroups.Grading.besselGroup` onto U(X) with kernel `UnitaryGroups.Grading.unipotent`, split by
+  `UnitaryGroups.Grading.inclX`.
+* `UnitaryGroups.isIdempotentKernel_dsCoeffInFrame`: for λ with a large gap, the formal degree times
+  `DiscreteSeries.HCParam.dsCoeffInFrame l` is an idempotent kernel on `U J` (Schur orthogonality).
+* `UnitaryGroups.Grading.hasDegreeGe_zero_mul_stringMap_mul_sub`: the Bessel subgroups
+  `UnitaryGroups.Grading.besselGroup` of both spaces fix `T` modulo degree at least `0`.
+* `UnitaryGroups.Grading.formAdjoint_stringMap_mul_stringMap_eq_shift`,
+  `UnitaryGroups.Grading.stringMap_mul_formAdjoint_stringMap_eq_shift`: `T† T` is the shift
+  `UnitaryGroups.Grading.shift` of `V`, and `T T†` is that of `V'` when the two constants agree;
+  `UnitaryGroups.Grading.formAdjoint_stringMap_mul_stringMap` states both.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point: a matrix J over E and an x in GL_n(𝔸) such that xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point: a matrix J over E and an x in GL_n(𝔸) such that xᴴJx
   is diag(ε) at the infinite places and 1 at the finite places. `V.Γ` is the group of g whose matrix
-  in rational coordinates has entries in E; `New.stdSpace E X` is the definite space on X with point
+  in rational coordinates has entries in E; `UnitaryGroups.stdSpace E X` is the definite space on X with point
   1.
-* `New.𝔸`: the adele ring of the CM field E, as the product of ℂ^f (one copy of ℂ for each infinite
+* `NumberFields.𝔸`: the adele ring of the CM field E, as the product of ℂ^f (one copy of ℂ for each infinite
   place) and the finite adeles.
-* `New.G`: the adelic unitary group G = G_∞ × G_f of the form diag(ε) at the infinite places and 1
+* `UnitaryGroups.G`: the adelic unitary group G = G_∞ × G_f of the form diag(ε) at the infinite places and 1
   at the finite places; `g.adeleMatrix` is the adelic matrix of g.
-* `New.IsHermitianInvolution J`: the complex matrix J satisfies J* = J and J² = 1.
-* `New.HCParam.HasLargeGap`, `New.HCParam.formalDegree`: for l = 2λ and signs ε on n indices, the
+* `MatrixAlgebra.IsHermitianInvolution J`: the complex matrix J satisfies J* = J and J² = 1.
+* `DiscreteSeries.HCParam.HasLargeGap`, `DiscreteSeries.HCParam.formalDegree`: for l = 2λ and signs ε on n indices, the
   condition that λ has gap 500n³+A for a natural number A, and the reciprocal of the integral of
   |c_λ|² over U(diag ε) for the compact dual measure.
 
@@ -59,6 +59,13 @@ Part of a known construction: adelic points of unitary groups in rational coordi
 `Lib.Adelic.Unitary.WeakApproximation`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+namespace UnitaryGroups.DiscreteSeries
+end UnitaryGroups.DiscreteSeries
+
 @[expose] public section
 
 noncomputable section
@@ -66,14 +73,14 @@ noncomputable section
 /-!
 ## Gradings X ⊕ J_s of a hermitian space and their subgroups
 
-All matrix conditions are in rational coordinates (`New.Space.ratCoordMatrix`).
+All matrix conditions are in rational coordinates (`UnitaryGroups.Space.ratCoordMatrix`).
 -/
 
 section Grading
 
 open Matrix
 
-namespace New
+namespace UnitaryGroups
 
 variable {R X X' ι ι' : Type*} {s s' : ℕ} [CommRing R]
   {E : Type*} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
@@ -90,7 +97,7 @@ def gradedGram (N : R) : Matrix ι ι R :=
   gradedBlocks e e 1 (of fun a b : Fin s ↦ if a = b.rev then (if a = b then -N else 1) else 0)
 
 /-- A presentation of `V` as `X ⊕ J_s`: an indexing of the basis by `X` and a string of `s` vectors
-for which the Gram matrix is `New.gradedGram`, with `N = N̄ ≠ 0`. It also carries a constant
+for which the Gram matrix is `UnitaryGroups.gradedGram`, with `N = N̄ ≠ 0`. It also carries a constant
 `c = genericConst`, with `c = c̄ ≠ 0` in `E`, for the generic character. Certain multiples of the
 string vectors, defined in `Representations.UnitaryGroups.Weil.Periods.StringPowers`, are the vectors `𝔢 ^ i`, which pair to
 `-N` for opposite grades. -/
@@ -184,17 +191,17 @@ abbrev ratBessel : Subgroup (G E ε) := V.Γ ⊓ Y.besselGroup
 
 end Grading
 
-end New
+end UnitaryGroups
 
 end Grading
 
 /-!
 ## Degrees of matrices and entrywise membership in the subgroups
 
-* `New.HasDegreeGe`: a matrix raises weights by at least `d`; degrees add (`New.HasDegreeGe.mul`).
+* `UnitaryGroups.HasDegreeGe`: a matrix raises weights by at least `d`; degrees add (`UnitaryGroups.HasDegreeGe.mul`).
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix Space
 
@@ -309,16 +316,16 @@ lemma inclX_mem_ratBessel {a : G E (1 : X → ℤˣ)} (ha : a ∈ (stdSpace E X)
 
 end Grading
 
-end New
+end UnitaryGroups
 
 /-!
 ## The map T, the shift and the string reversal
 
-* `New.Grading.stringReversal`: the involution of the indices that fixes `X` and reverses the
+* `UnitaryGroups.Grading.stringReversal`: the involution of the indices that fixes `X` and reverses the
   string.
 -/
 
-namespace New.Grading
+namespace UnitaryGroups.Grading
 
 variable {E ι ι' X X' : Type} [DecidableEq X] [DecidableEq X'] [Field E] [CMType E] [Fintype ι]
   [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] {s s' : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E}
@@ -333,8 +340,8 @@ def stringReversal (i : ι) : ι := Y.indexEquiv ((Y.indexEquiv.symm i).map id F
 string vector of `V'` with the same number (to `0` if there is none). For `s` odd, `t a` is
 `1`, `-N c`, `c` when the weight of `a` is positive, zero, negative. For `s` even, `t a` is
 `c`, `1` when the weight is positive, negative. It has degree at least `-1` when `s' = s - 1`.
-For `s' = s - 1` and equal constants `c` it sends each `𝔢 ^ i` (`New.Grading.stringPower`) to
-`𝔢 ^ i`, which is `0` in `V'` for `i = s - 1` (`New.Grading.stringMap_mulVec_stringPower`). -/
+For `s' = s - 1` and equal constants `c` it sends each `𝔢 ^ i` (`UnitaryGroups.Grading.stringPower`) to
+`𝔢 ^ i`, which is `0` in `V'` for `i = s - 1` (`UnitaryGroups.Grading.stringMap_mulVec_stringPower`). -/
 def stringMap : Matrix ι' ι (𝔸 E) :=
   -- The weight of `a` is positive iff `2 * a + 1 < s`, and zero iff `2 * a + 1 = s`.
   (gradedBlocks Y'.indexEquiv Y.indexEquiv 0 <| Matrix.of fun (b : Fin s') (a : Fin s) ↦
@@ -342,7 +349,7 @@ def stringMap : Matrix ι' ι (𝔸 E) :=
       (if Odd s ↔ 2 * a + 1 < s then 1 else ↑Y.genericConst) * (if 2 * a + 1 = s then -N else 1)
     else 0).map toAdele
 
-/-- The condition that the matrix w agrees with T (`New.Grading.stringMap`) at all entries (b, a)
+/-- The condition that the matrix w agrees with T (`UnitaryGroups.Grading.stringMap`) at all entries (b, a)
 where a has positive grade and b has grade below that of a. -/
 abbrev AgreesWithStringMap (w : Matrix ι' ι (𝔸 E)) : Prop :=
   ∀ (b : ι') (a : ι), 0 < Y.gradeOf a → Y'.gradeOf b < Y.gradeOf a → w b a = Y.stringMap Y' b a
@@ -370,18 +377,18 @@ def shift : Matrix ι ι (𝔸 E) :=
       Y.genericConst * (if 2 * b + 1 = s then -N else if 2 * a = s then -N * Y.genericConst else 1)
     else 0).map toAdele
 
-end New.Grading
+end UnitaryGroups.Grading
 
 /-!
 ## Adjoints in graded coordinates and the projection to U(X)
 
-Matrix computations in a space presented as X plus a string (`New.Grading`).
+Matrix computations in a space presented as X plus a string (`UnitaryGroups.Grading`).
 
-* `New.Grading.formAdjoint_apply`: the entries of the adjoint `New.Space.formAdjoint` of an adelic
+* `UnitaryGroups.Grading.formAdjoint_apply`: the entries of the adjoint `UnitaryGroups.Space.formAdjoint` of an adelic
   matrix.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix Fintype Space
 
@@ -410,7 +417,7 @@ lemma gradeOf_stringReversal : ∀ i : ι, Y.gradeOf (Y.stringReversal i) = -Y.g
 
 /-- For the graded Gram matrix `Gr` over `E` with any constant `M`, a ring homomorphism
 `f : E →+* R` and a matrix `A` over `R`, the entry (i, p) of f(Gr) times `A` is
-f(Gr(i, σi)) · A(σi, p), where σ is the dual index `New.Grading.stringReversal`. -/
+f(Gr(i, σi)) · A(σi, p), where σ is the dual index `UnitaryGroups.Grading.stringReversal`. -/
 lemma map_gradedGram_mul_apply {R κ : Type} {M : E} [CommRing R] (f : E →+* R) (A : Matrix ι κ R) :
     ∀ (i : ι) (p : κ), ((gradedGram Y.indexEquiv M).map f * A) i p =
       f (gradedGram Y.indexEquiv M i (Y.stringReversal i)) * A (Y.stringReversal i) p := by
@@ -418,7 +425,7 @@ lemma map_gradedGram_mul_apply {R κ : Type} {M : E} [CommRing R] (f : E →+* R
     stringReversal, Matrix.one_apply]
 
 /-- The entry a of the row vector y J is y(σa) J(σa, a), with σ the dual index
-`New.Grading.stringReversal`. -/
+`UnitaryGroups.Grading.stringReversal`. -/
 lemma vecMul_J_apply (y : ι → 𝔸 E) :
     ∀ a : ι, (y ᵥ* V.J.map toAdele) a =
       y (Y.stringReversal a) * gradedGram Y.indexEquiv N (Y.stringReversal a) a := by
@@ -436,7 +443,7 @@ lemma J_inv_eq_gradedGram : V.J⁻¹ = gradedGram Y.indexEquiv N⁻¹ := by
 
 /-- The entry (a, b) of the adjoint J⁻¹ yᴴ J' is the conjugate of the entry of y at the dual indices
 (σ'b, σa), times the entries J⁻¹(a, σa) and J'(σ'b, b). Here σ and σ' are the dual indices
-`New.Grading.stringReversal` of `Y` and `Y'`. Both presentations have the same N. -/
+`UnitaryGroups.Grading.stringReversal` of `Y` and `Y'`. Both presentations have the same N. -/
 lemma formAdjoint_apply (y : Matrix ι' ι (𝔸 E)) (a : ι) (b : ι') :
     V.formAdjoint V' y a b =
       gradedGram Y.indexEquiv N⁻¹ a (Y.stringReversal a) *
@@ -448,7 +455,7 @@ lemma formAdjoint_apply (y : Matrix ι' ι (𝔸 E)) (a : ι) (b : ι') :
 
 /-! ### The Bessel subgroup and its projection to U(X) -/
 
-/-- g lies in `New.Grading.besselGroup` if and only if its matrix agrees with the identity at every
+/-- g lies in `UnitaryGroups.Grading.besselGroup` if and only if its matrix agrees with the identity at every
 entry (i, k) such that weight(i) ≤ weight(k) and i or k is an index of the string. -/
 lemma mem_besselGroup_iff {g : G E ε} :
     g ∈ Y.besselGroup ↔
@@ -479,7 +486,7 @@ lemma mem_besselGroup_iff {g : G E ε} :
   suffices (V.ratCoordMatrix g - 1) i k = 0 by simpa [sub_eq_zero]
   grind [stringReversal, gradeOf_stringReversal]
 
-/-- The matrix of an element of `New.Grading.besselGroup` in rational coordinates does not lower
+/-- The matrix of an element of `UnitaryGroups.Grading.besselGroup` in rational coordinates does not lower
 weights: its entry (i, k) is zero when weight(i) < weight(k). -/
 lemma hasDegreeGe_zero_of_mem_besselGroup {g : G E ε} (hg : g ∈ Y.besselGroup) :
     HasDegreeGe Y.gradeOf Y.gradeOf 0 (V.ratCoordMatrix g) := by
@@ -497,7 +504,7 @@ lemma submatrix_inl_map_J :
       stdForm E (1 : X → ℤˣ) := by
   simp [← ext_iff, Y.gram_eq, gradedGram, Matrix.one_apply]
 
-/-- For g in `New.Grading.besselGroup`, the X-block B of its matrix in rational coordinates
+/-- For g in `UnitaryGroups.Grading.besselGroup`, the X-block B of its matrix in rational coordinates
 satisfies Bᴴ S B = S, where S is the standard form of the definite space on X. -/
 lemma submatrix_inl_ratCoordMatrix_unitary {g : G E ε} (hg : g ∈ Y.besselGroup) :
     ((V.ratCoordMatrix g).submatrix (Y.indexEquiv ∘ Sum.inl) (Y.indexEquiv ∘ Sum.inl))ᴴ *
@@ -519,7 +526,7 @@ lemma submatrix_inl_ratCoordMatrix_unitary {g : G E ε} (hg : g ∈ Y.besselGrou
       rw [show (V.ratCoordMatrix g)ᴴ * V.J.map toAdele * V.ratCoordMatrix g = V.J.map toAdele from
         (V.toRatCoords g).2, Y.submatrix_inl_map_J]
 
-/-- On `New.Grading.besselGroup`, the X-block of the matrix in rational coordinates is
+/-- On `UnitaryGroups.Grading.besselGroup`, the X-block of the matrix in rational coordinates is
 multiplicative. -/
 lemma submatrix_inl_ratCoordMatrix_mul {g h : G E ε} (hg : g ∈ Y.besselGroup)
     (hh : h ∈ Y.besselGroup) :
@@ -538,7 +545,7 @@ lemma submatrix_inl_ratCoordMatrix_mul {g h : G E ε} (hg : g ∈ Y.besselGroup)
         Matrix.one_apply_ne (by simp), mul_zero]
   exact Matrix.ext fun x y ↦ by simp [Matrix.mul_apply, reindex_equiv Y.indexEquiv, h_string]
 
-/-- The projection from `New.Grading.besselGroup` to the adelic unitary group of the standard
+/-- The projection from `UnitaryGroups.Grading.besselGroup` to the adelic unitary group of the standard
 definite space on X: it takes an element to the X-block of its matrix in rational coordinates. -/
 def besselProj : Y.besselGroup →* G E (1 : X → ℤˣ) :=
   .mk'
@@ -603,29 +610,29 @@ lemma besselUnipotentFactor_mul_inclX (r : Y.besselGroup) :
 
 end Grading
 
-end New
+end UnitaryGroups
 
 /-!
 ## Rational coordinates of finite adelic points; finite Bessel subgroups
 
 Points of the adelic group of a space `V = (J, x)` are matrices preserving
 the standard form of signs `ε`;
-`V.ratCoordMatrix g = x g x⁻¹` is the matrix in rational coordinates, and `New.Space.xFin` the
+`V.ratCoordMatrix g = x g x⁻¹` is the matrix in rational coordinates, and `UnitaryGroups.Space.xFin` the
 finite part of `x`.
 
-* `New.Grading.besselFin`, `New.Grading.inclXFin`: for `V` presented as `X` plus a string
-  (`New.Grading`), the finite parts of the Bessel subgroup `New.Grading.besselGroup` and of the
-  embedding `New.Grading.inclX` of `U(X)`.
+* `UnitaryGroups.Grading.besselFin`, `UnitaryGroups.Grading.inclXFin`: for `V` presented as `X` plus a string
+  (`UnitaryGroups.Grading`), the finite parts of the Bessel subgroup `UnitaryGroups.Grading.besselGroup` and of the
+  embedding `UnitaryGroups.Grading.inclX` of `U(X)`.
 -/
 
 section FiniteBesselGroup
 
-open Matrix RingHom New Space
+open Matrix RingHom Space
 
 variable {E X ι : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X]
   {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N X s)
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 /-- For g in G_f, the matrix x_f g x_f⁻¹ of g in rational coordinates. -/
 def ratCoordMatrixFin (g : Gf E ι) : Matrix ι ι (𝔸f E) := V.xFin.val * g * V.xFin⁻¹
@@ -689,25 +696,26 @@ instance : IsClosed (Y.besselFin : Set (Gf E ι)) :=
 
 end Grading
 
-end New
+end UnitaryGroups
 
 end FiniteBesselGroup
 
 /-!
 ## c_λ on U(J) through a frame
 
-The matrix coefficient c_λ = `New.HCParam.dsCoeff` (`l = 2λ`) of a discrete series is defined on
-the unitary group `New.USign ε` of the diagonal form with signs `ε`. Let `J` be a hermitian
-involution and `p` a frame (`New.DiscreteSeries.SignFrame J ε`), that is, an invertible matrix with
+The matrix coefficient c_λ = `DiscreteSeries.HCParam.dsCoeff` (`l = 2λ`) of a discrete series is defined on
+the unitary group `MatrixAlgebra.USign ε` of the diagonal form with signs `ε`. Let `J` be a hermitian
+involution and `p` a frame (`UnitaryGroups.DiscreteSeries.SignFrame J ε`), that is, an invertible matrix with
 `pᴴ J p = diag ε`.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open DiscreteSeries Matrix MeasureTheory
 
 variable {n : Type _} [Fintype n] [DecidableEq n]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries in
 /-- A frame for the complex matrix J with signs ε: an invertible matrix p (the field `matrix`) with
 pᴴJp = diag(ε). -/
 class DiscreteSeries.SignFrame (J : outParam (Matrix n n ℂ)) (ε : outParam (n → ℤˣ)) where
@@ -719,26 +727,30 @@ class DiscreteSeries.SignFrame (J : outParam (Matrix n n ℂ)) (ε : outParam (n
 variable {ε : n → ℤˣ} {A : ℕ} {J : Matrix n n ℂ}
   {l : HCParam (n := n) ε} [p : SignFrame J ε] [IsHermitianInvolution J]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries in
 /-- The isomorphism of topological groups U(J) → U(diag ε), g ↦ p⁻¹gp, for the frame p of
-`New.DiscreteSeries.SignFrame J ε`, so that pᴴJp = diag(ε). -/
+`UnitaryGroups.DiscreteSeries.SignFrame J ε`, so that pᴴJp = diag(ε). -/
 def DiscreteSeries.frameEquiv : U J ≃ₜ* USign ε :=
   ContinuousMulEquiv.mk (U.conj p.matrix p.gram_eq).symm
 
+open DiscreteSeries.HCParam in
 /-- The function g ↦ c_λ(p⁻¹gp) on U(J), for l = 2λ and the frame p of
-`New.DiscreteSeries.SignFrame J ε`, so that pᴴJp = diag(ε). -/
-def HCParam.dsCoeffInFrame (l : HCParam ε) (g : U J) : ℂ := l.dsCoeff (frameEquiv g)
+`UnitaryGroups.DiscreteSeries.SignFrame J ε`, so that pᴴJp = diag(ε). -/
+def _root_.DiscreteSeries.HCParam.dsCoeffInFrame (l : HCParam ε) (g : U J) : ℂ := l.dsCoeff (frameEquiv g)
 
 omit [IsHermitianInvolution J] in
 @[fun_prop]
 theorem continuous_dsCoeffInFrame : Continuous l.dsCoeffInFrame := by
   fun_prop [HCParam.dsCoeffInFrame]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries in
 /-- The isomorphism g ↦ P⁻¹gP from U(J) to U(diag ε), for the matrix P of a frame, carries the
-measure `New.haarU` of U(J), which is the `volume` there, to that of U(diag ε). -/
+measure `DiscreteSeries.haarU` of U(J), which is the `volume` there, to that of U(diag ε). -/
 lemma DiscreteSeries.measurePreserving_frameEquiv : MeasurePreserving (frameEquiv (p := p)) :=
   -- the bijection is g ↦ p⁻¹ g p by definition, and it scales the form by 1
   measurePreserving_haarU p.matrix⁻¹ p.matrix 1 _ (by simp [p.gram_eq]) (fun _ ↦ rfl)
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries in
 /-- The integral over U(J) of f(p⁻¹gp), for the frame p, is the integral of f over U(diag ε). -/
 theorem DiscreteSeries.integral_comp_frameEquiv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : USign ε → E) : ∫ g : U J, f (frameEquiv g) = ∫ g : USign ε, f g :=
@@ -762,11 +774,11 @@ theorem isIdempotentKernel_dsCoeffInFrame [Nonempty n] (hl_gap : l.HasLargeGap A
       convolution_eq x y := by simp [← h_kernel.convolution_eq, ← integral_comp_frameEquiv] }
   simpa [dsKernel, HCParam.formalDegree, HCParam.dsCoeffInFrame] using h_pullback
 
-end New
+end UnitaryGroups
 
 /-! ## Degree of T, invariance under the Bessel subgroups, and T†T -/
 
-namespace New.Grading
+namespace UnitaryGroups.Grading
 
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
   [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
@@ -774,15 +786,15 @@ variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq �
   (Y : Grading V N X s) {Y' : Grading V' N X' (s - 1)}
 
 omit [Fintype X] [Fintype X'] in
-/-- For s' = s − 1, the map T = `New.Grading.stringMap` lowers weights by at most 1. -/
+/-- For s' = s − 1, the map T = `UnitaryGroups.Grading.stringMap` lowers weights by at most 1. -/
 lemma hasDegreeGe_neg_one_stringMap : HasDegreeGe Y'.gradeOf Y.gradeOf (-1) (Y.stringMap Y') := by
   -- The only entries of T are between string vectors with the same number a, of weights
   -- s - 1 - 2 a and s - 2 - 2 a.
   simp [reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv, HasDegreeGe, stringMap]
   lia
 
-/-- Let s' = s − 1. For g in `New.Grading.besselGroup` of Y and δ in that of Y', the map δTg − T has
-degree at least 0, where T = `New.Grading.stringMap` and δ, g are read in rational coordinates. -/
+/-- Let s' = s − 1. For g in `UnitaryGroups.Grading.besselGroup` of Y and δ in that of Y', the map δTg − T has
+degree at least 0, where T = `UnitaryGroups.Grading.stringMap` and δ, g are read in rational coordinates. -/
 lemma hasDegreeGe_zero_mul_stringMap_mul_sub {g : G E ε} {δ : G E ε'}
     (hg : g ∈ Y.besselGroup) (hδ : δ ∈ Y'.besselGroup) :
     HasDegreeGe Y'.gradeOf Y.gradeOf 0
@@ -904,6 +916,6 @@ lemma formAdjoint_stringMap_mul_stringMap :
       Y'.shift) :=
   ⟨Y.formAdjoint_stringMap_mul_stringMap_eq_shift, Y.stringMap_mul_formAdjoint_stringMap_eq_shift⟩
 
-end New.Grading
+end UnitaryGroups.Grading
 
 end

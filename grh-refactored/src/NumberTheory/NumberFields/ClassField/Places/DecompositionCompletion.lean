@@ -9,40 +9,40 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosu
 # Decomposition groups of places above p as Galois groups of local fields in ℚ̄_p
 
 Let `Ω` be an algebraic closure of a number field `K` and `Γ` its Galois group. A place of `Ω` is a
-valuation subring `A` of `Ω` (the type `ClosurePlace`), and `New.IsPlaceOver A v` says that it lies
+valuation subring `A` of `Ω` (the type `ClosurePlace`), and `NumberFields.IsPlaceOver A v` says that it lies
 over the prime `v` of `K`.
 
-`New.decompGroup Γ A` is the stabiliser of `A`, `New.Gp p` is `Gal(ℚ̄_p/ℚ_p)`, and `New.intQpBar p`
+`NumberFields.decompGroup Γ A` is the stabiliser of `A`, `NumberFields.Gp p` is `Gal(ℚ̄_p/ℚ_p)`, and `NumberFields.intQpBar p`
 is the valuation ring of `ℚ̄_p`. Every place above `p` is induced by an embedding `Ω → ℚ̄_p`, and
-the decomposition group then embeds as an open subgroup of `New.Gp p`, acting as the Galois group
+the decomposition group then embeds as an open subgroup of `NumberFields.Gp p`, acting as the Galois group
 over the completion at `v`.
 
 ## Main definitions and results
 
-* `New.Period.isLocalGalois_of_isOpenEmbedding`: let `j` be an open embedding of a group in
+* `NumberFields.Period.isLocalGalois_of_isOpenEmbedding`: let `j` be an open embedding of a group in
   `Gal(ℚ̄_p/ℚ_p)`. Then the group is the absolute Galois group of the subfield of `ℚ̄_p` fixed by
   the image of `j`.
-* `New.exists_comap_intQpBar_eq`: every place of an algebraic closure of `ℚ` above `p` is induced by
+* `NumberFields.exists_comap_intQpBar_eq`: every place of an algebraic closure of `ℚ` above `p` is induced by
   an embedding in `ℚ̄_p`.
-* `New.IsCompletionEmb`: the decomposition group of `A` acts on `ℚ̄_p` as the Galois group over the
+* `NumberFields.IsCompletionEmb`: the decomposition group of `A` acts on `ℚ̄_p` as the Galois group over the
   completion at `v`, compatibly with an embedding `j : Ω → ℚ̄_p` that induces `A`.
-* `New.IsPlaceOver.exists_isCompletionEmb`: such data exist for every place `A` of `Ω` over `v`.
-* `New.IsPlaceOver.isLocalGalois_and_residueCard_eq_and_isUniformiser`: the fixed field is local
-  (`New.IsLocalGalois`), with the same residue order, and uniformisers of `K` remain uniformisers.
-* `New.IsPlaceOver.ramification_in_tower`: ramification index and residue degree in a finite
+* `NumberFields.IsPlaceOver.exists_isCompletionEmb`: such data exist for every place `A` of `Ω` over `v`.
+* `NumberFields.IsPlaceOver.isLocalGalois_and_residueCard_eq_and_isUniformiser`: the fixed field is local
+  (`NumberFields.IsLocalGalois`), with the same residue order, and uniformisers of `K` remain uniformisers.
+* `NumberFields.IsPlaceOver.ramification_in_tower`: ramification index and residue degree in a finite
   extension of `K`.
 
 Notions from other files:
-* `New.IsLocalGalois Γ K A`: `Γ` acts as the profinite Galois group of the algebraically closed
-  field `Ω` over `K` and stabilises the valuation ring `A`, and `A ∩ K` (`New.valRingBelow`) is a
+* `NumberFields.IsLocalGalois Γ K A`: `Γ` acts as the profinite Galois group of the algebraically closed
+  field `Ω` over `K` and stabilises the valuation ring `A`, and `A ∩ K` (`NumberFields.valRingBelow`) is a
   discrete valuation ring with finite residue field.
-* `New.PadicField F p`: a normed field `F` that is a normed algebra over `ℚ_p`, not necessarily
+* `NumberFields.PadicField F p`: a normed field `F` that is a normed algebra over `ℚ_p`, not necessarily
   complete.
-* `New.residueCard K A`: the number of elements of the residue field of the valuation ring of `K`
+* `NumberFields.residueCard K A`: the number of elements of the residue field of the valuation ring of `K`
   induced by `A` (zero if infinite).
-* `New.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
+* `NumberFields.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
   open stabilisers.
-* `New.ordRat K A`: the order normalised on `K`: a chosen additive f : Ω^× → ℚ with n f(x) = a
+* `NumberFields.ordRat K A`: the order normalised on `K`: a chosen additive f : Ω^× → ℚ with n f(x) = a
   exactly when x^n and π^a have equal valuation, for uniformisers π of `K`.
 
 ## Relation to the literature
@@ -50,9 +50,11 @@ Notions from other files:
 Known; see `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 /-!
 ## Decomposition groups above p as open subgroups of the Galois group of ℚ_p
@@ -83,6 +85,7 @@ private lemma toSubring_valRingBelow_intQpBar :
 private noncomputable def valRingBelowEquivPadicInt : valRingBelow ℚ_[p] (intQpBar p) ≃+* ℤ_[p] :=
   .subringCongr toSubring_valRingBelow_intQpBar
 
+open MatrixAlgebra.Selmer in
 /-- The residue field of `ℚ_p` for the valuation ring that `ℚ̄_p` induces on it (which is `ℤ_p`) has
 `p` elements. -/
 lemma Selmer.residueCard_padic : residueCard ℚ_[p] (intQpBar p) = p := by
@@ -134,6 +137,7 @@ lemma denseRange_emb_padicAlgCl : DenseRange ι := by
 
 /-! ### Open subgroups of the Galois group of `ℚ_p` -/
 
+open MatrixAlgebra.Selmer in
 /-- For an embedding `e : K → ℚ̄_p` of a field `K` and a homomorphism `j : Γ → Gal(ℚ̄_p/ℚ_p)` from
 the topological group `Γ`: `j` is an open embedding whose image consists of the elements fixing
 `e(K)` pointwise. -/
@@ -142,7 +146,7 @@ def Selmer.IsCompletionGroup : Prop :=
 
 /-- If `j` is an open embedding of the topological group `Γ` into `Gal(ℚ̄_p/ℚ_p)`, then `Γ`, acting
 on `ℚ̄_p` through `j` (the `let` in the statement), is the absolute Galois group of the fixed field
-of `j(Γ)`, in the sense of `New.IsLocalGalois` for the integers of `ℚ̄_p`. -/
+of `j(Γ)`, in the sense of `NumberFields.IsLocalGalois` for the integers of `ℚ̄_p`. -/
 lemma Period.isLocalGalois_of_isOpenEmbedding {j : Γ →* Gp p} (hj : IsOpenEmbedding j) :
     let : MulSemiringAction Γ (PadicAlgCl p) := compHom (PadicAlgCl p) j
     IsLocalGalois Γ (fixedFieldOf j.range) (intQpBar p) := by
@@ -201,7 +205,7 @@ lemma smul_eq_self_of_mem_decompGroup_of_mem_closure (ι : Ω →+* PadicAlgCl p
 
 variable (K Γ)
 
-/-- Let `Ω` be `New.Ω`, the fixed algebraic closure of `ℚ`, and let `K` be a number field inside
+/-- Let `Ω` be `NumberFields.Ω`, the fixed algebraic closure of `ℚ`, and let `K` be a number field inside
 `Ω`, with `Γ` acting as the Galois group of `Ω/K` (`IsProGalois`). An embedding
 `ι : Ω → ℚ̄_p` that pulls the integers of `ℚ̄_p` back to the place `A` induces an open embedding `j`
 of the decomposition group of `A` in `Gal(ℚ̄_p/ℚ_p)`, with `j(g)(ι x) = ι(g x)`, whose image
@@ -288,7 +292,7 @@ end PadicDecomposition
 /-!
 ## Places of number fields from p-adic embeddings
 
-`New.placeOfEmb σ` is the prime induced by an embedding `σ`, and `New.LocField v` is the completion
+`NumberFields.placeOfEmb σ` is the prime induced by an embedding `σ`, and `NumberFields.LocField v` is the completion
 at `v`.
 -/
 
@@ -296,7 +300,7 @@ section CompletionEmbedding
 
 open Valued Valuation Cohomology MulSemiringAction Fact
 
-/-- A number field K together with a chosen embedding into the fixed algebraic closure `New.Ω`
+/-- A number field K together with a chosen embedding into the fixed algebraic closure `NumberFields.Ω`
 of ℚ, given as an algebra structure. -/
 class EmbeddedNumberField (K : Type*) [Field K] extends NumberField K, Algebra K Ω
 
@@ -365,7 +369,7 @@ lemma exists_comap_intQpBar_eq (h_val_lt_one : A p < 1) :
     (h_over _ (valuation_comap_intQpBar_lt_one ι)).exists_smul Gal(Ω/ℚ) (h_over A h_val_lt_one)
   exact ⟨padicEmbeddingTwist ι g, (padicEmbeddingTwist_comap ι g).trans hg⟩
 
-/-- Let `Ω` be `New.Ω`, the algebraic closure of `ℚ`, let `Γ` be the Galois group of `Ω` over the
+/-- Let `Ω` be `NumberFields.Ω`, the algebraic closure of `ℚ`, let `Γ` be the Galois group of `Ω` over the
 number field `K`, and let `A` be a place of `Ω`. Suppose the completion `LocField v` embeds
 continuously in `ℚ̄_p` (the algebra instance `a`), and the integers of `ℚ̄_p` pull back to
 `LocInt v`. Suppose also that `j : Ω → ℚ̄_p` agrees with this embedding on `K` and induces `A`
@@ -428,7 +432,7 @@ residue field of `LocField v` for the integers of `ℚ̄_p` has `v.q` elements, 
 lemma IsPadicAt.residueCard_eq (h_at : IsPadicAt v p A j) :
     residueCard (LocField v) (intQpBar p) = v.q := by
   -- `rw!`: the ring also sits in the instance arguments, where plain `rw` cannot rewrite it.
-  rw! [New.residueCard, h_at.valRingBelow_eq]
+  rw! [NumberFields.residueCard, h_at.valRingBelow_eq]
   exact card_ResField v
 
 /-- Suppose the embedding of `LocField v` in `ℚ̄_p` and `j` fit together as in `IsPadicAt`. Then an
@@ -505,7 +509,7 @@ end CompletionEmbedding
 ## The decomposition group as a local Galois group; orders and towers
 
 For a map `x : G → M` with `x(gk) = x(g) + a(g)x(k)`, the zero set of `x` is a subgroup when `a` is
-a monoid homomorphism (`New.cocycleKer`).
+a monoid homomorphism (`NumberFields.cocycleKer`).
 
 For a place `A` of `Ω` over the prime `v` of `K`, the field fixed by `decompGroup Γ A` is a local
 field with the residue field of `v`.
@@ -882,9 +886,9 @@ end IsPlaceOver
 
 end DecompositionLocal
 
-end New
+end NumberFields
 
-namespace New
+namespace NumberFields
 
 variable (E : Type) [Field E] [EmbeddedNumberField E]
 
@@ -905,4 +909,4 @@ structure FrobeniusDatum where
   /-- The inverse of the element is an arithmetic Frobenius at the valuation subring. -/
   isFrob_inv : IsFrob valuationSubring place.q frob⁻¹
 
-end New
+end NumberFields

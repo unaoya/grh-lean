@@ -13,22 +13,22 @@ ideal.
 
 ## Main definitions and results
 
-* `New.IsSqZeroExt`, `New.IsInfinitesimal`, `New.tangentCoords`: square-zero extensions ψ, points
+* `Existence.IsSqZeroExt`, `Existence.IsInfinitesimal`, `Existence.tangentCoords`: square-zero extensions ψ, points
   that vanish modulo ker ψ, and their coordinates z(y) − z(0).
-* `New.IsEtaleChart`, `New.exists_isEtaleChart`: étale coordinates; they exist on a smooth scheme.
-* `New.IsLieChart`, `New.exists_isLieChart`: coordinates at 0 that are additive on infinitesimal
+* `Existence.IsEtaleChart`, `Existence.exists_isEtaleChart`: étale coordinates; they exist on a smooth scheme.
+* `Existence.IsLieChart`, `Existence.exists_isLieChart`: coordinates at 0 that are additive on infinitesimal
   points and in which O acts by matrices.
-* `New.HasSignature`, `New.HasSignature.of_points`: the rank-one signature condition for ρ, b, b' on
+* `Existence.HasSignature`, `Existence.HasSignature.of_points`: the rank-one signature condition for ρ, b, b' on
   these matrices passes from a jointly injective family of ring maps to every map φ into a local
   ring for which φ(ρ b − ρ b') is a unit.
-* `New.Variety.eq_zero_of_nsmul_eq_zero_of_comp_eq_zero`: torsion of invertible order in an abelian
+* `Existence.Variety.eq_zero_of_nsmul_eq_zero_of_comp_eq_zero`: torsion of invertible order in an abelian
   scheme over a local ring is unramified. The ideal I cutting out the locus where the section
   vanishes satisfies I ≤ I² by
-  `New.IsInfinitesimal.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero`, so I = 0 by Nakayama's
+  `Existence.IsInfinitesimal.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero`, so I = 0 by Nakayama's
   lemma.
 
 Notions from other files:
-* `New.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
+* `Existence.IsAbelianScheme`: a commutative group scheme A over S is abelian if it is smooth and proper
   over S and multiplication by every m ≠ 0 is surjective.
 
 ## Relation to the literature
@@ -36,6 +36,8 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.AbelianScheme.IsogenyFlatness` and `Lib.Shimura.ThetaModuli.UniversalFamily`
 for sources.
 -/
+
+open Existence FormalSeries MatrixAlgebra
 
 @[expose] public section
 
@@ -46,9 +48,9 @@ noncomputable section
 
 The tangent space at 0 of a commutative group scheme A over S, through coordinates. The coordinate
 functions are sections over an open V. They are evaluated at ring-valued points through
-`New.PointFn.ofSection`. `New.LandsIn t V` says that the point t lands in the open V, `AddObj A`
+`Existence.PointFn.ofSection`. `Existence.LandsIn t V` says that the point t lands in the open V, `AddObj A`
 makes A a commutative group scheme over S (group structures on all Hom(T, A), functorial in T), and
-`New.ModuleObj O A` is an action of the ring O on A (O-module structures on all groups Hom(T, A),
+`Existence.ModuleObj O A` is an action of the ring O on A (O-module structures on all groups Hom(T, A),
 functorial in T).
 -/
 
@@ -56,7 +58,7 @@ section TangentCoords
 
 open CategoryTheory AlgebraicGeometry TrivSqZeroExt CommRingCat Spec Over Matrix IsLocalRing
 
-namespace New
+namespace Existence
 
 section Definitions
 
@@ -99,7 +101,7 @@ variable (A) in
 /-- The functions z are coordinates at 0 over s : Spec B → S in which O acts by the matrices m:
 (a) the z_i are étale coordinates on V; for every ring map φ : B → C, with t : Spec C → S the
 induced point, (b) the zero C-point of A lies in V, and, for C-points y, x that vanish modulo a
-square-zero ideal and dz = `New.tangentCoords z`, (c) dz(ay) = φ(m(a)) dz(y) for a in O and
+square-zero ideal and dz = `Existence.tangentCoords z`, (c) dz(ay) = φ(m(a)) dz(y) for a in O and
 (d) dz(y + x) = dz(y) + dz(x). -/
 def IsLieChart (s : Spec B ⟶ S) (V : A.left.Opens) (z : ι → Γ(A.left, V)) (m : O → Matrix ι ι B) :
     Prop :=
@@ -126,7 +128,7 @@ variable {S X : Scheme} {A : Over S} {ι O : Type} {B C C' D : CommRingCat} {V :
 
 /-! ### Existence of charts; the signature condition -/
 
-/-- The two conditions of `New.IsSqZeroExt` as one conjunction. -/
+/-- The two conditions of `Existence.IsSqZeroExt` as one conjunction. -/
 lemma IsSqZeroExt.surjective_and_mul_eq_zero (hψ : IsSqZeroExt ψ) :
     (⇑ψ).Surjective ∧ ∀ a b : C, ψ a = 0 → ψ b = 0 → a * b = 0 :=
   ⟨hψ.coe_surjective, fun _ _ ↦ hψ.mul_eq_zero⟩
@@ -208,7 +210,7 @@ lemma exists_isEtaleChart (x : X) {d : ℕ} (hf : SmoothOfRelativeDimension d f)
 lemma tangentCoords_zero : tangentCoords z (0 : mk t ⟶ A) = 0 := sub_self _
 
 /-- Let `ρ : O → B` be a ring map, `b, b'` elements of `O`, and `m(a)` square matrices over `B`
-indexed by `ι`. `New.HasSignature` means that some vector `X` with a unit coordinate has
+indexed by `ι`. `Existence.HasSignature` means that some vector `X` with a unit coordinate has
 `m(a)X = ρ(a)X` for all `a`, and `m(b) − ρ(b')·1 = Xξᵀ` for some vector `ξ`. If ring maps
 `σ n : B → D` with jointly trivial kernel are such that this holds after applying each `σ n`, then
 it holds after applying every `φ : B → C` with `C` local and `φ(ρ(b) − ρ(b'))` a unit. -/
@@ -346,7 +348,7 @@ end IsEtaleChart
 
 variable [Fintype ι]
 
-/-- The functions z of a chart at 0 (`New.IsLieChart`) are étale coordinates on V. -/
+/-- The functions z of a chart at 0 (`Existence.IsLieChart`) are étale coordinates on V. -/
 lemma IsLieChart.isEtaleChart {s : Spec B ⟶ S} {V : A.left.Opens} {z : ι → Γ(A.left, V)}
     {m : O → Matrix ι ι B} (h_lie : IsLieChart A s V z m) : IsEtaleChart A.hom V z := h_lie.1
 
@@ -357,14 +359,14 @@ lemma IsLieChart.zero_landsIn {s : Spec B ⟶ S} {V : A.left.Opens} {z : ι → 
     LandsIn (0 : mk t ⟶ A).left V := (h_lie.2 ht).1
 
 /-- For a chart at 0 over s, the point t = Spec φ ≫ s, and C-points y, x that are infinitesimal
-for a square-zero extension ψ: dz(y + x) = dz(y) + dz(x), where dz = `New.tangentCoords z`. -/
+for a square-zero extension ψ: dz(y + x) = dz(y) + dz(x), where dz = `Existence.tangentCoords z`. -/
 lemma IsLieChart.tangentCoords_add {s : Spec B ⟶ S} {V : A.left.Opens} {z : ι → Γ(A.left, V)}
     {m : O → Matrix ι ι B} (h_lie : IsLieChart A s V z m) {φ : B ⟶ C} (ht : Spec.map φ ≫ s = t)
     {ψ : C ⟶ C'} [IsSqZeroExt ψ] {y x : mk t ⟶ A} (hy : IsInfinitesimal ψ y)
     (hx : IsInfinitesimal ψ x) :
     tangentCoords z (y + x) = tangentCoords z y + tangentCoords z x := ((h_lie.2 ht).2 hy).2 x hx
 
-/-- The four conditions of a chart at 0, each with its own quantifiers, give `New.IsLieChart`. -/
+/-- The four conditions of a chart at 0, each with its own quantifiers, give `Existence.IsLieChart`. -/
 lemma IsLieChart.of_isEtaleChart {s : Spec B ⟶ S} {V : A.left.Opens} {z : ι → Γ(A.left, V)}
     {m : O → Matrix ι ι B} (h_chart : IsEtaleChart A.hom V z)
     (h_zero : ∀ ⦃C : CommRingCat⦄ ⦃φ : B ⟶ C⦄ ⦃t : Spec C ⟶ S⦄, Spec.map φ ≫ s = t →
@@ -382,7 +384,7 @@ lemma IsLieChart.of_isEtaleChart {s : Spec B ⟶ S} {V : A.left.Opens} {z : ι �
 /-- Coordinates at 0 exist. Let `A` be a commutative group scheme over `S` with an action of `O`,
 smooth of relative dimension `g`, and let `s : Spec B → S` with `B` local. Then there are an open
 `V` of `A`, functions `z : Fin g → Γ(A, V)` and `g × g` matrices `m(a)` over `B` (for `a` in `O`)
-such that, for every ring map `φ : B → C` with induced point `t = Spec φ ≫ s`, `New.IsLieChart`
+such that, for every ring map `φ : B → C` with induced point `t = Spec φ ≫ s`, `Existence.IsLieChart`
 holds with the matrices `φ(m(a))`: the `z_i` are étale coordinates on `V`, the zero `C`-point lies
 in `V`, and on `C`-points vanishing modulo a square-zero ideal the differentials `dz` are additive
 and `a` acts on them by `φ(m(a))`. -/
@@ -498,7 +500,7 @@ lemma IsInfinitesimal.nsmul_eq_zero (hy : IsInfinitesimal ψ y) [IsSqZeroExt ψ]
     (hm : (m : C) = 0) : m • y = 0 :=
   (hy.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero hd a m).right hm
 
-end New
+end Existence
 
 end TangentCoords
 
@@ -509,10 +511,11 @@ section TorsionUnramified
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory IsLocalRing Ideal Ideal.Quotient
   Spec AddMonObj
 
+open FormalSeries.Variety in
 /-- Let B be an abelian scheme of relative dimension g over a local ring R and m a natural number
 invertible in R. A section x with mx = 0 that vanishes at some point of Spec R with values in a
 nonzero ring K is zero. -/
-lemma New.Variety.eq_zero_of_nsmul_eq_zero_of_comp_eq_zero {R K : Type} {g : ℕ} [CommRing R]
+lemma Existence.Variety.eq_zero_of_nsmul_eq_zero_of_comp_eq_zero {R K : Type} {g : ℕ} [CommRing R]
     [IsLocalRing R]
     {B : Over (Spec ⟨R⟩)} [IsAbelianScheme B] (hd : SmoothOfRelativeDimension g B.hom) {m : ℕ}
     (h_unit : IsUnit (m : R)) {x : MonoidalCategoryStruct.tensorUnit (Over (Spec ⟨R⟩)) ⟶ B}

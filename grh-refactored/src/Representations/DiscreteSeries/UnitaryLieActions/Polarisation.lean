@@ -5,30 +5,30 @@ public import Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonalit
 /-!
 # Irreducibility under U(n)^Φ, polarisation and averaging of determinant polynomials
 
-The representations `New.conjWeylRep κ e` of the compact group U(n)^Φ are irreducible, and so is the
-module `New.nablaFamily` of semi-invariant polynomials.
+The representations `DiscreteSeries.conjWeylRep κ e` of the compact group U(n)^Φ are irreducible, and so is the
+module `SchurModule.nablaFamily` of semi-invariant polynomials.
 
 ## Main definitions and results
 
-* `New.span_conjWeylRep_eq_top`, `New.mem_span_rowSubst_unitary`: irreducibility under U(n)^Φ, for
+* `DiscreteSeries.span_conjWeylRep_eq_top`, `DiscreteSeries.mem_span_rowSubst_unitary`: irreducibility under U(n)^Φ, for
   coordinate vectors and for semi-invariant polynomials.
-* `New.exists_pairedDetProd_eq_sum_unitary`: for `card p < card n`, a product of determinants
+* `DiscreteSeries.exists_pairedDetProd_eq_sum_unitary`: for `card p < card n`, a product of determinants
   `det (η τ k * Y τ)` is a combination of unitary translates of one product of powers of minors,
   with coefficients independent of `Y`.
-* `New.determinantAverageCoeff_spec`: a linear form `M` that takes the unitary translates of a
+* `DiscreteSeries.determinantAverageCoeff_spec`: a linear form `M` that takes the unitary translates of a
   polynomial `q` in square matrices to `t * ∏ τ, det (u τ) ^ c τ` has
   `t = a * M (∏ τ, det (z τ) ^ c τ)`, with `a` depending only on `q` and `c`.
 
 Notions from other files:
-* `New.conjWeylRep κ e`: the action of U(n)^Φ on the coordinate vectors `WeylIndex n κ → ℂ` by the
+* `DiscreteSeries.conjWeylRep κ e`: the action of U(n)^Φ on the coordinate vectors `WeylIndex n κ → ℂ` by the
   Schur matrices of the conjugate matrices, times the powers `e` of their determinants;
   `USign (1 : n → ℤˣ)` is the unitary group U(n).
-* `New.nablaFamily`: the module of Borel semi-invariant polynomials in rows (τ,a), coloured by τ,
+* `SchurModule.nablaFamily`: the module of Borel semi-invariant polynomials in rows (τ,a), coloured by τ,
   whose weight has `κ τ h` columns of height `h` at τ, for the heights below |n_τ|.
-* `New.rowSubst`: for matrices z_τ, the substitution f ↦ f(zy).
-* `New.pairedDetProd`: the element ∏_τ ∏_k det(η_{τk} Y_τ) of a ℂ-algebra S, for n×p matrices Y_τ
+* `MatrixAlgebra.rowSubst`: for matrices z_τ, the substitution f ↦ f(zy).
+* `SchurModule.pairedDetProd`: the element ∏_τ ∏_k det(η_{τk} Y_τ) of a ℂ-algebra S, for n×p matrices Y_τ
   over S and complex p×n matrices η_{τk}.
-* `New.Rows.variableMinor`: the minor det(x_{τ,i(a),j(b)}) of the matrix of variables at τ, in rows
+* `MatrixAlgebra.Rows.variableMinor`: the minor det(x_{τ,i(a),j(b)}) of the matrix of variables at τ, in rows
   i and columns j.
 
 ## Relation to the literature
@@ -36,6 +36,8 @@ Notions from other files:
 Irreducibility under U(n) is part of the known theory of the contravariant form on Weyl's lattice.
 See `AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm`.
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -45,21 +47,21 @@ noncomputable section
 ## Irreducibility and polarisation of products of determinants
 
 Let `card p < card n`. A product of `d τ` maximal minors of each `n × p` matrix of variables lies in
-the module `New.nablaFamily` whose diagram at `τ` has `d τ` columns of height `card p`. This module
+the module `SchurModule.nablaFamily` whose diagram at `τ` has `d τ` columns of height `card p`. This module
 is irreducible under U(n)^Φ, so the unitary translates of one product of powers of minors span it.
 -/
 
 section Polarisation
 
-open Matrix MvPolynomial Submodule Fintype ComplexOrder New.GL
+open Matrix MvPolynomial Submodule Fintype ComplexOrder MatrixAlgebra.GL NumberFields.GL SchurModule.GL
 
-namespace New
+namespace DiscreteSeries
 
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n] {κ : Φ → ℕ → ℕ}
 
-/-- The representation `New.conjWeylRep κ e` of the product over `Φ` of copies of U(n) (`USign 1`),
+/-- The representation `DiscreteSeries.conjWeylRep κ e` of the product over `Φ` of copies of U(n) (`USign 1`),
 acting on complex coordinate vectors `WeylIndex n κ → ℂ` (`WeylIndex n κ` indexes a basis of the
-Weyl module below, whose dimension is `card (WeylIndex n κ)`) by the matrices `New.conjWeylMatrix`,
+Weyl module below, whose dimension is `card (WeylIndex n κ)`) by the matrices `DiscreteSeries.conjWeylMatrix`,
 is irreducible: the translates of any non-zero vector `v` span the whole space. This is the Weyl
 module with `κ τ h` columns of height `h` at `τ`, twisted by the powers `e` of the determinants. -/
 lemma span_conjWeylRep_eq_top (e : Φ → ℤ) {v : WeylIndex n κ → ℂ} (hv : v ≠ 0) :
@@ -75,11 +77,11 @@ lemma span_conjWeylRep_eq_top (e : Φ → ℤ) {v : WeylIndex n κ → ℂ} (hv 
     simp [-card_pi, ← schur_orthogonality e f v w v, h_kill]
   simp [-card_pi, h_norm, hf_ne] at h_zero
 
-/-- The module `New.nablaFamily` of Borel semi-invariant polynomials of weight `κ` is irreducible
+/-- The module `SchurModule.nablaFamily` of Borel semi-invariant polynomials of weight `κ` is irreducible
 under U(n)^Φ: if `f` is a non-zero member (a polynomial in `MatrixPoly (Σ _ : Φ, n) ℂ`, whose
 variables are `X (⟨τ, i⟩, t)` with row `(τ, i)` and column `t : ℕ`), each member `g` is a linear
 combination of the polynomials `y ↦ f (uᵀ y)` with `u` in U(n)^Φ = `Φ → USign 1`. Here
-`New.rowSubst z f` is `y ↦ f (z y)`.
+`MatrixAlgebra.rowSubst z f` is `y ↦ f (z y)`.
 
 This is Weyl's theorem that the highest weight modules of GL_n(ℂ) are irreducible under the compact
 group U(n), for polynomial weights and products of copies of U(n). -/
@@ -121,7 +123,7 @@ lemma map_pairedDetProd {S S' : Type} [CommRing S] [Algebra ℂ S] [CommRing S']
 omit [DecidableEq Φ] [DecidableEq n] in
 /-- Let `card p < card n` and let `Y τ` be the `n × p` matrix formed by the first `card p` columns
 of the variables at `τ`, numbered by `equivFin p`. The product `pairedDetProd Y η` of the
-`det (η τ k * Y τ)` lies in the module `New.nablaFamily` of Borel semi-invariants whose diagram at
+`det (η τ k * Y τ)` lies in the module `SchurModule.nablaFamily` of Borel semi-invariants whose diagram at
 `τ` has `card (ι τ)` columns of height `card p`. -/
 lemma pairedDetProd_mem_nablaFamily (hp : card p < card n) (η : (τ : Φ) → ι τ → Matrix p n ℂ) :
     pairedDetProd (fun (τ : Φ) (i : n) (k : p) ↦ X (⟨τ, i⟩, (equivFin p k : ℕ))) η ∈
@@ -208,7 +210,7 @@ theorem exists_pairedDetProd_eq_sum_unitary (hp : card p < card n) {r : p → n}
   obtain ⟨φ, hφ⟩ := h_eval Y
   simp only [← hφ, ← hc, map_finsuppSum, map_smul, h_subst, η₀]
 
-end New
+end DiscreteSeries
 
 end Polarisation
 
@@ -220,9 +222,9 @@ A tuple `u` of unitary matrices carries a polynomial `q (z)` to `q (uᵀ z)`.
 
 section Averaging
 
-open Matrix MvPolynomial MeasureTheory New.GL New.Rows
+open Matrix MvPolynomial MeasureTheory MatrixAlgebra.GL NumberFields.GL SchurModule.GL MatrixAlgebra.Rows
 
-namespace New
+namespace DiscreteSeries
 
 variable {Φ n : Type} [Fintype Φ] [Fintype n] [DecidableEq n]
 
@@ -333,7 +335,7 @@ lemma determinantAverageCoeff_spec (c : Φ → ℕ) (q : MvPolynomial (Φ × n �
     _ = a * M (∏ τ : Φ, variableMinor τ id id ^ c τ) := by
       simp [eq_smul_det_pow_of_unitary c h_value]
 
-end New
+end DiscreteSeries
 
 end Averaging
 

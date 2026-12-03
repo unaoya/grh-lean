@@ -5,13 +5,15 @@ public import New.ThetaLift.LowerRow.RowChain
 /-!
 # Orders of block triangular groups
 
-The group `New.parabolic (New.blockNumber j)` consists of the invertible block upper triangular
+The group `MatrixAlgebra.parabolic (DiscreteSeries.blockNumber j)` consists of the invertible block upper triangular
 matrices whose diagonal blocks are one copy of `N` and `j` copies of `T`. Its order is
 `#GL N R * (#GL T R) ^ j` times a power of `#R` whose exponent does not depend on the commutative
 ring `R`.
 -/
 
 /-! ## Order of a group of block triangular matrices -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

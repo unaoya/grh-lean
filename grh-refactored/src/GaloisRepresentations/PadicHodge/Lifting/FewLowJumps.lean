@@ -5,9 +5,9 @@ public import GaloisRepresentations.PadicHodge.Lifting.DeepConstantBounds
 /-!
 # Few low jumps: length lost to depth and a submodule cupping to zero
 
-For a side `S` (`New.Lift.KummerChart.PairingSide`), orders and depths are functions `o l u` of a
+For a side `S` (`PadicHodge.Lift.KummerChart.PairingSide`), orders and depths are functions `o l u` of a
 level `l` and a line `u`. The level `0` belongs to the prime `E` of the chart `k`.
-`New.relLength S T` is the length of `S / (S ⊓ T)`. A point `x` of the extension lies in
+`NumberFields.relLength S T` is the length of `S / (S ⊓ T)`. A point `x` of the extension lies in
 `S.deepElements i c` if it lies over a constant at `i` and has the depth `c`: the differences
 `g • x - x` have exponents `c` for all `g` in the subgroup `Γ'` of the chart. On an unramified
 chart, this file bounds the length lost when the depth is raised, for a side with few jumps in the
@@ -16,33 +16,33 @@ satisfy the cup conditions with exponent `0`.
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.PairingSide.deepConstants`: the constants below the points of the extension
+* `PadicHodge.Lift.KummerChart.PairingSide.deepConstants`: the constants below the points of the extension
   with a given pole order and depth.
-* `New.Lift.KummerChart.PairingSide.scaledCupLattice`: the submodule of
+* `PadicHodge.Lift.KummerChart.PairingSide.scaledCupLattice`: the submodule of
   bounded colength that cups to zero.
 
 Notions from other files:
-* `New.Lift.KummerChart`: a Kummer chart `k` of the group `Γ` over `G_p`: a ring `Λ⟦z⟧` inside
+* `PadicHodge.Lift.KummerChart`: a Kummer chart `k` of the group `Γ` over `G_p`: a ring `Λ⟦z⟧` inside
   `A_inf` with a distinguished element `E` (`E = z + p` if the chart is unramified) and a subgroup
   `Γ'` of `Γ` of index prime to `p`. Its letters are the units of the residue field
   `𝔽_{p ^ k.f}`; a letter singles out embeddings of the coefficients, and `i.stepBack l` is the
   letter `l` steps of Frobenius before `i`.
-* `New.Lift.KummerChart.PairingSide`: one side of a pairing: lattices `Y` and `paramLattice`, an
+* `PadicHodge.Lift.KummerChart.PairingSide`: one side of a pairing: lattices `Y` and `paramLattice`, an
   `O`-linear map `cocycleMap` from `paramLattice` to the crystalline cocycles `Z_f(Y)`, and for each
   letter a finite set of integers that contains `0`. `S.extensionLattice` is the extension of the
   trivial lattice `paramLattice` by `Y` given by the cocycles of `S`, with the jump sets of `S`.
 * Orders `o l u` prescribe, for every level `l` and jump `u` at `i.stepBack l`, a power of the
   uniformiser of `B_dR⁺` that divides the value of an element on the line `u` at the level `l`. An
   element has depth `o` if its differences with its translates by `Γ'` have orders `o`.
-* `New.Lift.KummerChart.cost`: the cost `k.cost l n = v_p(n) + d + 3 l` of the step `n` at the level
+* `PadicHodge.Lift.KummerChart.cost`: the cost `k.cost l n = v_p(n) + d + 3 l` of the step `n` at the level
   `l`, with `v_p(0) = 0`; here `d = 0` if the index `e` of the chart is `1`, and `d = v_p(e) + 1`
   otherwise.
-* `New.Lift.KummerChart.PairingSide.KillsCokernel`: `p ^ κ * E ^ a` kills the cokernel at the letter
+* `PadicHodge.Lift.KummerChart.PairingSide.KillsCokernel`: `p ^ κ * E ^ a` kills the cokernel at the letter
   `i`: it multiplies the letter-`i` part of `A_inf ⊗ C` into the image of the extension's module of
   standard exponents of level `0`.
-* `New.Lift.FitsWindows`: `FitsWindows η ε b W U` says that `U` lies in the union of the low window
+* `PadicHodge.Lift.FitsWindows`: `FitsWindows η ε b W U` says that `U` lies in the union of the low window
   `[-η, η]` and the far window `ε • [b, b + W]`.
-* `New.Lift.Pairing.IsScaledCupCoboundary`: the cup conditions with exponent `H` for `c` and `c'`:
+* `PadicHodge.Lift.Pairing.IsScaledCupCoboundary`: the cup conditions with exponent `H` for `c` and `c'`:
   the cup product of the cocycles `S.cocycleMap c` and `p ^ H • S'.cocycleMap c'` is a continuous
   coboundary.
 
@@ -57,11 +57,14 @@ then counts the low jumps with multiplicity and gives a submodule on which the c
 without a scalar factor.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 section FewLowJumps
 
-namespace New.Lift.KummerChart.PairingSide
+namespace PadicHodge.Lift.KummerChart.PairingSide
+open ClassField.Lift NumberFields.Lift
 
 open Submodule Finset JumpLattice Period Int
 
@@ -681,6 +684,6 @@ lemma scaledCupLattice_spec {k : KummerChart Γ} {O : k.Coeffs}
     exact .inr ⟨x' i, mem_stopPoints_of_down one_pos (forall_mem_U_stepBack_of_lt_one h_down)
       (hx'_standard i), h_safe⟩
 
-end New.Lift.KummerChart.PairingSide
+end PadicHodge.Lift.KummerChart.PairingSide
 
 end FewLowJumps

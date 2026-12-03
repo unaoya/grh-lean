@@ -13,8 +13,8 @@ public import KeyTheorems.PoincareMap.Abstract.SubmoduleIndexZeta
 
 Let `E` be a CM field containing a primitive 5040th root of unity, `𝔸f E` its finite adeles and
 `Ô E` their integers. A lattice is given by an adelic basis: a matrix over `E`, embedded by
-`New.Filling.finAdeleMatrix`, times a matrix over the finite adeles. Subspaces `T` of `E^κ` have
-heights relative to the lattice `E^κ ∩ u Ô^κ` of a finite adelic unitary matrix `u : New.Gf E κ`.
+`NumberFields.Filling.finAdeleMatrix`, times a matrix over the finite adeles. Subspaces `T` of `E^κ` have
+heights relative to the lattice `E^κ ∩ u Ô^κ` of a finite adelic unitary matrix `u : UnitaryGroups.Gf E κ`.
 Here `d T = PoincareMap.Filling.sublatticeDiscriminant u.val.val_inv T` is the discriminant of `T ∩ u Ô^κ`;
 the first argument proves `u u⁻¹ = 1`.
 
@@ -28,10 +28,10 @@ the first argument proves `u u⁻¹ = 1`.
   each `T` is charged to its tuple of vectors, and a packing bound sums over the lattice.
 
 Notions from other files:
-* `New.CMType E`: `E` is a CM number field (it extends `NumberField E` and `IsCMField E`) with a
+* `NumberFields.CMType E`: `E` is a CM number field (it extends `NumberField E` and `IsCMField E`) with a
   chosen complex embedding `Φ v` inducing each infinite place `v`.
-* `New.IsPrimitiveMatrix O X`: `X` has entries in `O` and a left inverse with entries in `O`.
-* `New.genIndex a`: the inverse of the factor by which a unit `a` scales Haar measure, `0` for a
+* `MatrixAlgebra.IsPrimitiveMatrix O X`: `X` has entries in `O` and a left inverse with entries in `O`.
+* `Analysis.genIndex a`: the inverse of the factor by which a unit `a` scales Haar measure, `0` for a
   non-unit.
 
 ## Relation to the literature
@@ -41,20 +41,22 @@ lattices in the genus of the standard hermitian lattice over a CM field.
 
 Known result: Siegel's lemma over number fields (Bombieri–Vaaler). It is stated for lattices in the
 genus of the standard hermitian lattice over a stably unramified CM field
-(`New.HasPrimitiveRoot5040`: `E` contains a primitive `5040`-th root of unity). A subspace is cut
+(`NumberFields.HasPrimitiveRoot5040`: `E` contains a primitive `5040`-th root of unity). A subspace is cut
 out by lattice vectors; a power of the product of their norms is bounded by an explicit constant,
 depending on the degree, the codimension and the root discriminant, times its discriminant. Source:
 E. Bombieri, J. Vaaler, On Siegel's lemma, Invent. Math. 73 (1983).
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Filling
-open New.Filling
+open MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-! ## Adelic matrices, bases along a kernel, and discriminants of subspaces -/
 
@@ -228,7 +230,7 @@ lemma isPrimitiveMatrix_mul_sublatticeBasis (hLH : L * H = 1) (V : Submodule E (
 
 /-- The discriminant `√[det mᴴ m]` of the lattice of adelic points of `V` that `H` makes integral,
 for its basis `m = PoincareMap.Filling.sublatticeBasis hLH V`. Here `[·]` is the generalised index
-`New.genIndex`, which is `|N(z)|` at a nonzero `z ∈ E` for the norm `N` from `E` to `ℚ`. So for a
+`Analysis.genIndex`, which is `|N(z)|` at a nonzero `z ∈ E` for the norm `N` from `E` to `ℚ`. So for a
 lattice with a basis `x` over `E` the discriminant is `√|N(det xᴴ x)|`. -/
 def sublatticeDiscriminant (hLH : L * H = 1) (V : Submodule E (σ → E)) : ℝ :=
   √(genIndex ((sublatticeBasis hLH V)ᴴ * (sublatticeBasis hLH V)).det)
@@ -398,7 +400,7 @@ infinite places, and `numInfPlaces E` the number of infinite places.
 
 section SiegelLemma
 
-open NumberField Matrix Module Finset Fintype ENNReal Space AddSubgroup RingHom New.Core
+open NumberField Matrix Module Finset Fintype ENNReal Space AddSubgroup RingHom NumberFields.Core UnitaryGroups.Core
   Prod
 
 section Steps
@@ -476,7 +478,7 @@ lemma genIndex_sq_mul_abs_norm_eq [HasPrimitiveRoot5040 E] (u : Gf E κ) {t s : 
     set F : Matrix κ (Fin t) (𝔸f E) := u.val.inv * m
     -- Take the extra columns to be zero, with `c = 1`; the Gram matrix is then block diagonal.
     obtain ⟨-, h_jacobi⟩ := jacobi_perp_discriminant (p := (0 : Matrix κ κ (𝔸f E))) (c := 1)
-      (show New.IsUnimodular (Ô E) (1 : Matrix κ κ (𝔸f E)) by simp [New.IsUnimodular]) hm_int hy_prim
+      (show MatrixAlgebra.IsUnimodular (Ô E) (1 : Matrix κ κ (𝔸f E)) by simp [MatrixAlgebra.IsUnimodular]) hm_int hy_prim
       (by rwa [Matrix.mul_one]) (by simp [hts]) rfl (.inl ⟨p, hp⟩)
       (some (ValuationPairOps.finAdele (E := E)))
     have h_block : (fromCols F 0)ᴴ * (1 : Matrix κ κ (𝔸f E)) * fromCols F (0 : Matrix κ κ (𝔸f E)) +

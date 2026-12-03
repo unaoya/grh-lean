@@ -9,29 +9,29 @@ This file collects tools on adic completeness over a commutative ring. It covers
 `ℚ_[p]`, divisibility by powers of an element `π`, maps of adic completions, monoid actions by ring
 endomorphisms, extension of linear maps by adic continuity, and topological bases. In the results on
 topological bases, `I` is an ideal of `S`, often `I = (p, z)`, and `M` is an `S`-module. For
-`c : New.Lift.AdicBasis I M`, the `c.b i` are its vectors and the `c.coord i` its coordinate forms.
+`c : NumberFields.Lift.AdicBasis I M`, the `c.b i` are its vectors and the `c.coord i` its coordinate forms.
 
 ## Main definitions and results
 
-* `New.shiftDiff`: the operator `(x_j) ↦ (x_j - π x_{j+1})` on sequences. By
-  `New.isPrecomplete_of_shiftDiff_surjective`, if it is onto for `π = x` and for `π = y`, then
+* `NumberFields.shiftDiff`: the operator `(x_j) ↦ (x_j - π x_{j+1})` on sequences. By
+  `NumberFields.isPrecomplete_of_shiftDiff_surjective`, if it is onto for `π = x` and for `π = y`, then
   `(x, y)`-adic Cauchy sequences converge.
-* `New.Adic.ringHom_ext_of_approx`: two ring maps `F`, `G` from `A` to a `p`-adically separated ring
+* `NumberFields.Adic.ringHom_ext_of_approx`: two ring maps `F`, `G` from `A` to a `p`-adically separated ring
   are equal if every element of `A` is congruent, modulo each power of `p`, to an element on which
   they agree.
-* `New.adicMap`: a ring map that carries `I` into `J` induces a map of adic completions.
-* `New.exists_adic_extension`: a linear map `g` into an `I`-adically complete module extends along a
+* `NumberFields.adicMap`: a ring map that carries `I` into `J` induces a map of adic completions.
+* `NumberFields.exists_adic_extension`: a linear map `g` into an `I`-adically complete module extends along a
   map `β` with dense image, if `β f ∈ I ^ (n + n) • ⊤` implies `g f ∈ I ^ n • ⊤` for all `n`.
-* `New.Lift.exists_adicBasis`: an `I`-adic topological basis of `M` over `S` exists when
+* `NumberFields.Lift.exists_adicBasis`: an `I`-adic topological basis of `M` over `S` exists when
   `I = (p, z)` is maximal, `S` is `I`-adically complete, `p` is zero or injective on `M`, and `z` is
   injective on `M / p M`. It may be taken to contain given vectors independent modulo `I M`.
-* `New.free_finite_of_rank_le`: over a ring `S` that is complete for a maximal ideal `(p, z)`, a
+* `NumberFields.free_finite_of_rank_le`: over a ring `S` that is complete for a maximal ideal `(p, z)`, a
   separated module of finite rank on which `p, z` behave as a regular sequence (or `p = 0` and `z`
   is regular) is finite and free. The proof uses the topological basis of
-  `New.Lift.exists_adicBasis`.
+  `NumberFields.Lift.exists_adicBasis`.
 
 Notions of this file:
-* `New.Lift.AdicBasis`: a topological basis of `M` over `S` for the `I`-adic topology: vectors `b i`
+* `NumberFields.Lift.AdicBasis`: a topological basis of `M` over `S` for the `I`-adic topology: vectors `b i`
   whose finite combinations are dense, with linear forms `coord i` on `M` that read off the
   coefficients of a finite combination.
 
@@ -40,9 +40,11 @@ Notions of this file:
 Known; see `GaloisRepresentations.Existence.PadicComparison.Completion` for sources.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open Function
 
@@ -50,9 +52,9 @@ open Function
 def IsReductionMod {R A B : Type*} [SMul R A] [Zero B] (m : R) (f : A → B) : Prop :=
   Surjective f ∧ Exact (m • ·) f
 
-end New.Variety
+end NumberFields.Variety
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open Function
 
@@ -60,9 +62,9 @@ open Function
 def IsSMulDivisible {R : Type*} (M : Type*) [SMul R M] (c : R) : Prop :=
   Surjective (c • · : M → M)
 
-end New.Variety
+end NumberFields.Variety
 
-namespace New
+namespace NumberFields
 
 open IsLocalRing
 
@@ -73,22 +75,22 @@ lemma residue_eq_iff_valuation_sub_lt_one {F Γ : Type*} [Field F] [LinearOrdere
     residue v.valuationSubring a = residue v.valuationSubring b ↔ v (a - b) < 1 :=
   Ideal.Quotient.eq.trans v.mem_maximalIdeal_iff
 
-end New
+end NumberFields
 
 noncomputable section
 
 /-!
 ## p-adic normed fields and divisibility by powers of π
 
-* `New.PadicField`: normed fields over `ℚ_[p]`. `New.norm_p_eq_inv` gives the norm of `p` there,
+* `NumberFields.PadicField`: normed fields over `ℚ_[p]`. `NumberFields.norm_p_eq_inv` gives the norm of `p` there,
   and `Nat.Coprime.norm_natCast_eq_one` that of natural numbers prime to `p`.
-* `New.valRingCp`: the ring of integers of `ℂ_p`, a valuation ring with fraction field `ℂ_p`.
-* `New.pow_dvd_of_map`, `New.smodEq_span_pow_iff_dvd`, `New.eq_of_forall_pow_dvd_sub`,
-  `New.isUnit_of_dvd_sub`: divisibility by powers of `π`, and its use in `π`-adically separated or
+* `NumberFields.valRingCp`: the ring of integers of `ℂ_p`, a valuation ring with fraction field `ℂ_p`.
+* `NumberFields.pow_dvd_of_map`, `NumberFields.smodEq_span_pow_iff_dvd`, `NumberFields.eq_of_forall_pow_dvd_sub`,
+  `NumberFields.isUnit_of_dvd_sub`: divisibility by powers of `π`, and its use in `π`-adically separated or
   complete rings.
 -/
 
-namespace New
+namespace NumberFields
 
 open Ideal Padic
 
@@ -107,14 +109,14 @@ class PadicIso (ℓ : outParam ℕ) [Fact ℓ.Prime] where
   /-- A ring isomorphism from ℂ to the algebraic closure of ℚ_ℓ. -/
   ιℓ : ℂ ≃+* PadicAlgCl ℓ
 
-export PadicIso (ιℓ)
+export NumberFields.PadicIso (ιℓ)
 
 /-- A p-adic place of ℂ: a choice of ring homomorphism ιₚ from ℂ to C_p. -/
 class PadicPlace (p : outParam ℕ) [Fact p.Prime] where
   /-- A ring homomorphism from ℂ to ℂ_p. -/
   ιₚ : ℂ →+* ℂ_[p]
 
-export PadicPlace (ιₚ)
+export NumberFields.PadicPlace (ιₚ)
 
 variable {R : Type*} (N : Type*) [CommRing R] [AddCommGroup N] [Module R N] {π x y : R}
   {p n : ℕ} [Fact p.Prime] {F : Type*} [NormedField F] [PadicField F p] {S : Type*} [CommRing S]
@@ -256,14 +258,14 @@ lemma isPrecomplete_of_shiftDiff_surjective (hx : (shiftDiff R x).Surjective)
     mul_mem_left _ _ (pow_mem_pow (subset_span ha) n)
   exact add_mem (add_mem (hf (by simp)) (h_mem (by simp))) (h_mem (by simp))
 
-end New
+end NumberFields
 
 /-! ## Ring maps to a p-adically separated ring that agree on a dense set -/
 
 /-- Let `F` and `G` be ring maps from `A` to a `p`-adically separated ring `R`. If every element of
 `A` is congruent, modulo each power of `p`, to an element on which `F` and `G` agree, then
 `F = G`. -/
-lemma New.Adic.ringHom_ext_of_approx {p : ℕ} {A R : Type*} [CommRing A] [CommRing R]
+lemma NumberFields.Adic.ringHom_ext_of_approx {p : ℕ} {A R : Type*} [CommRing A] [CommRing R]
     [IsHausdorff (.span {(p : R)}) R] {F G : A →+* R}
     (h_approx : ∀ (a : A) (n : ℕ), ∃ b : A, F b = G b ∧ (p : A) ^ n ∣ a - b) : F = G := by
   refine F.ext fun a ↦ eq_of_forall_pow_dvd_sub p fun n ↦ ?_
@@ -272,16 +274,16 @@ lemma New.Adic.ringHom_ext_of_approx {p : ℕ} {A R : Type*} [CommRing A] [CommR
     simp [sub_eq_iff_eq_add.mp hc, hb, mul_sub]
   exact ⟨F c - G c, h_diff⟩
 
-namespace New
+namespace NumberFields
 
 /-!
 ## Maps of adic completions and monoid actions by ring endomorphisms
 
-* `New.PrincipalCompletion R π`: the `π`-adic completion of a ring `R`.
-* `New.Adic.pow_dvd_iff_evalₐ_eq_zero`, `New.Adic.exists_approx`, `New.Adic.pow_dvd_iff`,
-  `New.Adic.eq_zero_of_forall_pow_dvd`: the `π`-adic completion of `R` in terms of divisibility by
+* `NumberFields.PrincipalCompletion R π`: the `π`-adic completion of a ring `R`.
+* `NumberFields.Adic.pow_dvd_iff_evalₐ_eq_zero`, `NumberFields.Adic.exists_approx`, `NumberFields.Adic.pow_dvd_iff`,
+  `NumberFields.Adic.eq_zero_of_forall_pow_dvd`: the `π`-adic completion of `R` in terms of divisibility by
   powers of `π`.
-* `New.actionOfHoms`, `New.extendAction`, `New.locAction`, `New.wittAction`: an action of a monoid
+* `NumberFields.actionOfHoms`, `NumberFields.extendAction`, `NumberFields.locAction`, `NumberFields.wittAction`: an action of a monoid
   `M` by ring endomorphisms, from a multiplicative family, and its extension along a ring map, to a
   localisation and to Witt vectors.
 -/
@@ -447,8 +449,8 @@ end RingActions
 /-!
 ## Extension by adic continuity and topological bases over a (p, z)-adic ring
 
-The basis of `New.Lift.exists_adicBasis` lifts a basis of `M / I M`. By
-`New.comap_span_pow_smul_le`, used twice, a combination that lies in `(p ^ n, z ^ n) M` has its
+The basis of `NumberFields.Lift.exists_adicBasis` lifts a basis of `M / I M`. By
+`NumberFields.comap_span_pow_smul_le`, used twice, a combination that lies in `(p ^ n, z ^ n) M` has its
 coefficients in `(p ^ n, z ^ n)`. This gives continuity.
 -/
 
@@ -621,14 +623,14 @@ lemma Lift.exists_adicBasis {I : Ideal S} {p z : S} (hI : I = Ideal.span {p, z})
 
 end AdicExtension
 
-end New
+end NumberFields
 
 /-! ## Finite freeness from a bound on the rank -/
 
 /-- Let `S` be complete for the maximal ideal `I = (p, z)`, and let `M` be an `I`-adically separated
 `S`-module of finite rank. Suppose that `p` is zero or acts injectively on `M` (`hp`), and that `z`
 acts injectively on `M / p M` (`hz`). Then `M` is free and finitely generated. -/
-lemma New.free_finite_of_rank_le {S M : Type} [CommRing S] [Nontrivial S] [AddCommGroup M]
+lemma NumberFields.free_finite_of_rank_le {S M : Type} [CommRing S] [Nontrivial S] [AddCommGroup M]
     [Module S M] {I : Ideal S} {p z : S} (hI : I = Ideal.span {p, z}) [I.IsMaximal]
     [IsAdicComplete I S] (h_sep : IsHausdorff I M)
     (hz : ∀ x y : M, z • x = p • y → ∃ w : M, x = p • w) (d : ℕ) (h_rank : Module.rank S M ≤ d)
@@ -649,10 +651,10 @@ lemma New.free_finite_of_rank_le {S M : Type} [CommRing S] [Nontrivial S] [AddCo
 /-!
 ## The subgroup nX of multiples and the p-adic filtration
 
-`New.Period.nsmulRange n X` is the subgroup `n X` of an abelian group `X`.
+`NumberFields.Period.nsmulRange n X` is the subgroup `n X` of an abelian group `X`.
 -/
 
-namespace New.Period
+namespace NumberFields.Period
 
 open Ideal Submodule
 
@@ -676,17 +678,17 @@ lemma nsmulRange.mem_span_pow_smul_top_iff {k : ℕ} {x : X} :
   simp [span_singleton_pow, span_smul_eq, mem_singleton_set_smul, ← Nat.cast_smul_eq_nsmul S,
     eq_comm]
 
-end New.Period
+end NumberFields.Period
 
 /-!
 ## Approximation and membership through the coordinates of a basis
 
-* `New.Lift.AdicBasis.mem_of_coord`, `New.Lift.AdicBasis.eq_zero_of_coord`: a submodule
+* `NumberFields.Lift.AdicBasis.mem_of_coord`, `NumberFields.Lift.AdicBasis.eq_zero_of_coord`: a submodule
   containing `I ^ n A` contains `y` if it contains every `c.coord i y • c.b i`. If `A` is
   `I`-adically separated, an element with all coordinates zero is zero.
 -/
 
-namespace New.Lift.AdicBasis
+namespace NumberFields.Lift.AdicBasis
 
 open Finsupp Submodule AdicCompletion
 
@@ -737,18 +739,18 @@ lemma eq_zero_of_coord [H : IsHausdorff I A] {y : A} (h : ∀ i : c.Index, c.coo
     y = 0 :=
   H.haus y fun n ↦ SModEq.zero.2 (c.mem_of_coord le_rfl fun i ↦ by simp [h])
 
-end New.Lift.AdicBasis
+end NumberFields.Lift.AdicBasis
 
 /-!
 ## Successive approximation in complete modules
 
-* Two instances: `New.shiftDiff π` is injective on a `π`-adically separated module and surjective on
+* Two instances: `NumberFields.shiftDiff π` is injective on a `π`-adically separated module and surjective on
   a `π`-adically complete one.
-* `New.exists_eq_pow_mul_of_not_forall_dvd`: an element that is not divisible by all powers of `π`
+* `NumberFields.exists_eq_pow_mul_of_not_forall_dvd`: an element that is not divisible by all powers of `π`
   is `π ^ n * c` with `c` not divisible by `π`.
 -/
 
-namespace New
+namespace NumberFields
 
 open IsHausdorff AdicCompletion Submodule
 
@@ -785,7 +787,7 @@ instance [IsAdicComplete (Ideal.span {π}) N] : Fact (shiftDiff N π).Surjective
   -- `using!`: `pi` and `mk` are computed on representatives by definition
   simpa [shiftDiff, f] using! congrArg (fun z ↦ pi (Ideal.span {π}) (fun _ : ℕ ↦ N) z j) hw
 
-/-- Successive approximation: let `New.shiftDiff`, the operator `(x_j) ↦ (x_j - π • x_{j+1})` on
+/-- Successive approximation: let `NumberFields.shiftDiff`, the operator `(x_j) ↦ (x_j - π • x_{j+1})` on
 sequences, be surjective for `π` on `N` and injective for `π'` on `M`. Let `f : N → M` be additive
 with `f (π • n) = π' • f n`. If every `g x` has the form `f n + π' • g y`, then every `g x` lies in
 the range of `f`. -/
@@ -814,11 +816,11 @@ lemma exists_eq_pow_mul_of_not_forall_dvd (π x : R) (h : ¬∀ n : ℕ, π ^ n 
   have h_fin : FiniteMultiplicity π x := FiniteMultiplicity.not_iff_forall.not_right.mpr h
   ⟨multiplicity π x, h_fin.exists_eq_pow_mul_and_not_dvd⟩
 
-end New
+end NumberFields
 
 end
 
-namespace New.Selmer
+namespace NumberFields.Selmer
 
 open NeZero ZMod
 
@@ -826,9 +828,9 @@ variable {p : ℕ} [ThePrime p] {f : ℕ} [NeZero f]
 
 instance : NeZero (p ^ f - 1) := by simp [of_pos, Fact.out, ne]
 
-end New.Selmer
+end NumberFields.Selmer
 
-namespace New.Period
+namespace NumberFields.Period
 
 open Module
 
@@ -838,9 +840,9 @@ variable {p : ℕ} [ThePrime p]
 instance flat_padicInt_of_algebra_padic {B : Type*} [CommRing B] [Algebra ℤ_[p] B] [Algebra ℚ_[p] B]
     [IsScalarTower ℤ_[p] ℚ_[p] B] : Flat ℤ_[p] B := Module.Flat.trans ℤ_[p] ℚ_[p] B
 
-end New.Period
+end NumberFields.Period
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open Ideal
 
@@ -853,9 +855,9 @@ structure IsCompleteTorsionFree [ThePrime p] where
   /-- `S` is `p`-adically complete. -/
   complete : IsAdicComplete (span {(p : S)}) S
 
-end New.Variety
+end NumberFields.Variety
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open Function
 
@@ -867,4 +869,4 @@ variable (π X) in
 bijective. -/
 abbrev IsDerivedComplete : Prop := Bijective (shiftDiff X π)
 
-end New.Variety
+end NumberFields.Variety

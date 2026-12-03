@@ -10,6 +10,8 @@ The level prime and the chosen factor of the level prime have valuation `exp (-1
 places where they vanish.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -13,10 +13,10 @@ public import KeyTheorems.Exchange.Squares
 
 This file proves the two commutation relations in the squares of the triangle of lifts and
 computes the adjoints of descents. With these, the lifts satisfy the conditions
-`New.Exchange.IsTriangle`. This file then compares the chain ι_ϑ (`New.Data.lowerChainAtLevel`)
+`MatrixAlgebra.Exchange.IsTriangle`. This file then compares the chain ι_ϑ (`New.Data.lowerChainAtLevel`)
 with the weighted chain of the triangle `z = false`. Here J_M is the principal level at the chosen
 places `New.Data.chosenPlace`, and Q is the product of the places of the twist ϑ. The weighted
-chain `New.Exchange.weightedChain` is the composite of the lifts `New.Data.triangleLift`, the n-th
+chain `MatrixAlgebra.Exchange.weightedChain` is the composite of the lifts `New.Data.triangleLift`, the n-th
 multiplied by N_n = `New.Data.triangleGLCard` false ϑ n, an order of GL over a residue ring.
 
 The node `(i, n)` of a triangle is the space of the interval `[i + 1, i + n]`: it has the stem and
@@ -34,7 +34,7 @@ the chain Y₀, …, Y_m, and `z = true` the second chain, which is untwisted, h
   `New.Data.exists_triangleTransposedLift_adjoint_comm`: the two commutation relations, with the
   moduli of their constants.
 * `New.Data.exists_isTriangle`: with suitable descents these data satisfy the conditions
-  `New.Exchange.IsTriangle`; for `z = false` also `New.Exchange.HasSquareModuli`, with the ratios of
+  `MatrixAlgebra.Exchange.IsTriangle`; for `z = false` also `MatrixAlgebra.Exchange.HasSquareModuli`, with the ratios of
   Hecke values `New.Data.quotientRatio` as moduli.
 * `New.Data.inner_lowerChainAtLevel`: inner products of lifts are a multiple of those along the
   chain.
@@ -47,7 +47,7 @@ Notions from other files:
 * `New.Data.MFoldTwist`: a twist ϑ whose tame part ψ has ψ_wⁿ non-trivial for all places w in its
   set Q and 1 ≤ n ≤ m.
 * `New.Data.chosenLevel`, `New.Data.lastLevel`: The level J_M consists of the elements of
-  K₀ = `New.stdLevel` that are 1 modulo the chosen places `New.Data.chosenPlace`. The level J_ϑ(Y_m)
+  K₀ = `UnitaryGroups.stdLevel` that are 1 modulo the chosen places `New.Data.chosenPlace`. The level J_ϑ(Y_m)
   on Y_m consists of those elements of J_M that are block upper triangular modulo Q.
 * `New.Data.triangleModulus`, `New.Data.triangleGLCard`: the modulus 𝔪 of the triangle, and the
   order of the general linear group of a node modulo 𝔪. A lift times this order is the lift for the
@@ -65,6 +65,8 @@ Related work: Gan–Qiu–Takeda, Regularized Siegel–Weil formula and Rallis i
 1.3), 2014; Bruinier–Funke, Injectivity of the Kudla–Millson lift, 2010; He, Compositions of theta
 correspondences, 2005.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -391,8 +393,8 @@ lemma leftPairSwapFactor_spec {P : Parameters} (D : Data P) (i n : ℕ) :
     let τ := D.leftPairSwapFactor i n
     D.HasAbsUpToSomeNormPower τ 1 ∧ (∀ ϑ : D.MFoldTwist, τ ϑ ≠ 0) ∧
       ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
-          (g : New.G D.E (D.gridSigns false (i + 1) 0 n))
-          (h : New.G D.E (D.gridSigns false i 0 (n + 1))),
+          (g : UnitaryGroups.G D.E (D.gridSigns false (i + 1) 0 n))
+          (h : UnitaryGroups.G D.E (D.gridSigns false i 0 (n + 1))),
         conj (modKernel V W (χ ϑ n) (χ ϑ (n + 1)) (triangleModulus false ϑ) Ψ Φ g h) =
           τ ϑ * modKernel W V (χ ϑ (n + 1)) (χ ϑ n) (triangleModulus false ϑ)
             (D.fourierDatum false ϑ Ψ) (flipPoly (D.gridSigns false (i + 1) 0 n)
@@ -435,13 +437,13 @@ lemma exists_inner_triangleTransposedLift_eq {P : Parameters} (D : Data P) {i n 
   let u : Gf D.E (D.GridIndex false 0 n) := D.reversalScalar false ϑ n
   let y' : D.TriangleForm false (i + 1) n := D.triangleRep false (i + 1) n u⁻¹ y
   -- `L` is the lift of the conjugate of `x` along the reversed pair
-  let L : New.G D.E (D.gridSigns false (i + 1) 0 n) → ℂ := Space.lift
+  let L : UnitaryGroups.G D.E (D.gridSigns false (i + 1) 0 n) → ℂ := Space.lift
     (pairThetaKer (D.gridSpace i false 0 (n + 1)) (D.gridSpace (i + 1) false 0 n)
       (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1)))
       (D.leftPairChar false ϑ i (D.GridIndex false 0 n)))
     (modDatum _ _ (triangleModulus false ϑ) (D.fourierDatum false ϑ Ψ) (Fock.polyVector _ Q))
     (star x.val)
-  have h_conj (g : New.G D.E (D.gridSigns false (i + 1) 0 n)) :
+  have h_conj (g : UnitaryGroups.G D.E (D.gridSigns false (i + 1) 0 n)) :
       conj ((D.triangleTransposedLift false ϑ i n Φ Ψ x).val g) = turn ϑ * L (g * (1, u)) := by
     rw [triangleTransposedLift_eq_modTransposedLift]
     refine (congrArg conj (hΦ.modTransposedLift_apply _ _ ϑ Ψ x g)).trans ?_
@@ -490,12 +492,12 @@ lemma exists_inner_triangleReversedLift_eq {P : Parameters} (D : Data P) {i n : 
     D.triangleReversedLift false ϑ i n Φ' (D.fourierDatum false ϑ Ψ)
     (D.triangleRep false (i + 1) n (D.reversalScalar false ϑ n)⁻¹ y)
   -- `L` is the lift of the conjugate of `y` along the left pair, with the polynomial `Q`
-  let L : New.G D.E (D.gridSigns false i 0 (n + 1)) → ℂ := Space.lift
+  let L : UnitaryGroups.G D.E (D.gridSigns false i 0 (n + 1)) → ℂ := Space.lift
     (pairThetaKer (D.gridSpace (i + 1) false 0 n) (D.gridSpace i false 0 (n + 1))
       (D.leftPairChar false ϑ i (D.GridIndex false 0 n))
       (D.leftPairChar false ϑ i (D.GridIndex false 0 (n + 1))))
     (modDatum _ _ (triangleModulus false ϑ) Ψ (Fock.polyVector _ Q)) (star y.val)
-  have h_conj (h : New.G D.E (D.gridSigns false i 0 (n + 1))) :
+  have h_conj (h : UnitaryGroups.G D.E (D.gridSigns false i 0 (n + 1))) :
       conj (L h) = turn ϑ * A.val h := by
     -- write both sides as integrals, conjugate under the integral and reverse the kernel
     refine .trans ?_ (congrArg _ (hΦ'.modTransposedLift_formRep_inv_apply _ _ ϑ _ _ y h).symm)
@@ -775,7 +777,7 @@ attribute [local simp] Bool.cond_true Bool.cond_false
 such that [K₀ : J] = C·N(Q)^k·δ(ϑ)^m·N_m / (N₀·N₁^m) for every twist ϑ whose tame part has
 non-trivial powers up to m at all places of its set Q (`MFoldTwist`). Here N(Q) is the number of
 elements of the residue ring of `twistModulus ϑ 0`, the product of the places in Q. The group
-K₀ = `New.stdLevel` consists of the integral points, J = `lastLevel ϑ`, and
+K₀ = `UnitaryGroups.stdLevel` consists of the integral points, J = `lastLevel ϑ`, and
 N_n = `triangleGLCard false ϑ n` is the order of a general linear group over a finite ring, so the
 denominator is not zero. The number δ(ϑ) is the `gramFactor` of `descentPair ϑ 1`, a pair of spaces
 W and V of ranks r and r + t: the index in K₀ of the level `DescentPair.levelGroup` on V, times

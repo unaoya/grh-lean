@@ -14,17 +14,20 @@ Use a single twist for the representations involved in the two projections
 and in the inverse L-value ratios.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer New.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Let the projection to the space `Z` of lifts have denominator at most `exp β` per dimension of
 `Z` and per unit of the rank `r` of the source (`DenominatorLe`). If `β ≤ β'`, then some operator
 with determinant of norm at least `exp (-(dim Z · r · β'))` clears this denominator
 (`New.Data.ClearsProjection`). -/
-lemma New.Selmer.DenominatorLe.clearsProjection {P : Parameters} {D : Data P} {p : ℕ}
+lemma ThetaLift.Selmer.DenominatorLe.clearsProjection {P : Parameters} {D : Data P} {p : ℕ}
     [Fact p.Prime] {embedding : ℂ ≃+* PadicAlgCl p} {ϑ : D.Twist} {j : ℕ} {β β' : ℝ}
     (h_denom : DenominatorLe embedding (D.descentPair ϑ j) D.e₀ (D.goodLift ϑ j).range β) (hββ' : β ≤ β') :
     D.ClearsProjection embedding ϑ j β' := by
@@ -35,6 +38,7 @@ lemma New.Selmer.DenominatorLe.clearsProjection {P : Parameters} {D : Data P} {p
         gcongr
     _ ≤ ‖embedding Λ.det‖ := h_det
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- At the specified prime and embedding there is an `m`-fold twist with prime-to-`p` modulus,
 the inverse-ratio bound, and the separate bounds for the projection and the main-pair pairing. -/
 lemma New.Selmer.exists_mFoldTwist_hasDenominatorsLe {P : Parameters} (D : Data P) {p : ℕ}

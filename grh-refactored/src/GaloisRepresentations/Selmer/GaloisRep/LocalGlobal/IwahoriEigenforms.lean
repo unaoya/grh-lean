@@ -10,52 +10,54 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.ProfiniteRing
 # Hilbert 90 for the pro-p Iwahori group and base change of Iwahori eigenforms
 
 `F` is a valued field with compact ring of integers, and `σ` is an isometric endomorphism with
-`σ ^ p = 1`. `New.proIwahori` is the pro-`p` Iwahori subgroup of `GL n F`, the matrices that are
-upper unitriangular modulo the maximal ideal. `New.twistedNorm τ p δ = δ * τ δ * ⋯ * τ ^ (p - 1) δ`
+`σ ^ p = 1`. `AutomorphicForm.proIwahori` is the pro-`p` Iwahori subgroup of `GL n F`, the matrices that are
+upper unitriangular modulo the maximal ideal. `MatrixAlgebra.twistedNorm τ p δ = δ * τ δ * ⋯ * τ ^ (p - 1) δ`
 is the twisted norm. The file proves a Hilbert 90 statement and a matching of dominant double cosets
 for this group. These local results give matching local data at a place with exactly one place above
 it.
 
 ## Main definitions and results
 
-* `New.exists_coboundary_proIwahori`: if some integer of `F` has `σ`-trace `1`, an element of
-  `New.proIwahori` of norm `1` is a coboundary `t * (σ t)⁻¹` with `t` in `New.proIwahori`.
-* `New.proIwahori_doubleCoset_match`: the double cosets of a strictly dominant diagonal matrix over
+* `Selmer.exists_coboundary_proIwahori`: if some integer of `F` has `σ`-trace `1`, an element of
+  `AutomorphicForm.proIwahori` of norm `1` is a coboundary `t * (σ t)⁻¹` with `t` in `AutomorphicForm.proIwahori`.
+* `Selmer.proIwahori_doubleCoset_match`: the double cosets of a strictly dominant diagonal matrix over
   `F` and of its norm over the fixed field correspond under `γ ↦ z γ` for a polynomial `z`
-  (`New.IsIwahoriMatchingPolynomial`).
-* `New.isLocalMatching_proIwahori`: the indicator functions of the double cosets `K N(t) K` at `w`
-  and `K' t K'` at `u` are matching local data (`New.IsLocalMatching`). It globalises
-  `New.proIwahori_doubleCoset_match` and `New.exists_coboundary_proIwahori`.
-* `New.exists_baseChange_isIwahoriEigen`: feeding these into
-  `New.exists_isWeakBaseChange_of_matching` gives a base change whose eigencharacter at `u` is that
+  (`Selmer.IsIwahoriMatchingPolynomial`).
+* `Selmer.isLocalMatching_proIwahori`: the indicator functions of the double cosets `K N(t) K` at `w`
+  and `K' t K'` at `u` are matching local data (`Selmer.IsLocalMatching`). It globalises
+  `Selmer.proIwahori_doubleCoset_match` and `Selmer.exists_coboundary_proIwahori`.
+* `Selmer.exists_baseChange_isIwahoriEigen`: feeding these into
+  `Selmer.exists_isWeakBaseChange_of_matching` gives a base change whose eigencharacter at `u` is that
   of `f` at `w` composed with `N`.
 
 Notions from other files:
-* `New.IsStep E' μ`: a step `E'/E`. The field `E` contains a primitive `5040`-th root of unity,
+* `CyclotomicTower.IsStep E' μ`: a step `E'/E`. The field `E` contains a primitive `5040`-th root of unity,
   `E'` is a CM field Galois over `E` of prime degree with an integer of trace `1`, and `μ` is the
   character of the finite ideles of `E` that goes with the extension.
-* `New.locIdele`: the homomorphism that sends `x` in the units of the completion at `v` to the
+* `NumberFields.locIdele`: the homomorphism that sends `x` in the units of the completion at `v` to the
   finite idele with component `x` at `v` and `1` elsewhere.
-* `New.iwahoriDoubleCoset t`: the double coset `K t K` of the diagonal matrix `t`, where `K` is
-  `New.proIwahori`.
-* `New.diagGL t`: the diagonal matrix with the units `t i` on the diagonal, as an element of `GL`.
+* `AutomorphicForm.iwahoriDoubleCoset t`: the double coset `K t K` of the diagonal matrix `t`, where `K` is
+  `AutomorphicForm.proIwahori`.
+* `MatrixAlgebra.diagGL t`: the diagonal matrix with the units `t i` on the diagonal, as an element of `GL`.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfer` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL
 
-namespace New
+namespace Selmer
 
 /-!
 ## Hilbert 90 and matching of dominant double cosets
 
 The matching uses that such a double coset is `σ`-conjugate into the torus
-(`New.exists_inv_mul_mul_map_eq_diagGL_mul`) and that the eigenvalues are told apart by their
+(`AutomorphicForm.exists_inv_mul_mul_map_eq_diagGL_mul`) and that the eigenvalues are told apart by their
 valuations.
 -/
 
@@ -68,7 +70,7 @@ variable {F F' : Type*}
   [CompactSpace 𝒪[F']] {σ : F →+* F} {p : ℕ}
 
 /-- Let `σ` be an endomorphism of `F` that keeps the valuation. Then `g ∈ GL N F` lies in the
-pro-`p` Iwahori subgroup `New.proIwahori` exactly when `σ g`, with `σ` applied to the entries,
+pro-`p` Iwahori subgroup `AutomorphicForm.proIwahori` exactly when `σ g`, with `σ` applied to the entries,
 does. -/
 lemma map_mem_proIwahori_iff_of_isometry (hv : ∀ x : F, v (σ x) = v x) {g : GL (Fin N) F} :
     g.map σ ∈ proIwahori ↔ g ∈ proIwahori :=
@@ -81,10 +83,10 @@ lemma v_ringHom_pow_apply (hv : ∀ x : F, v (σ x) = v x) (i : ℕ) (x : F) :
   | zero => rfl
   | succ i ih => rw [iterate_succ_apply', hv, ih]
 
-/-- Hilbert 90 for the pro-`p` Iwahori subgroup `New.proIwahori` of `GL N F`. Let `σ` be an
+/-- Hilbert 90 for the pro-`p` Iwahori subgroup `AutomorphicForm.proIwahori` of `GL N F`. Let `σ` be an
 endomorphism of `F` that keeps the valuation, with `σ ^ p = 1`, and let `c` be an integer of `F`
 with trace `∑ i < p, σ ^ i c = 1`. If `s ∈ proIwahori` has twisted norm
-`s * σ s * ⋯ * σ ^ (p - 1) s = 1` (`New.twistedNorm`, with `σ` acting on the entries), then
+`s * σ s * ⋯ * σ ^ (p - 1) s = 1` (`MatrixAlgebra.twistedNorm`, with `σ` acting on the entries), then
 `s * σ t = t` for some `t ∈ proIwahori`. -/
 lemma exists_coboundary_proIwahori (hv : ∀ x : F, v (σ x) = v x) (hσ : σ ^ p = 1) {c : F}
     (hc_int : v c ≤ 1) (hc_trace : ∑ i ∈ range p, (σ ^ i) c = 1)
@@ -133,9 +135,9 @@ lemma exists_coboundary_proIwahori (hv : ∀ x : F, v (σ x) = v x) (hσ : σ ^ 
 
 /-- Let `σ` be a continuous endomorphism of `F` that keeps the valuation, with `σ ^ p = 1` for some
 `p > 0`, and let `t` be diagonal with `v (t i)` strictly increasing. Let `K` be the pro-`p` Iwahori
-subgroup `New.proIwahori`. Every `δ` in the double coset `K t K` (`New.iwahoriDoubleCoset t`) is
+subgroup `AutomorphicForm.proIwahori`. Every `δ` in the double coset `K t K` (`AutomorphicForm.iwahoriDoubleCoset t`) is
 `σ`-conjugate to `t * d` for some `d` diagonal in `K`: `k⁻¹ * δ * σ k = t * d` with `k ∈ K`. The
-same `k` conjugates the twisted norm of `δ` (`New.twistedNorm`) to that of `t * d`. -/
+same `k` conjugates the twisted norm of `δ` (`MatrixAlgebra.twistedNorm`) to that of `t * d`. -/
 private lemma exists_twisted_conj_diag_and_twistedNorm_conj [CompactSpace 𝒪[F]]
     (hv : ∀ x : F, v (σ x) = v x)
     (hσ : σ ^ p = 1) (hp : 0 < p) (hσ_cont : Continuous σ) {t : Fin N → Fˣ}
@@ -157,9 +159,9 @@ private lemma exists_twisted_conj_diag_and_twistedNorm_conj [CompactSpace 𝒪[F
   -- A twisted conjugation by `k`, which is fixed by `σ ^ p`, conjugates twisted norms.
   rw [← h_conj, twistedNorm_conj (GeneralLinearGroup.map σ) p (h_period k)]
 
-/-- A point `x` of the double coset `K' s K'` over `F'` (`New.iwahoriDoubleCoset s`) is sent by `ι`
-to a conjugate, by some `k ∈ New.proIwahori`, of the twisted norm (`New.twistedNorm`) of
-`diagGL (t * d)` with `diagGL d ∈ New.proIwahori`. This uses that `ι s` is the twisted norm of
+/-- A point `x` of the double coset `K' s K'` over `F'` (`AutomorphicForm.iwahoriDoubleCoset s`) is sent by `ι`
+to a conjugate, by some `k ∈ AutomorphicForm.proIwahori`, of the twisted norm (`MatrixAlgebra.twistedNorm`) of
+`diagGL (t * d)` with `diagGL d ∈ AutomorphicForm.proIwahori`. This uses that `ι s` is the twisted norm of
 `diagGL t` (`hs_norm`) and that the `1`-units of `F'` are norms of `1`-units of `F` (`h_norms`). -/
 private lemma exists_conj_map_eq_twistedNorm_diagGL {ι : F' →+* F} (h_val : (v.comap ι).IsEquiv v)
     (h_norms : ∀ x : F', v (ι x - 1) < 1 → ∃ y : Fˣ,
@@ -187,7 +189,7 @@ private lemma exists_conj_map_eq_twistedNorm_diagGL {ι : F' →+* F} (h_val : (
 
 /-- Let `σ` be an endomorphism of `F` that keeps the valuation, let `p > 0`, let `t` be diagonal
 with `v (t i)` strictly increasing, and let `d`, `d'` be diagonal in the pro-`p` Iwahori subgroup
-`New.proIwahori`. If the norms `∏ l < p, σ ^ l (t i * d i)` and `∏ l < p, σ ^ l (t j * d' j)` agree,
+`AutomorphicForm.proIwahori`. If the norms `∏ l < p, σ ^ l (t i * d i)` and `∏ l < p, σ ^ l (t j * d' j)` agree,
 then `i = j`, since the valuation of the first is `v (t i) ^ p`. -/
 private lemma eq_of_prod_ringHom_pow_apply_eq (hv : ∀ x : F, v (σ x) = v x) (hp : 0 < p)
     {t d d' : Fin N → Fˣ} (ht_mono : StrictMono fun i : Fin N ↦ v (t i).val)
@@ -204,7 +206,7 @@ omit [Valued F ℤᵐ⁰] in
 /-- Let `σ ^ p = 1`, and let the values `c i = ∏ l < p, σ ^ l (e i)` be distinct. If the polynomial
 `z` takes the value `e i` at `c i` for every `i`, then the characteristic polynomial
 `∏ i, (X - c i)` of `diagonal c` divides `N(z) - X`, where `N(z) = ∏ l < p, σ ^ l z` is the
-twisted norm (`New.twistedNorm`) of `z`. -/
+twisted norm (`MatrixAlgebra.twistedNorm`) of `z`. -/
 private lemma charpoly_diagonal_dvd_twistedNorm_sub_X (hσ : σ ^ p = 1) {c e : Fin N → F}
     (hc_inj : Injective c) (hc : ∀ i : Fin N, c i = ∏ l ∈ range p, (σ ^ l) (e i)) {z : F[X]}
     (hz : ∀ i : Fin N, z.eval (c i) = e i) :
@@ -247,12 +249,12 @@ private lemma aeval_eq_conj_diagonal_eval {c c' : Fin N → F} {k γ : GL (Fin N
   rw [← h_aeval_diag, aeval_semiconj h_semi z, mul_assoc, Units.mul_inv, mul_one]
 
 omit [CompactSpace 𝒪[F']] in
-/-- Descent for clause (a) of `New.proIwahori_doubleCoset_match`. Let `σ` preserve `v` and let the
+/-- Descent for clause (a) of `Selmer.proIwahori_doubleCoset_match`. Let `σ` preserve `v` and let the
 `σ`-fixed elements of `F` lie in the range of `ι : F' →+* F`, with `v ∘ ι` equivalent to `v`. Let
-`ι (diagGL s)` be the twisted norm (`New.twistedNorm`, over `σ`, `p` factors) of `diagGL t`, and let
-`k, diagGL d ∈ New.proIwahori`, `a = k * diagGL (t * d₀) * k⁻¹` and
+`ι (diagGL s)` be the twisted norm (`MatrixAlgebra.twistedNorm`, over `σ`, `p` factors) of `diagGL t`, and let
+`k, diagGL d ∈ AutomorphicForm.proIwahori`, `a = k * diagGL (t * d₀) * k⁻¹` and
 `k⁻¹ * a * σ k = diagGL (t * d)`. If `k⁻¹ * ι x * k` is the twisted norm of `diagGL (t * d)`, then
-`x` lies in `I₁ diag(s) I₁` over `F'` (`New.iwahoriDoubleCoset s`). -/
+`x` lies in `I₁ diag(s) I₁` over `F'` (`AutomorphicForm.iwahoriDoubleCoset s`). -/
 private lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F, v (σ x) = v x)
     {ι : F' →+* F} (h_range : ∀ x : F, σ x = x → x ∈ ι.range) (h_val : (v.comap ι).IsEquiv v)
     {t : Fin N → Fˣ} {s : Fin N → F'ˣ}
@@ -301,9 +303,9 @@ private lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F,
   exact mem_doubleCoset.mpr ⟨g, hg_mem, _, hr_mem, (mul_inv_cancel_left _ x).symm⟩
 
 /-- Let `σ` be an endomorphism of `F` that keeps the valuation, let `k`, `diagGL d₀` and `diagGL d`
-lie in the pro-`p` Iwahori subgroup `New.proIwahori`, and let `k⁻¹ * δ * σ k = diagGL (t * d)` and
+lie in the pro-`p` Iwahori subgroup `AutomorphicForm.proIwahori`, and let `k⁻¹ * δ * σ k = diagGL (t * d)` and
 `a = k * diagGL (t * d₀) * k⁻¹`. Then `a⁻¹ * δ = k * diagGL (d₀⁻¹ * d) * (σ k)⁻¹` lies in
-`New.proIwahori`. -/
+`AutomorphicForm.proIwahori`. -/
 private lemma inv_mul_mem_proIwahori_of_twisted_conj (hv : ∀ x : F, v (σ x) = v x)
     {t d₀ d : Fin N → Fˣ} {k a δ : GL (Fin N) F} (hk : k ∈ proIwahori)
     (hd₀ : diagGL d₀ ∈ proIwahori) (hd : diagGL d ∈ proIwahori)
@@ -318,8 +320,8 @@ private lemma inv_mul_mem_proIwahori_of_twisted_conj (hv : ∀ x : F, v (σ x) =
 
 variable (σ p) in
 /-- The polynomial `z` over `F` matches the double cosets `K' s K'` over `F'` and `K t K` over `F`
-at the polynomial `P`. Here `K`, `K'` are the pro-`p` Iwahori subgroups `New.proIwahori`, the
-double cosets are `New.iwahoriDoubleCoset`, twisted norms (`New.twistedNorm`) are taken with the
+at the polynomial `P`. Here `K`, `K'` are the pro-`p` Iwahori subgroups `AutomorphicForm.proIwahori`, the
+double cosets are `AutomorphicForm.iwahoriDoubleCoset`, twisted norms (`MatrixAlgebra.twistedNorm`) are taken with the
 endomorphism `σ` of `F` and length `p`, and `ι : F' →+* F`. In the last two fields `γ` has
 characteristic polynomial `P` and `a = z γ`. -/
 structure IsIwahoriMatchingPolynomial (ι : F' →+* F) (s : Fin N → F'ˣ) (t : Fin N → Fˣ)
@@ -341,10 +343,10 @@ valuation, with `σ ^ p = 1` and `p > 0`. Let `ι : F' →+* F` be a map whose i
 fixed by `σ` (`h_range`), along which `v` restricts to a valuation equivalent to that of `F'`
 (`h_val`), and such that every `x` with `v (ι x - 1) < 1` has `ι x = ∏ i < p, σ ^ i y` for a unit
 `y` with `v (y - 1) < 1` (`h_norms`). Let `t` over `F` and `s` over `F'` have strictly increasing
-valuations, with `ι (diagGL s)` the twisted norm (`New.twistedNorm`) of `diagGL t`. Let `P` be the
+valuations, with `ι (diagGL s)` the twisted norm (`MatrixAlgebra.twistedNorm`) of `diagGL t`. Let `P` be the
 characteristic polynomial of `ι x` for `x` in `K' s K'`, or of the twisted norm of a point of
-`K t K` (`New.iwahoriDoubleCoset`, with `K`, `K'` the groups `New.proIwahori`). Then some polynomial
-`z` matches the two double cosets at `P` (`New.IsIwahoriMatchingPolynomial`): its twisted norm is
+`K t K` (`AutomorphicForm.iwahoriDoubleCoset`, with `K`, `K'` the groups `AutomorphicForm.proIwahori`). Then some polynomial
+`z` matches the two double cosets at `P` (`Selmer.IsIwahoriMatchingPolynomial`): its twisted norm is
 `X` modulo `P`, and for `γ` with characteristic polynomial `P` and `a = z γ`, (a) if `γ = ι x` is
 the twisted norm of `a`, then `x ∈ K' s K' ↔ a ∈ K t K`; (b) every `δ ∈ K t K` with twisted norm `γ`
 lies in `a K`. -/
@@ -421,14 +423,14 @@ end IwahoriMatching
 /-!
 ## Base change of Iwahori eigenforms at a place with one place above
 
-Base change of Iwahori eigenforms along a step `E'/E` (`New.IsStep E' μ`), at a split place `w` of
+Base change of Iwahori eigenforms along a step `E'/E` (`CyclotomicTower.IsStep E' μ`), at a split place `w` of
 `E` where `μ` is trivial and that has exactly one place `u` of `E'` above it, also split. `N` is the
 local norm from `(LocField u)ˣ` to `(LocField w)ˣ`.
 
-`New.proIwahori` is the pro-`p` Iwahori subgroup; `New.dominantTorus` the diagonal `t` with
-non-decreasing absolute values; `New.IsIwahoriEigen ρ ξ f` says that `f ≠ 0` is fixed by
-`New.proIwahori` and that the average of `ρ t f` over it is `ξ t • f` for dominant `t`. For a family
-`θ` of `r` characters, `New.torusChar θ` is the character `t ↦ ∏ i, θ i (t i) * |t i| ^ (r - 1 - i)`
+`AutomorphicForm.proIwahori` is the pro-`p` Iwahori subgroup; `AutomorphicForm.dominantTorus` the diagonal `t` with
+non-decreasing absolute values; `AutomorphicForm.IsIwahoriEigen ρ ξ f` says that `f ≠ 0` is fixed by
+`AutomorphicForm.proIwahori` and that the average of `ρ t f` over it is `ξ t • f` for dominant `t`. For a family
+`θ` of `r` characters, `AutomorphicForm.torusChar θ` is the character `t ↦ ∏ i, θ i (t i) * |t i| ^ (r - 1 - i)`
 of the diagonal torus.
 -/
 
@@ -539,9 +541,9 @@ private lemma locMap_localNorm_eq_prod {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u
 include hμ in
 /-- Cocycles split at pro-`p` Iwahori level at a place `u` fixed by `τ ≠ 1`, along a step `E'/E`.
 Let `ρ` be a retraction of `embedAtSplit hu` at the places above `u.below E` and its conjugate
-(`New.IsLocalRetraction`) that carries `galoisGf τ` to the entrywise action of `σ = locMap τ hs`.
+(`Selmer.IsLocalRetraction`) that carries `galoisGf τ` to the entrywise action of `σ = locMap τ hs`.
 Then at the level of the `δ` with `ρ δ ∈ proIwahori`, every `galoisGf τ`-cocycle is a coboundary on
-those places (`New.CocyclesSplit`). -/
+those places (`Selmer.CocyclesSplit`). -/
 private lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u.comap τ = u)
     {ρ : Gf E' m →* GL (Fin (Fintype.card m)) (LocField u)}
     (hρ_retr : IsLocalRetraction (embedAtSplit hu) ρ (placesAbove E' {u.below E}))
@@ -590,7 +592,7 @@ private lemma map_evalAt_twistedNorm_one_add_idem_smul {τ : Gal(E'/E)} (hs : u.
   simp [iterate_adeleMap_apply hs]
 
 /-- The indicators of `K N(t) K` (through `r`) and of `K t K` (through `ρ`) are a matching pair
-above `w = u.below E` (`New.IsMatchingPairAbove`), for `t` with strictly increasing `v (t i)`. Here
+above `w = u.below E` (`Selmer.IsMatchingPairAbove`), for `t` with strictly increasing `v (t i)`. Here
 `K = proIwahori`, `N(t) = localNorm E u ∘ t`, and `ρ`, `r` are the components at `u` and `w` of the
 adelic groups `Gf E' m` and `Gf E m` (`baseChangeGf` maps `Gf E m` into `Gf E' m`), renumbered: `ρ`
 carries `galoisGf τ` to `locMap τ hs`, keeps characteristic polynomials, and sends a base change to
@@ -676,7 +678,7 @@ private lemma isMatchingPairAbove_proIwahori
 /-- Matching local data at a place with one place above. Let `E'/E` be a step, `w = u.below E` split
 (`hw`) with `μ` trivial at `w` (`hμ_loc`), and `u` the only place above `w` (`h_unique`), split
 (`hu`). Then the indicators of `K N(t) K` at `w` and `K' t K'` at `u`, with `K`, `K'` the pro-`p`
-Iwahori subgroups and `N(t) = localNorm E u ∘ t`, are matching local data (`New.IsLocalMatching`)
+Iwahori subgroups and `N(t) = localNorm E u ∘ t`, are matching local data (`Selmer.IsLocalMatching`)
 for the dominant `t` whose valuations `v (t i)` increase strictly. -/
 lemma isLocalMatching_proIwahori
     (h_unique : ∀ u' : FinPlace E', FinPlace.below E u' = u.below E ↔ u' = u)
@@ -741,7 +743,7 @@ lemma isLocalMatching_proIwahori
 
 /-- The operators of dominant double cosets multiply like the torus. Let `ρ` be a smooth
 representation of `GL_N` over the completion of a number field at `o`, and `s`, `t` elements of
-`New.dominantTorus`. On vectors `x` fixed by `New.proIwahori`, applying the operator of the double
+`AutomorphicForm.dominantTorus`. On vectors `x` fixed by `AutomorphicForm.proIwahori`, applying the operator of the double
 coset of `t` and then that of `s` is applying that of `s * t`. -/
 private lemma heckeFun_iwahoriDoubleCoset_mul {F : Type} [Field F] [NumberField F] {o : FinPlace F}
     {N : ℕ} (ρ : Rep ℂ (GL (Fin N) (LocField o))) [IsSmoothRep ρ.ρ] {s t : Fin N → (LocField o)ˣ}
@@ -764,7 +766,7 @@ attribute [-simp] mem_levelSpace exists_const MonoidHom.coe_comp in
 primitive `5040`-th root of unity (`HasPrimitiveRoot5040`). Let `w = u.below E` be split (`hw`) with
 `μ` trivial at `w` (`hμ_loc`), and let `u` be the only place above `w` (`h_unique`), split (`hu`).
 If `f`, an element of `localFormRep (stdSpace E m) κ hw` (the forms of weight `κ`, as a
-representation of `GL` at `w`), is an Iwahori eigenvector at `w` (`New.IsIwahoriEigen`) with
+representation of `GL` at `w`), is an Iwahori eigenvector at `w` (`AutomorphicForm.IsIwahoriEigen`) with
 character `torusChar θ`, some form `f'` over `E'` is (a) an eigenform, (b) a weak base change of `f`
 off `w` and its conjugate, and (c) an Iwahori eigenvector at `u` with character
 `torusChar (θ i ∘ N)`, `N = localNorm E u`. -/
@@ -842,4 +844,4 @@ lemma exists_baseChange_isIwahoriEigen
 
 end BaseChangeEigenchar
 
-end New
+end Selmer

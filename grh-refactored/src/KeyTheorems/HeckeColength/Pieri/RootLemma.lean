@@ -30,7 +30,7 @@ Notions from other files:
 * `HeckeColength.FrobeniusCycle.polyAction`: the action of GL_k(W) on polynomials in the variables x_{b,s}; g
   sends x_{b,s} to ∑_c (g_s)_{cb} x_{c,s}, where g_s is ι_s(g) for even letters s and ι_s of the
   inverse transpose of g for odd s.
-* `New.levi`: the Levi subgroup of a labelling τ of the indices, the matrices in GL_k(W) whose (i,j)
+* `MatrixAlgebra.levi`: the Levi subgroup of a labelling τ of the indices, the matrices in GL_k(W) whose (i,j)
   entry vanishes whenever τ(i) ≠ τ(j).
 * `HeckeColength.FrobeniusCycle.rootVar`: for indices a, a' and a letter s, the variable (a',s) if s is even
   and (a,s) if s is odd.
@@ -58,9 +58,10 @@ of GL2(F_q) using calculus, 2025; Imai–Koskivirta, Automorphic vector bundles 
 G-zips, 2021; Bombieri, Counting points on curves over finite fields, Sém. Bourbaki 430, 1973.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-open New
 
 namespace HeckeColength
 

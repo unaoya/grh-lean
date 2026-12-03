@@ -7,26 +7,26 @@ public import NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCount
 /-!
 # Explicit bound for the number of classes in the genus
 
-This file gives a crude explicit bound `New.Space.card_stdClasses_le` for the number of classes
-`New.StdClasses (New.stdLevel E n)` in the genus of the standard lattice. A class is determined
+This file gives a crude explicit bound `UnitaryGroups.Space.card_stdClasses_le` for the number of classes
+`AutomorphicForm.StdClasses (UnitaryGroups.stdLevel E n)` in the genus of the standard lattice. A class is determined
 by the Gram matrix `G` of a short basis of its lattice and a rational approximation `X` of the
 change of basis. Both `G` and `G X` have integral entries of bounded size, and such matrices are
 counted.
 
 ## Main definitions and results
 
-* `New.Space.card_stdClasses_le`: an explicit bound for the number of classes
-  `New.StdClasses (New.stdLevel E n)`, for a CM field `E` with `f` infinite places and a natural
+* `UnitaryGroups.Space.card_stdClasses_le`: an explicit bound for the number of classes
+  `AutomorphicForm.StdClasses (UnitaryGroups.stdLevel E n)`, for a CM field `E` with `f` infinite places and a natural
   number `N ≠ 0` in the different of `E`.
-* `New.Space.stdClasses_eq_of_gram_eq`: representatives `g`, `g'` give the same class if their
+* `UnitaryGroups.Space.stdClasses_eq_of_gram_eq`: representatives `g`, `g'` give the same class if their
   rational bases `Y`, `Y'` have the same Gram matrix and `(g'⁻¹ Y') (g⁻¹ Y)⁻¹` is integral.
-* `New.Space.injective_gram_mul_approx`: the Gram matrix and its product with the rational
+* `UnitaryGroups.Space.injective_gram_mul_approx`: the Gram matrix and its product with the rational
   approximant distinguish classes for any system of representatives and bases.
 
 Notions from other files:
-* `New.StdClasses K`: the double cosets `Γ \ G_f / K` of the finite adelic unitary group `G_f` of
+* `AutomorphicForm.StdClasses K`: the double cosets `Γ \ G_f / K` of the finite adelic unitary group `G_f` of
   the form `∑ x_i \bar x_i` by its rational points `Γ` and a subgroup `K`.
-* `New.stdLevel`: the subgroup `K₀ = G_f ∩ GL_n(Ô)`, the stabiliser of the standard lattice `Ô^n`.
+* `UnitaryGroups.stdLevel`: the subgroup `K₀ = G_f ∩ GL_n(Ô)`, the stabiliser of the standard lattice `Ô^n`.
 
 ## Relation to the literature
 
@@ -36,6 +36,8 @@ The argument uses `exists_short_basis_stdSpace` from `Representations.UnitaryGro
 for the basis bound and `Filling.encard_le_of_isIntegral_norm_le` from
 `NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCounts` for the final count.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -50,7 +52,7 @@ open NumberField Matrix Fintype DoubleCoset Units
 /-- If the images of the entries of `M` and `M'` have norms at most `a` and `b`, then the
 images of the entries of the product have norm at most `#k · a b`, where `k` indexes the contracted
 dimension. -/
-lemma New.Space.norm_map_mul_apply_le {R S i k j : Type*} [NonUnitalNonAssocSemiring R]
+lemma UnitaryGroups.Space.norm_map_mul_apply_le {R S i k j : Type*} [NonUnitalNonAssocSemiring R]
     [NonUnitalSeminormedRing S] [Fintype k] (φ : R →ₙ+* S)
     {M : Matrix i k R} {M' : Matrix k j R} {a b : ℝ}
     (hM : ∀ x y, ‖φ (M x y)‖ ≤ a) (hM' : ∀ x y, ‖φ (M' x y)‖ ≤ b) (x : i) (y : j) :
@@ -65,7 +67,7 @@ lemma New.Space.norm_map_mul_apply_le {R S i k j : Type*} [NonUnitalNonAssocSemi
 /-- Let `c = shortBasisConst E n N = 6 N (f #n)²`, with `f` the number of infinite places of `E`.
 If at the infinite place `w` (with embedding `Φ w`) the entries of `Y` have size at most `c` and
 those of `X` at most `(2 f)² N`, then the entries of `Yᴴ Y` and `Yᴴ Y X` have size at most `c³`. -/
-lemma New.Space.norm_gram_apply_le_cube {E n : Type} [Field E] [CMType E] [Fintype n] {N : ℕ}
+lemma UnitaryGroups.Space.norm_gram_apply_le_cube {E n : Type} [Field E] [CMType E] [Fintype n] {N : ℕ}
     [NeZero N] {Y X : Matrix n n E} {w : InfinitePlace E}
     (hY : ∀ i j : n, ‖Φ w (Y i j)‖ ≤ shortBasisConst E n N)
     (hX : ∀ i j : n, ‖Φ w (X i j)‖ ≤ (2 * Core.numInfPlaces E) ^ 2 * N) (i j : n) :
@@ -99,7 +101,7 @@ lemma New.Space.norm_gram_apply_le_cube {E n : Type} [Field E] [CMType E] [Finty
 /-- Let `g` be a finite adelic unitary matrix and `Y`, `Z` matrices over `E` such that `g Y` and
 `g Z` have entries in the integral finite adeles `Ô E`. Then the entries of `Yᴴ Z` are algebraic
 integers. -/
-lemma New.Space.isIntegral_conjTranspose_mul_apply {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma UnitaryGroups.Space.isIntegral_conjTranspose_mul_apply {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] (g : Gf E n) {Y Z : Matrix n n E}
     (hY : IsIntMatrix (Ô E) ((g : Matrix n n (𝔸f E)) * Y.map (algebraMap E (𝔸f E))))
     (hZ : IsIntMatrix (Ô E) ((g : Matrix n n (𝔸f E)) * Z.map (algebraMap E (𝔸f E)))) (i j : n) :
@@ -114,7 +116,7 @@ lemma New.Space.isIntegral_conjTranspose_mul_apply {E n : Type} [Field E] [CMTyp
 
 /-- Representatives `g` and `g'` lie in the same standard double coset when `Y` and `Y'`
 have equal Gram matrices and `A' A⁻¹` is integral for `A = g⁻¹ Y` and `A' = g'⁻¹ Y'`. -/
-lemma New.Space.stdClasses_eq_of_gram_eq {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma UnitaryGroups.Space.stdClasses_eq_of_gram_eq {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {g g' : Gf E n} {Y Y' : GL n E} {A A' : GL n (𝔸f E)}
     (hA : A = g⁻¹ * Y.map (algebraMap E (𝔸f E)))
     (hA' : A' = g'⁻¹ * Y'.map (algebraMap E (𝔸f E)))
@@ -133,7 +135,7 @@ lemma New.Space.stdClasses_eq_of_gram_eq {E n : Type} [Field E] [CMType E] [Fint
 
 /-- An integral matrix times the difference of an inverse and its rational approximation is
 integral. The approximating matrix is mapped into the finite adeles entrywise. -/
-private lemma New.Space.isIntMatrix_mul_inv_sub {E n : Type} [Field E] [CMType E] [Fintype n]
+private lemma UnitaryGroups.Space.isIntMatrix_mul_inv_sub {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {A A' : GL n (𝔸f E)} {X : Matrix n n E} (hA' : IsIntMatrix (Ô E) A'.val)
     (hX : IsIntMatrix (Ô E) (A⁻¹.val - X.map (algebraMap E (𝔸f E)))) :
     IsIntMatrix (Ô E) ((A' * A⁻¹).val - A'.val * X.map (algebraMap E (𝔸f E))) := by
@@ -143,7 +145,7 @@ private lemma New.Space.isIntMatrix_mul_inv_sub {E n : Type} [Field E] [CMType E
 /-- The pair `(YᴴY, YᴴY X)` distinguishes standard double cosets for any family of rational
 bases `Y` and approximants `X`. At the representative `r c`, both `A = (r c)⁻¹ Y` and
 `A⁻¹ - X` must be integral. -/
-lemma New.Space.injective_gram_mul_approx {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma UnitaryGroups.Space.injective_gram_mul_approx {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {r : StdClasses (stdLevel E n) → Gf E n}
     (hr : ∀ c, DoubleCoset.mk (stdSpace E n).Γf (stdLevel E n) (r c) = c)
     {Y : StdClasses (stdLevel E n) → GL n E} {X : StdClasses (stdLevel E n) → Matrix n n E}
@@ -168,7 +170,7 @@ lemma New.Space.injective_gram_mul_approx {E n : Type} [Field E] [CMType E] [Fin
 /-- Let `E` be a CM field with `f` infinite places, `N ≠ 0` a natural number in the different of
 `E`, and `r = #n`. Then the set `StdClasses K₀` of double cosets `Γ \ G_f / K₀` has at most
 `(1 + 2 c³) ^ (4 f r²)` elements, where `c = shortBasisConst E n N = 6 N (f r)²`. -/
-lemma New.Space.card_stdClasses_le {E : Type} [Field E] [CMType E] {N : ℕ} [NeZero N]
+lemma UnitaryGroups.Space.card_stdClasses_le {E : Type} [Field E] [CMType E] {N : ℕ} [NeZero N]
     (hN_different : (N : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E)) {n : Type} [Fintype n] [DecidableEq n] :
     Nat.card (StdClasses (stdLevel E n)) ≤
       (1 + 2 * shortBasisConst E n N ^ 3) ^ (4 * Core.numInfPlaces E * card n ^ 2) := by

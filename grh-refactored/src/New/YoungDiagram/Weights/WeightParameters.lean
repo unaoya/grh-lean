@@ -24,7 +24,7 @@ bounds the rows of these diagrams, and it shows that `μ(X_m)` and `μ(Y_m)` int
 * `New.Data.weightX_eq`, `New.Data.weightY_eq`: the weights in terms of their columns.
 
 Notions from other files:
-* `New.Data`: data `D` for parameters `P : New.Parameters`. They give a CM field `E`, the number
+* `New.Data`: data `D` for parameters `P : CyclotomicTower.Parameters`. They give a CM field `E`, the number
   `m = D.m` of lifts and a rank `r = D.r`. From these come `k = D.k = r + 1 - m`, `t = D.t = 5 r`,
   the ranks `n_j = D.n j = k + j (t + 1)` and the gap `Δ = D.gap = 2 * D.halfGap = 2 r ^ 8`.
 * `X_j`, `Y_m`: the standard definite hermitian spaces over `E` of ranks `n_j` and `n_m - 1`. Lift
@@ -38,6 +38,8 @@ Notions from other files:
 * `New.Data.targetParameter`: the sequence `λ^Y = (k/2 - 1, …, 1 - k/2; -κ_{1/2}, -κ_{3/2}, …)` at a
   place, where `κ_{i - 1/2} = κ_i - Δ / 2`.
 -/
+
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

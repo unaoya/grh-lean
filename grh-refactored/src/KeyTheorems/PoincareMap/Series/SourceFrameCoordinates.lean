@@ -19,9 +19,11 @@ the class representatives and by Bessel coordinates.
 Source: new. Bessel coordinates of the source forms of the Poincaré map, shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -35,7 +37,7 @@ noncomputable section
 open Matrix in
 /-- In the labelling `𝔰.besselIndexEquiv`, the matrix acting by m on κ and trivially on the string
 of length 2ϱ + 1 is the block matrix with m in the κ-block and the identity elsewhere. -/
-lemma New.Shape.submatrix_fromBlocks_besselIndexEquiv (𝔰 : Shape) {R : Type*} [Zero R] [One R]
+lemma MatrixAlgebra.Shape.submatrix_fromBlocks_besselIndexEquiv (𝔰 : Shape) {R : Type*} [Zero R] [One R]
     (m : Matrix 𝔰.κ 𝔰.κ R) :
     (fromBlocks m 0 0 1).submatrix 𝔰.besselIndexEquiv.symm 𝔰.besselIndexEquiv.symm =
       fromBlocks 1 0 0 (fromBlocks (fromBlocks m 0 0 1) 0 0 1) := by
@@ -56,7 +58,7 @@ namespace PoincareMap
 namespace BesselSeriesData
 namespace MatchesGradedSpace
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Matrix Equiv Grading
 
@@ -77,7 +79,7 @@ lemma gradeOf_eq_two_mul_sub_level
 /-- Under `X.adelicEquiv`, the unipotent group of the grading Y corresponds to the Bessel unipotent
 group `besselU` of the adelic group of S. -/
 lemma mem_unipotent_iff_mem_besselU
-    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : New.G E ε} :
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : UnitaryGroups.G E ε} :
     g ∈ Y.unipotent ↔ X.adelicEquiv g ∈ besselU := by
   -- Both groups prescribe some entries `(i, j)` of the same matrix to be those of the identity,
   -- and the prescribed entries are the same.
@@ -90,7 +92,7 @@ lemma mem_unipotent_iff_mem_besselU
 /-- Under `X.adelicEquiv`, the Bessel group of the grading Y corresponds to the Bessel group
 `besselS` of the adelic group of S. -/
 lemma mem_besselGroup_iff_mem_besselS
-    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : New.G E ε} :
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) {g : UnitaryGroups.G E ε} :
     g ∈ Y.besselGroup ↔ X.adelicEquiv g ∈ besselS := by
   -- Both groups prescribe entries `(i, j)` of the same matrix, in the columns `j` of the string
   -- vectors of grade `≥ 0`, to be those of the identity; check each block of columns.
@@ -106,7 +108,7 @@ lemma mem_besselGroup_iff_mem_besselS
 /-- The image of `Y.inclX a` under `X.adelicEquiv` is, as a matrix over the adeles, the block matrix
 that acts by `G.toUnitary a` on the κ block and fixes all other basis vectors. -/
 lemma coe_adelicEquiv_inclX
-    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     ((X.adelicEquiv (Y.inclX a)).val : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸 E)) =
       fromBlocks 1 0 0 (fromBlocks (fromBlocks (G.toUnitary a).val 0 0 1) 0 0 1) := by
   rw [← Shape.submatrix_fromBlocks_besselIndexEquiv, ← X.index_eq]
@@ -115,7 +117,7 @@ lemma coe_adelicEquiv_inclX
 /-- For `a` in the adelic unitary group of U(X₀) on κ: map `Y.inclX a` by `X.adelicEquiv`, then take
 the finite part in the lattice basis (`S.adelicToFin`). The result is `S.inclHFin a.2`. -/
 lemma adelicToFin_adelicEquiv_inclX
-    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     S.adelicToFin (X.adelicEquiv (Y.inclX a)) = S.inclHFin a.2 := by
   have h_snd : ((G.toUnitary a).val : Matrix 𝔰.κ 𝔰.κ (𝔸 E)).map Prod.snd = a.2.val := rfl
   simp [adelicToFin, U.map, inclHFin, toBesselH, Units.ext_iff, coe_adelicEquiv_inclX,
@@ -123,7 +125,7 @@ lemma adelicToFin_adelicEquiv_inclX
 
 /-- The isomorphism `X.finiteEquiv` takes the finite part of `Y.inclX a` to `S.inclHFin a.2`. -/
 lemma finiteEquiv_inclX
-    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     X.finiteEquiv (Y.inclX a).2 = S.inclHFin a.2 := by
   -- `X.finiteEquiv` is `S.adelicToFin ∘ X.adelicEquiv` conjugated by `S.inclHFin η`, which commutes
   -- with `S.inclHFin a.2` because η is central in `Gf E 𝔰.κ`.
@@ -140,7 +142,7 @@ lemma finiteEquiv_inclXFin (X : S.MatchesGradedSpace V l kw Y η fitScale fitCha
 /-- At each infinite place v, the embedding `Y.inclX` of the adelic unitary group U(X₀) on κ,
 rescaled into `𝔰.G₁`, is the embedding `toBesselH` applied to the component at v. -/
 lemma adelicToInf_inclX
-    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : New.G E (1 : 𝔰.κ → ℤˣ)) :
+    (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : UnitaryGroups.G E (1 : 𝔰.κ → ℤˣ)) :
     S.adelicToInf (X.adelicEquiv (Y.inclX a)) =
       fun v : NumberField.InfinitePlace E ↦ toBesselH 𝔰 1
         ⟨a.1 v, signMatrix_one (n := 𝔰.κ) ▸ (a.1 v).property⟩ := by

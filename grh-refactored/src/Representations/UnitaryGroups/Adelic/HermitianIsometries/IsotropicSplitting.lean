@@ -11,8 +11,8 @@ public import Representations.UnitaryGroups.Adelic.Unitary.GramAtPoint
 /-!
 # Hyperbolic space and splittings of a hermitian space along isotropic subspaces
 
-A hermitian space `V : New.Space E n s` has Gram matrix `V.J` over `E` and an adelic frame `V.x`
-taking it to `New.stdForm E s`. `New.G E s` is the adelic unitary group of that form, and `V.Γ` is
+A hermitian space `V : UnitaryGroups.Space E n s` has Gram matrix `V.J` over `E` and an adelic frame `V.x`
+taking it to `UnitaryGroups.stdForm E s`. `UnitaryGroups.G E s` is the adelic unitary group of that form, and `V.Γ` is
 its group of rational points. Here `E` is a CM field (`CMType E`), and `WeilData E` supplies the
 purely imaginary `j` (`star j = -j`) used below. The file constructs hyperbolic space together with
 its frame, and defines adelic matrices that are orthonormal at the infinite places and integral at
@@ -23,36 +23,38 @@ coordinates of the splitting in adelic form, the Levi and unipotent elements of 
 
 ## Main definitions and results
 
-* `New.hyperbolicSpace`: the hyperbolic space of rank `2 p` as a `New.Space`, that is, with an
-  adelic frame that carries its Gram matrix to the standard form of signs `New.hyperbolicSigns p`
+* `UnitaryGroups.hyperbolicSpace`: the hyperbolic space of rank `2 p` as a `UnitaryGroups.Space`, that is, with an
+  adelic frame that carries its Gram matrix to the standard form of signs `UnitaryGroups.hyperbolicSigns p`
   (`p` times `+1`, `p` times `-1`).
-* `New.Exchange.IsOrthoIntegral`: adelic matrices with orthonormal columns at the infinite places
-  and integral finite part. The frame of `New.hyperbolicSpace` and its inverse are such
-  (`New.Exchange.isOrthoIntegral_hyperbolicSpace`), and the property is stable under products, block
+* `UnitaryGroups.Exchange.IsOrthoIntegral`: adelic matrices with orthonormal columns at the infinite places
+  and integral finite part. The frame of `UnitaryGroups.hyperbolicSpace` and its inverse are such
+  (`UnitaryGroups.Exchange.isOrthoIntegral_hyperbolicSpace`), and the property is stable under products, block
   sums and choice of columns.
-* `New.Space.Splitting.levi`, `New.Space.Splitting.radicalElement`: Levi and unipotent elements;
+* `UnitaryGroups.Space.Splitting.levi`, `UnitaryGroups.Space.Splitting.radicalElement`: Levi and unipotent elements;
   every `g` with `g k = k a` is a product of the two
-  (`New.Space.Splitting.eq_frameRadical_mul_levi`), and the unipotent elements make up the
-  unipotent radical (`New.Space.Splitting.exists_eq_radicalElement_iff`).
-* `New.Space.Splitting.IsAdapted`: elements of `G` adapted to a splitting and to `t` in `GL_p(𝔸)`;
-  `New.Space.Splitting.adaptedPoint` constructs one from a sign-preserving index equivalence.
-* `New.Space.Splitting.siegelParabolic_sup_symm_eq_top`: if `V₀` is zero, the stabilizers of the
+  (`UnitaryGroups.Space.Splitting.eq_frameRadical_mul_levi`), and the unipotent elements make up the
+  unipotent radical (`UnitaryGroups.Space.Splitting.exists_eq_radicalElement_iff`).
+* `UnitaryGroups.Space.Splitting.IsAdapted`: elements of `G` adapted to a splitting and to `t` in `GL_p(𝔸)`;
+  `UnitaryGroups.Space.Splitting.adaptedPoint` constructs one from a sign-preserving index equivalence.
+* `UnitaryGroups.Space.Splitting.siegelParabolic_sup_symm_eq_top`: if `V₀` is zero, the stabilizers of the
   spans of `k` and of `l` generate the rational unitary group of `V`.
-* `New.Space.Splitting.exists_isCompact_rat_mul_radicalElement_mem`: the rational points of the
+* `UnitaryGroups.Space.Splitting.exists_isCompact_rat_mul_radicalElement_mem`: the rational points of the
   unipotent radical are cocompact.
 
 Notions from other files:
-* `New.stdForm E s`: the diagonal adelic matrix that is `diag s` at every infinite place and the
+* `UnitaryGroups.stdForm E s`: the diagonal adelic matrix that is `diag s` at every infinite place and the
   identity at the finite places.
-* `New.G.adeleMatrix`: the `n × n` adelic matrix of an element of the adelic unitary group
-  `New.G E s`.
-* `New.evalInf w`: evaluation of an adele at the infinite place `w`, a ring map to `ℂ`.
+* `UnitaryGroups.G.adeleMatrix`: the `n × n` adelic matrix of an element of the adelic unitary group
+  `UnitaryGroups.G E s`.
+* `UnitaryGroups.evalInf w`: evaluation of an adele at the infinite place `w`, a ring map to `ℂ`.
 * `Ô E`: the integral finite adeles.
 
 ## Relation to the literature
 
 Known; see `Lib.Adelic.Witt.IwasawaDecomposition` and `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
+
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
 
 @[expose] public section
 
@@ -62,7 +64,7 @@ noncomputable section
 
 /-! ## Hyperbolic space; matrices orthonormal at infinity and integral -/
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix stdLattice Prod Weil
 
@@ -72,7 +74,7 @@ variable (E : Type _) [Field E] [CMType E] [WeilData E] {n : Type _} [DecidableE
 /-- Hyperbolic space of rank `2 p`: the Gram matrix has blocks `(0, 1; 1, 0)`, and the adelic frame
 carries it to the standard form with signs `+1` on the first `p` and `−1` on the last `p`
 coordinates. The frame is `(1/√2) (1, −1; 1, 1)` at every infinite place and `(1, −c; ϵ, c ϵ̄)` at
-the finite places, with `c` the integral unit `New.Weil.normNegOne` (`c̄ c = −1`) and
+the finite places, with `c` the integral unit `UnitaryGroups.Weil.normNegOne` (`c̄ c = −1`) and
 `ϵ = stdLattice.traceOneAdele` (`ϵ + ϵ̄ = 1`). -/
 @[simps J]
 noncomputable def hyperbolicSpace : Space E (p ⊕ p) (hyperbolicSigns p) :=
@@ -116,6 +118,7 @@ lemma signs_comp_refl {m : Sort*} {t : m → ℤˣ} : t ∘ Equiv.refl m = t := 
 
 attribute [local simp] Exchange.IsOrthoIntegral
 
+open Analysis.Exchange NumberFields.Exchange in
 /-- The adelic frame `x` of hyperbolic space is orthonormal at infinity and integral. -/
 lemma Exchange.isOrthoIntegral_hyperbolicSpace_x : IsOrthoIntegral (hyperbolicSpace E p).x.val := by
   -- The entries are integral; at the infinite places the diagonal entries of
@@ -126,6 +129,7 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace_x : IsOrthoIntegral (hyperbolicSp
       ← Complex.ofReal_mul, ite_add_ite, h_half, eq_comm]
   · simp [hyperbolicSpace, ite_mem, star_mem_Ô, traceOneAdele_mem, mul_mem, Matrix.one_apply]
 
+open Analysis.Exchange NumberFields.Exchange in
 /-- The inverse `x⁻¹` of the adelic frame of hyperbolic space is orthonormal at infinity and
 integral. -/
 lemma Exchange.isOrthoIntegral_hyperbolicSpace_x_inv :
@@ -137,6 +141,7 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace_x_inv :
   · simp [hyperbolicSpace, ← map_inv, ite_mem, star_mem_Ô, traceOneAdele_mem, mul_mem,
       Matrix.one_apply]
 
+open Analysis.Exchange NumberFields.Exchange in
 /-- For the hyperbolic space `hyperbolicSpace E p` of rank `2 p` (Gram matrix with blocks
 `(0, 1; 1, 0)`), consider its adelic frame `x`, which carries the Gram matrix to the signed standard
 form with signs `+1` on the first `p` and `−1` on the last `p` coordinates. Both `x` and its inverse
@@ -148,6 +153,7 @@ lemma Exchange.isOrthoIntegral_hyperbolicSpace :
   ⟨isOrthoIntegral_hyperbolicSpace_x, isOrthoIntegral_hyperbolicSpace_x_inv⟩
 
 namespace Exchange.IsOrthoIntegral
+open Analysis.Exchange NumberFields.Exchange
 
 omit [WeilData E] in
 lemma one [Fintype n] :
@@ -215,13 +221,13 @@ end
 
 end Exchange.IsOrthoIntegral
 
-end New
+end UnitaryGroups
 
 /-! ## Splitting along isotropic subspaces: Levi and unipotent parts -/
 
 section Splitting
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix WeilData Exchange Fintype G Function
 
@@ -294,6 +300,7 @@ structure Space.Splitting (p : Type*) [Fintype p] [DecidableEq p] where
   /-- The rank of V is the rank of V₀ plus twice the number of columns of k. -/
   protected card_eq : card n = card n₀ + 2 * card p
 
+open Analysis.Exchange NumberFields.Exchange in
 variable (p) in
 /-- The orthogonal sum of hyperbolic space of rank 2p and V₀. -/
 def Exchange.hyperbolicSum : Space E ((p ⊕ p) ⊕ n₀) (hyperbolicSigns p ⊕ᵥ s₀) :=
@@ -301,6 +308,7 @@ def Exchange.hyperbolicSum : Space E ((p ⊕ p) ⊕ n₀) (hyperbolicSigns p ⊕
 
 variable {V V₀}
 
+open Analysis.Exchange NumberFields.Exchange in
 /-- The splitting of `V` over `V₀` whose frames `l`, `k` and embedding `i` are the three column
 blocks of a matrix `M` over `E`, given that `Mᴴ J M` is the Gram matrix of hyperbolic space plus
 `V₀` (the hypothesis `h_gram`) and that the ranks agree (the hypothesis `h_card`). -/
@@ -319,9 +327,9 @@ def Exchange.splittingOfGram (M : Matrix n ((p ⊕ p) ⊕ n₀) E)
   gram_il := Matrix.ext fun _ _ ↦ congrFun₂ h_gram _ _
   card_eq := h_card
 
-end New
+end UnitaryGroups
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix WeilData Exchange Fintype G Function
 
@@ -515,7 +523,7 @@ lemma conjTranspose_iAdelic_mul_stdForm_mul {m : Type*} (X : Matrix n m (𝔸 E)
     D.iAdelicᴴ * (stdForm E s * X) = stdForm E s₀ * (D.iCoord * X) := by
   simp [iCoord, ← Matrix.mul_assoc, stdForm_mul_self]
 
-/-- The relations of `New.Space.Splitting.coord_mul_frame` followed by a further factor `X`, in the
+/-- The relations of `UnitaryGroups.Space.Splitting.coord_mul_frame` followed by a further factor `X`, in the
 right-bracketed form that `simp` meets. The first two groups say that a coordinate matrix applied to
 a combination of the columns of one frame gives its coefficients. The last group says that the
 pairing with `kAdelic` or `lAdelic` under the standard form is a coordinate matrix, and the pairing
@@ -1042,14 +1050,14 @@ lemma exists_isCompact_rat_mul_radicalElement_mem (D : V.Splitting V₀ p) :
 omit [WeilData E] in
 /-- The adelic frame `k` sends vectors with entries in `E` to rational vectors of `V`. -/
 lemma kAdelic_mulVec_mem_ratVectors {b : p → 𝔸 E} :
-    b ∈ New.ratVectors E p → D.kAdelic *ᵥ b ∈ V.ratVectors := by
+    b ∈ NumberFields.ratVectors E p → D.kAdelic *ᵥ b ∈ V.ratVectors := by
   rintro ⟨a, rfl⟩
   refine ⟨D.k *ᵥ a, ?_⟩
   aesop (add simp [kAdelic, vecAtPoint, comp_def, RingHom.map_mulVec])
 
 end Space.Splitting
 
-end New
+end UnitaryGroups
 
 end Splitting
 
@@ -1057,7 +1065,7 @@ end Splitting
 
 section SiegelParabolic
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix Polynomial
 
@@ -1221,7 +1229,7 @@ lemma siegelParabolic_sup_symm_eq_top [WeilData E] :
 
 end Space.Splitting
 
-end New
+end UnitaryGroups
 
 end SiegelParabolic
 

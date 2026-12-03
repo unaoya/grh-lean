@@ -8,6 +8,8 @@ public import AutomorphicTheory.ThetaLift.DescentPair.ChosenGLRep
 # Block calculations and hyperplane sums
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

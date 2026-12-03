@@ -11,14 +11,14 @@ Let `A` be a matrix over a discrete valuation ring `O` and let `a ≠ 0`. The le
 quotient of `O ^ k` by these rows, so it has the length of this quotient, which is computed by the
 Smith normal form and the multilinearity of the determinant.
 
-* `New.Selmer.maximalMinors`, `New.Selmer.matrixKernel`: the minors and the kernel.
-* `New.Selmer.isLeast_length_matrixKernel`: the statement for a matrix over a commutative ring `Λ`
+* `Selmer.maximalMinors`, `Selmer.matrixKernel`: the minors and the kernel.
+* `Selmer.isLeast_length_matrixKernel`: the statement for a matrix over a commutative ring `Λ`
   and a ring homomorphism `ev : Λ →+* O` with `ev a ≠ 0`.
 
 Notions from other files:
 
-* `New.QuotSpan a`: the quotient ring `O / a O`.
-* `New.intGL k R`: the invertible matrices that, with their inverses, have entries in the subring
+* `NumberFields.QuotSpan a`: the quotient ring `O / a O`.
+* `MatrixAlgebra.intGL k R`: the invertible matrices that, with their inverses, have entries in the subring
   `R`. The Smith normal form is stated for these, and here `R` is all of `O`.
 
 ## Relation to the literature
@@ -27,11 +27,15 @@ Known result: Length of a matrix kernel modulo `a` over a discrete valuation rin
 minors. A consequence of the theorem on elementary divisors.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Selmer
+namespace Selmer
+section  -- was `namespace Selmer`
+open NumberFields.Selmer
 
 open Matrix Module Submodule IsDiscreteValuationRing
 
@@ -302,6 +306,7 @@ theorem isLeast_length_matrixKernel (A : Matrix r k Λ) (a : Λ) (ev : Λ →+* 
     ← Set.image_image (addVal O) ev, image_maximalMinors]
   exact isLeast_length_quotient_rowLattice _ ha
 
-end New.Selmer
+end
+end Selmer
 
 end

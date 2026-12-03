@@ -4,9 +4,11 @@ public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeNotation
 
 /-! # Prime valuations from weights at partner places -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 open Real Nat
 
@@ -58,4 +60,4 @@ lemma posPart_le_weightPrimeSum_of_inert (h_inert : chiK d p = -1) (τ : Φ) :
       (summable_weightPrimeTerm d p pr W _ τ).le_tsum 1 fun e _ ↦ by positivity
     _ = _ := by rw [weightPrimeSum, piPrimeValuation_of_ne h_ne, one_mul]
 
-end New
+end ThetaFunction

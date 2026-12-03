@@ -16,9 +16,9 @@ A matrix at distance less than `1` from the identity is accretive.
 
 ## Main definitions and results
 
-* `New.hasDerivAt_det_of_eq_one`: along a differentiable curve of complex matrices through the
+* `MatrixAlgebra.hasDerivAt_det_of_eq_one`: along a differentiable curve of complex matrices through the
   identity, the derivative of the determinant there is the trace of the velocity.
-* `New.DiscreteSeries.logOneAdd` and `exp_logOneAdd`: the logarithm of `1 + X` for `‖X‖ ≤ 1 / 2`.
+* `MatrixAlgebra.DiscreteSeries.logOneAdd` and `exp_logOneAdd`: the logarithm of `1 + X` for `‖X‖ ≤ 1 / 2`.
 
 Notions from other files:
 * `signMatrix ε` is the diagonal matrix with entries `ε i = ±1`, and `USign ε` is its unitary group.
@@ -26,6 +26,8 @@ Notions from other files:
 * `entryMask r X` keeps the entries `(i, j)` of `X` with `r i j` and replaces the others by `0`.
 * A matrix `A` is accretive (`A.IsAccretive`) if `A + Aᴴ` is positive definite.
 -/
+
+open Analysis MatrixAlgebra
 
 @[expose] public section
 
@@ -35,7 +37,7 @@ noncomputable section
 
 /-- Jacobi's formula at the identity: if `γ s = 1` and `γ` has derivative `Y` at `s`, then
 `det ∘ γ` has derivative `Y.trace` at `s`. -/
-lemma New.hasDerivAt_det_of_eq_one {n : Type*} [Fintype n] [DecidableEq n] {γ : ℝ → Matrix n n ℂ}
+lemma MatrixAlgebra.hasDerivAt_det_of_eq_one {n : Type*} [Fintype n] [DecidableEq n] {γ : ℝ → Matrix n n ℂ}
     {Y : Matrix n n ℂ} {s : ℝ} (hγ_one : γ s = 1) (hγ_deriv : HasDerivAt γ Y s) :
     HasDerivAt (fun t : ℝ ↦ (γ t).det) Y.trace s := by
   -- The determinant is a continuous multilinear function `D` of the rows.
@@ -61,7 +63,7 @@ section FrobeniusNormTools
 
 open Matrix Finset Norms.Frobenius Complex intervalIntegral ComplexConjugate MatrixOrder WithLp
 
-namespace New.DiscreteSeries
+namespace MatrixAlgebra.DiscreteSeries
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {P X Y : Matrix n n ℂ} {ρ : ℝ}
 
@@ -402,7 +404,7 @@ lemma isAccretive_of_norm_sub_one_lt (h_near : ‖X - 1‖ < 1) : X.IsAccretive 
   exact ((StarOrderedRing.isStrictlyPositive_iff_spectrum_pos _ (.add_star_self X)).2
     fun _ hx ↦ pos_of_mem_spectrum_add_star h_near hx).posDef
 
-end New.DiscreteSeries
+end MatrixAlgebra.DiscreteSeries
 
 end FrobeniusNormTools
 

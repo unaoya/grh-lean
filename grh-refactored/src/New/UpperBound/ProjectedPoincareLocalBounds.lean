@@ -5,6 +5,8 @@ public import New.UpperBound.Divisibility.ExceptionalPrimes.ExceptionalMinorCoor
 
 /-! # Source colengths and target minor bounds for Theorem A(b) -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula
@@ -117,7 +119,7 @@ theorem exists_targetMinorCoordinates_projectedPoincare
   choose r hr hr_int using h_exists
   let coords (ϑ : D.MFoldTwist) (p : Nat.Primes) :
       D.targetLattice.Space ϑ →ₗ[ℂ] D.TargetValueIndex ϑ → ℂ :=
-    New.LevelPlaces.valueCoordAt (χ := lastLevelChar ϑ.toTameChar)
+    AutomorphicForm.LevelPlaces.valueCoordAt (χ := lastLevelChar ϑ.toTameChar)
       (κ := D.columnsY) (e := D.lastEntry D.m) (r ϑ p)
   refine ⟨κ, coords, h_bound, fun ι ϑ hϑ ↦ ?_⟩
   have h_c : coordinateLattice ι (coords ϑ ι.prime) = D.targetLattice.lattice ϑ ι :=

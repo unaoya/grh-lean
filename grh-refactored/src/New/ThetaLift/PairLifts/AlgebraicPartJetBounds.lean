@@ -10,6 +10,8 @@ public import AutomorphicTheory.ThetaFunction.JetEstimates.Size
 Jet size estimates control the norm and denominators of the normalized pair lift.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

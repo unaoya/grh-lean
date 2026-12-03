@@ -16,6 +16,8 @@ on `RowIndex ⊕ Fin t`. The Harish-Chandra parameters of the two spaces
 satisfy the correspondence for this pair.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -29,7 +31,7 @@ open Ideal Seesaw
 variable {P : Parameters} (D : Data P) (ϑ : D.TameChar) (j : ℕ) {s : D.RowIndex → ℤˣ}
   (V : Space D.E D.RowIndex s) {w : FinPlace D.E}
 
-/-- The j-th descent pair (`New.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character
+/-- The j-th descent pair (`ThetaLift.DescentPair`) for ϑ: W = W_j of rank r, V = I_{r+t}, the character
 μ_j⁰ϑ of weight −w_j, and the places `New.Data.levelPlaces`. The basis vectors of sign + are
 numbered by `New.Data.basisNumber`, those of sign − in the reverse order. Let ς_τ denote the target
 parameter `New.Data.targetParameter`. The column count `colsPlus` at height i (the bound variable
@@ -257,7 +259,7 @@ lemma hasBlockEntriesAndSigns_paramV (ϑ : D.TameChar) (τ : D.Φ) (j : D.LiftIn
 
 /-- Let `ϑ` be a tame character and 1 ≤ j ≤ m. The doubled parameter 2ς = `D.paramW` on W_j (signs
 `D.signsW j`) and the doubled parameter `paramV` of the j-th descent pair `D.descentPair ϑ j` on V_j
-(all signs +) correspond: at every infinite place τ they satisfy the block rule `New.IsBlockRule`
+(all signs +) correspond: at every infinite place τ they satisfy the block rule `Weil.IsBlockRule`
 for two weights. The first is the number `negCount (D.signsW j)` of minus signs of W_j, which is
 m − j (`negCount_signsW`). The second is ⌊(r + t)/2⌋ − w_j(τ). -/
 lemma paramsCorrespond_descentPair (ϑ : D.TameChar) (j : D.LiftIndex) :

@@ -9,6 +9,8 @@ The joint harmonics for the left and reversed pairs give the maps between `(i, n
 `(i + 1, n)`. A finite Fourier transform compares their data.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

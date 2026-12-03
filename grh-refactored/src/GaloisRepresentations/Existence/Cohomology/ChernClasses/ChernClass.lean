@@ -8,32 +8,32 @@ public import GaloisRepresentations.Existence.Cohomology.TorsionCoefficients.Tor
 Let `g` be a functor from `C` to tests over a ring `A`, and let `ℓ` be a prime. The Tate module `𝕋`
 of `G_m` along `g` sits in the Kummer sequence. When `A` is local and absolutely integrally closed
 and `ℓ` is invertible in `A`, a section `ε` of `𝕋` makes `𝕋` act on every coefficient `M`
-(`New.Variety.TorsionCoeff`: killed by `ℓ`, with Zariski descent). On the projective line `ℙ¹`, the
+(`Existence.Variety.TorsionCoeff`: killed by `ℓ`, with Zariski descent). On the projective line `ℙ¹`, the
 cocycle of `O(1)` and the Kummer class give the first Chern class `η ∈ H²(ℙ¹, 𝕋)`, and the
 projective line formula `H(ℙ¹ × S) = H(S) ⊕ η H(S)` is stated as a property of a coefficient.
 
 ## Main definitions and results
 
-* `New.Variety.shortExact_kummerSeq`: the Kummer sequence 0 → 𝕋 → Hom(ℚ, G_m) → G_m → 0 is exact.
-* `New.Variety.tateGen`, `New.Variety.isCohomEquiv_tensorPoint_tateGen`: a section ε of 𝕋 such that
+* `Existence.Variety.shortExact_kummerSeq`: the Kummer sequence 0 → 𝕋 → Hom(ℚ, G_m) → G_m → 0 is exact.
+* `Existence.Variety.tateGen`, `Existence.Variety.isCohomEquiv_tensorPoint_tateGen`: a section ε of 𝕋 such that
   S → S ⊗ 𝕋, x ↦ x ⊗ ε, is bijective on Ext(−, F) for S killed by ℓ and F with Zariski descent. Here
   A is local and absolutely integrally closed, and the prime ℓ is invertible in A
-  (`New.Variety.InvertsPrime`).
-* `New.Variety.TorsionCoeff.tateAction`: the class in Ext⁰(M ⊗ 𝕋, M) inverse to x ↦ x ⊗ ε; it
-  commutes with all classes between coefficients (`New.Variety.TorsionCoeff.tateAction_comm`).
-* `New.Variety.TorsionCoeff.mulClass`: the product y · ξ of a class y in M with a class ξ in 𝕋,
+  (`Existence.Variety.InvertsPrime`).
+* `Existence.Variety.TorsionCoeff.tateAction`: the class in Ext⁰(M ⊗ 𝕋, M) inverse to x ↦ x ⊗ ε; it
+  commutes with all classes between coefficients (`Existence.Variety.TorsionCoeff.tateAction_comm`).
+* `Existence.Variety.TorsionCoeff.mulClass`: the product y · ξ of a class y in M with a class ξ in 𝕋,
   natural in M.
-* `New.Variety.etaClass`: the class `η ∈ H²(ℙ¹, 𝕋)`, the cocycle class times the Kummer class.
-* `New.Variety.TorsionCoeff.etaAt`, `New.Variety.TorsionCoeff.HasLineFormula`: product with `η`;
+* `Existence.Variety.etaClass`: the class `η ∈ H²(ℙ¹, 𝕋)`, the cocycle class times the Kummer class.
+* `Existence.Variety.TorsionCoeff.etaAt`, `Existence.Variety.TorsionCoeff.HasLineFormula`: product with `η`;
   `H(ℙ¹ × S) = H(S) ⊕ η H(S)`.
 
 Notions from other files:
-* `New.Variety.IsTest`: a test ring A is reduced and absolutely integrally closed, and any a, b ∈ A
+* `Existence.Variety.IsTest`: a test ring A is reduced and absolutely integrally closed, and any a, b ∈ A
   admit an idempotent e with a ∣ eb and b ∣ (1 − e)a.
-* `New.Variety.TestOver`: The category of tests over A: the full subcategory of commutative
+* `Existence.Variety.TestOver`: The category of tests over A: the full subcategory of commutative
   A-algebras whose underlying rings are test rings.
-* `New.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups.
-* `New.Variety.Cocycle`: A 1-cocycle from F to G: homomorphisms D(f): F(c) → G(d) for f: c → d with
+* `Existence.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups.
+* `Existence.Variety.Cocycle`: A 1-cocycle from F to G: homomorphisms D(f): F(c) → G(d) for f: c → d with
   D(gf) = G(g)D(f) + D(g)F(f). It defines an extension of F by G.
 
 ## Relation to the literature
@@ -41,6 +41,11 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.ProjectiveLine.ConstantLineFormula` and
 `GaloisRepresentations.Existence.PadicComparison.Duality.GoodPairs` for sources.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
+namespace Existence.Variety.projLine
+end Existence.Variety.projLine
 
 @[expose] public section
 
@@ -53,13 +58,14 @@ theorem AddMonoidHom.nsmul_comp_mulRight_inv_natCast {G : Type*} [AddCommGroup G
   ext
   simp [← map_nsmul, mul_left_comm]
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Kummer sequence, Tate module and its action on torsion coefficients
 
-`New.Variety.TotalH N F` is total Ext(N, F), `New.Variety.TotalH.comp` the Yoneda product in diagram
-order, and `New.Variety.abTensor` the pointwise tensor product over ℤ.
+`Existence.Variety.TotalH N F` is total Ext(N, F), `Existence.Variety.TotalH.comp` the Yoneda product in diagram
+order, and `Existence.Variety.abTensor` the pointwise tensor product over ℤ.
 -/
 
 section TateModule
@@ -86,7 +92,7 @@ abbrev kummerSeq : ShortComplex (AbFunctor C) :=
 
 /-- The Tate module 𝕋 of the multiplicative group along g: its value at c is the group of
 homomorphisms χ from ℚ to the units of g(c) with χ(1) = 1. It is the first term `X₁` of the
-Kummer complex `New.Variety.kummerSeq`, that is, the kernel of evaluation at 1,
+Kummer complex `Existence.Variety.kummerSeq`, that is, the kernel of evaluation at 1,
 Hom(ℚ, G_m) → G_m. A member χ is a compatible system χ(1/n) of n-th roots of unity for all
 n ≥ 1, so all primes are included, not only ℓ. -/
 abbrev tateModule : AbFunctor C := (kummerSeq g).X₁
@@ -142,9 +148,9 @@ lemma isRoot_cyclotomic_compatibleRootsOfUnity :
       ((compatibleRootsOfUnity (A := A) (ℓ := ℓ)).val (Multiplicative.ofAdd (1 / ℓ))) :=
   compatibleRootsOfUnity.property.right
 
-/-- The section ε of the Tate module `New.Variety.tateModule` along g, as a map from the constant
+/-- The section ε of the Tate module `Existence.Variety.tateModule` along g, as a map from the constant
 functor ℤ (the free abelian group on the one-point functor). At c it is the homomorphism
-`New.Variety.compatibleRootsOfUnity` χ: ℚ → Aˣ, with χ(1) = 1 and χ(1/ℓ) a root of the ℓ-th
+`Existence.Variety.compatibleRootsOfUnity` χ: ℚ → Aˣ, with χ(1) = 1 and χ(1/ℓ) a root of the ℓ-th
 cyclotomic polynomial, followed by the structure map A → g(c). -/
 def tateGen : freeAb (onePointFunctor C) ⟶ tateModule g :=
   -- at `c`, the image of `compatibleRootsOfUnity` under the structure map of `g c`, which still
@@ -191,7 +197,7 @@ private def tateRoot {c : C} {K : Type} [CommRing K] (ψ : (ringOf g).obj c →+
     (.mk' (fun t ↦ ⟨(t.val (1 / ℓ)).down, tateModule_apply_inv_mem_rootsOfUnity t⟩) fun _ _ ↦ rfl)
 
 /-- For a ring map ψ from g(c) to a domain K, the image ψ(ε(1/ℓ)) of the section
-ε = `New.Variety.tateGen` is a primitive ℓ-th root of unity. -/
+ε = `Existence.Variety.tateGen` is a primitive ℓ-th root of unity. -/
 private lemma isPrimitiveRoot_tateRoot_tateGen {c : C} {K : Type} [CommRing K] [IsDomain K]
     (ψ : (ringOf g).obj c →+* K) :
     IsPrimitiveRoot (tateRoot ψ (tateGen g c (.of ⟨⟩))).val ℓ := by
@@ -211,7 +217,7 @@ private lemma isPrimitiveRoot_tateRoot_tateGen {c : C} {K : Type} [CommRing K] [
 /-- Let A be local and absolutely integrally closed, with the prime ℓ invertible in A. If ℓ kills
 every value of S and F satisfies Zariski descent along g (a subfunctor that contains everything near
 each maximal ideal of the rings g(c) is dense for F), then the map S → S ⊗ 𝕋, x ↦ x ⊗ ε, induces
-bijections on all Ext^n(−, F). Here 𝕋 is the Tate module and ε = `New.Variety.tateGen`. -/
+bijections on all Ext^n(−, F). Here 𝕋 is the Tate module and ε = `Existence.Variety.tateGen`. -/
 lemma isCohomEquiv_tensorPoint_tateGen (hS : ∀ (c : C) (x : S c), ℓ • x = 0)
     (hF : HasZariskiDescent (ringOf g) F) :
     IsCohomEquiv F (tensorPoint (tateGen g) S) := by
@@ -294,13 +300,13 @@ variable (M K : TorsionCoeff g) (φ : C' ⥤ C) (M' : TorsionCoeff (φ ⋙ g))
   (T : TotalH (φ ⋙ K.functor) M'.functor)
 
 /-- The action of the Tate module 𝕋 on a coefficient M: the class in Ext⁰(M ⊗ 𝕋, M) whose
-pull-back along x ↦ x ⊗ ε, ε = `New.Variety.tateGen`, is the identity. -/
+pull-back along x ↦ x ⊗ ε, ε = `Existence.Variety.tateGen`, is the identity. -/
 def TorsionCoeff.tateAction : H ((abTensor.flip.obj (tateModule g)).obj M.functor) M.functor 0 :=
   surjInv (isCohomEquiv_tensorPoint_tateGen M.prime_smul_eq_zero M.zariski_descent 0).2
     (Abelian.Ext.mk₀ (𝟙 ((𝟭 (AbFunctor C)).obj M.functor)))
 
-/-- The class `New.Variety.TorsionCoeff.tateAction` of M pulls back along x ↦ x ⊗ ε to the identity
-class of M (ε = `New.Variety.tateGen`). -/
+/-- The class `Existence.Variety.TorsionCoeff.tateAction` of M pulls back along x ↦ x ⊗ ε to the identity
+class of M (ε = `Existence.Variety.tateGen`). -/
 lemma TorsionCoeff.pullbackAlong_tensorPoint_tateAction :
     pullbackAlong (tensorPoint (tateGen g) M.functor) M.tateAction.toTotalH = homClass
       (𝟙 M.functor) := by
@@ -311,8 +317,8 @@ lemma TorsionCoeff.pullbackAlong_tensorPoint_tateAction :
   rfl
 
 /-- The generator ε acts as the identity: for a class y in total Ext(S, M), the Yoneda composite of
-x ↦ x ⊗ ε, y ⊗ 𝕋 and `New.Variety.TorsionCoeff.tateAction` of M is y (𝕋 the Tate module,
-ε = `New.Variety.tateGen`). -/
+x ↦ x ⊗ ε, y ⊗ 𝕋 and `Existence.Variety.TorsionCoeff.tateAction` of M is y (𝕋 the Tate module,
+ε = `Existence.Variety.tateGen`). -/
 lemma TorsionCoeff.pullbackAlong_tensorPoint_comp_tateAction (y : TotalH S M.functor) :
     pullbackAlong (tensorPoint (tateGen g) S)
       (TotalH.comp (TotalH.map (abTensor.flip.obj (tateModule g)) y)
@@ -328,7 +334,7 @@ lemma TorsionCoeff.pullbackAlong_tensorPoint_comp_tateAction (y : TotalH S M.fun
     _ = y := TotalH.comp_id
 
 /-- For coefficients K along g and M' along g∘φ, every class T in total Ext(K∘φ, M') commutes
-with the actions μ = `New.Variety.TorsionCoeff.tateAction` of the Tate module 𝕋: in diagram
+with the actions μ = `Existence.Variety.TorsionCoeff.tateAction` of the Tate module 𝕋: in diagram
 order, μ_K restricted along φ and then T equals T ⊗ 𝕋 and then μ_{M'}. -/
 lemma TorsionCoeff.tateAction_comm :
     mapThenComp (restrictAlong φ) T K.tateAction.toTotalH =
@@ -358,10 +364,10 @@ lemma TorsionCoeff.tateAction_comm :
         rw [h_restricted]
         exact TotalH.pullbackAlong_id
 
-/-- The product with a class ξ in total Ext(P, 𝕋), 𝕋 the Tate module `New.Variety.tateModule`. For
+/-- The product with a class ξ in total Ext(P, 𝕋), 𝕋 the Tate module `Existence.Variety.tateModule`. For
 S with flat values it is the additive map y ↦ y · ξ from total Ext(S, M) to total Ext(S ⊗ P, M),
 where y · ξ is the Yoneda composite S ⊗ P → S ⊗ 𝕋 → M ⊗ 𝕋 → M of S ⊗ ξ, y ⊗ 𝕋 and
-`New.Variety.TorsionCoeff.tateAction`. -/
+`Existence.Variety.TorsionCoeff.tateAction`. -/
 def TorsionCoeff.mulClass [HasFlatValues S] (ξ : TotalH P (tateModule g)) :
     TotalH S M.functor →+ TotalH ((abTensor.obj S).obj P) M.functor :=
   (ξ.map (abTensor S)).comp.comp (mapThenComp (abTensor.flip (tateModule g)) M.tateAction.toTotalH)
@@ -506,15 +512,15 @@ end TateAction
 /-!
 ## The projective line, the class η and the line formula
 
-The projective line `New.Variety.projLine` sends a ring `B` to the points `(1 + u v : v)`. Along a
+The projective line `Existence.Variety.projLine` sends a ring `B` to the points `(1 + u v : v)`. Along a
 ring map the chosen rows change by units, and these units form a cocycle from `ℤ[ℙ¹]` to `𝔾_m`
-(`New.Variety.projLine.cocycle`), the cocycle of `O(1)`. For a coefficient `M`, the product with `η`
-at a point is `New.Variety.TorsionCoeff.etaAt`; the projective line formula
-(`New.Variety.TorsionCoeff.HasLineFormula`) says that `1` and `η` are a basis over the cohomology of
+(`Existence.Variety.projLine.cocycle`), the cocycle of `O(1)`. For a coefficient `M`, the product with `η`
+at a point is `Existence.Variety.TorsionCoeff.etaAt`; the projective line formula
+(`Existence.Variety.TorsionCoeff.HasLineFormula`) says that `1` and `η` are a basis over the cohomology of
 every `S`.
 
-Here `g : C ⥤ TestOver A` is a functor to tests over `A`, `New.Variety.ringOf g` gives the ring of
-`g c`, `New.Variety.freeAb` is `Y ↦ ℤ[Y]`, and `New.Variety.H N F n` is `Extⁿ(N, F)` of functors
+Here `g : C ⥤ TestOver A` is a functor to tests over `A`, `Existence.Variety.ringOf g` gives the ring of
+`g c`, `Existence.Variety.freeAb` is `Y ↦ ℤ[Y]`, and `Existence.Variety.H N F n` is `Extⁿ(N, F)` of functors
 `C ⥤ Ab`.
 -/
 
@@ -538,7 +544,7 @@ def projLineSetoid (B : Type) [CommRing.{0} B] : Setoid (B × B) where
 
 /-- The projective line as a functor (`PointFunctor`) from commutative rings (`CommRingCat`) to
 `Type 1`: B goes to the set of points (1 + uv : v) with u, v in B, that is, pairs (u, v) modulo
-`New.Variety.projLineSetoid`. -/
+`Existence.Variety.projLineSetoid`. -/
 def projLine : PointFunctor where
   obj B := ULift (Quotient (projLineSetoid B))
   map f :=
@@ -623,7 +629,7 @@ lemma map_eq_mk_map_out (f : B ⟶ B') (q : projLine B) :
     projLine.map f q = ⟨⟦q.down.out.map f f⟧⟩ := by
   exact congrArg (projLine.map f) (congrArg ULift.up q.down.out_eq.symm : q = ⟨⟦q.down.out⟧⟩)
 
-/-- The image under `f` of the chosen row of `q` is the unit `New.Variety.projLine.rowUnit` times
+/-- The image under `f` of the chosen row of `q` is the unit `Existence.Variety.projLine.rowUnit` times
 the chosen row of the image point of `q`. -/
 lemma unimodularRow_map :
     (unimodularRow q).map f f =
@@ -699,7 +705,7 @@ def basePt : (projLineAlong g).sections :=
   ⟨fun _ : C ↦ affinePt 1, fun {c d : C} (_ : c ⟶ d) ↦ by simp [map_affinePt]⟩
 
 /-- The 1-cocycle from ℤ[P¹] to G_m along g sending a morphism f and a point q to the transition
-unit `New.Variety.projLine.rowUnit` of the chosen rows. -/
+unit `Existence.Variety.projLine.rowUnit` of the chosen rows. -/
 def cocycle : Cocycle (freeAb (projLineAlong g)) (ringOf g ⋙ Gm) where
   component f := ofHom (rowUnit ((ringOf g).map f))
   cocycle_comp _ _ := by
@@ -1076,6 +1082,6 @@ end TorsionCoeff
 
 end EtaProduct
 
-end New.Variety
+end Existence.Variety
 
 end

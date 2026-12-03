@@ -11,17 +11,17 @@ rows, becomes a filling of all rows: the leading rows go on top of each column, 
 height `h < q τ` gets the first `h` rows. The hook number of the smaller diagram times the product
 of minors of this filling is the polynomial of an integral vector of the Weyl module.
 
-* `New.leadingWedge`: puts the first `q τ` rows on top of a filling of the later rows.
-* `New.aeval_fillingPoly_leadingWedge`: where the top blocks of `y` are invertible, its product of
+* `SchurModule.leadingWedge`: puts the first `q τ` rows on top of a filling of the later rows.
+* `SchurModule.aeval_fillingPoly_leadingWedge`: where the top blocks of `y` are invertible, its product of
   minors at `y` is a factor independent of the filling times the product of minors of the given
   filling at the Schur complement of `y`.
-* `New.leadingWedgeMatrix_mulVec_weylEval`: the induced map on tensors sends the tensor of the
+* `SchurModule.leadingWedgeMatrix_mulVec_weylEval`: the induced map on tensors sends the tensor of the
   evaluation vector at an integer array `y` to that at `diag(1, y)`.
-* `New.leadingWedgeCoords_spec`: hence it maps the smaller Weyl
+* `SchurModule.leadingWedgeCoords_spec`: hence it maps the smaller Weyl
   module into the larger one.
-* `New.hookScaledLeadingWedgeCoords_spec`: the integrality statement.
+* `SchurModule.hookScaledLeadingWedgeCoords_spec`: the integrality statement.
 
-The integrality statement follows from `New.GL.hookScaledPolyCoords_spec` for the smaller
+The integrality statement follows from `SchurModule.GL.hookScaledPolyCoords_spec` for the smaller
 diagram, carried over by the map of tensors above, and the formula for the determinant of a block
 matrix by the Schur complement (`Matrix.det_fromBlocks₁₁`).
 
@@ -42,13 +42,15 @@ Notions from other files:
 Part of a known result, the branching rule from GL(n+1) to GL(n), for any number of removed rows.
 -/
 
+open Analysis FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
 noncomputable section
 
-open MvPolynomial Matrix New «GL»
+open MvPolynomial Matrix «GL»
 
-namespace New
+namespace SchurModule
 
 /-! ### Increasing sequences -/
 
@@ -513,6 +515,6 @@ theorem hookScaledLeadingWedgeCoords_spec
           fillingPoly ℤ (leadingWedge h_rank T₀)) := by
       rw [hζ, map_zsmul, map_zsmul, aeval_fillingPoly_leadingWedge h_rank y hy, mul_smul_comm]
 
-end New
+end SchurModule
 
 end

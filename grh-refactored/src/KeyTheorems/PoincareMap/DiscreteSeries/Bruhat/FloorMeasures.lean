@@ -7,11 +7,11 @@ public import KeyTheorems.PoincareMap.General.Measure.QuadricDisintegration
 /-!
 # Heisenberg elements, measures of the floors, hyperbolic bases and Plancherel at a place
 
-Algebra and measure theory on the unitary group `G` of the form `New.Shape.Form.splitGram T`, first
+Algebra and measure theory on the unitary group `G` of the form `MatrixAlgebra.Shape.Form.splitGram T`, first
 over a ring with involution and a `τ` of trace one, then over a place `A` (`PoincareMap.Floors.Place`),
 along its floors. The basis is `e_a`, a middle block, `e*_a` (`a < ϱ`). `V_l` is spanned by the
 basis vectors of floor at least `l`: for `l ≤ ϱ`, the middle block and the pairs with `l ≤ a`. `h`
-is the form. The frame `f_0, …, f_ϱ` (`New.Shape.besselFrame`) is `e_0, …, e_(ϱ-1)` followed by
+is the form. The frame `f_0, …, f_ϱ` (`MatrixAlgebra.Shape.besselFrame`) is `e_0, …, e_(ϱ-1)` followed by
 the last vector `z` of the middle block.
 
 In `New.Floors.FloorGroups`, the groups `floorGroup`, `unipotentBelow`, `floorUnipotent` and
@@ -30,14 +30,14 @@ group `Q_l` consists of the elements unitriangular on the first `l` frame vector
 * `PoincareMap.Floors.Place.plancherel_inequality`: Plancherel's inequality on `A ^ ι`.
 
 Notions from other files:
-* `New.SplitIndex`: The index set made of ϱ indices, a middle set μ, and ϱ further indices, as a
+* `MatrixAlgebra.SplitIndex`: The index set made of ϱ indices, a middle set μ, and ϱ further indices, as a
   disjoint union.
-* `New.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
+* `MatrixAlgebra.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
   matrix T: identity blocks pair the first and last ϱ indices, T is the middle block, all else is
   zero.
 * `PoincareMap.Floors.FloorGroups.floorOf`: The floor of a basis index: `a` for `e_a` and `e*_a`, `ϱ` for
   `z`, `ϱ + 1` for the other middle indices.
-* `New.inclMatrix`: For a map u: m → n of index sets, the n×m matrix whose j-th column is the
+* `MatrixAlgebra.inclMatrix`: For a map u: m → n of index sets, the n×m matrix whose j-th column is the
   standard basis vector e_{u(j)}.
 
 ## Relation to the literature
@@ -47,15 +47,17 @@ Source: known. The sources are listed in Lib.DiscreteSeries.Bruhat.ComplexPlace.
 Known; see `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap
 namespace Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure Sum Function ENNReal Fintype FloorGroups Filter TraceOne Place U
   Subgroup

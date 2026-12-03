@@ -13,31 +13,31 @@ public import Representations.FiniteGL.Green.TauFunctions
 
 Let `w` be a split place of norm q, let S and T be hermitian spaces of ranks n and n + k, and let
 the characters `a`, `b` be unramified at `w`. On the vacuum at `w` of the Weil representation
-`New.pairWeil S T a b`, the Hecke operators of S and of T count subspaces of the kernels of an
+`Weil.pairWeil S T a b`, the Hecke operators of S and of T count subspaces of the kernels of an
 integral matrix and of its transpose modulo `w`. By the q-binomial theorem the Hecke polynomial for
 T at `w` is then the rescaled polynomial for S at w̄ times ∏_{l<k}(1 − q^l X), which is
-`New.SiegelWeil.qPochhammer q k X`. This identity passes to theta lifts.
+`FormalSeries.SiegelWeil.qPochhammer q k X`. This identity passes to theta lifts.
 
 ## Main definitions and results
 
-* `New.AutChar.frobValue`: the complex number `χ(ϖ_w) q_w^(N/2)`, with
-  `χ = New.AutChar.spaceChar a N` and `N = Fintype.card n`.
-* `New.SiegelWeil.heckePolyOp_pairWeilTarget`: the identity on the vacuum.
-  `New.SiegelWeil.hecke_transfer_of_equivariant` is its image under an equivariant linear map.
-* `New.SiegelWeil.hecke_transfer_of_pairing`, `New.SiegelWeil.lift_swap_heckePolyOp`: the transfer
+* `ClassField.AutChar.frobValue`: the complex number `χ(ϖ_w) q_w^(N/2)`, with
+  `χ = ClassField.AutChar.spaceChar a N` and `N = Fintype.card n`.
+* `ThetaLift.SiegelWeil.heckePolyOp_pairWeilTarget`: the identity on the vacuum.
+  `ThetaLift.SiegelWeil.hecke_transfer_of_equivariant` is its image under an equivariant linear map.
+* `ThetaLift.SiegelWeil.hecke_transfer_of_pairing`, `ThetaLift.SiegelWeil.lift_swap_heckePolyOp`: the transfer
   through an equivariant bilinear map and through the transposed theta lift.
-* `New.SiegelWeil.hasHeckePolynomial_of_pairing`, `New.SiegelWeil.hasHeckePolynomial_formLift`: the
+* `ThetaLift.SiegelWeil.hasHeckePolynomial_of_pairing`, `ThetaLift.SiegelWeil.hasHeckePolynomial_formLift`: the
   Hecke polynomial of a lift.
-* `New.SiegelWeil.hasHeckePolynomial_qPochhammer`: the Hecke polynomial of a fixed vector.
+* `ThetaLift.SiegelWeil.hasHeckePolynomial_qPochhammer`: the Hecke polynomial of a fixed vector.
 
 Notions from other files:
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄.
-* `New.ofSplitPlace`: the map GL_n(E_w) → G_f, g ↦ the unitary element that is g at w and 1 off w,
+* `UnitaryGroups.ofSplitPlace`: the map GL_n(E_w) → G_f, g ↦ the unitary element that is g at w and 1 off w,
   w̄.
-* `New.LocField`: the completion E_w of E at the finite place w.
+* `NumberFields.LocField`: the completion E_w of E at the finite place w.
 
 ## Relation to the literature
 
@@ -50,36 +50,48 @@ Math. 83 (1986).
 /-!
 ## The value at a uniformiser of the character attached to a character of [U(1)]
 
-In this section, `a` is a character of `[U(1)]` (`New.AutChar`), `n` is a finite index type of
+In this section, `a` is a character of `[U(1)]` (`ClassField.AutChar`), `n` is a finite index type of
 cardinality `N`, and `w` is a finite place.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace NumberFields.FinPlace
+end NumberFields.FinPlace
+namespace ClassField.CharUnramifiedAt
+end ClassField.CharUnramifiedAt
+namespace ClassField.HeckeChar
+end ClassField.HeckeChar
+namespace ThetaLift.SiegelWeil
+end ThetaLift.SiegelWeil
 
 @[expose] public section
 
 open PoincareMap
 
+open NumberFields.FinPlace in
 /-- The complex number χ(ϖ_w)·q_w^{N/2}, where N is the cardinality of n,
-χ = `New.AutChar.spaceChar` a N is the Hecke character x ↦ a(x/x̄)υ(x)^{−N} and ϖ_w the chosen
+χ = `ClassField.AutChar.spaceChar` a N is the Hecke character x ↦ a(x/x̄)υ(x)^{−N} and ϖ_w the chosen
 uniformiser at w. -/
-noncomputable def New.AutChar.frobValue {E : Type} [Field E] [CMType E] [WeilData E] (a : AutChar E)
+noncomputable def ClassField.AutChar.frobValue {E : Type} [Field E] [CMType E] [WeilData E] (a : AutChar E)
     (n : Type*) [Fintype n] (w : FinPlace E) : ℂ :=
   (a.spaceChar (Fintype.card n)).atUniformizer w * √w.q ^ Fintype.card n
 
 /-!
 ## Transfer of Hecke polynomials through the Weil representation
 
-The Hecke polynomial `New.heckePolyOp π hw X` is the operator ∑_i (−X)^i q^(i choose 2) T_{w,i};
-`New.heckePolyCoeff X U` = (−X)^i q^(i choose 2) for a subspace U of dimension i, and
-`New.basicCosetRep U` is a coset representative in T_{w,i} with kernel U mod w.
+The Hecke polynomial `AutomorphicForm.heckePolyOp π hw X` is the operator ∑_i (−X)^i q^(i choose 2) T_{w,i};
+`FormalSeries.heckePolyCoeff X U` = (−X)^i q^(i choose 2) for a subspace U of dimension i, and
+`AutomorphicForm.basicCosetRep U` is a coset representative in T_{w,i} with kernel U mod w.
 
 Here `hw` is a proof that w is split.
 
-`New.pairWeil S T a b` is the Weil representation of U(S) × U(T) twisted by the characters a, b; a
+`Weil.pairWeil S T a b` is the Weil representation of U(S) × U(T) twisted by the characters a, b; a
 vacuum at w is a datum fixed by `projOn {w}`, the averaging operator over integral vectors at w and
-w̄; K_w = `New.maxCompactAt n w` is the part above w and w̄ of the maximal compact subgroup.
+w̄; K_w = `UnitaryGroups.maxCompactAt n w` is the part above w and w̄ of the maximal compact subgroup.
 -/
 
-namespace New
+namespace ThetaLift
 
 open Matrix Fintype WeilData AutChar HeckeChar Valued Space G CharUnramifiedAt
 open Finset hiding card
@@ -92,10 +104,11 @@ variable {E n m W Z : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Fi
 
 /-! ### Hecke polynomials as sums over subspaces of the residue space -/
 
-lemma FinPlace.coe_q_eq_sq_sqrt : (w.q : ℂ) = √w.q ^ 2 := mod_cast by simp
+lemma _root_.NumberFields.FinPlace.coe_q_eq_sq_sqrt : (w.q : ℂ) = √w.q ^ 2 := mod_cast by simp
 
+open ClassField.CharUnramifiedAt in
 /-- A Hecke character unramified at w takes at x ∈ E_w^× the value χ(ϖ_w)^(ord_w x). -/
-lemma CharUnramifiedAt.apply_locFullIdele {χ : HeckeChar E} (h : CharUnramifiedAt (finPart χ) w)
+lemma _root_.ClassField.CharUnramifiedAt.apply_locFullIdele {χ : HeckeChar E} (h : CharUnramifiedAt (finPart χ) w)
     (x : (LocField w)ˣ) :
     χ.val (locFullIdele w x) = χ.atUniformizer w ^ (-(v x.val).log) := by
   -- Both sides are values of the finite part of `χ` at ideles concentrated at `w`.
@@ -105,7 +118,7 @@ lemma CharUnramifiedAt.apply_locFullIdele {χ : HeckeChar E} (h : CharUnramified
 
 omit [DecidableEq n] in
 /-- If the `i`-th term is the sum of `y U` over the subspaces `U` of 𝔽_w^n of dimension `i`, then
-the sum `New.heckePolyEval` is the sum of `heckePolyCoeff X U • y U` over all subspaces. -/
+the sum `AutomorphicForm.heckePolyEval` is the sum of `heckePolyCoeff X U • y U` over all subspaces. -/
 lemma heckePolyEval_sum_finrank_eq (y : Submodule (ResField w) (n → ResField w) → W) (X : ℂ) :
     heckePolyEval n w (fun i : ℕ ↦ ∑ U ∈ {U : Submodule (ResField w) (n → ResField w) |
         Module.finrank (ResField w) U = i}, y U) X =
@@ -119,8 +132,8 @@ lemma heckePolyEval_sum_finrank_eq (y : Submodule (ResField w) (n → ResField w
   rw [heckePolyCoeff, (mem_filter.mp hU).right, card_ResField]
 
 /-- On K_w-fixed vectors the Hecke polynomials at a split place w and at its conjugate are sums over
-the subspaces U of 𝔽_w^n, with coefficients `New.heckePolyCoeff` and coset representatives the
-transpose, respectively the inverse, of γ_U = `New.basicCosetRep U`. -/
+the subspaces U of 𝔽_w^n, with coefficients `FormalSeries.heckePolyCoeff` and coset representatives the
+transpose, respectively the inverse, of γ_U = `AutomorphicForm.basicCosetRep U`. -/
 lemma heckePolyOp_eq_sum (hw : w.IsSplit) {v : W} (hv : v ∈ sphericalAt π w) (X : ℂ) :
     heckePolyOp π hw X v =
       ∑ U : Submodule (ResField w) (n → ResField w),
@@ -142,12 +155,14 @@ lemma heckePolyOp_eq_sum (hw : w.IsSplit) {v : W} (hv : v ∈ sphericalAt π w) 
   simp only [← heckePolyEval_sum_finrank_eq]
   simp [heckePolyOp, heckePolyEval, h_at, h_at_star]
 
+open ClassField.HeckeChar in
 @[simp]
-lemma HeckeChar.norm_atUniformizer (χ : HeckeChar E) (w : FinPlace E) : ‖χ.atUniformizer w‖ = 1 :=
+lemma _root_.ClassField.HeckeChar.norm_atUniformizer (χ : HeckeChar E) (w : FinPlace E) : ‖χ.atUniformizer w‖ = 1 :=
   Circle.norm_coe _
 
+open ClassField.CharUnramifiedAt in
 /-- If the base change of a is unramified at the split place w, then a ∘ det is trivial on K_w. -/
-lemma CharUnramifiedAt.det_maxCompactAt_eq_one (ha : CharUnramifiedAt a.baseChange.finPart w)
+lemma _root_.ClassField.CharUnramifiedAt.det_maxCompactAt_eq_one (ha : CharUnramifiedAt a.baseChange.finPart w)
     (hw : w.IsSplit) {g : Gf E n} {s : n → ℤˣ} (hg : g ∈ maxCompactAt n w) :
     a.val (detFin s g) = 1 := by
   obtain ⟨hg_Kf, hg_supp⟩ : g ∈ stdLevel E n ∧ g ∈ Gf.supportedOn n {w} := Subgroup.mem_inf.mp hg
@@ -161,6 +176,7 @@ lemma CharUnramifiedAt.det_maxCompactAt_eq_one (ha : CharUnramifiedAt a.baseChan
   · simpa using hg_supp
 
 namespace SiegelWeil
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 /-! ### The Hecke polynomials on the vacuum -/
 
@@ -228,8 +244,8 @@ lemma spaceChar_div_sqrt_ideleAbs_pow (ha : CharUnramifiedAt a.baseChange.finPar
   simp [h_char, h_abs, frobValue, mul_pow, pow_right_comm]
 
 /-- Translates of the vacuum by the group of T. Let w be split, the base change of a unramified at
-w, and f a vacuum at w. Let U be a subspace of 𝔽_w^m of dimension i and γ_U = `New.basicCosetRep U`.
-Then γ_Uᵀ sends f to `schrodingerOp {w} Ψ f` (`New.Space.schrodingerOp`), where Ψ is the function
+w, and f a vacuum at w. Let U be a subspace of 𝔽_w^m of dimension i and γ_U = `AutomorphicForm.basicCosetRep U`.
+Then γ_Uᵀ sends f to `schrodingerOp {w} Ψ f` (`UnitaryGroups.Space.schrodingerOp`), where Ψ is the function
 x ↦ z^i·𝟙(xᵀγ_U⁻¹) on finite adelic matrices, read at w. Here 𝟙 is the indicator of the integral
 matrices over E_w and z = `a.frobValue n w`. -/
 lemma pairWeil_transposeGL_basicCosetRep (ha : CharUnramifiedAt a.baseChange.finPart w)
@@ -267,8 +283,8 @@ lemma pairWeil_transposeGL_basicCosetRep (ha : CharUnramifiedAt a.baseChange.fin
   simp [boxIndicator]
 
 /-- Translates of the vacuum by the group of S. Let w be split, the base change of b unramified at
-w, and f a vacuum at w. Let U be a subspace of 𝔽_w^n of dimension i and γ_U = `New.basicCosetRep U`.
-Then γ_U⁻¹ sends f to `schrodingerOp {w} Ψ f` (`New.Space.schrodingerOp`), where Ψ is the function
+w, and f a vacuum at w. Let U be a subspace of 𝔽_w^n of dimension i and γ_U = `AutomorphicForm.basicCosetRep U`.
+Then γ_U⁻¹ sends f to `schrodingerOp {w} Ψ f` (`UnitaryGroups.Space.schrodingerOp`), where Ψ is the function
 x ↦ z^i·𝟙(xγ_U⁻¹) on finite adelic matrices, read at w. Here 𝟙 is the indicator of the integral
 matrices over E_w and z = `b.frobValue m w`. -/
 lemma pairWeil_basicCosetRep_inv (hb : CharUnramifiedAt b.baseChange.finPart w)
@@ -302,7 +318,7 @@ lemma pairWeil_basicCosetRep_inv (hb : CharUnramifiedAt b.baseChange.finPart w)
 /-- Let w be split of norm q, let the base changes of a and b be unramified at w, and let f be a
 vacuum at w (fixed by `projOn {w}`). Let γ_U = `basicCosetRep U`, the representative, with kernel U
 mod w, of a coset in the double coset of diag(ϖ1_j, 1), where j = dim U. Let `segmentDatum d c` be
-`schrodingerOp {w} Ψ f` (`New.Space.schrodingerOp`), where Ψ(x) is ∏_{l<r}(1 − q^l cX) with
+`schrodingerOp {w} Ψ f` (`UnitaryGroups.Space.schrodingerOp`), where Ψ(x) is ∏_{l<r}(1 − q^l cX) with
 r = d − rank(x mod w) if the matrix x is integral at w, and 0 otherwise. Then the sum over the
 subspaces U of 𝔽_w^m of `heckePolyCoeff X U` = (−X)^j q^(j choose 2) times the `pairWeil` action of
 γ_Uᵀ at w in the group of T sends f to `segmentDatum d c` with d = `card m` and
@@ -355,8 +371,8 @@ lemma sum_heckePolyCoeff_smul_pairWeil
 
 /-- The local identity behind the transfer, in the group of T. Let w be split of norm q, let the
 base changes of a and b be unramified at w, and let f be a vacuum at w. Write
-γ_U = `New.basicCosetRep U`. The sum over the subspaces U of 𝔽_w^m of `heckePolyCoeff X U` times
-the action of γ_Uᵀ sends f to `schrodingerOp {w} Ψ f` (`New.Space.schrodingerOp`). Here Ψ(x) is
+γ_U = `AutomorphicForm.basicCosetRep U`. The sum over the subspaces U of 𝔽_w^m of `heckePolyCoeff X U` times
+the action of γ_Uᵀ sends f to `schrodingerOp {w} Ψ f` (`UnitaryGroups.Space.schrodingerOp`). Here Ψ(x) is
 ∏_{l<r}(1 − q^l X α) if the matrix x is integral at w, and 0 otherwise, where α = `a.frobValue n w`
 and r is `card m` minus the rank of x modulo w. -/
 lemma sum_heckePolyCoeff_smul_pairWeil_transposeGL
@@ -373,8 +389,8 @@ lemma sum_heckePolyCoeff_smul_pairWeil_transposeGL
 
 /-- The local identity behind the transfer, in the group of S. Let w be split of norm q, let the
 base changes of a and b be unramified at w, and let f be a vacuum at w. Write
-γ_U = `New.basicCosetRep U`. The sum over the subspaces U of 𝔽_w^n of `heckePolyCoeff X U` times
-the action of γ_U⁻¹ sends f to `schrodingerOp {w} Ψ f` (`New.Space.schrodingerOp`). Here Ψ(x) is
+γ_U = `AutomorphicForm.basicCosetRep U`. The sum over the subspaces U of 𝔽_w^n of `heckePolyCoeff X U` times
+the action of γ_U⁻¹ sends f to `schrodingerOp {w} Ψ f` (`UnitaryGroups.Space.schrodingerOp`). Here Ψ(x) is
 ∏_{l<r}(1 − q^l X β) if the matrix x is integral at w, and 0 otherwise, where β = `b.frobValue m w`
 and r is `card n` minus the rank of x modulo w. -/
 lemma sum_heckePolyCoeff_smul_pairWeil_inv
@@ -388,14 +404,14 @@ lemma sum_heckePolyCoeff_smul_pairWeil_inv
         f :=
   (sum_heckePolyCoeff_smul_pairWeil ha hb hw hf X).right
 
-/-- The Weil representation `New.pairWeil S T a b` restricted to the finite adelic points of the
+/-- The Weil representation `Weil.pairWeil S T a b` restricted to the finite adelic points of the
 unitary group of S. -/
 noncomputable def pairWeilSource (S : Space E n s) (T : Space E m t) (a b : AutChar E) :
     Representation ℂ (Gf E n) (𝒮 (S.hom T)) :=
   ContinuousLinearMap.toLinearMapRingHom.toMonoidHom.comp <| (pairWeil S T a b).comp <|
     (MonoidHom.inl (G E s) (G E t)).comp (MonoidHom.inr (GInf E s) (Gf E n))
 
-/-- The Weil representation `New.pairWeil S T a b` restricted to the finite adelic points of the
+/-- The Weil representation `Weil.pairWeil S T a b` restricted to the finite adelic points of the
 unitary group of T. -/
 noncomputable def pairWeilTarget (S : Space E n s) (T : Space E m t) (a b : AutChar E) :
     Representation ℂ (Gf E m) (𝒮 (S.hom T)) :=
@@ -412,10 +428,10 @@ lemma pairWeilTarget_apply (h : Gf E m) :
 
 /-- Let S and T be hermitian spaces of ranks n and m = n + k, and let a, b be automorphic characters
 whose base changes are unramified at the split place w of norm q. Let f in 𝒮(Hom(S, T)) be fixed by
-`projOn {w}`. Then f is spherical at w for the Weil action `New.pairWeil` S T a b, (g, h) ↦ a(det h)
+`projOn {w}`. Then f is spherical at w for the Weil action `Weil.pairWeil` S T a b, (g, h) ↦ a(det h)
 b(det g)⁻¹ ω(x ↦ hxg⁻¹), restricted to the finite unitary groups of T (`pairWeilTarget`) and of S
 (`pairWeilSource`). Moreover P^T_w(X/α) f = ∏_{l<k}(1 − q^l X) · P^S_{w̄}(q^k X/β) f, where P is the
-Hecke polynomial `New.heckePolyOp`, ∑_i (−X)^i q^(i choose 2) T_i, at w (for T) and at w̄ (for S).
+Hecke polynomial `AutomorphicForm.heckePolyOp`, ∑_i (−X)^i q^(i choose 2) T_i, at w (for T) and at w̄ (for S).
 Here α = `a.frobValue n w` and β = `b.frobValue m w`, where `c.frobValue N w` = χ(ϖ_w) q^{N/2} with
 χ(x) = c(x/x̄) υ(x)^{−N}. -/
 lemma heckePolyOp_pairWeilTarget (hk : card m = card n + k)
@@ -464,7 +480,7 @@ lemma heckePolyOp_pairWeilTarget (hk : card m = card n + k)
 m = n + k, let a and b be unramified at w, and let f be a vacuum at w. Let Λ be linear with
 Λ(ω(g,h)f) = π(g)ρ(h)Λf for all finite adelic g, h. Then Λf is K_w-fixed for π and ρ, and
 P_w^ρ(X)Λf = ∏_{l<k}(1 − q^l αX)·P_{w̄}^π(q^k αβ⁻¹X)Λf, where P is the Hecke polynomial
-`New.heckePolyOp`, q the norm of w, α = `a.frobValue n w` and β = `b.frobValue m w`. -/
+`AutomorphicForm.heckePolyOp`, q the norm of w, α = `a.frobValue n w` and β = `b.frobValue m w`. -/
 lemma hecke_transfer_of_equivariant (hk : card m = card n + k)
     (ha : CharUnramifiedAt a.baseChange.finPart w) (hb : CharUnramifiedAt b.baseChange.finPart w)
     (hw : w.IsSplit) (hf : (S.hom T).projOn {w} f = f) (Λ : 𝒮 (S.hom T) →ₗ[ℂ] W)
@@ -499,7 +515,7 @@ b unramified at w, and f a vacuum at w. Let B be bilinear on M × W, where M is 
 contains f, and suppose that for finite g, h the translate ω(g,h)f lies in M and
 ρ(h)B(f,v) = B(ω(g,h)f, π(g)v). If v is K_w-fixed, then B(f,v) is K_w-fixed and
 P_w^ρ(X) B(f,v) = ∏_{l<k}(1 − q^l αX) · B(f, P_w^π(q^k αβ⁻¹X) v), where P is the Hecke polynomial
-`New.heckePolyOp`, α = `a.frobValue n w` and β = `b.frobValue m w` (`New.AutChar.frobValue`). -/
+`AutomorphicForm.heckePolyOp`, α = `a.frobValue n w` and β = `b.frobValue m w` (`ClassField.AutChar.frobValue`). -/
 lemma hecke_transfer_of_pairing (hk : card m = card n + k)
     (ha : CharUnramifiedAt a.baseChange.finPart w) (hb : CharUnramifiedAt b.baseChange.finPart w)
     (hw : w.IsSplit) (hf : (S.hom T).projOn {w} f = f)
@@ -554,7 +570,7 @@ unramified at w̄. Let f be a vacuum at w̄, that is, fixed by the averaging ope
 over integral vectors at w and w̄, and let y be automorphic of rapid decay on the group of T and,
 for right translation `finRightRep` by the finite adelic group, K_w-fixed. Then the lift F of y is
 K_w-fixed, and the lift of P_w(X) y is ∏_{l<k}(1 − q^l αX) · P_w(q^k αβ⁻¹X) F. Here
-P_w(X) = ∑_{i ≤ rank} (−X)^i q^{i choose 2} T_{w,i} is `New.heckePolyOp`,
+P_w(X) = ∑_{i ≤ rank} (−X)^i q^{i choose 2} T_{w,i} is `AutomorphicForm.heckePolyOp`,
 α = `a.frobValue n (star w)` and β = `b.frobValue m (star w)` (χ(ϖ_{w̄}) q^{N/2} for the Hecke
 character χ attached to a, resp. b, in rank N = n, resp. m). -/
 lemma lift_swap_heckePolyOp (hk : card m = card n + k) (hw : w.IsSplit)
@@ -615,10 +631,10 @@ lemma lift_swap_heckePolyOp (hk : card m = card n + k) (hw : w.IsSplit)
 
 /-- Let S and T be hermitian spaces of ranks n and m = n + k, and let a, b be automorphic characters
 whose base changes are unramified at the split place w of norm q. Let f in 𝒮(Hom(S, T)) be fixed by
-`projOn {w}`, and let ω = `New.pairWeil` S T a b, (g, h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹). Let B :
+`projOn {w}`, and let ω = `Weil.pairWeil` S T a b, (g, h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹). Let B :
 M × W → Z be bilinear, where M is a submodule containing f, with ω(g, h)f ∈ M and ρ(h)B(f,
 v) = B(ω(g, h)f, π(g)v) for finite g, h. If v is spherical at w and each Hecke polynomial
-`New.heckePolyOp`(X) acts on it by p(X), then B(f, v) is spherical at w with eigenvalue
+`AutomorphicForm.heckePolyOp`(X) acts on it by p(X), then B(f, v) is spherical at w with eigenvalue
 ∏_{l<k}(1 − q^l αX) · p(q^k αβ⁻¹X). Here α = `a.frobValue n w`, β = `b.frobValue m w`, and
 `c.frobValue N w` = χ(ϖ_w) q^{N/2} with χ(x) = c(x/x̄) υ(x)^{−N}. -/
 lemma hasHeckePolynomial_of_pairing (hk : card m = card n + k)
@@ -640,7 +656,7 @@ lemma hasHeckePolynomial_of_pairing (hk : card m = card n + k)
 
 /-- Let w be split with norm q, let S have rank n and T rank m = n + k, and let a and b be
 unramified at w. Let f in 𝒮(Hom(S, T)) be fixed by P^{w} (`projOn {w}`) and be an arrow e → e'
-(`New.IsArrow`) for the theta kernel `pairThetaKer S T a b`, where e, e' are functions on G_∞. If
+(`ThetaLift.IsArrow`) for the theta kernel `pairThetaKer S T a b`, where e, e' are functions on G_∞. If
 the form y of type e is spherical at w with Hecke eigenvalue p(X), so is its lift `formLift … f y`
 (the theta lift, a pairing of data and forms, equivariant for `formRep` because f is an arrow), with
 eigenvalue ∏_{l<k}(1 − q^l αX)·p(q^k αβ⁻¹X), where α = `a.frobValue n w` and
@@ -664,6 +680,7 @@ end SiegelWeil
 
 /-! ### The Hecke polynomial of a character -/
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let w be a split place of norm q, and let ρ be a character of [U(1)] whose base change
 x ↦ ρ(x/x̄) is unramified at w. A vector v on which the finite adelic unitary group of rank n acts
 by g ↦ ρ(det g) is spherical at w, and the Hecke polynomial acts on it by ∏_{l<n}(1 − q^l cX), where
@@ -706,6 +723,7 @@ lemma SiegelWeil.hasHeckePolynomial_of_apply_eq_smul_det (hw : w.IsSplit) {s : n
         simp only [hv, h_rep, smul_smul, h_coeff]
     _ = qPochhammer w.q (card n) (c * X) • v := by rw [← sum_smul, h_binom]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- At a split place w of norm q, a vector fixed by the finite adelic unitary group of rank n is
 spherical, and the Hecke polynomial acts on it by ∏_{l<n}(1 − q^l X). -/
 lemma SiegelWeil.hasHeckePolynomial_qPochhammer (hw : w.IsSplit) {v : W}
@@ -719,6 +737,7 @@ end Transfer
 
 /-! ### A maximum principle -/
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Maximum principle. Let v be a real function bounded above, let finitely many a_i satisfy
 ∑|a_i| < l, and let l·v(g) ≤ ∑|a_i| v(r(g,i)) for all g. Then v ≤ 0. -/
 lemma SiegelWeil.maximum_principle {G ι : Type*} [Fintype ι] {v : G → ℝ}
@@ -734,4 +753,4 @@ lemma SiegelWeil.maximum_principle {G ι : Type*} [Fintype ι] {v : G → ℝ}
     grw [h_le g, le_ciSup hv_bdd, ← sum_mul]
   nlinarith [le_ciSup hv_bdd g]
 
-end New
+end ThetaLift

@@ -9,32 +9,32 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 
 This file constructs the integral branching map from `GL(n + 1)` to `GL(n) × GL(1)` from its
 value at one point, proves its norm bound, and shows that it spans the maps that are equivariant
-for the unitary block group. Vectors are coordinates indexed by `New.WeylIndexFamily n κ`
-(standard fillings), and `New.schur κ z` is the matrix of `z` in these coordinates. `New.weylRep κ
-e` is its twist by `det ^ e` on invertible matrices, `New.weylNormSq` is the squared norm for the
-Gram matrix, and `New.GL.blockScalar ι g s` is the matrix `diag(g, s)`.
+for the unitary block group. Vectors are coordinates indexed by `SchurModule.WeylIndexFamily n κ`
+(standard fillings), and `SchurModule.schur κ z` is the matrix of `z` in these coordinates. `SchurModule.weylRep κ
+e` is its twist by `det ^ e` on invertible matrices, `SchurModule.weylNormSq` is the squared norm for the
+Gram matrix, and `NumberFields.GL.blockScalar ι g s` is the matrix `diag(g, s)`.
 
 ## Main definitions and results
 
-* `New.SpansBranchingMaps`: a matrix spans the maps that are equivariant for the unitary block
+* `SchurModule.SpansBranchingMaps`: a matrix spans the maps that are equivariant for the unitary block
   group.
-* `New.GL.integralBranchingMatrix`: an integral equivariant matrix from its value at one
+* `SchurModule.GL.integralBranchingMatrix`: an integral equivariant matrix from its value at one
   point.
-* `New.branchingMatrix` and `New.branchingMatrix_spec`: the branching map, its norm bound and its
+* `SchurModule.branchingMatrix` and `SchurModule.branchingMatrix_spec`: the branching map, its norm bound and its
   uniqueness.
 
 Notions from other files:
-* `New.rankAt`: The number of elements of the finite row type n_τ at the place τ;
-  `New.GL.rowEquivFin n τ : n τ ≃ Fin (rankAt n τ)` is the fixed numbering of these rows, and a
+* `FormalSeries.rankAt`: The number of elements of the finite row type n_τ at the place τ;
+  `SchurModule.GL.rowEquivFin n τ : n τ ≃ Fin (rankAt n τ)` is the fixed numbering of these rows, and a
   row's position is its number.
-* `New.permArray`: For maps e_τ from rows to natural numbers, the array over R whose entry at row
+* `MatrixAlgebra.permArray`: For maps e_τ from rows to natural numbers, the array over R whose entry at row
   (τ,a), column i is 1 if e_τ(a)=i and 0 otherwise.
-* `New.toPoly`: The linear map from coordinate vectors ξ to polynomials, ξ ↦ Σ_i (Gξ)_i b_i, with G
-  the Gram matrix `New.weylGram` (`New.weylGramOver` is its image over another ring) and b_i the
-  basis `New.nablaBasis` of products of minors; `New.GL.nablaCombination` is ξ ↦ Σ_i ξ_i b_i.
-* `New.weylEval`: For an array y, the evaluation vector `ev_y` with entries b_i(y); its polynomial
-  under `New.toPoly` is `New.weylKernel n κ y`.
-* `New.GL.branchVector`: the product of the leading minors to the powers `γ` with the new row first
+* `SchurModule.toPoly`: The linear map from coordinate vectors ξ to polynomials, ξ ↦ Σ_i (Gξ)_i b_i, with G
+  the Gram matrix `SchurModule.weylGram` (`SchurModule.weylGramOver` is its image over another ring) and b_i the
+  basis `SchurModule.nablaBasis` of products of minors; `SchurModule.GL.nablaCombination` is ξ ↦ Σ_i ξ_i b_i.
+* `SchurModule.weylEval`: For an array y, the evaluation vector `ev_y` with entries b_i(y); its polynomial
+  under `SchurModule.toPoly` is `SchurModule.weylKernel n κ y`.
+* `SchurModule.GL.branchVector`: the product of the leading minors to the powers `γ` with the new row first
   and to the powers `κ'` with the new row last.
 
 ## Relation to the literature
@@ -47,6 +47,8 @@ Zhelobenko, Compact Lie Groups and their Representations, 1973, ch. X; Molev, Ge
 for classical Lie algebras, arXiv math/0211289.
 -/
 
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
+
 @[expose] public section
 
 noncomputable section
@@ -55,19 +57,20 @@ section Branching
 
 open MvPolynomial Finset Fintype Matrix ComplexOrder Norms.L2Operator RingHom
 
-namespace New.GL
+namespace SchurModule.GL
+open MatrixAlgebra.GL NumberFields.GL
 
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
   {n N : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, Fintype (N τ)]
   [∀ τ : Φ, DecidableEq (N τ)] (ι : ∀ τ : Φ, n τ ⊕ Unit ≃ N τ) {κ κ₀ γ κ' : Φ → ℕ → ℕ}
 
-/-- `New.SpansBranchingMaps ι e₀ e A` says that `A` spans the complex maps that are equivariant for
+/-- `SchurModule.SpansBranchingMaps ι e₀ e A` says that `A` spans the complex maps that are equivariant for
 the unitary points of the block group: let `T` be a complex matrix such that, for every tuple `g`
 of unitary matrices (`(g τ)ᴴ * g τ = 1`), some `x` with blocks `x τ = diag(g τ, 1)` along `ι`
 satisfies `T * ρ_{κ,e}(x) = ρ_{κ₀,e₀}(g) * T`; then `T` is a multiple of `A`. Here `ρ_{κ,e}` is
-`New.weylRep κ e`, the Schur matrix times the powers `e τ` of the determinants, and
-`New.GL.blockScalar ι g 1` is the block matrix `diag(g τ, 1)`. -/
-def _root_.New.SpansBranchingMaps (e₀ e : Φ → ℤ)
+`SchurModule.weylRep κ e`, the Schur matrix times the powers `e τ` of the determinants, and
+`NumberFields.GL.blockScalar ι g 1` is the block matrix `diag(g τ, 1)`. -/
+def _root_.SchurModule.SpansBranchingMaps (e₀ e : Φ → ℤ)
     (A : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N κ) ℂ) : Prop :=
   ∀ T : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N κ) ℂ,
     (∀ g : ∀ τ : Φ, GL (n τ) ℂ, (∀ τ : Φ, (g τ).valᴴ * (g τ).val = 1) →
@@ -83,7 +86,7 @@ killing all of them is zero. Here `schur κ` is the Schur matrix, acting on the 
 `(g τ)ᵀ.BlockTriangular (rowEquivFin n τ)` for the fixed numbering `rowEquivFin n τ` of the rows.
 
 This cyclic vector gives multiplicity at most one in the branching rule from GL (n + 1) to GL n
-(`New.GL.spansBranchingMaps_of_equivariant`). -/
+(`SchurModule.GL.spansBranchingMaps_of_equivariant`). -/
 lemma exists_cyclic_lower_triangular (κ : Φ → ℕ → ℕ) :
     ∃ v : WeylIndexFamily N κ → ℂ, ∀ r : WeylIndexFamily N κ → ℂ,
       (∀ g : (τ : Φ) → Matrix (n τ) (n τ) ℂ, (∀ τ : Φ, (g τ)ᵀ.BlockTriangular (rowEquivFin n τ)) →
@@ -315,8 +318,8 @@ noncomputable def integralBranchingMatrix (γ κ' : Φ → ℕ → ℕ) (η : We
 
 /-- Let `c • (weylKernel n γ₁ P₁ * weylKernel n κ' P) = toPoly n κ₀ η` for an integer `c` and an
 integer vector `η`, where `γ₁ τ h = γ τ (h + 1)`, `P` is the permutation array of the row order
-`rowEquivFin` and `P₁` that of `rowEquivFin` shifted cyclically by one. (`New.weylKernel` is the
-product of the leading minors to the powers given by the weight; `New.toPoly n κ₀` sends a
+`rowEquivFin` and `P₁` that of `rowEquivFin` shifted cyclically by one. (`SchurModule.weylKernel` is the
+product of the leading minors to the powers given by the weight; `SchurModule.toPoly n κ₀` sends a
 coordinate vector to its polynomial.) Then `B = integralBranchingMatrix ι γ κ' η` satisfies (a) and (b). (a)
 Applied on the right to `weylGramOver *ᵥ weylEval n κ₀ P`, the coordinates of `weylKernel n κ₀ P`,
 it gives a vector ξ whose polynomial `nablaCombination (γ + κ')` ξ = Σ ξ_i b_i (b_i the basis minor
@@ -464,7 +467,7 @@ first, and of those to the powers `κ'`, with the added row last. Let `B` also b
 `ℂ`: `B * schur (γ + κ') (diag(g, 1)) = (∏ τ, det (g τ) ^ κ' τ (rankAt n τ)) • (schur κ₀ g * B)`
 for all `g`, where `diag(g, 1)` is `blockScalar ι g 1`. If `e₀ τ = e τ + κ' τ (rankAt n τ)`, then
 every complex matrix intertwining weights `(γ + κ', e)` and `(κ₀, e₀)` on the unitary points of the
-block group is a multiple of `B` (`New.SpansBranchingMaps`). -/
+block group is a multiple of `B` (`SchurModule.SpansBranchingMaps`). -/
 lemma spansBranchingMaps_of_equivariant {c : ℤ} (hc : c ≠ 0) {e e₀ : Φ → ℤ}
     (he₀ : ∀ τ : Φ, e₀ τ = e τ + κ' τ (rankAt n τ))
     {B : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N (γ + κ')) ℤ}
@@ -550,7 +553,7 @@ lemma spansBranchingMaps_of_equivariant {c : ℤ} (hc : c ≠ 0) {e e₀ : Φ �
     simp [ha, value_ne, vecMul_sub, vecMul_smul]
 
 /-- The integral matrix for the interlacing pair. -/
-noncomputable def _root_.New.branchingMatrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ)
+noncomputable def _root_.SchurModule.branchingMatrix (κ₀ : Φ → ℕ → ℕ) (q : ℕ)
     (hκ : γ + κ' = κ) : Matrix (WeylIndexFamily n κ₀) (WeylIndexFamily N κ) ℤ :=
   hκ ▸ integralBranchingMatrix ι γ κ' (branchingKernelVector n κ₀ κ' q)
 
@@ -567,10 +570,10 @@ group.
 
 Part of the multiplicity-one branching rule from GL (n + 1) to GL n: for a given interlacing pair,
 the integral matrix is equivariant and the multiplicity is at most one. -/
-lemma _root_.New.branchingMatrix_spec (κ₀ : Φ → ℕ → ℕ) (q : ℕ) (e e₀ : Φ → ℤ) (hκ : γ + κ' = κ)
+lemma _root_.SchurModule.branchingMatrix_spec (κ₀ : Φ → ℕ → ℕ) (q : ℕ) (e e₀ : Φ → ℤ) (hκ : γ + κ' = κ)
     (hκ₀ : ∀ τ : Φ, ∀ h ∈ Ioo 0 (rankAt n τ), κ₀ τ h = κ' τ h + γ τ (h + 1))
     (hq : ∀ τ : Φ, ∀ i < q, κ' τ i = 0) (he₀ : ∀ τ : Φ, e₀ τ = e τ + κ' τ (rankAt n τ)) :
-    let br := New.branchingMatrix ι κ₀ q hκ
+    let br := SchurModule.branchingMatrix ι κ₀ q hκ
     -- (a)
     (∀ (R : Type) [Field R] [CharZero R] (g : (τ : Φ) → GL (n τ) R) (s : Φ → Rˣ)
       (x : (τ : Φ) → GL (N τ) R),
@@ -586,7 +589,7 @@ lemma _root_.New.branchingMatrix_spec (κ₀ : Φ → ℕ → ℕ) (q : ℕ) (e 
     SpansBranchingMaps ι e₀ e (br.map (Int.cast : ℤ → ℂ)) := by
   -- Use the hook-scaled branching kernel vector to read off the integral matrix.
   subst hκ
-  dsimp only [New.branchingMatrix]
+  dsimp only [SchurModule.branchingMatrix]
   let c := branchingKernelScale n κ₀ q
   obtain ⟨c_pos : 0 < c, c_le, hη⟩ :=
     branchingKernelVector_spec (n := n) (γ := fun (τ : Φ) (h : ℕ) ↦ γ τ (h + 1)) hq hκ₀
@@ -618,7 +621,7 @@ lemma _root_.New.branchingMatrix_spec (κ₀ : Φ → ℕ → ℕ) (q : ℕ) (e 
         gcongr
         exact weylNormSq_nonneg ξ
 
-end New.GL
+end SchurModule.GL
 
 end Branching
 

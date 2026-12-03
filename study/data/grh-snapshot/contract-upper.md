@@ -17,56 +17,56 @@ X → Y は「X の証明（か定義）から、ほかの節点を通らずに 
 
 ```mermaid
 flowchart TD
-  n0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
-  n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
+  n0["①<br/>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
+  n1["③<br/>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
   n3["A(b)<br/>targetIndexNorm_projectedPoincare_le"]
-  n4["B<br/>exists_few_translates_finrank_map_ge"]
+  n4["B<br/>MatrixAlgebra.exists_few_translates_finrank_map_ge"]
   n5["下界 C<br/>integral_forms_long_of_targetIndexNorm_le"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
   n2 --> n0
+  n6 --> n4
   n6 --> n5
   n6 --> n2
   n6 --> n3
-  n6 --> n4
 ```
 
 ### 見方：存在を除く
 
 ```mermaid
 flowchart TD
-  n0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
-  n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
+  n0["①<br/>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
+  n1["③<br/>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
   n3["A(b)<br/>targetIndexNorm_projectedPoincare_le"]
-  n4["B<br/>exists_few_translates_finrank_map_ge"]
+  n4["B<br/>MatrixAlgebra.exists_few_translates_finrank_map_ge"]
   n5["下界 C<br/>integral_forms_long_of_targetIndexNorm_le"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
   n2 --> n0
+  n6 --> n4
   n6 --> n5
   n6 --> n2
   n6 --> n3
-  n6 --> n4
 ```
 
 ### 見方：定義の中の定理を除く
 
 ```mermaid
 flowchart TD
-  n0["①<br/>sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
-  n1["③<br/>norm_schurJet_jetSeries_le_of_charges"]
+  n0["①<br/>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
+  n1["③<br/>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
   n3["A(b)<br/>targetIndexNorm_projectedPoincare_le"]
-  n4["B<br/>exists_few_translates_finrank_map_ge"]
+  n4["B<br/>MatrixAlgebra.exists_few_translates_finrank_map_ge"]
   n5["下界 C<br/>integral_forms_long_of_targetIndexNorm_le"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
   n2 --> n0
+  n6 --> n4
   n6 --> n5
   n6 --> n2
   n6 --> n3
-  n6 --> n4
 ```
 

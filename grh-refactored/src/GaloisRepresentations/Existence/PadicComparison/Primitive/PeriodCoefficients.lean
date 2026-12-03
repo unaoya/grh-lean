@@ -11,38 +11,38 @@ public import GaloisRepresentations.Existence.Cohomology.Hodge.CupProduct
 # Tilts and period coefficients of p-adic tests: products, comparisons, theories
 
 This file treats the `p`-adic side of the comparison of cohomologies. A `p`-adic test `c`
-(`New.Variety.PadicTest`) has a ring `R = c.ProdRing`, a generic ring `R[1/p] = c.GenericRing` and a
-tilt `R♭` (`New.Variety.PadicTest.tilt`), an algebra over `O♭ = OFlat`. Here `^` denotes `p`-adic
+(`Existence.Variety.PadicTest`) has a ring `R = c.ProdRing`, a generic ring `R[1/p] = c.GenericRing` and a
+tilt `R♭` (`Existence.Variety.PadicTest.tilt`), an algebra over `O♭ = OFlat`. Here `^` denotes `p`-adic
 completion. `S` is an `A_inf`-algebra and `K` is an `S`-algebra.
 
 ## Main definitions and results
 
-* `New.Variety.bijective_prod_tilt`: bijectivity of `x ↦ (f x, g x)`, which recognises a product,
+* `Existence.Variety.bijective_prod_tilt`: bijectivity of `x ↦ (f x, g x)`, which recognises a product,
   passes from the rings of `p`-adic tests to their tilts.
-* `New.Variety.IsPeriodRingPair`: `S` is `p`-torsion-free and `p`-complete, `p` divides the image of
+* `Existence.Variety.IsPeriodRingPair`: `S` is `p`-torsion-free and `p`-complete, `p` divides the image of
   `ξ`, and `τ` is a unit in `K`.
-* `New.Variety.hasPartitions_periodAlg`: a functor `Ψ` with an isomorphism `θ` from the period
+* `Existence.Variety.hasPartitions_periodAlg`: a functor `Ψ` with an isomorphism `θ` from the period
   coefficients `asModules (tilt ⋙ periodAlg S) ⋙ tensorWith K K` turns a product of two tests into a
-  product (`New.Variety.HasPartitions`).
-* `New.Variety.CoeffCompBijective.periodAlg_of_almostCoeff`: for an `A_inf`-algebra `S` with
+  product (`Existence.Variety.HasPartitions`).
+* `Existence.Variety.CoeffCompBijective.periodAlg_of_almostCoeff`: for an `A_inf`-algebra `S` with
   `IsPeriodRingPair p S K` and `Flat S K`, under base-change hypotheses on `N` and `N'` and with
   `ψ`, `ψ'` perfect and torsion-free, bijectivity of a comparison of cohomology groups
-  (`New.Variety.CoeffCompBijective`) passes from the coefficients `b ↦ b ⊗ (O♭ ⊗ S) ⊗ 𝔪`
-  (`New.Variety.almostCoeff`) to the coefficients `b ↦ K ⊗ (S ⊗ W(b))^` (`New.Variety.periodAlg`).
-  The bridge is the ideal `W(𝔪)` of `A_inf` (`New.Lift.wittOfMaxIdeal`). It reduces to `𝔪` modulo
-  `p` and contains `τ` (`New.Period.tau`).
-* `New.Variety.primitiveMap`: the `O♭`-algebra map `O♭ ⊗_{𝔽_p} LC(Spec R[1/p]) → R♭` that extends
-  `New.Variety.locConstToTilt`, where `LC` denotes locally constant functions.
-* `New.Variety.tiltTheory`: with coefficients `R ↦ R♭ ⊗_{O♭} M`, a theory (`New.Variety.Theory`)
-  along `New.Variety.genericTestOver`.
+  (`Existence.Variety.CoeffCompBijective`) passes from the coefficients `b ↦ b ⊗ (O♭ ⊗ S) ⊗ 𝔪`
+  (`Existence.Variety.almostCoeff`) to the coefficients `b ↦ K ⊗ (S ⊗ W(b))^` (`Existence.Variety.periodAlg`).
+  The bridge is the ideal `W(𝔪)` of `A_inf` (`PadicHodge.Lift.wittOfMaxIdeal`). It reduces to `𝔪` modulo
+  `p` and contains `τ` (`PadicHodge.Period.tau`).
+* `Existence.Variety.primitiveMap`: the `O♭`-algebra map `O♭ ⊗_{𝔽_p} LC(Spec R[1/p]) → R♭` that extends
+  `Existence.Variety.locConstToTilt`, where `LC` denotes locally constant functions.
+* `Existence.Variety.tiltTheory`: with coefficients `R ↦ R♭ ⊗_{O♭} M`, a theory (`Existence.Variety.Theory`)
+  along `Existence.Variety.genericTestOver`.
 
 Notions from other files:
-* `New.Period.OFlat`: the ring `O♭`, the inverse limit of `O_C / p` along `x ↦ x ^ p`.
-* `New.Variety.IsPerfectTorsionFree b`: the `O♭`-algebra `b` is perfect, and `pFlat`, the class of
+* `PadicHodge.Period.OFlat`: the ring `O♭`, the inverse limit of `O_C / p` along `x ↦ x ^ p`.
+* `Existence.Variety.IsPerfectTorsionFree b`: the `O♭`-algebra `b` is perfect, and `pFlat`, the class of
   `ξ` modulo `p`, is a non-zero-divisor on it.
-* `New.Variety.CoeffCompBijective β α F`: the comparison of cohomology groups along `β` and `α` is
+* `Existence.Variety.CoeffCompBijective β α F`: the comparison of cohomology groups along `β` and `α` is
   bijective in every degree for the coefficients `F`.
-* `New.Variety.moduleCoeff F`: a functor `F` to modules, read as a functor to abelian groups, to
+* `Existence.Variety.moduleCoeff F`: a functor `F` to modules, read as a functor to abelian groups, to
   serve as coefficients of cohomology.
 
 ## Relation to the literature
@@ -51,11 +51,14 @@ Known; see `GaloisRepresentations.Existence.PadicComparison.Descent.TestCovers` 
 for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Products of p-adic tests under tilting and product-preserving functors
@@ -382,7 +385,7 @@ private lemma nonempty_completion_wittOfMaxIdeal_iso {p : ℕ} [ThePrime p] {S K
 
 /-- Let `ψ`, `ψ'` be functors to `O♭`-algebras with perfect values on which `pFlat` is regular,
 compared by `β` along `φ`, and let `α : N' ⟶ φ ⋙ N`. Let `S` be an `A_inf`-algebra and `K` a flat
-`S`-algebra that form a `New.Variety.IsPeriodRingPair`. Suppose that the cohomology of `N` commutes
+`S`-algebra that form a `Existence.Variety.IsPeriodRingPair`. Suppose that the cohomology of `N` commutes
 with flat extension of coefficients. Suppose also that the cohomology of `N'` commutes with `K ⊗ –`
 for coefficients that factor through `ψ'`. If the comparison is bijective for the coefficients
 `b ↦ b ⊗ (O♭ ⊗ S) ⊗ 𝔪`, `𝔪` the maximal ideal of `O♭`, then it is bijective for the
@@ -422,10 +425,10 @@ end PeriodLifting
 /-!
 ## Near-zero submodules and the generic fibre of a p-adic test
 
-* `New.Variety.PadicTest.nearZeros`: the submodule of near-zero elements.
-* `New.Variety.PadicTest.bijective_locConstAlg_map_algebraMap`: locally constant functions on
+* `Existence.Variety.PadicTest.nearZeros`: the submodule of near-zero elements.
+* `Existence.Variety.PadicTest.bijective_locConstAlg_map_algebraMap`: locally constant functions on
   `Spec R` and on `Spec R[1/p]` correspond.
-* `New.Variety.genericTestOver`: the functor `c ↦ R[1/p]` to tests over `Ω`.
+* `Existence.Variety.genericTestOver`: the functor `c ↦ R[1/p]` to tests over `Ω`.
 -/
 
 section TiltedTheoryA
@@ -477,7 +480,7 @@ end TiltedTheoryA
 ## Locally constant functions into the tilt and the theory R♭ ⊗ M
 
 Take an ideal `I` of `R[1/p]`. The maps of tests that kill `I` are those whose tilt factors through
-the perfect quotient of `R♭` by the ideal `New.Variety.PadicTest.tiltNearZeros`.
+the perfect quotient of `R♭` by the ideal `Existence.Variety.PadicTest.tiltNearZeros`.
 -/
 
 section TiltedTheory
@@ -626,10 +629,10 @@ lemma PadicTest.mem_nearZeros_of_rTensor_eq_zero (M : ModuleCat OFlat) (x : Tilt
 
 end
 
-/-- The theory (`New.Variety.Theory`, for the prime `ℓ = p`) on `p`-adic tests along `R ↦ R[1/p]`
-(`New.Variety.genericTestOver`), with coefficients `R ↦ R♭ ⊗_{O♭} M`. It needs `p` invertible in
+/-- The theory (`Existence.Variety.Theory`, for the prime `ℓ = p`) on `p`-adic tests along `R ↦ R[1/p]`
+(`Existence.Variety.genericTestOver`), with coefficients `R ↦ R♭ ⊗_{O♭} M`. It needs `p` invertible in
 `Ω`, and every perfect `O♭`-algebra acyclic for these coefficients (`ac`,
-`New.Variety.IsAcyclicOnPerfect`). For an ideal `I` of `R[1/p]`, the maps of tests that kill `I` are
+`Existence.Variety.IsAcyclicOnPerfect`). For an ideal `I` of `R[1/p]`, the maps of tests that kill `I` are
 those whose tilt factors, uniquely, through the perfect quotient `R♭ ⧸ J`, with
 `J = PadicTest.tiltNearZeros c I`. Besides `p` killing the coefficients and Zariski descent (tilting
 and `· ⊗ M` keep products), this gives the two other properties of a theory: restriction of
@@ -679,6 +682,6 @@ def tiltTheory {p : ℕ} (Ω : Type) [CommRing Ω] [InvertsPrime Ω p] [Algebra 
 
 end TiltedTheory
 
-end New.Variety
+end Existence.Variety
 
 end

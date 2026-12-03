@@ -8,29 +8,31 @@ public import Foundations.LinearAlgebra.General.Topology
 
 This file studies decomposition and inertia groups of valuation subrings in a Galois group, and the
 values of cyclotomic characters at Frobenius elements and on inertia groups. For a valuation subring
-`A` of `Ω`, `New.decompGroup Γ A` is the stabiliser of `A`. `New.inertiaGroup Γ A` consists of the
-elements of `New.decompGroup Γ A` that act trivially modulo the maximal ideal.
-`New.cyclotomicCharMod Ω N : Γ →* (ZMod N)ˣ` and `New.cyclotomicChar Ω l : Γ →* ℤ_[l]ˣ` give the
+`A` of `Ω`, `NumberFields.decompGroup Γ A` is the stabiliser of `A`. `NumberFields.inertiaGroup Γ A` consists of the
+elements of `NumberFields.decompGroup Γ A` that act trivially modulo the maximal ideal.
+`NumberFields.cyclotomicCharMod Ω N : Γ →* (ZMod N)ˣ` and `NumberFields.cyclotomicChar Ω l : Γ →* ℤ_[l]ˣ` give the
 action on the `N`-th roots of unity and on the roots of unity of `l`-power order, and
-`New.IsFrob A q σ` says that `σ` preserves `A` and acts as `x ^ q` modulo its maximal ideal.
+`NumberFields.IsFrob A q σ` says that `σ` preserves `A` and acts as `x ^ q` modulo its maximal ideal.
 
 ## Main definitions and results
 
-* `New.cyclotomicCharMod_eq_iff`: the value at `g` is `a` iff `g • ζ = ζ ^ a` whenever `ζ ^ N = 1`.
-* `New.IsFrob.cyclotomicCharMod_eq`, `New.IsFrob.cyclotomicChar_eq`: the value at a Frobenius for
+* `NumberFields.cyclotomicCharMod_eq_iff`: the value at `g` is `a` iff `g • ζ = ζ ^ a` whenever `ζ ^ N = 1`.
+* `NumberFields.IsFrob.cyclotomicCharMod_eq`, `NumberFields.IsFrob.cyclotomicChar_eq`: the value at a Frobenius for
   `q` is `q`, away from `N` or `l`; the case `q = 1` is inertia. The reason is
-  `New.eq_of_val_sub_lt_one`: distinct `N`-th roots of unity stay distinct modulo the maximal ideal.
-* `New.cyclotomicCharMod_surjective`: for the Galois group of `New.Ω` over `ℚ`, the character modulo
+  `NumberFields.eq_of_val_sub_lt_one`: distinct `N`-th roots of unity stay distinct modulo the maximal ideal.
+* `NumberFields.cyclotomicCharMod_surjective`: for the Galois group of `NumberFields.Ω` over `ℚ`, the character modulo
   `N` is onto.
 
 Notions from other files:
-* `New.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
+* `NumberFields.IsProGalois`: a profinite group acts on the Galois extension Ω/K as its Galois group, with
   open stabilisers.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
+
+open ClassField Existence MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -39,14 +41,14 @@ noncomputable section
 /-!
 ## Decomposition and inertia groups in a Galois group
 
-Here `Γ` is the Galois group of `Ω / K` (`New.IsProGalois`) and `A` is a valuation subring of `Ω`.
+Here `Γ` is the Galois group of `Ω / K` (`NumberFields.IsProGalois`) and `A` is a valuation subring of `Ω`.
 -/
 
 section DecompositionInertia
 
 open MulSemiringAction Set
 
-namespace New
+namespace NumberFields
 
 variable {Γ Ω : Type*} [Group Γ] [Field Ω] [MulSemiringAction Γ Ω]
   {A : ValuationSubring Ω} {σ : Γ}
@@ -91,7 +93,7 @@ instance isClosed_inertiaGroup : IsClosed (inertiaGroup Γ A : Set Γ) := by
     exact isClosed_iInter fun x ↦ isClosed_setOf_smul x fun y ↦ A x ≤ 1 → A (y - x ^ 1) < 1
   exact isClosed_decompGroup.inter h_closed
 
-end New
+end NumberFields
 
 end DecompositionInertia
 
@@ -102,7 +104,7 @@ Here a group `Γ` acts on a field `Ω` by ring automorphisms. `A N = 1` says tha
 `A`.
 -/
 
-namespace New
+namespace NumberFields
 
 open Function NeZero ZMod HasEnoughRootsOfUnity PadicInt Units rootsOfUnity
 
@@ -188,8 +190,8 @@ lemma cyclotomicCharMod_eq_one_of_dvd (h_dvd : M ∣ N) (h_one : cyclotomicCharM
     cyclotomicCharMod Ω M g = 1 := by
   simpa using cyclotomicCharMod_eq_of_dvd (a := 1) h_dvd (by simp [h_one])
 
-/-- `New.cyclotomicCharMod_eq_iff` for the units of `Ω` written additively (`DiscreteUnits Ω`, on
-which `g` acts by `New.unitsRep`): the value at `g` is `a` if and only if `g` acts on the
+/-- `NumberFields.cyclotomicCharMod_eq_iff` for the units of `Ω` written additively (`DiscreteUnits Ω`, on
+which `g` acts by `NumberFields.unitsRep`): the value at `g` is `a` if and only if `g` acts on the
 `N`-torsion as multiplication by `a`. -/
 lemma cyclotomicCharMod_eq_iff_unitsRep :
     (cyclotomicCharMod Ω N g).val = a ↔ ∀ ⦃u : DiscreteUnits Ω⦄,
@@ -223,7 +225,7 @@ lemma IsFrob.cyclotomicCharMod_eq : (cyclotomicCharMod Ω N σ).val = q := by
 stabilise `A` with `σ x ≡ x ^ q` on `A` (`h_frob`). Then `σ` fixes the `N`-th roots of unity if
 and only if `q ≡ 1 [MOD N]`. -/
 lemma IsFrob.mem_ker_cyclotomicCharMod_iff :
-    σ ∈ (New.cyclotomicCharMod Ω N).ker ↔ q ≡ 1 [MOD N] := by
+    σ ∈ (NumberFields.cyclotomicCharMod Ω N).ker ↔ q ≡ 1 [MOD N] := by
   simp [← h_frob.cyclotomicCharMod_eq hN, ← natCast_eq_natCast_iff]
 
 end
@@ -256,7 +258,7 @@ lemma cyclotomicCharMod_prime_pow_eq (r : ℕ) :
   exact (cyclotomicCharacter.toZModPow ..).symm
 
 /-- `l ^ r` divides `χ_l(σ) - q` in `ℤ_l` if and only if the character modulo `l ^ r` takes the
-value `q` at `σ`; here `χ_l` is the `l`-adic cyclotomic character `New.cyclotomicChar Ω l`. -/
+value `q` at `σ`; here `χ_l` is the `l`-adic cyclotomic character `NumberFields.cyclotomicChar Ω l`. -/
 lemma pow_dvd_cyclotomicChar_sub_iff (r : ℕ) :
     l.cast ^ r ∣ (cyclotomicChar Ω l σ).val - q ↔ (cyclotomicCharMod Ω (l ^ r) σ).val = q := by
   simp [← Ideal.mem_span_singleton, ← ker_toZModPow, cyclotomicCharMod_prime_pow_eq, sub_eq_zero]
@@ -362,18 +364,18 @@ lemma isPrimitiveRoot_rootPowHom_one : IsPrimitiveRoot ((rootPowHom Ω N).val 1)
   obtain ⟨h_inj, -⟩ := (rootPowHom Ω N).property
   exact IsPrimitiveRoot.iff_orderOf.mpr ((addOrderOf_injective _ h_inj 1).trans (by simp))
 
-/-- The subgroup of Gal(ℚ̄/ℚ) = `Gal(New.Ω/ℚ)` fixing all N-th roots of unity, for a natural number
+/-- The subgroup of Gal(ℚ̄/ℚ) = `Gal(NumberFields.Ω/ℚ)` fixing all N-th roots of unity, for a natural number
 `N ≠ 0`: the absolute Galois group of ℚ(ζ_N). -/
-abbrev cycloGalGroup : Subgroup Gal(New.Ω/ℚ) := (cyclotomicCharMod New.Ω N).ker
+abbrev cycloGalGroup : Subgroup Gal(NumberFields.Ω/ℚ) := (cyclotomicCharMod NumberFields.Ω N).ker
 
-/-- The cyclotomic field ℚ(ζ_N) inside ℚ̄, defined as the fixed field of `New.cycloGalGroup N`. -/
-abbrev cycloField : IntermediateField ℚ New.Ω := fixedFieldOf (cycloGalGroup N)
+/-- The cyclotomic field ℚ(ζ_N) inside ℚ̄, defined as the fixed field of `NumberFields.cycloGalGroup N`. -/
+abbrev cycloField : IntermediateField ℚ NumberFields.Ω := fixedFieldOf (cycloGalGroup N)
 
-/-- `New.cycloField N` is the cyclotomic extension of `ℚ` generated by the `N`-th roots of unity. -/
+/-- `NumberFields.cycloField N` is the cyclotomic extension of `ℚ` generated by the `N`-th roots of unity. -/
 instance : IsCyclotomicExtension {N} ℚ (cycloField N) := by
   -- `cycloGalGroup N` is the group that fixes the field generated by the `N`-th roots of unity.
-  have h_fix : cycloGalGroup N = _root_.fixingSubgroup Gal(New.Ω/ℚ)
-      (adjoin ℚ {b : New.Ω | ∃ n ∈ ({N} : Set ℕ), n ≠ 0 ∧ b ^ n = 1} : Set New.Ω) := by
+  have h_fix : cycloGalGroup N = _root_.fixingSubgroup Gal(NumberFields.Ω/ℚ)
+      (adjoin ℚ {b : NumberFields.Ω | ∃ n ∈ ({N} : Set ℕ), n ≠ 0 ∧ b ^ n = 1} : Set NumberFields.Ω) := by
     ext g
     -- both sides say that `g` fixes the `N`-th roots of unity
     simp only [_root_.mem_fixingSubgroup_iff, SetLike.mem_coe, forall_mem_adjoin_smul_eq_self_iff]
@@ -383,16 +385,16 @@ instance : IsCyclotomicExtension {N} ℚ (cycloField N) := by
   rw [cycloField, h_fix, fixedFieldOf_fixingSubgroup]
   exact isCyclotomicExtension_adjoin_of_exists_isPrimitiveRoot _ _ _ (by simp [prim])
 
-/-- For a natural number `N ≠ 0` and the Galois group of `New.Ω` (ℚ̄, an algebraically closed field
+/-- For a natural number `N ≠ 0` and the Galois group of `NumberFields.Ω` (ℚ̄, an algebraically closed field
 of characteristic `0`) over `ℚ`, the character modulo `N` is surjective. -/
 lemma cyclotomicCharMod_surjective :
-    Surjective (cyclotomicCharMod (Γ := Gal(New.Ω/ℚ)) New.Ω N) := by
+    Surjective (cyclotomicCharMod (Γ := Gal(NumberFields.Ω/ℚ)) NumberFields.Ω N) := by
   -- The image has as many elements as the index of the kernel, which is the degree `φ(N)` of the
   -- cyclotomic field that the kernel fixes.
   refine range_eq_top.mp (eq_top_of_card_eq _ ?_)
   rw [← index_ker, ← finrank_fixedFieldOf, Rat.finrank N]
   simp
 
-end New
+end NumberFields
 
 end

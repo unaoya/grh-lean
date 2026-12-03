@@ -8,13 +8,15 @@ public import Mathlib.LinearAlgebra.PID
 # Trace comparison for a lifted tuple idempotent
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField LinearMap MonoidAlgebra Module
 
@@ -64,6 +66,6 @@ theorem trace_eq_of_mul_lift_tupleIdem [HasPrimitiveRoot5040 E] {I : Type} [Fint
   exact trace_eq_of_isCuspidalAt (l := l) (K := K) (a := f) (w := w x) (T := T) (T' := T')
     h_even h_rank V V' h_gap h_gap' h_mem hw h_cusp hT hT'
 
-end New
+end AutomorphicForm
 
 end

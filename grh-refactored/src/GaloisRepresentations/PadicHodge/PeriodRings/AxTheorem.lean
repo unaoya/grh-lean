@@ -11,37 +11,39 @@ public import GaloisRepresentations.PadicHodge.Cohomology.Etale.PadicTestAlgebra
 /-!
 # Tilting, Fontaine's θ, the ring O_C and Ax's theorem on Galois invariants in ℂ_p
 
-This file studies the absolute Galois group `New.Gp` of `ℚ_p`, its action on `ℂ_p`, and its
+This file studies the absolute Galois group `NumberFields.Gp` of `ℚ_p`, its action on `ℂ_p`, and its
 invariants. For `p`-adically complete rings in which `p` is not a unit, the untilt and Fontaine's
 `θ` are natural, and they are onto if the ring is also absolutely integrally closed. Ax's theorem
-then describes the elements of `ℂ_p` fixed by a subgroup `J` of `New.Gp` as limits of algebraic
+then describes the elements of `ℂ_p` fixed by a subgroup `J` of `NumberFields.Gp` as limits of algebraic
 elements fixed by `J`.
 
 ## Main definitions and results
 
-* Tilting for a ring `R` in which `p` is not a unit. `New.Variety.tiltMap` makes Mathlib's
+* Tilting for a ring `R` in which `p` is not a unit. `PadicHodge.Variety.tiltMap` makes Mathlib's
   `PreTilt R p` functorial. For `p`-adically complete `R`, the untilt `x ↦ x^♯` and Fontaine's `θ`
-  are natural in `R` (`New.Variety.untilt_tiltMap`, `New.Variety.fontaineTheta_map_tiltMap`). Both
+  are natural in `R` (`PadicHodge.Variety.untilt_tiltMap`, `PadicHodge.Variety.fontaineTheta_map_tiltMap`). Both
   are onto if `R` is absolutely integrally closed
-  (`New.Variety.fontaineTheta_surjective_of_isAbsIntegrallyClosed`). The tilt of a `p`-adically
+  (`PadicHodge.Variety.fontaineTheta_surjective_of_isAbsIntegrallyClosed`). The tilt of a `p`-adically
   complete valuation ring is a valuation ring.
-* The Galois group `New.Gp` of `ℚ̄_p / ℚ_p` and its cyclotomic character `New.cyclotomicGp`.
-* The continuous isometric action of `New.Gp` on `ℂ_p` (`New.completionAction`), which restricts
-  to an action by ring automorphisms on the ring of integers `New.OC`.
+* The Galois group `NumberFields.Gp` of `ℚ̄_p / ℚ_p` and its cyclotomic character `NumberFields.cyclotomicGp`.
+* The continuous isometric action of `NumberFields.Gp` on `ℂ_p` (`PadicHodge.completionAction`), which restricts
+  to an action by ring automorphisms on the ring of integers `PadicHodge.OC`.
 * `O_C` is `p`-adically complete and absolutely integrally closed, with `O_C[1/p] = ℂ_p`.
-* `New.Period.ax_mem_closure_fixedField`: Ax's theorem; an element fixed by a subgroup `J` is a
+* `PadicHodge.Period.ax_mem_closure_fixedField`: Ax's theorem; an element fixed by a subgroup `J` is a
   limit of algebraic elements fixed by `J`.
-* `New.Period.exists_algebraic_of_fixed_near_one`: an element fixed by a neighbourhood of `1` is
+* `PadicHodge.Period.exists_algebraic_of_fixed_near_one`: an element fixed by a neighbourhood of `1` is
   algebraic.
 
 Notions from other files:
-* `New.cyclotomicChar`: the ℓ-adic cyclotomic character Γ → ℤ_ℓ^× of a group Γ that acts on a
-  field Ω by ring automorphisms; `New.cyclotomicGp` is the case Γ = `New.Gp p`, Ω = ℚ̄_p, ℓ = p.
+* `NumberFields.cyclotomicChar`: the ℓ-adic cyclotomic character Γ → ℤ_ℓ^× of a group Γ that acts on a
+  field Ω by ring automorphisms; `NumberFields.cyclotomicGp` is the case Γ = `NumberFields.Gp p`, Ω = ℚ̄_p, ℓ = p.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.PadicHodge.PeriodRings.DeRhamPeriods` and `Lib.PadicHodge.TateSen` for sources.
 -/
+
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
 
 @[expose] public section
 
@@ -53,7 +55,8 @@ section CpIntegers
 
 open Ideal WittVector Metric Perfection PadicComplex RingHom Valuation Valued ValuationRing
 
-namespace New.Variety
+namespace PadicHodge.Variety
+open Existence.Variety FormalSeries.Variety NumberFields.Variety
 
 variable {p : ℕ} [Fact p.Prime]
   {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] [Fact ¬IsUnit (p : R)]
@@ -283,7 +286,7 @@ instance : IsAdicComplete (span {(p : OC)}) OC := by
 has a root in `O_C`. -/
 instance : IsAbsIntegrallyClosed OC := .of_isIntegrallyClosedIn ℂ_[p]
 
-end New
+end PadicHodge
 
 end CpIntegers
 
@@ -300,7 +303,8 @@ section AxTheorem
 open Polynomial Finset IsAlgClosed IsPrimitiveRoot IsUltrametricDist Multiset Nat PadicComplex Real
   UniformSpace.Completion IntermediateField InfiniteGalois Padic
 
-namespace New.Period
+namespace PadicHodge.Period
+open NumberFields.Period
 
 variable {p : ℕ} [Fact p.Prime]
   {F : Type*} [NormedField F] [IsUltrametricDist F] {ζ : F}
@@ -474,7 +478,7 @@ lemma exists_algebraic_of_fixed_near_one {x : ℂ_[p]} (hx : ∀ᶠ g : Gp p in 
     (E.toSubmodule.map toComplL.toLinearMap).closed_of_finiteDimensional.closure_subset h_closure
   exact ⟨y, hy.symm⟩
 
-end New.Period
+end PadicHodge.Period
 
 end AxTheorem
 

@@ -10,6 +10,8 @@ The level determines the number of frame vectors and the copies of each that are
 available for the sharpness argument.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Polynomial Finset ComplexConjugate NumberField

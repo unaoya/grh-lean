@@ -5,13 +5,15 @@ public import Foundations.PowerSeries.General.Algebra.SeriesBounds
 
 /-! # Coefficient bounds for substitution of integral power series -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section LargestCoefficient
 
 open Finset MvPowerSeries IsUltrametricDist Finsupp
 
-namespace New
+namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime] {I X : Type} [Fintype X]
 
@@ -106,6 +108,6 @@ lemma norm_coeff_subst_mul_le_monomialCoeffMax [Fintype I] {f : I → MvPowerSer
     le_sup' (fun m ↦ ‖a m‖) (mem_boundedMonomials.2 hd_deg)
   simpa only [one_mul] using norm_mul_le_of_le h_coeff h_le
 
-end New
+end ThetaFunction
 
 end LargestCoefficient

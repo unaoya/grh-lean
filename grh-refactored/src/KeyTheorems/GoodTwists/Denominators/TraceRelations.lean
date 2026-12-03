@@ -12,8 +12,8 @@ public import KeyTheorems.GoodTwists.LocalLoss.TateDualBound
 The trace relations give block diagonal lattices for representations with the trace of a
 twisted main summand plus `t` powers of the cyclotomic character. The local classes of these
 lattices give crystalline colengths and the sum of local defects.
-Here `New.ellVal` is the valuation on `ℚ̄_p` with `ellVal p = 1`, with negative values replaced
-by 0, and `New.inertiaAbove S` is the union of the inertia groups above `S`. The primes
+Here `NumberFields.ellVal` is the valuation on `ℚ̄_p` with `ellVal p = 1`, with negative values replaced
+by 0, and `ClassField.inertiaAbove S` is the union of the inertia groups above `S`. The primes
 `p₀ = D.levelPrime 0` and `p₁ = D.levelPrime 1` give the principal level.
 
 ## Main definitions and results
@@ -28,17 +28,17 @@ by 0, and `New.inertiaAbove S` is the union of the inertia groups above `S`. The
   `dualDefect`.
 
 Notions from other files:
-* `New.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`; their
+* `NumberFields.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`; their
   `normLength` is length over `O`, scaled so that `O/p` has length 1.
-* `New.Selmer.tateTwist`: the rank-one representation `O(-e)`, given by the power `e` of the inverse
-  `New.Selmer.cyclotomicInv` of the cyclotomic character.
+* `Selmer.tateTwist`: the rank-one representation `O(-e)`, given by the power `e` of the inverse
+  `Selmer.cyclotomicInv` of the cyclotomic character.
 * `GoodTwists.Selmer.crystallineColength`: the length of the cocycles of a summand that obey the linear
   relations among the `u x g - 1`, modulo those that obey the crystalline relations above `p`.
-* `GoodTwists.Selmer.IsLiftSetting`: a descent pair `V` (`New.DescentPair`) has the places of the data and
+* `GoodTwists.Selmer.IsLiftSetting`: a descent pair `V` (`ThetaLift.DescentPair`) has the places of the data and
   of the twist `ϑ`, an odd rank `card r ≤ D.r` and an odd difference of ranks `V.rankDiff ≤ D.t`.
   Its type polynomials `c i` are monic squarefree polynomials of degree `card r` over the residue
   fields at the chosen places above `p₀` and `p₁`, with conditions on their roots.
-* `New.Lift.InClass F C U`: the local lattices `Y` such that `Bmax ⊗ Y` is spanned by the periods
+* `PadicHodge.Lift.InClass F C U`: the local lattices `Y` such that `Bmax ⊗ Y` is spanned by the periods
   fixed both near `1` and along the filter `F`, the Hodge–Tate jumps lie in the sets `U`, and every
   polynomial `Q` with `C s Q` kills the inertial element `s` on the periods.
 
@@ -57,15 +57,17 @@ four-dimensional symplectic representations, 2025; Chang–Diamond, Extensions o
 2007.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 
 section RibetElement
 

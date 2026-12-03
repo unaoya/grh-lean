@@ -4,9 +4,11 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Schu
 
 /-! # Products of minors and their Schur coefficients -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New
+namespace SchurModule
 
 open Finset MvPolynomial Matrix Fintype
 
@@ -58,4 +60,4 @@ lemma minorProd_eq_sum (hκ : FitsRanks (fun _ : Φ ↦ n) (fun _ : Φ ↦ n') �
       rw [smul_eval, ← map_nablaBasis C, ← map_detPow C, ← map_mul, ← map_eval, smul_eq_C_mul,
         mul_comm]
 
-end New
+end SchurModule

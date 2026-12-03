@@ -7,38 +7,38 @@ public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMa
 /-!
 # Crystallinity of p-adic cohomology of charted proper schemes and Frobenius congruences
 
-The `p`-adic cohomology `New.Variety.ellAdicCohom` of a proper scheme `Y` is crystalline when `Y` is
-charted (`New.Variety.IsCharted`) over a noetherian ring `R` that maps into the valuation ring of a
+The `p`-adic cohomology `Existence.Variety.ellAdicCohom` of a proper scheme `Y` is crystalline when `Y` is
+charted (`Existence.Variety.IsCharted`) over a noetherian ring `R` that maps into the valuation ring of a
 `p`-adic place of `Ω`, and over `Ω`. A congruence relation Σ n_i [Frob^{a_i} u_i(x)] = 0 between
-maps of proper schemes (`New.Variety.CongruenceRelation`) gives the same relation between the
-operators on `New.Period.Bmax ⊗ Vⁿ(Y)`.
+maps of proper schemes (`Existence.Variety.CongruenceRelation`) gives the same relation between the
+operators on `PadicHodge.Period.Bmax ⊗ Vⁿ(Y)`.
 
 ## Overview of this theory
 
 Let `R` be a commutative ring and `Ω` a fixed algebraic closure of `ℚ` that is an `R`-algebra. Call
-a scheme charted over a ring if it is built from charts étale over tori (`New.Variety.IsCharted`).
-Let `Vⁿ(Y)` be `New.Variety.ellAdicCohom` for `ℓ = p`, that is, `ℚ_p ⊗ Hⁿ(Y_Ω, ℤ_p)`. A place above
+a scheme charted over a ring if it is built from charts étale over tori (`Existence.Variety.IsCharted`).
+Let `Vⁿ(Y)` be `Existence.Variety.ellAdicCohom` for `ℓ = p`, that is, `ℚ_p ⊗ Hⁿ(Y_Ω, ℤ_p)`. A place above
 `p` is given by a valuation ring `A` of `Ω` containing the image of `R`.
 
-* `New.Variety.finite_and_primitive_comparison`: let `Y` be proper over `R` and charted over an
+* `Existence.Variety.finite_and_primitive_comparison`: let `Y` be proper over `R` and charted over an
   algebraically closed field `Ω` mapping to `ℂ_p`. Let `M` be a module over the tilt `O♭` of
   `O_{ℂ_p}`, with `B ↦ B ⊗ M` acyclic along tilting at perfect `O♭`-algebras. Then the cohomology of
   `Y_Ω` commutes with flat extension of coefficients, and each `Hⁿ(Y_Ω, 𝔽_p)` is finite. If also `R`
   maps compatibly to `O_{ℂ_p}`, the cohomology of `Y_Ω` with coefficients (locally constant `O♭`)
   `⊗ M` maps bijectively to that of `S ↦ Y(S)`. Here `S` runs over the `p`-adic test rings
-  (`New.Variety.PadicTest`), with coefficients `S♭ ⊗ M`.
-* `New.Variety.exists_period_map`: let `R` map to `O_{ℂ_p}` compatibly with an embedding `Ω → ℚ̄_p`.
+  (`Existence.Variety.PadicTest`), with coefficients `S♭ ⊗ M`.
+* `Existence.Variety.exists_period_map`: let `R` map to `O_{ℂ_p}` compatibly with an embedding `Ω → ℚ̄_p`.
   Let `S` be a `p`-torsion-free, `p`-adically complete `A_inf`-algebra and `K` a flat `S`-algebra
   over `ℚ_p`, as in `IsPeriodRingPair`. There are `K`-linear maps from `K ⊗ Vⁿ(Y)` to `Hⁿ` of
   `T ↦ Y(T)` on test rings `T`, with coefficients built from `K` and `W(T♭)`. These maps are natural
   and Galois-compatible. They are bijective when `Y` is proper and charted over `Ω`.
-* `New.Variety.ellAdicCohom.isCrystalline_and_linearFrob_rel`: let `R` be noetherian, `K` a field,
+* `Existence.Variety.ellAdicCohom.isCrystalline_and_linearFrob_rel`: let `R` be noetherian, `K` a field,
   and `Y` proper and charted over `R` and over `Ω`. Then the decomposition group of `A` over `K`
   acts crystallinely on `Vⁿ(Y)`. Let `W` be proper and charted over `Ω`, with maps `uᵢ : W ⟶ Y`.
   Suppose that `∑ mᵢ [Frob^{aᵢ}(uᵢ x)] = 0` at the field-valued points `x` of the special fibre of
   `W`. Suppose also that each `γᵢ` in the decomposition group acts on the residue field as
   `x ↦ x ^ (1/p^aᵢ)`. Then `∑ mᵢ uᵢ^* ∘ linearFrob(γᵢ, aᵢ) = 0` on `Bmax ⊗ Vⁿ(Y)`.
-* `New.Variety.exists_hasHodgeTateWeight`: let `Y` be proper, smooth of relative dimension `d` and
+* `Existence.Variety.exists_hasHodgeTateWeight`: let `Y` be proper, smooth of relative dimension `d` and
   charted over `Ω`. Let `E` be a field between `R` and `Ω`, and let `E → k → ℚ̄_p` be compatible,
   with a section `ε` of `k → ℚ̄_p`. Fix `h`, a proper `W`, and a class `x` in degree-`q` Hodge
   cohomology of `Y` over `E`. Then there are `v` in `ℂ_p ⊗ V^(q+h)(Y)` and an `ε`-semilinear map `Θ`
@@ -58,17 +58,17 @@ Hodge–Tate map.
 
 ## Main definitions and results
 
-* `New.Variety.exists_cancels_frobPow_locally`: if p divides a power of z and a fixed power of z
+* `Existence.Variety.exists_cancels_frobPow_locally`: if p divides a power of z and a fixed power of z
   divides the image of 𝔴, then near each maximal ideal of a test the relation holds modulo z.
 
 Notions from other files:
-* `New.Variety.Cancels`: the integers m_i add up to zero on every fibre of a family v_i, that is, Σ
+* `Existence.Variety.Cancels`: the integers m_i add up to zero on every fibre of a family v_i, that is, Σ
   m_i [v_i] = 0 in the free abelian group on the v_i.
-* `New.Variety.CongruenceRelation`: Σ m_i [F_i u_i(x)] = 0 (`New.Variety.Cancels`) for every point x
+* `Existence.Variety.CongruenceRelation`: Σ m_i [F_i u_i(x)] = 0 (`Existence.Variety.Cancels`) for every point x
   of W in a field of characteristic p that kills 𝔴, where F_i is the a_i-th iterate of Frobenius.
-* `New.Period.Bmax`: The period ring B = B^+[1/μ] (Colmez's B_max, not Fontaine's B_cris), over
+* `PadicHodge.Period.Bmax`: The period ring B = B^+[1/μ] (Colmez's B_max, not Fontaine's B_cris), over
   which crystalline representations are defined.
-* `New.Period.linearFrob`: β_{s,m}: a chosen B-linear endomorphism of B⊗T agreeing with φ^m
+* `PadicHodge.Period.linearFrob`: β_{s,m}: a chosen B-linear endomorphism of B⊗T agreeing with φ^m
   j(s) ⊗ ρ(s) on D_pcris(T), if one exists (arbitrary otherwise).
 
 ## Relation to the literature
@@ -86,9 +86,11 @@ cohomology I, 1983, Invent. Math. 72.
 ## A Frobenius relation on p-adic tests modulo an element of O_C
 
 A congruence relation Σ n_i [Frob^{a_i} u_i(x)] = 0 between maps u_i : W → Y of proper R-schemes,
-known at points x in fields that kill an ideal 𝔴 (`New.Variety.CongruenceRelation`), is carried over
-to points with values in p-adic tests (`New.Variety.PadicTest`), modulo an element z of O_C.
+known at points x in fields that kill an ideal 𝔴 (`Existence.Variety.CongruenceRelation`), is carried over
+to points with values in p-adic tests (`Existence.Variety.PadicTest`), modulo an element z of O_C.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
 
 @[expose] public section
 
@@ -96,10 +98,11 @@ section DenseRelation
 
 open CategoryTheory AlgebraicGeometry Ideal CommRingCat Finset Quotient Spec ULift Fact Pi
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Let `φ` map `T` to a valuation ring, and let `x` be neither zero nor a unit. If the product of
 `n` ideals `𝔮 l` lies in `α` and `x ^ (n + 1)` divides `φ α`, then `x` divides `φ (𝔮 l)` for
 some `l`. -/
-lemma New.Variety.exists_factor_forall_dvd {T V J : Type*} [CommRing T] [CommRing V] [IsDomain V]
+lemma Existence.Variety.exists_factor_forall_dvd {T V J : Type*} [CommRing T] [CommRing V] [IsDomain V]
     [ValuationRing V] [Fintype J] (φ : T →+* V) {α : Ideal T} {𝔮 : J → Ideal T}
     (h𝔮 : ∏ l : J, 𝔮 l ≤ α) {x : V} (hx_ne : x ≠ 0) (hx_nonunit : ¬IsUnit x)
     (hα : ∀ r ∈ α, x ^ (Fintype.card J + 1) ∣ φ r) :
@@ -116,9 +119,10 @@ lemma New.Variety.exists_factor_forall_dvd {T V J : Type*} [CommRing T] [CommRin
     (hα _ (h𝔮 (prod_mem_prod fun l _ ↦ hr_mem l))).trans h_prod_dvd
   exact Nat.not_succ_le_self _ ((pow_dvd_pow_iff hx_ne hx_nonunit).mp pow_succ_dvd)
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- In a noetherian ring `T`, every ideal `α` contains a product of finitely many primes, each
 containing `α`. -/
-lemma New.Variety.exists_primes_over_prod_le {T : Type} [CommRing T] [IsNoetherianRing T]
+lemma Existence.Variety.exists_primes_over_prod_le {T : Type} [CommRing T] [IsNoetherianRing T]
     (α : Ideal T) :
     ∃ (J : Type) (_ : Fintype J) (𝔮 : J → Ideal T),
       (∀ l : J, (𝔮 l).IsPrime) ∧ (∀ l : J, α ≤ 𝔮 l) ∧ ∏ l : J, 𝔮 l ≤ α := by
@@ -132,6 +136,7 @@ lemma New.Variety.exists_primes_over_prod_le {T : Type} [CommRing T] [IsNoetheri
   refine le_trans (le_comap_of_map_le ?_) ((comap_mono hZ).trans mk_ker.le)
   exact (map_prod (mapHom _) ..).trans_le (prod_le_prod fun _ _ ↦ map_comap_le)
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Let `Y` be proper over `Spec R`, and let `u i : W ⟶ Y` be maps over `Spec R` with integers `n i`
 and exponents `a i`. Assume `CongruenceRelation n 𝔴 p a u`: at every field-valued point of `W` of
 characteristic `p` killing `𝔴`, the points `u i` twisted by `Frob^(a i)` satisfy `∑ n i • [·] = 0`.
@@ -140,7 +145,7 @@ contains the image of `𝔴` under `R → T` and has `p = 0` in `T ⧸ 𝔭`, th
 `Spec (T ⧸ 𝔭) ⟶ Y.left` given by `u i ∘ t`, precomposed with the quotient `T → T ⧸ 𝔭` followed by
 `frobPow` with exponent `a i` (the map `x ↦ x ^ p ^ a i`), satisfy `Cancels n`, that is,
 `∑ n i • [·] = 0` in the free abelian group on such morphisms. -/
-lemma New.Variety.cancels_quotient_of_congruenceRelation {p : ℕ} [ThePrime p] {R : CommRingCat.{0}}
+lemma Existence.Variety.cancels_quotient_of_congruenceRelation {p : ℕ} [ThePrime p] {R : CommRingCat.{0}}
     {W Y : Over (Spec R)} {I : Type*} [Fintype I] {n : I → ℤ} {a : I → ℕ} {u : I → (W ⟶ Y)}
     [IsProper Y.hom] {𝔴 : Ideal R} (h_cong : CongruenceRelation n 𝔴 p a u) {T : CommRingCat.{0}}
     (t : Spec T ⟶ W.left) (𝔭 : Ideal T) [𝔭.IsPrime] (h𝔴 : 𝔴.map (Spec.preimage (t ≫ W.hom)).hom ≤ 𝔭)
@@ -175,11 +180,12 @@ lemma New.Variety.cancels_quotient_of_congruenceRelation {p : ℕ} [ThePrime p] 
   -- `-ofHom_comp` keeps the two `Spec.map` factors apart, so that `frob_comm` applies.
   simpa [reassoc_of% frob_comm, -ofHom_comp] using heq
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Let `Y` be proper and let the relation `CongruenceRelation` hold. Let `t : Spec T ⟶ W` be a
 point and `𝔮` a prime of `T` that contains `p` and the image of `𝔴`. Let a point `x` of `W` in `S`
 factor as `Spec β ≫ t`, and let `ρ : S → D`, with `p = 0` in `D`, kill `β 𝔮`. Then the relation
-holds (`New.Variety.Cancels`) at the points `Frob^{a_i} ∘ ρ` of `u_i(x)`. -/
-lemma New.Variety.cancels_frobPow_comp_of_spec_map_comp_eq {p : ℕ} [ThePrime p]
+holds (`Existence.Variety.Cancels`) at the points `Frob^{a_i} ∘ ρ` of `u_i(x)`. -/
+lemma Existence.Variety.cancels_frobPow_comp_of_spec_map_comp_eq {p : ℕ} [ThePrime p]
     {R : CommRingCat.{0}} {W Y : Over (Spec R)} {I : Type*} [Fintype I] {n : I → ℤ} {a : I → ℕ}
     {u : I → (W ⟶ Y)} [IsProper Y.hom] {𝔴 : Ideal R} (h_cong : CongruenceRelation n 𝔴 p a u)
     {T S : CommRingCat.{0}} (t : Spec T ⟶ W.left) (𝔮 : Ideal T) [𝔮.IsPrime]
@@ -204,17 +210,18 @@ lemma New.Variety.cancels_frobPow_comp_of_spec_map_comp_eq {p : ℕ} [ThePrime p
   exact (cancels_quotient_of_congruenceRelation h_cong t 𝔮 h𝔴 hp𝔮).mono fun _ _ ↦
     (Spec.map (ofHom (Ideal.Quotient.lift 𝔮 (ρ.comp β.hom) h_ρβ_eq_zero)) ≫= ·)
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety in
 /-- Let R be a noetherian ring with a map to O_C, W and Y proper over R, `u i : W ⟶ Y` maps with
 integer weights `n i`, and p ∈ 𝔴. Suppose `∑ n i [u i(x) ∘ F^{a i}] = 0` as a formal sum of points
 whenever x is a point of W over a field of characteristic p that kills 𝔴, with F the p-th power map
-(`New.Variety.CongruenceRelation`). Then there is an M for which the following holds, for every z in
+(`Existence.Variety.CongruenceRelation`). Then there is an M for which the following holds, for every z in
 O_C such that (a) p divides a power of z and (b) z^{M+1} divides the image of every element of 𝔴.
 For every point x of W in a p-adic test (a product of cells `c.Cell i`, which are valuation rings in
 which p ≠ 0, with a map from O_C = `OC`, the valuation ring of ℂ_p) and every maximal ideal m of its
 ring, there is b ∉ m with the following property. For every ring D in which p = 0 and every ring map
 ρ to D that inverts b and kills the image of z, `∑ n i [u i ∘ x ∘ Spec(F^{a i} ∘ ρ)] = 0`
-(`New.Variety.Cancels`). -/
-lemma New.Variety.exists_cancels_frobPow_locally {p : ℕ} [ThePrime p] {R : Type} [CommRing R]
+(`Existence.Variety.Cancels`). -/
+lemma Existence.Variety.exists_cancels_frobPow_locally {p : ℕ} [ThePrime p] {R : Type} [CommRing R]
     [Algebra R OC] {W Y : Over (Spec ⟨R⟩)} {I : Type*} [Fintype I] (n : I → ℤ) (a : I → ℕ)
     (u : I → (W ⟶ Y)) [IsNoetherianRing R] [IsProper Y.hom] [IsProper W.hom] (𝔴 : Ideal R)
     (hp : ↑p ∈ 𝔴) (h_cong : CongruenceRelation n 𝔴 p a u) :
@@ -294,14 +301,15 @@ end DenseRelation
 /-!
 ## Crystallinity and the Frobenius congruence relation
 
-The period map of `New.Variety.exists_period_map` identifies `Bmax ⊗ Vⁿ(Y)` with cohomology on
+The period map of `Existence.Variety.exists_period_map` identifies `Bmax ⊗ Vⁿ(Y)` with cohomology on
 `p`-adic tests. The classes that come from points over the period ring modulo its ideal
-`New.Variety.pdIdeal` span it (`New.Variety.span_range_crysComparison_pull_eq_top`). On such classes
+`Existence.Variety.pdIdeal` span it (`Existence.Variety.span_range_crysComparison_pull_eq_top`). On such classes
 an operator is determined by how it moves those points. The trivial relation `[y] - [y] = 0` gives
 Galois invariance.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety Selmer.Variety UnitaryGroups.Variety
 
 open CategoryTheory AlgebraicGeometry TensorProduct Ideal WittVector Period Fact CharP Comparison
   Algebra.TensorProduct ConcreteCategory PadicTest ModuleCat.Algebra MulSemiringAction Function
@@ -420,7 +428,7 @@ private lemma pow_pow_eq_of_isWeilPair {p : ℕ} [ThePrime p] {R : CommRingCat} 
   obtain ⟨r⟩ := z
   refine Ideal.Quotient.eq.mpr ?_
   simpa [← map_inv, h𝔭, hj, norm_sub_rev] using
-    hs.2 _ ((New.intQpBar p).valuation_le_one ⟨_, hR r⟩)
+    hs.2 _ ((NumberFields.intQpBar p).valuation_le_one ⟨_, hR r⟩)
 
 /-- Let `k` be a perfect domain of characteristic `p` and `πk : R →+* k`. The ring map
 `R → W(k) ⧸ pdIdeal W(k)` that sends `z` to the class of the Teichmüller lift of `πk z`. -/
@@ -829,4 +837,4 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p : ℕ} [ThePrime p] {R : 
     sum_linearFrob_apply_eq_zero hσ hj (algebraMap R k) hr V n (hJ n) h_zar hV_dense C h_crys
       h_fixed h_action h_pow u a γ m hW x hx_zero (hM x N hN hx_dvd) z⟩
 
-end New.Variety
+end Existence.Variety

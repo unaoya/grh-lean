@@ -23,9 +23,11 @@ this section only `IsNearCellRepresentativeWithBesselFactor.eq_of_frameImage_eq`
 a primitive 5040th root of unity in `E`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section MiddleRelation
 
@@ -33,7 +35,7 @@ open Matrix Finset Pointwise Fin
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
   {c : S.Classes} {γ : S.G E} {j : Fin (𝔰.ϱ + 2)}

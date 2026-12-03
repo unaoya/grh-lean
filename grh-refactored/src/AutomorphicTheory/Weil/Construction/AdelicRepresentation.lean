@@ -9,48 +9,48 @@ public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddin
 /-!
 # The adelic Weil representation on 𝒮(V) and its theta functional
 
-The adelic Heisenberg datum β = `New.adelicHeisenberg E s` on `𝔸 ^ n`, with vacuum function e =
-`New.vacuumFn`, splits into a real and a finite part. The data of the adelic Weil representation
-(measure, multiplier Δ and action of the adelic unitary group `New.G E s`) are built as products of
-the real and the finite data. For a hermitian space with a point `V` (`New.Space`), the space
-`New.𝒮 V`, whose vectors are also called data, is the model `Model (adelicHeisenberg E s)`. It
-carries the Heisenberg operators `New.Space.ϱ` (`ρ x` or `heisenbergOp x` on the model), the Weil
-representation `New.Space.ω`, the inner product `New.Space.dataInner` (`⟨·, ·⟩`, conjugate linear on
-the left) and the vacuum `New.Space.vacElem`. A theta functional is a bounded functional on the
-model that is invariant under the rational vectors `New.Space.ratVectors` and normalised;
-`New.Space.θ` is a definite choice of one. A vector `f : 𝒮 V` applied to `x` is its theta function
+The adelic Heisenberg datum β = `CyclotomicTower.adelicHeisenberg E s` on `𝔸 ^ n`, with vacuum function e =
+`CyclotomicTower.vacuumFn`, splits into a real and a finite part. The data of the adelic Weil representation
+(measure, multiplier Δ and action of the adelic unitary group `UnitaryGroups.G E s`) are built as products of
+the real and the finite data. For a hermitian space with a point `V` (`UnitaryGroups.Space`), the space
+`Weil.𝒮 V`, whose vectors are also called data, is the model `Model (adelicHeisenberg E s)`. It
+carries the Heisenberg operators `UnitaryGroups.Space.ϱ` (`ρ x` or `heisenbergOp x` on the model), the Weil
+representation `UnitaryGroups.Space.ω`, the inner product `UnitaryGroups.Space.dataInner` (`⟨·, ·⟩`, conjugate linear on
+the left) and the vacuum `UnitaryGroups.Space.vacElem`. A theta functional is a bounded functional on the
+model that is invariant under the rational vectors `UnitaryGroups.Space.ratVectors` and normalised;
+`UnitaryGroups.Space.θ` is a definite choice of one. A vector `f : 𝒮 V` applied to `x` is its theta function
 θ(ϱ(x) f), not the integrable function `f.1 x = ⟨ϱ(x) vac, f⟩`.
 
 ## Main definitions and results
 
-* `New.adelicSum`: multiplication by the idele `New.WeilData.scaleIdele` identifies complex
+* `Weil.adelicSum`: multiplication by the idele `Weil.WeilData.scaleIdele` identifies complex
   coordinates, indexed by pairs (infinite place, index), times finite adelic vectors with `𝔸 ^ n`.
-  The bicharacter and `New.vacuumFn` become products of those of `New.Fock.realHeisenberg` and
-  `New.stdLattice.finHeisenberg` (`New.Heisenberg.OrthogonalSum`). This scaling turns the adelic
-  Gaussian into the standard one (`New.WeilData.conj_scaleIdele_mul`).
-* `New.adelicAction`: the adelic unitary group `New.G` acts on `𝔸 ^ n` by matrices, keeping the
-  bicharacter and the measure, and `Δ` satisfies the identity of `New.Heisenberg.MultiplierAction`
+  The bicharacter and `CyclotomicTower.vacuumFn` become products of those of `Weil.Fock.realHeisenberg` and
+  `Weil.stdLattice.finHeisenberg` (`Weil.Heisenberg.OrthogonalSum`). This scaling turns the adelic
+  Gaussian into the standard one (`Weil.WeilData.conj_scaleIdele_mul`).
+* `Weil.adelicAction`: the adelic unitary group `UnitaryGroups.G` acts on `𝔸 ^ n` by matrices, keeping the
+  bicharacter and the measure, and `Δ` satisfies the identity of `Weil.Heisenberg.MultiplierAction`
   with trivial cocycle.
-* `New.Space.omega_rho`, `New.Space.dataInner_omega`, `New.Space.dataInner_vacElem_omega_vacElem`:
+* `UnitaryGroups.Space.omega_rho`, `UnitaryGroups.Space.dataInner_omega`, `UnitaryGroups.Space.dataInner_vacElem_omega_vacElem`:
   `ω g` takes `ϱ x` to `ϱ (g x)`, keeps the inner product, and has overlap `(conj (Δ g))⁻¹` with the
   vacuum.
-* `New.Space.exists_isThetaFunctional`, `New.Space.IsThetaFunctional.eq_smul`: a theta functional
+* `UnitaryGroups.Space.exists_isThetaFunctional`, `UnitaryGroups.Space.IsThetaFunctional.eq_smul`: a theta functional
   exists, and every invariant functional is a multiple of it.
-* `New.Space.dataInner_eq_quotMean`, `New.Space.hasSum_dataInner`: the inner product as a mean of
+* `UnitaryGroups.Space.dataInner_eq_quotMean`, `UnitaryGroups.Space.hasSum_dataInner`: the inner product as a mean of
   theta functions, and the product of two theta values as a sum of inner products.
 
 Notions from other files:
-* `New.adelicHeisenberg`: the Heisenberg datum on adelic n-space with bicharacter β(x,y)=ψ(½ȷ
+* `CyclotomicTower.adelicHeisenberg`: the Heisenberg datum on adelic n-space with bicharacter β(x,y)=ψ(½ȷ
   h(y,x)), h being the standard hermitian form of signs s and ȷ = −ȷ̄ the element `j` of the Weil
   data.
-* `New.Heisenberg.OrthogonalSum`: an isomorphism W₁ × W₂ ≃ W along which the bicharacter and the
+* `Weil.Heisenberg.OrthogonalSum`: an isomorphism W₁ × W₂ ≃ W along which the bicharacter and the
   vacuum function of W are the products of those of W₁ and W₂.
-* `New.Heisenberg.MultiplierAction`: an action of a group on W that keeps β and the measure, with a
+* `Weil.Heisenberg.MultiplierAction`: an action of a group on W that keeps β and the measure, with a
   multiplier Δ that satisfies the cocycle identity of the Weil representation.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
-  equal to diag(s) at the infinite places and 1 at the finite places; `New.Space.vecAtPoint` sends
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+  equal to diag(s) at the infinite places and 1 at the finite places; `UnitaryGroups.Space.vecAtPoint` sends
   y in E^n to the adelic vector x⁻¹y.
-* `New.Heisenberg.IsVacuum.Model`: the space of integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y),
+* `Weil.Heisenberg.IsVacuum.Model`: the space of integrable v with v(x) = ∫ v(y) β(y,x) e(x−y) dμ(y),
   as a type.
 
 ## Relation to the literature
@@ -58,11 +58,13 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-! ## The adelic Heisenberg datum as sum of its real and finite parts -/
 
@@ -84,7 +86,7 @@ lemma WeilData.conj_scaleIdele_mul (w : InfinitePlace E) :
 open scoped Classical in
 /-- The isomorphism (y,z) ↦ κ·(y,z), κ = `scaleIdele E`, from complex coordinates y (indexed by
 pairs (infinite place, index)) times finite adelic vectors z onto 𝔸^n. Along it the bicharacter β of
-`adelicHeisenberg E s` and `New.vacuumFn` are the products of the real ones, for the signs
+`adelicHeisenberg E s` and `CyclotomicTower.vacuumFn` are the products of the real ones, for the signs
 `realSigns E s`, and the finite ones. -/
 def adelicSum :
     (adelicHeisenberg E s).OrthogonalSum (realHeisenberg (realSigns E s))
@@ -118,7 +120,7 @@ def adelicSum :
 
 variable {E s}
 
-/-- Along `New.adelicSum` the matrix of `g` acts on the complex coordinates by the block diagonal
+/-- Along `Weil.adelicSum` the matrix of `g` acts on the complex coordinates by the block diagonal
 matrix `blockU g.1` of its infinite components `g.1 w`, and on the finite adelic vector by its
 finite component `g.2`. -/
 lemma adeleMatrix_mulVec_adelicSum (g : G E s) (y : (InfinitePlace E × n → ℂ) × (n → 𝔸f E)) :
@@ -133,11 +135,11 @@ end AdelicSum
 /-!
 ## Multiplier, vacuum measure and action of the adelic unitary group
 
-* `New.weilMultiplier`: the multiplier `Δ`, the product of the real ones `New.Fock.realMultiplier`
-  and the finite one `New.finMultiplier`.
-* `New.vacuumMeasure`, `New.isVacuum_vacuumFn`: a Haar measure on `𝔸 ^ n` for which
-  `New.vacuumFn` is a vacuum.
-* `New.adelicAction`: the action of `New.G E s` by matrices, with multiplier `Δ`.
+* `Weil.weilMultiplier`: the multiplier `Δ`, the product of the real ones `Weil.Fock.realMultiplier`
+  and the finite one `Weil.finMultiplier`.
+* `Weil.vacuumMeasure`, `Weil.isVacuum_vacuumFn`: a Haar measure on `𝔸 ^ n` for which
+  `CyclotomicTower.vacuumFn` is a vacuum.
+* `Weil.adelicAction`: the action of `UnitaryGroups.G E s` by matrices, with multiplier `Δ`.
 -/
 
 section AdelicAction
@@ -151,22 +153,22 @@ variable {E : Type*} [Field E] [CMType E] [WeilArithmeticData E]
 
 /-- The multiplier Δ(g) = Δ_f(g_f) ∏_w conj(det d_w) of an element g of the adelic unitary group
 `G E s`: the product runs over the infinite places w, d_w is the block of g_w on the coordinates of
-sign −1, and Δ_f is `New.finMultiplier`, the multiplier of the action `finAction` on finite adelic
+sign −1, and Δ_f is `Weil.finMultiplier`, the multiplier of the action `finAction` on finite adelic
 vectors. -/
 def weilMultiplier : ℂ := (∏ w : InfinitePlace E, realMultiplier (g.1 w)) * finMultiplier g.2
 
 set_option synthInstance.maxSize 999
 
-/-- The Haar measure on 𝔸^n that is the image of the product of `New.Fock.normalizedVolume` and
-`New.latticeMeasure` under the isomorphism `New.adelicSum` from real and finite coordinates. The
+/-- The Haar measure on 𝔸^n that is the image of the product of `Analysis.Fock.normalizedVolume` and
+`Weil.latticeMeasure` under the isomorphism `Weil.adelicSum` from real and finite coordinates. The
 isomorphism does not depend on the signs, so the signs `1` are used. -/
 def vacuumMeasure : Measure (n → 𝔸 E) :=
   ((normalizedVolume (InfinitePlace E × n)).prod (latticeMeasure E n)).map (adelicSum E 1).equiv
   deriving IsAddHaarMeasure
 
-/-- The function `New.vacuumFn` (Gaussian at infinity times twisted lattice indicator at finite
-places) is a vacuum, in the sense of `New.Heisenberg.IsVacuum`, for the bicharacter β of signs s and
-the measure `New.vacuumMeasure`: it is the product of a real and a finite vacuum. -/
+/-- The function `CyclotomicTower.vacuumFn` (Gaussian at infinity times twisted lattice indicator at finite
+places) is a vacuum, in the sense of `Weil.Heisenberg.IsVacuum`, for the bicharacter β of signs s and
+the measure `Weil.vacuumMeasure`: it is the product of a real and a finite vacuum. -/
 instance isVacuum_vacuumFn : (adelicHeisenberg E s).IsVacuum vacuumMeasure vacuumFn :=
   (adelicSum E s).isVacuum
 
@@ -189,10 +191,10 @@ end
 
 /-- The multiplier of `g⁻¹` is the complex conjugate of the multiplier of `g`. -/
 lemma weilMultiplier_inv : weilMultiplier g⁻¹ = starRingEnd ℂ (weilMultiplier g) := by
-  simp [New.weilMultiplier, realMultiplier, finMultiplier_inv, ← principalMinor_coe_inv]
+  simp [Weil.weilMultiplier, realMultiplier, finMultiplier_inv, ← principalMinor_coe_inv]
 
 /-- The continuous, β- and measure-preserving action of the adelic unitary group on 𝔸^n by matrices.
-Its multiplier is `New.weilMultiplier`. The finite action `A` with multiplier
+Its multiplier is `Weil.weilMultiplier`. The finite action `A` with multiplier
 `finMultiplier` supplies the finite part of the cocycle identity. -/
 @[simps Δ]
 def adelicActionOfFiniteAction
@@ -200,7 +202,7 @@ def adelicActionOfFiniteAction
       stdLattice.finVac (Gf E n))
     (hΔ : A.Δ = finMultiplier) :
     (adelicHeisenberg E s).MultiplierAction vacuumMeasure vacuumFn (G E s) where
-  Δ := New.weilMultiplier
+  Δ := Weil.weilMultiplier
   beta_smul := by simp [adelicHeisenberg, adeleMatrix, ↓form_mulVec_mulVec]
   measurePreserving g :=
     -- Along `adelicSum` the action is the product of the real and the finite action.
@@ -211,7 +213,7 @@ def adelicActionOfFiniteAction
   continuous_delta := by
     have h_fin : Continuous (finMultiplier : Gf E n → ℂ) := hΔ ▸ A.continuous_delta
     exact Continuous.mul (by fun_prop [realMultiplier]) h_fin.snd'
-  Δ_one := by simp [New.weilMultiplier, realMultiplier, finMultiplier_eq_one_of_mem]
+  Δ_one := by simp [Weil.weilMultiplier, realMultiplier, finMultiplier_eq_one_of_mem]
   Δ_inv := weilMultiplier_inv
   cocycle g h := by
     -- Multiply the cocycle identities of the real and of the finite action. Along `adelicSum` the
@@ -220,7 +222,7 @@ def adelicActionOfFiniteAction
     rw [hΔ] at h_fin
     have h_mul := congr_arg₂ (· * ·)
       ((realAction (realSigns E s)).cocycle (blockU g.1) (blockU h.1)) h_fin
-    simpa only [New.weilMultiplier, ← realMultiplier_blockU, ← map_mul, ← map_inv,
+    simpa only [Weil.weilMultiplier, ← realMultiplier_blockU, ← map_mul, ← map_inv,
       smul_eq_adeleMatrix_mulVec, ← map_add, OrthogonalSum.beta_equiv, realAction,
       (adelicSum E s).integral_eq_integral_prod, adeleMatrix_mulVec_adelicSum,
         OrthogonalSum.vac_equiv,
@@ -247,11 +249,11 @@ lemma weilMultiplier_ne_zero : weilMultiplier g ≠ 0 := by
 
 end AdelicAction
 
-end New
+end Weil
 
 /-! ## The space 𝒮(V) and its operators -/
 
-namespace New
+namespace Weil
 
 open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
   Complex
@@ -268,17 +270,18 @@ under the L¹ norm; it depends only on the signs of V. -/
 def 𝒮 (_ : Space E n s) : Type _ := Model (adelicHeisenberg E s)
   deriving NormedAddCommGroup, NormedSpace ℂ, CompleteSpace
 
-namespace Space
+section  -- declarations of `UnitaryGroups.Space`
+open UnitaryGroups.Space
 
 /-- The Heisenberg representation y ↦ ϱ(y) of (𝔸^n, β) on the Banach space 𝒮(V). -/
-def heisenbergRep : (adelicHeisenberg E s).Rep (𝒮 V) := IsVacuum.heisenbergRep
+def _root_.UnitaryGroups.Space.heisenbergRep : (adelicHeisenberg E s).Rep (𝒮 V) := IsVacuum.heisenbergRep
 
 /-- The Heisenberg operator of an adelic vector `y` on `𝒮 V`. -/
-abbrev ϱ : 𝒮 V →L[ℂ] 𝒮 V := V.heisenbergRep.ρ y
+abbrev _root_.UnitaryGroups.Space.ϱ : 𝒮 V →L[ℂ] 𝒮 V := V.heisenbergRep.ρ y
 
 /-- The representation `ω(g)c = Δ(g) ∫ c(y) ϱ(gy) vac dy` obtained from a
 finite action `A` with multiplier `finMultiplier`. -/
-def omegaWithFiniteAction
+def _root_.UnitaryGroups.Space.omegaWithFiniteAction
     (A : (stdLattice.finHeisenberg E n).MultiplierAction (latticeMeasure E n)
       stdLattice.finVac (Gf E n))
     (hΔ : A.Δ = finMultiplier) : G E s →* 𝒮 V →L[ℂ] 𝒮 V :=
@@ -286,16 +289,16 @@ def omegaWithFiniteAction
 
 /-- The bounded sesquilinear form ⟨c, c′⟩ = ∫ c̄ c′ over 𝔸^n on 𝒮(V), on the underlying integrable
 functions, conjugate-linear in the first variable. -/
-def dataInner : 𝒮 V →L⋆[ℂ] 𝒮 V →L[ℂ] ℂ := modelInner
+def _root_.UnitaryGroups.Space.dataInner : 𝒮 V →L⋆[ℂ] 𝒮 V →L[ℂ] ℂ := modelInner
 
 /-- The Heisenberg operators `ϱ x` keep the inner product. -/
-lemma dataInner_rho (f f' : 𝒮 V) : V.dataInner (V.ϱ x f) (V.ϱ x f') = V.dataInner f f' :=
+lemma _root_.UnitaryGroups.Space.dataInner_rho (f f' : 𝒮 V) : V.dataInner (V.ϱ x f) (V.ϱ x f') = V.dataInner f f' :=
   modelInner_heisenbergOp ..
 
 /-- The vacuum: the function e (Gaussian times twisted lattice indicator) as an element of 𝒮(V). -/
-def vacElem : 𝒮 V := IsVacuum.vacElem
+def _root_.UnitaryGroups.Space.vacElem : 𝒮 V := IsVacuum.vacElem
 
-end Space
+end
 
 /-! ### Real and finite coordinates -/
 
@@ -376,22 +379,34 @@ lemma vacuumFn_eq_prod : vacuumFn x = ∏ i : n, vacuumFn fun _ : Unit ↦ x i :
 
 end ArithmeticModel
 
-namespace Space
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
+  Complex
+open scoped Classical
 
 variable {E : Type*} [Field E] [CMType E] [WeilData E]
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
 
 /-- The Weil representation: the homomorphism from the adelic unitary group to the bounded operators
-on 𝒮(V), ω(g)c = Δ(g) ∫ c(y) ϱ(gy) vac dy, where Δ is `New.weilMultiplier`. -/
+on 𝒮(V), ω(g)c = Δ(g) ∫ c(y) ϱ(gy) vac dy, where Δ is `Weil.weilMultiplier`. -/
 def ω : G E s →* 𝒮 V →L[ℂ] 𝒮 V := weilRep adelicAction
 
-end Space
+end UnitaryGroups.Space
+namespace Weil
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
+  Complex
+open scoped Classical
 
-end New
+end Weil
 
 /-! ## Laws of the Weil representation -/
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Matrix ComplexConjugate Heisenberg.IsVacuum
 
@@ -433,7 +448,7 @@ lemma dataInner_vacElem_vacElem : V.dataInner V.vacElem V.vacElem = 1 := by
       (Heisenberg.IsVacuum.vacElem : Model (adelicHeisenberg E s)) 0 := modelInner_vacElem ..
   simp [h_eval, vacuumFn]
 
-/-- The Heisenberg matrix coefficient of `vacElem` at `y` is the vacuum function `New.vacuumFn` at
+/-- The Heisenberg matrix coefficient of `vacElem` at `y` is the vacuum function `CyclotomicTower.vacuumFn` at
 `y`. -/
 lemma dataInner_vacElem_rho_vacElem : V.dataInner V.vacElem (V.ϱ y V.vacElem) = vacuumFn y := by
   -- Conjugating swaps the arguments, the reproducing property gives the value of the vacuum
@@ -445,7 +460,7 @@ lemma dataInner_vacElem_rho_vacElem : V.dataInner V.vacElem (V.ϱ y V.vacElem) =
 group `G E s`, let `vacElem` be the vacuum vector of `𝒮 V` (a Gaussian times a twisted lattice
 indicator). The matrix coefficient ⟨vac, ω(g) vac⟩ (`dataInner`, conjugate-linear in the first
 variable) equals (conj Δ(g))⁻¹. Here Δ(g) = Δ_f(g_f) ∏_w conj(det d_w) is the multiplier
-`New.weilMultiplier`, with d_w the block of g_w on the coordinates of sign −1. -/
+`Weil.weilMultiplier`, with d_w the block of g_w on the coordinates of sign −1. -/
 lemma dataInner_vacElem_omega_vacElem :
     V.dataInner V.vacElem (V.ω g V.vacElem) = (conj (weilMultiplier g))⁻¹ := by
   -- Pairing with the vacuum evaluates `ω g vacElem` at `0`.
@@ -497,16 +512,21 @@ lemma ext_of_vacElem {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [Com
     DFunLike.congr_fun h_comp (V.ω g⁻¹ f)
   rwa [h_inverse] at h_apply
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 /-!
 ## Existence and uniqueness of theta functionals
 
 The tool is Fourier analysis on the compact quotient of `𝔸^n` by `Λ = V.ratVectors`, whose
-characters are `x ↦ β x (V.vecAtPoint γ) ^ 2`, `γ ∈ E^n` (`New.Space.isDualFamily_beta_sq`).
+characters are `x ↦ β x (V.vecAtPoint γ) ^ 2`, `γ ∈ E^n` (`UnitaryGroups.Space.isDualFamily_beta_sq`).
 -/
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Matrix WeilData Function MeasureTheory ComplexConjugate ComplexOrder Heisenberg IsVacuum
 
@@ -517,13 +537,13 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E]
 omit [WeilData E] in
 /-- An adelic vector `y` is a rational vector of `V` exactly when `V.x *ᵥ y` has rational
 coordinates. -/
-lemma mem_ratVectors_iff {y : n → 𝔸 E} : y ∈ V.ratVectors ↔ V.x *ᵥ y ∈ New.ratVectors E n :=
+lemma mem_ratVectors_iff {y : n → 𝔸 E} : y ∈ V.ratVectors ↔ V.x *ᵥ y ∈ NumberFields.ratVectors E n :=
   exists_congr fun _ ↦ inv_smul_eq_iff (g := V.x)
 
 instance : CompactSpace ((n → 𝔸 E) ⧸ V.ratVectors) := by
   -- Multiplication by `V.x⁻¹` carries the lattice `ratVectors E n`, which is cocompact, onto
   -- `V.ratVectors`.
-  have e : ((n → 𝔸 E) ⧸ New.ratVectors E n) ≃ₜ ((n → 𝔸 E) ⧸ V.ratVectors) := by
+  have e : ((n → 𝔸 E) ⧸ NumberFields.ratVectors E n) ≃ₜ ((n → 𝔸 E) ⧸ V.ratVectors) := by
     refine Homeomorph.Quotient.congr (.smul V.x⁻¹) ?_
     simp [QuotientAddGroup.leftRel_eq, mem_ratVectors_iff, mulVec_neg, Units.smul_def, mulVec_add]
   exact e.compactSpace
@@ -583,7 +603,7 @@ lemma isDualFamily_beta_sq :
       mem_of_forall_eq_one := fun x hx ↦ ?_
       eq_zero_of_forall_eq_one := fun γ hγ ↦ ?_ }
   · -- Periodicity holds since `V.ratVectors` is isotropic for `β`.
-    simp [ratVectors, beta_vecAtPoint_eq_one, add_left]
+    simp [Space.ratVectors, beta_vecAtPoint_eq_one, add_left]
   · -- Separation: the character of `γ = J⁻¹ *ᵥ single i (star (j⁻¹ * a))` takes the value
     -- `stdAddChar (a * (V.x *ᵥ x) i)` at `x`, so every coordinate of `V.x *ᵥ x` is rational.
     refine V.mem_ratVectors_iff.mpr (mem_ratVectors.mpr fun i ↦
@@ -840,17 +860,19 @@ lemma injective_apply_heisenbergOp (hθ : V.IsThetaFunctional θ) :
 
 end IsThetaFunctional
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 /-!
 ## The theta functional of a space
 
-* `New.lineTheta`, `New.exists_isThetaFunctional_signedSpace`: a theta functional of the standard
+* `Weil.lineTheta`, `Weil.exists_isThetaFunctional_signedSpace`: a theta functional of the standard
   space whose values on translates of the vacuum are products of rank one values; this fixes its
   phase.
 -/
 
-namespace New
+namespace Weil
 
 open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
   Complex
@@ -941,7 +963,15 @@ lemma exists_isThetaFunctional_signedSpace :
 
 variable {n' : Type _} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
 
-namespace Space
+end Weil
+namespace UnitaryGroups.Space
+open Weil
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
+  Complex
+open scoped Classical
+variable {E : Type*} [Field E] [CMType E] [WeilData E]
+  {n : Type _} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
+variable {n' : Type _} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
 
 /-- Transport of theta functionals. Let `θ` be a theta functional of `V`, and `T` a `σ`-semilinear
 map that intertwines the Heisenberg operators along an isomorphism `φ` of adelic vectors. If `φ`
@@ -974,16 +1004,16 @@ lemma IsThetaFunctional.comp {V₁ : Space E n' s'} {θ : Model (adelicHeisenber
 /-! ### The choice of the theta functional of `V` -/
 
 /-- The functional θ₀ = θ_s ∘ ω(g) on 𝒮(V), where θ_s is the theta functional of the standard space
-of signs s chosen in `New.exists_isThetaFunctional_signedSpace`, and g is a chosen element carrying
+of signs s chosen in `Weil.exists_isThetaFunctional_signedSpace`, and g is a chosen element carrying
 the rational vectors of V to those of the standard space. Such a g exists by Landherr's theorem
-(`New.Space.exists_mapsTo_ratVectors`), so the second branch of the definition does not occur. -/
+(`UnitaryGroups.Space.exists_mapsTo_ratVectors`), so the second branch of the definition does not occur. -/
 def rawTheta : 𝒮 V →L[ℂ] ℂ :=
   if h : ∃ g : G E s, ∀ γ ∈ V.ratVectors, G.adeleMatrix g *ᵥ γ ∈ (signedSpace E s).ratVectors then
     exists_isThetaFunctional_signedSpace.choose ∘L V.ω h.choose
   else
     V.exists_isThetaFunctional.choose
 
-/-- The theta functional of `V`. It equals `New.Space.rawTheta` (`New.Space.theta_eq_rawTheta`),
+/-- The theta functional of `V`. It equals `UnitaryGroups.Space.rawTheta` (`UnitaryGroups.Space.theta_eq_rawTheta`),
 since `ϱ 0` is the identity. The factor `ϱ 0` makes `V.θ f = f 0` hold by definition, where
 `f x = V.rawTheta (ϱ x f)` is the theta function of `f`. -/
 def θ : 𝒮 V →L[ℂ] ℂ := V.rawTheta ∘L V.ϱ 0
@@ -1013,11 +1043,21 @@ instance : FunLike (𝒮 V) (n → 𝔸 E) ℂ where
   coe f x := V.rawTheta (V.ϱ x f)
   coe_injective := V.isThetaFunctional_rawTheta.injective_apply_heisenbergOp
 
-end Space
+end UnitaryGroups.Space
+namespace Weil
+open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
+  Complex
+open scoped Classical
+variable {E : Type*} [Field E] [CMType E] [WeilData E]
+  {n : Type _} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
+variable {n' : Type _} [Fintype n'] [DecidableEq n'] {s' : n' → ℤˣ}
 
-end New
+end Weil
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open NumberField Matrix WeilData Filter Finset Heisenberg Fock IsVacuum Space Equiv Circle
   Complex
@@ -1039,16 +1079,18 @@ idele of the Weil data, where c₀ = `traceOneAdele` is integral with c₀ + c̄
 def finHeisenbergOp (x : n → 𝔸f E) : 𝒮 V →L[ℂ] 𝒮 V := stdLattice.semichar x • V.ϱ (finVec x)
 
 /-- For a set S of finite places, the operator P^S on 𝒮(V): the mean over y in Ô^n of
-`New.Space.finHeisenbergOp` at the part of y above S ∪ S̄. -/
+`UnitaryGroups.Space.finHeisenbergOp` at the part of y above S ∪ S̄. -/
 def projOn (S : Set (FinPlace E)) : 𝒮 V →L[ℂ] 𝒮 V :=
   strongIntegral ((latticeMeasure E n).restrict (stdLattice E n)) fun y ↦
     V.finHeisenbergOp (idem S.conjClosure • y)
 
 /-- The real vacuum projection: the bounded operator f ↦ ∫ exp(−|y|²/2) ϱ(y)f dy on 𝒮(V), y over
-real vectors in Fock coordinates with measure `New.Fock.normalizedVolume`. -/
+real vectors in Fock coordinates with measure `Analysis.Fock.normalizedVolume`. -/
 abbrev projReal : 𝒮 V →L[ℂ] 𝒮 V := V.integrated Fock.vacVector
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 /-!
 ## Laws of theta functions
@@ -1057,7 +1099,10 @@ Convention: applying `f : 𝒮 V` to an adelic vector gives the theta function `
 `f.1 x` is the value of the underlying integrable function.
 -/
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 open Matrix ComplexConjugate Heisenberg.IsVacuum
 
@@ -1066,7 +1111,7 @@ variable {E : Type _} [Field E] [CMType E] [WeilData E]
   {s : n → ℤˣ} (V : Space E n s) (c : ℂ) (x y : n → 𝔸 E) (f f' : 𝒮 V)
 
 /-- The value of `f : 𝒮 V` at an adelic vector `x` is its theta function at `x`: the theta
-functional `V.rawTheta` (see `New.Space.rawTheta`) applied to the Heisenberg translate `V.ϱ x f`. -/
+functional `V.rawTheta` (see `UnitaryGroups.Space.rawTheta`) applied to the Heisenberg translate `V.ϱ x f`. -/
 lemma apply_eq_rawTheta : f x = V.rawTheta (V.ϱ x f) := rfl
 
 /-- The theta function of a translate: `(ϱ y f) x = β x y * f (x + y)`. -/
@@ -1110,7 +1155,7 @@ lemma dataInner_eq_quotMean :
   obtain ⟨h_inv, h_mean⟩ := V.isThetaFunctional_rawTheta
   exact ((h_inv.quotMean_eq_mul_modelInner h_inv h_mean f f').trans (one_mul _)).symm
 
-attribute [simp] rho_apply theta_apply add_apply smul_apply zero_apply dataInner_rho dataInner_omega
+attribute [simp] rho_apply theta_apply Space.add_apply Space.smul_apply Space.zero_apply dataInner_rho dataInner_omega
   dataInner_vacElem_vacElem dataInner_vacElem_rho_vacElem dataInner_vacElem_omega_vacElem
 
 /-- For `f : 𝒮 V` and `y : n → 𝔸 E`, the theta functional `V.θ` takes the Heisenberg translate
@@ -1135,6 +1180,8 @@ lemma hasSum_dataInner :
   rw [theta_eq_rawTheta]
   exact (h_inv.hasSum_modelInner h_inv h_mean f' f).congr_fun fun _ ↦ (one_mul _).symm
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
 end

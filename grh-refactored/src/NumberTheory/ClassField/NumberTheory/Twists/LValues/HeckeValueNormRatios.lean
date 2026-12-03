@@ -9,9 +9,11 @@ The ratios compare a character with its twist, allowing the numerator to omit ad
 factors.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.AutChar
+namespace ClassField.AutChar
 
 variable {E : Type*} [Field E] [CMType E]
 
@@ -24,4 +26,4 @@ noncomputable def lValueNormRatio (ν η : AutChar E) (M Q : Set (FinPlace E)) (
 noncomputable def lValueNormRatioProd (ν η : AutChar E) (M Q : Set (FinPlace E)) (t : ℕ) : ℝ :=
   ∏ z ∈ Finset.Icc 1 t, ν.lValueNormRatio η M Q z
 
-end New.AutChar
+end ClassField.AutChar

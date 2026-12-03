@@ -10,7 +10,7 @@ of negative powers under polynomial volume growth by a layer cake argument, show
 functions on a group G that are left invariant under a cocompact subgroup Γ are integrable for
 finite measures on G, and passes L² bounds of integral operators with measurable, integrable kernels
 to finite products. It also contains Tonelli's theorem for finite products, products of cocompact
-subgroups, and two small constructions, `New.padTuple` and `New.unitOrOne`.
+subgroups, and two small constructions, `Analysis.padTuple` and `Analysis.unitOrOne`.
 
 Among the imported notions in the statements are `Subgroup.FixesLeft Γ F`, meaning `F (γ g) = F g`
 for `γ ∈ Γ`, and the following.
@@ -19,21 +19,23 @@ for `γ ∈ Γ`, and the following.
 
 ## Main definitions and results
 
-* `New.lintegral_rpow_neg_le_of_measure_sublevel_le`: if the sublevel sets `{u ≤ R}` of a measurable
+* `Analysis.lintegral_rpow_neg_le_of_measure_sublevel_le`: if the sublevel sets `{u ≤ R}` of a measurable
   function `u ≥ 1` have measure at most `(K R^e)^d V`, with `K ≥ 0`, then the integral of `u^(-A)`
   has an explicit bound for `A > e d`. The measure is arbitrary, so the result also bounds sums
-  (counting measure). For finite `V`, `New.integrable_rpow_neg_of_measure_sublevel_le` and
-  `New.integral_rpow_neg_le_of_measure_sublevel_le` are the forms for the Bochner integral;
-  `New.DiscreteSeries.integral_rpow_neg_le_of_measure_le` joins them.
-* `New.integrable_of_isCocompact`: continuous left Γ-invariant functions are integrable for finite
+  (counting measure). For finite `V`, `Analysis.integrable_rpow_neg_of_measure_sublevel_le` and
+  `Analysis.integral_rpow_neg_le_of_measure_sublevel_le` are the forms for the Bochner integral;
+  `Analysis.DiscreteSeries.integral_rpow_neg_le_of_measure_le` joins them.
+* `Analysis.integrable_of_isCocompact`: continuous left Γ-invariant functions are integrable for finite
   measures on G.
-* `New.IsL2Contraction`: a finite family of kernels defines an operator of norm at most one between
-  two `L²` spaces, tested on bounded measurable functions. By `New.IsL2Contraction.pi`, the bound
+* `Analysis.IsL2Contraction`: a finite family of kernels defines an operator of norm at most one between
+  two `L²` spaces, tested on bounded measurable functions. By `Analysis.IsL2Contraction.pi`, the bound
   passes to the product of finitely many such families, for σ-finite measures and measurable kernels
   that are integrable in the last variable.
 -/
 
 /-! ## Regrouping, currying and flipping coordinates of product measures -/
+
+open Analysis MatrixAlgebra
 
 @[expose] public section
 
@@ -63,7 +65,7 @@ variable {Y ι κ : Type*} {α : Type*} {n : ι → Type*} [Fintype Y] [Fintype 
 
 /-- For a bijection `e` from the disjoint union of the finite types `n i` onto `Y`, the regrouping
 map `α^Y → ∏ i, α^(n i)`, `x ↦ (x (e ⟨i, j⟩))_{i, j}`, preserves the product volume measures. -/
-lemma New.measurePreserving_sigma (e : Sigma n ≃ Y) :
+lemma Analysis.measurePreserving_sigma (e : Sigma n ≃ Y) :
     MeasurePreserving fun (x : Y → α) (i : ι) (j : n i) ↦ x (e ⟨i, j⟩) := by
   -- The map is reindexing along `e` followed by currying, which preserves the volumes of boxes.
   have h_uncurry :
@@ -77,11 +79,11 @@ lemma New.measurePreserving_sigma (e : Sigma n ≃ Y) :
   exact h_uncurry.symm.comp (volume_measurePreserving_piCongrLeft (fun _ : Y ↦ α) e).symm
 
 /-- Currying, `α^(ι × κ) → (α^κ)^ι`, preserves the product volume measures. -/
-lemma New.measurePreserving_curry : MeasurePreserving (MeasurableEquiv.curry ι κ α) :=
+lemma Analysis.measurePreserving_curry : MeasurePreserving (MeasurableEquiv.curry ι κ α) :=
   measurePreserving_sigma (.sigmaEquivProd ι κ)
 
 /-- Exchanging the two indices, `(α^κ)^ι → (α^ι)^κ`, preserves the product volume measures. -/
-lemma New.measurePreserving_flip : MeasurePreserving (flip : (ι → κ → α) → κ → ι → α) :=
+lemma Analysis.measurePreserving_flip : MeasurePreserving (flip : (ι → κ → α) → κ → ι → α) :=
   -- Uncurry, then curry again with the two indices swapped.
   (measurePreserving_sigma ((Equiv.sigmaEquivProd κ ι).trans (.prodComm κ ι))).comp
     measurePreserving_curry.symm
@@ -98,7 +100,7 @@ variable {S : Type*} [MeasurableSpace S] {ν : Measure S} {u : S → ℝ} {K A c
   {V : ENNReal}
 
 /-- For an exponent `p > 0`, the Lebesgue integral of `t^(p-1)` over `(0, 1]` is `1/p`. -/
-lemma New.lintegral_Ioc_rpow_sub_one {p : ℝ} (hp : 0 < p) :
+lemma Analysis.lintegral_Ioc_rpow_sub_one {p : ℝ} (hp : 0 < p) :
     ∫⁻ t in Ioc (0 : ℝ) 1, ENNReal.ofReal (t ^ (p - 1)) = ENNReal.ofReal p⁻¹ := by
   have h_exp : -1 < p - 1 := by linarith
   have h_value : ∫ t in (0 : ℝ)..1, t ^ (p - 1) = p⁻¹ := by
@@ -110,7 +112,7 @@ lemma New.lintegral_Ioc_rpow_sub_one {p : ℝ} (hp : 0 < p) :
 /-- Layer cake bound for a negative power. Let `u ≥ 1` be measurable and suppose that
 `ν {u ≤ R} ≤ (K R^e)^d V` for all `R ≥ 1`, where `K ≥ 0`. If `e d < A` and `A ≤ c (A - e d)`, then
 the Lebesgue integral of `u^(-A)` is at most `K^d c V`. -/
-lemma New.lintegral_rpow_neg_le_of_measure_sublevel_le (hu_meas : Measurable u)
+lemma Analysis.lintegral_rpow_neg_le_of_measure_sublevel_le (hu_meas : Measurable u)
     (hu : ∀ s : S, 1 ≤ u s) (hK : 0 ≤ K)
     (h_vol : ∀ R ≥ (1 : ℝ), ν {s : S | u s ≤ R} ≤ ENNReal.ofReal ((K * R ^ e) ^ d) * V)
     (hA : e * d < A) (hc : A ≤ c * (A - e * d)) :
@@ -151,14 +153,14 @@ lemma New.lintegral_rpow_neg_le_of_measure_sublevel_le (hu_meas : Measurable u)
         grw [← hc, setLIntegral_mono' measurableSet_Ioi h_layer]
     _ = .ofReal (c * p) * (M * .ofReal p⁻¹) := by
         rw [setLIntegral_indicator measurableSet_Iic, inter_comm, Ioi_inter_Iic,
-          lintegral_const_mul _ (by fun_prop), New.lintegral_Ioc_rpow_sub_one hp]
+          lintegral_const_mul _ (by fun_prop), Analysis.lintegral_Ioc_rpow_sub_one hp]
     _ = .ofReal (K ^ d * c) * V := by
         rw [mul_left_comm, ← ENNReal.ofReal_mul (by positivity), mul_inv_cancel_right₀ hp.ne',
           mul_right_comm, ← ENNReal.ofReal_mul (by positivity)]
 
 /-- Let `u ≥ 1` be measurable and suppose that `ν {u ≤ R} ≤ (K R^e)^d V` for all `R ≥ 1`, where
 `K ≥ 0` and `V` is finite. Then `u^(-A)` is integrable for `A > e d`. -/
-lemma New.integrable_rpow_neg_of_measure_sublevel_le (hu_meas : Measurable u)
+lemma Analysis.integrable_rpow_neg_of_measure_sublevel_le (hu_meas : Measurable u)
     (hu : ∀ s : S, 1 ≤ u s) (hK : 0 ≤ K) (hV : V ≠ ⊤)
     (h_vol : ∀ R ≥ (1 : ℝ), ν {s : S | u s ≤ R} ≤ ENNReal.ofReal ((K * R ^ e) ^ d) * V)
     (hA : e * d < A) :
@@ -174,7 +176,7 @@ lemma New.integrable_rpow_neg_of_measure_sublevel_le (hu_meas : Measurable u)
 
 /-- Let `u ≥ 1` be measurable and suppose that `ν {u ≤ R} ≤ (K R^e)^d V` for all `R ≥ 1`, where
 `K ≥ 0` and `V` is finite. If `e d < A` and `A ≤ c (A - e d)`, then `∫ u^(-A) dν ≤ K^d c V`. -/
-lemma New.integral_rpow_neg_le_of_measure_sublevel_le (hu_meas : Measurable u)
+lemma Analysis.integral_rpow_neg_le_of_measure_sublevel_le (hu_meas : Measurable u)
     (hu : ∀ s : S, 1 ≤ u s) (hK : 0 ≤ K) (hV : V ≠ ⊤)
     (h_vol : ∀ R ≥ (1 : ℝ), ν {s : S | u s ≤ R} ≤ ENNReal.ofReal ((K * R ^ e) ^ d) * V)
     (hA : e * d < A) (hc : A ≤ c * (A - e * d)) :
@@ -193,7 +195,7 @@ lemma New.integral_rpow_neg_le_of_measure_sublevel_le (hu_meas : Measurable u)
 /-- Let `u ≥ 1` be measurable and suppose that `ν {u ≤ R} ≤ (K R^e)^d V` for all `R ≥ 1`, where
 `K ≥ 0` and `V` is finite. If `e d < A` and `A ≤ c (A - e d)`, then `u^(-A)` is integrable and
 `∫ u^(-A) dν ≤ K^d c V`. -/
-lemma New.DiscreteSeries.integral_rpow_neg_le_of_measure_le {ν : Measure S} {u : S → ℝ} {K A c : ℝ}
+lemma Analysis.DiscreteSeries.integral_rpow_neg_le_of_measure_le {ν : Measure S} {u : S → ℝ} {K A c : ℝ}
     {e d : ℕ} {V : ENNReal} (hu_meas : Measurable u) (hu : ∀ s : S, 1 ≤ u s) (hK : 0 ≤ K)
     (hV : V ≠ ⊤) (h_vol : ∀ R ≥ (1 : ℝ), ν {s : S | u s ≤ R} ≤ ENNReal.ofReal ((K * R ^ e) ^ d) * V)
     (hA : e * d < A) (hc : A ≤ c * (A - e * d)) :
@@ -215,7 +217,7 @@ variable {G H : Type*} [Group G] [TopologicalSpace G] [Group H] [TopologicalSpac
 /-- If the subgroup `Γ` of `G` is cocompact (some compact set meets every orbit `Γg`), then a
 continuous function `F : G → ℂ` with `F (γ g) = F g` for `γ ∈ Γ` is integrable for every finite
 measure on `G`. -/
-lemma New.integrable_of_isCocompact (hΓ : Γ.IsCocompact) [MeasurableSpace G]
+lemma Analysis.integrable_of_isCocompact (hΓ : Γ.IsCocompact) [MeasurableSpace G]
     [OpensMeasurableSpace G]
     {μ : Measure G} [IsFiniteMeasure μ] {F : G → ℂ} (hF_cont : Continuous F)
     (hF_inv : Γ.FixesLeft F) :
@@ -230,7 +232,7 @@ lemma New.integrable_of_isCocompact (hΓ : Γ.IsCocompact) [MeasurableSpace G]
 
 /-- If `Γ ≤ G` and `Δ ≤ H` are cocompact (some compact set meets every orbit of left
 multiplication), then `Γ × Δ` is cocompact in `G × H`. -/
-lemma New.isCocompact_prod {Δ : Subgroup H} (hΓ : Γ.IsCocompact) (hΔ : Δ.IsCocompact) :
+lemma Analysis.isCocompact_prod {Δ : Subgroup H} (hΓ : Γ.IsCocompact) (hΔ : Δ.IsCocompact) :
     (Γ.prod Δ).IsCocompact := by
   -- The product of the two compact sets meets every orbit.
   obtain ⟨C, hC, hC_cover⟩ := hΓ
@@ -248,7 +250,7 @@ section IntegralOperators
 
 open MeasureTheory Measure Fin Fintype
 
-namespace New
+namespace Analysis
 
 variable {V Y X I A : Type*} [MeasurableSpace Y] {μ : Measure Y} [NormedAddCommGroup V]
   [NormedSpace ℝ V] [MeasurableSpace X] [Monoid A]
@@ -361,7 +363,7 @@ lemma IsL2Contraction.prod {X' Y' I' : Type*} [MeasurableSpace X'] [MeasurableSp
     _ = ∫⁻ y, ‖φ y‖ₑ ^ 2 ∂n.prod n' :=
       (lintegral_prod_symm (fun y ↦ ‖φ y‖ₑ ^ 2) (by fun_prop)).symm
 
-/-- The bound `New.IsL2Contraction` is unchanged by renaming the indices of the family and by
+/-- The bound `Analysis.IsL2Contraction` is unchanged by renaming the indices of the family and by
 measure preserving measurable equivalences in the two variables. -/
 lemma IsL2Contraction.of_comp_equiv {X' Y' I' : Type*} [MeasurableSpace X'] [MeasurableSpace Y']
     [Fintype I] [Fintype I'] {m : Measure X} {m' : Measure X'} {n : Measure Y} {μ' n' : Measure Y'}
@@ -377,7 +379,7 @@ lemma IsL2Contraction.of_comp_equiv {X' Y' I' : Type*} [MeasurableSpace X'] [Mea
     ← EI.sum_comp, h_kernel]
   exact h (fun y ↦ φ (EY y)) C (by fun_prop) fun y ↦ hC (EY y)
 
-/-- The case of `New.IsL2Contraction.pi` in which the factors are indexed by `Fin N`. Suppose that,
+/-- The case of `Analysis.IsL2Contraction.pi` in which the factors are indexed by `Fin N`. Suppose that,
 for each `j`, the finite family of kernels `k j i : X → Y → ℂ` is jointly measurable, integrable in
 `y` against `μ j`, and an L² contraction for the σ-finite measures `m j`, `μ j`, `n j`; an L²
 contraction means `∫ ∑ᵢ |∫ φ(y) kᵢ(x, y) dμ(y)|² dm(x) ≤ ∫ |φ|² dn` for every bounded measurable
@@ -422,7 +424,7 @@ lemma IsL2Contraction.pi_fin {N : ℕ} {I : Fin N → Type*} [∀ j : Fin N, Fin
 
 /-- On common spaces `X` and `Y`, let each `k v` be a finite family of measurable kernels,
 integrable in the last variable, whose integral operator has `L²` norm at most one
-(`New.IsL2Contraction` for σ-finite measures `m v` on `X` and `μ v`, `n v` on `Y`). Then the
+(`Analysis.IsL2Contraction` for σ-finite measures `m v` on `X` and `μ v`, `n v` on `Y`). Then the
 same holds for the family of products `∏ v, k v (i v) (x v) (y v)` and the product measures. -/
 lemma IsL2Contraction.pi {ι : Type*} [Fintype ι] [DecidableEq ι] {I : ι → Type*}
     [∀ v : ι, Fintype (I v)] {m : ι → Measure X} {μ n : ι → Measure Y} [∀ v : ι, SigmaFinite (m v)]
@@ -466,6 +468,6 @@ lemma continuousAt_unitOrOne (c : Aˣ) [TopologicalSpace A] [h : IsOpenUnits A] 
     show unitOrOne ∘ (Units.val : Aˣ → A) = id from funext unitOrOne_val]
   exact continuousAt_id
 
-end New
+end Analysis
 
 end IntegralOperators

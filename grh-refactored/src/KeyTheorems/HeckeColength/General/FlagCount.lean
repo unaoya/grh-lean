@@ -14,9 +14,11 @@ Source: undetermined. General statements that are not specific to this proof; no
 recorded here.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New FiniteGL
+open FiniteGL
 
 namespace HeckeColength
 

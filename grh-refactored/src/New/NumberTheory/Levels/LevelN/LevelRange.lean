@@ -10,6 +10,11 @@ The bounds for the logarithm of the lower end use the conductor and the ranges o
 and of the principal level. They can be used to choose the level prime.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
 noncomputable section
@@ -18,6 +23,7 @@ namespace New
 
 open NumberField Set Real Module
 
+open CyclotomicTower.Parameters in
 /-- The bounds `m log b ≤ log N₋ ≤ 24 m log b` for `log N₋ = P.logLevelMin s m κ M L`, the logarithm
 of `N₋ = κ̄ ^ m (M rd_E / 2π) ^ (m - 1) b ^ (-15 / 2)`, where `b = exp L`. The parameters `P`
 consist of a modulus `q₀` and a prime `d = P.d`. The index `s` selects the multiple `q₁ = P.q₁ s` of
@@ -25,7 +31,7 @@ consist of a modulus `q₀` and a prime `d = P.d`. The index `s` selects the mul
 Further `κ̄` is the geometric mean of the weights `κ` over these places, and `rd_E` is the root
 discriminant of `E`, which is at most `q₁ d`. The hypotheses are `L ≥ 7`, `m ≥ 2`, weights in
 `[1, b]`, `M` in `[b ^ 20, b ^ 22]` and `q₁ d ≤ b`. -/
-lemma Parameters.logLevelMin_mem_Icc (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ} {L : ℝ}
+lemma _root_.CyclotomicTower.Parameters.logLevelMin_mem_Icc (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ} {L : ℝ}
     (hm : 2 ≤ m) (hL : 7 ≤ L) (hκ : ∀ τ : P.Φ s, (κ τ : ℝ) ∈ Icc 1 (exp L))
     (hM : (M : ℝ) ∈ Icc (exp L ^ 20) (exp L ^ 22))
     (h_conductor_le : (P.q₁ s * P.d : ℕ) ≤ exp L) :

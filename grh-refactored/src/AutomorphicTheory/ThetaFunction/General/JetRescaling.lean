@@ -5,11 +5,13 @@ public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
 
 /-! # Rescaling of a homogeneous derivative -/
 
+open FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 open MvPolynomial
 
-namespace New
+namespace ThetaFunction
 
 /-- Scaling all variables of a power series `F` by `a` multiplies the derivative `jet R Q F` at
 zero along a homogeneous polynomial `Q` of degree `l` by `a ^ l`. -/
@@ -23,4 +25,4 @@ lemma jet_rescale {R X : Type} [CommRing R] {Q : MvPolynomial X R} {l : ℕ}
   simp only [Finsupp.prod]
   ring
 
-end New
+end ThetaFunction

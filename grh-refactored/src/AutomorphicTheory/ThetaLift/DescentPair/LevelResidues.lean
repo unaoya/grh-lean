@@ -6,7 +6,7 @@ public import AutomorphicTheory.Weil.DualPair.LevelModulus
 /-!
 # Residue levels of a family of split places
 
-Let M be the chosen places and Q the twist places of `New.LevelPlaces`.
+Let M be the chosen places and Q the twist places of `AutomorphicForm.LevelPlaces`.
 The embedding of a family `g` on M is (diag(g_w, 1), 1) on (M, Q).
 The twist family of `A` on Q is (1, A_w⁻¹).
 
@@ -16,11 +16,16 @@ See `Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels` fo
 at split places.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.LevelPlaces
+end AutomorphicForm.LevelPlaces
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Subgroup Sum
 
@@ -29,8 +34,9 @@ section
 variable {E r n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype r] [DecidableEq r]
   [Fintype n] [DecidableEq n] (S : LevelPlaces E) (u : r ↪ n)
 
+open AutomorphicForm.LevelPlaces in
 /-- The finite group given by the product over the M-places w of GL_r of the residue field at w. -/
-abbrev LevelPlaces.ChosenGL (r : Type) [Fintype r] [DecidableEq r] : Type :=
+abbrev _root_.AutomorphicForm.LevelPlaces.ChosenGL (r : Type) [Fintype r] [DecidableEq r] : Type :=
   ∀ i : S.ChosenIndex, GL r (ResField (S.chosenPlace i))
 
 /-! ### Levels at the places of M and Q -/
@@ -60,10 +66,10 @@ def descentResidueLevel : Subgroup (∀ i : S.ChosenIndex ⊕ S.TwistIndex,
     | .inr _ => rangeParabolic u
 
 omit [Fintype r] [DecidableEq r] in
-/-- A family `g` lies in `New.descentResidueLevel S u` if and only if two conditions hold. First, at
+/-- A family `g` lies in `ThetaLift.descentResidueLevel S u` if and only if two conditions hold. First, at
 each chosen place (`S.ChosenIndex`) it fixes the n × r inclusion matrix of `u`, whose columns are
 the basis vectors indexed by `u`. Second, at each place of the twist (`S.TwistIndex`) it lies in the
-opposite parabolic `New.rangeParabolic u`. -/
+opposite parabolic `MatrixAlgebra.rangeParabolic u`. -/
 lemma mem_descentResidueLevel_iff {g : ∀ i : S.ChosenIndex ⊕ S.TwistIndex, GL n (ResField
   (S.placeAt i))} :
     g ∈ descentResidueLevel S u ↔
@@ -80,9 +86,9 @@ lemma firstBlockHom_conj_apply_inr (s : S.ChosenGL r)
     ((firstBlockHom S u s)⁻¹ * x * firstBlockHom S u s) (inr i) = x (inr i) := by
   rw [Pi.mul_apply, Pi.mul_apply, Pi.inv_apply, firstBlockHom_apply_inr, inv_one, one_mul, mul_one]
 
-/-- Conjugation by an element of the image of `New.firstBlockHom`, that is, by diag(s_w, 1) at the
+/-- Conjugation by an element of the image of `ThetaLift.firstBlockHom`, that is, by diag(s_w, 1) at the
 places w of M (indexed by `S.ChosenIndex`) and 1 at those of Q (indexed by `S.TwistIndex`), maps
-the level `New.descentResidueLevel` into itself. -/
+the level `ThetaLift.descentResidueLevel` into itself. -/
 lemma firstBlockHom_conj_mem_descentResidueLevel (s : S.ChosenGL r)
     {x : ∀ i : S.ChosenIndex ⊕ S.TwistIndex, GL n (ResField (S.placeAt i))}
     (hx : x ∈ descentResidueLevel S u) :
@@ -110,62 +116,73 @@ open LevelPlaces stdLevel
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] (S : LevelPlaces E)
 
+open AutomorphicForm.LevelPlaces in
 /-- The product of the groups GL_n(k_w) over the places w of Q, where k_w is the residue field at
 w. -/
-abbrev LevelPlaces.TwistGL (n : Type*) [Fintype n] [DecidableEq n] : Type _ :=
+abbrev _root_.AutomorphicForm.LevelPlaces.TwistGL (n : Type*) [Fintype n] [DecidableEq n] : Type _ :=
   ∀ i : S.TwistIndex, GL n (ResField (S.placeAt (Sum.inr i)))
 
 /-- The group ∏_{w ∈ Q} GL_n(k_w) is finite. -/
 instance : Fintype (S.TwistGL n) := .ofFinite _
 
+open AutomorphicForm.LevelPlaces in
 /-- For A in the product of GL_n(k_w) over Q, the family of residue matrices that is 1 at the places
 of M and the inverse of the component of A at each place of Q. -/
-def LevelPlaces.twistResidue (A : TwistGL S n) :
+def _root_.AutomorphicForm.LevelPlaces.twistResidue (A : TwistGL S n) :
     ∀ i : S.ChosenIndex ⊕ S.TwistIndex, GL n (ResField (S.placeAt i))
   | .inl _ => 1
   | .inr i => (A i)⁻¹
 
+open AutomorphicForm.LevelPlaces in
 /-- The family `twistResidue A` is 1 at the places of M. -/
-lemma LevelPlaces.twistResidue_inl (A : TwistGL S n) (i : S.ChosenIndex) :
+lemma _root_.AutomorphicForm.LevelPlaces.twistResidue_inl (A : TwistGL S n) (i : S.ChosenIndex) :
     S.twistResidue A (.inl i) = 1 := rfl
 
+open AutomorphicForm.LevelPlaces in
 /-- For an index `i : S.TwistIndex` of a place of the twist, the family `S.twistResidue A` at
 `.inr i` is `(A i)⁻¹`, the inverse of the component of `A` at that place. -/
-lemma LevelPlaces.twistResidue_inr (A : TwistGL S n) (i : S.TwistIndex) :
+lemma _root_.AutomorphicForm.LevelPlaces.twistResidue_inr (A : TwistGL S n) (i : S.TwistIndex) :
     S.twistResidue A (.inr i) = (A i)⁻¹ := rfl
 
+open AutomorphicForm.LevelPlaces in
 /-- For A in the product of GL_n(k_w) over Q, a chosen element of K₀ reducing to A⁻¹ at the
 places in Q and to 1 at those in M. -/
-def LevelPlaces.twistResidueLift (A : TwistGL S n) : stdLevel E n := liftResidue (S.twistResidue A)
+def _root_.AutomorphicForm.LevelPlaces.twistResidueLift (A : TwistGL S n) : stdLevel E n := liftResidue (S.twistResidue A)
 
+open AutomorphicForm.LevelPlaces in
 /-- The lift `twistResidueLift A` reduces to the family `twistResidue A`. -/
-lemma LevelPlaces.reduceFamily_twistResidueLift (A : TwistGL S n) :
+lemma _root_.AutomorphicForm.LevelPlaces.reduceFamily_twistResidueLift (A : TwistGL S n) :
     reduceFamily S.placeAt (S.twistResidueLift A) = S.twistResidue A :=
   reduceFamily_liftResidue (S.twistResidue A)
 
+open AutomorphicForm.LevelPlaces in
 /-- The lift `twistResidueLift A` reduces to 1 at each chosen place `S.placeAt (.inl i)`. -/
-lemma LevelPlaces.reduceAt_twistResidueLift_inl (A : TwistGL S n) (i : S.ChosenIndex) :
+lemma _root_.AutomorphicForm.LevelPlaces.reduceAt_twistResidueLift_inl (A : TwistGL S n) (i : S.ChosenIndex) :
     stdLevel.reduceAt (S.placeAt (.inl i)) (S.twistResidueLift A) = 1 :=
   (congrFun (S.reduceFamily_twistResidueLift A) (.inl i)).trans (S.twistResidue_inl A i)
 
+open AutomorphicForm.LevelPlaces in
 /-- The lift `twistResidueLift A` reduces to `(A i)⁻¹` at each place of the twist
 `S.placeAt (.inr i)`. -/
-lemma LevelPlaces.reduceAt_twistResidueLift_inr (A : TwistGL S n) (i : S.TwistIndex) :
+lemma _root_.AutomorphicForm.LevelPlaces.reduceAt_twistResidueLift_inr (A : TwistGL S n) (i : S.TwistIndex) :
     stdLevel.reduceAt (S.placeAt (.inr i)) (S.twistResidueLift A) = (A i)⁻¹ :=
   (congrFun (S.reduceFamily_twistResidueLift A) (.inr i)).trans (S.twistResidue_inr A i)
 
 end
 
-end New
+end ThetaLift
 
 /-!
 ## Residue rings and level indices for the modulus of level places
 
-`X.levelModulus 1` is the product of the places of `X : New.LevelPlaces E`; we consider its quotient
+`X.levelModulus 1` is the product of the places of `X : AutomorphicForm.LevelPlaces E`; we consider its quotient
 ring.
 -/
 
-namespace New.LevelPlaces
+namespace ThetaLift
+end ThetaLift
+namespace AutomorphicForm.LevelPlaces
+open ThetaLift
 
 open Matrix Fintype
 
@@ -209,6 +226,8 @@ lemma card_GL_levelModulus (X : LevelPlaces E) :
     rw [levelOf, MonoidHom.comap_bot, ← ker_reductionGL_eq, ← MonoidHom.comap_bot]
   rw [h_level, Modulus.stdLevelIndex_levelOfSubgroup, Subgroup.index_bot, card_eq_nat_card]
 
-end New.LevelPlaces
+end AutomorphicForm.LevelPlaces
+namespace ThetaLift
+end ThetaLift
 
 end

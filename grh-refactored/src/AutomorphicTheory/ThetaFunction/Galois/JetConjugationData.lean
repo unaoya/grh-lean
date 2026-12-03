@@ -11,19 +11,21 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.CyclotomicFrame
 /-!
 # Galois conjugation of jets as a semilinear map
 
-`New.Space.IsJetConjugate σ π t t' f f'` says that `σ` applied to the Taylor series of `f` at scale
-`t` is that of `f'` at scale `t'`, with places renamed by `π⁻¹`. `New.Space.finitePart` is spanned
+`UnitaryGroups.Space.IsJetConjugate σ π t t' f f'` says that `σ` applied to the Taylor series of `f` at scale
+`t` is that of `f'` at scale `t'`, with places renamed by `π⁻¹`. `UnitaryGroups.Space.finitePart` is spanned
 by the finite Heisenberg translates of the vacuum `vacElem`. `V.ϱ` and `V.ω` are the Heisenberg and
 Weil representations, and `finVec x` is the adelic vector with finite part `α x` and zero
 archimedean part, for the idele `α` of the Weil data.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 section ConjugatesOfJets
 
-open Real Fintype MvPowerSeries New.Space New.stdLattice LinearMap Function Subtype NeZero
-  New.WeilData
+open Real Fintype MvPowerSeries UnitaryGroups.Space Weil.stdLattice LinearMap Function Subtype NeZero
+  Weil.WeilData
 
 /-- `L` conjugates jets by `σ`, an automorphism of `ℂ` over `K`, at a scale `t` with `|t|² = 1/Ω`:
 it is a `σ`-semilinear map on `𝒮 V` that on the finite part scales finite translations by the
@@ -32,8 +34,8 @@ for `f` in the finite part the jets of `L f` at the scale `t` are the conjugates
 Here `V` is a space over `E P s = K(ζ)`, with `ζ` a root of unity of order `P.q₁ s`; `𝒮 V` is the
 Banach space of functions on adelic vectors on which the Heisenberg and Weil representations act;
 and `placePerm s σ` is the permutation of the infinite places of `E P s` induced by `σ`.
-The law for the Weil operators is `New.Space.ScalesTranslations.map_omega`. -/
-structure New.Parameters.IsJetConjugation {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+The law for the Weil operators is `UnitaryGroups.Space.ScalesTranslations.map_omega`. -/
+structure CyclotomicTower.Parameters.IsJetConjugation {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
     [DecidableEq n] {ε : n → ℤˣ} (V : Space (E P s) n ε) (σ : Gal(ℂ/K P))
     (t : ℂ) (b : 𝔸f (E P s)) (L : 𝒮 V →ₛₗ[(σ : ℂ →+* ℂ)] 𝒮 V) : Prop where
   /-- The scale `t` has `|t|² = 1/Ω`. -/
@@ -53,7 +55,7 @@ Let `F` and `F'` lie in `V.finitePart`, with `F ≠ 0` and `t ≠ 0`. Suppose th
 homomorphism `σ` takes the jets at scale `t` of the translate of `F` by `x` to the jets at scale
 `t'` of the translate of `F'` by `b • x`, up to the permutation `e` of the infinite places. Then `σ`
 takes `selfDualAddChar z` to `selfDualAddChar (b * star b * z)`. -/
-lemma New.Space.map_selfDualAddChar_of_isJetConjugate {E : Type} [Field E] [CMType E] [WeilData E]
+lemma UnitaryGroups.Space.map_selfDualAddChar_of_isJetConjugate {E : Type} [Field E] [CMType E] [WeilData E]
     {σ : ℂ →+* ℂ} {e : Equiv.Perm (NumberField.InfinitePlace E)} {t t' : ℂ} {b : 𝔸f E}
     {F F' : 𝒮 (stdSpace E Unit)} (hF : F ∈ (stdSpace E Unit).finitePart)
     (hF' : F' ∈ (stdSpace E Unit).finitePart) (hF_ne : F ≠ 0) (ht : t ≠ 0)
@@ -98,15 +100,19 @@ lemma New.Space.map_selfDualAddChar_of_isJetConjugate {E : Type} [Field E] [CMTy
   rwa [h_left, h_right] at h_cmp
 
 /-- For an automorphism `σ` of `ℂ` over `K` and a finite unitary matrix `g`, the number
-`multiplierRatio σ g = σ (Δ g) / Δ g` has modulus `1`. Here `Δ = New.finMultiplier` is the finite
+`multiplierRatio σ g = σ (Δ g) / Δ g` has modulus `1`. Here `Δ = Weil.finMultiplier` is the finite
 part of the multiplier of the Weil representation. -/
-lemma New.Parameters.norm_multiplierRatio {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+lemma CyclotomicTower.Parameters.norm_multiplierRatio {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
     [DecidableEq n] (σ : Gal(ℂ/K P)) (g : Gf (E P s) n) : ‖multiplierRatio σ g‖ = 1 := by
   -- Its square is a quotient of two numbers of modulus `1`.
   rw [← pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero, ← norm_pow, multiplierRatio_sq]
   simp [upsilonU1_hasWeight.norm_map_eq_one, funext_iff, Circle.norm_coe]
 
-namespace New.Parameters.IsJetConjugation
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
+namespace IsJetConjugation
 
 /-- On a standard space `V` (all signs `+1`, the point the identity matrix), a map `L` that
 conjugates jets is injective on `V.finitePart`, the span of the finite translates of the vacuum. -/
@@ -158,7 +164,7 @@ theorem exists_map_schrodingerOp {P : Parameters} {s : ℕ} {n : Type} [Fintype 
         L (V.schrodingerOp R Ψ V.vacElem) = c • V.ω (1, scalarFin n u)
           (V.schrodingerOp R (σ ∘ Ψ) V.vacElem) := by
   obtain ⟨u, a, rfl, ha⟩ := hL.scalesTranslations.exists_eq_unitary_mul_unit hR
-  let c := New.Space.ScalesTranslations.schrodingerVacuumCoeff L u
+  let c := UnitaryGroups.Space.ScalesTranslations.schrodingerVacuumCoeff L u
   obtain ⟨h_vac, h_schrodinger⟩ := hL.scalesTranslations.map_schrodingerOp_of_factors hR ha
   change L V.vacElem = c • V.ω (1, scalarFin n u) V.vacElem at h_vac
   refine ⟨c, fun hc ↦ ?_, u, h_vac, h_schrodinger⟩
@@ -167,7 +173,10 @@ theorem exists_map_schrodingerOp {P : Parameters} {s : ℕ} {n : Type} [Fintype 
     hL.eq_zero_of_map_eq_zero vacElem_mem_finitePart (by rw [h_vac, hc, zero_smul])
   simpa [h_zero] using V.dataInner_vacElem_vacElem
 
-end New.Parameters.IsJetConjugation
+end IsJetConjugation
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 /-!
 ### Bounds for the values of the vacuum and of its conjugates
@@ -179,7 +188,7 @@ These bounds are uniform in the lattice. They enter Cauchy's estimate for the je
 the vacuum function `vacuumFn` (a Gaussian times a phase supported on a lattice) is bounded by
 `exp (-π ‖γ‖² / √d)`. Here `‖γ‖ = ‖W.archCoords γ‖` is the length of the archimedean
 coordinates. -/
-lemma New.Parameters.norm_vacuumFn_vecAtPoint_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+lemma CyclotomicTower.Parameters.norm_vacuumFn_vecAtPoint_le {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
     [DecidableEq n] (W : Space (E P s) n 1) (γ : n → P.E s) :
     ‖vacuumFn (W.vecAtPoint γ)‖ ≤ exp (-(π / √P.d * ‖W.archCoords γ‖ ^ 2)) := by
   have h_exponent : ∑ i : n, ∑ w : P.Φ s, π * (Φ w j).im * ‖(W.vecAtPoint γ i).1 w‖ ^ 2 =
@@ -197,7 +206,7 @@ Suppose that the finite parts of the coordinates of `x⁻¹ γ`, divided by the 
 ring `Ô` of finite adeles integral at every finite place. Then the squared length of
 `W.archCoords γ` is an integer. Here `α = P.α s` is the inverse of a generator of the different of
 `E / K` at the places dividing `(1 + √-d) / 2`, and `1` at the other finite places. -/
-lemma New.Parameters.archSquaredLength_spec {P : Parameters} {s : ℕ} {n : Type}
+lemma CyclotomicTower.Parameters.archSquaredLength_spec {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] (W : Space (E P s) n 1) {γ : n → P.E s}
     (hγ : ∀ i : n, finCoord (W.vecAtPoint γ) i ∈ Ô (P.E s)) :
     ∃ m : ℤ, (m : ℝ) = ‖W.archCoords γ‖ ^ 2 := by
@@ -236,7 +245,7 @@ of `ℚ(√-d)`, given by a matrix `J` over `E` and a point `x ∈ GL_n(𝔸)` w
 `γ ≠ δ`, and let the finite parts of the coordinates of `x⁻¹ γ` and `x⁻¹ δ` become integral (lie in
 `Ô`) after division by the idele `α` of the Weil data. Then `W.archCoords γ` and `W.archCoords δ`
 have distance at least `1`. -/
-lemma New.Parameters.one_le_norm_archCoords_sub {P : Parameters} {s : ℕ} {n : Type}
+lemma CyclotomicTower.Parameters.one_le_norm_archCoords_sub {P : Parameters} {s : ℕ} {n : Type}
     [Fintype n] [DecidableEq n] (W : Space (E P s) n 1) {γ δ : n → P.E s}
     (hγ : ∀ i : n, finCoord (W.vecAtPoint γ) i ∈ Ô (P.E s))
     (hδ : ∀ i : n, finCoord (W.vecAtPoint δ) i ∈ Ô (P.E s)) (h_ne : γ ≠ δ) :
@@ -253,7 +262,7 @@ lemma New.Parameters.one_le_norm_archCoords_sub {P : Parameters} {s : ℕ} {n : 
   exact_mod_cast (pow_pos h_pos 2).trans_eq hm.symm
 
 /-- Completing the square: `t D ≤ π t² / a + a D²` for `a > 0`, in exponential form. -/
-lemma New.exp_neg_pi_div_mul_sq_le {a : ℝ} (ha : 0 < a) (t D : ℝ) :
+lemma ThetaFunction.exp_neg_pi_div_mul_sq_le {a : ℝ} (ha : 0 < a) (t D : ℝ) :
     exp (-(π / a * t ^ 2)) ≤ exp (a * D ^ 2) * exp t ^ (-D) := by
   rw [← exp_mul, ← exp_add, exp_le_exp, ← sub_nonneg]
   have h_pi : 0 ≤ π - 1 / 4 := by linarith [two_le_pi]
@@ -261,8 +270,8 @@ lemma New.exp_neg_pi_div_mul_sq_le {a : ℝ} (ha : 0 < a) (t D : ℝ) :
     _ = a * D ^ 2 + t * -D - -(π / a * t ^ 2) := by field
 
 /-- If `δ ≤ 2 M`, then `√d (δ + 1)² + 3 δ ≤ 2 (2 d + 6) (M + 1)²`: the comparison of exponents in
-`New.Parameters.omegaVacuumPackingExponent_le`. -/
-lemma New.sqrt_mul_sq_add_le_of_le {d M δ : ℕ} (hδ : δ ≤ 2 * M) :
+`CyclotomicTower.Parameters.omegaVacuumPackingExponent_le`. -/
+lemma ThetaFunction.sqrt_mul_sq_add_le_of_le {d M δ : ℕ} (hδ : δ ≤ 2 * M) :
     √d * (δ + 1) ^ 2 + (δ * 2 + δ) ≤ (2 : ℕ) * ((2 * d + 6) * (M + 1) ^ 2) := by
   have h_sqrt : √d ≤ (d : ℝ) :=
     sqrt_le_iff.2 ⟨d.cast_nonneg, mod_cast Nat.le_self_pow two_ne_zero d⟩
@@ -274,12 +283,12 @@ lemma New.sqrt_mul_sq_add_le_of_le {d M δ : ℕ} (hδ : δ ≤ 2 * M) :
 
 /-- The exponent obtained by packing separated vectors in the real dimension of the definite
 space. Here the dimension is twice the rank times the number of infinite places of `P.E s`. -/
-noncomputable def New.Parameters.omegaVacuumPackingExponent (P : Parameters) (s rank : ℕ) : ℝ :=
+noncomputable def CyclotomicTower.Parameters.omegaVacuumPackingExponent (P : Parameters) (s rank : ℕ) : ℝ :=
   let dim : ℝ := 2 * (Core.numInfPlaces (P.E s) * rank)
   (√P.d * (dim + 1) ^ 2 + (log 3 + 1) * dim) / 2
 
 /-- The packing estimate is bounded by the exponent using the order of the root of unity. -/
-lemma New.Parameters.omegaVacuumPackingExponent_le (P : Parameters) (s rank : ℕ) :
+lemma CyclotomicTower.Parameters.omegaVacuumPackingExponent_le (P : Parameters) (s rank : ℕ) :
     P.omegaVacuumPackingExponent s rank ≤ (2 * P.d + 6) * (P.q₁ s * rank + 1) ^ 2 := by
   let dim : ℕ := 2 * (Core.numInfPlaces (P.E s) * rank)
   have h_dim : dim ≤ 2 * (P.q₁ s * rank) := by
@@ -302,7 +311,7 @@ lemma New.Parameters.omegaVacuumPackingExponent_le (P : Parameters) (s rank : �
   linarith
 
 /-- Bound a translate of the vacuum using the packing estimate in its real dimension. -/
-lemma New.Parameters.norm_omega_vac_le_packing {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
+lemma CyclotomicTower.Parameters.norm_omega_vac_le_packing {P : Parameters} {s : ℕ} {n : Type} [Fintype n]
     [DecidableEq n] (V : Space (E P s) n 1) (g : G (P.E s) (1 : n → ℤˣ)) (y : n → 𝔸 (P.E s)) :
     ‖V.ω g V.vacElem y‖ ≤ exp (P.omegaVacuumPackingExponent s (card n)) := by
   -- The squared modulus of the value is a theta series of matrix coefficients of the vacuum. These
@@ -358,7 +367,7 @@ lemma New.Parameters.norm_omega_vac_le_packing {P : Parameters} {s : ℕ} {n : T
   ring
 
 /-- The exponent in the uniform archimedean bound for conjugates of the integral vacuum. -/
-noncomputable def New.Parameters.vacuumConjugateExponent (P : Parameters) (s rank : ℕ) : ℝ :=
+noncomputable def CyclotomicTower.Parameters.vacuumConjugateExponent (P : Parameters) (s rank : ℕ) : ℝ :=
   P.constantBound * (P.q₁ s * rank + 1) ^ 2
 
 end ConjugatesOfJets

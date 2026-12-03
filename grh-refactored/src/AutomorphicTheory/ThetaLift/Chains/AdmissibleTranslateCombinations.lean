@@ -13,6 +13,8 @@ The lattice of weighted translates and the vacuum and Schrödinger operators giv
 admissible combinations of Weil vectors.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -21,12 +23,13 @@ section LatticeAndTorsionDefs
 
 open Matrix Valued
 
-namespace New
+namespace ThetaLift
 
 variable {E R X' ι : Type*} [DecidableEq X'] [Field E] [CMType E] [Fintype ι]
   [DecidableEq ι] {ε : ι → ℤˣ} {s : ℕ} {N : E} [CommRing R] [StarRing R] {V : Space E ι ε}
 
 namespace Seesaw
+open Weil.Seesaw
 
 section
 
@@ -49,13 +52,14 @@ end
 
 end Seesaw
 
-end New
+end ThetaLift
 
 end LatticeAndTorsionDefs
 
-namespace New
+namespace ThetaLift
 
 variable {E : Type} [Field E] [CMType E] {q p : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+open Weil.Seesaw in
 /-- If `p` is coprime to `q`, a finite adelic unitary point that is integral at all places not
 dividing `q` is integral at the places above `p`. -/
 lemma Seesaw.localLevel_le_integralAbove_of_coprime (hp : p.Coprime q) :
@@ -63,12 +67,13 @@ lemma Seesaw.localLevel_le_integralAbove_of_coprime (hp : p.Coprime q) :
   -- A place above `p` is not above `q`.
   fun _ hg w hw ↦ hg w (w.isPrime.notMem_of_isCoprime_of_mem hp.cast hw)
 
-end New
+end ThetaLift
 
 section VacuumCombination
 
 open Matrix Complex AddSubgroup Finset
 
+open Weil.Seesaw in
 /-- Let `E` be a CM field with Weil data, `V` a hermitian space over `E` with coordinates `n` and
 signs `s`, and `ω` its Weil representation. Let `g` be a finite adelic unitary matrix, and factor as
 `c * C` its multiplier `finMultiplier g = υ(det u) |det u|^(-1/2)`, with `υ` the splitting character
@@ -78,7 +83,7 @@ Heisenberg operator `finHeisenbergOp x`, and apply `ω (1, g)`. The result is a 
 `g (x + z)` with `z` in the lattice `Ôⁿ`. If `d c / ‖finMultiplier g‖ ^ 2` is integral at the primes
 coprime to `q`, so is each `d * r y`. The proposition `p` is arbitrary: if under `p` all conjugates
 `σ c` have absolute value at most `1`, then under `p` all `∑ ‖σ (r y)‖ ≤ 1`. -/
-lemma New.Seesaw.isAdmissibleCombination_weil_vacElem {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma ThetaLift.Seesaw.isAdmissibleCombination_weil_vacElem {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {q d : ℕ} {g : Gf E n} {x : n → 𝔸f E}
     {A : Set (n → 𝔸f E)} {p : Prop} {C c : ℂ} (hcC : c * C = finMultiplier g)
     (h_mem : ∀ z ∈ stdLattice E n, (g : Matrix n n (𝔸f E)) *ᵥ (x + z) ∈ A)
@@ -122,7 +127,8 @@ lemma New.Seesaw.isAdmissibleCombination_weil_vacElem {E n : Type} [Field E] [CM
 
 end VacuumCombination
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open Weil.Seesaw
 
 open Ideal Fintype NumberField Modulus
 
@@ -241,7 +247,7 @@ lemma isAdmissibleCombination_schrodingerOp {g : 𝓞 E} {q : ℕ} [WeilData E] 
   isAdmissibleCombination_schrodingerOp_of_reduction V 𝔪 hg hΨ_int hΨ_size huv
     (by simpa using Quotient.eq_zero_iff_mem.2 hg)
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 end
 
@@ -249,7 +255,8 @@ end
 
 noncomputable section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open Weil.Seesaw
 
 open Matrix Space Weil Valued
 section Denominators
@@ -401,6 +408,6 @@ lemma arrowTranslation_spec {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι]
     exact invMonoidHom.isOfFinOrder hζ
   · rw [h_phase, h_split, inv_smul_smul₀ hζ.isUnit.ne_zero]
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 end

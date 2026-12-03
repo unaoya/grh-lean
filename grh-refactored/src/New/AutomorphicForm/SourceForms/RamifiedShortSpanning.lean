@@ -10,6 +10,11 @@ public import New.AutomorphicForm.SourceForms.RamificationProjection
 Bounds on the ramifying operator give a short spanning family for ramified source forms.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace AutomorphicForm.IsIntegralAndWeylNormSqLe
+end AutomorphicForm.IsIntegralAndWeylNormSqLe
+
 @[expose] public section
 
 noncomputable section
@@ -21,12 +26,13 @@ open NumberField Matrix Finset Fintype Submodule Space Rows Norms.L2Operator MvP
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {κ : InfinitePlace E → ℕ → ℕ} {e : InfinitePlace E → ℤ}
 
+open AutomorphicForm.IsIntegralAndWeylNormSqLe in
 /-- Let G_f = `Gf E n` be the unitary group of the form ∑ xᵢx̄ᵢ over the finite adeles of the CM
 field E, and φ an algebraic form on G_f of weight (κ, e): at the infinite place τ the Young diagram
 has κ τ h columns of height h, and e τ is the power of the determinant. Let φ be B-short, and let
-k ∈ G_f have integral entries (`New.stdLevel`). Then φ minus its right translate by k is
+k ∈ G_f have integral entries (`UnitaryGroups.stdLevel`). Then φ minus its right translate by k is
 4B-short. -/
-lemma IsIntegralAndWeylNormSqLe.sub_translate {B : ℝ} {k : Gf E n} {φ : AlgForm n κ e} (hφ : IsIntegralAndWeylNormSqLe B φ)
+lemma _root_.AutomorphicForm.IsIntegralAndWeylNormSqLe.sub_translate {B : ℝ} {k : Gf E n} {φ : AlgForm n κ e} (hφ : IsIntegralAndWeylNormSqLe B φ)
     (hk : k ∈ stdLevel E n) :
     IsIntegralAndWeylNormSqLe (4 * B) (φ - algFormRep κ e k φ) := by
   obtain ⟨h_int, h_norm⟩ := hφ
@@ -93,7 +99,7 @@ lemma span_isShort_eq_top {P : Parameters} (D : Data P) (B : ℝ)
   have h_boxes : boxes D.columnCount (Fintype.card (D.X 0)) ≤ D.f * D.a := by
     simpa using sum_le_card_nsmul univ _ D.a fun τ _ ↦ D.sum_height_mul_columnCount_le τ
   have h_rank : Fintype.card (D.X 0) = D.k := by rw [card_X, Data.n_apply_zero]
-  refine New.span_isShort_eq_top D.classAut_levelX_zero_eq_bot P.conductor_mem_differentIdeal
+  refine AutomorphicForm.span_isShort_eq_top D.classAut_levelX_zero_eq_bot P.conductor_mem_differentIdeal
     (Nat.add_le_add_left h_boxes _) ?_
   rw [le_div_iff₀' (by positivity)]
   simpa only [shortSpanningThreshold, h_rank] using hB

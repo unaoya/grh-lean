@@ -7,48 +7,54 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.WeakApproxi
 
 Elementary facts on adelic unitary groups and hermitian spaces.
 
-* `New.U.mem_range_sum_left`, `New.U.mem_range_sum_right`: which unitary matrices for a block
+* `MatrixAlgebra.U.mem_range_sum_left`, `MatrixAlgebra.U.mem_range_sum_right`: which unitary matrices for a block
   diagonal form come from one block.
-* `New.Space.mem_Gamma_iff_range`: `g` is a rational point iff `x g x⁻¹` has rational entries.
-* `New.Space.witt`: Witt's theorem for the form of a space.
-* `New.Space.stdForm_vecAtPoint`: in the coordinates of the point, the form `J` becomes
-  `New.stdForm`.
+* `UnitaryGroups.Space.mem_Gamma_iff_range`: `g` is a rational point iff `x g x⁻¹` has rational entries.
+* `UnitaryGroups.Space.witt`: Witt's theorem for the form of a space.
+* `UnitaryGroups.Space.stdForm_vecAtPoint`: in the coordinates of the point, the form `J` becomes
+  `UnitaryGroups.stdForm`.
 
-A space `V` (`New.Space`) is a rational matrix `J` with an adelic point `x` such that `xᴴ J x` is
-the standard form of signs `s`; `New.G E s` is the adelic unitary group of that form. Rational
+A space `V` (`UnitaryGroups.Space`) is a rational matrix `J` with an adelic point `x` such that `xᴴ J x` is
+the standard form of signs `s`; `UnitaryGroups.G E s` is the adelic unitary group of that form. Rational
 unitary matrices and rational vectors are read in these coordinates by `V.ratEmbed γ = x⁻¹ γ x`,
 with image `V.Γ`, and `V.vecAtPoint y = x⁻¹ y`.
 
 Notions from other files:
-* `New.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
+* `UnitaryGroups.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
   identity matrix at the finite places; `g.adeleMatrix` is the adelic matrix of `g`.
-* `New.Space.sum`, `New.Space.reindex`, `New.Space.move`: the block diagonal sum of two spaces, the
+* `UnitaryGroups.Space.sum`, `UnitaryGroups.Space.reindex`, `UnitaryGroups.Space.move`: the block diagonal sum of two spaces, the
   relabelling of the indices, and the space `(J, x a)` for `a` in G.
-* `New.signedSpace`: the standard space with matrix diag(s), defined when E has a primitive 5040th
-  root of unity (`New.HasPrimitiveRoot5040`).
+* `UnitaryGroups.signedSpace`: the standard space with matrix diag(s), defined when E has a primitive 5040th
+  root of unity (`NumberFields.HasPrimitiveRoot5040`).
 
 ## Relation to the literature
 
-Witt's extension theorem for hermitian forms is classical; `New.Space.witt` is its matrix form
-`New.witt` applied to the matrix of a space.
+Witt's extension theorem for hermitian forms is classical; `UnitaryGroups.Space.witt` is its matrix form
+`UnitaryGroups.witt` applied to the matrix of a space.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
 
 @[expose] public section
 
 open Matrix Topology
 
-namespace New
+namespace UnitaryGroups
 
 variable {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E]
   {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : m → ℤˣ}
 
 /-! ### Block embeddings and continuity -/
 
+open MatrixAlgebra.U in
 /-- Let `J''` be the block diagonal sum of `J` and `J'` with `J'` invertible. An element `g` of the
 unitary group `U J''` of the matrices that preserve the form `J''` is `diag(a, 1)` with `a` in
 `U J` if and only if its second block of columns is that of the identity matrix. Here `U.sum h` is
 the map `(a, b) ↦ diag(a, b)`. -/
-lemma U.mem_range_sum_left {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n R}
+lemma _root_.MatrixAlgebra.U.mem_range_sum_left {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n R}
     {J' : Matrix m m R} {J'' : Matrix (n ⊕ m) (n ⊕ m) R} (h : fromBlocks J 0 0 J' = J'')
     {g : U J''} (hJ' : IsUnit J') :
     (∃ a : U J, sum h (a, 1) = g) ↔
@@ -69,10 +75,11 @@ lemma U.mem_range_sum_left {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n
   lift A to GL n R using by simpa [hg] using g.val.isUnit
   exact ⟨⟨A, mem_U.2 (by simpa using hA)⟩, Subtype.ext (Units.ext (by simp [sum, hg]))⟩
 
+open MatrixAlgebra.U in
 /-- Let `J''` be the block diagonal sum of `J` and `J'` with `J` invertible. An element `g` of the
 unitary group `U J''` is `diag(1, a)` with `a` in `U J'` if and only if its first block of columns
 is that of the identity matrix. Here `U.sum h` is the map `(a, b) ↦ diag(a, b)`. -/
-lemma U.mem_range_sum_right {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n R}
+lemma _root_.MatrixAlgebra.U.mem_range_sum_right {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n R}
     {J' : Matrix m m R} {J'' : Matrix (n ⊕ m) (n ⊕ m) R} (h : fromBlocks J 0 0 J' = J'')
     {g : U J''} (hJ : IsUnit J) :
     (∃ a : U J', sum h (1, a) = g) ↔
@@ -93,12 +100,13 @@ lemma U.mem_range_sum_right {R : Type*} [CommRing R] [StarRing R] {J : Matrix n 
   lift D to GL m R using by simpa [hg] using g.val.isUnit
   exact ⟨⟨D, mem_U.2 (by simpa using hD)⟩, Subtype.ext (Units.ext (by simp [sum, hg]))⟩
 
+open MatrixAlgebra.U in
 /-- Let `J''` be the block diagonal sum of `J` and `J'`, and let `g` be in `U J''`. If `J'` is
 invertible, `g` is `diag(a, 1)` with `a` in `U J` if and only if its second block of columns is
 that of the identity matrix (`U.mem_range_sum_left`). If `J` is invertible, `g` is `diag(1, a)`
 with `a` in `U J'` if and only if its first block of columns is that of the identity matrix
 (`U.mem_range_sum_right`). -/
-lemma U.exists_sum_eq_iff_toCols_eq {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n R}
+lemma _root_.MatrixAlgebra.U.exists_sum_eq_iff_toCols_eq {R : Type*} [CommRing R] [StarRing R] {J : Matrix n n R}
     {J' : Matrix m m R}
     {J'' : Matrix (n ⊕ m) (n ⊕ m) R} (h : fromBlocks J 0 0 J' = J'') {g : U J''} :
     (IsUnit J' → ((∃ a : U J, sum h (a, 1) = g) ↔
@@ -249,8 +257,8 @@ lemma sum_mem_Gamma {g : G E s × G E t} : G.sum g ∈ (V.sum W).Γ ↔ g.1 ∈ 
 
 /-- Let `E` contain a primitive 5040th root of unity and let `e` be a bijection of indices that
 carries the signs `s` to `t`. If the space `V` has the same point as the standard space
-`New.signedSpace E s` of matrix `diag(s)`, then relabelling `V` along `e` gives the standard space
-`New.signedSpace E t`. -/
+`UnitaryGroups.signedSpace E s` of matrix `diag(s)`, then relabelling `V` along `e` gives the standard space
+`UnitaryGroups.signedSpace E t`. -/
 lemma signedSpace_eq_reindex [HasPrimitiveRoot5040 E] {e : n ≃ m} {h : s ∘ e.symm = t}
     (hV : V.x = (signedSpace E s).x) : signedSpace E t = V.reindex e h := by
   -- A space is determined by its point (`ext`), and the two points have the same entries.
@@ -265,4 +273,4 @@ lemma mem_move_Gamma (a : G E s) {g : G E s} : g ∈ (V.move a).Γ ↔ a * g * a
 
 end Space
 
-end New
+end UnitaryGroups

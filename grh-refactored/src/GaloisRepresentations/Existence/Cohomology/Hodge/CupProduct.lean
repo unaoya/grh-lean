@@ -5,29 +5,29 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.FunctorTensor
 /-!
 # Pointwise tensor product of functors, total Ext with Yoneda composition, external products
 
-Products in the cohomology `New.Variety.H N F n = Ext^n(N, F)` of functors from `C` to abelian
-groups (`New.Variety.AbFunctor C`).
+Products in the cohomology `Existence.Variety.H N F n = Ext^n(N, F)` of functors from `C` to abelian
+groups (`Existence.Variety.AbFunctor C`).
 
-* `New.Variety.abTensor`, `New.Variety.HasFlatValues`: the pointwise tensor product, exact for flat
+* `Existence.Variety.abTensor`, `Existence.Variety.HasFlatValues`: the pointwise tensor product, exact for flat
   values.
-* `New.Variety.TotalH`: the direct sum of all `Ext^n(N, F)`, with the Yoneda product
-  `New.Variety.TotalH.comp` and the action `New.Variety.TotalH.map` of exact functors
+* `Existence.Variety.TotalH`: the direct sum of all `Ext^n(N, F)`, with the Yoneda product
+  `Existence.Variety.TotalH.comp` and the action `Existence.Variety.TotalH.map` of exact functors
   (`IsExactFunctor`: sending exact sequences to exact sequences). Pull-back and push-forward become
   products with classes of degree zero, so degrees need no tracking.
-* `New.Variety.TotalH.exact_triangle`: the long exact sequence, as an exact triangle.
-* `New.Variety.cup`: the external product, natural in the spaces (`New.Variety.cup_map`) and in the
-  site (`New.Variety.Comparison.pull_cup`).
+* `Existence.Variety.TotalH.exact_triangle`: the long exact sequence, as an exact triangle.
+* `Existence.Variety.cup`: the external product, natural in the spaces (`Existence.Variety.cup_map`) and in the
+  site (`Existence.Variety.Comparison.pull_cup`).
 
 `comp x y` is written in diagram order: `x` in `TotalH M N`, `y` in `TotalH N F`.
 
 Notions from other files:
-* `New.Variety.H.map`, `New.Variety.H.push`: the maps Ext^n(N,F) → Ext^n(N',F) and
+* `Existence.Variety.H.map`, `Existence.Variety.H.push`: the maps Ext^n(N,F) → Ext^n(N',F) and
   Ext^n(N,F) → Ext^n(N,F') given by α: N' → N and β: F → F'.
-* `New.Variety.Comparison`: a comparison from F on C to F' on C' is a functor φ: C' → C with a
+* `Existence.Variety.Comparison`: a comparison from F on C to F' on C' is a functor φ: C' → C with a
   natural transformation β: F∘φ → F' (the field `coeffHom`).
-* `New.Variety.Comparison.pull`: for a comparison (φ,β) and α: N' → N∘φ, the homomorphism
+* `Existence.Variety.Comparison.pull`: for a comparison (φ,β) and α: N' → N∘φ, the homomorphism
   Ext^n(N,F) → Ext^n(N',F') obtained by restricting along φ, pushing by β and pulling by α.
-* `New.Variety.restrictAlong`: for a functor φ: C' → C and a category D, the functor N ↦ N∘φ from
+* `Existence.Variety.restrictAlong`: for a functor φ: C' → C and a category D, the functor N ↦ N∘φ from
   functors C → D to functors C' → D.
 
 ## Relation to the literature
@@ -35,11 +35,17 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` for sources.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
+namespace CategoryTheory.Abelian.Ext
+end CategoryTheory.Abelian.Ext
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Abelian Ext TensorProduct Functor DirectSum Function H LongExactSeq
 
@@ -168,7 +174,7 @@ lemma map_extClass {S : ShortComplex (AbFunctor C)} (h : S.ShortExact) :
     map Φ h.extClass.toTotalH = (h.map_of_exact Φ).extClass.toTotalH := by
   aesop (add simp mapExactFunctor_extClass)
 
-/-- Pulling a homogeneous class back along `f` is `New.Variety.H.map` in its degree. -/
+/-- Pulling a homogeneous class back along `f` is `Existence.Variety.H.map` in its degree. -/
 lemma pullbackAlong_of (x : H F G n) :
     pullbackAlong f (DirectSum.of (H F G) n x) = DirectSum.of (H N G) n (H.map G f n x) := by
   simp [H.map]
@@ -186,7 +192,7 @@ lemma comp_id : comp x (homClass (𝟙 N)) = x := by
   | add x x' hx hx' => simp_all
   | of a x => simp
 
-/-- Pulling back along `f` is `New.Variety.H.map` in every degree. -/
+/-- Pulling back along `f` is `Existence.Variety.H.map` in every degree. -/
 lemma pullbackAlong_eq_map : pullbackAlong f = DirectSum.map (H.map G f) := by
   aesop (add simp comp_of)
 
@@ -242,7 +248,7 @@ lemma map_comp_assoc {K : AbFunctor C'} (u : TotalH (Φ.obj F) K) :
   -- `↓`: `map_comp` has to apply before the simp lemma `map_def` unfolds it.
   simp [↓map_comp, comp_assoc_of_eq]
 
-/-- `New.Variety.TotalH.mapThenComp` of a product `comp x y`, with `map Φ x` given by an
+/-- `Existence.Variety.TotalH.mapThenComp` of a product `comp x y`, with `map Φ x` given by an
 equation `h`. -/
 lemma mapThenComp_comp {K : AbFunctor C'} {z : TotalH (Φ.obj M) (Φ.obj N)} {u : TotalH (Φ.obj F) K}
     (h : map Φ x = z) :
@@ -371,13 +377,13 @@ def cup {n : ℕ} (h : b + a = n) : H ((abTensor.obj M).obj N) K n :=
     ((y.mapExactFunctor (abTensor M)).comp (x.mapExactFunctor (abTensor.flip G)) h)
 
 /-- On homogeneous classes, the external product of total classes followed by `μ` is
-`New.Variety.cup`. -/
+`Existence.Variety.cup`. -/
 lemma TotalH.cup_of (h : b + a = n) :
     comp (cup (DirectSum.of (H M F) a x) (DirectSum.of (H N G) b y)) (homClass μ) =
       DirectSum.of (H ((abTensor.obj M).obj N) K) n (Variety.cup μ x y h) := by
   simp [cup, Variety.cup, h, push]
 
-/-- The product `New.Variety.cup` is natural in both spaces. Here `H N F n` is `Ext^n(N, F)` for
+/-- The product `Existence.Variety.cup` is natural in both spaces. Here `H N F n` is `Ext^n(N, F)` for
 functors from `C` to abelian groups, `⊗` is their pointwise tensor product `abTensor`, and `H.map`
 is the pull-back of classes along a morphism. Let `x ∈ Ext^a(M, F)` and `y ∈ Ext^b(N, G)` with
 `b + a = n`, let `μ : F ⊗ G ⟶ K`, and let `M`, `M'`, `G` have flat values. Let `α : M' ⟶ M` and
@@ -497,11 +503,12 @@ lemma Comparison.pull_cup {F : AbFunctor C} {a b n : ℕ} {A : Type _} [Category
     (cup_map μ' x' y' h _ _ h_eta).trans (map_id _)
   exact (congrArg (H.map F' _ n) h_push).trans h_map
 
-end New.Variety
+end Existence.Variety
 
 end
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Limits Equiv Function
 
@@ -519,9 +526,10 @@ lemma _root_.Function.Bijective.map_prod {S : Type*} [Ring S] {X Y Z : ModuleCat
   exact ((mapIsLimitOfPreservesOfIsLimit U _ _ h_prod).conePointUniqueUpToIso
     (Types.binaryProductLimit (U.obj Y) (U.obj Z))).toEquiv.bijective
 
-end New.Variety
+end Existence.Variety
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory
 
@@ -536,9 +544,10 @@ structure Cocycle (F G : AbFunctor C) where
   cocycle_comp {c d e : C} (f : c ⟶ d) (g : d ⟶ e) :
       component (f ≫ g) = component f ≫ G.map g + F.map f ≫ component g
 
-end New.Variety
+end Existence.Variety
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory ShortComplex LinearMap
 
@@ -573,9 +582,10 @@ lemma abTensor_shortExact [HasFlatValues G] {E : AbFunctor C} {f : G' ⟶ E} {g 
   · exact lTensor_exact (K.obj c) (h_exact c) (h_surj c)
   · exact lTensor_surjective (K.obj c) (h_surj c)
 
-end New.Variety
+end Existence.Variety
 
-namespace New.Variety.Cocycle
+namespace Existence.Variety.Cocycle
+open FormalSeries.Variety
 
 open CategoryTheory AddCommGrpCat Abelian.Ext ShortComplex
 
@@ -608,4 +618,4 @@ lemma shortExact_extension : D.extension.ShortExact := by
 the total Ext group. -/
 noncomputable abbrev cohomClass : TotalH F G := toTotalH D.shortExact_extension.extClass
 
-end New.Variety.Cocycle
+end Existence.Variety.Cocycle

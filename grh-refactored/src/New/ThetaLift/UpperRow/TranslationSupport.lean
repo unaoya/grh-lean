@@ -10,6 +10,8 @@ An admissible translation stays integral after scaling at the specified places.
 Keeping its components at the primes dividing `D.M * q` leaves its lift data unchanged.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -9,14 +9,16 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConv
 Period integrals expand over rational translates and over cosets of the group fixing the line.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
+open MeasureTheory Matrix Space G EuclideanSpace Fintype Set Measure Subtype U Norms.L2Operator
   ComplexConjugate
 
 /-- Unfolding: the translates by the rational points `V.Γ` of an integrable function on the adelic
 group are integrable for the quotient measure, and their integrals sum to its integral. -/
-lemma New.Space.hasSum_integral_translates {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
+lemma UnitaryGroups.Space.hasSum_integral_translates {E n : Type} {s : n → ℤˣ} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] (V : Space E n s) {𝕜 : Type*} [RCLike 𝕜]
     {f : G E s → 𝕜} (hf : Integrable f) :
     (∀ δ : V.Γ, Integrable (fun h : G E s ↦ f (δ * h)) V.quotMeasure) ∧
@@ -33,7 +35,7 @@ lemma New.Space.hasSum_integral_translates {E n : Type} {s : n → ℤˣ} [Field
 `V ⊕ ⟨1⟩` is a sum over the cosets of the rational points of `V`, embedded by
 `inlLine E s : h ↦ h ⊕ 1`. Here `C` is a set of representatives, and `W ⊆ C` contains every `σ`
 for which `p` is nonzero somewhere on `σ (G E s ⊕ 1)`, in adelic points. -/
-lemma New.Space.tsum_eq_tsum_cosets {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.tsum_eq_tsum_cosets {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] [HasPrimitiveRoot5040 E] (V : Space E n s)
     {C : Set (V.sum (signedSpace (n := Unit) E 1)).Γ}
     (hC : Subgroup.IsComplement C
@@ -63,7 +65,7 @@ lemma New.Space.tsum_eq_tsum_cosets {E n : Type} {s : n → ℤˣ} [Field E]
 /-- Unfolding of a countable family `P` of integrable functions whose `L¹` norms are summable: the
 integrals of the `P i` over the group sum to the integral over the quotient of the sum of all
 translates of all `P i` by `V.Γ`. -/
-lemma New.Space.hasSum_integral_of_summable_integral_norm {E n : Type} {s : n → ℤˣ} [Field E]
+lemma UnitaryGroups.Space.hasSum_integral_of_summable_integral_norm {E n : Type} {s : n → ℤˣ} [Field E]
     [CMType E] [Fintype n] [DecidableEq n] (V : Space E n s) {ι : Type*} [Countable ι]
     {P : ι → G E s → ℂ} (hP_int : ∀ i : ι, Integrable (P i))
     (hP_sum : Summable fun i : ι ↦ ∫ h : G E s, ‖P i h‖) :

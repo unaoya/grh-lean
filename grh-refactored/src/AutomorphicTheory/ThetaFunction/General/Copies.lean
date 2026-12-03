@@ -7,11 +7,13 @@ public import Mathlib.NumberTheory.SumFourSquares
 
 /-! # Lowest terms and linear combinations of copies of a power series -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open MvPowerSeries Finset Nat
 
-namespace New
+namespace ThetaFunction
 
 section LowestTerm
 variable {X R : Type} [CommRing R]
@@ -275,4 +277,4 @@ lemma sum_sq_sixSquareScales {p : ℕ} [Fact p.Prime] {a : Fin 4 → ℤ_[p]}
     Matrix.cons_val_succ]
   linear_combination ha
 
-end New
+end ThetaFunction

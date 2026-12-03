@@ -12,40 +12,40 @@ public import NumberTheory.NumberFields.Adelic.Hecke.ClassSums
 # Hecke operators and Hecke polynomials at split places; spherical eigenvectors
 
 Let `w` be a split finite place (`star w ≠ w`) with residue field of order `q`. Through
-`New.ofSplitPlace`, the spherical Hecke operators of `GL_n(E_w)` act on representations of the
-finite adelic unitary group `New.Gf`. A vector is spherical at `w` when it lies in
-`New.sphericalAt`, that is, when it is fixed by the integral elements `New.maxCompactAt` supported
+`UnitaryGroups.ofSplitPlace`, the spherical Hecke operators of `GL_n(E_w)` act on representations of the
+finite adelic unitary group `UnitaryGroups.Gf`. A vector is spherical at `w` when it lies in
+`UnitaryGroups.sphericalAt`, that is, when it is fixed by the integral elements `UnitaryGroups.maxCompactAt` supported
 at `w` and `w̄`.
 
 ## Main definitions and results
 
-* `New.heckeSplit`: the operator `T_{w,j}` of the double coset `New.basicDoubleCoset` of
+* `UnitaryGroups.heckeSplit`: the operator `T_{w,j}` of the double coset `UnitaryGroups.basicDoubleCoset` of
   `diag (ϖ 1_j, 1)`.
-* `New.heckeSplit_star`: on vectors spherical at `w`, `T_{w̄,j}` is the action at `w` of the inverse
-  double coset. Hence `New.heckeSplit_dual` (`ϖ T_{w̄,i} = T_{w,n-i}` on such vectors) and
-  `New.heckeSplit_adjoint` (`T_{w̄,j}` is adjoint to `T_{w,j}` on spherical vectors, for a
+* `AutomorphicForm.heckeSplit_star`: on vectors spherical at `w`, `T_{w̄,j}` is the action at `w` of the inverse
+  double coset. Hence `AutomorphicForm.heckeSplit_dual` (`ϖ T_{w̄,i} = T_{w,n-i}` on such vectors) and
+  `AutomorphicForm.heckeSplit_adjoint` (`T_{w̄,j}` is adjoint to `T_{w,j}` on spherical vectors, for a
   `G_f`-invariant pairing).
-* `New.heckeSplit_comm`: the operators at two split places commute on vectors spherical at both.
-* `New.IsUnitary.le_span_joint_eigenvectors`: in a representation unitary for a form `B`
+* `AutomorphicForm.heckeSplit_comm`: the operators at two split places commute on vectors spherical at both.
+* `NumberFields.IsUnitary.le_span_joint_eigenvectors`: in a representation unitary for a form `B`
   (`B y y > 0` for `y ≠ 0`, `B (π g x) (π g y) = B x y`), a finite-dimensional stable space of
-  spherical vectors is spanned by joint eigenvectors. `New.IsUnitary.le_span_hecke_eigenvectors` is
+  spherical vectors is spanned by joint eigenvectors. `NumberFields.IsUnitary.le_span_hecke_eigenvectors` is
   the form for places given by a predicate.
-* `New.heckePolyEval`, `New.heckePolyOp`: the Hecke polynomial `∑ (-X)^i q^(i choose 2) T_{w,i}`,
+* `AutomorphicForm.heckePolyEval`, `AutomorphicForm.heckePolyOp`: the Hecke polynomial `∑ (-X)^i q^(i choose 2) T_{w,i}`,
   where `i` runs from `0` to `n`, `q` is the order of the residue field at `w`, and
-  `New.heckePolyOp` takes the `T_{w,i}` to be the operators `New.heckeSplit`, while
-  `New.heckePolyEval` allows any coefficients `t i`.
-* `New.HasHeckePolynomial`: vectors spherical at `w` (`New.sphericalAt`) on which this polynomial
+  `AutomorphicForm.heckePolyOp` takes the `T_{w,i}` to be the operators `UnitaryGroups.heckeSplit`, while
+  `AutomorphicForm.heckePolyEval` allows any coefficients `t i`.
+* `AutomorphicForm.HasHeckePolynomial`: vectors spherical at `w` (`UnitaryGroups.sphericalAt`) on which this polynomial
   acts by given scalars.
 
 Notions from other files:
-* `New.levelSpace`: For a representation π of G, a subgroup K and a character χ of K, the submodule
+* `NumberFields.levelSpace`: For a representation π of G, a subgroup K and a character χ of K, the submodule
   of vectors v with π(k)v = χ(k)v for all k in K.
-* `New.heckeFun`: For a function f on G, the operator ∑ f(g)π(g), summed over representatives g of
+* `NumberFields.heckeFun`: For a function f on G, the operator ∑ f(g)π(g), summed over representatives g of
   G/K.
-* `New.stdLevel`: The subgroup K₀ = G_f ∩ GL_n(Ô) of the finite adelic unitary group.
-* `New.Gf.supportedOn`: The subgroup of G_f of elements supported on S ∪ S̄, that is, with component
-  1 at every place outside S ∪ S̄; `New.Gf.trivialOn`: those with component 1 at every place in S.
-* `New.localIntGL`: For a finite place w of E, the subgroup GL_n(O_w) of GL_n(E_w) of matrices that,
+* `UnitaryGroups.stdLevel`: The subgroup K₀ = G_f ∩ GL_n(Ô) of the finite adelic unitary group.
+* `UnitaryGroups.Gf.supportedOn`: The subgroup of G_f of elements supported on S ∪ S̄, that is, with component
+  1 at every place outside S ∪ S̄; `UnitaryGroups.Gf.trivialOn`: those with component 1 at every place in S.
+* `UnitaryGroups.localIntGL`: For a finite place w of E, the subgroup GL_n(O_w) of GL_n(E_w) of matrices that,
   with their inverses, have entries in the local integers.
 
 ## Relation to the literature
@@ -53,9 +53,16 @@ Notions from other files:
 Known; see `Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace UnitaryGroups.Gf
+end UnitaryGroups.Gf
+namespace NumberFields.IsUnitary
+end NumberFields.IsUnitary
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 section SplitHecke
 
@@ -65,7 +72,7 @@ variable {n A W W' E : Type*} [Fintype n] [DecidableEq n] [Field E] [NumberField
   [CommRing A] [AddCommGroup W] [Module A W] [AddCommGroup W'] [Module A W']
   {w u : FinPlace E} (π : Representation A (Gf E n) W) {π' : Representation A (Gf E n) W'} {v : W}
 
-/-- `T_{w,j}` is the operator `New.heckeFun` of the indicator function of the double coset. -/
+/-- `T_{w,j}` is the operator `NumberFields.heckeFun` of the indicator function of the double coset. -/
 lemma heckeSplit_eq_heckeFun (hw : w.IsSplit) (j : ℕ) :
     heckeSplit π hw j =
       heckeFun (π.comp (ofSplitPlace hw)) (localIntGL n w) ((basicDoubleCoset n w j).indicator 1) :=
@@ -73,8 +80,9 @@ lemma heckeSplit_eq_heckeFun (hw : w.IsSplit) (j : ℕ) :
 
 variable {π} {σ : A →+* A}
 
+open UnitaryGroups.Gf in
 /-- The elements supported at `w, w̄` do not depend on which of the two places is named. -/
-lemma Gf.supportedOn_star : supportedOn n {star w} = supportedOn n {w} := by aesop
+lemma _root_.UnitaryGroups.Gf.supportedOn_star : supportedOn n {star w} = supportedOn n {w} := by aesop
 
 /-- For a finite set S of places containing neither w nor w̄, every vector of π fixed by the
 elements of K₀ with component 1 at all places of S is spherical at w. -/
@@ -89,7 +97,7 @@ lemma levelSpace_le_sphericalAt {S : Finset (FinPlace E)} (hw : w ∉ S) (hw' : 
       (by simpa using star_injective.ne (ne_of_mem_of_not_mem hu hw'))
   exact levelSpace_anti (inf_le_inf_left (stdLevel E n) h_supp)
 
-/-- At a split place, spherical means fixed by `GL_n(O_w)` acting through `New.ofSplitPlace`. -/
+/-- At a split place, spherical means fixed by `GL_n(O_w)` acting through `UnitaryGroups.ofSplitPlace`. -/
 lemma mem_sphericalAt_iff (hw : w.IsSplit) :
     v ∈ sphericalAt π w ↔ v ∈ levelSpace (π.comp (ofSplitPlace hw)) (localIntGL n w) := by
   simp [inf_comm (stdLevel E n), ← range_ofSplitPlace hw]
@@ -224,7 +232,7 @@ lemma heckeSplit_mem_levelSpace (hw : w.IsSplit) (j : ℕ) (hv : v ∈ spherical
     _ = χ k • heckeSplit π hw j v := by rw [mem_levelSpace.mp hv_eigen k, map_smul]
 
 omit [IsCMField E] in
-/-- The function `g ↦ 1_D(g⁻¹)`, for `D` the double coset `New.basicDoubleCoset n w j`, is
+/-- The function `g ↦ 1_D(g⁻¹)`, for `D` the double coset `UnitaryGroups.basicDoubleCoset n w j`, is
 bi-invariant under `GL_n(O_w)` and lives on finitely many cosets. -/
 private lemma isHeckeFunction_basicDoubleCoset_inv (w : FinPlace E) (j : ℕ) :
     IsHeckeFunction (A := A) (localIntGL n w)
@@ -286,13 +294,14 @@ lemma eigenvector_of_pow_adjoint {V : Type*} [AddCommGroup V] [Module ℂ V] {B 
       _ = B x (T' y - c • y) := by simp [h_adj]
       _ = 0 := by simp [h_kill]
 
+open NumberFields.IsUnitary in
 open ComplexOrder in
 /-- Spectral theorem for spherical Hecke operators. Let `π` be a unitary representation of the
 finite adelic unitary group and `S` a set of split places stable under conjugation. Let `U` be a
 finite-dimensional subspace, spherical at every `w ∈ S` and stable under every `T_{w,j}` with
 `w ∈ S`. Then `U` lies in the span of its vectors `x` that are eigenvectors of all these `T_{w,j}`
 at once; `c w j` is the eigenvalue. -/
-lemma IsUnitary.le_span_joint_eigenvectors [Module ℂ W] {π : Representation ℂ (Gf E n) W}
+lemma _root_.NumberFields.IsUnitary.le_span_joint_eigenvectors [Module ℂ W] {π : Representation ℂ (Gf E n) W}
     {B : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ} (hB : IsUnitary π B) {S : Set (FinPlace E)}
     (h_split : ∀ w ∈ S, w.IsSplit) (h_star : ∀ w ∈ S, star w ∈ S)
     {U : Submodule ℂ W} [Module.Finite ℂ U] (hU : ∀ w ∈ S, U ≤ sphericalAt π w)
@@ -328,13 +337,14 @@ lemma IsUnitary.le_span_joint_eigenvectors [Module ℂ W] {π : Representation �
     Subtype.ext <| heckeSplit_comm hw _ i i (hU w hwS y.property) (hU _ (h_star w hwS) y.property)
   simpa [T_U, hwS, Subtype.ext_iff] using eigenvector_of_pow_adjoint h_def h_adj h_comm k x hk
 
+open NumberFields.IsUnitary in
 /-- For a complex representation `π` of `Gf E n` that is unitary for the form `B`, let `p` be a set
 of split finite places closed under conjugation `star`. Let `U` be a finite-dimensional subspace
 that is spherical at every place in `p` and stable under every Hecke operator `heckeSplit π _ j` at
 those places. Then `U` is spanned by its vectors that are simultaneous eigenvectors of all these
 operators, with eigenvalues indexed by pairs of a place satisfying `p` and a degree `j` (a version
 of `IsUnitary.le_span_joint_eigenvectors`). -/
-lemma IsUnitary.le_span_hecke_eigenvectors [Module ℂ W] {π : Representation ℂ (Gf E n) W}
+lemma _root_.NumberFields.IsUnitary.le_span_hecke_eigenvectors [Module ℂ W] {π : Representation ℂ (Gf E n) W}
     {B : W →ₗ⋆[ℂ] W →ₗ[ℂ] ℂ} (hB : IsUnitary π B) {p : FinPlace E → Prop}
     (hp : ∀ w : FinPlace E, p w → w.IsSplit ∧ p (star w))
     {U : Submodule ℂ W} [Module.Finite ℂ U] (hU : ∀ w : FinPlace E, p w → U ≤ sphericalAt π w)
@@ -370,9 +380,9 @@ variable {n w} (hw : star w ≠ w)
 field at `w`. Here `hw` is a proof that `star w ≠ w`. -/
 noncomputable def heckePolyOp : ℂ → Module.End ℂ W := heckePolyEval n w (heckeSplit π hw)
 
-/-- The vector y is spherical at w (`New.sphericalAt`), that is, fixed by the elements of the
+/-- The vector y is spherical at w (`UnitaryGroups.sphericalAt`), that is, fixed by the elements of the
 maximal compact subgroup whose components away from w and w̄ are 1. Moreover, the Hecke polynomial
-`New.heckePolyOp` at each T ∈ ℂ acts on y by p(T). -/
+`AutomorphicForm.heckePolyOp` at each T ∈ ℂ acts on y by p(T). -/
 def HasHeckePolynomial (p : ℂ → ℂ) (y : W) : Prop :=
   y ∈ sphericalAt π w ∧ ∀ T : ℂ, heckePolyOp π hw T y = p T • y
 
@@ -508,4 +518,4 @@ theorem exists_heckeSplit_eq_smul (p : ℂ → ℂ) :
 
 end SphericalHecke
 
-end New
+end AutomorphicForm

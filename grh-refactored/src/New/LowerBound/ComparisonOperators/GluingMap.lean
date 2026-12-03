@@ -9,11 +9,14 @@ public import New.LowerBound.ComparisonOperators.FirstFactorPairings
 The linear gluing map from tuples on the second factor and the expression for its adjoint in theta periods.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
 

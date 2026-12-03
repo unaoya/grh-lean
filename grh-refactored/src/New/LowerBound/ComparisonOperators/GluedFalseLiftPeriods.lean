@@ -9,6 +9,8 @@ public import New.LowerBound.ComparisonOperators.GluingMap
 The hyperplane sums and local vanishing used to show orthogonality to the false lifts.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open FiniteGL
@@ -16,6 +18,7 @@ open FiniteGL
 noncomputable section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
 

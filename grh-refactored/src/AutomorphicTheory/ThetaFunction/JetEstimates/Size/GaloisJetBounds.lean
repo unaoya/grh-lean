@@ -3,13 +3,18 @@ module
 public import AutomorphicTheory.ThetaFunction.GaloisConjugation
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumCombinations
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
 /-!
 # Archimedean bounds for jets
 
-`New.Space.jetSeries V c f` is the Taylor series of the theta function of `f` at scale `c`.
-`New.jet ℂ Q` applies the differential operator `Q(∂)` at `0`.
+`UnitaryGroups.Space.jetSeries V c f` is the Taylor series of the theta function of `f` at scale `c`.
+`FormalSeries.jet ℂ Q` applies the differential operator `Q(∂)` at `0`.
 
 ## Relation to the literature
 
@@ -18,7 +23,7 @@ The Galois law for theta functions is used in the form recorded in
 the finite Weil translates and express their conjugates by Gaussian integrals.
 -/
 
-namespace New
+namespace ThetaFunction
 
 open Matrix Fintype Finset Real MvPolynomial MeasureTheory Space Fock NumberField InfinitePlace
   Seesaw
@@ -61,12 +66,13 @@ lemma norm_realVac {ι : Type} [Fintype ι] [DecidableEq ι] (y : ι → ℂ) :
   rw [realVac, star_dotProduct_self_eq_sum, Complex.norm_exp]
   norm_cast
 
+open CyclotomicTower.Parameters in
 /-- A factor `c` in the scale of the Taylor series can be moved into the differential operator: the
 jet along `Q` at scale `c * a` is the jet along `Q (c z)` at scale `a`. Here the jet `jet ℂ Q G` of
 a power series `G` along a polynomial `Q` is `Q(∂) G` at `0`, and `V.jetSeries a F` is the Taylor
 series at scale `a` of the theta function of `F`, a vector of the space `𝒮 V` on which the Weil
 representation acts. -/
-lemma Parameters.jet_jetSeries_mul (V : Space (P.E s) (n' × n) (homSigns 1 1)) (c a : ℂ)
+lemma _root_.CyclotomicTower.Parameters.jet_jetSeries_mul (V : Space (P.E s) (n' × n) (homSigns 1 1)) (c a : ℂ)
     (Q : MvPolynomial (P.Φ s × n' × n) ℂ) (F : 𝒮 V) :
     jet ℂ Q (V.jetSeries (c * a) F) = jet ℂ (aeval (c • X) Q) (V.jetSeries a F) := by
   have h_scale : bind₁ (fun i ↦ (c * a) • X i) Q = bind₁ (fun i ↦ a • X i) (aeval (c • X) Q) := by
@@ -74,6 +80,7 @@ lemma Parameters.jet_jetSeries_mul (V : Space (P.E s) (n' × n) (homSigns 1 1)) 
     simp [monomial_eq, ← C_mul', mul_assoc]
   rw [jet_jetSeries_eq_theta, jet_jetSeries_eq_theta, aeval_eq_bind₁, aeval_eq_bind₁, h_scale]
 
+open CyclotomicTower.Parameters in
 /-- Conjugates of jets as Gaussian integrals, on a space `V` whose signs `homSigns 1 1` are all
 `+1`. Suppose that `σ` takes the Taylor series of `F` at scale `P.jetScale s` to that of `F'` at
 scale `t`, up to the permutation `placePerm s σ` that `σ` induces on the infinite places `P.Φ s` of
@@ -81,7 +88,7 @@ scale `t`, up to the permutation `placePerm s σ` that `σ` induces on the infin
 divided by `π` in each complex coordinate, of the values of `F'` at `realVec y` against the vacuum
 `realVac y = exp (-|y|² / 2)` and the polynomial `Q`, with conjugated coefficients and permuted
 places, evaluated at `t ȳ`. -/
-lemma Parameters.map_jet_eq_integral {V : Space (P.E s) (n' × n) (homSigns 1 1)} {σ : Gal(ℂ/P.K)}
+lemma _root_.CyclotomicTower.Parameters.map_jet_eq_integral {V : Space (P.E s) (n' × n) (homSigns 1 1)} {σ : Gal(ℂ/P.K)}
     {t : ℂ} {F F' : 𝒮 V} (h_conj : IsJetConjugate σ (placePerm s σ) (P.jetScale s) t F F')
     (Q : MvPolynomial (P.Φ s × n' × n) ℂ) :
     σ (jet ℂ Q (V.jetSeries (P.jetScale s) F)) =
@@ -110,13 +117,14 @@ lemma Parameters.map_jet_eq_integral {V : Space (P.E s) (n' × n) (homSigns 1 1)
       MvPolynomial.comp_aeval_apply (fun i ↦ t • X i) (aeval (star y)) Q'
   rw [polyVector_apply, h_coords, h_eval]
 
+open CyclotomicTower.Parameters in
 /-- Cauchy's estimate for the jets of one finite translate `ϱ(x) ω(g) (intVacuum V)` of the integral
 vacuum `intVacuum V` of a standard space `V` (all signs `+1`, the point the identity matrix), at
 scale `c * P.jetScale s`. If `‖σ c‖ ^ 2 / P.bigOmega s ≤ T` and
 `‖σ Q(z)‖ ≤ A * exp (w + L R)` whenever `∑ ‖σ z_i‖ ^ 2 ≤ T (2 L + 2) R`, then the conjugate by `σ`
 of the jet along `Q` has norm at most `exp (P.vacuumConjugateExponent s (card (n' × n)) +
 w) * (2 L + 2) ^ card (P.Φ s × n' × n)` times `A`. -/
-lemma Parameters.norm_jet_translate_le (V : Space (P.E s) (n' × n) (homSigns 1 1)) [V.IsStd]
+lemma _root_.CyclotomicTower.Parameters.norm_jet_translate_le (V : Space (P.E s) (n' × n) (homSigns 1 1)) [V.IsStd]
     (σ : Gal(ℂ/P.K)) {c : ℂ} {Q : MvPolynomial (P.Φ s × n' × n) ℂ} {L : ℕ} {w A T : ℝ}
     (hT : ‖σ c‖ ^ 2 / P.bigOmega s ≤ T) (hQ : HasConjugateGrowth σ Q T L w A)
     (x : n' × n → 𝔸f (P.E s)) (g : Gf (P.E s) (n' × n)) :
@@ -164,26 +172,29 @@ lemma Parameters.norm_jet_translate_le (V : Space (P.E s) (n' × n) (homSigns 1 
         norm_integral_normalizedVolume_le (by positivity) h_integrand
     _ = exp (M + w) * (2 * L + 2) ^ card (P.Φ s × n' × n) * A := by ring
 
+open CyclotomicTower.Parameters in
 /-- The factor in the size bounds for the jets of a combination of translates of the integral vacuum
 whose coefficients have total size `B`, for a growth rate `L` and an extra exponent `w`. It equals
 `B * exp (P.vacuumConjugateExponent s (card (n' × n))) * exp w` times
 `(2 L + 2) ^ card (P.Φ s × n' × n)`. -/
-noncomputable def Parameters.jetSizeBound (s : ℕ) (n n' : Type*) [Fintype n] [Fintype n'] (B : ℝ)
+noncomputable def _root_.CyclotomicTower.Parameters.jetSizeBound (s : ℕ) (n n' : Type*) [Fintype n] [Fintype n'] (B : ℝ)
     (L : ℕ) (w : ℝ) : ℝ :=
   B * exp (P.vacuumConjugateExponent s (card (n' × n)) +
     card (P.Φ s × n' × n) * log (2 * L + 2) + w)
 
+open CyclotomicTower.Parameters in
 /-- Let `a` and `b` be automorphic characters of the norm-one adeles that have a weight: on points
 `u` with integral finite part, `a u = ∏ u_v ^ ea v * ∏ ψ w (u mod w)`, over the infinite places `v`
 and the finite places `w`, and the same for `b` with `eb` and `ψ'`. Then the conjugates over `P.K`
 of the value `a(det h) b(det g)⁻¹` of `pairChar a b` at finite points `g` and `h` have norm one. -/
-lemma Parameters.norm_map_pairChar {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}
+lemma _root_.CyclotomicTower.Parameters.norm_map_pairChar {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}
     {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
     [AutChar.HasWeight a ea ψ] [AutChar.HasWeight b eb ψ']
     (σ : Gal(ℂ/P.K)) (g : Gf (P.E s) n) (h : Gf (P.E s) n') :
     ‖σ (pairChar a b (((1, g), (1, h)) : G (P.E s) 1 × G (P.E s) 1))‖ = 1 := by
   simp [pairChar_apply, AutChar.HasWeight.norm_map_eq_one, funext_iff]
 
+open CyclotomicTower.Parameters in
 /-- Size of jets. Let `f = ∑ r x • (translate by x of the integral vacuum)` be a finite combination,
 on the space of maps between the standard hermitian spaces of ranks `n` and `n'` over `P.E s`, with
 `∑ ‖τ (r x)‖ ≤ B` for every automorphism `τ` of `ℂ`. Move it by the points `g` and `h` of the finite
@@ -193,7 +204,7 @@ automorphic characters `a` and `b`, and take the Taylor series of its theta func
 `‖σ c‖ ^ 2 / P.bigOmega s ≤ T`, and `‖σ Q(z)‖ ≤ A * exp (w + L R)` whenever
 `∑ ‖σ z_i‖ ^ 2 ≤ T (2 L + 2) R`, then the conjugate by `σ` of the jet has norm at most
 `P.jetSizeBound s n n' B L w * A`. -/
-lemma Parameters.norm_jet_le_of_isVacuumCombination
+lemma _root_.CyclotomicTower.Parameters.norm_jet_le_of_isVacuumCombination
     {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}
     {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
     [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ']
@@ -287,6 +298,7 @@ noncomputable def schurGrowthExponent (n n' : Type) [Fintype n] [Fintype n'] {Φ
       log (diagramWeight (rankAt fun _ : Φ ↦ n') κ (τ, i)).factorial +
       diagramWeight (rankAt fun _ : Φ ↦ n') κ (τ, i) * u)) / 2
 
+open CyclotomicTower.Parameters in
 /-- Growth of the matrix coefficients `z ↦ y ⬝ᵥ schur κ z *ᵥ ξ` of the Schur matrix of a lift weight
 `κ`. If the conjugate by `σ` of the covector `y` has dual norm at most one for the Gram norm
 `√(weylNormSq ·)`, the conjugated values are at most that norm of the conjugate of `ξ` times
@@ -295,7 +307,7 @@ noncomputable def schurGrowthExponent (n n' : Type) [Fintype n] [Fintype n'] {Φ
 lengths `l`. Here `κ τ h` counts the columns of height `h` at the place `τ`, and
 `IsLiftWeight n n' κ eb e` says that `card n < card n'`, that no column has height strictly between
 these ranks, and that `e τ = eb τ + κ τ (card n)`. -/
-lemma Parameters.hasConjugateGrowth_schurCoeffPoly {κ : P.Φ s → ℕ → ℕ} {eb e : P.Φ s → ℤ}
+lemma _root_.CyclotomicTower.Parameters.hasConjugateGrowth_schurCoeffPoly {κ : P.Φ s → ℕ → ℕ} {eb e : P.Φ s → ℤ}
     (hκ : IsLiftWeight n n' κ eb e) {σ : ℂ ≃+* ℂ} {y : WeylIndex n' κ → ℂ}
     (hy : ∀ η : WeylIndex n' κ → ℂ, ‖σ (y ⬝ᵥ η)‖ ≤ √(weylNormSq (σ ∘ η)))
     (ξ : WeylIndex n κ → ℂ) (L : ℕ+) (u : ℝ) :
@@ -326,6 +338,7 @@ lemma Parameters.hasConjugateGrowth_schurCoeffPoly {κ : P.Φ s → ℕ → ℕ}
         grw [h_op, sqrt_mul (by positivity),
           h_prod, mul_comm, schurGrowthExponent]
 
+open CyclotomicTower.Parameters in
 /-- Size of Schur jets. Let `f = ∑ r x • (translate by x of the integral vacuum)` be a finite
 combination with `∑ ‖τ (r x)‖ ≤ B` for every automorphism `τ` of `ℂ`. It lies in the space `𝒮` of
 the Weil representation `pairWeil` of the dual pair of the standard hermitian spaces `stdSpace`
@@ -346,7 +359,7 @@ row lengths `l`. This factor is `B * exp w` times `(2 L + 2) ^ card (P.Φ s × n
 constant that depends only on `P`, `s` and the ranks. A lift weight
 (`IsLiftWeight`) has `card n < card n'`, no column of height strictly between the ranks, and
 determinant exponent `e τ = eb τ + κ τ (card n)`. -/
-lemma Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
+lemma _root_.CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
     {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E s)}
     {ψ ψ' : (w : FinPlace (P.E s)) → MulChar (ResField w) ℂ}
     [AutChar.HasWeight a ea ψ] [hb : AutChar.HasWeight b eb ψ']
@@ -366,4 +379,4 @@ lemma Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination
   exact P.norm_jet_le_of_isVacuumCombination hf g h (le_exp_log _)
     (P.hasConjugateGrowth_schurCoeffPoly hκ hy ξ L _)
 
-end New
+end ThetaFunction

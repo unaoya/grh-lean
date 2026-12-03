@@ -30,11 +30,13 @@ Notions from other files:
 Known result: descent of invariant distributions to a slice, after Harish-Chandra.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 open Set Topology Filter MeasureTheory Pointwise
 
-namespace New
+namespace AutomorphicForm
 /-! ### Conjugation of test functions -/
 
 variable {G Γ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
@@ -185,7 +187,7 @@ theorem TestFunction.exists_extension {G : Type} [Group G] [TopologicalSpace G]
 end Extension
 
 /-! ### Invariant distributions -/
-open New.TestFunction
+open AutomorphicForm.TestFunction
 
 /-- `I` is an invariant distribution on `C`: a linear form on the test functions on `G` that is
 invariant under conjugation by `Γ` and depends only on the restriction to `C`. -/
@@ -587,4 +589,4 @@ theorem IsInvariantDistribution.eq_zero_of_isImage [T2Space Γ] {K : Subgroup Γ
 
 end Main
 
-end New
+end AutomorphicForm

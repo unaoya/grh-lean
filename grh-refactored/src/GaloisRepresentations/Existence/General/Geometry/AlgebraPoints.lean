@@ -9,13 +9,15 @@ public import GaloisRepresentations.Existence.General.Geometry.SchemesOver
 The spectrum functor on algebras yields the functor of points of a scheme over an affine base.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
 open CategoryTheory AlgebraicGeometry CommRingCat Functor
 
-namespace New.Variety
+namespace Existence.Variety
 
 section
 
@@ -65,6 +67,6 @@ composing y with Spec φ. -/
 noncomputable abbrev PointsIn.map (φ : A ⟶ B) : PointsIn W A → PointsIn W B :=
   (algPointsOf k R W).map φ
 
-end New.Variety
+end Existence.Variety
 
 end

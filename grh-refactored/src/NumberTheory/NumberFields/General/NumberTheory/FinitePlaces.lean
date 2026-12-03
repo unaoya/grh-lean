@@ -9,13 +9,15 @@ Finite places are height-one primes of the ring of integers. This file records t
 norms and the action of conjugation on them for CM fields.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
 open NumberField Ideal IsDedekindDomain IsCMField HeightOneSpectrum
 
-namespace New
+namespace NumberFields
 
 variable (E : Type*) [Field E] [NumberField E]
 
@@ -68,6 +70,6 @@ abbrev FinPlace.IsSplit (w : FinPlace E) : Prop := star w ≠ w
 @[simp]
 lemma mem_star_place {w : FinPlace E} {x : 𝓞 E} : x ∈ (star w).asIdeal ↔ star x ∈ w.asIdeal := .rfl
 
-end New
+end NumberFields
 
 end

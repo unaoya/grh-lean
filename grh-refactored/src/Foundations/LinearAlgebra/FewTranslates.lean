@@ -15,13 +15,15 @@ Rank bounds from second moments: Welch 1974. Greedy covering with a logarithmic 
 Wolsey, Greedy algorithm for the submodular set covering problem, 1982.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 open Module LinearMap Finset
 
 open scoped InnerProductSpace
 
-namespace New
+namespace MatrixAlgebra
 
 section Spread
 
@@ -345,4 +347,4 @@ lemma finrank_biSup_range_le {Θ K V W : Type*} [Field K]
 
 end FewTranslates
 
-end New
+end MatrixAlgebra

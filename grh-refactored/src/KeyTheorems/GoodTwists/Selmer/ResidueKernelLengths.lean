@@ -16,12 +16,16 @@ Source: undetermined. General facts on kernel lengths of a linear combination of
 ideal; no reference is recorded here.
 -/
 
-@[expose] public section
-
-open New
+open MatrixAlgebra NumberFields
 
 namespace GoodTwists.Selmer
-open New.Selmer
+end GoodTwists.Selmer
+
+@[expose] public section
+
+
+namespace GoodTwists.Selmer
+open NumberFields.Selmer
 
 open Module IsLocalRing LinearMap
 

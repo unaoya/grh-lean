@@ -24,14 +24,16 @@ Source: new. Part of the description of the terms of the Poincaré map estimate,
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 section StableCells
-open Matrix Fin Fintype PoincareMap.Floors New.Floors FloorGroups Sum Function
+open Matrix Fin Fintype PoincareMap.Floors MatrixAlgebra.Floors FloorGroups Sum Function
 
 namespace PoincareMap
 

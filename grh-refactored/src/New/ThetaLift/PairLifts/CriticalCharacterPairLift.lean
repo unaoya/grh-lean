@@ -12,6 +12,8 @@ functions is moved past the Weil operators; on the block datum it acts by a cent
 only permutes the classes of `U(1)`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

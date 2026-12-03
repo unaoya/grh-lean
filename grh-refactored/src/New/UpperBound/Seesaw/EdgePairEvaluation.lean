@@ -12,6 +12,8 @@ The middle and last double lifts evaluate the translated data along the tower
 `Y_0, …, Y_m` at the prescribed adapted points.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

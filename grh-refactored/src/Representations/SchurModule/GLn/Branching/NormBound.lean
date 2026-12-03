@@ -11,34 +11,36 @@ This file treats the branching from `GL(n + 1)` to `GL(n) × GL(1)` for the repr
 weight `κ` is given by the numbers `κ τ h` of columns of height `h` at the place `τ`. This file
 defines the branching vector and writes products of kernels as the minors of one filling. It
 proves the norm bound for an equivariant matrix through the transposed contraction
-`New.GL.extendedTensor`.
+`SchurModule.GL.extendedTensor`.
 
 ## Main definitions and results
 
-* `New.GL.branchVector`: the product of the leading minors to the powers `γ`, with the new row
+* `SchurModule.GL.branchVector`: the product of the leading minors to the powers `γ`, with the new row
   first, so that every column of positive height contains it, and to the powers `κ`, with the new
   row last, so that no column contains it.
-* `New.GL.weylNormSq_mulVec_le_of_equivariant`: the norm bound for an equivariant matrix whose
+* `SchurModule.GL.weylNormSq_mulVec_le_of_equivariant`: the norm bound for an equivariant matrix whose
   transpose sends the extremal vector to a multiple of the branching vector.
 
 Notions from other files:
-* `New.MatrixPoly`: Polynomials over `R` in an array of variables `X (a, i)`, with rows `a : m` and
+* `MatrixAlgebra.MatrixPoly`: Polynomials over `R` in an array of variables `X (a, i)`, with rows `a : m` and
   columns `i : ℕ`.
-* `New.rankAt`: The number of elements of the finite row type n_τ at the place τ;
-  `New.GL.rowEquivFin n τ : n τ ≃ Fin (rankAt n τ)` is the fixed numbering of these rows, and a
+* `FormalSeries.rankAt`: The number of elements of the finite row type n_τ at the place τ;
+  `SchurModule.GL.rowEquivFin n τ : n τ ≃ Fin (rankAt n τ)` is the fixed numbering of these rows, and a
   row's position is its number.
-* `New.permArray`: For maps e_τ from rows to natural numbers, the array over R whose entry at row
+* `MatrixAlgebra.permArray`: For maps e_τ from rows to natural numbers, the array over R whose entry at row
   (τ,a), column i is 1 if e_τ(a)=i and 0 otherwise.
-* `New.toPoly`: The linear map from coordinate vectors ξ to polynomials, ξ ↦ Σ_i (Gξ)_i b_i, with G
-  the Gram matrix `New.weylGram` (`New.weylGramOver` is its image over another ring) and b_i the
-  basis `New.nablaBasis` of products of minors; `New.GL.nablaCombination` is ξ ↦ Σ_i ξ_i b_i.
-* `New.weylEval`: For an array y, the evaluation vector `ev_y` with entries b_i(y); its polynomial
-  under `New.toPoly` is `New.weylKernel n κ y`.
+* `SchurModule.toPoly`: The linear map from coordinate vectors ξ to polynomials, ξ ↦ Σ_i (Gξ)_i b_i, with G
+  the Gram matrix `SchurModule.weylGram` (`SchurModule.weylGramOver` is its image over another ring) and b_i the
+  basis `SchurModule.nablaBasis` of products of minors; `SchurModule.GL.nablaCombination` is ξ ↦ Σ_i ξ_i b_i.
+* `SchurModule.weylEval`: For an array y, the evaluation vector `ev_y` with entries b_i(y); its polynomial
+  under `SchurModule.toPoly` is `SchurModule.weylKernel n κ y`.
 
 ## Relation to the literature
 
 Known; see `Representations.SchurModule.GLn.Branching.IntegralMap` for sources.
 -/
+
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
 
 @[expose] public section
 
@@ -48,9 +50,9 @@ noncomputable section
 ## The branching vector and integrality of products of minors
 
 A weight `κ` is given by the numbers `κ τ h` of columns of height `h` at the place `τ`.
-`New.weylKernel n κ (permArray e)` is the product over `h < rankAt n τ` of the minors on the first
-`h` rows in the order `e` and the first `h` columns, to the powers `κ τ h`; `New.rowSubst z f` is
-`y ↦ f (z y)`; `New.toPoly n κ` sends a coordinate vector `ξ` to `∑ i, (G ξ) i • b i`, with `G` the
+`SchurModule.weylKernel n κ (permArray e)` is the product over `h < rankAt n τ` of the minors on the first
+`h` rows in the order `e` and the first `h` columns, to the powers `κ τ h`; `MatrixAlgebra.rowSubst z f` is
+`y ↦ f (z y)`; `SchurModule.toPoly n κ` sends a coordinate vector `ξ` to `∑ i, (G ξ) i • b i`, with `G` the
 Gram matrix and `b` the basis of minor products.
 -/
 
@@ -58,7 +60,8 @@ section BranchingVector
 
 open Finset Matrix
 
-namespace New.GL
+namespace SchurModule.GL
+open MatrixAlgebra.GL NumberFields.GL
 
 variable {Φ : Type} (R : Type) [CommRing R] [Fintype Φ] {n N : Φ → Type}
   [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, Fintype (N τ)]
@@ -386,7 +389,7 @@ lemma branchingKernelVector_spec [DecidableEq Φ] {q : ℕ}
   · change c • _ = toPoly n κ₀ ((ε : ℤ) • schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η)
     rw [map_smul, h_rename, hη, map_smul, smul_comm (ε : ℤ) c, hε]
 
-end New.GL
+end SchurModule.GL
 
 end BranchingVector
 
@@ -396,7 +399,7 @@ end BranchingVector
 The matrix of a branching map is a multiple of the contraction of tensors followed by the orthogonal
 projection to the Weyl module. The contraction takes the coefficient of the new basis vector in the
 shortened columns and deletes the terms that contain it in the others. It is used here through its
-transpose `New.GL.extendedTensor`, which is isometric on the evaluation vectors after division by
+transpose `SchurModule.GL.extendedTensor`, which is isometric on the evaluation vectors after division by
 a power of the determinant. The norm bound follows because an orthogonal projection does not
 increase norms.
 -/
@@ -405,7 +408,8 @@ section Contraction
 
 open MvPolynomial Finset Matrix ComplexOrder
 
-namespace New.GL
+namespace SchurModule.GL
+open MatrixAlgebra.GL NumberFields.GL
 
 variable {Φ : Type} [Fintype Φ] {n N : Φ → Type} [∀ τ : Φ, Fintype (n τ)]
   [∀ τ : Φ, DecidableEq (n τ)] [∀ τ : Φ, Fintype (N τ)] [∀ τ : Φ, DecidableEq (N τ)]
@@ -742,7 +746,7 @@ lemma weylNormSq_mulVec_le_of_equivariant {c : ℤ}
     _ = (c : ℝ) ^ 2 * weylNormSq ξ := by
       simp [h_tensor, ← mul_assoc, sq]
 
-end New.GL
+end SchurModule.GL
 
 end Contraction
 

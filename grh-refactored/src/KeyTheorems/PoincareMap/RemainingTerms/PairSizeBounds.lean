@@ -19,15 +19,17 @@ Source: new. Part of the bound for the remaining terms of the Poincaré map esti
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open ENNReal Fin Finset Module
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-- The common lattice of a near pair (two near representative terms over one block whose `s`
 agrees) has discriminant at least `1`. -/

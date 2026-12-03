@@ -6,11 +6,16 @@ public import AutomorphicTheory.ThetaFunction.Bridge.StandardDataProducts
 
 /-! # The normal form of the Taylor series of standard data -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open NumberField ComplexConjugate Finset Fintype
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 section Factorization
 
@@ -99,9 +104,14 @@ lemma exists_jetSeries_map_eq_thetaProd_pow_mul {δ : 𝓞 P.K} {N : ℕ} (hδ_n
 
 end Factorization
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 variable {P : Parameters} {s : ℕ} {n : Type} {p : ℕ} [Fact p.Prime]
 
@@ -167,4 +177,6 @@ theorem hasNormalForm_jetSeries_atRoot [Fintype n] [DecidableEq n] {ε : n → �
   rw [h_factor, V.jetSeries_mul_eq_rescale, map_rescale, h_series]
   exact ⟨hϖ, _, (h_normalForm_thetaProd u m h_resolution h_integral H hH).rescale scale⟩
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

@@ -8,6 +8,8 @@ public import New.LowerBound.FalseLifts.DescentKernelAverages
 Local block calculations and the vanishing argument at the bottom of the theta tower.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -20,7 +22,10 @@ namespace New
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-namespace DescentPair
+end New
+namespace ThetaLift.DescentPair
+open New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E r n : Type} [Field E] [CMType E] [DecidableEq n] [Fintype n]
   [Fintype r] [DecidableEq r] {O : DescentPair E r n}
@@ -254,7 +259,9 @@ theorem descentsVanish_of_hyperplaneSumsAnnihilate {y : O.FormV}
     exact .of_forall fun i ↦ descentPairing_eq_zero_of_not_hasIntegralBlockRatio u P g hQ h_sums hj
       _
 
-end DescentPair
+end ThetaLift.DescentPair
+namespace New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 end New
 

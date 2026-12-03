@@ -7,26 +7,26 @@ public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
 /-!
 # Integral power series over ℂ_p: jets, the chain rule and the exponential
 
-A power series over `ℂ_[p]` is called integral if it comes, through `New.seriesToCp`, from a series
+A power series over `ℂ_[p]` is called integral if it comes, through `FormalSeries.seriesToCp`, from a series
 with coefficients in the ring of integers of `ℂ_[p]`.
 
 ## Main definitions and results
 
-* `New.mem_range_seriesToCp`: a series in one variable is integral iff all its coefficients have
+* `FormalSeries.mem_range_seriesToCp`: a series in one variable is integral iff all its coefficients have
   norm at most one.
-* `New.pderiv_subst`: the chain rule for partial derivatives of a substitution of power series.
-* `New.jet_subst_linearSeries`: for a linear substitution `M`, the jet `P(∂) (F ∘ M) (0)` is the jet
-  of `F` along the polynomial `New.linSubst M P` obtained from `P` by the transposed substitution.
-* `New.expSubst`: the exponential `exp a` of a power series `a` in several variables without
-  constant term; it turns finite sums into products (`New.expSubst_add`, `New.expSubst_sum`).
-* `New.padicValNat_factorial_mem_Icc`: `n / (p - 1) - v_p(n!)` lies in `[0, K]` for `n < p ^ K`.
-* `New.rpow_le_norm_factorial`: the lower bound `p ^ (-n / (p - 1)) ≤ ‖n!‖` for the `p`-adic norm.
+* `FormalSeries.pderiv_subst`: the chain rule for partial derivatives of a substitution of power series.
+* `FormalSeries.jet_subst_linearSeries`: for a linear substitution `M`, the jet `P(∂) (F ∘ M) (0)` is the jet
+  of `F` along the polynomial `FormalSeries.linSubst M P` obtained from `P` by the transposed substitution.
+* `FormalSeries.expSubst`: the exponential `exp a` of a power series `a` in several variables without
+  constant term; it turns finite sums into products (`FormalSeries.expSubst_add`, `FormalSeries.expSubst_sum`).
+* `FormalSeries.padicValNat_factorial_mem_Icc`: `n / (p - 1) - v_p(n!)` lies in `[0, K]` for `n < p ^ K`.
+* `FormalSeries.rpow_le_norm_factorial`: the lower bound `p ^ (-n / (p - 1)) ≤ ‖n!‖` for the `p`-adic norm.
 
 Notions from other files:
-* `New.jet`: the bilinear pairing `P(∂)F(0)` of a polynomial `P` with a power series `F`, the sum
+* `FormalSeries.jet`: the bilinear pairing `P(∂)F(0)` of a polynomial `P` with a power series `F`, the sum
   over exponents `d` of `d!` times the product of the `d`-th coefficients of `P` and `F`.
-* `New.linearSeries`: the linear form `∑ c_i z_i`, as a power series in the variables `z_i`.
-* `New.linSubst`: for a matrix `M` over `R`, the `R`-algebra map of polynomial rings that sends
+* `FormalSeries.linearSeries`: the linear form `∑ c_i z_i`, as a power series in the variables `z_i`.
+* `FormalSeries.linSubst`: for a matrix `M` over `R`, the `R`-algebra map of polynomial rings that sends
   `X_b` to `∑_t M_(t b) X_t`.
 
 ## Relation to the literature
@@ -37,17 +37,19 @@ series, and Legendre's formula for the valuation of a factorial.
 
 /-! ## The inclusion of integral power series -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace FormalSeries
 
 /-- The linear form ∑ c_i z_i, as a power series in the variables z_i. -/
 def linearSeries {ι R : Type*} [Fintype ι] [CommSemiring R] (c : ι → R) : MvPowerSeries ι R :=
   ∑ i : ι, c i • MvPowerSeries.X i
 
-end New
+end FormalSeries
 
 end
 
@@ -57,11 +59,11 @@ variable {p : ℕ} [Fact p.Prime] {σ : Type}
 
 /-- The inclusion of power series over the integers `valRingCp p` into power series over `ℂ_[p]`, as
 a ring homomorphism. -/
-noncomputable abbrev New.seriesToCp : MvPowerSeries σ (valRingCp p) →+* MvPowerSeries σ ℂ_[p] :=
+noncomputable abbrev FormalSeries.seriesToCp : MvPowerSeries σ (valRingCp p) →+* MvPowerSeries σ ℂ_[p] :=
   MvPowerSeries.map (σ := σ) (valRingCp p).subtype
 
 @[simp]
-lemma New.seriesToCp_smul (k : valRingCp p) (f : MvPowerSeries σ (valRingCp p)) :
+lemma FormalSeries.seriesToCp_smul (k : valRingCp p) (f : MvPowerSeries σ (valRingCp p)) :
     seriesToCp (p := p) (σ := σ) (k • f) = (k : ℂ_[p]) • seriesToCp f :=
   rfl
 
@@ -73,7 +75,7 @@ section IntegralSeries
 
 open MvPowerSeries PowerSeries
 
-namespace New
+namespace FormalSeries
 
 variable {σ : Type*} {R S : Type*} [CommRing R] [CommRing S] {p : ℕ} [Fact p.Prime]
 
@@ -104,7 +106,7 @@ lemma constantCoeff_linearSeries [Fintype σ] (c : σ → R) :
     MvPowerSeries.constantCoeff (linearSeries c) = 0 := by
   simp [linearSeries]
 
-end New
+end FormalSeries
 
 end IntegralSeries
 
@@ -116,7 +118,7 @@ open MvPowerSeries Finset WithPiTopology
 
 
 /-- Partial derivatives of power series are continuous for the coefficientwise topology. -/
-lemma New.continuous_pderiv_of_continuousMul {σ R : Type*} [CommRing R] [TopologicalSpace R]
+lemma FormalSeries.continuous_pderiv_of_continuousMul {σ R : Type*} [CommRing R] [TopologicalSpace R]
     [ContinuousMul R] (i : σ) : Continuous (pderiv (R := R) i) := by
   refine continuous_pi fun d ↦ ?_
   change Continuous fun F : MvPowerSeries σ R ↦ coeff d (pderiv i F)
@@ -127,7 +129,7 @@ variable {ι : Type _} {κ : Type _} {R : Type _} [CommRing R] [Fintype ι] in
 /-- The chain rule for power series: if the family `a` can be substituted into series in the
 variables `ι`, then `∂_k F(a) = ∑_i (∂_i F)(a) * ∂_k a_i`. -/
 @[simp]
-lemma New.pderiv_subst {a : ι → MvPowerSeries κ R} (ha : HasSubst a) (k : κ)
+lemma FormalSeries.pderiv_subst {a : ι → MvPowerSeries κ R} (ha : HasSubst a) (k : κ)
     (F : MvPowerSeries ι R) :
     pderiv k (subst a F) = ∑ i : ι, (pderiv i F).subst a * pderiv k (a i) := by
   classical
@@ -149,7 +151,7 @@ lemma New.pderiv_subst {a : ι → MvPowerSeries κ R} (ha : HasSubst a) (k : κ
 /-- Jets of a linear substitution. Let `M` be a matrix and substitute the linear forms
 `(M z)_i = ∑_k M_(i k) z_k` into the series `F`. The jet `P(∂) F(M z) (0)` equals the jet of `F`
 along `linSubst M P`, the polynomial `P(Mᵀ x)`. -/
-lemma New.jet_subst_linearSeries {ι κ R : Type} [CommRing R] [Fintype ι] [Fintype κ]
+lemma FormalSeries.jet_subst_linearSeries {ι κ R : Type} [CommRing R] [Fintype ι] [Fintype κ]
     (M : Matrix ι κ R) (P : MvPolynomial κ R) :
     ∀ F : MvPowerSeries ι R,
       jet R P (subst (fun i : ι ↦ linearSeries (M i)) F) = jet R (linSubst M P) F := by
@@ -186,7 +188,7 @@ section PadicExp
 
 open PowerSeries Nat List
 
-namespace New
+namespace FormalSeries
 
 variable {p : ℕ} [hp : Fact p.Prime] {σ : Type*}
 
@@ -278,7 +280,7 @@ lemma subst_rescale_eq_subst_smul {c : ℂ_[p]} (a : MvPowerSeries σ ℂ_[p]) (
     (rescale c f).subst a = f.subst (c • a) := by
   rw [rescale_eq_subst, subst_comp_subst_apply (.smul_X' c) ha, subst_smul ha, subst_X ha]
 
-end New
+end FormalSeries
 
 end PadicExp
 
@@ -290,7 +292,7 @@ open MvPolynomial Finsupp
 
 /-- The jet pairing `P(∂)F(0)` of a polynomial `P` with a power series `F` is unchanged when both
 are renamed along an injective map `e` of variables; `Q` is the renamed polynomial. -/
-lemma New.jet_rename {σ τ R : Type} (e : σ ↪ τ) [CommRing R] {P : MvPolynomial σ R}
+lemma FormalSeries.jet_rename {σ τ R : Type} (e : σ ↪ τ) [CommRing R] {P : MvPolynomial σ R}
     {Q : MvPolynomial τ R} (h : rename e P = Q) (F : MvPowerSeries σ R) :
     jet R Q (F.rename e) = jet R P F := by
   subst h
@@ -300,7 +302,7 @@ lemma New.jet_rename {σ τ R : Type} (e : σ ↪ τ) [CommRing R] {P : MvPolyno
 
 end JetRename
 
-namespace New
+namespace FormalSeries
 
 open PowerSeries WithPiTopology
 
@@ -316,4 +318,4 @@ lemma constantCoeff_subst_eq {T : ℂ_[p]⟦X⟧} (hT₀ : T.constantCoeff = 0) 
     constantCoeff (f.subst T) = f.constantCoeff :=
   constantCoeff_subst_of_constantCoeff_eq_zero T hT₀ f
 
-end New
+end FormalSeries

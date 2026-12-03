@@ -6,6 +6,8 @@ public import New.AutomorphicForm.SourceForms.RamificationProjection
 # Dimensions of the ramified source forms
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

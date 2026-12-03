@@ -10,9 +10,11 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basi
 The volume of a slab is bounded by slicing an orthant, and factorials bound monomial counts.
 -/
 
+open Analysis FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Finset Module MeasureTheory Measure Real Nat Subgroup Set Matrix
 
@@ -81,6 +83,6 @@ lemma pow_div_factorial_le_card_monomials (k n : ℕ) :
     _ = Fintype.card (Monomials (Fin (k + 1)) n) := by
         simp [card_finsuppAntidiag_nat_eq_choose, ← choose_symm_add, add_comm]
 
-end New
+end MatrixAlgebra
 
 end

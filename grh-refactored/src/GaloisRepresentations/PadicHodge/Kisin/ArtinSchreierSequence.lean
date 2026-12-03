@@ -5,9 +5,9 @@ public import GaloisRepresentations.PadicHodge.KummerCharts.KummerChartExistence
 /-!
 # W(𝔪^♭), the diagonal tensor module W(C^♭) ⊗ T and the Artin–Schreier sequence
 
-`New.Period.OFlat = O^♭` is the tilt of the ring of integers of `ℂ_p`, and `New.Period.CFlat = C^♭`
-is its fraction field. We write `New.Period.WittCFlat = W(C^♭)` and `A_inf = W(O^♭)`; the prime is
-fixed by `[ThePrime p]`, and `New.Gp p` is the Galois group of `ℚ̄_p` over `ℚ_p`. The ideal
+`PadicHodge.Period.OFlat = O^♭` is the tilt of the ring of integers of `ℂ_p`, and `PadicHodge.Period.CFlat = C^♭`
+is its fraction field. We write `PadicHodge.Period.WittCFlat = W(C^♭)` and `A_inf = W(O^♭)`; the prime is
+fixed by `[ThePrime p]`, and `NumberFields.Gp p` is the Galois group of `ℚ̄_p` over `ℚ_p`. The ideal
 `W(𝔪) = W(𝔪^♭)` of `A_inf` is introduced, and the sets `W(𝔪) + p ^ m W(C^♭)` serve as neighbourhoods
 of `0` for which the Galois action on `W(C^♭)` is continuous. For a group Γ (`[GroupOverGp p]`,
 elements of type `GroupOverGp.G`) that maps to `Gp p`, and a representation of Γ on a ℤ_p-module T,
@@ -17,27 +17,27 @@ and its kernel modulo W(𝔪^♭)·(1 ⊗ 1) is ℤ_p/p^m.
 
 ## Main definitions and results
 
-* `New.Lift.wittOfMaxIdeal`: the kernel of the reduction `A_inf → W(k)`; by
-  `New.Lift.mem_wittOfMaxIdeal` its elements are the Witt vectors none of whose coefficients is a
+* `PadicHodge.Lift.wittOfMaxIdeal`: the kernel of the reduction `A_inf → W(k)`; by
+  `PadicHodge.Lift.mem_wittOfMaxIdeal` its elements are the Witt vectors none of whose coefficients is a
   unit.
-* `New.Lift.WittCFlat.eventually_smul_sub_mem`: for `a`, `d` in `W(C^♭)` and `g` near `1` in
-  `New.Gp p`, the element `(g • a - a) * d` lies in `W(𝔪) + p ^ m W(C^♭)`.
-* `New.Lift.DiagTensor`: the module W(C^♭) ⊗ T with its diagonal action.
-* `New.Lift.smallPart`: the A_inf-submodule W(𝔪^♭)·(1 ⊗ 1) of M = W(C^♭) ⊗ ℤ_p/p^m(1).
-* `New.Lift.TateTwist.exists_eq_phi_smul_sub`,
-  `New.Lift.TateTwist.exists_sub_mk_one_mem_smallPart_of_phi_smul_sub_mem` and
-  `New.Lift.TateTwist.eq_zero_of_mk_one_mem_smallPart`: φ − 1 is onto M, and its kernel modulo
+* `PadicHodge.Lift.WittCFlat.eventually_smul_sub_mem`: for `a`, `d` in `W(C^♭)` and `g` near `1` in
+  `NumberFields.Gp p`, the element `(g • a - a) * d` lies in `W(𝔪) + p ^ m W(C^♭)`.
+* `PadicHodge.Lift.DiagTensor`: the module W(C^♭) ⊗ T with its diagonal action.
+* `PadicHodge.Lift.smallPart`: the A_inf-submodule W(𝔪^♭)·(1 ⊗ 1) of M = W(C^♭) ⊗ ℤ_p/p^m(1).
+* `PadicHodge.Lift.TateTwist.exists_eq_phi_smul_sub`,
+  `PadicHodge.Lift.TateTwist.exists_sub_mk_one_mem_smallPart_of_phi_smul_sub_mem` and
+  `PadicHodge.Lift.TateTwist.eq_zero_of_mk_one_mem_smallPart`: φ − 1 is onto M, and its kernel modulo
   W(𝔪^♭)·(1 ⊗ 1) is ℤ_p/p^m.
-* `New.Lift.TateTwist.eventually_map_smul_sub_mem_smallPart`: let ρ be a representation with
+* `PadicHodge.Lift.TateTwist.eventually_map_smul_sub_mem_smallPart`: let ρ be a representation with
   ρ(g)y − y divisible by p^m for g near 1, and let L be a linear map from W(C^♭) ⊗ ρ into M. Then
   for each v, L(gv − v) lies in W(𝔪^♭)·(1 ⊗ 1) for g near 1.
 
 Notions from other files:
-* `New.Period.toWittResidue`: the ring map `A_inf = W(O^♭) → W(k)`, `k` the residue field of `O^♭`,
+* `PadicHodge.Period.toWittResidue`: the ring map `A_inf = W(O^♭) → W(k)`, `k` the residue field of `O^♭`,
   that reduces each Witt coordinate.
-* `New.Lift.FrobGroup Γ`: the group `ℤ × Γ`; `FrobGroup.snd` is the projection to `Γ`, `inr g` is
+* `PadicHodge.Lift.FrobGroup Γ`: the group `ℤ × Γ`; `FrobGroup.snd` is the projection to `Γ`, `inr g` is
   `(0, g)` and `φ` is `(1, 1)`, which acts as the Frobenius.
-* `New.Period.nearOne Γ`: the filter "near `1`" on `Γ`, pulled back from the neighbourhoods of `1`
+* `PadicHodge.Period.nearOne Γ`: the filter "near `1`" on `Γ`, pulled back from the neighbourhoods of `1`
   in `Gp p`.
 
 ## Relation to the literature
@@ -47,13 +47,19 @@ is treated, on Witt vectors of the tilt of C_p modulo p^m, and the Γ-step is no
 Herr, Sur la cohomologie galoisienne des corps p-adiques, Bull. SMF 126 (1998) 563–600.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace PadicHodge.Lift
+end PadicHodge.Lift
+
 @[expose] public section
 
 noncomputable section
 
 /-! ## The ideal W(𝔪^♭) and continuity of the Galois action on W(C^♭) -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period WittVector Ideal RingHom Algebra algebraMap Valued IsLocalRing IsLocalization
   MonoidWithZeroHom.ValueGroup₀ Witt Variety NeZero Metric Perfection OC nonZeroDivisors
@@ -197,19 +203,19 @@ lemma WittCFlat.eventually_smul_sub_mem (a d : WittCFlat) (m : ℕ) :
   -- Both sides are now the image of `c i` in `C^♭`.
   simpa [algebraMap_toAlgebra, Algebra.cast, Algebra.smul_def] using h_eq
 
-end New.Lift
+end PadicHodge.Lift
 
 /-!
 ## The module W(C^♭) ⊗ T with its diagonal action
 
-Let ρ be a representation of Γ on a ℤ_p-module T. `New.Lift.DiagTensor` ρ is W(C^♭) ⊗ T over ℤ_p,
-with the action of ℤ × Γ (`New.Lift.FrobGroup`) given by m(a ⊗ t) = ma ⊗ ρ(m₂)t, where m₂ is the
+Let ρ be a representation of Γ on a ℤ_p-module T. `PadicHodge.Lift.DiagTensor` ρ is W(C^♭) ⊗ T over ℤ_p,
+with the action of ℤ × Γ (`PadicHodge.Lift.FrobGroup`) given by m(a ⊗ t) = ma ⊗ ρ(m₂)t, where m₂ is the
 image of m in Γ.
 -/
 
 section DiagonalTensor
 
-open TensorProduct New Period
+open TensorProduct Period
 
 variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p]
   {ρ ρ' ρ'' : Rep ℤ_[p] Γ} (f : ρ →ₗ[ℤ_[p]] ρ') (b : ρ →ₗ[ℤ_[p]] ρ' →ₗ[ℤ_[p]] ρ'')
@@ -217,11 +223,13 @@ variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p]
   [Module R' WittCFlat] [SMulCommClass ℤ_[p] R' WittCFlat] [SMul R R']
   [IsScalarTower R R' WittCFlat]
 
+open ClassField.Lift NumberFields.Lift in
 /-- The tensor product `W(C^♭) ⊗ T` over `ℤ_p`, for a representation `T` of `Γ`. -/
-def New.Lift.DiagTensor (T : Rep ℤ_[p] Γ) : Type _ := WittCFlat ⊗[ℤ_[p]] T
+def PadicHodge.Lift.DiagTensor (T : Rep ℤ_[p] Γ) : Type _ := WittCFlat ⊗[ℤ_[p]] T
   deriving AddCommGroup
 
-namespace New.Lift.DiagTensor
+namespace PadicHodge.Lift.DiagTensor
+open ClassField.Lift NumberFields.Lift
 
 instance : Module R (DiagTensor ρ) := leftModule
 
@@ -256,9 +264,10 @@ protected lemma induction {P : DiagTensor ρ → Prop} (x : DiagTensor ρ)
     (h_add : ∀ x y : DiagTensor ρ, P x → P y → P (x + y)) : P x :=
   TensorProduct.inductionOn (motive := P) x h_mk h_add
 
+open ClassField.Lift NumberFields.Lift in
 /-- `DiagTensor.induction` with the element last. Stability under addition has a default proof,
 meant for the case where `P x` says that additive maps agree at `x`. -/
-lemma _root_.New.Lift.diagTensor_induction {P : DiagTensor ρ → Prop}
+lemma _root_.PadicHodge.Lift.diagTensor_induction {P : DiagTensor ρ → Prop}
     (h : ∀ (a : WittCFlat) (t : ρ), P (mk a t))
     (h_add : ∀ x y : DiagTensor ρ, P x → P y → P (x + y) := by simp +contextual <;> grind)
     (x : DiagTensor ρ) : P x :=
@@ -285,27 +294,28 @@ lemma pair_mk (a a' : WittCFlat) (t : ρ) (t' : ρ') :
     pair b (no_index (mk a t)) (no_index (mk a' t')) = mk (a * a') (b t t') :=
   rfl
 
-end New.Lift.DiagTensor
+end PadicHodge.Lift.DiagTensor
 
 end DiagonalTensor
 
 /-!
 ## The Artin–Schreier sequence with coefficients ℤ/p^m(1)
 
-Let M be W(C^♭) ⊗ ℤ_p/p^m(1): the module `New.Lift.DiagTensor` of the representation of Γ on ℤ_p/p^m
-through the cyclotomic character `New.Period.χ`. In Lean this is
+Let M be W(C^♭) ⊗ ℤ_p/p^m(1): the module `PadicHodge.Lift.DiagTensor` of the representation of Γ on ℤ_p/p^m
+through the cyclotomic character `PadicHodge.Period.χ`. In Lean this is
 `Rep.of (charRep (QuotSpan (p ^ m)) χ)`, where `QuotSpan` is ℤ_p modulo the span of p^m and
 `charRep` makes Γ act through χ.
 -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period Algebra TensorProduct Ideal Ideal.Quotient FrobGroup algebraMap WittVector Witt
 
 variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p]
 
 /-- The `A_inf`-submodule `W(𝔪^♭) • (1 ⊗ 1)` of `W(C^♭) ⊗ ℤ_p/p^m(1)`: the image of the ideal
-`New.Lift.wittOfMaxIdeal` under `a ↦ a • (1 ⊗ 1)`. -/
+`PadicHodge.Lift.wittOfMaxIdeal` under `a ↦ a • (1 ⊗ 1)`. -/
 noncomputable def smallPart (m : ℕ) :
     Submodule Ainf (DiagTensor (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ))) :=
   Submodule.map
@@ -322,7 +332,7 @@ lemma FrobGroup.snd_phi : snd φ = 1 := rfl
 lemma FrobGroup.commute_phi (n : FrobGroup Γ) : Commute φ n :=
   .prod (.all _ _) (.one_left _)
 
-/-- The submodule `New.Lift.smallPart m` is stable under Γ. -/
+/-- The submodule `PadicHodge.Lift.smallPart m` is stable under Γ. -/
 lemma smul_mem_smallPart {m : ℕ} (g : Γ)
     {x : DiagTensor (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ))} :
     x ∈ smallPart m → inr g • x ∈ smallPart m := by
@@ -439,7 +449,7 @@ lemma TateTwist.exists_eq_phi_smul_sub {m : ℕ}
   exact ⟨TateTwist.oneTmul m y, by rw [TateTwist.phi_smul_oneTmul, TateTwist.oneTmul_sub_oneTmul,
     one_mul]⟩
 
-/-- If `φ d - d` lies in `W(𝔪^♭) • (1 ⊗ 1)` (`New.Lift.smallPart`), then `d` is a constant `1 ⊗ k`
+/-- If `φ d - d` lies in `W(𝔪^♭) • (1 ⊗ 1)` (`PadicHodge.Lift.smallPart`), then `d` is a constant `1 ⊗ k`
 modulo that submodule. -/
 lemma TateTwist.exists_sub_mk_one_mem_smallPart_of_phi_smul_sub_mem {m : ℕ}
     {d : DiagTensor (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ))}
@@ -454,7 +464,7 @@ lemma TateTwist.exists_sub_mk_one_mem_smallPart_of_phi_smul_sub_mem {m : ℕ}
   refine ⟨mk _ c, ?_⟩
   rwa [mk_one_mk_eq_oneTmul, oneTmul_sub_oneTmul, oneTmul_mem_smallPart_iff]
 
-/-- A constant `1 ⊗ k` of `W(C^♭) ⊗ ℤ_p/p^m(1)` lies in `W(𝔪^♭) • (1 ⊗ 1)` (`New.Lift.smallPart`)
+/-- A constant `1 ⊗ k` of `W(C^♭) ⊗ ℤ_p/p^m(1)` lies in `W(𝔪^♭) • (1 ⊗ 1)` (`PadicHodge.Lift.smallPart`)
 only for `k = 0`. -/
 lemma TateTwist.eq_zero_of_mk_one_mem_smallPart {m : ℕ}
     {k : (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ) : Type)}
@@ -467,7 +477,7 @@ lemma TateTwist.eq_zero_of_mk_one_mem_smallPart {m : ℕ}
 
 /-- Let `ρ` be a representation of `Γ` with `g y - y` divisible by `p ^ m` for `g` near `1`, for
 each `y`, and `L` a `W(C^♭)`-linear map from `W(C^♭) ⊗ ρ` to `W(C^♭) ⊗ ℤ_p/p^m(1)`. Then for each
-`v`, `L (g v - v)` lies in `W(𝔪^♭) • (1 ⊗ 1)` (`New.Lift.smallPart`) for `g` near `1`. -/
+`v`, `L (g v - v)` lies in `W(𝔪^♭) • (1 ⊗ 1)` (`PadicHodge.Lift.smallPart`) for `g` near `1`. -/
 lemma TateTwist.eventually_map_smul_sub_mem_smallPart {m : ℕ} {ρ : Rep ℤ_[p] Γ}
     (h_near : ∀ y : ρ, ∀ᶠ g : GroupOverGp.G in nearOne Γ, ∃ w : ρ, ρ.ρ g y - y = p ^ m • w)
     (L : DiagTensor ρ →ₗ[WittCFlat] DiagTensor (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ)))
@@ -491,6 +501,6 @@ lemma TateTwist.eventually_map_smul_sub_mem_smallPart {m : ℕ} {ρ : Rep ℤ_[p
     filter_upwards [hv, hw] with g hv_mem hw_mem
     simpa [add_sub_add_comm] using add_mem hv_mem hw_mem
 
-end New.Lift
+end PadicHodge.Lift
 
 end

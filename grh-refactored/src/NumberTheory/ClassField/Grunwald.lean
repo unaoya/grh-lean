@@ -11,31 +11,31 @@ public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 # Grunwald's theorem in prime degree and the associated CM step
 
 The file studies continuous characters `χ : Γ → ℚ/ℤ` of absolute Galois groups `Γ = Gal(Ω/E)` (`Ω`
-the algebraic closure; `New.EmbeddedNumberField E`: a number field with an embedding into `Ω`) of CM
+the algebraic closure; `NumberFields.EmbeddedNumberField E`: a number field with an embedding into `Ω`) of CM
 fields `E` that are killed by a prime `p`, and the cyclic extensions of degree `p` they cut out.
 Grunwald's theorem in prime degree produces such characters with prescribed local behaviour. If `E`
-is stably unramified (here: `New.HasPrimitiveRoot5040 E`, a primitive 5040th root of unity lies in
+is stably unramified (here: `NumberFields.HasPrimitiveRoot5040 E`, a primitive 5040th root of unity lies in
 `E`) and the symmetrised character is nonzero and kills inertia above `p`, the field cut out by the
 symmetrised character is a step of degree `p` over `E`.
 
 ## Main definitions and results
 
-* `New.grunwald`: a character of the finite ideles of a totally complex field, killed by `p`, agrees
+* `ClassField.grunwald`: a character of the finite ideles of a totally complex field, killed by `p`, agrees
   with a Galois character killed by `p` at finitely many given places, and on the units at every
   place whose norm is not prime.
-* `New.QZChar.symmetrise`, `New.QZChar.abelianLift_symmetrise`: for a CM field, the character
+* `ClassField.QZChar.symmetrise`, `ClassField.QZChar.abelianLift_symmetrise`: for a CM field, the character
   `g ↦ χ g + χ (gᶜ)`; on the Artin symbol of an idele `a` it is `χ a + χ (star a)`.
-* `New.QZChar.stepField`: the fixed field of the kernel of `New.QZChar.symmetrise χ`. Instances show
-  that it is CM, that a CM type of `E` extends to it (`New.CMTypeOver`) and that it inherits
-  `New.HasPrimitiveRoot5040`.
-* `New.isStep_stepField`: it is a step of degree `p` over `E` if `New.HasPrimitiveRoot5040 E` holds,
-  `χ` is killed by a prime `p`, and `New.QZChar.symmetrise χ` is not zero and kills inertia above
+* `ClassField.QZChar.stepField`: the fixed field of the kernel of `ClassField.QZChar.symmetrise χ`. Instances show
+  that it is CM, that a CM type of `E` extends to it (`ClassField.CMTypeOver`) and that it inherits
+  `NumberFields.HasPrimitiveRoot5040`.
+* `ClassField.isStep_stepField`: it is a step of degree `p` over `E` if `NumberFields.HasPrimitiveRoot5040 E` holds,
+  `χ` is killed by a prime `p`, and `ClassField.QZChar.symmetrise χ` is not zero and kills inertia above
   `p`.
 
 Notions from other files:
-* `New.locIdele`: The homomorphism sending x ∈ K_v^× to the finite idele with component x at v and 1
-  elsewhere; `New.ideleAt v` takes the component at v.
-* `New.CMTypeOver`: a CM type of L that restricts to the given CM type of E; the embedding chosen at
+* `NumberFields.locIdele`: The homomorphism sending x ∈ K_v^× to the finite idele with component x at v and 1
+  elsewhere; `NumberFields.ideleAt v` takes the component at v.
+* `ClassField.CMTypeOver`: a CM type of L that restricts to the given CM type of E; the embedding chosen at
   a place extends the one chosen at the place below.
 
 ## Relation to the literature
@@ -49,15 +49,17 @@ arXiv 1401.0389 (2014).
 See also `AutomorphicTheory.Weil.MixedModel.ZeroTerm`.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 /-!
 ## Grunwald's theorem in prime degree and the symmetrised character
 
-`New.QZChar Γ` is the group of continuous characters `Γ → ℚ/ℤ`, `New.QZChar.abelianLift χ` the
-induced map on `Γ^ab` (written multiplicatively), `New.artinMap` the global Artin map on finite
+`ClassField.QZChar Γ` is the group of continuous characters `Γ → ℚ/ℤ`, `ClassField.QZChar.abelianLift χ` the
+induced map on `Γ^ab` (written multiplicatively), `ClassField.artinMap` the global Artin map on finite
 ideles.
 -/
 
@@ -69,7 +71,7 @@ variable {E : Type} [Field E] [NumberField E] [Algebra E Ω]
 
 /-- Let `p` be prime, `x ∈ Eˣ` not the `p`-th power of an element of `Eˣ`, and `r ∈ Ω` a `p`-th root
 of `x`. Then some element of the absolute Galois group of `E` that fixes the `p`-th roots of unity
-(it lies in the kernel of the cyclotomic character `New.cyclotomicCharMod Ω p`) moves `r`. -/
+(it lies in the kernel of the cyclotomic character `NumberFields.cyclotomicCharMod Ω p`) moves `r`. -/
 private lemma exists_mem_ker_cyclotomicCharMod_smul_ne_of_forall_pow_ne {p : ℕ} [Fact p.Prime]
     {x : Eˣ} (hx : ∀ z : Eˣ, z ^ p ≠ x) {r : Ω} (hr : r ^ p = algebraMap E Ω x) :
     ∃ g : Gal(Ω/E), g ∈ (cyclotomicCharMod Ω p).ker ∧ g • r ≠ r := by
@@ -95,7 +97,7 @@ private lemma exists_mem_ker_cyclotomicCharMod_smul_ne_of_forall_pow_ne {p : ℕ
 
 /-- Let `E` be totally complex and `ψ` a character of the finite ideles with values in `ℚ/ℤ`
 (written multiplicatively), with open kernel and killed by `p`. Let `T` be a set of finite places
-such that the principal ideles and the ideles that are units outside `T` (`New.idelesUnitOff T`)
+such that the principal ideles and the ideles that are units outside `T` (`NumberFields.idelesUnitOff T`)
 generate all finite ideles, and let `U` be an open subgroup of the finite ideles that contains the
 `p`-th powers of the ideles that are units outside `T`. If `ψ` is trivial on the principal ideles
 in `U`, then some continuous character `χ` of the absolute Galois group, killed by `p`, has
@@ -146,7 +148,7 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
       _ = ψ a := hθ ⟨a, ha⟩
 
 omit [Algebra E Ω] in
-/-- The idele `New.locIdele u x`, with single component `x` at `u`, is a unit outside `T` if `u ∈ T`
+/-- The idele `NumberFields.locIdele u x`, with single component `x` at `u`, is a unit outside `T` if `u ∈ T`
 or if `x` is a local unit (`v x = 1`). -/
 private lemma locIdele_mem_idelesUnitOff_of_mem_or_v_eq_one {T : Set (FinPlace E)} {u : FinPlace E}
     {x : (LocField u)ˣ} (hu : u ∈ T ∨ v x.val = 1) : locIdele u x ∈ idelesUnitOff T := by
@@ -159,7 +161,7 @@ private lemma locIdele_mem_idelesUnitOff_of_mem_or_v_eq_one {T : Set (FinPlace E
 finite places, and `ψ` a character of the finite ideles with values in `ℚ/ℤ` (written
 multiplicatively), with open kernel and killed by `p`; it need not be trivial on `Eˣ`. Then some
 continuous character `χ` of the absolute Galois group, killed by `p`, has `χ ∘ Art = ψ` on the
-ideles `New.locIdele u x` with single component `x` at `u`. This holds for all `x` if `u ∈ S`, and
+ideles `NumberFields.locIdele u x` with single component `x` at `u`. This holds for all `x` if `u ∈ S`, and
 for local units `x` (`v x = 1`) if the norm `u.q` of `u` (the size of its residue field) is not
 prime. -/
 lemma grunwald [IsTotallyComplex E] {p : ℕ} {S : Set (FinPlace E)} (hp : p.Prime)
@@ -257,7 +259,7 @@ lemma grunwald [IsTotallyComplex E] {p : ℕ} {S : Set (FinPlace E)} (hp : p.Pri
 variable [IsCMField E] (χ : QZChar Gal(Ω/E))
 
 /-- For a character `χ` of the absolute Galois group of a CM field, the character
-`g ↦ χ g + χ (gᶜ)`, where `gᶜ` is the conjugate of `g` by complex conjugation (`New.conjGal`). -/
+`g ↦ χ g + χ (gᶜ)`, where `gᶜ` is the conjugate of `g` by complex conjugation (`ClassField.conjGal`). -/
 noncomputable abbrev QZChar.symmetrise : ↥(QZChar Gal(Ω/E)) :=
   χ + comap ⟨conjGal, continuous_conjGal⟩ χ
 
@@ -266,11 +268,11 @@ finite ideles of `E`. -/
 noncomputable abbrev QZChar.ideleChar : (𝔸f E)ˣ →* ℂˣ :=
   expUnit.comp ((abelianLift χ).comp (artinMap Gal(Ω/E)))
 
-/-- The value of `New.QZChar.symmetrise χ` at `g` is `χ g + χ (gᶜ)`. -/
+/-- The value of `ClassField.QZChar.symmetrise χ` at `g` is `χ g + χ (gᶜ)`. -/
 private lemma QZChar.symmetrise_val_apply (g : Gal(Ω/E)) :
     (symmetrise χ).val g = χ.val g + χ.val (conjGal g) := rfl
 
-/-- On the Artin symbol of an idele `a`, the symmetrised character `New.QZChar.symmetrise χ` takes
+/-- On the Artin symbol of an idele `a`, the symmetrised character `ClassField.QZChar.symmetrise χ` takes
 the value of `χ` at `a` times the value of `χ` at the conjugate idele `star a`. -/
 lemma QZChar.abelianLift_symmetrise (a : (𝔸f E)ˣ) :
     abelianLift (symmetrise χ) (artinMap Gal(Ω/E) a) =
@@ -285,8 +287,8 @@ end Grunwald
 /-!
 ## The CM field cut out by the symmetrised character, and when it is a step
 
-`New.HasPrimitiveRoot5040 E`: `E` contains a primitive root of unity of order `5040`.
-`New.IsStep E' μ`: among other things `[E' : E]` is prime and `μ (z z̄) = 1` exactly when `z` is a
+`NumberFields.HasPrimitiveRoot5040 E`: `E` contains a primitive root of unity of order `5040`.
+`CyclotomicTower.IsStep E' μ`: among other things `[E' : E]` is prime and `μ (z z̄) = 1` exactly when `z` is a
 norm from `E'` times an element of `Eˣ`.
 -/
 
@@ -305,7 +307,7 @@ variable [IsCMField E] (χ : QZChar Gal(Ω/E))
 is, the fixed field of its kernel. -/
 noncomputable abbrev QZChar.stepField : IntermediateField E Ω := fixedFieldOf (ker (symmetrise χ))
 
-/-- The field `New.QZChar.stepField χ` is a CM field: the complex conjugation `cmConj` of `Ω` maps
+/-- The field `ClassField.QZChar.stepField χ` is a CM field: the complex conjugation `cmConj` of `Ω` maps
 it to itself and restricts on it to complex conjugation under every embedding into `ℂ`. -/
 instance : IsCMField (stepField χ) := by
   refine isCMField_of_forall_exists_conj E fun y ↦ ⟨⟨cmConj y, fun g ↦ ?_⟩, fun φ ↦ ?_⟩
@@ -344,7 +346,7 @@ end
 
 open scoped Classical in
 open InfinitePlace in
-/-- A CM type of `E` extends to `New.QZChar.stepField χ`: at each infinite place take the embedding
+/-- A CM type of `E` extends to `ClassField.QZChar.stepField χ`: at each infinite place take the embedding
 whose restriction to `E` is the embedding chosen at the place below. -/
 noncomputable instance [CMType E] (χ : QZChar Gal(Ω/E)) : CMTypeOver E (stepField χ) where
   -- Of the two embeddings at `u`, take the one that restricts to the chosen embedding below.
@@ -360,15 +362,15 @@ noncomputable instance [CMType E] (χ : QZChar Gal(Ω/E)) : CMTypeOver E (stepFi
 
 variable [IsCMField E] (χ : QZChar Gal(Ω/E))
 
-/-- `New.QZChar.stepField χ` contains the image of a primitive `5040`-th root of unity of `E`. -/
+/-- `ClassField.QZChar.stepField χ` contains the image of a primitive `5040`-th root of unity of `E`. -/
 instance [h : HasPrimitiveRoot5040 E] : HasPrimitiveRoot5040 (stepField χ) where
   exists_primitive_root := by
     obtain ⟨ζ, hζ : IsPrimitiveRoot ζ 5040⟩ := h.exists_primitive_root
     exact ⟨algebraMap E (stepField χ) ζ, hζ.map_of_injective (algebraMap E (stepField χ)).injective⟩
 
-/-- If `New.QZChar.symmetrise χ` kills the inertia groups at the places `A : ClosurePlace` of `Ω`
+/-- If `ClassField.QZChar.symmetrise χ` kills the inertia groups at the places `A : ClosurePlace` of `Ω`
 (valuation subrings) over (`IsPlaceOver`) the prime of `E` below `u`, then `u` does not divide the
-different of `New.QZChar.stepField χ` over `E`. -/
+different of `ClassField.QZChar.stepField χ` over `E`. -/
 lemma QZChar.not_dvd_differentIdeal_stepField {u : FinPlace (stepField χ)}
     (h_inertia : ∀ {A : ClosurePlace},
       IsPlaceOver A (u.below E) → inertiaGroup Gal(Ω/E) A ≤ ker (symmetrise χ)) :
@@ -381,9 +383,9 @@ lemma QZChar.not_dvd_differentIdeal_stepField {u : FinPlace (stepField χ)}
   have h_one : u.asIdeal.ramificationIdx (𝓞 E) = 1 := h_unram_of_le (h_inertia h_below)
   exact not_dvd_differentIdeal_iff.mpr (ramificationIdx_eq_one_iff.mp h_one)
 
-/-- Suppose that `New.QZChar.stepField χ` has degree `p` over `E` and that `New.QZChar.symmetrise χ`
+/-- Suppose that `ClassField.QZChar.stepField χ` has degree `p` over `E` and that `ClassField.QZChar.symmetrise χ`
 kills the inertia groups at the places above `p`. Then the trace from the integers of
-`New.QZChar.stepField χ` to the integers of `E` is onto. -/
+`ClassField.QZChar.stepField χ` to the integers of `E` is onto. -/
 private lemma range_intTrace_stepField_eq_top {p : ℕ} (h_rank : Module.finrank E (stepField χ) = p)
     (h_unram : ∀ {A : ClosurePlace} {u : FinPlace E}, IsPlaceOver A u → ↑p ∈ u.asIdeal →
       inertiaGroup Gal(Ω/E) A ≤ ker (symmetrise χ)) :
@@ -422,13 +424,13 @@ private lemma range_intTrace_stepField_eq_top {p : ℕ} (h_rank : Module.finrank
   rw [algebraMap_intTrace (L := stepField χ), hz]
   simp [algebraMap_eq_smul_one]
 
-/-- Let `E` be a CM field containing a primitive 5040th root of unity (`New.HasPrimitiveRoot5040`),
-and let `p` be prime. Write `New.QZChar.symmetrise χ` for the character `g ↦ χ g + χ gᶜ`, where `gᶜ`
+/-- Let `E` be a CM field containing a primitive 5040th root of unity (`NumberFields.HasPrimitiveRoot5040`),
+and let `p` be prime. Write `ClassField.QZChar.symmetrise χ` for the character `g ↦ χ g + χ gᶜ`, where `gᶜ`
 is the conjugate of `g` by complex conjugation. Suppose that (a) `p • χ = 0`, (b)
-`New.QZChar.symmetrise χ` is not zero, and (c) it kills the inertia groups at the places above `p`.
-Then the field `New.QZChar.stepField χ`, the fixed field of the kernel of `symmetrise χ`, has degree
-`p` over `E`. It is a step (`New.IsStep`: a CM field Galois of prime degree over `E`, with an
-integer of trace `1`) for the Hecke character `New.QZChar.ideleChar χ = exp (2πi χ ∘ Art)`. This
+`ClassField.QZChar.symmetrise χ` is not zero, and (c) it kills the inertia groups at the places above `p`.
+Then the field `ClassField.QZChar.stepField χ`, the fixed field of the kernel of `symmetrise χ`, has degree
+`p` over `E`. It is a step (`CyclotomicTower.IsStep`: a CM field Galois of prime degree over `E`, with an
+integer of trace `1`) for the Hecke character `ClassField.QZChar.ideleChar χ = exp (2πi χ ∘ Art)`. This
 character has open kernel, is trivial on `Eˣ`, and is `1` at `z z̄` exactly when `z` is a principal
 idele times a norm from the field. -/
 lemma isStep_stepField [HasPrimitiveRoot5040 E] {p : ℕ} (hp : Nat.Prime p) (hχ : p • χ = 0)
@@ -483,4 +485,4 @@ lemma isStep_stepField [HasPrimitiveRoot5040 E] {p : ℕ} (hp : Nat.Prime p) (h�
 
 end StepField
 
-end New
+end ClassField

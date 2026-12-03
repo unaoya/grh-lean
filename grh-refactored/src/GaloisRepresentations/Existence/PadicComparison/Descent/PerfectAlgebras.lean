@@ -15,29 +15,31 @@ constant.
 
 ## Main definitions and results
 
-* `New.Variety.perfectRing_monoidAlgebra`: O♭[G] is perfect when G is a module over the non-negative
+* `Existence.Variety.perfectRing_monoidAlgebra`: O♭[G] is perfect when G is a module over the non-negative
   rationals.
-* `New.Variety.PerfectAlg.isClosedUnderColimitsOfShape_widePushoutShape`,
-  `New.Variety.perfectRing_tensor`: if p = 0 in S, perfect S-algebras are closed under wide
+* `Existence.Variety.PerfectAlg.isClosedUnderColimitsOfShape_widePushoutShape`,
+  `Existence.Variety.perfectRing_tensor`: if p = 0 in S, perfect S-algebras are closed under wide
   pushouts, so, for perfect S, under tensor products.
-* `New.Variety.exists_perfection_quotient`: the perfection of B/t, for p = 0 in the base.
-* `New.Variety.exists_perfect_blowup_charts`: for f, g in a perfect algebra B over a perfect ring
+* `Existence.Variety.exists_perfection_quotient`: the perfection of B/t, for p = 0 in the base.
+* `Existence.Variety.exists_perfect_blowup_charts`: for f, g in a perfect algebra B over a perfect ring
   with p = 0, perfected charts B₁ (where g ∣ f) and B₂ (where f ∣ g) form an exact sequence
   B → B₁ × B₂ → B₀ → 0; the proof splits Laurent polynomials by
-  `New.Variety.surjective_toLaurent_add_invert`.
-* `New.Variety.exists_etale_lift`: an étale algebra over a quotient of C lifts to an étale algebra
+  `Existence.Variety.surjective_toLaurent_add_invert`.
+* `Existence.Variety.exists_etale_lift`: an étale algebra over a quotient of C lifts to an étale algebra
   over C.
-* `New.Variety.perfectRing_of_etale`: an étale algebra over a perfect ring in which p = 0 is
+* `Existence.Variety.perfectRing_of_etale`: an étale algebra over a perfect ring in which p = 0 is
   perfect.
 
 Notions from other files:
-* `New.Variety.PadicTest.tilt`: The functor from p-adic tests to commutative O^♭-algebras sending a
+* `Existence.Variety.PadicTest.tilt`: The functor from p-adic tests to commutative O^♭-algebras sending a
   test S to its tilt S^♭.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.PadicComparison.Descent.AlmostDescent` for sources.
 -/
+
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
 
 @[expose] public section
 
@@ -48,9 +50,10 @@ section LaurentConstant
 
 open Polynomial LaurentPolynomial
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- `H⁰(ℙ¹, 𝒪) = k`: if `P(T) = Q(T⁻¹)` as Laurent polynomials over the commutative ring `k`, then
 `P` and `Q` are the same constant. -/
-lemma New.Variety.eq_C_of_toLaurent_eq {k : Type} [CommRing k] (P Q : k[X])
+lemma Existence.Variety.eq_C_of_toLaurent_eq {k : Type} [CommRing k] (P Q : k[X])
     (hPQ : P.toLaurent = invert Q.toLaurent) :
     ∃ c : k, P = Polynomial.C c ∧ Q = Polynomial.C c := by
   -- `trunc` cuts off the negative powers of `T`: it returns `P` on the left side, and of the right
@@ -66,14 +69,15 @@ lemma New.Variety.eq_C_of_toLaurent_eq {k : Type} [CommRing k] (P Q : k[X])
 
 end LaurentConstant
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 variable {p : ℕ}
 /-!
 ## Perfect algebras, tensor products and blow-up charts
 
-The category `New.Variety.PerfectAlg S` of perfect S-algebras, mostly for a ring S with p = 0. The
-tilt of a p-adic test (`New.Variety.PadicTest`) is a perfect O♭-algebra.
+The category `Existence.Variety.PerfectAlg S` of perfect S-algebras, mostly for a ring S with p = 0. The
+tilt of a p-adic test (`Existence.Variety.PadicTest`) is a perfect O♭-algebra.
 -/
 
 section PerfectAlgebras
@@ -545,6 +549,6 @@ lemma perfectRing_of_etale [Etale C D] [k : PerfectRing C p] (hp : (p : C) = 0) 
 
 end EtalePerfect
 
-end New.Variety
+end Existence.Variety
 
 end

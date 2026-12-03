@@ -1,13 +1,13 @@
 ## grh-snapshot：① の証明（New の部分）
 
-根 `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:329）。閉包：New の宣言 1（定理 1、行数の合計 39）、Lib の宣言 3487、New のモジュール：`AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds`。
+根 `CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:342）。閉包：New の宣言 1（定理 1、行数の合計 39）、Lib の宣言 3487、New のモジュール：`AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
 ```mermaid
 flowchart TD
   subgraph s0["GaloisJetBounds：準備"]
-    d0[["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]]
+    d0[["CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]]
   end
 ```
 
@@ -15,14 +15,14 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | docstring の最初の文 |
 |---|---:|---:|---:|---:|
-| `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:329 | thm | 39 | Size of Schur jets. |
+| `CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:342 | thm | 39 | Size of Schur jets. |
 
-Lib の入り口：New の宣言が直接使う Lib の宣言 48。フォルダごと：`NumberTheory.CyclotomicTower.Setting`（7）、`Representations.SchurModule.General`（6）、`Representations.UnitaryGroups.Adelic`（5）、`NumberTheory.NumberFields.General`（4）、`AutomorphicTheory.ThetaFunction.JetEstimates`（4）、`AutomorphicTheory.Weil.Construction`（3）、`AutomorphicTheory.Weil.DualPair`（3）、`AutomorphicTheory.ThetaLift.Weil`（3）、`NumberTheory.NumberFields.Adelic`（2）、`AutomorphicTheory.ThetaFunction.Weil`（2）
+Lib の入り口：New の宣言が直接使う Lib の宣言 48。フォルダごと：`NumberTheory.CyclotomicTower.Setting`（7）、`Representations.SchurModule.General`（6）、`Representations.UnitaryGroups.Adelic`（5）、`NumberTheory.NumberFields.General`（4）、`AutomorphicTheory.ThetaFunction.JetEstimates`（4）、`AutomorphicTheory.Weil.Construction`（3）、`AutomorphicTheory.Weil.DualPair`（3）、`AutomorphicTheory.ThetaLift.Weil`（3）、`AutomorphicTheory.ThetaFunction.Weil`（2）、`NumberTheory.NumberFields.Adelic`（2）
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `dotProduct_schurJet_mulVec` | AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:222 | 1 |
-| `sqrt_weylNormSq_le_of_dual` | Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix:638 | 1 |
-| `norm_jet_le_of_isVacuumCombination` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:187 | 1 |
-| `hasConjugateGrowth_schurCoeffPoly` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:290 | 1 |
+| `SchurModule.sqrt_weylNormSq_le_of_dual` | Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix:642 | 1 |
+| `ThetaLift.dotProduct_schurJet_mulVec` | AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:228 | 1 |
+| `CyclotomicTower.Parameters.norm_jet_le_of_isVacuumCombination` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:198 | 1 |
+| `CyclotomicTower.Parameters.hasConjugateGrowth_schurCoeffPoly` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:302 | 1 |
 

@@ -6,9 +6,11 @@ public import Foundations.LinearAlgebra.General.Topology
 
 /-! # Prime-degree CM base change with a norm character -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace CyclotomicTower
 
 open NumberField
 
@@ -34,4 +36,4 @@ class IsStep [IsCMField E'] extends HasPrimitiveRoot5040 E, IsGalois E E',
   /-- Some integer of `E'` has trace `1` down to `E`. -/
   exists_trace_eq_one : ∃ c : 𝓞 E', Algebra.trace E E' c = 1
 
-end New
+end CyclotomicTower

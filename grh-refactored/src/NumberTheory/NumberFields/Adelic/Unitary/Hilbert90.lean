@@ -8,14 +8,14 @@ public import Representations.UnitaryGroups.Adelic.Unitary.Defs
 
 This file proves Hilbert 90 for the unitary group over a profinite ring, with a congruence modulo
 `m`. On the way it constructs fixed units in `O[X]/Q`
-(`New.exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow`) and orthonormal frames fixed by `τ` for
-invertible hermitian matrices (`New.exists_fixed_frame_correction`). It also proves Hilbert 90 for
-the finite ideles of `L`, for an automorphism `σ` of `L/K` acting through `New.adeleMap`. This
+(`NumberFields.exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow`) and orthonormal frames fixed by `τ` for
+invertible hermitian matrices (`NumberFields.exists_fixed_frame_correction`). It also proves Hilbert 90 for
+the finite ideles of `L`, for an automorphism `σ` of `L/K` acting through `NumberFields.adeleMap`. This
 follows from Galois descent for the semilinear map `x ↦ u * σ x`, together with the fact that two of
 its fixed points have a common divisor that is again fixed.
 
-The main results `New.exists_fixed_frame_correction` and `New.unitary_hilbert90_at_level` share
-these hypotheses: `New.IsProfiniteRing O` (`O` is profinite); `New.IsTameAtLevel τ p 0`, which says
+The main results `NumberFields.exists_fixed_frame_correction` and `NumberFields.unitary_hilbert90_at_level` share
+these hypotheses: `NumberFields.IsProfiniteRing O` (`O` is profinite); `NumberFields.IsTameAtLevel τ p 0`, which says
 that `τ ^ p = 1`, `0 < p` and some element has trace `1`; `τ` commutes with `star` and fixes `c`,
 and `c - star c` is a unit.
 
@@ -24,12 +24,12 @@ The lemmas before them concern the polynomial `X * (-w) ^ k`, for an inverse `w`
 
 ## Main definitions and results
 
-* `New.unitary_hilbert90_at_level`: Hilbert 90 for the unitary group, with a congruence modulo `m`.
+* `NumberFields.unitary_hilbert90_at_level`: Hilbert 90 for the unitary group, with a congruence modulo `m`.
 
 Notions from other files:
-* `New.IsTameAtLevel σ p m`: `σ ^ p = 1` with `0 < p`, `σ m = m`, some element has trace `1` modulo
+* `NumberFields.IsTameAtLevel σ p m`: `σ ^ p = 1` with `0 < p`, `σ m = m`, some element has trace `1` modulo
   `m`, and no `σ ^ i` with `0 < i < p` is trivial modulo a prime not containing `m`.
-* `New.IsProfiniteRing R`: every sequence has a unique limit modulo each natural number `M ≠ 0`,
+* `NumberFields.IsProfiniteRing R`: every sequence has a unique limit modulo each natural number `M ≠ 0`,
   along the hyperfilter.
 
 ## Relation to the literature
@@ -41,13 +41,15 @@ Known; see `NumberTheory.NumberFields.General.Groups.TameHilbert90` for sources.
 ## Hilbert 90 for unitary groups over profinite rings
 -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 section UnitaryHilbert90
 
-open Matrix Polynomial AdjoinRoot Finset Ideal New.U RingHom
+open Matrix Polynomial AdjoinRoot Finset Ideal MatrixAlgebra.U RingHom
 
-namespace New
+namespace NumberFields
 
 variable {O n : Type*} [CommRing O] [Fintype n] [DecidableEq n] [StarRing O] {τ : O →+* O} {p : ℕ}
 
@@ -93,7 +95,7 @@ private lemma iterate_mk_eq_mk_map_pow {Q : O[X]} {θ : AdjoinRoot Q →+* Adjoi
 
 omit [StarRing O] in
 /-- If `θ` acts on `O[X]/Q` by applying `τ` to the coefficients and `τ` is tame at level `x`
-(`New.IsTameAtLevel`), then `θ` is tame at level `x`, viewed as a constant of `O[X]/Q`. -/
+(`NumberFields.IsTameAtLevel`), then `θ` is tame at level `x`, viewed as a constant of `O[X]/Q`. -/
 private lemma isTameAtLevel_adjoinRoot_of_forall_mk_eq_mk_map {Q : O[X]}
     {θ : AdjoinRoot Q →+* AdjoinRoot Q} (hθ : ∀ q : O[X], θ (mk Q q) = mk Q (q.map τ)) {x : O}
     (h_tame : IsTameAtLevel τ p x) : IsTameAtLevel θ p (AdjoinRoot.of Q x) := by
@@ -254,7 +256,7 @@ private lemma exists_fixed_isUnit_pow_mul_one_add_mul_eq_pow {m c : O}
 
 universe w in
 /-- The polynomials `y`, `z`, `z'` over `O` solve the norm equations of
-`New.exists_isTwistedRoot_of_charpoly_eq` at an element `B` of an `O`-algebra `A` with `star`. Write
+`NumberFields.exists_isTwistedRoot_of_charpoly_eq` at an element `B` of an `O`-algebra `A` with `star`. Write
 `T` for the value of `1 + m X ^ (1 - k) y` at `B`. -/
 structure IsTwistedRoot (τ : O →+* O) (p : ℕ) (m : O) (k : ℕ) {A : Type w} [Ring A] [StarRing A]
     [Algebra O A] (B : A) (y z z' : O[X]) : Prop where
@@ -275,7 +277,7 @@ universe w in
 and some element has trace `1`), commute with `star` and fix `c`, with `c - star c` a unit. Let `m`
 be fixed by `τ` and `star`, let `1 + m Y` be invertible, with `Y` hermitian (`k = 0`) or with
 `Yᴴ (1 + m Y) = -Y` (`k = 1`), and let `Q = charpoly Y` be fixed by `τ`. Then some polynomials
-`y`, `z`, `z'` satisfy `New.IsTwistedRoot τ p m k B y z z'` at every root `B` of `Q` in an
+`y`, `z`, `z'` satisfy `NumberFields.IsTwistedRoot τ p m k B y z z'` at every root `B` of `Q` in an
 `O`-algebra `A` with a compatible `star`. -/
 lemma exists_isTwistedRoot_of_charpoly_eq (hO : IsProfiniteRing O) {m c : O}
     (h_tame_zero : IsTameAtLevel τ p 0) (hc : τ c = c) (hc_unit : IsUnit (c - star c))
@@ -424,6 +426,6 @@ lemma unitary_hilbert90_at_level (hO : IsProfiniteRing O) {m c : O}
           simp [hg, h_lev, mul_add, mul_assoc]
       _ = 1 + m • (W + k.val * V * (W + Wᴴ * k.val)) := by rw [smul_add, ← add_assoc, ← hk]
 
-end New
+end NumberFields
 
 end UnitaryHilbert90

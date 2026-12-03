@@ -16,9 +16,15 @@ public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 
 /-! # Split places away from the descent level -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace ThetaLift.Selmer
+end ThetaLift.Selmer
+
 @[expose] public section
 
-namespace New.Selmer
+namespace ThetaLift.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open NumberField
 
@@ -26,7 +32,7 @@ variable {E r n : Type} [Field E] [CMType E]
   [Fintype r] [DecidableEq r] [Fintype n]
 
 /-- Infinitely many places of a CM field are split and avoid a finite set `S` and its conjugate. -/
-lemma _root_.New.frequently_isSplit_notMem_conjClosure {E : Type*} [Field E] [NumberField E]
+lemma _root_.ThetaLift.frequently_isSplit_notMem_conjClosure {E : Type*} [Field E] [NumberField E]
     [IsCMField E] {S : Set (FinPlace E)} (hS : S.Finite) :
     ∃ᶠ w : FinPlace E in Filter.cofinite, w.IsSplit ∧ w ∉ S.conjClosure := by
   refine frequently_prime_q.mp ?_
@@ -40,4 +46,4 @@ lemma frequently_isSplit_notMem_places (O : DescentPair E r n) :
     ∃ᶠ w : FinPlace E in Filter.cofinite, w.IsSplit ∧ w ∉ O.places.conjClosure :=
   frequently_isSplit_notMem_conjClosure (Set.finite_range O.placeAt)
 
-end New.Selmer
+end ThetaLift.Selmer

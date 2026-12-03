@@ -7,24 +7,24 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 /-!
 # Ext¹ classes of cocycles of functors, and contraction on exterior algebras
 
-For functors `N`, `F` from `C` to abelian groups (`New.Variety.AbFunctor C`),
-`New.Variety.TotalH N F = ⨁ₙ Extⁿ(N, F)` is the total Ext group. Its Yoneda product is
-`New.Variety.TotalH.comp x y`, with `x` first. A morphism `f` gives the class
-`New.Variety.TotalH.homClass f` of degree 0, and `New.Variety.TotalH.map Φ` applies an exact functor
+For functors `N`, `F` from `C` to abelian groups (`Existence.Variety.AbFunctor C`),
+`Existence.Variety.TotalH N F = ⨁ₙ Extⁿ(N, F)` is the total Ext group. Its Yoneda product is
+`Existence.Variety.TotalH.comp x y`, with `x` first. A morphism `f` gives the class
+`Existence.Variety.TotalH.homClass f` of degree 0, and `Existence.Variety.TotalH.map Φ` applies an exact functor
 `Φ` degree by degree. The file attaches to a 1-cocycle a class in `Ext¹`. For a semilinear map `φ = (φ₀, φ₁) : M → T' × M'`, it also defines
-`New.Variety.contraction φ : ⋀ M → ⋀ M'`, which contracts with `φ₀` and applies `φ₁` to the
+`Existence.Variety.contraction φ : ⋀ M → ⋀ M'`, which contracts with `φ₀` and applies `φ₁` to the
 remaining factors, and proves a product rule for it.
 
 ## Main definitions and results
 
-* `New.Variety.Cocycle`, `New.Variety.Cocycle.cohomClass`: a 1-cocycle from `F` to `G` twists
+* `Existence.Variety.Cocycle`, `Existence.Variety.Cocycle.cohomClass`: a 1-cocycle from `F` to `G` twists
   `G × F` into an extension of `F` by `G`, hence a class in `Ext¹(F, G)`.
-* `New.Variety.contraction_mul`: `New.Variety.contraction φ` is a graded derivation along
-  `New.Variety.exteriorMapSnd φ`, the ring map of `φ₁`.
+* `Existence.Variety.contraction_mul`: `Existence.Variety.contraction φ` is a graded derivation along
+  `Existence.Variety.exteriorMapSnd φ`, the ring map of `φ₁`.
 
 Notions from other files:
-* `New.Variety.abTensor`: The pointwise tensor product over ℤ of two such functors, as a bifunctor.
-* `New.Variety.restrictAlong`: For φ: C' → C, the functor N ↦ N∘φ from functors on C to functors on
+* `Existence.Variety.abTensor`: The pointwise tensor product over ℤ of two such functors, as a bifunctor.
+* `Existence.Variety.restrictAlong`: For φ: C' → C, the functor N ↦ N∘φ from functors on C to functors on
   C', with values in D.
 
 ## Relation to the literature
@@ -35,14 +35,17 @@ Known; see `GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap`
 /-!
 ## Ext¹ classes of 1-cocycles and signs of connecting classes
 
-* `New.Variety.abTensor_shortExact`: tensoring with a short exact sequence of functors whose
+* `Existence.Variety.abTensor_shortExact`: tensoring with a short exact sequence of functors whose
   quotient is flat gives a short exact sequence.
-* `New.Variety.Gm`: the unit group of a commutative ring, as a functor to abelian groups.
+* `Existence.Variety.Gm`: the unit group of a commutative ring, as a functor to abelian groups.
 -/
+
+open Existence FormalSeries MatrixAlgebra
 
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Limits Abelian.Ext AddCommGrpCat ShortComplex LinearMap TotalH pushout
 
@@ -107,20 +110,21 @@ lemma map_cohomClass_restrict {φ : C ⥤ C} :
 
 end Cocycle
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Contraction of exterior algebras along a semilinear map
 
-* `New.Variety.contraction_one`, `New.Variety.contraction_ι_mul`: the recursion that determines
-  `New.Variety.contraction φ`.
+* `Existence.Variety.contraction_one`, `Existence.Variety.contraction_ι_mul`: the recursion that determines
+  `Existence.Variety.contraction φ`.
 -/
 
 section Contraction
 
 open ExteriorAlgebra CliffordAlgebra
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 variable {T T' M M' : Type} [CommRing T] [CommRing T'] [AddCommGroup M] [AddCommGroup M']
   [Module T M] [Module T' M'] {a : T →+* T'} (φ : M →ₛₗ[a] T' × M')
@@ -172,6 +176,6 @@ lemma contraction_mul {s : M' →ₗ[T'] M'} (hs : ∀ m : M', s m = -m) (x y : 
     simp [ih, hs, mul_assoc, mul_add, sub_mul]
     abel
 
-end New.Variety
+end Existence.Variety
 
 end Contraction

@@ -6,43 +6,43 @@ public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.Theore
 /-!
 # Leray–Hirsch bases and the projective line formula for the tilted theory
 
-The first part works over the tests `New.Variety.TestOver A` with coefficients killed by `ℓ`. Here
+The first part works over the tests `Existence.Variety.TestOver A` with coefficients killed by `ℓ`. Here
 `A` is an absolutely integrally closed local domain in which the prime `ℓ` is invertible (the
-instance `New.Variety.InvertsPrime A ℓ`). The projective line formula
-(`New.Variety.TorsionCoeff.HasLineFormula`) says that the classes 1 and η identify Ext(S,
+instance `Existence.Variety.InvertsPrime A ℓ`). The projective line formula
+(`Existence.Variety.TorsionCoeff.HasLineFormula`) says that the classes 1 and η identify Ext(S,
 F) ⊕ Ext(S, F) with Ext(S, F) taken over the category of points of ℙ¹; here η is
-`New.Variety.TorsionCoeff.cupClass`, the product with `New.Variety.etaClass` at the tautological
+`Existence.Variety.TorsionCoeff.cupClass`, the product with `Existence.Variety.etaClass` at the tautological
 point of ℙ¹.
 
 ## Main definitions and results
 
-* `New.Variety.isLerayHirschBasis_of_forall_isField`: bijectivity passes from the fields under a
-  test to the test, given `New.Variety.IsDetectedAtPoints` (zero sets of classes are open;
+* `Existence.Variety.isLerayHirschBasis_of_forall_isField`: bijectivity passes from the fields under a
+  test to the test, given `Existence.Variety.IsDetectedAtPoints` (zero sets of classes are open;
   invariance under field extension).
-* `New.Variety.exists_isLerayHirschBasis_of_isCohomDense`: a basis exists on the special fibre
-  `New.Variety.IdealFamily.ofMaximalIdeal`.
-* `New.Variety.isDetectedAtPoints_projLine`: the locally constant `ℤ/ℓ`-valued functions on pairs
-  (test over `A`, point of ℙ¹) satisfy `New.Variety.IsDetectedAtPoints`.
-* `New.Variety.exists_isTodaCancellation`: from a square `δ' ≫ i = i ≫ δ` with `i` a monomorphism,
+* `Existence.Variety.exists_isLerayHirschBasis_of_isCohomDense`: a basis exists on the special fibre
+  `Existence.Variety.IdealFamily.ofMaximalIdeal`.
+* `Existence.Variety.isDetectedAtPoints_projLine`: the locally constant `ℤ/ℓ`-valued functions on pairs
+  (test over `A`, point of ℙ¹) satisfy `Existence.Variety.IsDetectedAtPoints`.
+* `Existence.Variety.exists_isTodaCancellation`: from a square `δ' ≫ i = i ≫ δ` with `i` a monomorphism,
   the product η of the classes of two short exact sequences is cancelled
-  (`New.Variety.IsTodaCancellation`): after an exact functor that makes the cokernel of `i` acyclic,
+  (`Existence.Variety.IsTodaCancellation`): after an exact functor that makes the cokernel of `i` acyclic,
   the product with a class ω is onto, and the pull-back of η m along `j` determines the pull-back of
   m along `ε`.
-* `New.Variety.isLerayHirschBasis_lineBasis_of_injective`: two conditions on the product with η that
+* `Existence.Variety.isLerayHirschBasis_lineBasis_of_injective`: two conditions on the product with η that
   give the formula at S.
-* `New.Variety.hasLineFormula_tiltTheory`: the formula, from the cover of the perfect ℙ¹ by two
+* `Existence.Variety.hasLineFormula_tiltTheory`: the formula, from the cover of the perfect ℙ¹ by two
   discs.
 
 Notions from other files:
-* `New.Variety.TestOver`: The category of tests over A: the full subcategory of commutative
+* `Existence.Variety.TestOver`: The category of tests over A: the full subcategory of commutative
   A-algebras whose underlying rings are test rings.
-* `New.Variety.lerayHirsch`: For classes θ_i in Ext^{d_i}(ΦG, F), the Leray–Hirsch map w ↦ Σ
+* `Existence.Variety.lerayHirsch`: For classes θ_i in Ext^{d_i}(ΦG, F), the Leray–Hirsch map w ↦ Σ
   θ_i∘Φ(w_i) from finitely supported families in total Ext(S, G) to total Ext(ΦS, F);
-  `New.Variety.IsLerayHirschBasis` says that it is bijective.
-* `New.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups.
-* `New.Variety.projLine`: The projective line as a functor on rings: B goes to the set of points
-  (1 + uv : v) with u, v in B, that is, pairs (u, v) modulo `New.Variety.projLineSetoid`.
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
+  `Existence.Variety.IsLerayHirschBasis` says that it is bijective.
+* `Existence.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups.
+* `Existence.Variety.projLine`: The projective line as a functor on rings: B goes to the set of points
+  (1 + uv : v) with u, v in B, that is, pairs (u, v) modulo `Existence.Variety.projLineSetoid`.
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
   free abelian group on Y(A).
 
 ## Relation to the literature
@@ -58,9 +58,12 @@ See also `GaloisRepresentations.Existence.Cohomology.ProjectiveLine.ConstantLine
 
 /-! ## Leray–Hirsch bases over the special fibre and at points of tests -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory IsLocalRing TotalH ObjectProperty Finsupp CommAlgCat Ideal NatIso
 open Function hiding comp
@@ -75,7 +78,7 @@ noncomputable def IdealFamily.ofMaximalIdeal [IsLocalRing A] :
   ideal c := (maximalIdeal A).map (algebraMap A c.1)
   map_eq f := (Ideal.map_map _ _).trans (congrArg (maximalIdeal A).map f.1.1.comp_algebraMap)
 
-/-- For a coefficient `F` that satisfies `New.Variety.IsDetectedAtPoints`, the set of primes `P` of
+/-- For a coefficient `F` that satisfies `Existence.Variety.IsDetectedAtPoints`, the set of primes `P` of
 a test `c` at whose residue field a class `x` vanishes is open. -/
 lemma IsDetectedAtPoints.isOpen_setOf_map_eq_zero {F : AbFunctor D}
     (h_detect : IsDetectedAtPoints g F) (c : TestOver A) (n : ℕ)
@@ -84,7 +87,7 @@ lemma IsDetectedAtPoints.isOpen_setOf_map_eq_zero {F : AbFunctor D}
       H.map F (freeAb.map (g.whiskerLeft (reprMap (residueTest c P).hom))) n x = 0} :=
   (h_detect.1 c n x).1
 
-/-- For a coefficient `F` that satisfies `New.Variety.IsDetectedAtPoints`, a class `x` over a test
+/-- For a coefficient `F` that satisfies `Existence.Variety.IsDetectedAtPoints`, a class `x` over a test
 `c` that vanishes at the residue field of every prime of `c` is zero. -/
 lemma IsDetectedAtPoints.eq_zero_of_setOf_map_eq_zero_eq_univ {F : AbFunctor D}
     (h_detect : IsDetectedAtPoints g F) (c : TestOver A) (n : ℕ)
@@ -94,7 +97,7 @@ lemma IsDetectedAtPoints.eq_zero_of_setOf_map_eq_zero_eq_univ {F : AbFunctor D}
     x = 0 :=
   (h_detect.1 c n x).2 h_univ
 
-/-- For a coefficient `F` that satisfies `New.Variety.IsDetectedAtPoints`, a map `φ : V ⟶ k` of
+/-- For a coefficient `F` that satisfies `Existence.Variety.IsDetectedAtPoints`, a map `φ : V ⟶ k` of
 tests that are fields induces bijections on cohomology with coefficients in `F`. -/
 lemma IsDetectedAtPoints.isCohomEquiv_of_isField {F : AbFunctor D}
     (h_detect : IsDetectedAtPoints g F) (V k : TestOver A) (φ : V ⟶ k) (hV : IsField V.obj)
@@ -117,11 +120,11 @@ lemma TotalH.comp_homClass_sectionEquiv (G : AbFunctor D) {e e' : D} (φ : e ⟶
 /-- Bijectivity of the Leray–Hirsch map passes from the fields under a test to the test. Here `g` is
 a functor from `D` to tests over `A` (`InvertsPrime A ℓ`: `A` is local and absolutely integrally
 closed, with `ℓ` invertible in it), and `F`, a functor from `D` to abelian groups, satisfies
-`New.Variety.IsDetectedAtPoints`: at the primes of a test, the zero set of a class is open, and a
+`Existence.Variety.IsDetectedAtPoints`: at the primes of a test, the zero set of a class is open, and a
 class that vanishes at every prime is zero. With `L` the functor of locally constant `ℤ/ℓ`-valued
 functions on the spectrum, `θ i ∈ Ext^{d i}(L ∘ g, F)` for `i : I`, and `ℤ[h_k]` the free abelian
 functor on `h_k = Hom(k, −)` (`reprBy k`) on tests over `A`: if the Leray–Hirsch map
-`New.Variety.lerayHirsch` of the family `θ` is bijective at `ℤ[h_k]` for every test `k` that is a
+`Existence.Variety.lerayHirsch` of the family `θ` is bijective at `ℤ[h_k]` for every test `k` that is a
 field and receives a map from `c`, then it is bijective at `ℤ[h_c]`. -/
 lemma isLerayHirschBasis_of_forall_isField [InvertsPrime A ℓ] {F : AbFunctor D} {I : Type*}
     {d : I → ℕ} (h_detect : IsDetectedAtPoints g F)
@@ -214,12 +217,12 @@ lemma isLerayHirschBasis_of_forall_isField [InvertsPrime A ℓ] {F : AbFunctor D
 -- Keeps definitional checks from unfolding the group structure of the Ext groups.
 seal addCommGroupH in
 /-- A Leray–Hirsch basis over the special fibre. Here `A` is an absolutely integrally closed local
-domain in which `ℓ` is invertible (the instance `New.Variety.InvertsPrime A ℓ`), and `g` is a
+domain in which `ℓ` is invertible (the instance `Existence.Variety.InvertsPrime A ℓ`), and `g` is a
 functor from `D` to tests over `A`. Let `M` be an `ℓ`-torsion coefficient along `g`
-(`New.Variety.TorsionCoeff`). It satisfies `New.Variety.IsDetectedAtPoints`: classes in
+(`Existence.Variety.TorsionCoeff`). It satisfies `Existence.Variety.IsDetectedAtPoints`: classes in
 Extⁿ(ℤ[Hom(c, g –)], M) are detected by their restrictions to the residue fields of c. Also, the
 locus of tests where the maximal ideal 𝔪_A of `A` generates the zero ideal is dense
-(`New.Variety.IsCohomDense`). Let `L` be the functor of locally constant `ℤ/ℓ`-valued functions. A
+(`Existence.Variety.IsCohomDense`). Let `L` be the functor of locally constant `ℤ/ℓ`-valued functions. A
 homogeneous class of Ext(L ∘ g, M) is a pair (degree, class), and `j` is one of them. Then there is
 a set `b` of such classes with two properties: (a) `j ∈ b` if the value of `j` at the constant
 function 1 is not zero; (b) the Leray–Hirsch map of `b` is bijective at ℤ[h_c], the free abelian
@@ -342,7 +345,7 @@ instance TestOver.hasCoveringPoints : HasCoveringPoints (ι _ : TestOver A ⥤ C
     congr(⟨ofHom ⟨$(hψ).1, _⟩⟩)⟩
 
 /-- A power ℙ¹^J of the projective line, as a functor on A-algebras, is affinely covered along the
-inclusion `ι` of tests over A (`New.Variety.IsAffinelyCovered`): it is separated, and the affine
+inclusion `ι` of tests over A (`Existence.Variety.IsAffinelyCovered`): it is separated, and the affine
 space with coordinates u_i, v_i (i ∈ J) carries a point whose images cover the points over every
 test. -/
 lemma isAffinelyCovered_projLinePow {J : Type} :
@@ -361,7 +364,7 @@ lemma isAffinelyCovered_projLinePow {J : Type} :
 
 /-- If `A` is an absolutely integrally closed local ring in which the prime `ℓ` is invertible
 (`InvertsPrime A ℓ`), the locally constant `ℤ/ℓ`-valued functions on pairs (test over `A`, point
-of the projective line) satisfy `New.Variety.IsDetectedAtPoints`: zero sets of classes are open,
+of the projective line) satisfy `Existence.Variety.IsDetectedAtPoints`: zero sets of classes are open,
 a class that vanishes at every prime is zero, and maps of fields induce bijections. -/
 lemma isDetectedAtPoints_projLine [InvertsPrime A ℓ] :
     IsDetectedAtPoints (testOfPoint A projLine) (locConstAlong (testOfPoint A projLine)) := by
@@ -383,21 +386,22 @@ lemma isDetectedAtPoints_projLine [InvertsPrime A ℓ] :
     .of_top_le fun _ _ _ ↦ rfl
   exact I.isDetectedAtPoints_of_proper h_line (𝟙 _) (fun _ _ ↦ bijective_id) h_dense
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Squares, a criterion for the line formula, and the tilted theory
 
-`New.Variety.TotalH` is total Ext with Yoneda product `New.Variety.TotalH.comp` in diagrammatic
-order; `New.Variety.TorsionCoeff.mulClass` is the product with a class valued in the Tate module,
-and `New.Variety.sliceEquiv` passes from S ⊗ ℤ[X] to S over the category of points of X.
+`Existence.Variety.TotalH` is total Ext with Yoneda product `Existence.Variety.TotalH.comp` in diagrammatic
+order; `Existence.Variety.TorsionCoeff.mulClass` is the product with a class valued in the Tate module,
+and `Existence.Variety.sliceEquiv` passes from S ⊗ ℤ[X] to S over the category of points of X.
 -/
 
 section TiltedLineFormula
 
 set_option backward.isDefEq.respectTransparency false
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory Limits Abelian TotalH PerfectLine projLine Finsupp
 open ShortComplex (exact_cokernel ShortExact)
@@ -502,7 +506,7 @@ seal addCommGroupH in
 `f : W ⟶ S.X₂` with `δ ≫ f = 0` and `i ≫ f = α₁ ≫ S.f`, and `α` with `α ≫ T.g = α₁ ≫ n` and
 `δ' ≫ α = i ≫ κ ≫ T.f`. Let `η` be the extension class of `S` times that of `T` pulled back along
 `n`, and set `q = f ≫ S.g` and `ε = z ≫ κ`. Then there are `j : B ⟶ S.X₃`, `y : Z₀ ⟶ K` and
-`ω ∈ Ext(B, K)` that cancel `η` (`New.Variety.IsTodaCancellation`): `j` has the lifting property,
+`ω ∈ Ext(B, K)` that cancel `η` (`Existence.Variety.IsTodaCancellation`): `j` has the lifting property,
 and after any exact functor that makes `coker i` acyclic for a coefficient F, the product with `ω`
 is onto and `j^*(η m)` determines `ε^* m`. -/
 lemma exists_isTodaCancellation {i : W' ⟶ W} [Mono i] {δ' : W' ⟶ W'} {δ : W ⟶ W}
@@ -669,7 +673,7 @@ lemma etaAt_swap (x : TotalH (abTensor S (freeAb (projLineAlong g))) Θ.functor)
 -- Keeps definitional checks from unfolding the group structure of the Ext groups.
 seal addCommGroupH in
 /-- For a theory `Θ` along `g` and `S` with flat values, the projective line formula
-(`New.Variety.IsLerayHirschBasis` of `Θ.lineBasis`, the two classes η and 1 indexed by `Bool`) holds
+(`Existence.Variety.IsLerayHirschBasis` of `Θ.lineBasis`, the two classes η and 1 indexed by `Bool`) holds
 at `S` under two conditions. First, `h_inj`: the product y ↦ y · η is injective, where `η`
 (`etaClass g`) is the class in Ext²(ℤ[ℙ¹], 𝕋) with 𝕋 the Tate module, and the map goes from total
 Ext(S, F) to total Ext(S ⊗ ℤ[ℙ¹], F). Second, `h_image`: its image contains every `x` on
@@ -769,7 +773,7 @@ lemma isLerayHirschBasis_lineBasis_of_injective
 seal addCommGroupH in
 open TensorProduct in
 /-- The projective line formula holds for a theory `Θ` along `g` if the class `η` is cancelled
-(`New.Variety.IsTodaCancellation`) along a map `i`, with `ε` the generator `tateGen` of the Tate
+(`Existence.Variety.IsTodaCancellation`) along a map `i`, with `ε` the generator `tateGen` of the Tate
 module, and `S ⊗ coker i` is acyclic for the coefficient of `Θ` whenever `S` has flat values. -/
 lemma hasLineFormula_of_isTodaCancellation {B K : AbFunctor C} {i : W' ⟶ W} {δ : W ⟶ W}
     {q : W ⟶ freeAb (projLineAlong g)} {j : B ⟶ freeAb (projLineAlong g)}
@@ -1055,6 +1059,6 @@ lemma hasLineFormula_tiltTheory (M : ModuleCat OFlat) [Algebra A ℂ_[ℓ]]
       (fun c ↦ (isCohomEquiv_gluing_tilt c h_acyclic_perfect).right.right) S n
   exact hasLineFormula_of_isTodaCancellation Θ h_toda h_acyclic
 
-end New.Variety
+end Existence.Variety
 
 end TiltedLineFormula

@@ -9,11 +9,11 @@ public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 Gauss sums over `𝔽_p` give a family of elements `J x` of `Ωˣ`, `Ω = ℚ̄`, indexed by torsion points
 `x` of `ℚ/ℤ`, with a known Galois action and a distribution relation up to elements of finite order.
 
-* `New.OddPart.floorDiff`, `New.OddPart.sum_floorDiff`: the integer `⌊c ⟨x⟩⌋ - ⌊c ⟨-x⟩⌋` and its
+* `Selmer.OddPart.floorDiff`, `Selmer.OddPart.sum_floorDiff`: the integer `⌊c ⟨x⟩⌋ - ⌊c ⟨-x⟩⌋` and its
   distribution relation (Hermite's identity).
-* `New.OddPart.exists_galUnitsRep_gaussSum_eq`, `New.OddPart.stickelberger`: Galois action on Gauss
+* `Selmer.OddPart.exists_galUnitsRep_gaussSum_eq`, `Selmer.OddPart.stickelberger`: Galois action on Gauss
   sums, and their orders at a place `B` above `p`.
-* `New.OddPart.exists_isJacobiFamily`: the family `J`, built from the quotients
+* `Selmer.OddPart.exists_isJacobiFamily`: the family `J`, built from the quotients
   `j t = g(χ) ^ c / g(χ ^ c)` as `j t / j (-t)`.
 
 Notions from other files:
@@ -25,8 +25,8 @@ Notions from other files:
 * `ordRat ℚ B u`: the order of `u` at `B`, normalised so that a prime `p` below `B` has order one.
 * `cyclotomicCharMod Ω N σ`: the cyclotomic character of `σ` modulo `N`, the unit `a` with
   `σ ζ = ζ ^ a` for every `N`-th root of unity `ζ`.
-* `New.QZ`: the group `ℚ/ℤ`; `New.QZ.fracRep x = ⟨x⟩` is the representative in `[0, 1)`, and
-  `New.QZ.ofZMod r b = b / r`.
+* `NumberFields.QZ`: the group `ℚ/ℤ`; `NumberFields.QZ.fracRep x = ⟨x⟩` is the representative in `[0, 1)`, and
+  `NumberFields.QZ.ofZMod r b = b / r`.
 
 ## Relation to the literature
 
@@ -37,9 +37,12 @@ unity. Source: L. Washington, Introduction to Cyclotomic Fields, 2nd ed. 1997, 6
 the product relation, H. Davenport, H. Hasse, J. reine angew. Math. 172 (1935).
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.OddPart
+namespace Selmer.OddPart
+open NumberFields.OddPart
 
 open Int Finset NumberField IntermediateField AddChar MulChar AddMonoidHom QZ ZMod QuotientAddGroup
   HasEnoughRootsOfUnity Embeddings ComplexEmbedding ValuationSubring Cohomology NeZero Fact Ideal
@@ -334,7 +337,7 @@ lemma gaussSum_add_sub_gaussSum_mem_centrePrime_of_nsmul_eq_zero {n q : ℕ} [Fa
 
 /-- Let `B` be a place of `Ω` above the prime `p` and let `c : ℕ`. There is a family `J : ℚ/ℤ → Ωˣ`
 (written additively) such that, for every `M` with `p ≡ 1` mod `M`, its values at the points `x`
-with `M • x = 0` have the properties `New.OddPart.IsJacobiFamily`. It is built from the Jacobi-type
+with `M • x = 0` have the properties `Selmer.OddPart.IsJacobiFamily`. It is built from the Jacobi-type
 quotients `j t = g(χ) ^ c / g(χ ^ c)` of Gauss sums over `𝔽_p` (`χ` the character of index `t`): at
 the point `x` of index `t` it is `j t / j (-t)`.
 
@@ -422,4 +425,4 @@ lemma exists_isJacobiFamily (hB : B.valuation p < 1) (c : ℕ) :
   rw [← map_add, J_S, J_S, ← eq_iff_sub_mem, neg_add, QuotientAddGroup.mk_sub,
     QuotientAddGroup.mk_sub, j_congr t s hs, j_congr (-t) (-s) (by rw [smul_neg, hs, neg_zero])]
 
-end New.OddPart
+end Selmer.OddPart

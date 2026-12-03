@@ -4,11 +4,17 @@ public import NumberTheory.NumberFields.General.NumberTheory.CMBase
 
 /-! # A finite indexing of the roots of a characteristic polynomial -/
 
+open MatrixAlgebra NumberFields
+
+namespace AutomorphicForm.Variety
+end AutomorphicForm.Variety
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace AutomorphicForm.Variety
+open NumberFields.Variety
 
 open Polynomial Cardinal
 
@@ -33,6 +39,6 @@ lemma roots_map_eq_map_numberedRoots {t : E →+* ℂ} {P : E[X]}
     (P.map t).roots = Finset.univ.val.map (numberedRoots t P : n ↪ ℂ) :=
   Classical.epsilon_spec h_exists
 
-end New.Variety
+end AutomorphicForm.Variety
 
 end

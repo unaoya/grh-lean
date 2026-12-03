@@ -9,7 +9,7 @@ public import KeyTheorems.GoodTwists.Denominators.RibetOperators
 The bound that Ribet's method gives for the denominator of the orthogonal projection to `Z`: an
 operator on `Z`, with eigenvalues of bounded valuation, takes the projection of every integral form
 orthogonal to the false lifts to an integral form. `O` is a descent pair of hermitian spaces of
-ranks `r < n` (`New.DescentPair`). `Z` is a subspace of its forms spanned by vectors in the ranges
+ranks `r < n` (`ThetaLift.DescentPair`). `Z` is a subspace of its forms spanned by vectors in the ranges
 of the idempotents `GoodTwists.Selmer.typeProjection O c` of types `c` in lift setting.
 
 The *chain* at a place of norm `q` is `∏ (X - q ^ i)`, `i < t'`, with `t' = O.rankDiff`.
@@ -25,7 +25,7 @@ The *chain* at a place of norm `q` is `∏ (X - q ^ i)`, `i < t'`, with `t' = O.
   multiple to the bound for the eigenvalues.
 
 Notions from other files:
-* `New.Patching.Isotypic`: a system, that is the space of forms with given Hecke eigenvalues at
+* `Selmer.Patching.Isotypic`: a system, that is the space of forms with given Hecke eigenvalues at
   almost all places. `B.Eigensystem L` is the set of systems that contain a nonzero form of level
   `L` over the base data `B`; the base level is `L = ![]`.
 * `GoodTwists.Selmer.normalisedRep`: the twist of a Galois representation by the character
@@ -48,12 +48,14 @@ method for GL2, 2023; Dotto–Thorne, Modularity of residually reducible represe
 2026; Martin–Wakatsuki, Mass formulas and Eisenstein congruences in higher rank, 2024.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
 
 open Polynomial Fintype Module Filter Patching Isotypic Real LinearMap LevelPlaces.LevelForm
   Submodule IsLiftSetting NeZero OddPart PadicInt Units

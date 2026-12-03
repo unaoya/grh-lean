@@ -15,13 +15,17 @@ Source: undetermined. General facts on dividing coboundaries of lattice maps by 
 reference is recorded here.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
+
 @[expose] public section
 
-open New
 
-open New Period Lift Module Submodule crysCocycles NeZero LinearMap DistribSMul
+open Period Lift Module Submodule crysCocycles NeZero LinearMap DistribSMul
 
-open New.Selmer in
+open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Equivariance modulo `p ^ m` puts the coboundary in the image of multiplication by `p ^ m`. -/
 lemma GoodTwists.Selmer.latticeCoboundary_mem_powRange {p : ℕ} [ThePrime p] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
@@ -31,7 +35,7 @@ lemma GoodTwists.Selmer.latticeCoboundary_mem_powRange {p : ℕ} [ThePrime p] {R
     (Y.ρ.linHom L.ρ g q - q) y ∈ LinearMap.range (toLinearMap R L ((p : ℤ_[p]) ^ m)) := by
   simpa using hq g (Y.ρ g⁻¹ y)
 
-open New.Selmer in
+open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Divide the linear-map coboundary by multiplication by `p ^ m` on its image. -/
 noncomputable def GoodTwists.Selmer.dividedLatticeCoboundary {p : ℕ} [ThePrime p] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R p] [Group Γ] {Y L : GalLattice R Γ} {m : ℕ}
@@ -41,7 +45,7 @@ noncomputable def GoodTwists.Selmer.dividedLatticeCoboundary {p : ℕ} [ThePrime
   (Y.ρ.linHom L.ρ g q - q).codRestrictOfInjective (toLinearMap R L ((p : ℤ_[p]) ^ m))
     (smul_right_injective L NeZero.out) (latticeCoboundary_mem_powRange hq g)
 
-open New.Selmer in
+open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Evaluate the divided map against the second factor of `Y ⊗ L^∨(1)`. -/
 noncomputable def GoodTwists.Selmer.crystallineCoboundaryQuotient {p : ℕ} [ThePrime p] {R Γ : Type}
     [CommRing R] [PadicIntegerRing R p] [Group Γ] [OverGp Γ p] {Y L : GalLattice R Γ} {m : ℕ}
@@ -50,7 +54,7 @@ noncomputable def GoodTwists.Selmer.crystallineCoboundaryQuotient {p : ℕ} [The
     (g : Γ) : (Y.tensor L.tateDual).tateDual :=
   TensorProduct.lift (Dual.eval R L ∘ₗ dividedLatticeCoboundary hq g)
 
-open New.Selmer in
+open MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer in
 /-- Let `Y` and `L` be `R`-lattices with an action of `Γ`, and let the `R`-linear map `q : Y → L` be
 equivariant modulo `p ^ m L` (`pPowMultiples L m`). Let `ψ` be the form `y ⊗ φ ↦ φ (q y)` on
 `Y ⊗ L^∨(1)`. Then the coboundary `g ↦ g ψ - ψ` is `p ^ m` times a crystalline cocycle of the Tate

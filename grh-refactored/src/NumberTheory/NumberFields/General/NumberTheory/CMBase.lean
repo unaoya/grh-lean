@@ -4,9 +4,11 @@ public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddin
 
 /-! # CM types with a distinguished infinite place -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -17,6 +19,6 @@ class CMBase (E : Type*) [Field E] extends CMType E, Nontrivial (InfinitePlace E
   /-- The base infinite place of `E`. -/
   v₀ : InfinitePlace E
 
-export CMBase (v₀)
+export NumberFields.CMBase (v₀)
 
-end New
+end NumberFields

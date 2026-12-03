@@ -9,7 +9,7 @@ public import NumberTheory.NumberFields.General.NumberTheory.IntegralElementsNor
 /-!
 # Algebraicity from ℓ-adic bounds, roots of unity as limits, and the ℓ-adic valuation
 
-This file proves three groups of facts. `New.isAlgebraic_of_norm_complexToCp_le` shows that a
+This file proves three groups of facts. `NumberFields.isAlgebraic_of_norm_complexToCp_le` shows that a
 complex number that stays ℓ-adically bounded under all isomorphisms ℂ ≅ ℚ̄_ℓ, for one prime ℓ, is
 algebraic. The second section approximates the roots of unity ζ in ℂ_p with ζ^{q_p} = ζ by images of
 integers of K = ℚ(√−d); the third collects properties of the ℓ-adic valuation and of coefficient
@@ -18,20 +18,20 @@ rings.
 * `quadInt d` is the ring of integers of K inside ℂ, and a `PadicPlace p` fixes a map ιₚ : ℂ → ℂ_p.
 * `primeNorm d p` is the number q_p, equal to p² if the Legendre symbol `chiK d p` = (p/d) is −1 and
   to p otherwise.
-* v = `New.ellVal` is the normalised valuation on ℚ̄_ℓ = `PadicAlgCl ℓ`, truncated to 0 on elements
+* v = `NumberFields.ellVal` is the normalised valuation on ℚ̄_ℓ = `PadicAlgCl ℓ`, truncated to 0 on elements
   of norm at least 1, so that its values lie in [0, ∞].
-* O denotes a ring in `New.CoeffRing ℓ`: the ring of integers of a finite Galois extension of ℚ_ℓ
+* O denotes a ring in `NumberFields.CoeffRing ℓ`: the ring of integers of a finite Galois extension of ℚ_ℓ
   inside ℚ̄_ℓ. `ThePrime ℓ` says that ℓ is prime.
 
 ## Main definitions and results
 
-* `New.mem_normPairClosure_of_pow_eq`: an element `ζ` of `ℂ_p` of norm 1 with `ζ ^ q_p = ζ` is a
+* `NumberFields.mem_normPairClosure_of_pow_eq`: an element `ζ` of `ℂ_p` of norm 1 with `ζ ^ q_p = ζ` is a
   limit of images of integers `α` of `K`, in such a way that the image of `α ᾱ` tends to
   `ζ ^ (p + 1)`.
-* `New.CoeffRing.normLength`, `New.CoeffRing.normLength_addVal`: the rescaling of lengths of
+* `NumberFields.CoeffRing.normLength`, `NumberFields.CoeffRing.normLength_addVal`: the rescaling of lengths of
   O-modules that sends the additive valuation of x to v(x), so that they become comparable for
   different O.
-* `New.CoeffRing.eventually_exists_isPrimitiveRoot`: all large O hold a primitive k-th root of
+* `NumberFields.CoeffRing.eventually_exists_isPrimitiveRoot`: all large O hold a primitive k-th root of
   unity.
 
 ## Relation to the literature
@@ -44,8 +44,10 @@ II.
 ## An ℓ-adic criterion for algebraicity of complex numbers
 
 A transcendental number can be sent to any transcendental element of `PadicAlgCl ℓ` by
-`New.exists_ringEquiv_extend`, and these elements have unbounded norm.
+`NumberFields.exists_ringEquiv_extend`, and these elements have unbounded norm.
 -/
+
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -53,7 +55,7 @@ A transcendental number can be sent to any transcendental element of `PadicAlgCl
 `ι` from `ℂ` onto the algebraic closure of `ℚ_ℓ` have a common bound `c`, then `x` is algebraic over
 `ℚ`. The norm is taken in `ℂ_[ℓ]`: `complexToCp ι` is `ι` followed by the isometric embedding into
 `ℂ_[ℓ]`. -/
-lemma New.isAlgebraic_of_norm_complexToCp_le {ℓ : ℕ} [Fact ℓ.Prime] {x : ℂ} {c : ℝ}
+lemma NumberFields.isAlgebraic_of_norm_complexToCp_le {ℓ : ℕ} [Fact ℓ.Prime] {x : ℂ} {c : ℝ}
     (h_bound : ∀ ι : ℂ ≃+* PadicAlgCl ℓ, ‖complexToCp (p := ℓ) ι x‖ ≤ c) : IsAlgebraic ℚ x := by
   by_contra hx
   -- The elements algebraic over `ℚ` are countable, so the others are dense; take one of norm `> c`.
@@ -69,7 +71,7 @@ lemma New.isAlgebraic_of_norm_complexToCp_le {ℓ : ℕ} [Fact ℓ.Prime] {x : �
     exists_ringEquiv_extend mk_complex_eq_mk_padicAlgCl _ _ hx hy
   exact hcy.not_ge (by simpa [show ι x = y by simpa using hι .X] using h_bound ι)
 
-namespace New
+namespace NumberFields
 
 /-!
 ## Roots of unity as limits of integers of `K`
@@ -211,8 +213,8 @@ end TeichmullerLimits
 ## The normalised ℓ-adic valuation and normalised lengths
 
 We have v(x) = −log_ℓ |x| for |x| ≤ 1, with v(ℓ) = 1 and v(0) = ∞, and v(x) = 0 for |x| ≥ 1.
-By this truncation, v is in general only subadditive on products (`New.ellVal_mul_le`). Each O is an
-instance of `New.PadicIntegerRing`; in particular O/x is finite for x ≠ 0.
+By this truncation, v is in general only subadditive on products (`NumberFields.ellVal_mul_le`). Each O is an
+instance of `NumberFields.PadicIntegerRing`; in particular O/x is finite for x ≠ 0.
 -/
 
 section Valuation
@@ -365,4 +367,4 @@ end CoeffRing
 
 end Valuation
 
-end New
+end NumberFields

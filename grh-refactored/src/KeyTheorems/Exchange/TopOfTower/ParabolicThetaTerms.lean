@@ -9,8 +9,8 @@ public import KeyTheorems.Exchange.TopOfTower.FourierVanishingOutsideNegativeCon
 /-!
 ## Terms of a standard datum at a point of the parabolic subgroup
 
-`New.Exchange.namedVector` is the vector given by a function at the places A, read through π
-(`New.Exchange.ReadsAt`), and the vacuum elsewhere. `Exchange.realSlice` is the slice of a real
+`Weil.Exchange.namedVector` is the vector given by a function at the places A, read through π
+(`Weil.Exchange.ReadsAt`), and the vacuum elsewhere. `Exchange.realSlice` is the slice of a real
 datum for (X, V) at a point of Hom(isotropic frame, V), a real datum for (W₁, V).
 
 ## Relation to the literature
@@ -19,12 +19,14 @@ Source: new. Part of the proof of the exchange identity, shown for this proof. T
 datum at a point of the parabolic subgroup.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix WeilData MeasureTheory Space Splitting Fintype Prod SemilocalField
 
@@ -315,7 +317,7 @@ lemma thetaTerm_eq_and_centreCoeff_eq_zero {P : Finset (FinPlace E)} {A : Set (F
 vector)), with θ the theta distribution, ϱ the Heisenberg translation and ω the Weil representation
 with the two given characters. With characters α, αβ it is a product of two factors. The first is
 `Exchange.thetaOnRealData` for (W₁, V') with characters α, β at f, c, (g, u), φ. The second is
-the theta kernel `New.pairTheta` of (W₁, W₁) with characters α, α at (g, l), for the datum v ⊗ F. -/
+the theta kernel `Weil.pairTheta` of (W₁, W₁) with characters α, α at (g, l), for the datum v ⊗ F. -/
 lemma thetaOnRealData_boxProd_eq_mul {E n b : Type} {s : n → ℤˣ} {t' : b → ℤˣ}
     [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype b] [DecidableEq b]
     {W₁ : Space E n s} (V' : Space E b t') (α β : AutChar E) (f : 𝒮 (W₁.hom V')) (F : 𝒮 (W₁.hom W₁))

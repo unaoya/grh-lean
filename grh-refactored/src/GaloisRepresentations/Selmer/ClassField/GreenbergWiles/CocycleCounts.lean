@@ -5,32 +5,32 @@ public import GaloisRepresentations.Selmer.ClassField.GreenbergWiles.SplitPrimeR
 /-!
 # Counts of trivialised Galois cocycles for projective modules and central scalars
 
-We count trivialised cocycles (`New.DiscreteModule.trivialisedCocycles`) of the absolute Galois
+We count trivialised cocycles (`ClassField.DiscreteModule.trivialisedCocycles`) of the absolute Galois
 group `G` of a number field `K` (`IsProGalois G K Ω`: `G` acts on `Ω` as its Galois group over `K`)
 in a finite module `V`. A trivialised cocycle vanishes on `I` and carries a trivialisation at each
 place of `Ω` (the algebraic closure of `ℚ`) above `N` and infinity. Here
-`New.IsLargeLevel.SplitPlaces` is the data of finitely many places not dividing `N`, indexed by `ι`,
+`Selmer.IsLargeLevel.SplitPlaces` is the data of finitely many places not dividing `N`, indexed by `ι`,
 with Frobenius elements `s.φ i` in `U`. The set `I` is the union of the inertia groups above the
 other places not dividing `N`.
 
 ## Main definitions and results
 
-* `New.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective`: for `V` killed by `l`,
+* `Selmer.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective`: for `V` killed by `l`,
   fixed by `U` and projective over `G ⧸ U` in Higman's sense, given `z`, `n` with `ρ(z) − n`
   injective on `V` and with `z • r − n • r` fixed by `U` for every unit `r` fixed by all `s.φ i`
   with `l • r` a `U`-fixed `N`-unit, at most `#V ^ (#ι + 1)` trivialised cocycles, with equality
   under further hypotheses.
-* `New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central`: let `K` be totally complex and `r ≠ 0`.
+* `Selmer.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central`: let `K` be totally complex and `r ≠ 0`.
   Suppose some `z`, central modulo `U` and with `l`-adic cyclotomic character `1`, satisfies
   `V.FiniteKilledFixedInj (l ^ r) U z 1`. Suppose also that the Frobenii of the split places detect
   roots. Then `V` has at most `#V ^ (#ι + 1)` trivialised cocycles.
 
 Notions from other files:
-* `New.DiscreteModule.IsHigmanProjective`: Higman's criterion relative to Q of finite index: some
+* `ClassField.DiscreteModule.IsHigmanProjective`: Higman's criterion relative to Q of finite index: some
   additive τ : A → A has ∑ gτg⁻¹ = 1, summed over chosen representatives g of G/Q.
-* `New.DiscreteModule.FiniteKilledFixedInj`: The G-module A is finite and killed by n, Q acts
+* `ClassField.DiscreteModule.FiniteKilledFixedInj`: The G-module A is finite and killed by n, Q acts
   trivially on it, and ρ(z) − m is injective on it.
-* `New.IsLargeLevel.fixedSUnits`: The N-units of the fixed field of U: the N-units of Ω that are
+* `Selmer.IsLargeLevel.fixedSUnits`: The N-units of the fixed field of U: the N-units of Ω that are
   fixed by U.
 
 ## Relation to the literature
@@ -50,14 +50,16 @@ A. Wiles, Ann. of Math. 141 (1995), Prop. 1.6; J. S. Milne, Arithmetic Duality T
 /-!
 ## The count for a projective module
 
-`New.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective` bounds the order of the group
+`Selmer.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective` bounds the order of the group
 of trivialised cocycles by `#V ^ (#ι + 1)`, with a case of equality, under further hypotheses on `V`
 and `z` (`hV_fin`, `h_fix`).
 
 The proof compares the group with the `G ⧸ U`-equivariant maps from (`N`-units) `× ℤ` to `V`. It
-uses the reciprocity law `New.IsLargeLevel.SplitPlaces.power_residue_reciprocity` and the unit
-theorem `New.IsLargeLevel.dirichlet_fixedSUnits`.
+uses the reciprocity law `Selmer.IsLargeLevel.SplitPlaces.power_residue_reciprocity` and the unit
+theorem `Selmer.IsLargeLevel.dirichlet_fixedSUnits`.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
 
 @[expose] public section
 
@@ -69,7 +71,7 @@ attribute [local instance low] Fintype.ofFinite
 
 /-- Let `β : A → B` and `f : A → V` be additive maps, where `B` and `V` are vector spaces over
 `ZMod l`. If `f` vanishes wherever `β` does, then `f = v ∘ β` for a `ZMod l`-linear map `v`. -/
-lemma New.IsLargeLevel.exists_linearMap_factor_of_ker_le {l : ℕ} [Fact l.Prime] {A B V : Type}
+lemma Selmer.IsLargeLevel.exists_linearMap_factor_of_ker_le {l : ℕ} [Fact l.Prime] {A B V : Type}
     [AddCommGroup A] [AddCommGroup B] [AddCommGroup V] [Module (ZMod l) B] [Module (ZMod l) V]
     (β : A →+ B) (f : A →+ V) (h_ker_le : ∀ y : A, β y = 0 → f y = 0) :
     ∃ v : B →ₗ[ZMod l] V, ∀ y : A, v (β y) = f y := by
@@ -83,10 +85,10 @@ lemma New.IsLargeLevel.exists_linearMap_factor_of_ker_le {l : ℕ} [Fact l.Prime
   rw [h_eq]
   exact liftOfRightInverse_comp_apply ..
 
-/-- Let `G` act on `Ω` (`New.Ω`, the algebraic closure of `ℚ`) as the Galois group over the number
+/-- Let `G` act on `Ω` (`NumberFields.Ω`, the algebraic closure of `ℚ`) as the Galois group over the number
 field `K`. On a torsion element of (`N`-units of the fixed field of `U`) `× ℤ`, the element `z` acts
 by a natural number that is congruent modulo `l` to the cyclotomic character of `z`. -/
-lemma New.IsLargeLevel.exists_act_torsion_eq_nsmul {G : Type} [Group G] [TopologicalSpace G]
+lemma Selmer.IsLargeLevel.exists_act_torsion_eq_nsmul {G : Type} [Group G] [TopologicalSpace G]
     [MulSemiringAction G Ω] {K : Type} [Field K] [EmbeddedNumberField K] [IsProGalois G K Ω] (l : ℕ)
     [NeZero l] {N : ℕ} {U : OpenNormalSubgroup G} (z : G) {y : fixedSUnits N U × ℤ}
     (hy : y ∈ torsion ℤ (fixedSUnits N U × ℤ)) :
@@ -127,12 +129,12 @@ lemma Representation.apply_sum_trace_eq_add {Δ X V : Type} [Group Δ] [Fintype 
 
 section SymbolMaps
 
-namespace New.IsLargeLevel
+namespace Selmer.IsLargeLevel
 
 /-- Let `b y i` be the `l`-th power residue symbol of the `N`-unit `y` of the field of `U` at the
 Frobenius `frob i`: `ζ ^ b y i = frob i r / r` whenever `r ^ l = y`, for the root of unity `ζ` of
-`New.rootPowHom`. Let `U` fix `z r / r ^ n` whenever `r ^ l` is such an `N`-unit and every
-`frob i` fixes `r` (written additively in `New.DiscreteUnits Ω`). If all symbols of
+`NumberFields.rootPowHom`. Let `U` fix `z r / r ^ n` whenever `r ^ l` is such an `N`-unit and every
+`frob i` fixes `r` (written additively in `NumberFields.DiscreteUnits Ω`). If all symbols of
 `y` vanish, then `z y / y ^ n` is the `l`-th power of an `N`-unit. -/
 private lemma exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero {G K : Type} [Group G]
     [TopologicalSpace G] [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω]
@@ -247,7 +249,7 @@ private lemma mem_range_symbolIntertwiningMap {G K R : Type} [Group G] [Topologi
     ?_ ?_ ?_ ?_ ?_ <;> simp [β]
 
 /-- Let `l` kill `V`, let `z - n` be injective on `V`, and let `z` raise the `l`-th roots of unity
-in `Ω` (`New.Ω`, the algebraic closure of `ℚ`) to the power `n`. Then every `ℤ`-linear `x` from
+in `Ω` (`NumberFields.Ω`, the algebraic closure of `ℚ`) to the power `n`. Then every `ℤ`-linear `x` from
 (`N`-units) `× ℤ` to `V` that commutes with `z` kills the torsion. -/
 private lemma torsion_le_ker_of_map_act_eq {G K R : Type} [Group G] [TopologicalSpace G]
     [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R]
@@ -311,7 +313,7 @@ private lemma exists_mem_trivialisedCocycles_of_mem_ker {G K R : Type} [Group G]
     simp [← map_sum, hW]
   simpa [Prod.snd_sum, h_val, sum_comm (γ := Fin _), h_expand] using hτ (a i)
 
-end New.IsLargeLevel
+end Selmer.IsLargeLevel
 
 end SymbolMaps
 
@@ -340,7 +342,7 @@ roots of unity to the power `n` and `K` is totally complex. Trivialised cocycles
 the places of Ω over `N` and ∞ and a continuous `c : G → V` zero on `I`, with
 `g f(x) = f(gx) + c(g)`. `I` is inertia above the primes prime to `N` other than the split `v i`,
 and `s.φ i ∈ U` are Frobenii at them. -/
-lemma New.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι : Type} [Group G]
+lemma Selmer.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective {G K R ι : Type} [Group G]
     [TopologicalSpace G] [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω]
     [IsProGalois G K Ω] [CommRing R] {l N : ℕ} [Fact l.Prime] [NeZero N] {V : DiscreteModule R G}
     {I : Set G} {U : OpenNormalSubgroup G} (s : SplitPlaces l N I U ι) [Fintype ι] {z : G} {n : ℕ}
@@ -458,7 +460,7 @@ lemma New.IsLargeLevel.SplitPlaces.card_trivialised_of_isHigmanProjective {G K R
 /-- Under the hypotheses of `card_trivialised_of_isHigmanProjective`, if `K` is totally complex and
 `z` raises the `l`-th roots of unity to the power `n`, there are exactly `#V ^ (#ι + 1)`
 trivialised cocycles. -/
-lemma New.IsLargeLevel.SplitPlaces.card_trivialisedCocycles_eq_of_isHigmanProjective
+lemma Selmer.IsLargeLevel.SplitPlaces.card_trivialisedCocycles_eq_of_isHigmanProjective
     {G K R ι : Type} [Group G] [TopologicalSpace G] [Field K] [EmbeddedNumberField K]
     [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R] {l N : ℕ} [Fact l.Prime] [NeZero N]
     {V : DiscreteModule R G} {I : Set G} {U : OpenNormalSubgroup G} (s : SplitPlaces l N I U ι)
@@ -477,7 +479,7 @@ end ProjectiveCount
 
 section GreenbergWilesBound
 
-open NumberField Function Set Nat New.DiscreteModule trivialisedCocycles Quotient Subgroup
+open NumberField Function Set Nat ClassField.DiscreteModule trivialisedCocycles Quotient Subgroup
   commutatorElement
 
 attribute [local instance low] Fintype.ofFinite
@@ -486,7 +488,7 @@ attribute [local instance low] Fintype.ofFinite
 `m • x` an `N`-unit fixed by `U`), and let `z` be central modulo `U` and fix the `l`-th roots of
 unity, `l ∣ m`. If `l • x` is an `N`-unit fixed by `U` and the Frobenii fix `x`, then every `g` that
 fixes `l • x` fixes `z x - x`. -/
-lemma New.IsLargeLevel.SplitPlaces.fixes_sub_of_frobeniiDetectRoots {K ι : Type} [Field K]
+lemma Selmer.IsLargeLevel.SplitPlaces.fixes_sub_of_frobeniiDetectRoots {K ι : Type} [Field K]
     [EmbeddedNumberField K] {l m N : ℕ} [NeZero l] [NeZero m] {I : Set Gal(Ω/K)}
     {U : OpenNormalSubgroup Gal(Ω/K)} (s : SplitPlaces (G := Gal(Ω/K)) (K := K) m N I U ι)
     (hlm : l ∣ m) (hdetect : s.FrobeniiDetectRoots) {z : Gal(Ω/K)}
@@ -515,7 +517,7 @@ by `U`, every `g` fixing `l • x` fixes `z x - x`. Let `U ≤ Q` in `B`, with `
 roots of unity, and let `W` be a `B`-module that is finite, killed by `l`, fixed by `Q`, with
 `z - 1` injective, and projective over `B/Q` in Higman's sense. Then `W` has exactly
 `#W ^ (#(ι × G/B) + 1)` trivialised cocycles. -/
-private lemma New.IsLargeLevel.SplitPlaces.card_trivialised_restrict_of_isHigmanProjective
+private lemma Selmer.IsLargeLevel.SplitPlaces.card_trivialised_restrict_of_isHigmanProjective
     {K R ι : Type} [Field K] [EmbeddedNumberField K] [CommRing R] {l N : ℕ} [Fact l.Prime]
     [NeZero N] {I : Set Gal(Ω/K)} [Fintype ι] [IsTotallyComplex K]
     {U : OpenNormalSubgroup Gal(Ω/K)} (S : SplitPlaces l N I U ι) {z : Gal(Ω/K)}
@@ -549,7 +551,7 @@ roots of unity, and let `K` be totally complex. Suppose that for every short exa
 injective, the induced map on trivialised cocycles of `W` and `W₂` is onto. Then every such `W` has
 exactly `#W ^ (#ι + 1)` trivialised cocycles: the ratio of the two counts is multiplicative, and `1`
 on projective modules. -/
-private lemma New.IsLargeLevel.SplitPlaces.card_trivialised_eq_of_map_range_eq_top
+private lemma Selmer.IsLargeLevel.SplitPlaces.card_trivialised_eq_of_map_range_eq_top
     {K R ι : Type} [Field K] [EmbeddedNumberField K] [CommRing R] {l N : ℕ} [Fact l.Prime]
     [NeZero N] {I : Set Gal(Ω/K)} [Fintype ι] [IsTotallyComplex K]
     {U : OpenNormalSubgroup Gal(Ω/K)} (S : SplitPlaces l N I U ι) {z : Gal(Ω/K)}
@@ -578,7 +580,7 @@ private lemma New.IsLargeLevel.SplitPlaces.card_trivialised_eq_of_map_range_eq_t
   exact cast_injective (eq_of_div_eq_one hone)
 
 /-- A trivialised cocycle `p = (trivialisation, cocycle)` is determined by its trivialisation. -/
-private lemma New.DiscreteModule.trivialisedCocycles.fst_injective {R G X : Type} [CommRing R]
+private lemma ClassField.DiscreteModule.trivialisedCocycles.fst_injective {R G X : Type} [CommRing R]
     [Group G] [TopologicalSpace G] [MulAction G X] [Nonempty X] {I : Set G}
     (W : DiscreteModule R G) :
     Injective fun p : W.trivialisedCocycles X I ↦ (p : (X → W) × (G → W)).fst := by
@@ -593,7 +595,7 @@ by `l`, fixed by `U` and on which `ρ z - 1` is injective. Suppose each has betw
 trivialised cocycles, and those projective over `G ⧸ U` in Higman's sense have at least `#F ^ k`.
 Then along a short exact sequence `W₁ → W → W₂` with `W` such a module, every trivialised cocycle
 of `W₂` lifts to `W`. -/
-private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_hasFewCocycles
+private lemma ClassField.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_hasFewCocycles
     {R G X : Type} [CommRing R] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [MulAction G X] {I : Set G} {l k : ℕ} [Fact l.Prime]
     {U : OpenNormalSubgroup G} {z : G} (hcentral : ∀ g : G, ⁅z, g⁆ ∈ U)
@@ -632,7 +634,7 @@ private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_hasFewC
 the conjugation-stable set `I`. Let `π : W → W₂` be onto, with `I` fixing `W` and `l` killing `W₂`,
 and let `πB` be `π` as a map of `B`-modules. If every trivialised cocycle of `W₂` for `B` lifts to
 `W`, then so does every trivialised cocycle of `W₂` for `G`. -/
-private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_restrictTo
+private lemma ClassField.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_restrictTo
     {R G X : Type} [CommRing R] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulAction G X] [Nonempty X] {I : Set G} {B : OpenSubgroup G} [Fintype (G ⧸ B.toSubgroup)]
     (hI : ∀ g ∈ I, g ∈ B ∧ ∀ t : G, t⁻¹ * g * t ∈ I) {l : ℕ} (hcop : l.Coprime B.toSubgroup.index)
@@ -694,7 +696,7 @@ on `I`.
 This is only an upper bound in the spirit of the Greenberg–Wiles formula: it counts trivialised
 cocycles over a totally complex field, given such an element `z`, and its statement involves no dual
 Selmer group. -/
-theorem New.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central {K R ι : Type} [Field K]
+theorem Selmer.IsLargeLevel.SplitPlaces.hasFewCocycles_of_central {K R ι : Type} [Field K]
     [EmbeddedNumberField K] [CommRing R] {l r N : ℕ} [Fact l.Prime] [NeZero N] {I : Set Gal(Ω/K)}
     {V : DiscreteModule R Gal(Ω/K)} [Fintype ι] [IsTotallyComplex K]
     {U : OpenNormalSubgroup Gal(Ω/K)} (s : SplitPlaces (l ^ r) N I U ι) (hr : r ≠ 0) {z : Gal(Ω/K)}

@@ -10,27 +10,27 @@ Relations are families of additive maps `n i` on `M` such that `∑ i, n i (x (�
 Selmer cocycles `x`, with `γ i` elements at auxiliary split primes. They take the place of the dual
 Selmer group.
 
-* `New.selmerZ1.card_mul_pow_le`: a bound for trivialised cocycles gives a bound for Selmer
+* `Selmer.selmerZ1.card_mul_pow_le`: a bound for trivialised cocycles gives a bound for Selmer
   cocycles.
-* `New.selmerZ1.exists_splitPlaces_frob_mem_coset`, `New.selmerZ1.exists_three_values`: split primes
+* `Selmer.selmerZ1.exists_splitPlaces_frob_mem_coset`, `Selmer.selmerZ1.exists_three_values`: split primes
   with Frobenius elements in given cosets, and trivialised cocycles with given values at them.
-* `New.selmerZ1.card_relations_ge`: a lower bound for the number of relations.
+* `Selmer.selmerZ1.card_relations_ge`: a lower bound for the number of relations.
 
 Notions from other files:
-* `New.DiscreteUnits`: The multiplicative group Ω^×, written additively. Here Ω is an algebraic
+* `NumberFields.DiscreteUnits`: The multiplicative group Ω^×, written additively. Here Ω is an algebraic
   closure of ℚ that contains each `EmbeddedNumberField` K, and a `ClosurePlace` is a finite place of
   Ω.
-* `New.unitsRep`: the ℤ-linear representation of `G` on Ω^× (written additively) coming from the
+* `NumberFields.unitsRep`: the ℤ-linear representation of `G` on Ω^× (written additively) coming from the
   action of `G` on the field Ω by ring automorphisms.
-* `New.DiscreteModule`: A discrete Γ-module over R: an R-module with the discrete topology and a
+* `ClassField.DiscreteModule`: A discrete Γ-module over R: an R-module with the discrete topology and a
   continuous R-linear action of the topological group Γ.
-* `New.IsLargeLevel.fixedSUnits`: The N-units of the fixed field of U: the N-units of Ω that are
+* `Selmer.IsLargeLevel.fixedSUnits`: The N-units of the fixed field of U: the N-units of Ω that are
   fixed by U.
-* `New.IsLargeLevel.SplitPlaces`: Split places for `U`: distinct primes `s.v i` not dividing `N`,
+* `Selmer.IsLargeLevel.SplitPlaces`: Split places for `U`: distinct primes `s.v i` not dividing `N`,
   each with a Frobenius element `s.φ i` in `U`, where `U` fixes the `m`-th roots of unity and
   `m ∣ N`. The set `I` is the union of the inertia groups over the other primes not dividing `N`.
-* `New.DiscreteModule.trivialisedCocycles`: pairs of f : X → V and continuous z : G → V vanishing on
-  I, with g f(g⁻¹x) = f(x) + z(g) for all g, x. Here X is `New.PlaceAboveLevel q`, the places of Ω
+* `ClassField.DiscreteModule.trivialisedCocycles`: pairs of f : X → V and continuous z : G → V vanishing on
+  I, with g f(g⁻¹x) = f(x) + z(g) for all g, x. Here X is `Selmer.PlaceAboveLevel q`, the places of Ω
   above q and infinity.
 
 ## Relation to the literature
@@ -38,9 +38,11 @@ Notions from other files:
 Known; see `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.selmerZ1
+namespace Selmer.selmerZ1
 
 open NumberField Function Finset QuotientGroup InfinitePlace DiscreteModule Fintype
   IsLargeLevel Submodule Filter Set Pi NeZero
@@ -176,7 +178,7 @@ theorem card_mul_pow_le (hu : ∀ g ∈ inertiaAbove (S : Set (FinPlace K))ᶜ, 
     _ = _ := by ring
 
 /-- A prime does not divide two coprime integers. -/
-lemma _root_.New.natCast_notMem_of_coprime {F : Type} [Field F] [NumberField F] {v : FinPlace F}
+lemma _root_.Selmer.natCast_notMem_of_coprime {F : Type} [Field F] [NumberField F] {v : FinPlace F}
     {p q : ℕ} (hqp : q.Coprime p) (hq : ↑q ∈ v.1) : ↑p ∉ v.1 := fun hp ↦ by
   obtain ⟨c, d, h_one⟩ : IsCoprime (q : 𝓞 F) p := hqp.cast
   refine (Ideal.ne_top_iff_one _).1 v.isPrime.ne_top ?_
@@ -556,4 +558,4 @@ lemma card_relations_ge (hu : ∀ g ∈ inertiaAbove (S : Set (FinPlace K))ᶜ, 
     _ ≤ ann * (Nat.card M ^ (card ι + 1) * loc) := by gcongr
     _ = Nat.card M ^ card ι * (ann * Nat.card M * loc) := by ring
 
-end New.selmerZ1
+end Selmer.selmerZ1

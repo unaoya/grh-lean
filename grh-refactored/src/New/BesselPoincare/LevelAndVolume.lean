@@ -68,6 +68,8 @@ Notions from other files:
   `log (M rootDisc / 2π)` and from `log b`, with `λ ≤ log N ≤ λ + √(log b)`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -333,7 +335,7 @@ open Finset Real Filling BesselSeriesData Subgroup MulAction Fintype Shape NeZer
 variable {P : Parameters} (D : Data P)
 
 /-- The finite points of `U(X₀)` that `PoincareMap.BesselSeriesData.inclHFin` sends into the integral group
-`PoincareMap.BesselSeriesData.latticeStabilizer` have index `(N^k - 1)^f` in the group `New.stdLevel` of integral
+`PoincareMap.BesselSeriesData.latticeStabilizer` have index `(N^k - 1)^f` in the group `UnitaryGroups.stdLevel` of integral
 points, `N` being the prime level, `k` the rank of `X₀` and `f` the number of infinite places. -/
 lemma relIndex_latticeStabilizer :
     (D.filling.latticeStabilizer.comap D.filling.inclHFin).relIndex (stdLevel D.E D.shape.κ) =
@@ -378,7 +380,7 @@ lemma relIndex_latticeStabilizer :
     D.isSplitLevel_piNPlaces.q_eq, ↓card_X₀, Fin.pos', card_piNPlaces]
 
 /-- The number of classes of level `New.Data.levelX 0` on `U(X₀)` is `|H̄| (N^k - 1)^f` times
-the mass `New.mass` in rank `k`, where `H̄` is the image (`PoincareMap.BesselSeriesData.reducedImage`) under
+the mass `UnitaryGroups.mass` in rank `k`, where `H̄` is the image (`PoincareMap.BesselSeriesData.reducedImage`) under
 reduction of the integral points of `H = besselH`, the copy of `U(X₀)` in the unitary group, `N` is
 the prime level and `f` is the number of infinite places. -/
 lemma card_classes_eq_card_mul_pow_mul_mass :
@@ -430,7 +432,7 @@ lemma prod_unitSphereMass_mul_div_eq :
 
 /-- The main second moment of the filling data is
 `(|H̄| (N ^ k - 1) ^ f mass_k d) ^ 2 / (deg mass_r)`, where `H̄` is the reduced image of `besselH`,
-`mass_l` is `New.mass` in rank `l`, and `d`, `deg` are the dimension and the degree of the tensor
+`mass_l` is `UnitaryGroups.mass` in rank `l`, and `d`, `deg` are the dimension and the degree of the tensor
 product of the Bessel systems. -/
 lemma filling_mainSecondMoment_eq :
     D.filling.mainSecondMoment =
@@ -441,7 +443,7 @@ lemma filling_mainSecondMoment_eq :
 
 /-- For the filling data of admissible data `D`, let `H̄` be the reduced image of `besselH`, `d_v`
 and `deg_v` the dimension and the degree of the Bessel system at `v`, `fr_v` the frame mass, `sph_k`
-the mass of the sphere in rank `k`, `mass_l` the mass `New.mass` in rank `l` and
+the mass of the sphere in rank `k`, `mass_l` the mass `UnitaryGroups.mass` in rank `l` and
 `c_v = fr_v N ^ k d_v ^ 2 / (sph_k deg_v)`. Then `|H̄| ^ 2 mass_k ∏ sph_k c_v` is at most
 `(1 + b⁻⁹)` times the main second moment `(n_X ∏ d_v) ^ 2 / (mass_r ∏ deg_v)`. Here `n_X` is the
 number of classes, `k`, `r` are the ranks of `X₀`, `Y₀`, and `b = D.b` is the weight at the
@@ -477,7 +479,7 @@ theorem card_sq_mul_mass_mul_prod_le :
 /-- For the filling data of admissible data `D`, let `H̄` be the reduced image of `besselH`, `n_X`
 the number of classes, `d_v` and `deg_v` the dimension and the degree of the Bessel system at `v`
 and `fr_v` the frame mass. Then `|H̄| n_X ∏ fr_v d_v ^ 2 / deg_v` is at most `(1 + b⁻⁹)` times the
-main second moment `(n_X ∏ d_v) ^ 2 / (mass_r ∏ deg_v)`. Here `mass_r` is the mass `New.mass` in the
+main second moment `(n_X ∏ d_v) ^ 2 / (mass_r ∏ deg_v)`. Here `mass_r` is the mass `UnitaryGroups.mass` in the
 rank `r` of `Y₀`, and `b = D.b` is the weight at the `b`-places. -/
 theorem card_mul_card_classes_mul_prod_le :
     Nat.card (D.filling.reducedImage besselH) * Fintype.card D.filling.Classes *

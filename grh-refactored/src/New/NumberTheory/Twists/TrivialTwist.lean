@@ -9,6 +9,8 @@ The trivial twist has trivial character and empty modulus, and is the twist unde
 trivial `m`-fold twist.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

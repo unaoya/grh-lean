@@ -7,8 +7,8 @@ public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructio
 /-!
 # Functors of points on algebras: open subfunctors, étale charts and atlases
 
-A space over `k` is a functor `X` from commutative `k`-algebras (`New.Variety.CommAlg k`) to types.
-`New.Variety.reprBy A` is the functor represented by `A`, and `New.Variety.pointMap y` is the map
+A space over `k` is a functor `X` from commutative `k`-algebras (`Existence.Variety.CommAlg k`) to types.
+`Existence.Variety.reprBy A` is the functor represented by `A`, and `Existence.Variety.pointMap y` is the map
 `reprBy A ⟶ X` given by a point `y ∈ X(A)`. The file defines open subfunctors and separated
 functors. It also defines étale charts `a`, which are algebras `R` with étale coordinates and a
 point `y ∈ X(R)` embedding `Spec R` as an open subfunctor `a.locus`. For `k` Noetherian it develops
@@ -16,27 +16,32 @@ the calculus of charts and shows that an atlas yields a cover by pieces étale o
 
 ## Main definitions and results
 
-* `New.Variety.IsOpenSubfunctor`, `New.Variety.IsSeparatedFunctor`: open subfunctors and separated
-  functors, each defined by an ideal attached to one or two points. `New.Variety.IsAffinelyCovered`:
+* `Existence.Variety.IsOpenSubfunctor`, `Existence.Variety.IsSeparatedFunctor`: open subfunctors and separated
+  functors, each defined by an ideal attached to one or two points. `Existence.Variety.IsAffinelyCovered`:
   separated, and covered by one affine after restriction along a functor `ι : C ⥤ CommAlg k`.
-* `New.Variety.EtaleChart`, `New.Variety.IsChartCovered`, `New.Variety.HasAtlas`: affine open charts
+* `Existence.Variety.EtaleChart`, `Existence.Variety.IsChartCovered`, `Existence.Variety.HasAtlas`: affine open charts
   with étale coordinates, and covers of the field-valued points by charts.
-* `New.Variety.etale_polyEval_iff`: for `k` Noetherian and `R` of finite type, coordinates are étale
+* `Existence.Variety.etale_polyEval_iff`: for `k` Noetherian and `R` of finite type, coordinates are étale
   iff maps lift uniquely along square-zero extensions once the values of the coordinates are lifted.
 Notions from other files:
-* `New.Variety.IsPointwiseSurjective p`: the map `p : E ⟶ Y` of functors is surjective on `A`-points
+* `Existence.Variety.IsPointwiseSurjective p`: the map `p : E ⟶ Y` of functors is surjective on `A`-points
   for every object `A`.
-* `New.Variety.IsZariskiLocallyTop`: every point maps into the given subfunctor once some element
+* `Existence.Variety.IsZariskiLocallyTop`: every point maps into the given subfunctor once some element
   outside any given maximal ideal of the algebra is made a unit.
 * `CategoryTheory.Subfunctor.whisker`: for a subfunctor `U` of `Y` and `φ : C' ⥤ C`, the subfunctor
   `φ ⋙ U` of `φ ⋙ Y`.
-* `New.Variety.restrictAlg k k'`: restriction of scalars, which regards a commutative `k'`-algebra
+* `Existence.Variety.restrictAlg k k'`: restriction of scalars, which regards a commutative `k'`-algebra
   as a `k`-algebra.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Cohomology.Etale.FilteredLimits` and `GaloisRepresentations.Existence.PadicComparison.ToricTower` for sources.
 -/
+
+open Existence MatrixAlgebra
+
+namespace Existence.Variety.EtaleChart
+end Existence.Variety.EtaleChart
 
 @[expose] public section
 
@@ -45,15 +50,15 @@ noncomputable section
 /-!
 ## Open and separated functors, étale charts and atlases
 
-* `New.Variety.fieldLocus`: the subfunctor cut out by a condition on values in fields; examples are
-  `New.Variety.offPoints` (avoiding given points) and `New.Variety.offDiagonal` (off the diagonal).
+* `Existence.Variety.fieldLocus`: the subfunctor cut out by a condition on values in fields; examples are
+  `Existence.Variety.offPoints` (avoiding given points) and `Existence.Variety.offDiagonal` (off the diagonal).
 -/
 
 section OpenSubfunctors
 
 open CategoryTheory Function Set MonoidalCategory CommAlgCat RingHom Ideal Quotient
 
-namespace New.Variety
+namespace Existence.Variety
 
 section Definitions
 
@@ -377,18 +382,18 @@ class HasAtlas extends IsSeparatedFunctor X where
   exists_finite_charts : ∃ (n : ℕ) (a : Fin n → EtaleChart d X),
     ∀ K : CommAlg k, IsField K.carrier → ∀ x : X.obj K, ∃ i : Fin n, x ∈ (a i).locus.obj K
 
-end New.Variety
+end Existence.Variety
 
 end OpenSubfunctors
 
 /-!
 ## Calculus of étale charts and covers by pieces étale over tori
 
-* `New.Variety.EtaleChart.exists_eq_iff_coordinate_eq`: two points of a chart are equal iff their
+* `Existence.Variety.EtaleChart.exists_eq_iff_coordinate_eq`: two points of a chart are equal iff their
   coordinates agree and a fixed element of `a.coordRing ⊗ a.coordRing` maps to a unit.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory MonoidalCategory CartesianMonoidalCategory Algebra TensorProduct EtaleChart
   CommAlgCat MvPolynomial Ideal IsLocalization.Away KaehlerDifferential Set Functor Fin Quotient
@@ -671,11 +676,11 @@ lemma IsOpenSubfunctor.exists_mem_locus_and_point_mem [IsChartCovered d X] {U : 
 /-! ### Products and intersections of charts -/
 
 /-- For commutative k-algebras A and B, the k-algebra map A → A ⊗_k B, a ↦ a ⊗ 1, as a morphism in
-`New.Variety.CommAlg` k. -/
+`Existence.Variety.CommAlg` k. -/
 abbrev tensorInl : A ⟶ CommAlgCat.of k (A ⊗[k] B) := ofHom includeLeft
 
 /-- For commutative k-algebras A and B, the k-algebra map B → A ⊗_k B, b ↦ 1 ⊗ b, as a morphism in
-`New.Variety.CommAlg` k. -/
+`Existence.Variety.CommAlg` k. -/
 abbrev tensorInr : B ⟶ CommAlgCat.of k (A ⊗[k] B) := ofHom includeRight
 
 omit [IsNoetherianRing k] in
@@ -922,6 +927,6 @@ lemma EtaleChart.etale_polyEval_coordinate_add_ite (a : EtaleChart d X) (S : Set
     by_cases hj : j ∈ S <;> simpa [v', hj, sub_eq_iff_eq_add] using hv j
   simpa [v', eq_sub_iff_add_eq] using etale_polyEval_iff.1 a.etale π hπ ζ v' hv'
 
-end New.Variety
+end Existence.Variety
 
 end

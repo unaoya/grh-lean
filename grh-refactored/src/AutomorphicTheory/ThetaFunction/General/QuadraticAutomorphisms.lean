@@ -13,9 +13,14 @@ the quadratic field and has the same absolute values as `σ`.
 Source: undetermined.
 -/
 
+open ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open NumberField InfinitePlace in
 /-- If the restriction of `σ` to the imaginary quadratic field is not the inclusion,
@@ -42,4 +47,6 @@ lemma normPreservingAut_spec (P : Parameters) (σ : ℂ ≃+* ℂ) :
   · exact fun _ ↦ rfl
   · exact fun z ↦ (norm_star (σ z)).symm
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

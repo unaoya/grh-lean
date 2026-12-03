@@ -9,41 +9,43 @@ public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.ParahoricStructu
 # Twisted norms, matching pairs and base change maps for unitary groups
 
 This file sets up base change for unitary groups along a ring endomorphism `σ` of finite order.
-Finally it defines the Galois action on `New.Gf E' n` and the base change map from the finite adelic
-unitary group `New.Gf E n`, the matrices `g` over the finite adeles with `gᴴ g = 1`, for an
+Finally it defines the Galois action on `UnitaryGroups.Gf E' n` and the base change map from the finite adelic
+unitary group `UnitaryGroups.Gf E n`, the matrices `g` over the finite adeles with `gᴴ g = 1`, for an
 extension `E'/E` of CM fields.
 
 ## Main definitions and results
 
-* `New.twistedNorm`: the twisted norm `δ · τ δ ⋯ τ^(p-1) δ` in a monoid. `New.twistedNorm_conj`
-  shows that twisted conjugation of `δ` conjugates the norm. `New.twistedNorm_mem` and
-  `New.map_twistedNorm` show that it respects stable subgroups and equivariant maps.
-* `New.IsTameAtLevel`: the conditions on a ring endomorphism `σ` and a level `m` under which descent
+* `MatrixAlgebra.twistedNorm`: the twisted norm `δ · τ δ ⋯ τ^(p-1) δ` in a monoid. `MatrixAlgebra.twistedNorm_conj`
+  shows that twisted conjugation of `δ` conjugates the norm. `MatrixAlgebra.twistedNorm_mem` and
+  `MatrixAlgebra.map_twistedNorm` show that it respects stable subgroups and equivariant maps.
+* `NumberFields.IsTameAtLevel`: the conditions on a ring endomorphism `σ` and a level `m` under which descent
   works.
-* `New.IsRootQuotient`, `New.IsNormRoot`: a polynomial `z`, depending only on the characteristic
+* `Selmer.IsRootQuotient`, `Selmer.IsNormRoot`: a polynomial `z`, depending only on the characteristic
   polynomial of `γ`, that gives a candidate `a = z(γ) / z(γ)ᴴ` for an element of norm `γ`.
-* `New.IsMatchingPair`: `φ` is invariant under twisted conjugation by `K`, and `f` and `φ` match
+* `Selmer.IsMatchingPair`: `φ` is invariant under twisted conjugation by `K`, and `f` and `φ` match
   point by point along `γ ↦ a`.
-* `New.CocyclesSplit`: the cocycles in `K` are coboundaries on the support of `u`.
-* `New.baseChangeGf`: the map `Gf E n → Gf E' n` induced by the inclusion of finite adeles.
+* `Selmer.CocyclesSplit`: the cocycles in `K` are coboundaries on the support of `u`.
+* `Selmer.baseChangeGf`: the map `Gf E n → Gf E' n` induced by the inclusion of finite adeles.
 
 Notions from other files:
-* `New.U J`: the unitary group of a matrix `J` over a commutative ring with involution, the `g` in
+* `MatrixAlgebra.U J`: the unitary group of a matrix `J` over a commutative ring with involution, the `g` in
   `GL_n(R)` with `gᴴ J g = J`. In this file `J = 1`.
-* `New.U.map`: for a ring homomorphism `f` commuting with the involutions and carrying `J` to `J'`,
+* `MatrixAlgebra.U.map`: for a ring homomorphism `f` commuting with the involutions and carrying `J` to `J'`,
   the homomorphism `U(J) → U(J')` applying `f` to each entry.
-* `New.FinPlace E`: the finite places of a number field `E`. For a finite place `u`, `u.comap f` is
+* `NumberFields.FinPlace E`: the finite places of a number field `E`. For a finite place `u`, `u.comap f` is
   the place below `u` along a ring homomorphism `f`, and `u.below E` is the place of `E` below `u`.
-* `New.adeleMap`: for an embedding of number fields, the induced ring homomorphism of finite adeles.
+* `NumberFields.adeleMap`: for an embedding of number fields, the induced ring homomorphism of finite adeles.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Selmer.GaloisRep.BaseChange.PrimeDegreeTransfer` for sources.
 -/
 
+open Analysis AutomorphicForm MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace Selmer
 
 /-! ## Twisted norms, tame actions and profinite rings -/
 
@@ -52,7 +54,7 @@ namespace New
 
 This section states when test functions on a set `A` (a unitary group over the base, mapped by `j`)
 and on the unitary group over `R` match in base change. Here `σ` is a ring endomorphism of `R` that
-commutes with `star`. `New.U.mapEnd h` is the action of `σ` on the unitary group, `New.twistedNorm`
+commutes with `star`. `MatrixAlgebra.U.mapEnd h` is the action of `σ` on the unitary group, `MatrixAlgebra.twistedNorm`
 is the twisted norm of length `q`, and `u : R` selects the places concerned. "The support of `u`"
 means where `u` is `1`, as for an idempotent, though nothing here assumes `u * u = u`. The
 conditions multiply by `u` or by `1 - u`.
@@ -87,7 +89,7 @@ def IsNormRoot : Prop :=
 
 /-- `f` and `φ` match, with `Nm = twistedNorm (mapEnd h) q`: `φ` is invariant under
 `δ ↦ k⁻¹ * δ * σ(k)` for `k ∈ K`, and each `σ`-fixed characteristic polynomial `P` of some `j g`
-with `f g ≠ 0` or some `Nm δ` with `φ δ ≠ 0` has a root `z` (`New.IsNormRoot`) such that every
+with `f g ≠ 0` or some `Nm δ` with `φ δ ≠ 0` has a root `z` (`Selmer.IsNormRoot`) such that every
 unitary `a` with `a * (u • z)(γ)ᴴ = (u • z)(γ)`, for `γ` of characteristic polynomial `P`, has
 `f g = φ a` when `j g = γ = Nm a`, and `a⁻¹ * δ ∈ K` when `Nm δ = γ` and `φ δ ≠ 0`. -/
 def IsMatchingPair (f : A → ℂ) (φ : U (1 : Matrix n n R) → ℂ) : Prop :=
@@ -137,4 +139,4 @@ noncomputable def baseChangeGf [IsCMField E] : Gf E n →* Gf E' n :=
 
 end BaseChangePoints
 
-end New
+end Selmer

@@ -9,9 +9,11 @@ A datum has growth factor `c` if every Weil translate induces a jet map of norm 
 on the conjugated Weyl modules.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Kernel
+namespace ThetaLift.Kernel
 
 open NumberField Matrix Real
 
@@ -26,6 +28,6 @@ def conjGrowth (k : Kernel n n' κ e ea K S) (σ : ℂ ≃+* ℂ) (c : ℝ) : Se
   {Φ | ∀ (g : Gf E n) (h : Gf E n') (ξ : WeylIndex n κ → ℂ),
     √(weylNormSq (σ ∘ k.jetMap (k.ω (g, h) Φ) ξ)) ≤ c * √(weylNormSq (σ ∘ ξ))}
 
-end New.Kernel
+end ThetaLift.Kernel
 
 end

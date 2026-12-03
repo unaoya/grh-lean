@@ -18,11 +18,13 @@ simple zero and counts the spherical vectors through its determinant (`trace_eq_
 Known; see `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TraceComparison` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Module LinearMap MonoidAlgebra Filter Variety Fintype
 
@@ -113,6 +115,6 @@ theorem trace_eq_of_isCuspidalAt (hE : Even (Core.numInfPlaces E)) (hn : 2 ≤ c
     rw [h_eq]
     exact hx k hk
 
-end New
+end AutomorphicForm
 
 end

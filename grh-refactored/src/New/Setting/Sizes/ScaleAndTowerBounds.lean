@@ -9,6 +9,8 @@ For admissible data, this file compares the logarithmic scales and bounds the de
 field and the auxiliary integer `q₂` using the exponent of the tower.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

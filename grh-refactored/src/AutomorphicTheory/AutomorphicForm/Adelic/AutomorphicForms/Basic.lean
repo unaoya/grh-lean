@@ -10,36 +10,36 @@ public import Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonalit
 
 This file studies functions on the adelic unitary group G = G_∞ × G_f of a hermitian space V over E
 with signs s. Here Γ = `V.Γ` is its group of rational points, and `V.quotMeasure` is the measure for
-integrals over Γ\G. The forms of type e (see `New.Space.IsForm` below) make up an inner product
-space under the Petersson product and carry an action of G_f. The height `New.Space.height` is the
-inverse of the first minimum `New.Space.firstMinimum`, cut off at `1`. Moderate growth and rapid
+integrals over Γ\G. The forms of type e (see `UnitaryGroups.Space.IsForm` below) make up an inner product
+space under the Petersson product and carry an action of G_f. The height `UnitaryGroups.Space.height` is the
+inverse of the first minimum `UnitaryGroups.Space.firstMinimum`, cut off at `1`. Moderate growth and rapid
 decay are measured against the height, and the rapidly decaying automorphic functions form a
 subrepresentation. When Γ is cocompact, in particular when all signs of V are equal, every
 automorphic function has rapid decay.
 
 ## Main definitions and results
 
-* `New.Space.IsAutomorphic`: continuous, left Γ-invariant functions with a level.
-* `New.Space.IsForm`: bounded automorphic functions that are fixed by convolution with a kernel e if
+* `UnitaryGroups.Space.IsAutomorphic`: continuous, left Γ-invariant functions with a level.
+* `UnitaryGroups.Space.IsForm`: bounded automorphic functions that are fixed by convolution with a kernel e if
   e is integrable (for e not integrable this condition is empty). A form is bounded and measurable
   (`IsBoundedMeasurable`, which follows from bounded and continuous), hence lies in L²(Γ\G).
-* `New.Space.Form`: the space of these forms, an inner product space under the Petersson product
-  `New.Space.petersson`, with the action `New.Space.formRep` of G_f.
-* `New.Space.LevelForm`: the vectors of `Space.formRep` of level `K` and character `χ`.
-* `New.Space.RapidAutomorphicForm`: the automorphic functions of rapid decay form a subrepresentation.
-* `New.Space.isRapid_of_isCocompact`: continuous Γ-invariant functions are rapid when Γ is
+* `UnitaryGroups.Space.Form`: the space of these forms, an inner product space under the Petersson product
+  `UnitaryGroups.Space.petersson`, with the action `UnitaryGroups.Space.formRep` of G_f.
+* `UnitaryGroups.Space.LevelForm`: the vectors of `Space.formRep` of level `K` and character `χ`.
+* `UnitaryGroups.Space.RapidAutomorphicForm`: the automorphic functions of rapid decay form a subrepresentation.
+* `UnitaryGroups.Space.isRapid_of_isCocompact`: continuous Γ-invariant functions are rapid when Γ is
   cocompact.
-* `New.Space.IsAutomorphic.mem_rapidAutomorphicForm`: automorphic functions are rapid when all signs are
+* `UnitaryGroups.Space.IsAutomorphic.mem_rapidAutomorphicForm`: automorphic functions are rapid when all signs are
   equal.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places and 1 at the finite places.
-* `New.Space.Γ`: for a space (J, x), the subgroup x^{-1} U(J)(E) x of G, the image of the rational
+* `UnitaryGroups.Space.Γ`: for a space (J, x), the subgroup x^{-1} U(J)(E) x of G, the image of the rational
   unitary group.
-* `New.GInf`: the archimedean unitary group G_∞ for signs s: one copy of the complex unitary group
+* `UnitaryGroups.GInf`: the archimedean unitary group G_∞ for signs s: one copy of the complex unitary group
   U(diag s) for each infinite place of E.
-* `New.Space.IsModerate`, `New.Space.IsRapid`: |F| ≤ C·ht^B for some C and B; |F|·ht^B is bounded
+* `UnitaryGroups.Space.IsModerate`, `UnitaryGroups.Space.IsRapid`: |F| ≤ C·ht^B for some C and B; |F|·ht^B is bounded
   for every B.
 
 ## Relation to the literature
@@ -48,6 +48,8 @@ Known result: automorphic forms on unitary groups and their rapid decay. Cusp fo
 `AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Cuspidality`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -55,9 +57,9 @@ noncomputable section
 /-!
 ## Automorphic functions, automorphic forms and the Petersson product
 
-* `New.typeKernel`, `New.realConv`: the product kernel on G_∞ of given parameters, and right
+* `AutomorphicForm.typeKernel`, `AutomorphicForm.realConv`: the product kernel on G_∞ of given parameters, and right
   convolution over G_∞.
-* `New.ThetaKernel`: the data of a kernel on the product of two groups that is invariant under the
+* `AutomorphicForm.ThetaKernel`: the data of a kernel on the product of two groups that is invariant under the
   rational points; it is used for theta lifts of forms.
 -/
 
@@ -65,7 +67,7 @@ section Defs
 
 open MeasureTheory Submodule
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
   (V : Space E n s) (e : GInf E s → ℂ) (F F' : G E s → ℂ)
@@ -128,7 +130,11 @@ structure ThetaKernel {n' : Type} [Fintype n'] [DecidableEq n'] {t : n' → ℤ�
 
 attribute [fun_prop] ThetaKernel.continuous
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+  (V : Space E n s) (e : GInf E s → ℂ) (F F' : G E s → ℂ)
 
 /-- F on G is automorphic: continuous, left Γ-invariant, and right invariant under some open
 subgroup of G_f. -/
@@ -146,7 +152,7 @@ lemma isAutomorphic_const (c : ℂ) : V.IsAutomorphic fun _ : G E s ↦ c where
   exists_level := ⟨⊤, fun _ _ _ ↦ rfl⟩
 
 /-- The Petersson product ⟨F, F'⟩ = ∫_{Γ\G} conj(F) F', taken with the measure
-`New.Space.quotMeasure`. -/
+`UnitaryGroups.Space.quotMeasure`. -/
 def petersson : ℂ := ∫ g : G E s, starRingEnd ℂ (F g) * F' g ∂V.quotMeasure
 
 /-- The supremum of the pointwise norms. -/
@@ -162,7 +168,7 @@ lemma norm_le_formSupNorm_of_bounded {G : Type*} {f : G → ℂ}
 /-- F is a form of type e, for a function e on G_∞: F is automorphic, bounded, and fixed by right
 convolution with e if e is integrable. For e not integrable the last condition is empty, so that
 every bounded automorphic function is then a form of type e. The forms of parameter λ are those of
-type e_λ = `New.typeKernel l s`, with l = 2λ. -/
+type e_λ = `AutomorphicForm.typeKernel l s`, with l = 2λ. -/
 structure IsForm extends V.IsAutomorphic F where
   /-- `F` is bounded.
   The pointwise bound can be taken to be `formSupNorm F` by `IsForm.norm_le_formSupNorm`. -/
@@ -274,7 +280,7 @@ def formSubmodule : Submodule ℂ (G E s → ℂ) :=
     show V.IsForm e (a • F + b • F') from hF.smul_add_smul V e hF' a b
 
 /-- The complex vector space of forms of type e for V, namely the type of elements of
-`New.Space.formSubmodule`. -/
+`UnitaryGroups.Space.formSubmodule`. -/
 def Form : Type :=
   V.formSubmodule e
   deriving AddCommGroup, Module ℂ
@@ -286,7 +292,7 @@ variable {V e} in
 lemma Form.isForm (F : V.Form e) : V.IsForm e F := F.property
 
 /-- The linear map that sends a form of type e to its class in L²(Γ\G), taken for the measure
-`New.Space.quotMeasure`. -/
+`UnitaryGroups.Space.quotMeasure`. -/
 def Form.toL2 : V.Form e →ₗ[ℂ] Lp ℂ 2 V.quotMeasure where
   toFun F := F.isForm.memLp.toLp F
   map_add' F F' := F.isForm.memLp.toLp_add F'.isForm.memLp
@@ -335,16 +341,19 @@ The abbreviation inherits the Petersson inner product of the level submodule. -/
 abbrev LevelForm (K : Subgroup (Gf E n)) (χ : K →* ℂ := 1) : Type :=
   ↥(V.levelFormSubmodule e K χ)
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+  (V : Space E n s) (e : GInf E s → ℂ) (F F' : G E s → ℂ)
 
-end New
+end AutomorphicForm
 
 end Defs
 
 /-!
 ## Heights and rapidly decaying functions
 
-* `New.Space.exists_height_le_mul`: the height changes by a bounded factor under rational points on
+* `UnitaryGroups.Space.exists_height_le_mul`: the height changes by a bounded factor under rational points on
   the left and a compact set on the right.
 -/
 
@@ -352,7 +361,10 @@ section Growth
 
 open Matrix.Norms.L2Operator
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} {V : Space E n s} {F M : G E s → ℂ} {B : ℕ} {K : Set (G E s)}
@@ -367,7 +379,7 @@ theorem one_le_height (g : G E s) : 1 ≤ V.height g :=
 theorem height_pos (g : G E s) : 0 < V.height g := one_pos.trans_le (one_le_height g)
 
 /-- For compact K ⊆ G there is C ≥ 1 such that ht(k) ≤ C·ht(g) whenever g⁻¹γk ∈ K. Here γ runs over
-the rational unitary group U(J)(E) of V, mapped into G by `New.Space.ratEmbed`, and ht is the
+the rational unitary group U(J)(E) of V, mapped into G by `UnitaryGroups.Space.ratEmbed`, and ht is the
 height of V, the inverse of the first minimum cut off at 1. -/
 theorem exists_height_le_mul (hK : IsCompact K) :
     ∃ C ≥ (1 : ℝ), ∀ (γ : U V.J) (g k : G E s),
@@ -446,7 +458,7 @@ theorem IsRapid.comp_mul_right (hF : V.IsRapid F) {x : G E s} :
     _ = C ^ B * (‖F (g * x)‖ * V.height (g * x) ^ B) := by ring
     _ ≤ C ^ B * D := by grw [hD]
 
-/-- A continuous function of rapid decay is integrable for the measure `New.Space.quotMeasure` of
+/-- A continuous function of rapid decay is integrable for the measure `UnitaryGroups.Space.quotMeasure` of
 Γ\G. -/
 theorem IsRapid.integrable (hF : V.IsRapid F) (h_cont : Continuous F) :
     MeasureTheory.Integrable F V.quotMeasure :=
@@ -483,13 +495,18 @@ theorem star_mem_rapidAutomorphicForm (hF : F ∈ V.RapidAutomorphicForm) : star
   obtain ⟨hF_aut, hF_rapid⟩ := hF
   exact ⟨hF_aut.conj, fun B ↦ by simpa only [Pi.star_apply, norm_star] using hF_rapid B⟩
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm
 
 end Growth
 
 /-! ## Rapid decay on definite spaces -/
 
-namespace New.Space
+namespace AutomorphicForm
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} {V : Space E n s} {F : G E s → ℂ}
@@ -520,6 +537,8 @@ lemma IsAutomorphic.mem_rapidAutomorphicForm (hF : V.IsAutomorphic F)
     (h_definite : ∀ i j : n, s i = s j) : F ∈ V.RapidAutomorphicForm :=
   ⟨hF, isRapid_of_isCocompact hF.continuous hF.rat_mul (V.isCocompact_of_definite h_definite)⟩
 
-end New.Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+end AutomorphicForm
 
 end

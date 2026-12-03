@@ -6,17 +6,17 @@ public import Representations.DiscreteSeries.Haar.GramCoordinates
 # The polar formula for the Gram map on bases
 
 Let `J` be a hermitian involution of size `r` and `G = U(J)`, with the compact dual Haar measure
-`dγ` (`New.haarU`). A basis `Y` whose Gram matrix `T = Yᴴ J Y` is near `J` is `γ σ(T)`, with `γ` in
-`G` and `σ` a local section of the Gram map (`New.exists_isGramSection`).
+`dγ` (`DiscreteSeries.haarU`). A basis `Y` whose Gram matrix `T = Yᴴ J Y` is near `J` is `γ σ(T)`, with `γ` in
+`G` and `σ` a local section of the Gram map (`DiscreteSeries.exists_isGramSection`).
 
-* `New.IsGramSection.lintegral_eq`: the polar formula `dY = (vol U(r) / 2 ^ r) dγ dT`, where
-  `vol U(r)` is `New.volU r`. The Jacobian is computed on tangent vectors: `Yᴴ J dY` has hermitian
+* `DiscreteSeries.IsGramSection.lintegral_eq`: the polar formula `dY = (vol U(r) / 2 ^ r) dγ dT`, where
+  `vol U(r)` is `DiscreteSeries.volU r`. The Jacobian is computed on tangent vectors: `Yᴴ J dY` has hermitian
   part `dT / 2`, and for fixed `T` it is `σᴴ (J γ⁻¹ dγ) σ`, which is skew-hermitian. The constant
   does not depend on the signature of `J`.
 
 Notions from other files:
 * `IsHermitianInvolution J`: the complex matrix `J` is hermitian and `J * J = 1`;
-* `U J`: the group of `g` with `gᴴ * J * g = J`, where `volume` is the Haar measure `New.haarU J`,
+* `U J`: the group of `g` with `gᴴ * J * g = J`, where `volume` is the Haar measure `DiscreteSeries.haarU J`,
   normalized so that it has mass `1` for `J = 1`;
 * `gramCoords J Y`: the real coordinates of the hermitian matrix `Yᴴ * J * Y`;
 * `cayleyChart J`: the Cayley parametrization of almost all of `U J` by real matrices `y` with
@@ -33,11 +33,16 @@ Known result: the invariant measure `dY / dT` on tuples of vectors with a given 
 C. L. Siegel, Über die analytische Theorie der quadratischen Formen, Ann. of Math. 36 (1935).
 -/
 
+open Analysis DiscreteSeries MatrixAlgebra
+
+namespace MatrixAlgebra.IsHermitianInvolution
+end MatrixAlgebra.IsHermitianInvolution
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory Measure Complex Fintype ENNReal Norms.L2Operator Filter Topology
 
@@ -48,7 +53,8 @@ variable {ι n : Type} [Fintype ι] [Fintype n] [DecidableEq ι] [DecidableEq n]
 instance : (volume (α := U J)).IsMulRightInvariant :=
   ⟨fun g ↦ (measurePreserving_haarU 1 g 1 (.mulRight g) (by simp [mem_U.1 g.2]) (by simp)).map_eq⟩
 
-theorem IsHermitianInvolution.norm_det : ‖J.det‖ = 1 := by
+open MatrixAlgebra.IsHermitianInvolution in
+theorem _root_.MatrixAlgebra.IsHermitianInvolution.norm_det : ‖J.det‖ = 1 := by
   refine (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 ?_
   rw [← norm_pow, sq, ← det_mul, IsHermitianInvolution.mul_self, det_one, norm_one]
 
@@ -232,7 +238,7 @@ theorem abs_det_skewAddHerm_symm_comp (hσ : IsGramSection J V σ) {t y : Matrix
 /-- Let `J` be a hermitian involution, `σ` a section of the Gram map over `V`, `t ∈ V`, and `y` real
 with `det (cayleyDenom J y) ≠ 0`. Then the map `(t, y) ↦ γ(y) σ(t)`, with `γ = cayleyChart J` the
 Cayley chart, is differentiable at `(t, y)`. The absolute value of its Jacobian is the density
-`New.cayleyDensity J y`, which is the absolute Jacobian of `J γ⁻¹ dγ`. The Jacobian is read in the
+`DiscreteSeries.cayleyDensity J y`, which is the absolute Jacobian of `J γ⁻¹ dγ`. The Jacobian is read in the
 real coordinates `skewAddHerm.symm`, which send a complex matrix `Z` to the coordinates of the
 hermitian matrix `Z + Zᴴ` and of the skew-hermitian matrix `(Z - Zᴴ) / 2`. -/
 theorem exists_hasFDerivAt_cayleyChart_mul (hσ : IsGramSection J V σ) {t y : Matrix ι ι ℝ}
@@ -398,8 +404,8 @@ theorem lintegral_eq_cayleyChart_mul (hσ : IsGramSection J V σ) {K : Matrix ι
 invertible values over the open set `V` of the Gram map `gramCoords J` (the real coordinates, in the
 sense of `hermOfReal`, of `Yᴴ J Y`), and let `K ≥ 0` be measurable. On the matrices `Y = γ σ(t)`
 with `γ` in `U(J)` and `t = gramCoords J Y` in `V`, Lebesgue measure is
-`dY = (vol U(r) / 2 ^ r) dγ dt`, where `r` is the size of the matrices, `vol U(r) = New.volU r` and
-`dγ` is the compact dual Haar measure `New.haarU J`, the `volume` of `U J`; that is,
+`dY = (vol U(r) / 2 ^ r) dγ dt`, where `r` is the size of the matrices, `vol U(r) = DiscreteSeries.volU r` and
+`dγ` is the compact dual Haar measure `DiscreteSeries.haarU J`, the `volume` of `U J`; that is,
 `∫ Y in gramCoords J ⁻¹' V, K Y` equals that constant times `∫ t in V, ∫ γ, K (γ σ(t))`. -/
 theorem lintegral_eq (hσ : IsGramSection J V σ) {K : Matrix ι ι ℂ → ℝ≥0∞} (hK : Measurable K) :
     ∫⁻ Y : Matrix ι ι ℂ in gramCoords J ⁻¹' V, K Y =
@@ -426,6 +432,6 @@ theorem lintegral_eq (hσ : IsGramSection J V σ) {K : Matrix ι ι ℂ → ℝ�
 
 end IsGramSection
 
-end New
+end DiscreteSeries
 
 end

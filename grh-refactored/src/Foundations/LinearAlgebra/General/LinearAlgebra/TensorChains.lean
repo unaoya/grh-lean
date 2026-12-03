@@ -12,22 +12,24 @@ steps from pure data to arbitrary tensors of the data.
 
 ## Main definitions and results
 
-* `New.index_stabilizer_GL_vector`: over a finite field `F`, the stabiliser in `GL n F` of a nonzero
+* `MatrixAlgebra.index_stabilizer_GL_vector`: over a finite field `F`, the stabiliser in `GL n F` of a nonzero
   vector has index `|F| ^ |n| - 1`, by orbit-stabiliser.
-* `New.TensorChain`: the tensor product `S (j-1) ⊗ (⋯ ⊗ (S 0 ⊗ ℂ))`, which is `ℂ` for `j = 0`.
-* `New.TensorChain.lift`, `New.TensorChain.lift_pure`: for `x` in `M 0`, the linear map to `M j`
-  that sends a pure tensor to the composite (`New.compUpTo`) of the maps `b i (f i)`, `i < j`,
+* `MatrixAlgebra.TensorChain`: the tensor product `S (j-1) ⊗ (⋯ ⊗ (S 0 ⊗ ℂ))`, which is `ℂ` for `j = 0`.
+* `MatrixAlgebra.TensorChain.lift`, `MatrixAlgebra.TensorChain.lift_pure`: for `x` in `M 0`, the linear map to `M j`
+  that sends a pure tensor to the composite (`MatrixAlgebra.compUpTo`) of the maps `b i (f i)`, `i < j`,
   applied to `x`.
-* `New.TensorChain.ofPairs`, `New.TensorChain.lift_ofPairs`: data of double steps regrouped into
+* `MatrixAlgebra.TensorChain.ofPairs`, `MatrixAlgebra.TensorChain.lift_ofPairs`: data of double steps regrouped into
   single factors.
-* `New.tensor_eq_zero_of_separating`: over a principal ideal domain, if the forms `f i` on `U` have
+* `MatrixAlgebra.tensor_eq_zero_of_separating`: over a principal ideal domain, if the forms `f i` on `U` have
   no common zero but `0` and `V` is torsion-free, then the maps `U ⊗ V → V`,
   `u ⊗ v ↦ f i u • v`, have no common zero but `0`.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace MatrixAlgebra.Variety
 
 open TensorProduct Module LinearMap Module.Flat
 
@@ -48,14 +50,14 @@ lemma tmul_ext {P F : Type*} [AddCommGroup P] [FunLike F (M ⊗[S] L) P]
 instance [IsDomain S] [IsBezout S] [IsTorsionFree S L] : Flat S L := by
   rwa [flat_iff_torsion_eq_bot_of_isBezout, ← Submodule.isTorsionFree_iff_torsion_eq_bot]
 
-end New.Variety
+end MatrixAlgebra.Variety
 
 noncomputable section
 
 /-!
 ## Composites of chains and the stabiliser of a vector in a finite GL
 
-* `New.pivotColumnGL`: a vector with a unit entry is a column of an invertible matrix.
+* `MatrixAlgebra.pivotColumnGL`: a vector with a unit entry is a column of an invertible matrix.
 -/
 
 section CompositionChain
@@ -64,7 +66,7 @@ variable {R n : Type _} [CommRing R] [Fintype n] [DecidableEq n]
 
 /-- For linear maps `L i : M i → M (i + 1)`, the composite `L (j-1) ∘ ⋯ ∘ L 0 : M 0 → M j`; the
 identity for `j = 0`. -/
-def New.compUpTo {M : ℕ → Type _} [∀ j : ℕ, AddCommGroup (M j)] [∀ j : ℕ, Module R (M j)]
+def MatrixAlgebra.compUpTo {M : ℕ → Type _} [∀ j : ℕ, AddCommGroup (M j)] [∀ j : ℕ, Module R (M j)]
     (L : ∀ j : ℕ, M j →ₗ[R] M (j + 1)) : ∀ j : ℕ, M 0 →ₗ[R] M j
   | 0 => LinearMap.id
   | j + 1 => L j ∘ₗ compUpTo L j
@@ -74,10 +76,10 @@ section
 variable {M : ℕ → Type*} [∀ j : ℕ, AddCommGroup (M j)] [∀ j : ℕ, Module R (M j)]
   (L : ∀ j : ℕ, M j →ₗ[R] M (j + 1))
 
-lemma New.compUpTo_zero_apply (x : M 0) : compUpTo L 0 x = x :=
+lemma MatrixAlgebra.compUpTo_zero_apply (x : M 0) : compUpTo L 0 x = x :=
   rfl
 
-lemma New.compUpTo_succ_apply (j : ℕ) (x : M 0) : compUpTo L (j + 1) x = L j (compUpTo L j x) :=
+lemma MatrixAlgebra.compUpTo_succ_apply (j : ℕ) (x : M 0) : compUpTo L (j + 1) x = L j (compUpTo L j x) :=
   rfl
 
 end
@@ -85,7 +87,7 @@ end
 open Matrix MulAction
 
 /-- Insert a vector in the pivot column of the identity and swap it into column `i`. -/
-def New.pivotColumnGL (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) : GL n R :=
+def MatrixAlgebra.pivotColumnGL (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) : GL n R :=
   let B := updateCol 1 j v
   have h_det : B.det = ↑u := by simpa [B, ← cramer_apply] using hu
   let B_inv := (↑u⁻¹ : R) • B.adjugate
@@ -96,14 +98,14 @@ def New.pivotColumnGL (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) : GL n
   g * .swap R j i
 
 /-- The specified column of the pivot matrix is the given vector. -/
-lemma New.pivotColumnGL_smul_single (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) :
+lemma MatrixAlgebra.pivotColumnGL_smul_single (v : n → R) (i j : n) (u : Rˣ) (hu : v j = ↑u) :
     pivotColumnGL v i j u hu • Pi.single i 1 = v := by
   funext k
   simp [pivotColumnGL, Units.smul_def]
 
 /-- Over a finite field `F`, the stabiliser in `GL n F` of a nonzero vector has index
 `|F| ^ |n| - 1`, the number of nonzero vectors. -/
-lemma New.index_stabilizer_GL_vector {F : Type*} [Field F] [Finite F] {u : n → F} (hu : u ≠ 0) :
+lemma MatrixAlgebra.index_stabilizer_GL_vector {F : Type*} [Field F] [Finite F] {u : n → F} (hu : u ≠ 0) :
     (stabilizer (GL n F) u).index = Nat.card F ^ Fintype.card n - 1 := by
   -- By orbit-stabiliser the index is the size of the orbit, which is the set of nonzero vectors.
   -- Any index `j` will do (one exists as `u ≠ 0`): compute the orbit of the basis vector `e_j`.
@@ -138,11 +140,11 @@ variable (S : ℕ → Type)
 
 /-- The complex tensor product `S (j-1) ⊗ (⋯ ⊗ (S 0 ⊗ ℂ))`, equal to `ℂ` for `j = 0`. Below it is
 written `S (j-1) ⊗ ⋯ ⊗ S 0`, the last factor `ℂ` (and `1` in pure tensors) being left out. -/
-def New.TensorChain : ℕ → ModuleCat ℂ
+def MatrixAlgebra.TensorChain : ℕ → ModuleCat ℂ
   | 0 => ModuleCat.of ℂ ℂ
   | j + 1 => ModuleCat.of ℂ (S j ⊗[ℂ] TensorChain j)
 
-namespace New.TensorChain
+namespace MatrixAlgebra.TensorChain
 
 variable {S}
 
@@ -308,7 +310,7 @@ lemma map_ofPairs (τ : ∀ i : ℕ, S (2 * i) ⊗[ℂ] S (2 * i + 1)) (p : ℕ)
   refine (lift_ofPairs (fun j : ℕ ↦ mkChain j ∘ₗ t j) τ p (1 : ℂ)).trans ?_
   simp only [h_pair, comp_apply, ofPairs, mkChain]
 
-end New.TensorChain
+end MatrixAlgebra.TensorChain
 
 end TensorChain
 
@@ -323,7 +325,7 @@ variable {k U V W : Type*} [AddCommGroup U] [AddCommGroup V]
 /-- Let `R` be a principal ideal domain, `V` a torsion-free `R`-module and `f i` linear forms on
 `U` whose only common zero is `0`. An element of `U ⊗ V` killed by all the maps
 `u ⊗ v ↦ f i u • v` is `0`. -/
-lemma New.tensor_eq_zero_of_separating {R : Type*} {ι : Sort*} [CommRing R] [IsDomain R]
+lemma MatrixAlgebra.tensor_eq_zero_of_separating {R : Type*} {ι : Sort*} [CommRing R] [IsDomain R]
     [IsPrincipalIdealRing R] [Module R U] [Module R V] [IsTorsionFree R V] {f : ι → Dual R U}
     (hf : ∀ {a : U}, (∀ i : ι, f i a = 0) → a = 0) (Z : U ⊗[R] V)
     (hZ : ∀ i : ι, lift (lsmul R V ∘ₗ f i) Z = 0) :

@@ -8,7 +8,7 @@ public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 /-!
 # Vanishing theta descents for unitary groups: Fourier coefficients and periods
 
-This file defines the predicate `New.SiegelWeil.DescentsVanish`, the vanishing of all theta descents
+This file defines the predicate `ThetaLift.SiegelWeil.DescentsVanish`, the vanishing of all theta descents
 of a function on `U(V)(𝔸)` to `U(W)(𝔸)` for data that are vacua above given places. It studies the
 Fourier coefficients of theta lifts between unitary groups along the centre of the unipotent
 radical. These coefficients are written as sums over rational frames. Then, for an invertible Gram
@@ -16,11 +16,11 @@ matrix, Witt's theorem writes them as integrals modulo a stabiliser.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.DescentsVanish`: the descents of `Y` vanish for all data that are vacua above the
+* `ThetaLift.SiegelWeil.DescentsVanish`: the descents of `Y` vanish for all data that are vacua above the
   places of `S`.
-* `New.Space.Splitting.centreCoeff_integral_eq_tsum`: the coefficient at `j β` keeps the frames `x`
+* `UnitaryGroups.Space.Splitting.centreCoeff_integral_eq_tsum`: the coefficient at `j β` keeps the frames `x`
   with Gram matrix `β`.
-* `New.SiegelWeil.integral_blockEmb_eq_zero_of_descentsVanish`: split `V = V″ ⊕ V°` into blocks of
+* `ThetaLift.SiegelWeil.integral_blockEmb_eq_zero_of_descentsVanish`: split `V = V″ ⊕ V°` into blocks of
   ranks `n₁` and `n₂`. Let `o₁` be the frame of `V″` and `I(h)` the period over `[U(V°)]` of the
   right translate by `h`. The vanishing of a Fourier coefficient of the descents makes `I`, times a
   weight, orthogonal to every additive character of the frame `h⁻¹ o₁` that ignores its components
@@ -29,16 +29,16 @@ matrix, Witt's theorem writes them as integrals modulo a stabiliser.
   there.
 
 Notions from other files:
-* `New.𝒮`: the Banach space of data on which the Weil representation of a hermitian space acts;
-  `New.Space.projOn` projects it on the vectors that are vacua above a set of finite places and
+* `Weil.𝒮`: the Banach space of data on which the Weil representation of a hermitian space acts;
+  `UnitaryGroups.Space.projOn` projects it on the vectors that are vacua above a set of finite places and
   their conjugates.
-* `New.pairTheta W V a b f`: the theta kernel on `U(W)(𝔸) × U(V)(𝔸)` of a datum `f` on `Hom(W, V)`,
-  twisted by the characters `a`, `b` of `U(1)`. `New.pairThetaKer` bundles it, and `New.Space.lift`
+* `Weil.pairTheta W V a b f`: the theta kernel on `U(W)(𝔸) × U(V)(𝔸)` of a datum `f` on `Hom(W, V)`,
+  twisted by the characters `a`, `b` of `U(1)`. `Weil.pairThetaKer` bundles it, and `UnitaryGroups.Space.lift`
   for `(pairThetaKer W V a b).swap` integrates a function on `U(V)(𝔸)` against it.
-* `New.Space.Splitting.radicalCentre`: the parametrisation of the centre of the unipotent radical by
+* `UnitaryGroups.Space.Splitting.radicalCentre`: the parametrisation of the centre of the unipotent radical by
   adelic `p × p` matrices; `centreCoeff T F g` is the mean of `ψ (tr (T M)) * F (z M * g)` over the
   `M` modulo rational matrices, `z` being this parametrisation.
-* `New.WeilData.upsilonU1`: the restriction of the splitting character υ to the norm-one ideles.
+* `Weil.WeilData.upsilonU1`: the restriction of the splitting character υ to the norm-one ideles.
 
 ## Relation to the literature
 
@@ -53,11 +53,21 @@ periods of automorphic forms and special values of standard automorphic L-functi
 
 /-! ## Vanishing of descents -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace ThetaLift.SiegelWeil
+end ThetaLift.SiegelWeil
+
 @[expose] public section
 
 open Exchange
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open Space Fock
 
@@ -126,17 +136,21 @@ lemma DescentsVanish.of_schrodingerOp {V : Space E m 1} {A : Set (FinPlace E)}
     simp [schrodingerOp_schrodingerAct_boxIndicator hA, hx_idem, finHeisenbergOp]
   rw [h_multiple, map_smul, map_smul, ← hL, h_special, Pi.zero_apply, smul_zero]
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil
 
 /-!
 ## Fourier coefficients of a theta integral via rational frames
 
 Fourier coefficients of the theta lift of `y` from `U(V)` to `U(W)`, where `W` has the splitting `D`
-(`New.Space.Splitting`) with isotropic frames of rank `p`. The element `j` of `E` is the imaginary
-element of `New.WeilData`.
+(`UnitaryGroups.Space.Splitting`) with isotropic frames of rank `p`. The element `j` of `E` is the imaginary
+element of `Weil.WeilData`.
 -/
 
-namespace New.Space.Splitting
+namespace ThetaLift
+end ThetaLift
+namespace UnitaryGroups.Space
+open ThetaLift
+namespace Splitting
 
 open Matrix MeasureTheory
 
@@ -145,8 +159,9 @@ instance (priority := low) {m p M R : Type*} [Monoid M] [MulAction M (m → R)] 
     MulAction M (Matrix m p R) :=
   (Equiv.piComm _).mulAction M
 
+open MatrixAlgebra.U in
 /-- The unitary group acts on frames by matrix multiplication. -/
-lemma _root_.New.U.smul_matrix_eq_mul {m p E : Type*} [CommRing E] [StarRing E] [Fintype m]
+lemma _root_.MatrixAlgebra.U.smul_matrix_eq_mul {m p E : Type*} [CommRing E] [StarRing E] [Fintype m]
     [DecidableEq m] {J : Matrix m m E} (γ : U J) (x : Matrix m p E) :
     γ • x = (γ : Matrix m m E) * x :=
   rfl
@@ -158,13 +173,13 @@ variable {E m p : Type} [Field E] [CMType E] [Fintype m] [DecidableEq m]
 
 /-- The rational stabiliser of a rational frame `x`: the image in `U(V)(𝔸)` of the group of the
 rational points `γ` of `U(V)` with `γ x = x`. -/
-noncomputable def _root_.New.Space.ratStabilizer (V : Space E m t) (x : Matrix m p E) :
+noncomputable def _root_.UnitaryGroups.Space.ratStabilizer (V : Space E m t) (x : Matrix m p E) :
     Subgroup (G E t) :=
   (MulAction.stabilizer (U V.J) x).map V.ratEmbed
 
 /-- The elements of the rational stabiliser of `x` are the images of the rational points of the
 unitary group that fix `x`. -/
-lemma _root_.New.Space.mem_ratStabilizer {x : Matrix m p E} {k : G E t} :
+lemma _root_.UnitaryGroups.Space.mem_ratStabilizer {x : Matrix m p E} {k : G E t} :
     k ∈ V.ratStabilizer x ↔ ∃ γ : U V.J, (γ : Matrix m m E) * x = x ∧ V.ratEmbed γ = k :=
   Subgroup.mem_map
 
@@ -176,7 +191,7 @@ end Stabilizer
 /-- Witt's theorem for frames: if the rational frame `x` has invertible Gram matrix for the form
 `V.J`, the rational frames with the same Gram matrix are those whose orbit under the rational
 unitary group `U V.J` contains `x`. -/
-lemma _root_.New.Space.gram_eq_iff_mem_orbit {E m p : Type} [Field E] [CMType E] [Fintype m]
+lemma _root_.UnitaryGroups.Space.gram_eq_iff_mem_orbit {E m p : Type} [Field E] [CMType E] [Fintype m]
     [DecidableEq m] [Fintype p] [DecidableEq p] {t : m → ℤˣ} {V : Space E m t} {x : Matrix m p E}
     (h_gram : IsUnit (xᴴ * V.J * x)) (z : Matrix m p E) :
     zᴴ * V.J * z = xᴴ * V.J * x ↔ x ∈ MulAction.orbit (U V.J) z := by
@@ -330,13 +345,16 @@ lemma centreCoeff_eq_integral_stabilizer (h_int : D.HasIntegrableTerms V a b f g
   exact ⟨D.fixesLeft_thetaTerm_mul hΓ x₀,
     D.centreCoeff_eq_integral_ratStabilizer h_int hy hΓ h_gram⟩
 
-end New.Space.Splitting
+end Splitting
+end UnitaryGroups.Space
+namespace ThetaLift
+end ThetaLift
 
 /-!
 ## Vanishing of periods over a block subgroup
 
 `stdSpace E n` is the definite space with Gram matrix `1`, and `(stdSpace E n).Γ` is its group of
-rational points. `(stdSpace ..).quotMeasure` is the measure on the quotient by it. `New.G.blockEmb`
+rational points. `(stdSpace ..).quotMeasure` is the measure on the quotient by it. `UnitaryGroups.G.blockEmb`
 is the block-diagonal embedding of `U(n₁) × U(n₂)` in `U(n)`. The three groups are those of `V″`,
 `V°` and `V = V″ ⊕ V°`.
 
@@ -347,7 +365,8 @@ equals the complex conjugate of the period wherever `frameWeight` is nonzero, so
 `frameWeight · |I|²` has integral zero.
 -/
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
 open Matrix MeasureTheory Measure WeilData Space Gf Exchange G Splitting Subgroup
   ContinuousMap AddChar
@@ -987,4 +1006,4 @@ lemma integral_blockEmb_eq_zero_of_descentsVanish {T : Set (FinPlace E)} {Y : G 
   have I_zero : I g₀ = 0 := by simpa [ρ, weight_ne] using congrFun ρ_zero g₀
   simpa [I, blockPeriod] using I_zero
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil

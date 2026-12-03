@@ -5,9 +5,9 @@ public import GaloisRepresentations.PadicHodge.Lifting.ScaledCupPairing
 /-!
 # Lift ideals and cokernel bounds for paired sides
 
-A side `New.Lift.KummerChart.PairingSide` consists of a lattice Y, a lattice C (`paramLattice`) and
+A side `PadicHodge.Lift.KummerChart.PairingSide` consists of a lattice Y, a lattice C (`paramLattice`) and
 an O-linear map α (`cocycleMap`) from C to the crystalline cocycles Z_f(Y)
-(`New.Period.crysCocycles`). These cocycles define an extension of the trivial lattice on
+(`PadicHodge.Period.crysCocycles`). These cocycles define an extension of the trivial lattice on
 `S.paramLattice` by Y. All lattices are tensored with W(C^♭), on which ℤ × Γ acts with φ the
 Frobenius, and `P` is a pairing of the lattices of two sides modulo p^m. The pairing lemma shows
 that, for cocycles that pair safely, safe moves from (φx, φx') to (x, x') make a multiple `p ^ e` of
@@ -20,30 +20,30 @@ form p^κ E^s and z^a are shown to lie in it.
 
 ## Main definitions and results
 
-* `New.Lift.Pairing.IsSafe`: a pair is safe if `p ^ e` times its pairing is small, that is, lies in
-  the image `New.Lift.smallPart` of W(𝔪^♭).
-* `New.Lift.Pairing.IsScaledCupCoboundary`: the cup product of the cocycles `S.cocycleMap c` and
+* `PadicHodge.Lift.Pairing.IsSafe`: a pair is safe if `p ^ e` times its pairing is small, that is, lies in
+  the image `PadicHodge.Lift.smallPart` of W(𝔪^♭).
+* `PadicHodge.Lift.Pairing.IsScaledCupCoboundary`: the cup product of the cocycles `S.cocycleMap c` and
   `p ^ e • S'.cocycleMap c'` is a coboundary.
-* `New.Lift.Pairing.IsScaledCupCoboundary.of_isSafePath`: the pairing lemma, which derives this from
+* `PadicHodge.Lift.Pairing.IsScaledCupCoboundary.of_isSafePath`: the pairing lemma, which derives this from
   a path of safe moves.
-* `New.Lift.KummerChart.PairingSide.liftIdeal`, `New.Lift.KummerChart.PairingSide.KillsCokernel`:
+* `PadicHodge.Lift.KummerChart.PairingSide.liftIdeal`, `PadicHodge.Lift.KummerChart.PairingSide.KillsCokernel`:
   the ideal J_l(i); p^κ E^s lies in J_0(i) with r = 0.
-* `New.Lift.KummerChart.PairingSide.liftIdealExponent_spec`: z^a ∈ J_0(i) with r = p^{κ+1} and
+* `PadicHodge.Lift.KummerChart.PairingSide.liftIdealExponent_spec`: z^a ∈ J_0(i) with r = p^{κ+1} and
   (p − 1)a ≤ e(ω + κ), where the jumps are ≤ ω and e is the ramification index.
-* `New.Lift.KummerChart.PairingSide.killsCokernel_of_isUnramified`: on an unramified chart with p ≥
+* `PadicHodge.Lift.KummerChart.PairingSide.killsCokernel_of_isUnramified`: on an unramified chart with p ≥
   5, p^s E^t ∈ J_0(i), r = 0, when the jumps are ≤ (p − 3)(s + t).
 
 Notions from other files:
-* `New.Lift.KummerChart.Coeffs`: a ring of coefficients O, a finite free Z_p-algebra with an element
+* `PadicHodge.Lift.KummerChart.Coeffs`: a ring of coefficients O, a finite free Z_p-algebra with an element
   ζ such that ζ^{p^f−1} = 1; ζ cuts out the letters.
-* `New.Lift.KummerChart.JumpLattice`: a finite free O-module with an action of Γ, crystalline over
+* `PadicHodge.Lift.KummerChart.JumpLattice`: a finite free O-module with an action of Γ, crystalline over
   the subgroup Γ' of the chart, with a finite set `jumpSet i` of integers holding its jumps at each
   letter i. Its `Ambient` is its tensor product with W(C^♭).
-* `New.Lift.KummerChart.Letter`: the letters of a Kummer chart: the multiplicative group of the
+* `PadicHodge.Lift.KummerChart.Letter`: the letters of a Kummer chart: the multiplicative group of the
   field with p^f elements inside C^♭, where f is the number `k.f` of the chart.
-* `New.Lift.KummerChart.stdOrders`: the exponents (a, u) ↦ 0 for a < l and −u for a ≥ l, prescribed
+* `PadicHodge.Lift.KummerChart.stdOrders`: the exponents (a, u) ↦ 0 for a < l and −u for a ≥ l, prescribed
   at φ^a E for the jump u.
-* `New.Lift.KummerChart.JumpLattice.stdOrdersPart`: the elements of 𝒩, the Kisin module with all φ^a
+* `PadicHodge.Lift.KummerChart.JumpLattice.stdOrdersPart`: the elements of 𝒩, the Kisin module with all φ^a
   E inverted, that lie at the letter i and have the standard exponents of level l.
 
 ## Relation to the literature
@@ -51,6 +51,8 @@ Notions from other files:
 Source: new. Lift ideals, cokernel bounds and the pairing lemma for paired sides of a Kummer chart,
 shown for this proof.
 -/
+
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
 
 @[expose] public section
 
@@ -60,16 +62,17 @@ noncomputable section
 ## Elements p^κ E^s killing the cokernel on Kisin modules
 
 The tool is that the operators α (g − 1)/zτ, with g ∈ Γ' and τ the element `tau` of A_inf, preserve
-the ideals J_l(i) (`New.Lift.KummerChart.PairingSide.mem_liftIdeal_of_eq_zTau_mul_smul_sub`), and
+the ideals J_l(i) (`PadicHodge.Lift.KummerChart.PairingSide.mem_liftIdeal_of_eq_zTau_mul_smul_sub`), and
 that at level one they may also be divided by E
-(`New.Lift.KummerChart.PairingSide.mem_liftIdeal_of_eq_mul_smul_sub`). One works modulo p^{κ+1} and
+(`PadicHodge.Lift.KummerChart.PairingSide.mem_liftIdeal_of_eq_mul_smul_sub`). One works modulo p^{κ+1} and
 drops the modulus by Nakayama's lemma
-(`New.Lift.KummerChart.PairingSide.liftIdeal_le_of_p_pow_mem`). Here `k.letterFrob` is i ↦ i^p, and
+(`PadicHodge.Lift.KummerChart.PairingSide.liftIdeal_le_of_p_pow_mem`). Here `k.letterFrob` is i ↦ i^p, and
 `L.withOrders i (stdOrders l)` is the letter-i part of A_inf·φ^{l*}N
-(`New.Lift.KummerChart.JumpLattice.mem_withOrders_stdOrders_iff`).
+(`PadicHodge.Lift.KummerChart.JumpLattice.mem_withOrders_stdOrders_iff`).
 -/
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 open Period Submodule FrobGroup Ideal JumpLattice
 
@@ -209,7 +212,7 @@ def KillsCokernel (κ s : ℕ) : Prop := ↑(p ^ κ * k.E ^ s) ∈ S.liftIdeal 0
 
 end
 
-/-- s lies in `New.Lift.KummerChart.PairingSide.liftIdeal` iff for some t in A_inf and every c in C,
+/-- s lies in `PadicHodge.Lift.KummerChart.PairingSide.liftIdeal` iff for some t in A_inf and every c in C,
 (s − rt) times the letter-i part of 1⊗c lifts to an element with the standard exponents of level l
 at i of the extension `S.extensionLattice` of C by Y, along the projection `S.projTrivial.wittMap`
 from W(C^♭) ⊗ (Y × C) to W(C^♭) ⊗ C. -/
@@ -250,7 +253,7 @@ lemma mul_E_pow_mem_liftIdeal_one {S : PairingSide O} {r : ℕ} {i : Letter} {n 
     module
 
 /-- Nakayama step: if p^c lies in the ideal J_l(i) with modulus p^{c+1}
-(`New.Lift.KummerChart.PairingSide.liftIdeal`), then this ideal is contained in J_l(i) with modulus
+(`PadicHodge.Lift.KummerChart.PairingSide.liftIdeal`), then this ideal is contained in J_l(i) with modulus
 0, the ideal of multipliers that lift constants exactly. -/
 lemma liftIdeal_le_of_p_pow_mem {S : PairingSide O} {l : ℕ} {i : Letter} {c : ℕ}
     (h_mem : (p : Ainf) ^ c ∈ S.liftIdeal (p ^ (c + 1)) l i) :
@@ -273,7 +276,7 @@ lemma killsCokernel_of_p_pow_mem_liftIdeal {S : PairingSide O} {κ : ℕ} {i : L
 /-! ### Frobenius and the ideals -/
 
 /-- The constant of c ∈ C at the letter i lies in the Kisin module of the trivial lattice C with all
-φ^a E inverted, and has exponents `New.Lift.KummerChart.stdOrders` l at i. -/
+φ^a E inverted, and has exponents `PadicHodge.Lift.KummerChart.stdOrders` l at i. -/
 lemma constantAt_mem_stdOrdersPart {S : PairingSide O} {l : ℕ} {i : Letter}
     (c : S.paramLattice.Carrier) :
     S.constantAt i c ∈ S.trivialLattice.stdOrdersPart l i := by
@@ -865,6 +868,6 @@ lemma killsCokernel_zero_of_jumps_le {S : PairingSide O} {ω ω' J κ : ℕ} {i 
 
 end PairingSide
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart
 
 end

@@ -7,16 +7,16 @@ public import Foundations.LinearAlgebra.General.MatrixMinors.MinorProducts
 # The Weyl module inside the tensors of its diagram
 
 A tensor in the product of exterior powers, one factor for each column of the diagram, is written as
-a function on the column fillings `New.ColumnFilling`, which index the basis tensors.
+a function on the column fillings `SchurModule.ColumnFilling`, which index the basis tensors.
 
-* `New.fillingMatrix`: the integral matrix that embeds the Weyl module into tensors. Its row at a
+* `SchurModule.fillingMatrix`: the integral matrix that embeds the Weyl module into tensors. Its row at a
   column filling holds the coordinates, in the standard basis, of the product of minors
-  `New.fillingPoly` of that filling.
-* `New.fillingMatrixOver_mul_schur`: the Schur matrix of a family of square matrices, one for each
-  place `τ`, is the restriction of their action `New.minorsMatrix` on tensors.
-* `New.span_fillingPoly`: the products of minors span the module of Borel semi-invariants, whose
+  `SchurModule.fillingPoly` of that filling.
+* `SchurModule.fillingMatrixOver_mul_schur`: the Schur matrix of a family of square matrices, one for each
+  place `τ`, is the restriction of their action `SchurModule.minorsMatrix` on tensors.
+* `SchurModule.span_fillingPoly`: the products of minors span the module of Borel semi-invariants, whose
   dual is the Weyl module.
-* `New.fillingMatrixLeftInverse`: the Weyl module is a direct summand of the integral
+* `SchurModule.fillingMatrixLeftInverse`: the Weyl module is a direct summand of the integral
   tensors.
 
 Notions from other files:
@@ -38,13 +38,15 @@ Known result: the Weyl module over `ℤ` as a direct summand as a ℤ-module of 
 exterior powers. Source: Akin, Buchsbaum and Weyman, Schur functors and Schur complexes.
 -/
 
+open Analysis FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
 noncomputable section
 
-open MvPolynomial Finset Matrix Fintype Function New «GL»
+open MvPolynomial Finset Matrix Fintype Function «GL»
 
-namespace New
+namespace SchurModule
 
 section Tensors
 
@@ -288,4 +290,4 @@ lemma fillingMatrixLeftInverse_spec :
 
 end Embedding
 
-end New
+end SchurModule

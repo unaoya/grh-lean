@@ -183,7 +183,7 @@
        "label": "Y_j の添字のブロック（Y、BlockIndex、GridIndex、spaceY）",
        "decls": [
         "New.Data.Y",
-        "New.BlockIndex",
+        "DiscreteSeries.BlockIndex",
         "New.Data.GridIndex",
         "New.Data.spaceY",
         "New.Data.signsY"
@@ -262,24 +262,24 @@
       {
        "label": "ユニタリ群・エルミート空間・保型形式（Gf、Space、Form、stdSpace、Kernel、WeylIndex）",
        "decls": [
-        "New.Gf",
-        "New.GInf",
-        "New.Space",
-        "New.Space.Form",
-        "New.stdSpace",
-        "New.signedSpace",
-        "New.AlgForm",
-        "New.Kernel",
-        "New.WeylIndex",
-        "New.U"
+        "UnitaryGroups.Gf",
+        "UnitaryGroups.GInf",
+        "UnitaryGroups.Space",
+        "UnitaryGroups.Space.Form",
+        "UnitaryGroups.stdSpace",
+        "UnitaryGroups.signedSpace",
+        "AutomorphicForm.AlgForm",
+        "ThetaLift.Kernel",
+        "SchurModule.WeylIndex",
+        "MatrixAlgebra.U"
        ]
       },
       {
        "label": "有限素点・剰余体・指標（FinPlace、ResField、AutChar、TameChar、Twist）",
        "decls": [
-        "New.FinPlace",
-        "New.ResField",
-        "New.AutChar",
+        "NumberFields.FinPlace",
+        "NumberFields.ResField",
+        "ClassField.AutChar",
         "New.Data.TameChar",
         "New.Data.Twist",
         "New.Data.MFoldTwist"
@@ -398,32 +398,32 @@
    "intro": "データ D より前に決める、x によらない数。",
    "items": [
     {
-     "name": "New.Parameters.q₀",
+     "name": "CyclotomicTower.Parameters.q₀",
      "symbol": "q₀",
      "role": "法。18480 の倍数。算術級数の法で、a-place・b-place を分ける類の法。主不等式の後の R_{q₀} の q₀。"
     },
     {
-     "name": "New.Parameters.d",
+     "name": "CyclotomicTower.Parameters.d",
      "symbol": "d",
      "role": "素数で、d ≡ q₀/2 − 1 mod q₀。虚二次体 K = ℚ(√−d) を決める。使う宣言は Derivatives（テータ関数と CM）に一番多い。"
     },
     {
-     "name": "New.Parameters.K",
+     "name": "CyclotomicTower.Parameters.K",
      "symbol": "K",
      "role": "虚二次体。テータ関数の CM、χ_K、Λ_K の「分解しない素数」を決める。"
     },
     {
-     "name": "New.Parameters.q₂",
+     "name": "CyclotomicTower.Parameters.q₂",
      "symbol": "q₂ = (q₀d)^(s+6)",
      "role": "レベルの素数の合同条件の法。"
     },
     {
-     "name": "New.Parameters.constantBound",
+     "name": "CyclotomicTower.Parameters.constantBound",
      "symbol": "c_P",
      "role": "q₀ と d だけで決まる定数をまとめた上界。log log b ≥ 10^12·c_P の条件で、どの定数も尺度に吸収される。"
     },
     {
-     "name": "New.Parameters.bigOmega",
+     "name": "CyclotomicTower.Parameters.bigOmega",
      "symbol": "Ω",
      "role": "周期。exp(γ − Re L′/L(1, χ_K))·2π/rd_E。s_∞ の中と、jet の評価 ① の指数に現れる。"
     }

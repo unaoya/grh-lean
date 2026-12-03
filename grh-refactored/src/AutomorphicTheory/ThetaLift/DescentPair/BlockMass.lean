@@ -11,13 +11,15 @@ public import AutomorphicTheory.ThetaLift.DescentPair.FiniteDatum
 `M` is the family `chosenPlace` of chosen places and `Q` the family `twistPlace` of the places of
 the twist.
 
-* `New.DescentPair.blockFn`: the block datum as a function modulo `π_M Q`.
-* `New.DescentPair.blockDatum_eq_vacuumDatum`: `New.DescentPair.blockDatum` is the vacuum datum of
-  `New.DescentPair.blockFn`.
-* `New.DescentPair.isSharpFn_blockFn`, `New.DescentPair.gramFactor_div_card`: the block datum is
-  sharp, and the index of the level on `V` times its mass `New.DescentPair.blockMass` is `c_Q` times
+* `ThetaLift.DescentPair.blockFn`: the block datum as a function modulo `π_M Q`.
+* `ThetaLift.DescentPair.blockDatum_eq_vacuumDatum`: `ThetaLift.DescentPair.blockDatum` is the vacuum datum of
+  `ThetaLift.DescentPair.blockFn`.
+* `ThetaLift.DescentPair.isSharpFn_blockFn`, `ThetaLift.DescentPair.gramFactor_div_card`: the block datum is
+  sharp, and the index of the level on `V` times its mass `ThetaLift.DescentPair.blockMass` is `c_Q` times
   a factor of the chosen places.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -25,7 +27,7 @@ open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix Finset Fintype SiegelWeil Rows Space DescentPair LevelPlaces Fin Function Sum AutChar
 
@@ -62,7 +64,7 @@ lemma card_isUnit_submatrix {R : Type} [CommRing R] [Finite R] (ι : r ↪ n) :
 `x_w` the reduction of `x` at `w` (`levelResidueAt`), it is `0` unless at every chosen place `x_w`
 is the inclusion matrix of `O.incl`, the embedding of the indices of `W` into those of `V`, and then
 it is `∏ ψ_w (det x'_w)` over the places `w` of the twist, with `x'_w` the block on the rows
-`O.incl` (`New.DescentPair.residueBlockDatum`). -/
+`O.incl` (`ThetaLift.DescentPair.residueBlockDatum`). -/
 def DescentPair.blockFn (x : Matrix n r (O.levelModulus 1).ResidueRing) : ℂ :=
   O.residueBlockDatum fun i : O.ChosenIndex ⊕ O.TwistIndex ↦ x.map (levelResidueAt i)
 
@@ -213,14 +215,14 @@ lemma DescentPair.isSharpFn_blockFn [WeilData E] :
       O.exists_reductionGL_eq_submatrix_of_blockFn_ne_zero hx⟩
 
 /-- The mass `c_Ψ` of the block datum: the sum of `|O.blockFn x|²` over the `n × r` matrices `x`
-modulo `π_M Q` (`New.DescentPair.blockFn_normSq`), divided by the number of these matrices and by
+modulo `π_M Q` (`ThetaLift.DescentPair.blockFn_normSq`), divided by the number of these matrices and by
 the index `∏_{w ∈ M} |GL_r(k_w)|` of the level `J_M`. -/
 def DescentPair.blockMass : ℂ :=
   Nat.card (O.TwistGL r) * (∏ i : O.TwistIndex, (O.twistPlace i).q) ^ (O.rankDiff * card r) /
     card (n × r → (O.levelModulus 1).ResidueRing) / Nat.card (O.ChosenGL r)
 
 /-- Suppose that the signs of `W` agree or that `π_M Q ≠ (1)`. Then the finite datum `O.blockDatum`
-is sharp (`New.SiegelWeil.IsSharp`) for the level `J_M = levelOf O.chosenPlace ⊥`, off the places of
+is sharp (`ThetaLift.SiegelWeil.IsSharp`) for the level `J_M = levelOf O.chosenPlace ⊥`, off the places of
 `π_M Q` and their conjugates, and its mass is `c_Ψ = O.blockMass`. -/
 lemma DescentPair.isSharp_blockDatum [WeilData E]
     (hW : (∀ i j : r, O.signs i = O.signs j) ∨ Nonempty (O.levelModulus 1).places) :
@@ -232,10 +234,10 @@ lemma DescentPair.isSharp_blockDatum [WeilData E]
     O.isSharpFn_blockFn.isSharp hW
 
 /-- The index of the level on `V`, times the sum of `|O.blockFn x|²` over the matrices `x` modulo
-`π_M Q` (`New.DescentPair.blockFn_normSq`), over the index of the level `J_M` on `W`. Divided by the
+`π_M Q` (`ThetaLift.DescentPair.blockFn_normSq`), over the index of the level `J_M` on `W`. Divided by the
 number of these matrices, it is the index of the level on `V` times the mass `c_Ψ` of the block
-datum (`New.DescentPair.stdLevelIndex_mul_blockMass`), and this is `c_Q` times a factor of the
-chosen places (`New.DescentPair.gramFactor_div_card`). -/
+datum (`ThetaLift.DescentPair.stdLevelIndex_mul_blockMass`), and this is `c_Q` times a factor of the
+chosen places (`ThetaLift.DescentPair.gramFactor_div_card`). -/
 def DescentPair.gramFactor : ℂ :=
   stdLevelIndex O.levelGroup * Nat.card (O.TwistGL r) *
     (∏ w : O.TwistIndex, (O.twistPlace w).q : ℕ) ^ (O.rankDiff * card r) / Nat.card (O.ChosenGL r)
@@ -322,6 +324,6 @@ lemma DescentPair.gramFactor_div_card :
         push_cast [fullRankProportion, placeAt, elim_inl, elim_inr]
         ring
 
-end New
+end ThetaLift
 
 end

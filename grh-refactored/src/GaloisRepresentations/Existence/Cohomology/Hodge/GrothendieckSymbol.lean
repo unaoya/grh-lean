@@ -8,42 +8,42 @@ public import GaloisRepresentations.Existence.Cohomology.Hodge.ExtSigns
 # Grothendieck's symbol [dT/T], cut-out loci and Hodge classes of points
 
 Let `k` be a field (of characteristic zero for `symbolClass_succ`). Spaces are functors `X` from
-`k`-algebras to sets. `New.Variety.HodgeH (relFreeAb U) d` is the Hodge cohomology of `X` relative
-to a subfunctor `U`, and `New.Variety.offPoints s` is the complement of a set `s` of `k`-points;
+`k`-algebras to sets. `Existence.Variety.HodgeH (relFreeAb U) d` is the Hodge cohomology of `X` relative
+to a subfunctor `U`, and `Existence.Variety.offPoints s` is the complement of a set `s` of `k`-points;
 `ComesFromPoints s K x` says that `x ∈ X(K)` is the image of some `z ∈ s`. Grothendieck's symbol
-`New.Variety.symbolClass` is a class in the Hodge cohomology of affine d-space relative to the
+`Existence.Variety.symbolClass` is a class in the Hodge cohomology of affine d-space relative to the
 complement of the origin. `[dg / g]` denotes its pull-back along a tuple of functions `g`.
 
 ## Main definitions and results
 
-* `New.Variety.CutsOutLocus X P x f` says that the elements `f i` of `R` cut out the locus of
+* `Existence.Variety.CutsOutLocus X P x f` says that the elements `f i` of `R` cut out the locus of
   `Spec R` where the point `x` of `X(R)` satisfies `P`.
-* `New.Variety.symbolClass`: the class, given by the cocycle (v, l_1, …, l_d) ↦ det(l) · dT(v).
-* `New.Variety.symbolClass_transformation`: the transformation law between the pull-backs along two
+* `Existence.Variety.symbolClass`: the class, given by the cocycle (v, l_1, …, l_d) ↦ det(l) · dT(v).
+* `Existence.Variety.symbolClass_transformation`: the transformation law between the pull-backs along two
   tuples.
-* `New.Variety.symbolClass_succ`: the class in degree d + 1 restricts to the product of the classes
+* `Existence.Variety.symbolClass_succ`: the class in degree d + 1 restricts to the product of the classes
   in degrees d and 1.
-* `New.Variety.IsPointSum`: near each `z ∈ s`, a relative class is `n z • [dg / g]` for functions
-  `g` that cut out `z`; `New.Variety.pointClass` is the image of a chosen class of multiplicity `1`.
-* `New.Variety.IsPointSum.map_eq_smul_pointClass`, `New.Variety.IsPointSum.map_eq_sum_pointClass`:
+* `Existence.Variety.IsPointSum`: near each `z ∈ s`, a relative class is `n z • [dg / g]` for functions
+  `g` that cut out `z`; `Existence.Variety.pointClass` is the image of a chosen class of multiplicity `1`.
+* `Existence.Variety.IsPointSum.map_eq_smul_pointClass`, `Existence.Variety.IsPointSum.map_eq_sum_pointClass`:
   on a separated `X`, a class with support in a finite set `s` and multiplicities `n` maps to
   `∑ z ∈ s, n z • pointClass d z`. The proof is by excision for one point and by Mayer–Vietoris for
   several.
 
 Notions from other files:
-* `New.Variety.unimodular`: The subfunctor of affine d-space of vectors whose entries generate the
+* `Existence.Variety.unimodular`: The subfunctor of affine d-space of vectors whose entries generate the
   unit ideal.
-* `New.Variety.pointMap`: The map Hom(A, −) → Y given by a point y of Y(A) (Yoneda).
-* `New.Variety.IsSeparatedFunctor`: X is separated: for x, y in X(A) there is an ideal J of A such
+* `Existence.Variety.pointMap`: The map Hom(A, −) → Y given by a point y of Y(A) (Yoneda).
+* `Existence.Variety.IsSeparatedFunctor`: X is separated: for x, y in X(A) there is an ideal J of A such
   that φ: A → B makes x and y equal exactly when φ kills J.
-* `New.Variety.HodgeTest`: a test for Hodge cohomology over k, namely a commutative k-algebra A and
+* `Existence.Variety.HodgeTest`: a test for Hodge cohomology over k, namely a commutative k-algebra A and
   a finite index set ι, standing for the pair (A, M) with M = A^ι.
-* `New.Variety.HodgeTest.sqZeroExt`: The functor sending a pair (A, M) to the square-zero extension
+* `Existence.Variety.HodgeTest.sqZeroExt`: The functor sending a pair (A, M) to the square-zero extension
   A ⊕ M, as a k-algebra.
-* `New.Variety.hodgeCoeff`: The functor (A, M) ↦ ⋀_A M to abelian groups, the coefficients.
-* `New.Variety.EtaleChart`: A chart of X: a k-algebra R with finitely many étale coordinates and a
+* `Existence.Variety.hodgeCoeff`: The functor (A, M) ↦ ⋀_A M to abelian groups, the coefficients.
+* `Existence.Variety.EtaleChart`: A chart of X: a k-algebra R with finitely many étale coordinates and a
   point of X(R) that embeds Spec R as an open subfunctor (its image is `a.locus`).
-* `New.Variety.HodgeH`: Hodge cohomology: for a functor N from k-algebras to abelian groups, Ext^q
+* `Existence.Variety.HodgeH`: Hodge cohomology: for a functor N from k-algebras to abelian groups, Ext^q
   from (A, M) ↦ N(A ⊕ M) to (A, M) ↦ ⋀_A M, in functors on pairs.
 
 ## Relation to the literature
@@ -52,16 +52,19 @@ Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` 
 `GaloisRepresentations.Existence.Cohomology.PointClass.LinearIndependence` for sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Functions cutting out a locus of points, and its complement
 
-* `New.Variety.CutsOutLocus.preimage_fieldLocus_not`: the locus where `P` fails at every field point
+* `Existence.Variety.CutsOutLocus.preimage_fieldLocus_not`: the locus where `P` fails at every field point
   pulls back to the locus where `g` is a unimodular vector.
 -/
 
@@ -141,11 +144,11 @@ end LocusEquations
 ## Grothendieck's symbol [dT/T] and its product formula
 
 A point v of (A ⊕ M)^d off the origin has a witness: a linear form l ∈ A^d with value 1 on the
-A-part of v (`New.Variety.jouanolouRel`). Points with several witnesses turn cocycles into relative
+A-part of v (`Existence.Variety.jouanolouRel`). Points with several witnesses turn cocycles into relative
 classes. The cocycle condition and the product formula are Laplace expansions
-(`New.Variety.sum_minor_eq_mul_det`).
+(`Existence.Variety.sum_minor_eq_mul_det`).
 
-* `New.Variety.symbolClass_one`: in degree 1 the class is the boundary of dT/T.
+* `Existence.Variety.symbolClass_one`: in degree 1 the class is the boundary of dT/T.
 -/
 
 section GrothendieckSymbol
@@ -221,7 +224,7 @@ lemma sum_minor_eq_mul_det (t : Matrix (Fin (d + 1)) (Fin (d + 1)) c.baseAlg)
   simp [submatrix_updateCol_succAbove]
 
 /-- The map (v, l_1, …, l_d) ↦ det(l_1, …, l_d)·ω(v), on points with d witnesses for
-`New.Variety.jouanolouRel` f, kills boundaries. This is the induced map on the cokernel. -/
+`Existence.Variety.jouanolouRel` f, kills boundaries. This is the induced map on the cokernel. -/
 def detCocycle : abCoker (boundary (jouanolouRel f) d) ⟶ hodgeCoeff :=
   abCoker.desc (detCochain ω) <|
     freeAb.hom_ext fun c ⟨⟨v, l⟩, hl_one⟩ ↦ by
@@ -474,7 +477,7 @@ variable (k : Type) [Field k] (d : ℕ)
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in
 /-- In degree 1 the symbol is a boundary: there is a form ω on the complement of the origin in 𝔸^1
-with (a) ω(a + m) = w for some w with a w = m, that is ω = dT/T, and (b) `New.Variety.symbolClass`
+with (a) ω(a + m) = w for some w with a w = m, that is ω = dT/T, and (b) `Existence.Variety.symbolClass`
 of degree 1 is the image of ω under the connecting map of 0 → ℤ[𝔸^1 ∖ 0] → ℤ[𝔸^1] → ℤ[𝔸^1]/ℤ[𝔸^1 ∖
 0] → 0. -/
 lemma symbolClass_one :
@@ -634,7 +637,7 @@ lemma snocRel.reindexWitness_comp_split (m n : ℕ) (g : Fin m → Fin n) :
 
 /-- The cochain on points (v, x) with d witnesses l for `snocRel` that sends ((v, x), l) to
 ((-1)^d det(init l) · dT(v)) ⊗ [x]. Here init l drops the last entry of each witness, dT(v) is
-`New.Variety.volumeForm` at v, and [x] is the generator of ℤ[𝔸^1] at x. -/
+`Existence.Variety.volumeForm` at v, and [x] is the generator of ℤ[𝔸^1] at x. -/
 def snocRel.detTensor : freeAb.obj (witnessed (snocRel k d) d) ⟶
     (abTensor.obj hodgeCoeff).obj (freeAb.obj (sqZeroExt ⋙ affineSpace k 1)) :=
   desc
@@ -1055,6 +1058,6 @@ lemma IsPointSum.map_eq_sum_pointClass {s : Finset (X (CommAlgCat.of k k))}
 
 end PointClass
 
-end New.Variety
+end Existence.Variety
 
 end

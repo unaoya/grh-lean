@@ -6,16 +6,18 @@ public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 
 /-! # Predicted divisibility for a truncated diagram -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset
 
 /-- The pair of heights `h` at the place `σ` and `h'` at the place `σ'` is exempt for the set `ev`
 of marked places: `h = 1`, and either `σ` is marked or `h' = 1` and `σ'` is marked. -/
-def New.IsExemptPair {Φ : Type*} (ev : Finset Φ) (σ σ' : Φ) (h h' : ℕ) : Prop :=
+def ThetaFunction.IsExemptPair {Φ : Type*} (ev : Finset Φ) (σ σ' : Φ) (h h' : ℕ) : Prop :=
   h = 1 ∧ (σ ∈ ev ∨ h' = 1 ∧ σ' ∈ ev)
 
-namespace New
+namespace ThetaFunction
 
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] (d p : ℕ) (pr : ℕ → Φ → Φ) (κ : Φ → ℕ → ℕ) (N : ℕ)
 
@@ -31,4 +33,4 @@ noncomputable def predictedDivisibility [Fact d.Prime] : ℝ :=
   gammaPrime d p * boxes κ N -
     piPrimeValuation d p * ∑' e : ℕ, @deductionAt Φ _ ((fun x y : Φ ↦ Classical.propDecidable (x = y))) d p pr κ N _ e
 
-end New
+end ThetaFunction

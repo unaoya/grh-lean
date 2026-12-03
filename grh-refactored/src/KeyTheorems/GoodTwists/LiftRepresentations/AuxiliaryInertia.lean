@@ -17,14 +17,16 @@ Source: new. The inertia relation at the auxiliary twist places for the attached
 representations, shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Matrix Polynomial Fintype GaloisRep Fact IsAlgClosed
 
@@ -75,7 +77,7 @@ lemma isSplit_twistPlace (O : DescentPair E r n) (i : O.TwistIndex) : (O.twistPl
 variable (O) in
 /-- The function `f` on the finite adelic unitary group `Gf E n`, with values in the coordinates
 `WeylIndex n O.columnCount → ℂ` of the Weyl module of weight `O.columnCount`, has the parahoric type
-(`New.HasParahoricType`) of the pair `O` at `w = O.twistPlace i`, a place of the twist of `O`.
+(`Selmer.HasParahoricType`) of the pair `O` at `w = O.twistPlace i`, a place of the twist of `O`.
 Block `0` is empty; block `1` is the complement of the range of the embedding `O.incl : r ↪ n`, with
 the trivial character; block `2` is that range, with the character `(O.tamePart w)⁻¹`. So an
 integral matrix at `w` whose reduction is block triangular multiplies `f` by `(O.tamePart w)⁻¹` of

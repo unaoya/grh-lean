@@ -10,9 +10,11 @@ Characterize rational points in a block embedding and show that the embedding ha
 and induces the topology on its domain.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 open Function G Matrix
 
@@ -47,6 +49,6 @@ lemma G.isClosedEmbedding_blockEmb : Topology.IsClosedEmbedding (blockEmb (E := 
     fun_prop
   exact h_reindex.comp h_sum
 
-end New
+end UnitaryGroups
 
 end

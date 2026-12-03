@@ -9,11 +9,13 @@ Rational coordinates conjugate by the point of a hermitian space. The matrix ent
 characterise rational points, and the forms define the adjoint of a map.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix Fintype Space
 
@@ -37,7 +39,7 @@ variable {E : Type*} [Field E] [CMType E] {ι : Type _} [Fintype ι] [DecidableE
   {ε : ι → ℤˣ} {V : Space E ι ε}
 
 /-- An adelic point lies in the group `V.Γ` of rational points if and only if all entries of its
-matrix in rational coordinates come from `E` under the diagonal embedding `New.toAdele`. -/
+matrix in rational coordinates come from `E` under the diagonal embedding `NumberFields.toAdele`. -/
 lemma Space.mem_Gamma_iff_ratCoordMatrix {g : G E ε} :
     g ∈ V.Γ ↔ ∀ i k : ι, V.ratCoordMatrix g i k ∈ toAdele.range :=
   mem_Gamma_iff_range _
@@ -65,6 +67,6 @@ noncomputable def Space.formAdjoint (y : Matrix ι' ι (𝔸 E)) : Matrix ι ι'
 
 end Adjoint
 
-end New
+end UnitaryGroups
 
 end

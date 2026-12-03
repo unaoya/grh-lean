@@ -7,32 +7,34 @@ public import Foundations.LinearAlgebra.Base
 
 General lemmas of measure and integration, and the notion of an idempotent kernel on a group.
 
-* `New.IsBoundedMeasurable`: a strongly measurable function whose norm is bounded by a constant.
+* `Analysis.IsBoundedMeasurable`: a strongly measurable function whose norm is bounded by a constant.
 * `MeasureTheory.MeasurePreserving.integral_integral_comp`: Fubini's theorem along a
   measure-preserving map from a product; `MeasureTheory.MeasurePreserving.fubini` adds the
   integrability on the product.
-* `New.integrable_integral_skew_product`, `New.integral_integral_skew_product`: Fubini's theorem
+* `Analysis.integrable_integral_skew_product`, `Analysis.integral_integral_skew_product`: Fubini's theorem
   after a substitution that preserves the measure on the space where it acts;
-  `New.integral_skew_product` is the conjunction of the two.
-* `New.integral_smul_integral_swap`, `New.integral_smul_integral_eq_integral_conv_smul`: the
+  `Analysis.integral_skew_product` is the conjunction of the two.
+* `Analysis.integral_smul_integral_swap`, `Analysis.integral_smul_integral_eq_integral_conv_smul`: the
   integral `∫ x, k x • ∫ g, α g • F (j x * g)`, for `g` in a group, in the opposite order and as a
-  pairing with a convolution; `New.integral_conv` is the conjunction of the two.
-* `New.IsIdempotentKernel`: a continuous integrable function `e` on a group with
+  pairing with a convolution; `Analysis.integral_conv` is the conjunction of the two.
+* `Analysis.IsIdempotentKernel`: a continuous integrable function `e` on a group with
   `e g⁻¹ = conj (e g)`, `e 1 ≠ 0` and `∫ e z * e ((z * x)⁻¹ * y) dz = e x⁻¹ / e 1 * e y`; in
-  particular `e * e = e` (`New.IsIdempotentKernel.convolution_self`).
+  particular `e * e = e` (`Analysis.IsIdempotentKernel.convolution_self`).
 
 ## Relation to the literature
 
 The results of this file are standard. The lemmas on iterated integrals and on convolution on a
-group are forms of Fubini's theorem, and `New.sq_lintegral_le` is the Cauchy–Schwarz inequality for
+group are forms of Fubini's theorem, and `Analysis.sq_lintegral_le` is the Cauchy–Schwarz inequality for
 lower integrals, deduced from Hölder's inequality.
 -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
 open MeasureTheory ENNReal ComplexConjugate
 
-namespace New
+namespace Analysis
 
 variable {Z W X : Type*} [MeasurableSpace Z] [MeasurableSpace W]
   {μ : Measure Z} {ν : Measure W} [NormedAddCommGroup X] {F : Z → X}
@@ -226,4 +228,4 @@ lemma IsIdempotentKernel.convolution_self (h : IsIdempotentKernel e) (y : G) :
     ∫ z : G, e z * e (z⁻¹ * y) = e y := by
   simpa [h.apply_one_ne_zero] using h.convolution_eq 1 y
 
-end New
+end Analysis

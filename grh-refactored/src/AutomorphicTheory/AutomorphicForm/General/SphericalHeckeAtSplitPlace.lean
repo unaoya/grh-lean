@@ -8,11 +8,13 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelFor
 # Spherical Hecke operators at split places away from a chosen set
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Gf Matrix MonoidAlgebra Representation Module
 
@@ -67,6 +69,6 @@ lemma splitHeckeElement_spec {W : Type} [AddCommGroup W] [Module ℂ W]
   rw [asAlgebraHom_mapDomain]
   simp [heckeSplit, heckeGL, heckeFun_eq_sum_toFinset, one_def]
 
-end New
+end AutomorphicForm
 
 end

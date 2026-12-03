@@ -16,28 +16,28 @@ characters are also base changed along the norm.
 
 ## Main definitions and results
 
-* `New.AutChar.L`: the Euler product of the base change, without the factors at `S ∪ S̄`.
-* `New.AutChar.HasWeight.L_ne_zero`: for `e ≠ 0` and `S` finite, this `L`-function does not vanish
+* `ClassField.AutChar.L`: the Euler product of the base change, without the factors at `S ∪ S̄`.
+* `ClassField.AutChar.HasWeight.L_ne_zero`: for `e ≠ 0` and `S` finite, this `L`-function does not vanish
   at real `s ≥ 1`.
-* `New.AutChar.HasWeight.toAlgebraic`: the algebraic Hecke character
-  `ν(x / x̄) υ(x)^{-k} |x|^{j - k/2}`, with `υ` the splitting character of `New.SplittingChar`.
-* `New.Variety.exists_twist_algHeckeChar`: twisting ρ by ω, controlled at the places w where ω is
+* `ClassField.AutChar.HasWeight.toAlgebraic`: the algebraic Hecke character
+  `ν(x / x̄) υ(x)^{-k} |x|^{j - k/2}`, with `υ` the splitting character of `ClassField.SplittingChar`.
+* `Selmer.Variety.exists_twist_algHeckeChar`: twisting ρ by ω, controlled at the places w where ω is
   unramified and its type is one natural number d. The twist is by χ^d·μ, with χ the cyclotomic
   character and μ the ℓ-adic avatar of ω|·|^(−d), whose type vanishes over w.
 
 Notions from other files:
-* `New.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
+* `ClassField.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
   the CM field E, trivial on elements coming from E.
-* `New.HeckeChar`: The group of unitary Hecke characters of E: continuous circle-valued characters
+* `ClassField.HeckeChar`: The group of unitary Hecke characters of E: continuous circle-valued characters
   of the idele group trivial on principal ideles.
-* `New.IsHeckeOfType`: The character ψ of the finite ideles is the finite part of a Hecke character
+* `ClassField.IsHeckeOfType`: The character ψ of the finite ideles is the finite part of a Hecke character
   of type n: its kernel is open and ψ(x) ∏_w (Φ_w(x)/|Φ_w(x)|)^{n_w} = 1 on K^×.
-* `New.IsHeckeOfType.toAlgebraic`: the algebraic character `ψ |·|^{k/2}` of infinity type `m`, for
+* `ClassField.IsHeckeOfType.toAlgebraic`: the algebraic character `ψ |·|^{k/2}` of infinity type `m`, for
   `ψ` of type `m (Φ w) - m (Φ̄ w)` with `m (Φ w) + m (Φ̄ w) = k` at every infinite place `w`.
-* `New.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
+* `ClassField.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
   trivial, and μ(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) whenever u has integral finite part.
-* `New.heckeCoeff` φ S: the value of φ at the chosen uniformiser at v for v outside S, and 0 for v
-  in S; `New.eulerProd` a is the Euler product ∏_v (1 - a_v q_v^(-s))⁻¹.
+* `ClassField.heckeCoeff` φ S: the value of φ at the chosen uniformiser at v for v outside S, and 0 for v
+  in S; `ClassField.eulerProd` a is the Euler product ∏_v (1 - a_v q_v^(-s))⁻¹.
 
 ## Relation to the literature
 
@@ -46,11 +46,22 @@ Known; see `NumberTheory.ClassField.HeckeL.ContinuationAtOne`,
 for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace Weil.WeilData
+end Weil.WeilData
+namespace ClassField.AutChar
+end ClassField.AutChar
+namespace ClassField.AlgHeckeChar
+end ClassField.AlgHeckeChar
+namespace Selmer.Variety
+end Selmer.Variety
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Selmer
 
 /-!
 ## Base change of U(1) characters: L-function and algebraicity
@@ -67,7 +78,8 @@ open WeilData Finset Complex Real Variety
 
 variable {E : Type _} [Field E] [CMType E] {e : NumberField.InfinitePlace E → ℤ} (ν : AutChar E)
 
-lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) :
+open Weil.WeilData in
+lemma _root_.Weil.WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) :
     CharUnramifiedAt υ.finPart v := by
   simp_all only [CharUnramifiedAt, HeckeChar.finPart, ContinuousMonoidHom.coe_toMonoidHom,
     MonoidHom.mk'_apply, MonoidHom.coe_comp, MonoidHom.coe_ofClass, Function.comp_apply,
@@ -76,12 +88,16 @@ lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) :
     norm_one, ofReal_one, one_ne_zero, div_self, prod_const_one, locIdele_apply_self, WithZero.log_one,
     neg_zero, zpow_ofNat, pow_zero, mul_one, Units.mk0_one]
 
+open ClassField.AutChar in
 /-- The Euler product of the character `x ↦ ν (x / x̄)` of `E`, without the factors at `S ∪ S̄`.
 It is the partial Hecke `L`-function if `S ∪ S̄` contains the ramified places. -/
-def AutChar.L (S : Set (FinPlace E)) : ℝ → ℂ :=
+def _root_.ClassField.AutChar.L (S : Set (FinPlace E)) : ℝ → ℂ :=
   eulerProd (heckeCoeff ν.baseChange.finPart (Set.conjClosure S))
 
-namespace AutChar.HasWeight
+section  -- declarations of `ClassField.AutChar`
+open ClassField.AutChar
+section  -- declarations of `ClassField.AutChar.HasWeight`
+open ClassField.AutChar.HasWeight
 
 variable {ν} {S : Set (FinPlace E)}
   {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ} [h : ν.HasWeight e ψ]
@@ -91,7 +107,7 @@ include h
 
 /-- Let `ν` have weight `e`. At an idele `y` with finite part `1`, the Hecke character
 `y ↦ ν(y / ȳ) υ(y) ^ (-k)` takes the value `∏ w, (y_w / |y_w|) ^ (2 e_w - k)`. -/
-lemma baseChange_mul_upsilon_zpow_inv_apply [WeilData E] (k : ℤ) (y : (𝔸 E)ˣ)
+lemma _root_.ClassField.AutChar.HasWeight.baseChange_mul_upsilon_zpow_inv_apply [WeilData E] (k : ℤ) (y : (𝔸 E)ˣ)
     (hy_fin : (y : 𝔸 E).2 = 1) :
     ((ν.baseChange * (υ ^ k)⁻¹).val y : ℂ) =
       ∏ w : NumberField.InfinitePlace E, ((y : 𝔸 E).1 w / ‖(y : 𝔸 E).1 w‖) ^ (2 * e w - k) := by
@@ -114,15 +130,15 @@ lemma baseChange_mul_upsilon_zpow_inv_apply [WeilData E] (k : ℤ) (y : (𝔸 E)
 
 /-- Let `ν` have weight `e ≠ 0` and some tame part, and let `S` be finite. Then the `L`-function of
 `x ↦ ν(x / x̄)` without the factors at `S ∪ S̄` does not vanish at any real `s ≥ 1` (at `s = 1`
-its value is the limit from the right, see `New.eulerProd`). -/
-lemma L_ne_zero (hS : S.Finite) (he : e ≠ 0) {s : ℝ} (hs : 1 ≤ s) : ν.L S s ≠ 0 := by
+its value is the limit from the right, see `ClassField.eulerProd`). -/
+lemma _root_.ClassField.AutChar.HasWeight.L_ne_zero (hS : S.Finite) (he : e ≠ 0) {s : ℝ} (hs : 1 ≤ s) : ν.L S s ≠ 0 := by
   -- The square of the base change has a nonzero type at infinity, so it is not trivial.
   exact h.isHeckeOfType.eulerProd_ne_zero hS.conjClosure
     ((h.isHeckeOfType.pow 2).ne_one (by positivity)) hs
 
 /-- If the tame part `ψ` of `ν` is trivial at `w` and at `w̄`, the base change of `ν` is unramified
 at `w`. -/
-lemma charUnramifiedAt (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
+lemma _root_.ClassField.AutChar.HasWeight.charUnramifiedAt (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
     CharUnramifiedAt ν.baseChange.finPart w := by
   -- By `exists_baseChange_finPart_locIdele` the value at a local unit `x` is `ψ w` at the reduction
   -- of `x / x̄`, a unit.
@@ -134,7 +150,7 @@ lemma charUnramifiedAt (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
 /-- Let `ν` have weight `e` and tame part `ψ`, with `ψ w` and `ψ w̄` trivial. Then the Hecke
 character `x ↦ ν (x / x̄)` takes mutually inverse values at the chosen uniformisers at `w̄` and at
 `w`. -/
-lemma atUniformizer_star (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
+lemma _root_.ClassField.AutChar.HasWeight.atUniformizer_star (hψ_w : ψ w = 1) (hψ_star : ψ (star w) = 1) :
     ν.baseChange.atUniformizer (star w) = (ν.baseChange.atUniformizer w)⁻¹ := by
   have h_unr : CharUnramifiedAt ν.baseChange.finPart (star w) :=
     h.charUnramifiedAt hψ_star (by rwa [star_star])
@@ -156,7 +172,7 @@ trivial on E. Suppose ν has weight `e` and tame part `ψ`: almost all residue c
 trivial, and ν(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) whenever u has integral finite part. If
 ψ_v = 1 for all v ∉ S, then `ν⁻¹` and `ν` have the same `L`-function without the factors at
 `S ∪ S̄`. -/
-theorem L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν.L S := by
+theorem _root_.ClassField.AutChar.HasWeight.L_inv (hS : ∀ v : FinPlace E, v ∉ S → ψ v = 1) : ν⁻¹.L S = ν.L S := by
   -- The Euler factor of `ν⁻¹` at `v` is that of `ν` at `star v`: both coefficients are `0` on
   -- `S ∪ S̄`, and outside it conjugation of the prime inverts the value of the base change.
   let c : FinPlace E → ℂ := heckeCoeff ν.baseChange.finPart S.conjClosure
@@ -189,7 +205,7 @@ variable [WeilData E] (k j : ℤ)
 open scoped Classical in
 /-- For a character ν of U(1)(𝔸) of weight e, the algebraic Hecke character ν(x/x̄) υ(x)^{−k}
 |x|^{j−k/2}, of infinity type j + e − k on the CM type, j − e on its conjugate. -/
-def toAlgebraic : AlgHeckeChar E :=
+def _root_.ClassField.AutChar.HasWeight.toAlgebraic : AlgHeckeChar E :=
   IsHeckeOfType.toAlgebraic (k := 2 * j - k)
     (m :=
       fun σ ↦
@@ -208,23 +224,24 @@ def toAlgebraic : AlgHeckeChar E :=
 
 /-- The algebraic character made from `ν` is unramified at `w` if the tame part of `ν` is trivial at
 `w` and at `w̄` (the section hypotheses `hψ_w`, `hψ_star`). -/
-lemma charUnramifiedAt_toAlgebraic : CharUnramifiedAt (h.toAlgebraic k j).val.fst w := by
+lemma _root_.ClassField.AutChar.HasWeight.charUnramifiedAt_toAlgebraic : CharUnramifiedAt (h.toAlgebraic k j).val.fst w := by
   -- The three factors `baseChange ν`, `υ` and the absolute value are each trivial on a local unit
   -- `u`.
   intro u hu
   ext
   simp [toAlgebraic, h.charUnramifiedAt hψ_w hψ_star u hu, charUnramifiedAt_upsilon w u hu, hu]
 
-end AutChar.HasWeight
+end
+end
 
 end AutCharLFunction
 
 /-!
 ## Base change of algebraic Hecke characters and twists of parallel type
 
-An element ω of `New.AlgHeckeChar` E is a pair (θ, n). Here θ = ω.1.1 is a character of the finite
+An element ω of `ClassField.AlgHeckeChar` E is a pair (θ, n). Here θ = ω.1.1 is a character of the finite
 ideles with open kernel, n = ω.1.2.toAdd is its type, and θ(x) = ∏_σ σ(x)^(−n_σ) on E^×.
-`New.GaloisRep.IsSphericalAbove` ρ R J w P says that above w, ρ is unramified or crystalline, its
+`PadicHodge.GaloisRep.IsSphericalAbove` ρ R J w P says that above w, ρ is unramified or crystalline, its
 jump multiplicities are related to J by R, and P kills every geometric Frobenius.
 -/
 
@@ -253,9 +270,10 @@ lemma prod_norm_zpow [Algebra K₀ E] (x : E) (n : (K₀ →+* ℂ) → ℤ) :
   exact (prod_equiv extensions _ (fun τ ↦ τ x ^ n s)
     fun σ ↦ congrArg (fun t ↦ σ.val x ^ n t) σ.prop).symm
 
+open ClassField.AlgHeckeChar in
 /-- Base change `ω ∘ N` to `E` of an algebraic Hecke character `ω` of `K₀`; its exponent at an
 embedding `σ` of `E` is that of `ω` at `σ|K₀`. -/
-noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) :
+noncomputable def _root_.ClassField.AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) :
     AlgHeckeChar E where
   val :=
     (ω.1.1.comp (Units.map (adeleNorm K₀ E)),
@@ -270,8 +288,9 @@ noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K�
       _ = ∏ s : K₀ →+* ℂ, s (Algebra.norm K₀ x.1) ^ (-ω.1.2.toAdd s) := ω.2.2 _
       _ = _ := prod_norm_zpow x.1 _
 
+open MatrixAlgebra.Selmer NumberFields.Selmer in
 @[fun_prop]
-lemma Selmer.continuous_cyclotomicCharIn :
+lemma continuous_cyclotomicCharIn :
   Continuous (cyclotomicCharIn (Γ := Gal(Ω/E)) (PadicAlgCl ℓ) Ω ℓ) :=
   (continuous_algebraMap ℤ_[ℓ] (PadicAlgCl ℓ)).units_map.comp (continuous_cyclotomicChar ℓ)
 
@@ -331,7 +350,7 @@ lemma hasJumpsAt_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ] (μ : Gal(Ω/
 of Ω, and let s be such that s⁻¹ stabilises A and acts as x ↦ x^q modulo its maximal ideal, with
 q ≠ 0. If X − q^d c kills s at A for the one-dimensional representation μ, then X − c kills s at A
 for χ_ℓ^d · μ, where χ_ℓ is the ℓ-adic cyclotomic character. "P kills s at A" (`PolyKillsAt`) means
-P(r(s)) = 0 when ℓ is a unit at A, and otherwise the Weil-pair condition `New.Period.IsKilledBy`
+P(r(s)) = 0 when ℓ is a unit at A, and otherwise the Weil-pair condition `PadicHodge.Period.IsKilledBy`
 along every local datum at A. -/
 lemma polyKillsAt_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
     (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ) (A : ClosurePlace) (d : ℕ) (s : Gal(Ω/E)) (q : ℕ)
@@ -378,6 +397,7 @@ lemma map_heckePoly {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (q N 
     (heckePoly q N t).map f = heckePoly q N (f ∘ t) := by
   simp [heckePoly, Polynomial.map_sum]
 
+open AutomorphicForm.Variety ClassField.Variety Existence.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let ω be an algebraic Hecke character of the CM field E of type n, and let ι = ιℓ be the fixed
 isomorphism of ℂ with the algebraic closure of ℚ_ℓ. For continuous ρ there is a continuous ρ' (in
 the proof, a twist of ρ) with the following property at every finite place w where ω is unramified
@@ -444,6 +464,6 @@ lemma Variety.exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHecke
 
 end HeckeTwist
 
-end New
+end Selmer
 
 end

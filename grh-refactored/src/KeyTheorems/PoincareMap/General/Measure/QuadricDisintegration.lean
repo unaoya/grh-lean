@@ -34,12 +34,18 @@ Source: undetermined. General facts on disintegrations of measures along hermiti
 reference is recorded here.
 -/
 
-@[expose] public section
-
-open New
+open Analysis MatrixAlgebra
 
 namespace PoincareMap.Floors
-open New.Floors
+end PoincareMap.Floors
+namespace PoincareMap.Floors.TraceOne
+end PoincareMap.Floors.TraceOne
+
+@[expose] public section
+
+
+namespace PoincareMap.Floors
+open MatrixAlgebra.Floors
 
 /-- A choice of an element τ = `element` with τ + τ̄ = 1 in a commutative ring with involution. -/
 class TraceOne (A : Type*) [CommRing A] [StarRing A] where

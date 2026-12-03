@@ -10,14 +10,14 @@ For the data `D` and an infinite place `v`, the file defines the mass `sph_l` of
 `ℂ ^ l` and the product `fr_v = N ^ k sph_{k+1} ⋯ sph_r`. By the approximate formula for the ratio
 of masses in consecutive ranks, the product of the `fr_v` over the infinite places is at most
 `N ^ (k f) mass_k / mass_r` up to a factor close to one, where `f` is the number of infinite places
-and `mass_l` is the mass `New.mass` in rank `l`.
+and `mass_l` is the mass `UnitaryGroups.mass` in rank `l`.
 
 ## Main definitions and results
 
 * `New.Data.unitSphereMass`, `New.Data.frameMass`: the numbers `sph_l` and `fr_v`.
 * `New.Data.prod_frameMass_mul_le`: the upper bound for the product of the `fr_v`.
 * `New.Data.prod_frameMass_mul_openCellConst_eq`: the product of the `fr_v` in terms of the
-  constants `PoincareMap.BesselSeriesData.siegelConst` and `New.Shape.openCellConst`.
+  constants `PoincareMap.BesselSeriesData.siegelConst` and `MatrixAlgebra.Shape.openCellConst`.
 
 Notions from other files:
 * `New.Data`: the data: a CM field `E` with `f` infinite places (the type `D.Φ`) and root
@@ -25,11 +25,13 @@ Notions from other files:
   `N`, a weight `b`, the length `x` of the prime sum, and ranks `r = k + 2 ϱ + 1`.
 * `New.Data.shape`: the shape of the hermitian space `Y₀` of rank `r`, which is the sum of `ϱ`
   hyperbolic planes, a space `X₀` of rank `k` and a line.
-* `New.mass E l`: the mass of the genus of the standard hermitian lattice `O_E ^ l`.
+* `UnitaryGroups.mass E l`: the mass of the genus of the standard hermitian lattice `O_E ^ l`.
 * `PoincareMap.BesselSeriesData.siegelConst`: `c_S = (π ^ k / ((k - 1)! N ^ k)) ^ f |disc E| ^ (1/4) vol(Ô) ^ k`.
-* `New.Shape.openCellConst`: `c_G = vol U(k) (2 π ^ k / (k - 1)!) / vol U(r)`.
-* `New.volÔ E`: the volume `vol(Ô) = (2 / rd) ^ f` of the integral finite adeles.
+* `MatrixAlgebra.Shape.openCellConst`: `c_G = vol U(k) (2 π ^ k / (k - 1)!) / vol U(r)`.
+* `NumberFields.volÔ E`: the volume `vol(Ô) = (2 / rd) ^ f` of the integral finite adeles.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

@@ -19,18 +19,18 @@ determinants.
 
 ## Main definitions and results
 
-* `New.strongIntegral`: the operator `x ↦ ∫ y, F y x ∂μ`, when this map is a bounded operator.
-* `New.DiscreteSeries.IsAnalyticFamily`: the map x ↦ f(x, ·) into the Banach space C(K, ℂ) is
+* `Analysis.strongIntegral`: the operator `x ↦ ∫ y, F y x ∂μ`, when this map is a bounded operator.
+* `Analysis.DiscreteSeries.IsAnalyticFamily`: the map x ↦ f(x, ·) into the Banach space C(K, ℂ) is
   analytic at a point.
-* `New.DiscreteSeries.IsAnalyticFamily.analyticAt_integral`: then x ↦ ∫ f(x, k) dμ(k) is analytic,
+* `Analysis.DiscreteSeries.IsAnalyticFamily.analyticAt_integral`: then x ↦ ∫ f(x, k) dμ(k) is analytic,
   for a finite Borel measure μ.
-* `New.analyticAt_of_eventually_differentiableAt`: a map between finite-dimensional complex spaces
+* `Analysis.analyticAt_of_eventually_differentiableAt`: a map between finite-dimensional complex spaces
   that is differentiable near p is analytic at p.
-* `New.eventually_differentiableAt_integral`: an integral of holomorphic functions of a parameter in
+* `Analysis.eventually_differentiableAt_integral`: an integral of holomorphic functions of a parameter in
   a finite-dimensional space, dominated by an integrable function, is holomorphic.
-* `New.hua_integral_le`: Hua's bound for the integral of a negative power of `|det (M + Yᴴ Y)|`,
+* `Analysis.hua_integral_le`: Hua's bound for the integral of a negative power of `|det (M + Yᴴ Y)|`,
   where `Y = X S + A`, over the rows of `X`, one row at a time;
-  `New.lintegral_norm_det_add_inv_pow_le` is a cruder form for `Y = S X + c` and at least seven
+  `Analysis.lintegral_norm_det_add_inv_pow_le` is a cruder form for `Y = S X + c` and at least seven
   columns.
 
 ## Relation to the literature
@@ -41,6 +41,11 @@ Analysis of Functions of Several Complex Variables in the Classical Domains, AMS
 -/
 
 /-! ## The strong integral of a family of bounded operators -/
+
+open Analysis MatrixAlgebra
+
+namespace Analysis.DiscreteSeries
+end Analysis.DiscreteSeries
 
 @[expose] public section
 
@@ -53,13 +58,13 @@ variable {Y X Z : Type*} [MeasurableSpace Y] [NormedAddCommGroup X] [NormedSpace
   (μ : Measure Y) (F : Y → X →L[ℂ] Z)
 
 /-- The strong integral of a family `F` of bounded operators. If some bounded operator agrees
-with the map `x ↦ ∫ y, F y x ∂μ`, this is that operator (`New.strongIntegral_apply_of_exists`;
+with the map `x ↦ ∫ y, F y x ∂μ`, this is that operator (`Analysis.strongIntegral_apply_of_exists`;
 `invFun (⇑)` picks a preimage under the coercion from operators to functions); otherwise it is an
 unspecified operator. The first case holds when every `y ↦ F y x` is integrable and the spaces are
-complete (`New.integratedOperator_apply`, `New.strongIntegral_apply`). -/
-noncomputable def New.strongIntegral : X →L[ℂ] Z := invFun (⇑) fun x ↦ ∫ y : Y, F y x ∂μ
+complete (`Analysis.integratedOperator_apply`, `Analysis.strongIntegral_apply`). -/
+noncomputable def Analysis.strongIntegral : X →L[ℂ] Z := invFun (⇑) fun x ↦ ∫ y : Y, F y x ∂μ
 
-lemma New.rep_apply_apply {G : Type*} [Monoid G] (ρ : G →* X →L[ℂ] X) (g h : G) (v : X) :
+lemma Analysis.rep_apply_apply {G : Type*} [Monoid G] (ρ : G →* X →L[ℂ] X) (g h : G) (v : X) :
     ρ g (ρ h v) = ρ (g * h) v := by
   simp
 
@@ -71,7 +76,7 @@ lemma HasDerivAt.map_clm {f : ℝ → X} {f' : X} {t : ℝ} (hf : HasDerivAt f f
 
 /-- If some bounded operator agrees at every point with the map `x ↦ ∫ y, F y x ∂μ`, then so does
 the strong integral of `F`. -/
-lemma New.strongIntegral_apply_of_exists
+lemma Analysis.strongIntegral_apply_of_exists
     (h_exists : ∃ A : X →L[ℂ] Z, ∀ x : X, A x = ∫ y : Y, F y x ∂μ) (x : X) :
     strongIntegral μ F x = ∫ y : Y, F y x ∂μ := by
   obtain ⟨A, hA⟩ := h_exists
@@ -79,7 +84,7 @@ lemma New.strongIntegral_apply_of_exists
 
 /-- Integrate a family of bounded operators whose evaluations are integrable. The closed
 graph theorem supplies continuity for the map into the space of integrable functions. -/
-noncomputable def New.integratedOperator [CompleteSpace X] [CompleteSpace Z]
+noncomputable def Analysis.integratedOperator [CompleteSpace X] [CompleteSpace Z]
     (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) : X →L[ℂ] Z := by
   -- The linear map `T : X → L¹(μ, Z)`, `x ↦ fun y ↦ F y x`, has a closed graph, so it is bounded.
   let T : X →ₗ[ℂ] Lp Z 1 μ :=
@@ -101,7 +106,7 @@ noncomputable def New.integratedOperator [CompleteSpace X] [CompleteSpace Z]
   exact L1.integralCLM' ℂ ∘L .ofSeqClosedGraph h_closed
 
 /-- Evaluation of the integrated operator is integration of the evaluations. -/
-lemma New.integratedOperator_apply [CompleteSpace X] [CompleteSpace Z]
+lemma Analysis.integratedOperator_apply [CompleteSpace X] [CompleteSpace Z]
     (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) (v : X) :
     integratedOperator μ F h_int v = ∫ y : Y, F y v ∂μ := by
   change L1.integralCLM' ℂ ((h_int v).toL1) = ∫ y : Y, F y v ∂μ
@@ -109,7 +114,7 @@ lemma New.integratedOperator_apply [CompleteSpace X] [CompleteSpace Z]
 
 /-- For Banach spaces `X`, `Z` and a family `F` of bounded operators such that `y ↦ F y x` is
 integrable for every `x`, the strong integral sends `x` to `∫ y, F y x ∂μ`. -/
-lemma New.strongIntegral_apply [CompleteSpace X] [CompleteSpace Z]
+lemma Analysis.strongIntegral_apply [CompleteSpace X] [CompleteSpace Z]
     (h_int : ∀ x : X, Integrable (fun y : Y ↦ F y x) μ) (x : X) :
     strongIntegral μ F x = ∫ y : Y, F y x ∂μ :=
   strongIntegral_apply_of_exists μ F ⟨_, integratedOperator_apply μ F h_int⟩ x
@@ -120,11 +125,11 @@ end OperatorIntegral
 ## Analytic maps into C(K, ℂ) and analyticity of differentiable maps
 
 The idea is Cauchy's formula in one coordinate at a time, the circle being adjoined to K.
-The strong integral `New.strongIntegral` serves here as the functional f ↦ ∫ f dμ on C(K, ℂ)
-(`New.strongIntegral_eval`).
+The strong integral `Analysis.strongIntegral` serves here as the functional f ↦ ∫ f dμ on C(K, ℂ)
+(`Analysis.strongIntegral_eval`).
 -/
 
-namespace New
+namespace Analysis
 
 open MeasureTheory Metric ContinuousMap Module Real Finset AbstractMeasure
 
@@ -133,18 +138,20 @@ variable {E F K : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimen
   {f : E → K → ℂ}
 
 /-- Let μ be a finite Borel measure on a compact R₁ space K. The strong integral of the evaluation
-functionals `evalCLM ℂ k : g ↦ g k` (see `New.strongIntegral`) sends a continuous f : K → ℂ to
+functionals `evalCLM ℂ k : g ↦ g k` (see `Analysis.strongIntegral`) sends a continuous f : K → ℂ to
 ∫ f dμ. -/
 lemma strongIntegral_eval {mK : MeasurableSpace K} [BorelSpace K] (μ : Measure K)
     [IsFiniteMeasure μ] [R1Space K] (f : C(K, ℂ)) :
     strongIntegral μ (evalCLM ℂ) f = ∫ k : K, f k ∂μ :=
   strongIntegral_apply μ (evalCLM ℂ) (fun g ↦ (g.memLp μ ℂ).integrable le_rfl) f
 
+open MatrixAlgebra.DiscreteSeries in
 /-- f : E → K → ℂ agrees near a with a map from E to the Banach space C(K, ℂ) that is analytic
 at a. -/
 def DiscreteSeries.IsAnalyticFamily (f : E → K → ℂ) (a : E) : Prop :=
   ∃ g : E → C(K, ℂ), AnalyticAt ℂ g a ∧ ∀ᶠ x : E in nhds a, g x = f x
 
+open MatrixAlgebra.DiscreteSeries in
 omit [FiniteDimensional ℂ E] in
 /-- Let E be a complex normed space, K a compact R₁ space and μ a finite Borel
 measure on K. If x ↦ f(x, ·) is analytic at p ∈ E as a map to C(K, ℂ) (`IsAnalyticFamily f p`), then
@@ -259,7 +266,7 @@ lemma isAnalyticFamily_of_continuousAt_of_differentiableAt [R1Space K] {f : E �
 /-- Let E be a finite-dimensional complex normed space, K a compact R₁ space and f : E → K → ℂ. If,
 for all x near p ∈ E and all k ∈ K, f is jointly continuous at (x, k) and f(·, k) is complex
 differentiable at x, then x ↦ f(x, ·) is analytic at p as a map to C(K, ℂ). The two hypotheses of
-`New.isAnalyticFamily_of_continuousAt_of_differentiableAt` are here joined in one. -/
+`Analysis.isAnalyticFamily_of_continuousAt_of_differentiableAt` are here joined in one. -/
 lemma isAnalyticFamily_of_differentiable [R1Space K]
     (hf : ∀ᶠ x : E in nhds p, ∀ k : K,
       ContinuousAt f.uncurry (x, k) ∧ DifferentiableAt ℂ (fun z : E ↦ f z k) x) :
@@ -267,6 +274,7 @@ lemma isAnalyticFamily_of_differentiable [R1Space K]
   isAnalyticFamily_of_continuousAt_of_differentiableAt (hf.mono fun _ hx k ↦ (hx k).1)
     (hf.mono fun _ hx k ↦ (hx k).2)
 
+open MatrixAlgebra.DiscreteSeries in
 /-- Let E be a finite-dimensional complex normed space and F a complex normed space. If ι : K → F is
 continuous, K is compact and R₁, and Θ is analytic at (p, ι k) for every k, then x ↦ Θ(x, ι ·) is
 analytic at p ∈ E as a map to C(K, ℂ), that is, an `IsAnalyticFamily` at p. -/
@@ -314,7 +322,7 @@ lemma hasFDerivAt_mvPolynomial_eval {ι : Type*} [Fintype ι] (P : MvPolynomial 
     simpa [add_smul, sum_add_distrib, Pi.single_apply, mul_smul, ← smul_sum, apply_ite] using
       hP.fun_mul (hasFDerivAt_apply i x)
 
-end New
+end Analysis
 
 /-! ## The Schwarz lemma, holomorphic parameter integrals, Mellin integrals -/
 
@@ -327,7 +335,7 @@ variable {E F X : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCo
 
 /-- A map P between complex normed spaces that is complex differentiable at 0 and satisfies
 P(w + w) = P(w) + P(w) for all w equals its derivative at 0, so is ℂ-linear. -/
-lemma New.eq_fderiv_of_double (P : E → F) (hP : DifferentiableAt ℂ P 0)
+lemma Analysis.eq_fderiv_of_double (P : E → F) (hP : DifferentiableAt ℂ P 0)
     (h_double : ∀ w : E, P (w + w) = P w + P w) (w : E) :
     P w = fderiv ℂ P 0 w := by
   -- The difference quotients `2 ^ n • (P ((2 ^ n)⁻¹ • w) - P 0)` tend to the derivative at `0`,
@@ -347,7 +355,7 @@ lemma New.eq_fderiv_of_double (P : E → F) (hP : DifferentiableAt ℂ P 0)
 /-- Schwarz lemma, at the centre of a ball: if a map f between complex normed spaces is complex
 differentiable and of norm at most B on the open ball of radius r about c, then
 ‖f(z) − f(c)‖ ≤ (2B/r)·‖z − c‖ for z in that ball. -/
-lemma New.norm_sub_le_of_holomorphic_bdd {f : E → F} {c : E} {r B : ℝ}
+lemma Analysis.norm_sub_le_of_holomorphic_bdd {f : E → F} {c : E} {r B : ℝ}
     (hf_diff : DifferentiableOn ℂ f (ball c r)) (hf_bound : ∀ w ∈ ball c r, ‖f w‖ ≤ B) {z : E}
     (hz : z ∈ ball c r) :
     ‖f z - f c‖ ≤ 2 * B / r * ‖z - c‖ := by
@@ -359,7 +367,7 @@ lemma New.norm_sub_le_of_holomorphic_bdd {f : E → F} {c : E} {r B : ℝ}
 
 /-- A family `A` of bounded operators on a finite-dimensional space `E` is a.e. strongly measurable
 if `x ↦ A x y` is so for every vector `y`. -/
-lemma New.aestronglyMeasurable_clm_of_apply [FiniteDimensional ℂ E] {A : X → E →L[ℂ] F}
+lemma Analysis.aestronglyMeasurable_clm_of_apply [FiniteDimensional ℂ E] {A : X → E →L[ℂ] F}
     (hA : ∀ y : E, AEStronglyMeasurable (fun x : X ↦ A x y) μ) :
     AEStronglyMeasurable A μ := by
   -- With a basis `b` of `E`, the operator `A x` is the sum of the rank-one operators
@@ -376,7 +384,7 @@ lemma New.aestronglyMeasurable_clm_of_apply [FiniteDimensional ℂ E] {A : X →
 Let each `f w : X → F` be a.e. strongly measurable for the measure `μ`, and for all `w` near `z`
 and all `x` let `f · x` be complex differentiable at `w` with `‖f w x‖ ≤ g x`, `g` integrable.
 Then `w ↦ ∫ f w x dμ` is differentiable at all `w` near `z`. -/
-lemma New.eventually_differentiableAt_integral {f : E → X → F} {z : E} {g : X → ℝ}
+lemma Analysis.eventually_differentiableAt_integral {f : E → X → F} {z : E} {g : X → ℝ}
     [FiniteDimensional ℂ E] (hg : Integrable g μ) (hf : ∀ w : E, AEStronglyMeasurable (f w) μ)
     (h_dom : ∀ᶠ w : E in nhds z, ∀ x : X, DifferentiableAt ℂ (f · x) w ∧ ‖f w x‖ ≤ g x) :
     ∀ᶠ w : E in nhds z, DifferentiableAt ℂ (fun u : E ↦ ∫ x : X, f u x ∂μ) w := by
@@ -409,7 +417,7 @@ lemma New.eventually_differentiableAt_integral {f : E → X → F} {z : E} {g : 
 measurable function on X and T a complex-valued function on X. If the norm of T·N^s has finite
 integral and T·N^t is integrable for μ, then T·N^z is integrable for real z in [s, t], and
 z ↦ ∫ T·N^z dμ is continuous on [s, t] and real-analytic on (s, t). -/
-lemma New.analyticOnNhd_integral_mul_rpow {T : X → ℂ} {N : X → ℝ} {s t : ℝ}
+lemma Analysis.analyticOnNhd_integral_mul_rpow {T : X → ℂ} {N : X → ℝ} {s t : ℝ}
     (hN_pos : ∀ a : X, 0 < N a) (hN : Measurable N)
     (hs : HasFiniteIntegral (fun a : X ↦ T a * (N a ^ s : ℝ)) μ)
     (ht : Integrable (fun a : X ↦ T a * (N a ^ t : ℝ)) μ) :
@@ -467,7 +475,7 @@ noncomputable instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (V
 
 /-- Let E, F be complex Banach spaces, G entire on F, and f : E → F strictly differentiable at a
 with surjective derivative. If G ∘ f vanishes near a, then G = 0. -/
-lemma New.eq_zero_of_submersion {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+lemma Analysis.eq_zero_of_submersion {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {G : F → ℂ}
     {f : E → F} {f' : E →L[ℂ] F} {a : E} (hG : AnalyticOnNhd ℂ G Set.univ)
     (hf : HasStrictFDerivAt f f' a) (hf' : f'.range = ⊤)
@@ -489,7 +497,7 @@ open ComplexOrder Fintype Function Matrix MatrixOrder MeasureTheory Real
 
 /-- Euler's beta integral: for Im z > 0 and s > 1/2, the integral over real t of |z + t|^{−2s}
 equals √π Γ(s − 1/2)/Γ(s) · (Im z)^{−(2s−1)}. -/
-lemma New.lintegral_norm_add_rpow (z : ℂ) {s : ℝ} (hz : 0 < z.im) (hs : 1 / 2 < s) :
+lemma Analysis.lintegral_norm_add_rpow (z : ℂ) {s : ℝ} (hz : 0 < z.im) (hs : 1 / 2 < s) :
     ∫⁻ t : ℝ, ENNReal.ofReal (‖z + t‖ ^ (-2 * s)) =
       ENNReal.ofReal (√π * Gamma (s - 1 / 2) / Gamma s * z.im ^ (-(2 * s - 1))) := by
   -- After the shift by `z.re` the integrand is `(z.im ^ 2 + t ^ 2)⁻¹ ^ s`.
@@ -507,7 +515,7 @@ lemma New.lintegral_norm_add_rpow (z : ℂ) {s : ℝ} (hz : 0 < z.im) (hs : 1 / 
 
 /-- For a square matrix C over ℂ and a row vector y, |det (C⋆C + (yC)⋆(yC))| = |det C|² (1 + |y|²),
 where ⋆ is the conjugate transpose. The hypothesis det C ≠ 0 is not used. -/
-lemma New.norm_det_star_mul_self_add_vecMulVec {κ : Type} [Fintype κ] [DecidableEq κ]
+lemma Analysis.norm_det_star_mul_self_add_vecMulVec {κ : Type} [Fintype κ] [DecidableEq κ]
     {C : Matrix κ κ ℂ} (_hC : C.det ≠ 0) (y : κ → ℂ) :
     ‖(star C * C + vecMulVec (star (y ᵥ* C)) (y ᵥ* C)).det‖ =
       ‖C.det‖ ^ 2 * (1 + ∑ j : κ, ‖y j‖ ^ 2) := by
@@ -522,7 +530,7 @@ lemma New.norm_det_star_mul_self_add_vecMulVec {κ : Type} [Fintype κ] [Decidab
   ring
 
 /-- The integral of (1 + |y|²)^{−(k+1)} over y ∈ ℂ^κ, k the number of elements of κ, is π^k/k!. -/
-lemma New.lintegral_one_add_sum_norm_sq_inv_pow {κ : Type} [Fintype κ] :
+lemma Analysis.lintegral_one_add_sum_norm_sq_inv_pow {κ : Type} [Fintype κ] :
     ∫⁻ y : κ → ℂ, ENNReal.ofReal ((1 + ∑ j : κ, ‖y j‖ ^ 2)⁻¹ ^ (card κ + 1)) =
       ENNReal.ofReal (π ^ card κ / (card κ).factorial) := by
   -- `lintegral_inv_add_rpow` with exponent `k + 1` in complex dimension `k = card κ`
@@ -533,7 +541,7 @@ lemma New.lintegral_one_add_sum_norm_sq_inv_pow {κ : Type} [Fintype κ] :
 /-- One row of Hua's bound. Let `M` be positive definite and `S` invertible, both of size `k ≤ r`,
 and put `w = v S + a` for a row vector `v` in `ℂ ^ k`. The integral of
 `|det (M + wᴴ w)| ^ (-(r + 1))` over `v` is at most `π ^ k / (k! |det S|²) |det M| ^ (-r)`. -/
-lemma New.lintegral_norm_det_add_vecMulVec_inv_pow_le {κ : Type} [Fintype κ] [DecidableEq κ]
+lemma Analysis.lintegral_norm_det_add_vecMulVec_inv_pow_le {κ : Type} [Fintype κ] [DecidableEq κ]
     {M S : Matrix κ κ ℂ} (hM : M.PosDef) (hS : det S ≠ 0) (a : κ → ℂ) {r : ℕ} (hr : card κ ≤ r) :
     ∫⁻ v : κ → ℂ,
         ENNReal.ofReal (‖(M + vecMulVec (star (v ᵥ* S + a)) (v ᵥ* S + a)).det‖⁻¹ ^ (r + 1)) ≤
@@ -576,7 +584,7 @@ lemma New.lintegral_norm_det_add_vecMulVec_inv_pow_le {κ : Type} [Fintype κ] [
 `c (π ^ k / (k! |det S|²)) ^ |s| |det M| ^ (-r)`. The argument `x` of the iterated integral
 `∫⋯∫⁻_s` (`MeasureTheory.lmarginal`) fixes the rows outside `s`, which do not occur in the
 integrand. -/
-lemma New.hua_integral_le {ι κ : Type} [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+lemma Analysis.hua_integral_le {ι κ : Type} [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {M : Matrix κ κ ℂ} (S : Matrix κ κ ℂ) (hS : det S ≠ 0) (a : ι → κ → ℂ) (hM : M.PosDef) {c : ℝ}
     (hc : 0 ≤ c) (s : Finset ι) {r : ℕ} (hr : card κ ≤ r) (x : ι → κ → ℂ) :
     (∫⋯∫⁻_s, fun y : ι → κ → ℂ ↦ ENNReal.ofReal (c *
@@ -620,7 +628,7 @@ lemma New.hua_integral_le {ι κ : Type} [DecidableEq ι] [Fintype κ] [Decidabl
         ring_nf
 
 /-- The volume `π ^ k / k!` of the unit ball of `ℂ ^ k` is at most `1` for `k ≥ 7`. -/
-lemma New.pi_pow_div_factorial_le_one {k : ℕ} (hk : 7 ≤ k) : π ^ k / k.factorial ≤ 1 := by
+lemma Analysis.pi_pow_div_factorial_le_one {k : ℕ} (hk : 7 ≤ k) : π ^ k / k.factorial ≤ 1 := by
   rw [div_le_one (by positivity)]
   induction k, hk using Nat.le_induction with
   | base =>
@@ -633,7 +641,7 @@ lemma New.pi_pow_div_factorial_le_one {k : ℕ} (hk : 7 ≤ k) : π ^ k / k.fact
 
 /-- For an invertible matrix `S` and a measurable `g`, the substitution `A ↦ S A + c` on matrices
 with rows in `ℂ ^ κ` multiplies `∫⁻ g` by `|det S| ^ (-2 #κ)`. -/
-lemma New.lintegral_comp_mul_add {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
+lemma Analysis.lintegral_comp_mul_add {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
     {S : Matrix ι ι ℂ} (hS : S.det ≠ 0) (c : Matrix ι κ ℂ) {g : (ι → κ → ℂ) → ENNReal}
     (hg : Measurable g) :
     ∫⁻ A : ι → κ → ℂ, g (S * of A + c) =
@@ -662,7 +670,7 @@ lemma New.lintegral_comp_mul_add {ι κ : Type} [Fintype ι] [DecidableEq ι] [F
         abs_of_pos (inv_pos.2 h_pos), inv_pow, smul_eq_mul]
 
 /-- For fixed matrices `S`, `c`, `G` the map `A ↦ det (G + (S A + c)ᴴ (S A + c))` is measurable. -/
-lemma New.measurable_det_add_conjTranspose_mul {ι κ : Type} [Fintype ι] [Fintype κ]
+lemma Analysis.measurable_det_add_conjTranspose_mul {ι κ : Type} [Fintype ι] [Fintype κ]
     [DecidableEq κ] (S : Matrix ι ι ℂ) (c : Matrix ι κ ℂ) (G : Matrix κ κ ℂ) :
     Measurable fun A : ι → κ → ℂ ↦ (G + (S * of A + c)ᴴ * (S * of A + c)).det :=
   Continuous.measurable (by fun_prop)
@@ -670,7 +678,7 @@ lemma New.measurable_det_add_conjTranspose_mul {ι κ : Type} [Fintype ι] [Fint
 /-- Hua's bound over matrices. Let `v = S A + c` with `S` invertible, where the rows of `A`
 run through `ℂ ^ κ` and `#κ ≥ 7`, and let `G` be positive definite. The integral of
 `C |det (G + vᴴ v)| ^ (-(#κ + #ι))` is at most `C |det S| ^ (-2 #κ) |det G| ^ (-#κ)`. -/
-lemma New.lintegral_norm_det_add_inv_pow_le {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
+lemma Analysis.lintegral_norm_det_add_inv_pow_le {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] {S : Matrix ι ι ℂ} (hS : S.det ≠ 0) (c : Matrix ι κ ℂ) {G : Matrix κ κ ℂ}
     (hG : G.PosDef) {C : ℝ} (hC : 0 ≤ C) (hκ : 7 ≤ card κ) :
     ∫⁻ A : ι → κ → ℂ,

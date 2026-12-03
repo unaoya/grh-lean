@@ -14,6 +14,8 @@ the weights at the given place.
 Source: undetermined.
 -/
 
+open New MatrixAlgebra
+
 @[expose] public section
 
 namespace New

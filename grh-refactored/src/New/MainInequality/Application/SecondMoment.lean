@@ -16,6 +16,8 @@ public import KeyTheorems.PoincareMap.SecondMoment
 The principal-level dimension bound cancels the mass and degree in the second moment.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

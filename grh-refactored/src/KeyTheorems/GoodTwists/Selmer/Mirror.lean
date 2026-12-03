@@ -8,7 +8,7 @@ public import KeyTheorems.GoodTwists.Selmer.TiedSelmerLengths
 Given a tied class `z` of full order whose Frobenius values at all new auxiliary primes are tame
 values, one attaches to each member `y` of the dual group a `G`-map `η : T / a → (T / a)^{*c}` with
 `η(z(h)) = y(h^c)` on `H`, which determines `y`. Here `G = Gal(Ω/E)`, `T / a` is the lattice modulo
-`a`, `g^c = New.conjGal g` is the conjugate of `g` by complex conjugation, and `(T / a)^{*c}` is
+`a`, `g^c = ClassField.conjGal g` is the conjugate of `g` by complex conjugation, and `(T / a)^{*c}` is
 the Cartier dual of `T / a` with `g` acting through `g^c`. The proof shows that the form
 `Ψ(h, h') = ⟨z(h), y(h')⟩ - ⟨z(h'^c), y(h^c)⟩` vanishes on `H × H`.
 
@@ -40,15 +40,17 @@ Source: new. Reciprocity at conjugate primes and the bound for the dual tied Sel
 this proof.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Module Matrix.Module Finset Subgroup commutatorElement
 

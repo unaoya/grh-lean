@@ -14,6 +14,8 @@ archimedean estimates use the squared Weyl norm, duality, and the class numbers 
 over which the kernels are summed.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -152,7 +154,7 @@ lemma weylGauge_modKernelBilin_stackedDetProdCoords_le_one (bases : D.ShortRowBa
 let `u`, `x` be matrices modulo ϖ² and ϖ²Q. The datum `addedDatum ϑ j u x` is `0` or a sum, over
 GL_{3m}(O_E/ϖ²), of values of the additive character attached to `u`. For each `n` it has norm at
 most one under all ring maps `ℂ → ℂ_[p]` with `p` a prime coprime to `n`
-(`New.Seesaw.integralAway`). -/
+(`ThetaLift.Seesaw.integralAway`). -/
 lemma addedDatum_mem_integralAway {ϑ : D.TameChar} (j : D.LiftIndex)
     (u : Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing)
     (x : Matrix (FirstFactorIndex j) (AddedIndex j) (D.twistModulus ϑ 2).ResidueRing) (n : ℕ) :
@@ -195,7 +197,7 @@ of determinants, polynomials in variables indexed by an infinite place in `D.Φ`
 `FirstFactorIndex j` and a column in `AddedIndex j`. Evaluate `H • ζ` at a point `z` whose
 `σ`-conjugates are at most `M ^ 4`, where `M = D.M`, and apply `σ`. The entries of `Y`
 have the same bound after each embedding and `σ`. If `q` bounds the total number
-of determinants, the root of the squared norm (`New.weylNormSq`) of the result is at most
+of determinants, the root of the squared norm (`SchurModule.weylNormSq`) of the result is at most
 `√(H ^ 2 (M ^ 9) ^ ((12 m + 1) q))`, with `m = D.m`. -/
 lemma sqrt_weylNormSq_smul_eval_stackedDetProdCoords_le (j : D.LiftIndex) (i : D.RowChoice)
     (Y : Matrix D.FlatIndex D.FlatIndex D.E) {q : ℕ}

@@ -7,9 +7,9 @@ public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDiffer
 /-!
 # Standard character, self-duality, strong approximation and one-sided Poisson summation
 
-Let `E` be a totally complex field with adele ring `New.𝔸 E`, and let `New.toAdele` be the diagonal
-embedding of `E`. `New.stdAddChar` is the standard additive character, and its finite part `New.ψf`
-is trivial on the integral adeles `New.Ô`. The file shows that, over a CM field, rational points of
+Let `E` be a totally complex field with adele ring `NumberFields.𝔸 E`, and let `NumberFields.toAdele` be the diagonal
+embedding of `E`. `NumberFields.stdAddChar` is the standard additive character, and its finite part `NumberFields.ψf`
+is trivial on the integral adeles `NumberFields.Ô`. The file shows that, over a CM field, rational points of
 unitary groups are discrete in the adelic group. It treats the conductor and nondegeneracy of the
 character, proves that `E` is its own annihilator (also for matrices), and proves strong
 approximation for adeles and adelic matrices. It ends with a one-sided Poisson summation inequality
@@ -17,26 +17,26 @@ and the compact open group given by the inverse different among self-adjoint fin
 
 ## Main definitions and results
 
-* `New.Space.discreteTopology_Gamma`: `New.Space.Γ` is discrete, because the rational matrices
-  `New.ratMatrices` are discrete among the adelic ones. So the image under `New.Space.ratEmbed` of
+* `UnitaryGroups.Space.discreteTopology_Gamma`: `UnitaryGroups.Space.Γ` is discrete, because the rational matrices
+  `NumberFields.ratMatrices` are discrete among the adelic ones. So the image under `UnitaryGroups.Space.ratEmbed` of
   any subgroup is discrete.
-* `New.stdAddChar_toAdele`, `New.mem_ratAdeles_of_stdAddChar_eq_one`: for `E` totally complex,
-  `New.stdAddChar` is trivial on `E`. An adele that pairs trivially with all of `E` lies in `E`. So
+* `UnitaryGroups.stdAddChar_toAdele`, `UnitaryGroups.mem_ratAdeles_of_stdAddChar_eq_one`: for `E` totally complex,
+  `NumberFields.stdAddChar` is trivial on `E`. An adele that pairs trivially with all of `E` lies in `E`. So
   `E` is its own annihilator.
-* `New.isDualFamily_ratAdeles`: the characters `x ↦ stdAddChar E (toAdele a * x)`, `a : E`, form a
+* `UnitaryGroups.isDualFamily_ratAdeles`: the characters `x ↦ stdAddChar E (toAdele a * x)`, `a : E`, form a
   dual family for the adeles modulo `E`.
-* `New.isDualFamily_ratMatrices`: the same for matrices, with the trace pairing.
-* `New.strong_approximation`: strong approximation; `E` plus the adeles supported on a nonempty set
+* `UnitaryGroups.isDualFamily_ratMatrices`: the same for matrices, with the trace pairing.
+* `UnitaryGroups.strong_approximation`: strong approximation; `E` plus the adeles supported on a nonempty set
   `S` of finite places is dense in the adeles.
-* `New.Exchange.denseRange_rat_matrix_add`: strong approximation for matrices.
+* `UnitaryGroups.Exchange.denseRange_rat_matrix_add`: strong approximation for matrices.
 
 Notions from other files:
-* `New.𝔸f E`, `New.Ô E`: the finite adeles of `E` and the subring of integral finite adeles.
-* `New.PlaceEmbedding.Φ`: a chosen complex embedding `Φ w` of `E` for each infinite place `w`; the
-  adele ring `New.𝔸 E` is the product of one copy of `ℂ` for each `w` with `New.𝔸f E`.
-* `New.ratAdeles`, `New.ratMatrices`: the images of `E` and of the matrices over `E` under
-  `New.toAdele`, as additive subgroups.
-* `New.IsDualFamily B₀ χ`: `i ↦ χ i` is an injective homomorphism to the continuous unitary
+* `NumberFields.𝔸f E`, `NumberFields.Ô E`: the finite adeles of `E` and the subring of integral finite adeles.
+* `NumberFields.PlaceEmbedding.Φ`: a chosen complex embedding `Φ w` of `E` for each infinite place `w`; the
+  adele ring `NumberFields.𝔸 E` is the product of one copy of `ℂ` for each `w` with `NumberFields.𝔸f E`.
+* `NumberFields.ratAdeles`, `NumberFields.ratMatrices`: the images of `E` and of the matrices over `E` under
+  `NumberFields.toAdele`, as additive subgroups.
+* `Analysis.IsDualFamily B₀ χ`: `i ↦ χ i` is an injective homomorphism to the continuous unitary
   characters trivial on `B₀`, and the common kernel of the `χ i` lies in `B₀`.
 
 ## Relation to the literature
@@ -55,15 +55,20 @@ See also `Lib.Adelic.Unitary.WeakApproximation`.
 /-!
 ## Rational points of a space embed injectively and discretely
 
-For a hermitian space `V = (J, x)` (`New.Space`: a matrix `J` over the CM field `E` and an adelic
-change of basis `x` that brings it to the standard form), `New.Space.ratEmbed` sends a rational
-point `γ` of the unitary group of `J` to `x⁻¹ γ x` in the adelic group `New.G` (its underlying
-adelic matrix is `adeleMatrix`), and `New.Space.embFin` is its finite part.
+For a hermitian space `V = (J, x)` (`UnitaryGroups.Space`: a matrix `J` over the CM field `E` and an adelic
+change of basis `x` that brings it to the standard form), `UnitaryGroups.Space.ratEmbed` sends a rational
+point `γ` of the unitary group of `J` to `x⁻¹ γ x` in the adelic group `UnitaryGroups.G` (its underlying
+adelic matrix is `adeleMatrix`), and `UnitaryGroups.Space.embFin` is its finite part.
 -/
+
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
+namespace Analysis.IsDualFamily
+end Analysis.IsDualFamily
 
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix Function Subtype
 
@@ -98,11 +103,11 @@ lemma coe_embFin (γ : U V.J) : (V.embFin γ : GL n (𝔸f E)) =
 /-- For the standard space (`J = 1`, `x = 1`), the finite part of the embedding of rational points
 applies `E → 𝔸f E` to each entry. -/
 @[simp]
-lemma _root_.New.stdSpace_embFin (γ : U (stdSpace E n).J) :
+lemma _root_.UnitaryGroups.stdSpace_embFin (γ : U (stdSpace E n).J) :
     ((stdSpace E n).embFin γ).val = GeneralLinearGroup.map (algebraMap E (𝔸f E)) γ := by
   simp [coe_embFin]
 
-/-- The finite part `New.Space.embFin` of the embedding of rational points is injective. -/
+/-- The finite part `UnitaryGroups.Space.embFin` of the embedding of rational points is injective. -/
 instance fact_embFin_injective : Fact (Injective V.embFin) :=
   ⟨by simp [Injective, Gf.val_ext_iff, coe_embFin, GeneralLinearGroup.ext_iff]⟩
 
@@ -127,17 +132,17 @@ instance {S : Subgroup (U V.J)} : DiscreteTopology (Subgroup.map V.ratEmbed S) :
 
 end Space
 
-end New
+end UnitaryGroups
 
 /-!
 ## The standard adelic additive character: conductor, nondegeneracy, E self-dual
 
-The finite part `New.ψf` sends `a` in `E` to exp(2πi Tr a).
+The finite part `NumberFields.ψf` sends `a` in `E` to exp(2πi Tr a).
 
-* `New.forall_ψf_mul_eq_one_iff`: the annihilator of `New.Ô` is given by the inverse different.
+* `UnitaryGroups.forall_ψf_mul_eq_one_iff`: the annihilator of `NumberFields.Ô` is given by the inverse different.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField RingOfIntegers AddChar FractionalIdeal Finset Variety Algebra Int InfinitePlace
 
@@ -286,7 +291,7 @@ lemma stdAddChar_toAdele (x : E) : stdAddChar E (toAdele x) = 1 := by
 
 /-- Let `E` be totally complex, with chosen embeddings `Φ w` at the infinite places `w`.
 If `∑ w, 2 * Re (Φ w b * z w)` is rational for every `b` in `E`, then
-`z = fun w ↦ Φ w a` for some `a` in `E`. The factor `2` is the one in `New.trace_eq_sum_Φ`. -/
+`z = fun w ↦ Φ w a` for some `a` in `E`. The factor `2` is the one in `UnitaryGroups.trace_eq_sum_Φ`. -/
 lemma exists_eq_Φ_of_forall_sum_re_rat {z : InfinitePlace E → ℂ}
     (h_trace : ∀ b : E, ∃ q : ℚ, ∑ w : InfinitePlace E, 2 * (Φ w b * z w).re = q) :
     ∃ a : E, z = fun w : InfinitePlace E ↦ Φ w a := by
@@ -346,7 +351,7 @@ lemma eq_zero_of_forall_stdAddChar_eq_one {x : 𝔸 E} (hx : ∀ u : 𝔸 E, std
     simpa [stdAddChar_eq_mul_ψf] using hx (0, t)
   simpa using h_fin
 
-end New
+end UnitaryGroups
 
 /-! ## A totally complex field is its own annihilator in its adeles, also for matrices -/
 
@@ -354,7 +359,7 @@ section AdeleSelfDual
 
 open NumberField Matrix Circle
 
-namespace New
+namespace UnitaryGroups
 
 variable {E m n : Type*} [Field E] [NumberField E]
 
@@ -418,18 +423,18 @@ instance isDualFamily_ratMatrices :
     isDualFamily_ratAdeles.eq_zero_of_forall_eq_one (a i j) fun x ↦ by
       simpa [mul_apply, trace, single_apply, ite_and] using ha (.single j i x)
 
-end New
+end UnitaryGroups
 
 end AdeleSelfDual
 
 /-!
 ## Strong approximation for adeles and density of E at infinity
 
-* `New.Exchange.idemAdele`: the idempotent adele that is `1` at the finite places in `S` and `0`
+* `UnitaryGroups.Exchange.idemAdele`: the idempotent adele that is `1` at the finite places in `S` and `0`
   elsewhere.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open Set QuotientAddGroup Rat MeasureTheory IsDualFamily
 
@@ -506,7 +511,7 @@ lemma denseRange_Φ : DenseRange (RingHom.pi Φ : E →+* NumberField.InfinitePl
   rintro _ ⟨⟨r, u⟩, rfl⟩
   exact ⟨r, (h_fst r u).symm⟩
 
-end New
+end UnitaryGroups
 
 /-! ## Strong approximation for adelic matrices -/
 
@@ -514,7 +519,7 @@ end New
 finite places and `x` an invertible `n × n` adelic matrix. The matrices `x⁻¹ A + idemAdele S • B`,
 with `A` over `E` and `B` adelic, are dense in the `n × m` adelic matrices. Here `idemAdele S` is
 the adele that is `1` at the places in `S` and `0` at all other places. -/
-lemma New.Exchange.denseRange_rat_matrix_add {E m n : Type*} [Field E] [CMType E] [Fintype n]
+lemma UnitaryGroups.Exchange.denseRange_rat_matrix_add {E m n : Type*} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {S : Set (FinPlace E)} (hS : S.Nonempty) (x : GL n (𝔸 E)) :
     DenseRange fun p : Matrix n m E × Matrix n m (𝔸 E) ↦
       x⁻¹.val * p.1.map toAdele + idemAdele (E := E) S • p.2 := by
@@ -534,26 +539,27 @@ lemma New.Exchange.denseRange_rat_matrix_add {E m n : Type*} [Field E] [CMType E
 /-!
 ## One-sided Poisson summation on the adeles
 
-The main result is `New.IsDualFamily.sum_le_of_fourier`: a finite sum of a non-negative integrable
+The main result is `Analysis.IsDualFamily.sum_le_of_fourier`: a finite sum of a non-negative integrable
 function over rational points is at most any bound for the finite sums of the absolute values of its
 Fourier transform over `E`. Only lower semicontinuity at these points is needed. The proof smooths
-the function by a bump on the compact quotient of the adeles by `E` (`New.ratAdeles`) and applies
-Fourier inversion there, with the standard character `New.stdAddChar`.
+the function by a bump on the compact quotient of the adeles by `E` (`NumberFields.ratAdeles`) and applies
+Fourier inversion there, with the standard character `NumberFields.stdAddChar`.
 -/
 
 section OneSidedPoisson
 
 open MeasureTheory Measure Complex QuotientAddGroup NumberField Finset Circle
 
-namespace New
+namespace UnitaryGroups
 
+open Analysis.IsDualFamily in
 /-- Smooth an integrable function `F` on the adeles by a continuous function `η` on `𝔸 E ⧸ E` with
 `|η| ≤ 1`. The Fourier coefficient at `ξ : E` of `z ↦ ∫ η(z + x) F(x) dx` (a mean `quotMean` over
 `𝔸 E ⧸ E`: the integral, for the Haar probability measure `addHaarMeasure ⊤`, of the value at a lift
 `q.out` of each class `q`) is the coefficient of `η` times the Fourier transform
 `∫ ψ(-ξ x) F(x) dx`. Here `ψ = stdAddChar E` is the standard character and `ratAdeles E` the image
 of `E` in the adeles. -/
-lemma IsDualFamily.quotMean_stdAddChar_mul_integral {E : Type*} [Field E] [NumberField E]
+lemma _root_.Analysis.IsDualFamily.quotMean_stdAddChar_mul_integral {E : Type*} [Field E] [NumberField E]
     [IsTotallyComplex E] [PlaceEmbedding E] {F : 𝔸 E → ℝ} (hF : Integrable F)
     {η : C(𝔸 E ⧸ ratAdeles E, ℝ)} (hη_le : ∀ q : 𝔸 E ⧸ ratAdeles E, ‖η q‖ ≤ 1) (ξ : E) :
     (quotMean (ratAdeles E) fun z : 𝔸 E ↦
@@ -578,12 +584,13 @@ lemma IsDualFamily.quotMean_stdAddChar_mul_integral {E : Type*} [Field E] [Numbe
   rw [integral_integral_swap h_int]
   simp only [integral_mul_const, h_shift]
 
+open Analysis.IsDualFamily in
 /-- Upper bound for `∫ η F` by Fourier inversion on `𝔸 E ⧸ E`. Let `F` be integrable on the adeles
 and `η` continuous on `𝔸 E ⧸ E` with values in `[0, 1]`. If `S` bounds the finite sums over `ξ : E`
 of the absolute values of the Fourier transform `∫ ψ(-ξ x) F(x) dx`, then `∫ η F ≤ (∫ η) S`. Here
 `ψ = stdAddChar E` is the standard character, `ratAdeles E` is the image of `E` under the diagonal
 embedding `toAdele`, and `addHaarMeasure ⊤` is the Haar probability measure on the quotient. -/
-lemma IsDualFamily.integral_mul_le_of_sum_norm_le {E : Type*} [Field E] [NumberField E]
+lemma _root_.Analysis.IsDualFamily.integral_mul_le_of_sum_norm_le {E : Type*} [Field E] [NumberField E]
     [IsTotallyComplex E] [PlaceEmbedding E] {S : ℝ} {F : 𝔸 E → ℝ} (hF : Integrable F)
     (hS : ∀ Y : Finset E, ∑ ξ ∈ Y, ‖∫ x : 𝔸 E, stdAddChar E (toAdele ξ * -x) * ofReal (F x)‖ ≤ S)
     {η : C(𝔸 E ⧸ ratAdeles E, ℝ)} (hη_nonneg : ∀ q : 𝔸 E ⧸ ratAdeles E, 0 ≤ η q)
@@ -615,13 +622,14 @@ lemma IsDualFamily.integral_mul_le_of_sum_norm_le {E : Type*} [Field E] [NumberF
     (sum_le_sum fun ξ _ ↦ re_le_norm (coeff ξ G)).trans (h_sum_le Y)
   simpa [G, ← ofReal_mul, integral_complex_ofReal] using h_re_le
 
+open Analysis.IsDualFamily in
 /-- Lower bound for `∫ η F` by folding the integral over `E`. Let `F ≥ 0` be integrable on `𝔸 E`
 (for its `volume` measure, which is also used for `∫ x, η x * F x`), let `T` be a finite subset of
 the image `ratAdeles E` of `E`, and let `η` be continuous on `𝔸 E ⧸ E` with values in `[0, 1]` and
 positive integral; `η x` for `x : 𝔸 E` means `η` evaluated at the class of `x`. If every class at
 which `η` is not zero contains a point `u` with `c ≤ ∑ t ∈ T, F (t + u)`, then `(∫ η) * c ≤ ∫ η F`,
 where `∫ η` is taken for the Haar probability measure `addHaarMeasure ⊤` on the quotient. -/
-lemma IsDualFamily.mul_le_integral_mul_of_le_sum {E : Type*} [Field E] [NumberField E]
+lemma _root_.Analysis.IsDualFamily.mul_le_integral_mul_of_le_sum {E : Type*} [Field E] [NumberField E]
     [IsTotallyComplex E] [PlaceEmbedding E] {c : ℝ} {F : 𝔸 E → ℝ} (hF : Integrable F)
     (hF_nonneg : 0 ≤ F) {T : Finset (ratAdeles E)} {η : C(𝔸 E ⧸ ratAdeles E, ℝ)}
     (hη_nonneg : ∀ q : 𝔸 E ⧸ ratAdeles E, 0 ≤ η q) (hη_le : ∀ q : 𝔸 E ⧸ ratAdeles E, ‖η q‖ ≤ 1)
@@ -659,6 +667,7 @@ lemma IsDualFamily.mul_le_integral_mul_of_le_sum {E : Type*} [Field E] [NumberFi
   exact integral_mono_ae (hη_int.mul_const c) h_int.integral_prod_left
     (h_int.prod_right_ae.mono h_inner)
 
+open Analysis.IsDualFamily in
 /-- One-sided Poisson summation on the adeles `𝔸 E` of a totally complex number field `E`, with the
 diagonal embedding `toAdele` given by the chosen complex embeddings of `PlaceEmbedding`. Let `F ≥ 0`
 be integrable and lower semicontinuous at each point of a finite set `T` of rational points
@@ -666,7 +675,7 @@ be integrable and lower semicontinuous at each point of a finite set `T` of rati
 `ψ = stdAddChar E` and `dx` is the measure `volume` on `𝔸 E`, for which `E` has covolume one (its
 `quotMeasure` for `𝔸 E ⧸ E` has mass one); if `S` bounds `∑ ξ ∈ Y, ‖F̂(ξ)‖` for every finite set
 `Y ⊂ E`, then `∑ t ∈ T, F t ≤ S`. -/
-lemma IsDualFamily.sum_le_of_fourier {E : Type*} [Field E] [NumberField E] [IsTotallyComplex E]
+lemma _root_.Analysis.IsDualFamily.sum_le_of_fourier {E : Type*} [Field E] [NumberField E] [IsTotallyComplex E]
     [PlaceEmbedding E] {S : ℝ} {F : 𝔸 E → ℝ} (hF : Integrable F) (hF_nonneg : 0 ≤ F)
     (T : Finset (ratAdeles E)) (hT : ∀ t ∈ T, LowerSemicontinuousAt F t)
     (hS : ∀ Y : Finset E, ∑ ξ ∈ Y, ‖∫ x : 𝔸 E, stdAddChar E (toAdele ξ * -x) * ofReal (F x)‖ ≤ S) :
@@ -699,27 +708,27 @@ lemma IsDualFamily.sum_le_of_fourier {E : Type*} [Field E] [NumberField E] [IsTo
       mul_le_integral_mul_of_le_sum hF hF_nonneg hη_nonneg hη_le hJ_pos hη_sum
     _ ≤ J * S := integral_mul_le_of_sum_norm_le hF hS hη_nonneg hη_le
 
-end New
+end UnitaryGroups
 end OneSidedPoisson
 
 /-!
 ## The inverse different in self-adjoint adeles is compact and open
 
-`New.selfAdjointCodifferent E M` is the group of self-adjoint finite adeles `z` (those with
+`UnitaryGroups.selfAdjointCodifferent E M` is the group of self-adjoint finite adeles `z` (those with
 `z̄ = z`) for which `M z` lies in the inverse different. For `M = 1` it normalises the Haar measure
 on the self-adjoint finite adeles.
 -/
 
 section Codifferent
 
-open NumberField AddSubgroup AddChar MeasureTheory Measure New Ideal
+open NumberField AddSubgroup AddChar MeasureTheory Measure Ideal
 
 variable (E : Type*) [Field E] [NumberField E] [IsCMField E]
 
 /-- The additive group of self-adjoint (conjugation-invariant) finite adeles `z` of `E` with
 `ψf E (M * z * x) = 1` for all integral finite adeles `x ∈ Ô E`, that is, with `M * z` in the
 inverse different. Here `ψf E` is the finite part of the standard additive character. -/
-def New.selfAdjointCodifferent (M : 𝔸f E) : AddSubgroup (selfAdjoint (𝔸f E)) where
+def UnitaryGroups.selfAdjointCodifferent (M : 𝔸f E) : AddSubgroup (selfAdjoint (𝔸f E)) where
   carrier := {z : selfAdjoint (𝔸f E) | ∀ x ∈ Ô E, ψf E (M * z * x) = 1}
   add_mem' := by simp +contextual [mul_add, add_mul, map_add_eq_mul]
   zero_mem' := by simp
@@ -728,7 +737,7 @@ def New.selfAdjointCodifferent (M : 𝔸f E) : AddSubgroup (selfAdjoint (𝔸f E
 /-- For a CM field `E` and a finite adele `M`, the group `selfAdjointCodifferent E M` of
 self-adjoint finite adeles `z` with `M * z` in the inverse different is open in the self-adjoint
 finite adeles. -/
-lemma New.isOpen_selfAdjointCodifferent (M : 𝔸f E) : (selfAdjointCodifferent E M).IsOpen := by
+lemma UnitaryGroups.isOpen_selfAdjointCodifferent (M : 𝔸f E) : (selfAdjointCodifferent E M).IsOpen := by
   -- the subgroup contains an open neighbourhood `U` of `0`
   let U : Set (selfAdjoint (𝔸f E)) := {z : selfAdjoint (𝔸f E) | M * z ∈ Ô E}
   have hU_open : IsOpen U := isOpen_Ô.preimage (by fun_prop)
@@ -738,7 +747,7 @@ lemma New.isOpen_selfAdjointCodifferent (M : 𝔸f E) : (selfAdjointCodifferent 
 
 /-- For a CM field `E` and an invertible finite adele `M`, the group `selfAdjointCodifferent E M` of
 self-adjoint finite adeles `z` with `M * z` in the inverse different is compact. -/
-lemma New.isCompact_selfAdjointCodifferent {M : 𝔸f E} (hM : IsUnit M) :
+lemma UnitaryGroups.isCompact_selfAdjointCodifferent {M : 𝔸f E} (hM : IsUnit M) :
     IsCompact (selfAdjointCodifferent E M : Set (selfAdjoint (𝔸f E))) := by
   -- The subgroup is open, hence closed, and lies in the compact set of `z` with `d M z ∈ Ô E`,
   -- where `d` is the norm of the different, a nonzero natural number that lies in the different.
@@ -753,7 +762,7 @@ lemma New.isCompact_selfAdjointCodifferent {M : 𝔸f E} (hM : IsUnit M) :
   have h_dual (u : 𝔸f E) (hu : u ∈ Ô E) : ψf E (u * (M * z)) = 1 := by rw [mul_comm, hz u hu]
   simpa [d, mul_assoc] using forall_ψf_mul_eq_one_iff.1 h_dual _ (absNorm_mem _)
 
-/-- The Haar measure on the self-adjoint finite adeles that gives `New.selfAdjointCodifferent E 1`
+/-- The Haar measure on the self-adjoint finite adeles that gives `UnitaryGroups.selfAdjointCodifferent E 1`
 mass one. -/
 noncomputable instance : MeasureSpace (selfAdjoint (𝔸f E)) where
   volume := addHaarMeasure ⟨⟨selfAdjointCodifferent E 1,
@@ -767,7 +776,7 @@ instance : IsAddHaarMeasure (volume : Measure (selfAdjoint (𝔸f E))) :=
 /-- The group `selfAdjointCodifferent E 1` of self-adjoint finite adeles in the inverse different
 has volume one. -/
 @[simp]
-lemma New.volume_selfAdjointCodifferent_one :
+lemma UnitaryGroups.volume_selfAdjointCodifferent_one :
     volume (selfAdjointCodifferent E 1 : Set (selfAdjoint (𝔸f E))) = 1 :=
   addHaarMeasure_self
 

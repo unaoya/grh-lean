@@ -6,34 +6,34 @@ public import GaloisRepresentations.Existence.PadicComparison.HodgeTate.Map
 # Galois twists and the weight of the Hodge–Tate map
 
 An element `g` of `Gal(ℚ̄_p/ℚ_p)` twists a p-adic test `c` by precomposing its structure map
-`O_C → R` with `g` (`New.Variety.PadicTest.twist`). The twist leaves the rings `R`, `K = R[1/p]` and
+`O_C → R` with `g` (`Existence.Variety.PadicTest.twist`). The twist leaves the rings `R`, `K = R[1/p]` and
 `B = W(R♭)[1/p] / (ker θ)²` unchanged. Write `μ = [ε] − 1` and `χ` for the cyclotomic character.
-Suppose `g` fixes `E` and `New.Variety.restrictToPairs ξ` is the image under
-`New.Variety.hodgeTateMap h` of a Hodge class defined over `E`, and that `χ(g⁻¹)` is the image in
-ℚ̄_p of some `t : k`. Then the twist by `g` multiplies `New.Variety.restrictToPairs ξ` by
+Suppose `g` fixes `E` and `Existence.Variety.restrictToPairs ξ` is the image under
+`Existence.Variety.hodgeTateMap h` of a Hodge class defined over `E`, and that `χ(g⁻¹)` is the image in
+ℚ̄_p of some `t : k`. Then the twist by `g` multiplies `Existence.Variety.restrictToPairs ξ` by
 `χ(g⁻¹)^h`.
 
 ## Main definitions and results
 
-* `New.Variety.thickeningOver.mulMu_twist`: the inclusion `ι : K → B` (multiplication by `μ`)
-  changes by the cyclotomic character `χ(g⁻¹)` (`New.cyclotomicGp`), as `g⁻¹ μ ≡ χ(g⁻¹) μ` modulo
+* `Existence.Variety.thickeningOver.mulMu_twist`: the inclusion `ι : K → B` (multiplication by `μ`)
+  changes by the cyclotomic character `χ(g⁻¹)` (`NumberFields.cyclotomicGp`), as `g⁻¹ μ ≡ χ(g⁻¹) μ` modulo
   `μ²`.
-* `New.Variety.HodgeTatePair.galTwist`: the twist on pairs `(c, K^n)` (`New.Variety.HodgeTatePair`).
-* `New.Variety.HodgeTatePair.contractionPow_galTwist`: the classes
-  `New.Variety.HodgeTatePair.contractionPow` (the `h`-th power of the contraction class, then the
+* `Existence.Variety.HodgeTatePair.galTwist`: the twist on pairs `(c, K^n)` (`Existence.Variety.HodgeTatePair`).
+* `Existence.Variety.HodgeTatePair.contractionPow_galTwist`: the classes
+  `Existence.Variety.HodgeTatePair.contractionPow` (the `h`-th power of the contraction class, then the
   projection to degree zero) are compatible with the twist.
 
 Notions from other files:
-* `New.Variety.PadicTest`: A p-adic test: a non-empty family of cells (`New.Variety.IsCell`) with a
+* `Existence.Variety.PadicTest`: A p-adic test: a non-empty family of cells (`Existence.Variety.IsCell`) with a
   ring map from O_C to their product R.
-* `New.Variety.thickeningOver.mulMu`: The additive map ι: K → B sending θ(x) to the class of μx,
+* `Existence.Variety.thickeningOver.mulMu`: The additive map ι: K → B sending θ(x) to the class of μx,
   where μ = [ε] − 1.
-* `New.Variety.HodgeTatePair`: A pair (S,M) of a p-adic test S and a free module M of finite rank
-  over T = S[1/p]; `New.Variety.HodgeTatePair.pairAlg` sends it to B_{S,M} = B_S ×_T (T ⊕ M).
-* `New.Variety.hodgeTateMap`: The map λ_h: restrict a Hodge class along B_{S,M} → T ⊕ M, apply the
+* `Existence.Variety.HodgeTatePair`: A pair (S,M) of a p-adic test S and a free module M of finite rank
+  over T = S[1/p]; `Existence.Variety.HodgeTatePair.pairAlg` sends it to B_{S,M} = B_S ×_T (T ⊕ M).
+* `Existence.Variety.hodgeTateMap`: The map λ_h: restrict a Hodge class along B_{S,M} → T ⊕ M, apply the
   h-th power of the contraction class, and project ⋀M to degree zero.
-* `New.Variety.restrictToPairs`: Restriction along B_{S,M} → T, from the cohomology of N(T) on
-  p-adic tests S to that of N(B_{S,M}) on pairs. `New.Variety.PairRestrictBijective` says that it is
+* `Existence.Variety.restrictToPairs`: Restriction along B_{S,M} → T, from the cohomology of N(T) on
+  p-adic tests S to that of N(B_{S,M}) on pairs. `Existence.Variety.PairRestrictBijective` says that it is
   bijective in all degrees.
 
 ## Relation to the literature
@@ -41,11 +41,14 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-! ## Twisting p-adic tests, pairs and contraction classes -/
 
@@ -109,20 +112,20 @@ lemma thickeningOver.mulMu_twist [EmbeddedInQpBar p k] (g : Gp p) (c : PadicTest
   -- what remains is associativity, in rings that agree only up to unfolding the twist
   exact mul_assoc _ _ _
 
-/-- The natural map from `New.Variety.genericCoeff` after the `g`-twist to
-`New.Variety.genericCoeff`. It is the identity on each `R[1/p]`. -/
+/-- The natural map from `Existence.Variety.genericCoeff` after the `g`-twist to
+`Existence.Variety.genericCoeff`. It is the identity on each `R[1/p]`. -/
 def twistGenericCoeff [ThePrime p] (g : Gp p) :
     PadicTest.twist g ⋙ genericCoeff ⟶ genericCoeff where
   app c := ofHom (AddMonoidHom.id (ULift c.GenericRing))
 
-/-- For `g` in the Galois group of `ℚ̄_p/ℚ_p`, the endofunctor of `New.Variety.HodgeTatePair`
+/-- For `g` in the Galois group of `ℚ̄_p/ℚ_p`, the endofunctor of `Existence.Variety.HodgeTatePair`
 twisting the structure map of the underlying test by `g` and keeping all other data. -/
 def HodgeTatePair.galTwist [EmbeddedInQpBar p k] (g : Gp p) : HodgeTatePair ⥤ HodgeTatePair where
   obj X := ⟨PadicTest.twist g X.test, X.rank⟩
   map f := ⟨(PadicTest.twist g).map f.1, f.2⟩
 
 /-- The identity of the exterior algebra of K^n, K = R[1/p], as a natural map from
-`New.Variety.HodgeTatePair.formCoeff` to `New.Variety.HodgeTatePair.formCoeff` composed with the
+`Existence.Variety.HodgeTatePair.formCoeff` to `Existence.Variety.HodgeTatePair.formCoeff` composed with the
 g-twist. -/
 def HodgeTatePair.twistForms [EmbeddedInQpBar p k] (g : Gp p) :
     formCoeff ⟶ galTwist g ⋙ formCoeff where
@@ -271,6 +274,6 @@ theorem hodgeTateMap_galois_twist
 
 end GaloisWeight
 
-end New.Variety
+end Existence.Variety
 
 end

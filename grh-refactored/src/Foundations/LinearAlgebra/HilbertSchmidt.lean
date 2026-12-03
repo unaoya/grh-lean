@@ -11,13 +11,15 @@ viewed as one vector. Its square is a trace. Orthogonal projections give the nor
 inequalities used to compare a map with an isometry.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 open Module LinearMap Finset
 
 open scoped InnerProductSpace
 
-namespace New
+namespace MatrixAlgebra
 
 open InnerProductSpace in
 /-- If the inner product of two families of vectors indexed by a finite group `G` has the form
@@ -268,4 +270,4 @@ lemma inner_hilbertSchmidtVector_translate (hρ : ∀ (s : Γ) (x y : T), ⟪ρ 
 
 end HilbertSchmidt
 
-end New
+end MatrixAlgebra

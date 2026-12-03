@@ -9,6 +9,8 @@ public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 The cyclotomic residue label gives a linear order on `D.Φ`.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

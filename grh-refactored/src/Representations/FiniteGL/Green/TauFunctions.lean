@@ -16,7 +16,7 @@ orthonormal and do not depend on the chosen root.
 
 ## Main definitions and results
 
-* `New.faithfulChar`, `FiniteGL.thetaChar`: a faithful character `T` of the algebraic closure, and the
+* `MatrixAlgebra.faithfulChar`, `FiniteGL.thetaChar`: a faithful character `T` of the algebraic closure, and the
   power `θ_x` of `T` attached to an element `x` of the subfield with `Q` elements.
 * `FiniteGL.greenTau`, `FiniteGL.labelChar`: the function `τ_P` of an irreducible `P`, and the product `Ξ_c`
   of the `τ_P` over the irreducible factors of `c`.
@@ -56,9 +56,10 @@ the finite general linear groups, Trans. AMS 80 (1955), Thms 2, 9, 12-14; for th
 matrices, Z. Chen, arXiv 2408.06191, Prop. 3.2.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
@@ -165,7 +166,7 @@ variable (n)
 
 open scoped Classical in
 /-- The element e_c = ∑ (Ξ_c(1)/|G|)·conj Ξ_c(g)·g of ℂ[G], G = GL_n(k), Ξ_c formed with
-`New.faithfulChar`, if c is a label of degree |n|; zero otherwise. -/
+`MatrixAlgebra.faithfulChar`, if c is a label of degree |n|; zero otherwise. -/
 def labelIdem : MonoidAlgebra ℂ (GL n k) :=
   let Ξ := (labelChar (faithfulChar k) c).evalGL (n := n)
   if IsLabel (Fintype.card n) c then
@@ -255,7 +256,7 @@ lemma thetaChar_eq_apply_norm_pow (hQ : 2 ≤ Q) (hx : x ^ (Q - 1) = 1) {r a : �
 
 variable [IsFaithfulMulChar K T]
 
-/-- Let `T` be faithful (`New.IsFaithfulMulChar`) and `a` a unit of the finite field `k`. If θ_a,
+/-- Let `T` be faithful (`MatrixAlgebra.IsFaithfulMulChar`) and `a` a unit of the finite field `k`. If θ_a,
 formed with Q = |k|, is trivial on the units of `k`, then `a = 1`. -/
 lemma eq_one_of_thetaChar_algebraMap_eq_one {a : kˣ}
     (h_theta_one :
@@ -282,7 +283,7 @@ lemma eq_one_of_thetaChar_algebraMap_eq_one {a : kˣ}
   rw [(h_prim.pow_eq_one_iff_dvd e).mpr h_dvd] at hTa
   exact val_eq_one.mp (h_one hTa)
 
-/-- For `T` faithful (`New.IsFaithfulMulChar`), the group isomorphism χ ↦ x_χ from the
+/-- For `T` faithful (`MatrixAlgebra.IsFaithfulMulChar`), the group isomorphism χ ↦ x_χ from the
 multiplicative characters of `k` to `kˣ`, inverse to a ↦ θ_a restricted to `k`, with θ_a formed
 with Q = |k|. -/
 noncomputable def charName : MulChar k ℂ ≃* kˣ :=

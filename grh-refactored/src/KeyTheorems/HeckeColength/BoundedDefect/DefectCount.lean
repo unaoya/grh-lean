@@ -13,9 +13,10 @@ Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divis
 this proof.
 -/
 
+open Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
+
 @[expose] public section
 
-open New
 
 /-! ## The volume of a slab and the dimension of the forms of bounded defect -/
 
@@ -28,9 +29,9 @@ namespace HeckeColength
 variable {N k : ℕ}
   {W K : Type} [NeZero N] [CommRing W] [IsLocalRing W] [Field K]
 
-/-- The image of `ν` under `New.permStep` with trivial permutations, that is, the vector
+/-- The image of `ν` under `MatrixAlgebra.permStep` with trivial permutations, that is, the vector
 `± (P ν (b, s + 1) - ν (b, s))` with the sign `+` at even letters, has defect at most `0` along all
-simple roots if and only if `ν` lies in `New.pieriCone`, the cone of Pieri's inequalities in the
+simple roots if and only if `ν` lies in `MatrixAlgebra.pieriCone`, the cone of Pieri's inequalities in the
 coordinates `ν`. The index `a'` does not matter, as the bound is `0` at every root. -/
 lemma FrobeniusCycle.permStep_mem_defectCone_iff (T : FrobeniusCycle N W K) {a' : Fin k}
     (ν : Fin k × ZMod N → ℝ) :

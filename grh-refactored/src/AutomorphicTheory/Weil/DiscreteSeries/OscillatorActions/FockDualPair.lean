@@ -8,36 +8,36 @@ public import AutomorphicTheory.Weil.OscillatorData.DualPairOperations
 /-!
 # Fock space oscillator actions, joint harmonics and Fischer decomposition
 
-This file treats polynomials in the variables of `T : New.FockDualPair`, indexed by rows `r : R` and
-columns `c : C`. It defines the oscillator action `New.FockDualPair.oscRows` of `gl R` on the rows.
+This file treats polynomials in the variables of `T : Weil.FockDualPair`, indexed by rows `r : R` and
+columns `c : C`. It defines the oscillator action `Weil.FockDualPair.oscRows` of `gl R` on the rows.
 It also defines matched parameters and joint harmonics for the theta correspondence of
-`U(ε) × U(ε')`, and proves that these notions are symmetric under `New.FockDualPair.swap`. A
+`U(ε) × U(ε')`, and proves that these notions are symmetric under `Weil.FockDualPair.swap`. A
 Fischer-type analysis of orthogonal complements in bounded degree gives criteria for the Laplacians
 to vanish.
 
 ## Main definitions and results
 
-* `New.FockDualPair`, `New.FockDualPair.swap`: the data of the dual pair, and the data with
+* `Weil.FockDualPair`, `Weil.FockDualPair.swap`: the data of the dual pair, and the data with
   `globalSign` negated and rows and columns exchanged.
-* `New.FockDualPair.oscRows`: the action of `gl R` on the rows. The action of `gl C` on the columns
-  is `oscRows` of `swap`, and its matrix units are given by `New.FockDualPair.swap_oscRows_E`.
-* `New.FockDualPair.IsMatchedPair`, `New.IsMatch`: when the parameters `l = 2λ` and `l' = 2λ'`
+* `Weil.FockDualPair.oscRows`: the action of `gl R` on the rows. The action of `gl C` on the columns
+  is `oscRows` of `swap`, and its matrix units are given by `Weil.FockDualPair.swap_oscRows_E`.
+* `Weil.FockDualPair.IsMatchedPair`, `Weil.IsMatch`: when the parameters `l = 2λ` and `l' = 2λ'`
   correspond.
-* `New.FockDualPair.IsTermwiseHarmonic`, `New.IsJointHarmonic`: termwise harmonic polynomials, and
+* `Weil.FockDualPair.IsTermwiseHarmonic`, `Weil.IsJointHarmonic`: termwise harmonic polynomials, and
   joint harmonics that are highest for the lowest `K`-types `l.lowestKType` and `l'.lowestKType`.
   The signs `ε` and `ε'` are carried by the types of `l` and `l'`.
-* `New.Fischer.fockLaplacian_eq_zero`, `New.Fischer.isLaplaceHarmonic_of_isKHighest`: criteria for
-  the Laplacians `New.FockDualPair.fockLaplacian` to vanish.
+* `Weil.Fischer.fockLaplacian_eq_zero`, `Weil.Fischer.isLaplaceHarmonic_of_isKHighest`: criteria for
+  the Laplacians `Weil.FockDualPair.fockLaplacian` to vanish.
 
 Notions from other files:
-* `New.HCParam.HasGap`: `l.HasGap h` says that the entries of `l = 2λ` are distinct and congruent to
+* `DiscreteSeries.HCParam.HasGap`: `l.HasGap h` says that the entries of `l = 2λ` are distinct and congruent to
   `n − 1` mod 2, where `n` is their number, and `|λ_i − λ_j| ≥ h` whenever `ε_i ≠ ε_j`.
-* `New.HCParam.IsKHighest`: `x` is a `K`-highest vector of weight `ν`: each `E a a` acts on it by
+* `DiscreteSeries.HCParam.IsKHighest`: `x` is a `K`-highest vector of weight `ν`: each `E a a` acts on it by
   `ν a`, and it is killed by the compact raising operators, the `E a b` with `ε a = ε b` and
-  `l b < l a`. The second condition alone is `New.GlModule.IsCompactPrimitive`.
-* `New.HCParam.lowestKType`: for a parameter `l = 2λ`, the integer vector `λ + ρ − 2ρ_c`, which is
+  `l b < l a`. The second condition alone is `DiscreteSeries.GlModule.IsCompactPrimitive`.
+* `DiscreteSeries.HCParam.lowestKType`: for a parameter `l = 2λ`, the integer vector `λ + ρ − 2ρ_c`, which is
   the highest weight of the lowest `K`-type.
-* `New.fockPairing`: the bilinear form `⟨P, Q⟩ = P(∂)Q(0)` on polynomials, for which monomials are
+* `FormalSeries.fockPairing`: the bilinear form `⟨P, Q⟩ = P(∂)Q(0)` on polynomials, for which monomials are
   orthogonal and `⟨x^d, x^d⟩ = d!`.
 
 ## Relation to the literature
@@ -45,17 +45,22 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.DiscreteSeries.Theta.LocalCorrespondence` for sources.
 -/
 
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule Weil
+
+namespace Weil.Fock
+end Weil.Fock
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-!
 ## Oscillator actions, matched parameters and joint harmonics
 
-`New.Fock.glOp η a b` is `raiseOp η a * lowerOp η b`, and `New.Fock.raiseOp η a` and
-`New.Fock.lowerOp η a` are `X a` and `∂ a` if `η a = 1`, and `-∂ a` and `X a` otherwise.
+`Weil.Fock.glOp η a b` is `raiseOp η a * lowerOp η b`, and `Weil.Fock.raiseOp η a` and
+`Weil.Fock.lowerOp η a` are `X a` and `∂ a` if `η a = 1`, and `-∂ a` and `X a` otherwise.
 -/
 
 section OscillatorDefs
@@ -64,6 +69,7 @@ open Matrix Fintype Fock MvPolynomial Finset GlModule
 
 variable {R C ι : Type} [DecidableEq R] [Fintype C] [DecidableEq C] [Fintype ι]
 
+open Analysis.Fock in
 /-- The raising operators of the Fock model for the signs `η` commute: `raiseOp η a` is
 multiplication by `X a` if `η a = 1` and `-∂ a` otherwise. -/
 theorem Fock.raiseOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) :
@@ -72,8 +78,9 @@ theorem Fock.raiseOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) 
   · rfl
   -- For `a ≠ b`, each of `X a`, `∂ a` commutes with each of `X b`, `∂ b`.
   by_cases ha : η a = 1 <;> by_cases hb : η b = 1 <;>
-    simp [raiseOp, ha, hb, hab, hab.symm, mul_left_comm, pderiv_comm a]
+    simp [raiseOp, ha, hb, hab, hab.symm, mul_left_comm, FormalSeries.pderiv_comm a]
 
+open Analysis.Fock in
 /-- The lowering operators of the Fock model for the signs `η` commute: `lowerOp η a` is `∂ a` if
 `η a = 1` and multiplication by `X a` otherwise. -/
 theorem Fock.lowerOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) :
@@ -82,8 +89,9 @@ theorem Fock.lowerOp_comm (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) 
   · rfl
   -- For `a ≠ b`, each of `X a`, `∂ a` commutes with each of `X b`, `∂ b`.
   by_cases ha : η a = 1 <;> by_cases hb : η b = 1 <;>
-    simp [lowerOp, ha, hb, hab, hab.symm, mul_left_comm, pderiv_comm a]
+    simp [lowerOp, ha, hb, hab, hab.symm, mul_left_comm, FormalSeries.pderiv_comm a]
 
+open Analysis.Fock in
 /-- The commutator of the lowering operator `lowerOp η a` (`∂ a` or `X a`, by the sign `η a`) with
 the raising operator `raiseOp η b` (`X b` or `-∂ b`) is the identity if `a = b`, and zero if not. -/
 theorem Fock.lowerOp_raiseOp (η : R → ℤˣ) (a b : R) (P : MvPolynomial R ℂ) :
@@ -93,8 +101,9 @@ theorem Fock.lowerOp_raiseOp (η : R → ℤˣ) (a b : R) (P : MvPolynomial R �
     by_cases ha : η a = 1 <;> simp [raiseOp, lowerOp, ha, add_comm]
   -- Operators in different variables commute.
   by_cases ha : η a = 1 <;> by_cases hb : η b = 1 <;>
-    simp [raiseOp, lowerOp, ha, hb, hab, hab.symm, mul_left_comm, pderiv_comm a]
+    simp [raiseOp, lowerOp, ha, hb, hab, hab.symm, mul_left_comm, FormalSeries.pderiv_comm a]
 
+open Analysis.Fock in
 /-- The canonical commutation relations of the Fock model for the signs `η`: raising operators
 commute, lowering operators commute, and the commutator of `lowerOp η a` with `raiseOp η b` is
 `δ_ab`. -/
@@ -138,10 +147,11 @@ section
 
 omit [Fintype ι]
 
+open Analysis.Fock Weil.Fock in
 /-- The operators `glOp η i j = raiseOp η i * lowerOp η j` satisfy the commutation rule
 `[E i j, E k m] = δ_jk E i m - δ_im E k j` of the matrix units. Here `raiseOp η i` and `lowerOp η i`
 are `X i` and `∂ i` if the sign `η i` is `1`, and `-∂ i` and `X i` otherwise. -/
-theorem _root_.New.Fock.glOp_commutator [DecidableEq ι] (η : ι → ℤˣ) (i j k m : ι) :
+theorem _root_.Weil.Fock.glOp_commutator [DecidableEq ι] (η : ι → ℤˣ) (i j k m : ι) :
     glOp η i j * glOp η k m - glOp η k m * glOp η i j =
       (if j = k then glOp η i m else 0) - if i = m then glOp η k j else 0 := by
   refine LinearMap.ext fun P ↦ ?_
@@ -154,11 +164,12 @@ theorem _root_.New.Fock.glOp_commutator [DecidableEq ι] (η : ι → ℤˣ) (i 
     raiseOp_comm η i k, lowerOp_comm η j m, add_sub_add_left_eq_sub]
   simp [DFunLike.ite_apply, eq_comm]
 
+open Analysis.Fock Weil.Fock in
 /-- Reversing all signs exchanges raising and lowering operators up to sign, so
 `glOp (-η) i j = raiseOp (-η) i * lowerOp (-η) j` is `∓ lowerOp η i * raiseOp η j`, with the minus
 sign when `η i = η j`. Here `raiseOp η i` and `lowerOp η i` are `X i` and `∂ i` if `η i = 1`, and
 `-∂ i` and `X i` otherwise. -/
-theorem _root_.New.Fock.glOp_neg (η : ι → ℤˣ) (i j : ι) :
+theorem _root_.Weil.Fock.glOp_neg (η : ι → ℤˣ) (i j : ι) :
     glOp (-η) i j = (if η i = η j then -1 else 1 : ℂ) • (lowerOp η i * raiseOp η j) := by
   -- In each of the four cases of signs both sides are the same product of `X` and `∂`.
   rcases Int.units_eq_one_or (η i) with hi | hi <;>
@@ -195,7 +206,7 @@ end
 
 /-- For a sign `σ`, the factor that is `1` if `s = t` and `σ` if not is multiplicative along three
 signs `s`, `t`, `u`. -/
-theorem _root_.New.ite_units_eq_mul_ite_units_eq (σ s t u : ℤˣ) :
+theorem _root_.Weil.ite_units_eq_mul_ite_units_eq (σ s t u : ℤˣ) :
     (if s = t then 1 else σ : ℂ) * (if t = u then 1 else σ : ℂ) =
       (if s = u then 1 else σ : ℂ) := by
   -- There are only two signs, so this is a check of cases.
@@ -230,7 +241,7 @@ theorem oscRowsUnit_commutator (a b c d : R) :
 
 /-- The commutation rule `[x E a b, y E c d] = x y (δ_bc E a d - δ_ad E c b)` for multiples of two
 matrix units in `Matrix R R ℂ`. -/
-theorem _root_.New.single_mul_single_sub_single_mul_single (a b c d : R) (x y : ℂ) :
+theorem _root_.Weil.single_mul_single_sub_single_mul_single (a b c d : R) (x y : ℂ) :
     Matrix.single a b x * Matrix.single c d y - Matrix.single c d y * Matrix.single a b x =
       (if b = c then Matrix.single a d (x * y) else 0) -
         if a = d then Matrix.single c b (x * y) else 0 := by
@@ -272,7 +283,7 @@ theorem oscRows_E (a b : R) : T.oscRows.E a b = T.oscRowsUnit a b := by
 
 /-- The operator `∑ c, glOp (a, c) (b, c)` over the columns `c` where `(a, c)` has sign `-1`. For
 `ε a ≠ ε b` it is the Laplacian `-∑ c, ∂_{a c} ∂_{b c}`: up to the factor `σ`, the part of the
-matrix unit `E a b` of `New.FockDualPair.oscRows` that lowers the degree. -/
+matrix unit `E a b` of `Weil.FockDualPair.oscRows` that lowers the degree. -/
 def fockLaplacian (a b : R) : Module.End ℂ (MvPolynomial ι ℂ) :=
   ∑ c : C with T.varSign (a, c) = -1, glOp T.indexSign (T.varEquiv (a, c)) (T.varEquiv (b, c))
 
@@ -295,7 +306,7 @@ def IsLaplaceHarmonic : Prop := ∀ a b : R, ε a ≠ ε b → T.fockLaplacian a
 
 /-- `Φ` is not zero, killed by the compact raising operators of the columns (in the order of `l'`),
 `K`-highest of weight `l.lowestKType` for the action on the rows, and killed by the Laplacians of
-both sides. The last condition is weaker than `New.FockDualPair.IsTermwiseHarmonic` for both sides;
+both sides. The last condition is weaker than `Weil.FockDualPair.IsTermwiseHarmonic` for both sides;
 uniqueness is proved in this wider class, as Howe's argument needs it there. -/
 structure IsPreJointHarmonic : Prop where
   /-- `Φ` is not zero. -/
@@ -359,14 +370,14 @@ end
 
 end FockDualPair
 
-export FockDualPair (vacuumWeight oscRowsUnit oscRows oscRows_E fockLaplacian polarisation
+export Weil.FockDualPair (vacuumWeight oscRowsUnit oscRows oscRows_E fockLaplacian polarisation
   IsMatchedPair IsTermwiseHarmonic swap_oscRows_E)
 
 /-- The parameters `l = 2λ`, `l' = 2λ'` match. With `n = card R` and `n' = card C`, both have gap
 `500 (n + n')³`. Put `ξ r = λ r - γ + n' / 2` and `ξ' c = λ' c - γ' + n / 2`; a pair `(r, c)` is
 matched if `ξ r = -ξ' c` and `σ * ε r * ε' c * ξ r > |n - n'| / 2`. Each row is matched or has
 `|ξ r| < (n - n') / 2`, and each column is matched or has `|ξ' c| < (n' - n) / 2`. So the matched
-entries are the common ones and the others form the block; `New.isBlockRule_iff_isMatch` proves that
+entries are the common ones and the others form the block; `Weil.isBlockRule_iff_isMatch` proves that
 this is the block rule. -/
 structure IsMatch : Prop where
   /-- The row parameter `l` has gap `500 (n + n')³`, where `n = card R` and `n' = card C`. -/
@@ -383,7 +394,7 @@ structure IsMatch : Prop where
 
 /-- `Φ` is a joint harmonic: `l` and `l'` match, and `Φ ≠ 0` is `K`-highest for the row and column
 actions, of the weights of the two lowest `K`-types, and satisfies
-`New.FockDualPair.IsTermwiseHarmonic` for `T` and for `T.swap`. -/
+`Weil.FockDualPair.IsTermwiseHarmonic` for `T` and for `T.swap`. -/
 structure IsJointHarmonic : Prop extends IsMatch T l l' where
   /-- `Φ` is nonzero, termwise harmonic for both sides, and highest of weight `l.lowestKType` for
   the action on the rows and of weight `l'.lowestKType` for the action on the columns. -/
@@ -395,11 +406,11 @@ end OscillatorDefs
 ## Swap symmetry, Laplacians and Fischer decomposition in Fock space
 
 On polynomials `⟪P, Q⟫` is the Fischer inner product `fockPairing (conj P) Q`, for which `X i` is
-adjoint to `∂_i`. For it, `New.Fischer.perpInDegree j G` is the orthogonal complement of `G` in
+adjoint to `∂_i`. For it, `Weil.Fischer.perpInDegree j G` is the orthogonal complement of `G` in
 degree at most `j`.
 
-* `New.Fischer.oscRows_E_eq_polarisation_sub`: the compact matrix units, expressed by polarisations
-  and the vacuum weight `New.FockDualPair.vacuumWeight`.
+* `Weil.Fischer.oscRows_E_eq_polarisation_sub`: the compact matrix units, expressed by polarisations
+  and the vacuum weight `Weil.FockDualPair.vacuumWeight`.
 -/
 
 section FischerDecomposition
@@ -685,6 +696,6 @@ end
 
 end FischerDecomposition
 
-end New
+end Weil
 
 end

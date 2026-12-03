@@ -11,9 +11,9 @@ public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
 The file proves that, under hypotheses stated below, integration against an idempotent kernel kills
 bounded continuous functions that are left invariant under a radical, namely the elements `r` with
 `(r, 1) ∈ D` for a subgroup `D` of `G × ℂˣ`
-(`New.DiscreteSeries.integral_idempotentKernel_mul_eq_zero`). It also proves that, for unitary
+(`AutomorphicForm.DiscreteSeries.integral_idempotentKernel_mul_eq_zero`). It also proves that, for unitary
 groups, dilations along an isotropic subspace meet every conjugate of a neighbourhood of `1`
-(`New.DiscreteSeries.exists_conj_mem_dilationGroup`). The second result is used for the hypothesis
+(`AutomorphicForm.DiscreteSeries.exists_conj_mem_dilationGroup`). The second result is used for the hypothesis
 `hD_near` of the first.
 
 The imported notions used in the statements are:
@@ -38,10 +38,15 @@ here are B. Barnes, Proc. Edinburgh Math. Soc. 23 (1980), and A. Valette, Math. 
 /-!
 ## A kernel kills bounded functions left invariant under a radical
 
-`New.DiscreteSeries.integral_idempotentKernel_mul_eq_zero` is the abstract form of the vanishing of
+`AutomorphicForm.DiscreteSeries.integral_idempotentKernel_mul_eq_zero` is the abstract form of the vanishing of
 constant terms that makes forms cuspidal. In the application `D` consists of dilations along an
 isotropic subspace paired with their scale factors, and `H` is a logarithmic height.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.DiscreteSeries
+end AutomorphicForm.DiscreteSeries
 
 @[expose] public section
 
@@ -49,7 +54,8 @@ section KernelVanishing
 
 open MeasureTheory Complex BoundedContinuousFunction
 
-namespace New.DiscreteSeries
+namespace AutomorphicForm.DiscreteSeries
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
 
 /-- An element `X` of a normed algebra that anticommutes with an element `U` within `1 / 2` of
 `1` is zero. -/
@@ -304,7 +310,7 @@ theorem integral_idempotentKernel_mul_eq_zero {G : Type*} [Group G] [Topological
   have h_Tf : T f = 0 := congrArg Subtype.val (h_V_zero ⟨T f, hTV f hf⟩)
   simpa [← hT] using DFunLike.congr_fun h_Tf x
 
-end New.DiscreteSeries
+end AutomorphicForm.DiscreteSeries
 
 end KernelVanishing
 
@@ -312,11 +318,12 @@ end KernelVanishing
 
 section Dilations
 
-open Matrix Submodule New U Norms.L2Operator
+open Matrix Submodule U Norms.L2Operator
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Every complex matrix `B` has the same kernel as some orthogonal projection, namely the
 projection onto the orthogonal complement of the kernel of `B`. -/
-lemma New.DiscreteSeries.exists_isStarProjection_mul_eq_zero_iff {n m : Type} [Fintype n]
+lemma AutomorphicForm.DiscreteSeries.exists_isStarProjection_mul_eq_zero_iff {n m : Type} [Fintype n]
     (B : Matrix m n ℂ) :
     ∃ p : Matrix n n ℂ, IsStarProjection p ∧
       ∀ {l : Type} (v : Matrix n l ℂ), p * v = 0 ↔ B * v = 0 := by
@@ -331,12 +338,13 @@ lemma New.DiscreteSeries.exists_isStarProjection_mul_eq_zero_iff {n m : Type} [F
   -- The columns of `p * v` are the images under `p` of the columns of `v`.
   exact forall_congr' fun j ↦ h_vec (v.col j)
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Dilations near `1`. Let `J` be a hermitian involution, let the columns of `A` be isotropic for
 `J`, and let `c > 0` and `x ∈ U J`, the group of `g` with `gᴴ * J * g = J`. Then some `y ∈ U J` is
 within distance `c` of `1` for the operator norm, and `x * y * x⁻¹` is a dilation along `A` by the
 factor `1 + c`: this element `g` has `g * A = (1 + c) • A`, and `wᴴ * J * g * v = wᴴ * J * v`
 whenever `Aᴴ * J * v = 0` and `Aᴴ * J * w = 0`. -/
-theorem New.DiscreteSeries.exists_conj_mem_dilationGroup {n m : Type} [Fintype n] [DecidableEq n]
+theorem AutomorphicForm.DiscreteSeries.exists_conj_mem_dilationGroup {n m : Type} [Fintype n] [DecidableEq n]
     {J : Matrix n n ℂ} {A : Matrix n m ℂ} [hJ : IsHermitianInvolution J] (hA : Aᴴ * (J * A) = 0)
     (x : U J) {c : ℝ} (hc : 0 < c) :
     ∃ y : U J,

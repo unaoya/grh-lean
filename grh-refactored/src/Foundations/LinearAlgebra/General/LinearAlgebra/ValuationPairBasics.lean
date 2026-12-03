@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 
 /-! # Valuation pairs and valuation subrings -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Submodule
 
@@ -17,7 +19,7 @@ variable {A : Type*} [CommRing A] (R : Subring A)
 abbrev IsValuationPair : Prop :=
   ∀ a b : A, ∃ e : R, e.val * e = e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b))
 
-/-- A valuation subring `O` of a field `F` satisfies `New.IsValuationPair`: of two elements of `F`
+/-- A valuation subring `O` of a field `F` satisfies `MatrixAlgebra.IsValuationPair`: of two elements of `F`
 one is an `O`-multiple of the other. -/
 lemma isValuationPair_valuationSubring {F : Type*} [Field F] (O : ValuationSubring F) :
     IsValuationPair O.toSubring := by
@@ -31,8 +33,8 @@ lemma isValuationPair_valuationSubring {F : Type*} [Field F] (O : ValuationSubri
   · exact ⟨1, one_mul 1, ⟨y, hy, by ring⟩, O.one_mem, 1, O.one_mem, by ring⟩
   · exact ⟨0, zero_mul 0, ⟨1, O.one_mem, by ring⟩, O.zero_mem, y, hy, by ring⟩
 
-/-- If `R ⊆ A` satisfies `New.IsValuationPair`, so does `R` as a subring of itself. -/
+/-- If `R ⊆ A` satisfies `MatrixAlgebra.IsValuationPair`, so does `R` as a subring of itself. -/
 lemma IsValuationPair.top : IsValuationPair R → IsValuationPair (⊤ : Subring R) := by
   simp_all [Subtype.ext_iff, IsValuationPair]
 
-end New
+end MatrixAlgebra

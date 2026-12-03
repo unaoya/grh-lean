@@ -6,29 +6,29 @@ public import GaloisRepresentations.PadicHodge.GaloisRep.Main.Defs
 # Free cocharacter weights force rank n and identify killing polynomials
 
 A Galois representation that is only known to be killed, for most Frobenius elements (the filter
-`New.mostFrobenii`), by monic polynomials of degree `n` is shown to have rank `n`, given that the
+`NumberFields.mostFrobenii`), by monic polynomials of degree `n` is shown to have rank `n`, given that the
 span of its image contains the diagonal matrices and that a one-parameter torus with `n` free
-weights (`New.HasNoSmallRelations`) lies in the Zariski closure of a conjugate of the image of every
+weights (`MatrixAlgebra.HasNoSmallRelations`) lies in the Zariski closure of a conjugate of the image of every
 neighbourhood of `1`.
 
-* `New.powMinor y m a`: a minor of order `m` of the matrix whose column `j < m` lists the entries of
+* `Selmer.powMinor y m a`: a minor of order `m` of the matrix whose column `j < m` lists the entries of
   `y ^ j`. Over a field all of them vanish exactly when `1, y, …, y ^ (m - 1)` are linearly
   dependent.
-* `New.exists_factor_charpoly`: over an integrally closed domain, if these minors all vanish, a
+* `Selmer.exists_factor_charpoly`: over an integrally closed domain, if these minors all vanish, a
   factor of degree less than `m` of the characteristic polynomial of `y` kills `y`.
-* `New.HasNoSmallRelations.inv_scalar_on_blocks`: if these minors vanish, with `m ≤ n + 1` and `c`
+* `MatrixAlgebra.HasNoSmallRelations.inv_scalar_on_blocks`: if these minors vanish, with `m ≤ n + 1` and `c`
   surjective, for `diagonal (T ∘ e ∘ c) * x` over the Laurent polynomials, then `n < m` and on each
   fibre of `c` the block of `x⁻¹` is a scalar matrix.
-* `New.card_eq_and_charpoly_eq`: the rank is `n` and the polynomials are the characteristic
+* `Selmer.card_eq_and_charpoly_eq`: the rank is `n` and the polynomials are the characteristic
   polynomials.
 
 Notions from other files:
-* `New.Ω`: the field `Ω` is an algebraic closure of `ℚ`: it has characteristic zero, is
+* `NumberFields.Ω`: the field `Ω` is an algebraic closure of `ℚ`: it has characteristic zero, is
   algebraically closed and is algebraic over `ℚ`.
-* `New.HasNoSmallRelations e`: for `e : Fin n → ℤ`, distinct exponent vectors `α` of the same total
+* `MatrixAlgebra.HasNoSmallRelations e`: for `e : Fin n → ℤ`, distinct exponent vectors `α` of the same total
   degree at most `(n + 1) ^ 2` have distinct weights `∑ i, α i * e i`.
-* `New.FrobeniusDatum E`: a place of degree one of `E` with a Frobenius element `frob` above it.
-* `New.mostFrobenii E`: the filter of sets of such data that, inside every nonempty open set of
+* `NumberFields.FrobeniusDatum E`: a place of degree one of `E` with a Frobenius element `frob` above it.
+* `NumberFields.mostFrobenii E`: the filter of sets of such data that, inside every nonempty open set of
   `Gal(Ω/E)`, contain all data at almost all places whose Frobenius lies in a smaller nonempty open
   set.
 * `T i`: the monomial of degree `i` in the Laurent polynomials `k[T;T⁻¹]`.
@@ -48,9 +48,14 @@ Fayad–Nekovář 2019; Harris–Taylor 2001, VII.1.8.
 See also `Lib.GaloisRep.Main.OddRank`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
+namespace MatrixAlgebra.HasNoSmallRelations
+end MatrixAlgebra.HasNoSmallRelations
+
 @[expose] public section
 
-namespace New
+namespace Selmer
 
 open Matrix MvPolynomial Polynomial Finset Algebra Fintype Submodule Function ConjAct
   LaurentPolynomial Fin Filter
@@ -159,6 +164,7 @@ private lemma powMinor_diagonal_X_mul_eq_zero {c : N → Fin n} (he : HasNoSmall
   rw [h_zero] at h_support
   simpa using h_support.symm
 
+open MatrixAlgebra.HasNoSmallRelations in
 /-- Let the weights `e : Fin n → ℤ` be free (`HasNoSmallRelations e`: distinct exponent vectors of
 one total degree at most `(n + 1) ^ 2` have distinct weights `∑ i, α i * e i`), let `c : N → Fin n`
 be onto, let `x` be an invertible matrix over `k`, let `m ≤ n + 1`, and let `y` be the product, over
@@ -167,7 +173,7 @@ Suppose every `powMinor y m a` vanishes, where `powMinor y m a` is the `m × m` 
 `a 0, …, a (m - 1)` of the matrix with rows indexed by `N × N` whose column `j < m` lists the
 entries of `y ^ j`. Then `n < m`, and for `a ≠ b` with `c a = c b` the inverse `x⁻¹` has entry `0`
 at `(a, b)` and equal entries at `(a, a)` and `(b, b)`. -/
-lemma HasNoSmallRelations.inv_scalar_on_blocks {c : N → Fin n} (he : HasNoSmallRelations e)
+lemma _root_.MatrixAlgebra.HasNoSmallRelations.inv_scalar_on_blocks {c : N → Fin n} (he : HasNoSmallRelations e)
     (hc : Surjective c) {x : GL N k} (hm_le : m ≤ n + 1)
     (h_vanish : ∀ a : Fin m → N × N,
       powMinor (diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C) m a = 0) :
@@ -251,22 +257,24 @@ lemma HasNoSmallRelations.inv_scalar_on_blocks {c : N → Fin n} (he : HasNoSmal
   exact ⟨h_ab.resolve_right hα,
     mul_right_cancel₀ hα (by linear_combination h_diag a hab - h_diag b rfl)⟩
 
+open MatrixAlgebra.HasNoSmallRelations in
 /-- Let the weights `e : Fin n → ℤ` be free, let `c : N → Fin n` be onto, let `x` be an invertible
 matrix over `k` and let `m ≤ n + 1`. If all minors `powMinor` of order `m` of the product of the
 diagonal matrix with entries `T (e (c a))` and `x` over `k[T;T⁻¹]` vanish, then `n < m`. -/
-private lemma HasNoSmallRelations.lt_of_powMinor_eq_zero {c : N → Fin n}
+private lemma _root_.MatrixAlgebra.HasNoSmallRelations.lt_of_powMinor_eq_zero {c : N → Fin n}
     (he : HasNoSmallRelations e) (hc : Surjective c) {x : GL N k} (hm_le : m ≤ n + 1)
     (h_vanish : ∀ a : Fin m → N × N,
       powMinor (diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C) m a = 0) :
     n < m :=
   (he.inv_scalar_on_blocks hc hm_le h_vanish).left
 
+open MatrixAlgebra.HasNoSmallRelations in
 /-- Let the weights `e : Fin n → ℤ` be free, let `c : N → Fin n` be onto, let `x` be an invertible
 matrix over `k` and let `m ≤ n + 1`. If all minors `powMinor` of order `m` of the product of the
 diagonal matrix with entries `T (e (c a))` and `x` over `k[T;T⁻¹]` vanish, then for `a ≠ b` with
 `c a = c b` the inverse `x⁻¹` has entry `0` at `(a, b)` and equal entries at `(a, a)` and `(b, b)`.
 -/
-private lemma HasNoSmallRelations.inv_apply_eq_zero_and_eq_of_powMinor_eq_zero {c : N → Fin n}
+private lemma _root_.MatrixAlgebra.HasNoSmallRelations.inv_apply_eq_zero_and_eq_of_powMinor_eq_zero {c : N → Fin n}
     (he : HasNoSmallRelations e) (hc : Surjective c) {x : GL N k} (hm_le : m ≤ n + 1)
     (h_vanish : ∀ a : Fin m → N × N,
       powMinor (diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C) m a = 0)
@@ -303,9 +311,10 @@ private lemma charpoly_eq_of_powMinor_ne_zero [NeZero n] (φ : Matrix N N K →�
   exact h_minor (powMinor_eq_zero_of_aeval_eq_zero φ (sub_ne_zero.mpr hne) h_sub_root
     (h_char.natDegree_sub_lt NeZero.out h_monic))
 
+open MatrixAlgebra.HasNoSmallRelations in
 /-- Free weights `e : Fin n → ℤ` are pairwise distinct: apply freeness to the exponent vectors of
 degree one. -/
-private lemma HasNoSmallRelations.injective (he : HasNoSmallRelations e) : e.Injective := by
+private lemma _root_.MatrixAlgebra.HasNoSmallRelations.injective (he : HasNoSmallRelations e) : e.Injective := by
   intro i j h_eq
   have h_deg (i : Fin n) : Finsupp.single i 1 ∈ {α : Fin n →₀ ℕ | Finsupp.degree α = 1} := by simp
   exact Finsupp.single_left_injective one_ne_zero
@@ -493,4 +502,4 @@ lemma card_eq_and_charpoly_eq [NeZero n] {E : Type} [Field E] [NumberField E] [A
   filter_upwards [hP, h_most] with v ⟨h_root, h_monic⟩ hv
   exact charpoly_eq_of_powMinor_ne_zero φ hN h_root h_monic hv
 
-end New
+end Selmer

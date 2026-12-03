@@ -82,7 +82,7 @@ Inverting a product of ramified ratios gives a bound at each p-adic embedding.
 
 ## Main definitions and results
 
-* `New.AutChar.lValueNormRatioProd`, `New.Data.HasAbsUpToNormPower`: ratios of Hecke values, and the absolute
+* `ClassField.AutChar.lValueNormRatioProd`, `New.Data.HasAbsUpToNormPower`: ratios of Hecke values, and the absolute
   value of a function of the twist up to a constant and a power of the norm of Q.
 * `New.Data.CriticalPair.isTameFor_mul_and_lValueProd_eq`: for a ramified pair with character ν and
   a twist ξ, the character νξ and its inverse are tame, and their products of `L`-values are
@@ -94,6 +94,8 @@ Notions from other files:
 * `New.Data.CriticalPair`: an integer 1 ≤ z ≤ t and a character ν of weight −c, z ≤ c ≤ 4b, with
   tame part supported on the chosen places.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -192,7 +194,7 @@ variable (D c f) in
 twists `ϑ`, with `Q` the modulus of `ϑ` and with a real `C` independent of `ϑ`. The case `C = 0`,
 where `c` vanishes for all twists, is allowed. -/
 def HasAbsUpToNormPower (k : ℤ) : Prop :=
-  New.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ ϑ.normQ) c f k
+  ClassField.HasAbsUpToNormPower (fun ϑ : D.MFoldTwist ↦ ϑ.normQ) c f k
 
 variable (D c f) in
 /-- The modulus law with an integer exponent supplied by the proof of the law. -/
@@ -203,7 +205,7 @@ abbrev HasAbsUpToSomeNormPower : Prop :=
 power, then `c * c'` has absolute value `f * f'` up to a norm power. -/
 lemma HasAbsUpToSomeNormPower.mul (hcf : D.HasAbsUpToSomeNormPower c f)
     (hcf' : D.HasAbsUpToSomeNormPower c' f') : D.HasAbsUpToSomeNormPower (c * c') (f * f') :=
-  New.HasAbsUpToSomeNormPower.mul (fun ϑ ↦ by simp [prod_eq_zero_iff]) hcf hcf'
+  ClassField.HasAbsUpToSomeNormPower.mul (fun ϑ ↦ by simp [prod_eq_zero_iff]) hcf hcf'
 
 /-- A function of the twist whose squared norm is a constant times a power of the norm of `𝔪 = ϖᵉ Q`
 has absolute value `1` up to a norm power. -/
@@ -214,27 +216,27 @@ lemma HasAbsUpToSomeNormPower.of_norm_sq_eq_mul_card_zpow (e : ℕ) (C : ℝ) (k
   simp [hc, card_residueRing_twistModulus, mul_zpow, mul_assoc]
 
 lemma HasAbsUpToSomeNormPower.one : D.HasAbsUpToSomeNormPower 1 1 :=
-  New.HasAbsUpToSomeNormPower.one _
+  ClassField.HasAbsUpToSomeNormPower.one _
 
 lemma HasAbsUpToSomeNormPower.const (a : ℂ) : D.HasAbsUpToSomeNormPower (fun _ : D.MFoldTwist ↦ a) 1 :=
-  New.HasAbsUpToSomeNormPower.const _ a
+  ClassField.HasAbsUpToSomeNormPower.const _ a
 
 lemma HasAbsUpToSomeNormPower.inv (h : D.HasAbsUpToSomeNormPower c f) : D.HasAbsUpToSomeNormPower c⁻¹ f⁻¹ :=
-  New.HasAbsUpToSomeNormPower.inv h
+  ClassField.HasAbsUpToSomeNormPower.inv h
 
 /-- If each `γ a` has absolute value `F a` up to a norm power, then the product of the `γ a` has as
 absolute value up to a norm power the product of the `F a`. -/
 lemma HasAbsUpToSomeNormPower.prod {A : Type} {s : Finset A} {γ : A → D.MFoldTwist → ℂ}
     {F : A → D.MFoldTwist → ℝ} (h : ∀ a ∈ s, D.HasAbsUpToSomeNormPower (γ a) (F a)) :
     D.HasAbsUpToSomeNormPower (∏ a ∈ s, γ a) (∏ a ∈ s, F a) :=
-  New.HasAbsUpToSomeNormPower.prod (fun ϑ ↦ by simp [prod_eq_zero_iff]) h
+  ClassField.HasAbsUpToSomeNormPower.prod (fun ϑ ↦ by simp [prod_eq_zero_iff]) h
 
 /-- At a fixed norm exponent, divide by the value at the trivial twist to cancel the constant. -/
 lemma HasAbsUpToNormPower.norm_div_eq {c : D.MFoldTwist → ℂ} {f : D.MFoldTwist → ℝ}
     {k : ℤ} (h_abs : D.HasAbsUpToNormPower c f k) (hf_one : f 1 = 1)
     (hf : ∀ ϑ : D.MFoldTwist, 0 ≤ f ϑ) (hc : c 1 ≠ 0) (ϑ : D.MFoldTwist) :
     ‖c ϑ / c 1‖ = (ϑ.normQ : ℝ) ^ (k / 2 : ℝ) * f ϑ :=
-  New.HasAbsUpToNormPower.norm_div_eq h_abs (by simp [toAutChar_one_and_toTwist_one_and_Q_one])
+  ClassField.HasAbsUpToNormPower.norm_div_eq h_abs (by simp [toAutChar_one_and_toTwist_one_and_Q_one])
     hf_one hf hc ϑ
 
 /-- Let `p = (ν, z)` be a critical pair, `e ≠ 0`, and `c` a complex function of the `m`-fold twist

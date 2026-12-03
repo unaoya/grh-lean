@@ -11,26 +11,31 @@ This file begins the localization near the compact subgroups. It concerns a grou
 series. Let `μ` and `μ'` be the diagonal matrices of the weights of their lowest `K`-types. Among
 other properties, the function `φ s = tr (μ (g - 1)) - tr (μ' (g' - 1))` of the image `(g, g')` of
 `s`, the difference of the two phases, is additive and purely imaginary.
-The file defines the phase difference `New.HCParam.phase`, steep parameters, the properties
-`New.DiscreteSeries.IsLaplaceDatum` and the integrand `New.HCParam.laplaceIntegrand`. It also
+The file defines the phase difference `DiscreteSeries.HCParam.phase`, steep parameters, the properties
+`DiscreteSeries.IsLaplaceDatum` and the integrand `DiscreteSeries.HCParam.laplaceIntegrand`. It also
 proves the polar decomposition of an invertible matrix.
 
 ## Main definitions and results
 
-* `New.DiscreteSeries.IsLaplaceDatum`: the properties of `j : S →* U(ε) × U(η)` and `φ` that
-  Laplace's method uses; `New.HCParam.laplaceIntegrand` is the function that is integrated.
-* `New.DiscreteSeries.IsSteep`: the parameter `l` for the signs `ε` is steep with respect to `B`
+* `DiscreteSeries.IsLaplaceDatum`: the properties of `j : S →* U(ε) × U(η)` and `φ` that
+  Laplace's method uses; `DiscreteSeries.HCParam.laplaceIntegrand` is the function that is integrated.
+* `DiscreteSeries.IsSteep`: the parameter `l` for the signs `ε` is steep with respect to `B`
   and the splitting `e : X ⊕ Fin M ≃ n` of the coordinates.
 
 Notions from other files:
-* `New.USign ε`: the unitary group `U(ε)` of the diagonal matrix `signMatrix ε` of the signs `ε`.
-* `New.HCParam.lowestKType l`: the highest weight of the lowest `K`-type of the parameter `l`.
-* `New.HCParam.dsCoeff l`: the matrix coefficient of that `K`-type, as a function of a matrix.
+* `MatrixAlgebra.USign ε`: the unitary group `U(ε)` of the diagonal matrix `signMatrix ε` of the signs `ε`.
+* `DiscreteSeries.HCParam.lowestKType l`: the highest weight of the lowest `K`-type of the parameter `l`.
+* `DiscreteSeries.HCParam.dsCoeff l`: the matrix coefficient of that `K`-type, as a function of a matrix.
 
 ## Relation to the literature
 
 See `Representations.DiscreteSeries.Laplace.Localization` for related work.
 -/
+
+open Analysis DiscreteSeries MatrixAlgebra NumberFields
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
 
 @[expose] public section
 
@@ -38,9 +43,11 @@ noncomputable section
 
 section Localization
 
-open Finset Matrix Complex ComplexConjugate Set ComplexOrder Int New.HCParam
+open Finset Matrix Complex ComplexConjugate Set ComplexOrder Int DiscreteSeries.HCParam
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open MatrixAlgebra.DiscreteSeries
 
 open MatrixOrder in
 /-- For an invertible matrix `a`, the polar decomposition is
@@ -70,25 +77,28 @@ variable {n m X S : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m
 
 /-! ### The setting of Laplace's method -/
 
+open DiscreteSeries.HCParam in
 /-- The difference `tr (μ Y) - tr (μ' Y')` of the two phases at `x = (Y, Y')`, where `μ` and `μ'`
 are the weights of the lowest `K`-types of `l` and `k`, as diagonal matrices. -/
-def _root_.New.HCParam.phase (x : Matrix n n ℂ × Matrix m m ℂ) : ℂ :=
+def _root_.DiscreteSeries.HCParam.phase (x : Matrix n n ℂ × Matrix m m ℂ) : ℂ :=
   (intDiagonal l.lowestKType * x.1).trace - (intDiagonal k.lowestKType * x.2).trace
 
 /-- The pair `(g - 1, g' - 1)` for the two components `g`, `g'` of `j s`. -/
 abbrev subOnePair (s : S) : Matrix n n ℂ × Matrix m m ℂ :=
   ((((j s).1 : GL n ℂ) : Matrix n n ℂ) - 1, (((j s).2 : GL m ℂ) : Matrix m m ℂ) - 1)
 
+open DiscreteSeries.HCParam in
 /-- The function to which Laplace's method applies: the coefficient of `l` at the first
 component of `j s`, times the conjugate of the coefficient of `k` at the second, times
 `exp (-φ s)`, for a function `φ` on `S` (under `IsLaplaceDatum`, the difference of the two phases).
 -/
-def _root_.New.HCParam.laplaceIntegrand (s : S) : ℂ :=
+def _root_.DiscreteSeries.HCParam.laplaceIntegrand (s : S) : ℂ :=
   l.dsCoeff (j s).1 * conj (k.dsCoeff (j s).2) * cexp (-φ s)
 
+open DiscreteSeries.HCParam in
 /-- At a point with imaginary phase, the modulus of the Laplace integrand is the product of the
 moduli of the two discrete series coefficients. -/
-lemma _root_.New.HCParam.norm_laplaceIntegrand_of_re_eq_zero
+lemma _root_.DiscreteSeries.HCParam.norm_laplaceIntegrand_of_re_eq_zero
     (s : S) (hφ : (φ s).re = 0) :
     ‖l.laplaceIntegrand k j φ s‖ = ‖l.dsCoeff (j s).1‖ * ‖k.dsCoeff (j s).2‖ := by
   simp [laplaceIntegrand, Complex.norm_exp, hφ]
@@ -120,7 +130,8 @@ structure IsLaplaceDatum (lift : Matrix X X ℂ → S) : Prop extends IsSteep l 
       (inclMatrix ℂ (e ∘ Sum.inl) * (u - 1) * (inclMatrix ℂ (e ∘ Sum.inl))ᴴ,
         inclMatrix ℂ τ * (u - 1) * (inclMatrix ℂ τ)ᴴ)
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end Localization
 

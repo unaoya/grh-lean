@@ -4,11 +4,13 @@ public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.Predicte
 
 /-! # The summed deduction in the predicted divisibility -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPolynomial Matrix Fintype
 
-namespace New
+namespace ThetaFunction
 
 section Predicted
 
@@ -136,4 +138,4 @@ lemma mul_sum_columnBoxOverlapBound_le [Fact p.Prime] [Fact d.Prime] (marked : F
 
 end Predicted
 
-end New
+end ThetaFunction

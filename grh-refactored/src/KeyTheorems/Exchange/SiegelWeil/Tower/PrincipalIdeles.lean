@@ -13,11 +13,11 @@ public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 
 Notions from other files:
 
-* `New.CMType E`: E is a CM number field with, for each infinite place, a chosen complex embedding
+* `NumberFields.CMType E`: E is a CM number field with, for each infinite place, a chosen complex embedding
   inducing it.
-* `New.toAdele`: the diagonal embedding of E in its adeles, given at the infinite places by the
+* `NumberFields.toAdele`: the diagonal embedding of E in its adeles, given at the infinite places by the
   chosen embeddings.
-* `New.ratAdeles E`: the image of E under `New.toAdele`, a lattice in the adeles.
+* `NumberFields.ratAdeles E`: the image of E under `NumberFields.toAdele`, a lattice in the adeles.
 
 ## Relation to the literature
 
@@ -25,9 +25,11 @@ Source: undetermined. General facts on principal ideles and an integrable majora
 torus; no reference is recorded here.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
 
@@ -40,7 +42,7 @@ noncomputable def principalAdeleUnits : Subgroup (𝔸 E)ˣ :=
   (Units.map (toAdele (E := E)).toMonoidHom).range
 
 /-- For a CM field E, the principal ideles, that is the image of E^× in the units of the adele ring,
-form a discrete subgroup: they map into the discrete set `New.ratAdeles E`, the image of E in the
+form a discrete subgroup: they map into the discrete set `NumberFields.ratAdeles E`, the image of E in the
 adeles. -/
 instance : DiscreteTopology (principalAdeleUnits E) := by
   -- The principal ideles lie in the preimage of the discrete set of rational adeles.

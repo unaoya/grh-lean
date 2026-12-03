@@ -14,6 +14,8 @@ The seesaw and the size of the upper chain bound the squared norm of the project
 The exponent includes the gains from the small non-split primes.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

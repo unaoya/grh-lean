@@ -9,11 +9,13 @@ Riesz representation, level traces of automorphic forms and integrability of an
 equivariant function against an automorphic function.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open MeasureTheory ComplexConjugate
 noncomputable section
-namespace New
+namespace AutomorphicForm
 
 section Riesz
 variable {M F : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
@@ -48,7 +50,9 @@ lemma inner_rieszMap (B : M →ₗ[ℂ] F →ₗ⋆[ℂ] ℂ) (x : M) (y : F) :
 
 end Riesz
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {s : n → ℤˣ}
   {V : Space E n s} {e : GInf E s → ℂ}
 
@@ -128,9 +132,9 @@ lemma Form.integral_levelTrace_mul {J : Subgroup (Gf E n)} (K : Subgroup (Gf E n
   rw [integral_finsetSum _ fun q _ ↦ h_int q.out]
   simp [h_term, Subgroup.relIndex, Subgroup.index]
 
-end Space
-
-namespace Grading
+end UnitaryGroups.Space
+namespace UnitaryGroups.Grading
+open AutomorphicForm
 variable {E ι X : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [DecidableEq ι] [Fintype X]
   [DecidableEq X] {s : ℕ} {ε : ι → ℤˣ} {N : E} {V : Space E ι ε} {Y : Grading V N X s}
 
@@ -147,6 +151,7 @@ lemma IsEquivariant.integrable_mul {W : Y.besselGroup → ℂ} (hW : Y.IsEquivar
   have h_rat : γ.1 ∈ V.Γ := (Subgroup.mem_subgroupOf.1 hγ).1
   rw [hW.rat_mul γ h_rat, Subgroup.coe_mul, mul_assoc, hy.rat_mul γ h_rat]
 
-end Grading
+end UnitaryGroups.Grading
+namespace AutomorphicForm
 
-end New
+end AutomorphicForm

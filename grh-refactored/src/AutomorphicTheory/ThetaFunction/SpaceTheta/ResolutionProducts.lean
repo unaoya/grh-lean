@@ -5,6 +5,8 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.JetLines
 
 /-! # Theta functions of resolution products -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -15,7 +17,10 @@ noncomputable section
 Fourier inversion turns a product of monomial sections into the theta function of a vector.
 -/
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open NumberField Complex Finset Space CMLattice ComplexConjugate Fintype stdLattice QuadField
   WeilData Pointwise
@@ -326,6 +331,8 @@ lemma resolutionProductReconstruction_spec (V : Space (P.E s) n ε) [hV : V.IsSt
     rwa [hΘ]
   exact ⟨h_prod, h_int, h_Ftheta⟩
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

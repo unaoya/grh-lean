@@ -7,28 +7,28 @@ public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 /-!
 # Tate's vanishing theorem, Hodge–Tate elimination and the filtration of B_dR
 
-Let `χ` be the cyclotomic character `New.cyclotomicGp` of `New.Gp p = Gal(ℚ̄_p/ℚ_p)`, where the
+Let `χ` be the cyclotomic character `NumberFields.cyclotomicGp` of `NumberFields.Gp p = Gal(ℚ̄_p/ℚ_p)`, where the
 class `[ThePrime p]` says that `p` is prime. The file also defines the filtration tⁿ B_dR⁺ of the de
-Rham period field B_dR = `New.Period.BdR`.
+Rham period field B_dR = `PadicHodge.Period.BdR`.
 
 ## Main definitions and results
 
-* `New.Period.tate_eq_zero_of_cyclotomicGp_twist`: the only `x` in `ℂ_p` with
+* `PadicHodge.Period.tate_eq_zero_of_cyclotomicGp_twist`: the only `x` in `ℂ_p` with
   `χ(g) ^ u g x = χ(g) ^ v x` for all `g` near `1` is `0` when `u ≠ v`.
-* `New.Period.le_of_hodgeTate_stable`: for a subspace of `ℂ_p ^ ι` stable under the Galois action
+* `PadicHodge.Period.le_of_hodgeTate_stable`: for a subspace of `ℂ_p ^ ι` stable under the Galois action
   twisted by `χ ^ u i` in the coordinate `i`, the vectors of minimal support can be taken algebraic,
   fixed and supported on one weight, by the theorems of Tate and Ax.
-* `New.Period.hodgeFil`: the step tⁿ B_dR⁺, with t = `New.Period.tPeriod` a uniformiser of the
-  discrete valuation ring B_dR⁺ = `New.Period.BdRPlus`, on which g acts by g t = χ(g) t
-  (`New.Period.smul_tUnit_zpow`).
-* `New.Period.forall_smul_eq_iff_mem_localFieldOf`: an open subgroup fixes in ℂ_p exactly its fixed
+* `PadicHodge.Period.hodgeFil`: the step tⁿ B_dR⁺, with t = `PadicHodge.Period.tPeriod` a uniformiser of the
+  discrete valuation ring B_dR⁺ = `PadicHodge.Period.BdRPlus`, on which g acts by g t = χ(g) t
+  (`PadicHodge.Period.smul_tUnit_zpow`).
+* `PadicHodge.Period.forall_smul_eq_iff_mem_localFieldOf`: an open subgroup fixes in ℂ_p exactly its fixed
   field K in Q̄_p.
-* `New.Period.BdR.exists_sub_mem_of_smul_sub_mem`: an element of B_dR that is invariant modulo a
+* `PadicHodge.Period.BdR.exists_sub_mem_of_smul_sub_mem`: an element of B_dR that is invariant modulo a
   B_dR⁺-submodule S is congruent modulo S to an element of K; S = 0 gives the invariants of B_dR.
 
 Notions from other files:
-* `New.Period.OverGp`, `New.Period.localFieldOf Γ`: a homomorphism j = `toGp` from a group `Γ` to
-  `New.Gp p` with open image, and the subfield of Q̄_p fixed by that image.
+* `ClassField.Period.OverGp`, `PadicHodge.Period.localFieldOf Γ`: a homomorphism j = `toGp` from a group `Γ` to
+  `NumberFields.Gp p` with open image, and the subfield of Q̄_p fixed by that image.
 
 ## Relation to the literature
 
@@ -45,17 +45,20 @@ See also `Lib.PadicHodge.Crystalline.Regularity` and `GaloisRepresentations.Padi
 
 /-! ## Tate's vanishing theorem for cyclotomic twists of ℂ_p -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 section TateVanishing
 
-open Algebra New.Selmer Finset Polynomial IntermediateField Submodule Units NeZero Set
+open Algebra MatrixAlgebra.Selmer NumberFields.Selmer Finset Polynomial IntermediateField Submodule Units NeZero Set
   IsUltrametricDist InfiniteGalois AdjoinSimple NonarchimedeanGroup PadicComplex Subgroup
 
+open ClassField.Period NumberFields.Period in
 /-- There is a positive constant `C` bounding the normalised trace to `ℚ_p` of every root of unity
 of `p`-power order in `Q̄_p`. The traces of the `p`-th roots of unity are bounded, as there are
 finitely many; for any other root of order `p ^ (n + 1)` the trace vanishes. -/
-private lemma New.Period.exists_norm_normalizedTrace_le_of_pow_eq_one (p : ℕ) [ThePrime p] :
+private lemma PadicHodge.Period.exists_norm_normalizedTrace_le_of_pow_eq_one (p : ℕ) [ThePrime p] :
     ∃ C > 0, ∀ (n : ℕ) (η : PadicAlgCl p), η ^ p ^ (n + 1) = 1 →
       ‖normalizedTrace ℚ_[p] (PadicAlgCl p) η‖ ≤ C := by
   classical
@@ -81,10 +84,11 @@ private lemma New.Period.exists_norm_normalizedTrace_le_of_pow_eq_one (p : ℕ) 
     simpa [← pow_mul, mul_sum, h_conj, ← pow_succ', NeZero.ne, hη] using h_geom
   simp [h_zero, hC_pos.le]
 
+open ClassField.Period NumberFields.Period in
 /-- An element of `Q̄_p` fixed by the stabilizer of a primitive root of unity `ζ` of order
 `p ^ (n + 1)` is a `ℚ_p`-combination of the powers `(ζ - 1) ^ i` with `i` below
 `(p ^ (n + 1)).totient`: the polynomial `Φ(X + 1)` is monic of that degree and kills `ζ - 1`. -/
-private lemma New.Period.exists_sum_smul_sub_one_pow_eq {p : ℕ} [ThePrime p] {n : ℕ}
+private lemma PadicHodge.Period.exists_sum_smul_sub_one_pow_eq {p : ℕ} [ThePrime p] {n : ℕ}
     {ζ z : PadicAlgCl p} (hζ : IsPrimitiveRoot ζ (p ^ (n + 1)))
     (h_fix : ∀ g : Gp p, g ζ = ζ → g z = z) :
     ∃ a : ℕ → ℚ_[p], ∑ i ∈ .range (p ^ (n + 1)).totient, a i • (ζ - 1) ^ i = z := by
@@ -107,17 +111,18 @@ private lemma New.Period.exists_sum_smul_sub_one_pow_eq {p : ℕ} [ThePrime p] {
   -- `-coe_range` keeps `Finset.range` from turning into `Set.Iio`.
   simpa [mem_span_image_finset_iff_exists_fun', -coe_range] using h_span
 
+open ClassField.Period NumberFields.Period in
 /-- Tate: there is a constant C, depending only on p, such that every z in Q̄_p fixed by the
 kernel of the cyclotomic character, that is z in Q_p(μ_{p^∞}), has normalised trace to Q_p
 of absolute value at most C·|z|. -/
-lemma New.Period.exists_norm_normalizedTrace_le (p : ℕ) [ThePrime p] :
+lemma PadicHodge.Period.exists_norm_normalizedTrace_le (p : ℕ) [ThePrime p] :
     ∃ C : ℝ, ∀ z : PadicAlgCl p, z ∈ fixedField cyclotomicGp.ker →
       ‖normalizedTrace ℚ_[p] (PadicAlgCl p) z‖ ≤ C * ‖z‖ := by
   classical
   -- Write `z` as a polynomial in the uniformiser `π = ζ - 1` of `ℚ_p(ζ)`. Its terms have distinct
   -- norms, so each is at most `‖z‖`; and the trace of `π ^ i` is bounded because the traces of all
   -- `p`-power roots of unity are.
-  obtain ⟨C, hC_pos, h_root⟩ := New.Period.exists_norm_normalizedTrace_le_of_pow_eq_one p
+  obtain ⟨C, hC_pos, h_root⟩ := PadicHodge.Period.exists_norm_normalizedTrace_le_of_pow_eq_one p
   set T : PadicAlgCl p →ₗ[ℚ_[p]] ℚ_[p] := normalizedTrace ℚ_[p] (PadicAlgCl p)
   refine ⟨C * p, fun z hz ↦ ?_⟩
   -- By compactness `z` is fixed by the stabilizer of a single root of unity `ζ`.
@@ -141,7 +146,7 @@ lemma New.Period.exists_norm_normalizedTrace_le (p : ℕ) [ThePrime p] :
     by_contra! h_ge
     exact (one_le_pow₀ h_ge).not_gt ((norm_zeta_sub_one_pow hζ).trans_lt norm_p_lt_one)
   obtain ⟨a, rfl⟩ : ∃ a : ℕ → ℚ_[p], ∑ i ∈ .range e, a i • (ζ - 1) ^ i = z :=
-    New.Period.exists_sum_smul_sub_one_pow_eq hζ h_fix
+    PadicHodge.Period.exists_sum_smul_sub_one_pow_eq hζ h_fix
   -- Each nonzero term has norm a power of `‖π‖`, as `‖a i‖ = p ^ (-v(a i))` and `p = ‖π‖ ^ (-e)`;
   -- so nonzero terms have distinct norms: their exponents of `‖π‖` differ modulo `e`.
   have h_norm_term (i : ℕ) (ha_ne : a i ≠ 0) :
@@ -181,9 +186,10 @@ lemma New.Period.exists_norm_normalizedTrace_le (p : ℕ) [ThePrime p] :
         (mem_range.mp (mem_filter.mp hi).left).le]
     _ ≤ _ := by grw [norm_sum_eq_sup'_of_pairwise_ne ⟨i, hi⟩ h_ne, ← le_sup' _ hi]
 
+open ClassField.Period NumberFields.Period in
 /-- Tate's theorem for the whole group: `ℂ_p` has no nonzero vector on which `Gal(ℚ̄_p/ℚ_p)` acts
 through a nonzero power of the cyclotomic character. -/
-lemma New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul {p : ℕ} [ThePrime p] {y : ℂ_[p]} {n : ℤ}
+lemma PadicHodge.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul {p : ℕ} [ThePrime p] {y : ℂ_[p]} {n : ℤ}
     (hn : n ≠ 0) (hy : ∀ g : Gp p, g • y = cyclotomicGp g ^ n • y) :
     y = 0 := by
   obtain ⟨C, hC⟩ := exists_norm_normalizedTrace_le p
@@ -246,10 +252,11 @@ lemma New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul {p : ℕ} [ThePrime p
     simp [field]
   simpa only [h_diff] using h_trace γ z hz
 
+open ClassField.Period NumberFields.Period in
 /-- Tate's theorem: if `χ(g) ^ u • g • x = χ(g) ^ v • x` for all `g` near `1` in `Gal(ℚ̄_p/ℚ_p)`,
 with `χ` the cyclotomic character and integers `u ≠ v`, then `x = 0` in `ℂ_p`. This is
 `H⁰(U, ℂ_p(u - v)) = 0` for every open subgroup `U`, as the relation is asked only near `1`. -/
-lemma New.Period.tate_eq_zero_of_cyclotomicGp_twist {p : ℕ} [ThePrime p] {x : ℂ_[p]} {u v : ℤ}
+lemma PadicHodge.Period.tate_eq_zero_of_cyclotomicGp_twist {p : ℕ} [ThePrime p] {x : ℂ_[p]} {u v : ℤ}
     (hu : u ≠ v)
     (hx : ∀ᶠ g : Gp p in nhds 1, (cyclotomicGp g ^ u).val • g • x = (cyclotomicGp g ^ v).val • x) :
     x = 0 := by
@@ -286,17 +293,18 @@ end TateVanishing
 Elimination: a submodule `W` of a free module is contained in `W'` as soon as `W'` contains enough
 vectors of `W` of minimal support.
 
-* `New.Period.le_of_echelon`: the linear algebra, by induction on the support.
+* `PadicHodge.Period.le_of_echelon`: the linear algebra, by induction on the support.
 -/
 
 section Elimination
 
 open UniformSpace.Completion Submodule Units
 
+open ClassField.Period NumberFields.Period in
 /-- Let `b` give coordinates on `V`. Suppose that for each nonzero `v ∈ W` to which all vectors of
 `W` supported within `v` are proportional, some `u ∈ W ⊓ W'` supported within `v` has a
 coordinate equal to `1`. Then `W ≤ W'`. -/
-lemma New.Period.le_of_echelon {A V ι : Type*} [CommRing A] [AddCommGroup V] [Module A V]
+lemma PadicHodge.Period.le_of_echelon {A V ι : Type*} [CommRing A] [AddCommGroup V] [Module A V]
     (b : V ≃ₗ[A] ι →₀ A) {W W' : Submodule A V}
     (h_exists_pivot : ∀ v ∈ W, v ≠ 0 →
       (∀ y ∈ W, (∀ i : ι, b v i = 0 → b y i = 0) → ∀ k : ι, b v k • y = b y k • v) →
@@ -341,12 +349,13 @@ lemma New.Period.le_of_echelon {A V ι : Type*} [CommRing A] [AddCommGroup V] [M
       ih _ (h_elim w u k h_supp hwk) (sub_mem (W.smul_mem _ hw) (W.smul_mem _ huW))
     rwa [hk, one_smul, sub_mem_iff_left _ (smul_mem _ _ huW')] at h_diff
 
+open ClassField.Period NumberFields.Period in
 /-- Let `ι` be finite and let `F` be a filter on `Gal(ℚ̄_p/ℚ_p)` with `nhds 1 ≤ F` (`hF`). Let the
 subspace `W` of `ℂ_p ^ ι` be stable along `F` under `a ↦ (χ(g) ^ u i • g • a i)ᵢ` (`hW`). Suppose
 that `W'` contains every vector `a` of `W` with coordinates in `ℚ̄_p` such that, for some `k`,
 (a) `‖a i‖ ≤ 1`, (b) `a i = 0` whenever `u i ≠ u k`, (c) `a k = 1` and (d) each `a i` is fixed
 along `F` (`h_pure`). Then `W ≤ W'`. -/
-lemma New.Period.le_of_hodgeTate_stable {p : ℕ} [ThePrime p] {ι : Type*} [Finite ι]
+lemma PadicHodge.Period.le_of_hodgeTate_stable {p : ℕ} [ThePrime p] {ι : Type*} [Finite ι]
     {F : Filter (Gp p)} (hF : nhds 1 ≤ F) (u : ι → ℤ) (W W' : Submodule ℂ_[p] (ι → ℂ_[p]))
     (hW : ∀ a ∈ W, ∀ᶠ g : Gp p in F, (fun i : ι ↦ (cyclotomicGp g ^ u i).val • g • a i) ∈ W)
     (h_pure : ∀ (a : ι → PadicAlgCl p) (k : ι), (↑) ∘ a ∈ W →
@@ -410,10 +419,11 @@ end Elimination
 ## The filtration of B_dR and its Galois invariants
 
 The relevant subgroup of `Gal(ℚ̄_p/ℚ_p)` is the image of `j = toGp : Γ → Gp p`, and K is
-`New.Period.localFieldOf Γ`.
+`PadicHodge.Period.localFieldOf Γ`.
 -/
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 variable {p : ℕ} [ThePrime p] (Γ : Type*) [Group Γ] [𝒥 : OverGp Γ p] {m n : ℤ} {x : BdR}
   {y : BdRPlus}
@@ -575,4 +585,4 @@ lemma BdR.exists_sub_mem_of_smul_sub_mem (S : Submodule BdRPlus BdR) {x : BdR}
     BdR.residueCorrection_spec Γ S hx (by simpa using hu) a₀ h_res⟩
 
 
-end New.Period
+end PadicHodge.Period

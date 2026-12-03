@@ -10,9 +10,14 @@ A vector is in `integralAfter δ S` if each coordinate becomes integral at every
 after multiplication by `δ`. This subgroup contains the standard lattice `Ôⁿ`.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open NumberField Valued
 
@@ -53,4 +58,6 @@ lemma integralAfter.stdLattice_le {S : FinPlace (P.E s) → Prop} :
   have ha := coe_mem_Ô (algebraMap (𝓞 P.K) (𝓞 (P.E s)) δ)
   exact mem_Ô.1 (stdLattice.smul_mem_stdLattice ha hx i) w
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

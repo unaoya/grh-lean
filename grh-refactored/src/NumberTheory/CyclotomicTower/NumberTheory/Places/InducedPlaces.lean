@@ -6,11 +6,16 @@ public import New.Setting.Data
 
 /-! # Finite places induced by infinite places and a p-adic embedding -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
+namespace CyclotomicTower
+end CyclotomicTower
 namespace New.Data
+open CyclotomicTower
 
 open Finset Parameters Real Nat
 
@@ -90,5 +95,7 @@ lemma embeddingToward_mem_embValRing {σ : D.Φ} (hσ : inducedPlace σ = l ∨ 
 end Embedding
 
 end New.Data
+namespace CyclotomicTower
+end CyclotomicTower
 
 end

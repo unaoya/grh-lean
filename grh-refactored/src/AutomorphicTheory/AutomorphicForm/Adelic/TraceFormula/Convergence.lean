@@ -18,19 +18,21 @@ polynomial is bounded absolutely. These are known arguments for convergence in a
 formula (cf. Flicker and Kazhdan).
 
 Notions from other files:
-* `New.Space E n s`: a hermitian form `J` over `E` with an adelic point. `G E s` is the unitary
+* `UnitaryGroups.Space E n s`: a hermitian form `J` over `E` with an adelic point. `G E s` is the unitary
   group `GInf E s × Gf E n`, and `V.ratEmbed` embeds the rational unitary group `U V.J` in it.
-* `New.Space.height`: `V.height x` is the inverse of the first minimum, cut off at `1`, of the space
+* `UnitaryGroups.Space.height`: `V.height x` is the inverse of the first minimum, cut off at `1`, of the space
   `V.move x` whose point is moved by `x`.
-* `New.IsCuspKernel B k`: `k` is a minimal idempotent kernel on the real points with decay of order
+* `AutomorphicForm.IsCuspKernel B k`: `k` is a minimal idempotent kernel on the real points with decay of order
   `B`, an integrable moment and a compactly supported function that reproduces it.
 
 ## Main definitions and results
 
-* `New.Space.exists_tsum_enorm_kernelTerm_le_height`: the bound by a power of the height.
-* `New.Space.exists_norm_tsum_polyTerm_le`: the uniform bound for a set of polynomials.
-* `New.Space.exists_tsum_enorm_irreducibleTerm_le`: the absolute bound for irreducible polynomials.
+* `UnitaryGroups.Space.exists_tsum_enorm_kernelTerm_le_height`: the bound by a power of the height.
+* `UnitaryGroups.Space.exists_norm_tsum_polyTerm_le`: the uniform bound for a set of polynomials.
+* `UnitaryGroups.Space.exists_tsum_enorm_irreducibleTerm_le`: the absolute bound for irreducible polynomials.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -40,7 +42,7 @@ open NumberField MeasureTheory Matrix Polynomial Fintype Norms.L2Operator
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 /-- If the sum of the moduli of the terms of a complex family is at most `T ≥ 0`, then so is the
 modulus of the sum. -/
@@ -58,7 +60,9 @@ lemma eight_mul_sq_lt_of_thirteen_mul_cube_le {n B : ℕ} (hn : 0 < n) (hB : 13 
     8 * n ^ 2 < B :=
   Nat.le_of_add_right_le (add_le_of_thirteen_mul_cube_le hn hB)
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Nonempty n]
   {s : n → ℤˣ} (V : Space E n s)
@@ -175,7 +179,7 @@ lemma realConv_partialKernel {k : GInf E s → ℂ} (φ : TestFunction (Gf E n))
 /-- The matrices `A.isotropicCols` and `A.perpCols` of a cusp frame `A` of size `δ` for `V.move x`
 (their columns are lattice vectors whose length bounds have product at most `δ`) span an isotropic
 subspace and its orthogonal for the hermitian form `V.J`, which is the condition
-`New.IsIsotropicFrame`. -/
+`AutomorphicForm.IsIsotropicFrame`. -/
 lemma CuspFrame.isIsotropicFrame {V : Space E n s} {x : G E s} {δ : ℝ}
     (A : (V.move x).CuspFrame δ) : IsIsotropicFrame V.J A.isotropicCols A.perpCols :=
   ⟨V.isHermitian_J, V.isUnit_J, A.isotropic, A.orthogonal, A.spans⟩
@@ -481,8 +485,9 @@ theorem exists_norm_tsum_polyTerm_le {B : ℕ} {k : GInf E s → ℂ} (hB : 13 *
   rw [h_split]
   exact le_max_of_le_right (norm_add_le_of_le (h_keeps x δ hδ.le A h_cover S) h_move)
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
 
-end New
+end AutomorphicForm
 
 end

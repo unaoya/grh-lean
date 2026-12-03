@@ -7,36 +7,36 @@ public import GaloisRepresentations.Existence.General.Algebra.DerivedCompletenes
 # Derived completeness, adic approximation of comparisons and completed base change
 
 This file shows that comparison maps of cohomology are bijective, by reduction modulo a scalar and
-successive approximation. `New.Variety.H N F n` is `Extⁿ(N, F)` in the category `AbFunctor C` of
-functors `C ⥤ Ab`. `New.Variety.moduleCoeff Φ` is a module-valued functor `Φ` (`act a` is
+successive approximation. `Existence.Variety.H N F n` is `Extⁿ(N, F)` in the category `AbFunctor C` of
+functors `C ⥤ Ab`. `Existence.Variety.moduleCoeff Φ` is a module-valued functor `Φ` (`act a` is
 multiplication by `a` on it, `push N q n` is the map on `Hⁿ` induced by `q`, and `a • x` on `Hⁿ` is
 `push N (act a) n x`), read as such a functor of coefficients.
 
 ## Main definitions and results
 
-* `New.Variety.IsDerivedComplete`: derived π-completeness, the bijectivity of `New.shiftDiff π` on
+* `NumberFields.Variety.IsDerivedComplete`: derived π-completeness, the bijectivity of `NumberFields.shiftDiff π` on
   sequences. It passes to powers `ι → X`, to retracts up to a power of π, to cohomology
-  (`New.Variety.IsDerivedComplete.cohomology`) and, in finite rank, to base change
-  (`New.Variety.IsDerivedComplete.baseChange`).
-* `New.Variety.Comparison.IsBijective.of_mod`: a comparison of complete cohomology groups that is
+  (`NumberFields.Variety.IsDerivedComplete.cohomology`) and, in finite rank, to base change
+  (`NumberFields.Variety.IsDerivedComplete.baseChange`).
+* `Existence.Variety.Comparison.IsBijective.of_mod`: a comparison of complete cohomology groups that is
   bijective modulo `a` is bijective.
-* `New.Variety.IsCompletionBijective`, `New.Variety.moduleCompletionIso`: linear maps that are
+* `Existence.Variety.IsCompletionBijective`, `Existence.Variety.moduleCompletionIso`: linear maps that are
   bijective on p-adic completions, and the p-adic completion of an algebra, as a module.
-* `New.Variety.HasFlatBaseChange.isBijective_of_isReductionMod`: `Hⁿ(N, S ⊗ Θ) → Hⁿ(N, X)` is
+* `Existence.Variety.HasFlatBaseChange.isBijective_of_isReductionMod`: `Hⁿ(N, S ⊗ Θ) → Hⁿ(N, X)` is
   bijective if `S ⊗ Θ → X` is so modulo p. The cohomology of `N` must commute with flat base change.
   `W` must be a discrete valuation ring with uniformiser p, and `S` must be flat over `W`. The lemma
   also needs completeness and no p-torsion of `W`, `S` and every value of `Θ` and `X`, and finite
   rank of `Hⁿ(N, Θ)` for each n where the kernel of the map on `Hⁿ` is p-divisible.
 
 Notions from other files:
-* `New.shiftDiff`: The operator (x_j) ↦ (x_j − π x_{j+1}) on sequences in a module.
-* `New.Variety.Comparison.IsBijective`: For a functor φ: C' → C, a map β: F∘φ → F' and α: N' → N∘φ,
+* `NumberFields.shiftDiff`: The operator (x_j) ↦ (x_j − π x_{j+1}) on sequences in a module.
+* `Existence.Variety.Comparison.IsBijective`: For a functor φ: C' → C, a map β: F∘φ → F' and α: N' → N∘φ,
   the map Ext^n(N, F) → Ext^n(N', F') is bijective for every n.
-* `New.Variety.IsReductionMod`: The map f is surjective, and f(x) = 0 exactly when x is a multiple
+* `NumberFields.Variety.IsReductionMod`: The map f is surjective, and f(x) = 0 exactly when x is a multiple
   m·y of m.
-* `New.Variety.HasFlatBaseChange`: a functor N to abelian groups has it if M ⊗_S Hⁿ(N, Φ) → Hⁿ(N, M
+* `Existence.Variety.HasFlatBaseChange`: a functor N to abelian groups has it if M ⊗_S Hⁿ(N, Φ) → Hⁿ(N, M
   ⊗_S Φ) is bijective for all n, all functors Φ to S-modules and all S-flat M.
-* `New.Variety.Comparison.restrict`: The cohomological comparison datum along a functor φ: C' → C
+* `Existence.Variety.Comparison.restrict`: The cohomological comparison datum along a functor φ: C' → C
   from an abelian-group-valued functor N to N∘φ, with identity coefficient map.
 
 ## Relation to the literature
@@ -49,13 +49,23 @@ discrete valuation ring, with bounded torsion shown by hand. Source: Stacks Proj
 Contraadjusted modules, contramodules, and reduced cotorsion modules, arXiv 1605.03934.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace NumberFields.Variety.IsDerivedComplete
+end NumberFields.Variety.IsDerivedComplete
+namespace NumberFields.Variety.IsCompleteTorsionFree
+end NumberFields.Variety.IsCompleteTorsionFree
+namespace NumberFields.Variety.IsReductionMod
+end NumberFields.Variety.IsReductionMod
+
 @[expose] public section
 
 noncomputable section
 
 section Completion
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CoeffAction CategoryTheory Function Ideal TensorProduct Functor ModuleCat ULift H Finset Fact
 
@@ -68,8 +78,9 @@ variable {C C' : Type 1} [Category C] [Category C'] {S : Type} [CommRing S]
 
 /-! ### Derived completeness -/
 
+open NumberFields.Variety.IsDerivedComplete in
 /-- A retract, up to a power of `π`, of a derived π-complete module is derived π-complete. -/
-lemma IsDerivedComplete.of_retract (hE : IsDerivedComplete π E) (m : ℕ) (a : E →ₗ[W] X)
+lemma _root_.NumberFields.Variety.IsDerivedComplete.of_retract (hE : IsDerivedComplete π E) (m : ℕ) (a : E →ₗ[W] X)
     (b : X →ₗ[W] E) (hab : ∀ x : X, a (b x) = π ^ m • x) :
     IsDerivedComplete π X := by
   -- If `u` solves `u j - π • u (j + 1) = b (y j)`, then `sol y u` is the one solution of
@@ -90,7 +101,8 @@ lemma IsDerivedComplete.of_retract (hE : IsDerivedComplete π E) (m : ℕ) (a : 
         funext_iff]
     exact ⟨sol y u, by rw [h_comm, hu, sol_shiftDiff]⟩
 
-lemma IsDerivedComplete.congr (e : E ≃ₗ[W] X) (hE : IsDerivedComplete π E) :
+open NumberFields.Variety.IsDerivedComplete in
+lemma _root_.NumberFields.Variety.IsDerivedComplete.congr (e : E ≃ₗ[W] X) (hE : IsDerivedComplete π E) :
     IsDerivedComplete π X :=
   hE.of_retract 0 e e.symm (by simp)
 
@@ -100,10 +112,11 @@ private def partialSums (π : W) (y : ℕ → X → X) : ℕ → X
   | 0 => 0
   | j + 1 => partialSums π y j + π ^ j • y j (partialSums π y j)
 
+open NumberFields.Variety.IsDerivedComplete in
 /-- Let `W` be a discrete valuation ring with uniformiser `π` and `S` a `W`-algebra. Assume that
 `W`, `S` and the `W`-module `X` are derived π-complete and that `X` has finite rank. Then
 `S ⊗[W] X` is derived π-complete. On `S`-modules `π` acts through its image in `S`. -/
-lemma IsDerivedComplete.baseChange [IsDomain W] [IsDiscreteValuationRing W] (hπ : Irreducible π)
+lemma _root_.NumberFields.Variety.IsDerivedComplete.baseChange [IsDomain W] [IsDiscreteValuationRing W] (hπ : Irreducible π)
     (hX : IsDerivedComplete π X) (hW : IsDerivedComplete π W)
     (hS : IsDerivedComplete (algebraMap W S π) S)
     (h_rank : Module.rank W X < Cardinal.aleph0) :
@@ -164,8 +177,9 @@ lemma IsDerivedComplete.baseChange [IsDomain W] [IsDiscreteValuationRing W] (hπ
   | tmul c y => simp [τ_σ, ← map_pow]
   | add x y hx hy => rw [LinearMap.map_add, LinearMap.map_add, hx, hy, smul_add]
 
+open NumberFields.Variety.IsDerivedComplete in
 /-- If every value of `Φ` is derived `a`-complete, so is the cohomology `Hⁿ(N, Φ)`. -/
-lemma IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a (Φ.obj A))
+lemma _root_.NumberFields.Variety.IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a (Φ.obj A))
     (N : AbFunctor C) (n : ℕ) : IsDerivedComplete a (H N (moduleCoeff Φ) n) := by
   -- `shiftDiff` is induced by an endomorphism `δ` of the coefficients `∏ Φ` (product over `ℕ`).
   -- It is an isomorphism by `h_complete`, and cohomology commutes with products (`H.pi_bijective`).
@@ -224,9 +238,10 @@ lemma ModShortExact.exists_smul_eq_of_push_eq_zero (h_exact : ModShortExact a q)
   obtain ⟨zero_comp, h_short⟩ := h_exact
   exact x.covariant_sequence_exact₂ N h_short hx
 
+open NumberFields.Variety.IsDerivedComplete in
 /-- A submodule `K` of a derived π-complete module on which multiplication by `π` is onto is
 zero. -/
-lemma IsDerivedComplete.eq_zero_of_mem_of_isSMulDivisible (hX : IsDerivedComplete π X)
+lemma _root_.NumberFields.Variety.IsDerivedComplete.eq_zero_of_mem_of_isSMulDivisible (hX : IsDerivedComplete π X)
     {K : Submodule W X} (hK : IsSMulDivisible K π) {x : X} (hx : x ∈ K) : x = 0 := by
   -- approximation with `f = 0`: every `y` in `K` is `0 + π • z` with `z` in `K`
   have h_approx (y : K) : ∃ (e : X) (z : K), (y : X) = (0 : X →ₗ[W] X) e + π • (z : X) := by
@@ -296,13 +311,15 @@ lemma Comparison.IsBijective.of_mod {q' : moduleCoeff Φ' ⟶ G'} {γ : φ ⋙ G
 
 /-! ### p-adic completion of algebras and modules -/
 
+open NumberFields.Variety.IsCompleteTorsionFree in
 /-- A `p`-torsion-free, `p`-adically complete algebra (`IsCompleteTorsionFree B`, with fields
 `complete` and `regular`) is derived `p`-complete. Here `p` is the prime fixed by `ThePrime p`. -/
-lemma IsCompleteTorsionFree.isDerivedComplete [ThePrime p] (hB : IsCompleteTorsionFree B) :
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.isDerivedComplete [ThePrime p] (hB : IsCompleteTorsionFree B) :
     IsDerivedComplete (p : S) B :=
   .of_isAdicComplete (isAdicComplete_over_base hB.complete)
 
-lemma IsCompleteTorsionFree.isSMulRegular_natCast [ThePrime p] (hB : IsCompleteTorsionFree B) :
+open NumberFields.Variety.IsCompleteTorsionFree in
+lemma _root_.NumberFields.Variety.IsCompleteTorsionFree.isSMulRegular_natCast [ThePrime p] (hB : IsCompleteTorsionFree B) :
     IsSMulRegular B (p : S) :=
   fun _ _ hxy ↦ hB.regular (mod_cast hxy)
 
@@ -361,9 +378,10 @@ lemma IsCompletionBijective.linearMap_comp_bijective {j : X →ₗ[W] E}
   · ext x
     simp [extend, I, ← map_of, symm_apply_eq]
 
+open NumberFields.Variety.IsReductionMod in
 /-- A reduction modulo `p` of the `p`-adic completion of `B` restricts to a reduction modulo `p`
 of `B`. -/
-lemma IsReductionMod.comp_algebraMap {q : PrincipalCompletion B p →+ X}
+lemma _root_.NumberFields.Variety.IsReductionMod.comp_algebraMap {q : PrincipalCompletion B p →+ X}
     (h_red : IsReductionMod p q) :
     IsReductionMod p (q.comp (algebraMap B (PrincipalCompletion B p)).toAddMonoidHom) := by
   obtain ⟨h_surj, h_exact⟩ : Surjective q ∧ Exact (fun x ↦ p • x) q := h_red
@@ -457,7 +475,7 @@ def moduleCompletionIso :
     (NatIso.ofComponents fun _ ↦
       (@ofLinearEquiv S _ _ _ _ _ (isAdicComplete_over_base Adic.isAdicComplete)).toModuleIso)
 
-end New.Variety
+end Existence.Variety
 
 end Completion
 
@@ -467,11 +485,12 @@ section CoefficientComparison
 
 open CategoryTheory Functor
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `θ : Ψ ⋙ G ≅ M` be an isomorphism of coefficient functors. The comparison maps
 `Hⁿ(N, G∘Ψ) → Hⁿ(N', G∘Ψ∘φ)` along `α : N' ⟶ φ ⋙ N`, with identity map `𝟙 (φ ⋙ Ψ)` of coefficients
 (the statement `CoeffCompBijective (𝟙 (φ ⋙ Ψ)) α G`), are bijective for all `n` if and only if
 restriction along `φ` with coefficients `M`, `Hⁿ(N, M) → Hⁿ(N', M∘φ)`, is bijective for all `n`. -/
-lemma New.Variety.Comparison.coeffCompBijective_id_iff_restrict {C C' : Type 1} {D : Type*}
+lemma Existence.Variety.Comparison.coeffCompBijective_id_iff_restrict {C C' : Type 1} {D : Type*}
     {S : Type} [Category C] [Category C'] [Category D] [CommRing S] {φ : C' ⥤ C}
     {N : C ⥤ AddCommGrpCat}
     {N' : AbFunctor C'} {α : N' ⟶ φ ⋙ N} {Ψ : C ⥤ D} {G : D ⥤ ModuleCat S} {M : C ⥤ ModuleCat S}

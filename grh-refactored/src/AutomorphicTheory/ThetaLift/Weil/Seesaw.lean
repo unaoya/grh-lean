@@ -8,47 +8,47 @@ public import AutomorphicTheory.ThetaLift.Weil.Lift
 
 This file constructs theta lifts between two unitary groups for a whole family of characters at
 once. For hermitian spaces `S`, `T` and characters `a`, `b` of the norm-one adeles,
-`New.pairWeil S T a b` is the Weil representation of the pair. `New.modDatum` is a datum given by a
+`Weil.pairWeil S T a b` is the Weil representation of the pair. `Weil.modDatum` is a datum given by a
 Fock vector at infinity and a function modulo `𝔪`, and a "type" is a kernel on the real points that
 cuts out a space of forms.
 
 ## Main definitions and results
 
-* `New.Exchange.modLift`, `New.Exchange.modTransposedLift`: the lift of forms from `S` to `T` and
+* `ThetaLift.Exchange.modLift`, `ThetaLift.Exchange.modTransposedLift`: the lift of forms from `S` to `T` and
   the transposed lift back.
-* `New.Exchange.IsConjKernelPair`, `New.Exchange.IsEdgeFamily`: a pair of conjugate cuspidal types;
+* `ThetaLift.Exchange.IsConjKernelPair`, `ThetaLift.Exchange.IsEdgeFamily`: a pair of conjugate cuspidal types;
   a family of characters with common weights for which two such pairs and a polynomial form a real
-  edge (`New.IsEdge`). `New.Exchange.isEdgeFamily_of_paramsCorrespond` produces edges from
+  edge (`ThetaLift.IsEdge`). `ThetaLift.Exchange.isEdgeFamily_of_paramsCorrespond` produces edges from
   corresponding parameters.
-* `New.Exchange.pairLift`, `New.Exchange.pairTransposedLift`, `New.Exchange.IsPairEdge`: lift,
+* `ThetaLift.Exchange.pairLift`, `ThetaLift.Exchange.pairTransposedLift`, `ThetaLift.Exchange.IsPairEdge`: lift,
   transposed lift and edge when the two characters of the pair are given separately. `IsPairEdge`
   has one type on each group and lets the two characters have different tame parts.
-* `New.Exchange.IsEdgeFamily.exists_lift_eq_realConv`,
-  `New.Exchange.IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv`: replacing the
+* `ThetaLift.Exchange.IsEdgeFamily.exists_lift_eq_realConv`,
+  `ThetaLift.Exchange.IsEdgeFamily.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv`: replacing the
   polynomial of the edge by another one changes the lift by right convolution with a continuous
   compactly supported function on the real points; the Petersson product of a form with this lift is
   a constant times that of its transposed lift. The function and the constant do not depend on the
   finite data.
-* `New.Space.periodPairing`: the bilinear period `∫ M z * f z * y (j z * r)` of a form `f` on `S`
+* `UnitaryGroups.Space.periodPairing`: the bilinear period `∫ M z * f z * y (j z * r)` of a form `f` on `S`
   and a form `y` on `T`, for a moderate weight with function `M` and map `j` and a real point `r`.
-* `New.Exchange.seesaw_periods`: suppose the theta kernels of two pairs agree up to moderate weights
-  on a spanning set of polynomials (`New.Exchange.IsSeesawMatched`). Then proportionality to a fixed
-  vector passes from the periods of lifts (`New.Exchange.modLift`) to the periods of transposed
-  lifts (`New.Exchange.modTransposedLift`).
+* `ThetaLift.Exchange.seesaw_periods`: suppose the theta kernels of two pairs agree up to moderate weights
+  on a spanning set of polynomials (`ThetaLift.Exchange.IsSeesawMatched`). Then proportionality to a fixed
+  vector passes from the periods of lifts (`ThetaLift.Exchange.modLift`) to the periods of transposed
+  lifts (`ThetaLift.Exchange.modTransposedLift`).
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s) at the infinite places (s the signs) and 1 at the finite places.
-* `New.IsEdge`: a relation between kernels e, e' on the two real groups and a Fock vector Φ. The
+* `ThetaLift.IsEdge`: a relation between kernels e, e' on the two real groups and a Fock vector Φ. The
   kernel e is a cusp kernel and the doubling zeta integral of Φ against ē is not zero. For a form of
   type e, the lift with Φ is a form of type e' if it has a level, and for a polynomial v the lift
   with v is the convolution of the lift with Φ by some α ∈ C_c. The same holds with the groups
   exchanged and the kernels ē', ē.
-* `New.IsArrow`: the datum φ is an arrow e → e' for the theta kernel K if forms of type e on S are
+* `ThetaLift.IsArrow`: the datum φ is an arrow e → e' for the theta kernel K if forms of type e on S are
   rapid and their lifts by φ are forms of type e' on T.
-* `New.Space.Form`: `S.Form e` is the space of bounded automorphic functions on the group of `S`
+* `UnitaryGroups.Space.Form`: `S.Form e` is the space of bounded automorphic functions on the group of `S`
   that right convolution with `e` fixes (when `e` is integrable).
-* `New.modKernel`: the theta kernel of the datum `New.modDatum` made of the Fock vector of a
+* `Weil.modKernel`: the theta kernel of the datum `Weil.modDatum` made of the Fock vector of a
   polynomial and a function on matrices modulo `𝔪`. Along an edge the lift and the transposed lift
   integrate a form against this kernel, in the first and in the second variable.
 
@@ -64,13 +64,21 @@ forms of several variables (Katata 1983), Progr. Math. 46, Birkhäuser 1984, 244
 See also `AutomorphicTheory.ThetaLift.Weil.Lift`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace ThetaLift.Exchange
+end ThetaLift.Exchange
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New.Exchange
+namespace ThetaLift.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open NumberField CompactlySupported Space Fock
 
@@ -78,9 +86,9 @@ variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
   [DecidableEq n] [Fintype n'] [DecidableEq n']
   (l : InfinitePlace E → n → ℤ) (s : n → ℤˣ) {s' : n' → ℤˣ}
 
-/-- The pair of kernels `New.typeKernel` (products of discrete series kernels over the infinite
+/-- The pair of kernels `AutomorphicForm.typeKernel` (products of discrete series kernels over the infinite
 places): the one of the parameter `l` at `false` and the one of `-l` at `true`
-(see `New.negIf`). -/
+(see `ThetaLift.negIf`). -/
 def kernelPair (d : Bool) : GInf E s → ℂ := typeKernel (negIf d l) s
 
 variable {l} {l' : InfinitePlace E → n' → ℤ} {s} (S : Space E n s) (T : Space E n' s')
@@ -96,7 +104,7 @@ abbrev modLift (e : GInf E s → ℂ) (e' : GInf E s' → ℂ) : S.Form e →ₗ
     (modDatum S T 𝔪 Ψ (polyVector (realSigns E (homSigns s s')) P))
 
 /-- The transposed lift of forms of type e′ on T to forms of type e on S, for the same kernel and
-datum as `New.Exchange.modLift`. No complex conjugation enters. -/
+datum as `ThetaLift.Exchange.modLift`. No complex conjugation enters. -/
 abbrev modTransposedLift (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) : T.Form e' →ₗ[ℂ] S.Form e :=
   formLift (pairThetaKer S T (a n) (a n')).swap e' e
     (modDatum S T 𝔪 Ψ (polyVector (realSigns E (homSigns s s')) P))
@@ -130,19 +138,19 @@ theorem pairWeil_modDatum_single {a b : AutChar E} {x y : Matrix n' n 𝔪.Resid
   simp [g]
 
 /-- The two functions k(false), k(true) on G_∞ are complex conjugates of each other, and each
-satisfies `New.IsCuspKernel` of order 0. -/
+satisfies `AutomorphicForm.IsCuspKernel` of order 0. -/
 def IsConjKernelPair : Prop := ∀ d : Bool, IsCuspKernel 0 (k d) ∧ k (!d) = star (k d)
 
 /-- A family of characters `a i` over one real edge. (a) `k` and `k'` are pairs of conjugate
-cuspidal types (`New.Exchange.IsConjKernelPair`); (b) all `a i n` have one weight `γ` and all
+cuspidal types (`ThetaLift.Exchange.IsConjKernelPair`); (b) all `a i n` have one weight `γ` and all
 `a i n'` one weight `γ'`, and for each `i` both have the same tame part `ψ i`, which may vary with
 `i`; (c) for the real Weil representation of weights `γ`, `γ'`, the types `k d`, `k' d` and the Fock
-vector of the polynomial `Φ` form an edge in the sense of `New.IsEdge`. -/
+vector of the polynomial `Φ` form an edge in the sense of `ThetaLift.IsEdge`. -/
 def IsEdgeFamily (d : Bool) (Φ : MvPolynomial (InfinitePlace E × n' × n) ℂ) : Prop :=
   IsConjKernelPair k ∧ IsConjKernelPair k' ∧
   ∃ (γ γ' : InfinitePlace E → ℤ) (ψ : I → (w : FinPlace E) → MulChar (ResField w) ℂ),
     (∀ i : I, (a i n).HasWeight γ (ψ i)) ∧ (∀ i : I, (a i n').HasWeight γ' (ψ i)) ∧
-    New.IsEdge (realPairWeil γ γ') (k d) (k' d) (polyVector (realSigns E (homSigns s s')) Φ)
+    ThetaLift.IsEdge (realPairWeil γ γ') (k d) (k' d) (polyVector (realSigns E (homSigns s s')) Φ)
 
 omit [WeilData E] in
 /-- Let `n` be nonempty and `l` an integer parameter at each infinite place. If the Harish-Chandra
@@ -165,7 +173,7 @@ theorem isConjKernelPair_kernelPair {d : Bool} [Nonempty n]
   · exact ⟨isCuspKernel_typeKernel fun w ↦ (h_gap w).neg, h_conj⟩
 
 /-- Suppose the parameters `negIf d l`, `negIf d l'` (that is `±l`, `±l'`, with the sign `-` for
-`d = true`) correspond for the weights `γ`, `γ'` (`New.ParamsCorrespond`). Suppose the characters
+`d = true`) correspond for the weights `γ`, `γ'` (`ThetaLift.ParamsCorrespond`). Suppose the characters
 `a i n` have the weight `γ`, the characters `a i n'` have the weight `γ'`, and both have the tame
 part `ψ i`. Then the `a i` form an edge family: the types are the kernels of `±l`, `±l'`, and the
 polynomial is the product over the infinite places of chosen joint harmonics. -/
@@ -191,7 +199,7 @@ section Pair
 `a`, `b` (entering as a(det h) b(det g)⁻¹ for g on `S`, h on `T`) and the datum of the polynomial
 `P` and the function `Ψ` modulo `𝔪`.
 It is a chosen linear map (`formLift`) that equals the lift integral along an edge
-(`New.Exchange.IsPairEdge.isArrow_lift`). -/
+(`ThetaLift.Exchange.IsPairEdge.isArrow_lift`). -/
 abbrev pairLift (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
     (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     (e : GInf E s → ℂ) (e' : GInf E s' → ℂ) : S.Form e →ₗ[ℂ] T.Form e' :=
@@ -199,8 +207,8 @@ abbrev pairLift (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
     (modDatum S T 𝔪 Ψ (polyVector (realSigns E (homSigns s s')) P))
 
 /-- The transposed lift of forms of type `e'` on `T` to forms of type `e` on `S`, for the kernel
-and the datum of `New.Exchange.pairLift`. No complex conjugation enters. It equals the integral
-along an edge between the conjugate types (`New.Exchange.IsPairEdge.isArrow_swap`). -/
+and the datum of `ThetaLift.Exchange.pairLift`. No complex conjugation enters. It equals the integral
+along an edge between the conjugate types (`ThetaLift.Exchange.IsPairEdge.isArrow_swap`). -/
 abbrev pairTransposedLift (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
     (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ)
     (e' : GInf E s' → ℂ) (e : GInf E s → ℂ) : T.Form e' →ₗ[ℂ] S.Form e :=
@@ -209,7 +217,7 @@ abbrev pairTransposedLift (S : Space E n s) (T : Space E n' s') (a b : AutChar E
 
 /-- Characters `a i`, `b i` over one real edge: each `a i` has weight `γ` and each `b i` has weight
 `γ'`, with some tame parts that may depend on `i`, and the types `e`, `e'` with the Fock vector of
-`P` form an edge (`New.IsEdge`) for the weights `γ`, `γ'`. -/
+`P` form an edge (`ThetaLift.IsEdge`) for the weights `γ`, `γ'`. -/
 def IsPairEdge (a b : I → AutChar E) (e : GInf E s → ℂ) (e' : GInf E s' → ℂ)
     (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) : Prop :=
   ∃ γ γ' : InfinitePlace E → ℤ,
@@ -221,9 +229,9 @@ variable {a b : I → AutChar E} {e : GInf E s → ℂ} {e' : GInf E s' → ℂ}
 
 /-- Let the characters `a i` have weight `γ` and the `b i` weight `γ'`, with some tame parts. If at
 each infinite place `w` the polynomial `Φ w` is a joint harmonic for the parameters `l'`, `-l` and
-the weights `γ`, `-γ'` (`New.IsJointHarmonic`), then the product of the `Φ w`, each in the variables
-of `w`, gives an edge (`New.Exchange.IsPairEdge`) between the types of `l` and `l'`. This is a
-corollary of `New.isEdge_of_isJointHarmonic`. -/
+the weights `γ`, `-γ'` (`Weil.IsJointHarmonic`), then the product of the `Φ w`, each in the variables
+of `w`, gives an edge (`ThetaLift.Exchange.IsPairEdge`) between the types of `l` and `l'`. This is a
+corollary of `ThetaLift.isEdge_of_isJointHarmonic`. -/
 lemma isPairEdge_of_isJointHarmonic [Nonempty n] [Nonempty n'] {γ γ' : InfinitePlace E → ℤ}
     (ha : ∀ i : I, ∃ ψ : (w : FinPlace E) → MulChar (ResField w) ℂ, (a i).HasWeight γ ψ)
     (hb : ∀ i : I, ∃ ψ : (w : FinPlace E) → MulChar (ResField w) ℂ, (b i).HasWeight γ' ψ)
@@ -233,8 +241,8 @@ lemma isPairEdge_of_isJointHarmonic [Nonempty n] [Nonempty n'] {γ γ' : Infinit
       (∏ w : InfinitePlace E, MvPolynomial.rename (fun p : n' × n ↦ (w, p)) (Φ w)) :=
   ⟨γ, γ', ha, hb, isEdge_of_isJointHarmonic hΦ⟩
 
-/-- An edge family (`New.Exchange.IsEdgeFamily`) of characters `c` with polynomial `P` is an edge
-(`New.Exchange.IsPairEdge`) between `k d` and `k' d` for the characters that `c` attaches to the
+/-- An edge family (`ThetaLift.Exchange.IsEdgeFamily`) of characters `c` with polynomial `P` is an edge
+(`ThetaLift.Exchange.IsPairEdge`) between `k d` and `k' d` for the characters that `c` attaches to the
 index types `n`, `n'`. -/
 lemma IsEdgeFamily.isPairEdge {c : I → ∀ (m : Type) [Fintype m], AutChar E}
     {k : Bool → GInf E s → ℂ} {k' : Bool → GInf E s' → ℂ} {d : Bool}
@@ -292,7 +300,7 @@ lemma IsPairEdge.isArrow_swap_star (hP : IsPairEdge a b e e' P) (S : Space E n s
   (hP.isArrow i).right
 
 /-- Suppose the characters `a i`, `b i`, the conjugate types `star e`, `star e'` and the polynomial
-`P` form an edge (`New.Exchange.IsPairEdge`). Let v_P be the Fock vector of `P`. Then for each `i`,
+`P` form an edge (`ThetaLift.Exchange.IsPairEdge`). Let v_P be the Fock vector of `P`. Then for each `i`,
 the datum v_P ⊗ Ψ ⊗ vac on Hom(S, T) (real part v_P, the lift of Ψ : matrices mod 𝔪 → ℂ at the
 places dividing 𝔪, vacuum elsewhere) is an arrow e' → e for the swapped theta kernel of `S`, `T`,
 `a i`, `b i`. That is, forms of type `e'` on the group of `T` are rapid, and their transposed lifts
@@ -352,7 +360,7 @@ lemma IsConjKernelPair.form_mem_rapidAutomorphicForm (hk : IsConjKernelPair k) (
   y.prop.mem_rapidAutomorphicForm (hk d).left
 
 /-- Along an edge, the datum with the Fock vector of `P` at infinity and any finite part `Ψ` modulo
-`𝔪` lifts forms of type `k d` on `S` to forms of type `k' d` on `T` (see `New.IsArrow`). -/
+`𝔪` lifts forms of type `k d` on `S` to forms of type `k' d` on `T` (see `ThetaLift.IsArrow`). -/
 theorem IsEdgeFamily.isArrow_lift (hP : IsEdgeFamily a k k' d P) (S : Space E n s)
     (T : Space E n' s') (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (i : I) :
     IsArrow (pairThetaKer S T (a i n) (a i n')) (k d) (k' d)
@@ -360,7 +368,7 @@ theorem IsEdgeFamily.isArrow_lift (hP : IsEdgeFamily a k k' d P) (S : Space E n 
   hP.isPairEdge.isArrow_lift S T Ψ i
 
 /-- Along an edge, the transposed lift by the datum of `P` and `Ψ` takes forms of the conjugate type
-`k' (!d)` on `T` to forms of type `k (!d)` on `S` (see `New.IsArrow`). -/
+`k' (!d)` on `T` to forms of type `k (!d)` on `S` (see `ThetaLift.IsArrow`). -/
 theorem IsEdgeFamily.isArrow_swap (hP : IsEdgeFamily a k k' d P) (S : Space E n s)
     (T : Space E n' s') (Ψ : Matrix n' n 𝔪.ResidueRing → ℂ) (i : I) :
     IsArrow (pairThetaKer S T (a i n) (a i n')).swap (k' !d) (k !d)
@@ -453,11 +461,11 @@ lemma proportionalityCoeff_spec {J : Type*} {f ρ : J → ℂ} {j₀ : J} (h₀ 
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 h
   simp [proportionalityCoeff, mul_div_cancel_right₀ _ h₀]
 
-end New.Exchange
+end ThetaLift.Exchange
 
 /-! ## Periods of two forms and the seesaw between lift and transposed lift -/
 
-namespace New
+namespace ThetaLift
 
 open MeasureTheory Matrix Submodule Set Fintype Space Fock Exchange
 
@@ -466,15 +474,16 @@ variable {E n m n' m' : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {s : n → ℤˣ} {t : m → ℤˣ} {s' : n' → ℤˣ} {t' : m' → ℤˣ} {S : Space E n s} {T : Space E m t}
   {S' : Space E n' s'} {T' : Space E m' t'}
 
+open UnitaryGroups.Space in
 /-- Relabelling the coordinates of a hermitian space along a bijection `e` that carries the signs
 `s` to `t` preserves the height of group elements. -/
-lemma Space.height_reindex (e : n ≃ m) (he : s ∘ e.symm = t) (g : G E s) :
+lemma _root_.UnitaryGroups.Space.height_reindex (e : n ≃ m) (he : s ∘ e.symm = t) (g : G E s) :
     (S.reindex e he).height (G.reindex (t := t) e he g) = S.height g := by
   -- Relabelling vectors along `e` matches the two lattices and preserves the Euclidean norm.
   let V := S.move g
   let V' := (S.reindex e he).move (G.reindex (t := t) e he g)
   have h_vec (ξ : n → E) : V'.vecAtPoint (ξ ∘ e.symm) = V.vecAtPoint ξ ∘ e.symm := by
-    simp [V, V', ↓vecAtPoint_move, vecAtPoint, reindex, ← map_inv, mulVec_eq_sum, reindex_equiv e,
+    simp [V, V', ↓vecAtPoint_move, vecAtPoint, Space.reindex, ← map_inv, mulVec_eq_sum, reindex_equiv e,
       funext_iff]
   have h_mem (ξ : n → E) : ξ ∘ e.symm ∈ V'.baseLattice ↔ ξ ∈ V.baseLattice := by
     simp [baseLattice, h_vec, reindex_equiv e]
@@ -485,10 +494,11 @@ lemma Space.height_reindex (e : n ≃ m) (he : s ∘ e.symm = t) (g : G E s) :
   simp [show ∀ ξ, e.piCongrLeft' (fun _ ↦ E) ξ = ξ ∘ e.symm from fun _ ↦ rfl, h_mem, h_norm,
     funext_iff, reindex_equiv e]
 
+open UnitaryGroups.Space in
 /-- Let the types `k` form a conjugate cuspidal pair. The product of the moderate weight
 `w.weightFn`, a form of type `k d` on `S` (which decreases rapidly) and a form on `T`, read along
 `w.comparisonMap` and moved by `r`, is integrable. -/
-lemma Space.integrable_moderate_mul_forms {k : Bool → GInf E s → ℂ} {d : Bool} {e : GInf E t → ℂ}
+lemma _root_.UnitaryGroups.Space.integrable_moderate_mul_forms {k : Bool → GInf E s → ℂ} {d : Bool} {e : GInf E t → ℂ}
     {r : G E t} (hk : IsConjKernelPair k) (w : S.ModerateWeight T) (f : S.Form (k d))
     (y : T.Form e) :
     Integrable (fun z : G E s ↦ w.weightFn z * f z * y (w.comparisonMap z * r)) S.quotMeasure := by
@@ -500,9 +510,10 @@ lemma Space.integrable_moderate_mul_forms {k : Bool → GInf E s → ℂ} {d : B
 
 variable [WeilData E]
 
+open UnitaryGroups.Space in
 /-- The integral over the quotient of the group of `S` of the weight, a form on `S`, and a form on
 `T` that is pulled back along `w.comparisonMap` and translated by the real point `r`. -/
-noncomputable def Space.periodPairing {k : Bool → GInf E s → ℂ} {d : Bool} {e : GInf E t → ℂ}
+noncomputable def _root_.UnitaryGroups.Space.periodPairing {k : Bool → GInf E s → ℂ} {d : Bool} {e : GInf E t → ℂ}
     (h : IsConjKernelPair k) (w : S.ModerateWeight T) (r : GInf E t) :
     S.Form (k d) →ₗ[ℂ] T.Form e →ₗ[ℂ] ℂ :=
   LinearMap.mk₂ ℂ
@@ -519,6 +530,7 @@ noncomputable def Space.periodPairing {k : Bool → GInf E s → ℂ} {d : Bool}
     (fun c f y ↦ by
       simp [show (c • y).val = c • y.val from rfl, ← integral_const_mul, mul_left_comm])
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The types `k` on the source of an edge family form a pair of conjugate cuspidal types. -/
 lemma Exchange.IsEdgeFamily.isConjKernelPair_source {I : Type*}
     {a : I → ∀ (n : Type) [Fintype n], AutChar E} {k : Bool → GInf E s → ℂ}
@@ -527,6 +539,7 @@ lemma Exchange.IsEdgeFamily.isConjKernelPair_source {I : Type*}
     IsConjKernelPair k :=
   h.left
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The types `k'` on the target of an edge family form a pair of conjugate cuspidal types. -/
 lemma Exchange.IsEdgeFamily.isConjKernelPair_target {I : Type*}
     {a : I → ∀ (n : Type) [Fintype n], AutChar E} {k : Bool → GInf E s → ℂ}
@@ -539,6 +552,7 @@ section
 
 variable {k : Bool → GInf E s → ℂ} {k' : Bool → GInf E s' → ℂ} {d d' : Bool}
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- For moderate weight `N` and forms `y` on `S` and `f` on `S'` whose types belong to conjugate
 cuspidal pairs, the product of `N`, `y`, the theta kernel of `T'` and `S'` with datum `φ` and `f` is
 integrable on the product of the two quotients. -/
@@ -551,6 +565,7 @@ lemma Exchange.integrable_kernel_mul_forms (hk : IsConjKernelPair k) (hk' : IsCo
   (pairThetaKer T' S' a b).swap.integrable_prod_weightFn (hk'.form_mem_rapidAutomorphicForm f) N
     (hk.form_mem_rapidAutomorphicForm y) φ
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The pointwise operator in the seesaw integral, weighted by the two test forms. -/
 noncomputable def Exchange.seesawKernelFamily (a b : AutChar E) (N : S.ModerateWeight T')
     (y : S.Form (k d)) (f : S'.Form (k' d')) (p : G E s × G E s') :
@@ -558,6 +573,7 @@ noncomputable def Exchange.seesawKernelFamily (a b : AutChar E) (N : S.ModerateW
   (N.weightFn p.1 * y p.1) •
     (T'.hom S').θ.smulRight (f p.2) ∘L pairWeil T' S' a b (N.comparisonMap p.1, p.2)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The test-form-weighted operator has integrable evaluations. -/
 lemma Exchange.seesawKernelFamily_integrable (hk : IsConjKernelPair k) (hk' : IsConjKernelPair k')
     (a b : AutChar E) (N : S.ModerateWeight T') (y : S.Form (k d)) (f : S'.Form (k' d'))
@@ -565,6 +581,7 @@ lemma Exchange.seesawKernelFamily_integrable (hk : IsConjKernelPair k) (hk' : Is
     Integrable (fun p ↦ seesawKernelFamily a b N y f p φ) (S.quotMeasure.prod S'.quotMeasure) :=
   integrable_kernel_mul_forms hk hk' a b N y f φ
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Integrate the test-form-weighted theta operator after applying the fixed finite datum. -/
 noncomputable def Exchange.seesawKernelOperator
     (hk : IsConjKernelPair k) (hk' : IsConjKernelPair k') (a b : AutChar E) {𝔪 : Modulus E}
@@ -575,7 +592,8 @@ noncomputable def Exchange.seesawKernelOperator
     (T'.hom S').integrated.flip
       ((T'.hom S').schrodingerOp 𝔪.places (𝔪.liftFn (Ψ ∘ vecToMatrix)) (T'.hom S').vacElem)
 
-/-- Let `k`, `k'` be pairs of conjugate cuspidal types (`New.Exchange.IsConjKernelPair`), `y` a form
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
+/-- Let `k`, `k'` be pairs of conjugate cuspidal types (`ThetaLift.Exchange.IsConjKernelPair`), `y` a form
 of type `k d` on `S` and `f` a form of type `k' d'` on `S'`. Let `N` be a moderate weight, with a
 function on the group of `S` and a map from it to the group of `T'`. For a Fock vector `v` let θ_v
 be the theta kernel of the pair `T'`, `S'` for the characters `a`, `b` and the datum
@@ -602,6 +620,7 @@ lemma Exchange.seesawKernelOperator_spec
 
 variable {e : GInf E t → ℂ}
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 omit [WeilData E] in
 /-- For a continuous `α` of compact support on the real points of the group of `T`, a moderate
 weight `M` and a form `U` on `T`, the product of `α r`, `M`, `f` and `U` moved by `r` is
@@ -618,6 +637,7 @@ lemma Exchange.integrable_mul_weight_mul_forms (hk' : IsConjKernelPair k')
   simpa [mul_assoc] using U.prop.isBoundedMeasurable.integrable_mul_comp
     (α.integrable.mul_prod h_int) fun p : GInf E t × G E s' ↦ M.comparisonMap p.2 * (p.1, 1)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The seesaw for one pair of forms. If the lift of `y` by the datum of `Q` is the average against
 `α` of the real translates of `U`, and the weight `N` times the kernel of `p` with characters `a'`,
 `b'` and finite datum `Ψ'` agrees with `M` times the kernel with `a`, `b`, `Ψ` of the lift, namely
@@ -653,8 +673,9 @@ lemma Exchange.integral_kernel_mul_forms_eq_integral_periodPairing
 
 end
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- The polynomials `p` for the pair `T' → S'` that match the pair `S → T` in the seesaw
-`New.Exchange.seesaw_periods`. The data are families indexed by `o : J` and `i : X o`: forms `y` on
+`ThetaLift.Exchange.seesaw_periods`. The data are families indexed by `o : J` and `i : X o`: forms `y` on
 `S` and `f` on `S'`, moderate weights `N` and finite data `Ψ'`, with `y` of type `e₁`, lifts of type
 `e₂` on `T`, and characters `a o` for `S → T` and `a' o` for `T' → S'`; sums run over `W o` with
 coefficients `u o`. The polynomial `p` matches if there are a polynomial `Q`, finite data `Ψ` and
@@ -685,15 +706,16 @@ def Exchange.IsSeesawMatched {J : Type*} {X : J → Type} {𝔪 : J → Modulus 
         (M o i).weightFn x *
           modKernel S T (a o n) (a o m) (𝔪 o) (Ψ o i) Q g ((M o i).comparisonMap x)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange in
 /-- Seesaw, for families indexed by `o : J` and `i : X o`. Take two edge families
-(`New.Exchange.IsEdgeFamily`): characters `a` with polynomial `Φ` for `S → T`, and characters `a'`
+(`ThetaLift.Exchange.IsEdgeFamily`): characters `a` with polynomial `Φ` for `S → T`, and characters `a'`
 with polynomial `Φ'` for `T' → S'`. Take forms `y o i` on `S` and `f o i` on `S'`, moderate weights
 `N o i`, and finite data `Ψ' o i` on matrices over residue rings. Suppose the matched polynomials
-(`New.Exchange.IsSeesawMatched`) span all polynomials. These are the ones whose kernel agrees, up to
+(`ThetaLift.Exchange.IsSeesawMatched`) span all polynomials. These are the ones whose kernel agrees, up to
 moderate weights, with a kernel of `S → T` for some polynomial and finite data `Ψ`, such that the
 `u`-weighted sums over `W o` of the periods of `f` against the real translates of the lifts of `y`
 by `Φ` and `Ψ` are multiples of `c`. Then there is a single `β` such that, for every `o`, the sum
-over `i ∈ W o` of `u o i` times the period (`New.Space.periodPairing`, with weight `N o i`, moved by
+over `i ∈ W o` of `u o i` times the period (`UnitaryGroups.Space.periodPairing`, with weight `N o i`, moved by
 `r`) of `y o i` against the transposed lift `modTransposedLift` of `f o i` equals `β * c o`.
 The proportionality factor is `proportionalityCoeff` at a nonzero reference period. -/
 lemma Exchange.seesaw_periods (J : Type*) {X : J → Type}
@@ -808,6 +830,6 @@ lemma Exchange.seesaw_periods (J : Type*) {X : J → Type}
       exact hc (funext h)
     exact ⟨proportionalityCoeff output c o₀, proportionalityCoeff_spec h₀ h_mem⟩
 
-end New
+end ThetaLift
 
 end

@@ -12,11 +12,13 @@ away from specified primes, and a bound for the sum of the absolute values of th
 These conditions give rules for linear maps, substitution, and tensor products.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
 
 /-- The subring of complex numbers whose image under every ring homomorphism `ℂ → ℂ_p` is
 integral (has norm at most `1`), for every prime `p` coprime to `n`. -/
@@ -31,7 +33,7 @@ def integralAway (n : ℕ) : Subring ℂ where
   neg_mem' := by simp
 
 /-- The conditions on finitely supported coefficients `r`: the support lies in `A`, each `d * r x`
-is integral away from `n` (`New.Seesaw.integralAway`) and, if `p` holds, `∑ ‖σ (r x)‖ ≤ B` for
+is integral away from `n` (`ThetaLift.Seesaw.integralAway`) and, if `p` holds, `∑ ‖σ (r x)‖ ≤ B` for
 all automorphisms `σ` of `ℂ`. -/
 structure IsAdmissibleCoeffs {X : Type*} (A : Set X) (n d : ℕ) (p : Prop) (B : ℝ) (r : X →₀ ℂ) :
     Prop where
@@ -55,7 +57,7 @@ lemma div_mem_integralAway (h_dvd : c ∣ d * q ^ k) : (d / c : ℂ) ∈ integra
     simpa [hp.norm_natCast_eq_one] using congrArg (fun a : ℕ ↦ ‖(a : ℂ_[p])‖) hm
   by_cases hc : c = 0 <;> simp [h_norm, hc, IsUltrametricDist.norm_natCast_le_one]
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 section AdmissibleComb
 
@@ -66,11 +68,11 @@ variable {α α' Z Z' : Type*} [AddCommGroup Z] [Module ℂ Z] [AddCommGroup Z']
 
 /-- The statement that `z = ∑ r x • v x` for some finitely supported `r` with support in `A`,
 denominator `d` away from `n` and, if `p` holds, size at most `B`
-(`New.Seesaw.IsAdmissibleCoeffs`). -/
-def New.Seesaw.IsAdmissibleCombination (A : Set α) (n d : ℕ) (p : Prop) (B : ℝ) (z : Z) : Prop :=
+(`ThetaLift.Seesaw.IsAdmissibleCoeffs`). -/
+def ThetaLift.Seesaw.IsAdmissibleCombination (A : Set α) (n d : ℕ) (p : Prop) (B : ℝ) (z : Z) : Prop :=
   ∃ r : α →₀ ℂ, IsAdmissibleCoeffs A n d p B r ∧ z = r.sum fun (x : α) (c : ℂ) ↦ c • v x
 
-namespace New.Seesaw.IsAdmissibleCombination
+namespace ThetaLift.Seesaw.IsAdmissibleCombination
 
 variable {v} {A : Set α} {A' : Set α'} {n d : ℕ} {p : Prop} {B : ℝ} {z : Z}
 
@@ -241,7 +243,7 @@ lemma map_bilinear {v' : α' → Z'} {d' : ℕ} {B' : ℝ} {z' : Z'}
 variable {bounded : Prop} in
 /-- Let `z` be an admissible combination of the `v x`, `x ∈ A`, with denominator `d` away from `n`,
 and let `p` be a prime coprime to `n`. Then `d z` lies in every module `M` that contains these `v x`
-over `New.embValRing`, the ring of complex numbers whose image under the chosen homomorphism
+over `AutomorphicForm.embValRing`, the ring of complex numbers whose image under the chosen homomorphism
 `ιₚ : ℂ → ℂ_p` is integral. -/
 lemma smul_mem (hz : IsAdmissibleCombination v A n d bounded B z) {p : ℕ} [Fact p.Prime] [PadicPlace p]
     (hp : p.Coprime n) {M : Submodule embValRing Z} (hv : ∀ x ∈ A, v x ∈ M) : (d : ℂ) • z ∈ M := by
@@ -274,7 +276,7 @@ lemma normUnit_smul {C : ℂ} (a : ℂ) (hd : d ≠ 0)
   · simpa [haC] using h_comb.smul (zero_mem _) (c := 0) (by simp)
   · simpa [normUnit, haC, hd] using h_comb
 
-end New.Seesaw.IsAdmissibleCombination
+end ThetaLift.Seesaw.IsAdmissibleCombination
 
 end AdmissibleComb
 
@@ -287,7 +289,7 @@ combination of the vectors `v i (s, t)` with `s ∈ A (2 i)` and `t ∈ A (2 i +
 tensor `f (m - 1) ⊗ ⋯ ⊗ f 0` is an admissible combination, over the families `y` with all
 `y j ∈ A j`, of the pure tensors of the `v i (y (2 i), y (2 i + 1))`, with denominator `d ^ m` and
 size `|B| ^ m`. -/
-lemma New.Seesaw.IsAdmissibleCombination.pure {n : ℕ} {p : Prop} {α : ℕ → Type*} {F : ℕ → Type}
+lemma ThetaLift.Seesaw.IsAdmissibleCombination.pure {n : ℕ} {p : Prop} {α : ℕ → Type*} {F : ℕ → Type}
     [∀ j : ℕ, AddGroup (α j)] [∀ j : ℕ, AddCommGroup (F j)] [∀ j : ℕ, Module ℂ (F j)]
     {v : ∀ i : ℕ, α (2 * i) × α (2 * i + 1) → F i} {A : ∀ j : ℕ, AddSubgroup (α j)}
     {f : ∀ i : ℕ, F i} (d : ℕ) (B : ℝ) (m : ℕ)

@@ -9,31 +9,31 @@ public import GaloisRepresentations.Existence.PadicComparison.Primitive.Periods
 /-!
 # The period map for ℓ-adic cohomology on p-adic tests, and Hodge–Tate weights
 
-This file compares the geometric cohomology `New.Variety.ellAdicCohom R Ω n` of an `R`-scheme `Y`
+This file compares the geometric cohomology `Existence.Variety.ellAdicCohom R Ω n` of an `R`-scheme `Y`
 (`Ω` an `R`-algebra on which a group `Γ` acts by ring maps fixing the image of `R`), written
 `V^n(Y)`, with the cohomology of the points of `Y` in `p`-adic tests. A vector has weight `h`
-(`New.HasHodgeTateWeight`) if Galois acts on it by the `(-h)`-th power of the cyclotomic character.
+(`PadicHodge.HasHodgeTateWeight`) if Galois acts on it by the `(-h)`-th power of the cyclotomic character.
 
 ## Main definitions and results
 
-* `New.Variety.toTwistAlg`: the identity of a `p`-adic test as an `R`-algebra map to its Galois
+* `Existence.Variety.toTwistAlg`: the identity of a `p`-adic test as an `R`-algebra map to its Galois
   twist.
-* `New.Variety.exists_period_map`: the period map is natural, Galois equivariant, and bijective for
+* `Existence.Variety.exists_period_map`: the period map is natural, Galois equivariant, and bijective for
   proper charted `Y`. It is the pull-back along the comparison of
-  `New.Variety.exists_primitive_period_comparison`.
-* `New.Variety.exists_hasHodgeTateWeight`: the value of the Hodge–Tate map on a Hodge class comes
+  `Existence.Variety.exists_primitive_period_comparison`.
+* `Existence.Variety.exists_hasHodgeTateWeight`: the value of the Hodge–Tate map on a Hodge class comes
   from a vector of weight `h`, naturally in maps to `Y`.
 
 Notions from other files:
-* `New.Variety.PadicTest`: A p-adic test c: a non-empty family of cells, whose product is the ring
+* `Existence.Variety.PadicTest`: A p-adic test c: a non-empty family of cells, whose product is the ring
   `c.ProdRing`, with a ring map from O_C, the integers of ℂ_p, to that product.
-* `New.Variety.PadicTest.twist`: For g in G_p, the endofunctor of p-adic tests that keeps the ring
+* `Existence.Variety.PadicTest.twist`: For g in G_p, the endofunctor of p-adic tests that keeps the ring
   and precomposes its structure map O_C → c.ProdRing with the action of g.
 
 ## Relation to the literature
 
 Known result: The primitive comparison theorem and the period isomorphism. Here coefficients are
-constant, schemes are proper and charted (`New.Variety.IsCharted`), cohomology is taken on test
+constant, schemes are proper and charted (`Existence.Variety.IsCharted`), cohomology is taken on test
 rings, and the maximal ideal is put into the coefficients. The result is deduced from the duality
 comparison on products of projective lines, without almost finiteness. Source: P. Scholze, p-adic
 Hodge theory for rigid-analytic varieties, Forum Math. Pi 1 (2013), Thm 1.3 and 5.1; for the method,
@@ -51,16 +51,19 @@ Hodge–Tate decomposition via perfectoid spaces, Arizona Winter School 2017, §
 /-!
 ## The period map on p-adic tests
 
-The period map compares the geometric `p`-adic cohomology `New.Variety.ellAdicCohom R Ω n` of an
+The period map compares the geometric `p`-adic cohomology `Existence.Variety.ellAdicCohom R Ω n` of an
 `R`-scheme `Y`, extended to a period ring `K`, with the cohomology of the points of `Y` in `p`-adic
-tests (`New.Variety.PadicTest`, `New.Variety.testPoints`) with coefficients `Ψ`. Here `θ` identifies
+tests (`Existence.Variety.PadicTest`, `Existence.Variety.testPoints`) with coefficients `Ψ`. Here `θ` identifies
 `Ψ c` with `K ⊗_S (S ⊗_{A_inf} W(c^♭))^`, the hat denoting `p`-adic completion, for an
 `A_inf`-algebra `S`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open CategoryTheory TensorProduct Function AlgebraicGeometry Functor AlgebraTensorModule Period
   Comparison PadicTest ModuleCat.Algebra Module
@@ -165,7 +168,7 @@ private lemma coeffHom_eq_coeffHom_trans_of_actsAsOnFrobeniusFixed
     congrArg (β.app c) (congrArg ULift.up (hγ (PadicTest.twist g c) a w))
   exact h_lhs.trans (h_rhs.trans h_acts).symm
 
-/-- Let `(S, K)` be a period ring pair (`New.Variety.IsPeriodRingPair`: `S` is a `p`-torsion-free,
+/-- Let `(S, K)` be a period ring pair (`Existence.Variety.IsPeriodRingPair`: `S` is a `p`-torsion-free,
 `p`-adically complete `A_inf`-algebra in which `p` divides `ξ`, and `τ` is a unit in `K`), with `K`
 flat over `S`. Let `Ψ` be a functor from `p`-adic tests `B` to `K`-modules, identified by `θ` with
 `K ⊗_S (p-adic completion of S ⊗_{A_inf} W(B^♭))`. Let `e : Ω →+* ℚ̄_p` agree with `R → O_C` on `R`,
@@ -253,27 +256,28 @@ lemma exists_period_map [Algebra ℤ_[p] S] [IsScalarTower ℤ_[p] Ainf S] [IsSc
     exact (hγ_bij h_geo h_pts finite_padic_cohomology (h_prim he) n).comp
       ((h_geo ..).comp (E Y).bijective)
 
-end New.Variety
+end Existence.Variety
 
 /-! ## Hodge–Tate weights of values of the Hodge–Tate map -/
 
 section HodgeTateVectors
 
-open CategoryTheory AlgebraicGeometry New Period IsScalarTower Variety PadicTest freeAb H
+open CategoryTheory AlgebraicGeometry Period IsScalarTower Variety PadicTest freeAb H
   PairRestrictBijective ModuleCat.Algebra
 open scoped TensorProduct
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let `Y`, `W` be proper over `R`, with `Y` smooth of relative dimension `d` and charted over `Ω`.
 Let `E` be a field between `R` and `Ω` that is mapped to `k ⊆ ℚ̄_p`, and `A` a subring of `Ω`
 containing the image of `R`. Let `e : Ω → ℚ̄_p` be a `p`-adic place embedding for `A` over `E`
-(`New.GaloisRep.PadicPlaceEmbedding`) agreeing with `E → k → ℚ̄_p` on `E`, and `ε` a section of
+(`PadicHodge.GaloisRep.PadicPlaceEmbedding`) agreeing with `E → k → ℚ̄_p` on `E`, and `ε` a section of
 `k → ℚ̄_p`. Take any `h` and a Hodge class `x` of degree `q` of `Y` over `E` (in Ext^q from
 `(S, M) ↦ ℤ[Y(S ⊕ M)]` to `(S, M) ↦ ⋀_S M`). Then there are a vector `v` of `ℂ_p ⊗ V^(q+h)(Y)` and
 an `ε`-semilinear map `Θ` from `ℂ_p ⊗ V^(q+h)(W)` to cohomology on pairs with coefficients `S[1/p]`
 (`PairH`) such that: (a) `v` has Hodge–Tate weight `h` for the decomposition group of `A` in
 `Gal(Ω/E)`; (b) `hodgeTateMap h (u^* x) = Θ (u^* v)` for all `u : W ⟶ Y`, where `hodgeTateMap h`
 pulls back along `B_{S,M} → T ⊕ M` and applies the `h`-th power of the contraction class. -/
-lemma New.Variety.exists_hasHodgeTateWeight {p h : ℕ} {R : CommRingCat} {E k : Type} [Field k]
+lemma Existence.Variety.exists_hasHodgeTateWeight {p h : ℕ} {R : CommRingCat} {E k : Type} [Field k]
     [Field E] [EmbeddedInQpBar p k] [Algebra R Ω] [Algebra R E] [Algebra E k] [Algebra E Ω]
     [IsScalarTower R E Ω] {Y : Over (Spec R)} [IsCharted Y Ω] [IsProper Y.hom] {A : ClosurePlace}
     [I : GaloisRep.PadicPlaceEmbedding E A p] (hR : ∀ r : R, algebraMap R Ω r ∈ A)

@@ -42,6 +42,8 @@ Special L-values and Selmer groups of Siegel modular forms of genus 2, 2018; Hid
 cusp forms and special values of their zeta functions, 1981.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists

@@ -5,9 +5,14 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 
 /-! # Explicit pair splitting over valued fields and finite adeles -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New.ValuationPairOps
+namespace NumberFields
+end NumberFields
+namespace MatrixAlgebra.ValuationPairOps
+open NumberFields
 
 open Valued NumberField RestrictedProduct
 
@@ -28,4 +33,6 @@ noncomputable def finAdele : ValuationPairOps (Ô E) :=
       DFunLike.ext _ _ fun w ↦ (s w).left_eq,
       DFunLike.ext _ _ fun w ↦ (s w).right_eq⟩
 
-end New.ValuationPairOps
+end MatrixAlgebra.ValuationPairOps
+namespace NumberFields
+end NumberFields

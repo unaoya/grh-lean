@@ -7,15 +7,15 @@ public import KeyTheorems.PoincareMap.RealPlace.LargeFunction
 
 Let `l = 2λ` be a doubled Harish-Chandra parameter of large gap and `c_λ` the coefficient `dsCoeff`
 on `U(diag ε)` of its discrete series; the same letter stands for its pullback
-`New.HCParam.dsCoeffInFrame` to `G₁` by the frame. Let `deg` be the formal degree
-`New.HCParam.formalDegree`. Write `(F * k) y = ∫ k a⁻¹ • F (y a)` and `e = deg · c_λ`; as
+`DiscreteSeries.HCParam.dsCoeffInFrame` to `G₁` by the frame. Let `deg` be the formal degree
+`DiscreteSeries.HCParam.formalDegree`. Write `(F * k) y = ∫ k a⁻¹ • F (y a)` and `e = deg · c_λ`; as
 `e a⁻¹ = deg · conj (c_λ a)`, the condition `F * e = F` says that `F` is fixed by the idempotent of
 the discrete series. Such a bounded function has right derivatives of all orders, and they are
 convolutions with kernels of controlled norm. Schur's bound in `L²(𝖴 ∖ G₁)` follows, `𝖴` being the
 unipotent group `besselU`.
 
 Notions from other files:
-* `l : New.HCParam ε` is twice a Harish-Chandra parameter; `HasLargeGap A` bounds its gaps below.
+* `l : DiscreteSeries.HCParam ε` is twice a Harish-Chandra parameter; `HasLargeGap A` bounds its gaps below.
 * `p : UnitarySignFrame 𝔰 ε` is a unitary frame in which the form of `G₁` is `diag ε`.
 * `frameEquiv : G₁ ≃ₜ* U(diag ε)` is conjugation by the frame.
 * `Bumps ε` are the smooth compactly supported functions on `U(diag ε)`; `smear f` sends a bump `β`
@@ -39,9 +39,16 @@ Known result: Smoothness and Schur's orthogonality relations for vectors of a di
 representation (Harish-Chandra).
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+namespace DiscreteSeries.HCParam.HasLargeGap
+end DiscreteSeries.HCParam.HasLargeGap
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -149,12 +156,13 @@ lemma convolve_formalDegree_mul_dsCoeffInFrame_comp_frameEquiv (l : HCParam ε) 
     _ = l.formalDegree * (smear l.dsCoeffSmooth.val) β (π y) := by
       simp [smear_apply, π, ← integral_comp_frameEquiv (J := 𝔰.J₁)]
 
+open DiscreteSeries.HCParam DiscreteSeries.HCParam.HasLargeGap in
 omit [UnitarySignFrame 𝔰 ε] in
 /-- Let `l = 2λ` be a doubled Harish-Chandra parameter of large gap, `c_λ` the coefficient on
 `U(diag ε)` of its discrete series and `deg = l.formalDegree` the formal degree. The squared norm
 of a vector `x` of `U(𝔤) c_λ = l.DsModule`, a space of smooth functions on `U(diag ε)`, is `deg`
 times the integral of `|x| ^ 2`. -/
-lemma _root_.New.HCParam.HasLargeGap.norm_sq_eq_formalDegree_mul_integral (h_gap : l.HasLargeGap A)
+lemma _root_.DiscreteSeries.HCParam.HasLargeGap.norm_sq_eq_formalDegree_mul_integral (h_gap : l.HasLargeGap A)
     (x : l.DsModule) :
     ‖x‖ ^ 2 = l.formalDegree * ∫ g : USign ε, ‖(x : USign ε → ℂ) g‖ ^ 2 := by
   have h_inner : ⟪h_gap.toL2 x, rightRegularL2 1 (h_gap.toL2 x)⟫_ℂ = l.formalDegree *

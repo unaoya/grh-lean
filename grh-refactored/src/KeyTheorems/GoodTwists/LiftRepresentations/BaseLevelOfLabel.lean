@@ -9,7 +9,7 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 /-!
 # Base data whose forms contain those with given labels in a lift setting
 
-Let `O` be a descent pair (`New.DescentPair`): hermitian spaces `W` and `V` with bases `r` and `n`,
+Let `O` be a descent pair (`ThetaLift.DescentPair`): hermitian spaces `W` and `V` with bases `r` and `n`,
 with chosen places, twist places, weights and a character. Let `c` be a tuple of labels
 (polynomials over the residue fields) at the chosen places. The idempotent `typeProjection O c`
 on forms cuts out the
@@ -23,25 +23,25 @@ labels `c`.
   representations have a quadratic relation on inertia at the auxiliary places.
 
 Notions from other files:
-* `New.levelSpace`: the vectors `v` of a representation `π` with `π k v = χ k • v` for all `k` in
+* `NumberFields.levelSpace`: the vectors `v` of a representation `π` with `π k v = χ k • v` for all `k` in
   the subgroup `K`.
-* `New.Gf.componentOn`: keeps the components of an element at the places of `S` and their
+* `UnitaryGroups.Gf.componentOn`: keeps the components of an element at the places of `S` and their
   conjugates, and replaces the others by 1.
-* `New.DescentPair.columnCount`: the weight datum `(τ, i) ↦ k⁺(τ, i) + k⁻(τ, n − i)` of forms on the
+* `ThetaLift.DescentPair.columnCount`: the weight datum `(τ, i) ↦ k⁺(τ, i) + k⁻(τ, n − i)` of forms on the
   definite space of rank `n`, with `k⁺`, `k⁻` the two weights of the pair.
-* `New.DescentPair.FormV`: the algebraic forms on the definite space of rank `n` with the weight
+* `ThetaLift.DescentPair.FormV`: the algebraic forms on the definite space of rank `n` with the weight
   `(O.columnCount, O.detExp)`, the level group and the level character `O.levelChar` of the pair
   `O`.
-* `New.DescentPair.chosenGLRep`: the action of `∏ GL_r(k_w)`, over the chosen places `w`, on the
+* `ThetaLift.DescentPair.chosenGLRep`: the action of `∏ GL_r(k_w)`, over the chosen places `w`, on the
   vectors of `π` with the level and character of `O`, twisted by `∏ ψ_w (det g_w)`, where `ψ_w` is
   the character `O.tamePart w` of the residue field `k_w`.
-* `New.levelOf`, `New.descentResidueLevel`, `New.DescentPair.levelChar`: the level of `O` is the
+* `UnitaryGroups.levelOf`, `ThetaLift.descentResidueLevel`, `ThetaLift.DescentPair.levelChar`: the level of `O` is the
   group of integral elements whose reductions at its places lie in `descentResidueLevel`;
   `levelChar` is its character.
-* `New.Patching.BaseLevel.EllIntegralForm`: the forms whose values at the
+* `Selmer.Patching.BaseLevel.EllIntegralForm`: the forms whose values at the
   points integral above `p` are sent to `p`-adic integers by `ιℓ : ℂ ≃ ℚ̄_p`.
-* `New.HasProductLabel`: a label of a form at a place, made from a polynomial and characters of
-  blocks of given sizes; `New.faithfulChar`: the faithful character by which it is formed.
+* `Selmer.HasProductLabel`: a label of a form at a place, made from a polynomial and characters of
+  blocks of given sizes; `MatrixAlgebra.faithfulChar`: the faithful character by which it is formed.
 * `GoodTwists.Selmer.IsRepOfType`: a conjugate self-dual representation of given jumps and level on which
   inertia at the chosen places acts through the roots of the labels; `GoodTwists.Selmer.normalisedRep`: the
   twist of a representation by `normalizingAvatar O`.
@@ -52,14 +52,16 @@ Source: new. Base data whose forms contain those with given labels in a lift set
 proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Patching Subgroup Representation MonoidAlgebra Gf stdLevel Set Matrix Polynomial Space
 

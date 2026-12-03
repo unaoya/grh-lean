@@ -20,17 +20,19 @@ used is that of Bloch–Kato.
 /-!
 ## Rank of crystalline cocycles and a length bound
 
-`New.Period.HasJumps ρ γ J` says that `J` is the multiset of jumps at the coefficient embedding `γ`.
+`PadicHodge.Period.HasJumps ρ γ J` says that `J` is the multiset of jumps at the coefficient embedding `γ`.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 
-export Lift (InClass)
+export PadicHodge.Lift (InClass)
 
 open Lift Period crysCocycles Module Set Multiset Finset DFunLike Submodule Finite TensorProduct
 

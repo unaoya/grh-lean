@@ -12,13 +12,15 @@ the finite group at the chosen places. The normalized descent is its
 adjoint for the Petersson inner product on `W` and the class sum on `V`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 section ThetaLift
 
@@ -120,7 +122,7 @@ lemma DescentPair.FitsParams.isArrow_swap_fockDatum [Nonempty r] {O : DescentPai
 
 /-- The lift `Θ_W` from forms on `W`, of any level and of a parameter `l` that fits the pair, to
 algebraic forms on `V`: the theta lift by the datum `O.fockDatum` of the highest vector, read as an
-algebraic form. That `l` fits the pair (`New.DescentPair.FitsParams`) means that it corresponds to
+algebraic form. That `l` fits the pair (`ThetaLift.DescentPair.FitsParams`) means that it corresponds to
 the parameter `O.paramV` on `V` and to the numbering and column multiplicities of the pair;
 `O.signs` are the signs of `W` and `typeKernel l O.signs` is the type of parameter `l` there. -/
 noncomputable def DescentPair.thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
@@ -146,7 +148,7 @@ lemma DescentPair.ofAlgForm_thetaLift [Nonempty r] {l : NumberField.InfinitePlac
         (O.fockDatum (highestVector O.columnCount O.paramV)) y :=
   ofAlgForm_toAlgForm O.isHCParam_paramV _
 
-/-- The algebraic form underlying `Θ_W y` is the image under `New.Space.toAlgForm` of the theta
+/-- The algebraic form underlying `Θ_W y` is the image under `UnitaryGroups.Space.toAlgForm` of the theta
 lift of `y` by the datum of the highest vector. -/
 lemma DescentPair.coe_thetaLift [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ}
     (hfit : O.FitsParams l) (y : O.FormW l) :
@@ -184,7 +186,7 @@ twist, and let `y` be a form on `W` of a parameter `l` that fits the pair (`O.Fi
 is spherical at `w` and the Hecke polynomial at `X` acts on it by `p(X)`, then its lift `Θ_W y` is
 spherical at `w` and the Hecke polynomial at `X` acts on it by
 `∏_{i<t}(1 − q^i α X) · p(q^t α β⁻¹ X)`. Here `q` is the norm of `w`, `t` is the rank of `V` minus
-the rank of `W`, and `α`, `β` are the values `New.AutChar.frobValue` at `w` of the characters
+the rank of `W`, and `α`, `β` are the values `ClassField.AutChar.frobValue` at `w` of the characters
 `O.charW` of `W` and `O.charV` of `V`, respectively. -/
 lemma DescentPair.hasHeckePolynomial_thetaLift [Nonempty r]
     {l : NumberField.InfinitePlace E → r → ℤ}
@@ -262,7 +264,7 @@ lemma DescentPair.inner_thetaLift [WeilData E]
         rw [← inner_smul_right, inner_eq_petersson, ← h_descent]
         rfl
 
-/-- If the parameter `l` on `W` fits the pair (`New.DescentPair.FitsParams`), the descent
+/-- If the parameter `l` on `W` fits the pair (`ThetaLift.DescentPair.FitsParams`), the descent
 `O.normalizedDescent Ξ` of a form `Ξ` on `V` is a form of parameter `l` on `W`. -/
 lemma DescentPair.isForm_normalizedDescent [WeilData E]
     [Nonempty r] {l : NumberField.InfinitePlace E → r → ℤ} (hfit : O.FitsParams l) (Ξ : O.FormV) :
@@ -347,6 +349,6 @@ lemma DescentPair.thetaLift_eq_integral [WeilData E]
 
 end AdjointOfClassSum
 
-end New
+end ThetaLift
 
 end

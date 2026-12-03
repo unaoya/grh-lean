@@ -48,6 +48,8 @@ public import New.YoungDiagram.Grids.Parameters
 A norm multiple lies in the level modulus used by the comparison operator.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

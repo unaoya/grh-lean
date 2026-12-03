@@ -32,13 +32,17 @@ Notions from other files:
   `A†` for the hermitian forms with the signs `ε` and `η`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction Weil
+
 @[expose] public section
 
 noncomputable section
 
 open Finset Lagrange
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
 
 section Polynomials
 
@@ -776,6 +780,7 @@ theorem IsSteep.stationaryMatrices_spec {l : HCParam ε} {k : HCParam η} {L L' 
 
 end Matrices
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end

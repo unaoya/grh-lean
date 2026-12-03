@@ -6,33 +6,44 @@ public import Foundations.LinearAlgebra.Base
 # Line bundles on schemes via ring-valued points: descent and the Picard group
 
 Line bundles on a scheme `X` are described through ring-valued points `t : Spec A ⟶ X`, so that
-restriction maps disappear. A function `f : New.PointFn X` gives an element of `A` for every such
-point. `New.LandsIn t U` says that `t` lands in the open `U`, and `f` is regular on `U` when it is
+restriction maps disappear. A function `f : Existence.PointFn X` gives an element of `A` for every such
+point. `Existence.LandsIn t U` says that `t` lands in the open `U`, and `f` is regular on `U` when it is
 natural in `A` on the points of `U`. The file shows that regular functions come from sections and
 that functions, sections and frames descend along flat, surjective, quasi-compact morphisms, and it
 defines the Picard group with its pull-back.
 
 ## Main definitions and results
 
-* `New.LineBundle`: a line bundle as an open cover with a cocycle of regular functions, with the
-  operations `New.LineBundle.pull`, `New.LineBundle.one`, `New.LineBundle.inv`,
-  `New.LineBundle.mul`.
-* `New.LineBundle.IsSection`, `New.LineBundle.IsFrame`, `New.LineBundle.IsIsomorphic`,
-  `New.LineBundle.H0`: sections, nowhere vanishing sections, isomorphism, and the module of
+* `Existence.LineBundle`: a line bundle as an open cover with a cocycle of regular functions, with the
+  operations `Existence.LineBundle.pull`, `Existence.LineBundle.one`, `Existence.LineBundle.inv`,
+  `Existence.LineBundle.mul`.
+* `Existence.LineBundle.IsSection`, `Existence.LineBundle.IsFrame`, `Existence.LineBundle.IsIsomorphic`,
+  `Existence.LineBundle.H0`: sections, nowhere vanishing sections, isomorphism, and the module of
   sections.
-* `New.PointFn.exists_ofSection_glue`: descent of functions along a flat, surjective, quasi-compact
+* `Existence.PointFn.exists_ofSection_glue`: descent of functions along a flat, surjective, quasi-compact
   morphism.
-* `New.LineBundle.exists_isSection_eq_mul`, `New.LineBundle.exists_isFrame_of_fpqc`: descent of
+* `Existence.LineBundle.exists_isSection_eq_mul`, `Existence.LineBundle.exists_isFrame_of_fpqc`: descent of
   sections and of frames along a flat, surjective, quasi-compact morphism.
-* `New.Pic`, `New.LineBundle.picClass`, `New.Pic.pull`: the Picard group, written additively, the
+* `Existence.Pic`, `Existence.LineBundle.picClass`, `Existence.Pic.pull`: the Picard group, written additively, the
   class of a line bundle, and the pull-back along a morphism.
-* `New.Pic.eq_zero_of_isLocalRing`: the Picard group of the spectrum of a local ring is trivial.
+* `Existence.Pic.eq_zero_of_isLocalRing`: the Picard group of the spectrum of a local ring is trivial.
 
 ## Relation to the literature
 
 These are standard facts on line bundles and faithfully flat descent, in the language of ring-valued
 points.
 -/
+
+open MatrixAlgebra
+
+namespace Existence.LandsIn
+end Existence.LandsIn
+namespace Existence.LineBundle
+end Existence.LineBundle
+namespace Existence.LineBundle.IsIsomorphic
+end Existence.LineBundle.IsIsomorphic
+namespace Existence.PointFn
+end Existence.PointFn
 
 @[expose] public section
 
@@ -44,7 +55,7 @@ section LineBundles
 
 open CategoryTheory AlgebraicGeometry Spec RingHom
 
-namespace New
+namespace Existence
 
 variable {X Y Z : Scheme.{0}} {ι κ : Type}
 
@@ -203,11 +214,11 @@ def H0 : Submodule R (ι → PointFn X) where
 
 end LineBundle
 
-end New
+end Existence
 
 end LineBundles
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory AlgebraicGeometry LineBundle PointFn Spec
 
@@ -230,9 +241,9 @@ lemma H0_ext {r s : L.H0 R}
   · exact h_agree (hr_reg i) (hs_reg i) B t ht
   · rw [hr_zero i B t ht, hs_zero i B t ht]
 
-end New.Variety
+end Existence.Variety
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry TrivSqZeroExt CommRingCat Spec
 
@@ -246,14 +257,14 @@ abbrev Variety.sqZeroReduction :
     Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of (TrivSqZeroExt R M)) :=
   specMap (fstHom R R M).toRingHom
 
-end New
+end Existence
 
-namespace New
+namespace Existence
 
 /-!
 ## Gluing of morphisms, evaluation of sections and fpqc descent
 
-* `New.PointFn.IsRegularOn.ext_of_dominant_of_isOpenCover`: regular functions are determined by
+* `Existence.PointFn.IsRegularOn.ext_of_dominant_of_isOpenCover`: regular functions are determined by
   their pull-backs along a quasi-compact, scheme-theoretically dominant morphism.
 -/
 
@@ -627,7 +638,7 @@ end PointFunctions
 /-!
 ## Descent of sections and frames, the Picard group and its pull-back
 
-* `New.LineBundle.IsIsomorphic.exists_isFrame`, `New.LineBundle.IsIsomorphic.mul`: having a frame
+* `Existence.LineBundle.IsIsomorphic.exists_isFrame`, `Existence.LineBundle.IsIsomorphic.mul`: having a frame
   is invariant under isomorphism, and isomorphism is compatible with tensor products.
 -/
 
@@ -1034,11 +1045,11 @@ end Pic
 
 end PicardGroup
 
-end New
+end Existence
 
 end
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry Spec Over IsLocalRing
 
@@ -1050,4 +1061,4 @@ lemma exists_isAffineOpen_landsIn [IsLocalRing B] (t : Spec B ⟶ X) :
   simpa [landsIn_iff_mem] using
     exists_isAffineOpen_mem_and_subset (x := t (closedPoint B)) (U := ⊤) trivial
 
-end New
+end Existence

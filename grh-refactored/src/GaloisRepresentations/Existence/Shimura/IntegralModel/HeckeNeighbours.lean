@@ -7,32 +7,32 @@ public import GaloisRepresentations.Existence.Shimura.IntegralModel.UniversalFam
 # Hecke elements on adelic torsion and reductions of Frobenius twists of Hecke neighbours
 
 Fix a split place `w` of the CM field `E` and a subspace `C` of `(𝓞 / w)ⁿ`, and let `q` be the order
-of the residue field. This file describes how the Hecke element `New.Variety.invHeckeIsogeny w C`
-acts on the torsion module `New.AdelicTorsion E n`, which is `(𝔸_f / Ô)ⁿ`. These computations are
+of the residue field. This file describes how the Hecke element `Existence.Variety.invHeckeIsogeny w C`
+acts on the torsion module `NumberFields.AdelicTorsion E n`, which is `(𝔸_f / Ô)ⁿ`. These computations are
 combined with Frobenius-twisted reductions of linear maps to prove
-`New.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup`. This result is the geometric step
+`Existence.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup`. This result is the geometric step
 behind the congruence relation at `w`.
 
 ## Main definitions and results
 
-* `New.Variety.exists_residue_torsion_emb`: the `w`-torsion is `(𝓞 / w)ⁿ`, compatibly with integral
+* `Existence.Variety.exists_residue_torsion_emb`: the `w`-torsion is `(𝓞 / w)ⁿ`, compatibly with integral
   matrices.
-* `New.Variety.frobeniusTwist`: the absolute Frobenius of a `k`-scheme, as a map between its two
+* `Existence.Variety.frobeniusTwist`: the absolute Frobenius of a `k`-scheme, as a map between its two
   structures over `V`.
-* `New.Variety.IsTwistedReduction`: a map between reductions is the reduction of a map `ψ` twisted
+* `Existence.Variety.IsTwistedReduction`: a map between reductions is the reduction of a map `ψ` twisted
   by a Frobenius.
-* `New.Variety.IsTwistedReduction.exists_comp_eq_smul`: a multiple of one twisted reduction factors
+* `Existence.Variety.IsTwistedReduction.exists_comp_eq_smul`: a multiple of one twisted reduction factors
   through another.
 
 Notions from other files:
-* `New.Variety.invHeckeIsogeny`: For a subspace U of k_wⁿ of dimension r, the product of a central
+* `Existence.Variety.invHeckeIsogeny`: For a subspace U of k_wⁿ of dimension r, the product of a central
   factor, the conjugate of N(ϖ_w)^(−r) with N the norm from E to ℚ(√−d₀), and a unitary local
-  factor, which is (`New.basicCosetRep` U)⁻¹ at w and 1 away from w and w̄.
-* `New.basicCosetRep`: For a subspace U of k_wⁿ of dimension r, a matrix in the double coset of
+  factor, which is (`AutomorphicForm.basicCosetRep` U)⁻¹ at w and 1 away from w and w̄.
+* `AutomorphicForm.basicCosetRep`: For a subspace U of k_wⁿ of dimension r, a matrix in the double coset of
   diag(ϖ 1_r, 1) in GL_n(E_w) whose reduction modulo w has kernel U.
-* `New.Variety.SplitFinPlace`: The finite places w of E with w̄ ≠ w, that is, those split over the
+* `Existence.Variety.SplitFinPlace`: The finite places w of E with w̄ ≠ w, that is, those split over the
   maximal real subfield.
-* `New.Variety.IsSafe`: The place u of ℚ(√−d₀) below w contains some (1 + √−d₀)/2 − b coprime to its
+* `Existence.Variety.IsSafe`: The place u of ℚ(√−d₀) below w contains some (1 + √−d₀)/2 − b coprime to its
   conjugate (so u is split), and the level 𝔑 lies neither in w nor in a place above ū.
 
 ## Relation to the literature
@@ -47,9 +47,17 @@ Harris–Taylor 2001 III.4.
 
 /-! ## The w-torsion and the action of Hecke elements on adelic torsion -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace Existence.PEL
+end Existence.PEL
+namespace Existence.PEL.IsGoodAt
+end Existence.PEL.IsGoodAt
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open NumberField Matrix IsDedekindDomain HeightOneSpectrum Submodule Nat Set QuadField
   GeneralLinearGroup
@@ -173,7 +181,7 @@ lemma isScalarFrame_invHeckeIsogeny :
   exact ⟨h_pos, h_frame⟩
 
 /-- If `w` is safe for the level `𝔑` and the class of `v` is killed by `𝔑`, then the inverse of
-the Hecke element `New.Variety.invHeckeIsogeny w C` fixes the class of `v`. -/
+the Hecke element `Existence.Variety.invHeckeIsogeny w C` fixes the class of `v`. -/
 lemma torsionClass_inv_mulVec_eq_of_mem_levelTorsion
     (C : Submodule (ResField w.val) (D.Index → ResField w.val)) (v : D.Index → 𝔸f E)
     (hw : IsSafe D.level w) (hv : torsionClass v ∈ D.levelTorsion) :
@@ -245,7 +253,7 @@ lemma mem_torsionBySet_of_pow_smul_eq_zero_of_torsionClass_inv_mulVec_eq_zero
   · -- `β - b` is a unit at `u`, so `v` is integral there by `hN`.
     simpa [intValuation_eq_one_iff.mpr hu_mem] using hN i u
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Reductions of Frobenius twists of Hecke neighbours
@@ -259,10 +267,11 @@ result depends only on A + W.
 
 section CongruenceStep
 
-open Module Matrix CategoryTheory FiniteField NumberField Over New CartesianMonoidalCategory
+open Module Matrix CategoryTheory FiniteField NumberField Over CartesianMonoidalCategory
   ThetaObject Obj Pic QuadField IsGroupBaseChange Category AddSubgroup AlgebraicGeometry
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 /-! ### Counting fibres, torsion bounds and Frobenius on residue fields -/
 
@@ -571,7 +580,7 @@ variable {hx₀ : x₀.IsPullbackAlong (specMap π) y}
 variable (hx₀ hx ψ) in
 /-- A linear map `ψ : y ⟶ y'` over `V` has a twisted reduction: a map `g : x₀ ⟶ x` between the
 reductions of `y` and `y'` that is the reduction of `ψ` twisted by the Frobenius `t ↦ t ^ l ^ f`
-(`New.Variety.IsTwistedReduction`). -/
+(`Existence.Variety.IsTwistedReduction`). -/
 lemma exists_isTwistedReduction [IsLinear ψ] :
     ∃ g : x₀.groupScheme ⟶ x.groupScheme, IsTwistedReduction hx₀ hx ψ g :=
   -- `x` is a base change of `y'`, so maps into it are given by their points
@@ -813,9 +822,10 @@ lemma exists_apply_eq_conj_pow_smul_of_comp_eq_zero {d₀ : ℕ} [HasQuadSubfiel
     h_range _ M (pow_smul_conj_pow_smul_eq_zero hβ hb (h_tor_killed s hs)) h_zero
   exact ⟨⟨v, by rwa [← h_ker_res, hv]⟩, hv⟩
 
+open Existence.PEL Existence.PEL.IsGoodAt in
 /-- A place `w` good for `D` contains `D.β - b` for an integer `b` with `D.β - b` coprime to its
 conjugate. -/
-lemma _root_.New.PEL.IsGoodAt.exists_coprime {w : Ideal (𝓞 E)} (h_good : D.IsGoodAt w) :
+lemma _root_.Existence.PEL.IsGoodAt.exists_coprime {w : Ideal (𝓞 E)} (h_good : D.IsGoodAt w) :
     ∃ b : ℤ, D.β - b ∈ w ∧ IsCoprime (D.β - b) (star D.β - b) := by
   obtain ⟨-, p, b, -, -, hb, h_cop, -⟩ := h_good
   exact ⟨b, hb, h_cop⟩
@@ -853,7 +863,7 @@ private lemma pow_mul_sectionCount_eq_of_sup_span_eq {V : ValuationSubring ℂ} 
       congrArg (fun B : Submodule (ResField w.val) (D.Index → ResField w.val) ↦ (Φ B).range) h_sup
   rw [h_fibre A, h_fibre A', h_range]
 
-/-- The kernel and rigidity steps of `New.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup`.
+/-- The kernel and rigidity steps of `Existence.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup`.
 Here `X` is a theta family of the PEL datum `D` of the CM field `E`, `k` is a field,
 `ψ B : y ⟶ y' B` are linear isogenies respecting the level points, `g B` their twisted reductions,
 isogenies with multiplier `l ^ M` onto rigid `x B`, and `σ` embeds `k_wⁿ` onto the torsion killed by
@@ -946,8 +956,9 @@ private lemma exists_comp_eq_and_eq_of_sectionCount_eq [IsAlgClosed k] {d₀ : �
     (h_rigid A) (h_rigid A') (hg_cls A) (hg_cls A') (h_killed A')
     ((h_baseHom A').trans (h_baseHom A).symm) h_cop hν hν'
 
-end New.Variety
+end Existence.Variety
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The pointwise step of the congruence relation at the split place `w` below `π`, good for `D` and
 safe, of norm `q`, where `π : V → k` is onto an algebraically closed field of characteristic `l`.
 Here `E` contains the imaginary quadratic field ℚ(√−d₀), and `D.β` is its integer
@@ -955,7 +966,7 @@ Here `E` contains the imaginary quadratic field ℚ(√−d₀), and `D.β` is i
 point `z`, and let `α A` be the Hecke neighbour of `z` given by `A ≤ k_wⁿ`, with
 `l ^ m A = q ^ (n - dim A)` with `n = D.rank`. Then for some `W ≠ ⊥`, the reduction of `α A` twisted
 by `t ↦ t ^ l ^ m A` depends only on `A ⊔ W`. -/
-lemma New.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup {E k : Type} {d d₀ : ℕ} [Field E]
+lemma Existence.Variety.UniversalFamily.exists_ne_bot_factorsThrough_sup {E k : Type} {d d₀ : ℕ} [Field E]
   [CMBase E]
     {D : PEL E} {R : Subalgebra (𝓞 E) E} [HasQuadSubfield d₀ E] (U : UniversalFamily D R)
     (hβ : D.β = algebraMap (𝓞 (QuadField d₀)) (𝓞 E) (betaK d₀))

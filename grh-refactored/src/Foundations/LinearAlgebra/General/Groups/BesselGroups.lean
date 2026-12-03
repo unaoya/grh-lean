@@ -7,23 +7,23 @@ public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 
 This file treats matrix groups over a commutative ring `R`, with an involution where unitary groups
 are concerned. The space has the basis `e₁, …, e_ϱ`, then a middle block, then `e*₁, …, e*_ϱ`; the
-index type is `New.SplitIndex ϱ μ`. The form `New.Shape.Form.splitGram T` consists of `ϱ` hyperbolic
-planes and the middle Gram matrix `T`. In `New.Shape.BesselIndex` the middle block is `κ` and one
+index type is `MatrixAlgebra.SplitIndex ϱ μ`. The form `MatrixAlgebra.Shape.Form.splitGram T` consists of `ϱ` hyperbolic
+planes and the middle Gram matrix `T`. In `MatrixAlgebra.Shape.BesselIndex` the middle block is `κ` and one
 more vector `z`.
 
 The file also defines the Kronecker product of a finite family of matrices and the character
-`New.wave` of `ℂ`.
+`MatrixAlgebra.wave` of `ℂ`.
 
-* `New.BesselIndex.level`, `New.Shape.besselFrame`, `New.Shape.Form.frameGram`: the levels of the
+* `MatrixAlgebra.BesselIndex.level`, `MatrixAlgebra.Shape.besselFrame`, `MatrixAlgebra.Shape.Form.frameGram`: the levels of the
   basis vectors, the frame `(e₁, …, e_ϱ, z)`, and the products of the frame with its image under
   a matrix `γ`.
-* `New.parabolic`, `New.agreeWithOneOn`, `New.unitriangular`: the block upper triangular matrices
+* `MatrixAlgebra.parabolic`, `MatrixAlgebra.agreeWithOneOn`, `MatrixAlgebra.unitriangular`: the block upper triangular matrices
   for a level function, the invertible matrices that agree with the identity on the entries picked
   out by a relation, and the block upper triangular matrices with all diagonal blocks `1`.
-* `New.Shape.Form.besselU`, `New.Shape.Form.besselU0`: subgroups of the unitary group
-  `New.Shape.Form.G` cut out by such conditions, where `New.U` is the unitary group of a Gram
+* `MatrixAlgebra.Shape.Form.besselU`, `MatrixAlgebra.Shape.Form.besselU0`: subgroups of the unitary group
+  `MatrixAlgebra.Shape.Form.G` cut out by such conditions, where `MatrixAlgebra.U` is the unitary group of a Gram
   matrix.
-* `New.levi`, `New.parahoric`: the Levi subgroups and the parahoric subgroups of `GL_k` over a
+* `MatrixAlgebra.levi`, `MatrixAlgebra.parahoric`: the Levi subgroups and the parahoric subgroups of `GL_k` over a
   commutative local ring.
 
 ## Relation to the literature
@@ -31,11 +31,13 @@ The file also defines the Kronecker product of a finite family of matrices and t
 Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups` for sources.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Fin Finset IsLocalRing
 
@@ -109,7 +111,7 @@ abbrev Shape.z : 𝔰.BesselIndex := Sum.inr (Sum.inl (Sum.inr ()))
 /-- The last position in the frame (e_1, …, e_ϱ, z), that of z. -/
 abbrev Shape.top : Fin (𝔰.ϱ + 1) := last 𝔰.ϱ
 
-/-- The square matrices over R indexed by `New.Shape.MiddleIndex`, used as Gram matrices on
+/-- The square matrices over R indexed by `MatrixAlgebra.Shape.MiddleIndex`, used as Gram matrices on
 X₀ ⊕ ⟨z⟩. -/
 abbrev Shape.Form (R : Type*) : Type _ := Matrix 𝔰.MiddleIndex 𝔰.MiddleIndex R
 
@@ -117,7 +119,7 @@ abbrev Shape.Form (R : Type*) : Type _ := Matrix 𝔰.MiddleIndex 𝔰.MiddleInd
 abbrev Shape.k : ℕ := Fintype.card 𝔰.κ
 
 /-- The rank r of the whole space: the number of elements of the basis index set
-`New.Shape.BesselIndex`. -/
+`MatrixAlgebra.Shape.BesselIndex`. -/
 abbrev Shape.r : ℕ := Fintype.card 𝔰.BesselIndex
 
 /-- The natural-number level of a basis index: i for index i of the first block, ϱ on the middle
@@ -257,11 +259,11 @@ abbrev Filling.scaleAt {μ : Type*} [DecidableEq μ] (p : R) (k₀ : μ) : Matri
 abbrev frameImage : Matrix 𝔰.BesselIndex (Fin (𝔰.ϱ + 1)) R := γ.submatrix id 𝔰.besselFrame
 
 /-- The (ϱ+1) × (ϱ+1) matrix of the products h(f_j, γ f_l) of the frame f with its image under γ,
-where h is the form `New.Shape.Form.splitGram T`. -/
+where h is the form `MatrixAlgebra.Shape.Form.splitGram T`. -/
 def Shape.Form.frameGram : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R :=
   (T.splitGram * γ).submatrix 𝔰.besselFrame 𝔰.besselFrame
 
-/-- The unitary group of the form `New.Shape.Form.splitGram T` on the whole space: the invertible
+/-- The unitary group of the form `MatrixAlgebra.Shape.Form.splitGram T` on the whole space: the invertible
 matrices that preserve this Gram matrix. -/
 abbrev Shape.Form.G : Subgroup (GL 𝔰.BesselIndex R) := U T.splitGram
 
@@ -273,8 +275,8 @@ def frameMatrix (γ : T.G) : Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) R :=
 
 /-! ### The Bessel groups, Levi and parahoric subgroups -/
 
-/-- The Bessel unipotent group 𝖴: the isometries of `New.Shape.Form.splitGram T` that are block
-upper unitriangular for the levels `New.BesselIndex.level`, so that their middle diagonal block
+/-- The Bessel unipotent group 𝖴: the isometries of `MatrixAlgebra.Shape.Form.splitGram T` that are block
+upper unitriangular for the levels `MatrixAlgebra.BesselIndex.level`, so that their middle diagonal block
 is the identity. -/
 def Shape.Form.besselU : Subgroup T.G := (unitriangular BesselIndex.level R).subgroupOf T.G
 
@@ -286,9 +288,9 @@ def Shape.Form.besselFixer : Subgroup T.G :=
 /-- The elements of the Bessel unipotent group 𝖴 that fix each vector of the frame. -/
 def Shape.Form.besselU0 : Subgroup T.G := T.besselU ⊓ T.besselFixer
 
-export Shape (besselFrame middleGram)
+export MatrixAlgebra.Shape (besselFrame middleGram)
 
-export Shape.Form (splitGram frameGram besselU besselFixer besselU0)
+export MatrixAlgebra.Shape.Form (splitGram frameGram besselU besselFixer besselU0)
 
 variable {k : ℕ} (W : Type) [CommRing W] [IsLocalRing W] (τ : Fin k → ℕ)
 
@@ -306,6 +308,6 @@ lies in the maximal ideal whenever τ(i) < τ(j). -/
 def parahoric : Subgroup (GL (Fin k) W) :=
   (parabolic (OrderDual.toDual ∘ τ)).comap (GeneralLinearGroup.map (residue W))
 
-end New
+end MatrixAlgebra
 
 end

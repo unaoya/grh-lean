@@ -7,29 +7,29 @@ public import AutomorphicTheory.Weil.HeisenbergRepresentation.WeilOperators
 /-!
 # The finite cocycle as a finite Gauss sum, and its triviality
 
-This file treats the matrix action of the finite unitary group `New.Gf` on the finite Heisenberg
-datum `New.stdLattice.finHeisenberg` of vectors `ι → 𝔸f E`, with vacuum `New.stdLattice.finVac` and
-multiplier `New.finMultiplier`. We write `Ô` for `New.Ô E`, `ψ₀` for
-`New.stdLattice.selfDualAddChar E`, `x* y` for `star x ⬝ᵥ y`, and `c₀` for `WeilData.traceOne`.
+This file treats the matrix action of the finite unitary group `UnitaryGroups.Gf` on the finite Heisenberg
+datum `Weil.stdLattice.finHeisenberg` of vectors `ι → 𝔸f E`, with vacuum `Weil.stdLattice.finVac` and
+multiplier `Weil.finMultiplier`. We write `Ô` for `NumberFields.Ô E`, `ψ₀` for
+`Weil.stdLattice.selfDualAddChar E`, `x* y` for `star x ⬝ᵥ y`, and `c₀` for `WeilData.traceOne`.
 The double integral in the resulting cocycle is a finite Gauss sum, and the cocycle equals `1`.
 
 ## Main definitions and results
 
-* `New.stdLattice.exists_gauss_sum_finProjAction`: the double integral in the cocycle is a Gauss sum
-  over a finite module over `New.Ô`, the ring of integral finite adeles.
-* `New.stdLattice.mem_cocycleRadical`: the cocycle is `1` at all `g` and `s`.
-* `New.finAction`: the same action with cocycle `1`, as used for the adelic Weil representation.
+* `Weil.stdLattice.exists_gauss_sum_finProjAction`: the double integral in the cocycle is a Gauss sum
+  over a finite module over `NumberFields.Ô`, the ring of integral finite adeles.
+* `Weil.stdLattice.mem_cocycleRadical`: the cocycle is `1` at all `g` and `s`.
+* `Weil.finAction`: the same action with cocycle `1`, as used for the adelic Weil representation.
 
 Notions from other files:
-* `New.WeilArithmeticData`: arithmetic data on a CM field E: ȷ in E with ȷ = −ȷ̄, a finite idele α
+* `Weil.WeilArithmeticData`: arithmetic data on a CM field E: ȷ in E with ȷ = −ȷ̄, a finite idele α
   for which Ô is self-dual under (z, u) ↦ ψ_f(ȷαᾱzu), and a splitting character υ.
-* `New.Heisenberg.IsVacuum`: a vacuum for β and μ is a continuous, integrable, even, real function e
+* `Weil.Heisenberg.IsVacuum`: a vacuum for β and μ is a continuous, integrable, even, real function e
   with e(0) = 1 and ∫ e(z)e(x−y−z)β(z,y)β(z+y,x) dμ(z) = e(y)e(x).
-* `New.Heisenberg.MultiplierAction`: an action of G on W that preserves β and μ. It comes with a
+* `Weil.Heisenberg.MultiplierAction`: an action of G on W that preserves β and μ. It comes with a
   continuous multiplier Δ: G → ℂ such that Δ(1) = 1, Δ(g⁻¹) = conj Δ(g) and Δ(g)Δ(h)Δ((gh)⁻¹) ∬
   e(hx)e(ghy)β(x,y)e(x+y) = c(g,h).
-* `New.stdLattice.finVac`: the function `ψ₀ (c₀ x* x / 2)` on the lattice `Ô ^ ι` and `0` off it.
-* `New.finMultiplier`: for g in `New.Gf`, Δ_f(g) = χ_f(det u) with uÔ^ι = Ô^ι ∩ g⁻¹Ô^ι and
+* `Weil.stdLattice.finVac`: the function `ψ₀ (c₀ x* x / 2)` on the lattice `Ô ^ ι` and `0` off it.
+* `Weil.finMultiplier`: for g in `UnitaryGroups.Gf`, Δ_f(g) = χ_f(det u) with uÔ^ι = Ô^ι ∩ g⁻¹Ô^ι and
   χ_f = υ|·|^(−1/2).
 
 ## Relation to the literature
@@ -37,16 +37,18 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.stdLattice
+namespace Weil.stdLattice
 
 /-!
 ## The finite cocycle as a finite Gauss sum
 
-The vacuum `New.stdLattice.finVac` vanishes off the standard lattice. So the integrand of the double
+The vacuum `Weil.stdLattice.finVac` vanishes off the standard lattice. So the integrand of the double
 integral that defines the cocycle lives on a compact module, where it is invariant under an open
 submodule.
 -/
@@ -62,7 +64,7 @@ variable {E : Type u_1} {ι : Type u_2} [Field E] [CMType E]
 
 /-- The matrix action of the finite unitary group on the finite Heisenberg datum (β x y = ψ₀(y*
 x / 2); vacuum `finVac` = ψ₀(c₀ x* x / 2) on Ô^ι and `0` off it; `latticeMeasure` the Haar measure
-giving Ô^ι mass one), with multiplier `New.finMultiplier`, paired with its cocycle
+giving Ô^ι mass one), with multiplier `Weil.finMultiplier`, paired with its cocycle
 `finProjAction.1`, for which the cocycle identity holds by definition. -/
 noncomputable def finProjAction :
     Σ c : Gf E ι → Gf E ι → ℂ,
@@ -141,7 +143,7 @@ lemma selfDualAddChar_traceOne_dot_congr (g s : Gf E ι) {x₁ x₂ y₁ y₂ : 
 
 /-- The pairs `(x, y)` of finite adelic vectors such that `x + y`, `s x` and `g s y` lie in the
 lattice `Ô^ι`, as an `Ô E`-submodule. The integrand of the cocycle at `(g, s)` lives on it
-(`New.stdLattice.cocycleIntegrand_eq`). -/
+(`Weil.stdLattice.cocycleIntegrand_eq`). -/
 def cocycleSubmodule {E : Type u_1} [Field E] [NumberField E] [IsCMField E]
     (g s : Gf E ι) : Submodule (Ô E) ((ι → 𝔸f E) × (ι → 𝔸f E)) :=
   (intVectors (Ô E) ι).comap (.coprod 1 1) ⊓
@@ -166,7 +168,7 @@ lemma measureReal_prod_inter_cocycleSubmodule (g s : Gf E ι) :
     latticeMeasure_inter_eq_glMultiplier, finMultiplier, finMultiplier]
 
 /-- In the product of multipliers on the left of the Gauss sum identity
-`New.stdLattice.exists_gauss_sum_finProjAction`, the volume factors
+`Weil.stdLattice.exists_gauss_sum_finProjAction`, the volume factors
 `(‖Δ s‖ ^ 2)⁻¹ * (‖Δ (g * s)‖ ^ 2)⁻¹` cancel against `Δ x * Δ x⁻¹ = ‖Δ x‖ ^ 2` for `x = s` and
 `x = g * s`, with `Δ = finMultiplier`: only `Δ g` and the factor `z` remain. -/
 lemma finMultiplier_mul_smul_mul_eq (g s : Gf E ι) (z : ℂ) :
@@ -264,15 +266,15 @@ end FiniteCocycle
 /-!
 ## Triviality of the finite cocycle
 
-* `New.stdLattice.finProjAction_cocycle_eq_one_of_mem`: the cocycle at `(g, s)` is `1` when `s` lies
-  in the stabiliser `New.stdLevel` of the standard lattice.
+* `Weil.stdLattice.finProjAction_cocycle_eq_one_of_mem`: the cocycle at `(g, s)` is `1` when `s` lies
+  in the stabiliser `UnitaryGroups.stdLevel` of the standard lattice.
 
 The `s` at which the cocycle is `1` for all `g` form a subgroup,
-`New.Heisenberg.IsVacuum.cocycleRadical`. It contains `New.stdLevel`, so only `s` supported on one
+`Weil.Heisenberg.IsVacuum.cocycleRadical`. It contains `UnitaryGroups.stdLevel`, so only `s` supported on one
 pair of conjugate places remain. The cocycle has absolute value `1`, and
-`New.stdLattice.exists_gauss_sum_finProjAction` turns it into a Gauss sum. At a split place `w`,
+`Weil.stdLattice.exists_gauss_sum_finProjAction` turns it into a Gauss sum. At a split place `w`,
 where one may assume `s⁻¹` integral at `w`, all terms of this sum are `1`. At a place fixed by
-conjugation `New.eq_one_of_apply_apply_eq_neg` fixes the sign.
+conjugation `Weil.eq_one_of_apply_apply_eq_neg` fixes the sign.
 -/
 
 section FiniteCocycleTrivial
@@ -281,7 +283,7 @@ open Complex NumberField Gf ComplexOrder WeilData AddChar Weil Heisenberg IsVacu
 
 variable {E ι : Type*} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [WeilArithmeticData E]
 
-/-- The finite cocycle is `1` at `(g, s)` when `s` lies in the stabiliser `New.stdLevel` of the
+/-- The finite cocycle is `1` at `(g, s)` when `s` lies in the stabiliser `UnitaryGroups.stdLevel` of the
 standard lattice. -/
 lemma finProjAction_cocycle_eq_one_of_mem ⦃s : Gf E ι⦄ (hs : s ∈ stdLevel E ι) (g : Gf E ι) :
     finProjAction.1 g s = 1 := by
@@ -339,7 +341,7 @@ lemma finMultiplier_div_nonneg_of_isSplit {w : FinPlace E} (hw : w.IsSplit) {a s
 /-- Let `x` be an element of the finite adelic unitary group `Gf E ι` (matrices g over the finite
 adeles with gᴴg = 1) supported on an inert place `w`: `w` is fixed by conjugation, and `x` has
 component 1 at every other place. If the residue field of `w` has `w.q = r ^ 2` elements, then the
-multiplier Δ_f(x) (`New.finMultiplier`) is a power of `-r`, as the splitting character `υ` of the
+multiplier Δ_f(x) (`Weil.finMultiplier`) is a power of `-r`, as the splitting character `υ` of the
 Weil data is `-1` at the uniformiser. -/
 lemma exists_finMultiplier_eq_neg_pow {w : FinPlace E} (hw : star w = w) {r : ℕ}
     (hr : r ^ 2 = w.q) {x : Gf E ι} (hx : x ∈ supportedOn ι {w}) :
@@ -400,11 +402,11 @@ lemma eq_one_of_gauss_sum_of_inert
     (fun _ ↦ isOfFinOrder_ψf _) (by simpa using h_smul 0 0) h_real h_mod hc (by simpa using h_eq)
 
 /-- **The finite cocycle is trivial**: `finProjAction.1 g s = 1` for all `g`, `s` in the finite
-unitary group. It is stated as membership of `s` in `New.Heisenberg.IsVacuum.cocycleRadical` for the
-action `New.stdLattice.finProjAction`, the subgroup of the `s` with `finProjAction.1 g s = 1` for
+unitary group. It is stated as membership of `s` in `Weil.Heisenberg.IsVacuum.cocycleRadical` for the
+action `Weil.stdLattice.finProjAction`, the subgroup of the `s` with `finProjAction.1 g s = 1` for
 every `g`, so that the proof may argue on generators. Forming that subgroup needs
 `finProjAction.1 g 1 = 1` for all `g`. This follows from
-`New.stdLattice.finProjAction_cocycle_eq_one_of_mem`, since `1` lies in `New.stdLevel`.
+`Weil.stdLattice.finProjAction_cocycle_eq_one_of_mem`, since `1` lies in `UnitaryGroups.stdLevel`.
 
 A special case of the splitting of the Weil representation over unitary groups (Kudla) at the finite
 places, for one explicit normalisation on the finite vacuum. At each place fixed by
@@ -474,9 +476,9 @@ lemma mem_cocycleRadical
     (norm_cocycle_eq_one (a * b) s) h_sum
 
 /-- The matrix action of the finite adelic unitary group on the finite Heisenberg datum with
-multiplier `New.finMultiplier`. The norm `-1` unit, the skew fourth root and the
+multiplier `Weil.finMultiplier`. The norm `-1` unit, the skew fourth root and the
 residue cardinalities at the conjugation-fixed places make the cocycle identically `1`. -/
-def _root_.New.finAction
+def _root_.Weil.finAction
     (ε : (Ô E)ˣ) (hε : star ε.val.val * ε.val.val = (-1 : 𝔸f E))
     (i : 𝓞 E) (hi_sq : i * i = -1) (hi_star : star i = -i)
     (h_inert : ∀ w : FinPlace E, star w = w → ∃ r : ℕ, r ^ 2 = w.q ∧ r % 4 = 3) :
@@ -495,12 +497,12 @@ lemma mem_cocycleRadical_of_primitiveRoot [HasPrimitiveRoot5040 E] ⦃s : Gf E �
 
 /-- The finite action with its trivial cocycle supplied by the 5040th-root
 hypothesis. -/
-def _root_.New.finActionOfPrimitiveRoot [HasPrimitiveRoot5040 E] :
+def _root_.Weil.finActionOfPrimitiveRoot [HasPrimitiveRoot5040 E] :
     (finHeisenberg E ι).MultiplierAction (latticeMeasure E ι) finVac (Gf E ι) :=
   { finProjAction.2 with cocycle g _ := mem_cocycleRadical_of_primitiveRoot g }
 
 end FiniteCocycleTrivial
 
-end New.stdLattice
+end Weil.stdLattice
 
 end

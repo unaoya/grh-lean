@@ -12,30 +12,30 @@ public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.SignedFrame
 /-!
 # Adelic frames over a CM field, torsion classes, period lattices and period maps
 
-This file develops the linear algebra over a CM field `E` used to count points. `New.CMBase E` fixes
+This file develops the linear algebra over a CM field `E` used to count points. `NumberFields.CMBase E` fixes
 a CM type `Φ` and a base infinite place `v₀`, where the signature condition is imposed.
-`New.AdelicTorsion E n` is `(𝔸f E / Ô E)ⁿ`, an adelic model of `(E / 𝓞 E)ⁿ`. Here `𝔸f E` is the ring
-of finite adeles and `Ô E` the ring of integral finite adeles. `New.Variety.torsionClass` is the
+`NumberFields.AdelicTorsion E n` is `(𝔸f E / Ô E)ⁿ`, an adelic model of `(E / 𝓞 E)ⁿ`. Here `𝔸f E` is the ring
+of finite adeles and `Ô E` the ring of integral finite adeles. `NumberFields.Variety.torsionClass` is the
 class map. Adelic frames give lattices of rational vectors in `(E ⊗ ℝ)ⁿ`, which are shown to be
 discrete and full. A complex matrix gives a complex structure on this space.
 
 ## Main definitions and results
 
-* `New.Variety.IsFrameFor β x`: `xᴴ β x` is a scalar matrix `ε • 1` with `ε` a unit of `Ẑ = Ô ℚ`.
-* `New.Variety.IsSignedFrame x J`: `x` is a frame of some `β` that is positive definite at every
+* `UnitaryGroups.Variety.IsFrameFor β x`: `xᴴ β x` is a scalar matrix `ε • 1` with `ε` a unit of `Ẑ = Ô ℚ`.
+* `UnitaryGroups.Variety.IsSignedFrame x J`: `x` is a frame of some `β` that is positive definite at every
   infinite place other than `v₀`, with `β J` positive definite at `v₀`.
-* `New.Variety.ModuliPoint`: points `(x, J, P)` at infinite level, with the action
-  `New.Variety.ModuliPoint.act` and the isomorphisms `New.Variety.ModuliPoint.IsLevelIso` at a level
+* `Existence.Variety.ModuliPoint`: points `(x, J, P)` at infinite level, with the action
+  `Existence.Variety.ModuliPoint.act` and the isomorphisms `Existence.Variety.ModuliPoint.IsLevelIso` at a level
   `K`.
-* `New.Variety.IsPeriodMap`: a map onto a complex vector space that carries the complex structure
+* `Existence.Variety.IsPeriodMap`: a map onto a complex vector space that carries the complex structure
   `i J` at `v₀` and `i` at the other infinite places to multiplication by `i`.
-* `New.Variety.exists_matrix_torsionClass_eq`: an `𝓞 E`-linear map `Eⁿ → AdelicTorsion E n` is
+* `NumberFields.Variety.exists_matrix_torsionClass_eq`: an `𝓞 E`-linear map `Eⁿ → AdelicTorsion E n` is
   `y ↦ torsionClass (h y)` for an adelic matrix `h`, found by compactness of `Ô`.
 
 Notions from other files:
 * `𝔸f E`, `Ô E`: the finite adeles of `E` and the integral ones (the product of the completions of
   `𝓞 E`); `finAdeleIncl ℚ E` maps the finite adeles of `ℚ` into those of `E`.
-* `New.CMType E`: a CM type, a complex embedding `Φ w` for every infinite place `w` of `E`;
+* `NumberFields.CMType E`: a CM type, a complex embedding `Φ w` for every infinite place `w` of `E`;
   `FinComplexSpace V`: `V` is a finite-dimensional complex vector space with its topology.
 
 ## Relation to the literature
@@ -43,6 +43,8 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert` and `GaloisRepresentations.Existence.Shimura.IntegralModel.TowerExistence`
 for sources.
 -/
+
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -58,7 +60,8 @@ section ModuliPoint
 
 open NumberField Matrix
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable (E n : Type) [Field E] [CMBase E] [Fintype n] [DecidableEq n]
 
@@ -66,7 +69,7 @@ variable (E n : Type) [Field E] [CMBase E] [Fintype n] [DecidableEq n]
 
 /-- A complex point at infinite level: a finite adelic matrix `frame` (written `x` in the comments),
 a complex matrix `reflection` (written `J` in the comments) that satisfies the signature condition
-`New.Variety.IsSignedFrame` at `v₀` together with `x`, and marked vectors `markedPoint i` (written
+`UnitaryGroups.Variety.IsSignedFrame` at `v₀` together with `x`, and marked vectors `markedPoint i` (written
 `P i` in the comments) in `(E ⊗ ℝ)ⁿ`. -/
 structure ModuliPoint (ν : ℕ) where
   /-- The finite adelic matrix `x`, which gives the lattice `Eⁿ ∩ x Ôⁿ`. -/
@@ -121,7 +124,7 @@ structure ModuliPoint.IsLevelIso where
   sub_mem_lattice (i : Fin ν) : realVecAction z (a.markedPoint i) - b.markedPoint i ∈ frameLattice
     b.frame
 
-end New.Variety
+end Existence.Variety
 
 end ModuliPoint
 
@@ -130,9 +133,9 @@ end ModuliPoint
 ## Period maps: dimension, conjugation and complex multiplication
 
 Linear algebra of a period map `Q : (E ⊗ ℝ)ⁿ ≃ V`, a real isomorphism from
-`New.Variety.RealVectors E n` onto a complex vector space.
+`NumberFields.Variety.RealVectors E n` onto a complex vector space.
 
-* `New.Variety.IsPeriodMap.ratConj_eq`: a complex linear map induced by `z ∈ GL n E` conjugates the
+* `Existence.Variety.IsPeriodMap.ratConj_eq`: a complex linear map induced by `z ∈ GL n E` conjugates the
   two complex structures.
 -/
 
@@ -140,7 +143,8 @@ section PeriodMultiplication
 
 open Matrix NumberField Module Fintype
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety NumberFields.Variety UnitaryGroups.Variety
 
 variable (E : Type _) (n : Type) [Field E] [CMBase E] [Fintype n]
 
@@ -172,7 +176,7 @@ lemma finrank_eq_abelianDim (Q : RealVectors E n ≃L[ℝ] V) : finrank ℂ V = 
 /-- `finrank_eq_abelianDim` for a period map `Q`, for dot notation; only the real isomorphism is
 used. -/
 lemma IsPeriodMap.finrank_eq_abelianDim (_hQ : IsPeriodMap ℓ Q) : finrank ℂ V = abelianDim E n :=
-  New.Variety.finrank_eq_abelianDim Q
+  Existence.Variety.finrank_eq_abelianDim Q
 
 /-- Let `Q` and `R` be period maps for the matrices `ℓ` and `J` (hypotheses `hQ`, `hR`). If a
 complex linear map `F` corresponds under them to a matrix `z ∈ GL n E` (hypothesis `hF`), then
@@ -207,7 +211,7 @@ noncomputable def IsPeriodMap.complexMul (h : IsPeriodMap ℓ Q) :
   map_zero' := by simp [DFunLike.ext_iff]
   map_add' := by simp [add_smul, DFunLike.ext_iff]
 
-end New.Variety
+end Existence.Variety
 
 end PeriodMultiplication
 

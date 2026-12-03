@@ -8,6 +8,8 @@ public import New.YoungDiagram.Indices.RowIndices
 The stage index has cardinality `D.n j`.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

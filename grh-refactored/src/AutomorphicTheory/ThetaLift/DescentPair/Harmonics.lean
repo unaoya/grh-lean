@@ -5,13 +5,15 @@ public import AutomorphicTheory.ThetaLift.DescentPair.Basic
 /-!
 ## The real datum and its harmonic vectors
 
-This section starts from the real data of a descent pair `O : New.DescentPair` (a space `W` of rank
+This section starts from the real data of a descent pair `O : ThetaLift.DescentPair` (a space `W` of rank
 `r` with signs `O.signs`, and `V = I_n` definite of larger rank), whose Fock polynomials are
-`New.DescentPair.fockPoly`.
+`ThetaLift.DescentPair.fockPoly`.
 
 Throughout, r₋ = `card {c // O.signs c = -1}` is the number of minus signs of `W`, k⁺ and k⁻ are
 `O.colsPlus` and `O.colsMinus`, and P_ξ is `O.fockPoly ξ`.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -21,7 +23,7 @@ open PoincareMap
 
 noncomputable section
 
-namespace New.DescentPair
+namespace ThetaLift.DescentPair
 
 open Matrix Finset Fintype Fock Space «GL» MvPolynomial Exchange
 open NumberField (InfinitePlace)
@@ -35,8 +37,8 @@ open WeilData
 variable (O : DescentPair E r n) [WeilData E]
 
 /-- The linear map from V_{k⁺} ⊗ V_{k⁻}, seen as functions on pairs of indices of Weyl module bases
-(`New.WeylIndex`: families of standard fillings over the places), to polynomials, sending a ⊗ b to
-the product of the polynomials (`New.letterPoly`) of a in the Fock variables of the basis vectors of
+(`SchurModule.WeylIndex`: families of standard fillings over the places), to polynomials, sending a ⊗ b to
+the product of the polynomials (`AutomorphicForm.letterPoly`) of a in the Fock variables of the basis vectors of
 W of sign 1 and of b in those of sign −1. The letter h of a filling stands for the sum of the
 variables of the basis vectors of that sign with `O.numbering` equal to h. -/
 def tensorPoly : (WeylIndex n O.colsPlus × WeylIndex n O.colsMinus → ℂ) →ₗ[ℂ]
@@ -46,8 +48,8 @@ def tensorPoly : (WeylIndex n O.colsPlus × WeylIndex n O.colsMinus → ℂ) →
       letterPoly O.signs O.numbering (-1) O.colsMinus (Pi.single p.2 1)
 
 omit [WeilData E] in
-/-- The value of `New.DescentPair.tensorPoly` at a pure tensor a ⊗ b, the vector with entry a_i b_j
-at (i, j) (that is, `(vecMulVec b a).vec`), is the product of the polynomials (`New.letterPoly`) of
+/-- The value of `ThetaLift.DescentPair.tensorPoly` at a pure tensor a ⊗ b, the vector with entry a_i b_j
+at (i, j) (that is, `(vecMulVec b a).vec`), is the product of the polynomials (`AutomorphicForm.letterPoly`) of
 a and b in the variables of the positive, resp. negative, sign. -/
 @[simp]
 lemma tensorPoly_vecMulVec (a : WeylIndex n O.colsPlus → ℂ) (b : WeylIndex n O.colsMinus → ℂ) :
@@ -60,9 +62,9 @@ lemma tensorPoly_vecMulVec (a : WeylIndex n O.colsPlus → ℂ) (b : WeylIndex n
     Pi.single_apply]
 
 /-- The Fock polynomial of a vector: the linear map ξ ↦ P_ξ that applies the integer matrix of
-`New.mixedCartan`, a chosen embedding of the module of weight
+`AutomorphicForm.mixedCartan`, a chosen embedding of the module of weight
 `mixedWeight n O.colsPlus O.colsMinus` into the tensor product of those of weights k⁺ and k⁻, and
-reads the resulting tensor as a polynomial in the Fock variables by `New.DescentPair.tensorPoly`. -/
+reads the resulting tensor as a polynomial in the Fock variables by `ThetaLift.DescentPair.tensorPoly`. -/
 def fockPoly : (WeylIndex n (mixedWeight n O.colsPlus O.colsMinus) → ℂ) →ₗ[ℂ]
     MvPolynomial (InfinitePlace E × n × r) ℂ :=
   O.tensorPoly ∘ₗ ((mixedCartan n O.colsPlus O.colsMinus).matrix.map (↑)).mulVecLin
@@ -70,14 +72,14 @@ def fockPoly : (WeylIndex n (mixedWeight n O.colsPlus O.colsMinus) → ℂ) →�
 end
 
 /-- The doubled parameter on `V`: at the place `w`, the entry at `i` is the entry of
-`New.hcParameter` of the weight `(O.columnCount, O.detExp)` in rank `card n` at the position of `i`
+`MatrixAlgebra.hcParameter` of the weight `(O.columnCount, O.detExp)` in rank `card n` at the position of `i`
 in the numbering of `n`. -/
 noncomputable def paramV (O : DescentPair E r n) (w : InfinitePlace E) (i : n) : ℤ :=
   hcParameter O.columnCount O.detExp (Fintype.card n) w (Fintype.equivFin n i)
 
 omit [DecidableEq n] in
 /-- `O.paramV` is twice the Harish-Chandra parameter of the weight `(O.columnCount, O.detExp)` of
-forms on `V`, in the sense of `New.IsHCParam`. -/
+forms on `V`, in the sense of `DiscreteSeries.IsHCParam`. -/
 lemma isHCParam_paramV (O : DescentPair E r n) : IsHCParam O.columnCount O.detExp O.paramV :=
   isHCParam_hcParameter n O.columnCount O.detExp
 
@@ -90,7 +92,7 @@ lemma inner_formV_eq_mul_petersson (O : DescentPair E r n) (x y : O.FormV) :
   LevelPlaces.LevelForm.inner_eq_petersson (stdSpace E n) O.isHCParam_paramV x y
 
 /-- The doubled parameter l on W fits the descent pair O: it corresponds to l' = `O.paramV` on V
-(`New.ParamsCorrespond`: at each infinite place the two satisfy the block rule `New.IsBlockRule` for
+(`ThetaLift.ParamsCorrespond`: at each infinite place the two satisfy the block rule `Weil.IsBlockRule` for
 the weights), the numbering `O.numbering` lists the basis vectors of sign ±1 by decreasing ±l, and
 k^± have no column higher than the number r_± of signs ±1. -/
 structure FitsParams (O : DescentPair E r n) (l : InfinitePlace E → r → ℤ) where
@@ -114,17 +116,17 @@ structure FitsParams (O : DescentPair E r n) (l : InfinitePlace E → r → ℤ)
 /-- The substitution of Fock variables by which y in the compact group U(n)(ℝ) acts on the rows: the
 variable (τ, i, a) goes to ∑_j (y_τ)_{j i} X(τ, j, a) if the column a has sign s(a) = 1, and to
 ∑_j (y_τ⁻¹)_{i j} X(τ, j, a) otherwise. -/
-noncomputable def _root_.New.fockRowSubst (s : r → ℤˣ) (y : GInf E (1 : n → ℤˣ)) :
+noncomputable def _root_.ThetaLift.fockRowSubst (s : r → ℤˣ) (y : GInf E (1 : n → ℤˣ)) :
     MvPolynomial (InfinitePlace E × n × r) ℂ →ₐ[ℂ] MvPolynomial (InfinitePlace E × n × r) ℂ :=
   aeval fun ((τ, i, a) : InfinitePlace E × n × r) ↦
     if s a = 1 then ∑ j : n, (y τ).val.val j i • X (τ, j, a)
     else ∑ j : n, (y τ)⁻¹.val.val i j • X (τ, j, a)
 
 /-- Let the pair be U(diag s) and the compact group U(n)(ℝ), so that the Fock variables have the
-signs s (`New.realSigns` of `New.homSigns s 1`). In its real Weil representation `New.realPairWeil`
+signs s (`NumberFields.realSigns` of `Weil.homSigns s 1`). In its real Weil representation `Weil.realPairWeil`
 with first weight the number of negative signs of s and any second weight γ', (1, y) acts on the
-Fock vector of a polynomial P by the substitution `New.fockRowSubst s y`. -/
-lemma _root_.New.realPairWeil_one_polyVector (s : r → ℤˣ) (γ' : InfinitePlace E → ℤ)
+Fock vector of a polynomial P by the substitution `ThetaLift.fockRowSubst s y`. -/
+lemma _root_.ThetaLift.realPairWeil_one_polyVector (s : r → ℤˣ) (γ' : InfinitePlace E → ℤ)
     (y : GInf E (1 : n → ℤˣ)) (P : MvPolynomial (InfinitePlace E × n × r) ℂ) :
     realPairWeil (fun _ ↦ negCount s) γ' (1, y) (polyVector (realSigns E (homSigns s 1)) P) =
       polyVector (realSigns E (homSigns s 1)) (fockRowSubst s y P) := by
@@ -134,10 +136,10 @@ lemma _root_.New.realPairWeil_one_polyVector (s : r → ℤˣ) (γ' : InfinitePl
 
 omit [DecidableEq r] [CMType E] in
 /-- Let F be a polynomial in an array of variables with rows (τ, i) and columns h ∈ ℕ. Then
-`New.fockLetters s ord c F` replaces the variable (τ, i, h) by the sum of the X(τ, i, a) with
-s a = c and ord a = h. On it the substitution `New.fockRowSubst s y` is the substitution
-(`New.rowSubst`) of yᵀ in the variables of F if c = 1, and of y⁻¹ otherwise. -/
-lemma _root_.New.fockRowSubst_fockLetters (s : r → ℤˣ) (ord : r → ℕ) (y : GInf E (1 : n → ℤˣ))
+`AutomorphicForm.fockLetters s ord c F` replaces the variable (τ, i, h) by the sum of the X(τ, i, a) with
+s a = c and ord a = h. On it the substitution `ThetaLift.fockRowSubst s y` is the substitution
+(`MatrixAlgebra.rowSubst`) of yᵀ in the variables of F if c = 1, and of y⁻¹ otherwise. -/
+lemma _root_.ThetaLift.fockRowSubst_fockLetters (s : r → ℤˣ) (ord : r → ℕ) (y : GInf E (1 : n → ℤˣ))
     (c : ℤˣ) (F : MatrixPoly ((_ : InfinitePlace E) × n) ℂ) :
     fockRowSubst s y (fockLetters s ord c F) =
       fockLetters s ord c
@@ -155,9 +157,9 @@ lemma _root_.New.fockRowSubst_fockLetters (s : r → ℤˣ) (ord : r → ℕ) (y
   split_ifs <;> rfl
 
 /-- If the first weight is the number of negative signs of s, then (1, y), y in the compact group
-U(n)(ℝ), acts on the Fock vector of `New.fockLetters s ord c F` by substituting yᵀ in the variables
+U(n)(ℝ), acts on the Fock vector of `AutomorphicForm.fockLetters s ord c F` by substituting yᵀ in the variables
 of F if c = 1, and y⁻¹ otherwise. -/
-lemma _root_.New.realPairWeil_fockLetters [WeilData E]
+lemma _root_.ThetaLift.realPairWeil_fockLetters [WeilData E]
     (s : r → ℤˣ) (ord : r → ℕ) (γ' : InfinitePlace E → ℤ)
     (y : GInf E 1) (c : ℤˣ) (F : MatrixPoly ((_ : InfinitePlace E) × n) ℂ) :
     realPairWeil (n' := n) (s := s) (fun _ ↦ negCount s) γ' (1, y) (fockLetters s ord c F) =
@@ -170,9 +172,9 @@ open scoped Kronecker in
 /-- Let O be a descent pair with signs `O.signs` and column numbers k⁺ = `O.colsPlus` and
 k⁻ = `O.colsMinus`. Let y lie in `GInf E 1`, the compact group U(n)(ℝ). Let v be a tensor in
 V_{k⁺} ⊗ V_{k⁻}, given by its coordinates at pairs of indices of the Weyl module bases
-(`New.WeylIndex`). The substitution `New.fockRowSubst O.signs y` sends the Fock polynomial
+(`SchurModule.WeylIndex`). The substitution `ThetaLift.fockRowSubst O.signs y` sends the Fock polynomial
 `O.tensorPoly v` of v to the polynomial of (S_{k⁺}(y) ⊗ S_{k⁻}(y⁻ᵀ)) v. Here S_k is the Schur matrix
-`New.schur k`, the action on the Weyl module V_k. -/
+`SchurModule.schur k`, the action on the Weyl module V_k. -/
 lemma fockRowSubst_tensorPoly (O : DescentPair E r n) (y : GInf E (1 : n → ℤˣ))
     (v : WeylIndex n O.colsPlus × WeylIndex n O.colsMinus → ℂ) :
     fockRowSubst O.signs y (O.tensorPoly v) =
@@ -188,7 +190,7 @@ lemma fockRowSubst_tensorPoly (O : DescentPair E r n) (y : GInf E (1 : n → ℤ
 /-- In the real Weil representation `realPairWeil` of the descent pair `O`, with weight
 `negCount O.signs` at every place and any weight `γ'`, a real point `y` of U(V) sends the Fock
 vector of the polynomial `O.fockPoly (star ξ)` to that of `O.fockPoly (star (ρ(y)ξ))`. Here
-ρ = `New.conjWeylRep` is the action through the conjugate matrices, by which algebraic forms
+ρ = `DiscreteSeries.conjWeylRep` is the action through the conjugate matrices, by which algebraic forms
 transform, so that conj(ρ(y)ξ) is the image of conj(ξ) under y. -/
 lemma realPairWeil_fockPoly (O : DescentPair E r n) {γ' : InfinitePlace E → ℤ} (y : GInf E 1)
     (ξ : WeylIndex n O.columnCount → ℂ) :
@@ -210,7 +212,7 @@ lemma realPairWeil_fockPoly (O : DescentPair E r n) {γ' : InfinitePlace E → �
 
 /-- The product of minors at the infinite place w. Order the rows by decreasing η·l', with
 l' = `O.paramV w`, and the columns of sign η by `O.numbering`. It is the product over η = ±1 and
-p < n of the minor (the determinant of `New.staircaseBlock`) on the first p rows and columns for η,
+p < n of the minor (the determinant of `ThetaLift.staircaseBlock`) on the first p rows and columns for η,
 raised to the power k⁺(w, p) = `O.colsPlus w p` for η = 1 and k⁻(w, p) = `O.colsMinus w p` for
 η = −1. -/
 noncomputable def productOfMinors (O : DescentPair E r n) (w : InfinitePlace E) :
@@ -257,7 +259,7 @@ rows and `O.signs` on the columns and weights r₋ (the number of minus signs) a
 −(⌊n/2⌋ + `O.weight w`). For it the product of minors `O.productOfMinors w` is nonzero, harmonic on
 both sides, and highest (`IsJointHighest`) for the rows, ordered by `O.paramV w`, of weight the
 lowest K-type of this parameter, and for the columns, ordered by −l_w, of weight
-`New.staircaseWeight`. -/
+`ThetaLift.staircaseWeight`. -/
 lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
     {l : InfinitePlace E → r → ℤ} (h_fits : O.FitsParams l) (w : InfinitePlace E) :
     (FockDualPair.std 1 O.signs (negCount O.signs)
@@ -297,7 +299,7 @@ lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
       sum_add_distrib, negCount, rankAt]
     omega
 
-/-- If l fits O, the lowest K-type of −l_w on W is `New.staircaseWeight`, the column weight of the
+/-- If l fits O, the lowest K-type of −l_w on W is `ThetaLift.staircaseWeight`, the column weight of the
 staircase, that is, of the product over both signs and all p < n of the leading p × p minors to the
 powers k⁺(p) = `O.colsPlus w p` (sign 1) and k⁻(p) = `O.colsMinus w p` (sign −1), for the weight
 −(⌊n/2⌋ + `O.weight w`). -/
@@ -346,7 +348,7 @@ lemma FitsParams.isJointHarmonic_productOfMinors {O : DescentPair E r n}
 γ_w = ⌊n/2⌋ + `O.weight w`. There are polynomials Φ_w, one for each infinite place w, such that
 Φ_w is a joint harmonic for (V, W) with weights r₋, −γ_w and parameters l'_w, −l_w, and the
 polynomial `O.fockPoly` of the highest vector of l' is the product of the Φ_w, each in the variables
-of w. Moreover, the lowest K-type of −l_w is `New.staircaseWeight`, the column weight of a product
+of w. Moreover, the lowest K-type of −l_w is `ThetaLift.staircaseWeight`, the column weight of a product
 of leading p × p minors of the two signs to the powers k⁺ = `O.colsPlus w` and k⁻ = `O.colsMinus w`.
 -/
 lemma FitsParams.exists_isJointHarmonic (O : DescentPair E r n) {l : InfinitePlace E → r → ℤ}
@@ -367,10 +369,10 @@ lemma FitsParams.exists_isJointHarmonic (O : DescentPair E r n) {l : InfinitePla
 variable (O : DescentPair E r n) [WeilData E]
 
 /-- Suppose W has positive rank (`Nonempty r`) and l fits the descent pair O (`O.FitsParams l`). Let
-v⁺ = `New.highestVector` for l' = `O.paramV`, and let P_{v⁺} be its polynomial `O.fockPoly`. Then
-the Fock vector of P_{v⁺} is an edge from `New.typeKernel l O.signs` to `New.typeKernel O.paramV 1`.
-Here `New.typeKernel` is the product over the infinite places of the discrete series kernels, and an
-edge (`New.IsEdge`) is a half edge in both directions between two such kernels. -/
+v⁺ = `DiscreteSeries.highestVector` for l' = `O.paramV`, and let P_{v⁺} be its polynomial `O.fockPoly`. Then
+the Fock vector of P_{v⁺} is an edge from `AutomorphicForm.typeKernel l O.signs` to `AutomorphicForm.typeKernel O.paramV 1`.
+Here `AutomorphicForm.typeKernel` is the product over the infinite places of the discrete series kernels, and an
+edge (`ThetaLift.IsEdge`) is a half edge in both directions between two such kernels. -/
 lemma FitsParams.isEdge [Nonempty r] {l : InfinitePlace E → r → ℤ} (h_fits : O.FitsParams l) :
     IsEdge
       (realPairWeil (fun _ ↦ negCount O.signs)
@@ -382,6 +384,6 @@ lemma FitsParams.isEdge [Nonempty r] {l : InfinitePlace E → r → ℤ} (h_fits
   rw [O.fockPoly_highestVector]
   exact isEdge_of_isJointHarmonic h_fits.isJointHarmonic_productOfMinors
 
-end New.DescentPair
+end ThetaLift.DescentPair
 
 end

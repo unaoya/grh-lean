@@ -8,22 +8,22 @@ public import GaloisRepresentations.Existence.Cohomology.Hodge.CupProduct
 A family θ of classes θ_i in Ext^{d_i}(Φ G, F), for an exact functor Φ, defines the Leray–Hirsch map
 w ↦ Σ Φ(w_i) · θ_i. The file shows that its bijectivity at S can be proved by dévissage in S.
 
-* `New.Variety.lerayHirsch`, `New.Variety.IsLerayHirschBasis`: the map, from finitely supported
+* `Existence.Variety.lerayHirsch`, `Existence.Variety.IsLerayHirschBasis`: the map, from finitely supported
   families in Ext(S, G) to Ext(Φ S, F), and its bijectivity.
-* `New.Variety.isLerayHirschBasis_iff_allBijective_truncMap`: it is bijective iff its truncations to
+* `Existence.Variety.isLerayHirschBasis_iff_allBijective_truncMap`: it is bijective iff its truncations to
   total degree below n all are.
-* `New.Variety.Devissage.allBijective_of_allBijective_sigma_reprBy`: from disjoint unions of
+* `Existence.Variety.Devissage.allBijective_of_allBijective_sigma_reprBy`: from disjoint unions of
   representable functors to all functors.
-* `New.Variety.isLerayHirschBasis_of_reprBy`: from representable functors to all functors, for
+* `Existence.Variety.isLerayHirschBasis_of_reprBy`: from representable functors to all functors, for
   finitely many classes and Φ the restriction along a functor.
 
 Notions from other files:
-* `New.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups;
+* `Existence.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups;
   `TotalH N F` is their direct sum over n, `x.toTotalH` is x placed in its degree, and
   `mapThenComp Φ t x` is the Yoneda product t ∘ Φ(x).
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
   free abelian group on Y(A).
-* `New.Variety.Devissage`: The five and four lemmas for a family of maps f_{N,n} : A N n → B N n,
+* `Existence.Variety.Devissage`: The five and four lemmas for a family of maps f_{N,n} : A N n → B N n,
   indexed by functors N : D → Ab and degrees n, as for a map of contravariant δ-functors.
 
 ## Relation to the literature
@@ -35,11 +35,14 @@ bijective on every functor. Source: Leray, Hirsch; Hatcher, Algebraic Topology, 
 (projective bundle formula).
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Function DirectSum TotalH Finsupp H
 
@@ -55,7 +58,7 @@ supported families in total Ext(S, G) to total Ext(ΦS, F). -/
 def lerayHirsch (S : AbFunctor A) : (I →₀ TotalH S G) →ₗ[ℤ] TotalH (Φ S) F :=
   lsum ℤ fun i ↦ (mapThenComp Φ (θ i).toTotalH).toIntLinearMap
 
-/-- The Leray–Hirsch property for S: the Leray–Hirsch map `New.Variety.lerayHirsch` of θ at S is
+/-- The Leray–Hirsch property for S: the Leray–Hirsch map `Existence.Variety.lerayHirsch` of θ at S is
 bijective. -/
 abbrev IsLerayHirschBasis (S : AbFunctor A) : Prop := Bijective (lerayHirsch θ S)
 
@@ -114,7 +117,7 @@ lemma degreeTrunc_comp_precomp (ξ : H (C := C) M N e) :
   aesop (add simp [lof_eq_of, comp_of]) (add safe (by omega))
 
 /-- The Leray–Hirsch map commutes with truncation. Its target is viewed as families indexed by one
-point, with degree shift 0, so that `New.Variety.degreeTrunc` applies to it: `φ` is the map
+point, with degree shift 0, so that `Existence.Variety.degreeTrunc` applies to it: `φ` is the map
 `(I →₀ TotalH S G) → (Unit →₀ TotalH (Φ S) F)`. -/
 lemma degreeTrunc_comp_lerayHirsch (S : AbFunctor A) (n : ℕ) :
     have φ := lsingle () ∘ₗ lerayHirsch θ S
@@ -122,7 +125,7 @@ lemma degreeTrunc_comp_lerayHirsch (S : AbFunctor A) (n : ℕ) :
   aesop (add simp lerayHirsch) (add simp [mapThenComp, lof_eq_of, comp_of])
 
 /-- For a linear map φ from families `I →₀ TotalH S G` to families `J →₀ TotalH N F`, commuting with
-the truncations (below n with shifts d, below m with shifts b) `New.Variety.degreeTrunc`, its
+the truncations (below n with shifts d, below m with shifts b) `Existence.Variety.degreeTrunc`, its
 restriction from families of total degree below n to families of total degree below m. -/
 def truncMap {J b m φ} [DecidableEq J]
     (h : φ ∘ₗ degreeTrunc (A := A) (G := G) (S := S) (I := I) d n =
@@ -235,7 +238,7 @@ def truncMap.longExact : LongExactSeq where
 
 /-- For a short exact sequence X, the Leray–Hirsch maps of θ, truncated to total degree below n,
 form a morphism (the same maps t on all three kinds of terms, commuting with f, g and δ) from the
-long exact sequence `New.Variety.truncMap.longExact` of families in Ext(X, G) to that of total
+long exact sequence `Existence.Variety.truncMap.longExact` of families in Ext(X, G) to that of total
 Ext(ΦX, F), truncated likewise. -/
 lemma lerayHirsch.longExact_hom :
     have t {S : AbFunctor A} (n : ℕ) := truncMap (degreeTrunc_comp_lerayHirsch θ S n)
@@ -251,7 +254,7 @@ lemma lerayHirsch.longExact_hom :
   · -- `Φ` carries the extension class of `X` to that of `X.map Φ`
     aesop (add simp Abelian.Ext.mapExactFunctor_extClass)
 
-/-- The Leray–Hirsch maps of θ, truncated to total degree below n, satisfy `New.Variety.Devissage`:
+/-- The Leray–Hirsch maps of θ, truncated to total degree below n, satisfy `Existence.Variety.Devissage`:
 the five lemma and the four lemmas hold for them along short exact sequences of functors S. -/
 lemma lerayHirsch.devissage :
     Devissage fun (S : A ⥤ Ab) (n : ℕ) ↦ truncMap (degreeTrunc_comp_lerayHirsch θ S n) := by
@@ -270,14 +273,14 @@ lemma lerayHirsch.devissage :
   aesop
 
 /-- The functors `S` at which `θ` is a Leray–Hirsch basis form a closed class
-(`New.Variety.IsClosedClass`): the class contains the zero functors, and along a short exact
+(`Existence.Variety.IsClosedClass`): the class contains the zero functors, and along a short exact
 sequence whose subobject is in it, the middle term is in it exactly when the quotient is. -/
 lemma isClosedClass_isLerayHirschBasis : IsClosedClass fun S : A ⥤ Ab ↦ IsLerayHirschBasis θ S := by
   simp [isLerayHirschBasis_iff_allBijective_truncMap, lerayHirsch.devissage.isClosedClass]
 
 /-! ### Dévissage from representable functors -/
 
-/-- Dévissage. Let f(S, n) be maps with the five- and four-lemma properties `New.Variety.Devissage`.
+/-- Dévissage. Let f(S, n) be maps with the five- and four-lemma properties `Existence.Variety.Devissage`.
 If f(S, n) is bijective for all n whenever S = ℤ[Y] with Y a disjoint union of representable
 functors, then f(S, n) is bijective for every S and n. -/
 lemma Devissage.allBijective_of_allBijective_sigma_reprBy {A B : C ⥤ Ab → ℕ → Type _}
@@ -297,7 +300,7 @@ lemma Devissage.allBijective_of_allBijective_sigma_reprBy {A B : C ⥤ Ab → �
       (allBijective_iff_forall_bijectiveUpTo.mp (h_sum ι c) (r + 1)) (ih _)
 
 /-- Let θ be a finite family of classes in Ext(G∘φ, F), for a functor φ. If the Leray–Hirsch map
-`New.Variety.lerayHirsch` is bijective at ℤ[h_c], the free abelian functor on h_c = Hom(c, −), for
+`Existence.Variety.lerayHirsch` is bijective at ℤ[h_c], the free abelian functor on h_c = Hom(c, −), for
 every object c of the target of φ, it is bijective at every S. Here `S`, `G` are functors `A ⥤ Ab`,
 `F` is a functor `C ⥤ Ab`, and `I` is the finite index type of the classes. -/
 lemma isLerayHirschBasis_of_reprBy [Finite I] {φ : C ⥤ A}
@@ -349,6 +352,6 @@ lemma isLerayHirschBasis_of_reprBy [Finite I] {φ : C ⥤ A}
   refine .of_comp_left ?_ (h_inj (fun c ↦ φ ⋙ Y c) F)
   rwa [funext₂ h_comm] at h_prod
 
-end New.Variety
+end Existence.Variety
 
 end

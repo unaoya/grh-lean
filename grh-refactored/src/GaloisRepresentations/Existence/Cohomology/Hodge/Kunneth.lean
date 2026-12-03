@@ -7,15 +7,15 @@ public import GaloisRepresentations.Existence.Cohomology.Hodge.LerayHirsch
 /-!
 # Künneth formula: Hodge classes on X × X are sums of external products
 
-The Künneth formula for Hodge cohomology `New.Variety.HodgeH`, in the weak form that the fixed-point
+The Künneth formula for Hodge cohomology `Existence.Variety.HodgeH`, in the weak form that the fixed-point
 formula needs: cross products span.
 
-* `New.Variety.kunneth`: over a field of characteristic 0, if `X` has an atlas, every class on
+* `Existence.Variety.kunneth`: over a field of characteristic 0, if `X` has an atlas, every class on
   `X × X` is a sum of cross products of classes on `X`.
 
 Hodge cohomology is an Ext group in functors on pairs `(A, M)`, where `M` is a finite free
-`A`-module (`New.Variety.HodgeTest`). It is taken from `(A, M) ↦ ℤ[X(A ⊕ M)]` to the exterior
-algebra `(A, M) ↦ ⋀ M` (`New.Variety.hodgeCoeff`).
+`A`-module (`Existence.Variety.HodgeTest`). It is taken from `(A, M) ↦ ℤ[X(A ⊕ M)]` to the exterior
+algebra `(A, M) ↦ ⋀ M` (`Existence.Variety.hodgeCoeff`).
 
 The proof first treats a product of two represented functors through the Leray–Hirsch map. It then
 passes to the general case by dévissage in each factor.
@@ -23,15 +23,15 @@ passes to the general case by dévissage in each factor.
 Notions from other files:
 * `CategoryTheory.Functor.mulPairing`: For a functor Φ to k-algebras with underlying functor F to
   abelian groups, the pairing F ⊗ F → F given by multiplication.
-* `New.Variety.exteriorAlg`: The functor sending a pair (A, M) to the exterior algebra ⋀_A M, as a
+* `Existence.Variety.exteriorAlg`: The functor sending a pair (A, M) to the exterior algebra ⋀_A M, as a
   k-algebra.
-* `New.Variety.lerayHirsch`: For an exact functor Φ and classes θ_i in Ext^{d_i}(ΦG, F), the map
+* `Existence.Variety.lerayHirsch`: For an exact functor Φ and classes θ_i in Ext^{d_i}(ΦG, F), the map
   w ↦ Σ θ_i∘Φ(w_i) from finitely supported families in total Ext(S, G) to total Ext(ΦS, F).
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
   free abelian group on Y(A).
-* `New.Variety.abTensor`: The pointwise tensor product over ℤ of two functors from C to abelian
+* `Existence.Variety.abTensor`: The pointwise tensor product over ℤ of two functors from C to abelian
   groups, as a bifunctor.
-* `New.Variety.H`, `New.Variety.TotalH`: The group Ext^n(N, F) in functors to abelian groups, and
+* `Existence.Variety.H`, `Existence.Variety.TotalH`: The group Ext^n(N, F) in functors to abelian groups, and
   the direct sum of these groups over n.
 
 ## Relation to the literature
@@ -39,16 +39,19 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` for sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory MonoidalCategory TensorProduct Abelian Function Finsupp AddSubmonoid Module
   Basis Algebra.TensorProduct CommAlgCat CartesianMonoidalCategory TotalH Ext Comparison
   IsCohomEquiv Eqv Finset
 
 /-- Coordinates for the classes on the functor represented by a test `a`: they all have degree `0`
-and are the forms on `a` (`New.Variety.TotalH.sectionEquiv`), here written in the basis
+and are the forms on `a` (`Existence.Variety.TotalH.sectionEquiv`), here written in the basis
 `a.formBasis` of the forms, reindexed by `g` and with its vectors multiplied by the signs `η`. -/
 private noncomputable def formCoord {k : Type} [Field k] (a : HodgeTest k) {I : Type}
     (g : Finset a.Index ≃ I) (η : I → ℤˣ) :
@@ -228,7 +231,7 @@ private lemma cross_comp_eq_comp_cross {C : Type 1} [Category C] {M N F : AbFunc
   exact congrArg _ (of_comp_homClass _).symm
 
 /-- The first factor of the Künneth formula, for a represented second factor. Let `N` be a functor
-that lies in every closed class (`New.Variety.IsClosedClass`) containing the represented functors
+that lies in every closed class (`Existence.Variety.IsClosedClass`) containing the represented functors
 (`h_devissage`), and let `θ` be the products with a basis of the classes of each degree on `N`.
 Then the Leray–Hirsch map of `θ` for `Φ = N ⊗ –` is bijective at every represented functor. -/
 private lemma bijective_lerayHirsch_reprBy {k : Type} [Field k] [CharZero k]
@@ -288,7 +291,7 @@ private lemma bijective_lerayHirsch_reprBy {k : Type} [Field k] [CharZero k]
 on `HodgeTest k`), every class `z` in `HodgeH` of degree `n` on `X × X` is a finite sum of cross
 products `x × y` of Hodge classes on `X` of degrees `a` and `b` with `b + a = n`. The cross product
 is the cup product `cup` for the multiplication of exterior algebras, pulled back along
-`ℤ[X × X] → ℤ[X] ⊗ ℤ[X]` (`New.Variety.freeAb.prod`). -/
+`ℤ[X × X] → ℤ[X] ⊗ ℤ[X]` (`Existence.Variety.freeAb.prod`). -/
 lemma kunneth {k : Type} [Field k] [CharZero k] {X : CommAlg k ⥤ Type 1} {d n : ℕ}
     [hX : HasAtlas d X] (z : HodgeH (freeAb.obj (X ⊗ X)) n) :
     z ∈ AddSubmonoid.closure
@@ -365,4 +368,4 @@ lemma kunneth {k : Type} [Field k] [CharZero k] {X : CommAlg k ⥤ Type 1} {d n 
     · -- A product of degree `b + a ≠ n` has no part in degree `n`.
       simp [θ, lerayHirsch_single, comp_of, DirectSum.of_eq_of_ne, hn]
 
-end New.Variety
+end Existence.Variety

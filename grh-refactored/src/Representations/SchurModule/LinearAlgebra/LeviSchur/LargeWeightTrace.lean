@@ -8,9 +8,11 @@ public import Representations.SchurModule.LinearAlgebra.LeviSchur.LeviSchurAlgeb
 The truncated tensor action yields a conjugation-invariant functional with controlled coefficients.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-namespace New.Average
+namespace SchurModule.Average
 
 open MvPolynomial Matrix IsLocalRing Finsupp Module LinearMap Submodule Finset Nat Fintype
 
@@ -220,6 +222,6 @@ lemma largeWeightTrace_mem {k : ℕ} {W O : Type} [CommRing W] [IsLocalRing W] [
 
 end Trace
 
-end New.Average
+end SchurModule.Average
 
 end

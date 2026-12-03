@@ -38,14 +38,21 @@ KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm.
 Known; see `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+namespace Weil.Exchange.SplitTameChar
+end Weil.Exchange.SplitTameChar
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open MeasureTheory Measure WeilData SemilocalField Space Fintype Real Complex Set
 open NumberField (InfinitePlace)
@@ -73,12 +80,14 @@ its analytic continuation. -/
 def lSharp (z : ℝ) : ℝ := ‖𝔠.character.L 𝔠.ramifiedPlaces z‖ * ∏ w : 𝔠.ramifiedPlaces,
   (w.val.q : ℝ) ^ (z - 1 / 2)
 
-theorem _root_.New.Exchange.SplitTameChar.weight_ne_zero (𝔠 : SplitTameChar E μ) : μ ≠ 0 := fun h ↦
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.SplitTameChar in
+theorem _root_.Weil.Exchange.SplitTameChar.weight_ne_zero (𝔠 : SplitTameChar E μ) : μ ≠ 0 := fun h ↦
   (𝔠.weight_pos (Classical.arbitrary _)).ne' (congrFun h _)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.SplitTameChar in
 /-- The partial `L`-function of a split tame character has no zero on `[1, ∞)`, because the weight
 of the character is not zero. -/
-theorem _root_.New.Exchange.SplitTameChar.L_ne_zero {z : ℝ} (hz : 1 ≤ z) : 𝔠.character.L 𝔠.ramifiedPlaces z ≠ 0 :=
+theorem _root_.Weil.Exchange.SplitTameChar.L_ne_zero {z : ℝ} (hz : 1 ≤ z) : 𝔠.character.L 𝔠.ramifiedPlaces z ≠ 0 :=
   𝔠.hasWeight.L_ne_zero 𝔠.ramifiedPlaces.finite_toSet 𝔠.weight_ne_zero hz
 
 theorem lSharp_pos {z : ℝ} (hz : 1 ≤ z) : 0 < lSharp 𝔠 z :=

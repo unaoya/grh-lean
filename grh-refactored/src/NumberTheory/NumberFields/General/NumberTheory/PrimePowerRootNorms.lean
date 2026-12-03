@@ -9,11 +9,13 @@ The norm of a primitive prime-power root minus one is determined by the norm of 
 The proof compares norms across powers of a primitive root and evaluates a cyclotomic polynomial.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Polynomial Finset IsPrimitiveRoot IsUltrametricDist Multiset Nat Real
 
-namespace New.Period
+namespace NumberFields.Period
 
 variable {p : ℕ} [Fact p.Prime]
   {F : Type*} [NormedField F] [IsUltrametricDist F] {ζ : F}
@@ -40,4 +42,4 @@ lemma norm_zeta_sub_one_pow {m : ℕ} (hζ : IsPrimitiveRoot ζ (p ^ (m + 1))) :
   simp [← eval_one_cyclotomic_prime_pow m, cyclotomic_eq_prod_X_sub_primitiveRoots hζ, eval_prod,
     prod_eq_pow_card norm_eq, hζ.card_primitiveRoots]
 
-end New.Period
+end NumberFields.Period

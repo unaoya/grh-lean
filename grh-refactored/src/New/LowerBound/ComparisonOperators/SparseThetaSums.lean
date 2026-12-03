@@ -5,15 +5,18 @@ public import New.LowerBound.ComparisonOperators.FockCoefficientDecay
 /-!
 ## First minimum of Hom(S, T) and sparse theta sums
 
-`New.Space.firstMinimum V` is the length of a shortest nonzero vector of the lattice of `V`, cut off
-at `1`. A point `g` enters by moving the space, as in `V.move g`. `New.modKernel S T a b 𝔪 Ψ Q` is
+`UnitaryGroups.Space.firstMinimum V` is the length of a shortest nonzero vector of the lattice of `V`, cut off
+at `1`. A point `g` enters by moving the space, as in `V.move g`. `Weil.modKernel S T a b 𝔪 Ψ Q` is
 the theta kernel of `(S, T)` for the characters `a`, `b`, the function `Ψ` on matrices modulo `𝔪`
 and the polynomial `Q`.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open NumberField Matrix ComplexConjugate Fock WeilData Norms.L2Operator Fintype Space G
   EuclideanSpace Complex BigOperators Modulus Finset Prod Set AddChar Circle

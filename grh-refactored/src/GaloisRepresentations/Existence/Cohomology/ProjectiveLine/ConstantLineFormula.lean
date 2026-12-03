@@ -6,35 +6,35 @@ public import GaloisRepresentations.Existence.Cohomology.ChernClasses.LineCompar
 /-!
 # The projective line formula for locally constant ℤ/ℓ coefficients
 
-The projective line formula H(ℙ¹ × S) = H(S) ⊕ η H(S) (`New.Variety.TorsionCoeff.HasLineFormula`) is
-proved for the theory `New.Variety.Theory.locallyConstant` of locally constant ℤ/ℓ-valued functions
+The projective line formula H(ℙ¹ × S) = H(S) ⊕ η H(S) (`Existence.Variety.TorsionCoeff.HasLineFormula`) is
+proved for the theory `Existence.Variety.Theory.locallyConstant` of locally constant ℤ/ℓ-valued functions
 on tests over an absolutely integrally closed valuation ring A, with ℓ invertible, that embeds into
 ℂ_ℓ. Here H is total Ext of functors to abelian groups, η is the degree two class
-`New.Variety.TorsionCoeff.cupClass`, and `New.Variety.lerayHirsch θ S` is the Leray–Hirsch map w ↦ Σ
+`Existence.Variety.TorsionCoeff.cupClass`, and `Existence.Variety.lerayHirsch θ S` is the Leray–Hirsch map w ↦ Σ
 θ_i · w_i of a family θ of classes; θ is a Leray–Hirsch basis at S
-(`New.Variety.IsLerayHirschBasis`) when this map is bijective.
+(`Existence.Variety.IsLerayHirschBasis`) when this map is bijective.
 
-* `New.Variety.isLerayHirschBasis_lineBasis_of_basis`: the formula over a flat S follows from any
+* `Existence.Variety.isLerayHirschBasis_lineBasis_of_basis`: the formula over a flat S follows from any
   family θ that contains η and is a Leray–Hirsch basis over S and over S ⊗ ℤ[ℙ¹].
-* `New.Variety.hasLineFormula_of_lerayHirsch_ne_zero`: over a valuation ring A the formula holds as
+* `Existence.Variety.hasLineFormula_of_lerayHirsch_ne_zero`: over a valuation ring A the formula holds as
   soon as η acts non-trivially on the point for one coefficient whose tests lie over the generic
   point of A.
-* `New.Variety.hasLineFormula_locallyConstant`: the formula for a valuation ring A with an injective
+* `Existence.Variety.hasLineFormula_locallyConstant`: the formula for a valuation ring A with an injective
   ring map to ℂ_ℓ.
 
 The formula is reduced to algebraically closed fields k over A
-(`New.Variety.hasUniversalPoints_structurePt`), where a Künneth basis contains η unless η · 1 = 0.
+(`Existence.Variety.hasUniversalPoints_structurePt`), where a Künneth basis contains η unless η · 1 = 0.
 That vanishing would spread to the generic point of A; the tilted theory of
-`New.Variety.hasLineFormula_tiltTheory` shows that it does not occur for A in ℂ_ℓ.
+`Existence.Variety.hasLineFormula_tiltTheory` shows that it does not occur for A in ℂ_ℓ.
 
 Notions from other files:
-* `New.Variety.TestOver`: The category of tests over A: the commutative A-algebras that are reduced,
+* `Existence.Variety.TestOver`: The category of tests over A: the commutative A-algebras that are reduced,
   absolutely integrally closed, and in which any a, b admit an idempotent e with a ∣ eb and
   b ∣ (1 − e)a.
-* `New.Variety.TorsionCoeff`: A coefficient along g: a functor to abelian groups, killed by ℓ, with
-  Zariski descent; a `New.Variety.Theory` is one that also behaves well on closed loci.
-* `New.Variety.projLine`: The projective line as a functor on rings; `New.Variety.onePointFunctor`
-  is the constant one-point functor and `New.Variety.reprBy A` the functor Hom(A, −).
+* `Existence.Variety.TorsionCoeff`: A coefficient along g: a functor to abelian groups, killed by ℓ, with
+  Zariski descent; a `Existence.Variety.Theory` is one that also behaves well on closed loci.
+* `Existence.Variety.projLine`: The projective line as a functor on rings; `Existence.Variety.onePointFunctor`
+  is the constant one-point functor and `Existence.Variety.reprBy A` the functor Hom(A, −).
 
 ## Relation to the literature
 
@@ -45,11 +45,14 @@ coefficients serve only to show that η acts non-trivially. Source: SGA 4½ [Cyc
 (Jouanolou); Milne, Étale Cohomology; Scholze, p-adic Hodge theory for rigid-analytic varieties.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory MonoidalCategory ObjectProperty CommAlgCat TotalH Period Ideal Finsupp
 
@@ -64,7 +67,7 @@ variable [InvertsPrime A ℓ]
 /-- The projective line formula over a coefficient `S` with flat values, from a family that contains
 η. Let Θ be a theory along g and θ a family of classes on the points of ℙ¹ over g, of degrees `d`,
 whose member `θ i` is η (`hθ_eta`). If θ is a Leray–Hirsch basis over `S` (`h_base`) and over
-`S ⊗ ℤ[ℙ¹]` (`h_line`), then so is the family (1, η) = `New.Variety.TorsionCoeff.lineBasis`, that
+`S ⊗ ℤ[ℙ¹]` (`h_line`), then so is the family (1, η) = `Existence.Variety.TorsionCoeff.lineBasis`, that
 is, the projective line formula holds over `S`. -/
 lemma isLerayHirschBasis_lineBasis_of_basis (Θ : Theory g) {I : Type*} {S : AbFunctor C}
   [HasFlatValues S]
@@ -101,15 +104,15 @@ lemma isLerayHirschBasis_lineBasis_of_basis (Θ : Theory g) {I : Type*} {S : AbF
   exact ⟨w i, h_coeff_i⟩
 
 /-- For a test c over A, the class η · 1 with locally constant ℤ/ℓ coefficients L: η of
-`New.Variety.Theory.locallyConstant` on the points of ℙ¹, pulled back along
-`New.Variety.oneLocConst` (ℤ → L, 1 ↦ the constant 1) and then to the functor
+`Existence.Variety.Theory.locallyConstant` on the points of ℙ¹, pulled back along
+`Existence.Variety.oneLocConst` (ℤ → L, 1 ↦ the constant 1) and then to the functor
 (B, x ∈ ℙ¹(B)) ↦ Hom(c, B). It lies in H²(ℤ[Hom(c, −)], L) on the points of ℙ¹ over tests over A. -/
 def etaOneClass (c : TestOver A) :=
   H.map _ (freeAb.map (toUnit (testOfPoint A projLine ⋙ reprBy c))) 2
     (H.map _ oneLocConst 2 Theory.locallyConstant.cupClass)
 
-/-- Pull-back along a map of tests c → d over A sends `New.Variety.etaOneClass` c to
-`New.Variety.etaOneClass` d. -/
+/-- Pull-back along a map of tests c → d over A sends `Existence.Variety.etaOneClass` c to
+`Existence.Variety.etaOneClass` d. -/
 lemma map_etaOneClass {c d : TestOver A} (φ : c ⟶ d) :
     H.map (locConstAlong (testOfPoint A projLine))
         (freeAb.map ((testOfPoint A projLine).whiskerLeft (reprMap φ))) 2 (etaOneClass c) =
@@ -154,9 +157,9 @@ lemma comp_restrict_pull_map {D D' : Type 1} [Category D] [Category D'] (φ : D'
 seal CategoryTheory.Abelian.Ext addCommGroupH in
 /-- Let c be a test over A and u a map from the point to the functor d ↦ Hom(c, g(d)), that is, maps
 c → g(d) natural in the object d of C. Let T be a class in total Ext from the locally constant
-ℤ/ℓ coefficient to M, both restricted to the points of ℙ¹ over g. Pull `New.Variety.etaOneClass` c
+ℤ/ℓ coefficient to M, both restricted to the points of ℙ¹ over g. Pull `Existence.Variety.etaOneClass` c
 back along u to the points of ℙ¹ over g and compose it with T. The result is T composed with
-η = `New.Variety.TorsionCoeff.cupClass` of M, pulled back along `New.Variety.oneLocConst`. -/
+η = `Existence.Variety.TorsionCoeff.cupClass` of M, pulled back along `Existence.Variety.oneLocConst`. -/
 lemma comp_pull_etaOneClass_eq_pullbackAlong_oneLocConst {M : TorsionCoeff g}
     {T : TotalH
       (Functor.Elements.precomp g (ringOf (𝟭 (TestOver A)) ⋙ projLine) ⋙
@@ -199,7 +202,7 @@ lemma comp_pull_etaOneClass_eq_pullbackAlong_oneLocConst {M : TorsionCoeff g}
 /-- Let c be a test over A and u a map from the point to the functor d ↦ Hom(c, g(d)) that has
 universal points for the restriction along g of the locally constant ℤ/ℓ coefficient. Suppose that
 this restriction is a coefficient along g (`h_torsion`, `h_descent`) and that its class η, pulled
-back along `New.Variety.oneLocConst`, is zero. Then `New.Variety.etaOneClass` c is zero. -/
+back along `Existence.Variety.oneLocConst`, is zero. Then `Existence.Variety.etaOneClass` c is zero. -/
 lemma etaOneClass_eq_zero_of_hasUniversalPoints {c : TestOver A}
     {u : onePointFunctor C ⟶ g ⋙ reprBy c}
     (hu : (Comparison.restrict g Theory.locallyConstant.functor).HasUniversalPoints u)
@@ -249,7 +252,7 @@ def TestOver.structurePt :
 
 /-- For an algebraically closed field k over A, restriction of scalars from tests over k to tests
 over A compares the point with the functor Hom_A(k, −) in the sense of
-`New.Variety.Comparison.HasUniversalPoints`, for locally constant ℤ/ℓ-valued functions: an A-map y :
+`Existence.Variety.Comparison.HasUniversalPoints`, for locally constant ℤ/ℓ-valued functions: an A-map y :
 k → B makes B a test over k, universal for y, and the identity of B is bijective on coefficients. -/
 lemma hasUniversalPoints_structurePt :
     (Comparison.restrict (TestOver.restrictScalars A k)
@@ -306,10 +309,10 @@ end
 -- Without the seal, unification unfolds these two functors and runs out of heartbeats.
 seal locConstCoeff projLine in
 /-- If every non-zero element of A is a unit in every test g(d) (so every g(d) lies over the generic
-point of A) and `New.Variety.etaOneClass` vanishes at the residue field of A at its generic point
+point of A) and `Existence.Variety.etaOneClass` vanishes at the residue field of A at its generic point
 (`residueTest (TestOver.ofSelf A) ⊥`, with A seen as a test over itself), then y · η = 0 over the
 points of ℙ¹ for every class y of M on the point; here y · η is the Leray–Hirsch map of (1,
-η) = `New.Variety.TorsionCoeff.lineBasis` at (y at `false`, 0). -/
+η) = `Existence.Variety.TorsionCoeff.lineBasis` at (y at `false`, 0). -/
 lemma lerayHirsch_lineBasis_single_false_eq_zero_of_etaOneClass_eq_zero {C : Type _} [Category C]
     {ℓ : ℕ} (A : Type) [CommRing A] {g : C ⥤ TestOver A} [InvertsPrime A ℓ] [PreValuationRing A]
     (hg : ∀ d : C, ∀ a ≠ (0 : A), IsUnit (algebraMap A (g d).obj a)) (M : TorsionCoeff g)
@@ -336,7 +339,7 @@ lemma lerayHirsch_lineBasis_single_false_eq_zero_of_etaOneClass_eq_zero {C : Typ
   erw [← comp_pull_etaOneClass_eq_pullbackAlong_oneLocConst u, h_generic]
   simp
 
-/-- If `New.Variety.etaOneClass` vanishes at a test k over A that is a field, then it vanishes at
+/-- If `Existence.Variety.etaOneClass` vanishes at a test k over A that is a field, then it vanishes at
 the residue field of A at its generic point. -/
 lemma etaOneClass_residueTest_bot_eq_zero {ℓ : ℕ} {A : Type} [CommRing A] [InvertsPrime A ℓ]
     [PreValuationRing A] {k : TestOver A} (k_field : IsField k.obj)
@@ -368,7 +371,7 @@ hypothesis: it is derived from the stated instances `PreValuationRing A` and `In
 with ℓ invertible, g a functor to tests over A, and M a coefficient along g. Suppose that (a) every
 non-zero element of A is a unit in every test g(d), and (b) some y in total Ext(ℤ[pt], M) has
 y · η ≠ 0 over the points of ℙ¹, where η is the degree-2 class of
-`New.Variety.TorsionCoeff.lineBasis`. The product y · η is written as the Leray–Hirsch map of the
+`Existence.Variety.TorsionCoeff.lineBasis`. The product y · η is written as the Leray–Hirsch map of the
 family (1, η) = `lineBasis` at the family with y at the index `false` and 0 at the other index. Then
 the projective line formula holds for locally constant ℤ/ℓ-valued functions on tests over A: 1 and η
 form a basis of H(ℙ¹ × S) over H(S) for every S. -/
@@ -500,6 +503,6 @@ lemma hasLineFormula_locallyConstant {ℓ : ℕ} (A : Type) [CommRing A] [Invert
   obtain rfl : a = 1 := mul_left_cancel₀ pFlat_ne_zero (ha_eq.trans (mul_one pFlat).symm)
   exact (IsLocalRing.mem_maximalIdeal 1).mp ha_mem isUnit_one
 
-end New.Variety
+end Existence.Variety
 
 end

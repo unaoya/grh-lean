@@ -9,9 +9,15 @@ A test ring is reduced and absolutely integrally closed, with divisibility compa
 an idempotent partition. An absolutely integrally closed prevaluation domain has these properties.
 -/
 
+open FormalSeries MatrixAlgebra
+
+namespace Existence.Variety
+end Existence.Variety
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 section
 
@@ -21,7 +27,7 @@ variable (A : Type*) [CommRing A]
 with a ∣ eb and b ∣ (1 − e)a. -/
 structure IsTest extends IsAbsIntegrallyClosed A where
   /-- Any two elements of `A` are comparable for divisibility after a partition by an idempotent
-  (`New.Variety.IsComparableRing` for the identity map of `A`). -/
+  (`FormalSeries.Variety.IsComparableRing` for the identity map of `A`). -/
   isComparableRing : IsComparableRing (· : A → A)
   /-- The ring `A` has no nonzero nilpotent elements. -/
   isReduced : IsReduced A
@@ -45,4 +51,4 @@ lemma isTest_of_preValuationRing [IsDomain A] [PreValuationRing A] [IsAbsIntegra
     · exact ⟨0, .zero, by simp, by simpa using h_dvd⟩
   isReduced := inferInstance
 
-end New.Variety
+end Existence.Variety

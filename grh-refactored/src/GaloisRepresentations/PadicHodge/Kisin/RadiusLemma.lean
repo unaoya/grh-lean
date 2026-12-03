@@ -5,25 +5,25 @@ public import GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixBasis
 /-!
 # The radius lemma: after Frobenius a frame is a constant basis times a unit over A
 
-The radius lemma for a chart (`New.Lift.Chart`): a subring S of A_inf, the image of Λ⟦X⟧, where
+The radius lemma for a chart (`PadicHodge.Lift.Chart`): a subring S of A_inf, the image of Λ⟦X⟧, where
 Λ = W(𝔽_{p^𝔣}) are the constants; the image z of X is a Teichmüller lift, and E = z^e·(unit) + p is
-an associate of ξ. Further A = `New.Period.Amax`, B⁺ = A[1/p] = `New.Period.BPlus`, φ is the
+an associate of ξ. Further A = `PadicHodge.Period.Amax`, B⁺ = A[1/p] = `PadicHodge.Period.BPlus`, φ is the
 Frobenius, and t is a Galois element with `c.FixesThetaZ t`.
 
-* `New.Lift.Chart.exists_E_pow_mul_eq_tau_pow_mul_iff`: A_inf[1/τ] ∩ S_B[1/E] = S.
-* `New.Lift.Chart.tau_mul_z_dvd_smul_sub`: τz divides ty − y in B⁺ for every y in S_B.
-* `New.Lift.Chart.radius_lemma`: if tz = [ε]z, Z has entries in S_B with Z'·Z = E^h and tZ = Z·G for
+* `PadicHodge.Lift.Chart.exists_E_pow_mul_eq_tau_pow_mul_iff`: A_inf[1/τ] ∩ S_B[1/E] = S.
+* `PadicHodge.Lift.Chart.tau_mul_z_dvd_smul_sub`: τz divides ty − y in B⁺ for every y in S_B.
+* `PadicHodge.Lift.Chart.radius_lemma`: if tz = [ε]z, Z has entries in S_B with Z'·Z = E^h and tZ = Z·G for
   some G over A_inf, and 3e ≤ p^l, then φ^l(Z) = φ^l(E)^b·C·V with C constant and V invertible over
-  A (`New.Lift.Chart.IsRadiusFactorization`).
+  A (`PadicHodge.Lift.Chart.IsRadiusFactorization`).
 
 Notions from other files:
-* `New.Period.tau`, `New.Period.mu`, `New.Period.xi`: the elements τ = [ε^{1/p}] − 1, μ = [ε] − 1
-  and ξ of A_inf, with ξτ = μ; `New.Period.theta` is Fontaine's map θ : A_inf → O_C.
-* `New.Lift.Chart.ainfToBPlus`: the structure ring homomorphism from A_inf to B⁺.
-* `New.Lift.Chart.bicommutant`: the S-subalgebra S_B of the y in B⁺ whose multiplication commutes
+* `PadicHodge.Period.tau`, `PadicHodge.Period.mu`, `PadicHodge.Period.xi`: the elements τ = [ε^{1/p}] − 1, μ = [ε] − 1
+  and ξ of A_inf, with ξτ = μ; `PadicHodge.Period.theta` is Fontaine's map θ : A_inf → O_C.
+* `PadicHodge.Lift.Chart.ainfToBPlus`: the structure ring homomorphism from A_inf to B⁺.
+* `PadicHodge.Lift.Chart.bicommutant`: the S-subalgebra S_B of the y in B⁺ whose multiplication commutes
   with every S-linear endomorphism of B⁺ that preserves the image of A. It contains p⁻¹ and is the
-  p-adic closure of S[E/p] with p inverted (`New.Lift.Chart.adjoinEDivPClosure_eq_bicommutant`).
-* `New.Lift.Chart.FixesThetaZ`: `c.FixesThetaZ t` says that t fixes the constants Λ and θ(z).
+  p-adic closure of S[E/p] with p inverted (`PadicHodge.Lift.Chart.adjoinEDivPClosure_eq_bicommutant`).
+* `PadicHodge.Lift.Chart.FixesThetaZ`: `c.FixesThetaZ t` says that t fixes the constants Λ and θ(z).
 
 ## Relation to the literature
 
@@ -38,9 +38,12 @@ P. Scholze, Prismatic F-crystals and crystalline Galois representations (2023), 
 See also `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Lift.Chart
+namespace PadicHodge.Lift.Chart
+open ClassField.Lift NumberFields.Lift
 
 open Period BPlus Matrix Algebra PowerSeries WittVector Ideal Function NeZero RingHom Finset Nat
 
@@ -477,7 +480,7 @@ structure IsRadiusFactorization (c : Chart) (Z : Matrix d d BPlus) (l b : ℕ)
 /-- Radius lemma. Let t fix the image of Λ = W(F_{p^f}) in A_inf and θ(z), with z the chart
 coordinate (`c.FixesThetaZ`), and let tz = [ε]z. Let Z be a matrix over S_B (`c.bicommutant`) with
 Z′Z = E^h and tZ = ZG for some G over A_inf, and let 3e ≤ p^l and b ∈ ℕ. Then there are V invertible
-over `New.Period.Amax` and C over B⁺ with `IsRadiusFactorization`: C is fixed by every g that fixes
+over `PadicHodge.Period.Amax` and C over B⁺ with `IsRadiusFactorization`: C is fixed by every g that fixes
 Λ, φ^l(Z) = φ^l(E)^b·C·V, and, whenever e·A ≤ p^l·δ, the y with Vy natural modulo E^A span at least
 p^{4δ}S^d. -/
 lemma radius_lemma (ht_fixes : c.FixesThetaZ t)
@@ -545,4 +548,4 @@ lemma radius_lemma (ht_fixes : c.FixesThetaZ t)
     ext
     simp [h_pa, ev, mul_pow, mul_assoc, smul_def (A := BPlus), Units.smul_def]
 
-end New.Lift.Chart
+end PadicHodge.Lift.Chart

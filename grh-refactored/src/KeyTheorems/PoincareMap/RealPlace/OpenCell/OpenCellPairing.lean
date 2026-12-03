@@ -43,9 +43,11 @@ Source: new. The pairing bound on the open cell at all places together, shown fo
 See `New.BesselPoincare.LocalBesselSystems` for related work.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open Finset Fintype PoincareMap.RealPlace MeasureTheory ENNReal Measure ComplexConjugate
 

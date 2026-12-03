@@ -20,13 +20,18 @@ Known result: splitting characters of a CM extension, described through Hilbert'
 Source: Harris–Kudla–Sweet (1996), §1.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace ClassField.HeckeChar
+end ClassField.HeckeChar
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 open WeilData Fintype
 
@@ -42,10 +47,11 @@ lemma divStar_eq_one_iff {x : (𝔸 E)ˣ} : divStar x = 1 ↔ star x = x := by
 
 variable [WeilData E]
 
+open ClassField.HeckeChar in
 /-- A Hecke character `ξ` that is trivial on the ideles of the totally real subfield, that is, on
 the ideles fixed by conjugation, is a base change from `[U(1)]`: `ξ(y) = ν(y / ȳ)` for a character
 `ν` of `[U(1)]`. -/
-theorem HeckeChar.exists_baseChange_eq {ξ : HeckeChar E}
+theorem _root_.ClassField.HeckeChar.exists_baseChange_eq {ξ : HeckeChar E}
     (h_fixed : ∀ x : (𝔸 E)ˣ, star x = x → ξ.val x = 1) : ∃ ν : AutChar E, ν.baseChange = ξ := by
   -- The character descends along `f : y ↦ y / ȳ`, which is a quotient map by the open mapping
   -- theorem; the descended character is trivial on the points of `E` by Hilbert's Theorem 90.
@@ -83,34 +89,42 @@ theorem HeckeChar.exists_baseChange_eq {ξ : HeckeChar E}
   ext x : 1
   exact ν_f x
 
+open ClassField.HeckeChar in
 /-- A Hecke character is a base change from `[U(1)]` if and only if it is trivial on the ideles
 fixed by conjugation. -/
-theorem HeckeChar.exists_baseChange_iff {ξ : HeckeChar E} :
+theorem _root_.ClassField.HeckeChar.exists_baseChange_iff {ξ : HeckeChar E} :
     (∃ ν : AutChar E, ν.baseChange = ξ) ↔ ∀ x : (𝔸 E)ˣ, star x = x → ξ.val x = 1 := by
   refine ⟨?_, exists_baseChange_eq⟩
   rintro ⟨ν, rfl⟩ x hx
   show ν.val (divStar x) = 1
   rw [divStar_eq_one_iff.mpr hx, map_one]
 
+open ClassField.HeckeChar in
 /-- A splitting character for a space of rank `k`: a Hecke character whose restriction to the ideles
 of the totally real subfield (the ideles fixed by conjugation) is that of `υ ^ k`. Classically this
 restriction is `η ^ k`, with `η` the quadratic character of the CM extension; here we use only that
 the restriction of `υ` has order at most two. -/
-def HeckeChar.IsSplitting (χ : HeckeChar E) (k : ℕ) : Prop :=
+def _root_.ClassField.HeckeChar.IsSplitting (χ : HeckeChar E) (k : ℕ) : Prop :=
   ∀ x : (𝔸 E)ˣ, star x = x → χ.val x = υ.val x ^ k
 
-namespace AutChar
+end Weil
+namespace ClassField.AutChar
+open Weil
+open WeilData Fintype
+variable {E : Type} [Field E] [CMType E]
+variable [WeilData E]
 
 variable {ν ν' : AutChar E} {χ : HeckeChar E} {k l : ℕ}
 
 lemma spaceChar_eq_iff : ν.spaceChar k = χ ↔ ν.baseChange = χ * υ ^ k := by
   rw [spaceChar, inv_pow, mul_inv_eq_iff_eq_mul]
 
+open ClassField.HeckeChar in
 /-- A Hecke character `χ` is a splitting character for rank `k` if and only if
 `ν(y / ȳ) = χ(y) υ(y) ^ k` for exactly one character `ν` of `[U(1)]`.
 
 The Weil representation `ω_{χ_S, χ_T}` is `pairWeil` at these characters for `χ_S` and `χ_T`. -/
-theorem _root_.New.HeckeChar.isSplitting_iff :
+theorem _root_.ClassField.HeckeChar.isSplitting_iff :
     χ.IsSplitting k ↔ ∃! ν : AutChar E, ν.spaceChar k = χ := by
   -- Both sides say that `χ * υ ^ k` is trivial on the ideles fixed by conjugation, since `υ`
   -- takes values of order at most two there.
@@ -165,8 +179,12 @@ theorem spaceChar_rankTwist_eq_ite (ν : AutChar E) (n : Type*) [Fintype n] :
   · rw [h_mod_two, Nat.even_iff.mp hn, spaceChar, pow_zero, mul_one]
   · rw [h_mod_two, Nat.not_even_iff.mp hn, spaceChar, pow_one]
 
-end AutChar
+end ClassField.AutChar
+namespace Weil
+open WeilData Fintype
+variable {E : Type} [Field E] [CMType E]
+variable [WeilData E]
 
-end New
+end Weil
 
 end

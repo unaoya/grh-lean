@@ -12,20 +12,22 @@ principal ideal `(a)` by divisibility of the difference by `a`.
 
 * `IsCompact.eventually_forall_mem`: a form of the tube lemma for a jointly continuous map of two
   variables, with the continuity hypothesis discharged by `fun_prop` by default.
-* `New.Selmer.exists_procyclic_generator`: a continuous character of a compact group with values in
+* `MatrixAlgebra.Selmer.exists_procyclic_generator`: a continuous character of a compact group with values in
   1 + 4ℤ_ℓ has procyclic image.
 * `MonoidHom.IsGeneratorModKer`: an element generates a topological group modulo the kernel of a
-  homomorphism; `New.Selmer.exists_isGeneratorModKer` gives one for such a character of a profinite
+  homomorphism; `MatrixAlgebra.Selmer.exists_isGeneratorModKer` gives one for such a character of a profinite
   group.
 -/
 
 /-! ## Open subgroups, a tube lemma, and congruence modulo a principal ideal -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 /-- A finite-dimensional complex normed space. -/
 class FinComplexSpace (V : Type*) extends NormedAddCommGroup V, NormedSpace ℂ V, Module.Finite ℂ V
@@ -37,24 +39,24 @@ instance : FinComplexSpace ℂ where
 
 instance {ι V : Type*} [Fintype ι] [FinComplexSpace V] : FinComplexSpace (ι → V) where
 
-end New
+end MatrixAlgebra
 
 end
 
-namespace New
+namespace MatrixAlgebra
 
 variable {X : Type*} [TopologicalSpace X] [SecondCountableTopology X] [LocallyCompactSpace X]
   {S : Type*} [SetLike S X] {N : S}
 
 instance : SecondCountableTopology N := TopologicalSpace.Subtype.secondCountableTopology _
 
-end New
+end MatrixAlgebra
 
-namespace New
+namespace MatrixAlgebra
 
 instance : ContinuousAdd ℂ := inferInstance
 
-end New
+end MatrixAlgebra
 
 /-- The subgroup U of G is an open subset of G. -/
 @[to_additive]
@@ -91,12 +93,12 @@ lemma ZMod.index_zpowers_unitOfCoprime_five (k : ℕ) (h_coprime : Nat.Coprime 5
   exact Nat.mul_right_cancel card_pos <| by rw [index_mul_card, card_units, card_powers]
 
 /-- Square the p-adic character in the exceptional prime `2`, and keep it otherwise. -/
-noncomputable def New.Selmer.cyclicReductionChar {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+noncomputable def MatrixAlgebra.Selmer.cyclicReductionChar {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     (κ : Γ →* ℤ_[ℓ]ˣ) : Γ →* ℤ_[ℓ]ˣ :=
   if ℓ = 2 then κ ^ 2 else κ
 
 /-- The normalized character has cyclic reductions and its kernel is contained in the original one. -/
-lemma New.Selmer.cyclicReductionChar_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+lemma MatrixAlgebra.Selmer.cyclicReductionChar_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :
     (∀ k : ℕ, IsCyclic ((Units.map
@@ -123,13 +125,13 @@ lemma New.Selmer.cyclicReductionChar_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Pri
     exact Units.val_eq_one.mp ((sq_eq_one_iff.mp h_sq).resolve_right h_ne)
 
 /-- The image of the cyclotomic character at a specified finite level. -/
-noncomputable def New.Selmer.finiteCyclotomicReduction {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+noncomputable def MatrixAlgebra.Selmer.finiteCyclotomicReduction {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     (κ : Γ →* ℤ_[ℓ]ˣ) (k : ℕ) : Γ →* (ZMod (ℓ ^ (k + 2)))ˣ :=
   (Units.map (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom).comp
     (cyclicReductionChar κ)
 
 /-- Each finite image is cyclic without using a cluster point in the original group. -/
-lemma New.Selmer.finiteCyclotomicReduction_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+lemma MatrixAlgebra.Selmer.finiteCyclotomicReduction_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) (k : ℕ) :
     IsCyclic (finiteCyclotomicReduction κ k).range :=
@@ -137,7 +139,7 @@ lemma New.Selmer.finiteCyclotomicReduction_spec {ℓ : ℕ} {Γ : Type*} [Fact �
 
 open scoped Classical in
 /-- The first element of a supplied ordered finite quotient that generates the image. -/
-noncomputable def New.Selmer.firstCyclicImageGenerator {Γ A : Type*} [Group Γ] [Group A]
+noncomputable def MatrixAlgebra.Selmer.firstCyclicImageGenerator {Γ A : Type*} [Group Γ] [Group A]
     {m : ℕ} (order : Fin m ≃ A) (f : Γ →* A) (h : IsCyclic f.range) : A :=
   order (Fin.find (fun i ↦ order i ∈ f.range ∧ f.range ≤ zpowers (order i))
     (by
@@ -150,7 +152,7 @@ noncomputable def New.Selmer.firstCyclicImageGenerator {Γ A : Type*} [Group Γ]
 
 open scoped Classical in
 /-- The selected element belongs to the image and generates it. -/
-lemma New.Selmer.firstCyclicImageGenerator_spec {Γ A : Type*} [Group Γ] [Group A]
+lemma MatrixAlgebra.Selmer.firstCyclicImageGenerator_spec {Γ A : Type*} [Group Γ] [Group A]
     {m : ℕ} (order : Fin m ≃ A) (f : Γ →* A) (h : IsCyclic f.range) :
     firstCyclicImageGenerator order f h ∈ f.range ∧
       f.range ≤ zpowers (firstCyclicImageGenerator order f h) := by
@@ -163,7 +165,7 @@ lemma New.Selmer.firstCyclicImageGenerator_spec {Γ A : Type*} [Group Γ] [Group
 of Γ.
 For a single residue level, `finiteCyclotomicReduction` records the reduction without specifying a
 global generator. -/
-lemma New.Selmer.exists_procyclic_generator {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+lemma MatrixAlgebra.Selmer.exists_procyclic_generator {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [CompactSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
     (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :
     ∃ γ : Γ, ∀ S : Subgroup Γ, κ.ker ≤ S → S.IsOpen → γ ∈ S → ∀ g : Γ, g ∈ S := by
@@ -285,19 +287,19 @@ lemma MonoidHom.IsGeneratorModKer.pow_sub_one_dvd {ℓ : ℕ} {Γ : Type*} [Fact
   exact Ideal.mem_span_singleton.1 ((mem_S g).1 (h_top.ge (mem_top g)))
 
 /-- The ideal generated by all cyclotomic power differences. -/
-noncomputable def New.Selmer.cyclotomicPowerDifferenceIdeal {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+noncomputable def MatrixAlgebra.Selmer.cyclotomicPowerDifferenceIdeal {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     (κ : Γ →* ℤ_[ℓ]ˣ) (a : ℕ) : Ideal ℤ_[ℓ] :=
   Ideal.span (Set.range fun g ↦ (κ g ^ a).val - 1)
 
 /-- A bound divisible by a single power difference belongs to the ideal, without a group generator. -/
-lemma New.Selmer.mem_cyclotomicPowerDifferenceIdeal_of_dvd {ℓ : ℕ} {Γ : Type*}
+lemma MatrixAlgebra.Selmer.mem_cyclotomicPowerDifferenceIdeal_of_dvd {ℓ : ℕ} {Γ : Type*}
     [Fact ℓ.Prime] [Group Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (a : ℕ) (g : Γ) {b : ℤ_[ℓ]}
     (h : (κ g ^ a).val - 1 ∣ b) : b ∈ cyclotomicPowerDifferenceIdeal κ a :=
   (cyclotomicPowerDifferenceIdeal κ a).mem_of_dvd h
     (Ideal.subset_span (Set.mem_range_self g))
 
 /-- A generator modulo the kernel generates the same power-difference ideal. -/
-lemma New.Selmer.cyclotomicPowerDifferenceIdeal_spec {ℓ : ℕ} {Γ : Type*}
+lemma MatrixAlgebra.Selmer.cyclotomicPowerDifferenceIdeal_spec {ℓ : ℕ} {Γ : Type*}
     [Fact ℓ.Prime] [Group Γ] [TopologicalSpace Γ] {κ : Γ →* ℤ_[ℓ]ˣ} {γ : Γ}
     (hγ : κ.IsGeneratorModKer γ) (hκ : Continuous κ) (a : ℕ) :
     cyclotomicPowerDifferenceIdeal κ a = Ideal.span {(κ γ ^ a).val - 1} :=
@@ -308,7 +310,7 @@ lemma New.Selmer.cyclotomicPowerDifferenceIdeal_spec {ℓ : ℕ} {Γ : Type*}
 /-- A profinite group has a generator modulo the kernel of a continuous character with values in
 1 + 4ℤ_ℓ.
 Statements about power differences alone can use `cyclotomicPowerDifferenceIdeal`. -/
-lemma New.Selmer.exists_isGeneratorModKer {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
+lemma MatrixAlgebra.Selmer.exists_isGeneratorModKer {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
     [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ] [TotallyDisconnectedSpace Γ]
     {κ : Γ →* ℤ_[ℓ]ˣ} (hκ : Continuous κ) (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) :
     ∃ γ : Γ, κ.IsGeneratorModKer γ := by

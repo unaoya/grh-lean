@@ -89,7 +89,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではない。この文書は、その Lean のコードを読んで整理した記録である。
-\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261203-7}）のもの。
+\item \textbf{版。}Lean の宣言の名前と場所は、リファクタリング中の版（印 \texttt{snap-20261203-8}）のもの。
 \item \textbf{書き方。}定理・定義の環境の中は、Lean の主張の形で書く。人がどう考えるとよいかは、「解釈」の環境に書く。読んでいない所は、その場に書く。
 \item 四つの部は、もとは別々の文書だった（2026年12月2日に、一つにまとめた）。本文の中の「定理 A の部」「定理 C の部」などは、この文書の、その部のことである。
 \end{itemize}
@@ -102,7 +102,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 
 \subsection{二つの列の空間と、その符号}\label{sec:MI-m-spaces}
 
-\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Indices/RowIndices.lean}、\src{New/YoungDiagram/Grids/GridNodes.lean}、\src{New/YoungDiagram/General/Signs.lean}、\src{New/Setting/Sizes/Magnitudes.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/Setting/Data.lean}、\src{New/Setting/Sizes/LiftIndices.lean}、\src{New/YoungDiagram/Indices/RowIndices.lean}、\src{New/YoungDiagram/Grids/GridNodes.lean}、\src{Representations/DiscreteSeries/YoungDiagram/General/Signs.lean}、\src{New/Setting/Sizes/Magnitudes.lean}。
 
 出てくる空間は、どれも、CM 体 $E$ の上のエルミート空間である。符号は、基底のベクトルごとの $\pm1$（無限素点によらない）で与えられる。
 
@@ -954,7 +954,7 @@ C & 比較作用素の分母（$m$ 本ぶんで、$f\,m^2\,b\log b$ の定数倍
 主不等式が、何を、どう抑えたいのかを、はっきりさせる。$\mathrm{rem}$ が、素数の分布のズレとして、どういう量かは、量の定義の所の解釈~\ref{int:MI-excess} に書いた。主張は Lean の本文を読んだ。証明は、\lean{Data.primeRemainder_le} の本文だけ読んだ。
 
 \begin{definition}[素数の和の、剰余]\label{def:MI-R}
-\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:75、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:67}
+\leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:77、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:69}
 $q \ge 1$、$y > 0$ について
 \[
   R_q(y) \;=\; \sum_{n \le y}\lambda_q(n)\Bigl(\frac1n - \frac1y\Bigr) \;-\; \frac{\log y}{\varphi(q)} \;-\; c_q,
@@ -1169,7 +1169,7 @@ $G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸�
 \noindent\textbf{Lean のファイル}：\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean}、\src{New/AutomorphicForm/SourceForms/RamifiedShortSpanning.lean}、\src{New/UpperBound/ProjectedPoincareNorm.lean}、\src{New/UpperBound/Size/CompositeLiftSize.lean}、\src{New/UpperBound/TheoremASpanning.lean}。
 
 \begin{definition}[二乗和のノルム]\label{def:norms}
-\leanhead{\lean{LevelPlaces.LevelForm.normSqAt}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:400}
+\leanhead{\lean{LevelPlaces.LevelForm.normSqAt}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/PAdicGauge.lean:404}
 $\sigma \in \mathrm{Aut}\,\mathbb{C}$、$\eta \in \Theta_1(\mathcal{A}^{\mathrm{pr}}(Y_0)) \subset \mathcal{A}(Y_m)$ について
 \[
   \|\eta\|_{2,\sigma}^2 \;=\; \sum_{c \in \mathrm{Cl}(Y_m)}\mu_c\,\bigl\|\sigma\bigl(\eta(h_c)\bigr)\bigr\|^2 ,
@@ -1213,7 +1213,7 @@ $\|\eta\|_{2,\sigma}$ & 保型形式 $\eta$ の二乗和のノルム & $\bigl(\s
 \end{itemize}
 
 \begin{definition}[しきい値、類の定数、合成持ち上げの誤差]\label{def:Aaconst}
-\leanhead{\lean{shortSpanningThreshold}、\lean{projectedPoincareClassFactor}、\lean{compositeLiftLogError}}{New/AutomorphicForm/SourceForms/RamifiedShortSpanning.lean:71、New/UpperBound/ProjectedPoincareNorm.lean:38、New/UpperBound/Size/CompositeLiftSize.lean:115}
+\leanhead{\lean{shortSpanningThreshold}、\lean{projectedPoincareClassFactor}、\lean{compositeLiftLogError}}{New/AutomorphicForm/SourceForms/RamifiedShortSpanning.lean:88、New/UpperBound/ProjectedPoincareNorm.lean:40、New/UpperBound/Size/CompositeLiftSize.lean:112}
 \[
   B_0 \;=\; 4^f\cdot\bigl(6\,q_1d\,(fk)^2\bigr)^{6(kf + fa)},\qquad K_{\mathrm{cl}} \;=\; \#\mathrm{Cl}(Y_m)\cdot(\#\bar{\mathsf G})^4 .
 \]
@@ -1282,7 +1282,7 @@ $B \in \mathbb{R}$ を、$B_0 \le e^B$ を満たす実数とする。
 \end{interpretation}
 
 \begin{definition}[余長]\label{def:colength}
-\leanhead{\lean{ColengthDvd}}{Foundations/LinearAlgebra/Colength.lean:35}
+\leanhead{\lean{ColengthDvd}}{Foundations/LinearAlgebra/Colength.lean:37}
 $\mathcal{O}$ を可換環、$V$ を $\mathcal{O}$ 加群、$M, M' \subset V$ を部分加群、$z \in \mathcal{O}$ とする。\textbf{$M$ の中での $M'$ の余長が $z$ を割る}とは：すべての $n \in \mathbb{N}$ と $\varphi_1, \dots, \varphi_n \in M$ について、行列 $u \in M_n(\mathcal{O})$ があって
 \[
   \det u \mid z,\qquad \sum_{k \le n}u_{ik}\,\varphi_k \in M'\quad(\forall\,i \le n) .
@@ -1608,7 +1608,7 @@ $\psi \in \mathrm{Tw}^{(m)}$ について、$Z(\psi) = \det\bigl(\Theta_\psi^{*}
 \end{definition}
 
 \begin{lemma}[一つの $\iota$ での評価：ひねらないグラム行列式に $F(1)$ を掛けた数]\label{lem:C-product}
-\leanhead{\lean{TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}}{NumberTheory/ProductFormula/ProductFormula.lean:157}
+\leanhead{\lean{TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}}{NumberTheory/ProductFormula/ProductFormula.lean:158}
 ひねりごとの線形写像 $\Theta_\psi$ と、整な部分加群の組（\lean{TwistedLattice}）について述べる。$y_1, \dots, y_n, z_1, \dots, z_{n'} \in \mathcal{T}$、$\dim\mathcal{T} = n + n'$ とする。$p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$\xi$ を、$p \nmid q_\xi$ のひねりとする。関数 $F, \gamma : \mathrm{Tw}^{(m)} \to \mathbb{C}$ と実数 $e$、$a$、$g$ について、次を仮定する。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $F(\xi)\,Z(\xi) = F(1)\,Z(1)$。
@@ -1641,7 +1641,7 @@ $w(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)$ と�
 \end{proof}
 
 \begin{lemma}[積公式：すべての素点で抑えた、$0$ でない数]\label{lem:C-rational}
-\leanhead{\lean{nonneg_of_norm_le_of_sum_mul_log_le}}{NumberTheory/ProductFormula/RationalProductFormula.lean:84}
+\leanhead{\lean{nonneg_of_norm_le_of_sum_mul_log_le}}{NumberTheory/ProductFormula/RationalProductFormula.lean:85}
 $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごとの実数、$S$ を素数の有限集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $|\sigma(H)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$、
@@ -2148,7 +2148,7 @@ $R_j^{V}$ は、ラリスの公式の級数が定める作用素で、階数 $r$
 
 主不等式の証明は、目標への写像 $\mathcal{P}_1$ 一つの像でなく、有限集合 $t \subset \bar{\mathsf G}$ で平行移動した像の和 $\sum_{s \in t}\mathcal{P}_s(\mathcal{A}_X^{\mathrm{ram}})$ を使う。その理由を、Lean の主張から読める範囲でまとめる。
 
-\noindent\textbf{Lean のファイル}：\src{New/MainInequality/Application/SecondMoment.lean}、\src{New/AutomorphicForm/FormSpaces/PrincipalLevelDimension.lean}、\src{New/PoincareMap/Data/FillingDataAndTerms.lean}。
+\noindent\textbf{Lean のファイル}：\src{New/MainInequality/Application/SecondMoment.lean}、\src{New/AutomorphicForm/FormSpaces/PrincipalLevelDimension.lean}、\src{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean}。
 
 \paragraph{定理 C は、目標の空間を、ほぼ埋める族を要る。}定理 C（定理~\ref{thm:C}）の右辺には、$(d - n)(b_{\mathrm{aux}} + b_\gamma)$ がある。族の個数 $n$ が $d = \dim\mathcal{T}$ に足りない分は、補助の保型形式で補い、一つごとに $b_{\mathrm{aux}} + b_\gamma$（$x^{99} + x^{202}b^2$ の程度）を払う。主不等式の誤差は $fa(\log b)^5$ の程度なので、$d - n$ は、$d$ の小さな割合（証明では $4d/b^2$ 以下）でなければならない。
 
@@ -2203,10 +2203,10 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4k
 
 下界（定理 C）は、積公式から出る。上界の二つの定理（A(a)、A(b)）と、良いひねりが、どこで出会うかも、ここで決まる。主張と証明は、定理 C の部（\ref{sec:C-lattice}）にある。ここでは、仕組みだけを、まとめる。
 
-\noindent\textbf{Lean のファイル}：\src{New/ProductFormula/RationalProductFormula.lean}、\src{New/ProductFormula/ProductFormula.lean}、\src{New/LowerBound/TheoremC.lean}。
+\noindent\textbf{Lean のファイル}：\src{NumberTheory/ProductFormula/RationalProductFormula.lean}、\src{NumberTheory/ProductFormula/ProductFormula.lean}、\src{New/LowerBound/TheoremC.lean}。
 
 \begin{lemma}[積公式（補題~\ref{lem:C-rational} の再掲）]\label{lem:MI-product}
-\leanhead{\lean{nonneg_of_norm_le_of_sum_mul_log_le}}{NumberTheory/ProductFormula/RationalProductFormula.lean:84}
+\leanhead{\lean{nonneg_of_norm_le_of_sum_mul_log_le}}{NumberTheory/ProductFormula/RationalProductFormula.lean:85}
 $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(\beta_p)_p$ を素数ごとの実数、$S$ を素数の有限集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $|\sigma(H)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C})$、
@@ -2581,7 +2581,7 @@ $\psi = (\psi, Q) \in \mathrm{Tm}$ について、$\mathrm{Ch}^{\mathrm{w}}_\psi
 \noindent\textbf{Lean のファイル}：\src{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/LevelForms.lean}、\src{AutomorphicTheory/ThetaLift/Chains/LiftChains.lean}、\src{New/ThetaLift/UpperRow/ColumnLiftData.lean}。
 
 \begin{definition}[類と、核の行列]\label{sub:def:classes}
-\leanhead{\lean{StdClasses}、\lean{classPoints}、\lean{kernelProduct}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/LevelForms.lean:34、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:180、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:190}
+\leanhead{\lean{StdClasses}、\lean{classPoints}、\lean{kernelProduct}}{AutomorphicTheory/AutomorphicForm/Adelic/AutomorphicForms/LevelForms.lean:39、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:187、AutomorphicTheory/ThetaLift/Chains/LiftChains.lean:197}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $j < m$ について $\mathrm{Cl}_j = \Gamma_j\backslash G_j/K_j$（有限集合）。$c \in \mathrm{Cl}_j$ ごとに、代表 $g_c \in G_j$ を決める。
 \item $j < m$、$\phi \in \mathcal{S}_j$ について、$J_j(\phi) \in \mathrm{Hom}_{\mathbb{C}}(V_j, V_{j+1})$ を、$\phi$ のテータ関数の jet（テイラー係数を、$\kappa_X$ で決まる多項式で組んだもの）を成分とする行列とする（定義の式は、この文書では書かない）。
@@ -2781,7 +2781,7 @@ $k < m$、$f$ を $Y_k$ の上の（下の列の）形式、$z \in \bar{\mathcal
 \medskip\noindent\textbf{段 2：ポアンカレ級数を、ほどく。}\par\smallskip
 
 \begin{definition}[$\varphi$ のベッセル関数]\label{def:ss-bessel}
-\leanhead{\lean{Grading.sourceFn}}{AutomorphicTheory/ThetaLift/Weil/Periods/Equivariant.lean:286}
+\leanhead{\lean{Grading.sourceFn}}{AutomorphicTheory/ThetaLift/Weil/Periods/Equivariant.lean:291}
 $F \in \mathcal{A}(X_k)$、$l \in V_k^{\vee}$ について、$R_k$ の上の関数 $\mathcal{W}_{l,F}$ を
 \[
   \mathcal{W}_{l,F}\bigl(u\,\iota_k(h)\bigr) \;=\; \psi_U(u)\,F_l(h)\qquad(u \text{ は冪単な部分の元},\ h \in U(X_k)(\mathbb{A}))
@@ -2990,7 +2990,7 @@ Lean の注釈が挙げる、関連する文献：
 二つのサブゴール（定理~\ref{sub:thm:goalA}、\ref{thm:gaugechain}）に渡す「一段の評価」の出どころである。持ち上げ一本の核の行列が、ベクトルの大きさを何倍にするかを、無限素点（共役のノルム）と、有限素点（$p$ 進のゲージ）で評価する。Lean では、上の列の空間 $X_j$ に限らず、標準の定値の空間の対について述べてある。
 
 \begin{definition}[持ち上げ一本の核の行列]\label{def:jetmatrix}
-\leanhead{\lean{thetaKernel}、\lean{schurJet}、\lean{Space.jetSeries}、\lean{IsLiftWeight}、\lean{boxes}}{AutomorphicTheory/ThetaLift/Weil/CompactLift/ThetaKernelDefs.lean:356、AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean:115、AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean:81、AutomorphicTheory/ThetaLift/Weil/CompactLift/ThetaKernelDefs.lean:79、AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean:110}
+\leanhead{\lean{thetaKernel}、\lean{schurJet}、\lean{Space.jetSeries}、\lean{IsLiftWeight}、\lean{boxes}}{AutomorphicTheory/ThetaLift/Weil/CompactLift/ThetaKernelDefs.lean:362、AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean:122、AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean:87、AutomorphicTheory/ThetaLift/Weil/CompactLift/ThetaKernelDefs.lean:84、AutomorphicTheory/ThetaFunction/Weil/ThetaExpansions/ThetaJets.lean:117}
 $n < n'$ を自然数、$V = M_{n' \times n}(E)$（階数 $n$、$n'$ の標準の定値のエルミート空間の間の Hom）、$\mathcal{S}(V)$ を $V \otimes \mathbb{A}_f$ の上のシュワルツ関数の空間、$\phi^\circ \in \mathcal{S}(V)$ を整な真空、$T(x)$（$x \in V \otimes \mathbb{A}_f$）を有限ハイゼンベルク作用素、$\omega(g, h)$（$g \in U_n(\mathbb{A}_f)$、$h \in U_{n'}(\mathbb{A}_f)$）をヴェイユ表現とする（定義~\ref{sub:def:chain} の $\mathcal{S}_j$ は、$n = n_j$、$n' = n_{j+1}$ の場合）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\kappa = (\kappa_\tau(h))_{\tau \in \Phi,\ h \ge 0}$ を列の本数（重さ）とし、高さが $n$ より大きく $n'$ より小さい列は無いとする（持ち上げの重さ）。高さ $n'$ 未満の列が作る図形の、第 $i$ 行の長さを $\ell_{\tau,i} = \sum_{i < h < n'}\kappa_\tau(h)$、箱の数を $\mathrm{B}(\kappa) = \sum_{\tau}\sum_{h < n'}h\,\kappa_\tau(h)$ と書く。
@@ -3003,7 +3003,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{definition}[真空の平行移動の一次結合、標準のデータ]\label{def:vacuumcomb}
-\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{AutomorphicTheory/ThetaFunction/SpaceTheta/VacuumCombinations.lean:15、AutomorphicTheory/ThetaFunction/SpaceTheta/VacuumData.lean:227}
+\leanhead{\lean{Parameters.IsVacuumCombination}、\lean{standardData}}{AutomorphicTheory/ThetaFunction/SpaceTheta/VacuumCombinations.lean:21、AutomorphicTheory/ThetaFunction/SpaceTheta/VacuumData.lean:235}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $B \in \mathbb{R}$ について、$\phi \in \mathcal{S}(V)$ が\textbf{大きさ $B$ の、真空の平行移動の一次結合}：有限個の $x$ と $r_x \in \mathbb{C}$ があって
 \[
@@ -3017,7 +3017,7 @@ $\mathsf{P}_{i',i}$ は、重さ $\kappa$ のシューア行列の $(i', i)$ 成
 \end{definition}
 
 \begin{theorem}[大きさ：核の行列は、共役のノルムを高々これだけ増やす]\label{thm:jetsize}
-\leanhead{\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{Parameters.jetSizeBound}、\lean{schurGrowthExponent}}{AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:329、AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:167、AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:278}
+\leanhead{\lean{Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{Parameters.jetSizeBound}、\lean{schurGrowthExponent}}{AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:342、AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:176、AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:289}
 $\phi$ を、大きさ $B$ の、真空の平行移動の一次結合とする。$\sigma \in \mathrm{Aut}\,\mathbb{C}$、$c \in \mathbb{C}$、$g \in U_n(\mathbb{A}_f)$、$h \in U_{n'}(\mathbb{A}_f)$、$L \in \mathbb{N}_{>0}$、$\xi$（階数 $n$ の側のワイル加群の元）について
 \begin{align*}
   \bigl\|\sigma\bigl(J_c(\omega(g, h)\phi)\,\xi\bigr)\bigr\|
@@ -3028,7 +3028,7 @@ $C_P$ は、パラメータだけで決まる定数、$\Omega$ は、定義~\ref
 \end{theorem}
 
 \begin{definition}[割り切れ方の予想の値]\label{def:predicted}
-\leanhead{\lean{predictedDivisibility}、\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}}{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/PredictedDivisibility.lean:27、Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean:17、Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean:21、Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean:25}
+\leanhead{\lean{predictedDivisibility}、\lean{heightOneColumns}、\lean{lowColumnCount}、\lean{lowBoxCount}}{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/PredictedDivisibility.lean:29、Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean:19、Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean:23、Representations/SchurModule/YoungDiagram/General/ColumnCounts.lean:27}
 素数 $p$ について、$\tau \in \Phi$ ごとに
 \[
   a_\tau = \sum_{h < n',\ h = 1}\kappa_\tau(h),\qquad a'_\tau = \sum_{h < n',\ h \ne 1}\kappa_\tau(h),\qquad l_\tau = \sum_{h < n',\ h \ne 1}h\,\kappa_\tau(h)
@@ -3042,7 +3042,7 @@ $\mathrm{B}(\kappa, n')$ は、高さ $n'$ 未満の列の箱の数、$\gamma_p$
 \textbf{「箱の利得 $-$ 控除」の形である}（印 \texttt{snap-20261202-10} から、これが定義。候補 47）。一つめの項は、箱一つごとの利得。二つめは、素点 $\tau$ と相手 $\tau^{(e)}$ の、列と箱の重なりの分の控除（\lean{columnBoxOverlapBound}、\lean{deductionAt}）。以前の定義は、利得と控除を、指数 $e$ ごとに合わせて正の部分を取った式だった。値が同じであることは、書き手は確かめていない（定義の本文と注釈を読んだ）。
 
 \begin{theorem}[割り切れ方：標準のデータは、ゲージを高々これだけ増やす]\label{thm:jetdiv}
-\leanhead{\lean{mem_raises_of_standardData}、\lean{mem_raises_predictedDivisibility_factorialLoss}、\lean{directionJetFactorialLoss}}{AutomorphicTheory/ThetaLift/Kernels/SchurJetGauge.lean:129、AutomorphicTheory/ThetaLift/Kernels/SchurJetGauge.lean:168、AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/MinorDirectionJets.lean:49}
+\leanhead{\lean{mem_raises_of_standardData}、\lean{mem_raises_predictedDivisibility_factorialLoss}、\lean{directionJetFactorialLoss}}{AutomorphicTheory/ThetaLift/Kernels/SchurJetGauge.lean:134、AutomorphicTheory/ThetaLift/Kernels/SchurJetGauge.lean:173、AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/MinorDirectionJets.lean:51}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C}$ とする。$\mathcal{R}(1, 1; C)$ を、定義~\ref{def:raises} の集合（核の行列を $J_c$、基点を $1$ としたもの：すべての $g$、$h$、$\xi$ で $\|J_c(\omega(g, h)\phi)\,\xi\|_{\iota,h} \le \max(C, 0)\cdot\|\xi\|_{\iota,g}$）とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\delta \in \mathcal{O}_K \setminus \{0\}$、$\phi \in \mathrm{Std}_p(\delta)$ なら
@@ -3064,7 +3064,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：テータ関数のテイラー級数は、整な級数 $\times \exp(\text{素点 } \tau \text{ と相手の素点 } u(-p^e)\tau \text{ の変数の積の和})$ の形を持つ。方向を取り替えて $\exp$ の中を $p$ で割れるようにし、階乗の付値で、箱一つにつき $\gamma_p$ を得る。相手の素点との間で、取り替えに費用がかかる分が、$\mathrm{D}_p$ の中の引き算である。
 \end{itemize}
 
-\textbf{割り切れ方の土台：テータ積の正規形。}定理~\ref{thm:jetdiv} は、分解しない素数 $p$ での、テータ関数の積の\textbf{正規形}に頼る：$F(\varpi z) = W\cdot\exp\bigl(c_\varpi\sum_{e \in S}\sum_j\lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整な冪級数、$\Gamma_e = \sum z_{\tau,i}^{p^e}z_{\tau',i}$ は、素点 $\tau$ と相手 $\tau'$ の結合。Lean の \lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{New/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{New/ThetaFunction/Vacuum}）、\lean{norm_jet_minorProd_le_of_charges}、\lean{norm_schurJet_jetSeries_le_of_charges}（\textsf{New/JetEstimates/Divisibility}、\textsf{Vacuum}）を通って入る。この文書では、主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
+\textbf{割り切れ方の土台：テータ積の正規形。}定理~\ref{thm:jetdiv} は、分解しない素数 $p$ での、テータ関数の積の\textbf{正規形}に頼る：$F(\varpi z) = W\cdot\exp\bigl(c_\varpi\sum_{e \in S}\sum_j\lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整な冪級数、$\Gamma_e = \sum z_{\tau,i}^{p^e}z_{\tau',i}$ は、素点 $\tau$ と相手 $\tau'$ の結合。Lean の \lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{AutomorphicTheory/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{AutomorphicTheory/ThetaFunction/Vacuum}）、\lean{norm_jet_minorProd_le_of_charges}、\lean{norm_schurJet_jetSeries_le_of_charges}（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}、\textsf{Vacuum}）を通って入る。この文書では、主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
 \end{interpretation}
 
 \subsection{単因子の定理}\label{sec:elemdiv}
@@ -3074,7 +3074,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 定理 A(b) の、例外の素数の枝（\ref{sec:Ab-exceptional}）だけが使う、独立した定理である。数体も、保型形式も出てこない：局所環と、付値整域と、行列だけで述べられる。
 
 \begin{definition}[ひねった表現、深さ]\label{def:twistedrep}
-\leanhead{\lean{FrobeniusCycle}、\lean{FrobeniusCycle.letterMatrix}、\lean{FrobeniusCycle.letterRep}、\lean{Exponents}、\lean{invStableProductVolume}}{KeyTheorems/HeckeColength/Setting/FrobeniusCycles.lean:22、KeyTheorems/HeckeColength/Setting/TwistingData.lean:85、KeyTheorems/HeckeColength/Setting/TwistingData.lean:115、Foundations/PowerSeries/NumberTheory/Polynomials/HomogeneousExponentPacking.lean:19、KeyTheorems/PoincareMap/LocalDensities/Places/LocalPlaceData.lean:195}
+\leanhead{\lean{FrobeniusCycle}、\lean{FrobeniusCycle.letterMatrix}、\lean{FrobeniusCycle.letterRep}、\lean{Exponents}、\lean{invStableProductVolume}}{KeyTheorems/HeckeColength/Setting/FrobeniusCycles.lean:23、KeyTheorems/HeckeColength/Setting/TwistingData.lean:86、KeyTheorems/HeckeColength/Setting/TwistingData.lean:116、Foundations/PowerSeries/NumberTheory/Polynomials/HomogeneousExponentPacking.lean:21、KeyTheorems/PoincareMap/LocalDensities/Places/LocalPlaceData.lean:197}
 $W$ を局所環（極大イデアル $\mathfrak{m}$）、$O$ を可換環、$N \ge 1$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 次の組 $\mathsf{T}$ を取る：素数 $p$、自然数 $f_0$（$P = p^{f_0}$ と置く）、環準同型 $\iota_s : W \to O$（$s \in \mathbb{Z}/N$）、偶奇 $\varepsilon_s \in \{\text{偶}, \text{奇}\}$（$s \in \mathbb{Z}/N$）、元 $w \in O$。条件：
@@ -3092,7 +3092,7 @@ $q = P^N$ と書く。
 \end{definition}
 
 \begin{definition}[辺の座標と、その作用素]\label{def:edgeop}
-\leanhead{\lean{ParahoricCosets}、\lean{EdgeCoordinates}、\lean{FrobeniusCycle.edgeHeckeOperator}}{KeyTheorems/HeckeColength/General/ParahoricCosets.lean:24、KeyTheorems/HeckeColength/Setting/EdgeCoordinates.lean:26、KeyTheorems/HeckeColength/Setting/EdgeHeckeOperator.lean:48}
+\leanhead{\lean{ParahoricCosets}、\lean{EdgeCoordinates}、\lean{FrobeniusCycle.edgeHeckeOperator}}{KeyTheorems/HeckeColength/General/ParahoricCosets.lean:25、KeyTheorems/HeckeColength/Setting/EdgeCoordinates.lean:27、KeyTheorems/HeckeColength/Setting/EdgeHeckeOperator.lean:49}
 $\mathsf{P}_r = \{g \in GL_k(W) : g_{ij} \in \mathfrak{m}\ (i < r \le j)\}$、$\mathrm{Cos} = GL_k(W)/\mathsf{P}_r$ とする。$X$、$H$ を有限集合とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{辺の座標} $\mathcal{E}$ は、次の四つの写像の組である：
@@ -3108,7 +3108,7 @@ $\mathsf{P}_r = \{g \in GL_k(W) : g_{ij} \in \mathfrak{m}\ (i < r \le j)\}$、$\
 \end{definition}
 
 \begin{theorem}[単因子の定理]\label{thm:elemdiv}
-\leanhead{\lean{FrobeniusCycle.elementary_divisors}、\lean{FrobeniusCycle.IsLargeDegree}、\lean{divisorConstant}、\lean{IsOntoUpToColength}}{KeyTheorems/HeckeColength/ElementaryDivisorTheorem.lean:126、KeyTheorems/HeckeColength/Setting/LargeDegreeBounds.lean:42、KeyTheorems/HeckeColength/Setting/MeanDepthBound.lean:19、Foundations/LinearAlgebra/Colength.lean:113}
+\leanhead{\lean{FrobeniusCycle.elementary_divisors}、\lean{FrobeniusCycle.IsLargeDegree}、\lean{divisorConstant}、\lean{IsOntoUpToColength}}{KeyTheorems/HeckeColength/ElementaryDivisorTheorem.lean:127、KeyTheorems/HeckeColength/Setting/LargeDegreeBounds.lean:43、KeyTheorems/HeckeColength/Setting/MeanDepthBound.lean:19、Foundations/LinearAlgebra/Colength.lean:115}
 $O$ を標数 $0$ の付値整域とし、$p$ は $O$ の単元でないとする。$\theta \in \mathbb{R}$ について
 \[
   0 < r,\qquad 2r \le k,\qquad 0 < \theta \le 1,\qquad n^4 \le q,\qquad \Bigl(\frac{Nk\log q}{\theta}\Bigr)^5P^{3r} \le n
@@ -3454,7 +3454,7 @@ $x^{60}$ & 係数の絶対値の和（条件として仮定する。定義~\ref{
 \noindent\textbf{Lean のファイル}：\src{AutomorphicTheory/AutomorphicForm/General/ShortForms.lean}、\src{Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean}、\src{New/AutomorphicForm/SourceForms/RamifiedShortSpanning.lean}。
 
 \begin{definition}[値が小さい形式]\label{def:valueshort}
-\leanhead{\lean{IsIntegralAndWeylNormSqLe}}{AutomorphicTheory/AutomorphicForm/General/ShortForms.lean:24}
+\leanhead{\lean{IsIntegralAndWeylNormSqLe}}{AutomorphicTheory/AutomorphicForm/General/ShortForms.lean:26}
 実数 $B$ について、$\varphi \in \mathcal{A}(X_0)$ が\textbf{値が $B$ 以下}とは
 \[
   \|\varphi(g)\|_{\iota,g} \le 1\ \ (\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p,\ \forall\,g \in G_0)\quad\text{かつ}\quad \|\sigma(\varphi(g))\|^2 \le B\ \ (\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C},\ \forall\,g \in G_0)
@@ -3463,7 +3463,7 @@ $x^{60}$ & 係数の絶対値の和（条件として仮定する。定義~\ref{
 \end{definition}
 
 \begin{theorem}[値が小さい形式が張る：一般の形]\label{thm:spangen}
-\leanhead{\lean{New.span_isShort_eq_top}、\lean{Space.shortBasisConst}}{AutomorphicTheory/AutomorphicForm/General/ShortForms.lean:262、Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean:895}
+\leanhead{\lean{AutomorphicForm.span_isShort_eq_top}、\lean{Space.shortBasisConst}}{AutomorphicTheory/AutomorphicForm/General/ShortForms.lean:264、Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean:900}
 $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ を重さとし、$\mathcal{A}$ を、階数 $n$ の標準の定値のユニタリ群 $U_n$ の上の、重さ $(\kappa, e)$ の代数的保型形式の空間とする。$K \subset U_n(\mathbb{A}_f)$ をレベルとし、$U_n(\mathbb{Q}) \cap gKg^{-1} = \{1\}$（$\forall\,g$）とする。自然数 $N_0 \ne 0$ が $E'$ の共役差積に入り、自然数 $M_0$ が $M_0 \ge n f' + \mathrm{B}(\kappa)$（$\mathrm{B}(\kappa)$ は、高さ $n$ 未満の列の箱の数）を満たすとする。$C = 6N_0(f'n)^2$ と置く。実数 $B \ge C^{6M_0}$ について
 \[
   \mathrm{span}_{\mathbb{C}}\bigl\{\varphi \in \mathcal{A}^K : \varphi \text{ は値が } B \text{ 以下}\bigr\} \;=\; \mathcal{A}^K .
@@ -3471,7 +3471,7 @@ $E'$ を CM 体、$f'$ をその無限素点の数、$n \ge 1$、$(\kappa, e)$ �
 \end{theorem}
 
 \begin{lemma}[短い基底]\label{lem:shortbasis}
-\leanhead{\lean{exists_short_basis_stdSpace}}{Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean:941}
+\leanhead{\lean{exists_short_basis_stdSpace}}{Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean:946}
 定理~\ref{thm:spangen} の $E'$、$n$、$N_0$、$C$ について、すべての $g \in U_n(\mathbb{A}_f)$ に、行列 $Y \in GL_n(E')$ があって
 \[
   g^{-1}Y \text{ の成分は、すべての有限素点で整},\qquad |\tau(Y_{ij})| \le C\quad(\forall\,\tau : E' \to \mathbb{C},\ \forall\,i, j) .
@@ -3712,7 +3712,7 @@ $p$ を素数とする。$v_p$、$I_p$、$\epsilon_p$ は定義~\ref{def:primenu
 定理 A(a) のサブゴール（定理~\ref{sub:thm:goalA}）に当たる。上の列だけで述べられ、上の列だけで証明される。
 
 \begin{definition}[ゲージを $c$ 倍以下にするシュワルツ関数]\label{def:raises}
-\leanhead{\lean{Kernel.raises}}{AutomorphicTheory/ThetaLift/Kernels/KernelGauge.lean:30}
+\leanhead{\lean{Kernel.raises}}{AutomorphicTheory/ThetaLift/Kernels/KernelGauge.lean:32}
 $j < m$、$\psi \in \mathrm{Tm}$、$d \in G_j$、$d' \in G_{j+1}$、$c \in \mathbb{R}$ とする。$J_{\psi,j}(\phi) : V_j \to V_{j+1}$ を、$\phi \in \mathcal{S}_j$ の核の行列（定義~\ref{sub:def:classes} の $J_j(\phi)$ の、$\psi$ でひねったもの）とする。
 \[
   \mathcal{R}_{\psi,j}(d, d'; c) \;=\; \Bigl\{\phi \in \mathcal{S}_j \;:\; \bigl\|J_{\psi,j}\bigl(\omega_\psi(g, h)\phi\bigr)\,\xi\bigr\|_{\iota,hd'} \le \max(c, 0)\cdot\|\xi\|_{\iota,gd}\ \ (\forall\,g \in G_j,\ h \in G_{j+1},\ \xi \in V_j)\Bigr\} .
@@ -3830,7 +3830,7 @@ $p_N$ & $0$ & 重さの和 $\tfrac{m}{2}\sum_\tau\kappa(\tau)$ の程度＋フ�
 定理 A(a) の部品 2（jet の大きさ ①）と、図形の大きさの勘定（補題~\ref{sub:thm:rows}）に当たる。素数の種類で分かれる。ここでは、例外でない素数を書く。
 
 \begin{theorem}[$p \nmid Nd\,q_\psi$ では、整を保つ]\label{thm:generic}
-\leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_one}}{New/UpperBound/Divisibility/RestrictedChainValuation.lean:40}
+\leanhead{\lean{IsWeakChainDatum.gaugeLe_restrictedChain_one}}{New/UpperBound/Divisibility/RestrictedChainValuation.lean:51}
 $\psi \in \mathrm{Tm}$、$\Psi \in \mathrm{Ch}^{\mathrm{w}}_\psi$、$p \nmid q_\psi$、$p \ne p_N$、$p \ne d$、$v \in \mathcal{A}_{X,\iota}$ とする。このとき $\|(\mathrm{res}\,\Theta^X_{\psi,\Psi}v)(h)\|_{\iota,h} \le 1$（$\forall\,h \in G(Y_m)$）。
 \end{theorem}
 
@@ -4020,7 +4020,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 
 \subsection{張ること（定理 B）：証明の組み立て}\label{sec:B-assembly}
 
-\noindent\textbf{Lean のファイル}：\src{New/LinearAlgebra/FewTranslates.lean}、\src{New/LinearAlgebra/HilbertSchmidt.lean}、\src{New/LinearAlgebra/TheoremB.lean}、\src{New/BesselPoincare/AmplitudeBlocks.lean}、\src{New/BesselPoincare/NearIsometry.lean}、\src{New/MainInequality/Application/SecondMoment.lean}。
+\noindent\textbf{Lean のファイル}：\src{Foundations/LinearAlgebra/FewTranslates.lean}、\src{Foundations/LinearAlgebra/HilbertSchmidt.lean}、\src{Foundations/LinearAlgebra/TheoremB.lean}、\src{New/BesselPoincare/AmplitudeBlocks.lean}、\src{New/BesselPoincare/NearIsometry.lean}、\src{New/MainInequality/Application/SecondMoment.lean}。
 
 定理 B は、有限次元の線形代数の定理（少ない個数の写像の像で、ほぼ張れる）を、$\mathcal{P}_s$ に当てはめたものである。数論は、その仮定を確かめる所（二次モーメント）にだけ入る。
 
@@ -4030,7 +4030,7 @@ $\psi \in \mathrm{Tm}$、$p \nmid q_\psi$ を取る。$z = c_{\mathrm{ss}}^{-1}\
 $V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ を線形写像 $V \to W$ の族とする。内積のある空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ をヒルベルト・シュミットのノルム、$\mathrm{pr}_U$ を部分空間 $U$ への直交射影とする。
 
 \begin{definition}[広がっている族、ほぼ等長]\label{def:B-spread}
-\leanhead{\lean{HasSmallPreimageFinrank}、\lean{IsNearIsometry}}{Foundations/LinearAlgebra/FewTranslates.lean:32、Foundations/LinearAlgebra/HilbertSchmidt.lean:145}
+\leanhead{\lean{HasSmallPreimageFinrank}、\lean{IsNearIsometry}}{Foundations/LinearAlgebra/FewTranslates.lean:34、Foundations/LinearAlgebra/HilbertSchmidt.lean:147}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 族 $(B_s)_s$ が\textbf{誤差 $\eta$ で広がっている}とは：$W$ のすべての部分空間 $F$ について、$\alpha = \dim F/\dim W$ として
 \[
@@ -4044,7 +4044,7 @@ $V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ �
 \end{definition}
 
 \begin{theorem}[一つの平行移動]\label{thm:B-one}
-\leanhead{\lean{hasSmallPreimageFinrank_of_second_moment}}{Foundations/LinearAlgebra/FewTranslates.lean:84}
+\leanhead{\lean{hasSmallPreimageFinrank_of_second_moment}}{Foundations/LinearAlgebra/FewTranslates.lean:86}
 有限群 $\Gamma$ が、内積のある有限次元の空間 $T$ に、$\rho$ でユニタリに働くとする。$\mathrm{pr}_0$ を、すべての $\rho(s)$ と可換な直交射影、$T_0$ をその像、$B : S \to T$ を線形写像、$\varepsilon \ge 0$ とする。
 \begin{enumerate}[label=(\roman*),nosep]
 \item $\mathrm{pr}_0\circ B$ は、誤差 $\varepsilon$ でほぼ等長、
@@ -4054,7 +4054,7 @@ $V$、$W$ を有限次元の複素ベクトル空間、$(B_s)_{s \in \Theta}$ �
 \end{theorem}
 
 \begin{theorem}[少ない個数で、ほぼ張る]\label{thm:B-few}
-\leanhead{\lean{HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range}}{Foundations/LinearAlgebra/FewTranslates.lean:265}
+\leanhead{\lean{HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range}}{Foundations/LinearAlgebra/FewTranslates.lean:267}
 $V \ne 0$、$W \ne 0$、$0 < \varepsilon < \tfrac1{16}$ とし、族 $(B_s)_{s \in \Theta}$ が、誤差 $\tfrac32\varepsilon$ で広がっているとする。このとき、有限集合 $t \subset \Theta$ があって
 \[
   \#t\cdot\dim V \;\le\; \frac52\Bigl(1 + \log\frac{1}{16\varepsilon}\Bigr)\dim W,\qquad (1 - 16\varepsilon)\dim W \;\le\; \dim\sum_{s \in t}\mathrm{im}\,B_s .
@@ -4062,7 +4062,7 @@ $V \ne 0$、$W \ne 0$、$0 < \varepsilon < \tfrac1{16}$ とし、族 $(B_s)_{s \
 \end{theorem}
 
 \begin{lemma}[源を制限する損]\label{lem:B-restrict}
-\leanhead{\lean{finrank_biSup_range_le}}{Foundations/LinearAlgebra/FewTranslates.lean:329}
+\leanhead{\lean{finrank_biSup_range_le}}{Foundations/LinearAlgebra/FewTranslates.lean:331}
 $U \subset V$ を部分空間、$t \subset \Theta$ を有限集合とすると
 \[
   \dim\sum_{s \in t}\mathrm{im}\,B_s \;\le\; \dim\sum_{s \in t}B_s(U) \;+\; \#t\cdot(\dim V - \dim U) .
@@ -4098,7 +4098,7 @@ $U \subset V$ を部分空間、$t \subset \Theta$ を有限集合とすると
 \ref{sec:B-general} の三つの主張をつなぐと、データを取らない一つの定理になる。これが、Lean の定理 B である。
 
 \begin{theorem}[少ない平行移動で、制限した像が、ほぼ張る]\label{int:B-nodata}
-\leanhead{\lean{exists_few_translates_finrank_map_ge}}{Foundations/LinearAlgebra/TheoremB.lean:28}
+\leanhead{\lean{exists_few_translates_finrank_map_ge}}{Foundations/LinearAlgebra/TheoremB.lean:30}
 有限群 $\Gamma$ が、内積のある有限次元の空間 $T$ に、$\rho$ でユニタリに働くとする。$\mathrm{pr}_0$ を、すべての $\rho(s)$ と可換な直交射影、$T_0 \ne 0$ をその像、$B : S \to T$ を線形写像（$S \ne 0$）、$U \subset S$ を部分空間、$0 < \varepsilon < \tfrac{1}{16}$ とする。
 \begin{enumerate}[label=(\roman*),nosep]
 \item $\mathrm{pr}_0\circ B$ は、誤差 $\varepsilon$ でほぼ等長、
@@ -4167,7 +4167,7 @@ $\rho(e_0)\circ P$ は、誤差 $b^{-6} + 4\,b^{-4}$ でほぼ等長である。
 \noindent\textbf{Lean のファイル}：\src{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean}、\src{Foundations/LinearAlgebra/General/Groups/BesselGroups.lean}。
 
 \begin{definition}[充填データ（要約）]\label{def:PM-filling}
-\leanhead{\lean{BesselSeriesData}、\lean{BesselSeriesData.HasLevelAndSizeBounds}、\lean{Shape}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:58、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:530、Foundations/LinearAlgebra/General/Groups/BesselGroups.lean:42}
+\leanhead{\lean{BesselSeriesData}、\lean{BesselSeriesData.HasLevelAndSizeBounds}、\lean{Shape}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:60、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:532、Foundations/LinearAlgebra/General/Groups/BesselGroups.lean:44}
 $E$ を CM 体（無限素点の数 $f$、根判別式 $\mathrm{rd}_E$）、$\mathfrak{s}$ を形（数 $\varrho$、$k$。$n = \varrho + 1$）とする。\textbf{充填データ} $S$ は、次の組である。
 \begin{itemize}[nosep]
 \item 素数 $p_N$ と、$\pi\bar\pi = p_N$ となる有限イデール $\pi$。$p_N$ は $E$ で分裂する。
@@ -4199,7 +4199,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \end{definition}
 
 \begin{definition}[源、群、数]\label{def:PM-quantities}
-\leanhead{\lean{BesselSeriesData.Classes}、\lean{BesselSeriesData.BesselCoord}、\lean{BesselSeriesData.ResidueGL}、\lean{BesselSeriesData.sourceDim}、\lean{BesselSeriesData.unipotentCovolume}、\lean{BesselSeriesData.mainSecondMoment}、\lean{BesselSeriesData.identitySecondMoment}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:200、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:196、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:192、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:497、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:270、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:507、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:521}
+\leanhead{\lean{BesselSeriesData.Classes}、\lean{BesselSeriesData.BesselCoord}、\lean{BesselSeriesData.ResidueGL}、\lean{BesselSeriesData.sourceDim}、\lean{BesselSeriesData.unipotentCovolume}、\lean{BesselSeriesData.mainSecondMoment}、\lean{BesselSeriesData.identitySecondMoment}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:202、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:198、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:194、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:499、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:272、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:509、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:523}
 \begin{itemize}[nosep]
 \item $\mathrm{Cl}$：$U(X_0)$ の類の集合（レベルについての、両側剰余類）。$I$：各無限素点でベッセル系の座標を一つ選ぶ、選び方の集合。\textbf{源}は、座標 $(c, i) \in \mathrm{Cl} \times I$ のユークリッド空間 $\mathbb{C}^{\mathrm{Cl} \times I}$。$D_X = \#\mathrm{Cl}\cdot\#I$ を、その次元とする。
 \item $\bar{\mathsf G} = \prod_{i = 0, 1}\prod_wGL(k_w)$：選んだ素点 $w$ の剰余体の上の、一般線形群の積。
@@ -4213,7 +4213,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \noindent\textbf{Lean のファイル}：\src{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean}、\src{KeyTheorems/PoincareMap/Map.lean}、\src{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean}、\src{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean}。
 
 \begin{definition}[ポアンカレ写像、振幅の区画]\label{def:PM-map}
-\leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.HasAmplitudeBlocks}}{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:46、KeyTheorems/PoincareMap/Map.lean:102、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:715、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:49}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.HasAmplitudeBlocks}}{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:48、KeyTheorems/PoincareMap/Map.lean:104、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:717、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:51}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item エルミート空間 $V$（と、その次数付け、無限素点での型）が、充填データ $S$ に\textbf{合う}とき（\lean{BesselSeriesData.MatchesGradedSpace}。条件は、これから書く）、\textbf{ポアンカレ写像}
 \[
@@ -4233,7 +4233,7 @@ $\varrho$ と $k$ & $1000(2\varrho + 2)^9 \le k$、$\ (\varrho + 1)^7 \le k$、$
 \end{definition}
 
 \begin{theorem}[展開：ポアンカレ写像は、振幅の区画を持つ]\label{thm:PM-unfold}
-\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/Map.lean:102、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:70}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}、\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/Map.lean:104、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:72}
 $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)$、$a' = (c', i')$、標準のレベルの元 $\kappa$ で、選んだ素点での還元が $s \in \bar{\mathsf G}$ のものについて
 \[
   \bigl\langle\kappa\cdot\mathcal{P}e_{a'},\ \mathcal{P}e_a\bigr\rangle \;=\; \mathrm{vol}(K)\cdot A(c, s, c')_{(i, i')}
@@ -4248,12 +4248,12 @@ $V$ が、条件を満たす充填データ $S$ に合うとする。$a = (c, i)
 内積のある有限次元の空間の間の線形写像 $A$ について、$\|A\|_{\mathrm{HS}}$ を、ヒルベルト・シュミットのノルムとする。
 
 \begin{definition}[ほぼ等長]\label{def:PM-near}
-\leanhead{\lean{IsNearIsometry}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:145}
+\leanhead{\lean{IsNearIsometry}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:147}
 $A : \mathcal{S} \to \mathcal{V}$ が\textbf{誤差 $\varepsilon$ でほぼ等長}とは：$\mathcal{S}$ のすべての部分空間 $U$ について、$\dim U - \varepsilon\dim\mathcal{S} \le \|A\circ\mathrm{pr}_U\|_{\mathrm{HS}}^2$。
 \end{definition}
 
 \begin{theorem}[ほぼ等長]\label{thm:PM-isometry}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:161}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:163}
 $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の、$\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i$ を、$\bar{\mathsf G}$ の、$p_i$ の上の因子の群環の、中心的な冪等元で
 \[
   \mathrm{Re}\bigl((1 - g_i)\text{ の、単位元での係数}\bigr) \;\le\; \tfrac12\,b^{-8}
@@ -4262,7 +4262,7 @@ $S$ を、条件を満たす充填データ、$\rho$ を、$\bar{\mathsf G}$ の
 \end{theorem}
 
 \begin{theorem}[二次モーメント]\label{thm:PM-moment}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:209}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:211}
 $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g_i$ は要らない）。さらに、各無限素点のベッセル系が、局所の評価を満たすとする（\lean{BesselSeriesData.HasBesselLocalBounds}。ほぼ等長には無い仮定。中身は \ref{sec:PM-real}）。このとき
 \[
   \sum_{s \in \bar{\mathsf G}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \;\le\; \frac{1 + 4\,b^{-4}}{1 - b^{-4}}\,\mathcal{D}_{\mathrm{main}}
@@ -4423,7 +4423,7 @@ $J \subset G_0(\mathbb{A}_f)$ を部分群で、$J_M/(J \cap J_M)$ が有限の�
 \noindent\textbf{どこから出るか。}定理~\ref{thm:PM-period-adjoint} は、定義とリースの表現の性質（\texttt{inner\_rieszMap}）から出る。定理~\ref{thm:PM-period-level} は、$z$ のレベルの跡 $\sum_q z(\cdot\,q)$ の共役を $y$ と置いて、定理~\ref{thm:PM-period-adjoint} を当てはめる（証明を読んだ）。
 
 \begin{definition}[空間が充填データに合う]\label{def:PM-matches}
-\leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.stdPrincipalLevel}}{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:46、KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:73}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace}、\lean{BesselSeriesData.stdPrincipalLevel}}{KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:48、KeyTheorems/PoincareMap/Series/FittingSpaceGroups.lean:75}
 $S$ を充填データ、$\varepsilon \in \{\pm1\}^{\mathcal{B}}$ を符号、$V$ を符号 $\varepsilon$ の $E$ 上のエルミート空間とする（$\mathcal{B}$ は $V$ の基底の添字の集合。$\mathcal{B}$ = \texttt{𝔰.BesselIndex}）。さらに、次のものを取る。
 \begin{itemize}[nosep]
 \item 各無限素点 $v$ でのハリシュ・チャンドラのパラメータ $l_v$ と重さ $k_{w,v}$。
@@ -4443,7 +4443,7 @@ $K^{\mathrm{std}}(M) \subset U(V)(\mathbb{A}_f)$ を、正規直交の局所基�
 \end{definition}
 
 \begin{definition}[ポアンカレ級数（充填データの形）]\label{def:PM-series}
-\leanhead{\lean{classSupportedBesselCoord}、\lean{BesselSeriesData.MatchesGradedSpace.poincareSeries}、\lean{BesselSeriesData.MatchesGradedSpace.poincareMap}}{KeyTheorems/PoincareMap/Series/PoincareSeries.lean:64、KeyTheorems/PoincareMap/Series/PoincareSeries.lean:119、KeyTheorems/PoincareMap/Map.lean:58}
+\leanhead{\lean{classSupportedBesselCoord}、\lean{BesselSeriesData.MatchesGradedSpace.poincareSeries}、\lean{BesselSeriesData.MatchesGradedSpace.poincareMap}}{KeyTheorems/PoincareMap/Series/PoincareSeries.lean:66、KeyTheorems/PoincareMap/Series/PoincareSeries.lean:121、KeyTheorems/PoincareMap/Map.lean:60}
 $V$ が $S$ に合うとする（定義~\ref{def:PM-matches}）。
 \begin{itemize}[nosep]
 \item $\vartheta : G(E_\infty) \to G_\infty$ を、\texttt{realHomeomorph} で与える同相とする。
@@ -4466,7 +4466,7 @@ $\phi \in \mathbb{C}^{\mathrm{Cl}\times I}$ のポアンカレ級数は
 \end{definition}
 
 \begin{theorem}[ポアンカレ写像の値は、級数]\label{thm:PM-series-form}
-\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.coe_poincareMap}}{KeyTheorems/PoincareMap/Map.lean:70}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.coe_poincareMap}}{KeyTheorems/PoincareMap/Map.lean:72}
 $V$ が $S$ に合うとする。$S$ が条件（\texttt{HasLevelAndSizeBounds}）を満たし、$E$ が 1 の原始 $5040$ 乗根を含むとする。このとき、すべての $\phi \in \mathbb{C}^{\mathrm{Cl}\times I}$ について、$\mathcal{P}\phi$ は、関数として $\mathrm{Ps}(\phi)$ に等しい。
 \end{theorem}
 
@@ -4488,7 +4488,7 @@ $V$ が $S$ に合うとする。$S$ が条件（\texttt{HasLevelAndSizeBounds}�
 出口の主張は定理~\ref{thm:PM-unfold} である。二つのポアンカレ級数の内積を、片方の級数をほどいて、有理点 $\gamma$ についての積分の和（振幅の和）に直す。ここでは、その主張に出てくる量を、Lean の形で定義する。
 
 \begin{definition}[群と還元]\label{def:PM-groups}
-\leanhead{\lean{BesselSeriesData.ratToInf}、\lean{BesselSeriesData.ratToFin}、\lean{BesselSeriesData.latticeStabilizer}、\lean{BesselSeriesData.principalLevel}、\lean{BesselSeriesData.reducedImage}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:366、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:370、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:212、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:222、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:226}
+\leanhead{\lean{BesselSeriesData.ratToInf}、\lean{BesselSeriesData.ratToFin}、\lean{BesselSeriesData.latticeStabilizer}、\lean{BesselSeriesData.principalLevel}、\lean{BesselSeriesData.reducedImage}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:368、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:372、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:214、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:224、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:228}
 \begin{itemize}[nosep]
 \item 環 $R$ について、$G(R)$ を、$\varrho$ 個の双曲対と、中央のグラム行列 $\mathrm{diag}(1, \dots, 1, -p_N)$ からなる形式のユニタリ群とする（標準基底）。
 \item $G_f \subset GL_{\mathcal{B}}(\mathbb{A}_f)$ を、同じ形式の、格子の基底でのユニタリ群とする。
@@ -4501,7 +4501,7 @@ $V$ が $S$ に合うとする。$S$ が条件（\texttt{HasLevelAndSizeBounds}�
 \end{definition}
 
 \begin{definition}[項]\label{def:PM-terms}
-\leanhead{\lean{BesselSeriesData.classRep}、\lean{BesselSeriesData.translateByClassReps}、\lean{BesselSeriesData.termsOver}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:384、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:388、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:393}
+\leanhead{\lean{BesselSeriesData.classRep}、\lean{BesselSeriesData.translateByClassReps}、\lean{BesselSeriesData.termsOver}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:386、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:390、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:395}
 $c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とする（\lean{BesselSeriesData.classRep}）。$c, c' \in \mathrm{Cl}$、$s \in \bar{\mathsf{G}}$ について、\textbf{$(c, s, c')$ の上の項}の集合を
 \[
   \mathcal{T}(c, s, c') = \bigl\{\gamma \in G(E) : \exists k \in \mathsf{K},\ \mathrm{red}(k) = s,\ k = h_c^{-1}\,\iota_f(\gamma)\,h_{c'}\bigr\}
@@ -4510,7 +4510,7 @@ $c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とす
 \end{definition}
 
 \begin{definition}[類の切り取り]\label{def:PM-cutoff}
-\leanhead{\lean{BesselSeriesData.classUnipotent}、\lean{BesselSeriesData.classUnipotent₀}、\lean{BesselSeriesData.classFixerCutoff}、\lean{BesselSeriesData.classCutoff}、\lean{BesselSeriesData.reducedIndicator}、\lean{BesselSeriesData.reducedPoints}、\lean{BesselSeriesData.residueDomain}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:398、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:402、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:677、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:681、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:458、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:453、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:424}
+\leanhead{\lean{BesselSeriesData.classUnipotent}、\lean{BesselSeriesData.classUnipotent₀}、\lean{BesselSeriesData.classFixerCutoff}、\lean{BesselSeriesData.classCutoff}、\lean{BesselSeriesData.reducedIndicator}、\lean{BesselSeriesData.reducedPoints}、\lean{BesselSeriesData.residueDomain}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:400、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:404、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:679、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:683、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:460、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:455、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:426}
 \begin{itemize}[nosep]
 \item $\mathsf{U} \subset G$ を、準位 $\mathrm{lev}$ について上の単冪のブロック三角な元の群（\lean{Shape.Form.besselU}）とする。$\mathsf{U}^0 \subset \mathsf{U}$ を、枠 $f_0, \dots, f_\varrho$ の各ベクトルを固定する元の群とする。
 \item $\mathsf{U}_c(M) = \{u \in \mathsf{U}(E) : h_c^{-1}\iota_f(u)h_c \in \mathsf{K}(M)\}$、$\mathsf{U}_c^0(M) = \mathsf{U}_c(M) \cap \mathsf{U}^0$。
@@ -4526,7 +4526,7 @@ $c \in \mathrm{Cl}$ について、$h_c \in G_f$ を、$c$ の代表の像とす
 \end{definition}
 
 \begin{definition}[ベッセル関数、振幅、振幅の和、二次モーメント]\label{def:PM-amplitude}
-\leanhead{\lean{BesselSeriesData.besselFn}、\lean{BesselSeriesData.besselKernel}、\lean{BesselSeriesData.amplitude}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.secondMoment}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:486、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:491、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:703、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:715、KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:37}
+\leanhead{\lean{BesselSeriesData.besselFn}、\lean{BesselSeriesData.besselKernel}、\lean{BesselSeriesData.amplitude}、\lean{BesselSeriesData.amplitudeSum}、\lean{BesselSeriesData.secondMoment}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:488、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:493、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:705、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:717、KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:39}
 各無限素点 $v$ のベッセル系（定義~\ref{def:PM-bessel-system}）の関数を $W_v$（\texttt{full}）、$W_v^\flat$（\texttt{cut}）とする。$W^\bullet$ は $W$ または $W^\flat$ を表す。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $y \in G_\infty$、$i \in I$ について $W^\bullet_i(y) = \prod_v W^\bullet_{v, i_v}(y_v)$。
@@ -4549,7 +4549,7 @@ $\beta\beta'$ は \texttt{toReal} で実数にする。値が $\infty$ の点で
 \end{definition}
 
 \begin{theorem}[展開：ペテルソン内積は振幅の和（再掲、Lean の形）]\label{thm:PM-petersson}
-\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}}{KeyTheorems/PoincareMap/Map.lean:102}
+\leanhead{\lean{BesselSeriesData.MatchesGradedSpace.petersson_poincare}}{KeyTheorems/PoincareMap/Map.lean:104}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$V$ が $S$ に合うとする。$c, c' \in \mathrm{Cl}$、$i, i' \in I$ を取る。$k$ を標準のレベル（\texttt{stdLevel}）の元で、選んだ素点での還元の族が $s \in \bar{\mathsf{G}}$ になるものとする。このとき
 \[
   \bigl\langle k\cdot\mathcal{P}e_{(c', i')},\ \mathcal{P}e_{(c, i)}\bigr\rangle
@@ -4558,7 +4558,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$V$ が
 \end{theorem}
 
 \begin{lemma}[倍率を合わせる]\label{lem:PM-blocks-scale}
-\leanhead{\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:70}
+\leanhead{\lean{BesselSeriesData.hasAmplitudeBlocks_smul_of_inner_eq}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:72}
 $\rho$ を $\bar{\mathsf{G}}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C}^{\mathrm{Cl}\times I} \to \mathcal{V}$ を線形写像、$c_0 > 0$ とする。すべての $s$ と $x = (c, i)$、$y = (c', j)$ について
 \[
   \langle\rho(s)Pe_y, Pe_x\rangle = c_0\,A^{\mathrm{full}}_{G(E)}(c, s, c')_{(i, j)}
@@ -4580,12 +4580,12 @@ $\rho$ を $\bar{\mathsf{G}}$ の $\mathcal{V}$ の上の表現、$P : \mathbb{C
 
 \subsection{和を二つに分ける：ベッセル部分群の項と、残りの項}\label{sec:PM-split}
 
-\noindent（主張と定義を読んだ。\src{New/PoincareMap/AmplitudeBlocks/Moments.lean} と、跡の評価 \lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le} の証明を読んだ。）
+\noindent（主張と定義を読んだ。\src{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean} と、跡の評価 \lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le} の証明を読んだ。）
 
 振幅の和を、$\gamma$ がベッセル部分群に入る項と、残りの項に分ける。作用素で言うと、$P_s = P^*\rho(s)P$ を、ベッセル部分群の項だけで作った $r_\psi(s)$ と、差 $P_s - r_\psi(s)$ に分ける。
 
 \begin{definition}[ベッセル部分群]\label{def:PM-bessel-subgroup}
-\leanhead{\lean{Shape.Form.besselS}、\lean{Shape.Form.partialUnitriangularGroup}}{KeyTheorems/PoincareMap/DiscreteSeries/Bruhat/FloorGroups.lean:820、KeyTheorems/PoincareMap/DiscreteSeries/Bruhat/FloorGroups.lean:201}
+\leanhead{\lean{Shape.Form.besselS}、\lean{Shape.Form.partialUnitriangularGroup}}{KeyTheorems/PoincareMap/DiscreteSeries/Bruhat/FloorGroups.lean:833、KeyTheorems/PoincareMap/DiscreteSeries/Bruhat/FloorGroups.lean:212}
 基底の添字 $\mathcal{B}$ の上に、準位 $\mathrm{lev}$ と階 $\mathrm{fl}$ を、次の表で定める（$0 \le a < \varrho$、$\kappa$ は $X_0$ の添字、$z$ は最後の中央のベクトル）。
 \begin{center}
 \begin{tabular}{@{}lcccc@{}}
@@ -4605,7 +4605,7 @@ $\mathrm{fl}$ & $a$ & $n$ & $\varrho$ & $a$ \\
 \end{definition}
 
 \begin{definition}[ベッセルの平行移動と、冪単の指標]\label{def:PM-translate}
-\leanhead{\lean{BesselSeriesData.besselTranslate}、\lean{BesselSeriesData.unipotentChar}、\lean{BesselSeriesData.reducedChar}、\lean{BesselSeriesData.reducedCharMean}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:93、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:771、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:69、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:106}
+\leanhead{\lean{BesselSeriesData.besselTranslate}、\lean{BesselSeriesData.unipotentChar}、\lean{BesselSeriesData.reducedChar}、\lean{BesselSeriesData.reducedCharMean}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:95、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:773、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:71、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:108}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $s \in \bar{\mathsf{G}}$ について、$r_\psi(s)$ を、$\mathbb{C}^{\mathrm{Cl}\times I}$ の上の線形写像で
 \[
@@ -4618,7 +4618,7 @@ $\mathrm{fl}$ & $a$ & $n$ & $\varrho$ & $a$ \\
 \end{definition}
 
 \begin{theorem}[$r_\psi$ は、$\bar R_0$ のユニタリ表現]\label{thm:PM-translate-rep}
-\leanhead{\lean{BesselSeriesData.besselTranslate_eq_zero}、\lean{BesselSeriesData.besselTranslate_one}、\lean{BesselSeriesData.besselTranslate_mul}、\lean{BesselSeriesData.adjoint_besselTranslate}、\lean{BesselSeriesData.hilbertSchmidtNorm_besselTranslate_comp}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:106、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:135、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:143、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:185、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:197}
+\leanhead{\lean{BesselSeriesData.besselTranslate_eq_zero}、\lean{BesselSeriesData.besselTranslate_one}、\lean{BesselSeriesData.besselTranslate_mul}、\lean{BesselSeriesData.adjoint_besselTranslate}、\lean{BesselSeriesData.hilbertSchmidtNorm_besselTranslate_comp}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:108、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:137、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:145、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:187、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:199}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $s \notin \bar{R}_0$ ならば $r_\psi(s) = 0$（この項だけは条件も 5040 も要らない）。
@@ -4629,7 +4629,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \end{theorem}
 
 \begin{theorem}[同変性]\label{thm:PM-equivariant}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_right}、\lean{BesselSeriesData.HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate}、\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_left}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:230、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:283、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:317}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_right}、\lean{BesselSeriesData.HasAmplitudeBlocks.rep_comp_eq_comp_besselTranslate}、\lean{BesselSeriesData.HasAmplitudeBlocks.adjoint_comp_rep_mul_left}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:232、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:285、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:319}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho, P)$ が振幅の区画を持つとする。$t \in \bar{R}_0$ とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての $s \in \bar{\mathsf{G}}$ について $P_{st} = P_s\,r_\psi(t)$。
@@ -4638,7 +4638,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho,
 \end{theorem}
 
 \begin{theorem}[跡の評価]\label{thm:PM-translate-trace}
-\leanhead{\lean{BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar}、\lean{BesselSeriesData.sum_norm_reducedCharMean_sq_le}、\lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:111、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:439、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:464}
+\leanhead{\lean{BesselSeriesData.trace_besselTranslate_eq_mul_reducedChar}、\lean{BesselSeriesData.sum_norm_reducedCharMean_sq_le}、\lean{BesselSeriesData.re_sum_coeff_mul_trace_besselTranslate_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:113、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:441、KeyTheorems/PoincareMap/AmplitudeBlocks/BesselTrace.lean:466}
 $E$ がヴェイユのデータ（\texttt{WeilData}）を持ち、$S$ が条件を満たすとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $s \in \bar{\mathsf{G}}$、$j \in \{0, 1\}$ で、$s$ の $\bar{\mathsf{G}}_j$ 成分が $1$ ならば $\mathrm{Tr}\,r_\psi(s) = D_X\,\bar\psi_U(s)$。
@@ -4652,7 +4652,7 @@ $E$ がヴェイユのデータ（\texttt{WeilData}）を持ち、$S$ が条件�
 \end{theorem}
 
 \begin{theorem}[和を二つに分ける等式]\label{thm:PM-split}
-\leanhead{\lean{BesselSeriesData.amplitudeSum_eq_inter_compl_add_inter}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_besselTranslate_sq}}{KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:53、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:343}
+\leanhead{\lean{BesselSeriesData.amplitudeSum_eq_inter_compl_add_inter}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_besselTranslate_sq}}{KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:55、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:345}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $T, U \subset G(E)$ について $A^\bullet_T = A^\bullet_{T\cap U^{\mathrm{c}}} + A^\bullet_{T\cap U}$。
@@ -4685,7 +4685,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \noindent\textbf{この章のゴール。}
 
 \begin{theorem}[ベッセル部分群の近くの、残りの項の二次モーメント]\label{thm:PM-remaining}
-\leanhead{\lean{BesselSeriesData.secondMoment_compl_besselS_le}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:684}
+\leanhead{\lean{BesselSeriesData.secondMoment_compl_besselS_le}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:686}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$i \in \{0, 1\}$ について $\Omega_i = \{s \in \bar{\mathsf{G}} : \exists t \in \bar{R}_0,\ s_i = t_i\}$ とする（$s_i$ は $\bar{\mathsf{G}}_i$ 成分）。このとき
 \[
   \mathsf{E}\bigl(A^{\mathrm{full}}_{\mathsf{S}(E)^{\mathrm{c}}},\ \Omega_i\bigr) \le b^{-12}\,\mathcal{D}_{\mathrm{id}} .
@@ -4693,7 +4693,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \end{theorem}
 
 \begin{theorem}[作用素の形の出口]\label{thm:PM-remaining-op}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:378、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:417、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:471}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sub_besselTranslate_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sub_one_sq_le}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sum_smul_sub_besselTranslate_sq_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:380、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:419、KeyTheorems/PoincareMap/AmplitudeBlocks/Moments.lean:473}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho, P)$ が振幅の区画を持つとする（$\mathcal{V}$ は有限次元）。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $i \in \{0, 1\}$ について、次が成り立つ（$i + 1$ は $\mathbb{Z}/2$ での和）。
@@ -4723,7 +4723,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たし、$(\rho,
 \end{itemize}
 
 \begin{definition}[項の分類]\label{def:PM-term-classes}
-\leanhead{\lean{BesselSeriesData.termDisc}、\lean{BesselSeriesData.remainingTerms}、\lean{UnipotentCharAgreesOnConjugateIntersection}、\lean{BesselSeriesData.HasCellRank}、\lean{BesselSeriesData.cellRank}、\lean{link}、\lean{BesselSeriesData.termsOfLink}、\lean{HasBoxOverlap}、\lean{BesselSeriesData.boxedPoints}、\lean{HasNonzeroFrameIntersectionAt}、\lean{frameIntersectionPlaceNormProd}、\lean{BesselSeriesData.linkSecondMoment}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:286、KeyTheorems/PoincareMap/Terms/Contributing/TermStructure.lean:776、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:162、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:140、KeyTheorems/PoincareMap/RemainingTerms/Data/Data.lean:95、KeyTheorems/PoincareMap/RealPlace/Basic/FrameLattice.lean:272、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:786、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:157、KeyTheorems/PoincareMap/Data/Box/UnfoldingBox.lean:190、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:94、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:102、KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:44}
+\leanhead{\lean{BesselSeriesData.termDisc}、\lean{BesselSeriesData.remainingTerms}、\lean{UnipotentCharAgreesOnConjugateIntersection}、\lean{BesselSeriesData.HasCellRank}、\lean{BesselSeriesData.cellRank}、\lean{link}、\lean{BesselSeriesData.termsOfLink}、\lean{HasBoxOverlap}、\lean{BesselSeriesData.boxedPoints}、\lean{HasNonzeroFrameIntersectionAt}、\lean{frameIntersectionPlaceNormProd}、\lean{BesselSeriesData.linkSecondMoment}}{KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:288、KeyTheorems/PoincareMap/Terms/Contributing/TermStructure.lean:778、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:164、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:142、KeyTheorems/PoincareMap/RemainingTerms/Data/Data.lean:97、KeyTheorems/PoincareMap/RealPlace/Basic/FrameLattice.lean:273、KeyTheorems/PoincareMap/Data/FillingDataAndTerms.lean:788、KeyTheorems/PoincareMap/Terms/Cells/Terms.lean:159、KeyTheorems/PoincareMap/Data/Box/UnfoldingBox.lean:192、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:96、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:104、KeyTheorems/PoincareMap/Terms/Cutoffs/SecondMoment.lean:46}
 $\gamma \in G(E)$ について、$Z(\gamma) = \bigl(h(f_a, \gamma f_b)\bigr)_{0 \le a, b \le \varrho}$ とし、$D_l(\gamma)$ を、その $l$ 次の首座小行列式とする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\mathsf{g}(\gamma) = |D_{\varrho+1}(\gamma)|^2 - p_N^2\,|D_\varrho(\gamma)|^2 \in E$（$|x|^2 = x\bar x$）。
@@ -4759,7 +4759,7 @@ $[\cdot]$ は中央の座標を表す。$\mathcal{T}_\Lambda = \{\gamma : \maths
 \end{definition}
 
 \begin{theorem}[二乗の展開]\label{thm:PM-square-expansion-raw}
-\leanhead{\lean{BesselSeriesData.sqrt_secondMoment_compl_besselS_le}、\lean{BesselSeriesData.AvoidsScalarCosets}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:610、KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:332}
+\leanhead{\lean{BesselSeriesData.sqrt_secondMoment_compl_besselS_le}、\lean{BesselSeriesData.AvoidsScalarCosets}}{KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:612、KeyTheorems/PoincareMap/RemainingTerms/SquareExpansion.lean:334}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$\Omega$ は、次の条件を満たすとする：$\zeta\bar\zeta = 1$、$\zeta \ne 1$ の整な $\zeta \in E$ について、$\Omega$ は $\zeta\bar{R}_0$ と交わらない。$C \ge 0$ で $\mathsf{L}(\{\mathsf{g} \ne 0\}, \Omega) \le C\nu^2$ ならば
 \[
   \sqrt{\mathsf{E}\bigl(A^{\mathrm{full}}_{\mathsf{S}(E)^{\mathrm{c}}}, \Omega\bigr)} \le \sqrt{C} + b^{-15}\sqrt{\mathcal{D}_{\mathrm{id}}} .
@@ -4767,7 +4767,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \end{theorem}
 
 \begin{theorem}[残りの項：一つのリンクに帰着]\label{thm:PM-link-reduction}
-\leanhead{\lean{BesselSeriesData.secondMoment_remainingTerms_le}}{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean:257}
+\leanhead{\lean{BesselSeriesData.secondMoment_remainingTerms_le}}{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean:259}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$w \ge 0$ で $\mathsf{L}(\{\mathsf{g} \ne 0\}, \Omega) \le w\nu^2$ ならば
 \[
   \mathsf{E}\bigl(A^\flat_{\Gamma^*}, \Omega\bigr) \le w + \frac{\mathcal{D}_{\mathrm{id}}}{b^{kf}} .
@@ -4775,7 +4775,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \end{theorem}
 
 \begin{theorem}[残りの項：リンクごと]\label{thm:PM-one-link}
-\leanhead{\lean{BesselSeriesData.linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd}}{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean:325}
+\leanhead{\lean{BesselSeriesData.linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd}}{KeyTheorems/PoincareMap/RemainingTerms/Sum.lean:327}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。$z \in \mathbb{N}$、$z \ne 0$ で、すべての $s \in \Omega$ について $z \le \mathrm{mn}(s)$ ならば
 \[
   \mathsf{L}(\{\mathsf{g} \ne 0\}, \Omega) \le \Bigl(\frac{b^{2f}}{z}\Bigr)^k\,\mathcal{D}_{\mathrm{main}}\,\nu^2 .
@@ -4783,7 +4783,7 @@ $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする�
 \end{theorem}
 
 \begin{theorem}[切り取りの誤差]\label{thm:PM-cut-error}
-\leanhead{\lean{BesselSeriesData.secondMoment_sub_cut_le}}{KeyTheorems/PoincareMap/RemainingTerms/Schur/Size/RemainingTermsSize.lean:139}
+\leanhead{\lean{BesselSeriesData.secondMoment_sub_cut_le}}{KeyTheorems/PoincareMap/RemainingTerms/Schur/Size/RemainingTermsSize.lean:141}
 $E$ が 1 の原始 $5040$ 乗根を含み、$S$ が条件を満たすとする。すべての $U \subset G(E)$、$\Omega$ について
 \[
   \mathsf{E}\bigl(A^{\mathrm{full}}_U - A^\flat_U, \Omega\bigr) \le b^{-40}\mathcal{D}_{\mathrm{id}} .
@@ -4825,7 +4825,7 @@ $c^+$ はリンクの余次元、$G$ はゲージ（\texttt{levelGauge}）であ
 二次モーメントだけが使う。ベッセル部分群から遠い $s$（開いた元）では、主な寄与そのものを評価する。
 
 \begin{definition}[開いた元、枠のベクトルの固定群]\label{def:PM-open}
-\leanhead{\lean{HasNonzeroLeadingFrameMinorsAtSomePlace}、\lean{residueFrameVectorStabilizer}、\lean{frameVectorStabilizerAtPlaces}、\lean{BesselSeriesData.InScalarCoset}}{KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:155、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:42、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:128、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:164}
+\leanhead{\lean{HasNonzeroLeadingFrameMinorsAtSomePlace}、\lean{residueFrameVectorStabilizer}、\lean{frameVectorStabilizerAtPlaces}、\lean{BesselSeriesData.InScalarCoset}}{KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:157、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:44、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:130、KeyTheorems/PoincareMap/Terms/Contributing/FrameFixers.lean:166}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $s \in \bar{\mathsf{G}}$ が\textbf{開いている}とは、ある $w \in \mathrm{Pl}_0$ があって、次が成り立つことである。
 \[
@@ -4845,7 +4845,7 @@ $c^+$ はリンクの余次元、$G$ はゲージ（\texttt{levelGauge}）であ
 \noindent\textbf{この章のゴール。}
 
 \begin{theorem}[開いた元の上の二次モーメント]\label{thm:PM-main-open}
-\leanhead{\lean{BesselSeriesData.secondMoment_frameStabilizer_openCell_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/FixerBounds.lean:215}
+\leanhead{\lean{BesselSeriesData.secondMoment_frameStabilizer_openCell_le}}{KeyTheorems/PoincareMap/AmplitudeBlocks/FixerBounds.lean:217}
 $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセル系が局所の評価を持つ（\lean{BesselSeriesData.HasBesselLocalBounds}、定義~\ref{def:PM-local-bounds}）とする。$F \subset \mathrm{Pl}_0$ と族 $(d_w)$ について
 \[
   \mathsf{E}\bigl(A^{\mathrm{full}}_{G(E)},\ \{s \in \mathrm{Fix}_F(d) : s\text{ open}\}\bigr) \le \Bigl(1 + \frac{4}{b^4}\Bigr)\,(b^{6k})^{-\#F}\,\mathcal{D}_{\mathrm{main}} .
@@ -4853,7 +4853,7 @@ $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセ
 \end{theorem}
 
 \begin{theorem}[主項：リンクごとの和]\label{thm:PM-main-links}
-\leanhead{\lean{linkSecondMoment_openCell_le}}{KeyTheorems/PoincareMap/MainTerm/OpenCellMoment.lean:144}
+\leanhead{\lean{linkSecondMoment_openCell_le}}{KeyTheorems/PoincareMap/MainTerm/OpenCellMoment.lean:146}
 仮定は定理~\ref{thm:PM-main-open} と同じとする。このとき
 \[
   \mathsf{L}\bigl(\{\mathsf{g} \ne 0\},\ \{s \in \mathrm{Fix}_F(d) : s\text{ open}\}\bigr) \le \bigl(1 + b^{-4}\bigr)\,(b^{6k})^{-\#F}\,\mathcal{D}_{\mathrm{main}}\,\nu^2 .
@@ -4874,29 +4874,29 @@ $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセ
 \begin{interpretation}[読み方]\label{int:PM-main}
 \begin{itemize}[leftmargin=*,nosep]
 \item 定理~\ref{thm:PM-main-links} の右辺の $1 + b^{-4}$ は、定数合わせ（段 5）で、ジーゲルの $(1 + b^{-6})$ と、篩の $(1 + b^{-10})$ をまとめた数である（主張からの読み。証明は読んでいない）。
-\item 既知の理論との関係（Lean の注釈による。\src{New/PoincareMap/MainTerm/OpenCellMoment.lean}）。クルースターマン和を局所の軌道積分とみること、ベッセルの両側剰余類の標準形、ジーゲルの公式は、既知である（Jacquet--Ye 1999、Y. Liu 2014、Siegel 1935）。この設定での主項の評価は New。
+\item 既知の理論との関係（Lean の注釈による。\src{KeyTheorems/PoincareMap/MainTerm/OpenCellMoment.lean}）。クルースターマン和を局所の軌道積分とみること、ベッセルの両側剰余類の標準形、ジーゲルの公式は、既知である（Jacquet--Ye 1999、Y. Liu 2014、Siegel 1935）。この設定での主項の評価は New。
 \end{itemize}
 \end{interpretation}
 \todo{五つの段の主張を式で書く。要る定義：\texttt{cosetAmplitude}、\texttt{entrySet}、\texttt{IsBigCellLinkRepresentative}、\texttt{IsFillingData}、\texttt{kloostermanSum}、\texttt{besselOrbitalIntegral}、\texttt{poissonConst}、\texttt{decayConst}、\texttt{normalizingConst}。}
 
 \subsection{組み立て}\label{sec:PM-assemble}
 
-\noindent（\src{New/LinearAlgebra/HilbertSchmidt.lean} の、ここで引く補題の証明を読んだ。）
+\noindent（\src{Foundations/LinearAlgebra/HilbertSchmidt.lean} の、ここで引く補題の証明を読んだ。）
 
 二つの出口を組み立てる、線形代数の補題を先に書く。$\mathcal{S}$、$\mathcal{V}$ は、内積のある有限次元の複素空間とする。
 
 \begin{lemma}[$A^*A - 1$ が小さければ、ほぼ等長]\label{lem:PM-HS-neariso}
-\leanhead{\lean{isNearIsometry_of_hilbertSchmidtNorm_le}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:150}
+\leanhead{\lean{isNearIsometry_of_hilbertSchmidtNorm_le}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:152}
 $A : \mathcal{S} \to \mathcal{V}$、$\varepsilon \ge 0$ とする。$\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim\mathcal{S}$ ならば、$A$ は誤差 $\varepsilon$ でほぼ等長である（定義~\ref{def:PM-near}）。
 \end{lemma}
 
 \begin{lemma}[射影を合成したほぼ等長]\label{lem:PM-HS-projcomp}
-\leanhead{\lean{IsNearIsometry.proj_comp}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:221}
+\leanhead{\lean{IsNearIsometry.proj_comp}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:223}
 $A$ が誤差 $\varepsilon$ でほぼ等長で、$\mathrm{pr}$ が $\mathcal{V}$ の直交射影、$\|(1 - \mathrm{pr})A\|_{\mathrm{HS}}^2 \le \delta\dim\mathcal{S}$ ならば、$\mathrm{pr}\circ A$ は誤差 $\varepsilon + \delta$ でほぼ等長である。
 \end{lemma}
 
 \begin{lemma}[二つの射影の積が削る分]\label{lem:PM-HS-onesub}
-\leanhead{\lean{hilbertSchmidtNorm_one_sub_mul_comp_sq_le}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:199}
+\leanhead{\lean{hilbertSchmidtNorm_one_sub_mul_comp_sq_le}}{Foundations/LinearAlgebra/HilbertSchmidt.lean:201}
 $p$ が直交射影で、$q$ が任意の自己準同型ならば、次が成り立つ。
 \[
   \|(1 - pq)A\|_{\mathrm{HS}}^2 \le \|(1 - p)A\|_{\mathrm{HS}}^2 + \|(1 - q)A\|_{\mathrm{HS}}^2 .
@@ -4916,19 +4916,19 @@ $p$ が直交射影で、$q$ が任意の自己準同型ならば、次が成り
 \noindent（証明まで読んだ。）
 
 \begin{definition}[ほぼ等長の誤差]\label{def:PM-error}
-\leanhead{\lean{BesselSeriesData.nearIsometryError}}{KeyTheorems/PoincareMap/NearIsometry.lean:156}
+\leanhead{\lean{BesselSeriesData.nearIsometryError}}{KeyTheorems/PoincareMap/NearIsometry.lean:158}
 $\mathrm{err}_{\mathrm{iso}}(b) = b^{-6} + 4\,b^{-4}$。
 \end{definition}
 
 \noindent\textbf{この節のゴール}（定理~\ref{thm:PM-isometry} の、印 10 の形）。
 
 \begin{theorem}[ほぼ等長]\label{thm:PM-isometry-goal}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:161}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}}{KeyTheorems/PoincareMap/NearIsometry.lean:163}
 $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。$\rho$ を $\bar{\mathsf{G}}$ の、有限次元の $\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。$i = 0, 1$ について、$g_i \in \mathbb{C}[\bar{\mathsf{G}}_i]$ を中心的な冪等元で、$\mathrm{Re}\,(1 - g_i)(1) \le \tfrac12b^{-8}$ を満たすものとする。$e_0 = g_0 \otimes g_1 \in \mathbb{C}[\bar{\mathsf{G}}]$ とする（係数は $e_0(s) = g_0(s_0)\,g_1(s_1)$。\texttt{piTensorElem}）。このとき、$\rho(e_0)\circ P$ は、誤差 $\mathrm{err}_{\mathrm{iso}}(b)$ でほぼ等長である。
 \end{theorem}
 
 \begin{theorem}[一つの素数で削る分]\label{thm:PM-one-prime}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:35}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:37}
 仮定は定理~\ref{thm:PM-isometry-goal} と同じとする。$i \in \{0, 1\}$、$x \in \mathbb{C}[\bar{\mathsf{G}}_i]$ を中心的な冪等元で、$\mathrm{Re}\,x(1) \le \tfrac12b^{-8}$ を満たすものとする。このとき
 \[
   \Bigl\|\sum_{t \in \bar{\mathsf{G}}_i}x(t)\,\rho(\iota_i(t))\circ P\Bigr\|_{\mathrm{HS}}^2 \le 2\,b^{-4}\,D_X .
@@ -4936,7 +4936,7 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。
 \end{theorem}
 
 \begin{theorem}[二つの素数で削る分]\label{thm:PM-two-primes}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:114}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le}}{KeyTheorems/PoincareMap/NearIsometry.lean:116}
 仮定は定理~\ref{thm:PM-isometry-goal} と同じとする。このとき
 \[
   \bigl\|(1 - \rho(e_0))\circ P\bigr\|_{\mathrm{HS}}^2 \le 4\,b^{-4}\,D_X .
@@ -4970,14 +4970,14 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たすとする。
 \noindent（証明まで読んだ。）
 
 \begin{definition}[二次モーメントの因子]\label{def:PM-factor}
-\leanhead{\lean{BesselSeriesData.secondMomentFactor}}{KeyTheorems/PoincareMap/SecondMoment.lean:35}
+\leanhead{\lean{BesselSeriesData.secondMomentFactor}}{KeyTheorems/PoincareMap/SecondMoment.lean:37}
 $\mathrm{fac}_{\mathrm{mom}}(b) = \dfrac{1 + 4/b^4}{1 - b^{-4}}$。
 \end{definition}
 
 \noindent\textbf{この節のゴール}（定理~\ref{thm:PM-moment} の、印 10 の形）。
 
 \begin{theorem}[二次モーメント]\label{thm:PM-moment-goal}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:209}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:211}
 $E$ がヴェイユのデータを持ち、$S$ が条件を満たし、\textbf{ベッセル系が局所の評価を持つ}（定義~\ref{def:PM-local-bounds}）とする。$\rho$ を $\bar{\mathsf{G}}$ の、有限次元の $\mathcal{V}$ の上のユニタリ表現とし、$(\rho, P)$ が振幅の区画を持つとする。このとき
 \[
   \sum_{s \in \bar{\mathsf{G}}}\bigl\|P^*\rho(s)P\bigr\|_{\mathrm{HS}}^2 \le \mathrm{fac}_{\mathrm{mom}}(b)\cdot\mathcal{D}_{\mathrm{main}} .
@@ -4985,7 +4985,7 @@ $E$ がヴェイユのデータを持ち、$S$ が条件を満たし、\textbf{�
 \end{theorem}
 
 \begin{theorem}[区画のノルムは、二次モーメント]\label{thm:PM-hs-moment}
-\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:149、KeyTheorems/PoincareMap/SecondMoment.lean:175}
+\leanhead{\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_sq_eq_secondMoment}、\lean{BesselSeriesData.HasAmplitudeBlocks.hilbertSchmidtNorm_adjoint_comp_sq_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:151、KeyTheorems/PoincareMap/SecondMoment.lean:177}
 $(\rho, P)$ が振幅の区画を持つとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item すべての $s$ について $\|P_s\|_{\mathrm{HS}}^2 = \mathsf{E}(A^{\mathrm{full}}_{G(E)}, \{s\})$。この項は、$S$ の条件を要らない。
@@ -4994,7 +4994,7 @@ $(\rho, P)$ が振幅の区画を持つとする。
 \end{theorem}
 
 \begin{theorem}[正型の関数の和]\label{thm:PM-moment-abstract}
-\leanhead{\lean{BesselSeriesData.sum_secondMoment_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:41}
+\leanhead{\lean{BesselSeriesData.sum_secondMoment_le}}{KeyTheorems/PoincareMap/SecondMoment.lean:43}
 $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセル系が局所の評価を持つとする。$\beta(s) = \mathsf{E}(A^{\mathrm{full}}_{G(E)}, \{s\})$ とする。次の二つを仮定する。
 \begin{itemize}[nosep]
 \item 内積のある空間 $\mathcal{H}$ と、$u : \bar{\mathsf{G}} \to \mathcal{H}$ があって、すべての $a, b$ で $\langle u(a), u(b)\rangle = \beta(a^{-1}b)$。
@@ -5032,10 +5032,10 @@ $S$ が条件を満たし、$E$ がヴェイユのデータを持ち、ベッセ
 
 \noindent（定義の本文を読んだ。離散系列の二つの定理は、主張だけ読んだ。）
 
-写像を作る段、残りの項の「大きさ」、主項の篩は、ベッセル関数の性質を使う。Lean では、それを\textbf{ベッセル系}の構造の欄として仮定し、具体的な関数（離散系列の係数の平均）が欄を満たすことを、別のまとまり（\src{New/DiscreteSeries}、データの側の \src{New/BesselPoincare/LocalBesselSystems.lean}）で示す。ほかの段が使う性質は、この欄である。
+写像を作る段、残りの項の「大きさ」、主項の篩は、ベッセル関数の性質を使う。Lean では、それを\textbf{ベッセル系}の構造の欄として仮定し、具体的な関数（離散系列の係数の平均）が欄を満たすことを、別のまとまり（\src{Representations/DiscreteSeries}、データの側の \src{New/BesselPoincare/LocalBesselSystems.lean}）で示す。ほかの段が使う性質は、この欄である。
 
 \begin{definition}[ベッセル関数、長さ]\label{def:PM-bessel-function}
-\leanhead{\lean{besselLength}、\lean{InCut}}{KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:69、KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:669}
+\leanhead{\lean{besselLength}、\lean{InCut}}{KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:74、KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:677}
 $\mathcal{I}$ を有限集合、$\pi : U(X_0)(\mathbb{C}) \to U_{\mathcal{I}}(\mathbb{C})$ をユニタリ表現とする。$F : G_1 \to \mathbb{C}^{\mathcal{I}}$ が\textbf{型 $\pi$ のベッセル関数}（\texttt{IsBesselFunction}）とは、有界可測で、次の二つを満たすことである。
 \begin{itemize}[nosep]
 \item すべての $u \in \mathsf{U}(\mathbb{C})$ で $F(uy) = \mathbf{e}(\sigma(u))\,F(y)$（$\mathbf{e}(c) = e^{c - \bar c}$、$\sigma(u)$ は枠の上の対角のすぐ上の成分の和）。
@@ -5045,7 +5045,7 @@ $y \in G_1$ の\textbf{長さ}は $\ell(y) = \inf_{s \in \mathsf{S}(\mathbb{C})}
 \end{definition}
 
 \begin{definition}[ベッセル系]\label{def:PM-bessel-system}
-\leanhead{\lean{BesselSystem}、\lean{IsCutPair}}{KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:832、KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:803}
+\leanhead{\lean{BesselSystem}、\lean{IsCutPair}}{KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:840、KeyTheorems/PoincareMap/RealPlace/Basic/BesselBasic.lean:811}
 実数 $b$ と自然数 $f$ について、\textbf{ベッセル系}は、次の組である。
 \begin{itemize}[nosep]
 \item 有限集合 $\mathcal{I} \ne \emptyset$。
@@ -5069,7 +5069,7 @@ $y \in G_1$ の\textbf{長さ}は $\ell(y) = \inf_{s \in \mathsf{S}(\mathbb{C})}
 \end{definition}
 
 \begin{definition}[局所の評価]\label{def:PM-local-bounds}
-\leanhead{\lean{HasLocalBounds}、\lean{BesselSeriesData.HasBesselLocalBounds}}{KeyTheorems/PoincareMap/RealPlace/Basic/LocalBounds.lean:28、KeyTheorems/PoincareMap/Data/BesselLocalBounds.lean:22}
+\leanhead{\lean{HasLocalBounds}、\lean{BesselSeriesData.HasBesselLocalBounds}}{KeyTheorems/PoincareMap/RealPlace/Basic/LocalBounds.lean:30、KeyTheorems/PoincareMap/Data/BesselLocalBounds.lean:24}
 $W^\flat$ と $\deg$、$J$ が\textbf{局所の評価を持つ}とは、次の二つが成り立つことである。
 \begin{enumerate}[label=(\alph*),nosep]
 \item $J$ は篩の系（\texttt{SieveSystem}）で、次を満たす。
@@ -5084,7 +5084,7 @@ $S$ のベッセル系が局所の評価を持つとは、各 $v$ で、$S$ の�
 \end{definition}
 
 \begin{definition}[離散系列型のベッセル系]\label{def:PM-ds-bessel}
-\leanhead{\lean{BesselSeriesData.IsDiscreteSeriesBessel}}{KeyTheorems/PoincareMap/RealPlace/BesselSystemType.lean:37}
+\leanhead{\lean{BesselSeriesData.IsDiscreteSeriesBessel}}{KeyTheorems/PoincareMap/RealPlace/BesselSystemType.lean:39}
 ベッセル系が\textbf{型 $(l, k_w)$} であるとは、次の四つが成り立つことである。
 \begin{enumerate}[label=(\roman*),nosep]
 \item $\deg$ は、$l$ でのワイルの次元の多項式の値（\texttt{weylDimensionPoly l}）に等しい。
@@ -5097,7 +5097,7 @@ $S$ のベッセル系が局所の評価を持つとは、各 $v$ で、$S$ の�
 \noindent\textbf{離散系列の側の二つの出口}（主張だけ読んだ）。
 
 \begin{theorem}[停留点での周期の下界]\label{thm:PM-stationary}
-\leanhead{\lean{DiscreteSeries.IsSteep.stationaryPeriodPoint_spec}}{Representations/DiscreteSeries/StationaryPeriod.lean:811}
+\leanhead{\lean{DiscreteSeries.IsSteep.stationaryPeriodPoint_spec}}{Representations/DiscreteSeries/StationaryPeriod.lean:818}
 $l$ が $U(\varepsilon)$ の、$(X, M', B)$ について急な（\texttt{IsSteep}）パラメータとし、$-l'$ が $U(\varepsilon \oplus 1)$ の、$(X, M' + 1, B)$ について急なパラメータとする（$M'$ は偶数、$B \ge 1$）。次も仮定する。
 \begin{itemize}[nosep]
 \item 二つとも、間隔 $h$ が大きい（\texttt{HasLargeGap h}）。
@@ -5116,7 +5116,7 @@ $l$ が $U(\varepsilon)$ の、$(X, M', B)$ について急な（\texttt{IsSteep
 \end{theorem}
 
 \begin{theorem}[ラプラスの方法]\label{thm:PM-laplace}
-\leanhead{\lean{DiscreteSeries.IsLaplaceDatum.laplace_method}}{Representations/DiscreteSeries/LaplaceMethod.lean:521}
+\leanhead{\lean{DiscreteSeries.IsLaplaceDatum.laplace_method}}{Representations/DiscreteSeries/LaplaceMethod.lean:529}
 $j : S' \to U(\varepsilon)\times U(\eta)$ と $\varphi$ がラプラスのデータ（\texttt{IsLaplaceDatum}）で、パラメータの大きさについての上と同じ型の仮定を満たすとする。このとき、被積分関数 $\theta$ は可積分で、次が成り立つ。
 \[
   \nu'\{s : \|j(s)_1\| \le \beta + 1,\ \|j(s)_2\| \le \beta + 1\} \le \beta^{20(\#n + \#m)^2}\Bigl\|\int\theta\,d\nu'\Bigr\| .
@@ -5143,7 +5143,7 @@ $J$ と局所の評価 & 主項（篩、ジーゲルの段）、二次モーメ�
 \begin{interpretation}[読み方]\label{int:PM-real}
 \begin{itemize}[leftmargin=*,nosep]
 \item ほかの段は、ベッセル関数を、欄（$L^2$ のノルム、切り取りの誤差 $b^{-2r^3f}$、シューアの評価、局所の評価）としてだけ使う。離散系列の表現論は、データの側でベッセル系を作るときにだけ要る。
-\item 既知の理論との関係（Lean の注釈による。\src{New/DiscreteSeries/LaplaceMethod.lean}）。係数の積分公式、周期の非消滅、固定した階数での漸近は既知である（Nelson--Venkatesh 2021、H. He 2017、B. Sun 2007）。ここで示す形（単位元の近くで、係数が位相と $[0, 1]$ に近い数の積になり、損失が重さの冪で済む）は New。
+\item 既知の理論との関係（Lean の注釈による。\src{Representations/DiscreteSeries/LaplaceMethod.lean}）。係数の積分公式、周期の非消滅、固定した階数での漸近は既知である（Nelson--Venkatesh 2021、H. He 2017、B. Sun 2007）。ここで示す形（単位元の近くで、係数が位相と $[0, 1]$ に近い数の積になり、損失が重さの冪で済む）は New。
 \end{itemize}
 \end{interpretation}
 \todo{\texttt{SieveSystem}、\texttt{headWeight}、\texttt{normalizedOrbitalIntegral}、\texttt{HasSchurBound}、\texttt{IsDecayMajorant}、\texttt{IsSteep}、\texttt{HasLargeGap} の定義を、Lean の形で書く。}
@@ -5332,7 +5332,7 @@ $S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付�
 条件は、どちらも、$\iota$ ごと（局所）である。素数についての和は、族の条件には入っていない。
 
 \begin{theorem}[良いひねりの族の存在]\label{thm:C-goodtwists}
-\leanhead{\lean{exists_isRegularFamily}、\lean{exists_mFoldTwist_hasDenominatorsLe}}{New/LowerBound/RegularFamily.lean:14、New/LowerBound/RegularFamily/TwistAtOnePrime.lean:25}
+\leanhead{\lean{exists_isRegularFamily}、\lean{exists_mFoldTwist_hasDenominatorsLe}}{New/LowerBound/RegularFamily.lean:19、New/LowerBound/RegularFamily/TwistAtOnePrime.lean:42}
 定義~\ref{def:C-localexp} の $(\rho_p)$、$(\pi_p)$、$(d_p)$ について、正則な族が、存在する。$\iota$ ごとの形：素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$ について、$\tau \in \mathrm{Tw}^{(m)}$ で、$p \nmid q_\tau$、比の逆数が $e^{\rho_p}$ 以下、すべての $j$ で、分母が $(\pi_p, d_p)$ 以下、となるものがある。
 \end{theorem}
 
@@ -5516,7 +5516,7 @@ $\displaystyle\mathrm{dir} = \sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\m
 \end{definition}
 
 \begin{definition}[持ち上げ一本の、正規化した逆体積 $F_j$]\label{def:C-Fj}
-\leanhead{\lean{liftCompression}、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:628、New/LowerBound/HeckeValues/HeckeValueFactors.lean:141、New/LowerBound/SingleLiftVolumeReciprocal.lean:57}
+\leanhead{\lean{liftCompression}、\lean{normalizedHeckeValueReciprocal}、\lean{normalizedLiftVolumeReciprocal}}{New/LowerBound/ComparisonOperators/OperatorHeight.lean:648、New/LowerBound/HeckeValues/HeckeValueFactors.lean:148、New/LowerBound/SingleLiftVolumeReciprocal.lean:69}
 $1 \le j \le m$ とする。ひねり $\vartheta \in \mathrm{Tw}$ ごとの作用素 $U_\vartheta$（$V_j$ の上の形式の自己準同型）と、主な組の添字 $a$ ごとの関数 $G_a : \mathrm{Tw} \to \mathbb{C}$ について
 \begin{align*}
   H_j(\vartheta) &= q_\vartheta^{-e_j}\Bigl(\prod_aG_a(\vartheta)\cdot\prod_b\varrho_b(\vartheta)^{-1}\Bigr)^{2}, \\
@@ -5526,7 +5526,7 @@ $\mathrm{pr}\,U_\vartheta$ は、$U_\vartheta$ を、ひねり $\vartheta$ で�
 \end{definition}
 
 \begin{theorem}[$F_j$ の三つの性質]\label{thm:C-liftcost}\label{lem:C-liftF}
-\leanhead{\lean{normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{norm_map_normalizedLiftVolumeReciprocal_one_le}、\lean{norm_padic_normalizedLiftVolumeReciprocal_le}}{New/LowerBound/SingleLiftVolumeReciprocal.lean:63、New/LowerBound/SingleLiftVolumeReciprocal.lean:95、New/LowerBound/SingleLiftVolumeReciprocal.lean:124}
+\leanhead{\lean{normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{norm_map_normalizedLiftVolumeReciprocal_one_le}、\lean{norm_padic_normalizedLiftVolumeReciprocal_le}}{New/LowerBound/SingleLiftVolumeReciprocal.lean:76、New/LowerBound/SingleLiftVolumeReciprocal.lean:115、New/LowerBound/SingleLiftVolumeReciprocal.lean:131}
 $U$ を比較作用素（\lean{IsComparisonOperator}。定義は、これから書く）、$F_j$ を、$U$ と $(G_a)$ から定義~\ref{def:C-Fj} で作ったものとする。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{等式。}各 $a$ で、$G_a(\vartheta)\cdot\varrho_a(\vartheta) = G_a(1)$（$\forall\,\vartheta$。$\varrho_a$ は、$a$ 番目の主な組の $L$ 値の比）なら、すべての $\vartheta \in \mathrm{Tw}$ で
@@ -5581,12 +5581,12 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 流れの (b) の、中心の定理である。データは出てこない。設定は、CM 体 $E$、素数 $p$、ガロア群 $\Gamma_E = \mathrm{Gal}(\bar{\mathbb{Q}}/E)$ だけである。$v$ を、$\bar{\mathbb{Q}}_p$ の付値で $v(p) = 1$ のものとする。定義と主張は、Lean の本文を読んだ。証明は、冒頭しか読んでいない。
 
 \begin{definition}[土台、補助の素点の集合]\label{def:C-auxset}
-\leanhead{\lean{IsAuxiliary}、\lean{CoeffRing}}{KeyTheorems/GoodTwists/Auxiliary/PrimeSets.lean:22、NumberTheory/NumberFields/General/NumberTheory/CoefficientRings.lean:115}
+\leanhead{\lean{IsAuxiliary}、\lean{CoeffRing}}{KeyTheorems/GoodTwists/Auxiliary/PrimeSets.lean:23、NumberTheory/NumberFields/General/NumberTheory/CoefficientRings.lean:117}
 $S_0$ を、$E$ の有限素点の有限集合で、$p$ の上の素点をすべて含むもの、$g_0 \in \Gamma_E$ を、$S_0$ の、$p$ と素な素点での惰性群の元、$\mathcal{O}$ を、$\mathbb{Q}_p$ の有限次ガロア拡大の整数環とする。$E$ の有限素点の有限集合 $Q$ が、\textbf{$S_0$ について補助的}とは：すべての $w \in Q$ について、$\mathrm{N}w$ は素数、$w \notin S_0$、$\bar{w} \notin S_0$、$\bar{w} \notin Q$。
 \end{definition}
 
 \begin{definition}[セルマーのデータ]\label{def:C-selmerdatum}
-\leanhead{\lean{SelmerDatum}、\lean{SelmerDatum.β}}{KeyTheorems/GoodTwists/Selmer/SelmerData.lean:110、KeyTheorems/GoodTwists/Selmer/SelmerData.lean:186}
+\leanhead{\lean{SelmerDatum}、\lean{SelmerDatum.β}}{KeyTheorems/GoodTwists/Selmer/SelmerData.lean:112、KeyTheorems/GoodTwists/Selmer/SelmerData.lean:188}
 $S_0$、$g_0$、$\mathcal{O}$ についての\textbf{セルマーのデータ} $T$ とは、次の組である。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 格子 $T = \mathcal{O}^n$（$n \ge 1$）と、連続な作用 $\rho : \Gamma_E \to M_n(\mathcal{O})$。$S_0$ の部分集合 $S$（$p$ の上の素点を含む）の外で、不分岐。
@@ -5598,7 +5598,7 @@ $S_0$、$g_0$、$\mathcal{O}$ についての\textbf{セルマーのデータ} $
 \end{definition}
 
 \begin{definition}[スティッケルベルガーの系]\label{def:C-stickelberger}
-\leanhead{\lean{StickelbergerSystem}、\lean{StickelbergerSystem.β}}{KeyTheorems/GoodTwists/Selmer/StickelbergerSystems.lean:233、KeyTheorems/GoodTwists/Selmer/StickelbergerSystems.lean:268}
+\leanhead{\lean{StickelbergerSystem}、\lean{StickelbergerSystem.β}}{KeyTheorems/GoodTwists/Selmer/StickelbergerSystems.lean:248、KeyTheorems/GoodTwists/Selmer/StickelbergerSystems.lean:283}
 $S_0$、$g_0$ についての\textbf{スティッケルベルガーの系} $Y$ とは：連続な指標 $\vartheta : \Gamma_E \to \bar{\mathbb{Q}}_p^\times$（$S_0$ の外で不分岐、$\vartheta(g_0) \ne 1$）、整数の有限列（指数）、素点の有限集合 $Q$ ごとの、類群 $\mathrm{Cl}_Q$ の群環（係数は $\bar{\mathbb{Z}}_p$）の元 $\Theta_Q$、の組で
 \begin{itemize}[nosep]
 \item 自明な指標での $\Theta_\emptyset$ の値は $0$ でない。
@@ -5609,7 +5609,7 @@ $S_0$、$g_0$ についての\textbf{スティッケルベルガーの系} $Y$ �
 セルマーのデータは、ガロア表現の側の対象、スティッケルベルガーの系は、$L$ 値の側の対象（ひねった $L$ 値を、指標での値として与える、群環の元）である。$\beta_T$ と $\beta$ は、ひねる前から決まっている数である。
 
 \begin{theorem}[ひねりの定理、一般の形]\label{thm:C-twistgeneral}
-\leanhead{\lean{exists_anticyclotomic_twist}、\lean{IsSmallTwist}、\lean{TwistedLengthLe}、\lean{IsTorsionLevel}}{KeyTheorems/GoodTwists/Selmer/GeneralTheorem.lean:423、KeyTheorems/GoodTwists/Selmer/GeneralTheorem.lean:73、KeyTheorems/GoodTwists/Selmer/Line.lean:160、KeyTheorems/GoodTwists/Selmer/Line.lean:518}
+\leanhead{\lean{exists_anticyclotomic_twist}、\lean{IsSmallTwist}、\lean{TwistedLengthLe}、\lean{IsTorsionLevel}}{KeyTheorems/GoodTwists/Selmer/GeneralTheorem.lean:425、KeyTheorems/GoodTwists/Selmer/GeneralTheorem.lean:75、KeyTheorems/GoodTwists/Selmer/Line.lean:162、KeyTheorems/GoodTwists/Selmer/Line.lean:520}
 $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、有限個のセルマーのデータ $(T_i)_{i \in I}$ と、有限個のスティッケルベルガーの系 $(Y_k)_{k \in K}$ を取る。$\mathcal{O}$ は十分大きいとする（ある $M > \beta_{T_i} + 1$ について、剰余体の位数が $2\,\mathrm{rk}(T_i)\cdot\mathrm{len}(\mathcal{O}/p^M) + 1$ より大きい）。$m \ge 1$、$\varepsilon > 0$ とする。このとき、$S_0$ について補助的な集合 $Q$ と、指標 $\psi : \Gamma_E \to \bar{\mathbb{Q}}_p^\times$ があって、$\chi = \psi^j$（$1 \le j \le m$）のどれについても、次が成り立つ。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item $\chi$ は、$U(1)$ のイデール類指標（$Q$ で馴分岐、$p$ の上で自明）から、$y \mapsto y/\bar{y}$ で来る。位数は $p$ の冪。$Q$ の各素点で、惰性群の上で自明でない。
@@ -5637,7 +5637,7 @@ $S_0$、$g_0$、$\mathcal{O}$ を定義~\ref{def:C-auxset} のとおりとし、
 流れの (c) である。設定は、持ち上げ一つ：対 $O$（階数 $r'$ の空間 $W$ から、階数 $n'$ の定値の空間 $V$ へ。$t' = n' - r'$）、素数 $p$ と $\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、ひねり $\vartheta$。$\mathcal{A}(V)$ を、$V$ の上の形式の空間とする。出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。証明は読んでいない（下の「仕組み」は、ファイルの冒頭の解説による）。
 
 \begin{definition}[射影の分母]\label{def:C-denominatorLe}
-\leanhead{\lean{DenominatorLe}、\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:31、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:125、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:106}
+\leanhead{\lean{DenominatorLe}、\lean{DescentPair.IsOrthogonalToFalseLifts}、\lean{DescentPair.falseLiftsAt}}{AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean:37、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:133、AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean:114}
 $\mathcal{Z} \subset \mathcal{A}(V)$ を部分空間、$e_0$ を、選んだ素点の剰余体の上の群 $\prod_wGL_{r'}(k_w)$ の群環の元、$\beta \in \mathbb{R}$ とする。
 \begin{itemize}[nosep]
 \item $w$ を、$E$ の分裂する有限素点（$\bar{w} \ne w$）で、レベルの外のものとする。$w$ での\textbf{偽の持ち上げ}の空間は
@@ -5688,7 +5688,7 @@ $\vartheta$ が、悪い素点について補助的で、分岐が $\mathrm{ram}
 \end{theorem}
 
 \begin{theorem}[分母の上界、出口の形]\label{thm:C-ribetexit}
-\leanhead{\lean{denominatorLe_projectionDenominatorValuationBound_of_admissibleData}、\lean{denominatorLe_projectionDenominatorValuationBound}}{New/LowerBound/RegularFamily/DenominatorForLifts.lean:343、KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:455}
+\leanhead{\lean{denominatorLe_projectionDenominatorValuationBound_of_admissibleData}、\lean{denominatorLe_projectionDenominatorValuationBound}}{New/LowerBound/RegularFamily/DenominatorForLifts.lean:346、KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean:457}
 $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamificationAllowance}）、$\mathcal{Z}$ が、セルマー群の長さの上界を
 \[
   \mathrm{sel}_p \;=\; (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}
@@ -5737,7 +5737,7 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamifi
 \textbf{Lean の側。}良いひねりのまとまりの中を、データを取らない形にする依頼を出した（候補 122）。(a)、(c) の述語と定理を、「持ち上げ一つと、その周りの数と不等式」の構造体の上に書き直し、データへの当てはめは、下界の側で行う。出口は、$\mathrm{sel}$ と $\mathrm{ram}$ を分けたままの形（定理~\ref{thm:C-ribet}）で渡すのがよい。
 
 \begin{interpretation}[補助の素点と、「ほぼ自由」：何のために使うか]\label{int:C-auxfree}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}主張と、ファイルの冒頭の注釈を読んだ（\src{Lib/GaloisRep/TaylorWiles.lean}、\src{New/GoodTwists/AuxiliaryHecke/}）。証明は読んでいない。筋は、注釈からの読み。}}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}主張と、ファイルの冒頭の注釈を読んだ（\src{GaloisRepresentations/Selmer/GaloisRep/TaylorWiles.lean}、\src{KeyTheorems/GoodTwists/AuxiliaryHecke/}）。証明は読んでいない。筋は、注釈からの読み。}}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{形式化されているもの。}テイラー・ワイルズの「補助の素点」の技法の一部の、この設定での変種である。定値のユニタリ群の上の、整な保型形式の格子と、それを保つ（閉じた、整な）ヘッケ環。$E$ で分裂し、剰余体の位数が $m$ を法として $1$ の素点 $w_j$（補助の素点）でレベルを上げた空間に、剰余体の上の $GL_N$ の積の有限部分群 $\Delta$ が作用する。主張は
 \[
@@ -5758,7 +5758,7 @@ $\vartheta$ の分岐が $\mathrm{ram}_p = 2^{-p}$ 以下で（\lean{twistRamifi
 良いひねりの条件は、保型形式の側の言葉（$L$ 値の比、射影の分母）で述べてある。証明は、それを、ガロア表現の側の言葉（群環の元の値、セルマー群の長さ）に直して行う。両方の言葉が、一つの主張に出てくる定理を、ここに並べる。主張と docstring は読んだ。証明は読んでいない。
 
 \begin{theorem}[$L$ 値の比は、群環の元の、指標での値である]\label{thm:C-bridge-L}
-\leanhead{\lean{exists_stickelbergerSystem_β_le_and_norm_eq}、\lean{CriticalPair.stickelbergerChar}}{New/LowerBound/RegularFamily/Twisting/LValueSystems.lean:325、New/LowerBound/RegularFamily/Twisting/LValueSystems.lean:52}
+\leanhead{\lean{exists_stickelbergerSystem_β_le_and_norm_eq}、\lean{CriticalPair.stickelbergerChar}}{New/LowerBound/RegularFamily/Twisting/LValueSystems.lean:356、New/LowerBound/RegularFamily/Twisting/LValueSystems.lean:65}
 $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(\nu, z)$ を分岐した組、$\delta \in \{\pm1\}$、$w$ を、選んだ素点で $p$ の上にないもの、$g_0$ を、$w$ での馴分岐の惰性の生成元とする。このとき、$g_0$ についてのスティッケルベルガーの系 $Y$（定義~\ref{def:C-stickelberger}。群環の元 $\Theta_Q$ の族）があって
 \begin{enumerate}[label=(\arabic*),nosep]
 \item 系の数は $\beta_Y \le v\bigl(1(\Theta_\emptyset)\bigr) + 4\,v(\mathrm{N}w - 1)$。
@@ -5779,7 +5779,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$(\nu, z)$ を�
 \end{lemma}
 
 \begin{lemma}[ひねりの定理の結論を、リベの方法の仮定の形に]\label{lem:C-bridge-sel}
-\leanhead{\lean{SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe}}{KeyTheorems/GoodTwists/Selmer/DivisibleTwists.lean:154}
+\leanhead{\lean{SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe}}{KeyTheorems/GoodTwists/Selmer/DivisibleTwists.lean:156}
 $R$ を、$E$ のガロア群の $p$ 進表現、$T$ を、セルマーのデータ（定義~\ref{def:C-selmerdatum}）で、その表現が $\bar{\mathbb{Q}}_p$ の上で $R$ と共役、局所の条件がクリスタリンなものとする。$Q$ が補助的で、$\psi$ が $Q$ についての指標、十分大きいすべての係数の環で $\mathrm{len}\,\mathrm{Sel}_Q(T\psi) \le b$ なら、十分大きいすべての係数の環で、$\psi R$ の中の格子で、可除な係数のセルマー群の長さが $b$ 以下のものがある（持ち上げの生成元の条件 (5)。定義~\ref{def:C-liftgen}）。
 \end{lemma}
 
@@ -5832,7 +5832,7 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
 \end{definition}
 
 \begin{lemma}[$G$ の三つの性質]\label{lem:C-G}
-\leanhead{\lean{normalizedMainPairReciprocal_mul_ratio}、\lean{norm_map_normalizedMainPairReciprocal_one_le}、\lean{norm_padic_normalizedMainPairReciprocal_le}}{New/LowerBound/HeckeValues/MainPairReciprocal.lean:71、New/LowerBound/HeckeValues/MainPairReciprocal.lean:100、New/LowerBound/HeckeValues/MainPairReciprocal.lean:122}
+\leanhead{\lean{normalizedMainPairReciprocal_mul_ratio}、\lean{norm_map_normalizedMainPairReciprocal_one_le}、\lean{norm_padic_normalizedMainPairReciprocal_le}}{New/LowerBound/HeckeValues/MainPairReciprocal.lean:86、New/LowerBound/HeckeValues/MainPairReciprocal.lean:113、New/LowerBound/HeckeValues/MainPairReciprocal.lean:128}
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{等式。}すべての $\vartheta \in \mathrm{Tw}$ で $G(\vartheta)\cdot\varrho(\nu, z; \vartheta) = G(1)$。
 \item \textbf{無限素点。}$|\sigma(c_0)| \le \exp\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)$（$\forall\,\sigma$）なら、すべての $\sigma \in \mathrm{Aut}\,\mathbb{C}$ で

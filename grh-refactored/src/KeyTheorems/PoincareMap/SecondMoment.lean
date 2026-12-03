@@ -16,9 +16,11 @@ Hilbert–Schmidt norms of the translated operators.
 Source: new. The second moment of the Poincaré map, shown for this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -30,7 +32,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 
 
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 /-- The factor obtained by solving the inequality for the sum over the maximizing fixer.
 Its open elements contribute at most `1 + 4 / b ^ 4` times the main term, while the non-open
@@ -131,7 +133,7 @@ end PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 section Moments
 
@@ -220,7 +222,7 @@ of `W(y) ⊗ W(γ⁻¹ y)^*` against cutoffs (`h_c` represents the class `c`). T
 `∑ ‖P_s‖² ≤ secondMomentFactor b · 𝒟_main` in Hilbert–Schmidt norm, the sum being over all `s` in `Ḡ`. Here
 `b = S.b ≥ 1000` is the size parameter of `S`, and `𝒟_main = S.mainSecondMoment` is the square of
 the dimension of the source divided by the product of `S.besselDegree` (the product of the degree
-constants of the local Bessel systems) and `New.mass` (the sum of `1 / #Aut` over the genus of the
+constants of the local Bessel systems) and `UnitaryGroups.mass` (the sum of `1 / #Aut` over the genus of the
 standard lattice). -/
 theorem HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le [WeilData E] (hP : S.HasAmplitudeBlocks ρ P)
     (h_bessel_bounds : S.HasBesselLocalBounds)

@@ -9,13 +9,15 @@ This file defines the functor represented by an object and the map to the base r
 a functor of points. It includes the functor of points of a scheme over an affine base.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
 open CategoryTheory AlgebraicGeometry Spec
 
-namespace New.Variety
+namespace Existence.Variety
 
 variable {C : Type 1} [Category.{0, 1} C]
 
@@ -75,6 +77,6 @@ lemma baseRingMap_map {B' : CommRingCat} (f : B ⟶ B') (x : X.obj B) :
     baseRingMap s (X.map (X := B) (Y := B') f x) = baseRingMap s x ≫ f := by
   simp [baseRingMap, NatTrans.naturality_apply, reprBy_map_down]
 
-end New.Variety
+end Existence.Variety
 
 end

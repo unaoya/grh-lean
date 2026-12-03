@@ -11,6 +11,8 @@ At a marked prime, the local Hecke action preserves the space of source forms.
 A full mark gives zero collision sum and bounds the cost of the low columns.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

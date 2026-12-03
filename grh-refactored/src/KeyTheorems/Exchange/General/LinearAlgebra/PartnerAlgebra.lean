@@ -8,19 +8,19 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 
 This file develops linear algebra over a subring `O` of a commutative ring `R`, for the local
 computations with partner functions. The index set `n` is split by `e : b ⊕ a ≃ n`. For
-`k ∈ GL n R`, `New.firstCols e k` is the matrix of the columns `b` of `k`, and
-`New.invLastRows e k`, `New.invFirstRows e k` are the matrices of the rows `a` and `b` of `k⁻¹`.
+`k ∈ GL n R`, `MatrixAlgebra.firstCols e k` is the matrix of the columns `b` of `k`, and
+`MatrixAlgebra.invLastRows e k`, `MatrixAlgebra.invFirstRows e k` are the matrices of the rows `a` and `b` of `k⁻¹`.
 
 ## Main definitions and results
 
-* `Exchange.AreMatched`: two functions `Φ`, `Ψ` supported on the blocks `New.invLastRows e k` and
-  `New.firstCols e k` of `k ∈ GL n O`, whose values differ by the factor `χ (det k)`.
-* `New.IsPrimitiveMatrix.mul_iff`: for primitive `y`, the matrix `y * x` is primitive exactly if `x`
+* `Exchange.AreMatched`: two functions `Φ`, `Ψ` supported on the blocks `MatrixAlgebra.invLastRows e k` and
+  `MatrixAlgebra.firstCols e k` of `k ∈ GL n O`, whose values differ by the factor `χ (det k)`.
+* `MatrixAlgebra.IsPrimitiveMatrix.mul_iff`: for primitive `y`, the matrix `y * x` is primitive exactly if `x`
   is primitive.
-* `New.exists_firstCols_eq_mul`: multiplying `firstCols e k` by an element of `GL b O` and
+* `MatrixAlgebra.exists_firstCols_eq_mul`: multiplying `firstCols e k` by an element of `GL b O` and
   `invLastRows e k` by an element of `GL a O` gives the blocks of another element of `GL n O`,
   whose determinant is computed.
-* `New.IsValuationPair.exists_firstCols_iff`: if `New.IsValuationPair O` holds, the primitive
+* `MatrixAlgebra.IsValuationPair.exists_firstCols_iff`: if `MatrixAlgebra.IsValuationPair O` holds, the primitive
   matrices are the `firstCols e k` with `k` in `GL n O`.
 * `Exchange.AreMatched.lift_of_reduction`: partners over `R` lift along a surjective local homomorphism
   `O → R`; here `O` is a subring of another ring `F`.
@@ -28,12 +28,12 @@ computations with partner functions. The index set `n` is split by `e : b ⊕ a 
   functions.
 
 Notions from other files:
-* `New.intGL n O`: the group `GL n O` as a subgroup of `GL n R`.
-* `New.IsPrimitiveMatrix O y`: the matrix `y` and some left inverse of it have entries in `O`.
-* `New.HasLeftInv X`: the matrix `X` has a left inverse over `R`.
-* `New.liftIntegralFn π f`: the function that is `f` at the image under `π` of a matrix over `O`
+* `MatrixAlgebra.intGL n O`: the group `GL n O` as a subgroup of `GL n R`.
+* `MatrixAlgebra.IsPrimitiveMatrix O y`: the matrix `y` and some left inverse of it have entries in `O`.
+* `MatrixAlgebra.HasLeftInv X`: the matrix `X` has a left inverse over `R`.
+* `MatrixAlgebra.liftIntegralFn π f`: the function that is `f` at the image under `π` of a matrix over `O`
   and zero at every other matrix.
-* `New.IsValuationPair O`: for all `u`, `v` in `R` there is an idempotent `ε` in `O` such that `u`
+* `MatrixAlgebra.IsValuationPair O`: for all `u`, `v` in `R` there is an idempotent `ε` in `O` such that `u`
   and `v` are `O`-multiples of `(1 - ε) u + ε v`.
 
 ## Relation to the literature
@@ -44,9 +44,10 @@ KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm.
 Known; see `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm` for sources.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
@@ -222,7 +223,7 @@ variable {R a b n : Type} [CommRing R] [Fintype a] [Fintype b] [Fintype n] [Deci
 /-- Let `π : O → R` be a surjective local homomorphism from a subring `O` of `F`, and let `χ'` agree
 with `χ ∘ π` on the units of `O`. If `Φ`, `Ψ` are partners for `χ` over all of `R` (supported on the
 rows `a` of `k⁻¹` and the columns `b` of `k` for `k ∈ GL n R`, with values differing by the
-factor `χ (det k)`), then their lifts `New.liftIntegralFn` (read through `π` on matrices over `O`,
+factor `χ (det k)`), then their lifts `MatrixAlgebra.liftIntegralFn` (read through `π` on matrices over `O`,
 zero on other matrices) are partners for `χ'` over `O`. -/
 lemma lift_of_reduction {e : b ⊕ a ≃ n} {χ : MulChar R ℂ} {Φ : Matrix a n R → ℂ}
     {Ψ : Matrix n b R → ℂ} {F : Type} [CommRing F] {O : Subring F} (π : O →+* R)

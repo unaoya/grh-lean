@@ -8,38 +8,41 @@ public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.TorusModel
 
 From a complex point of a family of abelian schemes back to linear algebra: an object `x` over `ℂ`
 with structure map `Φ v₀` (the complex embedding of `E` at the fixed infinite place `v₀`) on `𝓞 E`
-and a full structure `e` (a trivialisation of all torsion, `New.ThetaObject.FullLevelStructure`) is
+and a full structure `e` (a trivialisation of all torsion, `Existence.ThetaObject.FullLevelStructure`) is
 a complex torus described by an adelic frame `g` and a reflection `ℓ`.
 
-* `New.Variety.exists_torusModel`: a polarised period map on `ℂ^d` for `(g, ℓ)` and a model of `x`
+* `Existence.Variety.exists_torusModel`: a polarised period map on `ℂ^d` for `(g, ℓ)` and a model of `x`
   on it whose torsion points are those of `e`, with `ℓ` a reflection.
-* `New.Variety.exists_torusModel_of_isPeriodMap`: the same model on a given period map `Q` whose
+* `Existence.Variety.exists_torusModel_of_isPeriodMap`: the same model on a given period map `Q` whose
   exponential lifts the torsion points of `e`; the frame is found from the Weil pairing of `e`.
 
-`New.ThetaObject.TorusModel` is a model of `x` on a given polarised period map `Q`
-(`New.ThetaTori.PeriodMap`). It is a uniformisation of `x.groupScheme` whose kernel is the period
+`Existence.ThetaObject.TorusModel` is a model of `x` on a given polarised period map `Q`
+(`Existence.ThetaTori.PeriodMap`). It is a uniformisation of `x.groupScheme` whose kernel is the period
 lattice.
 
 Notions from other files:
-* `New.ψf`: the additive character of the finite adeles with ψ_f(x) = exp(2πi Tr_{E/ℚ}(a)) for any a
+* `NumberFields.ψf`: the additive character of the finite adeles with ψ_f(x) = exp(2πi Tr_{E/ℚ}(a)) for any a
   in E with x − a integral. In the code `𝐞 t` is exp(2πi t).
-* `New.ThetaObject.groupScheme`: The group scheme with O_E-action of an object x over S: the
+* `Existence.ThetaObject.groupScheme`: The group scheme with O_E-action of an object x over S: the
   pull-back of the abelian scheme of the family along x : S → base.
-* `New.ThetaObject.baseHom`: For an object x over Spec R, the ring homomorphism O_E → R induced by x
+* `Existence.ThetaObject.baseHom`: For an object x over Spec R, the ring homomorphism O_E → R induced by x
   and the structure morphism of the base of the family to Spec O_E.
-* `New.ThetaObject`: An object of the family X over a scheme T: a morphism from T to the base of X.
+* `Existence.ThetaObject`: An object of the family X over a scheme T: a morphism from T to the base of X.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open CategoryTheory NumberField Matrix FourierTransform LinearMap BilinForm Complex OrzechProperty
   Submodule ContinuousLinearMap Circle RingOfIntegers Finset
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 /- `x` is an object over `ℂ` of the family `X` over `Z`, and `e` is a full structure on it. -/
 variable {E : Type} [Field E] [CMBase E] {D : PEL E} {Z : AlgebraicGeometry.Scheme}
@@ -470,4 +473,4 @@ lemma exists_torusModel
     h_lat
   exact ⟨g, _, abelianDim E D.Index, period, model, h_model, (Y · v₀), η', h_two, rfl⟩
 
-end New.Variety
+end Existence.Variety

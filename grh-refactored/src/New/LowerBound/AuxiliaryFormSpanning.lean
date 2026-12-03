@@ -10,6 +10,8 @@ public import New.ThetaLift.LowerRow.RowChain
 # Integral twists and norm bounds for auxiliary forms
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula

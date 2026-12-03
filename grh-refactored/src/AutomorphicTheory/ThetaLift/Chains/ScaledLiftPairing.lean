@@ -6,11 +6,13 @@ public import AutomorphicTheory.ThetaLift.Weil.Lift
 # Period pairing for a scaled theta lift and its transpose
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open MeasureTheory Space
 
@@ -40,6 +42,6 @@ lemma IsArrow.integral_mul_smul_formLift_swap
       change a * (f g * formLift K.swap ε' ε v z g) = (a * formLift K.swap ε' ε v z g) * f g
       rw [mul_comm (f g), mul_assoc]
 
-end New
+end ThetaLift
 
 end

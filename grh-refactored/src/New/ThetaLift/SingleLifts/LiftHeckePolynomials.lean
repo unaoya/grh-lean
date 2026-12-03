@@ -11,6 +11,8 @@ Apply the eigensystem decomposition to the lift from the principal-level forms a
 that its image is killed by the Hecke operator at the lift root.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

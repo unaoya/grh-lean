@@ -13,9 +13,10 @@ Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divis
 this proof.
 -/
 
+open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
@@ -39,7 +40,7 @@ subgroup of `GL_k(W)` with blocks `r` and `k - r` occurs, and there are no more 
 weights `b` pair forms, with `b * b' = p ^ (N c₀)` for `c₀ = T.multinomialExponent k` (`hb`), and
 `u` assigns to each edge an invertible matrix on `O ^ H`. Let `A` be the restriction to edges,
 followed by the pairing with the functions restricted to the dual edges. Then the image of `A` plus
-`p ^ m O ^ (V × exponents)` has colength dividing `p ^ l` (`New.ColengthDvd`) with `l` at most
+`p ^ m O ^ (V × exponents)` has colength dividing `p ^ l` (`MatrixAlgebra.ColengthDvd`) with `l` at most
 `c_div + 2 N c₀ + θ m` times `|V × exponents|`, where `c_div = divisorConstant N T.P k n r`. -/
 lemma colengthDvd_range_pairingMap_mul_edgeRestriction {N k n : ℕ} {W O : Type} [NeZero N]
     [CommRing W] [IsLocalRing W] [CommRing O] [IsDomain O] [ValuationRing O] [CharZero O]

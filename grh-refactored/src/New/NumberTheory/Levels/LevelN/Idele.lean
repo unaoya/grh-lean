@@ -5,6 +5,8 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Squar
 
 /-! # The principal idele at level N -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

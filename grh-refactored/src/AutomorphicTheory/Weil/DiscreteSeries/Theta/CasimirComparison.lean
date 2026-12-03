@@ -38,9 +38,18 @@ First occurrence for the dual pairs (U(p,q), U(r,s)), Canad. J. Math. 51 (1999),
 See also `AutomorphicTheory.Weil.DiscreteSeries.Theta.LocalCorrespondence`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+namespace DiscreteSeries.HCParam.HasGap
+end DiscreteSeries.HCParam.HasGap
+namespace DiscreteSeries.GlModule
+end DiscreteSeries.GlModule
+
 @[expose] public section
 
-namespace New
+namespace Weil
 
 open Finset Fock
 open Fintype (card)
@@ -106,9 +115,10 @@ theorem sum_twoRho_eq_zero (l : n → ℤ) (r : n → n → Prop) [DecidableRel 
   refine sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ ?_
   simp only [Iff.intro (hr j i) (hr i j)]
 
+open DiscreteSeries.HCParam DiscreteSeries.HCParam.HasGap in
 /-- For a parameter `l = 2λ` with a gap (distinct entries of the parity of `n - 1`, those of
 different signs `ε` far apart), the lowest K-type and `λ` have the same sum of entries. -/
-theorem HCParam.HasGap.two_mul_sum_lowestKType {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
+theorem _root_.DiscreteSeries.HCParam.HasGap.two_mul_sum_lowestKType {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
     (hg : l.HasGap h) : 2 * ∑ i : n, l.lowestKType i = ∑ i : n, l i := by
   have h_noncompact : ∑ i, twoRho l (fun i j ↦ ε i ≠ ε j) i = 0 :=
     sum_twoRho_eq_zero l _ fun i j ↦ Ne.symm
@@ -116,11 +126,12 @@ theorem HCParam.HasGap.two_mul_sum_lowestKType {ε : n → ℤˣ} {l : HCParam �
     sum_twoRho_eq_zero l _ fun i j ↦ Eq.symm
   simp [mul_sum, two_mul_lowestKType hg, sum_sub_distrib, sum_add_distrib, h_noncompact, h_compact]
 
+open DiscreteSeries.HCParam DiscreteSeries.HCParam.HasGap in
 /-- Let `l = 2λ` be a parameter with a gap (distinct entries of the parity of `n - 1`, those of
 different signs far apart), with Casimir value `κ = |λ|² - |ρ|²` and lowest K-type `μ`. For any
 scalar `w`, the value with the centre `w` removed, `κ - 2w ∑ μ_a + n w²`, is
 `∑ (λ_a - w)² - n (n² - 1) / 12`, where `n` is the number of entries. -/
-theorem HCParam.HasGap.casimirValue_sub_centre {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
+theorem _root_.DiscreteSeries.HCParam.HasGap.casimirValue_sub_centre {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
     (hg : l.HasGap h) (w : ℂ) :
     l.casimirValue - 2 * w * ∑ a : n, (l.lowestKType a : ℂ) + card n * w ^ 2 =
       ∑ a : n, (l a / 2 - w) ^ 2 - (card n * (card n ^ 2 - 1) / 12 : ℂ) := by
@@ -251,16 +262,18 @@ theorem sum_mul_eq_normal_order (x d : R → C → A)
   rw [sum_add_scalar_mul_add_scalar fun a b ↦ ∑ c, x a c * d b c, h_quartic]
   module
 
+open DiscreteSeries.GlModule in
 /-- The Casimir element with the centre `w` removed: it is formed with `E_ab - w δ_ab` in place of
 `E_ab`. -/
-noncomputable def GlModule.centredCasimir {M : Type*} [AddCommGroup M] [Module ℂ M]
+noncomputable def _root_.DiscreteSeries.GlModule.centredCasimir {M : Type*} [AddCommGroup M] [Module ℂ M]
     (ρ : GlModule R M) (w : ℂ) : Module.End ℂ M :=
   ∑ a : R, ∑ b : R, (ρ.E a b - if a = b then w • 1 else 0) * (ρ.E b a - if b = a then w • 1 else 0)
 
+open DiscreteSeries.GlModule in
 /-- On a vector of weight `ν`, the Casimir element with the centre `w` removed is
 `Ω - 2w ∑ ν_a + n w²`, where `n = card R`. Here `Ω = ρ.casimirK 1` is the full Casimir element
 `∑ E_ab E_ba`: all signs are `1`, so every pair of indices counts. -/
-theorem GlModule.centredCasimir_apply {M : Type*} [AddCommGroup M] [Module ℂ M]
+theorem _root_.DiscreteSeries.GlModule.centredCasimir_apply {M : Type*} [AddCommGroup M] [Module ℂ M]
     (ρ : GlModule R M) (w : ℂ) {ν : R → ℤ} {v : M} (hv : ∀ a : R, ρ.E a a v = (ν a : ℂ) • v) :
     ρ.centredCasimir w v =
       ρ.casimirK 1 v - (2 * w * ∑ a : R, (ν a : ℂ)) • v + (card R * w ^ 2) • v := by
@@ -452,4 +465,4 @@ theorem IsMatch.centred_casimirValue_eq {T : FockDualPair ε ε' ι} {l : HCPara
 
 end Casimir
 
-end New
+end Weil

@@ -18,6 +18,8 @@ The near-isometry and second-moment contributions give a common error. A range
 identity relates the two nonzero normalizations of the translated projection on ramified forms.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

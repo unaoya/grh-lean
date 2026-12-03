@@ -9,22 +9,22 @@ public import GaloisRepresentations.Existence.Shimura.IntegralModel.FamilyFromPo
 /-!
 # Existence of a universal theta family over a smooth projective base
 
-`New.Variety.ThetaNull.nonempty_universalFamily` shows, when `R` is a localization of `𝓞 E` at a
+`Existence.Variety.ThetaNull.nonempty_universalFamily` shows, when `R` is a localization of `𝓞 E` at a
 submonoid of non-zero-divisors and every maximal ideal of `R` lies over a good prime for `D`
-(`IsGoodOver D R`), that the type `New.Variety.UniversalFamily D R` of universal objects is
+(`IsGoodOver D R`), that the type `Existence.Variety.UniversalFamily D R` of universal objects is
 nonempty. A universal object is a family of theta-embedded abelian schemes for the PEL data `D`
-(`New.ThetaFamily`) over a projective `R`-scheme that is smooth of relative dimension
+(`Existence.ThetaFamily`) over a projective `R`-scheme that is smooth of relative dimension
 `card D.Index - 1`. Its fibres at a dense set of complex points are the theta tori
-(`New.ThetaTori.ThetaTorus`) of all analytic families (`New.Variety.AnalyticFamily`). Its
+(`Existence.ThetaTori.ThetaTorus`) of all analytic families (`Existence.Variety.AnalyticFamily`). Its
 uniformisations are holomorphic in the parameter and in the fibre.
 
 The base is the reduced closure of the theta coordinates of the level points in a product of
-projective spaces. `New.Variety.exists_thetaFamily_of_points` puts a family on it, using good
+projective spaces. `Existence.Variety.exists_thetaFamily_of_points` puts a family on it, using good
 reduction at the level points. Smoothness comes from the immersion of the balls and the tangent
 bound.
 
 Notions from other files:
-* `New.ThetaObject.TorusModel`: a model of a fibre of the family on the complex torus of a polarised
+* `Existence.ThetaObject.TorusModel`: a model of a fibre of the family on the complex torus of a polarised
   period map, with its uniformisation and its theta functions `θ`.
 * `LineBundle.IsHomogeneousCoords L t v`: `v` are homogeneous coordinates of the point `t` for `L`:
   `t` lies in the chart `j` of `L` exactly when `v j` is a unit, and there the transition function
@@ -42,18 +42,21 @@ Notions from other files:
 Known result: Moduli of abelian varieties by theta values via theta-null embedding and universal
 family. Here the base is the closure of the theta values at the level points of PEL tori, not a
 locus cut out by quartic relations; the family on it comes from
-`New.Variety.exists_thetaFamily_of_points`. Source: D. Mumford, On the equations defining abelian
+`Existence.Variety.exists_thetaFamily_of_points`. Source: D. Mumford, On the equations defining abelian
 varieties II, Invent. Math. 3 (1967) 75-135; theta groups in part I, Invent. Math. 1 (1966) 287-354.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Limits NumberField IsLocalRing RingHom New ThetaObject Obj
+open CategoryTheory AlgebraicGeometry Limits NumberField IsLocalRing RingHom ThetaObject Obj
   LineBundle ThetaTori Over ProjSpace FaithfulSMul Ideal IsPrime PeriodMap And
 
 noncomputable section
 
-namespace New.Variety.ThetaNull
+namespace Existence.Variety.ThetaNull
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 /-- The datum `D` is good at every closed point of `Spec R`: for each maximal ideal `m` of the
 `𝓞 E`-subalgebra `R` of `E`, the datum `D` is good at the contraction of `m` to `𝓞 E`. -/
@@ -90,7 +93,7 @@ def HasPeakCharts {E : Type} [Field E] [CMBase E] {D : PEL E} {S : Scheme} {A : 
 `v (#T) = 1`. Let `p ω` be the theta coordinates of the level point `ω` of `x`, taken at its lift
 `x.torsionLift ω` to `V`, divided by the nonzero coordinate `i ω`, and let their residues be
 homogeneous coordinates, for `c ω`, of the closed point of `α`. Then the charts of the `c ω` cover
-that point in the pattern of the largest theta constants (`New.Variety.ThetaNull.HasPeakCharts`). -/
+that point in the pattern of the largest theta constants (`Existence.Variety.ThetaNull.HasPeakCharts`). -/
 private lemma hasPeakCharts_of_hasGoodReduction {E V : Type} [Field E] [CMBase E]
     [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ}
     (x : ThetaTorus D g ℓ V) {v : Valuation ℂ NNReal}
@@ -132,9 +135,9 @@ private lemma hasPeakCharts_of_hasGoodReduction {E V : Type} [Field E] [CMBase E
 prime of `𝓞 E` below the maximal ideal is good for `D`. Let each bundle `c ω` be a linear system,
 and let the theta coordinates of the level point `ω` of `x` be homogeneous coordinates of the
 generic point of `α` for `c ω`. Then at the closed point of `α` the bundles `c` cut out some set `Z`
-(`New.Variety.ThetaNull.IsCutOutAt`): in each chart, the ideal of `Z` is cut out by the affine
+(`Existence.Variety.ThetaNull.IsCutOutAt`): in each chart, the ideal of `Z` is cut out by the affine
 coordinates there, with ranks `thetaRanks`. Also, their charts cover that point in the pattern of
-the largest theta constants (`New.Variety.ThetaNull.HasPeakCharts`): for each `s` some `o` puts it
+the largest theta constants (`Existence.Variety.ThetaNull.HasPeakCharts`): for each `s` some `o` puts it
 in chart `k` of `c l` whenever `l + k` is `o`, `-o` or `s - o`. -/
 lemma exists_isCutOutAt_and_hasPeakCharts {E V : Type} [Field E] [CMBase E] [FinComplexSpace V]
     {D : PEL E} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V)
@@ -498,7 +501,7 @@ lemma exists_smooth_near_arc {X : ThetaFamily D C.scheme.left C.toIntegers}
 end ThetaClosure
 
 /-- Existence of the universal family. Let `R` be the localisation of `𝓞 E` at a submonoid of
-non-zero-divisors, and let `D` be good (`New.PEL.IsGoodAt`) at the contraction to `𝓞 E` of every
+non-zero-divisors, and let `D` be good (`Existence.PEL.IsGoodAt`) at the contraction to `𝓞 E` of every
 maximal ideal of `R`. Then there is a theta family (an abelian scheme with `𝓞 E`-action, a line
 bundle with point-separating coordinates and level points) over an `R`-scheme `S`, projective and
 smooth of relative dimension `card D.Index - 1`. It comes with a dense set of complex points indexed
@@ -534,6 +537,6 @@ theorem nonempty_universalFamily {M : Submonoid (𝓞 E)} [IsLocalization M R]
            holomorphic := C.holomorphicAt_uniformisation m hθ
            dense := C.isSeparatingFamily.right }⟩
 
-end New.Variety.ThetaNull
+end Existence.Variety.ThetaNull
 
 end

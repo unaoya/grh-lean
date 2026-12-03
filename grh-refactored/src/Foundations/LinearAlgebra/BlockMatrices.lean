@@ -15,7 +15,7 @@ pairing maps and their associated reverse maps.
 
 noncomputable section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Function Finset Kronecker
 
@@ -62,7 +62,7 @@ def pairingMap (u : Ed → GL H O) (b : L → O) (Q' : Matrix ((H × Ed) × L) E
     Matrix E ((H × Ed) × L) O :=
   Q'ᵀ * edgewise (fun e : Ed ↦ (u e).val) (diagonal b)
 
-/-- The map `Inv` in the direction opposite to `New.pairingMap`. It applies `R'ᵀ`, and then at the
+/-- The map `Inv` in the direction opposite to `MatrixAlgebra.pairingMap`. It applies `R'ᵀ`, and then at the
 edge `e` it applies `(u e)⁻¹` on the factor `O ^ H` and multiplication by `b'` followed by `Av` on
 the factor `O ^ L`. -/
 def nearInverse (u : Ed → GL H O) (Av : Matrix L L O) (b' : L → O)
@@ -97,6 +97,6 @@ lemma pairingMap_mul_nearInverse_apply (u : Ed → GL H O) (Av : Matrix L L O) (
         simp [mul_apply, Fintype.sum_prod_type (α₁ := H × Ed), one_apply, dotProduct, mulVec]
     _ = _ := by simp only [hB]
 
-end New
+end MatrixAlgebra
 
 end

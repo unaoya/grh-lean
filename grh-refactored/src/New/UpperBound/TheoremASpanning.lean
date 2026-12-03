@@ -11,6 +11,8 @@ The ramified source is spanned by integral forms whose projected lifts satisfy
 the archimedean bound for every translate.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

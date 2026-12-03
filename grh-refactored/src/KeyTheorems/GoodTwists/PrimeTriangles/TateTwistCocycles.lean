@@ -8,15 +8,15 @@ public import KeyTheorems.GoodTwists.Ribet.FittingBlock
 # Cocycles of Tate twists: the even part and the triangle cost
 
 This file studies cocycles of `Gal(Ω/E)` with values in a twist `(O/p^ν)(-e)`
-(`New.Selmer.tateTwist`). It shows that the even part of a cocycle lies in the even classes.
+(`Selmer.tateTwist`). It shows that the even part of a cocycle lies in the even classes.
 It shows that a cocycle that obeys the crystalline relations above `p` vanishes on
-`New.Selmer.shaLocalSet`. It also shows that a triangle of primes gives a triangle cost.
+`Selmer.shaLocalSet`. It also shows that a triangle of primes gives a triangle cost.
 
 ## Main definitions and results
 
 * `GoodTwists.Selmer.add_conjGal_mem_evenClasses`: let `e ≠ 0`, and let a cocycle with values in
-  `(O/p^ν)(-e)` be unramified off p, S and S̄ and zero on `New.Selmer.shaLocalSet`. Then its even
-  part `c + c ∘ New.conjGal` lies in `GoodTwists.Selmer.evenClasses`.
+  `(O/p^ν)(-e)` be unramified off p, S and S̄ and zero on `Selmer.shaLocalSet`. Then its even
+  part `c + c ∘ ClassField.conjGal` lies in `GoodTwists.Selmer.evenClasses`.
 * `GoodTwists.Selmer.hasTriangleCost_tateTwist`: let the tame generator family `w j`, with elements `τ j`,
   `φ j` and exponents `ty j`, form a triangle for `g₀` that holds up to `p ^ h`
   (`GoodTwists.Selmer.IsPrimeTriangle`), and let `e < t`. Let `Z` be a module of cocycles with values in
@@ -26,13 +26,13 @@ It shows that a cocycle that obeys the crystalline relations above `p` vanishes 
   cocycles obeying the crystalline relations plus the length of the odd classes.
 
 Notions from other files:
-* `New.Selmer.tateTwist`: the rank-one representation `O(-e)`, given by the power `e` of the inverse
-  `New.Selmer.cyclotomicInv` of the cyclotomic character. `New.conjGal`: the map g ↦ g^c = cgc,
+* `Selmer.tateTwist`: the rank-one representation `O(-e)`, given by the power `e` of the inverse
+  `Selmer.cyclotomicInv` of the cyclotomic character. `ClassField.conjGal`: the map g ↦ g^c = cgc,
   with c the chosen complex conjugation.
-* `New.Selmer.shaLocalSet`: the union of the inertia groups above `p` if `e = 0`; otherwise the
+* `Selmer.shaLocalSet`: the union of the inertia groups above `p` if `e = 0`; otherwise the
   elements of the decomposition groups above `p` with trivial cyclotomic character.
-* `GoodTwists.Selmer.evenClasses`, `New.Selmer.shaOdd`: cocycles in `(O/p^ν)(-e)` with local conditions
-  above `p`. Even classes are invariant under `New.conjGal`; odd classes are unramified off `p` and,
+* `GoodTwists.Selmer.evenClasses`, `Selmer.shaOdd`: cocycles in `(O/p^ν)(-e)` with local conditions
+  above `p`. Even classes are invariant under `ClassField.conjGal`; odd classes are unramified off `p` and,
   if `e ≠ 0`, change sign under it.
 * `GoodTwists.Selmer.IsPrimeTriangle`: a linearly ordered tame generator family `w j` with monotone
   exponents `ty j`. An even class of exponent `ty j` that kills the earlier `τ i`, and the earlier
@@ -51,12 +51,14 @@ Source: new. The even part of cocycles of Tate twists and the triangle cost, sho
 See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 section TateTwistSteps
 

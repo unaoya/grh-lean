@@ -5,11 +5,19 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumCombinations
 
 /-! # Integral vacua and stability of standard data -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open Fintype Space
 
@@ -36,11 +44,16 @@ lemma exists_intVacuum_ne_zero : ∃ x : n → 𝔸f (P.E s), intVacuum V (finVe
     norm_dataInner_self_le fun x ↦ by simpa [intVacuum] using h_zero x
   norm_num [V.dataInner_vacElem_vacElem] at h_le
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
-open New.G Matrix
+open UnitaryGroups.G Matrix
 
 variable {P : Parameters} {s : ℕ}
   {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
@@ -51,7 +64,7 @@ the infinite places and tame parts `ψ`, `ψ'` at the finite ones (`AutChar.HasW
 data for `δ` on the space of maps between the standard definite hermitian spaces `stdSpace E n`,
 `stdSpace E n'` are the combinations, with coefficients `z` such that `‖ιₚ z‖ ≤ 1`, of the
 translates of the integral vacuum (`intVacuum`) by the vectors that `δ` makes integral above `p`.
-The Weil action `New.pairWeil` of a pair `(g, h)` of finite adelic points integral above `p`
+The Weil action `Weil.pairWeil` of a pair `(g, h)` of finite adelic points integral above `p`
 preserves these data. Here `(1, g)` is the adelic point with trivial infinite part and finite part
 `g`. -/
 lemma pairWeil_mem_standardData {a b : AutChar (E P s)}
@@ -77,24 +90,30 @@ lemma pairWeil_mem_standardData {a b : AutChar (E P s)}
   rw [onHom_fin g h]
   exact omega_mem_standardData h_int hf
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
-namespace New
+namespace ThetaFunction
 
 open Finset Space
 
 variable (P : Parameters) {s : ℕ}
 
+open CyclotomicTower.Parameters in
 /-- A single Heisenberg translate `V.finHeisenbergOp x (intVacuum V)` of the integral vacuum is a
 vacuum combination with coefficient bound `1`. -/
-lemma Parameters.isVacuumCombination_finHeisenbergOp {n : Type*} [Fintype n] [DecidableEq n]
+lemma _root_.CyclotomicTower.Parameters.isVacuumCombination_finHeisenbergOp {n : Type*} [Fintype n] [DecidableEq n]
     {ε : n → ℤˣ} (V : Space (P.E s) n ε) (x : n → 𝔸f (P.E s)) :
     P.IsVacuumCombination V 1 (V.finHeisenbergOp x (intVacuum V)) :=
   ⟨.single x 1, by simp, by simp⟩
 
-end New
+end ThetaFunction
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open NumberField Complex Finset Space CMLattice ComplexConjugate Fintype stdLattice QuadField
   WeilData Pointwise
@@ -135,6 +154,8 @@ lemma exists_isResolutionProduct_of_isTightFrame (V : Space (P.E s) n ε) [hV : 
   exact ⟨_, resolutionProductReconstruction_spec V δ hN_ne hN hw x hx ha h_area
     h_reps h_periods hq⟩
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

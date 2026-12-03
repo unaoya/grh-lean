@@ -10,11 +10,16 @@ The inverse transpose and Smith form over a valuation subring give the adjoint
 and the commutativity of the Hecke operators of the integral linear group.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace NumberFields.IsHeckeFunction
+end NumberFields.IsHeckeFunction
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open QuotientGroup Matrix Units
 
@@ -27,6 +32,7 @@ variable {A W W' F : Type*} [CommSemiring A] [AddCommMonoid W] [Module A W] [Add
 
 /-! ### Gelfand's trick -/
 
+open NumberFields.IsHeckeFunction in
 /-- The adjoint of `f` is `g ↦ σ (f g⁻¹)`. Let `O` be a valuation subring of a field `F` and
 `K = GL n O` in `GL n F`. Let `π`, `π'` be representations of `GL n F` over a commutative semiring
 `A` on `W`, `W'`. For `f : GL n F → A`, `heckeFun π K f` is the operator `∑ f g • π g` over
@@ -35,7 +41,7 @@ finitely many cosets `g K`. Let `B` be a `GL n F`-invariant pairing of `W` with 
 `σ`-semilinear in the first argument and linear in the second, and let `v`, `v'` be vectors fixed by
 `K`. Then (a) `g ↦ σ (f g⁻¹)` is again left and right `K`-invariant and supported on finitely many
 cosets, and (b) `B (heckeFun π K f v) v' = B v (heckeFun π' K (g ↦ σ (f g⁻¹)) v')`. -/
-lemma IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubring) f) {σ : A →+* A}
+lemma _root_.NumberFields.IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubring) f) {σ : A →+* A}
     {Z : Type*} [AddCommMonoid Z] [Module A Z] (B : W →ₛₗ[σ] W' →ₗ[A] Z) {v' : W'}
     (hv : v ∈ levelSpace (A := A) π (intGL n O.toSubring))
     (hB : ∀ (g : GL n F) (x : W) (y : W'), B (π g x) (π' g y) = B x y)
@@ -74,10 +80,11 @@ lemma IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubrin
   refine ⟨⟨adjoint_finite, fun g k hk ↦ by simp [hf_inv, hk]⟩, ?_⟩
   simp [sum_eq, heckeFun_eq_sum_toFinset hf_fin, transpose_term_eq]
 
+open NumberFields.IsHeckeFunction in
 /-- Let `O` be a valuation subring of a field `F`. A function `f` on `GL n F` that is left and right
 invariant under `K = GL n O` and supported on finitely many cosets `g K` takes the same value at `g`
 and at its transpose `invTransposeGL g⁻¹`. -/
-lemma IsHeckeFunction.apply_invTransposeGL_inv (hf : IsHeckeFunction (intGL n O.toSubring) f)
+lemma _root_.NumberFields.IsHeckeFunction.apply_invTransposeGL_inv (hf : IsHeckeFunction (intGL n O.toSubring) f)
     (g : GL n F) : f (invTransposeGL g⁻¹) = f g := by
   obtain ⟨order⟩ := Fintype.truncEquivFin n
   let split := ValuationPairOps.ofValuationSubring O
@@ -88,11 +95,12 @@ lemma IsHeckeFunction.apply_invTransposeGL_inv (hf : IsHeckeFunction (intGL n O.
   obtain ⟨-, hf_inv⟩ := hf
   simp [hg, hf_inv, hk, -map_inv]
 
+open NumberFields.IsHeckeFunction in
 /-- Let `K` be a subgroup of `GL n F`, let `f`, `f'` be left and right `K`-invariant and supported
 on finitely many cosets `g K`, and let `v` be fixed by `K` in the representation `π`. The operator
 of `f'` applied after the operator of `f` acts on `v` as the operator of the convolution
 `x ↦ ∑ f' q * f (q⁻¹ * x)`, here written as a sum over representatives `q` of all cosets. -/
-lemma IsHeckeFunction.heckeFun_heckeFun_eq_finsum {K : Subgroup (GL n F)} (hf : IsHeckeFunction K f)
+lemma _root_.NumberFields.IsHeckeFunction.heckeFun_heckeFun_eq_finsum {K : Subgroup (GL n F)} (hf : IsHeckeFunction K f)
     (hf' : IsHeckeFunction K f') (hv : v ∈ levelSpace π K) :
     heckeFun π K f' (heckeFun π K f v) =
       heckeFun π K (fun x : GL n F ↦ ∑ᶠ q : GL n F ⧸ K, f' q.out * f (q.out⁻¹ * x)) v := by
@@ -104,6 +112,7 @@ lemma IsHeckeFunction.heckeFun_heckeFun_eq_finsum {K : Subgroup (GL n F)} (hf : 
   simp only [sum_eq]
   exact heckeFun_heckeFun hf_fin (fun g k ↦ by simp [hf_inv]) hv hf'_fin
 
+open NumberFields.IsHeckeFunction in
 /-- Gelfand's trick. Let `O` be a valuation subring of a field `F`, `K = GL n O` in `GL n F`, and
 `π` a representation of `GL n F` over a commutative semiring `A` on `W`. For `f : GL n F → A`,
 `heckeFun π K f` is the operator `∑ f g • π g` over representatives `g` of the cosets `g K`. If `f`
@@ -112,7 +121,7 @@ their operators commute on every vector `v` fixed by `K`.
 
 This is the commutativity of the spherical Hecke algebra (Gelfand, Satake) for `GL n` and
 `K = GL n O`, stated for its action on `K`-fixed vectors. -/
-lemma IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) f)
+lemma _root_.NumberFields.IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) f)
     (hf' : IsHeckeFunction (intGL n O.toSubring) f')
     (hv : v ∈ levelSpace (A := A) π (intGL n O.toSubring)) :
     letI T : (GL n F → A) → Module.End A W := heckeFun π (intGL n O.toSubring)
@@ -147,4 +156,4 @@ lemma IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) 
     simp [mul_assoc, hf.right, hb_mem]
   rw [hk, hf'_eq, hf_eq, mul_comm]
 
-end New
+end AutomorphicForm

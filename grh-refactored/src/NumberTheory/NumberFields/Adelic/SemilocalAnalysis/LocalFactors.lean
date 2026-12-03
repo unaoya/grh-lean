@@ -9,35 +9,35 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.LocalIdeleComponents
 # Idelic generators of ideals, semilocal fields and tame local characters
 
 The file collects local and idelic facts about number fields. For a CM field `E` it computes values
-of the splitting character `υ`, and with `New.HasPrimitiveRoot5040 E` it shows that `New.Ô E` in the
+of the splitting character `υ`, and with `NumberFields.HasPrimitiveRoot5040 E` it shows that `NumberFields.Ô E` in the
 finite adeles forms an adelic pair. It defines Schwartz–Bruhat functions, semilocal fields and tame
 local characters, and shows that a finite product of completions is a semilocal field. An auxiliary
 fact gives the valuation of natural numbers prime to one of valuation less than 1.
 
 ## Main definitions and results
 
-* `New.exists_reduction_and_idele_generator`: a nonzero ideal `I` of `𝓞 E` has an idelic generator
-  `t` in the integral finite adeles `New.Ô`, and `Ô / t Ô = 𝓞 / I`.
-* `New.upsilon_toAdele`: the splitting character `υ` (`New.SplittingChar`) is trivial on the
+* `NumberFields.exists_reduction_and_idele_generator`: a nonzero ideal `I` of `𝓞 E` has an idelic generator
+  `t` in the integral finite adeles `NumberFields.Ô`, and `Ô / t Ô = 𝓞 / I`.
+* `NumberFields.upsilon_toAdele`: the splitting character `υ` (`ClassField.SplittingChar`) is trivial on the
   principal ideles.
-* `New.upsilon_eq_prod_mul_of_v_eq`, `New.upsilon_eq_atUniformizer_zpow`,
-  `New.upsilon_atUniformizer_mul_star`: values of `υ`, which is unramified at all finite places,
+* `NumberFields.upsilon_eq_prod_mul_of_v_eq`, `NumberFields.upsilon_eq_atUniformizer_zpow`,
+  `NumberFields.upsilon_atUniformizer_mul_star`: values of `υ`, which is unramified at all finite places,
   computed from the valuations of the finite part and the values at the chosen uniformisers.
-* `New.schwartzBruhat`: locally constant, compactly supported complex functions that vanish outside
-  a set. `New.schwartzBruhat.comp`, `New.schwartzBruhat.isLocallyConstant_curry` and
-  `New.integral_mem_of_isLocallyConstant` are tools for substituting and averaging.
-* `New.SemilocalField`: conditions on a topological ring `F` that a finite product of
+* `NumberFields.schwartzBruhat`: locally constant, compactly supported complex functions that vanish outside
+  a set. `NumberFields.schwartzBruhat.comp`, `NumberFields.schwartzBruhat.isLocallyConstant_curry` and
+  `NumberFields.integral_mem_of_isLocallyConstant` are tools for substituting and averaging.
+* `NumberFields.SemilocalField`: conditions on a topological ring `F` that a finite product of
   non-archimedean local fields meets, with ring of integers `O` and uniformiser `ϖ`.
-* `New.invOnUnits`, `New.TameLocalChar`: `χ⁻¹` cut off to the units of `O`, and the data showing
-  that it comes from a primitive character (`New.Exchange.IsPrimitiveMulChar`) of the finite ring
+* `NumberFields.invOnUnits`, `NumberFields.TameLocalChar`: `χ⁻¹` cut off to the units of `O`, and the data showing
+  that it comes from a primitive character (`Analysis.Exchange.IsPrimitiveMulChar`) of the finite ring
   `O / ϖ`.
 
 Notions from other files:
-* `New.IsAdelic`: The properties of the pair Ô ⊂ 𝔸_f abstracted to R ⊂ A: R is open, compact and
+* `MatrixAlgebra.IsAdelic`: The properties of the pair Ô ⊂ 𝔸_f abstracted to R ⊂ A: R is open, compact and
   stable under conjugation, locally a valuation ring, contains a skew element i with −i·i = 1 and an
   element of trace 1, and −1 is a norm from R.
-* `New.HasPrimitiveRoot5040`: `E` contains a primitive root of unity of order `7! = 5040`.
-* `New.SplittingChar`: a unitary Hecke character `υ` of `E` that complex conjugation inverts and
+* `NumberFields.HasPrimitiveRoot5040`: `E` contains a primitive root of unity of order `7! = 5040`.
+* `ClassField.SplittingChar`: a unitary Hecke character `υ` of `E` that complex conjugation inverts and
   whose value at an idele `x` with unit finite part is `∏ x_τ / |x_τ|` over the infinite places
   `τ`; `υ.atUniformizer w` is its value at the chosen uniformiser at the finite place `w`.
 
@@ -46,9 +46,14 @@ Notions from other files:
 Known; see `NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters` and `KeyTheorems.Exchange.Weil.TameGaussSum` for sources.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace NumberFields.SemilocalField
+end NumberFields.SemilocalField
+
 @[expose] public section
 
-namespace New
+namespace NumberFields
 
 open ENNReal
 
@@ -59,7 +64,7 @@ number s, with values in [0, ∞]. -/
 noncomputable def idealZeta (R : Subring A) (s : ℕ) : ℝ≥0∞ :=
   ∑' I : {I : Ideal R // I.cardQuot ≠ 0}, (I.val.cardQuot : ℝ≥0∞)⁻¹ ^ s
 
-end New
+end NumberFields
 
 
 noncomputable section
@@ -71,7 +76,7 @@ An adele `x` is a pair: `x.1` the infinite and `x.2` the finite components. The 
 multiplicative, with value `exp (-1)` at a uniformiser.
 -/
 
-namespace New
+namespace NumberFields
 
 open SplittingChar NumberField Ideal Quotient IsDedekindDomain HeightOneSpectrum WithZero Valued
   RingEquiv
@@ -216,7 +221,7 @@ lemma upsilon_atUniformizer_mul_star (w : FinPlace E) :
     simp [HeckeChar.finPart, locIdele, locFullIdele]
   simp only [← h_at, ← h_self, υ_star, ← Circle.coe_mul, mul_inv_cancel, Circle.coe_one]
 
-end New
+end NumberFields
 
 /-! ## Natural numbers of valuation one -/
 
@@ -231,14 +236,14 @@ lemma Nat.Coprime.valuation_eq_one {Ω : Type*} [Field Ω] {B : ValuationSubring
 /-!
 ## The integral finite adeles as an adelic pair
 
-The instance `New.isAdelic_Ô` lets the local results, proved for an abstract pair `R ⊆ A` with
-`New.IsAdelic R`, be applied to the integral finite adeles `New.Ô E` of a CM field `E` with
-`New.HasPrimitiveRoot5040 E`.
+The instance `NumberFields.isAdelic_Ô` lets the local results, proved for an abstract pair `R ⊆ A` with
+`MatrixAlgebra.IsAdelic R`, be applied to the integral finite adeles `NumberFields.Ô E` of a CM field `E` with
+`NumberFields.HasPrimitiveRoot5040 E`.
 -/
 
 /-- The integral finite adeles of a CM field `E` with `HasPrimitiveRoot5040 E` have the properties
 collected in `IsAdelic`. -/
-instance New.isAdelic_Ô {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E]
+instance NumberFields.isAdelic_Ô {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E]
     [HasPrimitiveRoot5040 E] : IsAdelic (Ô E) where
   isOpen_isCompact := ⟨isOpen_Ô, isCompact_Ô⟩
   isValuationPair := isValuationPair_Ô
@@ -266,7 +271,7 @@ section LocalDefs
 
 open MeasureTheory
 
-namespace New
+namespace NumberFields
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {φ : X → ℂ} {Γ Y Z : Type*}
   [TopologicalSpace Γ] [TopologicalSpace Y]
@@ -366,7 +371,7 @@ lemma integral_mem_of_isLocallyConstant [MeasurableSpace Y] [BorelSpace Y] [Comp
 
 /-- Conditions met by a finite product of non-archimedean local fields: a locally compact ring with
 Haar measure, compact open subring O of volume one, an element ϖ of O that is invertible in F and
-topologically nilpotent, and `New.IsValuationPair O`. -/
+topologically nilpotent, and `MatrixAlgebra.IsValuationPair O`. -/
 class SemilocalField (F : Type*) extends CommRing F, TopologicalSpace F, MeasureSpace F,
   IsTopologicalRing F, PolishSpace F, LocallyCompactSpace F, BorelSpace F,
   volume.IsAddHaarMeasure where
@@ -402,7 +407,7 @@ open scoped Classical in
 def invOnUnits (x : F) : ℂ := if IsIntegralUnit x then (χ x)⁻¹ else 0
 
 /-- A finite residue ring O/ϖO with the reduction π from O onto it, and a primitive character η
-(`New.Exchange.IsPrimitiveMulChar`) of it such that η ∘ π is χ⁻¹ on the units of O and 0 on the rest
+(`Analysis.Exchange.IsPrimitiveMulChar`) of it such that η ∘ π is χ⁻¹ on the units of O and 0 on the rest
 of O. -/
 class TameLocalChar where
   /-- The residue ring `O / ϖ`. -/
@@ -433,18 +438,18 @@ lies in O. -/
 def HasIntegralConductor (ψ : AddChar F ℂ) : Prop :=
   Continuous ψ ∧ ∀ t : F, (∀ s ∈ O, ψ (t * s) = 1) ↔ t ∈ O
 
-end New
+end NumberFields
 
 end LocalDefs
 
 /-!
 ## Finite products of completions
 
-For a finite set `P` of finite places of a number field `E`, the product `New.LocProd` of the
-completions `New.LocField` at `P` satisfies the conditions `New.SemilocalField`.
+For a finite set `P` of finite places of a number field `E`, the product `NumberFields.LocProd` of the
+completions `NumberFields.LocField` at `P` satisfies the conditions `NumberFields.SemilocalField`.
 -/
 
-namespace New
+namespace NumberFields
 
 open Valued Subring
 
@@ -487,6 +492,6 @@ noncomputable instance : SemilocalField (LocProd P) where
 when each of its components has valuation at most `1`. -/
 lemma mem_O_locProd {x : LocProd P} : x ∈ SemilocalField.O ↔ ∀ i : P, v (x i) ≤ 1 := Set.mem_univ_pi
 
-end New
+end NumberFields
 
 end

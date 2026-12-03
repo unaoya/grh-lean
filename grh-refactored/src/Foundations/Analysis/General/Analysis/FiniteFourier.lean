@@ -8,23 +8,25 @@ public import Foundations.LinearAlgebra.Base
 Finite Fourier analysis on matrices over a finite commutative ring `R`, for a primitive additive
 character `ψ` (no multiple `ψ (r * ·)` with `r ≠ 0` is trivial).
 
-* `New.exists_isPrimitive_apply_eq_of_surjective`, `New.exists_primitive_residue_addChar`: a
+* `Analysis.exists_isPrimitive_apply_eq_of_surjective`, `Analysis.exists_primitive_residue_addChar`: a
   character of a ring `F` for which the subring `O` is self-dual induces a primitive character of a
   suitable quotient ring of `O`.
-* `New.sum_addChar_dotProduct`, `New.sum_addChar_trace_mul`: orthogonality; the sum of `ψ` along
+* `Analysis.sum_addChar_dotProduct`, `Analysis.sum_addChar_trace_mul`: orthogonality; the sum of `ψ` along
   a nonzero linear form on vectors or on matrices is `0`.
-* `New.Exchange.matrixFourier`, `New.Exchange.matrixFourier_matrixFourier`: the transform
+* `Analysis.Exchange.matrixFourier`, `Analysis.Exchange.matrixFourier_matrixFourier`: the transform
   `ρ ↦ ∑ v, f v * ψ (tr (ρ v))`, not normalised, and its inversion formula.
-* `New.sum_smul_addChar_trace_eq`: every function on matrices is a linear combination of
+* `Analysis.sum_smul_addChar_trace_eq`: every function on matrices is a linear combination of
   the characters `y ↦ ψ (tr (y u))`.
-* `New.Exchange.matrixGaussConstant_spec`: the transform of a function with
+* `Analysis.Exchange.matrixGaussConstant_spec`: the transform of a function with
   `S (g d) = χ (det g) S d`, for a multiplicative character `χ` (zero off the units) that is
-  primitive, `New.Exchange.IsPrimitiveMulChar`, and the modulus of the Gauss sum of `χ ∘ det`.
+  primitive, `Analysis.Exchange.IsPrimitiveMulChar`, and the modulus of the Gauss sum of `χ ∘ det`.
 
 ## Relation to the literature
 
 Known; see `KeyTheorems.Exchange.Weil.TameGaussSum` for sources.
 -/
+
+open MatrixAlgebra
 
 @[expose] public section
 
@@ -39,7 +41,7 @@ lemma AddChar.map_sum_eq_prod {ι A M : Type*} [AddCommMonoid A] [CommMonoid M]
   | empty => simp
   | insert i s hi ih => rw [sum_insert hi, prod_insert hi, map_add_eq_mul, ih]
 
-namespace New
+namespace Analysis
 
 variable {R F a N : Type*} [CommRing R]
 
@@ -103,7 +105,7 @@ lemma exists_isPrimitive_apply_eq_of_surjective [CommRing F] {O : Subring F} {π
   obtain ⟨lift, h_lift⟩ := hπ_surj.hasRightInverse
   exact ⟨_, residueAddCharOfSection_spec lift h_lift hπ_ker hψ⟩
 
-/-- `New.exists_isPrimitive_apply_eq_of_surjective` with its two conditions on `π` joined in
+/-- `Analysis.exists_isPrimitive_apply_eq_of_surjective` with its two conditions on `π` joined in
 one hypothesis `hπ`: `π` is surjective, and its kernel is `{x | g * x ∈ O}`. Then `π x ↦ ψ (g * x)`
 is a well-defined primitive character of `R`.
 A section of reduction gives the character `residueAddCharOfSection` with the stated properties. -/
@@ -154,7 +156,7 @@ lemma sum_addChar_trace_mul (hψ : ψ.IsPrimitive) (ρ : Matrix a N R) :
     using sum_addChar_dotProduct hψ ρᵀ.vec
 
 /-- Fourier inversion for matrices over a finite commutative ring R with a primitive additive
-character ψ: applying the transform `New.Exchange.matrixFourier` twice to f gives y ↦ f(−y) times
+character ψ: applying the transform `Analysis.Exchange.matrixFourier` twice to f gives y ↦ f(−y) times
 the number of matrices. -/
 lemma Exchange.matrixFourier_matrixFourier (hψ : ψ.IsPrimitive) (f : Matrix N a R → ℂ)
     (y : Matrix N a R) :
@@ -230,11 +232,11 @@ lemma Exchange.matrixFourier_eq_inv_det_mul (hχ : IsPrimitiveMulChar χ) (S : M
   · rw [h_zero y hy, χ⁻¹.map_nonunit (by rwa [← isUnit_iff_isUnit_det]), zero_mul]
 
 /-- The second step towards the matrix Gauss sums. Let `ψ` be primitive, `χ` primitive in the sense
-of `New.Exchange.IsPrimitiveMulChar`, and `S` a function on square matrices with
+of `Analysis.Exchange.IsPrimitiveMulChar`, and `S` a function on square matrices with
 `S (g d) = χ (det g) S d` for all invertible `g`. Let `γ` be the Gauss sum of `χ ∘ det`, the
-transform `New.Exchange.matrixFourier ψ (χ ∘ det)` at the matrix `1`. Then the complex conjugate of
+transform `Analysis.Exchange.matrixFourier ψ (χ ∘ det)` at the matrix `1`. Then the complex conjugate of
 `γ` times the transform of `S` at `1` is `S 1` times the number of matrices. The proof applies
-Fourier inversion to `New.Exchange.matrixFourier_eq_inv_det_mul`. -/
+Fourier inversion to `Analysis.Exchange.matrixFourier_eq_inv_det_mul`. -/
 lemma Exchange.star_matrixFourier_det_mul (hψ : ψ.IsPrimitive) (hχ : IsPrimitiveMulChar χ)
     (S : Matrix a a R → ℂ)
     (hS : ∀ (g : GL a R) (d : Matrix a a R), S (g.val * d) = χ g.val.det * S d) :
@@ -249,12 +251,12 @@ lemma Exchange.star_matrixFourier_det_mul (hψ : ψ.IsPrimitive) (hχ : IsPrimit
     _ = S 1 * card (Matrix a a R) := by simpa using matrixFourier_matrixFourier hψ S (-1)
 
 /-- Gauss sums of matrices over a finite ring, both steps in one statement. Let `ψ` be primitive,
-`χ` primitive in the sense of `New.Exchange.IsPrimitiveMulChar`, and `S` a function on square
+`χ` primitive in the sense of `Analysis.Exchange.IsPrimitiveMulChar`, and `S` a function on square
 matrices with `S (g d) = χ (det g) S d` for all invertible `g`. Write `Ŝ` for its Fourier transform
-`New.Exchange.matrixFourier ψ S`. Then (a) `Ŝ y = χ⁻¹ (det y) Ŝ 1` for every `y`, so `Ŝ` vanishes at
-non-invertible `y` (`New.Exchange.matrixFourier_eq_inv_det_mul`). (b) `γ Ŝ 1` equals `S 1` times
+`Analysis.Exchange.matrixFourier ψ S`. Then (a) `Ŝ y = χ⁻¹ (det y) Ŝ 1` for every `y`, so `Ŝ` vanishes at
+non-invertible `y` (`Analysis.Exchange.matrixFourier_eq_inv_det_mul`). (b) `γ Ŝ 1` equals `S 1` times
 the number of matrices, where `γ` is the complex conjugate of the transform of `χ ∘ det` at the
-matrix `1` (`New.Exchange.star_matrixFourier_det_mul`). -/
+matrix `1` (`Analysis.Exchange.star_matrixFourier_det_mul`). -/
 lemma Exchange.matrixFourier_eq_and_star_mul_eq (hψ : ψ.IsPrimitive) (hχ : IsPrimitiveMulChar χ)
     (S : Matrix a a R → ℂ)
     (hS : ∀ (g : GL a R) (d : Matrix a a R), S (g.val * d) = χ g.val.det * S d) :
@@ -292,4 +294,4 @@ lemma Exchange.matrixGaussConstant_spec (hψ : ψ.IsPrimitive)
     mul_left_cancel₀ h_ne (by rw [h_inversion, ← mul_assoc, h_conj_mul, mul_comm])
   rw [h_formula y, h_one, mul_left_comm, mul_assoc]
 
-end New
+end Analysis

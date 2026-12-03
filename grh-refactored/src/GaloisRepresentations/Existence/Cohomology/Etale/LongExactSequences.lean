@@ -8,40 +8,45 @@ public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructio
 
 Long exact sequences of abelian groups are packaged as a structure, so that diagram chases, among
 them the four and five lemmas, are proved once for all cohomology sequences. In the category
-`New.Variety.AbFunctor C` of functors from `C` to abelian groups, with `New.Variety.H N F n`
+`Existence.Variety.AbFunctor C` of functors from `C` to abelian groups, with `Existence.Variety.H N F n`
 denoting Ext^n(N, F), short exact sequences in either variable give long exact Ext sequences, and
 comparison maps give morphisms between them.
 
 ## Main definitions and results
 
-* `New.Variety.LongExactSeq`, `New.Variety.LongExactSeq.Hom`: the sequences and their morphisms.
-* `New.Variety.LongExactSeq.Hom.four_lemma` (four lemma) and
-  `New.Variety.LongExactSeq.Hom.five_lemma` (five lemma).
-* `New.Variety.LongExactSeq.contravariant`, `New.Variety.LongExactSeq.covariant`: the long exact Ext
+* `Existence.Variety.LongExactSeq`, `Existence.Variety.LongExactSeq.Hom`: the sequences and their morphisms.
+* `Existence.Variety.LongExactSeq.Hom.four_lemma` (four lemma) and
+  `Existence.Variety.LongExactSeq.Hom.five_lemma` (five lemma).
+* `Existence.Variety.LongExactSeq.contravariant`, `Existence.Variety.LongExactSeq.covariant`: the long exact Ext
   sequences of a short exact sequence in the first and in the second variable;
-  `New.Variety.Comparison.pull_hom_contravariant` and `New.Variety.Comparison.pull_hom_covariant`
+  `Existence.Variety.Comparison.pull_hom_contravariant` and `Existence.Variety.Comparison.pull_hom_covariant`
   say that comparison maps give morphisms between them.
-* `New.Variety.isCohomEquiv_iff_subsingleton`: in a short exact sequence 0 → X₁ → X₂ → X₃ → 0, the
+* `Existence.Variety.isCohomEquiv_iff_subsingleton`: in a short exact sequence 0 → X₁ → X₂ → X₃ → 0, the
   map X₁ → X₂ is an equivalence for F iff the quotient X₃ has no cohomology with values in F.
-* `New.Variety.H.sigma_bijective`: the cohomology `New.Variety.H (freeAb.obj Y) F n` of a disjoint
-  union `Y = New.Variety.sigma X` of set-valued functors is the product of the cohomology groups of
-  the `X i`, by pull-back (`New.Variety.H.map`) along the inclusions.
-* `New.Variety.H.pi_bijective`: the map Ext^n(N, ∏ F_i) → ∏ Ext^n(N, F_i) is bijective, for the
-  objectwise product `New.Variety.piAbFunctor`.
+* `Existence.Variety.H.sigma_bijective`: the cohomology `Existence.Variety.H (freeAb.obj Y) F n` of a disjoint
+  union `Y = Existence.Variety.sigma X` of set-valued functors is the product of the cohomology groups of
+  the `X i`, by pull-back (`Existence.Variety.H.map`) along the inclusions.
+* `Existence.Variety.H.pi_bijective`: the map Ext^n(N, ∏ F_i) → ∏ Ext^n(N, F_i) is bijective, for the
+  objectwise product `Existence.Variety.piAbFunctor`.
 
 Notions from other files:
-* `New.Variety.IsCohomEquiv`: α: N' → N is an equivalence for F: the pull-back
-  Ext^n(N,F) → Ext^n(N',F) is bijective for every n; `New.Variety.AllBijective f` says that every
+* `Existence.Variety.IsCohomEquiv`: α: N' → N is an equivalence for F: the pull-back
+  Ext^n(N,F) → Ext^n(N',F) is bijective for every n; `Existence.Variety.AllBijective f` says that every
   map f n is bijective.
 -/
 
 /-!
 ## Long exact sequences, their morphisms and their rotation
 
-* `New.Variety.LongExactSeq.rotate`: the same sequence with a `0` put in front, so that the terms
+* `Existence.Variety.LongExactSeq.rotate`: the same sequence with a `0` put in front, so that the terms
   `C (n - 1)`, `A n`, `B n` take the three places; a statement about one place then applies to the
-  other two. `New.Variety.LongExactSeq.Hom.rotate` does the same for a morphism of sequences.
+  other two. `Existence.Variety.LongExactSeq.Hom.rotate` does the same for a morphism of sequences.
 -/
+
+open Existence FormalSeries MatrixAlgebra
+
+namespace Existence.Variety.LongExactSeq
+end Existence.Variety.LongExactSeq
 
 @[expose] public section
 
@@ -49,7 +54,8 @@ section LongExactSeq
 
 open Function
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-- A long exact sequence of abelian groups 0 → A⁰ → B⁰ → C⁰ → A¹ → B¹ → C¹ → ⋯. -/
 structure LongExactSeq.{u} where
@@ -120,7 +126,7 @@ lemma LongExactSeq.Hom.rotate {L L' : LongExactSeq} {a : (n : ℕ) → L.A n →
   comm_g := h.comm_f
   comm_delta := h.comm_g
 
-end New.Variety
+end Existence.Variety
 
 end LongExactSeq
 
@@ -128,7 +134,8 @@ end LongExactSeq
 ## Four and five lemmas and the long exact Ext sequences
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Abelian.Ext Function LongExactSeq H ShortComplex
 
@@ -428,19 +435,20 @@ lemma isCohomEquiv_quotient_of_acyclic (hS : S.ShortExact)
   exact ⟨(contravariant hS F).f_injective_of_g_surjective fun m _ ↦ hg_surj m,
     fun y ↦ ((contravariant hS F).exact_f_g n y).1 (hX₁ n _)⟩
 
-end New.Variety
+end Existence.Variety
 
 /-! ## Cohomology of disjoint unions -/
 
 section DisjointUnions
 
-open CategoryTheory Abelian.Ext Function New.Variety Comparison LongExactSeq ShortComplex
+open CategoryTheory Abelian.Ext Function Existence.Variety FormalSeries.Variety Comparison LongExactSeq ShortComplex
 
-/-- Let Y = `New.Variety.sigma X` be the disjoint union of a family of set-valued functors X_i.
+open FormalSeries.Variety in
+/-- Let Y = `Existence.Variety.sigma X` be the disjoint union of a family of set-valued functors X_i.
 Write ℤ[Y] = `freeAb.obj Y` for the free abelian functor on Y and H^n(Y, F) for Ext^n(ℤ[Y], F).
 Then H^n(Y, F) is in bijection with the product of the H^n(X_i, F): the bijection sends a class to
 the family of its pull-backs (`H.map`) along the maps ℤ[X_i] → ℤ[Y] induced by the inclusions. -/
-lemma New.Variety.H.sigma_bijective {C : Type 1} [Category C] {ι : Type 1} (X : ι → C ⥤ Type 1)
+lemma Existence.Variety.H.sigma_bijective {C : Type 1} [Category C] {ι : Type 1} (X : ι → C ⥤ Type 1)
     (F : AbFunctor C) (n : ℕ) :
     Bijective fun (x : H (freeAb.obj (sigma X)) F n) (i : ι) ↦
       map F (freeAb.map (sigma.ι (C := C) (J := ι) X i)) n x := by
@@ -476,7 +484,8 @@ lemma New.Variety.H.sigma_bijective {C : Type 1} [Category C] {ι : Type 1} (X :
 
 end DisjointUnions
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory AddCommGrpCat ShortComplex
 
@@ -484,7 +493,7 @@ variable {D : Type _} [Category D] {A B : (D ⥤ Ab.{1}) → ℕ → Type*}
   (f : ∀ N n, A N n → B N n)
 
 /-- The stepwise four lemma for the family f: along every short exact sequence 0 → X₁ → X₂ → X₃ → 0,
-the first r conditions of `New.Variety.BijectiveUpTo` at X₂ and the first r − 1 at X₁ give the first
+the first r conditions of `Existence.Variety.BijectiveUpTo` at X₂ and the first r − 1 at X₁ give the first
 r at X₃. -/
 structure StepwiseFourLemma where
   /-- The first r conditions at X₂ and the first r − 1 at X₁ give the first r at X₃. -/
@@ -492,17 +501,18 @@ structure StepwiseFourLemma where
       ShortExact X → BijectiveUpTo (f X.X₂) r → BijectiveUpTo (f X.X₁) (r - 1) →
         BijectiveUpTo (f X.X₃) r
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Acyclic covers and Ext of products of coefficients
 
-* `New.Variety.exists_acyclic_cover`: each `M` is a quotient of the free abelian functor on a
+* `Existence.Variety.exists_acyclic_cover`: each `M` is a quotient of the free abelian functor on a
   disjoint union of representable functors, with surjective connecting maps in `Ext`; this allows
   dimension shifting.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Abelian.Ext Comparison piAbFunctor LongExactSeq Function AddCommGrpCat
 
@@ -589,4 +599,4 @@ lemma H.pi_bijective (n : ℕ) :
     exact Hom.bijective_succ_family (fun _ ↦ pull_hom_contravariant h_ses h_ses ⟨𝟭 C, _⟩ (𝟙 _))
       ih ih (hδ _ n) fun i ↦ hδ (F i) n
 
-end New.Variety
+end Existence.Variety

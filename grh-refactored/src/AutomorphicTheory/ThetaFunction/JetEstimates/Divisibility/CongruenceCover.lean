@@ -10,6 +10,8 @@ The two minimum terms in the predicted deduction are the costs of choosing the c
 The product of the moduli recovers the cost of the choices.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section CongruenceCover
@@ -18,7 +20,7 @@ open Finset Matrix
 
 /-- A choice of congruences for a place (the source) and its partner: for each height `h`, which
 of four kinds of congruence are imposed on the rows of height `h`. -/
-structure New.CongruenceChoice where
+structure ThetaFunction.CongruenceChoice where
   /-- Congruences on all `h` entries of each row at the source. -/
   sourceEntries : ℕ → Bool
   /-- One congruence on the pairing of each row at the source with direction `0` at the partner. -/
@@ -29,14 +31,14 @@ structure New.CongruenceChoice where
   partnerPairing : ℕ → Bool
 
 /-- The `source` side is the starting place and the `partner` side is its partner. -/
-inductive New.PairingSide
+inductive ThetaFunction.PairingSide
   /-- The side of the place itself. -/
   | source
   /-- The side of the partner. -/
   | partner
   deriving DecidableEq
 
-namespace New.PairingSide
+namespace ThetaFunction.PairingSide
 
 instance : Fintype PairingSide where
   elems := {source, partner}
@@ -60,9 +62,9 @@ lemma sum_univ {M : Type*} [AddCommMonoid M] (f : PairingSide → M) :
     ∑ side : PairingSide, f side = f source + f partner :=
   sum_pair (by decide : source ≠ partner)
 
-end New.PairingSide
+end ThetaFunction.PairingSide
 
-namespace New.CongruenceChoice
+namespace ThetaFunction.CongruenceChoice
 
 /-- The number of congruences on a row of height `h` at the source. -/
 def sourceCount (c : CongruenceChoice) (h : ℕ) : ℕ :=
@@ -109,14 +111,14 @@ lemma sum_imposes_partner (c : CongruenceChoice) (h : ℕ) :
         ∑ _k : Fin h, if c.partnerEntries h then 1 else 0 := Fintype.sum_option _
     _ = c.partnerCount h := by rw [partnerCount, Fin.sum_const, smul_eq_mul]
 
-end New.CongruenceChoice
+end ThetaFunction.CongruenceChoice
 
 /-- The choice of row congruences at `σ` and `σ'` has cost `columnBoxOverlapBound` and covers
 each nonexempt pair of heights `(h, h')`. The cost weights congruences at `σ` by `1 / p ^ e`.
 At either place the choice can impose a congruence on every entry of a row, on its pairing with
 direction `0` at the other place, or on both. A pairing covers a pair of heights when the other
 height is one. -/
-noncomputable def New.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p : ℕ)
+noncomputable def ThetaFunction.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) : CongruenceChoice :=
   let oneCols (τ : Φ) : ℕ := heightOneColumns (eraseHeightOne κ marked) N τ
   let neOneCols (τ : Φ) : ℕ := lowColumnCount κ N τ
@@ -130,9 +132,9 @@ noncomputable def New.coveringCongruenceChoice {Φ : Type*} [DecidableEq Φ] (p 
 
 /-- The cost of `coveringCongruenceChoice` equals `columnBoxOverlapBound`, and the chosen congruences
 cover every pair of heights that is not exempt. -/
-lemma New.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
+lemma ThetaFunction.coveringCongruenceChoice_spec {Φ : Type*} [DecidableEq Φ] (p : ℕ)
     (κ : Φ → ℕ → ℕ) (N : ℕ) (marked : Finset Φ) (σ σ' : Φ) (e : ℕ) :
-    let c := New.coveringCongruenceChoice p κ N marked σ σ' e
+    let c := ThetaFunction.coveringCongruenceChoice p κ N marked σ σ' e
     c.cost p e N (κ σ) (κ σ') = columnBoxOverlapBound p κ N marked σ σ' e ∧
       ∀ h h' : ℕ, ¬IsExemptPair marked σ σ' h h' → c.Covers h h' := by
   -- The choice always pays for the columns of height other than one at `σ`, and takes the cheaper
@@ -187,7 +189,7 @@ choice of congruences for the place `σ` and its partner `pr e σ` at the expone
 indexed by `e`, `σ`, the side of the pairing from `σ` to `pr e σ` and the form (`none` for the
 pairing, `some k` for an entry). If `τ` is the place of that side and `c e σ` imposes the
 congruence, the modulus is `root e` at `σ` and `root 0` at `pr e σ`; otherwise it is `1`. -/
-def New.congruenceModulus {O Φ : Type*} [One O] [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ)
+def ThetaFunction.congruenceModulus {O Φ : Type*} [One O] [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ)
     (root : ℕ → O) (c : ℕ → Φ → CongruenceChoice) (τ : Φ) (h : ℕ) :
     S × Φ × PairingSide × Option (Fin h) → O :=
   fun (e, σ, side, form) ↦
@@ -203,7 +205,7 @@ The product of all moduli, over all `τ` and `h < N` and once for each of the `�
 norm `‖π‖` raised to the sum over `e` and `σ` of the `cost` of `c e σ`: the number of congruences
 imposed on all columns of height less than `N` at `σ`, divided by `p ^ e`, plus the number of those
 at `pr e σ`. -/
-lemma New.norm_rpow_sum_cost_eq_prod_congruenceModulus {p : ℕ} [Fact p.Prime] {Φ : Type*}
+lemma ThetaFunction.norm_rpow_sum_cost_eq_prod_congruenceModulus {p : ℕ} [Fact p.Prime] {Φ : Type*}
     [Fintype Φ]
     [DecidableEq Φ] (pr : ℕ → Φ → Φ) (S : Finset ℕ) (N : ℕ) (κ : Φ → ℕ → ℕ) {π : valRingCp p}
     {root : ℕ → valRingCp p} (h_root : ∀ e : ℕ, root e ^ p ^ e = π)

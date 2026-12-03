@@ -82,15 +82,17 @@ and the periods formed with them.
   `Ψ ∝ Ξ`.
 
 Notions from other files:
-* `New.Modulus`: a nonzero ideal of O_E prime to its complex conjugate.
+* `NumberFields.Modulus`: a nonzero ideal of O_E prime to its complex conjugate.
 * `New.Data.MFoldTwist`: a twist ϑ whose tame part has ψ_wⁿ non-trivial for all w in Q and
   1 ≤ n ≤ m.
 * `New.Data.GridIndex`, `New.Data.gridSigns`, `New.Data.gridParam`: the index set of a basis, the
   signs of the hermitian form and twice the parameter of the type at a node with an offset o; the
   grids have o = 0.
-* `New.Exchange.IsEdgeFamily`: a family of characters over two pairs of conjugate cuspidal types
+* `ThetaLift.Exchange.IsEdgeFamily`: a family of characters over two pairs of conjugate cuspidal types
   which, with a polynomial, form an edge for the real Weil representation.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -244,12 +246,12 @@ def gridChar : AutChar D.E :=
 
 /-- The tame part of `gridChar`: that of `liftChar` with the twist `ϑ ^ (l + 1)` if `c`, and with
 the trivial twist otherwise. -/
-def gridTamePart : ∀ w : New.FinPlace D.E, MulChar (ResField w) ℂ :=
+def gridTamePart : ∀ w : NumberFields.FinPlace D.E, MulChar (ResField w) ℂ :=
   D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1)
 
 /-- At a finite place, the edge tame character is the local part of the lift character
 with the twist on vertical edges. -/
-lemma gridTamePart_apply (w : New.FinPlace D.E) :
+lemma gridTamePart_apply (w : NumberFields.FinPlace D.E) :
     gridTamePart ϑ c l w = D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1) w :=
   rfl
 
@@ -415,7 +417,7 @@ lemma transposedChain_self : transposedChain ϑ z D.m = LinearMap.id := by
 
 variable {ϑ}
 
-/-- The transposed theta lift (`New.Exchange.modTransposedLift`) from forms at `(a, b + 1)` to forms
+/-- The transposed theta lift (`ThetaLift.Exchange.modTransposedLift`) from forms at `(a, b + 1)` to forms
 at `(a, b)` in grid `z`, for the characters `gridChar ϑ (!z) b`. Its Schwartz datum is the indicator
 of the matrix `y` modulo `𝔪` at the finite places, and at the infinite places it is given by the
 joint harmonic polynomial `gridHarmonic` of the two nodes. -/
@@ -426,7 +428,7 @@ def transposedMove
     (D.gridHarmonic 0 false (!z) b z a b a (b + 1))
     (Pi.single y 1) (D.gridKernel z a (b + 1) true) (D.gridKernel z a b true)
 
-/-- The theta lift (`New.Exchange.modLift`) from forms at `(a, b)` to forms at `(a + 1, b)` in grid
+/-- The theta lift (`ThetaLift.Exchange.modLift`) from forms at `(a, b)` to forms at `(a + 1, b)` in grid
 `z`, for the characters `gridChar ϑ z a`. Its Schwartz datum is the indicator of the matrix `y`
 modulo `𝔪` at the finite places, and at the infinite places it is given by the joint harmonic
 polynomial `gridHarmonic` of the two nodes. -/
@@ -930,7 +932,7 @@ lemma card_tuplesOn_edges_le (Γ : TwoGridPath D.m) :
 
 /-- The period of a conjugate form on `Y^j_j` and a form on `Ỹ^j_j` along `U(Y^j_j) → U(Ỹ^j_j)`. The
 second form is translated by a real point `g` of `U(Ỹ^j_j)` and, on the added line, by the `j`-th
-power of `New.Modulus.flipScalar`, the finite idele `ū / u` with `u` a fixed multiple of the chosen
+power of `NumberFields.Modulus.flipScalar`, the finite idele `ū / u` with `u` a fixed multiple of the chosen
 idele generating `𝔪 = gridModulus ϑ`. -/
 def diagonalPeriodForm (ϑ : D.MFoldTwist) {j : ℕ} (h : j ≤ D.m)
     (g : GInf D.E (D.gridSigns true 0 j j)) :

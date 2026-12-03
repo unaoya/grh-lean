@@ -8,6 +8,8 @@ public import New.LowerBound.FalseLifts.FiniteAdelicCosets
 The finite adelic matrix actions, local orbit calculations, and translated block data used by descent.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
@@ -18,7 +20,10 @@ namespace New
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
-namespace DescentPair
+end New
+namespace ThetaLift.DescentPair
+open New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 variable {E r n : Type} [Field E] [CMType E]
 
@@ -492,7 +497,9 @@ lemma isAutomorphic_star_algFormCoeff (u : (WeylIndex n O.columnCount → ℂ) �
     (stdSpace E n).IsAutomorphic (star (algFormCoeff 1 u y.val)) :=
   (isAutomorphic_algFormCoeff y.val).conj
 
-end DescentPair
+end ThetaLift.DescentPair
+namespace New
+open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
 end New
 

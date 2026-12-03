@@ -9,11 +9,14 @@ The pointwise tensor product is additive and exact for flat values. This file al
 records the additive group structure used for degreewise Ext groups.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 open CategoryTheory Abelian Ext TensorProduct Functor DirectSum Function H LongExactSeq
 
@@ -85,15 +88,15 @@ instance [HasFlatValues F] : IsExactFunctor (abTensor.flip F) := by
 /-! ### Total cohomology and the Yoneda product -/
 
 /-- The sum `x + y` of two classes in `Ext^a(N, F)`, as a named constant for
-`New.Variety.addCommGroupH`. -/
+`Existence.Variety.addCommGroupH`. -/
 @[reducible]
 def H.add (x y : H N F a) : H N F a := x + y
 
 /-- The abelian group structure of `Ext^a(N, F)`, equal to Mathlib's by definition. The addition is
-written through `New.Variety.H.add` for elaboration only: without the named constant,
+written through `Existence.Variety.H.add` for elaboration only: without the named constant,
 definitional equality checks on sums of classes time out in later files. -/
 instance addCommGroupH : AddCommGroup (H N F a) := { Ext.instAddCommGroup with add := .add }
 
-end New.Variety
+end Existence.Variety
 
 end

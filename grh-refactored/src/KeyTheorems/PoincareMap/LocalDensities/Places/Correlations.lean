@@ -17,14 +17,16 @@ The global estimate is in `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment`.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 section LevelGauge
 
@@ -113,7 +115,7 @@ end
 section
 
 namespace PoincareMap.Floors.PlaceData
-open New.Floors
+open MatrixAlgebra.Floors
 
 open MeasureTheory Measure ProbabilityTheory FloorGroups Set
 

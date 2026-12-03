@@ -20,6 +20,8 @@ general character is reduced to the primitive character that induces it by a Mö
 Pólya 1918, Vinogradov 1918; Davenport, Multiplicative Number Theory; Montgomery–Vaughan Thm 9.18.
 -/
 
+open ClassField MatrixAlgebra
+
 @[expose] public section
 
 open Complex Finset DirichletCharacter Real ZMod ArithmeticFunction Moebius NeZero Nat

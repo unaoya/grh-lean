@@ -5,9 +5,11 @@ public import Foundations.LinearAlgebra.General.Topology
 
 /-! # Polish and locally compact topology on the complex unitary group -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix
 
@@ -17,4 +19,4 @@ instance : PolishSpace (U J) where
 
 instance : LocallyCompactSpace (U J) := inferInstance
 
-end New
+end MatrixAlgebra

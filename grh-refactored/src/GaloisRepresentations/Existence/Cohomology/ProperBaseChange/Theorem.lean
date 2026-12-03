@@ -7,11 +7,11 @@ public import GaloisRepresentations.Existence.Cohomology.ProperBaseChange.Subrin
 /-!
 # Proper base change over AIC valuation rings and its consequences for ℤ/ℓ-cohomology
 
-Spaces are functors on rings. A space is proper over `A` (`New.Variety.IsProperOver`) if its
+Spaces are functors on rings. A space is proper over `A` (`Existence.Variety.IsProperOver`) if its
 diagonal is cut out by ideals and a valuative criterion holds with one universal point.
-`New.Variety.TestOver` A is the category of A-algebras that are test rings (absolutely integrally
+`Existence.Variety.TestOver` A is the category of A-algebras that are test rings (absolutely integrally
 closed reduced rings where any two elements are comparable for divisibility after splitting by an
-idempotent; `testIncl` includes them in rings), `New.Variety.H` N F n is Extⁿ(N, F) among functors
+idempotent; `testIncl` includes them in rings), `Existence.Variety.H` N F n is Extⁿ(N, F) among functors
 to abelian groups, and the coefficients are ℤ/ℓ for a prime ℓ invertible in the base. The file
 proves proper base change over an absolutely integrally closed local domain that is a valuation ring
 and derives three consequences: injectivity of restriction to the residue fibre, invariance of
@@ -21,51 +21,53 @@ family of ideals, in the form used to prove that Leray–Hirsch maps are bijecti
 
 ## Main definitions and results
 
-* `New.Variety.IsProperOver.proper_base_change`: for `Y` proper over an absolutely integrally closed
+* `Existence.Variety.IsProperOver.proper_base_change`: for `Y` proper over an absolutely integrally closed
   valuation ring `A` in which `ℓ` is invertible, the closed fibre of `Y` has the cohomology of `Y`.
-* `New.Variety.IsProperOver.injective_map_residue`: over an absolutely integrally closed local
+* `Existence.Variety.IsProperOver.injective_map_residue`: over an absolutely integrally closed local
   domain that is a valuation ring, a class is determined by its restriction to the fibre over the
   residue field.
-* `New.Variety.IsProperOver.isTestCohomEquiv_field_extension`: cohomology does not change under an
+* `Existence.Variety.IsProperOver.isTestCohomEquiv_field_extension`: cohomology does not change under an
   extension `S → T` of algebraically closed fields over `R`.
-* `New.Variety.IsProperOver.isOpen_zero_set_and_eq_zero`: over a test ring, the primes at which a
+* `Existence.Variety.IsProperOver.isOpen_zero_set_and_eq_zero`: over a test ring, the primes at which a
   class vanishes form an open set, and a class that vanishes at every prime is zero.
-* `New.Variety.IsDetectedAtPoints`: the property of a coefficient F that classes over a test are
+* `Existence.Variety.IsDetectedAtPoints`: the property of a coefficient F that classes over a test are
   detected at the residue fields of its primes (zero sets are open, and a class that vanishes at
   every prime is zero), and that extending a field test changes nothing; a structure with one field
   for each of these two properties.
-* `New.Variety.IdealFamily.isDetectedAtPoints_of_proper`: for X proper over ℤ and I a family of
+* `Existence.Variety.IdealFamily.isDetectedAtPoints_of_proper`: for X proper over ℤ and I a family of
   ideals on X × Spec A, a coefficient that is ℤ/ℓ on the locus I = 0, this locus being dense, has
   that property. Idea: the locus W = {I = 0} is proper over A, and over a test c the cohomology with
   coefficients F is that of W_c with coefficients ℤ/ℓ.
 
 Notions from other files:
-* `New.Variety.IsAbsIntegrallyClosedLocal`: A is an absolutely integrally closed local domain: a
+* `FormalSeries.Variety.IsAbsIntegrallyClosedLocal`: A is an absolutely integrally closed local domain: a
   local domain in which every monic polynomial of positive degree has a root.
-* `New.Variety.IsCohomEquiv`: α : N' → N induces bijections Extⁿ(N, F) → Extⁿ(N', F) for all n.
-* `New.Variety.locConstCoeff` Λ: the coefficient on test rings given by the locally constant
+* `Existence.Variety.IsCohomEquiv`: α : N' → N induces bijections Extⁿ(N, F) → Extⁿ(N', F) for all n.
+* `Existence.Variety.locConstCoeff` Λ: the coefficient on test rings given by the locally constant
   functions Spec B → Λ.
-* `New.Variety.IsTestCohomEquiv` Λ u: the map u of functors on rings, restricted to test rings,
+* `Existence.Variety.IsTestCohomEquiv` Λ u: the map u of functors on rings, restricted to test rings,
   induces such bijections for the coefficient `locConstCoeff Λ`.
-* `New.Variety.reprBy`: the functor h_A = Hom(A, −) represented by A.
-* `New.Variety.IsCohomDense`: U ⊆ Y is dense for F if for every point h_A → Y the inclusion of the
+* `Existence.Variety.reprBy`: the functor h_A = Hom(A, −) represented by A.
+* `Existence.Variety.IsCohomDense`: U ⊆ Y is dense for F if for every point h_A → Y the inclusion of the
   preimage of U in h_A is such an equivalence.
-* `New.Variety.IdealFamily`: For a functor ι from C to commutative rings, ideals I_c of ι(c) such
+* `Existence.Variety.IdealFamily`: For a functor ι from C to commutative rings, ideals I_c of ι(c) such
   that I_b is generated by the image of I_a for every morphism a → b.
-* `New.Variety.zeroPoints`: For s: X → h_R and a subset I of R, the subfunctor of points x ∈ X(B)
-  whose structure map R → B sends I to 0; `New.Variety.unitPoints`: those whose structure map sends
+* `Existence.Variety.zeroPoints`: For s: X → h_R and a subset I of R, the subfunctor of points x ∈ X(B)
+  whose structure map R → B sends I to 0; `Existence.Variety.unitPoints`: those whose structure map sends
   every element of I to a unit.
 
 ## Relation to the literature
 
 Known result: Proper base change and invariance under extension of algebraically closed fields. Here
 the coefficients are constant F_ℓ, the base is an absolutely integrally closed valuation ring, and
-properness of a functor (`New.Variety.IsProperOver`) means a closed diagonal and a valuative
+properness of a functor (`Existence.Variety.IsProperOver`) means a closed diagonal and a valuative
 criterion. The proof reduces to spaces of places of a field and then uses Zorn's lemma on subrings
 with a Mayer–Vietoris splitting, together with Kummer theory. Source: Artin, SGA 4 Exp. XII 5.1,
 5.4, 5.5 (1973); Stacks Project Tag 095S; reduction to spaces of places as in Scholze, Étale
 cohomology of diamonds (2017), Thm 19.2 and Lemma 19.4, after Huber, Math. Ann. 295 (1993).
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
 
 @[expose] public section
 
@@ -89,9 +91,10 @@ Proper base change for ℤ/ℓ-cohomology on test rings. The proof works on spac
 
 section ProperBaseChange2
 
-open CategoryTheory CommRingCat Subfunctor IsLocalRing Ideal Quotient New.Variety ResiduePlace
+open CategoryTheory CommRingCat Subfunctor IsLocalRing Ideal Quotient Existence.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety ResiduePlace
   absIntegrallyClosedSubrings Filter Comparison ULift Functor Subring RingHom
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `γ : D → F` be a ring map to a field, where of any two elements of `D` one divides the
 other, and let `c` be a nonempty directed family in `absIntegrallyClosedSubrings γ` (the absolutely
 integrally closed subrings of `F` that contain the image of `γ`). Then the union `S` of the family
@@ -99,7 +102,7 @@ is again in `absIntegrallyClosedSubrings γ`: there is a cocone `m` over the fam
 Moreover, for an ideal `J` of `D` and an abelian group `Λ`, the locally constant `Λ`-valued
 functions on the spectrum of `S / J S` are the colimit of those on the spectra of `B / J B` for the
 members `B` of the family. -/
-lemma New.Variety.absIntegrallyClosedSubrings.exists_cocone_iSup {Λ : Ab} {F : Type} [Field F]
+lemma Existence.Variety.absIntegrallyClosedSubrings.exists_cocone_iSup {Λ : Ab} {F : Type} [Field F]
     {D : CommRingCat} [PreValuationRing D] (J : Ideal D) {γ : D →+* F}
     (c : Set (absIntegrallyClosedSubrings γ)) [hc : IsDirectedOrder c] [hne : Nonempty c] :
     ∃ m : Limits.Cocone (Subtype.mono_coe fun B : absIntegrallyClosedSubrings γ ↦ B ∈ c).functor,
@@ -142,10 +145,11 @@ section ValueMap
 variable {Y : PointFunctor} {D P : CommRingCat} {s : Y ⟶ reprBy D} {ξ : Y.obj P}
   {z : ValuativeLift s ξ} {q : Ideal P} [q.IsMaximal] {J : Ideal D}
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- For a place `y` with values in `C` that vanishes on the maximal ideal `q` of `P`, the ring map
 from `finiteValueSubring z y` to `C` that sends the residue of `t` to the value of `y` at `t`. It
 is well defined: a pair `(t, c)` of the graph `placeGraph y` with `t ∈ q` has `c = 0`. -/
-def New.Variety.ResiduePlace.residueValue {C : CommRingCat} (y : killingPlaces z q C) :
+def Existence.Variety.ResiduePlace.residueValue {C : CommRingCat} (y : killingPlaces z q C) :
     finiteValueSubring z y →+* C :=
   .liftOfSurjective _ (rangeRestrict_surjective _)
     ⟨(snd P C).domRestrict (placeGraph y.val), fun w hw ↦
@@ -153,15 +157,17 @@ def New.Variety.ResiduePlace.residueValue {C : CommRingCat} (y : killingPlaces z
         (y.prop w.val.1 ((ker_algebraMap_residueField q).le
           (congrArg Subtype.val (RingHom.mem_ker.mp hw))))⟩
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- `residueValue y` sends the residue of `t` to `c` when `(t, c)` lies in the graph of `y`. -/
-private lemma New.Variety.ResiduePlace.residueValue_apply {C : CommRingCat}
+private lemma Existence.Variety.ResiduePlace.residueValue_apply {C : CommRingCat}
     {y : killingPlaces z q C} {t : P} {c : C} (h_graph : (t, c) ∈ placeGraph y.val) :
     residueValue y ⟨_, ⟨(t, c), h_graph⟩, rfl⟩ = c :=
   liftOfSurjective_comp_apply ..
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- For a place `x` that is finite on `B` and kills `J`, the restriction of `residueValue x` to `B`
 kills the ideal `J B`. -/
-lemma New.Variety.ResiduePlace.extendedIdeal_le_ker_residueValue_comp
+lemma Existence.Variety.ResiduePlace.extendedIdeal_le_ker_residueValue_comp
     {B : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp (baseRingMap s ξ).hom)}
     {C : CommRingCat} (x : (placesFiniteOn z J B.val).toFunctor.obj C) :
     extendedIdeal J ((algebraMap P q.ResidueField).comp (baseRingMap s ξ).hom) B ≤
@@ -169,12 +175,13 @@ lemma New.Variety.ResiduePlace.extendedIdeal_le_ker_residueValue_comp
   map_le_of_le_comap (K := ker _) fun a ha ↦
     (residueValue_apply (baseRingMap_mem_placeGraph a)).trans (x.prop.left a ha)
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- The value map. Let `s : Y → h_D`, let `z` be a valuative lift of `ξ ∈ Y(P)`, let `q` be a
 maximal ideal of `P`, `J` an ideal of `D`, and `B` a ring in `absIntegrallyClosedSubrings` for the
 map from `D` to the residue field at `q`. A place `x` with values in `C` that is finite on `B` and
 kills `J` gives a ring map `B / J B → C`, naturally in `C`, which sends the class of the residue
 of `t` to the value of `x` at `t` (`ResiduePlace.baseRingMap_valueMap_mk`). -/
-def New.Variety.ResiduePlace.valueMap {Y : PointFunctor} {D P : CommRingCat} {s : Y ⟶ reprBy D}
+def Existence.Variety.ResiduePlace.valueMap {Y : PointFunctor} {D P : CommRingCat} {s : Y ⟶ reprBy D}
     {ξ : Y.obj P} {q : Ideal P} [q.IsMaximal] (z : ValuativeLift s ξ) (J : Ideal D)
     (B : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp (baseRingMap s ξ).hom)) :
     (placesFiniteOn z J B.val).toFunctor ⟶ reprBy ((quotientFunctor J _).obj B) where
@@ -193,9 +200,10 @@ def New.Variety.ResiduePlace.valueMap {Y : PointFunctor} {D P : CommRingCat} {s 
       simpa only [residueValue_apply w.prop] using w.prop
     exact residueValue_apply (placeGraph_map h_mem)
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- The value map sends the class of the residue of `t` to `c` when the place `x` gives `t` the
 value `c`. -/
-lemma New.Variety.ResiduePlace.baseRingMap_valueMap_mk {Y : PointFunctor} {D P : CommRingCat}
+lemma Existence.Variety.ResiduePlace.baseRingMap_valueMap_mk {Y : PointFunctor} {D P : CommRingCat}
     {s : Y ⟶ reprBy D} {ξ : Y.obj P} {z : ValuativeLift s ξ} {q : Ideal P} [q.IsMaximal]
     {J : Ideal D}
     (B : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp (baseRingMap s ξ).hom))
@@ -207,6 +215,7 @@ lemma New.Variety.ResiduePlace.baseRingMap_valueMap_mk {Y : PointFunctor} {D P :
 
 end ValueMap
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `D` be absolutely integrally closed, with one of any two elements dividing the other. Let
 `s : Y → h_D`, let `z` be a valuative lift of `ξ ∈ Y(P)`, let `q` be a maximal ideal of `P` and `J`
 a prime ideal of `D`. Places are taken of `P` over `D` via the map `D → P` given by `s` at `ξ`. If
@@ -214,7 +223,7 @@ a prime ideal of `D`. Places are taken of `P` over `D` via the map `D → P` giv
 have the cohomology of the test ring `B / J B`: the map `v` to `h_{B / J B}`, which sends the class
 of the residue of `t` to the value of the place at `t` (as `ResiduePlace.valueMap` does), is acyclic
 over `Λ`. -/
-lemma New.Variety.ResiduePlace.isAcyclicOver_of_mem_or_inv_mem {Λ : Ab} {Y : PointFunctor}
+lemma Existence.Variety.ResiduePlace.isAcyclicOver_of_mem_or_inv_mem {Λ : Ab} {Y : PointFunctor}
     {D P : CommRingCat}
     [IsAbsIntegrallyClosed D] [PreValuationRing D] {s : Y ⟶ reprBy D} {ξ : Y.obj P}
     {z : ValuativeLift s ξ} {q : Ideal P} [hq : q.IsMaximal] {J : Ideal D} [hJ : J.IsPrime]
@@ -284,6 +293,7 @@ section ValueMaps
 variable {Λ : Ab} {Y : PointFunctor} {D P : CommRingCat} {s : Y ⟶ reprBy D} {ξ : Y.obj P}
   {z : ValuativeLift s ξ} {q : Ideal P} [q.IsMaximal] {J : Ideal D}
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `v B`, for every `B` in `absIntegrallyClosedSubrings`, be a map from the places that are
 finite on `B` and kill `J` to `h_{B / J B}` that sends the class of the residue of `t` to the value
 of the place at `t` (as `ResiduePlace.valueMap` does). Then the comparison maps `locConstClass`
@@ -292,7 +302,7 @@ zero in positive degree) of the maps `v B` commute with enlarging `B`. Here
 `TestCohomology.antitoneFamily h_anti Λ n` sends `B` to the cohomology in degree `n` of the places
 for `B`, and `quotientFunctor J _ ⋙ locConstSpec Λ` sends `B` to the locally constant functions on
 the spectrum of `B / J B`. -/
-private lemma New.Variety.ResiduePlace.antitoneFamily_map_locConstClass_eq_of_baseRingMap_eq
+private lemma Existence.Variety.ResiduePlace.antitoneFamily_map_locConstClass_eq_of_baseRingMap_eq
     {v : ∀ B : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp
       (baseRingMap s ξ).hom),
       (placesFiniteOn z J B.val).toFunctor ⟶ reprBy ((quotientFunctor J _).obj B)}
@@ -318,9 +328,10 @@ private lemma New.Variety.ResiduePlace.antitoneFamily_map_locConstClass_eq_of_ba
   obtain ⟨w, rfl⟩ := x.prop.2 (l.le hy)
   exact (hv B hy w.prop).trans (hv B' _ w.prop).symm
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- If `B₃` is the ring generated by `B₁` and `B₂`, the places that are finite on `B₃` are those
 that are finite on both `B₁` and `B₂`. -/
-private lemma New.Variety.ResiduePlace.placesFiniteOn_eq_inf_of_isSplitting
+private lemma Existence.Variety.ResiduePlace.placesFiniteOn_eq_inf_of_isSplitting
     [IsAlgClosed q.ResidueField]
     {B B₁ B₂ B₃ : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp
       (baseRingMap s ξ).hom)}
@@ -330,9 +341,10 @@ private lemma New.Variety.ResiduePlace.placesFiniteOn_eq_inf_of_isSplitting
   ext
   simp [placesFiniteOn, h_split.eq_sup, and_assoc, and_left_comm]
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- If every valuation ring over `B` contains `B₁` or `B₂`, then among the places that are finite on
 `B` and kill `J`, those that are finite on `B₁` or on `B₂` are dense (coefficients `Λ`). -/
-private lemma New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting
+private lemma Existence.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSplitting
     [IsAlgClosed q.ResidueField]
     {B B₁ B₂ B₃ : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp
       (baseRingMap s ξ).hom)}
@@ -348,6 +360,7 @@ private lemma New.Variety.ResiduePlace.isCohomDense_placesFiniteOn_sup_of_isSpli
   obtain hx | hx := h_split.le_or_le ⟨_, finiteValueSubring_mem_or_inv_mem _⟩ hx_finite
   exacts [⟨true, by tauto, hx_zero, hx⟩, ⟨false, by tauto, hx_zero, hx⟩]
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- The step of the downward induction in `ResiduePlace.exists_isAcyclicOver_placesFiniteOn` at a
 ring `B` that splits into `B₁` and `B₂` (`IsSplitting`: both strictly contain `B`, and every
 valuation ring containing `B` contains one of them), which generate `B₃`, such that the locally
@@ -356,7 +369,7 @@ maps as in `ResiduePlace.antitoneFamily_map_locConstClass_eq_of_baseRingMap_eq`,
 over `B₃` the comparison map `locConstClass` is injective in degree `0` and surjective in every
 degree below `n`. Then a class `y` of degree `n` (coefficients `Λ`) over `B` whose restrictions to
 `B₁` and `B₂` come from locally constant functions comes from a locally constant function itself. -/
-private lemma New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting
+private lemma Existence.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting
     [IsAlgClosed q.ResidueField]
     {v : ∀ B : absIntegrallyClosedSubrings ((algebraMap P q.ResidueField).comp
       (baseRingMap s ξ).hom),
@@ -436,6 +449,7 @@ private lemma New.Variety.ResiduePlace.exists_locConstClass_eq_of_isSplitting
 
 end ValueMaps
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `D` be absolutely integrally closed, with one of any two elements dividing the other and the
 prime `ℓ` invertible in `D`. Let `s : Y → h_D`, let `z` be a valuative lift of `ξ ∈ Y(P)`, let `q`
 be a maximal ideal of `P` and `J` a prime ideal of `D`. For every absolutely integrally closed
@@ -444,7 +458,7 @@ vanishing on `q` that are finite on `B` and kill `J` have the cohomology of `B /
 there is a map `σ` from them to `h_{B / J B}` on test rings that is acyclic over `ZMod ℓ`, so their
 cohomology vanishes in positive degrees and in degree `0` consists of the locally constant functions
 on the spectrum of `B / J B`. -/
-lemma New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn {ℓ : ℕ} [ThePrime ℓ]
+lemma Existence.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn {ℓ : ℕ} [ThePrime ℓ]
   {Y : PointFunctor}
     {D P : CommRingCat} [IsAbsIntegrallyClosed D] [PreValuationRing D] {s : Y ⟶ reprBy D}
       {ξ : Y.obj P}
@@ -515,13 +529,14 @@ lemma New.Variety.ResiduePlace.exists_isAcyclicOver_placesFiniteOn {ℓ : ℕ} [
     exact exists_locConstClass_eq_of_isSplitting hv h_anti h_split h_exact n (h_inj B₃)
       (fun m hm ↦ ih m hm B₃) y (h_above B₁ h_split.lt_left) (h_above B₂ h_split.lt_right)
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Proper base change for the places `killingPlaces z q` that vanish on a maximal ideal `q` of `P`.
 Let `A` be an absolutely integrally closed local domain in which of any two elements one divides the
 other and the prime `ℓ` is invertible; let `s : Y → h_A` and let `z` be a valuative lift of
 `ξ ∈ Y(P)`. Then the inclusion into `killingPlaces z q` of those of its places that lie over the
 closed fibre of `Y` (the points whose structure map kills the maximal ideal of `A`) induces
 isomorphisms on cohomology with coefficients `ZMod ℓ` on test rings. -/
-lemma New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ]
+lemma Existence.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces {ℓ : ℕ} [ThePrime ℓ]
     {A : Type} [CommRing A]
     [IsAbsIntegrallyClosedLocal A] [PreValuationRing A] {Y : PointFunctor} {P : CommRingCat}
     {s : Y ⟶ reprBy ⟨A⟩}
@@ -566,8 +581,9 @@ lemma New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre_killingPlaces {ℓ :
     rw [← homOfLe_ι h_le, Functor.map_comp]
     exact h_eqv.comp_iff.mpr h_top
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- The places that give the value `0` to all elements of an ideal behave like its zero locus. -/
-lemma New.Variety.ResiduePlace.isZeroLocusFamily_killingPlaces {Y : PointFunctor}
+lemma Existence.Variety.ResiduePlace.isZeroLocusFamily_killingPlaces {Y : PointFunctor}
     {D P : CommRingCat} {s : Y ⟶ reprBy D} {ξ : Y.obj P} (z : ValuativeLift s ξ) :
     IsZeroLocusFamily (killingPlaces z) where
   isRelAffine := isRelAffine_killingPlaces
@@ -579,13 +595,14 @@ lemma New.Variety.ResiduePlace.isZeroLocusFamily_killingPlaces {Y : PointFunctor
   subsingleton_of_mem_top {A x} hx :=
     subsingleton_of_zero_eq_one (placeGraph_unique (hx 1 Submodule.mem_top) (one_mem _))
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Proper base change for the space of places of `z`, which is the source of `placeSpaceMap z`. Let
 `A` be an absolutely integrally closed local domain in which one of any two elements divides the
 other and the prime `ℓ` is a unit; let `s : Y → h_A` and let `z` be a valuative lift of `ξ ∈ Y(P)`.
 Then the inclusion of the preimage of the closed fibre of `Y` (the points where the maximal ideal of
 `A` maps to `0`) into the space of places induces isomorphisms on cohomology with coefficients
 `ZMod ℓ` on test rings. -/
-lemma New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre {ℓ : ℕ} [ThePrime ℓ] {A : Type}
+lemma Existence.Variety.ResiduePlace.isTestCohomEquiv_closedFibre {ℓ : ℕ} [ThePrime ℓ] {A : Type}
     [CommRing A]
     [IsAbsIntegrallyClosedLocal A] [PreValuationRing A] {Y : PointFunctor} {P : CommRingCat}
     {s : Y ⟶ reprBy ⟨A⟩} {ξ : Y.obj P} (z : ValuativeLift s ξ) (hℓ : IsUnit (ℓ : A)) :
@@ -621,12 +638,13 @@ lemma New.Variety.ResiduePlace.isTestCohomEquiv_closedFibre {ℓ : ℕ} [ThePrim
       simpa using J.add_mem (hqJ h_compl) (J.mul_mem_left y htJ)
     exact isTestCohomEquiv_closedFibre_killingPlaces z hℓ q
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Proper base change. Let `A` be an absolutely integrally closed local domain that is a valuation
 ring (`PreValuationRing`: of any two elements one divides the other) and in which the prime `ℓ` is
 invertible, and let `s : Y ⟶ reprBy A` be proper. Then the inclusion of the closed fibre of `Y` (the
 points whose structure map kills the maximal ideal of `A`) into `Y` induces isomorphisms on
 cohomology with coefficients in `ZMod ℓ` on test rings, in every degree. -/
-lemma New.Variety.IsProperOver.proper_base_change {ℓ : ℕ} [ThePrime ℓ] {Y : CommRingCat ⥤ Type 1}
+lemma Existence.Variety.IsProperOver.proper_base_change {ℓ : ℕ} [ThePrime ℓ] {Y : CommRingCat ⥤ Type 1}
     {A : Type} [CommRing A] [IsAbsIntegrallyClosedLocal A] [PreValuationRing A] {s : Y ⟶ reprBy ⟨A⟩}
     (hs : IsProperOver s) (hℓ : IsUnit (ℓ : A)) :
     IsTestCohomEquiv ⟨ZMod ℓ⟩ (zeroPoints s (maximalIdeal A)).ι := by
@@ -675,20 +693,21 @@ lemma New.Variety.IsProperOver.proper_base_change {ℓ : ℕ} [ThePrime ℓ] {Y 
 
 end ProperBaseChange2
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Cohomology under extension of algebraically closed fields and open zero sets
 
-Consequences of proper base change (`New.Variety.IsProperOver.proper_base_change`) for a functor `W`
-proper over `R` (`New.Variety.IsProperOver`), with coefficients `ℤ/ℓ` for a prime `ℓ` invertible in
+Consequences of proper base change (`Existence.Variety.IsProperOver.proper_base_change`) for a functor `W`
+proper over `R` (`Existence.Variety.IsProperOver`), with coefficients `ℤ/ℓ` for a prime `ℓ` invertible in
 `R`: over an absolutely integrally closed valuation ring a class is determined by the closed fibre,
 cohomology does not change under an extension of algebraically closed fields, and over a test ring
 the primes at which a class vanishes form an open set.
 
-Here `New.Variety.baseChangeOf s a` is the base change `W_S` along `a : R ⟶ S`,
-`New.Variety.baseChangeTransition` is the map `W_T ⟶ W_S` given by a map `S ⟶ T` over `R`, and
-`New.Variety.TestCohomology.map` is pull-back of classes.
+Here `Existence.Variety.baseChangeOf s a` is the base change `W_S` along `a : R ⟶ S`,
+`Existence.Variety.baseChangeTransition` is the map `W_T ⟶ W_S` given by a map `S ⟶ T` over `R`, and
+`Existence.Variety.TestCohomology.map` is pull-back of classes.
 -/
 
 section FieldExtension
@@ -1198,6 +1217,6 @@ lemma IdealFamily.isDetectedAtPoints_of_proper [InvertsPrime A ℓ]
 
 end ProperBaseChange
 
-end New.Variety
+end Existence.Variety
 
 end

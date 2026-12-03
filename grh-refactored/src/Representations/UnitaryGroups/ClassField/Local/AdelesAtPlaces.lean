@@ -5,11 +5,13 @@ public import NumberTheory.NumberFields.Adelic.Adeles.IdeleModulus
 
 /-! # Adelic projections and determinants at finite places -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix
 
@@ -22,9 +24,9 @@ places of S and 1 elsewhere. -/
 def detOn : GL n (𝔸f E) →* (𝔸 E)ˣ :=
   finIdeleIncl.comp (GeneralLinearGroup.det.comp (cutGL (idem_mul_self S)))
 
-end New
+end UnitaryGroups
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix NumberField
 
@@ -38,9 +40,9 @@ adeles x of E with x x̄ = 1 (the determinant of the standard form is a unit). -
 def G.det : G E s →* unitary (𝔸 E) :=
   (U.det (isUnit_stdForm.map detMonoidHom)).comp (toUnitary : G E s ≃* U (stdForm E s)).toMonoidHom
 
-end New
+end UnitaryGroups
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix NumberField
 
@@ -65,19 +67,20 @@ lemma det_fst : (g.det : 𝔸 E).1 =
     fun w : NumberField.InfinitePlace E ↦ ((g.1 w : GL n ℂ) : Matrix n n ℂ).det :=
   funext fun w ↦ (evalInf w).map_det g.adeleMatrix
 
-end New
+end UnitaryGroups
 
-namespace New.Exchange
+namespace UnitaryGroups.Exchange
+open Analysis.Exchange NumberFields.Exchange
 
 open Matrix NumberField
 
 variable {n : Type} [Fintype n] [DecidableEq n]
 
 /-- The homomorphism G_f → GL_n(∏_{w∈P} E_w) sending an element to its components at P. -/
-noncomputable def _root_.New.atPlaces {E : Type} [Field E] [NumberField E] [IsCMField E]
+noncomputable def _root_.UnitaryGroups.atPlaces {E : Type} [Field E] [NumberField E] [IsCMField E]
     (P : Finset (FinPlace E)) : Gf E n →* GL n (LocProd P) :=
   (GeneralLinearGroup.map (evalPlaces P)).comp (U 1).subtype
 
-end New.Exchange
+end UnitaryGroups.Exchange
 
 end

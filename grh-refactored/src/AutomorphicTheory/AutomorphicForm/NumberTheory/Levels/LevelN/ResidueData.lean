@@ -7,13 +7,15 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 # Direct and glued data on matrices at split places
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix Finset Function MulAction GeneralLinearGroup Exchange SemilocalField Valued WithZero
 
@@ -382,6 +384,6 @@ end IsSplitLevel
 
 end
 
-end New
+end AutomorphicForm
 
 end

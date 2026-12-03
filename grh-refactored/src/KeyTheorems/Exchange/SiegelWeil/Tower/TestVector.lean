@@ -6,7 +6,7 @@ public import KeyTheorems.Exchange.SiegelWeil.Tower.RealConeIntegral
 # The test vector of the zeta integral
 
 Let `H` be a hyperbolic plane over the CM field `E`. At each infinite place the Fock space
-`New.PairFock` of `Hom(H, H)` has two positive coordinates, the diagonal ones. The test vector is
+`Weil.PairFock` of `Hom(H, H)` has two positive coordinates, the diagonal ones. The test vector is
 the Fock vector of the product of their `m w`-th powers. Its cone integrand for the pair `(H, H)`
 over `(0, 0)` is the vacuum times the integrand of a zeta integral: the test function
 `∏ conj (a w) ^ (2 m w) exp (-|a w|²)` times a character and a power of `|a|`.
@@ -17,9 +17,9 @@ over `(0, 0)` is the vacuum times the integrand of a zeta integral: the test fun
   positive function times the vacuum.
 
 Notions from other files:
-* `New.Fock.polyVector`: the Fock vector x ↦ P(ζ(x))·exp(−|x|²/2) of a polynomial P, where ζ(x)_i is
+* `Weil.Fock.polyVector`: the Fock vector x ↦ P(ζ(x))·exp(−|x|²/2) of a polynomial P, where ζ(x)_i is
   x̄_i at positive and x_i at negative coordinates.
-* `New.Fock.MixedModel`: a decomposition y = La + Iw + Kb of the large space, with a map `slice a`
+* `Weil.Fock.MixedModel`: a decomposition y = La + Iw + Kb of the large space, with a map `slice a`
   from the large Fock space to the small one.
 * `Splitting.IsAdapted 1 b`: the adelic frame `D.frameAt 1 b = (l b*⁻¹, k b, ι)` of a splitting
   `D` has orthonormal columns at the infinite places and integral entries at the finite ones.
@@ -38,14 +38,16 @@ Part of a known result: analytic continuation and functional equation of Hecke `
 of J. Tate, Fourier analysis in number fields and Hecke's zeta-functions (thesis, 1950), §2.5.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open Matrix MeasureTheory Complex WeilData Fock Space Splitting MvPolynomial Finset Fintype
   Heisenberg IsVacuum MixedModel Prod

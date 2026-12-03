@@ -8,36 +8,36 @@ public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
 `(V.move g).firstMinimum` is the length of a shortest vector of the lattice at g, cut off at 1. It
 is small deep in a cusp.
 
-* `New.Rows.IsPeak`: a peak of a bounded function F is a point where |F| exceeds half of its
+* `ThetaLift.Rows.IsPeak`: a peak of a bounded function F is a point where |F| exceeds half of its
   supremum. At a peak x, |F| is at most 2|F(x)| everywhere and F(x) ≠ 0. A point where |F| is at
   least |F(x)| is again a peak.
-* `New.Rows.exists_isPeak`: a bounded nonzero function has a peak.
-* `New.Rows.IsPeak.le_firstMinimum`: let the order put the signs +1 first, and let F be a bounded
+* `ThetaLift.Rows.exists_isPeak`: a bounded nonzero function has a peak.
+* `ThetaLift.Rows.IsPeak.le_firstMinimum`: let the order put the signs +1 first, and let F be a bounded
   form, holomorphic of a weight with gap 1 and entries in [-A, A] where A ≥ 2, and of a level
   p = -p̄ with im (Φ w p) in (0, A'] where A' ≥ 1. At every peak g of F the first minimum is at
   least (A A')^(-1/2).
 
 A short lattice vector v is isotropic, and the transvection 1 - p v v^* J fixes F(g ·). Completing
 squares writes the points n(z) = 1 - p z v v^* J of its one-parameter group, for im z > -1, as h b
-with h real and b triangular (`New.Rows.exists_unitary_mul_triangular_of_pos`). The factor b^u is
-bounded and tends to 0 as im z → ∞ (`New.Rows.exists_unitary_mul_triangular`). So z ↦ F(g n(z))
+with h real and b triangular (`ThetaLift.Rows.exists_unitary_mul_triangular_of_pos`). The factor b^u is
+bounded and tends to 0 as im z → ∞ (`ThetaLift.Rows.exists_unitary_mul_triangular`). So z ↦ F(g n(z))
 extends to a bounded holomorphic function of period 1 on im z > -1 that vanishes at i∞, and the
-Schwarz lemma makes F(g) too small for a peak (`New.Rows.norm_le_of_transvection_invariant`). The
+Schwarz lemma makes F(g) too small for a peak (`ThetaLift.Rows.norm_le_of_transvection_invariant`). The
 parameter is shifted by i, so that the half plane im z > -1 becomes the upper half plane and z = 0
 becomes i.
 
 Notions from other files:
-* `New.IsPosFirstOrder`: The order o has distinct values and puts every index of sign +1 before
+* `DiscreteSeries.IsPosFirstOrder`: The order o has distinct values and puts every index of sign +1 before
   every index of sign −1.
-* `New.Rows.IsAdelicHol`: For every adelic g, some φ is analytic at all products h b (h preserving
+* `ThetaLift.Rows.IsAdelicHol`: For every adelic g, some φ is analytic at all products h b (h preserving
   diag(s), b invertible and triangular for o, at each infinite place) and φ(h b) = b^u F(g·(h,1))
-  (`New.IsHolOfWeight`).
-* `New.HasHolGap`: The condition on signs ε, integer vector w and natural number γ that
+  (`DiscreteSeries.IsHolOfWeight`).
+* `DiscreteSeries.HasHolGap`: The condition on signs ε, integer vector w and natural number γ that
   w_i + γ ≤ w_j whenever ε_i = +1 and ε_j = −1.
-* `New.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+* `UnitaryGroups.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
   diag(s) at the infinite places and 1 at the finite places. `V.vecAtPoint y` is the adelic vector
   x⁻¹y, and `V.move g` is the space (J, xg).
-* `New.Rows.rapidOfLevel`: The functions F that are continuous, left invariant under the rational
+* `ThetaLift.Rows.rapidOfLevel`: The functions F that are continuous, left invariant under the rational
   points of V and right invariant under the principal level K(a), and that decay rapidly (members of
   `V.RapidAutomorphicForm`).
 
@@ -52,17 +52,20 @@ C. Poor, D. Yuen, Linear dependence among Siegel modular forms, Math. Ann. 318 (
 Saunders, Math. Comp. 28 (1974) 505-535.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
 
-open NumberField Matrix Real Finset UpperHalfPlane Function Prod ComplexConjugate New Space G
+open NumberField Matrix Real Finset UpperHalfPlane Function Prod ComplexConjugate Space G
   Norms.L2Operator
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- An integer vector `u` with gap `1` for the signs `s` (`u i + 1 ≤ u j` whenever `s i = 1` and
 `s j = -1`) is separated by an integer `A`: its entries at the signs `+1` are less than `A`, those
 at the signs `-1` are at least `A`. -/
-lemma New.Rows.exists_int_separating {n : Type} [Fintype n] [Nonempty n] {s : n → ℤˣ} {u : n → ℤ}
+lemma ThetaLift.Rows.exists_int_separating {n : Type} [Fintype n] [Nonempty n] {s : n → ℤˣ} {u : n → ℤ}
     (hu : HasHolGap s u 1) :
     ∃ A : ℤ, (∀ k : n, s k = 1 → u k + 1 ≤ A) ∧ ∀ k : n, s k = -1 → A ≤ u k := by
   -- at a maximum `m` of `s * u`, take `u m + 1` if `s m = 1` and `u m` if `s m = -1`
@@ -73,16 +76,18 @@ lemma New.Rows.exists_int_separating {n : Type} [Fintype n] [Nonempty n] {s : n 
   · refine ⟨u m, fun k hk ↦ hu k m hk h_sign, fun k hk ↦ ?_⟩
     simpa [h_sign, hk] using hm k
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- For an injective `o`, the sum of `x l` over `o l < o k + 1` is the sum over `o l < o k` plus
 `x k`. -/
-lemma New.Rows.sum_filter_lt_add_one {n : Type} [Fintype n] [DecidableEq n] {o : n → ℤ}
+lemma ThetaLift.Rows.sum_filter_lt_add_one {n : Type} [Fintype n] [DecidableEq n] {o : n → ℤ}
     (o_inj : Injective o) (x : n → ℝ) (k : n) :
     ∑ l : n with o l < o k + 1, x l = (∑ l : n with o l < o k, x l) + x k := by
   simp [le_iff_eq_or_lt, o_inj.eq_iff, filter_or, filter_eq', add_comm]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- If `v` is isotropic for `J = diag s`, then `M = 1 - t v v^* J` has the Gram matrix
 `Mᴴ J M = J - 2 re t J v v^* J`. -/
-lemma New.Rows.transvection_gram {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {v : n → ℂ}
+lemma ThetaLift.Rows.transvection_gram {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {v : n → ℂ}
     (t : ℂ) (hv : star v ⬝ᵥ signMatrix s *ᵥ v = 0) :
     (1 - t • vecMulVec v (star v) * signMatrix s)ᴴ * signMatrix s *
         (1 - t • vecMulVec v (star v) * signMatrix s) =
@@ -93,11 +98,12 @@ lemma New.Rows.transvection_gram {n : Type} [Fintype n] [DecidableEq n] {s : n �
     mul_vecMulVec, vecMulVec_mulVec, ← dotProduct_mulVec, mul_div]
   module
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Completing squares. Let `o` be injective, `v` isotropic for `J = diag s`, put
 `x k = s k |v k|²`, and suppose that the numbers `p a = 1 - 2 re t ∑ (x l, o l < a)` are positive.
 Then `1 - t v v^* J = h b` with `h` in `USign s` (preserving `diag s`) and `b` invertible and
 triangular for `o` (`IsBorelMatrix`), with diagonal entries `√(p (o k + 1) / p (o k))`. -/
-lemma New.Rows.exists_unitary_mul_triangular_of_pos {n : Type} [Fintype n] [DecidableEq n]
+lemma ThetaLift.Rows.exists_unitary_mul_triangular_of_pos {n : Type} [Fintype n] [DecidableEq n]
     {s : n → ℤˣ} {o : n → ℤ} {v : n → ℂ} {t : ℂ} {x : n → ℝ} {p : ℤ → ℝ} (o_inj : Injective o)
     (hv : star v ⬝ᵥ signMatrix s *ᵥ v = 0)
     (hx : ∀ k : n, (x k : ℂ) = conj (v k) * (s k * v k))
@@ -167,9 +173,10 @@ lemma New.Rows.exists_unitary_mul_triangular_of_pos {n : Type} [Fintype n] [Deci
   have c_diag : c k k = Real.exp (-L k / 2) := by simp [c, r, (p_pos _).ne']
   rw [c_tri.inv_apply_diag o_inj, c_diag, ← Complex.ofReal_inv, ← Real.exp_neg, neg_div, neg_neg]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- If the real numbers `L k` sum to `0` and have the signs `s k`, and the integer vector `u` has
 gap `1` for `s`, then `∑ L k * u k` is at most minus the sum of `L k` over the signs `+1`. -/
-lemma New.Rows.sum_mul_le_of_sign_mul_nonneg {n : Type} [Fintype n] [Nonempty n] {s : n → ℤˣ}
+lemma ThetaLift.Rows.sum_mul_le_of_sign_mul_nonneg {n : Type} [Fintype n] [Nonempty n] {s : n → ℤˣ}
     {u : n → ℤ} {L : n → ℝ} (hu : HasHolGap s u 1) (sum_L : ∑ k : n, L k = 0)
     (h_sign : ∀ k : n, 0 ≤ (s k : ℝ) * L k) :
     ∑ k : n, L k * u k ≤ -∑ k : n with s k = 1, L k := by
@@ -184,10 +191,11 @@ lemma New.Rows.sum_mul_le_of_sign_mul_nonneg {n : Type} [Fintype n] [Nonempty n]
   refine (sum_le_sum fun k _ ↦ term_le k).trans_eq ?_
   rw [sum_sub_distrib, ← sum_mul, sum_L, ← sum_filter, zero_mul, zero_sub]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- If the real numbers `L k` sum to `0` and have the signs `-s k`, and the entries of the integer
 vector `u` have absolute value at most `B`, then `∑ L k * u k` is at most `-2 B` times the sum of
 `L k` over the signs `+1`. -/
-lemma New.Rows.sum_mul_le_of_sign_mul_nonpos {n : Type} [Fintype n] {s : n → ℤˣ} {u : n → ℤ}
+lemma ThetaLift.Rows.sum_mul_le_of_sign_mul_nonpos {n : Type} [Fintype n] {s : n → ℤˣ} {u : n → ℤ}
     {L : n → ℝ} {B : ℝ} (hB : ∀ k : n, |(u k : ℝ)| ≤ B) (sum_L : ∑ k : n, L k = 0)
     (h_sign : ∀ k : n, (s k : ℝ) * L k ≤ 0) :
     ∑ k : n, L k * u k ≤ -(2 * B * ∑ k : n with s k = 1, L k) := by
@@ -201,9 +209,10 @@ lemma New.Rows.sum_mul_le_of_sign_mul_nonpos {n : Type} [Fintype n] {s : n → �
   refine (sum_le_sum fun k _ ↦ term_le k).trans_eq ?_
   rw [sum_sub_distrib, ← sum_mul, sum_L, ← mul_sum, ← sum_filter, zero_mul, zero_sub]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Let `o` put the signs `1` first and let `x` have total `0` and the signs `s`. If
 `τ ∑ |x l| < 1`, then `1 - τ ∑ (x l, o l < a)` is positive for every `a`. -/
-lemma New.Rows.one_sub_mul_sum_filter_pos {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
+lemma ThetaLift.Rows.one_sub_mul_sum_filter_pos {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
     {o : n → ℤ} {x : n → ℝ} {τ : ℝ} (ho : IsPosFirstOrder s o)
     (hx : ∀ k : n, 0 ≤ (s k : ℝ) * x k) (sum_x : ∑ k : n, x k = 0)
     (hτ : τ * ∑ k : n, |x k| < 1) (a : ℤ) : 0 < 1 - τ * ∑ l : n with o l < a, x l := by
@@ -225,10 +234,11 @@ lemma New.Rows.one_sub_mul_sum_filter_pos {n : Type} [Fintype n] [DecidableEq n]
     (sum_le_sum fun l _ ↦ le_abs_self _).trans (sum_le_univ_sum_of_nonneg fun l ↦ abs_nonneg _)
   obtain hτ₀ | hτ₀ := le_total τ 0 <;> nlinarith
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- For an injective `o` and numbers `p a = 1 - τ ∑ (x l, o l < a)`, the sum of
 `log (p (o k + 1)) - log (p (o k))` over an initial segment `T` of the order `o` is
 `log (1 - τ ∑ (x k, k ∈ T))`. -/
-lemma New.Rows.sum_log_sub_log_eq {n : Type} [Fintype n] [DecidableEq n] {o : n → ℤ}
+lemma ThetaLift.Rows.sum_log_sub_log_eq {n : Type} [Fintype n] [DecidableEq n] {o : n → ℤ}
     {x : n → ℝ} {τ : ℝ} {p : ℤ → ℝ} (o_inj : Injective o)
     (hp : ∀ a : ℤ, p a = 1 - τ * ∑ l : n with o l < a, x l) (T : Finset n)
     (hT : ∀ l ∉ T, ∀ k ∈ T, o k < o l) :
@@ -240,21 +250,23 @@ lemma New.Rows.sum_log_sub_log_eq {n : Type} [Fintype n] [DecidableEq n] {o : n 
     rw [sum_insert haS, sum_insert haS, ih (by grind), hp, hp, sum_filter_lt_add_one o_inj,
       h_below, sub_add_cancel, add_comm (x a)]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- If `c (b - a)` is nonnegative for positive `a` and `b`, then so is `c (log b - log a)`. -/
-lemma New.Rows.mul_log_sub_log_nonneg {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
+lemma ThetaLift.Rows.mul_log_sub_log_nonneg {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (h_mul_sub : 0 ≤ c * (b - a)) : 0 ≤ c * (b.log - a.log) := by
   obtain hc | rfl | hc := lt_trichotomy c 0
   · exact mul_nonneg_of_nonpos_of_nonpos hc.le (sub_nonpos.2 (log_le_log hb (by nlinarith)))
   · simp
   · exact mul_nonneg hc.le (sub_nonneg.2 (log_le_log ha (by nlinarith)))
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Let `o` be injective and put the signs `1` of `J = diag s` first, let the weight `u` have gap
 `1` (`u i + 1 ≤ u j` whenever `s i = 1` and `s j = -1`) and size at most `B ≥ 2`, and let `v` be
 isotropic. If `y - η = 1 - re t |v|²` with `1 < y` and `0 < η ≤ 1 / 2`, then `1 - t v v^* J = h b`
 with `h` in `USign s` (preserving `diag s`), `b` invertible and triangular for `o`
 (`IsBorelMatrix`), and `|b ^ u| ≤ exp (2 B η) / √y` (here `b ^ u` is `diagChar u b`, the product of
 the `b k k ^ u k`). -/
-lemma New.Rows.exists_unitary_mul_triangular {n : Type} [Fintype n] [DecidableEq n] [Nonempty n]
+lemma ThetaLift.Rows.exists_unitary_mul_triangular {n : Type} [Fintype n] [DecidableEq n] [Nonempty n]
     {s : n → ℤˣ} {o u : n → ℤ} {B η y : ℝ} {v : n → ℂ} {t : ℂ} (ho : IsPosFirstOrder s o)
     (hu : HasHolGap s u 1) (hB : ∀ i : n, |(u i : ℝ)| ≤ B) (hB₂ : 2 ≤ B)
     (hv : star v ⬝ᵥ signMatrix s *ᵥ v = 0) (ht : y - η = 1 - t.re * ∑ i : n, ‖v i‖ ^ 2) (hy : 1 < y)
@@ -321,21 +333,23 @@ lemma New.Rows.exists_unitary_mul_triangular {n : Type} [Fintype n] [DecidableEq
     _ = _ := by
       rw [exp_sub, sqrt_eq_rpow, rpow_def_of_pos (one_pos.trans hy), one_div, mul_assoc]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Two transvections `1 - a y y^* J`, `1 - c y y^* J` along one vector `y` isotropic for
 `J = diag s` (`signMatrix s`) multiply by adding their parameters. -/
-lemma New.Rows.transvection_mul {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {y : n → ℂ}
+lemma ThetaLift.Rows.transvection_mul {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ} {y : n → ℂ}
     (a c : ℂ) (iso : star y ⬝ᵥ signMatrix s *ᵥ y = 0) :
     (1 - a • vecMulVec y (star y) * signMatrix s) * (1 - c • vecMulVec y (star y) * signMatrix s) =
       1 - (a + c) • vecMulVec y (star y) * signMatrix s := by
   simp [iso, mul_sub, vecMulVec_mul, sub_mul, mul_vecMulVec, vecMulVec_mulVec, ← dotProduct_mulVec]
   module
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The factorisation `exists_unitary_mul_triangular` along the upper half plane. Let the signs `1`
 of `J = diag s` come first in `o`, let the weight `u` have gap `1` and size at most `B ≥ 2` and let
 `v` be isotropic. For purely imaginary `a` with `η = im a |v|²` in `(0, 1 / 2]`, the matrix
 `1 - a (z - i) v v^* J` is `h b` (`h` preserves `J`, `b` is triangular for `o`) with
 `|b ^ u| ≤ exp (2 B η) / √(1 + im z η)`. -/
-lemma New.Rows.exists_unitary_mul_triangular_upperHalfPlane {n : Type} [Fintype n] [DecidableEq n]
+lemma ThetaLift.Rows.exists_unitary_mul_triangular_upperHalfPlane {n : Type} [Fintype n] [DecidableEq n]
     [Nonempty n] {s : n → ℤˣ} {o u : n → ℤ} {B η : ℝ} {v : n → ℂ} {a : ℂ}
     (ho : IsPosFirstOrder s o) (hu : HasHolGap s u 1) (hB : ∀ i : n, |(u i : ℝ)| ≤ B) (hB₂ : 2 ≤ B)
     (hv : star v ⬝ᵥ signMatrix s *ᵥ v = 0) (ha : a.re = 0)
@@ -349,9 +363,10 @@ lemma New.Rows.exists_unitary_mul_triangular_upperHalfPlane {n : Type} [Fintype 
   exact exists_unitary_mul_triangular ho hu hB hB₂ hv h_re
     (lt_add_of_pos_right 1 (mul_pos z.im_pos hη)) hη hη'
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The Schwarz lemma at the cusp: a holomorphic function on the upper half plane of period `1`
 that vanishes at `i∞` and is bounded by `M` is at most `M exp (-2 π)` at `i`. -/
-lemma New.Rows.norm_I_le_of_periodic {f : ℍ → ℂ} {M : ℝ} (f_per : Periodic (f ∘ ofComplex) 1)
+lemma ThetaLift.Rows.norm_I_le_of_periodic {f : ℍ → ℂ} {M : ℝ} (f_per : Periodic (f ∘ ofComplex) 1)
     (f_hol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) f)
     (f_zero : IsZeroAtImInfty f) (f_bdd : ∀ z : ℍ, ‖f z‖ ≤ M) :
     ‖f UpperHalfPlane.I‖ ≤ M * Real.exp (-(2 * π)) := by
@@ -373,14 +388,16 @@ lemma New.Rows.norm_I_le_of_periodic {f : ℍ → ℂ} {M : ℝ} (f_per : Period
   rw [eq_cuspFunction _ one_ne_zero f_per, f_zero.cuspFunction_apply_zero one_pos] at h_dist
   simpa [Periodic.norm_qParam] using h_dist
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- A peak of a bounded function is a point where its modulus exceeds half of its supremum. -/
-structure New.Rows.IsPeak {X : Type} (F : X → ℂ) (x : X) : Prop where
+structure ThetaLift.Rows.IsPeak {X : Type} (F : X → ℂ) (x : X) : Prop where
   /-- The function is bounded. -/
   bddAbove : BddAbove (Set.range fun y : X ↦ ‖F y‖)
   /-- The modulus at `x` exceeds half of the supremum. -/
   half_lt : (⨆ y : X, ‖F y‖) / 2 < ‖F x‖
 
-namespace New.Rows.IsPeak
+namespace ThetaLift.Rows.IsPeak
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 lemma norm_le {X : Type} {F : X → ℂ} {x : X} (hx : IsPeak F x) (y : X) : ‖F y‖ ≤ 2 * ‖F x‖ := by
   linarith [le_ciSup hx.bddAbove y, hx.half_lt]
@@ -392,10 +409,11 @@ lemma of_norm_le {X : Type} {F : X → ℂ} {x y : X} (hx : IsPeak F x) (hxy : �
     IsPeak F y :=
   ⟨hx.bddAbove, hx.half_lt.trans_le hxy⟩
 
-end New.Rows.IsPeak
+end ThetaLift.Rows.IsPeak
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- A nonzero bounded function has a peak. -/
-lemma New.Rows.exists_isPeak {X : Type} {F : X → ℂ} {C : ℝ} (hF : ∀ x : X, ‖F x‖ ≤ C)
+lemma ThetaLift.Rows.exists_isPeak {X : Type} {F : X → ℂ} {C : ℝ} (hF : ∀ x : X, ‖F x‖ ≤ C)
     (hF₀ : F ≠ 0) : ∃ x : X, IsPeak F x := by
   have bdd : BddAbove (Set.range fun y : X ↦ ‖F y‖) := ⟨C, Set.forall_mem_range.2 hF⟩
   obtain ⟨y, hy⟩ := ne_iff.1 hF₀
@@ -405,17 +423,19 @@ lemma New.Rows.exists_isPeak {X : Type} {F : X → ℂ} {C : ℝ} (hF : ∀ x : 
     exists_lt_of_lt_ciSup (half_lt_self sup_pos)
   exact ⟨x, bdd, hx⟩
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- A nonzero member of `rapidOfLevel V a` (a rapidly decreasing form on the space `V` of level
 `a`) has a peak. -/
-lemma New.Rows.exists_isPeak_of_mem_rapidOfLevel {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma ThetaLift.Rows.exists_isPeak_of_mem_rapidOfLevel {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {a : 𝓞 E} {F : G E s → ℂ}
     (hF : F ∈ rapidOfLevel V a) (hF₀ : F ≠ 0) : ∃ g : G E s, IsPeak F g := by
   obtain ⟨h_rapid, _⟩ := Submodule.mem_inf.1 hF
   exact exists_isPeak h_rapid.2.norm_le_formSupNorm hF₀
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- For positive `η i`, the product of `c i / √(1 + im z * η i)` over a nonempty finite type tends
 to `0` as `im z → ∞`. -/
-lemma New.Rows.tendsto_prod_div_sqrt_atImInfty {ι : Type} [Fintype ι] [Nonempty ι] {η : ι → ℝ}
+lemma ThetaLift.Rows.tendsto_prod_div_sqrt_atImInfty {ι : Type} [Fintype ι] [Nonempty ι] {η : ι → ℝ}
     (c : ι → ℝ) (hη : ∀ i : ι, 0 < η i) :
     Filter.Tendsto (fun z : ℍ ↦ ∏ i : ι, c i / √(1 + z.im * η i)) atImInfty (nhds 0) := by
   have h_tendsto (i : ι) :
@@ -424,6 +444,7 @@ lemma New.Rows.tendsto_prod_div_sqrt_atImInfty {ι : Type} [Fintype ι] [Nonempt
       (Filter.tendsto_comap.atTop_mul_const (hη i))).const_div_atTop _
   simpa [-prod_div_distrib] using tendsto_finsetProd univ fun i _ ↦ h_tendsto i
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- The analytic part of `IsPeak.le_firstMinimum`. Let the order `o` put the signs `+1` first. Let
 `F` on the real group `GInf E s` be holomorphic of a weight `u` for `o` (`IsHolOfWeight`: `F` times
 the weight-`u` character of invertible `o`-triangular `b` extends analytically to products `h b`).
@@ -436,7 +457,7 @@ transvection `1 - a y y^* J` along an isotropic vector `y`, with `a` purely imag
 The bound is that of Schwarz's lemma for the extension of `F` along the complexified transvections
 `1 - a (z - i) y y^* J`, `im z > 0`. As a function of `q = exp (2 π i z)` on the unit disc it is
 bounded by `C exp 2`, vanishes at `0` and takes the value `F 1` at `q = exp (-2 π)`. -/
-lemma New.Rows.norm_le_of_transvection_invariant {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma ThetaLift.Rows.norm_le_of_transvection_invariant {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Nonempty n] {s : n → ℤˣ} {o : n → ℤ} {u : InfinitePlace E → n → ℤ}
     {F : GInf E s → ℂ} {A C : ℝ} {a : InfinitePlace E → ℂ} {y : InfinitePlace E → n → ℂ}
     {t : GInf E s} (ho : IsPosFirstOrder s o)
@@ -511,10 +532,11 @@ lemma New.Rows.norm_le_of_transvection_invariant {E n : Type} [Field E] [CMType 
   rw [← f_I, exp_add, ← mul_assoc]
   exact norm_I_le_of_periodic f_per f_hol f_zero f_bdd
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Let `m = 1 - p Y Y^* S`, with `Y` the adelic coordinates of a rational vector `y` and
 `S = stdForm E s` the diagonal form of signs, preserve `S`. Then the element `ofMatrix m hm` of the
 adelic unitary group is a rational point of the space `V` (a member of `V.Γ`). -/
-lemma New.Rows.ofMatrix_transvection_mem_Gamma {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma ThetaLift.Rows.ofMatrix_transvection_mem_Gamma {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) (y : n → E) (p : E)
     {m : Matrix n n (𝔸 E)} (hm : mᴴ * stdForm E s * m = stdForm E s)
     (m_eq : m = 1 - toAdele p • vecMulVec (V.vecAtPoint y) (star (V.vecAtPoint y)) * stdForm E s) :
@@ -529,10 +551,11 @@ lemma New.Rows.ofMatrix_transvection_mem_Gamma {E n : Type} [Field E] [CMType E]
       apply_ite toAdele]
   exact fun i j ↦ ⟨_, (Matrix.ext_iff.2 h_conj i j).symm⟩
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Let `m = 1 - p Y Y^* S`, with `S = stdForm E s`, preserve `S`. If the finite components of `Y`
 are integral (in `Ô E`), the finite part of `ofMatrix m hm` lies in the principal level `p`
 (integral and congruent to `1` modulo `p`). -/
-lemma New.Rows.ofMatrix_transvection_snd_mem_principalLevel {E n : Type} [Field E] [CMType E]
+lemma ThetaLift.Rows.ofMatrix_transvection_snd_mem_principalLevel {E n : Type} [Field E] [CMType E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {Y : n → 𝔸 E} {p : 𝓞 E} (hY : ∀ i : n, (Y i).2 ∈ Ô E)
     {m : Matrix n n (𝔸 E)} (hm : mᴴ * stdForm E s * m = stdForm E s)
     (m_eq : m = 1 - toAdele p.val • vecMulVec Y (star Y) * stdForm E s) :
@@ -550,6 +573,7 @@ lemma New.Rows.ofMatrix_transvection_snd_mem_principalLevel {E n : Type} [Field 
     exact sub_mem (by simp [one_apply, ite_mem]) (mul_mem (algebraMap (𝓞 E) (Ô E) p).2 (h_int i j))
   · simp [h_entry]
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows in
 /-- Peaks of a holomorphic form lie away from the cusp. The order `o` puts the signs `+1` first. Let
 `F` on the adelic unitary group `G E s` be left invariant under the rational points `V.Γ` of the
 space `V`. Let it be holomorphic at every translate (`IsAdelicHol`) of a weight `u` with gap `1`
@@ -559,7 +583,7 @@ embedding `Φ w` at each infinite place `w`, `A' ≥ 1`. Then at a peak `g` of `
 exceeds half the supremum of `|F|`), the first minimum of the moved space `V.move g` is at least
 `(A A')^(-1/2)`. This first minimum is the length, in the norm of `archCoords`, of the shortest
 nonzero vector of `baseLattice`, cut off at `1`. -/
-theorem New.Rows.IsPeak.le_firstMinimum {E n : Type} [Field E] [CMType E] [Fintype n]
+theorem ThetaLift.Rows.IsPeak.le_firstMinimum {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Nonempty n] {s : n → ℤˣ} {V : Space E n s} {o : n → ℤ}
     {u : InfinitePlace E → n → ℤ} {F : G E s → ℂ} {g : G E s} (hg : IsPeak F g) (A A' : ℝ)
     {p : 𝓞 E} (ho : IsPosFirstOrder s o)

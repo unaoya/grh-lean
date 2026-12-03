@@ -7,7 +7,7 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.LongExactSequence
 # Criteria for comparison maps of Ext cohomology of functors of points to be bijective
 
 For a set-valued functor of points `Y` on a category `C` with coefficients `F`, cohomology is
-`Hⁿ(Y, F) = New.Variety.H (freeAb.obj Y) F n`, an `Ext` group in functors to abelian groups, where
+`Hⁿ(Y, F) = Existence.Variety.H (freeAb.obj Y) F n`, an `Ext` group in functors to abelian groups, where
 `ℤ[Y]` is the free abelian functor on `Y`; `reprBy A` is the functor `B ↦ (A ⟶ B)` (lifted), and a
 point `y` of `Y A` gives `pointMap y : reprBy A ⟶ Y`, `f ↦ Y.map f y`. A comparison `c = (φ, β)`
 with `φ : C' ⥤ C` and `β : φ ⋙ F ⟶ F'`, together with a map `u : Y' ⟶ φ ⋙ Y`, gives maps
@@ -18,37 +18,37 @@ bijections and pull-back squares. The file also builds cocycle classes from witn
 
 ## Main definitions and results
 
-* `New.Variety.witnessed.universalClass`, `New.Variety.witnessed.cocycleClass`: splicing the short
+* `Existence.Variety.witnessed.universalClass`, `Existence.Variety.witnessed.cocycleClass`: splicing the short
   exact sequences into which the complex of points with witnesses splits gives a universal class;
   its push-forward along a cocycle with values in `F` is a class in `Extⁿ(ℤ[V]/ℤ[U], F)`.
-* `New.Variety.cech_descent_step`, `New.Variety.Devissage.allBijective_freeAb_range_of_cech`: Čech
-  descent of bijectivity from `E` and its fibre powers `New.Variety.cech p m` to the image of
+* `Existence.Variety.cech_descent_step`, `Existence.Variety.Devissage.allBijective_freeAb_range_of_cech`: Čech
+  descent of bijectivity from `E` and its fibre powers `Existence.Variety.cech p m` to the image of
   `p : E ⟶ Y`.
-* `New.Variety.IsCover`: `p` is a cover for `F`, that is, the inclusion of its image induces
+* `Existence.Variety.IsCover`: `p` is a cover for `F`, that is, the inclusion of its image induces
   bijections on all `Extⁿ(ℤ[-], F)`; pointwise surjections are covers
-  (`New.Variety.IsPointwiseSurjective.isCover`).
-* `New.Variety.Comparison.IsBijective`: for a natural map `α : N' ⟶ c.functor ⋙ N`, the maps
+  (`Existence.Variety.IsPointwiseSurjective.isCover`).
+* `Existence.Variety.Comparison.IsBijective`: for a natural map `α : N' ⟶ c.functor ⋙ N`, the maps
   `c.pull α n : Extⁿ(N, F) → Extⁿ(N', F')` are bijective in all degrees; for `α = freeAbMap u` these
   are the maps `Hⁿ(Y, F) → Hⁿ(Y', F')`.
-* `New.Variety.Comparison.isBijective_of_fibres`: it is enough to test on the fibres over the points
-  of `Y`; the proof is Čech descent (`New.Variety.Comparison.bijectiveUpTo_of_cech_pred`), one
-  condition of `New.Variety.BijectiveUpTo` at a time.
-* `New.Variety.Comparison.HasUniversalPoints.isBijective`: representable fibres with equal
-  coefficients (`New.Variety.Comparison.IsUnivPoint`) suffice;
-  `New.Variety.Comparison.isBijective_of_adj` is the case of an adjunction.
+* `Existence.Variety.Comparison.isBijective_of_fibres`: it is enough to test on the fibres over the points
+  of `Y`; the proof is Čech descent (`Existence.Variety.Comparison.bijectiveUpTo_of_cech_pred`), one
+  condition of `Existence.Variety.BijectiveUpTo` at a time.
+* `Existence.Variety.Comparison.HasUniversalPoints.isBijective`: representable fibres with equal
+  coefficients (`Existence.Variety.Comparison.IsUnivPoint`) suffice;
+  `Existence.Variety.Comparison.isBijective_of_adj` is the case of an adjunction.
 
 Notions from other files:
-* `New.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups;
+* `Existence.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups;
   `H.map F α n` is the pull-back along α: N' → N and `H.push N β n` the push-forward along β:
   F → F'.
-* `New.Variety.Comparison`: A comparison from F on C to F' on C' is a functor φ: C' → C with a map
+* `Existence.Variety.Comparison`: A comparison from F on C to F' on C' is a functor φ: C' → C with a map
   β: F∘φ → F'. For α: N' → N∘φ, `Comparison.pull` is the map Ext^n(N,F) → Ext^n(N',F') that
   restricts along φ, pushes by β and pulls by α.
-* `New.Variety.BijectiveUpTo`: For maps f_n: A_n → B_n, the first r of the conditions: f₀ injective,
+* `Existence.Variety.BijectiveUpTo`: For maps f_n: A_n → B_n, the first r of the conditions: f₀ injective,
   f₀ surjective, f₁ injective, f₁ surjective, and so on.
-* `New.Variety.IsCohomEquiv`: α: N' → N is an equivalence for F: the pull-back
+* `Existence.Variety.IsCohomEquiv`: α: N' → N is an equivalence for F: the pull-back
   Ext^n(N,F) → Ext^n(N',F) is bijective for every n.
-* `New.Variety.freeAbMap`: For u: Y' → Y∘φ, the induced map of free abelian group functors
+* `Existence.Variety.freeAbMap`: For u: Y' → Y∘φ, the induced map of free abelian group functors
   Z[Y'] → Z[Y]∘φ.
 
 ## Relation to the literature
@@ -57,11 +57,17 @@ Known; see `GaloisRepresentations.Existence.Cohomology.Hodge.FixedPointFormula` 
 sources.
 -/
 
+open Existence FormalSeries MatrixAlgebra
+
+namespace Existence.Variety.witnessed
+end Existence.Variety.witnessed
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-!
 ## Witnesses, a Čech-type resolution and the universal cocycle class
@@ -340,12 +346,12 @@ end WitnessCocycles
 /-!
 ## Closed classes, dévissage, Čech descent and covers
 
-* `New.Variety.IsClosedClass`: the class P of functors D → Ab contains 0 and, along a short exact
+* `Existence.Variety.IsClosedClass`: the class P of functors D → Ab contains 0 and, along a short exact
   sequence whose subobject is in P, contains the middle term exactly when it contains the quotient.
-* `New.Variety.Devissage`: the five and four lemmas for a family of maps f_{N,n};
-  `New.Variety.Comparison.devissage` shows that comparison maps of Ext groups have them.
+* `Existence.Variety.Devissage`: the five and four lemmas for a family of maps f_{N,n};
+  `Existence.Variety.Comparison.devissage` shows that comparison maps of Ext groups have them.
 
-`New.Variety.cech p m` is the (m+1)-fold fibre power of `E` over `Y`.
+`Existence.Variety.cech p m` is the (m+1)-fold fibre power of `E` over `Y`.
 -/
 
 section CechDescent
@@ -386,7 +392,7 @@ structure Devissage extends StepwiseFourLemma f where
 
 /-- For a comparison (φ,β) from F to F', exact functors Φ, Φ' and a natural map η: Φ'N → (ΦN)∘φ,
 the induced maps Ext^n(ΦN,F) → Ext^n(Φ'N,F') have the five- and four-lemma properties
-`New.Variety.Devissage`. -/
+`Existence.Variety.Devissage`. -/
 lemma Comparison.devissage {F : AbFunctor C} {F' : AbFunctor C'} (c : Comparison F F')
     (Φ : (D ⥤ Ab) ⥤ C ⥤ AddCommGrpCat) {Φ' : (D ⥤ Ab) ⥤ C' ⥤ AddCommGrpCat}
     (η : Φ' ⟶ Φ ⋙ restrictAlong c.functor) [IsExactFunctor Φ] [IsExactFunctor Φ'] :
@@ -418,7 +424,7 @@ instance : IsIso (proj p 0 0) :=
 
 /-- Čech descent, for a family of maps f_{N,n} : A N n → B N n indexed by functors N : D → Ab and
 degrees n. Suppose that, in short exact sequences, r conditions of
-`New.Variety.BijectiveUpTo` on the middle term and r − 1 on the kernel give r on the quotient. Then
+`Existence.Variety.BijectiveUpTo` on the middle term and r − 1 on the kernel give r on the quotient. Then
 r on Z[E] and r − 1 on all fibre powers of p give r on Z[im p]. -/
 theorem cech_descent_step (h_four : StepwiseFourLemma f) {r : ℕ}
     (hE : BijectiveUpTo (f (freeAb E)) r)
@@ -467,7 +473,7 @@ theorem cech_descent_step (h_four : StepwiseFourLemma f) {r : ℕ}
   exact h_four_iso (freeAb.mapIso (e 0 ≪≫ asIso (proj p 0 0)))
     (asIso (boundaryFromCoker R 0) ≪≫ freeAb.mapIso (noWitness R)) hE (h_cok _ h_cech 0)
 
-/-- Čech descent: if the maps f obey the five and four lemmas (`New.Variety.Devissage`) and are
+/-- Čech descent: if the maps f obey the five and four lemmas (`Existence.Variety.Devissage`) and are
 bijective in all degrees on ℤ[-] of every fibre power of p: E → Y, E included, then they are so
 on ℤ[im p]. -/
 lemma Devissage.allBijective_freeAb_range_of_cech (h_dev : Devissage f)
@@ -494,9 +500,9 @@ end CechDescent
 /-!
 ## Pointwise bijections and pull-back squares of set-valued functors
 
-* `New.Variety.IsCohomEquiv.of_bijective`: a map that is bijective at every object induces
+* `Existence.Variety.IsCohomEquiv.of_bijective`: a map that is bijective at every object induces
   bijections on all `Extⁿ(ℤ[-], F)`.
-* `New.Variety.isPullback_iff`: a square is a pull-back exactly when it commutes and is a pull-back
+* `Existence.Variety.isPullback_iff`: a square is a pull-back exactly when it commutes and is a pull-back
   of sets at every object; fibre products and fibre powers give such squares.
 -/
 
@@ -718,7 +724,7 @@ lemma IsBijective.precomp_of_bijective (h_bij : c.IsBijective (freeAbMap u))
 `v : E' ⟶ c.functor ⋙ E` lift `u : Y' ⟶ c.functor ⋙ Y` to them (`w : p' ≫ u = v ≫ p`). Suppose that
 (a) the comparison along `v` is bijective in all degrees and (b) on every fibre power `cech p m`
 (`m + 1` factors) the comparison along the map `cech p' m ⟶ c.functor ⋙ cech p m` induced by
-`(v, u)` satisfies the first `r - 1` conditions of `New.Variety.BijectiveUpTo`. Then the comparison
+`(v, u)` satisfies the first `r - 1` conditions of `Existence.Variety.BijectiveUpTo`. Then the comparison
 along `u` satisfies the first `r`. -/
 lemma bijectiveUpTo_of_cech_pred (w : p' ≫ u = v ≫ c.functor.whiskerLeft p) (hp : IsCover F p)
     (hp' : IsCover F' p') (hv : c.IsBijective (freeAbMap v))
@@ -829,12 +835,12 @@ structure IsUnivPoint {A : C} (y : Y.obj A) {B : C'} (x : Y'.obj B) (s : A ⟶ c
 
 variable (c u) in
 /-- The map `u : Y' ⟶ c.functor ⋙ Y` has universal points: over every point of `Y` there is a
-universal point (`New.Variety.Comparison.IsUnivPoint`), at which the coefficients agree. -/
+universal point (`Existence.Variety.Comparison.IsUnivPoint`), at which the coefficients agree. -/
 def HasUniversalPoints : Prop :=
   ∀ (A : C) (y : Y.obj A), ∃ (B : C') (x : Y'.obj B) (s : A ⟶ c.functor.obj B),
     c.IsUnivPoint u y x s
 
-/-- If u: Y' → Y∘φ has universal points (`New.Variety.Comparison.HasUniversalPoints`), then for
+/-- If u: Y' → Y∘φ has universal points (`Existence.Variety.Comparison.HasUniversalPoints`), then for
 every t: E → Y the comparison is bijective in all degrees along the pull-back v: E' → E∘φ of u along
 t, with p': E' → Y'. Indeed, for every point y of E the fibre of v over y is the fibre of u over
 t y, which is represented by a universal point over t y. -/
@@ -865,7 +871,7 @@ lemma HasUniversalPoints.isBijective (h_points : c.HasUniversalPoints u) :
   h_points.isBijective_of_isPullback _ (𝟙 _) .of_id_snd
 
 /-- If the comparison c has universal points for u: Y' → Y∘φ
-(`New.Variety.Comparison.HasUniversalPoints`), then for every subfunctor U of Y the comparison is
+(`Existence.Variety.Comparison.HasUniversalPoints`), then for every subfunctor U of Y the comparison is
 bijective in all degrees along the restricted map u⁻¹(U∘φ) → U∘φ. -/
 lemma HasUniversalPoints.isBijective_subfunctor (h_points : c.HasUniversalPoints u)
     (U : Subfunctor Y) :
@@ -907,7 +913,7 @@ lemma isBijective_of_adj {U : C ⥤ C'} (a : φ ⊣ U) :
 
 /-- If `p` and `p'` are equivalences for `F` and `F'` and `v` lifts `u` along them
 (`w : p' ≫ u = v ≫ p`), the comparisons along `u` and along `v` satisfy the same conditions of
-`New.Variety.BijectiveUpTo`. -/
+`Existence.Variety.BijectiveUpTo`. -/
 lemma bijectiveUpTo_congr (w : p' ≫ u = v ≫ c.functor.whiskerLeft p)
     (hp_equiv : IsCohomEquiv F (freeAb.map p)) (hp'_equiv : IsCohomEquiv F' (freeAb.map p')) :
     BijectiveUpTo (fun n : ℕ ↦ c.pull (freeAbMap u) n) r ↔
@@ -956,6 +962,6 @@ abbrev Comparison.IsBijectiveOn (P : D ⥤ Type 1) : Prop :=
 
 end ComparisonsOverCategory
 
-end New.Variety
+end Existence.Variety
 
 end

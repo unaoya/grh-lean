@@ -12,6 +12,8 @@ public import New.YoungDiagram.Indices.RowIndices
 # Lift settings and type projections for the regular family
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -19,6 +21,7 @@ open GoodTwists
 open FiniteGL
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 open Polynomial Fintype Finset

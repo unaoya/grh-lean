@@ -9,11 +9,16 @@ The supremum bounds the conjugates of theta values at torsion points of the CM c
 The ceiling of this bound plus two is the constant used to scale the integral vacuum.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open Real CMLattice
 
@@ -25,4 +30,6 @@ def torsionValueBound (P : Parameters) : ℝ :=
 /-- The constant `⌈P.torsionValueBound⌉₊ + 2` in the integral vacuum estimate. -/
 def vacuumBoundConst (P : Parameters) : ℕ := ⌈P.torsionValueBound⌉₊ + 2
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

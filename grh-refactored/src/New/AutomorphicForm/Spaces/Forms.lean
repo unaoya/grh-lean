@@ -12,6 +12,8 @@ determinant exponent. The forms on `Y_j` use its doubled Harish-Chandra
 parameter and signs, with the conjugate type used in the Petersson pairing.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

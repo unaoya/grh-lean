@@ -27,7 +27,7 @@
   {"name": "New.Data.gain", "symbol": "gain_p", "note": "m·( Σ_{τ∈Φ_a} s_p(a, τ) + k·F(p) )。鎖 m 本に素数 p で求める整除性。③ の側の主張に現れる"},
   {"name": "New.Data.chainSize", "symbol": "chainSize", "note": "m·( #Φ_a·s_∞(a) + k·Σ_τ s_∞(w(τ)) )。鎖 m 本の大きさの主要部"},
   {"name": "New.Data.rowSizeSum", "symbol": "rowSizeSum_j", "note": "j 本目の持ち上げの図形の、行の長さについての s_∞ の和。① を一本の核に当てたときの指数"},
-  {"name": "New.primeRemainder", "symbol": "R_q(y)", "note": "Σ_{n≤y} λ(n)(1/n − 1/y) − log y/φ(q) − c_q。算術級数の素数の和の誤差。rem はこれで書ける"}
+  {"name": "ClassField.primeRemainder", "symbol": "R_q(y)", "note": "Σ_{n≤y} λ(n)(1/n − 1/y) − log y/φ(q) − c_q。算術級数の素数の和の誤差。rem はこれで書ける"}
  ],
  "notes": {
   "New.Data.jetSize_zero": {"group": "elem", "stmt": "s_∞(0) = 0", "role": "行の長さ 0 の行は大きさに寄与しない。行ごとの和の計算で使う"},

@@ -6,49 +6,54 @@ public import AutomorphicTheory.Weil.DualPair.KernelLaws
 # Flipping a dual pair by adjoints: Weil actions and theta kernels modulo ideals
 
 For hermitian spaces `V`, `W`, the Weil representation on the data space of `Hom(V, W)` gives the
-action `New.pairWeil V W` of the two unitary groups and the theta kernel `New.pairTheta V W`.
-Taking adjoints identifies this pair with the pair `(W, V⁻)`, where `V⁻ = New.Seesaw.flipSpace V`
+action `Weil.pairWeil V W` of the two unitary groups and the theta kernel `Weil.pairTheta V W`.
+Taking adjoints identifies this pair with the pair `(W, V⁻)`, where `V⁻ = Weil.Seesaw.flipSpace V`
 has the signs opposite to those of `V`. This file gives the effect of the adjoint on Weil actions,
-on theta kernels and on the polynomial vectors of the Fock model (`New.flipPoly`). For theta
-kernels `New.modKernel` built from functions on matrices modulo an ideal `𝔪`, the flip is expressed
+on theta kernels and on the polynomial vectors of the Fock model (`Weil.flipPoly`). For theta
+kernels `Weil.modKernel` built from functions on matrices modulo an ideal `𝔪`, the flip is expressed
 by a finite Fourier transform.
 
 ## Main definitions and results
 
-* `New.flipCoords`: the adjoint, twisted by the idele `New.flipIdele`, as a change of coordinates
-  `New.CoordChange`; it depends on a unit `c` of `Ô` with `c̄ c = -1`. `New.Seesaw.flipSpace` is the
+* `Weil.flipCoords`: the adjoint, twisted by the idele `Weil.flipIdele`, as a change of coordinates
+  `Weil.CoordChange`; it depends on a unit `c` of `Ô` with `c̄ c = -1`. `Weil.Seesaw.flipSpace` is the
   opposite space `V⁻`.
-* `New.flipCoords_map_pairWeil`, `New.thetaFlipPhase_spec`,
-  `New.flipCoords_map_schrodingerOp`: it intertwines the actions of the pairs once the characters
+* `Weil.flipCoords_map_pairWeil`, `Weil.thetaFlipPhase_spec`,
+  `Weil.flipCoords_map_schrodingerOp`: it intertwines the actions of the pairs once the characters
   are changed, keeps the theta functional up to a number of modulus one, and moves a datum to the
   conjugate places.
-* `New.pairThetaFlipPhase_spec`: the resulting identity of theta kernels, after a change of point.
-* `New.Modulus.kernelFlipFactor_spec`: a kernel `New.modKernel` of (V, S) as a constant times a
+* `Weil.pairThetaFlipPhase_spec`: the resulting identity of theta kernels, after a change of point.
+* `NumberFields.Modulus.kernelFlipFactor_spec`: a kernel `Weil.modKernel` of (V, S) as a constant times a
   kernel of (S, T), where V has the signs opposite to T.
-* `New.Exchange.kernelSwapFactor_spec`: the complex conjugate of a kernel of (S, T) as a
+* `Weil.Exchange.kernelSwapFactor_spec`: the complex conjugate of a kernel of (S, T) as a
   kernel of (T, S).
 
 Notions from other files:
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄; its restriction to the norm-one ideles is
-  `New.WeilData.upsilonU1`.
-* `New.Modulus`: a nonzero ideal 𝔪 of O_E prime to its complex conjugate; `𝔪.ResidueRing` is O_E/𝔪,
+  `Weil.WeilData.upsilonU1`.
+* `NumberFields.Modulus`: a nonzero ideal 𝔪 of O_E prime to its complex conjugate; `𝔪.ResidueRing` is O_E/𝔪,
   `𝔪.generator` a finite idele generating 𝔪 in Ô, equal to 1 off 𝔪, and `𝔪.primAddChar` the
   primitive additive character x ↦ ψ_f(ȷαᾱ x / 𝔪.generator) of O_E/𝔪.
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.pairWeil`: The action ω_{a,b}(g, h) = χ_{a,b}(g, h) ω(x ↦ hxg⁻¹) on 𝒮(Hom(S, T)), where
-  χ_{a,b}(g, h) = a(det h) b(det g)⁻¹ is `New.pairChar`. The theta kernel `New.pairTheta` S T a b f
-  (g, h) is θ(ω_{a,b}(g, h) f), where θ is the theta functional `New.Space.θ`.
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `Weil.pairWeil`: The action ω_{a,b}(g, h) = χ_{a,b}(g, h) ω(x ↦ hxg⁻¹) on 𝒮(Hom(S, T)), where
+  χ_{a,b}(g, h) = a(det h) b(det g)⁻¹ is `Weil.pairChar`. The theta kernel `Weil.pairTheta` S T a b f
+  (g, h) is θ(ω_{a,b}(g, h) f), where θ is the theta functional `UnitaryGroups.Space.θ`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.Modulus
+end NumberFields.Modulus
 
 @[expose] public section
 
@@ -56,14 +61,14 @@ open Exchange
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 /-!
 ## The adjoint flip on Weil actions and theta kernels
 
-The change of coordinates `New.flipCoords`, its effect on Weil actions and theta kernels, the
-opposite space `New.Seesaw.flipSpace`, and its effect on the polynomial vectors of the Fock model
-(`New.flipPoly`, `New.realMap_flipCoords_polyVector`).
+The change of coordinates `Weil.flipCoords`, its effect on Weil actions and theta kernels, the
+opposite space `Weil.Seesaw.flipSpace`, and its effect on the polynomial vectors of the Fock model
+(`Weil.flipPoly`, `Weil.realMap_flipCoords_polyVector`).
 -/
 
 section Flip
@@ -84,7 +89,7 @@ def flipIdele (c : (Ô E)ˣ) (t : ℤˣ) : (𝔸 E)ˣ :=
 
 /-- For a unit c of Ô with c̄c = −1 (hypothesis `hc`) and signs t′ = −t (hypothesis `ht`), the
 change of coordinates x ↦ (1, cα/ᾱ) ε_s xᴴ ε_t, where ε_s, ε_t are the standard diagonal forms of
-the signs (`New.flipCoords_apply`). On points it goes from signs t′_i s_j to signs s_j t_i. It
+the signs (`Weil.flipCoords_apply`). On points it goes from signs t′_i s_j to signs s_j t_i. It
 carries functions from signs s_j t_i to signs t′_i s_j. -/
 def flipCoords : CoordChange E (.id ℂ) (homSigns t s) (homSigns s t') where
   φ := starCoordEquiv (.prodComm ..) (flipIdele c ∘ homSigns t s)
@@ -103,8 +108,15 @@ def flipCoords : CoordChange E (.id ℂ) (homSigns t s) (homSigns s t') where
       mul_comm, pairSign, mulVec_diagonal, sum_prod_type, starCoordEquiv]
     grind
   vac_realEquiv := by
-    simp [dotProduct, Finset.sum_comm (γ := a), ← mul_assoc, ← cast_mul, mul_comm, realVac,
-      starCoordEquiv, sum_prod_type]
+    simp [dotProduct, Finset.sum_comm (γ := a), ← mul_assoc, realVac, starCoordEquiv, sum_prod_type]
+    -- The sign `s_j t_k` appears twice and squares to one.
+    intro x
+    refine congrArg (fun z : ℂ ↦ Complex.exp (-z / 2)) (Finset.sum_congr rfl fun i _ ↦
+      Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun k _ ↦ ?_)
+    have h : ((s j : ℤ) : ℂ) ^ 2 * ((t k : ℤ) : ℂ) ^ 2 = 1 := by
+      rw [sq, sq, ← Int.cast_mul, ← Int.cast_mul, Int.units_coe_mul_self, Int.units_coe_mul_self]
+      norm_num
+    linear_combination (x (i, k, j) * (starRingEnd ℂ) (x (i, k, j))) * h
   selfDualAddChar_finEquiv := by
     -- The sign from `star c * c = -1` is made up for by `selfDualAddChar_star`.
     simp_all [dotProduct, Finset.sum_comm (γ := a), mul_right_comm _ _ (star c.1.1), ← mul_assoc,
@@ -131,11 +143,11 @@ lemma flipCoords_apply (hc : star (c : 𝔸f E) * c = -1) (ht : t' = -t) (x : a 
     val_flipIdele, _root_.funext_iff, Prod.ext_iff]
 
 /-- Let V, W be spaces of ranks |a| and |n|, let V' have the signs opposite to those of V, and let c
-be a unit of Ô with c̄c = −1. Transport by `New.flipCoords` is the change of coordinates x ↦ (1,
+be a unit of Ô with c̄c = −1. Transport by `Weil.flipCoords` is the change of coordinates x ↦ (1,
 cα/ᾱ) ε_s xᴴ ε_t, where α is the idele of the Weil data and ε are the diagonal sign forms. It sends
-ω(g, h) f of the pair (V, W) to the value at (h, g) of `New.pairChar` for υ^|n| and υ^|a|, times
+ω(g, h) f of the pair (V, W) to the value at (h, g) of `Weil.pairChar` for υ^|n| and υ^|a|, times
 ω(h, g⁻) of the pair (W, V') applied to the transported f. Here ω(g, h) is the Weil action of
-`New.G.onHom` (g, h), υ is `New.WeilData.upsilonU1`, and g⁻ = `New.G.neg` g has the matrix of g, in
+`UnitaryGroups.G.onHom` (g, h), υ is `Weil.WeilData.upsilonU1`, and g⁻ = `UnitaryGroups.G.neg` g has the matrix of g, in
 the group of the opposite signs. -/
 lemma flipCoords_map_omega (hc : star (c : 𝔸f E) * c = -1) (V : Space E a t) (W : Space E n s)
     {V' : Space E a (-t)} (g : G E t) (h : G E s) (f : 𝒮 (V.hom W)) :
@@ -176,7 +188,7 @@ lemma flipCoords_map_omega (hc : star (c : 𝔸f E) * c = -1) (V : Space E a t) 
     using conj_weilMultiplier_of_eq_neg rfl (onHom (g, h))⁻¹.adeleMatrix_neg
 
 /-- The opposite space of the space V with matrix J and point x: it has matrix −J and the opposite
-signs. Its point is x scaled by the idele (1, ūᾱ/α), where u = `New.Weil.normNegOne` is a fixed
+signs. Its point is x scaled by the idele (1, ūᾱ/α), where u = `UnitaryGroups.Weil.normNegOne` is a fixed
 unit of Ô with ūu = −1. -/
 @[simps -isSimp]
 def Seesaw.flipSpace : Space E a (-t) where
@@ -190,10 +202,10 @@ def Seesaw.flipSpace : Space E a (-t) where
     grind [star_normNegOne_mul_self, star_mul, star_one, α.mul_inv]
 
 /-- The adjoint intertwines the actions of the pairs. Let V, W be spaces of ranks |a| and |n|, and
-let V' have the signs opposite to those of V. Transport by `New.flipCoords` takes ω_{a',b}(g, h) of
+let V' have the signs opposite to those of V. Transport by `Weil.flipCoords` takes ω_{a',b}(g, h) of
 the pair (V, W) to ω_{b⁻¹υ^|n|, a'⁻¹υ^|a|}(h, g⁻) of the pair (W, V'); these are the characters that
-belong to the inverse splitting characters. Here ω is `New.pairWeil`, υ is
-`New.WeilData.upsilonU1` and g⁻ = `New.G.neg` g has the matrix of g. -/
+belong to the inverse splitting characters. Here ω is `Weil.pairWeil`, υ is
+`Weil.WeilData.upsilonU1` and g⁻ = `UnitaryGroups.G.neg` g has the matrix of g. -/
 lemma flipCoords_map_pairWeil (hc : star (c : 𝔸f E) * c = -1) (V : Space E a t) (W : Space E n s)
     (V' : Space E a (-t)) (a' b : AutChar E) (g : G E t) (h : G E s) (f : 𝒮 (V.hom W)) :
     (flipCoords hc rfl).map (pairWeil V W a' b (g, h) f) =
@@ -215,7 +227,7 @@ opposite to those of V, and let its point be `star (flipIdele c 1) • x_V`, tha
 by 1 at the infinite places and by conj(cα/ᾱ) at the finite places.
 
 Then there is z ∈ ℂ with ‖z‖ = 1 such that θ(f^φ) = z θ(f) for all f in 𝒮(Hom(V, W)). Here f^φ on
-Hom(W, V') is the transport of f by φ = `New.flipCoords`. -/
+Hom(W, V') is the transport of f by φ = `Weil.flipCoords`. -/
 lemma thetaFlipPhase_spec
     (hV' : (V'.x : Matrix a a (𝔸 E)) = star (flipIdele c 1 : 𝔸 E) • V.x) :
     ‖thetaFlipPhase hc ht V W V'‖ = 1 ∧
@@ -239,7 +251,7 @@ lemma thetaFlipPhase_spec
   simpa [eq_inv_mul_iff_mul_eq₀ hz_ne] using (hθ f).symm
 
 /-- The adjoint moves a datum to the conjugate places. Let `A` be a set of finite places disjoint
-from its conjugate and `Ψ` a Schwartz–Bruhat function above `A`. Transport by `New.flipCoords`
+from its conjugate and `Ψ` a Schwartz–Bruhat function above `A`. Transport by `Weil.flipCoords`
 sends the vector named by `Ψ` at `A` on the vacuum of Hom(V, W) to the vector named by
 `y ↦ Ψ (c yᴴ)` at the conjugate of `A` on the vacuum of Hom(W, V'). -/
 lemma flipCoords_map_schrodingerOp {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
@@ -270,8 +282,8 @@ noncomputable def pairThetaFlipPhase (l : G E t') (b : AutChar E) : ℂ :=
 space with the signs t′ = −t opposite to those of V, and let l in the group of V' satisfy
 x_{V'} l = (1, conj(cα/ᾱ)) x_V on the points. For each character b there is a z of modulus one such
 that θ^{W,V'}_{b⁻¹υ^|n|, a'⁻¹υ^|a|}(f^φ)(h, g') = z θ^{V,W}_{a',b}(f)(g, h)
-for all characters a', data f, and g, h, g' where g' has the matrix l g. Here θ is `New.pairTheta`,
-υ is `New.WeilData.upsilonU1` and f^φ is the transport of f by φ = `New.flipCoords`. -/
+for all characters a', data f, and g, h, g' where g' has the matrix l g. Here θ is `Weil.pairTheta`,
+υ is `Weil.WeilData.upsilonU1` and f^φ is the transport of f by φ = `Weil.flipCoords`. -/
 lemma pairThetaFlipPhase_spec (l : G E t')
     (hl : (V'.x : Matrix a a (𝔸 E)) * l.adeleMatrix = star (flipIdele c 1 : 𝔸 E) • V.x)
       (b : AutChar E) :
@@ -310,8 +322,8 @@ def flipPoly (t : a → ℤˣ) (s : n → ℤˣ) :
     MvPolynomial (InfinitePlace E × n × a) ℂ →ₐ[ℂ] MvPolynomial (InfinitePlace E × a × n) ℂ :=
   bind₁ fun p : InfinitePlace E × n × a ↦ (homSigns (-t) s p.2 : ℂ) • X (R := ℂ) (p.1, p.2.swap)
 
-/-- The archimedean part `New.CoordChange.realMap` of `New.flipCoords` sends the Fock vector of a
-polynomial `P` to the Fock vector of `New.flipPoly t' s P`. -/
+/-- The archimedean part `Weil.CoordChange.realMap` of `Weil.flipCoords` sends the Fock vector of a
+polynomial `P` to the Fock vector of `Weil.flipPoly t' s P`. -/
 lemma realMap_flipCoords_polyVector (hc : star (c : 𝔸f E) * c = -1) (ht : t' = -t)
     (P : MvPolynomial (InfinitePlace E × n × a) ℂ) :
     (flipCoords (s := s) hc ht).realMap (polyVector (realSigns E (homSigns t s)) P) =
@@ -332,13 +344,13 @@ end Flip
 /-!
 ## Flipped and conjugate theta kernels modulo an ideal
 
-A theta kernel `New.modKernel` S T a b 𝔪 D P g h is attached to spaces S, T, characters a, b of
+A theta kernel `Weil.modKernel` S T a b 𝔪 D P g h is attached to spaces S, T, characters a, b of
 [U(1)], a function D on matrices modulo 𝔪 and a polynomial P. A kernel of one pair is written as a
 constant times a kernel of the reversed pair.
 
 The idea: the indicator of a class modulo 𝔪 comes from a translate of the vacuum, and after the flip
 this translate is the datum of an additive character modulo 𝔪. Throughout υ is
-`New.WeilData.upsilonU1`, and a constant is controlled only through the square of its modulus.
+`Weil.WeilData.upsilonU1`, and a constant is controlled only through the square of its modulus.
 -/
 
 section KernelFlip
@@ -349,22 +361,25 @@ variable {E n m : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   [Fintype m] [DecidableEq m] {s : n → ℤˣ} {t : m → ℤˣ} [WeilData E]
   (𝔪 : Modulus E) (S : Space E n s) (T : Space E m t)
 
+open NumberFields.Modulus in
 /-- The scalar matrix ū / u in the finite adelic unitary group `Gf E n` of rank n, where u is α
 times the chosen idele generating 𝔪. The index type n defaults to `Unit`: a bare `𝔪.flipScalar`
 is the rank-one case `𝔪.flipScalar Unit`. -/
-noncomputable def Modulus.flipScalar (n := Unit) [Fintype n] [DecidableEq n] : Gf E n :=
+noncomputable def _root_.NumberFields.Modulus.flipScalar (n := Unit) [Fintype n] [DecidableEq n] : Gf E n :=
   scalarFin n (divStar (star (𝔪.generator * α)))
 
+open NumberFields.Modulus in
 /-- The Heisenberg translate of the vacuum of a space `X` by the finite vector with entries
-−α w_i / 𝔪.generator at the places dividing 𝔪 and 0 at the other places (`New.finVec` multiplies
+−α w_i / 𝔪.generator at the places dividing 𝔪 and 0 at the other places (`Weil.finVec` multiplies
 by α), for an integral vector `w`. -/
-private def Modulus.vacTranslate {ι : Type} [Fintype ι] [DecidableEq ι] {r : ι → ℤˣ}
+private def _root_.NumberFields.Modulus.vacTranslate {ι : Type} [Fintype ι] [DecidableEq ι] {r : ι → ℤˣ}
     (X : Space E ι r) (w : ι → Ô E) : 𝒮 X :=
   X.ϱ (finVec (idem 𝔪.places • -(↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ w)) X.vacElem
 
+open NumberFields.Modulus in
 /-- The translate of the vacuum by a vector above 𝔪 is the operator named by the indicator of the
 translated integral box, applied to the vacuum. -/
-private lemma Modulus.vacTranslate_eq_schrodingerOp_boxIndicator {ι : Type} [Fintype ι]
+private lemma _root_.NumberFields.Modulus.vacTranslate_eq_schrodingerOp_boxIndicator {ι : Type} [Fintype ι]
     [DecidableEq ι] {r : ι → ℤˣ} (X : Space E ι r) (w : ι → Ô E) :
     𝔪.vacTranslate X w =
       X.schrodingerOp 𝔪.places
@@ -377,9 +392,10 @@ private lemma Modulus.vacTranslate_eq_schrodingerOp_boxIndicator {ι : Type} [Fi
     schrodingerOp_schrodingerAct_boxIndicator 𝔪.isConjDisjoint_places, projOn_vacElem,
     smul_smul _ (idem _), h_idem]
 
+open NumberFields.Modulus in
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] (𝔪 : Modulus E) in
 /-- The module of the idele `𝔪.generator` is the inverse of the number N𝔪 of elements of O_E/𝔪. -/
-lemma Modulus.finIdeleAbs_generator :
+lemma _root_.NumberFields.Modulus.finIdeleAbs_generator :
     finIdeleAbs 𝔪.generator = (card 𝔪.ResidueRing : ℝ)⁻¹ := by
   -- The idele generates the kernel of the reduction of `Ô E` onto `𝔪.ResidueRing`.
   have h_ker : Ideal.span {(⟨𝔪.generator.val, 𝔪.generator_mem⟩ : Ô E)} =
@@ -393,8 +409,9 @@ lemma Modulus.finIdeleAbs_generator :
       Nat.card_eq_fintype_card]
   rw [← h_index, genIndex_eq_inv_finIdeleAbs, inv_inv]
 
+open NumberFields.Modulus in
 /-- Character and modulus factor of the finite scalar action. -/
-noncomputable def Modulus.vacTranslateFactor (m n : Type) [Fintype m] [DecidableEq m]
+noncomputable def _root_.NumberFields.Modulus.vacTranslateFactor (m n : Type) [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] (a b : AutChar E) : ℂ :=
   let u : Gf E m := scalarFin m (divStar (star 𝔪.generator))
   (a.spaceChar (card m)).val (detOn 𝔪.places (1 : Gf E n).val) /
@@ -402,13 +419,14 @@ noncomputable def Modulus.vacTranslateFactor (m n : Type) [Fintype m] [Decidable
     √(ideleAbs (detOn 𝔪.places u.val)) ^ card n /
     √(ideleAbs (detOn 𝔪.places (1 : Gf E n).val)) ^ card m
 
+open NumberFields.Modulus in
 /-- Let u = ḡ / g for the generator g of 𝔪, as a scalar in the finite unitary group of rank m.
 For a space V of rank m with signs −t, a space S of rank n and characters a, b there is one
 constant C, with |C|² = N𝔪^(mn), such that ω_{a,b}(u, 1) sends the vacuum translate
-(`New.Modulus.vacTranslate`) by every integral w to C times the operator named by the lift of the
-point mass at the class of w modulo 𝔪, applied to the vacuum. Here ω_{a,b} is `New.pairWeil` of the
+(`NumberFields.Modulus.vacTranslate`) by every integral w to C times the operator named by the lift of the
+point mass at the class of w modulo 𝔪, applied to the vacuum. Here ω_{a,b} is `Weil.pairWeil` of the
 pair (V, S), and N𝔪 is the number of elements of O_E/𝔪. -/
-private lemma Modulus.vacTranslateFactor_spec (V : Space E m (-t)) (a b : AutChar E) :
+private lemma _root_.NumberFields.Modulus.vacTranslateFactor_spec (V : Space E m (-t)) (a b : AutChar E) :
     ‖𝔪.vacTranslateFactor m n a b‖ ^ 2 = card 𝔪.ResidueRing ^ (card m * card n) ∧ ∀ w : n × m → Ô E,
       pairWeil V S a b ((1, scalarFin m (divStar (star 𝔪.generator))), 1, 1)
           (𝔪.vacTranslate (V.hom S) w) =
@@ -456,12 +474,13 @@ private lemma Modulus.vacTranslateFactor_spec (V : Space E m (-t)) (a b : AutCha
   congr! 6
   grind [generator_spec]
 
+open NumberFields.Modulus in
 /-- Let c be a unit of Ô such that −c satisfies c̄c = −1 (the form in which the flip takes it), V a
-space of rank m with signs −t, and v an integral n × m matrix. The flip φ = `New.flipCoords` for
-the unit −c carries the vacuum translate by v (`New.Modulus.vacTranslate`) of Hom(V, S) to the
+space of rank m with signs −t, and v an integral n × m matrix. The flip φ = `Weil.flipCoords` for
+the unit −c carries the vacuum translate by v (`NumberFields.Modulus.vacTranslate`) of Hom(V, S) to the
 operator of Hom(S, T) named by the lift of the character ρ ↦ ψ(tr(ρ v)) modulo 𝔪, applied to the
-vacuum; here ψ is `New.Modulus.primAddChar` shifted by −c̄. -/
-private lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
+vacuum; here ψ is `NumberFields.Modulus.primAddChar` shifted by −c̄. -/
+private lemma _root_.NumberFields.Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
     (hc_neg : star ((-c : (Ô E)ˣ) : 𝔸f E) * ((-c : (Ô E)ˣ) : 𝔸f E) = -1) (V : Space E m (-t))
     (v : Matrix n m (Ô E)) :
     (flipCoords (s := s) hc_neg (neg_neg t).symm).map (𝔪.vacTranslate (V.hom S) (matrixToVec v)) =
@@ -489,25 +508,27 @@ omit [WeilData E] in
 lemma neg_flip_unit {c : (Ô E)ˣ} (hc : star (c : 𝔸f E) * c = -1) :
     star ((-c : (Ô E)ˣ) : 𝔸f E) * ((-c : (Ô E)ˣ) : 𝔸f E) = -1 := by simpa using hc
 
+open NumberFields.Modulus in
 /-- Inverse of the product of the adjoint phase and the finite scalar factor. -/
-noncomputable def Modulus.kernelFlipFactor {c : (Ô E)ˣ} (hc : star (c : 𝔸f E) * c = -1)
+noncomputable def _root_.NumberFields.Modulus.kernelFlipFactor {c : (Ô E)ˣ} (hc : star (c : 𝔸f E) * c = -1)
     (V : Space E m (-t)) (a b : AutChar E) : ℂ :=
   let l : G E t := (1, scalarFin m (divStar (star α)))
   (pairThetaFlipPhase (neg_flip_unit hc) (neg_neg t).symm V S T l b *
     𝔪.vacTranslateFactor m n a b)⁻¹
 
+open NumberFields.Modulus in
 /-- Flip of a pair. Let c be a unit of Ô with c̄c = −1, T a space of rank m, V a space with the
 opposite signs whose point is (1, c) times that of T (hypothesis `hV`), and S a space of rank n.
 Thus T has the negated form of V and the point of V times (1, c⁻¹), where c⁻¹ = −c̄. For characters
 a, b of [U(1)] there is a complex C such that (a) |C|² · N𝔪^(mn) = 1, N𝔪^(mn) being the number of
 m × n matrices over O_E/𝔪, and (b) θ^{V,S}_{a,b}[D,P](g⁻,h) = C θ^{S,T}_{b⁻¹υⁿ,a⁻¹υᵐ}[D̂,P′](h,gu)
-for all D, P, g, h. Here θ[D,P] is the kernel `New.modKernel` of the function D modulo 𝔪 and the
-polynomial P, and g⁻ = `New.G.neg` g is g in the group of V. The character υ is the splitting
+for all D, P, g, h. Here θ[D,P] is the kernel `Weil.modKernel` of the function D modulo 𝔪 and the
+polynomial P, and g⁻ = `UnitaryGroups.G.neg` g is g in the group of V. The character υ is the splitting
 character restricted to the norm-one ideles. D̂(ρ) = ∑_v D(v)ψ(−c̄ tr ρv), where
-ψ = `New.Modulus.primAddChar` is the primitive character of O_E/𝔪. P′ = `New.flipPoly` of P sends
-X_(τ,i,j) to −s_i t_j X_(τ,j,i). u = `New.Modulus.flipScalar` of rank m is the scalar ū₀/u₀, with u₀
+ψ = `NumberFields.Modulus.primAddChar` is the primitive character of O_E/𝔪. P′ = `Weil.flipPoly` of P sends
+X_(τ,i,j) to −s_i t_j X_(τ,j,i). u = `NumberFields.Modulus.flipScalar` of rank m is the scalar ū₀/u₀, with u₀
 equal to α times the idele generating 𝔪, placed at the finite places. -/
-lemma Modulus.kernelFlipFactor_spec (c : (Ô E)ˣ) (hc : star (c : 𝔸f E) * c = -1)
+lemma _root_.NumberFields.Modulus.kernelFlipFactor_spec (c : (Ô E)ˣ) (hc : star (c : 𝔸f E) * c = -1)
     (V : Space E m (-t)) (hV : ((1, c) : 𝔸 E) • (T.x : Matrix m m (𝔸 E)) = V.x) (a b : AutChar E) :
     ‖𝔪.kernelFlipFactor S T hc V a b‖ ^ 2 * card 𝔪.ResidueRing ^ (card m * card n) = 1 ∧
       ∀ (D : Matrix n m 𝔪.ResidueRing → ℂ) (P : MvPolynomial (InfinitePlace E × n × m) ℂ)
@@ -572,16 +593,18 @@ lemma Modulus.kernelFlipFactor_spec (c : (Ô E)ˣ) (hc : star (c : 𝔸f E) * c 
     ← modKernelBilin_apply]
   simp [Finset.mul_sum, mul_left_comm _ (D _), h_single]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Phase of the conjugated kernel after exchanging the two spaces. -/
 noncomputable def Exchange.kernelSwapFactor (a b : AutChar E) : ℂ :=
   thetaNegSourcePhase S T * 𝔪.kernelFlipFactor T S star_normNegOne_mul_self S.neg
     (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card m)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- Reversal of a pair. For spaces S, T of ranks n, m and characters a, b there is a complex c
 such that (a) |c|² · N𝔪^(nm) = 1, with N𝔪 the number of elements of O_E/𝔪, and (b) for all
 D, P, g, h the complex conjugate of θ^{S,T}_{a,b}[D,P](g,h) is c θ^{T,S}_{b,a}[D′,P′](h,gu).
-Here D′ is the Fourier transform of D̄ for `New.Modulus.primAddChar`, P′ is the signed transpose
-`New.flipPoly` of P̄ (the polynomial with conjugate coefficients) and u = `New.Modulus.flipScalar`,
+Here D′ is the Fourier transform of D̄ for `NumberFields.Modulus.primAddChar`, P′ is the signed transpose
+`Weil.flipPoly` of P̄ (the polynomial with conjugate coefficients) and u = `NumberFields.Modulus.flipScalar`,
 placed at the finite places. -/
 lemma Exchange.kernelSwapFactor_spec (a b : AutChar E) :
     ‖kernelSwapFactor 𝔪 S T a b‖ ^ 2 * card 𝔪.ResidueRing ^ (card n * card m) = 1 ∧
@@ -635,13 +658,13 @@ noncomputable def lineFlipFactor (ε : ℤˣ) (𝔪 : Modulus E) (b a' : AutChar
     (signedSpace E fun _ : Unit ↦ -ε) 1 b * μ.val g.det
 
 /-- Flip for lines. Let S have rank n, let ε = ±1 in ℤˣ, and let L, L′ be the standard lines
-`New.signedSpace` of signs −ε and ε. For every modulus 𝔪, characters b, a′ and k in the finite
+`UnitaryGroups.signedSpace` of signs −ε and ε. For every modulus 𝔪, characters b, a′ and k in the finite
 unitary group of rank one there are an additive character ψ of O_E/𝔪 and a nonzero c such that
 (a) |c|² · N𝔪ⁿ = 1, N𝔪ⁿ being the number of columns of length n over O_E/𝔪, and
 (b) θ^{L,S}_{1,b}[D,P](k,h) = c θ^{S,L′}_{a′,υ}[D̂,P′](h,kf) for all P, D, h.
-Here θ[D,P] is `New.modKernel`, υ is `New.WeilData.upsilonU1`, D̂ is the Fourier transform
-`New.Exchange.matrixFourier` of D for ψ, P′ is the signed transpose `New.flipPoly` of P,
-f = `New.Modulus.flipScalar`, and k, kf are placed at the finite places. Any a′ is allowed since c
+Here θ[D,P] is `Weil.modKernel`, υ is `Weil.WeilData.upsilonU1`, D̂ is the Fourier transform
+`Analysis.Exchange.matrixFourier` of D for ψ, P′ is the signed transpose `Weil.flipPoly` of P,
+f = `NumberFields.Modulus.flipScalar`, and k, kf are placed at the finite places. Any a′ is allowed since c
 may depend on k. -/
 lemma lineFlipFactor_spec (ε : ℤˣ) (𝔪 : Modulus E) (b a' : AutChar E) (k : Gf E Unit) :
     ‖lineFlipFactor S ε 𝔪 b a' k‖ ^ 2 * card (n → 𝔪.ResidueRing) = 1 ∧
@@ -668,6 +691,6 @@ lemma lineFlipFactor_spec (ε : ℤˣ) (𝔪 : Modulus E) (b a' : AutChar E) (k 
 
 end KernelFlip
 
-end New
+end Weil
 
 end

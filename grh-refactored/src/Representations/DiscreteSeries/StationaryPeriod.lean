@@ -32,13 +32,17 @@ Notions from other files:
 * `IsLaplaceDatum` collects the hypotheses of Laplace's method on a map into `U(ε) × U(η)`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 open Finset Matrix MeasureTheory ComplexConjugate Norms.L2Operator
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries
 
 variable {n m X : Type} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] {ε : n → ℤˣ}
   {η : m → ℤˣ} {d : ℕ} {v : Matrix n (Fin (d + 1)) ℂ} {i₀ : Matrix n m ℂ}
@@ -586,7 +590,8 @@ theorem IsStationary.period_lower_bound_of_surjective [Fintype X] [DecidableEq X
   simpa only [Set.preimage_ofPred_eq, hf_val, h_snd, h_integrand] using
     (Measure.le_map_apply hf.aemeasurable _).trans h_vol
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end
 
@@ -596,7 +601,9 @@ section RestrictionLemma
 
 open Matrix Fintype MeasureTheory ComplexConjugate Norms.L2Operator
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries
 
 variable {n X : Type} [Fintype n] [DecidableEq n] [Fintype X] {ε : n → ℤˣ}
 
@@ -889,6 +896,7 @@ theorem IsSteep.stationaryPeriodPoint_spec [Nonempty n] {B β : ℝ} {l : HCPara
     ENNReal.toReal_le_of_le_ofReal (by positivity) ?_⟩
   simpa only [h_integrand, w, inv_inv] using (measure_mono h_ball).trans h_period
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end RestrictionLemma

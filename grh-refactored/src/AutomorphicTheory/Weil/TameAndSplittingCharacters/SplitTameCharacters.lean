@@ -8,37 +8,44 @@ public import Representations.UnitaryGroups.Adelic.Reduction.FiniteVolume
 # Splitting character on U(1), characters tamely ramified at split places, theta integrals
 
 The subject is continuous characters of U(1)(𝔸), the norm-one adeles of a CM field E, with their
-weights and tame parts (`New.AutChar.HasWeight`). Write x̄ for complex conjugation, w̄ for the place
-conjugate to w, and υ for the splitting character of the Weil data (`New.WeilData`). The file first
+weights and tame parts (`ClassField.AutChar.HasWeight`). Write x̄ for complex conjugation, w̄ for the place
+conjugate to w, and υ for the splitting character of the Weil data (`Weil.WeilData`). The file first
 computes the base change x ↦ μ(x / x̄) on local units. It then introduces characters tamely ramified
 exactly at a set of split places, and defines the theta integral of a datum for an arbitrary pair
 of characters.
 
 ## Main definitions and results
 
-* `New.AutChar.HasWeight.baseChange_finPart_locIdele`: if μ has tame part ψ, w̄ ≠ w and ψ is trivial
+* `ClassField.AutChar.HasWeight.baseChange_finPart_locIdele`: if μ has tame part ψ, w̄ ≠ w and ψ is trivial
   at w̄, the base change x ↦ μ(x / x̄) is given on local units at w by ψ_w.
-* `New.AutChar.HasWeight.baseChange_finPart_locIdele_eq_one`: if w̄ = w and ψ_w is trivial, the
+* `ClassField.AutChar.HasWeight.baseChange_finPart_locIdele_eq_one`: if w̄ = w and ψ_w is trivial, the
   base change is trivial on E_w^×.
-* `New.WeilData.upsilonU1_hasWeight`, `New.WeilData.baseChange_upsilonU1`: on U(1), υ has weight 1
+* `Weil.WeilData.upsilonU1_hasWeight`, `Weil.WeilData.baseChange_upsilonU1`: on U(1), υ has weight 1
   and trivial tame part, and its base change is υ².
-* `New.Exchange.SplitTameChar`: a character of positive weight, tamely ramified exactly on a
-  nonempty set S of split places. `New.Exchange.SplitTameChar.semilocalChar` is its character at S.
-* `New.Exchange.SplitTameChar.tameLocalChar`: the character at S is tame in the sense of
-  `New.TameLocalChar`.
-* `New.Exchange.thetaIntegral`: the integral over [U(T)] of the theta kernel of the dual pair
+* `Weil.Exchange.SplitTameChar`: a character of positive weight, tamely ramified exactly on a
+  nonempty set S of split places. `Weil.Exchange.SplitTameChar.semilocalChar` is its character at S.
+* `Weil.Exchange.SplitTameChar.tameLocalChar`: the character at S is tame in the sense of
+  `NumberFields.TameLocalChar`.
+* `Weil.Exchange.thetaIntegral`: the integral over [U(T)] of the theta kernel of the dual pair
   (U(S), U(T)), for arbitrary characters a and b of U(1)(𝔸).
 
 Notions from other files:
-* `New.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
+* `ClassField.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
   the CM field E, trivial on elements coming from E.
-* `New.divStar`: The map x ↦ x / x̄ from ideles to norm-one adeles.
+* `ClassField.divStar`: The map x ↦ x / x̄ from ideles to norm-one adeles.
 
 ## Relation to the literature
 
 The results of this file are known; see `NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters` and
 `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace ClassField.AutChar
+end ClassField.AutChar
+namespace ClassField.AutChar.HasWeight
+end ClassField.AutChar.HasWeight
 
 @[expose] public section
 
@@ -47,32 +54,34 @@ noncomputable section
 /-!
 ## Base change at local units and the splitting character on U(1)
 
-`New.locIdele` places any element of E_w^× at w in the ideles, with 1 at all other places.
+`NumberFields.locIdele` places any element of E_w^× at w in the ideles, with 1 at all other places.
 -/
 
 section SplittingCharOnU1
 
 open NumberField Finset Valued Complex OneMemClass
 
-namespace New
+namespace Weil
 
 variable {E : Type*} [Field E] [CMType E]
   {w : FinPlace E} {μ : AutChar E} {e : InfinitePlace E → ℤ}
   {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
 
 /-! ### Base change at local units -/
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 
-lemma AutChar.HasWeight.of_weight_eq (h : μ.HasWeight e ψ) {e' : InfinitePlace E → ℤ}
+lemma _root_.ClassField.AutChar.HasWeight.of_weight_eq (h : μ.HasWeight e ψ) {e' : InfinitePlace E → ℤ}
     (he : e = e') : μ.HasWeight e' ψ := by
   rwa [← he]
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- Let `μ` be an automorphic character of `U(1)(𝔸)` for the CM field `E`, of weight `e` with tame
 part `ψ` (residue characters `ψ_w` with `μ u = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w)` for `u` with
 integral finite part), and suppose `ψ` is trivial at the conjugate place `w̄` (`star w`). Let
 `x ∈ E_w^×` be viewed as an idele at `w`, with `x` a local unit if `w` is split (`w̄ ≠ w`). Then
 `x/x̄` has integral finite part, and the finite part of the base change `y ↦ μ(y/ȳ)` evaluated at
 the finite idele `x` equals `ψ_w` of the finite part of `x/x̄` reduced mod `w`. -/
-lemma AutChar.HasWeight.exists_baseChange_finPart_locIdele (hμ : μ.HasWeight e ψ)
+lemma _root_.ClassField.AutChar.HasWeight.exists_baseChange_finPart_locIdele (hμ : μ.HasWeight e ψ)
     (hψ : ψ (star w) = 1) (x : (LocField w)ˣ) (hx : w.IsSplit → v x.val = 1) :
     ∃ h_int : (divStar (locFullIdele w x) : 𝔸 E).snd ∈ Ô E,
       μ.baseChange.finPart (locIdele w x) =
@@ -109,10 +118,11 @@ lemma AutChar.HasWeight.exists_baseChange_finPart_locIdele (hμ : μ.HasWeight e
   refine ⟨h_int, (hμ.apply_eq _ h_int).trans ?_⟩
   rw [h_inf, one_mul, finprod_eq_single _ w h_fin]
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- Let μ have weight e and tame part ψ, and let w be a finite place with w̄ ≠ w and ψ_{w̄}
 trivial. Then the base change y ↦ μ(y/ȳ), at a local unit x placed at w, equals ψ_w(x mod
 w). -/
-lemma AutChar.HasWeight.baseChange_finPart_locIdele (hμ : μ.HasWeight e ψ) (hw : w.IsSplit)
+lemma _root_.ClassField.AutChar.HasWeight.baseChange_finPart_locIdele (hμ : μ.HasWeight e ψ) (hw : w.IsSplit)
     (hψ : ψ (star w) = 1) {x : (LocField w)ˣ} (hx : v x.val = 1) :
     μ.baseChange.finPart (locIdele w x) = ψ w (IsLocalRing.residue (LocInt w) ⟨x, hx.le⟩) := by
   obtain ⟨h_int, h_eq⟩ := hμ.exists_baseChange_finPart_locIdele hψ x fun _ ↦ hx
@@ -123,11 +133,12 @@ lemma AutChar.HasWeight.baseChange_finPart_locIdele (hμ : μ.HasWeight e ψ) (h
       star_singleAdele]
   rw [h_eq, h_comp]
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- Let μ be a continuous circle-valued character of U(1)(𝔸), the norm-one adeles of the CM field E,
 trivial on elements of E. Suppose μ has weight e and tame part ψ, i.e. μ(u) = ∏_v u_v^{e(v)} · ∏_w
 ψ_w(u mod w) when u has integral finite part. If w is a finite place with w̄ = w and ψ_w trivial,
 then the base change y ↦ μ(y/ȳ) is trivial on E_w^×, viewed as finite ideles supported at w. -/
-lemma AutChar.HasWeight.baseChange_finPart_locIdele_eq_one (hμ : μ.HasWeight e ψ)
+lemma _root_.ClassField.AutChar.HasWeight.baseChange_finPart_locIdele_eq_one (hμ : μ.HasWeight e ψ)
     (hw : star w = w) (hψ : ψ w = 1) (x : (LocField w)ˣ) :
     μ.baseChange.finPart (locIdele w x) = 1 := by
   have hψ_star : ψ (star w) = 1 := by rwa [hw]
@@ -163,16 +174,18 @@ instance hasWeight_upsilonU1_pow (n : ℕ) :
     (upsilonU1 ^ n : AutChar E).HasWeight (fun _ : InfinitePlace E ↦ (n : ℤ)) 1 :=
   hasWeight_upsilonU1_zpow n
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- If μ has weight e and tame part ψ, then μ·υ^n has weight n + e and tame part ψ. -/
-instance _root_.New.AutChar.HasWeight.mul_upsilonU1_pow [h : μ.HasWeight e ψ] (n : ℕ) :
+instance _root_.ClassField.AutChar.HasWeight.mul_upsilonU1_pow [h : μ.HasWeight e ψ] (n : ℕ) :
     (μ * upsilonU1 ^ n).HasWeight (fun v : InfinitePlace E ↦ (n : ℤ) + e v) ψ := by
   have h_mul : (μ * upsilonU1 ^ n).HasWeight (e + fun _ ↦ (n : ℤ)) ψ := by
     simpa only [mul_one] using h.mul (hasWeight_upsilonU1_pow n)
   exact h_mul.of_weight_eq (funext fun _ ↦ add_comm _ _)
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- If μ has weight e and tame part ψ, and n is a finite type with #n elements, then the character
-μ·υ^⌊#n/2⌋ (`New.rankTwist μ n`) has weight e + ⌊#n/2⌋ at every infinite place and tame part ψ. -/
-instance _root_.New.AutChar.HasWeight.hasWeight_rankTwist [h : μ.HasWeight e ψ] {n : Type*}
+μ·υ^⌊#n/2⌋ (`Weil.rankTwist μ n`) has weight e + ⌊#n/2⌋ at every infinite place and tame part ψ. -/
+instance _root_.ClassField.AutChar.HasWeight.hasWeight_rankTwist [h : μ.HasWeight e ψ] {n : Type*}
     [Fintype n] :
     (rankTwist μ n).HasWeight (fun v : InfinitePlace E ↦ ((Fintype.card n / 2 : ℕ) : ℤ) + e v) ψ :=
   h.mul_upsilonU1_pow (Fintype.card n / 2)
@@ -189,7 +202,7 @@ lemma baseChange_upsilonU1 : upsilonU1.baseChange = υ (E := E) ^ 2 := by
 
 end WeilData
 
-end New
+end Weil
 
 end SplittingCharOnU1
 
@@ -200,7 +213,8 @@ The theta integral is defined for an arbitrary pair of characters of U(1)(𝔸).
 tamely ramified at split places, its character at the ramified places is shown to be tame.
 -/
 
-namespace New.Exchange
+namespace Weil.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 open NumberField Pi Space SemilocalField IsLocalRing WithZero MulChar
 
@@ -300,7 +314,7 @@ def residueAt {E : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)} (i 
       mem_O_locProd)))
 
 /-- The vector of 𝒮(Hom(S,T)) obtained from the vacuum by applying the operator
-`New.Space.schrodingerOp`, for the places A, of the function y ↦ Ψ(π y) on finite adelic matrices,
+`UnitaryGroups.Space.schrodingerOp`, for the places A, of the function y ↦ Ψ(π y) on finite adelic matrices,
 π acting entrywise. The argument of type `ReadsAt A π` only records that `π` reads the components
 at `A`. -/
 abbrev namedVector (Ψ : Matrix n' n F → ℂ) (_h_read : ReadsAt A π) : 𝒮 (S.hom T) :=
@@ -313,7 +327,7 @@ abbrev localDatum (Ψ : Matrix n' n F → ℂ) (r : ReadsAt A π) : 𝒮 (S.hom 
 
 /-- The function g ↦ ∫ θ^{S,T}_{a,b}(f)(g,h) dh on U(S) = G E s, for f in 𝒮(Hom(S,T)). Here h runs
 over U(T) = G E s', and dh is the measure `T.quotMeasure` on [U(T)]. It is the integral of the theta
-kernel `New.pairTheta` over [U(T)], for arbitrary characters a and b of U(1)(𝔸). -/
+kernel `Weil.pairTheta` over [U(T)], for arbitrary characters a and b of U(1)(𝔸). -/
 def thetaIntegral (g : G E s) : ℂ := ∫ h : G E s', pairTheta S T a b f (g, h) ∂T.quotMeasure
 
 omit [WeilData E]
@@ -357,7 +371,7 @@ abbrev semilocalChar : MulChar ((i : 𝔠.ramifiedPlaces) → LocField (i : FinP
 
 /-! ### The character at the ramified places through its residue characters -/
 
-/-- On a unit u of the ring of integers at S, the character `New.Exchange.localChar` of the base
+/-- On a unit u of the ring of integers at S, the character `Weil.Exchange.localChar` of the base
 change of ν is, for every k, the product over S of the residue characters ψ_w at the residues of
 u. -/
 lemma localChar_apply_of_isUnit (k : ℤ) (u : O (F := LocProd 𝔠.ramifiedPlaces)) (hu : IsUnit u) :
@@ -380,7 +394,7 @@ lemma localChar_apply_of_isUnit (k : ℤ) (u : O (F := LocProd 𝔠.ramifiedPlac
   apply_rules [𝔠.hasWeight.baseChange_finPart_locIdele]
 
 /-- On a norm-one adele u with integral finite part, ν(u) is the weight factor ∏_v u_v^{μ(v)} times
-the character `New.Exchange.SplitTameChar.semilocalChar` at the components of u at S. -/
+the character `Weil.Exchange.SplitTameChar.semilocalChar` at the components of u at S. -/
 lemma character_apply_of_integral (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).2 ∈ Ô E) :
     𝔠.character.val u =
       (∏ v : InfinitePlace E, (u : 𝔸 E).1 v ^ μ v) * 𝔠.semilocalChar
@@ -403,7 +417,7 @@ lemma character_apply_of_integral (u : unitary (𝔸 E)) (hu : (u : 𝔸 E).2 �
   simp only [h_red, Finset.univ_eq_attach]
 
 open scoped Classical in
-/-- The tameness data (`New.TameLocalChar`) of t ↦ ν(t/t̄)|t|^{k/2} on ∏_{w∈S} E_w: the product of
+/-- The tameness data (`NumberFields.TameLocalChar`) of t ↦ ν(t/t̄)|t|^{k/2} on ∏_{w∈S} E_w: the product of
 the residue fields at S, with the character ∏ψ_w⁻¹ on it. -/
 instance tameLocalChar (k := 0) : TameLocalChar
   (localChar 𝔠.ramifiedPlaces 𝔠.character.baseChange k) where
@@ -433,6 +447,6 @@ instance tameLocalChar (k := 0) : TameLocalChar
 
 end SplitTameChar
 
-end New.Exchange
+end Weil.Exchange
 
 end

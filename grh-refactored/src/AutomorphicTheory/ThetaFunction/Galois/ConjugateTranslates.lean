@@ -4,11 +4,16 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 
 /-! # Galois conjugates of jets of theta translates -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 section ConjugateTranslates
 
@@ -158,7 +163,7 @@ end FixedSpace
 
 /-- The conjugate jet scale is `σ (P.periodFactor s) / Ω * P.areaScale` at the CM period `Ω`.
 When the conjugate lattice has area `‖Ω.val‖ ^ 2 * √P.d / 2`, its squared norm is `(P.bigOmega s)⁻¹`
-by `New.Parameters.norm_gal_periodFactor_div_mul_areaScale_sq`. -/
+by `CyclotomicTower.Parameters.norm_gal_periodFactor_div_mul_areaScale_sq`. -/
 noncomputable def conjugateJetScale (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) (Ω : ℂˣ) : ℂ :=
   σ (P.periodFactor s) / Ω * P.areaScale
 
@@ -237,6 +242,8 @@ lemma exists_isJetConjugate_translates (P : Parameters) (s : ℕ) :
 
 end ConjugateTranslates
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

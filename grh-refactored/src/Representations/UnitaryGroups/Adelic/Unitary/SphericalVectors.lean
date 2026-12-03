@@ -10,9 +10,11 @@ The level submodule fixed by the standard maximal compact subgroup at a specifie
 place.
 -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Gf
 
@@ -23,6 +25,6 @@ variable {n A W E : Type*} [Fintype n] [DecidableEq n] [Field E] [NumberField E]
 whose components away from w and w̄ are 1. -/
 noncomputable abbrev sphericalAt (w : FinPlace E) : Submodule A W := levelSpace π (maxCompactAt n w)
 
-end New
+end UnitaryGroups
 
 end

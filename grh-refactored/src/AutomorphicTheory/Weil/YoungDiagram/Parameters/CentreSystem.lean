@@ -12,13 +12,13 @@ of centres outside B that are down and above it or up and below it. The paramete
 lowered by ½ or by 0, as the parity of the rank requires. Everything is at one infinite place, and
 entries are doubled.
 
-* `New.CentreSystem`, `New.CentreSystem.IsSeparated`, `New.CentreSystem.HasBlockEntriesAndSigns`:
+* `Weil.CentreSystem`, `Weil.CentreSystem.IsSeparated`, `Weil.CentreSystem.HasBlockEntriesAndSigns`:
   the data, the conditions on parities and distances, and the parameter λ_B on a space with
   these signs, up to a
   common sign σ.
-* `New.CentreSystem.HasBlockEntriesAndSigns.isBlockRule_insert_of_down`,
-  `New.CentreSystem.HasBlockEntriesAndSigns.isBlockRule_neg_insert_of_up`: the parameters before
-  and after the insertion of a block correspond (`New.IsBlockRule`): the parameters themselves
+* `Weil.CentreSystem.HasBlockEntriesAndSigns.isBlockRule_insert_of_down`,
+  `Weil.CentreSystem.HasBlockEntriesAndSigns.isBlockRule_neg_insert_of_up`: the parameters before
+  and after the insertion of a block correspond (`Weil.IsBlockRule`): the parameters themselves
   for a down centre,
   their negatives for an up centre.
 
@@ -33,9 +33,11 @@ Notions from other files:
   positive and opposite signs if it is negative.
 -/
 
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule Weil
+
 @[expose] public section
 
-namespace New
+namespace Weil
 
 open Fintype Finset
 
@@ -349,4 +351,4 @@ theorem HasBlockEntriesAndSigns.isBlockRule_neg_insert_of_up {B' : Finset ι}
 
 end CentreSystem
 
-end New
+end Weil

@@ -19,11 +19,11 @@ is a scalar, and its trace is the squared L² norm of `W`.
 
 Notions from other files:
 
-* `New.Shape.G₁`: the unitary group G₁ of the complex hermitian form given by a shape; `U(κ)` is
+* `MatrixAlgebra.Shape.G₁`: the unitary group G₁ of the complex hermitian form given by a shape; `U(κ)` is
   the unitary group of the standard positive form on the index set κ of the shape, embedded in G₁
   by `PoincareMap.RealPlace.embedH`.
 * `PoincareMap.besselQuotMeasure`: the measure on G₁ that computes integrals over 𝖴∖G₁, where 𝖴 is the
-  unipotent group `New.Shape.Form.besselU`.
+  unipotent group `MatrixAlgebra.Shape.Form.besselU`.
 * `PoincareMap.IsBesselFunction`: a bounded measurable function on G₁ that transforms on the left by a
   fixed character under 𝖴 and by a unitary representation, its type, under `U(κ)`.
 * `PoincareMap.IsCutPair`: a Bessel function (`.full`) whose squared L² norm is the dimension of its
@@ -39,9 +39,11 @@ proof.
 See `KeyTheorems.PoincareMap.RealPlace.CutTailBound` for related work.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open Matrix MeasureTheory Complex Subgroup ComplexConjugate
 

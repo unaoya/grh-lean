@@ -8,38 +8,38 @@ public import NumberTheory.NumberFields.Adelic.Hecke.ClassSums
 /-!
 # Mahler's criterion for hermitian spaces and class sums for definite spaces
 
-For a hermitian space `V : New.Space E n s`, the rational unitary group embeds in the adelic unitary
-group `New.G E s` with image `V.Γ`, and in its finite part with image `V.Γf`. Mahler's criterion
+For a hermitian space `V : UnitaryGroups.Space E n s`, the rational unitary group embeds in the adelic unitary
+group `UnitaryGroups.G E s` with image `V.Γ`, and in its finite part with image `V.Γf`. Mahler's criterion
 follows from short bases, whose Gram matrices take finitely many values. It gives compactness modulo
 the rational points when all signs agree. For the signs `1`, it also gives finiteness of classes.
 For such a space, the integral over `Γ \ G` of a suitable invariant function is then a class
-sum. Here `K₀` is `New.stdLevel`, and `New.classSum` sums over the double cosets `Γf \ G_f / K` with
+sum. Here `K₀` is `UnitaryGroups.stdLevel`, and `NumberFields.classSum` sums over the double cosets `Γf \ G_f / K` with
 weights `1 / #(Γf ∩ g K g⁻¹)`.
 
 ## Main definitions and results
 
-* `New.Space.mahler_criterion`: Mahler's criterion; the `g` of bounded height lie in `V.Γ * C` for
+* `UnitaryGroups.Space.mahler_criterion`: Mahler's criterion; the `g` of bounded height lie in `V.Γ * C` for
   one compact set `C`.
-* `New.Space.isCocompact_of_definite`: if all signs agree, the adelic group is compact modulo
-  `V.Γ`. `New.Space.isCocompact_Gamma` is the case of the signs `1`.
-* `New.Space.isCocompact_finitePart`: for the signs `1`, the finite part of the group is
+* `UnitaryGroups.Space.isCocompact_of_definite`: if all signs agree, the adelic group is compact modulo
+  `V.Γ`. `UnitaryGroups.Space.isCocompact_Gamma` is the case of the signs `1`.
+* `UnitaryGroups.Space.isCocompact_finitePart`: for the signs `1`, the finite part of the group is
   compact modulo `V.Γf`.
-* `New.Space.hasFiniteType_of_isLevel`: for the signs `1`, finitely many classes with finite
+* `UnitaryGroups.Space.hasFiniteType_of_isLevel`: for the signs `1`, finitely many classes with finite
   stabilisers.
-* `New.Space.integral_quotMeasure_eq_classSum`: take a space with signs `1` and a continuous, left
+* `UnitaryGroups.Space.integral_quotMeasure_eq_classSum`: take a space with signs `1` and a continuous, left
   `Γ`-invariant function on `G`. Suppose that its average over the infinite places is fixed under
   right translation by an open `K ≤ K₀`. Then its integral over `Γ \ G` is `[K₀ : K]⁻¹` times the
-  class sum of this average. `New.Space.classIntegral_eq_integral` is the case of functions of the
+  class sum of this average. `UnitaryGroups.Space.classIntegral_eq_integral` is the case of functions of the
   finite part.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to diag(s), with s the signs, at the infinite places and 1 at the finite places.
-* `New.Space.move`: the space `V.move g` is the space with the same J and the point x g; its lattice
+* `UnitaryGroups.Space.move`: the space `V.move g` is the space with the same J and the point x g; its lattice
   `baseLattice` is the lattice at `g`, and the norm of `archCoords u` is the length of u at `g`.
-* `New.Space.height`: the height ht(g) = 1/λ, with λ the first minimum cut off at 1
-  (`New.Space.firstMinimum`) of the moved space `V.move g`.
-* `New.IsLevel`: an open subgroup of `K₀`, with index `New.stdLevelIndex` in `K₀`.
+* `UnitaryGroups.Space.height`: the height ht(g) = 1/λ, with λ the first minimum cut off at 1
+  (`UnitaryGroups.Space.firstMinimum`) of the moved space `V.move g`.
+* `UnitaryGroups.IsLevel`: an open subgroup of `K₀`, with index `UnitaryGroups.stdLevelIndex` in `K₀`.
 
 ## Relation to the literature
 
@@ -49,10 +49,12 @@ Known; see `Representations.UnitaryGroups.Adelic.Reduction.FiniteVolume` and `Fo
 /-!
 ## Mahler compactness, and finiteness of classes in the definite case
 
-`V` is a matrix `J` over `E` with an adelic point `x`. `New.G E s` is the unitary group of the
+`V` is a matrix `J` over `E` with an adelic point `x`. `UnitaryGroups.G E s` is the unitary group of the
 standard form. `V.ratEmbed γ = x⁻¹ γ x` embeds `U(J)(E)` in it with image `V.Γ` (finite parts:
 `V.Γf`), and `V.toRatCoords g = x g x⁻¹`.
 -/
+
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
 
 @[expose] public section
 
@@ -61,7 +63,7 @@ section MahlerSpace
 open Matrix NumberField QuotientGroup PiLp ConjAct
 open scoped Pointwise
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 variable {E : Type*} [Field E] [CMType E]
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
@@ -200,17 +202,17 @@ instance hasFiniteType_of_isLevel {K : Subgroup (Gf E n)} [hK : IsLevel K] :
       V.Γf.isClosed_of_discreteTopology).finite (IsDiscrete.mono ⟨mod_cast inferInstance⟩
         inf_le_left)
 
-end New.Space
+end UnitaryGroups.Space
 
 end MahlerSpace
 
 /-!
 ## Unimodularity and the integral over [G] as a class sum
 
-The Haar measures of `New.Gf` (finite points) and `New.G` (all adelic points) are right invariant.
+The Haar measures of `UnitaryGroups.Gf` (finite points) and `UnitaryGroups.G` (all adelic points) are right invariant.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open MeasureTheory Measure Set DoubleCoset Subgroup HasFiniteType
 
@@ -408,4 +410,4 @@ theorem classIntegral_eq_integral {V : Space E n 1} {y : Gf E n → W}
 
 end Space
 
-end New
+end UnitaryGroups

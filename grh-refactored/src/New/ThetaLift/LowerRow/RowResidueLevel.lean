@@ -6,6 +6,8 @@ public import New.ThetaLift.LowerRow.RowLiftData
 
 /-! # The residual level and character of the lower chain -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -42,14 +44,14 @@ lemma eq_one_of_mem_lastResidueLevel (ϑ : D.TameChar) {g : LevelReductionsY ϑ 
 
 /-- For a tame character ϑ, the component of a family in `New.Data.lastResidueLevel` at any level
 place (a chosen place above p₀, p₁ or a place of the modulus Q of ϑ) is block upper triangular for
-the blocks `New.blockNumber` of Y_m. -/
+the blocks `DiscreteSeries.blockNumber` of Y_m. -/
 lemma mem_parabolic_of_mem_lastResidueLevel (ϑ : D.TameChar) {g : LevelReductionsY ϑ D.m}
     (hg : g ∈ lastResidueLevel ϑ)
     (x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex) :
     g x ∈ parabolic (blockNumber D.m) := by
   exact mem_parabolic_of_mem_blockParabolicResidueLevel hg x
 
-/-- The level J_m on the last space Y_m of the chain: the elements of K₀ = `New.stdLevel` that are 1
+/-- The level J_m on the last space Y_m of the chain: the elements of K₀ = `UnitaryGroups.stdLevel` that are 1
 modulo the chosen places above p₀, p₁ and block upper triangular modulo each place of Q. -/
 abbrev lastLevel (ϑ : D.TameChar) : Subgroup (Gf D.E (D.Y D.m)) :=
   levelOf (D.levelPlaces ϑ).placeAt (lastResidueLevel ϑ)
@@ -77,7 +79,7 @@ lemma lowerChainResidueChar_apply (ϑ : D.TameChar) (j : ℕ) (g : lowerChainRes
 
 /-- The character of the level on Y_m: k ↦ ∏_w ∏_{l<m} ψ_{l,w}(det k_w^{(l+1)}), where w runs over
 all level places (the chosen ones above p₀, p₁ and those of Q), k_w^{(l+1)} is the diagonal block
-l + 1 of the component k_w (`New.blockHom`) and ψ_l = `New.Data.chainTamePart` ϑ l is the tame
+l + 1 of the component k_w (`MatrixAlgebra.blockHom`) and ψ_l = `New.Data.chainTamePart` ϑ l is the tame
 character of lift l + 1. The chain of compositions reads from the right: component at w, block,
 determinant, character. -/
 def lastLevelChar (ϑ : D.TameChar) : lastResidueLevel ϑ →* ℂ :=

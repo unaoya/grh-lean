@@ -9,28 +9,28 @@ public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 /-!
 # Finite adeles of number fields: topology, idempotents, functoriality and base change
 
-This file develops the finite adeles `New.𝔸f E` of a number field `E` and their subring `New.Ô E` of
+This file develops the finite adeles `NumberFields.𝔸f E` of a number field `E` and their subring `NumberFields.Ô E` of
 integral adeles. The valuation `Valued.v` of a completion, written `v`, is multiplicative with
 values in `ℤᵐ⁰` (the integers, written multiplicatively by `exp`, with a zero adjoined), so that
 integral elements have `v ≤ 1`. The file covers the topology of completions and finite adeles, and
-the idempotents `New.idem` of sets of places. It also covers functoriality along embeddings of
-number fields through `New.adeleMap`, and base change along an extension `L / K`. For CM fields,
+the idempotents `NumberFields.idem` of sets of places. It also covers functoriality along embeddings of
+number fields through `NumberFields.adeleMap`, and base change along an extension `L / K`. For CM fields,
 complex conjugation `star` is extended to places and finite adeles, and commutes with
-`New.adeleMap`; it induces maps `New.conjLoc` between the completions at conjugate places.
+`NumberFields.adeleMap`; it induces maps `NumberFields.conjLoc` between the completions at conjugate places.
 
 ## Main definitions and results
 
-* `New.FinPlace`, `New.LocField`, `New.LocInt`, `New.ResField`: finite places, completions, their
-  integers and residue fields; `New.𝔸f`, `New.Ô`: finite adeles and integral finite adeles;
-  `New.evalAt w` is the ring homomorphism taking a finite adele to its component in the completion
-  `New.LocField w`.
-* `New.isCompact_Ô`, `New.isOpen_Ô`: the integral adeles `New.Ô E` are compact and open.
-* `New.denseRange_algebraMap_Ô`, `New.denseRange_algebraMap_finAdele`: `𝓞 E` is dense in `Ô E` and
+* `NumberFields.FinPlace`, `NumberFields.LocField`, `NumberFields.LocInt`, `NumberFields.ResField`: finite places, completions, their
+  integers and residue fields; `NumberFields.𝔸f`, `NumberFields.Ô`: finite adeles and integral finite adeles;
+  `NumberFields.evalAt w` is the ring homomorphism taking a finite adele to its component in the completion
+  `NumberFields.LocField w`.
+* `NumberFields.isCompact_Ô`, `NumberFields.isOpen_Ô`: the integral adeles `NumberFields.Ô E` are compact and open.
+* `NumberFields.denseRange_algebraMap_Ô`, `NumberFields.denseRange_algebraMap_finAdele`: `𝓞 E` is dense in `Ô E` and
   `E` is dense in the finite adeles (strong approximation), which are a Polish space.
-* `New.adeleCombination`: for a basis `b` of `L / K`, the map `(a i) ↦ ∑ a i • b i` from `ι → 𝔸f K`
+* `NumberFields.adeleCombination`: for a basis `b` of `L / K`, the map `(a i) ↦ ∑ a i • b i` from `ι → 𝔸f K`
   to `𝔸f L`.
-* `New.isHomeomorph_adeleCombination`: this map is a homeomorphism.
-* `New.mem_range_finAdeleIncl_iff`: for `L / K` Galois, the adeles fixed by `Gal(L/K)` are those
+* `NumberFields.isHomeomorph_adeleCombination`: this map is a homeomorphism.
+* `NumberFields.mem_range_finAdeleIncl_iff`: for `L / K` Galois, the adeles fixed by `Gal(L/K)` are those
   from `K`.
 
 ## Relation to the literature
@@ -43,6 +43,8 @@ Source: J. W. S. Cassels, Global Fields, in Cassels-Fröhlich, Algebraic Number 
 §§14-16; A. Weil, Basic Number Theory, ch. IV.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -50,12 +52,12 @@ noncomputable section
 /-!
 ## Places, completions, adeles and CM fields
 
-* `New.𝔸`: the adeles with one factor `ℂ` for each infinite place (meant for totally complex
-  fields). The diagonal embedding `New.toAdele` depends on the choice of embeddings
-  `New.PlaceEmbedding`; `New.CMType` is a CM number field with such a choice.
-* For a CM field, `star` is complex conjugation on the integers and the places, and `New.conjLoc`
+* `NumberFields.𝔸`: the adeles with one factor `ℂ` for each infinite place (meant for totally complex
+  fields). The diagonal embedding `NumberFields.toAdele` depends on the choice of embeddings
+  `NumberFields.PlaceEmbedding`; `NumberFields.CMType` is a CM number field with such a choice.
+* For a CM field, `star` is complex conjugation on the integers and the places, and `NumberFields.conjLoc`
   is the map that it induces between the completions at conjugate places;
-  `New.HasPrimitiveRoot5040` is the class of CM fields that contain a primitive root of unity of
+  `NumberFields.HasPrimitiveRoot5040` is the class of CM fields that contain a primitive root of unity of
   order `5040`.
 -/
 
@@ -65,7 +67,7 @@ open NumberField Ideal IsDedekindDomain Filter Valued IsCMField RestrictedProduc
   IsLocalRing HeightOneSpectrum WithZeroTopology WithZero adicCompletion UniformSpace.Completion
 open scoped Classical
 
-namespace New
+namespace NumberFields
 
 variable (E : Type*) [Field E]
 
@@ -81,7 +83,7 @@ abbrev 𝔸 : Type _ := (InfinitePlace E → ℂ) × 𝔸f E
 variable {E} (w : FinPlace E)
 
 /-- The diagonal embedding of E in its adeles, given at the infinite places by the embeddings chosen
-in `New.PlaceEmbedding`. -/
+in `NumberFields.PlaceEmbedding`. -/
 @[simps! apply_fst apply_snd]
 def toAdele [PlaceEmbedding E] : E →+* 𝔸 E := RingHom.prod (RingHom.pi Φ) (algebraMap E (𝔸f E))
 
@@ -346,11 +348,11 @@ def conjLoc : adicCompletion E u →+* adicCompletion E w :=
       algebraMap E (LocField (star w)) (star x) := locMap_algebraMap (starRingEnd E) _ x
   rw [← v_algebraMap_eq_valuation (star x), ← h_map, v_conjLoc, v_algebraMap_eq_valuation]
 
-end New
+end NumberFields
 
 end AdeleDefs
 
-namespace New
+namespace NumberFields
 
 open Nat Function NumberField
 
@@ -372,9 +374,9 @@ lemma bijective_pow_of_ne_one_of_prime_finrank [IsGalois E E']
   · exact Fin.ext (pow_injOn_Iio_orderOf (by simp [h_order]) (by simp [h_order]) h_pow_eq)
   · rw [h_card, Nat.card_fin]
 
-end New
+end NumberFields
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -385,9 +387,9 @@ variable {E : Type u_5} [Field E] [NumberField E] [IsCMField E] {w : FinPlace E}
 /-- The conjugate of a split place is split. -/
 lemma FinPlace.IsSplit.star (hw : w.IsSplit) : (Star.star w).IsSplit := star_injective.ne hw
 
-end New
+end NumberFields
 
-namespace New
+namespace NumberFields
 
 open NumberField
 
@@ -399,9 +401,9 @@ abbrev weightEmbedding {E : Type*} [Field E] [CMType E]
     (ι : ℂ →+* F) (v : InfinitePlace E) : E →+* F :=
   (ι.comp (Φ v)).comp (starRingEnd E)
 
-end New
+end NumberFields
 
-namespace New.Cohomology
+namespace NumberFields.Cohomology
 
 open NumberField InfinitePlace Complex ComplexOrder Finset IsCMField IsTotallyReal Units Algebra
   FinPlace Function
@@ -426,18 +428,18 @@ lemma bijective_cmType_restrict :
   rw [h_comp]
   exact (equivInfinitePlace L).bijective
 
-end New.Cohomology
+end NumberFields.Cohomology
 
 /-!
 ## Topology of local fields and finite adeles
 
-* Local fields: the residue field has order `w.q` (`New.card_ResField`), so `New.LocField w` is
-  proper and its ring of integers `New.LocInt w` is compact.
-* `New.mem_nhds_zero_finAdele_iff`: the sets `N * Ô E`, for `N ≠ 0` natural, are a basis of
+* Local fields: the residue field has order `w.q` (`NumberFields.card_ResField`), so `NumberFields.LocField w` is
+  proper and its ring of integers `NumberFields.LocInt w` is compact.
+* `NumberFields.mem_nhds_zero_finAdele_iff`: the sets `N * Ô E`, for `N ≠ 0` natural, are a basis of
   neighbourhoods of `0`.
 -/
 
-namespace New
+namespace NumberFields
 
 open NumberField IsDedekindDomain HeightOneSpectrum WithZero WithZeroTopology IsTopologicalAddGroup
   Valued integer RestrictedProduct Nat Set Fact IsRightUniformAddGroup IsIntegralClosure IsLocalRing
@@ -857,23 +859,23 @@ lemma star_toAdele [PlaceEmbedding E] (x : E) : star (toAdele (x : E)) = ↑(sta
 lemma star_mem_Ô {x : 𝔸f E} (h_mem : x ∈ Ô E) : star x ∈ Ô E :=
   mem_Ô.2 fun w ↦ by simpa using mem_Ô.1 h_mem (star w)
 
-end New
+end NumberFields
 
 /-!
 ## Idempotents of sets of places and units of the integral adeles
 
-* `New.idem`: the idempotent of a set of places; `New.isUnit_Ô`: a unit of the integral adeles is
+* `NumberFields.idem`: the idempotent of a set of places; `NumberFields.isUnit_Ô`: a unit of the integral adeles is
   an element with valuation `1` at every place.
-* For a CM field, complex conjugation `star` acts on places and on adeles (through `New.conjLoc`).
+* For a CM field, complex conjugation `star` acts on places and on adeles (through `NumberFields.conjLoc`).
   It carries the valuation at a place to that at the conjugate place, keeps the order of the residue
-  field and permutes the idempotents (`New.v_star_apply`, `New.q_star`, `New.star_idem`).
+  field and permutes the idempotents (`NumberFields.v_star_apply`, `NumberFields.q_star`, `NumberFields.star_idem`).
 -/
 
 section AdeleIdempotent
 
 open NumberField RestrictedProduct Valued StarSubsemiring Ideal
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] (S : Set (FinPlace E)) (x y : 𝔸f E) (w : FinPlace E)
 
@@ -1016,24 +1018,24 @@ lemma star_singleAdele {u w : FinPlace E} (huw : star u = w) (x : LocField u) :
   · simp
   · simp [hv, star_injective.ne hv]
 
-end New
+end NumberFields
 
 end AdeleIdempotent
 
 /-!
 ## Functoriality under embeddings of number fields
 
-* `New.FinPlace.comap_surjective`: every place has a place above it.
+* `NumberFields.FinPlace.comap_surjective`: every place has a place above it.
 
 Identities between adelic maps are checked on the field, which is dense
-(`New.denseRange_algebraMap_finAdele`).
+(`NumberFields.denseRange_algebraMap_finAdele`).
 -/
 
 section AdeleMap
 
 open NumberField
 
-namespace New
+namespace NumberFields
 
 variable {K L M : Type*} [Field K] [NumberField K] [Field L] [Field M]
   [NumberField M] (g : L →+* M) (f : K →+* L)
@@ -1106,11 +1108,11 @@ conjugation. -/
 lemma adeleMap_star : ∀ x : 𝔸f K, adeleMap f (star x) = star (adeleMap f x) :=
   denseRange_algebraMap_finAdele.eq (by simp [map_star_CM])
 
-end New
+end NumberFields
 
 end AdeleMap
 
-namespace New
+namespace NumberFields
 
 open AlgEquiv Valued
 
@@ -1128,7 +1130,7 @@ lemma adeleMap_gal_pow (i : ℕ) :
     rw [pow_succ, RingHom.coe_mul, Function.comp_apply, ih, adeleMap_adeleMap, pow_succ]
     rfl
 
-end New
+end NumberFields
 
 /-!
 ## Base change of finite adeles and Galois descent
@@ -1140,7 +1142,7 @@ section AdeleBaseChange
 
 open Algebra Module Basis IsTopologicalAddGroup IsRightUniformAddGroup
 
-namespace New
+namespace NumberFields
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
 
@@ -1169,7 +1171,7 @@ abbrev adeleCombination : (ι → 𝔸f K) →ₗ[𝔸f K] 𝔸f L :=
   Fintype.linearCombination (𝔸f K) ((↑) ∘ b : ι → 𝔸f L)
 
 /-- On the coordinates of `x : L` in the basis `b`, viewed as adeles of `K`, the map
-`New.adeleCombination` returns `x`, viewed as an adele of `L`. -/
+`NumberFields.adeleCombination` returns `x`, viewed as an adele of `L`. -/
 lemma adeleCombination_repr (x : L) :
     adeleCombination b (Pi.map (fun _ : ι ↦ ((↑) : K → 𝔸f K)) (b.repr x)) = (x : 𝔸f L) := by
   conv_rhs => rw [← b.sum_repr x]
@@ -1262,7 +1264,7 @@ lemma mem_range_finAdeleIncl_iff [IsGalois K L] {y : 𝔸f L} :
     _ = ∑ σ : Gal(L/K), y * σ c := by simp [ha, hy]
     _ = y := by simp [← map_sum _, ← Finset.mul_sum, ← trace_eq_sum_automorphisms, hc]
 
-end New
+end NumberFields
 
 end AdeleBaseChange
 

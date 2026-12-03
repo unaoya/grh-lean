@@ -14,7 +14,7 @@ of products are fixed, the frames are sorted in three rounds: by the lift of `L`
 
 Notions from other files:
 
-* `New.frameImage γ`: the frame `γ f` of `γ`, the image of the standard frame
+* `MatrixAlgebra.frameImage γ`: the frame `γ f` of `γ`, the image of the standard frame
   `f = (e₁, …, e_ϱ, z)` of `n = ϱ + 1` vectors; `S.frameProducts γ` is the matrix of products of
   `f` with `γ f`.
 * `S.classUnipotent₀ c`: the group of moves for the class `c`.
@@ -29,7 +29,7 @@ Notions from other files:
 * `S.termLattice c c' γ`: the lattice `L_γ^M` of the `v ∈ Λ ∩ X₀` such that some vector of
   `v + M (Λ ∩ X)` is orthogonal to `γ f`, where `Λ` is the lattice of `c` and `X` is the isotropic
   space spanned by `e₁, …, e_ϱ`.
-* `New.genIndex d`: the generalised index of an idele `d`, the inverse of the factor by which `d`
+* `Analysis.genIndex d`: the generalised index of an idele `d`, the inverse of the factor by which `d`
   scales Haar measure.
 
 ## Relation to the literature
@@ -38,13 +38,15 @@ Source: new. Counting frames of near terms over a lattice of small discriminant,
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Module Fintype ENNReal Pointwise
 

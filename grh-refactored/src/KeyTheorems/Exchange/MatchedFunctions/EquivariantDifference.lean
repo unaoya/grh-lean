@@ -34,12 +34,21 @@ listed in KeyTheorems.Exchange.ExchangeIdentity.
 See `KeyTheorems.Exchange.ExchangeIdentity` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
+namespace New.Exchange
+end New.Exchange
+namespace Weil.Exchange.IsTargetBounded
+end Weil.Exchange.IsTargetBounded
+namespace Weil.Exchange.ReadsAt
+end Weil.Exchange.ReadsAt
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open RingHom Matrix Pi WeilData SemilocalField Fintype SplitTameChar GeneralLinearGroup
 
@@ -48,10 +57,11 @@ variable {E : Type} [Field E] [CMType E] [WeilData E]
   {s : n → ℤˣ} {t : a → ℤˣ} {t' : b → ℤˣ} {μ : NumberField.InfinitePlace E → ℤ} (W : Space E n s)
   (V : Space E a t) (V' : Space E b t') (𝔠 : SplitTameChar E μ)
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.IsTargetBounded in
 /-- Polynomial growth of the theta kernel on `U(W)`, uniform on `U(V)` (`IsTargetBounded`), is kept
 when the datum is moved by `k` in the second factor `U(V)`. The former name `pairWeil_one_left`
 referred to the identity in the first factor. -/
-lemma _root_.New.Exchange.IsTargetBounded.pairWeil_right {W : Space E n s} {V : Space E a t} {f : 𝒮 (W.hom V)}
+lemma _root_.Weil.Exchange.IsTargetBounded.pairWeil_right {W : Space E n s} {V : Space E a t} {f : 𝒮 (W.hom V)}
     (hf : IsTargetBounded W V f) (α β : AutChar E) (k : G E t) :
     IsTargetBounded W V (pairWeil W V α β (1, k) f) := by
   obtain ⟨B, C, h_bound⟩ := hf
@@ -68,6 +78,7 @@ lemma thetaIntegral_smul (α β : AutChar E) (c : ℂ) (f : 𝒮 (W.hom V)) (x :
     thetaIntegral W V α β (c • f) x = c * thetaIntegral W V α β f x := by
   simp [thetaIntegral, pairTheta, MeasureTheory.integral_const_mul]
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange New.Exchange Weil.Exchange.ReadsAt in
 /-- Let `π` be a ring map from the finite adeles of the CM field `E` to `F` that reads the
 components at a set `S` of places (`ReadsAt`): `S` is disjoint from its conjugate, `π` has a
 continuous additive section onto the `S`-part, and `π x` is integral exactly if `x` is so at `S`.
@@ -78,7 +89,7 @@ the datum of `φ` to that of `x ↦ φ (π h⁻¹ * x * π g)`. Here the datum (
 new datum is multiplied by `χ_W (det h) / χ_V (det g) * |det g| ^ (rk V / 2) / |det h| ^ (rk
 W / 2)`. The determinants are taken on `S` (`detOn`) and `|·|` is `ideleAbs`.
 `χ_W = α.spaceChar (rk W)` and `χ_V = β.spaceChar (rk V)`. -/
-lemma _root_.New.Exchange.ReadsAt.pairWeil_localDatum_of_mem_supportedOn {F : Type} [SemilocalField F]
+lemma _root_.Weil.Exchange.ReadsAt.pairWeil_localDatum_of_mem_supportedOn {F : Type} [SemilocalField F]
     {S : Set (FinPlace E)} {π : 𝔸f E →+* F} (hπ : ReadsAt S π) (α β : AutChar E)
     (v : PairFock E s t) {U : Set (Matrix a n F)} {φ : Matrix a n F → ℂ}
     (hφ : φ ∈ schwartzBruhat U) {g : Gf E n} {h : Gf E a} (hg : g ∈ Gf.supportedOn n S)

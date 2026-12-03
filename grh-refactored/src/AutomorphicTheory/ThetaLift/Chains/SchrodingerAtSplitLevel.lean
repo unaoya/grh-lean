@@ -15,13 +15,20 @@ Its equivariance transports the datum by the two local matrices and multiplies t
 result by their determinant characters.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace ThetaLift.Seesaw
+end ThetaLift.Seesaw
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw
   SemilocalField
@@ -29,6 +36,7 @@ open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Sp
 variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
   [DecidableEq n] [Fintype n'] [DecidableEq n'] {P : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime]
 
+open Weil.Seesaw in
 /-- Let `ν`, `ν'` be finite adeles of norm one. The Weil action with characters `a`, `b` of the pair
 of scalar matrices `(ν, ν')` on the finite part for the standard spaces on `n` and `n'` is the value
 of the character `pairChar a b`, `(g, h) ↦ a (det h) * (b (det g))⁻¹`, at this pair, times the
@@ -44,13 +52,20 @@ lemma Seesaw.pairWeilFinite_scalarFin (a b : AutChar E) (ν ν' : unitary (𝔸f
   ext v x
   simp [pairWeil, h_onHom]
 
+open UnitaryGroups.Space in
 /-- The projection `V.projOn S` on the vacuum at the places of `S` and their conjugates, restricted
 to the finite part of the data space of `V`. -/
-abbrev Space.vacuumProjFinPart {s : n → ℤˣ} (V : Space E n s) (S : Set (FinPlace E)) :
+abbrev _root_.UnitaryGroups.Space.vacuumProjFinPart {s : n → ℤˣ} (V : Space E n s) (S : Set (FinPlace E)) :
     Module.End ℂ V.finitePart :=
   (V.projOn S).toLinearMap.restrict fun _ ↦ projOn_mem_finitePart
 
-namespace IsSplitLevel
+end ThetaLift
+namespace AutomorphicForm.IsSplitLevel
+open ThetaLift
+open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw
+  SemilocalField
+variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+  [DecidableEq n] [Fintype n'] [DecidableEq n'] {P : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime]
 
 /-- The operator `v ↦ Ψ ⊗ v` of the Schrödinger model at `P` on the finite part for the standard
 spaces on `n` and `n'`, as a linear function of the function `Ψ` of matrices over `LocProd P`. Here
@@ -147,8 +162,13 @@ lemma pairWeilFinite_schrodingerOpAt [h : IsSplitLevel P N] (g : GL n (LocProd P
   congr 1
   simp [-atPlaces_embedGL, field]
 
-end IsSplitLevel
+end AutomorphicForm.IsSplitLevel
+namespace ThetaLift
+open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw
+  SemilocalField
+variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+  [DecidableEq n] [Fintype n'] [DecidableEq n'] {P : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime]
 
-end New
+end ThetaLift
 
 end

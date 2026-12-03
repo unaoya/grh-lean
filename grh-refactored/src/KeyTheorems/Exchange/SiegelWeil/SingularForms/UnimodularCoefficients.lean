@@ -19,27 +19,27 @@ on `S ∪ S̄` and `δ = ȷκκ̄`. Then this coefficient vanishes at all points
 
 ## Main definitions and results
 
-* `New.Exchange.closurePart`: the endomorphism that keeps the components on `S ∪ S̄` and replaces
+* `Weil.Exchange.closurePart`: the endomorphism that keeps the components on `S ∪ S̄` and replaces
   all others by 1.
 * `Exchange.StraightPoint`, `Exchange.exists_straightPoint`: points whose lattice splits
   along the two isotropic lines, and the straightening of a point by singularity.
 * `Exchange.centreCoeff_eq_zero_of_unimodular`: the vanishing theorem.
 
 Notions from other files:
-* `New.Space.Splitting`: a decomposition of a hermitian space into two dual isotropic frames k, l
+* `UnitaryGroups.Space.Splitting`: a decomposition of a hermitian space into two dual isotropic frames k, l
   and an orthogonal complement with inclusion ι and form ε₀; `A.symm` exchanges k and l, and
   `A.comp B` has the frame (k_A, ι_A k_B).
-* `New.Space.Splitting.radicalElement`: For adelic c (n₀×p, where n₀ indexes the complement) and b
+* `UnitaryGroups.Space.Splitting.radicalElement`: For adelic c (n₀×p, where n₀ indexes the complement) and b
   (p×p), the element of G with k ↦ k, ι ↦ ι + kc*ε₀, l ↦ l − ιc − k(½ȷ⁻¹(b + b*) + ½c*ε₀c).
-* `New.Space.Splitting.lineShift`: n₊(a) = `A.lineShift B a` shifts the isotropic vector u of A to
+* `UnitaryGroups.Space.Splitting.lineShift`: n₊(a) = `A.lineShift B a` shifts the isotropic vector u of A to
   u − ι k_B aᴴ; n₋(b) = `A.symm.lineShift B b` shifts that of `A.symm`.
 * `IsBaseAdapted`: the frames of a splitting are orthonormal at the infinite places and integral at
   the finite ones. `stdLevel E n` consists of the points that are integral at the finite places.
-* `New.Space.Splitting.partialMean`, `New.Space.Splitting.shiftedMean`: f⁺(g) is the mean over b of
+* `UnitaryGroups.Space.Splitting.partialMean`, `UnitaryGroups.Space.Splitting.shiftedMean`: f⁺(g) is the mean over b of
   the coefficient of f along D at T at n₋(b) g, and φ⁺_g(a) = f⁺(n₊(a) g); f⁻ and φ⁻ are those for
   `A.symm`.
-* `New.Space.Splitting.frameStabilizer`: the points that fix a given multiple of the frame of D.
-* `New.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
+* `UnitaryGroups.Space.Splitting.frameStabilizer`: the points that fix a given multiple of the frame of D.
+* `Weil.WeilData`: Weil data on a stably unramified E. They consist of ȷ in E with ȷ = −ȷ̄, Im τȷ > 0
   for every τ in the CM type and (1 − ȷ⁻¹)/2 integral; a finite idele α for which the completed
   integers Ô are self-dual under (z, u) ↦ ψ_f(ȷαᾱzu); and a splitting character υ equal to −1 at
   uniformisers of the places w with w = w̄.
@@ -61,14 +61,16 @@ The tower property for the constant term of a theta lift along an isotropic line
 `KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 /-! ## Haar measure on the centre of the radical of an isotropic line -/
 
@@ -177,7 +179,7 @@ lemma snd_invDifferentIdele :
   rfl
 
 /-- Siegel's T[γ] = γᴴTγ for a matrix T over E, read in the adeles, and an adelic matrix γ, divided
-by the idele δ = ȷκκ̄ (`New.Exchange.invDifferentIdele`). -/
+by the idele δ = ȷκκ̄ (`Weil.Exchange.invDifferentIdele`). -/
 def siegelBracket (T : Matrix p p E) (γ : Matrix p p (𝔸 E)) : Matrix p p (𝔸 E) :=
   (invDifferentIdele E)⁻¹.1 • (γᴴ * T.map toAdele * γ)
 

@@ -32,14 +32,14 @@ Variables are pairs `(b, s)` of an index `b : Fin k` and a letter `s : ZMod N`.
   depth.
 
 Notions from other files:
-* `New.linSubst z`: for a matrix `z` over `R`, the `R`-algebra map of polynomial rings that sends
+* `FormalSeries.linSubst z`: for a matrix `z` over `R`, the `R`-algebra map of polynomial rings that sends
   `X b` to `∑ t, z t b • X t`.
-* `New.Monomials σ n`: the exponent vectors of degree `n` on the variables `σ`.
-* `New.exponentOf β`, `New.polyOfCoeffs F`: the exponent vector on the variables `(b, s)` that is
+* `SchurModule.Monomials σ n`: the exponent vectors of degree `n` on the variables `σ`.
+* `SchurModule.exponentOf β`, `SchurModule.polyOfCoeffs F`: the exponent vector on the variables `(b, s)` that is
   `β s` in the letter `s`, and the polynomial `∑ β, F β • x ^ β`.
-* `New.symPowMatrix n`, `New.kroneckerPi`: the `n`-th symmetric power of a matrix, and the Kronecker
+* `SchurModule.symPowMatrix n`, `MatrixAlgebra.kroneckerPi`: the `n`-th symmetric power of a matrix, and the Kronecker
   product of a family of matrices.
-* `New.levi W τ`, `New.parahoric W τ`: for a labelling `τ : Fin k → ℕ` of the indices, the matrices
+* `MatrixAlgebra.levi W τ`, `MatrixAlgebra.parahoric W τ`: for a labelling `τ : Fin k → ℕ` of the indices, the matrices
   in `GL_k(W)` whose entry `(i, j)` is zero whenever `τ i ≠ τ j`, and those whose entry `(i, j)`
   lies in the maximal ideal of `W` whenever `τ i < τ j`.
 
@@ -57,9 +57,10 @@ this proof.
 See `KeyTheorems.HeckeColength.BoundedDefect.DefectCount` for related work.
 -/
 
+open FormalSeries MatrixAlgebra SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

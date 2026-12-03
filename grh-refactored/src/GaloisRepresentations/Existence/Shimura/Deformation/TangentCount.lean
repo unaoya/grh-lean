@@ -5,21 +5,24 @@ public import GaloisRepresentations.Existence.Shimura.TorsionReduction.KernelRed
 /-!
 # Counting w-torsion points bounds a space of natural semilinear functions by n − 1
 
-`x` is a `k`-point of a family of abelian schemes with `𝓞 E`-action (`New.ThetaObject`).
+`x` is a `k`-point of a family of abelian schemes with `𝓞 E`-action (`Existence.ThetaObject`).
 `x.groupScheme` is its abelian variety, `x.baseHom : 𝓞 E → k` is the structure map and `w` its
 kernel. A morphism `specOver k C ⟶ x.groupScheme` is a `C`-point, and `placeTorsion x C` is the
 `𝓞 E`-module of the `C`-points killed by `w`; `placeTorsionMap ψ` carries such points along
 `ψ : C → C'`, composing with `specOver.map ψ`. The main result is
-`New.Variety.finrank_le_of_placeTorsion`; there `n = Fintype.card D.Index`.
+`Existence.Variety.finrank_le_of_placeTorsion`; there `n = Fintype.card D.Index`.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.Deformation.TangentBound` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open Algebra Polynomial AlgebraicGeometry CategoryTheory Fintype IsAlgClosed LinearMap minpoly
   specOver Module Submodule RingHom TrivSqZeroExt Ideal Quotient FiniteField IsLocalRing
@@ -502,4 +505,4 @@ lemma finrank_le_of_placeTorsion (hw : D.IsGoodAt (RingHom.ker x.baseHom)) {V : 
   exact eq_zero_of_isLocalParameter h_ker hL_fst hL_smul hT hγ f hf hf_tangent h_sep h_const
     fun j hj hi ↦ congrFun (congrArg Prod.snd hl) ⟨⟨j, h_lt hi⟩, hj⟩
 
-end New.Variety
+end Existence.Variety

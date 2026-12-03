@@ -14,9 +14,11 @@ required depth when it reduces to the identity and the places divide `q`.
 Source: undetermined.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace AutomorphicForm
 
 open Filter Gf IsTopologicalGroup NumberField
 
@@ -51,4 +53,4 @@ lemma conjPow_mem_stdLevel_of_localCongruence {S : Finset (FinPlace E)} {x u : G
   · exact hw.elim (h_on w) fun hs ↦ atPlace_star_mem_iff.1 (h_on (star w) hs)
   · simp [hx w hw, mul_mem, pow_mem (hu_int w)]
 
-end New
+end AutomorphicForm

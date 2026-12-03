@@ -14,18 +14,18 @@
 
 | 行 | 定理 | ★ | 名前空間の中で直接使う定理 | 名前空間の外から直接使う宣言 |
 |---:|---|---|---|---|
-| 37 | `·conjCoord_apply` |  |  |  |
-| 46 | `·norm_inner_le_one` | ★ |  |  |
-| 55 | `·map_inner_lift_one` | ★ | `·inner_eq` |  |
-| 56 | `·posDef_gramMatrix` | ★ |  |  |
-| 58 | `·inner_eq` | ★ |  |  |
-| 63 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
-| 71 | `·norm_det_mul_det_gram_le_one` |  | `·norm_inner_le_one` |  |
-| 85 | `·nnnorm_padic_det_gram_le_minorNorm_mul` | ★ | `·norm_inner_le_one` |  |
-| 86 | `·covolumeLe_of_normSqAt_le` | ★ | `·posDef_gramMatrix` | `star_inequality` |
-| 97 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
-| 100 | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | ★ | `·nnnorm_padic_det_gram_le_minorNorm_mul` |  |
-| 157 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | `Data.integral_forms_long_of_targetIndexNorm_le` |
+| 38 | `·conjCoord_apply` |  |  |  |
+| 47 | `·norm_inner_le_one` | ★ |  |  |
+| 56 | `·map_inner_lift_one` | ★ | `·inner_eq` |  |
+| 57 | `·posDef_gramMatrix` | ★ |  |  |
+| 59 | `·inner_eq` | ★ |  |  |
+| 64 | `·CovolumeLe.norm_map_det_gram_le` | ★ | `·map_inner_lift_one`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
+| 72 | `·norm_det_mul_det_gram_le_one` |  | `·norm_inner_le_one` |  |
+| 86 | `·nnnorm_padic_det_gram_le_minorNorm_mul` | ★ | `·norm_inner_le_one` |  |
+| 87 | `·covolumeLe_of_normSqAt_le` | ★ | `·posDef_gramMatrix` | `star_inequality` |
+| 98 | `·CovolumeLe.sumElim` | ★ | `·covolumeLe_of_normSqAt_le`、`·posDef_gramMatrix` | `Data.integral_forms_long_of_targetIndexNorm_le` |
+| 101 | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | ★ | `·nnnorm_padic_det_gram_le_minorNorm_mul` |  |
+| 158 | `·norm_padic_mul_det_gram_one_le_of_volume_mul_eq` | ★ | `·nnnorm_padic_scaled_det_gram_le_minorNorm_mul` | `Data.integral_forms_long_of_targetIndexNorm_le` |
 
 ## 3. 名前空間の外で、主張に指定の定義が現れる宣言
 

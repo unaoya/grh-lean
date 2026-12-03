@@ -13,8 +13,8 @@ descent keeps inner products and commutes with induction. It also proves the fol
 `Γ`-invariant irreducible character `Y` of `G` and a virtual character `Φ` of `G ⋊ Γ` with
 |Γ|⟨Φ,Φ⟩ = ⟨Φ|G,Φ|G⟩+|Γ|−1 and ⟨Y,Φ|G⟩ = 1+|Γ|m for some m ∈ ℤ. Under these conditions, the
 function equal to `Y` on `G` and to `Φ` off `G` is an irreducible character of `G ⋊ Γ`
-(`New.IsIrreducibleChar.extend_semidirect`). Here `New.classInner` is the mean of `conj f * h`,
-and `New.virtualChars` is the span of the characters.
+(`MatrixAlgebra.IsIrreducibleChar.extend_semidirect`). Here `MatrixAlgebra.classInner` is the mean of `conj f * h`,
+and `MatrixAlgebra.virtualChars` is the span of the characters.
 
 ## Main definitions and results
 
@@ -32,9 +32,9 @@ and `New.virtualChars` is the span of the characters.
 * `FiniteGL.DescendsOnCoset.induce`: descent commutes with induction.
 
 Notions from other files:
-* `New.IsIrreducibleChar`: `f` is an irreducible character, stated as three conditions: (a) `f` is a
-  character, (b) `New.classInner f f = 1`, and (c) for every class function `h` and every `y`, `f 1
-  * New.classInner f (h (· * y)) = New.classInner f h * f y`.
+* `MatrixAlgebra.IsIrreducibleChar`: `f` is an irreducible character, stated as three conditions: (a) `f` is a
+  character, (b) `MatrixAlgebra.classInner f f = 1`, and (c) for every class function `h` and every `y`, `f 1
+  * MatrixAlgebra.classInner f (h (· * y)) = MatrixAlgebra.classInner f h * f y`.
 
 ## Relation to the literature
 
@@ -45,9 +45,13 @@ Known; see `Representations.FiniteGL.Shintani.LiftingGreenCharacters` and `Repre
 for sources.
 -/
 
+open MatrixAlgebra NumberFields
+
+namespace MatrixAlgebra.IsIrreducibleChar
+end MatrixAlgebra.IsIrreducibleChar
+
 @[expose] public section
 
-open New
 
 namespace FiniteGL
 
@@ -268,11 +272,12 @@ lemma finMean_ite [Finite Γ] (u w : G ⋊[α] Γ → ℂ) :
   simp [↓finMean_equiv equivProd.symm, finMean, ite_sub, ← sub_eq_iff_eq_add', ← sum_sub_distrib,
     field, finsum_eq_sum_of_fintype, Fintype.sum_prod_type, equivProd_symm_mk_one]
 
+open MatrixAlgebra.IsIrreducibleChar in
 open scoped Classical in
 /-- Let Y be a Γ-invariant irreducible character of G, Φ a virtual character of G⋊Γ with
 |Γ|⟨Φ,Φ⟩ = ⟨Φ|G,Φ|G⟩+|Γ|−1 and ⟨Y,Φ|G⟩ = 1+|Γ|m, m ∈ ℤ. Then the function equal to Y on G
 and Φ off G is an irreducible character of G⋊Γ. -/
-lemma _root_.New.IsIrreducibleChar.extend_semidirect [Finite Γ] (hY : IsIrreducibleChar Y)
+lemma _root_.MatrixAlgebra.IsIrreducibleChar.extend_semidirect [Finite Γ] (hY : IsIrreducibleChar Y)
     (h_stable : ∀ (σ : Γ) (g : G), Y (α σ g) = Y g)
     {Φ : G ⋊[α] Γ → ℂ} (hΦ : Φ ∈ virtualChars ℤ (G ⋊[α] Γ))
     (h_self : Nat.card Γ * classInner Φ Φ = classInner (Φ ∘ inl) (Φ ∘ inl) + (Nat.card Γ - 1))

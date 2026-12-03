@@ -11,29 +11,34 @@ public import GaloisRepresentations.Existence.General.Geometry.AdditiveSchemes
 This file sets up abelian schemes over a base `S` in terms of `T`-points `T ⟶ A` in `Over S`,
 written additively. It shows how points, sections and `O`-linear homomorphisms pass to a base
 change. It proves that the kernel of a finite homomorphism into a separated commutative group scheme
-over `Spec R` is `Spec S` for a finite `R`-algebra `S` (`New.Variety.exists_finite_kernel_ring`). It
+over `Spec R` is `Spec S` for a finite `R`-algebra `S` (`Existence.Variety.exists_finite_kernel_ring`). It
 also proves that global functions on the base change of an integral abelian scheme over a field to
-an affine base are constant on the fibres (`New.Variety.hasConstFunctions_of_isPullback`).
+an affine base are constant on the fibres (`Existence.Variety.hasConstFunctions_of_isPullback`).
 
 ## Main definitions and results
 
-* `New.AddObj`, `New.ModuleObj O`: commutative group objects, and actions of a ring `O` on points.
-* `New.IsGroupBaseChange`: base change, compatible with the group structure and the `O`-action;
+* `Existence.AddObj`, `Existence.ModuleObj O`: commutative group objects, and actions of a ring `O` on points.
+* `Existence.IsGroupBaseChange`: base change, compatible with the group structure and the `O`-action;
   Mathlib's pullback carries both structures.
-* `New.IsAbelianScheme`: smooth and proper, with surjective multiplication by every `m ≠ 0`.
+* `Existence.IsAbelianScheme`: smooth and proper, with surjective multiplication by every `m ≠ 0`.
   Divisibility is asked for where one usually asks for connected fibres.
-* `New.Pic.atPoint`, `New.Pic.pairing`, `New.Pic.ParallelogramLaw`: for a class `c` in the Picard
-  group `New.Pic` (written additively), its pull-back along a point, the pairing of two points, and
+* `Existence.Pic.atPoint`, `Existence.Pic.pairing`, `Existence.Pic.ParallelogramLaw`: for a class `c` in the Picard
+  group `Existence.Pic` (written additively), its pull-back along a point, the pairing of two points, and
   the parallelogram law.
 
 Notions from other files:
-* `New.Pic.pull`: For p: Y → X, the homomorphism Pic X → Pic Y sending the class of a line bundle to
+* `Existence.Pic.pull`: For p: Y → X, the homomorphism Pic X → Pic Y sending the class of a line bundle to
   the class of its pull-back.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.AbelianScheme.IsogenyFlatness` for sources.
 -/
+
+open Existence MatrixAlgebra
+
+namespace CategoryTheory.Over
+end CategoryTheory.Over
 
 @[expose] public section
 
@@ -46,7 +51,7 @@ section AbelianScheme
 open CategoryTheory AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory Adjunction
   CommRingCat Over Equiv Obj AddMonObj AddGrpObj Functor
 
-namespace New
+namespace Existence
 
 variable {S S' : Scheme.{0}} (b : S' ⟶ S) (O : outParam Type) [CommRing O] (A : Over S)
 
@@ -145,7 +150,7 @@ def ParallelogramLaw : Prop :=
 
 end Pic
 
-end New
+end Existence
 
 end AbelianScheme
 
@@ -160,11 +165,11 @@ private lemma CategoryTheory.Over.left_comp_left_eq_of_map_comp_eq {C : Type*} [
 /-!
 ## Points, sections and homomorphisms under base change
 
-Throughout, `h : New.IsGroupBaseChange b p` says that `p` presents the group object `A'` over `S'`
+Throughout, `h : Existence.IsGroupBaseChange b p` says that `p` presents the group object `A'` over `S'`
 as the base change of `A` along `b : S' ⟶ S`.
 -/
 
-namespace New.IsGroupBaseChange
+namespace Existence.IsGroupBaseChange
 
 open CategoryTheory MonoidalCategory Over CartesianMonoidalCategory
 
@@ -220,16 +225,16 @@ lemma nsmul_id_comp (h : IsGroupBaseChange (A := A) (B := A') b p) (m : ℕ) :
     (m • 𝟙 A').left ≫ p.left = p.left ≫ (m • 𝟙 A).left :=
   mod_cast h.smul_id_comp m
 
-/-- `p` carries translation by the pulled-back section `New.IsGroupBaseChange.pullSection` of `z` to
+/-- `p` carries translation by the pulled-back section `Existence.IsGroupBaseChange.pullSection` of `z` to
 translation by `z`. -/
 lemma translation_comp (h : IsGroupBaseChange (A := A) (B := A') b p) (z : 𝟙_ (Over S) ⟶ A) :
     (translation (h.pullSection z)).left ≫ p.left = p.left ≫ (translation z).left := by
   -- `translation` adds a constant section to `𝟙`, and the map `u ↦ (map b).map u ≫ p` is additive
-  have h_comm : (map b).map (New.translation (h.pullSection z)) ≫ p = p ≫ New.translation z :=
-    calc (map b).map (New.translation (h.pullSection z)) ≫ p
+  have h_comm : (map b).map (Existence.translation (h.pullSection z)) ≫ p = p ≫ Existence.translation z :=
+    calc (map b).map (Existence.translation (h.pullSection z)) ≫ p
         = (map b).map (𝟙 A') ≫ p + (map b).map (toUnit A' ≫ h.pullSection z) ≫ p :=
           h.linear.map_add (𝟙 A') (toUnit A' ≫ h.pullSection z)
-      _ = p ≫ New.translation z := by simp [← h.pointEquiv_apply, pullSection, comp_add]
+      _ = p ≫ Existence.translation z := by simp [← h.pointEquiv_apply, pullSection, comp_add]
   exact Over.left_comp_left_eq_of_map_comp_eq h_comm
 
 /-- Let `A'` be a base change of `A` along `b` and `B'` one of `B` along `c`, with `b c : S' ⟶ S`,
@@ -269,12 +274,12 @@ lemma exists_hom_baseChange (h : IsGroupBaseChange (A := A) (B := A') b p) {c : 
     apply hB.pointEquiv.injective
     simp [pullSection, hψ]
 
-end New.IsGroupBaseChange
+end Existence.IsGroupBaseChange
 
 /-!
 ## Kernels of finite homomorphisms
 
-`New.AddObj B` makes `B` a commutative group object with zero section `ζ[B]`, and `New.specOver R S`
+`Existence.AddObj B` makes `B` a commutative group object with zero section `ζ[B]`, and `Existence.specOver R S`
 is `Spec S` as a scheme over `Spec R`.
 -/
 
@@ -282,7 +287,7 @@ section KernelRing
 
 open CategoryTheory AlgebraicGeometry Spec Over MorphismProperty AddMonObj
 
-namespace New.Variety
+namespace Existence.Variety
 
 variable {R : Type} [CommRing R] {A B : Over (Spec ⟨R⟩)} [AddObj B] {f : A ⟶ B}
 
@@ -347,7 +352,7 @@ instance : IsClosedImmersion ζ[B].left := by
 
 /-- Let `B` be a separated commutative group scheme over `R` and `f : A ⟶ B` a finite morphism over
 `R`. The fibre of `f` over the zero section is affine: it is `Spec S` for a finite `R`-algebra `S`,
-flat over `R` if `f` is flat (`New.Variety.IsFiniteKernelRing`). -/
+flat over `R` if `f` is flat (`Existence.Variety.IsFiniteKernelRing`). -/
 lemma exists_finite_kernel_ring (hf : IsFinite f.left) :
     ∃ (S : CommAlgCat R) (ι : specOver R S ⟶ A), IsFiniteKernelRing f S ι := by
   -- The kernel is the pull-back `Spec P` of the zero section along the affine morphism `f`;
@@ -373,30 +378,30 @@ lemma exists_finite_kernel_ring (hf : IsFinite f.left) :
   exact ⟨homMk (h_pb.lift y.left T.hom hy_left) (h_pb.lift_snd y.left T.hom hy_left),
     OverMorphism.ext (h_pb.lift_fst y.left T.hom hy_left)⟩
 
-end New.Variety
+end Existence.Variety
 
 end KernelRing
 
 /-!
 ## Global functions on a base change of an abelian variety
 
-`New.HasConstFunctions s` says that global sections of `X`, viewed as functions on ring-valued
-points (`New.PointFn.ofSection`), are constant on the fibres of `s`.
+`Existence.HasConstFunctions s` says that global sections of `X`, viewed as functions on ring-valued
+points (`Existence.PointFn.ofSection`), are constant on the fibres of `s`.
 -/
 
 section ConstantFunctions
 
-open CategoryTheory AlgebraicGeometry New.PointFn Scheme.Hom AddMonObj
+open CategoryTheory AlgebraicGeometry Existence.PointFn Scheme.Hom AddMonObj
 
 /-- For s : X → S, every function regular on all of X takes equal values at two ring-valued
 points of X with the same image under s. -/
-def New.HasConstFunctions {X S : Scheme} (s : X ⟶ S) : Prop :=
+def Existence.HasConstFunctions {X S : Scheme} (s : X ⟶ S) : Prop :=
   ∀ (c : Γ(X, ⊤)) (B : CommRingCat) (x y : Spec B ⟶ X),
     x ≫ s = y ≫ s → ofSection c B x = ofSection c B y
 
 /-- Let A be an integral abelian scheme over a field k and X = A ×_k Spec C. A function regular on
 all of X takes equal values at any two ring-valued points with the same image in Spec C. -/
-lemma New.Variety.hasConstFunctions_of_isPullback {k : Type} [Field k]
+lemma Existence.Variety.hasConstFunctions_of_isPullback {k : Type} [Field k]
     {A : Over (Spec (CommRingCat.of k))}
     [IsAbelianScheme A] [IsIntegral A.left] {X : Scheme} {C : CommRingCat} {p : X ⟶ A.left}
     {s : X ⟶ Spec C} {q : Spec C ⟶ Spec (CommRingCat.of k)}

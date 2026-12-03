@@ -6,27 +6,27 @@ public import GaloisRepresentations.PadicHodge.KummerCharts.KummerChartExistence
 /-!
 # Bounded poles, φ-fixed elements of B_max, and ratios of periods fixed near 1
 
-The period ring `B = B⁺[1/μ]` (`New.Period.Bmax`, `New.Period.BPlus`) lies inside `B_dR`, and `φ`
+The period ring `B = B⁺[1/μ]` (`PadicHodge.Period.Bmax`, `PadicHodge.Period.BPlus`) lies inside `B_dR`, and `φ`
 denotes its Frobenius. This file shows that bounded poles of the `φ^n y` control the denominators
 of `y` in `μ`, and that a `φ`-fixed element of `B` lying in `B_dR⁺` is in `ℚ_[p]`. Using charts
-(`New.Lift.Chart`), it shows that a ratio of two periods that is fixed by an open subgroup of `G_p`
+(`PadicHodge.Lift.Chart`), it shows that a ratio of two periods that is fixed by an open subgroup of `G_p`
 lies in `W(𝔽_q)[1/p]` for some `q`.
 
 ## Main definitions and results
 
-* `New.Period.pow_smul_mem_range_BPlus`: if the image of `φ^n(y)` in `B_dR` lies in
+* `PadicHodge.Period.pow_smul_mem_range_BPlus`: if the image of `φ^n(y)` in `B_dR` lies in
   `t^(−a)B_dR⁺` for every `n ≥ 0`, then `ν^a y` lies in the image of `B⁺` for every `ν` in `A_inf`
   divisible by `μ`.
-* `New.Period.Bmax.exists_padic_eq_of_frobEnd_fixed`: kernel in the fundamental exact sequence: an
+* `PadicHodge.Period.Bmax.exists_padic_eq_of_frobEnd_fixed`: kernel in the fundamental exact sequence: an
   element `y` of `B` with `φ(y) = y` whose image in `B_dR` lies in `B_dR⁺` belongs to `ℚ_[p]`.
-* `New.Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf`, `New.Period.Bmax.exists_witt_ratio`: a
+* `PadicHodge.Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf`, `PadicHodge.Period.Bmax.exists_witt_ratio`: a
   ratio of two periods that is fixed by an open subgroup of `G_p` lies in `W(𝔽_q)[1/p]` for some
   `q`, for a given chart and in general.
 
 Notions from other files:
-* `New.Period.BdRPlus`: the ξ-adic completion of B⁺, with fraction field `New.Period.BdR`.
-* `New.Period.BPlus`, `New.Period.Bmax`: B⁺ = A_max[1/p] and B = B⁺[1/μ], μ = [ε] − 1.
-* `New.Lift.Chart.bicommutant`: the S-algebra S_B of the y in B⁺ whose multiplication commutes with
+* `PadicHodge.Period.BdRPlus`: the ξ-adic completion of B⁺, with fraction field `PadicHodge.Period.BdR`.
+* `PadicHodge.Period.BPlus`, `PadicHodge.Period.Bmax`: B⁺ = A_max[1/p] and B = B⁺[1/μ], μ = [ε] − 1.
+* `PadicHodge.Lift.Chart.bicommutant`: the S-algebra S_B of the y in B⁺ whose multiplication commutes with
   every S-linear endomorphism of B⁺ that keeps the image of A_max.
 
 ## Relation to the literature
@@ -36,9 +36,12 @@ Known; see `Lib.PadicHodge.Crystalline.Regularity` for sources.
 
 /-! ## Bounded poles and φ-fixed elements of B in B_dR⁺ -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Period
+namespace PadicHodge.Period
+open ClassField.Period NumberFields.Period
 
 open Algebra IsScalarTower IsLocalization.Away algebraMap Function
 
@@ -116,19 +119,19 @@ lemma Bmax.exists_padic_eq_of_frobEnd_fixed {y : Bmax} (hy : frobEnd y = y) {x :
   simpa [field, algebraMap_apply _ ℚ_[p] BdR b, NeZero.ne, ← algebraMap_apply] using
     congrArg (algebraMap BPlus BdR) ha
 
-end New.Period
+end PadicHodge.Period
 
 /-!
 ## Regularity of the period ring B
 
-A chart (`New.Lift.Chart`) is a map `W(𝔽_q)⟦X⟧ → A_inf` with image `S = c.S`, sending `X` to
+A chart (`PadicHodge.Lift.Chart`) is a map `W(𝔽_q)⟦X⟧ → A_inf` with image `S = c.S`, sending `X` to
 `z = c.z`. For `j : Γ → G_p`, `c.IsChartOf j` says that every `g` in `G_p` that fixes `θ(S)`
 pointwise lies in `j Γ`. `c.extendToBPlus f` extends an `S`-linear map `f` of `A_inf` to `B⁺`,
-linearly over `c.bicommutant`. `New.Period.localFieldOf Γ` is the subfield of `Q̄_p` fixed by `j Γ`,
-and `New.Lift.WittFq f` is `W(𝔽_{p^f})`.
+linearly over `c.bicommutant`. `PadicHodge.Period.localFieldOf Γ` is the subfield of `Q̄_p` fixed by `j Γ`,
+and `PadicHodge.Lift.WittFq f` is `W(𝔽_{p^f})`.
 -/
 
-namespace New
+namespace PadicHodge
 
 open Period BPlus BdRPlus Lift Polynomial IsLocalization IsScalarTower Algebra IsSeparable
   algebraMap
@@ -162,6 +165,7 @@ lemma exists_pow_dvd_sub_of_separable {K T R : Type*} [Field K] [CommRing T] [Co
     rw [h_taylor, pow_succ, pow_mul]
     exact (pow_dvd_pow_of_dvd hs 2).mul_left r
 
+open ClassField.Lift NumberFields.Lift in
 /-- Let `c` be a chart for `toGp` (`hc`): `c` is a Λ-algebra map Λ[[X]] → A_inf sending X to a
 Teichmüller lift z, and every g in G_p fixing Λ pointwise and fixing θ(z) lies in the image of
 `toGp`. Let `a l` be finitely many elements of the field fixed by `toGp Γ`, `y l ∈ B⁺`, and `f` a
@@ -240,6 +244,7 @@ lemma isUnit_of_isIntegral_eq_mul {K R L : Type*} [Field K] [CommRing R] [Field 
     (.of_mul_eq_one ⟨x⁻¹ * v, hx.inv.tower_top.mul hv⟩ (Subtype.ext ?_))
   simpa [mul_left_comm, inv_mul_eq_one₀ hx₀] using hx_eq
 
+open ClassField.Lift NumberFields.Lift in
 /-- Let `c` be a chart for `j = 𝒥.toGp`, let `a` lie in the field fixed by `j Γ`, and let
 `B, C ∈ B⁺` satisfy `B = a C` in `B_dR`. Then the `i`-th extended coordinates of the chart satisfy
 the same relation: `extendedCoord i B = a * extendedCoord i C` in `B_dR`. -/
@@ -258,6 +263,7 @@ lemma Lift.Chart.IsChartOf.extendedCoord_eq_mul_of_eq_mul (hc : c.IsChartOf 𝒥
     simpa [← coe_inj _ BdR, ← IsScalarTower.algebraMap_apply, sub_eq_add_neg] using h_coord
   rwa [hBC, sub_self, zero_mul, sub_eq_zero] at h_coord_BdR
 
+open ClassField.Period NumberFields.Period in
 /-- Let `b, b' ∈ B` and `α ∈ B_dR` with `b = α b'` in `B_dR`, and let `w₀, w₁ ∈ W(𝔽_{p^f})` with
 `w₁ ≠ 0` and `α w₁ = w₀`. Then `p ^ r b = w b'` for some `r` and some `w ∈ W(𝔽_{p^f})`. -/
 lemma Period.exists_pow_mul_eq_wittFq_mul_of_mul_eq {f : ℕ+} {b b' : Bmax} {α : BdR}
@@ -277,6 +283,7 @@ lemma Period.exists_pow_mul_eq_wittFq_mul_of_mul_eq {f : ℕ+} {b b' : Bmax} {α
   simpa [← IsScalarTower.algebraMap_apply, hab, ← mul_assoc] using
     congrArg (fun x : BdR ↦ x * algebraMap Bmax BdR b') hα
 
+open ClassField.Lift NumberFields.Lift in
 /-- Let `γ 0, γ 1` lie in `c.bicommutant`, not both divisible by `z = c.z`, with `γ 0 = a γ 1` in
 `B_dR` for some `a ∈ Q̄_p`. Here `c.bicommutant` is the ring S_B of elements of `B⁺` commuting with
 every `c.S`-linear map of `B⁺` that keeps the image of A_max, and `z` is the image of `X` under the
@@ -325,6 +332,7 @@ lemma Lift.Chart.exists_wittFq_mul_eq_of_eq_mul {a : PadicAlgCl p} {γ : Fin 2 �
   have h_unit : IsUnit fun _ : Fin 2 ↦ (p : BPlus) ^ m := Pi.isUnit_iff.mpr fun _ ↦ isUnit_p.pow m
   exact h_unit.dvd_mul_left.mp ⟨u, h_pγ⟩
 
+open ClassField.Period NumberFields.Period in
 /-- Let `j = 𝒥.toGp : Γ → G_p` have open image, and let `c` be a chart for j (`c.IsChartOf`: every g
 that fixes θ(S) pointwise lies in j Γ), S the ring of the chart over W(F_{p^f}), f = `c.f`. If b,
 b' ∈ B, b' ≠ 0 and g(b)b' = b·g(b') for all g in Γ, then p^m b = wb' for some m and some
@@ -385,6 +393,7 @@ lemma Period.exists_pow_mul_eq_wittFq_mul_of_isChartOf (hc : c.IsChartOf 𝒥.to
   obtain ⟨w₀, w₁, hw₁, h_mul⟩ := Chart.exists_wittFq_mul_eq_of_eq_mul hγ_mem h_not_dvd h_coord
   exact exists_pow_mul_eq_wittFq_mul_of_mul_eq hab hw₁ h_mul
 
+open ClassField.Period NumberFields.Period in
 /-- If a, b ∈ B, b ≠ 0 and g(a)b = a·g(b) for all g near 1 in G_p, then p^n a = wb for some n, some
 f and some w ∈ W(F_{p^f}).
 
@@ -402,4 +411,4 @@ lemma Period.Bmax.exists_witt_ratio {a b : Bmax} (hb : b ≠ 0)
   obtain ⟨k, -⟩ := exists_kummerChart U.toSubgroup
   exact ⟨_, exists_pow_mul_eq_wittFq_mul_of_isChartOf k.chart_isChartOf hb fun g ↦ hU g.property⟩
 
-end New
+end PadicHodge

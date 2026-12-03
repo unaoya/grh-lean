@@ -35,15 +35,15 @@ primes, `P₀ ∈ J` is the first prime `𝔮₀`, and `d` attaches to `v ∈ J`
 generator, the homomorphism `λ_v = (d v).1.character` to `ℤ / p ^ N` and the slopes `(d v).2 i`.
 
 Notions from other files:
-* `New.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
+* `Selmer.selmerModule ρ S L B`: the locally constant cocycles for `ρ` with values in `B ^ n` that are
   unramified outside `S` and obey the linear relations `L`. The coefficients `B` are
-  `New.QuotSpan a = O / a` or `New.Selmer.DivisibleQuot O = Frac(O) / O`.
+  `NumberFields.QuotSpan a = O / a` or `Selmer.DivisibleQuot O = Frac(O) / O`.
 * `GoodTwists.Selmer.SelmerDatum`: a lattice `T` with local conditions and the number `β_T`;
   `GoodTwists.Selmer.SelmerDatum.tiedSelmer` is its tied Selmer group.
 * `GoodTwists.Selmer.StickelbergerSystem`: elements `Θ_Q` of the group rings of class groups `Cl_Q` with a
   norm relation, and the number `β`.
-* `New.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`;
-  `New.CoeffRing.normLength` scales lengths so that `O / p` has length `1`.
+* `NumberFields.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`;
+  `NumberFields.CoeffRing.normLength` scales lengths so that `O / p` has length `1`.
 
 ## Relation to the literature
 
@@ -53,14 +53,16 @@ shown for this proof.
 See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 section Levels
 

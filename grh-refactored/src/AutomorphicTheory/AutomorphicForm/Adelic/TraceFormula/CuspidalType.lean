@@ -34,13 +34,15 @@ The finite-field input is part of Green's theory of the characters of `GL_n(F_q)
 `Representations.FiniteGL.Green.TauFunctions`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 open FiniteGL
 
 open NumberField MonoidAlgebra Matrix Multiplicative Finset Polynomial
 
-namespace New
+namespace AutomorphicForm
 
 section FiniteField
 
@@ -275,4 +277,4 @@ theorem isCuspidalAt_convIndicator_tupleIdem [hw : IsConjApart w]
   · exact finsum_eq_zero_of_forall_eq_zero fun Z ↦ convIndicator_mapDomain_liftResidue_of_notMem _
       fun h_mem ↦ hg (((stdLevel E n).mul_mem_cancel_right (u Z).2).1 h_mem)
 
-end New
+end AutomorphicForm

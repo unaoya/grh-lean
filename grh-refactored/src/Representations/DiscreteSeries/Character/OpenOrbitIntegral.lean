@@ -6,7 +6,7 @@ public import Representations.DiscreteSeries.Character.WeylCharacterFormula
 # Orbital integrals of discrete series coefficients and Weyl characters of U(n)
 
 This file begins the computation of the orbital integrals of the discrete series coefficient
-`New.HCParam.dsCoeff l` of `G = U(diag ε)` over the compact torus. Here `l = 2λ` is the parameter,
+`DiscreteSeries.HCParam.dsCoeff l` of `G = U(diag ε)` over the compact torus. Here `l = 2λ` is the parameter,
 and `ε` is implicit in its type. If `l` has a gap then, at a point `x` of the torus with
 `diag ε * x` accretive (`A` accretive: `A + Aᴴ` positive definite), the orbital integral is, up to a
 constant of modulus one, a multiple of Weyl's character of `U(n)` of highest weight `λ - ρ`, minus
@@ -18,25 +18,25 @@ Laurent polynomial that is a multiple of it has no monomial of low level.
 
 ## Main definitions and results
 
-* `New.le_norm_weightMinors_twoPowDiagConj`: for unitary `u`, if `f` decreases along `l` by steps of
-  at least `|m|` and `h ≤ |l i - l j|`, a lower bound for `New.weightMinors l` at `u* diag(2^f) u`
+* `DiscreteSeries.le_norm_weightMinors_twoPowDiagConj`: for unitary `u`, if `f` decreases along `l` by steps of
+  at least `|m|` and `h ≤ |l i - l j|`, a lower bound for `MatrixAlgebra.weightMinors l` at `u* diag(2^f) u`
   by its value at `diag(2^f)` and the entry `u i j`.
-* `New.Orbital.orbital_eq_char_sub_offOrbitIntegral`: the formula for the orbital integral described
-  above, with the error `New.Orbital.offOrbitIntegral`.
-* `New.Orbital.coeff_eq_zero_of_low_level`: if `l` has a gap and `o` reverses its order, a Laurent
+* `DiscreteSeries.Orbital.orbital_eq_char_sub_offOrbitIntegral`: the formula for the orbital integral described
+  above, with the error `DiscreteSeries.Orbital.offOrbitIntegral`.
+* `DiscreteSeries.Orbital.coeff_eq_zero_of_low_level`: if `l` has a gap and `o` reverses its order, a Laurent
   polynomial that is a multiple of this error has no monomial of low level, by the bound
-  `New.Orbital.exists_norm_offOrbitIntegral_le`.
+  `DiscreteSeries.Orbital.exists_norm_offOrbitIntegral_le`.
 
 Notions from other files:
-* `New.HCParam.HasGap`: `l = 2λ` has distinct entries of the parity of `card n - 1`, and those of
+* `DiscreteSeries.HCParam.HasGap`: `l = 2λ` has distinct entries of the parity of `card n - 1`, and those of
   `λ` with different signs `ε` differ by at least `h`.
-* `New.paramAddRho`: The integer vector `λ + ρ`, for ρ the half sum of the roots positive for `l`.
-* `New.HCParam.dsCoeff`: The function c_λ on complex matrices given by Flensted-Jensen's integral
-  `New.HCParam.flenstedJensen`; on K = U(diag ε) ∩ U(n) it is m_Λ with Λ = λ + ρ − 2ρ_c.
-* `New.diagTorus`: For a tuple t of complex numbers of modulus one, the diagonal matrix diag(t) as
-  an element of U(diag ε); `New.diagTorusK x` is diag(x) as an element of `maxCompactU 1`, which is
+* `DiscreteSeries.paramAddRho`: The integer vector `λ + ρ`, for ρ the half sum of the roots positive for `l`.
+* `DiscreteSeries.HCParam.dsCoeff`: The function c_λ on complex matrices given by Flensted-Jensen's integral
+  `DiscreteSeries.HCParam.flenstedJensen`; on K = U(diag ε) ∩ U(n) it is m_Λ with Λ = λ + ρ − 2ρ_c.
+* `NumberFields.diagTorus`: For a tuple t of complex numbers of modulus one, the diagonal matrix diag(t) as
+  an element of U(diag ε); `DiscreteSeries.diagTorusK x` is diag(x) as an element of `maxCompactU 1`, which is
   U(n).
-* `New.Orbital.torusEval`: For a tuple x of unit complex numbers, the algebra homomorphism from
+* `DiscreteSeries.Orbital.torusEval`: For a tuple x of unit complex numbers, the algebra homomorphism from
   Laurent polynomials to ℂ sending the monomial of exponent ν to ∏ x_a^{ν_a}.
 
 ## Relation to the literature
@@ -48,9 +48,11 @@ subgroup by orbital integrals, see `Representations.DiscreteSeries.Character.For
 /-!
 ## Principal minors of conjugated diagonal matrices
 
-Conventions: `New.weightMinors l g` is the product over `t ∈ ℤ` of the principal minors
-`New.principalMinor` of `g` on `{i | t ≤ l i}`, those with `t ≤ 0` divided by `det g`.
+Conventions: `MatrixAlgebra.weightMinors l g` is the product over `t ∈ ℤ` of the principal minors
+`MatrixAlgebra.principalMinor` of `g` on `{i | t ≤ l i}`, those with `t ≤ 0` divided by `det g`.
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -58,7 +60,7 @@ section SectorBound
 
 open Matrix Finset Complex ComplexOrder
 
-namespace New
+namespace DiscreteSeries
 
 variable {n : Type _} [Fintype n] [DecidableEq n] (u : GL n ℂ) (f : n → ℤ)
 
@@ -154,7 +156,7 @@ lemma norm_principalMinor_mul_gain_le (h : ℕ) (u : GL n ℂ) (l f : n → ℤ)
 
 /-- Let `u` be unitary, let `f a + |m| ≤ f c` whenever `l c < l a`, and let the natural number `h`
 be at most `|l i - l j|`. Then `|m_l(D)| (|u i j|² 2^m) ^ h ≤ |m_l(u* D u)|`, where `D = diag(2^f)`
-and `m_l = New.weightMinors l` is the product of principal minors of weight `l`. -/
+and `m_l = MatrixAlgebra.weightMinors l` is the product of principal minors of weight `l`. -/
 lemma le_norm_weightMinors_twoPowDiagConj (h : ℕ) (u : GL n ℂ) (l f : n → ℤ) (i j : n) (m : ℤ)
     (hu : uᴴ = u.val⁻¹) (hf : ∀ a c : n, l c < l a → f a + |m| ≤ f c) (h_gap : h ≤ |l i - l j|) :
     ‖weightMinors l (twoPowDiagConj 1 f)‖ * (‖u i j‖ ^ 2 * 2 ^ m) ^ h ≤
@@ -186,7 +188,7 @@ lemma le_norm_weightMinors_twoPowDiagConj (h : ℕ) (u : GL n ℂ) (l f : n → 
   gcongr with t ht
   exact norm_principalMinor_mul_gain_le h u l f i j m hu hf h_gap hij ⟨a, (mem_Ioc.1 ht).1⟩
 
-end New
+end DiscreteSeries
 
 end SectorBound
 
@@ -198,7 +200,7 @@ The level of an exponent `γ` for `o : n → ℤ` is `o ⬝ᵥ γ`.
 
 section OrbitalOpenOrbit
 
-namespace New.Orbital
+namespace DiscreteSeries.Orbital
 
 open Matrix MeasureTheory Finset Complex DiscreteSeries ComplexOrder Norms.L2Operator Filter
   AddMonoidAlgebra
@@ -206,8 +208,8 @@ open Matrix MeasureTheory Finset Complex DiscreteSeries ComplexOrder Norms.L2Ope
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {l : HCParam (n := n) ε} {h : ℕ}
 
 /-- For `l = 2λ` and `J = diag ε`, the integral of `m_{-(λ-ρ)}(kᴴ J k) / m_{-(λ+ρ)}(kᴴ A k)` over
-the `k` in `U(n)` outside `New.openOrbit ε l` (the open orbit `G B`), for the Haar
-measure of mass one, where `m` is `New.weightMinors`. -/
+the `k` in `U(n)` outside `DiscreteSeries.openOrbit ε l` (the open orbit `G B`), for the Haar
+measure of mass one, where `m` is `MatrixAlgebra.weightMinors`. -/
 noncomputable def offOrbitIntegral (l : HCParam (n := n) ε) (A : Matrix n n ℂ) : ℂ :=
   ∫ k : USign (1 : n → ℤˣ) in {k : USign (1 : n → ℤˣ) | (k : Matrix n n ℂ) ∈ openOrbit ε l}ᶜ,
     weightMinors (-l.compactForm.lowestKType) ((k : Matrix n n ℂ)ᴴ * signMatrix ε * k) /
@@ -524,7 +526,7 @@ with opposite signs `ε` differ by at least `2 h`. Let `o` strictly reverse the 
 for every integer vector `e`, as `s → ∞`, `offOrbitIntegral l A` is `O(2⁻¹ ^ (s L))` at
 `A = diag(2⁻¹ ^ (s o + e))`, where `L = o ⬝ᵥ paramAddRho l + h` and `paramAddRho l = λ + ρ`. Here
 `offOrbitIntegral l A` is the integral of `m_{-(λ-ρ)}(kᴴ J k) / m_{-(λ+ρ)}(kᴴ A k)` over the
-`k ∈ U(n)` outside `New.openOrbit ε l`, with `J = diag ε` and `m = weightMinors`. -/
+`k ∈ U(n)` outside `DiscreteSeries.openOrbit ε l`, with `J = diag ε` and `m = weightMinors`. -/
 lemma exists_norm_offOrbitIntegral_le (hg : l.HasGap h) {o : n → ℤ}
     (ho : ∀ i j : n, l j < l i → o i < o j) (e : n → ℤ) :
     ∃ c : ℝ, ∀ᶠ s : ℕ in atTop, ‖offOrbitIntegral l (diagonal fun i : n ↦ 2⁻¹ ^ (s • o + e) i)‖ ≤
@@ -572,7 +574,7 @@ lemma exists_norm_offOrbitIntegral_le (hg : l.HasGap h) {o : n → ℤ}
 `|λ i - λ j| ≥ h` whenever `ε i ≠ ε j`. Let `P`, `Q` be Laurent polynomials with
 `P(x) = Q(x) · offOrbitIntegral l (J x)` at every torus point `x` where `J x` is accretive
 (`J = diag ε`); here `offOrbitIntegral l A` is the integral of
-`m_{-(λ-ρ)}(kᴴ J k) / m_{-(λ+ρ)}(kᴴ A k)` over the `k ∈ U(n)` outside `New.openOrbit ε l`, with
+`m_{-(λ-ρ)}(kᴴ J k) / m_{-(λ+ρ)}(kᴴ A k)` over the `k ∈ U(n)` outside `DiscreteSeries.openOrbit ε l`, with
 `m = weightMinors`. If `o` strictly reverses the order of `l` (`l j < l i` implies `o i < o j`) and
 `o ⬝ᵥ γ < o ⬝ᵥ paramAddRho l + o ⬝ᵥ β + h` for every exponent `β` of `Q` (`paramAddRho l = λ + ρ`),
 then the coefficient of `x^γ` in `P` is zero. -/
@@ -632,6 +634,6 @@ lemma coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q : ℂ[n → ℤ]}
       sum_zero β hβ
   simp [Finsupp.mem_support_iff.1 hβ, signMatrix, prod_eq_zero_iff, zpow_ne_zero] at coeff_zero
 
-end New.Orbital
+end DiscreteSeries.Orbital
 
 end OrbitalOpenOrbit

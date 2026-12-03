@@ -11,6 +11,8 @@ public import New.NumberTheory.Twists.LValues.LValueRatios
 The normalized pair lift and its relation to the algebraic part of the critical value.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

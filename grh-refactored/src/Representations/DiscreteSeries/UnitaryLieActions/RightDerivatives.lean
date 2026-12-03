@@ -8,31 +8,31 @@ public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstruc
 /-!
 # Right derivatives and bump convolution for smooth functions on U(p,q)
 
-The file develops differential calculus on `U(p,q) = New.USign ε = U(diag ε)`. A smooth function on
+The file develops differential calculus on `U(p,q) = MatrixAlgebra.USign ε = U(diag ε)`. A smooth function on
 the group is by definition the restriction of a smooth function on the matrix space, so no manifold
 structure is needed. Continuous functions are convolved with compactly supported smooth functions
 (bumps).
 
 ## Main definitions and results
 
-* `New.smoothMatrixFunctions`, `New.SmoothU`: smooth `E`-valued functions on matrices, and their
+* `NumberFields.smoothMatrixFunctions`, `DiscreteSeries.SmoothU`: smooth `E`-valued functions on matrices, and their
   restrictions.
-* `New.rightDerivMatrix`, `New.rightDeriv`: `gl_n(ℂ)` acts on them by right derivatives. An element
-  `Y` of the real Lie algebra `New.unitaryLie J` acts by `f ↦ (x ↦ df_x(x Y))`, and the action
-  extends `ℂ`-linearly through the splitting `X = Y₁ + i Y₂` of `New.eq_unitaryLiePart_add_I_smul`.
-* `New.DiscreteSeries.Bumps`, `New.DiscreteSeries.bumpDeriv`: the smooth compactly supported
+* `DiscreteSeries.rightDerivMatrix`, `DiscreteSeries.rightDeriv`: `gl_n(ℂ)` acts on them by right derivatives. An element
+  `Y` of the real Lie algebra `MatrixAlgebra.unitaryLie J` acts by `f ↦ (x ↦ df_x(x Y))`, and the action
+  extends `ℂ`-linearly through the splitting `X = Y₁ + i Y₂` of `DiscreteSeries.eq_unitaryLiePart_add_I_smul`.
+* `DiscreteSeries.Bumps`, `DiscreteSeries.bumpDeriv`: the smooth compactly supported
   functions, and the action on them of `gl n` by right derivatives.
-* `New.DiscreteSeries.smear`: for continuous `F`, the linear map `α ↦ (g ↦ ∫ y, α y⁻¹ • F (g * y))`.
-* `New.DiscreteSeries.hasDerivAt_smear`, `New.DiscreteSeries.rightDeriv_smear`: a right derivative
+* `DiscreteSeries.smear`: for continuous `F`, the linear map `α ↦ (g ↦ ∫ y, α y⁻¹ • F (g * y))`.
+* `DiscreteSeries.hasDerivAt_smear`, `DiscreteSeries.rightDeriv_smear`: a right derivative
   of the convolution falls on `α`.
 
 Notions from other files:
-* `New.USign`: for a vector of signs `ε`, the unitary group `U J` of the diagonal matrix
-  `J = diag ε`, which is `New.signMatrix ε`. For `g` in the group, `g.val.val` is its matrix.
-* `New.unitaryLie`: the Lie algebra of `U J`, the real vector space of complex matrices `X` with
+* `MatrixAlgebra.USign`: for a vector of signs `ε`, the unitary group `U J` of the diagonal matrix
+  `J = diag ε`, which is `MatrixAlgebra.signMatrix ε`. For `g` in the group, `g.val.val` is its matrix.
+* `MatrixAlgebra.unitaryLie`: the Lie algebra of `U J`, the real vector space of complex matrices `X` with
   `Xᴴ * J + J * X = 0`.
-* `New.expU`: for `X` in `New.unitaryLie J`, the matrix exponential of `X` as an element of `U J`.
-* `New.GlModule`: a `gl_n(ℂ)`-module structure on a complex vector space `M`, that is, a linear map
+* `MatrixAlgebra.expU`: for `X` in `MatrixAlgebra.unitaryLie J`, the matrix exponential of `X` as an element of `U J`.
+* `DiscreteSeries.GlModule`: a `gl_n(ℂ)`-module structure on a complex vector space `M`, that is, a linear map
   from `n × n` matrices to endomorphisms of `M` that respects commutators.
 
 ## Relation to the literature
@@ -43,13 +43,18 @@ Schur orthogonality, and the fact that coefficients of integrable discrete serie
 (see `AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel`).
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace NumberFields.smoothMatrixFunctions
+end NumberFields.smoothMatrixFunctions
+
 @[expose] public section
 
 noncomputable section
 
 /-! ## Right derivatives of smooth functions as a gl_n-module -/
 
-namespace New
+namespace DiscreteSeries
 
 open Complex Matrix NormedSpace Topology U Norms.L2Operator VectorField ContDiff Ring Module
 
@@ -61,7 +66,8 @@ section SmoothMatrixFunctions
 
 variable {n : Type} [Fintype n] [DecidableEq n] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-theorem smoothMatrixFunctions.differentiable_coe (f : smoothMatrixFunctions n E) :
+open NumberFields.smoothMatrixFunctions in
+theorem _root_.NumberFields.smoothMatrixFunctions.differentiable_coe (f : smoothMatrixFunctions n E) :
     Differentiable ℝ f.val :=
   ContDiff.differentiable (n := ∞) f.property nofun
 
@@ -96,8 +102,9 @@ section Action
 variable {n : Type} [Fintype n] [DecidableEq n] (ε : n → ℤˣ)
   (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
+open NumberFields.smoothMatrixFunctions in
 /-- The restriction to the group `U(diag ε)` of a smooth function on all matrices. -/
-abbrev smoothMatrixFunctions.restrictU : smoothMatrixFunctions n E →ₗ[ℂ] USign ε → E :=
+abbrev _root_.NumberFields.smoothMatrixFunctions.restrictU : smoothMatrixFunctions n E →ₗ[ℂ] USign ε → E :=
   LinearMap.funLeft ℂ E (fun g : USign ε ↦ g.val.val) ∘ₗ (smoothMatrixFunctions n E).subtype
 
 /-- Smooth functions on `U(diag ε)`: the restrictions to the group of the smooth functions on all
@@ -170,9 +177,10 @@ theorem eq_unitaryLiePart_add_I_smul (X : Matrix n n ℂ) :
   intro a b
   linear_combination 2⁻¹ * (a + b) * I_sq
 
+open NumberFields.smoothMatrixFunctions in
 /-- The derivative along the vector field `x ↦ x Y` on matrices: it sends a smooth function `f` to
 `x ↦ df_x(x Y)`. -/
-def smoothMatrixFunctions.mulRightDeriv (Y : Matrix n n ℂ) : End ℂ (smoothMatrixFunctions n E) where
+def _root_.NumberFields.smoothMatrixFunctions.mulRightDeriv (Y : Matrix n n ℂ) : End ℂ (smoothMatrixFunctions n E) where
   toFun f :=
     ⟨fun x ↦ fderiv ℝ f.val x ((mul ℝ (Matrix n n ℂ)).flip Y x),
       (contDiff_infty_iff_fderiv.1 f.property).right.clm_apply
@@ -338,7 +346,7 @@ end Properties
 
 end
 
-end New
+end DiscreteSeries
 
 /-! ## Convolution with bump functions and its right derivatives -/
 
@@ -346,7 +354,9 @@ section BumpConvolution
 
 open MeasureTheory ContinuousLinearMap Set Matrix Norms.L2Operator
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries
 
 variable {n : Type} [Fintype n] [DecidableEq n] (ε : n → ℤˣ) {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℂ E]
@@ -495,7 +505,8 @@ theorem rightDeriv_smear (F : USign ε → E) (hF : Continuous F) {α : Bumps ε
   rw [eq_unitaryLiePart_add_I_smul ε X]
   simp [-smear_apply, h_real]
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end BumpConvolution
 

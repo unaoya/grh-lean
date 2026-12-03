@@ -18,16 +18,16 @@ parts with raised exponents. The line `u` of a system `c` of exponents is the fa
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.JumpLattice.mem_withOrders_stdOrders_iff`: the standard exponents
-  `New.Lift.KummerChart.stdOrders l` cut out, at the letter, the span
-  `New.Lift.KummerChart.JumpLattice.frobKisinAinf l`, the image of `L.kisinAinf` under `φ^l`.
+* `PadicHodge.Lift.KummerChart.JumpLattice.mem_withOrders_stdOrders_iff`: the standard exponents
+  `PadicHodge.Lift.KummerChart.stdOrders l` cut out, at the letter, the span
+  `PadicHodge.Lift.KummerChart.JumpLattice.frobKisinAinf l`, the image of `L.kisinAinf` under `φ^l`.
   On the line `u` these exponents are `0` below level `l` and `-u` from level `l` on.
-* `New.Lift.KummerChart.JumpLattice.wittPairing_mem_withOrders`: exponents add under an
+* `PadicHodge.Lift.KummerChart.JumpLattice.wittPairing_mem_withOrders`: exponents add under an
   equivariant bilinear map of lattices.
-* `New.Lift.KummerChart.JumpLattice.raiseOrder`, `New.Lift.KummerChart.JumpLattice.raiseOrdersAt`:
+* `PadicHodge.Lift.KummerChart.JumpLattice.raiseOrder`, `PadicHodge.Lift.KummerChart.JumpLattice.raiseOrdersAt`:
   the system of exponents `o` with the single value `o a u`, or all values at the level `a`, raised
   by one.
-* `New.Lift.KummerChart.JumpLattice.exists_sum_smul_mem_locKisinPart_sup`: let the chart be
+* `PadicHodge.Lift.KummerChart.JumpLattice.exists_sum_smul_mem_locKisinPart_sup`: let the chart be
   unramified and the jump `u` of multiplicity at most `n` at the letter `b` steps before `l`. Let
   `o b u < o b v` on the lines `v < u` in `L.jumpSet (l.stepBack b)`. Then any `k.f * n + 1`
   elements of `L.kisinLoc` with exponents `o` at the letter `l` have a `ℤ_[p]`-combination with one
@@ -55,11 +55,14 @@ Hodge basis. Here its dual forms detect filtration membership, and linear depend
 remainder vectors over the Witt ring gives a combination that raises an order.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Lift.KummerChart.JumpLattice
+namespace PadicHodge.Lift.KummerChart.JumpLattice
+open ClassField.Lift NumberFields.Lift
 
 /-! ## Standard exponents, Frobenius on exponents, and additivity of exponents -/
 
@@ -535,7 +538,7 @@ end HodgeExpansion
 /-!
 ## The length of one step on one line of exponents
 
-`New.Lift.KummerChart.JumpLattice.withOrders l o` is the module of elements at the letter `l`
+`PadicHodge.Lift.KummerChart.JumpLattice.withOrders l o` is the module of elements at the letter `l`
 with exponent at least `o a v` at every level `a` on every line `v`.
 -/
 
@@ -770,6 +773,6 @@ lemma exists_sum_smul_mem_locKisinPart_sup (o : ℕ → ℤ → ℤ) (h_unram : 
 
 end OneStepGain
 
-end New.Lift.KummerChart.JumpLattice
+end PadicHodge.Lift.KummerChart.JumpLattice
 
 end

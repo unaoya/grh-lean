@@ -4,14 +4,19 @@ public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 
 /-! # The principal scalar of the Weil vacuum -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open NumberField Finset Circle InfinitePlace
 
 /-- The principal f-th root of the complex number (chiFin α)⁻¹ = υ(α)⁻¹|α|^(1/2), where
-α = `New.Parameters.α`, υ is the splitting character of the Weil data of E, |α| is the idele norm
+α = `CyclotomicTower.Parameters.α`, υ is the splitting character of the Weil data of E, |α| is the idele norm
 and f is the number of infinite places of E. -/
 noncomputable def vacuumRoot (P : Parameters) (s : ℕ) : ℂ :=
   (chiFin (α P s))⁻¹ ^ (Core.numInfPlaces (P.E s) : ℂ)⁻¹
@@ -60,4 +65,6 @@ lemma norm_gal_vacuumRoot (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) :
           h_sqrt_pos.ne']
     _ = (rootDiscr (P.E s) / √P.d) ^ f := by rw [prod_deltaE_eq_rootDiscr_pow, div_pow]
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

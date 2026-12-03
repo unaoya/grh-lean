@@ -14,6 +14,8 @@ The prime sums bound the archimedean size of the chain after restriction to `Y_m
 Expanding the glued tensor as a chain datum yields the bound for the composite lift.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 section SizeBound

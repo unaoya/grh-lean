@@ -30,14 +30,14 @@ The imported notions used in the statements are:
 
 ## Main definitions and results
 
-* `New.CMLattice.LeastValLE`: the relation `val_n(ν) ≤ r` for the least valuation of a coefficient
+* `ThetaFunction.CMLattice.LeastValLE`: the relation `val_n(ν) ≤ r` for the least valuation of a coefficient
   of degree `ν` in a product `∏ (H_c Θ)(z_c)` over `n` copies of the variables.
-* `New.CMLattice.LeastValLE.add`, `New.CMLattice.leastValLE_of_copySubst`: the two rules, for
+* `ThetaFunction.CMLattice.LeastValLE.add`, `ThetaFunction.CMLattice.leastValLE_of_copySubst`: the two rules, for
   products and for integral substitutions.
-* `New.CMLattice.scaledThetaProd`: the product `∏ Θ(δ_c z)` of scaled copies of `Θ`.
-* `New.sixSquareScales`: six scales that make the product of copies of `Θ` a unit
+* `ThetaFunction.CMLattice.scaledThetaProd`: the product `∏ Θ(δ_c z)` of scaled copies of `Θ`.
+* `ThetaFunction.sixSquareScales`: six scales that make the product of copies of `Θ` a unit
   of the ring of integral series in the `y(μ_j z)`.
-* `New.CMLattice.leastValLE_of_unit_coefficients`, `New.CMLattice.leastValLE_zero_of_span`: two
+* `ThetaFunction.CMLattice.leastValLE_of_unit_coefficients`, `ThetaFunction.CMLattice.leastValLE_zero_of_span`: two
   bounds for `val₆` in all degrees, when one form has unit coefficients and when integral
   combinations of the forms give the coordinates up to a unit.
 -/
@@ -49,13 +49,15 @@ For suitable scales in `ℤ_p` whose squares add up to zero, the product of six 
 is a unit of the ring of integral series in the `y(μ_j z)`.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section LeastValuation
 
 open MvPowerSeries Finset Nat
 
-namespace New
+namespace ThetaFunction
 
 namespace CMLattice
 
@@ -330,6 +332,6 @@ lemma rescale_mem_range_seriesToCp_of_mem_multiSeriesRing (C : CMLattice d) {μ 
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end LeastValuation

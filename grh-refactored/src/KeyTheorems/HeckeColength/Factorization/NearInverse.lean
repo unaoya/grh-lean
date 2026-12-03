@@ -12,9 +12,10 @@ Source: new. Part of the proof of `HeckeColength.FrobeniusCycle.elementary_divis
 this proof.
 -/
 
+open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
@@ -114,7 +115,7 @@ end ValuationRing
 characteristic zero and `T` a Frobenius cycle with `N` letters for `W` and `O`, whose prime
 `p = w ^ 2`, `w = T.sqrtPrime`, is not a unit of `O`. Let `k ≥ 2` be the rank, `n` the degree and
 `c₀ = T.multinomialExponent k`. A form is given by its coefficients, which are indexed by
-`New.Exponents N k n`. The data are the following.
+`FormalSeries.Exponents N k n`. The data are the following.
 * The weights `b` pair forms by `(h, h') ↦ h' ⬝ᵥ (b * h)`, and `b * b' = p ^ (N c₀)` (`hb`).
 * The module `C` of forms describes conditions modulo `w ^ c`, `c = 5 N c₀`, on the value of a
   function at an edge, and the averaging map `Av` has values in `C`. The space `S` over the residue

@@ -10,9 +10,10 @@ Source: new. Definitions of the labels that this proof uses (primitive and allow
 good tuples).
 -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

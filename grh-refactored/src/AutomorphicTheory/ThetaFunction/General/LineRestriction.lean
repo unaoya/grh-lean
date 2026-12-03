@@ -4,9 +4,11 @@ public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
 
 /-! # Restriction of multivariable formal series to lines -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 open MvPowerSeries
 
@@ -40,6 +42,6 @@ lemma mvPowerSeries_eq_of_forall_line {σ : Type*} [Fintype σ] {S T : MvPowerSe
     MvPolynomial.funext fun v ↦ by rw [h_eval, h_eval, h_line]
   rw [← coeff_truncFinset_of_mem S hα, ← coeff_truncFinset_of_mem T hα, h_trunc]
 
-end New
+end ThetaFunction
 
 end

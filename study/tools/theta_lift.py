@@ -31,10 +31,10 @@ CORE = ["Kernel", "Kernel.lift", "thetaKernel"]
 THEORY = "AutomorphicTheory.ThetaLift.Weil.CompactLift"
 IDENT = "isThetaLift_thetaKernel"
 INSTANCES = {
-    "grh": [("上界の鎖の核", "New.Data.liftKernel"), ("鎖", "New.chain"), ("核の積", "New.kernelProduct"),
+    "grh": [("上界の鎖の核", "New.Data.liftKernel"), ("鎖", "ThetaLift.chain"), ("核の積", "ThetaLift.kernelProduct"),
             ("合成持ち上げ", "New.Data.compositeLift"), ("下の鎖", "New.Data.lowerChain"),
             ("② の階数 1 の核", "New.LValueData.liftKernel"), ("② の持ち上げ", "New.LValueData.trivialLift"),
-            ("行列式の側の持ち上げ", "New.DescentPair.thetaLift")],
+            ("行列式の側の持ち上げ", "ThetaLift.DescentPair.thetaLift")],
     "grh-compact": [("上界の鎖の核", "Data.liftKernel"), ("鎖", "chain"), ("B_μ（合成持ち上げ）", "Data.Bμ"),
                     ("② の階数 1 の核", "LValueData.liftKernel"), ("② の持ち上げ", "LValueData.trivialLift")],
 }

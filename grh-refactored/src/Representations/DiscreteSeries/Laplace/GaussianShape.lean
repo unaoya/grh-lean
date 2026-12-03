@@ -31,11 +31,15 @@ Except in the first section, the norm of a matrix is the Frobenius norm.
 See `Representations.DiscreteSeries.LaplaceMethod` for related work.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Matrix MeasureTheory Finset Fintype Ring Complex ComplexConjugate
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries
 
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {l : HCParam ε} {δ T q : ℝ}
   {h L A : ℕ} {a b : ℤ} {w : n → ℤ} {Z : Matrix n n ℂ}
@@ -436,4 +440,5 @@ lemma gaussianAmplitude_spec [Nonempty n] (hl : l.HasLargeGap A)
     _ ≤ (Real.exp (-q) / 10 + Real.exp (-100 * T)) * l.lowestKType.kTypeNormSq := by
         grw [exp_neg_le_kTypeNormSq hl hL hT hT_card hT_log, add_mul]
 
-end New.DiscreteSeries
+end
+end DiscreteSeries

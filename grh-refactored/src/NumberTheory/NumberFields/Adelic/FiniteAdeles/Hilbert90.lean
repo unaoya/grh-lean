@@ -3,13 +3,15 @@ module
 public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 public import NumberTheory.NumberFields.General.Groups.TameHilbert90
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 /-!
 ## Hilbert 90 for finite ideles
 
-`New.hilbert90_finite_idele` is Hilbert's Theorem 90 for the finite adeles of `L` and an
-automorphism `σ` of `L/K`, acting through `New.adeleMap`. It follows from Galois descent for the
+`NumberFields.hilbert90_finite_idele` is Hilbert's Theorem 90 for the finite adeles of `L` and an
+automorphism `σ` of `L/K`, acting through `NumberFields.adeleMap`. It follows from Galois descent for the
 semilinear map `x ↦ u * σ x`, together with the fact that two of its fixed points have a common
 divisor that is again fixed.
 -/
@@ -18,7 +20,7 @@ section IdeleHilbert90
 
 open AlgEquiv Valued
 
-namespace New
+namespace NumberFields
 
 variable {K L : Type*} [Field K] [Field L] [NumberField L] [Algebra K L] {σ : Gal(L/K)} {u : 𝔸f L}
 
@@ -94,6 +96,6 @@ lemma hilbert90_finite_idele [NumberField K]
   obtain ⟨c, hc_dvd, hc⟩ := divisible 1 one_mem
   exact ⟨c, isUnit_of_dvd_one hc_dvd, hc⟩
 
-end New
+end NumberFields
 
 end IdeleHilbert90

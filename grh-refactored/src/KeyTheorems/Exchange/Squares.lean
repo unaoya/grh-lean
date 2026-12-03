@@ -19,20 +19,20 @@ on theta lifts of forms from `U₁` to `U₂`: its kernels are products of kerne
   by finite types, in the form of the relation `Exchange.SquareLaw`.
 
 Notions from other files:
-* `New.modDatum S T 𝔪 Ψ v`: the theta datum on `Hom(S, T)` with real part the Fock vector `v`, given
+* `Weil.modDatum S T 𝔪 Ψ v`: the theta datum on `Hom(S, T)` with real part the Fock vector `v`, given
   by the function `Ψ` on matrices modulo `𝔪` at the places dividing `𝔪` and by the vacuum elsewhere.
   The point datum at `x` is the case `Ψ = Pi.single x 1`, the indicator function of `x`;
-* `New.Fock.fockMoment N v` is `∫ (1 + ‖z‖) ^ N * |v z| dz`, the moment of order `N` of the Fock
+* `Weil.Fock.fockMoment N v` is `∫ (1 + ‖z‖) ^ N * |v z| dz`, the moment of order `N` of the Fock
   vector `v`;
 * a type of forms on a space is a function on its real unitary group, which prescribes the
   behavior of a form at the infinite places;
-* `New.AutChar E`: the continuous characters of `[U(1)]`, the norm-one ideles of `E` modulo those
+* `ClassField.AutChar E`: the continuous characters of `[U(1)]`, the norm-one ideles of `E` modulo those
   from `E`;
-* `New.Exchange.pairLift`, `New.Exchange.pairTransposedLift`: the lift and the transposed lift;
-* `New.Exchange.IsPairEdge a b e e' P`, an edge `e → e'`: each of the families of characters `a`,
+* `ThetaLift.Exchange.pairLift`, `ThetaLift.Exchange.pairTransposedLift`: the lift and the transposed lift;
+* `ThetaLift.Exchange.IsPairEdge a b e e' P`, an edge `e → e'`: each of the families of characters `a`,
   `b` has a fixed weight, and for these weights the types `e`, `e'` and the Fock vector of `P` are
   such that the theta integral lifts forms of type `e` to forms of type `e'`;
-  `New.Exchange.IsEdgeFamily` asks this of one family of characters indexed by finite types;
+  `ThetaLift.Exchange.IsEdgeFamily` asks this of one family of characters indexed by finite types;
 
 ## Relation to the literature
 
@@ -48,14 +48,16 @@ Related work: Kudla, Seesaw dual reductive pairs, 1984; Chan, Period identities 
 quaternion algebras, 2020; He, Compositions of theta correspondences, 2005.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New Exchange New.Exchange
+open Exchange Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 noncomputable section
 
 namespace Exchange
-open New.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange ThetaLift.Exchange UnitaryGroups.Exchange Weil.Exchange
 
 open MeasureTheory Matrix Fintype Fock Space WeilData Rows NumberField
 
@@ -237,7 +239,7 @@ The hypothesis `IsSquare` says:
   nontrivial exactly at the places dividing `𝔪 i` and defines the character `χ i` of the residue
   ring `R = 𝓞 E / 𝔪 i`;
 * the four pairs are edges `e₁ → e`, `ē₂ → ē`, `ē' → ē₁`, `e' → e₂`, a bar being complex conjugation
-  (`New.Exchange.IsPairEdge`): the characters have weights independent of `i`, and the theta
+  (`ThetaLift.Exchange.IsPairEdge`): the characters have weights independent of `i`, and the theta
   integral lifts forms of the first type to forms of the second;
 * with `α[m]` the Hecke character `x ↦ α (x / x̄) * υ x ^ (-m)`, each of the four products
   `a₁[card n₁] a₂[card n₂]`, `a₁'[card n₁] a₂'[card n₂]`, `b₁[card n'] b₁'[card n]`,

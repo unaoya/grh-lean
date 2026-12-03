@@ -6,11 +6,13 @@ public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEig
 # Cyclic averages and kernels
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Finset Fintype Module Submodule
 
@@ -111,6 +113,6 @@ lemma finrank_ker_mul_le {V : Type} [AddCommGroup V] [Module ℂ V] [Module.Fini
   rw [End.mul_eq_comp, LinearMap.ker_comp]
   exact_mod_cast h_rank
 
-end New
+end AutomorphicForm
 
 end

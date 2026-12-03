@@ -7,7 +7,7 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 /-!
 # Extending columns, block matrices and block embeddings
 
-For an embedding `ι : r ↪ n` of index sets, `New.inclMatrix k ι` has the standard basis vectors
+For an embedding `ι : r ↪ n` of index sets, `MatrixAlgebra.inclMatrix k ι` has the standard basis vectors
 `e (ι j)` as columns. Such a map splits `n` into two blocks, and the file studies the corresponding
 block matrices. Over a field, independent columns extend to an invertible matrix. The embedding
 `a ↦ diag(a, 1)` of unitary groups of sign matrices is a proper map, and the norm of a block
@@ -15,21 +15,23 @@ diagonal matrix is the larger of those of its blocks, for the L² operator norm.
 
 ## Main definitions and results
 
-* `New.extendGL`: the embedding g ↦ diag(g, 1); `New.submatrix_extendGL` and
-  `New.extendGL_apply_of_notMem_range` give its block g and its rows outside that block.
-* `New.rangeParabolic`, `New.mem_rangeParabolic_iff`: the opposite parabolic for the two blocks, and
+* `MatrixAlgebra.extendGL`: the embedding g ↦ diag(g, 1); `MatrixAlgebra.submatrix_extendGL` and
+  `MatrixAlgebra.extendGL_apply_of_notMem_range` give its block g and its rows outside that block.
+* `MatrixAlgebra.rangeParabolic`, `MatrixAlgebra.mem_rangeParabolic_iff`: the opposite parabolic for the two blocks, and
   its description in entries.
-* `New.index_rangeParabolic_mul_card_GL`, `New.index_stabilizer_inclMatrix`: the index of the
+* `MatrixAlgebra.index_rangeParabolic_mul_card_GL`, `MatrixAlgebra.index_stabilizer_inclMatrix`: the index of the
   opposite parabolic times |GL_r(R)| is the index of the group that fixes the basis vectors of
   the first block, and over a finite field the latter index is computed.
-* `New.DiscreteSeries.isProperMap_inl`: the embedding `a ↦ diag(a, 1)` is a proper map.
+* `MatrixAlgebra.DiscreteSeries.isProperMap_inl`: the embedding `a ↦ diag(a, 1)` is a proper map.
 
 Notions from other files:
-* `New.parabolic`: the subgroup of GL_n(R) of matrices that are block upper triangular for a given
+* `MatrixAlgebra.parabolic`: the subgroup of GL_n(R) of matrices that are block upper triangular for a given
   level function on the indices.
-* `New.U`, `New.U.sum`: U(J) is the group of g with gᴴJg = J; for a block diagonal sum J'' of J
-  and J', `New.U.sum` is the homomorphism U(J) × U(J') → U(J'') sending (g,h) to diag(g,h).
+* `MatrixAlgebra.U`, `MatrixAlgebra.U.sum`: U(J) is the group of g with gᴴJg = J; for a block diagonal sum J'' of J
+  and J', `MatrixAlgebra.U.sum` is the homomorphism U(J) × U(J') → U(J'') sending (g,h) to diag(g,h).
 -/
+
+open Analysis MatrixAlgebra
 
 @[expose] public section
 
@@ -43,7 +45,7 @@ section ExtendColumns
 
 open Matrix LinearEquiv Submodule
 
-namespace New
+namespace MatrixAlgebra
 
 variable {r n : Type*} [Fintype r] [Fintype n] [DecidableEq n] (ι : r ↪ n)
 
@@ -145,7 +147,7 @@ lemma exists_columnCompletionPositions :
     (Equiv.Set.sumCompl (Set.range ι))
   exact ⟨_, positions, fun _ ↦ rfl⟩
 
-end New
+end MatrixAlgebra
 
 end ExtendColumns
 
@@ -155,7 +157,7 @@ end ExtendColumns
 Here `u : r → n` is a map of index sets, mostly an embedding.
 -/
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Set
 
@@ -276,7 +278,7 @@ lemma mem_parabolic_iff_mul_inclMatrix [DecidableEq r] (u : r ↪ n) {x : GL n R
   exact hx i hi j
 
 /-- The opposite parabolic: the image under g ↦ (gᵀ)⁻¹ of the block upper triangular group
-`New.parabolic` for the level function that is false on the image of u and true elsewhere. -/
+`MatrixAlgebra.parabolic` for the level function that is false on the image of u and true elsewhere. -/
 def rangeParabolic (u : r ↪ n) : Subgroup (GL n R) :=
   (parabolic (· ∉ range u)).map invTransposeGL.toMonoidHom
 
@@ -308,7 +310,7 @@ lemma submatrix_mul_of_mem_rangeParabolic (u : r ↪ n) {x : GL n R} {f : ι →
   exact (Fintype.sum_of_injective u u.injective _ _ h_zero fun _ ↦ rfl).symm
 
 omit [Fintype r] in
-/-- The opposite parabolic `New.rangeParabolic u` has the same index in GL_n(R) as the block upper
+/-- The opposite parabolic `MatrixAlgebra.rangeParabolic u` has the same index in GL_n(R) as the block upper
 triangular group for the two blocks given by the image of u and its complement. -/
 lemma index_rangeParabolic (u : r ↪ n) :
     (rangeParabolic (R := R) u).index = (parabolic (R := R) (· ∉ range u)).index := by
@@ -418,20 +420,20 @@ lemma cast_index_stabilizer_inclMatrix (u : r ↪ n) :
   rw [Nat.cast_prod, Finset.prod_congr rfl h_factor, Finset.prod_mul_distrib, Finset.prod_const,
     Finset.card_range, pow_mul, h_reindex]
 
-end New
+end MatrixAlgebra
 
 /-!
 ## The block embedding of unitary groups
 
-`New.U.inl` embeds `New.U (New.signMatrix ε)`, the unitary group of the diagonal matrix of signs
-`ε`, into the group `New.U (New.signMatrix (Sum.elim ε η))` of the concatenated signs, by
+`MatrixAlgebra.U.inl` embeds `MatrixAlgebra.U (MatrixAlgebra.signMatrix ε)`, the unitary group of the diagonal matrix of signs
+`ε`, into the group `MatrixAlgebra.U (MatrixAlgebra.signMatrix (Sum.elim ε η))` of the concatenated signs, by
 `a ↦ diag(a, 1)`.
 -/
 
 /-- The block embedding a ↦ diag(a, 1) of U(diag ε) into the unitary group of the concatenated
 signs (ε, η). -/
 @[simps! apply_coe_val]
-noncomputable def New.U.inl {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
+noncomputable def MatrixAlgebra.U.inl {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
     (ε : n → ℤˣ) (η : m → ℤˣ) :
     U (signMatrix ε) →* U (signMatrix (Sum.elim ε η)) :=
   (sum (signMatrix_sum ε η)).comp (MonoidHom.inl (U (signMatrix ε)) (U (signMatrix η)))
@@ -451,7 +453,7 @@ variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] {
 
 /-- The L² operator norm of diag(x, b) is the larger of the norms of x and b. -/
 @[simp]
-theorem New.norm_fromBlocks_zero_zero (x : Matrix n n ℂ) (b : Matrix m m ℂ) :
+theorem MatrixAlgebra.norm_fromBlocks_zero_zero (x : Matrix n n ℂ) (b : Matrix m m ℂ) :
     ‖fromBlocks x 0 0 b‖ = ‖x‖ ⊔ ‖b‖ := by
   -- `(x, b) ↦ fromBlocks x 0 0 b` is an injective star homomorphism of C⋆-algebras, so an isometry
   let φ : Matrix n n ℂ × Matrix m m ℂ →⋆ₙₐ[ℂ] Matrix (n ⊕ m) (n ⊕ m) ℂ :=
@@ -466,7 +468,7 @@ theorem New.norm_fromBlocks_zero_zero (x : Matrix n n ℂ) (b : Matrix m m ℂ) 
 /-- For families of signs ε and ε', the embedding a ↦ diag(a, 1) of U(diag ε) into
 U(diag(ε, ε')) is a proper map. -/
 @[fun_prop]
-theorem New.DiscreteSeries.isProperMap_inl : IsProperMap (U.inl ε ε') := by
+theorem MatrixAlgebra.DiscreteSeries.isProperMap_inl : IsProperMap (U.inl ε ε') := by
   -- Followed by the continuous map "upper left block", `U.inl` is the closed embedding of the
   -- unitary group in the matrices.
   have h_val (g : U (signMatrix ε)) : (U.inl ε ε' g).val.val = fromBlocks g.val.val 0 0 1 := by

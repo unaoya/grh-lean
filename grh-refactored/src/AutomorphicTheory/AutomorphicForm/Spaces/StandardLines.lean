@@ -15,21 +15,21 @@ public import AutomorphicTheory.Weil.DualPair.WeilAction
 
 Let `Y` grade the hermitian space `V` by an index set `X ⊕ Unit` of grade `0` and a string of `s`
 basis vectors, and let the finite frame of `V` span the same lattice `Λ` as the standard basis
-`New.gradedLatticeBasis`. The intersection `Λ⁻` of `Λ` with the span of the string and its
+`AutomorphicForm.gradedLatticeBasis`. The intersection `Λ⁻` of `Λ` with the span of the string and its
 projection `Λ⁺` to this span are sums of lines.
 
-* `New.Grading.SpansLattice.isGraded`: `Λ` is graded.
-* `New.Grading.SpansLattice.mem_latticeMinus_iff`, `New.Grading.SpansLattice.mem_latticePlus_iff`:
+* `UnitaryGroups.Grading.SpansLattice.isGraded`: `Λ` is graded.
+* `UnitaryGroups.Grading.SpansLattice.mem_latticeMinus_iff`, `UnitaryGroups.Grading.SpansLattice.mem_latticePlus_iff`:
   the generators of the lines; they differ only by `N⁻¹` at the middle vector of the string.
-* `New.Grading.SpansLattice.stringSum_mem_latticeMinus_iff`,
-  `New.Grading.SpansLattice.stringSum_mem_latticePlus_iff`: the generators on the lines of the
+* `UnitaryGroups.Grading.SpansLattice.stringSum_mem_latticeMinus_iff`,
+  `UnitaryGroups.Grading.SpansLattice.stringSum_mem_latticePlus_iff`: the generators on the lines of the
   vectors `𝔢 ^ i`, for the scale `u = (a / ā) ^ ⌊(s + 2) / 2⌋` and when the constant `c` of `Y`
   has the valuations of `a ā`.
-* `New.Grading.SpansLattice.map_stringMapFin_latticePlus`: under the same conditions, the shift to
+* `UnitaryGroups.Grading.SpansLattice.map_stringMapFin_latticePlus`: under the same conditions, the shift to
   a space with a string of `s - 1` vectors and the same constant `c` takes `Λ⁺` onto `a Λ'⁻`.
-* `New.Grading.SpansLattice.odd_of_notMem_latticeMinus`: a vector of `Λ⁺` outside `Λ⁻` exists
+* `UnitaryGroups.Grading.SpansLattice.odd_of_notMem_latticeMinus`: a vector of `Λ⁺` outside `Λ⁻` exists
   only for odd `s`.
-* `New.Grading.SpansLattice.localPoleQuotient_spec`: such a vector
+* `UnitaryGroups.Grading.SpansLattice.localPoleQuotient_spec`: such a vector
   generates `Λ⁺` over `Λ⁻` at some place above `N`.
 
 The results on `Λ⁺` and on the span of `X ⊕ Unit` assume that `N` is split and squarefree
@@ -37,7 +37,7 @@ The results on `Λ⁺` and on the span of `X ⊕ Unit` assume that `N` is split 
 
 Notions from other files:
 * `Y.SpansLattice a π u`: the lattice `Λ = V.lattice 1` has the standard basis
-  `New.gradedLatticeBasis Y.indexEquiv a π u` over the integral finite adeles `Ô E`. This basis
+  `AutomorphicForm.gradedLatticeBasis Y.indexEquiv a π u` over the integral finite adeles `Ô E`. This basis
   consists of the vectors of `X`, the multiples of the string vectors `b` by `lineIdele a u b`, and
   the last vector `e₀` of `X ⊕ Unit`, replaced for odd `s` by `e₀ / π̄ + u z / (π π̄)`, where `z`
   is the middle vector of the string.
@@ -52,13 +52,18 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Grading
+end UnitaryGroups.Grading
+
 @[expose] public section
 
 open Matrix Pointwise Valued
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Seesaw
 
@@ -68,7 +73,7 @@ variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq �
   {Y : Grading V N (X ⊕ Unit) s} {Y' : Grading V' N (X' ⊕ Unit) (s - 1)} {a π : (𝔸f E)ˣ}
   {u : unitary (𝔸f E)} {P : Finset (FinPlace E)}
 
-/-- The diagonal entry of `New.gradedLatticeBasis` at the string vector `b`, as an idele: `u` for
+/-- The diagonal entry of `AutomorphicForm.gradedLatticeBasis` at the string vector `b`, as an idele: `u` for
 odd `s`; for even `s` it is `u a⁻¹` on the first half of the string and `u ā` on the second half.
 It generates the part of `Λ⁻` on the line of this vector. -/
 def lineIdele (a : (𝔸f E)ˣ) (u : unitary (𝔸f E)) (b : Fin s) : (𝔸f E)ˣ :=
@@ -144,6 +149,7 @@ lemma Seesaw.IsSplitSquarefree.algebraMap_mem_Ô (hπ : IsSplitSquarefree P N π
   rw [hπ.v_algebraMap]
   split_ifs <;> simp [← WithZero.exp_zero]
 
+open UnitaryGroups.Grading in
 omit [Fintype X] in
 /-- The grading `Y` indexes a basis of a hermitian space through `Y.indexEquiv`, with a string of
 `s` vectors `b : Fin s` of grade `s - 1 - 2 b`; `N` is the element of `E` in its Gram matrix, and
@@ -153,7 +159,7 @@ and `Y.stringSum t = ∑ t i • 𝔢 ^ i`. The claim: a coordinate of this vect
 `b` lies in the fractional ideal of `lineIdele a u b`, where `u = (a / ā) ^ ⌊(s + 2) / 2⌋` and
 `divStar a = a / ā`, if and only if `t b` lies in that of `powerIdele a s b`, times `N⁻¹` in
 negative grade (`s ≤ 2 b`). The same holds with both sides multiplied by any adele `r`. -/
-lemma Grading.lineIdele_inv_mul_stringSum_mem_iff
+lemma _root_.UnitaryGroups.Grading.lineIdele_inv_mul_stringSum_mem_iff
     (hc : ∀ w : FinPlace E, v (algebraMap E (𝔸f E) Y.genericConst.val w) = v
       ((a.val * star a.val) w))
     (r : 𝔸f E) (t : ℕ → 𝔸f E) (b : Fin s) :
@@ -183,7 +189,7 @@ lemma Grading.lineIdele_inv_mul_stringSum_mem_iff
 
 omit [DecidableEq ι] in
 /-- The coordinates with index in `X ⊕ Unit` of a combination of the vectors of
-`New.gradedLatticeBasis`: only the last one is rescaled, by `π̄⁻¹`, and only for odd `s`. -/
+`AutomorphicForm.gradedLatticeBasis`: only the last one is rescaled, by `π̄⁻¹`, and only for odd `s`. -/
 lemma gradedLatticeBasis_mulVec_apply_inl (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (c : ι → 𝔸f E)
     (i : X ⊕ Unit) :
     (gradedLatticeBasis e a π u *ᵥ c) (e (.inl i)) =
@@ -193,7 +199,7 @@ lemma gradedLatticeBasis_mulVec_apply_inl (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) (c
     simp [hs, submatrix_mulVec_equiv, fromBlocks_mulVec, mulVec_diagonal]
 
 omit [DecidableEq ι] in
-/-- The string coordinates of a combination of the vectors of `New.gradedLatticeBasis`: the
+/-- The string coordinates of a combination of the vectors of `AutomorphicForm.gradedLatticeBasis`: the
 coordinate of `gradedLatticeBasis e a π u *ᵥ c` at the string vector `b` is `lineIdele a u b` times
 the coefficient `c` at `b`. For the middle vector, with `b = b.rev`, there is an added term:
 `u (π̄ π)⁻¹` times the coefficient `c` at the last index `.inr ()` of `X ⊕ Unit`. -/
@@ -247,7 +253,16 @@ lemma gradedBasisCoords_eq_of_mulVec (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {y c : 
   · simpa only [gradedBasisCoords, Equiv.symm_apply_apply] using h_last
   · simpa only [gradedBasisCoords, Equiv.symm_apply_apply] using h_line b
 
-namespace Grading.SpansLattice
+end AutomorphicForm
+namespace UnitaryGroups.Grading
+open AutomorphicForm
+open Seesaw
+variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
+  {Y : Grading V N (X ⊕ Unit) s} {Y' : Grading V' N (X' ⊕ Unit) (s - 1)} {a π : (𝔸f E)ˣ}
+  {u : unitary (𝔸f E)} {P : Finset (FinPlace E)}
+namespace SpansLattice
 
 omit [Fintype X] in
 /-- Suppose `hL : Y.SpansLattice a π u`, that is, the lattice `V.lattice 1` is spanned over `Ô E` by
@@ -319,7 +334,7 @@ lemma isGraded (hL : Y.SpansLattice a π u) : Y.IsGraded (V.lattice 1) := by
       simp [mul_ite, ite_mem, h_line]
 
 omit [Fintype X] in
-/-- Let the lattice be spanned by `New.gradedLatticeBasis`. Its intersection
+/-- Let the lattice be spanned by `AutomorphicForm.gradedLatticeBasis`. Its intersection
 `Λ⁻ = Y.latticeMinus 1` with the span of the string, onto which `Y.stringProj` projects, is the sum
 of its lines: the multiples of the string vector `b` by the fractional ideal of
 `lineIdele a u b`. -/
@@ -532,7 +547,7 @@ lemma stringPoles_nonempty {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
 
 omit [Fintype X] in
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
-projection to the span of the string of the lattice with basis `New.gradedLatticeBasis`, and let
+projection to the span of the string of the lattice with basis `AutomorphicForm.gradedLatticeBasis`, and let
 `N = π π̄` be split and squarefree. If some vector of `Λ⁺` lies outside `Λ⁻`, then the length `s`
 of the string is odd. -/
 lemma odd_of_notMem_latticeMinus {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
@@ -606,7 +621,7 @@ lemma localPoleQuotient_spec {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
 
 omit [Fintype X] in
 /-- Let `Λ⁻ = Y.latticeMinus 1` and `Λ⁺ = Y.latticePlus 1` be the intersection with and the
-projection to the span of the string of the lattice with basis `New.gradedLatticeBasis`. If `y` is
+projection to the span of the string of the lattice with basis `AutomorphicForm.gradedLatticeBasis`. If `y` is
 a vector of `Λ⁺` outside `Λ⁻`, then `s` is odd and `y` generates `Λ⁺` over `Λ⁻` at some place `w`
 above `N = π π̄`, that is, a place of `P` or a conjugate of one. -/
 lemma odd_and_exists_place_of_notMem_latticeMinus {y : ι → 𝔸f E} (hL : Y.SpansLattice a π u)
@@ -620,8 +635,16 @@ lemma odd_and_exists_place_of_notMem_latticeMinus {y : ι → 𝔸f E} (hL : Y.S
     exact ⟨odd_of_eq_rev hmw.1, w, hmw.2.1, fun z hz ↦
       ⟨_, hL.localPoleQuotient_spec hπ hy hp hz⟩⟩
 
-end Grading.SpansLattice
+end SpansLattice
+end UnitaryGroups.Grading
+namespace AutomorphicForm
+open Seesaw
+variable {E X X' ι ι' : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fintype ι']
+  [DecidableEq ι'] [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X']
+  {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
+  {Y : Grading V N (X ⊕ Unit) s} {Y' : Grading V' N (X' ⊕ Unit) (s - 1)} {a π : (𝔸f E)ˣ}
+  {u : unitary (𝔸f E)} {P : Finset (FinPlace E)}
 
-end New
+end AutomorphicForm
 
 end

@@ -8,37 +8,37 @@ public import NumberTheory.ClassField.GaloisCohomology.ProfiniteCharacters
 # Local fields: Frobenius, uniformisers, normalised valuation, extensions, unramified characters
 
 A local field is a field `k` whose absolute Galois group `Γ` acts on an algebraic closure `Ω` and
-stabilises a valuation subring `A` of `Ω` (`New.IsLocalGalois`). The trace `O = A ∩ k`
-(`New.valRingBelow k A`) must be a discrete valuation ring whose residue field has finite order `q`
-(`New.residueCard k A`); completeness is not assumed. `A.valuation` is multiplicative (at most 1 on
-`A`). For a uniformiser `π` of `k`, the additive valuation `New.ordRat k A : Ωˣ → ℚ` is normalised
+stabilises a valuation subring `A` of `Ω` (`NumberFields.IsLocalGalois`). The trace `O = A ∩ k`
+(`NumberFields.valRingBelow k A`) must be a discrete valuation ring whose residue field has finite order `q`
+(`NumberFields.residueCard k A`); completeness is not assumed. `A.valuation` is multiplicative (at most 1 on
+`A`). For a uniformiser `π` of `k`, the additive valuation `NumberFields.ordRat k A : Ωˣ → ℚ` is normalised
 so that `π` has order `1`; it is defined on `DiscreteUnits Ω`, which is `Ωˣ` written additively
 (`x.toMul` is the unit). `valuationVia k A c` is `A.valuation` of the image of `c : k` in `Ω`.
 
 ## Main definitions and results
 
-* `New.IsLocalGalois.frobenius_spec`: for a henselian local field `k`, `Γ` contains an arithmetic
+* `NumberFields.IsLocalGalois.frobenius_spec`: for a henselian local field `k`, `Γ` contains an arithmetic
   Frobenius `φ`. The products of a power `φ ^ n` (`n ≥ 0`) with an element of inertia are dense in
-  `Γ`, and `A` is integral over `A ∩ k`. The three parts are `New.IsLocalGalois.exists_isFrob`,
-  `New.IsLocalGalois.denseRange_frob_pow_mul_inertia` and
-  `New.IsLocalGalois.isIntegral_valRingBelow`.
-* `New.IsLocalGalois.of_finite`: a finite extension `k'` of `k` is local, and its ramification index
+  `Γ`, and `A` is integral over `A ∩ k`. The three parts are `NumberFields.IsLocalGalois.exists_isFrob`,
+  `NumberFields.IsLocalGalois.denseRange_frob_pow_mul_inertia` and
+  `NumberFields.IsLocalGalois.isIntegral_valRingBelow`.
+* `NumberFields.IsLocalGalois.of_finite`: a finite extension `k'` of `k` is local, and its ramification index
   `e` and residue degree `f` satisfy `e * f = [k' : k]`. Moreover `e = 1` if the group of `k'`
   contains inertia.
-* `New.unramifiedChar`: for a local field `k` and `r ∈ ℚ/ℤ` there is exactly one
+* `NumberFields.unramifiedChar`: for a local field `k` and `r ∈ ℚ/ℤ` there is exactly one
   continuous character of its absolute Galois group that is trivial on inertia and sends a given
   Frobenius to `r`. It comes from the action on roots of unity of order dividing `q ^ m - 1`, `m`
   the order of `r`.
 
 Notions from other files:
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
-* `New.IsUniformiser`: `π` is a uniformiser of `K` for `A`: an element of `K` lies in the maximal
+* `NumberFields.IsUniformiser`: `π` is a uniformiser of `K` for `A`: an element of `K` lies in the maximal
   ideal of `A` exactly when its valuation is at most that of `π`.
-* `New.residueCard k A`: the order of the residue field of A ∩ k (zero if infinite).
-* `New.ordRat k A`: the order on Ωˣ normalised on k, chosen so that `n * ordRat k A x = a` exactly
+* `NumberFields.residueCard k A`: the order of the residue field of A ∩ k (zero if infinite).
+* `NumberFields.ordRat k A`: the order on Ωˣ normalised on k, chosen so that `n * ordRat k A x = a` exactly
   when `x ^ n` and `π ^ a` have the same valuation, for uniformisers `π` of `k`.
-* `New.QZ`: the group ℚ/ℤ; it is given the discrete topology.
+* `NumberFields.QZ`: the group ℚ/ℤ; it is given the discrete topology.
 
 ## Relation to the literature
 
@@ -51,6 +51,8 @@ tag 09EE.
 
 /-! ## Existence of Frobenius; Frobenius and inertia are topological generators -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 section LocalFrobenius
@@ -58,8 +60,8 @@ section LocalFrobenius
 open IsLocalRing FiniteField Polynomial Ideal.Quotient MulSemiringAction Subgroup
 
 /-- If every element of `Γ` maps the valuation subring `A` of `Ω` to itself, then `A`, as the
-subring `New.valRingBelow Ω A` of `Ω`, is stable under `Γ`. -/
-private lemma New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup {Γ Ω : Type*}
+subring `NumberFields.valRingBelow Ω A` of `Ω`, is stable under `Γ`. -/
+private lemma NumberFields.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup {Γ Ω : Type*}
     [Group Γ] [Field Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
     (h_decomp : ∀ g : Γ, g ∈ decompGroup Γ A) :
     IsInvariantSubring Γ (valRingBelow Ω A).toSubring := by
@@ -68,16 +70,16 @@ private lemma New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup {Γ 
   simpa [mem_decompGroup_iff.mp (h_decomp g) x] using hx
 
 /-- Let every element of `Γ` map the valuation subring `A` of `Ω` to itself, so that `Γ` acts on
-`A` (as the subring `New.valRingBelow Ω A`) and on its residue field. Then `g` is a Frobenius
-element for `q` at `A` (`New.IsFrob`) exactly when it acts on the residue field as `y ↦ y ^ q`. -/
-private lemma New.isFrob_iff_forall_smul_residue_eq_pow {Γ Ω : Type*} [Group Γ] [Field Ω]
+`A` (as the subring `NumberFields.valRingBelow Ω A`) and on its residue field. Then `g` is a Frobenius
+element for `q` at `A` (`NumberFields.IsFrob`) exactly when it acts on the residue field as `y ↦ y ^ q`. -/
+private lemma NumberFields.isFrob_iff_forall_smul_residue_eq_pow {Γ Ω : Type*} [Group Γ] [Field Ω]
     [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} (h_decomp : ∀ g : Γ, g ∈ decompGroup Γ A)
     (g : Γ) (q : ℕ) :
-    letI := (New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup
+    letI := (NumberFields.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup
       h_decomp).toMulSemiringAction
     IsFrob A q g ↔ ∀ y : ResidueField (valRingBelow Ω A), g • y = y ^ q := by
   let action_B : MulSemiringAction Γ (valRingBelow Ω A).toSubring :=
-    (New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup h_decomp).toMulSemiringAction
+    (NumberFields.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup h_decomp).toMulSemiringAction
   let B : ValuationSubring Ω := valRingBelow Ω A
   -- `g` acts on the residue of `y` through its action on `B`; two residues are equal when the
   -- difference has valuation below `1`.
@@ -100,9 +102,9 @@ private lemma New.isFrob_iff_forall_smul_residue_eq_pow {Γ Ω : Type*} [Group �
 the algebraic closure `Ω`, and `q` the order of the residue field of `A ∩ K`.
 (a) There is an arithmetic Frobenius: `φ ∈ Γ` with `φ • x ≡ x ^ q` modulo the maximal ideal.
 (b) For every such `φ`, the products `φ ^ n * i` (`n ≥ 0`, `i` in inertia) are dense in `Γ`.
-(c) Every element of `A` (here `New.valRingBelow Ω A`) is integral over `A ∩ K`
-(`New.valRingBelow K A`). -/
-lemma New.IsLocalGalois.frobenius_spec {Γ K Ω : Type*} [Group Γ] [TopologicalSpace Γ] [Field K]
+(c) Every element of `A` (here `NumberFields.valRingBelow Ω A`) is integral over `A ∩ K`
+(`NumberFields.valRingBelow K A`). -/
+lemma NumberFields.IsLocalGalois.frobenius_spec {Γ K Ω : Type*} [Group Γ] [TopologicalSpace Γ] [Field K]
     [Field Ω] [Algebra K Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
     [L : IsLocalGalois Γ K A] :
     -- (a) an arithmetic Frobenius exists
@@ -122,7 +124,7 @@ lemma New.IsLocalGalois.frobenius_spec {Γ K Ω : Type*} [Group Γ] [Topological
   -- with the discrete topology on `B` the action is continuous, since stabilisers are open
   let uniformSpace_B : UniformSpace B := ⊥
   let action_B : MulSemiringAction Γ B.toSubring :=
-    (New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup
+    (NumberFields.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup
       L.mem_decompGroup).toMulSemiringAction
   have smulCommClass_B : SMulCommClass Γ (valRingBelow K A) B :=
     ⟨fun g x y ↦ Subtype.ext (smul_comm g x (y : Ω))⟩
@@ -136,7 +138,7 @@ lemma New.IsLocalGalois.frobenius_spec {Γ K Ω : Type*} [Group Γ] [Topological
   have h_int : Algebra.IsIntegral (valRingBelow K A) B := h_inv.isIntegral_of_profinite
   -- Every `g` stabilises `A`, so `IsFrob` is a condition on the action on the residue field.
   have isFrob_iff {g : Γ} {q : ℕ} : IsFrob A q g ↔ ∀ y : R, g • y = y ^ q :=
-    New.isFrob_iff_forall_smul_residue_eq_pow L.mem_decompGroup g q
+    NumberFields.isFrob_iff_forall_smul_residue_eq_pow L.mem_decompGroup g q
   let k : Type _ := ResidueField (valRingBelow K A)
   have finite_k : Finite k := L.finite_residue
   refine ⟨?_, fun {φ} hφ g ↦ ?_, fun x ↦ (h_int.isIntegral x).algebraMap⟩
@@ -182,7 +184,7 @@ lemma New.IsLocalGalois.frobenius_spec {Γ K Ω : Type*} [Group Γ] [Topological
     -- the action of `s` on `R` is the map in `hs`
     have h_act (y : R) : (s : Γ) • y = g • y := DFunLike.congr_fun hs y
     have h_ine : (s : Γ)⁻¹ * g ∈ inertiaGroup Γ A := by
-      refine New.mem_inertiaGroup_iff.mpr (isFrob_iff.mpr fun y ↦ ?_)
+      refine NumberFields.mem_inertiaGroup_iff.mpr (isFrob_iff.mpr fun y ↦ ?_)
       rw [pow_one, mul_smul, inv_smul_eq_iff, h_act]
     -- In a compact group `s` is a limit of nonnegative powers of `φ`; multiply by `s⁻¹ * g`.
     have hs_mem : (s : Γ) ∈ _root_.closure (Set.range fun n : ℕ ↦ φ ^ n) :=
@@ -194,33 +196,33 @@ lemma New.IsLocalGalois.frobenius_spec {Γ K Ω : Type*} [Group Γ] [Topological
 variable {Γ K Ω : Type*} [Group Γ] [TopologicalSpace Γ] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
 
-lemma New.IsLocalGalois.exists_isFrob [L : IsLocalGalois Γ K A] :
+lemma NumberFields.IsLocalGalois.exists_isFrob [L : IsLocalGalois Γ K A] :
     ∃ φ : Γ, IsFrob A (residueCard K A) φ :=
   L.frobenius_spec.left
 
 /-- For an arithmetic Frobenius `φ`, the products `φ ^ n * i` (`n : ℕ`, `i` in the inertia group
 of `A`) are dense in `Γ`. -/
-lemma New.IsLocalGalois.denseRange_frob_pow_mul_inertia [L : IsLocalGalois Γ K A] {φ : Γ}
+lemma NumberFields.IsLocalGalois.denseRange_frob_pow_mul_inertia [L : IsLocalGalois Γ K A] {φ : Γ}
     (hφ : IsFrob A (residueCard K A) φ) :
     DenseRange fun p : ℕ × inertiaGroup Γ A ↦ φ ^ p.1 * (p.2 : Γ) := by
   obtain ⟨-, h_dense, -⟩ := L.frobenius_spec
   exact h_dense hφ
 
-/-- Every element of `A` (as `New.valRingBelow Ω A`) is integral over `New.valRingBelow K A`. -/
-lemma New.IsLocalGalois.isIntegral_valRingBelow [L : IsLocalGalois Γ K A] (x : valRingBelow Ω A) :
+/-- Every element of `A` (as `NumberFields.valRingBelow Ω A`) is integral over `NumberFields.valRingBelow K A`. -/
+lemma NumberFields.IsLocalGalois.isIntegral_valRingBelow [L : IsLocalGalois Γ K A] (x : valRingBelow Ω A) :
     IsIntegral (valRingBelow K A) (x : Ω) := by
   obtain ⟨-, -, h_int⟩ := L.frobenius_spec
   exact h_int x
 
 end LocalFrobenius
 
-namespace New
+namespace NumberFields
 
 /-!
 ## Uniformisers and the normalised additive valuation
 
 The idea: the product of the conjugates of x ∈ Ω lies in k and has the valuation of a power of x
-(`New.Cohomology.valuation_orbitProductInBase`), so the order of x is a rational number.
+(`NumberFields.Cohomology.valuation_orbitProductInBase`), so the order of x is a rational number.
 -/
 
 section LocalValuation
@@ -255,22 +257,26 @@ lemma isUniformiser_iff_irreducible [IsDiscreteValuationRing (valRingBelow k A)]
   exact if hx : v x ≤ 1 then h_unif x hx
     else iff_of_false (fun h_lt ↦ hx h_lt.le) (fun h_le ↦ hx (h_le.trans hπ_le))
 
+open ClassField.Cohomology in
 /-- The product over the distinct conjugates of an element of the algebraic extension. -/
 noncomputable def Cohomology.orbitProduct [IsProGalois Γ k Ω] (x : Ω) : Ω :=
   letI : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
   ∏ y : orbit Γ x, (y : Ω)
 
+open ClassField.Cohomology in
 /-- The product over the orbit is fixed by the group. -/
 lemma Cohomology.smul_orbitProduct [IsProGalois Γ k Ω] (x : Ω) (g : Γ) :
     g • orbitProduct (Γ := Γ) (k := k) x = orbitProduct (Γ := Γ) (k := k) x := by
   let fintypeOrbit : Fintype (orbit Γ x) := (isLocallyConstant_smul x).range_finite.fintype
   exact smul_prod'.trans (Equiv.prod_comp (toPerm g) fun y : orbit Γ x ↦ (y : Ω))
 
+open ClassField.Cohomology in
 /-- The orbit product belongs to the image of the base field. -/
 lemma Cohomology.orbitProduct_mem_range [G : IsProGalois Γ k Ω] (x : Ω) :
     orbitProduct (Γ := Γ) (k := k) x ∈ (algebraMap k Ω).range :=
   G.isInvariant.isInvariant _ (smul_orbitProduct (Γ := Γ) (k := k) x)
 
+open ClassField.Cohomology in
 /-- The algebra map of fields viewed as an equivalence onto its image. -/
 noncomputable def Cohomology.algebraMapRangeEquiv (k Ω : Type*) [Field k] [Field Ω] [Algebra k Ω] :
     k ≃ (algebraMap k Ω).range :=
@@ -278,17 +284,20 @@ noncomputable def Cohomology.algebraMapRangeEquiv (k Ω : Type*) [Field k] [Fiel
   Equiv.ofBijective (f.rangeRestrict : k → f.range)
     ⟨fun _ _ h ↦ f.injective (congrArg Subtype.val h), f.rangeRestrict_surjective⟩
 
+open ClassField.Cohomology in
 /-- Read the product of the conjugates in the base field by inverting the diagonal embedding onto
 its image. -/
 noncomputable def Cohomology.orbitProductInBase [IsProGalois Γ k Ω] (x : Ω) : k :=
   (algebraMapRangeEquiv k Ω).symm
     ⟨orbitProduct (Γ := Γ) (k := k) x, orbitProduct_mem_range (Γ := Γ) (k := k) x⟩
 
+open ClassField.Cohomology in
 /-- Applying the algebra map to the base-field element gives the orbit product. -/
 lemma Cohomology.algebraMap_orbitProductInBase [IsProGalois Γ k Ω] (x : Ω) :
     algebraMap k Ω (orbitProductInBase (Γ := Γ) x) = orbitProduct (Γ := Γ) (k := k) x :=
   congrArg Subtype.val ((algebraMapRangeEquiv k Ω).apply_symm_apply _)
 
+open ClassField.Cohomology in
 /-- If the group preserves the valuation, this product has the valuation of `x` to the power
 given by the size of the orbit. -/
 lemma Cohomology.valuation_orbitProductInBase [IsProGalois Γ k Ω]
@@ -366,7 +375,7 @@ lemma IsUniformiser.valuationVia_eq_zpow_localFieldOrder (L : IsLocalGalois Γ k
 `Γ` stabilises the valuation subring `A`, and `A ∩ k` is a discrete valuation ring with finite
 residue field (`IsLocalGalois`). If `k` has a uniformiser `π`, then there is an additive map `f`
 from `Ωˣ` (written additively as `DiscreteUnits Ω`) to `ℚ` with the following property, which
-defines `New.ordRat`: for every uniformiser `p` of `k`, every `x`, every `n : ℕ` and every `a : ℤ`,
+defines `NumberFields.ordRat`: for every uniformiser `p` of `k`, every `x`, every `n : ℕ` and every `a : ℤ`,
 the `A`-valuation of `x` raised to the power `n` equals `valuationVia k A p ^ a` exactly when
 `n * f x = a`. -/
 lemma IsUniformiser.exists_addMonoidHom_valuation_pow_eq_iff (L : IsLocalGalois Γ k A) {π : kˣ}
@@ -427,7 +436,7 @@ lemma IsUniformiser.valuation_pow_eq_zpow_iff_mul_ordRat_eq (L : IsLocalGalois �
   valuation_pow_eq_iff_mul_ordRat_eq_of_exists k A (h.exists_addMonoidHom_valuation_pow_eq_iff L) π
     h x n a
 
-/-- A uniformiser `π` of `k` has order `1` for the order `New.ordRat k A` normalised on `k`. -/
+/-- A uniformiser `π` of `k` has order `1` for the order `NumberFields.ordRat k A` normalised on `k`. -/
 lemma IsUniformiser.ordRat_eq_one (L : IsLocalGalois Γ k A) {π : kˣ} (h : IsUniformiser A π.val) :
     ordRat k A (DiscreteUnits.ofBase Γ Ω (Additive.ofMul π)) = 1 := by
   -- `ofBase` sends `π` to its image in `Ω`
@@ -641,7 +650,7 @@ lemma IsLocalGalois.isLocalExtension (V : OpenSubgroup Γ) (k' : Type*) [Field k
   -- `0 < e * f = V.index ≤ f` forces `e = 1`.
   nlinarith
 
-/-- A finite extension of a local field is local: `New.IsLocalGalois.isLocalExtension`, with `k'` by
+/-- A finite extension of a local field is local: `NumberFields.IsLocalGalois.isLocalExtension`, with `k'` by
 default the fixed field in `Ω` of the open subgroup `V` of `Γ`. -/
 lemma IsLocalGalois.of_finite (V : OpenSubgroup Γ)
     (k' : Type w := fixedFieldOf (V : Subgroup Γ)) [Field k'] [Algebra k' Ω]
@@ -651,7 +660,7 @@ lemma IsLocalGalois.of_finite (V : OpenSubgroup Γ)
   G.isLocalExtension V k'
 
 /-- The fixed field of an open subgroup `V` of `Γ` is local, a finite extension of `k`
-(`New.IsLocalExtension`). -/
+(`NumberFields.IsLocalExtension`). -/
 lemma IsLocalGalois.isLocalExtension_fixedFieldOf (V : OpenSubgroup Γ) :
     IsLocalExtension k A (V : Subgroup Γ) (fixedFieldOf (V : Subgroup Γ)) :=
   G.isLocalExtension V (fixedFieldOf (V : Subgroup Γ))
@@ -694,7 +703,7 @@ end LocalExtension
 /-!
 ## Unramified characters with a given value at Frobenius
 
-* `New.openNormalTranslationStabilizer`: the open normal core of the right-translation stabilizer
+* `NumberFields.openNormalTranslationStabilizer`: the open normal core of the right-translation stabilizer
   of a continuous map from `Γ × Y` (both factors compact) to a discrete space.
 -/
 
@@ -856,4 +865,4 @@ lemma unramifiedChar_eq_of_eval_eq {φ : Γ} (hφ : IsFrob A (residueCard k A) �
 
 end UnramifiedCharacters
 
-end New
+end NumberFields

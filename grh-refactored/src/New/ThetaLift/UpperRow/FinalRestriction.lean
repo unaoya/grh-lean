@@ -12,6 +12,11 @@ public import Representations.UnitaryGroups.Weil.Periods.Grading
 The restriction to the last definite space is expressed by a block period.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Seesaw
+end New.Seesaw
+
 @[expose] public section
 
 noncomputable section
@@ -21,6 +26,7 @@ section TopStage
 open New Seesaw Space Fintype Matrix Grading MeasureTheory
 
 namespace New.Seesaw
+open AutomorphicForm.Seesaw ThetaLift.Seesaw Weil.Seesaw
 
 open NumberField
 
@@ -38,8 +44,8 @@ lemma integral_algFormCoeff_blockEmb_eq_mul_inner
     (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) (ψ : AlgForm X κ e)
     (x : V.Form (FormKernel.ofWeight V κ₀ e₀ hw)) (res : AlgForm ι κ₀ e₀) (c : ℂ)
     (h_res : ∀ g : Gf E ι,
-      c • res.val g = A *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2) :
-    ∫ g : New.G E s, star (x.val g) * algFormCoeff 1 t ψ (New.G.blockEmb hσ (g, 1))
+      c • res.val g = A *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2) :
+    ∫ g : UnitaryGroups.G E s, star (x.val g) * algFormCoeff 1 t ψ (UnitaryGroups.G.blockEmb hσ (g, 1))
         ∂V.quotMeasure =
       (blockPeriodCoefficient (σ := σ) e₀ e (by simp) A t (highestVector κ₀ l) *
         card (WeylIndex ι κ₀) * c) * inner ℂ x ((toAlgForm V hw).symm res) := by
@@ -61,7 +67,7 @@ lemma integral_algFormCoeff_blockEmb_eq_mul_inner
       h_conj).trans ?_
     simp
   have h_avg : classIntegral stdRatPoints (stdLevel E ι) (fun g ↦
-      L g (A *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2)) =
+      L g (A *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2)) =
       c * classIntegral stdRatPoints (stdLevel E ι) (fun g ↦ L g (res.val g)) := by
     rw [← classIntegral_const_mul]
     congr with g
@@ -73,7 +79,7 @@ lemma integral_algFormCoeff_blockEmb_eq_mul_inner
   simp only [Pi.star_apply] at h_left
   calc
     _ = C * classIntegral stdRatPoints (stdLevel E ι) (fun g ↦
-        L g (A *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2)) := h_left
+        L g (A *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2)) := h_left
     _ = C * (c * avg) := congrArg (C * ·) h_avg
     _ = (C * dim * c) * (dim⁻¹ * avg) := by field_simp
     _ = _ := congrArg ((C * dim * c) * ·) h_right.symm
@@ -99,7 +105,7 @@ noncomputable def topRestrictionCoefficient (hM : D.m = M) :
       (σ := D.lastIndexEquiv.sumCongr (.refl Unit)) (by simp) (D.branching.map (↑)) t
       (highestVector D.columnsY (D.paramY D.m)) *
       card (WeylIndex (D.Y D.m) D.columnsY) *
-      ∏ τ, New.Φ τ (star ↑D.piN) ^ D.branchExponent τ
+      ∏ τ, NumberFields.Φ τ (star ↑D.piN) ^ D.branchExponent τ
 
 /-- Let `M = m`, the number of lifts. For a linear form `t` on the values of forms on `X_m`,
 let `C` be `topRestrictionCoefficient hM t`. Let `x` be a form on `Y_m`, `ψ` one on `X_m` and `F` a function
@@ -111,40 +117,40 @@ integral of `F` times the conjugate of `x` over `[G_m]` is `C` times `⟨x, res 
 `restrictToFormY`. -/
 lemma integral_eq_mul_inner_restrictToFormY (hM : D.m = M)
     (t : (WeylIndex (D.X M) D.columnCount → ℂ) →ₗ[ℂ] ℂ) :
-    ∀ (x : D.FormY M) {ψ : D.FormX M} {F : New.G D.E (D.signsY M) → ℂ}
-      (_hF : ∀ k : New.G D.E (1 : D.InitIndex M → ℤˣ), F ((D.lastGrading hM).inclX k) =
+    ∀ (x : D.FormY M) {ψ : D.FormX M} {F : UnitaryGroups.G D.E (D.signsY M) → ℂ}
+      (_hF : ∀ k : UnitaryGroups.G D.E (1 : D.InitIndex M → ℤˣ), F ((D.lastGrading hM).inclX k) =
         algFormCoeff 1 t ψ (.blockEmb (e := .refl (D.InitIndex M ⊕ Unit)) Sum.elim_one_one.symm
           (k, 1))),
-      ∫ g : New.G D.E (D.signsY M), (F * star x.val) g ∂(D.lastGrading hM).ratBessel.quotMeasure =
+      ∫ g : UnitaryGroups.G D.E (D.signsY M), (F * star x.val) g ∂(D.lastGrading hM).ratBessel.quotMeasure =
         topRestrictionCoefficient hM t * inner ℂ x (restrictToFormY hM ψ) := by
   subst hM
   have hs : D.signsY D.m = 1 := D.isStd_spaceY_last.signs_eq_one
   have hw : IsHCParam D.columnsY (D.lastEntry D.m) (D.paramY D.m) := D.isHCParam_paramY
   let σ := D.lastIndexEquiv.sumCongr (.refl Unit)
-  let c : ℂ := ∏ τ, New.Φ τ (star ↑D.piN) ^ D.branchExponent τ
+  let c : ℂ := ∏ τ, NumberFields.Φ τ (star ↑D.piN) ^ D.branchExponent τ
   have hσ : (1 : D.X D.m → ℤˣ) ∘ σ = Sum.elim (D.signsY D.m) 1 := by simp [hs]
   intro x ψ F hF
   -- `Y_m` is standard and its last grading has no isotropic vectors split off: so `hF` describes
   -- `F` at every point, after relabelling along `D.lastIndexEquiv`, and the Bessel subgroup is the
   -- whole group.
-  have hF' (g : New.G D.E (D.signsY D.m)) : F g = algFormCoeff 1 t ψ (New.G.blockEmb hσ (g, 1)) := by
+  have hF' (g : UnitaryGroups.G D.E (D.signsY D.m)) : F g = algFormCoeff 1 t ψ (UnitaryGroups.G.blockEmb hσ (g, 1)) := by
     convert hF (.reindex D.lastIndexEquiv (by rw [hs]; rfl) g)
     · -- `inclX` of the relabelled point is `g`: they have the same matrix in rational coordinates.
       apply (D.spaceY _).isEmbedding_ratCoordMatrix.2
       -- '↓' rewrites `ratCoordMatrix` of `inclX` before its arguments are unfolded.
       simp [← ext_iff, lastGrading, ↓ratCoordMatrix_inclX, ratCoordMatrix_eq, IsStd.point_eq_one]
-    · exact New.G.ext_adeleMatrix (by simp [← ext_iff, New.G.blockEmb, σ])
+    · exact UnitaryGroups.G.ext_adeleMatrix (by simp [← ext_iff, UnitaryGroups.G.blockEmb, σ])
   have hΓ : (lastGrading rfl).ratBessel = (D.spaceY D.m).Γ :=
     inf_eq_left.2 fun g _ ↦ by simp [mem_besselGroup_iff, lastGrading]
   have hc : c ≠ 0 := by simp [c, Finset.prod_ne_zero_iff, zpow_ne_zero]
   have h_scale : (∏ τ : NumberField.InfinitePlace D.E,
-      New.Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) = c⁻¹ := by
+      NumberFields.Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) = c⁻¹ := by
     simp [c, _root_.zpow_neg, Finset.prod_inv_distrib]
   have h_res (g : Gf D.E (D.Y D.m)) :
       c • (D.restrictToY ψ).val g =
-        (D.branching.map (↑)) *ᵥ ψ.val (New.G.blockEmb hσ ((1, g), 1)).2 := by
+        (D.branching.map (↑)) *ᵥ ψ.val (UnitaryGroups.G.blockEmb hσ ((1, g), 1)).2 := by
     change c • ((∏ τ : NumberField.InfinitePlace D.E,
-      New.Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) •
+      NumberFields.Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) •
         (D.branching.map (↑)) *ᵥ ψ.val (D.borderU g)) = _
     rw [h_scale, smul_smul, mul_inv_cancel₀ hc, one_smul]
     rfl

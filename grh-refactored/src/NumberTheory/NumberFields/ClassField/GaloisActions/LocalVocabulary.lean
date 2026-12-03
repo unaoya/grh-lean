@@ -5,6 +5,8 @@ public import Foundations.LinearAlgebra.General.Topology
 
 /-! # Local Galois-theoretic notions and discrete rational classes -/
 
+open Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -25,7 +27,7 @@ section RationalClasses
 
 open Int QuotientAddGroup AddCircle
 
-namespace New
+namespace NumberFields
 
 /-- The group ℚ/ℤ; it is given the discrete topology. -/
 def QZ : Type := AddCircle (1 : ℚ)
@@ -48,7 +50,7 @@ lemma isAddTorsion : IsAddTorsion QZ := by
 
 end QZ
 
-end New
+end NumberFields
 
 end RationalClasses
 
@@ -57,7 +59,7 @@ section LocalDefs
 open NumberField Units
 open scoped Classical
 
-namespace New
+namespace NumberFields
 
 variable {Γ K Ω : Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ Ω]
   (A : ValuationSubring Ω) [TopologicalSpace Γ]
@@ -89,9 +91,9 @@ def DiscreteUnits.ofBase [SMulCommClass Γ K Ω] :
   (map (algebraMap K Ω)).toAdditive.codRestrict unitsRep.invariants
     fun x g ↦ ext (smul_algebraMap g (x.toMul : K))
 
-end New
+end NumberFields
 
-namespace New
+namespace NumberFields
 
 variable (Γ K : Type*) {Ω : Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ Ω] (A : ValuationSubring Ω) [TopologicalSpace Γ]
@@ -105,16 +107,16 @@ infinite). -/
 abbrev residueCard : ℕ := Nat.card (IsLocalRing.ResidueField (valRingBelow K A))
 
 /-- The order normalised on `K`: a chosen additive `f : Ωˣ → ℚ` with `n * f x = a` exactly when
-`x ^ n` and `π ^ a` have equal valuation, for every uniformiser `π` of `K` (`New.IsUniformiser`: an
+`x ^ n` and `π ^ a` have equal valuation, for every uniformiser `π` of `K` (`NumberFields.IsUniformiser`: an
 `x : K` lies in the maximal ideal of `A` exactly when its valuation is at most that of `π`);
 valuations are those of `A`, taken in `Ω`. It is unspecified if no such map exists; see
-`New.valuation_pow_eq_iff_mul_ordRat_eq_of_exists`. -/
+`NumberFields.valuation_pow_eq_iff_mul_ordRat_eq_of_exists`. -/
 def ordRat : DiscreteUnits Ω →+ ℚ :=
   Classical.epsilon fun f : DiscreteUnits Ω →+ ℚ ↦
     ∀ π : Kˣ, IsUniformiser A (π : K) → ∀ (x : DiscreteUnits Ω) (n : ℕ) (a : ℤ),
       A.valuation x.toMul ^ n = valuationVia K A π ^ a ↔ n * f x = a
 
-/-- The defining property of `New.ordRat` (`x ^ n` and `π ^ a` have equal valuation in `A` exactly
+/-- The defining property of `NumberFields.ordRat` (`x ^ n` and `π ^ a` have equal valuation in `A` exactly
 when `n * ordRat K A x = a`, for each uniformiser `π`) holds as soon as some additive map has it. -/
 lemma valuation_pow_eq_iff_mul_ordRat_eq_of_exists
     (h_exists : ∃ f : DiscreteUnits Ω →+ ℚ, ∀ π : Kˣ, IsUniformiser A (π : K) →
@@ -128,19 +130,19 @@ end
 
 variable {K} [IsProGalois Γ K Ω] [NumberField K] (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
 
-/-- For a finite prime `v` of the number field `K`, a chosen valuation subring of `New.Ω` (the
+/-- For a finite prime `v` of the number field `K`, a chosen valuation subring of `NumberFields.Ω` (the
 algebraic closure of `ℚ`) lying over `v`. It does lie over `v`
-(`New.FinPlace.isPlaceOver_placeOver`). -/
-def placeOver [Algebra K New.Ω] : ClosurePlace := Classical.epsilon fun A ↦ IsPlaceOver A v
+(`NumberFields.FinPlace.isPlaceOver_placeOver`). -/
+def placeOver [Algebra K NumberFields.Ω] : ClosurePlace := Classical.epsilon fun A ↦ IsPlaceOver A v
 
 omit [NumberField K] in
-/-- `New.placeOver v` lies over `v`, provided some valuation subring of `New.Ω` does. -/
-lemma isPlaceOver_placeOver_of_exists [Algebra K New.Ω]
+/-- `NumberFields.placeOver v` lies over `v`, provided some valuation subring of `NumberFields.Ω` does. -/
+lemma isPlaceOver_placeOver_of_exists [Algebra K NumberFields.Ω]
     (h_exists : ∃ B : ClosurePlace, IsPlaceOver B v) :
     IsPlaceOver (placeOver v) v :=
   Classical.epsilon_spec h_exists
 
-end New
+end NumberFields
 
 end LocalDefs
 

@@ -15,16 +15,18 @@ Source: new. Part of the description of the terms of the Poincaré map estimate,
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 /-!
 ## Forms on pairs of middle coordinates, lifts, and isotropy of the link
 
-The space has the basis `e_a`; `x_i`, `z`; `e*_a` (`New.Shape.BesselIndex`) and Gram matrix
+The space has the basis `e_a`; `x_i`, `z`; `e*_a` (`MatrixAlgebra.Shape.BesselIndex`) and Gram matrix
 `PoincareMap.BesselSeriesData.ratGram`: `ϱ` hyperbolic pairs around the middle block
 `T = S.ratMiddle E = diag(1, -N)`.
 
@@ -41,7 +43,7 @@ open Matrix Module ComplexOrder Fintype RingHom Finset Algebra
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {σ τ : Type}
 

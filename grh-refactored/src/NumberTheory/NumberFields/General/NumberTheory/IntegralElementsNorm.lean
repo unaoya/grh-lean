@@ -9,11 +9,13 @@ The image of an element integral over the integers has norm at most one in an ul
 The specialisation to algebraic integers is used to associate a prime to an embedding.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open NumberField Valued NormedField Valuation
 
-namespace New
+namespace NumberFields
 
 variable {E : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime]
   {F : Type*} [NormedField F] [IsUltrametricDist F] [CharZero F] [PadicField F p] (σ : E →+* F)
@@ -27,4 +29,4 @@ lemma norm_le_one_of_isIntegral {R : Type*} [CommRing R] (ι : R →+* F) {x : R
 omit [NumberField E] [CharZero F] in
 lemma norm_ringOfIntegers_le (x : 𝓞 E) : ‖σ x‖ ≤ 1 := norm_le_one_of_isIntegral σ x.prop
 
-end New
+end NumberFields

@@ -9,36 +9,36 @@ public import GaloisRepresentations.Existence.Shimura.ThetaFamilies.TorusModel
 
 This file builds objects from their values at a dense family of complex points. A linear system is a
 line bundle whose transition functions are the ratios `s j / s i`, that is, a map to projective
-space. `New.Variety.ThetaNull.exists_isLinearSystem` extends coordinates given at a dense family `ξ`
-of complex points of a reduced scheme (`New.IsSeparatingFamily`) to a linear system. It needs a
+space. `Existence.Variety.ThetaNull.exists_isLinearSystem` extends coordinates given at a dense family `ξ`
+of complex points of a reduced scheme (`Existence.IsSeparatingFamily`) to a linear system. It needs a
 linear system `M` with homogeneous coordinates `m a` at each `ξ a`. It also needs each of `w`, `m`
 to be locally a regular function times sums of the other. The result has the Picard class of `M`.
-The second part builds a family of theta-embedded abelian schemes `New.ThetaFamily D` over a base
+The second part builds a family of theta-embedded abelian schemes `Existence.ThetaFamily D` over a base
 `S` from complex points `η k` of `S` that carry theta tori `x k`. The scheme `A` is the closure of
 the theta points. The group law, the action and all identities extend from these points by density,
 using Riemann's relation for theta functions.
 
 ## Main definitions and results
 
-* `New.exists_isAbelianScheme`: group and module axioms pass from dense families of vector spaces to
+* `Existence.exists_isAbelianScheme`: group and module axioms pass from dense families of vector spaces to
   `A`.
-* `New.Variety.exists_maps_of_riemann_relation`: the extension step along Riemann's relation.
-* `New.Variety.exists_add_and_intAction`: the addition and the action of `𝓞 E` extend to `A`.
-* `New.Variety.exists_isThetaStructure`: the theta law on base changes to local rings.
-* `New.Variety.exists_thetaFamily_of_points`: the family exists, modelled on `x i` at each `η i`.
+* `Existence.Variety.exists_maps_of_riemann_relation`: the extension step along Riemann's relation.
+* `Existence.Variety.exists_add_and_intAction`: the addition and the action of `𝓞 E` extend to `A`.
+* `Existence.Variety.exists_isThetaStructure`: the theta law on base changes to local rings.
+* `Existence.Variety.exists_thetaFamily_of_points`: the family exists, modelled on `x i` at each `η i`.
   The remaining lemmas of the second part are steps of its proof.
 
 Notions from other files:
-* `New.LineBundle.IsHomogeneousCoords`: a vector `v` gives homogeneous coordinates of a point `t`
+* `Existence.LineBundle.IsHomogeneousCoords`: a vector `v` gives homogeneous coordinates of a point `t`
   for a line bundle: `v j` is a unit exactly when `t` lands in chart `j`, and there the transitions
   from chart `j` are the ratios `v k / v j`.
-* `New.LineBundle.IsLinearSystem`: a line bundle whose transitions are regular on their charts,
+* `Existence.LineBundle.IsLinearSystem`: a line bundle whose transitions are regular on their charts,
   vanish off them, and are homogeneous coordinates of every point of the chart.
-* `New.PointFn.IsRegularOn`: a function `f` is regular on an open `U`: at points `t : Spec A → X`
+* `Existence.PointFn.IsRegularOn`: a function `f` is regular on an open `U`: at points `t : Spec A → X`
   that land in `U`, its value commutes with all ring maps `φ : A → B`.
-* `New.Variety.AllSpecializeTo S Q`: every point of `S` specialises to the image of a point over an
+* `Existence.Variety.AllSpecializeTo S Q`: every point of `S` specialises to the image of a point over an
   algebraically closed field with the property `Q`.
-* `New.ThetaTori.ThetaTorus.IsRiemannTuple`: coefficient tuples for Riemann's relation.
+* `Existence.ThetaTori.ThetaTorus.IsRiemannTuple`: coefficient tuples for Riemann's relation.
 
 ## Relation to the literature
 
@@ -47,25 +47,29 @@ Known; see `Lib.Shimura.ThetaModuli.UniversalFamily` for sources.
 
 /-! ## Linear systems from coordinates at dense points -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section LinearSystemExtension
 
-open AlgebraicGeometry New PointFn LineBundle Finset CategoryTheory
+open AlgebraicGeometry PointFn LineBundle Finset CategoryTheory
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The family `w` is a local combination of the family `m`: for every index `j` and every point
 `s` of `Z` there are an open `U` containing `s`, indices `e : Q → J` and a function `c` regular
 on `U` such that `w a j = c (ξ a) * ∑ q, m a (e q)` at every complex point `ξ a` that lands in `U`.
 Here `w a` and `m a` are vectors of complex coordinates attached to the point `ξ a`. -/
-def New.Variety.ThetaNull.IsLocalCombination {Z : Scheme} {J X : Type} (Q : Type*) [Fintype Q]
+def Existence.Variety.ThetaNull.IsLocalCombination {Z : Scheme} {J X : Type} (Q : Type*) [Fintype Q]
     (ξ : X → (Spec (CommRingCat.of ℂ) ⟶ Z)) (w m : X → J → ℂ) : Prop :=
   ∀ (j : J) (s : Z), ∃ U : Z.Opens, s ∈ U ∧ ∃ (e : Q → J) (c : PointFn Z), IsRegularOn c U ∧
     ∀ a : X, LandsIn (ξ a) U → c (CommRingCat.of ℂ) (ξ a) * ∑ q : Q, m a (e q) = w a j
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let the points `ξ a` separate `Z`, with homogeneous coordinates `m a` for the linear system
 `M`. If each of the families `w` and `m` is a local combination of the other, then the `w a` are
 homogeneous coordinates of the `ξ a` for a linear system `N` in the class of `M`. -/
-lemma New.Variety.ThetaNull.exists_isLinearSystem {Z : Scheme} {J X : Type} {Q : Type*}
+lemma Existence.Variety.ThetaNull.exists_isLinearSystem {Z : Scheme} {J X : Type} {Q : Type*}
     [Fintype J] [Fintype Q] {M : LineBundle Z J} {ξ : X → (Spec (CommRingCat.of ℂ) ⟶ Z)}
     {m w : X → J → ℂ} (hξ : IsSeparatingFamily ξ) (hM : M.IsLinearSystem)
     (hm : ∀ a : X, M.IsHomogeneousCoords (ξ a) (m a))
@@ -160,7 +164,7 @@ Smoothness and the group axioms by density, the level coordinates of a theta tor
 and the extension of the group law and of the theta structure from the points `η i` to `A`.
 -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry Limits MonoidalCategory CartesianMonoidalCategory NumberField
   ThetaObject Obj LineBundle PointFn AddObj Variety ThetaNull Scheme ThetaTori ThetaTorus PeriodMap
@@ -325,6 +329,7 @@ section LevelCoordinates
 
 variable {E : Type} [Field E] [CMBase E] {D : PEL E}
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The index `a` of the subgroup `D.dualTorsion` of level torsion does not vanish at the point `t`
 of `S`: `c` gives a line bundle on `S` with charts indexed by `D.dualTorsion` for each level torsion
 point, and for all `l k : D.dualTorsion` with `l + k = a` the point `t` lies in chart `k` of the
@@ -345,6 +350,7 @@ section Torus
 
 variable {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V)
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Let `t` be a complex point of `S` at which, for each level torsion point `ω`, the theta values
 of `x` at the lift of `ω` are homogeneous coordinates for the line bundle `c ω`. Then at `t` the
 bundles `c ω` cut out the set of all theta vectors of `x`: in every choice of charts through `t`,
@@ -366,6 +372,7 @@ lemma ThetaTori.ThetaTorus.isCutOutAt_range_thetaCoord {S : Scheme}
     x.hasGoodReduction_one h_aff
     (fun ω : D.levelTorsion ↦ h_aff (x.torsionLift ω)) hx
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Translation by the lift to `V` of `l ∈ D.dualTorsion` shifts the index `k` of a theta function
 of `x` by `l`, up to an exponential factor, the multiplier of `x` and the value at `k` of the
 bicharacter (the additive character of `D.dualTorsion` attached to the lift of `l`). -/
@@ -381,6 +388,7 @@ lemma ThetaTori.ThetaTorus.thetaCoord_add_torsionLift (l k : D.dualTorsion) (z :
   simpa [thetaShift_apply, ← eq_inv_mul_iff_mul_eq₀, h_lift, ← Complex.exp_neg] using
     congrFun (x.thetaShift_thetaCoord (frameTorsionClass_ratLift (l : AdelicTorsion E D.Index)) k) z
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- For `s` in `D.dualTorsion` outside the Lagrangian subgroup, the square of the bicharacter of `s`
 (an additive character of `D.dualTorsion`) sums to zero over the Lagrangian, as it is a non-trivial
 character there. -/
@@ -399,6 +407,7 @@ lemma ThetaTori.ThetaTorus.sum_bicharacter_sq_eq_zero
   change ∑ l : D.lagrangian.addSubgroupOf D.dualTorsion, ψ l = 0
   exact ψ.sum_eq_zero_iff_ne_zero.mpr h_nontrivial
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Let `b` be an integer. There is a nonzero `Y : V` on which `𝓞 E` acts through `ρ`, that is,
 through the embedding `Φ v₀`, such that the map `w ↦ x.intAction (star β - b) w - ρ (β - b) • w`
 takes its values in the line through `Y`: it is `w ↦ ξ w • Y` for a linear form `ξ`. -/
@@ -423,6 +432,7 @@ lemma ThetaTori.ThetaTorus.exists_eigenline (b : ℤ) {ρ : 𝓞 E →+* ℂ}
   · simp +contextual [hρ, ← ε.injective.eq_iff, D.emb_beta_eq_of_ne, h_std, Prod.ext_iff, sub_mul,
       map_smul, funext_iff]
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Let `N` embed `A` in projective space over `S`, and let `e : V →+ A(t)` be an additive map to
 the points of `A` over the complex point `t` whose coordinates for `N` are the theta vectors of `x`.
 Then `e` vanishes on the period lattice of `x`. -/
@@ -525,6 +535,7 @@ variable {S : Scheme} {η : κ → (Spec (CommRingCat.of ℂ) ⟶ S)} {R : CommR
   {g : κ → GL D.Index (𝔸f E)} {ℓ : κ → Matrix D.Index D.Index ℂ}
   {x : ∀ k : κ, ThetaTorus D (g k) (ℓ k) V} {c : D.levelTorsion → LineBundle S D.dualTorsion}
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Suppose `c` attaches to each class `ω` in `D.levelTorsion` a linear system on `S` with charts
 indexed by `D.dualTorsion`, whose homogeneous coordinates at each `η i` are the theta coordinates of
 `x i` at the torsion lift of `ω`, and that for each point `t` and each `s : D.dualTorsion` some `a`
@@ -587,6 +598,7 @@ variable {V κ : Type} [FinComplexSpace V] {E : Type} [Field E] [CMBase E] {D : 
   {ℓ : κ → Matrix D.Index D.Index ℂ} {x : ∀ k : κ, ThetaTorus D (g k) (ℓ k) V}
   {c : D.levelTorsion → LineBundle S D.dualTorsion}
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Riemann's relation has regular coefficients near every point `t` of `S`. Let `c` have
 nonvanishing indices, let `#D.dualTorsion` be a unit in `R`, and let `p`, `q` be Riemann tuples (`q`
 starting with `(1, 0), (1, 0)`). Then there are indices `μ' s` and a function `r` regular near `t`
@@ -637,6 +649,7 @@ lemma Variety.exists_isRegularOn_riemann_coefficient
   simp [r, M, ofSection_eq, hx .., h_unit, τ, ν, μ', hq_inl, mul_assoc, ← h_riemann,
     mul_left_comm ((x i).thetaCoord o 0)⁻¹, thetaProduct, doubledCoeffs]
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Maps of a projective scheme extend along Riemann's relation: if for each pair `(a, b)` of
 `doubledCoeffs q p` the map `(z, y) ↦ a z + b y` of the tori extends to `ψ l : A ⊗ A ⟶ A`, then the
 maps for `doubledCoeffs p q` extend to morphisms `G l`, and the pull-backs of `N` along the `G l`
@@ -711,6 +724,7 @@ lemma Variety.exists_maps_of_riemann_relation
 lemma paddingTuple_inl (a : Fin (D.paddedNorm - 3) → 𝓞 E) (d : 𝓞 E) (l : Bool) :
     paddingTuple a d (Sum.inl l) = (1, 0) := by
   simp [paddingTuple]
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The addition of `V` and the action of `𝓞 E` on the tori `x i` extend to `A`. Assume the linear
 systems `c ω` have the theta values of `x i` at the torsion lifts as coordinates at `η i`, that
 nonvanishing indices exist at every point of `S`, and that `#D.dualTorsion` is a unit in `R`. Let
@@ -771,6 +785,7 @@ lemma Variety.exists_add_and_intAction
     Submodule.span_le.2 (Set.range_subset_iff.2 fun l ↦ ⟨_, h_act l⟩)
   exact ha_span.ge.trans h_le Submodule.mem_top
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Let the `c ω` be linear systems on `S` with the theta constants of `x i` at `ω` as coordinates
 of `η i` and the index condition `h_index`, and let #`D.dualTorsion` be a unit in `R`. Let `A` over
 `S` be a commutative group scheme with an action of `𝓞 E`, embedded by `N`. Let `e i` be additive
@@ -817,6 +832,7 @@ lemma Variety.hasClassLaws_picClass
   simp [cl, ψ, doubledCoeffs, paddingTuple, comp_add, ← sub_eq_add_neg] at h_sum
   linear_combination (norm := abel) h_sum
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The theta law on base changes to local rings. Assume the following: the linear systems `c ω` on
 `S` have, at the separating complex points `η i`, the theta coordinates of `x i` at lifts of `ω`;
 they satisfy `h_index`; and `#D.dualTorsion` is a unit in `R`. Also `N` embeds the `𝓞 E`-group `A`
@@ -906,6 +922,7 @@ lemma Variety.exists_isThetaStructure
       (by simp +contextual [IsRegularOn, hr _ _ _]) (by simp [IsRegularOn])
       fun i hi ↦ by simpa [hr_val _ _ _ hi] using! (x i).sum_bicharacter_sq_eq_zero hs
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- Sections of `A` that restrict at each `η i` to `e i` of the lift of the level point are the
 function of an `𝓞 E`-linear map `ς`, when the `e i` respect the action of `𝓞 E` and vanish on the
 period lattices. -/
@@ -932,6 +949,7 @@ lemma Variety.exists_linearMap_coe_eq_of_comp_eq_torsionLift {E : Type} [Field E
     exact he_lattice i _ ⟨_, by simp, rfl⟩
   exact ⟨⟨⟨σ, hσ_add⟩, hσ_smul⟩, rfl⟩
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The points of `A` over a point `η` of `S`, seen as points of the fibre of `A` over `η`; the map
 is `𝓞 E`-linear. -/
 noncomputable def Variety.fibrePointMap {E : Type} [Field E] [CMBase E] {S : Scheme}
@@ -939,6 +957,7 @@ noncomputable def Variety.fibrePointMap {E : Type} [Field E] [CMBase E] {S : Sch
     (Over.mk η ⟶ A) →ₗ[𝓞 E] (𝟙_ (Over (Spec (CommRingCat.of ℂ))) ⟶ (Over.pullback η).obj A) :=
   ((isGroupBaseChange_counit (O := 𝓞 E) (A := A) η).pointEquiv (T := 𝟙_ _)).symm.toLinearMap
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The point of the fibre given by `fibrePointMap A η u` is the pair of `u` and the point `η`. -/
 lemma Variety.fibrePointMap_left {E : Type} [Field E] [CMBase E] {S : Scheme}
     {η : Spec (CommRingCat.of ℂ) ⟶ S} (A : Over S) [AddObj A] [ModuleObj (𝓞 E) A]
@@ -949,6 +968,7 @@ lemma Variety.fibrePointMap_left {E : Type} [Field E] [CMBase E] {S : Scheme}
       (isGroupBaseChange_counit (O := 𝓞 E) (A := A) η).isPullback.lift_fst ..)
     (by simpa [pullback.lift_snd] using (fibrePointMap (E := E) A η u).w)
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 /-- The torus `x` uniformises the fibre of `A` over the complex point `η`: the fibre has a
 uniformisation `u` with exponential map `e` followed by `fibrePointMap A η`, lattice the period
 lattice of `x`, and the theta functions of `x` as theta coordinates of the pull-back of `N`; and
@@ -982,6 +1002,7 @@ lemma Variety.exists_uniformisation_pullback_of_isSeparatingFamily {E : Type} [F
 
 end LevelCoordinates
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 omit [IsLocallyNoetherian S] in
 /-- The signature condition for `A`: at every point `s` of `S` with values in a local ring there are
 coordinates of `A` at `0` in which `𝓞 E` acts on the Lie algebra by matrices `m` with the signature
@@ -1017,6 +1038,7 @@ lemma Variety.exists_isLieChart_hasSignature (j : ι → κ) (hη : IsDenseFamil
       ((x (j i)).exists_eigenline b fun d ↦ by simpa [← hψ] using hη_base (j i) d)
   · simpa [← assoc] using hβ.map (preimage (S.fromSpecStalk (s (closedPoint _)) ≫ π)).hom
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 unseal ThetaObject.groupScheme ThetaObject.toFamily in
 /-- A theta family from dense complex points: if `S` is embedded by the linear systems `c ω` whose
 coordinates at the complex points `η i` are the theta functions of the theta tori `x i`, then `S`
@@ -1111,4 +1133,4 @@ theorem Variety.exists_thetaFamily_of_points (j : ι → κ) (hη : IsDenseFamil
         (fibrePointMap (E := E) A (η i)).map_smul d (e i ((x i).realEquiv w))
     · simpa [hu_e] using! congr(fibrePointMap (E := E) A (η i) $(hσ l i))
 
-end New
+end Existence

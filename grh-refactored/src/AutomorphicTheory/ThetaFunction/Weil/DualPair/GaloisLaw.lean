@@ -8,27 +8,27 @@ public import AutomorphicTheory.Weil.DualPair.FiniteAction
 This file gives an abstract form of the Galois law for the Weil representation. A map `L` on the
 data `𝒮 V` that is semilinear along `σ : ℂ →+* ℂ` may keep the finite part and turn the finite
 Heisenberg translation by `x` into that by `b x`, where `σ` takes `ψ z` to `ψ (b b̄ z)` for the
-additive character `ψ = New.stdLattice.selfDualAddChar E` of the finite adeles. Such a map also
+additive character `ψ = Weil.stdLattice.selfDualAddChar E` of the finite adeles. Such a map also
 intertwines the Weil action, on the finite part and for finite points, up to the factor σ(Δ_f)/Δ_f,
-with Δ_f the finite multiplier `New.finMultiplier`. Writing `b = u a` with `u` unitary and `a` a
+with Δ_f the finite multiplier `Weil.finMultiplier`. Writing `b = u a` with `u` unitary and `a` a
 unit of `Ô`, the laws are first proved for `ω(u)⁻¹ L`, which scales translations by `a`. Finite
 vectors are read through `finVec x = (0, α x)`, with `α` the idele of the Weil data.
 
 ## Main definitions and results
 
-* `New.Space.ScalesTranslations`: the property of a `σ`-semilinear map to keep the finite part and
+* `UnitaryGroups.Space.ScalesTranslations`: the property of a `σ`-semilinear map to keep the finite part and
   to turn the finite translation by `x` into that by `b x`, while `σ` takes `selfDualAddChar E z` to
-  `selfDualAddChar E (b b̄ z)`; `New.Space.ScalesTranslations.map_omega` is its law for `ω`, and
-  `New.Space.ScalesTranslations.map_schrodingerOp_of_factors` gives its action on the vacuum
+  `selfDualAddChar E (b b̄ z)`; `UnitaryGroups.Space.ScalesTranslations.map_omega` is its law for `ω`, and
+  `UnitaryGroups.Space.ScalesTranslations.map_schrodingerOp_of_factors` gives its action on the vacuum
   and on `V.schrodingerOp R Ψ V.vacElem` once the scalar and integral factors are supplied.
-  The vacuum coefficient is `New.Space.ScalesTranslations.schrodingerVacuumCoeff`.
-* `New.multiplierRatio`: The factor `σ (Δ g) / Δ g`, for the multiplier `Δ = New.finMultiplier` of a
+  The vacuum coefficient is `UnitaryGroups.Space.ScalesTranslations.schrodingerVacuumCoeff`.
+* `ThetaFunction.multiplierRatio`: The factor `σ (Δ g) / Δ g`, for the multiplier `Δ = Weil.finMultiplier` of a
   finite unitary point `g`.
 
 Notions from other files:
-* `New.Space.ϱ`, `New.Space.ω`, `New.Space.vacElem`: The Heisenberg operators, the Weil
-  representation and the vacuum vector of the space of data `New.𝒮 V`.
-* `New.scalarFin` (`AutomorphicTheory.Weil.DualPair.FiniteAction`): the scalar matrices, as a homomorphism from
+* `UnitaryGroups.Space.ϱ`, `UnitaryGroups.Space.ω`, `UnitaryGroups.Space.vacElem`: The Heisenberg operators, the Weil
+  representation and the vacuum vector of the space of data `Weil.𝒮 V`.
+* `Weil.scalarFin` (`AutomorphicTheory.Weil.DualPair.FiniteAction`): the scalar matrices, as a homomorphism from
   the finite adeles of norm one to `Gf E n`.
 
 ## Relation to the literature
@@ -42,11 +42,16 @@ Trias, On the rationality of the Weil representation and the local theta corresp
 2601.16141.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ThetaFunction
 
 open Matrix ComplexConjugate WeilData stdLattice Submodule Unitary Complex Space
 
@@ -57,7 +62,7 @@ variable {E : Type} [Field E] [CMType E] [WeilData E] {n : Type} [Fintype n] [De
 
 /-! ### The factor σΔ/Δ -/
 
-/-- The factor `σ (Δ g) / Δ g`, for the multiplier `Δ = New.finMultiplier` of a finite unitary point
+/-- The factor `σ (Δ g) / Δ g`, for the multiplier `Δ = Weil.finMultiplier` of a finite unitary point
 `g`. -/
 noncomputable def multiplierRatio : ℂ := σ (finMultiplier g) / finMultiplier g
 
@@ -72,7 +77,7 @@ lemma map_finMultiplier_mul_conj :
 
 /-- Let E be a CM field with Weil data, σ a ring endomorphism of ℂ, and g a point of the finite
 adelic unitary group `Gf E n`. Then the square of `multiplierRatio σ g` = σ(Δ g)/Δ g, where
-Δ = `New.finMultiplier` is the multiplier of g, equals υ(det g)/σ(υ(det g)). Here `detFin 1 g` is
+Δ = `Weil.finMultiplier` is the multiplier of g, equals υ(det g)/σ(υ(det g)). Here `detFin 1 g` is
 the determinant of g as a norm-one adele (that of (1, g) in G, all signs being 1), and
 υ = `upsilonU1` is the splitting character of the Weil data restricted to norm-one ideles. -/
 lemma multiplierRatio_sq :
@@ -205,11 +210,12 @@ lemma scalarFin_mulVec (u : unitary (𝔸f E)) (x : n → 𝔸f E) :
     (scalarFin n u).val.val *ᵥ x = u.val • x := by
   simp [scalarFin]
 
+open UnitaryGroups.Space in
 /-- Let `Λ = stdLattice E n`. A unit `a` of the ring `Ô` of integral finite adeles permutes the
 cosets of `Λ ∩ g⁻¹ Λ` in `Λ`. Hence it does not change the sum of the translates of the vacuum by
 `g q` (`finHeisenbergOp` is the normalised finite Heisenberg operator), `q` running over these
-cosets; this sum is `ω(g) vacElem` up to a scalar (`New.Space.omega_vacElem_sum`). -/
-lemma Space.finsum_finHeisenbergOp_unit_smul (a : (Ô E)ˣ) (g : Gf E n) :
+cosets; this sum is `ω(g) vacElem` up to a scalar (`UnitaryGroups.Space.omega_vacElem_sum`). -/
+lemma _root_.UnitaryGroups.Space.finsum_finHeisenbergOp_unit_smul (a : (Ô E)ˣ) (g : Gf E n) :
     ∑ᶠ q : stdLattice E n ⧸
         ((stdLattice E n).comap g.val.val.mulVecLin).addSubgroupOf (stdLattice E n),
       V.finHeisenbergOp (a.val.val • g.val.val *ᵥ q.out.val) V.vacElem =
@@ -240,11 +246,12 @@ lemma Space.finsum_finHeisenbergOp_unit_smul (a : (Ô E)ˣ) (g : Gf E n) :
     exact (V.finHeisenbergOp_mulVec_out_vacElem h_rep).symm
   exact finsum_eq_of_bijective perm perm.bijective h_term
 
+open UnitaryGroups.Space in
 /-- The `σ`-semilinear map `L` on the data of `V` scales finite translations by the finite adele
 `b`: it keeps the finite part, spanned by the translates of the vacuum, and turns the translation by
 `x` into that by `b x` there, and `σ` acts on the additive character `selfDualAddChar` as
 multiplication by `b b̄` does. -/
-structure Space.ScalesTranslations (V : Space E n s) (σ : ℂ →+* ℂ) (b : 𝔸f E)
+structure _root_.UnitaryGroups.Space.ScalesTranslations (V : Space E n s) (σ : ℂ →+* ℂ) (b : 𝔸f E)
     (L : 𝒮 V →ₛₗ[σ] 𝒮 V) : Prop where
   /-- `σ` takes `selfDualAddChar z` to `selfDualAddChar (b b̄ z)`. -/
   map_selfDualAddChar (z : 𝔸f E) : σ (selfDualAddChar E z) = selfDualAddChar E (b * star b * z)
@@ -254,7 +261,15 @@ structure Space.ScalesTranslations (V : Space E n s) (σ : ℂ →+* ℂ) (b : �
   map_rho {f : 𝒮 V} (hf : f ∈ V.finitePart) (x : n → 𝔸f E) :
     L (V.ϱ (finVec x) f) = V.ϱ (finVec (b • x)) (L f)
 
-namespace Space.ScalesTranslations
+end ThetaFunction
+namespace UnitaryGroups.Space
+open ThetaFunction
+open Matrix ComplexConjugate WeilData stdLattice Submodule Unitary Complex Space
+unseal finitePart
+variable {E : Type} [Field E] [CMType E] [WeilData E] {n : Type} [Fintype n] [DecidableEq n]
+  {s : n → ℤˣ} {V : Space E n s} (σ : ℂ →+* ℂ) (g : Gf E n)
+variable {σ}
+namespace ScalesTranslations
 
 variable {V : Space E n s} {σ : ℂ →+* ℂ} {b : 𝔸f E} {L : 𝒮 V →ₛₗ[σ] 𝒮 V} {f : 𝒮 V}
 
@@ -353,7 +368,7 @@ of places. Then `σ` takes the translate by `y` of the box function above `R` to
 `a y`. Here `schrodingerAct R y` is the translation in the Schrödinger model at `R`,
 `boxIndicator n R` the indicator of the vectors integral at `R`, and `idem R` the adele that is `1`
 exactly at `R`. -/
-lemma _root_.New.map_schrodingerAct_boxIndicator {a : 𝔸f E} {R : Set (FinPlace E)}
+lemma _root_.ThetaFunction.map_schrodingerAct_boxIndicator {a : 𝔸f E} {R : Set (FinPlace E)}
     (hψ : ∀ z : 𝔸f E, σ (selfDualAddChar E z) = selfDualAddChar E (a * star a * z))
     (ha : idem R * a = idem R) (y : n → 𝔸f E) :
     σ ∘ schrodingerAct R y (boxIndicator n R) = schrodingerAct R (a • y) (boxIndicator n R) := by
@@ -445,8 +460,15 @@ theorem map_schrodingerOp_of_factors {R : Set (FinPlace E)} (hR : R.IsConjDisjoi
   exact ⟨h_move hc, fun Ψ hΨ ↦ h_move
     (hL.omega_inv_comp.map_schrodingerOp_of_map_vacElem hR ha hc hΨ)⟩
 
-end Space.ScalesTranslations
+end ScalesTranslations
+end UnitaryGroups.Space
+namespace ThetaFunction
+open Matrix ComplexConjugate WeilData stdLattice Submodule Unitary Complex Space
+unseal finitePart
+variable {E : Type} [Field E] [CMType E] [WeilData E] {n : Type} [Fintype n] [DecidableEq n]
+  {s : n → ℤˣ} {V : Space E n s} (σ : ℂ →+* ℂ) (g : Gf E n)
+variable {σ}
 
-end New
+end ThetaFunction
 
 end

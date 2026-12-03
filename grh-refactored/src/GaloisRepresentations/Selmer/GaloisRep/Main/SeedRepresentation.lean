@@ -17,28 +17,28 @@ public import GaloisRepresentations.Selmer.GaloisRep.QuadraticDescent.QuadraticS
 The Galois representation of a form `f` of odd rank on the definite unitary group, under two extra
 local hypotheses: a cuspidal type at a split place and free jumps.
 
-* `New.GaloisRep.exists_rep_of_cuspidal_type`: under these hypotheses, there is a continuous
+* `Selmer.GaloisRep.exists_rep_of_cuspidal_type`: under these hypotheses, there is a continuous
   representation with the characteristic polynomials of Frobenius given by the Hecke polynomials of
   `f`, spherical at a further split place outside the ramification.
 
 The proof transfers `f` to a form on the definite frames on which the centre acts by a character
-(`New.GaloisRep.exists_central_eigenform`), realizes its Hecke eigenvalues in the cohomology of a
+(`Selmer.GaloisRep.exists_central_eigenform`), realizes its Hecke eigenvalues in the cohomology of a
 PEL model for each complex embedding of `E`, and joins the representations so obtained into one of
-rank `a` (`New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding`).
+rank `a` (`Selmer.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding`).
 
 Notions from other files:
-* `New.jumps κ N σ`: the multiset {j − 1 − λ_j} if σ is in the CM type, else {λ_j + N − j},
+* `AutomorphicForm.jumps κ N σ`: the multiset {j − 1 − λ_j} if σ is in the CM type, else {λ_j + N − j},
   1 ≤ j ≤ N, with λ the highest weight of κ at the place v of σ: λ_j = `κ.2 v` + Σ_{j ≤ h < N}
   `κ.1 v h`.
-* `New.Variety.DefiniteForm 𝔑 ξ`: the functions `φ` on `GL n (𝔸f E)` with `φ (y x) = ξ y (φ x)` for
+* `Existence.Variety.DefiniteForm 𝔑 ξ`: the functions `φ` on `GL n (𝔸f E)` with `φ (y x) = ξ y (φ x)` for
   rational `y`, zero off the definite frames, and right invariant under the level `levelGU n 𝔑`.
-* `New.Variety.IsSafe 𝔑 w`: the place of `QuadField d` below `w` satisfies `IsSplitPrimeToDisc`, and
+* `Existence.Variety.IsSafe 𝔑 w`: the place of `QuadField d` below `w` satisfies `IsSplitPrimeToDisc`, and
   `𝔑` lies neither in `w` nor in any place above the conjugate of that place.
-* `New.GaloisRep.IsSphericalAbove r R J w P`: at every place above `w`, `r` is unramified or
+* `PadicHodge.GaloisRep.IsSphericalAbove r R J w P`: at every place above `w`, `r` is unramified or
   crystalline, its jumps are related to the multisets `J` by `R` (`OccursIn`: each member of `J` is
   among its jumps; `Eq`: they are exactly its jumps), and `P` kills its geometric Frobenius
   elements.
-* `New.HasNoSmallRelations e`: two families of natural numbers with the same sum, at most
+* `MatrixAlgebra.HasNoSmallRelations e`: two families of natural numbers with the same sum, at most
   `(n + 1) ^ 2`, and the same sum weighted by the `e i`, are equal.
 
 ## Relation to the literature
@@ -46,23 +46,27 @@ Notions from other files:
 Known; see `Lib.GaloisRep.Main.OddRank` for sources.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open NumberField Matrix New Variety Period IsLocalization RingHom Subgroup Gf
+open NumberField Matrix Variety Period IsLocalization RingHom Subgroup Gf
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- `conjAtSplit w g` is the inverse transpose of the unitary element `ofSplitPlace w g`. -/
-private lemma New.GaloisRep.invTransposeGL_ofSplitPlace_eq_conjAtSplit {E : Type} [Field E]
+private lemma Selmer.GaloisRep.invTransposeGL_ofSplitPlace_eq_conjAtSplit {E : Type} [Field E]
     [CMBase E] {n : Type} [Fintype n] [DecidableEq n] {w : SplitFinPlace E}
     (g : GL n (LocField (w : FinPlace E))) :
     invTransposeGL (ofSplitPlace w.prop g).val = conjAtSplit w g :=
   rfl
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Moving a coset representative at a split place. Let the cosets modulo the level `levelGU n 𝔑`
 of `toFinGL y₀ * invTransposeGL u₀` and of `x` agree, and let `𝔑 ∉ star w` for the split place `w`.
 Then for some `c` at `w` and all `y : GL n E` and `g` at `w`, the cosets of
 `toFinGL (y * y₀) * invTransposeGL (u₀ * ofSplitPlace w (c * g))` and of
 `toFinGL y * (x * conjAtSplit w g)` agree. -/
-private lemma New.GaloisRep.exists_forall_mk_eq_mk_mul_conjAtSplit {E : Type} [Field E] [CMBase E]
+private lemma Selmer.GaloisRep.exists_forall_mk_eq_mk_mul_conjAtSplit {E : Type} [Field E] [CMBase E]
     {n : Type} [Fintype n] [DecidableEq n] [Nonempty n] {𝔑 : 𝓞 E} {y₀ : GL n E} {u₀ : Gf E n}
     {x : GL n (𝔸f E)}
     (h_coset : (⟦toFinGL y₀ * invTransposeGL u₀.val⟧ : GL n (𝔸f E) ⧸ levelGU n 𝔑) = ⟦x⟧)
@@ -86,6 +90,7 @@ private lemma New.GaloisRep.exists_forall_mk_eq_mk_mul_conjAtSplit {E : Type} [F
   rw [h_elt]
   exact mul_mem (inv_mem h_loc) h_mem
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Extension of a function `f` on `Gf E n`, on which rational unitary matrices act through `ξ`
 (`h_rat`) and which is invariant at level `𝔑` (`h_level`), to a function `φ` on `GL n (𝔸f E)`. `φ`
 agrees with `f` on `Gf E n` embedded by `invTransposeGL`, is right invariant under `levelGU n 𝔑`,
@@ -93,7 +98,7 @@ and vanishes off the definite frames (`IsSignedFrame x 1`: frames of totally pos
 rational forms). At each split place `w` with `𝔑 ∉ star w` and each `x`,
 `φ (y * x * conjAtSplit w g)` is `ξ y` of one linear map `L` applied to the translate of `f` by
 `ofSplitPlace w g`. -/
-lemma New.GaloisRep.exists_frame_extension {E : Type} [Field E] [CMBase E] {n W : Type} [Fintype n]
+lemma Selmer.GaloisRep.exists_frame_extension {E : Type} [Field E] [CMBase E] {n W : Type} [Fintype n]
     [DecidableEq n] [Nonempty n] [AddCommGroup W] [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
     {f : Gf E n → W} {𝔑 : 𝓞 E}
     (h_rat : ∀ y ∈ U (1 : Matrix n n E), ∃ c : Gf E n,
@@ -162,6 +167,7 @@ lemma New.GaloisRep.exists_frame_extension {E : Type} [Field E] [CMBase E] {n W 
         exact hx ⟨_, (hc y⁻¹ g⁻¹).trans (by simp [mul_assoc])⟩
       simp [hφ_zero h_none]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `f ≠ 0` on `Gf E n` take values in a finite-dimensional `W`, let rational unitary matrices
 act on `f` through `ξ`, let `f` be invariant at the neat level `𝔑`, and let some split place `w₀`
 have `𝔑 ∉ star w₀`. Then some nonzero `ψ` in `DefiniteForm 𝔑 ξ` exists. This means `ψ` is left
@@ -169,7 +175,7 @@ have `𝔑 ∉ star w₀`. Then some nonzero `ψ` in `DefiniteForm 𝔑 ξ` exis
 has a central character `ω` (the finite ideles of `QuadField d` act through `centralScalar` by `ω`),
 and at each split `w` with `𝔑 ∉ star w`, its translates are the images of those of `f` under one
 linear map `L`. -/
-lemma New.GaloisRep.exists_central_eigenform {E : Type} [Field E] [CMBase E] {d : ℕ}
+lemma Selmer.GaloisRep.exists_central_eigenform {E : Type} [Field E] [CMBase E] {d : ℕ}
     [HasQuadSubfield d E] {n W : Type} [Fintype n] [DecidableEq n] [Nonempty n] [AddCommGroup W]
     [Module ℂ W] [Module.Finite ℂ W] (ξ : Representation ℂ (GL n E) W) {f : Gf E n → W} (hf : f ≠ 0)
     {𝔑 : 𝓞 E} (h_neat : IsNeat n 𝔑) (w₀ : SplitFinPlace E) (hw₀ : 𝔑 ∉ (star w₀.val).asIdeal)
@@ -219,10 +225,11 @@ lemma New.GaloisRep.exists_central_eigenform {E : Type} [Field E] [CMBase E] {d 
   refine ⟨c.sum fun x r ↦ r • LinearMap.pi fun y ↦ L w hw (s x * y), fun g ↦ ?_⟩
   simp [ρ, funext_iff, Finsupp.sum, ← mul_assoc, h_central, hL_one w hw]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- A place `w` of `E` whose residue field has prime order and which does not contain `d` lies above
 a place of `QuadField d` with `IsSplitPrimeToDisc`: that place contains `betaK d - b` for an integer
 `b`, and this element is coprime to its conjugate. -/
-lemma New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm {E : Type} [Field E] [NumberField E]
+lemma Selmer.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm {E : Type} [Field E] [NumberField E]
     {d : ℕ}
     [HasQuadSubfield d E] {w : FinPlace E} (hq_prime : w.q.Prime) (hd_notMem : ↑d ∉ w.asIdeal) :
     IsSplitPrimeToDisc (w.below (QuadField d)) := by
@@ -244,12 +251,13 @@ lemma New.GaloisRep.isSplitPrimeToDisc_below_of_prime_norm {E : Type} [Field E] 
     star_mul', star_intCast, star_natCast]
   linear_combination (-2 * (c : 𝓞 (QuadField d))) * h_sq
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Rank and characteristic polynomials from a Hodge–Tate frame: if the image of `r` spans the
 diagonal matrices, `P w`, monic of degree `a`, kills `r` along `mostFrobenii E`, and `r` is
 good at the place of `ε` with the free jumps `e i` of `κ` among its jumps, then `r` has rank `a` and
 characteristic polynomials `P w` along `mostFrobenii E`: near `1` the cocharacter of the frame lies
 in the Zariski closure of the image of `r`, and `card_eq_and_charpoly_eq` applies. -/
-private lemma New.GaloisRep.card_eq_and_eventually_charpoly_eq_of_hasNoSmallRelations {ℓ : ℕ}
+private lemma Selmer.GaloisRep.card_eq_and_eventually_charpoly_eq_of_hasNoSmallRelations {ℓ : ℕ}
     {E : Type} {a b : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [NeZero a] (κ : Weight E) {P : FinPlace E → Polynomial (PadicAlgCl ℓ)} (r : GalRep ℓ E (Fin b))
     (hr : Continuous r)
@@ -311,6 +319,7 @@ private lemma New.GaloisRep.card_eq_and_eventually_charpoly_eq_of_hasNoSmallRela
     (nhds_one_le_map_nearOne _ h_twisted)
   simp [Function.uncurry]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- One representation from one for each embedding. Let `P w` be monic of degree `a` along the
 filter `mostFrobenii E` (each nonempty open set of the Galois group has a nonempty open part whose
 Frobenii have the property at almost all places).
@@ -320,7 +329,7 @@ those places and `F`, satisfies `IsSphericalAbove` with `OccursIn`: it is good a
 of `κ` at `τ₀` occur in `ρ`, and `P w` kills its geometric Frobenii. Then one continuous `r` of rank
 `a` has characteristic polynomial `P w` along `mostFrobenii E` and, eventually along `F`, exactly
 the jumps of `κ`. -/
-lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}
+lemma Selmer.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E : Type} {a : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a] (κ : Weight E)
     {P : FinPlace E → Polynomial (PadicAlgCl ℓ)}
     (h_monic : ∀ᶠ y : FrobeniusDatum E in mostFrobenii E,
@@ -359,9 +368,10 @@ lemma New.GaloisRep.exists_galRep_charpoly_eq_of_forall_embedding {ℓ : ℕ} {E
   have h_card_le : K.card ≤ (jumps κ a (RingHom.comp ιℓ.symm σ)).card := by simp [hK_card, jumps]
   rw [hK, Multiset.eq_of_le_of_card_le h_le h_card_le]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- The submonoid of the integers of `E` that lie in no place `u` with `G u` is disjoint from the
 place `w` exactly when `G w` holds. -/
-lemma New.GaloisRep.disjoint_iInf_primeCompl_iff {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma Selmer.GaloisRep.disjoint_iInf_primeCompl_iff {E : Type} [Field E] [NumberField E] [IsCMField E]
     (G : FinPlace E → Prop) (w : FinPlace E) :
     Disjoint (⨅ (u : FinPlace E) (_ : G u), u.asIdeal.primeCompl : Submonoid (𝓞 E)).carrier
         w.asIdeal ↔ G w := by
@@ -384,12 +394,13 @@ lemma New.GaloisRep.disjoint_iInf_primeCompl_iff {E : Type} [Field E] [NumberFie
     exact h_disj hy_notMem ((hy w).mpr rfl)
   · exact fun hG_w z hz ↦ hz w hG_w
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Let `ψ ≠ 0` lie in `DefiniteForm 𝔑 ξ`, with `𝔑 ≠ 0`, and let the ideles `x` of `QuadField d`
 act on `ψ` through the central scalars by `ω x` (`hψ_cen`). Let the scalar matrix of `x̄`, for `x`
 in `(QuadField d)ˣ`, act in `ξ` by `∏ s, s x ^ (-A s)` (`hξ_centre`). Then `(ω, A)` is an algebraic
 Hecke character of `QuadField d` (a member of `algHeckeChars`), and its base change to `E` is
 unramified at every place `w` with `IsSafe 𝔑 w`. -/
-lemma New.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type} [Field E]
+lemma Selmer.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type} [Field E]
     [CMBase E]
     [EmbeddedNumberField E] {d : ℕ} [HasQuadSubfield d E] {n W : Type} [Fintype n] [DecidableEq n]
     [Nonempty n] [AddCommGroup W] [Module ℂ W] {ξ : Representation ℂ (GL n E) W} {𝔑 : 𝓞 E}
@@ -403,7 +414,7 @@ lemma New.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type
         (∏ s : QuadField d →+* ℂ, s x ^ (-A s)) • 1) :
     ∃ hω : (ω.toHomUnits, Multiplicative.ofAdd A) ∈ algHeckeChars (QuadField d), ∀ w : FinPlace E,
       IsSafe 𝔑 w →
-      New.CharUnramifiedAt (AlgHeckeChar.baseChange (E := E)
+      ClassField.CharUnramifiedAt (AlgHeckeChar.baseChange (E := E)
         ⟨(ω.toHomUnits, Multiplicative.ofAdd A), hω⟩).val.1 w := by
   have hω_eq {x : (𝔸f (QuadField d))ˣ} {c : ℂ}
       (h : rightRegular ℂ (GL n (𝔸f E)) W (centralScalar x) ψ = c • ψ) : ω x = c :=
@@ -434,17 +445,19 @@ lemma New.GaloisRep.centralChar_mem_algHeckeChars_and_charUnramifiedAt {E : Type
     simpa [mem_intGL, ← map_inv, ite_mem, diagonal, star_eq_adeleMap, starRingEnd_apply] using
       h_unit.imp adeleNorm_mem_Ô adeleNorm_mem_Ô
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- The place `w₁` together with the places `u` of `S` or conjugate to a place of `S` such that
 the conjugate of the place of `QuadField d` below `u` is neither the place below `w₀` nor the
 place below `w'`. The seed construction takes a level that lies exactly in these places and in the
 places that contain an integer `N`. -/
-private noncomputable def New.GaloisRep.levelPlaces {E : Type} [Field E] [NumberField E]
+private noncomputable def Selmer.GaloisRep.levelPlaces {E : Type} [Field E] [NumberField E]
     [IsCMField E] (d : ℕ) [HasQuadSubfield d E] (S : Finset (FinPlace E)) (w₀ w₁ w' : FinPlace E) :
     Finset (FinPlace E) :=
   insert w₁ {u ∈ S ∪ S.image star |
     star (u.below (QuadField d)) ∉ [w₀.below (QuadField d), w'.below (QuadField d)]}
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- Each place in `insert w₁ S` or its conjugate lies in `levelPlaces d S w₀ w₁ w'`, written out:
 `w₁` together with the places `u` of `S` or conjugate to a place of `S` such that the conjugate
@@ -452,7 +465,7 @@ of the place below `u` is neither the place below `w₀` nor the place below `w'
 places below `w₀` and `w'` are split and not conjugate to each other, since the place below `w₀`
 contains `ℓ` (as `v`, the place of `ε`, does), hence so does its conjugate, and then `hw'`
 applies. -/
-private lemma New.GaloisRep.mem_or_star_mem_insert_filter_of_isSplitPrimeToDisc {ℓ : ℕ} {E : Type}
+private lemma Selmer.GaloisRep.mem_or_star_mem_insert_filter_of_isSplitPrimeToDisc {ℓ : ℕ} {E : Type}
     {d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [HasQuadSubfield d E] {S : Finset (FinPlace E)} {w₀ w₁ v w' : FinPlace E}
     (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
@@ -469,11 +482,12 @@ private lemma New.GaloisRep.mem_or_star_mem_insert_filter_of_isSplitPrimeToDisc 
   grind [IsSplitPrimeToDisc.isSplit_and_prime_q, natCast_mem_placeOfEmb, below_star,
     mem_star_place, star_natCast]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- Rational unitary matrices act on a form through its coefficient system. Let `f` be a form of
 weight `κ` on the unitary group, and let `ξ y` be the action of `ȳ` in weight `κ` for unitary `y`
 (`hξ`). Then every rational unitary `y` acts on `f` by left translation by
 `embFin (entryConj y)`, whose inverse transpose is `toFinGL y`. -/
-private lemma New.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field E] [CMType E]
+private lemma Selmer.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field E] [CMType E]
     {a : ℕ} {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
     (hf : f ∈ (stdSpace E (Fin a)).AlgebraicForm κ)
     {ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)}
@@ -488,11 +502,12 @@ private lemma New.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field
     erw [stdSpace_embFin]
     rfl
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- An embedding `s` of `E` that induces a safe place `w` (`IsSafe 𝔑 w`) restricts on `QuadField d`
 to the embedding given by `ε`, if `𝔑 ∈ w₀` and `v`, the place of `ε`, lies over the same place of
 `QuadField d` as `w₀`. Otherwise `s` restricts to its conjugate, and `w₀` would lie above the
 conjugate of the place below `w`, which a safe place forbids. -/
-private lemma New.GaloisRep.comp_algebraMap_eq_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ} [ThePrime ℓ]
+private lemma Selmer.GaloisRep.comp_algebraMap_eq_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {𝔑 : 𝓞 E} {w w₀ v : FinPlace E} (hw : IsSafe 𝔑 w)
     (h𝔑_w₀ : 𝔑 ∈ w₀.asIdeal)
@@ -509,6 +524,7 @@ private lemma New.GaloisRep.comp_algebraMap_eq_of_isSafe {ℓ : ℕ} {E : Type} 
   simpa [← hv_below, ← hs, ← hε, map_star_CM] using
     congrArg (fun z : ℂ ↦ ‖ιℓ z‖ < 1) (RingHom.congr_fun h x).symm
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- Galois representations from the cohomology of a PEL model: for PEL data `D` with neat level,
 `D.β = betaK d`, good at the safe places, a safe place `v`, and a multiset `J` of nonnegative
@@ -517,7 +533,7 @@ integers each occurring in weight `ν + 1` for `θ`, some continuous representat
 embedding `algebraMap E ℂ`, with no condition at the other embeddings, and the Hecke polynomial of
 `ιℓ ∘ θ w` kills its geometric Frobenius elements. The model lives over the localisation at the
 integers that lie in no safe place. -/
-private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
+private lemma Selmer.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)
     (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))
@@ -549,6 +565,7 @@ private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : �
     exists_model (ThetaNull.nonempty_universalFamily hM_le hR).some h_neat hD_β hD_good ν.succ
   exact X.exists_galois_rep h_neat M iInf₂_le θ J hJ_nonneg hJ_occurs
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- The level `𝔑` is prime to the places the local conditions ask for: if `𝔑` lies exactly in the
 places containing `N` and those of `levelPlaces d S w₀ w₁ w'`, `N` is prime to `w₀` and `w'`, and
@@ -556,7 +573,7 @@ places containing `N` and those of `levelPlaces d S w₀ w₁ w'`, `N` is prime 
 `IsSplitPrimeToDisc`, `v` and `star v` lie outside `S` with `v` over the place below `w₀`, and `w'`
 lies over that place too if `ℓ ∈ w'`, then `v`, and `w'` if `w'` and `star w'` lie outside `S`, are
 safe, `𝔑 ∉ star w₀`, and `𝔑` lies in `w₁` but not in `star w₁`. -/
-private lemma New.GaloisRep.isSafe_and_mem_of_mem_iff {ℓ : ℕ} {E : Type} {d : ℕ}
+private lemma Selmer.GaloisRep.isSafe_and_mem_of_mem_iff {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {S : Finset (FinPlace E)} {w₀ w₁ v w' : FinPlace E} {N : ℕ+} {𝔑 : 𝓞 E}
     (h𝔑_mem : ∀ w : FinPlace E,
@@ -577,12 +594,13 @@ private lemma New.GaloisRep.isSafe_and_mem_of_mem_iff {ℓ : ℕ} {E : Type} {d 
   simp [IsSafe, h𝔑_mem, levelPlaces]
   grind -ring -linarith [star_star, below_star, mem_star_place, star_natCast]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- A place `u` of `E` is safe for `𝔑` (`IsSafe`) if the place below it satisfies
 `IsSplitPrimeToDisc`, neither that place nor its conjugate lies below `w₁` or below a place of `S`,
 and it is prime to `N`; here `𝔑` lies exactly in the places that contain `N` and in those of
 `levelPlaces d S w₀ w₁ w'`. -/
-private lemma New.GaloisRep.isSafe_of_notMem_image_below {ℓ : ℕ} {E : Type} {d : ℕ}
+private lemma Selmer.GaloisRep.isSafe_of_notMem_image_below {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {S : Finset (FinPlace E)} {w₀ w₁ w' u : FinPlace E} {N : ℕ+} {𝔑 : 𝓞 E}
     (h𝔑_mem : ∀ w : FinPlace E,
@@ -596,12 +614,13 @@ private lemma New.GaloisRep.isSafe_of_notMem_image_below {ℓ : ℕ} {E : Type} 
   simp [IsSafe, h𝔑_mem, levelPlaces]
   grind -ring -linarith [star_star, below_star, mem_star_place, star_natCast]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- A place `w` that is safe for `𝔑` (`IsSafe`) lies outside `S`, and so does its conjugate, and
 `𝔑` lies in `w₀`. Here `𝔑` lies exactly in the places that contain `N` and in those of
 `levelPlaces d S w₀ w₁ w'`, each place of `insert w₁ S` or its conjugate lies in that set
 (`h_cover`), `w₀ ∈ S`, and `𝔑` is prime to the conjugate of `w₀`. -/
-private lemma New.GaloisRep.mem_and_notMem_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ}
+private lemma Selmer.GaloisRep.mem_and_notMem_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {S : Finset (FinPlace E)} {w₀ w₁ w' : FinPlace E} {N : ℕ+} {𝔑 : 𝓞 E}
     (h𝔑_mem : ∀ w : FinPlace E,
@@ -611,13 +630,14 @@ private lemma New.GaloisRep.mem_and_notMem_of_isSafe {ℓ : ℕ} {E : Type} {d :
     (w : FinPlace E) : IsSafe 𝔑 w → 𝔑 ∈ w₀.asIdeal ∧ w ∉ S ∧ star w ∉ S := by
   grind [levelPlaces, IsSafe, star_star, below_star]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 open Classical in
 /-- A principal level inside the stabiliser of `f`: if `f` has an open stabiliser and is fixed by
 the integral points trivial at `S ∋ w₀`, and each place of `insert w₁ S` or its conjugate lies in
 `levelPlaces d S w₀ w₁ w'`, then some multiple `𝔑` of `N` lies exactly in the places containing `N`
 and those of that set, and each `u` whose inverse transpose lies in `levelGU (Fin a) 𝔑` fixes `f`,
 is `≡ 1` modulo `w₀` and lies in `proIwahori` at `w₁`. -/
-private lemma New.GaloisRep.exists_levelGU_le_rightStabilizer {ℓ : ℕ} {E : Type} {d : ℕ}
+private lemma Selmer.GaloisRep.exists_levelGU_le_rightStabilizer {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {a : ℕ} {W : Type} {f : Gf E (Fin a) → W → ℂ}
     (hf_open : IsOpen ((rightStabilizer f : Subgroup (Gf E (Fin a))) : Set (Gf E (Fin a))))
@@ -639,11 +659,12 @@ private lemma New.GaloisRep.exists_levelGU_le_rightStabilizer {ℓ : ℕ} {E : T
     ⟨congrFun (hf_off k (hk.imp_right (by simp))), by simp [mem_trivialOn.mp hk.2, hS]⟩
   exact exists_levelGU_invTransposeGL_le H.isOpen' hH h_cover N
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- At a safe place `w`, the Hecke element `heckeSum` of index `j` acts on `ψ` by the eigenvalue
 `t w j` of `f` (`ht_eig`) times `ω` of the inverse of `uniformizerNorm w ^ j`: the linear maps `L`,
 with `L w hw f = ψ`, carry the local Hecke operator over from `f` (`hL`), and the central scalar
 acts through `ω` (`hψ_cen`). -/
-private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [Field E] [CMBase E]
+private lemma Selmer.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [Field E] [CMBase E]
     [EmbeddedNumberField E] [HasQuadSubfield d E] {n W : Type} [Fintype n] [DecidableEq n]
     [AddCommGroup W] [Module ℂ W] {𝔑 : 𝓞 E} {f : Gf E n → W}
     {ξ : Representation ℂ (GL n E) W} {ψ : GL n (𝔸f E) → W}
@@ -679,13 +700,14 @@ private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [
   rw [asAlgebraHom_heckeSum (w, j) hψ_mem.right, h_eig, map_smul, hψ_cen]
   simp [smul_smul]
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- The representation for one embedding. Under the hypotheses of
-`New.GaloisRep.exists_rep_of_cuspidal_type` other than the free jumps, for each complex embedding
+`Selmer.GaloisRep.exists_rep_of_cuspidal_type` other than the free jumps, for each complex embedding
 `τ₀` of `E` some continuous representation satisfies `IsSphericalAbove` at the places of the
 Frobenius data along `mostFrobenii E`, at `v`, and at `w'` if `w'` and its conjugate are outside
 `S`: the jumps of `κ` at `τ₀` occur among its jumps, with no condition at the other embeddings, and
 `ιℓ (P w)` kills its Frobenius elements. -/
-private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
+private lemma Selmer.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
     {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
     (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
@@ -816,6 +838,7 @@ private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ :
     Pi.single_apply]
   grind
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep in
 /-- A weak form of a case of the theorem on Galois representations attached to cohomological
 cuspidal forms, in odd rank `a`. Let `f` be a form of weight `κ` on the definite unitary group,
 spherical off `S` with Hecke polynomials `P` (`hP`), that transforms at a split place `w₀ ∈ S` by a
@@ -825,7 +848,7 @@ let `κ` have `a` free jumps `e i` at `ε` (`HasNoSmallRelations`). Then some co
 `a` has characteristic polynomials `ιℓ (P w)` along the filter `mostFrobenii E` and satisfies
 `IsSphericalAbove` with exactly the jumps of `κ` at a given place `w'` as in `hw'`, if `w'` and its
 conjugate lie outside `S`. -/
-lemma New.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]
+lemma Selmer.GaloisRep.exists_rep_of_cuspidal_type {ℓ : ℕ} {E : Type} {a d : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E]
     (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}

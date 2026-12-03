@@ -7,42 +7,42 @@ public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbert
 /-!
 # Decay, tail bounds and the L² model of the discrete series coefficient c_λ
 
-Let `G = New.USign ε` be the unitary group of `diag ε`, let `l = 2λ` be a parameter, and let
-`c_λ = New.HCParam.dsCoeff l` be its discrete series matrix coefficient. Norms of matrices are
-operator norms on Euclidean space, and `a_g = New.blockDiagPart ε g` is the block diagonal part of
+Let `G = MatrixAlgebra.USign ε` be the unitary group of `diag ε`, let `l = 2λ` be a parameter, and let
+`c_λ = DiscreteSeries.HCParam.dsCoeff l` be its discrete series matrix coefficient. Norms of matrices are
+operator norms on Euclidean space, and `a_g = MatrixAlgebra.blockDiagPart ε g` is the block diagonal part of
 `g`. When `l` has gap `h`, Fischer's inequality gives `|c_λ(g)|² |det a_g|^h ≤ 1`, and the lower
 bound `(‖g‖/2)² ≤ |det a_g|` turns this into polynomial decay of `c_λ`. The decay yields the
 realisation of the module `U(𝔤)c_λ` in `L²(G)`. The file also gives explicit Lipschitz and tail
-estimates for `l` with a big gap (`New.HCParam.HasLargeGap`) and entries bounded by `L`. Their
+estimates for `l` with a big gap (`DiscreteSeries.HCParam.HasLargeGap`) and entries bounded by `L`. Their
 constants are polynomial in `L`.
 
 ## Main definitions and results
 
-* `New.DiscreteSeries.norm_dsCoeff_le_pow`: if `l` has gap `h` (`New.HCParam.HasGap`) and `n` is
+* `DiscreteSeries.norm_dsCoeff_le_pow`: if `l` has gap `h` (`DiscreteSeries.HCParam.HasGap`) and `n` is
   nonempty, then |c_λ(g)| ≤ (2/‖g‖)^c for natural numbers c ≤ h.
-* `New.HCParam.DsModule`, `New.HCParam.dsAction`, `New.HCParam.dsGenerator`: the module, its
+* `DiscreteSeries.HCParam.DsModule`, `DiscreteSeries.HCParam.dsAction`, `DiscreteSeries.HCParam.dsGenerator`: the module, its
   `gl n`-action by right derivatives, and its generator, which is `K`-highest by
-  `New.isKHighest_dsGenerator`.
-* `New.exists_smear_dsCoeffSmooth_eq`: every element of the module is an average
+  `DiscreteSeries.isKHighest_dsGenerator`.
+* `DiscreteSeries.exists_smear_dsCoeffSmooth_eq`: every element of the module is an average
   ∫ α(y⁻¹) c_λ(g y) dy against a bump function α (a smearing of c_λ). This gives the decay bound
-  `New.HCParam.HasLargeGap.exists_decay_bound`.
-* `New.dsCoeff_schur_orthogonality`: Schur's product formula with the formal degree
-  `New.HCParam.formalDegree`.
-* `New.HCParam.HasLargeGap.toL2`: the embedding in `L²(G)`. The action is the derivative of right
-  translation (`New.HCParam.HasLargeGap.isDerivedAction_toL2`), and each function is its own matrix
+  `DiscreteSeries.HCParam.HasLargeGap.exists_decay_bound`.
+* `DiscreteSeries.dsCoeff_schur_orthogonality`: Schur's product formula with the formal degree
+  `DiscreteSeries.HCParam.formalDegree`.
+* `DiscreteSeries.HCParam.HasLargeGap.toL2`: the embedding in `L²(G)`. The action is the derivative of right
+  translation (`DiscreteSeries.HCParam.HasLargeGap.isDerivedAction_toL2`), and each function is its own matrix
   coefficient against the generator
-  (`New.HCParam.HasLargeGap.inner_toL2_dsGenerator_rightRegularL2`).
-* `New.HCParam.HasLargeGap.isUnitaryCasimirGe`: the induced inner product is invariant, and the
-  Casimir operator is at least `New.HCParam.casimirValue l`.
+  (`DiscreteSeries.HCParam.HasLargeGap.inner_toL2_dsGenerator_rightRegularL2`).
+* `DiscreteSeries.HCParam.HasLargeGap.isUnitaryCasimirGe`: the induced inner product is invariant, and the
+  Casimir operator is at least `DiscreteSeries.HCParam.casimirValue l`.
 
 Notions from other files:
-* `New.HCParam.IsKHighest`: a vector x of a gl_n-module is K-highest of weight ν if each E_aa acts
+* `DiscreteSeries.HCParam.IsKHighest`: a vector x of a gl_n-module is K-highest of weight ν if each E_aa acts
   on it by ν_a and the compact raising operators kill it.
-* `New.HCParam.dsCoeff`: the function c_λ(g) = Ξ(a, a⁻¹g) of a complex matrix g, with a the block
-  diagonal part of g and Ξ the normalised integral `New.HCParam.flenstedJensen`.
-* `New.HCParam.HasGap`: the entries of `l = 2λ` are distinct and congruent to `n − 1` mod 2, and
+* `DiscreteSeries.HCParam.dsCoeff`: the function c_λ(g) = Ξ(a, a⁻¹g) of a complex matrix g, with a the block
+  diagonal part of g and Ξ the normalised integral `DiscreteSeries.HCParam.flenstedJensen`.
+* `DiscreteSeries.HCParam.HasGap`: the entries of `l = 2λ` are distinct and congruent to `n − 1` mod 2, and
   `|λ_i − λ_j| ≥ h` whenever `ε_i ≠ ε_j`.
-* `New.HCParam.formalDegree`: for signs ε and l = 2λ, the reciprocal of the integral of |c_λ|² over
+* `DiscreteSeries.HCParam.formalDegree`: for signs ε and l = 2λ, the reciprocal of the integral of |c_λ|² over
   U(diag ε) for the Haar measure normalised by the compact dual.
 
 ## Relation to the literature
@@ -50,6 +50,11 @@ Notions from other files:
 Known; see `Representations.DiscreteSeries.Rigidity.HighestVectorsAndFiltration`,
 `Representations.DiscreteSeries.FlenstedJensen.PsiKTypes` and `AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel` for sources.
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
 
 @[expose] public section
 
@@ -65,7 +70,7 @@ variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
 
 /-- The action of U(diag ε) by right translation on the space of complex-valued L² functions on
 U(diag ε), as a homomorphism to bounded operators. -/
-noncomputable def New.rightRegularL2 :
+noncomputable def DiscreteSeries.rightRegularL2 :
     USign ε →* (USign ε →₂[volume] ℂ) →L[ℂ] USign ε →₂[volume] ℂ where
   -- Mathlib's action of `(USign ε)ᵐᵒᵖᵈᵐᵃ` on `L²`, as a bounded operator.
   toFun x := (DomMulAct.mk ∘ MulOpposite.op) x • 1
@@ -76,7 +81,7 @@ noncomputable def New.rightRegularL2 :
 /-- Right translation on L²(U(diag ε)) is a unitary representation: it is strongly continuous, the
 inner product is a hermitian, positive definite invariant form, and the operator norms are bounded
 (growth exponent `A = 0`). -/
-theorem New.isUnitaryRep_rightRegularL2 :
+theorem DiscreteSeries.isUnitaryRep_rightRegularL2 :
     IsUnitaryRep (A := 0) (rightRegularL2 (ε := ε)) (innerSL ℂ) := by
   -- Strong continuity: `g ↦ (· * g)` is continuous into the continuous self-maps of the group.
   let translate : C(USign ε, C(USign ε, USign ε)) :=
@@ -92,14 +97,14 @@ theorem New.isUnitaryRep_rightRegularL2 :
 
 end RegularRepL2
 
-namespace New
+namespace DiscreteSeries
 
 /-!
 ## The determinant of the block diagonal part a_g
 
-* `New.norm_det_blockDiagPart`: `|det a_g|` is the square of the absolute value of the minor on the
+* `DiscreteSeries.norm_det_blockDiagPart`: `|det a_g|` is the square of the absolute value of the minor on the
   indices of either sign; so the principal minor of g ∈ U(diag ε) on {i | ε i = σ}, for either sign
-  σ, is nonzero (`New.U.principalMinor_sign_ne_zero`).
+  σ, is nonzero (`MatrixAlgebra.U.principalMinor_sign_ne_zero`).
 -/
 
 section BlockDiagonalDet
@@ -127,8 +132,9 @@ theorem norm_det_blockDiagPart (σ : ℤˣ) (g : USign ε) :
         h_block (¬ε · = σ) (by simp +contextual [Int.units_ne_iff_eq_neg])]
     _ = ‖principalMinor g (ε · = σ)‖ ^ 2 := by simp [principalMinor_compl, sq]
 
+open MatrixAlgebra.U in
 @[simp]
-theorem U.principalMinor_sign_ne_zero (σ : ℤˣ) (g : USign ε) : principalMinor g (ε · = σ) ≠ 0 := by
+theorem _root_.MatrixAlgebra.U.principalMinor_sign_ne_zero (σ : ℤˣ) (g : USign ε) : principalMinor g (ε · = σ) ≠ 0 := by
   -- if the minor vanished, so would the determinant of the invertible matrix `blockDiagPart ε g`
   intro h_zero
   simpa [h_zero] using norm_det_blockDiagPart σ g
@@ -178,7 +184,7 @@ end BlockDiagonalDet
 /-!
 ## Decay bounds for c_λ
 
-* `New.norm_dsCoeff_sq_mul_det_pow_le_one`: if `l` has gap `h` (`New.HCParam.HasGap`), then
+* `DiscreteSeries.norm_dsCoeff_sq_mul_det_pow_le_one`: if `l` has gap `h` (`DiscreteSeries.HCParam.HasGap`), then
   |c_λ(g)|² · |det a_g|^c ≤ 1 for natural numbers c ≤ h.
 -/
 
@@ -297,9 +303,10 @@ theorem norm_dsCoeff_sq_mul_det_pow_le_one {h : ℕ} (hg : l.HasGap h) {c : ℕ}
     · exact (((h_int.comp_mul_left k).add h_int).div_const 2).div_const _
   grw [h_psi, div_pow, sq_sqrt hD_pos.le, one_pow, one_div_mul_cancel hD_pos.ne']
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries in
 /-- For nonempty n, a parameter l = 2λ of gap h, a natural number c ≤ h and g in U(diag ε):
 |c_λ(g)| ≤ (2/‖g‖)^c, with the operator norm. -/
-theorem DiscreteSeries.norm_dsCoeff_le_pow {h : ℕ} (hg : l.HasGap h) {c : ℕ} (hc : c ≤ h)
+theorem norm_dsCoeff_le_pow {h : ℕ} (hg : l.HasGap h) {c : ℕ} (hc : c ≤ h)
     (g : USign ε) [Nonempty n] : ‖l.dsCoeff g‖ ≤ (2 / ‖g.val.val‖) ^ c := by
   -- Use `(‖g‖ / 2)² ≤ |det a|`, `a` the block diagonal part of `g`, in the previous bound.
   have h_sq : (‖l.dsCoeff g‖ * (‖g.val.val‖ / 2) ^ c) ^ 2 ≤ 1 := by
@@ -309,18 +316,18 @@ theorem DiscreteSeries.norm_dsCoeff_le_pow {h : ℕ} (hg : l.HasGap h) {c : ℕ}
 
 end PsiDecay
 
-end New
+end DiscreteSeries
 
 /-!
 ## The module U(𝔤)c_λ and its L² model
 
-Conventions: `New.HCParam.HasLargeGap l A` is gap `500 n³ + A`; `K = U(diag ε) ∩ U(n)`; `casimirK 1`
+Conventions: `DiscreteSeries.HCParam.HasLargeGap l A` is gap `500 n³ + A`; `K = U(diag ε) ∩ U(n)`; `casimirK 1`
 (all signs equal) is the Casimir operator `Ω = ∑ E_ab E_ba` of `gl n`.
 -/
 
 section SchurOrthogonality
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory ComplexConjugate Complex DiscreteSeries GlModule InnerProductSpace Real
   Norms.L2Operator Submodule Lp simpleFunc MemLp
@@ -389,17 +396,18 @@ theorem isKHighest_dsGenerator (hg : l.HasGap h) :
   exact fderiv_eq_of_borel_equivariant ε h_diff.hasFDerivAt h_le h_sign (g * ·) h_equiv
     fun t ↦ by simp [mul_add, -smul_single]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries in
 /-- Let `l = 2λ` be a parameter of gap `h` for the signs `ε`: its entries are distinct and of the
 parity of `card n - 1`, and `|λ i - λ j| ≥ h` when `ε i ≠ ε j`. Then the function `c_λ = l.dsCoeff`
 satisfies `‖c_λ(g)‖ ≤ 1` for every `g` in `U(diag ε)`. -/
-theorem DiscreteSeries.norm_dsCoeff_le_one (hg : l.HasGap h) (g : USign ε) : ‖l.dsCoeff g‖ ≤ 1 := by
+theorem norm_dsCoeff_le_one (hg : l.HasGap h) (g : USign ε) : ‖l.dsCoeff g‖ ≤ 1 := by
   -- with exponent `0` the determinant factor is `1`
   simpa using norm_dsCoeff_sq_mul_det_pow_le_one hg (Nat.zero_le h) g
 
 /-! ### Smearing -/
 
 /-- Let n ≥ 1, let λ have gap 500n³+A, and let w be integrable on G = U(diag ε) with ∫_K
-conj(m_Λ(k)) w(k⁻¹g) dk = ∫_K |m_Λ|² · w(g) for all g (m_Λ = `New.weightMinors` of the lowest K-type
+conj(m_Λ(k)) w(k⁻¹g) dk = ∫_K |m_Λ|² · w(g) for all g (m_Λ = `MatrixAlgebra.weightMinors` of the lowest K-type
 Λ, and dk = `haarK ε` is the Haar measure of mass one on K = U(diag ε) ∩ U(n)).
 Then ∫ w(g)c_λ(xga) dg = c_λ(x) ∫ w(g)c_λ(ga) dg. -/
 theorem integral_mul_dsCoeff_translate [Nonempty n] (hg : l.HasLargeGap A) {w : USign ε → ℂ}
@@ -433,8 +441,8 @@ variable [Nonempty n]
 /-- Let the index type n be nonempty, and let l = 2λ have gap 500n³+A, where n is its cardinality.
 Every function f in U(𝔤)c_λ, the space generated by c_λ = `l.dsCoeff` under right derivatives, is a
 smearing of c_λ. That is, there is a smooth function β of compact support on U(diag ε) (an element
-of `New.DiscreteSeries.Bumps`) with f(g) = ∫ β(y⁻¹) c_λ(gy) dy for all g, which is
-`New.DiscreteSeries.smear` of c_λ applied to β. -/
+of `DiscreteSeries.Bumps`) with f(g) = ∫ β(y⁻¹) c_λ(gy) dy for all g, which is
+`DiscreteSeries.smear` of c_λ applied to β. -/
 theorem exists_smear_dsCoeffSmooth_eq (hg : l.HasLargeGap A) (f : l.DsModule) :
     ∃ β : Bumps ε, (smear l.dsCoeffSmooth.1) β = f.1 := by
   -- The range of `smear` is stable under `𝔤` (`rightDeriv_smear`), so it suffices that it
@@ -511,7 +519,7 @@ theorem exists_decay_bound (hg : l.HasLargeGap A) (f : l.DsModule) (c : ℕ)
 
 /-- For `n ≥ 1` and a natural number `c > 8 n²`, the function `g ↦ (2 / ‖g‖) ^ c` is integrable on
 `U(diag ε)`, where `‖g‖` is the operator norm. -/
-theorem _root_.New.integrable_two_div_norm_pow {c : ℕ} (hc : 8 * Fintype.card n ^ 2 < c) :
+theorem _root_.DiscreteSeries.integrable_two_div_norm_pow {c : ℕ} (hc : 8 * Fintype.card n ^ 2 < c) :
     Integrable fun g : USign ε ↦ (2 / ‖(g : Matrix n n ℂ)‖) ^ c := by
   simpa using (integral_decay_le volume (j := .id (USign ε)) .monoidHom_id hc 1).1
 
@@ -547,14 +555,14 @@ theorem memLp (hg : l.HasLargeGap A) (f : l.DsModule) : MemLp f.val.val 2 := by
 `deg_λ` is positive; `deg_λ` is the reciprocal of the integral of `|c_λ|²` over `U(diag ε)` for the
 Haar measure `haarU`. -/
 @[simp]
-lemma _root_.New.formalDegree_pos (hg : l.HasLargeGap A) : 0 < l.formalDegree := by
+lemma _root_.DiscreteSeries.formalDegree_pos (hg : l.HasLargeGap A) : 0 < l.formalDegree := by
   -- the inverse is the integral of `|c_λ|²`, which is continuous, nonnegative and `1` at `1`
   exact inv_pos.2 (integral_pos_of_integrable_nonneg_nonzero (x := 1) (by fun_prop)
     (hg.memLp l.dsGenerator).norm.integrable_sq (fun _ ↦ sq_nonneg _) (by simp))
 
 /-- Let `l = 2λ` be a parameter for the signs `ε` with gap `500 n³ + A` (`HasLargeGap`), and let
 `C ≤ A + 1` be a natural number. Then `g ↦ e_λ g * ‖g‖ ^ C` is integrable on the unitary group
-`U(diag ε)`. Here `e_λ = deg_λ · conj c_λ` is `New.HCParam.dsKernel` and `‖g‖` is the operator
+`U(diag ε)`. Here `e_λ = deg_λ · conj c_λ` is `DiscreteSeries.HCParam.dsKernel` and `‖g‖` is the operator
 norm. -/
 theorem integrable_dsKernel_mul_norm_pow (hg : l.HasLargeGap A) (C : ℕ) (hC : C ≤ A + 1) :
     Integrable fun g : USign ε ↦ l.dsKernel g * (‖(g : Matrix n n ℂ)‖ : ℂ) ^ C := by
@@ -565,7 +573,7 @@ theorem integrable_dsKernel_mul_norm_pow (hg : l.HasLargeGap A) (C : ℕ) (hC : 
 /-- Schur orthogonality: for n ≥ 1, `l = 2λ` a parameter for ε of gap 500n³+A, and x, a in U(diag
 ε), deg_λ ∫ c_λ(xya) conj(c_λ(y)) dy = c_λ(x)c_λ(a). Here c_λ is `dsCoeff`, dy is the Haar measure
 `volume` on U(diag ε), and deg_λ is the formal degree, the reciprocal of ∫ |c_λ|² dy. -/
-theorem _root_.New.dsCoeff_schur_orthogonality (hg : l.HasLargeGap A) (x a : USign ε) :
+theorem _root_.DiscreteSeries.dsCoeff_schur_orthogonality (hg : l.HasLargeGap A) (x a : USign ε) :
     l.formalDegree * ∫ y : USign ε, l.dsCoeff (x * y * a :) * conj (l.dsCoeff y) =
       l.dsCoeff x * l.dsCoeff a := by
   -- `integral_mul_dsCoeff_translate` for the weight `g ↦ c_λ(g⁻¹) = conj (c_λ(g))`
@@ -593,7 +601,7 @@ def toL2 (hg : l.HasLargeGap A) : l.DsModule →ₗ[ℂ] USign ε →₂[volume]
 omit [Nonempty n] in
 /-- For square integrable functions `w` and `z` on `U(diag ε)`, the inner product in `L²` of `w`
 with the right translate of `z` by `x` is `∫ g, z (g * x) * conj (w g)`. -/
-theorem _root_.New.inner_toLp_rightRegularL2_toLp {w z : USign ε → ℂ} (hw : MemLp w 2)
+theorem _root_.DiscreteSeries.inner_toLp_rightRegularL2_toLp {w z : USign ε → ℂ} (hw : MemLp w 2)
     (hz : MemLp z 2) (x : USign ε) :
     ⟪hw.toLp w, rightRegularL2 x (hz.toLp z)⟫_ℂ = ∫ g : USign ε, z (g * x) * conj (w g) :=
   integral_congr_ae (hw.coeFn_toLp.comp₂ _ (AEEqFun.coeFn_mk ..))
@@ -734,22 +742,22 @@ theorem isUnitaryCasimirGe (hg : l.HasLargeGap A) : IsUnitaryCasimirGe l l.dsAct
 
 end HCParam.HasLargeGap
 
-end New
+end DiscreteSeries
 
 end SchurOrthogonality
 
 /-!
 ## Lipschitz and tail bounds for c_λ
 
-* `New.norm_dsCoeff_sub_le`: the Lipschitz bound for `c_λ` under right translation.
-* `New.measure_ball_le_integral_dsCoeff`: since `‖c_λ‖ ≥ 1 / 2` on a small ball about `1`
-  (`New.half_le_norm_dsCoeff`), a covering argument bounds the measure of a ball of radius `r` in
-  terms of `∫ ‖c_λ‖ ^ 2`, on any group with a homomorphism to `New.USign ε`.
-* `New.integral_formalDegree_mul_two_div_norm_pow_le`: the resulting bound for the integral of
+* `DiscreteSeries.norm_dsCoeff_sub_le`: the Lipschitz bound for `c_λ` under right translation.
+* `DiscreteSeries.measure_ball_le_integral_dsCoeff`: since `‖c_λ‖ ≥ 1 / 2` on a small ball about `1`
+  (`DiscreteSeries.half_le_norm_dsCoeff`), a covering argument bounds the measure of a ball of radius `r` in
+  terms of `∫ ‖c_λ‖ ^ 2`, on any group with a homomorphism to `MatrixAlgebra.USign ε`.
+* `DiscreteSeries.integral_formalDegree_mul_two_div_norm_pow_le`: the resulting bound for the integral of
   `l.formalDegree * (2 / ‖g‖) ^ c`.
 -/
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory Fintype Ring Real unitInterval DiscreteSeries Norms.L2Operator U GlModule
 
@@ -850,7 +858,7 @@ theorem norm_dsCoeff_sub_le [hg : l.HasLargeGap B] (hL : ∀ a : n, |l a| ≤ L)
     (fun t ht ↦ (hD t ht).hasDerivWithinAt) D_le zero_mem one_mem
 
 /-- Let `l` have gap 500n³+B, all |l_a| ≤ L, and β ≥ n + L + 1, where n = card n. If g in
-`New.USign ε` satisfies ‖g − 1‖ ≤ (200 β⁵)⁻¹ in the operator norm, then ‖c_λ(g)‖ ≥ 1/2. -/
+`MatrixAlgebra.USign ε` satisfies ‖g − 1‖ ≤ (200 β⁵)⁻¹ in the operator norm, then ‖c_λ(g)‖ ≥ 1/2. -/
 theorem half_le_norm_dsCoeff [hg : l.HasLargeGap B] (hL : ∀ a : n, |l a| ≤ L) {β : ℝ}
     (hβ : card n + L + 1 ≤ β) {g : USign ε} (hg_near : ‖g.val.val - 1‖ ≤ (200 * β ^ 5)⁻¹) :
     2⁻¹ ≤ ‖l.dsCoeff g‖ := by
@@ -899,7 +907,7 @@ theorem integrable_formalDegree_mul_two_div_norm_pow (l : HCParam ε) {c : ℕ}
 /-- Let n = `card n` ≥ 1, and let `l = 2λ` be a parameter of gap `500 n³ + B`: its entries are
 distinct and congruent to n - 1 mod 2, and |λ i - λ j| ≥ 500 n³ + B whenever ε i ≠ ε j. Suppose all
 `|l a| ≤ L` and `c > 8 n²` is a natural number. Then the integral of `deg_λ * (2 / ‖g‖) ^ c` over
-`U(diag ε)`, for its `volume` `New.haarU`, is at most `8 (2000 (n + L + 1)⁶) ^ (2 n²) 2 ^ c`, where
+`U(diag ε)`, for its `volume` `DiscreteSeries.haarU`, is at most `8 (2000 (n + L + 1)⁶) ^ (2 n²) 2 ^ c`, where
 `deg_λ = l.formalDegree` is the reciprocal of the integral of |c_λ|² = |`l.dsCoeff`|² for that same
 measure. -/
 theorem integral_formalDegree_mul_two_div_norm_pow_le [hg : l.HasLargeGap B]
@@ -941,6 +949,6 @@ theorem integral_tail_le [hg : l.HasLargeGap B] (hL : ∀ a : n, |l a| ≤ L) (c
   ⟨integrable_formalDegree_mul_two_div_norm_pow l hc,
     integral_formalDegree_mul_two_div_norm_pow_le hL hc⟩
 
-end New
+end DiscreteSeries
 
 end

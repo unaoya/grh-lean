@@ -71,6 +71,8 @@ Related work: Petersson, Über die Entwicklungskoeffizienten der automorphen For
 trace formula for GSp(4), 2025.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -83,7 +85,7 @@ namespace New.Data
 ## Bessel systems at the real places
 
 The Bessel function at each real place is built at a stationary point given by
-`New.DiscreteSeries.IsSteep.stationaryBesselPoint`.
+`DiscreteSeries.IsSteep.stationaryBesselPoint`.
 -/
 
 section BesselSystemExists

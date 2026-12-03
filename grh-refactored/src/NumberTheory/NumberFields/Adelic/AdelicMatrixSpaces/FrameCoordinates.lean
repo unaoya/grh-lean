@@ -4,11 +4,13 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 
 /-! # Coordinates of a rational vector in a finite adelic frame -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 open NumberField Matrix
 
@@ -20,6 +22,6 @@ from `Eⁿ` to `n`-tuples of finite adeles. -/
 def frameCoords : (n → E) →ₗ[E] n → 𝔸f E :=
   g⁻¹.1.mulVecLin.restrictScalars E ∘ₗ (Algebra.linearMap E (𝔸f E)).compLeft n
 
-end New.Variety
+end NumberFields.Variety
 
 end

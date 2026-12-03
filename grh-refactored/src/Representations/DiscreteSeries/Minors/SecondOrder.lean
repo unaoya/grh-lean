@@ -26,13 +26,17 @@ Notions from other files:
 See `Representations.DiscreteSeries.LaplaceMethod` for related work.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
 open Matrix Norms.Frobenius Complex
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open MatrixAlgebra.DiscreteSeries
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {Q A A₁ A₂ A₃ L L' M S S' Y Y' : Matrix n n ℂ}
   {δ ζ ρ ρ' : ℝ}
@@ -641,6 +645,7 @@ theorem det_one_add_proj_mul_eq_exp (hQ : IsStarProjection Q) (hδ : δ ≤ 1 / 
           norm_num
       _ ≤ 10 ^ 4 * δ * ζ ^ 2 := by nlinarith [mul_nonneg hδ_nonneg (sq_nonneg ζ)]
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end

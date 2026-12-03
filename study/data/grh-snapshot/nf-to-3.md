@@ -1,6 +1,6 @@
 ## grh-snapshot：正規形から ③ jet の付値 ≥ s_fin
 
-評価の頂点 `New.Parameters.norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:185）。閉包（New の部分。正規形の存在定理と定義は箱）：1 宣言。そのうち**正規形の側** 0（箱を含む）、**ほかの入力** 1。正規形の側が直接使うほかの入力（入口）0。
+評価の頂点 `CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:195）。閉包（New の部分。正規形の存在定理と定義は箱）：1 宣言。そのうち**正規形の側** 0（箱を含む）、**ほかの入力** 1。正規形の側が直接使うほかの入力（入口）0。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 

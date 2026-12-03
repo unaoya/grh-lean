@@ -8,8 +8,8 @@ public import GaloisRepresentations.Existence.Shimura.ThetaModuli.PELThetaTori
 # Good reduction of theta tori from shift bounds on kernels of multiplications
 
 The file gives a criterion for the main condition of good reduction of a torus `V / L` with
-multiplications `New.ThetaTori.IsHermitianAction`. The condition
-(`New.ThetaTori.HasMultiplicativeNorm`) is that the sup norm of sizes of theta functions is
+multiplications `Existence.ThetaTori.IsHermitianAction`. The condition
+(`Existence.ThetaTori.HasMultiplicativeNorm`) is that the sup norm of sizes of theta functions is
 multiplicative at the valuation `v`. The tool is a shift bound: `A.HasShiftBound v w C` (`w` has
 the constant `C` in degree `A`) says `φ y ^ 2 ≤ C * ⨆ x, φ x * φ (x + w)` for all sizes `φ` of theta
 functions of degree `A` and all torsion points `y`. Constants are obtained on the kernels of
@@ -17,23 +17,23 @@ multiplications `c` and descend along `c`, which gives multiplicativity.
 
 ## Main definitions and results
 
-* `New.ThetaTori.IsHermitianAction.hasShiftBound_one_of_ker`: under arithmetic conditions on `c`,
+* `Existence.ThetaTori.IsHermitianAction.hasShiftBound_one_of_ker`: under arithmetic conditions on `c`,
   its kernel has the constant `1`.
-* `New.ThetaTori.IsHermitianAction.hasShiftBound_of_torsionAction`,
-  `New.ThetaTori.IsHermitianAction.eventually_hasShiftBound`: a constant descends along `c`; some
+* `Existence.ThetaTori.IsHermitianAction.hasShiftBound_of_torsionAction`,
+  `Existence.ThetaTori.IsHermitianAction.eventually_hasShiftBound`: a constant descends along `c`; some
   constant exists.
-* `New.ThetaTori.IsHermitianAction.hasMultiplicativeNorm_of_frequently_hasShiftBound`: if such `c`
-  have arbitrarily small inverses, `New.ThetaTori.HasMultiplicativeNorm` holds.
-* `New.ThetaTori.hasMultiplicativeNorm_of_expanding`: the multiplicative norm from arithmetic
+* `Existence.ThetaTori.IsHermitianAction.hasMultiplicativeNorm_of_frequently_hasShiftBound`: if such `c`
+  have arbitrarily small inverses, `Existence.ThetaTori.HasMultiplicativeNorm` holds.
+* `Existence.ThetaTori.hasMultiplicativeNorm_of_expanding`: the multiplicative norm from arithmetic
   conditions on `R`, `B` and `p`.
-* `New.ThetaTori.ThetaTorus.hasGoodReduction_and_val_card_eq_one`: let `v` be a valuation on `ℂ`
+* `Existence.ThetaTori.ThetaTorus.hasGoodReduction_and_val_card_eq_one`: let `v` be a valuation on `ℂ`
   whose valuation ring receives `𝓞 E` compatibly with `Φ v₀`, over a prime that is good for `D`.
   Then a theta torus has good reduction for `v`, and the order of `D.dualTorsion` is a unit.
 
 Notions from other files:
-* `New.ThetaTori.IsHermitianAction.multiplier`: The canonical multiplier x ↦ exp(πi E(βx, x)) of the
+* `Existence.ThetaTori.IsHermitianAction.multiplier`: The canonical multiplier x ↦ exp(πi E(βx, x)) of the
   hermitian data, where E is the Riemann form of B.
-* `New.ThetaTori.HasGoodReduction`: a polarisation whose dual lattice is mapped into the lattice by
+* `Existence.ThetaTori.HasGoodReduction`: a polarisation whose dual lattice is mapped into the lattice by
   a `v`-unit, a level `r > 1` that is a `v`-unit, and a multiplicative sup norm of theta functions
   on the torsion points.
 
@@ -54,15 +54,21 @@ abelian varieties (notes), Prop. 6.3, after Serre and Tate, Ann. of Math. 88 (19
 
 Conventions: `h.normShift x` is translation of functions by `x` with the factor of automorphy of
 `B`, divided by the multiplier `h.multiplier x`; `h.MulKernel c` is `c⁻¹ L / L`. The size
-`New.ThetaTori.LatticeForm.sizeAt` of `f` at a torsion point `x` is `v (exp (-B x x / 2) * f x)`.
-`New.ThetaTori.LatticeForm.sizes` is the set of sizes of theta functions of a given degree `B`, for
-every multiplier `χ` such that `(B, χ)` is of ample type (`New.ThetaTori.IsAmpleType`:
+`ThetaFunction.ThetaTori.LatticeForm.sizeAt` of `f` at a torsion point `x` is `v (exp (-B x x / 2) * f x)`.
+`ThetaFunction.ThetaTori.LatticeForm.sizes` is the set of sizes of theta functions of a given degree `B`, for
+every multiplier `χ` such that `(B, χ)` is of ample type (`Existence.ThetaTori.IsAmpleType`:
 Appell–Humbert data with positive Riemann form, `χ` of finite order on `L`).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace Existence.ThetaTori
+end Existence.ThetaTori
+
 @[expose] public section
 
-namespace New.ThetaTori.IsHermitianAction
+namespace Existence.ThetaTori.IsHermitianAction
+open NumberFields.ThetaTori ThetaFunction.ThetaTori
 
 open MeasureTheory Complex NNReal Function Finset LinearMap Ideal Filter FiniteDimensional
 
@@ -812,6 +818,7 @@ lemma hasMultiplicativeNorm_of_frequently_hasShiftBound
     (bddAbove_of_mem_sizes hψ)).antisymm (iSup_mul_iSup_le fun x y ↦ ?_)
   simpa using mul_le_iSup_of_hasShiftBound hφ hψ (h_one (y - x - 0) (A + A'))
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- The multiplicative norm from expanding multiplications. Let `R`, a domain of characteristic zero
 and finite over ℤ, act on `V / L` with the hermitian data `h`. Let `p` be a prime with `v p < 1`,
 and let `n`, prime to `p`, map the dual lattice of `B` into `L`. Suppose every neighbourhood of `0`
@@ -819,7 +826,7 @@ holds a right inverse of `F c` for some `c ∈ R` that is not a unit, is prime t
 power of `p` and has `v (det (F (star c))) = 1`. Then `V / L` has good reduction at `v` in analytic
 form. For any degrees and any sizes φ, ψ of twisted theta functions f, g of those degrees, the sup
 norm (on torsion points) of φψ, the size of fg, is the product of the sup norms. -/
-lemma _root_.New.ThetaTori.hasMultiplicativeNorm_of_expanding [CharZero R] {n p : ℕ} (hn : ¬p ∣ n)
+lemma _root_.Existence.ThetaTori.hasMultiplicativeNorm_of_expanding [CharZero R] {n p : ℕ} (hn : ¬p ∣ n)
     (h_dual : ∀ a ∈ B.dualLattice, n • a ∈ L) (hp : p.Prime) (hv : v p < 1)
     (h_expand : ∃ᶠ e : V →L[ℂ] V in nhds 0, ∃ (c : R) (k : ℕ),
       (∀ x : V, F c (e x) = x) ∧
@@ -873,18 +880,19 @@ lemma _root_.New.ThetaTori.hasMultiplicativeNorm_of_expanding [CharZero R] {n p 
   exact (h.nsmul hi0).hasShiftBound_one_of_ker rfl h_dual_pow h_dual_pow_star h_ne_star hp hv
     h_det_pow h_pos (by grind [map_mem]) h_cop_pow hy_p
 
-end New.ThetaTori.IsHermitianAction
+end Existence.ThetaTori.IsHermitianAction
 
 /-! ## Good reduction of a theta torus over a good prime -/
 
 section ArcReduction
 
 open NumberField IsLocalRing Valuation LinearMap Ideal IsPrime valuationSubring
-  New.ThetaTori.PeriodMap
+  Existence.ThetaTori.PeriodMap
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- The average `(x.automorphyForm + i^* x.automorphyForm) / 2` of the form of the theta torus `x`
 over multiplication by `i` has the same Riemann form as `x.automorphyForm`. -/
-private lemma New.ThetaTori.ThetaTorus.riemannForm_smul_add_pullForm {E : Type} [Field E]
+private lemma Existence.ThetaTori.ThetaTorus.riemannForm_smul_add_pullForm {E : Type} [Field E]
     [CMBase E] {V : Type} [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)}
     {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V) :
     riemannForm ((2⁻¹ : ℂ) • (x.automorphyForm + x.automorphyForm.pullForm (Complex.I • 1))) =
@@ -893,10 +901,11 @@ private lemma New.ThetaTori.ThetaTorus.riemannForm_smul_add_pullForm {E : Type} 
   simp [riemannForm, re_symm]
   ring
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- The average `(x.automorphyForm + i^* x.automorphyForm) / 2` of the form of the theta torus `x`
 over multiplication by `i` is a hermitian form for the action `x.intAction` of `𝓞 E`, with
 `β = D.β`. -/
-private lemma New.ThetaTori.ThetaTorus.isHermitianAction_smul_add_pullForm {E : Type} [Field E]
+private lemma Existence.ThetaTori.ThetaTorus.isHermitianAction_smul_add_pullForm {E : Type} [Field E]
     [CMBase E] {V : Type} [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)}
     {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V) :
     IsHermitianAction x.periodLattice ((2⁻¹ : ℂ) •
@@ -912,11 +921,12 @@ private lemma New.ThetaTori.ThetaTorus.isHermitianAction_smul_add_pullForm {E : 
     exact x.isAppellHumbert_periodLattice.le_dualLattice
   star_eq_one_sub := D.star_beta
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- Let `ρ` map `𝓞 E` into the valuation ring of `v`, agreeing with `Φ v₀`, and let the prime of
 `𝓞 E` below the maximal ideal of the valuation ring be good for `D`. Then the theta torus `x` has
-good reduction for `v` (`New.ThetaTori.HasGoodReduction` for `x.automorphyForm`, `x.multiplier` and
+good reduction for `v` (`Existence.ThetaTori.HasGoodReduction` for `x.automorphyForm`, `x.multiplier` and
 `D.paddedNorm`), and the order of `D.dualTorsion` has valuation `1`. -/
-lemma New.ThetaTori.ThetaTorus.hasGoodReduction_and_val_card_eq_one {E : Type} [Field E] [CMBase E]
+lemma Existence.ThetaTori.ThetaTorus.hasGoodReduction_and_val_card_eq_one {E : Type} [Field E] [CMBase E]
     {V : Type} [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)}
     {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V) {v : Valuation ℂ NNReal}
     {ρ : 𝓞 E →+* v.valuationSubring} (hρ : ∀ c : 𝓞 E, ρ c = Φ v₀ c.val)

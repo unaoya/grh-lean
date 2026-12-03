@@ -7,10 +7,10 @@ public import NumberTheory.NumberFields.ClassField.Places.SUnitsAndClassNumber
 /-!
 # Theta functions of a CM elliptic curve: Weierstrass equation and spanning monomials
 
-Let `C : New.CMLattice d` be a CM datum with lattice Λ, point t of order two and constant a₁. Let
+Let `C : ThetaFunction.CMLattice d` be a CM datum with lattice Λ, point t of order two and constant a₁. Let
 H(l, z) = π l̄ z / area(Λ), and let σ be the sigma function of Λ. Let θ be the twisted translate of
-σ by t with θ(0) = 1 and multiplier χ = `New.CMLattice.multiplier`. Write x(z) = ℘(z + t) − ℘(t),
-y(z) = ½(℘′(z + t) − a₁x(z)) and G = `New.CMLattice.translatedYThetaCube`; `New.CMLattice.sections`
+σ by t with θ(0) = 1 and multiplier χ = `ThetaFunction.CMLattice.multiplier`. Write x(z) = ℘(z + t) − ℘(t),
+y(z) = ½(℘′(z + t) − a₁x(z)) and G = `ThetaFunction.CMLattice.translatedYThetaCube`; `ThetaFunction.CMLattice.sections`
 m is the space of theta functions for Λ, the form mH and χ^m. The file proves an addition formula
 for θ and the Weierstrass equation for x, y and for σ², θ, G, shows that the monomials θ^a σ^{2b}
 G^c with c ≤ 1 span the sections of each degree, and transfers the identities to the Taylor series
@@ -18,33 +18,33 @@ of x and y at 0.
 
 ## Main definitions and results
 
-* `New.CMLattice.theta_add_mul_theta_sub`, `New.CMLattice.theta_sq`: the addition formula for
+* `ThetaFunction.CMLattice.theta_add_mul_theta_sub`, `ThetaFunction.CMLattice.theta_sq`: the addition formula for
   θ(z + w)θ(z − w) with z off t + Λ, and θ² = (℘ − ℘(t))σ² off Λ.
-* `New.CMLattice.deriv_translatedX_sq`, `New.CMLattice.weierstrass_equation`,
-  `New.CMLattice.deriv_translatedY_eq`: off t + Λ, x′² = x(4x² + a₁²x + 4), y² + a₁xy = x³ + x and
+* `ThetaFunction.CMLattice.deriv_translatedX_sq`, `ThetaFunction.CMLattice.weierstrass_equation`,
+  `ThetaFunction.CMLattice.deriv_translatedY_eq`: off t + Λ, x′² = x(4x² + a₁²x + 4), y² + a₁xy = x³ + x and
   y′ = 1 + 3x² − a₁y.
-* `New.CMLattice.translatedYThetaCube_sq_add`: G² + a₁σ²θG = σ⁶ + σ²θ⁴ everywhere.
-* `New.CMLattice.comp_mul_mem_sections`, `New.CMLattice.twistedTranslate_comp_mem`: for d a
+* `ThetaFunction.CMLattice.translatedYThetaCube_sq_add`: G² + a₁σ²θG = σ⁶ + σ²θ⁴ everywhere.
+* `ThetaFunction.CMLattice.comp_mul_mem_sections`, `ThetaFunction.CMLattice.twistedTranslate_comp_mem`: for d a
   prime ≡ 7 mod 8, sections pull back along isogenies z ↦ az, and z ↦ (T_uθ)(δ̄z) is a section of
   degree N when z ↦ δ̄z is a degree-N isogeny of C to itself and δu lies in Λ.
-* `New.CMLattice.sectionQuotient_spec`: division by a section z ↦ (T_uθ)(az) with a ≠ 0,
+* `ThetaFunction.CMLattice.sectionQuotient_spec`: division by a section z ↦ (T_uθ)(az) with a ≠ 0,
   where T_u = `D.twistedTranslate 1 u` and θ belong to a CM datum D. The zeros of such a section are
-  simple (`New.CMLattice.deriv_twistedTranslate_theta_comp_mul_ne_zero`).
-* `New.CMLattice.monomialDeg`, `New.CMLattice.monomialSection`: the degree a + 2b + 3c of a triple
+  simple (`ThetaFunction.CMLattice.deriv_twistedTranslate_theta_comp_mul_ne_zero`).
+* `ThetaFunction.CMLattice.monomialDeg`, `ThetaFunction.CMLattice.monomialSection`: the degree a + 2b + 3c of a triple
   (a, b, c) and the monomial θ^a σ^{2b} G^c.
-* `New.CMLattice.sections_le_span_monomialSection`: the monomials with c ≤ 1, a + 2b + 3c = m (the
-  triples in `New.CMLattice.spanningExponents` m) span the sections of degree m.
+* `ThetaFunction.CMLattice.sections_le_span_monomialSection`: the monomials with c ≤ 1, a + 2b + 3c = m (the
+  triples in `ThetaFunction.CMLattice.spanningExponents` m) span the sections of degree m.
 
 Notions from other files:
-* `New.CMLattice`: A lattice `Λ` stable under the integers of `ℚ(√-d)`, with a point `t` of order
+* `ThetaFunction.CMLattice`: A lattice `Λ` stable under the integers of `ℚ(√-d)`, with a point `t` of order
   two modulo `Λ` such that `ω t`, `ω̄ t ∉ Λ` for `ω = (1 + √-d) / 2`, scaled so that `℘''(t) = 2`,
   and a square root `a₁` of `12 ℘(t)`. The conditions on `ℚ(√-d)` and `ω` are void for `d = 0`.
 * `PeriodPair.σ`: the sigma function of the lattice, a chosen odd theta function for the form H and
-  the multiplier `New.sigmaSign`, with derivative 1 at 0.
-* `New.sigmaSign`: The multiplier of σ: 1 at w if w/2 lies in Λ, and −1 otherwise.
-* `New.IsAppellHumbert` B χ, for a form B on a lattice L: Re B is symmetric, and on L one has
+  the multiplier `ThetaFunction.sigmaSign`, with derivative 1 at 0.
+* `ThetaFunction.sigmaSign`: The multiplier of σ: 1 at w if w/2 lies in Λ, and −1 otherwise.
+* `ThetaFunction.IsAppellHumbert` B χ, for a form B on a lattice L: Re B is symmetric, and on L one has
   |χ| = 1 and χ(l + m) = χ(l)χ(m)·exp(πi E(m, l)), E the Riemann form of B.
-* `New.CMLattice.translatedYThetaCube`: The entire function G = σ·(σ′θ − σ·(θ′ + ½a₁θ)), written as
+* `ThetaFunction.CMLattice.translatedYThetaCube`: The entire function G = σ·(σ′θ − σ·(θ′ + ½a₁θ)), written as
   a pointwise product of functions.
 
 ## Relation to the literature
@@ -54,13 +54,15 @@ equation and the elliptic functions with poles at one point are classical. See `
 for the sigma function used here and for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section CurveTheta
 
 open Complex PeriodPair ComplexConjugate Set
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 variable {d : ℕ} (C : CMLattice d) {z : ℂ}
 
@@ -400,7 +402,7 @@ lemma sigma_sq_eq_and_translatedYThetaCube_eq (z : ℂ) (hz : z + C.t ∉ C.Λ) 
   ⟨C.sigma_sq_eq_translatedX_mul_theta_sq hz,
     C.translatedYThetaCube_eq_translatedY_mul_theta_cube hz⟩
 
-/-- For all complex z, G² + a₁σ²θG = σ⁶ + σ²θ⁴, where G = `New.CMLattice.translatedYThetaCube`. This
+/-- For all complex z, G² + a₁σ²θG = σ⁶ + σ²θ⁴, where G = `ThetaFunction.CMLattice.translatedYThetaCube`. This
 is the curve equation y² + a₁xy = x³ + x multiplied by θ⁶, with G in the role of yθ³. -/
 lemma translatedYThetaCube_sq_add (z : ℂ) :
     C.translatedYThetaCube z ^ 2 + C.a₁ * C.σ z ^ 2 * C.θ z * C.translatedYThetaCube z =
@@ -487,7 +489,7 @@ lemma mul_mem_or_mul_sub_t_mem (hz_quadGen : z = quadGen d ∨ z = conj (quadGen
   norm_num at h_split
 
 /-- Let d be a prime ≡ 7 mod 8. For z in Λ, the multiplier χ(z) is the canonical one
-`New.ThetaTori.canonicalMultiplier` for multiplication by ω̄, that is χ(z) = exp(πi E(ω̄z, z)), with
+`ThetaFunction.ThetaTori.canonicalMultiplier` for multiplication by ω̄, that is χ(z) = exp(πi E(ω̄z, z)), with
 ω = (1 + √−d)/2 and E the Riemann form of H. The linear map z ↦ ω̄z is written as ω̄ times the
 identity map `1`. -/
 lemma multiplier_eq_canonicalMultiplier (hz : z ∈ C.Λ) :
@@ -569,7 +571,7 @@ lemma comp_mul_mem_sections {C' : CMLattice d} {a : ℂ} {N : ℕ}
     _ = C.multiplier l ^ (k * N) • fun z : ℂ ↦ g (a * z) := by
         simp [funext_iff, C.multiplier_mul_of_isIsogeny h_isog hl, pow_mul']
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 end CurveTheta
 
@@ -579,12 +581,12 @@ end CurveTheta
 With θ of degree 1, σ² of degree 2 and G of degree 3 (G is the entire function equal to yθ³ off
 t + Λ), the spanning result is proved by repeated division by θ.
 
-`New.CMLattice.twistedTranslate m u` is the translation by u twisted by
+`ThetaFunction.CMLattice.twistedTranslate m u` is the translation by u twisted by
 exp(−m(H(u, z) + H(u, u)/2)). θ is the section of degree 1 with θ(0) = 1; it vanishes exactly on
 t + Λ.
 -/
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 open Submodule Complex ComplexConjugate Function IsAppellHumbert
 
@@ -621,12 +623,12 @@ lemma deriv_add_of_mem_sections {n : ℕ} {F : ℂ → ℂ} (hF : F ∈ C.sectio
     zero_add]
 
 /-- The degree a + 2b + 3c of a triple of exponents (a, b, c): the degree of the monomial
-`New.CMLattice.monomialSection` of the triple as a section. -/
+`ThetaFunction.CMLattice.monomialSection` of the triple as a section. -/
 @[simp]
 abbrev monomialDeg (x : ℕ × ℕ × ℕ) : ℕ := x.1 + x.2.1 * 2 + x.2.2 * 3
 
 /-- The monomial θ^a·(σ²)^b·G^c of a triple of exponents (a, b, c).
-Here σ is the sigma function of the lattice and G = `New.CMLattice.translatedYThetaCube` is the
+Here σ is the sigma function of the lattice and G = `ThetaFunction.CMLattice.translatedYThetaCube` is the
 entire function equal to yθ³ off t + Λ. The factors θ, σ², G are sections of degree 1, 2, 3. -/
 @[local simp]
 noncomputable def monomialSection (x : ℕ × ℕ × ℕ) : ℂ → ℂ :=
@@ -723,7 +725,7 @@ noncomputable def sectionQuotient (f g : ℂ → ℂ) (z : ℂ) : ℂ :=
 `D.twistedTranslate 1 u`, and θ belongs to an arbitrary CM datum D, not necessarily C. A section f
 of degree m + k that vanishes at every zero of g is c·g for a section c of degree k. This is stated
 with c in any subspace S that contains the sections of degree k, so that a known bound on these
-(`New.CMLattice.sections_zero_le_const`, or `New.CMLattice.sections_le_span_monomialSection` in its
+(`ThetaFunction.CMLattice.sections_zero_le_const`, or `ThetaFunction.CMLattice.sections_le_span_monomialSection` in its
 induction) can be passed directly. -/
 lemma sectionQuotient_spec {e : ℕ} (D : CMLattice e) (u : ℂ) {m k : ℕ}
     {S : Submodule ℂ (ℂ → ℂ)} {f g : ℂ → ℂ} {a : ℂ} (hS : C.sections k ≤ S) (hg : g ∈ C.sections m)
@@ -755,7 +757,7 @@ lemma sectionQuotient_spec {e : ℕ} (D : CMLattice e) (u : ℂ) {m k : ℕ}
   · -- At a zero of `g` both sides vanish by `h_zero`; elsewhere the quotient is `f z / g z`.
     grind [sectionQuotient, Pi.mul_apply]
 
-/-- The monomial σ^{2b}·G^c, with G = `New.CMLattice.translatedYThetaCube`, has no factor θ and does
+/-- The monomial σ^{2b}·G^c, with G = `ThetaFunction.CMLattice.translatedYThetaCube`, has no factor θ and does
 not vanish at the zero −t of θ. -/
 lemma monomialSection_neg_t_ne_zero (b c : ℕ) : C.monomialSection (0, b, c) (-C.t) ≠ 0 := by
   -- At `-t`, where `θ` vanishes, the equation of the curve reads
@@ -861,18 +863,18 @@ lemma twistedTranslate_comp_mem [PrimeSevenModEight d] {δ u : ℂ} {N : ℕ}
     _ = C.multiplier l ^ N • fun z : ℂ ↦ C.twistedTranslate 1 u C.θ (conj δ * z) := by
         simp [funext_iff, C.multiplier_mul_of_isIsogeny h_isog hl]
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 /-!
 ## Taylor series of x and y: Weierstrass equation and derivatives
 
-The functions x (`New.CMLattice.translatedX`) and y (`New.CMLattice.translatedY`) are holomorphic
+The functions x (`ThetaFunction.CMLattice.translatedX`) and y (`ThetaFunction.CMLattice.translatedY`) are holomorphic
 at `0`. Their Taylor series, moved to a field `K` along a ring homomorphism `ι : ℂ →+* K`
-(`New.taylorVia`), satisfy the same identities as the functions.
+(`ThetaFunction.taylorVia`), satisfy the same identities as the functions.
 
-* `New.CMLattice.taylorVia_curve_eq`: the Weierstrass equation `y² + a₁ x y = x³ + x`.
-* `New.CMLattice.derivative_taylorVia_translatedX`,
-  `New.CMLattice.derivative_taylorVia_translatedY`: `x' = 2 y + a₁ x` and
+* `ThetaFunction.CMLattice.taylorVia_curve_eq`: the Weierstrass equation `y² + a₁ x y = x³ + x`.
+* `ThetaFunction.CMLattice.derivative_taylorVia_translatedX`,
+  `ThetaFunction.CMLattice.derivative_taylorVia_translatedY`: `x' = 2 y + a₁ x` and
   `y' = 1 + 3 x² - a₁ y`.
 -/
 
@@ -880,7 +882,7 @@ section FormalCurve
 
 open PowerSeries
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 variable {d : ℕ} (C : CMLattice d) {K : Type*} [Field K] (ι : ℂ →+* K)
 
@@ -944,6 +946,6 @@ lemma derivative_taylorVia_translatedY :
   rw [derivative_taylorVia]
   simp (disch := fun_prop) [← neg_mul, h_taylor, taylorVia, sub_eq_add_neg, map_ofNat]
 
-end New.CMLattice
+end ThetaFunction.CMLattice
 
 end FormalCurve

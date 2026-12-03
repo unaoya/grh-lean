@@ -8,9 +8,11 @@ public import Representations.UnitaryGroups.Adelic.Unitary.StrongApproximation
 The finite part of an adelic point carries the Hermitian form to the identity matrix.
 -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New.Space
+namespace UnitaryGroups.Space
 
 open Matrix RingHom
 
@@ -24,6 +26,6 @@ lemma gram_xFin : V.xFin.valᴴ * V.J.map ((↑) : E → 𝔸f E) * V.xFin.val =
   simpa [stdForm, -coe_snd] using!
     congr_arg (Matrix.map · (snd (NumberField.InfinitePlace E → ℂ) (𝔸f E))) V.gram_point
 
-end New.Space
+end UnitaryGroups.Space
 
 end

@@ -5,24 +5,24 @@ public import NumberTheory.NumberFields.ClassField.Places.DecompositionCyclotomi
 /-!
 # Coker/ker indices and Tate's index formula for cyclic actions of prime order
 
-For a map `f` of abelian groups, `New.cokerKerIndex f` is the rational number `#coker f / #ker f`.
+For a map `f` of abelian groups, `ClassField.cokerKerIndex f` is the rational number `#coker f / #ker f`.
 `(l : End ℤ A)` denotes multiplication by the natural number `l` on `A`. The file gives counting
 tools for this index and for equivariant maps into finite projective `𝔽_l[Δ]`-modules.
 
 ## Main definitions and results
 
-* `New.cokerKerIndex`: the rational number `#coker f / #ker f`; it is `0` if either group is
+* `ClassField.cokerKerIndex`: the rational number `#coker f / #ker f`; it is `0` if either group is
   infinite, so `cokerKerIndex f ≠ 0` says that both are finite.
-* `New.cokerKerIndex_natCast_eq_of_ne_zero`: the index of `l` is unchanged under maps with finite
+* `ClassField.cokerKerIndex_natCast_eq_of_ne_zero`: the index of `l` is unchanged under maps with finite
   kernel and cokernel.
-* `New.card_hom_lattice_eq_card_equivariant`: `A / torsion` and a finite `Δ`-set `Z` have equally
+* `ClassField.card_hom_lattice_eq_card_equivariant`: `A / torsion` and a finite `Δ`-set `Z` have equally
   many equivariant maps to a finite projective `𝔽_l[Δ]`-module. This needs `A` finitely generated,
   of rank at most `#Z`, and with an equivariant map `A → ℝ^Z` whose image spans `ℝ^Z`.
-* `New.Tate.index_formula`: computes the index of the norm group in the fixed points of an
+* `ClassField.Tate.index_formula`: computes the index of the norm group in the fixed points of an
   automorphism `σ` with `σ ^ l = 1`, `l` prime, from the indices of multiplication by `l`. It
   assumes that the kernel of the norm is the image of `σ - 1`, and it takes the place of the
   Herbrand quotient.
-* `New.tate_index_formula_norm`: `New.Tate.index_formula` for a Galois-stable subgroup `U` of `Lˣ`
+* `ClassField.tate_index_formula_norm`: `ClassField.Tate.index_formula` for a Galois-stable subgroup `U` of `Lˣ`
   with `H¹(Gal(L/K), U) = 0`, where `L / K` is Galois of prime degree. The hypothesis `hH1` gives
   this vanishing through Hilbert's Theorem 90.
 
@@ -34,9 +34,11 @@ Known; see `GaloisRepresentations.Selmer.ClassField.GreenbergWiles.CocycleCounts
 
 /-! ## The coker/ker index and equivariant maps from lattices to projective modules -/
 
+open ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 variable {l : ℕ}
   {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
@@ -164,8 +166,8 @@ lemma cokerKerIndex_natCast_ne_zero : cokerKerIndex (l : End ℤ A) ≠ 0 := by
   simp [cokerKerIndex_natCast_eq_pow_finrank, NeZero.ne]
 
 /-- On a finitely generated abelian group `A`, multiplication by `l ≠ 0` has nonzero index
-`#(A / l A) / #A[l] = l ^ rank A`: the two clauses are `New.cokerKerIndex_natCast_ne_zero` and
-`New.cokerKerIndex_natCast_eq_pow_finrank`. -/
+`#(A / l A) / #A[l] = l ^ rank A`: the two clauses are `ClassField.cokerKerIndex_natCast_ne_zero` and
+`ClassField.cokerKerIndex_natCast_eq_pow_finrank`. -/
 lemma cokerKerIndex_eq_pow_finrank :
     cokerKerIndex (l : End ℤ A) ≠ 0 ∧ cokerKerIndex (l : End ℤ A) = l ^ finrank ℤ A :=
   ⟨cokerKerIndex_natCast_ne_zero, cokerKerIndex_natCast_eq_pow_finrank⟩
@@ -311,7 +313,7 @@ lemma card_hom_lattice_eq_card_equivariant [Finite V] (hτ : ∀ a : V, ∑ g : 
       refine inv_surjective.forall.trans ?_
       simp [b₀, ρ₀, MonoidAlgebra.lhom_ext'_iff, LinearMap.ext_ring_iff, inv_apply_eq_iff]
 
-end New
+end ClassField
 
 /-! ## Tate's index formula for a cyclic action of prime order -/
 
@@ -325,7 +327,7 @@ set_option synthInstance.maxHeartbeats 200000 in
 `C` is the group of fixed points of `σ`, and `s` plays the role of the norm. With
 `q_A = #(A/lA) / #A[l]` (`cokerKerIndex` of `l`) and `q_C ≠ 0`, one has
 `[C : s B] ^ (l - 1) * q_B = q_C ^ l`. -/
-lemma New.Tate.index_formula {B C : Type} [AddCommGroup B] [AddCommGroup C] (s : B →ₗ[ℤ] C)
+lemma ClassField.Tate.index_formula {B C : Type} [AddCommGroup B] [AddCommGroup C] (s : B →ₗ[ℤ] C)
     (j : C →ₗ[ℤ] B) {l : ℕ} [Fact l.Prime] (σ : End ℤ B) (hC : cokerKerIndex (l : End ℤ C) ≠ 0)
     (hσ : σ ^ l = 1) (hj : Function.Injective j) (exact_j : Exact j ⇑(σ - 1))
     (exact_s : Exact ⇑(σ - 1) s) (hsj : s ∘ₗ j = l) :
@@ -388,7 +390,7 @@ open Module Algebra MonoidHom Units Set IsGalois groupCohomology
 Let `U ≤ Lˣ` be Galois-stable, `V = U ∩ Kˣ`, and suppose that every Galois-fixed class of
 `Lˣ / U` comes from `Kˣ` (by Hilbert 90 this says `H¹(Gal(L/K), U) = 0`). With
 `q_A = #(A / A ^ l) / #A[l]` and `q_V ≠ 0`, one has `[V : N U] ^ (l - 1) * q_U = q_V ^ l`. -/
-lemma New.tate_index_formula_norm {K L : Type} [Field K] [Field L] [Algebra K L]
+lemma ClassField.tate_index_formula_norm {K L : Type} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [IsGalois K L] (l : ℕ) (hL : finrank K L = l) [Fact l.Prime]
     (U : Subgroup Lˣ) (V : Subgroup Kˣ) (hV : V = U.comap (Units.map (algebraMap K L)))
     (hU : ∀ g : Gal(L/K), ∀ y ∈ U, g • y ∈ U)

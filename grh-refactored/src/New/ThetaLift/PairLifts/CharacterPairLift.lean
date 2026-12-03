@@ -10,6 +10,8 @@ public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
 The data of a critical character and the resulting theta lift and its kernel form.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -23,7 +25,7 @@ open NumberField (InfinitePlace)
 /-!
 ## The lift and the descent
 
-The lemmas `New.LevelPlaces.LevelForm.inner_eq_petersson` and
+The lemmas `AutomorphicForm.LevelPlaces.LevelForm.inner_eq_petersson` and
 `New.LValueData.hookNumber_eq_prod_factorial` give constants in the norm of the lift.
 -/
 
@@ -47,7 +49,7 @@ def arbitraryIndexEmbedding [h : Nonempty n] : Unit ↪ n := (nonempty_unit_embe
 
 variable (E n) in
 /-- Data for a lift from `U(1)` to the definite unitary group of rank `card n > 1`: two finite
-families of finite places (`New.LevelPlaces`), the chosen places, which give the level, and the
+families of finite places (`AutomorphicForm.LevelPlaces`), the chosen places, which give the level, and the
 places of the twist; row lengths `rowLength τ`; and a character of weight
 `-(rowLength τ + ⌊card n / 2⌋)` whose tame part is trivial off these places. -/
 structure LValueData extends LevelPlaces E where
@@ -71,7 +73,7 @@ section Definitions
 
 variable (X : LValueData E n)
 
-/-- The descent datum (`New.DescentPair`) attached to `X`: the source `W` is the standard definite
+/-- The descent datum (`ThetaLift.DescentPair`) attached to `X`: the source `W` is the standard definite
 line, and the weight has one row of length `rowLength τ` at each `τ`. The abbreviation lets the
 type of its block datum reduce to data for the hom space between the two standard spaces. -/
 abbrev descentPair : DescentPair E Unit n :=
@@ -102,7 +104,7 @@ def kernelValue (c : ℂ) (f : 𝒮 (X.descentPair.W.hom (stdSpace E n))) (g : G
 
 omit [DecidableEq n] in
 /-- The weight `X.descentPair.columnCount` with exponent `0` in rank `1` goes up to rank `card n`
-along the exponent `-rowLength τ` (`New.IsLiftWeight`): it has no column of height strictly between
+along the exponent `-rowLength τ` (`ThetaLift.IsLiftWeight`): it has no column of height strictly between
 `1` and `card n`, `1 < card n`, and its `rowLength τ` columns of height `1` make up the difference
 of the two exponents. -/
 lemma isLiftWeight : IsLiftWeight Unit n X.descentPair.columnCount (-X.rowLength ·) 0 := by
@@ -124,8 +126,8 @@ instance charW_hasWeight : X.descentPair.charW.HasWeight X.descentPair.detExp 1 
 instance charV_hasWeight : X.descentPair.charV.HasWeight (-X.rowLength ·) X.tamePart :=
   X.hasWeight.hasWeight_rankTwist.of_weight_eq (by simp)
 
-/-- The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for
-the weight and the characters of `X`, with derivatives scaled by `1`. As a `New.Kernel` it is an
+/-- The theta kernel `ThetaLift.thetaKernel` between the standard spaces of ranks `1` and `card n`, for
+the weight and the characters of `X`, with derivatives scaled by `1`. As a `ThetaLift.Kernel` it is an
 action of the finite points of both groups on Schwartz functions, with a jet map to vectors of the
 weight, of exponent `0` in rank `1` and `detExp` in rank `card n`. The construction of
 `kernelForm` uses its equivariance, which holds for all finite points. The abbreviation lets the
@@ -291,7 +293,7 @@ lemma toPoly_eq_rename_fockPoly (X : LValueData E n)
 
 omit [WeilData E] in
 /-- The Fock polynomial of a coordinate vector `η` for the weight `κ` of `X.descentPair` is the
-matrix coefficient `z ↦ (ηᵀ G) S_κ(z) 1` (`New.schurCoeffPoly`) of the Schur matrix `S_κ`, where
+matrix coefficient `z ↦ (ηᵀ G) S_κ(z) 1` (`ThetaLift.schurCoeffPoly`) of the Schur matrix `S_κ`, where
 `G = weylGramOver` is the Gram matrix of the weight. -/
 lemma fockPoly_eq_schurCoeffPoly (X : LValueData E n)
     (η : WeylIndex n (mixedWeight n X.descentPair.colsPlus X.descentPair.colsMinus) → ℂ) :
@@ -383,7 +385,7 @@ lemma kernelForm_of_rowLength_eq_zero (X : LValueData E n) (g : Gf E Unit) (h : 
   simpa [nablaBasis_eq_one, schurDetExp, h_rowLength, smul_eq_C_mul, columnCount, mixedWeight,
     detPow] using sum_schur_smul_nablaBasis X.isLiftWeight.1 _ i
 
-/-- The form `X.kernelForm g` is the kernel `New.DescentPair.vectorKernelForm` of the pair
+/-- The form `X.kernelForm g` is the kernel `ThetaLift.DescentPair.vectorKernelForm` of the pair
 `X.descentPair` at the point `(x, g)` of `U(1)`, for every real component `x`. -/
 lemma kernelForm_eq_vectorKernelForm (X : LValueData E n) (x : GInf E X.descentPair.signs)
     (g : Gf E Unit) :
@@ -393,7 +395,7 @@ lemma kernelForm_eq_vectorKernelForm (X : LValueData E n) (x : GInf E X.descentP
   rw [gramForm_vectorKernel, pairTheta]
   simpa using (X.theta_pairThetaKernel_omega_fockDatum x (star ζ) 1 g h).symm
 
-/-- The descent `New.DescentPair.normalizedDescent` of a form `y` on `V`, at the point `(x, g)` of
+/-- The descent `ThetaLift.DescentPair.normalizedDescent` of a form `y` on `V`, at the point `(x, g)` of
 `U(1)`, is the inner product of the kernel `X.kernelForm g` with `y`. -/
 lemma normalizedDescent_eq_inner_kernelForm (X : LValueData E n) (x : GInf E X.descentPair.signs)
     (y : X.descentPair.FormV) (g : Gf E Unit) :
@@ -402,7 +404,7 @@ lemma normalizedDescent_eq_inner_kernelForm (X : LValueData E n) (x : GInf E X.d
 
 /-- For a form `y` on `V` and a finite point `z` of `U(1)`, the inner product of the lift
 `X.pairLift` with `y` is the class sum over `U(1)`, at the principal level at the chosen places,
-of `g ↦ θ y (g z)`, where `θ` is the descent `New.DescentPair.normalizedDescent`. -/
+of `g ↦ θ y (g z)`, where `θ` is the descent `ThetaLift.DescentPair.normalizedDescent`. -/
 lemma inner_pairLift (X : LValueData E n) (z : Gf E Unit) (y : X.descentPair.FormV) :
     inner ℂ X.pairLift y =
       stdClassSum X.chosenLevel fun g : Gf E Unit ↦

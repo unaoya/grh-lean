@@ -39,11 +39,13 @@ A relation in the Hecke algebra of a parahoric subgroup of `GL_n`, proved by a d
 cosets.
 -/
 
+open Analysis AutomorphicForm ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Matrix Finset Valued MonoidAlgebra Variety InnerProductSpace DoubleCoset
 
@@ -853,6 +855,6 @@ theorem lineHecke_pow_mem_spanOn {m : ℕ} (hm : 0 < m) : lineHecke w i ^ m ∈
   exact ⟨h_keeps.v_le_one, h_keeps.keepsLine.rootMultiplicity_charpoly h_zero⟩
 
 end LineOperators
-end New
+end AutomorphicForm
 
 end

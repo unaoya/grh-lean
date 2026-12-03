@@ -11,16 +11,16 @@ Two facts on isogenies. Over an Artinian ring, a homomorphism that kills the ker
 factors through it. Over a local ring, a quasi-finite surjective homomorphism of abelian schemes is
 an isogeny.
 
-* `New.Variety.exists_isAdditive_comp_eq_of_isIsogeny`: over an Artinian ring, a homomorphism that
+* `Existence.Variety.exists_isAdditive_comp_eq_of_isIsogeny`: over an Artinian ring, a homomorphism that
   kills the kernel of an isogeny `f`, tested on finite local algebras, factors through `f`.
-* `New.Variety.isIsogeny_of_locallyQuasiFinite`: over a local ring, a locally quasi-finite
+* `Existence.Variety.isIsogeny_of_locallyQuasiFinite`: over a local ring, a locally quasi-finite
   surjective homomorphism of abelian schemes is finite and flat.
 
 Notions from other files:
-* `New.specOver`: The spectrum of an R-algebra B, as a scheme over Spec R.
-* `New.IsAbelianScheme`: A commutative group scheme that is smooth and proper over the base, and on
+* `Existence.specOver`: The spectrum of an R-algebra B, as a scheme over Spec R.
+* `Existence.IsAbelianScheme`: A commutative group scheme that is smooth and proper over the base, and on
   which multiplication by every m ≠ 0 is surjective.
-* `New.IsIsogeny`: A homomorphism that is finite, flat and surjective.
+* `Existence.IsIsogeny`: A homomorphism that is finite, flat and surjective.
 
 ## Relation to the literature
 
@@ -31,6 +31,8 @@ result and a local ring for the second. Source: B. Edixhoven, G. van der Geer, B
 Varieties (draft), ch. IV §3; The Stacks project, Section 0BF9; EGA IV and S. Bosch, W.
 Lütkebohmert, M. Raynaud, Néron Models (1990) 7.3, 8.1.
 -/
+
+open Existence FormalSeries MatrixAlgebra
 
 @[expose] public section
 
@@ -85,7 +87,8 @@ lemma rTensor_subtype_maximalIdeal_injective_of_map_eq_of_flat {R D P : Type} [C
   rw [h_comp]
   exact (TensorProduct.rid R P).injective.comp (iff_lTensor_injective'.1 h_flat (maximalIdeal R))
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-- Let `A` be a commutative group scheme and `B`, `C` abelian schemes over an Artinian ring `k`.
 Let `f : A ⟶ B` be an isogeny and `g : A ⟶ C` a homomorphism that kills every point of the
@@ -292,4 +295,4 @@ lemma isIsogeny_of_locallyQuasiFinite {R : Type} [CommRing R] [IsLocalRing R]
   -- `IsIsogeny f` collects the instances: `f` additive, finite (`f_fin`), flat and surjective
   exact .mk
 
-end New.Variety
+end Existence.Variety

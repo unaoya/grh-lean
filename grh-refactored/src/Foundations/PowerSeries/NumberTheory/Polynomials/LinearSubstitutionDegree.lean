@@ -6,9 +6,11 @@ public import Foundations.LinearAlgebra.Base
 # Total degree under a linear substitution
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace FormalSeries
 
 open MvPolynomial
 
@@ -26,6 +28,6 @@ lemma totalDegree_apply_le_of_isHomogeneous_X {σ τ R : Type*} [CommRing R]
   exact totalDegree_finsetSum_le fun α hα ↦
     (h_term α).totalDegree_le.trans ((one_mul _).trans_le (le_totalDegree hα))
 
-end New
+end FormalSeries
 
 end

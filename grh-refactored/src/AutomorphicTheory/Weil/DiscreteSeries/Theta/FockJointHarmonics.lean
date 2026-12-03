@@ -6,45 +6,54 @@ public import AutomorphicTheory.Weil.DiscreteSeries.OscillatorActions.FockDualPa
 # Weights of matched pairs and uniqueness of joint harmonics in Fock space
 
 This file studies the weights of matched pairs of the parameters `l` and `l'` of a dual pair
-`T : New.FockDualPair`. It proves that the joint harmonic is unique up to a scalar, and that one of
-its two weights suffices for this. Here `New.FockDualPair.IsMatchedPair` says that row `r` is
+`T : Weil.FockDualPair`. It proves that the joint harmonic is unique up to a scalar, and that one of
+its two weights suffices for this. Here `Weil.FockDualPair.IsMatchedPair` says that row `r` is
 matched with column `c`.
 
 The proof of uniqueness has three steps.
-* The weights relative to the vacuum: `New.IsMatch.relWeight_eq_neg`,
-  `New.IsMatch.sign_mul_relWeight_nonneg`.
+* The weights relative to the vacuum: `Weil.IsMatch.relWeight_eq_neg`,
+  `Weil.IsMatch.sign_mul_relWeight_nonneg`.
 * Both polarisations in a raising operator kill a highest harmonic polynomial, and a row has
-  variables of one sign: `New.DiscreteSeries.polarisation_eq_zero_of_isCompactPrimitive`,
-  `New.DiscreteSeries.polarisation_self_eq_smul_of_isCompactPrimitive`.
+  variables of one sign: `Weil.DiscreteSeries.polarisation_eq_zero_of_isCompactPrimitive`,
+  `Weil.DiscreteSeries.polarisation_self_eq_smul_of_isCompactPrimitive`.
 * Such a polynomial does not vanish at the 0-1 matrix of the matching:
-  `New.IsMatch.eval_matchingPoint_ne_zero`.
+  `Weil.IsMatch.eval_matchingPoint_ne_zero`.
 
 ## Main definitions and results
 
-* `New.IsMatch.eq_smul_matchingScalar`, `New.IsJointHarmonic.exists_eq_smul_of_row_weight`,
-  `New.IsJointHarmonic.exists_eq_smul_of_column_weight`: the joint harmonic is unique up to a
+* `Weil.IsMatch.eq_smul_matchingScalar`, `Weil.IsJointHarmonic.exists_eq_smul_of_row_weight`,
+  `Weil.IsJointHarmonic.exists_eq_smul_of_column_weight`: the joint harmonic is unique up to a
   scalar, and one of its two weights suffices for this.
-* `New.IsMatch.eval_matchingPoint_ne_zero`: a pre-joint harmonic does not vanish at the point
-  `New.FockDualPair.matchingPoint`, the 0-1 matrix of the matching.
+* `Weil.IsMatch.eval_matchingPoint_ne_zero`: a pre-joint harmonic does not vanish at the point
+  `Weil.FockDualPair.matchingPoint`, the 0-1 matrix of the matching.
 
 Notions from other files:
-* `New.HCParam.HasGap`: `l.HasGap h` says that the entries of `l = 2λ` are distinct and congruent to
+* `DiscreteSeries.HCParam.HasGap`: `l.HasGap h` says that the entries of `l = 2λ` are distinct and congruent to
   `n − 1` mod 2, where `n` is their number, and `|λ_i − λ_j| ≥ h` whenever `ε_i ≠ ε_j`.
-* `New.HCParam.IsKHighest`: `x` is a `K`-highest vector of weight `ν`: each `E a a` acts on it by
+* `DiscreteSeries.HCParam.IsKHighest`: `x` is a `K`-highest vector of weight `ν`: each `E a a` acts on it by
   `ν a`, and it is killed by the compact raising operators, the `E a b` with `ε a = ε b` and
-  `l b < l a`. The second condition alone is `New.GlModule.IsCompactPrimitive`.
-* `New.HCParam.lowestKType`: for a parameter `l = 2λ`, the integer vector `λ + ρ − 2ρ_c`, which is
+  `l b < l a`. The second condition alone is `DiscreteSeries.GlModule.IsCompactPrimitive`.
+* `DiscreteSeries.HCParam.lowestKType`: for a parameter `l = 2λ`, the integer vector `λ + ρ − 2ρ_c`, which is
   the highest weight of the lowest `K`-type.
-* `New.FockDualPair.IsPreJointHarmonic`: `Φ ≠ 0` is killed by the compact raising operators of the
+* `Weil.FockDualPair.IsPreJointHarmonic`: `Φ ≠ 0` is killed by the compact raising operators of the
   columns and by the Laplacians of both sides, and is `K`-highest of weight `l.lowestKType` for
   rows.
-* `New.FockDualPair.relWeight`: the entry in row `r` of the lowest `K`-type for `l`, minus the
+* `Weil.FockDualPair.relWeight`: the entry in row `r` of the lowest `K`-type for `l`, minus the
   weight of the vacuum on a row of sign `ε r`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.Weil.DiscreteSeries.Theta.LocalCorrespondence` for sources.
 -/
+
+open Analysis DiscreteSeries FormalSeries MatrixAlgebra NumberFields SchurModule Weil
+
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+namespace DiscreteSeries.HCParam.HasGap
+end DiscreteSeries.HCParam.HasGap
+namespace Weil.DiscreteSeries
+end Weil.DiscreteSeries
 
 @[expose] public section
 
@@ -54,11 +63,12 @@ section JointHarmonicUnique
 
 open Fintype (card)
 
-namespace New
+namespace Weil
 
 variable {R C ι : Type} [Fintype R] [Fintype C]
   {ε : R → ℤˣ} {ε' : C → ℤˣ} {l : HCParam ε} {l' : HCParam ε'} {T : FockDualPair ε ε' ι}
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 @[local grind .] theorem DiscreteSeries.int_unit_val_eq_one_or_neg_one (x : ℤˣ) :
     (x : ℤ) = 1 ∨ (x : ℤ) = -1 :=
   Int.isUnit_iff.1 x.isUnit
@@ -68,11 +78,12 @@ open MvPolynomial Finset InnerProductSpace ComplexOrder Fischer Fock Int Units D
 
 /-! ### The weights of rows and columns relative to the vacuum -/
 
+open DiscreteSeries.HCParam DiscreteSeries.HCParam.HasGap in
 /-- Let `l` be a parameter with a gap (only distinctness and parity of its entries matter). Twice
 `T.relWeight l r`, the entry of the lowest `K`-type minus the weight of the vacuum in row `r`, is
 `l r + ∑ j, ε r * ε j * sign (l j - l r) - 2γ + card C - ∑ c, η (r, c)`, where `γ` is the constant
 of the row action and `η (r, c)` the sign of the variable `(r, c)`. -/
-@[local grind .] theorem HCParam.HasGap.two_mul_relWeight {h : ℕ} (r : R) (hg : l.HasGap h) :
+@[local grind .] theorem _root_.DiscreteSeries.HCParam.HasGap.two_mul_relWeight {h : ℕ} (r : R) (hg : l.HasGap h) :
     2 * T.relWeight l r = l r + ∑ j : R, ε r * ε j * (l j - l r).sign -
       (2 * T.rowShift - (card C - ∑ c : C, (T.varSign (r, c) : ℤ))) := by
   have rows : twoRho l (fun a b : R ↦ ε a ≠ ε b) r - twoRho l (fun a b : R ↦ ε a = ε b) r =
@@ -218,6 +229,7 @@ theorem IsMatch.sign_mul_relWeight_nonneg (hm : IsMatch T l l') (r : R) (s : ℤ
 
 A compact raising operator `E a b` is the difference of two polarisations. -/
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Let `P` be killed by the compact raising operators of the rows for `l`, and let `ε a = ε b` and
 `l b < l a`. Then the two polarisations whose difference is `E a b P` are equal: `∑ X_ac ∂_bc P`
 over the columns `c` where `(b, c)` has sign `1`, and `∑ X_bc ∂_ac P` over those where it has sign
@@ -233,6 +245,7 @@ theorem DiscreteSeries.polarisation_one_eq_of_lt [DecidableEq R] [DecidableEq C]
   rw [h_prim a b hab h_lt, ite_eq_right h_ne, zero_smul, add_zero] at h_E
   exact sub_eq_zero.1 h_E.symm
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Let the entries of `l` be distinct, let `P` be killed by the compact raising operators of the
 rows for `l` and by the Laplacians of the columns. For rows `a`, `b` of equal sign, the
 polarisations `∑ X_bc ∂_ac P` over the columns `c` where `(a, c)` has sign `-s` and `∑ X_ac ∂_bc P`
@@ -250,7 +263,7 @@ theorem DiscreteSeries.inner_polarisation_eq_zero [DecidableEq R] [DecidableEq C
     pderiv (T.varEquiv (a, c)) (pderiv (T.varEquiv (a, d)) P)
   let N (s : ℤˣ) (a b : R) : ℂ :=
     ∑ d with T.varSign (a, d) = -s, ∑ c with T.varSign (a, c) = s, ⟪u a c d, u b c d⟫_ℂ
-  have u_comm (a : R) (c d : C) : u a c d = u a d c := pderiv_comm ..
+  have u_comm (a : R) (c d : C) : u a c d = u a d c := FormalSeries.pderiv_comm ..
   have N_neg (s : ℤˣ) (a b : R) : N (-s) a b = N s a b := by
     simp only [N, neg_neg]
     rw [sum_comm]
@@ -302,6 +315,7 @@ theorem DiscreteSeries.inner_polarisation_eq_zero [DecidableEq R] [DecidableEq C
   rw [inner_pol s hab]
   obtain rfl | rfl := units_eq_one_or s <;> simp only [N_neg, N_zero]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Let the entries of `l` be distinct, let `P` be killed by the compact raising operators of the
 rows for `l` and by the Laplacians of the columns. If the rows `a`, `b` have equal sign and
 `s * l b < s * l a`, then the polarisation `∑ X_ac ∂_bc P` over the columns `c` where `(b, c)` has
@@ -319,6 +333,7 @@ theorem DiscreteSeries.polarisation_eq_zero_of_isCompactPrimitive [DecidableEq R
   rw [← inner_self_eq_zero (𝕜 := ℂ)]
   simpa only [pol_eq] using inner_polarisation_eq_zero hl h_prim h_harm s hab
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Let the entries of `l` be distinct, let `P` be killed by the compact raising operators of the
 rows for `l` and by the Laplacians of the columns, and let `E a a` act on it by the entry `Λ_a` of
 the lowest `K`-type. Put `k = s * (Λ_a - v)`, where `v` is the weight of the vacuum in row `a`. If
@@ -356,6 +371,7 @@ theorem DiscreteSeries.polarisation_self_eq_smul_of_isCompactPrimitive [Decidabl
     ((sum_eq_zero_iff_of_nonneg fun c _ ↦ CStarModule.inner_self_nonneg).1 inner_eq.symm c
       (mem_filter.2 ⟨mem_univ c, hc⟩))
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- Let the entries of `l` be distinct, and let `P` be killed by the compact raising operators of
 the rows and by the Laplacians of the columns. Fix a row `a` and a sign `s`. The polarisation
 `∑ c, X_ac ∂P/∂X_bc` over the variables `X_bc` of sign `s` vanishes if `ε a = ε b` and
@@ -428,6 +444,7 @@ theorem FockDualPair.matchingPoint_ne_zero_iff (r : R) (c : C) :
     T.matchingPoint l l' (T.varEquiv (r, c)) ≠ 0 ↔ T.IsMatchedPair l l' r c := by
   rw [matchingPoint, Equiv.symm_apply_apply, ite_ne_right_iff, and_iff_left one_ne_zero]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- The variable `i` is an eigendirection of `F` at the point `x` if `F` is an eigenvector of a
 linear vector field `∑ k ∈ S, X (a k) * ∂ (b k)` of which exactly one term, a multiple of `∂ i`,
 is nonzero at `x`. -/
@@ -439,6 +456,7 @@ inductive DiscreteSeries.IsEigenDirection (F : MvPolynomial ι ℂ) (x : ι → 
       (mem : j ∈ S) (direction_eq : b j = i) (ne_zero_iff : ∀ k : κ, x (a k) ≠ 0 ↔ k = j)
       (eigen : ∑ k ∈ S, X (a k) * pderiv (b k) F = μ • F) : DiscreteSeries.IsEigenDirection F x i
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- The translation `G ↦ G (X + x)` commutes with partial derivatives. -/
 theorem DiscreteSeries.bind₁_X_add_C_pderiv {τ : Type*} (x : τ → ℂ) (G : MvPolynomial τ ℂ) (i : τ) :
     bind₁ (fun j : τ ↦ X j + MvPolynomial.C (x j)) (pderiv i G) =
@@ -449,6 +467,7 @@ theorem DiscreteSeries.bind₁_X_add_C_pderiv {τ : Type*} (x : τ → ℂ) (G :
   | mul_X p n hp =>
     obtain rfl | h_ne := eq_or_ne n i <;> simp [*]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- The constant coefficient of `G (X + x)` is the value of `G` at `x`. -/
 theorem DiscreteSeries.coeff_zero_bind₁_X_add_C {τ : Type*} (x : τ → ℂ) (G : MvPolynomial τ ℂ) :
     (bind₁ (fun j : τ ↦ X j + MvPolynomial.C (x j)) G).coeff 0 = eval x G := by
@@ -458,6 +477,7 @@ theorem DiscreteSeries.coeff_zero_bind₁_X_add_C {τ : Type*} (x : τ → ℂ) 
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p n hp => simp [hp]
 
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
 /-- A nonzero polynomial `F` that vanishes at `x` depends on a variable `i` that is not an
 eigendirection at `x`: `F` is an eigenvector of no linear vector field `∑ k, X (a k) * ∂ (b k)`
 whose only nonzero term at `x` is a multiple of `∂ i`. -/
@@ -667,7 +687,7 @@ theorem IsJointHarmonic.exists_eq_smul_of_column_weight {Φ P : MvPolynomial ι 
   hΦ.swap.exists_eq_smul_of_row_weight h_harmonic_swap (by rwa [swap_swap]) h_cols
     (by rwa [swap_swap])
 
-end New
+end Weil
 
 end JointHarmonicUnique
 

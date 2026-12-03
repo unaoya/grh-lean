@@ -6,16 +6,18 @@ public import NumberTheory.NumberFields.Adelic.Hecke.Basic
 # Support of products in a group algebra
 
 A basis element indexed by `g` times one indexed by `h` is indexed by `g * h`.
-`New.Variety.spanOn.mul` uses this rule to bound the support of a product in the spans
+`NumberFields.Variety.spanOn.mul` uses this rule to bound the support of a product in the spans
 of two prescribed subsets of the group.
 -/
+
+open Analysis MatrixAlgebra NumberFields
 
 @[expose] public section
 
 open scoped Pointwise
 open MonoidAlgebra Submodule
 
-namespace New.Variety
+namespace NumberFields.Variety
 
 variable {G k : Type*} [Group G] [CommRing k] {D D' D'' : Set G}
   {a b : k[G]}
@@ -32,4 +34,4 @@ lemma spanOn.mul (ha : a ∈ spanOn k D) (hb : b ∈ spanOn k D')
   rintro _ ⟨g, hg, rfl⟩ _ ⟨g', hg', rfl⟩
   exact ⟨g * g', h_mul g hg g' hg', map_mul (of k G) g g'⟩
 
-end New.Variety
+end NumberFields.Variety

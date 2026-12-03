@@ -21,6 +21,8 @@ graded lattices. This uses the behaviour at the level prime and the coefficient
 formula after each pair of unfolding steps.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data
@@ -62,7 +64,7 @@ lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
     (D.middlePairData j h_mid) (D.middlePairPoint j h_mid)
     (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) (D.doubleLiftEvalY_of_lt j h_mid)
     (ξ' (2 * j + 2))
-  have h_levi (g : New.G D.E (1 : D.X (2 * j + 2) → ℤˣ)) :
+  have h_levi (g : UnitaryGroups.G D.E (1 : D.X (2 * j + 2) → ℤˣ)) :
       unfoldStageOn ϑ t φ ξ' y' (2 * j + 1 + 1) hj
         ⟨(D.gradingY _ hj).inclX g, (D.gradingY _ hj).inclX_mem_besselGroup g⟩ = 0 := by
     rw [unfoldStageOn_succ, hl ϑ φ y' g, h_zero]
@@ -139,7 +141,7 @@ lemma hasLatticeBounds_of_unfoldStage_ne_zero (ϑ : D.TameChar)
     | succ k =>
       -- `unfoldStageOn` at stage `k + 1` is a value of `𝒲_{k+1}`, so the induction hypothesis
       -- applies to every graded lattice in the orbit.
-      let g : New.G D.E (D.signsY (k + 1)) := γ.1 * (ξ (k + 1), y (k + 1))
+      let g : UnitaryGroups.G D.E (D.signsY (k + 1)) := γ.1 * (ξ (k + 1), y (k + 1))
       have h_prev : unfoldStage ϑ t φ ξ y k (by omega) (D.gradingY (k + 1) (by omega)) g ≠ 0 :=
         left_ne_zero_of_mul hγ
       exact .of_forall fun r ↦ ih k .refl _ g.1 g.2 h_prev

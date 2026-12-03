@@ -22,13 +22,13 @@
 <td style="text-align: left;"><span class="math inline">\(b\)</span></td>
 <td style="text-align: left;">一番大きいスケール（整数）</td>
 <td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L90"><code>natB</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L92"><code>natB</code></a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(a\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(a = xb\)</span>（<span class="math inline">\(x\)</span> は小さい方のスケール）</td>
 <td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L221"><code>a</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L223"><code>a</code></a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(m\)</span></td>
@@ -46,7 +46,7 @@
 <td style="text-align: left;"><span class="math inline">\(\mathrm{rem}\)</span></td>
 <td style="text-align: left;">総誤差。<span class="math inline">\(\tau \in \Phi_a\)</span> にわたる <span class="math inline">\(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\)</span> の和</td>
 <td style="text-align: left;">定義 <a class="ref" href="s-2-1.html#def:rem">2.4</a></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L82"><code>totalRemainder</code></a></td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L84"><code>totalRemainder</code></a></td>
 </tr>
 </tbody>
 </table></div>
@@ -54,7 +54,7 @@
 <p>スケールの大きさの順は <span class="math inline">\(x \ll x_1 \ll b\)</span> で、<span class="math inline">\(x \ge (\log b)^{100}\)</span> である。</p>
 <div class="env thm" data-num="2.6"><p class="env-head"><span class="env-name">定理 2.6</span><span class="env-title">（主不等式）</span></p>
 <p><span class="anchor" id="thm:star"></span></p>
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L107"><span class="src">New/MainInequality/MainInequality.lean:107</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L108"><code>star_inequality</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L107"><span class="src">New/MainInequality/MainInequality.lean:107</span></a></p>
 <p>パラメータ <span class="math inline">\(P\)</span> の任意の許容データ <span class="math inline">\(D\)</span> について <span class="math display">\[m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .\]</span></p>
 </div>
 <p>主不等式の証明は、別の文書「主不等式の証明」（組み立て、定理 A、ポアンカレ写像、定理 C の四つの部）で解説する。主不等式の中の数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> の役目（<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は両辺で打ち消し合い、評価の強さを決めるのは <span class="math inline">\(m\)</span> だけであること、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> より大きく取れない理由）は、その文書の、組み立ての部にある。この文書では証明に立ち入らず、以下、定理 <a class="ref" href="#thm:star">2.6</a> からリーマン予想までの流れを解説する。</p>

@@ -6,14 +6,16 @@ public import Foundations.LinearAlgebra.General.Topology
 /-!
 # First-order jets of families of complex points
 
-`New.IsJet` specifies a point over a trivial square-zero extension. The condition compares
+`Existence.IsJet` specifies a point over a trivial square-zero extension. The condition compares
 evaluation on local functions with the differential of their pullback along the family.
 The file also defines holomorphic families and immersions and proves the existence of their jets.
 -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory PointFn
 
@@ -79,7 +81,7 @@ abbrev HolomorphicAt : Prop := HasGermAt (fun g : P → ℂ ↦ AnalyticAt ℂ g
 
 /-- φ is constant to first order at w₀ in the direction v: the constant point φ(w₀), seen over the
 dual numbers, is the jet of φ for evaluation of differentials at v. Equivalently
-(`New.isFirstOrderConst_iff`), d(s ∘ φ)(v) = 0 at w₀ for every section s over an open that contains
+(`Existence.isFirstOrderConst_iff`), d(s ∘ φ)(v) = 0 at w₀ for every section s over an open that contains
 φ(w₀). -/
 abbrev IsFirstOrderConst (v : P) : Prop :=
   IsJet φ w₀ (LinearMap.applyₗ v) (specMap (algebraMap ℂ (TrivSqZeroExt ℂ ℂ)) ≫ φ w₀)
@@ -229,4 +231,4 @@ lemma isFirstOrderConst_iff {v : P} :
 
 end JetCalculus
 
-end New
+end Existence

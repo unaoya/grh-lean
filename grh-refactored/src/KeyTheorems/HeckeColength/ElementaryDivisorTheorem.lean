@@ -8,7 +8,7 @@ public import KeyTheorems.HeckeColength.Pairing.OperatorFactorization
 
 The main result `HeckeColength.FrobeniusCycle.elementary_divisors` bounds the mean exponent of the elementary
 divisors of an edge Hecke operator `A`, outside a small proportion of them, under the size
-conditions `HeckeColength.FrobeniusCycle.IsLargeDegree`. Colengths in the sense of `New.ColengthDvd` take
+conditions `HeckeColength.FrobeniusCycle.IsLargeDegree`. Colengths in the sense of `MatrixAlgebra.ColengthDvd` take
 the place of lengths, because the ring of coefficients need not be discrete;
 
 Let `w ^ 2 = p`, let `N` be the number of letters of the Frobenius cycle `T` and
@@ -17,7 +17,7 @@ functions on edges that depend only on the origin (`HeckeColength.FrobeniusCycle
 `M_edge` for all functions on edges. The operator `A` acts on `M°`, the functions whose value at `L`
 is dual to the integral forms on the dual lattice `L*`. Let `𝒩 ⊆ M°` consist of the functions whose
 value at `L` is dual to the forms in the halfway lattices of all edges from `L*`. The map
-`Add : M_edge → 𝒩` (`New.pairingMap`) adds the values at the edges into `L`. It is written in
+`Add : M_edge → 𝒩` (`MatrixAlgebra.pairingMap`) adds the values at the edges into `L`. It is written in
 coordinates dual to these forms, with one basis for all lattices `L` at once. Then, on vectors
 multiplied by the pairing `b`, `A` is the composite `M ⊆ M_all ⊆ M_edge → 𝒩 ⊆ M°`
 (`HeckeColength.FrobeniusCycle.IsEdgePairing.edgeHeckeOperator_regroup`), and the image of `Add` contains
@@ -26,13 +26,13 @@ there are conditions modulo `w ^ c`, with the precision `c = T.congruencePrecisi
 (`HeckeColength.FrobeniusCycle.exists_edgeConditionData`).
 
 1. The functions that satisfy the conditions have nearly the full image: `Add` has a near inverse
-   `Inv` (`New.nearInverse`, `HeckeColength.FrobeniusCycle.pow_dvd_pairingMap_mul_nearInverse_sub_smul_one`) whose
+   `Inv` (`MatrixAlgebra.nearInverse`, `HeckeColength.FrobeniusCycle.pow_dvd_pairingMap_mul_nearInverse_sub_smul_one`) whose
    values satisfy them.
 2. The conditions hold on `M_all` and leave room for few further generators. By Nakayama's lemma the
    span of `Add M_all` and these generators contains `p ^ (2 N c₀) 𝒩`
-   (`New.exists_finset_card_le_smul_top_le_sup_span`).
+   (`MatrixAlgebra.exists_finset_card_le_smul_top_le_sup_span`).
 3. Both ends have small colength (`HeckeColength.FrobeniusCycle.exists_basis_det_dvd`, used
-   twice), and the colengths add along the chain (`New.colengthDvd_mul_mul_of_smul_top_le`).
+   twice), and the colengths add along the chain (`MatrixAlgebra.colengthDvd_mul_mul_of_smul_top_le`).
 
 The three steps are put together in
 `HeckeColength.FrobeniusCycle.colengthDvd_range_pairingMap_mul_edgeRestriction`.
@@ -60,9 +60,10 @@ The estimates on deep forms count roots with multiplicity, as in Stepanov's meth
 [Bombieri, Counting points on curves over finite fields](https://www.numdam.org/item/SB_1972-1973__15__234_0/).
 -/
 
+open New Analysis FormalSeries MatrixAlgebra NumberFields SchurModule Selmer
+
 @[expose] public section
 
-open New
 
 noncomputable section
 

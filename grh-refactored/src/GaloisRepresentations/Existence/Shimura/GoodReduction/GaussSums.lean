@@ -7,40 +7,42 @@ public import GaloisRepresentations.Existence.Shimura.Uniformisation.Holomorphic
 # Hermitian tori with multiplications, Gauss sums and unfolding of the Poincaré kernel
 
 Let `V / L` be a complex torus with multiplications `F` by a ring `R` with involution and a
-polarising hermitian form `B`. The hypothesis `New.ThetaTori.IsHermitianAction` gives the
+polarising hermitian form `B`. The hypothesis `Existence.ThetaTori.IsHermitianAction` gives the
 compatibilities between these data.
 
 ## Main definitions and results
 
-* `New.ThetaTori.IsHermitianAction`: `B` is positive hermitian, its Riemann form is integral on `L`,
+* `Existence.ThetaTori.IsHermitianAction`: `B` is positive hermitian, its Riemann form is integral on `L`,
   `F (star a)` is adjoint to `F a`, and `star β = 1 - β`.
-* `New.ThetaTori.IsHermitianAction.isAppellHumbert`: the canonical multiplier
-  `New.ThetaTori.IsHermitianAction.multiplier` of `F β` gives Appell–Humbert data.
-* `New.ThetaTori.IsHermitianAction.MulKernel`, `New.ThetaTori.IsHermitianAction.card_mulKernel`: the
+* `Existence.ThetaTori.IsHermitianAction.isAppellHumbert`: the canonical multiplier
+  `Existence.ThetaTori.IsHermitianAction.multiplier` of `F β` gives Appell–Humbert data.
+* `Existence.ThetaTori.IsHermitianAction.MulKernel`, `Existence.ThetaTori.IsHermitianAction.card_mulKernel`: the
   kernel `a⁻¹ L / L` of `a ≠ 0` on the torus has order `|det (F a)|²`.
-* `New.ThetaTori.IsHermitianAction.normShift_sum_eq_char_smul`: averaging normalised translates over
+* `Existence.ThetaTori.IsHermitianAction.normShift_sum_eq_char_smul`: averaging normalised translates over
   this kernel against a character gives an eigenvector.
-* `New.ThetaTori.IsHermitianAction.sum_conj_pow_four_eq_sum_pow_four`: a quadratic Gauss sum over
+* `Existence.ThetaTori.IsHermitianAction.sum_conj_pow_four_eq_sum_pow_four`: a quadratic Gauss sum over
   `κ⁻¹ L / L` has a real fourth power.
-* `New.ThetaTori.IsHermitianAction.isSelfAdjoint_quotMean_pow`: the mean of `x ↦ K(c̄ x, c x)` times
+* `Existence.ThetaTori.IsHermitianAction.isSelfAdjoint_quotMean_pow`: the mean of `x ↦ K(c̄ x, c x)` times
   `conj (det c̄)` has a real fourth power; unfolding writes the mean as a Gauss sum times a Gaussian
   integral.
 
 Notions from other files:
-* `New.RealComplexForm.riemannForm`: The Riemann form of B: the alternating real form
+* `MatrixAlgebra.RealComplexForm.riemannForm`: The Riemann form of B: the alternating real form
   E(u, v) = Im(B(u,v) − B(v,u))/(2π).
-* `New.ThetaTori.normalizedShift`: The twisted translation `New.RealComplexForm.thetaShift`,
+* `ThetaFunction.ThetaTori.normalizedShift`: The twisted translation `MatrixAlgebra.RealComplexForm.thetaShift`,
   f ↦ (z ↦ exp(−B(x, z) − B(x, x)/2) f(z + x)), divided by the canonical multiplier at x.
-* `New.IsAppellHumbert`: Appell–Humbert data: Re B is symmetric, and on L one has |χ| = 1 and
+* `ThetaFunction.IsAppellHumbert`: Appell–Humbert data: Re B is symmetric, and on L one has |χ| = 1 and
   χ(l + m) = χ(l)χ(m)·exp(πi E(m, l)), E the Riemann form of B.
-* `New.IsAppellHumbert.poincareSeries`:
+* `ThetaFunction.IsAppellHumbert.poincareSeries`:
   K(x, y) = ∑_{l ∈ L} exp(B(x, y − x + l) − B(l,y) − B(l,l)/2)/χ(l), the sum of the terms
-  `New.IsAppellHumbert.poincareTerm`.
+  `ThetaFunction.IsAppellHumbert.poincareTerm`.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.GoodReduction.MultiplicativeNorm` for sources.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction Weil
 
 @[expose] public section
 
@@ -50,7 +52,8 @@ section HermitianAction
 
 open Complex ComplexConjugate QuotientAddGroup LinearMap LinearEquiv NeZero Algebra.IsAlgebraic
 
-namespace New.ThetaTori
+namespace Existence.ThetaTori
+open ThetaFunction.ThetaTori
 
 variable {V R : Type} [FinComplexSpace V] [CommRing R] [StarRing R]
   (L : Submodule ℤ V) (B : LatticeForm L) (F : R →+* V →L[ℂ] V)
@@ -114,7 +117,7 @@ form of B. The hermitian data only fix `B`, `F` and `β`. -/
 abbrev multiplier (_ : IsHermitianAction L B F β) : V → ℂ := canonicalMultiplier B (F β)
 
 /-- Normalised translation by x, acting on functions V → ℂ: the twisted translation
-`New.RealComplexForm.thetaShift` for B, divided by exp(πi E(βx, x)), E the Riemann form of B. The
+`MatrixAlgebra.RealComplexForm.thetaShift` for B, divided by exp(πi E(βx, x)), E the Riemann form of B. The
 hermitian data only fix `B`, `F` and `β`. -/
 @[simp]
 abbrev normShift (_ : IsHermitianAction L B F β) : V → (V → ℂ) →ₗ[ℂ] V → ℂ :=
@@ -151,7 +154,7 @@ lemma riemannForm_apply_beta_eq_sub (h : IsHermitianAction L B F β) (u w : V) :
   ring
 
 /-- For hermitian data `h`, the canonical multiplier of `F β` (`h.multiplier`) and `B` are
-Appell–Humbert data (`New.IsAppellHumbert`). -/
+Appell–Humbert data (`ThetaFunction.IsAppellHumbert`). -/
 lemma isAppellHumbert (h : IsHermitianAction L B F β) : IsAppellHumbert B h.multiplier := by
   grind [isAppellHumbert_canonicalMultiplier, riemannForm_apply_beta_eq_sub, IsHermitianAction,
     conj_re]
@@ -246,7 +249,7 @@ lemma normShift_sum_eq_char_smul (hf : ∀ l ∈ L, h.normShift (F a l) f = f)
 
 end IsHermitianAction
 
-end New.ThetaTori
+end Existence.ThetaTori
 
 end HermitianAction
 
@@ -254,10 +257,11 @@ end HermitianAction
 ## Gauss sums and the mean of the Poincaré kernel
 
 Here `K = h.isAppellHumbert.poincareSeries` is the Poincaré kernel for the multiplier
-`h.multiplier`, and `New.quotMean` is the mean over `V / L` (total mass one).
+`h.multiplier`, and `Analysis.quotMean` is the mean over `V / L` (total mass one).
 -/
 
-namespace New.ThetaTori.IsHermitianAction
+namespace Existence.ThetaTori.IsHermitianAction
+open ThetaFunction.ThetaTori
 
 open Complex ComplexConjugate Matrix Module MeasureTheory ComplexOrder QuotientAddGroup Fintype Fock
 
@@ -477,6 +481,6 @@ lemma isSelfAdjoint_quotMean_pow (c : R) {κ : R} [NeZero κ] (hκ : κ = c - st
   rw [h_int_sum, h_gauss, smul_mul_assoc, mul_assoc, inv_mul_cancel_right₀ (by simpa using h_det_c)]
   simp [IsSelfAdjoint, mul_pow, h_sum_real, h_real]
 
-end New.ThetaTori.IsHermitianAction
+end Existence.ThetaTori.IsHermitianAction
 
 end

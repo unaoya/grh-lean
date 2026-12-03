@@ -8,6 +8,8 @@ public import New.Setting.Data
 The squared norm of the image of the conjugate factor of `M` is `M`.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -17,9 +17,11 @@ these coordinates.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -35,7 +37,7 @@ noncomputable section
 namespace PoincareMap
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Complex Circle Finset Real Prod Floors.FloorGroups
 
@@ -261,7 +263,7 @@ by `S.unipotentChar x_f = ψ_f(-σ(x_f) / (M ϖ))`, where `x_f = S.adelicToFin x
 `x`; that is, it is the archimedean factor of `ψ(-σ(x) / (M ϖ))`. -/
 lemma prod_wave_simpleRootSum_adelicToInf (x : S.G (𝔸 E)) :
     ∏ v : InfinitePlace E, wave (simpleRootSum (S.adelicToInf x v)) =
-      New.stdAddChar E (toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum x) /
+      NumberFields.stdAddChar E (toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum x) /
         S.unipotentChar (S.adelicToFin x) := by
   set z : 𝔸 E := toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum x with hz
   -- The finite factor of `ψ(z)` is `unipotentChar`, so the quotient is the archimedean factor.
@@ -277,7 +279,7 @@ lemma prod_wave_simpleRootSum_adelicToInf (x : S.G (𝔸 E)) :
       Complex.exp (↑(2 * π * -(2 * (z.1 v).re)) * .I) := by
     rw [S.simpleRootSum_adelicToInf x v, ← hz, wave, sub_conj]
     simp [mul_assoc]
-  have h_split : New.stdAddChar E z =
+  have h_split : NumberFields.stdAddChar E z =
       fourierChar (-∑ v : InfinitePlace E, 2 * (z.1 v).re) * ψf E z.2 := rfl
   rw [h_fin, h_split, Circle.coe_mul, mul_div_cancel_right₀ _ (Circle.coe_ne_zero _),
     fourierChar_apply]
@@ -292,9 +294,9 @@ lemma prod_wave_simpleRootSum_ratToInf (γ : S.G E) :
       star (S.unipotentChar (S.ratToFin γ)) := by
   let z : 𝔸 E := toAdele (-(S.M * S.deltaE : E)⁻¹) * simpleRootSum (S.ratToAdelic γ)
   -- The adelic character is trivial on the rational element `z`.
-  have h_trivial : New.stdAddChar E z = 1 := by
+  have h_trivial : NumberFields.stdAddChar E z = 1 := by
     simp only [z, simpleRootSum_ratToAdelic, ← map_mul, stdAddChar_toAdele]
-  calc _ = New.stdAddChar E z / S.unipotentChar (S.ratToFin γ) :=
+  calc _ = NumberFields.stdAddChar E z / S.unipotentChar (S.ratToFin γ) :=
       S.prod_wave_simpleRootSum_adelicToInf (S.ratToAdelic γ)
     _ = star (S.unipotentChar (S.ratToFin γ)) := by
       rw [h_trivial, Circle.coe_one, one_div]
@@ -491,7 +493,7 @@ The global data `S` are translated into the terms of the abstract local theory o
 namespace PoincareMap
 namespace BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling UnitaryGroups.Filling
 
 open Matrix Circle intGL Floors IsHermitianUnit
 

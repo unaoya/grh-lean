@@ -45,11 +45,14 @@ in the literature. Related work: Mazur–Rubin, Diophantine stability, 2018; Kri
 Horizontal p-adic L-functions, 2023; Hida, Non-vanishing modulo p of Hecke L-values, 2004.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
 
 namespace New.Selmer
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
 open GoodTwists.Selmer
 
 open Filter Real
@@ -272,6 +275,7 @@ end New.Selmer
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- **The twisting theorem for two families of main summands.** Let `p` be a prime,
 `ι : ℂ ≃ ℚ̄_p`, `ε = 2 ^ (-p)`, and `e = (4 f + 3) r v_p(D.chosenGroupOrder) + ε`, where
 `f` is the number of infinite places of `D.E` and `D.chosenGroupOrder` the order of a product of

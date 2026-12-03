@@ -11,34 +11,37 @@ It defines the ring S_B of a chart, the elements of B^+ whose multiplication com
 inverted, and that every `S`-linear map of A_inf extends to an S_B-linear map of B^+ that keeps
 `amaxImage`. Most identities for the extensions are checked on A_inf by a density principle: an
 additive map of B^+ that keeps `amaxImage` and kills A_inf is zero
-(`New.Lift.Chart.eq_zero_of_map_ainfToBPlus_eq_zero`). The file ends with results on divisibility
+(`PadicHodge.Lift.Chart.eq_zero_of_map_ainfToBPlus_eq_zero`). The file ends with results on divisibility
 by `z` in B^+.
 
 ## Main definitions and results
 
-* `New.Lift.Chart.bicommutant`: the ring S_B of the elements of B^+ whose multiplication commutes
+* `PadicHodge.Lift.Chart.bicommutant`: the ring S_B of the elements of B^+ whose multiplication commutes
   with all S-linear maps B^+ → B^+ that keep the image of A_max.
-* `New.Lift.Chart.extendToBPlus`: an S-linear map of A_inf extends to an S_B-linear map of B^+
+* `PadicHodge.Lift.Chart.extendToBPlus`: an S-linear map of A_inf extends to an S_B-linear map of B^+
   keeping the image of A_max.
 
 Notions from other files:
-* `New.Period.Amax`: Colmez's period ring A_max, the p-adic completion of A_inf[X]/(pX − ξ).
-* `New.Period.FrobGal`: The monoid ℕ × G_p; the pair (n, g) acts on A_inf as φ^n g.
-* `New.Lift.Chart.S`: the ring `S`, the image in A_inf of the chart's map Λ[[X]] → A_inf.
-* `New.Lift.Chart.E`: the image `E` in `S` of the series X^e A + p; it equals ξ times a unit.
-* `New.Lift.Chart.adicBasis`: a chosen (p, z)-adic topological basis of A_inf over `S`, whose
-  coordinate at `New.Lift.Chart.oneIndex` is the identity on `S`.
+* `PadicHodge.Period.Amax`: Colmez's period ring A_max, the p-adic completion of A_inf[X]/(pX − ξ).
+* `PadicHodge.Period.FrobGal`: The monoid ℕ × G_p; the pair (n, g) acts on A_inf as φ^n g.
+* `PadicHodge.Lift.Chart.S`: the ring `S`, the image in A_inf of the chart's map Λ[[X]] → A_inf.
+* `PadicHodge.Lift.Chart.E`: the image `E` in `S` of the series X^e A + p; it equals ξ times a unit.
+* `PadicHodge.Lift.Chart.adicBasis`: a chosen (p, z)-adic topological basis of A_inf over `S`, whose
+  coordinate at `PadicHodge.Lift.Chart.oneIndex` is the identity on `S`.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame` for sources.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open NumberFields.Lift
 
 section ChartScalars
 
@@ -186,7 +189,7 @@ lemma exists_extendToBPlus (f : Ainf →ₗ[c.S] Ainf) :
 
 /-- For a `c.S`-linear map `f` of A_inf, a chosen `c.S`-linear extension of `f` to B^+ that
 keeps `amaxImage`; it is even linear over S_B = `c.bicommutant`
-(`New.Lift.Chart.extendToBPlus_mul`). -/
+(`PadicHodge.Lift.Chart.extendToBPlus_mul`). -/
 def extendToBPlus (f : Ainf →ₗ[c.S] Ainf) : BPlus →ₗ[c.S] BPlus := (c.exists_extendToBPlus f).choose
 
 /-- On the image of A_inf the extension of `f` is `f`. -/
@@ -578,6 +581,6 @@ end Chart
 
 end ChartScalars
 
-end New.Lift
+end PadicHodge.Lift
 
 end

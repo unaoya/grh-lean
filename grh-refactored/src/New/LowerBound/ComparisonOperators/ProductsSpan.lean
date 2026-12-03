@@ -20,10 +20,10 @@ kernel of (W_j, V°). A good form (`New.Data.GoodForm`) is a form of principal l
 places in the image of the idempotent `New.Data.e₀`. We show that a good form y on W_j with
 ∫ y(g) 𝖥_i(g) θ°(g, ·) dg = 0 for all i is zero.
 
-We write λ₁(g) for the first minimum `New.Space.firstMinimum` of the lattice at g, cut off at 1, |h|
-for the largest operator norm `New.Rows.maxOpNorm` of a real point h, and m_u for the basic
-holomorphic function `New.holMinorsPi` of a weight u, a quotient of products of minors. A peak
-(`New.Rows.IsPeak`) of a bounded function is a point where its modulus exceeds half of the supremum.
+We write λ₁(g) for the first minimum `UnitaryGroups.Space.firstMinimum` of the lattice at g, cut off at 1, |h|
+for the largest operator norm `ThetaLift.Rows.maxOpNorm` of a real point h, and m_u for the basic
+holomorphic function `DiscreteSeries.holMinorsPi` of a weight u, a quotient of products of minors. A peak
+(`ThetaLift.Rows.IsPeak`) of a bounded function is a point where its modulus exceeds half of the supremum.
 Suppose y ≠ 0. The peaks of y are not deep in a cusp, and the proof has four steps.
 
 1. The integral 𝖥^g of the carrier times a kernel on (S, W̃) times m_u₁ over the real group of S is
@@ -74,6 +74,8 @@ Related work: J.-S. Li, Non-vanishing theorems for the cohomology of certain ari
 1992; Poor–Yuen, Linear dependence among Siegel modular forms, 2000; Khuri-Makdisi, Moduli
 interpretation of Eisenstein series, 2012.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -131,7 +133,7 @@ theorem averagedKernelDatum_error_le {n n' : Type} [Fintype n] [DecidableEq n]
     {χ χ' : AutChar D.E} {γ e : D.Φ → ℤ} {ψ ψ' : (w : FinPlace D.E) → MulChar (ResField w) ℂ}
     (hχ : χ.HasWeight γ ψ) (hχ' : χ'.HasWeight e ψ') {Q : MvPolynomial (D.Φ × n' × n) ℂ} {d : ℕ}
     (hQ : ∀ (r : ℝ) (y : D.Φ × n' × n → ℂ), Q.eval (r • y) = r ^ d * Q.eval y)
-    (hd : d ≤ D.b * √D.b) {g : New.G D.E s} {g' : New.G D.E s'}
+    (hd : d ≤ D.b * √D.b) {g : UnitaryGroups.G D.E s} {g' : UnitaryGroups.G D.E s'}
     (h_min : (D.b ^ 13)⁻¹ ≤ (V.move g).firstMinimum * (V'.move g').firstMinimum) :
     let Ψ := averagedKernelDatum (S := V) V' χ χ' (D.untwistedModulus 2) Q g g'
     ∀ (h : GInf D.E s) (h' : GInf D.E s'),
@@ -200,7 +202,7 @@ lemma paddedMinorProd_mem_supported :
 /-- Extending a point of the group of `W_j` by the identity on the padding does not increase its
 norm. -/
 lemma maxOpNorm_sum_one_le (y : GInf D.E (D.signsW j)) :
-    maxOpNorm (G.sum ((y, 1), (1 : New.G D.E (-1 ⊕ᵥ 1 : PadIndex j → ℤˣ)))).1 ≤ maxOpNorm y := by
+    maxOpNorm (G.sum ((y, 1), (1 : UnitaryGroups.G D.E (-1 ⊕ᵥ 1 : PadIndex j → ℤˣ)))).1 ≤ maxOpNorm y := by
   simp [G.sum, U.sum, pi_norm_le_iff_of_nonempty, one_le_maxOpNorm,
     norm_le_pi_norm (fun w ↦ (y w).1.1)]
 
@@ -403,7 +405,7 @@ large scale of the data. -/
 lemma exists_isPeak_carrierForm {o : D.CarrierIndex → ℤ} (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
     (h_level : ∀ N : 𝓞 D.E, carrierForm D.E D.m ∈ rapidOfLevel (signedSpace D.E (1 ⊕ᵥ -1)) N)
     (h_hol : IsAdelicHol o (fun _ : D.Φ ↦ 0 ⊕ᵥ 3 * D.m) (carrierForm D.E D.m)) :
-    ∃ g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ), IsPeak (carrierForm D.E D.m) g₁ ∧
+    ∃ g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ), IsPeak (carrierForm D.E D.m) g₁ ∧
       (√(5 * D.b * √D.b))⁻¹ ≤ ((signedSpace D.E (1 ⊕ᵥ -1)).move g₁).firstMinimum := by
   obtain ⟨g₁, hg₁⟩ := exists_isPeak_of_mem_rapidOfLevel (h_level 1) carrierForm_ne_zero
   have h_gap (w : D.Φ) : HasHolGap (1 ⊕ᵥ -1) (0 ⊕ᵥ 3 * D.m : D.CarrierIndex → ℤ) 1 := by
@@ -425,7 +427,7 @@ noncomputable abbrev paddedSpace : Space D.E (D.RowIndex ⊕ PadIndex j) (padSig
 /-- For `g` in the group of `W_j = D.spaceW j`, the first minimum (cut off at `1`) of `W_j` moved by
 `g` is at most that of the padded space `W̃ = paddedSpace j` moved by `G.sum (g, 1)`. So extending
 `g` by `1` to `W̃` does not lower the first minimum. -/
-lemma firstMinimum_le_paddedSpace (g : New.G D.E (D.signsW j)) :
+lemma firstMinimum_le_paddedSpace (g : UnitaryGroups.G D.E (D.signsW j)) :
     ((D.spaceW j).move g).firstMinimum ≤ ((paddedSpace j).move (G.sum (g, 1))).firstMinimum := by
   have h_pad : 1 ≤ (((stdSpace D.E (Fin j)).neg.sum
       (stdSpace D.E (Fin (2 * D.m + (D.m - j))))).move 1).firstMinimum := by
@@ -454,9 +456,9 @@ Formerly `exists_sum_choiceFn_eq_integral`. -/
 lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {o : D.CarrierIndex → ℤ} (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
     (h_level : ∀ N : 𝓞 D.E, carrierForm D.E D.m ∈ rapidOfLevel (signedSpace D.E (1 ⊕ᵥ -1)) N)
     (h_int : MeasureTheory.Integrable (holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D)))
-    (g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ))
+    (g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ))
     (Ψ : Matrix (D.RowIndex ⊕ PadIndex j) D.CarrierIndex (D.untwistedModulus 2).ResidueRing → ℂ) :
-    ∃ c : ChoiceIndex j → ℂ, ∀ g : New.G D.E (D.signsW j),
+    ∃ c : ChoiceIndex j → ℂ, ∀ g : UnitaryGroups.G D.E (D.signsW j),
       ∑ i : ChoiceIndex j, c i * traceDatumCarrierPeriod (bases := bases) j i g =
       ∫ h : GInf D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ), carrierForm D.E D.m (g₁ * (h, 1)) *
         modKernel (signedSpace D.E (1 ⊕ᵥ -1)) (paddedSpace j) (upsilonU1 ^ D.m) (carrierChar j)
@@ -466,7 +468,7 @@ lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {
   -- The product of `θ[Ψ, P]` with `θ₂ r` is a kernel on `W̃ ⊕ W♭`, and Fourier expansion of its
   -- datum writes it as a combination of the kernels that define `traceDatumCarrierPeriod`.
   let S : Space D.E D.CarrierIndex (1 ⊕ᵥ -1) := signedSpace D.E (1 ⊕ᵥ -1)
-  let φ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ) → ℂ := carrierForm D.E D.m
+  let φ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ) → ℂ := carrierForm D.E D.m
   let 𝔪 : Modulus D.E := D.untwistedModulus 2
   have h_card : 2 * card D.CarrierIndex < card D.FlatIndex := by
     simp only [card_sum, Fintype.card_fin]
@@ -477,18 +479,18 @@ lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {
     Pi.single (inclMatrix 𝔪.ResidueRing e) 1
   let Q := carrierClassMinorProduct bases
   -- The kernels on `(S, W̃)`, on `(S, W♭)` and on `(S, W̃ ⊕ W♭)`.
-  let θ₁ (g : New.G D.E (D.signsW j)) (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
+  let θ₁ (g : UnitaryGroups.G D.E (D.signsW j)) (x : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S (paddedSpace j) (upsilonU1 ^ D.m) (carrierChar j) 𝔪 Ψ (paddedMinorProd j) x
       (G.sum (g, 1))
-  let θ₂ (r : D.RowChoice) (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
+  let θ₂ (r : D.RowChoice) (x : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernelStdSpace S (upsilonU1 ^ D.m) 1 𝔪 δ (Q r) x r.classRep
-  let θ (i : ChoiceIndex j) (g : New.G D.E (D.signsW j))
-      (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
+  let θ (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j))
+      (x : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S ((paddedSpace j).sum (stdSpace D.E D.FlatIndex)) (upsilonU1 ^ D.m) (carrierChar j)
       𝔪 (traceChar i.matrix)
       (carrierTracePolynomial j bases i.rowChoice) x
       (G.sum (G.sum (g, 1), (1, i.rowChoice.classRep)))
-  have h_period (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) :
+  have h_period (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) :
       traceDatumCarrierPeriod (bases := bases) j i g = ∫ x, φ x * θ i g x ∂S.quotMeasure := rfl
   -- Reproduction on `(S, W♭)`: the translates of the power of one minor lie in the span of the
   -- products of determinants formed with the short basis `shortRows` of each class.
@@ -513,8 +515,8 @@ lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {
   have h_fourier : ∑ Λ, f Λ • traceChar Λ = fun z ↦ Ψ z.toRows₁ * δ z.toRows₂ :=
     sum_smul_addChar_trace_eq 𝔪.isPrimitive_primAddChar _
   -- The two kernels multiply to the kernel of the sum of the spaces, which is linear in its datum.
-  have h_seesaw (r : D.RowChoice) (g : New.G D.E (D.signsW j))
-      (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) :
+  have h_seesaw (r : D.RowChoice) (g : UnitaryGroups.G D.E (D.signsW j))
+      (x : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) :
       θ₁ g x * θ₂ r x = ∑ Λ, f Λ * θ (Λ, r) g x := by
     simp only [θ₁, θ₂, θ]
     rw [← modKernel_sum_right, ← h_fourier, mul_one]
@@ -522,14 +524,14 @@ lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {
       LinearMap.smul_apply, smul_eq_mul, carrierTracePolynomial]
     rfl
   -- The products of `φ` with the kernels are rapidly decreasing of level `ϖ²`.
-  have θ₁_level (g : New.G D.E (D.signsW j)) : φ * θ₁ g ∈ rapidOfLevel S (D.piM ^ 2) :=
+  have θ₁_level (g : UnitaryGroups.G D.E (D.signsW j)) : φ * θ₁ g ∈ rapidOfLevel S (D.piM ^ 2) :=
     mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (hb := carrierChar_hasWeight j)
       (fun _ _ ↦ rfl) (h_level (D.piM ^ 2)) ..
-  have θ_level (i : ChoiceIndex j) (g : New.G D.E (D.signsW j)) :
+  have θ_level (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) :
       φ * θ i g ∈ rapidOfLevel S (D.piM ^ 2) :=
     mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (hb := carrierChar_hasWeight j)
       (fun _ _ ↦ rfl) (h_level (D.piM ^ 2)) ..
-  have h_pairing (r : D.RowChoice) (g : New.G D.E (D.signsW j)) :
+  have h_pairing (r : D.RowChoice) (g : UnitaryGroups.G D.E (D.signsW j)) :
       ∫ x, (φ * θ₁ g) x * θ₂ r x ∂S.quotMeasure = ∑ Λ, f Λ * traceDatumCarrierPeriod (bases := bases) j (Λ, r) g := by
     simp only [Pi.mul_apply, mul_assoc, h_seesaw, h_period]
     exact integral_mul_sum_const_mul fun Λ ↦ θ_level (Λ, r) g
@@ -554,8 +556,8 @@ lemma inv_pow_twenty_mul_pow_nStar :
 `(5 b √b) ^ (-1 / 2)`. Suppose that of `D.spaceW j` moved by `g` is at least
 `(5 b ^ 24) ^ (-1 / 2)`. Then the first minimum of `S` moved by `g₁`, times that of `paddedSpace j`
 moved by `G.sum (g, 1)`, is at least `b ^ (-13)`. Here `b = D.b` is the large scale of the data. -/
-lemma inv_pow_le_firstMinimum_mul {g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)}
-    {g : New.G D.E (D.signsW j)}
+lemma inv_pow_le_firstMinimum_mul {g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)}
+    {g : UnitaryGroups.G D.E (D.signsW j)}
     (h_g₁ : (√(5 * D.b * √D.b))⁻¹ ≤ ((signedSpace D.E (1 ⊕ᵥ -1)).move g₁).firstMinimum)
     (h_g : (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum) :
     (D.b ^ 13)⁻¹ ≤ ((signedSpace D.E (1 ⊕ᵥ -1)).move g₁).firstMinimum *
@@ -637,14 +639,14 @@ noncomputable def carrierPolynomialCoefficient (h : GInf D.E (1 ⊕ᵥ -1 : D.Ca
 /-- Integrate the carrier translated by `g₁` against the padded coefficient and the flat minor
 weight, restricting the second variable of the coefficient to the real group of `W_j`. -/
 noncomputable def carrierCoefficientIntegral
-    (g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) (h : GInf D.E (D.signsW j)) : ℂ :=
+    (g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) (h : GInf D.E (D.signsW j)) : ℂ :=
   ∫ h', carrierForm D.E D.m (g₁ * (h', 1)) *
     carrierPolynomialCoefficient j h' (G.sum ((h, 1), 1)).1 * holMinorsPi (1 ⊕ᵥ -1) (flatKernelWeight D) h'
 
 /-- The uniform bound is the norm of the carrier at `g₁`, the coefficient at the identity, and
 the squared norm integral for the antiholomorphic weight, times `2 * b ^ nStar D`. -/
 noncomputable def carrierCoefficientIntegralBound
-    (g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℝ :=
+    (g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℝ :=
   2 * ‖carrierForm D.E D.m g₁‖ * ‖carrierPolynomialCoefficient j 1 1‖ * D.b ^ nStar D *
     ∫ h, ‖holMinorsPi (1 ⊕ᵥ -1) (antiholomorphicWeight j) h‖ ^ 2
 
@@ -656,11 +658,11 @@ theorem carrierCoefficientIntegral_spec (bases : D.ShortRowBases) {o : D.Carrier
     (ho : IsPosFirstOrder (1 ⊕ᵥ -1) o)
     (φ_level : ∀ N : 𝓞 D.E, carrierForm D.E D.m ∈ rapidOfLevel (signedSpace D.E (1 ⊕ᵥ -1)) N)
     (φ_hol : IsAdelicHol o (fun _ : D.Φ ↦ 0 ⊕ᵥ 3 * D.m) (carrierForm D.E D.m))
-    {g₁ : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)} (g₁_peak : IsPeak (carrierForm D.E D.m) g₁)
+    {g₁ : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)} (g₁_peak : IsPeak (carrierForm D.E D.m) g₁)
     (g₁_min : (√(5 * D.b * √D.b))⁻¹ ≤ ((signedSpace D.E (1 ⊕ᵥ -1)).move g₁).firstMinimum) :
     carrierCoefficientIntegral j g₁ 1 ≠ 0 ∧
     (∀ h : GInf D.E (D.signsW j), ‖carrierCoefficientIntegral j g₁ h‖ ≤ carrierCoefficientIntegralBound j g₁) ∧
-    ∀ g : New.G D.E (D.signsW j), (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum →
+    ∀ g : UnitaryGroups.G D.E (D.signsW j), (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum →
       ∃ c : ChoiceIndex j → ℂ, ∀ h : GInf D.E (D.signsW j),
         ‖∑ i : ChoiceIndex j, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1)) -
           carrierCoefficientIntegral j g₁ h‖ ≤
@@ -756,7 +758,7 @@ end NaturalFormNear
 /-!
 ## The proof that products span
 
-The good form is called `F`. By the reproducing formula `New.Rows.reproducing_formula_modKernel`,
+The good form is called `F`. By the reproducing formula `ThetaLift.Rows.reproducing_formula_modKernel`,
 the vanishing pairings give a vanishing integral over the real group.
 -/
 
@@ -768,7 +770,7 @@ variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
 
 /-- The theta kernel at a class on `V°`, linear in the coordinates of the vector whose
 polynomial is written in the negative letters of `W_j`. -/
-noncomputable def secondFactorThetaKernel (g : New.G D.E (D.signsW j))
+noncomputable def secondFactorThetaKernel (g : UnitaryGroups.G D.E (D.signsW j))
     (c : D.SecondFactorClasses) :
     (WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ) →ₗ[ℂ] ℂ :=
   modKernelBilin (D.spaceW j) (stdSpace D.E D.SecondFactorIndex)
@@ -778,7 +780,7 @@ noncomputable def secondFactorThetaKernel (g : New.G D.E (D.signsW j))
         (untwistedDescentPair j).colsMinus
 
 /-- Evaluate the kernel of a second-factor class using the polynomial of the given vector. -/
-lemma secondFactorThetaKernel_apply (g : New.G D.E (D.signsW j)) (c : D.SecondFactorClasses)
+lemma secondFactorThetaKernel_apply (g : UnitaryGroups.G D.E (D.signsW j)) (c : D.SecondFactorClasses)
     (v : WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ) :
     secondFactorThetaKernel j g c v =
       modKernelStdSpace (D.spaceW j) (untwistedDescentPair j).charW (upsilonU1 ^ (D.m / 2 - j : ℤ))
@@ -797,14 +799,14 @@ the indicator of the inclusion matrix of `W_j` in `V°` modulo `ϖ²` and whose 
 the conjugate of `ζ c` in the variables of the negative basis vectors of `W_j` (`letterPoly`). -/
 noncomputable def thetaKernelPairing (ζ : D.SecondFactorClasses →
       WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
-    (g : New.G D.E (D.signsW j)) : ℂ :=
+    (g : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
   ∑ c : D.SecondFactorClasses, secondFactorThetaKernel j g c (star (ζ c))
 
 /-- The theta pairing is the sum of the class kernels at the conjugate coordinates. -/
 lemma thetaKernelPairing_apply
     (ζ : D.SecondFactorClasses →
       WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
-    (g : New.G D.E (D.signsW j)) :
+    (g : UnitaryGroups.G D.E (D.signsW j)) :
     thetaKernelPairing j ζ g = ∑ c : D.SecondFactorClasses, secondFactorThetaKernel j g c (star (ζ c)) :=
   rfl
 
@@ -812,12 +814,12 @@ lemma thetaKernelPairing_apply
 lemma thetaKernelPairing_add
     (ζ η : D.SecondFactorClasses →
       WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
-    (g : New.G D.E (D.signsW j)) :
+    (g : UnitaryGroups.G D.E (D.signsW j)) :
     thetaKernelPairing j (ζ + η) g = thetaKernelPairing j ζ g + thetaKernelPairing j η g := by
   simp only [thetaKernelPairing_apply, Pi.add_apply, star_add, map_add, sum_add_distrib]
 
 /-- The zero second-factor form pairs to zero. -/
-lemma thetaKernelPairing_zero (g : New.G D.E (D.signsW j)) :
+lemma thetaKernelPairing_zero (g : UnitaryGroups.G D.E (D.signsW j)) :
     thetaKernelPairing j 0 g = 0 := by
   simp only [thetaKernelPairing_apply, Pi.zero_apply, star_zero, map_zero, sum_const_zero]
 
@@ -825,7 +827,7 @@ open scoped Classical in
 /-- A vector supported at one class pairs with just the kernel at that class. -/
 lemma thetaKernelPairing_single (c : D.SecondFactorClasses)
     (v : WeylIndexFamily (fun _ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ)
-    (g : New.G D.E (D.signsW j)) :
+    (g : UnitaryGroups.G D.E (D.signsW j)) :
     thetaKernelPairing j (Pi.single c v) g = secondFactorThetaKernel j g c (star v) := by
   rw [thetaKernelPairing_apply, Fintype.sum_eq_single c]
   · rw [Pi.single_eq_same]
@@ -841,8 +843,8 @@ the level primes, and in the image of the idempotent `e₀` of the group algebra
 `GL_r` over their residue fields. Then for every adelic `g` the function `h ↦ conj F(g h)` on the
 real group is holomorphic (`IsAdelicHol`). -/
 lemma isAdelicHol_star_goodForm (F : D.GoodForm (D.spaceW j)) :
-    IsAdelicHol (orderW j) (conjHolomorphicWeight j) fun g : New.G D.E (D.signsW j) ↦
-      star ((F : New.G D.E (D.signsW j) → ℂ) g) := by
+    IsAdelicHol (orderW j) (conjHolomorphicWeight j) fun g : UnitaryGroups.G D.E (D.signsW j) ↦
+      star ((F : UnitaryGroups.G D.E (D.signsW j) → ℂ) g) := by
   -- The lift `L` is injective, so its adjoint composed with it is injective, hence onto in finite
   -- dimension: `F` is a descent.
   let L : D.PrincipalForm (D.spaceW j) →ₗ[ℂ] (D.descentPair .one j).FormV := D.singleLift .one j
@@ -850,7 +852,7 @@ lemma isAdelicHol_star_goodForm (F : D.GoodForm (D.spaceW j)) :
     (L.adjoint ∘ₗ L).surjective_of_injective
       ((LinearMap.adjoint_comp_self_injective_iff L).mpr (D.singleLift_injective .one)) F.val
   have h_descent :
-      (F : New.G D.E (D.signsW j) → ℂ) = (D.descentPair .one j).normalizedDescent (L y) := by
+      (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) = (D.descentPair .one j).normalizedDescent (L y) := by
     rw [← lift, D.coe_adjoint_singleLift]
   -- The polynomial of the highest vector is a product of joint harmonics, hence holomorphic; by
   -- equivariance so is the polynomial of every vector.
@@ -886,11 +888,11 @@ Formerly `integral_mul_sum_choiceFn_eq_zero`. -/
 lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j))
     (h_orth : ∀ (i : ChoiceIndex j) (ζ : D.SecondFactorClasses →
         WeylIndexFamily (fun _ : D.Φ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ),
-      ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
+      ∫ g : UnitaryGroups.G D.E (D.signsW j), (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
         thetaKernelPairing j ζ g ∂(D.spaceW j).quotMeasure = 0)
     (h_int : MeasureTheory.Integrable (holMinorsPi (D.signsW j) (kernelWeight j)))
-    (c : ChoiceIndex j → ℂ) (g : New.G D.E (D.signsW j)) :
-    ∫ h : GInf D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) (g * (h, 1)) *
+    (c : ChoiceIndex j → ℂ) (g : UnitaryGroups.G D.E (D.signsW j)) :
+    ∫ h : GInf D.E (D.signsW j), (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) (g * (h, 1)) *
       (∑ i : ChoiceIndex j, c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1))) *
       holMinorsPi (D.signsW j) (kernelWeight j) h = 0 := by
   classical
@@ -925,13 +927,13 @@ lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases)
   -- The pairing of `F ∑ c_i F_i` with a kernel is a combination of the pairings of the `F F_i`,
   -- and each of these is that of `h_orth` for `ζ` supported at one class, where its value is the
   -- conjugate of a vector `v` whose polynomial is the basis polynomial.
-  let K (x : New.G D.E (D.signsW j)) : ℂ :=
+  let K (x : UnitaryGroups.G D.E (D.signsW j)) : ℂ :=
     modKernelStdSpace (D.spaceW j) (upsilonU1 ^ Exchange.negCount (D.signsW j))
       (upsilonU1 ^ (D.m / 2 - j : ℤ)) (D.untwistedModulus 2)
       (Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing .inl) 1) (Q p.2) x p.1.out
   obtain ⟨v, hv⟩ : ∃ v, toPoly _ (untwistedDescentPair j).colsMinus v = nablaBasis ℂ _ _ p.2 :=
     range_toPoly.ge prod_tableauPoly_mem_nabla
-  have h_theta (x : New.G D.E (D.signsW j)) :
+  have h_theta (x : UnitaryGroups.G D.E (D.signsW j)) :
     thetaKernelPairing j (Pi.single p.1 (star v)) x = K x := by
     rw [thetaKernelPairing_single, secondFactorThetaKernel_apply, star_star]
     simp [K, Q, letterPoly, hv, nablaBasis]
@@ -963,7 +965,7 @@ Formerly `eq_zero_of_integral_choiceFn_thetaKernelPairing`. -/
 theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : D.ShortRowBases) (F : D.GoodForm (D.spaceW j))
     (h_orth : ∀ (i : ChoiceIndex j) (ζ : D.SecondFactorClasses →
         WeylIndexFamily (fun _ : D.Φ ↦ D.SecondFactorIndex) (untwistedDescentPair j).colsMinus → ℂ),
-      ∫ g : New.G D.E (D.signsW j), (F : New.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
+      ∫ g : UnitaryGroups.G D.E (D.signsW j), (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
         thetaKernelPairing j ζ g ∂(D.spaceW j).quotMeasure = 0) :
     F = 0 := by
   -- Suppose `F ≠ 0`. The peaks of `conj F` lie away from the cusp, where a combination of the
@@ -976,11 +978,11 @@ theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : 
   let F₀ := carrierCoefficientIntegral j g₁
   obtain ⟨F₀_ne, F₀_le, near⟩ :=
     carrierCoefficientIntegral_spec j bases ho φ_level φ_hol g₁_peak g₁_min
-  suffices h_star : star (F : New.G D.E (D.signsW j) → ℂ) = 0 from
+  suffices h_star : star (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) = 0 from
     Subtype.ext (Subtype.ext (Subtype.ext (star_eq_zero.1 h_star)))
   by_contra F_ne
   -- `conj F` has level `M √(-d)`, so its peaks are not deep in a cusp.
-  have F_level : star (F : New.G D.E (D.signsW j) → ℂ) ∈
+  have F_level : star (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) ∈
       rapidOfLevel (D.spaceW j) (D.M * sqrtNegDInE P D.towerExp) :=
     star_mem_rapidOfLevel
       (goodForm_mem_rapidOfLevel F (.mul_right ⟨_, D.piM_mul_star.symm⟩ _))
@@ -989,7 +991,7 @@ theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : 
     have h_one : (1 : ℤ) ≤ (D.holomorphicKernelGap : ℤ) := by
       exact_mod_cast D.one_le_holomorphicKernelGap
     exact (add_le_add_right h_one _).trans (hasHolGap_conjHolomorphicWeight j τ a b ha hb)
-  have peak_min {g : New.G D.E (D.signsW j)} (hg : IsPeak (fun g ↦ star (F.1.1 g)) g) :
+  have peak_min {g : UnitaryGroups.G D.E (D.signsW j)} (hg : IsPeak (fun g ↦ star (F.1.1 g)) g) :
       (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum :=
     hg.le_firstMinimum _ _ isPosFirstOrder_orderW gap_one (abs_conjHolomorphicWeight_le j)
       D.le_of_hasLogBound D.le_of_hasLogBound (by simp [star_sqrtNegDInE])

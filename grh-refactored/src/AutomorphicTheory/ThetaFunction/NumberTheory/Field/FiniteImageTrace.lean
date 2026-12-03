@@ -12,11 +12,16 @@ integers. These descriptions make the Hermitian products of vectors with integra
 finite images integral in the base field.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset ComplexConjugate NumberField
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 variable {P : Parameters} {s : ℕ}
 
@@ -85,4 +90,6 @@ lemma sum_mul_conj_mem_quadInt {x y : P.E s} (hx : finiteImage id x ∈ Ô (P.E 
   have hc : (c : P.K) = Algebra.trace P.K (P.E s) (x * star y) := rfl
   exact ⟨c, show ((c : P.K) : ℂ) = _ by simp [hc, coe_trace_eq_sum]⟩
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

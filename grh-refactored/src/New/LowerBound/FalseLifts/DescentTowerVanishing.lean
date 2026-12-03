@@ -12,6 +12,11 @@ condition passes vanishing to the higher spaces. Real translation extends vanish
 highest coefficient to every coefficient of the false lift.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Rows
+end New.Rows
+
 @[expose] public section
 
 open Exchange
@@ -21,6 +26,7 @@ open PoincareMap
 section MemberOrthogonality
 
 namespace New.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix MeasureTheory ComplexConjugate Sum Fintype SiegelWeil Exchange Space DescentPair
   WeilData Fock Gf G ThetaKernel AutChar Prod

@@ -7,7 +7,7 @@ public import Representations.DiscreteSeries.Laplace.Phase
 # Localizing products of discrete series coefficients near the compact subgroups
 
 This file treats a group `S` with a map `j : S →* U(ε) × U(η)` that satisfies
-`New.DiscreteSeries.IsLaplaceDatum`. It proves facts about `New.HCParam.laplaceIntegrand`, the
+`DiscreteSeries.IsLaplaceDatum`. It proves facts about `DiscreteSeries.HCParam.laplaceIntegrand`, the
 product of the first discrete series coefficient, the conjugate of the second and `exp (-φ)`. It
 shows that a coefficient with a large gap decays away from the maximal compact subgroup. If
 `1 ≤ B` and both noncompact parts at `s` are small, translating `s` by the lifted adjoint of the
@@ -15,22 +15,22 @@ unitary polar factor preserves the integrand and brings both components of its i
 
 ## Main definitions and results
 
-* `New.DiscreteSeries.noncompactPart ε g`: the noncompact part `g - blockDiagPart ε g` of a
+* `DiscreteSeries.noncompactPart ε g`: the noncompact part `g - blockDiagPart ε g` of a
   matrix `g`.
 * A coefficient with a large gap is small where the noncompact part of its argument is large
-  (`New.DiscreteSeries.norm_dsCoeff_pow_four_le`).
+  (`DiscreteSeries.norm_dsCoeff_pow_four_le`).
 * If `1 ≤ B` and both noncompact parts at `s` are small, then the polar translate
   `t = polarTranslate lift e j s` preserves `laplaceIntegrand` and puts both components of `j t`
-  near `1` (`New.DiscreteSeries.IsLaplaceDatum.polarTranslate_spec`).
+  near `1` (`DiscreteSeries.IsLaplaceDatum.polarTranslate_spec`).
 
 Notions from other files:
-* `New.USign ε`: the unitary group `U(ε)` of the diagonal matrix `signMatrix ε` of the signs `ε`.
-* `New.blockDiagPart ε g`: the compact part of `g`, which keeps the entries `g i j` with
+* `MatrixAlgebra.USign ε`: the unitary group `U(ε)` of the diagonal matrix `signMatrix ε` of the signs `ε`.
+* `MatrixAlgebra.blockDiagPart ε g`: the compact part of `g`, which keeps the entries `g i j` with
   `ε i = ε j`.
-* `New.HCParam.lowestKType l`, `New.HCParam.dsCoeff l`: the highest weight of the lowest `K`-type
+* `DiscreteSeries.HCParam.lowestKType l`, `DiscreteSeries.HCParam.dsCoeff l`: the highest weight of the lowest `K`-type
   of the parameter `l`, and the matrix coefficient of that `K`-type.
-* `New.DiscreteSeries.IsLaplaceDatum`: the properties of `j` and `φ` that Laplace's method uses.
-* `New.HCParam.laplaceIntegrand`: the function to which Laplace's method applies.
+* `DiscreteSeries.IsLaplaceDatum`: the properties of `j` and `φ` that Laplace's method uses.
+* `DiscreteSeries.HCParam.laplaceIntegrand`: the function to which Laplace's method applies.
 
 ## Relation to the literature
 
@@ -39,15 +39,19 @@ coefficient of the lowest `K`-type of a discrete series
 (defined in `Lib.DiscreteSeries.FlenstedJensen.Defs`).
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
 section Localization
 
-open Finset Matrix Complex ComplexConjugate Set ComplexOrder Int New.HCParam
+open Finset Matrix Complex ComplexConjugate Set ComplexOrder Int DiscreteSeries.HCParam
 
-namespace New.DiscreteSeries
+namespace DiscreteSeries
+section  -- was `namespace DiscreteSeries`
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries NumberFields.DiscreteSeries
 
 open Norms.Frobenius
 
@@ -757,7 +761,8 @@ lemma IsLaplaceDatum.polarTranslate_spec
     le_of_sq_le_sq (by linarith [sq_nonneg r]) (by positivity)
   exact ⟨h_value, h_root (by linarith [sq_nonneg r]), h_root h_snd⟩
 
-end New.DiscreteSeries
+end
+end DiscreteSeries
 
 end Localization
 

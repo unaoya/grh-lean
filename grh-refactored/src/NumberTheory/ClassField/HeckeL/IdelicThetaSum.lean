@@ -13,24 +13,26 @@ the principal ideles. It writes theta sums as Riemann sums over the image of `K`
 
 ## Main definitions and results
 
-* `New.ZetaIntegral.principalIdeles`: the image of `Kˣ` in the idele group;
-  `New.ZetaIntegral.ideleModule` is the module of an idele.
-* `New.ZetaIntegral.adelicTent r d`: a tent of height and radius `r` at `1` times the indicator of
+* `ClassField.ZetaIntegral.principalIdeles`: the image of `Kˣ` in the idele group;
+  `ClassField.ZetaIntegral.ideleModule` is the module of an idele.
+* `ClassField.ZetaIntegral.adelicTent r d`: a tent of height and radius `r` at `1` times the indicator of
   `d * (x - 1) ∈ Ô`.
-* `New.ZetaIntegral.thetaSum d r b`: the sum of the tent over the coset of `b` modulo the
-  principal ideles. `New.ZetaIntegral.exists_abs_sub_thetaSum_le_mul_rpow`: `thetaSum d (r / 3) b`
+* `ClassField.ZetaIntegral.thetaSum d r b`: the sum of the tent over the coset of `b` modulo the
+  principal ideles. `ClassField.ZetaIntegral.exists_abs_sub_thetaSum_le_mul_rpow`: `thetaSum d (r / 3) b`
   depends only on the module `l` of `b`, up to an error: for each `l > 0` some `i` has
   `|i - thetaSum d (r / 3) b| ≤ C * l ^ δ * thetaSum d r b` for all `b` of module `l`.
 
 Notions from other files:
-* `New.finIdeleAbs`: The module |x| of a finite idele x: the adelic absolute value of the idele with
+* `NumberFields.finIdeleAbs`: The module |x| of a finite idele x: the adelic absolute value of the idele with
   finite part x and component 1 at infinity.
-* `New.Ô`: The subring Ô of finite adeles of K that are integral at every finite place.
+* `NumberFields.Ô`: The subring Ô of finite adeles of K that are integral at every finite place.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.ClassField.HeckeL.ContinuationAtOne` for sources.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -63,7 +65,7 @@ lemma abs_max_sub_max_le_mul_max {r ε D D' : ℝ} (hr : 0 < r) (hε : 0 < ε)
     rw [h_max_mid, h_max_top, abs_le]
     exact ⟨by linarith [le_max_left ((r - ε * r) / 3 - D') 0], by linarith⟩
 
-namespace New.ZetaIntegral
+namespace ClassField.ZetaIntegral
 
 /-! ### The principal ideles, the module and the test function -/
 
@@ -75,7 +77,7 @@ variable {K : Type*} [Field K] [NumberField K]
   (r : ℝ) (d : (𝔸f K)ˣ) (a : (mixedSpace K)ˣ × (𝔸f K)ˣ)
 
 /-- The module of an idele, a homomorphism to ℝ: the absolute value of the norm to ℝ of its
-infinite part times the module `New.finIdeleAbs` of its finite part. -/
+infinite part times the module `NumberFields.finIdeleAbs` of its finite part. -/
 def ideleModule : (mixedSpace K)ˣ × (𝔸f K)ˣ →* ℝ :=
   (normHom.toMonoidHom.comp ((Algebra.norm ℝ).comp (coeHom (mixedSpace K)))).coprod
     (finIdeleAbs (E := K))
@@ -446,7 +448,7 @@ lemma exists_abs_sub_thetaSum_le (hr_pos : 0 < r) (hr : r < 1) :
   obtain ⟨i, hi⟩ := h_approx l hl
   exact ⟨i, fun b hb ↦ (hi b hb).trans (mul_le_mul_of_nonneg_left (le_abs_self _) (by positivity))⟩
 
-end New.ZetaIntegral
+end ClassField.ZetaIntegral
 
 end IdelicThetaSum
 

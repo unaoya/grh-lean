@@ -8,7 +8,7 @@ public import Representations.UnitaryGroups.Adelic.Unitary.Kronecker
 /-!
 # Harmonic matrix coefficients of the Weil representation and oscillator pairs on matrices
 
-Let ω₀ = `New.Fock.realWeil` be the Weil representation of U(ε) on the Fock space. Let u be block
+Let ω₀ = `Weil.Fock.realWeil` be the Weil representation of U(ε) on the Fock space. Let u be block
 diagonal with respect to labels d, and let P, Q be harmonic: ∂_i∂_j kills them whenever d_i = d_j
 and ε_i ≠ ε_j. Then the coefficient ⟨v_Q, ω₀(u) v_P⟩ is an inner product after a linear
 substitution, divided by the determinant of the negative block of u. The dual pair U(ε) × U(ε′) acts
@@ -17,29 +17,29 @@ two factors form an oscillator pair.
 
 ## Main definitions and results
 
-* `New.Fock.complexLinearPart`: the matrix formed from the positive block of u and the conjugate of
+* `Weil.Fock.complexLinearPart`: the matrix formed from the positive block of u and the conjugate of
   its negative block; it is invertible.
-* `New.Fock.fockMatrixCoeff_eq_fockInner`: the coefficient is an inner product after a linear
-  substitution (`New.linSubst`), divided by the determinant of the negative block of u.
-* `New.Fock.detTwist`: the Weil representation `New.Fock.realWeil` pulled back along a homomorphism
-  f and twisted by det^γ; `New.Fock.isUnitaryRep_detTwist`, `New.Fock.isDerivedAction_detTwist`,
-  `New.Fock.fockInner_detTwist_pos` give unitarity with polynomial growth of the operator norm
-  (`New.IsUnitaryRep`), the derivative (`New.IsDerivedAction`) and positivity at positive definite
+* `Weil.Fock.fockMatrixCoeff_eq_fockInner`: the coefficient is an inner product after a linear
+  substitution (`FormalSeries.linSubst`), divided by the determinant of the negative block of u.
+* `Weil.Fock.detTwist`: the Weil representation `Weil.Fock.realWeil` pulled back along a homomorphism
+  f and twisted by det^γ; `Weil.Fock.isUnitaryRep_detTwist`, `Weil.Fock.isDerivedAction_detTwist`,
+  `Weil.Fock.fockInner_detTwist_pos` give unitarity with polynomial growth of the operator norm
+  (`DiscreteSeries.IsUnitaryRep`), the derivative (`DiscreteSeries.IsDerivedAction`) and positivity at positive definite
   elements.
-* `New.OscillatorRep`, `New.OscillatorPair`: these three properties as a structure, for U(ε) acting
-  on the Fock space of an arbitrary dual-pair datum `T : New.FockDualPair ε ε' ι`, and for commuting
+* `Weil.OscillatorRep`, `Weil.OscillatorPair`: these three properties as a structure, for U(ε) acting
+  on the Fock space of an arbitrary dual-pair datum `T : Weil.FockDualPair ε ε' ι`, and for commuting
   actions of U(ε) and of U(ε′) (the latter via `T.swap`).
-* `New.Fock.oscillatorPair_detTwist`: the twisted left and right actions on matrices form such a
+* `Weil.Fock.oscillatorPair_detTwist`: the twisted left and right actions on matrices form such a
   pair.
 
 Notions from other files:
-* `New.USign`: for a vector of signs ε, the unitary group U(ε) of the diagonal matrix diag(ε).
-* `New.Fock.fockInner`: the bounded sesquilinear form (c, c′) ↦ ∫ c̄ c′ on the Fock space,
+* `MatrixAlgebra.USign`: for a vector of signs ε, the unitary group U(ε) of the diagonal matrix diag(ε).
+* `Weil.Fock.fockInner`: the bounded sesquilinear form (c, c′) ↦ ∫ c̄ c′ on the Fock space,
   conjugate-linear in the first variable.
-* `New.Fock.polyVector`: the linear map P ↦ v_P from complex polynomials to the Fock space,
+* `Weil.Fock.polyVector`: the linear map P ↦ v_P from complex polynomials to the Fock space,
   v_P(x) = P(ζ(x))exp(−|x|²/2), where ζ(x)_i is x̄_i at positive and x_i at negative coordinates.
-* `New.Fock.fockMatrixCoeff`: the coefficient ⟨v_Q, ω₀(u) v_P⟩, written `fockMatrixCoeff u Q P`.
-* `New.Fock.weilDeriv`: the derivative of `New.Fock.realWeil` on polynomials, the linear map u ↦ Σ
+* `Weil.Fock.fockMatrixCoeff`: the coefficient ⟨v_Q, ω₀(u) v_P⟩, written `fockMatrixCoeff u Q P`.
+* `Weil.Fock.weilDeriv`: the derivative of `Weil.Fock.realWeil` on polynomials, the linear map u ↦ Σ
   u_ab A_a B_b, where (A_a, B_a) is (X_a, ∂_a) if ε_a = 1 and (−∂_a, X_a) otherwise; A_a is
   `raiseOp ε a` and B_a is `lowerOp ε a`.
 
@@ -57,22 +57,25 @@ Groups and Segal Algebras, LNM 1382 (1989).
 /-!
 ## Matrix coefficients between harmonic polynomial vectors
 
-The identities `New.Fock.fockMatrixCoeff_raiseOp` and `New.Fock.fockMatrixCoeff_lowerOp`, which
+The identities `Weil.Fock.fockMatrixCoeff_raiseOp` and `Weil.Fock.fockMatrixCoeff_lowerOp`, which
 move `raiseOp` and `lowerOp` from one polynomial of a coefficient to the other, are solved for a
-factor X_j on the left (`New.Fock.fockMatrixCoeff_X_mul`). Induction by Euler's identity
-(`New.Fock.harmonic_induction`) then reduces `New.Fock.fockMatrixCoeff_eq_fockInner` to the overlap
+factor X_j on the left (`Weil.Fock.fockMatrixCoeff_X_mul`). Induction by Euler's identity
+(`Weil.Fock.harmonic_induction`) then reduces `Weil.Fock.fockMatrixCoeff_eq_fockInner` to the overlap
 of the vacuum with its image.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 open Matrix MvPolynomial Finset Int Heisenberg.IsVacuum
 
 variable {ι : Type _} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} (u : USign ε)
 
-/-- For u in U(diag ε), the matrix P₊ u P₊ + P₋ ū P₋, with P₊, P₋ the projections `New.Fock.posProj`
+/-- For u in U(diag ε), the matrix P₊ u P₊ + P₋ ū P₋, with P₊, P₋ the projections `Weil.Fock.posProj`
 on the positive and negative coordinates and ū the entrywise conjugate of u (written `uᴴᵀ`). -/
 noncomputable def complexLinearPart : Matrix ι ι ℂ :=
   posProj ε * u * posProj ε + posProj (-ε) * (u : Matrix ι ι ℂ)ᴴᵀ * posProj (-ε)
@@ -88,7 +91,7 @@ lemma complexLinearPart_apply (i j : ι) :
     simp [complexLinearPart, posProj, hi, hj]
 
 /-- The determinant of `complexLinearPart u` is the conjugate of the determinant of the negative
-block of u (`New.Fock.realMultiplier`) times the principal minor of u on the indices whose sign is
+block of u (`Weil.Fock.realMultiplier`) times the principal minor of u on the indices whose sign is
 not −1, that is, the determinant of the positive block. -/
 lemma det_complexLinearPart :
     (complexLinearPart u).det =
@@ -137,7 +140,7 @@ lemma harmonic_induction {r : Rel ι ι} (S : Submodule ℂ (MvPolynomial ι ℂ
           ← Nat.cast_smul_eq_nsmul ℂ]
       rw [← S.smul_mem_iff (NeZero.natCast_ne (n + 1) ℂ), h_euler]
       have h_deriv (j i k : ι) (hik : r i k) : pderiv i (pderiv k (pderiv j P)) = 0 := by
-        rw [pderiv_comm k j, pderiv_comm i j, hP i k hik, map_zero]
+        rw [FormalSeries.pderiv_comm k j, FormalSeries.pderiv_comm i j, hP i k hik, map_zero]
       refine sum_mem fun j _ ↦ h_mul j _ (ih _ (h_deriv j)) fun i hij ↦ ?_
       cases n <;> simp [h_comm, hP i j hij]
   rw [← P.sum_homogeneousComponent]
@@ -145,7 +148,7 @@ lemma harmonic_induction {r : Rel ι ι} (S : Submodule ℂ (MvPolynomial ι ℂ
 
 variable {κ : Sort*} {d : ι → κ}
 
-/-- Let u in U(ε) be block diagonal for the labels d, and let C = `New.Fock.complexLinearPart` u be
+/-- Let u in U(ε) be block diagonal for the labels d, and let C = `Weil.Fock.complexLinearPart` u be
 the matrix P₊uP₊ + P₋ūP₋, where P₊, P₋ project on the coordinates with εᵢ = 1 and εᵢ = −1 and ū is
 the entrywise conjugate of u. If ∂_k Q = 0 for all k with d_k = d_i and ε_k ≠ ε_i, then ⟨v_Q, ω₀(u)
 v_{∂_i P}⟩ = ∑_k conj(C_ki) ⟨v_{X_k Q}, ω₀(u) v_P⟩. Here `fockMatrixCoeff u Q P` is ⟨v_Q, ω₀(u)
@@ -185,7 +188,7 @@ lemma fockMatrixCoeff_pderiv (hd : ∀ i j : ι, d i ≠ d j → (u : Matrix ι 
     · simpa [complexLinearPart_apply, lowerOp, hi, hk] using h_other k
     · simp [complexLinearPart_apply, lowerOp, hi, hk]
 
-/-- Let u ∈ U(diag ε) satisfy u_ij = 0 whenever d_i ≠ d_j. Let A = (`New.Fock.complexLinearPart`
+/-- Let u ∈ U(diag ε) satisfy u_ij = 0 whenever d_i ≠ d_j. Let A = (`Weil.Fock.complexLinearPart`
 u)⁻¹, where `complexLinearPart u` = P₊ u P₊ + P₋ ū P₋, with P₊ and P₋ the projections onto the
 positive and negative coordinates and ū the entrywise conjugate of u. If ∂_i Q = 0 for all i with
 d_i = d_j and ε_i ≠ ε_j, then ⟨v_{X_j Q}, ω₀(u) v_P⟩ = ∑_i conj(A_ij) ⟨v_Q, ω₀(u) v_{∂_i P}⟩. Here
@@ -261,7 +264,7 @@ block diagonal for the labels d, and let P, Q be killed by ∂_i∂_j whenever d
 Then ⟨v_Q, ω₀(u) v_P⟩ = (det z)⁻¹ ⟨v_Q′, v_P⟩. Here v_P = `polyVector ε P` is the Fock vector of P,
 z is the block of u on the coordinates with εᵢ = −1 (its determinant is the `principalMinor`), and
 Q′ = `linSubst A Q` is Q after the substitution X_j ↦ Σ_i A_ij X_i, with A = C⁻¹ for
-C = `New.Fock.complexLinearPart` u = P₊uP₊ + P₋ūP₋ (P₊, P₋ the projections on the positive and
+C = `Weil.Fock.complexLinearPart` u = P₊uP₊ + P₋ūP₋ (P₊, P₋ the projections on the positive and
 negative coordinates, ū the entrywise conjugate). -/
 lemma fockMatrixCoeff_eq_fockInner (hd : ∀ i j : ι, d i ≠ d j → (u : Matrix ι ι ℂ) i j = 0)
     (Q : MvPolynomial ι ℂ) (hQ : ∀ i j : ι, d i = d j → ε i ≠ ε j → pderiv i (pderiv j Q) = 0)
@@ -285,7 +288,7 @@ lemma fockMatrixCoeff_eq_fockInner (hd : ∀ i j : ι, d i ≠ d j → (u : Matr
     (fun j R h_ind hR P hP ↦ ?_) Q (fun i j ⟨h_label, h_sign⟩ ↦ hQ i j h_label h_sign) P hP
   have h_deriv (i k l : ι) (h_label : d k = d l) (h_sign : ε k ≠ ε l) :
       pderiv k (pderiv l (pderiv i P)) = 0 := by
-    rw [pderiv_comm l i, pderiv_comm k i, hP k l h_label h_sign, map_zero]
+    rw [FormalSeries.pderiv_comm l i, FormalSeries.pderiv_comm k i, hP k l h_label h_sign, map_zero]
   have h_subst : linSubst A (X j * R) = ∑ i : ι, A i j • (X i * linSubst A R) := by
     simp [linSubst, sum_mul]
   calc fockMatrixCoeff u (X j * R) P
@@ -298,16 +301,17 @@ lemma fockMatrixCoeff_eq_fockInner (hd : ∀ i j : ι, d i ≠ d j → (u : Matr
     _ = c * fockInner (polyVector ε (linSubst A (X j * R))) (polyVector ε P) := by
       simp [h_subst, fockInner_X_mul, mul_sum, mul_left_comm]
 
-end New.Fock
+end Weil.Fock
 
 /-!
 ## Oscillator pairs on the Fock space of matrices
 
-The dual pair U(ε) × U(ε′) acts on the Fock space `New.Fock.fockSpace` of R × C matrices, with sign
+The dual pair U(ε) × U(ε′) acts on the Fock space `Weil.Fock.fockSpace` of R × C matrices, with sign
 ε_r ε′_c at the entry (r, c).
 -/
 
-namespace New.Fock
+namespace Weil.Fock
+open Analysis.Fock
 
 open MvPolynomial Matrix ComplexOrder Kronecker MatrixOrder Fintype Norms.L2Operator
   Algebra.TensorProduct NonUnitalStarAlgHom Heisenberg.IsVacuum
@@ -475,11 +479,11 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] {η : ι → ℤˣ} (T : Fock
 /-! ### Oscillator pairs -/
 
 /-- π is a strongly continuous representation of U(ε) on the Fock space with variables ι, which
-preserves the form `New.Fock.fockInner` and has norm O(‖g‖ ^ |ι|). Its derivative on polynomials is
-the row action `New.FockDualPair.oscRows` of the dual pair data `T` (a sign, two constants and a
+preserves the form `Weil.Fock.fockInner` and has norm O(‖g‖ ^ |ι|). Its derivative on polynomials is
+the row action `Weil.FockDualPair.oscRows` of the dual pair data `T` (a sign, two constants and a
 bijection of R × C with ι), and ⟨v_P, π(z) v_P⟩ > 0 for z positive definite and P ≠ 0 satisfying
-`New.FockDualPair.IsTermwiseHarmonic`. -/
-structure _root_.New.OscillatorRep where
+`Weil.FockDualPair.IsTermwiseHarmonic`. -/
+structure _root_.Weil.OscillatorRep where
   /-- π is strongly continuous, preserves the positive definite hermitian form `fockInner`, and has
   norm O(‖g‖ ^ |ι|). -/
   unitary_rep : IsUnitaryRep (card ι) π fockInner
@@ -493,10 +497,10 @@ structure _root_.New.OscillatorRep where
     0 < fockInner (polyVector η P) (π z (polyVector η P))
 
 /-- π of U(ε) and π′ of U(ε′) are commuting representations on one Fock space, each a
-`New.OscillatorRep`. π acts on the rows, with the data `T`, whose sign is `T.globalSign` and whose
+`Weil.OscillatorRep`. π acts on the rows, with the data `T`, whose sign is `T.globalSign` and whose
 constant on the rows is `T.rowShift`, and π′ acts on the columns, with the data `T.swap`, whose
 sign is `-T.globalSign` and whose constant on the rows is `T.columnShift`. -/
-structure _root_.New.OscillatorPair (π' : USign ε' →* fockSpace η →L[ℂ] fockSpace η) extends
+structure _root_.Weil.OscillatorPair (π' : USign ε' →* fockSpace η →L[ℂ] fockSpace η) extends
     OscillatorRep T π where
   /-- π' has the same properties for `T.swap`, the columns read as rows. -/
   column_rep : OscillatorRep T.swap π'
@@ -526,8 +530,8 @@ lemma weilDeriv_one_kronecker_single (η : R × C → ℤˣ) (a b : C) :
 
 /-- For finite R, C with signs ε, ε′, let U(ε) act on R × C matrices by x ↦ hx (`pairHom ε ε'` at
 (1, h)). On the Fock space with sign ε_r ε′_c at the entry (r, c), the representation π : h ↦ (det
-h)^γ ω(x ↦ hx) (`detTwist`), with ω = `New.Fock.realWeil`, is a `New.OscillatorRep`, for the data
-`New.FockDualPair.std` (sign 1, constants γ and γ′ + |R|): it is unitary, its derivative is the row
+h)^γ ω(x ↦ hx) (`detTwist`), with ω = `Weil.Fock.realWeil`, is a `Weil.OscillatorRep`, for the data
+`Weil.FockDualPair.std` (sign 1, constants γ and γ′ + |R|): it is unitary, its derivative is the row
 action of these data, and ⟨v_P, π(z) v_P⟩ > 0 for positive definite z and nonzero P satisfying
 `IsTermwiseHarmonic`. -/
 lemma oscillatorRep_detTwist_inr (γ γ' : ℤ) :
@@ -556,8 +560,8 @@ lemma oscillatorRep_detTwist_inr (γ γ' : ℤ) :
 
 /-- For finite R, C with signs ε, ε′, let U(ε′) act on R × C matrices by x ↦ xg⁻¹ (`pairHom ε ε'` at
 (g, 1)). On the Fock space with sign ε_r ε′_c at the entry (r, c), the representation
-π : g ↦ (det g)^γ′ ω(x ↦ xg⁻¹) (`detTwist`), with ω = `New.Fock.realWeil`, is a `New.OscillatorRep`
-for the data `New.FockDualPair.std` with rows and columns exchanged by `swap`: it is unitary, its
+π : g ↦ (det g)^γ′ ω(x ↦ xg⁻¹) (`detTwist`), with ω = `Weil.Fock.realWeil`, is a `Weil.OscillatorRep`
+for the data `Weil.FockDualPair.std` with rows and columns exchanged by `swap`: it is unitary, its
 derivative is the column action with constant γ′ + |R|, and ⟨v_P, π(z) v_P⟩ > 0 for positive
 definite z and nonzero P satisfying `IsTermwiseHarmonic` for the exchanged data. -/
 lemma oscillatorRep_detTwist_inl (γ γ' : ℤ) :
@@ -589,10 +593,10 @@ lemma oscillatorRep_detTwist_inl (γ γ' : ℤ) :
 
 /-- For finite R, C with signs ε, ε′, consider the Fock space of R × C matrices, with sign ε_r ε′_c
 at the entry (r, c). The representations h ↦ (det h)^γ ω(x ↦ hx) of U(ε) and g ↦ (det g)^γ′
-ω(x ↦ xg⁻¹) of U(ε′) (`detTwist` along `pairHom ε ε'`), with ω = `New.Fock.realWeil`, form a
-`New.OscillatorPair`. That is, they commute, and each is a `New.OscillatorRep`: the first for the
+ω(x ↦ xg⁻¹) of U(ε′) (`detTwist` along `pairHom ε ε'`), with ω = `Weil.Fock.realWeil`, form a
+`Weil.OscillatorPair`. That is, they commute, and each is a `Weil.OscillatorRep`: the first for the
 data below, the second for their `swap` (rows and columns exchanged). The data are
-`New.FockDualPair.std` (sign 1, constants γ and γ′ + |R|). For this data E_ab acts on the rows by
+`Weil.FockDualPair.std` (sign 1, constants γ and γ′ + |R|). For this data E_ab acts on the rows by
 ∑_c raiseOp(a,c) lowerOp(b,c) + γ δ_ab and on the columns by −∑_r raiseOp(r,b) lowerOp(r,a) + γ′
 δ_ab. -/
 lemma oscillatorPair_detTwist {γ γ' : ℤ} :
@@ -612,4 +616,4 @@ lemma principalMinor_kronecker_one (g : Matrix R R ℂ) (p : R × C → Prop) [D
   rw [kronecker_one, ← principalMinor_submatrix (Equiv.prodComm C R)]
   exact principalMinor_blockDiagonal _ _
 
-end New.Fock
+end Weil.Fock

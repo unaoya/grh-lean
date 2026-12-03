@@ -57,8 +57,8 @@ public import New.YoungDiagram.Grids.Parameters
 This file defines the theta lifts `New.Data.liftY` from forms on Y_j to forms on Y_{j+1} and their
 composite, the chain ι_μ = `New.Data.lowerChain`, for a tame character ϑ with modulus Q. It
 determines the level and character of the image on Y_m and shows that the chain commutes with
-𝖦 = ∏ GL_r(𝔽_w). The basis of Y_j is indexed by `New.BlockIndex`, a block 0 of size r followed by
-j blocks of size t; `New.blockNumber` is the number of the block.
+𝖦 = ∏ GL_r(𝔽_w). The basis of Y_j is indexed by `DiscreteSeries.BlockIndex`, a block 0 of size r followed by
+j blocks of size t; `DiscreteSeries.blockNumber` is the number of the block.
 
 ## Main definitions and results
 
@@ -71,7 +71,7 @@ j blocks of size t; `New.blockNumber` is the number of the block.
 Notions from other files:
 * `New.Data.TameChar`: a character of U(1)(𝔸) of weight 0 with tame part supported on a finite set Q
   of places of norm prime to MN, Q disjoint from its conjugate.
-* `New.algFormRep`: right translation by the finite adelic unitary group on algebraic forms of a
+* `AutomorphicForm.algFormRep`: right translation by the finite adelic unitary group on algebraic forms of a
   given weight; the weight λ° on Y_m has column numbers `New.Data.columnsY` and determinant exponent
   `New.Data.lastEntry` m.
 * `New.Data.spaceY`: the hermitian space Y_j with its lattice 𝖬_j.
@@ -79,6 +79,8 @@ Notions from other files:
 * `New.Data.pointDatumY`: the finite datum on Hom(Y_j, Y_{j+1}), the indicator of the inclusion
   modulo the level places and the vacuum elsewhere.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -109,7 +111,7 @@ abbrev datumY (ϑ : D.TameChar) (j : ℕ) : 𝒮 ((D.spaceY j).hom (D.spaceY (j 
     (Fock.polyVector _ (D.harmonicY j)) (pointDatumY ϑ j).val
 
 /-- For j < m the doubled parameters `New.Data.paramY` of Y_j and Y_(j+1), with their signs,
-correspond (`New.ParamsCorrespond`) for the weights `New.Data.gridWeight` of the characters of lift
+correspond (`ThetaLift.ParamsCorrespond`) for the weights `New.Data.gridWeight` of the characters of lift
 j + 1. -/
 lemma paramsCorrespond_paramY {j : ℕ} (hj : j < D.m) :
     ParamsCorrespond (D.gridWeight true j (D.Y j)) (D.gridWeight true j (D.Y (j + 1)))
@@ -117,7 +119,7 @@ lemma paramsCorrespond_paramY {j : ℕ} (hj : j < D.m) :
   -- The node `(0, j)` of the grid is the space `Y_j`, and lift `j + 1` is a step of the grid.
   D.paramsCorrespond_grid_succ_right false 0 0 j D.m.zero_le hj (.inl rfl)
 
-/-- For j < m the datum `New.Data.datumY` ϑ j of lift j + 1 is an arrow (`New.IsArrow`: a kernel
+/-- For j < m the datum `New.Data.datumY` ϑ j of lift j + 1 is an arrow (`ThetaLift.IsArrow`: a kernel
 whose lifts take forms of the source type to forms of the target type) both ways: (a) from forms on
 Y_j to forms on Y_(j+1), and (b) for the swapped Weil representation, from forms of the conjugate
 type on Y_(j+1) to forms of the conjugate type on Y_j. -/
@@ -455,9 +457,9 @@ defines the lift, `θ` is the theta functional, `G_j = U(Y_j)`, and `ω` is the 
 this character of `U(1)`, formed from `ϑ ^ (j + 1)`, times `υ ^ ⌊n / 2⌋`, with `υ` the fixed
 character `upsilonU1`. -/
 lemma transposedLiftY_apply (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1))
-    (g : New.G D.E (D.signsY j)) :
+    (g : UnitaryGroups.G D.E (D.signsY j)) :
     transposedLiftY ϑ j z g = stdLevelIndex (levelY ϑ j) *
-      ∫ h : New.G D.E (D.signsY (j + 1)),
+      ∫ h : UnitaryGroups.G D.E (D.signsY (j + 1)),
         θ ((D.spaceY j).hom (D.spaceY (j + 1)))
           (twistedPairWeil (rankTwist (D.chainChar ϑ (j + 1))) (g, h) (datumY ϑ j)) * z h
         ∂(D.spaceY (j + 1)).quotMeasure := by
@@ -471,8 +473,8 @@ integral over `[G_(j+1)]` of `z` times the lift `liftY ϑ j f` is the integral o
 descent `transposedLiftY ϑ j z` times `f`. Here `G_j` is the unitary group of `Y_j`. -/
 lemma integral_mul_liftY (ϑ : D.TameChar) {j : ℕ} (hj : j < D.m) (z : D.ConjFormY (j + 1))
     (f : D.FormY j) :
-    ∫ h : New.G D.E (D.signsY (j + 1)), z h * liftY ϑ j f h ∂(D.spaceY (j + 1)).quotMeasure =
-      ∫ g : New.G D.E (D.signsY j), transposedLiftY ϑ j z g * f g ∂(D.spaceY j).quotMeasure := by
+    ∫ h : UnitaryGroups.G D.E (D.signsY (j + 1)), z h * liftY ϑ j f h ∂(D.spaceY (j + 1)).quotMeasure =
+      ∫ g : UnitaryGroups.G D.E (D.signsY j), transposedLiftY ϑ j z g * f g ∂(D.spaceY j).quotMeasure := by
   obtain ⟨h_up, h_down⟩ := isArrow_datumY ϑ hj
   exact h_up.integral_mul_smul_formLift_swap h_down (stdLevelIndex (levelY ϑ j) : ℂ) f z
 

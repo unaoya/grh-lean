@@ -17,13 +17,15 @@ traces of all powers of an operator determine its characteristic polynomial
 (`charpoly_eq_of_trace_pow_eq`).
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 open Module LinearMap Polynomial InnerProductSpace
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 section GenEigenspace
 
@@ -366,6 +368,6 @@ theorem trace_mul_mean_eq (h : LineRelation d c A Tp Tm e) (h' : LineRelation d 
 
 end LineRelation
 
-end New
+end AutomorphicForm
 
 end

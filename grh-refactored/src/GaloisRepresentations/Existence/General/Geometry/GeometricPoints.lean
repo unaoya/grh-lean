@@ -18,28 +18,28 @@ of flat schemes.
 
 ## Main definitions and results
 
-* `New.exists_section_mem`, `New.exists_point_mem`: a nonempty locally closed set in a scheme
+* `Existence.exists_section_mem`, `Existence.exists_point_mem`: a nonempty locally closed set in a scheme
   locally of finite type over `k` contains a `k`-point.
-* `New.IsDenseFamily.of_fibres`: if the complex points `η i` are dense in `S` and `A` is smooth over
+* `Existence.IsDenseFamily.of_fibres`: if the complex points `η i` are dense in `S` and `A` is smooth over
   `S`, a family containing every complex point of `A` over the `η i` is dense in `A`.
-* `New.AddObj.property_of_isOpenImmersion`: take a commutative group scheme (`New.AddObj`) locally
+* `Existence.AddObj.property_of_isOpenImmersion`: take a commutative group scheme (`Existence.AddObj`) locally
   of finite type over `k`. A property induced by a property of ring maps spreads from a nonempty
   open part to the whole scheme, by translation.
-* `New.AddObj.smoothOfRelativeDimension_of_fibres`: the relative dimension of an abelian scheme can
+* `Existence.AddObj.smoothOfRelativeDimension_of_fibres`: the relative dimension of an abelian scheme can
   be read off the fibres through a dense family of points.
-* `New.isSeparatingFamily_stalk`: for `A` and `S` reduced and dense points of `A` with finitely many
+* `Existence.isSeparatingFamily_stalk`: for `A` and `S` reduced and dense points of `A` with finitely many
   images in `S`, the lifts of those that factor through a stalk of `S` separate the base change of
   `A` to that stalk.
-* `New.IsSeparatingFamily.prod`: separating points of `B`, paired with dense points of the fibres of
+* `Existence.IsSeparatingFamily.prod`: separating points of `B`, paired with dense points of the fibres of
   `A` over their images in `S`, separate `A ×_S B`, for `A`, `B` flat and locally of finite type,
   `A` reduced, and `S` reduced, locally noetherian, with finitely many dense complex points.
 
 Notions from other files:
-* `New.IsDenseFamily`: the images of a family of complex points are dense.
-* `New.IsSeparatingFamily`: the family is dense and the scheme is reduced.
-* `New.IsAbelianScheme`: a smooth proper commutative group scheme on which multiplication by every
+* `Existence.IsDenseFamily`: the images of a family of complex points are dense.
+* `Existence.IsSeparatingFamily`: the family is dense and the scheme is reduced.
+* `Existence.IsAbelianScheme`: a smooth proper commutative group scheme on which multiplication by every
   `m ≠ 0` is surjective.
-* `New.translation`: translation x ↦ x + z by a section z of a commutative group scheme.
+* `Existence.translation`: translation x ↦ x + z by a section z of a commutative group scheme.
 
 ## Relation to the literature
 
@@ -48,13 +48,15 @@ Known; see `GaloisRepresentations.Existence.Shimura.AbelianScheme.IsogenyFlatnes
 
 /-! ## Points over algebraically closed fields -/
 
+open Existence FormalSeries MatrixAlgebra
+
 @[expose] public section
 
 section GeometricPoints
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory Scheme Over Limits.pullback Pullback Set
 
-namespace New
+namespace Existence
 
 /-- A nonempty locally closed subset of a scheme `X` locally of finite type over an algebraically
 closed field `k` contains the image of a `k`-point, that is, of a section `x : Spec k ⟶ X` of the
@@ -73,7 +75,7 @@ lemma exists_section_mem {k : Type*} {X : Scheme} [Field k] [IsAlgClosed k]
 /-- Let `X` be a scheme over `Spec k`, locally of finite type, with `k` an algebraically closed
 field. A nonempty locally closed subset `S` of `X` contains the image of a `k`-point, that is, of a
 morphism over `Spec k` from the unit object `𝟙_` (`Spec k` over itself) to `X`. This is
-`New.exists_section_mem` in the category of schemes over `Spec k`. -/
+`Existence.exists_section_mem` in the category of schemes over `Spec k`. -/
 lemma exists_point_mem {k : Type*} [Field k] [IsAlgClosed k] (X : Over (Spec (.of k)))
     [LocallyOfFiniteType X.hom] {S : Set X.left} (hS : IsLocallyClosed S) (hS_ne : S.Nonempty) :
     ∃ x : 𝟙_ (Over (Spec (.of k))) ⟶ X, x.left (default : Spec (.of k)) ∈ S := by
@@ -92,7 +94,7 @@ lemma exists_point_over {k : Type*} {X : Scheme} [Field k] [IsAlgClosed k] {S : 
   exact ⟨x ≫ fst f t, by rw [Category.assoc, condition, reassoc_of% hx]⟩
 
 /-- Let `f : A ⟶ S` be smooth and `η i` complex points with dense images in `S`
-(`New.IsDenseFamily`). If every complex point of `A` over some `η i` is one of the points `ξ z`,
+(`Existence.IsDenseFamily`). If every complex point of `A` over some `η i` is one of the points `ξ z`,
 then the `ξ z` have dense images in `A`. -/
 lemma IsDenseFamily.of_fibres {A S : Scheme} {κ Z : Type} {η : κ → (Spec (.of ℂ) ⟶ S)}
     (hη : IsDenseFamily η) (f : A ⟶ S) [s : Smooth f] {ξ : Z → (Spec (.of ℂ) ⟶ A)}
@@ -109,7 +111,7 @@ lemma IsDenseFamily.of_fibres {A S : Scheme} {κ Z : Type} {η : κ → (Spec (.
   obtain ⟨z, hz⟩ := h_all i (y ≫ V.ι) hy
   exact ⟨(y ≫ V.ι) (IsLocalRing.closedPoint ℂ), (y _).2, z, by simp only [hz]⟩
 
-/-- Let `X` be a commutative group scheme (`grp`, a `New.AddObj` structure) locally of finite type
+/-- Let `X` be a commutative group scheme (`grp`, a `Existence.AddObj` structure) locally of finite type
 over an algebraically closed field `k`, with structure morphism `s`, and let `P` be a property of
 morphisms of schemes induced by a property `Q` of ring maps. If a nonempty open subscheme
 `i : Y ⟶ X` has `P` over `k`, so does `X`. -/
@@ -163,7 +165,7 @@ lemma smoothOfRelativeDimension_fromSpec_comp {X S : Scheme} {f : X ⟶ S} {U : 
   -- The open immersion `hU.fromSpec` has relative dimension `0`.
   exact smoothOfRelativeDimension_comp n 0 (Spec.map (f.appLE U V hVU)) hU.fromSpec
 
-/-- Let `A` be an abelian scheme over `S` (`New.IsAbelianScheme`) with complex points `y i` over
+/-- Let `A` be an abelian scheme over `S` (`Existence.IsAbelianScheme`) with complex points `y i` over
 `η i` whose images are dense in `A`. If `g` is the only possible relative dimension of each fibre
 over `η i`, then `A` is smooth of relative dimension `g` over `S`. -/
 lemma AddObj.smoothOfRelativeDimension_of_fibres {S : Scheme} {κ : Type} {g : ℕ} {A : Over S}
@@ -199,7 +201,7 @@ lemma AddObj.smoothOfRelativeDimension_of_fibres {S : Scheme} {κ : Type} {g : �
   exact (smoothOfRelativeDimension_isStableUnderBaseChange n).of_isPullback h_square
     (smoothOfRelativeDimension_fromSpec_comp hU hV hVU hn)
 
-end New
+end Existence
 
 end GeometricPoints
 
@@ -207,8 +209,8 @@ end GeometricPoints
 ## Geometric reducedness of smooth morphisms and integral abelian varieties
 
 Two instances. A smooth morphism of schemes is geometrically reduced (locally it is étale over a
-polynomial ring, `New.Variety.isReduced_of_algebra_etale`). An abelian scheme over an algebraically
-closed field is integral. Here `New.IsAbelianScheme` asks a commutative group scheme to be smooth,
+polynomial ring, `Existence.Variety.isReduced_of_algebra_etale`). An abelian scheme over an algebraically
+closed field is integral. Here `Existence.IsAbelianScheme` asks a commutative group scheme to be smooth,
 proper and divisible (multiplication by each `m ≠ 0` is onto); divisibility takes the place of the
 usual connectedness of the fibres, and the second instance recovers it.
 -/
@@ -217,7 +219,8 @@ section AbelianIntegral
 
 open CategoryTheory AlgebraicGeometry Algebra MorphismProperty TensorProduct Set LocallyOfFiniteType
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety
 
 /-- An étale algebra over an integral domain is reduced. -/
 lemma isReduced_of_algebra_etale (A B : Type*) [CommRing A] [CommRing B] [IsDomain A]
@@ -227,7 +230,7 @@ lemma isReduced_of_algebra_etale (A B : Type*) [CommRing A] [CommRing B] [IsDoma
   have : IsReduced (K ⊗[A] B) := FormallyUnramified.isReduced_of_field K _
   exact isReduced_of_injective _ (includeRight_injective (IsFractionRing.injective A K))
 
-/-- The form of `New.Variety.isReduced_of_algebra_etale` in which étaleness of `B` over the domain
+/-- The form of `Existence.Variety.isReduced_of_algebra_etale` in which étaleness of `B` over the domain
 `A` is an explicit hypothesis, from which the algebra structure is inferred. -/
 lemma isReduced_of_etale {A B : Type*} [CommRing A] [CommRing B] [IsDomain A] {alg : Algebra A B}
     (h_etale : Algebra.Etale A B) : IsReduced B :=
@@ -250,7 +253,7 @@ instance {X Y : Scheme.{0}} (s : X ⟶ Y) [hs : Smooth s] : GeometricallyReduced
   have := hV.isLocalization_stalk ⟨x, hx⟩
   exact isReduced_localizationPreserves (hV.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl _ h_red
 
-/-- An abelian scheme (`New.IsAbelianScheme`: smooth, proper and divisible) over an algebraically
+/-- An abelian scheme (`Existence.IsAbelianScheme`: smooth, proper and divisible) over an algebraically
 closed field is integral. -/
 instance {k : Type} [Field k] [IsAlgClosed k] (A : Over (Spec ⟨k⟩)) [hA : IsAbelianScheme A] :
     AlgebraicGeometry.IsIntegral A.left := by
@@ -293,14 +296,14 @@ instance {k : Type} [Field k] [IsAlgClosed k] (A : Over (Spec ⟨k⟩)) [hA : Is
     (irreducibleSpace_def _).mpr (h_univ.subst isIrreducible_irreducibleComponent)
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 
-end New.Variety
+end Existence.Variety
 
 end AbelianIntegral
 
 /-!
 ## Specialisation to geometric points and flat morphisms on stalks
 
-`New.Variety.AllSpecializeTo S Q` says that every point of `S` specialises to a geometric point with
+`Existence.Variety.AllSpecializeTo S Q` says that every point of `S` specialises to a geometric point with
 the property `Q`.
 -/
 
@@ -308,9 +311,10 @@ section Specialisation
 
 open AlgebraicGeometry Scheme RingHom.FaithfullyFlat Flat
 
+open FormalSeries.Variety in
 /-- Every point of `S` specialises to the image of the closed point under some `t : Spec k ⟶ S` with
 `k` algebraically closed and `Q t`. -/
-def New.Variety.AllSpecializeTo (S : Scheme)
+def Existence.Variety.AllSpecializeTo (S : Scheme)
     (Q : ∀ {k : Type} [Field k], (Spec ⟨k⟩ ⟶ S) → Prop) : Prop :=
   ∀ s : S, ∃ (k : Type) (_ : Field k) (_ : IsAlgClosed k) (t : Spec ⟨k⟩ ⟶ S),
     s ⤳ t (IsLocalRing.closedPoint k) ∧ Q t
@@ -328,7 +332,7 @@ instance {Z : Scheme} (s : Z) : Flat (fromSpecStalk Z s) := by
   infer_instance
 
 /-- A flat morphism of schemes is injective on stalks. -/
-lemma New.stalkMap_injective_of_flat {X Y : Scheme} (q : X ⟶ Y) [Flat q] (x : X) :
+lemma Existence.stalkMap_injective_of_flat {X Y : Scheme} (q : X ⟶ Y) [Flat q] (x : X) :
     Function.Injective (q.stalkMap x) := by
   -- The map of stalks is flat and local, hence faithfully flat, hence injective.
   have h_flat : (q.stalkMap x).hom.Flat := Flat.stalkMap q x
@@ -342,12 +346,12 @@ end Specialisation
 /-!
 ## Separating families of points over a stalk and on products of flat schemes
 
-A family of complex points of a scheme is separating (`New.IsSeparatingFamily`) if the scheme is
-reduced and the points are dense (`New.IsDenseFamily`); regular functions are then determined by
+A family of complex points of a scheme is separating (`Existence.IsSeparatingFamily`) if the scheme is
+reduced and the points are dense (`Existence.IsDenseFamily`); regular functions are then determined by
 their values there.
 -/
 
-namespace New
+namespace Existence
 
 open CategoryTheory AlgebraicGeometry Limits pullback Set Scheme Spec Pullback Over PointFn Filter
 
@@ -422,7 +426,7 @@ lemma stalk_eq_zero_of_forall_factor {S : Scheme} [IsReduced S] {J : Type} [Fini
     simpa [f, q, pullback.lift_snd] using h_vanish i ψ hψ
   simpa [f] using h_eq
 
-/-- The form of `New.stalk_eq_zero_of_forall_factor` in which the index `i`, the map `ψ` from the
+/-- The form of `Existence.stalk_eq_zero_of_forall_factor` in which the index `i`, the map `ψ` from the
 stalk to `ℂ` and the factorisation of `ξ i` via `Spec.map ψ` are bundled into one triple `p` (so
 that `p.snd.fst` is `ψ`): for `S` reduced with finitely many dense complex points `ξ i`, an element
 `a` of the stalk at `x` is zero if `ψ a = 0` for every such triple. -/
@@ -463,7 +467,7 @@ dense. Let A and B be flat and locally of finite type over S, with A reduced. Le
 points of S, and let y_w be complex points of B over η_w that separate B, meaning B is reduced and
 the images of the y_w are dense. Suppose that for each w the complex points e_w(v) of A over η_w
 have dense image in the fibre A ×_S Spec ℂ over η_w. Then the complex points (e_w(v), y_w) separate
-A ×_S B: it is reduced and their images are dense (`New.IsSeparatingFamily`). -/
+A ×_S B: it is reduced and their images are dense (`Existence.IsSeparatingFamily`). -/
 lemma IsSeparatingFamily.prod {S : Scheme} [IsReduced S] {A B : Over S} {V W J : Type} [Finite J]
     {ξ : J → (Spec (.of ℂ) ⟶ S)} {η : W → (Spec (.of ℂ) ⟶ S)} [LocallyOfFiniteType A.hom]
     [LocallyOfFiniteType B.hom] [IsLocallyNoetherian S] [Flat A.hom] [Flat B.hom]
@@ -500,4 +504,4 @@ lemma IsSeparatingFamily.prod {S : Scheme} [IsReduced S] {A B : Over S} {V W J :
   have h_lift : lift (e w v) (𝟙 _) ≫ A ◁ y w = lift (e w v) (y w) := by simp
   exact congrArg (fun m : Over.mk (η w) ⟶ A ⊗ B ↦ m.left (IsLocalRing.closedPoint ℂ)) h_lift.symm
 
-end New
+end Existence

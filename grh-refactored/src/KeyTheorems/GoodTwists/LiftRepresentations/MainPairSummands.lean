@@ -11,13 +11,15 @@ Source: new. The trivial representation in rank one as a main summand for the de
 proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer in
 /-- A descent pair `O` consists of the data of a theta lift from a hermitian space `W` to one of
 rank `#n`: a finite set of level places, a character of `U(1)` with its weight and tame part, and
 the weight of the forms. Here `W` has rank one (index type `Unit`), and `O.ChosenIndex` indexes the

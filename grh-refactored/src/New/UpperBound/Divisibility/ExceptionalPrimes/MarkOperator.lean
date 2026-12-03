@@ -20,8 +20,8 @@ named by an integer acts on infinite places by multiplication. This orbit gives 
   forms and is onto modulo `p ^ j₀` up to a bounded colength.
 
 Notions from other files:
-* `New.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
-  sum `y (M) + p ^ j₀ • M` has index dividing `p ^ i` in `M` (in the sense of `New.ColengthDvd`):
+* `MatrixAlgebra.IsOntoUpToColength`: The endomorphism `y` keeps `M`, and for some natural number `i ≤ c` the
+  sum `y (M) + p ^ j₀ • M` has index dividing `p ^ i` in `M` (in the sense of `MatrixAlgebra.ColengthDvd`):
   `y` is onto on `M` modulo `p ^ j₀` up to an index `p ^ i`.
 * `New.Data.IsMarked`: a marked set `Λ` of primes of `E` is disjoint from its complex conjugate,
   each of its primes is induced by an a-place (an element of `D.aPlaces`), `p` is exceptional
@@ -42,6 +42,8 @@ integral scalings of Hecke operators, are known. Related work: Arsovski, Limitin
 supersingularities, 2019; Liu–Truong–Xiao–Zhao, Slopes of modular forms and geometry of eigencurves,
 2023; Fakhruddin–Pilloni, Hecke operators and the coherent cohomology of Shimura varieties, 2021.
 -/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 

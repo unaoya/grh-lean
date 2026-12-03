@@ -11,6 +11,8 @@ public import AutomorphicTheory.ThetaFunction.GaloisConjugation
 The pair lift commutes with conjugation of its character data.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

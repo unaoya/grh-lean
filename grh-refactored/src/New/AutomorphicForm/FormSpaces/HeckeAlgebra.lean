@@ -11,6 +11,8 @@ Elements of the off-level group algebra that preserve principal level act on all
 spaces. The image of this action contains the split Hecke operators away from the chosen places.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -79,7 +81,7 @@ variable {P : Parameters} (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D.E
 
 /-- A split place of `D.E` away from the chosen places and their conjugates. -/
 abbrev IsSplitOffLevel (w : FinPlace D.E) : Prop :=
-  New.IsSplitOffLevel (Set.range D.chosenPlace) w
+  AutomorphicForm.IsSplitOffLevel (Set.range D.chosenPlace) w
 
 /-- The group `G^M` of the elements of the finite adelic unitary group `G_f` that have component
 `1` at the chosen places above `M`. -/
@@ -186,7 +188,7 @@ above the level `M`, and let `G^M = D.offLevelGroup` be the elements of the fini
 group `G_f` that are `1` at the chosen places. One element `a ∈ ℂ[G^M]` acts as the Hecke operator
 `T_{w,i}` in every representation `ρ` of `G_f`, on any complex vector space `W`. -/
 noncomputable def splitHeckeElement {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) : ℂ[D.offLevelGroup] :=
-  New.splitHeckeElement D.RowIndex hw i
+  AutomorphicForm.splitHeckeElement D.RowIndex hw i
 
 /-- The split Hecke element acts by the split Hecke operator in every representation. -/
 lemma splitHeckeElement_spec {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : ℕ) :
@@ -194,7 +196,7 @@ lemma splitHeckeElement_spec {w : FinPlace D.E} (hw : D.IsSplitOffLevel w) (i : 
     ∀ (W : Type) [AddCommGroup W] [Module ℂ W]
       (ρ : Representation ℂ (Gf D.E D.RowIndex) W),
       ρ.asAlgebraHom (mapDomain D.offLevelGroup.subtype a) = heckeSplit ρ hw.isSplit i := by
-  exact fun _ _ _ ρ ↦ New.splitHeckeElement_spec ρ hw i
+  exact fun _ _ _ ρ ↦ AutomorphicForm.splitHeckeElement_spec ρ hw i
 
 /-- Let `w` be a split place of `D.E` such that neither `w` nor its conjugate is a chosen place
 above the level `M`, and let `T_{w,i}` be the Hecke operator of the double coset of

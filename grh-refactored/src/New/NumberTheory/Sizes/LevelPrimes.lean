@@ -5,6 +5,8 @@ public import New.NumberTheory.Levels.LevelN.Size
 
 /-! # Separation of the primes of levels M and N -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New.Data

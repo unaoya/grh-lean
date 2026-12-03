@@ -17,9 +17,11 @@ Source: new. Agreement of Bessel characters for the terms of the Poincaré map e
 this proof; references in the file concern ingredients.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -27,7 +29,7 @@ noncomputable section
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 open MulAction Matrix Fin Set MeasureTheory
 open scoped Classical
 open NumberField (InfinitePlace)
@@ -157,7 +159,7 @@ matrices.
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 open Matrix Fin Set
 open scoped Classical
 
@@ -259,7 +261,7 @@ end PoincareMap.BesselSeriesData
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 open Matrix Fin Set
 open scoped Classical
 

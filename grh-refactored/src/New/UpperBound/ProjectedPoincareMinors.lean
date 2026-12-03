@@ -10,6 +10,8 @@ For a given twist, the rescaled Poincaré form lies in the integral target latti
 Coordinates obtained by evaluation at integral representatives describe that lattice.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open ProductFormula
@@ -30,11 +32,11 @@ lemma coordinateLattice_valueCoordAt_target (ι : PrimePadicIso) (ϑ : D.MFoldTw
       (levelOf (D.levelPlaces ϑ.toTameChar).placeAt (lastResidueLevel ϑ.toTameChar)) (r x) = x)
     (hr_int : ∀ x, r x ∈ integralAbove (D.Y D.m) (ι.prime : ℕ)) :
     coordinateLattice ι
-        (New.LevelPlaces.valueCoordAt (χ := lastLevelChar ϑ.toTameChar)
+        (AutomorphicForm.LevelPlaces.valueCoordAt (χ := lastLevelChar ϑ.toTameChar)
           (κ := D.columnsY) (e := D.lastEntry D.m) r) = D.targetLattice.lattice ϑ ι := by
   ext φ
   exact (coordinateLattice_mem_iff _ _ _).trans
-    (New.LevelPlaces.mem_integralForm_iff_norm_valueCoordAt_le_one ι hr hr_int φ).symm
+    (AutomorphicForm.LevelPlaces.mem_integralForm_iff_norm_valueCoordAt_le_one ι hr hr_int φ).symm
 
 variable {scale : ℂˣ} {g₀ : GInf D.E (D.signsY 0)}
   {t₀ : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ}

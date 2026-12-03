@@ -19,13 +19,15 @@ Notions from other files:
   (`PlaceEmbedding E`).
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open NumberField Finset
 
 noncomputable section
 
-namespace New
+namespace NumberFields
 
 variable {E : Type} [Field E] [NumberField E]
 
@@ -310,9 +312,10 @@ theorem sum_height_inv_cube_le [IsTotallyComplex E] (X : Finset E) :
         ring
       rw [h_rank, Real.exp_nat_mul, ← mul_pow]
 
-end New
+end NumberFields
 
-namespace New.Filling
+namespace NumberFields.Filling
+open MatrixAlgebra.Filling UnitaryGroups.Filling
 
 open AddSubgroup NumberField SemilocalField
 
@@ -343,6 +346,6 @@ lemma absNorm_denominator_le {y : E} (hy : y ∈ ratIntegralOff T) :
     _ = D.relIndex f.range := by rw [h_comap, index_comap]
     _ ≤ _ := relIndex_le_of_le_right h_range (denomIndex_ne_zero T _)
 
-end New.Filling
+end NumberFields.Filling
 
 end

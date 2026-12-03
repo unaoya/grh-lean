@@ -8,6 +8,8 @@ public import New.UpperBound.Divisibility.StandardLiftValuation
 # Gauge bounds for the restricted chain of lifts
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Module Finset Submodule Real

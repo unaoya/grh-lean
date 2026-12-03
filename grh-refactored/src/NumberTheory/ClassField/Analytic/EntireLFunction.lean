@@ -6,26 +6,26 @@ public import NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticF
 # Quadratic twists, polar functions and logarithmic derivatives of Dirichlet L-functions
 
 This part shows that the twist of a Dirichlet character by the Legendre symbol of an odd prime not
-dividing the modulus is not principal. It defines `New.IsPolar`, the condition that a Laplace-type
+dividing the modulus is not principal. It defines `ClassField.IsPolar`, the condition that a Laplace-type
 transform of an error term continues meromorphically with at most simple poles in the right
 half-plane. It also expresses `∑ χ(n) Λ(n) n^{-s}` through the logarithmic derivative of
-`New.entireL χ` and identifies the residues of that logarithmic derivative with the orders of the
-zeros of `New.entireL χ`.
+`NumberFields.entireL χ` and identifies the residues of that logarithmic derivative with the orders of the
+zeros of `NumberFields.entireL χ`.
 
 ## Main definitions and results
 
-* `New.quadTwist_ne_one`: the twist of a character modulo `N` by the Legendre symbol `(·/d)`, for an
+* `ClassField.quadTwist_ne_one`: the twist of a character modulo `N` by the Legendre symbol `(·/d)`, for an
   odd prime `d` prime to `N`, is not principal.
-* `New.IsPolar`: `E` is measurable, `|E v| ≤ C e^v` for `v ≥ 0`, and `∫₀^∞ E(v) e^{(1-s)v} dv`
+* `ClassField.IsPolar`: `E` is measurable, `|E v| ≤ C e^v` for `v ≥ 0`, and `∫₀^∞ E(v) e^{(1-s)v} dv`
   continues to a meromorphic function of `s` with at most simple poles of residue `r ρ` in
   `re ρ > 0`.
-* `New.LSeriesHasSum_mul_vonMangoldt`: `∑ χ(n) Λ(n) n^{-s}` in terms of the logarithmic derivative
-  of `New.entireL χ`.
-* `New.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt`: the residues of that logarithmic
-  derivative are the orders of the zeros of `New.entireL χ`.
+* `ClassField.LSeriesHasSum_mul_vonMangoldt`: `∑ χ(n) Λ(n) n^{-s}` in terms of the logarithmic derivative
+  of `NumberFields.entireL χ`.
+* `ClassField.tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt`: the residues of that logarithmic
+  derivative are the orders of the zeros of `NumberFields.entireL χ`.
 
 Notions from other files:
-* `New.entireL`: The entire function equal to L(s, χ) if χ is not principal, and to the continuation
+* `NumberFields.entireL`: The entire function equal to L(s, χ) if χ is not principal, and to the continuation
   of (s − 1)L(s, χ) if χ is principal.
 
 ## Relation to the literature
@@ -33,12 +33,14 @@ Notions from other files:
 Known; see `Lib.Analytic.Landau` for sources.
 -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open ArithmeticFunction DirichletCharacter Complex Set Filter MeasureTheory Metric ProbabilityTheory
   Nat Topology ComplexOrder AnalyticOnNhd Real
 
-namespace New
+namespace ClassField
 
 variable {N : ℕ} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.Prime]
 
@@ -210,4 +212,4 @@ lemma tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt (s : ℂ) :
       simp [logDeriv_apply, div_eq_mul_inv]
     _ = n + (z - s) * logDeriv g z := by field_simp [sub_ne_zero.2 hzs]
 
-end New
+end ClassField

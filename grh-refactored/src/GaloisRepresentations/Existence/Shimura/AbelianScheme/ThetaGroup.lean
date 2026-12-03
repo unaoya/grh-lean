@@ -14,29 +14,29 @@ bound on the exponent of `K([N])`, under further hypotheses.
 
 ## Main definitions and results
 
-* `New.Variety.IsSectionLift`: `Φ` comes from some isomorphism `f^* L ≅ L'`;
-  `New.Variety.IsTranslationLift` is the case of a translation; `New.Variety.coordSection` is the
+* `Existence.Variety.IsSectionLift`: `Φ` comes from some isomorphism `f^* L ≅ L'`;
+  `Existence.Variety.IsTranslationLift` is the case of a translation; `Existence.Variety.coordSection` is the
   `j`-th coordinate section of a linear system.
-* `New.Variety.exists_isSectionLift`, `New.Variety.IsSectionLift.picClass_eq`: a lift exists when
+* `Existence.Variety.exists_isSectionLift`, `Existence.Variety.IsSectionLift.picClass_eq`: a lift exists when
   `[L'] = f^* [L]`, and only then.
-* `New.Variety.IsTranslationLift.mul`, `New.Variety.IsTranslationLift.pow`,
-  `New.Variety.exists_isTranslationLift_iff`: lifts of translations multiply, and the translation by
-  `z` lifts to `L`, over a local ring `R`, exactly when the pairing `New.Pic.pairing` of `[L]`
+* `Existence.Variety.IsTranslationLift.mul`, `Existence.Variety.IsTranslationLift.pow`,
+  `Existence.Variety.exists_isTranslationLift_iff`: lifts of translations multiply, and the translation by
+  `z` lifts to `L`, over a local ring `R`, exactly when the pairing `Existence.Pic.pairing` of `[L]`
   vanishes on `z` and the identity, that is, when `z` lies in the kernel `K([L])`.
-* `New.Variety.IsThetaStructure`: a linear system with coordinates indexed by a group `H`, permuted
+* `Existence.Variety.IsThetaStructure`: a linear system with coordinates indexed by a group `H`, permuted
   up to a cocycle by lifts of the maps `y ↦ ± y + η s`.
-* `New.Variety.IsThetaStructure.pull_eq_of_picClass_eq`: rigidity of theta structures along a
+* `Existence.Variety.IsThetaStructure.pull_eq_of_picClass_eq`: rigidity of theta structures along a
   homomorphism.
-* `New.Variety.IsThetaStructure.card_nsmul_eq_zero_of_isTranslationLift`: the order of `H` kills
+* `Existence.Variety.IsThetaStructure.card_nsmul_eq_zero_of_isTranslationLift`: the order of `H` kills
   every section whose translation lifts to `N`, when `N` is a projective embedding; over a local
   ring these are the sections in `K([N])`.
 
 Notions from other files:
-* `New.LineBundle.pull`: the pull-back of the line bundle (U_i, g_ij) along p: Y → X, with cover
+* `Existence.LineBundle.pull`: the pull-back of the line bundle (U_i, g_ij) along p: Y → X, with cover
   p⁻¹U_i and transition functions p*g_ij.
-* `New.LineBundle.IsLinearSystem`: L is a linear system, the model being g_ij = s_j / s_i on
+* `Existence.LineBundle.IsLinearSystem`: L is a linear system, the model being g_ij = s_j / s_i on
   U_i = {s_i ≠ 0} for sections s_i without common zero.
-* `New.HasConstFunctions`: for s : X → S, a function regular on all of X takes equal values at two
+* `Existence.HasConstFunctions`: for s : X → S, a function regular on all of X takes equal values at two
   ring-valued points with the same image under s.
 
 ## Relation to the literature
@@ -44,17 +44,20 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Shimura.IntegralModel.UniversalFamily` for sources.
 -/
 
+open Analysis Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety NumberFields.Variety
 
 /-!
 ## Lifts of a morphism to global sections
 
-A line bundle `New.LineBundle` is a cover `U i` with a cocycle `g i j` of functions on ring-valued
-points (`New.PointFn`); a section `s` (`IsSection`) has each `s i` regular on `U i` (`IsRegularOn`),
+A line bundle `Existence.LineBundle` is a cover `U i` with a cocycle `g i j` of functions on ring-valued
+points (`Existence.PointFn`); a section `s` (`IsSection`) has each `s i` regular on `U i` (`IsRegularOn`),
 with `s i = g i j * s j` on `U i ∩ U j`; it lies in `H0` if also `s i = 0` off `U i`; an isomorphism
-`M ≅ L` is a frame (`New.LineBundle.IsFrame`) of `L.mul M.inv`.
+`M ≅ L` is a frame (`Existence.LineBundle.IsFrame`) of `L.mul M.inv`.
 -/
 
 section SectionLifts
@@ -299,7 +302,7 @@ end SectionLifts
 /-!
 ## Lifts of translations and theta structures
 
-Rigidity and the bound on `K([N])` reduce to `New.Variety.IsThetaStructure.pull_eq_of_intertwines`.
+Rigidity and the bound on `K([N])` reduce to `Existence.Variety.IsThetaStructure.pull_eq_of_intertwines`.
 -/
 
 section ThetaStructure
@@ -520,4 +523,4 @@ lemma IsThetaStructure.card_nsmul_eq_zero_of_isTranslationLift (h : IsThetaStruc
 
 end ThetaStructure
 
-end New.Variety
+end Existence.Variety

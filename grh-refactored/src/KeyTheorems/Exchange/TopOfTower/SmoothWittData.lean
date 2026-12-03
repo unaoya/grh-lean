@@ -13,9 +13,11 @@ Source: undetermined. A smooth local form of Witt's theorem for spans; no refere
 here.
 -/
 
+open Analysis FormalSeries MatrixAlgebra
+
 @[expose] public section
 
-open New Exchange
+open Exchange
 
 namespace Exchange
 

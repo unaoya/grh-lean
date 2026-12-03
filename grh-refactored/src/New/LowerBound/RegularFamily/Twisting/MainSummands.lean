@@ -18,22 +18,28 @@ with scalars extended to `ℚ̄_p`.
 Notions from other files:
 * `GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds`: the hypotheses on an `p`-adic representation of the Galois group
   of `D.E` under which its Selmer groups are estimated.
-* `New.Selmer.IsLatticeIn`: `u` over the coefficient ring `O` is conjugate to `R` over `ℚ̄_p`.
+* `Selmer.IsLatticeIn`: `u` over the coefficient ring `O` is conjugate to `R` over `ℚ̄_p`.
 * `GoodTwists.Selmer.SelmerDatum`: a lattice `T` with local conditions and the number `β_T`.
 * `GoodTwists.Selmer.crysCocyclesAt`, `GoodTwists.Selmer.crysRelations`: the crystalline cocycles at a place above
   `p`, and the linear relations that hold on them.
-* `New.CoeffRing.normLength`: a length over `O`, rescaled so that `O / p` has length `1`.
+* `NumberFields.CoeffRing.normLength`: a length over `O`, rescaled so that `O / p` has length `1`.
 
 ## Relation to the literature
 
 See `New.GoodTwists.Twisting.TwistingTheorem` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace Selmer.IsLatticeIn
+end Selmer.IsLatticeIn
+
 @[expose] public section
 
 open GoodTwists
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 open GoodTwists.Selmer
 
 open NumberField Matrix Period Fintype IsDiscreteValuationRing LinearMap Finset DFunLike
@@ -161,7 +167,7 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.sum_finrank_crysC
 open GoodTwists.Selmer GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds in
 /-- The global term. Let `u` be an `O`-lattice (`IsLatticeIn R u`) in a main summand `R` whose image
 spans all matrices. Let some `g` act by a scalar `α` and have cyclotomic character `p_l ^ card n`,
-where `p_l = D.levelPrime l` is one of the primes `p₀, p₁` of the data and `Ω = New.Ω` is the
+where `p_l = D.levelPrime l` is one of the primes `p₀, p₁` of the data and `Ω = NumberFields.Ω` is the
 algebraic closure of `ℚ`. The number `congruenceTerm p u` is the supremum, over nonzero `a` in `O`,
 of the lengths of the modules of equivariant maps from `W = (O / a) ^ n` to its conjugate dual: the
 character module of `W`, on which `x` acts by `y ↦ cyc(x^c) · y ∘ (x^c)⁻¹`, with `cyc` the
@@ -191,10 +197,11 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_congru
   grw [h_term, O.normLength_natCast_mul, O.normLength_addVal, h_gap,
     ellVal_levelPrime_pow_sub_one_le D p l hd]
 
+open Selmer.IsLatticeIn in
 omit [PadicIso p] in
 /-- For a lattice `u` in `R`, the valuation of `det (u g - 1)` in `O`, normalised by `v(p) = 1`, is
 the valuation `ellVal` of `det (R g - 1)` in `ℚ̄_p`. -/
-lemma IsLatticeIn.normLength_addVal_det_sub_one (hu : IsLatticeIn R u) (g : AbsGal D) :
+lemma _root_.Selmer.IsLatticeIn.normLength_addVal_det_sub_one (hu : IsLatticeIn R u) (g : AbsGal D) :
     O.normLength (addVal O (u g - 1).det) = ellVal ((R g).1 - 1).det := by
   obtain ⟨Φ, -, hΦ_u, hΦ_det_trace⟩ := hu.exists_algHom
   rw [O.normLength_addVal, ← (hΦ_det_trace (u g - 1)).1, map_sub, map_one, hΦ_u]
@@ -281,8 +288,9 @@ lemma _root_.GoodTwists.Selmer.IsConjSelfDualWithInertiaBounds.normLength_placeT
 def latticeScalarAt (γ : AbsGal D) (i : n) : ↑O :=
   u γ i i
 
+open Selmer.IsLatticeIn in
 /-- If the ambient action is scalar, the specified entry describes the integral action as well. -/
-lemma IsLatticeIn.latticeScalarAt_spec {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
+lemma _root_.Selmer.IsLatticeIn.latticeScalarAt_spec {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]
     [PadicIso p] {n : Type} [Fintype n] [DecidableEq n] {R : GalRep p D.E n}
     {O : CoeffRing p} {u : AbsGal D →* Matrix n n O}
     (hu : IsLatticeIn R u) {γ : AbsGal D}

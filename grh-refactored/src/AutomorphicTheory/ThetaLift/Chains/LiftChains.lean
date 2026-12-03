@@ -12,18 +12,23 @@ trivial stabilisers, invariant combinations can be written as sums over double c
 
 ## Main definitions and results
 
-* `New.chain`: the composite of the first `j` lifts. It is equivariant (`New.chain_equivariant`),
+* `ThetaLift.chain`: the composite of the first `j` lifts. It is equivariant (`ThetaLift.chain_equivariant`),
   and its values are linear in the pure tensor of the data
-  (`New.tensorChainEvaluation`).
-* `New.IsJointlyInvariant.sum_chain_mem_nsmul`: at free levels, a jointly invariant combination of
+  (`ThetaLift.tensorChainEvaluation`).
+* `ThetaLift.IsJointlyInvariant.sum_chain_mem_nsmul`: at free levels, a jointly invariant combination of
   chains is a sum with one term for each tuple of double cosets, with no denominators.
 
 Notions from other files:
-* `New.TensorChain`: The complex tensor product S_{j−1} ⊗ ⋯ ⊗ S_0, equal to ℂ for j = 0.
-* `New.classAut`: `classAut Γ K g` is Γ ∩ gKg⁻¹, the stabiliser in Γ of the coset gK; here
-  Γ = `stdRatPoints` is the rational unitary group of the standard definite space `New.stdSpace`,
+* `MatrixAlgebra.TensorChain`: The complex tensor product S_{j−1} ⊗ ⋯ ⊗ S_0, equal to ℂ for j = 0.
+* `NumberFields.classAut`: `classAut Γ K g` is Γ ∩ gKg⁻¹, the stabiliser in Γ of the coset gK; here
+  Γ = `stdRatPoints` is the rational unitary group of the standard definite space `UnitaryGroups.stdSpace`,
   inside the finite adelic group.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace MatrixAlgebra.TensorChain
+end MatrixAlgebra.TensorChain
 
 @[expose] public section
 
@@ -33,8 +38,8 @@ noncomputable section
 ## Chains of theta lifts and jointly invariant combinations
 
 A tower of finite adelic unitary groups `Gf E (n j)` is joined by theta kernels `k j`
-(`New.Kernel`). Each kernel lifts forms on `Gf E (n j)` to forms on `Gf E (n (j + 1))`
-(`New.Kernel.lift`). The forms of stage `j` take values in the Weyl module
+(`ThetaLift.Kernel`). Each kernel lifts forms on `Gf E (n j)` to forms on `Gf E (n (j + 1))`
+(`ThetaLift.Kernel.lift`). The forms of stage `j` take values in the Weyl module
 `WeylIndex (n j) κ → ℂ` of weight `(κ, e j)`. The kernel `k j` has a space of data `S j`, an action
 `ω` of the pair of groups on `S j`, and a map `jetMap` that sends a datum to a linear map from the
 Weyl module of stage `j` to that of stage `j + 1`.
@@ -42,7 +47,7 @@ Weyl module of stage `j` to that of stage `j + 1`.
 For a set `A`, `n • A` is the set of sums of `n` elements of `A`.
 -/
 
-namespace New
+namespace ThetaLift
 
 open Finset Pointwise TensorProduct TensorChain Kernel
 
@@ -59,6 +64,7 @@ by `κ τ h` columns of height `h` and determinant exponent `e j τ` at `τ`. -/
 def chain (Φ : (j : ℕ) → S j) : ∀ j : ℕ, AlgForm (n 0) κ (e 0) →ₗ[ℂ] AlgForm (n j) κ (e j) :=
   compUpTo fun j ↦ (k j).lift (Φ j)
 
+open MatrixAlgebra.TensorChain in
 /-- Simultaneously moving the input by `a 0` and factor `i` by `ω(a i, a (i + 1))`
 moves the output of the chain by `a m`.
 For each `j`, `k j` is a theta kernel with data `S j` from
@@ -69,7 +75,7 @@ first `m` lifts in turn to a form `φ`, using the factors of a tensor `t` of dat
 `Gf E (n j)` for every `j`, and move each factor `j` of `t` by `(k j).ω (a j, a (j + 1))`. The chain
 with the moved data, applied to the right translate of `φ` by `a 0`, is the right translate by `a m`
 of the chain with the data `t` applied to `φ`. -/
-theorem TensorChain.lift_kernelLift_map_omega [WeilData E] (a : ∀ j : ℕ, Gf E (n j))
+theorem _root_.MatrixAlgebra.TensorChain.lift_kernelLift_map_omega [WeilData E] (a : ∀ j : ℕ, Gf E (n j))
     (φ : AlgForm (n 0) κ (e 0)) (m : ℕ) (t : TensorChain S m) :
     lift (fun i : ℕ ↦ (k i).lift) (algFormRep κ (e 0) (a 0) φ) m
         (map (fun i : ℕ ↦ (k i).ω (a i, a (i + 1))) m t) =
@@ -99,6 +105,7 @@ theorem TensorChain.lift_kernelLift_map_omega [WeilData E] (a : ∀ j : ℕ, Gf 
       TensorProduct.ext' (M := S m) (N := TensorChain S m) h_tmul
     exact LinearMap.congr_fun h_maps t
 
+open MatrixAlgebra.TensorChain in
 /-- The chain takes the same value on `φ` and on `algFormRep κ (e 0) (z 0) φ`
 when the paired actions are trivial and the specified action on factor `j` fixes the tensor.
 Let `z i` lie in the group of stage `i`,
@@ -106,7 +113,7 @@ with `ω(z i, z (i + 1)) = 1` for every lift, let `t` be any tensor of the data 
 lifts, and let `j < m`. If `ω(1, z (j + 1))`, acting alone on the factor of the lift from stage
 `j` to stage `j + 1`, fixes `t`, then the chain with data `t` has the same value at `φ` and at
 the right translate of `φ` by `z 0`. -/
-theorem TensorChain.lift_algFormRep_of_map_eq [WeilData E] {z : ∀ i : ℕ, Gf E (n i)}
+theorem _root_.MatrixAlgebra.TensorChain.lift_algFormRep_of_map_eq [WeilData E] {z : ∀ i : ℕ, Gf E (n i)}
     (hz : ∀ i : ℕ, (k i).ω (z i, z (i + 1)) = 1) {m j : ℕ} (hj : j < m) {t : TensorChain S m}
     (h_fix : map (fun i : ℕ ↦ if i = j then (k i).ω (1, z (i + 1)) else 1) m t = t)
     (φ : AlgForm (n 0) κ (e 0)) :
@@ -350,6 +357,6 @@ lemma IsJointlyInvariant.sum_chain_mem_nsmul [WeilData E] {X : Type*} {m : ℕ} 
   rw [h_inv.sum_chain_eq_sum_kernelProduct k h_free hφ g]
   simpa [prod_range] using Set.finsetSum_mem_finsetSum univ _ _ fun c _ ↦ h_term c
 
-end New
+end ThetaLift
 
 end

@@ -14,7 +14,7 @@ public import GaloisRepresentations.Selmer.GaloisRep.QuadraticDescent.GrunwaldSt
 Let `r` be an `ℓ`-adic Galois representation attached to an eigenform on a definite unitary group
 over a CM field `E`, and let `w` be a split place. Level information on the form at `w` gives
 polynomials that kill geometric Frobenius and inertia elements under `r`, in the sense of
-`New.GaloisRep.PolyKillsAt`. At pro-`p` Iwahori level, with eigencharacter `New.torusChar ξ`, the
+`PadicHodge.GaloisRep.PolyKillsAt`. At pro-`p` Iwahori level, with eigencharacter `AutomorphicForm.torusChar ξ`, the
 characters `ξ i` are tamely ramified and, when sorted, give the roots of such polynomials. For `w`
 not above `ℓ`, when a parahoric subgroup acts by scalars there are analogous polynomials for the
 Frobenius and inertia matrices. For the stabiliser in `GL_N(𝒪_w)` of a line modulo `w`, the Hecke
@@ -24,27 +24,27 @@ characteristic of `w`.
 
 ## Main definitions and results
 
-* `New.GaloisRep.Attached.local_global_of_eigencharacter`: the main result, for `ξ i` sorted by size
+* `PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter`: the main result, for `ξ i` sorted by size
   at a uniformiser.
-* `New.Patching.IsParahoricCompatible`: commuting matrices `F`, `T` are killed by polynomials read
+* `Selmer.Patching.IsParahoricCompatible`: commuting matrices `F`, `T` are killed by polynomials read
   off given scalars and an exponent that is not zero on a given vector.
-* `New.Patching.isParahoricCompatible_galRep`: the Frobenius and inertia matrices have this property
+* `Selmer.Patching.isParahoricCompatible_galRep`: the Frobenius and inertia matrices have this property
   for a non-zero pro-`p` Iwahori fixed form on which a parahoric subgroup acts by scalars that tell
   its blocks apart.
-* `New.Patching.hecke_eq_frob_on_parahoricEigenspace`: for the stabiliser in `GL_N(𝒪_w)` of a line
+* `Selmer.Patching.hecke_eq_frob_on_parahoricEigenspace`: for the stabiliser in `GL_N(𝒪_w)` of a line
   modulo `w`, acting by a scalar character that is not of order dividing `N !` at the unit, the
   Hecke operator of `diag (ϖ, 1, …, 1)` acts like Frobenius on the image of `T - 1`, with `T` the
   inertia matrix, in the sense of an identity between traces.
 
 Notions from other files:
-* `New.GaloisRep.PolyKillsAt r A s P`: `P (r s) = 0` if `ℓ` is a unit at `A`; above `ℓ`, for every
-  Weil pair `(s, k)`, `r` is potentially crystalline and `P` kills `New.Period.linearFrob`.
-* `New.IsFrob A q σ`: `σ` stabilises `A` and acts as `x ↦ x ^ q` on its residue field.
-* `New.Patching.localFormRep V κ hw`: the representation of `GL_N(E_w)`, with `N` the cardinality
+* `PadicHodge.GaloisRep.PolyKillsAt r A s P`: `P (r s) = 0` if `ℓ` is a unit at `A`; above `ℓ`, for every
+  Weil pair `(s, k)`, `r` is potentially crystalline and `P` kills `PadicHodge.Period.linearFrob`.
+* `NumberFields.IsFrob A q σ`: `σ` stabilises `A` and acts as `x ↦ x ^ q` on its residue field.
+* `Selmer.Patching.localFormRep V κ hw`: the representation of `GL_N(E_w)`, with `N` the cardinality
   of `n`, on the forms of weight `κ` on `V` at the split place `w`.
-* `New.IsIwahoriEigen ρ ξ x`: `x ≠ 0` is fixed by the pro-`p` Iwahori subgroup, and
+* `AutomorphicForm.IsIwahoriEigen ρ ξ x`: `x ≠ 0` is fixed by the pro-`p` Iwahori subgroup, and
   `U_t x = ξ t • x` for dominant diagonal `t`.
-* `New.torusChar θ`: the character `t ↦ ∏ i, θ i (t i) * |t i| ^ (N - 1 - i)` of the diagonal torus
+* `AutomorphicForm.torusChar θ`: the character `t ↦ ∏ i, θ i (t i) * |t i| ^ (N - 1 - i)` of the diagonal torus
   of `GL_N`.
 
 ## Relation to the literature
@@ -56,15 +56,26 @@ Known; see `GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.LabelCompatibilit
 ## Compatibility for a sorted Iwahori eigencharacter
 
 Let `f` be an eigenform on the standard definite unitary group over the CM field `E`, `r` an
-`ℓ`-adic Galois representation attached to it (`New.GaloisRep.Attached`), `w` a split place and `A`
+`ℓ`-adic Galois representation attached to it (`PadicHodge.GaloisRep.Attached`), `w` a split place and `A`
 a place of `Ω` above `w`. Suppose that at `w` the form is an eigenvector at the pro-`p` Iwahori
-level (`New.IsIwahoriEigen`) for the torus character `New.torusChar ξ`, that is
+level (`AutomorphicForm.IsIwahoriEigen`) for the torus character `AutomorphicForm.torusChar ξ`, that is
 `t ↦ ∏ i, ξ i (t i) * |t i| ^ (N - 1 - i)` with `N` the cardinality of `n`.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace AutomorphicForm.IsIwahoriEigen
+end AutomorphicForm.IsIwahoriEigen
+namespace Selmer.GaloisRep
+end Selmer.GaloisRep
+namespace PadicHodge.GaloisRep.PolyKillsAt
+end PadicHodge.GaloisRep.PolyKillsAt
+namespace PadicHodge.GaloisRep.Attached
+end PadicHodge.GaloisRep.Attached
+
 @[expose] public section
 
-namespace New
+namespace Selmer
 
 open Polynomial Valued Subgroup WithZero QuotientGroup Period Patching Fintype ComplexOrder Ideal
   MonoidHom Set Finite Algebra QZChar Int
@@ -74,9 +85,10 @@ variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {E n : Type} [Field E] [CMTyp
   {κ : Weight E} {P : FinPlace E → ℂ[X]} {ξ : Fin (card n) → (LocField w)ˣ →* ℂˣ}
   {hw : Star.star w ≠ w} {f : (stdSpace E n).AlgebraicForm κ}
 
+open AutomorphicForm.IsIwahoriEigen in
 /-- Let `f` be a pro-`p` Iwahori eigenvector at `w` with eigencharacter `torusChar ξ`. Then the
 absolute value and the characters `ξ i` are trivial on the `y` congruent to `1` modulo `w`. -/
-lemma IsIwahoriEigen.apply_eq_one_of_principal_unit
+lemma _root_.AutomorphicForm.IsIwahoriEigen.apply_eq_one_of_principal_unit
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     {y : (LocField w)ˣ} (hy : v (y.val - 1) < 1) :
     normAbsChar.prod (MonoidHom.pi ξ) y = 1 := by
@@ -94,10 +106,11 @@ lemma IsIwahoriEigen.apply_eq_one_of_principal_unit
     exact smul_left_injective ℂ hf_ne (h_smul.trans (one_smul ℂ f).symm)
   simpa [normAbsChar, hy_val, funext_iff] using h_torus_one
 
+open AutomorphicForm.IsIwahoriEigen in
 /-- Let `f` be a pro-`p` Iwahori eigenvector at `w` with eigencharacter `torusChar ξ`. Then the
 absolute value and the characters `ξ i` kill the `(q - 1)`-th power of every local unit, where
 `q = w.q` is the size of the residue field. -/
-lemma IsIwahoriEigen.char_pow_q_sub_one_eq_one
+lemma _root_.AutomorphicForm.IsIwahoriEigen.char_pow_q_sub_one_eq_one
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     (y : (LocField w)ˣ) (hy : v y.val = 1) :
     normAbsChar.prod (MonoidHom.pi ξ) (y ^ (w.q - 1)) = 1 := by
@@ -110,12 +123,13 @@ lemma IsIwahoriEigen.char_pow_q_sub_one_eq_one
     exact algebraMap_pow_card_pred_eq_one a
   exact hf_iwahori.apply_eq_one_of_principal_unit (residue_eq_iff_valuation_sub_lt_one.1 h_pow)
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep PadicHodge.GaloisRep.PolyKillsAt in
 omit [PadicIso ℓ] [CMType E] in
 /-- Let `s`, `φ` lie in the decomposition group of a place `A` above `w`, with `φ` a Frobenius. If
 `∏ (X - a i)` kills `φ⁻¹`, with `a i ≠ 0`, and `∏ (X - α i * a i ^ m)` kills `s * φ⁻¹ ^ m` for all
-`m > 0`, then `∏ (X - α i)` kills `s`. Here "kills" is `New.GaloisRep.PolyKillsAt` for `r`:
+`m > 0`, then `∏ (X - α i)` kills `s`. Here "kills" is `PadicHodge.GaloisRep.PolyKillsAt` for `r`:
 vanishing at the matrix away from `ℓ`, at the linear Frobenius above `ℓ`. -/
-lemma GaloisRep.PolyKillsAt.of_mul_frob_pow [EmbeddedNumberField E] {r : GalRep ℓ E n}
+lemma _root_.PadicHodge.GaloisRep.PolyKillsAt.of_mul_frob_pow [EmbeddedNumberField E] {r : GalRep ℓ E n}
     {A : ClosurePlace} {N : ℕ} {α a : Fin N → PadicAlgCl ℓ}
     {s φ : decompGroup Gal(Ω/E) A} (hA : IsPlaceOver A w) (hφ : IsFrob A w.q φ.val)
     (ha : ∀ i : Fin N, a i ≠ 0) (hφa : PolyKillsAt r A (φ⁻¹).val (∏ i : Fin N, (X - C (a i))))
@@ -145,12 +159,13 @@ lemma GaloisRep.PolyKillsAt.of_mul_frob_pow [EmbeddedNumberField E] {r : GalRep 
   exact ((hpow m hm).2 (hs.mul (hφW.pow m))).2
 
 -- Keeps definitional checks from unfolding the finite sums.
+open AutomorphicForm.IsIwahoriEigen in
 seal Finset.univ in
 /-- Let the eigenform `f` for the system `P` of Hecke polynomials be a pro-`p` Iwahori eigenvector
 at `w` with eigencharacter `torusChar ξ`. If the `ξ i` are unramified and `‖ξ i ϖ‖` is antitone in
 `i` for a uniformiser `ϖ`, then some eigenform for the same system `P` is spherical at `w` with
-Hecke roots `ξ i ϖ` (`New.HasHeckePolyAt`). -/
-lemma IsIwahoriEigen.exists_hasHeckePolyAt
+Hecke roots `ξ i ϖ` (`AutomorphicForm.HasHeckePolyAt`). -/
+lemma _root_.AutomorphicForm.IsIwahoriEigen.exists_hasHeckePolyAt
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E] {ϖ : (LocField w)ˣ} (he : IsEigenform f.val P)
     (hϖ : v ϖ.val = WithZero.exp (-1))
@@ -207,9 +222,10 @@ lemma IsIwahoriEigen.exists_hasHeckePolyAt
   change B (T g - t j • g) (T g - t j • g) = 0
   simp [normal, satake g hg]
 
+open AutomorphicForm.IsIwahoriEigen in
 /-- Let `f` be a pro-`p` Iwahori eigenvector at `w` with eigencharacter `torusChar ξ`. If
 `‖ξ i (uniformizer w)‖` is antitone in `i`, so is `‖ξ i x‖` for `x` of order `k ≥ 0`. -/
-lemma IsIwahoriEigen.antitone_norm
+lemma _root_.AutomorphicForm.IsIwahoriEigen.antitone_norm
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E]
     (hξ_antitone : Antitone fun i : Fin (card n) ↦ ‖(ξ i (uniformizer w)).val‖)
@@ -226,9 +242,10 @@ lemma IsIwahoriEigen.antitone_norm
   refine le_of_pow_le_pow_left₀ w.q_sub_one_pos.ne' (norm_nonneg _) ?_
   simpa [← norm_pow, pow_eq] using pow_le_pow_left₀ (norm_nonneg _) (hξ_antitone hij) _
 
+open AutomorphicForm.IsIwahoriEigen in
 /-- Let `f` be a pro-`p` Iwahori eigenvector at `w` with eigencharacter `torusChar ξ`. If `x` has
 order `k > 0`, the `y` with `(|y|, ξ y)` a power of `(|x|, ξ x)` form a subgroup of finite index. -/
-lemma IsIwahoriEigen.finiteIndex_comap_zpowers
+lemma _root_.AutomorphicForm.IsIwahoriEigen.finiteIndex_comap_zpowers
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E] {x : (LocField w)ˣ} {k : ℕ}
     (hx_val : v x.val = WithZero.exp (-k : ℤ)) (hk : 0 < k) :
@@ -247,10 +264,11 @@ lemma IsIwahoriEigen.finiteIndex_comap_zpowers
   simpa [mul_zpow, zpow_mul, ← zpow_natCast, inv_eq_iff_mul_eq_one] using
     hf_iwahori.char_pow_q_sub_one_eq_one _ hunit
 
+open AutomorphicForm.IsIwahoriEigen in
 /-- Let `f` be a pro-`p` Iwahori eigenvector at `w` with eigencharacter `torusChar ξ`, and let `A`
 be a place above `w`. If `y / x` is a unit and `x`, `y` have the same local Artin symbol at `A`,
 then the absolute value and the `ξ i` agree at `x` and `y`. -/
-lemma IsIwahoriEigen.eq_of_localArtin_eq
+lemma _root_.AutomorphicForm.IsIwahoriEigen.eq_of_localArtin_eq
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E] {A : ClosurePlace} (hA : IsPlaceOver A w) {x y : (LocField w)ˣ}
     (hunit : v (y / x).val = 1) (hart : localArtin Gal(Ω/E) A w y = localArtin Gal(Ω/E) A w x) :
@@ -267,10 +285,11 @@ lemma IsIwahoriEigen.eq_of_localArtin_eq
         hunit h_symb hz
   exact (div_mem_ker_iff _).mp (hf_iwahori.apply_eq_one_of_principal_unit h_one)
 
+open AutomorphicForm.IsIwahoriEigen in
 omit [DecidableEq n] in
 /-- Let `ξ i` be characters of the completion at `w` and let `x` have order `k`. If `(|y|, ξ y)` is
 a power of `(|x|, ξ x)` for every `y`, then `x` is a uniformiser and the `ξ i` are unramified. -/
-lemma IsIwahoriEigen.order_eq_one_and_unramified [EmbeddedNumberField E] {x : (LocField w)ˣ}
+lemma _root_.AutomorphicForm.IsIwahoriEigen.order_eq_one_and_unramified [EmbeddedNumberField E] {x : (LocField w)ˣ}
     {k : ℕ} (hx_val : v x.val = WithZero.exp (-k : ℤ))
     (hgen : ∀ y : (LocField w)ˣ,
       normAbsChar.prod (MonoidHom.pi ξ) y ∈ zpowers (normAbsChar.prod (MonoidHom.pi ξ) x)) :
@@ -322,15 +341,16 @@ lemma index_comap_lt_of_char_ne_one {G G' M : Type*} [CommGroup G] [Group G'] [G
   have h_mem : (N z)⁻¹ * x₀ ∈ D := QuotientGroup.eq.1 hz
   simpa [hχN] using hχD _ h_mem
 
-/-- The unramified case of `New.GaloisRep.Attached.local_global_of_eigencharacter`. Let `r` be
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep PadicHodge.GaloisRep.Attached in
+/-- The unramified case of `PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter`. Let `r` be
 attached to the Hecke polynomials `P` of the eigenform `f` on the standard space over the CM field
 `E`, where `f` is a pro-`p` Iwahori eigenvector at the split place `w` for `torusChar ξ`, each `ξ i`
 is trivial on units, and `‖ξ i ϖ‖` is antitone in `i` for a uniformiser `ϖ`. If `A` lies above `w`
 and `s⁻¹` is a Frobenius at `A`, then `r` is of finite type at `A` (trivial on inertia near `1` if
 `ℓ` is a unit at `A`, and potentially crystalline), its Hodge–Tate jumps at `A` are
 `jumps κ (card n)`, and `∏ i, (X - ιℓ (ξ i ϖ))` kills `r(s)` at `A` in the sense of
-`New.GaloisRep.PolyKillsAt`. -/
-lemma GaloisRep.Attached.local_global_of_eigencharacter_of_unramified
+`PadicHodge.GaloisRep.PolyKillsAt`. -/
+lemma _root_.PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter_of_unramified
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A : ClosurePlace} (he : IsEigenform f.val P)
     (hr : Attached P r) (hA : IsPlaceOver A w) {s : Gal(Ω/E)} (hs_frob : IsFrob A w.q s⁻¹)
@@ -350,7 +370,8 @@ lemma GaloisRep.Attached.local_global_of_eigencharacter_of_unramified
   refine ⟨(isGoodAt_iff.1 hgood).1, hjump, ?_⟩
   simpa [Polynomial.map_prod] using hpoly hw _ hgw s hs_frob
 
-/-- The case `k > 0` of `New.GaloisRep.Attached.local_global_of_eigencharacter`, with the `ξ i`
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep PadicHodge.GaloisRep.Attached in
+/-- The case `k > 0` of `PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter`, with the `ξ i`
 sorted at `x`. Let `r` be attached to the eigenform `f`, a pro-`p` Iwahori eigenvector for
 `torusChar ξ` at the split place `w` (`star w ≠ w`). Let `A` lie above `w`, let `s⁻¹` act as the
 `q ^ k`-th power map on the residue field of `A`, and let `x`, of order `k`, have the class of `s`
@@ -358,7 +379,7 @@ as local Artin symbol. Then `r` is of finite type at `A`: it is trivial on inert
 is a unit at `A`, and it is potentially crystalline along every embedding inducing `A`. It also has
 the jumps of `κ`, and `∏ i, (X - ιℓ (ξ i x))` kills `s` (that is, kills `r s` if `ℓ` is a unit at
 `A`). -/
-lemma GaloisRep.Attached.local_global_of_eigencharacter_of_pos
+lemma _root_.PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter_of_pos
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A : ClosurePlace} (he : IsEigenform f.val P)
     (hr : Attached P r) (hA : IsPlaceOver A w) (s : decompGroup Gal(Ω/E) A)
@@ -446,17 +467,18 @@ lemma GaloisRep.Attached.local_global_of_eigencharacter_of_pos
   exact ⟨h_down.isFiniteTypeAt hfin, h_down.hasJumpsAt _ hjump,
     h_down.polyKillsAt ⟨s, hs_sym, hs_μ⟩ _ hpoly⟩
 
+open ClassField.GaloisRep Existence.GaloisRep NumberFields.GaloisRep PadicHodge.GaloisRep Selmer.GaloisRep PadicHodge.GaloisRep.Attached in
 /-- Local-global compatibility at a split place with a sorted pro-`p` Iwahori eigencharacter. Let
 `r` be attached to the eigenform `f`, which at the split place `w` is a pro-`p` Iwahori eigenvector
-for `New.torusChar ξ`, with `‖ξ i ϖ‖` antitone in `i` for the uniformiser `ϖ = New.uniformizer w`.
+for `AutomorphicForm.torusChar ξ`, with `‖ξ i ϖ‖` antitone in `i` for the uniformiser `ϖ = NumberFields.uniformizer w`.
 Let `A` lie above `w`, let `s⁻¹` act as the `q ^ k`-th power map on the residue field of `A`, and
 let `x`, of order `k`, have the class of `s` as local Artin symbol. Then (a) `r` is of finite type
-at `A` (`New.GaloisRep.IsFiniteTypeAt`: trivial on inertia near `1` away from `ℓ`, potentially
+at `A` (`PadicHodge.GaloisRep.IsFiniteTypeAt`: trivial on inertia near `1` away from `ℓ`, potentially
 crystalline above `ℓ`), (b) it has the Hodge–Tate jumps of `κ`, and (c)
-`∏ i, (X - ιℓ (ξ i x))` kills `s` (`New.GaloisRep.PolyKillsAt`). Parts (a) and (b) do not involve
+`∏ i, (X - ιℓ (ξ i x))` kills `s` (`PadicHodge.GaloisRep.PolyKillsAt`). Parts (a) and (b) do not involve
 `s`, `x`, `k`; they stand here because one induction proves all three. Here `q = w.q` is the size
 of the residue field at `w` and `ιℓ` is the fixed isomorphism of `ℂ` with `ℚ̄_ℓ`. -/
-lemma GaloisRep.Attached.local_global_of_eigencharacter
+lemma _root_.PadicHodge.GaloisRep.Attached.local_global_of_eigencharacter
     (hf_iwahori : IsIwahoriEigen (localFormRep (stdSpace E n) κ hw) (torusChar ξ) f)
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A : ClosurePlace} (he : IsEigenform f.val P)
     (hr : Attached P r) (hξ_antitone : Antitone fun i : Fin (card n) ↦ ‖(ξ i (uniformizer w)).val‖)
@@ -488,22 +510,23 @@ lemma GaloisRep.Attached.local_global_of_eigencharacter
     h_art h_val hm (hf_iwahori.antitone_norm hξ_antitone h_val)
   simpa using h_kill
 
-end New
+end Selmer
 
 /-!
 ## Frobenius and inertia for parahoric types
 
 At a finite place `w ≠ w̄` of `E` not above `ℓ`, the action of `GL_N(E_w)`, with `N` the cardinality
-of `n`, on a form `y` of an isotypic space `x` (`New.Patching.localFormRep`) is compared with the
+of `n`, on a form `y` of an isotypic space `x` (`Selmer.Patching.localFormRep`) is compared with the
 Galois representation `x.galRep` attached to `x`. A place `A` of the algebraic closure above `w` is
-fixed. `New.proIwahori` is the pro-`p` Iwahori subgroup and `ιℓ : ℂ ≃+* ℚ̄_ℓ`.
+fixed. `AutomorphicForm.proIwahori` is the pro-`p` Iwahori subgroup and `ιℓ : ℂ ≃+* ℚ̄_ℓ`.
 -/
 
 section TypeFrobenius
 
 open NumberField Matrix Polynomial Finset Valued Pi Nat Algebra Fintype
 
-namespace New.Patching
+namespace Selmer.Patching
+open AutomorphicForm.Patching
 
 variable {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ]
   {E n : Type} [Field E] [CMType E] [Algebra E Ω] [Fintype n] [DecidableEq n] [Nonempty n]
@@ -525,7 +548,7 @@ structure IsParahoricCompatible {E : Type} [Field E] [NumberField E] {w : FinPla
   /-- `F` and `T` commute. -/
   commute : Commute F T
   /-- There are characters `θ i` such that some exponent `l` for the torus character of `θ`
-  (`New.IsExponent`) is not zero on `z`, and `∏ i, (X - ιℓ (θ i ϖ * d i ^ b))` kills `F * T ^ b`
+  (`AutomorphicForm.IsExponent`) is not zero on `z`, and `∏ i, (X - ιℓ (θ i ϖ * d i ^ b))` kills `F * T ^ b`
   for all `b`. -/
   exists_characters : ∃ θ : Fin N → (LocField w)ˣ →* ℂˣ,
     (∃ l : ρ →ₗ[ℂ] ℂ, IsExponent ρ (torusChar θ) l ∧ l z ≠ 0) ∧
@@ -537,10 +560,10 @@ space `x` be fixed by the pro-`p` Iwahori subgroup at `w`, let the parahoric sub
 `f` act on `y` by scalars `c`, and write `d i` for the scalar of the diagonal matrix with `u` in
 slot `i` and `1` elsewhere. Assume that slots with the same `d` lie in one block. Then the matrices
 `F` of `s` and `T` of `τ` commute, and `T` is killed by every polynomial that vanishes at all
-`ιℓ (d i)`. Also, there are characters `θ i` and an exponent for `New.torusChar θ` (a linear
-functional as in `New.IsExponent`) that is not zero on `y`, such that
+`ιℓ (d i)`. Also, there are characters `θ i` and an exponent for `AutomorphicForm.torusChar θ` (a linear
+functional as in `AutomorphicForm.IsExponent`) that is not zero on `y`, such that
 `∏ i, (X - ιℓ (θ i ϖ * d i ^ b))` kills `F * T ^ b` for every natural number `b`
-(`New.Patching.IsParahoricCompatible`). -/
+(`Selmer.Patching.IsParahoricCompatible`). -/
 lemma isParahoricCompatible_galRep (hA : IsPlaceOver A w) (hϖ : v ϖ.val = WithZero.exp (-1))
     (hϖ_artin : localArtin Gal(Ω/E) A w ϖ = s) (hs_frob : IsFrob A w.q s.val⁻¹)
     (hu : v u.val = 1) (hu_artin : localArtin Gal(Ω/E) A w u = τ)
@@ -664,7 +687,7 @@ lemma mul_sub_one_eq_smul_sub_one {k : Type*} {N : ℕ} [Field k] [NeZero N] {F 
 of a Frobenius element, and the unit `u` to the inertia element `τ`. Let `y` in the isotypic space
 `x` be fixed by the pro-`p` Iwahori subgroup at `w`, and let the stabiliser in `GL_N(𝒪_w)` of the
 first coordinate line modulo `w` act on `y` by `χ` of the top left entry
-(`New.Patching.parahoricEigenspace`), where `χ u ≠ 0` and `χ u ^ (card n)! ≠ 1`. Let `U` be the
+(`AutomorphicForm.Patching.parahoricEigenspace`), where `χ u ≠ 0` and `χ u ^ (card n)! ≠ 1`. Let `U` be the
 Hecke operator of `diag (ϖ, 1, …, 1)`, `F` the matrix of `s` and `T` that of `τ` minus `1`. Then
 `tr (T M) • G(U) y = tr (G(F) T M) • y` through `ιℓ`, for every complex polynomial `G` and every
 matrix `M`: `U` acts like `F` on the image of `T`. -/
@@ -732,6 +755,6 @@ lemma hecke_eq_frob_on_parahoricEigenspace (hA : IsPlaceOver A w)
     nth_rw 1 [← X_mul]
     simpa [degree_one] using congrArg U ih
 
-end New.Patching
+end Selmer.Patching
 
 end TypeFrobenius

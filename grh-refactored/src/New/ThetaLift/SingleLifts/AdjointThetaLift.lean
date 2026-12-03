@@ -60,6 +60,8 @@ The restriction of the lift of the descent pair to the principal level on
 this lift in terms of the coset series and the mass of the block datum.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -115,7 +117,7 @@ section FixedTwist
 variable (ϑ : D.TameChar)
 
 /-- The term of a coset `γ` in Rallis' formula for two forms `y'`, `y` of principal level on a space
-`V` of rank `r`, such as `W_j`. It is `mc(γ)⟨y', R(γ)y⟩` (`New.SiegelWeil.cosetTerm`), with the
+`V` of rank `r`, such as `W_j`. It is `mc(γ)⟨y', R(γ)y⟩` (`ThetaLift.SiegelWeil.cosetTerm`), with the
 vacuum coefficient `mc` (the matrix coefficient of the vacuum vector of the Weil representation) for
 the rank `r + t = card (D.Y 1)` of `V_j` and the second character `(D.descentPair ϑ j).charV` of the
 pair, divided by the number of `(r + t) × r` matrices modulo `π_M Q = D.twistModulus ϑ 1`. Here
@@ -130,9 +132,9 @@ abbrev rallisTerm {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex
 
 /-- The series `∑_γ mc(γ) γ` of Rallis' formula for the `j`-th lift with the tame character `ϑ`, on
 functions on the adelic points of a unitary group of rank `r` with signs `s`. It is
-`New.SiegelWeil.rallisSeries` for the rank `r + t = card (D.Y 1)` of `V_j`, the character
+`ThetaLift.SiegelWeil.rallisSeries` for the rank `r + t = card (D.Y 1)` of `V_j`, the character
 `(D.descentPair ϑ j).charV`, and the places off `π_M Q = D.twistModulus ϑ 1` and its conjugate. -/
-abbrev liftSeries {s : D.RowIndex → ℤˣ} (j : ℕ) : (New.G D.E s → ℂ) → New.G D.E s → ℂ :=
+abbrev liftSeries {s : D.RowIndex → ℤˣ} (j : ℕ) : (UnitaryGroups.G D.E s → ℂ) → UnitaryGroups.G D.E s → ℂ :=
   rallisSeries (card (D.Y 1)) (D.descentPair ϑ j).charV (D.twistModulus ϑ 1).places.conjClosureᶜ
 
 /-- The rank `r + t` of `V_j` exceeds twice the rank `r` of `W_j`. -/
@@ -161,7 +163,7 @@ those integral away from `D.twistModulus ϑ 1` (the product of the chosen places
 `ϑ`) and its conjugate, taken at representatives supported away from these places, and
 `mc(γ) = vacuumCoeff (r + t) charV γ = (charV(det γ) · finMultiplier(γ) ^ (r + t))⁻¹`, for the rank
 `r + t = card (D.Y 1)` of `V_j` and the character `charV` on that side of the `j`-th pair. Then
-`⟨x, z⟩` is the sum of the terms `mc(γ) ⟨x, γ y⟩` (`New.SiegelWeil.cosetTerm`). -/
+`⟨x, z⟩` is the sum of the terms `mc(γ) ⟨x, γ y⟩` (`ThetaLift.SiegelWeil.cosetTerm`). -/
 lemma hasSum_cosetTerm_of_eq_liftSeries {s : D.RowIndex → ℤˣ} {j : ℕ}
     {V : Space D.E D.RowIndex s} (x : D.PrincipalForm V) {y z : D.PrincipalForm V}
     (hz : ⇑z.val = D.liftSeries ϑ j ⇑y.val) :
@@ -187,7 +189,7 @@ lemma coe_rallisOperator_apply {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D
     ⇑(D.rallisOperator ϑ j V y).val = D.liftSeries ϑ j ⇑y.val := rfl
 
 /-- The matrix coefficient `⟨x, R y⟩` of `R = D.rallisOperator ϑ j V` is the sum of the terms
-`mc(γ) ⟨x, γ y⟩` (`New.SiegelWeil.cosetTerm`). -/
+`mc(γ) ⟨x, γ y⟩` (`ThetaLift.SiegelWeil.cosetTerm`). -/
 lemma hasSum_inner_rallisOperator {s : D.RowIndex → ℤˣ} (j : ℕ) (V : Space D.E D.RowIndex s)
     (x y : D.PrincipalForm V) :
     HasSum (cosetTerm (card (D.Y 1)) (D.descentPair ϑ j).charV
@@ -210,7 +212,7 @@ whose function on the adelic group `U(W_j)(𝔸)` is `θ Ξ`: at `g` it is the s
 of `U(V_j)` at the level of `Ξ`, of the conjugate theta kernel at `(g, h)` applied to `Ξ(h)`, each
 class divided by the order of its automorphism group. -/
 theorem coe_adjoint_singleLift {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).FormV) :
-    (((D.singleLift ϑ j).adjoint Ξ).val : New.G D.E (D.signsW j) → ℂ) =
+    (((D.singleLift ϑ j).adjoint Ξ).val : UnitaryGroups.G D.E (D.signsW j) → ℂ) =
       (D.descentPair ϑ j).normalizedDescent Ξ := by
   let O : DescentPair D.E D.RowIndex (D.RowIndex ⊕ Fin D.t) := D.descentPair ϑ j
   -- The form `θ Ξ` has level `J_M`: integral points with trivial reduction fix it.
@@ -226,10 +228,10 @@ theorem coe_adjoint_singleLift {j : D.LiftIndex} (Ξ : (D.descentPair ϑ j).Form
   rw [h_eq]
 
 /-- The lift is integration against the kernel: the lift of a form `y` of level `J_M` on `W_j` is
-the integral over `g` in `[U(W_j)]` of `y(g)` times the form `New.DescentPair.vectorKernelForm` at
+the integral over `g` in `[U(W_j)]` of `y(g)` times the form `ThetaLift.DescentPair.vectorKernelForm` at
 `g`. -/
 theorem singleLift_eq_integral {j : D.LiftIndex} (y : D.PrincipalForm (D.spaceW j)) :
-    D.singleLift ϑ j y = ∫ g : New.G D.E (D.signsW j),
+    D.singleLift ϑ j y = ∫ g : UnitaryGroups.G D.E (D.signsW j),
       y.val g • (D.descentPair ϑ j).vectorKernelForm g ∂(D.spaceW j).quotMeasure :=
   (D.singleLift_apply ϑ j y).trans
     ((D.descentPair ϑ j).thetaLift_eq_integral (D.fitsParams_descentPair ϑ j) y.val)
@@ -395,11 +397,11 @@ noncomputable def singleLiftGramConstant (j : D.LiftIndex) : ℂ :=
 rank `r` space `W_j` of the data `D`, `⟨Θ_j x, Θ_j y⟩ = ∑_γ c_j c_Q mc(γ) ⟨x, γ y⟩`, with
 `Θ_j = D.singleLift ϑ j` the theta lift to the definite space `V_j` of rank `r + t`. The constant
 `c_j ≠ 0` does not depend on the tame character `ϑ`. With `Q` the places of `ϑ`, `c_Q` is
-`New.DescentPair.twistFactor`. The sum runs over the finite points of `U(W_j)` modulo those that are
+`ThetaLift.DescentPair.twistFactor`. The sum runs over the finite points of `U(W_j)` modulo those that are
 integral away from the places of `π_M Q = D.twistModulus ϑ 1` and their conjugates. As in
-`New.SiegelWeil.cosetTerm`, a coset is represented by a point `γ` supported away from these places,
+`ThetaLift.SiegelWeil.cosetTerm`, a coset is represented by a point `γ` supported away from these places,
 which acts by right translation. Its coefficient `mc(γ) = (charV(det γ) · finMultiplier(γ) ^
-(r + t))⁻¹` (`New.SiegelWeil.vacuumCoeff`) is that by which `γ` changes the matrix coefficient of
+(r + t))⁻¹` (`ThetaLift.SiegelWeil.vacuumCoeff`) is that by which `γ` changes the matrix coefficient of
 the unramified vector of the Weil representation, for the character
 `charV = (D.descentPair ϑ j).charV` on the side of `V_j`. -/
 theorem hasSum_inner_singleLift (j : D.LiftIndex) :
@@ -416,7 +418,7 @@ theorem hasSum_inner_singleLift (j : D.LiftIndex) :
 
 /-- **Norm of one lift.** For `1 ≤ j ≤ m` there is a constant `c_j ≠ 0` such that for every tame
 character `ϑ` the lift `Θ_j = D.singleLift ϑ j` satisfies `Θ_j^* Θ_j = c_j c_Q R` on the forms of
-level `J_M` on `W_j`. Here `c_Q` is `New.DescentPair.twistFactor` and `R` is the series of Rallis'
+level `J_M` on `W_j`. Here `c_Q` is `ThetaLift.DescentPair.twistFactor` and `R` is the series of Rallis'
 formula (`New.Data.rallisOperator`). -/
 theorem adjoint_singleLift_comp_eq (j : D.LiftIndex) :
     let c := D.singleLiftGramConstant j
@@ -448,7 +450,7 @@ theorem adjoint_singleLift_comp_eq (j : D.LiftIndex) :
 
 /-- The lift `D.singleLift ϑ j` commutes with the finite group `D.chosenGL = ∏ GL_r(k_w)` of the
 chosen places, which acts on the forms on `W_j` by `New.Data.principalRep` and on the forms on `V_j`
-by `New.DescentPair.formAction`. -/
+by `ThetaLift.DescentPair.formAction`. -/
 theorem singleLift_principalRep (ϑ : D.TameChar) {j : D.LiftIndex} (s : D.chosenGL)
     (y : D.PrincipalForm (D.spaceW j)) :
     D.singleLift ϑ j (D.principalRep (D.spaceW j) s y) =

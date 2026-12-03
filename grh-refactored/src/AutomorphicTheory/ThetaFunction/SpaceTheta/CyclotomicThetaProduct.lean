@@ -18,11 +18,16 @@ Fourier coefficient gives a finite expansion of a multiple of the vacuum.
 Source: undetermined.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open Real NeZero Space CMLattice Finset Submodule MvPowerSeries Fintype Set Notation Pointwise
 
@@ -244,6 +249,8 @@ lemma exists_isThetaProduct_cmCurve_and_vacuumExpansion [DecidableEq n]
 
 end ThetaProduct
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

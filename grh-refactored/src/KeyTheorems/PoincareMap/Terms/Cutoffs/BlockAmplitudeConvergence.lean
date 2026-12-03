@@ -22,15 +22,17 @@ Source: new. Convergence and truncation of the block amplitudes of the Poincaré
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 open NumberField MeasureTheory Measure Complex ENNReal Finset Fintype
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E]
   {𝔰 : Shape} {S : BesselSeriesData E 𝔰} {side : FullOrCut}

@@ -5,13 +5,15 @@ public import Foundations.Analysis.General.Measure.HaarModulus
 
 /-! # Maps of ideles and total positivity -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
 open IsDedekindDomain Set Units FiniteAdeleRing
 
-namespace New
+namespace NumberFields
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -24,7 +26,7 @@ variable (a : (𝔸f K)ˣ) (v : FinPlace K)
 elsewhere. -/
 def locIdele : (LocField v)ˣ →* (𝔸f K)ˣ := unitsMapNonUnital (singleAdele v)
 
-/-- The homomorphism from the finite ideles of K to the units of `New.𝔸 K` sending a to (1, a), with
+/-- The homomorphism from the finite ideles of K to the units of `NumberFields.𝔸 K` sending a to (1, a), with
 component 1 at every infinite place. -/
 abbrev finIdeleIncl : (𝔸f K)ˣ →* (𝔸 K)ˣ :=
   map (MonoidHom.inr (NumberField.InfinitePlace K → ℂ) (𝔸f K))
@@ -39,6 +41,6 @@ lemma finite_setOf_valued_val_ne_one : {v : FinPlace K | Valued.v (a.val v) ≠ 
 /-- An element x of K is totally positive if φ(x) > 0 for every ring homomorphism φ : K → ℝ. -/
 def IsTotallyPositive (x : K) : Prop := ∀ φ : K →+* ℝ, 0 < φ x
 
-end New
+end NumberFields
 
 end

@@ -10,6 +10,8 @@ sum of those of `Y_m` at a place. The formulas compute it from the number of
 height-one columns and the amount by which branching changes the columns.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

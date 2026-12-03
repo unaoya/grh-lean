@@ -4,9 +4,14 @@ public import Foundations.LinearAlgebra.Speed
 
 /-! # Counts and interlacing for arithmetic blocks -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
+namespace DiscreteSeries
+end DiscreteSeries
 namespace New.Data
+open DiscreteSeries
 
 open Finset
 
@@ -38,3 +43,5 @@ lemma max_min_succ_sub_max_min_mem_Icc (x : ℤ) {n c low high : ℤ} (hn : 0 �
   grind
 
 end New.Data
+namespace DiscreteSeries
+end DiscreteSeries

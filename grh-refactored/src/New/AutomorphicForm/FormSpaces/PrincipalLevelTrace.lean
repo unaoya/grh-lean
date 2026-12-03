@@ -12,6 +12,8 @@ moves every principal-level class. On a definite space this controls the trace
 on principal-level forms through evaluation at class representatives.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

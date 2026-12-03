@@ -17,6 +17,8 @@ The upper-bound estimates compare the jump and the gain at each prime and bound 
 allowed loss.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -54,7 +56,7 @@ section
 variable (p : ℕ)
 
 /-- The natural number p satisfies p < x₁ and χ_K(p) ≠ 1; for prime p, this says that p is below
-x₁ and inert or ramified in the quadratic field of the character χ_K = `New.chiK`. -/
+x₁ and inert or ramified in the quadratic field of the character χ_K = `NumberFields.chiK`. -/
 abbrev IsSmallNonsplit : Prop := p < D.x₁ ∧ chiK P.d p ≠ 1
 
 /-- The divisibility asked of the chain of m lifts at p: gain(p) = m(∑_τ s_p(a, τ) + k F(p)). The
@@ -83,8 +85,8 @@ def transferExponent : ℕ := D.ceilLogLifts p * D.f * (D.n D.m + D.ceilLogLifts
 def collisionExponent : ℕ := ⌈(D.m * (2 * D.f * D.a / p) : ℝ)⌉₊
 
 /-- The order o₀ in (ℤ/q₀)^× of the class of the infinite place named by −p
-(`New.Data.placeOfInt`). The places form the group (ℤ/q₁)^×, where q₁ = q₀ · `New.towerDeg` s and
-s = `D.towerExp`, and `New.Parameters.placeClass` reduces modulo the divisor q₀ of q₁. For p prime
+(`New.Data.placeOfInt`). The places form the group (ℤ/q₁)^×, where q₁ = q₀ · `CyclotomicTower.towerDeg` s and
+s = `D.towerExp`, and `CyclotomicTower.Parameters.placeClass` reduces modulo the divisor q₀ of q₁. For p prime
 to q₀, o₀ is the order of −p in (ℤ/q₀)^×. -/
 def o₀ : ℕ := orderOf (P.placeClass ⟨towerDeg D.towerExp, rfl⟩ (D.placeOfInt (-p)))
 
@@ -94,7 +96,7 @@ infinite place named by −p^e is an a-place. -/
 def IsExceptional : Prop :=
   chiK P.d p = -1 ∧ ¬D.IsPlusMinusOneModLifts p ∧ Odd (D.o₀ p) ∧ D.o₀ p ≤ D.ceilLogLifts p
 
-/-- A collision outside ev: e lies in I_p = `New.positivePartnerExponents`, and both τ and its
+/-- A collision outside ev: e lies in I_p = `ThetaFunction.positivePartnerExponents`, and both τ and its
 product with the place named by −p^e are a-places not in ev. -/
 def IsCollision (ev : Finset D.Φ) (τ : D.Φ) (e : ℕ) : Prop :=
   e ∈ positivePartnerExponents P.d p ∧ τ ∈ D.aPlaces \ ev ∧

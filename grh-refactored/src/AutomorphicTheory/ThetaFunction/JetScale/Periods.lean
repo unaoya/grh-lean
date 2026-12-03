@@ -13,6 +13,8 @@ public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.FiniteImageTrac
 
 /-! # The period and the scale of a theta jet -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -21,7 +23,10 @@ section PeriodDefs
 
 open Real NeZero
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 variable (P : Parameters) (s : ℕ)
 
@@ -57,7 +62,9 @@ def periodFactor : ℂ := P.vacuumRoot s / P.chowlaSelbergUnit
 multiples of this scale. -/
 def jetScale : ℂ := P.periodFactor s * P.areaScale / P.cmPeriod
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end PeriodDefs
 
@@ -65,11 +72,14 @@ section PeriodAtFinitePlaces
 
 open Finset ComplexConjugate NumberField
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 /-- If `N a` is integral, the rational representative `y` of `a⁻¹` modulo `p N`
 satisfies `a y ∈ Ô E` and `|φ(a y)| = 1` for any `p`-adic embedding `φ`, extended to finite adeles. -/
-lemma _root_.New.finAdeleRepresentativeModulo_inv_spec {E : Type} [Field E] [NumberField E]
+lemma _root_.ThetaFunction.finAdeleRepresentativeModulo_inv_spec {E : Type} [Field E] [NumberField E]
     {p N k : ℕ} [Fact p.Prime] (basis : Module.Basis (Fin k) ℤ (𝓞 E))
     (a : (𝔸f E)ˣ) (hN : N ≠ 0) (ha : (N : 𝔸f E) * a.val ∈ Ô E) (φ : E →+* ℂ_[p]) :
     let y := finAdeleRepresentativeModulo basis (p * N) a⁻¹.val
@@ -112,7 +122,7 @@ lemma vacuumRootRepresentative_spec {P : Parameters} {s p k : ℕ} [Fact p.Prime
     let y := P.vacuumRootRepresentative s p basis
     (P.α s).val * y ∈ Ô (P.E s) ∧ ‖adeleExtension φ ((P.α s).val * y)‖ = 1 := by
   have hN := minimumCommonDenominator_spec (fun _ : Unit ↦ (P.α s).val)
-  exact New.finAdeleRepresentativeModulo_inv_spec basis (P.α s) hN.1 (hN.2 ()) φ
+  exact ThetaFunction.finAdeleRepresentativeModulo_inv_spec basis (P.α s) hN.1 (hN.2 ()) φ
 
 variable {P : Parameters} {s p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
 
@@ -275,11 +285,16 @@ lemma norm_iota_periodFactor_eq_one (hp : ¬p ∣ P.q₁ s) : ‖ιₚ (P.period
   rw [periodFactor, map_div₀, norm_div, norm_iota_chowlaSelbergUnit, div_one]
   exact P.norm_iota_vacuumRoot_eq_one s hp
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end PeriodAtFinitePlaces
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open Real NeZero
 
@@ -294,6 +309,8 @@ functions are taken, is nonzero. -/
     simpa [h_zero, pi_ne_zero, ne] using P.area_mul_norm_chowlaSelbergUnit_sq 1
   simp [jetScale, periodFactor, h_root, h_unit]
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end

@@ -21,7 +21,7 @@ covered by `v(B)` for a product `B` of consecutive integers.
 Notions from other files:
 * `New.Data P`: the data over the parameters `P = (q₀, d)`, with the size parameters `b`, `x`, `x₁`,
   `k`, the exponent `s` and the group `D.Φ` of infinite places of the field `E`.
-* `l₀ = New.l₀ D.towerExp`: the least power of `3` above `27 s`, where `2 ^ s = m ^ 22`.
+* `l₀ = CyclotomicTower.l₀ D.towerExp`: the least power of `3` above `27 s`, where `2 ^ s = m ^ 22`.
 * `D.bPlaces`, `D.weight`: the set of `b`-places and the weight `κ` of a place, equal to `b` at the
   `b`-places and to `a / x₁` elsewhere, where `a = x b`.
 * `D.placeOfInt ν`: the place named by the integer `ν`; the partner of `τ` at the exponent `e` is
@@ -50,9 +50,11 @@ Notions from other files:
 Legendre's formula for `v(n!)` is classical.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open Finset Real Nat New.Parameters
+open Finset Real Nat CyclotomicTower.Parameters
 
 namespace New.Data
 

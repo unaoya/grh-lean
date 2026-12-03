@@ -10,8 +10,8 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 
 Cohomology here is H^n(N, Φ) = Ext^n(N, Φ) in the category of functors from C to abelian groups,
 where Φ is a functor to S-modules. For a module M over an S-algebra T, the base change map
-`New.Variety.baseChangeMap` goes from M ⊗_S H^n(N, Φ) to H^n(N, M ⊗_S Φ).
-`New.Variety.HasFlatBaseChange N` says that this map is bijective for all S, T, Φ, n and all M flat
+`Existence.Variety.baseChangeMap` goes from M ⊗_S H^n(N, Φ) to H^n(N, M ⊗_S Φ).
+`Existence.Variety.HasFlatBaseChange N` says that this map is bijective for all S, T, Φ, n and all M flat
 over S. The file proves bijectivity for N = ℤ[h_A], with h_A the functor represented by A, by the
 Yoneda lemma, shows that for flat M the maps admit dévissage in N, and transfers bijectivity along
 bijective comparisons. It also shows that base change of algebras is left adjoint to restriction of
@@ -19,25 +19,25 @@ scalars, and that ring maps send powers of p to powers of p.
 
 ## Main definitions and results
 
-* `New.Variety.HasBaseChange.baseChangeMap_bijective_freeAb_reprBy`: the base change map is
+* `Existence.Variety.HasBaseChange.baseChangeMap_bijective_freeAb_reprBy`: the base change map is
   bijective for N = ℤ[h_A], by the Yoneda lemma.
-* `New.Variety.HasBaseChange.devissage`: for M flat it admits dévissage, being compatible with the
+* `Existence.Variety.HasBaseChange.devissage`: for M flat it admits dévissage, being compatible with the
   long exact sequences of short exact sequences.
-* `New.Variety.Comparison.IsBijective.baseChangeMap_bijective_iff`: along a bijective comparison
+* `Existence.Variety.Comparison.IsBijective.baseChangeMap_bijective_iff`: along a bijective comparison
   from an N with flat base change, base change by a flat M on the target holds exactly when the
   comparison stays bijective after tensoring the coefficients with M.
-* `New.Variety.algBaseChangeAdj`: for a k-algebra S, the functor A ↦ S ⊗_k A
-  (`New.Variety.algBaseChange`) is left adjoint to restriction of scalars
-  (`New.Variety.restrictAlg`).
-* `New.Variety.pointMap_algBaseChange_unit_bijective`: the base change S ⊗_k B represents Hom(B, -)
+* `Existence.Variety.algBaseChangeAdj`: for a k-algebra S, the functor A ↦ S ⊗_k A
+  (`Existence.Variety.algBaseChange`) is left adjoint to restriction of scalars
+  (`Existence.Variety.restrictAlg`).
+* `Existence.Variety.pointMap_algBaseChange_unit_bijective`: the base change S ⊗_k B represents Hom(B, -)
   on S-algebras.
 
 Notions from other files:
-* `New.Variety.moduleCoeff`: A functor F from C to k-modules, regarded as a functor to abelian
+* `Existence.Variety.moduleCoeff`: A functor F from C to k-modules, regarded as a functor to abelian
   groups, so that it can serve as the coefficients of cohomology.
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
   free abelian group on Y(A).
-* `New.Variety.tensorWith`: For a module M over the S-algebra T, the functor X ↦ M ⊗_S X from
+* `Existence.Variety.tensorWith`: For a module M over the S-algebra T, the functor X ↦ M ⊗_S X from
   S-modules to T-modules.
 
 ## Relation to the literature
@@ -46,9 +46,12 @@ The arguments are the usual ones: the Yoneda lemma, exactness of tensoring with 
 the tensor-hom adjunction.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-! ## Flat base change in functor cohomology: representable case and dévissage -/
 
@@ -192,7 +195,7 @@ noncomputable def HasBaseChange.tensoredSeq (M : Type) [AddCommGroup M] [Module 
   exact_delta_f n := lTensor_exact M ((contravariant hX (moduleCoeff Φ)).exact_delta_f n)
 
 /-- For M flat over S, with M a module over the S-algebra T, the maps M ⊗_S H^n(N, Φ) → H^n(N,
-M ⊗ Φ) admit dévissage in N (`New.Variety.Devissage`): the four and five lemmas apply to them along
+M ⊗ Φ) admit dévissage in N (`Existence.Variety.Devissage`): the four and five lemmas apply to them along
 short exact sequences, and they are bijective for N = 0. -/
 lemma HasBaseChange.devissage [Flat S M] :
     Devissage fun (N : C ⥤ Ab) (n : ℕ) ↦ baseChangeMap T M N Φ n := by
@@ -289,7 +292,7 @@ lemma pointMap_algBaseChange_unit_bijective (B : CommAlg k) :
 
 end BaseChangeAdjunction
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## Ring maps and powers of p
@@ -298,9 +301,10 @@ A ring map `f : A → B` sends powers of p to powers of p; this is the condition
 induces a map of localisations `A[1/p] → B[1/p]`.
 -/
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Every ring map f : A → B maps the powers of a natural number p in A into the powers of p
 in B. -/
-lemma New.Variety.powers_le_comap_powers (p : ℕ) {A B : Type*} [CommRing A] [CommRing B]
+lemma Existence.Variety.powers_le_comap_powers (p : ℕ) {A B : Type*} [CommRing A] [CommRing B]
     (f : A →+* B) :
     Submonoid.powers (p : A) ≤ (Submonoid.powers (p : B)).comap f := by
   simp [Submonoid.powers_le]

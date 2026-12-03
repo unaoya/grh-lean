@@ -7,33 +7,33 @@ public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 /-!
 # First properties of c_λ and its K-types
 
-We study the function c_λ = `New.HCParam.dsCoeff` on U(diag ε). Here l = 2λ is a parameter, usually
-assumed to satisfy `New.HCParam.HasGap`; K = `New.maxCompactU` has its Haar measure `New.haarK` of
-mass one. We write m_w = `New.weightMinors` w for the product of principal minors that is the
-coefficient of a highest vector for dominant w, and Λ = `New.HCParam.lowestKType` for the lowest
-K-type; λ + ρ = `New.paramAddRho` l, with ρ half the sum of the roots positive for l. The first
-properties of c_λ are read off from Flensted-Jensen's integral `New.HCParam.flenstedJensen` over K.
+We study the function c_λ = `DiscreteSeries.HCParam.dsCoeff` on U(diag ε). Here l = 2λ is a parameter, usually
+assumed to satisfy `DiscreteSeries.HCParam.HasGap`; K = `MatrixAlgebra.maxCompactU` has its Haar measure `DiscreteSeries.haarK` of
+mass one. We write m_w = `MatrixAlgebra.weightMinors` w for the product of principal minors that is the
+coefficient of a highest vector for dominant w, and Λ = `DiscreteSeries.HCParam.lowestKType` for the lowest
+K-type; λ + ρ = `DiscreteSeries.paramAddRho` l, with ρ half the sum of the roots positive for l. The first
+properties of c_λ are read off from Flensted-Jensen's integral `DiscreteSeries.HCParam.flenstedJensen` over K.
 Then we compute ∫_K conj(m_ν(k)) c_λ(xkb) dk for a weight ν that is K-dominant for the order −l: it
 is a constant times c_λ(x) c_λ(b) for ν = Λ, and 0 if ν − Λ is outside the cone
-`New.HCParam.rootCone` of positive roots.
+`DiscreteSeries.HCParam.rootCone` of positive roots.
 
 ## Main definitions and results
 
-* `New.dsCoeff_one`, `New.dsCoeff_of_mem_blockDiagAlg`, `New.dsCoeff_of_mem_maxCompactU`:
+* `DiscreteSeries.dsCoeff_one`, `DiscreteSeries.dsCoeff_of_mem_blockDiagAlg`, `DiscreteSeries.dsCoeff_of_mem_maxCompactU`:
   c_λ(1) = 1, and c_λ = m_Λ on invertible block diagonal matrices, in particular on K.
-* `New.dsCoeff_polar`: the formula for c_λ(p z q⁻¹) with p, q in K and z positive definite.
-* `New.dsCoeff_inv`, `New.dsCoeff_neg`: inversion of g and λ ↦ −λ both conjugate c_λ(g).
-* `New.integral_conj_weightMinors_lowestKType_mul_dsCoeff`,
-  `New.integral_conj_weightMinors_mul_dsCoeff_eq_zero`: the projections of c_λ to its K-types.
+* `DiscreteSeries.dsCoeff_polar`: the formula for c_λ(p z q⁻¹) with p, q in K and z positive definite.
+* `DiscreteSeries.dsCoeff_inv`, `DiscreteSeries.dsCoeff_neg`: inversion of g and λ ↦ −λ both conjugate c_λ(g).
+* `DiscreteSeries.integral_conj_weightMinors_lowestKType_mul_dsCoeff`,
+  `DiscreteSeries.integral_conj_weightMinors_mul_dsCoeff_eq_zero`: the projections of c_λ to its K-types.
 
 Notions from other files:
-* `New.USign`: for a vector of signs ε, the unitary group U(J) of the diagonal matrix J = diag(ε);
-  `New.maxCompactU ε` is its compact subgroup K = U(diag ε) ∩ U(n).
-* `New.HCParam.HasGap`: the entries of `l = 2λ` are distinct and congruent to #n − 1 mod 2, and
+* `MatrixAlgebra.USign`: for a vector of signs ε, the unitary group U(J) of the diagonal matrix J = diag(ε);
+  `MatrixAlgebra.maxCompactU ε` is its compact subgroup K = U(diag ε) ∩ U(n).
+* `DiscreteSeries.HCParam.HasGap`: the entries of `l = 2λ` are distinct and congruent to #n − 1 mod 2, and
   `|λ_i − λ_j| ≥ h` whenever `ε_i ≠ ε_j`.
-* `New.IsKDominant`: the weight w is K-dominant for the order o if w_j ≤ w_i whenever ε_i = ε_j and
+* `DiscreteSeries.IsKDominant`: the weight w is K-dominant for the order o if w_j ≤ w_i whenever ε_i = ε_j and
   o_i < o_j.
-* `New.HCParam.rootCone`: the integer vectors β with o · β ≤ 0 for every vector o that strictly
+* `DiscreteSeries.HCParam.rootCone`: the integer vectors β with o · β ≤ 0 for every vector o that strictly
   reverses the order of l: the polar cone of these vectors o.
 
 ## Relation to the literature
@@ -50,16 +50,18 @@ A. Knapp, Representation Theory of Semisimple Groups (1986), ch. IX.
 
 /-! ## Value at one, polar formula and symmetries of c_λ -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 open Matrix MeasureTheory ComplexConjugate ComplexOrder U
 
 
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
 
-/-- For g in U(diag ε) and a weight w, the product of principal minors m_w = `New.weightMinors` w
+/-- For g in U(diag ε) and a weight w, the product of principal minors m_w = `MatrixAlgebra.weightMinors` w
 takes conjugate values at g and at g⁻¹. -/
 theorem weightMinors_unitary_inv (g : USign ε) (w : n → ℤ) :
     weightMinors w (g : Matrix n n ℂ)⁻¹ = conj (weightMinors w g) := by
@@ -90,7 +92,7 @@ theorem dsCoeff_one : l.dsCoeff 1 = 1 := by
 positive definite, c_λ(pzq⁻¹) equals ∫_K m_Λ(pu) conj(m_Λ(qu)) / m_{−λ−ρ}(uᴴzu) du divided by ∫_K
 |m_Λ|², where du is the Haar measure of mass one. Here c_λ = `l.dsCoeff` is the function g ↦ Ξ(a,
 a⁻¹g), with a the block diagonal part of g and Ξ the normalised integral
-`New.HCParam.flenstedJensen`. The function m_w(g) = `New.weightMinors w` is the product over all
+`DiscreteSeries.HCParam.flenstedJensen`. The function m_w(g) = `MatrixAlgebra.weightMinors w` is the product over all
 integers t of the principal minor of g on {i | t ≤ w i}, each factor with t ≤ 0 divided by det g,
 and Λ = `l.lowestKType` and λ + ρ = `paramAddRho l`. -/
 theorem dsCoeff_polar (hg : l.HasGap h) (p q : maxCompactU ε) {z : USign ε}
@@ -126,7 +128,7 @@ theorem dsCoeff_inv (hg : l.HasGap h) (g : USign ε) : l.dsCoeff ↑g⁻¹ = con
 /-- Let `l = 2λ` be a parameter of gap `h`: its entries are distinct and congruent to `card n - 1`
 mod 2, and `|λ i - λ j| ≥ h` whenever `ε i ≠ ε j`. Let c_λ = `l.dsCoeff` be the function
 c_λ(g) = Ξ(a, a⁻¹g), where a is the block diagonal part of g and Ξ is the normalised integral
-`New.HCParam.flenstedJensen`. Then for every g in U(diag ε), c_{−λ}(g) is the complex conjugate of
+`DiscreteSeries.HCParam.flenstedJensen`. Then for every g in U(diag ε), c_{−λ}(g) is the complex conjugate of
 c_λ(g). -/
 @[simp]
 theorem dsCoeff_neg (hg : l.HasGap h) (g : USign ε) : (-l).dsCoeff g = conj (l.dsCoeff g) := by
@@ -180,7 +182,7 @@ theorem dsCoeff_of_mem_maxCompactU (hg : l.HasGap h) {k : U (signMatrix ε)}
     (hk : k ∈ maxCompactU ε) : l.dsCoeff k = weightMinors l.lowestKType k :=
   dsCoeff_of_mem_blockDiagAlg hg (mem_maxCompactU.1 hk) (GeneralLinearGroup.det_ne_zero _)
 
-end New
+end DiscreteSeries
 
 /-!
 ## The lowest K-type of c_λ and vanishing outside Λ + cone
@@ -191,13 +193,13 @@ integral and averaging over a circle in K, and is continued analytically to ever
 
 section KTypeProjection
 
-open Matrix MeasureTheory ComplexConjugate Norms.L2Operator ComplexOrder New DiscreteSeries
+open Matrix MeasureTheory ComplexConjugate Norms.L2Operator ComplexOrder DiscreteSeries
 
 variable {n : Type} [Fintype n] {ε : n → ℤˣ} {l : HCParam ε} {h : ℕ}
 
 /-- If `β` is `0` or lies outside `l.rootCone`, there is an order `o` opposite to `l` for which
 `o ⬝ᵥ β` is a natural number that vanishes only for `β = 0`. -/
-theorem New.exists_order_dotProduct_eq_natCast {β : n → ℤ} (h_cone : β ≠ 0 → β ∉ l.rootCone) :
+theorem DiscreteSeries.exists_order_dotProduct_eq_natCast {β : n → ℤ} (h_cone : β ≠ 0 → β ∉ l.rootCone) :
     ∃ (o : n → ℤ) (N : ℕ),
       (∀ i j : n, l j < l i → o i < o j) ∧ (N : ℤ) = o ⬝ᵥ β ∧ (N = 0 ↔ β = 0) := by
   by_cases hβ : β = 0
@@ -208,7 +210,7 @@ theorem New.exists_order_dotProduct_eq_natCast {β : n → ℤ} (h_cone : β ≠
 
 /-- An integer vector `o` that strictly reverses the order of a parameter `l` with a gap is
 injective, and `o i < o j` holds only if `l j < l i`. -/
-private theorem New.injective_and_lt_of_reverses_order (hg : l.HasGap h) {o : n → ℤ}
+private theorem DiscreteSeries.injective_and_lt_of_reverses_order (hg : l.HasGap h) {o : n → ℤ}
     (ho : ∀ i j : n, l j < l i → o i < o j) :
     o.Injective ∧ ∀ i j : n, o i < o j → l j < l i := by
   have h_order (i j : n) (hij : o i < o j) : l j < l i := by
@@ -223,7 +225,7 @@ variable [DecidableEq n]
 
 /-- The integral ∫_K conj(m_ν(k)) c_λ(x k z) dk, with m_ν = `weightMinors ν` and
 c_λ = `l.dsCoeff`, is analytic in the matrix `z` at every point of U(diag ε). -/
-theorem New.analyticAt_integral_conj_weightMinors_mul_dsCoeff (ν : n → ℤ) (x b : USign ε) :
+theorem DiscreteSeries.analyticAt_integral_conj_weightMinors_mul_dsCoeff (ν : n → ℤ) (x b : USign ε) :
     AnalyticAt ℂ
       (fun z : Matrix n n ℂ ↦ ∫ k : maxCompactU ε,
         conj (weightMinors ν k) * l.dsCoeff (x * k * z) ∂haarK ε) b := by
@@ -245,7 +247,7 @@ Then the mean over θ of m_ν(k t j⁻¹) · u · conj(m_Λ(k t)) / m_μ(w t* y 
 times
 |m_Λ(k)|² / m_μ(y) if ν = Λ, and 0 otherwise. Here m_ν = `weightMinors ν` for each weight, and
 dominance for the signs `1` compares all pairs of indices. -/
-private theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N : ℕ} (ho : o.Injective)
+private theorem DiscreteSeries.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N : ℕ} (ho : o.Injective)
     (hν : IsKDominant ε o ν) (hμ : IsKDominant 1 (-o) μ) (hN : (N : ℤ) = o ⬝ᵥ (ν - Λ))
     (hN_zero : N = 0 ↔ ν = Λ) (j k : maxCompactU ε) (u : ℂ) {w y C : Matrix n n ℂ}
     {A : ℂ → Matrix n n ℂ} (hy : IsCircleFactorization 1 (-o) μ y A C)
@@ -314,10 +316,10 @@ private theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N
 in K, the following properties, where a_x = `blockDiagPart ε x` (the entries of x with ε_i = ε_j,
 the others replaced by 0) and y = k* b k. The matrix y and its products with each j* a_x⁻¹ x j, j in
 K, are accretive (Hermitian part positive definite), and y has a circle factorisation
-(`New.IsCircleFactorization`) t⁻¹ y = A(s) t⁻¹ C for |s| = 1, t = diag(s ^ o), A entire, A 0 = 1, C
+(`DiscreteSeries.IsCircleFactorization`) t⁻¹ y = A(s) t⁻¹ C for |s| = 1, t = diag(s ^ o), A entire, A 0 = 1, C
 triangular, such that every product j* a_x⁻¹ x j * A(s),
 |s| ≤ 1, is accretive. -/
-private theorem New.eventually_forall_accretive_circleFactorization {o μ : n → ℤ}
+private theorem DiscreteSeries.eventually_forall_accretive_circleFactorization {o μ : n → ℤ}
     (ho : (-o).Injective) (hμ : IsKDominant 1 (-o) μ) (x : USign ε) :
     let S (y : Matrix n n ℂ) (k : maxCompactU ε) : Matrix n n ℂ := (k : Matrix n n ℂ)ᴴ * y * k
     ∀ᶠ b : USign ε in nhds 1, ∀ k : maxCompactU ε,
@@ -350,7 +352,7 @@ omit [DecidableEq n] in
 /-- If ν is `K`-dominant for `-l` and is Λ or has ν − Λ outside `l.rootCone`, there is an injective
 `o`, with ν `K`-dominant for `o` and −λ − ρ = `-paramAddRho l` dominant for `-o`, such that
 N = o · (ν − Λ) is a natural number that vanishes only for ν = Λ. -/
-private theorem New.exists_order_isKDominant_dotProduct_eq_natCast (hg : l.HasGap h) {ν : n → ℤ}
+private theorem DiscreteSeries.exists_order_isKDominant_dotProduct_eq_natCast (hg : l.HasGap h) {ν : n → ℤ}
     (hν : IsKDominant ε (-l) ν) (h_cone : ν ≠ l.lowestKType → ν - l.lowestKType ∉ l.rootCone) :
     ∃ (o : n → ℤ) (N : ℕ), o.Injective ∧ IsKDominant ε o ν ∧
       IsKDominant 1 (-o) (-paramAddRho l) ∧ (N : ℤ) = o ⬝ᵥ (ν - l.lowestKType) ∧
@@ -369,7 +371,7 @@ private theorem New.exists_order_isKDominant_dotProduct_eq_natCast (hg : l.HasGa
 for the order `-l`, that is the lowest `K`-type Λ or has ν − Λ outside `l.rootCone`. Then
 ∫_K conj(m_ν(k)) c_λ(x k b) dk is ∫_K |m_Λ|² · c_λ(x) c_λ(b) if ν = Λ, and `0` otherwise, where
 c_λ = `l.dsCoeff` and m_w = `weightMinors w`. -/
-private theorem New.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.HasGap h)
+private theorem DiscreteSeries.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.HasGap h)
     (x : USign ε) {ν : n → ℤ} (hν : IsKDominant ε (-l) ν)
     (h_cone : ν ≠ l.lowestKType → ν - l.lowestKType ∉ l.rootCone) :
     ∀ᶠ b : USign ε in nhds 1,
@@ -442,7 +444,7 @@ private theorem New.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.Ha
 `l = 2λ` with a gap and a weight ν that is `K`-dominant for `-l` and is Λ or has ν − Λ outside
 `l.rootCone`, with c_λ = `l.dsCoeff` and m_w = `weightMinors w`, ∫_K conj(m_ν(k)) c_λ(x k b) dk is
 ∫_K |m_Λ|² · c_λ(x) c_λ(b) if ν = Λ, and `0` otherwise. -/
-private theorem New.integral_conj_weightMinors_mul_dsCoeff_eq_mul_ite (hg : l.HasGap h)
+private theorem DiscreteSeries.integral_conj_weightMinors_mul_dsCoeff_eq_mul_ite (hg : l.HasGap h)
     (x b : USign ε) {ν : n → ℤ} (hν : IsKDominant ε (-l) ν)
     (h_cone : ν ≠ l.lowestKType → ν - l.lowestKType ∉ l.rootCone) :
     ∫ k : maxCompactU ε, conj (weightMinors ν k) * l.dsCoeff ↑(x * k * b) ∂haarK ε =
@@ -475,7 +477,7 @@ minor of g on {i | t ≤ Λ i}, each factor with t ≤ 0 divided by det g.
 
 For the matrix coefficient of a unit highest weight vector this identity expresses, by Schur's
 orthogonality relations for `K`, that the lowest `K`-type of the discrete series occurs once. -/
-theorem New.integral_conj_weightMinors_lowestKType_mul_dsCoeff (hg : l.HasGap h) (x b : USign ε) :
+theorem DiscreteSeries.integral_conj_weightMinors_lowestKType_mul_dsCoeff (hg : l.HasGap h) (x b : USign ε) :
     ∫ k : maxCompactU ε, conj (weightMinors l.lowestKType k) * l.dsCoeff ↑(x * k * b) ∂haarK ε =
       l.lowestKType.kTypeNormSq * (l.dsCoeff x * l.dsCoeff b) := by
   simpa using integral_conj_weightMinors_mul_dsCoeff_eq_mul_ite hg x b
@@ -487,7 +489,7 @@ conj(m_ν(k)) c_λ(x k b) dk = 0.
 
 This is the form, for the one coefficient c_λ, of the fact that the `K`-types of the discrete series
 lie in the cone above the lowest one (a consequence of Blattner's formula). -/
-theorem New.integral_conj_weightMinors_mul_dsCoeff_eq_zero (hg : l.HasGap h) (x b : USign ε)
+theorem DiscreteSeries.integral_conj_weightMinors_mul_dsCoeff_eq_zero (hg : l.HasGap h) (x b : USign ε)
     {ν : n → ℤ} (hν : IsKDominant ε (-l) ν) (h_cone : ν - l.lowestKType ∉ l.rootCone) :
     ∫ k : maxCompactU ε, conj (weightMinors ν k) * l.dsCoeff ↑(x * k * b) ∂haarK ε = 0 := by
   -- `ν ≠ Λ`, since `0` lies in the cone.

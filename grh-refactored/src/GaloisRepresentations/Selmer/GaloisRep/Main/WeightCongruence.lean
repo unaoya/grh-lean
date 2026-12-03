@@ -17,33 +17,33 @@ factor through general linear groups over one finite extension of `ℚ_[l]`.
 
 ## Main definitions and results
 
-* `New.padicComponents`: the continuous homomorphism sending `g` to its components at the places
-  above `l` induced by the embeddings `New.weightEmbedding`, one for each infinite place.
-* `New.padicModel`: the `ιℓ`-semilinear map `f ↦ (g ↦ M ρ_κ'(z g)⁻¹ ιℓ(f g))`, where `ρ` is
-  `New.weylRep` and `z` is `New.padicComponents`.
-* `New.stoneWeierstrass_ultrametric`: a function that agrees with an element of `N` on each fibre of
+* `Selmer.padicComponents`: the continuous homomorphism sending `g` to its components at the places
+  above `l` induced by the embeddings `NumberFields.weightEmbedding`, one for each infinite place.
+* `Selmer.padicModel`: the `ιℓ`-semilinear map `f ↦ (g ↦ M ρ_κ'(z g)⁻¹ ιℓ(f g))`, where `ρ` is
+  `SchurModule.weylRep` and `z` is `Selmer.padicComponents`.
+* `Selmer.stoneWeierstrass_ultrametric`: a function that agrees with an element of `N` on each fibre of
   the family of all multipliers lies in the closure of `N`.
-* `New.mem_uniformClosure_weylRep_coeff`: a continuous function that factors through
+* `Selmer.mem_uniformClosure_weylRep_coeff`: a continuous function that factors through
   `z : X → ∏ GL_N(k)`, whose entries lie in one finite extension of `ℚ_[l]`, is a uniform limit
-  (`New.uniformClosure`) of combinations of matrix coefficients of free weights.
-* `New.GaloisRep.exists_padicModel_hecke_contraction`: a Hecke operator at a split place, acting on
+  (`Selmer.uniformClosure`) of combinations of matrix coefficients of free weights.
+* `Selmer.GaloisRep.exists_padicModel_hecke_contraction`: a Hecke operator at a split place, acting on
   `l`-adic functions without increasing the sup norm. It acts on the model of an eigenform by a
   fixed multiple of a coefficient of the Hecke polynomial.
-* `New.padicModel_mem_uniformClosure`: the model of a form `f` is a uniform limit from the span of
-  models of forms of level `K` and character `θ` whose weights are free (`New.HasNoSmallRelations`)
+* `Selmer.padicModel_mem_uniformClosure`: the model of a form `f` is a uniform limit from the span of
+  models of forms of level `K` and character `θ` whose weights are free (`MatrixAlgebra.HasNoSmallRelations`)
   at a chosen set `T` of places, if the elements of `K` trivial over `T` fix `f` and have `θ = 1`.
 
 Notions from other files:
-* `New.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
-  with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `New.Space.weightRep`.
-* `New.Weight`: for `κ : Weight E` and an infinite place `v` of `E`, `κ.1 v h` is the number of
+* `UnitaryGroups.Space.AlgebraicForm`: Algebraic modular forms of weight κ on a definite space V: functions f on G_f
+  with open right stabiliser and f(γg) = ρ_κ(γ)f(g) for rational γ, ρ_κ = `UnitaryGroups.Space.weightRep`.
+* `MatrixAlgebra.Weight`: for `κ : Weight E` and an infinite place `v` of `E`, `κ.1 v h` is the number of
   columns of height `h` of a Young diagram, and `κ.2 v` is an integer exponent of the determinant.
-* `New.weylRep`: The monoid homomorphism from ∏_τ GL(n_τ,R) to square matrices sending g to ∏_τ
+* `SchurModule.weylRep`: The monoid homomorphism from ∏_τ GL(n_τ,R) to square matrices sending g to ∏_τ
   det(g_τ)^{e_τ} times the Schur matrix of g, for integers e_τ; its rows and columns are indexed by
   `WeylIndex`/`WeylIndexFamily`, the coordinates of vectors of weight κ.
-* `New.HasHeckePolyAt`: At the split place w, f is fixed by K_w, each Hecke operator T_{w,j} acts on
+* `AutomorphicForm.HasHeckePolyAt`: At the split place w, f is fixed by K_w, each Hecke operator T_{w,j} acts on
   f by a scalar t_j, and P = Σ(−1)^j q_w^{j(j−1)/2} t_j X^{n−j}.
-* `New.ofSplitPlace`: For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary
+* `UnitaryGroups.ofSplitPlace`: For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary
   element with component g at w and 1 off w, w̄.
 
 ## Relation to the literature
@@ -64,6 +64,8 @@ Paškūnas, On the density of supercuspidal points of fixed regular weight, J. �
 representations, Camb. J. Math. 9 (2021); Kaplansky, Proc. AMS 1 (1950).
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -71,21 +73,21 @@ noncomputable section
 /-!
 ## The ℓ-adic model of an algebraic form
 
-* `New.comp_weightRep_eq_weylRep_mulVec`: on a rational point the weight acts, after `ιℓ`, through
-  `New.padicComponents`.
+* `Selmer.comp_weightRep_eq_weylRep_mulVec`: on a rational point the weight acts, after `ιℓ`, through
+  `Selmer.padicComponents`.
 -/
 
 section EllAdicModel
 
 open Matrix RingHomClass IntermediateField
 
-namespace New
+namespace Selmer
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
   {l : ℕ} [Fact l.Prime] [PadicIso l] (κ κ' : Weight E)
 
 /-- The homomorphism sending g to the family, over infinite places v, of its component at the place
-induced by x ↦ ιΦ_v(x̄) (`New.weightEmbedding`; Φ_v is the embedding of the CM type at v, x̄ the
+induced by x ↦ ιΦ_v(x̄) (`NumberFields.weightEmbedding`; Φ_v is the embedding of the CM type at v, x̄ the
 complex conjugate of x), read in GL_n(Q̄_l). -/
 @[simps! -isSimp toFun]
 def padicComponents : Gf E n →ₜ* NumberField.InfinitePlace E → GL n (PadicAlgCl l) where
@@ -98,7 +100,7 @@ def padicComponents : Gf E n →ₜ* NumberField.InfinitePlace E → GL n (Padic
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
 /-- The ι-semilinear map sending f to the l-adic function g ↦ M ρ_{κ'}(z(g))⁻¹ ι(f(g)), with
-z = `New.padicComponents`, viewed as a function of g and a coordinate. -/
+z = `Selmer.padicComponents`, viewed as a function of g and a coordinate. -/
 def padicModel (M : Matrix (WeylIndex n κ.1) (WeylIndexFamily (fun _ ↦ n) κ'.1) (PadicAlgCl l)) :
     (Gf E n → WeylIndexFamily (fun _ ↦ n) κ'.1 → ℂ) →ₛₗ[toRingHom ιℓ]
       Gf E n × WeylIndex n κ.1 → PadicAlgCl l where
@@ -159,7 +161,7 @@ lemma exists_padic_field_of_form_values {κ : Weight E} {f : Gf E n → WeylInde
       mul_mem (weylRep_entry_mem _ ?_ ..) (h_rep c j)
     simpa [mem_intGL, ← map_inv] using fun v ↦ ⟨fun _ _ ↦ h_emb v _, fun _ _ ↦ h_emb v _⟩
 
-end New
+end Selmer
 
 end EllAdicModel
 
@@ -180,7 +182,7 @@ variable {X k : Type} [TopologicalSpace X] [CompactSpace X] [Nonempty X] [Normed
 /-- An ultrametric Stone–Weierstrass theorem. Suppose that for each point `a` some `d ∈ N` equals
 `φ` at all points where every multiplier `u ∈ N / N` takes the same value as at `a`. Then `φ` lies
 in the closure of `N`. -/
-lemma New.stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) (φ : C(X, k))
+lemma Selmer.stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) (φ : C(X, k))
     (h_fibre : ∀ a : X, ∃ d ∈ N, ∀ x : X, (∀ u ∈ N / N, u x = u a) → φ x = d x) :
     ∀ ε > (0 : ℝ), ∃ g ∈ N, ‖φ - g‖ ≤ ε := by
   -- Suppose `φ` is at distance more than `ε` from every element of `N`. A maximal ideal `m` of the
@@ -262,7 +264,7 @@ lemma New.stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) (φ : C(X, k))
   exact f.property (h_near f _ (mul_mem_N f hd) h_near_f)
 
 /-- An algebraically closed extension of `ℚ_[l]` has infinite degree over every finite extension. -/
-lemma New.natCast_le_rank_of_isAlgClosed {l : ℕ} [Fact l.Prime] {K : Type*} [Field K]
+lemma Selmer.natCast_le_rank_of_isAlgClosed {l : ℕ} [Fact l.Prime] {K : Type*} [Field K]
     [Algebra ℚ_[l] K] [IsAlgClosed K] (L : IntermediateField ℚ_[l] K) [Module.Finite ℚ_[l] L]
     (N : ℕ) : N ≤ Module.rank L K := by
   by_contra! rank_lt
@@ -279,9 +281,9 @@ lemma New.natCast_le_rank_of_isAlgClosed {l : ℕ} [Fact l.Prime] {K : Type*} [F
   lia
 
 /-- Natural numbers `y 0, …, y (n - 1)` in which each `y j` is below `y i / (n + 1) ^ 2` for all
-`i < j` give free integers `-y i` (`New.HasNoSmallRelations`: a short sum of them, with its number
+`i < j` give free integers `-y i` (`MatrixAlgebra.HasNoSmallRelations`: a short sum of them, with its number
 of terms, determines how often each occurs). -/
-lemma New.hasNoSmallRelations_of_lacunary {n : ℕ} (y : Fin n → ℕ)
+lemma Selmer.hasNoSmallRelations_of_lacunary {n : ℕ} (y : Fin n → ℕ)
     (h_gap : ∀ i : Fin n, ∀ j > i, y j < y i / (n + 1) ^ 2) :
     HasNoSmallRelations fun i : Fin n ↦ -(y i : ℤ) := by
   -- On the vectors `α` of a fixed total `d ≤ (n + 1) ^ 2`, the sum `∑ i, α i * y i` is strictly
@@ -306,8 +308,8 @@ lemma New.hasNoSmallRelations_of_lacunary {n : ℕ} (y : Fin n → ℕ)
 
 /-- Column multiplicities `κ h` that equal `(N + 1) ^ (4 * (N - h))` for `h ≥ 2` and are at least
 that for `h = 1` give a weight whose shifted entries `-∑_{j < h < N} (κ h + 1)`, `j < N`, are free
-(`New.HasNoSmallRelations`). -/
-lemma New.hasNoSmallRelations_of_rapid_decrease {N : ℕ} {κ : ℕ → ℕ}
+(`MatrixAlgebra.HasNoSmallRelations`). -/
+lemma Selmer.hasNoSmallRelations_of_rapid_decrease {N : ℕ} {κ : ℕ → ℕ}
     (hκ_one : (N + 1) ^ (4 * (N - 1)) ≤ κ 1)
     (hκ : ∀ h ≥ (2 : ℕ), κ h = (N + 1) ^ (4 * (N - h))) :
     HasNoSmallRelations fun j : Fin N ↦ -∑ h ∈ Ioo (j : ℕ) N, (κ h + 1) := by
@@ -333,11 +335,11 @@ continuous family, over a finite set `Φ`, of invertible `N × N` matrices with 
 extension `L` of `ℚ_[l]`. A continuous `φ` factoring through `z` is a uniform limit of sums of
 matrix coefficients `γ ↦ β ⬝ᵥ weylRep κ e (z γ) *ᵥ ξ` (any `e`) of weights `(κ, e)` satisfying a
 freeness condition at every `τ`. The condition is that the integers
-`e_j = -∑_{j < h < N} (κ τ h + 1)`, `j < N`, have no small relations (`New.HasNoSmallRelations`): if
+`e_j = -∑_{j < h < N} (κ τ h + 1)`, `j < N`, have no small relations (`MatrixAlgebra.HasNoSmallRelations`): if
 `α`, `β` are vectors of natural numbers with `∑ α j = ∑ β j ≤ (N + 1) ^ 2` and
 `∑ α j e_j = ∑ β j e_j`, then `α = β` (these `e_j`, `α`, `β` are not the `e`, `β` of the matrix
 coefficients). -/
-lemma New.mem_uniformClosure_weylRep_coeff {l N : ℕ} {Φ : Type} [Fact l.Prime] [Algebra ℚ_[l] k]
+lemma Selmer.mem_uniformClosure_weylRep_coeff {l N : ℕ} {Φ : Type} [Fact l.Prime] [Algebra ℚ_[l] k]
     [IsAlgClosed k] [Fintype Φ] [DecidableEq Φ] (z : C(X, Φ → GL (Fin N) k))
     (L : IntermediateField ℚ_[l] k) [Module.Finite ℚ_[l] L]
     (hL : ∀ (γ : X) (τ : Φ) (i j : Fin N), z γ τ i j ∈ L) {φ : X → k} (hφ : Continuous φ)
@@ -420,14 +422,14 @@ section WeightCongruence
 open NumberField IsCMField Matrix Kronecker
   Set Submodule IsUltrametricDist Finset RingHom
 
-namespace New
+namespace Selmer
 
 variable {E : Type} [Field E] [CMType E]
   {N l : ℕ} [Fact l.Prime] [PadicIso l]
   (κ : Weight E) (w : FinPlace E) (hw : star w ≠ w) (g : GL (Fin N) (LocField w))
 
 /-- The statement that the finite place `u` of E induced by the l-adic embedding x ↦ ιΦ_v(x̄)
-attached to the infinite place `v` (`New.weightEmbedding`) is w or its conjugate w̄. -/
+attached to the infinite place `v` (`NumberFields.weightEmbedding`) is w or its conjugate w̄. -/
 def InducesPlacePair (v : InfinitePlace E) : Prop :=
   let u : FinPlace E := placeOfEmb (weightEmbedding ιℓ.toRingHom v)
   u = star w ∨ u = w
@@ -484,6 +486,7 @@ lemma InducesPlacePair.atPlace_eq_one {v : InfinitePlace E} {g : Gf E (Fin N)}
   · rwa [h_eq] at h_at
 
 -- Keeps definitional checks from unfolding the finite sums.
+open NumberFields.GaloisRep in
 seal Finset.univ in
 /-- For a place `w` distinct from its conjugate and an index `j` there are a scalar `a ≠ 0`, with
 (a) `a = -1` when `w` does not contain `l`, and a linear operator `T` on `l`-adic functions such
@@ -620,11 +623,11 @@ private lemma padicComponents_apply_mem_iSup_adjoin (T : Set (InfinitePlace E)) 
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
-/-- Let `K` be an open subgroup of `New.stdLevel`, `θ` a character of `K` trivial near `1`, `T` a
+/-- Let `K` be an open subgroup of `UnitaryGroups.stdLevel`, `θ` a character of `K` trivial near `1`, `T` a
 set of infinite places and `f` a form of weight `κ` fixed by every `d ∈ K` whose components
-(`New.padicComponents`) over `T` are `1`, with `θ d = 1` for these `d`. Suppose the span of `D`
+(`Selmer.padicComponents`) over `T` are `1`, with `θ d = 1` for these `d`. Suppose the span of `D`
 contains `padicModel κ ν M φ` for all weights `ν` equal to `κ` off `T` and free on `T`
-(`New.HasNoSmallRelations`), forms `φ` of type `θ`, and matrices `M` intertwining `ν` and `κ` on
+(`MatrixAlgebra.HasNoSmallRelations`), forms `φ` of type `θ`, and matrices `M` intertwining `ν` and `κ` on
 the families that are `1` over `T`. Then the `l`-adic model of `f` is a uniform limit from the span
 of `D`. -/
 lemma padicModel_mem_uniformClosure {K : Subgroup (Gf E (Fin N))} (hK : IsLevel K) {θ : K →* ℂ}
@@ -735,7 +738,7 @@ lemma padicModel_mem_uniformClosure {K : Subgroup (Gf E (Fin N))} (hK : IsLevel 
     ← replicateCol_mulVec, ← mul_kronecker_mul, Matrix.one_apply]
   split <;> ring
 
-end New
+end Selmer
 
 end WeightCongruence
 

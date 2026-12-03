@@ -12,18 +12,18 @@ polynomial.
 
 ## Main definitions and results
 
-* `New.exists_eigenvector_of_commute`: common eigenvectors of endomorphisms that preserve a
+* `MatrixAlgebra.exists_eigenvector_of_commute`: common eigenvectors of endomorphisms that preserve a
   finite-dimensional subspace `S` and commute on it, over an algebraically closed field.
-* `New.exists_eigenvector_of_trace_mul_eq`: if twisted traces of a commuting family `A'` are
+* `MatrixAlgebra.exists_eigenvector_of_trace_mul_eq`: if twisted traces of a commuting family `A'` are
   proportional to traces of a commuting family `A`, a generalised eigensystem of `A` on which one
   operator has non-zero trace extends to an eigensystem of `A'` that is invariant under the twist.
-* `New.amitsur_charpoly_mem_of_span` (Amitsur): for an algebra map to matrices, it suffices to check
+* `MatrixAlgebra.amitsur_charpoly_mem_of_span` (Amitsur): for an algebra map to matrices, it suffices to check
   on a spanning set that the coefficients of the characteristic polynomials lie in the base ring.
   The proof works with det (1 - t ρ(w)) modulo a power of t and factors 1 - t ρ(w) step by step.
-* `New.isConj_diagonal_of_isRoot_charpoly`: a complex square matrix whose characteristic polynomial
+* `MatrixAlgebra.isConj_diagonal_of_isRoot_charpoly`: a complex square matrix whose characteristic polynomial
   vanishes at pairwise distinct numbers x_i, one for each index i, is conjugate to the diagonal
   matrix with entries x_i.
-* `New.sylvester_law_of_inertia`: Sylvester's law of inertia for sign matrices.
+* `MatrixAlgebra.sylvester_law_of_inertia`: Sylvester's law of inertia for sign matrices.
 
 ## Relation to the literature
 
@@ -37,13 +37,15 @@ Note Ser. 414 (2014), (1.5).
 
 /-! ## Traces of powers as power sums of eigenvalues -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
 section PowerSums
 
 open Matrix Polynomial IsAlgClosed
 
-namespace New
+namespace MatrixAlgebra
 
 variable {k n : Type*} [Field k] [IsAlgClosed k] [Fintype n] [DecidableEq n] (A : Matrix n n k)
 
@@ -100,14 +102,14 @@ lemma charpoly_eq_mul_of_trace_pow_add [CharZero k] {r ι : Type*} [Fintype r] [
   refine Polynomial.funext fun x ↦ ?_
   simp [eval_prod, (splits _).eval_eq_prod_roots_of_monic, charpoly_monic, h_roots]
 
-end New
+end MatrixAlgebra
 
 end PowerSums
 
 /-- For a square matrix N over an algebraically closed field and a scalar c, det (1 − c N) is the
 product of 1 − c x over the roots x of the characteristic polynomial of N, counted with
 multiplicity. -/
-lemma New.det_one_sub_smul_eq_prod_roots_of_isAlgClosed {k ι : Type*} [Field k] [IsAlgClosed k]
+lemma MatrixAlgebra.det_one_sub_smul_eq_prod_roots_of_isAlgClosed {k ι : Type*} [Field k] [IsAlgClosed k]
     [Fintype ι] [DecidableEq ι] (N : Matrix ι ι k) (c : k) :
     (1 - c • N).det = (N.charpoly.roots.map fun x : k ↦ 1 - c * x).prod := by
   -- Evaluate the polynomial `1 + c X` at `-N` and at `-x`.
@@ -115,7 +117,7 @@ lemma New.det_one_sub_smul_eq_prod_roots_of_isAlgClosed {k ι : Type*} [Field k]
 
 /-- For a complex square matrix N and a complex number c, det (1 − c N) is the product of 1 − c x
 over the roots x of the characteristic polynomial of N, counted with multiplicity. -/
-lemma New.det_one_sub_smul_eq_prod_roots {ι : Type*} [Fintype ι] [DecidableEq ι] (N : Matrix ι ι ℂ)
+lemma MatrixAlgebra.det_one_sub_smul_eq_prod_roots {ι : Type*} [Fintype ι] [DecidableEq ι] (N : Matrix ι ι ℂ)
     (c : ℂ) :
     (1 - c • N).det = (N.charpoly.roots.map fun x : ℂ ↦ 1 - c * x).prod :=
   det_one_sub_smul_eq_prod_roots_of_isAlgClosed N c
@@ -123,7 +125,7 @@ lemma New.det_one_sub_smul_eq_prod_roots {ι : Type*} [Fintype ι] [DecidableEq 
 /-! ## The trace of an idempotent matrix -/
 
 /-- The trace of an idempotent matrix over a field is its rank. -/
-lemma New.trace_eq_rank_of_isIdempotentElem {k n : Type*} [Field k] [Fintype n] [DecidableEq n]
+lemma MatrixAlgebra.trace_eq_rank_of_isIdempotentElem {k n : Type*} [Field k] [Fintype n] [DecidableEq n]
     {p : Matrix n n k} (hp : IsIdempotentElem p) : p.trace = p.rank := by
   -- `p` is a projection, so its trace is the dimension of its range.
   rw [← p.trace_toLin'_eq]
@@ -136,7 +138,7 @@ section CommonEigenvectors
 /-- Sorting by adjacent swaps: let `P` hold for some permutation, and pass from `σ` to `σ * (i j)`
 whenever `j = i + 1` and `f (σ i) < f (σ j)`. Then `P σ` holds for some `σ` with `f ∘ σ`
 non-increasing. -/
-lemma New.exists_antitone_of_swap {α : Type*} {N : ℕ} [LinearOrder α] (f : Fin N → α)
+lemma MatrixAlgebra.exists_antitone_of_swap {α : Type*} {N : ℕ} [LinearOrder α] (f : Fin N → α)
     (P : Equiv.Perm (Fin N) → Prop) (h_exists : ∃ σ : Equiv.Perm (Fin N), P σ)
     (h_swap : ∀ (σ : Equiv.Perm (Fin N)) (i j : Fin N), i ⋖ j → f (σ i) < f (σ j) → P σ →
       P (σ * Equiv.swap i j)) :
@@ -161,7 +163,7 @@ variable {k W : Type*} {ι : Sort*} [Field k] [IsAlgClosed k] [AddCommGroup W] [
 over an algebraically closed field, and let `U : Submodule k S` be proper. Then there are scalars
 `χ m` whose joint generalised eigenspace in `S` is not contained in `U` and which are the
 eigenvalues of a common non-zero eigenvector in `S`. -/
-lemma New.exists_eigenvector_of_commute (hS : ∀ m : ι, ∀ x ∈ S, φ m x ∈ S)
+lemma MatrixAlgebra.exists_eigenvector_of_commute (hS : ∀ m : ι, ∀ x ∈ S, φ m x ∈ S)
     (h_comm : ∀ m n : ι, ∀ x ∈ S, φ m (φ n x) = φ n (φ m x)) {U : Submodule k S} (hU_ne : U ≠ ⊤) :
     ∃ χ : ι → k,
       -- (a) the joint generalised eigenspace of `χ` in `S` is not contained in `U`
@@ -195,7 +197,7 @@ lemma New.exists_eigenvector_of_commute (hS : ∀ m : ι, ∀ x ∈ S, φ m x �
 /-- Let the `φ m` preserve the finite-dimensional subspace `S` and commute on it, over an
 algebraically closed field. If a linear form `l`, non-zero on `S`, satisfies `l ∘ φ m = η m • l`,
 then `S` contains a non-zero common eigenvector with eigenvalues `η m`. -/
-lemma New.exists_eigenvector_of_functional (hS : ∀ m : ι, ∀ x ∈ S, φ m x ∈ S)
+lemma MatrixAlgebra.exists_eigenvector_of_functional (hS : ∀ m : ι, ∀ x ∈ S, φ m x ∈ S)
     (h_comm : ∀ m n : ι, ∀ x ∈ S, φ m (φ n x) = φ n (φ m x)) {η : ι → k} (l : W →ₗ[k] k)
     (hl_ne : ¬S ≤ l.ker) (hl : ∀ (m : ι) (x : W), l (φ m x) = η m * l x) :
     ∃ x ∈ S, x ≠ 0 ∧ ∀ m : ι, φ m x = η m • x := by
@@ -225,7 +227,7 @@ lemma New.exists_eigenvector_of_functional (hS : ∀ m : ι, ∀ x ∈ S, φ m x
 algebraically closed field, with Φ[s]Φ(L) = Φ(Ls). Suppose that the Φ[s] commute and have no
 non-zero joint eigenvector with eigenvalues η_s. Then some finitely supported family of scalars
 (c_L) has ∑ c_L ∏_{s∈L} η_s = 1 and ∑ c_L Φ(L) = 0. -/
-lemma New.Variety.exists_words_comb_eq_zero [Module.Finite k W] {α : Type*}
+lemma MatrixAlgebra.Variety.exists_words_comb_eq_zero [Module.Finite k W] {α : Type*}
     (Φ : List α → End k W) (mul_word : ∀ (s : α) (L : List α), Φ [s] * Φ L = Φ (L ++ [s]))
     (h_comm : ∀ s t : α, Commute (Φ [s]) (Φ [t])) {η : α → k}
     (no_eigen : ∀ x : W, (∀ s : α, Φ [s] x = η s • x) → x = 0) :
@@ -257,7 +259,7 @@ lemma New.Variety.exists_words_comb_eq_zero [Module.Finite k W] {α : Type*}
 /-- A representation `ρ` of a commutative monoid over an algebraically closed field has a common
 eigenvector in every non-zero finite-dimensional invariant subspace `S`, and its eigenvalues form
 a character. -/
-lemma New.exists_eigencharacter_of_ne_bot {M : Type*} [CommMonoid M] (ρ : M →* End k W)
+lemma MatrixAlgebra.exists_eigencharacter_of_ne_bot {M : Type*} [CommMonoid M] (ρ : M →* End k W)
     (hS : ∀ m : M, ∀ x ∈ S, ρ m x ∈ S) (hS_ne : S ≠ ⊥) :
     ∃ χ : M →* k, ∃ x ∈ S, x ≠ 0 ∧ ∀ m : M, ρ m x = χ m • x := by
   have comm (m n : M) : ∀ x ∈ S, ρ m (ρ n x) = ρ n (ρ m x) := by
@@ -270,9 +272,9 @@ lemma New.exists_eigencharacter_of_ne_bot {M : Type*} [CommMonoid M] (ρ : M →
   exact ⟨{ toFun := χ, map_one' := (smul_left_inj x_ne).1 (by simp [← eigen]), map_mul' := χ_mul },
     x, x_mem, x_ne, eigen⟩
 
-/-- The form of `New.exists_eigencharacter_of_ne_bot` for a subspace `S` that is not contained in
+/-- The form of `MatrixAlgebra.exists_eigencharacter_of_ne_bot` for a subspace `S` that is not contained in
 the zero subspace. -/
-lemma New.exists_eigencharacter {M : Type*} [CommMonoid M] (ρ : M →* End k W)
+lemma MatrixAlgebra.exists_eigencharacter {M : Type*} [CommMonoid M] (ρ : M →* End k W)
     (hS : ∀ m : M, ∀ x ∈ S, ρ m x ∈ S) (hS_ne : ¬S ≤ ⊥) :
     ∃ χ : M →* k, ∃ x ∈ S, x ≠ 0 ∧ ∀ m : M, ρ m x = χ m • x :=
   exists_eigencharacter_of_ne_bot ρ hS (mt le_of_eq hS_ne)
@@ -284,7 +286,7 @@ end CommonEigenvectors
 section EigensystemTransfer
 open Module End LinearMap Submodule
 
-namespace New
+namespace MatrixAlgebra
 
 variable {V V' I I' : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V']
 
@@ -480,7 +482,7 @@ generalised `θ`-eigenspace of the `A (k a)`. Let `Q` be a set of pairs of opera
 `tr (t.2 * s) = c * tr t.1` for all `t` in `Q`, where `c ≠ 0`. Then `A'` has a common eigenvector in
 the image of `A' i` whose system of eigenvalues `Θ` satisfies `Θ ∘ j = θ`, and `Θ a = Θ a'` whenever
 `s * A' a = A' a' * s`. The hypothesis `h_stable` serves to state the trace hypothesis; it follows
-from `hA` by `New.apply_mem_iInf_maxGenEigenspace_of_commute`. -/
+from `hA` by `MatrixAlgebra.apply_mem_iInf_maxGenEigenspace_of_commute`. -/
 lemma exists_eigenvector_of_trace_mul_eq [FiniteDimensional ℂ V] [FiniteDimensional ℂ V']
     {J : Sort*} {A : J → End ℂ V} {A' : I' → End ℂ V'} (hA : ∀ a a' : J, Commute (A a) (A a'))
     (hA' : ∀ a a' : I', Commute (A' a) (A' a')) (k : I → J) (j : I → I') (b : J) (i : I')
@@ -569,7 +571,7 @@ lemma exists_eigenvector_of_trace_mul_eq [FiniteDimensional ℂ V] [FiniteDimens
   have h_extends : Θ ∘ j = θ := funext fun a ↦ (eigval_eq (.inl a) (Θ (j a)) (hΘ (j a))).symm
   exact ⟨Θ, (y * A' i) v, y v, h_invariant, h_extends, LinearMap.congr_fun (hy i).eq v, hv, hΘ⟩
 
-/-- The form of `New.exists_eigenvector_of_trace_mul_eq` for operators `B a` on a complex vector
+/-- The form of `MatrixAlgebra.exists_eigenvector_of_trace_mul_eq` for operators `B a` on a complex vector
 space `V` that preserve a finite-dimensional subspace `p` and commute on it. Let `A'` be a commuting
 family on a finite-dimensional space `V'` and `s` an operator on `V'`. Suppose that `B b` has
 non-zero trace on the part in `p` of the joint generalised `θ`-eigenspace of the `B (k a)`. Let `Q`
@@ -578,7 +580,7 @@ left multiplication by the `(B (k a) | p, A' (j a))`. Suppose that `tr (t.2 * s)
 all `t` in `Q`, where `c ≠ 0`. Then `A'` has a common eigenvector in the image of `A' i` whose
 system of eigenvalues `Θ` satisfies `Θ ∘ j = θ`, and `Θ a = Θ a'` whenever `s * A' a = A' a' * s`.
 The hypothesis `h_stable` serves to state the trace hypothesis; it follows from `hB_comm` by
-`New.apply_mem_inf_iInf_maxGenEigenspace_of_commute_restrict`. -/
+`MatrixAlgebra.apply_mem_inf_iInf_maxGenEigenspace_of_commute_restrict`. -/
 lemma exists_eigenvector_of_trace_identity {p : Submodule ℂ V} [FiniteDimensional ℂ p]
     [FiniteDimensional ℂ V'] {J : Sort*} {B : J → End ℂ V} {A' : I' → End ℂ V'}
     (hB_maps : ∀ a : J, ∀ v ∈ p, B a v ∈ p)
@@ -605,7 +607,7 @@ lemma exists_eigenvector_of_trace_identity {p : Submodule ℂ V} [FiniteDimensio
     (trace_restrict_iInf_maxGenEigenspace_ne_zero (fun a ↦ hB_maps (k a)) (hB_maps b) θ h_stable
       h_trace_ne hU_stable) hc hQ_mem hQ_trace hQ_stable
 
-end New
+end MatrixAlgebra
 
 end EigensystemTransfer
 
@@ -617,7 +619,7 @@ question is when the characteristic polynomials of the ρ(w) have coefficients i
 range of `algebraMap B A`.
 -/
 
-namespace New
+namespace MatrixAlgebra
 
 variable {B A n Λ : Type*} [CommRing B] [CommRing A] [Fintype n] [DecidableEq n] [Algebra B A]
   [Ring Λ] [Algebra B Λ] (ρ : Λ →ₐ[B] Matrix n n A)
@@ -725,7 +727,7 @@ lemma charpoly_smul_coeff (a : A) (M : Matrix n n A) (k : ℕ) :
   rw [charpoly_coeff_eq_sum_minors _ _ hm, charpoly_coeff_eq_sum_minors _ _ hm,
     sum_congr rfl h_minor, ← mul_sum, Nat.sub_sub_self hm, mul_left_comm]
 
-end New
+end MatrixAlgebra
 
 /-!
 ## Diagonalisation and Sylvester's law of inertia
@@ -737,7 +739,7 @@ section SylvesterInertia
 
 open Matrix Equiv Int Finset ComplexOrder Module.End
 
-namespace New
+namespace MatrixAlgebra
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {g h : Matrix n n ℂ}
 
@@ -815,6 +817,6 @@ lemma card_sign_fibres_eq_of_conjTranspose_mul {s t : n → ℤˣ}
   obtain ⟨τ, hτ⟩ := sylvester_law_of_inertia h_form
   exact Fintype.card_congr (τ.subtypeEquiv fun i ↦ by rw [hτ])
 
-end New
+end MatrixAlgebra
 
 end SylvesterInertia

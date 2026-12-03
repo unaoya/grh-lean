@@ -11,6 +11,8 @@ public import New.UpperBound.Seesaw.SeesawIdentity
 The seesaw constant scales the Poincaré map before projecting its translates to the good part.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

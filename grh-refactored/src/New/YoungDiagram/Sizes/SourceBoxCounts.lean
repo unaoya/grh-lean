@@ -6,6 +6,8 @@ public import Representations.SchurModule.YoungDiagram.General.ColumnCounts
 
 /-! # Box counts for Weyl tableaux -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 namespace New

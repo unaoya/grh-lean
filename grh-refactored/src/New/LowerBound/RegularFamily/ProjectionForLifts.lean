@@ -16,6 +16,8 @@ Apply the operator estimate to the full space of good lifts and to the line of
 the lifted form of a main pair.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -24,6 +26,7 @@ open FiniteGL
 
 open New Selmer Submodule Data GaloisRep Polynomial Multiset Finset Real
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- Multiplying a pair lift by the nonzero vacuum and derivative scales preserves its line. -/
 lemma New.Selmer.span_normalizedPairLift_eq_span_pairLift {P : Parameters} {D : Data P}
     {pair : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n]
@@ -33,6 +36,7 @@ lemma New.Selmer.span_normalizedPairLift_eq_span_pairLift {P : Parameters} {D : 
   exact span_singleton_smul_eq
     (pair.vacuumScale_pow_mul_pow_rowLengthSum_ne_zero (Fintype.card n)).isUnit _
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- **Splitting, pairs of rank `r`.** Let `ϑ` be a twist and `1 ≤ j ≤ m`. The map `D.goodLift ϑ j`
 is the theta lift, for the data `D.descentPair ϑ j`, of the good forms on the rank `r` space
 `W_j = D.spaceW j`; good forms have principal level at the chosen places and lie in the image of the
@@ -74,6 +78,7 @@ theorem New.Selmer.range_goodLift_le_span_hasLiftHeckePolynomial {P : Parameters
     D.range_tupleIdem_le hc⟩,
     q, hq, h_lifts⟩
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- **Denominator for the space of lifts.** Let the modulus of the twist `ϑ` be auxiliary and its
 ramification at most `twistRamificationAllowance p` (`IsAuxTwist`). Suppose that every Hecke eigensystem `q` of
 good forms on `W_m = D.spaceW D.m` has a main summand for the `j`-th descent pair of the trivial
@@ -108,6 +113,7 @@ lemma New.Selmer.denominatorLe_range_goodLift {P : Parameters} {D : Data P} {p :
   exact ⟨⟨c, (fun w i ↦ q (w, i)), R, D.descentPair TameChar.one j, γ, ζ⟩,
     h_mem, hc, h_lifts, hR, h_char, h_length⟩
 
+open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- **Denominator for the line of a main pair.** Let the modulus of the twist `ϑ` be auxiliary and
 its ramification at most `twistRamificationAllowance p` (`IsAuxTwist`). Let `pair = (ν, z)` be a main pair for `j`
 (`IsMainPair`), with `lValueData` the data of the theta lift of `ν ϑ` from `U(1)` to `U(2 z)` and

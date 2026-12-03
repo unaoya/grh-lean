@@ -16,30 +16,30 @@ of σ and the classical facts on ℘.
 
 ## Main definitions and results
 
-* `New.IsAppellHumbert.theta_eq_zero_iff_mem_lattice`, `New.IsAppellHumbert.deriv_theta_ne_zero`,
-  `New.IsAppellHumbert.thetaSpace_two_eq_span_pair`: a theta function f ≠ 0 for (H, χ) with
+* `ThetaFunction.IsAppellHumbert.theta_eq_zero_iff_mem_lattice`, `ThetaFunction.IsAppellHumbert.deriv_theta_ne_zero`,
+  `ThetaFunction.IsAppellHumbert.thetaSpace_two_eq_span_pair`: a theta function f ≠ 0 for (H, χ) with
   f(0) = 0 has simple zeros exactly on Λ, and ℘f² and f² span the theta functions for (2H, χ²);
-  `New.IsAppellHumbert.thetaSpace_two_eq_span` collects the three.
-* `PeriodPair.σ`, `New.sigma_add_mul_sigma_sub`: for u and v outside Λ,
+  `ThetaFunction.IsAppellHumbert.thetaSpace_two_eq_span` collects the three.
+* `PeriodPair.σ`, `ThetaFunction.sigma_add_mul_sigma_sub`: for u and v outside Λ,
   σ(u + v)σ(u − v) = (℘(v) − ℘(u))σ(u)²σ(v)².
 * `PeriodPair.exists_weierstrassP_eq_of_cubic`: every point of `y² = 4x³ - g₂x - g₃` is
   `(℘ z, ℘' z)`.
-* `New.sigma_two_mul`: the duplication formula `σ(2z) = -℘'(z) σ(z)⁴`.
-* `New.CMLattice d`: a lattice `Λ` with a point `t` of order two such that `℘''(t) = 2` and a
+* `ThetaFunction.sigma_two_mul`: the duplication formula `σ(2z) = -℘'(z) σ(z)⁴`.
+* `ThetaFunction.CMLattice d`: a lattice `Λ` with a point `t` of order two such that `℘''(t) = 2` and a
   square root `a₁` of `12 ℘(t)`. For `d ≠ 0` the lattice is also stable under multiplication by
-  `New.quadInt d`, and neither `ω t` nor `ω̄ t` lies in it, where `ω = New.quadGen d`.
-* `New.exists_lattice_eq_mul_tau`: every lattice is a(ℤτ + ℤ) with τ in the upper half plane.
-* `New.g₂_eq_eisenstein`, `New.g₃_eq_eisenstein`, `New.g₂_pow_three_sub_g₃_sq_eq_discriminant`: g₂,
+  `NumberFields.quadInt d`, and neither `ω t` nor `ω̄ t` lies in it, where `ω = NumberFields.quadGen d`.
+* `ThetaFunction.exists_lattice_eq_mul_tau`: every lattice is a(ℤτ + ℤ) with τ in the upper half plane.
+* `ThetaFunction.g₂_eq_eisenstein`, `ThetaFunction.g₃_eq_eisenstein`, `ThetaFunction.g₂_pow_three_sub_g₃_sq_eq_discriminant`: g₂,
   g₃ and g₂³ − 27 g₃² of that lattice in terms of E₄(τ), E₆(τ) and Δ(τ).
-* `New.exists_lattice_of_g₂_g₃`: conversely, every pair (a, b) with a³ − 27 b² ≠ 0 is (g₂, g₃) of a
+* `ThetaFunction.exists_lattice_of_g₂_g₃`: conversely, every pair (a, b) with a³ − 27 b² ≠ 0 is (g₂, g₃) of a
   lattice (uniformization). The proof finds τ as a zero of a form of weight 12 that tends to 1 at
   the cusp: without a zero, its inverse would be a nonzero modular form of negative weight.
 
 Notions from other files:
-* `New.RealComplexForm.thetaSpace` Λ B χ: the entire f with f(z + l) = χ(l)·exp(B(l, z) + B(l,
-  l)/2)·f(z) for l ∈ Λ. A `New.ThetaTori.LatticeForm Λ` is a form B that carries Λ in its type.
-* `New.RealComplexForm.riemannForm`: the Riemann form of B, E(u, v) = Im(B(u, v) − B(v, u))/(2π).
-* `New.IsAppellHumbert`: Appell–Humbert data: Re B is symmetric, and on Λ one has |χ| = 1 and
+* `MatrixAlgebra.RealComplexForm.thetaSpace` Λ B χ: the entire f with f(z + l) = χ(l)·exp(B(l, z) + B(l,
+  l)/2)·f(z) for l ∈ Λ. A `ThetaFunction.ThetaTori.LatticeForm Λ` is a form B that carries Λ in its type.
+* `MatrixAlgebra.RealComplexForm.riemannForm`: the Riemann form of B, E(u, v) = Im(B(u, v) − B(v, u))/(2π).
+* `ThetaFunction.IsAppellHumbert`: Appell–Humbert data: Re B is symmetric, and on Λ one has |χ| = 1 and
   χ(l + m) = χ(l)χ(m)·exp(πi E(m, l)).
 
 ## Relation to the literature
@@ -51,6 +51,8 @@ modular forms of negative weight. Source: J. Silverman, The Arithmetic of Ellipt
 Advanced Topics (1994), I.5; A. Weil, Elliptic Functions according to Eisenstein and Kronecker
 (1976); for uniformisation, A. Sutherland, 18.783 Lecture 15 (2023), Cor. 15.12.
 -/
+
+open Analysis FormalSeries MatrixAlgebra NumberFields ThetaFunction Weil
 
 @[expose] public section
 
@@ -64,7 +66,7 @@ The sigma function is not defined by the Weierstrass product.
 
 section SigmaFunction
 
-open Complex ComplexConjugate Module Basis PeriodPair Submodule New AddSubgroup Set IsAppellHumbert
+open Complex ComplexConjugate Module Basis PeriodPair Submodule AddSubgroup Set IsAppellHumbert
 
 variable (L : PeriodPair) {m : ℕ} {χ f g : ℂ → ℂ}
 
@@ -92,7 +94,7 @@ this says that multiplication by a is an isogeny of degree N from L to M. -/
 @[simp] def PeriodPair.IsIsogeny (M : PeriodPair) (a : ℂ) (N : ℕ) : Prop :=
   (∀ x ∈ L.lattice, a * x ∈ M.lattice) ∧ a * conj a * L.area = N * M.area
 
-namespace New
+namespace ThetaFunction
 
 @[simp]
 lemma area_pos : 0 < L.area := by
@@ -142,7 +144,7 @@ lemma half_mem_lattice_iff_even (m n : ℤ) :
 variable {L}
 
 open scoped Classical in
-/-- The form H(l, z) = (π/A)·l̄·z and the multiplier `New.sigmaSign` are Appell–Humbert data
+/-- The form H(l, z) = (π/A)·l̄·z and the multiplier `ThetaFunction.sigmaSign` are Appell–Humbert data
 for the lattice. -/
 instance isAppellHumbert_hermitianForm : IsAppellHumbert L.hermitianForm (sigmaSign L) where
   re_symm u v := by simp [field]
@@ -391,7 +393,7 @@ lemma IsAppellHumbert.deriv_theta_ne_zero [IsAppellHumbert L.hermitianForm χ]
   simpa [weierstrassPMulSq_of_mem hz] using
     weierstrassPMulSq_ne_zero hf hf_ne hf_zero (theta_eq_zero_of_mem_lattice hf hf_zero hz)
 
-/-- Let `(H, χ)` be Appell–Humbert data with `H = L.hermitianForm` (see `New.IsAppellHumbert`) and
+/-- Let `(H, χ)` be Appell–Humbert data with `H = L.hermitianForm` (see `ThetaFunction.IsAppellHumbert`) and
 `f ≠ 0` a theta function for them with `f 0 = 0`. The theorem combines three facts: the zeros of `f`
 are the lattice points, they are simple, and `℘ f²` and `f²` span the theta functions for
 `(2 H, χ²)`. -/
@@ -558,19 +560,19 @@ lemma sigma_add_mul_sigma_sub {u v : ℂ} (hu : u ∉ L.lattice) (hv : v ∉ L.l
     mul_right_cancel₀ (pow_ne_zero 2 (mt sigma_eq_zero_iff.1 hv)) (by linear_combination at_v)
   linear_combination -at_u + L.σ u ^ 2 * b_eq + L.σ u ^ 2 * (℘[L] u - ℘[L] v) * at_zero
 
-end New
+end ThetaFunction
 
 end SigmaFunction
 
 /-!
 ## Points of the Weierstrass cubic and derivatives of ℘
 
-* `New.deriv_derivWeierstrassP`: `℘'' = 6 ℘² - g₂/2` off the lattice.
+* `ThetaFunction.deriv_derivWeierstrassP`: `℘'' = 6 ℘² - g₂/2` off the lattice.
 -/
 
 section WeierstrassP
 
-open PeriodPair Set Submodule New IsAppellHumbert
+open PeriodPair Set Submodule IsAppellHumbert
 
 /-- Every complex solution (x, y) of y² = 4x³ − g₂x − g₃ is (℘(z), ℘′(z)) for some z outside the
 lattice of L. -/
@@ -600,18 +602,18 @@ lemma PeriodPair.exists_weierstrassP_eq_of_cubic (L : PeriodPair) (x y : ℂ)
   · exact ⟨-z, by simpa, by simpa, by simp [h_neg]⟩
 
 @[fun_prop]
-lemma New.analyticAt_weierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
+lemma ThetaFunction.analyticAt_weierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
     AnalyticAt ℂ ℘[L] z :=
   L.analyticOnNhd_weierstrassP z hz
 
 @[fun_prop]
-lemma New.analyticAt_derivWeierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
+lemma ThetaFunction.analyticAt_derivWeierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
     AnalyticAt ℂ ℘'[L] z :=
   L.analyticOnNhd_derivWeierstrassP z hz
 
 /-- Duplication formula for the sigma function σ of L: for z outside the lattice,
 σ(2z) = −℘′(z)·σ(z)⁴. -/
-lemma New.sigma_two_mul (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
+lemma ThetaFunction.sigma_two_mul (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
     L.σ (2 * z) = -℘'[L] z * L.σ z ^ 4 := by
   -- Differentiate `σ (z + v) σ (z - v) = (℘ v - ℘ z) (σ z)² (σ v)²` in `v`, at `v = z`. As
   -- `σ 0 = 0`, `σ' 0 = 1` and `℘ v - ℘ z` vanishes there, one term is left on each side.
@@ -623,14 +625,14 @@ lemma New.sigma_two_mul (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
   rw [two_mul]
   linear_combination -key
 
-lemma New.derivWeierstrassP_eq_zero_iff (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
+lemma ThetaFunction.derivWeierstrassP_eq_zero_iff (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
     ℘'[L] z = 0 ↔ z + z ∈ L.lattice := by
   rw [← sigma_eq_zero_iff (L := L), ← two_mul, sigma_two_mul L hz]
   simp [hz]
 
 /-- The second derivative of the Weierstrass function ℘ of L: for z outside the lattice,
 ℘′′(z) = 6℘(z)² − g₂/2. -/
-lemma New.deriv_derivWeierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
+lemma ThetaFunction.deriv_derivWeierstrassP (L : PeriodPair) {z : ℂ} (hz : z ∉ L.lattice) :
     deriv ℘'[L] z = 6 * ℘[L] z ^ 2 - L.g₂ / 2 := by
   have h_open : IsOpen (L.lattice : Set ℂ)ᶜ := L.isClosed_lattice.isOpen_compl
   -- Differentiate `℘' ^ 2 = 4 ℘ ^ 3 - g₂ ℘ - g₃`; where `℘'` is not zero, divide by `2 ℘'`.
@@ -659,7 +661,7 @@ end WeierstrassP
 /-!
 ## Lattices with complex multiplication and their coordinates
 
-* `New.CMLattice.translatedX`, `New.CMLattice.translatedY`: the coordinates
+* `ThetaFunction.CMLattice.translatedX`, `ThetaFunction.CMLattice.translatedY`: the coordinates
   `x = ℘(z + t) - ℘(t)` and `y = (℘'(z + t) - a₁ x) / 2`.
 -/
 
@@ -667,7 +669,7 @@ section CMLatticeDefs
 
 open Complex PeriodPair ComplexConjugate NumberField
 
-namespace New
+namespace ThetaFunction
 
 /-! ### Taylor series -/
 
@@ -748,14 +750,14 @@ lemma translatedY_zero : C.translatedY 0 = 0 := by
 
 end CMLattice
 
-end New
+end ThetaFunction
 
 end CMLatticeDefs
 
 /-!
 ## The invariants g₂, g₃, Δ and lattices with given invariants
 
-* `New.weierstrass_disc_ne_zero`: g₂³ − 27 g₃² ≠ 0, because Δ has no zero.
+* `ThetaFunction.weierstrass_disc_ne_zero`: g₂³ − 27 g₃² ≠ 0, because Δ has no zero.
 -/
 
 section LatticeInvariants
@@ -763,7 +765,7 @@ section LatticeInvariants
 open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries PeriodPair Real Complex
 open scoped MatrixGroups
 
-namespace New
+namespace ThetaFunction
 
 /-- The area of the period parallelogram is |ω₂|²·|Im(ω₁/ω₂)|. -/
 lemma area_eq_norm_sq_mul_abs_im (L : PeriodPair) :
@@ -955,7 +957,7 @@ lemma exists_lattice_of_g₂_g₃ {a b : ℂ} (h_ne : a ^ 3 - 27 * b ^ 2 ≠ 0) 
     rw [h_zero, mul_right_comm, div_mul_cancel₀ _ h_ne]
   exact exists_lattice_of_E₄_cube_mul_eq h_ne h_disc
 
-end New
+end ThetaFunction
 
 end LatticeInvariants
 

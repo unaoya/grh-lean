@@ -4,11 +4,13 @@ public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 
 /-! # Partner places at powers of a prime -/
 
+open ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open Nat
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 /-- The partner `-p ^ e τ` of an infinite place `τ` of `E`. Here `P` fixes the prime `d` and the
 modulus `q₀`, and `E = P.E s` is `K = ℚ(√-d)` with a root of unity of order `q₁ = P.q₁ s` adjoined,
@@ -18,4 +20,4 @@ place of the class of `-p ^ e` modulo `q₁` (the identity if this class is not 
 noncomputable def partner (P : Parameters) (s p e : ℕ) (τ : P.Φ s) : P.Φ s :=
   P.placeOfInt s (-p ^ e) * τ
 
-end New.Parameters
+end CyclotomicTower.Parameters

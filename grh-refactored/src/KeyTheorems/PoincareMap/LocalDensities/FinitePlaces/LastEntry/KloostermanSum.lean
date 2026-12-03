@@ -5,7 +5,7 @@ public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.BesselVector
 /-!
 # The orbital integral at the finite places is a Kloosterman sum
 
-Let `𝖴` be the unipotent group `New.Shape.Form.besselU` over a finite place, or a product of finite
+Let `𝖴` be the unipotent group `MatrixAlgebra.Shape.Form.besselU` over a finite place, or a product of finite
 places, let `K(M)` be the principal congruence subgroup of a level `M`, and let `ψ_𝖴` be the
 character of `𝖴`. The finite Bessel function `χ` is `ψ_𝖴(u)` on `u K(M)` and zero off `𝖴 K(M)`.
 
@@ -16,7 +16,7 @@ character of `𝖴`. The finite Bessel function `χ` is `ψ_𝖴(u)` on `u K(M)`
   the Kloosterman sum of `x` at `s = a b⁻¹`.
 
 Notions from other files:
-* `New.Shape.Form.splitGram`: the Gram matrix of `𝔰.ϱ` hyperbolic planes and a middle space with
+* `MatrixAlgebra.Shape.Form.splitGram`: the Gram matrix of `𝔰.ϱ` hyperbolic planes and a middle space with
   Gram matrix `T`. The group `T.G` is its unitary group.
 * `PoincareMap.Floors.PlaceData ι T (m + 1)`: the data of a place. They include the level `M = F.levelUnit`
   and a basis of the middle space made of `m + 2` hyperbolic pairs and orthonormal vectors indexed
@@ -35,9 +35,11 @@ Source: new. Part of the proof of the Poincaré map estimate, shown for this pro
 See `KeyTheorems.PoincareMap.MainTerm.OpenCellMoment` for related work.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -75,7 +77,7 @@ lemma PoincareMap.inv_mul_out_coe_mem {G : Type*} [Group G] (J : Subgroup G) (y 
   QuotientGroup.eq.1 (y : G ⧸ J).out_eq'.symm
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open IntegralPlace PlaceData
 

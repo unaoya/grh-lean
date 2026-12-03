@@ -7,36 +7,36 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 /-!
 # Fock pairing, Hermitian norm and Cartan products for the Gram matrix of the Weyl kernel
 
-This file uses the Fock pairing `⟨P, Q⟩ = P(∂) Q (0)` (`New.fockPairing`) and Schur's lemma to show
-that the Gram matrix `G = New.weylGram` times the matrix of the Fock pairings of the basis
-`b_i = New.nablaBasis` (products of minors) of the semi-invariants `New.nablaFamily` is the hook
-number `New.hookNumber κ N = ⟨f, f⟩`, the Fock pairing of `f = New.highestPoly` with itself.
+This file uses the Fock pairing `⟨P, Q⟩ = P(∂) Q (0)` (`FormalSeries.fockPairing`) and Schur's lemma to show
+that the Gram matrix `G = SchurModule.weylGram` times the matrix of the Fock pairings of the basis
+`b_i = SchurModule.nablaBasis` (products of minors) of the semi-invariants `SchurModule.nablaFamily` is the hook
+number `SchurModule.hookNumber κ N = ⟨f, f⟩`, the Fock pairing of `f = SchurModule.highestPoly` with itself.
 It treats weights with one row at each place. It defines the squared
-norm `New.weylNormSq ξ = re (ξ* G ξ)` and builds a tight frame of integral vectors. It shows that
+norm `SchurModule.weylNormSq ξ = re (ξ* G ξ)` and builds a tight frame of integral vectors. It shows that
 this norm is submultiplicative under Cartan multiplication of polynomials of weights `κ` and `κ'`,
-and defines the products of determinants `New.pairedDetProd`.
+and defines the products of determinants `SchurModule.pairedDetProd`.
 
 ## Main definitions and results
 
-* `New.weylGram_mul_fockPairing`, `New.fockPairing_toPoly_nablaBasis`: by Schur's lemma, `G` times
-  the matrix of the Fock pairings `⟨b_i, b_j⟩` is the hook number `New.hookNumber`.
-* `New.GL.comulMatrix`: the matrix `C`, in the bases `New.nablaBasis`, of multiplication of
+* `SchurModule.weylGram_mul_fockPairing`, `SchurModule.fockPairing_toPoly_nablaBasis`: by Schur's lemma, `G` times
+  the matrix of the Fock pairings `⟨b_i, b_j⟩` is the hook number `SchurModule.hookNumber`.
+* `SchurModule.GL.comulMatrix`: the matrix `C`, in the bases `SchurModule.nablaBasis`, of multiplication of
   polynomials of weights `κ` and `κ'` into those of weight `κ + κ'`;
-  `New.GL.vecMul_comulMatrix_eq_iff`: acting on row vectors, `C` multiplies polynomials;
-  `New.GL.comulMatrix_mulVec_weylEval`: acting on columns, it sends an evaluation vector to a tensor
+  `SchurModule.GL.vecMul_comulMatrix_eq_iff`: acting on row vectors, `C` multiplies polynomials;
+  `SchurModule.GL.comulMatrix_mulVec_weylEval`: acting on columns, it sends an evaluation vector to a tensor
   product of two.
-* `New.GL.comulMatrix_isometry`, `New.GL.comulMatrix_equivariant`, `New.GL.hasLeftInv_comulMatrix`:
+* `SchurModule.GL.comulMatrix_isometry`, `SchurModule.GL.comulMatrix_equivariant`, `SchurModule.GL.hasLeftInv_comulMatrix`:
   `C` is an isometry for the Gram matrices, intertwines the Schur matrices, and has a left inverse
   over `ℤ`.
 
 Notions from other files:
-* `New.WeylIndexFamily n κ`: families that choose, for each place `τ`, a standard filling with rows
+* `SchurModule.WeylIndexFamily n κ`: families that choose, for each place `τ`, a standard filling with rows
   `n τ`; they index the basis `b_i`.
-* `New.schur κ z`: the Schur matrix `S_κ(z)` of matrices `z τ` of size `n' τ × n τ`. Row `i`
+* `SchurModule.schur κ z`: the Schur matrix `S_κ(z)` of matrices `z τ` of size `n' τ × n τ`. Row `i`
   holds the coordinates of `b'_i(z y)` in the products `b_j(y) · ∏_τ det(y_τ)^{d_τ}`, where `b'` is
-  the basis for the rows `n'` and `d = New.schurDetExp n n' κ`.
-* `New.mem_range_scalar_of_commute_schur` (`Lib.GLn.SchurModule.WeylKernel`): Schur's lemma, a
-  matrix that commutes with `New.schur κ g` for all unitary `g` is scalar.
+  the basis for the rows `n'` and `d = MatrixAlgebra.schurDetExp n n' κ`.
+* `SchurModule.mem_range_scalar_of_commute_schur` (`Lib.GLn.SchurModule.WeylKernel`): Schur's lemma, a
+  matrix that commutes with `SchurModule.schur κ g` for all unitary `g` is scalar.
 
 ## Relation to the literature
 
@@ -47,15 +47,17 @@ Known; see `AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm` and `Au
 ## The Fock form and the Gram matrix
 
 A vector `ξ` pairs with a polynomial `P = ∑ c_k b_k` in two ways, by `ξ(P) = ∑ ξ_k c_k` and by the
-Fock pairing `⟨ξ̂, P⟩` with `ξ̂ = New.toPoly n κ ξ`. By Schur's lemma the two are proportional, and
+Fock pairing `⟨ξ̂, P⟩` with `ξ̂ = SchurModule.toPoly n κ ξ`. By Schur's lemma the two are proportional, and
 the factor is the hook number.
 -/
+
+open Analysis FormalSeries MatrixAlgebra SchurModule
 
 @[expose] public section
 
 section FockForm
 
-namespace New
+namespace SchurModule
 
 open MvPolynomial «GL» Fintype Finset Matrix
 
@@ -190,7 +192,7 @@ lemma hookScaledTensorCoords_spec (v : ColumnFilling n κ → ℤ) :
   rw [hookScaledTensorCoords, mulVec_mulVec, nablaFockPairingMatrix, weylGram_mul_fockPairing,
     smul_mulVec, one_mulVec]
 
-end New
+end SchurModule
 
 end FockForm
 
@@ -203,7 +205,7 @@ monomials in the first columns `z_τ` of variables.
 
 section OneRow
 
-namespace New
+namespace SchurModule
 
 open MvPolynomial Finset Matrix Nat
 
@@ -261,22 +263,22 @@ lemma hookNumber_one_row [DecidableEq Φ] {N : Φ → ℕ} (hN : ∀ τ : Φ, 1 
 
 variable [DecidableEq Φ] [Field R] [CharZero R]
 
-end New
+end SchurModule
 
 end OneRow
 
 /-!
 ## The Hermitian norm
 
-* `New.weylNormSq`: the squared norm `re (ξ* G ξ)` of a complex coordinate vector `ξ`.
-* `New.GL.weylNormSq_weylEval_permArray`: the evaluation vector `New.weylEval` at the permutation
+* `SchurModule.weylNormSq`: the squared norm `re (ξ* G ξ)` of a complex coordinate vector `ξ`.
+* `SchurModule.GL.weylNormSq_weylEval_permArray`: the evaluation vector `SchurModule.weylEval` at the permutation
   array of enumerations of the rows has norm `1`.
-* `New.GL.tightFrameVector` and `New.GL.tightFrameVector_spec`: the hook number times the orthogonal projections of the basis tensors
-  to the Weyl module form a tight frame of integral vectors; `New.GL.card_columnFilling_le` bounds
+* `SchurModule.GL.tightFrameVector` and `SchurModule.GL.tightFrameVector_spec`: the hook number times the orthogonal projections of the basis tensors
+  to the Weyl module form a tight frame of integral vectors; `SchurModule.GL.card_columnFilling_le` bounds
   the number of basis tensors.
 -/
 
-namespace New
+namespace SchurModule
 
 open MvPolynomial Matrix Complex ComplexOrder
 
@@ -304,6 +306,7 @@ lemma weylNormSq_comp_smul {F : Type*} [FunLike F ℂ ℂ] [MulHomClass F ℂ �
   rw [h_comp, weylNormSq_smul]
 
 namespace «GL»
+open MatrixAlgebra.GL
 
 /-- As a complex number, the squared Gram norm `weylNormSq ξ` is `ξ* G ξ` itself: its imaginary part
 is zero because G is positive semidefinite. -/
@@ -393,7 +396,7 @@ lemma tightFrameVector_spec :
 
 omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- If all ranks are at most `t ≥ 1` and the diagrams have at most `L` boxes in total, there are at
-most `t ^ L` basis tensors (`New.ColumnFilling`). -/
+most `t ^ L` basis tensors (`SchurModule.ColumnFilling`). -/
 lemma card_columnFilling_le {t L : ℕ} (ht : 1 ≤ t) (h_rank : ∀ τ : Φ, rankAt n τ ≤ t)
     (h_degree : ∑ τ : Φ, ∑ h ∈ Finset.range (rankAt n τ), h * κ τ h ≤ L) :
     Nat.card (ColumnFilling n κ) ≤ t ^ L := by
@@ -431,12 +434,12 @@ lemma hookScaledPolyCoords_spec {f : MatrixPoly (Sigma n) R} (hf : f ∈ nablaFa
 
 end «GL»
 
-end New
+end SchurModule
 
 /-!
 ## Cartan multiplication and norms of products
 
-`New.WeylIndexFamily n κ` indexes the basis, and `New.weylEval n κ y` is the vector of values of the
+`SchurModule.WeylIndexFamily n κ` indexes the basis, and `SchurModule.weylEval n κ y` is the vector of values of the
 basis at `y`. The tensor product `(p, q) ↦ a p * b q` is written `(vecMulVec b a).vec`, since
 `Matrix.vec` swaps the two indices.
 -/
@@ -445,7 +448,8 @@ section Cartan
 
 open Matrix Kronecker SetLike
 
-namespace New.GL
+namespace SchurModule.GL
+open MatrixAlgebra.GL
 
 variable {Φ R : Type} [CommRing R] [Fintype Φ] [DecidableEq Φ]
   {n : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ κ' : Φ → ℕ → ℕ}
@@ -562,7 +566,7 @@ polynomial of ζ is the product of those of ξ and η, where the polynomial `toP
 Σ_i (Gξ)_i b_i, with G the integer Gram matrix and b_i the basis minor products. Then
 `weylNormSq ζ ≤ weylNormSq ξ * weylNormSq η`, where `weylNormSq ξ` is the real part of ξ* G ξ, the
 squared norm for the positive definite Hermitian form of G. -/
-lemma _root_.New.weylNormSq_le_mul_of_toPoly_eq {ξ : WeylIndexFamily n κ → ℂ}
+lemma _root_.SchurModule.weylNormSq_le_mul_of_toPoly_eq {ξ : WeylIndexFamily n κ → ℂ}
     {η : WeylIndexFamily n κ' → ℂ} {ζ : WeylIndexFamily n (κ + κ') → ℂ}
     (h_toPoly_eq : toPoly n (κ + κ') ζ = toPoly n κ ξ * toPoly n κ' η) :
     weylNormSq ζ ≤ weylNormSq ξ * weylNormSq η := by
@@ -593,18 +597,18 @@ lemma _root_.New.weylNormSq_le_mul_of_toPoly_eq {ξ : WeylIndexFamily n κ → �
   -- Cancel one factor `weylNormSq ζ`; if it is not positive, the right side is still nonnegative.
   nlinarith [mul_nonneg (weylNormSq_nonneg ξ) (weylNormSq_nonneg η)]
 
-end New.GL
+end SchurModule.GL
 
 end Cartan
 
 /-!
 ## Products of determinants
 
-* `New.pairedDetProd`: the product of the determinants `det (η τ k * Y τ)`, with one matrix `Y τ`
+* `SchurModule.pairedDetProd`: the product of the determinants `det (η τ k * Y τ)`, with one matrix `Y τ`
   for each `τ : Φ`.
 -/
 
-namespace New
+namespace SchurModule
 
 open Matrix
 
@@ -617,18 +621,18 @@ complex a×n matrices η_{τk}. -/
 noncomputable def pairedDetProd : S :=
   ∏ τ : Φ, ∏ k : ι τ, ((η τ k).map (algebraMap ℂ S) * of (Y τ)).det
 
-end New
+end SchurModule
 
 /-!
 ## Duality for Gram norms
 
 For an automorphism `σ` of `ℂ`, we bound the values at `σ ∘ v` of the Gram norm
-`ξ ↦ √(weylNormSq ξ)`, where `New.weylNormSq ξ` is the real part of `ξ* G ξ` for the integer Gram
-matrix `G`. The coordinates are indexed by `New.WeylIndex n κ`: families, one for each `τ : T`, of
+`ξ ↦ √(weylNormSq ξ)`, where `SchurModule.weylNormSq ξ` is the real part of `ξ* G ξ` for the integer Gram
+matrix `G`. The coordinates are indexed by `SchurModule.WeylIndex n κ`: families, one for each `τ : T`, of
 basis tableaux with entries indexed by `n` and column multiplicities `κ τ`.
 -/
 
-namespace New
+namespace SchurModule
 
 open Matrix «GL»
 
@@ -677,4 +681,4 @@ lemma sqrt_weylNormSq_sum_le {α : Type*} (s : Finset α) (f : α → WeylIndex 
   calc ‖σ (c ⬝ᵥ ∑ a ∈ s, f a)‖ = ‖∑ a ∈ s, σ (c ⬝ᵥ f a)‖ := by rw [dotProduct_sum, map_sum]
     _ ≤ ∑ a ∈ s, √(weylNormSq (σ ∘ f a)) := norm_sum_le_of_le s fun a _ ↦ hc (f a)
 
-end New
+end SchurModule

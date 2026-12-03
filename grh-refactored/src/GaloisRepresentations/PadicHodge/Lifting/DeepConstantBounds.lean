@@ -14,11 +14,14 @@ Source: new. Colength of the constants with depth conditions, part of the local 
 proof.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 section FewLowJumps
 
-namespace New.Lift.KummerChart.PairingSide
+namespace PadicHodge.Lift.KummerChart.PairingSide
+open ClassField.Lift NumberFields.Lift
 
 open Submodule Finset JumpLattice Period Int
 
@@ -375,6 +378,6 @@ lemma relLength_deepConstants_le (c' : ℕ → ℤ → ℤ) (hk : k.IsUnramified
 
 end DeepConstants
 
-end New.Lift.KummerChart.PairingSide
+end PadicHodge.Lift.KummerChart.PairingSide
 
 end FewLowJumps

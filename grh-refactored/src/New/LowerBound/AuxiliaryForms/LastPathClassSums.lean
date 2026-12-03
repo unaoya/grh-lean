@@ -3,6 +3,8 @@ module
 public import New.LowerBound.AuxiliaryForms.LastPathData
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists

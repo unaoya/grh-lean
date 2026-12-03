@@ -7,25 +7,25 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
 /-!
 # Maximal compact subgroup, block diagonal matrices and equivariance of minors
 
-For signs `ε`, let `J = New.signMatrix ε`. `New.USign ε` is the unitary group of `J`,
-`New.maxCompactU ε` is its subgroup of unitary matrices, `New.blockDiagAlg ε` is the algebra of
-matrices that commute with `J`, and `New.blockDiagPart ε x` is the block diagonal part of `x`.
+For signs `ε`, let `J = MatrixAlgebra.signMatrix ε`. `MatrixAlgebra.USign ε` is the unitary group of `J`,
+`MatrixAlgebra.maxCompactU ε` is its subgroup of unitary matrices, `NumberFields.blockDiagAlg ε` is the algebra of
+matrices that commute with `J`, and `MatrixAlgebra.blockDiagPart ε x` is the block diagonal part of `x`.
 
 ## Main definitions and results
 
-* `New.mem_blockDiagAlg`, `New.blockDiagPart_eq`: `New.blockDiagAlg ε` consists of the block
-  diagonal matrices, and `New.blockDiagPart ε x` is `(x + J * x * J) / 2`.
-* `New.mem_maxCompactU`: an element of the group is unitary exactly when it is block diagonal.
-* `New.fderiv_eq_on_blockDiagAlg`: a complex derivative at `1` is determined on `New.blockDiagAlg ε`
-  by the derivatives along one-parameter subgroups of `New.maxCompactU ε`.
-* `New.IsKDominant.weightMinors_mul_borel`, `New.IsKDominant.weightMinors_oppBorel_mul`: let `o` be
-  an injective order, `w` dominant within each block of `ε` (`New.IsKDominant`), `x` invertible and
-  `b` invertible and block diagonal (`New.blockDiagAlg ε`). Multiplying `x` on the right by an upper
+* `DiscreteSeries.mem_blockDiagAlg`, `MatrixAlgebra.blockDiagPart_eq`: `NumberFields.blockDiagAlg ε` consists of the block
+  diagonal matrices, and `MatrixAlgebra.blockDiagPart ε x` is `(x + J * x * J) / 2`.
+* `DiscreteSeries.mem_maxCompactU`: an element of the group is unitary exactly when it is block diagonal.
+* `DiscreteSeries.fderiv_eq_on_blockDiagAlg`: a complex derivative at `1` is determined on `NumberFields.blockDiagAlg ε`
+  by the derivatives along one-parameter subgroups of `MatrixAlgebra.maxCompactU ε`.
+* `DiscreteSeries.IsKDominant.weightMinors_mul_borel`, `DiscreteSeries.IsKDominant.weightMinors_oppBorel_mul`: let `o` be
+  an injective order, `w` dominant within each block of `ε` (`DiscreteSeries.IsKDominant`), `x` invertible and
+  `b` invertible and block diagonal (`NumberFields.blockDiagAlg ε`). Multiplying `x` on the right by an upper
   triangular `b`, or on the left by a lower triangular `b`, multiplies `weightMinors w x` by
   `diagChar w b`.
 
 Notions from other files:
-* `New.weightMinors w g`: the coefficient of a highest vector of weight `w`, that is the product
+* `MatrixAlgebra.weightMinors w g`: the coefficient of a highest vector of weight `w`, that is the product
   over all integers `t` of the principal minor of `g` on `{i | t ≤ w i}`, each factor with `t ≤ 0`
   divided by `det g`.
 
@@ -34,9 +34,16 @@ Notions from other files:
 Known; see `Representations.DiscreteSeries.HighestWeightCoefficients.HighestVectorExtension` for sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace MatrixAlgebra.maxCompactU
+end MatrixAlgebra.maxCompactU
+namespace NumberFields.blockDiagAlg
+end NumberFields.blockDiagAlg
+
 @[expose] public section
 
-namespace New
+namespace DiscreteSeries
 
 section MaximalCompact
 
@@ -44,14 +51,16 @@ open Matrix MeasureTheory Measure DiscreteSeries NormedSpace Norms.L2Operator
 
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ}
 
-theorem DiscreteSeries.mem_blockDiagAlg_iff_commute {x : Matrix n n ℂ} :
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
+theorem mem_blockDiagAlg_iff_commute {x : Matrix n n ℂ} :
     x ∈ blockDiagAlg ε ↔ Commute (signMatrix ε) x := by
   simp [blockDiagAlg, Subalgebra.mem_centralizer_iff, commute_iff_eq]
 
-theorem DiscreteSeries.diagonal_mem_blockDiagAlg (d : n → ℂ) : diagonal d ∈ blockDiagAlg ε :=
+open Analysis.DiscreteSeries MatrixAlgebra.DiscreteSeries in
+theorem diagonal_mem_blockDiagAlg (d : n → ℂ) : diagonal d ∈ blockDiagAlg ε :=
   mem_blockDiagAlg_iff_commute.mpr (commute_diagonal _ d)
 
-/-- A matrix lies in `New.blockDiagAlg ε` exactly when its entry at `(i, j)` vanishes whenever
+/-- A matrix lies in `NumberFields.blockDiagAlg ε` exactly when its entry at `(i, j)` vanishes whenever
 `ε i ≠ ε j`. -/
 @[local simp]
 theorem mem_blockDiagAlg {x : Matrix n n ℂ} :
@@ -66,9 +75,10 @@ theorem mem_blockDiagAlg_one {x : Matrix n n ℂ} : x ∈ blockDiagAlg 1 := by s
 theorem blockDiagPart_mem (x : Matrix n n ℂ) : blockDiagPart ε x ∈ blockDiagAlg ε :=
   mem_blockDiagAlg.mpr fun i j h_sign ↦ by simp [blockDiagPart, h_sign]
 
-/-- The matrix inverse of an element `k` of `New.maxCompactU ε`, the group of unitary matrices in
+open MatrixAlgebra.maxCompactU in
+/-- The matrix inverse of an element `k` of `MatrixAlgebra.maxCompactU ε`, the group of unitary matrices in
 `U(diag ε)`, is its conjugate transpose. -/
-theorem maxCompactU.coe_inv (k : maxCompactU ε) :
+theorem _root_.MatrixAlgebra.maxCompactU.coe_inv (k : maxCompactU ε) :
     (k : Matrix n n ℂ)⁻¹ = (k : Matrix n n ℂ)ᴴ := by
   let k' : U (1 : Matrix n n ℂ) := ⟨k, Subgroup.mem_subgroupOf.mp k.prop⟩
   exact inv_eq_left_inv (mem_unitaryGroup_iff'.mp (U_one_mem_unitaryGroup k'))
@@ -87,7 +97,7 @@ theorem conjTranspose_mul_self_eq_one_iff_commute {J A : Matrix n n ℂ} (h_invo
       _ = Aᴴ * J * A * J := by rw [← h_comm.eq, ← Matrix.mul_assoc]
       _ = 1 := by rw [h_form, h_invol]
 
-/-- An element `g` of `U(diag ε)` lies in the subgroup `New.maxCompactU ε` of unitary matrices
+/-- An element `g` of `U(diag ε)` lies in the subgroup `MatrixAlgebra.maxCompactU ε` of unitary matrices
 exactly when it is block diagonal, that is, commutes with `signMatrix ε`. -/
 theorem mem_maxCompactU {g : U (signMatrix ε)} :
     g ∈ maxCompactU ε ↔ (g : Matrix n n ℂ) ∈ blockDiagAlg ε := by
@@ -96,8 +106,8 @@ theorem mem_maxCompactU {g : U (signMatrix ε)} :
 
 /-- Let `Φ` have the complex derivative `D` at `1`, and let `φ` be a complex linear form. If for
 every `Y` in the Lie algebra `unitaryLie (signMatrix ε)` of `U(diag ε)` whose one-parameter group
-`expU (t • Y)` lies in `New.maxCompactU ε` the derivative of `t ↦ Φ (exp (t • Y))` at `0` is `φ Y`,
-then `D` and `φ` agree on the block diagonal matrices `New.blockDiagAlg ε`. -/
+`expU (t • Y)` lies in `MatrixAlgebra.maxCompactU ε` the derivative of `t ↦ Φ (exp (t • Y))` at `0` is `φ Y`,
+then `D` and `φ` agree on the block diagonal matrices `NumberFields.blockDiagAlg ε`. -/
 theorem fderiv_eq_on_blockDiagAlg {Φ : Matrix n n ℂ → ℂ} {D : Matrix n n ℂ →L[ℂ] ℂ}
     (hΦ : HasFDerivAt Φ D 1) (φ : Matrix n n ℂ →ₗ[ℂ] ℂ)
     (h_deriv : ∀ Y : unitaryLie (signMatrix ε),
@@ -134,7 +144,7 @@ noncomputable abbrev diagTorusK (t : n → Circle) : maxCompactU ε :=
 @[fun_prop]
 theorem continuous_diagTorus : Continuous (diagTorus ε) := continuous_U_iff_matrix.mpr (by fun_prop)
 
-/-- The Haar measure `New.haarK ε` on `New.maxCompactU ε` has total mass one. -/
+/-- The Haar measure `DiscreteSeries.haarK ε` on `MatrixAlgebra.maxCompactU ε` has total mass one. -/
 instance : IsProbabilityMeasure (haarK ε) := ⟨haarMeasure_self⟩
 
 deriving instance IsHaarMeasure, IsMulRightInvariant for haarK
@@ -167,8 +177,9 @@ theorem blockDiagPart_mul_right {x : Matrix n n ℂ} (hx : x ∈ blockDiagAlg ε
   simp only [blockDiagPart_eq, Matrix.mul_assoc, (mem_blockDiagAlg_iff_commute.mp hx).eq,
     smul_mul_assoc, add_mul]
 
+open NumberFields.blockDiagAlg in
 @[simp]
-theorem blockDiagAlg.inv_mem {x : Matrix n n ℂ} (hx : x ∈ blockDiagAlg ε) :
+theorem _root_.NumberFields.blockDiagAlg.inv_mem {x : Matrix n n ℂ} (hx : x ∈ blockDiagAlg ε) :
     x⁻¹ ∈ blockDiagAlg ε := by
   rw [mem_blockDiagAlg_iff_commute, ← x.zpow_neg_one]
   exact Matrix.Commute.zpow_right (mem_blockDiagAlg_iff_commute.mp hx) (-1)
@@ -178,11 +189,11 @@ end MaximalCompact
 /-!
 ## Holomorphic functions of a weight and products of minors
 
-`New.IsHolOfWeight ε o u F` says that `F`, a function of a family of elements of `U(diag ε)` indexed
+`DiscreteSeries.IsHolOfWeight ε o u F` says that `F`, a function of a family of elements of `U(diag ε)` indexed
 by `Φ`, extends analytically to the products `h * b` with `b` invertible and triangular for the
-order `o` (`New.IsBorelMatrix`) and block diagonal for optional signs `ε'` (by default `1`, which
-imposes no condition). The extension is `F h` times `∏ τ, New.diagChar (u τ) (b τ)`, where
-`New.diagChar w b = ∏ i, b i i ^ w i`.
+order `o` (`MatrixAlgebra.IsBorelMatrix`) and block diagonal for optional signs `ε'` (by default `1`, which
+imposes no condition). The extension is `F h` times `∏ τ, DiscreteSeries.diagChar (u τ) (b τ)`, where
+`DiscreteSeries.diagChar w b = ∏ i, b i i ^ w i`.
 -/
 
 section MinorEquivariance
@@ -195,7 +206,7 @@ attribute [fun_prop] analyticAt_fst analyticAt_snd analyticAt_weightMinors
   ContinuousLinearMap.analyticAt
 
 /-- A finite linear combination with complex coefficients of functions holomorphic of weight `u` for
-the order `o` is holomorphic of weight `u`. Here `New.IsHolOfWeight ε o u F` says that some `F'` is
+the order `o` is holomorphic of weight `u`. Here `DiscreteSeries.IsHolOfWeight ε o u F` says that some `F'` is
 analytic at every product `g * b`, with each `b τ` invertible and upper triangular for `o`, block
 diagonal for optional signs `ε'` (by default `1`, no condition), and equals
 `(∏ τ, diagChar (u τ) (b τ)) * F g` there, where `diagChar w b = ∏ i, b i i ^ w i`. -/
@@ -210,7 +221,7 @@ theorem IsHolOfWeight.sum {Φ : Type} [Fintype Φ] {u : Φ → n → ℤ} {ι : 
   · simp [Finset.sum_apply, (hf' _ g b hb_borel hb_mem).right, mul_sum, mul_left_comm]
 
 /-- For an injective order `o`, the product of holomorphic functions of weights `u` and `v` is
-holomorphic of weight `u + v`. Here `New.IsHolOfWeight ε o u F` says that some `F'` is analytic at
+holomorphic of weight `u + v`. Here `DiscreteSeries.IsHolOfWeight ε o u F` says that some `F'` is analytic at
 every product `h * b`, with each `b τ` invertible and upper triangular for `o`, block diagonal for
 optional signs `ε'` (by default `1`, no condition), and equals `(∏ τ, diagChar (u τ) (b τ)) * F h`
 there, where `diagChar w b = ∏ i, b i i ^ w i`. -/
@@ -231,11 +242,11 @@ theorem IsHolOfWeight.mul {Φ : Type} [Fintype Φ] {u v : Φ → n → ℤ} {F G
   ring
 
 
-/-- Let `o` be injective and `w` dominant within each block of `ε` (`New.IsKDominant ε o w`:
+/-- Let `o` be injective and `w` dominant within each block of `ε` (`DiscreteSeries.IsKDominant ε o w`:
 `w j ≤ w i` whenever `ε i = ε j` and `o i < o j`). Here `weightMinors w g` is the product over
 integers `t` of the principal minor of `g` on `{i | t ≤ w i}`, divided by `det g` when `t ≤ 0`.
 Right multiplication of an invertible `x` by an invertible block diagonal `b`, upper triangular for
-`o` (`New.IsBorelMatrix o b`), multiplies `weightMinors w x` by
+`o` (`MatrixAlgebra.IsBorelMatrix o b`), multiplies `weightMinors w x` by
 `diagChar w b = ∏ i, b i i ^ w i`. -/
 theorem IsKDominant.weightMinors_mul_borel (ho : o.Injective) (hw : IsKDominant ε o w)
     {x b : Matrix n n ℂ} (hx : x.det ≠ 0) (hb : b ∈ blockDiagAlg ε)
@@ -268,9 +279,9 @@ theorem IsKDominant.weightMinors_mul_borel (ho : o.Injective) (hw : IsKDominant 
   rw [h_diag, weightMinors_diagonal_mul hx (hb_borel.diag_ne_zero ho), mul_comm, diagChar]
 
 /-- Let `o` be injective and `w` dominant within each block of `ε` for `o`, not `-o`
-(`New.IsKDominant ε o w`: `w j ≤ w i` whenever `ε i = ε j` and `o i < o j`). Left multiplication of
+(`DiscreteSeries.IsKDominant ε o w`: `w j ≤ w i` whenever `ε i = ε j` and `o i < o j`). Left multiplication of
 an invertible `x` by an invertible block diagonal `b`, lower triangular for `o`
-(`New.IsBorelMatrix (-o) b`), multiplies the product of principal minors `weightMinors w` by
+(`MatrixAlgebra.IsBorelMatrix (-o) b`), multiplies the product of principal minors `weightMinors w` by
 `diagChar w b = ∏ i, b i i ^ w i`. -/
 lemma IsKDominant.weightMinors_oppBorel_mul (ho : o.Injective) (hw : IsKDominant ε o w)
     {x b : Matrix n n ℂ} (hx : x.det ≠ 0) (hb : b ∈ blockDiagAlg ε)
@@ -288,4 +299,4 @@ lemma IsKDominant.weightMinors_oppBorel_mul (ho : o.Injective) (hw : IsKDominant
 
 end MinorEquivariance
 
-end New
+end DiscreteSeries

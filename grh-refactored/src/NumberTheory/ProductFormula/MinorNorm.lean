@@ -10,9 +10,10 @@ public import Mathlib.Topology.Algebra.Valued.NormedValued
 Source: new. Definitions and estimates set up for this proof.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
-open New
 
 open Finset
 open scoped NNReal
@@ -172,9 +173,9 @@ lemma nnnorm_det_mul_le_maximalMinorNorm (ι : F →+* K)
   let e := (Fintype.equivFin I).symm
   let f := (Fintype.equivFin J).symm
   rw [← det_submatrix_equiv_self e, submatrix_mul A B e f e f.bijective,
-    New.det_mul_eq_sum_minors, map_sum]
+    MatrixAlgebra.det_mul_eq_sum_minors, map_sum]
   refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun S _ ↦ ?_
-  let s := New.enumSubset S
+  let s := MatrixAlgebra.enumSubset S
   have hA := nnnorm_det_submatrix_le_maximalMinorNorm ι (A.submatrix e id) (f ∘ s)
   have hB := nnnorm_det_submatrix_le_maximalMinorNorm ι (Bᵀ.submatrix e id) (f ∘ s)
   rw [maximalMinorNorm_submatrix_equiv] at hA hB

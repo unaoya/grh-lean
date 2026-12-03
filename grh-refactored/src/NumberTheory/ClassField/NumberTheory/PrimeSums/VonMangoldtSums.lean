@@ -13,7 +13,7 @@ Chebyshev's bound controls the cumulative sum. The weighted sum with weights
 
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open ArithmeticFunction Finset Nat Real
 
@@ -45,4 +45,4 @@ lemma sum_vonMangoldt_div_le (N : ℕ) : ∑ n ∈ Ioc 0 N, vonMangoldt n / n �
     _ ≤ 2 * ∑ _n ∈ Ioc 0 N, Real.log N := by gcongr with n hn <;> simp_all [mem_Ioc]
     _ = N * (2 * Real.log N) := by simp [mul_left_comm]
 
-end New
+end ClassField

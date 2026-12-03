@@ -43,9 +43,10 @@ public import New.YoungDiagram.Grids.Parameters
 
 /-! # Chosen places of the level and triviality of the tame part -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New
 
 /-- The tame part of a tame character `ϑ` is trivial at every chosen place
 (`New.Data.IsChosen`). -/

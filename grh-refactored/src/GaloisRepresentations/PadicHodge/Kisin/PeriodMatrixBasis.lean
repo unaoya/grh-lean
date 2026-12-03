@@ -6,38 +6,38 @@ public import GaloisRepresentations.PadicHodge.CrystallineRegularity.Regularity
 /-!
 # Period matrices over a chart: lattice bases and existence for crystalline lattices
 
-This file studies period matrices over a chart `c` (`New.Lift.Chart`). `A_inf ⊂ B⁺ = A_max[1/p]` are
-the period rings `New.Period.Ainf`, `New.Period.BPlus`, and `amaxImage` is the image of `A_max` in
+This file studies period matrices over a chart `c` (`PadicHodge.Lift.Chart`). `A_inf ⊂ B⁺ = A_max[1/p]` are
+the period rings `PadicHodge.Period.Ainf`, `PadicHodge.Period.BPlus`, and `amaxImage` is the image of `A_max` in
 `B⁺`. A chart gives a subring `S` of `A_inf` with elements `z` and `E`. Here `E` is `ξ` times a
-unit, and `ξ` generates the kernel of `θ`. `S_B` denotes `New.Lift.Chart.bicommutant`. Write
-`μ = [ε] - 1` (`New.Period.mu`) and `τ = [ε^{1/p}] - 1` (`New.Period.tau`). Then `E τ` is `μ` times
+unit, and `ξ` generates the kernel of `θ`. `S_B` denotes `PadicHodge.Lift.Chart.bicommutant`. Write
+`μ = [ε] - 1` (`PadicHodge.Period.mu`) and `τ = [ε^{1/p}] - 1` (`PadicHodge.Period.tau`). Then `E τ` is `μ` times
 a unit.
 
 ## Main definitions and results
 
-* `New.Lift.Chart.IsPeriodMatrix`: period matrices `U` over `B⁺` of height `h`.
-* `New.Lift.Chart.IsPeriodMatrix.exists_basis`: a basis `Q`, `Z` for `U`
-  (`New.Lift.Chart.IsPeriodBasis`): the `x` over `A_inf` with `E ^ h x ∈ U S_B ^ d` are the `S`-span
+* `PadicHodge.Lift.Chart.IsPeriodMatrix`: period matrices `U` over `B⁺` of height `h`.
+* `PadicHodge.Lift.Chart.IsPeriodMatrix.exists_basis`: a basis `Q`, `Z` for `U`
+  (`PadicHodge.Lift.Chart.IsPeriodBasis`): the `x` over `A_inf` with `E ^ h x ∈ U S_B ^ d` are the `S`-span
   of the columns of a nonsingular matrix `Q`.
-* `New.Lift.Chart.IsChartOf.exists_mem_bicommutant_of_fixed`: elements of `New.Period.Bmax` fixed by
-  `Γ` come from `c.bicommutant`, an `S`-subalgebra of `New.Period.BPlus` in which `p` is invertible
-  (defined as a commutant, `New.Lift.Chart.bicommutant`).
-* `New.Lift.Chart.IsChartOf.exists_isPeriodMatrixOf`: if the Hodge–Tate jumps lie in `[-a, b]`, an
+* `PadicHodge.Lift.Chart.IsChartOf.exists_mem_bicommutant_of_fixed`: elements of `PadicHodge.Period.Bmax` fixed by
+  `Γ` come from `c.bicommutant`, an `S`-subalgebra of `PadicHodge.Period.BPlus` in which `p` is invertible
+  (defined as a commutant, `PadicHodge.Lift.Chart.bicommutant`).
+* `PadicHodge.Lift.Chart.IsChartOf.exists_isPeriodMatrixOf`: if the Hodge–Tate jumps lie in `[-a, b]`, an
   invariant basis `M` gives the period matrix `(E τ) ^ a M` of height `a + b`
-  (`New.Lift.Chart.IsPeriodMatrix`).
+  (`PadicHodge.Lift.Chart.IsPeriodMatrix`).
 
 Notions from other files:
-* `New.Period.mu`, `New.Period.tau`, `New.Period.xi`: The elements μ = [ε] − 1, τ = [ε^{1/p}] − 1
+* `PadicHodge.Period.mu`, `PadicHodge.Period.tau`, `PadicHodge.Period.xi`: The elements μ = [ε] − 1, τ = [ε^{1/p}] − 1
   and ξ = ∑_{i<p} [ε^{1/p}]^i of A_inf, with ξτ = μ; brackets denote Teichmüller lifts, and ε = (1,
-  ζ_p, ζ_{p²}, …) is `New.Period.epsTilt`.
-* `New.Lift.Chart.z`, `New.Lift.Chart.E`: For a chart, the images in S of X and of the series X^e
-  A + p, A a unit of Λ[[X]]. Here Λ = `New.Lift.WittFq` = W(F_{p^f}).
-* `New.Period.jump`: The multiplicity of an integer as a Hodge–Tate jump of ρ at an embedding.
-* `New.Lift.Chart.IsChartOf`: The field of the chart contains the field fixed by the image of j:
+  ζ_p, ζ_{p²}, …) is `PadicHodge.Period.epsTilt`.
+* `PadicHodge.Lift.Chart.z`, `PadicHodge.Lift.Chart.E`: For a chart, the images in S of X and of the series X^e
+  A + p, A a unit of Λ[[X]]. Here Λ = `PadicHodge.Lift.WittFq` = W(F_{p^f}).
+* `PadicHodge.Period.jump`: The multiplicity of an integer as a Hodge–Tate jump of ρ at an embedding.
+* `PadicHodge.Lift.Chart.IsChartOf`: The field of the chart contains the field fixed by the image of j:
   Γ → G_p: every g in G_p that fixes Λ pointwise and fixes θ(z) lies in the image of j.
-* `New.Lift.Chart.extendToBPlus`: a chosen `S`-linear extension to `B⁺` of an `S`-linear map
+* `PadicHodge.Lift.Chart.extendToBPlus`: a chosen `S`-linear extension to `B⁺` of an `S`-linear map
   `A_inf → A_inf`; it maps `amaxImage` into itself.
-* `New.Period.frobEnd`: the Frobenius endomorphism `φ` of the period rings.
+* `PadicHodge.Period.frobEnd`: the Frobenius endomorphism `φ` of the period rings.
 
 ## Relation to the literature
 
@@ -48,14 +48,24 @@ Known; see `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame` for source
 ## Lifting the exponent and bases for period matrices
 
 Denominators are bounded uniformly: first in `A_max`, then in `A_inf` by
-`New.Period.exists_Ainf_eq_of_contraction`.
+`PadicHodge.Period.exists_Ainf_eq_of_contraction`.
 -/
+
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace PadicHodge.Period
+end PadicHodge.Period
+namespace PadicHodge.Period.IsCrystalline
+end PadicHodge.Period.IsCrystalline
+namespace PadicHodge.Period.HasInvariantColumns
+end PadicHodge.Period.HasInvariantColumns
 
 @[expose] public section
 
 section PeriodMatrixBasis
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period Ainf BPlus Fintype RingHom Function Algebra Matrix Amax Fact Ideal
 
@@ -639,7 +649,7 @@ lemma dvd_dotProduct_of_spanning (hU : c.IsPeriodMatrix U h v) {Q : Matrix d d A
   exact dvd_dotProduct_of_dvd_dotProduct_pow_smul hδ l x N
     (dvd_of_forall_exists_sub_mem_span_pow prime_p.not_isUnit prime_xi.not_isUnit hδ h_approx)
 
-/-- Every period matrix `U` has a basis `Q`, `Z` in the sense of `New.Lift.Chart.IsPeriodBasis`:
+/-- Every period matrix `U` has a basis `Q`, `Z` in the sense of `PadicHodge.Lift.Chart.IsPeriodBasis`:
 the nonsingular `Q` over `A_inf` spans the `x` with `U y = E ^ h x` solvable over `c.bicommutant`,
 and `U Z = E ^ h Q`. -/
 lemma exists_basis (hU : c.IsPeriodMatrix U h v) :
@@ -670,7 +680,7 @@ end IsPeriodMatrix
 
 end Chart
 
-end New.Lift
+end PadicHodge.Lift
 
 end PeriodMatrixBasis
 
@@ -678,23 +688,25 @@ end PeriodMatrixBasis
 ## Period matrices of crystalline lattices with bounded jumps
 
 `ρ` is a representation of `Γ` on a free `ℤ_p`-module with basis `e` (matrices
-`New.Period.repMatrix ρ e g`), `𝒥.toGp` maps `Γ` onto an open subgroup of `Gal(ℚ̄_p/ℚ_p)`, and `c`
+`PadicHodge.Period.repMatrix ρ e g`), `𝒥.toGp` maps `Γ` onto an open subgroup of `Gal(ℚ̄_p/ℚ_p)`, and `c`
 is a chart for it (`hc : IsChartOf c 𝒥.toGp`). Here `Bmax = BPlus [1/μ]`, `BdRPlus ⊂ BdR` with
 `t = tUnit`, `hodgeMatrix P k = P diag (t ^ k i)`, `hodgeFil s` is the filtration `t ^ s BdRPlus`,
 and the prime `p` is fixed by the instance `[ThePrime p]`.
 -/
 
-namespace New.Lift.Chart
+namespace PadicHodge.Lift.Chart
+open ClassField.Lift NumberFields.Lift
 
 open Period Module Function Algebra Matrix RingHom BdRPlus algebraMap Basis
 
 variable {p : ℕ} [ThePrime p] {T Γ ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Group Γ] [Fintype ι]
   [DecidableEq ι] [𝒥 : OverGp Γ p] {ρ : Representation ℤ_[p] Γ T} (a b : ℕ) {c : Chart}
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- The columns of `M` are the coordinates, in the basis `e`, of vectors of `B ⊗ T` fixed by `Γ`:
 `ρ(g) * g M = M`, where `ρ(g)` is the matrix of `ρ g` in `e` and `g` acts on entries through
 `toGp`. -/
-def _root_.New.Period.HasInvariantColumns (ρ : Representation ℤ_[p] Γ T) (e : Basis ι ℤ_[p] T)
+def _root_.PadicHodge.Period.HasInvariantColumns (ρ : Representation ℤ_[p] Γ T) (e : Basis ι ℤ_[p] T)
     {B : Type} [CommRing B] [Algebra ℤ_[p] B] [SMul (Gp p) B] (M : Matrix ι ι B) : Prop :=
   ∀ g : Γ, (repMatrix ρ e g).map (algebraMap ℤ_[p] B) * M.map (toGp g • ·) = M
 
@@ -712,19 +724,22 @@ structure IsPeriodMatrixOf (ρ : Representation ℤ_[p] Γ T) (a b : ℕ) (c : C
   /-- `U = (E τ) ^ a M` over `Bmax`. -/
   map_eq_smul : U.map (algebraMap BPlus Bmax) = (c.E * tau) ^ a • M
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- The action of an element of `FrobGal` on matrices over `Bmax`, entry by entry; `(.ofAdd n, 1)`
 acts as `φ ^ n` and `(1, g)` as `g` in `Gal(ℚ̄_p/ℚ_p)`. -/
-noncomputable abbrev _root_.New.Period.matrixAction (m : FrobGal) :
+noncomputable abbrev _root_.PadicHodge.Period.matrixAction (m : FrobGal) :
     Matrix ι ι Bmax →+* Matrix ι ι Bmax :=
   (MulSemiringAction.toRingHom FrobGal Bmax m).mapMatrix
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- The twist `φ ^ n M` of an invertible matrix over `Bmax` by a power of Frobenius. -/
-noncomputable abbrev _root_.New.Period.frobTwist (n : ℕ) (M : GL ι Bmax) : GL ι Bmax :=
+noncomputable abbrev _root_.PadicHodge.Period.frobTwist (n : ℕ) (M : GL ι Bmax) : GL ι Bmax :=
   Units.map (matrixAction (.ofAdd n, 1)).toMonoidHom M
 
+open ClassField.Period NumberFields.Period PadicHodge.Period PadicHodge.Period.IsCrystalline in
 /-- A crystalline `ρ` (`Bmax ⊗ T` has a `Bmax`-basis of `Γ`-invariant vectors) has an invertible
 matrix over `Bmax` with invariant columns. -/
-lemma _root_.New.Period.IsCrystalline.exists_hasInvariantColumns (h : IsCrystalline ρ)
+lemma _root_.PadicHodge.Period.IsCrystalline.exists_hasInvariantColumns (h : IsCrystalline ρ)
     (e : Basis ι ℤ_[p] T) : ∃ M : GL ι Bmax, HasInvariantColumns ρ e M.val := by
   -- `M` holds the coordinates, in the basis `e`, of a basis of invariant vectors.
   obtain ⟨s, u, hu⟩ := h.exists_basis le_top
@@ -740,8 +755,9 @@ section InvariantColumns
 
 variable {e : Basis ι ℤ_[p] T}
 
+open ClassField.Period NumberFields.Period PadicHodge.Period PadicHodge.Period.HasInvariantColumns in
 /-- Frobenius commutes with the Galois action, so `φ ^ n M` has invariant columns if `M` has. -/
-lemma _root_.New.Period.HasInvariantColumns.frobTwist {M : GL ι Bmax}
+lemma _root_.PadicHodge.Period.HasInvariantColumns.frobTwist {M : GL ι Bmax}
     (hM : HasInvariantColumns ρ e M.val) (n : ℕ) :
     HasInvariantColumns ρ e (frobTwist n M).val := by
   intro g
@@ -751,9 +767,10 @@ lemma _root_.New.Period.HasInvariantColumns.frobTwist {M : GL ι Bmax}
   refine .trans ?_ (congrArg (matrixAction (.ofAdd n, 1)) h_inv)
   simp [comp_def, smul_smul]
 
+open ClassField.Period NumberFields.Period PadicHodge.Period PadicHodge.Period.HasInvariantColumns in
 /-- An invertible matrix `M` over `Bmax` with invariant columns has a Hodge frame
 `M Y = W diag (t ^ k i)` with `Y` fixed by `Γ`, and this product has invariant columns. -/
-lemma _root_.New.Period.HasInvariantColumns.exists_hodge_frame {M : GL ι Bmax}
+lemma _root_.PadicHodge.Period.HasInvariantColumns.exists_hodge_frame {M : GL ι Bmax}
     (hM : HasInvariantColumns ρ e M.val) :
     ∃ (Y : SpecialLinearGroup ι (PadicAlgCl p)) (W : GL ι BdRPlus) (k : ι → ℤ),
       (∀ g : Γ, Y.val.map (toGp g) = Y.val) ∧
@@ -769,8 +786,9 @@ lemma _root_.New.Period.HasInvariantColumns.exists_hodge_frame {M : GL ι Bmax}
   exact ⟨Y, W, k, Filter.eventually_top.mp h_frame.eventually_map_eq, h_frame.mul_map_eq,
     Filter.eventually_top.mp h_frame.eventually_mul_smul_eq⟩
 
+open ClassField.Period NumberFields.Period PadicHodge.Period PadicHodge.Period.HasInvariantColumns in
 /-- If `W diag (t ^ k i)` has invariant columns, then each `k i` is a Hodge–Tate jump of `ρ`. -/
-lemma _root_.New.Period.HasInvariantColumns.jump_ne_zero {W : GL ι BdRPlus} {k : ι → ℤ}
+lemma _root_.PadicHodge.Period.HasInvariantColumns.jump_ne_zero {W : GL ι BdRPlus} {k : ι → ℤ}
     (hW : HasInvariantColumns ρ e (hodgeMatrix W.val k)) (i : ι) :
     jump ρ (ofId ℤ_[p] ℂ_[p]) (k i) ≠ 0 := by
   -- The rows of `θ(W)⁻¹` are Hodge–Tate forms of weights `k`.
@@ -780,9 +798,10 @@ lemma _root_.New.Period.HasInvariantColumns.jump_ne_zero {W : GL ι BdRPlus} {k 
     exact inv_mul_apply_of_isHodgeTateFrame (isHodgeTateFrame_of_hodgeMatrix (hW g))
   exact (h_jumps (k i)).trans_ne (by simp)
 
+open ClassField.Period NumberFields.Period PadicHodge.Period in
 /-- A matrix `B` with `B Q = P diag (t ^ k i)`, `Q` invertible over `BdRPlus` and `s ≤ k i` for all
 `i`, has entries in `hodgeFil s`. -/
-lemma _root_.New.Period.mem_hodgeFil_of_mul_eq_hodgeMatrix {B : Matrix ι ι BdR} {k : ι → ℤ}
+lemma _root_.PadicHodge.Period.mem_hodgeFil_of_mul_eq_hodgeMatrix {B : Matrix ι ι BdR} {k : ι → ℤ}
     {s : ℤ} {P : Matrix ι ι BdRPlus} (Q : GL ι BdRPlus) (hk : ∀ i : ι, s ≤ k i)
     (hB : B * Q.val.map (algebraMap BdRPlus BdR) = hodgeMatrix P k) (i l : ι) :
     B i l ∈ hodgeFil s := by
@@ -1034,4 +1053,4 @@ lemma IsChartOf.exists_isPeriodMatrixOf (hc : IsChartOf c 𝒥.toGp) (h : IsCrys
           extendToBPlus_stable := fun f y ↦ hc.exists_mulVec_extendToBPlus_eq_smul a hM hU f }
       map_eq_smul := hU }⟩
 
-end New.Lift.Chart
+end PadicHodge.Lift.Chart

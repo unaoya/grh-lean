@@ -9,6 +9,8 @@ Reduction at the chosen places and trivial components on the support of a tame t
 trivial reduction at all of its level places.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

@@ -6,34 +6,41 @@ public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 /-!
 # Components of unitary adelic points at places; sums and moves of hermitian spaces
 
-Elements of the finite adelic unitary group `New.Gf` of a CM field are studied through their
+Elements of the finite adelic unitary group `UnitaryGroups.Gf` of a CM field are studied through their
 components `g.atPlace w`. The component at `w̄` is determined by the one at `w`, and is `1` exactly
 when that one is, so supports have the form `S ∪ S̄`. Elements are cut along the idempotent
-`New.idem` of a set of places. A hermitian space with a point `New.Space E n s` is a matrix `J` over
+`NumberFields.idem` of a set of places. A hermitian space with a point `UnitaryGroups.Space E n s` is a matrix `J` over
 `E` together with `x` in `GL n (𝔸 E)` such that `xᴴ J x` is the diagonal matrix of the signs `s` at
 infinity and `1` at the finite places.
 
 ## Main definitions and results
 
-* `New.Gf.componentOn`: keeps the components at `S ∪ S̄` and replaces the others by `1`.
-* `New.Gf.exists_supportedOn_mul_trivialOn`: splitting into a part supported on `S ∪ S̄` and one
+* `UnitaryGroups.Gf.componentOn`: keeps the components at `S ∪ S̄` and replaces the others by `1`.
+* `UnitaryGroups.Gf.exists_supportedOn_mul_trivialOn`: splitting into a part supported on `S ∪ S̄` and one
   trivial there.
-* `New.Gf.mem_of_stdLevel_le_of_supportedOn_le`: `New.stdLevel` and the elements supported at one
+* `UnitaryGroups.Gf.mem_of_stdLevel_le_of_supportedOn_le`: `UnitaryGroups.stdLevel` and the elements supported at one
   pair `w, w̄` generate the group.
-* `New.range_ofSplitPlace`, `New.ofSplitPlaces`: elements with prescribed components at split
+* `UnitaryGroups.range_ofSplitPlace`, `UnitaryGroups.ofSplitPlaces`: elements with prescribed components at split
   places.
-* `New.U.sum`, `New.G.sum`, `New.Space.sum`: block diagonal sums.
-* `New.G.neg`, `New.Space.neg`: passing from signs `s` to `-s` (and from `J` to `-J`).
-* `New.signedSpace`: the standard space with matrix `diag(s)`.
+* `MatrixAlgebra.U.sum`, `UnitaryGroups.G.sum`, `UnitaryGroups.Space.sum`: block diagonal sums.
+* `UnitaryGroups.G.neg`, `UnitaryGroups.Space.neg`: passing from signs `s` to `-s` (and from `J` to `-J`).
+* `UnitaryGroups.signedSpace`: the standard space with matrix `diag(s)`.
 
 Notions from other files:
-* `New.idem`: The finite adele with component 1 at the places of a set and 0 elsewhere.
-* `New.ofSplitPlace`: For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary
+* `NumberFields.idem`: The finite adele with component 1 at the places of a set and 0 elsewhere.
+* `UnitaryGroups.ofSplitPlace`: For a split place w, the homomorphism GL_n(E_w) → G_f sending g to the unitary
   element with component g at w and 1 off w, w̄.
-* `New.G`: The adelic unitary group G = G_∞ × G_f (an element `g` has adelic matrix `g.adeleMatrix`)
+* `UnitaryGroups.G`: The adelic unitary group G = G_∞ × G_f (an element `g` has adelic matrix `g.adeleMatrix`)
   for signs s at the infinite places and the identity matrix at the finite places.
-* `New.stdForm`: The diagonal adelic matrix that is diag(s) at infinity and 1 at the finite places.
+* `UnitaryGroups.stdForm`: The diagonal adelic matrix that is diag(s) at infinity and 1 at the finite places.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
+namespace MatrixAlgebra.U
+end MatrixAlgebra.U
+namespace UnitaryGroups.Weil
+end UnitaryGroups.Weil
 
 @[expose] public section
 
@@ -42,13 +49,13 @@ noncomputable section
 /-!
 ## Components at sets of places and elements at split places
 
-Conventions: `star` is complex conjugation, on places too; `New.Gf.supportedOn` is the subgroup
-trivial outside `S ∪ S̄` and `New.Gf.trivialOn` the one trivial on `S`; `New.localIntGL` is
-`GL_n(O_w)`, and `New.stdLevel` is the subgroup of `New.Gf` of integral matrices with integral
+Conventions: `star` is complex conjugation, on places too; `UnitaryGroups.Gf.supportedOn` is the subgroup
+trivial outside `S ∪ S̄` and `UnitaryGroups.Gf.trivialOn` the one trivial on `S`; `UnitaryGroups.localIntGL` is
+`GL_n(O_w)`, and `UnitaryGroups.stdLevel` is the subgroup of `UnitaryGroups.Gf` of integral matrices with integral
 inverse.
 -/
 
-namespace New
+namespace UnitaryGroups
 
 open Gf NumberField Filter Matrix MonoidHom
 
@@ -336,13 +343,13 @@ lemma ofSplitPlaces_mem_stdLevel (g : (i : S) → GL n (LocField (i : FinPlace E
 
 end SplitPlaces
 
-end New
+end UnitaryGroups
 
 /-!
 ## Constructions on hermitian spaces with a point
 
 Negation of spaces and the standard spaces need an element of norm `-1` in the integral finite
-adeles (`New.Weil.normNegOne`), which exists under the hypothesis `New.HasPrimitiveRoot5040`: the
+adeles (`UnitaryGroups.Weil.normNegOne`), which exists under the hypothesis `NumberFields.HasPrimitiveRoot5040`: the
 field contains a primitive root of unity of order `5040`.
 -/
 
@@ -350,7 +357,7 @@ section SpaceOperations
 
 open NumberField Matrix
 
-namespace New
+namespace UnitaryGroups
 
 section
 
@@ -361,15 +368,17 @@ lemma signMatrix_neg (s : n → ℤˣ) : signMatrix (-s) = -signMatrix (n := n) 
 
 variable [Fintype m] [Fintype n] [StarRing R] (e : m ≃ n) {J : Matrix m m R}
 
+open MatrixAlgebra.U in
 /-- The block diagonal homomorphism U_m(R) × U_n(R) → U_{m+n}(R), (g, h) ↦ diag(g, h), between
 the unitary groups of identity matrices. -/
-abbrev U.blockSumOne :
+abbrev _root_.MatrixAlgebra.U.blockSumOne :
     U (1 : Matrix m m R) × U (1 : Matrix n n R) →* U (1 : Matrix (m ⊕ n) (m ⊕ n) R) :=
   sum (fromBlocks_one (l := m) (m := n) (α := R))
 
+open MatrixAlgebra.U in
 /-- Renaming the basis by `e` identifies the unitary group of `J` with that of the form `J'`
 obtained from `J` by the same renaming of rows and columns. -/
-def U.reindex {J' : Matrix n n R} (h : J.submatrix e.symm e.symm = J') : U J ≃* U J' where
+def _root_.MatrixAlgebra.U.reindex {J' : Matrix n n R} (h : J.submatrix e.symm e.symm = J') : U J ≃* U J' where
   toEquiv := (reindexGL e).subtypeEquiv <| by
     subst h
     simp [← ext_iff, reindex_equiv e.symm, mem_U]
@@ -377,16 +386,18 @@ def U.reindex {J' : Matrix n n R} (h : J.submatrix e.symm e.symm = J') : U J ≃
 
 variable {l : Type*} [Fintype l] [DecidableEq l] (e : m ⊕ l ≃ n)
 
+open MatrixAlgebra.U in
 /-- The block diagonal embedding U(1_m) × U(1_l) → U(1_n) of unitary groups of identity
 matrices, along a bijection of the disjoint union of m and l with n. -/
-def U.block : U (1 : Matrix m m R) × U (1 : Matrix l l R) →* U (1 : Matrix n n R) :=
+def _root_.MatrixAlgebra.U.block : U (1 : Matrix m m R) × U (1 : Matrix l l R) →* U (1 : Matrix n n R) :=
   (reindex e (submatrix_one_equiv e.symm)).toMonoidHom.comp blockSumOne
 
-/-- The matrix of the image of a pair `g = (g₁, g₂)` of unitary matrices (`New.U J` is the unitary
-group of the form `J`) under `New.U.block e` is diag(g₁, g₂) with rows and columns relabelled
+open MatrixAlgebra.U in
+/-- The matrix of the image of a pair `g = (g₁, g₂)` of unitary matrices (`MatrixAlgebra.U J` is the unitary
+group of the form `J`) under `MatrixAlgebra.U.block e` is diag(g₁, g₂) with rows and columns relabelled
 along `e`. -/
 @[simp]
-lemma U.block_val (g : U (1 : Matrix m m R) × U (1 : Matrix l l R)) :
+lemma _root_.MatrixAlgebra.U.block_val (g : U (1 : Matrix m m R) × U (1 : Matrix l l R)) :
     (block e g).val.val = (fromBlocks g.1 0 0 g.2).submatrix e.symm e.symm := rfl
 
 end
@@ -405,7 +416,7 @@ def G.sum : G E s × G E t →* G E (s ⊕ᵥ t) :=
       (by simp [← map_mul, funext_iff]))
     ((U.sum (by simp)).comp (.prodMap (.snd (GInf E s) (Gf E n)) (.snd (GInf E t) (Gf E m))))
 
-/-- The adelic matrix (`New.G.adeleMatrix`) of the block sum of g₁ and g₂ is diag(g₁, g₂). -/
+/-- The adelic matrix (`UnitaryGroups.G.adeleMatrix`) of the block sum of g₁ and g₂ is diag(g₁, g₂). -/
 @[simp]
 lemma G.adeleMatrix_sum (g : G E s × G E t) :
     (sum g).adeleMatrix = g.1.adeleMatrix.fromBlocks 0 0 g.2.adeleMatrix := by
@@ -430,7 +441,7 @@ variable {E : Type*} [Field E] [CMType E] {m n : Type*} [Fintype m] [DecidableEq
 
 /-- If `a w` carries `J`, embedded in `ℂ` by the CM type, to the diagonal matrix of signs `s` at
 each infinite place `w` and `b` carries `J` to `1` over the finite adeles, then the adelic matrix
-with components `a` and `b` (`New.mkAdelicGL`) carries `J` to the standard form. Here `Φ w` is
+with components `a` and `b` (`UnitaryGroups.mkAdelicGL`) carries `J` to the standard form. Here `Φ w` is
 the embedding of `E` chosen at `w` and `toAdele` is the diagonal embedding of `E`. -/
 lemma gram_mkAdelicGL {J : Matrix n n E} {a : InfinitePlace E → GL n ℂ} {b : GL n (𝔸f E)}
     (ha : ∀ w : InfinitePlace E, (a w).valᴴ * map J (Φ w) * (a w).val = signMatrix s)
@@ -466,7 +477,7 @@ variable [HasPrimitiveRoot5040 E]
 /-! ### A unit of norm `-1` and the standard spaces -/
 
 /-- For a field `E` with a primitive root of unity of order 5040, a chosen element ε of Ô with
-ε̄ε = −1, as a unit with inverse −ε̄. It exists by `New.exists_unit_star_mul_self_eq`. -/
+ε̄ε = −1, as a unit with inverse −ε̄. It exists by `UnitaryGroups.exists_unit_star_mul_self_eq`. -/
 def Weil.normNegOne {E : Type*} [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E] :
     (Ô E)ˣ :=
   have h_norm := exists_unit_star_mul_self_eq (u := -1) (by simp) (by simp)
@@ -487,7 +498,7 @@ lemma star_normNegOne_mul_self {E : Type*} [Field E] [NumberField E] [IsCMField 
 variable (E)
 
 /-- The idele that is 1 at the infinite places and whose finite part is the unit
-ε = `New.Weil.normNegOne` of Ô, with ε̄ε = −1. -/
+ε = `UnitaryGroups.Weil.normNegOne` of Ô, with ε̄ε = −1. -/
 def normNegOneIdele (E : Type*) [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot5040 E] :
     (𝔸 E)ˣ := normNegOne.map (MonoidHom.prod 1 (Ô E).subtype.toMonoidHom)
 
@@ -547,26 +558,26 @@ attribute [simps J] signedSpace sum reindex neg move
 
 end Space
 
-end New
+end UnitaryGroups
 
 end SpaceOperations
 
 end
 
-namespace New
+namespace UnitaryGroups
 
 open Matrix IsLocalRing Module Valued DoubleCoset Set Finset WithZero Projectivization
 
 variable (n : Type*) {E : Type*} [Fintype n] [DecidableEq n] [Field E] [NumberField E] (w : FinPlace E)
 
-/-- The group GL_n(O_w) = `New.localIntGL` n w is compact. -/
+/-- The group GL_n(O_w) = `UnitaryGroups.localIntGL` n w is compact. -/
 instance : CompactSpace (localIntGL n w) := isCompact_iff_compactSpace.mp (isCompact_localIntGL w)
 
-end New
+end UnitaryGroups
 
 noncomputable section
 
-namespace New
+namespace UnitaryGroups
 
 open NumberField Matrix Function Sum G
 
@@ -581,6 +592,6 @@ def G.blockEmb {E : Type*} [Field E] [NumberField E] [IsCMField E] (hs : s ∘ e
     G E s₁ × G E s₂ →* G E s :=
   (reindex e (by simp [← hs, comp_assoc])).toMonoidHom.comp sum
 
-end New
+end UnitaryGroups
 
 end

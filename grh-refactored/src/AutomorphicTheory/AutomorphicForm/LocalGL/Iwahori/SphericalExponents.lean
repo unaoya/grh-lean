@@ -6,36 +6,36 @@ public import AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.HeckeDegrees
 # Exponents that survive on spherical vectors, and a Hecke operator on parahoric eigenvectors
 
 Let `F` be a field with a valuation in `ℤᵐ⁰` and compact ring of integers `𝒪`, with maximal ideal
-`𝔭`, uniformiser `ϖ` and residue field of order `q`, and let `K0 = New.proIwahori` be the pro-`p`
+`𝔭`, uniformiser `ϖ` and residue field of order `q`, and let `K0 = AutomorphicForm.proIwahori` be the pro-`p`
 Iwahori subgroup of `GL_N(𝒪)`. An exponent is a linear form that is an eigenform for the torus
-character `New.torusChar θ = ∏ θ_i(t_i) |t_i| ^ (N - 1 - i)`. This file proves that a non-zero
-exponent for `New.torusChar θ` with unramified `θ_i` and non-increasing `|θ_i(ϖ)|` is non-zero on
+character `AutomorphicForm.torusChar θ = ∏ θ_i(t_i) |t_i| ^ (N - 1 - i)`. This file proves that a non-zero
+exponent for `AutomorphicForm.torusChar θ` with unramified `θ_i` and non-increasing `|θ_i(ϖ)|` is non-zero on
 the vectors fixed by `GL_N(𝒪)`. The proof uses orbit sums for the parahoric subgroups
-`P = New.blockParahoric (min m)`, whose columns before `m` lie in `𝔭` below the diagonal, and the
-permutation matrices `New.permGL`. For `F` the completion of a number field at a finite place, it
-also shows that the Hecke operator of `diag (ϖ, 1, …, 1)` keeps the `New.proIwahori`-fixed
+`P = AutomorphicForm.blockParahoric (min m)`, whose columns before `m` lie in `𝔭` below the diagonal, and the
+permutation matrices `NumberFields.permGL`. For `F` the completion of a number field at a finite place, it
+also shows that the Hecke operator of `diag (ϖ, 1, …, 1)` keeps the `AutomorphicForm.proIwahori`-fixed
 eigenvectors, with eigenvalue depending only on the top left entry, of the stabiliser of a line,
-`New.blockParahoric (min 1)`, the matrices in `GL_N(𝒪)` whose first column is in `𝔭` below the
+`AutomorphicForm.blockParahoric (min 1)`, the matrices in `GL_N(𝒪)` whose first column is in `𝔭` below the
 corner.
 
 ## Main definitions and results
 
-* `New.Patching.parahoricEigenspace`: for a level function `f` and a function `c` on the group, the
-  vectors fixed by `New.proIwahori` on which each `k` in the parahoric subgroup of `f` acts by the
+* `AutomorphicForm.Patching.parahoricEigenspace`: for a level function `f` and a function `c` on the group, the
+  vectors fixed by `AutomorphicForm.proIwahori` on which each `k` in the parahoric subgroup of `f` acts by the
   scalar `c k`.
-* `New.Patching.parahoricEigenspace_mem_invtSubmodule`: the Hecke operator of `diag (ϖ, 1, …, 1)`
+* `AutomorphicForm.Patching.parahoricEigenspace_mem_invtSubmodule`: the Hecke operator of `diag (ϖ, 1, …, 1)`
   keeps this space when `f = min 1` and `c` is a function of the top left entry.
-* `New.IsExponent.eq_zero_of_eq_zero_on_spherical`: if `l ≠ 0`, the `θ_i` are unramified and
+* `AutomorphicForm.IsExponent.eq_zero_of_eq_zero_on_spherical`: if `l ≠ 0`, the `θ_i` are unramified and
   `|θ_i(ϖ)|` is non-increasing in `i`, then `l` is non-zero on the vectors fixed by `GL_N(𝒪)`.
 
 Notions from other files:
-* `New.blockParahoric`: For a level function b on the indices, the g in GL_N(𝒪) with g_ij in the
+* `AutomorphicForm.blockParahoric`: For a level function b on the indices, the g in GL_N(𝒪) with g_ij in the
   maximal ideal whenever b(j) < b(i).
-* `New.IsExponent`: For a character ξ of the torus, the linear form l satisfies l(ρ(t) · mean of x
+* `AutomorphicForm.IsExponent`: For a character ξ of the torus, the linear form l satisfies l(ρ(t) · mean of x
   over K0) = ξ(t) l(x) for all x and all dominant t.
-* `New.heckeCoset`: The Hecke operator of the double coset KgK: the sum of ρ(h) over chosen
+* `NumberFields.heckeCoset`: The Hecke operator of the double coset KgK: the sum of ρ(h) over chosen
   representatives h of the cosets hK in KgK.
-* `New.compactMean`: The mean of ρ(h)x over h in a compact subgroup H, for a smooth ρ.
+* `NumberFields.compactMean`: The mean of ρ(h)x over h in a compact subgroup H, for a smooth ρ.
 
 ## Relation to the literature
 
@@ -46,6 +46,8 @@ Source: Casselman, The unramified principal series of p-adic groups I, Compositi
 2.4, 2.5, 3.6; Haines–Kottwitz–Prasad, Iwahori–Hecke algebras (arXiv math/0309168) §1.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -53,14 +55,14 @@ noncomputable section
 /-!
 ## Orbit sums for a parahoric subgroup
 
-* `New.exists_v_entry_eq_one_of_mem_intGL`: a matrix of `GL_N(𝒪)` and its inverse have unit entries
+* `AutomorphicForm.exists_v_entry_eq_one_of_mem_intGL`: a matrix of `GL_N(𝒪)` and its inverse have unit entries
   in matching positions of a column and a row.
-* `New.sum_by_last_nonzero_coord`: the count of residue vectors by their last non-zero coordinate.
-* `New.exists_compactMean_and_swap_eq_sum`: vectors whose values under an Iwahori-invariant form are
+* `AutomorphicForm.sum_by_last_nonzero_coord`: the count of residue vectors by their last non-zero coordinate.
+* `AutomorphicForm.exists_compactMean_and_swap_eq_sum`: vectors whose values under an Iwahori-invariant form are
   explicit sums over the translates of `x` by the swaps `(m j)`.
 -/
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix Valued Finset Equiv IsLocalRing WithZero Function
 
@@ -321,16 +323,16 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
       ring
     · simp [q, tsub_tsub, add_comm]
 
-end New
+end AutomorphicForm
 
 /-!
 ## A Hecke operator on eigenvectors of the stabiliser of a line
 
-* `New.Patching.exists_clear_first_row`: one element of `New.proIwahori` clears the first row of a
+* `AutomorphicForm.Patching.exists_clear_first_row`: one element of `AutomorphicForm.proIwahori` clears the first row of a
   matrix in this stabiliser.
-* `New.Patching.conj_diagGL_mulSingle_zero_mem_blockParahoric`: if the first row of a matrix of this
+* `AutomorphicForm.Patching.conj_diagGL_mulSingle_zero_mem_blockParahoric`: if the first row of a matrix of this
   stabiliser is cleared, its conjugate by `diag (ϖ, 1, …, 1)` lies in the stabiliser.
-* `New.Patching.parahoricEigenspace_mem_invtSubmodule`: the Hecke operator of `diag (ϖ, 1, …, 1)`
+* `AutomorphicForm.Patching.parahoricEigenspace_mem_invtSubmodule`: the Hecke operator of `diag (ϖ, 1, …, 1)`
   keeps the `proIwahori`-fixed vectors on which the stabiliser acts through a function of the top
   left entry.
 -/
@@ -339,7 +341,7 @@ section HeckeOnLineStabiliser
 
 open Valued WithZero Matrix Subgroup Pi
 
-namespace New.Patching
+namespace AutomorphicForm.Patching
 
 variable {E : Type*} [Field E] [NumberField E] {w : FinPlace E} {N : ℕ} [NeZero N]
   {g : GL (Fin N) (LocField w)} (ρ : Rep ℂ (GL (Fin N) (LocField w))) [IsSmoothRep ρ.ρ]
@@ -449,7 +451,7 @@ lemma parahoricEigenspace_mem_invtSubmodule {ϖ : (LocField w)ˣ} (hϖ : v ϖ.va
   rw [Submodule.mem_comap, (heckeCoset_mulSingle_zero_eq (ρ := ρ.ρ) hϖ hy_fixed).right]
   exact Submodule.smul_mem _ _ ⟨compactMean_mem_levelSpace _, h_eigen⟩
 
-end New.Patching
+end AutomorphicForm.Patching
 
 end HeckeOnLineStabiliser
 
@@ -457,7 +459,7 @@ end HeckeOnLineStabiliser
 ## Unramified sorted exponents on spherical vectors
 
 The proof descends from `GL_N(𝒪)` to the Iwahori group through the parahoric groups
-`New.blockParahoric (min m)`, using the vectors built in `New.exists_compactMean_and_swap_eq_sum`.
+`AutomorphicForm.blockParahoric (min m)`, using the vectors built in `AutomorphicForm.exists_compactMean_and_swap_eq_sum`.
 -/
 
 section SphericalExponent
@@ -468,7 +470,7 @@ open WithZero Valued Finset Equiv Pi Function
 diagonal, and let `b = diag (1, …, ϖ⁻¹, …, 1)` with `ϖ⁻¹` at `m`, for a uniformiser `ϖ`. Then
 `b⁻¹ p b` lies in the parahoric subgroup `blockParahoric (update (min m) m N)`, whose row `m` lies
 in `𝔭` off the diagonal. -/
-lemma New.conj_diagGL_mulSingle_mem_blockParahoric {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+lemma AutomorphicForm.conj_diagGL_mulSingle_mem_blockParahoric {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {N : ℕ} {m : Fin N} {ϖ : Fˣ} (hϖ : v ϖ.val = exp (-1))
     {p : GL (Fin N) F} (hp : p ∈ blockParahoric (min (m : ℕ)))
     (hp_col : ∀ r ≠ m, v (p r m) < 1) :
@@ -492,7 +494,7 @@ lemma New.conj_diagGL_mulSingle_mem_blockParahoric {F : Type*} [Field F] [Valued
 `blockParahoric (update (min m) m N)` and `b = diag (1, …, ϖ⁻¹, …, 1)` with `ϖ⁻¹` at `m`, one has
 `l ((m i) b z) = θ_i(ϖ)⁻¹ q ^ (N - 1 - i) l ((m i) z)`. Here `(m i)` is the permutation matrix
 `permGL (Equiv.swap m i)` and `q` is the order of the residue field. -/
-lemma New.IsExponent.apply_swap_diagGL_mulSingle {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+lemma AutomorphicForm.IsExponent.apply_swap_diagGL_mulSingle {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {ϖ : Fˣ}
     {θ : Fin N → Fˣ →* ℂˣ} {l : ρ →ₗ[ℂ] ℂ} (hl : IsExponent ρ (torusChar θ) l)
     (hϖ : v ϖ.val = exp (-1)) {m : Fin N} {z : ρ}
@@ -519,7 +521,7 @@ lemma New.IsExponent.apply_swap_diagGL_mulSingle {F : Type*} [Field F] [Valued F
 and let `x` be fixed by the `p ∈ P` whose column `m` lies in `𝔭` off the diagonal. Write `(m i)` for
 the permutation matrix `permGL (Equiv.swap m i)`. If `l ((m i) x) = 0` for all `i ≥ j` (where
 `j : Fin (N + 1)`, so that `j = N` asks nothing), then `l x = 0`. -/
-lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+lemma AutomorphicForm.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {ϖ : Fˣ}
     {θ : Fin N → Fˣ →* ℂˣ} {l : ρ →ₗ[ℂ] ℂ} (hl : IsExponent ρ (torusChar θ) l)
     (hϖ : v ϖ.val = exp (-1)) (hθ_anti : Antitone fun i : Fin N ↦ ‖(θ i ϖ).val‖)
@@ -559,7 +561,7 @@ lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero {F : Type*} [Field F] 
     have hx' (p : GL (Fin N) F) (hp : p ∈ blockParahoric (min m))
         (hp_col : ∀ r ≠ m, v (p r m) < 1) : ρ p x' = x' := by
       simpa [x', b, hx p hp hp_col, Representation.inv_apply_eq_iff] using
-        hz ⟨b⁻¹ * p * b, New.conj_diagGL_mulSingle_mem_blockParahoric hϖ hp hp_col⟩
+        hz ⟨b⁻¹ * p * b, AutomorphicForm.conj_diagGL_mulSingle_mem_blockParahoric hϖ hp hp_col⟩
     -- For `i ≥ j` the terms beyond `i` vanish; the two parts of `l_i x'` cancel if `i = j` and are
     -- both zero if `i > j`.
     have h_swap' (i : Fin N) (hi : j.castSucc ≤ i.castSucc) :
@@ -597,7 +599,7 @@ exponent of unramified characters.
 This is a form, in terms of exponents, of one direction of the description of spherical
 representations of `GL_N` in the Langlands–Zelevinsky classification: a nonzero sorted unramified
 exponent forces a spherical vector. -/
-lemma New.IsExponent.eq_zero_of_eq_zero_on_spherical {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+lemma AutomorphicForm.IsExponent.eq_zero_of_eq_zero_on_spherical {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {ϖ : Fˣ}
     {θ : Fin N → Fˣ →* ℂˣ} {l : ρ →ₗ[ℂ] ℂ} {x : ρ} (hϖ : v ϖ.val = exp (-1))
     (hl : IsExponent ρ (torusChar θ) l)
@@ -634,7 +636,7 @@ lemma New.IsExponent.eq_zero_of_eq_zero_on_spherical {F : Type*} [Field F] [Valu
       -- `blockParahoric (min (m + 1))`, so they fix the mean.
       refine hl.eq_zero_of_apply_permGL_swap_eq_zero hϖ hθ_anti h_invariant ih (.last N) _ ?_
         (by simp)
-      grind [New.apply_compactMean]
+      grind [NumberFields.apply_compactMean]
   rw [← map_compactMean_of_const l fun k hk ↦ h_invariant k hk x]
   exact h_mean_eq_zero (Fin.last N) x
 

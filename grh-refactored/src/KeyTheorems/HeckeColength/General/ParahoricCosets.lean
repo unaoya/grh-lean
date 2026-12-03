@@ -11,9 +11,10 @@ Source: undetermined. General statements that are not specific to this proof; no
 recorded here.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-open New
 
 namespace HeckeColength
 

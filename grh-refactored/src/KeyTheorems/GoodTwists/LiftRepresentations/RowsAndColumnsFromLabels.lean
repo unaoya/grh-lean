@@ -7,7 +7,7 @@ public import KeyTheorems.GoodTwists.Auxiliary.PrimeSets
 /-!
 # Main summands and conjugate self-dual representations from type polynomials
 
-Let `O` be a descent pair (`New.DescentPair`) with type polynomials `c` in a lift setting
+Let `O` be a descent pair (`ThetaLift.DescentPair`) with type polynomials `c` in a lift setting
 (`GoodTwists.Selmer.IsLiftSetting`). This file describes inertia on representations of a type for `O` and
 on representations attached to its eigenforms.
 
@@ -26,13 +26,13 @@ Notions from other files:
   (`GoodTwists.Selmer.IsConjSelfDualOfLevel`: on traces `R^c ≅ R^∨(1 - k)`, with Hodge–Tate jumps `J` and
   local conditions off the level `S` and above `p M`), and inertia at the chosen places acts through
   the roots of the type polynomials `c` over the residue fields.
-* `New.ClosurePlace`: a place of the algebraic closure `Ω` of `ℚ`, that is, a valuation subring;
+* `NumberFields.ClosurePlace`: a place of the algebraic closure `Ω` of `ℚ`, that is, a valuation subring;
   `conjPlace A` is the complex conjugate place, and `Gal(Ω/E)` is the absolute Galois group.
-* `New.GaloisRep.PolyKillsAt R A s P`: `P` kills `s` at the place `A`, that is, `P (R s) = 0` off
-  `p`, and an analogue for Weil pairs (`New.Period.IsKilledBy`) above `p`.
+* `PadicHodge.GaloisRep.PolyKillsAt R A s P`: `P` kills `s` at the place `A`, that is, `P (R s) = 0` off
+  `p`, and an analogue for Weil pairs (`PadicHodge.Period.IsKilledBy`) above `p`.
 * `GoodTwists.Selmer.scaledTypePoly`: the scaled type polynomial, `c i` with its roots multiplied by the
   element of the residue field that names the character `(O.tamePart w)⁻¹`, `w = O.chosenPlace i`.
-* `New.ellVal`: the `p`-adic valuation with values in `[0, ∞]`.
+* `NumberFields.ellVal`: the `p`-adic valuation with values in `[0, ∞]`.
 
 ## Relation to the literature
 
@@ -42,14 +42,16 @@ this proof.
 See `KeyTheorems.GoodTwists.LiftRepresentations.RowsFromEigensystems` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 
 open Matrix Polynomial Fintype GaloisRep Fact IsAlgClosed
 

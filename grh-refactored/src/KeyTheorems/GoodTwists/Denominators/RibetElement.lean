@@ -26,13 +26,13 @@ and `p₁ = D.levelPrime 1` give the principal level; `g₀` is the element of t
 separates the characters.
 
 Notions from other files:
-* `New.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`; their
+* `NumberFields.CoeffRing`: rings of integers of finite Galois extensions of `ℚ_p` inside `ℚ̄_p`; their
   `normLength` is length over `O`, scaled so that `O/p` has length 1.
-* `GoodTwists.Selmer.IsLiftSetting`: a descent pair `V` (`New.DescentPair`) has the places of the data and
+* `GoodTwists.Selmer.IsLiftSetting`: a descent pair `V` (`ThetaLift.DescentPair`) has the places of the data and
   of the twist `ϑ`, an odd rank `card r ≤ D.r` and an odd difference of ranks `V.rankDiff ≤ D.t`.
   Its type polynomials `c i` are monic squarefree polynomials of degree `card r` over the residue
   fields at the chosen places above `p₀` and `p₁`, with conditions on their roots.
-* `New.Lift.InClass F C U`: the local lattices `Y` such that `Bmax ⊗ Y` is spanned by the periods
+* `PadicHodge.Lift.InClass F C U`: the local lattices `Y` such that `Bmax ⊗ Y` is spanned by the periods
   fixed both near `1` and along the filter `F`, the Hodge–Tate jumps lie in the sets `U`, and every
   polynomial `Q` with `C s Q` kills the inertial element `s` on the periods.
 * `GoodTwists.Selmer.IsPrimeTriangle`: a linearly ordered tame generator family `w j` with monotone
@@ -60,18 +60,33 @@ for GL2, 2023; Bellaïche–Chenevier, Families of Galois representations and Se
 Urban, Selmer groups and the Eisenstein–Klingen ideal, 2001.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Selmer
+end New.Selmer
+namespace Selmer.IsLatticeIn
+end Selmer.IsLatticeIn
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 open FiniteGL
 
-namespace New.Selmer.IsLatticeIn
-end New.Selmer.IsLatticeIn
+namespace New
+namespace Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
+end New.Selmer
+namespace Selmer.IsLatticeIn
+open New.Selmer
+end Selmer.IsLatticeIn
+namespace New.Selmer
+end Selmer
+end New
 
 namespace GoodTwists
 namespace Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer
 
 section RibetColumns
 
@@ -200,10 +215,11 @@ lemma eventually_exists_twistedLattice_and_block_lattices {E : Type} [Field E]
     h_trace (fun x ↦ (h_tw x).isLatticeIn) (fun x ↦ (h_tw x).twist_eq) h_span_twist ϵ
   exact ⟨R₀, ψ', ζ', u', fun x ↦ ⟨h_tw x, h_good x⟩, h_span_twist, hu', hu'_block⟩
 
-open New.Selmer.IsLatticeIn in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer New.Selmer Selmer.IsLatticeIn in
+open Selmer.IsLatticeIn in
 /-- The determinant `det (1 - R g)` can be computed on a lattice `R₀` in `R`, where `1 - R₀ g` is
 the combination of the `R₀ g' - 1` with the single coefficient `-1` at `g`. -/
-lemma _root_.New.Selmer.IsLatticeIn.det_one_sub {E : Type} [Field E] [EmbeddedNumberField E] {O : CoeffRing p} {R : GalRep p E n}
+lemma _root_.Selmer.IsLatticeIn.det_one_sub {E : Type} [Field E] [EmbeddedNumberField E] {O : CoeffRing p} {R : GalRep p E n}
     {R₀ : Gal(Ω/E) →* Matrix n n O} (hR₀ : IsLatticeIn R R₀) (g : Gal(Ω/E)) :
     (1 - (R g).val).det = algebraMap O (PadicAlgCl p)
       ((Finsupp.single g (-1 : ↑O)).linearCombination O fun g' : Gal(Ω/E) ↦ R₀ g' - 1).det := by

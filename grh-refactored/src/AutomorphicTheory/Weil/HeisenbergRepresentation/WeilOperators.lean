@@ -14,21 +14,21 @@ isomorphisms.
 
 ## Main definitions and results
 
-* `New.Heisenberg.IsVacuum.weilOp_mul`, `New.Heisenberg.IsVacuum.modelInner_weilOp`: if c(g, 1) = 1,
-  the Weil operators `New.Heisenberg.IsVacuum.weilOp` multiply up to the cocycle c and preserve the
+* `Weil.Heisenberg.IsVacuum.weilOp_mul`, `Weil.Heisenberg.IsVacuum.modelInner_weilOp`: if c(g, 1) = 1,
+  the Weil operators `Weil.Heisenberg.IsVacuum.weilOp` multiply up to the cocycle c and preserve the
   inner product.
-* `New.Heisenberg.IsVacuum.weilRep`: for c = 1 the Weil representation; it intertwines ρ(x) and
-  ρ(gx) (`New.Heisenberg.IsVacuum.weilRep_heisenbergOp`) and, for first countable G, is jointly
-  continuous (`New.Heisenberg.IsVacuum.continuous_weilRep`). Elements that preserve `e` act by Δ(g)
-  times substitution (`New.Heisenberg.IsVacuum.weilRep_apply_of_vacuum_smul`). The operator of g
-  has norm at most ‖vac‖ |Δ(g)| (`New.Heisenberg.IsVacuum.norm_weilRep_le`).
+* `Weil.Heisenberg.IsVacuum.weilRep`: for c = 1 the Weil representation; it intertwines ρ(x) and
+  ρ(gx) (`Weil.Heisenberg.IsVacuum.weilRep_heisenbergOp`) and, for first countable G, is jointly
+  continuous (`Weil.Heisenberg.IsVacuum.continuous_weilRep`). Elements that preserve `e` act by Δ(g)
+  times substitution (`Weil.Heisenberg.IsVacuum.weilRep_apply_of_vacuum_smul`). The operator of g
+  has norm at most ‖vac‖ |Δ(g)| (`Weil.Heisenberg.IsVacuum.norm_weilRep_le`).
 
 Notions from other files:
-* `New.Heisenberg.IsVacuum.Model`: the integrable functions v with v x = ∫ v y β(y, x) e(x - y),
-  with the L¹ norm and the inner product `New.Heisenberg.IsVacuum.modelInner`.
-* `New.Heisenberg.MultiplierAction`: an action of `G` on `W` preserving `β` and `μ`, with a
+* `Weil.Heisenberg.IsVacuum.Model`: the integrable functions v with v x = ∫ v y β(y, x) e(x - y),
+  with the L¹ norm and the inner product `Weil.Heisenberg.IsVacuum.modelInner`.
+* `Weil.Heisenberg.MultiplierAction`: an action of `G` on `W` preserving `β` and `μ`, with a
   multiplier `Δ` and a cocycle `c`.
-* `New.Heisenberg.IsVacuum.heisenbergOp`, `New.Heisenberg.IsVacuum.vacElem`: the Heisenberg
+* `Weil.Heisenberg.IsVacuum.heisenbergOp`, `Weil.Heisenberg.IsVacuum.vacElem`: the Heisenberg
   operators ρ(x) on the model and the vacuum `e` as an element of the model.
 
 ## Relation to the literature
@@ -40,12 +40,14 @@ The usual proof of the product rule ω(g) ω(h) = ω(gh) compares ω with a Schr
 Siegel parabolic subgroup of a split space, and then uses the Iwasawa decomposition and the sum
 V ⊕ V⁻. The proof here does not use a Schrödinger model. The scalar c(g, h) in
 ω(g) ω(h) = c(g, h) ω(gh) is an integral of three vacua times values of the multiplier
-(`New.Heisenberg.IsVacuum.weilOp_inv_mul_weilOp_mul_weilOp`). Later files show directly that it is
-1, from three local facts: a Gaussian determinant at the real places (`New.Fock.realAction`),
+(`Weil.Heisenberg.IsVacuum.weilOp_inv_mul_weilOp_mul_weilOp`). Later files show directly that it is
+1, from three local facts: a Gaussian determinant at the real places (`Weil.Fock.realAction`),
 positivity at the split places and the sign of a Gauss sum at the inert places
-(`New.stdLattice.mem_cocycleRadical`). The formulas of the Schrödinger model are then proved for the
+(`Weil.stdLattice.mem_cocycleRadical`). The formulas of the Schrödinger model are then proved for the
 slices in `AutomorphicTheory.Weil.MixedModel.ZeroTerm`.
 -/
+
+open Analysis MatrixAlgebra NumberFields Weil
 
 @[expose] public section
 
@@ -55,16 +57,16 @@ noncomputable section
 ## Weil operators: cocycle relation, unitarity and continuity
 
 Below, `B` is an action of `G` on `W` with multiplier `Δ` and cocycle `c`
-(`New.Heisenberg.MultiplierAction`), `A` one with cocycle `1`, `ρ = heisenbergOp` and
+(`Weil.Heisenberg.MultiplierAction`), `A` one with cocycle `1`, `ρ = heisenbergOp` and
 `vac = vacElem`.
 
-* `New.Heisenberg.IsVacuum.weilOp`: the operator v ↦ Δ(g) ∫ v(y) ρ(gy) vac dμ(y).
-* `New.Heisenberg.IsVacuum.integrated_moveBy_vacElem_eq_smul`: a nonzero overlap with the vacuum
+* `Weil.Heisenberg.IsVacuum.weilOp`: the operator v ↦ Δ(g) ∫ v(y) ρ(gy) vac dμ(y).
+* `Weil.Heisenberg.IsVacuum.integrated_moveBy_vacElem_eq_smul`: a nonzero overlap with the vacuum
   determines a unitary intertwining operator.
-* `New.Heisenberg.IsVacuum.cocycleRadical`: the elements s with c(g, s) = 1 for all g, a subgroup.
+* `Weil.Heisenberg.IsVacuum.cocycleRadical`: the elements s with c(g, s) = 1 for all g, a subgroup.
 -/
 
-namespace New.Heisenberg.IsVacuum
+namespace Weil.Heisenberg.IsVacuum
 
 open MeasureTheory Heisenberg.Rep ContinuousLinearMap
 
@@ -81,7 +83,7 @@ variable {W : Type*} [AddCommGroup W] [TopologicalSpace W]
 /-- The Weil operator of `g` for the action `B`: the operator v ↦ Δ(g) ∫ v(y) ρ(g • y) vac dμ(y) on
 the model space, where `Δ = B.Δ`, `ρ = heisenbergOp` and `vac = vacElem`. The integral is the
 integrated action of `v` on `vac` for the representation `y ↦ ρ (g • y)`
-(`New.Heisenberg.Rep.moveBy`). -/
+(`Weil.Heisenberg.Rep.moveBy`). -/
 def weilOp : Model H →L[ℂ] Model H := B.Δ g • (heisenbergRep.moveBy B g).integrated.flip vacElem
 
 /-- Write P_g(w) for the operator ∫ w(y) ρ(g • y) dμ(y) on the model space, the integrated action
@@ -210,7 +212,7 @@ lemma weilOp_mul (hc_one : ∀ g : G, c g 1 = 1) (h : G) :
     one_mul]
 
 /-- If c(g, 1) = 1, the Weil operator `weilOp B g` preserves the inner product
-`New.Heisenberg.IsVacuum.modelInner` (v, w) ↦ ∫ conj(v) w dμ of the model space. -/
+`Weil.Heisenberg.IsVacuum.modelInner` (v, w) ↦ ∫ conj(v) w dμ of the model space. -/
 @[simp]
 lemma modelInner_weilOp (hc_one : c g 1 = 1) :
     modelInner (weilOp B g v) (weilOp B g w) = modelInner v w := by
@@ -360,21 +362,21 @@ lemma continuous_weilRep [FirstCountableTopology G] :
 
 attribute [irreducible] weilRep
 
-end New.Heisenberg.IsVacuum
+end Weil.Heisenberg.IsVacuum
 
 /-!
 ## Orthogonal sums, tensor products of model vectors and Wiener's bound
 
-* `New.Heisenberg.IsVacuum.wiener_bound`: a sum of coefficients along a group homomorphism into `W₁`
+* `Weil.Heisenberg.IsVacuum.wiener_bound`: a sum of coefficients along a group homomorphism into `W₁`
   is bounded by the number of terms that fall in a fixed compact set, times a constant `M` and the
   norm of the model vector `v`.
-* `New.Heisenberg.OrthogonalSum.tmul`: the tensor product of model vectors, a product of functions.
-  It is multiplicative for inner products (`New.Heisenberg.OrthogonalSum.modelInner_tmul`).
-* `New.Heisenberg.OrthogonalSum.weilRep_tmul`, `New.Heisenberg.Rep.integrated_tmul`: the tensor
+* `Weil.Heisenberg.OrthogonalSum.tmul`: the tensor product of model vectors, a product of functions.
+  It is multiplicative for inner products (`Weil.Heisenberg.OrthogonalSum.modelInner_tmul`).
+* `Weil.Heisenberg.OrthogonalSum.weilRep_tmul`, `Weil.Heisenberg.Rep.integrated_tmul`: the tensor
   product is compatible with the Weil representation and with the integrated action.
 -/
 
-namespace New.Heisenberg
+namespace Weil.Heisenberg
 
 open MeasureTheory Heisenberg.Rep IsVacuum Measure ENNReal Set MultiplierAction
 
@@ -523,7 +525,7 @@ def Rep.right : H₂.Rep X where
 `Model H₁ →L[ℂ] Model H₂ →L[ℂ] Model H`. With `φ = S.equiv`, it sends `v`, `w` to the iterated
 integral `∫ v(y₁) ρ(φ(y₁, 0)) (∫ w(y₂) ρ(φ(0, y₂)) e dμ₂) dμ₁`, where `ρ` acts on the model space of
 `e`. As a function it is `φ(x₁, x₂) ↦ v x₁ * w x₂`, see
-`New.Heisenberg.OrthogonalSum.tmul_apply`. -/
+`Weil.Heisenberg.OrthogonalSum.tmul_apply`. -/
 noncomputable def OrthogonalSum.tmul : Model H₁ →L[ℂ] Model H₂ →L[ℂ] Model H :=
   ((heisenbergRep.left S).integrated.flip ∘L (heisenbergRep.right S).integrated.flip vacElem).flip
 
@@ -753,16 +755,16 @@ lemma OrthogonalSum.exists_restriction :
   rw [S.heisenbergOp_equiv_vacElem]
   exact h_tmul v (heisenbergOp a vacElem) (heisenbergOp b vacElem)
 
-end New.Heisenberg
+end Weil.Heisenberg
 
 /-!
 ## Transport of the model along a linear or conjugate linear isomorphism
 
-Let `e`, `e'` be vacua (`New.Heisenberg.IsVacuum`) for Heisenberg cocycles on `W`, `W'`, and let
+Let `e`, `e'` be vacua (`Weil.Heisenberg.IsVacuum`) for Heisenberg cocycles on `W`, `W'`, and let
 `φ : W' ≃ W` be an isomorphism of topological groups that matches the vacua and matches the cocycles
-up to `σ`, the identity or the conjugation of `ℂ`. `New.Heisenberg.IsVacuum.transport` is the
-`σ`-semilinear map `v ↦ σ ∘ v ∘ φ` between the models `New.Heisenberg.IsVacuum.Model` (integrable
-functions reproduced by the vacuum kernel); `New.Heisenberg.IsVacuum.map_integral_and_map_vacuum` is
+up to `σ`, the identity or the conjugation of `ℂ`. `Weil.Heisenberg.IsVacuum.transport` is the
+`σ`-semilinear map `v ↦ σ ∘ v ∘ φ` between the models `Weil.Heisenberg.IsVacuum.Model` (integrable
+functions reproduced by the vacuum kernel); `Weil.Heisenberg.IsVacuum.map_integral_and_map_vacuum` is
 the change of variables behind it.
 -/
 
@@ -770,7 +772,7 @@ section ModelTransport
 
 open MeasureTheory Measure Complex
 
-namespace New.Heisenberg.IsVacuum
+namespace Weil.Heisenberg.IsVacuum
 
 variable {W W' : Type*} [AddCommGroup W] [TopologicalSpace W] [MeasurableSpace W]
   [IsTopologicalAddGroup W] [BorelSpace W] [SecondCountableTopology W] [LocallyCompactSpace W]
@@ -857,7 +859,7 @@ lemma transport_apply (hβ : ∀ x y : W', σ (H.β (φ x) (φ y)) = H'.β x y)
     (hφ : ∀ x : W', e (φ x) = e' x) (v : Model H) (x : W') :
     transport hβ hφ v x = σ (v (φ x)) := rfl
 
-end New.Heisenberg.IsVacuum
+end Weil.Heisenberg.IsVacuum
 
 end ModelTransport
 

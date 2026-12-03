@@ -15,9 +15,11 @@ Source: new. Part of the description of the contributing terms of the Poincaré 
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -25,7 +27,7 @@ noncomputable section
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Function Matrix Finset
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
@@ -36,7 +38,7 @@ lemma reduction_apply_congr {k : S.latticeStabilizer} (l : S.latticeStabilizer) 
     (w : S.chosenPlaces i) {a b : 𝔰.BesselIndex}
     (h_entry : (k : S.GFin).val a b = (l : S.GFin).val a b) :
     S.reduction k i w a b = S.reduction l i w a b :=
-  congrArg (New.reduceAt (w : FinPlace E)) (Subtype.ext h_entry)
+  congrArg (NumberFields.reduceAt (w : FinPlace E)) (Subtype.ext h_entry)
 
 variable (S) in
 /-- The residue field at a chosen place `w` of index `i` has `S.levelPrime i` elements. -/
@@ -116,15 +118,15 @@ def residueLiftOnChosenPlaces (u : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResFi
 /-- The lift has the prescribed residues and zero residues at the conjugate places. -/
 lemma residueLiftOnChosenPlaces_spec (u : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val)
     (p : Σ i : Fin 2, S.chosenPlaces i) :
-    New.reduceAt p.2.val (residueLiftOnChosenPlaces u) = u p ∧
-      New.reduceAt p.2.val (star (residueLiftOnChosenPlaces u)) = 0 := by
+    NumberFields.reduceAt p.2.val (residueLiftOnChosenPlaces u) = u p ∧
+      NumberFields.reduceAt p.2.val (star (residueLiftOnChosenPlaces u)) = 0 := by
   classical
   have h_idem (p q : Σ i : Fin 2, S.chosenPlaces i) :
-      New.reduceAt (p.snd : FinPlace E) (chosenPlaceSingletonIdempotent q) = if p = q then 1 else 0 := by
+      NumberFields.reduceAt (p.snd : FinPlace E) (chosenPlaceSingletonIdempotent q) = if p = q then 1 else 0 := by
     simpa only [chosenPlaceSingletonIdempotent, Set.mem_singleton_iff] using
       ((S.chosenPlaceIdempotent_spec {q}).2.2 p).1
   have h_star_idem (p q : Σ i : Fin 2, S.chosenPlaces i) :
-      New.reduceAt (p.snd : FinPlace E) (star (chosenPlaceSingletonIdempotent q)) = 0 :=
+      NumberFields.reduceAt (p.snd : FinPlace E) (star (chosenPlaceSingletonIdempotent q)) = 0 :=
     ((S.chosenPlaceIdempotent_spec {q}).2.2 p).2
   constructor
   · simp [residueLiftOnChosenPlaces, h_idem, leastNatResidue_cast]
@@ -138,8 +140,8 @@ def pairedResidueLift (t t' : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p
 /-- Reduction recovers `t` at the chosen places and `t'` at their conjugates. -/
 lemma pairedResidueLift_spec (t t' : ∀ p : Σ i : Fin 2, S.chosenPlaces i, ResField p.2.val)
     (p : Σ i : Fin 2, S.chosenPlaces i) :
-    New.reduceAt p.2.val (pairedResidueLift t t') = t p ∧
-      New.reduceAt p.2.val (star (pairedResidueLift t t')) = t' p := by
+    NumberFields.reduceAt p.2.val (pairedResidueLift t t') = t p ∧
+      NumberFields.reduceAt p.2.val (star (pairedResidueLift t t')) = t' p := by
   simp [pairedResidueLift, (residueLiftOnChosenPlaces_spec t p).1, (residueLiftOnChosenPlaces_spec t p).2,
     (residueLiftOnChosenPlaces_spec t' p).1, (residueLiftOnChosenPlaces_spec t' p).2]
 
@@ -166,19 +168,19 @@ end PoincareMap.BesselSeriesData
 /-!
 ## The group U(X₀) in the lattice basis: integrality, reduction, class sums
 
-The unitary group `New.Gf E 𝔰.κ` of the standard form on `X₀`, with basis indexed by `𝔰.κ`, over
+The unitary group `UnitaryGroups.Gf E 𝔰.κ` of the standard form on `X₀`, with basis indexed by `𝔰.κ`, over
 the finite adeles embeds, by `PoincareMap.BesselSeriesData.inclHFin`, in the larger unitary group of the filling data
 `S` (`PoincareMap.BesselSeriesData`). The larger group is written in the basis of a lattice that involves the idele
 `S.piN` of norm `S.N` at the index `𝔰.k₀`.
 
-`New.IsIntMatrix` says that a matrix has entries in a subring; `scaleAt p k₀` is the diagonal
+`MatrixAlgebra.IsIntMatrix` says that a matrix has entries in a subring; `scaleAt p k₀` is the diagonal
 matrix with `p` at `k₀` and `1` elsewhere; `congruenceGL M e` is the group of integral invertible
 matrices whose rows `e i` are congruent to those of `1` modulo `M`.
 -/
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField Matrix Valued
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
@@ -353,7 +355,7 @@ end PoincareMap.BesselSeriesData
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Matrix Fin Nat Function intGL Units IsAdelic
 

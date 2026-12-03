@@ -15,14 +15,14 @@ under a closed subgroup `N` are then written in Iwasawa coordinates `G = N · i(
 
 ## Main definitions and results
 
-* `New.integral_tsum_eq_integral_tsum_block`: the integral over `Γ \ G` of the sum over all
+* `AutomorphicForm.integral_tsum_eq_integral_tsum_block`: the integral over `Γ \ G` of the sum over all
   translates of a block `C` is the integral over `S \ G` of the sum over `C`, where `S` is the
-  group that keeps `C`. `New.integral_tsum_block` adds integrability and termwise integration.
-* `New.integral_tsum_orbit_eq_integral_stabilizer`: the case of one orbit, with `S` the image of the
+  group that keeps `C`. `AutomorphicForm.integral_tsum_block` adds integrability and termwise integration.
+* `AutomorphicForm.integral_tsum_orbit_eq_integral_stabilizer`: the case of one orbit, with `S` the image of the
   stabiliser of a point.
-* `New.lintegral_iwasawa`: `dn dm dk` in the coordinates `i m * n * k` is a multiple of Haar
+* `AutomorphicForm.lintegral_iwasawa`: `dn dm dk` in the coordinates `i m * n * k` is a multiple of Haar
   measure.
-* `New.integral_quotMeasure_iwasawa_of_scale`: given a measure scale, the integral over `Γ \ G`
+* `AutomorphicForm.integral_quotMeasure_iwasawa_of_scale`: given a measure scale, the integral over `Γ \ G`
   of an `N`- and `Γ`-invariant function `F` is a nonzero multiple of the integral of
   `w m * F (i m * k)`, where conjugation by `i m` scales the Haar measure of `N` by `w m`.
 
@@ -41,6 +41,8 @@ identifies with a discrete subgroup `Γ` of `G`. The summands `k y : G → ℂ` 
 equivariant: `k (γ • y) (i γ * x) = k y x`.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
 section OrbitUnfolding
@@ -51,7 +53,7 @@ open scoped Classical in
 /-- Let `i` be injective, and let `γ` carry a point of `C` into `C` exactly when `i γ` lies in the
 subgroup `S` of the range of `i`. If `β` has sum `1` over each `S`-orbit in `G`, then the sum of
 `β (i γ * x)` over the `γ` that carry `y` into `C` is `1`, provided that there is such a `γ`. -/
-lemma New.tsum_cutoff_smul_mem_eq_one {Λ G Y : Type*} [Group Λ] [Group G] [MulAction Λ Y]
+lemma AutomorphicForm.tsum_cutoff_smul_mem_eq_one {Λ G Y : Type*} [Group Λ] [Group G] [MulAction Λ Y]
     {i : Λ →* G} (hi : Function.Injective i) {S : Subgroup G} (hS : S ≤ i.range) {C : Set Y}
     (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S) {β : G → ℝ≥0∞}
     (hβ_one : ∀ x : G, ∑' s : S, β (s * x) = 1) {y : Y} {γ₀ : Λ} (hγ₀ : γ₀ • y ∈ C) (x : G) :
@@ -68,7 +70,7 @@ lemma New.tsum_cutoff_smul_mem_eq_one {Λ G Y : Type*} [Group Λ] [Group G] [Mul
 
 /-- If the `k y` are measurable and `∑ ‖k y‖` has finite integral for `ν`, then `(x, y) ↦ k y x` is
 integrable for the product of `ν` with the counting measure. -/
-lemma New.integrable_prod_count_of_lintegral_lt_top {X Y : Type*} [MeasurableSpace X]
+lemma AutomorphicForm.integrable_prod_count_of_lintegral_lt_top {X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] [MeasurableSingletonClass Y] [Countable Y] {ν : Measure X} {k : Y → X → ℂ}
     (hk_meas : ∀ y : Y, Measurable (k y)) (h_fin : ∫⁻ x : X, ∑' y : Y, ‖k y x‖ₑ ∂ν < ∞) :
     Integrable (fun p : X × Y ↦ k p.2 p.1) (ν.prod count) := by
@@ -78,7 +80,7 @@ lemma New.integrable_prod_count_of_lintegral_lt_top {X Y : Type*} [MeasurableSpa
   simpa only [lintegral_count] using h_fin
 
 /-- If the `k y` are measurable and `∑ ‖k y‖` has finite integral, then `∑ k y` is integrable. -/
-lemma New.integrable_tsum_of_lintegral_lt_top {X Y : Type*} [MeasurableSpace X] [Countable Y]
+lemma AutomorphicForm.integrable_tsum_of_lintegral_lt_top {X Y : Type*} [MeasurableSpace X] [Countable Y]
     {ν : Measure X} [SFinite ν] {k : Y → X → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
     (h_fin : ∫⁻ x : X, ∑' y : Y, ‖k y x‖ₑ ∂ν < ∞) :
     Integrable (fun x : X ↦ ∑' y : Y, k y x) ν := by
@@ -93,7 +95,7 @@ variable {Λ G Y : Type*} [Group Λ] [Group G] [TopologicalSpace G] [MeasurableS
 omit [Group G] [TopologicalSpace G] in
 /-- If the `k y` are almost everywhere strongly measurable and `∑ ‖k y‖` has finite integral, then
 the integrals of the `k y` sum to the integral of `∑ k y`. -/
-lemma New.hasSum_integral_of_lintegral_tsum_lt_top {k : Y → G → ℂ} {ν : Measure G}
+lemma AutomorphicForm.hasSum_integral_of_lintegral_tsum_lt_top {k : Y → G → ℂ} {ν : Measure G}
     (h_fin : ∫⁻ x : G, ∑' y : Y, ‖k y x‖ₑ ∂ν < ∞)
     (h_meas : ∀ y : Y, AEStronglyMeasurable (k y) ν := by fun_prop) :
     HasSum (fun y : Y ↦ ∫ x : G, k y x ∂ν) (∫ x : G, ∑' y : Y, k y x ∂ν) := by
@@ -109,7 +111,7 @@ omit [MeasurableSpace G] [Countable Y] in
 `i γ` lies in the subgroup `S` of `Γ`, and let `D` be the union of the translates of `C`. If `β` has
 sum `1` over each `S`-orbit in `G`, then the sum of `β (i γ * x)` over the `γ` that carry `y` into
 `C` is `1` if `y ∈ D` and `0` otherwise. -/
-lemma New.tsum_cutoff_smul_mem_block (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.tsum_cutoff_smul_mem_block (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {C D : Set Y} (hS : S ≤ Γ)
     (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S) (hD : ∀ y : Y, y ∈ D ↔ ∃ γ : Λ, γ • y ∈ C)
     {β : G → ℝ≥0∞} (hβ_one : ∀ x : G, ∑' s : S, β (s * x) = 1) (y : Y) (x : G) :
@@ -128,7 +130,7 @@ isomorphically onto the discrete subgroup `Γ`, let `γ` carry a point of `C` in
 `i γ` lies in `S ≤ Γ`, and let `D` be the union of the translates of `C`. For measurable `g y` with
 `g (γ • y) (i γ * x) = g y x`, the integral of `∑_D g y` over `Γ \ G` (that is, against
 `Γ.quotMeasure μ`) is the integral of `∑_C g y` over `S \ G`. -/
-lemma New.lintegral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.lintegral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {C D : Set Y}
     (hS : S ≤ Γ) (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S)
     (hD : ∀ y : Y, y ∈ D ↔ ∃ γ : Λ, γ • y ∈ C)
@@ -171,7 +173,7 @@ lemma New.lintegral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
 `C` exactly when `i γ` lies in `S ≤ Γ`, and let `D` be the union of the translates of `C`. For
 measurable `k y` with `k (γ • y) (i γ * x) = k y x`, the integral of `∑_D ‖k y‖` over `Γ \ G` is
 the integral of `∑_C ‖k y‖` over `S \ G`. -/
-lemma New.lintegral_tsum_enorm_block (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.lintegral_tsum_enorm_block (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {C D : Set Y}
     (hS : S ≤ Γ) (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S)
     (hD : ∀ y : Y, y ∈ D ↔ ∃ γ : Λ, γ • y ∈ C) {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
@@ -185,7 +187,7 @@ isomorphically onto the discrete subgroup `Γ`, let `γ` carry a point of `C` in
 `i γ` lies in `S ≤ Γ`, and let `D` be the union of the translates of `C`. Let the `k y` be
 measurable with `k (γ • y) (i γ * x) = k y x`. If `∑_C ‖k y‖` has finite integral over `S \ G`,
 then the integral of `∑_D k y` over `Γ \ G` is the integral of `∑_C k y` over `S \ G`. -/
-lemma New.integral_tsum_eq_integral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.integral_tsum_eq_integral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {C D : Set Y}
     (hS : S ≤ Γ) (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S)
     (hD : ∀ y : Y, y ∈ D ↔ ∃ γ : Λ, γ • y ∈ C) {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
@@ -220,7 +222,7 @@ onto the discrete subgroup `Γ`, let `γ` carry a point of `C` into `C` exactly 
 `k (γ • y) (i γ * x) = k y x`. If `∑_C ‖k y‖` has finite integral over `S \ G`, then the sum over
 `D` of the integrals of `k y` against the measure of `Γ \ G` is the integral of `∑_C k y` over
 `S \ G`. -/
-lemma New.tsum_integral_eq_integral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.tsum_integral_eq_integral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {C D : Set Y}
     (hS : S ≤ Γ) (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S)
     (hD : ∀ y : Y, y ∈ D ↔ ∃ γ : Λ, γ • y ∈ C) {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
@@ -239,7 +241,7 @@ exactly when `i γ` lies in `S ≤ Γ`, and `D` is the union of the translates o
 Then `∑_C k y` is integrable over `S \ G`. Its integral equals the integral of `∑_D k y` over
 `Γ \ G`. It also equals the sum over `D` of the integrals of `k y` against the measure of `Γ \ G`.
 -/
-lemma New.integral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.integral_tsum_block (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {C D : Set Y}
     (hS : S ≤ Γ) (hC : ∀ γ : Λ, ∀ y ∈ C, γ • y ∈ C ↔ i γ ∈ S)
     (hD : ∀ y : Y, y ∈ D ↔ ∃ γ : Λ, γ • y ∈ C) {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
@@ -259,7 +261,7 @@ omit [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [Second
   [T2Space G] [MeasurableSpace G] [BorelSpace G] [Countable Y] in
 /-- If `k (γ • y) (i γ * x) = k y x`, then the term `k y` is invariant on the left under the image
 `S` of the stabiliser of `y`. -/
-lemma New.fixesLeft_map_stabilizer {S : Subgroup G} {k : Y → G → ℂ}
+lemma AutomorphicForm.fixesLeft_map_stabilizer {S : Subgroup G} {k : Y → G → ℂ}
     (hk : ∀ (γ : Λ) (y : Y) (x : G), k (γ • y) (i γ * x) = k y x)
     {y : Y} (h_stab : (stabilizer Λ y).map i = S) : S.FixesLeft (k y) := by
   subst h_stab
@@ -272,7 +274,7 @@ Suppose that the sum of the `‖k z‖` over the orbit of `y` has finite integra
 `k y` is integrable over `S \ G`. Then `k y` is integrable over `S \ G`, and its integral equals the
 integral over `Γ \ G` of the sum of the `k z` over the orbit, and also the sum of their
 integrals. -/
-lemma New.integral_tsum_orbit_eq_integral_stabilizer (hi : Function.Injective i)
+lemma AutomorphicForm.integral_tsum_orbit_eq_integral_stabilizer (hi : Function.Injective i)
     [DiscreteTopology i.range] {μ : Measure G} [IsHaarMeasure μ]
     {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
     (hk : ∀ (γ : Λ) (y : Y) (x : G), k (γ • y) (i γ * x) = k y x) {y : Y}
@@ -303,7 +305,7 @@ and equivariant. Suppose that `∑ ‖k z‖`, over all `z : Y`, has finite inte
 `k y` is integrable over `S \ G`. Then `k y` is integrable over `S \ G`, and its integral equals the
 integral of `∑_D k z` over `Γ \ G` and also the sum over `D` of the integrals of `k z` against
 `Γ.quotMeasure μ`. -/
-lemma New.integral_tsum_orbit_of_lt_top_or_integrable (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.integral_tsum_orbit_of_lt_top_or_integrable (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {D : Set Y}
     {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
     (hk : ∀ (γ : Λ) (y : Y) (x : G), k (γ • y) (i γ * x) = k y x)
@@ -326,7 +328,7 @@ that `k y` is left `S`-invariant (`S.FixesLeft (k y)`). The second is the implic
 `integral_tsum_orbit_of_lt_top_or_integrable`: if `∑ ‖k z‖` has finite integral over `Γ \ G` or
 `k y` is integrable over `S \ G`, then `k y` is integrable over `S \ G`, and its integral equals
 both the integral of `∑_D k z` over `Γ \ G` and the sum over `D` of the integrals of the `k z`. -/
-lemma New.integral_tsum_orbit (hi : Function.Injective i) {Γ S : Subgroup G}
+lemma AutomorphicForm.integral_tsum_orbit (hi : Function.Injective i) {Γ S : Subgroup G}
     [DiscreteTopology Γ] (hΓ : i.range = Γ) {μ : Measure G} [IsHaarMeasure μ] {D : Set Y}
     {k : Y → G → ℂ} (hk_meas : ∀ y : Y, Measurable (k y))
     (hk : ∀ (γ : Λ) (y : Y) (x : G), k (γ • y) (i γ * x) = k y x)
@@ -353,12 +355,12 @@ section IwasawaIntegration
 open MeasureTheory Measure ENNReal NeZero ProbabilityTheory Function
 
 /-- Absorb the scale measured by a test function `f₀` into the weight `β`. -/
-noncomputable def New.measurableScaleWeight {X : Type*}
+noncomputable def AutomorphicForm.measurableScaleWeight {X : Type*}
     (J : (X → ℝ≥0∞) → X → ℝ≥0∞) (x₀ : X) (β f₀ : X → ℝ≥0∞) : X → ℝ≥0∞ :=
   fun x ↦ β x * (J f₀ x₀ / J f₀ x)
 
 /-- A measurable test function of finite nonzero integral determines the scale for every test. -/
-lemma New.measurableScaleWeight_spec {X : Type*} [MeasurableSpace X]
+lemma AutomorphicForm.measurableScaleWeight_spec {X : Type*} [MeasurableSpace X]
     {J : (X → ℝ≥0∞) → X → ℝ≥0∞} {x₀ : X} {β f₀ : X → ℝ≥0∞}
     (hβ : Measurable β) (hf₀ : Measurable f₀) (hJ₀ : Measurable (J f₀))
     (h_zero : J f₀ x₀ ≠ 0) (h_top : J f₀ x₀ ≠ ∞)
@@ -378,7 +380,7 @@ lemma New.measurableScaleWeight_spec {X : Type*} [MeasurableSpace X]
 /-- Let `J f x` be measurable in `x`, and let `J f x₀` be obtained from `J f y` by a finite nonzero
 factor that depends on `y` only. Then this factor can be absorbed into a measurable weight: for
 measurable `β` there is a measurable `g` with `g y * J f y = β y * J f x₀`. -/
-lemma New.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
+lemma AutomorphicForm.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
     {J : (X → ℝ≥0∞) → X → ℝ≥0∞} {x₀ : X} (hJ : ∀ f : X → ℝ≥0∞, Measurable f → Measurable (J f))
     (h_scale : ∀ y : X, ∃ r : ℝ≥0∞, r ≠ 0 ∧ r ≠ ∞ ∧
       ∀ f : X → ℝ≥0∞, Measurable f → r * J f y = J f x₀)
@@ -396,7 +398,7 @@ lemma New.exists_measurable_mul_eq_of_scale {X : Type*} [MeasurableSpace X]
   exact ⟨_, measurableScaleWeight_spec hβ hf (hJ f hf) h_zero h_top h_scale⟩
 
 /-- A function that is integrable for `∞ • q` vanishes `q`-almost everywhere. -/
-lemma New.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q : Measure X}
+lemma AutomorphicForm.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q : Measure X}
     {F : X → ℂ} (h_int : Integrable F (∞ • q)) : F =ᵐ[q] 0 := by
   have hF : AEStronglyMeasurable F q :=
     h_int.aestronglyMeasurable.mono_ac (absolutelyContinuous_smul top_ne_zero)
@@ -407,11 +409,11 @@ lemma New.ae_eq_zero_of_integrable_top_smul {X : Type*} [MeasurableSpace X] {q :
 
 /-- The integral coefficient after removing a measure scale `c`.
 For `c = ∞`, integrability forces the integral to vanish, and we use the coefficient `1`. -/
-noncomputable def New.integralMeasureScaleFactor (c V : ℝ≥0∞) : ℝ :=
+noncomputable def AutomorphicForm.integralMeasureScaleFactor (c V : ℝ≥0∞) : ℝ :=
   if c = ∞ then 1 else V.toReal / c.toReal
 
 /-- The coefficient for dividing the integral formula by the measure scale. -/
-lemma New.integralMeasureScaleFactor_spec {X : Type*} [MeasurableSpace X] (q : Measure X)
+lemma AutomorphicForm.integralMeasureScaleFactor_spec {X : Type*} [MeasurableSpace X] (q : Measure X)
     {c V : ℝ≥0∞} (hc : c ≠ 0) (hV_zero : V ≠ 0) (hV_top : V ≠ ∞) :
     integralMeasureScaleFactor c V ≠ 0 ∧
       ∀ (F : X → ℂ) (I : ℂ), Measurable F → Integrable F (c • q) →
@@ -434,7 +436,7 @@ lemma New.integralMeasureScaleFactor_spec {X : Type*} [MeasurableSpace X] (q : M
 /-- Let `i a` lie in `N` only for `a = 1`, let `δ` be injective, and let `Γ` contain every `i (δ d)`
 and lie in the union of the `N · i (δ d)⁻¹`. Then every element of `Γ` is uniquely `i (δ d) * γ`
 with `γ ∈ Γ ∩ N`. -/
-lemma New.exists_equiv_prod_subgroupOf {G M D : Type*} [Group G] [Group M] {N Γ : Subgroup G}
+lemma AutomorphicForm.exists_equiv_prod_subgroupOf {G M D : Type*} [Group G] [Group M] {N Γ : Subgroup G}
     {i : M →* G} (h_triv : ∀ a : M, i a ∈ N → a = 1) {δ : D → M} (hδ : δ.Injective)
     (hδ_mem : ∀ d : D, i (δ d) ∈ Γ) (hΓ : ∀ g ∈ Γ, ∃ d : D, g * i (δ d) ∈ N) :
     ∃ e : D × Γ.subgroupOf N ≃ Γ,
@@ -466,7 +468,7 @@ omit [IsHaarMeasure ν] [IsHaarMeasure lam] in
 /-- Let `N` be unimodular, and let conjugation by `i m` multiply integrals over `N` by `w m`. The
 integral of `f (i a * u * (n * i m * k) * l⁻¹)` over `K × M × N`, times `w m`, is the integral of
 `f (i a * u * l⁻¹)`. -/
-lemma New.ofReal_mul_lintegral_iwasawa_translate [IsMulRightInvariant lam]
+lemma AutomorphicForm.ofReal_mul_lintegral_iwasawa_translate [IsMulRightInvariant lam]
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
       ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
     {f : G → ℝ≥0∞} (hf : Measurable f) (n : N) (m : M) (k : K) :
@@ -496,7 +498,7 @@ lemma New.ofReal_mul_lintegral_iwasawa_translate [IsMulRightInvariant lam]
 omit [PolishSpace G] [IsMulRightInvariant ν] [CompactSpace K] in
 /-- Suppose that conjugation by `i m` multiplies integrals over `N` by `w m`. The integral of
 `g ((i a * u)⁻¹ * (x * l))` over `K × M × N` is the same for `x = n * i m * k` as for `x = 1`. -/
-lemma New.lintegral_iwasawa_inv_mul_translate
+lemma AutomorphicForm.lintegral_iwasawa_inv_mul_translate
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
       ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
     {g : G → ℝ≥0∞} (hg : Measurable g) (n : N) (m : M) (k : K) :
@@ -528,7 +530,7 @@ conjugation by `i m` multiplies integrals over `N` by `w m > 0`. Then the measur
 coordinates `i m * n * k` is `d` times the Haar measure `μ` on `G`, for some `d ∈ [0, ∞]` (`d` may
 be infinite, for instance if `i` has noncompact kernel). Here `lam`, `ν`, `κ` are Haar measures on
 `N`, `M`, `K`. -/
-lemma New.lintegral_iwasawa [PolishSpace M] [LocallyCompactSpace M]
+lemma AutomorphicForm.lintegral_iwasawa [PolishSpace M] [LocallyCompactSpace M]
     (hN : IsClosed (N : Set G)) (_hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
     (h_dec : ∀ g : G, ∃ᵉ (n : N) (m : M) (k : K), g = n * i m * k)
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
@@ -582,13 +584,13 @@ lemma New.lintegral_iwasawa [PolishSpace M] [LocallyCompactSpace M]
     _ = d 1 * ∫⁻ x, f x ∂μ := by simp_rw [hd, lintegral_const_mul _ hf]
 
 /-- The Iwasawa measure scale evaluated on a test function with finite nonzero Haar integral. -/
-noncomputable def New.iwasawaMeasureScale (μ : Measure G) (ν : Measure M)
+noncomputable def AutomorphicForm.iwasawaMeasureScale (μ : Measure G) (ν : Measure M)
     (κ : Measure K) (lam : Measure N) (i : M →* G) (f₀ : G → ℝ≥0∞) : ℝ≥0∞ :=
   (∫⁻ k : K, ∫⁻ m : M, ∫⁻ n : N, f₀ (i m * n * k) ∂lam ∂ν ∂κ) /
     (∫⁻ g : G, f₀ g ∂μ)
 
 /-- The Iwasawa scale from any measurable calibration function works for every measurable test. -/
-lemma New.iwasawaMeasureScale_spec [PolishSpace M] [LocallyCompactSpace M]
+lemma AutomorphicForm.iwasawaMeasureScale_spec [PolishSpace M] [LocallyCompactSpace M]
     (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
     (h_dec : ∀ g : G, ∃ᵉ (n : N) (m : M) (k : K), g = n * i m * k)
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
@@ -609,7 +611,7 @@ let the discrete group `Γ` contain every `i (δ d)` and lie in the union of the
 Suppose that conjugation by `i m` multiplies integrals over `N` by `w m`. Then `w m` times the
 integral over `(Γ ∩ N) \ N` (that is, against `quotMeasure lam`) of a sum over `Γ` unfolds to a sum
 over `d` of integrals over `N` against the Haar measure `lam`. -/
-lemma New.ofReal_mul_lintegral_quotMeasure_tsum [IsMulRightInvariant lam]
+lemma AutomorphicForm.ofReal_mul_lintegral_quotMeasure_tsum [IsMulRightInvariant lam]
     (hN : IsClosed (N : Set G))
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
       ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)
@@ -637,7 +639,7 @@ lemma New.ofReal_mul_lintegral_quotMeasure_tsum [IsMulRightInvariant lam]
 
 omit [IsTopologicalGroup M] [IsHaarMeasure μ] [IsMulRightInvariant μ] [IsMulRightInvariant ν] in
 /-- Unfold the quotient integral using a supplied Iwasawa measure scale. -/
-lemma New.integral_quotMeasure_iwasawa_of_scale [PolishSpace M] [LocallyCompactSpace M]
+lemma AutomorphicForm.integral_quotMeasure_iwasawa_of_scale [PolishSpace M] [LocallyCompactSpace M]
     (hN : IsClosed (N : Set G)) (hw : Continuous w) (hw_pos : ∀ m : M, 0 < w m) (hi : Continuous i)
     (h_conj : ∀ (m : M) (f : G → ℝ≥0∞), Measurable f →
       ∫⁻ n : N, f (i m * n * (i m)⁻¹) ∂lam = ENNReal.ofReal (w m) * ∫⁻ n : N, f n ∂lam)

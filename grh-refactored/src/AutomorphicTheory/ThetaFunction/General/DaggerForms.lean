@@ -4,9 +4,11 @@ public import NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic
 
 /-! # Coefficients of Hermitian linear forms -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
-namespace New
+namespace ThetaFunction
 
 open NumberField ComplexConjugate
 
@@ -45,6 +47,6 @@ lemma daggerForms_eq_weightEmbedding (u : J → n → E) (j : J) (x : InfinitePl
     daggerForms u j x = weightEmbedding ιₚ x.1 (u j x.2) := by
   rw [daggerForms_apply, dagger_apply, weightEmbedding_apply_conj]
 
-end New
+end ThetaFunction
 
 end

@@ -10,13 +10,15 @@ A local element reduces to zero outside the local integers. A family of local re
 defines a function on finite adelic matrices supported on those integral at the family of places.
 -/
 
+open Analysis MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
 open Matrix IsLocalRing Valued NumberField
 
-namespace New
+namespace UnitaryGroups
 
 section
 variable {E : Type*} [Field E] [NumberField E] {w : FinPlace E}
@@ -43,4 +45,4 @@ def residueDatum (w : ι → FinPlace E) (f : ((i : ι) → Matrix n' n (ResFiel
 
 end
 
-end New
+end UnitaryGroups

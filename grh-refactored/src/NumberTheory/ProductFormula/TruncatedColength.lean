@@ -15,9 +15,10 @@ Adjoining scalar identity columns measures the image modulo that scalar.
 Source: new. Definitions and estimates set up for this proof.
 -/
 
+open MatrixAlgebra NumberFields Selmer
+
 @[expose] public section
 
-open New
 
 noncomputable section
 
@@ -113,7 +114,7 @@ lemma range_fromCols_smul_one (A : Matrix I I O) (a : O) :
 /-- When every vector is a sum of a column combination and a vector divisible by `a` up to a
 determinant dividing `z`, the maximal minor ideal of the augmented matrix contains `z`. -/
 lemma mem_maximalMinorIdeal_fromCols_of_colengthDvd (A : Matrix I I O) (a z : O)
-    (h : New.ColengthDvd ⊤ (A.mulVecLin.range ⊔ a • ⊤) z) :
+    (h : MatrixAlgebra.ColengthDvd ⊤ (A.mulVecLin.range ⊔ a • ⊤) z) :
     z ∈ maximalMinorIdeal (fromCols A (a • (1 : Matrix I I O))) := by
   classical
   let e : Fin (Fintype.card I) ≃ I := (Fintype.equivFin I).symm
@@ -146,7 +147,7 @@ for the corresponding augmented column span. -/
 lemma truncatedColength_le_of_colengthDvd (A : Matrix I I O) {p : ℕ} (hp : 1 < p)
     (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1)
     (hv : v (p : O) = (p : ℝ≥0)⁻¹) {m l : ℕ}
-    (h : New.ColengthDvd ⊤ (A.mulVecLin.range ⊔ (p : O) ^ m • ⊤) ((p : O) ^ l)) :
+    (h : MatrixAlgebra.ColengthDvd ⊤ (A.mulVecLin.range ⊔ (p : O) ^ m • ⊤) ((p : O) ^ l)) :
     truncatedColength p v A ((p : O) ^ m) ≤ l := by
   have h_minor := valuation_le_valuedMaximalMinorNorm v h_integral _
     (mem_maximalMinorIdeal_fromCols_of_colengthDvd A _ _ h)
@@ -301,7 +302,7 @@ private lemma truncatedMinorNorm_mul_GL [IsDomain O] [ValuationRing O]
     (v : Valuation O ℝ≥0) (h_integral : ∀ z : O, v z ≤ 1)
     (U : GL I O) (A : Matrix I I O) (a : O) :
     truncatedMinorNorm v (U.val * A) a = truncatedMinorNorm v A a := by
-  obtain ⟨g, -, g', -, d, rfl⟩ := New.isValuationPair_top.smith_normal_form A
+  obtain ⟨g, -, g', -, d, rfl⟩ := MatrixAlgebra.isValuationPair_top.smith_normal_form A
   have h : U.val * (g.val * diagonal d * g'.val) =
       (U * g).val * diagonal d * g'.val := by
     simp only [Units.val_mul, Matrix.mul_assoc]
@@ -314,7 +315,7 @@ private lemma exists_truncatedMinorNorm_det [IsDomain O] [ValuationRing O]
     ∃ (U : GL I O) (C R : Matrix I I O), C = A * U.val + a • R ∧
       v C.det = truncatedMinorNorm v A a := by
   classical
-  obtain ⟨g, -, g', -, d, rfl⟩ := New.isValuationPair_top.smith_normal_form A
+  obtain ⟨g, -, g', -, d, rfl⟩ := MatrixAlgebra.isValuationPair_top.smith_normal_form A
   let b (i : I) : O := if a ∣ d i then a else d i
   have h_dvd {x y : O} (h : x ∣ y) : v y ≤ v x := by
     obtain ⟨q, rfl⟩ := h

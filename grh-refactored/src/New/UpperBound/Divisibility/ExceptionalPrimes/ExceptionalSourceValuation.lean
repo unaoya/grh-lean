@@ -9,6 +9,8 @@ public import New.ThetaLift.UpperRow.ChainDatumExpansion
 # Composite-lift gauge at an exceptional prime
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Module Finset Submodule Real

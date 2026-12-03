@@ -8,16 +8,22 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 Forms supported on the selected point and their compatibility with the lifts.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace ThetaLift.Rows
+end ThetaLift.Rows
+
 @[expose] public section
 
-namespace New.Rows
+namespace ThetaLift.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows Weil.Rows
 
 open Matrix NumberField ComplexConjugate
 
 variable {E r n : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
   [Fintype n] [DecidableEq n] {O : DescentPair E r n}
 
-/-- The element `k` of the integral level `New.stdLevel` has component 1 at every finite place
+/-- The element `k` of the integral level `UnitaryGroups.stdLevel` has component 1 at every finite place
 other than those of M and Q (the set `O.places`) and their conjugates, its reductions at the chosen
 places `O.placeAt (Sum.inl i)` have the columns `Y i` at the indices `O.incl`, and its reductions at
 the places `O.placeAt (Sum.inr i)` of the twist have unit vectors in the rows `e`. Columns are
@@ -70,7 +76,7 @@ lemma pointLiftResidueFamily_spec {m t u : ℕ} (order : Fin m ≃ n)
       exact orderedColumnCompletion_spec e order twistPositions hi h_twist⟩
 
 variable (O) in
-/-- The map sending `v` to the form `δ_h (v)` on `V = I_n` (`New.deltaForm`), supported on the class
+/-- The map sending `v` to the form `δ_h (v)` on `V = I_n` (`AutomorphicForm.deltaForm`), supported on the class
 of the point `h` of the finite unitary group `Gf E n`: its value at `y` is the sum of
 `O.levelChar (h⁻¹ γ y) • ρ γ⁻¹ v` over the rational `γ` (embedded by `embFin`) with `h⁻¹ γ y` in the
 level group of `O`. Here `ρ` is the representation whose highest weight is given by `O.columnCount`
@@ -276,4 +282,4 @@ lemma normalizedDescent_pointForm [WeilData E] (h : Gf E n)
     show (O.charW.val (detFin 1 A.val) : ℂ) = 1 by simp, one_smul]
   simp only [h_red, A, residueBlockDatum_inv_pointLift_mul]
 
-end New.Rows
+end ThetaLift.Rows

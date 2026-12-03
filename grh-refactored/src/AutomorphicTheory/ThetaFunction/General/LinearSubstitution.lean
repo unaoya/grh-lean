@@ -5,13 +5,15 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 
 /-! # Linear substitutions and operations on integral power series -/
 
+open FormalSeries MatrixAlgebra NumberFields
+
 @[expose] public section
 
 section Rescale
 
 open MvPowerSeries
 
-namespace New
+namespace ThetaFunction
 
 variable {R X : Type} [CommRing R]
 
@@ -22,7 +24,7 @@ lemma map_rescale {S : Type} [CommRing S] (φ : R →+* S) (a : R) (F : MvPowerS
   ext α
   simp [Finsupp.prod]
 
-end New
+end ThetaFunction
 
 end Rescale
 
@@ -30,7 +32,7 @@ section LinearForm
 
 open Finset MvPowerSeries Nat Finsupp
 
-namespace New
+namespace ThetaFunction
 
 variable {p : ℕ} [Fact p.Prime] {X : Type} [Fintype X]
 
@@ -82,6 +84,6 @@ lemma seriesToCp_subst {X : Type} {L : MvPowerSeries X (valRingCp p)} (hL : cons
     seriesToCp (G.subst L) = PowerSeries.subst (seriesToCp L) (seriesToCp G) :=
   PowerSeries.map_subst (.of_constantCoeff_zero hL) G
 
-end New
+end ThetaFunction
 
 end LinearForm

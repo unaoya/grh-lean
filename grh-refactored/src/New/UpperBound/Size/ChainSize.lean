@@ -19,6 +19,8 @@ The exponent keeps the logarithm of the class count, the coefficient bound, and 
 sum of the individual kernel exponents.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

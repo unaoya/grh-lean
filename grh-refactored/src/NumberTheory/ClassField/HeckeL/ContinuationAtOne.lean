@@ -7,8 +7,8 @@ public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
 /-!
 # Analyticity at 1 of L-functions of nontrivial Hecke characters
 
-This file proves that partial Hecke `L`-functions `New.eulerProd (heckeCoeff ψ S)` of nontrivial
-characters extend analytically to `s = 1`. Here `ψ` satisfies `New.IsHeckeOfType ψ n`, `S` is a
+This file proves that partial Hecke `L`-functions `ClassField.eulerProd (heckeCoeff ψ S)` of nontrivial
+characters extend analytically to `s = 1`. Here `ψ` satisfies `ClassField.IsHeckeOfType ψ n`, `S` is a
 finite set of primes, and only real `s ≥ 1` is treated. The file combines the theta-sum estimate
 of `NumberTheory.ClassField.HeckeL.IdelicThetaSum` with the finite-place half of Tate's thesis. This yields
 three results: analyticity at `1`, a prime density statement and, for `ψ ^ 2 ≠ 1`, nonvanishing
@@ -16,29 +16,29 @@ on `[1, ∞)`. Valuations are multiplicative: `v x ≤ 1` means integral.
 
 ## Main definitions and results
 
-* `New.IsHeckeOfType.integral_mul_finIdeleAbs_rpow_eq_eulerProd_mul`: the integral of `f ψ |·| ^ s`
+* `ClassField.IsHeckeOfType.integral_mul_finIdeleAbs_rpow_eq_eulerProd_mul`: the integral of `f ψ |·| ^ s`
   over the finite ideles is the partial `L`-function of `ψ` times a volume;
-  `New.IsHeckeOfType.tate_integral` adds that this volume is nonzero.
-* `New.IsHeckeOfType.exists_analyticAt_one_eulerProd`: for `ψ ≠ 1` the partial `L`-function extends
+  `ClassField.IsHeckeOfType.tate_integral` adds that this volume is nonzero.
+* `ClassField.IsHeckeOfType.exists_analyticAt_one_eulerProd`: for `ψ ≠ 1` the partial `L`-function extends
   analytically to a neighbourhood of `1`.
-* `New.IsHeckeOfType.exists_hasPrimeDensity`: for `ψ ≠ 1` the partial `L`-function is continuous on
+* `ClassField.IsHeckeOfType.exists_hasPrimeDensity`: for `ψ ≠ 1` the partial `L`-function is continuous on
   `[1, ∞)`, and the values of `ψ` have mean `-m` over the primes of degree one, for some natural
   number `m`.
-* `New.IsHeckeOfType.eulerProd_ne_zero`: for `ψ ^ 2 ≠ 1` the partial `L`-function has no zero on
+* `ClassField.IsHeckeOfType.eulerProd_ne_zero`: for `ψ ^ 2 ≠ 1` the partial `L`-function has no zero on
   `[1, ∞)`.
 
 Notions from other files:
-* `New.finIdeleAbs`: The module |x| of a finite idele x: the adelic absolute value of the idele with
-  finite part x and component 1 at infinity. `New.ZetaIntegral.ideleModule`: the module of an idele.
-* `New.Ô`: The subring Ô of finite adeles of K that are integral at every finite place.
-  `New.ZetaIntegral.adelicTent r d`: a tent of radius `r` at `1` times the indicator of
+* `NumberFields.finIdeleAbs`: The module |x| of a finite idele x: the adelic absolute value of the idele with
+  finite part x and component 1 at infinity. `ClassField.ZetaIntegral.ideleModule`: the module of an idele.
+* `NumberFields.Ô`: The subring Ô of finite adeles of K that are integral at every finite place.
+  `ClassField.ZetaIntegral.adelicTent r d`: a tent of radius `r` at `1` times the indicator of
   `d * (x - 1) ∈ Ô`.
-* `New.eulerProd`: The Euler product `∏ (1 - a v * q ^ (-s))⁻¹` over the primes `v` of `K`, with
+* `ClassField.eulerProd`: The Euler product `∏ (1 - a v * q ^ (-s))⁻¹` over the primes `v` of `K`, with
   `q = v.q` the norm of `v`, as a function of real `s > 1`; at `s = 1` it is the limit from the
   right, if that exists.
-* `New.IsHeckeOfType ψ n`: the character `ψ` of the finite ideles is the finite part of a Hecke
+* `ClassField.IsHeckeOfType ψ n`: the character `ψ` of the finite ideles is the finite part of a Hecke
   character of type `n`: its kernel is open and `ψ x * ∏_w (Φ_w x / |Φ_w x|) ^ (n w) = 1` on `Kˣ`.
-* `New.heckeCoeff ψ S`: the function on finite places sending `v ∉ S` to the value of `ψ` at the
+* `ClassField.heckeCoeff ψ S`: the function on finite places sending `v ∉ S` to the value of `ψ` at the
   local idele of the chosen uniformiser at `v`, and `v ∈ S` to `0`.
 
 ## Relation to the literature
@@ -53,6 +53,8 @@ Theory, VI 4.8–4.9 (finite order); S. Lang, Algebraic Number Theory (non-vanis
 Theory of the Riemann zeta-function, §2.11 (the Riemann-sum continuation is Müntz's formula over ℚ).
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
@@ -61,7 +63,7 @@ section HeckeContinuation
 
 open NumberField Complex MeasureTheory Valued Function IsDedekindDomain
 
-namespace New
+namespace ClassField
 
 variable {K : Type*} [Field K] [NumberField K] {ψ : (𝔸f K)ˣ →* ℂˣ}
 
@@ -960,7 +962,7 @@ lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 
 
 end IsHeckeOfType
 
-end New
+end ClassField
 
 end HeckeContinuation
 

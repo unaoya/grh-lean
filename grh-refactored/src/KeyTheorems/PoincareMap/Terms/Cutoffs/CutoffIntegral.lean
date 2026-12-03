@@ -16,9 +16,11 @@ averaging apply to any cutoff whose translates under a countable group sum to on
 Source: new. The integral of a class cutoff in the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap
 
@@ -75,7 +77,7 @@ section UnipotentCovolume
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open NumberField MeasureTheory Matrix Complex Finset RealPlace Sum ENNReal Function Fintype
 
@@ -371,7 +373,7 @@ end Coordinates
 
 /-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. For every class `c`
 and archimedean point `y`, the integral of the cutoff `u ↦ S.classCutoff c (u y)` over the real
-unipotent group 𝖴_∞, for the product of the Haar measures `New.Shape.besselHaar`, is the number
+unipotent group 𝖴_∞, for the product of the Haar measures `MatrixAlgebra.Shape.besselHaar`, is the number
 `S.unipotentCovolume`, which depends neither on `c` nor on `y`.
 
 A case of the covolume computation for Heisenberg radicals, with a fixed product Haar measure in

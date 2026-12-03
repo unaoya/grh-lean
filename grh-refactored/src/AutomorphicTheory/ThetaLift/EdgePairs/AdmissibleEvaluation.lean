@@ -42,6 +42,11 @@ Notions from other files:
 See `New.UpperBound.Seesaw.SeesawIdentity` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Grading
+end UnitaryGroups.Grading
+
 @[expose] public section
 
 open Exchange
@@ -50,7 +55,8 @@ open FiniteGL
 
 noncomputable section
 
-namespace New.Seesaw
+namespace ThetaLift.Seesaw
+open AutomorphicForm.Seesaw Weil.Seesaw
 
 /-! ## Membership in a glued lattice -/
 
@@ -149,17 +155,19 @@ lemma inv_xFin_flipSum_mulVec_mem_iff (y : ι ⊕ ι'' → 𝔸f E) :
   simp only [inv_xFin_flipSum, fromBlocks_mulVec, mem_stdLattice, Sum.forall, Sum.elim_inl,
     Sum.elim_inr, zero_mulVec, add_zero, zero_add, smul_mulVec, mulVec_smul]
 
+open UnitaryGroups.Grading in
 /-- The rows of the finite part of the point of `V'` at the basis vectors of `X' ⊕ Unit`. -/
-def _root_.New.Grading.gradeZeroRows (Y' : Grading V' N (X' ⊕ Unit) m') :
+def _root_.UnitaryGroups.Grading.gradeZeroRows (Y' : Grading V' N (X' ⊕ Unit) m') :
     Matrix (X' ⊕ Unit) ι' (𝔸f E) :=
   (inclMatrix (𝔸f E) (Y'.indexEquiv ∘ Sum.inl))ᵀ * V'.xFin.val
 
+open UnitaryGroups.Grading in
 omit [WeilData E] in
 /-- Let `Y'` present `V'` as `X' ⊕ Unit` plus a string of even length `m'`, and suppose that the
 finite point of `V'` spans the lattice of `gradedLatticeBasis` for `a`, `π`, `u`. For even length
 this basis is the identity on `X' ⊕ Unit` and scales the string vectors by `u a⁻¹` or `u ā`. Then
 the rows of the point at `X' ⊕ Unit` are integral. -/
-lemma _root_.New.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)}
+lemma _root_.UnitaryGroups.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)}
     (hL : Y'.SpansLattice a π u) (h_even : ¬Odd m') : IsIntMatrix (Ô E) Y'.gradeZeroRows := by
   obtain ⟨k, hk, h_point⟩ : ∃ k ∈ intGL ι' (Ô E),
       V'.xFin.val = gradedLatticeBasis Y'.indexEquiv a π u * k.val := hL
@@ -172,10 +180,11 @@ lemma _root_.New.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ} {u : uni
   rw [h_row]
   exact (mem_intGL.1 hk).1 _ j
 
+open UnitaryGroups.Grading in
 omit [WeilData E] in
 /-- The adjoint of the rows of the point of `V'` at `X' ⊕ Unit` consists of the columns of the
 inverse point at these basis vectors, since the form of `V'` is `1` on them. -/
-lemma _root_.New.Grading.conjTranspose_gradeZeroRows (Y' : Grading V' N (X' ⊕ Unit) m') :
+lemma _root_.UnitaryGroups.Grading.conjTranspose_gradeZeroRows (Y' : Grading V' N (X' ⊕ Unit) m') :
     Y'.gradeZeroRowsᴴ = V'.xFin⁻¹.val * inclMatrix (𝔸f E) (Y'.indexEquiv ∘ Sum.inl) := by
   -- The inverse of the point is its adjoint times the Gram matrix, which is `1` on `X' ⊕ Unit`.
   simp [gradeZeroRows, inv_eq_left_inv V'.gram_xFin, ← Matrix.ext_iff, mul_apply, Y'.gram_eq,
@@ -844,6 +853,6 @@ end Pairs
 
 end AdmissibleEvaluation
 
-end New.Seesaw
+end ThetaLift.Seesaw
 
 end

@@ -19,24 +19,24 @@ subrepresentation of smooth vectors.
 
 ## Main definitions and results
 
-* `New.blockParahoric`, `New.proIwahori`: parahoric subgroups and the pro-`p` Iwahori subgroup I₁.
+* `AutomorphicForm.blockParahoric`, `AutomorphicForm.proIwahori`: parahoric subgroups and the pro-`p` Iwahori subgroup I₁.
   They are compact and open.
-* `New.exists_iwasawa_bruhat`: the Iwasawa–Bruhat decomposition and the Iwahori factorisation.
-* `New.iwahoriHeckeHom`: the operators `U_t` = (mean over I₁) ∘ `ρ(t)` on the I₁-fixed vectors are
-  multiplicative in the dominant diagonal `t` (`New.dominantTorus`).
-* `New.IsIwahoriEigen`, `New.IsExponent`: eigenvectors and eigenforms of the `U_t`. `New.torusChar`
+* `AutomorphicForm.exists_iwasawa_bruhat`: the Iwasawa–Bruhat decomposition and the Iwahori factorisation.
+* `AutomorphicForm.iwahoriHeckeHom`: the operators `U_t` = (mean over I₁) ∘ `ρ(t)` on the I₁-fixed vectors are
+  multiplicative in the dominant diagonal `t` (`AutomorphicForm.dominantTorus`).
+* `AutomorphicForm.IsIwahoriEigen`, `AutomorphicForm.IsExponent`: eigenvectors and eigenforms of the `U_t`. `AutomorphicForm.torusChar`
   builds characters of the torus from characters of `Fˣ`.
 
 Notions from other files:
-* `New.IsSmoothRep`: The representation ρ is smooth: every vector is fixed by all g in some
+* `NumberFields.IsSmoothRep`: The representation ρ is smooth: every vector is fixed by all g in some
   neighbourhood of 1.
-* `New.intGL`: For a subring O of R, the subgroup GL_n(O) of GL_n(R): matrices with entries in O
+* `MatrixAlgebra.intGL`: For a subring O of R, the subgroup GL_n(O) of GL_n(R): matrices with entries in O
   whose inverse has entries in O.
-* `New.parabolic`: The subgroup of GL_n(R) of matrices that are block upper triangular for a given
+* `MatrixAlgebra.parabolic`: The subgroup of GL_n(R) of matrices that are block upper triangular for a given
   level function on the indices.
-* `New.diagGL`: The homomorphism sending a family of units of R to the diagonal matrix in GL_n(R)
+* `MatrixAlgebra.diagGL`: The homomorphism sending a family of units of R to the diagonal matrix in GL_n(R)
   with these entries.
-* `New.unitriangular lev R`: the matrices in GL_n(R) that agree with the identity matrix at every
+* `MatrixAlgebra.unitriangular lev R`: the matrices in GL_n(R) that agree with the identity matrix at every
   entry `(i, j)` with `lev j ≤ lev i`; for `lev = id` these are the upper unitriangular matrices.
 
 ## Relation to the literature
@@ -49,11 +49,13 @@ Source: Iwahori–Matsumoto, Publ. IHES 25 (1965); Casselman, Introduction to ad
 representations of p-adic groups: GL_n (notes), §13.
 
 The last section proves conjugacy in I₁ t I₁, twisted by an isometric automorphism of the field
-(`New.exists_inv_mul_mul_map_eq_diagGL_mul`). Source: Görtz–Haines–Kottwitz–Reuman, Compositio 146
+(`AutomorphicForm.exists_inv_mul_mul_map_eq_diagGL_mul`). Source: Görtz–Haines–Kottwitz–Reuman, Compositio 146
 (2010), Thm 1.1.5 (conjugacy in I t I).
 
 See also `AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.HeckeDegrees`.
 -/
+
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -62,7 +64,7 @@ noncomputable section
 /-!
 ## Iwahori level structure of GL_n and the operators U_t
 
-`New.compactMean` is the mean over a compact subgroup, and `New.levelSpace ρ K` is the space of
+`NumberFields.compactMean` is the mean over a compact subgroup, and `NumberFields.levelSpace ρ K` is the space of
 vectors fixed by `K`.
 -/
 
@@ -70,7 +72,7 @@ section IwahoriDefs
 
 open Finset Units Equiv Matrix WithZero Valued IsLocalRing PEquiv
 
-namespace New
+namespace AutomorphicForm
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] (σ : Perm n) {O : Subring R}
 
@@ -147,7 +149,7 @@ def dominantTorus : Submonoid (n → Fˣ) where
 variable {P} (ρ : Rep ℂ (GL n F)) [IsSmoothRep ρ.ρ] (ξ : (n → Fˣ) →* ℂˣ) (l : ρ →ₗ[ℂ] ℂ)
 
 omit [LinearOrder n] in
-/-- The open subgroup `New.residuePreimage P H hP`, the preimage in `GL_n(𝒪)` of a subgroup `H` of
+/-- The open subgroup `AutomorphicForm.residuePreimage P H hP`, the preimage in `GL_n(𝒪)` of a subgroup `H` of
 `GL_n` of the residue field, is compact. -/
 lemma isCompact_residuePreimage {H : Subgroup (GL n (IsLocalRing.ResidueField 𝒪[F]))}
     {hP : ∀ k : intGL n 𝒪[F], intGL.map (residue 𝒪[F]) k ∈ H ↔ P k} :
@@ -224,7 +226,7 @@ variable {ρ} {t t' : n → Fˣ} {x : ρ}
 omit [CompactSpace 𝒪[F]] in
 /-- Let `M` be a square matrix over `F` whose entries are all integral, whose entries below the
 diagonal have valuation `< 1`, and whose diagonal entries are `≡ 1` modulo the maximal ideal. Then
-`M` is the underlying matrix of an element of `New.proIwahori`. In particular, such an `M` is
+`M` is the underlying matrix of an element of `AutomorphicForm.proIwahori`. In particular, such an `M` is
 invertible. -/
 lemma exists_proIwahori_coe_eq_of_residue_unitriangular (M : Matrix n n F)
     (hM_int : ∀ i j : n, v (M i j) ≤ 1) (hM_below : ∀ i j : n, j < i → v (M i j) < 1)
@@ -246,7 +248,7 @@ lemma exists_proIwahori_coe_eq_of_residue_unitriangular (M : Matrix n n F)
   exact ⟨GeneralLinearGroup.map 𝒪[F].subtype k, ⟨⟨k, rfl⟩, hM_below, hM_diag⟩, rfl⟩
 
 omit [CompactSpace 𝒪[F]] in
-/-- `New.exists_proIwahori_coe_eq_of_residue_unitriangular`, with the conditions below and on the
+/-- `AutomorphicForm.exists_proIwahori_coe_eq_of_residue_unitriangular`, with the conditions below and on the
 diagonal as one hypothesis `hM_tri`. -/
 lemma exists_proIwahori_coe_eq (M : Matrix n n F) (hM_int : ∀ i j : n, v (M i j) ≤ 1)
     (hM_tri : (∀ i j : n, j < i → v (M i j) < 1) ∧ ∀ i : n, v (M i i - 1) < 1) :
@@ -254,7 +256,7 @@ lemma exists_proIwahori_coe_eq (M : Matrix n n F) (hM_int : ∀ i j : n, v (M i 
   exists_proIwahori_coe_eq_of_residue_unitriangular M hM_int hM_tri.left hM_tri.right
 
 omit [CompactSpace 𝒪[F]] in
-/-- An invertible matrix lies in `New.proIwahori` exactly when all its entries are integral, its
+/-- An invertible matrix lies in `AutomorphicForm.proIwahori` exactly when all its entries are integral, its
 entries below the diagonal lie in the maximal ideal, and its diagonal entries are `≡ 1` modulo the
 maximal ideal. -/
 @[local simp]
@@ -276,7 +278,7 @@ section
 
 omit [CompactSpace 𝒪[F]]
 
-/-- An upper unitriangular matrix lies in `New.proIwahori` exactly when its entries above the
+/-- An upper unitriangular matrix lies in `AutomorphicForm.proIwahori` exactly when its entries above the
 diagonal are integral. -/
 lemma mem_proIwahori_iff_of_unitriangular (hg_tri : g ∈ unitriangular id F) :
     g ∈ proIwahori ↔ ∀ i j : n, i < j → v (g i j) ≤ 1 := by
@@ -292,7 +294,7 @@ lemma mem_proIwahori_iff_of_unitriangular (hg_tri : g ∈ unitriangular id F) :
   · simp [hg_one i j h_lt.le, h_lt.ne']
   · simp [hg_one i i le_rfl]
 
-/-- For `i ≠ j` (hypothesis `hij`), the transvection `1 + a E_ij` lies in `New.proIwahori` when `a`
+/-- For `i ≠ j` (hypothesis `hij`), the transvection `1 + a E_ij` lies in `AutomorphicForm.proIwahori` when `a`
 lies in the maximal ideal, or when `a` is integral and `i < j`. -/
 lemma transvectionGL_mem_proIwahori {a : F} (ha : v a < 1 ∨ v a ≤ 1 ∧ i < j) :
     transvectionGL hij a ∈ proIwahori := by
@@ -456,7 +458,7 @@ lemma diagGL_conj_mem_proIwahori (hg : g ∈ proIwahori)
   rw [h_entry, mul_right_comm, mul_inv_cancel₀ (t i).ne_zero, one_mul]
   exact hg_diag i
 
-/-- For a dominant diagonal `t` (`New.dominantTorus`: `v (t i)` increases with `i`) and `g : GL n F`
+/-- For a dominant diagonal `t` (`AutomorphicForm.dominantTorus`: `v (t i)` increases with `i`) and `g : GL n F`
 in the pro-`p` Iwahori subgroup `I₁`, some upper unitriangular `u` in `I₁` has
 `diag(t)⁻¹ * (u⁻¹ * g) * diag(t)` in `I₁`. -/
 lemma exists_unipotent_conj_mem_proIwahori (ht : t ∈ dominantTorus) (hg : g ∈ proIwahori) :
@@ -525,7 +527,7 @@ def iwahoriHeckeHom :
     ext
     simp [compactMean_diagGL_compactMean_diagGL]
 
-end New
+end AutomorphicForm
 
 end IwahoriDefs
 
@@ -535,7 +537,7 @@ section CyclicSubrep
 
 open Submodule
 
-namespace New
+namespace AutomorphicForm
 
 variable {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
 
@@ -564,9 +566,9 @@ lemma compactMean_mem_cyclicSpan [IsSmoothRep ρ] [CompactSpace K] (g : G) {x : 
       simpa using apply_mem_cyclicSpan k _ (apply_mem_cyclicSpan g x hx)
   simpa using h_zero
 
-end New
+end AutomorphicForm
 
-namespace New
+namespace AutomorphicForm
 
 variable {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
   [TopologicalSpace G] [IsTopologicalGroup G]
@@ -578,7 +580,7 @@ def smoothVectors : Submodule ℂ V where
   zero_mem' := by simp
   smul_mem' c x hx := hx.mono fun g hgx ↦ by rw [map_smul, hgx]
 
-/-- The subrepresentation of `ρ` on its smooth vectors `New.smoothVectors ρ`. -/
+/-- The subrepresentation of `ρ` on its smooth vectors `AutomorphicForm.smoothVectors ρ`. -/
 def smoothVectorRep : Representation ℂ G (smoothVectors ρ) :=
   ρ.subrepresentation (smoothVectors ρ) fun a x hx ↦ by
     -- `g` fixes `ρ a x` when `a⁻¹ * g * a` fixes `x`, and this conjugate is near `1` with `g`.
@@ -589,23 +591,23 @@ def smoothVectorRep : Representation ℂ G (smoothVectors ρ) :=
 /-- The smooth vectors of `ρ` form a smooth representation. -/
 instance : IsSmoothRep (smoothVectorRep ρ) := ⟨fun x ↦ x.prop.mono fun _ hg ↦ Subtype.ext hg⟩
 
-end New
+end AutomorphicForm
 
 end CyclicSubrep
 
 /-!
 ## Twisted conjugacy in the double cosets of the pro-p Iwahori subgroup
 
-Twisted conjugacy in the double coset `K t K` (`New.iwahoriDoubleCoset`) of the pro-`p` Iwahori
-subgroup `K = New.proIwahori` of `GL_N(F)`. Here `t` is diagonal and the valuations `v` of its
+Twisted conjugacy in the double coset `K t K` (`AutomorphicForm.iwahoriDoubleCoset`) of the pro-`p` Iwahori
+subgroup `K = AutomorphicForm.proIwahori` of `GL_N(F)`. Here `t` is diagonal and the valuations `v` of its
 entries increase strictly.
 
-* `New.exists_inv_mul_mul_map_eq_diagGL_mul`: every `g ∈ K t K` can be moved by `g ↦ k⁻¹ g σ(k)`,
+* `AutomorphicForm.exists_inv_mul_mul_map_eq_diagGL_mul`: every `g ∈ K t K` can be moved by `g ↦ k⁻¹ g σ(k)`,
   `k ∈ K`, to `t d` with `d` diagonal in `K`. Here `σ` is a continuous endomorphism of `F` that
   keeps `v` and is surjective on `GL_N(F)`; it may be the identity.
-* `New.eventually_pow_mul_mem_dominantTorus`: for all large `k`, `t ^ k * s` is dominant
-  (`New.dominantTorus`).
-* `New.diagGL_mem_proIwahori`: a diagonal matrix lies in `K` if and only if each entry is congruent
+* `AutomorphicForm.eventually_pow_mul_mem_dominantTorus`: for all large `k`, `t ^ k * s` is dominant
+  (`AutomorphicForm.dominantTorus`).
+* `AutomorphicForm.diagGL_mem_proIwahori`: a diagonal matrix lies in `K` if and only if each entry is congruent
   to `1` modulo the maximal ideal.
 -/
 
@@ -613,12 +615,12 @@ section IwahoriConjugation
 
 open Matrix WithZero Valued GeneralLinearGroup DoubleCoset Filter
 
-namespace New
+namespace AutomorphicForm
 
 variable {F F' : Type*} {N : ℕ} [Field F] [Valued F ℤᵐ⁰] [Field F']
   [Valued F' ℤᵐ⁰] {g : GL (Fin N) F} {t : Fin N → Fˣ}
 
-/-- The double coset `I₁ diag(t) I₁` in `GL (Fin N) F`, where `I₁ = New.proIwahori` is the pro-`p`
+/-- The double coset `I₁ diag(t) I₁` in `GL (Fin N) F`, where `I₁ = AutomorphicForm.proIwahori` is the pro-`p`
 Iwahori subgroup and `t` is a family of units of `F`. -/
 abbrev iwahoriDoubleCoset (t : Fin N → Fˣ) : Set (GL (Fin N) F) :=
   doubleCoset (diagGL t) (proIwahori : Subgroup (GL (Fin N) F))
@@ -663,7 +665,7 @@ lemma eventually_v_mul_pow_le_one (ht : StrictMono fun i : Fin N ↦ v (t i : F)
     ((isOpen_integer F).mem_nhds (by simp))
 
 /-- If the valuations of `t` increase strictly, then for every diagonal `s` the product `t ^ k * s`
-is dominant (`New.dominantTorus`) for all large `k`. -/
+is dominant (`AutomorphicForm.dominantTorus`) for all large `k`. -/
 lemma eventually_pow_mul_mem_dominantTorus (ht : StrictMono fun i : Fin N ↦ v (t i : F))
     (s : Fin N → Fˣ) :
     ∀ᶠ k : ℕ in atTop, t ^ k * s ∈ dominantTorus := by
@@ -811,7 +813,7 @@ lemma exists_inv_mul_mul_map_eq_diagGL_mul [CompactSpace 𝒪[F]]
   refine ⟨k, k.prop, d, diagGL_mem_proIwahori.mpr hX_diag, ?_⟩
   rw [map_mul, hX, twistedConj, mul_inv_cancel_left]
 
-end New
+end AutomorphicForm
 
 end IwahoriConjugation
 

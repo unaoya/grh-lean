@@ -16,6 +16,8 @@ and restricting, the sum of jet costs by rows, and spanning by short ramified fo
 Source: undetermined.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section

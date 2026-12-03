@@ -13,19 +13,19 @@ Global reciprocity for a number field `K` with absolute Galois group `Γ`, on fi
 Class field theory, local duality and Hecke `L`-functions, in the cases that the proof uses. Here
 `K` is a number field and `Γ` an absolute Galois group.
 
-* `New.IsHeckeOfType.eulerProd_ne_zero`: for a Hecke character `ψ` of `K` whose infinity type is
+* `ClassField.IsHeckeOfType.eulerProd_ne_zero`: for a Hecke character `ψ` of `K` whose infinity type is
   given by an integer at each infinite place, with `ψ ^ 2 ≠ 1`, and a finite set `S` of primes, the
   partial `L`-function `L^S(s, ψ)` is nonzero for real `s ≥ 1`.
-* `New.IsLocalGalois.classOfInvariant_bijective`: for a henselian local field `k` of characteristic
+* `NumberFields.IsLocalGalois.classOfInvariant_bijective`: for a henselian local field `k` of characteristic
   `0`, not necessarily complete, the map from `ℚ/ℤ` to `H²(Γ, k̄ˣ)` is bijective. So the Brauer
   group of `k` is `ℚ/ℤ`.
-* `New.artinMapLiftOfPrincipal`: for totally complex `K`, a continuous homomorphism from the finite
+* `ClassField.artinMapLiftOfPrincipal`: for totally complex `K`, a continuous homomorphism from the finite
   ideles `𝔸_fˣ` to a `T₁` group that is trivial on `Kˣ` factors continuously through `Art`.
-* `New.card_mul_card_le_of_orthogonal`: let `k` be local with valuation ring `O`, `l` a prime with
+* `ClassField.card_mul_card_le_of_orthogonal`: let `k` be local with valuation ring `O`, `l` a prime with
   `#(O/l) = l ^ d`, and `M` a finite Galois module killed by `l ^ r`. Suppose `M` is fixed by a
   subgroup `Q` containing an `l`-power of every element. If groups of 1-cocycles `X` in
   `Hom(M, k̄ˣ)` and `W` in `M` are orthogonal under cup product, then `#X · #W ≤ #M ^ (2 + d)`.
-* `New.RelationSetting.exists_card_cocycles_le`: let `K` be totally complex and `M` finite, killed
+* `Selmer.RelationSetting.exists_card_cocycles_le`: let `K` be totally complex and `M` finite, killed
   by `ℓ ^ r`, unramified outside a finite set `S`, with local conditions at `S` that contain the
   coboundaries. Relations are equivariant homomorphisms from an open normal subgroup `U` to the dual
   of `M` that obey the reciprocity law at the primes split for `U`. If some element is central
@@ -42,41 +42,43 @@ map, and `LocalDuality` counts by Kummer theory and dévissage. In `Global`, pri
 `HeckeL` give the second inequality. This gives Chebotarev and, with Tate's index formula for
 `S`-units, Albert–Brauer–Hasse–Noether. Norm and existence theorems come next. `GreenbergWiles`
 counts cocycles by `S`-units and power residue reciprocity. `Grunwald`, `Avatar` and
-`HeckeCharacter` hold applications. `New.exists_avatar` is in `GaloisRepresentations.PadicHodge.Characters`.
+`HeckeCharacter` hold applications. `PadicHodge.exists_avatar` is in `GaloisRepresentations.PadicHodge.Characters`.
 
 ## This file
 
-* `New.artin_reciprocity`: if the symbol `(ξ, x)` dies on an open subgroup containing the complex
+* `ClassField.artin_reciprocity`: if the symbol `(ξ, x)` dies on an open subgroup containing the complex
   conjugations, the character `ξ` kills the Artin symbol of `x ∈ Kˣ`. This applies when `ξ` kills
-  the conjugations (`New.abelianLift_artinMap_principalIdele_eq_one`) or `x` is totally positive
-  (`New.artinMap_principalIdele_eq_one_of_isTotallyPositive`).
-* `New.abelianLift_artinMap_principalIdele_eq_one_iff`: the sign law for characters nontrivial on
+  the conjugations (`ClassField.abelianLift_artinMap_principalIdele_eq_one`) or `x` is totally positive
+  (`ClassField.artinMap_principalIdele_eq_one_of_isTotallyPositive`).
+* `ClassField.abelianLift_artinMap_principalIdele_eq_one_iff`: the sign law for characters nontrivial on
   all conjugations.
 
-The case `K(μ_q)` is `New.artin_reciprocity_cyclotomic`. Characters `χ : New.QZChar Γ` are
-continuous with values in `ℚ/ℤ`. `New.QZChar.abelianLift χ` is the induced map on the
+The case `K(μ_q)` is `ClassField.artin_reciprocity_cyclotomic`. Characters `χ : ClassField.QZChar Γ` are
+continuous with values in `ℚ/ℤ`. `ClassField.QZChar.abelianLift χ` is the induced map on the
 abelianisation, written multiplicatively. `artinMap Γ (principalIdele x)` is the Artin symbol of the
 finite idele of `x`. Only `Γ` is an explicit argument of `artinMap`; `ideleAt v` takes the component
 at `v` of an idele. There are no components at the real places.
 
 Notions from other files:
-* `New.IsProGalois`: a profinite group acts on the Galois extension Ω/K (Ω the fixed algebraic
+* `NumberFields.IsProGalois`: a profinite group acts on the Galois extension Ω/K (Ω the fixed algebraic
   closure of ℚ; `EmbeddedNumberField K` puts the number field `K` inside Ω) as its Galois group,
   with open stabilisers.
-* `New.cyclicClass`: The symbol (χ, w) = δχ ∪ w in H²(Γ, M) of a character χ : Γ → ℚ/ℤ and an
-  invariant w; here M = Ωˣ (`New.unitsModule`), and `DiscreteUnits.ofBase` sends `x ∈ Kˣ` to an
+* `ClassField.cyclicClass`: The symbol (χ, w) = δχ ∪ w in H²(Γ, M) of a character χ : Γ → ℚ/ℤ and an
+  invariant w; here M = Ωˣ (`ClassField.unitsModule`), and `DiscreteUnits.ofBase` sends `x ∈ Kˣ` to an
   invariant of Ωˣ, and `resH2` restricts classes to a subgroup.
-* `New.artinAt`: The local Artin map K_v^× → Γ^ab, through the decomposition group of the chosen
-  valuation subring `New.placeOver v` over v.
+* `ClassField.artinAt`: The local Artin map K_v^× → Γ^ab, through the decomposition group of the chosen
+  valuation subring `NumberFields.placeOver v` over v.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.ClassField.Global.AlbertBrauerHasseNoether` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 open NumberField Set Subgroup QZChar QZ Nat Algebra IsCyclotomicExtension Cohomology
   MulSemiringAction HeightOneSpectrum Polynomial Valuation IsAlgClosed ZMod
@@ -572,4 +574,4 @@ lemma abelianLift_artinMap_principalIdele_eq_one_iff {χ : ↥(QZChar Γ)}
   rw [← sub_add_cancel χ ξ, abelianLift_add_eq_mul]
   simp [abelianLift_artinMap_principalIdele_eq_one (χ - ξ) b h_diff, h_sign]
 
-end New
+end ClassField

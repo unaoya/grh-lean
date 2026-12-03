@@ -14,6 +14,8 @@ at the base. Transport them along the opposite-space isometries to each row. The
 row is injective on these forms, and its inner product is given by the Rallis formula.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
@@ -260,7 +262,7 @@ abbrev TriangleCoset {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldTwist
     localLevel (D.GridIndex z 0 0) (triangleModulus z ϑ).places.conjClosureᶜ
 
 /-- The term at the coset `γ` of the series for the inner product of two first lifts of row `i`.
-It is `New.SiegelWeil.cosetTerm M b`, the number `⟪x, g y⟫` times `vacuumCoeff M b g` at the
+It is `ThetaLift.SiegelWeil.cosetTerm M b`, the number `⟪x, g y⟫` times `vacuumCoeff M b g` at the
 representative `g` of `γ`, for the rank `M` and the character `b` of the target of the lift, divided
 by the number of maps from `GridIndex z 0 1 × GridIndex z 0 0` to the residue ring of the
 modulus. -/

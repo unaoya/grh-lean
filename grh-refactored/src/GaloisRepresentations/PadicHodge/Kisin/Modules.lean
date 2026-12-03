@@ -7,7 +7,7 @@ public import GaloisRepresentations.PadicHodge.Kisin.KummerChartDeRham
 /-!
 # Kisin modules of Kummer charts: lattices with jump sets, letter projectors, invariant forms
 
-For a Kummer chart `k : New.Lift.KummerChart Γ` there is a ring S ⊂ A_inf, the image of Λ⟦X⟧ with
+For a Kummer chart `k : PadicHodge.Lift.KummerChart Γ` there is a ring S ⊂ A_inf, the image of Λ⟦X⟧ with
 Λ = W(𝔽_{p^f}), and a subgroup Γ' of Γ. Kisin modules are defined inside `L.Ambient = W(C^♭) ⊗ L`
 for a lattice L with prescribed jump sets. The objects are functorial in L and compatible with
 Frobenius and with Γ'. They split according to the letters `i ∈ 𝔽_{p^f}ˣ`, on which the root of
@@ -15,34 +15,34 @@ unity ζ of the coefficients acts as the Teichmüller lift `ω i = letterTeich i
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.Letter`: the letters, the units i of 𝔽_{p^f}. For coefficients O with
-  ζ^(p^f − 1) = 1 (`New.Lift.KummerChart.Coeffs`), the letter i cuts out the part
-  `New.Lift.KummerChart.JumpLattice.letterPart` where ζ = [i].
-* `New.Lift.KummerChart.JumpLattice`: a lattice L, crystalline over Γ', with a finite set
+* `PadicHodge.Lift.KummerChart.Letter`: the letters, the units i of 𝔽_{p^f}. For coefficients O with
+  ζ^(p^f − 1) = 1 (`PadicHodge.Lift.KummerChart.Coeffs`), the letter i cuts out the part
+  `PadicHodge.Lift.KummerChart.JumpLattice.letterPart` where ζ = [i].
+* `PadicHodge.Lift.KummerChart.JumpLattice`: a lattice L, crystalline over Γ', with a finite set
   `jumpSet i` of integers for each letter that holds its jumps at the embeddings above i.
-* `New.Lift.KummerChart.JumpLattice.forms`: forms, A_inf-linear maps to B_dR that are Γ'-equivariant
+* `PadicHodge.Lift.KummerChart.JumpLattice.forms`: forms, A_inf-linear maps to B_dR that are Γ'-equivariant
   on 1 ⊗ L.
-* `New.Lift.KummerChart.JumpLattice.kisinAinf`, `New.Lift.KummerChart.JumpLattice.kisinModule`,
-  `New.Lift.KummerChart.JumpLattice.kisinLoc`: an A_inf-module cut out by forms, the Kisin module N,
+* `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf`, `PadicHodge.Lift.KummerChart.JumpLattice.kisinModule`,
+  `PadicHodge.Lift.KummerChart.JumpLattice.kisinLoc`: an A_inf-module cut out by forms, the Kisin module N,
   and N with all φ^a E inverted.
-* `New.Lift.KummerChart.JumpLattice.mem_letterPart_iff_letterProj`,
-  `New.Lift.KummerChart.JumpLattice.sum_letterProj`: `e i = letterProj i` projects onto the letter
+* `PadicHodge.Lift.KummerChart.JumpLattice.mem_letterPart_iff_letterProj`,
+  `PadicHodge.Lift.KummerChart.JumpLattice.sum_letterProj`: `e i = letterProj i` projects onto the letter
   `i`, and the `e i` sum to the identity.
-* `New.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`: the functionals of type `u`
+* `PadicHodge.Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred`: the functionals of type `u`
   at `i`, modulo those of type `u - 1`, are spanned over Q̄_p by at most `L.jumpMultiplicity i u` of
   them.
-* `New.Lift.KummerChart.JumpLattice.formsOfType_subset_pred_of_notMem`: if `n ∉ L.jumpSet i`, the
+* `PadicHodge.Lift.KummerChart.JumpLattice.formsOfType_subset_pred_of_notMem`: if `n ∉ L.jumpSet i`, the
   functionals of type `n` at `i` are of type `n - 1`.
 
 Notions from other files:
-* `New.Lift.KummerChart`: a chart Λ⟦X⟧ → A_inf (ring `S`, element `E` generating ker θ,
+* `PadicHodge.Lift.KummerChart`: a chart Λ⟦X⟧ → A_inf (ring `S`, element `E` generating ker θ,
   `frobE a` = φ^a(E)) together with a subgroup Γ' of Γ whose fixed field it belongs to.
-* `New.Lift.GalLattice`: a finite free O-module with an O-linear representation of Γ.
-* `New.Period.WittCFlat`: the ring W(C^♭) of p-typical Witt vectors over the fraction field C^♭ of
+* `PadicHodge.Lift.GalLattice`: a finite free O-module with an O-linear representation of Γ.
+* `PadicHodge.Period.WittCFlat`: the ring W(C^♭) of p-typical Witt vectors over the fraction field C^♭ of
   the tilt O^♭ of the ring of integers of C_p.
-* `New.Period.overZp`: a representation of Γ on a module T over a Z_p-algebra R, regarded as a
+* `ClassField.Period.overZp`: a representation of Γ on a module T over a Z_p-algebra R, regarded as a
   Z_p-linear representation.
-* `New.Period.jump`: the multiplicity of a Hodge–Tate jump u of a representation at an embedding γ
+* `PadicHodge.Period.jump`: the multiplicity of a Hodge–Tate jump u of a representation at an embedding γ
   of the coefficients into ℂ_p.
 
 ## Relation to the literature
@@ -59,6 +59,8 @@ Source: L. Berger, Limites de représentations cristallines, Compositio Math. 14
 See also `GaloisRepresentations.PadicHodge.Kisin.PeriodMatrixFrame`.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
@@ -66,20 +68,21 @@ noncomputable section
 /-!
 ## Letters, lattices with jump sets, forms and Kisin modules
 
-* `New.Lift.saturateBy`: the saturation of a submodule P by a submonoid M, the x with mx in P for
+* `PadicHodge.Lift.saturateBy`: the saturation of a submodule P by a submonoid M, the x with mx in P for
   some m in M.
-* `New.Lift.KummerChart.Letter`, `New.Lift.KummerChart.Coeffs`,
-  `New.Lift.KummerChart.JumpLattice`: the letters, rings of coefficients with a root ζ, and
+* `PadicHodge.Lift.KummerChart.Letter`, `PadicHodge.Lift.KummerChart.Coeffs`,
+  `PadicHodge.Lift.KummerChart.JumpLattice`: the letters, rings of coefficients with a root ζ, and
   lattices with jump sets.
-* `New.Lift.KummerChart.JumpLattice.letterOp`, `letterPart`, `letterProj`: the operator ω(i)⁻¹ζ,
+* `PadicHodge.Lift.KummerChart.JumpLattice.letterOp`, `letterPart`, `letterProj`: the operator ω(i)⁻¹ζ,
   the part at the letter i, and the projector onto it.
 
-Conventions: `New.Lift.FrobGroup Γ` = ℤ × Γ acts on W(C^♭) ⊗ L, with φ the Frobenius;
+Conventions: `PadicHodge.Lift.FrobGroup Γ` = ℤ × Γ acts on W(C^♭) ⊗ L, with φ the Frobenius;
 `DiagTensor.mk 1 t` is 1 ⊗ t; `hodgeFil n` is tⁿB_dR^+; E is an element of S, a generator of ker θ,
 and `k.frobE a` is φ^a E.
 -/
 
-namespace New.Lift
+namespace PadicHodge.Lift
+open ClassField.Lift NumberFields.Lift
 
 open Period WittVector Submodule Set FrobGroup Module Fintype Algebra
 
@@ -237,7 +240,7 @@ def semilinearAct (m : FrobGroup Γ) :
 
 /-- The A_inf-module of the x in A_inf[1/τ] ⊗ L (some power of the element `tau` of A_inf sends x
 into the A_inf-span of the 1 ⊗ y, y in L) with μ(φ^n x) in B_dR^+ for all n ≥ 1 and all μ in
-`New.Lift.KummerChart.JumpLattice.forms`. -/
+`PadicHodge.Lift.KummerChart.JumpLattice.forms`. -/
 def kisinAinf : Submodule Ainf L.Ambient :=
   saturateBy (Submonoid.powers tau) L.ainfLattice ⊓
     { carrier := {x : Ambient | ∀ n : ℕ, ∀ μ ∈ L.forms, μ (φ ^ (n + 1) • x) ∈ hodgeFil 0}
@@ -245,14 +248,14 @@ def kisinAinf : Submodule Ainf L.Ambient :=
       zero_mem' := by simp
       smul_mem' := by simp_all [frobGroup_smul_smul, smul_of_tower_mem] }
 
-/-- The invariant functionals μ (`New.Lift.KummerChart.JumpLattice.forms`) whose restriction to
+/-- The invariant functionals μ (`PadicHodge.Lift.KummerChart.JumpLattice.forms`) whose restriction to
 1 ⊗ L comes from a Z_p-linear map of L into the period ring `Bmax`. -/
 def crysForms : Set L.Functional :=
   {μ ∈ L.forms | ∃ l : L.Carrier →ₗ[ℤ_[p]] Bmax, ∀ t : Rep.of (overZp L.ρ),
     μ (DiagTensor.mk 1 t) = algebraMap Bmax BdR (l t)}
 
 /-- For an A_inf-submodule Q of W(C^♭) ⊗ L, the S-submodule of the x in Q on which every form in
-`New.Lift.KummerChart.JumpLattice.forms` takes values in the field 𝒦₀ = `valueField 0`, a subfield
+`PadicHodge.Lift.KummerChart.JumpLattice.forms` takes values in the field 𝒦₀ = `valueField 0`, a subfield
 of B_dR that contains the image of S. -/
 def valueFieldPoints (Q : Submodule Ainf L.Ambient) : Submodule k.S L.Ambient where
   carrier := {x ∈ Q | ∀ μ ∈ L.forms, μ x ∈ valueField 0}
@@ -265,21 +268,21 @@ def valueFieldPoints (Q : Submodule Ainf L.Ambient) : Submodule k.S L.Ambient wh
     simpa [phiInvToBdR, smul_def', IsScalarTower.algebraMap_apply k.S Ainf BdR] using
       mul_mem (phiInvToBdR_mem_valueField s) (hx_val μ hμ)
 
-/-- The Kisin module of L: the S-module of the x in `New.Lift.KummerChart.JumpLattice.kisinAinf` on
-which all Γ'-equivariant forms take values in the field 𝒦₀ (`New.Lift.KummerChart.valueField`). -/
+/-- The Kisin module of L: the S-module of the x in `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf` on
+which all Γ'-equivariant forms take values in the field 𝒦₀ (`PadicHodge.Lift.KummerChart.valueField`). -/
 abbrev kisinModule : Submodule k.S L.Ambient := valueFieldPoints L.kisinAinf
 
-/-- The image of `New.Lift.KummerChart.JumpLattice.kisinAinf` under φ^l. It is the A_inf-submodule
-of the x in W(C^♭)⊗L with φ^{−l}x in `New.Lift.KummerChart.JumpLattice.kisinAinf`. -/
+/-- The image of `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf` under φ^l. It is the A_inf-submodule
+of the x in W(C^♭)⊗L with φ^{−l}x in `PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf`. -/
 def frobKisinAinf : Submodule Ainf L.Ambient := L.kisinAinf.comap (semilinearAct (φ ^ l)⁻¹)
 
 /-- The x in W(C^♭) ⊗ L that some product of the φ^a E multiplies into
-`New.Lift.KummerChart.JumpLattice.kisinAinf`. -/
+`PadicHodge.Lift.KummerChart.JumpLattice.kisinAinf`. -/
 def kisinLocAinf : Submodule Ainf L.Ambient :=
   saturateBy (Submonoid.closure (range fun a ↦ (k.frobE a).1)) L.kisinAinf
 
 /-- The Kisin module N with all φ^a E inverted: the x in
-`New.Lift.KummerChart.JumpLattice.kisinLocAinf` on which all forms take values in the field 𝒦₀. -/
+`PadicHodge.Lift.KummerChart.JumpLattice.kisinLocAinf` on which all forms take values in the field 𝒦₀. -/
 def kisinLoc : Submodule k.S L.Ambient := L.valueFieldPoints kisinLocAinf
 
 /-! ### Equivariant maps -/
@@ -340,7 +343,7 @@ end JumpLattice
 
 end KummerChart
 
-end New.Lift
+end PadicHodge.Lift
 
 /-!
 ## Letter projectors, functoriality, and forms of a given type
@@ -350,7 +353,8 @@ A functional is an `A_inf`-linear map `L.Ambient → B_dR`. It is invariant (`fo
 `letterProj i (1 ⊗ L)` into `t ^ (-u) B_dR⁺`.
 -/
 
-namespace New.Lift.KummerChart.JumpLattice
+namespace PadicHodge.Lift.KummerChart.JumpLattice
+open ClassField.Lift NumberFields.Lift
 
 open Period WittVector Submodule Set FrobGroup Module RingHom Finset Algebra
 
@@ -750,6 +754,6 @@ lemma formsOfType_subset_pred_of_notMem (h : n ∉ L.jumpSet i) :
   intro μ hμ
   simpa using span_ν μ hμ
 
-end New.Lift.KummerChart.JumpLattice
+end PadicHodge.Lift.KummerChart.JumpLattice
 
 end

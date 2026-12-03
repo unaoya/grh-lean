@@ -7,7 +7,7 @@ public import GaloisRepresentations.Existence.Shimura.MarkedOrbits.MarkedPairs
 # Period signatures, analytic families of theta tori and the ball chart of moduli points
 
 Φ v denotes the embedding E → ℂ that the CM type chooses at the infinite place v, and v₀ is the base
-infinite place fixed by `New.CMBase`. Theta tori that vary analytically with a parameter b in a
+infinite place fixed by `NumberFields.CMBase`. Theta tori that vary analytically with a parameter b in a
 domain of ℂⁿ⁻¹, all uniformised by one fixed space V, form analytic families. Near each b₀, their
 theta coordinates become analytic after a common factor c(b) ≠ 0. For a fixed frame, the positive
 lines form a ball, and the moduli points with this frame are the points of a single analytic family
@@ -15,41 +15,43 @@ over that ball.
 
 ## Main definitions and results
 
-* `New.ThetaTori.PeriodMap.isSignedFrameFor`: the sign condition on the matrix of a polarised period
+* `Existence.ThetaTori.PeriodMap.isSignedFrameFor`: the sign condition on the matrix of a polarised period
   map.
-* `New.Variety.AnalyticFamily`: a family of theta tori, with periods Q_b analytic in b and with
+* `Existence.Variety.AnalyticFamily`: a family of theta tori, with periods Q_b analytic in b and with
   B(Q_b ·, ·) independent of b.
-* `New.Variety.AnalyticFamily.exists_analytic_thetaCoord`: near b₀, after a common factor c(b) ≠ 0,
+* `Existence.Variety.AnalyticFamily.exists_analytic_thetaCoord`: near b₀, after a common factor c(b) ≠ 0,
   the theta coordinates are analytic in (b, z).
-* `New.Variety.positiveBall`, `New.Variety.exists_ball_chart`: the positive lines, in coordinates
+* `Existence.Variety.positiveBall`, `Existence.Variety.exists_ball_chart`: the positive lines, in coordinates
   ℂ × ℂ^(n−1); the set is star-convex, hence connected.
-* `New.Variety.ballPeriod`: an explicit period map (E ⊗ ℝ)ⁿ → `New.Variety.BallFibre`, affine in the
+* `Existence.Variety.ballPeriod`: an explicit period map (E ⊗ ℝ)ⁿ → `Existence.Variety.BallFibre`, affine in the
   point.
-* `New.Variety.exists_analyticFamily_positiveBall`: the ball carries an analytic family
-  `New.Variety.AnalyticFamily` with these periods and the reflections `New.Variety.formReflection`.
-* `New.Variety.IsBallFamily`, `New.Variety.exists_isBallFamily`: the points with the frame of a
-  given point o are the points `New.Variety.AnalyticFamily.ballPoint` of one analytic family. An
+* `Existence.Variety.exists_analyticFamily_positiveBall`: the ball carries an analytic family
+  `Existence.Variety.AnalyticFamily` with these periods and the reflections `Existence.Variety.formReflection`.
+* `Existence.Variety.IsBallFamily`, `Existence.Variety.exists_isBallFamily`: the points with the frame of a
+  given point o are the points `Existence.Variety.AnalyticFamily.ballPoint` of one analytic family. An
   isomorphism z in GL_n(E) from a translate o·(g, α) to o acts on the parameters near 0 by a linear
-  map K, and its local term, a complex polynomial p (`New.Variety.localTerm`), satisfies
+  map K, and its local term, a complex polynomial p (`Existence.Variety.localTerm`), satisfies
   p(t) = p(0)·det(1 − tK) for all t in ℂ.
 
 Notions from other files:
-* `New.Variety.IsSignedFrameFor` g ℓ β: the adelic matrix `g` is a frame for the matrix `β` over E,
+* `UnitaryGroups.Variety.IsSignedFrameFor` g ℓ β: the adelic matrix `g` is a frame for the matrix `β` over E,
   the matrix `β.map (Φ w)` is positive definite for every infinite place `w ≠ v₀`, and
   `β.map (Φ v₀) * ℓ` is positive definite.
-* `New.Variety.IsPeriodMap` ℓ Q: Q carries iℓ at v₀ and i at the other places to multiplication by
+* `Existence.Variety.IsPeriodMap` ℓ Q: Q carries iℓ at v₀ and i at the other places to multiplication by
   i.
-* `New.Variety.BallBase`: The complex vector space ℂ^(n−1), which contains the parameter domains of
+* `Existence.Variety.BallBase`: The complex vector space ℂ^(n−1), which contains the parameter domains of
   the families of periods.
-* `New.Variety.RealVectors`: The space (E ⊗ ℝ)ⁿ, written as n-tuples of elements of the product of
+* `NumberFields.Variety.RealVectors`: The space (E ⊗ ℝ)ⁿ, written as n-tuples of elements of the product of
   copies of ℂ over the infinite places of E.
-* `New.Variety.BallFibre`: The complex space (ℂ × ℂ^(n−1)) × ∏_{v ≠ v₀} ℂⁿ, the common target of the
+* `Existence.Variety.BallFibre`: The complex space (ℂ × ℂ^(n−1)) × ∏_{v ≠ v₀} ℂⁿ, the common target of the
   period maps of a family.
 
 ## Relation to the literature
 
 Known; see `GaloisRepresentations.Existence.Shimura.Uniformisation.AppellHumbert` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -58,18 +60,19 @@ noncomputable section
 /-!
 ## The signature of the hermitian matrix of a polarised period map
 
-The matrix `β` over `E` of a polarised period map (`New.ThetaTori.PeriodMap`) for the frame `g` and
-the complex matrix `ℓ` satisfies the sign condition `New.Variety.IsSignedFrameFor g ℓ`.
+The matrix `β` over `E` of a polarised period map (`Existence.ThetaTori.PeriodMap`) for the frame `g` and
+the complex matrix `ℓ` satisfies the sign condition `UnitaryGroups.Variety.IsSignedFrameFor g ℓ`.
 -/
 
 section PeriodSignature
 
-open Pi ComplexOrder New.Variety
+open Pi ComplexOrder AutomorphicForm.Variety ClassField.Variety Existence.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
+open NumberFields.ThetaTori ThetaFunction.ThetaTori in
 /-- The matrix `β` of a polarised period map for `(g, ℓ)` has `g` as a frame (`gᴴ β g` is a
 scalar matrix, a unit of `Ẑ`), `Φ v β` is positive definite for every infinite place `v ≠ v₀`,
 and `Φ v₀ β * ℓ` is positive definite (hermitian in particular). -/
-lemma New.ThetaTori.PeriodMap.isSignedFrameFor {E : Type} [Field E] [CMBase E] {V : Type}
+lemma Existence.ThetaTori.PeriodMap.isSignedFrameFor {E : Type} [Field E] [CMBase E] {V : Type}
     [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ}
     (x : PeriodMap D g ℓ V) :
     IsSignedFrameFor g ℓ x.formMatrix := by
@@ -128,15 +131,16 @@ end PeriodSignature
 /-!
 ## Analytic families of theta tori and analytic theta coordinates
 
-A theta torus (`New.ThetaTori.ThetaTorus`) has a period map Q onto V, a form B and lattices
-`New.ThetaTori.PeriodMap.latticeOver` S. Its theta functions for the lattice over S = `D.lagrangian`
+A theta torus (`Existence.ThetaTori.ThetaTorus`) has a period map Q onto V, a form B and lattices
+`Existence.ThetaTori.PeriodMap.latticeOver` S. Its theta functions for the lattice over S = `D.lagrangian`
 are the multiples of one function, chosen for each b with no regularity in b, and
-`New.ThetaTori.PeriodMap.thetaCoord` lists its normalised translates by t ∈ T. The factor c(b)
-replaces the chosen function by a Poincaré series (`New.IsAppellHumbert.poincareSeries`), which does
+`Existence.ThetaTori.PeriodMap.thetaCoord` lists its normalised translates by t ∈ T. The factor c(b)
+replaces the chosen function by a Poincaré series (`ThetaFunction.IsAppellHumbert.poincareSeries`), which does
 depend analytically on b.
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 open ThetaTori PeriodMap IsAppellHumbert
 
@@ -155,7 +159,7 @@ structure AnalyticFamily (D : PEL E) where
   /-- The reflection J_b attached to the parameter b. -/
   reflection : BallBase D.Index → Matrix D.Index D.Index ℂ
   /-- The theta torus of the point (g, J_b), with period map Q_b onto the fixed space
-  V = `New.Variety.BallFibre`. -/
+  V = `Existence.Variety.BallFibre`. -/
   torus (b : BallBase D.Index) : ThetaTorus D frame (reflection b) (BallFibre E D.Index)
   /-- For each vector w, the period b ↦ Q_b w is analytic at every point of the domain. -/
   analyticAt : ∀ b₀ ∈ domain, ∀ w : RealVectors E D.Index, AnalyticAt ℂ (torus · |>.realEquiv w) b₀
@@ -287,12 +291,12 @@ lemma AnalyticFamily.exists_analytic_thetaCoord (f : AnalyticFamily D) {b₀ : B
       simpa [Q] using hw
     exact eventually_isUnit_of_analyticAt_of_apply_ne_zero (h_lift_an w) h_ne
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## The ball chart of moduli points with a given frame
 
-A point `New.Variety.ModuliPoint` is a triple (x, ℓ, P): an adelic frame x, a line in ℂⁿ, recorded
+A point `Existence.Variety.ModuliPoint` is a triple (x, ℓ, P): an adelic frame x, a line in ℂⁿ, recorded
 as the reflection ℓ that fixes it, and vectors P_i in (E ⊗ ℝ)ⁿ. For fixed x the frame determines a
 form β, and the lines that occur are those positive for H = Φ_{v₀}(β); they form a ball in ℂ^(n−1).
 -/
@@ -301,7 +305,8 @@ section BallModel
 
 open Topology Matrix Polynomial ComplexOrder Complex LinearMap Real Fintype Finset
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety
 
 section PeriodsOnTheBall
 
@@ -515,7 +520,7 @@ lemma _root_.Set.Nonempty.exists_retraction {α : Type*} {S : Set α} (hS : S.No
   obtain ⟨b₀, hb₀⟩ := hS
   exact ⟨fun b ↦ if b ∈ S then b else b₀, fun b ↦ by grind, fun b hb ↦ ite_eq_left hb⟩
 
-/-- A real linear map `P` from (E ⊗ ℝ)ⁿ to the fibre `New.Variety.BallFibre` is injective if a form
+/-- A real linear map `P` from (E ⊗ ℝ)ⁿ to the fibre `Existence.Variety.BallFibre` is injective if a form
 `A` has Re A(w, P w) > 0 for every w ≠ 0. -/
 private lemma injective_of_re_pos {P : RealVectors E D.Index →ₗ[ℝ] BallFibre E D.Index}
     {A : RealVectors E D.Index →L[ℝ] BallFibre E D.Index →L[ℂ] ℂ}
@@ -543,7 +548,7 @@ private lemma hasFDerivAt_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × Bal
   (ContinuousLinearMap.hasFDerivAt ((ballPeriod E e H).flip w).toContinuousLinearMap).comp b
     (hasFDerivAt_prodMk_right (1 : ℂ) b)
 
-/-- The real vector spaces (E ⊗ ℝ)ⁿ and `New.Variety.BallFibre E D.Index` have the same
+/-- The real vector spaces (E ⊗ ℝ)ⁿ and `Existence.Variety.BallFibre E D.Index` have the same
 dimension. -/
 lemma finrank_realVectors_eq_finrank_ballFibre :
     Module.finrank ℝ (RealVectors E D.Index) = Module.finrank ℝ (BallFibre E D.Index) := by
@@ -552,8 +557,8 @@ lemma finrank_realVectors_eq_finrank_ballFibre :
   ring
 
 /-- Let x = e⁻¹(1, b) have xᵀHx̄ ≠ 0, and let the real isomorphism `Q` agree with
-`New.Variety.ballPeriod` at (1, b). Then `Q` is a period map (`New.Variety.IsPeriodMap`) for the
-reflection `New.Variety.formReflection` for H in x̄. -/
+`Existence.Variety.ballPeriod` at (1, b). Then `Q` is a period map (`Existence.Variety.IsPeriodMap`) for the
+reflection `Existence.Variety.formReflection` for H in x̄. -/
 private lemma isPeriodMap_formReflection_of_apply_eq_ballPeriod
     (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index) {H : Matrix D.Index D.Index ℂ}
     {b : BallBase D.Index} (hx : e.symm (1, b) ⬝ᵥ H *ᵥ star (e.symm (1, b)) ≠ 0)
@@ -807,7 +812,7 @@ lemma AnalyticFamily.exists_ballPoint_eq {ν : ℕ} (f : AnalyticFamily D)
   simp [hℓ b hbU, hbU, hb, formReflection, ext_iff_mulVec, funext_iff, field, mulVec_smul,
     smul_mulVec, vecMulVec_mulVec, ← dotProduct_mulVec]
 
-/-- The action on the fibre (ℂ × ℂ^(n−1)) × ∏_{v ≠ v₀} ℂⁿ = `New.Variety.BallFibre` that matches a •
+/-- The action on the fibre (ℂ × ℂ^(n−1)) × ∏_{v ≠ v₀} ℂⁿ = `Existence.Variety.BallFibre` that matches a •
 z on periods, for z in GL_n(E) with eigenvalue μ at v₀, the block `N` of its entrywise conjugate in
 the ball chart and a in E: multiplication by Φ_{v₀}(a)μ, by the conjugate of Φ_{v₀}(a) times `N`,
 and by Φ_v(a)Φ_v(z) at each place v ≠ v₀. -/
@@ -818,7 +823,7 @@ private def fibreEnd (μ : ℂ) (N : Matrix (Fin (card D.Index - 1)) (Fin (card 
 
 /-- The linear map on the coordinates (b, (z_i)_i) of points near the base point of a ball family
 that an isomorphism z with eigenvalue μ and block `N` induces: (μ̄)⁻¹N on b, and
-`New.Variety.fibreEnd` at α i on z_i. -/
+`Existence.Variety.fibreEnd` at α i on z_i. -/
 private def ballEnd {ν : ℕ} (μ : ℂ)
     (N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ) (z : GL D.Index E)
     (α : Fin ν → NumberField.RingOfIntegers E) :
@@ -848,10 +853,10 @@ private lemma det_one_sub_smul_ballEnd {ν : ℕ} (μ : ℂ)
   simp [h_block, det_prodMap, det_pi, piMap, ← det_toMatrix', map_smul,
     det_one_sub_smul_eq_prod_roots, charpoly_map, prod_mul_distrib, smul_smul]
 
-/-- Let μ be the j-th root (`New.Variety.numberedRoots`) under Φ_{v₀} of the separable
+/-- Let μ be the j-th root (`AutomorphicForm.Variety.numberedRoots`) under Φ_{v₀} of the separable
 characteristic polynomial P of z, let every root r of P under Φ_{v₀} have r·r̄ = μ·μ̄, and let the
 roots of `N` be those of P under the conjugate of Φ_{v₀} with one copy of μ̄ removed. Then the
-polynomial p = `New.Variety.localTerm` α P j satisfies p(t) = p(0)·det(1 − t·`ballEnd μ N z α`). -/
+polynomial p = `Existence.Variety.localTerm` α P j satisfies p(t) = p(0)·det(1 − t·`ballEnd μ N z α`). -/
 private lemma eval_localTerm_eq_mul_det {ν : ℕ} {z : GL D.Index E} {j : D.Index}
     {α : Fin ν → NumberField.RingOfIntegers E} {μ : ℂ}
     {N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ}
@@ -908,7 +913,7 @@ structure IsBallFamily {ν : ℕ} (o : ModuliPoint E D.Index ν) (f : AnalyticFa
 family: an analytic family of theta tori `f` whose point at parameter 0, with the marked vectors of
 `o`, is `o`. The family passes through every moduli point having the same frame as `o`, and an
 isomorphism from a translate of `o` to `o` acts linearly on its parameters near 0
-(`New.Variety.IsBallFamily`). -/
+(`Existence.Variety.IsBallFamily`). -/
 theorem exists_isBallFamily {ν : ℕ} (o : ModuliPoint E D.Index ν) :
     ∃ f : AnalyticFamily D, IsBallFamily o f := by
   -- Let `β` be the form of the frame of `o`; the involution `o.reflection` is the reflection in a
@@ -993,7 +998,7 @@ theorem exists_isBallFamily {ν : ℕ} (o : ModuliPoint E D.Index ν) :
   simpa [ballEnd, (f.torus _).realEquiv.eq_symm_apply.2 (h_Q_smul ..), mulVec_smul, mulVec_add,
     ModuliPoint.act] using h_iso.sub_mem_lattice
 
-end New.Variety
+end Existence.Variety
 
 end BallModel
 

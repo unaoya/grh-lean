@@ -8,33 +8,33 @@ public import GaloisRepresentations.Existence.PadicComparison.Descent.TestCatego
 /-!
 # Projective Noether normalisation and homogeneous coordinates of embedded points
 
-Let k be a field. For a tuple `g : ι → L`, `New.Variety.CutsOutLocus.IsHomogeneousSolution k g w`
+Let k be a field. For a tuple `g : ι → L`, `Existence.Variety.CutsOutLocus.IsHomogeneousSolution k g w`
 says that every homogeneous polynomial over k that vanishes at g also vanishes at w. The file proves
 projective Noether normalisation by linear forms in characteristic zero and constructs its Galois
 closure.
 
 ## Main definitions and results
 
-* `New.Variety.CutsOutLocus.IsNoetherNormalization Λ g`: the linear forms `Λ₀, …, Λ_d` are a Noether
+* `Existence.Variety.CutsOutLocus.IsNoetherNormalization Λ g`: the linear forms `Λ₀, …, Λ_d` are a Noether
   normalisation of the cone, that is, their values at `g` are independent and the cone is integral
   over them.
-* `New.Variety.CutsOutLocus.exists_isNoetherNormalization`: such forms exist for a non-zero finite
+* `Existence.Variety.CutsOutLocus.exists_isNoetherNormalization`: such forms exist for a non-zero finite
   tuple `g` over a field `k` of characteristic zero.
-* `New.Variety.CutsOutLocus.IsNoetherNormalization.GaloisClosure`,
-  `New.Variety.CutsOutLocus.IsNoetherNormalization.nonempty_galoisClosure`: the Galois closure of
+* `Existence.Variety.CutsOutLocus.IsNoetherNormalization.GaloisClosure`,
+  `Existence.Variety.CutsOutLocus.IsNoetherNormalization.nonempty_galoisClosure`: the Galois closure of
   the normalisation, a finite algebra `B` over `k[X₀, …, X_d]` with points `b σ` of the cone,
   indexed by a finite group.
-* `New.Variety.IsCoordsWithUnit.exists_universal_chart`,
-  `New.Variety.IsCoordsWithUnit.exists_mem_open_of_isUnit`: a point ξ over a field F with
+* `Existence.Variety.IsCoordsWithUnit.exists_universal_chart`,
+  `Existence.Variety.IsCoordsWithUnit.exists_mem_open_of_isUnit`: a point ξ over a field F with
   coordinates g spreads out and specialises to the vectors w with w i (resp. aeval w b) a unit that
   satisfy the homogeneous relations of g.
-* `New.Variety.IsCoordsWithUnit.exists_app_eq_algebraMap_of_isHomogeneousSolution`: over an
+* `Existence.Variety.IsCoordsWithUnit.exists_app_eq_algebraMap_of_isHomogeneousSolution`: over an
   algebraically closed k, a global function takes one constant value on all such specialisations.
 
 Notions from other files:
-* `New.LineBundle.IsHomogeneousCoords`: v is a vector of homogeneous coordinates of the point t for
+* `Existence.LineBundle.IsHomogeneousCoords`: v is a vector of homogeneous coordinates of the point t for
   L: t lands in U_j exactly when v_j is a unit, and then g_jk(t) = v_k/v_j.
-* `New.Variety.IsOpenSubfunctor`: V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A
+* `Existence.Variety.IsOpenSubfunctor`: V is an open subfunctor of X: each x ∈ X(A) has an ideal I of A
   such that, for φ: A → B, φ(x) ∈ V(B) iff φ(I)B = B.
 
 ## Relation to the literature
@@ -49,13 +49,19 @@ Noether normalisation is stated for coordinate vectors instead of varieties. A t
 stands for the cone cut out by the homogeneous polynomials over `k` that vanish at `g`.
 -/
 
+open ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge
+
+namespace Existence.Variety.CutsOutLocus
+end Existence.Variety.CutsOutLocus
+
 @[expose] public section
 
 section NoetherNormalization
 
 open Fin MvPolynomial Finset Function Finite IsScalarTower FaithfulSMul Algebra Ideal RingHom
 
-namespace New.Variety.CutsOutLocus
+namespace Existence.Variety.CutsOutLocus
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 variable {k L ι A B C : Type} [Field k] [Field L] [Algebra k L] [CommRing A] [Algebra k A]
   {u : A} [CommRing B] [Algebra k B] [CommRing C] [Algebra k C]
@@ -456,7 +462,7 @@ structure IsNoetherNormalization.GaloisClosure (Λ : Fin (d + 1) → homogeneous
 
 /-- A Noether normalisation `Λ` of a finite tuple `g` with entries in a field `L`, over a field `k`
 of characteristic zero, has a Galois closure
-(`New.Variety.CutsOutLocus.IsNoetherNormalization.GaloisClosure`). -/
+(`Existence.Variety.CutsOutLocus.IsNoetherNormalization.GaloisClosure`). -/
 lemma IsNoetherNormalization.nonempty_galoisClosure (hΛ : IsNoetherNormalization Λ g) :
     Nonempty (IsNoetherNormalization.GaloisClosure Λ g) := by
   -- Take `t` transcendental over `L`. The values of `Λ` at `t • g` are algebraically independent,
@@ -543,19 +549,20 @@ lemma IsNoetherNormalization.exists_galois_closure (hΛ : IsNoetherNormalization
     hΛ.nonempty_galoisClosure
   exact ⟨G, B, fintypeG, f, b, fun σ ↦ ⟨hb_hom σ, hb_lv σ⟩, h_fin, h_inj, h_conj⟩
 
-end New.Variety.CutsOutLocus
+end Existence.Variety.CutsOutLocus
 
 end NoetherNormalization
 
 /-!
 ## Homogeneous coordinates of points of an embedded variety
 
-Points of a scheme Y over Spec R with values in k-algebras A (`New.Variety.PointsIn`) are described
-by homogeneous coordinates for a line bundle L that embeds Y (`New.LineBundle.IsProjEmbedding`,
+Points of a scheme Y over Spec R with values in k-algebras A (`Existence.Variety.PointsIn`) are described
+by homogeneous coordinates for a line bundle L that embeds Y (`Existence.LineBundle.IsProjEmbedding`,
 finite index set ι).
 -/
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory Function AlgebraicGeometry MvPolynomial CutsOutLocus CommAlgCat ProjSpace Ideal
   Over Category
@@ -814,4 +821,4 @@ lemma IsCoordsWithUnit.exists_mem_open_of_isUnit (hξ : IsCoordsWithUnit L ξ g)
     obtain ⟨φ, hφ, h_coord⟩ := h_spec hw h_wi_unit
     exact ⟨z.map φ, h_open _ φ ((hφ b).isUnit h_Gb_unit), h_coord⟩
 
-end New.Variety
+end Existence.Variety

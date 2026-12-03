@@ -15,56 +15,56 @@ explicit size whose valuation bounds the length of a module of odd cocycles at e
 ## Overview of this theory
 
 For a CM field `E` inside `ℚ(μ_N)`, and `O` the integers of a finite extension of `ℚ_ℓ` with enough
-roots of unity for the characters mod `N`, `New.Selmer.shaOdd` is a module of cocycles of `Gal(Ω/E)`
+roots of unity for the characters mod `N`, `Selmer.shaOdd` is a module of cocycles of `Gal(Ω/E)`
 with values in `O/ℓⁿ(-e)`, modelled on the odd part of `Ш¹(E, O/ℓⁿ(-e))`; no comparison with `Ш¹` is
 proved. For `e = 0` it consists of the everywhere unramified homomorphisms. Here `ℓ` is a prime and
 `e, n ≥ 0`.
 
-* `New.exists_length_shaOdd_le`: for each `t ≥ 0` there is an integer `X`, depending on `E`, `N` and
+* `Selmer.exists_length_shaOdd_le`: for each `t ≥ 0` there is an integer `X`, depending on `E`, `N` and
   `t`, with `0 < X ≤ 2^(4T²⁷) h_E`. Here `T = N + t + 3` and `h_E` is the class number of `E`. The
-  length of `New.Selmer.shaOdd` over `O` is at most `v_O(X)` for all `ℓ`, `O`, `n` and all `e < t`.
+  length of `Selmer.shaOdd` over `O` is at most `v_O(X)` for all `ℓ`, `O`, `n` and all `e < t`.
 
 No equality of characteristic ideals (the main conjecture of Mazur and Wiles) is proved.
 
-Proof outline: 1. `Voronoi`: `New.OddPart.exists_isStickelbergerBound` gives, for `e ≥ 1`, an
-integer `0 < X ≤ 2^((N+e+3)⁶)` satisfying `New.OddPart.IsStickelbergerBound N e X`. This is a
+Proof outline: 1. `Voronoi`: `Selmer.OddPart.exists_isStickelbergerBound` gives, for `e ≥ 1`, an
+integer `0 < X ≤ 2^((N+e+3)⁶)` satisfying `Selmer.OddPart.IsStickelbergerBound N e X`. This is a
 bounded divisibility of twisted Stickelberger sums.
 
-2. `Stickelberger`: `New.OddPart.exists_isJacobiFamily` fixes a prime `p`, a place `B` above `p` and
+2. `Stickelberger`: `Selmer.OddPart.exists_isJacobiFamily` fixes a prime `p`, a place `B` above `p` and
    any `c ∈ ℕ`. It builds a map `J` from `ℚ/ℤ` to units, a variant of Jacobi sums. For `p ≡ 1 mod M`
    and `Mx = 0`, `J(x)` is a unit at places not above `p`. It has absolute value one in every
-   complex embedding. Its order at `B` is `New.OddPart.floorDiff c x`. It also satisfies Galois and
+   complex embedding. Its order at `B` is `Selmer.OddPart.floorDiff c x`. It also satisfies Galois and
    product relations.
-3. `Kolyvagin.DerivativeCocycles`: `New.OddPart.exists_isKolyvaginSystem` builds
+3. `Kolyvagin.DerivativeCocycles`: `Selmer.OddPart.exists_isKolyvaginSystem` builds
    `cyc^(e+1)ψ`-cocycles `κ_S : G_ℚ → O/ℓⁿ`. Here `cyc` is the `ℓ`-adic cyclotomic character and `ψ`
    a Dirichlet character mod `N`. The sets `S` range over subsets of a finite set `P` of primes
    `≡ 1 mod cNℓⁿ`, and `p ≡ 1 mod Nℓⁿ∏P`. For `q ∈ P ∖ S` and a place `A` above `q`, the value of
    `κ_S` at a Frobenius at `A` is a value of `κ_{S∪{q}}` on inertia at `A`.
 4. `Kolyvagin.ReciprocityComponentBounds`: take `e ≥ 1` and `cycᵉψ` odd. Then `4X²` kills
-   `New.OddPart.component`, a set of cocycles `G_ℚ → O/ℓ^ν` attached to `cycᵉψ`
-   (`New.OddPart.nsmul_component_eq_zero`, an analogue of Stickelberger's theorem). If moreover
+   `Selmer.OddPart.component`, a set of cocycles `G_ℚ → O/ℓ^ν` attached to `cycᵉψ`
+   (`Selmer.OddPart.nsmul_component_eq_zero`, an analogue of Stickelberger's theorem). If moreover
    `ℓ > N + e + 3`, there are `v_ℓ(X) + 1` elements of `G_ℚ` with the following property: a cocycle
    in the component vanishing at all of them is zero
-   (`New.OddPart.exists_detecting_points_component`).
+   (`Selmer.OddPart.exists_detecting_points_component`).
 5. `OddSha`: for `e > 0`, the group is split by characters `ψ`, and step 4 gives an integer killing
-   `New.Selmer.shaOdd`. A bounded number of suitable elements of `G_E` suffice to test whether a
+   `Selmer.shaOdd`. A bounded number of suitable elements of `G_E` suffice to test whether a
    cocycle is zero. For small `ℓ` this uses ray classes, and for large `ℓ` it uses step 4. Together
    these bound the length. For `e = 0`, the class number `h_E` serves.
 
 ## Main definitions and results
 
-* `New.OddPart.exists_detecting_points_cocycles`: the detecting set and the bound on its size.
-* `New.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound`: an integer that kills
-  `New.Selmer.shaOdd` for e ≠ 0, at every prime l.
-* `New.OddPart.length_shaOdd_le_of_le_sq`, `New.OddPart.length_shaOdd_le_of_sq_lt`: the bounds on
+* `Selmer.OddPart.exists_detecting_points_cocycles`: the detecting set and the bound on its size.
+* `Selmer.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound`: an integer that kills
+  `Selmer.shaOdd` for e ≠ 0, at every prime l.
+* `Selmer.OddPart.length_shaOdd_le_of_le_sq`, `Selmer.OddPart.length_shaOdd_le_of_sq_lt`: the bounds on
   the length for small and for large primes l.
 
 Notions from other files:
 * `Ω`: the fixed algebraic closure of ℚ; `Gal(Ω/E)` is its group of automorphisms
   over `E`, the absolute Galois group of `E`.
-* `New.Selmer.tateTwist`: the rank-one representation O(−e), the character cyc^{−e} with values in
+* `Selmer.tateTwist`: the rank-one representation O(−e), the character cyc^{−e} with values in
   O, as 1 × 1 matrices.
-* `New.conjGal`: the endomorphism g ↦ c g c of Gal(Ω / E), where c is `New.cmConj`, the complex
+* `ClassField.conjGal`: the endomorphism g ↦ c g c of Gal(Ω / E), where c is `ClassField.cmConj`, the complex
   conjugation fixed in Gal(Ω / ℚ); a cocycle z is odd if z (c g c) = -z g.
 
 ## Relation to the literature
@@ -78,24 +78,27 @@ Q, Invent. Math. 76 (1984); C. Greither, Ann. Inst. Fourier 42 (1992), Thm 3.2.
 
 /-! ## Few Galois elements detecting unramified cocycles -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 section DetectingPoints
 
-open New NumberField IsCyclotomicExtension.Rat Selmer Ideal NeZero Nat Function
+open NumberField IsCyclotomicExtension.Rat Selmer Ideal NeZero Nat Function
   IsDedekindDomain.HeightOneSpectrum
 
 /-- A number field `K` has at most `[K : ℚ]` places above a prime `l`. -/
-lemma New.ncard_placesDividing_le_finrank (K : Type) [Field K] [EmbeddedNumberField K] (l : ℕ)
+lemma Selmer.ncard_placesDividing_le_finrank (K : Type) [Field K] [EmbeddedNumberField K] (l : ℕ)
     [ThePrime l] : (placesDividing K l).ncard ≤ Module.finrank ℚ K := by
   have hl : span {(l : ℤ)} ≠ ⊥ := by simp [NeZero.ne l]
   grw [← ncard_primesOver_le_finrank (span {(l : ℤ)})]
   refine (Set.ncard_congr' (.trans (.subtypeEquivRight fun P ↦ ?_) (equivPrimesOver _ hl))).le
   simp [placesDividing, map_span]
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- For `K = ℚ(μ_M)`, the class number times the index of the ideles that are `M`-th powers above
 the prime `l` is at most `2 ^ (M³ + 5 M² + M)`. -/
-lemma New.OddPart.classNumber_mul_index_idelesPowAt_le (M l : ℕ) [NeZero M] [ThePrime l] :
+lemma Selmer.OddPart.classNumber_mul_index_idelesPowAt_le (M l : ℕ) [NeZero M] [ThePrime l] :
     classNumber (cycloField M) * (idelesPowAt (placesDividing (cycloField M) l) M).index ≤
       2 ^ (M ^ 3 + 5 * M ^ 2 + M) := by
   -- With `d = [K : ℚ] ≤ M`, `|disc K| ≤ M ^ d` and `M ≤ 2 ^ M`, the bounds `classNumber_le` and
@@ -177,11 +180,13 @@ private lemma exists_notMem_placesDividing_isPlaceOver (E : Type) [Field E]
   exact ⟨w, fun h_mem ↦ hv
     (hv_over.valuation_natCast_lt_one_iff.mp (hw.valuation_natCast_lt_one_iff.mpr h_mem)), hw⟩
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- Collect the supplied coset representatives and the test points of the subgroup. -/
-def New.OddPart.cocycleTestSet {G A I : Type*} [DecidableEq G] [Fintype A] [Fintype I]
+def Selmer.OddPart.cocycleTestSet {G A I : Type*} [DecidableEq G] [Fintype A] [Fintype I]
     (representatives : A → G) (points : I → G) : Finset G :=
   Finset.univ.image (Sum.elim representatives points)
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- Few points detect unramified cocycles. Let `E` be a number field whose image in the algebraic
 closure `Ω` lies in `ℚ(μ_N)` (`h_sub`), and `l` a prime. There is a finite set `s` in `Gal(Ω/E)`
 with (a) `#s ≤ y ^ 20` whenever `N ≤ y` and `l ≤ y ^ 2`; (b) for all `O` (the integers of a finite
@@ -191,7 +196,7 @@ l) ∅ (O / lⁿ)` (locally constant, for the character `cyc⁻ᵉ`, unramified 
 
 This is a cocycle analogue, with the crude bound `y ^ 20`, of the class field theory bound on the
 number of generators of the Galois group of the maximal pro-`l` extension unramified outside `l`. -/
-lemma New.OddPart.exists_detecting_points_cocycles {N : ℕ} {E : Type} [NeZero N] [Field E]
+lemma Selmer.OddPart.exists_detecting_points_cocycles {N : ℕ} {E : Type} [NeZero N] [Field E]
     [EmbeddedNumberField E] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) (l : ℕ)
     [ThePrime l] :
     ∃ s : Finset Gal(Ω/E),
@@ -266,11 +271,13 @@ lemma New.OddPart.exists_detecting_points_cocycles {N : ℕ} {E : Type} [NeZero 
       _ = z (r x) + z c := h_add x c
       _ = 0 := by rw [hz_x, hz_c, add_zero]
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- Remove the supplied power-component of each test point. -/
-def New.OddPart.kernelCocycleTestSet {G : Type*} [Group G] [DecidableEq G]
+def Selmer.OddPart.kernelCocycleTestSet {G : Type*} [Group G] [DecidableEq G]
     (s : Finset G) (q : G → G) : Finset G :=
   s.image fun p ↦ p / q p
 
+open ClassField.OddPart NumberFields.OddPart in
 open Matrix.Module in
 /-- Few points in the kernel of the cyclotomic character detect. Let `E ⊆ ℚ(μ_N)` be a number
 field, `l` a prime, and let `g₀` generate the absolute Galois group of `E` modulo the kernel of the
@@ -278,7 +285,7 @@ field, `l` a prime, and let `g₀` generate the absolute Galois group of `E` mod
 kernel; (b) their number is at most `y ^ 20` whenever `N ≤ y` and `l ≤ y ^ 2`; (c) a locally
 constant cocycle with values in `O/l ^ n` twisted by `tateTwist l E O e`, unramified off `l`, that
 vanishes at `g₀` and on `s` is zero. The same points serve for all `O`, `n` and `e`. -/
-lemma New.OddPart.exists_detecting_points_mem_ker {N : ℕ} {E : Type} [NeZero N] [Field E]
+lemma Selmer.OddPart.exists_detecting_points_mem_ker {N : ℕ} {E : Type} [NeZero N] [Field E]
     [EmbeddedNumberField E] (hE : ∀ x : E, algebraMap E Ω x ∈ cycloField N) (l : ℕ) [ThePrime l]
     {g₀ : Gal(Ω/E)} (hg₀ : (cyclotomicChar Ω l).IsGeneratorModKer g₀) :
     ∃ s : Finset Gal(Ω/E),
@@ -322,16 +329,16 @@ For e = 0 the class number serves. For e > 0 a cocycle is split into components 
 mod N. The odd components are killed by an integer of Stickelberger type, and few points detect the
 cocycle.
 
-Conventions: `New.Selmer.shaOdd` is the module of locally constant cocycles that are unramified
-outside l, vanish on `New.Selmer.shaLocalSet` above l and, for e ≠ 0, are odd.
-`New.cyclotomicPowDirichlet l e ψ` is the character cyc ^ e · ψ of Gal(Ω / ℚ).
-`New.OddPart.component` is the module of cocycles for its inverse with the matching local
+Conventions: `Selmer.shaOdd` is the module of locally constant cocycles that are unramified
+outside l, vanish on `Selmer.shaLocalSet` above l and, for e ≠ 0, are odd.
+`Selmer.cyclotomicPowDirichlet l e ψ` is the character cyc ^ e · ψ of Gal(Ω / ℚ).
+`Selmer.OddPart.component` is the module of cocycles for its inverse with the matching local
 conditions.
 -/
 
 section OddShaBound
 
-open Module IsDiscreteValuationRing New OddPart Selmer Fintype Finset DirichletCharacter NeZero Nat
+open Module IsDiscreteValuationRing OddPart Selmer Fintype Finset DirichletCharacter NeZero Nat
   MulAut NumberField Pointwise Function
 
 /-- The case `e = 0`. Let `E` be a CM number field, `l` a prime, `O` a ring with
@@ -339,7 +346,7 @@ open Module IsDiscreteValuationRing New OddPart Selmer Fintype Finset DirichletC
 `shaOdd l E O 0 n` consists of the continuous homomorphisms `Gal(Ω/E) → O / lⁿ` that are unramified
 at every place. Its length over `O` is at most `addVal O (classNumber E)`, the valuation in `O` of
 the class number of `E`. -/
-lemma New.length_shaOdd_zero_le_addVal_classNumber (E : Type) [Field E] [NumberField E]
+lemma Selmer.length_shaOdd_zero_le_addVal_classNumber (E : Type) [Field E] [NumberField E]
     [IsCMField E]
     [Algebra E Ω] (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l] (n : ℕ) :
     length O (shaOdd l E O 0 n) ≤ addVal O (classNumber E) := by
@@ -439,7 +446,7 @@ in inertia off `l` or in `shaLocalSet l ℚ 1`. There are `σ : (ZMod N)ˣ → G
 `x ∈ shaOdd l E O e n`, each `z ψ g = ∑ t, (cyc^e ψ)(σ t) • x (b (σ t) g)` lies in
 `component l e ψ n`, and `4 * φ N` kills `x` once the odd `z ψ`
 (`cyclotomicPowDirichlet l e ψ cmConj = -1`) vanish. -/
-lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] [NumberField E]
+lemma Selmer.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] [NumberField E]
     [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
     (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l]
     [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)] {e : ℕ} (he : e ≠ 0) (n : ℕ) :
@@ -532,7 +539,7 @@ lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] 
   have h_conj_conj (g : Gal(Ω/E)) : conjGal (conjGal g) = g := hι.injective (by simp)
   exact four_mul_totient_smul_eq_zero_of_sum_eq (h_minus he) h_sum h_even h_conj_conj
 
-/-- The size of the integer in `New.exists_length_shaOdd_le`. Let `y = N + t + 3` and let
+/-- The size of the integer in `Selmer.exists_length_shaOdd_le`. Let `y = N + t + 3` and let
 `X e ≤ 2 ^ (N + e + 3) ^ 6` for `e ≠ 0`. Then the product over `0 < e < t` of `4 φ(N) · 4 (X e)²`,
 raised to the power `y ^ 20`, is at most `2 ^ (4 y ^ 27)`: each factor is at most `2 ^ (4 y ^ 6)`,
 and there are at most `y` factors. -/
@@ -553,6 +560,7 @@ private lemma prod_Ioo_pow_le_two_pow_of_le_two_pow {N t y : ℕ} {X : ℕ → �
         pow_le_pow_right₀ Nat.one_le_two_pow ((Nat.card_Ioo 0 t).trans_le (by lia : t - 0 - 1 ≤ y))]
     _ = 2 ^ (4 * y ^ 27) := by ring
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- A Stickelberger bound kills `shaOdd`. Let `E ⊆ ℚ(μ_N)` be a CM field, `l` a prime, `O` with
 `PadicIntegerRing O l` having enough roots of unity for the characters mod `N`, and `e ≠ 0`. Let `X`
 satisfy `IsStickelbergerBound N e X`, a divisibility for each prime together with a congruence for
@@ -560,7 +568,7 @@ the Stickelberger sums. Then `4 φ(N) · 4 X²` kills every `z ∈ shaOdd l E O 
 continuous cocycle `Gal(Ω/E) → O / lⁿ(-e)` unramified outside `l`, vanishing on `shaLocalSet l E e`
 and odd under `conjGal`: `4 X²` kills the odd character components of a cocycle, and `4 φ(N)` kills
 a cocycle whose odd components vanish. -/
-lemma New.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound {N : ℕ} [NeZero N] {E : Type}
+lemma Selmer.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound {N : ℕ} [NeZero N] {E : Type}
     [Field E] [NumberField E] [IsCMField E] [Algebra E Ω]
     (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) (l : ℕ) [ThePrime l] (O : Type)
     [CommRing O] [PadicIntegerRing O l] [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)]
@@ -575,11 +583,12 @@ lemma New.OddPart.nsmul_shaOdd_eq_zero_of_isStickelbergerBound {N : ℕ} [NeZero
   -- The component of `4 X² • z` is `4 X²` times the component of `z`, killed by Stickelberger.
   simpa [funext_iff, smul_sum] using nsmul_component_eq_zero h_stick hψ he (hz_comp ψ)
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- An annihilator and detecting points bound the length. Let `E` be a CM field and `l` a prime. If
-a natural number `m` kills `New.Selmer.shaOdd` with values in `O / lⁿ(-e)`, and only `0` vanishes
+a natural number `m` kills `Selmer.shaOdd` with values in `O / lⁿ(-e)`, and only `0` vanishes
 at all of the at most `k` points `p i`, then the length is at most the valuation of `m ^ k`:
 evaluation at the points embeds the module in copies of the `m`-torsion of `O / lⁿ`. -/
-lemma New.OddPart.length_shaOdd_le_addVal_pow {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma Selmer.OddPart.length_shaOdd_le_addVal_pow {E : Type} [Field E] [NumberField E] [IsCMField E]
     [Algebra E Ω] {l : ℕ} [ThePrime l] {O : Type} [CommRing O] [PadicIntegerRing O l]
     {e n m k : ℕ} (h_kill : ∀ z ∈ shaOdd l E O e n, m • z = 0) {ι : Type} [Fintype ι]
     (p : ι → Gal(Ω/E)) (h_card : Fintype.card ι ≤ k)
@@ -592,11 +601,12 @@ lemma New.OddPart.length_shaOdd_le_addVal_pow {E : Type} [Field E] [NumberField 
     _ ≤ addVal O (m ^ k : ℕ) :=
       addVal_le_iff_dvd.mpr (cast_dvd_cast (by simpa using pow_dvd_pow m h_card))
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- Small primes. Let `E ⊆ ℚ(μ_N)` be a CM field, `N ≤ y`, and `l` a prime with `l ≤ y ^ 2`. If a
-natural number `m` kills `New.Selmer.shaOdd` with values in `O / lⁿ(-e)`, then its length is at
+natural number `m` kills `Selmer.shaOdd` with values in `O / lⁿ(-e)`, then its length is at
 most the valuation of `m ^ y ^ 20`, as `y ^ 20` or fewer points detect the cocycles that are
 unramified outside `l`. -/
-lemma New.OddPart.length_shaOdd_le_of_le_sq {N : ℕ} [NeZero N] {E : Type} [Field E]
+lemma Selmer.OddPart.length_shaOdd_le_of_le_sq {N : ℕ} [NeZero N] {E : Type} [Field E]
     [NumberField E] [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
     (l : ℕ) [ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l] (e n : ℕ) {y : ℕ}
     (hN_le : N ≤ y) (hl_le : l ≤ y ^ 2) {m : ℕ}
@@ -609,16 +619,17 @@ lemma New.OddPart.length_shaOdd_le_of_le_sq {N : ℕ} [NeZero N] {E : Type} [Fie
   obtain ⟨-, -, h_selmer⟩ := mem_shaOdd.mp hz
   exact h_detect z h_selmer fun g hg ↦ h_van ⟨g, hg⟩
 
+open ClassField.OddPart NumberFields.OddPart in
 /-- Let `E ⊆ ℚ(μ_N)` be a CM field, `e ≠ 0`, `N + e + 3 ≤ y`, and `l` a prime with `y ^ 2 < l`; let
 `O`, the integers of a finite extension of `ℚ_l`, have enough roots of unity for the characters mod
-`N`. If `0 < X ≤ 2 ^ y ^ 6` satisfies `New.OddPart.IsStickelbergerBound N e X` (a divisibility at
-each prime and a congruence for Stickelberger sums), then the length of `New.Selmer.shaOdd` (odd
+`N`. If `0 < X ≤ 2 ^ y ^ 6` satisfies `Selmer.OddPart.IsStickelbergerBound N e X` (a divisibility at
+each prime and a congruence for Stickelberger sums), then the length of `Selmer.shaOdd` (odd
 continuous cocycles `Gal(Ω/E) → O / lⁿ(-e)` unramified outside `l`, vanishing on
 `shaLocalSet l E e`) is at most the valuation of `(4 φ(N) · 4 X²) ^ y ^ 20`.
 
 An upper bound of this kind is usually drawn from the main conjecture of Mazur and Wiles. Here it
 comes from the points that Kolyvagin's derivative cocycles give for each odd character. -/
-lemma New.OddPart.length_shaOdd_le_of_sq_lt {N : ℕ} [NeZero N] {E : Type} [Field E]
+lemma Selmer.OddPart.length_shaOdd_le_of_sq_lt {N : ℕ} [NeZero N] {E : Type} [Field E]
     [NumberField E] [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N)
     (l : ℕ) [hl_prime : ThePrime l] (O : Type) [CommRing O] [PadicIntegerRing O l]
     [HasEnoughRootsOfUnity O (Monoid.exponent (ZMod N)ˣ)] {e : ℕ} (he : e ≠ 0) (n : ℕ) {y : ℕ}
@@ -670,7 +681,7 @@ unramified continuous homomorphisms.
 
 For large `l` a bound of this kind follows from the Iwasawa main conjecture of Mazur and Wiles; only
 an upper bound for the length at finite level, by an integer of explicit size, is proved. -/
-lemma New.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]
+lemma Selmer.exists_length_shaOdd_le (N t : ℕ) [NeZero N] (E : Type) [Field E] [NumberField E]
     [IsCMField E] [Algebra E Ω] (h_sub : ∀ x : E, algebraMap E Ω x ∈ cycloField N) :
     ∃ X : ℕ, X ≠ 0 ∧
       X ≤ 2 ^ (4 * (N + t + 3) ^ 27) * classNumber E ∧

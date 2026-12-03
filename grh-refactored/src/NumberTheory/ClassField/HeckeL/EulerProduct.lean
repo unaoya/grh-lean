@@ -9,33 +9,35 @@ This file treats Hecke characters of a number field `K`, given by their finite p
 character of the finite ideles `(𝔸f K)ˣ`, and Euler products with coefficients `a v`, `‖a v‖ ≤ 1`,
 over the primes `v` of `K`, as functions of a real variable `s > 1`.
 
-* `New.IsHeckeOfType`: `ψ` has open kernel and `ψ x * ∏ w, (Φ w x / ‖Φ w x‖) ^ n w = 1` on `Kˣ`;
-  `New.heckeCoeff ψ S` is the value of `ψ` at the local idele of the chosen uniformiser for `v ∉ S`,
+* `ClassField.IsHeckeOfType`: `ψ` has open kernel and `ψ x * ∏ w, (Φ w x / ‖Φ w x‖) ^ n w = 1` on `Kˣ`;
+  `ClassField.heckeCoeff ψ S` is the value of `ψ` at the local idele of the chosen uniformiser for `v ∉ S`,
   and `0` for `v ∈ S`.
-* `New.eulerProd`: the product `∏ (1 - a v * q ^ (-s))⁻¹`, defined as `exp` of a sum of logarithms;
-  `New.hasProd_eulerProd` says that it is the limit of the partial products.
-* `New.hasSum_eulerProd`: for a completely multiplicative function on ideals, of modulus at most
+* `ClassField.eulerProd`: the product `∏ (1 - a v * q ^ (-s))⁻¹`, defined as `exp` of a sum of logarithms;
+  `ClassField.hasProd_eulerProd` says that it is the limit of the partial products.
+* `ClassField.hasSum_eulerProd`: for a completely multiplicative function on ideals, of modulus at most
   `1`, the product equals the Dirichlet series.
-* `New.HasPrimeDensity`: the Dirichlet mean of `a` over the primes of degree one. Densities are
-  linear and monotone (`New.HasPrimeDensity.sum`, `New.HasPrimeDensity.re_le_re`).
-* `New.hasPrimeDensity_of_tendsto`: the density is read off from the order of the pole or zero of
+* `ClassField.HasPrimeDensity`: the Dirichlet mean of `a` over the primes of degree one. Densities are
+  linear and monotone (`ClassField.HasPrimeDensity.sum`, `ClassField.HasPrimeDensity.re_le_re`).
+* `ClassField.hasPrimeDensity_of_tendsto`: the density is read off from the order of the pole or zero of
   the product at `1`.
 
 Up to a bounded error, the logarithm of the product is the sum of `a v * q ^ (-s)` over the primes
-of degree one (`New.norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one`,
-`New.sum_inv_minFac_sq_le_finrank`). Here `New.FinPlace K` is the type of nonzero primes of `𝓞 K`,
+of degree one (`ClassField.norm_log_one_add_neg_mul_cpow_sub_ite_le_of_norm_le_one`,
+`ClassField.sum_inv_minFac_sq_le_finrank`). Here `NumberFields.FinPlace K` is the type of nonzero primes of `𝓞 K`,
 `q = v.q` is the absolute norm of `v`, and degree one means that `q` is prime.
 
 Notions from other files:
-* `New.locIdele v`: sends `x ∈ K_vˣ` to the finite idele with component `x` at `v` and `1`
-  elsewhere; `New.uniformizer v` is a chosen uniformiser of the completion `K_v`.
-* `Φ w` (class `New.PlaceEmbedding`): a chosen complex embedding of `K` inducing the infinite
+* `NumberFields.locIdele v`: sends `x ∈ K_vˣ` to the finite idele with component `x` at `v` and `1`
+  elsewhere; `NumberFields.uniformizer v` is a chosen uniformiser of the completion `K_v`.
+* `Φ w` (class `NumberFields.PlaceEmbedding`): a chosen complex embedding of `K` inducing the infinite
   place `w`.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.ClassField.HeckeL.ContinuationAtOne` for sources.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -44,7 +46,7 @@ noncomputable section
 open NumberField IsDedekindDomain.HeightOneSpectrum Filter Topology Complex Finset Ideal Module
   ContinuousAt Set
 
-namespace New
+namespace ClassField
 
 variable {K : Type*} [Field K] [NumberField K]
   (ψ : (𝔸f K)ˣ →* ℂˣ) (n : InfinitePlace K → ℤ) (a b : FinPlace K → ℂ) {s : ℝ}
@@ -58,7 +60,7 @@ def IsHeckeOfType [PlaceEmbedding K] : Prop :=
   ∀ x : Kˣ, ψ (principalIdele x) * ∏ w : InfinitePlace K, (Φ w x.val / ‖Φ w x‖) ^ n w = 1
 
 /-- `ψ` is unramified at the finite place `v`: it is `1` on the units of the completion `K_v` of
-valuation `1`, read as finite ideles by `New.locIdele v`. -/
+valuation `1`, read as finite ideles by `NumberFields.locIdele v`. -/
 def CharUnramifiedAt (v : FinPlace K) : Prop :=
   ∀ u : (LocField v)ˣ, Valued.v u.val = 1 → ψ (locIdele v u) = 1
 
@@ -71,7 +73,7 @@ def heckeCoeff (S : Set (FinPlace K)) : FinPlace K → ℂ :=
 of `v`, as a function of real `s`. It is written `exp (-∑' v, log (1 + -(a v * q ^ (-s))))`, in the
 form `log (1 + w)` of Mathlib's bounds for the logarithm. The value at `s` is the limit of this
 expression at `s` within `(1, ∞)`: for `‖a v‖ ≤ 1` and `s > 1` it is the expression itself
-(`New.eulerProd_eq_exp`, `New.hasProd_eulerProd`), at `s = 1` it is the limit from the right if that
+(`ClassField.eulerProd_eq_exp`, `ClassField.hasProd_eulerProd`), at `s = 1` it is the limit from the right if that
 exists, and for `s < 1` it has no meaning. With `a = heckeCoeff ψ S` and `ψ` unramified at every
 `v ∉ S` it is the Euler product of the Hecke `L`-function of `ψ` without the factors at `S`. -/
 def eulerProd : ℝ → ℂ :=
@@ -223,7 +225,7 @@ lemma norm_log_one_add_neg_mul_cpow_le_of_norm_le_one (ha : ∀ v : FinPlace K, 
   grw [h_log, norm_neg_mul_cpow_le_rpow_of_norm_le_one ha hσs v]
 
 /-- If `‖a v‖ ≤ 1` and `s > 1`, the series `∑ v, log (1 - a v * q ^ (-s))` converges, its sum is
-continuous at `s`, and `New.eulerProd a s` is the exponential of minus this sum. -/
+continuous at `s`, and `ClassField.eulerProd a s` is the exponential of minus this sum. -/
 @[local simp]
 lemma eulerProd_eq_exp (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
     let logFactor (s : ℝ) (v : FinPlace K) : ℂ := Complex.log (1 + -(a v * v.q ^ (-s : ℂ)))
@@ -247,7 +249,7 @@ lemma eulerProd_eq_exp (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
   exact ⟨extendFrom_eq (subset_closure hs) h_cont.cexp.continuousWithinAt.tendsto,
     h_sum.of_norm_bounded (h_bound s hσs.le), h_cont⟩
 
-/-- For `‖a v‖ ≤ 1` and real `s > 1`, `New.eulerProd a s` is the exponential of minus the sum of
+/-- For `‖a v‖ ≤ 1` and real `s > 1`, `ClassField.eulerProd a s` is the exponential of minus the sum of
 the logarithms of the Euler factors `1 - a v * q ^ (-s)`. -/
 lemma eulerProd_eq_exp_neg_tsum_log_of_norm_le_one (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
     eulerProd a s = exp (-∑' v : FinPlace K, Complex.log (1 + -(a v * v.q ^ (-s : ℂ)))) := by
@@ -262,7 +264,7 @@ lemma summable_log_one_add_neg_mul_cpow_of_norm_le_one (ha : ∀ v : FinPlace K,
   exact h_sum
 
 /-- If `‖a v‖ ≤ 1` for all primes `v` of `K` and `s > 1` is real, the Euler product
-`∏ v, (1 - a v * q ^ (-s))⁻¹` converges unconditionally to `New.eulerProd a s`. -/
+`∏ v, (1 - a v * q ^ (-s))⁻¹` converges unconditionally to `ClassField.eulerProd a s`. -/
 lemma hasProd_eulerProd (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (hs : 1 < s) :
     HasProd (fun v : FinPlace K ↦ (1 - a v * v.q ^ (-s : ℂ))⁻¹) (eulerProd a s) := by
   have h_sum := (summable_log_one_add_neg_mul_cpow_of_norm_le_one ha hs).hasSum
@@ -541,7 +543,7 @@ lemma HasPrimeDensity.re_le_re (ha : HasPrimeDensity a l) (hb : HasPrimeDensity 
   exact not_isBoundedUnder_of_tendsto_atTop h_lhs_top (h_rhs_bdd.mono_le h_bound)
 
 /-- For `c ∈ ℂ` the constant family `v ↦ c` has density `c` over the primes of degree one of `K`, in
-the sense of `New.HasPrimeDensity`. -/
+the sense of `ClassField.HasPrimeDensity`. -/
 lemma hasPrimeDensity_const (c : ℂ) : HasPrimeDensity (fun _ : FinPlace K ↦ c) c := by
   -- For `s > 1` the Euler product with coefficients `1` is `ζ_K(s)`: group the ideals by norm.
   have h_zeta (s : ℝ) (hs : 1 < s) : dedekindZeta K s = eulerProd (fun _ : FinPlace K ↦ 1) s := by
@@ -620,6 +622,6 @@ lemma hasPrimeDensity_card_degree_one (L : Type*) [Field L] [NumberField L] [Alg
       _ = _ := (Set.inclusion_injective hS).tsum_eq h_support
   exact (hs.tsum_fiberwise fun w : FinPlace L ↦ w.below K).congr_fun h_fiber
 
-end New
+end ClassField
 
 end

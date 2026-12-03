@@ -25,9 +25,11 @@ Source: new. The Poincaré series of the prescribed Bessel coefficients and its 
 this proof.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
@@ -37,7 +39,7 @@ open MeasureTheory Matrix Complex Subgroup Finset PiLp
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ}
   [Field E] [CMType E] [HasPrimitiveRoot5040 E] [signFrame : DiscreteSeries.UnitarySignFrame 𝔰 ε]
@@ -52,7 +54,7 @@ variable {S : BesselSeriesData E 𝔰} {V : Space E 𝔰.BesselIndex ε}
   {fitScale : (𝔸f E)ˣ} {fitChange : GL 𝔰.BesselIndex (𝔸f E)}
 
 variable (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) (a : S.Classes × S.BesselCoord)
-  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : New.G E ε)
+  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : UnitaryGroups.G E ε)
 
 section
 
@@ -66,7 +68,7 @@ open scoped Classical in
 and 0 otherwise; here ψ = `PoincareMap.BesselSeriesData.MatchesGradedSpace.finiteEquiv`, ι = `PoincareMap.BesselSeriesData.inclHFin`, and β_c is the
 cutoff of c.
 The name `cutBessel` referred to the archimedean cutoff and the finite support condition. -/
-def classSupportedBesselCoord (a : S.Classes × S.BesselCoord) (g : New.G E ε) : ℂ :=
+def classSupportedBesselCoord (a : S.Classes × S.BesselCoord) (g : UnitaryGroups.G E ε) : ℂ :=
   if X.finiteEquiv.symm ((S.classRep a.1)⁻¹ * S.inclHFin η) * g.2 ∈ S.stdPrincipalLevel then
     (S.classCutoff a.1 (X.realHomeomorph g.1)).toReal • S.besselFn .full (X.realHomeomorph g.1) a.2
   else 0
@@ -88,7 +90,7 @@ theorem classSupportedBesselCoord_ratEquiv_mul (γ : S.G E) :
       else 0 := by
   have h_inf : X.realHomeomorph (X.ratEquiv γ * g).1 = S.ratToInf γ * X.realHomeomorph g.1 := by
     rw [realHomeomorph_mul, adelicEquiv_ratEquiv, ratToInf, MonoidHom.comp_apply]
-  have h_fin : X.finiteEquiv (X.ratEquiv γ : New.G E ε).2 =
+  have h_fin : X.finiteEquiv (X.ratEquiv γ : UnitaryGroups.G E ε).2 =
       (S.inclHFin η)⁻¹ * S.ratToFin γ * S.inclHFin η := by
     rw [finiteEquiv_eq_conj_adelicToFin, adelicEquiv_ratEquiv, ratToFin, MonoidHom.comp_apply]
   rw [classSupportedBesselCoord, h_inf]
@@ -120,7 +122,7 @@ end
 `PoincareMap.BesselSeriesData.MatchesGradedSpace.classSupportedBesselCoord` a (γg), where
 Γ = `V.Γ` is the group of rational points and a runs over pairs (class, coordinate). -/
 @[local simp]
-def poincareSeries (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : New.G E ε) : ℂ :=
+def poincareSeries (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : UnitaryGroups.G E ε) : ℂ :=
   ∑ a : S.Classes × S.BesselCoord, φ a * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g)
 
 variable {X} [S.HasLevelAndSizeBounds]
@@ -162,7 +164,7 @@ theorem tsum_classSupportedBesselCoord_classUnipotent :
 sums over γ in the group `V.Γ` of rational points of the norms of the cut-off Bessel function
 `X.classSupportedBesselCoord a` at γg are bounded uniformly in the adelic point g. -/
 theorem tsum_enorm_classSupportedBesselCoord_le :
-    ∀ g : New.G E ε, ∑' γ : V.Γ, ‖X.classSupportedBesselCoord a (γ * g)‖ₑ ≤ classCutoffSumBound S .full := by
+    ∀ g : UnitaryGroups.G E ε, ∑' γ : V.Γ, ‖X.classSupportedBesselCoord a (γ * g)‖ₑ ≤ classCutoffSumBound S .full := by
   let T : Set (S.G E) := Set.univ ∩ S.termsOver a.1 1 a.1
   let M := classCutoffSumBound S .full
   have hM (y : NumberField.InfinitePlace E → 𝔰.G₁) :
@@ -213,40 +215,40 @@ theorem integrable_classSupportedBesselCoord : Integrable (X.classSupportedBesse
 omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 /-- A function y invariant under Γ = `V.Γ` moves into the sum over Γ of the translates of
 `X.classSupportedBesselCoord a`. -/
-private theorem mul_tsum_classSupportedBesselCoord {y : New.G E ε → ℂ}
-    (hy_inv : ∀ (γ : V.Γ) (g : New.G E ε), y (γ * g) = y g) :
+private theorem mul_tsum_classSupportedBesselCoord {y : UnitaryGroups.G E ε → ℂ}
+    (hy_inv : ∀ (γ : V.Γ) (g : UnitaryGroups.G E ε), y (γ * g) = y g) :
     y g * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) =
       ∑' γ : V.Γ, y (γ * g) * X.classSupportedBesselCoord a (γ * g) := by
   simp only [hy_inv, tsum_mul_left]
 
 /-- For admissible filling data and a form y on V of any type e (a bounded automorphic function),
 the product y·`X.classSupportedBesselCoord a` is integrable on the adelic group. -/
-theorem integrable_mul_classSupportedBesselCoord {e : GInf E ε → ℂ} {y : New.G E ε → ℂ} (hy : V.IsForm e y) :
-    Integrable fun g : New.G E ε ↦ y g * X.classSupportedBesselCoord a g := by
+theorem integrable_mul_classSupportedBesselCoord {e : GInf E ε → ℂ} {y : UnitaryGroups.G E ε → ℂ} (hy : V.IsForm e y) :
+    Integrable fun g : UnitaryGroups.G E ε ↦ y g * X.classSupportedBesselCoord a g := by
   simpa only [mul_comm, id] using
     hy.isBoundedMeasurable.integrable_mul_comp (X.integrable_classSupportedBesselCoord a) id
 
 /-- For admissible filling data and a form y on V of any type e, the product of y with the sum over
 Γ = `V.Γ` of the translates of `X.classSupportedBesselCoord a` is integrable on Γ∖G. -/
-theorem integrable_mul_tsum_classSupportedBesselCoord {e : GInf E ε → ℂ} {y : New.G E ε → ℂ} (hy : V.IsForm e y) :
-    Integrable (fun g : New.G E ε ↦ y g * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g)) V.Γ.quotMeasure := by
-  have hy_inv (γ : V.Γ) (g : New.G E ε) : y (γ * g) = y g := hy.rat_mul _ γ.property g
+theorem integrable_mul_tsum_classSupportedBesselCoord {e : GInf E ε → ℂ} {y : UnitaryGroups.G E ε → ℂ} (hy : V.IsForm e y) :
+    Integrable (fun g : UnitaryGroups.G E ε ↦ y g * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g)) V.Γ.quotMeasure := by
+  have hy_inv (γ : V.Γ) (g : UnitaryGroups.G E ε) : y (γ * g) = y g := hy.rat_mul _ γ.property g
   simpa only [mul_tsum_classSupportedBesselCoord a _ hy_inv] using
     integrable_quotMeasure_tsum V.Γ (integrable_mul_classSupportedBesselCoord a hy)
 
 /-- Unfolding of one term, for admissible filling data and a form y on V of any type e: the
 integral over Γ∖G of y times the sum over Γ = `V.Γ` of the translates of `X.classSupportedBesselCoord a` is
 ∫_G y·`X.classSupportedBesselCoord a`. -/
-theorem integral_mul_tsum_classSupportedBesselCoord {e : GInf E ε → ℂ} {y : New.G E ε → ℂ} (hy : V.IsForm e y) :
-    ∫ g : New.G E ε, y g * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) ∂V.Γ.quotMeasure =
-      ∫ g : New.G E ε, y g * X.classSupportedBesselCoord a g := by
-  have hy_inv (γ : V.Γ) (g : New.G E ε) : y (γ * g) = y g := hy.rat_mul _ γ.property g
+theorem integral_mul_tsum_classSupportedBesselCoord {e : GInf E ε → ℂ} {y : UnitaryGroups.G E ε → ℂ} (hy : V.IsForm e y) :
+    ∫ g : UnitaryGroups.G E ε, y g * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) ∂V.Γ.quotMeasure =
+      ∫ g : UnitaryGroups.G E ε, y g * X.classSupportedBesselCoord a g := by
+  have hy_inv (γ : V.Γ) (g : UnitaryGroups.G E ε) : y (γ * g) = y g := hy.rat_mul _ γ.property g
   simpa only [mul_tsum_classSupportedBesselCoord a _ hy_inv] using
     integral_quotMeasure_tsum_eq V.Γ (integrable_mul_classSupportedBesselCoord a hy)
 
 omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 /-- The product of y with the Poincaré series of φ, expanded over the pairs a. -/
-private theorem mul_poincareSeries_eq_sum (y : New.G E ε → ℂ) :
+private theorem mul_poincareSeries_eq_sum (y : UnitaryGroups.G E ε → ℂ) :
     y g * X.poincareSeries φ g =
       ∑ a : S.Classes × S.BesselCoord, φ a * (y g * ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g)) := by
   simp only [poincareSeries, Finset.mul_sum, mul_left_comm]
@@ -254,9 +256,9 @@ private theorem mul_poincareSeries_eq_sum (y : New.G E ε → ℂ) :
 /-- Unfolding, for admissible filling data and a form y on V of any type e (a bounded automorphic
 function): the integral over Γ∖G of y times the Poincaré series of φ is
 ∑_a φ_a ∫_G y·`X.classSupportedBesselCoord a`. -/
-theorem integral_mul_poincareSeries {e : GInf E ε → ℂ} {y : New.G E ε → ℂ} (hy : V.IsForm e y) :
-    ∫ g : New.G E ε, y g * X.poincareSeries φ g ∂V.Γ.quotMeasure =
-      ∑ a : S.Classes × S.BesselCoord, φ a * ∫ g : New.G E ε, y g * X.classSupportedBesselCoord a g := by
+theorem integral_mul_poincareSeries {e : GInf E ε → ℂ} {y : UnitaryGroups.G E ε → ℂ} (hy : V.IsForm e y) :
+    ∫ g : UnitaryGroups.G E ε, y g * X.poincareSeries φ g ∂V.Γ.quotMeasure =
+      ∑ a : S.Classes × S.BesselCoord, φ a * ∫ g : UnitaryGroups.G E ε, y g * X.classSupportedBesselCoord a g := by
   simp only [mul_poincareSeries_eq_sum]
   rw [integral_finsetSum _ fun a _ ↦ (integrable_mul_tsum_classSupportedBesselCoord a hy).const_mul (φ a)]
   simp only [integral_const_mul, integral_mul_tsum_classSupportedBesselCoord _ hy]
@@ -286,15 +288,15 @@ theorem integral_typeKernel_mul_besselFn (x : GInf E ε) (i : S.BesselCoord) :
 /-- Assume `S.HasLevelAndSizeBounds`. Let a = (c, i) and δ be in the adelic group. Consider the function
 x ↦ sum over u in `S.classUnipotent c` of `X.classSupportedBesselCoord a` (u δ x). This function is fixed by right
 convolution with `typeKernel l ε`: its convolution at each g equals its value at g. -/
-theorem realConv_tsum_classSupportedBesselCoord_classUnipotent (δ : New.G E ε) :
+theorem realConv_tsum_classSupportedBesselCoord_classUnipotent (δ : UnitaryGroups.G E ε) :
     realConv (FormKernel.ofHC l ε)
-        (fun x : New.G E ε ↦ ∑' u : S.classUnipotent a.1, X.classSupportedBesselCoord a (X.ratEquiv u * (δ * x))) g
+        (fun x : UnitaryGroups.G E ε ↦ ∑' u : S.classUnipotent a.1, X.classSupportedBesselCoord a (X.ratEquiv u * (δ * x))) g
           =
       ∑' u : S.classUnipotent a.1, X.classSupportedBesselCoord a (X.ratEquiv u * (δ * g)) := by
   classical
   -- The sum is a translate of `S.besselFn` times an indicator at the finite places.
   have h_sum (x : GInf E ε) :
-      ∑' u : S.classUnipotent a.1, X.classSupportedBesselCoord a ((X.ratEquiv u : New.G E ε) * (δ * (g * (x, 1)))) =
+      ∑' u : S.classUnipotent a.1, X.classSupportedBesselCoord a ((X.ratEquiv u : UnitaryGroups.G E ε) * (δ * (g * (x, 1)))) =
         if (S.classRep a.1)⁻¹ * (S.inclHFin η * X.finiteEquiv (δ * g).2) ∈ S.principalLevel then
           S.besselFn .full (X.realHomeomorph ((δ * g).1 * x)) a.2
         else 0 := by
@@ -308,22 +310,22 @@ theorem realConv_tsum_classSupportedBesselCoord_classUnipotent (δ : New.G E ε)
 series g ↦ ∑_γ `X.classSupportedBesselCoord a` (γg) over the rational points γ ∈ `V.Γ` is a form on V of type
 `typeKernel l ε` (the discrete series kernel of parameter l) and level `S.stdPrincipalLevel`. -/
 theorem poincareBasisSeries_spec :
-    let series : New.G E ε → ℂ := fun g ↦ ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g)
+    let series : UnitaryGroups.G E ε → ℂ := fun g ↦ ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g)
     V.IsForm (FormKernel.ofHC l ε) series ∧ HasLevel series S.stdPrincipalLevel := by
   let M := classCutoffSumBound S .full
   have hM := X.tsum_enorm_classSupportedBesselCoord_le a
   -- Group the series by cosets of `S.classUnipotent a.1`; `F q` is the part of the coset `q`.
   let cosetEquiv : (S.G E ⧸ S.classUnipotent a.1) × S.classUnipotent a.1 ≃ V.Γ :=
     (cosetProdEquiv (S.classUnipotent a.1)).trans X.ratEquiv.toEquiv
-  let F (q : S.G E ⧸ S.classUnipotent a.1) (g : New.G E ε) : ℂ :=
+  let F (q : S.G E ⧸ S.classUnipotent a.1) (g : UnitaryGroups.G E ε) : ℂ :=
     ∑' u : S.classUnipotent a.1, X.classSupportedBesselCoord a (cosetEquiv (q, u) * g)
-  have h_group (g : New.G E ε) :
+  have h_group (g : UnitaryGroups.G E ε) :
       ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) = ∑' q : S.G E ⧸ S.classUnipotent a.1, F q g := by
     rw [← cosetEquiv.tsum_eq]
     exact (cosetEquiv.summable_iff.2 (.of_enorm ((hM g).trans_lt ENNReal.coe_lt_top).ne)).tsum_prod
-  have h_bound (g : New.G E ε) : ∑' q : S.G E ⧸ S.classUnipotent a.1, ‖F q g‖ₑ ≤ M := by
+  have h_bound (g : UnitaryGroups.G E ε) : ∑' q : S.G E ⧸ S.classUnipotent a.1, ‖F q g‖ₑ ≤ M := by
     grw [← hM g, ← cosetEquiv.tsum_eq, ENNReal.tsum_prod', ← enorm_tsum_le_tsum_enorm]
-  have h_fix (q : S.G E ⧸ S.classUnipotent a.1) (g : New.G E ε) :
+  have h_fix (q : S.G E ⧸ S.classUnipotent a.1) (g : UnitaryGroups.G E ε) :
       realConv (typeKernel l ε) (F q) g = F q g := by
     simpa [F, cosetEquiv, mul_assoc] using
       X.realConv_tsum_classSupportedBesselCoord_classUnipotent a g (X.ratEquiv q.out⁻¹)
@@ -334,14 +336,14 @@ theorem poincareBasisSeries_spec :
   have : Countable (S.G E ⧸ S.classUnipotent a.1) := inferInstanceAs (Countable (Quotient _))
   obtain ⟨y, hy⟩ :
       ∃ y : levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel.toSubgroup,
-        (y.val : New.G E ε → ℂ) = fun g : New.G E ε ↦
+        (y.val : UnitaryGroups.G E ε → ℂ) = fun g : UnitaryGroups.G E ε ↦
           ∑' q : S.G E ⧸ S.classUnipotent a.1, realConv (typeKernel l ε) (F q) g :=
     V.exists_form_eq_tsum X.isIdempotentKernel S.stdPrincipalLevel (by fun_prop) h_level h_group
       ENNReal.coe_ne_top h_bound
-  have h_eq : (y.val : New.G E ε → ℂ) = fun g ↦ ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) := by
+  have h_eq : (y.val : UnitaryGroups.G E ε → ℂ) = fun g ↦ ∑' γ : V.Γ, X.classSupportedBesselCoord a (γ * g) := by
     funext g
     simp only [hy, h_fix, h_group]
-  have h_y_level : HasLevel (y.val : New.G E ε → ℂ) S.stdPrincipalLevel :=
+  have h_y_level : HasLevel (y.val : UnitaryGroups.G E ε → ℂ) S.stdPrincipalLevel :=
     V.mem_levelSpace_formRep_iff.1 y.property
   exact ⟨h_eq ▸ y.val.isForm, h_eq ▸ h_y_level⟩
 
@@ -370,7 +372,7 @@ omit [S.HasLevelAndSizeBounds] [HasPrimitiveRoot5040 E] in
 /-- The function `X.classSupportedBesselCoord a g` equals `S.classCutoff a.1` times the `a.2`-th coordinate of
 `S.besselFn .full`, both evaluated at `X.realHomeomorph g.1`, times the indicator of
 `S.stdPrincipalLevel` evaluated at `(X.classPoint a.1)⁻¹ * g.2`. -/
-theorem classSupportedBesselCoord_eq_mul_indicator (g : New.G E ε) :
+theorem classSupportedBesselCoord_eq_mul_indicator (g : UnitaryGroups.G E ε) :
     X.classSupportedBesselCoord a g =
       ((S.classCutoff a.1 (X.realHomeomorph g.1)).toReal • S.besselFn .full (X.realHomeomorph g.1)
         a.2) *
@@ -385,9 +387,9 @@ times the Poincaré series of φ is the volume of J times the sum over the class
 (∑_i φ_{(c, i)} W_i(y)) z(x, x_c) dx. Here y is the image of x under `X.realHomeomorph`,
 x_c = `X.classPoint c`, W_i is the i-th coordinate of the Bessel function, and
 β_c = `S.classCutoff c` is the cutoff for the quotient by `S.classUnipotent c`. -/
-theorem integral_mul_poincareSeries_eq_sum_classes {e : GInf E ε → ℂ} {z : New.G E ε → ℂ}
+theorem integral_mul_poincareSeries_eq_sum_classes {e : GInf E ε → ℂ} {z : UnitaryGroups.G E ε → ℂ}
     (hz : V.IsForm e z) (hz_level : HasLevel z S.stdPrincipalLevel.toSubgroup) :
-    ∫ g : New.G E ε, z g * X.poincareSeries φ g ∂V.Γ.quotMeasure =
+    ∫ g : UnitaryGroups.G E ε, z g * X.poincareSeries φ g ∂V.Γ.quotMeasure =
       volume.real S.stdPrincipalLevel.carrier * ∑ c : S.Classes, ∫ x : GInf E ε,
         (S.classCutoff c (X.realHomeomorph x)).toReal •
           (∑ i : S.BesselCoord, φ (c, i) * S.besselFn .full (X.realHomeomorph x) i) *
@@ -400,7 +402,7 @@ theorem integral_mul_poincareSeries_eq_sum_classes {e : GInf E ε → ℂ} {z : 
       (x, X.classPoint c)
   let χ (x : Gf E 𝔰.BesselIndex) : ℂ :=
     S.stdPrincipalLevel.carrier.indicator 1 ((X.classPoint c)⁻¹ * x)
-  have h_split (g : New.G E ε) :
+  have h_split (g : UnitaryGroups.G E ε) :
       ∑ i : S.BesselCoord, φ (c, i) * (z g * X.classSupportedBesselCoord (c, i) g) = A g.1 * χ g.2 := by
     simp only [classSupportedBesselCoord_eq_mul_indicator]
     by_cases hg : (X.classPoint c)⁻¹ * g.2 ∈ S.stdPrincipalLevel.carrier
@@ -413,8 +415,8 @@ theorem integral_mul_poincareSeries_eq_sum_classes {e : GInf E ε → ℂ} {z : 
     rw [integral_mul_left_eq_self (Set.indicator _ 1), Pi.one_def,
       integral_indicator_const _ S.stdPrincipalLevel.isOpen'.measurableSet, real_smul, mul_one]
   calc
-    ∑ i : S.BesselCoord, φ (c, i) * ∫ g : New.G E ε, z g * X.classSupportedBesselCoord (c, i) g
-      = ∫ g : New.G E ε, A g.1 * χ g.2 := by
+    ∑ i : S.BesselCoord, φ (c, i) * ∫ g : UnitaryGroups.G E ε, z g * X.classSupportedBesselCoord (c, i) g
+      = ∫ g : UnitaryGroups.G E ε, A g.1 * χ g.2 := by
         simp only [← h_split, ← integral_const_mul]
         exact (integral_finsetSum _ fun i _ ↦ (integrable_mul_classSupportedBesselCoord (c, i) hz).const_mul _).symm
     _ = (∫ x : GInf E ε, A x) * ∫ x : Gf E 𝔰.BesselIndex, χ x := integral_prod_mul A χ
@@ -423,11 +425,11 @@ theorem integral_mul_poincareSeries_eq_sum_classes {e : GInf E ε → ℂ} {z : 
 end Series
 
 omit [HasPrimitiveRoot5040 E] signFrame in
-/-- The principal level `S.stdPrincipalLevel` is normalised by the integral group `New.stdLevel`, so
+/-- The principal level `S.stdPrincipalLevel` is normalised by the integral group `UnitaryGroups.stdLevel`, so
 the translate by an integral k of a function of principal level has principal level. -/
-theorem hasLevel_mul_right {S : BesselSeriesData E 𝔰} {z : New.G E ε → ℂ}
+theorem hasLevel_mul_right {S : BesselSeriesData E 𝔰} {z : UnitaryGroups.G E ε → ℂ}
     (hz : HasLevel z S.stdPrincipalLevel.toSubgroup) (k : stdLevel E 𝔰.BesselIndex) :
-    HasLevel (fun g : New.G E ε ↦ z (g * (1, k.1))) S.stdPrincipalLevel.toSubgroup := by
+    HasLevel (fun g : UnitaryGroups.G E ε ↦ z (g * (1, k.1))) S.stdPrincipalLevel.toSubgroup := by
   rintro _ ⟨u, hu, rfl⟩ g
   have h_conj : ((k⁻¹ * u * k : stdLevel E 𝔰.BesselIndex) : Gf E 𝔰.BesselIndex) ∈
       S.stdPrincipalLevel.toSubgroup :=

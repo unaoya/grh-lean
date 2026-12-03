@@ -123,7 +123,7 @@ ORDER = ["主張", "証明", "定義の値", "定義の中の証明", "存在を
 
 
 def short(n):
-    for pre in ("New.Data.", "New.Parameters.", "New."):
+    for pre in ("New.Data.", "CyclotomicTower.Parameters.", "New."):
         if n.startswith(pre):
             return n[len(pre):]
     return n

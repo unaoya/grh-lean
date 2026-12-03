@@ -7,30 +7,30 @@ public import NumberTheory.NumberFields.ClassField.GaloisActions.LocalVocabulary
 
 This file builds the part of continuous group cohomology used in this library, using explicit
 cochains. It works with a representation `ρ` of a topological group `G` on a discrete `R`-module
-`M`, and with discrete modules `New.DiscreteModule R Γ`. It also defines the cyclic class of a
+`M`, and with discrete modules `ClassField.DiscreteModule R Γ`. It also defines the cyclic class of a
 character into `ℚ/ℤ` and an invariant, and the basic objects of local class field theory, where `Γ`
 is a Galois group of `Ω` over `K`. It then treats restriction and short exact sequences of discrete
 modules, and counts continuous 1-cocycles along exact sequences.
 
 ## Main definitions and results
 
-* `New.Z2`, `New.B2`, `New.H2`: continuous 2-cocycles, coboundaries and their quotient.
-* `New.QZ`, `New.QZ.carry`, `New.QZChar`: the discrete group `ℚ/ℤ`, the carry of two representatives
+* `ClassField.Z2`, `ClassField.B2`, `ClassField.H2`: continuous 2-cocycles, coboundaries and their quotient.
+* `NumberFields.QZ`, `NumberFields.QZ.carry`, `ClassField.QZChar`: the discrete group `ℚ/ℤ`, the carry of two representatives
   in `[0, 1)`, and continuous characters into `ℚ/ℤ`.
-* `New.cyclicClass`: the class of `(g, h) ↦ carry (χ g) (χ h) • w`, additive in `χ` and in `w`.
-* `New.IsClassOfInvariant`, `New.Cohomology.classOfInvariant`: the map from `ℚ/ℤ` to `H²(Γ, Ωˣ)`
+* `ClassField.cyclicClass`: the class of `(g, h) ↦ carry (χ g) (χ h) • w`, additive in `χ` and in `w`.
+* `ClassField.IsClassOfInvariant`, `ClassField.Cohomology.classOfInvariant`: the map from `ℚ/ℤ` to `H²(Γ, Ωˣ)`
   normalised on unramified cyclic classes.
-* `New.IsLocalArtin`, `New.localArtin`, `New.placeOver`: the local Artin map, defined by duality
-  with the cyclic classes `New.cyclicClass`, its version on the completion of a number field at a
+* `ClassField.IsLocalArtin`, `ClassField.localArtin`, `NumberFields.placeOver`: the local Artin map, defined by duality
+  with the cyclic classes `ClassField.cyclicClass`, its version on the completion of a number field at a
   prime, and a chosen place over that prime.
-* `New.DiscreteModule R Γ`: a discrete `R`-module with a continuous `R`-linear action of `Γ`.
+* `ClassField.DiscreteModule R Γ`: a discrete `R`-module with a continuous `R`-linear action of `Γ`.
 
 Notions from other files:
-* `New.DiscreteUnits Ω`: the group `Ωˣ` written additively, with the discrete topology;
-  `New.unitsRep` is the action of `Γ` on it.
-* `New.IsFrob A q σ`: `σ` stabilises `A` and `σ • x ≡ x ^ q` modulo the maximal ideal of `A`;
-  `New.inertiaGroup Γ A` is the case `q = 1`.
-* `New.IsPlaceOver A v`: the valuation subring `A` of `Ω` lies over the prime `v` of the number
+* `NumberFields.DiscreteUnits Ω`: the group `Ωˣ` written additively, with the discrete topology;
+  `NumberFields.unitsRep` is the action of `Γ` on it.
+* `NumberFields.IsFrob A q σ`: `σ` stabilises `A` and `σ • x ≡ x ^ q` modulo the maximal ideal of `A`;
+  `NumberFields.inertiaGroup Γ A` is the case `q = 1`.
+* `NumberFields.IsPlaceOver A v`: the valuation subring `A` of `Ω` lies over the prime `v` of the number
   field `K`: an integer of `K` lies in the maximal ideal of `A` exactly when it lies in `v`.
 
 ## Relation to the literature
@@ -40,9 +40,14 @@ Known; see `Lib.ClassField.GaloisCohomology.KummerCyclicClasses`, `NumberTheory.
 sources.
 -/
 
+open Existence MatrixAlgebra NumberFields
+
+namespace NumberFields.QZ
+end NumberFields.QZ
+
 @[expose] public section
 
-namespace New
+namespace ClassField
 
 variable {G O : Type _} [CommRing O] (B : Type*) [AddCommGroup B] [Module O B]
 
@@ -54,7 +59,7 @@ def locConst [TopologicalSpace G] : Submodule O (G → B) where
   zero_mem' := IsLocallyConstant.const 0
   smul_mem' c _ hf := hf.comp fun b ↦ c • b
 
-end New
+end ClassField
 
 noncomputable section
 
@@ -63,11 +68,11 @@ noncomputable section
 
 Cochains are functions `G → M` and `G × G → M` (inhomogeneous cochains).
 
-* `New.actionRep`, `New.charRep`: the representation given by a homomorphism into a monoid acting on
+* `ClassField.actionRep`, `ClassField.charRep`: the representation given by a homomorphism into a monoid acting on
   `M`, and the one in which a character `G → Rˣ` acts by scalars.
 -/
 
-namespace New
+namespace ClassField
 
 open Submodule DistribMulAction
 
@@ -162,7 +167,7 @@ abbrev actionRep (M : Type*) [AddCommMonoid M] [Module R M] {G S : Type*} [Monoi
 def charRep (M : Type*) [AddCommGroup M] [Module R M] (χ : G →* Rˣ) : Representation R G M :=
   actionRep R M ((Units.coeHom R).comp χ)
 
-end New
+end ClassField
 
 /-!
 ## Characters into ℚ/ℤ and the cyclic class of (χ, w)
@@ -172,8 +177,8 @@ Symbols in the second cohomology: for a character `χ` and an invariant `w`, the
 product of `w` with the image `δχ` of `χ` under the connecting map of `0 → ℤ → ℚ → ℚ/ℤ → 0`. This
 identification is not proved here, and nothing in this file uses it.
 
-* `New.QZ`: the discrete group `ℚ/ℤ`; `New.QZ.fracRep`: the representative in `[0, 1)`.
-* `New.QZ.carry`: the integer `fracRep a + fracRep b - fracRep (a + b)` (`New.QZ.cast_carry`), which
+* `NumberFields.QZ`: the discrete group `ℚ/ℤ`; `NumberFields.QZ.fracRep`: the representative in `[0, 1)`.
+* `NumberFields.QZ.carry`: the integer `fracRep a + fracRep b - fracRep (a + b)` (`NumberFields.QZ.cast_carry`), which
   is 0 or 1 since both representatives lie in `[0, 1)`.
 -/
 
@@ -181,34 +186,41 @@ section CyclicClass
 
 open Int QuotientAddGroup
 
-namespace New
+namespace ClassField
 
+open NumberFields.QZ in
 /-- For a class `a` in `ℚ/ℤ`, its unique rational representative in the interval `[0, 1)`. -/
-def QZ.fracRep (a : QZ) : ℚ := (a.equivIco 1 0 : ℚ)
+def _root_.NumberFields.QZ.fracRep (a : QZ) : ℚ := (a.equivIco 1 0 : ℚ)
 
+open NumberFields.QZ in
 /-- For `a`, `b` in `ℚ/ℤ`, the integer part `⌊fracRep a + fracRep b⌋` of the sum of their
 representatives in `[0, 1)`; it is `0` or `1`, as both representatives lie in `[0, 1)`. -/
-def QZ.carry (a b : QZ) : ℤ := ⌊fracRep a + fracRep b⌋
+def _root_.NumberFields.QZ.carry (a b : QZ) : ℤ := ⌊fracRep a + fracRep b⌋
 
+open NumberFields.QZ in
 @[simp]
-lemma QZ.mk_fracRep (a : QZ) : mk a.fracRep = a := a.coe_equivIco
+lemma _root_.NumberFields.QZ.mk_fracRep (a : QZ) : QZ.mk a.fracRep = a := a.coe_equivIco
 
+open NumberFields.QZ in
 /-- The representative in `[0, 1)` of the class of a rational `r` is its fractional part. -/
-lemma QZ.fracRep_mk (r : ℚ) : fracRep (mk r) = fract r :=
+lemma _root_.NumberFields.QZ.fracRep_mk (r : ℚ) : fracRep (QZ.mk r) = fract r :=
   show toIcoMod (zero_lt_one' ℚ) 0 r = fract r from toIcoMod_zero_one r
 
-lemma QZ.fracRep_add (a b : QZ) : fracRep (a + b) = fract (fracRep a + fracRep b) := by
+open NumberFields.QZ in
+lemma _root_.NumberFields.QZ.fracRep_add (a b : QZ) : fracRep (a + b) = fract (fracRep a + fracRep b) := by
   rw [← fracRep_mk, map_add, mk_fracRep, mk_fracRep]
 
+open NumberFields.QZ in
 /-- The carry measures how far the representative in `[0, 1)` is from being additive:
 `carry a b = fracRep a + fracRep b - fracRep (a + b)` in `ℚ`. -/
 @[push_cast]
-lemma QZ.cast_carry (a b : QZ) : carry a b = fracRep a + fracRep b - fracRep (a + b) := by
+lemma _root_.NumberFields.QZ.cast_carry (a b : QZ) : carry a b = fracRep a + fracRep b - fracRep (a + b) := by
   rw [carry, fracRep_add, self_sub_fract]
 
+open NumberFields.QZ in
 /-- The carry is a 2-cocycle of `ℚ/ℤ` with values in `ℤ`:
 `carry (a + b) c + carry a b = carry a (b + c) + carry b c`. -/
-lemma QZ.carry_add_add_carry (a b c : QZ) :
+lemma _root_.NumberFields.QZ.carry_add_add_carry (a b c : QZ) :
     carry (a + b) c + carry a b = carry a (b + c) + carry b c := by
   -- in `ℚ`, by `QZ.cast_carry`, both sides are the sum of the three representatives minus that of
   -- `a + b + c`
@@ -268,7 +280,7 @@ def cyclicClass : QZChar G →+ ρ.invariants →+ H2 ρ :=
       qify
       grind)
 
-end New
+end ClassField
 
 end CyclicClass
 
@@ -278,8 +290,8 @@ end CyclicClass
 `A` is a valuation subring of `Ω`. `A.valuation` is multiplicative and below `1` on the maximal
 ideal.
 
-Several objects are chosen by `epsilon` from their characteristic property. `New.DiscreteUnits Ω` is
-`Ωˣ` written additively, with the action `New.unitsRep`.
+Several objects are chosen by `epsilon` from their characteristic property. `NumberFields.DiscreteUnits Ω` is
+`Ωˣ` written additively, with the action `NumberFields.unitsRep`.
 -/
 
 section LocalDefs
@@ -287,7 +299,7 @@ section LocalDefs
 open NumberField Units
 open scoped Classical
 
-namespace New
+namespace ClassField
 
 variable {Γ K Ω : Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ Ω]
   (A : ValuationSubring Ω) [TopologicalSpace Γ]
@@ -327,9 +339,9 @@ def QZChar.abelianLift [IsTopologicalGroup Γ] (χ : QZChar Γ) :
     (closure_minimal (Abelianization.commutator_subset_ker (toHom χ)) (QZChar.isClosed_ker χ))
 
 
-end New
+end ClassField
 
-namespace New
+namespace ClassField
 
 variable (Γ K : Type*) {Ω : Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ Ω] (A : ValuationSubring Ω) [TopologicalSpace Γ]
@@ -354,15 +366,15 @@ def IsClassOfInvariant (b : QZ →+ H2 (unitsRep (Γ := Γ) (Ω := Ω))) : Prop 
       ordRat K A (w : DiscreteUnits Ω) = n →
       cyclicClass unitsRep χ w = n • b ((χ : Γ → QZ) φ)
 
-/-- A chosen additive map `ℚ/ℤ → H²(Γ, Ωˣ)` with the property `New.IsClassOfInvariant`; when such a
+/-- A chosen additive map `ℚ/ℤ → H²(Γ, Ωˣ)` with the property `ClassField.IsClassOfInvariant`; when such a
 map exists, it sends `r` to the class of invariant `r`. See
-`New.Cohomology.isClassOfInvariant_classOfInvariant_of_exists`, and for local fields
-`New.IsLocalGalois.isClassOfInvariant_classOfInvariant`. -/
+`ClassField.Cohomology.isClassOfInvariant_classOfInvariant_of_exists`, and for local fields
+`NumberFields.IsLocalGalois.isClassOfInvariant_classOfInvariant`. -/
 def Cohomology.classOfInvariant : QZ →+ H2 (unitsRep (Γ := Γ) (Ω := Ω)) :=
   Classical.epsilon (IsClassOfInvariant Γ K A)
 
 omit [IsTopologicalGroup Γ] in
-/-- `New.Cohomology.classOfInvariant` has the property `New.IsClassOfInvariant` as soon as some map
+/-- `ClassField.Cohomology.classOfInvariant` has the property `ClassField.IsClassOfInvariant` as soon as some map
 has it. -/
 lemma Cohomology.isClassOfInvariant_classOfInvariant_of_exists
     (h_exists : ∃ b : QZ →+ H2 (unitsRep (Γ := Γ) (Ω := Ω)), IsClassOfInvariant Γ K A b) :
@@ -388,15 +400,15 @@ variable {K} [IsProGalois Γ K Ω] [NumberField K] (v : IsDedekindDomain.HeightO
 
 /-- The local Artin map at `v`: a chosen homomorphism from the units of the completion
 `v.adicCompletion K` of `K` at `v` to the abelianised decomposition group of `A`, whose
-restriction to `Kˣ` satisfies `New.IsLocalArtin` over the fixed field of the decomposition group;
-unspecified if there is none (see `New.isLocalArtin_localArtin_comp_of_exists` and
-`New.IsPlaceOver.isLocalArtin_localArtin`). -/
+restriction to `Kˣ` satisfies `ClassField.IsLocalArtin` over the fixed field of the decomposition group;
+unspecified if there is none (see `ClassField.isLocalArtin_localArtin_comp_of_exists` and
+`NumberFields.IsPlaceOver.isLocalArtin_localArtin`). -/
 def localArtin : (v.adicCompletion K)ˣ →* TopologicalAbelianization (decompGroup Γ A) :=
   Classical.epsilon fun f : (v.adicCompletion K)ˣ →* TopologicalAbelianization (decompGroup Γ A) ↦
     IsLocalArtin (decompGroup Γ A) (fixedFieldOf (decompGroup Γ A)) A
       (f.comp (map (algebraMap K (v.adicCompletion K)).toMonoidHom))
 
-/-- The restriction of `New.localArtin Γ A v` to `Kˣ` has its defining property as soon as the
+/-- The restriction of `ClassField.localArtin Γ A v` to `Kˣ` has its defining property as soon as the
 restriction of some homomorphism has it. -/
 lemma isLocalArtin_localArtin_comp_of_exists
     (h_exists : ∃ f : (v.adicCompletion K)ˣ →* TopologicalAbelianization (decompGroup Γ A),
@@ -407,20 +419,20 @@ lemma isLocalArtin_localArtin_comp_of_exists
   Classical.epsilon_spec h_exists
 
 
-end New
+end ClassField
 
 end LocalDefs
 
 /-!
 ## Discrete modules: restriction, short exact sequences, functions on a finite quotient
 
-* `New.DiscreteModule.restrictAlong`, `New.DiscreteModule.restrictTo`: restriction along a
+* `ClassField.DiscreteModule.restrictAlong`, `ClassField.DiscreteModule.restrictTo`: restriction along a
   continuous homomorphism, and to a subgroup.
-* `New.DiscreteModule.submodule`, `New.DiscreteModule.quotient`: a stable submodule, and the
+* `ClassField.DiscreteModule.submodule`, `ClassField.DiscreteModule.quotient`: a stable submodule, and the
   quotient by it.
-* `New.DiscreteModule.funModule`: the functions from the finite quotient `Γ ⧸ U` to `A`, with `g`
-  sending `f` to `x ↦ g (f (g⁻¹ • x))`. The maps `New.DiscreteModule.const` go into it and
-  `New.DiscreteModule.sum` out of it.
+* `ClassField.DiscreteModule.funModule`: the functions from the finite quotient `Γ ⧸ U` to `A`, with `g`
+  sending `f` to `x ↦ g (f (g⁻¹ • x))`. The maps `ClassField.DiscreteModule.const` go into it and
+  `ClassField.DiscreteModule.sum` out of it.
 -/
 
 section DiscreteModule
@@ -430,7 +442,7 @@ variable (R Γ : Type)
 
 /-- A discrete Γ-module over R: an R-module with the discrete topology and a continuous R-linear
 action of the topological group Γ. -/
-structure New.DiscreteModule where of ::
+structure ClassField.DiscreteModule where of ::
   /-- The underlying type. -/
   {V : Type}
   /-- `V` is an abelian group. -/
@@ -449,11 +461,11 @@ structure New.DiscreteModule where of ::
     fun_prop
 
 /-- The inclusion of a subgroup U in G, as a continuous homomorphism. -/
-def New.subgroupIncl (U : Subgroup G) : U →ₜ* G := ContinuousMonoidHom.mk U.subtype
+def ClassField.subgroupIncl (U : Subgroup G) : U →ₜ* G := ContinuousMonoidHom.mk U.subtype
 
 end DiscreteModule
 
-namespace New.DiscreteModule
+namespace ClassField.DiscreteModule
 
 attribute [instance] addCommGroup moduleR topologicalSpace discrete
 
@@ -484,7 +496,7 @@ abbrev coboundary : A.V →ₗ[R] Z1 A.ρ :=
 abbrev H0 : Submodule R A.V := A.ρ.invariants
 
 /-- The continuous cohomology H²(Γ,A) of a discrete Γ-module A. -/
-abbrev H2 : Type := New.H2 A.ρ
+abbrev H2 : Type := ClassField.H2 A.ρ
 
 /-- For a continuous homomorphism φ: G → Γ, the discrete Γ-module A viewed as a discrete
 G-module through φ. -/
@@ -499,7 +511,7 @@ abbrev resH2 (U : Subgroup Γ) : A.H2 →ₗ[R] (A.restrictTo U).H2 :=
 
 /-- The linear map H²(Γ,M) → H²(Γ,N) induced by composing cocycles with a Γ-equivariant linear
 map M → N. -/
-abbrev Hom.mapH2 : New.H2 M.ρ →ₗ[R] New.H2 N.ρ :=
+abbrev Hom.mapH2 : ClassField.H2 M.ρ →ₗ[R] ClassField.H2 N.ρ :=
   pairMapH2 (ContinuousMonoidHom.id Γ) ι.toLinearMap ι.isIntertwining
 
 /-! ### Short exact sequences -/
@@ -540,9 +552,9 @@ lemma isShortExact_submodule (W : Submodule R A.V)
       ⟨W.subtype, fun _ : Γ ↦ rfl⟩ ⟨W.mkQ, fun _ : Γ ↦ rfl⟩ :=
   ⟨W.injective_subtype, LinearMap.exact_subtype_mkQ W, W.mkQ_surjective⟩
 
-end New.DiscreteModule
+end ClassField.DiscreteModule
 
-namespace New.DiscreteModule
+namespace ClassField.DiscreteModule
 
 /-! ### Functions on a finite quotient `Γ ⧸ U` -/
 
@@ -570,15 +582,15 @@ def sum : (A.funModule U).Hom A :=
     -- `f` moved by `g`, that is of `x ↦ g (f (g⁻¹ • x))`, is `g` applied to the sum of `f`.
     simp [DFunLike.ext_iff, ← map_sum, (MulAction.bijective _).sum_comp]⟩
 
-end New.DiscreteModule
+end ClassField.DiscreteModule
 
 /-!
 ## Counting continuous 1-cocycles along exact sequences
 
-* `New.DiscreteModule.Hom.mapZ1`: the map on continuous 1-cocycles given by an equivariant map.
-* `New.DiscreteModule.card_eq_mul_of_exact`: for an exact sequence of groups `0 → A → B → C`, a
+* `ClassField.DiscreteModule.Hom.mapZ1`: the map on continuous 1-cocycles given by an equivariant map.
+* `ClassField.DiscreteModule.card_eq_mul_of_exact`: for an exact sequence of groups `0 → A → B → C`, a
   subgroup `W` of `B` has as many elements as its preimage in `A` times its image in `C`.
-* `New.DiscreteModule.Hom.card_eq_card_comap_mul_card_map`: the same count for a group `W` of
+* `ClassField.DiscreteModule.Hom.card_eq_card_comap_mul_card_map`: the same count for a group `W` of
   continuous 1-cocycles of `N`, along `0 → Z¹(M) → Z¹(N) → Z¹(P)` for `0 → M → N → P` exact.
 
 Cardinalities are `Nat.card`, which is `0` on infinite types.
@@ -588,14 +600,14 @@ section CocycleCounts
 
 open Function Set AddSubgroup
 
-namespace New.DiscreteModule
+namespace ClassField.DiscreteModule
 
 variable {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ]
   {M N P : DiscreteModule R Γ} (ι : M.Hom N) {π : N.Hom P}
 
 /-- For a morphism ι: M → N of Γ-modules, the map on continuous 1-cocycles Z¹(M) → Z¹(N) given
 by composing with ι. -/
-abbrev Hom.mapZ1 : New.Z1 M.ρ →+ New.Z1 N.ρ :=
+abbrev Hom.mapZ1 : ClassField.Z1 M.ρ →+ ClassField.Z1 N.ρ :=
   pairMapZ1 (ContinuousMonoidHom.id Γ) ι.toLinearMap ι.isIntertwining
 
 /-- Let `f : A → B` be injective and `g : B → C` have kernel the image of `f`. Then for every
@@ -625,7 +637,7 @@ lemma IsShortExact.card_eq_card_mul_card {ι : M.Hom N} (h : M.IsShortExact ι �
 /-- For an injective equivariant map `ι : M → N`, a function `f : Γ → M` is a continuous 1-cocycle
 as soon as `ι ∘ f` is one. -/
 private lemma mem_Z1_of_injective_of_comp_mem_Z1 (hι : Injective ι) (f : Γ → M)
-    (hf : ⇑ι ∘ f ∈ New.Z1 N.ρ) : f ∈ New.Z1 M.ρ := by
+    (hf : ⇑ι ∘ f ∈ ClassField.Z1 N.ρ) : f ∈ ClassField.Z1 M.ρ := by
   obtain ⟨hf_cont, hf_cocycle⟩ : Continuous (⇑ι ∘ f) ∧
       ∀ g g' : Γ, ι (f (g * g')) = ι (f g) + N.ρ g (ι (f g')) := hf
   refine ⟨?_, fun g g' ↦ hι ?_⟩
@@ -642,7 +654,7 @@ private lemma mem_Z1_of_injective_of_comp_mem_Z1 (hι : Injective ι) (f : Γ �
 additive subgroup `W` of the continuous 1-cocycles of `N`, the cardinality of `W` is that of its
 preimage in the cocycles of `M` times that of its image in the cocycles of `P`. -/
 lemma Hom.card_eq_card_comap_mul_card_map (hι : Injective ι) (h_exact : Exact ι π)
-    (W : AddSubgroup (New.Z1 N.ρ)) :
+    (W : AddSubgroup (ClassField.Z1 N.ρ)) :
     Nat.card W = Nat.card (comap ι.mapZ1 W) * Nat.card (map π.mapZ1 W) := by
   -- Injectivity and exactness pass from `M → N → P` to the cocycles.
   have h_inj_Z1 : Injective ⇑ι.mapZ1 := fun a b h_eq ↦
@@ -654,7 +666,7 @@ lemma Hom.card_eq_card_comap_mul_card_map (hι : Injective ι) (h_exact : Exact 
         (h_exact _).mp (congrFun (congrArg Subtype.val h_zero) x)
       choose f hf using h_pt
       have h_comp : ⇑ι ∘ f = (c : Γ → N) := funext hf
-      have hf_mem : f ∈ New.Z1 M.ρ :=
+      have hf_mem : f ∈ ClassField.Z1 M.ρ :=
         mem_Z1_of_injective_of_comp_mem_Z1 ι hι f (by simp [h_comp])
       exact ⟨⟨f, hf_mem⟩, Subtype.ext h_comp⟩
     · -- A cocycle `ι ∘ a` goes to `π ∘ ι ∘ a = 0`.
@@ -663,7 +675,7 @@ lemma Hom.card_eq_card_comap_mul_card_map (hι : Injective ι) (h_exact : Exact 
       exact h_exact.apply_apply_eq_zero ((a : Γ → M) x)
   exact card_eq_mul_of_exact ι.mapZ1 π.mapZ1 h_inj_Z1 h_exact_Z1 W
 
-end New.DiscreteModule
+end ClassField.DiscreteModule
 
 end CocycleCounts
 

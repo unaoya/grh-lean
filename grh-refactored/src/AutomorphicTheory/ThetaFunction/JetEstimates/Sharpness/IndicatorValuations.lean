@@ -14,11 +14,13 @@ indicator data at the given modulus. The maximum over residue classes bounds the
 and a class attaining that maximum supplies the coefficient in the sharpness argument.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPowerSeries ComplexConjugate Real IsUltrametricDist Fintype Nat Finsupp
 
-namespace New
+namespace ThetaFunction
 
 open CMLattice Parameters QuadField Pointwise NumberField
 
@@ -108,7 +110,7 @@ lemma exists_integral_isThetaFunction_twelveTaylor_eq {P : Parameters} {p : ℕ}
       ((taylorAtZero f).subst (linearSeries (copyForm (i, b, ())))).map ιₚ =
         rename (copyEmbedding b)
           ((taylorVia ιₚ f).subst (linearSeries (P.resolutionForms (p := p) s w i))) :=
-    Data.map_subst_linearSeries_copy f (fun τ ↦ P.periodFactor s * conj (New.Φ τ (w i))) b
+    Data.map_subst_linearSeries_copy f (fun τ ↦ P.periodFactor s * conj (NumberFields.Φ τ (w i))) b
   have h_subst (x : J × Fin 12 × Unit) : PowerSeries.HasSubst (linearSeries (copyForm x)) :=
     .of_constantCoeff_zero (constantCoeff_linearSeries _)
   simp only [h_taylor, h_monomial, PowerSeries.subst_mul (h_subst _),
@@ -133,7 +135,7 @@ lemma norm_le_norm_indicatorDatumMax {P : Parameters} {p : ℕ} [Fact p.Prime] [
   have h_integral : algebraMap (P.E s) (𝔸f (P.E s)) (algebraMap P.K (P.E s) piBar) ∈ Ô (P.E s) :=
     coe_mem_Ô (algebraMap (NumberField.RingOfIntegers P.K) _ piBar)
   have h_norm : algebraMap P.K (P.E s) piBar * star (algebraMap P.K (P.E s) piBar) = M :=
-    (New.Φ (1 : P.Φ s)).injective (by simpa using hlevel.mul_conj)
+    (NumberFields.Φ (1 : P.Φ s)).injective (by simpa using hlevel.mul_conj)
   obtain ⟨Y, _, u, hu_reps⟩ := exists_isRepresentativeSystem_inv_smul (n := Fin 12 × Unit)
     h_integral hlevel.2.1 h_norm
   obtain ⟨Γ, _, γ, hγ⟩ := exists_isRepresentativeSystem_star_smul (n := Fin 12 × Unit)
@@ -216,4 +218,4 @@ lemma exists_le_norm_coeff_indicatorDatum {P : Parameters} {p : ℕ} [Fact p.Pri
     _ ≤ _ := h_indicator_bound
 
 
-end New
+end ThetaFunction

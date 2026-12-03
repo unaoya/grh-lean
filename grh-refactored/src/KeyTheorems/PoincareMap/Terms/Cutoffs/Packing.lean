@@ -18,7 +18,7 @@ weights bounded by cutoffs are shown to add up to at most a bound for the number
   bound for the number of frames.
 
 Notions from other files:
-* `New.frameImage`, `PoincareMap.frameVector`: the image `γ f` of the frame `f = (e₁, …, e_ϱ, z)` under a
+* `MatrixAlgebra.frameImage`, `PoincareMap.frameVector`: the image `γ f` of the frame `f = (e₁, …, e_ϱ, z)` under a
   matrix `γ`, and the vector `y⁻¹ f_a` in Euclidean space.
 * `PoincareMap.frameBox`, `PoincareMap.besselLength`: the points whose frame vectors have norm at most `ρ`, and the
   infimum of `‖s y‖ + 1` (operator norm) over `s` in the Bessel subgroup.
@@ -38,9 +38,11 @@ Source: new. Class cutoffs and counting frames in boxes for the Poincaré map es
 this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section BoxPartition
 
@@ -48,7 +50,7 @@ open ENNReal Fin Matrix Module Set Norms.L2Operator Subgroup
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
 /-- Read the columns of a rational frame in the normalised basis, then apply `y⁻¹`. -/

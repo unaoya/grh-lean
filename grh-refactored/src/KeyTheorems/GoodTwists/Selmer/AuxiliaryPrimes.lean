@@ -17,7 +17,7 @@ auxiliary primes carrying such data.
 
 * `GoodTwists.IsAuxPrimeDataAt`: a prime `P ≠ P̄` of norm `≡ 1 mod q` outside `T`, with a Frobenius
   element, a generator of tame inertia and a character to `ℤ/q` that comes from an idele class
-  character of level `P` (`New.IsFromU1`).
+  character of level `P` (`CyclotomicTower.IsFromU1`).
 * `GoodTwists.IsAuxiliary`: finite sets of primes of prime norm, disjoint from their conjugates, with
   neither the primes nor their conjugates in `S`.
 * `GoodTwists.Selmer.anticyclotomicLift`: a Galois character that sends the tame
@@ -34,11 +34,11 @@ auxiliary primes carrying such data.
   and their conjugates.
 
 Notions from other files:
-* `New.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
+* `NumberFields.IsFrob`: `σ` stabilises the valuation subring `A` and `σ • x ≡ x ^ q` modulo the maximal
   ideal for all `x ∈ A`.
-* `New.IsPlaceOver.tameGenerator`: a chosen generator of tame inertia at a place above `w`, as an
+* `NumberFields.IsPlaceOver.tameGenerator`: a chosen generator of tame inertia at a place above `w`, as an
   element of the inertia group.
-* `New.idOrConjInv`: `g` if `b` is true, and `g^{-c} = (conjGal g)⁻¹` if `b` is false.
+* `CyclotomicTower.idOrConjInv`: `g` if `b` is true, and `g^{-c} = (conjGal g)⁻¹` if `b` is false.
 
 ## Relation to the literature
 
@@ -48,9 +48,14 @@ proof.
 See `New.GoodTwists.Twisting.TwistingTheorem` and `KeyTheorems.GoodTwists.Selmer.Descent` for related work.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups
+
+namespace GoodTwists.Selmer
+end GoodTwists.Selmer
+
 @[expose] public section
 
-open New GoodTwists
+open GoodTwists
 
 noncomputable section
 
@@ -76,7 +81,7 @@ structure Selmer.AuxPrimeData (E : Type*) [Field E]
 
 /-- For auxiliary prime data `l`: `P ≠ P̄` has norm `≡ 1 mod q` and lies outside `T`, `l.frob` is a
 Frobenius and `l.tameGenerator` the chosen tame generator at the place `l.place` over `P`, and the
-character `l.character` to `ℤ/q` comes from an idele class character of level `P` (`New.IsFromU1`
+character `l.character` to `ℤ/q` comes from an idele class character of level `P` (`CyclotomicTower.IsFromU1`
 for `T` and `{P}`) and takes the value `1 ∈ ℤ/q` at `l.tameGenerator`. -/
 structure IsAuxPrimeDataAt {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] (T : Set (FinPlace E))
@@ -114,7 +119,7 @@ section AnticyclotomicChar
 open NeZero Nat Subgroup QuotientGroup MonoidHom Valued Multiplicative
 open scoped Pointwise
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Remove the uniformizer power prescribed by the valuation of a nonzero local-field element. -/
 noncomputable def GoodTwists.Selmer.localUnitPart {E : Type*} [Field E] [NumberField E] {P : FinPlace E} :
     (LocField P)ˣ →* (LocInt P).unitGroup :=
@@ -131,13 +136,12 @@ noncomputable def GoodTwists.Selmer.localUnitPart {E : Type*} [Field E] [NumberF
     simp only [Subgroup.coe_mul, h_log, zpow_add]
     exact mul_mul_mul_comm ..
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Reduce the unit part in the residue field. -/
 noncomputable def GoodTwists.Selmer.localResidueOfUnitPart {E : Type*} [Field E] [NumberField E] {P : FinPlace E} :
     (LocField P)ˣ →* (IsLocalRing.ResidueField (LocInt P))ˣ :=
   (LocInt P).unitGroupToResidueFieldUnits.comp localUnitPart
 
-open New in
 private lemma orderOf_residue_generator {E : Type*} [Field E] [NumberField E] {P : FinPlace E}
     {q k : ℕ} (hk : P.q = 1 + q * k) {u : (LocField P)ˣ} (hu : u ∈ (LocInt P).unitGroup)
     (h_gen : ∀ z : (IsLocalRing.ResidueField (LocInt P))ˣ,
@@ -147,7 +151,7 @@ private lemma orderOf_residue_generator {E : Type*} [Field E] [NumberField E] {P
     ← card_ResField P]
   rfl
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Reduce the unit part of `t` in the residue field, then take the discrete logarithm
 with base the residue of `u`, modulo `q`. The residue of `u` generates the unit group
 of order `q * k`. -/
@@ -164,7 +168,7 @@ noncomputable def GoodTwists.Selmer.localDiscreteLog {E : Type*} [Field E] [Numb
   have h_order_dvd : orderOf (ofAdd (1 : ZMod q)) ∣ orderOf g := by simp [h_order]
   (monoidHomOfForallMemZpowers h_gen h_order_dvd).comp residueUnit
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- In additive notation the discrete logarithm sends `u` to `1` and sends `t` to `0`
 if `t ≡ 1` or `t ^ k ≡ 1` modulo `P`. -/
 lemma GoodTwists.Selmer.localDiscreteLog_spec {E : Type*} [Field E] [NumberField E] {P : FinPlace E}
@@ -201,7 +205,7 @@ lemma GoodTwists.Selmer.localDiscreteLog_spec {E : Type*} [Field E] [NumberField
   have hq_dvd : (q : ℤ) ∣ e := Int.dvd_of_mul_dvd_mul_right (Int.natCast_ne_zero.2 hk_ne) h_dvd
   simpa [lg, localDiscreteLog, ← he, ← orderOf_dvd_iff_zpow_eq_one, g] using hq_dvd
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Let `σ` be a Frobenius at a place above `P`, with `P.q = 1 + n * k`. If `σ` fixes an `n`-th root
 of a `T`-unit `u`, where `P ∉ T`, then `u ^ k ≡ 1` modulo `P`. -/
 lemma GoodTwists.Selmer.valuation_pow_sub_one_lt_one_of_isFrob {E : Type*} [Field E]
@@ -220,7 +224,7 @@ lemma GoodTwists.Selmer.valuation_pow_sub_one_lt_one_of_isFrob {E : Type*} [Fiel
   change v ((algebraMap E (LocField P) u) ^ k - 1) < 1
   simpa using (v_algebraMap_eq_valuation _).trans_lt (hA.isEquiv.lt_one_iff_lt_one.mp h_cong)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Let the principal ideles and the `T`-ideles (those that are units off `T`) generate all finite
 ideles. A continuous character `lg` of `E_Pˣ` that kills the `T`-units extends to a continuous
 character of the idele classes which on `T`-ideles is `lg` of the component at `P`. -/
@@ -241,7 +245,7 @@ noncomputable def GoodTwists.Selmer.ideleClassCharOfLocal {E : Type*} [Field E] 
   let η : (𝔸f E)ˣ ⧸ principalIdele.range →* C := π.liftOfSurjective hπ ⟨lgT, h_ker⟩
   η.comp cls
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The character `θ = ideleClassCharOfLocal h_gen hlg_unit` is continuous and
 `θ (principalIdele x) = 1`. On `idelesUnitOff T` it satisfies `θ a = lg (ideleAt P a)`. -/
 lemma GoodTwists.Selmer.ideleClassCharOfLocal_spec {E : Type*} [Field E] [NumberField E]
@@ -278,7 +282,7 @@ lemma GoodTwists.Selmer.ideleClassCharOfLocal_spec {E : Type*} [Field E] [Number
   exact ⟨continuous_of_continuousAt_one _
     (hθ_cont_on.continuousAt ((isOpen_idelesUnitOff T).mem_nhds (one_mem _))), hθ_rat, hθ⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- If Frobenius fixes a `q`-th root of each generator of the `T`-units, then
 `lg (ideleAt P (principalIdele x)) = 1` for every `T`-unit `x`, where `lg` is the local discrete
 logarithm at `P`. -/
@@ -308,7 +312,7 @@ lemma GoodTwists.Selmer.localDiscreteLog_eq_one_of_frob_fixes_roots {E : Type} [
     Submodule.eq_top_iff'.1 h_ker (Additive.ofMul ⟨x, hx⟩)
   exact hlg_unit
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Compose the idele class character with `x ↦ x / star x` and lift it through reciprocity. -/
 noncomputable def GoodTwists.Selmer.anticyclotomicLift {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
@@ -325,7 +329,7 @@ noncomputable def GoodTwists.Selmer.anticyclotomicLift {E : Type} [Field E]
   have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
   artinMapLiftOfPrincipal Gal(Ω/E) θ' hθ'_cont hθ'_rat
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The lift is continuous and evaluates on an Artin symbol by the anticyclotomic idele formula. -/
 lemma GoodTwists.Selmer.anticyclotomicLift_spec {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
@@ -345,7 +349,7 @@ lemma GoodTwists.Selmer.anticyclotomicLift_spec {E : Type} [Field E]
   have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
   exact artinMapLiftOfPrincipal_spec Gal(Ω/E) θ' hθ'_cont hθ'_rat
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The supplied tame unit gives the normalization `χ(τ) = 1` in additive notation, where
 `τ` is the tame generator. On an Artin symbol of `x`, the value of `χ` is `θ(x / star x)`
 in multiplicative notation. -/
@@ -395,7 +399,7 @@ lemma GoodTwists.Selmer.anticyclotomicChar_of_frob_fixes_roots_spec {E : Type} [
   rw [map_div, hθ_conj, div_one, hθ _ (locIdele_mem_idelesUnitOff hu₀.valuation_eq_one)]
   simpa using hlg_u₀
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Let `q` be a unit at all places off `T`, let the places of `R` lie off `T`, and let `y x` be a
 `q`-th root of `x`. Then an element of the normal closure of the inertia groups above `R` fixes the
 `q`-th roots of unity and the roots `y u` of each element `u` of a set `s` of `T`-units. -/
@@ -422,7 +426,7 @@ lemma GoodTwists.Selmer.mem_ker_inf_stabilizer_of_mem_normalClosure {E : Type} [
       (hA_conj.valuationVia_eq_one_iff.2 hu_unit) (by simp)
   exact U.normalCore_le (U.normalCore.normalClosure_le_normal h_ine hz_mem)
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Replace `σ` by `σ * τ ^ (χ σ⁻¹).toAdd.val`, where `τ` is the tame generator at `A`. -/
 def GoodTwists.Selmer.auxiliaryPrimeDataOfChar {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {P : FinPlace E} {A : ClosurePlace}
@@ -433,7 +437,7 @@ def GoodTwists.Selmer.auxiliaryPrimeDataOfChar {E : Type} [Field E]
   frob := σ * hA.tameGenerator.1 ^ (χ σ⁻¹).toAdd.val
   character := χ
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- If `σ` is a Frobenius and `χ τ = ofAdd 1` for the tame generator `τ`, the corrected
 element is a Frobenius with character value `1`. -/
 lemma GoodTwists.Selmer.auxiliaryPrimeDataOfChar_spec {E : Type} [Field E]
@@ -446,9 +450,9 @@ lemma GoodTwists.Selmer.auxiliaryPrimeDataOfChar_spec {E : Type} [Field E]
     hσ.mul_iff.2 (pow_mem hA.tameGenerator.2 (χ σ⁻¹).toAdd.val),
     by simp [auxiliaryPrimeDataOfChar, hχ, ← ofAdd_nsmul]⟩
 
-open New.Selmer in
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- Chebotarev gives auxiliary primes with prescribed Frobenius. Let `E` be a CM field in `Ω`, the
-algebraic closure of `ℚ`, `p` a prime (`New.ThePrime`), `S` and `R` finite sets of places of `E`,
+algebraic closure of `ℚ`, `p` a prime (`NumberFields.ThePrime`), `S` and `R` finite sets of places of `E`,
 and `W` a neighbourhood of an element `z` of the normal closure of the inertia groups at the places
 of `R` that are outside `S ∪ S̄` and not above `p`. Then there are a prime `P ∉ R ∪ R̄` of prime
 norm and data `auxData`, made of a place `place` of `Ω`, elements `tameGenerator` and `frob` of
@@ -540,13 +544,13 @@ end AnticyclotomicChar
 /-!
 ## Auxiliary primes with slopes, and ties
 
-Statements about a prime and its conjugate are indexed by `b : Bool` through `New.idOrConjInv`.
+Statements about a prime and its conjugate are indexed by `b : Bool` through `CyclotomicTower.idOrConjInv`.
 
 * `GoodTwists.Selmer.pointChar`: the character `g ↦ ∏ j, y j ^ h j g` for `q`-th roots of unity `y j`.
 -/
 
 namespace GoodTwists.Selmer
-open New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
 
 open IsDiscreteValuationRing Module Fintype Matrix.Module
 
@@ -631,7 +635,7 @@ def tieRelations {E ι O n : Type} [Field E] [EmbeddedNumberField E] [NumberFiel
       Finsupp.single (idOrConjInv index.2 (x index.1).1.frob) ((x index.1).2 i • 1)
 
 /-- If `τ` is inertial at a place over `P` and `S` contains `P` and its conjugate, then `τ` and
-`τ^{-c}` (the two values of `New.idOrConjInv b τ`) lie in inertia groups above `S`. -/
+`τ^{-c}` (the two values of `CyclotomicTower.idOrConjInv b τ`) lie in inertia groups above `S`. -/
 lemma idOrConjInv_mem_inertiaAbove {E : Type} [Field E]
     [EmbeddedNumberField E] [NumberField.IsCMField E] {A : ClosurePlace}
     {P : FinPlace E} {S : Set (FinPlace E)} {τ : Gal(Ω/E)} (hA : IsPlaceOver A P)

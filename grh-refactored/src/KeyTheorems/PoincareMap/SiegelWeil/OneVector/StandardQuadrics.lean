@@ -19,7 +19,7 @@ Notions from other files:
 * `PoincareMap.Floors.Place.IsDisintegration`: a family of measures on the quadrics of a form, continuous
   in the index, whose integral over the index is a given measure.
 * `PoincareMap.Floors.Place.quadricMeasure`: the measure on a quadric of a hyperbolic plane plus a form.
-* `New.idealZeta`: the sum ζ_R(s) of [R : I]^(−s) over the ideals I of finite index in R.
+* `NumberFields.idealZeta`: the sum ζ_R(s) of [R : I]^(−s) over the ideals I of finite index in R.
 * `PoincareMap.Floors.coordinateBox`: the vectors with all coordinates in a given set.
 
 ## Relation to the literature
@@ -31,14 +31,16 @@ Known result: a local density bound for hermitian forms. See
 `KeyTheorems.PoincareMap.SiegelWeil.OneVector.SiegelClassSum`.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure ProbabilityTheory ENNReal Fintype FloorGroups Place SemilocalField
   Function

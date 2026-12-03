@@ -14,22 +14,22 @@ reciprocity law at primes that are split for `U`. The module of relations takes 
 dual Selmer group: at a split prime where the relation `y` is unramified, `y(φ)(z(γ))` is the local
 pairing of `y` with a cocycle `z`.
 
-* `New.SplitPrime`, `New.RelationSetting`: split primes, and the module with its local conditions.
-* `New.RelationSetting.relations`: the relations off a finite set `T`; there are finitely many if
+* `Selmer.SplitPrime`, `Selmer.RelationSetting`: split primes, and the module with its local conditions.
+* `Selmer.RelationSetting.relations`: the relations off a finite set `T`; there are finitely many if
   `M` is finite.
-* `New.RelationSetting.exists_splitPlaces_relationFromCoset`: one family of split primes
+* `Selmer.RelationSetting.exists_splitPlaces_relationFromCoset`: one family of split primes
   gives relations at all split primes.
-* `New.RelationSetting.exists_card_cocycles_le`: a lower bound for the number of relations.
+* `Selmer.RelationSetting.exists_card_cocycles_le`: a lower bound for the number of relations.
 
 Notions from other files:
-* `New.IsLargeLevel.SplitPlaces`: a family `s` of distinct primes `s.v i` prime to a level `q`, with
+* `Selmer.IsLargeLevel.SplitPlaces`: a family `s` of distinct primes `s.v i` prime to a level `q`, with
   Frobenius elements `s.φ i` in `U` at places `s.valuationSubring i` above `s.v i`; inertia at the
   primes prime to `q` lies in `U`, and `I` is the union of the inertia groups above those primes not
   in the family. Its property `FrobeniiDetectRoots` says that an `m`-th root of a `q`-unit of the
   field of `U` that all `s.φ i` fix is fixed by `U`.
-* `New.IsLargeLevel.fixedSUnits q U`: the `q`-units of the field of `U`; `New.unitsRep` is the
+* `Selmer.IsLargeLevel.fixedSUnits q U`: the `q`-units of the field of `U`; `NumberFields.unitsRep` is the
   Galois action on `Ωˣ`, written additively.
-* `New.cyclotomicCharMod`: the cyclotomic character modulo `m`.
+* `NumberFields.cyclotomicCharMod`: the cyclotomic character modulo `m`.
 
 ## Relation to the literature
 
@@ -38,11 +38,13 @@ Part of a known result: Greenberg–Wiles formula, as a lower bound for the dual
 Theorem, Theorem 2.19; the case that is used is proved here.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Selmer
 
 open NumberField Function Finset DiscreteModule Fintype commutatorElement
 
@@ -631,6 +633,6 @@ theorem exists_card_cocycles_le {ℓ r : ℕ} [Fact ℓ.Prime] [IsTotallyComplex
 
 end RelationSetting
 
-end New
+end Selmer
 
 end

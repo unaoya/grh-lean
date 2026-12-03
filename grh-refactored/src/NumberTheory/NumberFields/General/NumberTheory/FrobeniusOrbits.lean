@@ -14,26 +14,26 @@ roots of `P` in `K` are the Frobenius conjugates `x^(q^i)`, `i < deg P`. For a C
 primitive root of unity of order `5040`, a place fixed by conjugation has a norm that is a square,
 so places of prime norm are split. The file also contains two summation lemmas.
 
-* `New.FinPlace E`: the finite places `w` of `E`, that is, the nonzero primes of `𝓞 E`; `star w` is
+* `NumberFields.FinPlace E`: the finite places `w` of `E`, that is, the nonzero primes of `𝓞 E`; `star w` is
   the complex conjugate of `w`.
 * `w.q`: the norm of `w`, that is, the number of elements of its residue field.
 * `w.IsSplit`: the statement `star w ≠ w`.
 
 ## Main definitions and results
 
-* `New.card_selfAdjoint`: the size of a finite field with an involution that moves `√-1`.
-* `New.two_notMem_of_star_eq`: if `E` contains an integer of trace `1` and even norm over its
+* `NumberFields.card_selfAdjoint`: the size of a finite field with an involution that moves `√-1`.
+* `NumberFields.two_notMem_of_star_eq`: if `E` contains an integer of trace `1` and even norm over its
   maximal real subfield, a place with `star w = w` does not lie above `2`;
-  `New.HasPrimitiveRoot5040.isSplit_of_two_mem` is the case of the hypothesis
-  `New.HasPrimitiveRoot5040 E`.
-* `New.exists_sq_eq_q_of_star_eq`: if moreover `E` contains `√-1`, such a place has norm
-  `w.q = r ^ 2` with `r % 4 = 3`; `New.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert` is the case
-  of the hypothesis `New.HasPrimitiveRoot5040 E`.
-* `New.finite_prime_q_star_eq`, `New.isSplit_of_q_prime`: all but finitely many places of prime norm
-  are moved by the conjugation, and all of them under the hypothesis `New.HasPrimitiveRoot5040 E`.
-* `New.root_pow_card_pow_eq_self_iff`, `New.root_pow_card_pow_eq_iff_modEq`: `x^(q^n) = x` iff
+  `NumberFields.HasPrimitiveRoot5040.isSplit_of_two_mem` is the case of the hypothesis
+  `NumberFields.HasPrimitiveRoot5040 E`.
+* `NumberFields.exists_sq_eq_q_of_star_eq`: if moreover `E` contains `√-1`, such a place has norm
+  `w.q = r ^ 2` with `r % 4 = 3`; `NumberFields.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert` is the case
+  of the hypothesis `NumberFields.HasPrimitiveRoot5040 E`.
+* `NumberFields.finite_prime_q_star_eq`, `NumberFields.isSplit_of_q_prime`: all but finitely many places of prime norm
+  are moved by the conjugation, and all of them under the hypothesis `NumberFields.HasPrimitiveRoot5040 E`.
+* `NumberFields.root_pow_card_pow_eq_self_iff`, `NumberFields.root_pow_card_pow_eq_iff_modEq`: `x^(q^n) = x` iff
   `deg P ∣ n`, and `x^(q^a) = x^(q^b)` iff `a ≡ b` modulo `deg P`.
-* `New.aroots_eq_frobenius_orbit`, `New.aroots_pow_eq_frobenius_orbit`: with multiplicity, the roots
+* `NumberFields.aroots_eq_frobenius_orbit`, `NumberFields.aroots_pow_eq_frobenius_orbit`: with multiplicity, the roots
   of `P` in `K` are the `x^(q^i)` for `i < deg P`, and the roots of `P^j` are the `x^(q^i)` for
   `i < deg (P^j)`.
 
@@ -44,11 +44,17 @@ Known: standard facts on finite fields and on residue fields of CM fields.
 
 /-! ## Integer powers with a sum as exponent -/
 
+open Analysis MatrixAlgebra NumberFields
+
+namespace NumberFields.DiscreteSeries
+end NumberFields.DiscreteSeries
+
 @[expose] public section
 
+open MatrixAlgebra.DiscreteSeries in
 /-- For a nonzero element `s` of a field, a power of `s` whose integer exponent is a finite sum is
 the product of the powers of `s`. -/
-theorem New.DiscreteSeries.zpow_sum_of_ne_zero {ι K : Type*} [Field K] {s : K} (hs : s ≠ 0)
+theorem NumberFields.DiscreteSeries.zpow_sum_of_ne_zero {ι K : Type*} [Field K] {s : K} (hs : s ≠ 0)
     (t : Finset ι) (f : ι → ℤ) : s ^ ∑ i ∈ t, f i = ∏ i ∈ t, s ^ f i := by
   induction t using Finset.cons_induction with
   | empty => simp
@@ -65,11 +71,11 @@ with `ω + star ω = 1` and `ω * star ω` even.
 
 section InertResidue
 
-open Nat NumberField New HasPrimitiveRoot5040 FiniteField Ideal Quotient selfAdjoint
+open Nat NumberField HasPrimitiveRoot5040 FiniteField Ideal Quotient selfAdjoint
 
 /-- A finite field with an involution that moves a square root of `-1` has `r ^ 2` elements,
 where `r`, the number of fixed points, is `3` modulo `4`. -/
-lemma New.card_selfAdjoint {k : Type*} [Field k] [StarRing k] [Finite k] {i : k}
+lemma NumberFields.card_selfAdjoint {k : Type*} [Field k] [StarRing k] [Finite k] {i : k}
     (hi_sq : i * i = -1) (hi_moved : star i ≠ i) :
     Nat.card (selfAdjoint k) ^ 2 = Nat.card k ∧ Nat.card (selfAdjoint k) % 4 = 3 := by
   -- `star i` is a square root of `-1` other than `i`, so it is `-i`, and `-i ≠ i` gives `2 ≠ 0`.
@@ -102,7 +108,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {w : FinPlace E}
 
 /-- Let the CM field `E` contain an integer `β` with `β + β̄ = 1` and `β β̄` even. Then the places
 above `2` are split: a finite place `w` fixed by conjugation does not lie above `2`. -/
-lemma New.two_notMem_of_star_eq {β : 𝓞 E} (hβ : β + star β = 1) (h_even : 2 ∣ β * star β)
+lemma NumberFields.two_notMem_of_star_eq {β : 𝓞 E} (hβ : β + star β = 1) (h_even : 2 ∣ β * star β)
     (hw : star w = w) : 2 ∉ w.asIdeal := by
   -- If `2` lies in `w`, so does `β β̄`, hence both `β` and `β̄`; but their sum is `1`.
   intro h_two
@@ -114,11 +120,11 @@ lemma New.two_notMem_of_star_eq {β : 𝓞 E} (hβ : β + star β = 1) (h_even :
 /-- Let the CM field `E` contain an integer `i` with `i² = -1` and `ī = -i`, and an integer `β`
 with `β + β̄ = 1` and `β β̄` even. If the finite place `w` is fixed by conjugation, its norm `w.q`,
 the number of elements of its residue field, is `r²` with `r ≡ 3` modulo `4`. -/
-lemma New.exists_sq_eq_q_of_star_eq {i β : 𝓞 E} (hi_sq : i * i = -1) (hi_star : star i = -i)
+lemma NumberFields.exists_sq_eq_q_of_star_eq {i β : 𝓞 E} (hi_sq : i * i = -1) (hi_star : star i = -i)
     (hβ : β + star β = 1) (h_even : 2 ∣ β * star β) (hw : star w = w) :
     ∃ r : ℕ, r ^ 2 = w.q ∧ r % 4 = 3 := by
   -- Conjugation descends to an involution of the residue field. It moves the image of `i`, because
-  -- `w` does not lie over `2`; so `New.card_selfAdjoint` applies.
+  -- `w` does not lie over `2`; so `NumberFields.card_selfAdjoint` applies.
   let : Field (𝓞 E ⧸ w.asIdeal) := Quotient.field w.asIdeal
   let π : 𝓞 E →+* 𝓞 E ⧸ w.asIdeal := Ideal.Quotient.mk w.asIdeal
   let conj : 𝓞 E ⧸ w.asIdeal →+* 𝓞 E ⧸ w.asIdeal :=
@@ -136,7 +142,7 @@ lemma New.exists_sq_eq_q_of_star_eq {i β : 𝓞 E} (hi_sq : i * i = -1) (hi_sta
 end
 
 /-- In a CM field `E` only finitely many places of prime norm are fixed by complex conjugation. -/
-lemma New.finite_prime_q_star_eq (E : Type*) [Field E] [NumberField E] [IsCMField E] :
+lemma NumberFields.finite_prime_q_star_eq (E : Type*) [Field E] [NumberField E] [IsCMField E] :
     {w : FinPlace E | w.q.Prime ∧ star w = w}.Finite := by
   -- Such a place divides `y - ȳ` for every integer `y` of `E`, as `y` is congruent to a rational
   -- integer, and `y - ȳ ≠ 0` for some `y`.
@@ -163,7 +169,7 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] [HasPrimitiveRoot50
 
 /-- If the CM field `E` contains a primitive root of unity of order `5040`, a finite place above
 `2` is split, that is, moved by complex conjugation. -/
-lemma New.HasPrimitiveRoot5040.isSplit_of_two_mem (h_two : (2 : 𝓞 E) ∈ w.asIdeal) : w.IsSplit := by
+lemma NumberFields.HasPrimitiveRoot5040.isSplit_of_two_mem (h_two : (2 : 𝓞 E) ∈ w.asIdeal) : w.IsSplit := by
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
   let ω := HasPrimitiveRoot5040.quadraticPeriod hζ.toInteger
   obtain ⟨h_trace, h_norm⟩ : ω + star ω = 1 ∧ ω * star ω = 2 := HasPrimitiveRoot5040.quadraticPeriod_spec hζ.toInteger_isPrimitiveRoot
@@ -171,7 +177,7 @@ lemma New.HasPrimitiveRoot5040.isSplit_of_two_mem (h_two : (2 : 𝓞 E) ∈ w.as
 
 /-- If the CM field `E` contains a primitive root of unity of order `5040`, the norm `w.q` of a
 finite place `w` fixed by conjugation is `r²` with `r ≡ 3` modulo `4`. -/
-lemma New.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert (hw : star w = w) :
+lemma NumberFields.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert (hw : star w = w) :
     ∃ r : ℕ, r ^ 2 = w.q ∧ r % 4 = 3 := by
   obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
   let i := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
@@ -183,7 +189,7 @@ lemma New.HasPrimitiveRoot5040.exists_sq_eq_q_of_inert (hw : star w = w) :
 /-- If the CM field `E` contains a primitive root of unity of order `5040`, a finite place whose
 norm `w.q` (the number of elements of its residue field) is prime is split, that is, moved by
 complex conjugation. -/
-lemma New.isSplit_of_q_prime (hq_prime : w.q.Prime) : w.IsSplit := by
+lemma NumberFields.isSplit_of_q_prime (hq_prime : w.q.Prime) : w.IsSplit := by
   -- If `w` were its own conjugate, the prime `w.q` would be a square.
   intro (hw : star w = w)
   obtain ⟨r, hr, -⟩ := exists_sq_eq_q_of_inert hw
@@ -193,7 +199,7 @@ end InertResidue
 
 /-! ## Frobenius on the roots of polynomials over a finite field -/
 
-namespace New
+namespace NumberFields
 
 open Polynomial FiniteField Nat Multiset
 
@@ -270,12 +276,12 @@ lemma exists_pow_card_pow_eq_of_root {P : k[X]} (hP : Irreducible P) {x : K} (hx
     {y : K} (hy : aeval y P = 0) : ∃ i < P.natDegree, x ^ Nat.card k ^ i = y := by
   simpa [aroots_eq_frobenius_orbit hP hx] using mem_aroots.2 ⟨hP.ne_zero, hy⟩
 
-end New
+end NumberFields
 
 /-! ## Sums over `ℤ/N` for `N` prime -/
 
 /-- For a prime modulus `N`, every nonzero element of `ℤ/N` is a unit, so a sum over `ℤ/N` is its
 term at `0` plus the sum over the units. -/
-lemma New.sum_eq_add_sum_units {N : ℕ} [Fact N.Prime] {V : Type*} [AddCommMonoid V]
+lemma NumberFields.sum_eq_add_sum_units {N : ℕ} [Fact N.Prime] {V : Type*} [AddCommMonoid V]
     (f : ZMod N → V) : ∑ c : ZMod N, f c = f 0 + ∑ c : (ZMod N)ˣ, f c.val := by
   simp [Fintype.sum_eq_add_sum_subtype_ne f 0, ← unitsEquivNeZero.sum_comp]

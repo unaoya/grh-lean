@@ -10,40 +10,42 @@ public import Foundations.Analysis.Adelic.QuotientMeasure.Basic
 # Algebraic representations of GL(n) on unitary groups: Schur orthogonality
 
 A weight `(κ, e)` consists of the numbers `κ τ h` of columns of height `h` and an exponent `e τ` of
-the determinant. Only the heights below `card n` enter the index type `New.WeylIndex n κ` and, for
-square matrices, `New.schur`. `New.weylRep κ e g` is `∏ τ, det (g τ) ^ e τ` times `schur κ g`. These
+the determinant. Only the heights below `card n` enter the index type `SchurModule.WeylIndex n κ` and, for
+square matrices, `SchurModule.schur`. `SchurModule.weylRep κ e g` is `∏ τ, det (g τ) ^ e τ` times `schur κ g`. These
 representations are restricted to products of unitary groups `U(s)^Φ`. The file defines the
-hermitian Gram form, which is invariant when all signs are `1` (`New.gramForm_conjWeylRep`, in
+hermitian Gram form, which is invariant when all signs are `1` (`AutomorphicForm.gramForm_conjWeylRep`, in
 `AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm`), and the highest vectors.
 
 ## Main definitions and results
 
-* `New.conjWeylMatrix`, `New.conjWeylRep`: the conjugate action of weight `(κ, e)`, as matrices and
-  as a representation: `g` acts by `New.weylRep κ e` at the entrywise complex conjugate of `g`.
-* `New.gramForm`: the hermitian form `ξ* G η` of the Gram matrix `G = weylGramOver`.
-* `New.decreasingPosition`, `New.highestVector`: the order that a vector `l` puts on the rows, and
+* `DiscreteSeries.conjWeylMatrix`, `DiscreteSeries.conjWeylRep`: the conjugate action of weight `(κ, e)`, as matrices and
+  as a representation: `g` acts by `SchurModule.weylRep κ e` at the entrywise complex conjugate of `g`.
+* `DiscreteSeries.gramForm`: the hermitian form `ξ* G η` of the Gram matrix `G = weylGramOver`.
+* `MatrixAlgebra.decreasingPosition`, `DiscreteSeries.highestVector`: the order that a vector `l` puts on the rows, and
   the evaluation vector at the frame of that order.
-* `New.weylRep_coeff_eq_prod_weightMinors`: the matrix coefficient of `New.weylRep κ e` at a highest
-  vector is a product of the functions `New.weightMinors`, products of principal minors.
-* `New.schur_orthogonality`: Schur's orthogonality relations on the compact group U(n)^Φ.
+* `DiscreteSeries.weylRep_coeff_eq_prod_weightMinors`: the matrix coefficient of `SchurModule.weylRep κ e` at a highest
+  vector is a product of the functions `MatrixAlgebra.weightMinors`, products of principal minors.
+* `DiscreteSeries.schur_orthogonality`: Schur's orthogonality relations on the compact group U(n)^Φ.
 
 Notions from other files:
-* `New.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
+* `SchurModule.schur`: The Schur matrix S_κ(z) of matrices z_τ of size n'_τ×n_τ. Row i holds chosen
   coordinates of b'_i(zy) in the family b_j(y)·∏_τ det(y_τ)^{d_τ}. Here b'_i and b_j are the
-  standard basis polynomials in the rows n' and n, and d is given by `New.schurDetExp`.
-* `New.WeylIndex`: The type of families of chosen standard fillings over the places, in the case
+  standard basis polynomials in the rows n' and n, and d is given by `MatrixAlgebra.schurDetExp`.
+* `SchurModule.WeylIndex`: The type of families of chosen standard fillings over the places, in the case
   where the row type is the same finite type n at every place, that is
   `WeylIndexFamily (fun _ ↦ n) κ`; `WeylIndexFamily` allows a row type n_τ at each place τ.
-* `New.nablaBasis`: For a family i of chosen standard fillings, the polynomial b_i, the product over
+* `SchurModule.nablaBasis`: For a family i of chosen standard fillings, the polynomial b_i, the product over
   the places τ of the minor products of the fillings i_τ.
-* `New.weylEval`: For an array y, the vector of the values b_i(y).
-* `New.weightMinors`: For a matrix `g` and integer weights `l`, the product over integers `t` of the
+* `SchurModule.weylEval`: For an array y, the vector of the values b_i(y).
+* `MatrixAlgebra.weightMinors`: For a matrix `g` and integer weights `l`, the product over integers `t` of the
   principal minor of `g` on `{i | t ≤ l i}`, each factor with `t ≤ 0` divided by `det g`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm` and `Lib.GLn.SchurModule.MinorBasis` for sources.
 -/
+
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -52,21 +54,21 @@ noncomputable section
 /-!
 ## The conjugate representation, Gram form and highest vector
 
-* `New.hcParameter`, `New.IsHCParam`: twice the Harish-Chandra parameter of a weight.
-* `New.Exchange.schur_eq_one`: the Schur matrix when all columns have full height.
+* `MatrixAlgebra.hcParameter`, `DiscreteSeries.IsHCParam`: twice the Harish-Chandra parameter of a weight.
+* `DiscreteSeries.Exchange.schur_eq_one`: the Schur matrix when all columns have full height.
 -/
 
 section CompactRep
 
 open Matrix Finset Fintype
 
-namespace New
+namespace DiscreteSeries
 
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
   {R : Type} [CommRing R] (κ : Φ → ℕ → ℕ) (e : Φ → ℤ) (l : Φ → n → ℤ) {s : n → ℤˣ}
 
 /-- The matrix representation of the product over places of the unitary groups of the diagonal
-form of signs s: g acts by `New.weylRep` at the entrywise complex conjugate of g. -/
+form of signs s: g acts by `SchurModule.weylRep` at the entrywise complex conjugate of g. -/
 abbrev conjWeylMatrix :
     (Φ → USign s) →* Matrix (WeylIndexFamily (fun _ ↦ n) κ) (WeylIndexFamily (fun _ ↦ n) κ) ℂ :=
   (weylRep κ e).comp
@@ -75,7 +77,7 @@ abbrev conjWeylMatrix :
         (USign s).subtype.comp <| Pi.evalMonoidHom _ ·))
 
 /-- The complex linear representation of the product over places of the unitary groups of signs
-s on coordinate vectors of weight κ, acting by the matrices `New.conjWeylMatrix`. -/
+s on coordinate vectors of weight κ, acting by the matrices `DiscreteSeries.conjWeylMatrix`. -/
 def conjWeylRep : Representation ℂ (Φ → USign s) (WeylIndex n κ → ℂ) :=
   toLinAlgEquiv'.toMonoidHom.comp (conjWeylMatrix κ e)
 
@@ -104,6 +106,7 @@ def gramForm : (WeylIndex n κ → ℂ) →ₗ⋆[ℂ] (WeylIndex n κ → ℂ) 
 /-- The Gram form at `ξ` and `η` is `ξ* G η` for the Gram matrix `G = weylGramOver`. -/
 lemma gramForm_apply (ξ η : WeylIndex n κ → ℂ) : gramForm ξ η = star ξ ⬝ᵥ weylGramOver *ᵥ η := rfl
 
+open MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 omit [DecidableEq Φ] in
 /-- If all columns of `κ` have height `card n` (`κ τ k = 0` for `k ≠ card n`), every basis
 polynomial `nablaBasis R _ κ j` is the empty product `1`. -/
@@ -116,6 +119,7 @@ lemma Exchange.nablaBasis_eq_one (hκ : ∀ τ : Φ, ∀ k ≠ Fintype.card n, �
     infer_instance
   simp [nablaBasis, tableauPoly, univ_eq_empty]
 
+open MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- If all columns of `κ` have height `card n` (`κ τ k = 0` for `k ≠ card n`), the Schur matrix of
 every tuple `z` of square matrices is the `1 × 1` identity matrix. -/
 lemma Exchange.schur_eq_one (hκ : ∀ τ : Φ, ∀ k ≠ Fintype.card n, κ τ k = 0)
@@ -129,21 +133,21 @@ lemma Exchange.schur_eq_one (hκ : ∀ τ : Φ, ∀ k ≠ Fintype.card n, κ τ 
     simp [nablaBasis_eq_one hκ, Matrix.one_apply]
   exact GL.schur_eq_of_expansion h_expansion
 
-end New
+end DiscreteSeries
 
 end CompactRep
 
 /-!
 ## Matrix coefficients and Schur's orthogonality relations on U(n)^Φ
 
-* `New.intertwiningMean_spec`: averaging a matrix over a compact group gives an intertwiner.
+* `Analysis.intertwiningMean_spec`: averaging a matrix over a compact group gives an intertwiner.
 -/
 
 section SchurOrthogonality
 
-open MeasureTheory Matrix ComplexConjugate Finset Fintype Fin Norms.Operator New.GL
+open MeasureTheory Matrix ComplexConjugate Finset Fintype Fin Norms.Operator MatrixAlgebra.GL NumberFields.GL SchurModule.GL
 
-namespace New
+namespace DiscreteSeries
 
 variable {Φ n : Type} [Fintype Φ] [DecidableEq Φ] [Fintype n] [DecidableEq n]
   {κ : Φ → ℕ → ℕ} {e : Φ → ℤ} {l : Φ → n → ℤ} {s : n → ℤˣ}
@@ -231,9 +235,9 @@ lemma weightMinors_add_sum_ite {N : ℕ} (p : n → Fin N) {x : Matrix n n ℂ} 
 
 /-- Let v be the evaluation vector of weight κ at the array `permArray` with entry 1 in row i of
 block τ exactly in column p_τ(i), for bijections p_τ : n_τ ≃ Fin (rankAt n τ), so rankAt n
-τ = |n_τ|. Let ρ = `New.weylRep` of weight (κ, e) and μ = `New.diagramWeight`. For g in ∏_τ GL(n_τ,
+τ = |n_τ|. Let ρ = `SchurModule.weylRep` of weight (κ, e) and μ = `MatrixAlgebra.diagramWeight`. For g in ∏_τ GL(n_τ,
 ℂ), the coefficient (v, ρ(g)v) for the bilinear Gram form is the product over τ of
-`New.weightMinors` at g_τ for the weight i ↦ e_τ + μ(τ, p_τ(i)). -/
+`MatrixAlgebra.weightMinors` at g_τ for the weight i ↦ e_τ + μ(τ, p_τ(i)). -/
 lemma weylRep_coeff_eq_prod_weightMinors {n : Φ → Type} [∀ τ, Fintype (n τ)]
     [∀ τ, DecidableEq (n τ)] (p : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)) (g : (τ : Φ) → GL (n τ) ℂ) :
     let v := weylEval n κ (permArray fun (τ : Φ) (i : n τ) ↦ (p τ i : ℕ))
@@ -254,9 +258,9 @@ lemma weylRep_coeff_eq_prod_weightMinors {n : Φ → Type} [∀ τ, Fintype (n �
   congr with i j
   simp [permArray, ε, val_eq_val]
 
-/-- Schur orthogonality for the representation ρ = `New.conjWeylRep` of weight (κ, e) of the compact
+/-- Schur orthogonality for the representation ρ = `DiscreteSeries.conjWeylRep` of weight (κ, e) of the compact
 group U(n)^Φ: for f linear into ℂ and any vectors a, b, c, ∫ ⟨a, ρ(x⁻¹)b⟩ f(ρ(x)c) dx = (dim ρ)⁻¹
-⟨a, c⟩ f(b), with ⟨·,·⟩ = `New.gramForm`, and dx the Haar measure `volume`, of total mass one. -/
+⟨a, c⟩ f(b), with ⟨·,·⟩ = `DiscreteSeries.gramForm`, and dx the Haar measure `volume`, of total mass one. -/
 lemma schur_orthogonality (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ)
     (a b c : WeylIndex n κ → ℂ) :
     ∫ x : Φ → USign (1 : n → ℤˣ),
@@ -315,7 +319,7 @@ lemma gramForm_highestVector_self (hl : ∀ w : Φ, (l w).Injective) :
   have hp (w : Φ) := decreasingPositionEquiv_spec (hl w)
   simp [← coe_weylNormSq, highestVector, hp, weylNormSq_weylEval_permArray, gramForm_apply]
 
-end New
+end DiscreteSeries
 
 end SchurOrthogonality
 

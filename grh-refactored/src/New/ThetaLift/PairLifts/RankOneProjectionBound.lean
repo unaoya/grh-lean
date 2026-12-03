@@ -15,6 +15,13 @@ p-part of the class number at the chosen level.
 See `New.LowerBound.HeckeValues.HeckeRatioHeightBounds` for related work.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace New.Selmer
+end New.Selmer
+namespace ThetaLift.Selmer.DenominatorLe
+end ThetaLift.Selmer.DenominatorLe
+
 @[expose] public section
 
 open FiniteGL
@@ -30,6 +37,7 @@ variable {E n : Type} [Field E] [CMType E]
 
 variable [WeilData E]
 
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer ThetaLift.Selmer New.Selmer ThetaLift.Selmer.DenominatorLe in
 open scoped Classical in
 /-- Let `Y` be data for a theta lift from `U(1)` to the definite `U(n)` over the CM field `E`,
 with space of algebraic forms `Y.descentPair.FormV` on `U(n)` and lift `φ = Y.pairLift`, let `ℓ`
@@ -40,7 +48,7 @@ stabilisers of `U(1)` at the chosen level be trivial. Let `Ξ`, `Ξ'` be integra
 orthogonal to the false lifts in the kernel of the descent (`IsTestForm`). Then the class number of
 `U(1)` at that level times the inner product of `Ξ` with the projection of `Ξ'` to the line has norm
 at most `exp β` under `ι`. -/
-lemma Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le {ℓ : ℕ} [Fact ℓ.Prime]
+lemma _root_.ThetaLift.Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le {ℓ : ℕ} [Fact ℓ.Prime]
     {ι : ℂ ≃+* PadicAlgCl ℓ} {β : ℝ}
     (h_denom : DenominatorLe ι Y.descentPair
       (tupleIdem Unit fun _ : Y.descentPair.ChosenIndex ↦ Polynomial.X - 1) (ℂ ∙ Y.pairLift) β)
@@ -81,6 +89,7 @@ lemma Selmer.DenominatorLe.norm_card_mul_inner_starProjection_le {ℓ : ℕ} [Fa
   grw [← hμ] at h_one
   rwa [Real.exp_neg, inv_mul_le_iff₀ (exp_pos β), mul_one, h_proj, inner_smul_right] at h_one
 
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer ThetaLift.Selmer New.Selmer ThetaLift.Selmer.DenominatorLe in
 open scoped Classical in
 /-- Let `Y` be data for a theta lift from `U(1)` to the definite `U(n)` over the CM field `E`,
 with space of algebraic forms `Y.descentPair.FormV` on `U(n)` and lift `φ = Y.pairLift`, let `ℓ`
@@ -91,7 +100,7 @@ stabilisers of `U(1)` at the chosen level be trivial. Let `Ξ`, `Ξ'` be integra
 orthogonal to the false lifts in the kernel of the descent (`IsTestForm`). Then the inner product of
 their projections to the line has norm under `ι` at most `exp β` times the `ℓ`-part of the class
 number of `U(1)` at that level. -/
-lemma Selmer.DenominatorLe.norm_inner_starProjection_le {ℓ : ℕ} [Fact ℓ.Prime]
+lemma _root_.ThetaLift.Selmer.DenominatorLe.norm_inner_starProjection_le {ℓ : ℕ} [Fact ℓ.Prime]
     {ι : ℂ ≃+* PadicAlgCl ℓ} {β : ℝ}
     (h_denom : DenominatorLe ι Y.descentPair
       (tupleIdem Unit fun _ : Y.descentPair.ChosenIndex ↦ Polynomial.X - 1) (ℂ ∙ Y.pairLift) β)

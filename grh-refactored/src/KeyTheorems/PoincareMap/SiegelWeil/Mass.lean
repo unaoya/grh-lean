@@ -7,21 +7,21 @@ public import AutomorphicTheory.Weil.Construction.FiniteMultiplier
 /-!
 # Masses of definite hermitian lattices and ideal zeta bounds for adelic Gauss sums
 
-The mass `New.mass E l` is the sum of `1 / #Aut` over the double cosets `Γ \ G_f / K₀` of the
-definite space `New.stdSpace E (Fin l)`. Here `G_f` is the unitary group over the finite adeles, `Γ`
-(`New.stdRatPoints`) its rational points, `K₀` (`New.stdLevel`) the stabiliser of the standard
-lattice, and `New.classSum` the weighted sum over these double cosets. If `E` is stably unramified,
+The mass `UnitaryGroups.mass E l` is the sum of `1 / #Aut` over the double cosets `Γ \ G_f / K₀` of the
+definite space `UnitaryGroups.stdSpace E (Fin l)`. Here `G_f` is the unitary group over the finite adeles, `Γ`
+(`UnitaryGroups.stdRatPoints`) its rational points, `K₀` (`UnitaryGroups.stdLevel`) the stabiliser of the standard
+lattice, and `NumberFields.classSum` the weighted sum over these double cosets. If `E` is stably unramified,
 the class sum in rank `j + 1` of the number of vectors of norm `1` is the mass in rank `j`. The file
 also bounds adelic Gauss sums, integrated over the characters, by a value of the ideal zeta function
 of a ring.
 
 ## Main definitions and results
 
-* `PoincareMap.classSum_card_norm_one_eq_mass`: let `E` be stably unramified (`New.HasPrimitiveRoot5040`:
+* `PoincareMap.classSum_card_norm_one_eq_mass`: let `E` be stably unramified (`NumberFields.HasPrimitiveRoot5040`:
   `E` contains a primitive root of unity of order `5040`, so it is unramified over its maximal real
   subfield at all finite places). Then the class sum in rank `j + 1` of the number of lattice
   vectors of norm `1` is the mass in rank `j`.
-* `New.idealZeta`: the sum ζ_R(s) of [R : I]^(−s) over the ideals I of finite index of a ring R.
+* `NumberFields.idealZeta`: the sum ζ_R(s) of [R : I]^(−s) over the ideals I of finite index of a ring R.
 * `PoincareMap.lintegral_le_idealZeta_mul`: let ζ_R(μ) ≤ 2. An integral is at most ζ_R(μ)·V if almost every
   point x of the domain lies in some set S(I), for an ideal I of finite index, with
   [R : I]^μ · f(x) · (measure of S(I)) ≤ V, for the integrand f.
@@ -29,7 +29,7 @@ of a ring.
   |∫_{Ô^n} ψ_f(b(w*w − Γ)/2) dw| is at most ζ_Ô(μ)·vol(Ô^n).
 
 Notions from other files:
-* `New.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
+* `UnitaryGroups.stdSpace`: the definite space `I_n`, the sum of `n` norms with its standard lattice.
 
 ## Relation to the literature
 
@@ -48,16 +48,17 @@ the characters by their conductor ideal. See `KeyTheorems.PoincareMap.SiegelWeil
 /-!
 ## Positivity of masses and class sums of norm one vectors
 
-Both class sums are computed by `New.classSum_card_orbit`, the second with Witt's theorem.
+Both class sums are computed by `NumberFields.classSum_card_orbit`, the second with Witt's theorem.
 -/
+
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
-open New
 
 section MassBasic
 
-open Matrix New.U Fintype Function
+open Matrix MatrixAlgebra.U Fintype Function
 
 namespace PoincareMap
 
@@ -230,8 +231,8 @@ end MassBasic
 /-!
 ## Ideal zeta functions and integrals of adelic Gauss sums
 
-`New.Ô` is the ring of integral finite adeles, `New.stdLattice` the lattice Ô^n, `New.ψf` the
-standard additive character, and `New.volÔ` the volume of Ô.
+`NumberFields.Ô` is the ring of integral finite adeles, `Weil.stdLattice` the lattice Ô^n, `NumberFields.ψf` the
+standard additive character, and `NumberFields.volÔ` the volume of Ô.
 -/
 
 namespace PoincareMap

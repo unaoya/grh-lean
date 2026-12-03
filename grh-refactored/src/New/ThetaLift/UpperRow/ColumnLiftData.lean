@@ -47,6 +47,8 @@ public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 Finite translations define the column data for a double lift. The restriction to `Y_m` is linear, and the glued and expanded chain data describe its value on source forms.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 noncomputable section
@@ -203,7 +205,7 @@ abbrev homX : Space D.E (D.X (j + 1) × D.X j) (homSigns 1 1) :=
 
 /-- The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part
 (`New.Data.TameChar`). It goes from forms on X_j to forms on X_{j+1}, and its level on X_j is
-`D.levelX j`. Its two characters are the twists `New.rankTwist`, by the ranks of X_j and X_{j+1}, of
+`D.levelX j`. Its two characters are the twists `Weil.rankTwist`, by the ranks of X_j and X_{j+1}, of
 `D.chainChar ϑ (j + 1)`, the product of `D.untwistedLiftChar (j + 1)` and ϑ^{j+1}. Derivatives are
 scaled by π_M times the period `P.jetScale D.towerExp`, where π_M is the conjugate of the integer
 `D.piMBar` of K of norm `D.M`. -/
@@ -223,13 +225,13 @@ def liftKernel :
 that define the data of a chain. -/
 abbrev Translations : Type := ∀ j : ℕ, D.X (j + 1) × D.X j → 𝔸f D.E
 
-/-- The j-th datum of the tuple x: the normalised vacuum `New.Parameters.intVacuum` of Hom(X_j,
+/-- The j-th datum of the tuple x: the normalised vacuum `CyclotomicTower.Parameters.intVacuum` of Hom(X_j,
 X_{j+1}) translated by the finite Heisenberg operator of x_j. -/
 def translateDatum (x : D.Translations) (j : ℕ) : (D.homX j).finitePart :=
   (D.homX j).heisenbergFinPart (x j) ⟨P.intVacuum (homX j), SMulMemClass.smul_mem _ (by simp)⟩
 
 /-- The linear map ∑_x Ψ(x)·C_x from algebraic forms of stage 0 to stage j, where C_x is the chain
-(`New.chain`) of j theta lifts with data Φ x. -/
+(`ThetaLift.chain`) of j theta lifts with data Φ x. -/
 abbrev chainCombination (Ψ : D.Translations →₀ ℂ)
     (Φ : D.Translations → ∀ i : ℕ, (D.homX i).finitePart) (j : ℕ) : D.FormX 0 →ₗ[ℂ] D.FormX j :=
   Ψ.sum fun x c ↦ c • chain (D.liftKernel ϑ) (Φ x) j

@@ -23,10 +23,10 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 CFG = {
     "grh": dict(
         size="Data.weylNormSq_compositeLift_le", div="New.Data.exists_err_gaugeLe_compositeLift",
-        t1=["New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"],
+        t1=["CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"],
         t3=["Parameters.norm_schurJet_jetSeries_le_of_charges", "Parameters.mem_raises_predictedDivisibility_factorialLoss"],
         roots=[("A(a)", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"), ("A(b)", "New.Data.targetIndexNorm_projectedPoincare_le"),
-               ("B", "New.exists_few_translates_finrank_map_ge")],
+               ("B", "MatrixAlgebra.exists_few_translates_finrank_map_ge")],
         data=("New.Reduction.Data", "New.Derivatives.Field"),
         nodes=[("A(a) 短い形式が張る", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),
                ("A(b) 整数性と指数", "New.Data.targetIndexNorm_projectedPoincare_le"),
@@ -34,11 +34,11 @@ CFG = {
                ("シーソー：下の鎖 = 合成持ち上げ", "New.Data.exists_lowerChain_poincare_eq"),
                ("合成持ち上げの大きさ", "Data.weylNormSq_compositeLift_le"),
                ("合成持ち上げの整除性", "New.Data.exists_err_gaugeLe_compositeLift"),
-               ("鎖を核の積の和に展開", "New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct"),
+               ("鎖を核の積の和に展開", "ThetaLift.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct"),
                ("鎖のデータを平行移動の和に", "New.Data.IsChainDatum.gluedTensor_eq_sum_translates"),
                ("持ち上げ一本の大きさ", "New.Data.translateDatum_mem_conjGrowth"),
                ("衝突の勘定", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"),
-               ("①", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
+               ("①", "CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
                ("③′ 持ち上げ一本", "Parameters.mem_raises_predictedDivisibility_factorialLoss"),
                ("ヤング図形", "New.Data.columnCount")]),
     "grh-compact": dict(

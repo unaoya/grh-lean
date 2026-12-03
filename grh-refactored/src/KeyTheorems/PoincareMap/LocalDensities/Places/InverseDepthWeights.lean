@@ -20,12 +20,14 @@ product of the inverse floor moduli times the gauge constant.
 Source: new. Part of the proof of the Poincaré map estimate, shown for this proof.
 -/
 
+open Analysis ClassField Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors.Gauge
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory BesselIndex ENNReal Fintype FloorGroups ProbabilityTheory Size Set
   PlaceData U

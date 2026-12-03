@@ -5,9 +5,14 @@ public import AutomorphicTheory.Weil.DualPair.KernelLaws
 
 /-! # The integral scale of a vacuum datum -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 open NumberField Fintype Ideal Seesaw Function
 
@@ -26,4 +31,6 @@ lemma vacuumScale_pow_smul_vacuumDatum (Ψ : Matrix n' n 𝔪.ResidueRing → �
         (intVacuum ((stdSpace (E P s) n).hom (stdSpace (E P s) n'))) := by
   simp [intVacuum, comp_def, vacuumDatum]
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction

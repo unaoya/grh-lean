@@ -10,13 +10,15 @@ The class sum of the conjugate kernel agrees with the conjugate of the transpose
 scaled by the Weyl module dimension and the level index.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange
 
 noncomputable section
 
-namespace New.DescentPair
+namespace ThetaLift.DescentPair
 
 open Matrix NumberField ComplexConjugate Finset Fintype Fock Space «GL» MvPolynomial Exchange
 open Subgroup WeilData Rows Sum
@@ -26,7 +28,7 @@ variable {E r n : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r] [Fintyp
 variable (O : DescentPair E r n) [WeilData E]
 
 /-- The datum v_{P_ξ} ⊗ Ψ_bl ⊗ vac in 𝒮(Hom(W, V)): the Fock vector of the polynomial
-P_ξ = `New.DescentPair.fockPoly` ξ tensored with the finite datum `New.DescentPair.blockDatum`. -/
+P_ξ = `ThetaLift.DescentPair.fockPoly` ξ tensored with the finite datum `ThetaLift.DescentPair.blockDatum`. -/
 @[simp]
 abbrev fockDatum (ξ : WeylIndex n (mixedWeight n O.colsPlus O.colsMinus) → ℂ) :
     𝒮 (O.W.hom (stdSpace E n)) :=
@@ -42,7 +44,7 @@ def conjKernel (g : G E O.signs) (h : Gf E n) :
     ⟨fun ξ η ↦ by simp [pairTheta], fun c ξ ↦ by simp [pairTheta]⟩
 
 /-- The normalized descent, a linear map from forms Ξ on V to functions on U(W)(𝔸): θΞ(g) is the
-class sum over h, for `New.DescentPair.levelGroup`, of `New.DescentPair.conjKernel` at g and h
+class sum over h, for `ThetaLift.DescentPair.levelGroup`, of `ThetaLift.DescentPair.conjKernel` at g and h
 applied to Ξ(h). -/
 def normalizedDescent : O.FormV →ₗ[ℂ] G E O.signs → ℂ where
   toFun Ξ g := stdClassSum O.levelGroup fun h ↦ O.conjKernel g h (Ξ h)
@@ -56,7 +58,7 @@ def normalizedDescent : O.FormV →ₗ[ℂ] G E O.signs → ℂ where
 
 /-- For a descent pair (W, V), x real in U(V) and k in the level of V, the Weil operator of (1, (x,
 k)) of the theta kernel sends `O.fockDatum` at conj ξ to `O.levelChar k` times `O.fockDatum` at
-conj(ρ(x)ξ), where ρ = `New.conjWeylRep`. -/
+conj(ρ(x)ξ), where ρ = `DiscreteSeries.conjWeylRep`. -/
 lemma omega_fockDatum_star (x : GInf E 1) (k : O.levelGroup) (ξ : WeylIndex n O.columnCount → ℂ) :
     O.pairThetaKernel.ω (1, x, k.val) (O.fockDatum (star ξ)) =
       O.levelChar k • O.fockDatum (star (conjWeylRep O.columnCount O.detExp x ξ)) := by
@@ -74,9 +76,9 @@ lemma omega_fockDatum_star (x : GInf E 1) (k : O.levelGroup) (ξ : WeylIndex n O
   rw [realPairWeil_fockPoly, h_fin, map_smul]
 
 open ComplexConjugate in
-/-- For rational γ in U(I_n) and k in the level, the kernel `New.DescentPair.conjKernel` with vector
-c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). Here ρ = `New.Space.weightRep` and
-c = `New.DescentPair.levelChar`. -/
+/-- For rational γ in U(I_n) and k in the level, the kernel `ThetaLift.DescentPair.conjKernel` with vector
+c(k)ρ(γ)v at (g, γxk) equals that with vector v at (g, x). Here ρ = `UnitaryGroups.Space.weightRep` and
+c = `ThetaLift.DescentPair.levelChar`. -/
 lemma conjKernel_equivariant (γ : U (stdSpace E n).J) (k : O.levelGroup)
     (v : WeylIndex n O.columnCount → ℂ) (g : G E O.signs) (x : Gf E n) :
     O.conjKernel g (stdEmbFin γ * x * k.val)
@@ -146,6 +148,6 @@ lemma normalizedDescent_eq_smul_star_lift_swap (Ξ : O.FormV) :
     classIntegral_eq_classSum h_inv]
   simp [field, normalizedDescent, -Fintype.card_pi]
 
-end New.DescentPair
+end ThetaLift.DescentPair
 
 end

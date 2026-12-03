@@ -2,7 +2,7 @@
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。モジュール名は `New.` を省く。）
 
-### ⓪ 準備：正規形（フロベニウス合同）：`hasNormalForm_atRoot`（AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm:374）
+### ⓪ 準備：正規形（フロベニウス合同）：`CyclotomicTower.Parameters.hasNormalForm_atRoot`（AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm:382）
 
 閉包：New の宣言 1（定理 1、行数の合計 44）、Lib の宣言 1085、New のモジュール 1。別の評価は使わない。
 
@@ -20,7 +20,7 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 
-### ① 大きさ ≤ s_∞：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:329）
+### ① 大きさ ≤ s_∞：`CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:342）
 
 閉包：New の宣言 1（定理 1、行数の合計 39）、Lib の宣言 3487、New のモジュール 1。別の評価は使わない。
 
@@ -38,7 +38,7 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 
-### ② 大きさ = s_∞（L 値）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:327）
+### ② 大きさ = s_∞（L 値）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（New.ThetaLift.PairLifts.PairLiftConjugateNorm:329）
 
 閉包：New の宣言 150（定理 83、行数の合計 1715）、Lib の宣言 5829、New のモジュール 16。別の評価は使わない。
 
@@ -100,12 +100,12 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term` | ThetaLift.PairLifts.PairLiftConjugateNorm:281 | 45 | 149 |  |
-| `instNumberFieldE` | Setting.Data:188 | 1 | 8 |  |
+| `_private.New.ThetaLift.PairLifts.PairLiftConjugateNorm.0.New.Data.CriticalPair.exists_common_log_norm_term` | ThetaLift.PairLifts.PairLiftConjugateNorm:283 | 45 | 149 |  |
+| `instNumberFieldE` | Setting.Data:190 | 1 | 8 |  |
 
-### ③ jet の付値 ≥ s_fin：`norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:185）
+### ③ jet の付値 ≥ s_fin：`CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:195）
 
-閉包：New の宣言 1（定理 1、行数の合計 24）、Lib の宣言 3725、New のモジュール 1。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 1（定理 1、行数の合計 24）、Lib の宣言 3725、New のモジュール 1。証明の中で使う別の評価：⓪ `CyclotomicTower.Parameters.hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -121,9 +121,9 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 
-### ③′ 持ち上げ一本の付値 ≥ s_fin：`mem_raises_predictedDivisibility_factorialLoss`（AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge:168）
+### ③′ 持ち上げ一本の付値 ≥ s_fin：`CyclotomicTower.Parameters.mem_raises_predictedDivisibility_factorialLoss`（AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge:173）
 
-閉包：New の宣言 1（定理 1、行数の合計 21）、Lib の宣言 3974、New のモジュール 1。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 1（定理 1、行数の合計 21）、Lib の宣言 3974、New のモジュール 1。証明の中で使う別の評価：⓪ `CyclotomicTower.Parameters.hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -139,9 +139,9 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 
-### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:342）
+### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:344）
 
-閉包：New の宣言 202（定理 148、行数の合計 1372）、Lib の宣言 3851、New のモジュール 10。証明の中で使う別の評価：⓪ `hasNormalForm_atRoot`。
+閉包：New の宣言 202（定理 148、行数の合計 1372）、Lib の宣言 3851、New のモジュール 10。証明の中で使う別の評価：⓪ `CyclotomicTower.Parameters.hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
@@ -186,9 +186,9 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:304 | 37 | 186 |  |
-| `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:41 | 7 | 105 |  |
-| `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:267 | 36 | 89 |  |
-| `instIsCMFieldE` | Setting.Data:188 | 1 | 10 |  |
-| `instNumberFieldE` | Setting.Data:188 | 1 | 8 |  |
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:306 | 37 | 186 |  |
+| `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:43 | 7 | 105 |  |
+| `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:269 | 36 | 89 |  |
+| `instIsCMFieldE` | Setting.Data:190 | 1 | 10 |  |
+| `instNumberFieldE` | Setting.Data:190 | 1 | 8 |  |
 

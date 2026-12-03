@@ -78,6 +78,8 @@ The comparison of the two residue-ring levels in the columns uses the share of
 invertible matrices, which is preserved by the surjective local reduction map.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -173,12 +175,12 @@ lemma diagonalPeriodForm_formRep (D : Data P) (ϑ : D.MFoldTwist) {j : ℕ} {hj 
       diagonalPeriodForm ϑ hj g y φ := by
   -- Both periods are integrals of `F`, the left one translated by `u`; `F` is invariant under the
   -- rational points, so its integral does not change.
-  let ι (x : New.G D.E (D.gridSigns false 0 j j)) : New.G D.E (D.gridSigns true 0 j j) :=
+  let ι (x : UnitaryGroups.G D.E (D.gridSigns false 0 j j)) : UnitaryGroups.G D.E (D.gridSigns true 0 j j) :=
     .reindex (D.gridDiagEquiv j) (D.sumElim_gridSigns_comp_gridDiagEquiv_symm hj)
       (.sum (x, 1, (gridModulus ϑ).flipScalar ^ j))
-  let F (x : New.G D.E (D.gridSigns false 0 j j)) : ℂ := y.1 x * φ.1 (ι x * (g, 1))
+  let F (x : UnitaryGroups.G D.E (D.gridSigns false 0 j j)) : ℂ := y.1 x * φ.1 (ι x * (g, 1))
   have h_rat : (gridSpace 0 false j j).Γ.FixesLeft F := fun γ hγ x ↦ by
-    let γ' : New.G D.E (D.gridSigns true 0 j j) :=
+    let γ' : UnitaryGroups.G D.E (D.gridSigns true 0 j j) :=
       .reindex (D.gridDiagEquiv j) (D.sumElim_gridSigns_comp_gridDiagEquiv_symm hj) (.sum (γ, 1))
     -- Membership in `Γ` is rationality; the block sum with `1` keeps it.
     have hγ' : γ' ∈ (gridSpace 0 true j j).Γ := by

@@ -6,11 +6,13 @@ public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
 
 /-! # Selmer modules with unramified conditions and linear relations -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Selmer
 
 variable {E : Type} [Field E] [EmbeddedNumberField E]
   {O n : Type*} [CommRing O] [Fintype n] [DecidableEq n]
@@ -24,6 +26,6 @@ def selmerModule : Submodule O (Gal(Ω/E) → n → B) :=
   obeying (cocycleRelations ρ ∪ (fun g ↦ Finsupp.single g 1) '' inertiaAbove Sᶜ ∪ L) B ⊓
     locConst (n → B)
 
-end New
+end Selmer
 
 end

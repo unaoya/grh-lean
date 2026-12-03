@@ -17,20 +17,20 @@ rotation of triples and the trace property of this rotation.
 
 ## Main definitions and results
 
-* `New.Space.exists_kernel_form`, `New.Space.partialKernel_convIndicator_eq_sum`: the conjugate of
+* `UnitaryGroups.Space.exists_kernel_form`, `UnitaryGroups.Space.partialKernel_convIndicator_eq_sum`: the conjugate of
   the kernel of a level `K` is a form, and the kernel of `e ⊗ (a ⋆ 1_K)`, for `a` in the group
   algebra of `G_f`, expands in an orthonormal basis.
-* `New.Space.volume_mul_trace_eq`: the volume of the level times the trace on forms is the integral
+* `UnitaryGroups.Space.volume_mul_trace_eq`: the volume of the level times the trace on forms is the integral
   over `Γ \ G` of the kernel on the diagonal.
-* `New.frameClass`, `New.Space.orbitalIntegral_unfold`: classes of pairs (finite frame, rational
+* `AutomorphicForm.frameClass`, `UnitaryGroups.Space.orbitalIntegral_unfold`: classes of pairs (finite frame, rational
   matrix) index the conjugacy classes of all spaces at once, and for irreducible `R` the term of `R`
   unfolds into orbital integrals.
 
 Notions from other files:
-* `New.Space E n s`: a hermitian form `J` over `E` with an adelic frame `x` in which it is `diag s`
+* `UnitaryGroups.Space E n s`: a hermitian form `J` over `E` with an adelic frame `x` in which it is `diag s`
   at infinity and `1` at the finite places. `V.ratEmbed` embeds `U(J)(E)` in `G = G_∞ × G_f` with
   image `Γ = V.Γ`, and `V.quotMeasure` integrates over `[G] = Γ \ G`.
-* `New.IsCuspKernel B e`: `e` is a minimal convolution idempotent on `G_∞` with moment of order
+* `AutomorphicForm.IsCuspKernel B e`: `e` is a minimal convolution idempotent on `G_∞` with moment of order
   `B + 1` and decay of order `B`.
 * `V.polyTerm k φ S γ x`: the value of `k ⊗ φ` at `x⁻¹ γ x` if the characteristic polynomial of `γ`
   lies in `S`, and `0` otherwise.
@@ -41,6 +41,8 @@ Notions from other files:
 
 Known; see `AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.TraceComparison` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -54,7 +56,7 @@ open MeasureTheory Fintype
 level, that is, an open subgroup of the standard compact subgroup of `G_f`. For fixed `x` there is a
 form of type `e` (a bounded automorphic function fixed by `e`) of level `K` whose conjugate is the
 kernel `g ↦ ∑_γ (e ⊗ 1_K)(x γ g)`, the sum over the rational points. -/
-theorem New.Space.exists_kernel_form {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+theorem UnitaryGroups.Space.exists_kernel_form {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
     [Nonempty n] {s : n → ℤˣ} (V : Space E n s) {e : GInf E s → ℂ} {B : ℕ} (hB : 8 * card n ^ 2 < B)
     (he : IsCuspKernel B e) (x : G E s) (K : Subgroup (Gf E n)) [hK : IsLevel K] :
     ∃ k : levelSpace (V.formRep e) K, ∀ g : G E s, starRingEnd ℂ (k.val g) =
@@ -100,11 +102,11 @@ theorem New.Space.exists_kernel_form {E n : Type} [Field E] [CMType E] [Fintype 
 
 /-! ## Orbital integrals and the comparison of traces -/
 
-open NumberField Measure Matrix Polynomial Module Subgroup Complex MulAction New.Variety Finset
+open NumberField Measure Matrix Polynomial Module Subgroup Complex MulAction AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety UnitaryGroups.Variety Finset
   Equiv Real ConjAct ENNReal
 open scoped Norms.L2Operator InnerProductSpace ComplexOrder
 
-namespace New
+namespace AutomorphicForm
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
@@ -140,7 +142,10 @@ def signedClasses (R : E[X]) (ε : InfinitePlace E → n → ℤˣ) : Set (Frame
   {c : FrameClass E n | ∃ (x : GL n (𝔸f E)) (y : GL n E),
     y.1.charpoly = R ∧ HasSignType ε 1 y {1} x ∧ frameClass (x, y) = c}
 
-namespace Space
+end AutomorphicForm
+namespace UnitaryGroups.Space
+open AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
 variable {s : n → ℤˣ} (V : Space E n s) {B : ℕ} {k e : GInf E s → ℂ}
 
@@ -649,8 +654,10 @@ lemma integral_mul_tripleKernel_mul (φ : TestFunction (Gf E n)) (he : IsCuspKer
     _ = ∫ u, b x y * V.tripleKernel e φ γ (x, y, u) := by
         simp only [tripleKernel, c, integral_const_mul, integral_mul_const, he.convolution_self]
 
-end Space
+end UnitaryGroups.Space
+namespace AutomorphicForm
+variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
-end New
+end AutomorphicForm
 
 end

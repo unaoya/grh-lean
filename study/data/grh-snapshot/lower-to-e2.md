@@ -1,6 +1,6 @@
 ## grh-snapshot：下界 C から ②（大きさ＝L 値）へ
 
-根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（ThetaLift.PairLifts.PairLiftConjugateNorm:327）。
+根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq`（ThetaLift.PairLifts.PairLiftConjugateNorm:329）。
 
 根の閉包（New の中の辺、目標は箱）：New の宣言 2536。そのうち**橋**（根から目標への道の上）3（行数 228）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
 
@@ -60,7 +60,7 @@ flowchart TD
 
 | 宣言 | 場所 | 種類 | 行数 | 届く目標 | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|
-| `norm_map_normalizedMainPairReciprocal_one_le` | LowerBound.HeckeValues.MainPairReciprocal:111 | thm | 14 | CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq | The archimedean bound for the reciprocal at the trivial twist. |
-| `norm_map_untwistedNormMultiplier_le` | LowerBound.HeckeValues.UntwistedPairNorm:124 | thm | 55 | CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq | The bound at infinity for the multiplier of the untwisted main lift. |
-| `integral_forms_long_of_targetIndexNorm_le` | LowerBound.TheoremC:108 | thm | 159 | CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq | Theorem C. |
+| `norm_map_normalizedMainPairReciprocal_one_le` | LowerBound.HeckeValues.MainPairReciprocal:113 | thm | 14 | CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq | The archimedean bound for the reciprocal at the trivial twist. |
+| `norm_map_untwistedNormMultiplier_le` | LowerBound.HeckeValues.UntwistedPairNorm:126 | thm | 55 | CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq | The bound at infinity for the multiplier of the untwisted main lift. |
+| `integral_forms_long_of_targetIndexNorm_le` | LowerBound.TheoremC:110 | thm | 159 | CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq | Theorem C. |
 

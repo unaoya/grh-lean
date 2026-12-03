@@ -4,11 +4,13 @@ public import GaloisRepresentations.Existence.General.Algebra.FunctorConstructio
 
 /-! # Pointwise constructions and exactness for abelian-group-valued functors -/
 
+open Existence MatrixAlgebra
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
 
 open CategoryTheory CategoryTheory.Limits Functor AddCommGrpCat Function Abelian ShortComplex
 
@@ -85,6 +87,6 @@ def IsClosedClass (P : (D ⥤ Ab.{1}) → Prop) : Prop :=
   ∀ S : ShortComplex (CategoryTheory.Functor.{_, 1, _, 2} D Ab),
     ShortExact S → P S.X₁ → (P S.X₂ ↔ P S.X₃)
 
-end New.Variety
+end Existence.Variety
 
 end

@@ -20,7 +20,7 @@ to the data `D`. A table of the sizes is in
 * `New.Data.lt_of_hasLogBound`, `New.Data.le_of_hasLogBound`, `New.Data.nat_lt_of_hasLogBound`,
   `New.Data.nat_le_of_hasLogBound`: an upper exponent of `F` below a lower exponent of `G` gives
   `F < G`, and so also `F ≤ G`. The comparison of exponents is a default argument, a linear problem
-  in `log x`, `log x₁`, `log b`, `log log b`, `log log x₁` and `New.Parameters.constantBound` that
+  in `log x`, `log x₁`, `log b`, `log log b`, `log log x₁` and `CyclotomicTower.Parameters.constantBound` that
   `grind` decides from `New.Data.scale_inequalities`. So `D.le_of_hasLogBound` or
   `D.nat_le_of_hasLogBound` alone proves such an inequality.
 * `New.Data.k_add_t_add_one_le_halfGap`: at the end, inequalities and parities of the ranks `m`,
@@ -36,6 +36,8 @@ Notions from other files:
 * `D.weight`: the weight at the places `D.Φ`; it is `b` on the set `D.bPlaces` of `b`-places and
   `offWeight = a / x₁` elsewhere, where `a = x b`.
 -/
+
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

@@ -8,9 +8,11 @@ public import Representations.UnitaryGroups.Adelic.Unitary.Defs
 A standard space has all signs equal to one and the identity adelic point.
 -/
 
+open Analysis MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-namespace New
+namespace UnitaryGroups
 
 variable {E : Type} [Field E] [CMType E]
   {n : Type} [Fintype n] [DecidableEq n] {s : n → ℤˣ}
@@ -28,6 +30,6 @@ instance : (stdSpace E n).IsStd where
   signs_eq_one := rfl
   point_eq_one := rfl
 
-end New
+end UnitaryGroups
 
 end

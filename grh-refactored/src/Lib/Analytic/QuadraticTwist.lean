@@ -47,6 +47,8 @@ density bound for the twists of the characters of a fixed modulus, by a smoothed
 Jacobi symbol sums.
 -/
 
+open New ClassField MatrixAlgebra NumberFields
+
 @[expose] public section
 
 open ArithmeticFunction DirichletCharacter Complex Moebius Finset Real ZMod vonMangoldt LSeries

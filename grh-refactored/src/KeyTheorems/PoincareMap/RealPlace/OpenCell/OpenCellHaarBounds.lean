@@ -17,13 +17,15 @@ Source: undetermined.
 /-!
 ## An unfolding bound over G₁ for suitable weights
 
-`New.frameMatrix` is the block of a matrix on the frame; the entries of that block above the
+`MatrixAlgebra.frameMatrix` is the block of a matrix on the frame; the entries of that block above the
 diagonal are coordinates on 𝖴⁰∖𝖴.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 section BoxVolume
 

@@ -14,12 +14,12 @@ The ring `integralSeriesRing` is `𝒪[[y_Λ]]`, the integral power series in th
 `y_Λ`, and `taylorVia ιₚ f` is the Taylor series of `f` at `0` with `ιₚ` applied to its
 coefficients.
 
-* `New.CMLattice.exists_rescale_theta_eq_theta_pow_mul`: an isogeny of degree `N` pulls `θ` back to
+* `ThetaFunction.CMLattice.exists_rescale_theta_eq_theta_pow_mul`: an isogeny of degree `N` pulls `θ` back to
   `θ ^ N` times an integral series in `y`.
-* `New.CMLattice.rescale_translatedY_mem_integralSeriesRing`: an isogeny pulls `y` back to an
+* `ThetaFunction.CMLattice.rescale_translatedY_mem_integralSeriesRing`: an isogeny pulls `y` back to an
   integral series in `y`.
-* `New.CMLattice.norm_le_one_of_mapsTo_lattice`: the multiplier of an isogeny is integral at `p`.
-* `New.CMLattice.rescale_twistedTranslate_thetaTaylorQuotient_spec`: the pull-back of a torsion
+* `ThetaFunction.CMLattice.norm_le_one_of_mapsTo_lattice`: the multiplier of an isogeny is integral at `p`.
+* `ThetaFunction.CMLattice.rescale_twistedTranslate_thetaTaylorQuotient_spec`: the pull-back of a torsion
   translate of `θ`.
 
 The pull-back statements rest on the integrality principle for sections with integral torsion
@@ -32,11 +32,13 @@ integral power series. Background: Silverman, *The Arithmetic of Elliptic Curves
 VII.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open PowerSeries ComplexConjugate
 
-namespace New.CMLattice
+namespace ThetaFunction.CMLattice
 
 variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p]
 
@@ -154,4 +156,4 @@ lemma rescale_twistedTranslate_thetaTaylorQuotient_spec {δ v : ℂ} {N : ℕ}
   simpa only [taylorVia, taylorAtZero_comp_mul, rescale_map] using
     C.thetaTaylorQuotient_spec (C.twistedTranslate_comp_mem h_isog hv) h_int
 
-end New.CMLattice
+end ThetaFunction.CMLattice

@@ -22,6 +22,11 @@ A pair `(ν, z)` indexes a Hecke L-value at `z`. Its character has weight `-c` w
 See `New.ThetaLift.PairLifts.CriticalCharacterPairLift` for the theta lifts of the characters of pairs.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace New.Data.CriticalPair
+end New.Data.CriticalPair
+
 @[expose] public section
 
 namespace New.Data
@@ -47,13 +52,13 @@ structure CriticalPair where
   /-- The function c: minus the weight of ν at each infinite place. -/
   negWeight : D.Φ → ℕ
   /-- The tame part ψ of ν: a character of the residue field at each finite place. -/
-  tamePart : (w : New.FinPlace D.E) → MulChar (ResField w) ℂ
+  tamePart : (w : NumberFields.FinPlace D.E) → MulChar (ResField w) ℂ
   /-- The integer of the pair, a lower bound for c. -/
   z : ℕ
   /-- ν has weight -c and tame part ψ. -/
   hasWeight : character.HasWeight (fun v : D.Φ ↦ -negWeight v) tamePart
   /-- The tame part is trivial off the chosen places. -/
-  tamePart_eq_one (w : New.FinPlace D.E) (hw : ¬D.IsChosen w) : tamePart w = 1
+  tamePart_eq_one (w : NumberFields.FinPlace D.E) (hw : ¬D.IsChosen w) : tamePart w = 1
   /-- `1 ≤ z ≤ t`. -/
   z_mem : z ∈ Set.Icc 1 D.t
   /-- c is at least `z` at every infinite place. -/
@@ -67,7 +72,7 @@ end New.Data
 ## Finiteness of pairs
 
 The type `New.Data.CriticalPair` is finite. The input is the finiteness of the set of characters of
-a given weight and tame part (`New.AutChar.finite_setOf_hasWeight`).
+a given weight and tame part (`ClassField.AutChar.finite_setOf_hasWeight`).
 -/
 
 section FinitePairs

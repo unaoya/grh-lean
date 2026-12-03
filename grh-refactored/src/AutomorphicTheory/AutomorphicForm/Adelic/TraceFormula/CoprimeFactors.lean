@@ -48,11 +48,13 @@ not elliptic vanish (Deligne and Kazhdan). The proof here is a descent of invari
 the block diagonal subgroup.
 -/
 
+open Analysis AutomorphicForm ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 open NumberField Polynomial Matrix Topology Filter Pointwise Multiplicative MeasureTheory
 
-namespace New
+namespace AutomorphicForm
 
 /-! ### The block diagonal group and the radical of an idempotent -/
 
@@ -501,7 +503,7 @@ section Place
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [DecidableEq n]
   {w : FinPlace E} (hw : w.IsSplit)
 
-open New.TestFunction
+open AutomorphicForm.TestFunction
 
 /-- The embedding of `GL_n(E_w)` into `Gf E n` at the split place `w`, as a continuous
 homomorphism. -/
@@ -892,4 +894,4 @@ theorem eq_zero_of_coprime_factors (hAB : IsCoprime A B) (hA : ¬IsUnit A) (hB :
 
 end Place
 
-end New
+end AutomorphicForm

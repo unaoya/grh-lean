@@ -7,9 +7,9 @@ public import GaloisRepresentations.Existence.Shimura.Deformation.TangentCount
 # Drinfeld lifting over k[ε] and a bound on the tangent space of the moduli scheme
 
 In the first two sections, `x` and `x'` are first-order deformations over `k[ε]` of one object `x₀`
-over a field `k`, in a family `New.ThetaFamily` of abelian schemes. In the third section, `x` is a
-first-order deformation of `x₀` over `k ⊕ M*`. `New.Variety.sqZeroReduction k k` is
-`Spec k ⟶ Spec k[ε]`, and `New.ThetaObject.IsPullbackAlong b x₀ x` exhibits `x₀` as the pull-back of
+over a field `k`, in a family `Existence.ThetaFamily` of abelian schemes. In the third section, `x` is a
+first-order deformation of `x₀` over `k ⊕ M*`. `Existence.Variety.sqZeroReduction k k` is
+`Spec k ⟶ Spec k[ε]`, and `Existence.ThetaObject.IsPullbackAlong b x₀ x` exhibits `x₀` as the pull-back of
 `x` along `b`. In the second section, `k` is algebraically closed of prime characteristic. There,
 `f : x.groupScheme ⟶ x'.groupScheme` is a homomorphism that reduces to multiplication by `a` on
 `x₀.groupScheme`. If `a ≠ 0`, a homomorphism `F` that reduces to `c * a` and kills the kernel of `f`
@@ -18,25 +18,25 @@ bound for deformations without constant directions.
 
 ## Main definitions and results
 
-* `New.Variety.AgreeModEps`: points of `x.groupScheme` and `x'.groupScheme` with the same reduction
+* `Existence.Variety.AgreeModEps`: points of `x.groupScheme` and `x'.groupScheme` with the same reduction
   modulo `ε`. The points that agree with `0` are those that vanish modulo `ε`.
-  `New.Variety.AgreeModEps.ringChar_smul_and_smul_eq_zero` gives elements that kill them.
-* `New.Variety.drinfeld_lift`: if `c` kills the points of `x'.groupScheme` that vanish modulo `ε`,
+  `Existence.Variety.AgreeModEps.ringChar_smul_and_smul_eq_zero` gives elements that kill them.
+* `Existence.Variety.drinfeld_lift`: if `c` kills the points of `x'.groupScheme` that vanish modulo `ε`,
   then multiplication by `c` on `x₀.groupScheme` lifts to a homomorphism
   `x.groupScheme ⟶ x'.groupScheme`.
-* `New.Variety.isLinear_and_pairing_eq_of_reduction`: such an `f` is linear, and `a` kills its
+* `Existence.Variety.isLinear_and_pairing_eq_of_reduction`: such an `f` is linear, and `a` kills its
   kernel modulo `ε`. The lemma also describes its effect on the pairing.
-* `New.Variety.finrank_tangent_le_card_index_sub_one`: under the hypotheses stated in its docstring,
+* `Existence.Variety.finrank_tangent_le_card_index_sub_one`: under the hypotheses stated in its docstring,
   if a first-order deformation `x` over `k ⊕ M*` of `x₀` has no constant direction in `M`, then
   `finrank k M ≤ Fintype.card D.Index - 1`.
 
 Notions from other files:
-* `New.ThetaObject`: An object of the family X over a scheme T: a morphism from T to the base of X.
-* `New.ThetaObject.groupScheme`: The group scheme with O_E-action of an object x over S: the
+* `Existence.ThetaObject`: An object of the family X over a scheme T: a morphism from T to the base of X.
+* `Existence.ThetaObject.groupScheme`: The group scheme with O_E-action of an object x over S: the
   pull-back of the abelian scheme of the family along x : S → base.
-* `New.Pic.pairing`: For c in Pic A and T-points x, y of A, the class ⟨x,
-  y⟩ = (x + y)^*c − x^*c − y^*c + 0^*c in Pic T (`New.Pic.atPoint` is x ↦ x^*c).
-* `New.IsGroupBaseChange.pointEquiv`: For an O-compatible base change p : A' → A and an S'-scheme T,
+* `Existence.Pic.pairing`: For c in Pic A and T-points x, y of A, the class ⟨x,
+  y⟩ = (x + y)^*c − x^*c − y^*c + 0^*c in Pic T (`Existence.Pic.atPoint` is x ↦ x^*c).
+* `Existence.IsGroupBaseChange.pointEquiv`: For an O-compatible base change p : A' → A and an S'-scheme T,
   the O-linear bijection x ↦ p∘x from T-points of A' over S' to T-points of A over S.
 
 ## Relation to the literature
@@ -50,11 +50,17 @@ without p-divisible groups or crystals. Source: N. Katz, Serre–Tate local modu
 (2001), III.4.1.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace Existence.Variety
+end Existence.Variety
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 /-! ## Drinfeld's lifting lemma for homomorphisms of deformations over k[ε] -/
 
@@ -98,7 +104,7 @@ structure IsReductionModEps {C B : CommRingCat} (s : Spec C ⟶ Spec (of (TrivSq
     t ≫ s = b' ≫ sqZeroReduction k k → ∃ l : Spec B' ⟶ Spec B, l ≫ Spec.map ψ = t
 
 /-- Every affine scheme `s : Spec C ⟶ Spec k[ε]` has a reduction modulo `ε`
-(`New.Variety.IsReductionModEps`). -/
+(`Existence.Variety.IsReductionModEps`). -/
 lemma exists_isReductionModEps {C : CommRingCat} (s : Spec C ⟶ Spec (of (TrivSqZeroExt k k))) :
     ∃ (B : CommRingCat) (ψ : C ⟶ B) (b : Spec B ⟶ Spec (of k)), IsReductionModEps s ψ b := by
   -- `B` is `C` modulo the image of `ε`, and `π` is the quotient map.
@@ -269,7 +275,7 @@ include hf
 over `k[ε]`, `k` algebraically closed of prime characteristic, that reduces to multiplication by `a`
 (`hf : hq.schemeMap ≫ f = a • hq'.schemeMap`). Then (a) `f` is linear over `𝓞 E`; (b) if `f` kills
 `y`, then `a y` agrees with `0` modulo `ε`; (c) if `x` is a pull-back of `x₀`, then
-`⟨f y, f z⟩ = ⟨a y, a z⟩` for the pairings (`New.Pic.pairing`) of the Pic classes
+`⟨f y, f z⟩ = ⟨a y, a z⟩` for the pairings (`Existence.Pic.pairing`) of the Pic classes
 `lineBundle.picClass` of the line bundles of `x'` and `x`. -/
 lemma isLinear_and_pairing_eq_of_reduction :
     IsLinear f ∧
@@ -423,7 +429,7 @@ lemma exists_isAdditive_schemeMap_comp_eq_smul (ha : a ≠ 0)
 
 end LiftedIsogenies
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## The tangent bound for deformations with no constant direction
@@ -435,7 +441,8 @@ Idea: lift the `𝔭`-torsion points of `x₀.groupScheme` (`𝔭 = ker x₀.bas
 take logarithms. These maps bound the dimension, and a direction that they all kill is constant.
 -/
 
-namespace New.Variety.TangentBound
+namespace Existence.Variety.TangentBound
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety
 
 open CategoryTheory AlgebraicGeometry TrivSqZeroExt ThetaObject Obj IsGroupBaseChange CommRingCat
   DualNumber Module Dual Spec Over OverMorphism RingHom Algebra
@@ -614,7 +621,7 @@ open scoped Pointwise in
 open NumberField in
 /-- The data that the proof of the tangent bound fixes before its last step, for the lift `x` of
 `x₀` given by `hp`, with `𝔭 = ker x₀.baseHom`: the elements `generator`, `localizer`, `residueInt`
-with their conditions modulo `𝔭`, the `logarithm` of `New.ThetaObject.exists_tangent_log` (on points
+with their conditions modulo `𝔭`, the `logarithm` of `Existence.ThetaObject.exists_tangent_log` (on points
 `z` with `IsInfinitesimal ψ z`: `z` restricts to `0` over `Spec C'`, for `ψ : C ⟶ C'` onto with
 square-zero kernel) with its properties, lifts `liftPoint y` of points of `x₀.groupScheme`
 (`exists_point_lift`), and the fact that `logarithm (generator • Z)` does not depend on the lift `Z`
@@ -769,19 +776,20 @@ private lemma eq_zero_of_forall_snd_logarithm_eq_zero [IsAlgClosed k] [Fact (rin
     simpa [↓ω_comp v_tiny d rfl, h_snd, θ, ↓ lift_def] using ω_red v_tiny
   simpa [y', ← smul_smul] using ω_ker (v_tiny.precomp d rfl ψ θ_red) h_log
 
+open AutomorphicForm.Variety ClassField.Variety FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety UnitaryGroups.Variety in
 include hp in
 /-- **Tangent bound.** Let `M` be a `k`-vector space over an algebraically closed field `k`, let
 `x₀` be an object of the family `X` over `k`, and let `x` be an object over the square-zero
 extension `k ⊕ M*`, where `M*` is the dual of `M`. Assume: (a) `D` is good at `ker x₀.baseHom`
 (`PEL.IsGoodAt`, which via `ringChar_prime_and_exists_isCoprime_of_isGoodAt_ker` gives the
 generator, localizer and residue integer of `TangentBoundData`); `x₀` is rigid
-(`New.ThetaObject.HasSpanningCoords`) and is the fibre of an object `w` over a valuation subring of
+(`Existence.ThetaObject.HasSpanningCoords`) and is the fibre of an object `w` over a valuation subring of
 `ℂ` that carries a `FullLevelStructure`; (b) `x` reduces to `x₀`, and `𝓞 E` maps to `k ⊕ M*` through
 `k`;
 (c) for `l ≠ 0` in `M`, the pull-back of `x` along `k ⊕ M* → k[ε]`, `(a, φ) ↦ a + φ(l) ε`, is not
 the constant deformation of `x₀`. Then `finrank k M ≤ Fintype.card D.Index - 1`, where
 `D.Index = Fin D.rank` indexes the coordinates, so the bound is `D.rank - 1`. -/
-lemma _root_.New.Variety.finrank_tangent_le_card_index_sub_one [IsAlgClosed k]
+lemma _root_.Existence.Variety.finrank_tangent_le_card_index_sub_one [IsAlgClosed k]
     (hw : D.IsGoodAt (ker x₀.baseHom))
     {V : ValuationSubring ℂ} {w : ThetaObject X (Spec (of V))} (h_full : FullLevelStructure w)
     (h_rig : x₀.HasSpanningCoords) {χ : V →+* k} (h_spec : x₀.IsPullbackAlong (specMap χ) w)
@@ -863,6 +871,6 @@ lemma _root_.New.Variety.finrank_tangent_le_card_index_sub_one [IsAlgClosed k]
       liftPoint := Y, comp_liftPoint_eq := hY, logarithm_smul_liftPoint_eq := ω_lift }
     (h_const l) hl
 
-end New.Variety.TangentBound
+end Existence.Variety.TangentBound
 
 end

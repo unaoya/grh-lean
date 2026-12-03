@@ -9,23 +9,25 @@ public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
 The coefficient rings over which ℓ-adic lattices are taken, and, for modules over an ℓ-adic
 integer ring, a comparison of length with cardinality.
 
-* `New.card_eq_pow_length`: over an ℓ-adic integer ring R with residue field k, a module of finite
+* `NumberFields.card_eq_pow_length`: over an ℓ-adic integer ring R with residue field k, a module of finite
   length has #k ^ length elements.
-* `New.length_le_of_card_le`, `New.length_le_of_card_dvd`: an inequality of cardinalities (the
+* `NumberFields.length_le_of_card_le`, `NumberFields.length_le_of_card_dvd`: an inequality of cardinalities (the
   smaller module being finite) or a divisibility of cardinalities gives an inequality of lengths.
-* `New.CoeffRing ℓ`: the rings of integers O of finite Galois extensions of ℚ_ℓ inside ℚ̄_ℓ. Each is
+* `NumberFields.CoeffRing ℓ`: the rings of integers O of finite Galois extensions of ℚ_ℓ inside ℚ̄_ℓ. Each is
   a finite ℤ_ℓ-module, compact, and a discrete valuation ring with divisibility read from the norm
-  (`New.CoeffRing.dvd_iff_norm_le`).
-* `New.CoeffRing.eventually_mem`: an element of norm at most 1 lies in all sufficiently large
+  (`NumberFields.CoeffRing.dvd_iff_norm_le`).
+* `NumberFields.CoeffRing.eventually_mem`: an element of norm at most 1 lies in all sufficiently large
   coefficient rings. That the rings are directed by inclusion is an instance.
 
 Three imported notions occur in the statements:
 
-* `New.ThePrime ℓ`: the class saying that ℓ is prime, which fixes the prime ℓ in scope;
-* `New.DVR O`: O is an integral domain and a discrete valuation ring;
-* `New.PadicIntegerRing R ℓ`: R is a discrete valuation ring of characteristic 0, finite and free
+* `NumberFields.ThePrime ℓ`: the class saying that ℓ is prime, which fixes the prime ℓ in scope;
+* `NumberFields.DVR O`: O is an integral domain and a discrete valuation ring;
+* `NumberFields.PadicIntegerRing R ℓ`: R is a discrete valuation ring of characteristic 0, finite and free
   over ℤ_ℓ, with finite quotients by nonzero ideals.
 -/
+
+open MatrixAlgebra NumberFields
 
 @[expose] public section
 
@@ -34,13 +36,13 @@ open Subalgebra in
 attribute [instance 10] instSMulSubtypeMem instMulActionSubtypeMem moduleLeft
   instDistribMulActionSubtypeMem instSMulWithZeroSubtypeMem instMulActionWithZeroSubtypeMem
 
-namespace New
+namespace NumberFields
 
 open PadicInt IsDiscreteValuationRing NeZero IsLocalRing Module IntermediateField minpoly Finite Nat
 
 variable {R : Type*} (ℓ : ℕ) [ThePrime ℓ] {X Y : Type} [CommRing R]
 
-/-- Let R be an ℓ-adic integer ring (`New.PadicIntegerRing R ℓ`: a discrete valuation ring of
+/-- Let R be an ℓ-adic integer ring (`NumberFields.PadicIntegerRing R ℓ`: a discrete valuation ring of
 characteristic 0, finite and free over ℤ_ℓ, with finite quotients by nonzero ideals) with residue
 field k. An R-module X of finite length has #k ^ length X elements. -/
 lemma card_eq_pow_length [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
@@ -65,7 +67,7 @@ ideal. -/
 lemma PadicIntegerRing.finite_residueField [PadicIntegerRing R ℓ] : Finite (ResidueField R) :=
   Ring.HasFiniteQuotients.finiteQuotient (not_a_field R)
 
-/-- Over an ℓ-adic integer ring R (`New.PadicIntegerRing R ℓ`), an infinite module Y has infinite
+/-- Over an ℓ-adic integer ring R (`NumberFields.PadicIntegerRing R ℓ`), an infinite module Y has infinite
 length. -/
 lemma length_eq_top_of_infinite [PadicIntegerRing R ℓ] [AddCommGroup Y] [Module R Y]
     [Infinite Y] : length R Y = ⊤ := by
@@ -103,7 +105,7 @@ lemma length_le_of_card_dvd [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R 
     exact length_le_of_card_le ℓ (Nat.le_of_dvd Nat.card_pos h_card)
   · simp [length_eq_top_of_infinite ℓ (Y := Y)]
 
-/-- Let R be an ℓ-adic integer ring (`New.PadicIntegerRing R ℓ`), and let X and Y be R-modules. If
+/-- Let R be an ℓ-adic integer ring (`NumberFields.PadicIntegerRing R ℓ`), and let X and Y be R-modules. If
 #X divides #Y, or if #X ≤ #Y and X is finite, then length X ≤ length Y. Here `Nat.card` is 0 for an
 infinite type, so finiteness of X is needed in the second case only. -/
 lemma length_le_of_card_dvd_or_le [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
@@ -178,7 +180,7 @@ lemma CoeffRing.dvd_iff_norm_le (x y : ↑O) : x ∣ y ↔ ‖y.val‖ ≤ ‖x.
     have h_zero (hx : x.val = 0) : y.val = 0 := by simpa [hx] using h_le
     exact ⟨⟨y.val / x.val, h_quot⟩, Subtype.ext (mul_div_cancel_of_imp' h_zero).symm⟩
 
-/-- A coefficient ring O is a discrete valuation ring (`New.DVR O`: a domain and a DVR): it is a
+/-- A coefficient ring O is a discrete valuation ring (`NumberFields.DVR O`: a domain and a DVR): it is a
 Noetherian valuation ring, and it is not a field. -/
 instance : DVR O :=
   have : IsNoetherianRing O := .of_finite ℤ_[ℓ] O
@@ -215,4 +217,4 @@ lemma CoeffRing.eventually_mem {x : PadicAlgCl ℓ} (hx : ‖x‖ ≤ 1) :
   exact (Filter.eventually_ge_atTop O).mono fun O' h_le ↦
     h_le (hO x (subset_adjoin _ _ (by simp)) hx)
 
-end New
+end NumberFields

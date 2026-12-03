@@ -8,29 +8,29 @@ public import GaloisRepresentations.Existence.Cohomology.Etale.Basic
 # Short isotropic vectors and means of theta functionals over isotropic subspaces
 
 This file prepares the rapid decay of theta kernels under a support condition on Ψ, on the data
-space of Hom(S, T), which carries the representation `New.pairWeil`. The datum v ⊗ Ψ ⊗ f₀ is
+space of Hom(S, T), which carries the representation `Weil.pairWeil`. The datum v ⊗ Ψ ⊗ f₀ is
 `integrated _ v (schrodingerOp _ P Ψ f₀)`, with v in Fock space, Ψ Schwartz–Bruhat above a set P
-of finite places disjoint from its conjugate (`New.IsSchwartzBruhat`), and f₀ in the finite part
-`New.Space.finitePart`. The argument is the one for cusp forms. At a point of large height the
+of finite places disjoint from its conjugate (`Weil.IsSchwartzBruhat`), and f₀ in the finite part
+`UnitaryGroups.Space.finitePart`. The argument is the one for cusp forms. At a point of large height the
 lattice has a short isotropic vector, and θ is invariant under the rational maps of rank one
 through it. The mean over the adelic maps of this kind vanishes by the support condition on Ψ
-(`New.map_schrodingerOp_eq_zero_of_invariant`), and θ is close to this mean because the maps are
-short (`New.Space.heisenbergSubspaceMeanBound_spec`).
+(`Weil.map_schrodingerOp_eq_zero_of_invariant`), and θ is close to this mean because the maps are
+short (`UnitaryGroups.Space.heisenbergSubspaceMeanBound_spec`).
 
 ## Main definitions and results
 
-* `New.Space.shortLatticeVectors_nonempty`, `New.Space.shortLatticeColumn_spec`: If the height of `g` exceeds `2`, then the lattice of `S` at
+* `UnitaryGroups.Space.shortLatticeVectors_nonempty`, `UnitaryGroups.Space.shortLatticeColumn_spec`: If the height of `g` exceeds `2`, then the lattice of `S` at
   `g` contains a nonzero isotropic vector, written as a matrix with one column, of length at most
   `2 / height g` (`latticeBall`).
-* `New.Space.heisenbergSubspaceMeanBound_spec`: for vectors `z i` of the lattice at `g` of lengths
+* `UnitaryGroups.Space.heisenbergSubspaceMeanBound_spec`: for vectors `z i` of the lattice at `g` of lengths
   at most `δ` spanning an isotropic subspace `Z`, a bounded functional invariant under the
   Heisenberg operators of `Z` is close, on data with finite part `f₀`, to its mean
-  `New.Space.subspaceMean` over the adelic points of `Z` modulo the rational ones.
+  `UnitaryGroups.Space.subspaceMean` over the adelic points of `Z` modulo the rational ones.
 
 Notions from other files:
-* `New.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
+* `UnitaryGroups.G`: The adelic unitary group G = G_∞ × G_f for signs s at the infinite places and the
   identity matrix at the finite places.
-* `New.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
+* `UnitaryGroups.Space`: A hermitian space with a point: a matrix J over E and x in GL_n(𝔸) with xᴴJx equal to
   diag(s) at the infinite places and 1 at the finite places; Γ = x⁻¹U(J)(E)x.
 
 ## Relation to the literature
@@ -38,11 +38,16 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.DualPair.KernelDecay` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace Weil
 
 section KernelDecay
 
@@ -55,18 +60,20 @@ variable {E : Type} [Field E] [CMType E] {n n' p q : Type} [Fintype n] [Decidabl
 
 /-! ### Rational matrices in adelic coordinates, short vectors -/
 
+open UnitaryGroups.Space in
 /-- The coordinates at an adelic point `g` of a matrix `c` over `E`: the adelic matrix `g⁻¹ x⁻¹ c`,
 where `x = S.x` carries the form of `S` to the standard form. -/
-noncomputable def Space.coordMatrix : Matrix n q (𝔸 E) :=
+noncomputable def _root_.UnitaryGroups.Space.coordMatrix : Matrix n q (𝔸 E) :=
   g⁻¹.adeleMatrix * (S.x⁻¹.val * c.map toAdele)
 
 variable {g c} {R : Type*} [CommRing R] [Nontrivial R] {φ : 𝔸f E →+* R} [Fintype p] [DecidableEq p]
 
+open UnitaryGroups.Space in
 /-- Let `c ≠ 0` be a matrix over `E` with coordinates `c'` at `g`, let `X` be an invertible adelic
 matrix, and let `M` be a finite adelic matrix that has a left inverse after a ring map `φ` from the
 finite adeles to a nonzero ring. Then the product of the finite part of `Xᴴ`, of `M` and of the
 finite part of `c'` is not zero. -/
-lemma Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix p n (𝔸f E)}
+lemma _root_.UnitaryGroups.Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix p n (𝔸f E)}
     (hM : HasLeftInv (M.map φ)) :
     (X.val.map snd)ᴴ * (M * (S.coordMatrix g c).map snd) ≠ 0 := by
   -- Apply `φ`. Then `Xᴴ`, `M` and the inverse of `S.x * g` all have left inverses and cancel, and
@@ -92,11 +99,12 @@ lemma Space.mul_coordMatrix_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matr
       _ = 0 := by simp only [h_map, Matrix.mul_zero]
   exact hc (map_injective (ψ.comp toAdele).injective (by simpa [c'] using h_c))
 
+open UnitaryGroups.Space in
 /-- Let `c ≠ 0` be a matrix over `E` with coordinates `c'` at `g`, let `X` be an invertible adelic
 matrix, and let `M` be a finite adelic matrix that has a right inverse after a ring map `φ` from the
 finite adeles to a nonzero ring. Then the product of the finite part of `c'ᴴ`, of `M` and of the
 finite part of `X` is not zero. -/
-lemma Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix n p (𝔸f E)}
+lemma _root_.UnitaryGroups.Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matrix n p (𝔸f E)}
     (hM : HasLeftInv (M.map φ)ᵀ) :
     ((S.coordMatrix g c).map snd)ᴴ * (M * X.val.map snd) ≠ 0 := by
   -- The conjugate transpose of `mul_coordMatrix_ne_zero`, for `φ` composed with conjugation.
@@ -106,16 +114,19 @@ lemma Space.coordMatrix_mul_ne_zero (hc : c ≠ 0) (X : GL p (𝔸 E)) {M : Matr
     conjTranspose_eq_zero.ne.2 (S.mul_coordMatrix_ne_zero hc X hM')
   simpa [Matrix.mul_assoc] using h_ne
 
+open UnitaryGroups.Space in
 /-- Nonzero lattice points in the ball of radius twice the inverse height. -/
-def Space.shortLatticeVectors (g : G E s) : Set (n → E) :=
+def _root_.UnitaryGroups.Space.shortLatticeVectors (g : G E s) : Set (n → E) :=
   {v ∈ (S.move g).latticeBall (2 / S.height g) | v ≠ 0}
 
+open UnitaryGroups.Space in
 /-- The candidates for a short column form a finite set. -/
-lemma Space.shortLatticeVectors_finite : (S.shortLatticeVectors g).Finite :=
+lemma _root_.UnitaryGroups.Space.shortLatticeVectors_finite : (S.shortLatticeVectors g).Finite :=
   ((S.move g).finite_latticeBall _).sep _
 
+open UnitaryGroups.Space in
 /-- Above height two the lattice contains a nonzero vector of the specified length. -/
-lemma Space.shortLatticeVectors_nonempty (h_ht : 2 < S.height g) :
+lemma _root_.UnitaryGroups.Space.shortLatticeVectors_nonempty (h_ht : 2 < S.height g) :
     (S.shortLatticeVectors g).Nonempty := by
   have h_pos := (S.move g).firstMinimum_pos
   have h_small : 2 * (S.move g).firstMinimum < 1 := by simpa [height, field] using h_ht
@@ -127,8 +138,9 @@ lemma Space.shortLatticeVectors_nonempty (h_ht : 2 < S.height g) :
 /-- The one-column matrix with the given lattice vector as its column. -/
 def shortLatticeColumn (v : n → E) : Matrix n Unit E := replicateCol Unit v
 
+open UnitaryGroups.Space in
 /-- Every nonzero vector in this ball gives a short isotropic column above height two. -/
-lemma Space.shortLatticeColumn_spec (h_ht : 2 < S.height g) {v : n → E}
+lemma _root_.UnitaryGroups.Space.shortLatticeColumn_spec (h_ht : 2 < S.height g) {v : n → E}
     (hv : v ∈ S.shortLatticeVectors g) :
     let x := shortLatticeColumn v
     x ≠ 0 ∧ xᴴ * S.J * x = 0 ∧ ∀ j : Unit, x.col j ∈ (S.move g).latticeBall (2 / S.height g) := by
@@ -150,11 +162,12 @@ lemma apply_vecAtPoint (f : 𝒮 S) (γ : n → E) : f (S.vecAtPoint γ) = f 0 :
 
 /-! ### Supports -/
 
+open UnitaryGroups.Space in
 /-- Let `Ψ` be Schwartz–Bruhat above a set `P` of finite places disjoint from its conjugate, `I` a
 submodule of the adelic vectors of `V`, and `A` a bounded linear map on `𝒮 V` that is invariant
 under the Heisenberg operators `ϱ z` for `z` in `I`. If no `y` with `Ψ y ≠ 0` is orthogonal to the
 finite part of `I`, then `A` kills `Ψ ⊗ f` (`schrodingerOp`). -/
-theorem Space.map_eq_zero_of_support_not_orthogonal {E n X : Type*} [Field E] [CMType E]
+theorem _root_.UnitaryGroups.Space.map_eq_zero_of_support_not_orthogonal {E n X : Type*} [Field E] [CMType E]
     [WeilData E] [Fintype n] [DecidableEq n] [NormedAddCommGroup X] [NormedSpace ℂ X] {s : n → ℤˣ}
     {V : Space E n s} {P : Set (FinPlace E)} (hP : Set.IsConjDisjoint P)
     {Ψ : (n → 𝔸f E) → ℂ} [hΨ : IsSchwartzBruhat P Ψ] (I : Submodule (𝔸 E) (n → 𝔸 E))
@@ -240,14 +253,16 @@ section AdelicPoints
 variable {E n ι : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Fintype ι] {s : n → ℤˣ}
   (V : Space E n s)
 
+open UnitaryGroups.Space in
 /-- The adelic points of a subspace `Z` of `V`: the span over the adeles of the adelic vectors of
 the elements of `Z`. -/
-noncomputable def Space.adelicPoints (Z : Submodule E (n → E)) : Submodule (𝔸 E) (n → 𝔸 E) :=
+noncomputable def _root_.UnitaryGroups.Space.adelicPoints (Z : Submodule E (n → E)) : Submodule (𝔸 E) (n → 𝔸 E) :=
   Submodule.span (𝔸 E) (V.vecAtPoint '' Z)
 
+open UnitaryGroups.Space in
 /-- The rational points among the adelic points of a subspace `Z` of `V`: the adelic vectors of the
 elements of `Z`. -/
-noncomputable def Space.ratPoints (Z : Submodule E (n → E)) : AddSubgroup (V.adelicPoints Z) where
+noncomputable def _root_.UnitaryGroups.Space.ratPoints (Z : Submodule E (n → E)) : AddSubgroup (V.adelicPoints Z) where
   carrier := {x : V.adelicPoints Z | ∃ γ ∈ Z, V.vecAtPoint γ = x}
   add_mem' := by
     rintro x y ⟨γ, hγ, hx⟩ ⟨η, hη, hy⟩
@@ -257,9 +272,10 @@ noncomputable def Space.ratPoints (Z : Submodule E (n → E)) : AddSubgroup (V.a
     rintro x ⟨γ, hγ, hx⟩
     exact ⟨-γ, neg_mem hγ, by simp [hx]⟩
 
+open UnitaryGroups.Space in
 /-- The adelic points of the span of finitely many vectors `z i` are the adelic combinations of the
 adelic vectors of the `z i`. -/
-lemma Space.mem_adelicPoints_span_range_iff {E n ι : Type} [Field E] [CMType E] [Fintype n]
+lemma _root_.UnitaryGroups.Space.mem_adelicPoints_span_range_iff {E n ι : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Fintype ι] {s : n → ℤˣ} (V : Space E n s) (z : ι → n → E) (x : n → 𝔸 E) :
     x ∈ V.adelicPoints (Submodule.span E (Set.range z)) ↔
       ∃ c : ι → 𝔸 E, ∑ i : ι, c i • V.vecAtPoint (z i) = x := by
@@ -315,45 +331,50 @@ lemma adeleReductionRadius_spec (E : Type) [Field E] [CMType E] :
         ‖w.1‖ ≤ (adeleReductionRadius E : ℝ) ∧ w.2 ∈ Ô E :=
   Nat.find_spec (exists_integral_adeleReductionRadius E)
 
+open UnitaryGroups.Space in
 /-- The map `c ↦ ∑ c i • z i` from adelic coefficients to the adelic points of the span of the
 vectors `z i`. -/
-noncomputable def Space.adelicCombination (z : ι → n → E) :
+noncomputable def _root_.UnitaryGroups.Space.adelicCombination (z : ι → n → E) :
     (ι → 𝔸 E) →+ V.adelicPoints (Submodule.span E (Set.range z)) :=
   .mk' (fun c : ι → 𝔸 E ↦ ⟨∑ i : ι, c i • V.vecAtPoint (z i),
       (V.mem_adelicPoints_span_range_iff z _).2 ⟨c, rfl⟩⟩)
     fun c c' ↦ Subtype.ext (by simp [add_smul, Finset.sum_add_distrib])
 
-lemma Space.continuous_adelicCombination {E n ι : Type} [Field E] [CMType E] [Fintype n]
+open UnitaryGroups.Space in
+lemma _root_.UnitaryGroups.Space.continuous_adelicCombination {E n ι : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Fintype ι] {s : n → ℤˣ} (V : Space E n s) (z : ι → n → E) :
     Continuous (V.adelicCombination z) :=
   Continuous.subtype_mk (by fun_prop) _
 
+open UnitaryGroups.Space in
 /-- Every adelic point of the span of the `z i` is an adelic combination of the `z i`. -/
-lemma Space.adelicCombination_surjective {E n ι : Type} [Field E] [CMType E] [Fintype n]
+lemma _root_.UnitaryGroups.Space.adelicCombination_surjective {E n ι : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Fintype ι] {s : n → ℤˣ} (V : Space E n s) (z : ι → n → E) :
     Function.Surjective (V.adelicCombination z) := by
   intro x
   obtain ⟨c, hc⟩ := (V.mem_adelicPoints_span_range_iff z x).1 x.prop
   exact ⟨c, Subtype.ext hc⟩
 
+open UnitaryGroups.Space in
 /-- The map `c ↦ ∑ c i • z i` carries rational coefficients to rational points of the span. -/
-lemma Space.ratVectors_le_comap_adelicCombination {E n ι : Type} [Field E] [CMType E] [Fintype n]
+lemma _root_.UnitaryGroups.Space.ratVectors_le_comap_adelicCombination {E n ι : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Fintype ι] {s : n → ℤˣ} (V : Space E n s) (z : ι → n → E) :
-    New.ratVectors E ι ≤
+    NumberFields.ratVectors E ι ≤
       (V.ratPoints (Submodule.span E (Set.range z))).comap (V.adelicCombination z) := by
   rintro _ ⟨a, rfl⟩
   refine ⟨∑ i : ι, a i • z i, (Submodule.mem_span_range_iff_exists_fun E).2 ⟨a, rfl⟩, ?_⟩
   simp [adelicCombination, LinearMap.map_smulₛₗ]
 
+open UnitaryGroups.Space in
 /-- The adelic points of a subspace `Z` of `V` modulo the rational ones form a compact group. -/
-lemma Space.compactSpace_adelicPoints_quotient {E n : Type} [Field E] [CMType E] [Fintype n]
+lemma _root_.UnitaryGroups.Space.compactSpace_adelicPoints_quotient {E n : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) (Z : Submodule E (n → E)) :
     CompactSpace (V.adelicPoints Z ⧸ V.ratPoints Z) := by
   -- For generators `z i` of `Z`, the map `c ↦ ∑ c i • z i` makes it a quotient of `𝔸 ^ m ⧸ E ^ m`.
   obtain ⟨m, z, rfl⟩ : ∃ (m : ℕ) (z : Fin m → n → E), Submodule.span E (Set.range z) = Z :=
     Submodule.fg_iff_exists_fin_generating_family.1 (IsNoetherian.noetherian Z)
   let Z : Submodule E (n → E) := Submodule.span E (Set.range z)
-  let ψ : (Fin m → 𝔸 E) ⧸ New.ratVectors E (Fin m) →+ V.adelicPoints Z ⧸ V.ratPoints Z :=
+  let ψ : (Fin m → 𝔸 E) ⧸ NumberFields.ratVectors E (Fin m) →+ V.adelicPoints Z ⧸ V.ratPoints Z :=
     QuotientAddGroup.map _ _ (V.adelicCombination z) (V.ratVectors_le_comap_adelicCombination z)
   have hψ_onto : Function.Surjective ψ :=
     (QuotientAddGroup.mk_surjective.comp (V.adelicCombination_surjective z)).of_comp
@@ -361,24 +382,26 @@ lemma Space.compactSpace_adelicPoints_quotient {E n : Type} [Field E] [CMType E]
   exact hψ_onto.compactSpace <| QuotientAddGroup.isOpenQuotientMap_mk.continuous_comp_iff.1
     (QuotientAddGroup.continuous_mk.comp (V.continuous_adelicCombination z))
 
+open UnitaryGroups.Space in
 /-- The mean of a function `F` on adelic vectors over the adelic points of a subspace `Z` of `V`
 modulo the rational ones, for the Haar probability measure of this compact group. It is meant for
 `F` periodic under the rational points. -/
-noncomputable def Space.subspaceMean (Z : Submodule E (n → E)) (F : (n → 𝔸 E) → ℂ) : ℂ :=
+noncomputable def _root_.UnitaryGroups.Space.subspaceMean (Z : Submodule E (n → E)) (F : (n → 𝔸 E) → ℂ) : ℂ :=
   haveI : CompactSpace (V.adelicPoints Z ⧸ V.ratPoints Z) := V.compactSpace_adelicPoints_quotient Z
   quotMean (V.ratPoints Z) fun x : V.adelicPoints Z ↦ F x
 
+open UnitaryGroups.Space in
 /-- The mean over the adelic points of the span of vectors `z i` may be computed in the coordinates
 `c ↦ ∑ c i • z i`, as a mean over adelic `c` modulo rational `c`, if the function is continuous and
 periodic under the rational points. -/
-lemma Space.subspaceMean_span_range {E n ι : Type} [Field E] [CMType E] [Fintype n]
+lemma _root_.UnitaryGroups.Space.subspaceMean_span_range {E n ι : Type} [Field E] [CMType E] [Fintype n]
     [DecidableEq n] [Fintype ι] {s : n → ℤˣ} (V : Space E n s) (z : ι → n → E) {F : (n → 𝔸 E) → ℂ}
     (hF : IsContPeriodic (V.ratPoints (Submodule.span E (Set.range z)))
       fun x : V.adelicPoints (Submodule.span E (Set.range z)) ↦ F x) :
     V.subspaceMean (Submodule.span E (Set.range z)) F =
-      quotMean (New.ratVectors E ι) fun c : ι → 𝔸 E ↦ F (∑ i : ι, c i • V.vecAtPoint (z i)) := by
+      quotMean (NumberFields.ratVectors E ι) fun c : ι → 𝔸 E ↦ F (∑ i : ι, c i • V.vecAtPoint (z i)) := by
   have := V.compactSpace_adelicPoints_quotient (Submodule.span E (Set.range z))
-  exact (quotMean_comp (New.ratVectors E ι) (V.adelicCombination z) hF
+  exact (quotMean_comp (NumberFields.ratVectors E ι) (V.adelicCombination z) hF
     (V.ratVectors_le_comap_adelicCombination z) (V.adelicCombination_surjective z)
     (V.continuous_adelicCombination z)).symm
 
@@ -386,9 +409,10 @@ end AdelicPoints
 
 section IsotropicShifts
 
+open UnitaryGroups.Space in
 /-- On the adelic points of an isotropic subspace `Z` of `V`, the Heisenberg operators compose
 without a cocycle. -/
-lemma Space.rho_add_of_mem_adelicPoints {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.rho_add_of_mem_adelicPoints {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {Z : Submodule E (n → E)}
     (h_iso : ∀ γ ∈ Z, ∀ η ∈ Z, star γ ⬝ᵥ V.J *ᵥ η = 0) {x y : n → 𝔸 E}
     (hx : x ∈ V.adelicPoints Z) (hy : y ∈ V.adelicPoints Z) (f : 𝒮 V) :
@@ -404,10 +428,11 @@ lemma Space.rho_add_of_mem_adelicPoints {E n : Type} [Field E] [CMType E] [WeilD
   have h_beta : (adelicHeisenberg E s).β x y = 1 := by simp [adelicHeisenberg, h_form]
   rw [V.heisenbergRep.mul, h_beta, one_smul]
 
+open UnitaryGroups.Space in
 /-- Let `Z` be an isotropic subspace of `V` and `Λ` a bounded functional that is invariant under the
 Heisenberg operators of `Z`. Then `x ↦ Λ (ϱ x f)` is continuous on the adelic points of `Z` and
 periodic under the rational ones. -/
-lemma Space.isContPeriodic_ratPoints {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.isContPeriodic_ratPoints {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {Z : Submodule E (n → E)}
     (h_iso : ∀ γ ∈ Z, ∀ η ∈ Z, star γ ⬝ᵥ V.J *ᵥ η = 0) {Λ : 𝒮 V →L[ℂ] ℂ}
     (h_inv : ∀ γ ∈ Z, ∀ f : 𝒮 V, Λ (V.ϱ (V.vecAtPoint γ) f) = Λ f) (f : 𝒮 V) :
@@ -417,17 +442,19 @@ lemma Space.isContPeriodic_ratPoints {E n : Type} [Field E] [CMType E] [WeilData
   simp only [Submodule.coe_add, rho_add_of_mem_adelicPoints h_iso y.prop x.prop]
   rw [← hy, h_inv γ hγ]
 
+open UnitaryGroups.Space in
 /-- Average a functional composed with the Heisenberg action over the adelic quotient of `Z`. -/
-noncomputable def Space.subspaceMeanFunctional {E n : Type} [Field E] [CMType E] [WeilData E]
+noncomputable def _root_.UnitaryGroups.Space.subspaceMeanFunctional {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) (Z : Submodule E (n → E))
     (Λ : 𝒮 V →L[ℂ] ℂ) : 𝒮 V →L[ℂ] ℂ :=
   letI := V.compactSpace_adelicPoints_quotient Z
   strongIntegral (Measure.addHaarMeasure ⊤) fun q : V.adelicPoints Z ⧸ V.ratPoints Z ↦
     Λ ∘L V.ϱ (q.out : V.adelicPoints Z)
 
+open UnitaryGroups.Space in
 /-- On isotropic `Z` with rationally invariant `Λ`, the averaged functional evaluates to the
 subspace mean of the Heisenberg translates. -/
-lemma Space.subspaceMeanFunctional_apply {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.subspaceMeanFunctional_apply {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {Z : Submodule E (n → E)}
     (h_iso : ∀ γ ∈ Z, ∀ η ∈ Z, star γ ⬝ᵥ V.J *ᵥ η = 0) {Λ : 𝒮 V →L[ℂ] ℂ}
     (h_inv : ∀ γ ∈ Z, ∀ f : 𝒮 V, Λ (V.ϱ (V.vecAtPoint γ) f) = Λ f) (f : 𝒮 V) :
@@ -435,10 +462,11 @@ lemma Space.subspaceMeanFunctional_apply {E n : Type} [Field E] [CMType E] [Weil
   have := V.compactSpace_adelicPoints_quotient Z
   exact strongIntegral_apply _ _ (fun v ↦ (isContPeriodic_ratPoints h_iso h_inv v).integrable_out) f
 
+open UnitaryGroups.Space in
 /-- Let `Z` be an isotropic subspace of `V`, `Λ` a bounded functional that is invariant under the
 Heisenberg operators of `Z`, and `Λ₀` the mean of `Λ ∘ ϱ x` over the adelic points `x` of `Z` modulo
 the rational ones. Then `Λ₀` is invariant under `ϱ y` for all adelic points `y` of `Z`. -/
-lemma Space.subspaceMean_rho {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.subspaceMean_rho {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} {V : Space E n s} {Z : Submodule E (n → E)}
     (h_iso : ∀ γ ∈ Z, ∀ η ∈ Z, star γ ⬝ᵥ V.J *ᵥ η = 0) {Λ Λ₀ : 𝒮 V →L[ℂ] ℂ}
     (h_inv : ∀ γ ∈ Z, ∀ f : 𝒮 V, Λ (V.ϱ (V.vecAtPoint γ) f) = Λ f)
@@ -450,9 +478,10 @@ lemma Space.subspaceMean_rho {E n : Type} [Field E] [CMType E] [WeilData E]
   simp only [h_mean, subspaceMean, h_shift]
   exact quotMean_translate (isContPeriodic_ratPoints h_iso h_inv f) ⟨y, hy⟩
 
+open UnitaryGroups.Space in
 /-- A positive integral multiplier that sends the integral lattice into the stabilizer of a
 finite Weil datum. -/
-noncomputable def Space.rhoIntegralTranslationMultiplier {E n : Type} [Field E] [CMType E] [WeilData E]
+noncomputable def _root_.UnitaryGroups.Space.rhoIntegralTranslationMultiplier {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V}
     (hf₀ : f₀ ∈ V.finitePart) : ℕ :=
   minimumCompactMultiplier E
@@ -461,8 +490,9 @@ noncomputable def Space.rhoIntegralTranslationMultiplier {E n : Type} [Field E] 
         ((fun x : n → 𝔸f E ↦ (α (E := E))⁻¹.val • x) '' stdLattice E n))
     ((V.isLocallyConstant_rho_finVec hf₀).eventually_eq 0)
 
+open UnitaryGroups.Space in
 /-- Integral finite translations at the stated multiplier fix the Weil datum. -/
-lemma Space.rhoIntegralTranslationMultiplier_spec {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.rhoIntegralTranslationMultiplier_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V}
     (hf₀ : f₀ ∈ V.finitePart) :
     let M := V.rhoIntegralTranslationMultiplier hf₀
@@ -488,12 +518,13 @@ noncomputable def realHeisenbergTranslationBound (E ι : Type) [Field E] [CMType
     [Fintype ι] (M : ℕ) (R : ℝ) : ℝ :=
   M * Fintype.card ι * R * ‖(fst (scaleIdele E).val)⁻¹‖
 
+open UnitaryGroups.Space in
 /-- Let `f₀` lie in the finite part of `𝒮 V` and let `ι` be a finite index type. There is `C` as
 follows. Let the vectors `z i` lie in the lattice at `g` with lengths at most `δ ≥ 0`
 (`latticeBall`). Then every adelic point `x` of their span has a rational translate `γ + x` such
 that `ϱ (g⁻¹ (γ + x))` acts on the data `v ⊗ f₀` (`integrated`) as a real translation of `v`
 (`realHeisenbergOp`) by a vector whose coordinates have modulus at most `C δ`. -/
-lemma Space.realHeisenbergTranslationBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.realHeisenbergTranslationBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart)
     (ι : Type) [Fintype ι] :
     let C := realHeisenbergTranslationBound E ι (V.rhoIntegralTranslationMultiplier hf₀)
@@ -545,18 +576,21 @@ lemma Space.realHeisenbergTranslationBound_spec {E n : Type} [Field E] [CMType E
     realCoord (M • u), h_size, fun v ↦ ?_⟩
   rw [h_point, rho_integrated_realCoord, h_fix u hu_int]
 
+open UnitaryGroups.Space in
 /-- The Heisenberg operator of `x` passes through the Weil operator `ω g` as that of `g⁻¹ x`. -/
-lemma Space.rho_omega {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
+lemma _root_.UnitaryGroups.Space.rho_omega {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
     {s : n → ℤˣ} (V : Space E n s) (g : G E s) (x : n → 𝔸 E) (f : 𝒮 V) :
     V.ϱ x (V.ω g f) = V.ω g (V.ϱ (g⁻¹.adeleMatrix *ᵥ x) f) := by
   rw [omega_rho, mulVec_mulVec, ← adeleMatrix_mul, mul_inv_cancel, adeleMatrix_one, one_mulVec]
 
+open UnitaryGroups.Space in
 /-- The operator-norm bound from a real translation bound and a Fock moment. -/
-noncomputable def Space.heisenbergDifferenceBound {E n : Type} [Field E] [CMType E] [WeilData E]
+noncomputable def _root_.UnitaryGroups.Space.heisenbergDifferenceBound {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
     (f₀ : 𝒮 V) (l : ℕ) (translationBound : ℝ) : ℝ :=
   heisenbergMomentBound (realSigns E s) l * ‖V.integrated.flip f₀‖ * translationBound ^ l
 
+open UnitaryGroups.Space in
 /-- Differencing along short isotropic vectors. Let `f₀` lie in the finite part of `𝒮 V`, let `l` be
 a natural number and `ι` a finite index type. There is `C` as follows. Let the vectors `z i` of the
 lattice at `g` have lengths at most `δ ≥ 0` and span an isotropic subspace `Z`. Let `Λ` be a bounded
@@ -564,7 +598,7 @@ functional that is invariant under the Heisenberg operators `ϱ` of `Z`. Suppose
 a bound for the differences `‖Λ (ω g f) - Λ (ϱ x (ω g f))‖` at all adelic points `x` of `Z` bounds
 `‖Λ (ω g f)‖`. Then `‖Λ (ω g (v ⊗ f₀))‖ ≤ C ‖Λ ∘ ω g‖ δ ^ l ‖v‖_l` for all `v` whose moment `‖v‖_l`
 (`fockMoment`) is finite. Here `v ⊗ f₀` is `V.integrated v f₀`. -/
-lemma Space.heisenbergDifferenceBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
+lemma _root_.UnitaryGroups.Space.heisenbergDifferenceBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart)
     (l : ℕ) (ι : Type) [Fintype ι] :
     let C₀ := realHeisenbergTranslationBound E ι (V.rhoIntegralTranslationMultiplier hf₀)
@@ -614,14 +648,16 @@ lemma Space.heisenbergDifferenceBound_spec {E n : Type} [Field E] [CMType E] [We
       change _ = C * ‖J‖ * C₀ ^ l * ‖L‖ * δ ^ l * (fockMoment l v).toReal
       ring
 
+open UnitaryGroups.Space in
 /-- The bound for subtracting the mean is twice the differencing bound. -/
-noncomputable def Space.heisenbergSubspaceMeanBound {E n : Type} [Field E] [CMType E] [WeilData E]
+noncomputable def _root_.UnitaryGroups.Space.heisenbergSubspaceMeanBound {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
     {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart) (l : ℕ) (ι : Type) [Fintype ι] : ℝ :=
   2 * V.heisenbergDifferenceBound f₀ l
     (realHeisenbergTranslationBound E ι (V.rhoIntegralTranslationMultiplier hf₀)
       (adeleReductionRadius E))
 
+open UnitaryGroups.Space in
 /-- Let `f₀` lie in the finite part of `𝒮 V`, let `l` be a natural number and `ι` a finite index
 type. There is `C` as follows. Let `g` be an adelic point of the unitary group, `δ ≥ 0`, and let the
 vectors `z i` of the lattice at `g` have lengths at most `δ` (`latticeBall`) and span an isotropic
@@ -630,7 +666,7 @@ operators `ϱ` of `Z`, and `Λ₀` the mean of `Λ ∘ ϱ x` over the adelic poi
 rational ones (as given by `subspaceMeanFunctional_apply`). Then `‖(Λ - Λ₀) (ω g (v ⊗ f₀))‖ ≤ C ‖Λ ∘ ω g‖
 δ ^ l ‖v‖_l` for all `v` in Fock space whose moment `‖v‖_l` (`fockMoment`) is finite. Here `ω` is
 the Weil representation and `v ⊗ f₀` is `V.integrated v f₀`. -/
-theorem Space.heisenbergSubspaceMeanBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
+theorem _root_.UnitaryGroups.Space.heisenbergSubspaceMeanBound_spec {E n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s) {f₀ : 𝒮 V} (hf₀ : f₀ ∈ V.finitePart)
     (l : ℕ) (ι : Type) [Fintype ι] :
     0 ≤ V.heisenbergSubspaceMeanBound hf₀ l ι ∧
@@ -686,6 +722,6 @@ end IsotropicShifts
 
 end KernelDecay
 
-end New
+end Weil
 
 end

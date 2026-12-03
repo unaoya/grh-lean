@@ -9,21 +9,21 @@
 
 | Lib の定理 | モジュール | 閉包 | 使う New の宣言 |
 |---|---:|---:|---:|
-| `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | AutomorphicTheory.ThetaFunction.JetNormalForm | 3025 | `hasNormalForm_jetSeries_atRoot` |
-| `Parameters.norm_iota_periodFactor_eq_one` | AutomorphicTheory.ThetaFunction.JetScale.Periods | 1824 | `hasNormalForm_jetSeries_atRoot` |
-| `Parameters.isIntegralAbove_of_finiteImage_mem` | AutomorphicTheory.ThetaFunction.JetNormalForm | 1252 | `hasNormalForm_jetSeries_atRoot` |
-| `Parameters.hasNormalForm_atRoot` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 1085 | `hasNormalForm_jetSeries_atRoot` |
-| `Space.jetSeries_mul_eq_rescale` | AutomorphicTheory.ThetaFunction.SpaceTheta.JetLines | 949 | `hasNormalForm_jetSeries_atRoot` |
-| `CMLattice.scaledFormalSeries_spec` | AutomorphicTheory.ThetaFunction.CM.FormalGroup.FormalParameter | 673 | `hasNormalForm_jetSeries_atRoot` |
-| `HasNormalForm.rescale` | AutomorphicTheory.ThetaFunction.General.CouplingNormalForm | 26 | `hasNormalForm_jetSeries_atRoot` |
-| `Parameters.chiK_eq_one_of_dvd` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 19 | `hasNormalForm_jetSeries_atRoot` |
-| `Parameters.instNumberFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 12 | `hasNormalForm_jetSeries_atRoot` |
-| `Parameters.instPrimeSevenModEight` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 7 | `hasNormalForm_jetSeries_atRoot` |
-| `CMType.toNumberField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 3 | `hasNormalForm_jetSeries_atRoot` |
-| `PrimeSevenModEight.toFact` | NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticField | 2 | `hasNormalForm_jetSeries_atRoot` |
-| `map_rescale` | AutomorphicTheory.ThetaFunction.General.LinearSubstitution | 1 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | AutomorphicTheory.ThetaFunction.JetNormalForm | 3025 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.norm_iota_periodFactor_eq_one` | AutomorphicTheory.ThetaFunction.JetScale.Periods | 1824 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.isIntegralAbove_of_finiteImage_mem` | AutomorphicTheory.ThetaFunction.JetNormalForm | 1252 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.hasNormalForm_atRoot` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 1085 | `hasNormalForm_jetSeries_atRoot` |
+| `UnitaryGroups.Space.jetSeries_mul_eq_rescale` | AutomorphicTheory.ThetaFunction.SpaceTheta.JetLines | 949 | `hasNormalForm_jetSeries_atRoot` |
+| `ThetaFunction.CMLattice.scaledFormalSeries_spec` | AutomorphicTheory.ThetaFunction.CM.FormalGroup.FormalParameter | 673 | `hasNormalForm_jetSeries_atRoot` |
+| `ThetaFunction.HasNormalForm.rescale` | AutomorphicTheory.ThetaFunction.General.CouplingNormalForm | 26 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.chiK_eq_one_of_dvd` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 19 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.instNumberFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 12 | `hasNormalForm_jetSeries_atRoot` |
+| `CyclotomicTower.Parameters.instPrimeSevenModEight` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 7 | `hasNormalForm_jetSeries_atRoot` |
+| `NumberFields.CMType.toNumberField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 3 | `hasNormalForm_jetSeries_atRoot` |
+| `NumberFields.PrimeSevenModEight.toFact` | NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticField | 2 | `hasNormalForm_jetSeries_atRoot` |
+| `ThetaFunction.map_rescale` | AutomorphicTheory.ThetaFunction.General.LinearSubstitution | 1 | `hasNormalForm_jetSeries_atRoot` |
 
-辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（AutomorphicTheory.ThetaFunction.JetNormalForm:23）の閉包：New の宣言 1、Lib の宣言 3025。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
+辞書 `CyclotomicTower.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（AutomorphicTheory.ThetaFunction.JetNormalForm:28）の閉包：New の宣言 1、Lib の宣言 3025。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
 
 | 宣言 | 辞書の閉包 | 正規形を持つことの閉包 |
 |---|---:|---:|

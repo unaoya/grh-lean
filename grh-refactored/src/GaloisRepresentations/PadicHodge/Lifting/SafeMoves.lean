@@ -7,35 +7,35 @@ public import GaloisRepresentations.PadicHodge.Lifting.SidePoints
 
 This file concerns two sides of a Kummer chart with a pairing `P` modulo `p ^ m`. From numerical
 conditions on orders it derives safe moves. It then walks along Frobenius orbits to derive the
-condition `New.Lift.Pairing.IsScaledCupCoboundary`. It shows that at plain cuts deep enough standard
+condition `PadicHodge.Lift.Pairing.IsScaledCupCoboundary`. It shows that at plain cuts deep enough standard
 points are stops, and it sorts jumps in the windows into sides that are down or up.
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.PairingSide.SidePairing.isSafe_of_orders`: for `w`, `y` over `0`, the
-  pairs `(z τ w, y)` and `(w, z τ y)` are safe (`New.Lift.Pairing.IsSafe`) if the orders of `w`, `y`
-  and a point of the Tate dual side `New.Lift.Pairing.tateDualSide` add up to a positive number.
-* `New.Lift.KummerChart.PairingSide.SidePairing.isSafeMoveFst_of_killsCokernel`,
-  `New.Lift.KummerChart.PairingSide.SidePairing.isSafeMoveSnd_of_killsCokernel`: the rule. A move is
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isSafe_of_orders`: for `w`, `y` over `0`, the
+  pairs `(z τ w, y)` and `(w, z τ y)` are safe (`PadicHodge.Lift.Pairing.IsSafe`) if the orders of `w`, `y`
+  and a point of the Tate dual side `PadicHodge.Lift.Pairing.tateDualSide` add up to a positive number.
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isSafeMoveFst_of_killsCokernel`,
+  `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isSafeMoveSnd_of_killsCokernel`: the rule. A move is
   safe if a power of `p` times a power of `E` kills the cokernel of the Tate dual side and the
   orders of the move and the depth of the point at rest add up to at least `ruleBound`.
-* `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_stops`: the walk. Standard
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_stops`: the walk. Standard
   points at the cuts are carried along by Frobenius; at each cut one side moves to a stop, rests
   there while the other side moves, and goes on to its own point.
-* `New.Lift.KummerChart.PairingSide.SidePairing.mem_stopPoints_and_isSafeMoveSnd`,
-  `New.Lift.KummerChart.PairingSide.SidePairing.mem_stopPoints_and_isSafeMoveFst`: at a plain
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.mem_stopPoints_and_isSafeMoveSnd`,
+  `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.mem_stopPoints_and_isSafeMoveFst`: at a plain
   cut, where one side is down and the other is up, a deep enough standard point is a stop.
 
 Notions from other files:
-* `New.Lift.KummerChart.PairingSide`: lattices Y and C with an O-linear map `cocycleMap` from C to
+* `PadicHodge.Lift.KummerChart.PairingSide`: lattices Y and C with an O-linear map `cocycleMap` from C to
   the crystalline cocycles of Y, and for each letter a finite set of jumps that contains 0.
-* `New.Lift.Pairing`: a pairing of Y and L modulo p^m, that is, an O-linear ψ: Y ⊗ L → O(1) with
+* `PadicHodge.Lift.Pairing`: a pairing of Y and L modulo p^m, that is, an O-linear ψ: Y ⊗ L → O(1) with
   gψ − ψ = p^m c(g) for a crystalline cocycle c, and a Z_p-linear f: O → Z_p.
-* `New.Lift.KummerChart.PairingSide.pointsOver`: points of the extension over `p ^ e c`, with
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver`: points of the extension over `p ^ e c`, with
   exponents and a depth.
-* `New.Lift.KummerChart.PairingSide.stopPoints`: the points over `p ^ e c` with the exponents
+* `PadicHodge.Lift.KummerChart.PairingSide.stopPoints`: the points over `p ^ e c` with the exponents
   `stopOrders η l` of a stop, where one side rests while the other side moves.
-* `New.Lift.KummerChart.PairingSide.ruleBound`: the least sum of the orders of a move and the depth
+* `PadicHodge.Lift.KummerChart.PairingSide.ruleBound`: the least sum of the orders of a move and the depth
   of the point at rest that the rule for `l` allows.
 
 ## Relation to the literature
@@ -55,11 +55,14 @@ crystalline representations, 2011.
 The file `GaloisRepresentations.PadicHodge.Lifting.CutExponentBounds` applies the walk to two choices of cuts.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 open Period Submodule FrobGroup Module Finset JumpLattice Pairing Equiv Fintype LinearMap Algebra
 
@@ -845,6 +848,6 @@ lemma neg_le_jump_of_fitsWindows {η β V : ℕ} {σ : ℤˣ} (hU : FitsWindows 
 
 end PairingSide
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart
 
 end

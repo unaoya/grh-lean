@@ -8,25 +8,25 @@ public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCo
 The perfect projective line on p-adic tests S is a model on which classes on ℙ¹ are computed. Its
 two discs are represented in the tilt S^♭ by O^♭[ℚ≥0], and its torus by O^♭[ℚ].
 
-* `New.Variety.PerfectLine.gluing`: the gluing map ℤ[torus ⊔ point] → ℤ[two discs]; it is injective
+* `Existence.Variety.PerfectLine.gluing`: the gluing map ℤ[torus ⊔ point] → ℤ[two discs]; it is injective
   (a monomorphism). Its cokernel plays the role of the perfect line with the point ∞ killed.
-* `New.Variety.PerfectLine.oneSub_comp_gluing`: the operators 1 − (T^s ↦ χ(s) T^s) commute with the
+* `Existence.Variety.PerfectLine.oneSub_comp_gluing`: the operators 1 − (T^s ↦ χ(s) T^s) commute with the
   gluing map.
-* `New.Variety.PerfectLine.isCohomEquiv_gluing_tilt`,
-  `New.Variety.PerfectLine.isCohomEquiv_gluing_generic`: over each test c the gluing map induces
+* `Existence.Variety.PerfectLine.isCohomEquiv_gluing_tilt`,
+  `Existence.Variety.PerfectLine.isCohomEquiv_gluing_generic`: over each test c the gluing map induces
   bijections on cohomology. This holds for coefficients G(S^♭), where G is built from an O^♭-module
   N and is assumed acyclic on perfect rings. It also holds for S[1/p].
-* `New.Variety.PerfectLine.subsingleton_H_cokernel_gluing`: then M ⊗ cokernel has no cohomology, for
+* `Existence.Variety.PerfectLine.subsingleton_H_cokernel_gluing`: then M ⊗ cokernel has no cohomology, for
   every M with flat values.
 
 Idea: all cohomology is in degree 0, where the map is the splitting of a Laurent polynomial into two
-parts according to the sign of the exponent. `New.Period.OFlat` is O^♭, the tilt of the ring of
+parts according to the sign of the exponent. `PadicHodge.Period.OFlat` is O^♭, the tilt of the ring of
 integers O_C of ℂ_p.
 
 Notions from other files:
-* `New.Variety.PadicTest`: A p-adic test: a non-empty family of cells (`New.Variety.IsCell`) with a
+* `Existence.Variety.PadicTest`: A p-adic test: a non-empty family of cells (`Existence.Variety.IsCell`) with a
   ring map from O_C to their product.
-* `New.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
+* `Existence.Variety.freeAb`: The functor sending a set-valued functor Y to Z[Y], whose value at A is the
   free abelian group on Y(A). ℤ[Y] has flat base change (`HasFlatBaseChange`) when tensoring by a
   flat module M commutes with its cohomology with module coefficients.
 
@@ -35,13 +35,16 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.Cohomology.ProjectiveLine.ConstantLineFormula` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 open CategoryTheory Function AddMonoidAlgebra Period MonoidalCategory PadicTest NNRat
 open CommAlgCat hiding of
@@ -520,6 +523,6 @@ lemma subsingleton_H_cokernel_gluing {F : AbFunctor PadicTest}
 
 end PerfectLine
 
-end New.Variety
+end Existence.Variety
 
 end

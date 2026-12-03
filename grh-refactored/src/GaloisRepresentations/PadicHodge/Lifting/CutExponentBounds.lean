@@ -7,48 +7,48 @@ public import GaloisRepresentations.PadicHodge.Lifting.CutLatticeBounds
 
 This file concerns two paired sides `S`, `S'` over a Kummer chart, whose distinguished element is
 written `E`. Letters `i : k.Letter` are permuted by Frobenius `k.letterFrob`. The jumps
-`S.jumpSet i`, `S'.jumpSet i` lie in `[-η, η] ∪ ∓ε i • [β i, β i + V]` (`New.Lift.FitsWindows`),
+`S.jumpSet i`, `S'.jumpSet i` lie in `[-η, η] ∪ ∓ε i • [β i, β i + V]` (`PadicHodge.Lift.FitsWindows`),
 with opposite far windows, and `V + 4η ≤ W`. A cut a bounded number of letters back from each
-letter then gives the bound for the exponent in `New.Lift.Pairing.IsScaledCupCoboundary`; two
+letter then gives the bound for the exponent in `PadicHodge.Lift.Pairing.IsScaledCupCoboundary`; two
 choices of cuts treat the cases of two sizes of far windows: one where the thick letters, those
 with the larger size, are sparse, and one where they form any pattern.
 
 ## Main definitions and results
 
-* `New.Lift.KummerChart.PairingSide.killsCokernel_of_isKillingCut`: at a cut `i`, `p ^ κ * E ^ s i`
+* `PadicHodge.Lift.KummerChart.PairingSide.killsCokernel_of_isKillingCut`: at a cut `i`, `p ^ κ * E ^ s i`
   kills the cokernel.
-* `New.Lift.KummerChart.PairingSide.SidePairing.exists_stop_of_hasSignBefore`,
-  `New.Lift.KummerChart.PairingSide.SidePairing.exists_stop_of_isLongGap`: the stop of the walk at a
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.exists_stop_of_hasSignBefore`,
+  `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.exists_stop_of_isLongGap`: the stop of the walk at a
   plain cut and at a cut with a long gap.
-* `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_cut_windows`: the scheme.
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_of_cut_windows`: the scheme.
   It derives the bound from a cut 1 to `2J + 1` letters back from each letter.
-* `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_sparse_thick`,
-  `New.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_any_pattern`: two choices of
+* `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_sparse_thick`,
+  `PadicHodge.Lift.KummerChart.PairingSide.SidePairing.isScaledCupCoboundary_any_pattern`: two choices of
   cuts and constants.
 
 Notions from other files:
-* `New.Lift.KummerChart`: a ring `k.S` = Λ⟦z⟧ in A_inf, where Λ = `WittFq k.f` = W(𝔽_{p^f}), and a
+* `PadicHodge.Lift.KummerChart`: a ring `k.S` = Λ⟦z⟧ in A_inf, where Λ = `WittFq k.f` = W(𝔽_{p^f}), and a
   subgroup Γ' of Γ of index prime to p that fixes Λ. It is unramified (`IsUnramified`) if E = z + p
   and the ramification index `k.e` is 1. The number `k.differentBound` is 0 if `k.e = 1` and
   v_p(e) + 1 otherwise.
-* `New.Lift.KummerChart.Coeffs`: a ring of coefficients O, a finite free Z_p-algebra with an element
+* `PadicHodge.Lift.KummerChart.Coeffs`: a ring of coefficients O, a finite free Z_p-algebra with an element
   ζ such that ζ^{p^f−1} = 1; ζ cuts out the letters.
-* `New.Lift.KummerChart.Letter`: the letters of a Kummer chart, that is, the multiplicative group of
+* `PadicHodge.Lift.KummerChart.Letter`: the letters of a Kummer chart, that is, the multiplicative group of
   the field with p^f elements in the tilt of the ring of integers of C_p; `i.stepBack a` is the
   letter `a` Frobenius steps back.
-* `New.Lift.KummerChart.PairingSide`, `New.Lift.KummerChart.PairingSide.KillsCokernel`: one side
+* `PadicHodge.Lift.KummerChart.PairingSide`, `PadicHodge.Lift.KummerChart.PairingSide.KillsCokernel`: one side
   of a pairing: lattices Y and C (`paramLattice`), an O-linear map `cocycleMap` from C to the
   crystalline cocycles Z_f(Y), and for each letter a finite set of integers that contains 0, the
   jumps. The extension `extensionLattice` of C by Y maps by `projTrivial` to `trivialLattice`, the
   lattice C with trivial action. `KillsCokernel`: `p ^ κ * E ^ s` multiplies the part of A_inf ⊗ C
   at a letter into the image of the standard module of level 0 of the extension.
-* `New.Lift.KummerChart.PairingSide.pointsOver`: `S.pointsOver c i e o d` is the set of the vectors
+* `PadicHodge.Lift.KummerChart.PairingSide.pointsOver`: `S.pointsOver c i e o d` is the set of the vectors
   `x` of the Kisin module of the extension, with all φ^a E inverted, that lie over `p ^ e c` at `i`,
   have the orders `o` and have the depth `d`: every `g • x - x` with `g` in Γ' has exponents `d`.
-* `New.Lift.raisedOrdersAtZero`: the orders `raisedOrdersAtZero t` are `-u` on the jump `u`, raised
+* `PadicHodge.Lift.raisedOrdersAtZero`: the orders `raisedOrdersAtZero t` are `-u` on the jump `u`, raised
   by `t` at E. The vectors with orders `raisedOrdersAtZero (-s)` have a pole of order at most `s` at
   E.
-* `New.Lift.Pairing.IsSafeMoveFst`, `New.Lift.Pairing.IsSafeMoveSnd`: one side moves by a vector
+* `PadicHodge.Lift.Pairing.IsSafeMoveFst`, `PadicHodge.Lift.Pairing.IsSafeMoveSnd`: one side moves by a vector
   while the other rests at a point `x`. The move is safe for `κ` if, for all `g` in Γ', `p ^ κ`
   times the pairing of `g • x - x` with the move (for the second side, with `g` times the move) lies
   in the image of W(𝔪^♭).
@@ -67,9 +67,23 @@ Gao–Liu, Integral filtered Sen theory and applications, 2024; Iovita–Marmora
 finite Bloch–Kato cohomology, 2015; Y. Min, Congruences of first syntomic cohomology groups, 2026.
 -/
 
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge ThetaFunction UnitaryGroups
+
+namespace PadicHodge.Lift
+end PadicHodge.Lift
+namespace PadicHodge.Lift.KummerChart
+end PadicHodge.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart.IsUnramified
+end PadicHodge.Lift.KummerChart.IsUnramified
+namespace PadicHodge.Lift.KummerChart.Letter
+end PadicHodge.Lift.KummerChart.Letter
+namespace PadicHodge.Lift.KummerChart.Letter.IsNearestCut
+end PadicHodge.Lift.KummerChart.Letter.IsNearestCut
+
 @[expose] public section
 
-namespace New.Lift.KummerChart
+namespace PadicHodge.Lift.KummerChart
+open ClassField.Lift NumberFields.Lift
 
 section SparseThickLetters
 
@@ -81,6 +95,7 @@ namespace PairingSide
 
 variable {O : k.Coeffs} {S S' : PairingSide O}
 
+open ClassField.Lift NumberFields.Lift in
 /-- The size conditions `CutSizes` of the scheme of cuts (letters at which the exponent bound is
 anchored) with all shifts `0`, for far windows of the jumps that start at `β i ≤ max b W` at each
 letter `i`. They ask that the cost `X` of a level dominate `n`, `log_p (2 b)`, `W` and `G`, that
@@ -91,7 +106,7 @@ most `(p - 1) n`, `(p - 3) s₀` (if `p ≥ 5`) and `p ^ (J + 1) δ`. Let `8 e �
 `d = k.differentBound` is `0` if `e = 1` and `v_p(e) + 1` otherwise. Then the conditions hold with
 `κ = 12 ((J + 1) X + δ) + 1`, with `b + W` in place of `b`, with `n = G = 2 W` and with
 `s₀ = ⌊(b + 2 W) / (p - 3)⌋ + 1`. -/
-lemma _root_.New.Lift.KummerChart.cutSizes_zero_shift {β : k.Letter → ℕ} {W X δ b J : ℕ}
+lemma _root_.PadicHodge.Lift.KummerChart.cutSizes_zero_shift {β : k.Letter → ℕ} {W X δ b J : ℕ}
     (hβ_le : ∀ i : k.Letter, β i ≤ max b W)
     (h_ram : 8 * k.e ≤ p ^ (J + 1)) (h_depth : k.e * (2 * (b + W)) ≤ p ^ (J + 1) * δ)
     (hX : 4 * (J + 1 + k.differentBound) * W + p.log (2 * (b + W)) ≤ X) :
@@ -110,12 +125,14 @@ lemma _root_.New.Lift.KummerChart.cutSizes_zero_shift {β : k.Letter → ℕ} {W
       _ ≤ b + 2 * W := by omega
       _ ≤ (p - 3) * ((b + 2 * W) / (p - 3) + 1) := (Nat.lt_mul_div_succ _ (by omega)).le
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.IsUnramified in
 /-- On an unramified chart the ramification index `k.e` is `1`, so `8 e ≤ p ^ 2` if `p ≥ 3`. -/
-lemma _root_.New.Lift.KummerChart.IsUnramified.eight_mul_e_le_sq (hk : k.IsUnramified)
+lemma _root_.PadicHodge.Lift.KummerChart.IsUnramified.eight_mul_e_le_sq (hk : k.IsUnramified)
     (hp : 3 ≤ p) : 8 * k.e ≤ p ^ 2 := by
   calc 8 * k.e ≤ 3 ^ 2 := by simp [hk.right.1]
     _ ≤ p ^ 2 := pow_le_pow_left' hp 2
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter in
 /-- Let the far windows `± [β i, β i + V]` start at `b` at the b-letters, or thick letters (those
 with `T`), and at `G` at the others, the thin ones, where `η ≥ 1` and `G + V ≤ η`. Among the letters
 `i.stepBack r` with `r < l`, let only those with `r = 0` or `r + (J + 1) = l` be possibly thick. Let
@@ -125,7 +142,7 @@ or below `η` (`HasSignBefore`), or there is a long gap among them: the pivot is
 `i.stepBack l`, its window starts beyond `s₀ + ω (1 + ⋯ + p ^ J)` and the others have the opposite
 sign or small windows (`IsLongGap` with all shifts `0`, `s₀ = ⌊(b + 10 η) / (p - 3)⌋ + 1` and
 `ω = η`). -/
-lemma _root_.New.Lift.KummerChart.Letter.signBefore_zero_or_longGap_sub {T : k.Letter → Prop}
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.signBefore_zero_or_longGap_sub {T : k.Letter → Prop}
     {ε : k.Letter → ℤˣ} {β : k.Letter → ℕ} {η V b J G : ℕ} {i : k.Letter} {l : ℕ} (hη : 1 ≤ η)
     (hβ_thick : ∀ i : k.Letter, T i → β i = b) (hβ_thin : ∀ i : k.Letter, ¬T i → β i = G)
     (hG : G + V ≤ η)
@@ -174,9 +191,10 @@ lemma _root_.New.Lift.KummerChart.Letter.signBefore_zero_or_longGap_sub {T : k.L
   · exact .inl ht_sign.symm
   · exact .inr (h_small a ha ha_ne ha_pos)
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter in
 /-- Suppose that no three letters with `T` follow one another with both gaps between `1` and `J`.
 Then some letter `i.stepBack l` with `0 < l ≤ 2 * J + 1` is followed by `J` letters without `T`. -/
-lemma _root_.New.Lift.KummerChart.Letter.exists_stepBack_hasThinSuccessors {T : k.Letter → Prop}
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.exists_stepBack_hasThinSuccessors {T : k.Letter → Prop}
     [DecidablePred T] {J : ℕ}
     (h_sparse : ∀ i : k.Letter, ∀ s ∈ Icc 1 J, ∀ t ∈ Icc 1 J,
       T i → T ((k.letterFrob ^ s) i) → ¬T ((k.letterFrob ^ (s + t)) i)) (i : k.Letter) :
@@ -202,11 +220,12 @@ lemma _root_.New.Lift.KummerChart.Letter.exists_stepBack_hasThinSuccessors {T : 
   obtain ⟨l, hl⟩ := h_nonempty
   exact ⟨l, h_mem.mp hl⟩
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter PadicHodge.Lift.KummerChart.Letter.IsNearestCut in
 /-- Suppose that no three letters with `T` follow one another with both gaps between `1` and `J`.
 Let `i.stepBack l` be the nearest letter before `i` that is followed by `J` letters without `T`.
 Then a letter `i.stepBack r` with `T` and `r < l` is `i` itself or lies `J + 1` steps after
 `i.stepBack l`. -/
-lemma _root_.New.Lift.KummerChart.Letter.IsNearestCut.eq_zero_or_add_eq_of_hasThinSuccessors
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.IsNearestCut.eq_zero_or_add_eq_of_hasThinSuccessors
     {T : k.Letter → Prop} {J l r : ℕ} {i : k.Letter}
     (h_nearest : i.IsNearestCut (fun i' : k.Letter ↦ i'.HasThinSuccessors T J) l)
     (h_sparse : ∀ i : k.Letter, ∀ s ∈ Icc 1 J, ∀ t ∈ Icc 1 J,
@@ -284,13 +303,14 @@ lemma SidePairing.isScaledCupCoboundary_sparse_thick {T : k.Letter → Prop} [De
   exact h.isScaledCupCoboundary_of_cut_windows hη hW hU hU' h_sizes (fun _ ↦ h_width) h_killing
     (Letter.exists_stepBack_hasThinSuccessors h_sparse) h_gap h_exponent c c'
 
+open ClassField.Lift NumberFields.Lift in
 /-- The size conditions `CutSizes` of the scheme of cuts with `J = 1`, on an unramified chart with
 `p ≥ 7`. Here `β i` is the start of the far window of the jumps at the letter `i` and `s i` its
 shift, the pole order at `E` allowed if `i` is a cut; let `β i ≤ b` and `s i ≤ ⌊b / p⌋ - 7 K`. Let
 `b < K p ^ 2`, `2 G < K p` and `W ≤ K`. Then they hold with the costs
 `X = 3 K + ⌊log_p (2 (b + W))⌋` and `δ = 4 K`, with `κ = 12 (2 X + δ) + 1`, `n = K` and
 `s₀ = ⌊b / p⌋ + 12 K`, and with `b + W` and `G + W` in place of `b` and `G`. -/
-lemma _root_.New.Lift.KummerChart.cutSizes_of_isUnramified {s β : k.Letter → ℕ} {W b G K : ℕ}
+lemma _root_.PadicHodge.Lift.KummerChart.cutSizes_of_isUnramified {s β : k.Letter → ℕ} {W b G K : ℕ}
     (hk : k.IsUnramified) (hp : 7 ≤ p)
     (hβ_le : ∀ i : k.Letter, β i ≤ b) (hs_le : ∀ i : k.Letter, s i ≤ b / p - 7 * K)
     (hbK : b < K * p ^ 2) (hGK : 2 * G < K * p) (hWK : W ≤ K) :
@@ -329,13 +349,14 @@ lemma _root_.New.Lift.KummerChart.cutSizes_of_isUnramified {s β : k.Letter → 
         grw [hβ_le i]
         omega }
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter in
 /-- A long gap of length `2`, on an unramified chart with `p ≥ 7`. Let the far window of the jumps,
 of width `V` beside the low window `[-η, η]`, start at `b` at `i`, and at `G` with
 `G + 7 K ≤ ⌊b / p⌋` at the letter before `i`, which has the opposite sign; let `s`, the shift, be
 `0` at the letter two steps back. If `b < K p ^ 2` and `V + 4 η ≤ W ≤ K`, then the gap is long with
 `J = 1`, `s₀ = ⌊b / p⌋ + 12 K` and `ω = G + W`: the windows before `i` end at or below `ω`, and `b`
 exceeds `s₀ + ω (1 + p)`. -/
-lemma _root_.New.Lift.KummerChart.Letter.isLongGap_two_zero {ε : k.Letter → ℤˣ}
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.isLongGap_two_zero {ε : k.Letter → ℤˣ}
     {s β : k.Letter → ℕ} {η V W b G K : ℕ} (hk : k.IsUnramified) (hp : 7 ≤ p)
     {i : k.Letter} (hβ_pivot : β i = b) (hβ_prev : β (i.stepBack 1) = G)
     (h_shift : s (i.stepBack 2) = 0) (h_sign : ε (i.stepBack 1) ≠ ε (i.stepBack 0))
@@ -359,15 +380,17 @@ lemma _root_.New.Lift.KummerChart.Letter.isLongGap_two_zero {ε : k.Letter → �
       low_le := by omega
       far_le a ha ha_pos := by grind [h_prev a ha ha_pos.ne'] }
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter in
 /-- Frobenius sends the letter `a + 1` steps before `i` to the letter `a` steps before `i`. -/
-lemma _root_.New.Lift.KummerChart.Letter.letterFrob_stepBack_succ (i : k.Letter) (a : ℕ) :
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.letterFrob_stepBack_succ (i : k.Letter) (a : ℕ) :
     k.letterFrob (i.stepBack (a + 1)) = i.stepBack a := by
   simp [pow_succ]
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter in
 /-- Suppose `cut` holds at every letter `i` with `T i` and at every letter `i` with
 `¬T (k.letterFrob i)`, where `k.letterFrob` sends a letter `x` to `x ^ p`. Then `cut (i.stepBack 1)`
 or `cut (i.stepBack 2)` holds, that is, `cut` holds at one of the two letters before `i`. -/
-lemma _root_.New.Lift.KummerChart.Letter.cut_stepBack_one_or_two {cut T : k.Letter → Prop}
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.cut_stepBack_one_or_two {cut T : k.Letter → Prop}
     (h_cut_thick : ∀ i : k.Letter, T i → cut i)
     (h_cut_thin : ∀ i : k.Letter, ¬T (k.letterFrob i) → cut i) (i : k.Letter) :
     cut (i.stepBack 1) ∨ cut (i.stepBack 2) := by
@@ -375,6 +398,7 @@ lemma _root_.New.Lift.KummerChart.Letter.cut_stepBack_one_or_two {cut T : k.Lett
   · exact .inl (h_cut_thick _ h_thick)
   · exact .inr (h_cut_thin _ (by rwa [i.letterFrob_stepBack_succ 1]))
 
+open ClassField.Lift NumberFields.Lift PadicHodge.Lift.KummerChart.Letter PadicHodge.Lift.KummerChart.Letter.IsNearestCut in
 /-- On an unramified chart with `p ≥ 7`, let the far windows start at `b` at the b-letters (those
 with `T`) and at `G` at the others, the thin ones. Let the shifts be at most `⌊b / p⌋ - 7 K`, and
 `0` at the letters with a thin successor, where `0 < G`, `b < K p ^ 2` and `V + 4 η ≤ W ≤ K`. The
@@ -384,7 +408,7 @@ each of the `l` letters after it has the sign of `i` or a far window that ends a
 (`HasSignBefore`), or there is a long gap with pivot `i` (pivot index `0`): its window starts beyond
 `s₀ + ω (1 + p)`, for `s₀ = ⌊b / p⌋ + 12 K` and `ω = G + W`, and the letter before has the opposite
 sign. -/
-lemma _root_.New.Lift.KummerChart.Letter.IsNearestCut.hasSignBefore_or_isLongGap_of_two_sizes
+lemma _root_.PadicHodge.Lift.KummerChart.Letter.IsNearestCut.hasSignBefore_or_isLongGap_of_two_sizes
     {T : k.Letter → Prop} {ε : k.Letter → ℤˣ} {s β : k.Letter → ℕ} {η V W b G K : ℕ}
     {i : k.Letter} {l : ℕ} (h_nearest : i.IsNearestCut (fun i' : k.Letter ↦ s i' < β i') l)
     (hk : k.IsUnramified) (hp : 7 ≤ p) (hβ_thick : ∀ i : k.Letter, T i → β i = b)
@@ -486,4 +510,4 @@ end PairingSide
 
 end SparseThickLetters
 
-end New.Lift.KummerChart
+end PadicHodge.Lift.KummerChart

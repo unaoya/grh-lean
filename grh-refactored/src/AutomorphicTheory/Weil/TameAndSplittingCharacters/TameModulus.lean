@@ -9,40 +9,49 @@ public import AutomorphicTheory.Weil.DualPair.KernelLaws
 # Characters on determinants, local values and characters tame for a modulus
 
 This file evaluates characters of U(1)(𝔸), the norm-one ideles of the CM field E, on determinants of
-elements of K₀ = `New.stdLevel E n`. Here `New.stdLevel E n` is the stabiliser of the standard
-lattice in the finite adelic unitary group `New.Gf E n`. A character of weight `e` and residue
-characters `ψ` (`New.AutChar.HasWeight`) takes at `det k`, for `k` in K₀, the product of the `ψ w`
-at the determinants of the reductions of `k`. Local values are read through `New.atPlaces P`, the
-map to the components at the places of a finite set `P`, and through `New.Exchange.localChar P ξ k`,
+elements of K₀ = `UnitaryGroups.stdLevel E n`. Here `UnitaryGroups.stdLevel E n` is the stabiliser of the standard
+lattice in the finite adelic unitary group `UnitaryGroups.Gf E n`. A character of weight `e` and residue
+characters `ψ` (`ClassField.AutChar.HasWeight`) takes at `det k`, for `k` in K₀, the product of the `ψ w`
+at the determinants of the reductions of `k`. Local values are read through `UnitaryGroups.atPlaces P`, the
+map to the components at the places of a finite set `P`, and through `Weil.Exchange.localChar P ξ k`,
 the character `ξ |·| ^ (k / 2)` of the product of the completions at `P`. For a modulus 𝔪
-(`New.Modulus`, an ideal of O_E prime to its conjugate), the reduction K₀ → GL_n(O_E/𝔪) is onto, and
+(`NumberFields.Modulus`, an ideal of O_E prime to its conjugate), the reduction K₀ → GL_n(O_E/𝔪) is onto, and
 a character tame for 𝔪 is given on determinants of K₀ by a character of O_E/𝔪.
 
 ## Main definitions and results
 
-* `New.Exchange.SplitTameChar.character_detFin_eq_of_mem_stdLevel`,
-  `New.Exchange.upsilonU1_detFin_eq_one_of_mem_stdLevel`: on determinants of `stdLevel E n`, a tame
-  character is its local character at the ramified places, and `New.WeilData.upsilonU1` is trivial.
-* `New.Rows.exists_reductionGL_eq`, `New.Rows.liftMod`: reduction `New.Modulus.reductionGL` :
+* `Weil.Exchange.SplitTameChar.character_detFin_eq_of_mem_stdLevel`,
+  `Weil.Exchange.upsilonU1_detFin_eq_one_of_mem_stdLevel`: on determinants of `stdLevel E n`, a tame
+  character is its local character at the ramified places, and `Weil.WeilData.upsilonU1` is trivial.
+* `Weil.Rows.exists_reductionGL_eq`, `Weil.Rows.liftMod`: reduction `NumberFields.Modulus.reductionGL` :
   K₀ → GL_n(O_E/𝔪) is onto, with lifts supported at the places dividing 𝔪 and their conjugates.
-* `New.Modulus.charOfTamePart`: the character of O_E/𝔪 with given components at the residue fields.
-* `New.Exchange.IsTameFor`, `New.Exchange.IsTameFor.apply_det`: ν is tame for 𝔪 with character χ;
+* `NumberFields.Modulus.charOfTamePart`: the character of O_E/𝔪 with given components at the residue fields.
+* `Weil.Exchange.IsTameFor`, `Weil.Exchange.IsTameFor.apply_det`: ν is tame for 𝔪 with character χ;
   then ν(det k) = χ(det(k mod 𝔪)) for k in K₀.
 
 Notions from other files:
-* `New.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
+* `ClassField.AutChar`: The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of
   the CM field E, trivial on elements coming from E.
-* `New.Gf`: The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1; K₀ = G_f ∩
+* `UnitaryGroups.Gf`: The finite adelic unitary group G_f: matrices g in GL_n(𝔸_f) with gᴴg = 1; K₀ = G_f ∩
   GL_n(Ô) is the stabiliser of the standard lattice.
-* `New.G.det`: The determinant, from the adelic unitary group of signs s (pairs of an archimedean
+* `UnitaryGroups.G.det`: The determinant, from the adelic unitary group of signs s (pairs of an archimedean
   and a finite part) to the adeles x of E with x x̄ = 1.
-* `New.Exchange.SplitTameChar.semilocalChar`: The character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as an
+* `Weil.Exchange.SplitTameChar.semilocalChar`: The character t ↦ ν(t/t̄) of ∏_{w∈S} E_w, t read as an
   idele supported on S, extended by 0 to non-invertible elements.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace NumberFields.Modulus
+end NumberFields.Modulus
+namespace ClassField.AutChar
+end ClassField.AutChar
+namespace ClassField.AutChar.HasWeight
+end ClassField.AutChar.HasWeight
 
 @[expose] public section
 
@@ -52,7 +61,11 @@ noncomputable section
 
 /-! ## Characters of given weight on determinants of integral unitary points -/
 
-namespace New.AutChar.HasWeight
+namespace Weil
+end Weil
+namespace ClassField.AutChar
+open Weil
+namespace HasWeight
 
 open Matrix Prod IsIntMatrix
 
@@ -109,15 +122,19 @@ lemma apply_det_eq_one_of_supportedOn (h : μ.HasWeight e ψ) {A : Set (FinPlace
     h.apply_det_eq_prod Subtype.val_injective (by simp) ⟨k, k_int⟩
   exact Circle.ext (h_prod.trans (Finset.prod_eq_one fun w _ ↦ by simp [h_red w.val w.property]))
 
-end New.AutChar.HasWeight
+end HasWeight
+end ClassField.AutChar
+namespace Weil
+end Weil
 
 /-!
 ## Values of the local characters at determinants
 
-* `New.Exchange.spaceChar_rankTwist`: in even rank the two twists by the splitting character cancel.
+* `Weil.Exchange.spaceChar_rankTwist`: in even rank the two twists by the splitting character cancel.
 -/
 
-namespace New.Exchange
+namespace Weil.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 open Matrix Fintype WeilData Gf Finset
 
@@ -202,11 +219,11 @@ lemma SplitTameChar.character_detFin_eq_of_mem_stdLevel (hk : k ∈ stdLevel E n
   simp [character_apply_of_integral, IsIntMatrix.det_mem (mem_stdLevel.mp hk), RingHom.map_det,
     atPlaces]
 
-end New.Exchange
+end Weil.Exchange
 
 /-! ## Reduction of K₀ modulo 𝔪 and characters tame for a modulus -/
 
-namespace New
+namespace Weil
 
 open Ideal MulChar NumberField stdLevel Rows Set Modulus Function AutChar Finset Subgroup
 
@@ -219,6 +236,7 @@ variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] [Decid
 
 /-! ### Reduction modulo 𝔪 -/
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- Let `𝔪` be a modulus of the CM field `E`, that is, a nonzero ideal of O_E that no prime divides
 together with its conjugate. Then every `g` in GL_n(O_E/𝔪) is the reduction modulo `𝔪` of some `k`
 in K₀ = `stdLevel E n`, the stabiliser of Ô^n in the finite adelic unitary group `Gf`. Moreover `k`
@@ -261,27 +279,32 @@ lemma Rows.exists_reductionGL_eq :
   rw [← hM]
   exact reduction_congr 𝔪 (h_comp i j)
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- A chosen lift of g ∈ GL_n(O_E/𝔪) to K₀, with component 1 outside the places dividing 𝔪 and their
 conjugates. -/
 def Rows.liftMod : stdLevel E n := (exists_reductionGL_eq g).choose
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 @[simp]
 lemma Rows.reductionGL_liftMod : 𝔪.reductionGL (liftMod g) = g :=
   (exists_reductionGL_eq g).choose_spec.right
 
+open MatrixAlgebra.Rows UnitaryGroups.Rows in
 @[simp]
 lemma Rows.reductionGL_surjective : Surjective (𝔪.reductionGL (n := n)) :=
   fun g ↦ ⟨liftMod g, reductionGL_liftMod g⟩
 
-/-- The level cut out by a subgroup H of GL_n(O_E/𝔪): the elements of K_0 (`New.stdLevel`) whose
+open NumberFields.Modulus in
+/-- The level cut out by a subgroup H of GL_n(O_E/𝔪): the elements of K_0 (`UnitaryGroups.stdLevel`) whose
 reduction modulo 𝔪 lies in H, as a subgroup of G_f. -/
-abbrev Modulus.levelOfSubgroup (𝔪 : Modulus E) (H : Subgroup (GL n 𝔪.ResidueRing)) :
+abbrev _root_.NumberFields.Modulus.levelOfSubgroup (𝔪 : Modulus E) (H : Subgroup (GL n 𝔪.ResidueRing)) :
     Subgroup (Gf E n) :=
   (Subgroup.comap (reductionGL 𝔪) H).map (stdLevel E n).subtype
 
+open NumberFields.Modulus in
 /-- If `a ∈ 𝔪`, the principal level of `a` (the elements of `K₀` congruent to `1` modulo `a`) lies
 in the level `𝔪.levelOfSubgroup H` of every subgroup `H`. -/
-lemma Modulus.principalLevel_le_levelOfSubgroup (ha : a ∈ 𝔪.ideal) :
+lemma _root_.NumberFields.Modulus.principalLevel_le_levelOfSubgroup (ha : a ∈ 𝔪.ideal) :
     principalLevel n a ≤ 𝔪.levelOfSubgroup H := by
   -- An element of level `a` reduces to `1` modulo `𝔪`, because `a` reduces to `0`.
   intro k hk
@@ -297,15 +320,17 @@ instance : IsLevel (𝔪.levelOfSubgroup H) where
   isOpen := isOpen_mono (principalLevel_le_levelOfSubgroup 𝔪.ideal.absNorm_mem)
     (isOpen_principalLevel (by simp [ne_bot, absNorm_eq_zero_iff]))
 
+open NumberFields.Modulus in
 /-- Let `𝔪` be a modulus of the CM field `E` and `H` a subgroup of `GL_n(O_E/𝔪)`. Let
 `𝔪.levelOfSubgroup H` be the preimage of `H` under reduction mod `𝔪` inside `K₀ = stdLevel`, the
 stabiliser G_f ∩ GL_n(Ô) of the standard lattice. Then the index of `𝔪.levelOfSubgroup H` in `K₀`
 equals the index of `H` in `GL_n(O_E/𝔪)`. -/
-lemma Modulus.stdLevelIndex_levelOfSubgroup : stdLevelIndex (𝔪.levelOfSubgroup H) = H.index := by
+lemma _root_.NumberFields.Modulus.stdLevelIndex_levelOfSubgroup : stdLevelIndex (𝔪.levelOfSubgroup H) = H.index := by
   simp [relIndex, subgroupOf, comap_map_eq, index_comap_of_surjective]
 
+open NumberFields.Modulus in
 /-- If 𝔪 = (a), an element of K₀ has principal level a exactly when it reduces to 1 modulo 𝔪. -/
-lemma Modulus.mem_principalLevel_iff (h𝔪 : 𝔪.ideal = span {a}) (k : stdLevel E n) :
+lemma _root_.NumberFields.Modulus.mem_principalLevel_iff (h𝔪 : 𝔪.ideal = span {a}) (k : stdLevel E n) :
     k.val ∈ principalLevel n a ↔ 𝔪.reductionGL k = 1 := by
   -- both sides say that the entries of `k - 1` are multiples of `a` in `Ô E`
   -- `↓` applies `reduction_eq_zero_iff` before simp splits `reduction (k - 1)` into a difference.
@@ -314,10 +339,11 @@ lemma Modulus.mem_principalLevel_iff (h𝔪 : 𝔪.ideal = span {a}) (k : stdLev
 
 /-! ### Tame characters -/
 
+open NumberFields.Modulus in
 /-- The multiplicative character x ↦ ∏_{w∣𝔪} ψ_w(x mod w) of O_E/𝔪, for characters ψ_w of the
 residue fields. -/
 @[simps -isSimp]
-def Modulus.charOfTamePart (𝔪 : Modulus E) (ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ) :
+def _root_.NumberFields.Modulus.charOfTamePart (𝔪 : Modulus E) (ψ : ∀ w : FinPlace E, MulChar (ResField w) ℂ) :
     MulChar 𝔪.ResidueRing ℂ :=
   MulChar.mk
     { toFun x := ∏ᶠ w : places 𝔪, ψ w (modulusResidue 𝔪 w.2 x)
@@ -333,6 +359,7 @@ def Modulus.charOfTamePart (𝔪 : Modulus E) (ψ : ∀ w : FinPlace E, MulChar 
       show ψ w.val (algebraMap (𝓞 E) (ResField w.val) x) = 0
       rw [algebraMap_ResField_eq_zero.mpr hM, MulChar.map_zero])
 
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange in
 /-- ν is tame for 𝔪 with weight e and character χ: 𝔪 ≠ (1), ν has weight e and a tame part (ψ_w)
 that is nontrivial exactly at the primes w dividing 𝔪, and χ = ∏_{w∣𝔪} ψ_w on O_E/𝔪. -/
 def Exchange.IsTameFor {E : Type} [Field E] [CMType E] (𝔪 : Modulus E) (ν : AutChar E)
@@ -345,13 +372,14 @@ end
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] {𝔪 : Modulus E} {a : 𝓞 E}
   {ν : AutChar E} {e : InfinitePlace E → ℤ} {χ : MulChar 𝔪.ResidueRing ℂ} {s : n → ℤˣ}
 
+open ClassField.AutChar ClassField.AutChar.HasWeight in
 /-- Let `ν` be a character of `[U(1)]`, that is, an `AutChar E`, a character of U(1)(𝔸) trivial on
 elements coming from E, that has weight `e` and tame part `ψ` (`HasWeight`), where `ψ` is a family
 of residue-field characters ψ_w that are trivial for every finite place w not dividing the modulus
 `𝔪`. Then for `k` in K₀ = `stdLevel E n`, the value of `ν` at the norm-one adele `detFin s k` is
 `𝔪.charOfTamePart ψ` at the determinant of `k` mod `𝔪`. Here `𝔪.charOfTamePart ψ` is the character
 x ↦ ∏_{w∣𝔪} ψ_w(x mod w) of O_E/𝔪. -/
-lemma AutChar.HasWeight.apply_det_eq_charOfTamePart {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
+lemma _root_.ClassField.AutChar.HasWeight.apply_det_eq_charOfTamePart {ψ : (w : FinPlace E) → MulChar (ResField w) ℂ}
     (hν : HasWeight ν e ψ) (hψ : ∀ w : FinPlace E, w ∉ 𝔪.places → ψ w = 1) (k : stdLevel E n) :
     ν.val (detFin s k.val) = 𝔪.charOfTamePart ψ (𝔪.reductionGL k).val.det := by
   -- `apply_det_eq_prod`: `ν (det k)` is the product over `w ∣ 𝔪` of `ψ w (det (k mod w))`.
@@ -360,6 +388,7 @@ lemma AutChar.HasWeight.apply_det_eq_charOfTamePart {ψ : (w : FinPlace E) → M
     reductionGL]
 
 namespace Exchange.IsTameFor
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 /-- If ν is tame for 𝔪 with weight e and character χ, then ν⁻¹ is so with -e and χ⁻¹. -/
 lemma inv (h : IsTameFor 𝔪 ν e χ) : IsTameFor 𝔪 ν⁻¹ (-e) χ⁻¹ := by
@@ -382,16 +411,17 @@ lemma apply_det (h : IsTameFor 𝔪 ν e χ) (k : stdLevel E n) :
 
 end Exchange.IsTameFor
 
-end New
+end Weil
 
 /-!
 ## The tame character on unit ideles and the idele of the uniformisers
 
-Two facts on ideles for a tame character 𝔠 (`New.Exchange.SplitTameChar`) ramified at a finite set S
+Two facts on ideles for a tame character 𝔠 (`Weil.Exchange.SplitTameChar`) ramified at a finite set S
 of split places.
 -/
 
-namespace New.Exchange
+namespace Weil.Exchange
+open Analysis.Exchange DiscreteSeries.Exchange MatrixAlgebra.Exchange NumberFields.Exchange UnitaryGroups.Exchange
 
 open Finset SemilocalField
 
@@ -399,7 +429,7 @@ variable {E : Type} [Field E] [CMType E] {μ : NumberField.InfinitePlace E → �
   (𝔠 : SplitTameChar E μ)
 
 /-- For a finite idele `u` that is a unit at every place, `χ(u_S)⁻¹ · ν(u/ū) / χ(ū_S)⁻¹ = 1`.
-Here `χ` is `New.Exchange.SplitTameChar.semilocalChar`, `u_S = evalPlaces 𝔠.ramifiedPlaces u`
+Here `χ` is `Weil.Exchange.SplitTameChar.semilocalChar`, `u_S = evalPlaces 𝔠.ramifiedPlaces u`
 denotes the components of `u` at `S`, and `invOnUnits χ x` is `(χ x)⁻¹` when `x` is a unit at every
 place of `S`. -/
 lemma SplitTameChar.invOnUnits_mul_finPart_div_star_eq_one {u : (𝔸f E)ˣ}
@@ -444,6 +474,6 @@ lemma ramifiedUniformizerIdele_spec :
     simp_all [evalPlaces, prod_eq_single i, eq_comm, ϖ]
   · simp [star_locIdele, norm_locField_eq_q_zpow]
 
-end New.Exchange
+end Weil.Exchange
 
 end

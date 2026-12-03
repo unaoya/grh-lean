@@ -59,6 +59,8 @@ Bertolini, Darmon, Invent. Math. 126 (1996), adelic form Chida, Hsieh, J. reine 
 (2018); Euler factor: Tamagawa, Ann. of Math. 77 (1963).
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open GoodTwists
@@ -417,6 +419,7 @@ theorem criticalTwistMeasure_spec {pair : D.CriticalPair} (h_ram : pair.IsRamifi
 end New.Data.CriticalPair
 
 namespace New.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
 open GoodTwists.Selmer
 
 variable {P : Parameters} {D : Data P} {p : ℕ} [ThePrime p]

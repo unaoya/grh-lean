@@ -8,13 +8,15 @@ public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 Block matrix identities and the action of chosen general-linear representatives on triangular data.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open Matrix NumberField Finset IsLocalRing Valued Space stdLevel Gf SiegelWeil Fock Rows Filter
 
@@ -126,6 +128,6 @@ variable [WeilData E] (u : (WeylIndex n O.columnCount → ℂ) →ₗ[ℂ] ℂ)
 variable [DecidableEq O.ChosenIndex]
 end DescentPair
 
-end New
+end ThetaLift
 
 end

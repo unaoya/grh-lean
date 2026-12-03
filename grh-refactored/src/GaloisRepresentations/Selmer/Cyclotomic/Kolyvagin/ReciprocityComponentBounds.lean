@@ -9,11 +9,11 @@ public import GaloisRepresentations.Selmer.Cyclotomic.Voronoi
 # Reciprocity laws and Stickelberger and Kolyvagin bounds for odd-part cocycles
 
 The file studies cocycles on `Gal(Ω/ℚ)`, with `Ω` an algebraic closure of ℚ. Here
-`New.cyclotomicPowDirichlet l e ψ` is `cyc^e ψ` with `cyc` the `l`-adic cyclotomic character. The
-module `New.OddPart.component l e ψ ν` consists of the cocycles for `(cyc^e ψ)⁻¹` with values in
+`Selmer.cyclotomicPowDirichlet l e ψ` is `cyc^e ψ` with `cyc` the `l`-adic cyclotomic character. The
+module `Selmer.OddPart.component l e ψ ν` consists of the cocycles for `(cyc^e ψ)⁻¹` with values in
 `O / l^ν`, where `O` (`PadicIntegerRing O l`) is the integer ring of a finite extension of ℚ_l, that
 satisfy three conditions. They are unramified off `l` over ℚ(μ_N), split at `l` over ℚ(μ_{N l^∞})
-and zero at `New.cmConj`, a complex conjugation. Reciprocity laws at primes `q ≡ 1` relate the value
+and zero at `ClassField.cmConj`, a complex conjugation. Reciprocity laws at primes `q ≡ 1` relate the value
 of one cocycle at a Frobenius element to the ramification of another. Using these laws and
 Chebotarev's theorem, the file bounds these components in two ways. One bound is an annihilation
 result analogous to Stickelberger's theorem. The other uses Kolyvagin's descent with the Euler
@@ -21,27 +21,27 @@ system of Gauss sums.
 
 ## Main definitions and results
 
-* `New.OddPart.artin_reciprocity_of_mem_component`: Artin reciprocity over ℚ(μ_{N m}), where the
+* `Selmer.OddPart.artin_reciprocity_of_mem_component`: Artin reciprocity over ℚ(μ_{N m}), where the
   prime q ≡ 1 splits completely, pairs a cocycle `x` with a number `y`; only the places above q
   contribute.
-* `New.OddPart.reciprocity_mod_ell`: the same law modulo `l` for a cocycle κ for cyc^(e+1) ψ; if
+* `Selmer.OddPart.reciprocity_mod_ell`: the same law modulo `l` for a cocycle κ for cyc^(e+1) ψ; if
   `2 (a ^ e - 1) x φ ≠ 0`, then κ vanishes on the inertia group of `B`.
-* `New.OddPart.nsmul_component_eq_zero`: if `X` has the Stickelberger property
-  (`New.OddPart.IsStickelbergerBound N e X`), `cyc^e ψ` is odd and `e ≠ 0`, then `4 X²` kills
-  `New.OddPart.component l e ψ ν` (an analogue of Stickelberger's theorem).
-* `New.OddPart.exists_detecting_points_component`: for large `l`, a cocycle in
-  `New.OddPart.component l e ψ ν` is determined by its values at `v_l(X) + 1` elements (Kolyvagin's
+* `Selmer.OddPart.nsmul_component_eq_zero`: if `X` has the Stickelberger property
+  (`Selmer.OddPart.IsStickelbergerBound N e X`), `cyc^e ψ` is odd and `e ≠ 0`, then `4 X²` kills
+  `Selmer.OddPart.component l e ψ ν` (an analogue of Stickelberger's theorem).
+* `Selmer.OddPart.exists_detecting_points_component`: for large `l`, a cocycle in
+  `Selmer.OddPart.component l e ψ ν` is determined by its values at `v_l(X) + 1` elements (Kolyvagin's
   descent with the Euler system of Gauss sums).
 
 Notions from other files:
-* `New.cyclotomicPowDirichlet l e ψ`: the character `cyc^e ψ` of `Gal(Ω/ℚ)` with values in `Oˣ`; the
+* `Selmer.cyclotomicPowDirichlet l e ψ`: the character `cyc^e ψ` of `Gal(Ω/ℚ)` with values in `Oˣ`; the
   Dirichlet character `ψ` is read through the action on the `N`-th roots of unity.
-* `New.OddPart.vanishingCocycles χ M s`: the `O`-module of locally constant maps `x : Gal(Ω/ℚ) → M`
+* `Selmer.OddPart.vanishingCocycles χ M s`: the `O`-module of locally constant maps `x : Gal(Ω/ℚ) → M`
   with `x (g h) = x g + χ(g) x h` (cocycles for `χ`) that vanish on `s`.
-* `New.IsFrob A q σ`: `σ` stabilises the place `A` and `σ • x ≡ x ^ q` modulo its maximal ideal for
+* `NumberFields.IsFrob A q σ`: `σ` stabilises the place `A` and `σ • x ≡ x ^ q` modulo its maximal ideal for
   all `x ∈ A`.
-* `New.ordRat K A`: the order `Ωˣ → ℚ` at the place `A`, normalised to be `1` on uniformisers of
-  `K`. `New.cyclotomicCharMod Ω n` gives the action on the `n`-th roots of unity, in `(ℤ/n)ˣ`.
+* `NumberFields.ordRat K A`: the order `Ωˣ → ℚ` at the place `A`, normalised to be `1` on uniformisers of
+  `K`. `NumberFields.cyclotomicCharMod Ω n` gives the action on the `n`-th roots of unity, in `(ℤ/n)ˣ`.
 
 ## Relation to the literature
 
@@ -55,17 +55,20 @@ Stickelberger's theorem for the higher K-groups, Invent. Math. 24 (1974); K. Rub
 2000, III.4, Thm 4.6.
 -/
 
+open Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields PadicHodge Selmer ThetaFunction UnitaryGroups
+
 @[expose] public section
 
-namespace New.OddPart
+namespace Selmer.OddPart
+open ClassField.OddPart NumberFields.OddPart
 
 /-!
 ## Reciprocity laws for Galois cocycles and finiteness
 
-Places are valuation subrings of `Ω`, and the group Ω^× is written additively. `New.cycloGalGroup N`
-is the Galois group over ℚ(μ_N). The cocycles in `New.OddPart.component l e ψ ν` vanish at
-`New.cmConj`. Over ℚ(μ_N) they also vanish on inertia at places prime to `l` and on
-`New.Selmer.shaLocalSet` above `l`.
+Places are valuation subrings of `Ω`, and the group Ω^× is written additively. `NumberFields.cycloGalGroup N`
+is the Galois group over ℚ(μ_N). The cocycles in `Selmer.OddPart.component l e ψ ν` vanish at
+`ClassField.cmConj`. Over ℚ(μ_N) they also vanish on inertia at places prime to `l` and on
+`Selmer.shaLocalSet` above `l`.
 -/
 
 section ReciprocityLaw
@@ -521,9 +524,9 @@ end ReciprocityLaw
 /-!
 ## Stickelberger and Kolyvagin bounds for the components
 
-The proofs of `New.OddPart.nsmul_component_eq_zero` and
-`New.OddPart.exists_detecting_points_component` use Chebotarev's theorem
-(`New.OddPart.exists_isFrob_notMem`) to find a Frobenius element at which a cocycle does not vanish.
+The proofs of `Selmer.OddPart.nsmul_component_eq_zero` and
+`Selmer.OddPart.exists_detecting_points_component` use Chebotarev's theorem
+(`Selmer.OddPart.exists_isFrob_notMem`) to find a Frobenius element at which a cocycle does not vanish.
 They also use the reciprocity laws.
 -/
 
@@ -1175,4 +1178,4 @@ lemma exists_detecting_points_component (h_bound : IsStickelbergerBound N e X)
 
 end ComponentBound
 
-end New.OddPart
+end Selmer.OddPart

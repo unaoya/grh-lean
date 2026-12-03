@@ -15,11 +15,13 @@ linear forms with a determinant factor for each column. The direction variables 
 cardinality given by the sum of their heights and the numbers of places and rows.
 -/
 
+open New Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 open Finset MvPolynomial Matrix Fintype
 
-namespace New
+namespace ThetaFunction
 
 section Factorials
 variable {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ]
@@ -201,4 +203,4 @@ lemma directionJetFactorialLoss_le (p f N B : ℕ) [Fact p.Prime] :
   unfold directionJetFactorialLoss
   exact mul_le_mul (by exact_mod_cast h_count) h_log (by positivity) (by positivity)
 
-end New
+end ThetaFunction

@@ -12,11 +12,13 @@ and `c` is prime to `p`, exactly one prime in each conjugate pair over `p` conta
 infinite places explicit.
 -/
 
+open Analysis ClassField CyclotomicTower Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 /-!
 ## Places above a prime congruent to `1` modulo `q₁ d`
@@ -172,6 +174,6 @@ lemma nonempty_infinitePlace_equiv_finPlace (hp_mod : p ≡ 1 [MOD P.q₁ s * P.
 
 end SplitPrimes
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end

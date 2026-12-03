@@ -14,6 +14,8 @@ The lowest K-type vanishes on the near block and is strictly decreasing on the f
 where the signs alternate and the weights lie in [-3B, -B].
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

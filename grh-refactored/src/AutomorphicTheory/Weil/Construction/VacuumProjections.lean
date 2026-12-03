@@ -8,40 +8,40 @@ public import AutomorphicTheory.ThetaFunction.Shimura.ComplexTheta.AppellHumbert
 /-!
 # Vacuum projections and the finite part of the Weil representation
 
-This file studies the projection P^S = `New.Space.projOn` S on the vectors that are vacua above a
+This file studies the projection P^S = `UnitaryGroups.Space.projOn` S on the vectors that are vacua above a
 set S of finite places. It shows that P^S is a self-adjoint projection and relates it to the
 Heisenberg operators and to the Weil representation. It defines the finite part
-`New.Space.finitePart` and shows that this subspace is stable under ϱ_f, under the projections and
+`UnitaryGroups.Space.finitePart` and shows that this subspace is stable under ϱ_f, under the projections and
 under the finite unitary group. It also shows that the translates of the vacuum by representatives
 modulo Ô^n form an orthonormal spanning family of the finite part.
 
-The Weil representation ω of the adelic unitary group acts on 𝒮(V) = `New.𝒮`, together with the
-Heisenberg operators ϱ(y) = `New.Space.ϱ` y. The operators of finite vectors,
-ϱ_f = `New.Space.finHeisenbergOp`, are normalised to represent Ô^n = `New.stdLattice`:
+The Weil representation ω of the adelic unitary group acts on 𝒮(V) = `Weil.𝒮`, together with the
+Heisenberg operators ϱ(y) = `UnitaryGroups.Space.ϱ` y. The operators of finite vectors,
+ϱ_f = `UnitaryGroups.Space.finHeisenbergOp`, are normalised to represent Ô^n = `Weil.stdLattice`:
 ϱ_f(y) = `semichar` y • ϱ(`finVec` y), where finVec y has real part 0 and finite part αy (α the
-finite idele of the Weil data) and `semichar` y is a root of unity, and vac = `New.Space.vacElem` is
+finite idele of the Weil data) and `semichar` y is a root of unity, and vac = `UnitaryGroups.Space.vacElem` is
 the vacuum; ψ₀ = `selfDualAddChar E` is a character of 𝔸f E trivial on Ô, `half` is ½, and
-`traceOneAdele` t satisfies t + t̄ = 1. For a set S of finite places of E, P^S = `New.Space.projOn`
+`traceOneAdele` t satisfies t + t̄ = 1. For a set S of finite places of E, P^S = `UnitaryGroups.Space.projOn`
 S is the mean of ϱ_f(`idem` T • y) over y ∈ Ô^n, where `idem` T is the finite adele equal to 1 above
 T and 0 elsewhere, for T = S ∪ S̄ = `Set.conjClosure` S; it projects onto the vectors that are vacua
-above S. The finite part `New.Space.finitePart` is the span of the ϱ_f-translates of vac.
+above S. The finite part `UnitaryGroups.Space.finitePart` is the span of the ϱ_f-translates of vac.
 
 ## Main definitions and results
 
-* `New.Space.omega_projOn`, `New.Space.projOn_omega`: ω(g) commutes with P^S if g is integral on S;
+* `UnitaryGroups.Space.omega_projOn`, `UnitaryGroups.Space.projOn_omega`: ω(g) commutes with P^S if g is integral on S;
   P^S ω(g) is a scalar on the image of P^S if g is supported above S.
-* The finite part is stable under ϱ_f, under the projections `New.Space.projOn` and under the finite
-  unitary group (`New.Space.omega_mem_finitePart`). The real vacuum projection `New.Space.projReal`
+* The finite part is stable under ϱ_f, under the projections `UnitaryGroups.Space.projOn` and under the finite
+  unitary group (`UnitaryGroups.Space.omega_mem_finitePart`). The real vacuum projection `UnitaryGroups.Space.projReal`
   fixes it.
-* `New.Space.omegaVacuumCoefficient_spec`: a vector of the finite part fixed by the lattice `g Ô^n`
+* `UnitaryGroups.Space.omegaVacuumCoefficient_spec`: a vector of the finite part fixed by the lattice `g Ô^n`
   is a multiple of `ω(g) vacElem`.
 
 Notions from other files:
-* `New.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
+* `UnitaryGroups.Space`: a hermitian space with a point, given by a matrix J over E and x in GL_n(𝔸) with xᴴJx
   equal to the diagonal matrix of its signs at the infinite places and 1 at the finite places.
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.Space.vacElem`: The vacuum: the function e (Gaussian times twisted lattice indicator) as an
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.Space.vacElem`: The vacuum: the function e (Gaussian times twisted lattice indicator) as an
   element of 𝒮(V).
 
 ## Relation to the literature
@@ -49,19 +49,27 @@ Notions from other files:
 Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` and `AutomorphicTheory.Weil.Fock.OscillatorPair` for sources.
 -/
 
+open Analysis ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Gf
+end UnitaryGroups.Gf
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Space
+namespace Weil
+end Weil
+namespace UnitaryGroups.Space
+open Weil
 
 /-!
 ## Projections on vacua above a set of places and at infinity
 
-* `New.Space.projOn_projOn`, `New.Space.dataInner_projOn`, `New.Space.projOn_val`: P^S is a
+* `UnitaryGroups.Space.projOn_projOn`, `UnitaryGroups.Space.dataInner_projOn`, `UnitaryGroups.Space.projOn_val`: P^S is a
   self-adjoint projection and multiplies values by an indicator function.
 
-`New.Space.integrated` v f = v ⊗ f = ∫ v(y) ϱ(y) f over real vectors y, for v in Fock space. In the
+`UnitaryGroups.Space.integrated` v f = v ⊗ f = ∫ v(y) ϱ(y) f over real vectors y, for v in Fock space. In the
 statements, `v` is a vector of this Fock space. So is `w`, except where it is bound as a finite
 place of E (as in `∀ w ∈ S`).
 -/
@@ -194,7 +202,7 @@ lemma rhoIntegratedVector_spec (y : n → 𝔸 E) (v : Model (realHeisenberg (re
 omit [Fintype n] [DecidableEq n] in
 /-- A matrix over `𝔸 E` acts on the vector `finVec y` of finite adeles through its finite
 components. -/
-lemma _root_.New.mulVec_finVec {n₁ : Type*} [Fintype n₁] (m : Matrix n n₁ (𝔸 E)) (y : n₁ → 𝔸f E) :
+lemma _root_.Weil.mulVec_finVec {n₁ : Type*} [Fintype n₁] (m : Matrix n n₁ (𝔸 E)) (y : n₁ → 𝔸f E) :
     m *ᵥ finVec y = finVec ((m.map fun a : 𝔸 E ↦ a.snd) *ᵥ y) := by
   ext i <;> simp [mulVec_eq_sum, Finset.mul_sum, mul_assoc, fst_sum, snd_sum]
 
@@ -208,10 +216,11 @@ omit [WeilArithmeticData E] in
 @[simp]
 lemma idem_univ : idem univ = (1 : 𝔸f E) := by aesop
 
+open UnitaryGroups.Gf in
 omit [WeilArithmeticData E] in
 /-- If the finite unitary `g` lies in `GL_n(O_w)` at every place `w` of `S`, then `g x` lies in
 `integralBox n S`, the vectors that are integral at the places of `S`, exactly when `x` does. -/
-lemma _root_.New.Gf.mulVec_mem_integralBox (g : Gf E n)
+lemma _root_.UnitaryGroups.Gf.mulVec_mem_integralBox (g : Gf E n)
     (hg : ∀ w ∈ S, Gf.atPlace w g ∈ localIntGL n w) {x : n → 𝔸f E} :
     (g : Matrix n n (𝔸f E)) *ᵥ x ∈ integralBox n S ↔ x ∈ integralBox n S := by
   -- Membership of `integralBox n S` is a condition at each place of `S`, where `g` is integral.
@@ -310,8 +319,8 @@ lemma omegaWithFiniteAction_finHeisenbergOp
     weilRep_heisenbergOp (adelicActionOfFiniteAction A hΔ) g y f
   simp [semichar, mulVec_finVec, finHeisenbergOp, h_intertwine, adeleMatrix_map_snd]
 
-/-- For g = (g_∞, g_f), ω(g)(v ⊗ f) = `New.Fock.realWeil`(g_∞)v ⊗ ω(g_f)f, where ⊗ is
-`New.Space.integrated`, `New.Fock.realWeil` is the Weil representation on Fock space, and g_∞ is
+/-- For g = (g_∞, g_f), ω(g)(v ⊗ f) = `Weil.Fock.realWeil`(g_∞)v ⊗ ω(g_f)f, where ⊗ is
+`UnitaryGroups.Space.integrated`, `Weil.Fock.realWeil` is the Weil representation on Fock space, and g_∞ is
 read as a unitary matrix on the real coordinates. -/
 lemma omegaWithFiniteAction_integrated
     (A : (finHeisenberg E n).MultiplierAction (latticeMeasure E n) finVac (Gf E n))
@@ -358,7 +367,7 @@ lemma omegaWithFiniteAction_integrated
 /-- For a set S of finite places, P^S = `projOn S` is the operator on 𝒮(V) that averages
 ϱ_f(y) = `finHeisenbergOp y` over y in the lattice Ô^n, keeping only the components of y above S ∪
 S̄. Let g be in `G E s`, and suppose that at every place w of S the component of its finite part
-lies in GL_n(O_w) = `New.localIntGL`. Then the Weil operator ω(g) commutes with P^S. -/
+lies in GL_n(O_w) = `UnitaryGroups.localIntGL`. Then the Weil operator ω(g) commutes with P^S. -/
 lemma omegaWithFiniteAction_projOn
     (A : (finHeisenberg E n).MultiplierAction (latticeMeasure E n) finVac (Gf E n))
     (hΔ : A.Δ = finMultiplier)
@@ -411,8 +420,8 @@ lemma omega_finHeisenbergOp (g : G E s) (x : n → 𝔸f E) (f : 𝒮 V) :
     V.ω g (V.finHeisenbergOp x f) = V.finHeisenbergOp (g.snd *ᵥ x) (V.ω g f) :=
   V.omegaWithFiniteAction_finHeisenbergOp finActionOfPrimitiveRoot rfl g x f
 
-/-- For g = (g_∞, g_f), ω(g)(v ⊗ f) = `New.Fock.realWeil`(g_∞)v ⊗ ω(g_f)f, where ⊗ is
-`New.Space.integrated`, `New.Fock.realWeil` is the Weil representation on Fock space, and g_∞ is
+/-- For g = (g_∞, g_f), ω(g)(v ⊗ f) = `Weil.Fock.realWeil`(g_∞)v ⊗ ω(g_f)f, where ⊗ is
+`UnitaryGroups.Space.integrated`, `Weil.Fock.realWeil` is the Weil representation on Fock space, and g_∞ is
 read as a unitary matrix on the real coordinates. -/
 lemma omega_integrated (g : G E s) (v : Model (realHeisenberg (realSigns E s))) (f : 𝒮 V) :
     V.ω g (V.integrated v f) = V.integrated (realWeil (blockU g.fst) v) (V.ω g.snd f) :=
@@ -573,9 +582,9 @@ private lemma boxIndicator_eq_integral_selfDualAddChar (T : Set (FinPlace E)) (y
   -- `y ∈ integralBox n T` is `idem T • y ∈ stdLattice E n` by definition.
   rfl
 
-/-- Let P^S = `New.Space.projOn` S be the projection on vacua above the finite places S ∪ S̄, and
-let ϱ_f(y) = `New.Space.finHeisenbergOp` y. If P^S f = f, then P^S ϱ_f(y)f is ϱ_f(y)f when y is
-integral at every place of S ∪ S̄ (`New.boxIndicator` is its indicator), and 0 otherwise. -/
+/-- Let P^S = `UnitaryGroups.Space.projOn` S be the projection on vacua above the finite places S ∪ S̄, and
+let ϱ_f(y) = `UnitaryGroups.Space.finHeisenbergOp` y. If P^S f = f, then P^S ϱ_f(y)f is ϱ_f(y)f when y is
+integral at every place of S ∪ S̄ (`Weil.boxIndicator` is its indicator), and 0 otherwise. -/
 lemma projOn_finHeisenbergOp {f : 𝒮 V} (hf_fix : V.projOn S f = f) (y : n → 𝔸f E) :
     V.projOn S (V.finHeisenbergOp y f) =
       boxIndicator n S.conjClosure y • V.finHeisenbergOp y f := by
@@ -636,7 +645,7 @@ lemma projOn_projOn (f : 𝒮 V) : V.projOn S (V.projOn S f) = V.projOn S f := b
 /-- For a set S of finite places, P^S = `projOn S` is the operator on 𝒮(V) that averages
 ϱ_f(y) = `finHeisenbergOp y` over y in the lattice Ô^n, keeping only the components of y above S ∪
 S̄. Let g be in `G E s`, and suppose that at every place w of S the component of its finite part
-lies in GL_n(O_w) = `New.localIntGL`. Then the Weil operator ω(g) commutes with P^S. -/
+lies in GL_n(O_w) = `UnitaryGroups.localIntGL`. Then the Weil operator ω(g) commutes with P^S. -/
 lemma omega_projOn {g : G E s} (hg : ∀ w ∈ S, g.snd.atPlace w ∈ localIntGL n w) (f : 𝒮 V) :
     V.ω g (V.projOn S f) = V.projOn S (V.ω g f) :=
   V.omegaWithFiniteAction_projOn finActionOfPrimitiveRoot rfl hg f
@@ -681,10 +690,10 @@ lemma map_eq_zero_of_map_integrated_eq_zero {f : 𝒮 V} (hf_fix : V.projOn S f 
   rw [← finHeisenbergOp_vacElem (neg_mem h_int), finHeisenbergOp_finHeisenbergOp, map_smul,
     map_smul, h_off, smul_zero]
 
-/-- Let S be a set of finite places and P^S = `New.Space.projOn` S, the averaging operator on 𝒮(V)
+/-- Let S be a set of finite places and P^S = `UnitaryGroups.Space.projOn` S, the averaging operator on 𝒮(V)
 given by the mean over y ∈ Ô^n of the finite Heisenberg operator at the part of y above S ∪ S̄. If
 g ∈ G_f is supported on S ∪ S̄ (its component is 1 at all other places) and P^S f = f, then P^S
-ω(g)f = Δ_f(g⁻¹)⁻¹ f. Here Δ_f = `New.finMultiplier` is the `glMultiplier` of g viewed as an
+ω(g)f = Δ_f(g⁻¹)⁻¹ f. Here Δ_f = `Weil.finMultiplier` is the `glMultiplier` of g viewed as an
 invertible matrix. -/
 @[local simp] lemma projOn_omega {g : Gf E n} {f : 𝒮 V} (hg : g ∈ supportedOn n S)
     (hf_fix : V.projOn S f = f) :
@@ -738,7 +747,7 @@ lemma omega_eq_self_of_mem_stdLevel {g : Gf E n} {f : 𝒮 V} (hg : g ∈ suppor
       rw [V.projOn_omega hg hf_fix, finMultiplier_eq_one_of_mem (inv_mem hk), inv_one, one_smul]
 
 /-- For g in G_f, ω(g)vac = Δ_f(g)·ω(g)P ω(g⁻¹)vac, where P is the projection on vacua at all finite
-places and Δ_f = `New.finMultiplier`. -/
+places and Δ_f = `Weil.finMultiplier`. -/
 lemma omega_vacElem {g : Gf E n} :
     V.ω g V.vacElem = finMultiplier g • V.ω g (V.projOn univ (V.ω ↑g⁻¹ V.vacElem)) := by
   -- `projOn_omega` for g⁻¹ and the set of all places gives P ω(g⁻¹)vac = Δ_f(g)⁻¹ vac.
@@ -811,7 +820,7 @@ end Projections
 /-!
 ## The finite part of the Weil representation
 
-* `New.Space.isLocallyConstant_rho_finVec`, `New.Space.eventually_omega_eq_self`: vectors of the
+* `UnitaryGroups.Space.isLocallyConstant_rho_finVec`, `UnitaryGroups.Space.eventually_omega_eq_self`: vectors of the
   finite part are smooth for the finite Heisenberg group and for the finite unitary group.
 
 A point of the unitary group is a pair (infinite, finite), so `V.ω (1, g)` is the action of a finite
@@ -827,7 +836,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E]
   {s : n → ℤˣ} {V : Space E n s} {f : 𝒮 V} (x : n → 𝔸f E)
 
 /-- The finite part 𝒮_f: the subspace of 𝒮(V) spanned by the translates of the vacuum under the
-finite Heisenberg operators `New.Space.finHeisenbergOp`. -/
+finite Heisenberg operators `UnitaryGroups.Space.finHeisenbergOp`. -/
 noncomputable def finitePart (V : Space E n s) : Submodule ℂ (𝒮 V) :=
   span ℂ (range fun z ↦ V.finHeisenbergOp z V.vacElem)
 
@@ -978,10 +987,12 @@ attribute [irreducible] finitePart
 
 end FinitePart
 
-end New.Space
+end UnitaryGroups.Space
+namespace Weil
+end Weil
 
-namespace New
+namespace Weil
 
-end New
+end Weil
 
 end

@@ -6,48 +6,51 @@ public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
 /-!
 # Products of principal minors, Fischer's inequality and the Cauchy–Binet formula
 
-For an integer vector `w` and an invertible complex matrix `x`, m_w(x) = `New.weightMinors w x` is
-the product over all integers `t` of the principal minors `New.principalMinor` of `x` on
+For an integer vector `w` and an invertible complex matrix `x`, m_w(x) = `MatrixAlgebra.weightMinors w x` is
+the product over all integers `t` of the principal minors `MatrixAlgebra.principalMinor` of `x` on
 `{i | t ≤ w i}`. The factors with `t ≤ 0` are divided by `x.det`. The file develops the calculus of
-m_w and the closure properties of the invertible triangular matrices `New.IsBorelMatrix o`.
+m_w and the closure properties of the invertible triangular matrices `MatrixAlgebra.IsBorelMatrix o`.
 
 ## Main definitions and results
 
-* `New.weightMinors_eq_det_zpow_mul_prod`: the finite form `x.det ^ a * ∏_{a < t ≤ b}` of minors,
+* `MatrixAlgebra.weightMinors_eq_det_zpow_mul_prod`: the finite form `x.det ^ a * ∏_{a < t ≤ b}` of minors,
   when `a ≤ w ≤ b`.
-* `New.fischer_det_inequality`: for a positive semidefinite matrix in 2×2 block form,
+* `MatrixAlgebra.fischer_det_inequality`: for a positive semidefinite matrix in 2×2 block form,
   |det z| ≤ |det z₁₁| · |det z₂₂|.
-* `New.fischer_inequality`: for positive semidefinite z, the principal minor
-  (`New.principalMinor`) on a disjoint union of two index sets is at most, in absolute value, the
+* `MatrixAlgebra.fischer_inequality`: for positive semidefinite z, the principal minor
+  (`MatrixAlgebra.principalMinor`) on a disjoint union of two index sets is at most, in absolute value, the
   product of the two principal minors.
-* `New.hadamard_det_inequality`: for positive semidefinite z, |det z| is at most the product of
+* `MatrixAlgebra.hadamard_det_inequality`: for positive semidefinite z, |det z| is at most the product of
   the |z_ii|.
-* `New.det_mul_eq_sum_minors`: the Cauchy–Binet formula.
-* `New.det_fromCols_eq_sum_minors`, `New.sum_norm_det_fromCols_sq_le`: the Laplace expansion along
+* `MatrixAlgebra.det_mul_eq_sum_minors`: the Cauchy–Binet formula.
+* `MatrixAlgebra.det_fromCols_eq_sum_minors`, `MatrixAlgebra.sum_norm_det_fromCols_sq_le`: the Laplace expansion along
   a block of columns and a bound for its complementary minors.
 -/
 
 /-!
 ## The products m_w of principal minors and invertible triangular matrices
 
-The matrices with `New.IsBorelMatrix o` (invertible, `b i j = 0` when `o j < o i`) are closed under
+The matrices with `MatrixAlgebra.IsBorelMatrix o` (invertible, `b i j = 0` when `o j < o i`) are closed under
 products and inverses. For injective `o` their diagonal entries are non-zero and multiply.
 -/
 
+open Analysis MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Matrix Finset Complex ComplexConjugate Norms.L2Operator DiscreteSeries
 
 variable {n : Type} [Fintype n] [DecidableEq n]
   {w o : n → ℤ} {x b b' : Matrix n n ℂ} {p : n → Prop} {c : ℤ} {d : n → ℂ} [DecidablePred p]
 
-/-! ### The functions `New.weightMinors w` -/
+/-! ### The functions `MatrixAlgebra.weightMinors w` -/
 
+open Analysis.DiscreteSeries in
 omit [DecidableEq n] in
 /-- Every entry `w i` of an integer vector lies between `-∑ j, |w j|` and `∑ j, |w j|`, so these
-two sums can serve as the bounds `a`, `b` in `New.weightMinors_eq_det_zpow_mul_prod`. -/
+two sums can serve as the bounds `a`, `b` in `MatrixAlgebra.weightMinors_eq_det_zpow_mul_prod`. -/
 theorem DiscreteSeries.neg_sum_abs_le_and_le_sum_abs (w : n → ℤ) (i : n) :
     -∑ j : n, |w j| ≤ w i ∧ w i ≤ ∑ j : n, |w j| :=
   abs_le.1 (single_le_sum (fun j _ ↦ abs_nonneg (w j)) (mem_univ i))
@@ -164,6 +167,7 @@ theorem weightMinors_add_ite (hx : x.det ≠ 0) (hc : 0 ≤ c)
     weightMinors_eq_det_zpow_mul_prod hx (-B) B (by grind),
     ← prod_sdiff (by grind : Ioc (w m) (w m + c) ⊆ Ioc (-B) (B + c)), h_rest, h_middle, mul_assoc]
 
+open Analysis.DiscreteSeries in
 /-- For invertible `x` and `c ≥ 0`, the weight that is `c` on `p` and `0` elsewhere gives the
 `c`-th power of the principal minor on `p`. -/
 theorem DiscreteSeries.weightMinors_ite_eq_zpow (hx : x.det ≠ 0) (hc : 0 ≤ c) :
@@ -204,6 +208,7 @@ theorem weightMinors_diagonal (hd : ∀ i : n, d i ≠ 0) :
 
 /-! ### Invertible triangular matrices -/
 
+open Analysis.DiscreteSeries in
 /-- A matrix that is block triangular for an injective `o` (so with blocks of size one) has as
 determinant the product of its diagonal entries. -/
 theorem DiscreteSeries.det_eq_prod_diag_of_blockTriangular (ho : o.Injective)
@@ -224,7 +229,7 @@ theorem IsBorelMatrix.diag_ne_zero (ho : o.Injective) (hb : IsBorelMatrix o b) (
   prod_ne_zero_iff.1 ((det_eq_prod_diag_of_blockTriangular ho hb.1).symm.trans_ne hb.2) i
     (mem_univ i)
 
-/-- For injective `o`, diagonal entries of matrices with `New.IsBorelMatrix o` multiply. -/
+/-- For injective `o`, diagonal entries of matrices with `MatrixAlgebra.IsBorelMatrix o` multiply. -/
 theorem IsBorelMatrix.mul_apply_diag (ho : o.Injective) (hb : IsBorelMatrix o b)
     (hb' : IsBorelMatrix o b') (i : n) : (b * b') i i = b i i * b' i i :=
   Fintype.sum_eq_single i (by grind [IsBorelMatrix, BlockTriangular])
@@ -235,7 +240,7 @@ theorem IsBorelMatrix.inv_apply_diag (ho : o.Injective) (hb : IsBorelMatrix o b)
   refine eq_inv_of_mul_eq_one_left ?_
   rw [← mul_apply_diag ho hb.inv hb, nonsing_inv_mul _ hb.2.isUnit, one_apply_eq]
 
-end New
+end MatrixAlgebra
 
 /-! ## Fischer's inequality for principal minors of positive semidefinite matrices -/
 
@@ -247,7 +252,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Fischer's inequality: for a positive semidefinite complex matrix z in 2×2 block form,
 |det z| ≤ |det z₁₁| · |det z₂₂|, with z₁₁, z₂₂ the diagonal blocks. -/
-theorem New.fischer_det_inequality {m : Type*} [Fintype m] [DecidableEq m]
+theorem MatrixAlgebra.fischer_det_inequality {m : Type*} [Fintype m] [DecidableEq m]
     {z : Matrix (m ⊕ n) (m ⊕ n) ℂ} (hz : z.PosSemidef) :
     ‖z.det‖ ≤ ‖z.toBlocks₁₁.det‖ * ‖z.toBlocks₂₂.det‖ := by
   -- Write `z = (A B; Bᴴ D)` and put `Θ = (A 2B; 0 D)`, so that `Θ + Θᴴ = z + z`. The
@@ -263,7 +268,7 @@ theorem New.fischer_det_inequality {m : Type*} [Fintype m] [DecidableEq m]
 /-- **Fischer's inequality.** Let `z` be positive semidefinite and let the index set `r` be the
 disjoint union of `p` and `q`. Then the principal minor of `z` on `r` has norm at most the product
 of the norms of the principal minors on `p` and `q`. -/
-theorem New.fischer_inequality {z : Matrix n n ℂ} (hz : z.PosSemidef) (p q : n → Prop)
+theorem MatrixAlgebra.fischer_inequality {z : Matrix n n ℂ} (hz : z.PosSemidef) (p q : n → Prop)
     {r : n → Prop} [DecidablePred p] [DecidablePred q] [DecidablePred r]
     (h_disj : ∀ i : n, p i → ¬q i) (h_union : ∀ i : n, r i ↔ p i ∨ q i) :
     ‖principalMinor z r‖ ≤ ‖principalMinor z p‖ * ‖principalMinor z q‖ := by
@@ -279,7 +284,7 @@ theorem New.fischer_inequality {z : Matrix n n ℂ} (hz : z.PosSemidef) (p q : n
 product of the |z_ii|.
 
 A weaker form of Hadamard's inequality as in Horn and Johnson, omitting the equality case. -/
-lemma New.hadamard_det_inequality {k : ℕ} {z : Matrix (Fin k) (Fin k) ℂ} (hz : z.PosSemidef) :
+lemma MatrixAlgebra.hadamard_det_inequality {k : ℕ} {z : Matrix (Fin k) (Fin k) ℂ} (hz : z.PosSemidef) :
     ‖z.det‖ ≤ ∏ i : Fin k, ‖z i i‖ := by
   induction k with
   | zero => simp [prod_univ_zero]
@@ -309,7 +314,7 @@ section MinorExpansions
 
 open Matrix Finset Set.powersetCard ComplexOrder
 
-namespace New
+namespace MatrixAlgebra
 
 variable {R I L N c : Type} [CommRing R] {k : ℕ}
 
@@ -470,6 +475,6 @@ theorem sum_norm_det_fromCols_sq_le [Fintype L] [DecidableEq L] [Fintype c] [Fin
       simp [Z', mul_apply, Complex.conj_mul', ← Complex.ofReal_pow, ← Complex.ofReal_sum,
         abs_of_nonneg (sum_nonneg fun x _ ↦ sq_nonneg ‖Z x b‖)]
 
-end New
+end MatrixAlgebra
 
 end MinorExpansions

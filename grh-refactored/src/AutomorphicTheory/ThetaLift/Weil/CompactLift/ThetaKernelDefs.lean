@@ -9,31 +9,36 @@ An abstract theta kernel is an action of `G × G'` on a space of data, with a je
 datum that is equivariant for the rational points. Such a kernel lifts algebraic forms from rank `n`
 to rank `n'`.
 
-* `New.IsLiftWeight`: the condition on ranks and weights under which the lift exists.
-* `New.Kernel`: the abstract theta kernel.
-* `New.Kernel.lift`, `New.Kernel.lift_equivariant`: the theta lift of a kernel and its equivariance
+* `ThetaLift.IsLiftWeight`: the condition on ranks and weights under which the lift exists.
+* `ThetaLift.Kernel`: the abstract theta kernel.
+* `ThetaLift.Kernel.lift`, `ThetaLift.Kernel.lift_equivariant`: the theta lift of a kernel and its equivariance
   under `G × G'`.
-* `New.schurCoeffPoly`: the polynomial `Aᵀ S(z) ξ`, with `S = schur κ`.
-  `New.dotProduct_schurJet_mulVec` writes the entries of the jet matrix as jets along it.
-  `New.realPairWeil_schurCoeffPoly` gives the action of the real points on it, and
-  `New.theta_pairWeil_schurCoeffPoly` its theta function as a coefficient of the jet matrix.
-* `New.thetaKernel`: the kernel of the definite pair, which sends `f` to
+* `ThetaLift.schurCoeffPoly`: the polynomial `Aᵀ S(z) ξ`, with `S = schur κ`.
+  `ThetaLift.dotProduct_schurJet_mulVec` writes the entries of the jet matrix as jets along it.
+  `ThetaLift.realPairWeil_schurCoeffPoly` gives the action of the real points on it, and
+  `ThetaLift.theta_pairWeil_schurCoeffPoly` its theta function as a coefficient of the jet matrix.
+* `ThetaLift.thetaKernel`: the kernel of the definite pair, which sends `f` to
   `schurJet κ (jetSeries _ c f)`.
 
 Notions from other files:
-* `New.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
-  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `New.vacuumFn`.
-* `New.Space.finitePart`: The finite part 𝒮_f: the subspace of 𝒮(V) spanned by the translates of the
-  vacuum under the finite Heisenberg operators `New.Space.finHeisenbergOp`.
-* `New.rightStabilizer`: The subgroup of k in G with f(gk) = f(g) for all g.
-* `New.AlgForm`: Smooth algebraic forms of weight (κ, e): functions φ on G_f with values in vectors
-  indexed by `New.WeylIndex n κ`, with φ(γg) = ρ(γ)φ(g) for rational γ and an open stabiliser.
-* `New.schurJet`: The matrix of jets of a power series along the entries of `schur κ`.
+* `Weil.𝒮`: The Banach space 𝒮(V) of integrable functions c on 𝔸^n with c(x) = ∫ c(y)β(y,x)e(x−y) dy,
+  under the L¹ norm; β is the adelic bicharacter and e the vacuum function `CyclotomicTower.vacuumFn`.
+* `UnitaryGroups.Space.finitePart`: The finite part 𝒮_f: the subspace of 𝒮(V) spanned by the translates of the
+  vacuum under the finite Heisenberg operators `UnitaryGroups.Space.finHeisenbergOp`.
+* `NumberFields.rightStabilizer`: The subgroup of k in G with f(gk) = f(g) for all g.
+* `AutomorphicForm.AlgForm`: Smooth algebraic forms of weight (κ, e): functions φ on G_f with values in vectors
+  indexed by `SchurModule.WeylIndex n κ`, with φ(γg) = ρ(γ)φ(g) for rational γ and an open stabiliser.
+* `ThetaFunction.schurJet`: The matrix of jets of a power series along the entries of `schur κ`.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
 
 @[expose] public section
 
@@ -41,7 +46,7 @@ open PoincareMap
 
 noncomputable section
 
-namespace New
+namespace ThetaLift
 
 open NumberField Matrix MvPolynomial Space Fock Finset GeneralLinearGroup G Fintype Subgroup
 
@@ -78,7 +83,7 @@ lemma isHomogeneous_iff_aeval_smul_X {σ : Type*} {Q : MvPolynomial σ ℂ} {d :
 
 /-- The weight `(κ, e)` of rank `n` goes up to rank `n'` along the exponent `eb`. Here `κ τ h` is
 the number of columns of height `h` at the place `τ`. There are three conditions: no column has
-height strictly between `card n` and `card n'`, and `card n ≤ card n'` (`New.FitsRanks`); the
+height strictly between `card n` and `card n'`, and `card n ≤ card n'` (`MatrixAlgebra.FitsRanks`); the
 rank grows, `card n < card n'`; and `e τ = eb τ + κ τ (card n)`, since in rank `n` the columns of
 height `card n` give a power of the determinant, whose exponent is added to `eb τ`. -/
 def IsLiftWeight {Φ : Type} (n n' : Type) [Fintype n] [Fintype n'] (κ : Φ → ℕ → ℕ) (eb e : Φ → ℤ) :
@@ -106,10 +111,11 @@ def schurCoeffPoly {E : Type} [Field E] [NumberField E] {κ : InfinitePlace E �
     (A : WeylIndex n' κ → ℂ) (ξ : WeylIndex n κ → ℂ) : MvPolynomial (InfinitePlace E × n' × n) ℂ :=
   C ∘ A ⬝ᵥ schur κ (fun τ : InfinitePlace E ↦ of fun (b : n') (c : n) ↦ X (τ, b, c)) *ᵥ C ∘ ξ
 
-/-- The finite Heisenberg operator `New.Space.finHeisenbergOp` of a vector x over the finite adeles,
+open UnitaryGroups.Space in
+/-- The finite Heisenberg operator `UnitaryGroups.Space.finHeisenbergOp` of a vector x over the finite adeles,
 restricted to the finite part 𝒮_f of 𝒮(V). -/
 @[simps! apply_coe]
-def Space.heisenbergFinPart (x : n → 𝔸f E) : Module.End ℂ V.finitePart :=
+def _root_.UnitaryGroups.Space.heisenbergFinPart (x : n → 𝔸f E) : Module.End ℂ V.finitePart :=
   LinearMap.restrict (V.finHeisenbergOp x) fun _ ↦ finHeisenbergOp_mem_finitePart x
 
 variable (n n' κ e) in
@@ -117,7 +123,7 @@ variable (n n' κ e) in
 and a linear map `jetMap` from S to linear maps from functions on `WeylIndex n κ` to functions on
 `WeylIndex n' κ`, equivariant for the rational points Γ × Γ' in weight e on the source and ea on
 the target; every datum has an open stabiliser. The subgroup K does not enter the fields: it is the
-level at which `New.Kernel.lift` integrates. -/
+level at which `ThetaLift.Kernel.lift` integrates. -/
 structure Kernel (K : Subgroup (Gf E n)) (S : Type*) [AddCommGroup S] [Module ℂ S] where
   /-- The action of the finite points `G_f × G'_f` on the data. -/
   ω : Representation ℂ (Gf E n × Gf E n') S
@@ -142,11 +148,11 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n]
 lemma Kernel.omega_omega (p q : Gf E n × Gf E n') (Φ : S) : k.ω p (k.ω q Φ) = k.ω (p * q) Φ := by
   simp
 
-/-- Let `k` be an abstract theta kernel (`New.Kernel`) over a CM field `E`, with a representation
+/-- Let `k` be an abstract theta kernel (`ThetaLift.Kernel`) over a CM field `E`, with a representation
 `ω` of `G_f × G'_f` on the data `S` and a jet map `jetMap` from data to linear maps from functions
 on `WeylIndex n κ` to functions on `WeylIndex n' κ`. For a datum `Φ`, an algebraic form `φ` of
 weight `(κ, e)` and `h ∈ G'_f`, the integrand `g ↦ jetMap(ω(g, h)Φ)(φ(g))` of the theta lift lies in
-`New.smoothInvariants stdRatPoints`. In words, it is left invariant under the rational points
+`NumberFields.smoothInvariants stdRatPoints`. In words, it is left invariant under the rational points
 `U_n(E)`, and its stabiliser under right translation is open. -/
 @[simp]
 lemma Kernel.integrand_mem_smoothInvariants (Φ : S) (φ : AlgForm n κ e) (h : Gf E n') :
@@ -173,7 +179,7 @@ variable [IsLevel K]
 
 /-- The theta lift with datum Φ. An algebraic form φ of weight (κ, e) goes to the algebraic form
 h ↦ ∫ jetMap(ω(g,h)Φ)(φ(g)) dg of weight (κ, ea). The integral is over Γ\G_f, Γ the rational
-points, for the Haar measure with vol K = 1 (`New.classIntegral`). -/
+points, for the Haar measure with vol K = 1 (`NumberFields.classIntegral`). -/
 def Kernel.lift : S →ₗ[ℂ] AlgForm n κ e →ₗ[ℂ] AlgForm n' κ ea := by
   refine LinearMap.mk₂ ℂ
     (fun Φ φ ↦
@@ -290,7 +296,7 @@ lemma realPairWeil_schurCoeffPoly (hκ : IsLiftWeight n n' κ eb e) {ea : Infini
 
 variable [WeilData E]
 
-/-- If the ranks fit `κ` (`New.FitsRanks`), scaling the entries of the variable matrices `z τ` by
+/-- If the ranks fit `κ` (`MatrixAlgebra.FitsRanks`), scaling the entries of the variable matrices `z τ` by
 `c` multiplies each entry of `schur κ z` by `c` to the number of boxes in the columns of height
 below `card n'`. -/
 lemma aeval_smul_X_schur {Φ : Type} [Fintype Φ] [DecidableEq Φ] {κ : Φ → ℕ → ℕ}
@@ -306,7 +312,7 @@ lemma aeval_smul_X_schur {Φ : Type} [Fintype Φ] [DecidableEq Φ] {κ : Φ → 
     rw [schur_smul h_fits, prod_pow_eq_pow_sum]
   simpa [map_schur h_fits, ← C_mul', smul_of, Pi.smul_def] using congrFun₂ h_smul i' i
 
-/-- If the ranks fit `κ` (`New.FitsRanks`), the entries of `schur κ z` are homogeneous polynomials
+/-- If the ranks fit `κ` (`MatrixAlgebra.FitsRanks`), the entries of `schur κ z` are homogeneous polynomials
 in the entries of the variable matrices `z τ`. The degree is the number of boxes in the columns of
 height below `card n'`. -/
 lemma isHomogeneous_schur {Φ : Type} [Fintype Φ] [DecidableEq Φ] {κ : Φ → ℕ → ℕ}
@@ -407,6 +413,6 @@ def thetaKernel (hκ : IsLiftWeight n n' κ eb e) (c : ℂ) {a b : AutChar E} {e
     refine isOpen_mono ?_ (L.prod L').2
     simp_all [LE.le, mem_prod, Subtype.ext_iff]
 
-end New
+end ThetaLift
 
 end

@@ -7,9 +7,9 @@ public import GaloisRepresentations.Existence.PadicComparison.Primitive.PeriodCo
 
 The field `k` is embedded in `ℚ̄_p`, so it has characteristic zero. For a `p`-adic test `S`, put
 `T = S[1/p]`, and let `B_S = W(S^♭)[1/p] / (ker θ)²` be the square-zero extension
-`New.Variety.thickeningOver` of `T` by `T`.
+`Existence.Variety.thickeningOver` of `T` by `T`.
 Put `B_{S,M} = B_S ×_T (T ⊕ M)`. All groups are `Ext` groups of functors to abelian groups
-(`New.Variety.H`). On pairs `(S, M)` with `M = T ^ n`, the Hodge–Tate map `λ_h` restricts a Hodge
+(`Existence.Variety.H`). On pairs `(S, M)` with `M = T ^ n`, the Hodge–Tate map `λ_h` restricts a Hodge
 class to the pairs. It then composes it with the `h`-th Yoneda power of the class of a contraction
 cocycle, followed by the projection to degree zero. So `λ_h` lands in the cohomology of `N(B_{S,M})`
 on pairs. This map is natural, turns scaling by `t` into multiplication by `t ^ h`, and satisfies a
@@ -17,34 +17,34 @@ binomial product rule.
 
 ## Main definitions and results
 
-* `New.Variety.HodgeTatePair`: pairs `(S, M)` with `M = T ^ n`; a map has a semilinear part
+* `Existence.Variety.HodgeTatePair`: pairs `(S, M)` with `M = T ^ n`; a map has a semilinear part
   `M → T' × M'`.
-* `New.Variety.HodgeTatePair.contractionPow`: the `h`-th Yoneda power of the class of the
-  contraction cocycle `New.Variety.HodgeTatePair.contractionCocycle`, followed by the projection to
-  degree zero. It is `k`-linear (`New.Variety.HodgeTatePair.act_comp_contractionPow`)
-  and has weight `h` (`New.Variety.HodgeTatePair.scaleModule_comp_contractionPow`).
-* `New.Variety.hodgeTateMap`: restrict a class of `New.Variety.HodgeH` to these pairs and compose
-  with `contractionPow h`. `New.Variety.restrictToPairs` maps the degree-`n` cohomology of `N(T)` on
-  `p`-adic tests to the same target `New.Variety.PairH`.
-* `New.Variety.PairRestrictBijective`: restriction along `B_{S,M} → T` is bijective on cohomology in
+* `Existence.Variety.HodgeTatePair.contractionPow`: the `h`-th Yoneda power of the class of the
+  contraction cocycle `Existence.Variety.HodgeTatePair.contractionCocycle`, followed by the projection to
+  degree zero. It is `k`-linear (`Existence.Variety.HodgeTatePair.act_comp_contractionPow`)
+  and has weight `h` (`Existence.Variety.HodgeTatePair.scaleModule_comp_contractionPow`).
+* `Existence.Variety.hodgeTateMap`: restrict a class of `Existence.Variety.HodgeH` to these pairs and compose
+  with `contractionPow h`. `Existence.Variety.restrictToPairs` maps the degree-`n` cohomology of `N(T)` on
+  `p`-adic tests to the same target `Existence.Variety.PairH`.
+* `Existence.Variety.PairRestrictBijective`: restriction along `B_{S,M} → T` is bijective on cohomology in
   all degrees.
-* `New.Variety.PairRestrictBijective.exists_hodgeTateMap_eq`: under this hypothesis,
+* `Existence.Variety.PairRestrictBijective.exists_hodgeTateMap_eq`: under this hypothesis,
   `hodgeTateMap h x` for `x` of degree `q` comes from a class of degree `q + h`.
-* `New.Variety.IsChartCovered.pairRestrictBijective`: `PairRestrictBijective` holds for `ℤ[X]` if
+* `Existence.Variety.IsChartCovered.pairRestrictBijective`: `PairRestrictBijective` holds for `ℤ[X]` if
   `X` is covered by étale charts. The map `B_{S,M} → T` is a square-zero extension
-  (`New.Variety.HodgeTatePair.isSquareZero_toGeneric`), so the lifts of a point of a chart of
+  (`Existence.Variety.HodgeTatePair.isSquareZero_toGeneric`), so the lifts of a point of a chart of
   dimension `n` are represented by one pair `(S, T ^ n)`.
 
 Notions from other files:
-* `New.Variety.PadicTest`: a p-adic test, a non-empty family of cells (`New.Variety.IsCell`) with a
+* `Existence.Variety.PadicTest`: a p-adic test, a non-empty family of cells (`Existence.Variety.IsCell`) with a
   ring map from O_C to their product.
-* `New.Variety.Cocycle`: a 1-cocycle from F to G, homomorphisms D(f): F(c) → G(d) for f: c → d, with
+* `Existence.Variety.Cocycle`: a 1-cocycle from F to G, homomorphisms D(f): F(c) → G(d) for f: c → d, with
   D(gf) = G(g)D(f) + D(g)F(f); `D.cohomClass` is its class in Ext¹(F, G).
-* `New.Variety.contraction`: for semilinear φ = (φ₀, φ₁): M → T' × M', the map ⋀M → ⋀M' that
+* `Existence.Variety.contraction`: for semilinear φ = (φ₀, φ₁): M → T' × M', the map ⋀M → ⋀M' that
   contracts with φ₀ and applies φ₁.
-* `New.Variety.TotalH`: the total Ext group, the direct sum of the Ext^n(N,F) over all n ≥ 0;
+* `Existence.Variety.TotalH`: the total Ext group, the direct sum of the Ext^n(N,F) over all n ≥ 0;
   `comp x y` is the Yoneda product, `x` followed by `y`.
-* `New.Variety.HodgeH`: Hodge cohomology of a functor N on k-algebras, Ext^q from (A, M) ↦ N(A ⊕ M)
+* `Existence.Variety.HodgeH`: Hodge cohomology of a functor N on k-algebras, Ext^q from (A, M) ↦ N(A ⊕ M)
   to (A, M) ↦ ⋀_A M on pairs of a k-algebra A and a free module M = A^ι.
 
 ## Relation to the literature
@@ -52,18 +52,24 @@ Notions from other files:
 Known; see `GaloisRepresentations.Existence.PadicComparison.HodgeTate.PeriodMap` for sources.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
+namespace Existence.Variety.HodgeTatePair
+end Existence.Variety.HodgeTatePair
+
 @[expose] public section
 
 noncomputable section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## The site of Hodge–Tate pairs and powers of the contraction class
 
-* `New.Variety.HodgeTatePair.pairAlg`: the ring `B_{S,M} = B_S ×_T (T ⊕ M)`, with its projections
-  `New.Variety.HodgeTatePair.toSqZero` to `T ⊕ M` and `New.Variety.HodgeTatePair.toGeneric` to `T`.
-* `New.Variety.HodgeTatePair.contractionCocycle`: contraction with the component `M → T'` is a
+* `Existence.Variety.HodgeTatePair.pairAlg`: the ring `B_{S,M} = B_S ×_T (T ⊕ M)`, with its projections
+  `Existence.Variety.HodgeTatePair.toSqZero` to `T ⊕ M` and `Existence.Variety.HodgeTatePair.toGeneric` to `T`.
+* `Existence.Variety.HodgeTatePair.contractionCocycle`: contraction with the component `M → T'` is a
   1-cocycle from `Λ = ⋀_T M` to `Λ`.
 -/
 
@@ -90,7 +96,7 @@ variable (X : HodgeTatePair)
 
 namespace HodgeTatePair
 
-/-- For a pair (S, M), the k-algebra T = S[1/p]: `New.Variety.genericOver` of the test S, its ring
+/-- For a pair (S, M), the k-algebra T = S[1/p]: `Existence.Variety.genericOver` of the test S, its ring
 with p inverted. -/
 abbrev GenericRing : CommAlg k := genericOver X.test
 
@@ -135,7 +141,7 @@ def toHodgeTest : HodgeTatePair ⥤ HodgeTest k := by
 
 /-! ### The rings `B_{S,M}` -/
 
-/-- For a pair (S,M), the k-algebra B_S ×_T (T ⊕ M), with B_S as in `New.Variety.thickeningOver`
+/-- For a pair (S,M), the k-algebra B_S ×_T (T ⊕ M), with B_S as in `Existence.Variety.thickeningOver`
 and T ⊕ M the trivial square-zero extension. -/
 abbrev PairRing :
     Subalgebra k (thickeningOver.obj X.test ×
@@ -244,18 +250,18 @@ def toGeneric : pairAlg ⟶ toTest ⋙ genericOver := toSqZero ≫ {app _ := bas
 coefficients of Hodge cohomology. -/
 abbrev formCoeff : HodgeTatePair ⥤ AddCommGrpCat := toHodgeTest ⋙ hodgeCoeff
 
-/-- The coefficient functor `New.Variety.genericCoeff` (S ↦ T = S[1/p]) on p-adic tests, restricted
+/-- The coefficient functor `Existence.Variety.genericCoeff` (S ↦ T = S[1/p]) on p-adic tests, restricted
 to pairs along (S,M) ↦ S. -/
 abbrev scalarCoeff : HodgeTatePair ⥤ AddCommGrpCat := toTest ⋙ genericCoeff
 
 /-- The field k acts on F = `scalarCoeff`, (S, M) ↦ T, by natural endomorphisms `CoeffAction.act t`,
-here multiplication by t on T, through its action on `New.Variety.genericCoeff`. -/
+here multiplication by t on T, through its action on `Existence.Variety.genericCoeff`. -/
 instance : CoeffAction k scalarCoeff :=
   ⟨.comp ⟨(restrictAlong _).mapEnd _, rfl, by tauto⟩ CoeffAction.act⟩
 
 seal PadicTest.genericAlg in
 /-- The cocycle from Λ = ⋀_T M (`formCoeff`) to itself that assigns to a morphism (f, φ) with
-φ = (φ₀, φ₁) the map `New.Variety.contraction φ` : ⋀M → ⋀M', which contracts with φ₀ and applies
+φ = (φ₀, φ₁) the map `Existence.Variety.contraction φ` : ⋀M → ⋀M', which contracts with φ₀ and applies
 φ₁ to the remaining factors. -/
 def contractionCocycle : Cocycle formCoeff formCoeff where
   component f := uliftFunctor.map (AddCommGrpCat.ofHom (contraction f.2).toAddMonoidHom)
@@ -635,7 +641,7 @@ lemma HodgeTatePair.contractionPow_cup {a : ℕ} {M L : AbFunctor HodgeTatePair}
 class of degree `a` on `N` (with flat values) and `y` one of degree `b` on `N'`. Their product
 `x ∧ y = cup exteriorAlg.mulPairing x y e`, through the wedge product, is a Hodge class of degree
 `n = b + a` on `N ⊗ N'` (`abTensor`, objectwise), and `λ_l(x ∧ y) = ∑_{h ≤ l} C(l, h)
-(-1)^((a + h)(l - h)) λ_h(x) × λ_{l-h}(y)`. On the right `New.Variety.HodgeTatePair.cross Y` is the
+(-1)^((a + h)(l - h)) λ_h(x) × λ_{l-h}(y)`. On the right `Existence.Variety.HodgeTatePair.cross Y` is the
 linear map `X ↦ X × Y`; the binomial coefficient and the sign multiply this map before it is applied
 to `λ_h(x)`. -/
 lemma hodgeTateMap_cup {n a b : ℕ} [HasFlatValues N] (x : HodgeH N a) (y : HodgeH N' b)
@@ -663,8 +669,8 @@ end HodgeTateMap
 /-!
 ## Bijectivity of restriction along B_{S,M} → S[1/p] for chart-covered functors
 
-`New.Variety.Comparison.pull` is the pull-back of classes between two sites, and
-`New.Variety.genericCoeff` is the functor `S ↦ T`.
+`Existence.Variety.Comparison.pull` is the pull-back of classes between two sites, and
+`Existence.Variety.genericCoeff` is the functor `S ↦ T`.
 -/
 
 section HodgeTateRestriction
@@ -681,7 +687,7 @@ def PairRestrictBijective (N : CommAlg k ⥤ AddCommGrpCat) : Prop :=
   (Comparison.restrict HodgeTatePair.toTest genericCoeff).IsBijective (N := genericOver ⋙ N)
     (Functor.whiskerRight toGeneric N)
 
-/-- Under `New.Variety.PairRestrictBijective` the map `New.Variety.restrictToPairs` from degree `n`
+/-- Under `Existence.Variety.PairRestrictBijective` the map `Existence.Variety.restrictToPairs` from degree `n`
 to total cohomology on pairs is injective, for every `n`. -/
 lemma PairRestrictBijective.injective_restrictToPairs {N : CommAlg k ⥤ AddCommGrpCat} {n : ℕ}
     (hN : PairRestrictBijective N) :
@@ -701,8 +707,8 @@ lemma HodgeTatePair.exists_contractionPow_eq_directSum_of (h : ℕ) :
     rfl
 
 /-- If restriction along B_{S,M} → T = S[1/p] is bijective on the cohomology of N
-(`New.Variety.PairRestrictBijective`), then for `x : HodgeH N q` the class `hodgeTateMap h x` is the
-restriction (`New.Variety.restrictToPairs`) of a class of degree q + h on p-adic tests. -/
+(`Existence.Variety.PairRestrictBijective`), then for `x : HodgeH N q` the class `hodgeTateMap h x` is the
+restriction (`Existence.Variety.restrictToPairs`) of a class of degree q + h on p-adic tests. -/
 lemma PairRestrictBijective.exists_hodgeTateMap_eq {N : CommAlg k ⥤ AddCommGrpCat} {q : ℕ}
     (hN : PairRestrictBijective N) (h : ℕ) (x : HodgeH N q) :
     ∃ ξ : H (genericOver ⋙ N) genericCoeff (q + h),
@@ -777,7 +783,7 @@ lemma HodgeTatePair.hasPartitions_scalarCoeff :
 
 /-- Let `X` be a functor from `k`-algebras to types such that every field-valued point of `X` lies
 in an étale chart with `n` coordinates (`IsChartCovered n X`). Then `freeAb X`, the functor
-`A ↦ ℤ[X(A)]`, satisfies `New.Variety.PairRestrictBijective`. With `T = S[1/p]`, this means that
+`A ↦ ℤ[X(A)]`, satisfies `Existence.Variety.PairRestrictBijective`. With `T = S[1/p]`, this means that
 pull-back along `B_{S,M} → T` is bijective in every degree, from the cohomology of `S ↦ ℤ[X(T)]` on
 `p`-adic tests `S` to that of `(S, M) ↦ ℤ[X(B_{S,M})]` on pairs `(S, M)`, both with coefficients
 `T`. -/
@@ -854,6 +860,6 @@ lemma IsChartCovered.pairRestrictBijective {n : ℕ} {X : CommAlg k ⥤ Type 1}
 
 end HodgeTateRestriction
 
-end New.Variety
+end Existence.Variety
 
 end

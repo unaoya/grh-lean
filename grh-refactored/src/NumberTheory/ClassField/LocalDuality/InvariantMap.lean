@@ -6,32 +6,37 @@ public import NumberTheory.ClassField.LocalDuality.KummerFiniteness
 # The local invariant Br(k) ≅ Q/Z and its behaviour under restriction and maps of local fields
 
 The invariant map of local class field theory, for a henselian local field `k` of characteristic `0`
-with absolute Galois group `Γ` acting on `Ω` (`New.IsLocalGalois`).
+with absolute Galois group `Γ` acting on `Ω` (`NumberFields.IsLocalGalois`).
 
-* `New.IsLocalGalois.isClassOfInvariant_classOfInvariant`: the chosen map
-  `New.Cohomology.classOfInvariant` from ℚ/ℤ to H²(Γ, Ωˣ) is injective and computes the cyclic
+* `NumberFields.IsLocalGalois.isClassOfInvariant_classOfInvariant`: the chosen map
+  `ClassField.Cohomology.classOfInvariant` from ℚ/ℤ to H²(Γ, Ωˣ) is injective and computes the cyclic
   classes of unramified characters.
-* `New.IsLocalGalois.classOfInvariant_bijective`: `New.Cohomology.classOfInvariant` is bijective, so
+* `NumberFields.IsLocalGalois.classOfInvariant_bijective`: `ClassField.Cohomology.classOfInvariant` is bijective, so
   it identifies ℚ/ℤ with H²(Γ, Ωˣ).
-* `New.Cohomology.resH2_classOfInvariant`, `New.IsLocalGalois.exists_resH2_classOfInvariant_eq`:
+* `ClassField.Cohomology.resH2_classOfInvariant`, `NumberFields.IsLocalGalois.exists_resH2_classOfInvariant_eq`:
   restriction to an open subgroup multiplies the invariant by the index and is onto.
-* `New.IsLocalGalois.pairMapH2_classOfInvariant_of_ordRat_eq`,
-  `New.IsLocalGalois.pairMapH2_classOfInvariant`: a map of local fields with ramification index `e`
+* `NumberFields.IsLocalGalois.pairMapH2_classOfInvariant_of_ordRat_eq`,
+  `NumberFields.IsLocalGalois.pairMapH2_classOfInvariant`: a map of local fields with ramification index `e`
   and residue degree `f` multiplies the invariant by `e * f`.
 
 Notions from other files:
-* `New.unitsModule`, `New.unitsRep`: `Ωˣ` written additively (`New.DiscreteUnits`) with the action
+* `ClassField.unitsModule`, `NumberFields.unitsRep`: `Ωˣ` written additively (`NumberFields.DiscreteUnits`) with the action
   of `Γ`, as a discrete module and as a representation; `H0` are its `Γ`-invariants, the units
   of `k`.
-* `New.DiscreteModule.resH2`: restriction of a class in `H²(Γ, M)` to a subgroup of `Γ`; a class is
+* `ClassField.DiscreteModule.resH2`: restriction of a class in `H²(Γ, M)` to a subgroup of `Γ`; a class is
   split by `V` when its restriction to `V` is zero.
-* `New.cyclicClass`: the cyclic class (symbol) `(χ, w) = δχ ∪ w` of a character `χ : Γ → ℚ/ℤ` and
+* `ClassField.cyclicClass`: the cyclic class (symbol) `(χ, w) = δχ ∪ w` of a character `χ : Γ → ℚ/ℤ` and
   an invariant `w`.
 
 ## Relation to the literature
 
 Known; see `NumberTheory.ClassField.Local.ArtinMap` for sources.
 -/
+
+open Analysis ClassField Existence MatrixAlgebra NumberFields
+
+namespace ClassField.Cohomology
+end ClassField.Cohomology
 
 @[expose] public section
 
@@ -45,7 +50,10 @@ private lemma Nat.eq_of_pow_sub_one_mul_eq_mul_pow {R l c : ℕ} (hl : l.Prime)
     rw [h, mul_pow, ← mul_assoc, pow_sub_one_mul hl.ne_zero]
   exact Nat.pow_left_injective (Nat.sub_ne_zero_of_lt hl.one_lt) (by exact_mod_cast h_pow)
 
-namespace New.IsLocalGalois
+namespace ClassField
+end ClassField
+namespace NumberFields.IsLocalGalois
+open ClassField
 
 open Cohomology Function DiscreteModule Subgroup QZChar QuotientGroup QZ DiscreteUnits AddMonoidHom
 
@@ -295,12 +303,13 @@ lemma pairMapH2_classOfInvariant {Γ' k' Ω' : Type} [Group Γ'] [TopologicalSpa
       classOfInvariant Γ' k' A' ((e * f) • r) :=
   pairMapH2_classOfInvariant_of_ordRat_eq φ j hA hj he.left he.right hf r
 
+open ClassField.Cohomology NumberFields.Cohomology in
 /-- Restriction to an open subgroup `V`, the Galois group of `Ω` over the fixed field
 `fixedFieldOf V`, sends the class of `r` to the class of `[Γ : V] • r`.
 
 Part of the functoriality of the local invariant: in characteristic 0, restriction to an open
 subgroup multiplies the invariant by the degree, expressed through the inverse map ℚ/ℤ → H². -/
-lemma _root_.New.Cohomology.resH2_classOfInvariant {r : QZ} :
+lemma _root_.ClassField.Cohomology.resH2_classOfInvariant {r : QZ} :
     (unitsModule Γ).resH2 V (classOfInvariant Γ k A r) =
       classOfInvariant V.toSubgroup (fixedFieldOf V.toSubgroup) A (V.index • r) := by
   -- The degree `[Γ : V]` is `e * f`, so this is `pairMapH2_classOfInvariant_of_ordRat_eq` for the
@@ -326,7 +335,7 @@ lemma resH2_classOfInvariant_eq_zero {r : QZ} (h_kill : V.index • r = 0) :
 /-! ### The invariant -/
 
 /-- For a henselian local field `k` of characteristic `0` with absolute Galois group `Γ`, the map
-`New.Cohomology.classOfInvariant` from `ℚ/ℤ` to `H²(Γ, Ωˣ)` is bijective. So the Brauer group of `k`
+`ClassField.Cohomology.classOfInvariant` from `ℚ/ℤ` to `H²(Γ, Ωˣ)` is bijective. So the Brauer group of `k`
 is `ℚ/ℤ`.
 
 This is the invariant isomorphism, stated for the inverse map ℚ/ℤ → H²(Γ, Ωˣ) and for `k` henselian
@@ -367,4 +376,6 @@ lemma exists_resH2_classOfInvariant_eq (y : ((unitsModule Γ).restrictTo V).H2) 
     DivisibleBy.surjective_smul _ ℤ (Int.natCast_ne_zero.mpr index_ne_zero_of_finite) s
   exact ⟨r, resH2_classOfInvariant V⟩
 
-end New.IsLocalGalois
+end NumberFields.IsLocalGalois
+namespace ClassField
+end ClassField

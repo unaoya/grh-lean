@@ -14,6 +14,8 @@ The modulus `q₂` is `(q₀ d) ^ (s + 6)`, and `bigOmega` uses the logarithmic 
 `L(1, χ_K)` and the root discriminant of `E`.
 -/
 
+open ClassField Existence MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
@@ -29,7 +31,7 @@ The first part forces `q₀ ≠ 0`; as `q₀` is even, it says that `q₀/2` div
 second part says that the quotient is odd. The exponent `ε` of the scales is not a field: it enters
 only the existence of admissible data (`New.eventually_exists_data`). -/
 @[local grind]
-structure New.Parameters where
+structure CyclotomicTower.Parameters where
   /-- The modulus `q₀`. -/
   q₀ : ℕ
   /-- The prime `d` with `K = ℚ(√-d)`. -/
@@ -41,7 +43,7 @@ structure New.Parameters where
   /-- `d ≡ q₀/2 - 1 mod q₀`, stated as: `q₀` divides `2 (d + 1)` but not `d + 1`. -/
   q₀_dvd_and_not_dvd : q₀ ∣ 2 * (d + 1) ∧ ¬q₀ ∣ d + 1
 
-namespace New.Parameters
+namespace CyclotomicTower.Parameters
 
 variable (P : Parameters) (s : ℕ)
 
@@ -55,23 +57,23 @@ instance instPrimeSevenModEight : PrimeSevenModEight P.d where
   mod_eight := by grind [→ dvd_trans]
 
 /-- The number `l₀`: for `s ≥ 1`, the least power of `3` above `27 s`. -/
-def _root_.New.l₀ (s : ℕ) : ℕ := 3 ^ (Nat.log 3 s + 4)
+def _root_.CyclotomicTower.l₀ (s : ℕ) : ℕ := 3 ^ (Nat.log 3 s + 4)
 
-lemma _root_.New.mul_lt_l₀ (s : ℕ) : 27 * s < l₀ s := by
+lemma _root_.CyclotomicTower.mul_lt_l₀ (s : ℕ) : 27 * s < l₀ s := by
   have h_log : s < 3 ^ (Nat.log 3 s + 1) := Nat.lt_pow_succ_log_self (by norm_num) s
   rw [l₀, pow_add] at *
   omega
 
-lemma _root_.New.l₀_le_mul {s : ℕ} (hs : s ≠ 0) : l₀ s ≤ 81 * s := by
+lemma _root_.CyclotomicTower.l₀_le_mul {s : ℕ} (hs : s ≠ 0) : l₀ s ≤ 81 * s := by
   have h_log : 3 ^ Nat.log 3 s ≤ s := Nat.pow_log_le_self 3 hs
   rw [l₀, pow_add]
   omega
 
 /-- The ratio `q₁ / q₀ = 3 l₀ 2 ^ s`; see `towerDeg_eq`. -/
-def _root_.New.towerDeg : ℕ := 3 ^ (Nat.log 3 s + 5) * 2 ^ s
+def _root_.CyclotomicTower.towerDeg : ℕ := 3 ^ (Nat.log 3 s + 5) * 2 ^ s
   deriving NeZero
 
-lemma _root_.New.towerDeg_eq (s : ℕ) : towerDeg s = 3 * l₀ s * 2 ^ s := by
+lemma _root_.CyclotomicTower.towerDeg_eq (s : ℕ) : towerDeg s = 3 * l₀ s * 2 ^ s := by
   rw [towerDeg, l₀, ← pow_succ']
 
 /-- The order `q₁ = q₀ * towerDeg s` of the root of unity `ζ` that generates `E` over `K`. -/
@@ -166,7 +168,7 @@ def E : Type := CyclotomicField (P.q₁ s) P.K
   deriving Field, Algebra P.K, NumberField
 
 /-- The infinite places of the field E = K(ζ) at level s; they carry the group structure of
-Gal(E/K) (`New.Parameters.galOfPlace`). -/
+Gal(E/K) (`CyclotomicTower.Parameters.galOfPlace`). -/
 protected abbrev Φ : Type := InfinitePlace (P.E s)
 
 /-- The real number exp(γ − Re L′/L(1, χ_K))·2π/rd_E, with γ Euler's constant and rd_E the
@@ -222,7 +224,7 @@ positive. Here `chowlaSelbergConst d` is `γ - Re L'/L(1, χ_K)`, with `γ` Eule
 lemma bigOmega_pos {P : Parameters} {s : ℕ} : 0 < bigOmega P s := by
   simp [bigOmega, rootDiscr_pos, Real.pi_pos, Real.exp_pos]
 
-end New.Parameters
+end CyclotomicTower.Parameters
 
 end Parameters
 

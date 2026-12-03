@@ -5,25 +5,27 @@ public import Foundations.LinearAlgebra.Base
 /-!
 # Absolutely integrally closed rings and their stability properties; Frobenius powers
 
-* `New.Variety.frobPow`: the ring endomorphism `x ↦ x ^ p ^ f`, for a prime `p` with `p = 0` in
+* `FormalSeries.Variety.frobPow`: the ring endomorphism `x ↦ x ^ p ^ f`, for a prime `p` with `p = 0` in
   the ring.
-* `New.Variety.IsAbsIntegrallyClosed`: every monic polynomial of positive degree has a root (the
+* `FormalSeries.Variety.IsAbsIntegrallyClosed`: every monic polynomial of positive degree has a root (the
   ring need not be a domain).
 * The property passes to subrings that are integrally closed in the ring
-  (`New.Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn`), to quotients
-  (`New.Variety.IsAbsIntegrallyClosed.of_surjective`) and to localisations
-  (`New.Variety.IsAbsIntegrallyClosed.of_isLocalization`). For a field it means algebraically
+  (`FormalSeries.Variety.IsAbsIntegrallyClosed.of_isIntegrallyClosedIn`), to quotients
+  (`FormalSeries.Variety.IsAbsIntegrallyClosed.of_surjective`) and to localisations
+  (`FormalSeries.Variety.IsAbsIntegrallyClosed.of_isLocalization`). For a field it means algebraically
   closed: algebraically closed fields have it by an instance, and
-  `New.Variety.IsAbsIntegrallyClosed.isAlgClosed` gives the converse.
-* `New.Variety.IsAbsIntegrallyClosed.exists_root_map_eq`,
-  `New.Variety.IsAbsIntegrallyClosed.mem_range_of_isIntegralElem`: for `f : A →+* B` from an
+  `FormalSeries.Variety.IsAbsIntegrallyClosed.isAlgClosed` gives the converse.
+* `FormalSeries.Variety.IsAbsIntegrallyClosed.exists_root_map_eq`,
+  `FormalSeries.Variety.IsAbsIntegrallyClosed.mem_range_of_isIntegralElem`: for `f : A →+* B` from an
   absolutely integrally closed ring into a domain, roots in `B` of monic polynomials over `A` lift
   to roots in `A`, so integral elements lie in the image.
 -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New.Variety
+namespace FormalSeries.Variety
 
 variable {R : Type*} [Ring R]
 
@@ -33,11 +35,11 @@ divides a. -/
 def IsComparableRing {A : Type*} [Mul A] (f : A → R) : Prop :=
   ∀ a b : R, ∃ e : A, IsIdempotentElem e ∧ a ∣ f e * b ∧ b ∣ (1 - f e) * a
 
-end New.Variety
+end FormalSeries.Variety
 
 open Polynomial IsLocalization
 
-namespace New.Variety
+namespace FormalSeries.Variety
 
 /-- The ring endomorphism `x ↦ x ^ p ^ f` of a commutative ring `B` in which the prime `p` is
 zero. -/
@@ -224,9 +226,9 @@ lemma mem_range_of_isIntegralElem [hA : IsAbsIntegrallyClosed A] {f : A →+* B}
 
 end IsAbsIntegrallyClosed
 
-end New.Variety
+end FormalSeries.Variety
 
-namespace New.Variety
+namespace FormalSeries.Variety
 
 variable (A : Type*) [CommRing A]
 
@@ -234,4 +236,4 @@ variable (A : Type*) [CommRing A]
 polynomial of positive degree has a root. -/
 class IsAbsIntegrallyClosedLocal extends IsDomain A, IsLocalRing A, IsAbsIntegrallyClosed A
 
-end New.Variety
+end FormalSeries.Variety

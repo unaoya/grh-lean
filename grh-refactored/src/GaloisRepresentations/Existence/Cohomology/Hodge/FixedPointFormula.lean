@@ -8,49 +8,49 @@ public import Foundations.PowerSeries.General.Algebra.MultivariatePolynomials
 /-!
 # Reduced coincidences and the fixed point formula in Hodge cohomology
 
-Let `W`, `X` be functors from `k`-algebras to sets (`New.Variety.CommAlg k ⥤ Type 1`), standing for
+Let `W`, `X` be functors from `k`-algebras to sets (`Existence.Variety.CommAlg k ⥤ Type 1`), standing for
 schemes, and let `u c : W ⟶ X` be two maps. A coincidence is a point `x` of `W` with `c x = u x`.
 The file proves the fixed point formula in Hodge cohomology `Hdg^d(W)`, that is
 `HodgeH (freeAb.obj W) d`, computed on square-zero extensions `A ⊕ M`: a pulled-back diagonal class
-is a sum of point classes `New.Variety.pointClass d w` over the coincidences, weighted by Jacobian
+is a sum of point classes `Existence.Variety.pointClass d w` over the coincidences, weighted by Jacobian
 determinants. If `k` is algebraically closed, `X` is separated, every `k[ε]`-valued coincidence is
 constant and finitely many charts of `W` contain all field-valued coincidences, then the
 coincidences form a finite set of rational points, which carry these local terms.
 
 ## Main definitions and results
 
-* `New.Variety.ConstIfCoincident`, `New.Variety.IsCoincidenceSet`: reduced coincidences, and a
+* `Existence.Variety.ConstIfCoincident`, `Existence.Variety.IsCoincidenceSet`: reduced coincidences, and a
   finite set of rational points that lists them all.
-* `New.Variety.HasJacobianRatio`: the local term, the determinant of `(t du - dc) (du - dc)⁻¹`.
-* `New.Variety.IsTangentPoly.hasJacobianRatio_eval_div`: a tangent polynomial `P` with `P 1 ≠ 0`
-  gives this term as `P t / P 1`; by `New.Variety.IsTangentPoly.constIfCoincident` the coincidences
+* `Existence.Variety.HasJacobianRatio`: the local term, the determinant of `(t du - dc) (du - dc)⁻¹`.
+* `Existence.Variety.IsTangentPoly.hasJacobianRatio_eval_div`: a tangent polynomial `P` with `P 1 ≠ 0`
+  gives this term as `P t / P 1`; by `Existence.Variety.IsTangentPoly.constIfCoincident` the coincidences
   at that point are then reduced.
-* `New.Variety.scaledGraph`: the graph of `(u, c)` twisted by the scaling of `M` by `t` in the first
+* `Existence.Variety.scaledGraph`: the graph of `(u, c)` twisted by the scaling of `M` by `t` in the first
   factor.
-* `New.Variety.exists_diagonal_local_terms`: the class `δ` of the diagonal, pulled back along this
+* `Existence.Variety.exists_diagonal_local_terms`: the class `δ` of the diagonal, pulled back along this
   twisted graph, is `∑ n w • pointClass d w` over the coincidences `w` of `u` and `c`, where `n w`
   is the determinant of a matrix `N` with `t du - dc = N (du - dc)` at `w`
-  (`New.Variety.HasJacobianRatio`).
-* `New.Variety.IsPointSum.cup_pointClass`: the external product of the class of a point of `X` and
+  (`Existence.Variety.HasJacobianRatio`).
+* `Existence.Variety.IsPointSum.cup_pointClass`: the external product of the class of a point of `X` and
   the class of a point of a curve is the class of the product point.
 
 Notions from other files:
-* `New.Variety.HodgeH`: Hodge cohomology: for a functor N from k-algebras to abelian groups, Ext^q
+* `Existence.Variety.HodgeH`: Hodge cohomology: for a functor N from k-algebras to abelian groups, Ext^q
   from (A, M) ↦ N(A ⊕ M) to (A, M) ↦ ⋀_A M, in functors on pairs.
-* `New.Variety.symbolClass`: The Grothendieck symbol [dT/T] in Hdg^d(𝔸^d, 𝔸^d ∖ 0); its pull-back
+* `Existence.Variety.symbolClass`: The Grothendieck symbol [dT/T] in Hdg^d(𝔸^d, 𝔸^d ∖ 0); its pull-back
   along a tuple f of functions is the symbol [df/f].
-* `New.Variety.IsPointSum`: A relative class has multiplicity n z at each z in s: on some chart
+* `Existence.Variety.IsPointSum`: A relative class has multiplicity n z at each z in s: on some chart
   containing z it restricts to n z times the symbol [dg / g] of functions g that cut out z.
-* `New.Variety.IsTangentPoly`: at a point `y ∈ W(k)`, the tangent map `dc` on the tangent space of
+* `Existence.Variety.IsTangentPoly`: at a point `y ∈ W(k)`, the tangent map `dc` on the tangent space of
   dimension `d` is injective, `du = dc ∘ B`, and `P t = P 0 * det (1 - t B)`.
-* `New.Variety.HasAtlas`: X is separated and has finitely many charts, each with exactly d étale
+* `Existence.Variety.HasAtlas`: X is separated and has finitely many charts, each with exactly d étale
   coordinates, that contain every field-valued point.
-* `New.Variety.offPoints`: for a set s of k-points of X, the subfunctor of the points none of whose
+* `Existence.Variety.offPoints`: for a set s of k-points of X, the subfunctor of the points none of whose
   values in fields comes from s.
-* `New.Variety.exteriorAlg`, `CategoryTheory.Functor.mulPairing`: the exterior algebra ⋀_A M of a
+* `Existence.Variety.exteriorAlg`, `CategoryTheory.Functor.mulPairing`: the exterior algebra ⋀_A M of a
   pair (A, M), and the pairing given by its multiplication (the wedge product of coefficients in the
   cup product).
-* `New.Variety.freeAb.prod`: for set-valued functors X, Y, the map ℤ[X × Y] → ℤ[X] ⊗ ℤ[Y], [(x,
+* `Existence.Variety.freeAb.prod`: for set-valued functors X, Y, the map ℤ[X × Y] → ℤ[X] ⊗ ℤ[Y], [(x,
   y)] ↦ [x] ⊗ [y].
 
 ## Relation to the literature
@@ -70,17 +70,20 @@ symbol.
 See also `Lib.Cohomology.WoodsHole` and `GaloisRepresentations.Existence.Cohomology.PointClass.LinearIndependence`.
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge UnitaryGroups
+
 @[expose] public section
 
-namespace New.Variety
+namespace Existence.Variety
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety
 
 /-!
 ## Reduced coincidences and their Jacobian determinants
 
-A chart `New.Variety.EtaleChart d X` is an affine open of `X` with `d` étale coordinates, given by a
-ring `R` and a point of `X` in `R`; its locus `New.Variety.EtaleChart.locus` is the open subfunctor
-of the points that come from `R`. Tangent vectors are `k[ε]`-points; `New.Variety.SqZeroExt.fst` is
-the map `k ⊕ M → k` (so `k[ε] → k`) and `New.Variety.structureMap` the structure map of a
+A chart `Existence.Variety.EtaleChart d X` is an affine open of `X` with `d` étale coordinates, given by a
+ring `R` and a point of `X` in `R`; its locus `Existence.Variety.EtaleChart.locus` is the open subfunctor
+of the points that come from `R`. Tangent vectors are `k[ε]`-points; `Existence.Variety.SqZeroExt.fst` is
+the map `k ⊕ M → k` (so `k[ε] → k`) and `Existence.Variety.structureMap` the structure map of a
 `k`-algebra.
 -/
 
@@ -404,7 +407,7 @@ end IsolatedCoincidences
 
 The pull-back of the diagonal class along the twisted graph `scaledGraph t u c` is a sum of point
 classes over the coincidences of `u` and `c`. Near one coincidence the computation is the
-transformation law `New.Variety.symbolClass_transformation` for Grothendieck symbols.
+transformation law `Existence.Variety.symbolClass_transformation` for Grothendieck symbols.
 -/
 
 section FixedPointFormula
@@ -938,30 +941,31 @@ lemma pointClass_eq_of_functions_eq [HasAtlas d X] {z z' : X.obj (of k k)}
 
 end FixedPointFormula
 
-end New.Variety
+end Existence.Variety
 
 /-!
 ## The product of a point class with a point class of a curve
 
-`New.Variety.IsPointSum.cup_pointClass`: in Hodge cohomology (`New.Variety.HodgeH`) the external
-product (`New.Variety.cup`) of the classes `New.Variety.pointClass` of a point of `X` and a point of
+`Existence.Variety.IsPointSum.cup_pointClass`: in Hodge cohomology (`Existence.Variety.HodgeH`) the external
+product (`Existence.Variety.cup`) of the classes `Existence.Variety.pointClass` of a point of `X` and a point of
 a curve `Y` is the class of the product point. On a product chart this is
-`New.Variety.symbolClass_succ`, the product rule for the symbols `[dT / T]`; excision carries it to
+`Existence.Variety.symbolClass_succ`, the product rule for the symbols `[dT / T]`; excision carries it to
 `X × Y`.
 -/
 
 section PointClassProduct
 
-open CategoryTheory MonoidalCategory CartesianMonoidalCategory Functor New.Variety.relFreeAb
+open CategoryTheory MonoidalCategory CartesianMonoidalCategory Functor Existence.Variety.relFreeAb
 
 set_option backward.isDefEq.respectTransparency false
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Let `x` be a class of degree `d` on `X` relative to `U`, `y` a class of degree `1` on `Y`
 relative to `W`, and `s`, `t` points of `X` and `Y` with values in `R` that map `T` into `U` and
 `S` into `W`. The pull-back of the external product of `x` and `y` along the point `(s, t)` of
 `X × Y` is the external product of the pull-backs of `x` along `s` and `y` along `t`, pulled back
 along the diagonal of `Spec R` (`lift (𝟙 _) (𝟙 _)`). -/
-lemma New.Variety.pull_cup_along_pair {k : Type} [Field k] [CharZero k] {d : ℕ} {R : CommAlg k}
+lemma Existence.Variety.pull_cup_along_pair {k : Type} [Field k] [CharZero k] {d : ℕ} {R : CommAlg k}
     {X Y : CommAlg k ⥤ Type 1} {U : Subfunctor X} {W : Subfunctor Y} {T S : Subfunctor (reprBy R)}
     (s : X.obj R) (t : Y.obj R) (hT : T ≤ U.preimage (pointMap s))
     (hS : S ≤ W.preimage (pointMap t)) (x : HodgeH (relFreeAb U) d) (y : HodgeH (relFreeAb W) 1) :
@@ -974,11 +978,12 @@ lemma New.Variety.pull_cup_along_pair {k : Type} [Field k] [CharZero k] {d : ℕ
   exact cup_map _ x y _ (whiskerLeft _ (relFreeAb.map _ hT)) (whiskerLeft _ (relFreeAb.map _ hS))
     (hom_ext (U := (T ⊔ S).whisker _))
 
+open FormalSeries.Variety MatrixAlgebra.Variety NumberFields.Variety PadicHodge.Variety in
 /-- Over a field `k` of characteristic `0`, let `X` and `Y` have atlases of dimensions `d` and `1`.
 Let `z` be a `k`-point of `X × Y`. Take the classes of `z.1` and `z.2` and multiply them with the
 wedge product of coefficients. Pull the product back along `ℤ[X × Y] → ℤ[X] ⊗ ℤ[Y]`. The result is
 the class of `z`, in degree `d + 1` of the Hodge cohomology of `X × Y`. -/
-lemma New.Variety.IsPointSum.cup_pointClass {k : Type} [Field k] [CharZero k] {d : ℕ}
+lemma Existence.Variety.IsPointSum.cup_pointClass {k : Type} [Field k] [CharZero k] {d : ℕ}
     {X Y : CommAlg k ⥤ Type 1} [HasAtlas d X] [HasAtlas 1 Y] (z : (X ⊗ Y).obj (CommAlgCat.of k k)) :
     HodgeH.map (freeAb.prod X Y)
         (cup (exteriorAlg (k := k)).mulPairing (pointClass d z.1) (pointClass 1 z.2)

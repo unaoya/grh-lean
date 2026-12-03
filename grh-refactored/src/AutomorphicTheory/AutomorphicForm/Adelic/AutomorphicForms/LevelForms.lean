@@ -7,18 +7,23 @@ public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Gram
 /-!
 # Algebraic modular forms with a level and character
 
-`New.LevelPlaces` specifies two disjoint families of split places for reduction of finite adelic
-points. `New.LevelPlaces.LevelForm` is the space of algebraic modular forms of weight `(κ, e)`
+`AutomorphicForm.LevelPlaces` specifies two disjoint families of split places for reduction of finite adelic
+points. `AutomorphicForm.LevelPlaces.LevelForm` is the space of algebraic modular forms of weight `(κ, e)`
 on the standard definite space that transform by the prescribed character of the residue group.
 Its inner product is the class sum of the Gram pairings of values. The Petersson pairing of the
 corresponding functions differs by the index of the level and the dimension of the weight.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+
+namespace AutomorphicForm.Rows
+end AutomorphicForm.Rows
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open Matrix NumberField MvPolynomial ComplexConjugate ComplexOrder Subgroup Real «GL» Finset
 
@@ -62,7 +67,7 @@ structure LevelPlaces where
 
 variable {n : Type} [Fintype n] [DecidableEq n]
 
-/-- If none of the places `u i` is `w` or `w̄`, then every element of K₀ = `New.stdLevel` supported
+/-- If none of the places `u i` is `w` or `w̄`, then every element of K₀ = `UnitaryGroups.stdLevel` supported
 at `w` and `w̄` lies in `levelOf u H`, the subgroup of elements of K₀ whose reductions at the `u i`
 form an element of `H`. -/
 lemma maxCompactAt_le_levelOf {ι : Type*} {u : ι → FinPlace E} {w : FinPlace E}
@@ -174,26 +179,28 @@ section InnerProduct
 
 variable (σ : ℂ ≃+* ℂ) (φ φ' : S.LevelForm H χ κ e)
 
-/-- A form is fixed by the elements of `New.stdLevel E n`, the stabiliser of the standard lattice,
+/-- A form is fixed by the elements of `UnitaryGroups.stdLevel E n`, the stabiliser of the standard lattice,
 that reduce to `1` at all places of `S`. -/
 lemma LevelForm.algFormRep_eq_self_of_mem {k : Gf E n} (hk : k ∈ levelOf S.placeAt ⊥) :
     algFormRep κ e k φ.val = φ.val := by
   simp [levelSpace_levelOf_apply φ.prop _ 1 (mem_levelOf.mp hk).2]
 
-/-- A form is spherical (fixed by every element of `New.maxCompactAt n w`) at every place `w` such
+/-- A form is spherical (fixed by every element of `UnitaryGroups.maxCompactAt n w`) at every place `w` such
 that neither `w` nor `w̄` is a place of `S`. -/
 lemma LevelForm.mem_sphericalAt {w : FinPlace E} (hS : w ∉ S.places.conjClosure) :
     φ.val ∈ sphericalAt (algFormRep κ e) w := by
   intro k
   simp [φ.algFormRep_eq_self_of_mem (maxCompactAt_le_levelOf hS k.2)]
 
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
 /-- Evaluation at g, as a complex-linear map on the forms of the level. -/
-def _root_.New.Rows.evalForm (g : Gf E n) : S.LevelForm H χ κ e →ₗ[ℂ] WeylIndex n κ → ℂ where
+def _root_.AutomorphicForm.Rows.evalForm (g : Gf E n) : S.LevelForm H χ κ e →ₗ[ℂ] WeylIndex n κ → ℂ where
   toFun φ := φ g
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-lemma _root_.New.Rows.apply_eq_evalForm (g : Gf E n) : φ g = Rows.evalForm g φ := rfl
+open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in
+lemma _root_.AutomorphicForm.Rows.apply_eq_evalForm (g : Gf E n) : φ g = Rows.evalForm g φ := rfl
 
 /-- An algebraic form of level H on the standard definite space, viewed as a smooth form, that is, a
 form with open stabiliser under right translation. -/
@@ -404,6 +411,6 @@ lemma LevelForm.innerAt_eq_mul_map_petersson {s : n → ℤˣ} (V : Space E n s)
 
 end LevelPlaces
 
-end New
+end AutomorphicForm
 
 end

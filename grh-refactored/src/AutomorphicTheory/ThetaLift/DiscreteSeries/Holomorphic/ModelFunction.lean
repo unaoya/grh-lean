@@ -5,39 +5,39 @@ public import Representations.DiscreteSeries.FlenstedJensen.SquareIntegrability
 /-!
 # The holomorphic model function and discrete series coefficients in the holomorphic chamber
 
-For signs `ε` on the indices and weights `u τ`, the model function `New.holMinorsPi ε u` is a
-product over τ of quotients of products of principal minors `New.weightMinors` with weights
+For signs `ε` on the indices and weights `u τ`, the model function `DiscreteSeries.holMinorsPi ε u` is a
+product over τ of quotients of products of principal minors `MatrixAlgebra.weightMinors` with weights
 `u τ + c τ` and `c τ`. Here `c τ` is a large constant on the indices of sign `1` and zero elsewhere.
 In the main results the order `o` puts the signs `1` first and each weight `u τ` is K-dominant for
 it. With the indices numbered `1, …, n` along `o` and `u τ (n + 1) = 0`, each quotient is then the
 product of the leading minors of size `i` to the powers `u τ i - u τ (i + 1)`, and the model
-function is holomorphic of weight `u` (`New.IsHolOfWeight`). Let `w` be a K-dominant weight that
+function is holomorphic of weight `u` (`DiscreteSeries.IsHolOfWeight`). Let `w` be a K-dominant weight that
 jumps up by at least `γ > 500 n³ + A + n + 1` from the first block to the second, where `n` stands
 for the number of indices and `A` is a given natural number. Then the discrete series coefficient of
-the parameter `2 w + 2 ρ` (`New.twoRho`) is the model function `New.holMinors ε w`.
+the parameter `2 w + 2 ρ` (`DiscreteSeries.twoRho`) is the model function `DiscreteSeries.holMinors ε w`.
 
 ## Main definitions and results
 
-* `New.isHolOfWeight_holMinorsPi`: `New.holMinorsPi ε u` is holomorphic of weight `u`.
-* `New.IsHolOfWeight.circle_mean_holMinorsPi`: for `F` holomorphic of weight `u`, the mean over
+* `ThetaLift.isHolOfWeight_holMinorsPi`: `DiscreteSeries.holMinorsPi ε u` is holomorphic of weight `u`.
+* `DiscreteSeries.IsHolOfWeight.circle_mean_holMinorsPi`: for `F` holomorphic of weight `u`, the mean over
   `|s| = 1` of `F (diag (s ^ o) * h)` divided by the character of weight `u` is
-  `New.holMinorsPi ε u h * F 1`.
-* `New.IsHolOfWeight.integral_mul_conj_holMinorsPi`: the reproducing formula
-  `∫ F * conj m = (∫ |m|²) * F 1` for `m = New.holMinorsPi ε u`, if `F * conj m` is integrable.
-* `New.IsHolOfWeight.eq_holMinorsPi_mul`: if `F g⁻¹ = conj (F g)`, then `F` is `F 1` times the model
+  `DiscreteSeries.holMinorsPi ε u h * F 1`.
+* `DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi`: the reproducing formula
+  `∫ F * conj m = (∫ |m|²) * F 1` for `m = DiscreteSeries.holMinorsPi ε u`, if `F * conj m` is integrable.
+* `DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul`: if `F g⁻¹ = conj (F g)`, then `F` is `F 1` times the model
   function.
-* `New.dsCoeff_eq_holMinors`: for `w` as above, the parameter `2 w + 2 ρ` has gap `500 n³ + A`, and
-  its coefficient `New.HCParam.dsCoeff` equals `New.holMinors ε w` on the unitary group. For the
+* `ThetaLift.dsCoeff_eq_holMinors`: for `w` as above, the parameter `2 w + 2 ρ` has gap `500 n³ + A`, and
+  its coefficient `DiscreteSeries.HCParam.dsCoeff` equals `DiscreteSeries.holMinors ε w` on the unitary group. For the
   proof write a `g` near `1` as `x' * a * x` with `a` block diagonal and `x' - 1`, `x - 1` in the
   corner blocks; neither side sees `x'` and `x`, both agree at `a`, and both are analytic.
 
 Notions from other files:
-* `New.USign`: For a vector of signs ε, the unitary group U(J) of the diagonal matrix J = diag(ε).
-* `New.IsHolOfWeight`: The function F on U(diag ε)^Φ extends analytically to products h b with b
+* `MatrixAlgebra.USign`: For a vector of signs ε, the unitary group U(J) of the diagonal matrix J = diag(ε).
+* `DiscreteSeries.IsHolOfWeight`: The function F on U(diag ε)^Φ extends analytically to products h b with b
   invertible and triangular for the order o, and the extension is the character of weight u at b
   times F(h). Optional signs ε' restrict h and b to block diagonal matrices; the default ε' = 1 is
   no restriction.
-* `New.IsPosFirstOrder`, `New.IsKDominant`: The order o has distinct values and puts the signs +1
+* `DiscreteSeries.IsPosFirstOrder`, `DiscreteSeries.IsKDominant`: The order o has distinct values and puts the signs +1
   first; the weight w satisfies w_j ≤ w_i whenever ε_i = ε_j and o_i < o_j.
 
 ## Relation to the literature
@@ -45,9 +45,26 @@ Notions from other files:
 Known; see `Lib.DiscreteSeries.Holomorphic.HighestVectorExtension` for sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace DiscreteSeries.IsPosFirstOrder
+end DiscreteSeries.IsPosFirstOrder
+namespace DiscreteSeries.IsHolOfWeight
+end DiscreteSeries.IsHolOfWeight
+namespace MatrixAlgebra.IsBorelMatrix
+end MatrixAlgebra.IsBorelMatrix
+namespace DiscreteSeries.IsKDominant
+end DiscreteSeries.IsKDominant
+namespace MatrixAlgebra.USign
+end MatrixAlgebra.USign
+namespace DiscreteSeries.HCParam
+end DiscreteSeries.HCParam
+namespace DiscreteSeries.HCParam.HasGap
+end DiscreteSeries.HCParam.HasGap
+
 @[expose] public section
 
-namespace New
+namespace ThetaLift
 
 /-! ## Holomorphy of the model function, circle mean and reproducing formula -/
 
@@ -59,7 +76,7 @@ variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {o : n → �
   {F : (Φ → USign ε) → ℂ} [Fintype Φ] {u : Φ → n → ℤ}
 
 /-- For the weight that is `a` on the indices of sign `1` and `b ≥ a` elsewhere, the quotient of
-minors `New.holMinors` is `det ^ b` divided by the `(b - a)`-th power of the principal minor on
+minors `DiscreteSeries.holMinors` is `det ^ b` divided by the `(b - a)`-th power of the principal minor on
 the indices of sign `1`. -/
 theorem holMinors_ite_sign {a b : ℤ} (hab : a ≤ b) (g : USign ε) :
     holMinors ε (fun i : n ↦ if ε i = 1 then a else b) g =
@@ -92,7 +109,7 @@ theorem holMinors_ite_sign {a b : ℤ} (hab : a ≤ b) (g : USign ε) :
 @[simp]
 theorem holMinorsPi_one : holMinorsPi ε u 1 = 1 := by simp [holMinorsPi, holMinors]
 
-/-- `New.holMinorsPi ε u` is the quotient of the products over τ of the minors of weights
+/-- `DiscreteSeries.holMinorsPi ε u` is the quotient of the products over τ of the minors of weights
 `u τ + c τ` and `c τ`, where `c τ` is `2 * ∑ j, |u τ j|` on the indices of sign `1` and zero
 elsewhere. -/
 theorem holMinorsPi_eq_div (u : Φ → n → ℤ) (h : Φ → USign ε) :
@@ -100,7 +117,7 @@ theorem holMinorsPi_eq_div (u : Φ → n → ℤ) (h : Φ → USign ε) :
     holMinorsPi ε u h =
       (∏ τ : Φ, weightMinors (u τ + c τ) (h τ)) / ∏ τ : Φ, weightMinors (c τ) (h τ) := by
   simp [holMinorsPi, holMinors, Pi.add_def]
-/-- Left translation by `diag t`, with `|t i| = 1`, multiplies `New.holMinorsPi ε u` (a product of
+/-- Left translation by `diag t`, with `|t i| = 1`, multiplies `DiscreteSeries.holMinorsPi ε u` (a product of
 quotients of principal minors of weights `u τ`) by the character of weight `u` at `t`. -/
 theorem holMinorsPi_diagTorus_mul (t : n → Circle) (h : Φ → USign ε) :
     holMinorsPi ε u ((fun _ : Φ ↦ diagTorus ε t) * h) =
@@ -121,12 +138,13 @@ theorem holMinorsPi_diagTorus_mul (t : n → Circle) (h : Φ → USign ε) :
   simp only [Pi.mul_apply, holMinors, h_minors, h_char]
   field_simp
 
+open DiscreteSeries.IsPosFirstOrder in
 omit [DecidableEq n] [Fintype Φ] in
 /-- Let the order `o` be injective with the signs `1` first and each `u τ` be K-dominant, that is,
 decrease weakly along `o` within the indices of each sign. Let `c` be `2 * ∑ j, |u τ j|` on the
 indices of sign `1` and zero elsewhere. Then the weights `u τ + c` and `c` of the numerator and
-the denominator of `New.holMinors` both decrease weakly along the whole order `o`. -/
-theorem IsPosFirstOrder.isKDominant_shift (ho : IsPosFirstOrder ε o)
+the denominator of `DiscreteSeries.holMinors` both decrease weakly along the whole order `o`. -/
+theorem _root_.DiscreteSeries.IsPosFirstOrder.isKDominant_shift (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, IsKDominant ε o (u τ)) (τ : Φ) :
     (IsKDominant 1 o fun i : n ↦ u τ i + if ε i = 1 then 2 * ∑ j : n, |u τ j| else 0) ∧
       IsKDominant 1 o fun i : n ↦ if ε i = 1 then 2 * ∑ j : n, |u τ j| else 0 := by
@@ -144,7 +162,7 @@ theorem IsPosFirstOrder.isKDominant_shift (ho : IsPosFirstOrder ε o)
 
 open scoped Matrix.Norms.L2Operator in
 /-- If the order o is injective with the indices of sign +1 first, and every u^τ is K-dominant
-for o (decreases weakly within the indices of each sign), then `New.holMinorsPi ε u`, the product
+for o (decreases weakly within the indices of each sign), then `DiscreteSeries.holMinorsPi ε u`, the product
 of the quotients of principal minors of weights u^τ on U(diag ε)^Φ, is holomorphic of weight u:
 it extends analytically with the character of weight u as factor under triangular matrices. -/
 theorem isHolOfWeight_holMinorsPi (ho : IsPosFirstOrder ε o)
@@ -185,13 +203,14 @@ theorem isHolOfWeight_holMinorsPi (ho : IsPosFirstOrder ε o)
   rw [Pi.div_apply, h_eq₁, h_eq₂, h_char, h_quot]
   field_simp
 
+open DiscreteSeries.IsHolOfWeight in
 /-- Let `o` put the signs `1` first, let each `u τ` be K-dominant for `o` (decreasing weakly within
-the indices of each sign), and let `F` be holomorphic of weight `u` (`New.IsHolOfWeight`:
+the indices of each sign), and let `F` be holomorphic of weight `u` (`DiscreteSeries.IsHolOfWeight`:
 analytically extensible with the character of weight `u` as factor under triangular matrices).
 Translate `h` on the left by the diagonal matrix with entries `s ^ o i` and divide `F` by the
 character of weight `u`. The mean over `s` in the unit circle is `holMinorsPi ε u h * F 1`, where
 `holMinorsPi` is the product of the quotients of principal minors of weights `u τ`. -/
-theorem IsHolOfWeight.circle_mean_holMinorsPi (ho : IsPosFirstOrder ε o)
+theorem _root_.DiscreteSeries.IsHolOfWeight.circle_mean_holMinorsPi (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, IsKDominant ε o (u τ)) (hF : IsHolOfWeight ε o u F) (h : Φ → USign ε) :
     ∫ θ : UnitAddCircle, F ((fun _ : Φ ↦ diagTorus ε fun i : n ↦ θ.toCircle ^ o i) * h) *
         ∏ τ : Φ, ∏ i : n, ((((θ.toCircle ^ o i) ^ u τ i)⁻¹ : Circle) : ℂ) =
@@ -234,13 +253,14 @@ theorem IsHolOfWeight.circle_mean_holMinorsPi (ho : IsPosFirstOrder ε o)
   simp only [h_rot, h_coe, ← h_cancel]
   ring
 
+open DiscreteSeries.IsHolOfWeight in
 /-- The reproducing formula. Let `o` put the signs `1` first, let each `u τ` be K-dominant for `o`
 (decreasing weakly within the indices of each sign), and let `F` be holomorphic of weight `u` on
 U(diag ε)^Φ (analytically extensible with the character of weight `u` under triangular matrices).
 If `F * conj m` is integrable for the invariant measure, where `m = holMinorsPi ε u` is the
 product of quotients of principal minors of weight `u`, then its integral is `F 1` times the
 integral of `|m|²`. -/
-theorem IsHolOfWeight.integral_mul_conj_holMinorsPi (ho : IsPosFirstOrder ε o)
+theorem _root_.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, IsKDominant ε o (u τ)) (hF : IsHolOfWeight ε o u F)
     (hi : Integrable fun h : Φ → USign ε ↦ F h * conj (holMinorsPi ε u h)) :
     ∫ h : Φ → USign ε, F h * conj (holMinorsPi ε u h) =
@@ -264,11 +284,12 @@ theorem IsHolOfWeight.integral_mul_conj_holMinorsPi (ho : IsPosFirstOrder ε o)
     _ = ((‖holMinorsPi ε u h‖ ^ 2 : ℝ) : ℂ) * F 1 := by
         rw [mul_right_comm, mul_conj', ofReal_pow]
 
+open DiscreteSeries.IsHolOfWeight in
 /-- Let the order `o` be injective with signs `1` first, each `u τ` K-dominant (decreasing weakly
 within the indices of each sign), and `F` holomorphic of weight `u` on U(diag ε)^Φ (analytically
 extensible with the character of weight `u` under triangular matrices) with `F g⁻¹ = conj (F g)`.
-Then `F` is `F 1` times `New.holMinorsPi ε u`, the product of quotients of principal minors. -/
-theorem IsHolOfWeight.eq_holMinorsPi_mul (ho : IsPosFirstOrder ε o)
+Then `F` is `F 1` times `DiscreteSeries.holMinorsPi ε u`, the product of quotients of principal minors. -/
+theorem _root_.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, IsKDominant ε o (u τ)) (hF : IsHolOfWeight ε o u F)
     (hF_inv : ∀ g : Φ → USign ε, F g⁻¹ = conj (F g))
     (h : Φ → USign ε) : F h = holMinorsPi ε u h * F 1 := by
@@ -337,7 +358,7 @@ theorem IsInCornerBlock.conj_sub_one {s : ℤˣ} {x : Matrix n n ℂ}
 
 /-- Let `x - 1` lie in the corner block with rows of sign `s`, and let the injective order `o` put
 the signs `s` before the signs `-s`. Then `x` is upper unipotent for `o`: it is invertible and upper
-triangular (`New.IsBorelMatrix`), and every character `diagChar w x = ∏ i, x i i ^ w i` of the
+triangular (`MatrixAlgebra.IsBorelMatrix`), and every character `diagChar w x = ∏ i, x i i ^ w i` of the
 diagonal is `1`. -/
 theorem IsInCornerBlock.isBorelMatrix_and_diagChar_eq_one {s : ℤˣ} {x : Matrix n n ℂ}
     (hx : IsInCornerBlock ε s (x - 1)) (ho : o.Injective)
@@ -351,10 +372,11 @@ theorem IsInCornerBlock.isBorelMatrix_and_diagChar_eq_one {s : ℤˣ} {x : Matri
   exact ⟨⟨h_tri, by simp [det_eq_prod_diag_of_blockTriangular ho h_tri, h_diag]⟩,
     fun w ↦ by simp [diagChar, h_diag]⟩
 
+open MatrixAlgebra.IsBorelMatrix in
 /-- A block diagonal matrix that is invertible and upper triangular for the order `o`
-(`New.IsBorelMatrix`) is so for every order `o'` whose strict inequalities inside the blocks hold
+(`MatrixAlgebra.IsBorelMatrix`) is so for every order `o'` whose strict inequalities inside the blocks hold
 for `o` too. -/
-theorem IsBorelMatrix.of_mem_blockDiagAlg {o' : n → ℤ} {b : Matrix n n ℂ} (hb : IsBorelMatrix o b)
+theorem _root_.MatrixAlgebra.IsBorelMatrix.of_mem_blockDiagAlg {o' : n → ℤ} {b : Matrix n n ℂ} (hb : IsBorelMatrix o b)
     (hb_mem : b ∈ blockDiagAlg ε) (h_order : ∀ i j : n, ε i = ε j → o' j < o' i → o j < o i) :
     IsBorelMatrix o' b := by
   refine ⟨fun i j hij ↦ ?_, hb.2⟩
@@ -440,11 +462,12 @@ theorem eventually_exists_eq_corner_mul_mul_corner (ε : n → ℤˣ) {P : Set (
   rw [h_sub]
   exact h_upper.mul_mul (blockDiagAlg.inv_mem ha_mem) (one_mem _)
 
+open DiscreteSeries.IsKDominant in
 /-- For a weight that decreases weakly along the injective order `o`, multiplying by an invertible
 lower triangular `b'` on the left and an upper triangular `b` on the right multiplies
 `weightMinors v` (the product of the leading minors of size `i` along `o` to the powers
 `v i - v (i + 1)`, with `v (n + 1) = 0`) by the characters of the two diagonals. -/
-theorem IsKDominant.weightMinors_mul_mul_of_isBorelMatrix {v : n → ℤ} (ho : o.Injective)
+theorem _root_.DiscreteSeries.IsKDominant.weightMinors_mul_mul_of_isBorelMatrix {v : n → ℤ} (ho : o.Injective)
     (hv : IsKDominant 1 o v) {b' y b : Matrix n n ℂ} (hb' : IsBorelMatrix (-o) b')
     (hy : y.det ≠ 0) (hb : IsBorelMatrix o b) :
     weightMinors v (b' * y * b) = diagChar v b' * diagChar v b * weightMinors v y := by
@@ -490,10 +513,11 @@ theorem analyticAt_holMinors (w : n → ℤ) (g : USign ε) : AnalyticAt ℂ (ho
   rw [weightMinors_ite_eq_zpow hg (by positivity)]
   exact zpow_ne_zero _ (U.principalMinor_sign_ne_zero 1 g)
 
+open MatrixAlgebra.USign in
 open Norms.L2Operator in
 /-- Let `f` and `f'` be functions of a matrix that are analytic at each point of `U(diag ε)`. If
 they agree on a neighbourhood of `1` in the group, they agree on the whole group. -/
-theorem USign.eq_of_analyticAt_of_eventually_eq {f f' : Matrix n n ℂ → ℂ}
+theorem _root_.MatrixAlgebra.USign.eq_of_analyticAt_of_eventually_eq {f f' : Matrix n n ℂ → ℂ}
     (hf : ∀ g : USign ε, AnalyticAt ℂ f g) (hf' : ∀ g : USign ε, AnalyticAt ℂ f' g)
     (h_near : ∀ᶠ g : USign ε in 𝓝 1, f g = f' g) (g : USign ε) : f g = f' g := by
   -- Restrict both functions to an analytic path from `1` to `g`.
@@ -514,12 +538,13 @@ theorem USign.eq_of_analyticAt_of_eventually_eq {f f' : Matrix n n ℂ → ℂ}
 
 variable {l : HCParam ε} {h : ℕ}
 
+open DiscreteSeries.HCParam DiscreteSeries.HCParam.HasGap in
 omit [DecidableEq n] in
 /-- If the parameter `l`, of some gap `h` (its entries are distinct, of the parity of `n - 1`, and
 those of `l / 2` at opposite signs are at least `h` apart), decreases along the order `o` within
 each block of equal signs, then the highest weight `l.lowestKType` of its lowest `K`-type decreases
 weakly along `o` in each block. -/
-theorem HCParam.HasGap.isKDominant_lowestKType_of_order (hl : l.HasGap h)
+theorem _root_.DiscreteSeries.HCParam.HasGap.isKDominant_lowestKType_of_order (hl : l.HasGap h)
     (h_same : ∀ i j : n, ε i = ε j → o i < o j → l j < l i) : IsKDominant ε o l.lowestKType :=
   fun i j h_sign hij ↦ hl.isKDominant_lowestKType i j h_sign (neg_lt_neg (h_same i j h_sign hij))
 
@@ -640,7 +665,7 @@ decrease weakly along `o` within each block of equal signs, and let `w i + γ �
 `2 ρ a = #{j | o a < o j} - #{j | o j < o a}`; so `l = 2 λ` with `λ a = w a + (n + 1) / 2 - r` for
 `r = 1, …, n` the rank of `a` in `o`. Then (a) `l` satisfies `HCParam.HasLargeGap A`, i.e. it is a
 parameter for the signs `ε` with gap `500 n³ + A`; (b) for every `g` in the unitary group
-`U(diag ε)`, the coefficient `New.HCParam.dsCoeff l g` equals `New.holMinors ε w g`.
+`U(diag ε)`, the coefficient `DiscreteSeries.HCParam.dsCoeff l g` equals `DiscreteSeries.holMinors ε w g`.
 
 Here `dsCoeff` is the normalised integral of Flensted-Jensen and `holMinors` the quotient of
 principal minors of weight `w`. -/
@@ -699,4 +724,4 @@ theorem dsCoeff_eq_holMinors {n : Type} [Fintype n] [DecidableEq n] {ε : n → 
 
 end HolomorphicChamber
 
-end New
+end ThetaLift

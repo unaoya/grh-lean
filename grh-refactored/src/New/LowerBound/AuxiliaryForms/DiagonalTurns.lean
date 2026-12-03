@@ -8,6 +8,8 @@ public import New.LowerBound.AuxiliaryForms.DiagonalTurnKernels
 Combine the two off-diagonal turns and the diagonal turn, then compose them along the grid.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open Exchange

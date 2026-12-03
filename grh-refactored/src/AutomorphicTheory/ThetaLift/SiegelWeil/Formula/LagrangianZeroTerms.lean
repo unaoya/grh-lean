@@ -6,7 +6,7 @@ public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
 /-!
 # Lagrangians, zero terms of the Weil representation and vanishing of dominated functionals
 
-Let `S` and `T` be hermitian spaces. The two unitary groups act by `New.SiegelWeil.splitWeil S T` on
+Let `S` and `T` be hermitian spaces. The two unitary groups act by `ThetaLift.SiegelWeil.splitWeil S T` on
 the function space of `Hom(S, T)`. The file defines complete splittings of `S`, Lagrangians and the
 zero term of a Lagrangian: the mean of `θ (ϱ z f)` over the maps `z : S → T` vanishing on it, adelic
 modulo rational, where `ϱ z` is the Heisenberg translation by `z`. It computes the norm of the zero
@@ -17,38 +17,49 @@ vacuum and `rank T > rank S > 0`.
 
 ## Main definitions and results
 
-* `New.SiegelWeil.CompleteSplitting S p`: splittings of `S` into `p` hyperbolic planes;
-  `New.SiegelWeil.Lagrangian S`: Lagrangians. Every Lagrangian comes from a splitting
-  (`New.SiegelWeil.Lagrangian.exists_completeSplitting`), and one is chosen for each
-  (`New.SiegelWeil.Lagrangian.chosenSplitting`).
-* `New.SiegelWeil.mixedValue`, `New.SiegelWeil.Lagrangian.zeroTerm`: the value `f[x]` in the model
+* `ThetaLift.SiegelWeil.CompleteSplitting S p`: splittings of `S` into `p` hyperbolic planes;
+  `ThetaLift.SiegelWeil.Lagrangian S`: Lagrangians. Every Lagrangian comes from a splitting
+  (`ThetaLift.SiegelWeil.Lagrangian.exists_completeSplitting`), and one is chosen for each
+  (`ThetaLift.SiegelWeil.Lagrangian.chosenSplitting`).
+* `ThetaLift.SiegelWeil.mixedValue`, `ThetaLift.SiegelWeil.Lagrangian.zeroTerm`: the value `f[x]` in the model
   of a splitting, and the zero term `f[0]` of a Lagrangian, which depends on the Lagrangian only
-  (`New.SiegelWeil.zeroTerm_lagrangian_eq_theta`).
-* `New.SiegelWeil.theta_normalisedTorus_le`: if `rank T > rank S`, an integrable bound for theta,
-  uniform along the torus `New.SiegelWeil.normalisedTorus`.
-* `New.SiegelWeil.norm_zeroTerm_parabolic_mul`: an element `g` with `g k = k a` multiplies the norm
+  (`ThetaLift.SiegelWeil.zeroTerm_lagrangian_eq_theta`).
+* `ThetaLift.SiegelWeil.theta_normalisedTorus_le`: if `rank T > rank S`, an integrable bound for theta,
+  uniform along the torus `ThetaLift.SiegelWeil.normalisedTorus`.
+* `ThetaLift.SiegelWeil.norm_zeroTerm_parabolic_mul`: an element `g` with `g k = k a` multiplies the norm
   of the zero term by `√|det a| ^ rank T`.
-* `New.SiegelWeil.exists_zeroTerm_normalisedTorus_le`: an upper bound, along the normalised torus
-  `New.SiegelWeil.normalisedTorus T P x`, for the zero term of a second splitting.
-* `New.SiegelWeil.eq_zero_of_le_tsum_zeroTerm`: let `S` have even positive rank less than that of
+* `ThetaLift.SiegelWeil.exists_zeroTerm_normalisedTorus_le`: an upper bound, along the normalised torus
+  `ThetaLift.SiegelWeil.normalisedTorus T P x`, for the zero term of a second splitting.
+* `ThetaLift.SiegelWeil.eq_zero_of_le_tsum_zeroTerm`: let `S` have even positive rank less than that of
   `T`, with summable zero terms. A continuous functional `ℓ` that is invariant under the group of
   `T` and is dominated, up to an additive constant, by the sum of the norms of the zero terms of the
   translated vacuum is zero.
 
 Notions from other files:
-* `New.pairWeil`: the representation `(g, h) ↦ a (det h) b (det g)⁻¹ ω (x ↦ h x g⁻¹)` of the product
+* `Weil.pairWeil`: the representation `(g, h) ↦ a (det h) b (det g)⁻¹ ω (x ↦ h x g⁻¹)` of the product
   of the two adelic unitary groups on the function space of `Hom(S, T)`.
-* `New.Space.Splitting.homSource`, `New.Space.Splitting.homSlice`: the splitting of `Hom(S, T)` over
+* `UnitaryGroups.Space.Splitting.homSource`, `UnitaryGroups.Space.Splitting.homSlice`: the splitting of `Hom(S, T)` over
   `Hom(S₁, T)` induced by a splitting of `S` over `S₁`, and the term `f ↦ f[x]` of its mixed model
   at an adelic matrix `x`.
-* `New.Space.schrodingerOp`: the operator on `𝒮 V` attached to a function `Ψ` above a set of split
-  places; the indicator `New.boxIndicator` gives the projection `New.Space.projOn` on the vacua
+* `UnitaryGroups.Space.schrodingerOp`: the operator on `𝒮 V` attached to a function `Ψ` above a set of split
+  places; the indicator `Weil.boxIndicator` gives the projection `UnitaryGroups.Space.projOn` on the vacua
   there.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.ThetaLift.SiegelWeil.Formula.WeilRange` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+namespace UnitaryGroups.Space
+end UnitaryGroups.Space
+namespace UnitaryGroups.Space.Splitting
+end UnitaryGroups.Space.Splitting
+namespace ThetaLift.SiegelWeil.CompleteSplitting
+end ThetaLift.SiegelWeil.CompleteSplitting
+namespace ThetaLift.SiegelWeil.Lagrangian
+end ThetaLift.SiegelWeil.Lagrangian
 
 @[expose] public section
 
@@ -65,9 +76,10 @@ A splitting `D : S.Splitting S₁ p` consists of dual isotropic frames `D.k`, `D
 
 section Lagrangians
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
-open Matrix WeilData Space Splitting ENNReal Fintype Filling Subsingleton New.Core MeasureTheory
+open Matrix WeilData Space Splitting ENNReal Fintype Filling Subsingleton NumberFields.Core UnitaryGroups.Core MeasureTheory
 
 variable {E n m n₁ r : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
   [Fintype m] [DecidableEq m] [Fintype n₁] [DecidableEq n₁] [Fintype r] [DecidableEq r]
@@ -82,7 +94,7 @@ abbrev CompleteSplitting : Type := S.Splitting (stdSpace E Empty) p
 the character `upsilonU1 ^ (n / 2)` of `det h`, where `n` is the rank of `S` and `n / 2` is rounded
 down. In `splitWeil S T (g, h)` the element `g` is in the group of `S` and `h` in that of `T`. For
 split `S` this twist makes the group of `T` act on slices by substitution alone
-(`New.SiegelWeil.mixedValue_splitWeil`). -/
+(`ThetaLift.SiegelWeil.mixedValue_splitWeil`). -/
 abbrev splitWeil : G E s × G E t →* 𝒮 (S.hom T) →L[ℂ] 𝒮 (S.hom T) :=
   pairWeil S T (1 * upsilonU1 ^ (card n / 2)) 1
 
@@ -200,7 +212,7 @@ def Lagrangian.completeSplitting :
 abbrev Lagrangian.numPlanes : ℕ := L.completeSplitting.val.fst
 
 /-- The complete splitting of `S` chosen for the Lagrangian `L`; its frame `k` spans `L`
-(`New.SiegelWeil.Lagrangian.lagrangian_chosenSplitting`). -/
+(`ThetaLift.SiegelWeil.Lagrangian.lagrangian_chosenSplitting`). -/
 abbrev Lagrangian.chosenSplitting : CompleteSplitting S (Fin L.numPlanes) :=
   L.completeSplitting.val.snd
 
@@ -211,7 +223,7 @@ lemma Lagrangian.lagrangian_chosenSplitting (L : Lagrangian S) :
 /-- The zero term along a Lagrangian `L`: the value at `0` in the Schrödinger model of the chosen
 complete splitting `L.chosenSplitting`, whose frame `k` spans `L`. It sends `f` to the mean of
 `θ (ϱ z f)` over the maps `z : S → T` that vanish on `L`, adelic modulo rational
-(`New.Space.Splitting.zeroTerm_apply`). -/
+(`UnitaryGroups.Space.Splitting.zeroTerm_apply`). -/
 def Lagrangian.zeroTerm : 𝒮 (S.hom T) →L[ℂ] ℂ := mixedValue T L.chosenSplitting 0
 
 /-- For a complete splitting `P` of `S`, the zero term along its Lagrangian is the value `f[0]` in
@@ -382,7 +394,7 @@ lemma hasSum_mixedValue_theta_splitWeil (h : G E t) (f : 𝒮 (S.hom T)) :
   exact P.hasSum_theta_homSlice T _
 
 /-- For `x : p → ℕ`, the operator `2 ^ (-d * rank T * ∑ i, x i) • splitWeil S T (P.levi (δ, 1), 1)`,
-where `d` is the number of infinite places and `δ = New.Core.dyadicDiag x` is diagonal with entries
+where `d` is the number of infinite places and `δ = UnitaryGroups.Core.dyadicDiag x` is diagonal with entries
 `2 ^ x i` at the infinite places and `1` at the finite places. -/
 def normalisedTorus : 𝒮 (S.hom T) →L[ℂ] 𝒮 (S.hom T) :=
   (((2 ^ Core.numInfPlaces E) ^ ∑ i : p, x i) ^ card m : ℂ)⁻¹ •
@@ -395,7 +407,7 @@ lemma normalisedTorus_zero : normalisedTorus T P 0 = 1 := by
   simp [normalisedTorus, dyadicDiag, ← Pi.one_def, Prod.mk_one_one]
 
 /-- The normalising factor of `normalisedTorus T P x` cancels `√|det δ| ^ rank T` for
-`δ = New.Core.dyadicDiag x`: the value at `y` of the image of `f` has the norm of `f[y δ]`. -/
+`δ = UnitaryGroups.Core.dyadicDiag x`: the value at `y` of the image of `f` has the norm of `f[y δ]`. -/
 lemma norm_mixedValue_normalisedTorus (y : Matrix m p (𝔸 E)) (f : 𝒮 (S.hom T)) :
     ‖mixedValue T P y (normalisedTorus T P x f)‖ =
       ‖mixedValue T P (y * (dyadicDiag fun i : p ↦ x i : GL p (𝔸 E)).val) f‖ := by
@@ -466,7 +478,7 @@ lemma theta_normalisedTorus_le (hm : 2 * card p < card m) :
         grw [Set.encard_mono preimage_sub]
         exact le_of_eq (by ring)
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil
 
 end Lagrangians
 
@@ -474,13 +486,14 @@ end Lagrangians
 ## Size of the zero term under the parabolic and along the torus
 
 The tool is the Iwasawa decomposition. `P.kAdelic` is the frame `k` in adelic coordinates,
-`New.Core.dyadicDiag x` is the diagonal matrix with `2 ^ x i` at the infinite places and `1` at the
-finite ones, and `New.Core.numInfPlaces E` is the number of infinite places.
+`UnitaryGroups.Core.dyadicDiag x` is the diagonal matrix with `2 ^ x i` at the infinite places and `1` at the
+finite ones, and `NumberFields.Core.numInfPlaces E` is the number of infinite places.
 -/
 
-namespace New.SiegelWeil
+namespace ThetaLift.SiegelWeil
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil
 
-open Matrix Fintype Space Splitting New.Core Real ContinuousLinearMap G Subsingleton
+open Matrix Fintype Space Splitting NumberFields.Core UnitaryGroups.Core Real ContinuousLinearMap G Subsingleton
 
 variable {E n m p r : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n]
   [Fintype m] [DecidableEq m] [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r]
@@ -506,11 +519,12 @@ lemma norm_zeroTerm_parabolic_mul {g : G E s} {a : GL p (𝔸 E)} (hk : P.ActsOn
     zeroTerm_lagrangian_eq_theta, h_scale]
   simp [Circle.norm_coe, abs_of_nonneg]
 
+open UnitaryGroups.Space UnitaryGroups.Space.Splitting in
 /-- Let `D` split `V` completely (`V₀` has rank zero). For every `g`, the slice `D.slice x` of
 `ω(g) vac` is the vacuum of `V₀` times a nonzero constant `c`, the standard additive character at
 `-xᴴ z x / 2` for a hermitian matrix `z`, and `‖vacuumFn (γᴴ x)‖ ^ 2` for an invertible matrix `γ`;
 the last factor is a Gaussian times the indicator of a lattice. -/
-lemma _root_.New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty {n₀ : Type} [Fintype n₀]
+lemma _root_.UnitaryGroups.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty {n₀ : Type} [Fintype n₀]
     [DecidableEq n₀] [IsEmpty n₀] {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀}
     (D : V.Splitting V₀ p) (g : G E s) :
     ∃ (c : ℂ) (z : Matrix p p (𝔸 E)) (γ : GL p (𝔸 E)),
@@ -586,7 +600,7 @@ lemma exists_ideleAbs_le_of_isCompact {F : Type} [Field F] [CMType F] [WeilData 
 /-- Let `P` and `P'` be complete splittings of `S` into `p` and `r` planes, with frames `k` and
 `k'`. Let `Z` be an adelic `r × n` matrix with `Z k' = 1`, and let `K` be a compact set in the group
 of `S`. Let `normalisedTorus T P x` be the normalised action of the Levi element `δ(x)` of `P`
-(`δ = New.Core.dyadicDiag`). There is a constant `R` such that, for all `g ∈ K`, all `x`, `u` in
+(`δ = UnitaryGroups.Core.dyadicDiag`). There is a constant `R` such that, for all `g ∈ K`, all `x`, `u` in
 `ℕ ^ p` with `Z g k δ(x) = Z g k δ(u)` and all `f`, the zero term along the Lagrangian of `P'` of
 `splitWeil S T (g, 1) (normalisedTorus T P x f)` has norm at most
 `R * ‖f‖ * 2 ^ (d * (∑ u - ∑ x) * card m)`. Here `d` is the number of infinite places and `card m`
@@ -650,27 +664,28 @@ lemma exists_zeroTerm_normalisedTorus_le {K : Set (G E s)} (Z : Matrix r n (𝔸
         grw [sqrt_a, le_opNorm, le_opNorm, hR₂ (κ⁻¹, 1) ⟨inv_mem hκ, one_mem _⟩]
     _ = _ := by ring
 
-end New.SiegelWeil
+end ThetaLift.SiegelWeil
 
 /-!
 ## Vanishing of functionals dominated by vacuum zero terms
 
 At a split place `w` and for `φ` fixed by the projection on the vacua at `w`, the Hecke transfer
-`New.SiegelWeil.hecke_transfer_of_equivariant` writes `g ↦ λ * ℓ (splitWeil S T (g, 1) φ)`, for a
+`ThetaLift.SiegelWeil.hecke_transfer_of_equivariant` writes `g ↦ λ * ℓ (splitWeil S T (g, 1) φ)`, for a
 scalar `λ`, in norm as a weighted sum of translates. The total weight is less than `‖λ‖`, the sum of
 the norms of the zero terms of the vacuum is a supersolution, and the maximum principle
-`New.SiegelWeil.maximum_principle` applies.
+`ThetaLift.SiegelWeil.maximum_principle` applies.
 -/
 
 section CuspidalVanishing
 
-open Finset Matrix Real Fintype ComplexOrder New WeilData Space Splitting AutChar HeckeChar
+open Finset Matrix Real Fintype ComplexOrder WeilData Space Splitting AutChar HeckeChar
   SiegelWeil.Lagrangian G Complex
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- For a real `x > 1` and positive `p`, `k`, write `q = x * x`. The product of
 `∏ j < k, (1 + q ^ j * x ^ (2 * p))` and `∏ j < 2 * p, (1 + q ^ j * x ^ k)` is less than
 `∏ j < 2 * p + k, (1 + q ^ j)`. The first product consists of the middle `k` factors of the last. -/
-lemma New.SiegelWeil.prod_mul_prod_lt_prod_one_add_pow {x : ℝ} (hx : 1 < x) {p k : ℕ} (hp : 0 < p)
+lemma ThetaLift.SiegelWeil.prod_mul_prod_lt_prod_one_add_pow {x : ℝ} (hx : 1 < x) {p k : ℕ} (hp : 0 < p)
     (hk : 0 < k) :
     (∏ j ∈ range k, (1 + (x * x) ^ j * x ^ (2 * p))) *
         ∏ j ∈ range (2 * p), (1 + (x * x) ^ j * x ^ k) <
@@ -699,29 +714,32 @@ section SplitPlace
 variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [DecidableEq n] [Fintype m]
   [DecidableEq m] {s : n → ℤˣ} {t : m → ℤˣ} {S : Space E n s} {T : Space E m t} {w : FinPlace E}
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- The weight of the subspace `U` of `𝔽_w ^ n` in the Hecke operator at `w` that the Hecke transfer
 at `-1` gives on the side of `S`, for `S` of rank `2 * p` and `T` of rank `N = 2 * p + k`. Here
 `𝔽_w = ResField w` is the residue field, `w.q` is the norm of `w` and `υ.atUniformizer w` the value
 of the splitting character at a uniformiser. For `x ≥ 0`, `qPochhammer q k (-x)` has norm
 `∏ j < k, (1 + q ^ j * x)`, and `heckePolyCoeff y U = (-y) ^ dim U * q ^ (dim U choose 2)`. -/
-def New.SiegelWeil.transferWeight (p k N : ℕ) (U : Submodule (ResField w) (n → ResField w)) : ℂ :=
+def ThetaLift.SiegelWeil.transferWeight (p k N : ℕ) (U : Submodule (ResField w) (n → ResField w)) : ℂ :=
   qPochhammer w.q k (-√w.q ^ (2 * p)) *
     heckePolyCoeff (-(w.q ^ k * √w.q ^ (2 * p) / ((υ.atUniformizer w ^ N)⁻¹ * √w.q ^ N))) U
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- The point of the unitary group `G E s`, supported above the split place `w` (the inverse of the
 representative `basicCosetRep U` of `U`, put at `w` by `ofSplitPlace`), by which the summand of the
 subspace `U` of `𝔽_w ^ n` in the Hecke operator at `w` translates. -/
-def New.SiegelWeil.transferPoint (s : n → ℤˣ) (hw : w.IsSplit)
+def ThetaLift.SiegelWeil.transferPoint (s : n → ℤˣ) (hw : w.IsSplit)
     (U : Submodule (ResField w) (n → ResField w)) : G E s :=
   (1, ofSplitPlace hw (basicCosetRep U)⁻¹)
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- The Hecke transfer at `-1`. Let `S` have rank `2 * p` and `T` rank `2 * p + k`, let `f` be
 fixed by the projection on the vacua at the split place `w` of norm `q = w.q`, and let `Λ` be a
 functional invariant under the group of `T`. Then, in norm, `Λ (splitWeil S T (g, 1) f)` times
 `qPochhammer q (card m) (-1) = ∏ l < card m, (1 + q ^ l)` is the sum, over the subspaces `U` of
 `𝔽_w ^ n`, of the values of `Λ` at the translates by the points `transferPoint s hw U`, with the
 weights `transferWeight p k (card m) U`. -/
-lemma New.SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum {p k : ℕ}
+lemma ThetaLift.SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum {p k : ℕ}
     (hn : Fintype.card n = 2 * p) (hk : Fintype.card m = 2 * p + k) (hw : w.IsSplit)
     {f : 𝒮 (S.hom T)} (hf : (S.hom T).projOn {w} f = f) {Λ : 𝒮 (S.hom T) →L[ℂ] ℂ}
     (hΛ : ∀ (h : G E t) (f : 𝒮 (S.hom T)), Λ (splitWeil S T (1, h) f) = Λ f) (g : G E s) :
@@ -751,16 +769,18 @@ lemma New.SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum {p k : ℕ}
   simpa [coeff, transferWeight, transferPoint, (hasHeckePolynomial_qPochhammer ..).2, mul_sum,
     ← mul_assoc] using h_norm
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- For `x ≥ 0`, the norm of `qPochhammer q k (-x)` is `∏ j < k, (1 + q ^ j * x)`. -/
-lemma New.SiegelWeil.norm_qPochhammer_neg (q k : ℕ) {x : ℝ} (hx : 0 ≤ x) :
+lemma ThetaLift.SiegelWeil.norm_qPochhammer_neg (q k : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     ‖qPochhammer q k (-x)‖ = ∏ j ∈ range k, (1 + (q : ℝ) ^ j * x) := by
   rw [← Real.norm_of_nonneg (prod_nonneg fun j _ ↦ by positivity), ← norm_real]
   simp
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 omit [Fintype n] [DecidableEq n] in
 /-- The norm of the weight of `U` for `N = 2 * p + k`: with `x = √q`, `q = w.q` the norm of `w`, it
 is `∏ j < k, (1 + q ^ j * x ^ (2 * p))` times `(x ^ k) ^ dim U * q ^ (dim U choose 2)`. -/
-lemma New.SiegelWeil.norm_transferWeight (p k : ℕ) (U : Submodule (ResField w) (n → ResField w)) :
+lemma ThetaLift.SiegelWeil.norm_transferWeight (p k : ℕ) (U : Submodule (ResField w) (n → ResField w)) :
     ‖transferWeight p k (2 * p + k) U‖ =
       (∏ j ∈ range k, (1 + (w.q : ℝ) ^ j * √w.q ^ (2 * p))) *
         ((√w.q ^ k) ^ Module.finrank (ResField w) U *
@@ -778,11 +798,12 @@ lemma New.SiegelWeil.norm_transferWeight (p k : ℕ) (U : Submodule (ResField w)
   simp only [HeckeChar.atUniformizer_apply] at h_norm
   simp [heckePolyCoeff, card_ResField, abs_of_pos hq_pos, h_norm]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 omit [DecidableEq n] in
 /-- If `card n = 2 * p`, `p` and `k` are positive and `N = 2 * p + k`, the total weight
 `∑ U, ‖transferWeight p k N U‖` is less than `‖qPochhammer w.q N (-1)‖ = ∏ l < N, (1 + q ^ l)`,
 where `q = w.q` is the norm of the place `w`. -/
-lemma New.SiegelWeil.sum_norm_transferWeight_lt {p k N : ℕ} (hn : Fintype.card n = 2 * p)
+lemma ThetaLift.SiegelWeil.sum_norm_transferWeight_lt {p k N : ℕ} (hn : Fintype.card n = 2 * p)
     (hN : N = 2 * p + k) (hp : 0 < p) (hk : 0 < k) :
     ∑ U : Submodule (ResField w) (n → ResField w), ‖transferWeight p k N U‖ <
       ‖qPochhammer w.q N (-1)‖ := by
@@ -801,13 +822,14 @@ lemma New.SiegelWeil.sum_norm_transferWeight_lt {p k N : ℕ} (hn : Fintype.card
   simp only [hN, norm_transferWeight, ← mul_sum, binomial, h_right]
   simpa only [Real.mul_self_sqrt w.q.cast_nonneg] using prod_mul_prod_lt_prod_one_add_pow hq hp hk
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `D` split `V` over a space `V₀` of rank zero, let `A` be a set of finite places disjoint
 from its conjugate, `g` in the group of `V` and `f` in `𝒮 V`. As `Ψ` runs over the nonnegative
 Schwartz–Bruhat functions above `A`, the zero terms of `V.ω g (V.schrodingerOp A Ψ f)` are
 nonnegative real multiples of one vector `v`. Here `V.ω` is the Weil representation, and
 `V.schrodingerOp A Ψ` is the combination of Heisenberg operators on `𝒮 V` whose counterpart in the
 Schrödinger model is `Ψ`. -/
-lemma New.SiegelWeil.exists_zeroTerm_omega_schrodingerOp_eq_smul {n₀ q : Type} [Fintype n₀]
+lemma ThetaLift.SiegelWeil.exists_zeroTerm_omega_schrodingerOp_eq_smul {n₀ q : Type} [Fintype n₀]
     [DecidableEq n₀] [IsEmpty n₀] [Fintype q] [DecidableEq q] {s₀ : n₀ → ℤˣ} {V : Space E n s}
     {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ q) {A : Set (FinPlace E)} (hA : A.IsConjDisjoint)
     (g : G E s) (f : 𝒮 V) :
@@ -836,6 +858,7 @@ lemma New.SiegelWeil.exists_zeroTerm_omega_schrodingerOp_eq_smul {n₀ q : Type}
   rw [← rep_apply_apply, (V.omega_schrodingerOp hA h f).2, h_zero, h_slice, map_smul,
     _root_.smul_apply]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `w` be a split place (one that differs from its conjugate), `L` a Lagrangian of `S`, and `g`
 in the group of `S`, which acts by the Weil representation `splitWeil S T (·, 1)`. For a subspace
 `U` of `𝔽_w ^ n`, `transferPoint s hw U` is the element of the group of `S`, supported above `w`, by
@@ -845,7 +868,7 @@ vacuum translated by `g * transferPoint s hw U`, multiplied by
 Here the zero term is the mean of `θ (ϱ z f)` over maps `z : S → T` vanishing on `L`, adelic modulo
 rational, and `υ.atUniformizer w` is the value of the splitting character at a uniformiser of
 `w`. -/
-lemma New.SiegelWeil.exists_zeroTerm_transferPoint_eq (hw : w.IsSplit) (L : Lagrangian S)
+lemma ThetaLift.SiegelWeil.exists_zeroTerm_transferPoint_eq (hw : w.IsSplit) (L : Lagrangian S)
     (g : G E s) :
     ∃ (v : ℂ) (r : Submodule (ResField w) (n → ResField w) → ℝ),
       ∀ U : Submodule (ResField w) (n → ResField w), 0 ≤ r U ∧
@@ -898,11 +921,12 @@ lemma New.SiegelWeil.exists_zeroTerm_transferPoint_eq (hw : w.IsSplit) (L : Lagr
           smul_eq_mul]
     _ = _ := by rw [← mul_assoc, h_chi, ofReal_mul, ofReal_inv, mul_assoc]
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- For the zero term along a Lagrangian `L` of `S` and the vacuum vector `vacElem` translated by
 `g`, all summands of the Hecke operator at a split place `w` (weights `transferWeight`, points
 `transferPoint`, indexed by the subspaces `U` of `𝔽_w ^ n`) have the same phase: the sum of their
 norms is at most the norm of their sum. -/
-lemma New.SiegelWeil.sum_norm_mul_norm_zeroTerm_le (p k : ℕ) (hw : w.IsSplit) (L : Lagrangian S)
+lemma ThetaLift.SiegelWeil.sum_norm_mul_norm_zeroTerm_le (p k : ℕ) (hw : w.IsSplit) (L : Lagrangian S)
     (g : G E s) :
     ∑ U : Submodule (ResField w) (n → ResField w), ‖transferWeight p k (Fintype.card m) U‖ *
         ‖L.zeroTerm T (splitWeil S T (g * transferPoint s hw U, 1) (vacElem (S.hom T)))‖ ≤
@@ -936,6 +960,7 @@ lemma New.SiegelWeil.sum_norm_mul_norm_zeroTerm_le (p k : ℕ) (hw : w.IsSplit) 
 
 end SplitPlace
 
+open FormalSeries.SiegelWeil UnitaryGroups.SiegelWeil Weil.SiegelWeil in
 /-- Let `S` have rank `2 * p > 0` and `T` rank greater than `2 * p`, and let `ℓ` be a continuous
 functional on the function space of `Hom(S, T)` that is invariant under the group of `T` acting by
 `ω(1, h)`, where `ω = splitWeil S T`. Suppose that for every `f` the zero terms along the
@@ -943,7 +968,7 @@ Lagrangians `L` of `S` are summable over `L`; the zero term sends `f` to the mea
 over the maps `z : S → T` vanishing on `L`, adelic modulo rational. Suppose also that for every `f`
 the function `g ↦ ‖ℓ (ω(g, 1) f)‖ - ∑ L, ‖zero term along L of ω(g, 1) vacElem‖` on the group of `S`
 is bounded above, with `vacElem` the vacuum vector; then `ℓ f = 0` for every `f`. -/
-lemma New.SiegelWeil.eq_zero_of_le_tsum_zeroTerm {E n m : Type} {p : ℕ} [Field E] [CMType E]
+lemma ThetaLift.SiegelWeil.eq_zero_of_le_tsum_zeroTerm {E n m : Type} {p : ℕ} [Field E] [CMType E]
     {s : n → ℤˣ} {t : m → ℤˣ} [WeilData E] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
     {S : Space E n s} {T : Space E m t} [Nonempty n]
     (hn : Fintype.card n = 2 * p) (hm : 2 * p < Fintype.card m) {ℓ : 𝒮 (S.hom T) →L[ℂ] ℂ}

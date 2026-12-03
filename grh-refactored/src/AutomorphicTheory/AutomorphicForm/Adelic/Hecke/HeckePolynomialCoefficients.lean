@@ -5,11 +5,13 @@ public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddin
 
 /-! # Hecke polynomial coefficients and jumps of weights at complex embeddings -/
 
+open MatrixAlgebra NumberFields
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace AutomorphicForm
 
 open NumberField Polynomial Finset
 
@@ -36,6 +38,6 @@ def jumps {E : Type} [Field E] [CMType E] (κ : Weight E) (N : ℕ) (σ : E →+
       κ.2 (InfinitePlace.mk σ) + ∑ h ∈ Finset.Ioo j N, κ.1 (InfinitePlace.mk σ) h + (N - 1 - j)
     (if σ = Φ (InfinitePlace.mk σ) then N - 1 - u else u)
 
-end New
+end AutomorphicForm
 
 end

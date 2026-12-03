@@ -6,7 +6,7 @@ public import Foundations.Analysis.General.Measure.FibreMeasure
 /-!
 # Measures of a floor below fibre measures, at the place ℂ
 
-The group `New.Shape.G₁` is the unitary group of the complex form `h` (Gram matrix `𝔰.J₁`) with
+The group `MatrixAlgebra.Shape.G₁` is the unitary group of the complex form `h` (Gram matrix `𝔰.J₁`) with
 basis `e_a`, `x_i` (`i : κ`), `z`, `e*_a`: `ϱ` hyperbolic pairs `e_a, e*_a`, the `x_i` orthonormal
 and `h(z, z) = -1`. The pair of index `a` has floor `a`, `z` has floor `ϱ` and the `x_i` have floor
 `ϱ + 1` (`PoincareMap.Floors.FloorGroups.floorOf`); `V_b`, for a floor `b : Fin 𝔰.n` (so `b ≤ ϱ`), is
@@ -14,7 +14,7 @@ spanned by the basis vectors of floor at least `b`; `oppositeIndex` exchanges th
 and `e*_a`.
 
 A vector `y` is chosen with given products with earlier basis vectors and with a given norm
-`h(y, y)`. Here `New.LeFibreMeasure μ ν π b l` says that the measure `l` is at most the fibre
+`h(y, y)`. Here `Analysis.LeFibreMeasure μ ν π b l` says that the measure `l` is at most the fibre
 measure `dμ / dν` of the map `π` over the point `b`.
 
 ## Main definitions and results
@@ -34,7 +34,7 @@ Notions from other files:
 * `PoincareMap.Floors.Place.heisenbergMeasure`: The measure on the Heisenberg group of floor `a`: the image
   of `dv` times the skew measure under the map that sends `(v, β)` to the isometry with
   `e*_a ↦ e*_a + v + (β - h(v, v) / 2) e_a`. For `a ≥ ϱ` it is the unit mass at `1`.
-* `New.Shape.besselFrame`: The frame `(e_0, …, e_(ϱ-1), z)`, with one vector on each floor up to
+* `MatrixAlgebra.Shape.besselFrame`: The frame `(e_0, …, e_(ϱ-1), z)`, with one vector on each floor up to
   `ϱ`.
 * `PoincareMap.Floors.complexPlace`: The place `ℂ`: `τ = 1/2`, `δ = i/2`, `ν` the image of Lebesgue measure
   under `r ↦ r i`, modulus `‖x‖ ^ 2`, character `x ↦ exp (x - x̄)` and constant `c = π ^ 2`.
@@ -46,12 +46,14 @@ Source: known. The sources are listed in Lib.DiscreteSeries.Bruhat.ComplexPlace.
 Known; see `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 open Matrix MeasureTheory Measure RealPlace FloorGroups
 

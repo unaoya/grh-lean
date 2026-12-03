@@ -13,15 +13,17 @@ Source: new. Part of the description of the contributing terms of the Poincaré 
 for this proof.
 -/
 
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Function Matrix Finset
 variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
@@ -165,7 +167,7 @@ def HasNonzeroLeadingFrameMinorsAtSomePlace (s : S.ResidueGL) : Prop :=
 adele `ζ` acting through its residues at the chosen places. -/
 def InScalarCoset (ζ : Ô E) (s : S.ResidueGL) : Prop :=
   ∃ t ∈ S.reducedImage besselS, ∀ (i : Fin 2) (w : S.chosenPlaces i),
-    (s i w).val = New.reduceAt (w : FinPlace E) ζ • (t i w).val
+    (s i w).val = NumberFields.reduceAt (w : FinPlace E) ζ • (t i w).val
 
 end PoincareMap.BesselSeriesData
 
@@ -277,7 +279,7 @@ that is true for its conjugate.
 
 namespace PoincareMap.BesselSeriesData
 
-open PoincareMap.Filling New.Filling
+open PoincareMap.Filling MatrixAlgebra.Filling NumberFields.Filling UnitaryGroups.Filling
 
 open Matrix Fin Nat Function intGL Units IsAdelic
 

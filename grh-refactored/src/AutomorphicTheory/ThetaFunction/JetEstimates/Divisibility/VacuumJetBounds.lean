@@ -23,11 +23,11 @@ homogeneous integral polynomials.
 
 ## Main definitions and results
 
-* `New.Parameters.norm_jet_jetSeries_le_pow`: a lower bound for the valuations of the derivatives of
+* `CyclotomicTower.Parameters.norm_jet_jetSeries_le_pow`: a lower bound for the valuations of the derivatives of
   the Taylor series of standard data along homogeneous integral polynomials.
-* `New.Parameters.hasNormalForm_jetSeries_atRoot`: at a non-split prime the Taylor series of
+* `CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot`: at a non-split prime the Taylor series of
   standard data of level one has the normal form.
-* `New.Parameters.norm_schurJet_jetSeries_le_of_charges`: the bound with removed columns and charges
+* `CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges`: the bound with removed columns and charges
   for the derivatives along the entries of the Schur matrices.
 -/
 
@@ -39,13 +39,18 @@ a power of the product of copies of `θ` along a resolution of the identity time
 in copies of the parameter.
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
+
 @[expose] public section
 
 section JetIntegrality
 
 open NumberField ComplexConjugate
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 
 /-- **Integrality of the derivatives.** Let `E = P.E s` be the cyclotomic extension at level `s` of
 `K = P.K = ℚ(√-d)`, and `V` a hermitian space over `E` with all signs `+1` and the identity matrix
@@ -114,7 +119,9 @@ theorem norm_jet_jetSeries_le_pow {P : Parameters} {s : ℕ} {n : Type} [Fintype
     norm_pow]
   exact mul_le_of_le_one_right (by positivity) (norm_jet_jetSeries_le_one hδ hf Q)
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end JetIntegrality
 
@@ -131,7 +138,10 @@ section StandardDataNormalForm
 
 open NumberField ComplexConjugate Finset Fintype
 
-namespace New.Parameters
+namespace ThetaFunction
+end ThetaFunction
+namespace CyclotomicTower.Parameters
+open ThetaFunction
 variable {P : Parameters} {s : ℕ} {n : Type} {p : ℕ} [Fact p.Prime]
 
 variable [Fintype n] [DecidableEq n] [PadicPlace p] {n' : Type} [Fintype n'] [DecidableEq n']
@@ -207,6 +217,8 @@ theorem norm_schurJet_jetSeries_le_of_charges
     (Real.rpow_le_rpow_of_exponent_le (mod_cast Nat.Prime.one_le Fact.out) ?_)
   linarith [directionJetFactorialLoss_le p (card (P.Φ s)) N B]
 
-end New.Parameters
+end CyclotomicTower.Parameters
+namespace ThetaFunction
+end ThetaFunction
 
 end StandardDataNormalForm

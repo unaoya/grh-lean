@@ -14,9 +14,13 @@ Source: undetermined. General facts on central idempotents in unitary representa
 is recorded here.
 -/
 
+open MatrixAlgebra
+
+namespace MatrixAlgebra.IsCentralProj
+end MatrixAlgebra.IsCentralProj
+
 @[expose] public section
 
-open New
 
 namespace PoincareMap
 
@@ -24,9 +28,10 @@ open InnerProductSpace Finset Complex
 
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
+open MatrixAlgebra.IsCentralProj in
 /-- In a unitary representation `ρ` of a finite group, a central idempotent `z` of the group algebra
 (an idempotent whose coefficients form a class function) acts as an orthogonal projection. -/
-lemma _root_.New.IsCentralProj.isSymmetricProjection {H : Type} [Group H] [Fintype H]
+lemma _root_.MatrixAlgebra.IsCentralProj.isSymmetricProjection {H : Type} [Group H] [Fintype H]
     {ρ : Representation ℂ H V} (hρ : ∀ (s : H) (x y : V), ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ)
     {z : MonoidAlgebra ℂ H} (hz : IsCentralProj z) :
     (ρ.asAlgebraHom z).IsSymmetricProjection :=

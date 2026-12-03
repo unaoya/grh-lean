@@ -4,9 +4,11 @@ public import Foundations.LinearAlgebra.General.LinearAlgebra.ValuationPairBasic
 
 /-! # Pair splitting with explicit coefficients -/
 
+open MatrixAlgebra
+
 @[expose] public section
 
-namespace New
+namespace MatrixAlgebra
 
 open Submodule
 
@@ -140,4 +142,4 @@ noncomputable def ofValuationSubring {F : Type*} [Field F] (O : ValuationSubring
 
 end ValuationPairOps
 
-end New
+end MatrixAlgebra

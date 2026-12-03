@@ -14,6 +14,8 @@ public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 # Divisibility of a lift with a standard datum
 -/
 
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
 @[expose] public section
 
 open PoincareMap

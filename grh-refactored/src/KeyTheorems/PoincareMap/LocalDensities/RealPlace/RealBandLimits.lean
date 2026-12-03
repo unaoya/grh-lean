@@ -28,17 +28,17 @@ Throughout `F` is the cut of the Bessel function `W`, n = ϱ + 1, k = card κ an
 * `PoincareMap.Floors.cutBesselLocalCorrelation`: the local bounds.
 
 Notions from other files:
-* `New.Shape.G₁`: The unitary group of the complex hermitian form made of ϱ hyperbolic planes, the
-  standard positive form on κ, and one vector z with h(z, z) = −1. `New.Shape.Form.besselU`: The
+* `MatrixAlgebra.Shape.G₁`: The unitary group of the complex hermitian form made of ϱ hyperbolic planes, the
+  standard positive form on κ, and one vector z with h(z, z) = −1. `MatrixAlgebra.Shape.Form.besselU`: The
   unipotent group 𝖴 of block upper unitriangular elements with middle block 1.
   `PoincareMap.besselQuotMeasure` computes integrals over 𝖴∖G₁. The frame is (e₀, …, e_{ϱ-1}, z), where e_a,
-  e*_a are the hyperbolic pairs of basis vectors, and `New.Shape.top` is the position of z.
+  e*_a are the hyperbolic pairs of basis vectors, and `MatrixAlgebra.Shape.top` is the position of z.
   `PoincareMap.realFrameGram` x is the matrix of the products h(f_a, x f_b) of the frame vectors f_a; its
   entries are the frame entries of x.
 * `weylElem j p`: The Weyl element w_p, with e_a ↦ p_a e*_a and e*_a ↦ e_a / p̄_a for a < j.
-  `New.wave`: The character c ↦ exp (c - c̄) of ℂ. `New.unitOrOne`: c as a unit if c ≠ 0, and 1
+  `MatrixAlgebra.wave`: The character c ↦ exp (c - c̄) of ℂ. `Analysis.unitOrOne`: c as a unit if c ≠ 0, and 1
   otherwise.
-* `New.Shape.scaledVolumeRatio`: The constant π ^ ((2ϱ + 1) k) · vol U(k) / vol U(r), where k = card
+* `MatrixAlgebra.Shape.scaledVolumeRatio`: The constant π ^ ((2ϱ + 1) k) · vol U(k) / vol U(r), where k = card
   κ and r is the rank of G₁. `PoincareMap.dampedPower`: The gain r ^ K min(1, r)⁶.
 * `PoincareMap.Floors.IsCutBessel` (in `KeyTheorems.PoincareMap.LocalDensities.RealPlace.RealShells`): the cut, at size ρ, of a
   normalised Bessel function of irreducible type, with the numerical constraints.
@@ -54,14 +54,16 @@ The estimates supply the local bounds of the Bessel systems built in
 `New.BesselPoincare.LocalBesselSystems`.
 -/
 
+open Analysis ClassField DiscreteSeries Existence MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
-open New PoincareMap
+open PoincareMap
 
 noncomputable section
 
 namespace PoincareMap.Floors
-open New.Floors
+open MatrixAlgebra.Floors
 
 /-!
 ## The normalized cell integral Ξ and the top floor

@@ -19,24 +19,24 @@ character `μ` of `U(1)(𝔸)` with a weight.
 
 ## Main definitions and results
 
-* `New.AlgHeckeChar.exists_pow_eq_prod`, `New.AlgHeckeChar.norm_map_eq_sqrt_finIdeleAbs_zpow`,
-  `New.AlgHeckeChar.norm_padic_eq_prod`, `New.AlgHeckeChar.conjugateBy`: powers, complex and
+* `ClassField.AlgHeckeChar.exists_pow_eq_prod`, `ClassField.AlgHeckeChar.norm_map_eq_sqrt_finIdeleAbs_zpow`,
+  `ClassField.AlgHeckeChar.norm_padic_eq_prod`, `ClassField.AlgHeckeChar.conjugateBy`: powers, complex and
   `p`-adic absolute values and conjugates of the values of an algebraic Hecke character.
-* `New.IsHeckeOfType.toAlgebraic`: the algebraic character `ψ |·|^{k/2}` of infinity type `m`, for
+* `ClassField.IsHeckeOfType.toAlgebraic`: the algebraic character `ψ |·|^{k/2}` of infinity type `m`, for
   `ψ` of type `m (Φ w) - m (Φ̄ w)` with `m (Φ w) + m (Φ̄ w) = k` at every infinite place `w`.
-* `New.AutChar.HasWeight.isHeckeOfType`: if `ν` has weight `e`, its base change has type `2 • e`.
-* `New.AutChar.HasWeight.baseChangeAlgebraic`: this base change as an algebraic Hecke character.
-* `New.AutChar.HasWeight.norm_map_eq_one`, `New.AutChar.HasWeight.norm_padic_eq_prod`: at a point
+* `ClassField.AutChar.HasWeight.isHeckeOfType`: if `ν` has weight `e`, its base change has type `2 • e`.
+* `ClassField.AutChar.HasWeight.baseChangeAlgebraic`: this base change as an algebraic Hecke character.
+* `ClassField.AutChar.HasWeight.norm_map_eq_one`, `ClassField.AutChar.HasWeight.norm_padic_eq_prod`: at a point
   `u` of `U(1)(𝔸)` with archimedean part `1`, the conjugates of the value `μ u` of a character of
   weight `e` have modulus `1`, and its absolute value under `ι : ℂ →+* ℂ_[p]` is
   `∏ τ, ‖u_τ‖ ^ (-e τ)`, with `u_τ` the component of `u` at the prime induced by `ι ∘ Φ τ`.
 
 Notions from other files:
-* `New.IsHeckeOfType`: The character ψ of the finite ideles is the finite part of a Hecke character
+* `ClassField.IsHeckeOfType`: The character ψ of the finite ideles is the finite part of a Hecke character
   of type n: its kernel is open and ψ(x) ∏_w (Φ_w(x)/|Φ_w(x)|)^{n_w} = 1 on K^×.
-* `New.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
+* `ClassField.AutChar.HasWeight`: μ has weight e and tame part ψ: almost all residue characters ψ_w are
   trivial, and μ(u) = ∏_v u_v^{e(v)} · ∏_w ψ_w(u mod w) whenever u has integral finite part.
-* `New.adeleExtension` σ: the extension of an embedding σ of E into `ℂ_[p]` to the finite adeles,
+* `NumberFields.adeleExtension` σ: the extension of an embedding σ of E into `ℂ_[p]` to the finite adeles,
   through the prime that σ induces.
 
 ## Relation to the literature
@@ -45,16 +45,18 @@ Known result: the values of characters of type A₀. Source: A. Weil, On a certa
 of the idèle-class group of an algebraic number-field (1956).
 -/
 
+open Analysis ClassField Existence FormalSeries MatrixAlgebra NumberFields UnitaryGroups
+
 @[expose] public section
 
 noncomputable section
 
-namespace New
+namespace ClassField
 
 /-!
 ## Values of algebraic Hecke characters
 
-An element `θ` of `New.AlgHeckeChar K` is a pair of a character `θ.val.fst` of the finite ideles
+An element `θ` of `ClassField.AlgHeckeChar K` is a pair of a character `θ.val.fst` of the finite ideles
 with open kernel and exponents `n τ = θ.val.snd.toAdd τ`, one for each complex embedding `τ` of `K`,
 such that the character is `∏ τ, τ x ^ (-n τ)` on `Kˣ`.
 -/
@@ -428,6 +430,6 @@ lemma norm_padic_eq_prod {p : ℕ} [Fact p.Prime] (h : μ.HasWeight e ψ) (ι : 
 
 end AutChar.HasWeight
 
-end New
+end ClassField
 
 end

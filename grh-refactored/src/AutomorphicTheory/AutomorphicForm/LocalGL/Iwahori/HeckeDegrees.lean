@@ -7,42 +7,44 @@ public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 # Iwahori degrees, partial Hecke sums and Satake's formula
 
 Let `F` be the completion at `w`, with ring of integers `𝒪`, uniformiser `ϖ` and residue field of
-order `q`, and let `K0 = New.proIwahori` be the pro-`p` Iwahori subgroup of `GL_N(𝒪)`. An exponent
+order `q`, and let `K0 = AutomorphicForm.proIwahori` be the pro-`p` Iwahori subgroup of `GL_N(𝒪)`. An exponent
 is a linear form that is an eigenform for the torus character
-`New.torusChar θ = ∏ θ_i(t_i) |t_i| ^ (N - 1 - i)`. This file computes the Hecke operator of a
+`AutomorphicForm.torusChar θ = ∏ θ_i(t_i) |t_i| ^ (N - 1 - i)`. This file computes the Hecke operator of a
 dominant double coset `K0 t K0` on `K0`-fixed vectors by counting its cosets. It defines partial
-Hecke operators as sums over the `g` in `New.basicDoubleCoset` (`ϖ 𝒪^N ⊆ g 𝒪^N ⊆ 𝒪^N`,
+Hecke operators as sums over the `g` in `UnitaryGroups.basicDoubleCoset` (`ϖ 𝒪^N ⊆ g 𝒪^N ⊆ 𝒪^N`,
 colength `j`) whose lattice contains the first `r` basis vectors. A count of hyperplanes over the
 residue field relates `r` and `r + 1` and gives Satake's formula for the eigenvalue on an exponent.
 It also proves a duality of lattices for these operators.
 
 ## Main definitions and results
 
-* `New.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul`: the operator of a dominant double coset
-  `K t K` (`K = proIwahori`) on `K`-fixed vectors, through the number `New.iwahoriDegree t` of its
+* `AutomorphicForm.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul`: the operator of a dominant double coset
+  `K t K` (`K = proIwahori`) on `K`-fixed vectors, through the number `AutomorphicForm.iwahoriDegree t` of its
   cosets.
-* `New.partialCosets`, `New.partialHecke`: the lattices that contain the first `r` basis vectors,
+* `AutomorphicForm.partialCosets`, `AutomorphicForm.partialHecke`: the lattices that contain the first `r` basis vectors,
   and the sum over them. It is the `j`-th Hecke operator for `r = 0`, and `0` for `r = N`, `0 < j`.
-* `New.echelonRows`, `New.card_echelonRows_mem_residueKer`: the rows `(0, …, 0, 1, *, …, *)` over
+* `AutomorphicForm.echelonRows`, `AutomorphicForm.card_echelonRows_mem_residueKer`: the rows `(0, …, 0, 1, *, …, *)` over
   the residue field, and how many of them kill a lattice.
-* `New.partialHecke_hyperplane_count`: a count of hyperplanes that relates `r` and `r + 1`.
-* `New.IsExponent.apply_partialHecke`: Satake's formula for the eigenvalue on an exponent, by
+* `AutomorphicForm.partialHecke_hyperplane_count`: a count of hyperplanes that relates `r` and `r + 1`.
+* `AutomorphicForm.IsExponent.apply_partialHecke`: Satake's formula for the eigenvalue on an exponent, by
   descent in `r`.
 
 Notions from other files:
-* `New.dominantTorus`: The diagonal t with `v (t i) ≤ v (t j)` for i ≤ j.
-* `New.blockParahoric`: For a level function b on the indices, the g in GL_N(𝒪) with g_ij in the
+* `AutomorphicForm.dominantTorus`: The diagonal t with `v (t i) ≤ v (t j)` for i ≤ j.
+* `AutomorphicForm.blockParahoric`: For a level function b on the indices, the g in GL_N(𝒪) with g_ij in the
   maximal ideal whenever b(j) < b(i).
-* `New.IsExponent`: For a character ξ of the torus, the linear form l satisfies l(ρ(t) · mean of x
+* `AutomorphicForm.IsExponent`: For a character ξ of the torus, the linear form l satisfies l(ρ(t) · mean of x
   over K0) = ξ(t) l(x) for all x and all dominant t.
-* `New.heckeCoset`: The Hecke operator of the double coset KgK: the sum of ρ(h) over chosen
+* `NumberFields.heckeCoset`: The Hecke operator of the double coset KgK: the sum of ρ(h) over chosen
   representatives h of the cosets hK in KgK.
-* `New.compactMean`: The mean of ρ(h)x over h in a compact subgroup H, for a smooth ρ.
+* `NumberFields.compactMean`: The mean of ρ(h)x over h in a compact subgroup H, for a smooth ρ.
 
 ## Relation to the literature
 
 Known; see `AutomorphicTheory.AutomorphicForm.LocalGL.Iwahori.SphericalExponents` for sources.
 -/
+
+open Analysis AutomorphicForm ClassField Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -53,7 +55,7 @@ section HeckeCounts
 open Matrix Module WithZero Valued Finset DoubleCoset Ideal Pi Fin Quotient Nat
   Function.HasFiniteSupport
 
-namespace New
+namespace AutomorphicForm
 
 variable {E V : Type*} [Field E] [NumberField E] {w : FinPlace E} [AddCommGroup V] [Module ℂ V]
   {N j : ℕ} {ρ : Representation ℂ (GL (Fin N) (LocField w)) V} {ϖ : (LocField w)ˣ}
@@ -65,7 +67,7 @@ attribute [-simp] WithZero.inv_exp
 attribute [local simp] WithZero.exp_neg
 
 /-- The product of `‖t j / t i‖` over the pairs `i < j`. For dominant `t` it is the number of
-cosets in `K0 t K0 / K0`, the factor in `New.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul`. -/
+cosets in `K0 t K0 / K0`, the factor in `AutomorphicForm.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul`. -/
 @[simp]
 def iwahoriDegree (t : Fin N → (LocField w)ˣ) : ℂ :=
   ∏ p : Fin N × Fin N with p.1 < p.2, ‖(t p.2 / t p.1).1‖
@@ -266,12 +268,12 @@ lemma heckeCoset_mulSingle_zero_eq (hϖ : v ϖ.val = exp (-1)) {x : V} [IsSmooth
 
 /-! ### Lattices that contain the first basis vectors -/
 
-/-- The `g` in `New.basicDoubleCoset` (colength `j`) whose lattice `g 𝒪^N` contains the first `r`
+/-- The `g` in `UnitaryGroups.basicDoubleCoset` (colength `j`) whose lattice `g 𝒪^N` contains the first `r`
 basis vectors, that is, the first `r` columns of `g⁻¹` are integral. -/
 def partialCosets (r j : ℕ) : Set (GL (Fin N) (LocField w)) :=
   {g ∈ basicDoubleCoset (Fin N) w j | ∀ b a : Fin N, b.val < r → v (g⁻¹ a b) ≤ 1}
 
-/-- The sum of `ρ g` over the cosets `g localIntGL` in `New.partialCosets r j`, one for each such
+/-- The sum of `ρ g` over the cosets `g localIntGL` in `AutomorphicForm.partialCosets r j`, one for each such
 lattice. -/
 def partialHecke (ρ : Representation ℂ (GL (Fin N) (LocField w)) V) (r j : ℕ) : End ℂ V :=
   heckeFun ρ (localIntGL (Fin N) w) ((partialCosets r j).indicator 1)
@@ -320,13 +322,13 @@ lemma hasFiniteCosets_partialCosets :
   -- The indicator of the smaller set vanishes wherever that of the larger one does.
   simpa using fun g hg ↦ h_sub hg
 
-/-- For `r = 0` the condition on basis vectors is empty, and `New.partialHecke ρ 0 j` is the `j`-th
-Hecke operator `New.heckeGL ρ j`. -/
+/-- For `r = 0` the condition on basis vectors is empty, and `AutomorphicForm.partialHecke ρ 0 j` is the `j`-th
+Hecke operator `UnitaryGroups.heckeGL ρ j`. -/
 lemma partialHecke_zero_eq_heckeGL : partialHecke ρ 0 j = heckeGL ρ j := by
   simp [partialHecke, partialCosets, heckeGL]
 
 /-- No lattice of positive colength contains all `N` basis vectors, so
-`New.partialHecke ρ N (j + 1)` is `0`. -/
+`AutomorphicForm.partialHecke ρ N (j + 1)` is `0`. -/
 @[simp]
 lemma partialHecke_top_eq_zero : partialHecke ρ N (j + 1) = 0 := by
   -- `partialCosets N (j + 1)` is empty: `g` and `g⁻¹` integral force `v (det g) = 1`.
@@ -580,7 +582,7 @@ lemma partialHecke_hyperplane_count (hϖ : v ϖ.val = exp (-1)) {x : V}
 open Multiset in
 /-- Satake's formula, in stages. Let `ρ` be a smooth representation of `GL_N` over the completion at
 `w`, `ϖ` a uniformiser (`v ϖ = exp (-1)`), `q = w.q`, `x` fixed by `GL_N(𝒪_w)` (`localIntGL`),
-`r ≤ N`, and `l` an exponent (`New.IsExponent`) for the torus character `New.torusChar θ`; put
+`r ≤ N`, and `l` an exponent (`AutomorphicForm.IsExponent`) for the torus character `AutomorphicForm.torusChar θ`; put
 `y i = θ i ϖ`. Then `l (partialHecke ρ r j x)` (the sum of `ρ g` over the cosets in
 `partialCosets r j`) is `e_j (y r, …, y (N - 1)) / q ^ (j (j - 1) / 2)` times `l x`, with `e_j` the
 elementary symmetric function. The case `r = 0` is Satake's formula for the `j`-th Hecke operator of
@@ -652,7 +654,7 @@ lemma partialHecke_dual (hϖ : v ϖ.val = exp (-1)) {m : ℕ} {x : V}
         (by simp [dual, Set.indicator_apply])
     _ = _ := heckeFun_comp_inv_mul hasFiniteCosets_partialCosets (by simp [Set.indicator]) hx c
 
-end New
+end AutomorphicForm
 
 end HeckeCounts
 

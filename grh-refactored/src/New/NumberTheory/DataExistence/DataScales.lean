@@ -12,6 +12,11 @@ the principal level. The divisibility condition on the weight scale is
 implemented by the first multiple above the prescribed exponential.
 -/
 
+open New Analysis ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
+
+namespace CyclotomicTower.Parameters
+end CyclotomicTower.Parameters
+
 @[expose] public section
 
 namespace New
@@ -99,9 +104,10 @@ lemma mul_rank_lt_two_pow {y : ℝ} {m r s : ℕ} (hy : 0 < y) (h_large : 1e6 * 
       ring_nf
     _ ≤ m ^ 22 := by gcongr
 
+open CyclotomicTower.Parameters in
 /-- The modulus `q₂² = P.q₂ s ^ 2` is at most `W ^ n` if `2 ≤ y`, `0 < W`, `s ≤ 32 y` and
 `99 q₀ d y ≤ n log W`. -/
-lemma Parameters.q₂_sq_le (P : Parameters) {s n : ℕ} {y W : ℝ} (hy : 2 ≤ y) (hW : 0 < W)
+lemma _root_.CyclotomicTower.Parameters.q₂_sq_le (P : Parameters) {s n : ℕ} {y W : ℝ} (hy : 2 ≤ y) (hW : 0 < W)
     (hs : s ≤ 32 * y) (hn : 99 * P.q₀ * P.d * y ≤ n * log W) : (P.q₂ s ^ 2 : ℕ) ≤ W ^ n := by
   have h_prod : (0 : ℝ) ≤ P.q₀ * P.d := by positivity
   rw [Parameters.q₂, ← pow_mul, Nat.cast_pow, Nat.cast_mul]
@@ -164,13 +170,14 @@ lemma firstMultiple_log_log_bounds {q n : ℕ} {W : ℝ} (hq : 0 < q) (hW : 1 �
   rw [← h_log_pow, log_le_iff_le_exp (by linarith), exp_add, exp_log (by linarith)]
   nlinarith [add_one_le_exp 1]
 
+open CyclotomicTower.Parameters in
 /-- Let `2 ≤ y`, `0 < n`, `10⁶ y ≤ W ≤ exp (y / 2) ≤ m`, `r ≤ 3 exp (5 y)`,
 `2 ^ s = m ^ 22 ≤ W ^ n`, `s ≤ 32 y`, `(5184 y) ^ n ≤ W` and `7776 y n 2 ^ n ≤ W`. At least
 `towerDeg s / W ^ 6` places of class `-1` modulo `q₀` form a set that is sparse for the primes
 `ℓ ≤ k t`, where `k = r + 1 - m` and `t = 5 r`: it has no places `σ, τ, ρ` with `τ / σ ≡ ± ℓ ^ i`
 and `ρ / σ ≡ ± ℓ ^ j`, `0 < i < j < l₀`, modulo the part of `q₁` prime to `ℓ`
 (`Parameters.IsSparse`). -/
-lemma Parameters.sparsePlaces_ranks_spec (P : Parameters) {m r s n : ℕ} {y W : ℝ} (hy : 2 ≤ y)
+lemma _root_.CyclotomicTower.Parameters.sparsePlaces_ranks_spec (P : Parameters) {m r s n : ℕ} {y W : ℝ} (hy : 2 ≤ y)
     (hn : 0 < n) (hm : exp (y / 2) ≤ m) (hr : r ≤ 3 * exp (5 * y)) (h_pow : 2 ^ s = m ^ 22)
     (hs : s ≤ 32 * y) (hW : W ≤ exp (y / 2)) (h_upper : 2 ^ s ≤ W ^ n) (h_large : 1e6 * y ≤ W)
     (h_room : ((sparsePlaceLogFactor 2 : ℕ) * y) ^ n ≤ W)
@@ -196,13 +203,14 @@ lemma Parameters.sparsePlaces_ranks_spec (P : Parameters) {m r s n : ℕ} {y W :
     norm_num [sparsePlaceLogFactor] at h_count ⊢
     linarith
 
+open CyclotomicTower.Parameters in
 /-- The level `N`. Let `E = P.E s = K(ζ_{q₁})` with `K = ℚ(√-d)`, `d = P.d` and `q₁ = P.q₁ s`. Let
 `b = exp L` with `7 ≤ L` and `W ^ 2 ≤ L`, let `2 ≤ m`, let the weights `κ τ` at the infinite places
 `τ` of `E` lie in `[1, b]` and `M` in `[b ^ 20, b ^ 22]`, and let `q₁ d ≤ b`. Let each window
 `[U, U + W]` with `m L ≤ U ≤ 24 m L` hold the logarithm of a prime `≡ 1` modulo `q₂²`. There is such
 a prime `N` with `log N₋ ≤ log N ≤ log N₋ + √L` and `N = y ȳ` for the explicit integer
 `primeNormElement`. -/
-lemma Parameters.levelPrimeInLogWindow_spec (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ}
+lemma _root_.CyclotomicTower.Parameters.levelPrimeInLogWindow_spec (P : Parameters) {s m M : ℕ} {κ : P.Φ s → ℕ}
     {W L : ℝ} (hm_two : 2 ≤ m) (hL_seven : 7 ≤ L) (hW_sq : W ^ 2 ≤ L)
     (hκ_mem : ∀ τ : P.Φ s, (κ τ : ℝ) ∈ Set.Icc 1 (exp L))
     (hM_mem : (M : ℝ) ∈ Set.Icc (exp L ^ 20) (exp L ^ 22)) (h_cond : (P.q₁ s * P.d : ℕ) ≤ exp L)
