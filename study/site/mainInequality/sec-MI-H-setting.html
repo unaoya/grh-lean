@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2.6 設定の実現 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>2.4 設定の実現 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">2.1</span>主張</a></li><li><a href="sec-MI-abstract.html" class=""><span class="no">2.2</span>抽象的な形：不等式が出る仕組み（案）</a></li><li><a href="sec-MI-application.html" class=""><span class="no">2.3</span>当てはめ：具体的な数での計算</a></li><li><a href="sec-MI-m.html" class=""><span class="no">2.4</span>数の釣り合い：<span class="math inline">\(m\)</span> の役目（<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号）</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">2.5</span>数の釣り合い：大きさの条件と、誤差の出どころ</a></li><li><a href="sec-MI-H-setting.html" class="cur"><span class="no">2.6</span>設定の実現</a></li><li><a href="sec-MI-H1.html" class=""><span class="no">2.7</span>仮定 (H1)：体積の等式</a></li><li><a href="sec-MI-H2.html" class=""><span class="no">2.8</span>仮定 (H2)：体積の下界</a></li><li><a href="sec-MI-H3.html" class=""><span class="no">2.9</span>仮定 (H3)：良いひねり</a></li><li><a href="sec-MI-H4.html" class=""><span class="no">2.10</span>仮定 (H4<span class="math inline">\(&#39;\)</span>)：短いベクトル</a></li><li><a href="sec-MI-H5.html" class=""><span class="no">2.11</span>仮定 (H5<span class="math inline">\(&#39;\)</span>)：指数</a></li><li><a href="sec-MI-H6.html" class=""><span class="no">2.12</span>仮定 (H6)：補うベクトル</a></li><li><a href="sec-MI-H7.html" class=""><span class="no">2.13</span>仮定 (H7)：<span class="math inline">\(M \ge 0\)</span></a></li></ol></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げ：性質と、相互の関係</a></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a><ol><li><a href="sec-MI-statement.html" class=""><span class="no">2.1</span>主張</a></li><li><a href="sec-MI-abstract.html" class=""><span class="no">2.2</span>抽象的な形：不等式が出る仕組み（案）</a></li><li><a href="sec-MI-application.html" class=""><span class="no">2.3</span>当てはめ：具体的な数での計算</a></li><li><a href="sec-MI-H-setting.html" class="cur"><span class="no">2.4</span>設定の実現</a></li><li><a href="sec-MI-H1.html" class=""><span class="no">2.5</span>仮定 (H1)：体積の等式</a></li><li><a href="sec-MI-H2.html" class=""><span class="no">2.6</span>仮定 (H2)：体積の下界</a></li><li><a href="sec-MI-H3.html" class=""><span class="no">2.7</span>仮定 (H3)：良いひねり</a></li><li><a href="sec-MI-H4.html" class=""><span class="no">2.8</span>仮定 (H4<span class="math inline">\(&#39;\)</span>)：短いベクトル</a></li><li><a href="sec-MI-H5.html" class=""><span class="no">2.9</span>仮定 (H5<span class="math inline">\(&#39;\)</span>)：指数</a></li><li><a href="sec-MI-H6.html" class=""><span class="no">2.10</span>仮定 (H6)：補うベクトル</a></li><li><a href="sec-MI-H7.html" class=""><span class="no">2.11</span>仮定 (H7)：<span class="math inline">\(M \ge 0\)</span></a></li></ol></li><li><a href="part-design.html" class=""><span class="no">3</span>設計の理由：なぜ、この形か</a></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げ：性質と、相互の関係</a></li><li><a href="part-B.html" class=""><span class="no">5</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a></li><li><a href="part-A.html" class=""><span class="no">6</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">8</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">9</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">10</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">11</span>記録：定義の形についての議論</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">2 筋：不等式を組み立てる</a></div>
-<h2 id="sec:MI-H-setting"><span class="secno" data-lv="1">2.6</span> 設定の実現</h2>
+<h2 id="sec:MI-H-setting"><span class="secno" data-lv="1">2.4</span> 設定の実現</h2>
 <p><span class="anchor"></span></p>
 <p>抽象的な形の設定（空間、ひねり、写像、整な構造、許されるひねり、ノルム）を、実際には、次のように取る。</p>
 <div class="center">
@@ -31,17 +31,17 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\mathrm{Tw}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(m\)</span> 重のひねり <span class="math inline">\(\mathrm{Tw}^{(m)}\)</span>（馴分岐の指標で、導手の素点で <span class="math inline">\(\psi^n \ne 1\)</span>、<span class="math inline">\(1 \le n \le m\)</span>）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-C-goodtwists.html#def:C-twists">8.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-C-goodtwists.html#def:C-twists">9.1.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(T_\psi\)</span>、<span class="math inline">\(W_\psi\)</span></td>
 <td style="text-align: left;">ひねった、下の反復持ち上げ <span class="math inline">\(\Theta_\psi\)</span>。行き先は、定値の空間 <span class="math inline">\(Y_m\)</span> の上の、<span class="math inline">\(\psi\)</span> のレベルと指標の形式</td>
-<td style="text-align: left;">定義 <a class="ref" href="part-stage.html#def:lower">1.0.10</a>、<a class="ref" href="sec-chain.html#def:twists">3.2.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="part-stage.html#def:lower">1.0.10</a>、<a class="ref" href="sec-chain.html#def:twists">4.2.1</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\Lambda_{\psi,\iota}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\iota\)</span> で整な形式（値のゲージが <span class="math inline">\(1\)</span> 以下）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stateAb.html#def:integral">6.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stateAb.html#def:integral">7.1.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(p\)</span> で許される</td>
@@ -51,16 +51,16 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\|\cdot\|_\sigma\)</span></td>
 <td style="text-align: left;">共役のノルム（二乗和のノルム）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-stateAa.html#def:norms">5.1.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-stateAa.html#def:norms">6.1.1</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">体積、指数</td>
 <td style="text-align: left;"><span class="math inline">\(Z(\psi) = \det(\Theta_\psi^{*}\Theta_\psi)\)</span>、小行列式のノルム <span class="math inline">\(N_{\iota,\psi}\)</span></td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-MI-application.html#def:C-volume">2.3.1</a>、<a class="ref" href="sec-stateAb.html#def:index">6.1.4</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-MI-application.html#def:C-volume">2.3.1</a>、<a class="ref" href="sec-stateAb.html#def:index">7.1.4</a></td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <p>Lean では、これが、ひねり付きの格子 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/TargetLattice.lean#L41"><code>Data.targetLattice</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/TargetLattice.lean"><span class="src">New/ThetaLift/LowerRow/TargetLattice.lean</span></a>）である。「<span class="math inline">\(\bar\iota\)</span> で整なものと、<span class="math inline">\(\iota\)</span> で整なものの内積は整」は、<span class="math inline">\(Y_m\)</span> のレベルが十分小さい（類の固定群が自明）ことから出る（その欄の証明を読んだ）。データ、空間、形式の定義は、舞台の部（<a class="ref" href="part-stage.html#part:stage">1</a>）にある。</p>
 
-<div class="pager"><span><a href="sec-MI-scales.html">← 2.5 数の釣り合い：大きさの条件と、誤差の出どころ</a></span><span><a href="sec-MI-H1.html">2.7 仮定 (H1)：体積の等式 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-MI-application.html">← 2.3 当てはめ：具体的な数での計算</a></span><span><a href="sec-MI-H1.html">2.5 仮定 (H1)：体積の等式 →</a></span></div></main></div></body></html>
