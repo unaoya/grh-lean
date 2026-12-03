@@ -8,10 +8,10 @@ public import New.NumberTheory.PrimeSums.PrimeSumRemainder
 public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
 
 /-!
-# Squared norm of the projected Poincaré lift
+# Class count and coefficient bound for the projected Poincaré lift
 
-The seesaw and the size of the upper chain bound the squared norm of the projected lift.
-The exponent includes the gains from the small non-split primes.
+The class count for the terminal level and the norm sum of the projection coefficients
+give the factor used in the squared-norm estimate.
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -24,18 +24,7 @@ namespace New.Data
 
 open Real Finset LevelPlaces.LevelForm Parameters
 
-variable {P : Parameters} (D : Data P) {scale : ℂˣ}
-variable {g₀ : GInf D.E (D.signsY 0)}
-  {t₀ : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ}
-  (h_scale : IsSeesawScale t₀ g₀ scale)
-
-/-- A pointwise bound on the squared Gram norm gives a bound on the class sum. -/
-private lemma normSqAt_lowerChainAtLevel_le_card_mul {z : D.PrincipalForm (D.spaceY 0)}
-    (σ : ℂ ≃+* ℂ) {c : ℝ} (hc : 0 ≤ c)
-    (h : ∀ g : Gf D.E (D.Y D.m), weylNormSq (σ ∘ (D.lowerChain .one z).val g) ≤ c) :
-    (D.lowerChainAtLevel TameChar.one z).normSqAt σ ≤
-      (Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) : ℝ) * c :=
-  classSum_le_card_mul hc h
+variable {P : Parameters} (D : Data P)
 
 /-- The class count for the last level times the fourth power of the chosen group order. -/
 def projectedPoincareClassFactor : ℝ :=
@@ -43,48 +32,6 @@ def projectedPoincareClassFactor : ℝ :=
 
 lemma projectedPoincareClassFactor_pos : 0 < D.projectedPoincareClassFactor :=
   mul_pos (Nat.cast_pos.2 Nat.card_pos) (pow_pos (Nat.cast_pos.2 Nat.card_pos) _)
-
-include h_scale in
-/-- For a ramified source form whose conjugated squared Gram norm is at most `exp B`
-at each point, bound the conjugated squared norm of the projected lift by the exponential of
-`mainAmount - m * totalRemainder`, twice the logarithmically weighted prime gains, `B`,
-`compositeLiftLogError` and `log projectedPoincareClassFactor` added together. The squared norm
-for `normalizedPoincare` had the extra factor `c_B ^ 2` from the rational multiplier
-`c_B = ∏ p ^ (-g_p)` used to make the local gains integral. -/
-lemma normSqAt_projectedPoincare_le (s : D.chosenGL) (σ : ℂ ≃+* ℂ) {φ : D.RamifiedSourceForm}
-    (B : ℝ)
-    (h_size : ∀ g : Gf D.E (D.X 0),
-      weylNormSq (σ ∘ ((φ : D.SourceForm) : D.FormX 0).val g) ≤ exp B) :
-    (D.Θ 1 (D.projectedPoincareAt g₀ t₀ scale s φ)).normSqAt σ ≤
-      exp (D.mainAmount - D.m * D.totalRemainder +
-        2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + B + D.compositeLiftLogError +
-        log D.projectedPoincareClassFactor) := by
-  obtain ⟨Ψ, hΨ, h_seesaw⟩ := D.exists_lowerChain_poincare_eq scale h_scale .one
-  set β : ℝ := D.mainAmount - D.m * D.totalRemainder +
-    2 * (∑ p ∈ D.smallNonsplitPrimes, D.gain p * log p) + D.compositeLiftLogError with β_def
-  -- The values of `ι₁ z = B₁ φ`, for `z = c_ss⁻¹ 𝒫 φ`, are bounded by the sizes of `φ` and the
-  -- chain.
-  have h_chain (g : Gf D.E (D.Y D.m)) :
-      weylNormSq (σ ∘ (D.lowerChain .one (D.poincareAt g₀ t₀ (D.scaledInclusion scale φ))).val g) ≤
-        exp (B + β) := by
-    rw [h_seesaw φ]
-    simpa only [β_def, add_assoc] using weylNormSq_compositeLift_le hΨ h_size g
-  let z := D.poincareAt g₀ t₀ (D.scaledInclusion scale φ)
-  have h_source := normSqAt_lowerChainAtLevel_le_card_mul D σ (exp_nonneg (B + β)) h_chain
-  calc
-    _ ≤ (Nat.card D.chosenGL : ℝ) ^ 4 * (D.lowerChainAtLevel TameChar.one z).normSqAt σ :=
-      normSqAt_lowerChainAtLevel_goodProjTranslate_le D s σ z
-    _ ≤ (Nat.card D.chosenGL : ℝ) ^ 4 *
-        ((Nat.card (StdClasses (lastLevel (D := D) TameChar.one)) : ℝ) * exp (B + β)) :=
-      mul_le_mul_of_nonneg_left h_source (by positivity)
-    _ = exp (B + β + log D.projectedPoincareClassFactor) := by
-      rw [exp_add (B + β), exp_log D.projectedPoincareClassFactor_pos, projectedPoincareClassFactor]
-      ring
-    _ = _ := by
-      rw [β_def]
-      congr 1
-      ring
-
 
 /-- The class factor is at most the exponential of the numerical projection budget. -/
 lemma projectedPoincareClassFactor_le_exp : D.projectedPoincareClassFactor ≤ exp (D.x ^ 99) := by

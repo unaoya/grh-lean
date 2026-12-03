@@ -20,9 +20,9 @@ flowchart TD
   n0["①<br/>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
   n1["③<br/>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
-  n3["A(b)<br/>targetIndexNorm_projectedPoincare_le"]
+  n3["A(b)<br/>ProductFormula.coordinateMinorNorm_le_of_colengthNorm"]
   n4["B<br/>MatrixAlgebra.exists_few_translates_finrank_map_ge"]
-  n5["下界 C<br/>integral_forms_long_of_targetIndexNorm_le"]
+  n5["下界 C<br/>mul_totalRemainder_le_of_short_target_family"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
   n2 --> n0
@@ -39,9 +39,9 @@ flowchart TD
   n0["①<br/>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
   n1["③<br/>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
-  n3["A(b)<br/>targetIndexNorm_projectedPoincare_le"]
+  n3["A(b)<br/>ProductFormula.coordinateMinorNorm_le_of_colengthNorm"]
   n4["B<br/>MatrixAlgebra.exists_few_translates_finrank_map_ge"]
-  n5["下界 C<br/>integral_forms_long_of_targetIndexNorm_le"]
+  n5["下界 C<br/>mul_totalRemainder_le_of_short_target_family"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
   n2 --> n0
@@ -58,9 +58,9 @@ flowchart TD
   n0["①<br/>CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"]
   n1["③<br/>CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges"]
   n2["A(a)<br/>span_setOf_normSqAt_projectedPoincare_le_eq_top"]
-  n3["A(b)<br/>targetIndexNorm_projectedPoincare_le"]
+  n3["A(b)<br/>ProductFormula.coordinateMinorNorm_le_of_colengthNorm"]
   n4["B<br/>MatrixAlgebra.exists_few_translates_finrank_map_ge"]
-  n5["下界 C<br/>integral_forms_long_of_targetIndexNorm_le"]
+  n5["下界 C<br/>mul_totalRemainder_le_of_short_target_family"]
   n6["主不等式（上界の組み立てを含む）<br/>star_inequality"]
   n5 --> n0
   n2 --> n0

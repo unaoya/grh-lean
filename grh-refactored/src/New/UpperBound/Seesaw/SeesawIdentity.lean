@@ -1,8 +1,16 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Weil.Periods.FirstLiftPeriod
+public import AutomorphicTheory.ThetaLift.Weil.Periods.BesselOrbitCuts
+public import AutomorphicTheory.ThetaLift.Weil.Periods.GradedTestForms
+public import AutomorphicTheory.ThetaLift.Weil.Periods.TransposedLift
+public import AutomorphicTheory.ThetaLift.Weil.Periods.UnfoldedCutPeriod
+public import AutomorphicTheory.ThetaLift.Weil.SeesawNormalization
+public import AutomorphicTheory.ThetaLift.Weil.IteratedCutIntegrals
 public import New.ThetaLift.LowerRow.RowChain
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.ThetaLift.UpperRow.TranslationSupport
+public import New.UpperBound.ChainCoefficientBounds
 public import New.UpperBound.Seesaw.WeightedLevelClasses
 public import New.UpperBound.Seesaw.AdmissibleChainData
 public import New.AutomorphicForm.PoincareMap
@@ -24,7 +32,7 @@ Notions from other files:
 * `D.poincareAt g t`: the Poincaré map `𝒫` from forms on `X_0` to forms on `Y_0`.
 * `Grading`, `unfoldStage`: a grading of a space, with its Bessel group `R`, and the function `𝒲`
   that is left after some steps of unfolding.
-* `cutPoints ϑ j`, `cutSum`: the classes `Ω_j` of the finite variables and the weighted sum over
+* `weightedCutSum`: the classes `Ω_j` of the finite variables and the weighted sum over
   them.
 
 In the notation of the comments the subscript `ξ` of `Θ_ξ`, `J_ξ` and `φ_ξ` stands for the twist
@@ -62,6 +70,7 @@ noncomputable section
 section SeesawTheorem
 
 open MeasureTheory Function Finset MulAction
+open scoped ProbabilityTheory
 namespace New.Data
 open Seesaw Space TensorChain
 
@@ -71,219 +80,193 @@ variable {P : Parameters} {D : Data P}
 
 /-! ### Iterated unfolding -/
 
-/-- The integral `Ξ_{k+1}` of the product `𝒲_{k+1} z` over `R_{k+1}(F) \ G_{k+1}(𝔸)`, where
-`𝒲_{k+1} = unfoldStage ϑ t φ ξ y k hk Y` is the function on `G_{k+1}` left by the first `k + 1`
-steps of unfolding for the source form `φ`, the linear form `t` and the outer variables
-`g_i = (ξ i, y i)`, and `R_{k+1}(F) = Y.ratBessel` consists of the rational points of the Bessel
-group of `Y`. -/
-def unfoldedPeriod (ϑ : D.TameChar)
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
-    (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i))
-    (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} {s : ℕ} [Fintype X] [DecidableEq X]
-    (Y : Grading (D.spaceY (k + 1)) D.N X s) (z : D.ConjFormY (k + 1)) : ℂ :=
-  ∫ h : UnitaryGroups.G D.E (D.signsY (k + 1)),
-    (unfoldStage ϑ t φ ξ y k hk Y * z.val) h ∂Y.ratBessel.quotMeasure
-
-/-- The recursion of the iterated unfolding, for the tame character `ϑ`, the source form `φ` on
-`X_0`, the linear form `t` on its values and the outer variables `g_i = (ξ i, y i)`, points of
-`U(Y_i)` split into archimedean and finite part. Let `k ≤ 2 ϱ + 1`, where `m = 2 ϱ + 2` is the
-number of lifts, let `Y` be a grading of `Y_{k+1}`, and let `z` be a conjugate form on `Y_{k+1}`.
-The function `unfoldStageOn` on the Bessel group `R_k` of the standard grading `D.gradingY k` is the
-Bessel function of `φ` for `k = 0`, and for `k > 0` the function left by `k` steps of unfolding,
-translated by `g_k`. Integrate it at `r ∈ [R_k]` times the descent of `z` at `r g_k`. The result is
-the index of `levelY ϑ k` in the lattice stabiliser times `Ξ_{k+1}` (`unfoldedPeriod`): the integral
-of `z` times the function left by `k + 1` steps over the quotient of `U(Y_{k+1})` by the rational
-Bessel group of `Y`. -/
-lemma integral_unfoldStageOn_mul_transposedLiftY (ϑ : D.TameChar)
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (φ : D.SourceForm)
-    (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i))
-    {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1) {X : Type} [Fintype X] [DecidableEq X]
-    (Y : Grading (D.spaceY (k + 1)) D.N X (2 * D.ϱ + 1 - (k + 1))) (z : D.ConjFormY (k + 1)) :
-    ∫ r : (gradingY k hk).besselGroup,
-      unfoldStageOn ϑ t φ ξ y k hk r * transposedLiftY ϑ k z (r.val * (ξ k, y k))
-        ∂(D.gradingY k hk).besselMeasure =
-      stdLevelIndex (levelY ϑ k) * unfoldedPeriod ϑ t φ ξ y k hk Y z := by
-  obtain ⟨-, h_step⟩ := integral_unfoldStageOn ϑ t φ ξ y k hk Y z.2.toIsAutomorphic
-    (isRapid_conjFormY (lt_m_of_le hk) z)
-  -- `h_step` evaluates `Ξ_{k+1}` as the period of `𝒲_k` against the theta integral of `z`.
-  rw [unfoldedPeriod, ← h_step, ← integral_const_mul]
-  congr with r
-  rw [transposedLiftY_apply ϑ (lt_m_of_le hk), mul_left_comm]
-
-/-- Let `ϑ` be a tame character, `t` a linear form on the values of forms on `X_0`, `g` an
-archimedean point of `U(Y_0)` and `𝒫 φ = D.poincareAt g t φ` the Poincaré series of `φ` on `Y_0`.
-Let `Y` be a grading of `Y_1` with a string of `2 ϱ` vectors. The integral of a conjugate form `z`
-on `Y_1` times the first lift `liftY ϑ 0 (𝒫 φ)` is `[J° : J_M]` times the sum of the periods `Ξ_1`
-over the classes `c` in `Ω_0 = initialCutPoints ϑ`. Here `J°` is the lattice stabiliser `stdLevel`,
-`J_M = D.chosenLevel` is its subgroup of elements that reduce to `1` at the chosen places, and `Ω_0`
-consists of the classes modulo `levelY ϑ 0` of the elements of `J_M`. The period `Ξ_1`
-(`unfoldedPeriod`) is the integral, over the quotient of `U(Y_1)` by the rational Bessel group of
-`Y`, of `z` times the function left by one step of unfolding of `φ` at the outer variable
-`(g, c.out)` of index `0`; the others are `1`. -/
-lemma integral_mul_liftY_poincareAt (ϑ : D.TameChar)
-    (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
-    (φ : D.SourceForm) (g : GInf D.E (D.signsY 0)) {X : Type} [Fintype X] [DecidableEq X]
-    (Y : Grading (D.spaceY 1) D.N X (2 * D.ϱ)) (z : D.ConjFormY 1) :
-    ∫ h : UnitaryGroups.G D.E (D.signsY 1),
-      z h * liftY ϑ 0 (D.poincareAt g t φ).val h ∂(D.spaceY 1).quotMeasure =
-      stdLevelIndex (D.chosenLevel (n := D.Y 0)) * ∑ c ∈ initialCutPoints ϑ,
-        unfoldedPeriod ϑ t φ (update 1 0 g) (update 1 0 c.out) 0 (2 * D.ϱ + 1).zero_le Y z := by
-  have h_zero : 0 ≤ 2 * D.ϱ + 1 := (2 * D.ϱ + 1).zero_le
-  have hm : 0 < D.m := lt_m_of_le h_zero
-  let J : Subgroup (Gf D.E (D.Y 0)) := levelY ϑ 0
-  have h_index : J.relIndex D.chosenLevel * stdLevelIndex (D.chosenLevel (n := D.Y 0)) =
-      stdLevelIndex J :=
-    Subgroup.relIndex_mul_relIndex J _ _ (levelY_le_chosenLevel ϑ 0) levelOf_le_stdLevel
-  have h_ne : stdLevelIndex J ≠ 0 := isCompact_stdLevel.relIndex_ne_zero IsLevel.isOpen
-  have h_rel_ne : J.relIndex D.chosenLevel ≠ 0 := left_ne_zero_of_mul (h_index.trans_ne h_ne)
-  have : Fintype (D.chosenLevel ⧸ J.subgroupOf D.chosenLevel) :=
-    Subgroup.fintypeOfIndexNeZero h_rel_ne
-  -- The period over `[R_0]` at `(g, x)` depends only on the class of `x` modulo `J`.
-  let period (x : Gf D.E (D.Y 0)) : ℂ :=
-    ∫ r : (D.gradingY 0).besselGroup,
-      (D.gradingY 0).sourceFn t φ.1 r * transposedLiftY ϑ 0 z (r.1 * (g, x))
-        ∂(D.gradingY 0).besselMeasure
-  have period_mul (x u : Gf D.E (D.Y 0)) (hu : u ∈ J) : period (x * u) = period x := by
-    have h_mul : ((g, x * u) : UnitaryGroups.G D.E (D.signsY 0)) = (g, x) * (1, u) := by simp
-    simp only [period, h_mul, ← mul_assoc, hasLevel_transposedLiftY ϑ hm z u hu]
-  have period_eq (x : Gf D.E (D.Y 0)) : period x =
-      stdLevelIndex J * unfoldedPeriod ϑ t φ (update 1 0 g) (update 1 0 x) 0 h_zero Y z :=
-    integral_unfoldStageOn_mul_transposedLiftY ϑ t φ (update 1 0 g) (update 1 0 x) h_zero Y z
-  -- Multiply by `[J_M : J]`, move the lift to `z` and apply the unfolding of the Poincaré map.
-  apply mul_left_cancel₀ (Nat.cast_ne_zero.2 h_rel_ne)
-  calc
-    _ = J.relIndex D.chosenLevel * ∫ x : UnitaryGroups.G D.E (D.signsY 0),
-        transposedLiftY ϑ 0 z x * (D.poincareAt g t φ).val x ∂(D.spaceY 0).quotMeasure :=
-      congrArg _ (integral_mul_liftY ϑ hm z _)
-    _ = ∑ q : D.chosenLevel ⧸ J.subgroupOf D.chosenLevel, period q.out :=
-      D.integral_mul_poincareAt g t φ (transposedLiftY ϑ 0 z) (hasLevel_transposedLiftY ϑ hm z)
-    _ = ∑ c ∈ initialCutPoints ϑ, period c.out :=
-      sum_quotient_chosenLevel_eq_sum_cutPoints ϑ period_mul
-    _ = _ := by
-      rw [← mul_assoc, ← Nat.cast_mul, h_index, mul_sum]
-      exact sum_congr rfl fun c _ ↦ period_eq c.out
-
-/-- A family of cutoffs can be supplied for any finite initial segment of the chain.
-The cutoff itself is furnished by `HasCutoff.out` at each stage. -/
-lemma stageCutoffs_exist (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
-    ∃ β : ∀ i, UnitaryGroups.G D.E (D.signsY i) → ENNReal,
-      ∀ i (hi : i ≤ k), IsCutoff (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) (β i) := by
-  classical
-  have h_each (i : ℕ) :
-      ∃ β : UnitaryGroups.G D.E (D.signsY i) → ENNReal,
-        ∀ hi : i ≤ k, IsCutoff
-          (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) β := by
-    by_cases hi : i ≤ k
-    · obtain ⟨b, hb⟩ := (hasCutoff_of_proper : HasCutoff
-        (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) (UnitaryGroups.G D.E (D.signsY i))).out
-      exact ⟨b, fun _ ↦ hb⟩
-    · exact ⟨0, fun hi' ↦ (hi hi').elim⟩
-  exact Classical.axiomOfChoice h_each
-
-/-- Iterate the archimedean cut integrals for stages `1` through `k`, using the supplied
-cutoff at each stage. At stage `0`, evaluate with outer point `g` and all other points equal to
-the identity, and multiply by the index of the chosen level. -/
-noncomputable def lowerChainCutScale (β : ∀ i, UnitaryGroups.G D.E (D.signsY i) → ENNReal)
-    (g : GInf D.E (D.signsY 0)) :
-    (k : ℕ) → k ≤ 2 * D.ϱ + 1 → ((∀ i, GInf D.E (D.signsY i)) → ℂ) → ℂ
-  | 0, _, a => stdLevelIndex (D.chosenLevel (n := D.Y 0)) * a (update 1 0 g)
-  | k + 1, hk, a => lowerChainCutScale β g k (by omega) fun ξ ↦
-      (D.gradingY (k + 1) hk).cutIntegral (stdLevel D.E (D.Y (k + 1))) (β (k + 1))
-        fun x ↦ a (update ξ (k + 1) x)
-
 /-- The outer integrals of the seesaw, one at a time. Let `t` be a linear form on the values of
 forms on `X_0`, `g` an archimedean point of `U(Y_0)`, `k ≤ 2 ϱ + 1`, `Y` a grading of `Y_{k+1}`
 with a string of `s = 2 ϱ + 1 - (k + 1)` vectors, and `a` a function of tuples `ξ` of archimedean
 points of the groups `U(Y_i)`. There is a number `c` as follows, for every tame character `ϑ`,
 ramified source form `φ` on `X_0`, conjugate form `z` on `Y_{k+1}` and function `S` of the classes
-modulo `levelY ϑ i` of tuples `y` of finite points. Suppose that `unfoldedPeriod` at step `k`, the
+modulo `levelY ϑ i` of tuples `y` of finite points. Suppose that the unfolded period at step `k`, the
 integral of `z` times the function on `U(Y_{k+1})` left by `k + 1` steps of unfolding of `φ` at
 `(ξ, y)`, is `a ξ` times `S` at the classes of `y` whenever `y 0 ∈ D.chosenLevel` and `y m = 1`,
 where `m = 2 ϱ + 2`. Then the pairing of `z` with the image of the Poincaré series
-`D.poincareAt g t φ` under the first `k + 1` lifts is `c` times `cutSum`: the sum of `S` over
-`Ω_0 × ⋯ × Ω_k`, where `Ω_j = cutPoints ϑ cuts j`, each term divided by the multiplicities
-`cutMultiplicity` of its classes. -/
+`D.poincareAt g t φ` under the first `k + 1` lifts is `c` times `weightedCutSum`: the sum of `S` over
+`Ω_0 × ⋯ × Ω_k`, where the sets `Ω_j` are given by `points`, and divide each term by
+the multiplicities `μ` of its classes. -/
 lemma lowerChainCutScale_spec
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ)
     (g : GInf D.E (D.signsY 0)) (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) {X : Type} [Fintype X]
     [DecidableEq X] {s : ℕ} (Y : Grading (D.spaceY (k + 1)) D.N X s)
     (hs : s = 2 * D.ϱ + 1 - (k + 1)) (a : (∀ i : ℕ, GInf D.E (D.signsY i)) → ℂ) :
-    ∀ (β : ∀ i, UnitaryGroups.G D.E (D.signsY i) → ENNReal)
-      (_hβ : ∀ i (hi : i ≤ k), IsCutoff (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup) (β i))
-      (ϑ : D.TameChar) (cuts : PositiveStageCuts ϑ)
-      (_h_cuts : ∀ j hj, IsIntegralBoundedOrbitCover ϑ (j + 1) hj (cuts j hj))
+    ∀ (β : ∀ i : ℕ, i ≤ 2 * D.ϱ + 1 → UnitaryGroups.G D.E (D.signsY i) → ENNReal)
+      (_hβ : ∀ i (hi : i ≤ k), IsCutoff (Measure.haar : Measure (D.gradingY i (hi.trans hk)).besselGroup)
+        (β i (hi.trans hk)))
+      (ϑ : D.TameChar) (points : ∀ i : ℕ, i < 2 * D.ϱ + 2 → Finset (Gf D.E (D.Y i) ⧸ levelY ϑ i))
+      (μ : ∀ i : ℕ, i < 2 * D.ϱ + 2 → (Gf D.E (D.Y i) ⧸ levelY ϑ i) → ℕ)
+      (_hZero : points 0 (Nat.zero_lt_succ _) =
+        QuotientGroup.compactSubgroupCosets (IsLevel.isOpen (K := levelY ϑ 0))
+          (IsLevel.isCompact (K := D.chosenLevel)))
+      (_hZeroWeight : μ 0 (Nat.zero_lt_succ _) = fun _ ↦ 1)
+      (_hCover : ∀ j (hj : j + 1 < 2 * D.ϱ + 2),
+        (D.gradingY (j + 1) (Nat.le_of_lt_succ hj)).IsIntegralBoundedOrbitCover
+          (levelY ϑ (j + 1)) ϑ.Q (twistIdele ϑ) (j + 1) (points (j + 1) hj))
+      (_hCoverWeight : ∀ j (hj : j + 1 < 2 * D.ϱ + 2),
+        μ (j + 1) hj = coverMultiplicity (D.gradingY (j + 1) (Nat.le_of_lt_succ hj)).besselFin
+          (stdLevel D.E (D.Y (j + 1))) (points (j + 1) hj))
       (φ : D.RamifiedSourceForm) (z : D.ConjFormY (k + 1))
       (S : (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → ℂ)
       (_h_period : ∀ (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) (y : ∀ i : ℕ, Gf D.E (D.Y i)),
         y 0 ∈ D.chosenLevel → y (2 * D.ϱ + 2) = 1 →
-          unfoldedPeriod ϑ t φ ξ y k hk Y z = a ξ * S fun i : ℕ ↦ y i),
+          Y.ratBessel.quotMeasure[unfoldStage ϑ t φ ξ y k hk Y * z.val] = a ξ * S fun i : ℕ ↦ y i),
       ∫ h : UnitaryGroups.G D.E (D.signsY (k + 1)),
         z h * lowerChainUpTo ϑ (k + 1) (D.poincareAt g t φ) h ∂(D.spaceY (k + 1)).quotMeasure =
-        lowerChainCutScale β g k hk a * cutSum ϑ cuts (k + 1) (Nat.succ_le_succ hk) S := by
-  -- Induction on `k`, for all `a` and `S`: the step passes from `S` to its sum over `Ω_{k+1}`.
+        iteratedCutIntegral (m := 2 * D.ϱ + 2) (update 1 0 g)
+          (stdLevelIndex (D.chosenLevel (n := D.Y 0)))
+          (fun i hi ↦ (D.gradingY i (Nat.le_of_lt_succ hi)).cutIntegral (stdLevel D.E (D.Y i)) (β i (Nat.le_of_lt_succ hi)))
+          k (Nat.lt_succ_of_le hk) a *
+          weightedCutSum (m := 2 * D.ϱ + 2) (fun i ↦ ↑(1 : Gf D.E (D.Y i)))
+            points
+            μ (k + 1)
+            (Nat.succ_le_succ hk) S := by
   subst hs
-  have mk_update {ϑ : D.TameChar} (y : ∀ i, Gf D.E (D.Y i)) (j : ℕ) (x : Gf D.E (D.Y j)) :
+  intro β hβ ϑ points μ hZero hZeroWeight hCover hCoverWeight φ z S h_period
+  have h_equiv (ξ : ∀ j, GInf D.E (D.signsY j)) (y : ∀ j, Gf D.E (D.Y j))
+      (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) : (D.gradingY j hj).IsEquivariant (unfoldStageOn ϑ t φ ξ y j hj) := by
+    unfold unfoldStageOn
+    exact isEquivariant_unfoldBesselChainFromForm (I := D.Y) (X := D.X) (V := D.spaceY) (m := 2 * D.ϱ + 1)
+      (fun k hk ↦ D.gradingY k hk) (fun k ↦ D.chainChar ϑ (k + 1))
+      (datumY ϑ) t φ.1.1 (fun k ↦ (ξ k, y k)) (by simp) (fun _ _ ↦ rfl) j hj
+  let testForm (i : ℕ) := GradedConjugateForm (D.spaceY (i + 1)) D.N
+    (2 * D.ϱ + 1 - (i + 1)) (typeKernel (D.paramY (i + 1)) (D.signsY (i + 1)))
+  let pairing (i : ℕ) (_ : i < 2 * D.ϱ + 2) (z : testForm i) : ℂ :=
+    ∫ h : UnitaryGroups.G D.E (D.signsY (i + 1)),
+      z.form h * lowerChainUpTo ϑ (i + 1) (D.poincareAt g t φ) h ∂(D.spaceY (i + 1)).quotMeasure
+  let factors (i : ℕ) (hi : i < 2 * D.ϱ + 2) (z : testForm i)
+      (a : (∀ j, GInf D.E (D.signsY j)) → ℂ)
+      (S : (∀ j, Gf D.E (D.Y j) ⧸ levelY ϑ j) → ℂ) : Prop :=
+    letI := z.indexFintype
+    letI := z.indexDecidableEq
+    ∀ ξ y, y 0 ∈ D.chosenLevel → y (2 * D.ϱ + 2) = 1 →
+      z.grading.ratBessel.quotMeasure[unfoldStage ϑ t φ ξ y i (Nat.le_of_lt_succ hi) z.grading * z.form.val] = a ξ * S (fun j ↦ y j)
+  let transpose (i : ℕ) (hi : i + 1 < 2 * D.ϱ + 2) (z : testForm (i + 1)) :
+      testForm i :=
+    { index := D.X (i + 1)
+      grading := D.gradingY (i + 1) (Nat.le_of_lt_succ hi)
+      form := transposedLiftY ϑ (i + 1) z.form }
+  have mk_update (y : ∀ i, Gf D.E (D.Y i)) (j : ℕ) (x : Gf D.E (D.Y j)) :
       (fun i ↦ (update y j x i : Gf D.E (D.Y i) ⧸ levelY ϑ i)) = update (fun i ↦ ↑(y i)) j ↑x :=
     funext (apply_update (fun i ↦ QuotientGroup.mk (s := levelY ϑ i)) y j x)
-  induction k generalizing X a with
-  | zero =>
-    intro β hβ ϑ cuts h_cuts φ z S h_period
-    rw [lowerChainCutScale]
-    -- On `Ω_0` the multiplicities are `1`, and `h_period` evaluates each period `Ξ_1`.
-    have h_term (c : Gf D.E (D.Y 0) ⧸ levelY ϑ 0) (hc : c ∈ initialCutPoints ϑ) :
-        unfoldedPeriod ϑ t φ (update 1 0 g) (update 1 0 c.out) 0 hk Y z =
-          a (update 1 0 g) * (cutMultiplicity ϑ cuts 0 hk c : ℂ)⁻¹ •
-            S (update (fun i : ℕ ↦ ↑(1 : Gf D.E (D.Y i))) 0 c) := by
-      rw [h_period _ _ ((mk_mem_cutPoints_zero ϑ).1 (by rwa [update_self, QuotientGroup.out_eq']))
-        rfl, mk_update, QuotientGroup.out_eq']
-      simp [cutMultiplicity]
-    refine (integral_mul_liftY_poincareAt ϑ t φ g Y z).trans ?_
-    rw [mul_assoc, cutSum, cutSum, cutSumAt, mul_sum _ _ (a _)]
-    exact congrArg _ (sum_congr rfl h_term)
-  | succ k ih =>
-    let Y₀ : Grading (D.spaceY (k + 1)) D.N (D.X (k + 1)) (2 * D.ϱ + 1 - (k + 1)) :=
-      D.gradingY (k + 1) hk
-    -- `a' ξ` is what the real part of the outer variable of index `k + 1` contributes.
-    intro β hβ ϑ cuts h_cuts φ z S h_period
-    let a' (ξ : ∀ i : ℕ, GInf D.E (D.signsY i)) :=
-      Y₀.cutIntegral (stdLevel D.E (D.Y (k + 1))) (β (k + 1)) fun x ↦ a (update ξ (k + 1) x)
-    have hc := ih (by omega) a' Y₀ β (fun i hi ↦ hβ i (by omega))
-    let z' : D.ConjFormY (k + 1) := transposedLiftY ϑ (k + 1) z
-    have hz' : (D.spaceY (k + 1)).IsAutomorphic z' := z'.2.toIsAutomorphic
-    -- Descend `z`. It remains to show that the period of `z'` at step `k` is `a' ξ` times the
-    -- weighted sum of `S` over `cutPoints ϑ cuts (k + 1) _`.
-    refine (integral_mul_liftY ϑ (lt_m_of_le hk) z _).trans
-      (hc ϑ cuts h_cuts φ z' _ fun ξ y hy_zero hy_top ↦ ?_)
-    let f : UnitaryGroups.G D.E (D.signsY (k + 1)) → ℂ := unfoldStage ϑ t φ ξ y k (by omega) Y₀ * z'.1
-    have h_cut : IsIntegralBoundedOrbitCover ϑ (k + 1) hk (cutPoints ϑ cuts (k + 1) hk) := h_cuts k hk
-    have h_fix : Y₀.ratBessel.FixesLeft f := fun γ hγ x ↦ by
-      simp only [f, Pi.mul_apply, fixesLeft_ratBessel_unfoldStage ϑ t φ ξ y k _ Y₀ γ hγ,
-        hz'.rat_mul γ hγ.1]
-    have h_cover_ne_zero (x : UnitaryGroups.G D.E (D.signsY (k + 1))) (hx : f x ≠ 0) :
-        coverMultiplicity Y₀.besselFin (stdLevel D.E (D.Y (k + 1))) (cutPoints ϑ cuts (k + 1) hk) x.2 ≠
-          0 :=
-      h_cut.ne_zero_of_hasBoundedOrbit x.2 <| .of_forall fun r ↦
-        hasLatticeBounds_of_unfoldStage_ne_zero ϑ t φ ξ y φ.property hy_zero k hk x.1 x.2
-          (left_ne_zero_of_mul hx)
-    -- The recursion, with `x` as the outer variable of index `k + 1`.
-    have h_step (x : UnitaryGroups.G D.E (D.signsY (k + 1))) :
-        ∫ r : Y₀.besselGroup, f (r * x) ∂Y₀.besselMeasure =
-          stdLevelIndex (levelY ϑ (k + 1)) *
-            (a (update ξ (k + 1) x.1) * S (update (fun i : ℕ ↦ ↑(y i)) (k + 1) ↑x.2)) := by
-      have h_next := h_period (update ξ (k + 1) x.1) (update y (k + 1) x.2)
-        (by rwa [update_of_ne (by omega)]) (by rwa [update_of_ne (by omega)])
-      rw [← mk_update, ← h_next, ← integral_unfoldStageOn_mul_transposedLiftY]
-      congr with r
-      rw [unfoldStageOn_succ, unfoldStage_update (hkl := k.lt_succ_self), update_self, update_self]
-      rfl
-    have hk' := Nat.le_of_succ_le hk
-    exact Y₀.cutIntegral_spec (stdLevel D.E (D.Y (k + 1))) (β (k + 1)) (hβ _ le_rfl)
-      (fun x ↦ a (update ξ (k + 1) x)) (J := levelY ϑ (k + 1)) (T := cutPoints ϑ cuts (k + 1) hk)
-      (f := f) (fun q ↦ S (update (fun i : ℕ ↦ ↑(y i)) (k + 1) q))
-      ((continuous_unfoldStage ..).mul hz'.continuous) h_fix
-      ((integral_unfoldStageOn ϑ t φ ξ y k hk' Y₀ hz' (isRapid_conjFormY (lt_m_of_le hk') z')).1)
-      h_cut.mem_iff_smul_mem h_cover_ne_zero
-      fun x _ ↦ h_step x
+  exact pairing_eq_iteratedCutIntegral_mul_weightedCutSum
+    (m := 2 * D.ϱ + 2) (Z := fun i _ ↦ testForm i) (ξ₀ := update 1 0 g) (q₀ := fun i ↦ ↑(1 : Gf D.E (D.Y i)))
+    (c₀ := stdLevelIndex (D.chosenLevel (n := D.Y 0)))
+    (integrate := fun i hi ↦ (D.gradingY i (Nat.le_of_lt_succ hi)).cutIntegral (stdLevel D.E (D.Y i)) (β i (Nat.le_of_lt_succ hi)))
+    (points := points)
+    (μ := μ)
+    (pairing := pairing) (Factors := factors) (transpose := transpose)
+    k (Nat.lt_succ_of_le hk) (by
+      intro z₀ a S h_period
+      let := z₀.indexFintype
+      let := z₀.indexDecidableEq
+      have h_zero : 0 ≤ 2 * D.ϱ + 1 := Nat.zero_le _
+      -- On `Ω_0` the multiplicities are `1`, and `h_period` evaluates each period `Ξ_1`.
+      have h_term (c : Gf D.E (D.Y 0) ⧸ levelY ϑ 0)
+          (hc : c ∈ QuotientGroup.compactSubgroupCosets (IsLevel.isOpen (K := levelY ϑ 0))
+            (IsLevel.isCompact (K := D.chosenLevel))) :
+          z₀.grading.ratBessel.quotMeasure[
+            unfoldStage ϑ t φ (update 1 0 g) (update 1 0 c.out) 0 h_zero z₀.grading * z₀.form.val] =
+            a (update 1 0 g) * (μ 0 (Nat.zero_lt_succ _) c : ℂ)⁻¹ •
+              S (update (fun i : ℕ ↦ ↑(1 : Gf D.E (D.Y i))) 0 c) := by
+        have hChosen : c.out ∈ D.chosenLevel := (QuotientGroup.mk_mem_compactSubgroupCosets (IsLevel.isOpen (K := levelY ϑ 0))
+        (IsLevel.isCompact (K := D.chosenLevel)) (levelY_le_chosenLevel ϑ 0)).1
+          (by rwa [QuotientGroup.out_eq'])
+        rw [h_period _ _ (by simpa only [update_self] using hChosen)
+          rfl, mk_update, QuotientGroup.out_eq']
+        simp [hZeroWeight]
+      have hm : 0 < D.m := lt_m_of_le h_zero
+      have : FiniteDimensional ℂ ((D.spaceY 0).levelFormSubmodule
+          (FormKernel.ofHC D.paramW (D.signsY 0)) D.chosenLevel 1) :=
+        inferInstanceAs (FiniteDimensional ℂ (D.PrincipalForm (D.spaceY 0)))
+      have h_first := (D.gradingY 0 h_zero).integral_mul_firstLift_besselRieszMap
+        z₀.grading (odd_two_mul_add_one D.ϱ) (levelY ϑ 0) D.chosenLevel
+        (levelY_le_chosenLevel ϑ 0) levelOf_le_stdLevel
+        (e₀ := FormKernel.ofHC D.paramW (D.signsY 0))
+        (e₁ := typeKernel (D.paramY 1) (D.signsY 1))
+        D.SourceForm g t φ (rankTwist (D.chainChar ϑ 1)) (datumY ϑ 0)
+        (isArrow_thetaKernelY_datumY ϑ hm) (isArrow_swap_thetaKernelY_datumY ϑ hm)
+        z₀.form (hasLevel_transposedLiftY ϑ hm z₀.form)
+      refine h_first.trans ?_
+      rw [mul_assoc, weightedCutSumAt, hZero, mul_sum _ _ (a _)]
+      exact congrArg _ (sum_congr rfl h_term))
+    (fun i hi z ↦ integral_mul_liftY ϑ (lt_m_of_le (hi.trans hk)) z.form _)
+    (by
+      intro i hi z a S h_period ξ y hy_zero hy_top
+      have hPos : i + 1 < 2 * D.ϱ + 2 := hi.trans_lt (Nat.lt_succ_of_le hk)
+      have hk : i + 1 ≤ 2 * D.ϱ + 1 := Nat.le_of_lt_succ hPos
+      let Y₀ := D.gradingY (i + 1) hk
+      let z' : D.ConjFormY (i + 1) := transposedLiftY ϑ (i + 1) z.form
+      let f : UnitaryGroups.G D.E (D.signsY (i + 1)) → ℂ := unfoldStage ϑ t φ ξ y i (by omega) Y₀ * z'.1
+      have h_cut : Y₀.IsIntegralBoundedOrbitCover
+          (levelY ϑ (i + 1)) ϑ.Q (twistIdele ϑ) (i + 1) (points (i + 1) hPos) := hCover i _
+      have h_bounded (x : UnitaryGroups.G D.E (D.signsY (i + 1))) (hx : f x ≠ 0) :
+          Y₀.HasBoundedOrbit (twistIdele ϑ).val (i + 1) x.2 :=
+        .of_forall fun r ↦
+          hasLatticeBounds_of_unfoldStage_ne_zero ϑ t φ ξ y φ.property hy_zero i hk x.1 x.2
+            (left_ne_zero_of_mul hx)
+      -- The recursion, with `x` as the outer variable of index `i + 1`.
+      have h_step (x : UnitaryGroups.G D.E (D.signsY (i + 1))) :
+          ∫ r : Y₀.besselGroup, f (r * x) ∂Y₀.besselMeasure =
+            stdLevelIndex (levelY ϑ (i + 1)) *
+              (a (update ξ (i + 1) x.1) * S (update (fun i : ℕ ↦ ↑(y i)) (i + 1) ↑x.2)) := by
+        have h_next := h_period (update ξ (i + 1) x.1) (update y (i + 1) x.2)
+          (by rwa [update_of_ne (by omega)]) (by rwa [update_of_ne (by omega)])
+        let ξ' := update ξ (i + 1) x.1
+        let y' := update y (i + 1) x.2
+        have h_update :
+            unfoldStage ϑ t φ ξ' y' i (Nat.le_of_succ_le hk) Y₀ =
+              unfoldStage ϑ t φ ξ y i (Nat.le_of_succ_le hk) Y₀ := by
+          unfold unfoldStage
+          exact unfoldBesselStageFromForm_update
+            (I := D.Y) (X := D.X) (m := 2 * D.ϱ + 1) (V := D.spaceY)
+            (fun k hk ↦ D.gradingY k hk)
+            (fun k ↦ D.chainChar ϑ (k + 1)) (datumY ϑ) t φ.1.1
+            ξ y x.1 x.2 i (Nat.le_of_succ_le hk) i.lt_succ_self Y₀
+        have h_succ (r : Y₀.besselGroup) :
+            unfoldStageOn ϑ t φ ξ' y' (i + 1) hk r =
+              unfoldStage ϑ t φ ξ' y' i (Nat.le_of_succ_le hk) Y₀
+                (r.val * (ξ' (i + 1), y' (i + 1))) := by
+          unfold unfoldStageOn unfoldStage
+          exact unfoldBesselChainFromForm_succ (I := D.Y) (X := D.X) (V := D.spaceY) (m := 2 * D.ϱ + 1)
+            (fun k hk ↦ D.gradingY k hk) (fun k ↦ D.chainChar ϑ (k + 1))
+            (datumY ϑ) t φ.1.1 (fun k ↦ (ξ' k, y' k)) i hk r
+        let := z.indexFintype
+        let := z.indexDecidableEq
+        rw [← mk_update, ← h_next]
+        have h_transfer :
+            ∫ r : Y₀.besselGroup, unfoldStageOn ϑ t φ ξ' y' (i + 1) hk r *
+              z' (r.val * (ξ' (i + 1), y' (i + 1))) ∂Y₀.besselMeasure =
+              stdLevelIndex (levelY ϑ (i + 1)) * z.grading.ratBessel.quotMeasure[
+                unfoldStage ϑ t φ ξ' y' (i + 1) hk z.grading * z.form.val] :=
+          Grading.integral_mul_transposedFormLift (Y := Y₀) z.grading
+            (rankTwist (D.chainChar ϑ (i + 1 + 1))) (datumY ϑ (i + 1))
+            (levelY ϑ (i + 1)) (ξ' (i + 1), y' (i + 1))
+            (h_equiv ξ' y' (i + 1) hk)
+            z.form (isArrow_swap_thetaKernelY_datumY ϑ (lt_m_of_le hk))
+        refine Eq.trans ?_ h_transfer
+        refine integral_congr_ae (Filter.Eventually.of_forall fun r ↦ ?_)
+        change unfoldStage ϑ t φ ξ y i (by omega) Y₀ (r.val * x) * z' (r.val * x) =
+          unfoldStageOn ϑ t φ ξ' y' (i + 1) hk r * z' (r.val * (ξ' (i + 1), y' (i + 1)))
+        rw [h_succ, h_update]
+        simp only [ξ', y', update_self]
+      have hk' := Nat.le_of_succ_le hk
+      rw [hCoverWeight]
+      exact Grading.integral_unfoldStep_mul_form_eq_cutIntegral (Y := D.gradingY i hk') Y₀
+        (rankTwist (D.chainChar ϑ (i + 1)))
+        (twistedPairWeil (rankTwist (D.chainChar ϑ (i + 1))) ((ξ i, y i), 1) (datumY ϑ i))
+        (h_equiv ξ y i hk') z'
+        (isRapid_conjFormY (lt_m_of_le hk') z') (β (i + 1) hk) (hβ _ hi) h_cut
+        (fun x ↦ a (update ξ (i + 1) x))
+        (fun q ↦ S (update (fun i : ℕ ↦ ↑(y i)) (i + 1) q))
+        h_bounded (fun x _ ↦ h_step x))
+    { index := X, grading := Y, form := z } a S h_period
 
 
 end Unfolding
@@ -312,8 +295,63 @@ bounded if this is empty, and its glued tensor is invariant under the levels of 
 theorem seesaw_identity {P : Parameters} {D : Data P}
     (t : (WeylIndex (D.X 0) D.columnCount → ℂ) →ₗ[ℂ] ℂ) (g : GInf D.E (D.signsY 0)) :
     ∃ scale : ℂˣ, IsSeesawScale t g scale := by
-  obtain ⟨cuts, h_cuts⟩ := Classical.axiomOfChoice fun ϑ : D.TameChar ↦
-    exists_positiveStageCuts ϑ
+  have cutAt (ϑ : D.TameChar) (j : ℕ) (hj : j + 1 ≤ 2 * D.ϱ + 1) :
+      ∃ T, (D.gradingY (j + 1) hj).IsIntegralBoundedOrbitCover
+        (levelY ϑ (j + 1)) ϑ.Q (twistIdele ϑ) (j + 1) T :=
+    (D.gradingY (j + 1) hj).exists_integralBoundedOrbitCover
+      (levelY ϑ (j + 1)) levelOf_le_stdLevel ϑ.Q (twistIdele ϑ) (j + 1)
+      (fun w hw ↦ (valued_twistIdele ϑ w).trans (ite_eq_right hw))
+      (fun _ hw ↦ (D.normQ_mem_and_notMem_of_mem_Q ϑ hw).1)
+      (conjCongruenceExponent ϑ) (fun _ hx ↦ conjPow_mem_stdLevel ϑ hx)
+  let cuts (ϑ : D.TameChar) : PositiveStageCuts (levelY ϑ) (2 * D.ϱ + 1) :=
+    fun j hj ↦ (cutAt ϑ j hj).choose
+  have h_cuts (ϑ : D.TameChar) (j : ℕ) (hj : j + 1 ≤ 2 * D.ϱ + 1) :=
+    (cutAt ϑ j hj).choose_spec
+  let points (ϑ : D.TameChar) : ∀ i : ℕ, i < 2 * D.ϱ + 2 → Finset (Gf D.E (D.Y i) ⧸ levelY ϑ i) := fun
+    | 0, _ => QuotientGroup.compactSubgroupCosets (IsLevel.isOpen (K := levelY ϑ 0))
+        (IsLevel.isCompact (K := D.chosenLevel))
+    | j + 1, hj => cuts ϑ j (Nat.le_of_lt_succ hj)
+  let μ (ϑ : D.TameChar) : ∀ i : ℕ, i < 2 * D.ϱ + 2 → (Gf D.E (D.Y i) ⧸ levelY ϑ i) → ℕ := fun
+    | 0, _ => fun _ ↦ 1
+    | j + 1, hj => coverMultiplicity (D.gradingY (j + 1) (Nat.le_of_lt_succ hj)).besselFin
+        (stdLevel D.E (D.Y (j + 1))) (points ϑ (j + 1) hj)
+  have hIntegral (ϑ : D.TameChar) (i : ℕ) (hi : i < 2 * D.ϱ + 2) (x : Gf D.E (D.Y i))
+      (hx : ↑x ∈ points ϑ i hi) : x ∈ localLevel (D.Y i) {w : FinPlace D.E | ↑ϑ.normQ ∉ w.asIdeal} := by
+    cases i with
+    | zero =>
+      have hChosen : x ∈ D.chosenLevel :=
+        (QuotientGroup.mk_mem_compactSubgroupCosets IsLevel.isOpen IsLevel.isCompact
+          (levelY_le_chosenLevel ϑ 0)).1 hx
+      exact stdLevel_le_localLevel (levelOf_le_stdLevel hChosen)
+    | succ j => exact (h_cuts ϑ j (Nat.le_of_lt_succ hi)).integral x hx
+  have hDivides (ϑ : D.TameChar) (i : ℕ) (hi : i < 2 * D.ϱ + 2) (x : Gf D.E (D.Y i))
+      (hx : ↑x ∈ points ϑ i hi) :
+      μ ϑ i hi x ∣ ϑ.normQ ^ Seesaw.divisorPowerExponent (μ ϑ i hi x) := by
+    cases i with
+    | zero => exact one_dvd _
+    | succ j => exact (h_cuts ϑ j (Nat.le_of_lt_succ hi)).multiplicity_dvd_explicit_pow x hx
+  have hStable (ϑ : D.TameChar) (i : ℕ) (hi : i < 2 * D.ϱ + 2)
+      (b : D.levelX i) (c : Gf D.E (D.Y i) ⧸ levelY ϑ i) :
+      c ∈ points ϑ i hi ↔ (D.gradingY i (Nat.le_of_lt_succ hi)).inclXFin b • c ∈ points ϑ i hi := by
+    cases i with
+    | zero =>
+      induction c using QuotientGroup.induction_on with | H x =>
+      simp only [Quotient.smul_mk, points,
+        QuotientGroup.mk_mem_compactSubgroupCosets IsLevel.isOpen IsLevel.isCompact (levelY_le_chosenLevel ϑ 0)]
+      exact (mul_mem_cancel_left (inclXFin_mem_chosenLevel b.2)).symm
+    | succ j =>
+      let Y := D.gradingY (j + 1) (Nat.le_of_lt_succ hi)
+      have hLevel : Y.inclXFin b ∈ stdLevel D.E (D.Y (j + 1)) :=
+        Y.inclXFin_mem_stdLevel (D.spansLattice_gradingY (j + 1) _)
+          D.isSplitSquarefree_piNIdele (Subgroup.mem_inf.1 b.2).2
+      exact (h_cuts ϑ j _).mem_iff_smul_mem
+        ⟨_, inclXFin_gradingY_mem_besselFin (Nat.le_of_lt_succ hi) b⟩ hLevel c
+  have hWeight (ϑ : D.TameChar) (i : ℕ) (hi : i < 2 * D.ϱ + 2)
+      (b : D.levelX i) (c : Gf D.E (D.Y i) ⧸ levelY ϑ i) :
+      μ ϑ i hi ((D.gradingY i (Nat.le_of_lt_succ hi)).inclXFin b • c) = μ ϑ i hi c := by
+    cases i with
+    | zero => rfl
+    | succ j => exact coverMultiplicity_smul _ ⟨_, inclXFin_gradingY_mem_besselFin (Nat.le_of_lt_succ hi) b⟩ c
   have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
   let c := topRestrictionCoefficient hm
   have integral_top := integral_eq_mul_inner_restrictToFormY hm
@@ -336,53 +374,116 @@ theorem seesaw_identity {P : Parameters} {D : Data P}
     refine ⟨l, fun ϑ φ y hy k ↦ ?_⟩
     simpa only [hy, Prod.mk_one_one, mul_one] using! hl ϑ φ y k
   choose l h_stage using h_top_coeff
-  obtain ⟨β, hβ⟩ := stageCutoffs_exist (D := D) _ le_rfl
-  let c₀ := lowerChainCutScale β g _ le_rfl (c ∘ l)
+  let β (i : ℕ) (hi : i ≤ 2 * D.ϱ + 1) : UnitaryGroups.G D.E (D.signsY i) → ENNReal :=
+    chosenCutoff (Measure.haar : Measure (D.gradingY i hi).besselGroup)
+  have hβ (i : ℕ) (hi : i ≤ 2 * D.ϱ + 1) :
+      IsCutoff (Measure.haar : Measure (D.gradingY i hi).besselGroup) (β i hi) := by
+    have : HasCutoff (Measure.haar : Measure (D.gradingY i hi).besselGroup)
+        (UnitaryGroups.G D.E (D.signsY i)) := hasCutoff_of_proper
+    exact isCutoff_chosenCutoff _
+  let c₀ := iteratedCutIntegral (m := 2 * D.ϱ + 2) (update 1 0 g)
+    (stdLevelIndex (D.chosenLevel (n := D.Y 0)))
+    (fun i hi ↦ (D.gradingY i (Nat.le_of_lt_succ hi)).cutIntegral (stdLevel D.E (D.Y i)) (β i (Nat.le_of_lt_succ hi)))
+    (2 * D.ϱ + 1) (Nat.lt_succ_self _) (c ∘ l)
   have h_sum := lowerChainCutScale_spec t g _ le_rfl (D.lastGrading hm) (by omega) (c ∘ l) β hβ
+  let evaluate (ϑ : D.TameChar) :
+      (∀ i : ℕ, Gf D.E (D.Y i) ⧸ levelY ϑ i) → D.ChainTensor :=
+    ThetaLift.Seesaw.evaluatedTensorAtLevelClasses (fun j ↦ stdSpace D.E (D.X j))
+      (levelY ϑ) (evaluatedDatum ϑ) (D.ϱ + 1)
+  have h_eval (ϑ : D.TameChar) (y : ∀ i : ℕ, Gf D.E (D.Y i)) :
+      evaluate ϑ (fun i ↦ ↑(y i)) = pure (evaluatedDatum ϑ y) (D.ϱ + 1) :=
+    ThetaLift.Seesaw.evaluatedTensorAtLevelClasses_mk
+      (fun j ↦ stdSpace D.E (D.X j)) (levelY ϑ) (evaluatedDatum ϑ)
+      (evaluatedDatum_eq_of_mk_eq ϑ) (D.ϱ + 1) y
+  let tensor (ϑ : D.TameChar) : D.ChainTensor :=
+    ThetaLift.Seesaw.seesawDatum (fun j ↦ stdSpace D.E (D.X j)) (levelY ϑ)
+      (evaluatedDatum ϑ) (D.ϱ + 1) (points ϑ) (μ ϑ)
+  have hInvariant (ϑ : D.TameChar) : (tensor ϑ).IsInvariant ϑ := by
+    intro b hb_top
+    let bY (i : ℕ) : Gf D.E (D.Y i) :=
+      if hi : i < 2 * D.ϱ + 2 then (D.gradingY i).inclXFin (b i) else 1
+    refine map_weightedCutSum_eq_of_equivariant (fun i ↦ ↑(1 : Gf D.E (D.Y i)))
+      (points ϑ) (μ ϑ) (2 * D.ϱ + 2) le_rfl (evaluate ϑ)
+      (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ ↑(b j)) (D.ϱ + 1)) bY ?_ ?_ ?_ ?_
+    · intro i hi c
+      simpa only [bY, dite_eq_left hi] using (hStable ϑ i hi (b i) c).symm
+    · intro i hi c _
+      simpa only [bY, dite_eq_left hi] using hWeight ϑ i hi (b i) c
+    · intro i hi
+      exact dite_eq_right hi.not_gt
+    · intro c
+      let y (i : ℕ) := (c i).out
+      have hy : (fun i ↦ (y i : Gf D.E (D.Y i) ⧸ levelY ϑ i)) = c :=
+        funext fun i ↦ QuotientGroup.out_eq' (c i)
+      have h_eval_out := h_eval ϑ y
+      rw [hy] at h_eval_out
+      simp only [h_eval_out, ← Quotient.mk_smul_out, h_eval, twoKernelAction, TensorChain.map_pure]
+      refine (pure_congr fun i hi ↦ ?_).symm
+      dsimp only [y]
+      have h_lower (k : ℕ) (hk : k < 2 * D.ϱ + 2) : bY k = (D.gradingY k).inclXFin (b k) :=
+        dite_eq_left hk
+      have h_top : bY (2 * D.ϱ + 2) = (D.lastGrading D.m_eq_two_mul_varrho_add_two).inclXFin 1 := by
+        simp [bY]
+      simp only [evaluatedDatum, evaluatedPairDatum, smul_eq_mul, ← Prod.mk_mul_mk, map_mul,
+        Module.End.mul_apply]
+      rcases Nat.lt_succ_iff_lt_or_eq.1 hi with hi' | rfl
+      · -- An earlier double lift is evaluated by a middle pair, which commutes with its three groups.
+        simp (disch := lia) only [D.doubleLiftEvalY_of_lt i hi', h_lower]
+        exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
+          (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ rfl _ _
+      · -- The last double lift is evaluated by the last pair; there both `bY` and `b` end in `1`.
+        simp (disch := lia) only [D.doubleLiftEvalY_of_eq D.ϱ rfl, h_lower, h_top, hb_top]
+        exact DoubleLiftData.finEval_arrowProduct_equivariant _ _
+          (DoubleLiftData.evaluationPoint_isAdapted _ _ _ _ _ _) _ _ (map_one _) _ _
   have h_chain (ϑ : D.TameChar) (φ : D.RamifiedSourceForm) :
       lowerChainUpTo ϑ (2 * D.ϱ + 2) (D.poincareAt g t φ) =
-        c₀ • restrictToFormY hm (chainOfTensor ϑ φ (seesawDatum ϑ (cuts ϑ))) := by
-    apply ext_inner_left ℂ
+        c₀ • restrictToFormY hm (chainOfTensor ϑ φ (tensor ϑ)) := by
+    refine eq_smul_map_weightedCutSum_of_inner (m := 2 * D.ϱ + 2) le_rfl
+      (fun i ↦ ↑(1 : Gf D.E (D.Y i)))
+      (points ϑ)
+      (μ ϑ)
+      (evaluate ϑ) (restrictToFormY hm ∘ₗ chainOfTensor ϑ φ) ?_
     intro x
     let L : D.ChainTensor →ₗ[ℂ] ℂ := innerₛₗ ℂ x ∘ₗ restrictToFormY hm ∘ₗ chainOfTensor ϑ φ
     have h_top (ξ : ∀ i, GInf D.E (D.signsY i)) (y : ∀ i, Gf D.E (D.Y i)) (hy : y (2 * D.ϱ + 2) = 1) :
-        unfoldedPeriod ϑ t φ ξ y _ le_rfl (D.lastGrading hm) ⟨_, x.2.conj⟩ =
+        (D.lastGrading hm).ratBessel.quotMeasure[
+          unfoldStage ϑ t φ ξ y _ le_rfl (D.lastGrading hm) * star x.val] =
           c (l ξ) * L (pure (evaluatedDatum ϑ y) (D.ϱ + 1)) :=
       (integral_top _ x (h_stage ξ ϑ φ y hy)).trans (by simp [c, L, doubleLiftChain])
-    calc
-      _ = c₀ * cutSum ϑ (cuts ϑ) _ le_rfl fun q ↦ L (evaluatedTensor ϑ q) :=
-        h_sum ϑ (cuts ϑ) (h_cuts ϑ) φ ⟨_, x.2.conj⟩ _ fun ξ y _ hy ↦ by
-          rw [evaluatedTensor_mk, h_top ξ y hy, comp_apply]
-      _ = c₀ * L (seesawDatum ϑ (cuts ϑ)) := by rw [seesawDatum, map_cutSum]
-      _ = _ := by simp [L, inner_smul_right]
-  -- `u` is the inverse of `c₀ C / d`, with `d` the denominator of the combination. If this number
-  -- is `0`, then `u = 1` and the rescaled tensor is zero. In both cases the rescaled tensor comes
-  -- from a chain datum.
-  let u := normUnit (c₀ * D.gluedVacuumScale / (D.residueMatrixCardBound ^ (2 * D.m) : ℕ))
-  refine ⟨u⁻¹, fun ϑ ↦ ?_⟩
-  have h_rescaled : IsAdmissibleCombination D.gluedVacuum (admissibleTranslations ϑ.normQ)
-      ϑ.normQ 1 (ϑ.Q = ∅) D.seesawChainCoeffBound
-      ((u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ)) :=
-    (D.gluedVacuumScale_seesawDatum_spec ϑ (cuts ϑ) (h_cuts ϑ)).normUnit_smul c₀
-      (by simp [residueMatrixCardBound, NeZero.ne D.M])
-  -- Each translation may be replaced by a supported one with the same glued vacuum.
-  obtain ⟨Ψ, h_adm, h_glued : (u : ℂ) • c₀ • seesawDatum ϑ (cuts ϑ) = gluedTensor Ψ⟩ :=
-    h_rescaled.of_eq_isOfFinOrder_smul
-      (A' := admissibleTranslations ϑ.normQ ∩ supportedTranslations (D.M * ϑ.normQ))
-      (v' := D.gluedVacuum) fun x hx ↦ by
-        obtain ⟨hx', h_eq⟩ := D.restrictTranslation_spec hx
-        exact ⟨1, .one, D.restrictTranslation ϑ.normQ x, hx', by simp only [one_smul, gluedVacuum, h_eq]⟩
-  refine ⟨Ψ, ⟨h_adm, fun b hb ↦ ?_⟩, fun φ ↦ ?_⟩
-  · simp only [← h_glued, _root_.map_smul, isInvariant_seesawDatum ϑ (cuts ϑ) (h_cuts ϑ) b hb]
-  have h_scaled : lowerChain ϑ ((u : ℂ) • D.poincareAt g t φ) = compositeLift ϑ Ψ φ := by
-    let F := (u : ℂ) • D.poincareAt g t φ
+    exact h_sum ϑ (points ϑ) (μ ϑ) rfl rfl (fun j hj ↦ h_cuts ϑ j (Nat.le_of_lt_succ hj))
+      (fun _ _ ↦ rfl) φ ⟨_, x.2.conj⟩ _ fun ξ y _ hy ↦ by
+      rw [h_eval, h_top ξ y hy, comp_apply]
+      rfl
+  let d := D.residueMatrixCardBound ^ (2 * D.m)
+  let B : ℝ := D.residueMatrixCardBound ^ (2 * D.ϱ + 2)
+  refine ⟨(normUnit (c₀ * D.gluedVacuumScale / d))⁻¹, ?_⟩
+  refine Seesaw.seesawScale_of_admissibleTensors
+    (poincare := (D.poincareAt g t).comp D.RamifiedSourceForm.subtype)
+    (lower := lowerChain) (upper := fun ϑ φ ↦ chainOfTensor ϑ φ)
+    (restrict := restrictToYOfEq hm) (vac := D.gluedVacuum)
+    (tensor := tensor)
+    (A := fun ϑ ↦ admissibleTranslations ϑ.normQ)
+    (A' := fun ϑ ↦ admissibleTranslations ϑ.normQ ∩ supportedTranslations (D.M * ϑ.normQ))
+    (n := fun ϑ ↦ ϑ.normQ) (bounded := fun ϑ ↦ ϑ.Q = ∅) (B := fun _ ↦ B)
+    (invariant := fun ϑ z ↦ z.IsInvariant ϑ)
+    (datumOK := fun ϑ Ψ ↦ IsChainDatum ϑ Ψ D.seesawChainCoeffBound)
+    (d := d) (by simp [d, residueMatrixCardBound, NeZero.ne D.M])
+    (fun _ _ hAdm hInv ↦ ⟨hAdm, hInv⟩)
+    (fun ϑ ↦ D.gluedVacuumScale_seesawDatum_spec ϑ (points ϑ) (μ ϑ) (hIntegral ϑ) (hDivides ϑ)) ?_ ?_ ?_
+  · intro ϑ x hx
+    obtain ⟨hx', hEq⟩ := D.restrictTranslation_spec hx
+    exact ⟨1, .one, D.restrictTranslation ϑ.normQ x, hx',
+      by simp only [one_smul, gluedVacuum, hEq]⟩
+  · intro ϑ b hb
+    simp only [_root_.map_smul, hInvariant ϑ b hb]
+  · intro ϑ φ
     have h_alg {j : ℕ} (hj : D.m = j) {ψ : D.FormX j}
-        (h : lowerChainUpTo ϑ j F = restrictToFormY hj ψ) :
-        lowerChain ϑ F = restrictToYOfEq hj ψ := by
+        (h : lowerChainUpTo ϑ j (D.poincareAt g t φ) = restrictToFormY hj ψ) :
+        lowerChain ϑ (D.poincareAt g t φ) = restrictToYOfEq hj ψ := by
       subst j
       exact (toAlgForm _ D.isHCParam_paramY).eq_symm_apply.1 h
-    exact h_alg D.m_eq_two_mul_varrho_add_two (by simp only [F, _root_.map_smul, h_chain, ← h_glued])
-  rw [← h_scaled, _root_.map_smul, smul_smul, Units.inv_mul, one_smul]
+    rw [← _root_.map_smul]
+    exact h_alg hm ((h_chain ϑ φ).trans (_root_.map_smul ..).symm)
 
 end New.Data
 

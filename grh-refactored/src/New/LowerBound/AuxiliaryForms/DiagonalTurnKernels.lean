@@ -29,7 +29,7 @@ Notions from other files:
   on `Ỹ^b_a`. In sums over tuples of matrices, one for each edge, the letter `S` names the tuple.
 * `GridPeriodsProportionalTo Γ Ψ Ξ`, written `Ψ ∝ Ξ`: the periods of `Ψ` on the path `Γ` are multiples of `Ξ`
   by numbers that depend neither on the twist nor on the forms.
-* `TransfersPeriods Γ' Γ k c F`: path data `Ψ'` on `Γ'` give path data `Ψ` on `Γ`, with the bound for
+* `ThetaLift.TransfersGridPeriods · · · Γ' Γ k c F`: path data `Ψ'` on `Γ'` give path data `Ψ` on `Γ`, with the bound for
   the number of roots of unity in a value multiplied by `k`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
 * `D.HasAbsUpToSomeNormPower c f`: `‖c ϑ‖² = C (Nm Q)ᵏ (f ϑ)²`, with `Q` the modulus of the twist `ϑ`
   and with `C`, `k` independent of `ϑ`.
@@ -159,7 +159,7 @@ node `(z, a, b)` is `Y^a_b` for `z = false` and `Ỹ^b_a` for `z = true`. The tu
 `high = Y^(j+1)_(j+1)` and `highExt = Ỹ^(j+1)_(j+1)`. The type `Unit` indexes the line by which
 `lowExt` exceeds `low` and `highExt` exceeds `high`; the basis of `snd` is numbered as that of
 `Y^(j+1)_j`. -/
-abbrev diagonalCorner (D : Data P) (j : ℕ) : D.Corner (D.GridIndex false (j + 1) j) Unit where
+abbrev diagonalCorner (D : Data P) (j : ℕ) : GridCorner D.NodeIndex (D.GridIndex false (j + 1) j) Unit where
   low := (false, j, j)
   lowExt := (true, j, j)
   fst := (false, j, j + 1)
@@ -200,12 +200,12 @@ one of them by the matrices of the edges, by a `liftMove` (lift) where the first
 `transposedMove` (transposed lift) where the second drops. The `periodPairing` integrates the kernel
 of the line times the form that reaches `S` in the grid of the `Ỹ` times the conjugate form that
 reaches it through `Y^j_j`, translated by the point `z` of the archimedean group `GInf`. This is
-summed against `Ψ` over the tuples `S` in `tuplesOn`, one matrix for each edge. The triple `x` holds
+summed against `Ψ` over the tuples `S` in `gridTuplesOn`, one matrix for each edge. The triple `x` holds
 the twist and the two initial forms, and `D.Φ` indexes the infinite places. -/
 def columnPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
-    (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
+    (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
     (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ) (x : D.PeriodTriple) : ℂ :=
-  ∑ S ∈ tuplesOn x.1 (downPath q).edges, Ψ x.1 S *
+  ∑ S ∈ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (downPath q).edges, Ψ x.1 S *
     periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩)
       (columnLineKernel j x.1 ((D.diagonalCorner j).oldColumn S) p) z
         ((q true).formMap S true x.2.2)
@@ -219,9 +219,9 @@ def columnPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
 form reaching `S` by a lift to `Y^(j+1)_(j+1)` (`liftMove`) and a transposed lift
 (`transposedMove`). -/
 def rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
-    (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
+    (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ) (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
     (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ) (x : D.PeriodTriple) : ℂ :=
-  ∑ S ∈ tuplesOn x.1 (rightPath q).edges, Ψ x.1 S *
+  ∑ S ∈ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (rightPath q).edges, Ψ x.1 S *
     periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩)
       (rowLineKernel j x.1 ((D.diagonalCorner j).newRow S) p) z ((q true).formMap S true x.2.2)
       (transposedMove ((D.diagonalCorner j).newMatrix S).toCols₂
@@ -352,7 +352,7 @@ lemma rowLineKernel_mul_modKernel (ϑ : D.MFoldTwist) (hj : j < D.m)
 the path.
 Formerly `isProportional_of_columnPeriod`. -/
 lemma gridPeriodsProportionalTo_of_columnPeriod (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
-    {Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ} {Ξ : D.PeriodTriple → ℂ}
+    {Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ} {Ξ : D.PeriodTriple → ℂ}
     (h_column : ∀ (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
       (p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ),
       ∃ β : ℂ, ∀ x : D.PeriodTriple, columnPeriod hj q Ψ z p x = β * Ξ x) :
@@ -366,7 +366,7 @@ lemma gridPeriodsProportionalTo_of_columnPeriod (hj : j < D.m) {q : Bool → Gri
         Set.range (Prod.map id (Prod.map (orderedSubdiagonalMatching (D := D) j).symm (D.gridDiagEquiv j ∘ .inr))) := by
     simp [reindex_equiv (D.gridDiagEquiv j)]
   -- The edge from `Y^j_j` to `S` is a lift, the edge from `Ỹ^j_j` to `S` a transposed lift.
-  refine (seesaw_periods D.PeriodTriple (W := fun x ↦ tuplesOn x.1 (downPath q).edges)
+  refine (seesaw_periods D.PeriodTriple (W := fun x ↦ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (downPath q).edges)
     (u := fun x ↦ Ψ x.1) (T := D.gridSpace 0 false (j + 1) j) (S' := D.gridSpace 0 true j (j + 1))
     (isEdgeFamily_grid_succ_left Prod.fst hj hj.le) (isEdgeFamily_grid_succ_right Prod.fst hj.le hj)
     fun p _ ↦ ?_).imp fun β hβ x ↦ hβ x
@@ -385,12 +385,12 @@ lemma gridPeriodsProportionalTo_of_columnPeriod (hj : j < D.m) {q : Bool → Gri
 by constants independent of the twist and the forms, then the row period belongs to the line spanned by `Ξ`.
 Formerly `IsProportional.rowPeriod_mem_span`. -/
 lemma GridPeriodsProportionalTo.rowPeriod_mem_span (hj : j < D.m) {q : Bool → GridPath 0 D.m j (j + 1)}
-    {Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ} (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
+    {Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ} (z : GInf D.E (D.gridSigns false 0 (j + 1) j))
     {Ξ : D.PeriodTriple → ℂ} (h_path : GridPeriodsProportionalTo (rightPath q) Ψ Ξ)
     (p : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ) :
     rowPeriod hj q Ψ z p ∈ ℂ ∙ Ξ := by
   refine mem_span_singleton.2 ?_
-  refine (seesaw_periods D.PeriodTriple (W := fun x ↦ tuplesOn x.1 (rightPath q).edges)
+  refine (seesaw_periods D.PeriodTriple (W := fun x ↦ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (rightPath q).edges)
     (u := fun x ↦ Ψ x.1) (T := D.gridSpace 0 true (j + 1) (j + 1))
     (S' := D.gridSpace 0 false (j + 1) (j + 1)) (isEdgeFamily_grid_succ_left Prod.fst hj hj)
     (isEdgeFamily_grid_succ_right Prod.fst hj hj) fun A _ ↦ subset_span ?_).imp
@@ -485,22 +485,28 @@ An admissible family has at `Ỹ^(j+1)_(j+1)` its element at `Y^(j+1)_(j+1)` ext
 line, and it stays admissible if any `k` is put at `Y^j_j` and `k ⊕ 1` at `Ỹ^j_j`. -/
 lemma isTurn_diagonalCorner (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
     (ϑ : D.MFoldTwist) :
-    (D.diagonalCorner j).IsTurn ϑ ((q false).edges false ∪ (q true).edges true) where
+    (D.diagonalCorner j).IsTurn
+      (gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
+        (fun z ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
+        (fun a ↦ blockInlGL (D.gridDiagEquiv a)))
+      (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) ((q false).edges false ∪ (q true).edges true) where
   fst_ne_snd := by simp
   ne_low_and_ne_lowExt := by simp
   -- The edges of the halves lie in the rectangle spanned by `(0, m)` and `(j, j + 1)`.
   endpoints_notMem := by
     rintro ⟨u, v⟩ he
     grind [→ GridPath.eq_and_le_of_mem_edges, Prod.le_def]
-  vertical := by simp [IsVerticalEdge]
-  edgeChar_fst := by simp [edgeChar, IsVerticalEdge]
-  edgeChar_snd := by simp [edgeChar, IsVerticalEdge]
+  vertical := by simp [IsGridVerticalEdge]
+  edgeChar_fst := by simp [gridEdgeResidueCharacter, IsGridVerticalEdge]
+  edgeChar_snd := by simp [gridEdgeResidueCharacter, IsGridVerticalEdge]
   apply_highExt _ := fun ⟨_, h_diag⟩ ↦ h_diag (j + 1)
   updateLow_spec g hg k := by
     obtain ⟨h_end, h_diag⟩ := hg
     change
       let g' := update (update g (true, j, j) (blockInlGL (D.gridDiagEquiv j) k)) (false, j, j) k;
-      IsLevelAndDiagonalCompatible g' ∧ g' (false, j, j) = k ∧
+      g' ∈ gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
+          (fun z ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
+          (fun a ↦ blockInlGL (D.gridDiagEquiv a)) ∧ g' (false, j, j) = k ∧
         g' (true, j, j) = blockInlGL (D.gridDiagEquiv j) k ∧
         ∀ p, p ≠ (false, j, j) → p ≠ (true, j, j) → g' p = g p
     refine ⟨⟨fun z ↦ ?_, fun a ↦ ?_⟩, by simp, by simp, fun p hp hp' ↦ ?_⟩
@@ -512,12 +518,13 @@ lemma isTurn_diagonalCorner (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1
       · simpa [ha] using h_diag a
     · rw [update_of_ne hp, update_of_ne hp']
 
-/-- The character of the corner on the diagonal is the inverse product of the characters `edgeChar`
+/-- The character of the corner on the diagonal is the inverse product of the characters `gridEdgeResidueCharacter`
 modulo `𝔪` of the edges `Y^j_j → Y^j_(j+1)` (`columnEdge`) and `Y^j_j → Y^(j+1)_j` (`rowEdge`),
 since the edge from `Ỹ^j_j` to `Ỹ^(j+1)_j` has the character of the latter. -/
-lemma char_diagonalCorner (ϑ : D.MFoldTwist) : (D.diagonalCorner j).char ϑ =
-    (edgeChar ϑ (columnEdge false j j) * edgeChar ϑ (rowEdge false j j))⁻¹ := by
-  simp [Corner.char, edgeChar, IsVerticalEdge]
+lemma char_diagonalCorner (ϑ : D.MFoldTwist) : (D.diagonalCorner j).matchingCharacter
+  (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) =
+    (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart) (columnEdge false j j) * gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart) (rowEdge false j j))⁻¹ := by
+  simp [GridCorner.matchingCharacter, gridEdgeResidueCharacter, IsGridVerticalEdge]
 
 /-- For `S = Y^(j+1)_j` the number of columns modulo `𝔪`, the modulus `gridModulus ϑ`, is at most
 `vectorCountBound ϑ`. -/
@@ -567,7 +574,7 @@ and `v'` put on the new edges by `newTuple`, corresponds under `σ` to the Fouri
 in the column of the line. Then `columnPeriod` of `Ψ'` for `p` is `c * C` times `rowPeriod` of `Ψ`
 for `p'`. -/
 lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m j (j + 1))
-    {Ψ Ψ' : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ} {x : D.PeriodTriple}
+    {Ψ Ψ' : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ} {x : D.PeriodTriple}
     {p : MvPolynomial (D.Φ × D.GridIndex false (j + 1) j × Unit) ℂ}
     {p' : MvPolynomial (D.Φ × Unit × D.GridIndex false (j + 1) j) ℂ}
     {ψ : AddChar (gridModulus x.1).ResidueRing ℂ} {c C : ℂ}
@@ -578,7 +585,8 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
         c * ∑ v' : Matrix Unit (D.GridIndex false (j + 1) j) (gridModulus x.1).ResidueRing,
           ψ (v' * v).trace * (rowLineKernel j x.1 v' p').weightFn g)
     (h_law : ∀ (f : D.GridForm false j (j + 1)) (l : D.GridForm false (j + 1) j →ₗ[ℂ] ℂ),
-      SquareLaw ((D.diagonalCorner j).char x.1) σ C
+      SquareLaw ((D.diagonalCorner j).matchingCharacter
+        (gridEdgeResidueCharacter (gridModulus x.1) (gridLiftTamePart D.chiMLocal x.1.tamePart))) σ C
         (fun X : Matrix (D.GridIndex false (j + 1) (j + 1))
             (D.GridIndex false j (j + 1) ⊕ D.GridIndex false (j + 1) j)
               (gridModulus x.1).ResidueRing ↦
@@ -586,9 +594,10 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
         (fun Y : Matrix (D.GridIndex false j (j + 1) ⊕ D.GridIndex false (j + 1) j)
             (D.GridIndex false j j) (gridModulus x.1).ResidueRing ↦
           l (liftMove Y.toRows₂ (transposedMove Y.toRows₁ f))))
-    (h_match : ∀ (S : EdgeTuple x.1)
+    (h_match : ∀ (S : ThetaLift.GridEdgeTuple (gridModulus x.1).ResidueRing D.NodeIndex)
       (v' : Matrix Unit (D.GridIndex false (j + 1) j) (gridModulus x.1).ResidueRing),
-      AreMatched ⊤ σ ((D.diagonalCorner j).char x.1)
+      AreMatched ⊤ σ ((D.diagonalCorner j).matchingCharacter
+        (gridEdgeResidueCharacter (gridModulus x.1) (gridLiftTamePart D.chiMLocal x.1.tamePart)))
         (fun X : Matrix (D.GridIndex false (j + 1) (j + 1))
             (D.GridIndex false j (j + 1) ⊕ D.GridIndex false (j + 1) j)
               (gridModulus x.1).ResidueRing ↦
@@ -598,7 +607,7 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
     columnPeriod hj q Ψ' z p x = c * (C * rowPeriod hj q Ψ z p' x) := by
   obtain ⟨ϑ, y, φ⟩ := x
   -- The form that arrives at the square, and the pairing with the form that arrives at `S`.
-  let f (S : EdgeTuple ϑ) (v' : Matrix Unit (D.GridIndex false (j + 1) j)
+  let f (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (v' : Matrix Unit (D.GridIndex false (j + 1) j)
     (gridModulus ϑ).ResidueRing) :
       D.GridForm false j (j + 1) × (D.GridForm false (j + 1) j →ₗ[ℂ] ℂ) :=
     ((q false).formMap S false y, periodPairing (isConjKernelPair_gridKernel ⟨hj.le, hj⟩)
@@ -607,7 +616,7 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
     have h_map (b : Bool) : (q b).formMap S b = (q b).formMap S' b :=
       (q b).formMap_congr fun e he ↦ h e (by cases b <;> simp [he])
     simp only [f, h_map]
-  have h_square : ∑ S ∈ tuplesOn ϑ (downPath q).edges, Ψ' ϑ S *
+  have h_square : ∑ S ∈ gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (downPath q).edges, Ψ' ϑ S *
       ∑ v', ψ (v' * (D.diagonalCorner j).oldColumn S).trace *
         (f S v').2 (liftMove ((D.diagonalCorner j).oldMatrix S).toRows₂
           (transposedMove ((D.diagonalCorner j).oldMatrix S).toRows₁ (f S v').1)) =
@@ -619,26 +628,30 @@ lemma columnPeriod_eq_mul_rowPeriod (hj : j < D.m) (q : Bool → GridPath 0 D.m 
   rw [columnPeriod, ← h_square, mul_sum]
   simp only [f, periodPairing_columnLineKernel_eq hj (h_line _), mul_left_comm]
 
-/-- Transform the old column by `columnLineChar` and match at the diagonal square
-`gridSquareEquiv false j j`. -/
-def diagonalTurnDatum (D : Data P) (j : ℕ) (Ψ' : D.GridPathDatum) (ϑ : D.MFoldTwist) :
-    EdgeTuple ϑ → ℂ :=
-  (D.diagonalCorner j).turned (D.gridSquareEquiv false j j) (D.columnLineChar j ϑ) (Ψ' ϑ)
-
 /-- One turn on the diagonal, at `j < m`. There are numbers `c ϑ ≠ 0` of absolute value
 `turnRatio j j ϑ` up to a constant and a power of `Nm Q`, with `Q` the modulus of the twist `ϑ`,
 such that the following holds for all pairs `q` of monotone paths from `(0, m)` to `(j, j + 1)`, one
 in each grid. Path data `Ψ'` on `downPath q` give path data `Ψ` on `rightPath q`, with the bound for
 the number of roots of unity in a value multiplied by `vectorCountBound = (Nm 𝔪) ^ (2 * n_m)`, where
 `𝔪 = gridModulus ϑ` and `n_m = D.n D.m`, and `Ψ ∝ Ξ` implies `Ψ' ∝ Ξ / c`.
-The diagonal transfer uses the path supplied by `diagonalTurnDatum`. -/
+The diagonal transfer uses the path supplied by `ThetaLift.diagonalTurnDatum`. -/
 lemma exists_transfersPeriods_diagonal (hj : j < D.m) :
     ∃ c : D.MFoldTwist → ℂˣ, D.HasAbsUpToSomeNormPower (fun ϑ : D.MFoldTwist ↦ c ϑ) (D.turnRatio j j) ∧
       ∀ q : Bool → GridPath 0 D.m j (j + 1),
-        TransfersPeriods (downPath q) (rightPath q) vectorCountBound c (D.diagonalTurnDatum j) := by
+        ThetaLift.TransfersGridPeriods (fun ϑ Γ N Ψ ↦ ThetaLift.IsGridPathDatum
+          (ThetaLift.gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
+            (fun z ↦ ThetaLift.gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
+            (fun a ↦ Exchange.blockInlGL (D.gridDiagEquiv a)))
+          (ThetaLift.gridEdgeResidueCharacter (gridModulus ϑ) (ThetaLift.gridLiftTamePart D.chiMLocal ϑ.tamePart)) N Γ.edges Ψ)
+          gridPeriod Prod.fst (downPath q) (rightPath q) vectorCountBound c (fun Ψ' ϑ ↦ ThetaLift.diagonalTurnDatum (D.diagonalCorner j)
+            (gridSquareEquivAt D.basisNumber D.t false j j)
+            (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart))
+            (D.columnLineChar j ϑ) (Ψ' ϑ)) := by
   -- Reverse the line and exchange on the square, between two seesaws.
   obtain ⟨κ, c, hc, h_law⟩ := exists_squareLaw_grid_hasAbsUpToNormPower false hj hj
-  let σ := D.gridSquareEquiv false j j
+  let σ : D.GridIndex false j j ⊕ D.GridIndex false (j + 1) (j + 1) ≃
+      D.GridIndex false j (j + 1) ⊕ D.GridIndex false (j + 1) j :=
+    gridSquareEquivAt D.basisNumber D.t false j j
   let ψ := D.columnLineChar j
   obtain ⟨h_norm, h_line⟩ := D.columnLineFactor_spec j
   let c_line (ϑ : D.MFoldTwist) : ℂˣ := Units.mk0 (D.columnLineFactor j ϑ)
@@ -652,14 +665,25 @@ lemma exists_transfersPeriods_diagonal (hj : j < D.m) :
         have hn := inv_eq_of_mul_eq_one_right (h_line_norm ϑ)
         simpa [gridModulus, inv_pow] using hn)
     simpa [div_eq_mul_inv, Pi.mul_def] using hc.mul h_inv
-  let Ψ (ϑ : D.MFoldTwist) := (D.diagonalCorner j).turned σ (ψ ϑ) (Ψ' ϑ)
+  let corner := D.diagonalCorner j
+  let Ψ (ϑ : D.MFoldTwist) :=
+    let χ := gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)
+    corner.turned (corner.matchingCharacter χ) σ (ψ ϑ) (Ψ' ϑ)
   have h_matched (ϑ : D.MFoldTwist) :
-      IsPathDatum (vectorCountBound ϑ * N ϑ) (rightPath q).edges (Ψ ϑ) ∧
-      ∀ S v', AreMatched ⊤ σ ((D.diagonalCorner j).char ϑ)
+      ThetaLift.IsGridPathDatum
+        (ThetaLift.gridLevelAndDiagonalGroup (ι := D.NodeIndex) D.m
+          (fun z ↦ ThetaLift.gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m))
+          (fun a ↦ Exchange.blockInlGL (D.gridDiagEquiv a)))
+        (ThetaLift.gridEdgeResidueCharacter (gridModulus ϑ) (ThetaLift.gridLiftTamePart D.chiMLocal ϑ.tamePart)) (vectorCountBound ϑ * N ϑ) (rightPath q).edges (Ψ ϑ) ∧
+      ∀ S v', AreMatched ⊤ σ ((D.diagonalCorner j).matchingCharacter
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)))
         (fun X ↦ Ψ ϑ ((D.diagonalCorner j).newTuple S X v'))
         ((D.diagonalCorner j).columnFourier (ψ ϑ) (Ψ' ϑ) S v') := by
     simp only [edges_downPath, edges_rightPath] at hΨ' ⊢
-    obtain ⟨hΨ, h_match⟩ := (isTurn_diagonalCorner hj q ϑ).isPathDatum_turned (hΨ' ϑ) σ (ψ ϑ)
+    obtain ⟨entries, -, h_entries⟩ := ValuationPairOps.exists_fullOrder (gridModulus ϑ).ResidueRing
+    let split := ValuationPairOps.residueRingOfOrder (gridModulus ϑ) entries h_entries
+    obtain ⟨hΨ, h_match⟩ :=
+      (isTurn_diagonalCorner hj q ϑ).isGridPathDatum_turned (split := split) (hΨ' ϑ) σ (ψ ϑ)
     exact ⟨hΨ.mono (Nat.mul_le_mul_right _ (card_column_le_vectorCountBound hj ϑ)), h_match⟩
   refine ⟨fun ϑ ↦ (h_matched ϑ).1, fun Ξ hΞ ↦ gridPeriodsProportionalTo_of_columnPeriod hj fun z p ↦ ?_⟩
   have h_prop : GridPeriodsProportionalTo (rightPath q) Ψ Ξ := hΞ

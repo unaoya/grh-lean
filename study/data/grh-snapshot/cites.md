@@ -8,162 +8,162 @@
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Data.le_constantBound` | New.Setting.Sizes.Magnitudes | 210 | 0 | 210 | 200 | 1376 | 1376 |
-| `New.Data.scale_inequalities` | New.Setting.Sizes.Magnitudes | 207 | 0 | 207 | 199 | 996 | 996 |
-| `New.Data.le_of_hasLogBound` | New.Setting.Sizes.Magnitudes | 125 | 0 | 125 | 124 | 865 | 865 |
-| `New.Data.m_eq_two_mul_varrho_add_two` | New.Setting.Sizes.LiftIndices | 107 | 2 | 105 | 107 | 1059 | 1059 |
-| `New.Data.nat_le_of_hasLogBound` | New.Setting.Sizes.Magnitudes | 93 | 3 | 90 | 93 | 715 | 715 |
-| `New.Data.r_add_one` | New.Setting.Sizes.Magnitudes | 79 | 0 | 79 | 78 | 1263 | 1263 |
-| `New.Data.k_pos` | New.Setting.Sizes.Magnitudes | 71 | 0 | 71 | 71 | 1238 | 1238 |
-| `New.Data.k_even` | New.Setting.Sizes.Magnitudes | 60 | 0 | 60 | 60 | 1030 | 1030 |
-| `New.Data.hundred_mul_m_le_k` | New.Setting.Sizes.Magnitudes | 52 | 0 | 52 | 52 | 1022 | 1022 |
-| `New.Data.card_rowIndex` | New.YoungDiagram.Indices.RowIndices | 47 | 1 | 46 | 44 | 1083 | 1083 |
-| `New.Data.n_apply_zero` | New.Setting.Data | 46 | 0 | 46 | 46 | 1163 | 1163 |
-| `New.Data.k_add_t_add_one_le_halfGap` | New.Setting.Sizes.Magnitudes | 44 | 0 | 44 | 44 | 630 | 630 |
-| `New.Data.r_odd` | New.Setting.Sizes.Magnitudes | 39 | 0 | 39 | 36 | 1200 | 1200 |
-| `New.Data.liftWeight_eq` | New.Setting.Sizes.Magnitudes | 35 | 0 | 35 | 34 | 910 | 910 |
-| `New.Data.HasLogBound.pos` | New.Setting.Sizes.Magnitudes | 34 | 0 | 34 | 31 | 828 | 828 |
-| `New.Data.card_X` | New.YoungDiagram.Indices.LiftRanks | 29 | 0 | 29 | 29 | 240 | 240 |
-| `New.Data.CriticalPair.IsMainPair.hasLiftRank` | New.NumberTheory.Twists.CriticalPairs | 28 | 15 | 13 | 28 | 48 | 48 |
-| `New.Data.N_prime` | New.Setting.Data | 28 | 1 | 27 | 28 | 979 | 973 |
-| `New.Data.t_odd` | New.Setting.Sizes.Magnitudes | 26 | 0 | 26 | 26 | 754 | 754 |
-| `New.Data.k_le_r` | New.Setting.Sizes.Magnitudes | 23 | 0 | 23 | 22 | 715 | 715 |
-| `New.Data.toAutChar_one_and_toTwist_one_and_Q_one` | New.NumberTheory.Twists.TrivialTwist | 23 | 0 | 23 | 23 | 100 | 100 |
-| `New.Data.targetParameter_eq` | New.YoungDiagram.Indices.TargetParameter | 21 | 0 | 21 | 20 | 529 | 529 |
-| `New.Data.CriticalPair.hasWeight` | New.NumberTheory.Twists.CriticalPairs | 20 | 1 | 19 | 18 | 205 | 205 |
-| `New.Data.r_add_six_le_t` | New.Setting.Sizes.Magnitudes | 20 | 0 | 20 | 20 | 570 | 570 |
-| `New.Data.finite_isChosen` | New.NumberTheory.Levels.LevelM.ChosenPlaces | 20 | 8 | 12 | 19 | 1319 | 1319 |
+| `New.Data.le_constantBound` | New.Setting.Sizes.Magnitudes | 187 | 0 | 187 | 177 | 1063 | 1063 |
+| `New.Data.scale_inequalities` | New.Setting.Sizes.Magnitudes | 184 | 0 | 184 | 176 | 765 | 765 |
+| `New.Data.le_of_hasLogBound` | New.Setting.Sizes.Magnitudes | 107 | 0 | 107 | 106 | 686 | 686 |
+| `New.Data.m_eq_two_mul_varrho_add_two` | New.Setting.Sizes.LiftIndices | 103 | 1 | 102 | 103 | 785 | 785 |
+| `New.Data.nat_le_of_hasLogBound` | New.Setting.Sizes.Magnitudes | 96 | 8 | 88 | 96 | 531 | 531 |
+| `New.Data.r_add_one` | New.Setting.Sizes.Magnitudes | 78 | 0 | 78 | 77 | 964 | 964 |
+| `New.Data.k_pos` | New.Setting.Sizes.Magnitudes | 73 | 0 | 73 | 73 | 938 | 938 |
+| `New.Data.k_even` | New.Setting.Sizes.Magnitudes | 60 | 0 | 60 | 60 | 775 | 775 |
+| `New.Data.hundred_mul_m_le_k` | New.Setting.Sizes.Magnitudes | 52 | 0 | 52 | 52 | 763 | 763 |
+| `New.Data.card_rowIndex` | New.YoungDiagram.Indices.RowIndices | 48 | 1 | 47 | 45 | 821 | 821 |
+| `New.Data.k_add_t_add_one_le_halfGap` | New.Setting.Sizes.Magnitudes | 44 | 0 | 44 | 44 | 502 | 502 |
+| `New.Data.n_apply_zero` | New.Setting.Data | 43 | 0 | 43 | 43 | 878 | 878 |
+| `New.Data.r_odd` | New.Setting.Sizes.Magnitudes | 39 | 0 | 39 | 36 | 913 | 913 |
+| `New.Data.liftWeight_eq` | New.Setting.Sizes.Magnitudes | 35 | 0 | 35 | 34 | 733 | 733 |
+| `New.Data.piN_mul_star` | New.Setting.Data | 34 | 0 | 34 | 34 | 697 | 696 |
+| `New.Data.N_modEq_one` | New.NumberTheory.Levels.LevelN.Size | 33 | 0 | 33 | 33 | 656 | 656 |
+| `New.Data.HasLogBound.pos` | New.Setting.Sizes.Magnitudes | 31 | 0 | 31 | 28 | 662 | 662 |
+| `New.Data.CriticalPair.IsMainPair.hasLiftRank` | New.NumberTheory.Twists.CriticalPairs | 29 | 15 | 14 | 29 | 57 | 57 |
+| `New.Data.card_X` | New.YoungDiagram.Indices.LiftRanks | 29 | 0 | 29 | 29 | 155 | 155 |
+| `New.Data.t_odd` | New.Setting.Sizes.Magnitudes | 27 | 0 | 27 | 27 | 578 | 578 |
+| `New.Data.isHCParam_lastPathColumns` | New.LowerBound.AuxiliaryForms.LastPathData | 24 | 15 | 9 | 16 | 47 | 47 |
+| `New.Data.toAutChar_one_and_toTwist_one_and_Q_one` | New.NumberTheory.Twists.TrivialTwist | 23 | 0 | 23 | 23 | 79 | 79 |
+| `New.Data.N_prime` | New.Setting.Data | 22 | 1 | 21 | 22 | 754 | 753 |
+| `New.Data.targetParameter_eq` | New.YoungDiagram.Indices.TargetParameter | 21 | 0 | 21 | 20 | 411 | 411 |
+| `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.AutomorphicForm.Levels.ChosenLevel | 21 | 0 | 21 | 20 | 134 | 134 |
 
 ### Lib の定理（instance を除く）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `NumberFields.map_star_complex` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 108 | 0 | 108 | 108 | 7411 | 1915 |
-| `UnitaryGroups.besselFrame_castSucc` | Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem | 100 | 0 | 100 | 96 | 2064 | 78 |
-| `MatrixAlgebra.reindex_equiv` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 97 | 0 | 97 | 97 | 3384 | 1194 |
-| `NumberFields.mem_Ô` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 92 | 0 | 92 | 81 | 10013 | 2122 |
-| `MatrixAlgebra.mem_intGL` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 91 | 1 | 90 | 87 | 5257 | 1418 |
-| `UnitaryGroups.besselFrame_top` | Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem | 86 | 0 | 86 | 83 | 2088 | 78 |
-| `Analysis.rep_apply_apply` | Foundations.Analysis.General.Analysis.HolomorphicIntegrals | 75 | 0 | 75 | 75 | 1631 | 714 |
-| `PoincareMap.BesselSeriesData.N_prime` | KeyTheorems.PoincareMap.Data.FillingDataAndTerms | 73 | 0 | 73 | 68 | 753 | 25 |
-| `UnitaryGroups.Gf.mem_supportedOn` | Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums | 73 | 0 | 73 | 65 | 2753 | 1194 |
-| `Weil.Exchange.SplitTameChar.readsAt` | AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters | 72 | 36 | 36 | 72 | 209 | 69 |
-| `NumberFields.star_mem_Ô` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 72 | 0 | 72 | 71 | 5797 | 1573 |
-| `NumberFields.star_algebraMap_finAdele` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 71 | 6 | 65 | 69 | 6670 | 1515 |
-| `NumberFields.mem_levelSpace` | NumberTheory.NumberFields.Adelic.Hecke.Basic | 69 | 0 | 69 | 67 | 1065 | 488 |
-| `PoincareMap.BesselSeriesData.one_le_b` | KeyTheorems.PoincareMap.Data.FillingDataAndTerms | 69 | 0 | 69 | 69 | 232 | 16 |
-| `NumberFields.FinPlace.isPlaceOver_placeOver` | NumberTheory.NumberFields.ClassField.Places.ValuationSubrings | 65 | 9 | 56 | 65 | 2028 | 1129 |
-| `Weil.pairChar_apply` | AutomorphicTheory.Weil.DualPair.WeilAction | 65 | 0 | 65 | 58 | 1135 | 624 |
-| `UnitaryGroups.G.adeleMatrix_one` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 64 | 0 | 64 | 64 | 1588 | 663 |
-| `NumberFields.v_uniformizer` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 63 | 0 | 63 | 63 | 4469 | 1411 |
-| `MatrixAlgebra.IsIntMatrix.mul` | Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices | 61 | 0 | 61 | 58 | 1147 | 421 |
-| `UnitaryGroups.Space.Splitting.coord_mul_frame` | Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting | 61 | 0 | 61 | 48 | 1480 | 623 |
+| `NumberFields.map_star_complex` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 107 | 0 | 107 | 107 | 7197 | 1424 |
+| `UnitaryGroups.besselFrame_castSucc` | Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem | 100 | 0 | 100 | 96 | 2053 | 47 |
+| `MatrixAlgebra.reindex_equiv` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 97 | 0 | 97 | 97 | 3267 | 883 |
+| `NumberFields.mem_Ô` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 93 | 0 | 93 | 82 | 9826 | 1490 |
+| `MatrixAlgebra.mem_intGL` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 91 | 1 | 90 | 87 | 5107 | 1043 |
+| `UnitaryGroups.besselFrame_top` | Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem | 86 | 0 | 86 | 83 | 2077 | 47 |
+| `Analysis.rep_apply_apply` | Foundations.Analysis.General.Analysis.HolomorphicIntegrals | 76 | 0 | 76 | 76 | 1516 | 537 |
+| `PoincareMap.BesselSeriesData.N_prime` | KeyTheorems.PoincareMap.Data.FillingDataAndTerms | 75 | 0 | 75 | 70 | 757 | 24 |
+| `UnitaryGroups.Gf.mem_supportedOn` | Representations.UnitaryGroups.Adelic.UnitaryArithmetic.ComponentsAndBlockSums | 73 | 0 | 73 | 65 | 2601 | 918 |
+| `Weil.Exchange.SplitTameChar.readsAt` | AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters | 72 | 36 | 36 | 72 | 198 | 58 |
+| `NumberFields.star_mem_Ô` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 71 | 0 | 71 | 70 | 5575 | 1144 |
+| `PoincareMap.BesselSeriesData.one_le_b` | KeyTheorems.PoincareMap.Data.FillingDataAndTerms | 70 | 0 | 70 | 70 | 239 | 21 |
+| `NumberFields.star_algebraMap_finAdele` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 69 | 6 | 63 | 67 | 6460 | 1150 |
+| `NumberFields.mem_levelSpace` | NumberTheory.NumberFields.Adelic.Hecke.Basic | 68 | 0 | 68 | 66 | 1002 | 380 |
+| `NumberFields.FinPlace.isPlaceOver_placeOver` | NumberTheory.NumberFields.ClassField.Places.ValuationSubrings | 65 | 9 | 56 | 65 | 1762 | 922 |
+| `Weil.pairChar_apply` | AutomorphicTheory.Weil.DualPair.WeilAction | 65 | 0 | 65 | 58 | 1051 | 490 |
+| `UnitaryGroups.G.adeleMatrix_one` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 64 | 0 | 64 | 64 | 1498 | 508 |
+| `NumberFields.v_uniformizer` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 63 | 0 | 63 | 63 | 4226 | 1066 |
+| `MatrixAlgebra.IsIntMatrix.mul` | Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices | 61 | 0 | 61 | 58 | 1096 | 345 |
+| `UnitaryGroups.Space.Splitting.coord_mul_frame` | Representations.UnitaryGroups.Adelic.HermitianIsometries.IsotropicSplitting | 61 | 0 | 61 | 48 | 1394 | 491 |
+| `NumberFields.FinPlace.q_bounds` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 59 | 0 | 59 | 59 | 10097 | 1527 |
 | `Existence.Variety.freeAb.hom_ext` | GaloisRepresentations.Existence.Cohomology.Etale.Basic | 58 | 0 | 58 | 57 | 426 | 21 |
-| `NumberFields.card_ResField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 57 | 0 | 57 | 56 | 10197 | 2152 |
-| `NumberFields.FinPlace.q_bounds` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 57 | 0 | 57 | 57 | 10279 | 2158 |
-| `NumberFields.mem_star_place` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 55 | 0 | 55 | 55 | 2895 | 1364 |
-| `MatrixAlgebra.mem_U` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 53 | 0 | 53 | 46 | 7396 | 1531 |
+| `NumberFields.card_ResField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 57 | 0 | 57 | 56 | 10013 | 1525 |
+| `NumberFields.mem_star_place` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 53 | 0 | 53 | 53 | 2701 | 1076 |
+| `MatrixAlgebra.mem_U` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 53 | 0 | 53 | 46 | 7294 | 1122 |
 
 ### instance（New・Main と Lib）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `NumberFields.CMType.toNumberField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 7621 | 6692 | 929 | 7620 | 10445 | 3288 |
-| `NumberFields.CMType.toIsCMField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 6130 | 5124 | 1006 | 6130 | 10121 | 3255 |
-| `UnitaryGroups.instGroupGf` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 3178 | 2330 | 848 | 3127 | 6684 | 1567 |
-| `NumberFields.ThePrime.toFact` | NumberTheory.NumberFields.General.Algebra.AdicCompletion | 2830 | 2621 | 209 | 2828 | 3291 | 116 |
-| `MatrixAlgebra.Shape.fintypeIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2674 | 2515 | 159 | 2666 | 3099 | 87 |
-| `NumberFields.instStarRing𝔸f` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 2644 | 1314 | 1330 | 2632 | 9431 | 2097 |
-| `MatrixAlgebra.Shape.decEqIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2622 | 2445 | 177 | 2616 | 3081 | 80 |
-| `CyclotomicTower.Parameters.instFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 2387 | 1960 | 427 | 2377 | 3320 | 2892 |
-| `NumberFields.isIntegral_rat` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 1666 | 1182 | 484 | 1663 | 11584 | 3275 |
-| `NumberFields.instFieldΩ` | NumberTheory.NumberFields.ClassField.GaloisActions.GaloisDefs | 1563 | 1499 | 64 | 1558 | 5229 | 2902 |
-| `CyclotomicTower.Parameters.instCMTypeE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces | 1544 | 1171 | 373 | 1540 | 3183 | 2877 |
-| `NumberFields.instFieldResField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1537 | 988 | 549 | 1529 | 10432 | 2190 |
-| `Weil.WeilData.toWeilArithmeticData` | AutomorphicTheory.Weil.WeilData | 1520 | 1125 | 395 | 1519 | 3448 | 1232 |
-| `New.Data.instNumberFieldE` | New.Setting.Data | 1459 | 988 | 471 | 1455 | 2195 | 2182 |
-| `NumberFields.CMType.toPlaceEmbedding` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 1334 | 582 | 752 | 1334 | 8695 | 2236 |
-| `NumberFields.instDecidableEqInfinitePlace_numberTheory` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 1246 | 635 | 611 | 1246 | 6518 | 3035 |
-| `NumberFields.EmbeddedNumberField.toAlgebra` | NumberTheory.NumberFields.ClassField.Places.DecompositionCompletion | 1198 | 1121 | 77 | 1172 | 2901 | 1135 |
-| `MatrixAlgebra.instContinuousAddComplex_foundations` | Foundations.LinearAlgebra.General.Topology | 1167 | 278 | 889 | 1167 | 8139 | 3045 |
-| `PadicHodge.Period.instCommRingOFlat` | GaloisRepresentations.PadicHodge.PeriodRings.Ainf | 1163 | 920 | 243 | 1075 | 1915 | 50 |
-| `Weil.instNormedAddCommGroup𝒮` | AutomorphicTheory.Weil.Construction.AdelicRepresentation | 1149 | 861 | 288 | 1108 | 2083 | 748 |
-| `Weil.instNormedSpaceComplex𝒮` | AutomorphicTheory.Weil.Construction.AdelicRepresentation | 1138 | 851 | 287 | 1099 | 2081 | 748 |
-| `MatrixAlgebra.instMeasurableSpaceMatrix_foundations` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 1116 | 720 | 396 | 1114 | 5178 | 992 |
-| `New.Data.instIsCMFieldE` | New.Setting.Data | 1029 | 737 | 292 | 1029 | 1897 | 1887 |
-| `NumberFields.EmbeddedNumberField.toNumberField` | NumberTheory.NumberFields.ClassField.Places.DecompositionCompletion | 952 | 779 | 173 | 918 | 2832 | 1137 |
-| `NumberFields.instInvolutiveStarFinPlace` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 886 | 363 | 523 | 884 | 8069 | 2086 |
+| `NumberFields.CMType.toNumberField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 7725 | 6838 | 887 | 7724 | 10156 | 2500 |
+| `NumberFields.CMType.toIsCMField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 6224 | 5246 | 978 | 6224 | 9796 | 2494 |
+| `UnitaryGroups.instGroupGf` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 3171 | 2343 | 828 | 3121 | 6589 | 1125 |
+| `NumberFields.ThePrime.toFact` | NumberTheory.NumberFields.General.Algebra.AdicCompletion | 2844 | 2635 | 209 | 2842 | 3307 | 118 |
+| `MatrixAlgebra.Shape.fintypeIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2684 | 2526 | 158 | 2676 | 3092 | 49 |
+| `NumberFields.instStarRing𝔸f` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 2660 | 1323 | 1337 | 2648 | 9244 | 1471 |
+| `MatrixAlgebra.Shape.decEqIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2628 | 2453 | 175 | 2622 | 3070 | 48 |
+| `CyclotomicTower.Parameters.instFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 2025 | 1678 | 347 | 2015 | 2806 | 2364 |
+| `NumberFields.isIntegral_rat` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 1672 | 1186 | 486 | 1669 | 11289 | 2507 |
+| `NumberFields.instFieldΩ` | NumberTheory.NumberFields.ClassField.GaloisActions.GaloisDefs | 1588 | 1524 | 64 | 1583 | 4751 | 2367 |
+| `NumberFields.instFieldResField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1536 | 1003 | 533 | 1528 | 10265 | 1560 |
+| `Weil.WeilData.toWeilArithmeticData` | AutomorphicTheory.Weil.WeilData | 1505 | 1117 | 388 | 1504 | 3292 | 965 |
+| `CyclotomicTower.Parameters.instCMTypeE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces | 1359 | 1045 | 314 | 1355 | 2660 | 2349 |
+| `NumberFields.CMType.toPlaceEmbedding` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 1335 | 583 | 752 | 1335 | 8452 | 1601 |
+| `NumberFields.instDecidableEqInfinitePlace_numberTheory` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 1233 | 630 | 603 | 1233 | 6017 | 2407 |
+| `NumberFields.EmbeddedNumberField.toAlgebra` | NumberTheory.NumberFields.ClassField.Places.DecompositionCompletion | 1223 | 1146 | 77 | 1197 | 2742 | 928 |
+| `MatrixAlgebra.instContinuousAddComplex_foundations` | Foundations.LinearAlgebra.General.Topology | 1163 | 276 | 887 | 1163 | 7629 | 2438 |
+| `PadicHodge.Period.instCommRingOFlat` | GaloisRepresentations.PadicHodge.PeriodRings.Ainf | 1163 | 920 | 243 | 1075 | 1916 | 50 |
+| `Weil.instNormedAddCommGroup𝒮` | AutomorphicTheory.Weil.Construction.AdelicRepresentation | 1129 | 841 | 288 | 1088 | 1986 | 560 |
+| `New.Data.instNumberFieldE` | New.Setting.Data | 1126 | 746 | 380 | 1122 | 1730 | 1729 |
+| `Weil.instNormedSpaceComplex𝒮` | AutomorphicTheory.Weil.Construction.AdelicRepresentation | 1118 | 831 | 287 | 1079 | 1984 | 560 |
+| `MatrixAlgebra.instMeasurableSpaceMatrix_foundations` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 1110 | 719 | 391 | 1108 | 5061 | 726 |
+| `NumberFields.EmbeddedNumberField.toNumberField` | NumberTheory.NumberFields.ClassField.Places.DecompositionCompletion | 979 | 805 | 174 | 945 | 2678 | 930 |
+| `NumberFields.instInvolutiveStarFinPlace` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 895 | 366 | 529 | 893 | 7866 | 1486 |
+| `New.Data.instIsCMFieldE` | New.Setting.Data | 769 | 520 | 249 | 769 | 1482 | 1482 |
 
 ### New・Main の定義（instance を除く）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `New.Data` | New.Setting.Data | 2810 | 2809 | 1 | 2735 | 2829 | 2815 |
-| `New.Data.towerExp` | New.Setting.Data | 2029 | 1607 | 422 | 2004 | 2590 | 2576 |
-| `New.Data.E` | New.Setting.Data | 1910 | 1533 | 377 | 1903 | 2403 | 2389 |
-| `New.Data.m` | New.Setting.Data | 931 | 602 | 329 | 926 | 2174 | 2174 |
-| `New.Data.Φ` | New.Setting.Data | 890 | 680 | 210 | 886 | 1841 | 1832 |
-| `New.Data.t` | New.Setting.Data | 837 | 520 | 317 | 833 | 2047 | 2047 |
-| `New.Data.RowIndex` | New.YoungDiagram.Indices.RowIndices | 772 | 650 | 122 | 760 | 1303 | 1303 |
-| `New.Data.n` | New.Setting.Data | 596 | 377 | 219 | 594 | 1670 | 1670 |
-| `New.Data.TameChar` | New.NumberTheory.Twists.TameCharacters | 449 | 400 | 49 | 432 | 1160 | 1160 |
-| `New.Data.InitIndex` | New.Setting.Sizes.LiftIndices | 442 | 319 | 123 | 441 | 1505 | 1505 |
-| `New.Data.MFoldTwist` | New.NumberTheory.Twists.TameCharacters | 409 | 375 | 34 | 403 | 478 | 478 |
-| `New.Data.r` | New.Setting.Data | 369 | 140 | 229 | 363 | 2195 | 2195 |
-| `New.Data.LiftIndex` | New.Setting.Sizes.LiftIndices | 369 | 350 | 19 | 369 | 827 | 827 |
-| `New.Data.X` | New.Setting.Sizes.LiftIndices | 366 | 291 | 75 | 366 | 1504 | 1504 |
-| `New.Data.k` | New.Setting.Data | 340 | 129 | 211 | 336 | 1882 | 1882 |
-| `New.Data.N` | New.Setting.Data | 321 | 216 | 105 | 317 | 1537 | 1531 |
-| `New.Data.Twist.toTameChar` | New.NumberTheory.Twists.TameCharacters | 312 | 186 | 126 | 305 | 785 | 785 |
-| `New.Data.Y` | New.YoungDiagram.Indices.RowIndices | 309 | 259 | 50 | 308 | 858 | 858 |
-| `New.Data.GridIndex` | New.YoungDiagram.Grids.GridNodes | 296 | 229 | 67 | 269 | 1003 | 1003 |
-| `New.Data.logB` | New.Setting.Data | 285 | 64 | 221 | 275 | 1584 | 1584 |
-| `New.Data.columnCount` | New.YoungDiagram.Weights.WeightColumns | 278 | 232 | 46 | 267 | 438 | 438 |
-| `New.Data.ϱ` | New.Setting.Sizes.LiftIndices | 277 | 114 | 163 | 276 | 1470 | 1470 |
-| `New.Data.paramW` | New.YoungDiagram.Indices.RowIndices | 273 | 236 | 37 | 272 | 358 | 358 |
-| `New.Data.logX` | New.Setting.Data | 257 | 32 | 225 | 250 | 1622 | 1622 |
-| `New.Data.PrincipalForm` | New.AutomorphicForm.FormSpaces.PrincipalForms | 234 | 214 | 20 | 229 | 276 | 276 |
+| `New.Data` | New.Setting.Data | 2272 | 2270 | 2 | 2197 | 2289 | 2288 |
+| `New.Data.towerExp` | New.Setting.Data | 1635 | 1305 | 330 | 1610 | 2080 | 2079 |
+| `New.Data.E` | New.Setting.Data | 1532 | 1236 | 296 | 1525 | 1913 | 1912 |
+| `New.Data.m` | New.Setting.Data | 807 | 510 | 297 | 802 | 1692 | 1692 |
+| `New.Data.Φ` | New.Setting.Data | 714 | 522 | 192 | 710 | 1482 | 1482 |
+| `New.Data.t` | New.Setting.Data | 703 | 402 | 301 | 699 | 1611 | 1611 |
+| `New.Data.RowIndex` | New.YoungDiagram.Indices.RowIndices | 616 | 511 | 105 | 604 | 952 | 952 |
+| `New.Data.n` | New.Setting.Data | 481 | 290 | 191 | 479 | 1234 | 1234 |
+| `New.Data.r` | New.Setting.Data | 349 | 122 | 227 | 343 | 1737 | 1737 |
+| `New.Data.TameChar` | New.NumberTheory.Twists.TameCharacters | 345 | 301 | 44 | 328 | 876 | 876 |
+| `New.Data.LiftIndex` | New.Setting.Sizes.LiftIndices | 339 | 319 | 20 | 339 | 642 | 642 |
+| `New.Data.InitIndex` | New.Setting.Sizes.LiftIndices | 329 | 229 | 100 | 328 | 1103 | 1103 |
+| `New.Data.Twist.toTameChar` | New.NumberTheory.Twists.TameCharacters | 300 | 180 | 120 | 293 | 598 | 598 |
+| `New.Data.k` | New.Setting.Data | 298 | 97 | 201 | 294 | 1427 | 1427 |
+| `New.Data.MFoldTwist` | New.NumberTheory.Twists.TameCharacters | 270 | 243 | 27 | 264 | 314 | 314 |
+| `New.Data.GridIndex` | New.YoungDiagram.Grids.GridNodes | 263 | 210 | 53 | 236 | 711 | 711 |
+| `New.Data.X` | New.Setting.Sizes.LiftIndices | 252 | 199 | 53 | 252 | 1102 | 1102 |
+| `New.Data.logB` | New.Setting.Data | 250 | 67 | 183 | 240 | 1262 | 1262 |
+| `New.Data.N` | New.Setting.Data | 238 | 153 | 85 | 234 | 1152 | 1151 |
+| `New.Data.logX` | New.Setting.Data | 234 | 37 | 197 | 227 | 1267 | 1267 |
+| `New.Data.liftWeight` | New.Setting.Data | 225 | 80 | 145 | 225 | 990 | 990 |
+| `New.Data.paramW` | New.YoungDiagram.Indices.RowIndices | 215 | 190 | 25 | 214 | 266 | 266 |
+| `New.Data.columnCount` | New.YoungDiagram.Weights.WeightColumns | 213 | 175 | 38 | 202 | 287 | 287 |
+| `New.Data.CriticalPair` | New.NumberTheory.Twists.CriticalPairs | 208 | 189 | 19 | 181 | 294 | 294 |
+| `CyclotomicTower.Parameters.constantBound` | New.Setting.Data | 206 | 10 | 196 | 203 | 2363 | 2355 |
 
 ### Lib の定義（instance を除く）：直接使う宣言の数の上位 25
 
 | 宣言 | モジュール | 直接使う | うち主張で | うち証明で | 別のファイルから | 推移的に依存 | うち New |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `NumberFields.CMType` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 6658 | 6615 | 43 | 6654 | 10528 | 3290 |
-| `NumberFields.𝔸f` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 5505 | 4217 | 1288 | 5404 | 10482 | 2134 |
-| `NumberFields.FinPlace` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 4781 | 4027 | 754 | 4770 | 11828 | 2373 |
-| `UnitaryGroups.Gf` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 3641 | 3023 | 618 | 3572 | 6684 | 1567 |
-| `CyclotomicTower.Parameters` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 3411 | 3410 | 1 | 3378 | 3429 | 2941 |
-| `MatrixAlgebra.Shape` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 3240 | 3200 | 40 | 3215 | 4548 | 1323 |
-| `NumberFields.ThePrime` | NumberTheory.NumberFields.General.Algebra.AdicCompletion | 3044 | 3032 | 12 | 3038 | 3339 | 116 |
-| `MatrixAlgebra.Shape.ϱ` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2964 | 2692 | 272 | 2949 | 4490 | 1316 |
-| `MatrixAlgebra.Shape.κ` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2872 | 2605 | 267 | 2857 | 4460 | 1319 |
-| `UnitaryGroups.Space` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 2845 | 2745 | 100 | 2833 | 6189 | 1485 |
-| `MatrixAlgebra.Shape.MiddleIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2799 | 2546 | 253 | 2786 | 4429 | 1315 |
-| `MatrixAlgebra.U` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 2701 | 1530 | 1171 | 2673 | 8906 | 1614 |
-| `MatrixAlgebra.Shape.BesselIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2682 | 2594 | 88 | 2670 | 4396 | 1315 |
-| `MatrixAlgebra.USign` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 2348 | 1754 | 594 | 2348 | 6387 | 1441 |
-| `NumberFields.𝔸` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 2328 | 1530 | 798 | 2323 | 8320 | 2019 |
-| `Weil.WeilData` | AutomorphicTheory.Weil.WeilData | 2108 | 2096 | 12 | 2104 | 3664 | 1250 |
-| `UnitaryGroups.GInf` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 2050 | 1595 | 455 | 2031 | 5872 | 1430 |
-| `UnitaryGroups.G` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 1971 | 1653 | 318 | 1954 | 5750 | 1402 |
-| `NumberFields.LocField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1639 | 1110 | 529 | 1604 | 10860 | 2198 |
-| `NumberFields.Ω` | NumberTheory.NumberFields.ClassField.GaloisActions.GaloisDefs | 1564 | 1501 | 63 | 1558 | 5230 | 2902 |
-| `NumberFields.ResField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1559 | 1028 | 531 | 1549 | 10433 | 2190 |
-| `PoincareMap.BesselSeriesData` | KeyTheorems.PoincareMap.Data.FillingDataAndTerms | 1445 | 1442 | 3 | 1295 | 1534 | 73 |
-| `NumberFields.Ô` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1407 | 764 | 643 | 1372 | 10086 | 2127 |
-| `MatrixAlgebra.Shape.Form.splitGram` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 1318 | 870 | 448 | 1316 | 2987 | 80 |
-| `Weil.𝒮` | AutomorphicTheory.Weil.Construction.AdelicRepresentation | 1229 | 998 | 231 | 1173 | 2085 | 748 |
+| `NumberFields.CMType` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 6892 | 6851 | 41 | 6888 | 10244 | 2501 |
+| `NumberFields.𝔸f` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 5534 | 4245 | 1289 | 5433 | 10299 | 1493 |
+| `NumberFields.FinPlace` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces | 4827 | 4058 | 769 | 4816 | 11671 | 1697 |
+| `UnitaryGroups.Gf` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 3612 | 3011 | 601 | 3544 | 6589 | 1125 |
+| `MatrixAlgebra.Shape` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 3272 | 3231 | 41 | 3246 | 4223 | 966 |
+| `NumberFields.ThePrime` | NumberTheory.NumberFields.General.Algebra.AdicCompletion | 3058 | 3046 | 12 | 3052 | 3355 | 118 |
+| `MatrixAlgebra.Shape.ϱ` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2969 | 2702 | 267 | 2953 | 4165 | 962 |
+| `CyclotomicTower.Parameters` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 2900 | 2898 | 2 | 2867 | 2916 | 2413 |
+| `UnitaryGroups.Space` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 2882 | 2782 | 100 | 2870 | 6098 | 1036 |
+| `MatrixAlgebra.Shape.κ` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2875 | 2614 | 261 | 2859 | 4136 | 963 |
+| `MatrixAlgebra.Shape.MiddleIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2802 | 2550 | 252 | 2788 | 4105 | 962 |
+| `MatrixAlgebra.U` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 2716 | 1541 | 1175 | 2688 | 8813 | 1157 |
+| `MatrixAlgebra.Shape.BesselIndex` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 2688 | 2604 | 84 | 2675 | 4072 | 962 |
+| `MatrixAlgebra.USign` | Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups | 2343 | 1760 | 583 | 2343 | 6292 | 1071 |
+| `NumberFields.𝔸` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 2330 | 1527 | 803 | 2325 | 8013 | 1422 |
+| `Weil.WeilData` | AutomorphicTheory.Weil.WeilData | 2158 | 2146 | 12 | 2154 | 3521 | 973 |
+| `UnitaryGroups.GInf` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 2053 | 1604 | 449 | 2034 | 5775 | 1063 |
+| `UnitaryGroups.G` | Representations.UnitaryGroups.Adelic.Unitary.Defs | 1960 | 1647 | 313 | 1943 | 5651 | 1044 |
+| `NumberFields.LocField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1642 | 1112 | 530 | 1607 | 10692 | 1541 |
+| `NumberFields.Ω` | NumberTheory.NumberFields.ClassField.GaloisActions.GaloisDefs | 1589 | 1526 | 63 | 1583 | 4752 | 2367 |
+| `NumberFields.ResField` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1558 | 1043 | 515 | 1548 | 10266 | 1560 |
+| `PoincareMap.BesselSeriesData` | KeyTheorems.PoincareMap.Data.FillingDataAndTerms | 1464 | 1461 | 3 | 1312 | 1522 | 42 |
+| `NumberFields.Ô` | NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic | 1408 | 763 | 645 | 1373 | 9899 | 1490 |
+| `MatrixAlgebra.Shape.Form.splitGram` | Foundations.LinearAlgebra.General.Groups.BesselGroups | 1318 | 870 | 448 | 1316 | 2976 | 48 |
+| `Weil.𝒮` | AutomorphicTheory.Weil.Construction.AdelicRepresentation | 1215 | 990 | 225 | 1160 | 1988 | 560 |
 
 ## 2. 引用数の分布（定理）
 
 | 直接使う宣言の数 | New・Main の定理 | Lib の定理 |
 |---|---:|---:|
-| 0 | 88 | 429 |
-| 1 | 1397 | 7937 |
-| 2〜4 | 807 | 7460 |
-| 5〜19 | 200 | 3055 |
-| 20〜99 | 57 | 440 |
-| 100 以上 | 10 | 59 |
+| 0 | 86 | 389 |
+| 1 | 994 | 8369 |
+| 2〜4 | 612 | 7646 |
+| 5〜19 | 183 | 3052 |
+| 20〜99 | 61 | 441 |
+| 100 以上 | 10 | 60 |
 
 使われる数が 0 の定理は、主定理か、どこからも使われない定理。1 の定理は、一つの証明のための補題。
 
@@ -171,7 +171,7 @@
 
 宣言の辺をまとめた辺で、ファイルの根 `Main`（`src/Main.lean`。どこからも import されない唯一のファイル）から何段で届くか。
 
-- ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：101、距離 4：258、距離 5：350、距離 6：217、距離 7：122、距離 8：99、距離 9：73、距離 10：45、距離 11：32、距離 12：38、距離 13：41、距離 14：9、距離 15：1
+- ファイル：距離 0：1、距離 1：3、距離 2：11、距離 3：104、距離 4：351、距離 5：363、距離 6：236、距離 7：136、距離 8：97、距離 9：72、距離 10：33、距離 11：22、距離 12：37、距離 13：41、距離 14：9、距離 15：1
 - ディレクトリ：距離 0：1、距離 1：3、距離 2：7、距離 3：22、距離 4：6
 
 ディレクトリ（距離 1 と 2）：
@@ -185,19 +185,19 @@
 
 | 段 | 宣言 | 閉包 | 一番大きい子 | 新しく加わる | そのモジュール |
 |---:|---|---:|---|---:|---|
-| 0 | `riemannHypothesis` | 28588 | `New.grh` | 1 | New.Main 1 |
-| 1 | `New.grh` | 28586 | `New.eventually_primeRemainder_le_rpow` | 100 | Lib.Analytic.QuadraticTwist 35、Lib.Analytic.DirichletTheta 34、Lib.Analytic.PolyaVinogradov 9、Lib.Analytic.Landau 7 ほか |
-| 2 | `New.eventually_primeRemainder_le_rpow` | 28485 | `New.eventually_primeRemainder_natCast_le` | 3 | New.OneSidedBound 3 |
-| 3 | `New.eventually_primeRemainder_natCast_le` | 28481 | `New.Data.primeRemainder_le` | 200 | New.NumberTheory.DataExistence.Existence 67、New.NumberTheory.DataExistence.PrimeWindowNorms 24、New.NumberTheory.DataExistence.DataScales 19、NumberTheory.ClassField.Analytic.PrimeNumberTheorem.LFunctionGrowth 18 ほか |
-| 4 | `New.Data.primeRemainder_le` | 28280 | `New.star_inequality` | 14 | New.NumberTheory.PrimeSums.PrimeSumRemainder 9、NumberTheory.ClassField.NumberTheory.Zeros.PrimeError 4、NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces 1 |
-| 5 | `New.star_inequality` | 28265 | `New.Data.integral_forms_long_of_targetIndexNorm_le` | 6612 | KeyTheorems.PoincareMap.Data.FillingDataAndTerms 149、KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic 93、KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups 93、AutomorphicTheory.ThetaLift.EdgePairs.NeighbourLattice 91 ほか |
-| 6 | `New.Data.integral_forms_long_of_targetIndexNorm_le` | 21652 | `New.exists_isRegularFamily` | 3658 | New.LowerBound.GridPaths.PathData 104、New.LowerBound.ComparisonGeometry.GluedLattices 72、New.LowerBound.ComparisonGeometry.ComparisonData 66、New.LowerBound.AuxiliaryForms.TurnedPathData 60 ほか |
-| 7 | `New.exists_isRegularFamily` | 17993 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 5 | NumberTheory.ProductFormula.PrimePadicIso 3、New.LowerBound.RegularFamily.Statement 2 |
-| 8 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 17987 | `New.Selmer.denominatorLe_range_goodLift` | 3414 | KeyTheorems.GoodTwists.Selmer.SelmerData 76、AutomorphicTheory.ThetaFunction.CM.Sigma.ThetaSections 66、NumberTheory.NumberFields.General.NumberTheory.GaussValuation 57、AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaDictionary 57 ほか |
-| 9 | `New.Selmer.denominatorLe_range_goodLift` | 14572 | `New.Selmer.denominatorLe_projectionDenominatorValuationBound_of_admissibleData` | 1149 | AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LineStabiliser 82、AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CoprimeFactors 57、Representations.DiscreteSeries.Character.WeylCharacterFormula 46、AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.FibreIntegral 46 ほか |
-| 10 | `New.Selmer.denominatorLe_projectionDenominatorValuationBound_of_admissibleData` | 13422 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData` | 34 | Foundations.PowerSeries.General.Algebra.SeriesBounds 7、KeyTheorems.GoodTwists.Denominators.DenominatorBound 5、AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge 4、Representations.SchurModule.General.LinearAlgebra.SchurModule.TensorModel 4 ほか |
-| 11 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData` | 13387 | `GoodTwists.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 2057 | GaloisRepresentations.PadicHodge.Kisin.Modules 93、GaloisRepresentations.PadicHodge.Kisin.FrameTheorem 81、Representations.FiniteGL.Green.HallAlgebra 74、New.Setting.Sizes.Magnitudes 71 ほか |
-| 12 | `GoodTwists.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 11329 | `GoodTwists.Selmer.exists_taylorWilesPlaces_hasRootChain` | 921 | KeyTheorems.GoodTwists.AuxiliaryHecke.OnePrime 69、KeyTheorems.GoodTwists.AuxiliaryHecke.TiedTraces 48、KeyTheorems.GoodTwists.Ribet.TiedRows 47、GaloisRepresentations.PadicHodge.Kisin.CrystallineDuality 44 ほか |
+| 0 | `riemannHypothesis` | 28626 | `New.grh` | 1 | New.Main 1 |
+| 1 | `New.grh` | 28624 | `New.eventually_primeRemainder_le_rpow` | 100 | Lib.Analytic.QuadraticTwist 35、Lib.Analytic.DirichletTheta 34、Lib.Analytic.PolyaVinogradov 9、Lib.Analytic.Landau 7 ほか |
+| 2 | `New.eventually_primeRemainder_le_rpow` | 28523 | `New.eventually_primeRemainder_natCast_le` | 3 | New.OneSidedBound 3 |
+| 3 | `New.eventually_primeRemainder_natCast_le` | 28519 | `New.Data.primeRemainder_le` | 200 | New.NumberTheory.DataExistence.Existence 67、New.NumberTheory.DataExistence.PrimeWindowNorms 24、New.NumberTheory.DataExistence.DataScales 19、NumberTheory.ClassField.Analytic.PrimeNumberTheorem.LFunctionGrowth 18 ほか |
+| 4 | `New.Data.primeRemainder_le` | 28318 | `New.star_inequality` | 14 | New.NumberTheory.PrimeSums.PrimeSumRemainder 9、NumberTheory.ClassField.NumberTheory.Zeros.PrimeError 4、NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces 1 |
+| 5 | `New.star_inequality` | 28303 | `New.Data.mul_totalRemainder_le_of_short_target_family` | 6595 | KeyTheorems.PoincareMap.Data.FillingDataAndTerms 151、KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic 93、KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups 93、KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures 90 ほか |
+| 6 | `New.Data.mul_totalRemainder_le_of_short_target_family` | 21707 | `New.exists_isRegularFamily` | 3659 | AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices 72、New.LowerBound.ComparisonGeometry.ComparisonData 66、New.LowerBound.GridPaths.Paths 63、Representations.DiscreteSeries.Positions.Stationary 60 ほか |
+| 7 | `New.exists_isRegularFamily` | 18047 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 5 | NumberTheory.ProductFormula.PrimePadicIso 3、New.LowerBound.RegularFamily.Statement 2 |
+| 8 | `New.Selmer.exists_mFoldTwist_hasDenominatorsLe` | 18041 | `New.Selmer.denominatorLe_range_goodLift` | 3466 | KeyTheorems.GoodTwists.Selmer.SelmerData 81、AutomorphicTheory.ThetaFunction.CM.Sigma.ThetaSections 66、KeyTheorems.GoodTwists.Selmer.AuxiliaryPrimes 58、NumberTheory.NumberFields.General.NumberTheory.GaussValuation 57 ほか |
+| 9 | `New.Selmer.denominatorLe_range_goodLift` | 14574 | `New.Selmer.denominatorLe_projectionDenominatorValuationBound_of_admissibleData` | 1151 | AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LineStabiliser 82、AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CoprimeFactors 57、Representations.DiscreteSeries.Character.WeylCharacterFormula 46、AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.FibreIntegral 46 ほか |
+| 10 | `New.Selmer.denominatorLe_projectionDenominatorValuationBound_of_admissibleData` | 13422 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData` | 31 | KeyTheorems.GoodTwists.Denominators.DenominatorBound 5、AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge 4、Representations.SchurModule.General.LinearAlgebra.SchurModule.TensorModel 4、Foundations.PowerSeries.General.Algebra.SeriesBounds 4 ほか |
+| 11 | `New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData` | 13390 | `GoodTwists.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 2058 | GaloisRepresentations.PadicHodge.Kisin.Modules 93、GaloisRepresentations.PadicHodge.Kisin.FrameTheorem 81、Representations.FiniteGL.Green.HallAlgebra 74、New.Setting.Sizes.Magnitudes 70 ほか |
+| 12 | `GoodTwists.Selmer.exists_ellVal_le_and_diagOp_mem_ellIntegralForm` | 11331 | `GoodTwists.Selmer.exists_taylorWilesPlaces_hasRootChain` | 923 | KeyTheorems.GoodTwists.AuxiliaryHecke.OnePrime 69、KeyTheorems.GoodTwists.AuxiliaryHecke.TiedTraces 48、KeyTheorems.GoodTwists.Ribet.TiedRows 47、GaloisRepresentations.PadicHodge.Kisin.CrystallineDuality 44 ほか |
 | 13 | `GoodTwists.Selmer.exists_taylorWilesPlaces_hasRootChain` | 10407 | `GoodTwists.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 435 | GaloisRepresentations.Selmer.ClassField.GreenbergWiles.Relations 50、KeyTheorems.GoodTwists.PrimeTriangles.TrianglePrimes 42、KeyTheorems.GoodTwists.PrimeTriangles.MaximalRealGalois 41、KeyTheorems.GoodTwists.PrimeTriangles.KummerMaps 41 ほか |
 | 14 | `GoodTwists.Selmer.exists_eventually_hasRootChain_mostFrobeniiAt` | 9971 | `GoodTwists.Selmer.eventually_exists_hasRootChain` | 27 | GaloisRepresentations.Selmer.GaloisRep.TaylorWiles 12、KeyTheorems.GoodTwists.Denominators.HeckeStrings 5、NumberTheory.CyclotomicTower.ClassField.Global.NormOneCharacters 3、KeyTheorems.GoodTwists.Denominators.TaylorWilesPlaces 2 ほか |
 | 15 | `GoodTwists.Selmer.eventually_exists_hasRootChain` | 9943 | `GoodTwists.Selmer.prod_X_sub_C_dvd_comp_of_hasHeckePolyAt` | 13 | KeyTheorems.GoodTwists.Denominators.HeckeStrings 8、GaloisRepresentations.Selmer.GaloisRep.Main.AllRanks 3、KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses 1、GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules 1 |
@@ -301,7 +301,7 @@
 
 </details>
 
-<details><summary>段 10 `New.Selmer.denominatorLe_projectionDenominatorValuationBound_of_admissibleData` で新しく加わる 34 宣言</summary>
+<details><summary>段 10 `New.Selmer.denominatorLe_projectionDenominatorValuationBound_of_admissibleData` で新しく加わる 31 宣言</summary>
 
 - thm `AutomorphicForm.LevelPlaces.LevelForm.inner_eq_stdClassSum`（AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms）
 - thm `AutomorphicForm.LevelPlaces.LevelForm.norm_nsmul_inner_le_one`（AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge）
@@ -310,10 +310,7 @@
 - thm `AutomorphicForm.weylGramOver_mul_weylRep`（AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge）
 - def `ThetaLift.Selmer.ClearsProjectionAt`（AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators）
 - def `ThetaLift.Selmer.DenominatorLe`（AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators）
-- thm `FormalSeries.exists_eval_ne_zero_on_grid`（Foundations.PowerSeries.General.Algebra.SeriesBounds）
-- thm `FormalSeries.exists_integralGridIndex`（Foundations.PowerSeries.General.Algebra.SeriesBounds）
 - thm `FormalSeries.exists_val_coeff_le_val_eval`（Foundations.PowerSeries.General.Algebra.SeriesBounds）
-- def `FormalSeries.integralEvalPointOfGrid`（Foundations.PowerSeries.General.Algebra.SeriesBounds）
 - def `FormalSeries.valuationNormalizedPolynomial`（Foundations.PowerSeries.General.Algebra.SeriesBounds）
 - thm `FormalSeries.valuationNormalizedPolynomial_spec`（Foundations.PowerSeries.General.Algebra.SeriesBounds）
 - thm `_private.Foundations.PowerSeries.General.Algebra.SeriesBounds.0.val_coeff_le_val_eval_of_isUnit`（Foundations.PowerSeries.General.Algebra.SeriesBounds）

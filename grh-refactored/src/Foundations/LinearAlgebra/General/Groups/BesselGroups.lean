@@ -99,6 +99,46 @@ abbrev Shape.MiddleIndex : Type := 𝔰.κ ⊕ Unit
 plus one point. -/
 abbrev Shape.BesselIndex : Type := SplitIndex 𝔰.ϱ 𝔰.MiddleIndex
 
+namespace Shape
+
+/-- The bijection from κ plus a string of length 2ϱ + 1 to the basis indices
+`MatrixAlgebra.Shape.BesselIndex`: κ goes to the x_i, and the string index a goes to e_a if a < ϱ, to z if
+a = ϱ and to e*_{2ϱ−a} if a > ϱ (e and e* numbered from 0). -/
+def besselIndexEquiv : 𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex where
+  toFun
+    | .inl i => .inr (.inl (.inl i))
+    | .inr a =>
+      if h : a.val < 𝔰.ϱ then .inl ⟨a.val, h⟩
+      else if h_eq : a.val = 𝔰.ϱ then .inr (.inl (.inr ()))
+      else .inr (.inr ⟨2 * 𝔰.ϱ - a.val, by have := a.isLt; omega⟩)
+  invFun
+    | .inl i => .inr ⟨i.val, by have := i.isLt; omega⟩
+    | .inr (.inl (.inl i)) => .inl i
+    | .inr (.inl (.inr _)) => .inr ⟨𝔰.ϱ, by omega⟩
+    | .inr (.inr i) => .inr ⟨2 * 𝔰.ϱ - i.val, by omega⟩
+  left_inv
+    | .inl _ => rfl
+    | .inr a => by
+      have ha := a.isLt
+      dsimp only
+      split_ifs with h_lt h_eq
+      · rfl
+      · simp [Fin.ext_iff, h_eq]
+      · simp only [Sum.inr.injEq, Fin.ext_iff]
+        omega
+  right_inv
+    | .inl i => by simp [i.isLt]
+    | .inr (.inl (.inl _)) => rfl
+    | .inr (.inl (.inr ())) => by simp
+    | .inr (.inr i) => by
+      have hi := i.isLt
+      have h_lt : ¬ 2 * 𝔰.ϱ - i.val < 𝔰.ϱ := by omega
+      have h_eq : 2 * 𝔰.ϱ - i.val ≠ 𝔰.ϱ := by omega
+      simp only [dite_eq_right h_lt, dite_eq_right h_eq, Sum.inr.injEq, Fin.ext_iff]
+      omega
+
+end Shape
+
 /-- The number n = ϱ + 1 of vectors in the frame (e_1, …, e_ϱ, z). -/
 abbrev Shape.n : ℕ := 𝔰.ϱ + 1
 

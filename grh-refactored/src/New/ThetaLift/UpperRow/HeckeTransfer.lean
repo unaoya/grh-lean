@@ -51,8 +51,9 @@ lemma projOn_translateDatum_eq_self {p : ℕ}
   have hl_split : star l ≠ l := hΛ.isSplit hl
   obtain ⟨h_level, h_piM, h_piMBar, h_N⟩ := hΛ.notMem_asIdeal hQ hl
   -- It suffices that `l` and `star l` avoid the level, and that neither is a chosen place.
-  refine D.projOn_translateDatum (D.mem_integralAfter_of_mem_admissibleTranslations
-    hx ?_)
+  rw [translateDatum, UnitaryGroups.Space.heisenbergFinPart_apply_coe]
+  refine P.projOn_finHeisenbergOp_intVacuum_of_integral (D.homX j)
+    (D.mem_integralAfter_of_mem_admissibleTranslations hx ?_)
   simp_all [star_eq_iff_star_eq, IsChosen, l.isPrime.mul_mem_iff_mem_or_mem]
 
 /-- Let `Λ` be a marked set of primes of `E = D.E` above `p`, for the `p`-adic place `ιₚ : ℂ → ℂ_p`,

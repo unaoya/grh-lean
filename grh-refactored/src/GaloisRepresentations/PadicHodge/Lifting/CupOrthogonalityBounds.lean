@@ -452,6 +452,11 @@ lemma FitsWindows.neg_add_le_of_opposite {η b W : ℕ} {ε : ℤˣ} {V V' : Fin
     (hv : v ∈ V) (hv' : v' ∈ V') : -(v + v') ≤ b + W + 2 * η := by
   exact (hV.neg_add_le_max_of_opposite hV' hv hv').trans <| max_le (by omega) (by omega)
 
+/-- The tame cup-product exponent for inertial rank bound `r`, polynomial degree bound
+`degree`, and jump windows of radius `η` and width `width`. -/
+def tameCupExponent (r degree η width : ℕ) : ℕ :=
+  3 * (r ^ 2 * (degree + 1) ^ 2) + 150 * (η + width + 1)
+
 /-- Let `Γ → Gp p = Gal(ℚ̄_p / ℚ_p)` be a surjective open embedding. For each `s` in inertia let
 `K s` be a tame type: it holds for `X ^ e - 1`, with `e` the least common multiple of the
 `p ^ i - 1` for `1 ≤ i ≤ r`, and for a monic polynomial over `ℤ_[p]` of degree at most `N`. A
@@ -472,7 +477,7 @@ lemma hasCupExponent_of_isTameType [TopologicalSpace Γ] (ho : IsOpenEmbedding �
     (hU : ∀ g : O →ₐ[ℤ_[p]] ℂ_[p], FitsWindows η (-ε) b W (U g))
     (hU' : ∀ g : O →ₐ[ℤ_[p]] ℂ_[p], FitsWindows η ε b W (U' g))
     (hp : b + 6 * (W + η) + r ^ 2 * (N + 1) ^ 2 + 2 < p) :
-    HasCupExponent (InClass F K U) L (3 * (r ^ 2 * (N + 1) ^ 2) + 150 * (η + W + 1)) := by
+    HasCupExponent (InClass F K U) L (tameCupExponent r N η W) := by
   -- Take a tame chart `d` of ramification index `e = lcm (p ^ i - 1)`, `1 ≤ i ≤ r`, over which all
   -- lattices of the class become crystalline, and apply `isScaledCupCoboundary_of_killsCokernel`
   -- with `a = 0` and `κ = r ^ 2 * (N + 1) ^ 2`. The three cokernels are killed by `p ^ κ` thanks to

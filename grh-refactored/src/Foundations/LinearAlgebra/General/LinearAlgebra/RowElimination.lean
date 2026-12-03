@@ -103,22 +103,4 @@ lemma exists_finsetOrder {ι : Type*} [DecidableEq ι] (t : Finset ι) :
     obtain ⟨l, hn, ht⟩ := ih
     exact ⟨i :: l, by simpa [← List.mem_toFinset, ht] using And.intro hi hn, by simp [ht]⟩
 
-/-- The computed row operation supplies the original existence conclusion. -/
-lemma exists_rowOp (split : ValuationPairOps R) {i₀ i : n} (hne : i₀ ≠ i) (y : Matrix n k A)
-    (a : k) :
-    ∃ W ∈ intGL n R, (W.val * y) i a = 0 ∧
-      (∀ (r : n) (j : k), r ≠ i₀ → r ≠ i → (W.val * y) r j = y r j) ∧
-      ∀ (r : n) (j : k), y i₀ j = 0 → y i j = 0 → (W.val * y) r j = y r j :=
-  ⟨split.rowOp hne y a, split.rowOp_spec hne y a⟩
-
-/-- The ordered sweep supplies the original conclusion for any finite set of rows. -/
-lemma exists_clearCol (split : ValuationPairOps R) (y : Matrix n k A) (a : k)
-    {i₀ : n} {t : Finset n} (hp : i₀ ∉ t) :
-    ∃ W ∈ intGL n R, (∀ i ∈ t, (W.val * y) i a = 0) ∧
-      ∀ j : k, y i₀ j = 0 → (∀ i ∈ t, y i j = 0) → ∀ r : n, (W.val * y) r j = y r j := by
-  obtain ⟨l, -, ht⟩ := exists_finsetOrder t
-  have hl : i₀ ∉ l := by simpa [← List.mem_toFinset, ht] using hp
-  exact ⟨split.clearCol y a i₀ l, by
-    simpa only [← ht, List.mem_toFinset] using split.clearCol_spec y a l hl⟩
-
 end MatrixAlgebra.ValuationPairOps

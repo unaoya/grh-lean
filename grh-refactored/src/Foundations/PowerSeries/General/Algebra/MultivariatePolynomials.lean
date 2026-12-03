@@ -125,28 +125,6 @@ private lemma FormalSeries.coeff_translate_eq_of_sub_mem_jet {K ι : Type} [Fiel
   have h_jet := FormalSeries.coeff_translate_eq_zero_of_mem_vanishingIdeal_pow hp hγ
   simpa [localJetPolynomial, bind₁_bind₁, coeff_sum, sub_eq_zero] using h_jet
 
-/-- Assemble the prescribed jets using supplied polynomial representatives of the CRT idempotents. -/
-noncomputable def FormalSeries.assembleJets {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
-    (z : S → ι → K) {Γ : Finset (ι →₀ ℕ)} (y : S × Γ → K)
-    (e : S → MvPolynomial ι K) : MvPolynomial ι K :=
-  ∑ t, e t * localJetPolynomial (z t) (fun γ ↦ y (t, γ))
-
-/-- At each point the polynomial has the requested jet. -/
-lemma FormalSeries.assembleJets_spec {K ι S : Type} [Field K] [Fintype ι] [Fintype S]
-    (z : S → ι → K) {d : ℕ} {Γ : Finset (ι →₀ ℕ)}
-    (hΓ : ∀ γ ∈ Γ, γ.degree < d) (y : S × Γ → K)
-    (e : S → MvPolynomial ι K) [DecidableEq S]
-    (he : ∀ u t, e u - (if u = t then 1 else 0) ∈ vanishingIdeal K {z t} ^ d)
-    (t : S) (γ : Γ) :
-    (bind₁ (X + C ∘ z t) (assembleJets z y e)).coeff γ = y (t, γ) := by
-  let q (u : S) := localJetPolynomial (z u) (fun α ↦ y (u, α))
-  have h_sum : (∑ u, (e u - (if u = t then 1 else 0)) * q u) ∈
-      vanishingIdeal K {z t} ^ d :=
-    Submodule.sum_mem _ fun u _ ↦ Ideal.mul_mem_right _ _ (he u t)
-  have hp : assembleJets z y e - q t ∈ vanishingIdeal K {z t} ^ d := by
-    simpa [assembleJets, q, sub_mul, Finset.sum_sub_distrib, ite_mul] using h_sum
-  exact coeff_translate_eq_of_sub_mem_jet hp γ (hΓ γ γ.property)
-
 /-- Chinese remainder theorem for jets: at finitely many distinct points `z t`, the coefficients
 of degree below `d` after translation to the origin can be prescribed arbitrarily. -/
 lemma FormalSeries.exists_forall_coeff_translate_eq {K ι S : Type} [Field K] [Fintype ι] [Fintype S]

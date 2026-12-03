@@ -21,8 +21,8 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 48。フォルダ�
 
 | よく使う Lib の定理 | 場所 | 使う New の宣言の数 |
 |---|---:|---:|
-| `SchurModule.sqrt_weylNormSq_le_of_dual` | Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix:642 | 1 |
-| `ThetaLift.dotProduct_schurJet_mulVec` | AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:228 | 1 |
+| `SchurModule.sqrt_weylNormSq_le_of_dual` | Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix:630 | 1 |
+| `ThetaLift.dotProduct_schurJet_mulVec` | AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:262 | 1 |
 | `CyclotomicTower.Parameters.norm_jet_le_of_isVacuumCombination` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:198 | 1 |
 | `CyclotomicTower.Parameters.hasConjugateGrowth_schurCoeffPoly` | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:302 | 1 |
 

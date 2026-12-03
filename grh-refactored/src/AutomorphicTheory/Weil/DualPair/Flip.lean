@@ -190,7 +190,7 @@ lemma flipCoords_map_omega (hc : star (c : 𝔸f E) * c = -1) (V : Space E a t) 
 /-- The opposite space of the space V with matrix J and point x: it has matrix −J and the opposite
 signs. Its point is x scaled by the idele (1, ūᾱ/α), where u = `UnitaryGroups.Weil.normNegOne` is a fixed
 unit of Ô with ūu = −1. -/
-@[simps -isSimp]
+@[simps -isSimp x]
 def Seesaw.flipSpace : Space E a (-t) where
   J := -V.J
   x := .scalar a (star (flipIdele normNegOne 1)) * V.x

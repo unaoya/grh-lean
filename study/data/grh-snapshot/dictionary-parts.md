@@ -51,25 +51,25 @@ A と B を両方外すと：New 0、Lib 2 減る（主な Lib：AutomorphicTheo
 
 直接使う宣言（2）：`CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot`（AutomorphicTheory.ThetaFunction.JetNormalForm）、`CyclotomicTower.Parameters.norm_jet_jetSeries_le_one`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds）
 
-辞書に依存する宣言の数（逆向きの閉包）：91（New 83）。
+辞書に依存する宣言の数（逆向きの閉包）：85（New 77）。
 
 | モジュール | 依存する宣言 |
 |---|---:|
 | New.ThetaLift.PairLifts.AlgebraicPartIntegrality | 10 |
-| New.LowerBound.ComparisonOperators.OperatorHeight | 6 |
 | Main | 5 |
 | New.LowerBound.RegularFamily.Twisting.ClassSums | 4 |
+| New.LowerBound.ComparisonOperators.OperatorHeight | 4 |
 | New.ThetaLift.Kernels.DefiniteKernelSize | 4 |
 | New.OneSidedBound | 4 |
 | New.LowerBound.HeckeValues.TestFormPairings | 4 |
-| New.LowerBound.AuxiliaryForms.SpanningForms | 3 |
-| New.LowerBound.ComparisonOperators.GluingMaps | 3 |
-| New.UpperBound.Divisibility.RestrictedChainValuation | 3 |
 | New.LowerBound.ComparisonOperators.FirstFactorPairings | 3 |
 | New.LowerBound.ComparisonOperators.GluingMapBounds | 3 |
+| New.LowerBound.ChainVolumeBounds | 3 |
 | New.LowerBound.RegularFamily.Twisting.LValueSystems | 2 |
-| New.UpperBound.Divisibility.ExceptionalPrimes.ValuationAtNonSplitPrimes | 2 |
+| New.LowerBound.ComparisonOperators.GluingMaps | 2 |
 | New.LowerBound.AuxiliaryForms.LastPathBounds | 2 |
+| New.LowerBound.RegularFamily.Twisting.TwistingTheorem | 2 |
+| New.UpperBound.Divisibility.LevelPrime.LevelPrimeLiftValuation | 2 |
 
 直接の利用者を使う宣言：
 

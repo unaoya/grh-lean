@@ -79,6 +79,35 @@ lemma isTameGeneratorFor_conjGal_inv {E : Type} [Field E]
       simp [← map_cyclotomicCharMod_mul, isComplexConj_cmConj.cyclotomicCharMod_eq_neg_one]
     rw [h_back, ← neg_sub, ← map_sub, hδr, h_inv, neg_neg]
 
+end Selmer
+end GoodTwists
+
+namespace Selmer.SplitPrime
+
+/-- Conjugate the prime, place and Frobenius, and take the conjugate inverse of the normalised tame
+generator. The conjugate Frobenius must still belong to the prescribed subgroup `U`. -/
+@[simps]
+def conjugateCM {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+    {m : ℕ} [NeZero m] {U : OpenNormalSubgroup Gal(Ω/E)} (Q : SplitPrime m U)
+    (h_frob : conjGal Q.frob ∈ U) : SplitPrime m U where
+  prime := star Q.prime
+  place := conjPlace Q.place
+  isPlaceOver := Q.isPlaceOver.conjPlace_star
+  frob := conjGal Q.frob
+  isFrob := by simpa using Q.isFrob.conjPlace_conjGal
+  frob_mem := h_frob
+  tameGenerator := (conjGal Q.tameGenerator)⁻¹
+  isTameGeneratorFor := GoodTwists.Selmer.isTameGeneratorFor_conjGal_inv Q.isPlaceOver
+    Q.isTameGeneratorFor
+
+end Selmer.SplitPrime
+
+namespace GoodTwists
+namespace Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer Selmer
+
+open Module Matrix.Module Finset Subgroup commutatorElement
+
 lemma characterModule_add_apply {X : Type*} [AddCommGroup X] (f f' : CharacterModule X) (u : X) :
     (f + f') u = f u + f' u := rfl
 
@@ -97,6 +126,19 @@ lemma characterModule_eq_zero_of_span {O X : Type*} [CommRing O] [AddCommGroup X
     | add u u' _ _ hu hu' => simp [hu, hu']
     | smul r u _ hu => simp [smul_smul, hu]
   exact DFunLike.ext f 0 fun u ↦ by simpa [characterModule_zero_apply] using h_all u 1
+
+/-- The character `t ↦ y h' (t • z h) - y (σ h) (t • z (σ h'))` of the coefficient
+ring, formed by subtracting the pairing after applying `σ` and swapping the two arguments. -/
+def conjugateSwapCharacterPairing {G O X : Type*}
+    [CommRing O] [AddCommGroup X] [Module O X]
+    (σ : G → G) (z : G → X) (y : G → CharacterModule X) (h h' : G) :
+    O →+ AddCircle (1 : ℚ) where
+  toFun t := y h' (t • z h) - y (σ h) (t • z (σ h'))
+  map_zero' := by simp
+  map_add' := by
+    intro t s
+    simp only [add_smul, map_add]
+    abel
 
 namespace SelmerDatum
 
@@ -269,22 +311,11 @@ lemma exists_apply_pair_eq_nsmul (hN : M < N) (ha : a ∣ p ^ M) {P : FinPlace E
   exact ⟨k, Prod.ext_iff.1 hk⟩
 
 /-- The form `Ψ(h, h') = ⟨z(h), y(h')⟩ - ⟨z(h'^c), y(h^c)⟩` attached to functions `z` and `y` on the
-Galois group with values in `(O / a) ^ n` and in its character module. The pairing `⟨u, f⟩` is the
-character `t ↦ f (t • u)` of `O`; this is the value of `Ψ(h, h')` at `t`. -/
+Galois group with values in `(O / a) ^ n` and in its character module. Its value at `t` is
+`conjugateSwapCharacterPairing conjGal z y h h' t`. -/
 def mirrorForm (z : Gal(Ω/E) → n → QuotSpan a) (y : Gal(Ω/E) → CharacterModule (n → QuotSpan a))
     (t : O) (h h' : Gal(Ω/E)) : AddCircle (1 : ℚ) :=
   y h' (t • z h) - y (conjGal h) (t • z (conjGal h'))
-
-open scoped Classical in
-/-- The functions `z` with `ev_φ z ∈ ev_γ (Sel^𝔮(J))` modulo `a`. Here `𝔮 = P` is a new prime with
-Frobenius element `φ = l.frob` and tame generator `γ = l.tameGenerator`, `ev_g` (`evalConjPair g`)
-takes the values at `g` and `g^{-c}`, and `Sel^𝔮(J)` is the tied Selmer group with ramification also
-allowed at `𝔮, 𝔮̄`. -/
-abbrev frobInTameImage (J : Finset (FinPlace E))
-    (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) (i : ι) (a : O) (P : FinPlace E)
-    (l : AuxPrimeData E (p ^ N)) : Submodule O (Gal(Ω/E) → n → QuotSpan a) :=
-  ((T.tiedSelmer (insert P J) J x i a).map (evalConjPair l.tameGenerator)).comap
-    (evalConjPair l.frob)
 
 section Steps
 
@@ -348,9 +379,10 @@ lemma eq_zero_of_mem_dualSelmer_of_forall_sahGroup {hp : IsTiedPrimes p S₀ V W
           simp [T.cyclotomicChar_γ]
     -- So `y(g)` kills the image of `γ_* - 1`, which is all of `(O / a) ^ n`.
     refine DFunLike.ext _ _ fun b ↦ ?_
-    obtain ⟨m, rfl⟩ : ∃ m : n → QuotSpan a, T.ρ T.γ • m - m = b :=
-      T.bijective_γ_smul_sub.surjective b
-    rw [map_sub, h_val, sub_self, Pi.zero_apply, characterModule_zero_apply]
+    let m := T.rhoGammaSubOneEquiv.symm b
+    have hm : T.ρ T.γ • m - m = b :=
+      (T.rhoGammaSubOneEquiv_apply m).symm.trans (T.rhoGammaSubOneEquiv.apply_symm_apply b)
+    rw [← hm, map_sub, h_val, sub_self, Pi.zero_apply, characterModule_zero_apply]
   · exact hy.eq_zero_of_notMem g hg
 
 /-! ### First step: `Ψ(h, h) = 0` -/
@@ -385,11 +417,7 @@ lemma dualSelmer_frob_add_conj_frob_eq_zero {hp : IsTiedPrimes p S₀ V W N P₀
   let splitPrime : SplitPrime (p ^ N) (T.reductionKer M N) :=
     { prime := P, place := l.place, isPlaceOver := hP_data.isPlaceOver, frob := l.frob
       isFrob := hP_data.isFrob, frob_mem := hφ, tameGenerator := δ, isTameGeneratorFor := hδ }
-  let conjSplitPrime : SplitPrime (p ^ N) (T.reductionKer M N) :=
-    { prime := star P, place := conjPlace l.place, isPlaceOver := hP_data.isPlaceOver.conjPlace_star
-      frob := conjGal l.frob, isFrob := by simpa using hP_data.isFrob.conjPlace_conjGal
-      frob_mem := hφ_conj, tameGenerator := (conjGal δ)⁻¹
-      isTameGeneratorFor := isTameGeneratorFor_conjGal_inv hP_data.isPlaceOver hδ }
+  let conjSplitPrime := splitPrime.conjugateCM hφ_conj
   have h_ram : (unionWithConj T.places ((insert P J).erase P₀) : Set (FinPlace E)) ⊆
       unionWithConj T.places (J.erase P₀) ∪ Set.range fun j : Fin 2 ↦ (![splitPrime, conjSplitPrime] j).prime := by
     intro v hv
@@ -458,9 +486,8 @@ lemma mirrorForm_self_eq_zero {hp : IsTiedPrimes p S₀ V W N P₀ J x}
             l.frob ∈ T.reductionKerInfConj M N :=
     T.exists_isNewAuxiliaryPrime hp hV hh R h_near
   -- By hypothesis some `z'` has `z'(γ) = z(φ)` and `z'(γ^{-c}) = z(φ^{-c}) = -z(φ^c)`.
-  obtain ⟨z', hz', h_ev⟩ : ∃ z' ∈ T.tiedSelmer (insert P J) J x i a,
-      evalConjPair (O := O) l.tameGenerator z' = evalConjPair (O := O) l.frob z :=
-    hz_frobInTameImage P l hl
+  obtain ⟨z', hz', h_ev⟩ :=
+    (T.mem_frobInTameImage_iff).1 (hz_frobInTameImage P l hl)
   have h_val (b : Bool) : z' (idOrConjInv b l.tameGenerator) = z (idOrConjInv b l.frob) :=
     funext fun j ↦ by simpa only [evalConjPair_apply] using congrFun h_ev (b, j)
   have h_γ : z' l.tameGenerator = z l.frob := h_val true
@@ -475,6 +502,16 @@ lemma mirrorForm_self_eq_zero {hp : IsTiedPrimes p S₀ V W N P₀ J x}
     _ = 0 := dualSelmer_frob_add_conj_frob_eq_zero hy hl hPR hPR' hφ hφ_conj hz' t
 
 /-! ### Second step: `Ψ = 0` -/
+
+private lemma add_swap_eq_zero_of_biadditive_diagonal
+    {G A : Type*} [Semigroup G] [AddCommMonoid A] (f : G → G → A)
+    (h_left : ∀ x y z, f (x * y) z = f x z + f y z)
+    (h_right : ∀ x y z, f x (y * z) = f x y + f x z)
+    (h_diag : ∀ x, f x x = 0) (x y : G) : f x y + f y x = 0 := by
+  calc
+    f x y + f y x = f (x * y) (x * y) := by
+      rw [h_left, h_right, h_right, h_diag x, h_diag y, zero_add, add_zero]
+    _ = 0 := h_diag (x * y)
 
 /-- Let `y` lie in the dual Selmer group and `z` in the tied Selmer group. Suppose that at every new
 auxiliary prime `P` for datum `i` the values of `z` at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of
@@ -494,16 +531,21 @@ lemma mirrorForm_add_swap_eq_zero {hp : IsTiedPrimes p S₀ V W N P₀ J x}
   have hz_mul {g : Gal(Ω/E)} (hg : g ∈ T.reductionKer M N) (g' : Gal(Ω/E)) :
       z (g * g') = z g + z g' := by
     rw [(mem_selmerModule_iff.1 hz).1, T.smul_eq_self_of_mem_reductionKer ha hg]
-  obtain ⟨hU, hU_conj⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) hh
-  obtain ⟨hU', hU'_conj⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) hh'
-  -- `Ψ` is biadditive on `H` and vanishes on the diagonal.
-  have h_expand : mirrorForm z y t (h * h') (h * h') =
-      mirrorForm z y t h h + mirrorForm z y t h' h' +
-        (mirrorForm z y t h h' + mirrorForm z y t h' h) := by
-    simp only [mirrorForm, map_mul, hz_mul hU, hz_mul hU_conj, hy.map_mul _ hU _ hU',
-      hy.map_mul _ hU_conj _ hU'_conj, smul_add, map_add, characterModule_add_apply]
+  let Ψ (x y' : T.sahGroup) := mirrorForm z y t x y'
+  have h_left (x x' v : T.sahGroup) : Ψ (x * x') v = Ψ x v + Ψ x' v := by
+    obtain ⟨hx, hx_conj⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) x.property
+    obtain ⟨-, hx'_conj⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) x'.property
+    simp only [Ψ, Subgroup.coe_mul, mirrorForm, map_mul, hz_mul hx,
+      hy.map_mul _ hx_conj _ hx'_conj, smul_add, map_add, characterModule_add_apply]
     abel
-  simpa [mirrorForm_self_eq_zero hy hz hz_frobInTameImage t, hh, hh', mul_mem] using h_expand.symm
+  have h_right (v x x' : T.sahGroup) : Ψ v (x * x') = Ψ v x + Ψ v x' := by
+    obtain ⟨hx, hx_conj⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) x.property
+    obtain ⟨hx', -⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) x'.property
+    simp only [Ψ, Subgroup.coe_mul, mirrorForm, map_mul, hz_mul hx_conj,
+      hy.map_mul _ hx _ hx', smul_add, map_add, characterModule_add_apply]
+    abel
+  exact add_swap_eq_zero_of_biadditive_diagonal Ψ h_left h_right
+    (fun x ↦ mirrorForm_self_eq_zero hy hz hz_frobInTameImage t x.property) ⟨h, hh⟩ ⟨h', hh'⟩
 
 /-- Let `y` lie in the dual Selmer group, let `z` be a cocycle with values in `T / a`, and let
 `h, h^c` lie in `U`. In the form `Ψ_t(h, h') = y(h')(t z(h)) - y(h^c)(t z(h'^c))`, conjugating the
@@ -558,6 +600,17 @@ lemma mirrorForm_conj_γ_right {hp : IsTiedPrimes p S₀ V W N P₀ J x}
         rw [mirrorForm, mul_smul, mul_comm T.ζ, mul_smul]
     _ = mirrorForm z y t h' h := by rw [hy_conj, hz_conj, mirrorForm]
 
+private lemma addHom_apply_eq_zero_of_mul_invariant
+    {R A : Type*} [CommRing R] [AddCommGroup A] (f : R →+ A)
+    {u : R} (hu : IsUnit (u - 1)) (h_invariant : ∀ s, f (u * s) = f s) (t : R) : f t = 0 := by
+  let inverse : R := ↑(hu.unit⁻¹)
+  have h_inverse : (u - 1) * inverse = 1 := by
+    rw [← hu.unit_spec]
+    exact Units.mul_inv hu.unit
+  let s := inverse * t
+  have ht : (u - 1) * s = t := by simp only [s, ← mul_assoc, h_inverse, one_mul]
+  rw [← ht, sub_mul, one_mul, map_sub, h_invariant, sub_self]
+
 /-- Let `y` lie in the dual Selmer group and `z` in the tied Selmer group. Suppose that at every new
 auxiliary prime `P` for datum `i` the values of `z` at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of
 a member of the tied Selmer group with ramification also allowed at `P, P̄` (`frobInTameImage`);
@@ -575,23 +628,66 @@ lemma mirrorForm_eq_zero {hp : IsTiedPrimes p S₀ V W N P₀ J x}
     mirrorForm z y t h h' = 0 := by
   have hz_coc := (mem_selmerModule_iff.1 hz).1
   obtain ⟨hU, hU_conj⟩ := T.sahGroup_le_reductionKerInfConj (M := M) (N := N) hh
-  -- Subtract antisymmetry at `h, h'` from antisymmetry at `γ_* h γ_*⁻¹, h'`, where `γ_* = T.γ`
-  -- acts by the scalar `ζ_* = T.ζ`; this suffices as `ζ_* ^ 2 - 1` is a unit.
-  obtain ⟨s, rfl⟩ : T.ζ ^ 2 - 1 ∣ t := T.isUnit_sq_sub_one.dvd
+  let pairing : O →+ AddCircle (1 : ℚ) := conjugateSwapCharacterPairing conjGal z y h h'
+  refine addHom_apply_eq_zero_of_mul_invariant pairing T.isUnit_sq_sub_one ?_ t
+  intro s
   have h_swap : mirrorForm z y s h h' + mirrorForm z y s h' h = 0 :=
     mirrorForm_add_swap_eq_zero hy hz hz_frobInTameImage s hh hh'
   have h_swap_conj : mirrorForm z y (T.ζ * (T.ζ * s)) h h' + mirrorForm z y s h' h = 0 := by
-    simpa [mirrorForm_conj_γ_left hy hz_coc _ hU hU_conj,
+    simpa only [mirrorForm_conj_γ_left hy hz_coc _ hU hU_conj,
       mirrorForm_conj_γ_right hy hz_coc s hU hU_conj] using
       mirrorForm_add_swap_eq_zero hy hz hz_frobInTameImage (T.ζ * s)
         (Normal.conj_mem inferInstance h hh T.γ) hh'
-  calc mirrorForm z y ((T.ζ ^ 2 - 1) * s) h h'
-      = mirrorForm z y (T.ζ * (T.ζ * s)) h h' - mirrorForm z y s h h' := by
-        simp only [mirrorForm, sub_mul, one_mul, sub_smul, map_sub, sq, mul_assoc]
-        abel
-    _ = 0 := by linear_combination (norm := abel) h_swap_conj - h_swap
+  rw [sq, mul_assoc]
+  exact add_right_cancel (h_swap_conj.trans h_swap.symm)
 
 /-! ### Third step: the map `η` -/
+
+variable (T) in
+/-- The linear combination of the values of `z` on the commutator subgroup. -/
+def sahSpanMap (z : Gal(Ω/E) → n → QuotSpan a) :
+    (T.sahGroup →₀ O) →ₗ[O] n → QuotSpan a :=
+  Finsupp.linearCombination O fun h : T.sahGroup ↦ z h
+
+variable (T) in
+/-- The linear combination of the character values of `y` on the conjugates of the same elements. -/
+def sahConjugateCharacterMap (y : Gal(Ω/E) → CharacterModule (n → QuotSpan a)) :
+    (T.sahGroup →₀ O) →ₗ[O] CharacterModule (n → QuotSpan a) :=
+  Finsupp.linearCombination O fun h : T.sahGroup ↦ y (conjGal h)
+
+private lemma sahSpanMap_surjective {z : Gal(Ω/E) → n → QuotSpan a}
+    (hz_span : Submodule.span O (z '' T.sahGroup) = ⊤) : Function.Surjective (T.sahSpanMap z) := by
+  simpa [← LinearMap.range_eq_top, sahSpanMap, Finsupp.range_linearCombination,
+    Set.image_eq_range] using hz_span
+
+private lemma sahSpanMap_ker_le_conjugateCharacterMap_ker {hp : IsTiedPrimes p S₀ V W N P₀ J x}
+    {hV : ∀ g : Gal(Ω/E), V i g ↔ reduceModPow p M T.ρ g = 1} {hN : M < N} {ha : a ∣ p ^ M}
+    {A : ∀ v : FinPlace E, {A : ClosurePlace // IsPlaceOver A v}} {R : Finset (FinPlace E)}
+    {y : Gal(Ω/E) → CharacterModule (n → QuotSpan a)} {z : Gal(Ω/E) → n → QuotSpan a}
+    (hy : y ∈ T.dualSelmer hp hV hN ha A R) (hz : z ∈ T.tiedSelmer J J x i a)
+    (hz_frobInTameImage : ∀ (P : FinPlace E) (l : AuxPrimeData E (p ^ N)),
+      IsNewAuxiliaryPrime p V S₀ J P₀ x i P l →
+      z ∈ T.frobInTameImage J x i a P l)
+    (hz_span : Submodule.span O (z '' T.sahGroup) = ⊤) :
+    LinearMap.ker (T.sahSpanMap z) ≤ LinearMap.ker (T.sahConjugateCharacterMap y) := by
+  let π := T.sahSpanMap z
+  let θ := T.sahConjugateCharacterMap y
+  -- The vanishing of `mirrorForm` on `H × H`, extended linearly in the first argument.
+  have h_pair (α : T.sahGroup →₀ O) (t : O) {h' : Gal(Ω/E)} (hh' : h' ∈ T.sahGroup) :
+      θ α (t • z (conjGal h')) = y h' (t • π α) := by
+    induction α using Finsupp.induction_linear with
+    | zero => simp [characterModule_zero_apply]
+    | add α β hα hβ => simp [characterModule_add_apply, hα, hβ]
+    | single h s =>
+      have h_form := mirrorForm_eq_zero hy hz hz_frobInTameImage (t * s) h.property hh'
+      rw [mirrorForm, sub_eq_zero] at h_form
+      simpa [π, θ, sahSpanMap, sahConjugateCharacterMap, smul_smul, mul_comm s] using h_form.symm
+  -- The conjugates of the elements in the commutator subgroup run over the same subgroup.
+  intro α hα
+  refine characterModule_eq_zero_of_span hz_span ?_
+  rintro t _ ⟨h', hh', rfl⟩
+  have h_zero : π α = 0 := LinearMap.mem_ker.1 hα
+  simpa [h_zero] using h_pair α t (conjGal_mem_sahGroup hh')
 
 /-- Let `y` lie in the dual Selmer group and `z` in the tied Selmer group. Suppose that at every new
 auxiliary prime `P` for datum `i` the values of `z` at `φ, φ^{-c}` are the values at `γ, γ^{-c}` of
@@ -609,31 +705,9 @@ noncomputable def conjugateDualSelmerMap {hp : IsTiedPrimes p S₀ V W N P₀ J 
       z ∈ T.frobInTameImage J x i a P l)
     (hz_span : Submodule.span O (z '' T.sahGroup) = ⊤) :
     (n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a) :=
-  let π : (T.sahGroup →₀ O) →ₗ[O] n → QuotSpan a :=
-    Finsupp.linearCombination O fun h : T.sahGroup ↦ z h
-  let θ : (T.sahGroup →₀ O) →ₗ[O] CharacterModule (n → QuotSpan a) :=
-    Finsupp.linearCombination O fun h : T.sahGroup ↦ y (conjGal h)
-  have hπ : Function.Surjective π := by
-    simpa [← LinearMap.range_eq_top, π, Finsupp.range_linearCombination, Set.image_eq_range] using
-      hz_span
-  -- The vanishing of `mirrorForm` on `H × H`, extended linearly in the first argument.
-  have h_pair (α : T.sahGroup →₀ O) (t : O) {h' : Gal(Ω/E)} (hh' : h' ∈ T.sahGroup) :
-      θ α (t • z (conjGal h')) = y h' (t • π α) := by
-    induction α using Finsupp.induction_linear with
-    | zero => simp [characterModule_zero_apply]
-    | add α β hα hβ => simp [characterModule_add_apply, hα, hβ]
-    | single h s =>
-      have h_form := mirrorForm_eq_zero hy hz hz_frobInTameImage (t * s) h.property hh'
-      rw [mirrorForm, sub_eq_zero] at h_form
-      simpa [π, θ, smul_smul, mul_comm s] using h_form.symm
-  -- If `π α = 0`, then `θ α` kills all multiples of the `z(h'^c)`, and these span.
-  have h_ker : LinearMap.ker π ≤ LinearMap.ker θ := by
-    intro α hα
-    refine characterModule_eq_zero_of_span hz_span ?_
-    rintro t _ ⟨h', hh', rfl⟩
-    simpa [LinearMap.mem_ker.1 hα] using h_pair α t (conjGal_mem_sahGroup hh')
-  -- So `θ` factors through the surjection `π`.
-  (LinearMap.ker π).liftQ θ h_ker ∘ₗ (π.quotKerEquivOfSurjective hπ).symm.toLinearMap
+  (T.sahSpanMap z).liftOfSurjective (by exact sahSpanMap_surjective hz_span)
+    ⟨T.sahConjugateCharacterMap y, by
+      exact sahSpanMap_ker_le_conjugateCharacterMap_ker hy hz hz_frobInTameImage hz_span⟩
 
 /-- The map `η = conjugateDualSelmerMap …` satisfies `η (z h) = y (conjGal h)` on
 `T.sahGroup`. -/
@@ -648,35 +722,11 @@ lemma conjugateDualSelmerMap_spec {hp : IsTiedPrimes p S₀ V W N P₀ J x}
     (hz_span : Submodule.span O (z '' T.sahGroup) = ⊤) :
     let η := conjugateDualSelmerMap hy hz hz_frobInTameImage hz_span
     ∀ h ∈ T.sahGroup, η (z h) = y (conjGal h) := by
-  let π : (T.sahGroup →₀ O) →ₗ[O] n → QuotSpan a :=
-    Finsupp.linearCombination O fun h : T.sahGroup ↦ z h
-  let θ : (T.sahGroup →₀ O) →ₗ[O] CharacterModule (n → QuotSpan a) :=
-    Finsupp.linearCombination O fun h : T.sahGroup ↦ y (conjGal h)
-  have hπ : Function.Surjective π := by
-    simpa [← LinearMap.range_eq_top, π, Finsupp.range_linearCombination, Set.image_eq_range] using
-      hz_span
-  -- The vanishing of `mirrorForm` on `H × H`, extended linearly in the first argument.
-  have h_pair (α : T.sahGroup →₀ O) (t : O) {h' : Gal(Ω/E)} (hh' : h' ∈ T.sahGroup) :
-      θ α (t • z (conjGal h')) = y h' (t • π α) := by
-    induction α using Finsupp.induction_linear with
-    | zero => simp [characterModule_zero_apply]
-    | add α β hα hβ => simp [characterModule_add_apply, hα, hβ]
-    | single h s =>
-      have h_form := mirrorForm_eq_zero hy hz hz_frobInTameImage (t * s) h.property hh'
-      rw [mirrorForm, sub_eq_zero] at h_form
-      simpa [π, θ, smul_smul, mul_comm s] using h_form.symm
-  -- If `π α = 0`, then `θ α` kills all multiples of the `z(h'^c)`, and these span.
-  have h_ker : LinearMap.ker π ≤ LinearMap.ker θ := by
-    intro α hα
-    refine characterModule_eq_zero_of_span hz_span ?_
-    rintro t _ ⟨h', hh', rfl⟩
-    simpa [LinearMap.mem_ker.1 hα] using h_pair α t (conjGal_mem_sahGroup hh')
-  -- So `θ` factors through the surjection `π`.
-  let η : (n → QuotSpan a) →ₗ[O] CharacterModule (n → QuotSpan a) :=
-    (LinearMap.ker π).liftQ θ h_ker ∘ₗ (π.quotKerEquivOfSurjective hπ).symm.toLinearMap
-  have hη (α : T.sahGroup →₀ O) : η (π α) = θ α := by simp [η]
-  change ∀ h ∈ T.sahGroup, η (z h) = y (conjGal h)
-  exact fun h hh ↦ by simpa [π, θ] using hη (Finsupp.single ⟨h, hh⟩ 1)
+  intro η h hh
+  have h_value := LinearMap.equivOfSurjective_apply (sahSpanMap_surjective hz_span)
+    (sahSpanMap_ker_le_conjugateCharacterMap_ker hy hz hz_frobInTameImage hz_span)
+    (m := Finsupp.single ⟨h, hh⟩ 1)
+  simpa [η, conjugateDualSelmerMap, sahSpanMap, sahConjugateCharacterMap] using h_value
 
 /-- Let `y` lie in the dual Selmer group, let `z` be a cocycle such that `z(H)` spans `(O / a) ^ n`,
 and let `η` be linear with `η(z(h)) = y(h^c)` on `H`. Then `η` lies in `conjDualHom p T.ρ a`: it

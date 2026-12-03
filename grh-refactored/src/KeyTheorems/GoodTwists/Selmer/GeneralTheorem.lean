@@ -167,6 +167,20 @@ lemma ellVal_map_sub_one_le_of_isTameGenerator {ψ : Gal(Ω/E) →* PadicAlgCl p
   rw [ha]
   exact Period.norm_pow_sub_one_le_norm_sub_one h_fin.norm_eq_one.le a
 
+omit [NumberField.IsCMField E] in
+/-- For a finite-order character of order prime to the residue characteristic, a tame generator
+attains the minimum valuation of `ψ g - 1` on inertia above the place. -/
+lemma ellVal_map_sub_one_eq_iInf_inertiaAbove {ψ : Gal(Ω/E) →* PadicAlgCl p}
+    (hψ : IsLocallyConstant ψ) {q : ℕ} (hq_pos : 0 < q) (hq : ψ ^ q = 1)
+    {w : FinPlace E} {A : ClosurePlace} (hA : IsPlaceOver A w) (hqA : A.valuation q = 1)
+    {γ : inertiaGroup Gal(Ω/E) A} (hγ : IsTameGenerator γ) :
+    ellVal (ψ γ - 1) = ⨅ g : inertiaAbove {w}, ellVal (ψ g - 1) := by
+  apply le_antisymm
+  · exact le_iInf fun g : inertiaAbove {w} ↦
+      ellVal_map_sub_one_le_of_isTameGenerator hψ hq_pos hq hA hqA hγ g.property
+  · let g : inertiaAbove {w} := ⟨γ, ⟨w, rfl, A, hA, γ.property⟩⟩
+    exact iInf_le (fun u : inertiaAbove {w} ↦ ellVal (ψ u - 1)) g
+
 /-- Evaluation at `x` of `P` with `f j` put for the variable `j` is evaluation of `P` at the values
 of the `f j` at `x`. -/
 lemma eval_aeval {σ R : Type*} [CommSemiring R] (x : σ → R) (f : σ → MvPolynomial σ R)
@@ -244,7 +258,8 @@ lemma isFromU1_twist (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N =
   isFromU1_pointChar hζ fun v _ ↦ (X.isFromU1_primeChar v).mono (by simp)
 
 open scoped Classical in
-/-- The generator of the twist at `v`, or its inverse conjugate at `star v`. -/
+/-- The inertia element of `X` at `v` when `w = v`, and its inverse conjugate otherwise.
+The inertia and character-value specification applies for `w = v` or `w = star v`. -/
 noncomputable def twistInertiaElement (v : X.auxPrimes) (w : FinPlace E) : Gal(Ω/E) :=
   if w = v.val then X.inertiaElement v else idOrConjInv false (X.inertiaElement v)
 
@@ -287,8 +302,8 @@ lemma twistInertiaElement_spec (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p)
 `Gal(Ω/E)` to `ℤ / p ^ N`, one for each prime `u` of `X.auxPrimes`. Let `ζ u` be `p ^ N`-th roots of
 unity and `ψ = X.twist hζ = ∏ (ζ u) ^ λ_u`. Let `S₀` contain the places above `p`, let `v` be an
 auxiliary prime and `w` be `v` or its conjugate. For a generator `γ` of tame inertia at a place `A`
-of `Ω` above `w`, the valuation of `ψ γ - 1` is at most that of `ζ v - 1`, since `ζ v` is a power of
-`ψ γ`. -/
+of `Ω` above `w`, the valuation of `ψ γ - 1` is at most that of `ζ v - 1` by comparison with an
+inertia element on which `ψ` takes the value `ζ v`. -/
 lemma ellVal_twist_tameGenerator_sub_one_le
     (hζ : ∀ v : X.auxPrimes, (ζ v : PadicAlgCl p) ^ p ^ N = 1)
     (hS₀ : placesDividing E p ⊆ S₀) (v : X.auxPrimes) {w : FinPlace E}
@@ -300,10 +315,17 @@ lemma ellVal_twist_tameGenerator_sub_one_le
     obtain rfl | rfl := hw
     exacts [fun hvℓ ↦ hv (hS₀ hvℓ), fun hvℓ ↦ hv_star (hS₀ hvℓ)]
   obtain ⟨hg, h_value⟩ := X.twistInertiaElement_spec hζ v hw
-  have h_le := ellVal_map_sub_one_le_of_isTameGenerator
-    (X.isFromU1_twist hζ).isLocallyConstant (NeZero.pos (p ^ N))
-    (X.twist_pow_eq_one hζ) hA (by simp [hA.valuation_natCast_eq_one_iff.2 hwℓ]) hγ hg
-  simpa only [h_value, AddSubgroupClass.coe_sub, OneMemClass.coe_one] using h_le
+  have hqA : A.valuation (p ^ N : ℕ) = 1 := by
+    simp [hA.valuation_natCast_eq_one_iff.2 hwℓ]
+  calc
+    ellVal (X.twist hζ γ - 1) = ⨅ g : inertiaAbove {w}, ellVal (X.twist hζ g - 1) :=
+      ellVal_map_sub_one_eq_iInf_inertiaAbove (ψ := X.twist hζ) (q := p ^ N) (γ := γ)
+        (X.isFromU1_twist hζ).isLocallyConstant (NeZero.pos (p ^ N))
+        (X.twist_pow_eq_one hζ) hA hqA hγ
+    _ ≤ ellVal (X.twist hζ (X.twistInertiaElement v w) - 1) :=
+      iInf_le (fun g : inertiaAbove {w} ↦ ellVal (X.twist hζ g - 1)) ⟨_, hg⟩
+    _ = ellVal (ζ v - 1).val := by
+      simp only [h_value, AddSubgroupClass.coe_sub, OneMemClass.coe_one]
 
 open scoped Classical in
 /-- Let `X` be twist polynomials, with a set `X.auxPrimes` of at most `s₀ / 2` auxiliary primes and

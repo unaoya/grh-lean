@@ -2,7 +2,7 @@ module
 
 public import New.LowerBound.GridPaths.PathData
 public import New.LowerBound.Chain.Moduli
-public import New.LowerBound.ComparisonGeometry.GluedLattices
+public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedLattices
 public import New.AutomorphicForm.Levels.TwistLevelContainment
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.StackedDeterminant
 public import New.LowerBound.ComparisonGeometry.ComparisonData
@@ -101,24 +101,6 @@ open Function Matrix Fintype Finset Exchange Rows Ideal Quotient Space Gf LevelP
 
 variable {P : Parameters}
 
-/-- The mean of the indicator of the invertible matrices over a finite ring is the share of
-invertible matrices. -/
-lemma finMean_isUnit_indicator {n R : Type} [Fintype n] [DecidableEq n] [CommRing R] [Fintype R]
-    [DecidablePred fun x : Matrix n n R ↦ IsUnit x] [Fintype (GL n R)] :
-    finMean (fun x : Matrix n n R ↦ if IsUnit x then (1 : ℂ) else 0) =
-      card (GL n R) / card R ^ card n ^ 2 := by
-  simp [finMean, card_congr of.symm, sq, pow_mul, ↓finsum_eq_sum_of_fintype,
-    (card_congr (.ofInjective _ Units.val_injective)).trans (card_subtype IsUnit)]
-
-/-- The edges of a first column in the two grids are disjoint. -/
-lemma disjoint_edges_column {D : Data P} {b : ℕ} (hb : b ≤ D.m) :
-    Disjoint ((GridPath.column hb).edges false) ((GridPath.column hb).edges true) := by
-  rw [disjoint_left]
-  rintro ⟨u, v⟩ h_false h_true
-  have hu_false : u.1 = false := (GridPath.eq_and_le_of_mem_edges h_false).1
-  have hu_true : u.1 = true := (GridPath.eq_and_le_of_mem_edges h_true).1
-  simp [hu_false] at hu_true
-
 /-- Reduction modulo `𝔪₀ = π_M Q` from the residue ring of `𝔪 = 𝔟Q` (`reduceToTriangle ϑ false`, for
 the grid of the `Y`) is a local homomorphism, because the two moduli have the same primes. -/
 instance (D : Data P) (ϑ : D.MFoldTwist) : IsLocalHom (reduceToTriangle ϑ false) where
@@ -127,41 +109,6 @@ instance (D : Data P) (ϑ : D.MFoldTwist) : IsLocalHom (reduceToTriangle ϑ fals
     ((isUnit_mk_pow_iff_isUnit_mk _ (NeZero.ne D.natB)).2 h).map
       (factor (by simp [levelModulus, mul_pow, mul_mono, pow_le_self NeZero.out]))
 
-/-- The ratio of residue-ring sizes at the trivial twist, raised to the dimension of the
-matrix space on `Y j`, namely the square of the dimension of `Y j`. -/
-def triangleLevelFactor (D : Data P) (j : ℕ) : ℂ :=
-  ((card (D.triangleModulus false 1).ResidueRing : ℂ) / card (D.gridModulus 1).ResidueRing) ^
-    card (D.Y j) ^ 2
-
-/-- Let `π_M = D.piM`, let `Q` be the product of the places of a twist `ϑ`, and put `𝔪₀ = π_M Q` and
-`𝔪 = π_M ^ D.natB * Q` (`gridModulus ϑ`). For the space `Y_j` at the node `(false, 0, j)`, the order
-`triangleGLCard false ϑ j` of `GL(Y_j)` modulo `𝔪₀` is `triangleLevelFactor D j` times
-`levelIndex ϑ false 0 j`. -/
-lemma triangleGLCard_eq_mul_levelIndex (D : Data P) (j : ℕ) (ϑ : D.MFoldTwist) :
-    D.triangleGLCard false ϑ j = D.triangleLevelFactor j * levelIndex ϑ false 0 j := by
-  let R₀ : Type := (D.triangleModulus false ϑ).ResidueRing
-  let R : Type := (gridModulus ϑ).ResidueRing
-  have h_index : levelIndex ϑ false 0 j = card (GL (D.Y j) R) :=
-    levelIndex_eq_card_GL_twisted (ϑ := ϑ) j
-  -- The reduction from `𝔪` to `𝔪₀` is onto and local, so it keeps the share of invertible
-  -- matrices, which is the mean of their indicator.
-  have h_share : (D.triangleGLCard false ϑ j : ℂ) / card R₀ ^ card (D.Y j) ^ 2 =
-      card (GL (D.Y j) R) / card R ^ card (D.Y j) ^ 2 := by
-    let π := (reduceToTriangle ϑ false).mapMatrix (m := D.Y j)
-    have h_surj : Surjective (reduceToTriangle ϑ false) := factor_surjective _
-    have h_unit (x : Matrix (D.Y j) (D.Y j) R) : IsUnit (π x) ↔ IsUnit x := by
-      simp [π, isUnit_iff_isUnit_det, ← RingHom.map_det, -RingHom.mapMatrix_apply]
-    calc _ = finMean fun x ↦ if IsUnit (π x) then (1 : ℂ) else 0 :=
-        finMean_isUnit_indicator.symm.trans (finMean_comp_surjective π.toAddMonoidHom
-          h_surj.comp_left.comp_left fun x ↦ if IsUnit x then 1 else 0).symm
-      _ = _ := by simpa only [h_unit] using finMean_isUnit_indicator
-  -- In the ratio of the norms of `𝔪₀` and `𝔪` the factor from the primes of `ϑ` cancels.
-  have h_ratio : (card (D.triangleModulus false 1).ResidueRing / card
-    (D.gridModulus 1).ResidueRing : ℂ) =
-      card R₀ / card R := by simp [R₀, R, card_residueRing_twistModulus, mul_div_mul_right,
-        prod_eq_zero_iff]
-  rw [triangleLevelFactor, h_index, h_ratio, div_pow, div_mul_comm, ← h_share, div_mul_cancel₀ _ (by simp)]
-
 /-- The period of a conjugate form `y` on `Y^j_j` (grid `false`) and a form `φ` on `Ỹ^j_j` (grid
 `true`) at the real point `g` does not change when `y` is translated by a finite adelic point `u` of
 the unitary group and `φ` by the block matrix `diag(u, 1)`. -/
@@ -169,8 +116,8 @@ lemma diagonalPeriodForm_formRep (D : Data P) (ϑ : D.MFoldTwist) {j : ℕ} {hj 
     {g : GInf D.E (D.gridSigns true 0 j j)} (u : Gf D.E (D.GridIndex false j j))
     (y : D.GridForm false j j) (φ : D.GridForm true j j) :
     diagonalPeriodForm ϑ hj g
-        ((D.gridSpace 0 false j j).formRep (D.gridKernel false j j true) u y)
-        ((D.gridSpace 0 true j j).formRep (D.gridKernel true j j true)
+        ((D.gridSpace 0 false j j).formRep (kernelPair (D.gridParam false 0 j j) (D.gridSigns false 0 j j) true) u y)
+        ((D.gridSpace 0 true j j).formRep (kernelPair (D.gridParam true 0 j j) (D.gridSigns true 0 j j) true)
           (U.block (D.gridDiagEquiv j) (u, 1)) φ) =
       diagonalPeriodForm ϑ hj g y φ := by
   -- Both periods are integrals of `F`, the left one translated by `u`; `F` is invariant under the
@@ -210,7 +157,7 @@ level `𝔟` on `Ỹ^0_0`, is fixed under `formRep` by the block matrix
 lemma formRep_block_one_eq_self (D : Data P) (φ : D.GridLevelForm 0)
     {u : Gf D.E (D.GridIndex false 0 0)}
     (hu : u ∈ principalLevel (D.GridIndex false 0 0) D.gridLevelGen) :
-    (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true)
+    (D.gridSpace 0 true 0 0).formRep (kernelPair (D.gridParam true 0 0 0) (D.gridSigns true 0 0 0) true)
       (U.block (D.gridDiagEquiv 0) (u, 1)) φ.val = φ.val := by
   have h_mem : U.block (D.gridDiagEquiv 0) (u, 1) ∈
       principalLevel (D.GridIndex true 0 0) D.gridLevelGen := by
@@ -222,11 +169,11 @@ lemma formRep_block_one_eq_self (D : Data P) (φ : D.GridLevelForm 0)
     all_goals exact ⟨0, by simp⟩
   exact (φ.2 ⟨_, h_mem⟩).trans (one_smul ℂ φ.1)
 
-/-- At the node `Y^0_0` of grid `Y`, the kernel `gridKernel false 0 0 true`, that of the conjugate
-forms `GridForm false 0 0`, is the complex conjugate (`star`) of `gridKernel false 0 0 false`, the
+/-- At the node `Y^0_0` of grid `Y`, the kernel of the conjugate forms `GridForm false 0 0` is the complex
+conjugate (`star`) of the
 kernel of the forms on `Y^0_0`. -/
 lemma gridKernel_zero_true_eq_star (D : Data P) :
-    D.gridKernel false 0 0 true = star (D.gridKernel false 0 0 false) :=
+    kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) true = star (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false) :=
   (isConjKernelPair_gridKernel ⟨D.m.zero_le, D.m.zero_le⟩ false).right
 
 /-- The conjugate of the trivial-twist diagonal period, with the form on the added line's
@@ -234,7 +181,7 @@ space supplied first. It is conjugate-linear in that form and linear in the form
 noncomputable def conjugateDiagonalPeriod (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) :
     D.GridForm true 0 0 →ₗ⋆[ℂ]
-      ((D.gridSpace 0 false 0 0).Form (D.gridKernel false 0 0 false) →ₗ[ℂ] ℂ) :=
+      ((D.gridSpace 0 false 0 0).Form (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false) →ₗ[ℂ] ℂ) :=
   (diagonalPeriodForm 1 zero_le g ∘ₛₗ conjForm D.gridKernel_zero_true_eq_star).flip.compr₂ₛₗ
     (starLinearEquiv ℂ).toLinearMap
 
@@ -242,7 +189,7 @@ noncomputable def conjugateDiagonalPeriod (D : Data P)
 period of the conjugate form on `Y₀`. -/
 lemma petersson_gridRestriction_eq_diagonalPeriodForm (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0))
-    (y : (D.gridSpace 0 false 0 0).Form (D.gridKernel false 0 0 false))
+    (y : (D.gridSpace 0 false 0 0).Form (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false))
     (F : D.GridForm true 0 0) :
     (D.spaceY 0).petersson y.val
       (fun x : G D.E (D.signsY 0) ↦ F
@@ -254,7 +201,7 @@ lemma petersson_gridRestriction_eq_diagonalPeriodForm (D : Data P)
 
 /-- Every form has an open level, so the finite adelic representation at the origin is smooth. -/
 lemma isSmoothRep_gridFormAtOrigin (D : Data P) :
-    IsSmoothRep ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)) :=
+    IsSmoothRep ((D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false)) :=
   ⟨fun y ↦ by
     obtain ⟨K, hK⟩ := y.2.exists_level
     filter_upwards [K.mem_nhds_one] with k hk using Subtype.ext (funext (hK k hk))⟩
@@ -279,7 +226,7 @@ represented by this map. -/
 noncomputable def diagonalPeterssonMap (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) :
     D.GridLevelForm 0 →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) :=
-  let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
+  let ρ := (D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false)
   letI : IsSmoothRep ρ := isSmoothRep_gridFormAtOrigin D
   letI : Module.Finite ℂ (levelSpace ρ D.chosenLevel) :=
     finite_gridFormAtChosenLevel D
@@ -292,7 +239,7 @@ lemma diagonalPeterssonMap_inner (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) (φ : D.GridLevelForm 0)
     (y : D.PrincipalForm (D.spaceY 0)) :
     innerₛₗ ℂ (D.diagonalPeterssonMap g φ).val y.val = D.conjugateDiagonalPeriod g φ y.val := by
-  let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
+  let ρ := (D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false)
   have : IsSmoothRep ρ := isSmoothRep_gridFormAtOrigin D
   have : Module.Finite ℂ (levelSpace ρ D.chosenLevel) :=
     finite_gridFormAtChosenLevel D
@@ -305,12 +252,12 @@ lemma diagonalPeterssonMap_spec (D : Data P)
     (g : GInf D.E (D.gridSigns true 0 0 0)) :
     let periodRepr := D.diagonalPeterssonMap g
     ∀ (φ : D.GridLevelForm 0) (ϑ : D.MFoldTwist),
-        ∀ y ∈ levelSpace ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false))
+        ∀ y ∈ levelSpace ((D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false))
           (levelOf (D.levelPlaces ϑ).placeAt ⊥),
         (D.gridSpace 0 false 0 0).petersson y (periodRepr φ).val =
           diagonalPeriodForm ϑ zero_le g (conjForm D.gridKernel_zero_true_eq_star y) φ := by
   -- Averaging over the chosen level leaves both pairings unchanged.
-  let ρ := (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 false)
+  let ρ := (D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false)
   have he_star := D.gridKernel_zero_true_eq_star
   have : IsSmoothRep ρ := isSmoothRep_gridFormAtOrigin D
   let conjPeriod := D.conjugateDiagonalPeriod g
@@ -345,7 +292,7 @@ lemma diagonalPeterssonMap_spec (D : Data P)
         normQ_mem_and_notMem_of_mem_Q _ ϑ.1.1]
     calc conjPeriod φ (ρ u y)
       _ = star (diagonalPeriodForm ϑ zero_le g ((D.gridSpace 0 false 0 0).formRep
-            (D.gridKernel false 0 0 true) (u * v).1 (conjForm he_star y)) φ) := by
+            (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) true) (u * v).1 (conjForm he_star y)) φ) := by
         simp [conjPeriod_apply, ρ, diagonalPeriodForm_apply, ← mem_levelSpace_formRep_iff.1 hy v hv (_ * u.1)]
       _ = _ := by rw [← diagonalPeriodForm_formRep D ϑ (u * v).1 (conjForm he_star y),
         formRep_block_one_eq_self D φ huv]
@@ -362,58 +309,63 @@ pair of nodes, and `F` a form at the end `(z, 0, m)` of the first column. Let th
 invertible matrices modulo `𝔪` be `1` at that end, and let `k` be an integral lift of `g (z, 0, b)`,
 equal to `1` if `b = m`. Translate `S` by `g`, map `F` down the column to `(z, 0, b)` by `formMap`,
 and translate the image on the right by `k`. The result is the image of `F` for `S` times
-`edgeCharProd g`, the product over the edges from `p` to `q` of the column of their characters at
+`gridEdgeCharProd χ g`, the product over the edges from `p` to `q` of the column of their characters at
 `det (g q) / det (g p)`. -/
-lemma formRep_formMap_column_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : NodeFamily ϑ}
+lemma formRep_formMap_column_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : GridNodeFamily (gridModulus ϑ).ResidueRing D.NodeIndex}
     {z : Bool} {b : ℕ} (hb : b ≤ D.m)
-    (hg_end : g (z, 0, D.m) = 1) (S : EdgeTuple ϑ) (F : D.GridForm z 0 D.m)
+    (hg_end : g (z, 0, D.m) = 1) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (F : D.GridForm z 0 D.m)
     (k : stdLevel D.E (D.NodeIndex (z, 0, b))) (hk : g (z, 0, b) = (gridModulus ϑ).reductionGL k)
     (hk_end : b = D.m → k = 1) :
-    (D.gridSpace 0 z 0 b).formRep (D.gridKernel z 0 b true) k.val
-        ((GridPath.column hb).formMap (tupleAction g S) z F) =
-      edgeCharProd g ((GridPath.column hb).edges z) • (GridPath.column hb).formMap S z F := by
+    (D.gridSpace 0 z 0 b).formRep (kernelPair (D.gridParam z 0 0 b) (D.gridSigns z 0 0 b) true) k.val
+        ((GridPath.column hb).formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) z F) =
+      ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g ((GridPath.column hb).edges z) • (GridPath.column hb).formMap S z F := by
   -- Downward induction on `b`: across the edge from `(0, b)` to `(0, b + 1)` the translation by
   -- `k` becomes one by a lift `u` of `g (z, 0, b + 1)`, at the price of the character of the edge.
   induction hb using Nat.decreasingInduction with
-  | self => simp [GridPath.column_self, GridPath.formMap, GridPath.edges, edgeCharProd, hk_end rfl]
+  | self => simp [GridPath.column_self, GridPath.formMap, ThetaLift.gridPathFormMap, GridPath.edges, ThetaLift.gridEdgeCharProd, hk_end rfl]
   | of_succ b hb ih =>
     let u : stdLevel D.E (D.NodeIndex (z, 0, b + 1)) :=
       if b + 1 = D.m then 1 else Rows.liftMod (g (z, 0, b + 1))
     have hu : g (z, 0, b + 1) = (gridModulus ϑ).reductionGL u := by grind [reductionGL_liftMod]
     have h_edge (x : D.GridForm z 0 (b + 1)) :
-        (D.gridSpace 0 z 0 b).formRep (D.gridKernel z 0 b true) k.1
-            (transposedMove (tupleAction g S (columnEdge z 0 b)) x) =
-          edgeCharProd g {columnEdge z 0 b} • transposedMove (S (columnEdge z 0 b))
-            ((D.gridSpace 0 z 0 (b + 1)).formRep (D.gridKernel z 0 (b + 1) true) u.1 x) := by
-      simp only [tupleAction, hk, hu]
+        (D.gridSpace 0 z 0 b).formRep (kernelPair (D.gridParam z 0 0 b) (D.gridSigns z 0 0 b) true) k.1
+            (transposedMove (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S (columnEdge z 0 b)) x) =
+          ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+            (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g {columnEdge z 0 b} • transposedMove (S (columnEdge z 0 b))
+            ((D.gridSpace 0 z 0 (b + 1)).formRep (kernelPair (D.gridParam z 0 0 (b + 1)) (D.gridSigns z 0 0 (b + 1)) true) u.1 x) := by
+      simp only [ThetaLift.gridTupleAction, hk, hu]
       -- The Weil representation moves the translations from the matrix to the two forms.
       refine ((D.isEdgeFamily_grid_succ_right (z := z) id zero_le hb).isArrow_modDatum.2
         |>.formRep_formLift_of_eq_smul (pairWeil_modDatum_single k u) _).trans ?_
-      simp [gridChar_det, edgeCharProd, edgeChar, hk, hu, div_eq_mul_inv]
+      simp [gridChar_det, ThetaLift.gridEdgeCharProd, gridEdgeResidueCharacter, hk, hu, div_eq_mul_inv]
       rfl -- Both sides are the transposed lift that defines `transposedMove`.
     have he : columnEdge z 0 b ∉ (GridPath.column hb).edges z := by
       intro h_mem
       obtain ⟨-, -, h_le, -⟩ := GridPath.eq_and_le_of_mem_edges h_mem
       simp at h_le
-    simp only [GridPath.column_of_lt hb, GridPath.formMap, GridPath.edges, LinearMap.comp_apply]
-    rw [h_edge, ih u hu (ite_eq_left ·), map_smul, smul_smul]
-    simp [edgeCharProd, prod_insert he]
+    simp only [GridPath.column_of_lt hb, GridPath.formMap, ThetaLift.gridPathFormMap, GridPath.edges, LinearMap.comp_apply]
+    have h_column := ih u hu (ite_eq_left ·)
+    simp only [GridPath.formMap] at h_column
+    rw [h_edge, h_column, map_smul, smul_smul]
+    simp [ThetaLift.gridEdgeCharProd, prod_insert he]
 
 /-- Let `g` be a family of invertible matrices modulo `gridModulus ϑ`, one at each node, that is `1`
 at the ends `(z, 0, D.m)` of both first columns and is the block matrix `diag(g (false, 0, 0), 1)`
 at `(true, 0, 0)`. Map a conjugate form `y'` on `Y_m` and a form `φ` on `Ỹ^m_0` down these columns
 by the matrices `S`, and take the period at the real point `gInf`. Replacing the matrix from `p` to
-`q` by `(g q)⁻¹ * S (p, q) * g p` multiplies this period by `edgeCharProd`, the product over the
+`q` by `(g q)⁻¹ * S (p, q) * g p` multiplies this period by `gridEdgeCharProd`, the product over the
 edges of both columns of their characters at `det (g q) / det (g p)`. -/
-lemma diagonalPeriodForm_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : NodeFamily ϑ}
+lemma diagonalPeriodForm_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : GridNodeFamily (gridModulus ϑ).ResidueRing D.NodeIndex}
     (hg_end : ∀ z : Bool, g (z, 0, D.m) = 1)
     (hg_diag : g (true, 0, 0) = blockInlGL (D.gridDiagEquiv 0) (g (false, 0, 0)))
     (gInf : GInf D.E (D.gridSigns true 0 0 0)) (y' : D.GridForm false 0 D.m)
-    (φ : D.GridForm true 0 D.m) (S : EdgeTuple ϑ) :
+    (φ : D.GridForm true 0 D.m) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) :
     diagonalPeriodForm ϑ zero_le gInf
-        ((GridPath.column D.m.zero_le).formMap (tupleAction g S) false y')
-        ((GridPath.column D.m.zero_le).formMap (tupleAction g S) true φ) =
-      edgeCharProd g (TwoGridPath.first D.m).edges * diagonalPeriodForm ϑ zero_le gInf
+        ((GridPath.column D.m.zero_le).formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) false y')
+        ((GridPath.column D.m.zero_le).formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) true φ) =
+      ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (TwoGridPath.first D.m).edges * diagonalPeriodForm ϑ zero_le gInf
         ((GridPath.column D.m.zero_le).formMap S false y')
         ((GridPath.column D.m.zero_le).formMap S true φ) := by
   -- A lift `u` of `g (false, 0, 0)` translates both forms, and the period does not see it.
@@ -428,23 +380,28 @@ lemma diagonalPeriodForm_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : NodeF
     simp [← hu, Modulus.reductionGL]
   have hm : 0 ≠ D.m := by simp [m_eq_two_mul_varrho_add_two]
   let p : GridPath 0 D.m 0 0 := .column D.m.zero_le
-  have h_char : edgeCharProd g (TwoGridPath.first D.m).edges =
-      edgeCharProd g (p.edges false) * edgeCharProd g (p.edges true) :=
-    prod_union (disjoint_edges_column _)
-  have h_false : (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 true) u.1
-        (p.formMap (tupleAction g S) false y') =
-      edgeCharProd g (p.edges false) • p.formMap S false y' :=
+  have h_char : ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+    (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (TwoGridPath.first D.m).edges =
+      ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (p.edges false) * ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (p.edges true) :=
+    prod_union (GridPath.disjoint_edges_of_ne _ _ Bool.false_ne_true)
+  have h_false : (D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) true) u.1
+        (p.formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) false y') =
+      ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (p.edges false) • p.formMap S false y' :=
     formRep_formMap_column_tupleAction _ (hg_end false) S y' u hu.symm (absurd · hm)
-  have h_true : (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u'.1
-        (p.formMap (tupleAction g S) true φ) =
-      edgeCharProd g (p.edges true) • p.formMap S true φ :=
+  have h_true : (D.gridSpace 0 true 0 0).formRep (kernelPair (D.gridParam true 0 0 0) (D.gridSigns true 0 0 0) true) u'.1
+        (p.formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) true φ) =
+      ThetaLift.gridEdgeCharProd (ι := D.NodeIndex)
+        (gridEdgeResidueCharacter (gridModulus ϑ) (gridLiftTamePart D.chiMLocal ϑ.tamePart)) g (p.edges true) • p.formMap S true φ :=
     formRep_formMap_column_tupleAction _ (hg_end true) S φ u' hu' (absurd · hm)
   calc
     _ = diagonalPeriodForm ϑ zero_le gInf
-          ((D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 true) u.1
-            (p.formMap (tupleAction g S) false y'))
-          ((D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) u'.1
-            (p.formMap (tupleAction g S) true φ)) :=
+          ((D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) true) u.1
+            (p.formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) false y'))
+          ((D.gridSpace 0 true 0 0).formRep (kernelPair (D.gridParam true 0 0 0) (D.gridSigns true 0 0 0) true) u'.1
+            (p.formMap (ThetaLift.gridTupleAction (ι := D.NodeIndex) g S) true φ)) :=
       (diagonalPeriodForm_formRep D ϑ u.1 _ _).symm
     _ = _ := by
       rw [h_false, h_true, h_char, LinearMap.map_smul₂, map_smul, smul_smul, smul_eq_mul]

@@ -324,24 +324,6 @@ theorem isJointHarmonic_jointHarmonicAt {w : InfinitePlace E}
 
 end Correspond
 
-variable {E : Type} [Field E] [NumberField E] {γ γ' : InfinitePlace E → ℤ}
-  {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ} in
-/-- Let the doubled parameters `l` (for the signs `s`) and `l'` (for the signs `t`) correspond for
-the weights `γ`, `γ'`. For each infinite place w, let `P w` be a joint harmonic for the standard
-dual pair `.std t s (γ w) (-γ' w)` with parameters `l' w` and `-l w`. Then the product over w of the
-`P w`, with the variables of `P w` renamed to those of the place w, is a scalar multiple of
-`jointHarmonic γ γ' l l' s t`. -/
-theorem ParamsCorrespond.prod_eq_smul_jointHarmonic (h_corr : ParamsCorrespond γ γ' l l' s t)
-    (P : InfinitePlace E → MvPolynomial (n' × n) ℂ)
-    (hP : ∀ w : InfinitePlace E, IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w) (P w)) :
-    ∃ c : ℂ, ∏ w : InfinitePlace E, rename (Prod.mk w) (P w) = c • jointHarmonic γ γ' l l' s t := by
-  have h_local (w : InfinitePlace E) : ∃ c : ℂ, P w = c • jointHarmonicAt γ γ' l l' s t w := by
-    obtain ⟨-, ⟨-, h_cols⟩, h_harm, h_rows, h_harm_swap⟩ := (hP w).isJointHighest
-    exact (isJointHarmonic_jointHarmonicAt (h_corr.isMatch w)).exists_eq_smul_of_row_weight h_harm
-      h_harm_swap h_rows h_cols
-  choose c hc using h_local
-  exact ⟨∏ w, c w, by simp [jointHarmonic, hc, map_smul, Finset.prod_smul]⟩
-
 open AutomorphicForm.ThetaKernel in
 /-- The real points of the two groups act through `Ω` on the real vector `v` of a datum
 `V.integrated v f` and leave its finite part `f` alone. -/
@@ -781,6 +763,10 @@ def formLift : X →ₗ[ℂ] S.Form e →ₗ[ℂ] T.Form e' :=
   (K.liftBilin.compl₂ (S.RapidAutomorphicForm.toSubmodule.subtype.leftInverse ∘ₗ
     (S.formSubmodule e).subtype)).compr₂ (T.formSubmodule e').subtype.leftInverse
 
+/-- The lift with datum `φ` multiplied by the index of the source subgroup `J` in the standard level. -/
+abbrev formLiftWithLevelIndex (J : Subgroup (Gf E n)) (φ : X) : S.Form e →ₗ[ℂ] T.Form e' :=
+  (stdLevelIndex J : ℂ) • formLift K e e' φ
+
 /-- The datum φ is an arrow e → e' for the theta kernel K: forms of type e on S are rapid, and their
 lifts by φ are forms of type e' on T. -/
 def IsArrow (φ : X) : Prop :=
@@ -799,38 +785,6 @@ def conjForm {e' : GInf E s → ℂ} (h : e' = star e) : S.Form e →ₗ⋆[ℂ]
 @[simp]
 lemma coe_conjForm {e' : GInf E s → ℂ} (he' : e' = star e) (y : S.Form e) :
     (conjForm he' y : S.Form e') = fun g : G E s ↦ conj (y g) := rfl
-
-/-- Pointwise conjugation `F ↦ conj ∘ F` is a conjugate-linear map from forms of kernel
-`typeKernel l s` and level `(J, χ)` to forms of kernel `typeKernel (-l) s` and level
-`(J, conj ∘ χ)`. The hypothesis `(toHCParam s (l w)).HasGap 0` at every infinite place
-gives `star (typeKernel l s) = typeKernel (-l) s`. -/
-def conjLevelForm {l : NumberField.InfinitePlace E → n → ℤ}
-    (h_gap : ∀ w : NumberField.InfinitePlace E, (toHCParam s (l w)).HasGap 0)
-    (J : Subgroup (Gf E n)) (χ : J →* ℂ) :
-    S.LevelForm (FormKernel.ofHC l s) J χ →ₗ⋆[ℂ]
-      S.LevelForm (FormKernel.ofHC (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ) :=
-  have h_kernel : typeKernel (-l) s = star (typeKernel l s) :=
-    (funext fun x ↦ by simp [typeKernel, ← conj_dsKernel_neg (h_gap _)]).symm
-  ((conjForm (S := S) h_kernel).comp (S.levelFormSubmodule (typeKernel l s) J χ).subtype).codRestrict
-    (S.levelFormSubmodule (typeKernel (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ)) fun y k ↦ by
-      apply Subtype.ext
-      funext g
-      have h_value := congrArg (fun F : S.Form (typeKernel l s) ↦ conj (F g)) (y.prop k)
-      have h_smul {α : GInf E s → ℂ} (c : ℂ) (F : S.Form α) :
-          (c • F) g = c * F g := rfl
-      simpa [h_smul] using h_value
-
-/-- Forgetting the level after conjugation gives pointwise conjugation on the ambient forms.
-The gap assumption gives `star (typeKernel l s) = typeKernel (-l) s`. -/
-lemma subtype_comp_conjLevelForm {l : NumberField.InfinitePlace E → n → ℤ}
-    (h_gap : ∀ w : NumberField.InfinitePlace E, (toHCParam s (l w)).HasGap 0)
-    (J : Subgroup (Gf E n)) (χ : J →* ℂ) :
-    (S.levelFormSubmodule (FormKernel.ofHC (-l) s) J ((starRingEnd ℂ).toMonoidHom.comp χ)).subtype
-      ∘ₛₗ
-      conjLevelForm (S := S) h_gap J χ =
-    (conjForm (S := S) (e := FormKernel.ofHC l s) (e' := FormKernel.ofHC (-l) s)
-      (funext fun x ↦ by simp [FormKernel.ofHC, typeKernel, ← conj_dsKernel_neg (h_gap _)])).comp
-      (S.levelFormSubmodule (FormKernel.ofHC l s) J χ).subtype := rfl
 
 /-- Let Φ be an edge e → e' for the real Weil representation `realPairWeil γ γ'`. This means Φ is a
 half edge from e to e', and also, with the two groups exchanged, from ē' to ē. A half edge requires
@@ -892,79 +846,6 @@ open CompactlySupported in
 /-- The matrix coefficient of the real convolution on the fixed Petersson type. -/
 noncomputable def realConvPeterssonFactor (e' : GInf E t → ℂ) (α : C_c(GInf E t, ℂ)) : ℂ :=
   ∫ x : GInf E t, α x * (conj (e' x) / e' 1)
-
-open MvPolynomial NumberField CompactlySupported in
-/-- The linear functional obtained by integrating the supplied monomial convolvers. -/
-noncomputable def peterssonLiftScale (e' : GInf E t → ℂ)
-    (α : (InfinitePlace E × n' × n →₀ ℕ) → C_c(GInf E t, ℂ)) :
-    MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ :=
-  (basisMonomials _ ℂ).constr ℂ fun m ↦ realConvPeterssonFactor e' (α m)
-
-open MvPolynomial NumberField CompactlySupported in
-/-- Let Φ be an edge e → e' for the real Weil representation of weights γ, γ'; that is, Φ is a half
-edge e → e', and also conj e' → conj e with the groups exchanged. The functional κ is
-`peterssonLiftScale e' α` for the supplied convolvers. For all spaces S, T of signs s, t, characters a, b of
-these weights, all f in the finite part of `S.hom T` (spanned by the finite Heisenberg translates of
-the vacuum), all polynomials P and all forms y, y' of types e, e'. With the theta kernel
-`pairThetaKer S T a b`, the Petersson product of y' with the lift of y by v_P ⊗ f is κ(P) times that
-with the lift by Φ ⊗ f, and likewise for the product of ȳ with the transposed lift of ȳ'. Here v_P
-is the Fock vector of P, v ⊗ f is `integrated (S.hom T) v f`, the transposed lift is the lift for
-`K.swap`, and ȳ is the complex conjugate of y. -/
-lemma IsEdge.petersson_lift_eq_mul_of_convolvers [WeilData E] {γ γ' : InfinitePlace E → ℤ}
-    {Φ : Fock.fockSpace (realSigns E (homSigns s t))} (hΦ : IsEdge (realPairWeil γ γ') e e' Φ)
-    (α : (InfinitePlace E × n' × n →₀ ℕ) → C_c(GInf E t, ℂ))
-    (hα : ∀ (m : InfinitePlace E × n' × n →₀ ℕ),
-      ∀ {V : Space E (n' × n) (homSigns s t)} {S : Space E n s} {T : Space E n' t} {y : G E s → ℂ}
-        {f : 𝒮 V} (Θ : ThetaKernel (𝒮 V) S T), Θ.HasRealPart (realPairWeil γ γ') → S.IsForm e y →
-        lift Θ (integrated V (Fock.polyVector (realSigns E (homSigns s t)) (monomial m 1)) f) y =
-          realConv (α m) (lift Θ (integrated V Φ f) y)) :
-    let κ := peterssonLiftScale e' α
-      ∀ {S : Space E n s} {T : Space E n' t} {ψ ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ}
-        (a b : AutChar E) [a.HasWeight γ ψ] [b.HasWeight γ' ψ'] {f : 𝒮 (S.hom T)},
-        f ∈ (S.hom T).finitePart →
-        ∀ (P : MvPolynomial (InfinitePlace E × n' × n) ℂ) (y : S.Form e) (y' : T.Form e'),
-        let K : ThetaKernel (𝒮 (S.hom T)) S T := pairThetaKer S T a b
-        let φ : 𝒮 (S.hom T) :=
-          integrated (S.hom T) (Fock.polyVector (realSigns E (homSigns s t)) P) f
-        let φ₀ : 𝒮 (S.hom T) := integrated (S.hom T) Φ f
-        T.petersson y' (lift K φ y) = κ P * T.petersson y' (lift K φ₀ y) ∧
-        S.petersson (star y.val) (lift K.swap φ (star y'.val)) =
-          κ P * S.petersson (star y.val) (lift K.swap φ₀ (star y'.val)) := by
-  -- The lift by a monomial `m` is the convolution of the form `lift K φ₀ y` with a continuous
-  -- function `α m` of compact support. As `y'` and that form have type `e'`, this scales their
-  -- product by a number `c m`. Extend these numbers linearly.
-  have he' : IsCuspKernel 0 e' := by simpa using hΦ.swapped.isCuspKernel_source.star
-  let c (m : InfinitePlace E × n' × n →₀ ℕ) := realConvPeterssonFactor e' (α m)
-  intro κ S T ψ ψ' a b _ _ f hf P y y' K φ φ₀
-  obtain ⟨hy, h_form⟩ : y.val ∈ S.RapidAutomorphicForm ∧ T.IsForm e' (lift K φ₀ y) :=
-    (hΦ.isArrow a b hf).left y
-  have hy' : y'.val ∈ T.RapidAutomorphicForm := y'.prop.mem_rapidAutomorphicForm he'
-  let L : MvPolynomial (InfinitePlace E × n' × n) ℂ →ₗ[ℂ] ℂ :=
-    (K.isLinearMap_petersson_lift hy hy').mk' _ ∘ₗ ((integrated (S.hom T)).flip f).toLinearMap ∘ₗ
-      Fock.polyVector _
-  have h_L (Q : MvPolynomial (InfinitePlace E × n' × n) ℂ) :
-      L Q = T.petersson y' (lift K (integrated (S.hom T) (Fock.polyVector _ Q) f) y) := rfl
-  have h_monomial (m : InfinitePlace E × n' × n →₀ ℕ) :
-      L (monomial m 1) = c m * T.petersson y' (lift K φ₀ y) := by
-    -- convolve with `α m`, then move the real translation to `y'`
-    rw [h_L, hα m K (pairWeil_integrated S T a b) y.prop, petersson_realConv_right
-      h_form.isBoundedMeasurable (α m).integrable y'.prop.isBoundedMeasurable]
-    simp only [c, realConvPeterssonFactor, ← MeasureTheory.integral_mul_const, y'.prop.petersson_real_translate he' h_form,
-      mul_assoc]
-  have h_eq : L = κ.smulRight (T.petersson y' (lift K φ₀ y)) := (basisMonomials _ ℂ).ext fun m ↦ by
-    have h_basis : peterssonLiftScale e' α (basisMonomials _ ℂ m) = c m := by
-      simp only [peterssonLiftScale, Module.Basis.constr_basis, c]
-    change L (basisMonomials _ ℂ m) =
-      peterssonLiftScale e' α (basisMonomials _ ℂ m) * T.petersson y' (lift K φ₀ y)
-    rw [h_basis, coe_basisMonomials, h_monomial]
-  have h_lift : T.petersson y' (lift K φ y) = κ P * T.petersson y' (lift K φ₀ y) := by
-    rw [← h_L, h_eq, LinearMap.smulRight_apply, smul_eq_mul]
-  -- Lift and transposed lift give the same integral.
-  have h_transpose (χ : 𝒮 (S.hom T)) :
-      S.petersson (star y.val) (lift K.swap χ (star y'.val)) = T.petersson y' (lift K χ y) := by
-    simpa only [petersson, starRingEnd_apply, Pi.star_apply, star_star] using
-      (K.integral_mul_lift_eq_integral_mul_lift_swap hy (star_mem_rapidAutomorphicForm hy')).symm
-  exact ⟨h_lift, by rw [h_transpose, h_transpose, h_lift]⟩
 
 namespace IsArrow
 

@@ -1,6 +1,7 @@
 module
 
 public import New.LowerBound.CarrierForms.FirstFactorKernelBounds
+public import New.LowerBound.ComparisonGeometry.LineCoordinateIntegrality
 
 /-!
 # The common scale for the first-factor series

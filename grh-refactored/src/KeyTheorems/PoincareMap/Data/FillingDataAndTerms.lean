@@ -199,6 +199,34 @@ abbrev ResidueGL : Type := ∀ (i : Fin 2) (w : S.chosenPlaces i), GL 𝔰.Besse
 system at v. -/
 abbrev BesselCoord : Type := ∀ v : InfinitePlace E, (S.besselSystem v).Index
 
+/-- The product of the local coordinate spaces inherits the uniform cardinality bound. -/
+lemma card_besselCoord_le_pow_of_local_bound
+    (h_index : ∀ v, (Fintype.card (S.besselSystem v).Index : ℝ) ≤ S.b ^ (2 * 𝔰.k)) :
+    (Fintype.card S.BesselCoord : ℝ) ≤ S.b ^ (2 * 𝔰.k * Core.numInfPlaces E) := by
+  rw [Fintype.card_pi, Nat.cast_prod]
+  calc
+    _ ≤ ∏ _v : InfinitePlace E, S.b ^ (2 * 𝔰.k) := by
+      gcongr with v
+      exact h_index v
+    _ = _ := by rw [Finset.prod_const, Finset.card_univ, ← pow_mul]
+
+/-- Multiply the coordinate bound by the factorial factor in the Siegel constant. -/
+lemma card_besselCoord_mul_factorial_le {a : ℕ}
+    (h_index : ∀ v, Fintype.card (S.besselSystem v).Index ≤ (𝔰.k + a) ^ 𝔰.k)
+    (h_size : (𝔰.k + a : ℝ) * 𝔰.k ≤ √√S.b ^ 5) :
+    (Fintype.card S.BesselCoord * (𝔰.k - 1).factorial ^ Core.numInfPlaces E : ℝ) ≤
+      ((√√S.b ^ 5) ^ 𝔰.k) ^ Core.numInfPlaces E := by
+  have h_coords : Fintype.card S.BesselCoord ≤ ((𝔰.k + a) ^ 𝔰.k) ^ Core.numInfPlaces E := by
+    simpa [Fintype.card_pi] using prod_le_pow_card univ _ _ fun v _ ↦ h_index v
+  have h_factorial : (𝔰.k - 1).factorial ≤ 𝔰.k ^ 𝔰.k := by
+    grw [Nat.sub_le, Nat.factorial_le_pow]
+  calc
+    _ ≤ ((𝔰.k + a : ℝ) ^ 𝔰.k) ^ Core.numInfPlaces E *
+        ((𝔰.k : ℝ) ^ 𝔰.k) ^ Core.numInfPlaces E := by
+      exact_mod_cast Nat.mul_le_mul h_coords (Nat.pow_le_pow_left h_factorial (Core.numInfPlaces E))
+    _ = (((𝔰.k + a : ℝ) * 𝔰.k) ^ 𝔰.k) ^ Core.numInfPlaces E := by simp [mul_pow]
+    _ ≤ _ := by gcongr
+
 /-- The set of double cosets U(X₀)(E⁺) \ U(X₀)(𝔸_f) / `sourceLevel`, for the unitary group of the
 standard form on κ. -/
 def Classes : Type := DoubleCosets (stdSpace E 𝔰.κ).Γf S.sourceLevel

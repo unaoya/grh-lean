@@ -26,6 +26,33 @@ variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [WeilData E
   {s s' s'' : ℕ} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''}
   {Y : Grading V N X s} {Y' : Grading V' N X' s'} {Y'' : Grading V'' N X₀ s''}
 
+/-- The real vector of the zero term for two consecutive lifts. The first arrow
+is carried to the opposite space before taking the product in the Fock model. -/
+noncomputable def DoubleLiftData.realZeroTerm (R : DoubleLiftData X'' q Y Y' Y'')
+    (g : G E (homSigns ε' (Sum.elim (-ε) ε'')))
+    (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E (homSigns ε ε'))))
+    (v' : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E (homSigns ε' ε'')))) :=
+  zeroTermRealFactor R.splitting g
+    (V'.homAtPoint (flipSum V V'') (stackedStringMap Y Y' Y''))
+    (realBoxProd (realSigns_comp_split (homSigns_sum_target signs_comp_refl))
+      ((flipCoords star_normNegOne_mul_self rfl).realMap v) v')
+
+/-- The zero term of the joined data separates into its real Fock vector and
+the finite evaluation of the joined finite data. -/
+theorem DoubleLiftData.zeroTerm_arrowProduct_integrated (R : DoubleLiftData X'' q Y Y' Y'')
+    (g : G E (homSigns ε' (Sum.elim (-ε) ε''))) (hg : R.splitting.IsAdapted g 1)
+    (v : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E (homSigns ε ε'))))
+    (v' : Heisenberg.IsVacuum.Model (realHeisenberg (realSigns E (homSigns ε' ε''))))
+    (f : (V.hom V').finitePart) (f' : (V'.hom V'').finitePart) :
+    R.splitting.zeroTerm (homHeisenbergOp (stackedStringMap Y Y' Y'')
+      (arrowProduct ((V.hom V').integrated v f.val) ((V'.hom V'').integrated v' f'.val))) =
+      ((stdSpace E X').hom (flipSum (stdSpace E X) (stdSpace E X''))).integrated
+        (R.realZeroTerm g v v') (arrowTensor (R.finEval g (arrowProduct f.val f'.val))) := by
+  rw [R.arrowTensor_finEval g hg]
+  simp only [realZeroTerm, arrowProduct, ContinuousLinearMap.comp_apply,
+    CoordChange.map_integrated, boxProd_integrated, zeroTermAt_rho_integrated_eq R.splitting g hg]
+  all_goals rfl
+
 /-- A coefficient of an algebraic form times the theta function of a triple Weil translate is
 integrable over the compact quotients of the two definite unitary groups. -/
 lemma integrable_algFormCoeff_mul_theta_tripleWeil {κ : NumberField.InfinitePlace E → ℕ → ℕ}

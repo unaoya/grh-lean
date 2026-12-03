@@ -56,9 +56,9 @@ lemma principalLevel_le_levelX : principalLevel (D.X j) (D.piM * D.piN) ≤ D.le
     (dvd_mul_left ..)
 
 /-- The level of stage j is a level: it lies in `UnitaryGroups.stdLevel` and is open. -/
-instance isLevel_levelX {j : ℕ} : IsLevel (D.levelX j) where
-  le := inf_le_of_left_le levelOf_le_stdLevel
-  isOpen := isOpen_mono (D.principalLevel_le_levelX j) (isOpen_principalLevel (by simp))
+instance isLevel_levelX {j : ℕ} : IsLevel (D.levelX j) :=
+  isLevel_lastRowCongruenceLevel D.chosenLevel
+    (left_ne_zero_of_mul (D.piN_mul_star.trans_ne (NeZero.natCast_ne _ _)))
 
 /-- The level of stage 0 is free: for the group `Γ` of rational points and this level `K`, the
 groups `Γ ∩ g K g⁻¹` are trivial. -/
@@ -89,7 +89,7 @@ lemma inclXFin_mem_chosenLevel {k : ℕ} {hk : k ≤ 2 * D.ϱ + 1} {a : Gf D.E (
   -- The chosen places and their conjugates do not lie above `N`.
   have not_chosen {w : FinPlace D.E} (hw : w ∈ D.piNPlaces) :
       ¬D.IsChosen w ∧ ¬D.IsChosen (star w) :=
-    D.not_isChosen_of_N_mem (D.isSplitLevel_piNPlaces.natCast_level_mem w hw)
+    D.not_isChosen_of_N_mem ((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).natCast_level_mem w hw)
   have is_chosen (i : Σ i : Fin 2, D.ChosenPlace i) : D.IsChosen (D.chosenPlace i) := by
     obtain ⟨-, -, h_chosen, -⟩ := i
     exact h_chosen

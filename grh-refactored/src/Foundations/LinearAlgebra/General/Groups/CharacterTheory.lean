@@ -366,7 +366,7 @@ open scoped Classical in
 /-- The multiplicative map sending a family `x i ∈ ℂ[G i]` to its tensor product in the group
 algebra of the product of the `G i`: the coefficient at `s` is the product over `i` of the
 coefficients of `x i` at `s i`. -/
-@[simps!]
+@[simps! apply_coeff_apply]
 noncomputable def piTensorElem : (∀ i : ι, ℂ[G i]) →* ℂ[∀ i : ι, G i] where
   toFun x := groupAlgElem fun s : ∀ i : ι, G i ↦ ∏ i : ι, (x i).coeff (s i)
   map_one' := by aesop (add simp [one_def, single_apply, prod_boole])

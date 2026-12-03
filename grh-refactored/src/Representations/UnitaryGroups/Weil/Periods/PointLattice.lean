@@ -373,16 +373,6 @@ lemma primitiveStringBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) :
   · rintro ⟨c, rfl⟩
     rw [mulVec_mulVec, ← Matrix.mul_assoc (S * Sᵀ), Matrix.mul_assoc S Sᵀ S, h_left, Matrix.mul_one]
 
-variable (Y x) in
-omit [Fintype X] in
-/-- The space `X^⊥` has a basis `B` that is primitive in the lattice of `x`: read in the frame
-`V.xFin * x`, the matrix `B` is integral with an integral left inverse. -/
-lemma exists_isPrimitiveMatrix_basis :
-    ∃ B : Matrix ι (Fin s) (𝔸f E), IsPrimitiveMatrix (Ô E) ((V.xFin * x.val)⁻¹.val * B) ∧
-      ∀ y : ι → 𝔸f E, Y.stringProj y = y ↔ ∃ c : Fin s → 𝔸f E, B *ᵥ c = y := by
-  obtain ⟨rows, -, hr⟩ := ValuationPairOps.exists_fullOrder ι
-  exact ⟨_, Y.primitiveStringBasis_spec x rows hr⟩
-
 /-- A vector `z` of `X^⊥` lies in the projection `Λ'⁺` of the lattice of `x` to `X^⊥` if and only
 if its products with the intersection `Λ'⁻` of this lattice with `X^⊥` are integral. -/
 lemma mem_latticePlus_iff_formFin (hz : Y.stringProj z = z) :

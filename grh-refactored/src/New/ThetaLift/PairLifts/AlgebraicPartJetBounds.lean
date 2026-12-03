@@ -2,6 +2,7 @@ module
 
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.PairLiftConjugateNorm
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.ConjugateClassNorm
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Size
 
 /-!
@@ -91,15 +92,16 @@ theorem New.norm_map_integralAlgebraicPart_le_of_flatLift
       Real.exp (P.vacuumConjugateExponent s (Fintype.card n) +
         Fintype.card (P.Φ s × n × Unit) * Real.log 4)
     ‖σ (integralAlgebraicPartOfFlatLift X A b)‖ ≤
-      A * b ^ 2 * Nat.card (StdClasses X.descentPair.levelGroup) *
-        (Nat.card (StdClasses X.chosenLevel) * C) ^ 2 := by
+      A * b ^ 2 * classSumNormSqBound X.chosenLevel X.descentPair.levelGroup C := by
   dsimp only
   let φ : X.descentPair.FormV := (P.vacuumScale s ^ card n) • X.pairLift
   let C := flatKernelConjugateBound X
-  let B : ℝ := Nat.card (StdClasses X.descentPair.levelGroup) *
-    (Nat.card (StdClasses X.chosenLevel) * C) ^ 2
-  have hB : 0 ≤ B := by unfold B; positivity
+  let B := classSumNormSqBound X.chosenLevel X.descentPair.levelGroup C
+  have hB : 0 ≤ B := by
+    unfold B classSumNormSqBound
+    positivity
   have h_normSq (σ : ℂ ≃+* ℂ) : φ.normSqAt σ ≤ B := by
+    unfold B classSumNormSqBound
     apply classSum_le_card_mul_sq
     intro g
     have h_lift : X.pairLift = ∑ c : StdClasses X.chosenLevel,
@@ -137,21 +139,14 @@ theorem New.norm_map_integralAlgebraicPart_le_of_flatLift
     ‖σ (integralAlgebraicPartOfFlatLift X A b)‖ = A * b ^ 2 * ‖σ (inner ℂ φ φ)‖ := by
       simp [integralAlgebraicPartOfFlatLift, φ]
     _ ≤ A * b ^ 2 * B := mul_le_mul_of_nonneg_left h_inner (by positivity)
-    _ = _ := by dsimp [B, C, flatKernelConjugateBound]; ring
-
-/-- The target class count times the square of the source class count times the kernel bound. -/
-noncomputable def New.Data.CriticalPair.normSqAt_normalizedPairLiftClassBound {P : Parameters}
-    {D : Data P} {p : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n]
-    (h_rank : p.HasLiftRank n) (C : ℝ) : ℝ :=
-  Nat.card (StdClasses (lValueData h_rank .one).descentPair.levelGroup) *
-    (Nat.card (StdClasses (n := Unit) D.chosenLevel) * C) ^ 2
 
 /-- Bounding the two class counts separately gives the numerical exponential estimate. -/
 lemma New.Data.CriticalPair.normSqAt_normalizedPairLiftClassBound_le {P : Parameters} {D : Data P}
     {p : D.CriticalPair} {n : Type}
     [Fintype n] [DecidableEq n] (h_rank : p.HasLiftRank n) {C : ℝ}
     (hC : 0 ≤ C) :
-    normSqAt_normalizedPairLiftClassBound h_rank C ≤ exp (D.x ^ 30) * (exp (D.x ^ 30) * C) ^ 2 := by
+    classSumNormSqBound (X := Unit) D.chosenLevel (lValueData h_rank .one).descentPair.levelGroup C ≤
+      exp (D.x ^ 30) * (exp (D.x ^ 30) * C) ^ 2 := by
   -- Both class numbers, of `U(1)` and of `U(n)`, are at most `exp (x ^ 30)`.
   have h_classes_one : Nat.card (StdClasses (n := Unit) D.chosenLevel) ≤ exp (D.x ^ 30) :=
     D.card_stdClasses_le_exp (D.principalLevel_le_chosenLevel (dvd_mul_right ..))
@@ -164,7 +159,7 @@ lemma New.Data.CriticalPair.normSqAt_normalizedPairLiftClassBound_le {P : Parame
   have h_classes : Nat.card (StdClasses (lValueData h_rank .one).descentPair.levelGroup) ≤ exp
     (D.x ^ 30) :=
     D.card_stdClasses_le_exp h_level (h_rank.1.trans_le D.nat_le_of_hasLogBound)
-  unfold normSqAt_normalizedPairLiftClassBound
+  unfold classSumNormSqBound
   gcongr
 
 /-- The logarithm of the integral multiplier for a flat pair, whose denominator is
@@ -194,7 +189,8 @@ lemma New.Data.CriticalPair.norm_map_integralAlgebraicPart_le_classBound {P : Pa
     let C : ℝ := (D.M ^ D.f : ℝ) ^ card n *
       exp (P.vacuumConjugateExponent D.towerExp (card n) + D.f * card n * log 4)
     ‖σ (integralAlgebraicPart hp.2 TameChar.one)‖ ≤
-      D.chosenGroupOrder * p.denomBound ^ 2 * normSqAt_normalizedPairLiftClassBound hp.2 C := by
+      D.chosenGroupOrder * p.denomBound ^ 2 *
+        classSumNormSqBound (X := Unit) D.chosenLevel (lValueData hp.2 .one).descentPair.levelGroup C := by
   intro C
   let X := lValueData hp.2 TameChar.one
   have h_twist : IsEmpty X.TwistIndex := ⟨nofun⟩
@@ -214,7 +210,7 @@ lemma New.Data.CriticalPair.norm_map_integralAlgebraicPart_le_classBound {P : Pa
   have h_level : X.chosenLevel = D.chosenLevel := rfl
   have h_places : card (P.Φ D.towerExp) = D.f := rfl
   rw [h_level, card_fun, h_card, card_prod, card_prod, card_prod, card_unit, mul_one, h_places] at h_general
-  simpa [C, normSqAt_normalizedPairLiftClassBound, X, mul_assoc] using h_general
+  simpa [C, X] using h_general
 
 /-- For a flat pair, `‖σ (integralAlgebraicPart hp.2 TameChar.one)‖ ≤ exp (D.x ^ 34)`.
 The pair is `p = (ν, z)` with `ν` of weight `-z` at every infinite place, `n` has `2 z ≥ 4`
@@ -234,7 +230,8 @@ lemma New.Data.CriticalPair.norm_map_integralAlgebraicPart_le {P : Parameters} {
       D.le_of_hasLogBound
   have hC : 0 ≤ C := by positivity
   calc
-    _ ≤ D.chosenGroupOrder * p.denomBound ^ 2 * normSqAt_normalizedPairLiftClassBound hp.2 C :=
+    _ ≤ D.chosenGroupOrder * p.denomBound ^ 2 *
+        classSumNormSqBound (X := Unit) D.chosenLevel (lValueData hp.2 .one).descentPair.levelGroup C :=
       norm_map_integralAlgebraicPart_le_classBound hp σ
     _ ≤ exp (D.x ^ 33) * (exp (D.x ^ 30) * (exp (D.x ^ 30) * C) ^ 2) := by
         grw [normSqAt_normalizedPairLiftClassBound_le hp.2 hC, chosenGroupOrder_mul_denomBound_sq_le hp]

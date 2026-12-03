@@ -23,14 +23,11 @@ open Matrix Finset Subgroup Ideal Fintype
 
 namespace New.Data
 
-variable {P : Parameters} (D : Data P) (j : ℕ) {w : FinPlace D.E}
-
-/-- Algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`) fixed by `D.levelX j`. -/
-abbrev LevelFormX : Submodule ℂ (D.FormX j) :=
-  levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j) 1
+variable {P : Parameters} (D : Data P)
 
 /-- The source forms on `X₀`, fixed by the initial level `D.levelX 0`. -/
-abbrev SourceForm := D.LevelFormX 0
+abbrev SourceForm :=
+  levelSpace (algFormRep D.columnCount (D.lastEntry 0)) (D.levelX 0) 1
 
 end New.Data
 

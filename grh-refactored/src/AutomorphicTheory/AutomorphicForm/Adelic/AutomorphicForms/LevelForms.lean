@@ -388,27 +388,6 @@ lemma LevelForm.inner_eq_petersson {s : n → ℤˣ} (V : Space E n s)
   exact V.classSum_gramForm_eq_mul_petersson h_param _ (χ.comp (levelOf.reduction S.placeAt H))
     isOfFinOrder_level_char φ.prop φ'.prop
 
-/-- If `gramForm (σ ∘ φ g) (σ ∘ φ' g) = gramForm (ψ g) (ψ' g)` at every finite point `g`,
-then `innerAt σ φ φ'` equals `[K₀ : K] · card (WeylIndex n κ')` times `σ⁻¹` applied to the
-Petersson pairing of the analytic forms attached to `ψ, ψ'`. Both pairs have level
-`K = levelOf S.placeAt H`, with characters `χ` and `χ'` respectively, and `K₀ = stdLevel E n`.
-The analytic forms are obtained by `ofAlgForm l s` on a standard space `V`, with
-`IsHCParam κ' e' l` for the weight of `ψ, ψ'`. -/
-lemma LevelForm.innerAt_eq_mul_map_petersson {s : n → ℤˣ} (V : Space E n s)
-    {κ κ' : InfinitePlace E → ℕ → ℕ} {e e' : InfinitePlace E → ℤ}
-    {l : InfinitePlace E → n → ℤ} [V.IsStd] (h_param : IsHCParam κ' e' l)
-    {S : LevelPlaces E}
-    {H : Subgroup ((i : S.ChosenIndex ⊕ S.TwistIndex) → GL n (ResField (S.placeAt i)))}
-    {χ χ' : H →* ℂ} (σ : ℂ ≃+* ℂ) (φ φ' : S.LevelForm H χ κ e)
-    (ψ ψ' : S.LevelForm H χ' κ' e')
-    (h_gram : ∀ g : Gf E n, gramForm (σ ∘ φ g) (σ ∘ φ' g) = gramForm (ψ g) (ψ' g)) :
-    φ.innerAt σ φ' =
-      (levelOf S.placeAt H).relIndex (stdLevel E n) * Fintype.card (WeylIndex n κ') *
-        σ⁻¹ (V.petersson (ofAlgForm l s ψ.val) (ofAlgForm l s ψ'.val)) := by
-  rw [LevelForm.innerAt_eq_stdClassSum, funext h_gram, ← LevelForm.inner_eq_stdClassSum,
-    LevelForm.inner_eq_petersson V h_param ψ ψ']
-  simp
-
 end LevelPlaces
 
 end AutomorphicForm

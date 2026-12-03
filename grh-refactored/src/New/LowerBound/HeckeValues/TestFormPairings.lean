@@ -17,7 +17,7 @@ public import Representations.FiniteGL.Shintani.LabelCharacters
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import NumberTheory.ProductFormula.PrimePadicIso
 public import New.NumberTheory.PrimeSums.PrimeSumBounds
-public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
+public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts.PeriodVanishing -- shake: keep
 public import New.ThetaLift.PairLifts.AlgebraicPartJetBounds
 public import New.LowerBound.HeckeValues.UntwistedPairNorm
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
@@ -765,7 +765,7 @@ lemma testFormThirdBlock_spec (D : Data P) (χ : tameChars D.finite_isChosen.toF
 twist block and the mean of the values of the last two blocks. -/
 noncomputable def testFormMultiplier (p : D.CriticalPair)
     (y : Fin 12 × Unit → 𝔸f D.E) (twistBlockValue lastBlockMean : ℂ) : ℂ :=
-  D.sharpnessVacuumScale (fun τ ↦ p.negWeight τ - p.z) y * twistBlockValue * lastBlockMean
+  sharpnessVacuumScale P D.towerExp D.M D.lossFactorCount (fun τ ↦ p.negWeight τ - p.z) y * twistBlockValue * lastBlockMean
 
 /-- At the supplied point `y`, the test-form coefficient is the product of the sharpness
 vacuum scale, the untwisted empty-row block value, and the character mean of the last two blocks. -/
@@ -786,7 +786,7 @@ and the empty-row pair lifts in the other three blocks. Local sharpness and the 
 give the bound on its pairing. -/
 theorem mainPairTestCoefficient_spec {j : D.LiftIndex} {mainPair q₂ : D.CriticalPair}
     (hMainPair : mainPair.IsMainPair j) (hq₂ : q₂.HasEmptyRow (Fin 4))
-    (y : Fin 12 × Unit → 𝔸f D.E) (hy : Parameters.intVacuum D.twelveSpace (Weil.finVec y) ≠ 0) :
+    (y : Fin 12 × Unit → 𝔸f D.E) (hy : Parameters.intVacuum (ThetaFunction.V₁₂ P D.towerExp) (Weil.finVec y) ≠ 0) :
     let c₀ := mainPairTestCoefficient hMainPair hq₂ y
     c₀ ≠ 0 ∧
       (∀ σ : ℂ ≃+* ℂ, ‖σ c₀‖ ≤ exp (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)) ∧
@@ -813,7 +813,7 @@ theorem mainPairTestCoefficient_spec {j : D.LiftIndex} {mainPair q₂ : D.Critic
     (testFormThirdBlock_spec D χ).1
   have hq₃ (χ) : (q₃ χ).HasEmptyRow (Fin 4) := (testFormThirdBlock_spec D χ).2
   let degree := fun τ ↦ mainPair.negWeight τ - mainPair.z
-  let t := D.sharpnessVacuumScale degree y
+  let t := sharpnessVacuumScale P D.towerExp D.M D.lossFactorCount degree y
   obtain ⟨ht_ne : t ≠ 0, ht, h_depth⟩ := D.sharpnessVacuumScale_spec degree
     (fun τ ↦ Set.mem_Icc.1 (hMainPair.negWeight_sub_z_mem_Icc τ)) y hy
   let L := integralAlgebraicPartGeometricMean hq₁ hq₃

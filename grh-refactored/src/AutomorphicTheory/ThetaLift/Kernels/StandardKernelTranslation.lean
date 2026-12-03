@@ -4,12 +4,11 @@ public import Foundations.PowerSeries.General.Algebra.PolynomialOperators
 public import AutomorphicTheory.Weil.DualPair.KernelLaws
 public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
 public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import New.NumberTheory.Twists.TameCharacters -- shake: keep
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.Substitutions
 
 /-! # Rational translation of the theta kernel on a standard space -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields SchurModule ThetaFunction UnitaryGroups Weil
 
 namespace ThetaLift.Rows
 end ThetaLift.Rows
@@ -23,7 +22,7 @@ noncomputable section
 namespace ThetaLift.Rows
 open MatrixAlgebra.Rows SchurModule.Rows UnitaryGroups.Rows Weil.Rows
 
-open Matrix MvPolynomial Real Fintype Finset Space Parameters RingHom NeZero
+open Matrix MvPolynomial Real Fintype Finset Space RingHom NeZero
 open NumberField (InfinitePlace)
 
 variable {E L N : Type} [Field E] [CMType E] [WeilData E] [Fintype L] [DecidableEq L] [Fintype N]

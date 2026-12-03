@@ -53,43 +53,6 @@ namespace New.Data
 
 open Finset ZMod Nat Columns Parameters RingHom Module Real IsLocalization AtPrime NumberField
 
-/-- Let `T` be a Frobenius cycle with `N` letters: a cycle of `N` ring maps from a local ring `W`,
-each congruent modulo the prime `p = T.p` to the `P`-th power of the one before, with
-`P = p ^ T.frobExp`; put `q = P ^ N`, the size of the residue field. Let `3 ≤ p < D.x₁`, let
-`0 < T.frobExp ≤ r`, where `r = D.ceilLogLifts p` is the least natural number with `D.m ≤ p ^ r`,
-let `N` be at most the number of infinite places, and let `D.m ≤ T.frobExp * N`. With `k = D.k`,
-`a = D.a` and `θ = 1 / (m ^ 2 f)` for the numerical parameters `m = D.m`, `f = D.f` of the data, the
-size conditions `IsLargeDegree` then hold: `0 < r`, `2 r ≤ k`, `0 < θ ≤ 1`, `a ^ 4 ≤ q` and
-`(N k log q / θ) ^ 5 P ^ (3 r) ≤ a`. -/
-theorem isLargeDegree_of_le_card {P : Parameters} (D : Data P) {N : ℕ} [NeZero N] {W O : Type}
-    [CommRing W] [IsLocalRing W] [CommRing O] (T : FrobeniusCycle N W O) (h_three : 3 ≤ T.p)
-    (hp : T.p < D.x₁) (hfrobExp_pos : 0 < T.frobExp)
-    (hfrobExp_le : T.frobExp ≤ D.ceilLogLifts T.p)
-    (hN_le : N ≤ Fintype.card D.Φ) (hm_le : D.m ≤ T.frobExp * N) :
-    T.IsLargeDegree D.k D.a (D.ceilLogLifts T.p) (1 / (D.m ^ 2 * D.f)) := by
-  have : Fact T.p.Prime := ⟨T.prime⟩
-  refine
-    { block_pos := hfrobExp_pos.trans_le hfrobExp_le
-      two_mul_block_le := D.nat_le_of_hasLogBound
-      proportion_pos := one_div_pos.2 (HasLogBound.pos D)
-      proportion_le_one := D.le_of_hasLogBound
-      degree_pow_le := ?_
-      le_degree := ?_ }
-  · exact D.a_pow_four_le_pow_pow h_three hm_le
-  · exact D.mul_log_pow_five_mul_pow_le_a hp hfrobExp_le hN_le
-
-/-- For a Frobenius cycle with `N = ℓ + ℓ` letters, prime `p = T.p` and `P = p ^ T.frobExp`, where
-`0 < T.frobExp ≤ r` and `r = D.ceilLogLifts p` is the least natural number with `D.m ≤ p ^ r`, the
-divisor constant `c = divisorConstant N T.P D.k a r = N a (P ^ (-2 r) + r ^ 2 / (k P))` for `k = D.k`
-and `a = D.a` satisfies `3 c ≤ 12 a ℓ / (m p)`, with `m = D.m`. -/
-theorem three_mul_divisorConstant_le {P : Parameters} (D : Data P) {N ℓ : ℕ} [NeZero N] {W O : Type}
-    [CommRing W] [IsLocalRing W] [CommRing O] (T : FrobeniusCycle N W O)
-    (hfrobExp_pos : 0 < T.frobExp) (hfrobExp_le : T.frobExp ≤ D.ceilLogLifts T.p) (hℓ : ℓ + ℓ = N) :
-    3 * divisorConstant N T.P D.k D.a (D.ceilLogLifts T.p) ≤ 12 * (D.a * ℓ : ℕ) / (D.m * T.p) := by
-  let : Fact T.p.Prime := ⟨T.prime⟩
-  simpa only [divisorConstant] using
-    D.three_mul_card_mul_inverse_powers_le (p := T.p) hfrobExp_pos hfrobExp_le hℓ
-
 /-- Let `Λ` be a marked set of finite places above `p`, let `l ∈ Λ`, and let `j₀` be a natural
 number. The scaled Hecke operator at `l` acts on `D.SourceForm`, the forms of weight `D.columnCount`
 and level `D.levelX 0`; it is `p ^ A` times the Hecke operator of index `r` at `l`, where
@@ -153,12 +116,24 @@ theorem IsMarked.isOntoUpToColength_scaledHeckeOperator {P : Parameters} {p : �
       (le_of_dvd (orderOf_pos _) hΛ.isExceptional.m_dvd_orderOf).trans_eq (by rw [hN, hT_o₀])
     have h_five : 5 ≤ p := P.five_le_of_chiK_ne_one Fact.out h_nonsplit
     rw [← hT_p] at h_five hp_lt
-    simpa only [hT_p] using
-      D.isLargeDegree_of_le_card T (by omega : 3 ≤ T.p) hp_lt hfrobExp_pos hfrobExp_le orderOf_le_card_univ hm
+    have h_large_at_cycle :
+        T.IsLargeDegree D.k D.a (D.ceilLogLifts T.p) (1 / (D.m ^ 2 * D.f)) := by
+      let : Fact T.p.Prime := ⟨T.prime⟩
+      refine
+        { block_pos := hfrobExp_pos.trans_le hfrobExp_le
+          two_mul_block_le := D.nat_le_of_hasLogBound
+          proportion_pos := one_div_pos.2 (HasLogBound.pos D)
+          proportion_le_one := D.le_of_hasLogBound
+          degree_pow_le := ?_
+          le_degree := ?_ }
+      · exact D.a_pow_four_le_pow_pow (by omega : 3 ≤ T.p) hm
+      · exact D.mul_log_pow_five_mul_pow_le_a hp_lt hfrobExp_le orderOf_le_card_univ
+    simpa only [hT_p] using h_large_at_cycle
   have h_cost : 3 * divisorConstant N T.P D.k D.a (D.ceilLogLifts p) ≤
       12 * D.heckeScalingExponent l / (D.m * p) := by
-    simpa only [hT_p, h_exponent] using
-      D.three_mul_divisorConstant_le T hfrobExp_pos hfrobExp_le T.card_isEven_add_self
+    let : Fact T.p.Prime := ⟨T.prime⟩
+    simpa only [divisorConstant, FrobeniusCycle.P, hT_p, h_exponent] using
+      D.three_mul_card_mul_inverse_powers_le (p := T.p) hfrobExp_pos hfrobExp_le T.card_isEven_add_self
   -- The constant of the Frobenius cycle is at most the stated one.
   obtain ⟨h_stable, i, hi, h_index⟩ :
       IsOntoUpToColength (p : embValRing) D.IntegralSourceForm j₀ (hΛ.scaledHeckeOperator ⟨l, hl⟩)

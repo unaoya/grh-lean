@@ -64,6 +64,12 @@ by `κ τ h` columns of height `h` and determinant exponent `e j τ` at `τ`. -/
 def chain (Φ : (j : ℕ) → S j) : ∀ j : ℕ, AlgForm (n 0) κ (e 0) →ₗ[ℂ] AlgForm (n j) κ (e j) :=
   compUpTo fun j ↦ (k j).lift (Φ j)
 
+/-- The linear map obtained by summing the chains with data `Φ x`, weighted by the
+finitely supported coefficients `Ψ x`. -/
+abbrev weightedChainSum {X : Type*} (Ψ : X →₀ ℂ) (Φ : X → ∀ i : ℕ, S i) (j : ℕ) :
+    AlgForm (n 0) κ (e 0) →ₗ[ℂ] AlgForm (n j) κ (e j) :=
+  Ψ.sum fun x c ↦ c • chain k (Φ x) j
+
 open MatrixAlgebra.TensorChain in
 /-- Simultaneously moving the input by `a 0` and factor `i` by `ω(a i, a (i + 1))`
 moves the output of the chain by `a m`.
@@ -183,6 +189,27 @@ def IsJointlyInvariant {X : Type*} (m : ℕ) (s : Finset X) (L : X → (WeylInde
   ∀ a : ∀ j : ℕ, K j, (∀ j ≥ m, a j = 1) → ∀ β : TensorChain S m →ₗ[ℂ] WeylIndex (n m) κ → ℂ,
     ∑ x ∈ s, L x (β (TensorChain.pure (fun j : ℕ ↦ (k j).ω (a j, a (j + 1)) (Φ x j)) m)) =
       ∑ x ∈ s, L x (β (TensorChain.pure (Φ x) m))
+
+omit [∀ j, IsLevel (K j)] in
+/-- A weighted sum of tensors grouped in pairs is jointly invariant after regrouping into
+single factors if every paired kernel action with trivial terminal component fixes the sum. -/
+theorem IsJointlyInvariant.of_pairedTensor_sum_fixed {X : Type*}
+    (m : ℕ) (Ψ : X →₀ ℂ) (Φ : X → ∀ j : ℕ, S j)
+    (h_fix : ∀ b : ∀ j : ℕ, K j, b (2 * m) = 1 →
+      let t := Ψ.sum fun x c ↦ c • TensorChain.pure
+        (fun i ↦ Φ x (2 * i) ⊗ₜ Φ x (2 * i + 1)) m
+      TensorChain.map (twoKernelAction k fun j ↦ b j) m t = t) :
+    IsJointlyInvariant k (2 * m) Ψ.support (fun x ↦ Ψ x • LinearMap.id) Φ := by
+  let regroup : TensorChain (fun i ↦ S (2 * i) ⊗[ℂ] S (2 * i + 1)) m →ₗ[ℂ]
+      TensorChain S (2 * m) :=
+    TensorChain.lift (liftInPairs (M := fun j ↦ TensorChain S j) fun j ↦
+      TensorProduct.mk ℂ (S j) (TensorChain S j)) (1 : ℂ) m
+  have h_regroup (f : ∀ j : ℕ, S j) :
+      regroup (pure (fun i : ℕ ↦ f (2 * i) ⊗ₜ f (2 * i + 1)) m) = pure f (2 * m) :=
+    (lift_pure ..).trans (compUpTo_liftInPairs_tmul ..)
+  intro b hb β
+  have h_inv := congrArg (fun z ↦ β (regroup z)) (h_fix b (hb _ le_rfl))
+  simpa [twoKernelAction, ← h_regroup, Finsupp.sum] using h_inv
 
 /-- Representatives of the classes `c j` for `j < m`, followed by the points `g j` for `m ≤ j`. -/
 def classPoints {m : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ, Gf E (n j)) (j : ℕ) :

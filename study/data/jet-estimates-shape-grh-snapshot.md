@@ -42,11 +42,11 @@
 
 ### `New.Data.sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData）
 
-- 閉包 4063：New 202、Lib 0、その他 3861
-- New の部分：辺 1356、高さ 19（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 8 段
-- 段ごとの幅（New）：0:1 1:29 2:52 3:41 4:28 5:29 6:14 7:7 8:1
-- New から Lib へ出る辺 831（Lib の宣言 142、出口の New の宣言 198）
-- New のフォルダ：New.Setting.Sizes 71、New.Setting.Data 57、New.NumberTheory.PrimeSums 43、New.JetEstimates.Sharpness 30、New.NumberTheory.Levels 1
+- 閉包 4055：New 179、Lib 0、その他 3876
+- New の部分：辺 1134、高さ 19（頂点から New の葉までの最長の段数）、頂点から最も遠い New の宣言まで 8 段
+- 段ごとの幅（New）：0:1 1:50 2:50 3:19 4:17 5:24 6:12 7:5 8:1
+- New から Lib へ出る辺 664（Lib の宣言 134、出口の New の宣言 175）
+- New のフォルダ：New.Setting.Sizes 71、New.Setting.Data 57、New.NumberTheory.PrimeSums 43、New.JetEstimates.Sharpness 7、New.NumberTheory.Levels 1
 
 ### 閉包（New）の重なり：行の閉包のうち列の閉包にも入る数
 
@@ -57,7 +57,7 @@
 | hasNormalForm_atRoot | 0 | 0 | 0 | 0 | 0 | 0 |
 | norm_schurJet_jetSeries_le_o | 0 | 0 | 0 | 0 | 0 | 0 |
 | mem_raises_predictedDivisibi | 0 | 0 | 0 | 0 | 0 | 0 |
-| sharpnessVacuumScale_spec | 1 | 25 | 0 | 0 | 0 | 202 |
+| sharpnessVacuumScale_spec | 1 | 25 | 0 | 0 | 0 | 179 |
 
 ### 頂点どうし：行の頂点の閉包に列の頂点が入るか
 

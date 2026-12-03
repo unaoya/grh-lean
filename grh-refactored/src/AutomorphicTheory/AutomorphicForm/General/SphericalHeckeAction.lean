@@ -1,12 +1,13 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.LevelAlgebra
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.Basic
 
 /-!
 # Spherical Hecke actions on fixed vectors
 -/
 
-open Analysis AutomorphicForm MatrixAlgebra NumberFields
+open Analysis AutomorphicForm MatrixAlgebra NumberFields UnitaryGroups
 
 @[expose] public section
 
@@ -42,6 +43,15 @@ def sphericalHeckeActionAtLevel :
 def sphericalHeckeAlgebra :
     Subalgebra ℂ (∀ i, Module.End ℂ (levelSpace (ρ i) J)) :=
   (sphericalHeckeActionAtLevel H J ρ).range
+
+/-- The spherical group algebra acts simultaneously on forms of the given parameter fixed by
+the level, for every Hermitian space with the given basis indices. -/
+def sphericalHeckeActionOnForms {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
+    (H J : Subgroup (Gf E n)) (l : NumberField.InfinitePlace E → n → ℤ) :
+    sphericalAlgebraAtLevel H J →ₐ[ℂ]
+      (∀ {s : n → ℤˣ} (V : Space E n s), Module.End ℂ (V.levelFormSubmodule (typeKernel l s) J 1)) :=
+  AlgHom.pi fun s ↦ sphericalHeckeActionAtLevel H J
+    (fun V : Space E n s ↦ V.formRep (typeKernel l s))
 
 end AutomorphicForm
 

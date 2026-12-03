@@ -1,6 +1,7 @@
 module
 
 public import New.LowerBound.AuxiliaryForms.DeepLevelRestriction
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.StationaryRestrictionPoint
 
 /-!
 # Vanishing at the first grid node
@@ -37,30 +38,25 @@ private lemma New.Data.isSteep_gridRestriction {P : Parameters} (D : Data P)
     DiscreteSeries.IsSteep l' (D.liftWeight 0 w) (D.steepNumbering true) ∧ l'.HasGap D.gap :=
   D.gridSigns_true_zero ▸ ⟨D.steepNumbering_spec true w, D.hasGap_gridParam w true 0 0 0⟩
 
-/-- At an infinite place `w`, the first grid restriction uses the local
-`stationaryPeriodPoint` for the parameter on `Y₀` and the negative of the parameter on the grid. -/
-noncomputable def New.Data.gridStationaryPoints {P : Parameters} (D : Data P) :
-    GInf D.E (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) :=
-  fun w ↦
-    let l' : HCParam (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) := D.gridParam true 0 0 0 w
-    have h_steep : DiscreteSeries.IsSteep (-(-l')) (D.liftWeight 0 w) (D.steepNumbering true) := by
-      simpa only [neg_neg] using (D.isSteep_gridRestriction w).1
-    have rank_ub : D.HasLogUpper (Fintype.card (D.Y 0)) (5 * D.logX + 3) :=
-      D.hasLogUpper_of_le_of_nonneg (F := D.r) (by simp [D.card_rowIndex]) (Nat.cast_nonneg _)
-    have h_even : Even (2 * D.ϱ + 2) := by grind
-    (D.steepNumbering_spec false w).stationaryPeriodPoint
-      (l' := -l') (h := D.r ^ 7) h_even h_steep D.le_of_hasLogBound
-      ((D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound)
-
-/-- Transport the local stationary points `D.gridStationaryPoints` to the signs of the first
-grid node via `D.gridSigns_true_zero.symm`. -/
+/-- The stationarity construction for the parameters at the first grid node, transported to the
+signs of that node via `D.gridSigns_true_zero.symm`. -/
 noncomputable def New.Data.gridRestrictionPoint {P : Parameters} (D : Data P) :
-    GInf (n := D.Y 0 ⊕ Unit) D.E (D.gridSigns true 0 0 0) :=
-  New.Exchange.peterssonRestrictPoint D.gridSigns_true_zero.symm D.gridStationaryPoints
+    GInf (n := D.Y 0 ⊕ Unit) D.E (D.gridSigns true 0 0 0) := by
+  let l' (w : D.Φ) : HCParam (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) := D.gridParam true 0 0 0 w
+  have h_steep (w : D.Φ) : DiscreteSeries.IsSteep (-(-(l' w))) (D.liftWeight 0 w) (D.steepNumbering true) := by
+    have hs : DiscreteSeries.IsSteep (l' w) (D.liftWeight 0 w) (D.steepNumbering true) :=
+      D.gridSigns_true_zero ▸ D.steepNumbering_spec true w
+    simpa only [neg_neg] using hs
+  have rank_ub : D.HasLogUpper (Fintype.card (D.Y 0)) (5 * D.logX + 3) :=
+    D.hasLogUpper_of_le_of_nonneg (F := D.r) (by simp [D.card_rowIndex]) (Nat.cast_nonneg _)
+  have h_even : Even (2 * D.ϱ + 2) := by grind
+  exact D.gridSigns_true_zero.symm ▸ stationaryRestrictionPoint (l' := fun w ↦ -(l' w)) (h := D.r ^ 7)
+    h_even (D.steepNumbering_spec false) h_steep (fun _ ↦ D.le_of_hasLogBound)
+    (fun w ↦ (D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound)
 
 /-- A form `y` on `Y₀ = D.spaceY 0` of type `D.paramW` and level `J_M = D.chosenLevel`
 vanishes if it is Petersson orthogonal to `x ↦ φ ((x ⊕ 1) g)` for
-all `φ` in `D.GridLevelForm 0`, the forms on `Ỹ^0_0` of type `D.gridKernel true 0 0 true` and of
+all `φ` in `D.GridLevelForm 0`, the forms on `Ỹ^0_0` of type `-D.gridParam true 0 0 0` and of
 the principal level of `D.gridLevelGen`. Here `g = D.gridRestrictionPoint` is the archimedean
 point assembled from the local stationary points of the first grid node. -/
 lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
@@ -87,8 +83,8 @@ lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
   let β : ℝ := √D.M ^ ⌈D.x⌉₊
   let A : ℕ := D.r ^ 4
   let N : ℕ := 20 * (Fintype.card (D.Y 0 ⊕ Unit) + Fintype.card (D.Y 0)) ^ 2
-  have h_sizes : Exchange.HasDeepLevelSizes D (D.Y 0) A ⌈20 * D.b⌉₊ N β
-      (β ^ (20 * A * (D.f + 1))) :=
+  have h_sizes : UnitaryGroups.Space.HasDeepLevelSizes D.E (D.Y 0) D.M D.cyclotomicConductor
+      D.gridLevelGen A ⌈20 * D.b⌉₊ N β (β ^ (20 * A * (D.f + 1))) :=
     { rank_sq_lt := D.nat_lt_of_hasLogBound
       exponent_lt := D.nat_lt_of_hasLogBound
       dim_le := D.nat_le_of_hasLogBound
@@ -96,22 +92,20 @@ lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
       rank_pow_le := D.le_of_hasLogBound
       places_le := D.le_of_hasLogBound
       pow_le := le_rfl
-      pow_le_norm_gridLevelGen := fun w ↦ by
+      pow_le_norm_generator := fun w ↦ by
         rw [D.norm_gridLevelGen w, ← pow_mul, ← pow_mul]
         exact h_mono D.nat_le_of_hasLogBound }
-  refine Exchange.peterssonRestrictPoint_spec (D := D) (V := D.spaceY 0) (D.Y 0) A β
-    (h_signs := D.gridSigns_true_zero.symm)
-    (h_gap := fun w ↦ (D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound)
-    (h_gap' := fun w ↦ (D.hasGap_gridParam w true 0 0 0).neg.mono D.nat_le_of_hasLogBound)
-    (h_entry := abs_param_le false) h_sizes D.gridStationaryPoints fun w ↦ ?_
-  -- `gridSigns_true_zero` writes the signs of `Ỹ^0_0` as those of `Y₀` followed by `1`; along this
-  -- equality the facts on `D.gridParam true 0 0 0 w` are facts on `l'`.
-  let l' : HCParam (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) := D.gridParam true 0 0 0 w
-  let e' := D.steepNumbering true
-  obtain ⟨h_steep_l', h_gap'⟩ : DiscreteSeries.IsSteep l' (D.liftWeight 0 w) e' ∧ l'.HasGap D.gap :=
-    D.isSteep_gridRestriction w
-  have h_steep_neg : DiscreteSeries.IsSteep (-(-l')) (D.liftWeight 0 w) e' := by rwa [neg_neg]
-  have h_card_bound : (Fintype.card (D.Y 0 ⊕ Unit) : ℝ) ^ 4 *
+  -- The grid signs identify the local parameter with one on the sum with a positive line.
+  let l' (w : D.Φ) : HCParam (Sum.elim (D.signsY 0) (1 : Unit → ℤˣ)) := D.gridParam true 0 0 0 w
+  have h_steep (w : D.Φ) : DiscreteSeries.IsSteep (-(-(l' w))) (D.liftWeight 0 w) (D.steepNumbering true) := by
+    simpa only [neg_neg] using (D.isSteep_gridRestriction w).1
+  have hB (w : D.Φ) : 1 ≤ (D.liftWeight 0 w : ℝ) := D.le_of_hasLogBound
+  have h_even : Even (2 * D.ϱ + 2) := by grind
+  have hl (w : D.Φ) : (toHCParam (n := D.Y 0) (D.signsY 0) (D.paramW w)).HasLargeGap (D.r ^ 7) :=
+    (D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound
+  have hl' (w : D.Φ) : (-(l' w)).HasLargeGap (D.r ^ 7) :=
+    (D.isSteep_gridRestriction w).2.neg.mono D.nat_le_of_hasLogBound
+  have h_card_bound (w : D.Φ) : (Fintype.card (D.Y 0 ⊕ Unit) : ℝ) ^ 4 *
       (6 * D.liftWeight 0 w) ^ (2 * (2 * D.ϱ + 2) + 2) ≤ β := by
     grw [show (Fintype.card (D.Y 0 ⊕ Unit) : ℝ) ≤ √D.M from D.le_of_hasLogBound,
       show (6 * D.liftWeight 0 w : ℝ) ≤ √D.M from D.le_of_hasLogBound, ← pow_add]
@@ -120,15 +114,19 @@ lemma New.Data.gridRestrictionPoint_spec {P : Parameters} (D : Data P) :
       Real.log β) ^ 3 ≤ (D.r ^ 7 : ℕ) := by
     rw [Real.log_pow]
     exact D.le_of_hasLogBound
-  have h_even : Even (2 * D.ϱ + 2) := by grind
-  have hl : (toHCParam (n := D.Y 0) (D.signsY 0) (D.paramW w)).HasLargeGap (D.r ^ 7) :=
-    (D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound
-  have hl' : (-l').HasLargeGap (D.r ^ 7) := h_gap'.neg.mono D.nat_le_of_hasLogBound
   have hn : (Fintype.card (D.Y 0 ⊕ Unit) : ℝ) + Fintype.card (D.Y 0) + ⌈20 * D.b⌉₊ ≤ β :=
     D.le_of_hasLogBound
-  exact (D.steepNumbering_spec false w).stationaryPeriodPoint_spec (l' := -l') (h := D.r ^ 7)
-    h_even h_steep_neg D.le_of_hasLogBound hl hl'
-    (hL := abs_param_le false w) (hL' := fun x ↦ (abs_neg _).trans_le (abs_param_le true w x))
+  let ω := stationaryRestrictionPoint (l' := fun w ↦ -(l' w)) h_even (D.steepNumbering_spec false) h_steep hB hl
+  refine UnitaryGroups.Space.eq_zero_of_deepLevel_petersson_restrictions (V := D.spaceY 0)
+    (h_signs := D.gridSigns_true_zero.symm)
+    (h_gap := fun w ↦ (D.hasGap_signsY_paramW w).mono D.nat_le_of_hasLogBound)
+    (h_gap' := fun w ↦ (D.hasGap_gridParam w true 0 0 0).neg.mono D.nat_le_of_hasLogBound)
+    (h_entry := abs_param_le false)
+    (h_shallow := D.principalLevel_le_chosenLevel (Dvd.intro _ D.piM_mul_star))
+    (h_deep := D.principalLevel_le_chosenLevel D.piM_dvd_gridLevelGen)
+    (h_different := P.conductor_mem_differentIdeal) h_sizes ω ?_
+  exact stationaryRestrictionPoint_spec (l' := fun w ↦ -(l' w)) h_even (D.steepNumbering_spec false)
+    h_steep hB hl hl' (abs_param_le false) (fun w x ↦ (abs_neg _).trans_le (abs_param_le true w x))
     D.le_of_hasLogBound hn h_card_bound h_log
 
 end RowsReached

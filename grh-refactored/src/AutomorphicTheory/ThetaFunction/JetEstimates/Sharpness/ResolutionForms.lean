@@ -67,6 +67,23 @@ lemma phi_divPiMBarVectors {w : J → P.E s} (τ : P.Φ s) (i : J) :
 
 namespace IsSharpnessLevel
 
+/-- A generator whose norm is the product of two completely split level primes satisfies the
+sharpness level condition. -/
+lemma of_split_levelPrimes {P : Parameters} {s : ℕ} {piBar : 𝓞 P.K}
+    (levelPrime : Fin 2 → ℕ) (h_prime : ∀ i, (levelPrime i).Prime)
+    (h_mod : ∀ i, levelPrime i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_norm : piBar * star piBar = levelPrime 0 * levelPrime 1) :
+    IsSharpnessLevel P s (levelPrime 0 * levelPrime 1) piBar := by
+  refine ⟨by simpa only [Nat.cast_mul] using h_norm,
+    mul_ne_zero (h_prime 0).ne_zero (h_prime 1).ne_zero, ?_⟩
+  intro p _ h_nonsplit
+  have hp : p.Prime := Fact.out
+  have h_level (i : Fin 2) : ¬p ∣ levelPrime i := fun h_dvd ↦ by
+    obtain rfl : p = levelPrime i := (prime_dvd_prime_iff_eq hp (h_prime i)).1 h_dvd
+    exact h_nonsplit (Parameters.chiK_eq_one_of_modEq_one (h_mod i))
+  exact hp.not_dvd_mul (fun h_dvd ↦ h_nonsplit (P.chiK_eq_one_of_dvd hp h_dvd))
+    (hp.not_dvd_mul (h_level 0) (h_level 1))
+
 variable (hlevel : IsSharpnessLevel P s M piBar)
 
 include hlevel in

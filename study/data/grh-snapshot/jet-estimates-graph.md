@@ -139,45 +139,43 @@ flowchart TD
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
 
-### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:344）
+### ④ 付値 ≤ s_fin（鋭さ）：`sharpnessVacuumScale_spec`（New.JetEstimates.Sharpness.AdmissibleData:242）
 
-閉包：New の宣言 202（定理 148、行数の合計 1372）、Lib の宣言 3851、New のモジュール 10。証明の中で使う別の評価：⓪ `CyclotomicTower.Parameters.hasNormalForm_atRoot`。
+閉包：New の宣言 179（定理 136、行数の合計 1184）、Lib の宣言 3866、New のモジュール 9。証明の中で使う別の評価：⓪ `CyclotomicTower.Parameters.hasNormalForm_atRoot`。
 
 ```mermaid
 flowchart TD
   subgraph f0["JetEstimates.Sharpness"]
-    m0[["④ AdmissibleData（21）"]]
-    m1["LevelFrame（9）"]
+    m0[["④ AdmissibleData（7）"]]
   end
   subgraph f1["NumberTheory.Levels.LevelM"]
-    m2["ChosenPlaces（1）"]
+    m1["ChosenPlaces（1）"]
   end
   subgraph f2["NumberTheory.PrimeSums"]
-    m3["LocalPrimeSums（2）"]
-    m4["NearPairs（41）"]
+    m2["LocalPrimeSums（2）"]
+    m3["NearPairs（41）"]
   end
   subgraph f3["Setting"]
-    m5["Data（57）"]
+    m4["Data（57）"]
   end
   subgraph f4["Setting.Sizes"]
-    m6["Field（3）"]
-    m7["Magnitudes（64）"]
-    m8["ScaleAndTowerBounds（1）"]
-    m9["Weights（3）"]
+    m5["Field（3）"]
+    m6["Magnitudes（64）"]
+    m7["ScaleAndTowerBounds（1）"]
+    m8["Weights（3）"]
   end
   m0 --> m1
   m0 --> m2
   m0 --> m3
-  m0 --> m4
-  m1 --> m6
-  m2 --> m5
-  m3 --> m5
-  m4 --> m8
-  m4 --> m9
-  m6 --> m7
-  m7 --> m5
-  m8 --> m5
-  m9 --> m7
+  m0 --> m5
+  m1 --> m4
+  m2 --> m4
+  m3 --> m7
+  m3 --> m8
+  m5 --> m6
+  m6 --> m4
+  m7 --> m4
+  m8 --> m6
 ```
 
 図の数はモジュールの中の、閉包にある New の宣言の数。矢印は「使う」（推移的な辺は省いた）。
@@ -186,9 +184,32 @@ flowchart TD
 
 | 定理 | 場所 | 行数 | 閉包（New） | その定理を含む別の評価 |
 |---|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:306 | 37 | 186 |  |
-| `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:43 | 7 | 105 |  |
-| `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:269 | 36 | 89 |  |
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:180 | 61 | 164 |  |
+| `sharpnessDegreeConditions_of_degreeInWeightInterval` | JetEstimates.Sharpness.AdmissibleData:23 | 10 | 101 |  |
+| `instHasLogBoundCastRealKHAddHMulOfNatLogXIteEqBoolTrueNeg` | Setting.Sizes.Magnitudes:515 | 7 | 50 |  |
+| `hasLogBound_f` | Setting.Sizes.Magnitudes:553 | 6 | 48 |  |
+| `instHasLogBoundCastRealTowerDegTowerExpHAddHMulOfNatLogXIteEqBoolTrueHDivLogLogB` | Setting.Sizes.Magnitudes:537 | 15 | 44 |  |
+| `instHasLogUpperLogHAddRealMaxOfNatLogBHSubNegHMul` | Setting.Sizes.Magnitudes:373 | 15 | 30 |  |
+| `instHasLogBoundCastRealMHMulIteEqBoolTrueOfNatLogB` | Setting.Sizes.Magnitudes:582 | 4 | 24 |  |
+| `instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue` | Setting.Sizes.Magnitudes:446 | 4 | 20 |  |
+| `instHasLogUpperConstantBoundLogLogB` | Setting.Sizes.Magnitudes:456 | 3 | 18 |  |
+| `scale_inequalities` | Setting.Sizes.Magnitudes:82 | 11 | 14 |  |
+| `instHasLogLowerInvRealNegOfHasLogUpper` | Setting.Sizes.Magnitudes:319 | 5 | 13 |  |
+| `le_of_hasLogBound` | Setting.Sizes.Magnitudes:428 | 3 | 13 |  |
+| `instHasLogUpperInvRealNegOfHasLogLower` | Setting.Sizes.Magnitudes:313 | 5 | 13 |  |
+| `instHasLogBoundOfNatRealIteEqBoolTrue` | Setting.Sizes.Magnitudes:241 | 3 | 13 |  |
+| `instHasLogBoundHDivRealHAddOfInv` | Setting.Sizes.Magnitudes:325 | 2 | 13 |  |
+| `instHasLogBoundHPowRealNatHMulCast` | Setting.Sizes.Magnitudes:253 | 9 | 12 |  |
+| `hasLogBound_add` | Setting.Sizes.Magnitudes:290 | 22 | 12 |  |
+| `hasLogBound_mul` | Setting.Sizes.Magnitudes:275 | 14 | 12 |  |
+| `hasLogBound_natCast` | Setting.Sizes.Magnitudes:230 | 10 | 12 |  |
 | `instIsCMFieldE` | Setting.Data:190 | 1 | 10 |  |
+| `instNeZeroNatM` | Setting.Data:251 | 1 | 10 |  |
 | `instNumberFieldE` | Setting.Data:190 | 1 | 8 |  |
+| `instHasLogUpperAbsReal` | Setting.Sizes.Magnitudes:366 | 2 | 8 |  |
+| `instHasLogBoundCastRealCeilIteEqBoolTrueOfHasLogUpperHAddAbsOfNat` | Setting.Sizes.Magnitudes:337 | 5 | 8 |  |
+| `instHasLogBoundOfNatReal` | Setting.Sizes.Magnitudes:245 | 2 | 7 |  |
+| `instHasLogBoundExp` | Setting.Sizes.Magnitudes:248 | 2 | 7 |  |
+| `instHasLogBoundCastRealHMulNat` | Setting.Sizes.Magnitudes:328 | 2 | 7 |  |
+| `le_constantBound` | Setting.Sizes.Magnitudes:61 | 20 | 2 |  |
 

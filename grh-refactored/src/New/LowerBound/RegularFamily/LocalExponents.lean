@@ -1,5 +1,6 @@
 module
 
+public import GaloisRepresentations.PadicHodge.Lifting.CupOrthogonalityBounds
 public import NumberTheory.ClassField.NumberTheory.PrimeSums.PrimeValuationSums
 public import NumberTheory.ProductFormula.RationalProductFormula
 public import GaloisRepresentations.Selmer.Cyclotomic.Kolyvagin.OddSha -- shake: keep
@@ -47,13 +48,17 @@ noncomputable def inverseRatioValuationBound (p : ℕ) (D : Data P) : NNReal :=
 
 variable (D : Data P) (p : ℕ)
 
-/-- The unit at `p` of the bound on the loss of a lift, for the data `D`:
-`10⁶ (m/k) (natB v_p(M) + crystallineLoss halfGap natB p)`, where `v_p` is the `p`-adic valuation
-and `M = D.M` is the product of the two level primes. The factor `10⁶` is a convenient
-common upper estimate: the crystalline calculation only requires `3 · 10⁵`, and the
-tame estimate is absorbed using the lower bound on the weight. -/
+/-- The coefficient of `v_p(M)` in the local loss. The factor `D.t` allows the same bound
+to be divided by `D.t` for each rank-one character summand. -/
+def tameDefectCoefficient : ℕ :=
+  D.t * (2 * PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
+    (D.halfGap ^ 2 + 1) (4 * D.t))
+
+/-- The sum of the tame loss at the level and the crystalline loss at `p`, before
+multiplying by the local-degree allowance. -/
 noncomputable def defectBound (p : ℕ) : NNReal :=
-  10 ^ 6 * (D.m / D.k * (D.natB * padicValNat p D.M + crystallineLoss D.halfGap D.natB p))
+  tameDefectCoefficient D * padicValNat p D.M +
+    3 * 10 ^ 5 * (D.m / D.k) * crystallineLoss D.halfGap D.natB p
 
 open scoped Classical in
 /-- A positive integer, at most `2 ^ (4 (N + t + 3) ^ 27) h_E` for the conductor `N` and the class
@@ -137,10 +142,11 @@ geometric contribution. -/
 noncomputable def regularRatioLogSumBound : ℝ :=
   4 * (log (D.levelPrime 0 - 1 : ℕ) + log (D.levelPrime 1 - 1 : ℕ)) + 2
 
-/-- The logarithm of the level contribution, with multiplicity `natB`, plus the logarithm
-of the factorial and weight-window product accounting for the crystalline loss. -/
+/-- The logarithms of the level and crystalline-loss integers, weighted by the
+coefficients in `defectBound`. -/
 noncomputable def localDefectLogSum : ℝ :=
-  D.natB * log D.M + log (crystallineLossInteger D.halfGap D.natB)
+  tameDefectCoefficient D * log D.M +
+    3 * 10 ^ 5 * ((D.m : ℝ) / D.k) * log (crystallineLossInteger D.halfGap D.natB)
 
 /-- The coefficient of the logarithm of the chosen level group order in the projection
 allowance. It accounts for the twist, the primes above the level, and the Ribet operator. -/
@@ -154,7 +160,7 @@ noncomputable def oddClassLogBound : ℝ :=
 
 /-- The sum of the local-defect, group-order, odd-class and geometric allowances. -/
 noncomputable def regularProjectionLogSumBound : ℝ :=
-  4 * 10 ^ 6 * (D.f * ((D.m : ℝ) / D.k)) * D.localDefectLogSum +
+  4 * D.f * D.localDefectLogSum +
     D.projectionGroupOrderLogCoefficient * log D.chosenGroupOrder +
     D.t * D.oddClassLogBound + (1 + 2 * D.t) * 2
 
@@ -186,37 +192,29 @@ open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.
 integers whose valuations define it, with the same coefficients. -/
 lemma New.Selmer.sum_defectBound_mul_log_le {P : Parameters} (D : Data P) (T : Finset ℕ)
     (hT : ∀ p ∈ T, p.Prime) :
-    ∑ p ∈ T, (defectBound D p : ℝ) * log p ≤
-      10 ^ 6 * ((D.m : ℝ) / D.k) * D.localDefectLogSum := by
-  calc
-    _ = (10 ^ 6 * ((D.m : ℝ) / D.k)) *
-        ∑ p ∈ T, ((D.natB : ℝ) * padicValNat p D.M +
-          padicValNat p (crystallineLossInteger D.halfGap D.natB)) * log p := by
-      rw [mul_sum]
-      refine sum_congr rfl fun p _ ↦ ?_
-      push_cast [defectBound, crystallineLoss]
-      ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left (by
-      simpa only [Data.localDefectLogSum, one_mul] using sum_mul_log_le_of_weighted_add T
-        (ProductFormula.sum_padicValNat_mul_log_le T hT (a := D.M) le_rfl)
-        (ProductFormula.sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger D.halfGap D.natB) le_rfl)
-        (c := D.natB) (d := 1) (by positivity) zero_le_one) (by positivity)
+    ∑ p ∈ T, (defectBound D p : ℝ) * log p ≤ D.localDefectLogSum := by
+  simpa only [Data.localDefectLogSum, defectBound, NNReal.coe_add, NNReal.coe_mul,
+    NNReal.coe_div, NNReal.coe_pow, NNReal.coe_natCast, NNReal.coe_ofNat, crystallineLoss] using
+    sum_mul_log_le_of_weighted_add T
+      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := D.M) le_rfl)
+      (ProductFormula.sum_padicValNat_mul_log_le T hT (a := crystallineLossInteger D.halfGap D.natB) le_rfl)
+      (c := tameDefectCoefficient D) (d := 3 * 10 ^ 5 * ((D.m : ℝ) / D.k))
+      (by positivity) (by positivity)
 
 /-- The weighted local-defect allowance includes the factor `4 f` for the local degrees. -/
 private lemma sum_localDefectBound_mul_log_le_explicit {P : Parameters} (D : Data P)
     (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
-    ∑ p ∈ T, (localDefectBound D p : ℝ) * log p ≤
-      4 * 10 ^ 6 * (D.f * ((D.m : ℝ) / D.k)) * D.localDefectLogSum := by
+    ∑ p ∈ T, (localDefectBound D p : ℝ) * log p ≤ 4 * D.f * D.localDefectLogSum := by
   calc
     _ = 4 * D.f * (∑ p ∈ T, (defectBound D p : ℝ) * log p) := by
       simp [localDefectBound, mul_sum, mul_assoc]
-    _ ≤ 4 * D.f * (10 ^ 6 * ((D.m : ℝ) / D.k) * D.localDefectLogSum) := by
-      grw [sum_defectBound_mul_log_le D T hT]
-    _ = _ := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (sum_defectBound_mul_log_le D T hT) (by positivity)
 
-/-- The tame and crystalline contributions have total logarithm at most `27 b log b`. -/
-private lemma log_defectProduct_le {P : Parameters} (D : Data P) :
-    D.localDefectLogSum ≤ 27 * D.b * D.logB := by
+/-- The former common budget uses `b log M` for the level and the logarithm of the
+crystalline-loss integer. -/
+private lemma log_level_and_crystallineLossInteger_le {P : Parameters} (D : Data P) :
+    (D.natB : ℝ) * log D.M + log (crystallineLossInteger D.halfGap D.natB) ≤
+      27 * D.b * D.logB := by
   let h := D.halfGap
   let b := D.natB
   let K : ℕ := (2 * b).factorial * ((b + 30 * h ^ 3) ^ (60 * h ^ 3)) ^ h ^ 3
@@ -228,8 +226,7 @@ private lemma log_defectProduct_le {P : Parameters} (D : Data P) :
   have h_loss : crystallineLossInteger h b ≤ K :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (prod_Ioc_natB_le_pow D) _)
   calc
-    D.localDefectLogSum ≤ D.natB * log D.M + log K := by
-      unfold Data.localDefectLogSum
+    _ ≤ D.natB * log D.M + log K := by
       exact add_le_add_right (log_le_log (Nat.cast_pos.mpr h_loss_pos) (Nat.cast_le.mpr h_loss)) _
     _ ≤ 27 * D.b * D.logB := ?_
   dsimp only [K, h, b]
@@ -273,6 +270,32 @@ private lemma log_defectProduct_le {P : Parameters} (D : Data P) :
   rw [Nat.cast_mul, log_mul (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
     (Nat.cast_ne_zero.2 (by positivity)), D.cast_natB]
   nlinarith [mul_le_mul_of_nonneg_left h_M h_b.le]
+
+/-- Compare the exact local loss sum with the numerical allowance used by the global budget. -/
+private lemma log_defectProduct_le {P : Parameters} (D : Data P) :
+    D.localDefectLogSum ≤ 10 ^ 6 * ((D.m : ℝ) / D.k) * (27 * D.b * D.logB) := by
+  have ht : (0 : ℝ) < D.t := Nat.cast_pos.2 D.t_odd.pos
+  have h_exponent :
+      2 * (PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
+        (D.halfGap ^ 2 + 1) (4 * D.t) : ℝ) ≤ 10 ^ 6 * ((D.m : ℝ) / D.k) * D.natB / D.t := by
+    push_cast [PadicHodge.Lift.tameCupExponent]
+    exact D.le_of_hasLogBound
+  have h_tame : (tameDefectCoefficient D : ℝ) ≤ 10 ^ 6 * ((D.m : ℝ) / D.k) * D.natB := by
+    rw [tameDefectCoefficient]
+    push_cast
+    rw [mul_comm (D.t : ℝ)]
+    exact (le_div_iff₀ ht).1 h_exponent
+  calc
+    _ ≤ (10 ^ 6 * ((D.m : ℝ) / D.k) * D.natB) * log D.M +
+        (10 ^ 6 * ((D.m : ℝ) / D.k)) * log (crystallineLossInteger D.halfGap D.natB) := by
+      unfold Data.localDefectLogSum
+      have h_level := log_natCast_nonneg D.M
+      have h_crystalline := log_natCast_nonneg (crystallineLossInteger D.halfGap D.natB)
+      gcongr
+      norm_num
+    _ = (10 ^ 6 * ((D.m : ℝ) / D.k)) *
+        (D.natB * log D.M + log (crystallineLossInteger D.halfGap D.natB)) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (log_level_and_crystallineLossInteger_le D) (by positivity)
 
 /-- The odd-class bound has logarithm at most `4 (N + t + 3)²⁷ log 2 + log h_E`. -/
 private lemma log_oddClassLengthBoundingInteger_le {P : Parameters} (D : Data P) :
@@ -369,7 +392,7 @@ lemma New.Data.sum_regularProjectionLogBound_le {P : Parameters} (D : Data P) (T
         twistedSelmerLengthBound, twistRamificationAllowance,
         a, Data.projectionGroupOrderLogCoefficient]
       ring
-    _ ≤ 4 * 10 ^ 6 * (D.f * ((D.m : ℝ) / D.k)) * D.localDefectLogSum +
+    _ ≤ 4 * D.f * D.localDefectLogSum +
         a * log D.chosenGroupOrder + D.t * D.oddClassLogBound + (1 + 2 * D.t) * 2 := by
       grw [sum_localDefectBound_mul_log_le_explicit D T hT, h_group, h_odd, sum_half_pow_mul_log_le T]
     _ = D.regularProjectionLogSumBound := rfl
@@ -398,7 +421,7 @@ lemma New.Data.regularDenominatorLogSumBound_le_projectionDenominatorLogBudget {
     have h_factor : (1 : ℝ) ≤ 1 + 2 * D.t := by linarith
     nlinarith only [mul_le_mul_of_nonneg_right h_factor h_base]
   calc
-    _ ≤ 4 * 10 ^ 6 * (D.f * ((D.m : ℝ) / D.k)) * (27 * D.b * D.logB) +
+    _ ≤ 4 * D.f * (10 ^ 6 * ((D.m : ℝ) / D.k) * (27 * D.b * D.logB)) +
         a * log D.chosenGroupOrder +
         D.t * (4 * (D.cyclotomicConductor + D.t + 3) ^ 27 * log 2 + D.x ^ 30) +
         (1 + 2 * D.t) * 2 + D.x ^ 30 := by

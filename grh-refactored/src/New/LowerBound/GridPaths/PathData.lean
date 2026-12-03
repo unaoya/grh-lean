@@ -3,6 +3,13 @@ module
 public import New.YoungDiagram.Grids.CornerCounts
 public import AutomorphicTheory.Weil.DualPair.Flip
 public import New.LowerBound.GridPaths.Paths
+public import AutomorphicTheory.ThetaLift.Grid.GridSpaces
+public import AutomorphicTheory.ThetaLift.Grid.GridFormMaps
+public import AutomorphicTheory.ThetaLift.Grid.GridEdgeData
+public import AutomorphicTheory.ThetaLift.Grid.SupportedGridTuples
+public import AutomorphicTheory.ThetaLift.Grid.PathData
+public import AutomorphicTheory.ThetaLift.Grid.EdgeCharacters
+public import AutomorphicTheory.ThetaLift.Grid.GridPeriodTransfer
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.StackedDeterminant
 public import New.LowerBound.ComparisonGeometry.ComparisonData
@@ -75,7 +82,7 @@ and the periods formed with them.
   (`New.Data.gridModulus_one_ideal`).
 * `New.Data.liftMove`, `New.Data.transposedMove`: the theta lift `(a, b) → (a + 1, b)` and the
   transposed lift `(a, b + 1) → (a, b)` with a single matrix as finite datum.
-* `New.Data.IsPathDatum`: functions of a matrix per edge of a path that are equivariant at the inner
+* `ThetaLift.IsGridPathDatum`: functions of a matrix per edge of a path that are equivariant at the inner
   nodes and under the level `𝔟` at `Ỹ^m_0`, vanish unless the vertical edges (those whose character
   carries the twist) carry split injective matrices, and take sums of few roots of unity as values.
 * `New.Data.gridPeriod`, `New.Data.GridPeriodsProportionalTo`: the period of path data, and the relation
@@ -217,23 +224,17 @@ variable {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist) {z : Bool} {i j a b :
 grids `o = 0`. For `o = 0` they are `Y_j` along the first column of grid `Y` and `Y₀` plus a line
 at the corner of grid `Ỹ`. At `i = j = 0` offset `o` multiplies the space by `(-1) ^ o`. All other
 spaces are orthogonal sums of lines with the signs `gridSigns`. -/
-def gridSpace : ∀ (o : ℕ) (z : Bool) (i j : ℕ), Space D.E (D.GridIndex z i j) (D.gridSigns z o i j)
-  | 0, true, 0, 0 =>
-    ((D.spaceY 0).sum (signedSpace D.E 1)).reindex (Equiv.refl (D.Y 0 ⊕ Unit))
-      D.gridSigns_true_zero.symm
-  | 0, false, 0, j => D.spaceY j
-  | o + 1, z, 0, 0 => (gridSpace o z 0 0).neg
-  | o, z, i, j => signedSpace D.E (D.gridSigns z o i j)
+def gridSpace : ∀ (o : ℕ) (z : Bool) (i j : ℕ), Space D.E (D.GridIndex z i j) (D.gridSigns z o i j) := by
+  letI : ∀ z i j, Fintype (D.GridIndex z i j) := fun _ _ _ ↦ inferInstance
+  letI : ∀ z i j, DecidableEq (D.GridIndex z i j) := fun _ _ _ ↦ inferInstance
+  exact ThetaLift.gridNodeSpace (ι := D.GridIndex) D.gridSigns D.spaceY
+    (((D.spaceY 0).sum (signedSpace D.E 1)).reindex (Equiv.refl (D.Y 0 ⊕ Unit))
+      D.gridSigns_true_zero.symm) (fun _ _ ↦ rfl)
 
-/-- At the node `(z, i, j)` the index `d` selects the type kernel with parameter
-`negIf d (D.gridParam z 0 i j)`. The index `z` selects the grid, and `d` selects whether to
-negate the parameter. -/
-def gridKernel (z : Bool) (i j : ℕ) : Bool → GInf D.E (D.gridSigns z 0 i j) → ℂ :=
-  kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)
-
-/-- The forms of the kernel `gridKernel` at `true` at a node, that is of the parameter `-gridParam`:
+/-- The forms of the kernel at a node for the parameter `-gridParam`:
 conjugate forms in grid `Y`, and forms in grid `Ỹ`, whose `gridParam` carries the opposite sign. -/
-abbrev GridForm (z : Bool) (a b : ℕ) : Type := (D.gridSpace 0 z a b).Form (D.gridKernel z a b true)
+abbrev GridForm (z : Bool) (a b : ℕ) : Type :=
+  (D.gridSpace 0 z a b).Form (kernelPair (D.gridParam z 0 a b) (D.gridSigns z 0 a b) true)
 
 /-- The character of U(1)(𝔸) of an edge of index `l` at an end of index type `n`. Write
 `μ = D.untwistedLiftChar (l + 1)`, so that `D.liftChar ξ (l + 1) = μ ξ` for a tame character `ξ`,
@@ -243,17 +244,6 @@ vertical edge (`c = true`) the character is `μ ϑ ^ (l + 1) υ ^ ⌊card n / 2�
 def gridChar : AutChar D.E :=
   D.liftChar (bif c then ϑ.pow (l + 1) else TameChar.one) (l + 1) *
     WeilData.upsilonU1 ^ ((card n + (!c).toNat) / 2)
-
-/-- The tame part of `gridChar`: that of `liftChar` with the twist `ϑ ^ (l + 1)` if `c`, and with
-the trivial twist otherwise. -/
-def gridTamePart : ∀ w : NumberFields.FinPlace D.E, MulChar (ResField w) ℂ :=
-  D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1)
-
-/-- At a finite place, the edge tame character is the local part of the lift character
-with the twist on vertical edges. -/
-lemma gridTamePart_apply (w : NumberFields.FinPlace D.E) :
-    gridTamePart ϑ c l w = D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1) w :=
-  rfl
 
 /-- The order of the general linear group of the node `(0, n)` modulo `triangleModulus z ϑ`. -/
 def triangleGLCard (z : Bool) (ϑ : D.MFoldTwist) (n : ℕ) : ℕ :=
@@ -283,40 +273,25 @@ lemma triangleGLCard_false_eq_stdLevelIndex (ϑ : D.MFoldTwist) (n : ℕ) :
     triangleGLCard false ϑ n = stdLevelIndex (D.levelY ϑ n) :=
   LevelPlaces.card_GL_levelModulus (D.Y n) (D.levelPlaces ϑ)
 
-/-- The nodes of the two grids: `(false, i, j)` is the space `Y^i_j` of grid `Y`, and
-`(true, i, j)` is the space `Ỹ^j_i` of grid `Ỹ`. -/
-abbrev GridNode : Type := Bool × ℕ × ℕ
-
 /-- The index set at `(z, a, b)` is `D.GridIndex z a b`. -/
 abbrev NodeIndex (p : GridNode) : Type := D.GridIndex p.1 p.2.1 p.2.2
 
-/-- The level at node p, a subgroup of GL over the residue ring of 𝔪 = 𝔟Q: trivial at the nodes
-(false, 0, b), that is at Y_b = Y^{0}_{b}, and the kernel of reduction modulo 𝔟 elsewhere. -/
-def nodeLevel (p : GridNode) :
-    Subgroup (GL (NodeIndex (P := P) (D := D) p)
-      (NumberField.RingOfIntegers D.E ⧸ (gridModulus ϑ).ideal)) :=
-  if !p.1 ∧ p.2.1 = 0 then
-    ⊥
-  else
-    (GeneralLinearGroup.map (n := D.NodeIndex p) (reduceToTriangle ϑ true)).ker
-
-/-- The index of the level `New.Data.nodeLevel` at node (a, b) of grid z in the general linear
+/-- The index of the level `gridNodeResidueLevel` at node (a, b) of grid z in the general linear
 group, as a complex number. -/
-abbrev levelIndex (z : Bool) (a b : ℕ) : ℂ := ((nodeLevel ϑ (z, a, b)).index : ℂ)
+abbrev levelIndex (z : Bool) (a b : ℕ) : ℂ := ((gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, a, b)).index : ℂ)
 
 /-- The forms of level `𝔟`, the principal level of `New.Data.gridLevelGen`, at the node
 `(true, 0, i)`, the space `Ỹ^i_0`. For `i = m` these are the forms at the start of every path. -/
-abbrev GridLevelForm (i : ℕ) :
-    Submodule ℂ ((D.gridSpace 0 true 0 i).Form (D.gridKernel true 0 i true)) :=
-  (D.gridSpace 0 true 0 i).levelFormSubmodule (D.gridKernel true 0 i true)
+abbrev GridLevelForm (i : ℕ) : Submodule ℂ (D.GridForm true 0 i) :=
+  (D.gridSpace 0 true 0 i).levelFormSubmodule (kernelPair (D.gridParam true 0 0 i) (D.gridSigns true 0 0 i) true)
     (principalLevel (D.GridIndex true 0 i) D.gridLevelGen)
 
 /-! ### Edges and identifications of spaces -/
 
-/-- At a node with i, j ≤ m the two types with kernels `New.Data.gridKernel` are cuspidal and
+/-- At a node with i, j ≤ m the two types of its `ThetaLift.Exchange.kernelPair` are cuspidal and
 complex conjugates of each other. -/
 lemma isConjKernelPair_gridKernel (h_le : i ≤ D.m ∧ j ≤ D.m) :
-    IsConjKernelPair (D.gridKernel z i j) := by
+    IsConjKernelPair (kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)) := by
   refine isConjKernelPair_kernelPair (d := false) fun τ ↦ (D.hasGap_gridParam τ z 0 i j).mono ?_
   -- the parameter has gap `D.gap`, and the rank is at most `2 * D.n D.m`
   grw [gapThreshold, D.card_gridIndex_le h_le.1 h_le.2]
@@ -324,11 +299,11 @@ lemma isConjKernelPair_gridKernel (h_le : i ≤ D.m ∧ j ≤ D.m) :
 
 /-- The character `New.Data.gridChar` has weight `D.gridWeight c l n`, which is the exponent of `υ`
 in it (`⌊card n / 2⌋` or `⌈card n / 2⌉`) minus `D.liftWeight (l + 1)`. Its tame part
-`New.Data.gridTamePart` is the family of residue characters `ω ^ (l + 1)`, `ω = D.chiMLocal`, times
+`ThetaLift.gridLiftTamePart` is the family of residue characters `ω ^ (l + 1)`, `ω = D.chiMLocal`, times
 the tame part of `ϑ ^ (l + 1)` if `c` is true. -/
 instance gridChar_hasWeight :
-    (gridChar ϑ c l n).HasWeight (D.gridWeight c l n) (gridTamePart ϑ c l) :=
-  D.hasWeight_liftChar.mul_upsilonU1_pow _
+    (gridChar ϑ c l n).HasWeight (D.gridWeight c l n) (gridLiftTamePart D.chiMLocal ϑ.tamePart c l) := by
+  cases c <;> exact D.hasWeight_liftChar.mul_upsilonU1_pow _
 
 /-- The step from the node `(i, j)` to `(i + 1, j)` of grid `z`, for `i + 1, j ≤ m` and a family
 `ϑ x` of `m`-fold twists, is an edge family (`IsEdgeFamily`). The real Schwartz datum is the Fock
@@ -336,8 +311,9 @@ vector of `gridHarmonic`, a harmonic polynomial that is a highest weight vector 
 `K`-types of both parameters. -/
 lemma isEdgeFamily_grid_succ_left {z : Bool} {i j : ℕ} {I : Type} (ϑ : I → D.MFoldTwist)
     (hi : i + 1 ≤ D.m) (hj : j ≤ D.m) :
-    IsEdgeFamily (fun x : I ↦ gridChar (ϑ x) z i) (D.gridKernel z i j)
-      (D.gridKernel z (i + 1) j) true (D.gridHarmonic 0 true z i z i j (i + 1) j) :=
+    IsEdgeFamily (fun x : I ↦ gridChar (ϑ x) z i) (kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j))
+      (kernelPair (D.gridParam z 0 (i + 1) j) (D.gridSigns z 0 (i + 1) j)) true
+      (D.gridHarmonic 0 true z i z i j (i + 1) j) :=
   isEdgeFamily_of_paramsCorrespond (fun x : I ↦ gridChar (ϑ x) z i) true
     (fun x : I ↦ gridChar_hasWeight (ϑ x) z i (D.GridIndex z i j))
     (fun x : I ↦ gridChar_hasWeight (ϑ x) z i (D.GridIndex z (i + 1) j))
@@ -347,8 +323,9 @@ lemma isEdgeFamily_grid_succ_left {z : Bool} {i j : ℕ} {I : Type} (ϑ : I → 
 `ϑ x` of `m`-fold twists, is an edge family (`IsEdgeFamily`). -/
 lemma isEdgeFamily_grid_succ_right {z : Bool} {i j : ℕ} {I : Type} (ϑ : I → D.MFoldTwist)
     (hi : i ≤ D.m) (hj : j + 1 ≤ D.m) :
-    IsEdgeFamily (fun x : I ↦ gridChar (ϑ x) (!z) j) (D.gridKernel z i j)
-      (D.gridKernel z i (j + 1)) false (D.gridHarmonic 0 false (!z) j z i j i (j + 1)) :=
+    IsEdgeFamily (fun x : I ↦ gridChar (ϑ x) (!z) j) (kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j))
+      (kernelPair (D.gridParam z 0 i (j + 1)) (D.gridSigns z 0 i (j + 1))) false
+      (D.gridHarmonic 0 false (!z) j z i j i (j + 1)) :=
   isEdgeFamily_of_paramsCorrespond (fun x : I ↦ gridChar (ϑ x) (!z) j) false
     (fun x : I ↦ gridChar_hasWeight (ϑ x) (!z) j (D.GridIndex z i j))
     (fun x : I ↦ gridChar_hasWeight (ϑ x) (!z) j (D.GridIndex z i (j + 1)))
@@ -395,7 +372,8 @@ def pointTransposedLift (z : Bool) (b : ℕ) : D.GridForm z 0 (b + 1) →ₗ[ℂ
     modTransposedLift (D.gridSpace 0 z 0 b) (D.gridSpace 0 z 0 (b + 1)) (gridChar ϑ (!z) b)
       (D.gridHarmonic 0 false (!z) b z 0 b 0 (b + 1))
       (pointDatum (triangleModulus z ϑ).ResidueRing)
-      (D.gridKernel z 0 (b + 1) true) (D.gridKernel z 0 b true)
+      (kernelPair (D.gridParam z 0 0 (b + 1)) (D.gridSigns z 0 0 (b + 1)) true)
+      (kernelPair (D.gridParam z 0 0 b) (D.gridSigns z 0 0 b) true)
 
 /-- The composite of the transposed lifts `New.Data.pointTransposedLift` of grid z from the node
 `(0, m)` to `(0, b)`: the identity for `b = m`, and zero by convention for `b > m`. It takes
@@ -426,7 +404,9 @@ def transposedMove
     D.GridForm z a (b + 1) →ₗ[ℂ] D.GridForm z a b :=
   modTransposedLift (D.gridSpace 0 z a b) (D.gridSpace 0 z a (b + 1)) (gridChar ϑ (!z) b)
     (D.gridHarmonic 0 false (!z) b z a b a (b + 1))
-    (Pi.single y 1) (D.gridKernel z a (b + 1) true) (D.gridKernel z a b true)
+    (Pi.single y 1)
+    (kernelPair (D.gridParam z 0 a (b + 1)) (D.gridSigns z 0 a (b + 1)) true)
+    (kernelPair (D.gridParam z 0 a b) (D.gridSigns z 0 a b) true)
 
 /-- The theta lift (`ThetaLift.Exchange.modLift`) from forms at `(a, b)` to forms at `(a + 1, b)` in grid
 `z`, for the characters `gridChar ϑ z a`. Its Schwartz datum is the indicator of the matrix `y`
@@ -437,56 +417,29 @@ def liftMove
     D.GridForm z a b →ₗ[ℂ] D.GridForm z (a + 1) b :=
   modLift (D.gridSpace 0 z a b) (D.gridSpace 0 z (a + 1) b) (gridChar ϑ z a)
     (D.gridHarmonic 0 true z a z a b (a + 1) b)
-    (Pi.single y 1) (D.gridKernel z a b true) (D.gridKernel z (a + 1) b true)
+    (Pi.single y 1)
+    (kernelPair (D.gridParam z 0 a b) (D.gridSigns z 0 a b) true)
+    (kernelPair (D.gridParam z 0 (a + 1) b) (D.gridSigns z 0 (a + 1) b) true)
 
 /-- Let `k` lie in `stdLevel D.E n'`, the stabiliser of the standard lattice in the finite adelic
 unitary group of index type `n'`. The pair `(1, k)` is the point of the adelic unitary group of
 signs `s` with real part `1` and finite part `k`, and `G.det` is its determinant. The character
 `gridChar ϑ c l n` of U(1)(𝔸) at this determinant is `∏_{w ∣ 𝔪} ψ_w(det k mod w)`. Here
 `𝔪 = gridModulus ϑ` is the product of the chosen places to the power `D.natB` times the product of
-the places of the twist `ϑ`. The family `ψ = gridTamePart ϑ c l` of characters of the residue
+the places of the twist `ϑ`. The family `ψ` of characters of the residue
 fields is `ω ^ (l + 1)`, times the tame part of `ϑ ^ (l + 1)` if `c` is true, where
 `ω = D.chiMLocal` is a fixed family that is trivial outside the chosen places. The index type `n`
 of the character is unrelated to `n'` and does not affect the value. -/
 lemma gridChar_det {ϑ : D.MFoldTwist} (c : Bool) (l : ℕ) (n : Type) [Fintype n]
     {n' : Type} [Fintype n'] [DecidableEq n'] (s : n' → ℤˣ) (k : stdLevel D.E n') :
     (gridChar ϑ c l n).val (G.det (s := s) (1, k.val)) =
-      (gridModulus ϑ).charOfTamePart (gridTamePart ϑ c l)
+      (gridModulus ϑ).charOfTamePart (gridLiftTamePart D.chiMLocal ϑ.tamePart c l)
         ((gridModulus ϑ).reductionGL k).val.det := by
   refine (gridChar_hasWeight ϑ c l n).apply_det_eq_charOfTamePart (fun w hw ↦ ?_) _
   -- outside the modulus `w` is neither a chosen place nor in `ϑ.Q`, so the tame part is trivial
   obtain ⟨hw_chosen, hw_twist⟩ : ¬D.IsChosen w ∧ w ∉ ϑ.Q := by
     simpa [places_twistModulus] using hw
-  have h_one : TameChar.one.tamePart w = (1 : MulChar (ResField w) ℂ) := rfl
-  cases c <;> simp [gridTamePart_apply, liftTamePart, TameChar.pow, hw_chosen, h_one,
-    ϑ.tamePart_eq_one w hw_twist]
-
-/-- The level at `Y_b` is trivial modulo the grid modulus, so its index is the full GL order. -/
-lemma levelIndex_eq_card_GL_twisted (b : ℕ) :
-    levelIndex ϑ false 0 b = card (GL (D.Y b) (gridModulus ϑ).ResidueRing) :=
-  congrArg Nat.cast (Subgroup.index_bot.trans Nat.card_eq_fintype_card)
-
-/-- Let `𝔪 = 𝔟 Q` be the grid modulus of the twist `ϑ`, with `𝔟 = ϖ ^ D.natB` the grid modulus of
-the trivial twist, and let `n` be the basis index set of the node `(z, a, b)`. The number
-`levelIndex ϑ z a b` is the index in `GL_n(O_E / 𝔪)` of the level `nodeLevel` of the node. In the
-grid `Ỹ` (`z = true`), and in the grid `Y` for `a ≠ 0`, this level is the kernel of reduction modulo
-`𝔟`, and the index is the order of `GL_n(O_E / 𝔟)`. -/
-lemma levelIndex_eq_card_GL_untwisted {ϑ : D.MFoldTwist} {z : Bool} {a b : ℕ}
-    (h_node : z = true ∨ a ≠ 0) :
-    levelIndex ϑ z a b = card (GL (D.GridIndex z a b) (D.gridModulus 1).ResidueRing) := by
-  -- away from the `Y_b` the level is the kernel of reduction modulo `𝔟`, which is onto,
-  -- so the index is the order of the target
-  have h_onto :
-      (GeneralLinearGroup.map (n := D.NodeIndex (z, a, b)) (reduceToTriangle ϑ true)).range = ⊤ :=
-    MonoidHom.range_eq_top.2 fun y ↦ by
-      obtain ⟨k, rfl⟩ := Rows.reductionGL_surjective y
-      exact ⟨(gridModulus ϑ).reductionGL k, Units.ext Modulus.factor_reductionGL⟩
-  have h_level : nodeLevel ϑ (z, a, b) =
-      (GeneralLinearGroup.map (n := D.NodeIndex (z, a, b)) (reduceToTriangle ϑ true)).ker := by
-    rcases h_node with rfl | ha
-    · simp [nodeLevel]
-    · simp [nodeLevel, ha]
-  rw [levelIndex, h_level, Subgroup.index_ker, h_onto, Subgroup.card_top, Nat.card_eq_fintype_card]
+  cases c <;> simp [gridLiftTamePart, hw_chosen, ϑ.tamePart_eq_one w hw_twist]
 
 end GridDefs
 
@@ -504,89 +457,11 @@ namespace New
 
 open Fintype Finset Function
 
-/-- `z` is a sum of at most `N` roots of unity. -/
-def IsSumOfRootsOfUnity (N : ℕ) (z : ℂ) : Prop :=
-  ∃ s : Multiset ℂ, s.card ≤ N ∧ (∀ c ∈ s, IsOfFinOrder c) ∧ s.sum = z
-
-namespace IsSumOfRootsOfUnity
-
-variable {N N' : ℕ} {z u : ℂ}
-
-lemma zero : IsSumOfRootsOfUnity N 0 := ⟨0, by simp, by simp, rfl⟩
-
-lemma of_isOfFinOrder (hu : IsOfFinOrder u) : IsSumOfRootsOfUnity 1 u :=
-  ⟨{u}, by simp, by simpa using hu, by simp⟩
-
-lemma mono (hz : IsSumOfRootsOfUnity N z) (hN : N ≤ N') : IsSumOfRootsOfUnity N' z :=
-  hz.imp fun _ hs ↦ ⟨hs.1.trans hN, hs.2⟩
-
-lemma mul_left (hz : IsSumOfRootsOfUnity N z) (hu : IsOfFinOrder u) :
-    IsSumOfRootsOfUnity N (u * z) := by
-  obtain ⟨s, h_card, h_root, rfl⟩ := hz
-  refine ⟨s.map (u * ·), by simpa using h_card, ?_, by
-    rw [Multiset.sum_map_mul_left, Multiset.map_id']⟩
-  simpa using fun d hd ↦ hu.mul (h_root d hd)
-
-/-- A sum over a finite type `X` of numbers that are sums of at most `N` roots of unity is a sum of
-at most `card X * N` roots of unity. -/
-lemma sum {X : Type*} [Fintype X] {f : X → ℂ} (hf : ∀ x : X, IsSumOfRootsOfUnity N (f x)) :
-    IsSumOfRootsOfUnity (card X * N) (∑ x : X, f x) := by
-  have h_exists : ∀ x : X,
-      ∃ s : Multiset ℂ, s.card ≤ N ∧ (∀ c ∈ s, IsOfFinOrder c) ∧ s.sum = f x := hf
-  choose s h_card h_root h_sum using h_exists
-  refine ⟨∑ x : X, s x, ?_, fun c hc ↦ ?_, by simp [Multiset.sum_sum, h_sum]⟩
-  · simpa [Multiset.card_sum] using sum_le_card_nsmul univ _ N fun x _ ↦ h_card x
-  · obtain ⟨x, -, hx⟩ := Multiset.mem_sum.1 hc
-    exact h_root x c hx
-
-open Pointwise in
-/-- Let `z` be a sum of at most `N` roots of unity. If a set contains `0` and all multiples of `a`
-by roots of unity, then `z * a` is a sum of `N` of its elements. -/
-lemma mul_mem_nsmul (hz : IsSumOfRootsOfUnity N z) {a : ℂ} {A : Set ℂ} (h_zero : 0 ∈ A)
-    (ha : ∀ c : ℂ, IsOfFinOrder c → c * a ∈ A) : z * a ∈ N • A := by
-  obtain ⟨s, h_card, h_root, rfl⟩ := hz
-  have h_mem (t : Multiset ℂ) (ht : ∀ c ∈ t, IsOfFinOrder c) : t.sum * a ∈ t.card • A := by
-    induction t using Multiset.induction_on with
-    | empty => simp
-    | cons c t ih =>
-      obtain ⟨hc, ht'⟩ := Multiset.forall_mem_cons.1 ht
-      rw [Multiset.sum_cons, add_mul, Multiset.card_cons, succ_nsmul']
-      exact Set.add_mem_add (ha c hc) (ih ht')
-  exact Set.nsmul_subset_nsmul_right h_zero h_card (h_mem s h_root)
-
-end IsSumOfRootsOfUnity
-
 namespace Data
 
 open Exchange Space
 
 variable {P : Parameters} {D : Data P} (ϑ : D.MFoldTwist)
-
-/-- A matrix modulo `𝔪` for each pair of nodes, where `𝔪` is `New.Data.gridModulus` of the twist
-`ϑ`. -/
-abbrev EdgeTuple : Type :=
-  ∀ e : GridNode × GridNode, Matrix (D.NodeIndex e.2) (D.NodeIndex e.1) (gridModulus ϑ).ResidueRing
-
-/-- An invertible matrix modulo `𝔪` for each node. -/
-abbrev NodeFamily : Type := ∀ p : GridNode, GL (D.NodeIndex p) (gridModulus ϑ).ResidueRing
-
-/-- The vertical edges, whose character carries the twist: from `p` to `q` the first index changes
-if `p` is in the grid of the `Ỹ`, and stays if it is in that of the `Y`. -/
-abbrev IsVerticalEdge (p q : GridNode) : Prop := p.1 ↔ p.2.1 ≠ q.2.1
-
-/-- The character modulo `𝔪` of an edge `e = ((z, a, b), (z', a', b'))`: the character of the tame
-part `New.Data.gridTamePart`, with the twist if the edge is vertical, at the index that changes
-along the edge (`b` if `a = a'`, else `a`). -/
-def edgeChar (e : GridNode × GridNode) : MulChar (gridModulus ϑ).ResidueRing ℂ :=
-  (gridModulus ϑ).charOfTamePart
-    (gridTamePart ϑ (IsVerticalEdge e.1 e.2) (if e.1.2.1 = e.2.2.1 then e.1.2.2 else e.1.2.1))
-
-open scoped Classical in
-/-- The tuples of matrices, one for each edge in `w`, extended by zero to the other pairs. -/
-def tuplesOn (w : Finset (GridNode × GridNode)) : Finset (EdgeTuple ϑ) :=
-  univ.map ⟨updateFinset (0 : EdgeTuple ϑ) w, by
-    intro x y h
-    simpa only [restrict_updateFinset] using congrArg (fun S : EdgeTuple ϑ ↦ w.restrict S) h⟩
 
 /-- A bound for the number of matrices of an edge between nodes with indices at most `D.m`: the
 order of the residue ring of `𝔪` to the power `(2 * D.n D.m) ^ 2`, where `2 * D.n D.m` bounds the
@@ -599,173 +474,7 @@ abbrev vectorCountBound : ℕ := card (D.gridModulus ϑ).ResidueRing ^ (2 * D.n 
 
 variable {ϑ}
 
-variable {w : Finset (GridNode × GridNode)} {S : EdgeTuple ϑ}
-
-/-- The families that must fix a path datum. At the ends `Y^0_m` and `Ỹ^m_0` the element lies in the
-level of the node (which is trivial modulo `𝔪` at `Y^0_m`), at `Ỹ^a_a` it is `g ⊕ 1` for the element
-`g` at `Y^a_a`, and elsewhere it is free.
-Formerly `IsAdmissibleFamily`. -/
-def IsLevelAndDiagonalCompatible (g : NodeFamily ϑ) : Prop :=
-  (∀ z : Bool, g (z, 0, D.m) ∈ nodeLevel ϑ (z, 0, D.m)) ∧
-    ∀ a : ℕ, g (true, a, a) = blockInlGL (D.gridDiagEquiv a) (g (false, a, a))
-
-/-- The action of a family `g` of invertible matrices at the nodes on tuples: the matrix at the edge
-from `p` to `q` becomes `(g q)⁻¹ * S (p, q) * g p`. -/
-def tupleAction (g : NodeFamily ϑ) (S : EdgeTuple ϑ) : EdgeTuple ϑ :=
-  fun e : GridNode × GridNode ↦ ((g e.2)⁻¹).val * S e * (g e.1).val
-
-/-- The factor in the action on functions of the matrices of the edges `w`: the product over the
-edges from `p` to `q` of the characters `New.Data.edgeChar` at `det (g q) / det (g p)`. -/
-def edgeCharProd (g : NodeFamily ϑ) (w : Finset (GridNode × GridNode)) : ℂ :=
-  ∏ e ∈ w, (edgeChar ϑ e).toUnitHom ((g e.2).det / (g e.1).det)
-
-/-- A function `Ψ` of tuples of matrices is a path datum for a set `w` of edges if it depends on the
-matrices at `w` only, is fixed by the action of admissible families twisted by the characters of the
-edges (`New.Data.edgeCharProd`), vanishes unless the vertical edges carry matrices with left
-inverses, and has as values sums of at most `N` roots of unity. -/
-structure IsPathDatum (N : ℕ) (w : Finset (GridNode × GridNode)) (Ψ : EdgeTuple ϑ → ℂ) : Prop where
-  /-- `Ψ` is a function of the matrices of the edges in `w`. -/
-  dependsOn : DependsOn Ψ w
-  /-- (i) Admissible families fix `Ψ`, up to the factor `New.Data.edgeCharProd`. -/
-  invariant (g : NodeFamily ϑ) (hg : IsLevelAndDiagonalCompatible g) (S : EdgeTuple ϑ) :
-    edgeCharProd g w * Ψ (tupleAction g S) = Ψ S
-  /-- (ii) `Ψ` vanishes unless the matrices of the vertical edges are split injective. -/
-  hasLeftInv (S : EdgeTuple ϑ) (hS : Ψ S ≠ 0) :
-    ∀ e ∈ w, IsVerticalEdge e.1 e.2 → HasLeftInv (S e)
-  /-- (iii) The values of `Ψ` are sums of at most `N` roots of unity. -/
-  isSumOfRootsOfUnity (S : EdgeTuple ϑ) : IsSumOfRootsOfUnity N (Ψ S)
-
-lemma IsPathDatum.mono {N N' : ℕ} {Ψ : EdgeTuple ϑ → ℂ} (hΨ : IsPathDatum N w Ψ) (hN : N ≤ N') :
-    IsPathDatum N' w Ψ :=
-  { hΨ with isSumOfRootsOfUnity S := (hΨ.isSumOfRootsOfUnity S).mono hN }
-
-/-- The factor `New.Data.edgeCharProd` of the edge characters is multiplicative in the family of
-invertible matrices. -/
-lemma edgeCharProd_mul (g g' : NodeFamily ϑ) (w : Finset (GridNode × GridNode)) :
-    edgeCharProd (g * g') w = edgeCharProd g w * edgeCharProd g' w := by
-  simp [edgeCharProd, prod_mul_distrib, field]
-
-lemma isOfFinOrder_edgeCharProd (g : NodeFamily ϑ) (w : Finset (GridNode × GridNode)) :
-    IsOfFinOrder (edgeCharProd g w) :=
-  (CommMonoid.torsion ℂ).prod_mem fun e _ ↦
-    show IsOfFinOrder (((edgeChar ϑ e).toUnitHom ((g e.2).det / (g e.1).det) : ℂˣ) : ℂ) from
-      (edgeChar ϑ e).isOfFinOrder (Units.isUnit _).isOfFinOrder
-
-/-- The action `New.Data.tupleAction` on tuples is a right action. -/
-lemma tupleAction_mul (g g' : NodeFamily ϑ) (S : EdgeTuple ϑ) :
-    tupleAction (g * g') S = tupleAction g' (tupleAction g S) := by
-  funext e
-  simp [tupleAction, Matrix.mul_assoc]
-
-lemma tupleAction_one (S : EdgeTuple ϑ) : tupleAction 1 S = S := by
-  funext e
-  simp [tupleAction]
-
-lemma mem_tuplesOn : S ∈ tuplesOn ϑ w ↔ ∀ e : GridNode × GridNode, e ∉ w → S e = 0 := by
-  simp only [tuplesOn, mem_map, mem_univ, true_and, Function.Embedding.coeFn_mk]
-  refine ⟨?_, fun hS ↦ ⟨fun e ↦ S e, funext fun e ↦ ?_⟩⟩
-  · rintro ⟨x, rfl⟩ e he
-    simp [updateFinset, he]
-  · by_cases he : e ∈ w <;> simp [updateFinset, he, hS e]
-
-lemma tuplesOn_empty : tuplesOn ϑ ∅ = {0} := by
-  ext S
-  simp [mem_tuplesOn, funext_iff]
-
-/-- Summing over zero-extended edge tuples on `w` is summing over the matrix at each edge of `w`. -/
-lemma sum_tuplesOn_eq_sum_updateFinset {M : Type*} [AddCommMonoid M]
-    (w : Finset (GridNode × GridNode)) (F : EdgeTuple ϑ → M) :
-    ∑ S ∈ tuplesOn ϑ w, F S =
-      ∑ x : (∀ e : w, Matrix (D.NodeIndex e.val.2) (D.NodeIndex e.val.1)
-        (gridModulus ϑ).ResidueRing), F (updateFinset 0 w x) := by
-  simp only [tuplesOn, sum_map, Function.Embedding.coeFn_mk]
-
-/-- On a disjoint union of edge sets, the matrices on the two parts can be summed independently. -/
-lemma sum_tuplesOn_union {M : Type*} [AddCommMonoid M] {w w' : Finset (GridNode × GridNode)}
-    (hw : Disjoint w w') (F : EdgeTuple ϑ → M) :
-    ∑ S ∈ tuplesOn ϑ (w ∪ w'), F S =
-      ∑ S ∈ tuplesOn ϑ w, ∑ S' ∈ tuplesOn ϑ w', F (w.piecewise S S') := by
-  classical
-  let e := Equiv.piFinsetUnion (fun i ↦ Matrix (D.NodeIndex i.2) (D.NodeIndex i.1)
-    (gridModulus ϑ).ResidueRing) hw
-  rw [sum_tuplesOn_eq_sum_updateFinset, ← e.sum_comp, Fintype.sum_prod_type,
-    sum_tuplesOn_eq_sum_updateFinset]
-  refine sum_congr rfl fun x _ ↦ ?_
-  rw [sum_tuplesOn_eq_sum_updateFinset]
-  refine sum_congr rfl fun y _ ↦ congrArg F ?_
-  rw [← updateFinset_updateFinset hw]
-  funext i
-  by_cases hi : i ∈ w
-  · simp [updateFinset, hi, disjoint_left.1 hw hi]
-  · by_cases hi' : i ∈ w' <;> simp [updateFinset, hi, hi']
-
-/-- Adding an edge `e ∉ edges` adds an independent sum over the matrix at `e`. -/
-lemma sum_tuplesOn_insert {edges : Finset (GridNode × GridNode)} {e : GridNode × GridNode}
-    {M : Type*} [AddCommMonoid M] (he : e ∉ edges) (F : EdgeTuple ϑ → M) :
-    ∑ S ∈ tuplesOn ϑ (insert e edges), F S =
-      ∑ S ∈ tuplesOn ϑ edges,
-        ∑ y : Matrix (D.NodeIndex e.2) (D.NodeIndex e.1) (gridModulus ϑ).ResidueRing,
-          F (update S e y) := by
-  classical
-  rw [← union_singleton, sum_tuplesOn_union (disjoint_singleton_right.2 he)]
-  refine sum_congr rfl fun S hS ↦ ?_
-  rw [sum_tuplesOn_eq_sum_updateFinset, ← (Equiv.piUnique _).symm.sum_comp]
-  refine sum_congr rfl fun y _ ↦ congrArg F ?_
-  rw [update_eq_updateFinset]
-  funext i
-  by_cases hi : i = e
-  · subst i
-    simp [updateFinset, he]
-  · by_cases hw : i ∈ edges
-    · simp [updateFinset, hi, hw]
-    · simp [updateFinset, hi, hw, mem_tuplesOn.1 hS i hw]
-
-/-- Adding two distinct edges off `edges` adds independent matrix sums in insertion order. -/
-lemma sum_tuplesOn_insert₂ {edges : Finset (GridNode × GridNode)} {e₁ e₂ : GridNode × GridNode}
-    {M : Type*} [AddCommMonoid M] (h₁ : e₁ ∉ edges) (h₂ : e₂ ∉ edges) (h_ne : e₂ ≠ e₁)
-    (F : EdgeTuple ϑ → M) :
-    ∑ S ∈ tuplesOn ϑ (insert e₂ (insert e₁ edges)), F S =
-      ∑ S ∈ tuplesOn ϑ edges,
-        ∑ A : Matrix (D.NodeIndex e₁.2) (D.NodeIndex e₁.1) (gridModulus ϑ).ResidueRing,
-          ∑ B : Matrix (D.NodeIndex e₂.2) (D.NodeIndex e₂.1) (gridModulus ϑ).ResidueRing,
-            F (update (update S e₁ A) e₂ B) := by
-  have h₂' : e₂ ∉ insert e₁ edges := by simp [h₂, h_ne]
-  rw [sum_tuplesOn_insert h₂', sum_tuplesOn_insert h₁]
-
-/-- The right action of a node family permutes the tuples supported on the edges `w`.
-Its inverse is the action of the inverse node family. -/
-def tupleActionEquiv (g : NodeFamily ϑ) : (tuplesOn ϑ w) ≃ (tuplesOn ϑ w) :=
-  let mapTuple (h : NodeFamily ϑ) (S : tuplesOn ϑ w) : tuplesOn ϑ w :=
-    ⟨tupleAction h S, mem_tuplesOn.2 fun e he ↦ by simp [tupleAction, mem_tuplesOn.1 S.property e he]⟩
-  { toFun := mapTuple g
-    invFun := mapTuple g⁻¹
-    left_inv := fun S ↦ Subtype.ext (by simp [mapTuple, ← tupleAction_mul, tupleAction_one])
-    right_inv := fun S ↦ Subtype.ext (by simp [mapTuple, ← tupleAction_mul, tupleAction_one]) }
-
-/-- Evaluation of the permutation gives the same matrix action on the underlying tuple. -/
-lemma tupleActionEquiv_apply_val (g : NodeFamily ϑ) (S : tuplesOn ϑ w) :
-    (tupleActionEquiv g S).val = tupleAction g S.val := rfl
-
-/-- A sum over the tuples supported on `w` does not change under the node-family permutation. -/
-lemma sum_tuplesOn_tupleAction {M : Type*} [AddCommMonoid M] (g : NodeFamily ϑ)
-    (F : EdgeTuple ϑ → M) :
-    ∑ S ∈ tuplesOn ϑ w, F (tupleAction g S) = ∑ S ∈ tuplesOn ϑ w, F S := by
-  calc
-    _ = ∑ S : tuplesOn ϑ w, F (tupleAction g S.val) :=
-      (sum_coe_sort (tuplesOn ϑ w) (fun S ↦ F (tupleAction g S))).symm
-    _ = ∑ S : tuplesOn ϑ w, F S.val := by
-      simpa only [tupleActionEquiv_apply_val] using
-        (tupleActionEquiv (w := w) g).sum_comp (fun S ↦ F S.val)
-    _ = _ := sum_coe_sort (tuplesOn ϑ w) F
-
-/-- For a path datum `Ψ` for the edges `w` and an admissible family `g`, the sum over
-`S ∈ tuplesOn ϑ w` of `Ψ S * f (tupleAction g S)` equals `edgeCharProd g w` times the sum of
-`Ψ S * f S`. -/
-lemma IsPathDatum.sum_tupleAction {N : ℕ} {Ψ : EdgeTuple ϑ → ℂ} (hΨ : IsPathDatum N w Ψ)
-    {g : NodeFamily ϑ} (hg : IsLevelAndDiagonalCompatible g) (f : EdgeTuple ϑ → ℂ) :
-    ∑ S ∈ tuplesOn ϑ w, Ψ S * f (tupleAction g S) =
-      edgeCharProd g w * ∑ S ∈ tuplesOn ϑ w, Ψ S * f S := by
-  simp_rw [← sum_tuplesOn_tupleAction g fun S ↦ Ψ S * f S, mul_sum, ← mul_assoc, hΨ.invariant g hg]
+variable {w : Finset (GridNode × GridNode)} {S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex}
 
 /-- For nodes `p` and `q` whose indices `p.2` and `q.2` are at most `(D.m, D.m)`, the number of
 matrices from `NodeIndex q` to `NodeIndex p` (rows indexed by `p`, columns by `q`) over the residue
@@ -788,147 +497,43 @@ lemma card_node_column_le_vectorCountBound {p : GridNode} (hp : p.2 ≤ (D.m, D.
     simpa [vectorCountBound] using Nat.pow_le_pow_right Fintype.card_pos
       (D.card_gridIndex_le hp.1 hp.2)
 
-/-- If the ends of the edges in `w` have indices at most `D.m`, there are at most
-`edgeMatrixCountBound ϑ ^ #w` tuples supported on `w`. -/
-lemma card_tuplesOn_le
-    (hw : ∀ p q : GridNode, (p, q) ∈ w → p.2 ≤ (D.m, D.m) ∧ q.2 ≤ (D.m, D.m)) :
-    #(tuplesOn ϑ w) ≤ edgeMatrixCountBound ϑ ^ #w := by
-  classical
-  rw [tuplesOn, card_map, card_univ, Fintype.card_pi, ← card_coe w, ← card_univ]
-  refine prod_le_pow_card _ _ _ ?_
-  rintro ⟨⟨p, q⟩, hpq⟩ -
-  obtain ⟨hp, hq⟩ := hw p q hpq
-  exact card_matrix_le_edgeMatrixCountBound hq hp
-
-/-- The edge from `(a, b)` to `(a, b + 1)` in the grid `z`: the vertical edge `Y^a_b → Y^a_(b+1)`
-or the horizontal edge `Ỹ^b_a → Ỹ^(b+1)_a`.
-The matrix in `EdgeTuple` for this edge has rows at `(z, a, b + 1)` and columns at `(z, a, b)`.
-The abbreviation lets `GridPath.formMap` use this matrix in `transposedMove` directly. -/
-abbrev columnEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a, b + 1)
-
-/-- The edge from `(a, b)` to `(a + 1, b)` in the grid `z`: the horizontal edge `Y^a_b → Y^(a+1)_b`
-or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`.
-The matrix in `EdgeTuple` for this edge has rows at `(z, a + 1, b)` and columns at `(z, a, b)`.
-The abbreviation lets `GridPath.formMap` use this matrix in `liftMove` directly. -/
-abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a + 1, b)
-
 end Data
 
 open Data Exchange Space
 
-variable {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} {S S' : EdgeTuple ϑ}
+variable {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} {S S' : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex}
   {z : Bool} {a₀ b₀ a b a' b' m : ℕ}
 
 namespace GridPath
 
-/-- The edges in the grid `z` of a monotone path from the node `(a₀, b₀)` to `(a, b)`: a step `down`
-from `(a, b + 1)` to `(a, b)` gives `columnEdge z a b`, and a step `right` from `(a, b)` to
-`(a + 1, b)` gives `rowEdge z a b`. -/
-def edges (z : Bool) : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Finset (GridNode × GridNode)
-  | _, _, nil => ∅
-  | a, b, down p => insert (columnEdge z a b) (p.edges z)
-  | _, b, right (a := a) p => insert (rowEdge z a b) (p.edges z)
-
 /-- The composite of the maps by the matrices of `S` along a path in the grid `z`: a transposed lift
 when the second index drops, a lift when the first index grows. It moves conjugate forms in the grid
 of the `Y` and forms in the grid of the `Ỹ`. -/
-def formMap (S : EdgeTuple ϑ) (z : Bool) :
-    ∀ {a b : ℕ}, GridPath a₀ b₀ a b → D.GridForm z a₀ b₀ →ₗ[ℂ] D.GridForm z a b
-  | _, _, nil => .id
-  | a, b, down p => transposedMove (S (columnEdge z a b)) ∘ₗ p.formMap S z
-  | _, b, right (a := a) p => liftMove (S (rowEdge z a b)) ∘ₗ p.formMap S z
-
-lemma edges_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
-    (p.append q).edges z = p.edges z ∪ q.edges z := by
-  induction q with
-  | nil => simp [append, edges]
-  | down q ih | right q ih => simp [append, edges, ih]
-
-/-- The map on forms along a concatenation of two paths is the composite of the two maps. -/
-lemma formMap_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
-    (p.append q).formMap S z = q.formMap S z ∘ₗ p.formMap S z := by
-  induction q with
-  | nil => simp [append, formMap]
-  | down q ih | right q ih => simp [append, formMap, ih, LinearMap.comp_assoc]
+def formMap (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (z : Bool) :
+    ∀ {a b : ℕ}, GridPath a₀ b₀ a b → D.GridForm z a₀ b₀ →ₗ[ℂ] D.GridForm z a b := by
+  letI : ∀ a b, Fintype (D.GridIndex z a b) := fun _ _ ↦ inferInstance
+  letI : ∀ a b, DecidableEq (D.GridIndex z a b) := fun _ _ ↦ inferInstance
+  intro a b p
+  exact ThetaLift.gridPathFormMap (D.gridSpace 0 z) (fun a b ↦ kernelPair (D.gridParam z 0 a b) (D.gridSigns z 0 a b) true)
+    (fun a b ↦ transposedMove (S (columnEdge z a b))) (fun a b ↦ liftMove (S (rowEdge z a b))) p
 
 /-- The map on forms along a path depends only on the matrices at the edges of the path. -/
 lemma formMap_congr (p : GridPath a₀ b₀ a b) (h_edges : ∀ e ∈ p.edges z, S e = S' e) :
     p.formMap S z = p.formMap S' z := by
-  induction p with
-  | nil => rfl
-  | down p ih | right p ih =>
-    simp only [edges, Finset.forall_mem_insert] at h_edges
-    obtain ⟨h_last, h_old⟩ := h_edges
-    rw [formMap, formMap, h_last, ih h_old]
-
-/-- Both ends of an edge `(u, v)` of a path from `(a₀, b₀)` to `(a, b)` lie in the grid `z` of the
-path and in the rectangle spanned by its ends: the pairs of indices satisfy
-`(a₀, b) ≤ u.2 ≤ v.2 ≤ (a, b₀)` in the componentwise order. -/
-lemma eq_and_le_of_mem_edges {p : GridPath a₀ b₀ a b} {u v : GridNode} (he : (u, v) ∈ p.edges z) :
-    u.1 = z ∧
-      v.1 = z ∧
-      (a₀, b) ≤ u.2 ∧
-      u.2 ≤ v.2 ∧
-      v.2 ≤ (a, b₀) := by
-  -- The edge is the last step, bounded by `GridPath.le_and_le`, or an edge of the shorter path.
-  induction p with
-  | nil => simp [edges] at he
-  | @down a b p ih =>
-    obtain ⟨ha, hb⟩ : a₀ ≤ a ∧ b + 1 ≤ b₀ := p.le_and_le
-    rcases mem_insert.1 he with h_last | h_old
-    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_last
-      simp [ha, hb]
-    · obtain ⟨hu, hv, h_lower, h_step, h_upper⟩ := ih h_old
-      exact ⟨hu, hv, le_trans (by simp) h_lower, h_step, h_upper⟩
-  | @right a b p ih =>
-    obtain ⟨ha, hb⟩ : a₀ ≤ a ∧ b ≤ b₀ := p.le_and_le
-    rcases mem_insert.1 he with h_last | h_old
-    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_last
-      simp [ha, hb]
-    · obtain ⟨hu, hv, h_lower, h_step, h_upper⟩ := ih h_old
-      exact ⟨hu, hv, h_lower, h_step, h_upper.trans (by simp)⟩
-
-/-- A path from `(a₀, b₀)` to `(a, b)` has at most `(a - a₀) + (b₀ - b)` edges, stated without
-subtraction. -/
-lemma card_edges_le (p : GridPath a₀ b₀ a b) : #(p.edges z) + a₀ + b ≤ a + b₀ := by
-  induction p with
-  | nil => simp [edges]
-  | @down a b p ih =>
-    have h_card : #((down p).edges z) ≤ #(p.edges z) + 1 := card_insert_le ..
-    omega
-  | @right a b p ih =>
-    have h_card : #((right p).edges z) ≤ #(p.edges z) + 1 := card_insert_le ..
-    omega
+  let _ : ∀ i j, Fintype (D.GridIndex z i j) := fun _ _ ↦ inferInstance
+  let _ : ∀ i j, DecidableEq (D.GridIndex z i j) := fun _ _ ↦ inferInstance
+  refine ThetaLift.gridPathFormMap_congr (z := z) (D.gridSpace 0 z) (fun i j ↦ kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j) true)
+    (fun i j ↦ transposedMove (S (columnEdge z i j))) (fun i j ↦ liftMove (S (rowEdge z i j)))
+    (downMap' := fun i j ↦ transposedMove (S' (columnEdge z i j)))
+    (rightMap' := fun i j ↦ liftMove (S' (rowEdge z i j))) p ?_ ?_
+  · intro i j h
+    rw [h_edges _ h]
+  · intro i j h
+    rw [h_edges _ h]
 
 end GridPath
 
-/-- The edges of a path `Γ` through the two grids: those of its halves `Γ.half z`, each a path in
-the grid `z` from the node `(0, m)` to the diagonal node `(Γ.diagonalIndex, Γ.diagonalIndex)`. -/
-def TwoGridPath.edges (Γ : TwoGridPath m) : Finset (GridNode × GridNode) :=
-  (Γ.half false).edges false ∪ (Γ.half true).edges true
-
 namespace Data
-
-/-- A path `Γ` through the two grids `Y` and `Ỹ` has at most `2 * D.m` edges. So there are at most
-`edgeMatrixCountBound ϑ ^ (2 * D.m)` tuples `tuplesOn ϑ Γ.edges`, which carry a matrix on each edge
-of `Γ` and are zero elsewhere. -/
-lemma card_tuplesOn_edges_le (Γ : TwoGridPath D.m) :
-    #(tuplesOn ϑ Γ.edges) ≤ edgeMatrixCountBound ϑ ^ (2 * D.m) := by
-  have h_card : #Γ.edges ≤ 2 * D.m := by
-    have h_half (z : Bool) : #((Γ.half z).edges z) + 0 + Γ.diagonalIndex ≤ Γ.diagonalIndex + D.m :=
-      (Γ.half z).card_edges_le
-    have h_union : #Γ.edges ≤ #((Γ.half false).edges false) + #((Γ.half true).edges true) :=
-      card_union_le _ _
-    grind [TwoGridPath.diagonalIndex_le]
-  have h_ends (p q : GridNode) (hpq : (p, q) ∈ Γ.edges) :
-      p.2 ≤ (D.m, D.m) ∧ q.2 ≤ (D.m, D.m) := by
-    obtain ⟨z, hz⟩ : ∃ z : Bool, (p, q) ∈ (Γ.half z).edges z := by
-      simpa [TwoGridPath.edges] using hpq
-    obtain ⟨-, -, -, hp_le, hq_le⟩ := GridPath.eq_and_le_of_mem_edges hz
-    have hq : q.2 ≤ (D.m, D.m) := hq_le.trans ⟨Γ.diagonalIndex_le, le_rfl⟩
-    exact ⟨hp_le.trans hq, hq⟩
-  exact (card_tuplesOn_le h_ends).trans
-    (Nat.pow_le_pow_right (pow_pos Fintype.card_pos _) h_card)
 
 /-- The period of a conjugate form on `Y^j_j` and a form on `Ỹ^j_j` along `U(Y^j_j) → U(Ỹ^j_j)`. The
 second form is translated by a real point `g` of `U(Ỹ^j_j)` and, on the added line, by the `j`-th
@@ -968,19 +573,18 @@ abbrev PeriodTriple : Type := D.MFoldTwist × D.GridForm false 0 D.m × D.GridFo
 conjugate form on `Y_m` and a form on `Ỹ^m_0`: the sum over the tuples `S` on `Γ` of `Ψ_ϑ(S)` times
 the pairing of the images of `y'` and `φ` along the two halves of `Γ`, which end at the diagonal
 nodes `(l, l)`, `l = Γ.diagonalIndex`. Here `g` is a real point of `U(Ỹ^l_l)`. -/
-def gridPeriod (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ)
+def gridPeriod (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ)
     (g : GInf D.E (D.gridSigns true 0 Γ.diagonalIndex Γ.diagonalIndex)) (x : D.PeriodTriple) : ℂ :=
-  ∑ S ∈ tuplesOn x.1 Γ.edges, Ψ x.1 S * diagonalPeriodForm x.1 Γ.diagonalIndex_le g
+  ∑ S ∈ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex Γ.edges, Ψ x.1 S * diagonalPeriodForm x.1 Γ.diagonalIndex_le g
     ((Γ.half false).formMap S false x.2.1)
     ((Γ.half true).formMap S true x.2.2)
 
 /-- The relation `Ψ ∝ Ξ`: at each real point `g` the period `New.Data.gridPeriod` of `Ψ` is a
 multiple of `Ξ` by a number that depends neither on the twist nor on the forms.
 Formerly `IsProportional`. -/
-def GridPeriodsProportionalTo (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ)
+def GridPeriodsProportionalTo (Γ : TwoGridPath D.m) (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ)
     (Ξ : D.PeriodTriple → ℂ) : Prop :=
-  ∀ g : GInf D.E (D.gridSigns true 0 Γ.diagonalIndex Γ.diagonalIndex), ∃ β : ℂ,
-    ∀ x : D.PeriodTriple, gridPeriod Γ Ψ g x = β * Ξ x
+  ThetaLift.GridPeriodProportionalTo gridPeriod Γ Ψ Ξ
 
 end Data
 

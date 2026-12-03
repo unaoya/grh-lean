@@ -1,24 +1,30 @@
 ## grh-snapshot：④ 鋭さの部品
 
-根 `sharpnessVacuumScale_spec`（JetEstimates.Sharpness.AdmissibleData:344、29 行）。Sharpness.
+根 `sharpnessVacuumScale_spec`（JetEstimates.Sharpness.AdmissibleData:242、38 行）。Sharpness.
 
-閉包：New の宣言 202（行数 1372）、Lib の宣言 3851。
+閉包：New の宣言 179（行数 1184）、Lib の宣言 3866。
 
 ### 根が直接使う部品
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:306 | 37 | 184 | 1210 | 3850 | 73 | 3515 | `AutomorphicTheory.ThetaFunction.CM`（546）、`NumberTheory.NumberFields.Adelic`（297）、`Representations.UnitaryGroups.Adelic`（295）、`AutomorphicTheory.Weil.Construction`（276） | The local degree conditions give a nonzero scale `t` with conjugates bounded by `sharpnessVacuumConjugateBound`. |
-| `IsDegreeInWeightInterval.toSharpnessDegreeConditions` | JetEstimates.Sharpness.AdmissibleData:43 | 7 | 105 | 535 | 333 | 12 | 1 | `NumberTheory.CyclotomicTower.Setting`（1） | The uniform degree window supplies the local conditions for the sharpness argument. |
-| `sharpnessVacuumConjugateBound_le` | JetEstimates.Sharpness.AdmissibleData:269 | 36 | 89 | 507 | 335 | 3 | 0 |  | When each degree is at most `2 * D.b`, the conjugate bound is at most `exp (D.f * D.m / D.k * D.b)`. |
+| `sharpnessVacuumScale_spec_of_degreeConditions` | JetEstimates.Sharpness.AdmissibleData:180 | 61 | 162 | 1050 | 3861 | 62 | 3524 | `AutomorphicTheory.ThetaFunction.CM`（546）、`NumberTheory.NumberFields.Adelic`（297）、`Representations.UnitaryGroups.Adelic`（295）、`AutomorphicTheory.Weil.Construction`（276） | The local degree conditions give a nonzero scale `t` with conjugates bounded by `sharpnessVacuumConjugateBound`. |
+| `sharpnessDegreeConditions_of_degreeInWeightInterval` | JetEstimates.Sharpness.AdmissibleData:23 | 10 | 101 | 517 | 338 | 10 | 4 | `AutomorphicTheory.ThetaFunction.JetEstimates`（3）、`NumberTheory.CyclotomicTower.Setting`（1） | The uniform degree window supplies the local conditions for the sharpness argument. |
+| `hasLogBound_f` | Setting.Sizes.Magnitudes:553 | 6 | 48 | 323 | 335 | 0 | 0 |  | `x¹¹ ≤ f ≤ exp P.constantBound * x¹¹ (log b)^{1/5}` for the number `f` of infinite places of the number field `E = P.E D.towerExp` of the data. |
+| `scale_inequalities` | Setting.Sizes.Magnitudes:82 | 11 | 14 | 138 | 331 | 0 | 0 |  | The five inequalities between the scales of the data, as one statement. |
+| `le_of_hasLogBound` | Setting.Sizes.Magnitudes:428 | 3 | 13 | 148 | 331 | 0 | 0 |  | If `｜F｜ ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F ≤ G`. |
+| `hasLogBound_add` | Setting.Sizes.Magnitudes:290 | 22 | 12 | 160 | 331 | 0 | 0 |  | For sums, the larger of the two exponents is a lower exponent of `F + G`, and that exponent plus `1` is an upper exponent of `F + G`. |
+| `hasLogBound_mul` | Setting.Sizes.Magnitudes:275 | 14 | 12 | 152 | 331 | 0 | 0 |  | Exponents of the same kind add under products: if `l` is an exponent of `F` and `l'` one of `G`, then `l + l'` is an exponent of `F * G`. |
+| `hasLogBound_natCast` | Setting.Sizes.Magnitudes:230 | 10 | 12 | 148 | 331 | 0 | 0 |  | A non-zero natural number `A` lies between `exp 0` and `exp A`. |
+| `le_constantBound` | Setting.Sizes.Magnitudes:61 | 20 | 2 | 27 | 245 | 0 | 0 |  | The constant `P.constantBound`, which bounds the constants that depend only on the parameters `P` (a modulus `q₀ = P.q₀` and a prime `d = P.d`), is at least each of the four numbers `64`, `q₀`, `d` and the totient `φ q₀`. |
 
-主張の材料（直接使う定義・構造体）：`Data`、`E`、`IsDegreeInWeightInterval`、`SharpnessDegreeConditions`、`a`、`b`、`f`、`indicatorDatum`、`k`、`localPrimeSumTotal`、`logB`、`lossFactorCount`、`lossProduct`、`m`、`piM`、`sharpnessVacuumConjugateBound`、`sharpnessVacuumScale`、`towerExp`、`twelveSpace`、`twelveTaylor`、`weight`、`x`、`x₁`、`Φ`
+主張の材料（直接使う定義・構造体）：`CyclotomicTower.Parameters.constantBound`、`Data`、`E`、`M`、`a`、`b`、`f`、`k`、`localPrimeSumTotal`、`logB`、`logX`、`logX₁`、`lossFactorCount`、`m`、`piM`、`piMBar`、`q₁`、`towerExp`、`weight`、`x`、`x₁`、`Φ`
 
-直接使う Lib の定理（閉包の大きい順）：`NumberFields.CMType.toNumberField`（NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings、閉包 3）
+直接使う Lib の定理（閉包の大きい順）：`ThetaFunction.sharpnessVacuumConjugateBound_le_exp`（AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.VacuumScale、閉包 252）、`NumberFields.CMType.toNumberField`（NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings、閉包 3）、`CyclotomicTower.Parameters.instNeZeroNatQ₀`（NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower、閉包 3）
 
 ### 部品 `ThetaFunction.leastValLE_twelve_of_couplings` の部品
 
-（AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.GeneralCases:231、22 行。閉包：New 1、Lib 2438）
+（AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.GeneralCases:252、22 行。閉包：New 1、Lib 2438）
 
 | 部品 | 場所 | 行数 | 閉包の New | その行数 | 閉包の Lib | この部品だけの New | この部品だけの Lib | この部品だけの Lib のフォルダ | docstring の最初の文 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

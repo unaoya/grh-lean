@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.SourceForms.RamificationDimensions
-public import New.LowerBound.TheoremC
+public import New.MainInequality.Application.VolumeProductFormula
 public import New.MainInequality.Application.PoincareSpanningInputs
 public import New.MainInequality.Application.SecondMoment
 public import Foundations.LinearAlgebra.TheoremB
@@ -49,16 +49,14 @@ Notions from other files:
   (b) `exists_targetMinorCoordinates_projectedPoincare` (minor norms and source colength).
 * Target dimension: `targetDim_pos`.
 * Theorem B: `exists_few_translates_finrank_map_ge` applied to the scaled Poincaré map.
-* Theorem C: `integral_forms_long_of_targetIndexNorm_le`, from the product formula for
-  the trivial-twist Gram determinant times `F 1`, with `F` the normalized chain volume
-  reciprocal. The identity `F(ξ) Z(ξ) = F(1) Z(1)` gives the bound at a twist of coprime modulus.
-* Hadamard's bound for the covolume: `TwistedLattice.covolumeLe_of_normSqAt_le`.
-* The sign of the main amount: `mainAmount_nonneg`.
+* Theorem C gives the normalized chain volume reciprocal and the auxiliary forms.
+  `mul_totalRemainder_le_of_short_target_family` specializes the short-family
+  bound for twisted lattices to the target forms.
 
 ## What cancels, and where
 
-* The main amount, between the upper and the lower bound: the comparison step of
-  `star_inequality`.
+* The main amount, between the upper and the lower bound:
+  `TwistedLattice.mul_remainder_le_of_short_family`.
 * The gains `∑ gain_p log p` in the size of the chain, against the integral gains subtracted from
   the signed index. The difference is paid by the prime loss and rounding bounds.
 * The constant `c₁ = (logDerivMean d 1 1).re`, between the period and the expected value
@@ -112,8 +110,8 @@ integers with `(log b) ^ 100 ≤ x`, `x ^ 10⁶ ≤ x₁`, `x₁ ^ 10⁶ ≤ b` 
 `log log b ≥ 10¹² P.constantBound`. -/
 theorem star_inequality {P : Parameters} (D : Data P) :
     D.m * D.totalRemainder ≤ D.f * D.a * D.logB ^ 5 := by
-  -- Choose many independent images of short integral forms, bound their covolume and index from
-  -- above, and compare with the signed-index form of Theorem C.
+  -- Choose many independent images of short integral forms and use their index bound
+  -- in the product formula for the target lattice.
   obtain ⟨scale, h_scale⟩ := seesaw_identity D.besselForm D.besselPoint
   let projected := D.projectedPoincareAt D.besselPoint D.besselForm scale
   have h_dim_pos := D.targetDim_pos
@@ -123,18 +121,19 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   let ramifiedCoords := D.RamifiedSourceForm.map D.sourceFormCoords.toLinearMap
   let ρ : Representation ℂ D.chosenGL (D.PrincipalForm (D.spaceY 0)) := D.principalRep (D.spaceY 0)
   let pr₀ := ρ.asAlgebraHom D.e₀
+  let scaledPoincare : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.scaledPoincare
   have h_unitary (s : D.chosenGL) (x y : D.PrincipalForm (D.spaceY 0)) :
       inner ℂ (ρ s x) (ρ s y) = inner ℂ x y := Space.inner_formRep ..
   have h_comm (s : D.chosenGL) : Commute pr₀ (ρ s) := by
     simpa using ((D.isCentralProj_e₀.2.commute (.single s 1)).map ρ.asAlgebraHom).symm
-  have h_near : IsNearIsometry (pr₀ ∘ₗ D.scaledPoincare) D.poincareSpanningError :=
+  have h_near : IsNearIsometry (pr₀ ∘ₗ scaledPoincare) D.poincareSpanningError :=
     D.isNearIsometry_e₀_comp_scaledPoincare.mono (le_max_left ..)
   have h_factor : BesselSeriesData.secondMomentFactor D.b ≤ 1 + D.poincareSpanningError := by
     have h : BesselSeriesData.secondMomentFactor D.b - 1 ≤ D.poincareSpanningError := le_max_right ..
     linarith
   have h_moment : finrank ℂ pr₀.range *
       ∑ s : D.chosenGL,
-        hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ ρ s ∘ₗ D.scaledPoincare) ^ 2 ≤
+        hilbertSchmidtNorm (scaledPoincare.adjoint ∘ₗ ρ s ∘ₗ scaledPoincare) ^ 2 ≤
       Fintype.card D.chosenGL * ((1 + D.poincareSpanningError) *
         finrank ℂ (EuclideanSpace ℂ (D.filling.Classes × D.filling.BesselCoord)) ^ 2) := by
     grw [BesselSeriesData.finrank_source_eq_sourceDim, ← h_factor]
@@ -145,7 +144,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   have ht_card : #translateSet * finrank ℂ D.SourceForm ≤ translateFactor * D.targetDim := by
     simpa only [← D.sourceFormCoords.finrank_eq] using h_count
   have h_image :
-      (⨆ s ∈ translateSet, ramifiedCoords.map (pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ D.scaledPoincare)) =
+      (⨆ s ∈ translateSet, ramifiedCoords.map (pr₀.rangeRestrict ∘ₗ ρ s ∘ₗ scaledPoincare)) =
         ⨆ s ∈ translateSet, (projected s).range :=
     iSup_congr fun s ↦ iSup_congr fun _ ↦ D.map_scaledPoincare_eq_range_projectedPoincareAt scale s
   have h_dim : finrank ℂ ramifiedCoords = finrank ℂ D.RamifiedSourceForm :=
@@ -244,16 +243,16 @@ theorem star_inequality {P : Parameters} (D : Data P) :
   let roundedGainSum : ℝ := ∑ p ∈ gainPrimes, (D.gainExponent p : ℝ) * log p
   let B : ℝ := log D.shortSpanningThreshold
   let logClassFactor : ℝ := log D.projectedPoincareClassFactor
-  let logNormSq : ℝ :=
-    D.mainAmount - D.m * D.totalRemainder + 2 * gainSum + B + D.compositeLiftLogError +
-      logClassFactor
+  let shortLengthError : ℝ := B + D.compositeLiftLogError + logClassFactor
+  let logNormSq : ℝ := D.mainAmount - D.m * D.totalRemainder + 2 * gainSum + shortLengthError
   let indexPerDim : ℝ := translateFactor * D.errorUnit
   let short : Set D.RamifiedSourceForm :=
     {φ ∈ D.integralRamified | ∀ (g : D.chosenGL) (σ : ℂ ≃+* ℂ),
       (D.Θ 1 (projected g φ)).normSqAt σ ≤ exp logNormSq}
   have hB : exp B = D.shortSpanningThreshold := exp_log D.shortSpanningThreshold_pos
-  have h_span : span ℂ short = ⊤ :=
-    D.span_setOf_normSqAt_projectedPoincare_le_eq_top h_scale B hB.ge
+  have h_span : span ℂ short = ⊤ := by
+    simpa only [short, logNormSq, shortLengthError, gainSum, logClassFactor, add_assoc] using
+      D.span_setOf_normSqAt_projectedPoincare_le_eq_top h_scale B hB.ge
   -- The family: among the forms `projected g φ` with `g ∈ translateSet` and `φ` short, a basis of
   -- their span.
   obtain ⟨n, y, h_indep, h_many, hy⟩ : ∃ (n : ℕ) (y : Fin n → D.TargetForm),
@@ -266,9 +265,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     refine ⟨finrank ℂ (span ℂ images), y, h_indep, by rwa [span_eq], fun i ↦ ?_⟩
     simpa only [images, Set.mem_iUnion, exists_prop] using hy_mem i
   have hn_le : (n : ℝ) ≤ D.targetDim := by simpa using h_indep.fintype_card_le_finrank
-  -- Covolume: each form has squared length at most `exp logNormSq`.
-  have h_cov : D.targetLattice.CovolumeLe y (n * logNormSq) := by
-    refine TwistedLattice.covolumeLe_of_normSqAt_le fun i σ ↦ ?_
+  have hy_short (i : Fin n) (σ : ℂ ≃+* ℂ) : D.targetLattice.normSqAt (y i) σ ≤ exp logNormSq := by
     obtain ⟨g, -, φ, ⟨-, hφ_short⟩, hφ_eq⟩ := hy i
     rw [normSqAt_targetLattice, ← hφ_eq]
     exact hφ_short g σ
@@ -313,13 +310,17 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         n * roundedGainSum := by rw [← mul_sum, h_gain]
     simp only [e, sub_mul, sum_sub_distrib, mul_assoc (n : ℝ), h_gain_sum]
     exact sub_le_sub_right h_loss_sum _
-  have h_signed_raw := integral_forms_long_of_targetIndexNorm_le h_indep gainPrimes
+  have h_remainder := mul_totalRemainder_le_of_short_target_family
+    (G := gainSum) (Ghat := roundedGainSum) (ε := shortLengthError) (δ := D.targetDim * indexPerDim)
+    D.finrank_targetForm_ne_zero h_indep hy_short gainPrimes
     (fun p hp ↦ D.prime_of_mem_smallNonsplitPrimes_union hp) coords
-    (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).1) he he_sum h_cov
-  -- Round the contributions from the lower bound after assembling them in Theorem C.
-  have h_signed :
-      D.targetDim * (D.mainAmount - (loss + 2 * D.b)) ≤
-        n * logNormSq + 2 * (D.targetDim * indexPerDim - n * roundedGainSum) := by
+    (fun ι ϑ hϑ ↦ (h_minors ι ϑ hϑ).1) he
+    (fun U hU h_sub ↦ by linarith only [he_sum U hU h_sub])
+  -- Bound the costs of the normalized volume and completing the family.
+  have h_volume_completion :
+      D.targetDim * (D.m * D.liftDeterminantRatioLogError + D.chainDeterminantRatioScalarLogBound) +
+        ((D.targetDim : ℝ) - n) * (D.auxiliaryFormLogNormSqBound + D.auxiliaryScalarInverseNormSqLogBound) ≤
+      D.targetDim * (loss + 2 * D.b) := by
     have hb : 0 < D.b := HasLogBound.pos D
     have hx₁ : 0 ≤ D.x₁ := (HasLogBound.pos D).le
     have h_pair_norm : D.x ^ 33 + 8 * D.f ≤ D.projectionDenominatorLogBudget := D.le_of_hasLogBound
@@ -377,7 +378,8 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     linarith
   -- The gain in the size and the integral gain in the index cancel up to the rounding loss.
   have h_round :
-      D.compositeLiftLogError + B + logClassFactor + 2 * (gainSum - roundedGainSum) ≤ loss := by
+      shortLengthError + 2 * (gainSum - roundedGainSum) ≤ loss := by
+    dsimp only [shortLengthError]
     have h_lift := D.compositeLiftLogError_le_errorUnit
     have h_source : B ≤ D.errorUnit :=
       exp_le_exp.1 (hB.le.trans D.shortSpanningThreshold_le_exp_errorUnit)
@@ -387,23 +389,16 @@ theorem star_inequality {P : Parameters} (D : Data P) :
       D.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le
     have h_overhead : D.x ^ 99 + 4 * D.errorUnit + 2 * D.b ≤ loss := D.le_of_hasLogBound
     linarith
-  have h_long : D.targetDim * (D.mainAmount - 3 * loss) ≤
-      n * (D.mainAmount - D.m * D.totalRemainder + loss) + 2 * (D.targetDim * indexPerDim) := by
-    have h_b_le_loss : D.b ≤ loss := D.le_of_hasLogBound
-    calc
-      _ ≤ D.targetDim * (D.mainAmount - (loss + 2 * D.b)) :=
-        mul_le_mul_of_nonneg_left (by linarith) D.targetDim.cast_nonneg
-      _ ≤ n * logNormSq + 2 * (D.targetDim * indexPerDim - n * roundedGainSum) := h_signed
-      _ ≤ _ := by
-        dsimp only [logNormSq]
-        linarith [mul_le_mul_of_nonneg_left h_round (Nat.cast_nonneg n)]
   have h_loss_pos : 0 < loss := HasLogBound.pos D
-  have h_main : n * (D.mainAmount + loss) ≤ D.targetDim * (D.mainAmount + loss) :=
-    mul_le_mul_of_nonneg_right hn_le (add_nonneg D.mainAmount_nonneg h_loss_pos.le)
   let err : ℝ := 4 * loss + 2 * indexPerDim
   have h_both : n * (D.m * D.totalRemainder) ≤ D.targetDim * err := by
-    simp only [err]
-    linarith [h_long, h_main]
+    have h_b_le_loss : D.b ≤ loss := D.le_of_hasLogBound
+    have h_short_loss := (mul_le_mul_of_nonneg_left h_round (Nat.cast_nonneg n)).trans
+      (mul_le_mul_of_nonneg_right hn_le h_loss_pos.le)
+    have h_volume_loss : D.targetDim * (loss + 2 * D.b) ≤ D.targetDim * (3 * loss) :=
+      mul_le_mul_of_nonneg_left (by linarith only [h_b_le_loss]) D.targetDim.cast_nonneg
+    dsimp only [err]
+    linarith only [h_remainder, h_volume_completion, h_short_loss, h_volume_loss]
   -- Divide by `n ≥ targetDim / 2 > 0`.
   have h_half : (D.targetDim : ℝ) ≤ n * 2 := by
     have h_share : 4 / D.b ^ 2 ≤ 2⁻¹ := D.le_of_hasLogBound

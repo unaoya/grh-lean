@@ -94,7 +94,7 @@ Lib の入り口：New の宣言が直接使う Lib の宣言 435。フォルダ
 | `UnitaryGroups.IsConjApart.injective` | Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels:271 | 2 |
 | `DiscreteSeries.Exchange.nablaBasis_eq_one` | Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonality:111 | 2 |
 | `NumberFields.FinPlace.one_lt_q` | NumberTheory.NumberFields.General.NumberTheory.FinitePlaces:35 | 2 |
-| `Weil.Rows.places_levelModulus` | AutomorphicTheory.Weil.DualPair.LevelModulus:117 | 2 |
+| `Weil.Rows.places_levelModulus` | AutomorphicTheory.Weil.DualPair.LevelModulus:129 | 2 |
 | `NumberFields.map_classSum` | NumberTheory.NumberFields.Adelic.Hecke.ClassSums:246 | 2 |
 | `ClassField.AutChar.HasWeight.of_weight_eq` | AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters:73 | 2 |
 | `UnitaryGroups.relIndex_ne_zero_of_isLevel` | Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels:330 | 2 |

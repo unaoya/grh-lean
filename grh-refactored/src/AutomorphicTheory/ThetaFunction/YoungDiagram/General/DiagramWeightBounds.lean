@@ -28,6 +28,30 @@ namespace ThetaFunction
 
 open Finset Real Nat
 
+/-- At exponent zero the overlap is at most `3u` if the low-column counts
+are at most `u`, one of the height-one rows vanishes, and one of the low-box counts
+is at most `u`. -/
+lemma columnBoxOverlapBound_zero_le
+    {Φ : Type*} [DecidableEq Φ] (p : ℕ) (κ : Φ → ℕ → ℕ) (n' : ℕ)
+    (S : Finset Φ) (σ τ : Φ) {u : ℝ}
+    (hσ : (lowColumnCount κ n' σ : ℝ) ≤ u)
+    (hτ : (lowColumnCount κ n' τ : ℝ) ≤ u)
+    (h_row : (heightOneColumns (eraseHeightOne κ S) n' σ : ℝ) = 0 ∨
+      (heightOneColumns (eraseHeightOne κ S) n' τ : ℝ) = 0)
+    (h_box : (lowBoxCount κ n' σ : ℝ) ≤ u ∨ (lowBoxCount κ n' τ : ℝ) ≤ u) :
+    columnBoxOverlapBound p κ n' S σ τ 0 ≤ 3 * u := by
+  have hu : 0 ≤ u := (Nat.cast_nonneg (lowColumnCount κ n' σ)).trans hσ
+  have h_rows :
+      min (heightOneColumns (eraseHeightOne κ S) n' σ : ℝ)
+        (lowColumnCount κ n' τ + heightOneColumns (eraseHeightOne κ S) n' τ) ≤ u := by
+    obtain h | h := h_row
+    · exact min_le_of_left_le (by simpa only [h] using hu)
+    · exact min_le_of_right_le (by simpa only [h, add_zero] using hτ)
+  have h_boxes : min (lowBoxCount κ n' σ : ℝ) (lowBoxCount κ n' τ) ≤ u :=
+    h_box.elim min_le_of_left_le min_le_of_right_le
+  simp only [columnBoxOverlapBound, pow_zero, div_one]
+  linarith
+
 variable {Φ : Type} [Fintype Φ] [DecidableEq Φ]
 
 /-- The columns of height one lie at `A`. The lower and upper weights are `a / x₁` and `a`.

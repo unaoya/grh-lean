@@ -233,23 +233,11 @@ lemma selmerModule_inf_ker_le (hp : IsTiedPrimes p S₀ V W N P₀ J x) (ha : a 
       selmerModule T.ρ (unionWithConj T.places R) K (QuotSpan a) := by
   rintro c ⟨hc, hc_zero⟩
   refine mem_selmerModule_of_eq_zero_on_inertiaAbove hc .rfl fun v hv ↦ ?_
-  obtain ⟨hvS, w, hw, hvw⟩ : v ∉ T.places ∧ ∃ w ∈ J \ R, v = w ∨ v = star w := by
-    grind only [unionWithConj, = mem_union, = mem_image, = mem_sdiff, = Set.mem_sdiff, = mem_coe]
-  have h_anti := hp.isAuxPrimeDataAt w (sdiff_subset hw)
-  obtain ⟨-, -, hγ : h_anti.isPlaceOver.tameGenerator = (x w).1.tameGenerator⟩ := h_anti.tame_gen
-  have h_unr : ∀ g ∈ inertiaAbove {v}, T.ρ g = 1 := by
-    rintro g ⟨u, rfl, hu⟩
-    exact T.unramified g ⟨u, hvS, hu⟩
+  obtain ⟨hvS, w, hw, hvw⟩ := exists_auxiliary_pair_of_mem_sdiff_unionWithConj hv
   have h_zero (b : Bool) : c (idOrConjInv b (x w).1.tameGenerator) = 0 :=
     funext fun k ↦ congrFun₂ hc_zero ⟨w, hw⟩ (b, k)
-  -- A cocycle that vanishes at the tame generator on the side of `v` is unramified at `v`.
-  classical
-  let b := conjDetectionSide w v
-  obtain ⟨-, h_side⟩ := conjSideDetects_spec (nsmul_quot_eq_zero ha)
-    h_anti.isPlaceOver h_anti.notMem h_unr hvw
-  rw [hγ] at h_side
-  obtain ⟨h_inertia, -⟩ := h_side c hc (h_zero b)
-  exact h_inertia
+  exact T.eq_zero_on_inertiaAbove_of_auxiliary_tame_zero ha
+    (hp.isAuxPrimeDataAt w (sdiff_subset hw)) hvS hvw hc h_zero
 
 /-- Slope `0` means unramified. Let `T` be a Selmer datum: a lattice `O ^ n` with Galois action
 `T.ρ`, unramified outside `T.places`. The relations `T.classRelations` are its local conditions
@@ -316,15 +304,12 @@ lemma tiedSelmer_update_le {P : FinPlace E} {l : AuxPrimeData E (p ^ N)} (hP : P
         ker (evalConjPair l.tameGenerator - s j • evalConjPair l.frob) := by
   intro c hc
   have h_old : tieRelations (n := n) J x j ⊆ tieRelations (insert P J) (update x P (l, s)) j := by
-    rintro r ⟨⟨⟨v, hv⟩, b⟩, rfl⟩
-    exact ⟨(⟨v, mem_insert_of_mem hv⟩, b), by simp [ne_of_mem_of_not_mem hv hP]⟩
+    rw [tieRelations_insert_update hP]
+    exact Set.subset_union_left
+  obtain ⟨-, -, h_ties : c ∈ obeying (tieRelations (insert P J) (update x P (l, s)) j) (QuotSpan a), -⟩ :=
+    mem_selmerModule_iff.1 (mem_selmerModule_of_subset hc Set.subset_union_right .rfl)
   have h_new (b : Bool) : c (idOrConjInv b l.tameGenerator) = s j • c (idOrConjInv b l.frob) := by
-    have h_rel : Finsupp.single (idOrConjInv b l.tameGenerator) 1 -
-        Finsupp.single (idOrConjInv b l.frob) (s j • 1) ∈
-          tieRelations (n := n) (insert P J) (update x P (l, s)) j :=
-      ⟨(⟨P, mem_insert_self P J⟩, b), by simp⟩
-    obtain ⟨-, -, h_obey, -⟩ := mem_selmerModule_iff.1 hc
-    simpa [sub_eq_zero, funext_iff, Matrix.one_apply] using mem_obeying.1 h_obey _ (.inr h_rel)
+    simpa using mem_obeying_tieRelations_iff.1 h_ties P (mem_insert_self P J) b
   refine ⟨mem_selmerModule_of_subset hc (Set.union_subset_union_right _ h_old) .rfl, ?_⟩
   ext ⟨b, k⟩
   simp [evalConjPair_apply, h_new b]
@@ -372,8 +357,9 @@ lemma length_tiedSelmer_insert_le [DecidableEq ι] (hp : IsTiedPrimes p S₀ V W
     _ ≤ length O ↥(C ⊓ ker ((u : O) • evalConjPair l.tameGenerator - evalConjPair l.frob)) := by
       refine length_mono ((T.tiedSelmer_update_le hl.notMem _).trans (inf_le_inf_left C ?_))
       simp +contextual [smul_smul, IsConcreteLE.le_iff, sub_eq_zero]
-    _ ≤ length O ↥(C ⊓ ker (evalConjPair l.tameGenerator) ⊓ T.frobInTameImage J x i a P l) :=
-      tiltingBadResidues_spec (m := Bool × n) (I := Ideal.span {a}) evγ evφ C (u : O) hu
+    _ ≤ length O ↥(C ⊓ ker (evalConjPair l.tameGenerator) ⊓ T.frobInTameImage J x i a P l) := by
+      unfold frobInTameImage
+      exact tiltingBadResidues_spec (m := Bool × n) (I := Ideal.span {a}) evγ evφ C (u : O) hu
     _ ≤ length O ↥(T.tiedSelmer J J x i a ⊓ T.frobInTameImage J x i a P l) :=
       length_mono (inf_le_inf_right _ (T.tiedSelmer_insert_inf_ker_le hp hl ha))
 
@@ -559,11 +545,17 @@ lemma exists_isTiedPrimes_length_tiedSelmer_le [Fintype ι] {ϖ : O} (hϖ : Irre
 
 end Steps
 
-/-- The sum of the lengths without auxiliary primes. -/
-noncomputable def totalTiedLengthBound [Fintype ι] (ϖ : O) (e : ℕ) : ℕ :=
-  (∑ entry ∈ (univ : Finset ι) ×ˢ Icc 1 e,
+/-- Sum the Selmer lengths without auxiliary primes, over the data and over the quotients
+`O / I k` for `1 ≤ k ≤ e`. -/
+noncomputable def sumUntiedSelmerLengths [Fintype ι] (I : ℕ → Ideal O) (e : ℕ) : ℕ∞ :=
+  ∑ entry ∈ (univ : Finset ι) ×ˢ Icc 1 e,
     length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations
-      (QuotSpan (ϖ ^ entry.2)))).toNat
+      (O ⧸ I entry.2))
+
+/-- The sum of the untied Selmer lengths with coefficients in `O / (ϖ ^ k)` for `1 ≤ k ≤ e`.
+When `ϖ ^ e ∣ p ^ M`, the lengths are finite by `finite_selmerModule`. -/
+noncomputable def totalTiedLengthBound [Fintype ι] (ϖ : O) (e : ℕ) : ℕ :=
+  (sumUntiedSelmerLengths T (fun k ↦ Ideal.span {ϖ ^ k}) e).toNat
 
 /-- Let `ϖ ^ e ∣ p ^ M`, and fix any `V` and `W`. `IsTiedPrimes p S₀ V W N P₀ J x` says that the
 primes of `J` lie outside `S₀` and carry slopes `(x v).2` and data in `AuxPrimeData E (p ^ N)`
@@ -589,7 +581,7 @@ lemma totalTiedLengthBound_spec [Fintype ι] (V : ι → Gal(Ω/E) → Prop) (W 
       (T i).classRelations
     length_ne_top
   intro N P₀ J x hJ h_slope
-  rw [totalTiedLength, totalTiedLengthBound, ENat.natCast_toNat
+  rw [totalTiedLength, totalTiedLengthBound, sumUntiedSelmerLengths, ENat.natCast_toNat
     (ENat.sum_ne_top.2 fun (i, k) h_mem ↦ h_fin i k (mem_product.1 h_mem).2)]
   exact sum_le_sum fun (i, k) h_mem ↦ length_mono <| (T i).tiedSelmer_le_of_slope_eq_zero hJ
     (h_dvd k (mem_product.1 h_mem).2) fun v hv ↦ congrFun (h_slope v hv) i
@@ -600,9 +592,20 @@ maximal ideal up to the valuation of `p ^ M`. -/
 noncomputable def tiedPrimeCountBound [Finite ι] (M : ℕ) : ℕ :=
   letI := Fintype.ofFinite ι
   let e := (addVal O (p ^ M)).toNat
-  1 + (∑ entry ∈ (univ : Finset ι) ×ˢ Icc 1 e,
-    length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations
-      (O ⧸ (IsLocalRing.maximalIdeal O) ^ entry.2))).toNat
+  1 + (sumUntiedSelmerLengths T (fun k ↦ IsLocalRing.maximalIdeal O ^ k) e).toNat
+
+open IsDiscreteValuationRing in
+/-- Using a uniformizer identifies the maximal-ideal quotients with the principal quotients
+in the length bound. The extra prime is the first tied prime. -/
+lemma tiedPrimeCountBound_eq_one_add_totalTiedLengthBound [Fintype ι] {ϖ : O}
+    (hϖ : Irreducible ϖ) {M e : ℕ} (hval : addVal O (p ^ M) = (e : ℕ∞)) :
+    tiedPrimeCountBound T M = 1 + totalTiedLengthBound T ϖ e := by
+  simp only [tiedPrimeCountBound, totalTiedLengthBound, sumUntiedSelmerLengths, hval, ENat.toNat_natCast]
+  refine congrArg (fun l : ℕ∞ ↦ 1 + l.toNat) (Finset.sum_congr (by ext entry; simp) fun entry _ ↦ ?_)
+  have h_ideal : IsLocalRing.maximalIdeal O ^ entry.2 = Ideal.span {ϖ ^ entry.2} := by
+    rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]
+  exact congrArg (fun I : Ideal O ↦
+    length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations (O ⧸ I))) h_ideal
 
 open IsDiscreteValuationRing in
 /-- Descent. Let `E` be a CM field, `Gal(Ω/E)` the Galois group of the algebraic closure `Ω` of
@@ -648,13 +651,7 @@ theorem exists_isTiedPrimes_length_le_with_bound [Finite ι]
     ((addVal_eq_iff_associated _ _).2 he).trans (hϖ.addVal_pow _)
   rw [hval] at h_room
   let V (i : ι) (g : Gal(Ω/E)) : Prop := reduceModPow p M (T i).ρ g = 1
-  have hbound : tiedPrimeCountBound T M = 1 + totalTiedLengthBound T ϖ e := by
-    simp only [tiedPrimeCountBound, totalTiedLengthBound, hval, ENat.toNat_natCast]
-    refine congrArg (fun l : ℕ∞ ↦ 1 + l.toNat) (Finset.sum_congr (by ext entry; simp) fun entry _ ↦ ?_)
-    have h_ideal : IsLocalRing.maximalIdeal O ^ entry.2 = Ideal.span {ϖ ^ entry.2} := by
-      rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]
-    exact congrArg (fun I : Ideal O ↦
-      length O (selmerModule (T entry.1).ρ (T entry.1).places (T entry.1).classRelations (O ⧸ I))) h_ideal
+  have hbound := tiedPrimeCountBound_eq_one_add_totalTiedLengthBound T hϖ hval
   intro N hN
   -- Start from the first prime alone, with slopes `0`, and descend.
   obtain ⟨P₀, l, hJ⟩ := exists_isTiedPrimes_singleton (O := O) hg₀ hW V N

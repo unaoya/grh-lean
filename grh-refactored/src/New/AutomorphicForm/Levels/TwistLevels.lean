@@ -5,6 +5,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Resid
 public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import New.NumberTheory.Twists.TwistConductorPlaces
 public import New.AutomorphicForm.Levels.ChosenLevel
+public import AutomorphicTheory.AutomorphicForm.General.ChosenPlaceLevel
 public import AutomorphicTheory.AutomorphicForm.General.ModulusQuotientValuation
 public import AutomorphicTheory.AutomorphicForm.General.LocalCongruenceConjugation
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
@@ -105,37 +106,10 @@ abbrev levelY : Subgroup (Gf D.E (D.Y j)) := levelOf (n := D.Y j) (D.levelPlaces
 /-- The group `levelY ϑ j` is contained in `D.chosenLevel`, that is, its elements reduce to 1 at the
 chosen places. -/
 lemma levelY_le_chosenLevel : levelY ϑ j ≤ D.chosenLevel :=
-  Subgroup.map_mono fun _ hk ↦ funext fun i ↦ congrFun hk (.inl i)
+  (D.levelPlaces ϑ).levelOf_le_chosen_of_eq_one fun _ hg i ↦
+    congrFun (Subgroup.mem_bot.1 hg) (.inl i)
 
 end ChainData
-
-end New.Data
-
-end
-
-@[expose] public section
-
-noncomputable section
-
-namespace New.Data
-
-open NumberField Finset Ideal Modulus
-
-variable {P : Parameters} (D : Data P)
-
-/-- Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places
-`ϑ.Q`. The modulus `D.twistModulus ϑ 1`, the product of the chosen places and of the places of
-`ϑ.Q`, divides `D.piM` times the product `ϑ.normQ` of the norms of the places of `ϑ.Q`. -/
-lemma piM_mul_normQ_mem_ideal (ϑ : D.TameChar) :
-    D.piM * (ϑ.normQ : 𝓞 D.E) ∈ (D.twistModulus ϑ 1).ideal := by
-  have h_twist : (ϑ.normQ : 𝓞 D.E) ∈ ∏ w : ϑ.Q, (w : FinPlace D.E).asIdeal := by
-    rw [Nat.cast_prod, prod_coe_sort ϑ.Q fun w ↦ w.asIdeal]
-    exact prod_mem_prod fun w _ ↦ absNorm_mem w.asIdeal
-  have h_ideal : (D.twistModulus ϑ 1).ideal =
-      (∏ i : (i : Fin 2) × D.ChosenPlace i, (D.chosenPlace i).asIdeal) ^ 1 *
-        ∏ w : ϑ.Q, (w : FinPlace D.E).asIdeal := rfl
-  rw [h_ideal, pow_one, ← Rows.span_piM D]
-  exact mul_mem_mul (mem_span_singleton_self _) h_twist
 
 end New.Data
 
@@ -213,7 +187,7 @@ lemma notMem_Q_of_mem_piNPlaces (ϑ : D.TameChar) {w : FinPlace D.E}
     (hw : w ∈ D.piNPlaces ∨ star w ∈ D.piNPlaces) : w ∉ ϑ.Q := by
   intro hQ
   obtain ⟨-, -, hN⟩ := D.normQ_mem_and_notMem_of_mem_Q ϑ (.inl hQ)
-  exact hN ((D.isSplitLevel_piNPlaces.natCast_mem_iff w).2 hw)
+  exact hN (((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).natCast_mem_iff w).2 hw)
 
 end New.Data
 

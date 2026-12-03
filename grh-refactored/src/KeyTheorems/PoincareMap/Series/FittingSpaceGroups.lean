@@ -2,7 +2,7 @@ module
 
 public import KeyTheorems.PoincareMap.RealPlace.LargeFunction
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 
@@ -26,7 +26,7 @@ Source: new. Identification of the groups of a graded fitting space with those o
 shown for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 
@@ -76,6 +76,52 @@ structure MatchesGradedSpace (S : BesselSeriesData E 𝔰) (V : Space E 𝔰.Bes
 open subgroup of the finite adelic unitary group in orthonormal local bases. -/
 def stdPrincipalLevel (S : BesselSeriesData E 𝔰) : OpenSubgroup (Gf E 𝔰.BesselIndex) :=
   ⟨levelOf (fun w : Σ i : Fin 2, S.chosenPlaces i ↦ (w.2 : FinPlace E)) ⊥, isOpen_levelOf⟩
+
+omit [HasPrimitiveRoot5040 E] in
+/-- Identifies the residue group grouped by primes with the group indexed by the pairs of a
+prime index and a chosen place above it. -/
+def residueGLMulEquivChosenGL (S : BesselSeriesData E 𝔰) :
+    S.ResidueGL ≃* (∀ w : Σ i : Fin 2, S.chosenPlaces i,
+      GL 𝔰.BesselIndex (ResField (w.2 : FinPlace E))) :=
+  { (Equiv.piCurry _).symm with
+    map_mul' := fun _ _ ↦ rfl }
+
+omit [HasPrimitiveRoot5040 E] in
+/-- Evaluating the reindexed element at a chosen place gives its corresponding component. -/
+lemma residueGLMulEquivChosenGL_apply (S : BesselSeriesData E 𝔰)
+    (s : S.ResidueGL) (i : Fin 2) (w : S.chosenPlaces i) :
+    S.residueGLMulEquivChosenGL s ⟨i, w⟩ = s i w := rfl
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The factor `(vol J · ν) ^ (-1/2)` scaling the Poincaré map, with principal level `J` and
+unipotent covolume `ν` supplied by the filling data. -/
+def poincareScale (S : BesselSeriesData E 𝔰) : ℝ :=
+  √(MeasureTheory.volume.real S.stdPrincipalLevel.carrier * S.unipotentCovolume)⁻¹
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The scale of the Poincaré map is positive. -/
+lemma poincareScale_pos (S : BesselSeriesData E 𝔰) : 0 < S.poincareScale := by
+  let : IsLevel S.stdPrincipalLevel.toSubgroup :=
+    inferInstanceAs (IsLevel (levelOf (n := 𝔰.BesselIndex) (fun w : Σ i : Fin 2, S.chosenPlaces i ↦
+      (w.2 : FinPlace E)) ⊥))
+  have h_vol : 0 < MeasureTheory.volume.real S.stdPrincipalLevel.carrier :=
+    measureReal_pos_of_isLevel (K := S.stdPrincipalLevel.toSubgroup)
+  exact Real.sqrt_pos.2 (inv_pos.2 (mul_pos h_vol S.unipotentCovolume_pos))
+
+omit [HasPrimitiveRoot5040 E] in
+/-- Pull back a representation of the chosen-place residue group to the group sorted by level
+prime. -/
+def levelRepresentation (S : BesselSeriesData E 𝔰) {W : Type*} [AddCommMonoid W] [Module ℂ W]
+    (ρ : Representation ℂ (∀ w : Σ i : Fin 2, S.chosenPlaces i,
+      GL 𝔰.BesselIndex (ResField (w.2 : FinPlace E))) W) : Representation ℂ S.ResidueGL W :=
+  .comp ρ S.residueGLMulEquivChosenGL.toMonoidHom
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The pulled-back representation acts via the uncurried residue element. -/
+lemma levelRepresentation_apply (S : BesselSeriesData E 𝔰) {W : Type*} [AddCommMonoid W] [Module ℂ W]
+    (ρ : Representation ℂ (∀ w : Σ i : Fin 2, S.chosenPlaces i,
+      GL 𝔰.BesselIndex (ResField (w.2 : FinPlace E))) W)
+    (s : S.ResidueGL) : S.levelRepresentation ρ s = ρ (Sigma.uncurry s) := rfl
 
 namespace MatchesGradedSpace
 
@@ -225,6 +271,19 @@ theorem reduction_finiteEquiv_iff (k : Gf E 𝔰.BesselIndex) (s : S.ResidueGL) 
     fun ⟨h, hs⟩ ↦ ⟨X.finiteEquiv_mem_latticeStabilizer_iff.2 h, ?_⟩⟩
   · exact funext fun ⟨i, w⟩ ↦ (h_red h _ i w).symm.trans (congrFun₂ hs i w)
   · exact funext₂ fun i w ↦ (h_red _ h i w).trans (congrFun hs ⟨i, w⟩)
+
+/-- The reduction of the filling lattice stabiliser is onto at the chosen places of a fitting
+graded space. -/
+theorem reduction_surjective (X : S.MatchesGradedSpace V l kw Y η fitScale fitChange) :
+    Function.Surjective S.reduction := by
+  intro s
+  let w (p : Σ i : Fin 2, S.chosenPlaces i) : FinPlace E := p.2.val
+  let : IsConjApart w :=
+    { injective := S.chosenPlaces_injective
+      star_ne := fun i j h ↦ S.star_notMem_chosenPlaces (j := j.1) i.2.2 (h.symm ▸ j.2.2) }
+  obtain ⟨k, -, hk⟩ := exists_reduceFamily_eq (w := w) (n := 𝔰.BesselIndex) (Sigma.uncurry s)
+  obtain ⟨h_mem, h_reduction⟩ := (X.reduction_finiteEquiv_iff k.val s).2 ⟨k.property, hk⟩
+  exact ⟨⟨X.finiteEquiv k.val, h_mem⟩, h_reduction⟩
 
 /-- An element k lies in the principal level `S.stdPrincipalLevel`, taken in orthonormal local
 bases, if and only if its image under `PoincareMap.BesselSeriesData.MatchesGradedSpace.finiteEquiv` lies in the principal level

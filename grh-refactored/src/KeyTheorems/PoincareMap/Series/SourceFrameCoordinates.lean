@@ -1,6 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Series.FittingSpaceGroups
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 
 /-!
 # Bessel coordinates of source forms
@@ -19,7 +20,7 @@ the class representatives and by Bessel coordinates.
 Source: new. Bessel coordinates of the source forms of the Poincaré map, shown for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

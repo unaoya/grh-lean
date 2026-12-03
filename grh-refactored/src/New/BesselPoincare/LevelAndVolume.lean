@@ -5,6 +5,7 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.AutomorphicForm.FormSpaces.GoodProjection -- shake: keep
 public import Foundations.LinearAlgebra.General.Groups.IndexOfProduct
 public import New.BesselPoincare.FrameMass
+public import KeyTheorems.PoincareMap.Series.FillingClassMass
 public import KeyTheorems.PoincareMap.Series.PoincareSeries
 public import KeyTheorems.PoincareMap.Terms.Contributing.ReducedGroups
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
@@ -47,7 +48,7 @@ general filling theorem applies.
 * `New.Data.goodProjTranslate`: the map from forms of level `M` on `Y₀` to the image of the good
   idempotent `New.Data.e₀`. It is a translation followed by this idempotent, scaled by the order of
   the finite group `𝖦`.
-* `New.Data.card_besselSystem_le_pow`, `New.Data.card_besselCoord_le_pow`: the Bessel system at one
+* `PoincareMap.BesselSeriesData.card_besselCoord_le_pow_of_local_bound`: the Bessel system at one
   place has at most `b ^ (2 k)` coordinates, and their tensor product at most `b ^ (2 k f)`.
 * `New.Data.log_filling_besselDegree_mem_Icc`: two-sided bounds for the logarithm of the degree of
   the Bessel systems.
@@ -156,71 +157,6 @@ namespace New.Data
 
 variable {P : Parameters} (D : Data P)
 
-/-- At each infinite place `v`, the Bessel system of `D` has at most `(k + a) ^ k` coordinates, `k`
-the rank of `X₀`. Their number is the dimension of the representation of `U(X₀)` at `v`, which is
-that of a symmetric power of degree at most `a = D.a` of a space of dimension `k`. -/
-lemma card_besselSystem_le_add_pow (v : D.Φ) :
-    Fintype.card (D.filling.besselSystem v).Index ≤ (D.k + D.a) ^ D.k := by
-  -- The coordinates correspond to a basis of the Schur module of weight `D.columnCount v` (`A`,
-  -- `A'` are inverse matrices); this weight has no columns of height `2, …, k - 1`, so the basis is
-  -- in bijection `e` with the monomials of degree `D.columnCount v 1` in the variables `D.X 0`.
-  obtain ⟨A, A', hAA', hA'A, -⟩ := (D.filling_fits.isDiscreteSeriesBessel
-    v).exists_conj_rep_eq_schur
-  have h_degree : D.columnCount v 1 ≤ D.a := by by_cases hv : v ∈ D.aPlaces <;>
-                                                  simp [columnCount, hv]
-  have one_lt_k : 1 < D.k := D.nat_le_of_hasLogBound
-  have h_row (i : ℕ) (_ : 0 < i) (hi_lt : i < Fintype.card (D.X 0)) :
-      D.columnCount v i = if i = 1 then D.columnCount v 1 else 0 := by
-    rw [D.card_X₀] at hi_lt
-    by_cases hi_one : i = 1 <;> simp [columnCount, hi_one, hi_lt.ne, hi_lt.not_gt]
-  let e := oneRowMonomialEquiv (.refl (D.X 0)) (one_lt_k.trans_eq D.card_X₀.symm) h_row
-  -- There are `choose (k + a' - 1) a'` monomials of degree `a' ≤ a` in `k` variables.
-  calc Fintype.card (D.filling.besselSystem v).Index
-    _ = #((univ : Finset (D.X 0)).finsuppAntidiag (D.columnCount v 1)) := by
-      rw [A'.square_of_invertible A hA'A hAA', ← card_eq_of_equiv_fintype e.symm]
-    _ = (D.k + D.columnCount v 1 - 1).choose (D.columnCount v 1) := by
-      rw [card_finsuppAntidiag_nat_eq_choose, Finset.card_univ, D.card_X₀]
-    _ ≤ (D.k + D.columnCount v 1).choose D.k := by grw [sub_le, choose_symm_add]
-    _ ≤ (D.k + D.a) ^ D.k := by grw [choose_le_pow, h_degree]
-
-/-- At each infinite place `v`, the number of coordinates of the Bessel system of `D`, that is the
-dimension of the representation of `U(X₀)` at `v`, is at most `b ^ (2 k)`, `k` the rank of `X₀`. -/
-lemma card_besselSystem_le_pow (v : D.Φ) :
-    (Fintype.card (D.filling.besselSystem v).Index : ℝ) ≤ D.b ^ (2 * D.k) := by
-  calc (Fintype.card (D.filling.besselSystem v).Index : ℝ)
-    _ ≤ (D.k + D.a : ℝ) ^ D.k := mod_cast D.card_besselSystem_le_add_pow v
-    _ ≤ (D.b ^ 2) ^ D.k := pow_le_pow_left₀ (by positivity) D.le_of_hasLogBound _
-    _ = D.b ^ (2 * D.k) := (pow_mul _ _ _).symm
-
-/-- The tensor product of the Bessel systems of `D` over the `f` infinite places has at most
-`b ^ (2 k f)` coordinates, `k` the rank of `X₀`. -/
-lemma card_besselCoord_le_pow :
-    (Fintype.card D.filling.BesselCoord : ℝ) ≤ D.b ^ (2 * D.k * D.f) := by
-  rw [Fintype.card_pi, Nat.cast_prod]
-  calc
-    _ ≤ ∏ _v : D.Φ, D.b ^ (2 * D.k) := by
-      gcongr with v
-      exact D.card_besselSystem_le_pow v
-    _ = D.b ^ (2 * D.k * D.f) := by rw [prod_const, Finset.card_univ, ← pow_mul]
-
-/-- For admissible data `D`, let `d` be the number of coordinates of the tensor product of the
-Bessel systems, `k` the rank of `X₀`, `f` the number of infinite places and `b = D.b` the weight at
-the `b`-places. Then `d ((k - 1)!)^f ≤ (b^{5/4})^{k f}`, where `b^{5/4}` is written `(√√b)^5`. -/
-lemma card_besselCoord_mul_factorial_le :
-    (Fintype.card D.filling.BesselCoord * (D.k - 1)! ^ D.f : ℝ) ≤ ((√√D.b ^ 5) ^ D.k) ^ D.f := by
-  -- Multiply `card_besselSystem_le_add_pow` over the `f` places, with `(k - 1)! ≤ k ^ k` and
-  -- `(k + a) * k ≤ √√b ^ 5`.
-  have h_coords : Fintype.card D.filling.BesselCoord ≤ ((D.k + D.a) ^ D.k) ^ D.f := by
-    simpa [Fintype.card_pi] using prod_le_pow_card univ _ _ fun v _ ↦
-      D.card_besselSystem_le_add_pow v
-  have h_factorial : (D.k - 1)! ≤ D.k ^ D.k := by grw [sub_le, factorial_le_pow]
-  have h_size : (D.k + D.a : ℝ) * D.k ≤ √√D.b ^ 5 := D.le_of_hasLogBound
-  calc
-    _ ≤ ((D.k + D.a : ℝ) ^ D.k) ^ D.f * ((D.k : ℝ) ^ D.k) ^ D.f := by
-      exact_mod_cast Nat.mul_le_mul h_coords (Nat.pow_le_pow_left h_factorial D.f)
-    _ = (((D.k + D.a : ℝ) * D.k) ^ D.k) ^ D.f := by simp [mul_pow]
-    _ ≤ ((√√D.b ^ 5) ^ D.k) ^ D.f := by gcongr
-
 /-- For `i < l` and an infinite place `v`, the difference
 `D.targetParameter v i - D.targetParameter v l` of entries of the target parameter lies between `1`
 and the lift weight `D.liftWeight (l + 2 - D.k) v`. Here `k = D.k` is the rank of the source, and
@@ -323,7 +259,7 @@ end DegreeBounds
 ## Number of classes, mean values and the standing hypotheses
 
 The ratio of the main second moment to the second moment of the Bessel group is computed exactly
-(`New.Data.mainSecondMoment_div_identitySecondMoment_eq`). The sizes of the degree, of the ratio of
+(`PoincareMap.BesselSeriesData.mainSecondMoment_div_identitySecondMoment_eq_of_sourceLevel`). The sizes of the degree, of the ratio of
 the masses and of `N` then give the range of this ratio
 (`New.Data.mainSecondMoment_div_identitySecondMoment_mem_Icc`).
 -/
@@ -371,75 +307,19 @@ lemma relIndex_latticeStabilizer :
       have h_entry (j : D.shape.κ) : (stdLevel.reduceFamily Subtype.val ⟨x, hx⟩ w).1 D.shape.k₀ j =
           reduceAt w.1 ⟨x.1.1 D.shape.k₀ j, hx.isIntMatrix D.shape.k₀ j⟩ := rfl
       simp [r, h_entry, funext_iff, Units.smul_def, -reduceAt_eq_zero, sub_eq_zero]
+    have h_mem_level_place (w : FinPlace D.E) : w ∈ D.piNPlaces ↔ D.piN ∈ w.asIdeal :=
+      mem_placesDividingLevelGenerator
     simp only [Subgroup.mem_pi, h_mem, dvd_iff_reduceAt_eq_zero D.intValuation_piN, h_fix,
-      forall_const, ← mem_piNPlaces]
+      forall_const, ← h_mem_level_place]
     exact ⟨fun h w _ j ↦ h j w.1 w.2, fun h j w hw ↦ h ⟨w, hw⟩ trivial j⟩
   -- The index of a preimage under reduction is the product of the indices of the stabilisers.
-  rw [h_level, relIndex_levelOf (h := ⟨by simp, by simp [D.isSplitLevel_piNPlaces.star_notMem]⟩)]
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+  have h_card : #D.piNPlaces = D.f :=
+    card_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+  rw [h_level, relIndex_levelOf (h := ⟨by simp, by simp [h_split.star_notMem]⟩)]
   simp [Seesaw.index_pi_univ, H, index_comap, index_stabilizer_GL_vector, card_ResField,
-    D.isSplitLevel_piNPlaces.q_eq, ↓card_X₀, Fin.pos', card_piNPlaces]
-
-/-- The number of classes of level `New.Data.levelX 0` on `U(X₀)` is `|H̄| (N^k - 1)^f` times
-the mass `UnitaryGroups.mass` in rank `k`, where `H̄` is the image (`PoincareMap.BesselSeriesData.reducedImage`) under
-reduction of the integral points of `H = besselH`, the copy of `U(X₀)` in the unitary group, `N` is
-the prime level and `f` is the number of infinite places. -/
-lemma card_classes_eq_card_mul_pow_mul_mass :
-    (Fintype.card D.filling.Classes : ℝ) =
-      Nat.card (D.filling.reducedImage besselH) * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k := by
-  -- The classes have trivial automorphism groups, so their number is the index of `D.levelX 0`
-  -- in `stdLevel` times the mass; the index splits along
-  -- `D.levelX 0 ≤ (preimage of latticeStabilizer) ≤ stdLevel`.
-  have h_card : (card D.filling.Classes : ℝ) =
-      (D.levelX 0).relIndex (stdLevel D.E D.shape.κ) * mass D.E D.k := by
-    erw [card_eq_nat_card, card_classes_eq_classSum D.classAut_levelX_zero_eq_bot,
-      classSum_one_of_le IsLevel.le, classSum_stdRatPoints_eq_mass, card_X₀]
-  -- `D.levelX 0` is the preimage of the principal congruence subgroup.
-  have relIndex_levelX_eq_card_image :
-      (D.levelX 0).relIndex (D.filling.latticeStabilizer.comap D.filling.inclHFin) =
-        Nat.card (D.filling.reducedImage besselH) := by
-    rw [levelX_zero_eq_comap]
-    exact D.filling.relIndex_comap_principalLevel
-  rw [h_card, ← relIndex_mul_relIndex _ _ _
-    (D.levelX_zero_eq_comap.trans_le (comap_mono (map_subtype_le _)))
-    fun x hx ↦ (D.filling.inclHFin_mem_latticeStabilizer_iff.1 hx).1, relIndex_levelX_eq_card_image]
-  simp [D.relIndex_latticeStabilizer]
-
-/-- With `fr_v` the frame mass, and `d_v`, `deg_v` the dimension and the degree of the Bessel system
-at `v`, the product of the `fr_v d_v ^ 2 / deg_v` is `(∏ fr_v) d ^ 2 / deg`, where `d` and `deg` are
-the dimension and the degree of the tensor product of the Bessel systems. -/
-lemma prod_frameMass_mul_div_eq :
-    ∏ v : D.Φ, D.frameMass v * Fintype.card (D.filling.besselSystem v).Index ^ 2 /
-        (D.filling.besselSystem v).deg =
-      (∏ v : D.Φ, D.frameMass v) * Fintype.card D.filling.BesselCoord ^ 2 /
-        D.filling.besselDegree := by
-  rw [prod_div_distrib, prod_mul_distrib, prod_pow, Fintype.card_pi, Nat.cast_prod, besselDegree]
-
-/-- At an infinite place `v`, let `fr_v` be the frame mass, `sph_k` the mass of the unit sphere in
-the rank `k` of `X₀`, `d_v` and `deg_v` the number of coordinates and the degree of the Bessel
-system, and `c_v = fr_v N ^ k d_v ^ 2 / (sph_k deg_v)`, with `N` the prime level. The product of
-the `sph_k c_v` over the `f` infinite places is `N ^ (k f) (∏ fr_v) d ^ 2 / deg`, where
-`d = ∏ d_v` and `deg = ∏ deg_v`: the masses `sph_k` cancel. -/
-lemma prod_unitSphereMass_mul_div_eq :
-    ∏ v : D.Φ, D.unitSphereMass D.k v * (D.frameMass v * D.N ^ D.k *
-        Fintype.card (D.filling.besselSystem v).Index ^ 2 /
-          (D.unitSphereMass D.k v * (D.filling.besselSystem v).deg)) =
-      (D.N ^ D.k) ^ D.f * ((∏ v : D.Φ, D.frameMass v) * Fintype.card D.filling.BesselCoord ^ 2 /
-        D.filling.besselDegree) := by
-  have h_const : ((D.N : ℝ) ^ D.k) ^ D.f = ∏ _v : D.Φ, (D.N : ℝ) ^ D.k := by simp
-  rw [← D.prod_frameMass_mul_div_eq, h_const, ← prod_mul_distrib]
-  congr! 1 with v
-  field_simp [(D.unitSphereMass_pos D.k v).ne']
-
-/-- The main second moment of the filling data is
-`(|H̄| (N ^ k - 1) ^ f mass_k d) ^ 2 / (deg mass_r)`, where `H̄` is the reduced image of `besselH`,
-`mass_l` is `UnitaryGroups.mass` in rank `l`, and `d`, `deg` are the dimension and the degree of the tensor
-product of the Bessel systems. -/
-lemma filling_mainSecondMoment_eq :
-    D.filling.mainSecondMoment =
-      (Nat.card (D.filling.reducedImage besselH) * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k *
-        Fintype.card D.filling.BesselCoord) ^ 2 / (D.filling.besselDegree * mass D.E D.r) := by
-  rw [mainSecondMoment, sourceDim, Nat.cast_mul, card_classes_eq_card_mul_pow_mul_mass, Shape.r,
-    D.card_rowIndex]
+    h_split.q_eq, ↓card_X₀, Fin.pos', h_card]
 
 /-- For the filling data of admissible data `D`, let `H̄` be the reduced image of `besselH`, `d_v`
 and `deg_v` the dimension and the degree of the Bessel system at `v`, `fr_v` the frame mass, `sph_k`
@@ -450,28 +330,45 @@ number of classes, `k`, `r` are the ranks of `X₀`, `Y₀`, and `b = D.b` is th
 `b`-places. -/
 theorem card_sq_mul_mass_mul_prod_le :
     Nat.card (D.filling.reducedImage besselH) ^ 2 * mass D.E D.k *
-        ∏ v : D.Φ, D.unitSphereMass D.k v * (D.frameMass v * D.N ^ D.k *
+        ∏ v : D.Φ, unitSphereMass (P.deltaE D.towerExp) D.k v * (frameMass (P.deltaE D.towerExp) D.N D.k D.r v * D.N ^ D.k *
           Fintype.card (D.filling.besselSystem v).Index ^ 2 /
-            (D.unitSphereMass D.k v * (D.filling.besselSystem v).deg)) ≤
+            (unitSphereMass (P.deltaE D.towerExp) D.k v * (D.filling.besselSystem v).deg)) ≤
       (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment := by
+  have h_places : 8 * D.f ≤ 2 ^ D.ϱ := D.nat_le_of_hasLogBound
+  have h_rank : 4 * D.ϱ + 12 ≤ D.k := D.nat_le_of_hasLogBound
+  have h_budget : ((D.r : ℝ) - D.k) * (2 / 2 ^ D.ϱ) + 2 * (D.f * (2 / D.N)) ≤
+      2 * D.b⁻¹ ^ 9 / (D.b⁻¹ ^ 9 + 2) := D.le_of_hasLogBound
+  have h_delta : D.filling.deltaE = P.deltaE D.towerExp := rfl
+  have h_level : D.filling.N = D.N := rfl
+  have h_b : D.filling.b = D.b := rfl
+  have h_frame := D.filling.prod_frameMass_mul_le h_delta h_places
+    (by simpa only [Shape.k, D.card_X₀] using h_rank)
+    (by simpa only [Shape.k, Shape.r, D.card_X₀, D.card_rowIndex, h_level, h_b] using h_budget)
+  simp only [h_delta, h_level, h_b, Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_frame
+  have h_second := D.filling.mainSecondMoment_eq_of_sourceLevel D.levelX_zero_eq_comap
+  rw [D.relIndex_latticeStabilizer] at h_second
+  simp only [Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_second
   -- The left side is the left side of `prod_frameMass_mul_le` times the number `multiplier`.
   let multiplier : ℝ := D.filling.mainSecondMoment / ((D.N ^ D.k) ^ D.f * mass D.E D.k)
   have N_pos : (0 : ℝ) < D.N := mod_cast D.N_prime.pos
   have deg_pos : 0 < D.filling.besselDegree := D.filling.besselDegree_pos
   have mass_k_pos : 0 < mass D.E D.k := mass_pos D.E D.k
   have mass_r_pos : 0 < mass D.E D.r := mass_pos D.E D.r
-  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 := D.pow_sub_one_pos
+  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
+    natCast_pow_sub_one_pos_of_two_le D.N_prime.two_le D.k_pos
   have multiplier_nonneg : 0 ≤ multiplier := by
-    simp only [multiplier, filling_mainSecondMoment_eq]
+    simp only [multiplier, h_second]
     positivity
-  rw [D.prod_unitSphereMass_mul_div_eq]
+  have h_spheres := D.filling.prod_unitSphereMass_mul_div_eq
+  simp only [h_delta, h_level, Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_spheres
+  rw [h_spheres]
   calc
-    _ = (∏ v : D.Φ, D.frameMass v) * mass D.E D.r * (D.N ^ D.k / (D.N ^ D.k - 1)) ^ (2 * D.f) *
+    _ = (∏ v : D.Φ, frameMass (P.deltaE D.towerExp) D.N D.k D.r v) * mass D.E D.r * (D.N ^ D.k / (D.N ^ D.k - 1)) ^ (2 * D.f) *
         multiplier := by
-      simp only [multiplier, filling_mainSecondMoment_eq, div_pow, mul_comm 2 D.f, pow_mul]
+      simp only [multiplier, h_second, div_pow, mul_comm 2 D.f, pow_mul]
       field_simp
     _ ≤ (1 + D.b⁻¹ ^ 9) * ((D.N ^ D.k) ^ D.f * mass D.E D.k) * multiplier :=
-      mul_le_mul_of_nonneg_right D.prod_frameMass_mul_le multiplier_nonneg
+      mul_le_mul_of_nonneg_right h_frame multiplier_nonneg
     _ = (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment := by
       simp only [multiplier]
       field_simp
@@ -483,26 +380,37 @@ main second moment `(n_X ∏ d_v) ^ 2 / (mass_r ∏ deg_v)`. Here `mass_r` is th
 rank `r` of `Y₀`, and `b = D.b` is the weight at the `b`-places. -/
 theorem card_mul_card_classes_mul_prod_le :
     Nat.card (D.filling.reducedImage besselH) * Fintype.card D.filling.Classes *
-        ∏ v : D.Φ, D.frameMass v * Fintype.card (D.filling.besselSystem v).Index ^ 2 /
+        ∏ v : D.Φ, frameMass (P.deltaE D.towerExp) D.N D.k D.r v * Fintype.card (D.filling.besselSystem v).Index ^ 2 /
           (D.filling.besselSystem v).deg ≤
       (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment := by
   -- With `n_X = |H̄| (N ^ k - 1) ^ f mass_k` the left side is at most the left side of
   -- `card_sq_mul_mass_mul_prod_le`, which has `N ^ k` in place of `N ^ k - 1`.
   let H : ℝ := Nat.card (D.filling.reducedImage besselH)
-  let Q : ℝ := (∏ v : D.Φ, D.frameMass v) * Fintype.card D.filling.BesselCoord ^ 2 /
+  let Q : ℝ := (∏ v : D.Φ, frameMass (P.deltaE D.towerExp) D.N D.k D.r v) * Fintype.card D.filling.BesselCoord ^ 2 /
     D.filling.besselDegree
-  have frame_pos : 0 < ∏ v : D.Φ, D.frameMass v := prod_pos fun v _ ↦ D.frameMass_pos v
+  have frame_pos : 0 < ∏ v : D.Φ, frameMass (P.deltaE D.towerExp) D.N D.k D.r v := prod_pos fun v _ ↦ frameMass_pos (δ := P.deltaE D.towerExp) D.filling.deltaE_ne_zero D.N_prime.pos D.k D.r v
   have deg_pos : 0 < D.filling.besselDegree := D.filling.besselDegree_pos
   have mass_k_pos : 0 < mass D.E D.k := mass_pos D.E D.k
-  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 := D.pow_sub_one_pos
-  rw [D.prod_frameMass_mul_div_eq, card_classes_eq_card_mul_pow_mul_mass]
+  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
+    natCast_pow_sub_one_pos_of_two_le D.N_prime.two_le D.k_pos
+  have h_delta : D.filling.deltaE = P.deltaE D.towerExp := rfl
+  have h_level : D.filling.N = D.N := rfl
+  have h_frames := D.filling.prod_frameMass_mul_div_eq
+  simp only [h_delta, h_level, Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_frames
+  have h_spheres := D.filling.prod_unitSphereMass_mul_div_eq
+  simp only [h_delta, h_level, Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_spheres
+  have h_classes :=
+    D.filling.card_classes_eq_reducedImage_mul_relIndex_mul_mass D.levelX_zero_eq_comap
+  rw [D.relIndex_latticeStabilizer] at h_classes
+  simp only [Shape.k, D.card_X₀] at h_classes
+  rw [h_frames, h_classes]
   calc
     _ = H ^ 2 * mass D.E D.k * ((D.N ^ D.k - 1) ^ D.f * Q) := by ring
     _ ≤ H ^ 2 * mass D.E D.k * ((D.N ^ D.k) ^ D.f * Q) := by
       gcongr
       linarith
     _ ≤ (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment := by
-      rw [← D.prod_unitSphereMass_mul_div_eq]
+      rw [← h_spheres]
       exact D.card_sq_mul_mass_mul_prod_le
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -546,16 +454,24 @@ lemma scaledSiegelConst_le : D.filling.scaledSiegelConst ≤
       card_X₀, h_rank, div_pow]
     erw [h_order]
     rfl
-  have h_siegel : D.filling.siegelConst = (∏ v : D.Φ, D.frameMass v) *
+  have h_siegel : D.filling.siegelConst = (∏ v : D.Φ, frameMass (P.deltaE D.towerExp) D.N D.k D.r v) *
       (D.shape.openCellConst ^ D.f * (√√|NumberField.discr D.E| ^ D.ϱ) ^ 2) /
         (((D.N ^ D.k) ^ D.f) ^ 2 * volÔ D.E ^ (D.ϱ + 1 + 2 * (D.ϱ * (D.ϱ + D.k)))) := by
-    rw [D.prod_frameMass_mul_openCellConst_eq, mul_assoc, mul_div_cancel_right₀ _ (by positivity)]
+    have h_delta : D.filling.deltaE = P.deltaE D.towerExp := rfl
+    have h_level : D.filling.N = D.N := rfl
+    have h_frame := D.filling.prod_frameMass_mul_openCellConst_eq h_delta
+    simp only [h_delta, h_level, Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_frame
+    rw [h_frame, mul_assoc, mul_div_cancel_right₀ _ (by positivity)]
   calc
     _ = Nat.card (D.filling.reducedImage besselH) * Fintype.card D.filling.Classes *
-        (∏ v : D.Φ, D.frameMass v * Fintype.card (D.filling.besselSystem v).Index ^ 2 /
+        (∏ v : D.Φ, frameMass (P.deltaE D.towerExp) D.N D.k D.r v * Fintype.card (D.filling.besselSystem v).Index ^ 2 /
           (D.filling.besselSystem v).deg) * scale := by
       -- Insert the constants; the powers of N, of the volume and of the discriminant cancel.
-      rw [prod_frameMass_mul_div_eq, scaledSiegelConst, card_reducedImage_besselS, h_siegel]
+      have h_delta : D.filling.deltaE = P.deltaE D.towerExp := rfl
+      have h_level : D.filling.N = D.N := rfl
+      have h_frames := D.filling.prod_frameMass_mul_div_eq
+      simp only [h_delta, h_level, Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_frames
+      rw [h_frames, scaledSiegelConst, card_reducedImage_besselS, h_siegel]
       simp only [scale, h_covolume, Shape.n]
       push_cast
       field_simp
@@ -563,40 +479,6 @@ lemma scaledSiegelConst_le : D.filling.scaledSiegelConst ≤
     _ ≤ (1 + D.b⁻¹ ^ 9) * D.filling.mainSecondMoment * scale :=
       mul_le_mul_of_nonneg_right D.card_mul_card_classes_mul_prod_le (by positivity)
     _ = _ := by ring
-
-/-- Reduction at the chosen places maps the integral group `PoincareMap.BesselSeriesData.latticeStabilizer` of the
-filling data onto the finite group `PoincareMap.BesselSeriesData.ResidueGL`. -/
-lemma filling_reduction_surjective : Function.Surjective D.filling.reduction := by
-  intro x
-  -- A preimage is the lift of the residues of `x`, written in the lattice basis of the filling.
-  let lift : stdLevel D.E D.shape.BesselIndex := liftResidue (w := D.chosenPlace) (Sigma.uncurry x)
-  obtain ⟨h_mem, h_reduction⟩ := (D.filling_fits.reduction_finiteEquiv_iff lift.1 x).mpr
-    ⟨lift.2, reduceFamily_liftResidue (w := D.chosenPlace) (Sigma.uncurry x)⟩
-  exact ⟨⟨D.filling_fits.finiteEquiv lift.1, h_mem⟩, h_reduction⟩
-
-/-- The main second moment of the filling data, divided by their identity second moment, is
-`d (N ^ k - 1) ^ f mass_k / (deg mass_r |Ū|)`. Here `d` and `deg` are the number of coordinates and
-the degree of the tensor product of the Bessel systems, `mass_l` is the mass in rank `l`, and `|Ū|`
-is the order `unipotentOrder` of the reduced unipotent group; `N` is the prime level, `k` and `r`
-are the ranks of `X₀` and `Y₀`, and `f` is the number of infinite places. -/
-lemma mainSecondMoment_div_identitySecondMoment_eq :
-    D.filling.mainSecondMoment / D.filling.identitySecondMoment =
-      Fintype.card D.filling.BesselCoord * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k /
-        (D.filling.besselDegree * mass D.E D.r * D.filling.unipotentOrder) := by
-  have h_rank : D.shape.r = D.r := D.card_rowIndex
-  have card_image_ne_zero : (Nat.card (D.filling.reducedImage besselH) : ℝ) ≠ 0 :=
-    Nat.cast_ne_zero.2 Nat.card_pos.ne'
-  have h_dim : (D.filling.sourceDim : ℝ) ≠ 0 :=
-    Nat.cast_ne_zero.2 D.filling_fits.finrank_levelSpace_eq_sourceDim.2.2.ne'
-  calc
-    _ = D.filling.sourceDim / (Nat.card (D.filling.reducedImage besselS) *
-        (D.filling.besselDegree * mass D.E D.r)) := by
-      rw [mainSecondMoment, identitySecondMoment, h_rank]
-      field_simp
-    _ = _ := by
-      rw [sourceDim, card_reducedImage_besselS, Nat.cast_mul, Nat.cast_mul,
-        card_classes_eq_card_mul_pow_mul_mass]
-      field_simp
 
 /-- Up to a factor `b ^ (± k f / 4)`, the ratio of the main second moment to the identity second
 moment is `(M b ^ (-15 / 2)) ^ (k f) d ((k - 1)!) ^ f`. Here `b` is the weight at the `b`-places of
@@ -613,7 +495,8 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
   have k_le_r : D.k ≤ D.r := D.k_le_r
   have k_pos : 0 < D.k := D.k_pos
   have two_le_N : 2 ≤ D.N := D.N_prime.two_le
-  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 := D.pow_sub_one_pos
+  have pred_pos : (0 : ℝ) < D.N ^ D.k - 1 :=
+    natCast_pow_sub_one_pos_of_two_le D.N_prime.two_le D.k_pos
   have M_pos : 0 < D.M := pos D.M
   have deg_pos : 0 < D.filling.besselDegree := D.filling.besselDegree_pos
   have rd_pos : 0 < rootDiscr D.E := rootDiscr_pos D.E
@@ -631,7 +514,7 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
   have log_pred_le : D.f • log (D.N ^ D.k - 1) ≤ D.f • log (D.N ^ D.k) :=
     nsmul_le_nsmul_right (log_le_log pred_pos (sub_one_lt _).le) _
   have log_ratio : D.f • log (D.N ^ D.k / (D.N ^ D.k - 1)) ≤ D.f • (2 / D.N : ℝ) :=
-    nsmul_le_nsmul_right D.log_pow_div_pow_sub_one_le _
+    nsmul_le_nsmul_right (log_natCast_pow_div_pow_sub_one_le D.N_prime.two_le D.k_pos) _
   have mul_mean_log_weight_eq :
       D.k * D.m * (D.f * ((∑ v : D.Φ, log (D.weight v)) / D.f)) =
       D.k * D.m * ∑ v : D.Φ, log (D.weight v) := by rw [mul_div_cancel₀ _ (ne _)]
@@ -642,7 +525,14 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
     D.log_filling_besselDegree_mem_Icc
   have mass_ratio : |∑ i ∈ Ico D.k D.r, (log (mass D.E (i + 1)) - log (mass D.E i) -
       D.f * ((i + 1 / 2) * log D.rootDisc + log i.factorial - (i + 1) * log (2 * π)))| ≤
-        log (1 + D.b⁻¹ ^ 9) - 2 * (D.f * (2 / D.N)) := D.abs_sum_log_mass_ratio_sub_le
+        log (1 + D.b⁻¹ ^ 9) - 2 * (D.f * (2 / D.N)) := by
+    have h_places : 8 * D.f ≤ 2 ^ D.ϱ := D.nat_le_of_hasLogBound
+    have h_rank : 4 * D.ϱ + 12 ≤ D.k := D.nat_le_of_hasLogBound
+    have h_budget : ((D.r : ℝ) - D.k) * (2 / 2 ^ D.ϱ) + 2 * (D.f * (2 / D.N)) ≤
+        2 * D.b⁻¹ ^ 9 / (D.b⁻¹ ^ 9 + 2) := D.le_of_hasLogBound
+    refine (abs_sum_log_mass_ratio_sub_le D.E D.k D.r D.ϱ h_places h_rank).trans ?_
+    simpa only [sum_const, nsmul_eq_mul] using
+      sum_Ico_const_le_log_one_add_sub k_le_r (by positivity) h_budget
   have mass_telescope :
       (∑ i ∈ Ico D.k D.r, (log (mass D.E (i + 1)) - log (mass D.E i))) =
         log (mass D.E D.r) - log (mass D.E D.k) := by
@@ -660,7 +550,11 @@ lemma abs_log_mainSecondMoment_div_identitySecondMoment_sub_le :
       D.m * ∑ v : D.Φ, log (D.weight v)| ≤ D.f * D.k * D.logB / 4 - (log (1 + D.b⁻¹ ^ 9) +
         D.m * (D.m * ∑ v : D.Φ, log (D.weight v) + D.f * D.r * D.x⁻¹) + D.f * D.k * √D.logB) :=
     le_sub_iff_add_le.mpr D.le_of_hasLogBound
-  rw [mainSecondMoment_div_identitySecondMoment_eq, h_order]
+  have h_ratio :=
+    D.filling.mainSecondMoment_div_identitySecondMoment_eq_of_sourceLevel D.levelX_zero_eq_comap
+  rw [D.relIndex_latticeStabilizer] at h_ratio
+  simp only [Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_ratio
+  rw [h_ratio, h_order]
   simp only [eq_tsub_of_add_eq D.r_add_one] at *
   -- Expand the remaining logarithms and evaluate the sums of the indices.
   -- The common factorial sum cancels by `factorial_split`.
@@ -682,14 +576,38 @@ theorem mainSecondMoment_div_identitySecondMoment_mem_Icc :
   have M_pos : (0 : ℝ) < D.M := Nat.cast_pos.2 (pos D.M)
   have ratio_pos : 0 < D.filling.mainSecondMoment / D.filling.identitySecondMoment := by
     have order_pos : 0 < D.filling.unipotentOrder := by simp [← card_reducedImage_besselU]
-    rw [mainSecondMoment_div_identitySecondMoment_eq]
-    positivity [D.filling.besselDegree_pos, mass_pos D.E D.k, mass_pos D.E D.r, D.pow_sub_one_pos]
+    have h_ratio :=
+      D.filling.mainSecondMoment_div_identitySecondMoment_eq_of_sourceLevel D.levelX_zero_eq_comap
+    rw [D.relIndex_latticeStabilizer] at h_ratio
+    simp only [Shape.k, Shape.r, D.card_X₀, D.card_rowIndex] at h_ratio
+    rw [h_ratio]
+    positivity [D.filling.besselDegree_pos, mass_pos D.E D.k, mass_pos D.E D.r,
+      natCast_pow_sub_one_pos_of_two_le D.N_prime.two_le D.k_pos]
   have log_factor_nonneg :
       0 ≤ log (Fintype.card D.filling.BesselCoord * (D.k - 1).factorial ^ D.f) :=
     mod_cast log_natCast_nonneg (Fintype.card D.filling.BesselCoord * (D.k - 1).factorial ^ D.f)
   have log_factor_le : log (Fintype.card D.filling.BesselCoord * (D.k - 1).factorial ^ D.f) ≤
       D.f * D.k * (5 / 4 * D.logB) := by
-    refine (log_le_log (by positivity) D.card_besselCoord_mul_factorial_le).trans_eq ?_
+    have h_local (v : D.Φ) : Fintype.card (D.filling.besselSystem v).Index ≤
+          (D.k + D.a) ^ D.k := by
+        have h_first : D.columnCount v 1 ≤ D.a := by
+          by_cases hv : v ∈ D.aPlaces <;> simp [columnCount, hv]
+        have h_row (i : ℕ) (_ : 0 < i) (hi : i < D.shape.k) :
+            D.columnCount v i = if i = 1 then D.columnCount v 1 else 0 := by
+          have hi' : i < D.k := by simpa only [Shape.k, D.card_X₀] using hi
+          by_cases hi_one : i = 1
+          · simp [hi_one]
+          · simpa only [ite_eq_right hi_one] using D.columnCount_eq_zero_of_lt_k v hi_one hi'
+        have hk : 1 < D.shape.k := by simpa only [Shape.k, D.card_X₀] using D.one_lt_k
+        simpa only [Shape.k, D.card_X₀] using
+          (D.filling_fits.isDiscreteSeriesBessel v).card_index_le_add_pow_of_oneRow hk h_first h_row
+    have h_size : (D.k + D.a : ℝ) * D.k ≤ √√D.b ^ 5 := D.le_of_hasLogBound
+    have h_b : D.filling.b = D.b := rfl
+    have h_card := D.filling.card_besselCoord_mul_factorial_le (a := D.a)
+      (by simpa only [Shape.k, D.card_X₀] using h_local)
+      (by simpa only [Shape.k, D.card_X₀, h_b] using h_size)
+    simp only [Shape.k, D.card_X₀, h_b] at h_card
+    refine (log_le_log (by positivity) h_card).trans_eq ?_
     rw [log_pow, log_pow, log_pow, log_sqrt (sqrt_nonneg _), log_sqrt (exp_nonneg _), log_exp]
     linarith
   have level_ge : (D.f * D.k : ℝ) * (19 * D.logB) ≤ D.f * D.k * log D.M := by
@@ -706,23 +624,6 @@ theorem mainSecondMoment_div_identitySecondMoment_mem_Icc :
       log_pow, log_exp]
     push_cast
     linarith
-
-/-- The prime level `N` is at most `b ^ (60 n)`, where `n` is `D.shape.n`. -/
-lemma N_le_pow : (D.N : ℝ) ≤ D.b ^ (60 * D.shape.n) := by
-  have h_log : log D.N ≤ 30 * (2 * D.ϱ + 2) * D.logB := by
-    simpa [D.m_eq_two_mul_varrho_add_two] using D.log_N_mem_Icc.2
-  rw [← log_le_log_iff (Nat.cast_pos.2 D.N_prime.pos) (by positivity), log_pow, log_exp]
-  push_cast
-  linarith
-
-/-- Replacing `N ^ k` by `N ^ k - 1` loses at most the factor `b`, as both `b` and `N ^ k` are at
-least `2`. -/
-lemma pow_div_le_pow_sub_one : (D.N : ℝ) ^ D.k / D.b ≤ D.N ^ D.k - 1 := by
-  have two_le_b : 2 ≤ D.b := D.le_of_hasLogBound
-  have two_le_pow : (2 : ℝ) ≤ D.N ^ D.k :=
-    mod_cast D.N_prime.two_le.trans (Nat.le_self_pow D.k_pos.ne' _)
-  calc (D.N : ℝ) ^ D.k / D.b ≤ D.N ^ D.k / 2 := by gcongr
-    _ ≤ D.N ^ D.k - 1 := by linarith
 
 /-- The filling data of `D` satisfy the standing hypotheses `PoincareMap.BesselSeriesData.HasLevelAndSizeBounds`: the level
 is the preimage of the principal level, reduction is onto, and the size inequalities hold. -/
@@ -742,15 +643,22 @@ instance : D.filling.HasLevelAndSizeBounds := by
     rfl
   exact
     { sourceLevel_eq := D.levelX_zero_eq_comap
-      reduction_surjective := D.filling_reduction_surjective
+      reduction_surjective := D.filling_fits.reduction_surjective
       norm_deltaE_le := fun v ↦ by
                   rw [h_varpi v, h_b]
-                  exact (D.apply_deltaE_mem_Icc v).2
+                  exact D.le_of_hasLogBound
       one_le_abs_realM := fun v ↦ D.le_of_hasLogBound.trans_eq (h_kappa v).symm
       abs_realM_le := fun v ↦ by
         rw [h_kappa v, h_b]
         exact D.le_of_hasLogBound
-      N_le := D.N_le_pow
+      N_le := by
+        have h_N : D.filling.N = D.N := rfl
+        have h_log : log D.N ≤ 30 * (2 * D.ϱ + 2) * D.logB := by
+          simpa [D.m_eq_two_mul_varrho_add_two] using D.log_N_mem_Icc.2
+        rw [h_N, h_b, ← log_le_log_iff (Nat.cast_pos.2 D.N_prime.pos) (by positivity),
+          log_pow, log_exp]
+        push_cast
+        linarith
       mul_identitySecondMoment_le := by
                     rw [h_rank]
                     exact (le_div_iff₀ h_energy).1
@@ -759,11 +667,32 @@ instance : D.filling.HasLevelAndSizeBounds := by
               rw [h_rank]
               exact (div_le_iff₀ h_energy).1 D.mainSecondMoment_div_identitySecondMoment_mem_Icc.2
       card_besselCoord_le := by
-        rw [h_rank]
-        exact D.card_besselCoord_le_pow
+        apply D.filling.card_besselCoord_le_pow_of_local_bound
+        intro v
+        have h_local (v : D.Φ) : Fintype.card (D.filling.besselSystem v).Index ≤
+              (D.k + D.a) ^ D.k := by
+            have h_first : D.columnCount v 1 ≤ D.a := by
+              by_cases hv : v ∈ D.aPlaces <;> simp [columnCount, hv]
+            have h_row (i : ℕ) (_ : 0 < i) (hi : i < D.shape.k) :
+                D.columnCount v i = if i = 1 then D.columnCount v 1 else 0 := by
+              have hi' : i < D.k := by simpa only [Shape.k, D.card_X₀] using hi
+              by_cases hi_one : i = 1
+              · simp [hi_one]
+              · simpa only [ite_eq_right hi_one] using D.columnCount_eq_zero_of_lt_k v hi_one hi'
+            have hk : 1 < D.shape.k := by simpa only [Shape.k, D.card_X₀] using D.one_lt_k
+            simpa only [Shape.k, D.card_X₀] using
+              (D.filling_fits.isDiscreteSeriesBessel v).card_index_le_add_pow_of_oneRow hk h_first h_row
+        calc (Fintype.card (D.filling.besselSystem v).Index : ℝ)
+          _ ≤ (D.k + D.a : ℝ) ^ D.k := mod_cast h_local v
+          _ ≤ (D.b ^ 2) ^ D.k := pow_le_pow_left₀ (by positivity) D.le_of_hasLogBound _
+          _ = D.filling.b ^ (2 * D.shape.k) := by
+            rw [h_b, h_rank, pow_mul]
       le_relIndex := by
         rw [D.relIndex_latticeStabilizer, h_rank]
-        exact pow_le_pow_left₀ (by positivity) D.pow_div_le_pow_sub_one _
+        have h_pow : (2 : ℝ) ≤ D.N ^ D.k :=
+          mod_cast D.N_prime.two_le.trans (Nat.le_self_pow D.k_pos.ne' _)
+        have hb : (2 : ℝ) ≤ D.b := D.le_of_hasLogBound
+        exact pow_le_pow_left₀ (by positivity) (div_le_sub_one_of_two_le h_pow hb) _
       scaledSiegelConst_le := D.scaledSiegelConst_le }
 
 end New.Data

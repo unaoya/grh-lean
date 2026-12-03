@@ -104,6 +104,26 @@ def thetaLiftAtPrincipalLevel {l : InfinitePlace E → r → ℤ} [Nonempty r] (
     O.PrincipalFormW l →ₗ[ℂ] O.FormV :=
   (O.thetaLift h_fit).domRestrict (O.PrincipalFormW l)
 
+/-- On principal forms, the function underlying the adjoint of the lift is the normalized
+descent of the pair. -/
+theorem coe_adjoint_thetaLiftAtPrincipalLevel
+    {l : InfinitePlace E → r → ℤ} [Nonempty r]
+    [Module.Finite ℂ (O.PrincipalFormW l)] [Module.Finite ℂ O.FormV]
+    (h_fit : O.FitsParams l) (Ξ : O.FormV) :
+    (((O.thetaLiftAtPrincipalLevel h_fit).adjoint Ξ).val : G E O.signs → ℂ) =
+      O.normalizedDescent Ξ := by
+  have h_level : HasLevel (O.normalizedDescent Ξ) (levelOf O.chosenPlace ⊥) := by
+    rintro _ ⟨k, hk : stdLevel.reduceFamily O.chosenPlace k = 1, rfl⟩ g
+    simpa using O.normalizedDescent_mul_eq_normalizedDescent_formAction k hk Ξ g
+  let descentForm : O.PrincipalFormW l :=
+    ⟨⟨O.normalizedDescent Ξ, O.isForm_normalizedDescent h_fit Ξ⟩,
+      UnitaryGroups.Space.mem_levelSpace_formRep_iff.2 h_level⟩
+  have h_eq : (O.thetaLiftAtPrincipalLevel h_fit).adjoint Ξ = descentForm :=
+    ext_inner_left ℂ fun y ↦ by
+      rw [LinearMap.adjoint_inner_right, Submodule.coe_inner, UnitaryGroups.Space.inner_eq_petersson]
+      exact O.inner_thetaLift h_fit y.val Ξ
+  rw [h_eq]
+
 /-- The Rallis series at the principal level of the pair. -/
 def rallisOperator (l : InfinitePlace E → r → ℤ) (h_stable : 2 * card r < card n)
     (h_sharp : IsSharp O.charV (O.levelModulus 1).places.conjClosure O.blockDatum.val
@@ -111,13 +131,25 @@ def rallisOperator (l : InfinitePlace E → r → ℤ) (h_stable : 2 * card r < 
   O.W.rallisOperatorAtLevel _ _ O.charV (O.levelModulus 1).places.conjClosureᶜ h_stable
     h_sharp.isUnramifiedOn h_sharp.inf_supportedOn_le (levelOf_le_stdLevel.trans stdLevel_le_localLevel)
 
+/-- The real Petersson normalization of the pair's Rallis formula for the source parameter `l`. -/
+noncomputable def rallisPeterssonFactor (l : InfinitePlace E → r → ℤ) : ℂ :=
+  ThetaLift.SiegelWeil.rallisPeterssonFactor (stdSpace E n) (fun _ ↦ Exchange.negCount O.signs)
+    (fun w ↦ (card n / 2 : ℕ) + O.weight w)
+    (typeKernel l O.signs) (O.fockPoly (highestVector O.columnCount O.paramV))
+
+/-- The Archimedean factor of the pair's Rallis formula, including the target weight dimension. -/
+noncomputable def rallisArchimedeanFactor (l : InfinitePlace E → r → ℤ) : ℂ :=
+  O.rallisPeterssonFactor l * card (WeylIndex n O.columnCount)
+
+/-- The factor of the Rallis Gram formula from the infinite and chosen places, with the factor
+of the twisting places kept separate. -/
+noncomputable def rallisGramFactorAtChosenPlaces (l : InfinitePlace E → r → ℤ) : ℂ :=
+  O.rallisArchimedeanFactor l * O.chosenFactor
+
 /-- The scalar multiplying the Rallis operator: the real Petersson factor, the weight dimension,
 the target level index and the finite block mass. -/
 def rallisGramFactor (l : InfinitePlace E → r → ℤ) : ℂ :=
-  rallisPeterssonFactor (stdSpace E n) (fun _ ↦ Exchange.negCount O.signs)
-    (fun w ↦ (card n / 2 : ℕ) + O.weight w)
-    (typeKernel l O.signs) (O.fockPoly (highestVector O.columnCount O.paramV)) *
-      card (WeylIndex n O.columnCount) * stdLevelIndex O.levelGroup * O.blockMass
+  O.rallisArchimedeanFactor l * stdLevelIndex O.levelGroup * O.blockMass
 
 /-- The pairing of two lifted forms is the sum of the Rallis coset coefficients multiplied
 by the Gram factor of this pair. -/
@@ -132,9 +164,7 @@ theorem hasSum_inner_thetaLiftAtPrincipalLevel {l : InfinitePlace E → r → �
   let L : O.FormW l →ₗ[ℂ] V.Form (typeKernel O.paramV 1) :=
     formLift O.pairThetaKernel (typeKernel l O.signs) (typeKernel O.paramV 1)
       (O.fockDatum (highestVector O.columnCount O.paramV))
-  let C := rallisPeterssonFactor V (fun _ ↦ Exchange.negCount O.signs)
-    (fun w ↦ (card n / 2 : ℕ) + O.weight w)
-    (typeKernel l O.signs) (O.fockPoly (highestVector O.columnCount O.paramV))
+  let C := O.rallisPeterssonFactor l
   have h_rallis := (rallis_inner_product_cosetTerm_spec (S := O.W) (T := V)
     h_fit.isEdge h_stable).2
   have h_gram : HasSum (fun q ↦ C * O.blockMass * cosetTerm (card n) O.charV
@@ -148,7 +178,7 @@ theorem hasSum_inner_thetaLiftAtPrincipalLevel {l : InfinitePlace E → r → �
     rfl
   rw [h_inner]
   refine (h_gram.mul_left _).congr_fun fun q ↦ ?_
-  dsimp only [rallisGramFactor, C, V]
+  dsimp only [rallisGramFactor, rallisArchimedeanFactor, C, V]
   ring
 
 /-- The Gram operator of the theta lift on principal forms is the Rallis series times the Gram

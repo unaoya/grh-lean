@@ -250,34 +250,6 @@ lemma ideleAbs_det_map_toAdele (Y : GL n E) : ideleAbs (Y.map toAdele).det = 1 :
 
 /-! ### Successive minima -/
 
-private lemma minimumLength_reached {V : Type*} {m : ℕ} (len : V → ℝ)
-    (candidates : Fin (m + 1) → V) :
-    ∃ i, len (candidates i) = Finset.univ.inf' Finset.univ_nonempty (len ∘ candidates) :=
-  let ⟨i, _, hi⟩ := Finset.exists_mem_eq_inf' Finset.univ_nonempty (len ∘ candidates)
-  ⟨i, hi.symm⟩
-
-/-- The first least-length vector in the supplied nonempty enumeration. -/
-noncomputable def minimumLengthCandidate {V : Type*} {m : ℕ} (len : V → ℝ)
-    (candidates : Fin (m + 1) → V) : V :=
-  candidates (Fin.find
-    (fun i ↦ len (candidates i) = Finset.univ.inf' Finset.univ_nonempty (len ∘ candidates))
-    (by exact minimumLength_reached len candidates))
-
-/-- An enumeration of the candidates up to a bound gives a minimum over the whole set. -/
-lemma minimumLengthCandidate_spec {V : Type*} {S : Set V} {m : ℕ} (len : V → ℝ) (bound : ℝ)
-    (candidates : Fin (m + 1) → V) (h_mem : ∀ i, candidates i ∈ S ∧ len (candidates i) ≤ bound)
-    (h_cover : ∀ v ∈ S, len v ≤ bound → v ∈ Set.range candidates) :
-    minimumLengthCandidate len candidates ∈ S ∧
-      ∀ v ∈ S, len (minimumLengthCandidate len candidates) ≤ len v := by
-  let index := Fin.find _ (minimumLength_reached len candidates)
-  refine ⟨(h_mem index).1, fun v hv ↦ ?_⟩
-  change len (candidates index) ≤ len v
-  by_cases h_le : len v ≤ bound
-  · obtain ⟨i, rfl⟩ := h_cover v hv h_le
-    rw [show len (candidates index) = _ from Fin.find_spec (minimumLength_reached len candidates)]
-    exact Finset.inf'_le (len ∘ candidates) (Finset.mem_univ i)
-  · exact (h_mem index).2.trans (le_of_not_ge h_le)
-
 /-- A real function `len` attains its minimum on a nonempty set `S` that has only finitely many
 points below each bound. -/
 lemma exists_min_of_finite_le {V : Type*} {S : Set V} (len : V → ℝ)
@@ -309,25 +281,6 @@ private lemma successiveMinima_snoc_spec {K V : Type*} [Field K] [AddCommGroup V
     rw [h_last, h_image, Set.image_univ, Fin.snoc_last]
     exact fun u hu_mem hu_out ↦ hv_least u ⟨hu_mem, hu_out⟩
   | cast j => simpa [← Fin.image_castSucc_Iio, h_image] using hy_least j
-
-/-- Extend the family by the first least-length vector in the supplied enumeration. -/
-noncomputable def extendSuccessiveMinima {V : Type*} {k m : ℕ} (len : V → ℝ)
-    (y : Fin k → V) (candidates : Fin (m + 1) → V) : Fin (k + 1) → V :=
-  Fin.snoc y (minimumLengthCandidate len candidates)
-
-/-- A complete enumeration below a length bound suffices to extend the successive minima. -/
-lemma extendSuccessiveMinima_spec {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
-    {L : Set V} (len : V → ℝ) {k m : ℕ} (y : Fin k → V)
-    (hy_mem : ∀ j, y j ∈ L) (hy_indep : LinearIndependent K y)
-    (hy_least : ∀ j : Fin k, ∀ u ∈ L, u ∉ Submodule.span K (y '' Set.Iio j) → len (y j) ≤ len u)
-    (bound : ℝ) (candidates : Fin (m + 1) → V)
-    (h_mem : ∀ i, candidates i ∈ L \ Submodule.span K (Set.range y) ∧ len (candidates i) ≤ bound)
-    (h_cover : ∀ u ∈ L \ Submodule.span K (Set.range y), len u ≤ bound → u ∈ Set.range candidates) :
-    let z := extendSuccessiveMinima len y candidates
-    (∀ j, z j ∈ L) ∧ LinearIndependent K z ∧
-      ∀ j : Fin (k + 1), ∀ u ∈ L, u ∉ Submodule.span K (z '' Set.Iio j) → len (z j) ≤ len u := by
-  obtain ⟨⟨hv_mem, hv_out⟩, hv_least⟩ := minimumLengthCandidate_spec len bound candidates h_mem h_cover
-  exact successiveMinima_snoc_spec len y _ hy_mem hy_indep hy_least hv_mem hv_out hv_least
 
 /-- Successive minima. Let `L` be a spanning set of a vector space `V` with finitely many vectors
 below each bound for the length `len`. For `k` at most the dimension of `V` there are `k`

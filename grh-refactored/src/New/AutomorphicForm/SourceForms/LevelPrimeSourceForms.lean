@@ -80,6 +80,8 @@ lemma directDatum_conj_ne_zero_iff {j : ℕ} (k : Gf D.E (D.X j)) :
     rw [← v_conjLoc rfl (k.atPlace w b (.inr ()) - _)]
     cases b <;> simp [k⁻¹.atPlace_star rfl, ← map_inv]
   simp only [h_conj, h_star]
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
   by_cases hw : w.val ∈ D.piNPlaces
   · -- Integrality of the conjugate is the congruence on the last row off the corner entry; the
     -- congruence on its last column covers the corner entry and otherwise says that the last
@@ -96,7 +98,7 @@ lemma directDatum_conj_ne_zero_iff {j : ℕ} (k : Gf D.E (D.X j)) :
         (∀ a a', v (M (.inl a) (.inl a')) ≤ 1) ∧ (∀ a, v (M (.inr ()) (.inl a)) ≤ 1) ∧
           (∀ a, v (M (.inl a) (.inr ())) ≤ 1) ∧ v (M (.inr ()) (.inr ())) ≤ 1 ∧
           (∀ a, v (M (.inr ()) (.inl a)) ≤ exp (-1)) ∧ v (M (.inr ()) (.inr ()) - 1) ≤ exp (-1) by
-      simpa [M, t, hw, hN, D.isSplitLevel_piNPlaces.star_notMem _ hw, inv_mul_le_one₀,
+      simpa [M, t, hw, hN, h_split.star_notMem _ hw, inv_mul_le_one₀,
         mul_right_comm, Unique.forall_iff, inv_mul_cancel_of_invertible, forall_and, and_assoc,
         -WithZero.inv_exp] using h_entries
     constructor
@@ -106,7 +108,7 @@ lemma directDatum_conj_ne_zero_iff {j : ℕ} (k : Gf D.E (D.X j)) :
       exact ⟨h_block, h_row, fun a ↦ mul_le_one' h_exp (h_col a), h_corner, h_col, h_cong⟩
   · -- Both sides ask for integrality and the congruence on the last column.
     have h_star_mem : star w.val ∈ D.piNPlaces :=
-      ((D.isSplitLevel_piNPlaces.natCast_mem_iff _).1 (natCast_level_mem _ w.prop)).resolve_left hw
+      ((h_split.natCast_mem_iff _).1 (natCast_level_mem _ w.prop)).resolve_left hw
     simp [t, hw, h_star_mem]
 
 /-- Let `Σ_N = D.nonInducedPlaces` be the conjugates of the places of `E` above `N = D.N` induced by
@@ -148,9 +150,11 @@ lemma mem_scalarDifferenceVectors_of_mem_ramifiedSourceForm {φ : D.SourceForm}
     φ.val ∈ scalarDifferenceVectors (D.formRepAtN 0) := by
   intro w
   -- One of `w`, `w̄` is a place `u ∣ π`, and the scaling at `u` is an integral unit scalar at `w`.
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
   obtain ⟨u, hu⟩ : ∃ u : D.piNPlaces, w.val = u ∨ star w.val = u := by
     simpa [and_or_left, exists_or] using
-      (D.isSplitLevel_piNPlaces.natCast_mem_iff _).1 (natCast_level_mem _ w.prop)
+      (h_split.natCast_mem_iff _).1 (natCast_level_mem _ w.prop)
   obtain ⟨h_int, h_supp⟩ := D.isScalingAt_scalingGenerator u
   have h_supp_w : ∀ u' ≠ w.val, star u' ≠ w → (D.scalingGenerator u).val u' = 1 := by aesop
   have spec := splitScalarUnit_spec (n := D.X 0) w h_int h_supp_w
@@ -206,7 +210,7 @@ lemma levelX_inf_supportedOn_eq_map_mirabolic (j : ℕ) :
     refine D.mem_levelX.2
       ⟨D.inf_supportedOn_le_chosenLevel natCast_level_mem ⟨h_std, h_supp⟩, fun w hw ↦ ?_⟩
     obtain hw_mem | hw_star : w ∈ D.nonInducedPlaces ∨ star w ∈ D.nonInducedPlaces :=
-      (natCast_mem_iff w).1 (D.isSplitLevel_piNPlaces.natCast_level_mem w hw)
+      (natCast_mem_iff w).1 ((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).natCast_level_mem w hw)
     · exact (h_local w hw_mem).2.2 hw
     · -- If `w̄ ∈ Σ_N`, use the condition on `g⁻¹` at `w̄`.
       have h_row_inv := (h_inv (star w) hw_star).2.1

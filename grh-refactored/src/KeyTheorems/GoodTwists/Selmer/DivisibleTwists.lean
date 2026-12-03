@@ -153,6 +153,51 @@ lemma SelmerDatum.apply_γ_eq_one {p : ℕ} [ThePrime p] {E O n : Type} [Field E
     exact hv_notMem (by rwa [star_star])
   exact hψ.eq_one_of_mem_inertiaAbove T.γ ⟨v, by simp [Set.conjClosure, hvQ, hv'Q], hγ⟩
 
+/-- Changing coefficients transports the crystalline relations when the twist is trivial at the
+places above `p`. The relation imposing vanishing at `T.γ` maps to the same relation. -/
+lemma SelmerDatum.mapRel_classRelations_subset_twist {p : ℕ} [ThePrime p]
+    {E : Type} [Field E] [CMFieldWithRoot5040 E] {S₀ : Finset (FinPlace E)}
+    {g₀ : Gal(Ω/E)} {n : Type} [Fintype n] [DecidableEq n]
+    {O O' : CoeffRing p} (T : SelmerDatum p S₀ g₀ O n) (hO : O ≤ O')
+    (hT_crys : T.localRelations ⊆ crysRelations T.ρ) {ψ' : Gal(Ω/E) →* O'}
+    (hψ' : ∀ w ∈ placesDividing E p, ∀ g ∈ decompGroup Gal(Ω/E) (placeOver w), ψ' g = 1) :
+    mapRel (inclusion hO).toRingHom '' T.classRelations ⊆
+      crysRelations (twistRep (.id O') ψ' ((inclusion hO).toRingHom.mapMatrix.toMonoidHom.comp T.ρ)) ∪
+        {Finsupp.single T.γ 1} := by
+  rintro _ ⟨f, hf | rfl, rfl⟩
+  · exact .inl (mapRel_crysRelations_subset hO T.ρ hψ' ⟨f, hT_crys hf, rfl⟩)
+  · simp [mapRel_single]
+
+/-- Extending the Selmer lattice along a coefficient inclusion preserves its scalar at `T.γ`
+after twisting by a character that is trivial at `T.γ`. -/
+lemma SelmerDatum.isTwistedLattice_of_inclusion {p : ℕ} [ThePrime p]
+    {E : Type} [Field E] [CMFieldWithRoot5040 E] {S₀ : Finset (FinPlace E)}
+    {g₀ : Gal(Ω/E)} {n : Type} [Fintype n] [DecidableEq n]
+    {O O' : CoeffRing p} (T : SelmerDatum p S₀ g₀ O n) (hO : O ≤ O')
+    {R : GalRep p E n} (h_lattice : IsLatticeIn R T.ρ)
+    {ψ : Gal(Ω/E) →* PadicAlgCl p} {ψ' : Gal(Ω/E) →* O'}
+    (hψ' : ∀ g, (ψ' g : PadicAlgCl p) = ψ g) (hψ'γ : ψ' T.γ = 1) :
+    IsTwistedLattice ψ R T.γ (O.toIntQpBar T.ζ)
+      ((inclusion hO).toRingHom.mapMatrix.toMonoidHom.comp T.ρ) ψ' (inclusion hO T.ζ) := by
+  let e : O →+* O' := (inclusion hO).toRingHom
+  let u : Gal(Ω/E) →* Matrix n n O' := e.mapMatrix.toMonoidHom.comp T.ρ
+  have hργ : T.ρ T.γ = T.ζ • 1 := T.ρ_eq_smul_one true
+  have huγ : u T.γ = e T.ζ • 1 := calc
+    u T.γ = (T.ρ T.γ).map e := rfl
+    _ = e T.ζ • 1 := by
+      rw [hργ, map_smul' e T.ζ 1 (map_mul e), Matrix.map_one e (map_zero e) (map_one e)]
+  have h_scalar : twistRep (.id O') ψ' u T.γ = e T.ζ • 1 := by
+    simp [twistRep, huγ, hψ'γ]
+  have h_unit : IsUnit (e T.ζ - 1) := by simpa using T.isUnit_ζ_sub_one.map e
+  obtain ⟨v, ⟨-, hvℓ⟩, hγ⟩ := T.γ_mem_inertiaAbove
+  exact
+    { scalar_eq := rfl
+      isLatticeIn := h_lattice
+      twist_eq := hψ'
+      apply_eq_smul := h_scalar
+      isUnit_sub_one := h_unit
+      mem_inertiaAbove := ⟨v, hvℓ, hγ⟩ }
+
 /-- Let `R` be an `p`-adic representation of the Galois group of `E`, and `T` a Selmer datum over
 `O` whose representation `T.ρ` is conjugate to `R` over `ℚ̄_p`, whose places are those above `p`
 and `ramifiedPlaces` and whose local conditions are
@@ -173,10 +218,12 @@ lemma SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe {p : ℕ} [ThePrime
     (hT_crys : T.localRelations = crysRelations T.ρ) (hQ : IsAuxiliary badPlaces Q)
     (hψ : IsFromU1 (placesDividing E p) Q ψ) :
     HasDivisibleSelmerLengthLe ramifiedPlaces ψ R Q T.γ (O.toIntQpBar T.ζ) b := by
-  refine Eventually.mono hT_length fun O' ⟨hO, ψ', hψ', h_le⟩ ↦ ?_
+  refine Eventually.mono ((T.twistedLengthLe_iff_codRestrict Q ψ b).1 hT_length)
+    fun O' ⟨hO, hψ_mem, h_le⟩ ↦ ?_
+  let ψ' : Gal(Ω/E) →* O'.val := ψ.codRestrict O'.val hψ_mem
+  have hψ' (g : Gal(Ω/E)) : (ψ' g : PadicAlgCl p) = ψ g := rfl
   let e : O →+* O' := (inclusion hO).toRingHom
   have hψ'γ : ψ' T.γ = 1 := Subtype.ext ((hψ' T.γ).trans (T.apply_γ_eq_one hQ hψ))
-  obtain ⟨v, ⟨-, hvℓ⟩, hγ⟩ := T.γ_mem_inertiaAbove
   have hψ'ℓ : ∀ w ∈ placesDividing E p, ∀ g ∈ decompGroup Gal(Ω/E) (placeOver w), ψ' g = 1 :=
     fun w hw g hg ↦
       Subtype.ext ((hψ' g).trans (hψ.eq_one_of_mem_decompGroup hw w.isPlaceOver_placeOver hg))
@@ -185,23 +232,10 @@ lemma SelmerDatum.TwistedLengthLe.hasDivisibleSelmerLengthLe {p : ℕ} [ThePrime
     simp [unionWithConj, hT_places, Set.conjClosure]
   let u : Gal(Ω/E) →* Matrix n n O' := e.mapMatrix.toMonoidHom.comp T.ρ
   have h_rel : mapRel e '' T.classRelations ⊆
-      crysRelations (twistRep (.id O') ψ' u) ∪ {Finsupp.single T.γ 1} := by
-    rintro _ ⟨f, hf | rfl, rfl⟩
-    · exact .inl (mapRel_crysRelations_subset hO T.ρ hψ'ℓ ⟨f, hT_crys.subset hf, rfl⟩)
-    · simp [mapRel]
-  have h_scalar : twistRep (.id O') ψ' u T.γ = e T.ζ • 1 := by
-    have hργ : T.ρ T.γ = T.ζ • 1 := T.ρ_eq_smul_one true
-    have huγ : u T.γ = e T.ζ • 1 := by
-      change (T.ρ T.γ).map e = e T.ζ • 1
-      rw [hργ, map_smul' e T.ζ 1 (map_mul e), Matrix.map_one e (map_zero e) (map_one e)]
-    simp [twistRep, huγ, hψ'γ]
+      crysRelations (twistRep (.id O') ψ' u) ∪ {Finsupp.single T.γ 1} :=
+    T.mapRel_classRelations_subset_twist hO hT_crys.subset hψ'ℓ
   have h_twisted : IsTwistedLattice ψ R T.γ (O.toIntQpBar T.ζ) u ψ' (e T.ζ) :=
-    { scalar_eq := rfl
-      isLatticeIn := h_lattice
-      twist_eq := hψ'
-      apply_eq_smul := h_scalar
-      isUnit_sub_one := by simpa using T.isUnit_ζ_sub_one.map e
-      mem_inertiaAbove := ⟨v, hvℓ, hγ⟩ }
+    T.isTwistedLattice_of_inclusion hO h_lattice hψ' hψ'γ
   have h_length :
       crystallineSelmerLength ramifiedPlaces (twistRep (.id O') ψ' u) Q T.γ ≤ T.divisibleLength Q e ψ' :=
     divisibleSelmerLength_le_divisibleLength T rfl h_places h_rel

@@ -6,46 +6,47 @@
 
 | 頂点 | 側 | 閉包 |
 |---|---|---:|
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6597 |
-| `Data.targetIndexNorm_projectedPoincare_le` | 上界 | 7645 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6570 |
+| `ProductFormula.coordinateMinorNorm_le_of_colengthNorm` | 上界 | 55 |
 | `MatrixAlgebra.exists_few_translates_finrank_map_ge` | 上界 | 39 |
-| `Data.integral_forms_long_of_targetIndexNorm_le` | 下界 | 21652 |
+| `Data.mul_totalRemainder_le_of_short_target_family` | 下界 | 21707 |
 
-上界の合併 7948、下界の合併 21652、上界だけ 826、下界だけ 14530、共通 7122。
+上界の合併 6641、下界の合併 21707、上界だけ 342、下界だけ 15408、共通 6299。
 
 ## 2. フォルダごと
 
-| フォルダ | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | `targetIndexNorm_projectedPoincare_le` | `exists_few_translates_finrank_map_ge` | `integral_forms_long_of_targetIndexNorm_le` | 上界だけ | 下界だけ | 共通 |
+| フォルダ | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | `coordinateMinorNorm_le_of_colengthNorm` | `exists_few_translates_finrank_map_ge` | `mul_totalRemainder_le_of_short_target_family` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| AutomorphicTheory.AutomorphicForm | 327 | 445 | 0 | 1252 | 106 | 878 | 374 |
-| AutomorphicTheory.ThetaFunction | 805 | 1236 | 0 | 1488 | 73 | 222 | 1266 |
-| AutomorphicTheory.ThetaLift | 116 | 170 | 0 | 766 | 56 | 651 | 115 |
-| AutomorphicTheory.Weil | 967 | 992 | 0 | 1425 | 3 | 425 | 1000 |
-| Foundations.Analysis | 204 | 208 | 0 | 254 | 1 | 45 | 209 |
-| Foundations.LinearAlgebra | 406 | 422 | 31 | 681 | 41 | 264 | 417 |
-| Foundations.PowerSeries | 46 | 112 | 0 | 156 | 0 | 42 | 114 |
-| GaloisRepresentations.Existence | 10 | 10 | 8 | 3345 | 0 | 3335 | 10 |
-| GaloisRepresentations.PadicHodge | 0 | 0 | 0 | 1624 | 0 | 1624 | 0 |
-| GaloisRepresentations.Selmer | 0 | 2 | 0 | 1126 | 0 | 1124 | 2 |
-| KeyTheorems.Exchange | 1 | 1 | 0 | 932 | 0 | 931 | 1 |
-| KeyTheorems.GoodTwists | 0 | 0 | 0 | 1320 | 0 | 1320 | 0 |
-| KeyTheorems.PoincareMap | 0 | 0 | 0 | 7 | 0 | 7 | 0 |
-| New.AutomorphicForm | 79 | 82 | 0 | 118 | 61 | 85 | 33 |
-| New.JetEstimates | 0 | 0 | 0 | 30 | 0 | 30 | 0 |
-| New.LowerBound | 0 | 0 | 0 | 1548 | 0 | 1548 | 0 |
-| New.NumberTheory | 109 | 176 | 0 | 201 | 98 | 107 | 94 |
-| New.Setting | 178 | 169 | 0 | 200 | 1 | 18 | 182 |
-| New.ThetaLift | 105 | 186 | 0 | 282 | 144 | 233 | 49 |
-| New.UpperBound | 29 | 98 | 0 | 0 | 116 | 0 | 0 |
-| New.YoungDiagram | 147 | 135 | 0 | 176 | 39 | 59 | 117 |
-| NumberTheory.ClassField | 403 | 403 | 0 | 638 | 1 | 231 | 407 |
-| NumberTheory.CyclotomicTower | 203 | 210 | 0 | 242 | 11 | 35 | 207 |
-| NumberTheory.NumberFields | 878 | 926 | 0 | 1399 | 1 | 469 | 930 |
-| NumberTheory.ProductFormula | 5 | 45 | 0 | 65 | 14 | 34 | 31 |
-| Representations.DiscreteSeries | 497 | 496 | 0 | 1034 | 0 | 537 | 497 |
-| Representations.FiniteGL | 206 | 206 | 0 | 261 | 0 | 55 | 206 |
-| Representations.SchurModule | 290 | 293 | 0 | 326 | 9 | 37 | 289 |
-| Representations.UnitaryGroups | 586 | 622 | 0 | 756 | 51 | 184 | 572 |
+| AutomorphicTheory.AutomorphicForm | 347 | 0 | 0 | 1354 | 35 | 1042 | 312 |
+| AutomorphicTheory.ThetaFunction | 805 | 0 | 0 | 1503 | 1 | 699 | 804 |
+| AutomorphicTheory.ThetaLift | 152 | 0 | 0 | 1195 | 73 | 1116 | 79 |
+| AutomorphicTheory.Weil | 964 | 0 | 0 | 1428 | 0 | 464 | 964 |
+| Foundations.Analysis | 204 | 0 | 0 | 254 | 1 | 51 | 203 |
+| Foundations.LinearAlgebra | 406 | 3 | 31 | 702 | 33 | 298 | 404 |
+| Foundations.PowerSeries | 46 | 0 | 0 | 153 | 0 | 107 | 46 |
+| GaloisRepresentations.Existence | 9 | 0 | 8 | 3345 | 0 | 3335 | 10 |
+| GaloisRepresentations.PadicHodge | 0 | 0 | 0 | 1625 | 0 | 1625 | 0 |
+| GaloisRepresentations.Selmer | 0 | 0 | 0 | 1126 | 0 | 1126 | 0 |
+| KeyTheorems.Exchange | 1 | 0 | 0 | 969 | 0 | 968 | 1 |
+| KeyTheorems.GoodTwists | 0 | 0 | 0 | 1375 | 0 | 1375 | 0 |
+| KeyTheorems.PoincareMap | 0 | 0 | 0 | 6 | 0 | 6 | 0 |
+| New.AutomorphicForm | 66 | 0 | 0 | 109 | 36 | 79 | 30 |
+| New.JetEstimates | 0 | 0 | 0 | 7 | 0 | 7 | 0 |
+| New.LowerBound | 0 | 0 | 0 | 964 | 0 | 964 | 0 |
+| New.MainInequality | 0 | 0 | 0 | 3 | 0 | 3 | 0 |
+| New.NumberTheory | 104 | 0 | 0 | 213 | 11 | 120 | 93 |
+| New.Setting | 178 | 0 | 0 | 199 | 0 | 21 | 178 |
+| New.ThetaLift | 69 | 0 | 0 | 249 | 44 | 224 | 25 |
+| New.UpperBound | 10 | 0 | 0 | 0 | 10 | 0 | 0 |
+| New.YoungDiagram | 142 | 0 | 0 | 175 | 25 | 58 | 117 |
+| NumberTheory.ClassField | 403 | 0 | 0 | 640 | 0 | 237 | 403 |
+| NumberTheory.CyclotomicTower | 203 | 0 | 0 | 243 | 3 | 43 | 200 |
+| NumberTheory.NumberFields | 878 | 8 | 0 | 1399 | 0 | 521 | 878 |
+| NumberTheory.ProductFormula | 5 | 44 | 0 | 67 | 19 | 42 | 25 |
+| Representations.DiscreteSeries | 497 | 0 | 0 | 1040 | 0 | 543 | 497 |
+| Representations.FiniteGL | 206 | 0 | 0 | 257 | 0 | 51 | 206 |
+| Representations.SchurModule | 290 | 0 | 0 | 340 | 1 | 51 | 289 |
+| Representations.UnitaryGroups | 585 | 0 | 0 | 767 | 50 | 232 | 535 |
 
 ## 3. 上界の閉包に入る数論のフォルダの宣言
 

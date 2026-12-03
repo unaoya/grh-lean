@@ -1,7 +1,6 @@
 module
 
 public import New.ThetaLift.UpperRow.ChainDatumExpansion
-public import New.ThetaLift.UpperRow.ChainConjugateNorm
 public import New.ThetaLift.UpperRow.FinalRestriction
 public import New.ThetaLift.UpperRow.HeckeTransfer
 public import New.ThetaLift.UpperRow.LiftsAtLevelPrime

@@ -144,4 +144,28 @@ lemma unitarySchurRep_spec {𝔰 : Shape} {w : Unit → ℕ → ℕ} {u : Unit �
             dsCoeff_of_mem_maxCompactU (hu.hasGap () 0) (k := ⟨k, _⟩) k.prop] using!
             weylRep_coeff_eq_prod_weightMinors (κ := w) (e := 0) (fun _ : Unit ↦ p) _
 
+/-- The index of the largest entry of the compact Harish-Chandra parameter. -/
+def lowestKTypeIndex (𝔰 : Shape) {u : 𝔰.κ → ℤ} (hu : u.Injective) : 𝔰.κ :=
+  letI : Nonempty 𝔰.κ := ⟨𝔰.k₀⟩
+  (decreasingPositionEquiv hu).symm ⟨0, card_pos⟩
+
+/-- The compact Harish-Chandra parameter for the column counts of the Bessel representation. -/
+noncomputable def besselValueParameter (𝔰 : Shape) (columns : ℕ → ℕ) :
+    Unit → HCParam (n := 𝔰.κ) 1 :=
+  fun w i ↦ hcParameter (fun _ : Unit ↦ columns) 0 (Fintype.card 𝔰.κ) w
+    (Fintype.equivFin 𝔰.κ i)
+
+/-- The parameter built from column counts has the prescribed Schur weight. -/
+lemma besselValueParameter_spec (𝔰 : Shape) (columns : ℕ → ℕ) :
+    IsHCParam (fun _ : Unit ↦ columns) 0 (besselValueParameter 𝔰 columns) :=
+  isHCParam_hcParameter 𝔰.κ _ 0
+
+/-- The highest vector in the unitary realization of the Schur representation has norm one. -/
+lemma unitarySchurVector_norm {𝔰 : Shape} {w : Unit → ℕ → ℕ}
+    {u : Unit → HCParam (n := 𝔰.κ) 1} (hu : IsHCParam w 0 u) :
+    ‖unitarySchurVector (𝔰 := 𝔰) w u‖ = 1 := by
+  have h_coef := (unitarySchurRep_spec (𝔰 := 𝔰) hu).2.2.2
+  have h_sq := congrArg norm (h_coef 1)
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (by simpa using h_sq)
+
 end PoincareMap

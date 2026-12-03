@@ -221,7 +221,7 @@ lemma GoodTwists.Selmer.normLength_dualDefect_le_defectBound_of_isTameType {p : 
     (hU : ∀ γ, FitsWindows η (-sign) start width (U γ))
     (hU' : ∀ γ, FitsWindows η sign start width (U' γ))
     (h_large : start + 6 * (width + η) + maxRank ^ 2 * (degree + 1) ^ 2 + 2 < p)
-    (h_loss : 2 * ((3 * (maxRank ^ 2 * (degree + 1) ^ 2) + 150 * (η + width + 1) : ℕ) : NNReal) ≤ loss) :
+    (h_loss : 2 * (PadicHodge.Lift.tameCupExponent maxRank degree η width : NNReal) ≤ loss) :
     O.normLength (dualDefect (InClass F K U) L) ≤
       𝒥.toGp.range.index * ↑(finrank O L * loss) :=
   normLength_dualDefect_le_of_hasCupExponent hL.isPotentiallyCrystalline
@@ -277,8 +277,8 @@ lemma GoodTwists.Selmer.normLength_dualDefect_le_of_isSummandClass {E : Type} [F
         ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2 + 2 < levelPrime n)
     {defect : NNReal}
     (h_tame_loss : ∀ n : Fin 2, p = levelPrime n → ∀ {x : ℕ}, 0 < x → x ≤ ranks.t →
-      2 * ((3 * (ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2) +
-        150 * (weights.halfGap ^ 2 + 1 + 4 * ranks.t + 1) : ℕ) : NNReal) ≤ defect / x)
+      2 * (PadicHodge.Lift.tameCupExponent ranks.r ((ranks.r + ranks.t) * ranks.r)
+        (weights.halfGap ^ 2 + 1) (4 * ranks.t) : NNReal) ≤ defect / x)
     (h_crystal_loss : ∀ (ρ : ℕ) {x : ℕ}, 0 < x → x ≤ ranks.t →
       ((10 ^ 5 * (ρ * (2 * crystallineLoss weights.halfGap windows.highBase p /
         (ranks.k * ranks.t) * ranks.m) + ρ * ranks.m / (ranks.k * x) *

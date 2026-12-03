@@ -120,11 +120,6 @@ def _root_.UnitaryGroups.Space.shortLatticeVectors (g : G E s) : Set (n → E) :
   {v ∈ (S.move g).latticeBall (2 / S.height g) | v ≠ 0}
 
 open UnitaryGroups.Space in
-/-- The candidates for a short column form a finite set. -/
-lemma _root_.UnitaryGroups.Space.shortLatticeVectors_finite : (S.shortLatticeVectors g).Finite :=
-  ((S.move g).finite_latticeBall _).sep _
-
-open UnitaryGroups.Space in
 /-- Above height two the lattice contains a nonzero vector of the specified length. -/
 lemma _root_.UnitaryGroups.Space.shortLatticeVectors_nonempty (h_ht : 2 < S.height g) :
     (S.shortLatticeVectors g).Nonempty := by

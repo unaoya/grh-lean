@@ -59,7 +59,7 @@ lemma map_adeleExtension_diagPoint (j : ℕ) (S : Finset (FinPlace D.E)) (τ : D
   -- The embedding factors through the completion at `star (inducedPlace τ)`, a place of `Σ_N`.
   let w : FinPlace D.E := placeOfEmb (weightEmbedding ιₚ τ)
   let φ : LocField w →+* ℂ_[D.N] := placeOfEmbExtension (weightEmbedding ιₚ τ)
-  have h_place : w = star (D.inducedPlace τ) := by simp [w, inducedPlace, placeOfEmb_comp_star]
+  have h_place : w = star (inducedPlace τ) := by simp [w, inducedPlace, placeOfEmb_comp_star]
   have h_factor (g : Gf D.E (D.X j)) :
       GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) g.val =
         GeneralLinearGroup.map φ (g.atPlace w) := rfl

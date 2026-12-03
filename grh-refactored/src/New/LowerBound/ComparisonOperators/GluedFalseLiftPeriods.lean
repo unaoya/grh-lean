@@ -155,8 +155,8 @@ lemma thetaKernelPairing_adjoint_glue_eq_zero (bases : D.ShortRowBases) {w : Fin
       c.out
   let η : FormTuple j := .toLp 2 (Function.uncurry (Pi.single i θ))
   have hη (i' : ChoiceIndex j) (c : D.SecondFactorClasses) :
-      η (i', c) = if i' = i then θ c else 0 :=
-    formTuple_toLp_single_apply j i i' θ c
+      η (i', c) = if i' = i then θ c else 0 := by
+    simp [η, Pi.single_apply, ite_apply]
   have h_slice (i' : ChoiceIndex j) (h : Gf D.E (FirstFactorIndex j)) :
       ∑ c : D.SecondFactorClasses,
         gramForm (cartanProduct (splittingV j ϑ).ε 1 (firstFactor (bases := bases) j ϑ i' h) (η (i', c)))

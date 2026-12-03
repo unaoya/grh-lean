@@ -87,21 +87,6 @@ lemma MatrixAlgebra.generalizedInverseFromRange_spec {M N : Type*} [AddCommGroup
   rw [h_retraction]
   exact congrArg Subtype.val (h_section (f.rangeRestrict x))
 
-/-- Reverse a supplied factorization by composing its right and left inverses. -/
-def MatrixAlgebra.generalizedInverseOfFactors {r : Type*} [Fintype r]
-    (right : Matrix n r k) (left : Matrix r m k) : Matrix n m k :=
-  right * left
-
-/-- If the two factors split, the resulting matrix is a generalized inverse of their product. -/
-lemma MatrixAlgebra.generalizedInverseOfFactors_spec [Fintype m] {r : Type*} [Fintype r] [DecidableEq r]
-    (B : Matrix m r k) (C : Matrix r n k)
-    (right : Matrix n r k) (left : Matrix r m k)
-    (h_right : C * right = 1) (h_left : left * B = 1) :
-    (B * C) * generalizedInverseOfFactors right left * (B * C) = B * C := by
-  calc (B * C) * generalizedInverseOfFactors right left * (B * C)
-      = B * (C * right) * (left * B) * C := by simp only [generalizedInverseOfFactors, Matrix.mul_assoc]
-    _ = B * C := by simp [h_right, h_left]
-
 /-- Let `f` be a linear map between vector spaces over a field. Then `f` has a generalised inverse:
 a linear map `s` with f(s(f x)) = f x for all x.
 A section and a retraction give a generalized inverse via `generalizedInverseFromRange`. -/

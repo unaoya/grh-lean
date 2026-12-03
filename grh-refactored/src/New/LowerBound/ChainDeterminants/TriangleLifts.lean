@@ -99,15 +99,6 @@ def triangleTransposedLift (Φ : D.EdgePoly z n (n + 1)) (Ψ : D.EdgeDatum z ϑ 
     Φ Ψ (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
     (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
 
-/-- The left triangle edge uses the transposed theta lift with the indicated source and target. -/
-lemma triangleTransposedLift_eq_modTransposedLift
-    (Φ : D.EdgePoly z n (n + 1)) (Ψ : D.EdgeDatum z ϑ n (n + 1)) :
-    D.triangleTransposedLift z ϑ i n Φ Ψ =
-      modTransposedLift (D.gridSpace (i + 1) z 0 n) (D.gridSpace i z 0 (n + 1)) (D.leftPairChar z ϑ i)
-        Φ Ψ (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
-        (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n)) :=
-  rfl
-
 /-- The transposed lift along the reversed pair, from forms at the node `(i + 1, n)` to forms at the
 node `(i, n + 1)`, with polynomial `Φ` and finite datum `Ψ`. -/
 def triangleReversedLift (Φ : D.EdgePoly z (n + 1) n) (Ψ : D.EdgeDatum z ϑ (n + 1) n) :
@@ -116,52 +107,12 @@ def triangleReversedLift (Φ : D.EdgePoly z (n + 1) n) (Ψ : D.EdgeDatum z ϑ (n
     Φ Ψ (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
     (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1)))
 
-/-- The reversed triangle edge uses the transposed theta lift with the indicated source and target. -/
-lemma triangleReversedLift_eq_modTransposedLift
-    (Φ : D.EdgePoly z (n + 1) n) (Ψ : D.EdgeDatum z ϑ (n + 1) n) :
-    D.triangleReversedLift z ϑ i n Φ Ψ =
-      modTransposedLift (D.gridSpace i z 0 (n + 1)) (D.gridSpace (i + 1) z 0 n) (D.leftPairChar z ϑ i)
-        Φ Ψ (typeKernel (D.gridParam z (i + 1) 0 n) (D.gridSigns z (i + 1) 0 n))
-        (typeKernel (D.gridParam z i 0 (n + 1)) (D.gridSigns z i 0 (n + 1))) :=
-  rfl
-
-lemma triangleLift_eq_triangleDatumLift :
-    D.triangleLift z ϑ i n = D.triangleDatumLift z ϑ i n
-      (pointDatum (triangleModulus z ϑ).ResidueRing) :=
-  rfl
-
 variable {i n}
-
-/-- The transposed lift `triangleTransposedLift` with finite datum `Ψ` equals the sum, over matrices
-`η` modulo `triangleModulus z ϑ`, of `Ψ η` times the lift with the datum `Pi.single η 1`. -/
-lemma triangleTransposedLift_eq_sum (Φ : D.EdgePoly z n (n + 1)) (Ψ : D.EdgeDatum z ϑ n (n + 1))
-    (y : D.TriangleForm z i (n + 1)) :
-    D.triangleTransposedLift z ϑ i n Φ Ψ y =
-      ∑ η : Matrix (D.GridIndex z 0 (n + 1)) (D.GridIndex z 0 n) (triangleModulus z ϑ).ResidueRing,
-        Ψ η • D.triangleTransposedLift z ϑ i n Φ (Pi.single η 1) y := by
-  simp only [triangleTransposedLift_eq_modTransposedLift]
-  exact modTransposedLift_eq_sum ..
-
-/-- The reversed lift `triangleReversedLift` with finite datum `Ψ` equals the sum, over matrices `η`
-modulo `triangleModulus z ϑ`, of `Ψ η` times the lift with the datum `Pi.single η 1`. -/
-lemma triangleReversedLift_eq_sum (Φ : D.EdgePoly z (n + 1) n) (Ψ : D.EdgeDatum z ϑ (n + 1) n)
-    (y : D.TriangleForm z (i + 1) n) :
-    D.triangleReversedLift z ϑ i n Φ Ψ y =
-      ∑ η : Matrix (D.GridIndex z 0 n) (D.GridIndex z 0 (n + 1)) (triangleModulus z ϑ).ResidueRing,
-        Ψ η • D.triangleReversedLift z ϑ i n Φ (Pi.single η 1) y := by
-  simp only [triangleReversedLift_eq_modTransposedLift]
-  exact modTransposedLift_eq_sum ..
 
 /-- The Fourier transform of the complex conjugate of a finite datum, a datum for the edge read
 backwards. -/
 def fourierDatum {n' : ℕ} (Ψ : D.EdgeDatum z ϑ n n') : D.EdgeDatum z ϑ n' n :=
   matrixFourier (triangleModulus z ϑ).primAddChar (star Ψ)
-
-/-- The reversed datum is obtained by conjugating the finite datum and then applying the
-matrix Fourier transform for the primitive character of the triangle modulus. -/
-lemma fourierDatum_eq_matrixFourier {n' : ℕ} (Ψ : D.EdgeDatum z ϑ n n') :
-    D.fourierDatum z ϑ Ψ = matrixFourier (triangleModulus z ϑ).primAddChar (star Ψ) :=
-  rfl
 
 /-- For `i + n < D.m`, the kernels, characters and polynomial of the lift from the node `(i, n)` to
 the node `(i, n + 1)` form an edge (`IsEdgeFamily`). -/

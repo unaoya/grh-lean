@@ -2,6 +2,7 @@ module
 
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation -- shake: keep
+public import AutomorphicTheory.ThetaLift.EdgePairs.PairScaling
 public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import AutomorphicTheory.Weil.DualPair.TwoEdges
@@ -128,16 +129,6 @@ lemma conjTranspose_mulVec_mem_weightedTranslations {M : Matrix n n₀ (𝔸f E)
 
 end Denominators
 
-/-- The basis indices of the sum `X⁻ ⊕ X''` of two definite spaces: those of the first space are
-`X ⊕ Unit` and those of the second `X'' ⊕ Unit`, `Unit` indexing a last basis vector. -/
-abbrev PairIndex (X X'' : Type) : Type := (X ⊕ Unit) ⊕ X'' ⊕ Unit
-
-/-- The index of the last basis vector `e` of the first space. -/
-abbrev PairIndex.lastSource {X X'' : Type} : PairIndex X X'' := Sum.inl (Sum.inr ())
-
-/-- The index of the last basis vector `e''` of the second space. -/
-abbrev PairIndex.lastTarget {X X'' : Type} : PairIndex X X'' := Sum.inr (Sum.inr ())
-
 open PairIndex
 
 section Neighbour
@@ -160,23 +151,6 @@ structure IsNeighbourVector (π : (𝔸f E)ˣ) (δ c : 𝔸f E) (x : PairIndex X
   /-- The entry at `e''`, divided by `π`, differs from `η̄ c` by an integral adele, where `η` is the
   unit `normNegOne` of norm `-1`. -/
   sub_target_mem : star (normNegOne (E := E) : 𝔸f E) * c - ↑π⁻¹ * x lastTarget ∈ Ô E
-
-/-- The factors `κ` by which the rows of the standard lattice are scaled at the places dividing
-`β` and `β̄`: each is `1` or a fixed adele `δ` of norm one, and nothing happens above `N`. In the
-application `β β̄` is the auxiliary level `M` and `δ` generates the ideal `(β / β̄)`. -/
-structure IsScalingAtM (N : ℕ) (β : Ô E) (δ : 𝔸f E) (κ : PairIndex X X'' → 𝔸f E) : Prop where
-  /-- `δ` has norm one. -/
-  mul_star_self_eq_one : δ * star δ = 1
-  /-- `δ` is `1` above `N`. -/
-  apply_eq_one (w : FinPlace E) (hw : ↑N ∈ w.asIdeal) : δ w = 1
-  /-- `β` is a unit above `N`. -/
-  v_eq_one (w : FinPlace E) (hw : ↑N ∈ w.asIdeal) : v ((β : 𝔸f E) w) = 1
-  /-- Each factor is `1` or `δ`. -/
-  eq_one_or_eq (b : PairIndex X X'') : κ b = 1 ∨ κ b = δ
-  /-- Each factor has denominator at most `β̄`. -/
-  star_mul_mem (b : PairIndex X X'') : star (β : 𝔸f E) * κ b ∈ Ô E
-  /-- The factors on `X⁻` have denominator at most `β`, those on `X''` at most `β̄`. -/
-  selfOrConj_mul_mem (b : PairIndex X X'') : selfOrConj β b * κ b ∈ Ô E
 
 variable [Fintype X] [DecidableEq X] [Fintype X'] [DecidableEq X'] [Fintype X''] [DecidableEq X'']
 

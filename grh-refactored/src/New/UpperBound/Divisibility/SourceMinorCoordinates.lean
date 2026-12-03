@@ -2,8 +2,7 @@ module
 
 public import New.UpperBound.ProjectedPoincareIndex
 public import New.UpperBound.Divisibility.LevelPrime.LevelPrimeMinorCoordinates
-public import NumberTheory.ProductFormula.CoordinateMinors
-import New.AutomorphicForm.SourceForms.HeckeEdgeCoordinates
+public import NumberTheory.ProductFormula.CoordinateColength
 
 /-! # Source coordinates and the norm of a local colength -/
 
@@ -23,118 +22,20 @@ namespace New
 
 open Finset Matrix Submodule
 
-/-- If `ColengthDvd M (coordinateLattice ι c) (p ^ l)` with `p = ι.prime`, then
-`colengthNorm ι c M ≤ ENNReal.ofReal (p ^ l)`. For each finite family, the certificate
-combines the rows into the coordinate lattice with a determinant dividing `p ^ l`. -/
-lemma colengthNorm_le_of_colengthDvd {V J : Type} [AddCommGroup V] [Module ℂ V] [Fintype J]
-    (ι : PrimePadicIso) (c : V →ₗ[ℂ] J → ℂ) (M : Submodule ι.integers V) (l : ℕ)
-    (h : ColengthDvd M (coordinateLattice ι c) ((ι.prime : ℕ) ^ l)) :
-    colengthNorm ι c M ≤ ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^ l) := by
-  refine iSup_le fun n ↦ iSup_le fun x ↦ ?_
-  obtain ⟨u, hu_det, hu⟩ := h n (fun i ↦ (x i : V)) fun i ↦ (x i).prop
-  let U : Matrix (Fin n) (Fin n) ℂ := u.map ι.integers.subtype
-  have h_mat : maximalMinorNorm ι.iso.toRingHom (U * coordinateMatrix c (fun i ↦ (x i : V))) ≤ 1 := by
-    rw [← coordinateMatrix_sum_smul]
-    exact maximalMinorNorm_le_one ι.iso.toRingHom fun i j ↦
-      (coordinateLattice_mem_iff ι c _).1 (hu i) j
-  rw [maximalMinorNorm_mul_left] at h_mat
-  have h_det_eq : U.det = (u.det : ℂ) := (ι.integers.subtype.map_det u).symm
-  have h_det : ((((ι.prime : ℕ) : ℝ) ^ l)⁻¹) ≤ ‖ι.iso U.det‖ := by
-    rw [h_det_eq]
-    exact ι.inv_pow_le_norm_of_dvd hu_det
-  have h_prod : ‖ι.iso U.det‖ *
-      (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ) ≤ 1 := by
-    exact_mod_cast h_mat
-  have h_pos : 0 < ((ι.prime : ℕ) : ℝ) ^ l :=
-    pow_pos (by exact_mod_cast ι.prime.prop.pos) _
-  have h_scaled : (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ) /
-      (((ι.prime : ℕ) : ℝ) ^ l) ≤ 1 := by
-    rw [div_eq_inv_mul]
-    exact (mul_le_mul_of_nonneg_right h_det (by positivity)).trans h_prod
-  have h_norm : (coordinateMinorNorm ι c (fun i ↦ (x i : V)) : ℝ) ≤
-      ((ι.prime : ℕ) : ℝ) ^ l := by
-    simpa only [one_mul] using (div_le_iff₀ h_pos).1 h_scaled
-  rw [← ENNReal.ofReal_coe_nnreal]
-  exact ENNReal.ofReal_le_ofReal h_norm
-
 namespace Data
 
 variable {P : Parameters} (D : Data P)
-
-/-- The coordinates of a source form are indexed by a level class and a Weyl basis vector. -/
-abbrev SourceValueIndex := StdClasses (D.levelX 0) × WeylIndex (D.X 0) D.columnCount
-
-/-- Evaluate a source form at a specified representative of each class, in the Weyl basis. -/
-def sourceValueCoordAt (r : StdClasses (D.levelX 0) → Gf D.E (D.X 0)) :
-    D.SourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ where
-  toFun φ j := φ.val.val (r j.1) j.2
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-/-- Source values at representatives integral over `p` cut out the local integral source. -/
-lemma coordinateLattice_sourceValueCoordAt (ι : PrimePadicIso)
-    {r : StdClasses (D.levelX 0) → Gf D.E (D.X 0)}
-    (hr : ∀ x, DoubleCoset.mk stdRatPoints (D.levelX 0) (r x) = x)
-    (hr_int : ∀ x, r x ∈ integralAbove (D.X 0) (ι.prime : ℕ)) :
-    coordinateLattice ι (D.sourceValueCoordAt r) = (letI := ι.place; D.IntegralSourceForm) := by
-  let : PadicPlace ι.prime := ι.place
-  ext φ
-  rw [coordinateLattice_mem_iff]
-  constructor
-  · intro hφ
-    rw [← Columns.range_sourceFormOfValues hr hr_int]
-    let F (x : StdClasses (D.levelX 0)) (j : WeylIndex (D.X 0) D.columnCount) : ι.integers :=
-      ⟨D.sourceValueCoordAt r φ (x, j), (ι.norm_place _).trans_le (hφ (x, j))⟩
-    refine ⟨F, levelSpace_ext_doubleCosets hr fun x ↦ ?_⟩
-    exact Columns.sourceFormOfValues_apply_rep hr F x
-  · intro hφ
-    rw [← Columns.range_sourceFormOfValues hr hr_int] at hφ
-    obtain ⟨F, rfl⟩ := hφ
-    intro j
-    have h_eval : D.sourceValueCoordAt r (Columns.sourceFormOfValues hr F) j = (F j.1 j.2 : ℂ) :=
-      congrFun (Columns.sourceFormOfValues_apply_rep hr F j.1) j.2
-    rw [← ι.norm_place, h_eval]
-    exact (F j.1 j.2).prop
-
-/-- Away from the level prime and the exceptional primes in `D.smallNonsplitPrimes`, the
-ramified source has coordinates `cs` with `colengthNorm ι cs (D.integralRamifiedAt ι) = 1`.
-Their coordinate lattice maps into `D.localSourceModule ι.prime`. -/
-lemma exists_ordinarySourceCoordinates (ι : PrimePadicIso)
-    (hN : (ι.prime : ℕ) ≠ D.N)
-    (h_exceptional : ¬((ι.prime : ℕ) ∈ D.smallNonsplitPrimes ∧ D.IsExceptional ι.prime)) :
-    ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ,
-      (∀ φ : D.RamifiedSourceForm, φ ∈ coordinateLattice ι cs →
-        letI := ι.place
-        φ.val ∈ D.localSourceModule ι.prime) ∧
-      colengthNorm ι cs (D.integralRamifiedAt ι) = 1 := by
-  classical
-  let : PadicPlace ι.prime := ι.place
-  obtain ⟨r, hr, h_int⟩ := exists_reps_integralAbove (K := D.levelX 0) (ι.prime : ℕ)
-  let cs := (D.sourceValueCoordAt r).comp D.RamifiedSourceForm.subtype
-  have h_coords :
-      coordinateLattice ι cs = D.integralRamifiedAt ι := by
-    exact congrArg (Submodule.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers))
-      (D.coordinateLattice_sourceValueCoordAt ι hr h_int)
-  have h_local : D.localSourceModule ι.prime = D.IntegralSourceForm := by
-    by_cases hm : (ι.prime : ℕ) ∈ D.smallNonsplitPrimes
-    · have he : ¬D.IsExceptional ι.prime := fun he ↦ h_exceptional ⟨hm, he⟩
-      simp [localSourceModule, hm, he]
-    · simp [localSourceModule, hm, hN]
-  refine ⟨cs, fun φ hφ ↦ ?_, le_antisymm ?_ (one_le_colengthNorm ..)⟩
-  · rw [h_local]
-    exact h_coords.le hφ
-  · simpa using colengthNorm_le_of_colengthDvd ι cs (D.integralRamifiedAt ι) 0
-      (ColengthDvd.of_le h_coords.ge)
 
 /-- At the level prime `p = D.N`, the adapted source coordinates have colength norm at most
 `p ^ (allowedLoss p * finrank ℂ SourceForm)` on the integral ramified source.
 Their coordinate lattice maps into the local source module. The coordinates use the Up operator. -/
 lemma exists_sourceCoordinates_at_levelPrime (ι : PrimePadicIso) (hN : (ι.prime : ℕ) = D.N) :
-    ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] D.SourceValueIndex → ℂ,
+    ∃ cs : D.RamifiedSourceForm →ₗ[ℂ] (StdClasses (D.levelX 0) × WeylIndex (D.X 0) D.columnCount) → ℂ,
       (∀ φ : D.RamifiedSourceForm, φ ∈ coordinateLattice ι cs →
         letI := ι.place
         φ.val ∈ D.localSourceModule ι.prime) ∧
-      colengthNorm ι cs (D.integralRamifiedAt ι) ≤
+      colengthNorm ι cs (letI := ι.place
+        D.IntegralSourceForm.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers)) ≤
         ENNReal.ofReal (((ι.prime : ℕ) : ℝ) ^ (D.allowedLoss ι.prime * Module.finrank ℂ D.SourceForm)) := by
   classical
   rcases ι with ⟨⟨p, hp⟩, iso⟩
@@ -151,12 +52,81 @@ lemma exists_sourceCoordinates_at_levelPrime (ι : PrimePadicIso) (hN : (ι.prim
       φ ∈ coordinateLattice ι cs ↔ φ.val ∈ D.localSourceModule D.N := by
     simpa only [localSourceModule, h_not, dite_false, dite_true, Submodule.mem_comap,
       LinearMap.restrictScalars_apply, Submodule.subtype_apply] using hcs φ
-  obtain ⟨hl, h_index⟩ := localSourceModule_colengthDvd_at_levelPrime (D := D)
   let l := D.upIntegralExponent
-  have h_colength : ColengthDvd (D.integralRamifiedAt ι) (coordinateLattice ι cs) (D.N ^ l) :=
-    h_index.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers)
-      (fun _ h ↦ h) (fun φ _ hφ ↦ (h_lattice φ).2 hφ)
-  refine ⟨cs, fun φ ↦ (h_lattice φ).1, (colengthNorm_le_of_colengthDvd ι cs _ l h_colength).trans ?_⟩
+  let ramifiedLattice : Submodule ι.integers D.RamifiedSourceForm :=
+    D.IntegralSourceForm.comap (D.RamifiedSourceForm.subtype.restrictScalars ι.integers)
+  let U : Module.End ℂ (D.FormX 0) := AutomorphicForm.IsSplitLevel.upOperator (D.formRepAtN 0)
+  have h_pow (i : ℕ) : (U.restrictScalars embValRing) ^ i = (U ^ i).restrictScalars embValRing := by
+    induction i with
+    | zero => rfl
+    | succ i ih => rw [pow_succ, ih, pow_succ]; rfl
+  have h := D.colengthDvd_integralFormAt_diagPointN.comap_pow D.integralFormAt_one_le
+    (U.restrictScalars embValRing) (fun _ hφ ↦ D.upOperator_mem_integralFormAt hφ) (D.ϱ + 1)
+  have h_up_colength :
+      ColengthDvd (IntegralFormAt D.SourceForm 1) D.UpIntegralForm
+        (D.N ^ D.upIntegralExponent) := by
+    simpa only [h_pow, ← pow_mul, upIntegralExponent] using h
+  have h_colength : ColengthDvd ramifiedLattice (coordinateLattice ι cs) (D.N ^ l) :=
+    h_up_colength.comap
+      ((D.SourceForm.subtype.comp D.RamifiedSourceForm.subtype).restrictScalars ι.integers)
+      (fun _ h ↦ h) (fun φ _ hφ ↦ (hcs φ).2 hφ)
+  have hl : (l : ℝ) ≤ D.allowedLoss D.N * Module.finrank ℂ D.SourceForm := by
+    simp only [allowedLoss, h_not, ↓reduceDIte, ite_true, l]
+    -- Each glued pair contributes at least `b` at every `b`-place.
+    have h_weights : (#D.bPlaces : ℝ) * D.b ≤ ∑ τ : D.Φ, (D.weight τ : ℝ) := by
+      calc
+        _ = ∑ τ ∈ D.bPlaces, (D.weight τ : ℝ) := by
+          simp +contextual [D.weight_eq, D.cast_natB]
+        _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ ↦ Nat.cast_nonneg _)
+    have h_pair (i : ℕ) : (#D.bPlaces : ℝ) * D.b ≤ D.gluedPairLiftWeightSum i := by
+      grw [h_weights, gluedPairLiftWeightSum, Nat.cast_sum]
+      exact sum_le_sum fun τ _ ↦ Nat.cast_le.2 (by
+        split <;> simp [Data.liftWeight, Data.shiftedWeight])
+    have h_loss : (D.ϱ + 1 : ℝ) * (#D.bPlaces * D.b) ≤ D.levelPrimeLoss := by
+      calc
+        _ = ∑ _i ∈ range (D.ϱ + 1), ((#D.bPlaces : ℝ) * D.b) := by simp
+        _ ≤ (D.gluedLiftExponent : ℝ) := by
+          simpa only [gluedLiftExponent, Nat.cast_sum] using sum_le_sum (fun i _ ↦ h_pair i)
+        _ ≤ D.levelPrimeLossAt := by
+          exact le_add_of_nonneg_right (by unfold New.directLiftExponentSum; positivity)
+        _ ≤ D.levelPrimeLoss := D.levelPrimeLossAt_le
+    have h_logB : 0 ≤ D.logB := (HasLogBound.pos D).le
+    have h_x : 0 ≤ D.x := (HasLogBound.pos D).le
+    have h_b : 0 ≤ D.b := (HasLogBound.pos D).le
+    have h_f : (D.f : ℝ) ≤ #D.bPlaces * D.logB ^ 2 := by
+      have h_totient : (P.q₀.totient : ℝ) ≤ D.logB := by
+        have h_constant := (le_constantBound (P := P)).2.2.2
+        have h_log := Real.log_le_sub_one_of_pos (HasLogBound.pos D : 0 < D.logB)
+        linarith [D.constantBound_le, (le_constantBound (P := P)).1]
+      have h_count : (#D.aPlaces : ℝ) ≤ #D.bPlaces * D.logB := by
+        simpa only [D.card_aPlaces] using D.towerDeg_le_card_bPlaces_mul
+      calc
+        _ = (#D.aPlaces : ℝ) * P.q₀.totient := by exact_mod_cast D.f_eq_card_aPlaces_mul
+        _ ≤ (#D.bPlaces * D.logB) * D.logB := by gcongr
+        _ = _ := by ring
+    have h_size : 2 * D.x * D.logB ^ 2 ≤ (D.k : ℝ) := D.le_of_hasLogBound
+    have h_degree :
+        (D.k * D.sumDegreeOf (.inr ()) : ℝ) ≤ Module.finrank ℂ D.SourceForm * (D.f * D.a) := by
+      exact_mod_cast D.mul_sumDegreeOf_le (.inr ())
+    have h_pairs : (D.ϱ + 1 + 1 : ℝ) ≤ 2 * (D.ϱ + 1) := by linarith [(Nat.cast_nonneg D.ϱ : (0 : ℝ) ≤ D.ϱ)]
+    have h_degree_mul :
+        (D.f : ℝ) * D.a * (D.ϱ + 1 + 1) ≤ D.k * ((D.ϱ + 1) * (#D.bPlaces * D.b)) := calc
+      _ ≤ (#D.bPlaces * D.logB ^ 2) * (D.x * D.b) * (2 * (D.ϱ + 1)) := by
+        rw [D.cast_a]
+        gcongr
+      _ = (2 * D.x * D.logB ^ 2) * ((D.ϱ + 1) * (#D.bPlaces * D.b)) := by ring
+      _ ≤ _ := by gcongr
+    apply le_of_mul_le_mul_left (a := (D.k : ℝ)) _ (by simp)
+    simp only [upIntegralExponent, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+    calc
+      _ ≤ (Module.finrank ℂ D.SourceForm : ℝ) * ((D.f * D.a) * (D.ϱ + 1 + 1)) := by
+        rw [← mul_assoc, ← mul_assoc]
+        gcongr
+      _ ≤ (Module.finrank ℂ D.SourceForm : ℝ) * (D.k * ((D.ϱ + 1) * (#D.bPlaces * D.b))) := by gcongr
+      _ ≤ (Module.finrank ℂ D.SourceForm : ℝ) * (D.k * D.levelPrimeLoss) := by gcongr
+      _ = _ := by ring
+  have h_norm := ProductFormula.colengthNorm_le_of_colengthDvd ι cs ramifiedLattice l h_colength
+  refine ⟨cs, fun φ ↦ (h_lattice φ).1, h_norm.trans ?_⟩
   apply ENNReal.ofReal_le_ofReal
   rw [← Real.rpow_natCast]
   exact Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hp.one_le) hl

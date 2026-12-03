@@ -154,8 +154,8 @@ theorem periodLift_injective : Function.Injective (periodLift (bases := bases) j
   -- Test `Θ° y = 0` against the tuple that is `ζ` in the copy `i` and zero elsewhere.
   let η : FormTuple j := .toLp 2 (Function.uncurry (Pi.single i ζ))
   have hη (i' : ChoiceIndex j) (c : D.SecondFactorClasses) :
-      η (i', c) = if i' = i then ζ c else 0 :=
-    formTuple_toLp_single_apply j i i' ζ c
+      η (i', c) = if i' = i then ζ c else 0 := by
+    simp [η, Pi.single_apply, ite_apply]
   have h_test := inner_periodLift (bases := bases) j L hL h_series y η
   -- The copies other than `i` contribute nothing.
   rw [hy, inner_zero_right, Fintype.sum_eq_single i fun i' hi' ↦ by
@@ -165,16 +165,6 @@ theorem periodLift_injective : Function.Injective (periodLift (bases := bases) j
     simp [h_zero, thetaKernelPairing_zero]] at h_test
   -- What is left is `c°_i` times the integral to be shown `0`.
   simpa [hη, glueFactor_ne_zero] using h_test.symm
-
-include hL h_series in
-/-- The number `c ϑ` is not `0`, since `Θ° = periodLift j` is injective and there is a
-nonzero good form. -/
-theorem twistFactor_ne_zero : c ϑ ≠ 0 := by
-  intro h_zero
-  have h_lift : periodLift (bases := bases) j L (c 1) = 0 := by simp [← twistFactor_smul_adjoint_glue_comp (bases := bases) j ϑ L hL h_series, h_zero]
-  exact D.finrank_targetForm_ne_zero <| (D.targetDim_eq_finrank_goodForm_spaceW j).trans <|
-    finrank_zero_iff_forall_zero.2 fun y ↦ periodLift_injective (bases := bases) j L hL h_series (by simp [h_lift])
-
 
 end New.Rows
 

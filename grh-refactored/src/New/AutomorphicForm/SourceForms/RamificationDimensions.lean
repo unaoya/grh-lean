@@ -31,10 +31,12 @@ lemma le_finrank_ramifiedSourceForm_of_scalingIndices {P : Parameters} (D : Data
 source forms, where `f` is the number of infinite places of `E`. -/
 lemma le_finrank_ramifiedSourceForm {P : Parameters} (D : Data P) :
     (1 - D.f / (D.N - 1 : ℝ)) * finrank ℂ D.SourceForm ≤ finrank ℂ D.RamifiedSourceForm := by
+  have h_card : D.piNPlaces.card = D.f :=
+    card_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
   have h_sum : ∑ w : D.piNPlaces, (D.scalingRelIndex w : ℝ)⁻¹ ≤ D.f / (D.N - 1) := calc
     _ ≤ ∑ _ : D.piNPlaces, (D.N - 1 : ℝ)⁻¹ :=
       sum_le_sum fun w _ ↦ D.inv_scalingRelIndex_le_inv_N_sub_one w
-    _ = _ := by simp [sum_const, nsmul_eq_mul, card_piNPlaces, div_eq_mul_inv]
+    _ = _ := by simp [sum_const, nsmul_eq_mul, h_card, div_eq_mul_inv]
   calc
     _ ≤ (1 - ∑ w : D.piNPlaces, (D.scalingRelIndex w : ℝ)⁻¹) * finrank ℂ D.SourceForm :=
       mul_le_mul_of_nonneg_right (sub_le_sub_left h_sum 1) (Nat.cast_nonneg _)

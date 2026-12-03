@@ -242,20 +242,6 @@ lemma SpansLattice.hasLatticeBounds_or_latticeSplitsAt {Y : Grading V N (X ⊕ U
   · exact ⟨hs, w, hw, h_split⟩
   · exact ⟨hs, star w, hw, h_split.conj⟩
 
-/-- Suppose that each translate `r x` by the finite Bessel subgroup `Y.besselFin` whose lattice is
-graded (closed under the projections to the grades) has the bounds `Y.HasLatticeBounds q k`. Then
-the orbit of `x` is bounded: some translate has both properties, as every orbit has a graded
-lattice. The field `E` is assumed to contain a primitive root of unity of order `5040`. -/
-lemma HasBoundedOrbit.of_forall [HasPrimitiveRoot5040 E] {Y : Grading V N X s} {q : 𝔸f E} {k : ℕ}
-    {x : Gf E ι} (h_bounds : ∀ r ∈ Y.besselFin,
-      Y.IsGraded (V.lattice (r * x)) → Y.HasLatticeBounds q k (r * x)) :
-    Y.HasBoundedOrbit q k x := by
-  obtain ⟨u, hu, h_graded⟩ :
-      ∃ u : Gf E ι, ((1, u) : G E ε) ∈ Y.unipotent ∧ Y.IsGraded (V.lattice (u * x)) :=
-    Y.exists_isGraded x
-  have hu_bessel : u ∈ Y.besselFin := Y.unipotent_le_besselGroup hu
-  exact ⟨u, hu_bessel, h_graded, h_bounds u hu_bessel h_graded⟩
-
 omit [Fintype X] in
 /-- Let the lattice of `1`, spanned by the finite frame `V.xFin`, have the basis
 `gradedLatticeBasis` with parameters `a`, `π`, `u`. If the orbit of the finite point `x` under the

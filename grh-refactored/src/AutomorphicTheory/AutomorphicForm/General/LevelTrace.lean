@@ -151,6 +151,27 @@ lemma IsEquivariant.integrable_mul {W : Y.besselGroup → ℂ} (hW : Y.IsEquivar
   have h_rat : γ.1 ∈ V.Γ := (Subgroup.mem_subgroupOf.1 hγ).1
   rw [hW.rat_mul γ h_rat, Subgroup.coe_mul, mul_assoc, hy.rat_mul γ h_rat]
 
+
+/-- Pair the Bessel coefficient of an algebraic form on the positive block with a form
+on the graded space translated by `g` at infinity. The source and target submodules can
+impose levels; the underlying period is linear in the source and conjugate linear
+in the target. -/
+def besselPeriodOn (Y : Grading V N X s) (hs : Odd s)
+    {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e : NumberField.InfinitePlace E → ℤ}
+    {e' : GInf E ε → ℂ} (A : Submodule ℂ (AlgForm (E := E) X κ e))
+    (B : Submodule ℂ (V.Form e')) (g : GInf E ε)
+    (t : (WeylIndex X κ → ℂ) →ₗ[ℂ] ℂ) : A →ₗ[ℂ] B →ₗ⋆[ℂ] ℂ :=
+  have h_int (φ : A) (y : B) : Integrable
+      (fun r : Y.besselGroup ↦ Y.sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1))))
+      Y.besselMeasure :=
+    (Y.isEquivariant_sourceFn hs t φ.1).integrable_mul y.1.2.toIsAutomorphic.conj (g, 1)
+  LinearMap.mk₂'ₛₗ (RingHom.id ℂ) (starRingEnd ℂ)
+    (fun φ y ↦ ∫ r : Y.besselGroup, Y.sourceFn t φ.1 r * conj (y.1 (r.1 * (g, 1))) ∂Y.besselMeasure)
+    (fun φ ψ y ↦ by simp [Grading.sourceFn_add, add_mul, integral_add (h_int φ y) (h_int ψ y)])
+    (fun c φ y ↦ by simp [Grading.sourceFn_smul, mul_assoc, integral_const_mul])
+    (fun φ y y' ↦ by simp [Space.Form.add_apply, mul_add, integral_add (h_int φ y) (h_int φ y')])
+    (fun c φ y ↦ by simp [Space.Form.smul_apply, mul_left_comm _ (conj c), integral_const_mul])
+
 end UnitaryGroups.Grading
 namespace AutomorphicForm
 

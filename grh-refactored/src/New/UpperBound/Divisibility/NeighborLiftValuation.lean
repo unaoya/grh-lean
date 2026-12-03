@@ -25,11 +25,14 @@ namespace New
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 
-/-- The finite place induced by the CM embedding at an infinite place. -/
-noncomputable def inducedPlaceAt {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
-    (τ : P.Φ s) : FinPlace (P.E s) :=
-  placeOfEmb (ιₚ.comp (NumberFields.Φ τ))
-
+/-- At the given infinite places, the low columns contribute `orderBound` each,
+and the diagram divisibility is deducted from the loss exponent. -/
+noncomputable def neighborLiftGaugeExponent {E : Type} [Field E] [NumberField E]
+    [DecidableEq (NumberField.InfinitePlace E)] (d p : ℕ) [Fact d.Prime]
+    (S : Finset (NumberField.InfinitePlace E)) (κ : NumberField.InfinitePlace E → ℕ → ℕ)
+    (pr : ℕ → NumberField.InfinitePlace E → NumberField.InfinitePlace E) (rank orderBound : ℕ) : ℝ :=
+  orderBound * ∑ τ ∈ S, lowColumnCount κ rank τ -
+    diagramDivisibilityAt d p pr κ rank S
 
 /-- Marked primes are disjoint from their conjugates, have uniformizer `p`, and partner infinite
 places induce conjugate primes. -/
@@ -38,25 +41,25 @@ def IsConjugateNeighborSupport {P : Parameters} {s p : ℕ}
   (∀ l ∈ Λ, star l ∉ Λ) ∧
   (∀ l ∈ Λ, l.valuation (P.E s) p = WithZero.exp (-1)) ∧
   (∀ j ∈ partnerExponents P.d p, ∀ τ : P.Φ s,
-    inducedPlaceAt (p := p) (P.partner s p j τ) = star (inducedPlaceAt (p := p) τ))
+    inducedPlace (p := p) (P.partner s p j τ) = star (inducedPlace (p := p) τ))
 
 variable {P : Parameters} {s p : ℕ} [hp : Fact p.Prime] [PadicPlace p]
   {Λ : Finset (FinPlace (P.E s))}
 
 open scoped Classical in
 noncomputable abbrev placesInducingAt (Λ : Finset (FinPlace (P.E s))) : Finset (P.Φ s) :=
-  univ.filter (fun τ ↦ inducedPlaceAt (p := p) τ ∈ Λ)
+  univ.filter (fun τ ↦ inducedPlace (p := p) τ ∈ Λ)
 
 open scoped Classical in
 noncomputable abbrev placesInducingConjAt (Λ : Finset (FinPlace (P.E s))) : Finset (P.Φ s) :=
-  univ.filter (fun τ ↦ star (inducedPlaceAt (p := p) τ) ∈ Λ)
+  univ.filter (fun τ ↦ star (inducedPlace (p := p) τ) ∈ Λ)
 
 open scoped Classical in
 /-- Sets `J l` of row indices at the primes of `Λ`, read at the infinite places: `τ` gets the set
 of its induced prime if that lies in `Λ`, and the set of the conjugate prime otherwise. -/
 noncomputable def markedIndices {n' : Type} (Λ : Finset (FinPlace (P.E s)))
     (J : FinPlace (P.E s) → Finset n') (τ : P.Φ s) : Finset n' :=
-  if inducedPlaceAt (p := p) τ ∈ Λ then J (inducedPlaceAt (p := p) τ) else J (star (inducedPlaceAt (p := p) τ))
+  if inducedPlace (p := p) τ ∈ Λ then J (inducedPlace (p := p) τ) else J (star (inducedPlace (p := p) τ))
 
 open scoped Classical in
 /-- The exponent of `p` by which a box with index `b` at `τ` is divided at the neighbor given
@@ -193,7 +196,7 @@ lemma map_ofSplitPlaces_neighborDiagonal (hΛ : IsConjugateNeighborSupport (p :=
     (placeOfEmbExtension (weightEmbedding ιₚ τ))).trans ?_
   rw [placeOfEmb_comp_star, star_star]
   congr! 2 with b
-  simp only [neighborExponent, markedIndices, mem_filter, mem_univ, true_and, inducedPlaceAt]
+  simp only [neighborExponent, markedIndices, mem_filter, mem_univ, true_and, inducedPlace]
   grind [hΛ.1, star_star]
 
 open scoped Classical in
@@ -201,11 +204,11 @@ private lemma sum_mul_neighborExponent_eq_zero
     (hΛ : IsConjugateNeighborSupport (p := p) Λ) {ι : Type} [Fintype ι]
     (J : FinPlace (P.E s) → Finset ι) (ea : P.Φ s → ℤ)
     (hbalance : ∀ l ∈ Λ,
-      (∑ τ ∈ univ.filter (fun τ : P.Φ s ↦ inducedPlaceAt (p := p) τ = l), ea τ) =
-      (∑ τ ∈ univ.filter (fun τ : P.Φ s ↦ inducedPlaceAt (p := p) τ = star l), ea τ)) :
+      (∑ τ ∈ univ.filter (fun τ : P.Φ s ↦ inducedPlace (p := p) τ = l), ea τ) =
+      (∑ τ ∈ univ.filter (fun τ : P.Φ s ↦ inducedPlace (p := p) τ = star l), ea τ)) :
     ∑ τ : P.Φ s, (∑ b : ι, neighborExponent (p := p) Λ J τ b : ℝ) * ea τ = 0 := by
   classical
-  let f (τ : P.Φ s) := inducedPlaceAt (p := p) τ
+  let f (τ : P.Φ s) := inducedPlace (p := p) τ
   have h_fiber (g : P.Φ s → FinPlace (P.E s)) :
       ∑ τ, (if g τ ∈ Λ then (#(J (g τ)) : ℝ) * ea τ else 0) =
         ∑ l ∈ Λ, (#(J l) : ℝ) * ∑ τ ∈ univ.filter (fun τ ↦ g τ = l), (ea τ : ℝ) := by
@@ -228,7 +231,7 @@ private lemma sum_mul_neighborExponent_eq_zero
   congr 1
   have h_eq : (∑ τ ∈ univ.filter (fun τ : P.Φ s ↦ f τ = l), ea τ) =
       ∑ τ ∈ univ.filter (fun τ : P.Φ s ↦ star (f τ) = l), ea τ := by
-    simpa [f, star_eq_iff_star_eq (r := inducedPlaceAt (p := p) _), eq_comm (a := star l)] using hbalance l hl
+    simpa [f, star_eq_iff_star_eq (r := inducedPlace (p := p) _), eq_comm (a := star l)] using hbalance l hl
   exact_mod_cast h_eq
 
 private lemma sum_neighborExponent_add_neighborCharge_le
@@ -247,10 +250,10 @@ private lemma sum_neighborExponent_add_neighborCharge_le
   have h_inducing (τ : P.Φ s) (hτ : τ ∈ placesInducingAt (p := p) Λ) :
       ∑ h, ∑ c, ∑ b, cost τ h.1 ((T τ).1 h c b) ≤
         (heightOneColumns κ (Fintype.card ι) τ + r * lowColumnCount κ (Fintype.card ι) τ : ℝ) := by
-    have h_mem : inducedPlaceAt (p := p) τ ∈ Λ := by simpa using hτ
+    have h_mem : inducedPlace (p := p) τ ∈ Λ := by simpa using hτ
     have h_box (h : ℕ) (b : ι) : cost τ h b =
-        (if b ∈ J (inducedPlaceAt (p := p) τ) then 1 else 0) +
-          if h = 1 ∧ b ∉ J (inducedPlaceAt (p := p) τ) then 1 else 0 := by
+        (if b ∈ J (inducedPlace (p := p) τ) then 1 else 0) +
+          if h = 1 ∧ b ∉ J (inducedPlace (p := p) τ) then 1 else 0 := by
       simp [cost, neighborCharge, neighborExponent, markedIndices, h_mem, hΛ.1 _ h_mem]
     simpa [h_box, sum_add_distrib] using
       (Nat.cast_le (α := ℝ)).2 (sum_card_boxes_le T τ (hJ _ h_mem))
@@ -277,8 +280,8 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
     (Λ : Finset (FinPlace (P.E s)))
     (hsupport : IsConjugateNeighborSupport (p := p) Λ)
     (hbalance : ∀ l ∈ Λ,
-      (∑ τ ∈ Finset.univ.filter (fun τ : P.Φ s ↦ inducedPlaceAt (p := p) τ = l), ea τ) =
-      (∑ τ ∈ Finset.univ.filter (fun τ : P.Φ s ↦ inducedPlaceAt (p := p) τ = star l), ea τ))
+      (∑ τ ∈ Finset.univ.filter (fun τ : P.Φ s ↦ inducedPlace (p := p) τ = l), ea τ) =
+      (∑ τ ∈ Finset.univ.filter (fun τ : P.Φ s ↦ inducedPlace (p := p) τ = star l), ea τ))
     {c : ℂ} (hc : ‖ιₚ c‖ ≤ 1)
     {φ : ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')).finitePart}
     (hφ : φ.val ∈ standardData ((stdSpace (P.E s) n).hom (stdSpace (P.E s) n')) 1)
@@ -288,9 +291,8 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
     let S := placesInducingAt (p := p) Λ
     let ker := thetaKernel hκ (c * P.jetScale s) ha hb K
     ker.ω (1, ofSplitPlaces hsupport.1 g) φ ∈ ker.raises 1 1
-      ((p : ℝ) ^ ((∑ τ ∈ S,
-          (heightOneColumns κ N τ + r * lowColumnCount κ N τ : ℕ)) -
-        diagramDivisibilityAt P.d p (P.partner s p) κ N S)) := by
+      ((p : ℝ) ^ ((∑ τ ∈ S, (heightOneColumns κ N τ : ℝ)) +
+        neighborLiftGaugeExponent (E := P.E s) P.d p S κ (P.partner s p) N r)) := by
   -- Up to integral elements `g` is diagonal, so it suffices to bound the jets weighted by its
   -- entries. The count with charges bounds the jets, and the rest is counted by boxes.
   classical
@@ -337,8 +339,11 @@ theorem omega_ofSplitPlaces_mem_raises_of_neighbors
   have h_exponent : (∑ τ, ∑ h, ∑ c, ∑ b, (neighborExponent (p := p) Λ J τ ((rowFilling τ).1 h c b) : ℝ)) +
       ((∑ τ, ∑ h, ∑ c, ∑ b, charge τ h.1 ((rowFilling τ).1 h c b) : ℕ) -
         diagramDivisibilityAt P.d p (P.partner s p) κ (Fintype.card n') S) ≤
-      (↑(∑ τ ∈ S, (heightOneColumns κ (Fintype.card n') τ + r * lowColumnCount κ (Fintype.card n') τ)) : ℝ) - diagramDivisibilityAt P.d p (P.partner s p) κ (Fintype.card n') S := by
+      (∑ τ ∈ S, (heightOneColumns κ (Fintype.card n') τ : ℝ)) +
+        neighborLiftGaugeExponent (E := P.E s) P.d p S κ (P.partner s p) (Fintype.card n') r := by
+    rw [neighborLiftGaugeExponent]
     push_cast at h_cost ⊢
+    rw [mul_sum]
     simp only [sum_add_distrib] at h_cost ⊢
     linarith
   grw [h_weight, h_jet, ← rpow_add hp_pos]
@@ -353,14 +358,6 @@ variable {P : Parameters} {D : Data P} {ϑ : D.TameChar} {Ψ : D.Translations �
 
 open Fact Finset Real Polynomial SiegelWeil Gf Parameters Kernel
 
-/-- The loss of the lift from `X_j` to `X_{j+1}` evaluated at a neighbor: `𝔯 = D.ceilLogLifts p` for
-each low column (height below `n_{j+1}` and different from one) at a place of `placesInducing Λ`,
-less the divisibility bound for the set `placesInducing Λ`.
-The former name `liftLoss` referred to the valuation loss in the neighbouring lattice. -/
-noncomputable def neighborLiftGaugeExponent (Λ : Finset (FinPlace D.E)) (j : ℕ) : ℝ :=
-  D.ceilLogLifts p * ∑ σ ∈ placesInducing Λ,
-    lowColumnCount D.columnCount (D.n (j + 1)) σ - D.divisibilityBound p j (placesInducing Λ)
-
 /-- **One lift, evaluated at a neighbor.** Let `Λ` be a marked set of primes of the CM field
 `E = D.E` above `p`, and let `ϑ` be a twist. The finite adelic unitary groups of the definite spaces
 `X_j` and `X_{j+1}` act by the twisted Weil action `ω` on the data of the theta lift
@@ -369,36 +366,29 @@ one: a `p`-integral combination of translates of the integral vacuum by points i
 Let the component of `g` at each `l ∈ Λ` lie in the double coset `basicDoubleCoset` of
 `diag(ϖ 1_i, 1)` for some `i ≤ 𝔯`, with `𝔯 = D.ceilLogLifts p`, the least exponent with `m ≤ p ^ 𝔯`
 for `m = D.m` the number of lifts. Then the kernel of the datum `ω (1, g) φ` multiplies `p`-adic
-gauges of weight vectors by at most `p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighborLiftGaugeExponent Λ j)`
+gauges of weight vectors by at most `p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighbor lift exponent)`
 (`Kernel.raises`). Here `heckeScalingExponent l` is `D.a` times the number of places in `D.aPlaces`
-that induce `l`, and `neighborLiftGaugeExponent Λ j` is `𝔯` times the number of columns of height below `n_{j+1}` and
-different from one at the places inducing a prime of `Λ`, less `D.divisibilityBound`. -/
+that induce `l`, and the neighbor lift exponent is `𝔯` times the number of columns of height below `n_{j+1}` and
+different from one at the places inducing a prime of `Λ`, less the diagram divisibility on that set. -/
 lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameChar) {j : ℕ}
     {φ : (D.homX j).finitePart} (hφ : φ.val ∈ standardData (D.homX j) 1)
     {g : (l : Λ) → GL (D.X (j + 1)) (LocField l.val)}
     (hg : ∀ l : Λ, ∃ i ≤ D.ceilLogLifts p, g l ∈ basicDoubleCoset (D.X (j + 1)) l.val i) :
     (D.liftKernel ϑ j).ω (1, ofSplitPlaces hΛ.star_notMem g) φ ∈
-      (D.liftKernel ϑ j).raises 1 1 (p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighborLiftGaugeExponent Λ j)) := by
+      (D.liftKernel ϑ j).raises 1 1 (p ^ (∑ l ∈ Λ, heckeScalingExponent l + neighborLiftGaugeExponent (E := D.E) P.d p (placesInducing Λ) D.columnCount (P.partner D.towerExp p) (D.n (j + 1)) (D.ceilLogLifts p))) := by
   classical
   have hsupport : IsConjugateNeighborSupport (p := p) Λ :=
     ⟨hΛ.star_notMem, fun l hl ↦ hΛ.valuation_natCast_eq_exp_neg_one hl, fun i hi τ ↦ by
       have h_odd : Odd i := by rwa [partnerExponents_of_inert hΛ.isExceptional.1] at hi
       exact D.inducedPlace_neg_pow_mul_of_odd hΛ.isExceptional.1 h_odd τ⟩
   have hbalance (l : FinPlace D.E) (hl : l ∈ Λ) :
-      (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = l), D.lastEntry (j + 1) τ) =
-      (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = star l), D.lastEntry (j + 1) τ) := by
-    have h_places (l₀ : FinPlace D.E) :
-        univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = l₀) =
-          univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = l₀) := by
-      ext τ
-      simp only [mem_filter]
-      rfl
+      (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = l), D.lastEntry (j + 1) τ) =
+      (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = star l), D.lastEntry (j + 1) τ) := by
     have h_entries :
-        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = l),
+        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = l),
           (D.lastEntry (j + 1) τ : ℝ)) =
-        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlaceAt (p := p) τ = star l),
+        (∑ τ ∈ univ.filter (fun τ : D.Φ ↦ inducedPlace (p := p) τ = star l),
           (D.lastEntry (j + 1) τ : ℝ)) := by
-      rw [h_places, h_places]
       simpa only [lastEntry, Nat.succ_ne_zero, ite_false, Nat.add_sub_cancel] using
         hΛ.sum_inducedPlace_eq_sum_star hl (j + 1)
           (fun w ↦ ((D.n j / 2 - w : ℤ) : ℝ))
@@ -414,33 +404,26 @@ lemma IsMarked.ω_ofSplitPlaces_mem_raises (hΛ : D.IsMarked Λ) (ϑ : D.TameCha
     (P := P) (s := D.towerExp) (r := D.ceilLogLifts p) (K := D.levelX j)
     (c := star (D.piMBar : ℂ)) ha hb (D.isLiftWeight_columnCount j) hΛ.isExceptional.1 Λ hsupport hbalance
     norm_star_piMBar_le_one hφ g hg
-  have h_div :
-      diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (Fintype.card (D.X (j + 1)))
-        (placesInducing Λ) = D.divisibilityBound p j (placesInducing Λ) := by
-    rw [card_X]
-    rfl
   have h_height (τ : D.Φ) :
       (heightOneColumns D.columnCount (D.n (j + 1)) τ : ℝ) = if τ ∈ D.aPlaces then (D.a : ℝ) else 0 := by
     simpa [eraseHeightOne_empty] using (heightOneColumns_eraseHeightOne (D := D) j ∅ τ)
   have h_count :
-      (↑(∑ τ ∈ placesInducing Λ,
-          (heightOneColumns D.columnCount (Fintype.card (D.X (j + 1))) τ +
-            D.ceilLogLifts p * lowColumnCount D.columnCount (Fintype.card (D.X (j + 1))) τ)) : ℝ) =
-        (∑ l ∈ Λ, heckeScalingExponent l : ℕ) + D.ceilLogLifts p *
-          (↑(∑ τ ∈ placesInducing Λ, lowColumnCount D.columnCount (D.n (j + 1)) τ) : ℝ) := by
-    rw [card_X, sum_heckeScalingExponent]
+      (∑ τ ∈ placesInducing Λ, (heightOneColumns D.columnCount (D.n (j + 1)) τ : ℝ)) =
+        (↑(∑ l ∈ Λ, heckeScalingExponent l) : ℝ) := by
+    rw [sum_heckeScalingExponent]
     push_cast
-    simp [h_height, sum_add_distrib, mul_sum, inter_comm, mul_comm]
+    simp [h_height, inter_comm, mul_comm]
   have h_set : placesInducingAt (p := p) Λ = placesInducing Λ :=
     Finset.filter_congr fun _ _ ↦ Iff.rfl
   have h_exponent :
-      (↑(∑ τ ∈ placesInducingAt (p := p) Λ,
-          (heightOneColumns D.columnCount (Fintype.card (D.X (j + 1))) τ +
-            D.ceilLogLifts p * lowColumnCount D.columnCount (Fintype.card (D.X (j + 1))) τ)) : ℝ) -
-        diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (Fintype.card (D.X (j + 1)))
-          (placesInducingAt (p := p) Λ) =
-        (∑ l ∈ Λ, heckeScalingExponent l : ℕ) + neighborLiftGaugeExponent Λ j := by
-    rw [h_set, h_count, h_div, neighborLiftGaugeExponent, add_sub_assoc]
+      (∑ τ ∈ placesInducingAt (p := p) Λ,
+        (heightOneColumns D.columnCount (Fintype.card (D.X (j + 1))) τ : ℝ)) +
+        neighborLiftGaugeExponent (E := D.E) P.d p (placesInducingAt (p := p) Λ)
+          D.columnCount (P.partner D.towerExp p) (Fintype.card (D.X (j + 1))) (D.ceilLogLifts p) =
+      (↑(∑ l ∈ Λ, heckeScalingExponent l) : ℝ) +
+        neighborLiftGaugeExponent (E := D.E) P.d p (placesInducing Λ)
+          D.columnCount (P.partner D.towerExp p) (D.n (j + 1)) (D.ceilLogLifts p) := by
+    rw [h_set, card_X, h_count]
   dsimp only at h
   rw [h_exponent] at h
   exact h

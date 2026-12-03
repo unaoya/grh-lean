@@ -3,9 +3,9 @@ module
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.ThetaLift.SingleLifts.ChainGoodLifts
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
-public import New.LowerBound.ComparisonGeometry.GluedForms
+public import AutomorphicTheory.ThetaLift.DescentPair.Gluing.GluedForms
 public import New.LowerBound.ComparisonOperators.ProductsSpan
-public import New.LowerBound.FalseLifts.PeriodVanishing
+public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts.PeriodVanishing
 public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 
 /-!
@@ -51,17 +51,6 @@ instance : Module.Finite ℂ (SecondFactorFormValues j) := .pi
 of the classes, and an inner product is a plain sum over the classes. -/
 abbrev _root_.New.Data.FormTuple : Type := PiLp 2 fun _ : ChoiceIndex j × D.SecondFactorClasses ↦
   SecondFactorFormValues j
-
-open scoped Classical in
-/-- A tuple placed at choice `i` has the supplied value at that choice and zero elsewhere. -/
-lemma formTuple_toLp_single_apply (i i' : ChoiceIndex j)
-    (ζ : D.SecondFactorClasses → SecondFactorFormValues j) (c : D.SecondFactorClasses) :
-    (WithLp.toLp 2 (Function.uncurry (Pi.single i ζ)) : FormTuple j) (i', c) =
-      if i' = i then ζ c else 0 := by
-  by_cases hi : i' = i
-  · subst i'
-    simp only [Function.uncurry_def, Pi.single_eq_same, ite_true]
-  · simp only [Function.uncurry_def, Pi.single_eq_of_ne hi, Pi.zero_apply, ite_eq_right hi]
 
 open scoped Classical in
 /-- The conjugate theta pairing is the sum of the inner products of the kernel and form

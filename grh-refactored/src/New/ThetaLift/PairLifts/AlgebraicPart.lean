@@ -23,18 +23,11 @@ open Fintype
 
 variable {P : Parameters} {D : Data P} {p : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n]
 
-/-- The twist-independent factor in the squared norm of the unscaled pair lift. It is the product
-of the quotient volumes of U(1) and U(n), divided by the Euler product of `placeSign` at
-`card n / 2`, times the product of `q - 1` at the chosen places, the hook number, and the Weyl
-dimension of the weight of the pair. -/
-noncomputable def pairLiftNormFactor (H : p.HasLiftRank n) : ℂ :=
-  (lValueData H .one).pairLiftNormFactor
-
 /-- The factor independent of the twist is nonzero. The squared norm of a twisted pair lift is
 this factor times the inverse character's value at `p.z`, omitting the chosen and twist places
 and their conjugates, times `ϑ.normQ ^ (card n - 1)`. -/
 lemma pairLiftNormFactor_spec (H : p.HasLiftRank n) :
-    let C := pairLiftNormFactor H
+    let C := (lValueData H .one).pairLiftNormFactor
     C ≠ 0 ∧ ∀ ϑ : D.TameChar,
       (‖(lValueData H ϑ).pairLift‖ : ℂ) ^ 2 =
         C * (p.character * ϑ.toAutChar)⁻¹.L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z *
@@ -45,12 +38,12 @@ lemma pairLiftNormFactor_spec (H : p.HasLiftRank n) :
   have hz : 1 < p.z := H.right
   have h_volume : pairLiftVolumeFactor D.E n ≠ 0 :=
     ((lValueData H .one).inner_pairLift_self_eq_L h_card hz).left
-  have hC : pairLiftNormFactor H ≠ 0 := by
-    simp [pairLiftNormFactor, LValueData.pairLiftNormFactor, h_volume, ne_of_gt, -card_pi,
+  have hC : (lValueData H .one).pairLiftNormFactor ≠ 0 := by
+    simp [LValueData.pairLiftNormFactor, h_volume, ne_of_gt, -card_pi,
       Finset.prod_eq_zero_iff, sub_eq_zero]
   refine ⟨hC, fun ϑ ↦ ?_⟩
   have h_inner : inner ℂ (lValueData H ϑ).pairLift (lValueData H ϑ).pairLift =
-      pairLiftNormFactor H * (p.character * ϑ.toAutChar)⁻¹.L (lValueData H ϑ).places p.z *
+      (lValueData H .one).pairLiftNormFactor * (p.character * ϑ.toAutChar)⁻¹.L (lValueData H ϑ).places p.z *
         (∏ w : ϑ.Q, FinPlace.q w.val : ℕ) ^ (card n - 1) :=
     ((lValueData H ϑ).inner_pairLift_self_eq_L h_card hz).right
   have h_places : (lValueData H ϑ).places = {w | D.IsChosen w} ∪ ϑ.Q := by
@@ -77,10 +70,7 @@ lemma vacuumScale_pow_mul_pow_rowLengthSum_ne_zero (p : D.CriticalPair) (k : ℕ
 `normalizedPairLift H ϑ` of the character `ν ϑ`, from U(1) to the definite `U(2 z)`, is nonzero. -/
 @[simp]
 lemma normalizedPairLift_ne_zero (H : p.HasLiftRank n) (ϑ : D.TameChar) : normalizedPairLift H ϑ ≠ 0 := by
-  have specification := pairLiftNormFactor_spec H
-  set C := pairLiftNormFactor H
-  obtain ⟨hC, h_norm_sq⟩ := specification
-  change C ≠ 0 at hC
+  obtain ⟨hC, h_norm_sq⟩ := pairLiftNormFactor_spec H
   -- The squared norm of the unscaled lift is a product of nonzero numbers.
   have h_ne : (‖(lValueData H ϑ).pairLift‖ : ℂ) ^ 2 ≠ 0 := by
     rw [h_norm_sq, L_inv_mul]
@@ -101,7 +91,7 @@ lemma algPart_pos (H : p.HasLiftRank n) (ϑ : D.TameChar) : 0 < algPart H ϑ := 
 /-- The squared norm of the lift scale times the norm factor of the unscaled lift.
 The name `algPartMultiplier` referred to this factor in the algebraic part. -/
 noncomputable def normalizedLiftNormFactor (H : p.HasLiftRank n) : ℂ :=
-  ‖p.algPartLiftScale (card n)‖ ^ 2 * pairLiftNormFactor H
+  ‖p.algPartLiftScale (card n)‖ ^ 2 * (lValueData H .one).pairLiftNormFactor
 
 /-- Let `p = (ν, z)` be a critical pair and `H : p.HasLiftRank n` the hypothesis that the index set
 `n` has `2 z` elements, with `z ≥ 2`. For a tame character `ϑ` of modulus `Q`, `algPart H ϑ` is the
@@ -118,7 +108,7 @@ theorem normalizedLiftNormFactor_spec (H : p.HasLiftRank n) :
         (p.character * ϑ.toAutChar).L ({w : FinPlace D.E | D.IsChosen w} ∪ ϑ.Q) p.z := by
   -- The constant is that of the unscaled lift times the squared absolute value of the scale.
   obtain ⟨hC, h_norm_sq⟩ := pairLiftNormFactor_spec H
-  let C := pairLiftNormFactor H
+  let C := (lValueData H .one).pairLiftNormFactor
   let scale := p.algPartLiftScale (card n)
   refine ⟨mul_ne_zero (by simp) hC, fun ϑ ↦ ?_⟩
   have h_level : (ϑ.normQ : ℂ) ≠ 0 := by simp [Finset.prod_eq_zero_iff]

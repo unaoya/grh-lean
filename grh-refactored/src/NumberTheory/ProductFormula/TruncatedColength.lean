@@ -441,4 +441,80 @@ lemma truncatedColength_submatrix_equiv {I' : Type*} [Fintype I'] [DecidableEq I
 
 end Matrix
 
+namespace MatrixAlgebra
+
+open Matrix Submodule
+
+/-- An integral coordinate map identifies an image colength with the bound on its
+truncated matrix colength. The certificate gives the bound on the image after adjoining
+the precision lattice. -/
+lemma IsOntoUpToColength.exists_matrix_truncatedColength_le
+    {O I V : Type*} [CommRing O] [Fintype I] [DecidableEq I] [AddCommGroup V] [Module O V]
+    {p m : ℕ} (hp : 1 < p) (v : Valuation O ℝ≥0)
+    (h_integral : ∀ z : O, v z ≤ 1) (hv : v (p : O) = (p : ℝ≥0)⁻¹)
+    (M : Submodule O V) (F : (I → O) →ₗ[O] V)
+    (hF : Function.Injective F) (h_range : F.range = M)
+    (Y : Module.End O V) {cost : ℝ} (hY : IsOntoUpToColength (p : O) M m Y cost) :
+    ∃ A : Matrix I I O, F ∘ₗ A.mulVecLin = Y ∘ₗ F ∧
+      truncatedColength p v A ((p : O) ^ m) ≤ cost := by
+  obtain ⟨h_keep, l, hl, h_colength⟩ := hY
+  let e : (I → O) ≃ₗ[O] M := (LinearEquiv.ofInjective F hF).trans (LinearEquiv.ofEq _ _ h_range)
+  let Y₀ : Module.End O M := (Y.comp M.subtype).codRestrict M
+    (fun x ↦ h_keep ⟨x, x.prop, rfl⟩)
+  let A := LinearMap.toMatrix' (e.symm.toLinearMap ∘ₗ Y₀ ∘ₗ e.toLinearMap)
+  have h_comm : F ∘ₗ A.mulVecLin = Y ∘ₗ F := by
+    apply LinearMap.ext
+    intro x
+    calc
+      F (A.mulVecLin x) = ((e (e.symm (Y₀ (e x))) : M) : V) :=
+        congrArg F (LinearMap.toMatrix'_mulVec _ x)
+      _ = (Y₀ (e x) : V) := by rw [e.apply_symm_apply]
+      _ = Y (F x) := rfl
+  let N : Submodule O (I → O) := A.mulVecLin.range ⊔ (p : O) ^ m • ⊤
+  have h_image : N.map F = M.map Y ⊔ (p : O) ^ m • M := by
+    dsimp only [N]
+    rw [Submodule.map_sup, Submodule.map_pointwise_smul, Submodule.map_top, h_range,
+      ← LinearMap.range_comp, h_comm, LinearMap.range_comp, h_range]
+  have h_bound : ColengthDvd ⊤ N ((p : O) ^ l) := by
+    refine h_colength.comap F (fun x _ ↦ ?_) fun x _ hx ↦ ?_
+    · rw [← h_range]
+      exact ⟨x, rfl⟩
+    · rw [← h_image] at hx
+      obtain ⟨y, hy, h_eq⟩ := hx
+      exact (hF h_eq) ▸ hy
+  exact ⟨A, h_comm, (truncatedColength_le_of_colengthDvd A hp v h_integral hv h_bound).trans hl⟩
+
+/-- A product of endomorphisms with colength certificates at one precision has a coordinate
+matrix whose truncated colength is bounded by the sum of the certified costs. -/
+lemma exists_matrix_truncatedColength_list_prod_le
+    {O I V α : Type*} [CommRing O] [IsDomain O] [ValuationRing O]
+    [Fintype I] [DecidableEq I] [AddCommGroup V] [Module O V]
+    {p m : ℕ} (hp : 1 < p) (v : Valuation O ℝ≥0)
+    (h_integral : ∀ z : O, v z ≤ 1) (hv : v (p : O) = (p : ℝ≥0)⁻¹)
+    (M : Submodule O V) (F : (I → O) →ₗ[O] V)
+    (hF : Function.Injective F) (h_range : F.range = M)
+    (Y : α → Module.End O V) (cost : α → ℝ) (L : List α)
+    (hY : ∀ l ∈ L, IsOntoUpToColength (p : O) M m (Y l) (cost l)) :
+    ∃ A : Matrix I I O, F ∘ₗ A.mulVecLin = (L.map Y).prod ∘ₗ F ∧
+      truncatedColength p v A ((p : O) ^ m) ≤ (L.map cost).sum := by
+  induction L with
+  | nil =>
+    have h_one := truncatedMinorNorm_diagonal v h_integral (fun _ : I ↦ (1 : O)) ((p : O) ^ m)
+    rw [diagonal_one] at h_one
+    simp only [map_one, max_eq_left (h_integral ((p : O) ^ m)), Finset.prod_const_one] at h_one
+    refine ⟨1, ?_, ?_⟩
+    · simp [Module.End.one_eq_id]
+    · simp [truncatedColength, h_one]
+  | cons l L ih =>
+    obtain ⟨A, hA, hA_le⟩ := (hY l List.mem_cons_self).exists_matrix_truncatedColength_le
+      hp v h_integral hv M F hF h_range (Y l)
+    obtain ⟨B, hB, hB_le⟩ := ih fun k hk ↦ hY k (List.mem_cons_of_mem _ hk)
+    refine ⟨A * B, ?_, ?_⟩
+    · simp only [mulVecLin_mul, List.map_cons, List.prod_cons, Module.End.mul_eq_comp]
+      rw [← LinearMap.comp_assoc, hA, LinearMap.comp_assoc, hB, LinearMap.comp_assoc]
+    · exact (truncatedColength_mul_le hp v h_integral hv m A B).trans
+        (by simpa only [List.map_cons, List.sum_cons] using add_le_add hA_le hB_le)
+
+end MatrixAlgebra
+
 end

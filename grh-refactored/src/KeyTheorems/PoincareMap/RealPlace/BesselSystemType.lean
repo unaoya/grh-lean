@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
-public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.SchurMatrix
 public import KeyTheorems.PoincareMap.RealPlace.Average
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
 
@@ -64,6 +64,30 @@ structure PoincareMap.BesselSeriesData.IsDiscreteSeriesBessel {𝔰 : Shape} {ε
   exists_eq_besselAverage : ∃ (c : ℝ) (x : 𝔰.G₁) (v : EuclideanSpace ℂ B.Index), ∀ y : 𝔰.G₁,
     Integrable (DiscreteSeries.besselIntegrand l B.rep x v y) 𝔰.besselGraphMeasure ∧
       B.besselFn .full y = c • DiscreteSeries.besselAverage l B.rep x v y
+
+namespace PoincareMap.BesselSeriesData.IsDiscreteSeriesBessel
+
+open Finset Nat
+
+/-- If the weight seen by the source has only columns of height one below full height, its
+representation has at most `(k + a) ^ k` coordinates when the number of such columns is at most `a`. -/
+lemma card_index_le_add_pow_of_oneRow {𝔰 : Shape} {ε : 𝔰.BesselIndex → ℤˣ} {b : ℝ} {f : ℕ}
+    [PoincareMap.DiscreteSeries.UnitarySignFrame 𝔰 ε] {B : BesselSystem 𝔰 b f}
+    {l : HCParam ε} {kw : ℕ → ℕ} (h : IsDiscreteSeriesBessel B l kw) {a : ℕ}
+    (hk : 1 < 𝔰.k) (h_first : kw 1 ≤ a)
+    (h_row : ∀ i : ℕ, 0 < i → i < 𝔰.k → kw i = if i = 1 then kw 1 else 0) :
+    Fintype.card B.Index ≤ (𝔰.k + a) ^ 𝔰.k := by
+  obtain ⟨A, A', hAA', hA'A, -⟩ := h.exists_conj_rep_eq_schur
+  let e := oneRowMonomialEquiv (.refl 𝔰.κ) hk h_row
+  calc Fintype.card B.Index
+    _ = #((univ : Finset 𝔰.κ).finsuppAntidiag (kw 1)) := by
+      rw [A'.square_of_invertible A hA'A hAA', ← card_eq_of_equiv_fintype e.symm]
+    _ = (𝔰.k + kw 1 - 1).choose (kw 1) := by
+      rw [card_finsuppAntidiag_nat_eq_choose, Finset.card_univ]
+    _ ≤ (𝔰.k + kw 1).choose 𝔰.k := by grw [sub_le, choose_symm_add]
+    _ ≤ (𝔰.k + a) ^ 𝔰.k := by grw [choose_le_pow, h_first]
+
+end PoincareMap.BesselSeriesData.IsDiscreteSeriesBessel
 
 end BesselType
 

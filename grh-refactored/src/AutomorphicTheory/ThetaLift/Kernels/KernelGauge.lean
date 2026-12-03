@@ -20,22 +20,22 @@ section OneLift
 
 open G Matrix Function Kernel Fintype NeZero Parameters IsUltrametricDist
 
-variable {P : Parameters} {s : ℕ}
+variable {E : Type} [Field E] [CMType E]
   {n n' : Type} [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n']
-  {κ : NumberField.InfinitePlace (P.E s) → ℕ → ℕ} {e ea eb : NumberField.InfinitePlace (P.E s) → ℤ}
+  {κ : NumberField.InfinitePlace E → ℕ → ℕ} {e ea eb : NumberField.InfinitePlace E → ℤ}
 
 section Raises
 
-variable {c : ℝ} {K : Subgroup (Gf (P.E s) n)} {p : ℕ} [Fact p.Prime] [PadicPlace p]
+variable {c : ℝ} {K : Subgroup (Gf E n)} {p : ℕ} [Fact p.Prime] [PadicPlace p]
   {S : Type*} [AddCommGroup S] [Module ℂ S] (k : Kernel n n' κ e ea K S)
 
 /-- The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and
 `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at
 `g * d` of `ξ`. The factor is `max c 0` so that `0` is a member for every real `c`; sums stay inside
 because the gauge is ultrametric. -/
-def ThetaLift.Kernel.raises (d : Gf (E P s) n) (d' : Gf (E P s) n') (c : ℝ) : AddSubmonoid S where
+def ThetaLift.Kernel.raises (d : Gf E n) (d' : Gf E n') (c : ℝ) : AddSubmonoid S where
   carrier :=
-    {Φ : S | ∀ (g : Gf (P.E s) n) (h : Gf (P.E s) n') (ξ : WeylIndex n κ → ℂ),
+    {Φ : S | ∀ (g : Gf E n) (h : Gf E n') (ξ : WeylIndex n κ → ℂ),
       weylGauge κ ea (h * d') (k.jetMap (k.ω (g, h) Φ) ξ) ≤ max c 0 * weylGauge κ e (g * d) ξ}
   add_mem' hΦ hΨ g h ξ := by
     simp only [map_add, LinearMap.add_apply]
@@ -43,14 +43,14 @@ def ThetaLift.Kernel.raises (d : Gf (E P s) n) (d' : Gf (E P s) n') (c : ℝ) : 
   zero_mem' := by simp [weylGauge, mul_nonneg]
 
 /-- Let `k` be a theta kernel with data in `S`: the pairs of finite adelic points of rank `n`, `n'`
-over the CM field `P.E s` act on `S` by `k.ω`, and `k.jetMap` sends a datum to a linear map from
+over the CM field `E` act on `S` by `k.ω`, and `k.jetMap` sends a datum to a linear map from
 vectors of weight `(κ, e)` in rank `n` to vectors of weight `(κ, ea)` in rank `n'`. Thus
 `Φ ∈ k.raises d d' B` says that for all points `g`, `h` and vectors `ξ` the gauge at `h * d'` of
 `jetMap (ω (g, h) Φ) ξ` is at most `max B 0` times the gauge at `g * d` of `ξ`. If this holds and
 `‖ιₚ z‖ * B ≤ B'` for a complex number `z`, then it holds for `z • Φ` with `B'` in place of `B`. -/
-lemma ThetaLift.Kernel.smul_mem_raises {B : ℝ} {K : Subgroup (Gf (P.E s) n)}
+lemma ThetaLift.Kernel.smul_mem_raises {B : ℝ} {K : Subgroup (Gf E n)}
     {p : ℕ} [Fact p.Prime] [PadicPlace p] {S : Type*} [AddCommGroup S] [Module ℂ S]
-    (k : Kernel n n' κ e ea K S) {B' : ℝ} {Φ : S} {d : Gf (P.E s) n} {d' : Gf (P.E s) n'} {z : ℂ}
+    (k : Kernel n n' κ e ea K S) {B' : ℝ} {Φ : S} {d : Gf E n} {d' : Gf E n'} {z : ℂ}
     (hΦ : Φ ∈ k.raises (p := p) d d' B) (hz : ‖(ιₚ z : ℂ_[p])‖ * B ≤ B') :
     z • Φ ∈ k.raises (p := p) d d' B' := by
   intro g g' ξ
@@ -64,9 +64,9 @@ lemma ThetaLift.Kernel.smul_mem_raises {B : ℝ} {K : Subgroup (Gf (P.E s) n)}
 
 /-- Translating the datum by `(g₀, h₀)` amounts to translating the two base points: the translate
 `k.ω (g₀, h₀) Φ` is in `k.raises (g₀ * d) (h₀ * d') B` exactly when `Φ` is in `k.raises d d' B`. -/
-lemma ThetaLift.Kernel.omega_mem_raises_iff {K : Subgroup (Gf (P.E s) n)}
+lemma ThetaLift.Kernel.omega_mem_raises_iff {K : Subgroup (Gf E n)}
     {p : ℕ} [Fact p.Prime] [PadicPlace p] {S : Type*} [AddCommGroup S] [Module ℂ S]
-    (k : Kernel n n' κ e ea K S) {B : ℝ} {Φ : S} {d g₀ : Gf (P.E s) n} {d' h₀ : Gf (P.E s) n'} :
+    (k : Kernel n n' κ e ea K S) {B : ℝ} {Φ : S} {d g₀ : Gf E n} {d' h₀ : Gf E n'} :
     k.ω (g₀, h₀) Φ ∈ k.raises (p := p) (g₀ * d) (h₀ * d') B ↔ Φ ∈ k.raises (p := p) d d' B := by
   -- `ω(g, h) ω(g₀, h₀) = ω(g g₀, h h₀)`, and `(g, h) ↦ (g g₀, h h₀)` is a bijection.
   refine ⟨fun hΦ g h ξ ↦ ?_, fun hΦ g h ξ ↦ ?_⟩

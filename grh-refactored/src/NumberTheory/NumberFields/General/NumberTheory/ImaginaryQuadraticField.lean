@@ -304,20 +304,6 @@ namespace FinPlace
 
 /-! ### Primes above a rational prime -/
 
-open scoped Classical in
-/-- The first finite place in the supplied enumeration lying over the specified rational prime. -/
-noncomputable def firstOverPrime {m : ℕ} (places : Fin m → FinPlace F)
-    (h : ∃ i, (p : 𝓞 F) ∈ (places i).asIdeal) : FinPlace F :=
-  places (Fin.find (fun i ↦ (p : 𝓞 F) ∈ (places i).asIdeal) h)
-
-open scoped Classical in
-omit [NumberField F] hp in
-/-- The selected finite place contains the rational prime. -/
-lemma firstOverPrime_spec {m : ℕ} (places : Fin m → FinPlace F)
-    (h : ∃ i, (p : 𝓞 F) ∈ (places i).asIdeal) :
-    (p : 𝓞 F) ∈ (firstOverPrime F p places h).asIdeal :=
-  Fin.find_spec h
-
 /-- Every rational prime `p` lies in some finite place of the number field `F`.
 An enumeration of candidate places allows the computation `firstOverPrime`. -/
 lemma exists_natCast_mem : ∃ w : FinPlace F, (p : 𝓞 F) ∈ w.asIdeal := by

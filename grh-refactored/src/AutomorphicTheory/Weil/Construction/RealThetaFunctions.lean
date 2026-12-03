@@ -72,15 +72,6 @@ lemma dataInner_integrated :
     (h_product Fock.vacVector Fock.vacVector).trans (by rw [h_vac, one_mul])
   rw [h_product, h_proj]
 
-/-- If v ⊗ f = 0 for v in the Fock space and f in 𝒮(V) with Pf ≠ 0, then v = 0. Here
-v ⊗ f = ∫ v(y) ϱ(y) f dy over real vectors y and P is the real vacuum projection. -/
-lemma eq_zero_of_integrated_eq_zero (hf : V.projReal f ≠ 0) (h_zero : V.integrated v f = 0) :
-    v = 0 := by
-  have h_norm : fockInner v v * V.dataInner (V.projReal f) (V.projReal f) = 0 := by
-    rw [← dataInner_integrated, h_zero, map_zero]
-  exact IsVacuum.eq_zero_of_modelInner_self
-    ((mul_eq_zero_iff_right fun h_self ↦ hf (V.eq_zero_of_dataInner_self h_self)).1 h_norm)
-
 /-- For `v` in the Fock space and `f` in 𝒮(V), `θ(v ⊗ f) = ∫ v(y) f(realVec y) dy`, where
 `v ⊗ f = ∫ v(y) ϱ(y)f dy` is `UnitaryGroups.Space.integrated` and `f(x) = θ(ϱ(x)f)`. Here `y` runs over
 complex vectors indexed by (infinite place, coordinate) with the measure

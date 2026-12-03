@@ -378,6 +378,35 @@ lemma isEquivariant_sourceFn (hs : Odd s) (t : (WeylIndex X κ → ℂ) →ₗ[�
       Y.leviPart_eq_one_iff.mpr (Y.mem_unipotent.mpr fun b a h_lt ↦ hu b a (by omega))
     rw [sourceFn, h_mul, map_mul, h_levi, map_one, inv_one, mul_one, one_mul, mul_assoc, sourceFn]
 
+
+variable {Y} in
+/-- On an odd string the Bessel function is determined by the embedded
+definite block. Its value is the character of the unipotent factor times
+its value on that block. -/
+lemma IsEquivariant.apply_eq_unipotentChar_mul_inclX {W : Y.besselGroup → ℂ}
+    (hW : Y.IsEquivariant W) (hs : Odd s) (r : Y.besselGroup) :
+    W r = Y.unipotentChar (Y.besselUnipotentFactor r) *
+      W ⟨Y.inclX (Y.besselProj r), Y.inclX_mem_besselGroup _⟩ := by
+  let u := Y.besselUnipotentFactor r
+  let a := Y.besselProj r
+  have hu : u ∈ Y.unipotent := Y.besselUnipotentFactor_mem r
+  let u' : Y.besselGroup := ⟨u, Y.unipotent_le_besselGroup hu⟩
+  let a' : Y.besselGroup := ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩
+  have h_product : u' * a' = r := Subtype.ext (Y.besselUnipotentFactor_mul_inclX r)
+  calc
+    W r = W (u' * a') := congrArg W h_product.symm
+    _ = _ := hW.unipotent_mul u' (Y.hasDegreeGe_two_of_odd hs hu) a'
+
+variable {Y} in
+/-- An equivariant Bessel function on an odd string vanishes if its
+restriction to the embedded definite block vanishes. -/
+lemma IsEquivariant.eq_zero_of_inclX {W : Y.besselGroup → ℂ}
+    (hW : Y.IsEquivariant W) (hs : Odd s)
+    (h₀ : ∀ a : G E (1 : X → ℤˣ), W ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩ = 0) :
+    W = 0 := by
+  funext r
+  simp only [hW.apply_eq_unipotentChar_mul_inclX hs r, h₀, mul_zero, Pi.zero_apply]
+
 variable {Y t φ} in
 /-- Let the grading `Y` of `V` have a string of odd length `s`, so that `U = U^{≥2}`. A
 `ψ_U`-equivariant function `W` on `R(𝔸)` that agrees on `H` with `algFormCoeff 1 t φ`, the values
@@ -387,15 +416,8 @@ lemma IsEquivariant.eq_sourceFn {W : Y.besselGroup → ℂ} (hW : Y.IsEquivarian
       W ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩ = algFormCoeff 1 t φ a) :
     W = Y.sourceFn t φ := by
   funext r
-  let u := Y.besselUnipotentFactor r
-  let a := Y.besselProj r
-  have hu : u ∈ Y.unipotent := Y.besselUnipotentFactor_mem r
-  have hr : r = ⟨u * Y.inclX a, mul_mem (Y.unipotent_le_besselGroup hu) (Y.inclX_mem_besselGroup a)⟩ :=
-    Subtype.ext (Y.besselUnipotentFactor_mul_inclX r).symm
-  rw [hr]
-  rw [Y.sourceFn_mul t φ hu, ← h_levi]
-  exact hW.unipotent_mul ⟨u, Y.unipotent_le_besselGroup hu⟩ (Y.hasDegreeGe_two_of_odd hs hu)
-    ⟨Y.inclX a, Y.inclX_mem_besselGroup a⟩
+  simpa only [h_levi, sourceFn, leviPart, besselUnipotentFactor] using
+    hW.apply_eq_unipotentChar_mul_inclX hs r
 
 /-- The group `R(F_∞)` of real points of `R`. -/
 def besselReal : Subgroup (GInf E ε) := Y.besselGroup.comap (MonoidHom.inl (GInf E ε) (Gf E ι))

@@ -6,6 +6,7 @@ public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuatio
 public import New.Setting.Data
 public import KeyTheorems.GoodTwists.Ribet.RelationsGraph
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts -- shake: keep
+public import KeyTheorems.GoodTwists.Selmer.LocalRelations
 
 /-!
 # Crystalline relations and local embeddings
@@ -181,7 +182,7 @@ def crysCocyclesAt : Submodule O (decompGroup Gal(Ω/E) (placeOver v.val) → n 
 some v above p, extended by zero from the decomposition group to relations on functions on
 Gal(Ω/E). -/
 def crysRelations : Set (Gal(Ω/E) →₀ Matrix n n O) :=
-  ⋃ v : placesDividing E p, Finsupp.mapDomain Subtype.val '' relationsOn (crysCocyclesAt v u)
+  localCocycleRelations (fun v : placesDividing E p ↦ crysCocyclesAt v u)
 
 /-- The crystalline colength of the summand `u` modulo `p ^ M`, with respect to a family `w` of
 matrix representations of Gal(Ω/E): the length of the module of cocycles for `u` with values in
@@ -202,9 +203,7 @@ lemma obeying_crysRelations (u : Gal(Ω/E) →* Matrix n n O) {a : ↑O} :
     obeying (crysRelations u) (QuotSpan a) =
       ⨅ v : placesDividing E p, (obeying (relationsOn (crysCocyclesAt v u)) (QuotSpan a)).comap
         (LinearMap.funLeft O (n → QuotSpan a) (↑)) := by
-  ext c
-  -- A relation pushed forward by `Finsupp.mapDomain` is evaluated on the restriction of `c`.
-  simp [crysRelations, obeying, forall_comm (α := _ →₀ _), LinearMap.funLeft, Function.comp_def]
+  exact obeying_localCocycleRelations _ _
 
 end CrystallineConditions
 

@@ -1,6 +1,9 @@
 module
 
-public import New.LowerBound.ComparisonOperators.SparseThetaSums
+public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.SparseThetaSums
+public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.ModelFunction
+public import AutomorphicTheory.ThetaLift.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
+public import New.LowerBound.ComparisonGeometry.ComparisonData
 
 /-!
 ## Integrals of holomorphic discrete series coefficients and isolation
@@ -32,7 +35,7 @@ section Isolation
 open MeasureTheory Matrix Norms.L2Operator Finset Fintype AddCircle NumberField
 
 namespace New.Rows
-open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
+open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
 /-- A point of the archimedean unitary group has operator norm at least `1` at every place, so the
 largest of these norms is at least `1`. -/

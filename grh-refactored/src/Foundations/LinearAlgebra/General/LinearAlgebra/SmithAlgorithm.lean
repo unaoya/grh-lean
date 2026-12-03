@@ -76,28 +76,6 @@ private lemma smithPatch_entry {e : R} (he : e * e = e)
     zero_mul, zero_add, add_zero]
   ring
 
-/-- The explicit patch supplies the original directedness of the pivot spans. -/
-lemma directed_smithPatch (split : ValuationPairOps R) (y : Matrix n n A) (p : n) :
-    Directed (· ≤ ·) fun c : GL n R × GL n R ↦
-      R ∙ ((c.1.map R.subtype).val * y * (c.2.map R.subtype).val) p p := by
-  rintro ⟨a, a'⟩ ⟨b, b'⟩
-  let x := ((a.map R.subtype).val * y * (a'.map R.subtype).val) p p
-  let z := ((b.map R.subtype).val * y * (b'.map R.subtype).val) p p
-  let s := split x z
-  refine ⟨(smithPatch s.idem a b, smithPatch s.idem a' b'), ?_, ?_⟩
-  · change R ∙ x ≤ R ∙ _
-    rw [smithPatch_entry (e := s.e) s.idem]
-    exact (Submodule.span_singleton_le_iff_mem _ _).2
-      (Submodule.mem_span_singleton.2 ⟨s.x, by
-        change (s.x : A) * (x - (s.e : A) * (x - z)) = x
-        exact (mul_comm _ _).trans s.left_eq.symm⟩)
-  · change R ∙ z ≤ R ∙ _
-    rw [smithPatch_entry (e := s.e) s.idem]
-    exact (Submodule.span_singleton_le_iff_mem _ _).2
-      (Submodule.mem_span_singleton.2 ⟨s.z, by
-        change (s.z : A) * (x - (s.e : A) * (x - z)) = z
-        exact (mul_comm _ _).trans s.right_eq.symm⟩)
-
 /-- The transformed pivot is the switched generator. -/
 private lemma smithPivotStep_pivot (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
     (q : SmithPivot n R) (ij : n × n) :
@@ -314,29 +292,6 @@ lemma smithAssemble_spec {m : ℕ} (M : Matrix (Fin (m + 1)) (Fin (m + 1)) A)
   smithAssembleOfEquiv_spec (smithIndex m) M w f
     (by simpa only [smithIndex_left] using hw) ht
 
-/-- The block assembly supplies the old assembly conclusion for a pivot at any index. -/
-lemma exists_smithAssemble {M : Matrix n n A} {p : n} {w : n → n → R}
-    (hw : ∀ i j, (w i j : A) * M p p = M i j)
-    {k l : GL {i : n // i ≠ p} R} {d : {i : n // i ≠ p} → A}
-    (ht : (M - of fun i : n ↦ w i p • M p).toBlock (· ≠ p) (· ≠ p) =
-      (k.map R.subtype).val * diagonal d * (l.map R.subtype).val) :
-    ∃ (lower upper : GL n R) (D : n → A),
-      M = (lower.map R.subtype).val * diagonal D * (upper.map R.subtype).val := by
-  let e : PUnit.{1} ⊕ {i : n // i ≠ p} ≃ n :=
-    ((Equiv.sumComm PUnit.{1} {i : n // i ≠ p}).trans
-      (Equiv.optionEquivSumPUnit {i : n // i ≠ p}).symm).trans (Equiv.optionSubtypeNe p)
-  let f : SmithFactors {i : n // i ≠ p} R A := ⟨k, l, d⟩
-  let result := smithAssembleOfEquiv e M w f
-  have hp : e (.inl PUnit.unit) = p := by simp [e]
-  have hi (i : {i : n // i ≠ p}) : e (.inr i) = i.val := by simp [e]
-  have ht' : smithTailOfEquiv e M w = f.product := by
-    change smithTailOfEquiv e M w = (k.map R.subtype).val * diagonal d * (l.map R.subtype).val
-    rw [← ht]
-    ext i j
-    simp [smithTailOfEquiv, hp, hi, Matrix.toBlock, Subring.smul_def]
-  exact ⟨result.left, result.right, result.diag, smithAssembleOfEquiv_spec e M w f
-    (by simpa only [hp] using hw) ht'⟩
-
 /-- Compute a Smith diagonal factorization by recursion on the size. -/
 def smithFin (split : ValuationPairOps R) : (m : ℕ) →
     Matrix (Fin m) (Fin m) A → SmithFactors (Fin m) R A
@@ -394,24 +349,5 @@ only within the existence proof. -/
 lemma exists_smith (split : ValuationPairOps R) (y : Matrix n n A) :
     ∃ᵉ (k ∈ intGL n R) (k' ∈ intGL n R) (d : n → A), y = k.val * diagonal d * k'.val :=
   Trunc.induction_on (Fintype.truncEquivFin n) (fun e ↦ split.exists_smithOfEquiv e.symm y)
-
-/-- The legacy pivot existence conclusion, for any enumeration of all entries. -/
-lemma exists_smithPivotOfOrder (split : ValuationPairOps R) (y : Matrix n n A) (p : n)
-    (entries : List (n × n)) (h : ∀ ij, ij ∈ entries) :
-    ∃ a b : GL n R, ∀ i j : n, ∃ w : R,
-      w * ((a.map R.subtype).val * y * (b.map R.subtype).val) p p =
-        ((a.map R.subtype).val * y * (b.map R.subtype).val) i j :=
-  let q := split.smithPivotOfOrder y p entries
-  ⟨q.left, q.right, fun i j ↦ ⟨q.coeff i j, split.smithPivotOfOrder_spec y p entries h i j⟩⟩
-
-/-- Under the coefficient operation, the pivot existence theorem requires no particular order.
-The list representative is eliminated only into the existential proposition. -/
-lemma exists_smithPivot (split : ValuationPairOps R) (y : Matrix n n A) (p : n) :
-    ∃ a b : GL n R, ∀ i j : n, ∃ w : R,
-      w * ((a.map R.subtype).val * y * (b.map R.subtype).val) p p =
-        ((a.map R.subtype).val * y * (b.map R.subtype).val) i j := by
-  refine Trunc.induction_on (Fintype.truncEquivFin (n × n)) fun e ↦ ?_
-  exact split.exists_smithPivotOfOrder y p ((List.finRange _).map e.symm)
-    (fun ij ↦ List.mem_map.2 ⟨e ij, by simp, e.symm_apply_apply ij⟩)
 
 end MatrixAlgebra.ValuationPairOps

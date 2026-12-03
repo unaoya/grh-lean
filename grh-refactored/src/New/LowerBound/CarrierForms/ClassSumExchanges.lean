@@ -2,6 +2,7 @@ module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
+public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
 public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation
@@ -532,14 +533,14 @@ negative columns. For complex matrices `η_{τ k}` with `2m` rows, `signedBlockD
 power of the determinant of the negative block and of the `det (η_{τ k} y_τ)`, with `y_τ` the
 positive block. The choice `i` consists of a class of `U(W♭)` and lists `i.rows τ k` of `2m` row
 indices, `k < D.reducedHalfGap`. The matrices `constantRows` have as rows either basis vectors of
-`W_j` and the padding, or the rows `i.rows τ k` of `D.shortRows i`, an invertible matrix over `E`
-with small rows in the lattice of the class, read at `τ` by the embedding `Φ τ`. For them
+`W_j` and the padding, or the selected rows `i.rows τ k` of the supplied matrix `Y` over `E`,
+read at `τ` by the embedding `Φ τ`. For these rows
 `signedBlockDeterminantPoly` involves only the rows of `W'`: it is `paddedMinorProd j`, a product of minors in the
 rows of `W_j` and the padding, times the determinants `pairedDetProd` in the rows of `W♭`. The maps
 `renameRowsCols` place each factor in its block of rows. -/
-lemma matchedPoly_constantRows (bases : D.ShortRowBases) (i : D.RowChoice) :
-    signedBlockDeterminantPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i (D.shortRows (bases := bases) i)) =
-      renameRowsCols inr id (carrierTracePolynomial j bases i) := by
+lemma matchedPoly_constantRows (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) :
+    signedBlockDeterminantPoly (.refl (Fin (2 * D.m) ⊕ Fin D.m)) (signOrder j) (constantRows j i Y) =
+      renameRowsCols inr id (carrierTracePolynomial j i Y) := by
   simp [signOrder, signedBlockDeterminantPoly, carrierTracePolynomial, carrierClassMinorProduct,
     pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
     prod_sigma,
@@ -577,7 +578,7 @@ lemma integral_carrierForm_mul_eq_card_mul_traceDatumCarrierPeriod (bases : D.Sh
     ∫ x : UnitaryGroups.G D.E (1 ⊕ᵥ -1), carrierForm D.E D.m x *
       modKernel (signedSpace D.E (1 ⊕ᵥ -1)) (enlargedSpace j) (upsilonU1 ^ D.m) (carrierChar j)
         (D.twistModulus ϑ 2) (invariantTraceChar ϑ j i.matrix)
-        (carrierTracePolynomial j bases i.rowChoice)
+        (carrierTracePolynomial j i.rowChoice (D.shortRows (bases := bases) i.rowChoice))
         x (enlargedPoint j i g) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure =
       card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) * traceDatumCarrierPeriod (bases := bases) j i g := by
   obtain ⟨h_rapid, h_level⟩ :=
@@ -713,10 +714,11 @@ lemma stdClassSum_thirdExchangeKernel_productDatum (bases : D.ShortRowBases) {a 
   have h_sign : ((1 : D.CarrierIndex → ℤˣ) ⊕ᵥ (padSigns j ⊕ᵥ 1)) ∘ regroupEquiv j =
       D.signsW j ⊕ᵥ (-1 ⊕ᵥ 1) := by
     ext1 (_ | _ | _ | _ | _) <;> rfl
-  -- `erw` is needed: the kernels are stated on index types that agree only after unfolding
-  erw [← modKernel_reindex (regroupEquiv ..).symm h_sign (.refl _) rfl,
-    ← map_sum ((modKernelBilin ..) _), modKernelBilin_apply]
-  -- compare the two kernels argument by argument
+  -- Relabel the first space before using linearity in the polynomial on the second side.
+  refine (modKernel_reindex (regroupEquiv j).symm h_sign (.refl _) rfl _ _ _ _).symm.trans ?_
+  simp only [← modKernelBilin_apply, ← map_sum]
+  simp only [modKernelBilin_apply]
+  -- Compare the two kernels argument by argument.
   congr! 1
   · -- the first spaces
     ext1

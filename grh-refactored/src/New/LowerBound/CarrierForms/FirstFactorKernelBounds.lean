@@ -44,10 +44,8 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
               (rexp D.x₁ * Fintype.card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) *
                 √((H : ℝ) ^ 2 * (D.M ^ 9) ^ ((12 * D.m + 1) * q)))))) ^ 2 ≤
       rexp (D.f * D.m * D.b * D.logB ^ 2) := by
-  -- With M = `D.M` and R the residue ring of `D.untwistedModulus 2`: both class numbers are at
-  -- most exp(x²⁹) since both levels are maximal, H ≤ n³ⁿ ≤ M³ⁿ, |GL(R)| ≤ |R|^{(3m)²}, and |R| ≤ (M²)^{2e} with
-  -- e = `Core.numInfPlaces D.E`. The logarithm of the product is then the left side of `h_scale`,
-  -- and with n ≤ (10 m + 1) q the scale inequalities of the data put it below f m b log² b.
+  -- The scales bound the logarithm of the product after the class-number, residue-ring,
+  -- and denominator estimates are applied.
   have h_scale :
       4 * log D.chosenGroupOrder +
         2 * (D.x ^ 29 + (D.x ^ 29 + (D.x₁ + D.x₁ +
@@ -62,14 +60,20 @@ lemma firstFactorSize_sq_le_exp {q n : ℕ} {H : ℤ}
       Nat.card (StdClasses (stdLevel D.E l)) ≤ exp (D.x ^ 29) := by
     simpa using D.card_stdClasses_le_exp_mul_log (K := stdLevel D.E l) 1
       (by omega) principalLevel_le_stdLevel
-  grw [h_classes h_carrier, h_classes h_fin]
-  grw [H_le, hn_le_M, card_eq_nat_card, card_GL_le,
-    Modulus.card_residueRing_le (levelModulus_ideal_le normQ_mul_M_pow_mem_modulus),
-    ← le_exp_of_log_le]
+  have h_denominator : H ≤ ((D.M : ℤ) ^ n) ^ 3 := H_le.trans (by
+    exact_mod_cast Nat.pow_le_pow_left (Nat.pow_le_pow_left hn_le_M n) 3)
+  have h_residue : Nat.card (D.untwistedModulus 2).ResidueRing ≤
+      (D.M ^ 2) ^ (2 * Core.numInfPlaces D.E) :=
+    Modulus.card_residueRing_le (D.ideal_untwistedModulus_eq_span.ge
+      (by simp [← piM_mul_star, Ideal.mem_span_singleton])) (NeZero.pos _)
+  have h_group : Fintype.card (GL D.CarrierIndex (D.untwistedModulus 2).ResidueRing) ≤
+      ((D.M ^ 2) ^ (2 * Core.numInfPlaces D.E)) ^ Fintype.card D.CarrierIndex ^ 2 := by
+    rw [card_eq_nat_card]
+    exact (card_GL_le _).trans (Nat.pow_le_pow_left h_residue _)
+  grw [h_classes h_carrier, h_classes h_fin, h_denominator, h_group, ← le_exp_of_log_le]
   -- The goals left are the inequality of logarithms, which is `h_scale`, and positivity conditions.
-  all_goals simp [log_mul, ne, log_sqrt, pos, sqrt_eq_zero', ← pow_mul,
-    toAutChar_one_and_toTwist_one_and_Q_one]
-  exact h_scale
+  all_goals simp [log_mul, ne, log_sqrt, pos, sqrt_eq_zero', ← pow_mul]
+  simpa only [mul_assoc] using h_scale
 
 /-- For rational rows `Y` belonging to the lattice of a finite adelic point `g`, the entries of
 `Y * γᵀ` are `p`-integral if the translate `γ g` is integral above `p`. -/

@@ -46,7 +46,7 @@ lemma mem_levelX {P : Parameters} (D : Data P) {j : ℕ} {k : Gf D.E (D.X j)} :
       (k.val.val - 1) (Sum.inr ()) b ∈ Ô D.E ∙ algebraMap (𝓞 D.E) (𝔸f D.E) D.piN ↔
         ∀ w ∈ D.piNPlaces, v (((k.atPlace w).val - 1) (Sum.inr ()) b) ≤ WithZero.exp (-1) := by
     rw [sub_one_mem_span_iff_atPlace h_int]
-    simp +contextual only [D.mem_piNPlaces, D.intValuation_piN]
+    simp +contextual only [piNPlaces, mem_placesDividingLevelGenerator, D.intValuation_piN]
   rw [h_cong, forall_congr' h_entry]
   tauto
 

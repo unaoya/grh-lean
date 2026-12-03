@@ -1,6 +1,10 @@
 module
 
+public import AutomorphicTheory.ThetaLift.Grid.NodeLevelIndex
+public import AutomorphicTheory.ThetaLift.Grid.PeriodFactors
+
 public import New.LowerBound.AuxiliaryForms.LastPathClassSums
+public import Representations.FiniteGL.FiniteRingCounts
 
 /-!
 # The branching pairing and the periods on the last path
@@ -17,14 +21,11 @@ last path, which consists of the edges between the nodes `(z, j, m)`, `j ≤ m`.
 
 ## Main definitions and results
 
-* `New.Exchange.IsBranchingPairing`: an integer matrix whose pairing is equivariant for block
+* `AutomorphicForm.IsBranchingPairing`: an integer matrix whose pairing is equivariant for block
   matrices, is bounded, and computes the period of two algebraic forms over the smaller definite
   group as a constant times the integral of the pairing of their values at finite points.
-* `New.Exchange.branchingPairingMatrix`: the branching matrix of `SchurModule.branchingMatrix` followed
+* `AutomorphicForm.branchingPairingMatrix`: the branching matrix of `SchurModule.branchingMatrix` followed
   by the normalized duality of `AutomorphicForm.dualPairingMatrix`.
-* `New.Data.lastPathPeriodTermCount`: for a path datum, `Ξ` is a sum of a controlled
-  number of terms, each with the bound that holds for the pairings of the vectors reached by the
-  lifts.
 * `New.Data.gridPeriodsProportionalTo_lastPathPeriod`: every period on the last path is a constant times `Ξ`
   divided by the index of the level `J(𝔪₀)` on `Y_m`, which differs from the index of `J(𝔪)` by a
   constant factor.
@@ -68,36 +69,26 @@ open Space Fintype Modulus
 
 variable {P : Parameters} (D : Data P)
 
-/-- The harmonic lift coefficient for one edge of the last path. -/
-noncomputable def lastPathHarmonicCoeff (D : Data P) (z : Bool) (j : ℕ) : ℂ :=
-  harmonicThetaLiftCoeff (D.lastPathColumns z) (D.lastPathDetExp z (j + 1))
-    (D.gridWeight z j (D.LastPathIndex z (j + 1))) (-D.gridParam z 0 j D.m)
-    (-D.gridParam z 0 (j + 1) D.m) (1 * P.jetScale D.towerExp)
-
-/-- The normalization of the vacuum datum at one edge. -/
-noncomputable def lastPathVacuumScale (D : Data P) (z : Bool) (j : ℕ) : ℂ :=
-  P.vacuumScale D.towerExp ^ card (D.LastPathIndex z (j + 1) × D.LastPathIndex z j)
-
-/-- The product of the normalized harmonic coefficients of the first `j` last-path edges. -/
-noncomputable def lastPathLiftCoeff (D : Data P) (z : Bool) : ℕ → ℂ
-  | 0 => 1
-  | j + 1 => D.lastPathHarmonicCoeff z j * D.lastPathLiftCoeff z j /
-      D.lastPathVacuumScale z j / D.levelIndex 1 z (j + 1) D.m
-
 /-- Let `D` be admissible data with `m = D.m` lifts, let `z` be a half of the last path, through
 the nodes `(z, i, m)`, and let `j ≤ m`. Here `GridPath.row m j` is the path along the first `j`
 edges of this half, from the node `(z, 0, m)` to `(z, j, m)`, and its map `formMap` is the composite
 of the theta lifts along these edges, for the data given by a tuple `S` of matrices on the
-edges. The coefficient is `lastPathLiftCoeff`. For every twist `ϑ`, tuple `S` and form `F` at
+edges. The coefficient is `ThetaLift.lastPathLiftCoeff`. For every twist `ϑ`, tuple `S` and form `F` at
 `(z, 0, m)`, the function of the lifted form is that given by `ofAlgForm` from that coefficient times the ratio
 of the two level indices (`levelIndex`), times the algebraic chain of lifts
 `lastPathChain S z j F`. -/
 theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j : ℕ}
     (hj : j ≤ D.m) :
-    ∀ (ϑ : D.MFoldTwist) (S : EdgeTuple ϑ) (F : D.GridForm z 0 D.m),
+    ∀ (ϑ : D.MFoldTwist) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (F : D.GridForm z 0 D.m),
       ((GridPath.row D.m j).formMap S z F).val =
         ofAlgForm (-D.gridParam z 0 j D.m) (D.gridSigns z 0 j D.m)
-          ((D.lastPathLiftCoeff z j * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) • lastPathChain S z j F) := by
+          ((ThetaLift.lastPathLiftCoeff (D.LastPathIndex z) (P.vacuumScale D.towerExp)
+            (fun i ↦ harmonicThetaLiftCoeff (D.lastPathColumns z) (D.lastPathDetExp z (i + 1))
+              (D.gridWeight z i (D.LastPathIndex z (i + 1))) (-D.gridParam z 0 i D.m)
+              (-D.gridParam z 0 (i + 1) D.m) (1 * P.jetScale D.towerExp))
+            (fun i ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle (D := D) 1 true)
+              (z, i, D.m)) j * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) •
+            lastPathChain S z j F) := by
   -- Each edge multiplies the lift by a constant over the index of the level at its lower end, and
   -- the index at its upper end does not depend on `ϑ`.
   induction j with
@@ -107,19 +98,24 @@ theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j :
     suffices h_form :
         F.val = ofAlgForm (-D.gridParam z 0 0 D.m) (D.gridSigns z 0 0 D.m)
           (lastPathChain S z 0 F) by
-      simpa [lastPathLiftCoeff, GridPath.row, GridPath.formMap, Subgroup.index_ne_zero_of_finite] using h_form
-    -- By definition `lastPathChain S z 0 F` is the algebraic form of `F`.
+      simpa [ThetaLift.lastPathLiftCoeff, GridPath.row, GridPath.formMap, ThetaLift.gridPathFormMap, Subgroup.index_ne_zero_of_finite] using h_form
+    rw [lastPathChain_zero]
     exact (ofAlgForm_toAlgForm (D.isHCParam_lastPathColumns z hj) F).symm
   | succ j ih =>
     have hj_le : j ≤ D.m := Nat.le_of_succ_le hj
-    let c := D.lastPathLiftCoeff z j
+    let harmonicCoeff (i : ℕ) := harmonicThetaLiftCoeff (D.lastPathColumns z) (D.lastPathDetExp z (i + 1))
+      (D.gridWeight z i (D.LastPathIndex z (i + 1))) (-D.gridParam z 0 i D.m)
+      (-D.gridParam z 0 (i + 1) D.m) (1 * P.jetScale D.towerExp)
+    let c := ThetaLift.lastPathLiftCoeff (D.LastPathIndex z) (P.vacuumScale D.towerExp) harmonicCoeff
+      (fun i ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle (D := D) 1 true) (z, i, D.m)) j
     have hc := ih hj_le
-    let β := D.lastPathHarmonicCoeff z j
+    let β := harmonicCoeff j
     have hβ := lift_ofAlgForm_eq_smul
       (D.isHCParam_lastPathColumns z hj_le) (D.isHCParam_lastPathColumns z hj)
       (D.isLiftWeight_lastPathColumns z j) (c := 1 * P.jetScale D.towerExp) (by simp)
-    -- `s` is the factor of the vacuum in `lastPathEdgeDatum`.
-    let s := D.lastPathVacuumScale z j
+    -- `s` is the factor of the vacuum in `gridEdgeVacuumDatum`.
+    let s := ThetaLift.edgeVacuumScale (P.vacuumScale D.towerExp)
+      (D.LastPathIndex z j) (D.LastPathIndex z (j + 1))
     intro ϑ S F
     change ((GridPath.row D.m (j + 1)).formMap S z F).val =
       ofAlgForm (-D.gridParam z 0 (j + 1) D.m) (D.gridSigns z 0 (j + 1) D.m)
@@ -131,6 +127,7 @@ theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j :
         (gridModulus ϑ) (Pi.single (S (rowEdge z j D.m)) 1)
     let T : D.LastPathForm z j →ₗ[ℂ] D.LastPathForm z (j + 1) := (lastPathKernel ϑ z j).lift f
     have h_chain : lastPathChain S z (j + 1) F = s • T (lastPathChain S z j F) := by
+      rw [lastPathChain_succ]
       change (lastPathKernel ϑ z j).lift (s • f) (lastPathChain S z j F) =
         s • T (lastPathChain S z j F)
       rw [map_smul, LinearMap.smul_apply]
@@ -138,7 +135,7 @@ theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j :
     -- of the level, times the algebraic lift.
     have h_edge (y : D.GridForm z j D.m) (φ : D.LastPathForm z j)
         (hy : y.val = ofAlgForm (-D.gridParam z 0 j D.m) (D.gridSigns z 0 j D.m) φ) :
-        (liftMove (S (rowEdge z j D.m)) y).val = (β / stdLevelIndex (lastPathLevel ϑ z j)) •
+        (liftMove (S (rowEdge z j D.m)) y).val = (β / stdLevelIndex (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))) •
           ofAlgForm (-D.gridParam z 0 (j + 1) D.m) (D.gridSigns z 0 (j + 1) D.m) (T φ) := by
       refine ((isEdgeFamily_grid_succ_left id hj le_rfl).isArrow_modDatum.1.coe_formLift y).trans ?_
       rw [hy, gridHarmonic, D.gridWeight_eq_lastPathDetExp z j]
@@ -146,56 +143,92 @@ theorem gridPathMap_eq_ofAlgForm_smul_lastPathChain (D : Data P) (z : Bool) {j :
       refine isStd_gridSpace_last.std_induction ?_
       refine isStd_gridSpace_last.std_induction ?_
       exact hβ (gridChar_hasWeight_lastPathDetExp ϑ z j)
-        (gridChar_hasWeight ϑ z j (D.LastPathIndex z (j + 1))) (lastPathLevel ϑ z j) f φ
+        (gridChar_hasWeight ϑ z j (D.LastPathIndex z (j + 1))) (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m)) f φ
     -- Compare the constants.
-    have h_lower : (stdLevelIndex (lastPathLevel ϑ z j) : ℂ) = levelIndex ϑ z j D.m :=
+    have h_lower : (stdLevelIndex (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m)) : ℂ) = levelIndex ϑ z j D.m :=
       congrArg Nat.cast stdLevelIndex_levelOfSubgroup
-    have h_upper : levelIndex ϑ z (j + 1) D.m = D.levelIndex 1 z (j + 1) D.m := by
-      rw [levelIndex_eq_card_GL_untwisted (.inr j.succ_ne_zero),
-        levelIndex_eq_card_GL_untwisted (.inr j.succ_ne_zero)]
+    have h_upper : levelIndex ϑ z (j + 1) D.m = D.levelIndex 1 z (j + 1) D.m :=
+      congrArg Nat.cast <| index_gridNodeResidueLevel_eq_of_same_target (ι := D.NodeIndex)
+        (gridModulus_ideal_le_triangleModulus_ideal ϑ true)
+        (gridModulus_ideal_le_triangleModulus_ideal 1 true) (.inr j.succ_ne_zero)
     have h_const : β / levelIndex ϑ z j D.m * (c * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) =
         β * c / s / D.levelIndex 1 z (j + 1) D.m * levelIndex ϑ z (j + 1) D.m /
           levelIndex ϑ z 0 D.m * s := by
-      have hs : s ≠ 0 := by simp [s, lastPathVacuumScale]
+      have hs : s ≠ 0 := by simp [s, ThetaLift.edgeVacuumScale]
       have h_index (ϑ' : D.MFoldTwist) (i : ℕ) : levelIndex ϑ' z i D.m ≠ 0 :=
         Nat.cast_ne_zero.2 Subgroup.index_ne_zero_of_finite
       rw [h_upper]
       field_simp [h_index]
     calc ((GridPath.row D.m (j + 1)).formMap S z F).val
         = (liftMove (S (rowEdge z j D.m)) ((GridPath.row D.m j).formMap S z F)).val := rfl
-      _ = (β / stdLevelIndex (lastPathLevel ϑ z j)) •
+      _ = (β / stdLevelIndex (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (z, j, D.m))) •
             ofAlgForm (-D.gridParam z 0 (j + 1) D.m) (D.gridSigns z 0 (j + 1) D.m)
               (T ((c * levelIndex ϑ z j D.m / levelIndex ϑ z 0 D.m) • lastPathChain S z j F)) :=
           h_edge _ _ (hc ϑ S F)
       _ = _ := by
           rw [h_lower, h_chain, map_smul T, map_smul, smul_smul, h_const, smul_smul, map_smul]
 
-/-- The period factor for the last path at a real point, including the two lift coefficients
-and the level index ratio. -/
-def lastPathProportionalFactor (g : GInf D.E (D.gridSigns true 0 D.m D.m)) : ℂ :=
-  D.lastPathPeriodFactor g * (∏ z : Bool, D.lastPathLiftCoeff z D.m) *
-    D.levelIndex 1 true D.m D.m / D.levelIndex 1 true 0 D.m * D.triangleLevelFactor D.m
+/-- The last-path period is the sum of the diagonal periods at the terminal pair of nodes. -/
+lemma gridPeriod_last_apply
+    (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ)
+    (g : GInf D.E (D.gridSigns true 0 D.m D.m)) (x : D.PeriodTriple) :
+    gridPeriod (.last D.m) Ψ g x =
+      ∑ S ∈ gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges,
+        Ψ x.1 S * diagonalPeriodForm x.1 le_rfl g
+          ((GridPath.row D.m D.m).formMap S false x.2.1)
+          ((GridPath.row D.m D.m).formMap S true x.2.2) :=
+  rfl
 
 /-- At a real point the period along the last path is the finite pairing sum, multiplied by
-`lastPathProportionalFactor` and divided by the order of the general linear group at the level. -/
-theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ)
+`ThetaLift.lastPathProportionalFactor` and divided by the order of the general linear group at the level. -/
+theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ)
     (g : GInf D.E (D.gridSigns true 0 D.m D.m)) (x : D.PeriodTriple) :
-    gridPeriod (.last D.m) Ψ g x = D.lastPathProportionalFactor g *
+    gridPeriod (.last D.m) Ψ g x = ThetaLift.lastPathProportionalFactor
+        (D.triangleModulus false 1) (D.gridModulus 1) (D.Y D.m)
+        (gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle 1 true) (true, 0, D.m))
+        (gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle 1 true) (true, D.m, D.m))
+        (branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (D.lastPathColumns true)
+          (D.lastPathDetExp true D.m) (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m)
+          (D.gridSigns_eq_one le_rfl ▸ g))
+        (fun z ↦ ThetaLift.lastPathLiftCoeff (D.LastPathIndex z) (P.vacuumScale D.towerExp)
+          (fun i ↦ harmonicThetaLiftCoeff (D.lastPathColumns z) (D.lastPathDetExp z (i + 1))
+            (D.gridWeight z i (D.LastPathIndex z (i + 1))) (-D.gridParam z 0 i D.m)
+            (-D.gridParam z 0 (i + 1) D.m) (1 * P.jetScale D.towerExp))
+          (fun i ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle (D := D) 1 true)
+            (z, i, D.m)) D.m) *
       (lastPathPeriod (Ψ x.1) (fun z : Bool ↦ z.rec x.2.1 x.2.2) /
         triangleGLCard false x.1 D.m) := by
   obtain ⟨ϑ, y, φ⟩ := x
-  let c (z : Bool) := D.lastPathLiftCoeff z D.m
+  let c (z : Bool) := ThetaLift.lastPathLiftCoeff (D.LastPathIndex z) (P.vacuumScale D.towerExp)
+    (fun i ↦ harmonicThetaLiftCoeff (D.lastPathColumns z) (D.lastPathDetExp z (i + 1))
+      (D.gridWeight z i (D.LastPathIndex z (i + 1))) (-D.gridParam z 0 i D.m)
+      (-D.gridParam z 0 (i + 1) D.m) (1 * P.jetScale D.towerExp))
+    (fun i ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle (D := D) 1 true) (z, i, D.m)) D.m
   have hc (z : Bool) := D.gridPathMap_eq_ofAlgForm_smul_lastPathChain z le_rfl
-  let β := D.lastPathPeriodFactor g
-  have hβ := D.integral_eq_lastPathPairing g
-  let κ := D.triangleLevelFactor D.m
-  have hκ := D.triangleGLCard_eq_mul_levelIndex D.m
+  set β := branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (D.lastPathColumns true)
+    (D.lastPathDetExp true D.m) (D.gridParam false 0 D.m D.m) (-D.gridParam true 0 D.m D.m)
+    (D.gridSigns_eq_one le_rfl ▸ g) with h_coefficient
+  have hβ := D.isBranchingPairing_lastPathBranching.integral_eq g
+  let κ := ThetaLift.triangleLevelFactor (D.triangleModulus false 1) (D.gridModulus 1) (D.Y D.m)
+  -- The twist contributes the same factor to the cardinalities of both residue rings.
+  have h_ratio : (card (D.triangleModulus false 1).ResidueRing : ℂ) / card (D.gridModulus 1).ResidueRing =
+      card (D.triangleModulus false ϑ).ResidueRing / (card (D.gridModulus ϑ).ResidueRing : ℂ) := by
+    simp [card_residueRing_twistModulus, triangleTwist, mul_div_mul_right, Finset.prod_eq_zero_iff]
+  have hκ : D.triangleGLCard false ϑ D.m = κ * levelIndex ϑ false 0 D.m := by
+    dsimp only [κ]
+    rw [ThetaLift.triangleLevelFactor, h_ratio, levelIndex,
+      index_gridNodeResidueLevel_firstColumn (ι := D.NodeIndex)
+        (gridModulus_ideal_le_triangleModulus_ideal ϑ true),
+      Nat.card_eq_fintype_card, triangleGLCard_eq_card]
+    exact MatrixAlgebra.card_generalLinearGroup_eq_of_surjective_localRingHom (n := D.Y D.m)
+      (reduceToTriangle ϑ false) (Ideal.Quotient.factor_surjective _)
   let γ : ℂ := β * (∏ z : Bool, c z) * D.levelIndex 1 true D.m D.m / D.levelIndex 1 true 0 D.m
   -- Compare the two sides for each tuple `S`; `I S` is its term of `Ξ` without the factor `Ψ S`.
-  let I (S : EdgeTuple ϑ) : ℂ := classIntegral stdRatPoints (lastPathLevel ϑ false D.m) fun h ↦
-    D.lastPathPairing ((lastPathChain S false D.m y).1 h)
-      ((lastPathChain S true D.m φ).1 (lastPathBlockPoint ϑ h))
-  have h_term (S : EdgeTuple ϑ) :
+  let I (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) : ℂ := classIntegral stdRatPoints (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ) (reduceToTriangle ϑ true) (false, D.m, D.m)) fun h ↦
+    (branchingPairingBilin (D.gridDiagEquiv D.m) (D.lastPathColumns true)
+      (D.lastPathDetExp true D.m) (D.isHCParam_lastPathColumns false le_rfl)) ((lastPathChain S false D.m y).1 h)
+      ((lastPathChain S true D.m φ).1 (branchingFlipPoint (gridModulus ϑ) (D.gridDiagEquiv D.m) D.m h))
+  have h_term (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) :
       diagonalPeriodForm ϑ le_rfl g ((GridPath.row D.m D.m).formMap S false y)
           ((GridPath.row D.m D.m).formMap S true φ) = γ / levelIndex ϑ false 0 D.m * I S := by
     suffices h_integral : ∫ x : UnitaryGroups.G D.E (D.gridSigns false 0 D.m D.m),
@@ -207,34 +240,38 @@ theorem gridPeriod_last_eq_proportionalFactor_mul (Ψ : ∀ ϑ : D.MFoldTwist, E
           ∂(D.gridSpace 0 false D.m D.m).quotMeasure = γ / levelIndex ϑ false 0 D.m * I S by
       rw [diagonalPeriodForm_apply]
       exact h_integral
-    -- `erw`, as the grid spaces at `(m, m)` agree with those of `hc` and `hβ` by definition.
-    erw [hc, hc, hβ _ _ _ _ (lastPathLevel ϑ false D.m)]
+    -- Replace the lift chains by algebraic forms before applying the branching period formula.
+    simp only [hc]
+    erw [hβ _ _ _ _ (gridNodeLevel (ι := D.NodeIndex) (gridModulus ϑ)
+      (reduceToTriangle ϑ true) (false, D.m, D.m))]
+    rw [← h_coefficient]
     -- The index at `Y^m_m` cancels, and those in the grid of the `Ỹ` do not depend on the twist.
-    simp [I, γ, c, lastPathLevel, stdLevelIndex_levelOfSubgroup, levelIndex_eq_card_GL_untwisted,
-      lastPathBlockPoint]
+    have h_upperIndex (a b : ℕ) : levelIndex ϑ true a b = D.levelIndex 1 true a b :=
+      congrArg Nat.cast <| index_gridNodeResidueLevel_eq_of_same_target (ι := D.NodeIndex)
+        (gridModulus_ideal_le_triangleModulus_ideal ϑ true)
+        (gridModulus_ideal_le_triangleModulus_ideal 1 true) (.inl rfl)
+    simp [I, γ, c, gridNodeLevel, stdLevelIndex_levelOfSubgroup, h_upperIndex,
+      branchingFlipPoint, Matrix.mulVec_smul]
     field_simp [Subgroup.index_ne_zero_of_finite]
-    change (β * c true * c false) * I S = (c true * c false * I S) * β
-    rw [mul_assoc β, mul_assoc β, mul_comm β]
   -- The index of the level on `Y_m` and `triangleGLCard` differ by the constant `κ`.
   have h_index : γ / levelIndex ϑ false 0 D.m = γ * κ / triangleGLCard false ϑ D.m := by
     have h_order_ne := triangleGLCard_cast_ne_zero false ϑ D.m
-    have hκ_ne : κ ≠ 0 := left_ne_zero_of_mul (by rwa [← hκ ϑ])
-    rw [hκ ϑ, mul_comm γ κ, mul_div_mul_left _ _ hκ_ne]
+    have hκ_ne : κ ≠ 0 := left_ne_zero_of_mul (by rwa [← hκ])
+    rw [hκ, mul_comm γ κ, mul_div_mul_left _ _ hκ_ne]
   change gridPeriod (.last D.m) Ψ g (ϑ, y, φ) =
     γ * κ * (lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m)
-  delta gridPeriod lastPathPeriod
+  rw [gridPeriod_last_apply]
+  unfold lastPathPeriod
   rw [mul_div_assoc', ← div_mul_eq_mul_div, ← h_index, Finset.mul_sum]
   refine Finset.sum_congr rfl fun S _ ↦ ?_
   rw [mul_left_comm, ← h_term S]
-  -- The period along `TwoGridPath.last` is `diagonalPeriodForm` at `(m, m)` by definition.
-  rfl
 
 /-- The last-path period factors through the finite pairing sum with the explicit real coefficient.
 Formerly `isProportional_lastPathPeriod`. -/
-theorem gridPeriodsProportionalTo_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, EdgeTuple ϑ → ℂ) :
+theorem gridPeriodsProportionalTo_lastPathPeriod (Ψ : ∀ ϑ : D.MFoldTwist, ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex → ℂ) :
     GridPeriodsProportionalTo (.last D.m) Ψ fun ((ϑ, y, φ) : D.PeriodTriple) ↦
       lastPathPeriod (Ψ ϑ) (fun z : Bool ↦ z.rec y φ) / triangleGLCard false ϑ D.m :=
-  fun g ↦ ⟨D.lastPathProportionalFactor g, D.gridPeriod_last_eq_proportionalFactor_mul Ψ g⟩
+  fun g ↦ ⟨_, D.gridPeriod_last_eq_proportionalFactor_mul Ψ g⟩
 
 end LastPathPeriods
 

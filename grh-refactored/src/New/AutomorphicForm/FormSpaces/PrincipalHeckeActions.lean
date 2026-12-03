@@ -5,9 +5,9 @@ public import New.AutomorphicForm.FormSpaces.HeckeAlgebra
 /-!
 # The Hecke action on good forms
 
-The group algebra of the chosen residue groups acts on principal forms through any section of
-reduction. Hecke operators away from the level commute with this action, so they act on the image
-of the good idempotent.
+The group algebra of the chosen residue groups acts on principal forms through the integral
+lift of each residue matrix. Hecke operators away from the level commute with this action,
+so they act on the image of the good idempotent.
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
@@ -19,32 +19,6 @@ noncomputable section
 namespace New
 
 open Submodule MonoidAlgebra Representation Gf Module ComplexOrder
-
-section General
-
-variable {E n : Type} [Field E] [NumberField E] [NumberField.IsCMField E] [Fintype n]
-  [DecidableEq n] {S : Set (FinPlace E)}
-
-/-- On a vector fixed by the kernel of reduction, a group-ring element acts in the same way through
-any section of reduction as through the fixed lift `liftResidue`. The section is only a function. -/
-lemma asAlgebraHom_mapDomain_liftResidue_eq {ι W : Type*} [Finite ι]
-    {w : ι → FinPlace E} [IsConjApart w] [AddCommGroup W] [Module ℂ W]
-    {ρ : Representation ℂ (Gf E n) W}
-    (r : (∀ i : ι, GL n (ResField (w i))) → stdLevel E n)
-    (hr : Function.RightInverse r (stdLevel.reduceFamily w))
-    (x : ℂ[∀ i : ι, GL n (ResField (w i))])
-    (y : levelSpace ρ (levelOf w (⊥ : Subgroup (∀ i : ι, GL n (ResField (w i)))))) :
-    ρ.asAlgebraHom (mapDomain (fun g ↦ (liftResidue g).val) x) y =
-      ρ.asAlgebraHom (mapDomain (fun g ↦ (r g).val) x) y := by
-  induction x using induction_linear with
-  | zero => simp
-  | add x x' hx hx' => simp [mapDomain_add, hx, hx']
-  | single g c =>
-    have h := apply_liftResidue_eq
-      (χ := (1 : (⊥ : Subgroup (∀ i : ι, GL n (ResField (w i)))) →* ℂ)) y (r g) (hr g)
-    simpa using congrArg (c • ·) h
-
-end General
 
 namespace Data
 
@@ -73,17 +47,6 @@ lemma coe_principalRep_asAlgebraHom_apply (x : ℂ[D.chosenGL]) (y : D.Principal
   | zero => simp [liftGroupAlgebra]
   | add x x' hx hx' => simp [liftGroupAlgebra_add, hx, hx']
   | single g c => simp [liftGroupAlgebra, coe_principalRep_apply]
-
-/-- Any section `r` of reduction induces the same group-ring action on principal forms. -/
-lemma coe_principalRep_asAlgebraHom_apply_of_reduction_eq
-    (r : D.chosenGL → stdLevel D.E D.RowIndex)
-    (hr : Function.RightInverse r (stdLevel.reduceFamily D.chosenPlace))
-    (x : ℂ[D.chosenGL]) (y : D.PrincipalForm V) :
-    ((D.principalRep V).asAlgebraHom x y).val =
-      (V.formRep (FormKernel.ofHC D.paramW s)).asAlgebraHom
-        (mapDomain (fun g ↦ (r g).val) x) y := by
-  rw [D.coe_principalRep_asAlgebraHom_apply V]
-  exact asAlgebraHom_mapDomain_liftResidue_eq (w := D.chosenPlace) r hr x y
 
 /-- The integral lift `liftResidue g` of `g : D.chosenGL` normalises the principal level
 `D.chosenLevel`. So in every representation `ρ` of `G_f` it maps `levelSpace ρ D.chosenLevel`, the

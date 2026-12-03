@@ -4,7 +4,8 @@ public import New.YoungDiagram.Grids.CornerCounts
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData
-public import New.LowerBound.ChainDeterminants.SignReversedThetaLifts
+public import AutomorphicTheory.ThetaLift.Weil.OppositeSpaceLifts
+public import New.LowerBound.GridPaths.PathData
 
 /-!
 # Forms at the base of a triangle and the first-edge Rallis formula
@@ -156,28 +157,18 @@ lemma hasLevel_triangleNegEquiv (y : D.triangleBase z) :
 
 end Nodes
 
-/-- Extend an integral point at the start of the first triangle lift by the identity on the
-new block. -/
-def triangleFirstLiftPoint {P : Parameters} (D : Data P) (z : Bool)
-    (u : Gf D.E (D.GridIndex z 0 0)) : Gf D.E (D.GridIndex z 0 (0 + 1)) :=
-  U.blockSumOne (u, 1)
-
-/-- The character factor of the pair consisting of a point and its block extension. -/
-def triangleFirstLiftPointFactor {P : Parameters} (D : Data P) (z : Bool)
-    (ϑ : D.MFoldTwist) (i : ℕ) (u : Gf D.E (D.GridIndex z 0 0)) : ℂ :=
-  pairChar (s := D.gridSigns z i 0 0) (s' := D.gridSigns z i 0 (0 + 1))
-    (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 0))
-    (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1)))
-    ((1, u), (1, D.triangleFirstLiftPoint z u))
-
 /-- Let `i < D.m`, the number of lifts of the data `D`, and let `triangleLift z ϑ i 0` be the theta
 lift, for the twist `ϑ`, from forms at the node `(i, 0)` of the triangle `z` to forms at `(i, 1)`.
 The lift intertwines right translation by an integral point `u` at `(i, 0)` with right translation
-by its block extension at `(i, 1)`, up to the character factor of absolute value `1`. -/
+by its block extension at `(i, 1)`, up to the character factor of absolute value `1`.
+The block extension and its factor are `U.blockSumOne` and `pairChar`, formerly named
+`triangleFirstLiftPoint` and `triangleFirstLiftPointFactor` at this edge. -/
 lemma triangleFirstLiftPoint_spec {P : Parameters} (D : Data P) (z : Bool)
     (ϑ : D.MFoldTwist) (i : ℕ) (hi : i < D.m) (u : stdLevel D.E (D.GridIndex z 0 0)) :
-    let g := D.triangleFirstLiftPoint z u.val;
-    let c := D.triangleFirstLiftPointFactor z ϑ i u.val;
+    let g : Gf D.E (D.GridIndex z 0 (0 + 1)) := U.blockSumOne (u.val, 1);
+    let c := pairChar (s := D.gridSigns z i 0 0) (s' := D.gridSigns z i 0 (0 + 1))
+      (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 0))
+      (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1))) ((1, u.val), (1, g));
     ‖c‖ = 1 ∧ ∀ f : D.TriangleForm z i 0,
       D.triangleRep z i (0 + 1) g (D.triangleLift z ϑ i 0 f) =
         c • D.triangleLift z ϑ i 0 (D.triangleRep z i 0 u.val f) := by
@@ -241,7 +232,12 @@ lemma isSharp_pointDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : D.MFoldT
     (.inr nonempty_modulus_places) x₀ᵀ
     h_left_inv (fun w hw ↦ ?_) (h_norm.trans_ne one_ne_zero)
   -- the character has trivial tame part off the modulus
-  cases z <;> exact (descentPair ..).tame_eq_one w fun hw' ↦ hw (places_levelModulus.ge hw')
+  simp only [Nat.zero_add]
+  cases z
+  · exact (D.descentPair (ϑ.pow (i + 1)) (i + 1)).tame_eq_one w fun hw' ↦
+      hw (places_levelModulus.ge hw')
+  · exact (D.descentPair TameChar.one (i + 1)).tame_eq_one w fun hw' ↦
+      hw (places_levelModulus.ge hw')
 
 /-- The first lift of row `i`, read on forms at the base corner: the copy of `y` at `(i, 0)`
 (`New.Data.triangleNegEquiv`) is lifted to `(i, 1)`. -/
@@ -292,11 +288,13 @@ lemma mem_triangleBase_of_inner_eq_inner_triangleFirstLift {P : Parameters} (D :
     v ∈ D.triangleBase z := by
   -- Test `u v = v` against all translates `u x`, and move `u` across the lift.
   refine (D.mem_triangleBase_iff z v).mpr fun u hu ↦ ?_
-  let g := D.triangleFirstLiftPoint z u
-  let c := D.triangleFirstLiftPointFactor z ϑ i u
+  let g : Gf D.E (D.GridIndex z 0 (0 + 1)) := U.blockSumOne (u, 1)
+  let c := pairChar (s := D.gridSigns z i 0 0) (s' := D.gridSigns z i 0 (0 + 1))
+    (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 0))
+    (D.gridChar ϑ (!z) (0 + i) (D.GridIndex z 0 (0 + 1))) ((1, u), (1, g))
   obtain ⟨hc, h_law⟩ :=
     D.triangleFirstLiftPoint_spec z ϑ i hi ⟨u, D.triangleBaseLevel_le_stdLevel z hu⟩
-  change ‖c‖ = 1 at hc
+  have h_norm : ‖c‖ = 1 := hc
   let a : D.TriangleForm z 0 0 → D.TriangleForm z i (0 + 1) := D.triangleFirstLift z ϑ i
   let π : Representation ℂ (Gf D.E (D.GridIndex z 0 0)) (D.TriangleForm z 0 0) :=
     D.triangleRep z 0 0
@@ -309,7 +307,7 @@ lemma mem_triangleBase_of_inner_eq_inner_triangleFirstLift {P : Parameters} (D :
   calc ⟪π u v, π u x⟫ = ⟪a y, a x⟫ := by rw [inner_formRep, hv]
     _ = ⟪c • a (π u y), c • a (π u x)⟫ := by rw [← h_move, ← h_move, inner_formRep]
     _ = ⟪a y, a (π u x)⟫ := by
-      simp [h_fixed, mul_comm _ (conj c), ← mul_assoc, conj_mul', hc]
+      simp [h_fixed, mul_comm _ (conj c), ← mul_assoc, conj_mul', h_norm]
     _ = ⟪v, π u x⟫ := (hv _).symm
 
 /-- The first edge's Rallis factor is the Petersson factor of its joint harmonic `v`,

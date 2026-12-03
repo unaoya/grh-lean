@@ -14,7 +14,7 @@ from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOTS = {
     "grh": {"主": "New.star_inequality", "上界": "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top",
-            "下界": "New.Data.integral_forms_long_of_targetIndexNorm_le"},
+            "下界": "New.Data.mul_totalRemainder_le_of_short_target_family"},
     "grh-compact": {"主": "star_inequality", "上界": "Data.short_forms", "下界": "Data.integral_forms_long"},
 }
 
@@ -29,11 +29,11 @@ ANCHORS = {
     "grh": [
         ("定義", "New.Data.totalRemainder"), ("定義", "New.Data.mainPrimeSum"),
         ("アルキ", "New.Data.jetSize_sub_mainPrimeSum_le"), ("アルキ", "New.Data.card_aPlaces_mul_excess_le"),
-        ("アルキ", "New.Data.weylNormSq_restrictToY_le"),
-        ("アルキ", "New.Data.weylNormSq_compositeLift_le"),
+        ("アルキ", "ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star"),
+        ("アルキ", "ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp"),
         ("p進", "New.Data.gain"), ("p進", "New.Data.IsCollision"), ("p進", "New.Data.IsExceptional"),
-        ("p進", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"),
-        ("p進", "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"), ("p進", "HeckeColength.FrobeniusCycle.elementary_divisors"),
+        ("p進", "New.Data.IsWeakChainDatum.gaugeLe_chain_collisionSum"),
+        ("p進", "New.Data.IsWeakChainDatum.gaugeLe_chain_of_isFullMark"), ("p進", "HeckeColength.FrobeniusCycle.elementary_divisors"),
         ("p進", "New.Data.exists_err_gaugeLe_compositeLift"),
         ("打消", "New.Data.two_mul_sum_gain_mul_log"), ("打消", "New.Data.mainAmount_sub_add_two_mul_sum_gain"),
         ("打消", "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top"),
@@ -41,7 +41,7 @@ ANCHORS = {
     ],
     "grh-compact": [
         ("定義", "Data.remainder"), ("定義", "Data.mainAsk"), ("定義", "Data.heightPerRow"),
-        ("アルキ", "Data.heightPerRow_le"), ("アルキ", "Data.weylNormSq_restrictToY_le"),
+        ("アルキ", "Data.heightPerRow_le"), ("アルキ", "ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star"),
         ("アルキ", "Data.weylNormSq_Bmu_le"),
         ("p進", "Data.gain"), ("p進", "Data.IsCollision"), ("p進", "Data.IsServed"),
         ("p進", "Data.mul_collisionSum_le_loss"), ("p進", "Data.IsFullMark.collisionSum_evenPlaces_eq_zero"),

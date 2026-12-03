@@ -1,8 +1,9 @@
 module
 
 public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.BoundAttained
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.VacuumScale
 public import New.NumberTheory.PrimeSums.NearPairs
-public import New.JetEstimates.Sharpness.LevelFrame
+public import AutomorphicTheory.ThetaFunction.TightFrames.LevelFrame
 
 /-! # The sharpness bound at the admissible level and weights -/
 
@@ -19,54 +20,16 @@ section DegreeConditions
 
 variable {P : Parameters}
 
-/-- The degree `l` is near the weights: `κ(τ) ≤ l_τ ≤ κ(τ) + x ^ 42` at every place `τ`, where
-`l_τ = l (τ, ())`, `κ(τ) = D.weight τ` and `x = D.x`.
-The former name `IsNearWeights` referred to degrees lying close to their weights. -/
-structure IsDegreeInWeightInterval (D : Data P) (l : D.Φ × Unit →₀ ℕ) : Prop where
-  /-- The degree at `τ` is at least the weight `κ(τ)`. -/
-  weight_le (τ : D.Φ) : (D.weight τ : ℝ) ≤ l (τ, ())
-  /-- The degree at `τ` exceeds the weight `κ(τ)` by at most `x ^ 42`. -/
-  le_weight_add (τ : D.Φ) : l (τ, ()) ≤ (D.weight τ : ℝ) + D.x ^ 42
-
-/-- At each place, the degree lies between the weight and the weight plus
-`D.lossFactorCount`, and is at most `2 * D.b`. For each prime at most `D.k`, the valuation of
-the loss product also bounds the stated sum of the degree excess and the error terms. -/
-def SharpnessDegreeConditions (D : Data P) (l : D.Φ × Unit →₀ ℕ) : Prop :=
-  (∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l (τ, ())) ∧
-  (∀ τ : D.Φ, (l (τ, ()) : ℝ) ≤ 2 * D.b) ∧
-  (∀ τ : D.Φ, (l (τ, ()) : ℝ) ≤ (D.weight τ : ℝ) + D.lossFactorCount) ∧
-  ∀ (p : ℕ) [Fact p.Prime], p ≤ D.k → ∀ τ : D.Φ,
-    3 * (D.logB + 2) + ((l (τ, ()) : ℝ) - D.weight τ) +
-      1 + l₀ D.towerExp * (D.a / D.x₁) + 2 * D.b / (D.k * p) ≤
-        padicValNat p (D.lossProduct (l (τ, ())))
-
 /-- The uniform degree window supplies the local conditions for the sharpness argument. -/
-lemma IsDegreeInWeightInterval.toSharpnessDegreeConditions {D : Data P} {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.IsDegreeInWeightInterval l) : D.SharpnessDegreeConditions l := by
+lemma sharpnessDegreeConditions_of_degreeInWeightInterval {D : Data P} {l : D.Φ × Unit →₀ ℕ}
+    (hl : IsDegreeInWeightInterval D.weight (D.x ^ 42) l) :
+    SharpnessDegreeConditions D.weight D.k D.lossFactorCount D.b D.logB (D.a / D.x₁) l := by
   refine ⟨hl.weight_le, fun τ ↦ (hl.le_weight_add τ).trans (D.weight_add_x_pow_le_two_mul_b τ),
     fun τ ↦ (hl.le_weight_add τ).trans (add_le_add_right D.x_pow_le_lossFactorCount _), ?_⟩
   intro p _ hp τ
+  have h_loss : lossProductAt D.lossFactorCount (l (τ, ())) = D.lossProduct (l (τ, ())) := rfl
+  rw [h_loss]
   linarith [hl.le_weight_add τ, D.error_le_padicValNat_lossProduct hp (l (τ, ()))]
-
-/-- The degree at each place is at most twice the weight at the `b`-places. -/
-lemma le_two_mul_b (D : Data P) {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l)
-    (place : D.Φ × Unit) : l place ≤ 2 * D.b :=
-  hl.2.1 place.1
-
-/-- Let `p` be a prime with `D.k < p` and let `l` satisfy the local sharpness conditions. At each
-place `τ` the number `⌊(l_τ - n♯)₊ / p⌋` is at most `n♯ = D.lossFactorCount = ⌈6 * D.b / D.k⌉`. -/
-lemma div_le_lossFactorCount (D : Data P) {p : ℕ} [Fact p.Prime] {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.SharpnessDegreeConditions l) (hk : D.k < p) (place : D.Φ × Unit) :
-    (l place - D.lossFactorCount) / p ≤ D.lossFactorCount := by
-  have hk_pos : (0 : ℝ) < D.k := mod_cast D.k_pos
-  rw [← cast_le (α := ℝ)]
-  calc (((l place - D.lossFactorCount) / p : ℕ) : ℝ) ≤ l place / p := by
-        grw [cast_div_le, Nat.sub_le]
-    _ ≤ 2 * D.b / D.k := by grw [D.le_two_mul_b hl, ← hk]
-    _ ≤ 6 * D.b / D.k := by
-      gcongr
-      norm_num
-    _ ≤ D.lossFactorCount := le_ceil _
 
 /-- Let `p` be a prime that does not split in `ℚ(√-d)` and is at most `k = D.k = r + 1 - m` (the
 rank of the source, for the ranks `m`, `r` of the data), and let `(τ, e τ)` be a near pair for each
@@ -93,7 +56,9 @@ near pair. Then the couplings `z_τ ^ p ^ e τ * z_(-p ^ e τ * τ)`, each used 
 times, have total degree at most `l`; `powerDegree` and `partnerDegree` are the degrees of the first
 and of the second factors. -/
 lemma powerDegree_add_partnerDegree_le_of_isNearPair (D : Data P) {p : ℕ} [hp : Fact p.Prime]
-    {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l) (h_nonsplit : chiK P.d p ≠ 1) (hk : p ≤ D.k)
+    {l : D.Φ × Unit →₀ ℕ}
+    (hl : SharpnessDegreeConditions D.weight D.k D.lossFactorCount D.b D.logB (D.a / D.x₁) l)
+    (h_nonsplit : chiK P.d p ≠ 1) (hk : p ≤ D.k)
     {Φ₀ : Finset D.Φ} {e j : D.Φ → ℕ} (he : ∀ τ ∈ Φ₀, D.IsNearPair p τ (e τ))
     (hj : ∀ τ ∈ Φ₀, j τ = l (τ, ()) / p ^ e τ) :
     powerDegree p Φ₀ e j + partnerDegree (P.partner D.towerExp p) Φ₀ e j ≤ l := by
@@ -122,12 +87,13 @@ lemma powerDegree_add_partnerDegree_le_of_isNearPair (D : Data P) {p : ℕ} [hp 
   have h_end_bPlace : t ∈ D.bPlaces := by simpa only [h_end] using (he τ hτ₀).end_mem
   rw [h_single, ← cast_le (α := ℝ)]
   calc (j τ : ℝ) ≤ 2 * D.b / 2 := by
-        grw [hj τ hτ₀, cast_div_le, D.le_two_mul_b hl, cast_pow, ← h_pow]
+        grw [hj τ hτ₀, cast_div_le, hl.2.1 τ, cast_pow, ← h_pow]
     _ ≤ D.weight t := by linarith [D.b_le_weight h_end_bPlace]
     _ ≤ l (t, ()) := hl.1 t
 
 private lemma fitsSmallPrimeCouplings (D : Data P) {p : ℕ} [hp : Fact p.Prime]
-    {l : D.Φ × Unit →₀ ℕ} (hl : D.SharpnessDegreeConditions l)
+    {l : D.Φ × Unit →₀ ℕ}
+    (hl : SharpnessDegreeConditions D.weight D.k D.lossFactorCount D.b D.logB (D.a / D.x₁) l)
     (h_nonsplit : chiK P.d p ≠ 1) (hk : p ≤ D.k) :
     ∃ (T : Finset D.Φ) (e j : D.Φ → ℕ),
       FitsSmallPrimeCouplings P.d p D.lossFactorCount (partnerPerm P D.towerExp p) D.weight l T e j := by
@@ -188,174 +154,108 @@ private lemma fitsSmallPrimeCouplings (D : Data P) {p : ℕ} [hp : Fact p.Prime]
   have h_min : piPrimeValuation P.d p * partnerMinAt P.d p (partnerPerm P D.towerExp p) D.weight τ ≤
       D.partnerMinSum p τ :=
     mul_le_of_le_one_left (D.partnerMinSum_nonneg τ) (piPrimeValuation_le_one P.d p)
-  have h_loss : lossProductAt D.lossFactorCount (l (τ, ())) = D.lossProduct (l (τ, ())) := rfl
-  simp only [α, β, η, partnerPerm_apply, h_loss] at h_split ⊢
+  simp only [α, β, η, partnerPerm_apply] at h_split ⊢
   linarith [hl.2.2.2 p hk τ]
 
 /-- At the admissible weights, near pairs supply couplings for small primes. The loss-factor count
 bounds the excess and the discarded quotient at each large inert prime. -/
-lemma SharpnessDegreeConditions.hasSharpnessCouplings {D : Data P} {l : D.Φ × Unit →₀ ℕ}
-    (hl : D.SharpnessDegreeConditions l) :
+lemma hasSharpnessCouplings_of_degreeConditions {D : Data P} {l : D.Φ × Unit →₀ ℕ}
+    (hl : SharpnessDegreeConditions D.weight D.k D.lossFactorCount D.b D.logB (D.a / D.x₁) l) :
     HasSharpnessCouplings P D.towerExp D.k D.lossFactorCount D.weight l := by
   refine ⟨D.nat_le_of_hasLogBound, fun p _ hk _ ↦ ?_, fun p _ hk hn ↦ fitsSmallPrimeCouplings D hl hn hk⟩
-  refine ⟨fun τ ↦ ⟨(Nat.cast_le (α := ℝ)).1 (hl.1 τ), ?_⟩,
-    fun τ ↦ D.div_le_lossFactorCount hl hk (τ, ())⟩
-  exact_mod_cast hl.2.2.1 τ
+  refine ⟨fun τ ↦ ⟨(Nat.cast_le (α := ℝ)).1 (hl.1 τ), ?_⟩, fun τ ↦ ?_⟩
+  · exact_mod_cast hl.2.2.1 τ
+  · have hk_pos : (0 : ℝ) < D.k := mod_cast D.k_pos
+    rw [← cast_le (α := ℝ)]
+    calc (((l (τ, ()) - D.lossFactorCount) / p : ℕ) : ℝ) ≤ l (τ, ()) / p := by
+          grw [cast_div_le, Nat.sub_le]
+      _ ≤ 2 * D.b / D.k := by grw [hl.2.1 τ, ← hk]
+      _ ≤ 6 * D.b / D.k := by
+        gcongr
+        norm_num
+      _ ≤ D.lossFactorCount := le_ceil _
 
 end DegreeConditions
-
-section Level
-
-variable {P : Parameters} {p : ℕ} [Fact p.Prime]
-
-lemma not_dvd_q₁_mul_M (D : Data P) (h_nonsplit : chiK P.d p ≠ 1) : ¬p ∣ D.q₁ * D.M := by
-  have hp : p.Prime := Fact.out
-  have h_level (i : Fin 2) : ¬p ∣ D.levelPrime i := fun h_dvd ↦ by
-    obtain rfl : p = D.levelPrime i := (prime_dvd_prime_iff_eq hp (D.levelPrime_prime i)).1 h_dvd
-    exact h_nonsplit (Parameters.chiK_eq_one_of_modEq_one (D.levelPrime_modEq_one i))
-  exact hp.not_dvd_mul (fun h_dvd ↦ h_nonsplit (P.chiK_eq_one_of_dvd hp h_dvd))
-    (hp.not_dvd_mul (h_level 0) (h_level 1))
-
-/-- The admissible level supplies the norm and prime exclusion for the frame proof. -/
-lemma isSharpnessLevel (D : Data P) : IsSharpnessLevel P D.towerExp D.M D.piMBar :=
-  ⟨by simpa [M] using D.piMBar_mul_star, NeZero.ne D.M, fun p _ hn ↦ D.not_dvd_q₁_mul_M (p := p) hn⟩
-
-end Level
-
-/-- The hermitian space `Hom(E, E¹²)` of `12 × 1` matrices over `E = D.E`, where `E` and `E¹²` carry
-the sum of the norms of the coordinates (`stdSpace`). The sign of a coordinate is the product of
-the signs of its row and column, here always `+1` (`homSigns 1 1`). The vectors of this file lie
-in `𝒮 D.twelveSpace`, the space of functions on adelic vectors that models the adelic Heisenberg
-representation. The abbreviation exposes the standard hom space and its standardness instance. -/
-noncomputable abbrev twelveSpace {P : Parameters} (D : Data P) :
-    Space D.E (Fin 12 × Unit) (homSigns 1 1) :=
-  (stdSpace D.E Unit).hom (stdSpace D.E (Fin 12))
-
-/-- The series `Space.jetSeries` of a vector `F` on `Hom(E, E¹²)` at the scale `a = π_M * jetScale`:
-for `F` in the finite part it is the Taylor series at `0` of `z ↦ Θ_F(a z)`, where `Θ_F` is the
-theta function `Space.entireTheta F`. Here `π_M` is the conjugate of `D.piMBar` and
-`jetScale = periodFactor * areaScale / cmPeriod`, where `cmPeriod 𝓞_K` is the lattice of the curve
-`P.cmCurve`, `areaScale = √(2π / √d)` for `d = P.d`, and
-`periodFactor = vacuumRoot / chowlaSelbergUnit` is a constant of the field `D.E = P.E D.towerExp`,
-the cyclotomic extension of `K` at the level `D.towerExp` of the tower. This abbreviation specializes
-`Space.jetSeries` at that scale and space. -/
-noncomputable abbrev twelveTaylor {P : Parameters} (D : Data P) :
-    𝒮 D.twelveSpace →ₗ[ℂ] MvPowerSeries (D.Φ × Fin 12 × Unit) ℂ :=
-  D.twelveSpace.jetSeries (conj ↑D.piMBar * P.jetScale D.towerExp)
-
-/-- The vector on `Hom(E, E¹²)` whose part at infinity is the Gaussian `exp(-|x|² / 2)`
-(`Fock.vacVector`), whose part at the places dividing `𝔪` is the indicator of the class `y₀` of
-matrices over the residue ring `𝔪.ResidueRing = O_E/𝔪`, and which agrees with the vacuum
-`Space.vacElem` at the other finite places. The abbreviation is `modDatum` applied to the
-residue indicator and `Fock.vacVector`. -/
-noncomputable abbrev indicatorDatum {P : Parameters} (D : Data P) (𝔪 : Modulus D.E)
-    (y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing) : 𝒮 D.twelveSpace :=
-  modDatum (stdSpace D.E Unit) (stdSpace D.E (Fin 12)) 𝔪 (Pi.single y₀ 1) Fock.vacVector
-
--- Keeps definitional checks from unfolding the finite sums.
-/-- The factor `M ^ (12 f) * (∏ τ, lossProduct (l τ) ^ 2) * intVacuum (finVec y)`
-at the specified finite vacuum point. -/
-noncomputable def sharpnessVacuumScale {P : Parameters} (D : Data P) (l : D.Φ → ℕ)
-    (y : Fin 12 × Unit → 𝔸f D.E) : ℂ :=
-  (D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) *
-    intVacuum D.twelveSpace (finVec y)
-
-/-- The integer factor of `sharpnessVacuumScale` times the exponential bound for the
-conjugates of the integral vacuum value in twelve copies. -/
-noncomputable def sharpnessVacuumConjugateBound {P : Parameters} (D : Data P) (l : D.Φ → ℕ) : ℝ :=
-  ((D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) : ℝ) *
-    exp (P.vacuumBoundConst * P.q₁ D.towerExp ^ 2) ^ card (Fin 12 × Unit)
-
-/-- When each degree is at most `2 * D.b`, the conjugate bound is at most
-`exp (D.f * D.m / D.k * D.b)`. -/
-lemma sharpnessVacuumConjugateBound_le {P : Parameters} (D : Data P) {l : D.Φ → ℕ}
-    (hl : ∀ τ : D.Φ, (l τ : ℝ) ≤ 2 * D.b) :
-    D.sharpnessVacuumConjugateBound l ≤ exp (D.f * D.m / D.k * D.b) := by
-  -- the vacuum and each loss product are bounded by exponentials; their exponents add up
-  set lossBase : ℝ := 2 * D.b + D.lossFactorCount with h_lossBase
-  have h_vac : exp (P.vacuumBoundConst * P.q₁ D.towerExp ^ 2) ^ card (Fin 12 × Unit) ≤
-      exp (12 * (P.constantBound * D.q₁ ^ 2)) := by
-    have h_const : (P.vacuumBoundConst : ℝ) ≤ P.constantBound := by
-      rw [Parameters.constantBound, add_assoc]
-      exact le_add_of_nonneg_right (by positivity)
-    grw [← exp_nat_mul, h_const]
-    simp
-  have h_loss (τ : D.Φ) : (D.lossProduct (l τ) : ℝ) ≤ lossBase ^ D.lossFactorCount := by
-    grw [lossProduct, ascFactorial_le_pow_add, tsub_le_self, cast_pow, cast_add, hl τ]
-  have h_int : ((D.M ^ (D.f * 12) * ∏ τ : D.Φ, D.lossProduct (l τ) ^ 2 : ℕ) : ℝ) ≤
-      exp (12 * D.f * Real.log D.M + 2 * D.f * D.lossFactorCount * Real.log lossBase) := by
-    have h_lossBase_pos : 0 < lossBase := by positivity
-    calc _ ≤ (D.M : ℝ) ^ (D.f * 12) * ∏ _τ : D.Φ, (lossBase ^ D.lossFactorCount) ^ 2 := by
-          push_cast
-          grw [h_loss]
-      _ = exp (Real.log D.M) ^ (D.f * 12) *
-            (exp (Real.log lossBase) ^ D.lossFactorCount) ^ (2 * D.f) := by
-          simp [exp_log, NeZero.pos D.M, h_lossBase_pos, ← pow_mul, mul_assoc]
-      _ = _ := by
-          simp only [← exp_nat_mul, ← exp_add]
-          congr 1
-          push_cast
-          ring
-  have h_exponent : 12 * D.f * Real.log D.M + 2 * D.f * D.lossFactorCount * Real.log lossBase +
-      12 * (P.constantBound * D.q₁ ^ 2) ≤ D.f * D.m / D.k * D.b := by
-    rw [h_lossBase, lossFactorCount]
-    exact D.le_of_hasLogBound
-  unfold sharpnessVacuumConjugateBound
-  grw [h_int, h_vac, ← exp_add, h_exponent]
 
 /-- The local degree conditions give a nonzero scale `t` with conjugates bounded by
 `sharpnessVacuumConjugateBound`. At each `p`-adic embedding, a residue indicator at the
 level `D.piM` has a coefficient of the prescribed degrees whose normalized norm is at least
 `p ^ (-D.localPrimeSumTotal p)`. -/
 theorem sharpnessVacuumScale_spec_of_degreeConditions {P : Parameters} (D : Data P)
-    (ν : D.Φ × Unit →₀ ℕ) (hl : D.SharpnessDegreeConditions ν)
-    (y : Fin 12 × Unit → 𝔸f D.E) (hy : intVacuum D.twelveSpace (finVec y) ≠ 0) :
+    (ν : D.Φ × Unit →₀ ℕ)
+    (hl : SharpnessDegreeConditions D.weight D.k D.lossFactorCount D.b D.logB (D.a / D.x₁) ν)
+    (y : Fin 12 × Unit → 𝔸f D.E) (hy : intVacuum (V₁₂ P D.towerExp) (finVec y) ≠ 0) :
     let l := fun τ : D.Φ ↦ ν (τ, ())
-    let t := D.sharpnessVacuumScale l y
+    let t := sharpnessVacuumScale P D.towerExp D.M D.lossFactorCount l y
     t ≠ 0 ∧
-      (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ D.sharpnessVacuumConjugateBound l) ∧
+      (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ sharpnessVacuumConjugateBound P D.towerExp D.M D.lossFactorCount l) ∧
       ∀ 𝔪 : Modulus D.E, 𝔪.ideal = .span {D.piM} → ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],
         ∃ (γ : D.Φ × Fin 12 × Unit →₀ ℕ) (y₀ : Matrix (Fin 12) Unit 𝔪.ResidueRing),
           (∀ τ : D.Φ, ∑ b : Fin 12, γ (τ, b, ()) = l τ) ∧
           p ^ (-D.localPrimeSumTotal p) ≤ ‖ιₚ
             (P.vacuumScale D.towerExp ^ 12 / t * (∏ τ : D.Φ, (l τ)!) *
-            coeff γ (D.twelveTaylor (D.indicatorDatum 𝔪 y₀)))‖ := by
+            coeff γ (twelveTaylorAt D.towerExp D.piMBar (indicatorDatumAt 𝔪 y₀)))‖ := by
   intro l t
-  let J := D.levelFrameIndex
-  let w := D.levelFrameVector
-  let c := D.levelFrameCopies
-  obtain ⟨hw, hc, h_unit⟩ := D.levelFrame_spec
+  let R := ⌈6 * D.f * D.b⌉₊
+  let h := P.pairedOrbitLength D.towerExp
+  have h_size : D.q₁ * h + R * (D.q₁ + h) ≤ D.M := by
+    have h_pow : D.HasLogUpper ((P.d : ℝ) ^ P.ceilLogQ₁ D.towerExp) (D.logB / 100) := by
+      -- The ranges of the data make `logB` large against `d`, `q₀` and `s`.
+      have h_exponent : ((P.q₀ + 3 * D.towerExp + 10 : ℕ) * P.d : ℝ) ≤ D.logB / 100 :=
+        D.le_of_hasLogBound
+      have hd : (P.d : ℝ) ≤ exp P.d := (le_add_of_nonneg_right zero_le_one).trans (add_one_le_exp _)
+      rw [hasLogUpper_iff, abs_of_nonneg (by positivity)]
+      calc (P.d : ℝ) ^ P.ceilLogQ₁ D.towerExp ≤ exp P.d ^ P.ceilLogQ₁ D.towerExp := by gcongr
+        _ = exp (P.ceilLogQ₁ D.towerExp * P.d) := (exp_nat_mul _ _).symm
+        _ ≤ exp ((P.q₀ + 3 * D.towerExp + 10 : ℕ) * P.d) := by grw [ceilLogQ₁_le]
+        _ ≤ exp (D.logB / 100) := exp_le_exp.2 h_exponent
+    have h_short : (h : ℝ) ≤ D.b :=
+      pairedOrbitLength_le_of_dualBasis_bound P D.towerExp
+        (fun τ ↦ one_le_norm_phi_relDifferentGen τ D.le_of_hasLogBound) (by
+          dsimp only
+          exact D.le_of_hasLogBound)
+    have h_log : D.HasLogUpper h D.logB := ⟨by rwa [ite_eq_left rfl, Nat.abs_cast]⟩
+    exact D.nat_le_of_hasLogBound
+  let J := levelFrameIndex P D.towerExp
+  let w := levelFrameVector P D.towerExp
+  let c := levelFrameCopies P D.towerExp D.M R
+  obtain ⟨hw, hc, h_unit⟩ := levelFrame_spec P D.towerExp h_size
   have h_degree (i : J) : ν.degree * 3 ≤ c i := by
     have h_sum : (ν.degree : ℝ) ≤ D.f * (2 * D.b) := by
       rw [degree_eq_sum, cast_sum]
-      calc _ ≤ ∑ x : D.Φ × Unit, (2 * D.b) := sum_le_sum fun x _ ↦ D.le_two_mul_b hl x
+      calc _ ≤ ∑ x : D.Φ × Unit, (2 * D.b) := sum_le_sum fun x _ ↦ hl.2.1 x.1
         _ = _ := by simp
     rify
-    linarith [hc i]
+    linarith [Nat.ceil_le.1 (hc i)]
   have hf (p : ℕ) [Fact p.Prime] [PadicPlace p] :
       HasUnitResolutionForm (P := P) (s := D.towerExp) (p := p) w :=
-    ⟨D.levelUnitIndex p, fun x ↦ h_unit p x.1⟩
-  have h := sharpnessVacuumScale_spec_of_tightFrame D.piMBar D.isSharpnessLevel
-    w c hw D.weight ν (fun i ↦ by simpa [Nat.mul_comm] using h_degree i) hf hl.hasSharpnessCouplings y hy
+    ⟨levelUnitIndex P D.towerExp p, fun x ↦ h_unit p x.1⟩
+  have h_level : IsSharpnessLevel P D.towerExp D.M D.piMBar :=
+    IsSharpnessLevel.of_split_levelPrimes D.levelPrime D.levelPrime_prime
+      D.levelPrime_modEq_one D.piMBar_mul_star
+  have h := sharpnessVacuumScale_spec_of_tightFrame D.piMBar h_level
+    w c hw D.weight ν (fun i ↦ by simpa [Nat.mul_comm] using h_degree i) hf (hasSharpnessCouplings_of_degreeConditions (D := D) hl) y hy
   dsimp only at h
-  simpa [t, l, sharpnessVacuumScale, sharpnessVacuumConjugateBound, lossProductAt, lossProduct,
+  simpa [t, l, sharpnessVacuumScale, sharpnessVacuumConjugateBound,
     localPrimeSumTotal, localPrimeSum, weightPrimeSum, partner, Nat.mul_comm 12 D.f] using h
 
 /-- Sharpness. Let `D` be admissible data for the parameters `P`, with `K = ℚ(√-d)` for the prime
 `d = P.d` and `E = D.E = P.E D.towerExp` the extension of `K` by the roots of unity of order
 `q₁ = D.q₁`. For degrees `l` with `κ ≤ l ≤ κ + x ^ 42` at the weights `κ = D.weight`, the scale
-`t = sharpnessVacuumScale D l y` at a nonzero vacuum value is nonzero and has all conjugates at most
+`t = sharpnessVacuumScale P D.towerExp D.M D.lossFactorCount l y` at a nonzero vacuum value
+is nonzero and has all conjugates at most
 `exp (f m b / k)`. At each prime `p` and embedding `ιₚ : ℂ → ℂ_[p]`, there are an exponent `γ` of
 degree `l` and a class `y₀` modulo `𝔪 = (π_M)` for which the coefficient of
-`twelveTaylor (indicatorDatum 𝔪 y₀)` at `γ`, times `vacuumScale ^ 12 ∏ l!`, has valuation at most
+`twelveTaylorAt D.towerExp D.piMBar (indicatorDatumAt 𝔪 y₀)` at `γ`, times
+`vacuumScale ^ 12 ∏ l!`, has valuation at most
 `S_p + v(t)`.
 
 The numbers `x`, `b` are scales and `m`, `r` ranks of `D`, `k = r + 1 - m`, and `π_M = D.piM` is an
 integer of `K` of norm `D.M`. -/
 theorem sharpnessVacuumScale_spec {P : Parameters} (D : Data P) (l : D.Φ → ℕ)
     (hl : ∀ τ : D.Φ, (D.weight τ : ℝ) ≤ l τ ∧ l τ ≤ (D.weight τ : ℝ) + D.x ^ 42)
-    (y : Fin 12 × Unit → 𝔸f D.E) (hy : intVacuum D.twelveSpace (finVec y) ≠ 0) :
-    let t := D.sharpnessVacuumScale l y
+    (y : Fin 12 × Unit → 𝔸f D.E) (hy : intVacuum (V₁₂ P D.towerExp) (finVec y) ≠ 0) :
+    let t := sharpnessVacuumScale P D.towerExp D.M D.lossFactorCount l y
     t ≠ 0 ∧
       (∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ exp (D.f * D.m / D.k * D.b)) ∧
       ∀ 𝔪 : Modulus D.E, 𝔪.ideal = .span {D.piM} → ∀ (p : ℕ) [Fact p.Prime] [PadicPlace p],
@@ -363,13 +263,20 @@ theorem sharpnessVacuumScale_spec {P : Parameters} (D : Data P) (l : D.Φ → �
           (∀ τ : D.Φ, ∑ b : Fin 12, γ (τ, b, ()) = l τ) ∧
           p ^ (-D.localPrimeSumTotal p) ≤ ‖ιₚ
             (P.vacuumScale D.towerExp ^ 12 / t * (∏ τ : D.Φ, (l τ)!) *
-            coeff γ (D.twelveTaylor (D.indicatorDatum 𝔪 y₀)))‖ := by
+            coeff γ (twelveTaylorAt D.towerExp D.piMBar (indicatorDatumAt 𝔪 y₀)))‖ := by
   obtain ⟨ν, rfl⟩ : ∃ ν : D.Φ × Unit →₀ ℕ, (fun τ ↦ ν (τ, ())) = l :=
     ⟨equivFunOnFinite.symm fun x ↦ l x.1, rfl⟩
-  have hnear : D.IsDegreeInWeightInterval ν := ⟨fun τ ↦ (hl τ).1, fun τ ↦ (hl τ).2⟩
-  have hdeg := hnear.toSharpnessDegreeConditions
+  have hnear : IsDegreeInWeightInterval D.weight (D.x ^ 42) ν := ⟨fun τ ↦ (hl τ).1, fun τ ↦ (hl τ).2⟩
+  have hdeg := sharpnessDegreeConditions_of_degreeInWeightInterval (D := D) hnear
   obtain ⟨hne, hnorm, hcoeff⟩ := D.sharpnessVacuumScale_spec_of_degreeConditions ν hdeg y hy
-  exact ⟨hne, fun σ ↦ (hnorm σ).trans (D.sharpnessVacuumConjugateBound_le hdeg.2.1), hcoeff⟩
+  have h_exponent : 12 * D.f * Real.log D.M + 2 * D.f * D.lossFactorCount *
+      Real.log (2 * D.b + D.lossFactorCount) + 12 * (P.constantBound * D.q₁ ^ 2) ≤
+        D.f * D.m / D.k * D.b := by
+    rw [lossFactorCount]
+    exact D.le_of_hasLogBound
+  have h_bound := sharpnessVacuumConjugateBound_le_exp P D.towerExp D.M D.lossFactorCount
+    (b := D.b) (by positivity) hdeg.2.1 h_exponent
+  exact ⟨hne, fun σ ↦ (hnorm σ).trans h_bound, hcoeff⟩
 
 
 end New.Data

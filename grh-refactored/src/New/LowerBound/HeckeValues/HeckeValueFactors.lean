@@ -1,5 +1,6 @@
 module
 
+public import Foundations.LinearAlgebra.General.Groups.FiniteProductCancellation
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import New.NumberTheory.Twists.LValues.LValueRatios
 public import New.NumberTheory.Twists.CriticalPairRamification
@@ -95,19 +96,6 @@ noncomputable def heckeMainIndices (D : Data P) : Finset ℕ :=
 noncomputable def lowerExchangeRatioIndices (D : Data P) : Finset (Σ _ : Option ℤˣ, ℕ) :=
   univ.sigma fun i ↦ Ioc 0 (i.elim (7 * (D.m / 2)) D.signPoint)
 
-/-- The lift character evaluated at `z`; on `heckeMainIndices` this gives a main pair. -/
-noncomputable def heckeMainPair (j : D.LiftIndex) : ℕ → D.CriticalPair :=
-  (exchangePair j none).lowerPoint
-
-/-- Keep the character of `exchangePair j i` and use its lower point `z`.
-The former name `heckeRamifiedPair` referred to its use on the lower ratio indices. -/
-noncomputable def exchangePairAtPoint (j : D.LiftIndex) : (Σ _ : Option ℤˣ, ℕ) → D.CriticalPair :=
-  fun ⟨i, z⟩ ↦ (exchangePair j i).lowerPoint z
-
-/-- The twist has exponent `1` for the lift character and exponent `i` for a signed character. -/
-noncomputable def heckeRatioSign : (Σ _ : Option ℤˣ, ℕ) → ℤˣ :=
-  fun ⟨i, _⟩ ↦ i.getD 1
-
 /-- The main interval has length `k / 2`. -/
 lemma two_mul_card_heckeMainIndices (D : Data P) : 2 * #(heckeMainIndices D) = D.k := by
   simp [heckeMainIndices, mainPairPoint, Nat.mul_div_cancel' D.k_even.two_dvd]
@@ -119,39 +107,13 @@ lemma card_lowerExchangeRatioIndices (D : Data P) : #(lowerExchangeRatioIndices 
   obtain ⟨m', hm' : D.m = m' + m'⟩ := D.m_even
   omega
 
-/-- The Hecke value product factors into the untwisted value, a power of the twist modulus norm,
-and the squares of the ratios from the upper interval and the three remaining intervals. -/
-lemma heckeValueRatioFactors_spec (j : D.LiftIndex) :
-    2 * #(heckeMainIndices D) = D.k ∧
-      #(lowerExchangeRatioIndices D) = 5 * D.m ∧
-      (∀ a ∈ heckeMainIndices D, (heckeMainPair j a).IsMainPair j) ∧
-      (∀ b : Σ _ : Option ℤˣ, ℕ, (exchangePairAtPoint j b).IsRamified) ∧
-      ∀ ϑ : D.Twist, heckeValueProd j ϑ = ϑ.normQ ^ heckeRatioExponent j *
-        ((∏ a ∈ heckeMainIndices D, (heckeMainPair j a).ratio ϑ) *
-          ∏ b ∈ lowerExchangeRatioIndices D, (exchangePairAtPoint j b).ratio ϑ (heckeRatioSign b)) ^ 2 *
-        heckeValueProd j 1 := by
-  refine ⟨two_mul_card_heckeMainIndices D, card_lowerExchangeRatioIndices D,
-    fun z ↦ isMainPair_lowerPoint_exchangePair_none j,
-    fun ⟨i, z⟩ ↦ isRamified_lowerPoint_exchangePair j i z, fun ϑ ↦ ?_⟩
-  dsimp only [heckeRatioExponent, heckeMainIndices, lowerExchangeRatioIndices, heckeMainPair,
-    exchangePairAtPoint, heckeRatioSign]
-  -- The two products together run over `1 ≤ z ≤ (exchangePair j i).z` for the three `i`.
-  have range_eq (i : Option ℤˣ) :
-      Icc 1 (exchangePair j i).z = Ioc 0 (i.elim D.mainPairPoint D.signPoint) := by
-    cases i <;> rfl
-  rw [heckeValueProd_eq_mul_prod_ratio_sq]
-  congr 3
-  simp only [Finset.prod_sigma, range_eq, mainPairPoint, Fintype.prod_option, Option.elim,
-    Option.getD, ← prod_Ioc_consecutive _ zero_le le_self_add]
-  ring
-
 /-- Square the product of the main-pair reciprocals `G a ϑ` and the reciprocals of
 the signed ramified ratios. Multiply by `((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹`. -/
 noncomputable def normalizedHeckeValueReciprocal (j : D.LiftIndex)
     (G : ↥(heckeMainIndices D) → D.Twist → ℂ) (ϑ : D.Twist) : ℂ :=
   ((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹ *
     ((∏ a ∈ (heckeMainIndices D).attach, G a ϑ) *
-      ∏ b ∈ lowerExchangeRatioIndices D, ((exchangePairAtPoint j b).ratio ϑ (heckeRatioSign b))⁻¹) ^ 2
+      ∏ b ∈ lowerExchangeRatioIndices D, (((exchangePair j b.1).lowerPoint b.2).ratio ϑ (b.1.getD 1))⁻¹) ^ 2
 
 private lemma criticalPair_ratio_trivial (p : D.CriticalPair) (u : ℤˣ) :
     p.ratio (1 : D.Twist).toTameChar u = 1 := by
@@ -170,45 +132,49 @@ lemma normalizedHeckeValueReciprocal_one (j : D.LiftIndex)
 lemma normalizedHeckeValueReciprocal_mul_heckeValueProd (j : D.LiftIndex)
     (G : ↥(heckeMainIndices D) → D.Twist → ℂ)
     (hG : ∀ (a : ↥(heckeMainIndices D)) (ϑ : D.Twist),
-      G a ϑ * (heckeMainPair j a).ratio ϑ = G a 1) (ϑ : D.Twist) :
+      G a ϑ * ((exchangePair j none).lowerPoint a).ratio ϑ = G a 1) (ϑ : D.Twist) :
     normalizedHeckeValueReciprocal j G ϑ * heckeValueProd j ϑ =
       (∏ a ∈ (heckeMainIndices D).attach, G a 1) ^ 2 * heckeValueProd j 1 := by
   let s := heckeMainIndices D
   let r := lowerExchangeRatioIndices D
-  let R (b : Σ _ : Option ℤˣ, ℕ) := (exchangePairAtPoint j b).ratio ϑ (heckeRatioSign b)
-  have hM : (∏ a ∈ s.attach, G a ϑ) * (∏ a ∈ s, (heckeMainPair j a).ratio ϑ) =
-      ∏ a ∈ s.attach, G a 1 := by
-    calc _ = ∏ a ∈ s.attach, G a ϑ * (heckeMainPair j a).ratio ϑ := by
-          rw [prod_mul_distrib, s.prod_attach (fun a : ℕ ↦ (heckeMainPair j a).ratio ϑ)]
-      _ = _ := prod_congr rfl fun a _ ↦ hG a ϑ
-  have hR : (∏ b ∈ r, R b) ≠ 0 := prod_ne_zero_iff.2 fun b _ ↦
-    (exchangePairAtPoint j b).ratio_ne_zero ϑ (heckeRatioSign b)
+  let R (b : Σ _ : Option ℤˣ, ℕ) := ((exchangePair j b.1).lowerPoint b.2).ratio ϑ (b.1.getD 1)
   have hQ : (ϑ.normQ : ℂ) ≠ 0 := by simp [TameChar.normQ, Finset.prod_eq_zero_iff]
-  have h_comb : (∏ a ∈ s.attach, G a ϑ) * (∏ b ∈ r, R b)⁻¹ *
-      ((∏ a ∈ s, (heckeMainPair j a).ratio ϑ) * ∏ b ∈ r, R b) = ∏ a ∈ s.attach, G a 1 := by
-    rw [← hM]
-    field_simp
-  have h_pow : ((ϑ.normQ : ℂ) ^ heckeRatioExponent j) ≠ 0 := pow_ne_zero _ hQ
-  rw [normalizedHeckeValueReciprocal, (heckeValueRatioFactors_spec j).2.2.2.2 ϑ, prod_inv_distrib]
-  calc _ = (((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹ *
-        (ϑ.normQ : ℂ) ^ heckeRatioExponent j) *
-        (((∏ a ∈ s.attach, G a ϑ) * (∏ b ∈ r, R b)⁻¹) ^ 2 *
-          ((∏ a ∈ s, (heckeMainPair j a).ratio ϑ) * ∏ b ∈ r, R b) ^ 2) *
-        heckeValueProd j 1 := by ac_rfl
-    _ = _ := by rw [inv_mul_cancel₀ h_pow, one_mul, ← mul_pow, h_comb]
+  have h_cancel := Finset.inv_mul_prod_inv_sq_cancel s.attach r
+    (fun a ↦ G a ϑ) (fun a ↦ ((exchangePair j none).lowerPoint a.1).ratio ϑ)
+    (fun a ↦ G a 1) R (pow_ne_zero (heckeRatioExponent j) hQ)
+    (fun b _ ↦ ((exchangePair j b.1).lowerPoint b.2).ratio_ne_zero ϑ (b.1.getD 1))
+    (fun a _ ↦ hG a ϑ)
+  have h_factor :
+      heckeValueProd j ϑ = ϑ.normQ ^ heckeRatioExponent j *
+        ((∏ a ∈ s, ((exchangePair j none).lowerPoint a).ratio ϑ) * ∏ b ∈ r, R b) ^ 2 *
+        heckeValueProd j 1 := by
+    dsimp only [s, r, R, heckeRatioExponent, heckeMainIndices, lowerExchangeRatioIndices]
+    -- The two products together run over the evaluation points of the three exchange pairs.
+    have h_interval (i : Option ℤˣ) :
+        Icc 1 (exchangePair j i).z = Ioc 0 (i.elim D.mainPairPoint D.signPoint) := by
+      cases i <;> rfl
+    rw [heckeValueProd_eq_mul_prod_ratio_sq]
+    congr 3
+    simp only [Finset.prod_sigma, h_interval, mainPairPoint, Fintype.prod_option, Option.elim,
+      Option.getD, ← prod_Ioc_consecutive _ zero_le le_self_add]
+    ring
+  rw [normalizedHeckeValueReciprocal, h_factor,
+    ← s.prod_attach (fun a : ℕ ↦ ((exchangePair j none).lowerPoint a).ratio ϑ),
+    ← mul_assoc, h_cancel]
 
 /-- The trivial-twist value has an archimedean bound from the main factors alone. -/
 lemma norm_map_normalizedHeckeValueReciprocal_one_le (j : D.LiftIndex)
     {G : ↥(heckeMainIndices D) → D.Twist → ℂ} {α : ℝ} (σ : ℂ ≃+* ℂ)
     (hG : ∀ a : ↥(heckeMainIndices D), ‖σ (G a 1)‖ ≤ Real.exp α) :
     ‖σ (normalizedHeckeValueReciprocal j G 1)‖ ≤ Real.exp (D.k * α) := by
-  rw [normalizedHeckeValueReciprocal_one, map_pow, norm_pow, map_prod, norm_prod]
-  calc _ ≤ (∏ _a ∈ (heckeMainIndices D).attach, Real.exp α) ^ 2 := by
-          gcongr with a
-          exact hG a
-    _ = _ := by
-      rw [prod_const, Finset.card_attach, ← pow_mul, mul_comm _ 2, two_mul_card_heckeMainIndices,
-        ← Real.exp_nat_mul]
+  have h := Finset.norm_map_inv_mul_prod_inv_sq_le σ
+    (heckeMainIndices D).attach (∅ : Finset Unit) (1 : ℂ)
+    (fun a ↦ G a 1) (fun _ ↦ 1) (a := fun _ ↦ α) (b := fun _ ↦ 0)
+    (by simp) (fun a _ ↦ hG a) (by simp)
+  have h_card : (2 : ℝ) * #(heckeMainIndices D) = D.k :=
+    by exact_mod_cast two_mul_card_heckeMainIndices D
+  simpa [normalizedHeckeValueReciprocal_one, Finset.sum_const, nsmul_eq_mul, card_attach,
+    ← mul_assoc, h_card] using h
 
 /-- The local norm is bounded at one twist of coprime modulus, with separate bounds
 for the main-pair factors and the ramified factors. -/
@@ -217,31 +183,25 @@ lemma norm_padic_normalizedHeckeValueReciprocal_le (j : D.LiftIndex)
     (ϑ : D.Twist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ) {a ρ : ℝ}
     (hG : ∀ b : ↥(heckeMainIndices D), ‖ι.iso (G b ϑ)‖ ≤ Real.exp a)
     (h_ram : ∀ b ∈ lowerExchangeRatioIndices D,
-      ‖ι.iso ((exchangePairAtPoint j b).ratio ϑ (heckeRatioSign b))⁻¹‖ ≤ Real.exp ρ) :
+      ‖ι.iso (((exchangePair j b.1).lowerPoint b.2).ratio ϑ (b.1.getD 1))⁻¹‖ ≤ Real.exp ρ) :
     ‖ι.iso (normalizedHeckeValueReciprocal j G ϑ)‖ ≤ Real.exp (D.k * a + 10 * D.m * ρ) := by
   have h_unit : ‖ι.iso ((ϑ.normQ : ℂ) ^ heckeRatioExponent j)⁻¹‖ = 1 := by
     simp only [map_inv₀, map_pow, map_natCast, norm_inv, norm_pow, hϑ.norm_natCast_eq_one, one_pow, inv_one]
-  have h_main : ‖ι.iso (∏ b ∈ (heckeMainIndices D).attach, G b ϑ)‖ ≤
-      Real.exp a ^ #(heckeMainIndices D) := by
-    rw [map_prod, norm_prod, ← Finset.card_attach (s := heckeMainIndices D), ← prod_const]
-    exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun b _ ↦ hG b
-  have h_other : ‖ι.iso (∏ b ∈ lowerExchangeRatioIndices D,
-        ((exchangePairAtPoint j b).ratio ϑ (heckeRatioSign b))⁻¹)‖ ≤
-      Real.exp ρ ^ #(lowerExchangeRatioIndices D) := by
-    rw [map_prod, norm_prod, ← prod_const]
-    exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) h_ram
-  rw [normalizedHeckeValueReciprocal, map_mul, norm_mul, h_unit, one_mul, map_pow, norm_pow,
-    map_mul, norm_mul]
-  calc _ ≤ (Real.exp a ^ #(heckeMainIndices D) * Real.exp ρ ^ #(lowerExchangeRatioIndices D)) ^ 2 := by
-        gcongr
-    _ = _ := by
-      have h_main_card : (2 : ℝ) * #(heckeMainIndices D) = D.k :=
-        by exact_mod_cast two_mul_card_heckeMainIndices D
-      rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_nat_mul,
-        card_lowerExchangeRatioIndices]
-      congr 1
-      push_cast
-      linear_combination a * h_main_card
+  have h_bound := Finset.norm_map_inv_mul_prod_inv_sq_le ι.iso
+    (heckeMainIndices D).attach (lowerExchangeRatioIndices D)
+    ((ϑ.normQ : ℂ) ^ heckeRatioExponent j) (fun i ↦ G i ϑ)
+    (fun b ↦ ((exchangePair j b.1).lowerPoint b.2).ratio ϑ (b.1.getD 1))
+    (a := fun _ ↦ a) (b := fun _ ↦ ρ) h_unit.le (fun i _ ↦ hG i) h_ram
+  have h_main_card : (2 : ℝ) * #(heckeMainIndices D) = D.k :=
+    by exact_mod_cast two_mul_card_heckeMainIndices D
+  have h_cost :
+      2 * ((#(heckeMainIndices D) : ℝ) * a + (#(lowerExchangeRatioIndices D) : ℝ) * ρ) =
+        D.k * a + 10 * D.m * ρ := by
+    rw [card_lowerExchangeRatioIndices]
+    push_cast
+    linear_combination a * h_main_card
+  simpa only [normalizedHeckeValueReciprocal, Finset.sum_const,
+    nsmul_eq_mul, card_attach, h_cost] using h_bound
 
 end New.Data
 

@@ -1,6 +1,7 @@
 module
 
 public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.ThetaLift.Chains.GluingTranslations
 public import AutomorphicTheory.ThetaLift.Chains.SchrodingerAtSplitLevel
 public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import AutomorphicTheory.Weil.DualPair.WeilAction
@@ -24,73 +25,6 @@ open Exchange
 
 noncomputable section
 
-namespace ThetaLift
-
-open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw
-  SemilocalField
-
-open scoped TensorProduct
-
-variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
-  [DecidableEq n] [Fintype n'] [DecidableEq n'] {P S : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime]
-  {m : Type} [Fintype m] [DecidableEq m]
-
-open Weil.Seesaw in
-variable {E n : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)} in
-variable (n) in
-/-- The finite adelic matrix whose last column is `-y / N` at the places of `P` and zero at the
-other places, and whose other columns are zero. -/
-def Seesaw.poleColumn (y : n' → P → ZMod N) : n' × (n ⊕ Unit) → 𝔸f E :=
-  fun p ↦ if p.2.isRight then -residueOverN (y p.1) else 0
-
-open Weil.Seesaw in
-variable {E n : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)} in
-omit [Fintype n'] [DecidableEq n'] [Fact N.Prime] in
-/-- The last column of `poleColumn` is `-y / N`, and every other column is zero. -/
-lemma Seesaw.poleColumn_eq (y : n' → P → ZMod N) :
-    poleColumn n y = fun p ↦ if p.2.isRight then -residueOverN (y p.1) else 0 := rfl
-
-open Weil.Seesaw in
-variable (m) in
-/-- The finite adelic matrix whose last row is the conjugate of `-y / N`, supported at the
-conjugates of the places of `P`, and whose other rows are zero. -/
-def Seesaw.poleRow (y : n' → P → ZMod N) : (m ⊕ Unit) × n' → 𝔸f E :=
-  fun p ↦ if p.1.isRight then -star (residueOverN (y p.2)) else 0
-
-open Weil.Seesaw in
-omit [WeilData E] [Fintype n'] [DecidableEq n'] [Fact N.Prime]
-  [Fintype m] [DecidableEq m] in
-/-- The last row of `poleRow` is the conjugate of `-y / N`, and every other row is zero. -/
-lemma Seesaw.poleRow_eq (y : n' → P → ZMod N) :
-    poleRow m y = fun p ↦ if p.1.isRight then -star (residueOverN (y p.2)) else 0 := rfl
-
-open Weil.Seesaw in
-omit [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] [DecidableEq n'] [Fact N.Prime] in
-/-- The entries of `poleColumn n y` vanish at the places outside `P`. -/
-lemma Seesaw.poleColumn_apply_eq_zero (y : n' → P → ZMod N) (k : n' × (n ⊕ Unit)) (w : FinPlace E)
-    (hw : w ∉ P) : poleColumn n y k w = 0 := by
-  simp [poleColumn_eq, apply_ite, ite_apply, hw]
-
-open Weil.Seesaw in
-omit [WeilData E] [Fintype n'] [DecidableEq n'] [Fact N.Prime] [Fintype m] [DecidableEq m] in
-/-- The entries of `poleRow m y` vanish at the places whose conjugate is outside `P`. -/
-lemma Seesaw.poleRow_apply_eq_zero (y : n' → P → ZMod N) (k : (m ⊕ Unit) × n') (w : FinPlace E)
-    (hw_star : star w ∉ P) : poleRow m y k w = 0 := by
-  simp [poleRow_eq, apply_ite, ite_apply, hw_star]
-
-open Weil.Seesaw in
-open scoped Classical in
-variable (n n' P N m) in
-/-- For a double lift, the sum over the vectors `y / N` with at most simple poles at `P`, modulo
-integral vectors, of the translation of the first datum by the last column `-y / N` and of the
-second by the last row `-ȳ / N`. -/
-def Seesaw.doubleLiftGluing : Module.End ℂ
-    (((stdSpace E (n ⊕ Unit)).hom (stdSpace E n')).finitePart ⊗[ℂ]
-      ((stdSpace E n').hom (stdSpace E (m ⊕ Unit))).finitePart) :=
-  ∑ y : n' → P → ZMod N,
-    TensorProduct.map (heisenbergFinPart _ (poleColumn n y)) (heisenbergFinPart _ (poleRow m y))
-
-end ThetaLift
 namespace AutomorphicForm.IsSplitLevel
 open ThetaLift
 open Matrix GeneralLinearGroup Fintype WeilData Exchange Finset Gf stdLattice Space Seesaw

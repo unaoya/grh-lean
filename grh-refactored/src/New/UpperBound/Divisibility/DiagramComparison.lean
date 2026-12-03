@@ -44,6 +44,37 @@ noncomputable def diagramComparisonLoss (d p N : ℕ) [Fact d.Prime] (κ : Φ �
     (if p = d then 1 / 2 * ∑ τ : Φ, columnBoxOverlapBound p κ N S τ (pr 0 τ) 0 else 0) +
     directionJetFactorialLoss p (Fintype.card Φ) N (boxes κ N)
 
+/-- The accumulated comparison loss for the diagrams truncated at the given sequence of ranks. -/
+noncomputable def diagramComparisonLossSum (d p m : ℕ) [Fact d.Prime]
+    (rankAt : ℕ → ℕ) (κ : Φ → ℕ → ℕ) (pr : ℕ → Equiv.Perm Φ)
+    (S : Finset Φ) (x₁ ε : ℝ) : ℝ :=
+  ∑ j ∈ range m, diagramComparisonLoss d p (rankAt j) κ pr S x₁ ε
+
+/-- The four contributions to the comparison loss are nonnegative. -/
+lemma diagramComparisonLoss_nonneg (d p N : ℕ) [Fact d.Prime] [Fact p.Prime]
+    (κ : Φ → ℕ → ℕ) (pr : ℕ → Equiv.Perm Φ) (S : Finset Φ) {x₁ ε : ℝ} (hε : 0 ≤ ε) :
+    0 ≤ diagramComparisonLoss d p N κ pr S x₁ ε := by
+  have h_pi : 0 ≤ piPrimeValuation d p := by
+    unfold piPrimeValuation
+    split <;> norm_num
+  have h_overlap : 0 ≤ if p = d then
+      1 / 2 * ∑ τ : Φ, columnBoxOverlapBound p κ N S τ (pr 0 τ) 0 else 0 := by
+    split
+    · refine mul_nonneg (by norm_num) (sum_nonneg fun τ _ ↦ ?_)
+      unfold columnBoxOverlapBound
+      positivity
+    · exact le_rfl
+  have h_gamma := gammaPrime_nonneg d p
+  unfold diagramComparisonLoss directionJetFactorialLoss
+  positivity
+
+/-- The sum of the comparison losses at the successive ranks is nonnegative. -/
+lemma diagramComparisonLossSum_nonneg (d p m : ℕ) [Fact d.Prime] [Fact p.Prime]
+    (rankAt : ℕ → ℕ) (κ : Φ → ℕ → ℕ) (pr : ℕ → Equiv.Perm Φ) (S : Finset Φ)
+    {x₁ ε : ℝ} (hε : 0 ≤ ε) :
+    0 ≤ diagramComparisonLossSum d p m rankAt κ pr S x₁ ε :=
+  sum_nonneg fun j _ ↦ diagramComparisonLoss_nonneg d p (rankAt j) κ pr S hε
+
 variable {d p N k a : ℕ} [Fact d.Prime] [q : Fact p.Prime]
   {κ : Φ → ℕ → ℕ} {W : Φ → ℕ} {pr : ℕ → Equiv.Perm Φ} {A S : Finset Φ} {x₁ ε : ℝ}
 

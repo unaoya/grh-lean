@@ -5,6 +5,7 @@ public import New.YoungDiagram.Grids.Parameters
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedSpaces
 
 /-!
 # Hermitian spaces for the lift and its target
@@ -19,42 +20,6 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 open Exchange
 
 noncomputable section
-
-/-- The bijection from κ plus a string of length 2ϱ + 1 to the basis indices
-`MatrixAlgebra.Shape.BesselIndex`: κ goes to the x_i, and the string index a goes to e_a if a < ϱ, to z if
-a = ϱ and to e*_{2ϱ−a} if a > ϱ (e and e* numbered from 0). -/
-def MatrixAlgebra.Shape.besselIndexEquiv (𝔰 : Shape) : 𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex where
-  toFun
-    | .inl i => .inr (.inl (.inl i))
-    | .inr a =>
-      if h : a.val < 𝔰.ϱ then .inl ⟨a.val, h⟩
-      else if h_eq : a.val = 𝔰.ϱ then .inr (.inl (.inr ()))
-      else .inr (.inr ⟨2 * 𝔰.ϱ - a.val, by have := a.isLt; omega⟩)
-  invFun
-    | .inl i => .inr ⟨i.val, by have := i.isLt; omega⟩
-    | .inr (.inl (.inl i)) => .inl i
-    | .inr (.inl (.inr _)) => .inr ⟨𝔰.ϱ, by omega⟩
-    | .inr (.inr i) => .inr ⟨2 * 𝔰.ϱ - i.val, by omega⟩
-  left_inv
-    | .inl _ => rfl
-    | .inr a => by
-      have ha := a.isLt
-      dsimp only
-      split_ifs with h_lt h_eq
-      · rfl
-      · simp [Fin.ext_iff, h_eq]
-      · simp only [Sum.inr.injEq, Fin.ext_iff]
-        omega
-  right_inv
-    | .inl i => by simp [i.isLt]
-    | .inr (.inl (.inl _)) => rfl
-    | .inr (.inl (.inr ())) => by simp
-    | .inr (.inr i) => by
-      have hi := i.isLt
-      have h_lt : ¬ 2 * 𝔰.ϱ - i.val < 𝔰.ϱ := by omega
-      have h_eq : 2 * 𝔰.ϱ - i.val ≠ 𝔰.ϱ := by omega
-      simp only [dite_eq_right h_lt, dite_eq_right h_eq, Sum.inr.injEq, Fin.ext_iff]
-      omega
 
 namespace New.Data
 
@@ -99,48 +64,14 @@ lemma exists_space_isStd_of_le_and_gram_eq_of_lt :
   · -- For `D.m ≤ j` all signs are `1` and the standard space does it.
     exact ⟨signedSpace D.E (D.signsY j), fun _ ↦ isStd_signedSpace (D.gridSigns_eq_one hj),
       fun h_lt ↦ absurd hj h_lt.not_ge⟩
-  let J : Matrix (D.Y j) (D.Y j) D.E := gradedGram (D.indexEquivY j hj) (D.N : D.E)
-  let L : Matrix (D.Y j) (D.Y j) (𝔸f D.E) :=
-    gradedLatticeBasis (D.indexEquivY j hj) D.ideleA D.piNIdele (D.latticeScale j)
-  -- The same ordered complex frame puts the Gram matrix into the prescribed signs at every
-  -- infinite place, since the string parameter is a natural number.
   let orderX := finCongr (Fintype.card_fin (D.n j - 1)).symm
   have h_card : Exchange.negCount (D.signsY j) = (2 * D.ϱ + 1 - j + 1) / 2 :=
     (D.negCount_gridSigns false 0 j).trans (by grind)
-  let A := gradedGramFrame (D.indexEquivY j hj) orderX D.N h_card
-  have h_A (w : D.Φ) : A.conjTranspose * J.map (NumberFields.Φ w) * A = signMatrix (D.signsY j) :=
-    (gradedGramFrame_spec (D.indexEquivY j hj) orderX (NumberFields.Φ w) D.N_prime.pos h_card).1
-  have h_det (w : D.Φ) : A.det ≠ 0 :=
-    (A.isUnit_iff_isUnit_det.mp
-      (isUnit_of_mul_isUnit_right (.of_mul_eq_one _ (by rw [h_A w, signMatrix_mul_self])))).ne_zero
-  let y (w : D.Φ) : GL (D.Y j) ℂ :=
-    Matrix.GeneralLinearGroup.mkOfDetNeZero A (h_det w)
-  have hy (w : D.Φ) : (y w).val.conjTranspose * J.map (NumberFields.Φ w) * (y w).val = signMatrix (D.signsY j) :=
-    h_A w
-  -- At the finite places, the lattice with basis `L` is unimodular, so has an orthonormal basis
-  -- `L * l` with `l` integral.
-  obtain ⟨l, hl, hl_orth⟩ : ∃ l ∈ intGL (D.Y j) (Ô D.E),
-      l.val.conjTranspose * (L.conjTranspose * J.map (algebraMap D.E (𝔸f D.E)) * L) * l.val = 1 :=
-    exists_orthonormal_Ô
-      (isUnimodular_gradedLatticeBasis_gram _ D.isSplitSquarefree_piNIdele.algebraMap_eq_mul_star)
-  have hL_unit : IsUnit L :=
-    isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_right (.of_mul_eq_one _ hl_orth))
-  -- Correct `l` by an integral unitary `k` with the inverse reductions at the chosen places.
-  obtain ⟨k, hk⟩ : ∃ k : stdLevel D.E (D.Y j),
-      stdLevel.reduceFamily D.chosenPlace k = fun x ↦
-        (intGL.map (reduceAt (D.chosenPlace x)) ⟨l, hl⟩)⁻¹ :=
-    ⟨liftResidue _, reduceFamily_liftResidue _⟩
-  let k' : intGL (D.Y j) (Ô D.E) := ⟨k.val.val, k.prop⟩
-  let V : Space D.E (D.Y j) (D.signsY j) :=
-    { J
-      x := mkAdelicGL (y, hL_unit.unit * (l * k'.val))
-      gram_point :=
-        gram_mkAdelicGL hy (gram_mul_of_gram_eq rfl (gram_mul_of_gram_eq hl_orth k.val.prop)) }
-  refine ⟨V, fun h_le ↦ absurd h_le hj.not_ge, fun _ ↦ ⟨rfl, ⟨l, hl⟩ * k', fun x ↦ ?_, by rfl⟩⟩
-  have hk' : intGL.map (reduceAt (D.chosenPlace x)) k' =
-      (intGL.map (reduceAt (D.chosenPlace x)) ⟨l, hl⟩)⁻¹ :=
-    congrFun hk x
-  rw [map_mul, hk', mul_inv_cancel]
+  obtain ⟨V, h_gram, h_basis⟩ :=
+    AutomorphicForm.exists_space_gradedGram_and_latticeBasis (D.indexEquivY j hj) orderX
+      D.N_prime.pos h_card D.ideleA D.piNIdele (D.latticeScale j)
+      D.isSplitSquarefree_piNIdele.algebraMap_eq_mul_star D.chosenPlace
+  exact ⟨V, fun h_le ↦ absurd h_le hj.not_ge, fun _ ↦ ⟨h_gram, h_basis⟩⟩
 
 /-- The hermitian space `Y_j` with its lattice `𝖬_j`, chosen as in
 `exists_space_isStd_of_le_and_gram_eq_of_lt`. Its properties are `isStd_spaceY_of_le`,

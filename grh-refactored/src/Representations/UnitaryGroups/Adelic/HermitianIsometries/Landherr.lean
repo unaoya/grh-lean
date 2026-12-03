@@ -126,20 +126,6 @@ lemma UnitaryGroups.normTwoSquaresCoordinates_spec {E : Type} [Field E] [NumberF
   linear_combination (-(x - star x) ^ 2 / 4) * hI_sq
 
 /-- Let `E` be a CM field with a primitive root of unity of order `5040` and maximal real subfield
-`F`. The norm to `F` of an element of `E` is a sum of two squares in `F`. -/
-lemma UnitaryGroups.exists_norm_eq_sq_add_sq {E : Type} [Field E] [NumberField E] [IsCMField E]
-    [HasPrimitiveRoot5040 E] (x : E) :
-    ∃ a b : maximalRealSubfield E, norm (maximalRealSubfield E) x = a ^ 2 + b ^ 2 := by
-  -- As `E = F(I)` with `I² = -1`, the norm of `x = a + b I` is `a² + b²`, with `a = T x` and
-  -- `-b = T (x * I)`.
-  obtain ⟨ζ, hζ⟩ := HasPrimitiveRoot5040.exists_primitive_root (E := E)
-  let I := HasPrimitiveRoot5040.fourthRoot hζ.toInteger
-  obtain ⟨hI, hI_star⟩ : I * I = -1 ∧ star I = -I := HasPrimitiveRoot5040.fourthRoot_spec hζ.toInteger_isPrimitiveRoot
-  have hI_sq : (I : E) * I = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hI
-  have hI_conj : star (I : E) = -I := by simpa using congrArg (algebraMap (𝓞 E) E) hI_star
-  exact ⟨_, _, normTwoSquaresCoordinates_spec x (I : E) hI_sq hI_conj⟩
-
-/-- Let `E` be a CM field with a primitive root of unity of order `5040` and maximal real subfield
 `F`, and let `u` be a finite place of `E` above the place `v` of `F`. Let `a` be a finite adele of
 `E` that is fixed by conjugation and is a unit at every place. If the component of `a` at `u` is an
 element `s` of `F`, then `s` is a limit of norms from `E` in the completion of `F` at `v`. -/
@@ -332,13 +318,6 @@ lemma Core.normShear_spec (σ : Matrix Unit Unit (𝔸 E)) :
   rw [h_shear]
   simpa [a, b, normShear, ← ext_iff, mul_apply, Prod.ext_iff, h_fin.2, funext_iff]
     using fun w : InfinitePlace E ↦ complexNormShear_spec ((σ () ()).1 w)
-
-open NumberFields.Core in
-/-- Let `E` be a CM field and `σ` an adele of `E`, written as a `1 × 1` matrix. Then there are
-adeles `a` and `b = 1 + σ a` of the same norm: `ā a = b̄ b`. -/
-lemma Core.exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) :
-    ∃ a b : Matrix Unit Unit (𝔸 E), 1 + σ * a = b ∧ aᴴ * a = bᴴ * b := by
-  exact ⟨normShear σ, 1 + σ * normShear σ, rfl, normShear_spec σ⟩
 
 open NumberFields.Core in
 /-- Let `K` be a matrix over `E` that represents `1` over the adeles, into which `toAdele` embeds

@@ -8,7 +8,7 @@
 <h2 id="sec:MI-abstract"><span class="secno" data-lv="1">2.2</span> 抽象的な形：不等式が出る仕組み（案）</h2>
 <p><span class="anchor"></span></p>
 <p class="note"><strong>この節について。</strong>主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出す案である。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。<strong>書き手の案で、Lean に、この形の一つの定理があるわけではない</strong>（部品は在る。<a class="ref" href="#sec:MI-abstract-lean">2.2.6</a>）。人（数学者）の意図とすり合わせるための、たたき台。どの仮定から出発するかは、これから決める。定理環境は、Lean の主張に使う決まりなので、ここでは使わない。</p>
-<h3 id="zztok399zz-設定"><span class="secno" data-lv="2">2.2.1</span> 設定</h3>
+<h3 id="zztok427zz-設定"><span class="secno" data-lv="2">2.2.1</span> 設定</h3>
 <ul>
 <li><p><strong>空間と写像。</strong><span class="math inline">\(V\)</span> を複素ベクトル空間、<span class="math inline">\(\dim V = d\)</span> とする。<span class="math inline">\(\mathrm{Tw}\)</span> を集合（ひねり）、<span class="math inline">\(1 \in \mathrm{Tw}\)</span> とする。<span class="math inline">\(\psi \in \mathrm{Tw}\)</span> ごとに、内積の付いた複素ベクトル空間 <span class="math inline">\(W_\psi\)</span> と、線形写像 <span class="math inline">\(T_\psi : V \to W_\psi\)</span>。<span class="math inline">\(T_1\)</span> は単射とする。</p></li>
 <li><p><strong>整な構造。</strong>素数 <span class="math inline">\(p\)</span> と同型 <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span> ごとに、<span class="math inline">\(\mathcal{O}_\iota = \{x \in \mathbb{C} : |\iota(x)|_p \le 1\}\)</span> の上の部分加群 <span class="math inline">\(\Lambda_{\psi,\iota} \subset W_\psi\)</span>。<span class="math inline">\(\bar\iota = \iota\circ(\text{複素共役})\)</span> として、<span class="math inline">\(\langle\Lambda_{\psi,\bar\iota}, \Lambda_{\psi,\iota}\rangle \subset \mathcal{O}_\iota\)</span>。</p></li>
@@ -20,7 +20,7 @@
 <li><p><strong>体積</strong>：<span class="math inline">\(Z(\psi) = \det(T_\psi^{*}T_\psi)\)</span>。<span class="math inline">\(T_\psi^{*}\)</span> は随伴で、数として定めるには、<span class="math inline">\(V\)</span> に内積を一つ決める。下の仮定 (H1) は、比 <span class="math inline">\(Z(\psi)/Z(1)\)</span> だけの主張で、結論も、内積の取り方によらない。<span class="math inline">\(v_1, \dots, v_d \in V\)</span> について、送った先のグラム行列式は、<span class="math inline">\(\det\bigl(\langle T_\psi v_i, T_\psi v_k\rangle\bigr) = Z(\psi)\cdot\det\bigl(\langle v_i, v_k\rangle\bigr)\)</span>：送ったベクトルが張る平行体の体積（の二乗）は、写像の倍率と、もとの平行体の体積の積である。</p></li>
 <li><p><strong>指数</strong>：<span class="math inline">\(V\)</span> の元の族 <span class="math inline">\(y = (y_1, \dots, y_n)\)</span> について、<span class="math inline">\(N_{\iota,\psi}(y)\)</span>。<span class="math inline">\(T_\psi y_i\)</span> たちが、格子 <span class="math inline">\(\Lambda_{\psi,\iota}\)</span> に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義 <a class="ref" href="sec-stateAb.html#def:index">6.1.4</a> の形）。</p></li>
 </ul>
-<h3 id="zztok401zz-理想の形"><span class="secno" data-lv="2">2.2.2</span> 理想の形</h3>
+<h3 id="zztok429zz-理想の形"><span class="secno" data-lv="2">2.2.2</span> 理想の形</h3>
 <p><span class="anchor" id="sec:MI-abstract-ideal"></span></p>
 <p>まず、いちばん簡単な場合：<span class="math inline">\(V\)</span> の基底が、すべて、短いベクトルで取れる場合を考える。</p>
 <p><strong>出てくる数。</strong></p>
@@ -113,7 +113,7 @@
 <li><p><strong>積公式。</strong><span class="math inline">\(T_1\)</span> が単射で、<span class="math inline">\(y\)</span> が基底なので、<span class="math inline">\(H \ne 0\)</span>。<span class="math inline">\(0\)</span> でない数は、すべての素点での大きさの対数の和が <span class="math inline">\(0\)</span> 以上（補題 <a class="ref" href="sec-MI-application.html#lem:C-rational">2.3.3</a>）： <span class="math display">\[d\cdot M \;\le\; d\cdot\ell + E + \sum_p(2e_p + a_p)\log p .\]</span></p></li>
 <li><p><strong>打ち消し。</strong><span class="math inline">\(\ell = M - R + 2G + \varepsilon\)</span> と、<span class="math inline">\(\sum_pe_p\log p \le -d\hat{G} + \delta\)</span> を入れると、<span class="math inline">\(d\cdot M\)</span> が両辺から消えて、結論になる。</p></li>
 </ol>
-<h3 id="zztok405zz-現実の形短いベクトルが基底に足りない"><span class="secno" data-lv="2">2.2.3</span> 現実の形：短いベクトルが、基底に足りない</h3>
+<h3 id="zztok433zz-現実の形短いベクトルが基底に足りない"><span class="secno" data-lv="2">2.2.3</span> 現実の形：短いベクトルが、基底に足りない</h3>
 <p><span class="anchor" id="sec:MI-abstract-partial"></span></p>
 <p><strong>理想の形は、そのままでは実現できない。</strong>(H4) を満たす、<span class="math inline">\(V\)</span> の基底は、取れない。取れるのは、<span class="math inline">\(n &lt; d\)</span> 本の、一次独立な、短いベクトルだけである。そこで、残りの <span class="math inline">\(d - n\)</span> 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。少し複雑になるが、同じ仕組みで、不等式が出る。</p>
 <p><strong>仮定の変え方。</strong>(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、<span class="math inline">\(n\)</span> 本についての仮定に替え、二つ足す。新しい誤差の数：<span class="math inline">\(\beta\)</span>、<span class="math inline">\(c_p\)</span>（和の読み方は、理想の形と同じ）。</p>
@@ -170,7 +170,7 @@
 <li><p><strong>消える数の係数が、<span class="math inline">\(d\)</span> から <span class="math inline">\(n\)</span> に変わる。</strong><span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> は、どちらも <span class="math inline">\(2n\)</span> 倍で出るので、打ち消しは、同じように起きる。</p></li>
 </ul>
 <p><strong>なぜ、部分空間で済ませないか</strong>（書き手の考え）。<span class="math inline">\(y\)</span> が張る部分空間 <span class="math inline">\(V_0 \subset V\)</span> に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、<span class="math inline">\(T_\psi|_{V_0}\)</span> の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、<span class="math inline">\(V\)</span> の全体での行列式についてのものである。だから、<span class="math inline">\(V\)</span> の基底まで補って、全体の行列式に戻す。</p>
-<h3 id="zztok408zz-具体的な入力との対応"><span class="secno" data-lv="2">2.2.4</span> 具体的な入力との対応</h3>
+<h3 id="zztok436zz-具体的な入力との対応"><span class="secno" data-lv="2">2.2.4</span> 具体的な入力との対応</h3>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
@@ -245,22 +245,20 @@
 </table></div>
 </div>
 <p><strong>上の列（補助の空間と、四角形）は、主張には現れない。</strong>(H4<span class="math inline">\(&#39;\)</span>)、(H5<span class="math inline">\(&#39;\)</span>) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（<a class="ref" href="sec-MI-application.html#sec:MI-assembly">2.3.4</a>）の六つの段は、現実の形の証明に、具体的な数を入れたものである。</p>
-<h3 id="zztok419zz-注"><span class="secno" data-lv="2">2.2.5</span> 注</h3>
+<h3 id="zztok447zz-注"><span class="secno" data-lv="2">2.2.5</span> 注</h3>
 <ul>
 <li><p><strong>(H5) は、すべての許されるひねりについての仮定。</strong>証明が使うのは、<span class="math inline">\(\iota\)</span> ごとに、(H3) の <span class="math inline">\(\xi_\iota\)</span> 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。</p></li>
 <li><p><strong>補うベクトルの取り方。</strong>(H6) は、<span class="math inline">\(y\)</span> を決めた後に、<span class="math inline">\(z\)</span> を取る形である。「大きさと分母の分かったベクトルが、<span class="math inline">\(V\)</span> を張る」と仮定しておけば、どの <span class="math inline">\(y\)</span> にも、その中から <span class="math inline">\(z\)</span> を選んで補える。実際の定理（補助の形式が張る。定理 <a class="ref" href="sec-C-aux.html#thm:C-aux">9.1.2</a>）は、この形である。</p></li>
 <li><p><strong>(H5) の関係式</strong><span class="math inline">\(\ \sum_pe_p\log p \le -n\hat{G} + \delta\)</span> は、組み立ての段 (2) の式 <span class="math inline">\(\sum_{p \in U}e_p\log p \le d\cdot I - n\,\hat{G}\)</span> に合わせた（<span class="math inline">\(\delta = d\cdot I\)</span>）。Lean の主不等式の証明と、一行ずつ照らしてはいない。</p></li>
 </ul>
-<h3 id="zztok421zz-lean-に在るもの"><span class="secno" data-lv="2">2.2.6</span> Lean に在るもの</h3>
+<h3 id="zztok449zz-lean-に在るもの"><span class="secno" data-lv="2">2.2.6</span> Lean に在るもの</h3>
 <p><span class="anchor" id="sec:MI-abstract-lean"></span></p>
+<p>印 <code>snap-20261204-1</code> から、この節の形の定理が、Lean に在る（<span class="src">NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean</span>、<span class="src">NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean</span>。書き手は、作業の担当の報告の中の署名を読んで、この節の仮定と結論に、項ごとに当てた。Lean の本文は、読んでいない）。</p>
 <ul>
-<li><p><strong>印 <code>snap-20261203-8</code> に在るもの。</strong>ひねり付きの格子の構造（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Basic.lean#L30"><code>TwistedLattice</code></a>。上の設定に、ほぼ当たる）。一つの <span class="math inline">\(\iota\)</span> での評価（補題 <a class="ref" href="sec-MI-application.html#lem:C-product">2.3.2</a>）。積公式の補題（補題 <a class="ref" href="sec-MI-application.html#lem:C-rational">2.3.3</a>）。仮定から結論を出す、一つの定理は、この印には無い（定理 C の証明と、主不等式の証明に、分かれて入っている）。</p></li>
-<li><p><strong>その後に、実装されたもの</strong>（2026-12-03 の夜。作業の担当の報告による。書き手は、報告の中の署名を読んだ。Lean の本文は、まだ、こちらの版に来ていない）。この節の形の定理が、二つ、<span class="sans-serif">ProductFormula.TwistedLattice</span> の名前空間に入った。</p>
-<ul>
-<li><p><strong>芯</strong>（<span class="sans-serif">neg_le_covolume_add_index_of_product_formula</span>）：現実の形の証明の、積公式までの段。族 <span class="math inline">\(y\)</span> は、長さでなく、共体積で受け取る。ひねりの族 <span class="math inline">\(\theta\)</span> を引数に取り、指数は <span class="math inline">\(\theta_\iota\)</span> でだけ仮定する。結論は <span class="math inline">\(-B \le c + 2\delta + n&#39;(h + G)\)</span>。</p></li>
-<li><p><strong>現実の形</strong>（<span class="sans-serif">mul_remainder_le_of_short_family</span>）：仮定は、(H1)、(H2)（右辺が <span class="math inline">\(\exp(-dM + E)\)</span>）、(H3)（良いひねりの族 <span class="math inline">\(\theta\)</span> と、その上界。和は <span class="math inline">\(A\)</span> 以下）、(H4<span class="math inline">\(&#39;\)</span>)（<span class="math inline">\(\ell = M - R + 2G + \varepsilon\)</span>）、(H5<span class="math inline">\(&#39;\)</span>)（許されるすべてのひねりで。和は <span class="math inline">\(-n\hat{G} + \delta\)</span> 以下）、(H6)（大きさ <span class="math inline">\(\beta\)</span> と、分母 <span class="math inline">\(c_p\)</span> の分かったベクトルの集合 <span class="math inline">\(Z\)</span> が、<span class="math inline">\(V\)</span> を張る。和は <span class="math inline">\(C\)</span> 以下）、(H7)。結論は <span class="math display">\[n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + E + A + (d - n)(\beta + C)\]</span> で、この節の現実の形の結論と、項ごとに同じである。素数についての和は、有限集合 <span class="math inline">\(U \supseteq S\)</span> についての、一様な上界の形。</p></li>
-</ul>
-<p>主不等式 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L108"><code>star_inequality</code></a> の証明は、この定理の当てはめに、書き換えられた、と報告にある。当てはめの側に残るのは、定理 A(a)、A(b)、B から族を作る所と、誤差の比べ。</p></li>
+<li><p><strong>設定</strong>：ひねり付きの格子の構造 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/Basic.lean#L30"><code>TwistedLattice</code></a>。</p></li>
+<li><p><strong>芯</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>）：現実の形の証明の、積公式までの段。族 <span class="math inline">\(y\)</span> は、長さでなく、共体積で受け取る。ひねりの族 <span class="math inline">\(\theta\)</span> を引数に取り、指数は <span class="math inline">\(\theta_\iota\)</span> でだけ仮定する。結論は <span class="math inline">\(-B \le c + 2\delta + n&#39;(h + G)\)</span>。部品は、一つの <span class="math inline">\(\iota\)</span> での評価（補題 <a class="ref" href="sec-MI-application.html#lem:C-product">2.3.2</a>）と、積公式の補題（補題 <a class="ref" href="sec-MI-application.html#lem:C-rational">2.3.3</a>）。</p></li>
+<li><p><strong>現実の形</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.mul_remainder_le_of_short_family</code></a>）：仮定は、(H1)、(H2)（右辺が <span class="math inline">\(\exp(-dM + E)\)</span>）、(H3)（良いひねりの族 <span class="math inline">\(\theta\)</span> と、その上界。和は <span class="math inline">\(A\)</span> 以下）、(H4<span class="math inline">\(&#39;\)</span>)（<span class="math inline">\(\ell = M - R + 2G + \varepsilon\)</span>）、(H5<span class="math inline">\(&#39;\)</span>)（許されるすべてのひねりで。和は <span class="math inline">\(-n\hat{G} + \delta\)</span> 以下）、(H6)（大きさ <span class="math inline">\(\beta\)</span> と、分母 <span class="math inline">\(c_p\)</span> の分かったベクトルの集合 <span class="math inline">\(Z\)</span> が、<span class="math inline">\(V\)</span> を張る。和は <span class="math inline">\(C\)</span> 以下）、(H7)。結論は <span class="math display">\[n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + E + A + (d - n)(\beta + C)\]</span> で、この節の現実の形の結論と、項ごとに同じである。素数についての和は、有限集合 <span class="math inline">\(U \supseteq S\)</span> についての、一様な上界の形。</p></li>
+<li><p><strong>当てはめ</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L42"><code>Data.mul_totalRemainder_le_of_short_target_family</code></a>）：目標の格子、鎖の逆体積、補助の形式を入れたもの。主不等式 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a> は、これに、定理 A(a)、A(b)、B から作った族を渡し、誤差を比べる。以前の定理 C（族と、共体積と、指数を仮定に取る形）は、この印で消えた。</p></li>
 </ul>
 
 <div class="pager"><span><a href="sec-MI-statement.html">← 2.1 主張</a></span><span><a href="sec-MI-application.html">2.3 当てはめ：具体的な数での計算 →</a></span></div></main></div></body></html>

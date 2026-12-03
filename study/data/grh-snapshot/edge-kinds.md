@@ -8,9 +8,9 @@
 
 | 種類 | New → New | New → Lib | Lib → Lib |
 |---|---:|---:|---:|
-| 主張 | 27880 | 26347 | 224410 |
-| 証明 | 22242 | 24939 | 164440 |
-| 定義の中の証明 | 723 | 611 | 4470 |
+| 主張 | 21900 | 19259 | 233458 |
+| 証明 | 18805 | 20558 | 170023 |
+| 定義の中の証明 | 656 | 485 | 4615 |
 | 存在を構成に | 6 | 0 | 0 |
 
 ## 2. 存在定理を選んで作る定義
@@ -19,7 +19,7 @@
 
 | 定義 | モジュール | 選ばれる定理 | 定理のモジュール | 主張で使う宣言 | 定理は枝の頂点か |
 |---|---|---|---|---:|---|
-| `New.Data.spaceY` | New.AutomorphicForm.Spaces.GradedLiftSpaces | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.AutomorphicForm.Spaces.GradedLiftSpaces | 170 |  |
+| `New.Data.spaceY` | New.AutomorphicForm.Spaces.GradedLiftSpaces | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | New.AutomorphicForm.Spaces.GradedLiftSpaces | 119 |  |
 | `New.Data.chiM` | New.NumberTheory.Levels.LevelM.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.NumberTheory.Levels.LevelM.ChosenPlaces | 3 |  |
 | `New.Data.chiM` | New.NumberTheory.Levels.LevelM.ChosenPlaces | `New.Data.instNumberFieldE` | New.Setting.Data | 3 |  |
 | `New.Data.chiZero` | New.NumberTheory.Levels.LevelM.ChosenPlaces | `New.Data.exists_char_hasWeight` | New.NumberTheory.Levels.LevelM.ChosenPlaces | 1 |  |
@@ -32,11 +32,10 @@ Lib の定義の分：0 件（表は `edge-kinds.json`）。
 
 New の宣言だけを、その見方の辺でたどる。
 
-`New.star_inequality` が直接使う枝（主な枝）：New.Data.integral_forms_long_of_targetIndexNorm_le（`New.Data.integral_forms_long_of_targetIndexNorm_le`）、New.Data.exists_targetMinorCoordinates_projectedPoincare（`New.Data.exists_targetMinorCoordinates_projectedPoincare`）、シーソー恒等式（`New.Data.seesaw_identity`）、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top（`New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top`）、New.Data.sum_allowedLoss_mul_log_le（`New.Data.sum_allowedLoss_mul_log_le`）、New.Data.le_finrank_ramifiedSourceForm（`New.Data.le_finrank_ramifiedSourceForm`）、New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le（`New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le`）。各欄は、主な枝それぞれから届くか（○）届かないか（×）を、この順に並べたもの：New.Data.integral_forms_long_of_targetIndexNorm_le／New.Data.exists_targetMinorCoordinates_projectedPoincare／シーソー恒等式／New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top／New.Data.sum_allowedLoss_mul_log_le／New.Data.le_finrank_ramifiedSourceForm／New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le
+`New.star_inequality` が直接使う枝（主な枝）：New.Data.mul_totalRemainder_le_of_short_target_family（`New.Data.mul_totalRemainder_le_of_short_target_family`）、New.Data.exists_targetMinorCoordinates_projectedPoincare（`New.Data.exists_targetMinorCoordinates_projectedPoincare`）、シーソー恒等式（`New.Data.seesaw_identity`）、New.Data.instHasLevelAndSizeBoundsEFilling（`New.Data.instHasLevelAndSizeBoundsEFilling`）、New.Data.sum_allowedLoss_mul_log_le（`New.Data.sum_allowedLoss_mul_log_le`）、New.Data.le_finrank_ramifiedSourceForm（`New.Data.le_finrank_ramifiedSourceForm`）、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top（`New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top`）。各欄は、主な枝それぞれから届くか（○）届かないか（×）を、この順に並べたもの：New.Data.mul_totalRemainder_le_of_short_target_family／New.Data.exists_targetMinorCoordinates_projectedPoincare／シーソー恒等式／New.Data.instHasLevelAndSizeBoundsEFilling／New.Data.sum_allowedLoss_mul_log_le／New.Data.le_finrank_ramifiedSourceForm／New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top
 
 | 道具の枝 | 全部 | 存在を除く | 定義の中の定理を除く | 仮に整理の案 2 も |
 |---|---|---|---|---|
-| New.Data.instHasLevelAndSizeBoundsEFilling | ××××××○ | ××××××○ | ××××××○ | ××××××○ |
 
 ○＝届く、×＝届かない。
 
@@ -44,13 +43,13 @@ New の宣言だけを、その見方の辺でたどる。
 
 New の宣言だけの部分グラフで、`star_inequality` を根に支配木を作り、直下の枝（New の宣言 10 以上）を出す。
 
-**全部**：New の宣言 3424。枝：New.Data.integral_forms_long_of_targetIndexNorm_le 2001、New.Data.exists_targetMinorCoordinates_projectedPoincare 268、シーソー恒等式 147、New.Data.instHasLevelAndSizeBoundsEFilling 50、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 34、New.Data.sum_allowedLoss_mul_log_le 24、`New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq` 14、New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le 11、New.Data.le_finrank_ramifiedSourceForm 11、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：853
+**全部**：New の宣言 2518。枝：New.Data.mul_totalRemainder_le_of_short_target_family 1365、New.Data.exists_targetMinorCoordinates_projectedPoincare 222、シーソー恒等式 91、New.Data.instHasLevelAndSizeBoundsEFilling 16、New.Data.sum_allowedLoss_mul_log_le 15、New.Data.le_finrank_ramifiedSourceForm 13、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 10、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：775
 
-**存在を除く**：New の宣言 3424。枝：New.Data.integral_forms_long_of_targetIndexNorm_le 2001、New.Data.exists_targetMinorCoordinates_projectedPoincare 268、シーソー恒等式 147、New.Data.instHasLevelAndSizeBoundsEFilling 50、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 34、New.Data.sum_allowedLoss_mul_log_le 24、`New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq` 14、New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le 11、New.Data.le_finrank_ramifiedSourceForm 11、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：853
+**存在を除く**：New の宣言 2518。枝：New.Data.mul_totalRemainder_le_of_short_target_family 1365、New.Data.exists_targetMinorCoordinates_projectedPoincare 222、シーソー恒等式 91、New.Data.instHasLevelAndSizeBoundsEFilling 16、New.Data.sum_allowedLoss_mul_log_le 15、New.Data.le_finrank_ramifiedSourceForm 13、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 10、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：775
 
-**定義の中の定理を除く**：New の宣言 3388。枝：New.Data.integral_forms_long_of_targetIndexNorm_le 1999、New.Data.exists_targetMinorCoordinates_projectedPoincare 265、シーソー恒等式 147、New.Data.instHasLevelAndSizeBoundsEFilling 51、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 34、New.Data.sum_allowedLoss_mul_log_le 24、`New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq` 14、New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le 13、New.Data.le_finrank_ramifiedSourceForm 11、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：819
+**定義の中の定理を除く**：New の宣言 2492。枝：New.Data.mul_totalRemainder_le_of_short_target_family 1367、New.Data.exists_targetMinorCoordinates_projectedPoincare 219、シーソー恒等式 91、New.Data.instHasLevelAndSizeBoundsEFilling 17、New.Data.sum_allowedLoss_mul_log_le 15、New.Data.le_finrank_ramifiedSourceForm 13、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 10、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：749
 
-**仮に整理の案 2 も**：New の宣言 3388。枝：New.Data.integral_forms_long_of_targetIndexNorm_le 1999、New.Data.exists_targetMinorCoordinates_projectedPoincare 265、シーソー恒等式 147、New.Data.instHasLevelAndSizeBoundsEFilling 51、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 34、New.Data.sum_allowedLoss_mul_log_le 24、`New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq` 14、New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le 13、New.Data.le_finrank_ramifiedSourceForm 11、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：819
+**仮に整理の案 2 も**：New の宣言 2492。枝：New.Data.mul_totalRemainder_le_of_short_target_family 1367、New.Data.exists_targetMinorCoordinates_projectedPoincare 219、シーソー恒等式 91、New.Data.instHasLevelAndSizeBoundsEFilling 17、New.Data.sum_allowedLoss_mul_log_le 15、New.Data.le_finrank_ramifiedSourceForm 13、New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top 10、`New.Data.trace_heckeOnGood_eq` 10。枝の外（共有と小さい枝）：749
 
 ## 5. 枝の頂点を、外から直接使う定理
 
@@ -58,7 +57,4 @@ New の宣言だけの部分グラフで、`star_inequality` を根に支配木�
 
 | 使う定理 | モジュール | 使う枝の頂点 | 主張に現れる本体の宣言 |
 |---|---|---|---:|
-| `New.Data.hasAmplitudeBlocks_scaledPoincare` | New.BesselPoincare.AmplitudeBlocks | New.Data.instHasLevelAndSizeBoundsEFilling | 24 |
-| `New.Data.isNearIsometry_e₀_comp_scaledPoincare` | New.BesselPoincare.NearIsometry | New.Data.instHasLevelAndSizeBoundsEFilling | 46 |
-| `New.Data.sum_hilbertSchmidtNorm_scaledPoincare_sq_le` | New.MainInequality.Application.SecondMoment | New.Data.instHasLevelAndSizeBoundsEFilling | 48 |
 

@@ -35,7 +35,7 @@
   "IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises",
   "IsWeakChainDatum.gaugeLe_restrictedChain_one",
   "IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum",
-  "Data.span_isShort_eq_top",
+  "AutomorphicForm.span_isShort_eq_top",
   "card_stdClasses_le_exp",
   "isBranchingMap_branching"
  ],

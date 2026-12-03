@@ -4,9 +4,6 @@ public import NumberTheory.ClassField.HeckeL.EulerProduct
 public import NumberTheory.ClassField.Places.CMExtensions
 public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
-public import New.Setting.Data
-public import New.NumberTheory.Levels.LevelN.LevelRange
-public import New.NumberTheory.PrimeSums.PrimeSums
 public import AutomorphicTheory.ThetaFunction.CMConstants.VacuumCMConstants
 public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import AutomorphicTheory.ThetaFunction.CM.FiniteLattices
@@ -16,7 +13,7 @@ public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 
 /-! # Split places away from the descent level -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
 
 namespace ThetaLift.Selmer
 end ThetaLift.Selmer

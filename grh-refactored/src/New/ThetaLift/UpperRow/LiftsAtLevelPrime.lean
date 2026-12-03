@@ -18,6 +18,8 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 namespace New.Data
 
+open scoped TensorProduct
+
 /-! ## Reduction of all lifts to direct lifts at N -/
 
 section ChainAtLevel
@@ -121,7 +123,7 @@ and let `v j` be in the finite part of the Weil representation of `Hom (X_j, X_{
 the integer of `E` with `π π̄ = N`. The places `D.piNPlaces` dividing `π`, like those of
 `Σ_N = D.nonInducedPlaces`, give with their conjugates all places above `N`. Project the `v j` on
 the vacuum at these places (`vacuumProjFinPart`), glue `v (2 i)` and `v (2 i + 1)` to one tensor
-(`gluedDoubleLiftDatum`), and take the double lift `X_{2i} → X_{2i+1} → X_{2i+2}`: `liftInPairs`
+(`ThetaLift.Seesaw.doubleLiftGluingAt`), and take the double lift `X_{2i} → X_{2i+1} → X_{2i+2}`: `liftInPairs`
 sends a pure tensor to the composite of the two lifts. The result is `gluedFactor`, a product of two
 values of the lift characters at matrices `diag (1, …, 1, N)`, times a sum over the vectors `y`
 modulo `N` at `Σ_N`, followed by the action of `diagNInv = diag (1, …, 1, N⁻¹)`. The term for `y` is
@@ -130,7 +132,9 @@ modulo `N`, followed by the lift by `charDatum y`, the character `ψ_N` of the l
 `y`. -/
 lemma liftInPairs_gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) (i : ℕ) :
     TensorChain.liftInPairs (fun j : ℕ ↦ (D.liftKernel ϑ j).lift) i
-        (D.gluedDoubleLiftDatum (fun j : ℕ ↦ (D.homX j).vacuumProjFinPart D.piNPlaces (v j)) i) =
+        (ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+          ((D.homX (2 * i)).vacuumProjFinPart D.piNPlaces (v (2 * i)) ⊗ₜ
+            (D.homX (2 * i + 1)).vacuumProjFinPart D.piNPlaces (v (2 * i + 1)))) =
       (D.gluedFactor ϑ i : ℂ) • (D.formRepAtN (2 * i + 1 + 1)).ρ diagNInv ∘ₗ
         ∑ y : D.X (2 * i + 1) → D.nonInducedPlaces → ZMod D.N,
           D.liftAtN ϑ (2 * i + 1) (v (2 * i + 1)) (charDatum y) ∘ₗ
@@ -160,10 +164,11 @@ lemma liftInPairs_gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) 
     simpa [ρ, liftAtN_apply, conjEmbedGL, diagN_eq_sdiff_mul D.piNPlaces] using
       D.lift_schrodingerOpAt_comp ϑ _ _ f 1 (diagN _ (D.nonInducedPlaces \ D.piNPlaces))⁻¹ ψ
   -- The glued datum is a sum over `y` of tensors of the two kinds of data treated above.
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
   refine LinearMap.ext fun φ ↦ ?_
-  rw [gluedDoubleLiftDatum,
-    D.isSplitLevel_nonInducedPlaces.doubleLiftGluing_eq_sum_schrodingerOpAt
-      D.isSplitLevel_piNPlaces]
+  rw [ThetaLift.Seesaw.doubleLiftGluingAt,
+    D.isSplitLevel_nonInducedPlaces.doubleLiftGluing_eq_sum_schrodingerOpAt h_split]
   simp only [map_sum, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply, smul_sum,
     TensorChain.liftInPairs_tmul, lastColDatum, charDatum, h_first, h_second]
   simp [ρ.self_inv_apply, gluedFactor, smul_smul, Units.smul_def]
@@ -193,7 +198,9 @@ power of `Up`, multiplied by the product of the scalar factors. -/
 lemma doubleLiftChain_eq_smul_chain
     (v : ∀ j : ℕ, (D.homX j).finitePart) (φ : D.SourceForm) (h_ram : φ ∈ D.RamifiedSourceForm) :
     doubleLiftChain (D.liftKernel ϑ)
-        (D.gluedDoubleLiftDatum fun j : ℕ ↦ Space.vacuumProjFinPart (homX j) D.piNPlaces (v j))
+        (fun i ↦ ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+          ((D.homX (2 * i)).vacuumProjFinPart D.piNPlaces (v (2 * i)) ⊗ₜ
+            (D.homX (2 * i + 1)).vacuumProjFinPart D.piNPlaces (v (2 * i + 1))))
           (D.ϱ + 1) φ =
       D.gluedDoubleLiftChainFactor ϑ •
         chain (D.liftKernel ϑ) (fun j : ℕ ↦ D.schrodingerOpAtN ϑ j directDatum (v j))
@@ -211,14 +218,14 @@ open scoped Classical in
 private lemma norm_detCharAt_diagN_le_liftWeights (i k j : ℕ) (S : Finset (FinPlace D.E)) :
     ‖ιₚ (detCharAt (D.chainChar ϑ i).baseChange k
       (diagN (P := D.nonInducedPlaces) (D.InitIndex j) S))‖ ≤
-      ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ S then D.liftWeight i τ else 0) := by
+      ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (inducedPlace τ) ∈ S then D.liftWeight i τ else 0) := by
   have h_place (τ : D.Φ) :
       ‖adeleExtension (ιₚ.comp (Φ τ)) (G.det (s := 1) (1, D.diagPoint j S)).1.2‖ ^
         (D.liftWeight i τ : ℤ) =
-        (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ S then D.liftWeight i τ else 0) := by
+        (D.N : ℝ) ^ (if star (inducedPlace τ) ∈ S then D.liftWeight i τ else 0) := by
     have h_det : adeleExtension (ιₚ.comp (Φ τ)) (G.det (s := 1) (1, D.diagPoint j S)).1.2 =
         ((diagGL fun l : D.X j ↦ if l.isLeft then 1
-          else if star (D.inducedPlace τ) ∈ S then .mk0 ↑D.N NeZero.out else 1)⁻¹).1.det := by
+          else if star (inducedPlace τ) ∈ S then .mk0 ↑D.N NeZero.out else 1)⁻¹).1.det := by
       erw [G.det_snd, ← star_star (det _), adeleExtension_star, ← det_conjTranspose,
         ← U.inv_val_eq_conjTranspose, RingHom.map_det]
       exact congrArg (fun g : GL (D.X j) ℂ_[D.N] ↦ g⁻¹.1.det)
@@ -227,7 +234,7 @@ private lemma norm_detCharAt_diagN_le_liftWeights (i k j : ℕ) (S : Finset (Fin
     split <;> simp [norm_p_eq_inv]
   grw [norm_detCharAt_diagN_anti (n' := D.InitIndex j) bot_le, ← atPlaces_embedGL (diagN ..)]
   suffices ‖ιₚ ((D.chainChar ϑ i).baseChange.1 (detOn D.nonInducedPlaces (D.diagPoint j S).1))‖ ≤
-      ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ S then D.liftWeight i τ else 0) by
+      ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (inducedPlace τ) ∈ S then D.liftWeight i τ else 0) by
     simpa [detCharAt, -atPlaces_embedGL] using this
   erw [D.hasWeight_liftChar.norm_padic_eq_prod ιₚ _ (unitary _).one_mem.2,
     ← G.detFin_of_mem_supportedOn (s := 1) isConjDisjoint (embedGL_mem_supportedOn _)]
@@ -240,10 +247,10 @@ private lemma norm_gluedFactor_le_liftWeights (i : ℕ) :
     D.norm_detCharAt_diagN_le_liftWeights ϑ, D.norm_detCharAt_diagN_le_liftWeights ϑ,
     ← prod_mul_distrib]
   calc
-    _ = ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (D.inducedPlace τ) ∈ D.piNPlaces
+    _ = ∏ τ : D.Φ, (D.N : ℝ) ^ (if star (inducedPlace τ) ∈ D.piNPlaces
         then D.liftWeight (2 * i + 1) τ else D.liftWeight (2 * i + 2) τ) := by
       refine prod_congr rfl fun τ _ ↦ ?_
-      by_cases hτ : star (D.inducedPlace τ) ∈ D.piNPlaces <;> simp [nonInducedPlaces, hτ]
+      by_cases hτ : star (inducedPlace τ) ∈ D.piNPlaces <;> simp [nonInducedPlaces, hτ]
     _ ≤ (D.N : ℝ) ^ D.gluedPairLiftWeightSum i := by
       unfold gluedPairLiftWeightSum
       rw [prod_pow_eq_pow_sum]
@@ -269,7 +276,9 @@ lemma gluedDoubleLiftChainFactor_spec :
     ‖ιₚ c‖ ≤ (D.N : ℝ) ^ D.gluedLiftExponent ∧
     ∀ (v : ∀ j : ℕ, (D.homX j).finitePart) (φ : D.SourceForm), φ ∈ D.RamifiedSourceForm →
       doubleLiftChain (D.liftKernel ϑ)
-          (D.gluedDoubleLiftDatum fun j : ℕ ↦ Space.vacuumProjFinPart (homX j) D.piNPlaces (v j))
+          (fun i ↦ ThetaLift.Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+            ((D.homX (2 * i)).vacuumProjFinPart D.piNPlaces (v (2 * i)) ⊗ₜ
+              (D.homX (2 * i + 1)).vacuumProjFinPart D.piNPlaces (v (2 * i + 1))))
             (D.ϱ + 1) φ =
         c • chain (D.liftKernel ϑ) (fun j : ℕ ↦ D.schrodingerOpAtN ϑ j directDatum (v j))
           (2 * (D.ϱ + 1))

@@ -776,33 +776,6 @@ lemma IsTameAtLevel.exists_norm_of_finite (h_tame : IsTameAtLevel σ p m) [Finit
   rw [← h_norm_coe, hz]
   exact hx.unit_spec
 
-/-- Search an ordered list of units for a norm witness satisfying the two congruences. -/
-def normWitnessOfList [DecidableEq R] [DecidableRel (fun a b : R ↦ a ∣ b)]
-    (σ : R →+* R) (p : ℕ) (m x : R) (units : List Rˣ) : Option Rˣ :=
-  units.find? fun z ↦ decide
-    (m ∣ (z : R) - 1 ∧ m ∣ (↑z⁻¹ : R) - 1 ∧ ∏ i ∈ range p, (σ ^ i) z = x)
-
-/-- The result of the finite search is a norm witness with the required congruences. -/
-lemma normWitnessOfList_spec [DecidableEq R] [DecidableRel (fun a b : R ↦ a ∣ b)]
-    {units : List Rˣ} {z : Rˣ} (hz : normWitnessOfList σ p m x units = some z) :
-    m ∣ (z : R) - 1 ∧ m ∣ (↑z⁻¹ : R) - 1 ∧ ∏ i ∈ range p, (σ ^ i) z = x := by
-  let test (u : Rˣ) : Bool := decide
-    (m ∣ (u : R) - 1 ∧ m ∣ (↑u⁻¹ : R) - 1 ∧ ∏ i ∈ range p, (σ ^ i) u = x)
-  have h_found : units.find? test = some z := hz
-  exact of_decide_eq_true (List.find?_some (p := test) h_found)
-
-/-- An exhaustive list always contains a witness when the finite norm theorem applies. -/
-lemma IsTameAtLevel.exists_normWitnessOfList [Finite R] [DecidableEq R]
-    [DecidableRel (fun a b : R ↦ a ∣ b)]
-    (h_tame : IsTameAtLevel σ p m) (hx : IsUnit x) (hσx : σ x = x) (hx_one : m ∣ x - 1)
-    (units : List Rˣ) (h_units : ∀ z : Rˣ, z ∈ units) :
-    (normWitnessOfList σ p m x units).isSome := by
-  obtain ⟨z, hz⟩ := h_tame.exists_norm_of_finite hx hσx hx_one
-  cases h : normWitnessOfList σ p m x units with
-  | none =>
-    exact ((List.find?_eq_none.mp h) z (h_units z) (decide_eq_true hz)).elim
-  | some z => rfl
-
 /-- Lift the supplied family of unit norm solutions along the algebra map. -/
 def factorialUnitLimit (Λ : FactorialResidues R →ₐ[R] R)
     (z : ∀ N : ℕ, (R ⧸ span {(N ! : R)})ˣ) : Rˣ :=

@@ -132,6 +132,15 @@ variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [Nu
 
 namespace SelmerDatum
 
+/-- The Selmer module of the twisted representation with coefficients in `B`. The twist, the
+permitted places `T.places ∪ Q ∪ Q̄`, and the local relations are shared by all coefficient modules. -/
+def twistedSelmerWithCoefficients {O O' n : Type}
+    [CommRing O] [PadicIntegerRing O p] [CommRing O'] [Fintype n] [DecidableEq n]
+    (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E)) (e : O →+* O')
+    (ψ : Gal(Ω/E) →* O') (B : Type) [AddCommGroup B] [Module O' B] :
+    Submodule O' (Gal(Ω/E) → n → B) :=
+  selmerModule (twistRep e ψ T.ρ) (unionWithConj T.places Q) (mapRel e '' T.classRelations) B
+
 /-- The Selmer group `Sel_Q(T ψ)` modulo `a` of a Selmer datum `T`, for a character `ψ` with values
 in a ring `O'` over `O` (by the map `e`): the cocycles in `T ψ ⊗ O' / a` that vanish at the element
 `γ_* = T.γ`, are unramified outside `S ∪ Q ∪ Q̄`, where `S = T.places`, and satisfy the
@@ -140,8 +149,7 @@ local conditions of `T`. If `ψ(γ_*) = 1`, each class has exactly one cocycle t
 def twistedSelmer {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing O'] [Fintype n]
     [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E)) (e : O →+* O')
     (ψ : Gal(Ω/E) →* O') (a : O') : Submodule O' (Gal(Ω/E) → n → QuotSpan a) :=
-  selmerModule (twistRep e ψ T.ρ) (unionWithConj T.places Q) (mapRel e '' T.classRelations)
-    (QuotSpan a)
+  T.twistedSelmerWithCoefficients Q e ψ (QuotSpan a)
 
 /-- The Selmer group `Sel_Q(T ψ)` of a Selmer datum `T` with divisible coefficients, for a character
 `ψ` with values in a discrete valuation ring `O'` over `O` (by the map `e`): the cocycles in
@@ -150,8 +158,7 @@ where `S = T.places`, and satisfy the local conditions of `T`. -/
 def divisibleSelmer {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing O'] [DVR O']
     [Fintype n] [DecidableEq n] (T : SelmerDatum p S₀ g₀ O n) (Q : Finset (FinPlace E))
     (e : O →+* O') (ψ : Gal(Ω/E) →* O') : Submodule O' (Gal(Ω/E) → n → DivisibleQuot O') :=
-  selmerModule (twistRep e ψ T.ρ) (unionWithConj T.places Q) (mapRel e '' T.classRelations)
-    (DivisibleQuot O')
+  T.twistedSelmerWithCoefficients Q e ψ (DivisibleQuot O')
 
 /-- The length over `O'` of the Selmer group `Sel_Q(T ψ)` with coefficients in `Frac(O') / O'`. -/
 def divisibleLength {O O' n : Type} [CommRing O] [PadicIntegerRing O p] [CommRing O'] [DVR O']
@@ -168,6 +175,26 @@ def TwistedLengthLe {O : CoeffRing p} {n : Type} [Fintype n] [DecidableEq n]
   ∀ᶠ O' : CoeffRing p in atTop, ∃ hO : O ≤ O', ∃ ψ' : Gal(Ω/E) →* O'.val,
     (∀ g : Gal(Ω/E), (ψ' g : PadicAlgCl p) = ψ g) ∧
     O'.normLength (T.divisibleLength Q (inclusion hO).toRingHom ψ') ≤ b
+
+/-- If the values of the character lie in the coefficient ring, its unique restriction to that
+ring is obtained by `MonoidHom.codRestrict`. The length bound can be stated for this restriction. -/
+lemma twistedLengthLe_iff_codRestrict {O : CoeffRing p} {n : Type} [Fintype n] [DecidableEq n]
+    (T : SelmerDatum p S₀ g₀ O.val n) (Q : Finset (FinPlace E)) (ψ : Gal(Ω/E) →* PadicAlgCl p)
+    (b : ℝ≥0∞) :
+    T.TwistedLengthLe Q ψ b ↔
+      ∀ᶠ O' : CoeffRing p in atTop, ∃ hO : O ≤ O', ∃ hψ : ∀ g, ψ g ∈ O'.val,
+        O'.normLength
+          (T.divisibleLength Q (inclusion hO).toRingHom (ψ.codRestrict O'.val hψ)) ≤ b := by
+  constructor
+  · intro h
+    filter_upwards [h] with O' ⟨hO, ψ', hψ', h_le⟩
+    have h_mem (g : Gal(Ω/E)) : ψ g ∈ O'.val := hψ' g ▸ (ψ' g).property
+    have h_restrict : ψ.codRestrict O'.val h_mem = ψ' :=
+      MonoidHom.ext fun g ↦ Subtype.ext (hψ' g).symm
+    exact ⟨hO, h_mem, by simpa only [h_restrict] using h_le⟩
+  · intro h
+    filter_upwards [h] with O' ⟨hO, h_mem, h_le⟩
+    exact ⟨hO, ψ.codRestrict O'.val h_mem, fun _ ↦ rfl, h_le⟩
 
 /-- A bound for the length of the twisted Selmer group may be weakened. -/
 lemma TwistedLengthLe.mono {O : CoeffRing p} {n : Type} [Fintype n] [DecidableEq n]
@@ -392,9 +419,9 @@ lemma divisibleLength_pointChar_le {O : Type} [CommRing O] [PadicIntegerRing O p
       addVal O' (P.eval₂ e fun v : σ ↦ ζ v - 1) := by
   have h_level : length O' (T.twistedSelmer J e (pointChar lam ζ hζ) (p ^ M)) ≤
       addVal O' (P.eval₂ e fun v ↦ ζ v - 1) := by
-    rw [twistedSelmer, coe_twistRep_pointChar]
+    rw [twistedSelmer, twistedSelmerWithCoefficients, coe_twistRep_pointChar]
     exact hP O' e _
-  rw [twistedSelmer] at h_level
+  rw [twistedSelmer, twistedSelmerWithCoefficients] at h_level
   exact (length_selmerModule_divisibleQuot_le _ _ _ (NeZero.ne _)
     (h_level.trans_lt h_lt)).trans h_level
 

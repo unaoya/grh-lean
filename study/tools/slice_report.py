@@ -3,7 +3,7 @@
 使い方：python3 -I study/tools/slice_report.py <版のデータのフォルダ> <名前空間> <主張に現れたら拾う定義（カンマ区切り）> <入口の宣言（カンマ区切り）> <出力の Markdown>
 例：python3 -I study/tools/slice_report.py study/data/grh ProductFormula.TwistedLattice \
       ProductFormula.TwistedLattice.CovolumeLe,New.Data.targetIndexNorm,ProductFormula.TwistedLattice.volume \
-      New.star_inequality,New.Data.integral_forms_long_of_targetIndexNorm_le,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top \
+      New.star_inequality,New.Data.mul_totalRemainder_le_of_short_target_family,New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top \
       study/data/grh/slice-twisted-lattice.md
 
 出すもの：

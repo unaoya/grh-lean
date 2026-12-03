@@ -3,6 +3,7 @@ module
 public import New.NumberTheory.Sizes.LevelPrimes
 public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import New.ThetaLift.UpperRow.TranslationSupport
+public import AutomorphicTheory.ThetaLift.Chains.GluingCoefficients
 
 /-!
 # Two invariant sums of translates attached to a chain datum
@@ -23,7 +24,7 @@ Notions from other files:
   `X_{j+1}` and columns by `X_j`. It is admissible for `q` if each `t j`, times the conjugate of
   `D.piM`, is integral at the places prime to `q`.
 * `D.translateDatum t j`: the integral vacuum of `Hom(X_j, X_{j+1})` translated by the matrix `t j`.
-* `D.gluedDoubleLiftDatum v i`: the gluing, the sum over `y` modulo `N` of the translates of
+* `Seesaw.doubleLiftGluingAt`: the gluing operator, the sum over `y` modulo `N` of the translates of
   `v (2 i) ⊗ v (2 i + 1)` by the last column `-y / N` and the last row `-ȳ / N`.
 * `vacuumTranslateTensorSum Ψ`, `gluedTensor Ψ`:
   the tensors `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j` and
@@ -66,162 +67,16 @@ lemma vacuumProjFinPart_translateDatum (ϑ : D.TameChar) {t : D.Translations}
     (ht : t ∈ D.admissibleTranslations ϑ.normQ) (j : ℕ) :
     vacuumProjFinPart (D.homX j) D.piNPlaces (D.translateDatum t j) = D.translateDatum t j := by
   -- `t j` is integral above `N`: these places are not chosen and do not divide the modulus.
-  refine Subtype.ext (D.projOn_translateDatum
-    (D.mem_integralAfter_of_mem_admissibleTranslations ht fun w hw ↦ ?_))
-  have hN : ↑D.N ∈ w.asIdeal := by simpa [D.isSplitLevel_piNPlaces.natCast_mem_iff] using hw
+  refine Subtype.ext ?_
+  rw [translateDatum, heisenbergFinPart_apply_coe]
+  refine P.projOn_finHeisenbergOp_intVacuum_of_integral (D.homX j)
+    (D.mem_integralAfter_of_mem_admissibleTranslations ht (fun w hw ↦ ?_))
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+  have hN : ↑D.N ∈ w.asIdeal := (h_split.natCast_mem_iff w).2 hw
   exact ⟨ϑ.normQ_notMem_of_N_mem hN, .inr (D.not_isChosen_of_N_mem hN).right⟩
 
-/-- Let `y` be a vector on `X_{j+1}` of classes modulo `N` at each `w ∣ π`, and suppose that the
-adelic matrix `poleColumn`, with last column `-y / N` at these places and all other entries `0`, is
-integral at these places and their conjugates. Then `y = 0`. -/
-lemma eq_zero_of_poleColumn_mem_integralBox {j : ℕ} {y : D.X (j + 1) → D.piNPlaces → ZMod D.N}
-    (hy : poleColumn (D.InitIndex j) y ∈
-      integralBox (D.X (j + 1) × D.X j) (D.piNPlaces : Set (FinPlace D.E)).conjClosure) :
-    y = 0 := by
-  funext k
-  rw [Pi.zero_apply, ← D.isSplitLevel_piNPlaces.reduction.map_zero, eq_comm,
-    D.isSplitLevel_piNPlaces.reduction_eq_iff]
-  intro w
-  have h_entry : Valued.v (poleColumn (D.InitIndex j) y (k, Sum.inr ()) w) ≤ 1 :=
-    idem_mul_mem_Ô.1 (mem_integralBox.1 hy (k, Sum.inr ())) w (.inl w.2)
-  simpa [poleColumn_eq] using h_entry
-
-/-- Let `t` be a tuple of translations that is admissible for `ϑ.normQ`, the product of the norms of
-the places in the set of the tame character `ϑ`. Gluing the `i`-th double lift means summing, over
-the vectors `y` on `X_{2i+1}` of classes modulo `N` at each place `w ∣ π`, the translates of
-`translateDatum t (2 i) ⊗ translateDatum t (2 i + 1)` by the last column `-y / N` and the last row
-`-ȳ / N`. The projection on the vacuum at the places above `N`, applied to both factors of this sum
-`D.gluedDoubleLiftDatum`, keeps only the term `y = 0`, so it undoes the gluing. -/
-lemma vacuumProjFinPart_gluedDoubleLiftDatum (ϑ : D.TameChar) {t : D.Translations}
-    (ht : t ∈ D.admissibleTranslations ϑ.normQ) (i : ℕ) :
-    map (vacuumProjFinPart (D.homX (2 * i)) D.piNPlaces)
-      (vacuumProjFinPart (D.homX (2 * i + 1)) D.piNPlaces)
-        (D.gluedDoubleLiftDatum (D.translateDatum t) i) =
-      D.translateDatum t (2 * i) ⊗ₜ D.translateDatum t (2 * i + 1) := by
-  classical
-  -- The projection keeps a further translate by `y` if `y` is integral above `N`, else kills it.
-  have h_proj (j : ℕ) (y : D.X (j + 1) × D.X j → 𝔸f D.E) :
-      vacuumProjFinPart (D.homX j) D.piNPlaces
-        (heisenbergFinPart (D.homX j) y (D.translateDatum t j)) =
-        boxIndicator (D.X (j + 1) × D.X j) (D.piNPlaces : Set (FinPlace D.E)).conjClosure y •
-          heisenbergFinPart (D.homX j) y (D.translateDatum t j) :=
-    Subtype.ext (projOn_finHeisenbergOp _
-      (Subtype.ext_iff.1 (D.vacuumProjFinPart_translateDatum ϑ ht j)) y)
-  simp only [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply, map_sum, map_tmul, h_proj]
-  rw [Fintype.sum_eq_single 0]
-  · simp [poleColumn_eq, poleRow_eq, ← Pi.zero_def, residueOverN, heisenbergFinPart,
-      LinearMap.restrict_apply, finHeisenbergOp, stdLattice.semichar]
-  · exact fun y hy ↦ by simp [mt D.eq_zero_of_poleColumn_mem_integralBox hy]
-
-/-- Let the tuple of translations `t` vanish at the places above `N` and let the matrix `z` vanish
-at all other places, that is, outside `D.piNPlaces` and its conjugate. Then translating the integral
-vacuum by `t j` and then by `z` is translating it by `z + t j`: as the supports are disjoint, there
-is no phase. -/
-lemma heisenbergFinPart_translateDatum_of_disjoint {t : D.Translations}
-    (ht : ∀ (j : ℕ) (k : D.X (j + 1) × D.X j) (w : FinPlace D.E), ↑D.N ∈ w.asIdeal → t j k w = 0)
-    (j : ℕ) (z : D.X (j + 1) × D.X j → 𝔸f D.E)
-    (hz : ∀ (k : D.X (j + 1) × D.X j) (w : FinPlace D.E),
-      w ∉ D.piNPlaces → star w ∉ D.piNPlaces → z k w = 0) :
-    (D.homX j).heisenbergFinPart z (D.translateDatum t j) =
-      (D.homX j).heisenbergFinPart (z + t j) (D.translateDatum 0 j) := by
-  have h_orth (k : D.X (j + 1) × D.X j) : star (t j k) * z k = 0 := by
-    ext w
-    by_cases hw : ↑D.N ∈ w.asIdeal
-    · simp [ht j k (star w) (by simpa using hw)]
-    · rw [D.isSplitLevel_piNPlaces.natCast_mem_iff, not_or] at hw
-      simp [hz k w hw.left hw.right]
-  ext1
-  simp [translateDatum, finHeisenbergOp_finHeisenbergOp, dotProduct, h_orth]
-
-open scoped Classical in
-/-- Let the translations `t` vanish at the places above `N`. Then `D.gluedDoubleLiftDatum` is a sum
-over the vectors `y` on `X_{2i+1}` of classes modulo `N` at each place `w ∣ π` (`D.piNPlaces`). Its
-term is the tensor of the translates of the integral vacuum by `t (2 i)` plus `poleColumn`, the
-matrix with last column `-y / N` at the `w ∣ π`, and by `t (2 i + 1)` plus `poleRow`, the matrix
-with last row `-ȳ / N` at their conjugates. -/
-lemma gluedDoubleLiftDatum_translateDatum {t : D.Translations}
-    (ht : ∀ (j : ℕ) (k : D.X (j + 1) × D.X j) (w : FinPlace D.E), ↑D.N ∈ w.asIdeal → t j k w = 0)
-    (i : ℕ) :
-    D.gluedDoubleLiftDatum (D.translateDatum t) i = ∑ y : D.X (2 * i + 1) → D.piNPlaces → ZMod D.N,
-      (D.homX (2 * i)).heisenbergFinPart (poleColumn (D.InitIndex (2 * i)) y + t (2 * i))
-          (D.translateDatum 0 (2 * i)) ⊗ₜ
-        (D.homX (2 * i + 1)).heisenbergFinPart
-          (poleRow (D.InitIndex (2 * i + 1 + 1)) y + t (2 * i + 1))
-          (D.translateDatum 0 (2 * i + 1)) := by
-  simp only [gluedDoubleLiftDatum, doubleLiftGluing, LinearMap.sum_apply, map_tmul,
-    D.heisenbergFinPart_translateDatum_of_disjoint ht _ _
-      fun k w hw _ ↦ poleColumn_apply_eq_zero _ k w hw,
-    D.heisenbergFinPart_translateDatum_of_disjoint ht _ _
-      fun k w _ hw_star ↦ poleRow_apply_eq_zero _ k w hw_star]
-
-/-- The index set of the gluing: for each of the `ϱ + 1 = m / 2` double lifts, a vector on the
-middle space `X_{2 i + 1}` modulo `N` at each place `w ∣ π`. -/
-abbrev GluingClasses : Type :=
-  ∀ i : Fin (D.ϱ + 1), D.X (2 * (i : ℕ) + 1) → D.piNPlaces → ZMod D.N
-
-variable {D} in
-/-- The tuple of translations `z` attached to the classes `y`: in the `i`-th double lift, `z (2 i)`
-has last column `-y i / N` and the last row of `z (2 i + 1)` is its conjugate; all other entries
-are `0`. -/
-noncomputable def gluingTuple (y : D.GluingClasses) : D.Translations :=
-  ∑ i : Fin (D.ϱ + 1), (Pi.single (2 * (i : ℕ)) (poleColumn (D.InitIndex (2 * i)) (y i)) +
-    Pi.single (2 * (i : ℕ) + 1) (poleRow (D.InitIndex (2 * i + 1 + 1)) (y i)))
-
-variable {D} in
-lemma gluingTuple_two_mul (y : D.GluingClasses) (i : Fin (D.ϱ + 1)) :
-    gluingTuple y (2 * i) = poleColumn (D.InitIndex (2 * i)) (y i) := by
-  rw [gluingTuple, Finset.sum_apply, Fintype.sum_eq_single i]
-  · simp
-  · intro i' hi'
-    simp [show (i : ℕ) ≠ i' by lia, show 2 * (i : ℕ) ≠ 2 * i' + 1 by lia]
-
-variable {D} in
-lemma gluingTuple_two_mul_add_one (y : D.GluingClasses) (i : Fin (D.ϱ + 1)) :
-    gluingTuple y (2 * i + 1) = poleRow (D.InitIndex (2 * i + 1 + 1)) (y i) := by
-  rw [gluingTuple, Finset.sum_apply, Fintype.sum_eq_single i]
-  · simp
-  · intro i' hi'
-    simp [show (i : ℕ) ≠ i' by lia, show 2 * (i : ℕ) + 1 ≠ 2 * i' by lia]
-
-variable {D} in
-/-- For each class `y` in `D.GluingClasses`, the tuple of translations `gluingTuple y` lies in
-`D.supportedTranslations D.N`: it vanishes at all places prime to `N`. -/
-lemma gluingTuple_mem_supportedTranslations (y : D.GluingClasses) :
-    gluingTuple y ∈ D.supportedTranslations D.N := by
-  intro j k w hw
-  obtain ⟨hw_notMem, hw_star⟩ : w ∉ D.piNPlaces ∧ star w ∉ D.piNPlaces := by
-    simpa [D.isSplitLevel_piNPlaces.natCast_mem_iff] using hw
-  have h_single (l : ℕ) (z : D.X (l + 1) × D.X l → 𝔸f D.E)
-      (hz : ∀ k' : D.X (l + 1) × D.X l, z k' w = 0) :
-      (Pi.single l z : D.Translations) j k w = 0 := by
-    obtain rfl | h_ne := eq_or_ne j l <;> simp [*]
-  refine Finset.sum_induction _ (fun z : D.Translations ↦ z j k w = 0)
-    (by simp +contextual) (by simp) fun i _ ↦ ?_
-  simp [h_single _ _ fun k' ↦ poleColumn_apply_eq_zero (y i) k' w hw_notMem,
-    h_single _ _ fun k' ↦ poleRow_apply_eq_zero (y i) k' w hw_star]
-
-open scoped Classical in
-/-- A class of the gluing assigns a residue modulo `N` to each double lift `i`, basis index of
-`X_{2i+1}` and place `w ∣ π`. There are at most `N ^ (f m n_m / 2)` of them. -/
-lemma card_gluingClasses_le : Fintype.card D.GluingClasses ≤ D.N ^ (D.f * D.m * D.n D.m / 2) := by
-  -- There are `m / 2 = ϱ + 1` double lifts, each with at most `N ^ (f n_m)` classes.
-  have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
-  have h_exponent : D.f * D.m * D.n D.m = D.f * D.n D.m * (D.ϱ + 1) * 2 := by
-    linear_combination (D.f * D.n D.m) * hm
-  have h_pair (i : Fin (D.ϱ + 1)) :
-      Fintype.card (D.X (2 * (i : ℕ) + 1) → D.piNPlaces → ZMod D.N) ≤ D.N ^ (D.f * D.n D.m) :=
-    calc _ = D.N ^ (D.f * D.n (2 * i + 1)) := by
-          rw [Fintype.card_fun, Fintype.card_fun, ZMod.card, Fintype.card_coe, card_piNPlaces,
-            card_X, pow_mul]
-      _ ≤ D.N ^ (D.f * D.n D.m) :=
-        Nat.pow_le_pow_right NeZero.one_le (Nat.mul_le_mul_left _ (D.n_mono (by lia)))
-  calc Fintype.card D.GluingClasses
-    _ = ∏ i : Fin (D.ϱ + 1), Fintype.card (D.X (2 * (i : ℕ) + 1) → D.piNPlaces → ZMod D.N) :=
-      Fintype.card_pi
-    _ ≤ (D.N ^ (D.f * D.n D.m)) ^ (D.ϱ + 1) := by
-      simpa using Finset.prod_le_pow_card .univ _ _ fun i _ ↦ h_pair i
-    _ = D.N ^ (D.f * D.m * D.n D.m / 2) := by
-      rw [h_exponent, Nat.mul_div_cancel _ two_pos, ← pow_mul]
+local notation "GluingClass" => Seesaw.GluingClasses D.InitIndex D.piNPlaces D.N (D.ϱ + 1)
 
 /-- The tensor `⊗ⱼ translateDatum t j` of the translates of the integral vacuum by `t`, grouped by
 double lifts and not glued. -/
@@ -236,101 +91,40 @@ lemma vacuumTranslateTensorSum_eq_sum_ungluedVacuum (Ψ : D.Translations →₀ 
 
 open scoped Classical in
 /-- If the translations `t` vanish at the places above `N`, the glued tensor `D.gluedVacuum t` is
-the sum, over the classes `y` of the gluing, of `D.ungluedVacuum (t + gluingTuple y)`: the tensors,
-not glued, of the translates of the integral vacuum by `t + gluingTuple y`. -/
+the sum over the gluing classes of the tensors of the integral vacuum translated by `t` plus
+the translation of the class, before gluing. -/
 lemma gluedVacuum_eq_sum_translates {t : D.Translations}
     (ht : ∀ (j : ℕ) (k : D.X (j + 1) × D.X j) (w : FinPlace D.E), ↑D.N ∈ w.asIdeal → t j k w = 0) :
-    D.gluedVacuum t = ∑ y : D.GluingClasses, D.ungluedVacuum (t + gluingTuple y) := by
+    D.gluedVacuum t = ∑ y : GluingClass,
+      D.ungluedVacuum (t + Seesaw.gluingTuple D.InitIndex y) := by
   have h_datum (x : D.Translations) (j : ℕ) :
       D.translateDatum x j = (D.homX j).heisenbergFinPart (x j) (D.translateDatum 0 j) :=
     Subtype.ext (by simp [translateDatum, finHeisenbergOp_finHeisenbergOp])
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+  have h_vanish (j : ℕ) (k : D.X (j + 1) × D.X j) (w : FinPlace D.E)
+      (hw : w ∈ (D.piNPlaces : Set (FinPlace D.E)).conjClosure) : t j k w = 0 :=
+    ht j k w ((h_split.natCast_mem_iff w).2 hw)
+  have h_pair (i : ℕ) :
+      Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+          (D.translateDatum t (2 * i) ⊗ₜ D.translateDatum t (2 * i + 1)) =
+        ∑ y : D.X (2 * i + 1) → D.piNPlaces → ZMod D.N,
+          (D.homX (2 * i)).heisenbergFinPart (poleColumn (D.InitIndex (2 * i)) y + t (2 * i))
+              (D.translateDatum 0 (2 * i)) ⊗ₜ
+            (D.homX (2 * i + 1)).heisenbergFinPart
+              (poleRow (D.InitIndex (2 * i + 1 + 1)) y + t (2 * i + 1))
+              (D.translateDatum 0 (2 * i + 1)) := by
+    rw [Seesaw.doubleLiftGluingAt, h_datum t (2 * i), h_datum t (2 * i + 1)]
+    exact Seesaw.doubleLiftGluing_heisenbergFinPart_of_disjointPlaces
+      (h_vanish (2 * i)) (h_vanish (2 * i + 1)) _ _
   -- Expand each double lift, then the tensor product of the sums.
   unfold gluedVacuum ungluedVacuum
-  rw [pure_congr fun i _ ↦ D.gluedDoubleLiftDatum_translateDatum ht i]
+  rw [pure_congr fun i _ ↦ h_pair i]
   refine pure_sum _ _ fun y i ↦ ?_
-  rw [h_datum, h_datum _ (2 * i + 1), add_comm t, Pi.add_apply, Pi.add_apply, gluingTuple_two_mul,
-    gluingTuple_two_mul_add_one]
-
-variable {D} in
-/-- Adding a tuple `z` that vanishes at the places not above `N` to a tuple that is admissible for
-`q` gives a tuple that is admissible for `q N`. -/
-lemma add_mem_admissibleTranslations_mul_N {q : ℕ} {t z : D.Translations}
-    (ht : t ∈ D.admissibleTranslations q) (hz : z ∈ D.supportedTranslations D.N) :
-    t + z ∈ D.admissibleTranslations (q * D.N) := by
-  intro j k w hw
-  rw [Nat.cast_mul, w.isPrime.mul_mem_iff_mem_or_mem, not_or] at hw
-  simpa [hz j k w hw.right] using ht j k w hw.left
-
-open scoped Classical in
-/-- Coefficients obtained by translating the gluing classes. -/
-noncomputable def gluingClassCoeffs (t : D.Translations) : D.Translations →₀ ℂ :=
-  IsAdmissibleCombination.bindCoeffs
-    (Finsupp.indicator (Finset.univ : Finset D.GluingClasses) fun _ _ ↦ (1 : ℂ))
-    fun y ↦ Finsupp.single (t + gluingTuple y) 1
-
-open scoped Classical in
-/-- A class `y` of the gluing gives a residue modulo `N` for each double lift, middle basis index
-and place `w ∣ π`, and `gluingTuple y` puts `-y / N` in the corresponding last columns and its
-conjugate in the last rows. `D.ungluedVacuum t` is the tensor product over `j` of the translates of
-the integral vacuum by `t j`.
-
-Let the tuple `t` be admissible for `q`: each `t j`, times the conjugate of `D.piM`, is integral at
-the places prime to `q`. Then the sum of `D.ungluedVacuum (t + gluingTuple y)` over all classes `y`
-equals `∑ x, r x • D.ungluedVacuum x` with `r` supported on tuples admissible for `q N`. The values
-of `r` are integral away from `q` with denominator `1`, and all conjugates of `r` have `ℓ¹`-norm at
-most `N ^ (f m n_m)`. The norm bound is only asked when `boundRequired` holds. -/
-lemma gluingClassCoeffs_spec {q : ℕ} {t : D.Translations}
-    (ht : t ∈ D.admissibleTranslations q) (boundRequired : Prop) :
-    IsAdmissibleCoeffs (D.admissibleTranslations (q * D.N)) q 1 boundRequired
-      (D.N ^ (D.f * D.m * D.n D.m)) (D.gluingClassCoeffs t) ∧
-      (∑ y : D.GluingClasses, D.ungluedVacuum (t + gluingTuple y)) =
-        Finsupp.linearCombination ℂ D.ungluedVacuum (D.gluingClassCoeffs t) := by
-  classical
-  -- The coefficients are `1`, so the sum of norms is the number of classes.
-  have h_card : (Fintype.card D.GluingClasses : ℝ) ≤ D.N ^ (D.f * D.m * D.n D.m) :=
-    mod_cast D.card_gluingClasses_le.trans
-      (Nat.pow_le_pow_right NeZero.one_le (Nat.div_le_self _ 2))
-  let c := Finsupp.indicator (Finset.univ : Finset D.GluingClasses) fun _ _ ↦ (1 : ℂ)
-  let r (y : D.GluingClasses) := Finsupp.single (t + gluingTuple y) (1 : ℂ)
-  have hbase := IsAdmissibleCombination.sumCoeffs_spec (n := q) (d := 1) (p := boundRequired)
-    (c := fun _ ↦ (1 : ℂ)) (s := (Finset.univ : Finset D.GluingClasses))
-    (v := fun y ↦ D.ungluedVacuum (t + gluingTuple y)) (by simp) (fun _ _ ↦ by simpa using h_card)
-  have hsingle (y : D.GluingClasses) := IsAdmissibleCombination.singleCoeffs_spec
-    (v := D.ungluedVacuum) (c := 1) (n := q) (d := 1) (p := boundRequired)
-    (add_mem_admissibleTranslations_mul_N ht (gluingTuple_mem_supportedTranslations y))
-    (by simp) (by simp)
-  have hb := IsAdmissibleCombination.bindCoeffs_spec (r := r) (c := c)
-    (v := fun y ↦ D.ungluedVacuum (t + gluingTuple y)) (v' := D.ungluedVacuum) hbase.1
-    (fun y _ ↦ (hsingle y).1) (fun y _ ↦ by simp [r])
-    (e := 1) (by simp) (C := (D.N ^ (D.f * D.m * D.n D.m) : ℝ)) (by simp)
-  refine ⟨hb.1, ?_⟩
-  simpa only [one_smul, Pi.one_apply, gluingClassCoeffs, c, r] using hbase.2.trans hb.2
+  rw [h_datum, h_datum _ (2 * i + 1), add_comm t, Pi.add_apply, Pi.add_apply,
+    Seesaw.gluingTuple_two_mul, Seesaw.gluingTuple_two_mul_add_one]
 
 variable {D}
-
-/-- Suppose that the plain tensor `∑ x, Ψ x • ⊗ⱼ translateDatum x j`, with the factors grouped in
-pairs `2 i, 2 i + 1` (the double lifts), is fixed by every tuple `b j ∈ D.levelX j` with `b m = 1`.
-Then the same sum, with `m` single factors, is jointly invariant: for every tuple `b` with `b j = 1`
-for all `j ≥ m` and every linear map from the `m`-fold tensor product to the functions on the Weyl
-indices of `X_m`, the sum before and after the action of `b` has the same image. -/
-lemma isJointlyInvariant_of_vacuumTranslateTensorSum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    (h_plain : (vacuumTranslateTensorSum Ψ).IsInvariant ϑ) :
-    IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
-      (fun x : D.Translations ↦ Ψ x • LinearMap.id) D.translateDatum := by
-  -- `T` regroups the `ϱ + 1` pairs into `m = 2 (ϱ + 1)` single factors.
-  let S (j : ℕ) : Type := (D.homX j).finitePart
-  let T : D.ChainTensor →ₗ[ℂ] TensorChain S (2 * (D.ϱ + 1)) :=
-    TensorChain.lift (liftInPairs (M := fun j ↦ TensorChain S j) fun j ↦
-      TensorProduct.mk ℂ (S j) (TensorChain S j)) (1 : ℂ) (D.ϱ + 1)
-  have hT (f : ∀ j : ℕ, S j) :
-      T (pure (fun i : ℕ ↦ f (2 * i) ⊗ₜ f (2 * i + 1)) (D.ϱ + 1)) = pure f (2 * (D.ϱ + 1)) :=
-    (lift_pure ..).trans (compUpTo_liftInPairs_tmul ..)
-  rw [show D.m = 2 * (D.ϱ + 1) from D.m_eq_two_mul_varrho_add_two]
-  intro b hb β
-  have h_inv : β (T (TensorChain.map (twoKernelAction (D.liftKernel ϑ) fun j ↦ b j) (D.ϱ + 1)
-      (vacuumTranslateTensorSum Ψ))) = β (T (vacuumTranslateTensorSum Ψ)) := by
-    rw [h_plain b (hb _ le_rfl)]
-  simpa [vacuumTranslateTensorSum, twoKernelAction, ← hT, Finsupp.sum] using h_inv
 
 /-- A place `w` above the level `N` divides neither the principal level `D.M` nor `ϑ.normQ`, the
 product of the norms of the places in the finite set `ϑ.Q` of the tame character `ϑ`. -/
@@ -350,29 +144,46 @@ matrix for each lift. A chain datum `Ψ` for `ϑ` is a finitely supported coeffi
 tuples, with bounded support and size, whose glued tensor `gluedTensor Ψ` (its tensor, glued in each
 double lift) is invariant.
 
-Then `gluedTensor Ψ` is the double sum, over `x` and over the classes `y` in `D.GluingClasses` (a
+Then `gluedTensor Ψ` is the double sum, over `x` and over the classes `y` in `Seesaw.GluingClasses` (a
 residue modulo `N` for each double lift, middle basis index and place above `π`), of `Ψ x` times
-`D.ungluedVacuum (x + gluingTuple y)`, the tensor product over the lifts of the integral vacuum (a
-fixed scalar multiple of the vacuum vector of `Hom(X_j, X_{j+1})`) translated by
-`x + gluingTuple y`. There are at most `N ^ (f m n_m / 2)` classes `y`, and the tuples
-`gluingTuple y` vanish at the places not above `N`. -/
+the tensor of integral vacua translated by `x + Seesaw.gluingTuple D.InitIndex y`. The integral
+vacuum is a fixed scalar multiple of the vacuum vector of `Hom(X_j, X_{j+1})`. There are at most
+`N ^ (f m n_m / 2)` classes `y`, and their translations are supported at the places above `N`. -/
 lemma IsChainDatum.gluedTensor_eq_sum_translates {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
     {bound : ℝ} (hΨ : IsChainDatum ϑ Ψ bound) :
     (gluedTensor Ψ = Ψ.sum fun (x : D.Translations) (c : ℂ) ↦
-      c • ∑ y : D.GluingClasses, D.ungluedVacuum (x + gluingTuple y)) ∧
-    Fintype.card D.GluingClasses ≤ D.N ^ (D.f * D.m * D.n D.m / 2) ∧
-    ∀ y : D.GluingClasses, gluingTuple y ∈ D.supportedTranslations D.N := by
-  refine ⟨Finsupp.sum_congr fun x hx ↦ ?_, D.card_gluingClasses_le,
-    gluingTuple_mem_supportedTranslations⟩
-  -- `x` vanishes at the places prime to `D.M * ϑ.normQ`, hence above `N`.
-  have hx_zero : x ∈ D.supportedTranslations (D.M * ϑ.normQ) :=
-    Set.inter_subset_right (hΨ.support_subset x hx)
-  rw [D.gluedVacuum_eq_sum_translates fun j k w hw ↦
-    hx_zero j k w (ϑ.M_mul_normQ_notMem_of_N_mem hw)]
+      c • ∑ y : GluingClass, D.ungluedVacuum (x + Seesaw.gluingTuple D.InitIndex y)) ∧
+    Fintype.card GluingClass ≤ D.N ^ (D.f * D.m * D.n D.m / 2) ∧
+    ∀ y : GluingClass, Seesaw.gluingTuple D.InitIndex y ∈ D.supportedTranslations D.N := by
+  have h_card : Fintype.card GluingClass ≤ D.N ^ (D.f * D.m * D.n D.m / 2) := by
+    have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
+    have h_exp : D.f * D.m * D.n D.m = D.f * D.n D.m * (D.ϱ + 1) * 2 := by
+      linear_combination (D.f * D.n D.m) * hm
+    have h_rank (i : Fin (D.ϱ + 1)) :
+        Fintype.card (D.InitIndex (2 * (i : ℕ) + 1) ⊕ Unit) ≤ D.n D.m :=
+      (D.card_X (2 * (i : ℕ) + 1)).le.trans (D.n_mono (by lia))
+    calc
+      _ ≤ D.N ^ (D.piNPlaces.card * D.n D.m * (D.ϱ + 1)) :=
+        Seesaw.card_gluingClasses_le D.InitIndex D.piNPlaces D.N (D.ϱ + 1) h_rank
+      _ = _ := by
+        have h_places : D.piNPlaces.card = D.f :=
+          card_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star
+        rw [h_places, h_exp, Nat.mul_div_cancel _ two_pos]
+  refine ⟨Finsupp.sum_congr fun x hx ↦ ?_, h_card, ?_⟩
+  · -- `x` vanishes at the places prime to `D.M * ϑ.normQ`, hence above `N`.
+    have hx_zero : x ∈ D.supportedTranslations (D.M * ϑ.normQ) :=
+      Set.inter_subset_right (hΨ.support_subset x hx)
+    rw [D.gluedVacuum_eq_sum_translates fun j k w hw ↦
+      hx_zero j k w (ϑ.M_mul_normQ_notMem_of_N_mem hw)]
+  · intro y j k w hw
+    have h_away := not_or.mp (mt ((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).natCast_mem_iff w).2 hw)
+    exact Seesaw.gluingTuple_apply_eq_zero_of_notMem D.InitIndex y j k w h_away.1 h_away.2
 
+open scoped Classical in
 /-- Expansion of a glued chain datum into its unglued translations. -/
 noncomputable def expandedChainDatum (Ψ : D.Translations →₀ ℂ) : D.Translations →₀ ℂ :=
-  IsAdmissibleCombination.bindCoeffs Ψ D.gluingClassCoeffs
+  IsAdmissibleCombination.bindCoeffs Ψ
+    (Seesaw.gluingClassCoeffs D.InitIndex D.piNPlaces D.N (D.ϱ + 1))
 
 /-- Every chain datum `Ψ` has a weak chain datum `Ψ'`, obtained by expanding the gluing, such that
 on every source form `φ` (a form on `X_0` of level `D.levelX 0`) the two composite lifts agree:
@@ -386,23 +197,42 @@ lemma IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq {ϑ 
       ∀ φ : D.SourceForm, compositeLift ϑ Ψ φ = restrictedChain ϑ Ψ' φ := by
   classical
   let Ψ' := expandedChainDatum Ψ
-  have hinner (x) (hx : x ∈ Ψ.support) :=
-    D.gluingClassCoeffs_spec (Set.inter_subset_left (hΨ.toIsAdmissibleCoeffs.support_subset x hx)) (ϑ.Q = ∅)
-  obtain ⟨h_adm, h_expand⟩ := IsAdmissibleCombination.bindCoeffs_spec (r := D.gluingClassCoeffs)
-    hΨ.toIsAdmissibleCoeffs (fun x hx ↦ (hinner x hx).1) (fun x hx ↦ (hinner x hx).2)
+  have h_glued := hΨ.gluedTensor_eq_sum_translates
+  have h_count : (Fintype.card GluingClass : ℝ) ≤ D.N ^ (D.f * D.m * D.n D.m) :=
+    mod_cast h_glued.2.1.trans
+      (Nat.pow_le_pow_right NeZero.one_le (Nat.div_le_self _ 2))
+  have h_mem (x : D.Translations) (hx : x ∈ Ψ.support) (y : GluingClass) :
+      x + Seesaw.gluingTuple D.InitIndex y ∈ D.admissibleTranslations (ϑ.normQ * D.N) := by
+    have h_x : x ∈ D.admissibleTranslations ϑ.normQ :=
+      (hΨ.toIsAdmissibleCoeffs.support_subset x hx).1
+    exact fun j ↦ Seesaw.add_mem_weightedTranslations_mul_of_eq_zero (h_x j)
+      (fun k w hw ↦ h_glued.2.2 y j k w hw)
+  have h_inner (x) (hx : x ∈ Ψ.support) :=
+    Seesaw.gluingClassCoeffs_spec D.InitIndex D.piNPlaces D.N (D.ϱ + 1)
+      D.ungluedVacuum (q := ϑ.normQ) (p := ϑ.Q = ∅) (h_mem x hx)
+  obtain ⟨h_adm, h_expand⟩ := IsAdmissibleCombination.bindCoeffs_spec
+    (r := Seesaw.gluingClassCoeffs D.InitIndex D.piNPlaces D.N (D.ϱ + 1))
+    hΨ.toIsAdmissibleCoeffs
+    (fun x hx ↦
+      have h := (h_inner x hx).1
+      ⟨h.support_subset, h.integral, fun hp σ ↦ (h.sum_norm_le hp σ).trans h_count⟩)
+    (fun x hx ↦ (h_inner x hx).2)
     (e := 1) (by simp) (C := bound * (D.N : ℝ) ^ (D.f * D.m * D.n D.m))
     (fun _ ↦ by rw [abs_of_nonneg (pow_nonneg (Nat.cast_nonneg _) _)])
-  have h_sum := hΨ.gluedTensor_eq_sum_translates.left.trans h_expand
+  have h_sum := h_glued.1.trans h_expand
   have h_eq : gluedTensor Ψ = vacuumTranslateTensorSum Ψ' := by
     rw [vacuumTranslateTensorSum_eq_sum_ungluedVacuum]
     exact h_sum
   have h_inv : (vacuumTranslateTensorSum Ψ').IsInvariant ϑ := by simpa [← h_eq] using hΨ.isInvariant
-  refine ⟨⟨h_adm, isJointlyInvariant_of_vacuumTranslateTensorSum h_inv⟩, fun φ ↦ ?_⟩
-  have h_chain : chainOfTensor ϑ φ (vacuumTranslateTensorSum Ψ') =
-      chainCombination ϑ Ψ' D.translateDatum (2 * (D.ϱ + 1)) φ := by
-    simp [vacuumTranslateTensorSum, chain, Finsupp.sum, compUpTo_liftInPairs_tmul]
-  rw [compositeLift, h_eq, h_chain]
-  exact restrictToYOfEq_apply _ fun j ↦ chainCombination ϑ Ψ' D.translateDatum j φ
+  refine ⟨⟨h_adm, ?_⟩, fun φ ↦ ?_⟩
+  · rw [D.m_eq_two_mul_varrho_add_two, ← Nat.mul_succ 2 D.ϱ]
+    exact IsJointlyInvariant.of_pairedTensor_sum_fixed (D.liftKernel ϑ) (D.ϱ + 1) Ψ'
+      D.translateDatum h_inv
+  · have h_chain : chainOfTensor ϑ φ (vacuumTranslateTensorSum Ψ') =
+        chainCombination ϑ Ψ' D.translateDatum (2 * (D.ϱ + 1)) φ := by
+      simp [vacuumTranslateTensorSum, chain, Finsupp.sum, compUpTo_liftInPairs_tmul]
+    rw [compositeLift, h_eq, h_chain]
+    exact restrictToYOfEq_apply _ fun j ↦ chainCombination ϑ Ψ' D.translateDatum j φ
 
 /-- Let `ϑ` be a twist and `Ψ` a chain datum for `ϑ`: coefficients on tuples `x` of translation
 matrices whose glued tensor is invariant. Then the plain tensor
@@ -414,9 +244,19 @@ lemma IsChainDatum.isInvariant_vacuumTranslateTensorSum {ϑ : D.TameChar} {Ψ : 
   let pr : D.ChainTensor →ₗ[ℂ] D.ChainTensor := TensorChain.map
     (fun i ↦ map (vacuumProjFinPart (D.homX (2 * i)) D.piNPlaces)
       (vacuumProjFinPart (D.homX (2 * i + 1)) D.piNPlaces)) (D.ϱ + 1)
+  have h_pair {t : D.Translations} (ht : t ∈ D.admissibleTranslations ϑ.normQ) (i : ℕ) :
+      map (vacuumProjFinPart (D.homX (2 * i)) D.piNPlaces)
+        (vacuumProjFinPart (D.homX (2 * i + 1)) D.piNPlaces)
+          (Seesaw.doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+            (D.translateDatum t (2 * i) ⊗ₜ D.translateDatum t (2 * i + 1))) =
+        D.translateDatum t (2 * i) ⊗ₜ D.translateDatum t (2 * i + 1) :=
+    Seesaw.vacuumProjFinPart_doubleLiftGluing
+      (isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star : IsSplitLevel D.piNPlaces D.N)
+      (D.translateDatum t (2 * i)) (D.translateDatum t (2 * i + 1))
+      (D.vacuumProjFinPart_translateDatum ϑ ht _) (D.vacuumProjFinPart_translateDatum ϑ ht _)
   have h_pr : pr (gluedTensor Ψ) = vacuumTranslateTensorSum Ψ := by
     simp +contextual [pr, gluedTensor, vacuumTranslateTensorSum, gluedVacuum, Finsupp.sum,
-      hΨ.mem_admissibleTranslations, D.vacuumProjFinPart_gluedDoubleLiftDatum ϑ]
+      hΨ.mem_admissibleTranslations, h_pair]
   -- The levels are integral, so they commute with the projection.
   have h_comm (j : ℕ) (a : D.levelX j) (b : D.levelX (j + 1)) :
       (D.liftKernel ϑ j).ω (a, b) ∘ₗ vacuumProjFinPart (D.homX j) D.piNPlaces =
@@ -451,7 +291,9 @@ lemma IsChainDatum.isWeakChainDatum {ϑ : D.TameChar} {Ψ : D.Translations →�
       hw (by simpa using w.asIdeal.mul_mem_right _ h_mem)
   integral := hΨ.integral
   sum_norm_le := hΨ.sum_norm_le
-  isJointlyInvariant :=
-    isJointlyInvariant_of_vacuumTranslateTensorSum hΨ.isInvariant_vacuumTranslateTensorSum
+  isJointlyInvariant := by
+    rw [D.m_eq_two_mul_varrho_add_two, ← Nat.mul_succ 2 D.ϱ]
+    exact IsJointlyInvariant.of_pairedTensor_sum_fixed (D.liftKernel ϑ) (D.ϱ + 1) Ψ
+      D.translateDatum hΨ.isInvariant_vacuumTranslateTensorSum
 
 end New.Data

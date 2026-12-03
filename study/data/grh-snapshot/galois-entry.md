@@ -12,11 +12,11 @@
 | ③′ 持ち上げ一本 | `CyclotomicTower.Parameters.mem_raises_predictedDivisibility_factorialLoss` | 0 | 104 | 0 | 0 | 76 |
 | ④ 鋭さ | `sharpnessVacuumScale_spec` | 0 | 104 | 0 | 0 | 76 |
 | 合成持ち上げの整除性 | `localSourceModule_gauge` | 0 | 104 | 0 | 0 | 78 |
-| 合成持ち上げの大きさ | `weylNormSq_compositeLift_le` | 0 | 104 | 0 | 0 | 76 |
+| 合成持ち上げの大きさ | `ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp` | 0 | 0 | 0 | 0 | 0 |
 | A(a) | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | 0 | 104 | 0 | 0 | 76 |
-| A(b) | `targetIndexNorm_projectedPoincare_le` | 0 | 104 | 0 | 0 | 78 |
+| A(b) | `ProductFormula.coordinateMinorNorm_le_of_colengthNorm` | 0 | 0 | 0 | 0 | 0 |
 | B | `MatrixAlgebra.exists_few_translates_finrank_map_ge` | 0 | 0 | 0 | 0 | 0 |
-| 下界 C | `integral_forms_long_of_targetIndexNorm_le` | 0 | 169 | 0 | 255 | 84 |
+| 下界 C | `mul_totalRemainder_le_of_short_target_family` | 0 | 169 | 0 | 255 | 84 |
 | 主不等式 | `star_inequality` | 0 | 169 | 0 | 255 | 84 |
 
 ### 下界 C から合同・セルマーへの入口：0 本の辺

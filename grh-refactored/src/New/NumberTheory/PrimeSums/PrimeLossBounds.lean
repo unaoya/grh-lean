@@ -233,7 +233,7 @@ open scoped Classical in
 /-- The exponent for a glued pair of lifts. At each conjugate induced place, use the weight of
 the first lift on `piNPlaces` and the weight of the second lift on its complement. -/
 noncomputable def gluedPairLiftWeightSum (i : ℕ) : ℕ :=
-  ∑ τ : D.Φ, if star (D.inducedPlace τ) ∈ D.piNPlaces then D.liftWeight (2 * i + 1) τ
+  ∑ τ : D.Φ, if star (inducedPlace τ) ∈ D.piNPlaces then D.liftWeight (2 * i + 1) τ
     else D.liftWeight (2 * i + 2) τ
 
 /-- The exponent of the glued scalar at the chosen place above `N`. -/
@@ -385,7 +385,7 @@ divisible by the order `o₀ p` of `-p` modulo `q₀`. -/
 lemma IsCollision.ne_and_odd_and_dvd {p : ℕ} {S : Finset D.Φ} {τ : D.Φ} {e : ℕ}
     (h : D.IsCollision p S τ e) : p ≠ P.d ∧ Odd e ∧ D.o₀ p ∣ e := by
   grind [IsCollision, mem_positivePartnerExponents, mem_partnerExponents, aPlaces,
-    ne_d_of_placeClass_eq, placeOfInt_mul_mem_aPlaces_iff]
+    P.ne_d_of_placeClass_eq D.towerExp, placeOfInt_mul_mem_aPlaces_iff]
 
 /-- Every collision has positive exponent, so the collision exponent pays for them in all lifts. -/
 lemma mul_collisionSum_le_collisionExponent : D.m * D.collisionSum p ∅ ≤ D.collisionExponent p := by

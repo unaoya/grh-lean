@@ -229,31 +229,6 @@ theorem eventually_exists_norm_omega_le_mul_height_pow (g₀ : G E s) :
     simpa only [inv_mul_cancel_right] using h_prod h_mem l h_factors
   exact ⟨γ, hγ, by grw [h_le, pow_right_comm, h_length]⟩
 
-omit [CMType E] in
-/-- The real Weil representation of a pair of ranks `n`, `n'`, which depends on `γ`, `γ'` only
-through a scalar of modulus one, has at `(y, y')` operator norm at most the norm of the vacuum times
-`(‖y‖ ‖y'‖) ^ (n n')`, where the norm of a real point is the product of the operator norms of its
-components at the infinite places. -/
-theorem _root_.Weil.norm_realPairWeil_le [NumberField E] (γ γ' : InfinitePlace E → ℤ)
-    (y : GInf E s) (y' : GInf E t) :
-    ‖realPairWeil γ γ' (y, y')‖ ≤ ‖(Fock.vacVector : PairFock E s t)‖ *
-      ((∏ τ : InfinitePlace E, ‖((y τ : GL n ℂ) : Matrix n n ℂ)‖) *
-        ∏ τ : InfinitePlace E, ‖((y' τ : GL n' ℂ) : Matrix n' n' ℂ)‖) ^
-          (Fintype.card n * Fintype.card n') := by
-  -- The determinants have modulus one, and at each place the multiplier is a minor of size at most
-  -- `n n'` of the matrix of `x ↦ y' x y⁻¹`.
-  have h_det : ‖realPairWeil γ γ' (y, y')‖ = ‖Fock.realWeil (pairHomInf (y, y'))‖ := by
-    change ‖(_ : ℂ) • Fock.realWeil (pairHomInf (y, y'))‖ = _
-    simp [norm_smul]
-  have h_multiplier : Fock.realMultiplier (pairHomInf (y, y')) =
-      ∏ τ : InfinitePlace E, Fock.realMultiplier (Fock.pairHom t s (y τ, y' τ)) :=
-    Fock.realMultiplier_blockU _
-  rw [h_det, ← Finset.prod_mul_distrib, ← Finset.prod_pow]
-  grw [Fock.norm_realWeil_le, h_multiplier, norm_prod]
-  gcongr with τ
-  grw [Fock.norm_realMultiplier_le, Fock.norm_pairHom_le, Fintype.card_prod,
-    mul_comm (Fintype.card n')]
-
 /-- Let `S` and `T` be hermitian spaces of ranks `n` and `n'`, let `a` and `b` be automorphic
 characters, and let `pairWeil S T a b` be the resulting Weil representation of the product of the
 two adelic unitary groups. For a compact set `Ξ` of adelic points there is a constant `C`, depending
@@ -339,7 +314,6 @@ open AutomorphicForm.ThetaKernel
 /-- The theta kernel for the pair `T`, `S`. It uses the representation `(h, g) ↦ ω (g, h)` of the
 pair of groups in the other order, and the same functional `K.θ`. Its lifts are the transposed
 lifts of `K`. -/
-@[simps]
 abbrev _root_.AutomorphicForm.ThetaKernel.swap : ThetaKernel X T S where
   ω := K.ω.comp MulEquiv.prodComm.toMonoidHom
   θ := K.θ
@@ -500,38 +474,6 @@ lemma _root_.AutomorphicForm.ThetaKernel.continuous_lift (hy : y ∈ S.RapidAuto
   have h_orbit : Continuous fun h : G E t ↦ K.ω (1, h) φ := by fun_prop
   rw [funext h_value]
   exact (L 1).continuous.comp h_orbit
-
-/-- The theta lift of an automorphic function `y` of rapid decay for `S` has moderate growth on the
-group of `T`: its norm is at most a constant times a power of the height. -/
-lemma _root_.AutomorphicForm.ThetaKernel.isModerate_lift (hy : y ∈ S.RapidAutomorphicForm) : T.IsModerate (lift K φ y) := by
-  -- The integrand is bounded by a constant times a power of the height of `h`, and the quotient
-  -- `[S]` has finite volume.
-  obtain ⟨C, A, h_bound⟩ : ∃ (C : ℝ) (A : ℕ), ∀ (ψ : X) (g : G E s) (h : G E t),
-      ‖K.θ (K.ω (g, h) ψ) * y g‖ ≤ T.height h ^ A * |C| * ‖ψ‖ :=
-    K.exists_norm_theta_mul_le hy
-  refine ⟨S.quotMeasure.real Set.univ * |C| * ‖φ‖, A, fun h ↦ ?_⟩
-  calc ‖lift K φ y h‖
-      = ‖∫ g : G E s, K.θ (K.ω (g, h) φ) * y g ∂S.quotMeasure‖ := rfl
-    _ ≤ T.height h ^ A * |C| * ‖φ‖ * S.quotMeasure.real Set.univ :=
-        norm_integral_le_of_norm_le_const (.of_forall fun g ↦ h_bound φ g h)
-    _ = S.quotMeasure.real Set.univ * |C| * ‖φ‖ * T.height h ^ A := by ring
-
-/-- For y, y' automorphic of rapid decay on S, T, the Petersson product of y' with the lift of y
-is linear in the datum. -/
-lemma _root_.AutomorphicForm.ThetaKernel.isLinearMap_petersson_lift (hy : y ∈ S.RapidAutomorphicForm) (hy' : y' ∈ T.RapidAutomorphicForm) :
-    IsLinearMap ℂ fun φ : X ↦ T.petersson y' (lift K φ y) := by
-  let L := K.liftFunctional y
-  have hL : ∀ (φ : X) (h : G E t), lift K φ y h = L h φ :=
-    K.liftFunctional_apply (y := y) hy
-  obtain ⟨h_aut, h_decay⟩ := star_mem_rapidAutomorphicForm hy'
-  have h_int (φ : X) : Integrable (fun h : G E t ↦ star (y' h) * L h φ) T.quotMeasure := by
-    have h_rapid : T.IsRapid (lift K φ y * star y') := h_decay.mul (K.isModerate_lift hy)
-    have h_cont : Continuous (lift K φ y * star y') := (K.continuous_lift hy).mul h_aut.continuous
-    simpa only [← hL, mul_comm, Pi.mul_def, Pi.star_apply] using h_rapid.integrable h_cont
-  refine ⟨fun φ φ' ↦ ?_, fun c φ ↦ ?_⟩
-  · simpa only [petersson, hL, map_add, mul_add, starRingEnd_apply] using
-      integral_add (h_int φ) (h_int φ')
-  · simp only [petersson, hL, map_smul, smul_eq_mul, mul_left_comm _ c, integral_const_mul]
 
 /-- Let y and F be of rapid decay for S and U, and w a `UnitaryGroups.Space.ModerateWeight` from U to T, with
 weight function `M = w.weightFn` and map `j = w.comparisonMap`. Then

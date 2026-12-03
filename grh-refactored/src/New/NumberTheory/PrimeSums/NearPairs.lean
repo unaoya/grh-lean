@@ -103,7 +103,7 @@ structure IsNearPair (D : Data P) (p : ℕ) (τ : D.Φ) (e : ℕ) : Prop where
 
 /-- For `p = d` there are no near pairs, as all `b`-places have the same class modulo `q₀`. -/
 lemma IsNearPair.ne_d {D : Data P} {p : ℕ} {τ : D.Φ} {e : ℕ} (h : D.IsNearPair p τ e) : p ≠ P.d :=
-  D.ne_d_of_placeClass_eq
+  P.ne_d_of_placeClass_eq D.towerExp
     ((D.placeClass_of_mem_bPlaces _ h.end_mem).trans
       (D.placeClass_of_mem_bPlaces _ h.start_mem).symm)
 

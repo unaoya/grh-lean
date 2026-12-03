@@ -336,11 +336,6 @@ noncomputable def vacuumPreservingFockSlice (D : V.Splitting V₀ p) (g : G E s)
     (fockInner (Fock.vacVector : fockSpace (realSigns E s))).smulRight
       (Fock.vacVector - D.fockSlice g t Fock.vacVector)
 
-/-- The rank-one correction sends the vacuum to the vacuum. -/
-lemma vacuumPreservingFockSlice_vac {g : G E s} {t : GL p (𝔸 E)} :
-    D.vacuumPreservingFockSlice g t Fock.vacVector = Fock.vacVector := by
-  simp [vacuumPreservingFockSlice, realVac]
-
 /-- The rank-one correction vanishes after integrating against the residual vector. -/
 lemma IsAdapted.vacuumPreservingFockSlice_spec (hT : D.IsMixedLaw T) {g : G E s}
     {t : GL p (𝔸 E)} (hg : D.IsAdapted g t)

@@ -32,7 +32,7 @@ NODES = {
         (2, "初", "sqrt_prod_pow_le_exp"),
         (2, "組", "Parameters.norm_jet_le_of_isVacuumCombination"),
         (2, "代", "pairWeil_apply"),
-        (2, "代", "Space.exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho"),
+        (2, "代", "Space.finHeisenbergOp_eq_rho_of_dotProduct_self_eq_zero"),
         (3, "解", "Parameters.norm_jet_translate_le"),
         (3, "解", "Parameters.map_jet_eq_integral"),
         (3, "解", "Space.jet_jetSeries_eq_theta"),

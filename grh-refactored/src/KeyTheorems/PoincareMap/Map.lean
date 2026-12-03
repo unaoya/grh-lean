@@ -22,7 +22,7 @@ Bessel function. The translated Petersson products give the amplitude sums.
 Source: new. The Poincaré map of a Bessel series, defined for this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
 
 @[expose] public section
 
@@ -67,6 +67,13 @@ def poincareMap :
       levelSpace (V.formRep (FormKernel.ofHC l ε)) S.stdPrincipalLevel :=
   (basisFun 2 ℂ (S.Classes × S.BesselCoord)).constr ℂ fun a : S.Classes × S.BesselCoord ↦
     X.poincareBasisForm a
+
+variable (X) in
+/-- The Poincaré map in Bessel coordinates, normalized by the scale of the filling data. -/
+def scaledPoincare :
+    EuclideanSpace ℂ (S.Classes × S.BesselCoord) →ₗ[ℂ]
+      levelSpace (V.formRep (FormKernel.ofHC l ε)) S.stdPrincipalLevel :=
+  (S.poincareScale : ℂ) • X.poincareMap
 
 omit [S.HasLevelAndSizeBounds] in
 /-- Let the hermitian space V fit the admissible filling data S (the hypothesis X), and let φ be a

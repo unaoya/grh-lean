@@ -224,31 +224,47 @@ lemma GoodTwists.Selmer.valuation_pow_sub_one_lt_one_of_isFrob {E : Type*} [Fiel
   change v ((algebraMap E (LocField P) u) ^ k - 1) < 1
   simpa using (v_algebraMap_eq_valuation _).trans_lt (hA.isEquiv.lt_one_iff_lt_one.mp h_cong)
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
-/-- Let the principal ideles and the `T`-ideles (those that are units off `T`) generate all finite
-ideles. A continuous character `lg` of `E_Pˣ` that kills the `T`-units extends to a continuous
-character of the idele classes which on `T`-ideles is `lg` of the component at `P`. -/
-noncomputable def GoodTwists.Selmer.ideleClassCharOfLocal {E : Type*} [Field E] [NumberField E]
+namespace GoodTwists.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
+
+/-- Restrict the quotient map by the principal ideles to the ideles that are units off `T`. -/
+def idelesUnitOffToPrincipalQuotient {E : Type*} [Field E] [NumberField E]
+    (T : Set (FinPlace E)) : idelesUnitOff T →* (𝔸f E)ˣ ⧸ principalIdele.range :=
+  (QuotientGroup.mk' principalIdele.range).domRestrict (idelesUnitOff T)
+
+/-- The restricted quotient map is surjective when the two groups of ideles generate. -/
+lemma idelesUnitOffToPrincipalQuotient_surjective {E : Type*} [Field E] [NumberField E]
+    {T : Set (FinPlace E)} (h_gen : principalIdele.range ⊔ idelesUnitOff T = ⊤) :
+    Function.Surjective (idelesUnitOffToPrincipalQuotient T) :=
+  range_eq_top.mp (comap_injective (mk'_surjective _) (by
+    simpa [idelesUnitOffToPrincipalQuotient] using h_gen))
+
+/-- A local character trivial on the `T`-units vanishes on the kernel of the restricted quotient. -/
+lemma idelesUnitOffToPrincipalQuotient_ker_le {E : Type*} [Field E] [NumberField E]
+    {T : Set (FinPlace E)} {P : FinPlace E} {C : Type*} [CommGroup C] {lg : (LocField P)ˣ →* C}
+    (hlg_unit : ∀ x ∈ T.unit E, lg (ideleAt P (principalIdele x)) = 1) :
+    (idelesUnitOffToPrincipalQuotient T).ker ≤ ((lg.comp (ideleAt P)).domRestrict (idelesUnitOff T)).ker := by
+  rintro ⟨a, ha⟩ h1
+  obtain ⟨x, rfl⟩ : a ∈ principalIdele.range := (eq_one_iff a).mp h1
+  exact hlg_unit x (principalIdele_mem_idelesUnitOff.mp ha)
+
+/-- When the principal ideles and the `T`-ideles generate, the character of the `T`-ideles
+`a ↦ lg (ideleAt P a)` descends to the quotient by principal ideles if `lg` kills the
+`T`-units. Pull it back to the finite ideles. -/
+noncomputable def ideleClassCharOfLocal {E : Type*} [Field E] [NumberField E]
     {T : Set (FinPlace E)} (h_gen : principalIdele.range ⊔ idelesUnitOff T = ⊤) {P : FinPlace E}
     {C : Type*} [CommGroup C] {lg : (LocField P)ˣ →* C}
     (hlg_unit : ∀ x ∈ T.unit E, lg (ideleAt P (principalIdele x)) = 1) :
     (𝔸f E)ˣ →* C :=
-  let cls : (𝔸f E)ˣ →* (𝔸f E)ˣ ⧸ principalIdele.range := mk' principalIdele.range
-  let π : idelesUnitOff T →* (𝔸f E)ˣ ⧸ principalIdele.range := cls.domRestrict (idelesUnitOff T)
-  have hπ : Function.Surjective π :=
-    range_eq_top.mp (comap_injective (mk'_surjective _) (by simpa [π, cls] using h_gen))
-  let lgT : idelesUnitOff T →* C := (lg.comp (ideleAt P)).domRestrict (idelesUnitOff T)
-  have h_ker : π.ker ≤ lgT.ker := by
-    rintro ⟨a, ha⟩ h1
-    obtain ⟨x, rfl⟩ : a ∈ principalIdele.range := (eq_one_iff a).mp h1
-    exact hlg_unit x (principalIdele_mem_idelesUnitOff.mp ha)
-  let η : (𝔸f E)ˣ ⧸ principalIdele.range →* C := π.liftOfSurjective hπ ⟨lgT, h_ker⟩
-  η.comp cls
+  let π := idelesUnitOffToPrincipalQuotient T
+  let lgT := (lg.comp (ideleAt P)).domRestrict (idelesUnitOff T)
+  let η := π.liftOfSurjective (idelesUnitOffToPrincipalQuotient_surjective h_gen)
+    ⟨lgT, idelesUnitOffToPrincipalQuotient_ker_le hlg_unit⟩
+  η.comp (QuotientGroup.mk' principalIdele.range)
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
-/-- The character `θ = ideleClassCharOfLocal h_gen hlg_unit` is continuous and
-`θ (principalIdele x) = 1`. On `idelesUnitOff T` it satisfies `θ a = lg (ideleAt P a)`. -/
-lemma GoodTwists.Selmer.ideleClassCharOfLocal_spec {E : Type*} [Field E] [NumberField E]
+/-- If `lg` is continuous, its extension `θ` to the idele classes is continuous.
+It is trivial on principal ideles and equals `lg (ideleAt P a)` on the `T`-ideles. -/
+lemma ideleClassCharOfLocal_spec {E : Type*} [Field E] [NumberField E]
     {T : Set (FinPlace E)} (h_gen : principalIdele.range ⊔ idelesUnitOff T = ⊤) {P : FinPlace E}
     {C : Type*} [CommGroup C] [TopologicalSpace C] [IsTopologicalGroup C] {lg : (LocField P)ˣ →* C}
     (hlg_cont : Continuous lg) (hlg_unit : ∀ x ∈ T.unit E, lg (ideleAt P (principalIdele x)) = 1) :
@@ -256,31 +272,20 @@ lemma GoodTwists.Selmer.ideleClassCharOfLocal_spec {E : Type*} [Field E] [Number
     Continuous θ ∧
       (∀ x : Eˣ, θ (principalIdele x) = 1) ∧
       ∀ a ∈ idelesUnitOff T, θ a = lg (ideleAt P a) := by
-  -- the `T`-ideles map onto the idele classes with kernel the `T`-units, so `lg` at `P` descends
-  let cls : (𝔸f E)ˣ →* (𝔸f E)ˣ ⧸ principalIdele.range := mk' principalIdele.range
-  let π : idelesUnitOff T →* (𝔸f E)ˣ ⧸ principalIdele.range := cls.domRestrict (idelesUnitOff T)
-  have hπ : Function.Surjective π :=
-    range_eq_top.mp (comap_injective (mk'_surjective _) (by simpa [π, cls] using h_gen))
-  let lgT : idelesUnitOff T →* C := (lg.comp (ideleAt P)).domRestrict (idelesUnitOff T)
-  have h_ker : π.ker ≤ lgT.ker := by
-    rintro ⟨a, ha⟩ h1
-    obtain ⟨x, rfl⟩ : a ∈ principalIdele.range := (eq_one_iff a).mp h1
-    exact hlg_unit x (principalIdele_mem_idelesUnitOff.mp ha)
-  let η : (𝔸f E)ˣ ⧸ principalIdele.range →* C := π.liftOfSurjective hπ ⟨lgT, h_ker⟩
-  let θ : (𝔸f E)ˣ →* C := η.comp cls
+  let θ := ideleClassCharOfLocal h_gen hlg_unit
   have hθ_rat (x : Eˣ) : θ (principalIdele x) = 1 := by
-    simp [θ, show cls (principalIdele x) = 1 from (eq_one_iff _).mpr ⟨x, rfl⟩]
-  have hθ (a : (𝔸f E)ˣ) (ha : a ∈ idelesUnitOff T) : θ a = lg (ideleAt P a) := by
-    change η (π ⟨a, ha⟩) = lgT ⟨a, ha⟩
-    exact π.liftOfRightInverse_comp_apply _ (Function.rightInverse_surjInv hπ) ⟨lgT, h_ker⟩ ⟨a, ha⟩
-  -- `θ` agrees with `lg` at `P` on the open group of `T`-ideles
+    have h_quot : QuotientGroup.mk' principalIdele.range (principalIdele x) = 1 := (eq_one_iff _).mpr ⟨x, rfl⟩
+    simp only [θ, ideleClassCharOfLocal, MonoidHom.comp_apply, h_quot, map_one]
+  have hθ (a : (𝔸f E)ˣ) (ha : a ∈ idelesUnitOff T) : θ a = lg (ideleAt P a) :=
+    (idelesUnitOffToPrincipalQuotient T).liftOfRightInverse_comp_apply _
+      (Function.rightInverse_surjInv (idelesUnitOffToPrincipalQuotient_surjective h_gen))
+      ⟨_, idelesUnitOffToPrincipalQuotient_ker_le hlg_unit⟩ ⟨a, ha⟩
   have hθ_cont_on : ContinuousOn θ (SetLike.coe (idelesUnitOff T)) :=
     (hlg_cont.comp_continuousOn (by fun_prop)).congr hθ
-  change Continuous θ ∧
-      (∀ x : Eˣ, θ (principalIdele x) = 1) ∧
-      ∀ a ∈ idelesUnitOff T, θ a = lg (ideleAt P a)
   exact ⟨continuous_of_continuousAt_one _
     (hθ_cont_on.continuousAt ((isOpen_idelesUnitOff T).mem_nhds (one_mem _))), hθ_rat, hθ⟩
+
+end GoodTwists.Selmer
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- If Frobenius fixes a `q`-th root of each generator of the `T`-units, then
@@ -312,42 +317,56 @@ lemma GoodTwists.Selmer.localDiscreteLog_eq_one_of_frob_fixes_roots {E : Type} [
     Submodule.eq_top_iff'.1 h_ker (Additive.ofMul ⟨x, hx⟩)
   exact hlg_unit
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
-/-- Compose the idele class character with `x ↦ x / star x` and lift it through reciprocity. -/
-noncomputable def GoodTwists.Selmer.anticyclotomicLift {E : Type} [Field E]
-    [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
+namespace GoodTwists.Selmer
+open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
+
+variable {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
+
+/-- The character of finite ideles that sends `x` to `θ (x / star x)`. -/
+noncomputable def anticyclotomicIdeleCharacter (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q)) :
+    (𝔸f E)ˣ →* Multiplicative (ZMod q) :=
+  θ.comp (.id _ / starMulAut.toMonoidHom)
+
+lemma anticyclotomicIdeleCharacter_apply (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q)) (x : (𝔸f E)ˣ) :
+    anticyclotomicIdeleCharacter θ x = θ (x / star x) := rfl
+
+/-- The anticyclotomic idele character is continuous whenever `θ` is continuous. -/
+lemma continuous_anticyclotomicIdeleCharacter (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q))
+    (hθ_cont : Continuous θ) : Continuous (anticyclotomicIdeleCharacter θ) :=
+  hθ_cont.comp (continuous_id.div' continuous_star)
+
+/-- A character trivial on principal ideles remains trivial there after taking the conjugate
+quotient, since conjugation preserves principal ideles. -/
+lemma anticyclotomicIdeleCharacter_principal (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q))
+    (hθ_rat : ∀ x : Eˣ, θ (principalIdele x) = 1) (x : Eˣ) :
+    anticyclotomicIdeleCharacter θ (principalIdele x) = 1 := by
+  have h_conj : star (principalIdele x) = principalIdele (star x) := by
+    ext1
+    simp [principalIdele]
+  rw [anticyclotomicIdeleCharacter_apply, h_conj, ← map_div, hθ_rat]
+
+/-- Lift `θ` through reciprocity so that its value at the Artin symbol of `x` is
+`θ (x / star x)`. -/
+noncomputable def anticyclotomicLift
     (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q)) (hθ_cont : Continuous θ)
     (hθ_rat : ∀ x : Eˣ, θ (principalIdele x) = 1) :
     Gal(Ω/E) →* Multiplicative (ZMod q) :=
-  let θ' : (𝔸f E)ˣ →* Multiplicative (ZMod q) := θ.comp (.id _ / starMulAut.toMonoidHom)
-  have hθ'_rat (x : Eˣ) : θ' (principalIdele x) = 1 := by
-    have h_conj : star (principalIdele x) = principalIdele (star x) := by
-      ext1
-      simp [principalIdele]
-    change θ (principalIdele x / star (principalIdele x)) = 1
-    rw [h_conj, ← map_div, hθ_rat]
-  have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
-  artinMapLiftOfPrincipal Gal(Ω/E) θ' hθ'_cont hθ'_rat
+  artinMapLiftOfPrincipal Gal(Ω/E) (anticyclotomicIdeleCharacter θ)
+    (continuous_anticyclotomicIdeleCharacter θ hθ_cont)
+    (anticyclotomicIdeleCharacter_principal θ hθ_rat)
 
-open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The lift is continuous and evaluates on an Artin symbol by the anticyclotomic idele formula. -/
-lemma GoodTwists.Selmer.anticyclotomicLift_spec {E : Type} [Field E]
-    [EmbeddedNumberField E] [NumberField.IsCMField E] {q : ℕ}
+lemma anticyclotomicLift_spec
     (θ : (𝔸f E)ˣ →* Multiplicative (ZMod q)) (hθ_cont : Continuous θ)
     (hθ_rat : ∀ x : Eˣ, θ (principalIdele x) = 1) :
     Continuous (anticyclotomicLift θ hθ_cont hθ_rat) ∧
       ∀ (x : (𝔸f E)ˣ) (g : Gal(Ω/E)), artinMap Gal(Ω/E) x = g →
-        anticyclotomicLift θ hθ_cont hθ_rat g = θ (x / star x) := by
-  unfold anticyclotomicLift
-  let θ' : (𝔸f E)ˣ →* Multiplicative (ZMod q) := θ.comp (.id _ / starMulAut.toMonoidHom)
-  have hθ'_rat (x : Eˣ) : θ' (principalIdele x) = 1 := by
-    have h_conj : star (principalIdele x) = principalIdele (star x) := by
-      ext1
-      simp [principalIdele]
-    change θ (principalIdele x / star (principalIdele x)) = 1
-    rw [h_conj, ← map_div, hθ_rat]
-  have hθ'_cont : Continuous θ' := hθ_cont.comp (continuous_id.div' continuous_star)
-  exact artinMapLiftOfPrincipal_spec Gal(Ω/E) θ' hθ'_cont hθ'_rat
+        anticyclotomicLift θ hθ_cont hθ_rat g = θ (x / star x) :=
+  artinMapLiftOfPrincipal_spec Gal(Ω/E) (anticyclotomicIdeleCharacter θ)
+    (continuous_anticyclotomicIdeleCharacter θ hθ_cont)
+    (anticyclotomicIdeleCharacter_principal θ hθ_rat)
+
+end GoodTwists.Selmer
 
 open CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer in
 /-- The supplied tame unit gives the normalization `χ(τ) = 1` in additive notation, where
@@ -561,6 +580,25 @@ open scoped Classical in
     Finset (FinPlace E) :=
   S ∪ (J ∪ J.image star)
 
+/-- Enlarging the auxiliary set also enlarges its union with the base set and both conjugate sides. -/
+lemma unionWithConj_mono_right {E : Type} [Field E] [EmbeddedNumberField E]
+    [NumberField.IsCMField E] (S : Finset (FinPlace E)) {J₁ J₂ : Finset (FinPlace E)}
+    (hJ : J₁ ⊆ J₂) : unionWithConj S J₁ ⊆ unionWithConj S J₂ := by
+  classical
+  exact Finset.union_subset_union (fun _ h ↦ h)
+    (Finset.union_subset_union hJ (Finset.image_subset_image hJ))
+
+open scoped Classical in
+/-- A place removed when replacing `J` by `R` lies outside the base and comes from a prime of
+`J \ R` on one of its two conjugate sides. -/
+lemma exists_auxiliary_pair_of_mem_sdiff_unionWithConj
+    {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+    {S J R : Finset (FinPlace E)} {v : FinPlace E}
+    (hv : v ∈ (unionWithConj S J : Set (FinPlace E)) \ unionWithConj S R) :
+    v ∉ S ∧ ∃ w ∈ J \ R, v = w ∨ v = star w := by
+  grind only [unionWithConj, = Finset.mem_union, = Finset.mem_image, = Finset.mem_sdiff,
+    = Set.mem_sdiff, = Finset.mem_coe]
+
 /-- The character `g ↦ ∏ j, y j ^ h j g` of `G`, for characters `h j` to `ℤ/q` and `q`-th roots of
 unity `y j`. -/
 @[simps] def pointChar {G O σ : Type} [CommRing O] [Fintype σ] [Monoid G] {q : ℕ} [NeZero q]
@@ -573,6 +611,37 @@ unity `y j`. -/
 def reduceModPow {G O n : Type} [CommRing O] [Fintype n] [DecidableEq n] [Monoid G] (l M : ℕ)
     (ρ : G →* Matrix n n O) : G →* Matrix n n (QuotSpan (l ^ M : O)) :=
   (algebraMap O (QuotSpan (l ^ M : O))).mapMatrix.toMonoidHom.comp ρ
+
+/-- Reducing a coefficient change modulo `p ^ M` is the same as mapping the already reduced
+matrix through the induced map on quotient rings. -/
+lemma map_reduceModPow {G O O' n : Type} [Monoid G] [CommRing O] [CommRing O']
+    [Fintype n] [DecidableEq n] (p M : ℕ) (ρ : G →* Matrix n n O) (e : O →+* O') (g : G) :
+    (reduceModPow p M ρ g).map (Ideal.quotientMap (Ideal.span {(p ^ M : O')}) e (by simp)) =
+      ((ρ g).map e).map (Ideal.Quotient.mk (Ideal.span {(p ^ M : O')})) := by
+  ext i j
+  simp [reduceModPow]
+
+/-- An element congruent to the identity modulo `p ^ M` acts trivially on a module killed by
+`p ^ M`. -/
+lemma smul_eq_self_of_reduceModPow_eq_one_on_torsion {G O n : Type} [Monoid G] [CommRing O]
+    [Fintype n] [DecidableEq n] {B : Type*} [AddCommGroup B] [Module O B]
+    {p M : ℕ} {ρ : G →* Matrix n n O} (hB : IsTorsionBy O B (p ^ M : O)) {g : G}
+    (hg : reduceModPow p M ρ g = 1) (b : n → B) :
+    ρ g • b = b := by
+  let : Module (QuotSpan (p ^ M : O)) B := IsTorsionBy.module hB
+  calc
+    ρ g • b = reduceModPow p M ρ g • b := rfl
+    _ = b := by rw [hg, one_smul]
+
+/-- The orbit map of a vector in a module killed by `p ^ M` is locally constant whenever the
+representation modulo `p ^ M` is locally constant. -/
+lemma isLocallyConstant_smul_of_reduceModPow {G O n : Type} [Monoid G] [TopologicalSpace G]
+    [CommRing O] [Fintype n] [DecidableEq n] {B : Type*} [AddCommGroup B] [Module O B]
+    {p M : ℕ} {ρ : G →* Matrix n n O} (hB : IsTorsionBy O B (p ^ M : O))
+    (hρ : IsLocallyConstant (reduceModPow p M ρ)) (b : n → B) :
+    IsLocallyConstant fun g : G ↦ ρ g • b := by
+  let : Module (QuotSpan (p ^ M : O)) B := IsTorsionBy.module hB
+  exact hρ.comp fun m : Matrix n n (QuotSpan (p ^ M : O)) ↦ m • b
 
 open scoped Classical in
 /-- A set of tied primes for the finite set `S₀` of places records the auxiliary primes chosen so
@@ -633,6 +702,44 @@ def tieRelations {E ι O n : Type} [Field E] [EmbeddedNumberField E] [NumberFiel
   Set.range fun index : J × Bool ↦
     Finsupp.single (idOrConjInv index.2 (x index.1).1.tameGenerator) 1 -
       Finsupp.single (idOrConjInv index.2 (x index.1).1.frob) ((x index.1).2 i • 1)
+
+open scoped Classical in
+/-- Inserting `P` with new data preserves the old ties and adjoins the relations for the tame
+generator and Frobenius at `P` and at its conjugate. -/
+lemma tieRelations_insert_update
+    {E ι O n : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+    [CommRing O] [DecidableEq n] {q : ℕ}
+    {J : Finset (FinPlace E)} {P : FinPlace E} (hP : P ∉ J)
+    (x : FinPlace E → AuxPrimeData E q × (ι → O)) (l : AuxPrimeData E q)
+    (s : ι → O) (i : ι) :
+    tieRelations (n := n) (insert P J) (Function.update x P (l, s)) i =
+      tieRelations J x i ∪ Set.range (fun side : Bool ↦
+        Finsupp.single (idOrConjInv side l.tameGenerator) 1 -
+          Finsupp.single (idOrConjInv side l.frob) (s i • 1)) := by
+  ext r
+  constructor
+  · rintro ⟨⟨⟨v, hv⟩, side⟩, rfl⟩
+    rcases Finset.mem_insert.1 hv with rfl | hv
+    · exact .inr ⟨side, by simp⟩
+    · exact .inl ⟨(⟨v, hv⟩, side), by simp [ne_of_mem_of_not_mem hv hP]⟩
+  · rintro (⟨⟨⟨v, hv⟩, side⟩, rfl⟩ | ⟨side, rfl⟩)
+    · exact ⟨(⟨v, Finset.mem_insert_of_mem hv⟩, side), by simp [ne_of_mem_of_not_mem hv hP]⟩
+    · exact ⟨(⟨P, Finset.mem_insert_self P J⟩, side), by simp⟩
+
+/-- After applying `e` to the coefficients, each tie equates the value at the tame generator to
+the value at the Frobenius element multiplied by the image of the slope. This applies both at
+the original elements and at their conjugate inverses. -/
+lemma mem_obeying_mapRel_tieRelations_iff
+    {E ι O O' n B : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
+    [CommRing O] [CommRing O'] [Fintype n] [DecidableEq n] [AddCommGroup B] [Module O' B]
+    {q : ℕ} {J : Finset (FinPlace E)}
+    {x : FinPlace E → AuxPrimeData E q × (ι → O)} {i : ι}
+    (e : O →+* O') {c : Gal(Ω/E) → n → B} :
+    c ∈ obeying (mapRel e '' tieRelations J x i) B ↔ ∀ v ∈ J, ∀ side : Bool,
+      c (idOrConjInv side (x v).1.tameGenerator) =
+        e ((x v).2 i) • c (idOrConjInv side (x v).1.frob) := by
+  rw [mem_obeying, tieRelations, ← Set.range_comp, Set.forall_mem_range]
+  simp [mapRel, Finsupp.mapRange_sub', Matrix.map_smul', sub_eq_zero]
 
 /-- If `τ` is inertial at a place over `P` and `S` contains `P` and its conjugate, then `τ` and
 `τ^{-c}` (the two values of `CyclotomicTower.idOrConjInv b τ`) lie in inertia groups above `S`. -/

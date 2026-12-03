@@ -32,6 +32,7 @@ public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothRestriction
 public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import AutomorphicTheory.Weil.DualPair.WeilAction
@@ -152,28 +153,27 @@ branching matrix, and multiply by ∏_τ τ(π̄)^{−n_τ}, τ read as its embe
 def restrictToY :
     AlgForm (D.InitIndex D.m ⊕ Unit) D.columnCount (D.lastEntry D.m) →ₗ[ℂ]
       AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m) :=
+  let ε := D.lastIndexEquiv.sumCongr (Equiv.refl Unit)
+  let β : U (stdSpace D.E (D.Y D.m)).J →*
+      U (stdSpace D.E (D.InitIndex D.m ⊕ Unit)).J :=
+    (U.block (R := D.E) ε).comp (MonoidHom.inl (U 1) (U (1 : Matrix Unit Unit D.E)))
   (∏ τ : NumberField.InfinitePlace D.E, Φ τ (star ↑D.piN) ^ (-D.branchExponent τ)) •
-    ((D.branching.map (↑)).mulVecLin.compLeft (U 1) ∘ₗ
-      .funLeft ℂ (WeylIndex (D.X D.m) D.columnCount → ℂ) D.borderU).restrict
-      (p := AlgForm (D.InitIndex D.m ⊕ Unit) D.columnCount (D.lastEntry D.m))
-      (q := AlgForm (D.Y D.m) D.columnsY (D.lastEntry D.m)) (by
-    rintro ψ ⟨smooth, equivariant⟩
-    refine ⟨?_, fun γ g ↦ ?_⟩
-    · -- the stabiliser contains the preimage under `borderU` of the open stabiliser of `ψ`
-      have cont : Continuous D.borderU := by
+    AutomorphicForm.SmoothForm.restrictAlong D.borderU β (D.branching.map (↑)).mulVecLin
+      (by
         refine (U.isClosedEmbedding_coe isUnit_one).continuous_iff.2 (.matrix_reindex ?_ ..)
-        -- each entry of `diag (g, 1)` is a constant or an entry of `g`
         simp [U.sum]
-        fun_prop
-      exact ((rightStabilizer ψ).comap D.borderU).isOpen_mono (fun _ hk ↦ by simp [hk _])
-        (smooth.preimage cont)
-    -- `branching` intertwines the action of `diag (γ, 1)` with that of `γ`
-    simp [stdSpace_weightRep_apply]
-    -- `erw`: the index types of `borderU` and of `stdSpace` agree only up to unfolding.
-    erw [block_embFin, equivariant, stdSpace_weightRep_apply]
-    rw [mulVec_mulVec, D.isBranchingMap_branching.mul_weylRep _ _ 1, Finset.prod_eq_one,
-      one_smul] <;>
-      simp [← ext_iff, GL.blockScalar])
+        fun_prop)
+      (fun γ ↦ AutomorphicForm.block_embFin ε γ)
+      (by
+        intro γ v
+        simp only [stdSpace_weightRep_apply, mulVecLin_apply, mulVec_mulVec]
+        rw [D.isBranchingMap_branching.mul_weylRep _ _ 1, Finset.prod_eq_one, one_smul]
+        · simp
+        · intro τ
+          let γ₀ : U (1 : Matrix (D.Y D.m) (D.Y D.m) D.E) := γ
+          have h_block : (β γ).val = (U.block ε (γ₀, 1)).val := rfl
+          rw [h_block]
+          simp [ε, γ₀, ← ext_iff, GL.blockScalar])
 
 end New.Data
 
@@ -234,28 +234,7 @@ def translateDatum (x : D.Translations) (j : ℕ) : (D.homX j).finitePart :=
 (`ThetaLift.chain`) of j theta lifts with data Φ x. -/
 abbrev chainCombination (Ψ : D.Translations →₀ ℂ)
     (Φ : D.Translations → ∀ i : ℕ, (D.homX i).finitePart) (j : ℕ) : D.FormX 0 →ₗ[ℂ] D.FormX j :=
-  Ψ.sum fun x c ↦ c • chain (D.liftKernel ϑ) (Φ x) j
-
-/-- **A chain of lifts is a plain sum.** Let `D.liftKernel ϑ j` be the theta kernel from forms on
-`X_j` to forms on `X_{j+1}` for the twist `ϑ`, and let the tensor `∑ x, Ψ x • ⊗ⱼ Φ x j` of data be
-jointly invariant under the levels `D.levelX j`, `j < D.m`. Let `φ` be a source form, a form on
-`X_0` fixed by its level. The form `chainCombination ϑ Ψ Φ D.m φ` is the sum over `x` of `Ψ x` times
-the result of `D.m` successive lifts of `φ` with data `Φ x`. Its value at `g D.m` is the sum, over
-tuples `c` of classes for these levels and over `x` in the support of `Ψ`, of `Ψ x` times
-`kernelProduct`: the kernels at the points `classPoints c g`, applied in turn to the value of `φ` at
-the first point. -/
-theorem chainCombination_eq_sum {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ}
-    {Φ : D.Translations → ∀ j : ℕ, (D.homX j).finitePart}
-    (h_inv : IsJointlyInvariant (D.liftKernel ϑ) D.m Ψ.support
-      (fun x : D.Translations ↦ Ψ x • LinearMap.id) Φ)
-    (φ : D.SourceForm) (g : ∀ j : ℕ, Gf D.E (D.X j)) :
-    (chainCombination ϑ Ψ Φ D.m φ).val (g D.m) =
-      ∑ c : ∀ j : Fin D.m, StdClasses (D.levelX j), ∑ x ∈ Ψ.support,
-        Ψ x • kernelProduct (D.liftKernel ϑ) (Φ x) φ (classPoints c g) D.m := by
-  -- The classes for the levels below `D.m` have trivial automorphism groups.
-  have free (j : ℕ) (hj : j < D.m) : ∀ g, classAut stdRatPoints (D.levelX j) g = ⊥ :=
-    D.classAut_eq_bot_of_le_chosenLevel inf_le_left (by grind [card_X, D.n_mono hj.le])
-  simpa [Finsupp.sum] using h_inv.sum_chain_eq_sum_kernelProduct _ free φ.prop g
+  ThetaLift.weightedChainSum (D.liftKernel ϑ) Ψ Φ j
 
 /-- The combination `Ψ` of the chains of `m` lifts whose data are translates of the integral vacuum,
 followed by the restriction to `Y_m`. The composite lift of a chain datum has this form, with `Ψ`
@@ -274,15 +253,6 @@ open Seesaw Space
 open scoped TensorProduct
 
 variable {P : Parameters} {D : Data P} (ϑ : D.TameChar)
-
-/-- The gluing for the double lift `X_{2i} → X_{2i+1} → X_{2i+2}`: the sum `doubleLiftGluing` of the
-translates of `v (2 i) ⊗ v (2 i + 1)`, with simple poles at the places `w ∣ π` in the first factor
-and at their conjugates in the second. -/
-noncomputable def gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) (i : ℕ) :
-    (D.homX (2 * i)).finitePart ⊗[ℂ] (D.homX (2 * i + 1)).finitePart :=
-  doubleLiftGluing (D.InitIndex (2 * i)) (D.X (2 * i + 1)) D.piNPlaces D.N
-    (D.InitIndex (2 * i + 1 + 1))
-    (v (2 * i) ⊗ₜ v (2 * i + 1))
 
 /-- The tuples of translations that become integral at all places prime to `q` after multiplication
 by the conjugate of `D.piM`. -/
@@ -303,7 +273,8 @@ def ChainTensor.IsInvariant (ϑ : D.TameChar) (w : D.ChainTensor) : Prop :=
 variable (D) in
 /-- The tensor of the translates of the integral vacuum by `t`, glued in each double lift. -/
 noncomputable def gluedVacuum (t : D.Translations) : D.ChainTensor :=
-  TensorChain.pure (D.gluedDoubleLiftDatum (D.translateDatum t)) (D.ϱ + 1)
+  TensorChain.pure (fun i ↦ doubleLiftGluingAt D.InitIndex D.piNPlaces D.N i
+    (D.translateDatum t (2 * i) ⊗ₜ D.translateDatum t (2 * i + 1))) (D.ϱ + 1)
 
 /-- The tensor `φ♭ = ∑ x, Ψ x • ⊗ⱼ translateDatum x j`. The former name `plainTensor`
 referred to this sum of translated vacua before applying the gluing map. -/

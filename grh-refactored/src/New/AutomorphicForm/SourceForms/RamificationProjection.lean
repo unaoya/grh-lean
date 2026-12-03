@@ -55,7 +55,7 @@ open scoped Classical in
 noncomputable def scalingResidue {P : Parameters} (D : Data P) (w : D.piNPlaces) : ℕ :=
   letI : Fintype (ResField w.val) := Fintype.ofFinite _
   have h_card : Fintype.card (ResField w.val) = D.N := by
-    rw [Fintype.card_eq_nat_card, card_ResField, D.isSplitLevel_piNPlaces.q_eq w w.property]
+    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w w.property]
   Nat.find (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
 
 open scoped Classical in
@@ -66,7 +66,7 @@ lemma scalingResidue_spec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
       orderOf (D.scalingResidue w : ResField w.val) = Nat.card (ResField w.val)ˣ := by
   let _ : Fintype (ResField w.val) := Fintype.ofFinite _
   have h_card : Fintype.card (ResField w.val) = D.N := by
-    rw [Fintype.card_eq_nat_card, card_ResField, D.isSplitLevel_piNPlaces.q_eq w w.property]
+    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w w.property]
   exact Nat.find_spec (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
 
 /-- The norm-one idele from the local unit given by the least residue of full order at `w`.
@@ -87,10 +87,10 @@ lemma valuation_scalingGenerator_pow_sub_one_lt_one_iff {P : Parameters} (D : Da
     (w : D.piNPlaces) (i : ℕ) :
     v ((D.scalingGenerator w).val w ^ i - 1) < 1 ↔ D.N - 1 ∣ i := by
   have h_split : star w.val ≠ w.val :=
-    (ne_of_mem_of_not_mem w.property (D.isSplitLevel_piNPlaces.star_notMem w w.property)).symm
+    (ne_of_mem_of_not_mem w.property ((isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).star_notMem w w.property)).symm
   rw [scalingGenerator, valuation_divStar_locIdele_pow_sub_one_lt_one_iff _ _ h_split,
     orderOf_localUnitOfNatResidueNeZero, (D.scalingResidue_spec w).2.2, Nat.card_units,
-    card_ResField, D.isSplitLevel_piNPlaces.q_eq w w.property]
+    card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w w.property]
 
 /-- The scalar matrix of a scaling `z` at `w` (integral, and `1` off `w` and its conjugate) lies in
 the maximal compact subgroup at `w`. -/
@@ -114,8 +114,10 @@ lemma scalarFin_scalingGenerator_mem_maxCompactAt {P : Parameters} (D : Data P) 
 the principal congruence subgroup `D.chosenLevel`. -/
 lemma scalarFin_scalingGenerator_mem_chosenLevel {P : Parameters} (D : Data P) {j : ℕ}
     (w : D.piNPlaces) :
-    scalarFin (D.X j) (D.scalingGenerator w) ∈ D.chosenLevel :=
-  D.inf_supportedOn_le_chosenLevel (by simp [D.isSplitLevel_piNPlaces.natCast_level_mem])
+    scalarFin (D.X j) (D.scalingGenerator w) ∈ D.chosenLevel := by
+  have h_split : IsSplitLevel D.piNPlaces D.N :=
+    isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+  exact D.inf_supportedOn_le_chosenLevel (by simp [h_split.natCast_level_mem])
     (D.scalarFin_scalingGenerator_mem_maxCompactAt w _)
 
 /-- Let `D` be admissible data (`New.Data`), with CM field `E = D.E`, prime `N = D.N` and integer
@@ -142,8 +144,10 @@ lemma scalarFin_scalingGenerator_pow_mem_levelX_iff {P : Parameters} (D : Data P
   · simpa only [diagonal_apply_eq] using h_cong w w.property (.inr ())
   obtain rfl | hne := eq_or_ne u w
   · cases b <;> simp [h_cong]
-  · have h_star : star u ≠ w := fun h_eq ↦
-      D.isSplitLevel_piNPlaces.star_notMem u hu (by simpa only [h_eq] using w.property)
+  · have h_split : IsSplitLevel D.piNPlaces D.N :=
+      isSplitLevel_placesDividingLevelGenerator D.N_modEq_one D.piN_mul_star
+    have h_star : star u ≠ w := fun h_eq ↦
+      h_split.star_notMem u hu (by simpa only [h_eq] using w.property)
     simp [(D.isScalingAt_scalingGenerator w).2 u hne h_star]
 
 /-- The representation of the norm-one finite adeles U(1)(𝔸_f) on source forms, by right translation
@@ -167,7 +171,7 @@ the `(N - 1)`-th power of this operator is the identity. -/
 lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : ℕ}
     (w : D.piNPlaces) :
     (algFormCentralRep (D.scalingGenerator w) :
-      End ℂ (D.LevelFormX j)) ^ (D.N - 1) =
+      End ℂ (levelSpace (algFormRep D.columnCount (D.lastEntry j)) (D.levelX j) 1)) ^ (D.N - 1) =
         1 := by
   refine LinearMap.ext fun φ ↦ Subtype.ext ?_
   have h_mem : scalarFin (D.X j) (D.scalingGenerator w) ^ (D.N - 1) ∈ D.levelX j :=
@@ -190,42 +194,20 @@ lemma cast_N_sub_one_ne_zero {P : Parameters} (D : Data P) : (↑(D.N - 1) : ℂ
 `N - 1` powers of the central action of `D.scalingGenerator w`. The factors commute because
 they are images of elements of the commutative group algebra. -/
 def ramifiedSourceProjection {P : Parameters} (D : Data P) : Module.End ℂ D.SourceForm :=
-  D.centralRep.asAlgebraHom (∏ w : D.piNPlaces,
-    (1 - cyclicAverage (.of ℂ _ (D.scalingGenerator w)) (D.N - 1)))
+  cyclicAverageComplementProduct D.centralRep.asAlgebraHom
+    (fun w : D.piNPlaces ↦ MonoidAlgebra.of ℂ _ (D.scalingGenerator w))
+    (fun _ ↦ D.N - 1)
 
 /-- The product `∏ w, (1 - q_w)` projects onto the common kernel of the cyclic sums. -/
 private lemma ramifiedSourceProjection_isProj {P : Parameters} (D : Data P) :
     LinearMap.IsProj (⨅ w : D.piNPlaces, LinearMap.ker (∑ i ∈ range (D.N - 1),
       D.centralRep (D.scalingGenerator w) ^ i)) D.ramifiedSourceProjection := by
-  classical
-  let ρ := D.centralRep.asAlgebraHom
-  let factor (w : D.piNPlaces) : MonoidAlgebra ℂ (unitary (𝔸f D.E)) :=
-    1 - cyclicAverage (.of ℂ _ (D.scalingGenerator w)) (D.N - 1)
-  let q (w : D.piNPlaces) := cyclicAverage (D.centralRep (D.scalingGenerator w)) (D.N - 1)
-  have h_factor (w : D.piNPlaces) : ρ (factor w) = 1 - q w := by
-    simp only [factor, q, ρ, map_sub, map_one, map_cyclicAverage,
-      Representation.asAlgebraHom_of]
-  have h_ker (w : D.piNPlaces) (φ : D.SourceForm) :
-      q w φ = 0 ↔ (∑ i ∈ range (D.N - 1), D.centralRep (D.scalingGenerator w) ^ i) φ = 0 := by
-    simp only [q, cyclicAverage, LinearMap.smul_apply, smul_eq_zero,
-      inv_ne_zero D.cast_N_sub_one_ne_zero, false_or]
-  constructor
-  · intro ψ
-    refine (Submodule.mem_iInf _).2 fun w ↦ LinearMap.mem_ker.mpr ((h_ker w _).1 ?_)
-    have hq : IsIdempotentElem (q w) :=
-      cyclicAverage_isIdempotentElem D.cast_N_sub_one_ne_zero
-        (D.centralRep_scalingGenerator_pow_eq_one w)
-    rw [ramifiedSourceProjection, prod_eq_mul_prod_compl w, map_mul, h_factor,
-      ← Module.End.mul_apply, ← mul_assoc, hq.mul_one_sub_self, zero_mul, LinearMap.zero_apply]
-  · intro φ hφ
-    have h_fixed (s : Finset D.piNPlaces) : ρ (∏ w ∈ s, factor w) φ = φ := by
-      induction s using cons_induction with
-      | empty => simp only [Finset.prod_empty, map_one, Module.End.one_apply]
-      | cons w s hw ih =>
-        have h_zero : q w φ = 0 := (h_ker w φ).2 ((Submodule.mem_iInf _).1 hφ w)
-        simp only [prod_cons, map_mul, Module.End.mul_apply, ih, h_factor,
-          LinearMap.sub_apply, Module.End.one_apply, h_zero, sub_zero]
-    exact h_fixed univ
+  simpa only [ramifiedSourceProjection, Representation.asAlgebraHom_of] using
+    isProj_cyclicAverageComplementProduct D.centralRep.asAlgebraHom
+      (fun w : D.piNPlaces ↦ MonoidAlgebra.of ℂ _ (D.scalingGenerator w))
+      (fun _ ↦ D.N - 1) (fun _ ↦ D.cast_N_sub_one_ne_zero)
+      (fun w ↦ by simpa only [Representation.asAlgebraHom_of] using
+        D.centralRep_scalingGenerator_pow_eq_one w)
 
 /-- The projection `q = D.ramifiedSourceProjection` satisfies `q * q = q`. -/
 lemma ramifiedSourceProjection_isIdempotentElem {P : Parameters} (D : Data P) :

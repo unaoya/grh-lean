@@ -29,7 +29,7 @@ variable {P : Parameters} (D : Data P)
 /-- The vector of the local average forming the Bessel function at `v`.
 The former name `besselPeriodVector` referred to the use of this vector in the period. -/
 noncomputable def besselAverageVector (v : D.Φ) : EuclideanSpace ℂ (D.filling.besselSystem v).Index :=
-  unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v) (D.besselValueParameter v)
+  unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v) (besselValueParameter D.shape (D.columnCount v))
 
 /-- The scalar used to normalize the local Bessel average.
 The former name `besselPeriodScale` referred to the normalization in the period formula. -/
@@ -49,9 +49,14 @@ lemma besselPeriodAverage_spec (v : D.Φ) (y : D.shape.G₁) :
         (D.besselAveragePoint v) (D.besselAverageVector v) y := by
   let frame : SignFrame D.shape.J₁ (D.signsY 0 ·) := D.unitarySignFrameY.toSignFrame
   have : IsHermitianInvolution D.shape.J₁ := RealPlace.isHermitianInvolution_J₁
-  have h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.1
+  have h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))).2.2.1
+  let l : HCParam (n := D.shape.BesselIndex) (D.signsY 0 ·) :=
+    toHCParam (D.signsY 0 ·) (D.paramW v)
+  have h_gap : l.HasLargeGap (D.r ^ 7) :=
+    (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
   exact ⟨integrable_besselIntegrand (D.besselAveragePoint v) h_cont
-    (D.besselValueVector_norm v) (D.besselParameter_gap v) y, rfl⟩
+    (unitarySchurVector_norm (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v)))
+    h_gap y, rfl⟩
 
 /-- The tuple `D.besselAveragePoint` of local Bessel points, pulled back along
 `D.filling_fits.realHomeomorph` to the real points of the graded space. -/

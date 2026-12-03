@@ -63,36 +63,30 @@ lemma New.Selmer.mem_range_of_modEq_one {P : Parameters} {D : Data P} {p : ℕ} 
   simp [ha, pow_eq_pow_of_modEq (hℓ.pow a) hz]
 
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- Let `p = D.levelPrime n` be one of the two level primes of the data `D`, let `r = D.r` be the
-rank, `t = D.t = 5 r` and `0 < x ≤ t`. The number `3 r² ((r + t) r + 1)² + 150 (h₂² + 4 t + 2)` is
-the exponent of `p` that `PadicHodge.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
-Twice this number is at most `defectBound D p / x`, with
-`defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where `m = D.m`,
-`k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the
-two level primes, and `λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
-`(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
-`h₂ = D.halfGap = D.r ^ 8`. The term `10⁶ (m / k) b v_p(M) / x` suffices. -/
+/-- At a level prime the doubled tame cup-product exponent fits the local loss even
+after division by any positive `x ≤ D.t`. -/
 lemma New.Selmer.two_mul_tame_exponent_le_defectBound {P : Parameters} (D : Data P) (n : Fin 2)
     {x : ℕ} (hx_pos : 0 < x) (hx_le : x ≤ D.t) :
-    2 * ((3 * (D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2) +
-      150 * (D.halfGap ^ 2 + 1 + 4 * D.t + 1) : ℕ) : NNReal) ≤
-      defectBound D (D.levelPrime n) / x := by
+    2 * (PadicHodge.Lift.tameCupExponent D.r ((D.r + D.t) * D.r)
+      (D.halfGap ^ 2 + 1) (4 * D.t) : NNReal) ≤ defectBound D (D.levelPrime n) / x := by
   have h_val : 1 ≤ padicValNat (D.levelPrime n) D.M :=
     one_le_padicValNat_of_dvd out (by fin_cases n <;> simp [M])
-  calc _ ≤ (10 ^ 6 * (D.m / D.k * (D.natB * 1)) / D.t : NNReal) := by
-         -- A comparison of sizes, read off the logarithmic scales of the data.
-         rify
-         exact D.le_of_hasLogBound
-    _ ≤ defectBound D (D.levelPrime n) / x := by
-      grw [defectBound, ← h_val, ← le_self_add, hx_le]
-      simp
+  rw [le_div_iff₀ (Nat.cast_pos.2 hx_pos)]
+  calc
+    _ ≤ (tameDefectCoefficient D : NNReal) := by
+      simp only [tameDefectCoefficient, Nat.cast_mul, Nat.cast_ofNat]
+      rw [mul_comm (D.t : NNReal)]
+      gcongr
+    _ ≤ (tameDefectCoefficient D : NNReal) * padicValNat (D.levelPrime n) D.M := by
+      exact le_mul_of_one_le_right' (Nat.one_le_cast.2 h_val)
+    _ ≤ defectBound D (D.levelPrime n) := le_add_of_nonneg_right (by positivity)
 
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- Let `t = D.t = 5 D.r` and `0 < x ≤ t`. Then
 `10⁵ (ρ ⌊2 λ / (k t)⌋ m + ⌊ρ m / (k x)⌋ λ) ≤ ρ · defectBound D p / x`, with
-`defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where `m = D.m`,
-`k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the
-two level primes, and `λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
+`defectBound D p` contributing `3 · 10⁵ (m / k) λ` from the crystalline term. Here `m = D.m`,
+`k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, and
+`λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
 `(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and
 `h₂ = D.halfGap = D.r ^ 8`. The left side is the bound of
 `GoodTwists.Selmer.normLength_dualDefect_le_of_crystallineSizes` for a lattice of rank `ρ`, with `Q = k t`
@@ -116,13 +110,12 @@ lemma New.Selmer.crystalline_bound_le_defectBound {P : Parameters} (D : Data P) 
     _ = 3 * 10 ^ 5 * ρ * D.m * v / (D.k * x) := by
       field_simp
       ring
-    _ ≤ 10 ^ 6 * ρ * D.m * (D.natB * padicValNat p D.M + v) / (D.k * x) := by
-      grw [← le_add_self]
-      gcongr
-      norm_num
-    _ = ρ * (defectBound D p / x) := by
-      rw [defectBound, ← hv]
+    _ = ρ * ((3 * 10 ^ 5 * (D.m / D.k) * v) / x) := by
       field_simp
+    _ ≤ ρ * (defectBound D p / x) := by
+      rw [defectBound, ← hv]
+      gcongr
+      exact le_add_of_nonneg_left (by positivity)
 
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 /-- The data satisfy the size conditions `CrystallineSizes` with `Q = D.k * D.t`, `m = D.m`,
@@ -158,7 +151,7 @@ single jump `c`. If `L c` lies in the class, the defect of its Tate dual, the le
 crystalline cocycles modulo those orthogonal, under cup products, to the crystalline cocycles of the
 lattices in the class, normalised so that `O / p` has length `1`, is at most
 `[G_p : Γ] · rank (L c) · defectBound D p / x`, where `x = 1` for the main summand and `x = D.t`
-otherwise. Here `defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where
+otherwise. Here `defectBound D p = tameDefectCoefficient D · v_p(M) + 3 · 10⁵ (m / k) λ`, where
 `m = D.m`, `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the
 product of the two level primes, and `λ = crystallineLoss h₂ b p` is the `p`-adic valuation of
 `(2 b)! (∏ a) ^ h₂³`, with `a` over the positive integers in `(b - 30 h₂³, b + 30 h₂³]` and

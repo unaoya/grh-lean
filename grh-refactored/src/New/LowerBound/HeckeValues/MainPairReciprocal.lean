@@ -3,6 +3,7 @@ module
 public import New.LowerBound.HeckeValues.TestFormPairings
 public import New.LowerBound.HeckeValues.HeckeValueFactors
 public import New.LowerBound.RegularFamily
+public import AutomorphicTheory.ThetaLift.DescentPair.TestFormReciprocal
 
 /-!
 # Normalized reciprocals of main-pair Hecke ratios
@@ -72,15 +73,14 @@ def mainPairInverseRatioLogError (D : Data P) : ℝ :=
 and `c₀ * star c₀`. -/
 noncomputable def normalizedMainPairReciprocal {j : D.LiftIndex} {p q : D.CriticalPair}
     (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z)) (c₀ : ℂ) (ϑ : D.Twist) : ℂ :=
-  (ϑ.normQ ^ (card (RankOneIndex p.z) - 1) : ℕ) *
-    (q.integralAlgebraicPart hq.hasLiftRank .one * (c₀ * star c₀)) /
-    (‖p.normalizedPairLift hp.hasLiftRank ϑ‖ : ℂ) ^ 2
+  ThetaLift.testFormReciprocal (ϑ.normQ ^ (card (RankOneIndex p.z) - 1))
+    (q.integralAlgebraicPart hq.hasLiftRank .one) c₀ (p.normalizedPairLift hp.hasLiftRank ϑ)
 
 lemma normalizedMainPairReciprocal_one_eq {j : D.LiftIndex} {p q : D.CriticalPair}
     (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z)) (c₀ : ℂ) :
     normalizedMainPairReciprocal hp hq c₀ 1 =
       untwistedNormMultiplier hp hq * (c₀ * star c₀) := by
-  simp [normalizedMainPairReciprocal, untwistedNormMultiplier, TameChar.normQ,
+  simp [normalizedMainPairReciprocal, ThetaLift.testFormReciprocal, untwistedNormMultiplier, TameChar.normQ,
     toAutChar_one_and_toTwist_one_and_Q_one, Finset.prod_empty, div_mul_eq_mul_div]
 
 /-- The product with the main-pair ratio equals the same product at the trivial twist. -/
@@ -100,15 +100,11 @@ lemma normalizedMainPairReciprocal_mul_ratio {j : D.LiftIndex} {p q : D.Critical
       div_div_eq_mul_div, Nat.cast_pow, mul_comm, mul_div_assoc]
   have h_mul : normalizedMainPairReciprocal hp hq c₀ ϑ =
       normalizedMainPairReciprocal hp hq c₀ 1 * (p.ratio ϑ)⁻¹ := by
-    rw [h_value, normalizedMainPairReciprocal_one_eq, normalizedMainPairReciprocal, untwistedNormMultiplier]
+    rw [h_value, normalizedMainPairReciprocal_one_eq, normalizedMainPairReciprocal,
+      ThetaLift.testFormReciprocal, untwistedNormMultiplier]
     have h_ne : (‖p.normalizedPairLift hp.hasLiftRank .one‖ : ℂ) ≠ 0 := by simp
     field_simp
   rw [h_mul, mul_assoc, inv_mul_cancel₀ (p.ratio_ne_zero ϑ 1), mul_one]
-
-lemma normalizedMainPairReciprocal_one_ne_zero {j : D.LiftIndex} {p q : D.CriticalPair}
-    (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z))
-    {c₀ : ℂ} (hc₀ : c₀ ≠ 0) : normalizedMainPairReciprocal hp hq c₀ 1 ≠ 0 := by
-  simp [normalizedMainPairReciprocal_one_eq, untwistedNormMultiplier, hc₀]
 
 /-- The archimedean bound for the reciprocal at the trivial twist. -/
 lemma norm_map_normalizedMainPairReciprocal_one_le
@@ -131,7 +127,7 @@ lemma norm_padic_normalizedMainPairReciprocal_le
     {j : D.LiftIndex} {p q q₂ : D.CriticalPair}
     (hp : p.IsMainPair j) (hq : q.HasEmptyRow (RankOneIndex p.z))
     (hq₂ : q₂.HasEmptyRow (Fin 4)) (y : Fin 12 × Unit → 𝔸f D.E)
-    (hy : Parameters.intVacuum D.twelveSpace (Weil.finVec y) ≠ 0)
+    (hy : Parameters.intVacuum (ThetaFunction.V₁₂ P D.towerExp) (Weil.finVec y) ≠ 0)
     (ι : PrimePadicIso) (ϑ : D.Twist) (hϑ : (ι.prime : ℕ).Coprime ϑ.normQ)
     {β' ρ : ℝ}
     (h_pairing : ∀ {Ξ Ξ' : (lValueData hp.hasLiftRank ϑ).descentPair.FormV},
@@ -148,59 +144,16 @@ lemma norm_padic_normalizedMainPairReciprocal_le
   obtain ⟨hc₀_ne : c₀ ≠ 0, -, h_test⟩ := mainPairTestCoefficient_spec hp hq₂ y hy
   obtain ⟨Ξ, hΞ, h_le⟩ := @h_test ι.prime _ ⟨complexToCp ι.iso⟩ ϑ hϑ
   obtain ⟨Ξ', hΞ', h_le'⟩ := @h_test ι.prime _ ⟨(complexToCp ι.iso).comp starRingAut.toRingHom⟩ ϑ hϑ
-  let T : ℂ := inner ℂ Ξ φ * inner ℂ φ Ξ'
-  have h_both : ‖ι.iso (c₀ * star c₀ * ζ ^ 2)‖ *
-      ((ι.prime : ℝ) ^ (-D.localPrimeSumTotal ι.prime)) ^ 2 ≤ ‖ι.iso T‖ := by
-    have h_mul : ‖ι.iso (c₀ * ζ)‖ * (ι.prime : ℝ) ^ (-D.localPrimeSumTotal ι.prime) *
-        (‖ι.iso (star c₀ * ζ)‖ * (ι.prime : ℝ) ^ (-D.localPrimeSumTotal ι.prime)) ≤
-        ‖ι.iso (inner ℂ Ξ φ)‖ * ‖ι.iso (inner ℂ φ Ξ')‖ := by
-      simpa [φ, ζ, star_ratio] using mul_le_mul h_le h_le' (by positivity) (norm_nonneg _)
-    simp only [T, map_mul, map_pow, norm_mul, norm_pow] at h_mul ⊢
-    linarith
-  have hζ : ζ ≠ 0 := q₂.ratio_ne_zero ϑ 1
-  have h_pos : 0 < ‖ι.iso T‖ := by
-    have h_ne : ι.iso (c₀ * star c₀ * ζ ^ 2) ≠ 0 := by simp [hc₀_ne, hζ]
-    exact lt_of_lt_of_le (by have := ι.prime.prop.pos; positivity) h_both
-  let Q := (ϑ.normQ ^ (card (RankOneIndex p.z) - 1) : ℕ)
-  let A := q.integralAlgebraicPart hq.hasLiftRank .one
-  let B : ℂ := inner ℂ ((ℂ ∙ φ).starProjection Ξ) ((ℂ ∙ φ).starProjection Ξ')
-  let P₀ : ℂ := (c₀ * star c₀) * (ζ ^ 2 / T)
-  have h_proj : ‖ι.iso B‖ ≤ exp β' := by
-    exact h_pairing hΞ hΞ'
-  have h_pair : ‖ι.iso P₀‖ ≤ exp (2 * (D.localPrimeSumTotal ι.prime * log ι.prime)) := by
-    have h_exp : ((ι.prime : ℝ) ^ (-D.localPrimeSumTotal ι.prime)) ^ 2 =
-        (exp (2 * (D.localPrimeSumTotal ι.prime * log ι.prime)))⁻¹ := by
-      rw [rpow_def_of_pos (mod_cast ι.prime.prop.pos), ← exp_nat_mul, ← Real.exp_neg]
-      congr 1
-      ring
-    unfold P₀
-    rw [← mul_div_assoc, map_div₀, norm_div, div_le_iff₀' h_pos, ← div_le_iff₀ (exp_pos _),
-      div_eq_mul_inv, ← h_exp]
-    exact h_both
-  have hQ : ‖ι.iso (Q : ℂ)‖ ≤ 1 := by
-    rw [map_natCast]
-    exact norm_natCast_le_one ..
-  have hA : ‖ι.iso A‖ ≤ 1 := norm_integralAlgebraicPart_one_le_one hq.hasLiftRank ι.iso
-  have h_norm : B = T / (‖φ‖ : ℂ) ^ 2 := by
-    unfold B T
-    rw [inner_starProjection_left_eq_right,
-      starProjection_eq_self_iff.2 (starProjection_apply_mem ..), starProjection_singleton,
-      inner_smul_right]
-    simp [field]
-  have hT : T ≠ 0 := fun h ↦ by simp [h] at h_pos
-  have h_value : normalizedMainPairReciprocal hp hq (mainPairTestCoefficient hp hq₂ y) ϑ =
-      (Q : ℂ) * A * B * ζ⁻¹ ^ 2 * P₀ := by
-    rw [h_norm]
-    simp only [Q, A, P₀, normalizedMainPairReciprocal, c₀, φ]
-    field_simp
-  rw [h_value]
-  calc ‖ι.iso ((Q : ℂ) * A * B * ζ⁻¹ ^ 2 * P₀)‖ =
-      ‖ι.iso (Q : ℂ)‖ * ‖ι.iso A‖ * ‖ι.iso B‖ * ‖ι.iso ζ⁻¹‖ ^ 2 * ‖ι.iso P₀‖ := by
-        simp only [map_mul, map_pow, norm_mul, norm_pow]
-    _ ≤ 1 * 1 * exp β' * (exp ρ) ^ 2 * exp (2 * (D.localPrimeSumTotal ι.prime * log ι.prime)) := by
-      gcongr
-    _ = _ := by
-      simp only [one_mul, ← exp_nat_mul, ← exp_add, Nat.cast_ofNat]
+  have h_left : ‖ι.iso (c₀ * ζ)‖ * (ι.prime : ℝ) ^ (-D.localPrimeSumTotal ι.prime) ≤
+      ‖ι.iso (inner ℂ Ξ φ)‖ := by
+    simpa [φ, ζ, c₀] using h_le
+  have h_right : ‖ι.iso (star c₀ * ζ)‖ * (ι.prime : ℝ) ^ (-D.localPrimeSumTotal ι.prime) ≤
+      ‖ι.iso (inner ℂ φ Ξ')‖ := by
+    simpa [φ, ζ, star_ratio] using h_le'
+  exact ThetaLift.norm_padic_testFormReciprocal_le ι
+    (ϑ.normQ ^ (card (RankOneIndex p.z) - 1)) (q.integralAlgebraicPart hq.hasLiftRank .one)
+    c₀ ζ φ Ξ Ξ' hc₀_ne (q₂.ratio_ne_zero ϑ 1)
+    (norm_integralAlgebraicPart_one_le_one hq.hasLiftRank ι.iso) h_left h_right (h_pairing hΞ hΞ') h_ratio
 
 
 end New.Data

@@ -43,6 +43,16 @@ def weightedTranslations (q : ℕ) (d : ι → 𝔸f E) : AddSubgroup (ι → �
   zero_mem' := by simp
   neg_mem' := by simp
 
+omit [Fintype ι] [DecidableEq ι] in
+/-- Adding a translation supported over `N` preserves weighted integrality away from `q * N`. -/
+lemma add_mem_weightedTranslations_mul_of_eq_zero {q N : ℕ} {d t z : ι → 𝔸f E}
+    (ht : t ∈ weightedTranslations q d)
+    (hz : ∀ (i : ι) (w : FinPlace E), ↑N ∉ w.asIdeal → z i w = 0) :
+    t + z ∈ weightedTranslations (q * N) d := by
+  intro i w hw
+  rw [Nat.cast_mul, w.isPrime.mul_mem_iff_mem_or_mem, not_or] at hw
+  simpa [hz i w hw.2] using ht i w hw.1
+
 /-- The group of finite adelic vectors `x` indexed by `ι` such that `d * x i` is integral at every
 place `w` not dividing `q`, for every index `i`. -/
 abbrev translations (ι : Type*) (q : ℕ) (d : 𝔸f E) : AddSubgroup (ι → 𝔸f E) :=
@@ -407,6 +417,32 @@ lemma arrowTranslation_spec {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι]
   · rw [h_phase]
     exact invMonoidHom.isOfFinOrder hζ
   · rw [h_phase, h_split, inv_smul_smul₀ hζ.isUnit.ne_zero]
+
+/-- The product of two adjacent theta data has the joined denominator
+condition. Its coefficient denominator is the product of the individual
+denominators, and its coefficient bound is the product of the individual
+bounds. -/
+theorem isAdmissibleCombination_arrowProduct
+    {ι ι' ι'' : Type} [Fintype ι] [DecidableEq ι]
+    [Fintype ι'] [DecidableEq ι'] [Fintype ι''] [DecidableEq ι'']
+    {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {ε'' : ι'' → ℤˣ}
+    {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''}
+    {β : Ô E} {d₁ d₂ : ℕ} {bounded : Prop} {B₁ B₂ : ℝ}
+    {f : 𝒮 (V.hom V')} {f' : 𝒮 (V'.hom V'')}
+    (h₁ : IsAdmissibleCombination
+      (fun t ↦ (V.hom V').finHeisenbergOp t (V.hom V').vacElem)
+      (translations (ι' × ι) q (star (β : 𝔸f E))) q d₁ bounded B₁ f)
+    (h₂ : IsAdmissibleCombination
+      (fun t ↦ (V'.hom V'').finHeisenbergOp t (V'.hom V'').vacElem)
+      (translations (ι'' × ι') q (star (β : 𝔸f E))) q d₂ bounded B₂ f') :
+    IsAdmissibleCombination
+      (fun t ↦ (V'.hom (flipSum V V'')).finHeisenbergOp t (V'.hom (flipSum V V'')).vacElem)
+      (weightedTranslations q fun t : (ι ⊕ ι'') × ι' ↦ selfOrConj β t.1)
+      q (d₁ * d₂) bounded (B₁ * |B₂|) (arrowProduct f f') := by
+  refine (h₁.map_bilinear arrowProduct.toLinearMap₁₂ h₂).of_eq_isOfFinOrder_smul
+    (fun _ ⟨hx, hx'⟩ ↦ ?_)
+  obtain ⟨hζ, hz, heq⟩ := arrowTranslation_spec V V' V'' hx hx'
+  exact ⟨_, hζ, _, hz, heq⟩
 
 end ThetaLift.Seesaw
 

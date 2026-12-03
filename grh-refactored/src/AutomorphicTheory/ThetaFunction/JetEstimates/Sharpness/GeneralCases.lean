@@ -26,6 +26,27 @@ def lossProductAt (h l : ℕ) : ℕ := (l - h + 1).ascFactorial h
 
 lemma lossProductAt_ne_zero (h l : ℕ) : lossProductAt h l ≠ 0 := (ascFactorial_pos _ _).ne'
 
+/-- The degree at each infinite place lies between its prescribed weight and that weight
+plus the common radius. -/
+structure IsDegreeInWeightInterval {P : Parameters} {s : ℕ}
+    (W : P.Φ s → ℕ) (radius : ℝ) (l : P.Φ s × Unit →₀ ℕ) : Prop where
+  /-- The degree at each place is at least the weight. -/
+  weight_le (τ : P.Φ s) : (W τ : ℝ) ≤ l (τ, ())
+  /-- The degree at each place exceeds the weight by at most the radius. -/
+  le_weight_add (τ : P.Φ s) : l (τ, ()) ≤ (W τ : ℝ) + radius
+
+/-- The degree bounds and the local loss-product inequality for sharpness at the assigned
+weights. Here `k` is the prime cutoff, `h` is the number of loss factors, and
+`aOverX₁` is the ratio entering the bound for the sum of the partner minima. -/
+def SharpnessDegreeConditions {P : Parameters} {s : ℕ} (W : P.Φ s → ℕ)
+    (k h : ℕ) (b logB aOverX₁ : ℝ) (l : P.Φ s × Unit →₀ ℕ) : Prop :=
+  (∀ τ : P.Φ s, (W τ : ℝ) ≤ l (τ, ())) ∧
+  (∀ τ : P.Φ s, (l (τ, ()) : ℝ) ≤ 2 * b) ∧
+  (∀ τ : P.Φ s, (l (τ, ()) : ℝ) ≤ (W τ : ℝ) + h) ∧
+  ∀ (p : ℕ) [Fact p.Prime], p ≤ k → ∀ τ : P.Φ s,
+    3 * (logB + 2) + ((l (τ, ()) : ℝ) - W τ) +
+      1 + l₀ s * aOverX₁ + 2 * b / (k * p) ≤ padicValNat p (lossProductAt h (l (τ, ())))
+
 /-- At `τ`, the degree `l = ell (τ, ())` lies between `W τ` and `W τ + h`, and the
 quotient `(l - h) / p` is at most `h`. Here `l - h` is truncated subtraction in `ℕ`. -/
 def FitsLargeInertDegrees {Φ : Type} (p h : ℕ) (W : Φ → ℕ) (ell : Φ × Unit →₀ ℕ) : Prop :=

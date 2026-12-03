@@ -232,6 +232,16 @@ variable {P : Parameters} {s : ℕ} {n : Type*} [Fintype n] [DecidableEq n] {ε 
 /-- The integral vacuum: the vacuum of a space of rank `n` times `vacuumScale ^ n`. -/
 def intVacuum : 𝒮 V := P.vacuumScale s ^ card n • V.vacElem
 
+/-- Projection on vacuum at the places of `S` and their conjugates fixes an integral vacuum
+translated by a finite vector that is integral at those places. -/
+lemma projOn_finHeisenbergOp_intVacuum_of_integral {x : n → 𝔸f (P.E s)}
+    {S : Set (FinPlace (P.E s))}
+    (hx : x ∈ integralAfter (1 : NumberField.RingOfIntegers P.K) (· ∈ S.conjClosure)) :
+    V.projOn S (V.finHeisenbergOp x (P.intVacuum V)) = V.finHeisenbergOp x (P.intVacuum V) := by
+  have h_box : x ∈ integralBox n S.conjClosure :=
+    mem_integralBox.2 fun i ↦ idem_mul_mem_Ô.2 (mem_integralAfter_one_iff.1 hx i)
+  simp [intVacuum, V.projOn_finHeisenbergOp_vacElem, h_box]
+
 /-- Standard data at `p`: the span over the ring `embValRing` (the complex numbers that the
 `p`-adic place sends to integers) of the translates of the integral vacuum by the points that `δ`
 makes integral above `p`. -/

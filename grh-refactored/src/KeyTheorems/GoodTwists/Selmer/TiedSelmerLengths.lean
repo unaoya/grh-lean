@@ -62,27 +62,19 @@ variable {p : ℕ} [ThePrime p] {E : Type} [Field E] [EmbeddedNumberField E] [Nu
 
 /-- An element that acts trivially on `T / p ^ M` fixes `T / a` for `a ∣ p ^ M`. -/
 lemma smul_eq_self_of_reduceModPow_eq_one (ha : a ∣ p ^ M) {g : Gal(Ω/E)}
-    (hg : reduceModPow p M T.ρ g = 1) (b : n → QuotSpan a) : T.ρ g • b = b := by
-  let : Module (QuotSpan (p ^ M : O)) (QuotSpan a) :=
-    IsTorsionBy.module (smul_quot_eq_zero_of_dvd ha)
-  change reduceModPow p M T.ρ g • b = b
-  rw [hg, one_smul]
+    (hg : reduceModPow p M T.ρ g = 1) (b : n → QuotSpan a) : T.ρ g • b = b :=
+  smul_eq_self_of_reduceModPow_eq_one_on_torsion (smul_quot_eq_zero_of_dvd ha) hg b
 
 /-- For `a ∣ p ^ M` the orbit map `g ↦ g • b` of a vector `b` of `T / a` is locally constant, as it
 factors through the action on `T / p ^ M`. -/
 lemma isLocallyConstant_smul (ha : a ∣ p ^ M) (b : n → QuotSpan a) :
-    IsLocallyConstant fun g : Gal(Ω/E) ↦ T.ρ g • b := by
-  let : Module (QuotSpan (p ^ M : O)) (QuotSpan a) :=
-    IsTorsionBy.module (smul_quot_eq_zero_of_dvd ha)
-  change IsLocallyConstant fun g : Gal(Ω/E) ↦ reduceModPow p M T.ρ g • b
-  exact (T.isLocallyConstant M).comp fun B ↦ B • b
+    IsLocallyConstant fun g : Gal(Ω/E) ↦ T.ρ g • b :=
+  isLocallyConstant_smul_of_reduceModPow (smul_quot_eq_zero_of_dvd ha) (T.isLocallyConstant M) b
 
-/-- The discrete Galois module `T / a`, for `a ∣ p ^ M`. -/
+/-- The discrete Galois module `T / a`, for `a ∣ p ^ M`. Its underlying type reduces to
+`n → QuotSpan a`, the coefficient vectors in which the local conditions are stated. -/
 abbrev reductionModule (ha : a ∣ p ^ M) : DiscreteModule O Gal(Ω/E) :=
-  letI : TopologicalSpace (QuotSpan a) := ⊥
-  haveI : DiscreteTopology (QuotSpan a) := ⟨rfl⟩
-  .of (actionRep O (n → QuotSpan a) T.ρ)
-    (continuous_prod_of_discrete_right.2 fun b ↦ (T.isLocallyConstant_smul ha b).continuous)
+  discreteModuleOfMatrixAction T.ρ (T.isLocallyConstant_smul ha)
 
 /-- The kernel `U` of the action on `T / p ^ M` and on the roots of unity of order `p ^ N`. -/
 def reductionKer (M N : ℕ) : OpenNormalSubgroup Gal(Ω/E) where
@@ -127,8 +119,8 @@ lemma mem_obeying_tieRelations_iff {q : ℕ} {x : FinPlace E → AuxPrimeData E 
     c ∈ obeying (tieRelations J x i) (QuotSpan a) ↔ ∀ v ∈ J, ∀ side : Bool,
       c (idOrConjInv side (x v).1.tameGenerator) =
         (x v).2 i • c (idOrConjInv side (x v).1.frob) := by
-  rw [mem_obeying, tieRelations, Set.forall_mem_range]
-  simp [sub_eq_zero]
+  simpa [mapRel.eq_def] using
+    (mem_obeying_mapRel_tieRelations_iff (J := J) (x := x) (i := i) (RingHom.id O) (c := c))
 
 /-- Let `J` be a set of tied primes, where `V i g` says that `g` acts trivially on `T / p ^ M`, and
 let `a ∣ p ^ M`. Then the coboundary of `b ∈ T / a` obeys the ties on `J`: the tame generators `γ_v`
@@ -177,6 +169,26 @@ lemma apply_first_tameGenerator_eq_zero_of_mem_tiedSelmer (hp : IsTiedPrimes p S
   obtain ⟨-, -, h_obeys, -⟩ := mem_selmerModule_iff.1 hz
   simpa [hp.first_slope] using mem_obeying.1 h_obeys _ (.inr ⟨(⟨P₀, hp.first_mem⟩, side), rfl⟩)
 
+/-- At either side of an auxiliary prime outside the base level, a cocycle that vanishes at both
+prescribed tame-generator values vanishes on inertia at the requested place. -/
+lemma eq_zero_on_inertiaAbove_of_auxiliary_tame_zero (ha : a ∣ p ^ M)
+    {q : ℕ} {v w : FinPlace E} {l : AuxPrimeData E q}
+    (hl : IsAuxPrimeDataAt (placesDividing E p) w l) (hvS : v ∉ T.places)
+    (h_side : v = w ∨ v = star w) {S : Set (FinPlace E)}
+    {L : Set (Gal(Ω/E) →₀ Matrix n n O)} {z : Gal(Ω/E) → n → QuotSpan a}
+    (hz : z ∈ selmerModule T.ρ S L (QuotSpan a))
+    (h_zero : ∀ b, z (idOrConjInv b l.tameGenerator) = 0) :
+    ∀ g ∈ inertiaAbove {v}, z g = 0 := by
+  have h_unr : ∀ g ∈ inertiaAbove {v}, T.ρ g = 1 := by
+    rintro g ⟨u, rfl, h_inertia⟩
+    exact T.unramified g ⟨u, hvS, h_inertia⟩
+  obtain ⟨-, -, h_tame : hl.isPlaceOver.tameGenerator = l.tameGenerator⟩ := hl.tame_gen
+  classical
+  obtain ⟨-, h_detect⟩ := conjSideDetects_spec (nsmul_quot_eq_zero ha)
+    hl.isPlaceOver hl.notMem h_unr h_side
+  rw [h_tame] at h_detect
+  exact (h_detect z hz (h_zero (conjDetectionSide w v))).1
+
 open scoped Classical in
 /-- Let `J` be a set of tied primes with first prime `P₀`, let `a ∣ p ^ M`, and let `z` be in the
 Selmer group modulo `a` that may ramify at `S ∪ R ∪ R̄`, for `S = T.places`, and obeys the ties on
@@ -188,19 +200,14 @@ lemma mem_selmerModule_erase (hp : IsTiedPrimes p S₀ V W N P₀ J x) (ha : a �
     z ∈ selmerModule T.ρ (unionWithConj T.places (R.erase P₀))
       (T.classRelations ∪ tieRelations J x i) (QuotSpan a) := by
   refine mem_selmerModule_of_eq_zero_on_inertiaAbove hz .rfl fun v hv ↦ ?_
-  obtain ⟨hvS, hv₀⟩ : v ∉ T.places ∧ (v = P₀ ∨ v = star P₀) := by
-    grind only [unionWithConj, = mem_union, = mem_image, = mem_erase, = Set.mem_sdiff, = mem_coe]
-  have h_aux : IsAuxPrimeDataAt (placesDividing E p) P₀ (x P₀).1 :=
-    hp.isAuxPrimeDataAt P₀ hp.first_mem
-  have h_unr : ∀ g ∈ inertiaAbove {v}, T.ρ g = 1 :=
-    fun g ⟨u, hu, h_inertia⟩ ↦ T.unramified g ⟨u, by simp_all, h_inertia⟩
-  obtain ⟨-, -, h_tame : h_aux.isPlaceOver.tameGenerator = (x P₀).1.tameGenerator⟩ :=
-    h_aux.tame_gen
-  let side := conjDetectionSide P₀ v
-  obtain ⟨-, h_side⟩ := conjSideDetects_spec (nsmul_quot_eq_zero ha)
-    h_aux.isPlaceOver h_aux.notMem h_unr hv₀
-  rw [h_tame] at h_side
-  exact (h_side z hz (T.apply_first_tameGenerator_eq_zero_of_mem_tiedSelmer hp hz side)).1
+  obtain ⟨hvS, w, hw, hvw⟩ := exists_auxiliary_pair_of_mem_sdiff_unionWithConj hv
+  have hw_first : w = P₀ := by
+    by_contra hw_ne
+    exact (mem_sdiff.1 hw).2 (mem_erase.2 ⟨hw_ne, (mem_sdiff.1 hw).1⟩)
+  subst w
+  exact T.eq_zero_on_inertiaAbove_of_auxiliary_tame_zero ha
+    (hp.isAuxPrimeDataAt P₀ hp.first_mem) hvS hvw hz
+    (T.apply_first_tameGenerator_eq_zero_of_mem_tiedSelmer hp hz)
 
 open scoped Classical in
 /-- The setting of global duality for the tied Selmer group modulo `a`: the module `T / a`, the
@@ -293,24 +300,31 @@ abbrev dualSelmer (hp : IsTiedPrimes p S₀ V W N P₀ J x)
   (T.tiedSetting hp hV hN ha A).relations (R \ {P₀, star P₀})
 
 open Classical in
-/-- Use a tied place itself when present and otherwise use its conjugate. -/
+/-- Select the prime in `J` corresponding to `v` in `J ∪ J̄`: use `v` if it belongs to `J`,
+and its conjugate otherwise. -/
 noncomputable def tiedPrimeOfPlace (J : Finset (FinPlace E)) (v : FinPlace E) : FinPlace E :=
   if v ∈ J then v else star v
+
+open Classical in
+/-- On the two auxiliary sides the selected prime lies in `J`, and the requested place is that
+prime or its conjugate. -/
+lemma tiedPrimeOfPlace_mem_and_side {v : FinPlace E} (hv : v ∈ J ∪ J.image star) :
+    tiedPrimeOfPlace J v ∈ J ∧ (v = tiedPrimeOfPlace J v ∨ v = star (tiedPrimeOfPlace J v)) := by
+  by_cases hvJ : v ∈ J
+  · simp [tiedPrimeOfPlace, hvJ]
+  obtain ⟨w, hw, rfl⟩ := Finset.mem_image.1 ((mem_union.1 hv).resolve_left hvJ)
+  simpa [tiedPrimeOfPlace, hvJ] using hw
 
 /-- A place in the enlarged level outside the base level determines a tied prime. -/
 lemma tiedPrimeOfPlace_spec {v : FinPlace E}
     (hv : v ∈ unionWithConj T.places J) (hvS : v ∉ T.places) :
     tiedPrimeOfPlace J v ∈ J ∧ (v = tiedPrimeOfPlace J v ∨ v = star (tiedPrimeOfPlace J v)) := by
   classical
-  by_cases hvJ : v ∈ J
-  · simp [tiedPrimeOfPlace, hvJ]
-  have h_image : v ∈ J.image star := by
-    simpa [unionWithConj, hvS, hvJ] using hv
-  obtain ⟨w, hw, rfl⟩ := Finset.mem_image.1 h_image
-  simpa [tiedPrimeOfPlace, hvJ] using hw
+  exact tiedPrimeOfPlace_mem_and_side ((mem_union.1 hv).resolve_left hvS)
 
 open Classical in
-/-- The place of the algebraic closure attached to the tied prime or its conjugate. -/
+/-- At a selected tied prime use its prescribed place of the algebraic closure; on
+the conjugate side use the conjugate of that prescribed place. -/
 noncomputable def tiedAuxiliaryPlace (J : Finset (FinPlace E))
     (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) (v : FinPlace E) : ClosurePlace :=
   let w := tiedPrimeOfPlace J v
@@ -324,13 +338,13 @@ lemma tiedAuxiliaryPlace_isPlaceOver (hp : IsTiedPrimes p S₀ V W N P₀ J x)
   let w := tiedPrimeOfPlace J v
   obtain ⟨hw, hvw⟩ := T.tiedPrimeOfPlace_spec hv hvS
   have h_aux : IsAuxPrimeDataAt (placesDividing E p) w (x w).1 := hp.isAuxPrimeDataAt w hw
-  change IsPlaceOver (conjDetectionPlace (x w).1.place w v) v
-  by_cases h : v = w
-  · rw [conjDetectionPlace, ite_eq_left h]
-    simpa only [h] using h_aux.isPlaceOver
-  · rw [conjDetectionPlace, ite_eq_right h]
-    exact Eq.mpr (congrArg (IsPlaceOver (conjPlace (x w).1.place)) (hvw.resolve_left h))
-      h_aux.isPlaceOver.conjPlace_star
+  have h_place : IsPlaceOver (conjDetectionPlace (x w).1.place w v) v := by
+    by_cases h : v = w
+    · rw [conjDetectionPlace, ite_eq_left h]
+      exact h.symm ▸ h_aux.isPlaceOver
+    · rw [conjDetectionPlace, ite_eq_right h]
+      exact (hvw.resolve_left h).symm ▸ h_aux.isPlaceOver.conjPlace_star
+  exact h_place
 
 /-- Let `J` be a set of tied primes, let `a ∣ p ^ M`, and let `v ∉ T.places` be a prime of `J` or
 the conjugate of one. At a suitable place `B` over `v`, the module of local cocycles that obey the
@@ -389,7 +403,10 @@ lemma length_add_length_tiedSelmer_le (hp : IsTiedPrimes p S₀ V W N P₀ J x)
   let ev : (Gal(Ω/E) → n → QuotSpan a) →ₗ[O] n → QuotSpan a := .proj T.γ
   have h_onto : Z.map ev = ⊤ := by
     refine Submodule.eq_top_iff'.2 fun y ↦ ?_
-    obtain ⟨b, rfl⟩ := T.bijective_γ_smul_sub.surjective y
+    let b := T.rhoGammaSubOneEquiv.symm y
+    have hb : T.ρ T.γ • b - b = y :=
+      (T.rhoGammaSubOneEquiv_apply b).symm.trans (T.rhoGammaSubOneEquiv.apply_symm_apply y)
+    rw [← hb]
     exact Submodule.mem_map_of_mem (f := ev) <| T.mem_cocycles_tiedSetting hp hV hN ha A
       (T.coboundary_mem_selmerModule hp hV ha b) .rfl fun _ hv ↦ .inl (mem_union_left _ hv)
   -- A tied class is unramified at the first prime and its conjugate.
@@ -433,8 +450,9 @@ lemma exists_length_cocycles_le (hp : IsTiedPrimes p S₀ V W N P₀ J x)
   have h_comm (g : Gal(Ω/E)) : ⁅T.γ, g⁆ ∈ D.subgroup := by
     rw [← commutatorElement_inv]
     exact inv_mem (T.mem_reductionKer_of_mem_sahGroup (T.commutator_γ_mem g))
-  have h_fix (b : n → QuotSpan a) (hb : T.ρ T.γ • b = b) : b = 0 :=
-    T.bijective_γ_smul_sub.injective (by simp [hb])
+  have h_fix (b : n → QuotSpan a) (hb : T.ρ T.γ • b = b) : b = 0 := by
+    apply T.rhoGammaSubOneEquiv.injective
+    simp [T.rhoGammaSubOneEquiv_apply, hb]
   have : NeZero P₀.q := ⟨P₀.one_lt_q.ne_bot⟩
   obtain ⟨R, -, h_avoid, h_card :
       Nat.card (D.cocycles ∅) * Nat.card (n → QuotSpan a) ^ d ≤
@@ -524,7 +542,8 @@ lemma sum_length_localCocycles_placeOver_le (ha : a ≠ 0) :
         abel
 
 open Classical in
-/-- Use the prescribed places at the base level and the auxiliary places on the tied part. -/
+/-- Over a place in the enlargement by `J.erase P₀` and its conjugates outside the base
+level, use `tiedAuxiliaryPlace`. Over all remaining places use `placeOver`. -/
 noncomputable def tiedComparisonPlace (J : Finset (FinPlace E)) (P₀ : FinPlace E)
     (x : FinPlace E → AuxPrimeData E (p ^ N) × (ι → O)) (v : FinPlace E) : ClosurePlace :=
   if v ∈ unionWithConj T.places (J.erase P₀) \ T.places
@@ -537,7 +556,7 @@ lemma tiedComparisonPlace_isPlaceOver (hp : IsTiedPrimes p S₀ V W N P₀ J x) 
   classical
   by_cases hv : v ∈ unionWithConj T.places (J.erase P₀) \ T.places
   · simpa [tiedComparisonPlace, hv] using T.tiedAuxiliaryPlace_isPlaceOver hp
-      (v := v) (by grind only [unionWithConj, = mem_sdiff, = mem_union, = mem_image, = mem_erase])
+      (v := v) (unionWithConj_mono_right T.places (J.erase_subset P₀) (mem_sdiff.1 hv).1)
       (mem_sdiff.1 hv).2
   · simpa [tiedComparisonPlace, hv] using v.isPlaceOver_placeOver
 
@@ -565,7 +584,7 @@ lemma sum_length_tiedComparisonPlace_le (hp : IsTiedPrimes p S₀ V W N P₀ J x
     have h_place : A v = tiedAuxiliaryPlace J x v := ite_eq_left hv
     rw [h_place]
     exact T.length_localCocycles_tiedAuxiliaryPlace_le (x := x) (i := i) hp ha
-      (by grind only [unionWithConj, = mem_sdiff, = mem_union, = mem_image, = mem_erase])
+      (unionWithConj_mono_right T.places (J.erase_subset P₀) (mem_sdiff.1 hv).1)
       (mem_sdiff.1 hv).2
   -- On `S` the ties only shrink the modules of local cocycles.
   have h_shrink (v : FinPlace E) (hv : v ∈ T.places) :

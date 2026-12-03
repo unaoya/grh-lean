@@ -111,6 +111,18 @@ lemma _root_.AutomorphicForm.LevelPlaces.ideal_levelModulus_one_false :
     (S.levelModulus 1 false).ideal = ∏ i : S.ChosenIndex, (S.chosenPlace i).asIdeal := by
   simp [LevelPlaces.levelModulus]
 
+open AutomorphicForm.LevelPlaces in
+/-- Multiplying an element of the chosen-place ideal by the product of the norms of the
+twist places gives an element of the ideal of the combined level modulus. -/
+lemma _root_.AutomorphicForm.LevelPlaces.mul_twistNorm_mem_levelModulus {a : 𝓞 E}
+    (ha : a ∈ ∏ i : S.ChosenIndex, (S.chosenPlace i).asIdeal) :
+    a * (↑(∏ i : S.TwistIndex, (S.twistPlace i).q) : 𝓞 E) ∈ (S.levelModulus 1).ideal := by
+  have h_twist : (↑(∏ i : S.TwistIndex, (S.twistPlace i).q) : 𝓞 E) ∈
+      ∏ i : S.TwistIndex, (S.twistPlace i).asIdeal := by
+    rw [Nat.cast_prod]
+    exact prod_mem_prod fun i _ ↦ absNorm_mem (S.twistPlace i).asIdeal
+  simpa only [levelModulus, pow_one, ite_true] using Ideal.mul_mem_mul ha h_twist
+
 variable {S}
 
 open AutomorphicForm.Rows MatrixAlgebra.Rows UnitaryGroups.Rows in

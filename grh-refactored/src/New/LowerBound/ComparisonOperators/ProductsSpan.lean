@@ -477,7 +477,7 @@ lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {
     Function.Embedding.nonempty_of_card_le (by omega)
   let δ : Matrix D.FlatIndex D.CarrierIndex 𝔪.ResidueRing → ℂ :=
     Pi.single (inclMatrix 𝔪.ResidueRing e) 1
-  let Q := carrierClassMinorProduct bases
+  let Q (r : D.RowChoice) := carrierClassMinorProduct r (D.shortRows (bases := bases) r)
   -- The kernels on `(S, W̃)`, on `(S, W♭)` and on `(S, W̃ ⊕ W♭)`.
   let θ₁ (g : UnitaryGroups.G D.E (D.signsW j)) (x : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S (paddedSpace j) (upsilonU1 ^ D.m) (carrierChar j) 𝔪 Ψ (paddedMinorProd j) x
@@ -488,7 +488,7 @@ lemma exists_sum_traceDatumCarrierPeriod_eq_integral (bases : D.ShortRowBases) {
       (x : UnitaryGroups.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) : ℂ :=
     modKernel S ((paddedSpace j).sum (stdSpace D.E D.FlatIndex)) (upsilonU1 ^ D.m) (carrierChar j)
       𝔪 (traceChar i.matrix)
-      (carrierTracePolynomial j bases i.rowChoice) x
+      (carrierTracePolynomial j i.rowChoice (D.shortRows (bases := bases) i.rowChoice)) x
       (G.sum (G.sum (g, 1), (1, i.rowChoice.classRep)))
   have h_period (i : ChoiceIndex j) (g : UnitaryGroups.G D.E (D.signsW j)) :
       traceDatumCarrierPeriod (bases := bases) j i g = ∫ x, φ x * θ i g x ∂S.quotMeasure := rfl
@@ -916,9 +916,12 @@ lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases)
     (D.ideal_untwistedModulus_eq_span (c := 2)) nonempty_modulus_places (D.spaceW j)
     (hasWeight_upsilonU1_pow _) (hasWeight_upsilonU1_zpow (D.m / 2 - j))
     (isKDominant_kernelWeight j) h_int rank_lt .inl top_ne top_hol (fun _ ↦ Q)
-    (fun _ _ ↦ by
-      -- `erw` is needed: the first weight is `negCount` only after unfolding.
-      erw [realPairWeil_fockLetters]
+    (fun _ h ↦ by
+      change realPairWeil (n' := D.SecondFactorIndex) (s := D.signsW j)
+        (fun _ ↦ Exchange.negCount (D.signsW j)) 0 (1, h)
+        (polyVector (realSigns D.E (homSigns (D.signsW j) 1))
+          (fockLetters (D.signsW j) (untwistedDescentPair j).numbering (-1) _)) ∈ _
+      rw [realPairWeil_fockLetters]
       -- The translate of a `toPoly` is a combination of the `Q`; `clear` keeps the search short.
       clear * -
       aesop (add safe sum_mem, simp [Q, toPoly, linearCombination_apply])) g
@@ -933,11 +936,11 @@ lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : D.ShortRowBases)
       (Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing .inl) 1) (Q p.2) x p.1.out
   obtain ⟨v, hv⟩ : ∃ v, toPoly _ (untwistedDescentPair j).colsMinus v = nablaBasis ℂ _ _ p.2 :=
     range_toPoly.ge prod_tableauPoly_mem_nabla
+  have h_char : (untwistedDescentPair j).charW = upsilonU1 ^ Exchange.negCount (D.signsW j) := rfl
   have h_theta (x : UnitaryGroups.G D.E (D.signsW j)) :
     thetaKernelPairing j (Pi.single p.1 (star v)) x = K x := by
-    rw [thetaKernelPairing_single, secondFactorThetaKernel_apply, star_star]
+    rw [thetaKernelPairing_single, secondFactorThetaKernel_apply, star_star, h_char]
     simp [K, Q, letterPoly, hv, nablaBasis]
-    rfl
   have h_pair (i : ChoiceIndex j) :
       ∫ x, F.1.1 x * (traceDatumCarrierPeriod (bases := bases) j i * K) x ∂(D.spaceW j).quotMeasure = 0 := by
     simpa [h_theta, mul_assoc] using! h_orth i (Pi.single p.1 (star v))

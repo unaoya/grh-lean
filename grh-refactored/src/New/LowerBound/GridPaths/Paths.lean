@@ -454,6 +454,137 @@ lemma turn_induction {motive : TwoGridPath m → Finset (ℕ × ℕ) → Prop} (
 
 end TwoGridPath
 
+
+namespace Data
+
+/-- The nodes of the two grids: `(false, i, j)` is the space `Y^i_j` of grid `Y`, and
+`(true, i, j)` is the space `Ỹ^j_i` of grid `Ỹ`. -/
+abbrev GridNode : Type := Bool × ℕ × ℕ
+
+/-- The edge from `(a, b)` to `(a, b + 1)` in the grid `z`: the vertical edge `Y^a_b → Y^a_(b+1)`
+or the horizontal edge `Ỹ^b_a → Ỹ^(b+1)_a`.
+The matrix in `ThetaLift.GridEdgeTuple` for this edge has rows at `(z, a, b + 1)` and columns at `(z, a, b)`.
+The abbreviation lets `GridPath.formMap` use this matrix in `transposedMove` directly. -/
+abbrev columnEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a, b + 1)
+
+/-- The edge from `(a, b)` to `(a + 1, b)` in the grid `z`: the horizontal edge `Y^a_b → Y^(a+1)_b`
+or the vertical edge `Ỹ^b_a → Ỹ^b_(a+1)`.
+The matrix in `ThetaLift.GridEdgeTuple` for this edge has rows at `(z, a + 1, b)` and columns at `(z, a, b)`.
+The abbreviation lets `GridPath.formMap` use this matrix in `liftMove` directly. -/
+abbrev rowEdge (z : Bool) (a b : ℕ) : GridNode × GridNode := ((z, a, b), z, a + 1, b)
+
+end Data
+
+open Data
+
+namespace GridPath
+
+variable {z : Bool} {a₀ b₀ a b a' b' : ℕ}
+
+/-- The edges in the grid `z` of a monotone path from the node `(a₀, b₀)` to `(a, b)`: a step `down`
+from `(a, b + 1)` to `(a, b)` gives `columnEdge z a b`, and a step `right` from `(a, b)` to
+`(a + 1, b)` gives `rowEdge z a b`. -/
+def edges (z : Bool) : ∀ {a b : ℕ}, GridPath a₀ b₀ a b → Finset (GridNode × GridNode)
+  | _, _, nil => ∅
+  | a, b, down p => insert (columnEdge z a b) (p.edges z)
+  | _, b, right (a := a) p => insert (rowEdge z a b) (p.edges z)
+
+lemma edges_append (p : GridPath a₀ b₀ a b) (q : GridPath a b a' b') :
+    (p.append q).edges z = p.edges z ∪ q.edges z := by
+  induction q with
+  | nil => simp [append, edges]
+  | down q ih | right q ih => simp [append, edges, ih]
+
+/-- Both ends of an edge `(u, v)` of a path from `(a₀, b₀)` to `(a, b)` lie in the grid `z` of the
+path and in the rectangle spanned by its ends: the pairs of indices satisfy
+`(a₀, b) ≤ u.2 ≤ v.2 ≤ (a, b₀)` in the componentwise order. -/
+lemma eq_and_le_of_mem_edges {p : GridPath a₀ b₀ a b} {u v : GridNode} (he : (u, v) ∈ p.edges z) :
+    u.1 = z ∧
+      v.1 = z ∧
+      (a₀, b) ≤ u.2 ∧
+      u.2 ≤ v.2 ∧
+      v.2 ≤ (a, b₀) := by
+  -- The edge is the last step, bounded by `GridPath.le_and_le`, or an edge of the shorter path.
+  induction p with
+  | nil => simp [edges] at he
+  | @down a b p ih =>
+    obtain ⟨ha, hb⟩ : a₀ ≤ a ∧ b + 1 ≤ b₀ := p.le_and_le
+    rcases mem_insert.1 he with h_last | h_old
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_last
+      simp [ha, hb]
+    · obtain ⟨hu, hv, h_lower, h_step, h_upper⟩ := ih h_old
+      exact ⟨hu, hv, le_trans (by simp) h_lower, h_step, h_upper⟩
+  | @right a b p ih =>
+    obtain ⟨ha, hb⟩ : a₀ ≤ a ∧ b ≤ b₀ := p.le_and_le
+    rcases mem_insert.1 he with h_last | h_old
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.inj h_last
+      simp [ha, hb]
+    · obtain ⟨hu, hv, h_lower, h_step, h_upper⟩ := ih h_old
+      exact ⟨hu, hv, h_lower, h_step, h_upper.trans (by simp)⟩
+
+/-- A path from `(a₀, b₀)` to `(a, b)` has at most `(a - a₀) + (b₀ - b)` edges, stated without
+subtraction. -/
+lemma card_edges_le (p : GridPath a₀ b₀ a b) : #(p.edges z) + a₀ + b ≤ a + b₀ := by
+  induction p with
+  | nil => simp [edges]
+  | @down a b p ih =>
+    have h_card : #((down p).edges z) ≤ #(p.edges z) + 1 := card_insert_le ..
+    omega
+  | @right a b p ih =>
+    have h_card : #((right p).edges z) ≤ #(p.edges z) + 1 := card_insert_le ..
+    omega
+
+/-- The edges of the column from `(0, m)` down to `(0, b)` in the grid `z` are those from `(0, i)`
+to `(0, i + 1)` with `b ≤ i < m`. -/
+lemma edges_column {b m : ℕ} (hb : b ≤ m) :
+    (GridPath.column hb).edges z = (Ico b m).image (columnEdge z 0) := by
+  induction hb using Nat.decreasingInduction with
+  | self => simp [GridPath.column_self, GridPath.edges]
+  | of_succ b hb ih =>
+    simp [GridPath.column_of_lt hb, GridPath.edges, ih, ← insert_Ico_add_one_left_eq_Ico hb]
+
+/-- Paths in different grids have disjoint edges. -/
+lemma disjoint_edges_of_ne {c₀ d₀ c d : ℕ} {z' : Bool}
+    (p : GridPath a₀ b₀ a b) (q : GridPath c₀ d₀ c d) (hz : z ≠ z') :
+    Disjoint (p.edges z) (q.edges z') := by
+  rw [disjoint_left]
+  rintro ⟨u, v⟩ hu hv
+  exact hz ((eq_and_le_of_mem_edges hu).1.symm.trans (eq_and_le_of_mem_edges hv).1)
+
+end GridPath
+
+/-- The edges of a path `Γ` through the two grids: those of its halves `Γ.half z`, each a path in
+the grid `z` from the node `(0, m)` to the diagonal node `(Γ.diagonalIndex, Γ.diagonalIndex)`. -/
+def TwoGridPath.edges {m : ℕ} (Γ : TwoGridPath m) : Finset (GridNode × GridNode) :=
+  (Γ.half false).edges false ∪ (Γ.half true).edges true
+
+namespace TwoGridPath
+
+/-- An edge lies on the first path exactly when it is an edge of the first column of a grid. -/
+lemma mem_edges_first {m : ℕ} {e : GridNode × GridNode} :
+    e ∈ (TwoGridPath.first m).edges ↔ ∃ z : Bool, ∃ i < m, columnEdge z 0 i = e := by
+  simp [TwoGridPath.edges, TwoGridPath.first, GridPath.edges_column]
+
+/-- The last path consists of the row `m` in each grid. -/
+lemma edges_last (m : ℕ) : (last m).edges =
+    (range m).image (fun j : ℕ ↦ rowEdge false j m) ∪
+      (range m).image fun j : ℕ ↦ rowEdge true j m := by
+  have h_row (z : Bool) (a : ℕ) :
+      (GridPath.row m a).edges z = (range a).image fun j ↦ rowEdge z j m := by
+    induction a with
+    | zero => rfl
+    | succ a ih => rw [GridPath.row, GridPath.edges, ih, range_add_one, image_insert]
+  exact congrArg₂ (· ∪ ·) (h_row false m) (h_row true m)
+
+/-- A product over the edges of the last path factors into the row products in the two grids. -/
+lemma prod_edges_last {M : Type*} [CommMonoid M] (m : ℕ) (w : GridNode × GridNode → M) :
+    ∏ e ∈ (last m).edges, w e = ∏ z : Bool, ∏ j ∈ range m, w (rowEdge z j m) := by
+  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j m) (range m) := by simp [Set.InjOn]
+  rw [edges_last, prod_union (by simp [disjoint_left]), prod_image (h_inj false),
+    prod_image (h_inj true), Fintype.prod_bool, mul_comm]
+
+end TwoGridPath
+
 end New
 
 end

@@ -52,12 +52,6 @@ i is 1 if e_τ(a)=i and 0 otherwise. -/
 def permArray (e : ∀ τ : Φ, n τ → ℕ) (x : ((τ : Φ) × n τ) × ℕ) : R :=
   if e x.fst.fst x.fst.snd = x.snd then (1 : R) else 0
 
-/-- A column matching the prescribed row label has entry `1`. -/
-@[simp]
-lemma permArray_apply_eq (e : ∀ τ : Φ, n τ → ℕ) (x : ((τ : Φ) × n τ) × ℕ)
-    (h : e x.1.1 x.1.2 = x.2) : (permArray e x : R) = 1 := by
-  simp [permArray, h]
-
 /-- A column distinct from the prescribed row label has entry `0`. -/
 @[simp]
 lemma permArray_apply_ne (e : ∀ τ : Φ, n τ → ℕ) (x : ((τ : Φ) × n τ) × ℕ)

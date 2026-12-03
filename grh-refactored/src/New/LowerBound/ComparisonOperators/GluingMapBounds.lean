@@ -180,12 +180,24 @@ lemma M_pow_denominatorExponent_sq_mul_le_exp :
       (D.b + log D.chosenGroupOrder))) ≤ D.f * D.m * D.b * D.logB ^ 2 := by
     simpa [ha, he, hL, D.t_eq_five_mul_r, card_firstFactorIndex j, add_assoc] using
       D.le_of_hasLogBound
+  have h_denominator : ((D.M : ℝ) ^ (splittingV j 1).denominatorExponent) ^ 2 ≤
+      exp (2 * (e * log D.M)) := by
+    grw [h_exponent]
+    refine le_exp_of_log_le ?_
+    simp (disch := positivity) only [log_pow, Nat.cast_ofNat, le_refl]
   have h_flat_pos : 0 < card D.FlatIndex := Fintype.card_pos
-  grw [h_exponent, h_card, h_ring]
+  have h_choices : (card (ChoiceIndex j × D.SecondFactorClasses) : ℝ) ≤
+      exp (a + (D.b + card D.Φ * (D.halfGap * ((2 * D.m : ℕ) * (card D.FlatIndex : ℝ)))) + D.b) := by
+    grw [h_card, h_ring]
+    refine le_exp_of_log_le ?_
+    grw [← h_rows]
+    simp (disch := positivity) only [ha, log_mul, log_pow, log_exp, Nat.cast_pow, Nat.cast_ofNat,
+      le_refl]
+  -- The two exponential bounds combine with the remaining class number and stabiliser factors.
+  grw [h_denominator, h_choices]
   refine le_exp_of_log_le ?_
-  grw [← h_size, ← h_rows]
-  simp (disch := positivity) only [ha, log_mul, log_pow, log_exp, Nat.cast_pow, Nat.cast_ofNat,
-    le_refl]
+  grw [← h_size]
+  simp (disch := positivity) only [log_mul, log_pow, log_exp, Nat.cast_ofNat, le_refl]
 
 /-- One term of the gluing map at the trivial twist. Let `p = (i, c)` be a choice and a class of
 `U(V°)`, `h` a finite point of `U(V″)` and `g` one of `U(V_j)`. Take the form on `V_j`
@@ -253,36 +265,35 @@ lemma normSqAt_glue_le (bases : D.ShortRowBases)
     (h_bases : bases.IsShort) (ζ : FormTuple j) (σ : ℂ ≃+* ℂ) :
     (glue (bases := bases) j (1 : D.Twist) L ζ).normSqAt σ ≤
       exp (2 * (D.f * D.m * D.b * D.logB ^ 2)) * formTupleNormSq σ ζ := by
-  -- Each value of each term of `glue ζ` has norm at most `√(chosenGroupOrder ^ 2 * S)`. The norm of
-  -- a sum is at most its number of terms times this; `M_pow_denominatorExponent_sq_mul_le_exp`
-  -- collects these numbers and `M ^ l₁`.
+  -- The uniform pointwise bound is summed over the inner and outer class sets.
   rw [two_mul, exp_add, mul_assoc]
   set S : ℝ := exp (D.f * D.m * D.b * D.logB ^ 2) * formTupleNormSq σ ζ
   have hS : 0 ≤ S := by simp [S, formTupleNormSq, exp_pos, Finset.sum_nonneg]
-  let v (g : Gf D.E (D.RowIndex ⊕ Fin D.t)) := ∑ p : ChoiceIndex j × D.SecondFactorClasses,
-    stdClassSum (gluingLevel j 1 p.1.1) fun h ↦ evalForm g ((splittingV j 1).productForm
+  let v (p : ChoiceIndex j × D.SecondFactorClasses) (h : Gf D.E (FirstFactorIndex j))
+      (g : Gf D.E (D.RowIndex ⊕ Fin D.t)) :=
+    evalForm g ((splittingV j 1).productForm
       (glueLattice j 1 L p.1) (h, p.2.out) (firstFactor (bases := bases) j 1 p.1 h) (ζ p))
   set N : ℕ := card (ChoiceIndex j × D.SecondFactorClasses)
   set c : ℝ := (D.M ^ (splittingV j 1).denominatorExponent) ^ 2 with hc
   let K : Subgroup (Gf D.E (D.RowIndex ⊕ Fin D.t)) := (D.descentPair (1 : D.Twist) j).levelGroup
-  have h_value (g : Gf D.E (D.RowIndex ⊕ Fin D.t)) :
-      √(weylNormSq (σ ∘ v g)) ≤ N • (exp D.b * √(D.chosenGroupOrder ^ 2 * S)) := by
-    refine sqrt_weylNormSq_sum_le_card_nsmul σ univ _ fun p _ ↦ ?_
-    grw [← card_stdClasses_le_exp_of_le (principalLevel_le_gluingLevel j p.1)
-      (card_firstFactorIndex_le_two_mul_n j)]
-    exact sqrt_weylNormSq_classSum_le σ fun h ↦
-      sqrt_le_sqrt (weylNormSq_evalForm_productForm_le (bases := bases) (h_bases := h_bases) j L ζ σ p h g)
+  let J (p : ChoiceIndex j × D.SecondFactorClasses) := gluingLevel j 1 p.1.1
   have h_classes : Nat.card (DoubleCosets stdRatPoints K) ≤ exp D.b :=
     card_stdClasses_le_exp_of_le (principalLevel_le_levelOf (piM_sq_mem_placeAt_descentPair_one j))
       (card_rowIndex_sum_fin_le_two_mul_n D)
+  have h_combination := classSum_weylNormSq_sum_classSum_le K J σ v
+    (mul_nonneg (sq_nonneg (D.chosenGroupOrder : ℝ)) hS)
+    (fun p ↦ card_stdClasses_le_exp_of_le (principalLevel_le_gluingLevel j p.1)
+      (card_firstFactorIndex_le_two_mul_n j))
+    (fun p h g ↦ weylNormSq_evalForm_productForm_le (bases := bases) (h_bases := h_bases) j L ζ σ p h g)
   calc (glue (bases := bases) j (1 : D.Twist) L ζ).normSqAt σ
-      = c * classSum stdRatPoints K fun g ↦ weylNormSq (σ ∘ v g) := by
+      = c * classSum stdRatPoints K (fun g ↦ weylNormSq (σ ∘ ∑ p, stdClassSum (J p) (v p · g))) := by
         simp only [glue_apply, LevelForm.normSqAt, apply_eq_evalForm]
-        simp [hc, v, K, ← mul_classSum, map_classSum]
-    _ ≤ c * (exp D.b * (N • (exp D.b * √(D.chosenGroupOrder ^ 2 * S))) ^ 2) := by
-        grw [classSum_le_card_mul_sq h_value, h_classes]
-    _ = c * (exp D.b * (N * (exp D.b * D.chosenGroupOrder)) ^ 2) * S := by
-        simp (disch := positivity) [mul_pow, sq_sqrt, mul_assoc]
+        simp [hc, v, K, J, ← mul_classSum, map_classSum]
+    _ ≤ c * (exp D.b * (((N : ℝ) * exp D.b) ^ 2) * (D.chosenGroupOrder ^ 2 * S)) := by
+        have h_outer := mul_le_mul_of_nonneg_right h_classes (sq_nonneg ((N : ℝ) * exp D.b))
+        have h_scale := mul_le_mul_of_nonneg_right h_outer (mul_nonneg (sq_nonneg (D.chosenGroupOrder : ℝ)) hS)
+        exact mul_le_mul_of_nonneg_left (h_combination.trans h_scale) (sq_nonneg _)
+    _ = c * (exp D.b * (N * (exp D.b * D.chosenGroupOrder)) ^ 2) * S := by ring
     _ ≤ exp (D.f * D.m * D.b * D.logB ^ 2) * S := by
         grw [M_pow_denominatorExponent_sq_mul_le_exp j]
 

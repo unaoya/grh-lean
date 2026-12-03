@@ -78,14 +78,6 @@ places. -/
 lemma liftTamePart_eq_of_mem_Q (w : ϑ.Q) : D.liftTamePart ϑ j w = ϑ.tamePart w := by
   simp [liftTamePart, IsChosen, (D.normQ_mem_and_notMem_of_mem_Q ϑ (.inl w.prop)).right.left]
 
-/-- The group ∏_w GL(Y_j mod w) of families of invertible matrices indexed by the basis of Y_j, one
-over the residue field of each level place w: the chosen places (the left summand of the index set)
-and the places of the modulus Q of ϑ (the right summand). The reductions of an integral point of
-U(Y_j) at the level places form such a family. -/
-abbrev LevelReductionsY : Type :=
-  ∀ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-    GL (D.Y j) (ResField ((D.levelPlaces ϑ).placeAt x))
-
 /-- The datum `Υ_{j+1}` on `Hom(Y_j, Y_{j+1})`: at the level places (the chosen places and those of
 `ϑ.Q`) it is the indicator function of the inclusion matrix modulo their product, and at the other
 finite places it is the vacuum (`Weil.vacuumDatum`). -/
@@ -104,12 +96,6 @@ residue fields. -/
 abbrev chainTamePart : (w : NumberFields.FinPlace D.E) → MulChar (ResField w) ℂ :=
   D.liftTamePart (TameChar.pow ϑ (j + 1)) (j + 1)
 
-/-- The ratio of the tame determinant characters on the residue reductions for one lift. -/
-def rowLiftResidueCharRatio (g : LevelReductionsY ϑ j) (g' : LevelReductionsY ϑ (j + 1)) : ℂ :=
-  ∏ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
-    chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g' x).val.det /
-      chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x) (g x).val.det
-
 /-- Let `k`, `k'` be integral finite points of `U(Y_j)`, `U(Y_{j+1})` with reductions `g`, `g'` at
 the level places. Assume `g' ι = ι g` at each of them, where `ι = inclMatrix _ (D.inclY j)` is the
 matrix of the inclusion `Y_j → Y_{j+1}`, so that `g' ι` is the submatrix of the columns of `g'`
@@ -117,14 +103,15 @@ indexed by `Y_j`. Then in the Weil representation `New.Data.thetaKernelY` the pa
 multiplies the datum `New.Data.pointDatumY` by the product over the level places of
 `ψ (det g') / ψ (det g)`, for `ψ` the tame character `New.Data.chainTamePart`. -/
 lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
-    {k' : stdLevel D.E (D.Y (j + 1))} {g : LevelReductionsY ϑ j} {g' : LevelReductionsY ϑ (j + 1)}
+    {k' : stdLevel D.E (D.Y (j + 1))} {g : (D.levelPlaces ϑ).ResidueGL (D.Y j)} {g' : (D.levelPlaces ϑ).ResidueGL (D.Y (j + 1))}
     (hk : reduceFamily (D.levelPlaces ϑ).placeAt k = g)
     (hk' : reduceFamily (D.levelPlaces ϑ).placeAt k' = g')
     (h_incl : ∀ x : (D.levelPlaces ϑ).ChosenIndex ⊕ (D.levelPlaces ϑ).TwistIndex,
       (g' x).val.submatrix id (D.inclY j) =
         inclMatrix (ResField ((D.levelPlaces ϑ).placeAt x)) (D.inclY j) * (g x).val) :
     (thetaKernelY ϑ j).ω ((1, k), 1, k') (pointDatumY ϑ j) =
-      rowLiftResidueCharRatio ϑ j g g' •
+      (D.levelPlaces ϑ).residueDetCharRatio
+        (fun x ↦ chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x)) g g' •
         pointDatumY ϑ j := by
   subst hk hk'
   -- The tame part of the character is trivial away from the level places, so on integral points
@@ -135,9 +122,10 @@ lemma thetaKernelY_omega_pointDatumY_eq_smul {k : stdLevel D.E (D.Y j)}
       pairChar (rankTwist (D.chainChar ϑ (j + 1)) (D.Y j))
           (rankTwist (D.chainChar ϑ (j + 1)) (D.Y (j + 1)))
           (((1, k.val), 1, k'.val) : UnitaryGroups.G D.E (D.signsY j) × UnitaryGroups.G D.E (D.signsY (j + 1))) =
-        rowLiftResidueCharRatio ϑ j (reduceFamily (D.levelPlaces ϑ).placeAt k)
+        (D.levelPlaces ϑ).residueDetCharRatio
+          (fun x ↦ chainTamePart ϑ j ((D.levelPlaces ϑ).placeAt x)) (reduceFamily (D.levelPlaces ϑ).placeAt k)
           (reduceFamily (D.levelPlaces ϑ).placeAt k') := by
-    rw [rowLiftResidueCharRatio, Finset.prod_div_distrib]
+    rw [AutomorphicForm.LevelPlaces.residueDetCharRatio, Finset.prod_div_distrib]
     simp [D.hasWeight_liftChar.hasWeight_rankTwist.apply_det_eq_prod
       (D.levelPlaces ϑ).apart.injective h_tame, reduceFamily, chainTamePart, div_eq_mul_inv]
   rw [← h_char]
@@ -207,7 +195,7 @@ lemma liftWeilFin_pointDatumY (k : ℕ) {u : Gf D.E (D.Y k)} {u' : Gf D.E (D.Y (
   obtain ⟨hu_int, hu_red⟩ := mem_levelOf.1 hu
   obtain ⟨hu'_int, hu'_red⟩ := mem_levelOf.1 hu'
   ext1
-  simpa [rowLiftResidueCharRatio] using!
+  simpa [AutomorphicForm.LevelPlaces.residueDetCharRatio] using!
     thetaKernelY_omega_pointDatumY_eq_smul ϑ k hu_red hu'_red fun _ ↦ (Matrix.mul_one _).symm
 
 /-- The modulus `D.twistModulus ϑ 1` is the product of the chosen places and the places of `ϑ.Q`.
@@ -287,7 +275,14 @@ lemma isAdmissibleCombination_pointDatumY (ϑ : D.TameChar) (k : ℕ) (p : Prop)
         ((D.twistModulus ϑ 1).liftFn Ψ)
         (vacElem _) := rfl
   rw [h_datum]
-  exact isAdmissibleCombination_schrodingerOp _ _ (D.piM_mul_normQ_mem_ideal ϑ)
+  have h_piM : D.piM ∈ ∏ i : (k : Fin 2) × D.ChosenPlace k, (D.chosenPlace i).asIdeal := by
+    rw [← New.Rows.span_piM D]
+    exact mem_span_singleton_self _
+  have h_normQ : (∏ i : (D.levelPlaces ϑ).TwistIndex, ((D.levelPlaces ϑ).twistPlace i).q) =
+      ϑ.normQ := prod_coe_sort _ _
+  have h_modulus := (D.levelPlaces ϑ).mul_twistNorm_mem_levelModulus h_piM
+  rw [h_normQ] at h_modulus
+  exact isAdmissibleCombination_schrodingerOp _ _ h_modulus
     (fun x ↦ by simp [Ψ, Pi.single_apply, ite_mem]) (fun _ ↦ hΨ_size) (projOn_vacElem _)
 
 /-- Let `ϑ` be a tame character of `U(1)(𝔸)`, with tame part supported on the finite set of places

@@ -163,9 +163,9 @@ variable (D) [PadicPlace p]
 /-- For p inert in K and e odd, the prime induced by (−p^e)σ is the conjugate of the prime
 induced by σ. -/
 lemma inducedPlace_neg_pow_mul_of_odd (h_inert : chiK P.d p = -1) {e : ℕ} (he : Odd e) (σ : D.Φ) :
-    D.inducedPlace (D.placeOfInt (-p ^ e) * σ) = star (inducedPlace σ) := by
+    inducedPlace (D.placeOfInt (-p ^ e) * σ) = star (inducedPlace σ) := by
   rw [mul_comm, inducedPlace_mul]
-  exact (smul_eq_star_iff_of_inert (D.p_mem_inducedPlace σ) h_inert).2
+  exact (smul_eq_star_iff_of_inert (p_mem_inducedPlace σ) h_inert).2
     ⟨e, by rw [placeOfInt_pow, he.neg_pow], he⟩
 
 /-- The primes induced by a-places, listed in order of the cyclotomic labels
@@ -209,7 +209,7 @@ lemma fullMark_spec (hp_lt : p < D.x₁) (h_exceptional : D.IsExceptional p) :
   have h_conj : inducedPlace (D.placeOfInt (-p ^ D.o₀ p) * τ) = star (inducedPlace τ) :=
     D.inducedPlace_neg_pow_mul_of_odd h_exceptional.chiK_eq_neg_one h_exceptional.odd_o₀ τ
   have h_star : star (inducedPlace τ) ≠ inducedPlace τ :=
-    h_exceptional.star_ne (D.p_mem_inducedPlace τ)
+    h_exceptional.star_ne (p_mem_inducedPlace τ)
   have h_ne : places.idxOf (inducedPlace τ) ≠ places.idxOf (star (inducedPlace τ)) :=
     fun he ↦ h_star ((List.idxOf_inj (D.inducedPlace_mem_orderedInducedPrimes hτ)).1 he).symm
   rcases lt_or_gt_of_ne h_ne with hlt | hgt
@@ -355,7 +355,7 @@ lemma IsMarked.sum_inducedPlace_sub_star_eq_zero (h : D.IsMarked Λ) (j : ℕ)
 /-- A prime of a marked set lies above `p`. -/
 lemma IsMarked.natCast_mem_asIdeal (h : D.IsMarked Λ) (hl : l ∈ Λ) : ↑p ∈ l.asIdeal := by
   obtain ⟨τ, -, rfl⟩ := h.inducingAPlace_spec hl
-  exact D.p_mem_inducedPlace τ
+  exact p_mem_inducedPlace τ
 
 /-- For a marked set `Λ` (`D.IsMarked Λ`) and `l ∈ Λ`, `p` is a uniformiser at `l`: its `l`-adic
 valuation is `exp (-1)`. The reason is that the prime `p` of a marked set divides neither `q₁` nor

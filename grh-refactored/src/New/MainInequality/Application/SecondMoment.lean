@@ -54,34 +54,41 @@ section Spreading
 
 open Module Submodule Filling BesselSeriesData Fintype
 
-/-- **Second moment.** For the scaled Poincaré map `P = D.scaledPoincare`, the sum over `s` in
+/-- **Second moment.** For the scaled Poincaré map `P = D.filling_fits.scaledPoincare`, the sum over `s` in
 `Ḡ = D.chosenGL` of the squared Hilbert–Schmidt norm `hilbertSchmidtNorm` of `P* s P` is at most
 `secondMomentFactor b` times `D.filling.mainSecondMoment = D_X² / (deg · mass_r)`, where `D_X` is
 the dimension of the source. -/
 theorem sum_hilbertSchmidtNorm_scaledPoincare_sq_le [Fintype D.chosenGL] :
+    let L : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.scaledPoincare
     ∑ s : D.chosenGL,
-        hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ
-          D.scaledPoincare) ^ 2 ≤
+      hilbertSchmidtNorm (L.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ L) ^ 2 ≤
       secondMomentFactor D.b * D.filling.mainSecondMoment := by
+  intro L
   -- The bound holds for the group with the chosen places sorted by primes; uncurry the index.
+  have h_blocks : D.filling.HasAmplitudeBlocks
+      (D.filling.levelRepresentation (D.principalRep (D.spaceY 0))) L :=
+    D.hasAmplitudeBlocks_scaledPoincare
   refine le_of_eq_of_le (Eq.symm ?_)
-    (D.hasAmplitudeBlocks_scaledPoincare.sum_hilbertSchmidtNorm_sq_le
-      D.filling_hasBesselLocalBounds D.inner_levelRepresentation)
-  refine Finset.sum_equiv D.residueGLMulEquivChosenGL.toEquiv (by simp) fun s _ ↦ ?_
-  rw [levelRepresentation_apply]
-  -- `congr` compares only the two group elements; a plain `rfl` unfolds the representation.
-  congr 4
+    (h_blocks.sum_hilbertSchmidtNorm_sq_le
+      D.filling_hasBesselLocalBounds (fun s x y ↦ Space.inner_formRep ..))
+  let e : D.filling.ResidueGL ≃* D.chosenGL := D.filling.residueGLMulEquivChosenGL
+  refine Finset.sum_equiv e.toEquiv (by simp) fun s _ ↦ ?_
+  exact congrArg
+    (fun T : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) ↦
+      hilbertSchmidtNorm (L.adjoint ∘ₗ T ∘ₗ L) ^ 2)
+    (D.filling.levelRepresentation_apply (D.principalRep (D.spaceY 0)) s)
 
 /-- The second moment with the bound for the dimension of the target: `D.targetDim` times the sum
 over `s` in `D.chosenGL` of `‖L* s L‖²` is at most
-`#D.chosenGL secondMomentFactor D.b D.filling.sourceDim²`. Here `L = D.scaledPoincare` is the Poincaré
-map times `D.poincareScale`, and `L*` is its adjoint. `‖·‖` is the Hilbert–Schmidt norm, `D.b` is
+`#D.chosenGL secondMomentFactor D.b D.filling.sourceDim²`. Here `L = D.filling_fits.scaledPoincare` is the Poincaré
+map times `D.filling.poincareScale`, and `L*` is its adjoint. `‖·‖` is the Hilbert–Schmidt norm, `D.b` is
 the scale `b` of the data, and `D.filling.sourceDim` is the dimension of the source. -/
 lemma targetDim_mul_sum_hilbertSchmidtNorm_sq_le [Fintype D.chosenGL] :
+    let L : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.scaledPoincare
     D.targetDim * ∑ s : D.chosenGL,
-        hilbertSchmidtNorm (D.scaledPoincare.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ
-          D.scaledPoincare) ^ 2 ≤
+      hilbertSchmidtNorm (L.adjoint ∘ₗ D.principalRep (D.spaceY 0) s ∘ₗ L) ^ 2 ≤
       card D.chosenGL * (secondMomentFactor D.b * D.filling.sourceDim ^ 2) := by
+  intro L
   -- The factor `deg · mass_r` in the bound for the dimension cancels the denominator of
   -- `mainSecondMoment = D_X² / (deg · mass_r)`.
   have h_deg : 0 < D.filling.besselDegree := D.filling.besselDegree_pos

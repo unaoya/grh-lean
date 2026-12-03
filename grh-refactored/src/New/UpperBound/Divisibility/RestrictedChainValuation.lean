@@ -1,6 +1,8 @@
 module
 
 public import AutomorphicTheory.AutomorphicForm.General.GaugeBounds
+import AutomorphicTheory.ThetaLift.Chains.ChainGauge
+import AutomorphicTheory.ThetaLift.Chains.EndomorphismTransport
 public import New.ThetaLift.UpperRow.ChainValuation
 public import New.UpperBound.Divisibility.StandardLiftValuation
 
@@ -14,12 +16,6 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 open Module Finset Submodule Real
 
-/-- For `m ≠ 0`, a sum of `m` terms is at most `R` when each term is at most `R / m`. -/
-lemma New.sum_range_le_of_le_div {m : ℕ} (hm : (m : ℝ) ≠ 0) {r : ℕ → ℝ} {R : ℝ}
-    (h : ∀ j ∈ range m, r j ≤ R / m) : ∑ j ∈ range m, r j ≤ R := by
-  calc _ ≤ ∑ _j ∈ range m, R / m := sum_le_sum h
-    _ = R := by rw [sum_const, card_range, nsmul_eq_mul, mul_div_cancel₀ _ hm]
-
 namespace New.Data
 
 section FixedPrime
@@ -32,32 +28,14 @@ variable {P : Parameters} {D : Data P} {p : ℕ} [hp : Fact p.Prime] [PadicPlace
 variable {ϑ : D.TameChar} {Ψ : D.Translations →₀ ℂ} {bound : ℝ}
 
 /-- Let `Ψ` be a weak chain datum for the twist `ϑ`: coefficients, subject to integrality and
-invariance conditions, of tuples `x` of translations. The datum `translateDatum x j` of the `j`-th
-theta lift is the normalised vacuum vector translated by `x j`. That it lies in
-`raises 1 1 (p ^ r j)` says that this lift, with both gauges based at the identity, multiplies
-`p`-adic gauges by at most `p ^ r j`. Suppose this holds for every `x` in the support of `Ψ`, that
-`p ≠ D.N`, and that `p` is prime to `ϑ.normQ`, the product of the norms of the places in the set Q
-of `ϑ`. Then `restrictedChain ϑ Ψ`, the combination with coefficients `Ψ` of chains of `D.m` lifts,
-sends an integral source form to a form of gauge at most `p ^ ∑ j < D.m, r j`. -/
-lemma IsWeakChainDatum.gaugeLe_restrictedChain_of_mem_raises (hΨ : IsWeakChainDatum ϑ Ψ bound)
-    (hQ : p.Coprime ϑ.normQ) (hN : p ≠ D.N) {r : ℕ → ℝ}
-    (h_raises : ∀ x ∈ Ψ.support, ∀ j : ℕ,
-      D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ r j))
-    {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) :
-    GaugeLe 1 (p ^ ∑ j ∈ range D.m, r j) (restrictedChain ϑ Ψ v) := by
-  exact GaugeLe.restrictToY D hN (hΨ.gaugeLe_chain hQ (t := 1) (by simp) (d := 1)
-    (fun x hx j _ ↦ h_raises x hx j) hv.2)
-
-/-- Let `Ψ` be a weak chain datum for the twist `ϑ`: coefficients, subject to integrality and
 invariance conditions, of tuples of translations. Let `p` be a prime prime to the norm of the level
 of `ϑ` and different from the level `N` and from `d`, the prime parameter that defines the quadratic
-character `χ_K`. Then `restrictedChain ϑ Ψ`, the combination with coefficients `Ψ` of chains of `m`
-theta lifts, sends an integral source form `v` to an integral form: in `GaugeLe 1 1`, the first `1`
+character `χ_K`. Then the combination with coefficients `Ψ` of chains of `m` theta lifts, sends an integral source form `v` to an integral form: in `GaugeLe 1 1`, the first `1`
 is the base point, the second the bound on the `p`-adic gauge. -/
-lemma IsWeakChainDatum.gaugeLe_restrictedChain_one (hΨ : IsWeakChainDatum ϑ Ψ bound)
+lemma IsWeakChainDatum.gaugeLe_chain_one (hΨ : IsWeakChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm}
     (hv : v ∈ D.IntegralSourceForm) (hN : p ≠ D.N) (hd : p ≠ P.d) :
-    GaugeLe 1 1 (restrictedChain ϑ Ψ v) := by
+    GaugeLe 1 1 (chainCombination ϑ Ψ D.translateDatum D.m v.val) := by
   -- The data are standard for `δ = piMBar` and the scale is `star δ`, so each lift multiplies
   -- gauges by at most a power of `‖ιₚ d‖⁻¹ = 1`.
   have h_norm_d : ‖(P.d : PadicComplex p)‖ = 1 :=
@@ -72,60 +50,60 @@ lemma IsWeakChainDatum.gaugeLe_restrictedChain_one (hΨ : IsWeakChainDatum ϑ Ψ
       simpa only [h_ratio, one_pow, rpow_zero] using h
     exact P.mem_raises_of_standardData (c := star D.piMBar) D.piMBar_ne_zero
       (hΨ.translateDatum_mem_standardData hQ hN hx j (.inl rfl))
-  simpa only [sum_const_zero, rpow_zero] using
-    hΨ.gaugeLe_restrictedChain_of_mem_raises hQ hN h_raises hv
+  have h_free (j : ℕ) (hj : j < D.m) :
+      ∀ g : Gf D.E (D.X j), classAut stdRatPoints (D.levelX j) g = ⊥ := by
+    apply D.classAut_eq_bot_of_le_chosenLevel inf_le_left
+    rw [card_X]
+    have hjm := D.n_mono hj.le
+    omega
+  have h_chain := ThetaLift.gaugeLe_weightedChainSum (D.liftKernel ϑ) (r := fun _ ↦ 0) h_free
+    hΨ.isJointlyInvariant (fun x _ ↦ by simpa using hΨ.integral x p hQ ιₚ)
+    (fun _ ↦ 1) (fun x hx j _ ↦ h_raises x hx j) v.prop hv.2
+  simpa only [sum_const_zero, rpow_zero] using h_chain
 
 /-- Let `Ψ` be a weak chain datum for the twist `ϑ`, and `p < x₁` a non-split prime
 (`IsSmallNonsplit`) prime to the norm of the level of `ϑ`. For an integral source form `v`, the
-image under the combination `restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at
-least `gain p - chainDiagramLoss p - collisionLoss p`. -/
-lemma IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum (hΨ : IsWeakChainDatum ϑ Ψ bound)
+image under the combination with coefficients `Ψ` of chains of `m` theta lifts has valuation at
+least the gain minus the sum of the diagram comparison losses and the collision loss. -/
+lemma IsWeakChainDatum.gaugeLe_chain_collisionSum (hΨ : IsWeakChainDatum ϑ Ψ bound)
     (hQ : p.Coprime ϑ.normQ)
     {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm) (hp_small : D.IsSmallNonsplit p) :
-    GaugeLe 1 (p ^ (D.collisionLoss p + D.chainDiagramLoss p - D.gain p)) (restrictedChain ϑ Ψ v) := by
+    GaugeLe 1 (p ^ (D.collisionLoss p + (diagramComparisonLossSum P.d p D.m (fun j ↦ D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60)) - D.gain p)) (chainCombination ϑ Ψ D.translateDatum D.m v.val) := by
   obtain ⟨hp_M, hp_N, -⟩ := hp_small.not_dvd_M_mul_N
   have hm_pos : (0 : ℝ) < D.m := HasLogBound.pos D
   -- As `p` does not divide `D.M`, the product of the two level primes, the data are standard for
-  -- every `δ`, so lift `j` raises valuations by `divisibilityBound p j ∅`.
+  -- every `δ`, so lift `j` raises valuations by the diagram divisibility at the empty set.
   have h_raises (x : D.Translations) (hx : x ∈ Ψ.support) (j : ℕ) :
-      D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1 (p ^ (-D.divisibilityBound p j ∅)) :=
-    D.mem_raises_neg_divisibilityBound hp_small.2 ϑ
+      D.translateDatum x j ∈ (D.liftKernel ϑ j).raises 1 1
+        (p ^ (-diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) ∅)) := by
+    have h_exponent :
+        diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) ∅ =
+          diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount
+            (Fintype.card (D.X (j + 1))) ∅ := by rw [card_X]
+    rw [h_exponent, liftKernel]
+    exact mem_raises_neg_divisibilityBound_of_standardData _ _ _ hp_small.2 norm_star_piMBar_le_one
       (hΨ.translateDatum_mem_standardData hQ hp_N hx j (.inr hp_M))
-  refine (hΨ.gaugeLe_restrictedChain_of_mem_raises hQ hp_N h_raises hv).rpow_mono ?_
+  have h_free (j : ℕ) (hj : j < D.m) :
+      ∀ g : Gf D.E (D.X j), classAut stdRatPoints (D.levelX j) g = ⊥ := by
+    apply D.classAut_eq_bot_of_le_chosenLevel inf_le_left
+    rw [card_X]
+    have hjm := D.n_mono hj.le
+    omega
+  have h_chain := ThetaLift.gaugeLe_weightedChainSum (D.liftKernel ϑ)
+    (r := fun j ↦ -diagramDivisibilityAt P.d p (P.partner D.towerExp p) D.columnCount (D.n (j + 1)) ∅) h_free
+    hΨ.isJointlyInvariant (fun x _ ↦ by simpa using hΨ.integral x p hQ ιₚ)
+    (fun _ ↦ 1) (fun x hx j _ ↦ h_raises x hx j) v.prop hv.2
+  refine h_chain.rpow_mono ?_
   calc
-    _ ≤ ∑ j ∈ range D.m, (D.collisionSum p ∅ - D.gain p / D.m + D.liftDiagramLoss p j ∅) := by
+    _ ≤ ∑ j ∈ range D.m, (D.collisionSum p ∅ - D.gain p / D.m + (diagramComparisonLoss P.d p (D.n (j + 1)) D.columnCount (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) ∅ D.x₁ (D.x ^ 60))) := by
       refine sum_le_sum fun j hj ↦ ?_
       have h_bound := le_divisibilityBound_sub_liftDiagramLoss (mem_range.1 hj) hp_small ∅
       simp only [inter_empty, card_empty, Nat.cast_zero, mul_zero, zero_mul, add_zero] at h_bound
       linarith
     _ = _ := by
-      simp only [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, chainDiagramLoss, collisionLoss]
+      simp only [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, diagramComparisonLossSum, collisionLoss]
       rw [mul_sub, mul_div_cancel₀ _ hm_pos.ne']
       ring
-
-/-- The collision exponent pays for the full collision loss. Let `Ψ` be a weak chain datum for
-the twist `ϑ`, and `p < x₁` a non-split prime (`IsSmallNonsplit`) prime to the norm of the
-level of `ϑ`. For an integral source form `v` and
-`j_p = D.collisionExponent p = ⌈2 m f a / p⌉`, the image of `p ^ j_p • v` under the combination
-`restrictedChain ϑ Ψ` of chains of `m` theta lifts has valuation at least `gain p - chainDiagramLoss p`. -/
-lemma IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul (hΨ : IsWeakChainDatum ϑ Ψ bound)
-    (hQ : p.Coprime ϑ.normQ) {v : D.SourceForm} (hv : v ∈ D.IntegralSourceForm)
-    (hp_small : D.IsSmallNonsplit p) :
-    GaugeLe 1 (p ^ (D.chainDiagramLoss p - D.gain p))
-      (restrictedChain ϑ Ψ ((p : ℂ) ^ D.collisionExponent p • v)) := by
-  have hp_pos : (0 : ℝ) < p := mod_cast hp.1.pos
-  -- Every collision `(τ, e)` has `e ≥ 1`, so `j_p` pays for the collisions of all `m` lifts.
-  have h_paid : D.collisionLoss p ≤ D.collisionExponent p :=
-    mul_collisionSum_le_collisionExponent
-  have h_norm : ‖ιₚ ((p : ℂ) ^ D.collisionExponent p)‖ = p ^ (-D.collisionExponent p : ℝ) := by
-    simp [norm_p_eq_inv, rpow_neg]
-  have h_gauge :
-      GaugeLe 1 (p ^ (-D.collisionExponent p + (D.collisionLoss p + D.chainDiagramLoss p - D.gain p)))
-        ((p : ℂ) ^ D.collisionExponent p • restrictedChain ϑ Ψ v) := by
-    rw [rpow_add hp_pos, ← h_norm]
-    exact (hΨ.gaugeLe_restrictedChain_collisionSum hQ hv hp_small).smul _
-  rw [map_smul]
-  exact h_gauge.rpow_mono (by linarith)
 
 end FixedPrime
 

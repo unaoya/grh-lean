@@ -341,14 +341,6 @@ lemma exists_forall_isUnit_eval [Finite ι] {q : ι → (intQpBar ℓ)[X]}
     exact Fin.ext (e.injective hij)
   exact ⟨_, unitEvalPointOfCandidates_spec points h_distinct hq (Nat.lt_succ_self _)⟩
 
-/-- Rescale a point selected by finite evaluation by the supplied element of valuation `ρ`. -/
-def gaussEvalPointOfCandidates [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
-    (π : intQpBar ℓ) {q : ι → (intQpBar ℓ)[X]} {m : ℕ} (points : Fin m → intQpBar ℓ)
-    (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
-    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
-    (h_degree : (residuePolynomialProduct q).natDegree < m) : intQpBar ℓ :=
-  π * unitEvalPointOfCandidates points h_distinct hq h_degree
-
 /-- A point obtained from unit evaluations gives the Gauss valuations after rescaling. -/
 lemma ellVal_eval_eq_gaussVal_of_isUnit {π y : intQpBar ℓ} (hπ : ellVal π.1 = (ρ : ℝ≥0))
     {g q : (intQpBar ℓ)[X]} {c : intQpBar ℓ}
@@ -361,27 +353,9 @@ lemma ellVal_eval_eq_gaussVal_of_isUnit {π y : intQpBar ℓ} (hπ : ellVal π.1
   rw [h_eval, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 hy, add_zero, hc,
     gaussVal_zero_comp_C_mul_X hπ]
 
-/-- The trial point realizes the Gauss valuation for every supplied normalized polynomial. -/
-lemma gaussEvalPointOfCandidates_spec [Fintype ι] [DecidableEq (ResidueField (intQpBar ℓ))]
-    {π : intQpBar ℓ} (hπ : ellVal π.1 = (ρ : ℝ≥0))
-    {g q : ι → (intQpBar ℓ)[X]} {c : ι → intQpBar ℓ}
-    (h_eq : ∀ i, (g i).comp (C π * X) = C (c i) * q i)
-    (hc : ∀ i, ellVal (c i).1 = gaussVal 0 ((g i).comp (C π * X)))
-    {m : ℕ} (points : Fin m → intQpBar ℓ)
-    (h_distinct : Function.Injective (residue (intQpBar ℓ) ∘ points))
-    (hq : ∀ i, (q i).map (residue (intQpBar ℓ)) ≠ 0)
-    (h_degree : (residuePolynomialProduct q).natDegree < m) :
-    let y := gaussEvalPointOfCandidates π points h_distinct hq h_degree
-    (ρ : ℝ≥0) ≤ ellVal y.1 ∧ ∀ i, ellVal ((g i).eval y).1 = gaussVal ρ (g i) := by
-  refine ⟨by simp only [gaussEvalPointOfCandidates, ellVal_val_mul, hπ, le_self_add], fun i ↦ ?_⟩
-  exact ellVal_eval_eq_gaussVal_of_isUnit hπ (h_eq i) (hc i)
-    (unitEvalPointOfCandidates_spec points h_distinct hq h_degree i)
-
 /-- Generic points: for finitely many polynomials over `ℤ̄_ℓ = intQpBar ℓ` there is one point `y`
 with `v(y) ≥ ρ` at which `v(g(y)) = v_ρ(g)` for all of them; here `v = ellVal`, and
-`v_ρ = gaussVal ρ` is the Gauss valuation of radius `ρ`.
-When a finite covering family is supplied, `gaussEvalPointOfCandidates_spec` verifies the
-evaluation point. -/
+`v_ρ = gaussVal ρ` is the Gauss valuation of radius `ρ`. -/
 lemma exists_forall_ellVal_eval_eq_gaussVal [Finite ι] (ρ : ℚ≥0) (g : ι → (intQpBar ℓ)[X]) :
     ∃ y : intQpBar ℓ,
       (ρ : ℝ≥0) ≤ ellVal y.1 ∧

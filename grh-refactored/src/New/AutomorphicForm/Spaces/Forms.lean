@@ -26,12 +26,6 @@ open Exchange Finset Fintype Nat
 
 variable {P : Parameters} (D : Data P)
 
-/-- The definite standard space on the column index `D.X j`. -/
-abbrev spaceX (j : ℕ) : Space D.E (D.X j) 1 := stdSpace D.E (D.X j)
-
-/-- The common definite target of the lifts from the spaces `W_j`. -/
-abbrev spaceV : Space D.E (D.RowIndex ⊕ Fin D.t) 1 := stdSpace D.E (D.RowIndex ⊕ Fin D.t)
-
 /-- Smooth algebraic forms on `X_j` of weight (`D.columnCount`, `D.lastEntry j`). -/
 abbrev FormX (j : ℕ) : Submodule ℂ (Gf D.E (D.X j) → WeylIndex (D.X j) D.columnCount → ℂ) :=
   AlgForm (D.X j) D.columnCount (D.lastEntry j)

@@ -73,6 +73,22 @@ lemma ColengthDvd.comap (hMN : ColengthDvd M N z) (f : U →ₗ[O] V) (hM : M' �
   obtain ⟨m, hm_det, hm_mem⟩ := hMN n (f ∘ Φ) fun k ↦ hM (hΦ k)
   exact ⟨m, hm_det, fun i ↦ hN _ (sum_smul_mem M' _ fun k _ ↦ hΦ k) (by simpa using hm_mem i)⟩
 
+/-- Iterating an endomorphism which sends `P` into `N` pays for the colength of `P` in
+`N` once more at each iteration. The initial lattice `M` can be any submodule of `N`. -/
+lemma ColengthDvd.comap_pow (hNP : ColengthDvd N P z) (hMN : M ≤ N)
+    (f : Module.End O V) (hf : P ≤ N.comap f) (i : ℕ) :
+    ColengthDvd M (P.comap (f ^ i)) (z ^ (i + 1)) := by
+  induction i with
+  | zero =>
+      rw [zero_add, pow_one, pow_zero]
+      exact hNP.comap .id hMN fun _ _ hx ↦ hx
+  | succ i ih =>
+      rw [pow_succ z]
+      refine ih.trans (hNP.comap _ (fun x hx ↦ ?_) fun _ _ hx ↦ hx)
+      change (f ^ (i + 1)) x ∈ N
+      rw [pow_succ', Module.End.mul_apply]
+      exact hf hx
+
 /-- Colength bounds push forward along a linear map `f : V → U`. Let every finite family in `M` be
 carried into `N` by a square matrix whose determinant divides `z` (this is `ColengthDvd M N z`). If
 `M'`, `N'` are submodules of `U` such that `M' ⊆ f (M) + N'` and `f (N) ⊆ N'`, then the same holds

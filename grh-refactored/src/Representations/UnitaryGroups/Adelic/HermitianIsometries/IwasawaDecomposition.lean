@@ -180,21 +180,6 @@ end OrderedHyperbolicSigns
 end UnitaryGroups
 
 open scoped Classical in
-/-- If each sign occurs at least `card p` times in `s`, then the coordinates can be numbered by
-`(p ⊕ p) ⊕ Fin m` so that the first copy of `p` has sign 1 and the second sign -1: the signs become
-`hyperbolicSigns p` (1 on the first copy, -1 on the second) joined with some `s₀` on `Fin m`. -/
-lemma UnitaryGroups.exists_equiv_hyperbolicSigns {n p : Type*} [Fintype n] [Fintype p] {s : n → ℤˣ}
-    (h_card : ∀ ε : ℤˣ, card p ≤ card (s ⁻¹' {ε})) :
-    ∃ (m : ℕ) (s₀ : Fin m → ℤˣ) (e : (p ⊕ p) ⊕ Fin m ≃ n), s ∘ e = hyperbolicSigns p ⊕ᵥ s₀ := by
-  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
-  refine (Fintype.truncEquivFin p).induction_on fun planeOrder ↦ ?_
-  have h_count (ε : ℤˣ) : card p ≤ card {i : n // s i = ε} :=
-    (h_card ε).trans_eq (card_congr (Equiv.subtypeEquivRight fun i ↦ by simp))
-  exact ⟨hyperbolicRemainderSize s p, hyperbolicRemainderSigns order.symm planeOrder.symm s h_count,
-    hyperbolicCoordinateOrder order.symm planeOrder.symm s h_count,
-    hyperbolicCoordinateOrder_spec order.symm planeOrder.symm s h_count⟩
-
-open scoped Classical in
 /-- If the columns of a left invertible matrix `k` span an isotropic subspace of `V`, then each
 sign occurs among the signs `s` of `V` at least as often as `k` has columns. -/
 lemma UnitaryGroups.Space.card_le_card_preimage_of_isotropic {E : Type*} [Field E] [CMType E] {n p : Type*}

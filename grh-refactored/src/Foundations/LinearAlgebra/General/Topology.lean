@@ -130,13 +130,6 @@ noncomputable def MatrixAlgebra.Selmer.finiteCyclotomicReduction {ℓ : ℕ} {Γ
   (Units.map (toZModPow (k + 2) : ℤ_[ℓ] →+* ZMod (ℓ ^ (k + 2))).toMonoidHom).comp
     (cyclicReductionChar κ)
 
-/-- Each finite image is cyclic without using a cluster point in the original group. -/
-lemma MatrixAlgebra.Selmer.finiteCyclotomicReduction_spec {ℓ : ℕ} {Γ : Type*} [Fact ℓ.Prime] [Group Γ]
-    [TopologicalSpace Γ] [ContinuousMul Γ] (κ : Γ →* ℤ_[ℓ]ˣ) (hκ : Continuous κ)
-    (hκ_four : ∀ g : Γ, 4 ∣ (κ g).val - 1) (k : ℕ) :
-    IsCyclic (finiteCyclotomicReduction κ k).range :=
-  (cyclicReductionChar_spec κ hκ hκ_four).1 k
-
 open scoped Classical in
 /-- The first element of a supplied ordered finite quotient that generates the image. -/
 noncomputable def MatrixAlgebra.Selmer.firstCyclicImageGenerator {Γ A : Type*} [Group Γ] [Group A]
@@ -229,33 +222,8 @@ lemma MonoidHom.kernelComponent_spec {Γ A : Type*} [Group Γ] [Group A] (κ : �
     kernelComponent g q ∈ κ.ker ∧ kernelComponent g q * q = g := by
   simp [kernelComponent, h]
 
-open scoped Classical in
-/-- Find the exponent of an element in a finite cyclic group, bounded by the generator's order. -/
-noncomputable def MonoidHom.finiteCyclicExponent {A : Type*} [Group A] [Finite A]
-    (u a : A) (ha : a ∈ zpowers u) : Fin (orderOf u) :=
-  Fin.find (fun i : Fin (orderOf u) ↦ u ^ i.val = a)
-    (by
-      obtain ⟨j, hj, hj_eq⟩ := Finset.mem_image.1
-        (((isOfFinOrder_of_finite u).mem_zpowers_iff_mem_range_orderOf).1 ha)
-      exact ⟨⟨j, Finset.mem_range.1 hj⟩, hj_eq⟩)
-
-open scoped Classical in
-/-- The first exponent evaluates to the specified element of the cyclic group. -/
-lemma MonoidHom.finiteCyclicExponent_spec {A : Type*} [Group A] [Finite A]
-    (u a : A) (ha : a ∈ zpowers u) : u ^ (finiteCyclicExponent u a ha).val = a := by
-  unfold finiteCyclicExponent
-  exact Fin.find_spec (p := fun i : Fin (orderOf u) ↦ u ^ i.val = a) _
-
-/-- In a finite cyclic image, remove the appropriate power without taking any closure. -/
-lemma MonoidHom.finiteKernelComponent_spec {Γ A : Type*} [Group Γ] [Group A] [Finite A]
-    (κ : Γ →* A) (g γ : Γ) (h : κ g ∈ zpowers (κ γ)) :
-    let q := γ ^ (finiteCyclicExponent (κ γ) (κ g) h).val
-    kernelComponent g q ∈ κ.ker ∧ kernelComponent g q * q = g :=
-  kernelComponent_spec κ (by rw [map_pow, finiteCyclicExponent_spec])
-
 /-- Let γ generate the compact group Γ modulo the closed kernel of κ. Then every g is a product
-h q with h in ker κ and q in the closure of the powers of γ.
-For a finite target quotient, `finiteKernelComponent_spec` verifies the kernel component. -/
+h q with h in ker κ and q in the closure of the powers of γ. -/
 lemma MonoidHom.IsGeneratorModKer.exists_mul_eq {Γ A : Type*} [Group Γ] [TopologicalSpace Γ]
     [IsTopologicalGroup Γ] [CompactSpace Γ] [Group A] {κ : Γ →* A} {γ : Γ}
     (hγ : κ.IsGeneratorModKer γ) (h_ker : IsClosed (κ.ker : Set Γ)) (g : Γ) :

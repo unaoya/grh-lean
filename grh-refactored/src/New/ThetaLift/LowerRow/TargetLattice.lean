@@ -1,6 +1,7 @@
 module
 
 public import New.ThetaLift.LowerRow.RowChainLift
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.TwistedLevelLattice
 public import NumberTheory.ProductFormula.CoordinateMinors
 public import NumberTheory.ProductFormula.ProductFormula
 
@@ -24,18 +25,6 @@ open LevelPlaces.LevelForm
 
 variable {P : Parameters} {D : Data P}
 
-/-- Let `ϑ` be a tame character. Its level places, listed by `placeAt`, are the chosen places and
-the places of `Q`. The left side is the group of elements of the finite adelic unitary group of
-`Y_m` that are integral at every finite place and whose reductions lie in `lastResidueLevel ϑ`, that
-is, are `1` at the chosen places and block upper triangular at the places of `Q`. It lies in
-`D.chosenLevel`, the integral elements that reduce to `1` at every chosen place. -/
-lemma levelOf_lastResidueLevel_le_chosenLevel (ϑ : D.TameChar) :
-    levelOf (D.levelPlaces ϑ).placeAt (lastResidueLevel ϑ) ≤ D.chosenLevel := by
-  refine Subgroup.map_mono fun k hk ↦ ?_
-  rw [Subgroup.mem_comap, Subgroup.mem_bot]
-  funext w
-  exact eq_one_of_mem_lastResidueLevel ϑ hk w
-
 /-- Let `ϑ` be a tame character, and `K` the level cut out by `lastResidueLevel ϑ`: the integral
 elements that reduce to `1` at the chosen places and to a block upper triangular matrix at the
 places of `Q`. Then `K` is sufficiently small: for every `g`, the stabiliser
@@ -44,7 +33,9 @@ trivial. -/
 lemma classAut_lastResidueLevel_eq_bot (ϑ : D.TameChar) (g : Gf D.E (D.Y D.m)) :
     classAut stdRatPoints (levelOf (D.levelPlaces ϑ).placeAt (lastResidueLevel ϑ)) g = ⊥ := by
   have h_card : Fintype.card (D.Y D.m) ≤ 2 * D.n D.m := by linarith [D.card_Y_le le_rfl]
-  exact D.classAut_eq_bot_of_le_chosenLevel (levelOf_lastResidueLevel_le_chosenLevel ϑ) h_card g
+  refine D.classAut_eq_bot_of_le_chosenLevel ?_ h_card g
+  exact (D.levelPlaces ϑ).levelOf_le_chosen_of_eq_one fun _ hg i ↦
+    (AutomorphicForm.mem_blockParabolicResidueLevel.1 hg).1 i
 
 variable (D) in
 /-- The target forms `D.TargetForm` as a twisted lattice. Its twists are the `m`-fold twists `ϑ`:
@@ -55,26 +46,12 @@ character of `ϑ` and the weight given by the column counts `D.columnsY` and the
 `p` if the norm `ϑ.normQ` of its modulus is prime to `p`. The coordinates of a form for the
 trivial twist are those of its values at representatives of the classes, in the standard basis of
 the Weyl module. -/
-def targetLattice : TwistedLattice D.TargetForm D.MFoldTwist where
-  Space (ϑ : D.MFoldTwist) := (D.levelPlaces ϑ.toTameChar).LevelForm (lastResidueLevel ϑ.toTameChar)
-    (lastLevelChar ϑ.toTameChar) D.columnsY (D.lastEntry D.m)
-  lift := D.Θ
-  IsAllowed (p : ℕ) (ϑ : D.MFoldTwist) := p.Coprime ϑ.normQ
-  lattice (_ : D.MFoldTwist) (ι : PrimePadicIso) := IntegralForm ι.place
-  norm_inner_le_one {ϑ} ι _ φ hφ φ' hφ' := by
-    -- The place of `ῑ` is that of `ι` composed with complex conjugation.
-    have hφ_conj : φ ∈ IntegralForm ⟨ι.place.ιₚ.comp (starRingEnd ℂ)⟩ := hφ
-    have h_card (g : Gf D.E (D.Y D.m)) : Nat.card (classAut stdRatPoints
-        (levelOf (D.levelPlaces ϑ.toTameChar).placeAt (lastResidueLevel ϑ.toTameChar)) g) ∣ 1 := by
-      rw [classAut_lastResidueLevel_eq_bot, Subgroup.card_bot]
-    have h_bound : ‖ι.place.ιₚ ((1 : ℕ) • inner ℂ φ φ')‖ ≤ 1 :=
-      norm_nsmul_inner_le_one φ φ' ι.place h_card hφ_conj hφ'
-    rwa [one_nsmul, ι.norm_place] at h_bound
-  Coord := ValueIndex (lastResidueLevel (1 : D.MFoldTwist).toTameChar) D.columnsY
-  coord := valueCoord
-  gramMatrix := valueMetric (lastResidueLevel (1 : D.MFoldTwist).toTameChar) D.columnsY
-  posDef_gramMatrix := posDef_valueMetric
-  inner_eq := inner_eq_valueCoord (classAut_lastResidueLevel_eq_bot _)
+def targetLattice : TwistedLattice D.TargetForm D.MFoldTwist :=
+  AutomorphicForm.LevelPlaces.twistedLatticeOfFreeLevels
+    (fun ϑ : D.MFoldTwist ↦ D.levelPlaces ϑ.toTameChar)
+    (fun ϑ ↦ lastResidueLevel ϑ.toTameChar) (fun ϑ ↦ lastLevelChar ϑ.toTameChar)
+    D.Θ (fun p ϑ ↦ p.Coprime ϑ.normQ)
+    (fun ϑ g ↦ classAut_lastResidueLevel_eq_bot ϑ.toTameChar g)
 
 open scoped NNReal in
 /-- The largest full-family minor norm of the coordinates of the lifts at a single twist. -/

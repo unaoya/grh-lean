@@ -413,7 +413,7 @@ lemma isOntoUpToColength_scaledHeckeOperator_of_frobeniusCycle {P : Parameters} 
         localIntGL (D.X 0) (star (inducedPlace τ)) := by
     obtain ⟨h_ne, h_ne_star⟩ : inducedPlace τ ≠ l ∧ inducedPlace τ ≠ star l := by
       simpa [hQ, hτ] using hτQ
-    exact C.localGL_rationalPart_mem_localIntGL e (by simpa using D.p_mem_inducedPlace τ)
+    exact C.localGL_rationalPart_mem_localIntGL e (by simpa using p_mem_inducedPlace τ)
       (star_involutive.eq_iff.not.2 h_ne_star) (by rwa [star_star])
   let m (e : ClassEdges (D.levelX 0) l D.k r) : GL H embValRing := columnIntegralSchur (h_off e)
   have hm (e : ClassEdges (D.levelX 0) l D.k r) := columnIntegralSchur_spec (h_off e)

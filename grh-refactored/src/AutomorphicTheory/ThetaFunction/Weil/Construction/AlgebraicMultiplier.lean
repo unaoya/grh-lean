@@ -55,37 +55,6 @@ lemma chiFinAlgebraic_exponent (w : InfinitePlace E) :
     chiFinAlgebraic.val.snd.toAdd (star (Φ w)) = -1 := by
   simp [chiFinAlgebraic, IsHeckeOfType.toAlgebraic]
 
-/-- Specialize the product formula to the CM type and the specified principal factor. -/
-lemma chiFin_pow_eq_prod_of_principalFactor (x : (𝔸f E)ˣ) (y : Eˣ)
-    (h_y : x ^ (chiFinAlgebraic (E := E)).principalUnitExponent / principalIdele y ∈
-      (chiFinAlgebraic (E := E)).val.fst.ker ⊓ idelesUnitOff ∅) :
-    let n := (chiFinAlgebraic (E := E)).principalUnitExponent
-    (∀ w : FinPlace E, Valued.v ((x ^ n).val w) = Valued.v ((principalIdele y).val w)) ∧
-      chiFin x ^ n = ∏ v : InfinitePlace E, Φ v (starRingEnd E y) := by
-  intro n
-  have h_unit := h_y.2
-  have h_pow := chiFinAlgebraic.pow_eq_prod_of_principalFactor x y h_y
-  refine ⟨fun w ↦ ?_, ?_⟩
-  · have h_one : Valued.v ((x ^ n / principalIdele y).val w) = 1 :=
-      mem_idelesUnitOff.1 h_unit w id
-    rw [← div_mul_cancel (x ^ n) (principalIdele y), Units.val_mul]
-    simp [h_one]
-  · -- The exponents are `0` on the CM type and `-1` on its conjugate.
-    rw [← chiFinAlgebraic_apply, h_pow, prod_embeddings_eq_prod_pairs]
-    refine prod_congr rfl fun v _ ↦ ?_
-    simp [chiFinAlgebraic_exponent v, starRingEnd_apply (R := E), map_star_complex]
-
-/-- For Weil data on `E` and a finite idele `x`, there are `n > 0` and `y` in `Eˣ` such that `x ^ n`
-and `y` have the same valuation at every finite place and
-`(υ(x) |x| ^ (-1 / 2)) ^ n = ∏ v, Φ v ȳ`, over the embeddings `Φ v` of the CM type. -/
-lemma exists_chiFin_pow_eq_prod (x : (𝔸f E)ˣ) :
-    ∃ n > (0 : ℕ), ∃ y : Eˣ,
-      (∀ w : FinPlace E, Valued.v ((x ^ n).val w) = Valued.v ((principalIdele y).val w)) ∧
-      chiFin x ^ n = ∏ v : InfinitePlace E, Φ v (starRingEnd E y) := by
-  obtain ⟨y, hy⟩ := (chiFinAlgebraic (E := E)).exists_principalUnitFactor x
-  exact ⟨(chiFinAlgebraic (E := E)).principalUnitExponent,
-    chiFinAlgebraic.principalUnitExponent_pos, y, chiFin_pow_eq_prod_of_principalFactor x y hy⟩
-
 /-- For an embedding `ι` of `ℂ` into `ℂ_[p]`, the `p`-adic absolute value of
 `υ(x) |x| ^ (-1 / 2)` is the product over the infinite places `v` of the absolute values of `x`
 under the extension to the finite adeles of `y ↦ ι (Φ v ȳ)`, the embedding `weightEmbedding ι v`. -/

@@ -134,14 +134,6 @@ is not zero. -/
 @[simp]
 lemma semichar_ne_zero (x : n → 𝔸f E) : semichar x ≠ 0 := coe_ne_zero _
 
-/-- For a finite adelic vector `y`, the finite Heisenberg operator ϱ_f(y) = `finHeisenbergOp y`
-equals ζ • ϱ(`finVec y`) for some complex number ζ of finite order. Here `finVec y` is the adelic
-vector with zero real part and finite part αy, where α is the finite idele in the Weil data
-`WeilData E`. -/
-lemma exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho (y : n → 𝔸f E) :
-    ∃ ζ : ℂ, IsOfFinOrder ζ ∧ V.finHeisenbergOp y = ζ • V.ϱ (finVec y) :=
-  ⟨semichar y, isOfFinOrder_semichar y, rfl⟩
-
 /-- For a finite adelic vector y with y* y = 0, the finite Heisenberg operator ϱ_f(y) on 𝒮(V) equals
 the Heisenberg operator ϱ of the adelic vector `finVec y = (0, αy)`. This vector has zero real part
 and finite part αy, where α is the finite idele of the Weil data. -/

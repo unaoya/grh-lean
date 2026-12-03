@@ -738,14 +738,6 @@ lemma unitAddCorrection_spec {r : ℕ} (order : Fin r ≃ n) (a x y : Matrix n n
   rw [← h_multiple, map_mul, map_mul] at h_add_unit
   exact isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_left h_add_unit)
 
-omit [IsCMField E] in
-/-- For square matrices `a`, `x`, `y` over the ring `Ô E` of integral finite adeles of a number
-field `E`, there is a matrix `c` such that `a + (1 - a * x) * c * (1 - y * a)` is invertible. -/
-lemma exists_isUnit_add_Ô (a x y : Matrix n n (Ô E)) :
-    ∃ c : Matrix n n (Ô E), IsUnit (a + (1 - a * x) * c * (1 - y * a)) := by
-  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
-  exact ⟨_, unitAddCorrection_spec order.symm a x y⟩
-
 /-- The matrix that takes `X` to `Y` and whose adjoint takes `Y` to `X`, computed
 from the two supplied left inverses. -/
 noncomputable def wittCorrectedMatrix {r : ℕ} (order : Fin r ≃ n)
@@ -771,17 +763,6 @@ lemma wittCorrectedMatrix_spec {r : ℕ} (order : Fin r ≃ n) {X Y : Matrix n k
   refine ⟨unitAddCorrection_spec order a₀ (Lᴴ * Yᴴ) (X * M), ?_, ?_⟩
   · simp [ha₀_X, hM, Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul]
   · simp [ha₀_Y, hL, Matrix.mul_assoc, Matrix.sub_mul, Matrix.add_mul]
-
-/-- For left invertible matrices `X`, `Y` over the ring `Ô E` of integral finite adeles of a CM
-field `E` with `Xᴴ X = Yᴴ Y`, some invertible `a` sends `X` to `Y` while its adjoint sends `Y`
-to `X`. -/
-lemma exists_isUnit_mul_eq_and_conjTranspose_mul_eq {X Y : Matrix n k (Ô E)} (hX : HasLeftInv X)
-    (hY : HasLeftInv Y) (h_gram : Xᴴ * X = Yᴴ * Y) :
-    ∃ a : Matrix n n (Ô E), IsUnit a ∧ a * X = Y ∧ aᴴ * Y = X := by
-  obtain ⟨L, hL : L * X = 1⟩ := hX
-  obtain ⟨M, hM : M * Y = 1⟩ := hY
-  refine (Fintype.truncEquivFin n).induction_on fun order ↦ ?_
-  exact ⟨_, wittCorrectedMatrix_spec order.symm hL hM h_gram⟩
 
 /-- Transport by a corrected matrix followed by an orthonormal frame. -/
 noncomputable def adelicWittTransport (a T : Matrix n n (Ô E))
@@ -1095,20 +1076,6 @@ lemma Filling.frameGram_inv [h : Floors.IsHermitianUnit T.splitGram] :
     T.frameGram ↑γ⁻¹ = (T.frameGram γ)ᴴ := by
   -- `J γ⁻¹ = γᴴ J` for unitary `γ`, and `J` is hermitian.
   simp [h.conjTranspose_eq, ← U.form_mul_inv_eq, frameGram]
-
-omit [StarRing A] in
-/-- Cramer's rule for the last basis vector: for an `(m + 1) × (m + 1)` matrix `Z` over a
-commutative ring, some `y` has `Z y = det Z` times the last basis vector, and the last coordinate
-of `y` is the leading `m × m` minor of `Z`. -/
-lemma exists_mulVec_eq_single_det {m : ℕ} (Z : Matrix (Fin (m + 1)) (Fin (m + 1)) A) :
-    ∃ y : Fin (m + 1) → A,
-      Z *ᵥ y = Pi.single (last m) Z.det ∧ y (last m) = leadingMinor Z (last m).castSucc := by
-  -- Take the last column of the adjugate; its last entry is the cofactor of the corner entry.
-  refine ⟨Z.adjugate.col (last m), funext fun i ↦ ?_, ?_⟩
-  · change (Z * Z.adjugate) i (last m) = (Pi.single (last m) Z.det : Fin (m + 1) → A) i
-    simp [mul_adjugate, Matrix.one_apply, Pi.single_apply]
-  · change Z.adjugate (last m) (last m) = (Z.submatrix castSucc castSucc).det
-    simp [adjugate_fin_succ_eq_det_submatrix]
 
 end UnitaryGroups
 

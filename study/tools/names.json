@@ -11,8 +11,11 @@
  },
  "Ab": {
   "label": "A(b) 指数",
-  "name": "New.Data.targetIndexNorm_projectedPoincare_le",
-  "group": "上界"
+  "name": "ProductFormula.coordinateMinorNorm_le_of_colengthNorm",
+  "group": "上界",
+  "editions": {
+   "grh": "New.Data.targetIndexNorm_projectedPoincare_le"
+  }
  },
  "B": {
   "label": "B 十分な数",
@@ -30,8 +33,11 @@
  },
  "size": {
   "label": "合成持ち上げの大きさ",
-  "name": "New.Data.weylNormSq_compositeLift_le",
-  "group": "上界"
+  "name": "ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp",
+  "group": "上界",
+  "editions": {
+   "grh": "New.Data.weylNormSq_compositeLift_le"
+  }
  },
  "div": {
   "label": "合成持ち上げの整除性",
@@ -49,13 +55,19 @@
  },
  "one1": {
   "label": "持ち上げ一本の大きさ",
-  "name": "New.Data.translateDatum_mem_conjGrowth",
-  "group": "上界"
+  "name": "CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination",
+  "group": "上界",
+  "editions": {
+   "grh": "New.Data.translateDatum_mem_conjGrowth"
+  }
  },
  "C": {
   "label": "下界 C",
-  "name": "New.Data.integral_forms_long_of_targetIndexNorm_le",
-  "group": "下界"
+  "name": "New.Data.mul_totalRemainder_le_of_short_target_family",
+  "group": "下界",
+  "editions": {
+   "grh": "New.Data.integral_forms_long_of_targetIndexNorm_le"
+  }
  },
  "covol": {
   "label": "素数ごとのひねり（積公式）",
@@ -64,13 +76,19 @@
  },
  "vol": {
   "label": "体積の比",
-  "name": "New.Data.norm_padic_normalizedChainVolumeReciprocal_le",
-  "group": "下界"
+  "name": "New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le",
+  "group": "下界",
+  "editions": {
+   "grh": "New.Data.norm_padic_normalizedChainVolumeReciprocal_le"
+  }
  },
  "lift1": {
   "label": "一本の持ち上げの体積の比",
-  "name": "New.Data.norm_padic_normalizedLiftVolumeReciprocal_le",
-  "group": "下界"
+  "name": "New.Data.normalizedLiftVolumeReciprocal_mul_normDet_sq",
+  "group": "下界",
+  "editions": {
+   "grh": "New.Data.norm_padic_normalizedLiftVolumeReciprocal_le"
+  }
  },
  "ratio": {
   "label": "主な組の L 値の比",
@@ -168,15 +186,24 @@
  },
  "gaugeLe_restrictedChain_collisionSum": {
   "label": "",
-  "name": "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"
+  "name": "New.Data.IsWeakChainDatum.gaugeLe_chain_collisionSum",
+  "editions": {
+   "grh": "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum"
+  }
  },
  "gaugeLe_restrictedChain_of_isFullMark": {
   "label": "",
-  "name": "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"
+  "name": "New.Data.IsWeakChainDatum.gaugeLe_chain_of_isFullMark",
+  "editions": {
+   "grh": "New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_of_isFullMark"
+  }
  },
  "besselPeriod": {
   "label": "",
-  "name": "New.Data.besselPeriod"
+  "name": "UnitaryGroups.Grading.besselPeriodOn",
+  "editions": {
+   "grh": "New.Data.besselPeriod"
+  }
  },
  "card_aPlaces_mul_excess_le": {
   "label": "",
@@ -244,7 +271,10 @@
  },
  "weylNormSq_restrictToY_le": {
   "label": "",
-  "name": "New.Data.weylNormSq_restrictToY_le"
+  "name": "ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star",
+  "editions": {
+   "grh": "New.Data.weylNormSq_restrictToY_le"
+  }
  },
  "thetaLift": {
   "label": "",

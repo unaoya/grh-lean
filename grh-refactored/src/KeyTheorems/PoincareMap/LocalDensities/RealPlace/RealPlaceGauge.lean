@@ -99,6 +99,23 @@ structure RealPlaceSizes (s : ℕ) (b : ℝ) where
   /-- The base b is at least 2. -/
   two_le_b : 2 ≤ b
 
+/-- The standard box radius and cutoff exponent satisfy the real-place hypotheses
+when the ranks, the number of hyperbolic planes and the base satisfy the stated bounds. -/
+lemma RealPlaceSizes.of_rank_bounds {b : ℝ}
+    (h_eight : (8 * 𝔰.r : ℝ) ≤ b)
+    (h_room : 10 ^ 9 * 𝔰.n ^ 3 + (3 * 𝔰.n + 6) < 𝔰.k)
+    (h_seven : 𝔰.n ^ 7 ≤ 𝔰.k) (h_planes : 10 ^ 8 ≤ 𝔰.ϱ) (hb : 2 ≤ b) :
+    RealPlaceSizes 𝔰 (b ^ (6 * 𝔰.n + 2)) (𝔰.k - (3 * 𝔰.n + 6)) b := by
+  have hb_one : 1 ≤ b := le_trans (by norm_num) hb
+  exact {
+    rho_eq := rfl
+    eight_mul_r_le_rho := h_eight.trans (le_self_pow₀ hb_one (by omega))
+    k_eq := by omega
+    mul_cube_lt_s := by omega
+    pow_seven_le_k := h_seven
+    ten_pow_le_varrho := h_planes
+    two_le_b := hb }
+
 variable {𝔰 : Shape} {ρ : ℝ} {s : ℕ} {b : ℝ} {L : ℝ} (hF : RealPlaceSizes 𝔰 ρ s b)
 
 /-- If the squared Euclidean lengths of two vectors add up to less than `1`, all their entries have

@@ -70,20 +70,27 @@ ramified source under each translated projection. -/
 lemma map_scaledPoincare_eq_range_projectedPoincareAt (scale : ℂˣ) (s : D.chosenGL) :
     (D.RamifiedSourceForm.map D.sourceFormCoords.toLinearMap).map
         (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
-          D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) =
+          D.principalRep (D.spaceY 0) s ∘ₗ D.filling_fits.scaledPoincare) =
       (D.projectedPoincareAt D.besselPoint D.besselForm scale s).range := by
   rw [D.range_projectedPoincareAt]
-  have h_scale : (D.poincareScale : ℂ) ≠ 0 := mod_cast D.poincareScale_pos.ne'
+  have h_scale : (D.filling.poincareScale : ℂ) ≠ 0 := mod_cast D.filling.poincareScale_pos.ne'
   have h_card : (Nat.card D.chosenGL : ℂ) ≠ 0 := mod_cast Nat.card_pos.ne'
   have h_coords :
       (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
-          D.principalRep (D.spaceY 0) s ∘ₗ D.scaledPoincare) ∘ₗ D.sourceFormCoords.toLinearMap =
-        (D.poincareScale : ℂ) •
+          D.principalRep (D.spaceY 0) s ∘ₗ D.filling_fits.scaledPoincare) ∘ₗ D.sourceFormCoords.toLinearMap =
+        (D.filling.poincareScale : ℂ) •
           (((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
             D.principalRep (D.spaceY 0) s ∘ₗ D.poincare) := by
-    refine LinearMap.ext fun φ ↦ ?_
-    simp only [scaledPoincare, LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.map_smul,
-      LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    rw [D.poincare_eq_poincareMap_comp]
+    let translate : D.PrincipalForm (D.spaceY 0) →ₗ[ℂ] _ :=
+      ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ
+        D.principalRep (D.spaceY 0) s
+    let series : _ →ₗ[ℂ] D.PrincipalForm (D.spaceY 0) := D.filling_fits.poincareMap
+    let a : ℂ := D.filling.poincareScale
+    change (translate ∘ₗ (a • series)) ∘ₗ D.sourceFormCoords.toLinearMap =
+      a • (translate ∘ₗ series ∘ₗ D.sourceFormCoords.toLinearMap)
+    exact congrArg (fun L ↦ L ∘ₗ D.sourceFormCoords.toLinearMap)
+      (LinearMap.comp_smul translate a series)
   rw [← Submodule.map_comp, h_coords, Submodule.map_smul _ _ _ h_scale]
   simp only [poincare, goodProjTranslate, LinearMap.smul_comp, Submodule.map_smul _ _ _ h_card,
     LinearMap.comp_assoc]

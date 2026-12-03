@@ -1,9 +1,9 @@
 module
 
 public import KeyTheorems.PoincareMap.Series.SourceFrameCoordinates
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 public import KeyTheorems.PoincareMap.RealPlace.LargeFunction
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
-public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 
@@ -25,7 +25,7 @@ Source: new. The Poincaré series of the prescribed Bessel coefficients and its 
 this proof.
 -/
 
-open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
+open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction UnitaryGroups Weil
 
 @[expose] public section
 

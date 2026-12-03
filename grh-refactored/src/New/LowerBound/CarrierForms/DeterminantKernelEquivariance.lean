@@ -144,6 +144,7 @@ lemma modKernelBilin_stackedDetProdCoords_equivariant (j : D.LiftIndex) (i : D.R
       θ' (∑ k, schur (untwistedDescentPair j).colsPlus A l k • stackedDetProdCoords j i Y' k) =
         θ (stackedDetProdCoords j i Y l) := by
     refine (modKernelStdSpace_embFin_mul h_char h_char 𝔪 Ψ _ Γ γ' g h).trans ?_
+    simp only [stackedDetProdCoords_apply]
     rw [twoSidedSubst_firstColsCoord A B h_subst]
     -- the powers of the determinants cancel
     simp [θ, A, B, B', ← modKernelBilin_apply, ← map_det, mul_pow,

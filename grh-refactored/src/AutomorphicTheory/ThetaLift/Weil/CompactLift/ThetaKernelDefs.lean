@@ -118,6 +118,40 @@ restricted to the finite part 𝒮_f of 𝒮(V). -/
 def _root_.UnitaryGroups.Space.heisenbergFinPart (x : n → 𝔸f E) : Module.End ℂ V.finitePart :=
   LinearMap.restrict (V.finHeisenbergOp x) fun _ ↦ finHeisenbergOp_mem_finitePart x
 
+/-- Finite Heisenberg translations compose without a character factor when one is supported on
+a set of places and their conjugates, and the other vanishes at those places. -/
+lemma _root_.UnitaryGroups.Space.heisenbergFinPart_heisenbergFinPart_of_disjointPlaces
+    {S : Set (FinPlace E)} {x y : n → 𝔸f E}
+    (hx : ∀ i w, w ∉ S → star w ∉ S → x i w = 0)
+    (hy : ∀ i w, w ∈ S.conjClosure → y i w = 0) (f : V.finitePart) :
+    V.heisenbergFinPart x (V.heisenbergFinPart y f) = V.heisenbergFinPart (x + y) f := by
+  have h_orth (i : n) : star (y i) * x i = 0 := by
+    ext w
+    by_cases hw : w ∈ S.conjClosure
+    · have hw_star : star w ∈ S.conjClosure := by
+        simpa only [Set.conjClosure, Set.mem_union, Set.mem_preimage, star_star, or_comm] using hw
+      simp [hy i (star w) hw_star]
+    · simp only [Set.conjClosure, Set.mem_union, Set.mem_preimage, not_or] at hw
+      simp [hx i w hw.1 hw.2]
+  ext1
+  simp [heisenbergFinPart_apply_coe, finHeisenbergOp_finHeisenbergOp, dotProduct, h_orth]
+
+open UnitaryGroups.Space in
+/-- The projection `V.projOn S` on the vacuum at the places of `S` and their conjugates, restricted
+to the finite part of the data space of `V`. -/
+abbrev _root_.UnitaryGroups.Space.vacuumProjFinPart
+    (S : Set (FinPlace E)) : Module.End ℂ V.finitePart :=
+  (V.projOn S).toLinearMap.restrict fun _ ↦ projOn_mem_finitePart
+
+/-- On a projected finite datum, projecting after a Heisenberg translation keeps that translate
+with the indicator of integrality at the places and their conjugates. -/
+lemma _root_.UnitaryGroups.Space.vacuumProjFinPart_heisenbergFinPart_of_fixed
+    {S : Set (FinPlace E)} {f : V.finitePart}
+    (hf : V.vacuumProjFinPart S f = f) (y : n → 𝔸f E) :
+    V.vacuumProjFinPart S (V.heisenbergFinPart y f) =
+      boxIndicator n S.conjClosure y • V.heisenbergFinPart y f :=
+  Subtype.ext (projOn_finHeisenbergOp _ (Subtype.ext_iff.1 hf) y)
+
 variable (n n' κ e) in
 /-- An abstract theta kernel with data in S. It consists of a representation ω of G_f × G'_f on S,
 and a linear map `jetMap` from S to linear maps from functions on `WeylIndex n κ` to functions on

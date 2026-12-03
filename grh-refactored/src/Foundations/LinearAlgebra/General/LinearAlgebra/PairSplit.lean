@@ -64,17 +64,6 @@ noncomputable def ofValuationRing [IsDomain A] [ValuationRing A] (quot : A → A
       ⟨1, ⟨quot a b, trivial⟩, 1, by simp,
         by simpa using (exactQuot a b ((ValuationRing.dvd_total a b).resolve_left h)).symm, by simp⟩
 
-/-- Transport the split along a ring homomorphism with a supplied section. The section only
-supplies preimages of the two inputs, so it need not preserve ring operations. -/
-def mapToTop {B : Type*} [CommRing B] (split : ValuationPairOps R) (f : A →+* B) (lift : B → A)
-    (hlift : Function.RightInverse lift f) : ValuationPairOps (⊤ : Subring B) :=
-  fun a b ↦
-    let s := split (lift a) (lift b)
-    ⟨⟨f s.e, trivial⟩, ⟨f s.x, trivial⟩, ⟨f s.z, trivial⟩,
-      Subtype.ext (by simpa using congrArg f (congrArg Subtype.val s.idem)),
-      by simpa [hlift a, hlift b] using congrArg f s.left_eq,
-      by simpa [hlift a, hlift b] using congrArg f s.right_eq⟩
-
 /-- The equations tested by a finite search for the switch and both coefficients. -/
 def validTriple (a b : A) (t : A × A × A) : Prop :=
   t.1 * t.1 = t.1 ∧ a = (a - t.1 * (a - b)) * t.2.1 ∧ b = (a - t.1 * (a - b)) * t.2.2

@@ -77,13 +77,19 @@ for `q ≠ 0` the exponents are taken in the interval `[0, q)`. -/
 def universalChar (g : G) : MvPolynomial σ R :=
   ∏ j : σ, (1 + X j) ^ (h j g).toAdd.val
 
-lemma aeval_universalChar {A : Type*} [CommRing A] [Algebra R A] (x : σ → A) (g : G) :
-    aeval x (universalChar (R := R) h g) = ∏ j : σ, (1 + x j) ^ (h j g).toAdd.val := by
+/-- Evaluating the polynomial for the finite characters replaces each variable by its coordinate
+at the point. -/
+lemma eval₂Hom_universalChar {A : Type*} [CommRing A] (e : R →+* A) (x : σ → A) (g : G) :
+    eval₂Hom e x (universalChar (R := R) h g) = ∏ j : σ, (1 + x j) ^ (h j g).toAdd.val := by
   simp [universalChar]
 
+lemma aeval_universalChar {A : Type*} [CommRing A] [Algebra R A] (x : σ → A) (g : G) :
+    aeval x (universalChar (R := R) h g) = ∏ j : σ, (1 + x j) ^ (h j g).toAdd.val :=
+  eval₂Hom_universalChar h (algebraMap R A) x g
+
 lemma eval_universalChar (x : σ → R) (g : G) :
-    eval x (universalChar h g) = ∏ j : σ, (1 + x j) ^ (h j g).toAdd.val := by
-  simp [universalChar]
+    eval x (universalChar h g) = ∏ j : σ, (1 + x j) ^ (h j g).toAdd.val :=
+  eval₂Hom_universalChar h (RingHom.id R) x g
 
 /-- At the point `(ζ_j - 1)_j` for `q`-th roots of unity `ζ_j`, the polynomial
 `universalChar h g = ∏ (1 + X_j) ^ (h_j g)` takes the value at `g` of the character
@@ -151,6 +157,22 @@ section Finite
 variable {E n O : Type} [Field E] [EmbeddedNumberField E] [Fintype n] [DecidableEq n] [CommRing O]
   {p M : ℕ} {ρ : Gal(Ω/E) →* Matrix n n O} {S : Set (FinPlace E)}
 
+/-- For a finite coefficient module, the Selmer module of a matrix representation with locally
+constant orbit maps is finite, because its elements are unramified cocycles. -/
+theorem finite_selmerModule_of_isLocallyConstant_smul {B : Type}
+    [AddCommGroup B] [Module O B] [Finite B]
+    (hρ : ∀ b : n → B, IsLocallyConstant fun g : Gal(Ω/E) ↦ ρ g • b)
+    (hS : S.Finite) (L : Set (Gal(Ω/E) →₀ Matrix n n O)) :
+    Finite (selmerModule ρ S L B) := by
+  let : TopologicalSpace B := ⊥
+  have : DiscreteTopology B := ⟨rfl⟩
+  let V := discreteModuleOfMatrixAction ρ hρ
+  have h_finite : (selmerModule ρ S L B : Set (Gal(Ω/E) → n → B)).Finite := by
+    refine (finite_cocycles_unramified_outside V hS).subset fun z hz ↦ ?_
+    obtain ⟨h_cocycle, h_unr, -, h_const⟩ := mem_selmerModule_iff.1 hz
+    exact ⟨⟨h_const.continuous, h_cocycle⟩, fun v hv A hA g hg ↦ h_unr g ⟨v, hv, A, hA, hg⟩⟩
+  exact h_finite
+
 /-- Let `E` be a number field embedded in the algebraic closure `Ω` of `ℚ`, let `ρ` be a
 representation of `Gal(Ω/E)` by matrices over `O` that is locally constant modulo `p ^ M`, and let
 `S` be a finite set of primes of `E`. Let `a ∣ p ^ M` with `QuotSpan a = O / a` finite, and let `L`
@@ -158,21 +180,9 @@ be a set of relations `∑ γ, f γ • c γ = 0` on functions `c`. Then the Sel
 coefficients in `O / a` is finite. -/
 theorem finite_selmerModule {a : O} [Finite (QuotSpan a)] (ha : a ∣ p ^ M)
     (hρ : IsLocallyConstant (reduceModPow p M ρ)) (hS : S.Finite)
-    (L : Set (Gal(Ω/E) →₀ Matrix n n O)) : Finite (selmerModule ρ S L (QuotSpan a)) := by
-  let : TopologicalSpace (QuotSpan a) := ⊥
-  have : DiscreteTopology (QuotSpan a) := ⟨rfl⟩
-  -- The ring `O / p ^ M` acts on `O / a`, so `ρ` acts through its reduction, hence continuously.
-  let : Module (QuotSpan (p ^ M : O)) (QuotSpan a) :=
-    Module.IsTorsionBy.module (smul_quot_eq_zero_of_dvd ha)
-  have h_cont (b : n → QuotSpan a) : IsLocallyConstant fun g : Gal(Ω/E) ↦ ρ g • b :=
-    hρ.comp fun m : Matrix n n (QuotSpan (p ^ M : O)) ↦ m • b
-  let V : DiscreteModule O Gal(Ω/E) := .of (actionRep O (n → QuotSpan a) ρ)
-    (continuous_prod_of_discrete_right.2 fun b ↦ (h_cont b).continuous)
-  -- The Selmer module lies in the finite set of cocycles in `V` unramified outside `S`.
-  change (selmerModule ρ S L (QuotSpan a) : Set (Gal(Ω/E) → n → QuotSpan a)).Finite
-  refine (finite_cocycles_unramified_outside V hS).subset fun z hz ↦ ?_
-  obtain ⟨h_cocycle, h_unr, -, h_const⟩ := mem_selmerModule_iff.1 hz
-  exact ⟨⟨h_const.continuous, h_cocycle⟩, fun v hv A hA g hg ↦ h_unr g ⟨v, hv, A, hA, hg⟩⟩
+    (L : Set (Gal(Ω/E) →₀ Matrix n n O)) : Finite (selmerModule ρ S L (QuotSpan a)) :=
+  finite_selmerModule_of_isLocallyConstant_smul
+    (isLocallyConstant_smul_of_reduceModPow (smul_quot_eq_zero_of_dvd ha) hρ) hS L
 
 end Finite
 
@@ -181,6 +191,7 @@ section Relations
 variable {Γ 𝒢 n Λ O B : Type} [Fintype 𝒢] [Fintype n] [DecidableEq n] [CommRing Λ] [CommRing O]
   [AddCommGroup B] [Module O B]
 
+/-- Mapping the relation supported at `g` maps its matrix coefficient at `g`. -/
 lemma mapRel_single (ev : Λ →+* O) (g : Γ) (m : Matrix n n Λ) :
     mapRel ev (.single g m) = .single g (m.map ev) := Finsupp.mapRange_single
 
@@ -250,6 +261,45 @@ lemma eq_zero_of_forall_hom_zmod_eq_zero {B : Type} [AddCommGroup B] {m : ℕ} [
   obtain ⟨χ, rfl⟩ := (QZ.bijective_ofZMod_comp hm).surjective u
   simp [hb]
 
+private lemma isLocallyConstant_finite_pi {X I : Type*} [TopologicalSpace X] [Finite I]
+    {V : I → Type*} (f : (i : I) → X → V i) (hf : ∀ i, IsLocallyConstant (f i)) :
+    IsLocallyConstant (fun x i ↦ f i x) := by
+  refine IsLocallyConstant.iff_isOpen_fiber.mpr fun v ↦ ?_
+  have h_fiber : (fun x i ↦ f i x) ⁻¹' {v} = ⋂ i : I, (f i) ⁻¹' {v i} := by
+    ext x
+    simp [funext_iff]
+  rw [h_fiber]
+  exact isOpen_iInter_of_finite fun i ↦ (hf i).isOpen_fiber (v i)
+
+open scoped Classical in
+private lemma isLocallyConstant_some_on_clopen {X V : Type*} [TopologicalSpace X]
+    {S : Set X} (h_open : IsOpen S) (h_closed : IsClosed S) {f : S → V}
+    (hf : IsLocallyConstant f) :
+    IsLocallyConstant fun x : X ↦ if hx : x ∈ S then some (f ⟨x, hx⟩) else none := by
+  let inside : LocallyConstant S (Option V) := ⟨some ∘ f, hf.comp some⟩
+  let outside : LocallyConstant ↥(Sᶜ : Set X) (Option V) := LocallyConstant.const ↥(Sᶜ : Set X) none
+  let extension := LocallyConstant.piecewise h_closed h_open.isClosed_compl (Set.union_compl_self S)
+    inside outside (fun _ hx ↦ (hx.2 hx.1).elim)
+  exact extension.isLocallyConstant
+
+/-- The open normal subgroup of a compact group that preserves a locally constant function under
+right translations. -/
+noncomputable def openNormalStabilizerOfLocallyConstant {G V : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] {f : G → V} (hf : IsLocallyConstant f) :
+    OpenNormalSubgroup G :=
+  letI : TopologicalSpace V := ⊥
+  letI : DiscreteTopology V := ⟨rfl⟩
+  openNormalTranslationStabilizer (Y := Unit) (hf.continuous.comp continuous_fst)
+
+/-- On this subgroup, the function has its value at the identity. -/
+lemma apply_eq_one_of_mem_openNormalStabilizerOfLocallyConstant
+    {G V : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
+    {f : G → V} (hf : IsLocallyConstant f)
+    {g : G} (hg : g ∈ openNormalStabilizerOfLocallyConstant hf) : f g = f 1 := by
+  let : TopologicalSpace V := ⊥
+  have : DiscreteTopology V := ⟨rfl⟩
+  exact openNormalTranslationStabilizer_spec (Y := Unit) (hf.continuous.comp continuous_fst) g hg ()
+
 open scoped Classical in
 /-- The joint values of the family, with `none` marking points outside its domain. -/
 noncomputable def jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
@@ -260,55 +310,22 @@ noncomputable def jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : T
 lemma isLocallyConstant_jointValuesOnOpenSubgroup (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
     IsLocallyConstant (jointValuesOnOpenSubgroup G' Y) := by
-  apply IsLocallyConstant.iff_isOpen_fiber.mpr
-  intro value
-  cases value with
-  | none =>
-    have h_fiber : (jointValuesOnOpenSubgroup G' Y) ⁻¹' {none} = (G' : Set Gal(Ω/E))ᶜ := by
-      ext g
-      by_cases hg : g ∈ G'
-      · have hg' : g ∈ G'.toSubgroup := hg
-        simp [jointValuesOnOpenSubgroup, hg, hg']
-      · have hg' : g ∉ G'.toSubgroup := hg
-        simp [jointValuesOnOpenSubgroup, hg, hg']
-    rw [h_fiber]
-    exact G'.isClosed.isOpen_compl
-  | some v =>
-    have h_fiber : (jointValuesOnOpenSubgroup G' Y) ⁻¹' {some v} =
-        Subtype.val '' ⋂ y : Y, {g : G'.toSubgroup | y.val g = v y} := by
-      ext g
-      constructor
-      · intro hg
-        by_cases hg' : g ∈ G'.toSubgroup
-        · have heq : (fun y : Y ↦ y.val ⟨g, hg'⟩) = v := by
-            simpa [jointValuesOnOpenSubgroup, hg'] using hg
-          exact ⟨⟨g, hg'⟩, Set.mem_iInter.2 fun y ↦ congrFun heq y, rfl⟩
-        · simp [jointValuesOnOpenSubgroup, hg'] at hg
-      · rintro ⟨u, hu, rfl⟩
-        have heq : (fun y : Y ↦ y.val u) = v := funext (Set.mem_iInter.1 hu)
-        simpa [jointValuesOnOpenSubgroup, u.property] using heq
-    rw [h_fiber]
-    have : Finite Y := Set.finite_coe_iff.mpr hY
-    exact G'.isOpen.isOpenMap_subtype_val _ (isOpen_iInter_of_finite fun y ↦
-      (hY_const y y.property).isOpen_fiber (v y))
+  have : Finite Y := Set.finite_coe_iff.mpr hY
+  exact isLocallyConstant_some_on_clopen G'.isOpen G'.isClosed
+    (isLocallyConstant_finite_pi (fun y : Y ↦ y.val) (fun y ↦ hY_const y y.property))
 
 /-- The open normal stabilizer of the joint values of a finite family. -/
 noncomputable def openNormalJointStabilizer (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y) :
     OpenNormalSubgroup Gal(Ω/E) :=
-  letI : TopologicalSpace (Option (Y → V)) := ⊥
-  letI : DiscreteTopology (Option (Y → V)) := ⟨rfl⟩
-  openNormalTranslationStabilizer (Y := Unit)
-    ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst)
+  openNormalStabilizerOfLocallyConstant (isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const)
 
 private lemma jointValuesOnOpenSubgroup_eq_one (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
     {Y : Set (G'.toSubgroup → V)} (hY : Y.Finite) (hY_const : ∀ y ∈ Y, IsLocallyConstant y)
     (g : Gal(Ω/E)) (hg : g ∈ openNormalJointStabilizer G' hY hY_const) :
     jointValuesOnOpenSubgroup G' Y g = jointValuesOnOpenSubgroup G' Y 1 := by
-  let optTopology : TopologicalSpace (Option (Y → V)) := ⊥
-  have optDiscrete : DiscreteTopology (Option (Y → V)) := ⟨rfl⟩
-  exact openNormalTranslationStabilizer_spec (Y := Unit)
-    ((isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const).continuous.comp continuous_fst) g hg ()
+  exact apply_eq_one_of_mem_openNormalStabilizerOfLocallyConstant
+    (isLocallyConstant_jointValuesOnOpenSubgroup G' hY hY_const) hg
 
 /-- The joint stabilizer lies in the common domain of the functions. -/
 lemma openNormalJointStabilizer_le (G' : OpenSubgroup Gal(Ω/E)) {V : Type}
@@ -389,6 +406,16 @@ def selmerModuleRelations (ρ : Gal(Ω/E) → Matrix n n Λ) (S : Set (FinPlace 
     (L : Set (Gal(Ω/E) →₀ Matrix n n Λ)) : Set (Gal(Ω/E) →₀ Matrix n n Λ) :=
   cocycleRelations ρ ∪ (fun g ↦ Finsupp.single g 1) '' inertiaAbove Sᶜ ∪ L
 
+/-- Changing coefficients carries the cocycle, inertia, and extra relations to the corresponding
+relations of the representation over the new coefficient ring. -/
+lemma mapRel_image_selmerModuleRelations (ev : Λ →+* O')
+    (ρ : Gal(Ω/E) → Matrix n n Λ) (S : Set (FinPlace E))
+    (L : Set (Gal(Ω/E) →₀ Matrix n n Λ)) :
+    mapRel ev '' selmerModuleRelations ρ S L =
+      selmerModuleRelations (fun g ↦ (ρ g).map ev) S (mapRel ev '' L) := by
+  simp [selmerModuleRelations, Set.image_union, mapRel_image_cocycleRelations,
+    Set.image_image, mapRel_single]
+
 /-- The matrix of the Selmer relations on the quotient by an open normal subgroup. -/
 def selmerRelationMatrix (ρ : Gal(Ω/E) → Matrix n n Λ) (S : Set (FinPlace E))
     (L : Set (Gal(Ω/E) →₀ Matrix n n Λ)) (H : OpenNormalSubgroup Gal(Ω/E)) :
@@ -429,9 +456,9 @@ def selmerRelationMatrixEquiv (ρ : Gal(Ω/E) → Matrix n n Λ)
   -- A function on `𝒢` is a vector `w` with coordinates in `B`; it gives a member of `Sel` if and
   -- only if it satisfies the equations.
   let pull : (𝒢 × n → B) →ₗ[O'] Gal(Ω/E) → n → B := .pi fun g ↦ .pi fun i ↦ .proj (π g, i)
-  have h_rel : mapRel ev '' R = cocycleRelations (fun g ↦ (ρ g).map ev) ∪
-      (fun g ↦ Finsupp.single g 1) '' inertiaAbove Sᶜ ∪ mapRel ev '' L := by
-    simp [R, selmerModuleRelations, Set.image_union, mapRel_image_cocycleRelations, Set.image_image, mapRel_single]
+  have h_rel : mapRel ev '' R =
+      selmerModuleRelations (fun g ↦ (ρ g).map ev) S (mapRel ev '' L) :=
+    mapRel_image_selmerModuleRelations ev ρ S L
   have h_mem (w : 𝒢 × n → B) : w ∈ Ker ↔ pull w ∈ Sel := by
     have h_const : IsLocallyConstant (pull w) :=
       (IsLocallyConstant.of_discrete w.curry).comp_continuous QuotientGroup.continuous_mk
@@ -477,6 +504,21 @@ def pointTwist (h : σ → G →* Multiplicative (ZMod q)) (x : σ → O') (e : 
     (ρ : G → Matrix n n O) (g : G) : Matrix n n O' :=
   eval x (universalChar h g) • (ρ g).map e
 
+/-- The polynomial-valued matrices for the universal twist of `ρ`. -/
+def universalPointTwist (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
+    (ρ : Gal(Ω/E) → Matrix n n O) (g : Gal(Ω/E)) : Matrix n n (MvPolynomial σ O) :=
+  universalChar (R := O) h g • (ρ g).map C
+
+omit [Fintype n] [DecidableEq n] in
+/-- Evaluating the universal twist entrywise specializes the character at the point and maps
+the coefficients of the representation. -/
+lemma eval₂Hom_universalPointTwist (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
+    (ρ : Gal(Ω/E) → Matrix n n O) (e : O →+* O') (x : σ → O') (g : Gal(Ω/E)) :
+    (universalPointTwist h ρ g).map (eval₂Hom e x) = pointTwist h x e ρ g := by
+  ext i j
+  simp only [universalPointTwist, pointTwist, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul,
+    map_mul, eval₂Hom_universalChar, eval₂Hom_C, eval_universalChar]
+
 /-- Let `h j : G → ℤ / q` be finitely many homomorphisms, `ρ` a representation of `G` by matrices
 over `O`, `e : O → O'` a ring homomorphism and `x` a point with coordinates `x j ∈ O'`. If all
 `h j` vanish at `g` and `ρ g` is the identity modulo `p ^ M`, then the twisted matrix
@@ -489,9 +531,8 @@ lemma pointTwist_smul_eq_self {p M : ℕ} {h : σ → G →* Multiplicative (ZMo
   -- The reduction of `e (ρ g)` is the image of that of `ρ g` under `O / p ^ M → O' / p ^ M`.
   let ē : QuotSpan (p ^ M : O) →+* QuotSpan (p ^ M : O') := Ideal.quotientMap _ e (by simp)
   have h_red : ((ρ g).map e).map (Ideal.Quotient.mk (.span {(p ^ M : O')})) =
-      (reduceModPow p M ρ g).map ē := by
-    ext i j
-    simp [ē, reduceModPow]
+      (reduceModPow p M ρ g).map ē :=
+    (map_reduceModPow p M ρ e g).symm
   rw [pointTwist, h_char, one_smul, ← map_mk_smul, h_red, hg_red,
     Matrix.map_one ē ē.map_zero ē.map_one, one_smul]
 
@@ -522,11 +563,6 @@ def pointTwistOpenSubgroup (h_char_const : ∀ j : σ, IsLocallyConstant (h j))
     (hρ : IsLocallyConstant (reduceModPow p M ρ)) : OpenSubgroup Gal(Ω/E) :=
   ⟨(⨅ j : σ, (h j).ker) ⊓ (reduceModPow p M ρ).ker, isOpen_pointTwistKernel h_char_const hρ⟩
 
-/-- The polynomial-valued matrices for the universal twist of `ρ`. -/
-def universalPointTwist (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
-    (ρ : Gal(Ω/E) → Matrix n n O) (g : Gal(Ω/E)) : Matrix n n (MvPolynomial σ O) :=
-  universalChar (R := O) h g • (ρ g).map C
-
 /-- The Selmer relation matrix for the universal twist, on the prescribed finite quotient. -/
 def selmerAtPointMatrix (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q))
     (ρ : Gal(Ω/E) → Matrix n n O) (S : Set (FinPlace E)) (L : Set (Gal(Ω/E) →₀ Matrix n n O))
@@ -548,9 +584,8 @@ theorem selmerAtPointMatrix_spec (h_char_const : ∀ j : σ, IsLocallyConstant (
   let ρX := universalPointTwist h ρ
   intro O' _ e x
   -- At `X = x` the matrices `ρX g` and the relations are those of `Sel(x)`.
-  have h_twist (g : Gal(Ω/E)) : (ρX g).map (eval₂Hom e x) = pointTwist h x e ρ g := by
-    ext i j
-    simp [ρX, universalPointTwist, pointTwist, universalChar]
+  have h_twist (g : Gal(Ω/E)) : (ρX g).map (eval₂Hom e x) = pointTwist h x e ρ g :=
+    eval₂Hom_universalPointTwist h ρ e x g
   rw [selmerAtPoint, ← funext h_twist,
     show mapRel e '' L = mapRel (eval₂Hom e x) '' (mapRel C '' L) by
       simp [Set.image_image, mapRel_mapRel]]

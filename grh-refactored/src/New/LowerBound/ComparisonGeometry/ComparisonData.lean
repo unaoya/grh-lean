@@ -326,19 +326,19 @@ which is a class at level ϖ² of U(W♭) with selections of rows. -/
 abbrev ChoiceIndex : Type :=
   Matrix D.CarrierIndex (FirstFactorIndex j) (D.untwistedModulus 2).ResidueRing × D.RowChoice
 
-/-- The paired determinants of the short basis at the specified class and row lists, using the
-positive columns of the carrier space. -/
-def carrierClassMinorProduct (bases : D.ShortRowBases) (rows : D.RowChoice) :
+/-- The paired determinants of the selected rows of `Y`, using the positive columns of the carrier
+space. -/
+def carrierClassMinorProduct (rows : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) :
     MvPolynomial (D.Φ × D.FlatIndex × D.CarrierIndex) ℂ :=
   pairedDetProd (fun τ r c ↦ MvPolynomial.X ⟨τ, r, inl c⟩) fun w k ↦
-    ((D.shortRows (bases := bases) rows).map (Φ w)).submatrix (rows.2 w k) id
+    (Y.map (Φ w)).submatrix (rows.2 w k) id
 
-/-- The product of the minors on the padded space and the paired determinants at the class, each
-included in its own row block. -/
-def carrierTracePolynomial (bases : D.ShortRowBases) (rows : D.RowChoice) :
+/-- The product of the minors on the padded space and the paired determinants of the selected rows
+of `Y`, each included in its own row block. -/
+def carrierTracePolynomial (rows : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E) :
     MvPolynomial (D.Φ × FirstFactorIndex j × D.CarrierIndex) ℂ :=
   renameRowsCols inl id (paddedMinorProd j) *
-    renameRowsCols inr id (carrierClassMinorProduct bases rows)
+    renameRowsCols inr id (carrierClassMinorProduct rows Y)
 
 /-- The function `𝖥_i(g)` on `U(W_j)`, for a choice `i`: a matrix `Λ = i.1` modulo `ϖ²`, and a class
 and rows `i.2`. It is the integral, for the measure `UnitaryGroups.Space.quotMeasure` on the unitary group
@@ -359,7 +359,7 @@ def traceDatumCarrierPeriod (bases : D.ShortRowBases) (i : ChoiceIndex j) (g : U
           ((stdSpace D.E (Fin j)).neg.sum (stdSpace D.E (Fin (2 * D.m + (D.m - j)))))).sum
         (stdSpace D.E D.FlatIndex))
       (upsilonU1 ^ D.m) (carrierChar j) (D.untwistedModulus 2) (traceChar i.1)
-      (carrierTracePolynomial j bases i.2)
+      (carrierTracePolynomial j i.2 (D.shortRows (bases := bases) i.2))
       x (G.sum (G.sum (g, 1), i.2.1.out)) ∂(signedSpace D.E (1 ⊕ᵥ -1)).quotMeasure
 
 end New.Data

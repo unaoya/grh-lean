@@ -50,6 +50,43 @@ lemma cyclicAverage_isIdempotentElem {A : Type*} [Ring A] [Algebra ℂ A]
     _ = cyclicAverage T m := by
       rw [h_sq, smul_smul, mul_assoc, inv_mul_cancel₀ hm, mul_one, cyclicAverage]
 
+/-- Sum of the first `r` geometric sums in the operator. -/
+noncomputable def orbitPartialSums {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (T : Module.End ℂ V) (r : ℕ) : Module.End ℂ V :=
+  ∑ i ∈ range r, ∑ k ∈ range i, T ^ k
+
+/-- A primitive for the cyclic difference `1 - T` on mean-zero vectors. -/
+noncomputable def orbitPrimitive {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (T : Module.End ℂ V) (r : ℕ) (φ : V) : V := (r : ℂ)⁻¹ • orbitPartialSums T r φ
+
+/-- Let `T` be an endomorphism of a complex vector space with `T ^ r = 1`, where `r ≠ 0`. The
+vectors `T ^ i φ`, `0 ≤ i < r`, have sum `0` if and only if `φ = ψ - T ψ` for the explicit
+primitive `ψ`. -/
+lemma orbitPrimitive_spec {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {T : Module.End ℂ V} {r : ℕ} (hr : (r : ℂ) ≠ 0) (hT : T ^ r = 1) (φ : V) :
+    ∑ i ∈ range r, (T ^ i) φ = 0 ↔ φ = orbitPrimitive T r φ - T (orbitPrimitive T r φ) := by
+  rw [← LinearMap.sum_apply]
+  constructor
+  · intro h_sum
+    -- The operator `r - ∑ T ^ i` is the scalar `r` on `φ`, and `1 - T` divides it.
+    let S := orbitPartialSums T r
+    have hS : ∑ i ∈ range r, (1 - T ^ i) = (1 - T) * S := by
+      unfold S orbitPartialSums
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ ↦ (mul_neg_geom_sum T i).symm
+    have h_scalar : (r : ℂ) • φ = S φ - T (S φ) :=
+      calc
+        (r : ℂ) • φ = (∑ i ∈ range r, (1 - T ^ i)) φ := by simp [h_sum, Nat.cast_smul_eq_nsmul]
+        _ = S φ - T (S φ) := by simp [hS]
+    unfold orbitPrimitive
+    rw [map_smul, ← smul_sub, ← h_scalar, inv_smul_smul₀ hr]
+  · intro heq
+    let ψ := orbitPrimitive T r φ
+    calc
+      (∑ i ∈ range r, T ^ i) φ = (∑ i ∈ range r, T ^ i) (ψ - T ψ) := congrArg _ heq
+      _ = ((∑ i ∈ range r, T ^ i) * (1 - T)) ψ := by simp
+      _ = 0 := by rw [geom_sum_mul_neg, hT, sub_self, LinearMap.zero_apply]
+
 /-- In a representation of a commutative algebra, suppose each `y w` acts with period `r w`
 and each `r w` is nonzero in the field. The common kernel of the geometric sums is the range of
 the action of `∏ w, (1 - y w)`. -/
@@ -112,6 +149,48 @@ lemma finrank_ker_mul_le {V : Type} [AddCommGroup V] [Module ℂ V] [Module.Fini
   simp only [← finrank_eq_rank] at h_rank
   rw [End.mul_eq_comp, LinearMap.ker_comp]
   exact_mod_cast h_rank
+
+section CyclicAverageComplementProduct
+
+variable {A V I : Type*} [CommRing A] [Algebra ℂ A] [AddCommGroup V] [Module ℂ V] [Fintype I]
+  (ρ : A →ₐ[ℂ] Module.End ℂ V) (z : I → A) (r : I → ℕ)
+
+/-- The action of the product of the complements of the cyclic averages of `z w`
+for the periods `r w`. -/
+def cyclicAverageComplementProduct : Module.End ℂ V :=
+  ρ (∏ w, (1 - cyclicAverage (z w) (r w)))
+
+/-- If each `z w` acts with period `r w` and `r w` is nonzero, the product of the
+complements of the cyclic averages projects onto the common kernel of the cyclic sums. -/
+lemma isProj_cyclicAverageComplementProduct
+    (hr : ∀ w, (r w : ℂ) ≠ 0) (hz : ∀ w, ρ (z w) ^ r w = 1) :
+    LinearMap.IsProj (⨅ w : I, LinearMap.ker (∑ i ∈ range (r w), ρ (z w) ^ i))
+      (cyclicAverageComplementProduct ρ z r) := by
+  classical
+  let factor (w : I) : A := 1 - cyclicAverage (z w) (r w)
+  let q (w : I) : Module.End ℂ V := cyclicAverage (ρ (z w)) (r w)
+  have h_factor (w : I) : ρ (factor w) = 1 - q w := by
+    simp only [factor, q, map_sub, map_one, map_cyclicAverage]
+  have h_ker (w : I) (φ : V) :
+      q w φ = 0 ↔ (∑ i ∈ range (r w), ρ (z w) ^ i) φ = 0 := by
+    simp only [q, cyclicAverage, LinearMap.smul_apply, smul_eq_zero, inv_ne_zero (hr w), false_or]
+  constructor
+  · intro ψ
+    refine (Submodule.mem_iInf _).2 fun w ↦ LinearMap.mem_ker.mpr ((h_ker w _).1 ?_)
+    have hq : IsIdempotentElem (q w) := cyclicAverage_isIdempotentElem (hr w) (hz w)
+    rw [cyclicAverageComplementProduct, prod_eq_mul_prod_compl w, map_mul, h_factor,
+      ← Module.End.mul_apply, ← mul_assoc, hq.mul_one_sub_self, zero_mul, LinearMap.zero_apply]
+  · intro φ hφ
+    have h_fixed (s : Finset I) : ρ (∏ w ∈ s, factor w) φ = φ := by
+      induction s using cons_induction with
+      | empty => simp only [Finset.prod_empty, map_one, Module.End.one_apply]
+      | cons w s hw ih =>
+        have h_zero : q w φ = 0 := (h_ker w φ).2 ((Submodule.mem_iInf _).1 hφ w)
+        simp only [prod_cons, map_mul, Module.End.mul_apply, ih, h_factor,
+          LinearMap.sub_apply, Module.End.one_apply, h_zero, sub_zero]
+    exact h_fixed univ
+
+end CyclicAverageComplementProduct
 
 end AutomorphicForm
 

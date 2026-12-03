@@ -1,0 +1,190 @@
+module
+
+public import New.LowerBound.ComparisonGeometry.LineCoordinates
+
+/-!
+# Degree and coefficient integrality of the line coordinates
+
+Scaling the variables in the added columns gives the degree. The hook number of the
+complementary diagram clears the denominators over each subring containing the entries
+used in the constant rows.
+
+## Main results
+
+* `New.Data.aeval_smul_X_stackedDetProdCoords` is the scaling formula.
+* `New.Data.stackedMinorDegreeAndDenominator_spec` bounds the degree and denominator
+  and gives coefficient integrality for every coordinate after scaling.
+
+## Relation to the literature
+
+Source: undetermined.
+-/
+
+open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
+
+@[expose] public section
+
+noncomputable section
+
+namespace New.Data
+
+open Matrix MvPolynomial Rows Fintype «GL» ComplexOrder Norms.L2Operator Complex Matrix.Module
+open Finset hiding map
+
+variable {P : Parameters} {D : Data P}
+
+/-- Replacing the variables `x` by `c • x` multiplies each coordinate `stackedDetProdCoords j i Y l`
+at the `j`-th lift by `c ^ d` for the degree `d = ∑ τ, ∑ h, (N - h) κ(τ, h)`, where `N` is the
+number of rows of variables, indexed by `FirstFactorIndex j`, and `κ` the weight
+`(untwistedDescentPair j).colsPlus`. -/
+lemma aeval_smul_X_stackedDetProdCoords (j : D.LiftIndex) (i : D.RowChoice)
+    (Y : Matrix D.FlatIndex D.FlatIndex D.E)
+    (l : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus) {c : ℂ} (hc : c ≠ 0) :
+    aeval (fun x : D.Φ × FirstFactorIndex j × AddedIndex j ↦ c • MvPolynomial.X x)
+        (stackedDetProdCoords j i Y l) =
+      c ^ (∑ τ : D.Φ, ∑ h ∈ range (card (FirstFactorIndex j)),
+          (card (FirstFactorIndex j) - h) * (untwistedDescentPair j).colsPlus τ h) •
+        stackedDetProdCoords j i Y l := by
+  -- The product of determinants is multiplied by `c ^ (N ∑ κ(h))` and the Schur matrix of `c • 1`
+  -- is the scalar `c ^ ∑ h κ(h)`; the quotient of the two is `c ^ d`.
+  let κ : D.Φ → ℕ → ℕ := (untwistedDescentPair j).colsPlus
+  let N : ℕ := card (FirstFactorIndex j)
+  have h_schur : schur (n := fun _ ↦ FirstFactorIndex j) (n' := fun _ ↦ FirstFactorIndex j) κ
+      (c • 1 : D.Φ → Matrix (FirstFactorIndex j) (FirstFactorIndex j) ℂ) =
+      c ^ (∑ τ, ∑ h ∈ range N, h * κ τ h) • 1 := by
+    simp [Pi.smul_def, schur_smul, prod_pow_eq_pow_sum, rankAt, N]
+  have h_subst : c ^ (∑ τ, ∑ h ∈ range N, h * κ τ h) •
+      aeval (fun x ↦ c • MvPolynomial.X x) (stackedDetProdCoords j i Y l) =
+      c ^ (∑ τ, ∑ h ∈ range N, N * κ τ h) • stackedDetProdCoords j i Y l := by
+    simpa [stackedDetProdCoords_apply, h_schur, ↓ card_detIndex_eq_sum, -card_sum,
+      prod_pow_eq_pow_sum, mul_sum, ← pow_mul, Matrix.one_apply, N, κ] using
+      twoSidedSubst_firstColsCoord (c • 1) 1
+        (twoSidedSubst_stackedDetProd (posEquiv j) (constantRows j i Y) ..) κ l
+  have h_exp : ∑ τ, ∑ h ∈ range N, N * κ τ h =
+      (∑ τ, ∑ h ∈ range N, h * κ τ h) + ∑ τ, ∑ h ∈ range N, (N - h) * κ τ h := by
+    simp_rw [← sum_add_distrib, ← add_mul]
+    exact sum_congr rfl fun τ _ ↦ sum_congr rfl fun h hh ↦ by grind
+  rw [h_exp, pow_add, mul_smul] at h_subst
+  exact smul_right_injective _ (pow_ne_zero _ hc) h_subst
+
+/-- Take the product of the determinants of the constant rows `constantRows j i Y` stacked over
+variables, with `posEquiv j` matching rows and columns. Read as a polynomial in the first
+`D.posRank j` columns over the polynomials in the others (`inFirstCols`), it has coefficients in
+every subring `A` of `ℂ` that contains all the conjugates `Φ τ (Y a b)`. -/
+lemma inFirstCols_stackedDetProd_mem_range (j : D.LiftIndex) (i : D.RowChoice)
+    (Y : Matrix D.FlatIndex D.FlatIndex D.E) {A : Subring ℂ}
+    (hA : ∀ (τ : D.Φ) (a b : D.FlatIndex), Φ τ (Y a b) ∈ A) :
+    inFirstCols (stackedDetProd (posEquiv j) (constantRows j i Y)) ∈
+      (MvPolynomial.map (MvPolynomial.map A.subtype)).range := by
+  suffices stackedDetProd (posEquiv j) (constantRows j i Y) ∈
+      (MvPolynomial.map (MvPolynomial.map A.subtype)).range.comap inFirstCols.toRingHom from this
+  refine prod_mem fun τ _ ↦ prod_mem fun k _ ↦ IsIntMatrix.det_mem fun a b ↦ ?_
+  rcases a with a | a
+  · -- a row of constants
+    have h_entry : ∀ u : Fin (D.posRank j) ⊕ AddedIndex j, constantRows j i Y τ k a u ∈ A := by
+      cases k <;> simp [apply_ite, hA, ↓ constantRows, ↓ inclMatrix, Matrix.one_apply]
+    exact ⟨C (C ⟨_, h_entry (posEquiv j b)⟩), by simp [inFirstCols]⟩
+  · -- a row of variables
+    simp only [AlgHom.toRingHom_eq_coe, Subring.mem_comap, submatrix_apply]
+    rcases posEquiv j b with b | b
+    · exact ⟨MvPolynomial.X (⟨τ, a⟩, b.val), by simp [inFirstCols]⟩
+    · exact ⟨C (MvPolynomial.X (τ, a, b)), by simp [inFirstCols]⟩
+
+/-- The polynomial `Q` in the variables of the columns of W^add is homogeneous of degree `d`, and
+its coefficients lie in the ring generated by the conjugates of the entries of `Y`. -/
+structure IsHomogeneousOverEntries (j : D.LiftIndex) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
+    (d : ℕ) (Q : MvPolynomial (D.Φ × FirstFactorIndex j × AddedIndex j) ℂ) : Prop where
+  /-- `Q` is multiplied by `c ^ d` when the variables are multiplied by `c ≠ 0`. -/
+  aeval_smul_X (c : ℂ) (hc : c ≠ 0) :
+    aeval (fun x : D.Φ × FirstFactorIndex j × AddedIndex j ↦ c • MvPolynomial.X x) Q = c ^ d • Q
+  /-- `Q` has its coefficients in every subring of `ℂ` that contains all the `Φ τ (Y a b)`. -/
+  mem_range (A : Subring ℂ) (hA : ∀ (τ : D.Φ) (a b : D.FlatIndex), Φ τ (Y a b) ∈ A) :
+    Q ∈ (MvPolynomial.map A.subtype).range
+
+/-- The degree from the complementary column heights is `∑ τ, ∑ h ∈ range N, (N - h) * κ τ h` boxes, where
+`N = card (FirstFactorIndex j)` and `κ = (untwistedDescentPair j).colsPlus`. It counts the degree in
+the variables of the added columns. -/
+noncomputable def stackedMinorDegree (j : D.LiftIndex) : ℕ :=
+  let N := card (FirstFactorIndex j)
+  ∑ τ, ∑ h ∈ range N, (N - h) * (untwistedDescentPair j).colsPlus τ h
+
+/-- The hook denominator in `stackedMinorDegreeAndDenominator` for the complementary diagram. -/
+noncomputable def stackedMinorDenominator (j : D.LiftIndex) : ℤ :=
+  let N := card (FirstFactorIndex j)
+  hookNumber (fun τ h ↦ (untwistedDescentPair j).colsPlus τ (N - h)) fun _ ↦ N
+
+/-- For `d = stackedMinorDegree j` and `H = stackedMinorDenominator j`, each polynomial
+`H • stackedDetProdCoords j i Y l` is homogeneous of degree `d`. Its coefficients lie in every
+subring of `ℂ` containing the conjugates `Φ τ (Y a b)`. The degree satisfies
+`d ≤ (10 * D.m + 1) * ∑ τ, card (DetIndex j τ)` and the denominator satisfies
+`0 < H ≤ (d ^ d) ^ 3`. -/
+lemma stackedMinorDegreeAndDenominator_spec (j : D.LiftIndex) :
+    let d := stackedMinorDegree j
+    let H := stackedMinorDenominator j
+    d ≤ (10 * D.m + 1) * ∑ τ : D.Φ, Fintype.card (DetIndex j τ) ∧
+      0 < H ∧ H ≤ (d ^ d) ^ 3 ∧
+        ∀ (i : D.RowChoice) (Y : Matrix D.FlatIndex D.FlatIndex D.E)
+          (l : WeylIndex (FirstFactorIndex j) (untwistedDescentPair j).colsPlus),
+          IsHomogeneousOverEntries j Y d (H • stackedDetProdCoords j i Y l) := by
+  -- Let `N` be the number of rows of variables and `κ` the weight. The degree is
+  -- `d = ∑ (N - h) κ(h)`, and `H` is the hook number of the complementary diagram `h ↦ κ(N - h)`,
+  -- which has at most `d` boxes.
+  let N : ℕ := card (FirstFactorIndex j)
+  let κ : D.Φ → ℕ → ℕ := (untwistedDescentPair j).colsPlus
+  let d : ℕ := ∑ τ, ∑ h ∈ range N, (N - h) * κ τ h
+  let H : ℤ := hookNumber (fun τ h ↦ κ τ (N - h)) fun _ ↦ N
+  have h_factor (τ : D.Φ) (h : ℕ) : (N - h) * κ τ h ≤ (10 * D.m + 1) * κ τ h := by
+    -- `N - h ≤ 10 m + 1` whenever `κ(h) ≠ 0`.
+    simp only [card_sum, ↓card_rowIndex, Fintype.card_fin, N, κ]
+    grind [Nat.mul_lt_mul_right, descentPair, targetParameter]
+  have hd_le : d ≤ (10 * D.m + 1) * ∑ τ : D.Φ, card (DetIndex j τ) := by
+    simp only [↓card_detIndex_eq_sum, mul_sum]
+    exact sum_le_sum fun τ _ ↦ sum_le_sum fun h _ ↦ h_factor τ h
+  have hH_le : H ≤ (d ^ d) ^ 3 := by
+    -- Count the boxes at each place, reversing the order of summation.
+    refine hookNumber_le (sum_mono fun τ ↦ ?_)
+    calc
+      _ ≤ ∑ h ∈ range (N + 1), h * κ τ (N - h) := by
+        grw [range_mono le_self_add]
+      _ = ∑ h ∈ range (N + 1), (N - h) * κ τ (N - (N - h)) := by
+        rw [← sum_flip]
+      _ ≤ ∑ h ∈ range N, (N - h) * κ τ h := by
+        grind only [sum_range_succ]
+  refine ⟨hd_le, hookNumber_pos, hH_le, fun i Y l ↦ ⟨fun c hc ↦ ?_, fun A hA ↦ ?_⟩⟩
+  · -- Homogeneity.
+    rw [map_zsmul, aeval_smul_X_stackedDetProdCoords j i Y l hc, smul_comm, stackedMinorDegree]
+  · -- Integrality: the product of determinants has coefficients in `A`, hence so have its
+    -- coordinates `c` in the basis of products of minors.
+    obtain ⟨F, hF : map (map A.subtype) F =
+        inFirstCols (stackedDetProd (posEquiv j) (constantRows j i Y))⟩ :=
+      inFirstCols_stackedDetProd_mem_range j i Y hA
+    have h_coord (k : WeylIndex (FirstFactorIndex j) κ) :
+        (weylGramOver *ᵥ stackedDetProdCoords j i Y) k ∈ (map A.subtype).range := by
+      refine coord_mem_of_coeff_mem (map A.subtype).range.toAddSubgroup 0
+        (f := map (map A.subtype) F) ?_ (by simp [coeff_map]) k
+      rw [hF, ← toPoly_stackedDetProdCoords j i Y, ← nablaCombination_weylGramOver_mulVec]
+      simp [detPow, Fintype.linearCombination_apply, κ]
+    -- Transposing the integer right inverse of the Gram matrix gives a left inverse up to H.
+    obtain ⟨B, hB⟩ := exists_weylGram_mul_eq_hookNumber_dual_smul
+      (n := fun _ : D.Φ ↦ FirstFactorIndex j) (κ := κ) (κ' := fun τ h ↦ κ τ (N - h))
+      (fun _ _ _ ↦ rfl)
+    change weylGram (fun _ : D.Φ ↦ FirstFactorIndex j) κ * B = H • 1 at hB
+    have h_left : Bᵀ * weylGram (fun _ : D.Φ ↦ FirstFactorIndex j) κ = H • 1 := by
+      simpa only [transpose_mul, weylGram_isSymm.eq, transpose_smul, transpose_one] using
+        congrArg Matrix.transpose hB
+    have h_scaled :
+        Bᵀ.map (Int.cast : ℤ → MvPolynomial (D.Φ × FirstFactorIndex j × AddedIndex j) ℂ) *ᵥ
+          (weylGramOver *ᵥ stackedDetProdCoords j i Y) = H • stackedDetProdCoords j i Y := by
+      rw [mulVec_mulVec, ← map_mul_intCast, h_left]
+      funext k
+      simp [Matrix.map_intCast, zsmul_eq_mul]
+    -- Each scaled coordinate is an integer linear combination of coordinates in the subring.
+    change (H • stackedDetProdCoords j i Y) l ∈ (map A.subtype).range
+    rw [← congrFun h_scaled l, Matrix.mulVec_apply, dotProduct]
+    refine sum_mem fun k _ ↦ ?_
+    rw [Matrix.row_apply, Matrix.map_apply, ← zsmul_eq_mul]
+    exact (map A.subtype).range.toAddSubgroup.zsmul_mem (h_coord k) _
+
+end New.Data
+
+end

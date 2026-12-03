@@ -2,9 +2,10 @@ module
 
 public import New.YoungDiagram.Grids.CornerCounts
 public import New.ThetaLift.SingleLifts.DescentPairOfData
+public import New.ThetaLift.LowerRow.RowChain
 public import New.LowerBound.Chain.Moduli
 public import New.LowerBound.ChainDeterminants.TriangleLifts
-public import New.LowerBound.ChainDeterminants.BlockParabolicOrders
+public import Representations.DiscreteSeries.YoungDiagram.General.BlockParabolicOrders
 public import Foundations.LinearAlgebra.WeightedTriangleChains
 public import KeyTheorems.Exchange.Squares
 
@@ -164,7 +165,7 @@ lemma exists_squareLaw_triangleTransposedLift {P : Parameters} (D : Data P) (z :
   have h_upper := D.isEdgeFamily_triangleKernel z h_lt
   -- the upper and the lower lift have the same character, of index `n + i + 1`
   simp only [triangleDatumLift, n.succ_add] at h_upper ⊢
-  simp only [triangleTransposedLift_eq_modTransposedLift]
+  simp only [triangleTransposedLift]
   refine one_square_identity_of_isEdgeFamily _ _ _ _ h_pair₁ h_upper
     (D.isEdgeFamily_triangleKernel z (i := i + 1) (by lia)) h_pair₀ swapFirstTwo ?signs
     (D.t - z.toNat) ?rank ?range (fun τ ↦ ?weight) h_tame ?chars
@@ -201,7 +202,8 @@ theorem exists_triangleLift_triangleTransposedLift_comm {P : Parameters} (D : Da
           conj (β ϑ)⁻¹ * triangleGLCard z ϑ (n + 2) *
             ⟪x, D.triangleTransposedLift z ϑ i (n + 1) Φ₁ (nextDatum Ψ)
               (D.triangleLift z ϑ i (n + 1) y)⟫) ∧
-      (z = false → D.HasAbsUpToSomeNormPower β (D.quotientRatio (i + 1) (i + 1 + n + 1))) := by
+      (z = false → D.HasAbsUpToNormPower β (D.quotientRatio (i + 1) (i + 1 + n + 1))
+        (((D.quotientPair ⟨n + 1, n.succ_pos, by omega⟩).z : ℤ) ^ 2)) := by
   -- Expand both finite data in point data, for which the square law holds, and apply
   -- `SquareLaw.sum_eq_nextDatum`.
   let dist : D.LiftIndex := ⟨n + 1, n.succ_pos, by omega⟩
@@ -221,8 +223,9 @@ theorem exists_triangleLift_triangleTransposedLift_comm {P : Parameters} (D : Da
               ⟪x, D.triangleTransposedLift z ϑ i (n + 1) Φ₁ (Pi.single ξ 1)
                 (D.triangleLift z ϑ i (n + 1) y)⟫ := by
       -- the index types of the nodes unfold to the sum types of `sum_eq_nextDatum`
-      simpa [triangleLift_eq_triangleDatumLift] using! (h_law ϑ y (innerₛₗ ℂ x)).sum_eq_nextDatum Ψ
-    rw [D.triangleTransposedLift_eq_sum z ϑ Φ₀, D.triangleTransposedLift_eq_sum z ϑ Φ₁]
+      simpa [triangleLift] using! (h_law ϑ y (innerₛₗ ℂ x)).sum_eq_nextDatum Ψ
+    simp only [triangleTransposedLift] at h_points ⊢
+    rw [modTransposedLift_eq_sum _ _ _ Φ₀ Ψ, modTransposedLift_eq_sum _ _ _ Φ₁ (nextDatum Ψ)]
     simp only [map_sum, map_smul, inner_sum, inner_smul_right, map_inv₀, conj_conj, inv_div]
     exact h_points
   · rintro rfl
@@ -288,15 +291,15 @@ lemma exists_squareLaw_triangleReversedLift {P : Parameters} (D : Data P) {i n :
   -- the two middle spaces have equal rank, so the product of `L`-values is empty
   have h_empty (S : Set (FinPlace D.E)) (ν : AutChar D.E) : lValueProd S ν 0 = 1 := by
     simp [lValueProd]
-  simpa only [h_empty, mul_one, triangleReversedLift_eq_modTransposedLift] using! h_square
+  simpa only [h_empty, mul_one, triangleReversedLift] using! h_square
 
-/-- If `‖c ϑ‖ ^ 2` is the inverse of a fixed power of the number of elements of the residue ring of
-`triangleModulus false ϑ`, then `c` has modulus `1` in the sense of `HasAbsUpToSomeNormPower`. -/
-lemma HasAbsUpToSomeNormPower.of_norm_sq_mul_card_pow_eq_one {P : Parameters} {D : Data P}
+/-- The reciprocal of a power of the residue-ring cardinality has the negative
+of that exponent in the twist modulus. -/
+private lemma hasAbsUpToNormPower_of_norm_sq_mul_card_pow_eq_one {P : Parameters} {D : Data P}
     {c : D.MFoldTwist → ℂ} {k : ℕ}
     (hc : ∀ ϑ : D.MFoldTwist, ‖c ϑ‖ ^ 2 * card (triangleModulus false ϑ).ResidueRing ^ k = 1) :
-    D.HasAbsUpToSomeNormPower c 1 := by
-  refine .of_norm_sq_eq_mul_card_zpow 1 1 (-k) fun ϑ ↦ ?_
+    D.HasAbsUpToNormPower c 1 (-(k : ℤ)) := by
+  refine .of_norm_sq_eq_mul_card_zpow 1 1 (-(k : ℤ)) fun ϑ ↦ ?_
   rw [one_mul, _root_.zpow_neg, _root_.zpow_natCast]
   exact eq_inv_of_mul_eq_one_left (hc ϑ)
 
@@ -307,12 +310,13 @@ twisted one), for `i + n + 1 < D.m`, the number of lifts of the data `D`. The re
 `fourierDatum`, the Fourier transform of the complex conjugate, of a datum `Ψ` and of its extension
 `nextDatum Ψ` to the next column. The reversed lift followed by the lift is `γ ϑ` times the lift
 followed by the reversed lift, where `‖γ ϑ‖²` is a constant times a fixed power of the norm of the
-modulus Q of the twist `ϑ` (`HasAbsUpToSomeNormPower γ 1`). -/
+modulus Q of the twist `ϑ`, with exponent `-t (t + 2 card (Y n))`. -/
 theorem exists_triangleLift_triangleReversedLift_comm {P : Parameters} (D : Data P) {i n : ℕ}
     (h_lt : i + (n + 1) < D.m) {Φ₀ : D.EdgePoly false (n + 1) n}
     {Φ₁ : D.EdgePoly false (n + 1 + 1) (n + 1)} (h_rev₀ : D.IsReversedPair false i n Φ₀)
     (h_rev₁ : D.IsReversedPair false i (n + 1) Φ₁) :
-    ∃ γ : D.MFoldTwist → ℂ, D.HasAbsUpToSomeNormPower γ 1 ∧
+    ∃ γ : D.MFoldTwist → ℂ,
+      D.HasAbsUpToNormPower γ 1 (-((D.t * (D.t + card (D.Y n) * 2) : ℕ) : ℤ)) ∧
       ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (y : D.TriangleForm false (i + 1) n)
           (x : D.TriangleForm false i (n + 1 + 1)),
         ⟪x, D.triangleLift false ϑ i (n + 1)
@@ -338,10 +342,13 @@ theorem exists_triangleLift_triangleReversedLift_comm {P : Parameters} (D : Data
       (isPrimitive_primAddChar _)
       (isPrimitiveMulChar_of_isTameFor (h_tame ϑ))
   refine ⟨γ * fun ϑ ↦ κ / c ϑ, ?_, fun ϑ Ψ y x ↦ ?_⟩
-  · have h_gauss : D.HasAbsUpToSomeNormPower γ 1 := .of_norm_sq_mul_card_pow_eq_one (fun ϑ ↦ (spec ϑ).1)
-    have h_exchange : D.HasAbsUpToSomeNormPower (fun ϑ ↦ κ / c ϑ) 1 :=
-      .of_norm_sq_eq_mul_card_zpow 1 (‖κ‖ ^ 2 / C) 0 (by simp [hc_norm, div_pow])
-    simpa using h_gauss.mul h_exchange
+  · have h_gauss : D.HasAbsUpToNormPower γ 1
+        (-((D.t * (D.t + card (D.Y n) * 2) : ℕ) : ℤ)) :=
+      hasAbsUpToNormPower_of_norm_sq_mul_card_pow_eq_one (fun ϑ ↦ by
+        simpa only [card_fin] using (spec ϑ).1)
+    have h_exchange : D.HasAbsUpToNormPower (fun ϑ ↦ κ / c ϑ) 1 0 :=
+      ⟨‖κ‖ ^ 2 / C, by simp [hc_norm, div_pow]⟩
+    simpa only [mul_one, add_zero] using HasAbsUpToNormPower.mul h_gauss h_exchange
   · let R : Type := (triangleModulus false ϑ).ResidueRing
     have h_points :
         ∑ η : Matrix (D.GridIndex false 0 n) (D.GridIndex false 0 (n + 1)) R,
@@ -355,9 +362,12 @@ theorem exists_triangleLift_triangleReversedLift_comm {P : Parameters} (D : Data
                   (D.triangleLift false ϑ (i + 1) n y)⟫ := by
       -- the index types of the nodes unfold to the sum types of
       -- `SquareLaw.squareLawFourierFactor_spec`
-      simpa [triangleLift_eq_triangleDatumLift, fourierDatum_eq_matrixFourier] using!
+      simpa [triangleLift, fourierDatum] using!
         (spec ϑ).2 Ψ (h_law ϑ y (innerₛₗ ℂ x))
-    rw [D.triangleReversedLift_eq_sum false ϑ Φ₀, D.triangleReversedLift_eq_sum false ϑ Φ₁]
+    simp only [triangleReversedLift] at h_points ⊢
+    rw [modTransposedLift_eq_sum _ _ _ Φ₀ (D.fourierDatum false ϑ Ψ),
+      modTransposedLift_eq_sum _ _ _ Φ₁
+        (D.fourierDatum false ϑ (n := n + 1) (n' := n + 1 + 1) (nextDatum Ψ))]
     simpa [inner_sum, inner_smul_right] using h_points
 
 /-! ### Adjoints of descents and the triangle conditions -/
@@ -391,7 +401,8 @@ lemma leftPairSwapFactor_spec {P : Parameters} (D : Data P) (i n : ℕ) :
     let χ (ϑ : D.MFoldTwist) (j : ℕ) : AutChar D.E :=
       D.leftPairChar false ϑ i (D.GridIndex false 0 j)
     let τ := D.leftPairSwapFactor i n
-    D.HasAbsUpToSomeNormPower τ 1 ∧ (∀ ϑ : D.MFoldTwist, τ ϑ ≠ 0) ∧
+    D.HasAbsUpToNormPower τ 1 (-((card (D.GridIndex false 0 n) *
+      card (D.GridIndex false 0 (n + 1)) : ℕ) : ℤ)) ∧ (∀ ϑ : D.MFoldTwist, τ ϑ ≠ 0) ∧
       ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (Φ : D.EdgePoly false n (n + 1))
           (g : UnitaryGroups.G D.E (D.gridSigns false (i + 1) 0 n))
           (h : UnitaryGroups.G D.E (D.gridSigns false i 0 (n + 1))),
@@ -402,10 +413,10 @@ lemma leftPairSwapFactor_spec {P : Parameters} (D : Data P) (i n : ℕ) :
                 (g * (1, D.reversalScalar false ϑ n)) := by
   intro V W χ τ
   have h (ϑ : D.MFoldTwist) := kernelSwapFactor_spec (triangleModulus false ϑ) V W (χ ϑ n) (χ ϑ (n + 1))
-  exact ⟨.of_norm_sq_mul_card_pow_eq_one (fun ϑ ↦ (h ϑ).1),
+  exact ⟨hasAbsUpToNormPower_of_norm_sq_mul_card_pow_eq_one (fun ϑ ↦ (h ϑ).1),
     fun ϑ ↦ by simpa [τ, leftPairSwapFactor, V, W, χ] using left_ne_zero_of_mul_eq_one (h ϑ).1,
     fun ϑ Ψ Φ g h' ↦ by
-      rw [fourierDatum_eq_matrixFourier]
+      rw [fourierDatum]
       exact (h ϑ).2 Ψ Φ g h'⟩
 
 /-- In the triangle `z = false` (the twisted one), let `Φ` make an edge along the left pair from
@@ -418,7 +429,9 @@ norm of the modulus Q of the twist `ϑ`. -/
 lemma exists_inner_triangleTransposedLift_eq {P : Parameters} (D : Data P) {i n : ℕ}
     {Φ : D.EdgePoly false n (n + 1)} {Φ' : D.EdgePoly false (n + 1) n}
     (hΦ : D.IsLeftPair false i n Φ) (hΦ' : D.IsReversedPair false i n Φ') :
-    ∃ c : D.MFoldTwist → ℂ, D.HasAbsUpToSomeNormPower c 1 ∧
+    ∃ c : D.MFoldTwist → ℂ,
+      D.HasAbsUpToNormPower c 1 (-((card (D.GridIndex false 0 n) *
+        card (D.GridIndex false 0 (n + 1)) : ℕ) : ℤ)) ∧
       ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (x : D.TriangleForm false i (n + 1))
           (y : D.TriangleForm false (i + 1) n),
         ⟪D.triangleTransposedLift false ϑ i n Φ Ψ x, y⟫ =
@@ -432,8 +445,10 @@ lemma exists_inner_triangleTransposedLift_eq {P : Parameters} (D : Data P) {i n 
   obtain ⟨α, hα⟩ := hΦ'.exists_lift_eq_realConv Q
   let κ := star (realConvPeterssonFactor (D.triangleKernel false (i + 1) n true) α)
   have hκ := hΦ'.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv Q hα
-  refine ⟨turn * fun _ ↦ conj κ, by simpa using h_turn_modulus.mul (.const (conj κ)),
-    fun ϑ Ψ x y ↦ ?_⟩
+  have h_constant : D.HasAbsUpToNormPower (fun _ ↦ conj κ) 1 0 :=
+    ⟨‖conj κ‖ ^ 2, by simp⟩
+  refine ⟨turn * fun _ ↦ conj κ, ?_, fun ϑ Ψ x y ↦ ?_⟩
+  · simpa only [mul_one, add_zero] using HasAbsUpToNormPower.mul h_turn_modulus h_constant
   let u : Gf D.E (D.GridIndex false 0 n) := D.reversalScalar false ϑ n
   let y' : D.TriangleForm false (i + 1) n := D.triangleRep false (i + 1) n u⁻¹ y
   -- `L` is the lift of the conjugate of `x` along the reversed pair
@@ -445,7 +460,7 @@ lemma exists_inner_triangleTransposedLift_eq {P : Parameters} (D : Data P) {i n 
     (star x.val)
   have h_conj (g : UnitaryGroups.G D.E (D.gridSigns false (i + 1) 0 n)) :
       conj ((D.triangleTransposedLift false ϑ i n Φ Ψ x).val g) = turn ϑ * L (g * (1, u)) := by
-    rw [triangleTransposedLift_eq_modTransposedLift]
+    rw [triangleTransposedLift]
     refine (congrArg conj (hΦ.modTransposedLift_apply _ _ ϑ Ψ x g)).trans ?_
     simp [L, Q, u, turn, lift_modDatum_apply, ← integral_conj, h_turn, mul_assoc, integral_const_mul]
   have h_trade : (D.gridSpace (i + 1) false 0 n).petersson y'.val (star L) =
@@ -470,7 +485,9 @@ constant times a fixed power of the norm of the modulus Q of the twist `ϑ`. -/
 lemma exists_inner_triangleReversedLift_eq {P : Parameters} (D : Data P) {i n : ℕ}
     {Φ : D.EdgePoly false n (n + 1)} {Φ' : D.EdgePoly false (n + 1) n}
     (hΦ : D.IsLeftPair false i n Φ) (hΦ' : D.IsReversedPair false i n Φ') :
-    ∃ c : D.MFoldTwist → ℂ, D.HasAbsUpToSomeNormPower c 1 ∧
+    ∃ c : D.MFoldTwist → ℂ,
+      D.HasAbsUpToNormPower c 1 ((card (D.GridIndex false 0 n) *
+        card (D.GridIndex false 0 (n + 1)) : ℕ) : ℤ) ∧
       ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1)) (x : D.TriangleForm false i (n + 1))
           (y : D.TriangleForm false (i + 1) n),
         ⟪x, D.triangleReversedLift false ϑ i n Φ' (D.fourierDatum false ϑ Ψ)
@@ -486,8 +503,16 @@ lemma exists_inner_triangleReversedLift_eq {P : Parameters} (D : Data P) {i n : 
   obtain ⟨α, hα⟩ := hΦ.exists_lift_eq_realConv Q
   let κ := star (realConvPeterssonFactor (D.triangleKernel false i (n + 1) true) α)
   have hκ := hΦ.petersson_lift_eq_mul_inner_modTransposedLift_of_realConv Q hα
-  refine ⟨turn⁻¹ * fun _ ↦ κ, by simpa using h_turn_modulus.inv.mul (.const κ),
-    fun ϑ Ψ x y ↦ ?_⟩
+  have h_inverse : D.HasAbsUpToNormPower turn⁻¹ 1
+      ((card (D.GridIndex false 0 n) * card (D.GridIndex false 0 (n + 1)) : ℕ) : ℤ) := by
+    obtain ⟨C, hC⟩ := h_turn_modulus
+    refine ⟨C⁻¹, fun t ↦ ?_⟩
+    simp [turn, hC, _root_.zpow_neg]
+    rw [mul_comm]
+  have h_constant : D.HasAbsUpToNormPower (fun _ ↦ κ) 1 0 :=
+    ⟨‖κ‖ ^ 2, by simp⟩
+  refine ⟨turn⁻¹ * fun _ ↦ κ, ?_, fun ϑ Ψ x y ↦ ?_⟩
+  · simpa only [mul_one, add_zero] using HasAbsUpToNormPower.mul h_inverse h_constant
   let A : D.TriangleForm false i (n + 1) :=
     D.triangleReversedLift false ϑ i n Φ' (D.fourierDatum false ϑ Ψ)
     (D.triangleRep false (i + 1) n (D.reversalScalar false ϑ n)⁻¹ y)
@@ -577,13 +602,13 @@ image of `x` under the adjoint of `triangleLift` from `(i, n + 1)` to `(i, n + 2
 transposed lift of `x` with `nextDatum Ψ`, the extension of the datum `Ψ` to the next column, and
 pair it with the lift of a test vector `y` from `(i + 1, n)` to `(i + 1, n + 1)`. The inner product
 of the transposed lift of `x'` with `Ψ` against `y` is `κ ϑ` times that pairing, where `‖κ ϑ‖²` is a
-constant times a fixed power of the modulus norm of the twist `ϑ` (`HasAbsUpToSomeNormPower κ 1`).
+constant times the modulus norm of the twist `ϑ` to the power `t ^ 2`.
 The proof uses `reversedTrianglePair`. -/
 theorem exists_triangleTransposedLift_adjoint_comm {P : Parameters} (D : Data P) {i n : ℕ}
     (h_lt : i + (n + 1) < D.m) {Φ₀ : D.EdgePoly false n (n + 1)}
     {Φ₁ : D.EdgePoly false (n + 1) (n + 1 + 1)} (h_pair₀ : D.IsLeftPair false i n Φ₀)
     (h_pair₁ : D.IsLeftPair false i (n + 1) Φ₁) :
-    ∃ κ : D.MFoldTwist → ℂ, D.HasAbsUpToSomeNormPower κ 1 ∧
+    ∃ κ : D.MFoldTwist → ℂ, D.HasAbsUpToNormPower κ 1 ((D.t : ℤ) ^ 2) ∧
       ∀ (ϑ : D.MFoldTwist) (Ψ : D.EdgeDatum false ϑ n (n + 1))
           (x : D.TriangleForm false i (n + 1 + 1)) (x' : D.TriangleForm false i (n + 1)),
         (∀ y : D.TriangleForm false i (n + 1), ⟪D.triangleLift false ϑ i (n + 1) y, x⟫ = ⟪y, x'⟫) →
@@ -603,10 +628,20 @@ theorem exists_triangleTransposedLift_adjoint_comm {P : Parameters} (D : Data P)
     D.triangleReversalFactor_spec (i := i + 1) (n := n) false ϑ (by lia)
   have hη (ϑ : D.MFoldTwist) : ‖η ϑ‖ = 1 := (h_reversal ϑ).1
   have h_shift (ϑ : D.MFoldTwist) := (h_reversal ϑ).2
-  have hη' : D.HasAbsUpToSomeNormPower η 1 := ⟨0, 1, by simp [hη]⟩
+  have hη' : D.HasAbsUpToNormPower η 1 0 := ⟨1, by simp [hη]⟩
   let κ := c₀ * γ * η * c₁
   refine ⟨κ, ?_, fun ϑ Ψ x x' h_adj y ↦ ?_⟩
-  · simpa [κ] using ((hc₀.mul hγ).mul hη').mul hc₁
+  · have h_product := HasAbsUpToNormPower.mul
+      (HasAbsUpToNormPower.mul (HasAbsUpToNormPower.mul hc₀ hγ) hη') hc₁
+    have h_exponent :
+        -((card (D.GridIndex false 0 n) * card (D.GridIndex false 0 (n + 1)) : ℕ) : ℤ) +
+          -((D.t * (D.t + card (D.Y n) * 2) : ℕ) : ℤ) + 0 +
+          ((card (D.GridIndex false 0 (n + 1)) * card (D.GridIndex false 0 (n + 1 + 1)) : ℕ) : ℤ) =
+            (D.t : ℤ) ^ 2 := by
+      simp only [card_gridIndex, Bool.toNat_false, add_zero, zero_mul, Nat.sub_zero,
+        Data.Y, BlockIndex.card, card_fin, D.card_rowIndex, Nat.cast_add, Nat.cast_mul]
+      ring
+    simpa only [κ, mul_one, h_exponent] using h_product
   let A₀ : D.TriangleForm false (i + 1) n →ₗ[ℂ] D.TriangleForm false i (n + 1) :=
     D.triangleReversedLift false ϑ i n Φ₀' (D.fourierDatum false ϑ Ψ)
   let A₁ : D.TriangleForm false (i + 1) (n + 1) →ₗ[ℂ] D.TriangleForm false i (n + 1 + 1) :=
@@ -639,17 +674,19 @@ properties. With the theta lifts `triangleLift` from `(i, n)` to `(i, n + 1)`, t
 `(0, 0)` fixed by the base level, they form a triangle `IsTriangle` of size `D.m`: each square
 commutes up to a constant, on the copies of the base forms the first lift is adjoint to the first
 descent, and their composite maps the copy in row `i` injectively to that in row `i + 1`. For
-`z = false` the squares satisfy `HasSquareModuli`: their constants have the moduli `quotientRatio`
-in the sense of `HasAbsUpToSomeNormPower`, and the descent of the adjoint image of a form under the
-upper lift is a multiple of the adjoint image of its descent under the lower lift, by a constant of
-modulus `1` in the sense of `HasAbsUpToSomeNormPower`.
+`z = false` the squares satisfy `HasSquareModuli`: their commutation constants have the moduli
+`quotientRatio` and their adjoint constants have modulus `1`, both with exponent `t ^ 2` in
+`HasAbsUpToNormPower`.
 The proof uses `leftTrianglePair`. -/
 theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
     ∃ d : D.MFoldTwist → ∀ i n : ℕ, D.TriangleForm z i (n + 1) →ₗ[ℂ] D.TriangleForm z (i + 1) n,
       IsTriangle D.m (D.triangleGLCard z) (D.triangleLift z) d (D.triangleEmbedding z) ∧
       (z = false →
-        HasSquareModuli D.m (D.triangleGLCard z) D.HasAbsUpToSomeNormPower D.quotientRatio
-          (D.triangleLift z) d) := by
+        HasSquareModuli D.m (D.triangleGLCard z)
+          (fun c (b : Multiplicative ℤ × (D.MFoldTwist → ℝ)) ↦
+            D.HasAbsUpToNormPower c b.2 b.1.toAdd)
+          (fun i k ↦ (Multiplicative.ofAdd ((D.t : ℤ) ^ 2), D.quotientRatio i k))
+          (Multiplicative.ofAdd ((D.t : ℤ) ^ 2), 1) (D.triangleLift z) d) := by
   -- The datum at `n = 0` makes the descent the adjoint of the lift; `nextDatum` gives the others.
   let Φ (i n : ℕ) : D.EdgePoly z n (n + 1) :=
     D.leftTrianglePair z i n
@@ -678,7 +715,8 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
   -- the first commutation relation
   have h_square (i n : ℕ) (h : i + (n + 1) < D.m) : ∃ β : D.MFoldTwist → ℂ,
       SquareCommutes (D.triangleGLCard z) (D.triangleLift z) d i n β ∧
-      (z = false → D.HasAbsUpToSomeNormPower β (D.quotientRatio (i + 1) (i + 1 + n + 1))) := by
+      (z = false → D.HasAbsUpToNormPower β (D.quotientRatio (i + 1) (i + 1 + n + 1))
+        (((D.quotientPair ⟨n + 1, n.succ_pos, by omega⟩).z : ℤ) ^ 2)) := by
     obtain ⟨β, h_comm, hβ⟩ :=
       D.exists_triangleLift_triangleTransposedLift_comm z h (h_left_pair i n h.le)
         (h_left_pair i (n + 1) h)
@@ -712,7 +750,8 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
   · obtain ⟨-, h_inj⟩ := h_base i h ϑ y 0 (by rw [hy, map_zero])
     exact h_inj rfl
   · rintro rfl
-    refine ⟨.one, .mul, fun i n h ↦ ?_, fun i n h ↦ ?_⟩
+    refine ⟨⟨1, by simp⟩, fun hc hc' ↦ HasAbsUpToNormPower.mul hc hc',
+      fun i n h ↦ ?_, fun i n h ↦ ?_⟩
     · obtain ⟨β, h_comm, hβ⟩ := h_square i n h
       exact ⟨β, hβ rfl, h_comm⟩
     · -- the second commutation relation
@@ -846,7 +885,8 @@ lemma lowerChainUpTo_eq_weightedChain {P : Parameters} (D : Data P) (ϑ : D.MFol
     (n : ℕ) (v : D.PrincipalForm (D.spaceY 0)) :
     D.lowerChainUpTo ϑ n v =
       weightedChain (D.triangleGLCard false) (D.triangleLift false) ϑ 0 n v.val := by
-  simp +unfoldPartialApp [liftY, lowerChainUpTo, ← triangleGLCard_false_eq_stdLevelIndex]
+  simp +unfoldPartialApp [liftY, ThetaLift.formLiftWithLevelIndex, lowerChainUpTo,
+    ← triangleGLCard_false_eq_stdLevelIndex]
   rfl
 
 /-- Let m = `D.m` be the number of lifts of the data `D`, let ϑ be an m-fold twist, and let x, y be

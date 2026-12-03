@@ -23,6 +23,7 @@ public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Squar
 public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import New.YoungDiagram.Grids.Parameters
+public import KeyTheorems.PoincareMap.RealPlace.Basic.VolumeBounds
 public import KeyTheorems.PoincareMap.RealPlace.CutTailBound
 public import KeyTheorems.PoincareMap.RealPlace.SchurBound
 public import KeyTheorems.PoincareMap.RealPlace.SchurCoordinates
@@ -111,78 +112,6 @@ noncomputable instance unitarySignFrameY : UnitarySignFrame D.shape (D.signsY 0 
       lia
     mem_unitary := ⟨hp.2 rfl, Units.inv_mul _⟩ }
 
-/-- If the parameter `D.paramW v` of the discrete series at the place `v` has entries of size at
-most `3 a`, then Weyl's dimension polynomial at it is at most `b ^ (2 r ^ 2)`, where `a` and `b` are
-the size parameters of D and `r` is the number of its row indices. -/
-lemma weylDimensionPoly_paramW_le (v : D.Φ)
-    (h_abs : ∀ i : D.RowIndex, |D.paramW v i| ≤ ↑(3 * D.a)) :
-    weylDimensionPoly (D.paramW v) ≤ D.b ^ (2 * D.r ^ 2) := by
-  -- Each of the at most `r ^ 2` halved differences is at most `3 a ≤ b ^ 2`, and the denominator is
-  -- at least one.
-  have hb : 1 ≤ D.b ^ 2 := one_le_pow₀ D.le_of_hasLogBound
-  have h_factor (i j : D.RowIndex) : |(D.paramW v i - D.paramW v j : ℝ) / 2| ≤ D.b ^ 2 := by
-    rify at h_abs
-    grw [abs_div, abs_sub, h_abs, h_abs, abs_two, add_self_div_two]
-    exact D.le_of_hasLogBound
-  have h_denom : (1 : ℝ) ≤ ∏ i ∈ Finset.range (Fintype.card D.RowIndex), ↑i.factorial :=
-    Finset.one_le_prod₀ fun i _ ↦ mod_cast i.factorial_pos
-  calc weylDimensionPoly (D.paramW v)
-      ≤ ∏ i, ∏ j with D.paramW v j < D.paramW v i, |(D.paramW v i - D.paramW v j : ℝ) / 2| := by
-        grw [weylDimensionPoly, le_abs_self (∏ _, _), ← h_denom, div_one]
-        simp only [abs_prod, le_refl]
-    _ ≤ ∏ _ : D.RowIndex, (D.b ^ 2) ^ D.r := by
-        gcongr with i
-        grw [h_factor, prod_const, card_filter_le, card_univ, card_rowIndex]
-    _ = D.b ^ (2 * D.r ^ 2) := by
-        rw [prod_const, card_univ, card_rowIndex, ← pow_mul, ← pow_mul, ← sq]
-
-/-- The quotient of the volumes of U(k) and U(r) is at most `(b ^ r) ^ r`, where `k` and `r` are the
-rank of X₀ and the number of row indices of D, and `b` is its size parameter. -/
-lemma volU_div_volU_le : volU D.k / volU D.r ≤ (D.b ^ D.r) ^ D.r := by
-  -- The quotient is a product of `r - k` numbers `i! / (2 π ^ (i + 1)) ≤ b ^ r`.
-  have h_factor (i : ℕ) (hi : i < D.r) : (sphereDensity (i + 1) 1)⁻¹ ≤ D.b ^ D.r := by
-    calc (sphereDensity (i + 1) 1)⁻¹ = i.factorial / (2 * Real.pi ^ (i + 1)) := by
-          simp [sphereDensity, div_eq_mul_inv]
-      _ ≤ (D.r : ℝ) ^ D.r := by
-          grw [← show 1 ≤ 2 * Real.pi ^ (i + 1) by bound [Real.two_le_pi], div_one,
-            Nat.factorial_le hi.le, Nat.factorial_le_pow, Nat.cast_pow]
-      _ ≤ D.b ^ D.r := pow_le_pow_left₀ D.r.cast_nonneg D.le_of_hasLogBound _
-  calc volU D.k / volU D.r = ∏ i ∈ Ico D.k D.r, (sphereDensity (i + 1) 1)⁻¹ := by
-        rw [volU.eq_1 D.r, ← prod_range_mul_prod_Ico _ D.k_le_r, ← volU, prod_inv_distrib,
-          div_mul_cancel_left₀ (volU_pos _).ne']
-    _ ≤ ∏ _ ∈ Ico D.k D.r, D.b ^ D.r := by
-        gcongr with i hi
-        exact h_factor i (mem_Ico.1 hi).2
-    _ ≤ (D.b ^ D.r) ^ D.r := by
-        grw [prod_const, Nat.card_Ico, tsub_le_self]
-        exact one_le_pow₀ D.le_of_hasLogBound
-
-/-- The constant `scaledVolumeRatio` of the local bounds for the shape of D is at most
-`b ^ (2 r ^ 2)`, where `b` is the size parameter of D and `r` the number of its row indices. -/
-lemma scaledVolumeRatio_le : D.shape.scaledVolumeRatio ≤ D.b ^ (2 * D.r ^ 2) := by
-  have hb : 1 ≤ D.b := D.le_of_hasLogBound
-  have h_pi : Real.pi ≤ D.b := D.le_of_hasLogBound
-  have h_mul : (2 * D.shape.ϱ + 1) * D.k ≤ D.r ^ 2 := D.nat_le_of_hasLogBound
-  grw [Shape.scaledVolumeRatio, show D.shape.k = D.k from D.card_X₀,
-    show D.shape.r = D.r from D.card_rowIndex, D.volU_div_volU_le, h_pi, h_mul]
-  exact le_of_eq (by ring)
-
-/-- If every entry `D.paramW v i` has absolute value at most `3 * D.a`, then Weyl's dimension
-polynomial at `D.paramW v`, times the constant `D.shape.scaledVolumeRatio` of the local bounds, is
-at most `D.b ^ (4 r ^ 2)`, where `r = D.shape.r` is the rank of G₁. -/
-lemma weylDimensionPoly_mul_scaledVolumeRatio_le (v : D.Φ)
-    (h_abs : ∀ i : D.RowIndex, |D.paramW v i| ≤ ↑(3 * D.a)) :
-    weylDimensionPoly (D.paramW v) * D.shape.scaledVolumeRatio ≤ D.b ^ (4 * D.shape.r ^ 2) := by
-  have h_nonneg : 0 ≤ D.shape.scaledVolumeRatio :=
-    mul_nonneg (div_pos (volU_pos _) (volU_pos _)).le (by positivity)
-  grw [D.weylDimensionPoly_paramW_le v h_abs, D.scaledVolumeRatio_le,
-    show D.shape.r = D.r from D.card_rowIndex, ← pow_add]
-  exact le_of_eq (by ring)
-
-/-- The index of the largest entry of the Harish-Chandra parameter. -/
-def lowestKTypeIndex {u : D.shape.κ → ℤ} (hu : u.Injective) : D.shape.κ :=
-  (decreasingPositionEquiv hu).symm ⟨0, card_pos⟩
-
 /-- Let `u ()`, indexed by the basis `D.shape.κ` of X₀, list twice the Harish-Chandra parameter of
 the weight on the compact group U(X₀) that has `D.columnCount v h` columns of height `h` for each
 `h` below the rank. Then the highest weight `lowestKType` attached to `u ()` is `D.columnCount v 1`
@@ -192,10 +121,10 @@ at one index `i` and `0` at the others, and the entries of `u ()` have absolute 
 lemma lowestKTypeIndex_spec (v : D.Φ) {u : Unit → D.shape.κ → ℤ}
     (hu : IsHCParam (fun _ : Unit ↦ D.columnCount v) 0 u) :
     (∀ j : D.shape.κ, (toHCParam 1 (u ())).lowestKType j =
-      ↑(if j = D.lowestKTypeIndex (hu.injective ()) then D.columnCount v 1 else 0 : ℕ)) ∧
+      ↑(if j = lowestKTypeIndex D.shape (hu.injective ()) then D.columnCount v 1 else 0 : ℕ)) ∧
     ∀ j : D.shape.κ, |u () j| ≤ ↑(3 * D.a) := by
   have h_card : card D.shape.κ = D.k := D.card_X₀
-  let i := D.lowestKTypeIndex (hu.injective ())
+  let i := lowestKTypeIndex D.shape (hu.injective ())
   have hi : decreasingPosition (u ()) i = 0 := by
     rw [(decreasingPositionEquiv_spec (hu.injective ()) i).1]
     simp [i, lowestKTypeIndex]
@@ -215,76 +144,12 @@ lemma lowestKTypeIndex_spec (v : D.Φ) {u : Unit → D.shape.κ → ℤ}
     rw [hu.eq_hcParameter () j, hcParameter, diagramWeight_apply, h_column, Pi.zero_apply]
     grind [columnCount, decreasingPosition]
 
-/-- The size inequalities `Floors.RealPlaceSizes`, under which cut Bessel functions have local
-bounds, hold for `D.shape` with box radius `b ^ (6 n + 2)`, exponent `k - (3 n + 6)` and base
-`b = D.b`. Here `D.shape` describes the hermitian space Y₀, the sum of some hyperbolic planes, a
-space X₀ and a line; `n = D.shape.n` is the number of planes plus one and `k = D.shape.k` is the
-rank of X₀. -/
-lemma realPlaceSizes : Floors.RealPlaceSizes D.shape (D.b ^ (6 * D.shape.n + 2))
-    (D.shape.k - (3 * D.shape.n + 6)) D.b := by
-  have h_card : D.shape.k = D.k := D.card_X₀
-  have h_room : 10 ^ 9 * D.shape.n ^ 3 + (3 * D.shape.n + 6) < D.shape.k :=
-    h_card.ge.trans_lt' D.nat_lt_of_hasLogBound
-  exact {
-    rho_eq := rfl, k_eq := by omega, mul_cube_lt_s := by omega
-    eight_mul_r_le_rho := D.le_of_hasLogBound.trans (le_self_pow₀ D.le_of_hasLogBound nofun)
-    pow_seven_le_k := h_card.ge.trans' D.nat_le_of_hasLogBound
-    ten_pow_le_varrho := D.nat_le_of_hasLogBound
-    two_le_b := D.le_of_hasLogBound }
-
-/-- An inequality of exponents of `b = D.b`, where `r` and `k` are the ranks of G₁ and U(X₀): the
-loss `3 * (20 * (r + k) ^ 2)` in the lower bound for the period and the further `99 r ^ 2` allowed
-for cutting the Bessel function add up to at most `400 r ^ 2`. -/
-lemma exponent_add_le_mul_sq_r :
-    3 * (20 * (D.shape.r + D.shape.k) ^ 2) + 99 * D.shape.r ^ 2 ≤ 400 * D.shape.r ^ 2 := by
-  have hk : D.shape.k ≤ D.shape.r := D.card_X₀.trans_le (D.k_le_r.trans D.card_rowIndex.ge)
-  nlinarith
-
-/-- The ranks `r` of G₁ and `k` of U(X₀) and the bound `3 a` on the entries of the parameters
-`D.paramW v` add up to at most `b ^ 3`, where `a` and `b` are the size parameters of D. -/
-lemma rank_add_le_cube : D.shape.r + D.shape.k + (3 * D.a : ℕ) ≤ D.b ^ 3 := by
-  have h_card : D.shape.k = D.k := D.card_X₀
-  rw [h_card]
-  exact D.le_of_hasLogBound
-
-/-- For the ranks `r` of G₁ and `k` of U(X₀) and the size parameter `b` of D, the number `r ^ 7`,
-which bounds from below the gaps of the Harish-Chandra parameters at the real places, is at least
-`10 ^ 30` times the cube of `(r + k) ^ 2 log (b ^ 3)`. -/
-lemma rank_sq_mul_log_le :
-    10 ^ 30 * ((D.shape.r + D.shape.k) ^ 2 * (D.b ^ 3).log) ^ 3 ≤ (D.r ^ 7 : ℕ) := by
-  have h_card : D.shape.k = D.k := D.card_X₀
-  rw [h_card]
-  exact D.le_of_hasLogBound
-
-/-- The lowest K-type parameter on the target of the Bessel representation at `v`. -/
-noncomputable def besselValueParameter (v : D.Φ) : Unit → D.shape.κ → ℤ :=
-  fun w i ↦ hcParameter (fun _ : Unit ↦ D.columnCount v) 0 (Fintype.card D.shape.κ) w
-    (Fintype.equivFin D.shape.κ i)
-
-lemma besselValueParameter_spec (v : D.Φ) :
-    IsHCParam (fun _ : Unit ↦ D.columnCount v) 0 (D.besselValueParameter v) :=
-  isHCParam_hcParameter D.shape.κ _ 0
-
-lemma besselValueVector_norm (v : D.Φ) :
-    ‖unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v)
-      (D.besselValueParameter v)‖ = 1 := by
-  have h_coef := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.2
-  have h_sq := congrArg norm (h_coef 1)
-  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (by simpa using h_sq)
-
-lemma besselParameter_gap (v : D.Φ) :
-    (toHCParam (n := D.shape.BesselIndex) (D.signsY 0 ·) (D.paramW v)).HasLargeGap (D.r ^ 7) := by
-  let ε : D.shape.BesselIndex → ℤˣ := (D.signsY 0 ·)
-  let l : HCParam ε := toHCParam ε (D.paramW v)
-  change l.HasLargeGap (D.r ^ 7)
-  exact (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
-
 /-- The real point at which the normalized Bessel average is formed. -/
 noncomputable def besselAveragePoint (v : D.Φ) : D.shape.G₁ :=
-  let hu := D.besselValueParameter_spec v
-  let i := D.lowestKTypeIndex (hu.injective ())
+  let hu := besselValueParameter_spec D.shape (D.columnCount v)
+  let i := lowestKTypeIndex D.shape (hu.injective ())
   (D.steepNumbering_spec false v).stationaryBesselPoint (.swap (.inr ()) i)
-    (u := toHCParam 1 (D.besselValueParameter v ())) (a := D.columnCount v 1)
+    (u := toHCParam 1 (besselValueParameter D.shape (D.columnCount v) ())) (a := D.columnCount v 1)
     (ha := by simpa using (D.lowestKTypeIndex_spec v hu).1)
     (hB := D.le_of_hasLogBound)
 
@@ -294,7 +159,7 @@ lemma besselAveragePoint_spec (v : D.Φ) :
     let l : HCParam ε := toHCParam ε (D.paramW v)
     let rep := unitarySchurRep (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v)
     let e := unitarySchurVector (𝔰 := D.shape) (fun _ : Unit ↦ D.columnCount v)
-      (D.besselValueParameter v)
+      (besselValueParameter D.shape (D.columnCount v))
     let x := D.besselAveragePoint v
     besselLength x ≤ D.b ^ (5 * D.shape.n) ∧
       besselBallVolume (ε := ε) x ≤
@@ -302,23 +167,32 @@ lemma besselAveragePoint_spec (v : D.Φ) :
           ∫⁻ y : D.shape.G₁, ‖besselAverage l rep x e y‖ₑ ^ 2 ∂besselQuotMeasure) := by
   let ε : D.shape.BesselIndex → ℤˣ := (D.signsY 0 ·)
   let frame : SignFrame D.shape.J₁ ε := D.unitarySignFrameY.toSignFrame
-  let hu := D.besselValueParameter_spec v
-  let i := D.lowestKTypeIndex (hu.injective ())
+  let hu := besselValueParameter_spec D.shape (D.columnCount v)
+  let i := lowestKTypeIndex D.shape (hu.injective ())
   obtain ⟨h_weight, h_abs_u⟩ := D.lowestKTypeIndex_spec v hu
-  have hu_gap : (toHCParam 1 (D.besselValueParameter v ())).HasLargeGap (D.r ^ 7) :=
+  have hu_gap : (toHCParam 1 (besselValueParameter D.shape (D.columnCount v) ())).HasLargeGap (D.r ^ 7) :=
     hu.hasGap () _
+  let l : HCParam ε := toHCParam ε (D.paramW v)
+  have h_gap : l.HasLargeGap (D.r ^ 7) :=
+    (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
+  have h_card : D.shape.k = D.k := D.card_X₀
   obtain ⟨hx, h_period⟩ := (D.steepNumbering_spec false v).stationaryBesselPoint_spec
+    (β := D.b ^ 3)
     (.swap (.inr ()) i) (ha := by simpa using h_weight) (hB := D.le_of_hasLogBound)
     (hb := D.liftWeight_add_columnCount_le v) (hb_rank := D.le_of_hasLogBound)
-    (hl := D.besselParameter_gap v) (hu := hu_gap) (hL := D.abs_paramW_le v)
-    (hK := h_abs_u) (hβ := D.le_of_hasLogBound) (h_rank := D.rank_add_le_cube)
-    (h_excess := D.rank_sq_mul_log_le)
+    (hl := h_gap) (hu := hu_gap) (hL := D.abs_paramW_le v)
+    (hK := h_abs_u) (hβ := D.le_of_hasLogBound) (h_rank := by
+      rw [h_card]
+      exact D.le_of_hasLogBound)
+    (h_excess := by
+      rw [h_card]
+      exact D.le_of_hasLogBound)
   obtain ⟨_, _, h_cont, h_coef⟩ := unitarySchurRep_spec (𝔰 := D.shape) hu
   dsimp only
   refine ⟨hx, ?_⟩
   rw [pow_mul]
   exact besselBallVolume_le_of_period (D.besselAveragePoint v) h_cont
-    (D.besselParameter_gap v) (by positivity) h_coef h_period
+    h_gap (by positivity) h_coef h_period
 
 -- Keeps definitional checks from unfolding the finite sums.
 /-- The Bessel system at the real place `v`, formed from the normalized average at the stationary
@@ -329,14 +203,14 @@ noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
   letI : SignFrame D.shape.J₁ ε := D.unitarySignFrameY.toSignFrame
   let l : HCParam ε := toHCParam ε (D.paramW v)
   let h_abs := D.abs_paramW_le v
-  let h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
+  let h_gap : l.HasLargeGap (D.r ^ 7) := (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
   let h_deg_pos : 0 < l.formalDegree := formalDegree_pos h_gap
   let weight (_ : Unit) := D.columnCount v
   let rep := unitarySchurRep (𝔰 := D.shape) weight
-  let h_rep := unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)
+  let h_rep := unitarySchurRep_spec (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))
   let h_irred := h_rep.2.1
   let h_cont := h_rep.2.2.1
-  let he := D.besselValueVector_norm v
+  let he := unitarySchurVector_norm (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))
   let x := D.besselAveragePoint v
   let h_point := D.besselAveragePoint_spec v
   let hx := h_point.1
@@ -345,7 +219,9 @@ noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
   let F := normalizedBesselAverage x h_cont he h_gap
   let h_norm := normalizedBesselAverage_spec h_gap h_abs D.f h_cont he h_volume hx
     (hb_large := D.le_of_hasLogBound) (hr := D.nat_le_of_hasLogBound)
-    (hm := D.exponent_add_le_mul_sq_r) (hL_le := D.le_of_hasLogBound) (hf := D.nat_le_of_hasLogBound)
+    (hm := by
+      have hk : D.shape.k ≤ D.shape.r := D.card_X₀.trans_le (D.k_le_r.trans D.card_rowIndex.ge)
+      nlinarith) (hL_le := D.le_of_hasLogBound) (hf := D.nat_le_of_hasLogBound)
   let hF_fix := h_norm.1
   let h_tail := h_norm.2
   let hF : IsBesselFunction rep F := h_tail.isBesselFunction .full
@@ -356,7 +232,12 @@ noncomputable def besselSystem (v : D.Φ) : BesselSystem D.shape D.b D.f :=
     rw [← hF_norm]
     exact hF.hasSchurBound_of_convolve_eq h_gap h_abs h_tail.integrable P hF_fix
       (D.le_of_hasLogBound.trans hP)
-  let J := Floors.cutBesselLocalCorrelation (F := besselCut D.b F) ⟨h_tail, D.realPlaceSizes, h_irred⟩
+  have h_card : D.shape.k = D.k := D.card_X₀
+  let h_sizes :=
+    Floors.RealPlaceSizes.of_rank_bounds D.shape (b := D.b) D.le_of_hasLogBound
+      (by rw [h_card]; exact D.nat_lt_of_hasLogBound)
+      (h_card.ge.trans' D.nat_le_of_hasLogBound) D.nat_le_of_hasLogBound D.le_of_hasLogBound
+  let J := Floors.cutBesselLocalCorrelation (F := besselCut D.b F) ⟨h_tail, h_sizes, h_irred⟩
   { Index := I, besselFn := FullOrCut.select F (besselCut D.b F),
     deg := l.formalDegree, deg_pos := h_deg_pos, rep := rep, isCutPair := h_tail,
     irreducible := h_irred, hasSchurBound := h_schur, eight_mul_rank_le := D.le_of_hasLogBound,
@@ -373,10 +254,10 @@ lemma besselSystem_spec (v : D.Φ) :
   let frame : SignFrame D.shape.J₁ ε := D.unitarySignFrameY.toSignFrame
   let l : HCParam ε := toHCParam ε (D.paramW v)
   let rep := unitarySchurRep (𝔰 := D.shape) weight
-  let e := unitarySchurVector (𝔰 := D.shape) weight (D.besselValueParameter v)
-  let he := D.besselValueVector_norm v
-  have h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
-  obtain ⟨hC, -, h_cont, -⟩ := unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)
+  let e := unitarySchurVector (𝔰 := D.shape) weight (besselValueParameter D.shape (D.columnCount v))
+  let he := unitarySchurVector_norm (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))
+  have h_gap : l.HasLargeGap (D.r ^ 7) := (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
+  obtain ⟨hC, -, h_cont, -⟩ := unitarySchurRep_spec (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))
   have h_deg : l.formalDegree = weylDimensionPoly (D.paramW v) :=
     (Orbital.harish_chandra_degree_and_orbital (h_gap.mono D.nat_le_of_hasLogBound)).1
   have hF_fix := convolve_normalizedBesselAverage (x := x) h_cont he h_gap
@@ -399,11 +280,11 @@ lemma besselSystem_hasLocalBounds (v : D.Φ) :
   let ε : D.shape.BesselIndex → ℤˣ := (D.signsY 0 ·)
   let : SignFrame D.shape.J₁ ε := D.unitarySignFrameY.toSignFrame
   let l : HCParam ε := toHCParam ε (D.paramW v)
-  have h_gap : l.HasLargeGap (D.r ^ 7) := D.besselParameter_gap v
+  have h_gap : l.HasLargeGap (D.r ^ 7) := (D.hasGap_signsY_paramW v).mono D.nat_le_of_hasLogBound
   have h_abs := D.abs_paramW_le v
-  let h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (D.besselValueParameter_spec v)).2.2.1
+  let h_cont := (unitarySchurRep_spec (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))).2.2.1
   have hF_fix := convolve_normalizedBesselAverage (x := D.besselAveragePoint v) h_cont
-    (D.besselValueVector_norm v) h_gap
+    (unitarySchurVector_norm (𝔰 := D.shape) (besselValueParameter_spec D.shape (D.columnCount v))) h_gap
   have h_coeff : ∫⁻ g : D.shape.G₁,
       ‖Floors.quotientPairing (B.besselFn .full) (B.besselFn .full) g‖ₑ ^ 2 =
         .ofReal B.deg⁻¹ * card B.Index ^ 2 := by
@@ -414,9 +295,24 @@ lemma besselSystem_hasLocalBounds (v : D.Φ) :
     calc B.deg * D.shape.scaledVolumeRatio
         = weylDimensionPoly (D.paramW v) * D.shape.scaledVolumeRatio := by
           rw [(D.besselSystem_spec v).deg_eq]
-      _ ≤ _ := D.weylDimensionPoly_mul_scaledVolumeRatio_le v h_abs
+      _ ≤ _ := by
+        have h_card : D.shape.r = D.r := D.card_rowIndex
+        have h_rank : (D.shape.r : ℝ) ≤ D.b := by
+          rw [h_card]
+          exact D.le_of_hasLogBound
+        have h_entries (i : D.shape.BesselIndex) : |(D.paramW v i : ℝ)| ≤ D.b ^ 2 := by
+          have hi := h_abs i
+          rify at hi
+          exact hi.trans D.le_of_hasLogBound
+        exact D.shape.weylDimensionPoly_mul_scaledVolumeRatio_le_pow (D.paramW v)
+          D.le_of_hasLogBound h_rank D.le_of_hasLogBound h_entries
+  have h_card : D.shape.k = D.k := D.card_X₀
+  have h_sizes :=
+    Floors.RealPlaceSizes.of_rank_bounds D.shape (b := D.b) D.le_of_hasLogBound
+      (by rw [h_card]; exact D.nat_lt_of_hasLogBound)
+      (h_card.ge.trans' D.nat_le_of_hasLogBound) D.nat_le_of_hasLogBound D.le_of_hasLogBound
   exact Floors.cutBesselLocalCorrelation_spec (F := B.besselFn .cut)
-    ⟨B.isCutPair, D.realPlaceSizes, B.irreducible⟩ B.deg_pos h_coeff.le h_const
+    ⟨B.isCutPair, h_sizes, B.irreducible⟩ B.deg_pos h_coeff.le h_const
     (fun _ ↦ formalDegree_mul_volume_ball_le h_gap h_abs D.le_of_hasLogBound D.le_of_hasLogBound)
     D.nat_le_of_hasLogBound
 
@@ -476,7 +372,7 @@ noncomputable def filling : BesselSeriesData D.E D.shape where
   N_prime := D.N_prime
   N_split w := by
     by_cases hw : w ∈ D.piNPlaces
-    · refine .inr ⟨D.isSplitLevel_piNPlaces.q_eq w hw, ?_⟩
+    · refine .inr ⟨(isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) D.N_modEq_one D.piN_mul_star).q_eq w hw, ?_⟩
       rw [D.isSplitSquarefree_piNIdele.v_apply,
         ite_eq_right (D.isSplitSquarefree_piNIdele.star_notMem w hw)]
     · exact .inl (by rw [D.isSplitSquarefree_piNIdele.v_apply, ite_eq_right hw])

@@ -92,12 +92,6 @@ abbrev projectedLevelSpace (χ : K →* A) (P : Module.End A (levelSpace π K χ
     (_hP : IsIdempotentElem P) : Submodule A (levelSpace π K χ) :=
   P.range
 
-/-- The type of vectors of level `K` and character `χ` fixed by `P`.
-The abbreviation inherits the instances of the carrier of `projectedLevelSpace`. -/
-abbrev ProjectedLevelForm (χ : K →* A) (P : Module.End A (levelSpace π K χ))
-    (hP : IsIdempotentElem P) : Type _ :=
-  ↥(projectedLevelSpace π K χ P hP)
-
 /-- A level vector `y` belongs to the image of the idempotent `P` exactly when `P y = y`. -/
 lemma mem_projectedLevelSpace_iff {χ : K →* A} {P : Module.End A (levelSpace π K χ)}
     (hP : IsIdempotentElem P) {y : ↥(levelSpace π K χ)} :

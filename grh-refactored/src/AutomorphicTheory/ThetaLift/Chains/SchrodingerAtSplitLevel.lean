@@ -52,13 +52,6 @@ lemma Seesaw.pairWeilFinite_scalarFin (a b : AutChar E) (ν ν' : unitary (𝔸f
   ext v x
   simp [pairWeil, h_onHom]
 
-open UnitaryGroups.Space in
-/-- The projection `V.projOn S` on the vacuum at the places of `S` and their conjugates, restricted
-to the finite part of the data space of `V`. -/
-abbrev _root_.UnitaryGroups.Space.vacuumProjFinPart {s : n → ℤˣ} (V : Space E n s) (S : Set (FinPlace E)) :
-    Module.End ℂ V.finitePart :=
-  (V.projOn S).toLinearMap.restrict fun _ ↦ projOn_mem_finitePart
-
 end ThetaLift
 namespace AutomorphicForm.IsSplitLevel
 open ThetaLift

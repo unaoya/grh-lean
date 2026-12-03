@@ -27,7 +27,8 @@ variable {I V : Type}
   {F : ℕ → ℕ → Type} [∀ i n : ℕ, NormedAddCommGroup (F i n)]
   [∀ i n : ℕ, InnerProductSpace ℂ (F i n)]
   [NormedAddCommGroup V] [InnerProductSpace ℂ V]
-  (m : ℕ) (w : I → ℕ → ℕ) (M : (I → ℂ) → (I → ℝ) → Prop) (L : ℕ → ℕ → I → ℝ)
+  {B : Type*} [CommMonoid B]
+  (m : ℕ) (w : I → ℕ → ℕ) (M : (I → ℂ) → B → Prop) (L : ℕ → ℕ → B) (A : B)
   (a : I → ∀ i n : ℕ, F i n →ₗ[ℂ] F i (n + 1))
   (d : I → ∀ i n : ℕ, F i (n + 1) →ₗ[ℂ] F (i + 1) n) (j : ∀ i : ℕ, V →ₗᵢ[ℂ] F i 0)
 
@@ -66,13 +67,13 @@ structure HasSquareModuli : Prop where
   /-- The constant `1` has modulus `1`. -/
   modulus_one : M 1 1
   /-- Moduli multiply. -/
-  modulus_mul {c c' : I → ℂ} {f f' : I → ℝ} (hc : M c f) (hc' : M c' f') : M (c * c') (f * f')
+  modulus_mul {c c' : I → ℂ} {f f' : B} (hc : M c f) (hc' : M c' f') : M (c * c') (f * f')
   /-- The square at `(i, n)`, for `i + n + 2 ≤ m`, commutes up to a scalar function of modulus
   `L (i + 1) (i + 1 + n + 1)`. -/
   exists_modulus_commutes (i n : ℕ) (h : i + (n + 1) < m) :
     ∃ β : I → ℂ, M β (L (i + 1) (i + 1 + n + 1)) ∧ SquareCommutes w a d i n β
-  /-- Each square, for `i + n + 2 ≤ m`, obeys the adjoint law with a constant of modulus `1`. -/
-  square_adjoint (i n : ℕ) (h : i + (n + 1) < m) : ∃ κ : I → ℂ, M κ 1 ∧ SquareAdjoint a d i n κ
+  /-- Each square, for `i + n + 2 ≤ m`, obeys the adjoint law with a constant of modulus `A`. -/
+  square_adjoint (i n : ℕ) (h : i + (n + 1) < m) : ∃ κ : I → ℂ, M κ A ∧ SquareAdjoint a d i n κ
 
 /-- The composite `F i 0 → F i n` of the first `n` arrows `a t i k` (`k < n`) of row `i`, each
 multiplied by its weight `w t k`. -/
@@ -102,7 +103,7 @@ def ChainAdjoint (i n : ℕ) (κ : I → ℂ) : Prop :=
     ⟪z, a t i n (weightedChain w a t i n (j i y))⟫ =
       κ t * ⟪d t i n z, weightedChain w a t (i + 1) n (j (i + 1) y)⟫
 
-variable {m w M L a d j}
+variable {m w M L A a d j}
 
 /-- Take weights `w t n`, arrows `a t i n : F i n → F i (n + 1)` along row `i` and maps
 `d t i n : F i (n + 1) → F (i + 1) n` down a row, all depending on a parameter `t`. Let `X i n` be
@@ -170,9 +171,9 @@ private lemma exists_squareFactorFamily {I : Type*} {n : ℕ} {R : ℕ → (I �
 
 /-- Adjoints along a row use the product of its individual square factors. -/
 lemma IsTriangle.chainAdjoint_spec (h_tri : IsTriangle m w a d j)
-    (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (hi : i + n < m) (c : ℕ → I → ℂ)
-    (hc : ∀ k < n, M (c k) 1 ∧ SquareAdjoint a d i k (c k)) :
-    M (chainSquareProduct c n) 1 ∧ ChainAdjoint w a d j i n (chainSquareProduct c n) := by
+    (h_moduli : HasSquareModuli m w M L A a d) (i n : ℕ) (hi : i + n < m) (c : ℕ → I → ℂ)
+    (hc : ∀ k < n, M (c k) A ∧ SquareAdjoint a d i k (c k)) :
+    M (chainSquareProduct c n) (A ^ n) ∧ ChainAdjoint w a d j i n (chainSquareProduct c n) := by
   induction n with
   | zero =>
     refine ⟨by simpa [chainSquareProduct] using h_moduli.modulus_one, fun t y z ↦ ?_⟩
@@ -180,7 +181,7 @@ lemma IsTriangle.chainAdjoint_spec (h_tri : IsTriangle m w a d j)
   | succ n ih =>
     obtain ⟨hm, h_chain⟩ := ih (by lia) (fun k hk ↦ hc k (Nat.lt_succ_of_lt hk))
     obtain ⟨hm', h_square⟩ := hc n (Nat.lt_succ_self n)
-    simp only [chainSquareProduct, prod_range_succ]
+    simp only [chainSquareProduct, prod_range_succ, pow_succ]
     exact ⟨by simpa [chainSquareProduct] using h_moduli.modulus_mul hm hm', h_chain.succ h_square⟩
 
 /-- Take a triangle of size `m` (`IsTriangle`): spaces `F i n` with arrows `a` along the rows and
@@ -188,12 +189,12 @@ maps `d : F i (n + 1) → F (i + 1) n`, such that `⟪v, a (j i y)⟫ = ⟪d v, 
 isometric copies `j i` of `V`. Read `M c f` as "the function `c` of the parameter `t : I` has
 modulus `f`". Suppose that this relation is unital and multiplicative, that the squares commute up
 to constants with the moduli `L`, and that every `z` at the corner of a square has a vector `x` with
-`⟪a v, z⟫ = ⟪v, x⟫` and `⟪d x, v'⟫ = κ' * ⟪d z, a v'⟫`, where `M κ' 1` (`HasSquareModuli`). Then
-for `i + n < m` there is `κ` with `M κ 1` and `⟪z, a (X i n)⟫ = κ * ⟪d z, X (i + 1) n⟫`
+`⟪a v, z⟫ = ⟪v, x⟫` and `⟪d x, v'⟫ = κ' * ⟪d z, a v'⟫`, where `M κ' A` (`HasSquareModuli`). Then
+for `i + n < m` there is `κ` with `M κ (A ^ n)` and `⟪z, a (X i n)⟫ = κ * ⟪d z, X (i + 1) n⟫`
 (`ChainAdjoint`), where `X i n` is the weighted composite of `n` arrows of row `i` at `j i y`. -/
 lemma IsTriangle.exists_chainAdjoint (h_tri : IsTriangle m w a d j)
-    (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (hi : i + n < m) :
-    ∃ κ : I → ℂ, M κ 1 ∧ ChainAdjoint w a d j i n κ := by
+    (h_moduli : HasSquareModuli m w M L A a d) (i n : ℕ) (hi : i + n < m) :
+    ∃ κ : I → ℂ, M κ (A ^ n) ∧ ChainAdjoint w a d j i n κ := by
   obtain ⟨c, hc⟩ := exists_squareFactorFamily (n := n) (fun k hk ↦ h_moduli.square_adjoint i k (by lia))
   exact ⟨chainSquareProduct c n, h_tri.chainAdjoint_spec h_moduli i n hi c hc⟩
 
@@ -227,7 +228,7 @@ lemma IsTriangle.exists_chainCommutes [∀ (t : I) (n : ℕ), NeZero (w t n)]
 
 /-- The modulus of the commutation factor is the product of the supplied square moduli. -/
 lemma HasSquareModuli.chainCommutes_spec [∀ (t : I) (n : ℕ), NeZero (w t n)]
-    (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (c : ℕ → I → ℂ)
+    (h_moduli : HasSquareModuli m w M L A a d) (i n : ℕ) (c : ℕ → I → ℂ)
     (hc : ∀ k < n, M (c k) (L (i + 1) (i + 1 + k + 1)) ∧ SquareCommutes w a d i k (c k)) :
     M (chainSquareProduct c n) (∏ k ∈ Ioc (i + 1) (i + 1 + n), L (i + 1) k) ∧
       ChainCommutes w a d i n (chainSquareProduct c n) := by
@@ -247,7 +248,7 @@ first `n` arrows of row `i`. For `i + n < m` some `β` whose modulus is the prod
 `L (i + 1) k` over `i + 1 < k ≤ i + 1 + n` satisfies
 `X (i + 1) n ∘ d ∘ a = (w (n + 1) / (w 1 * w 0 * conj β)) • d ∘ X i (n + 1)` (`ChainCommutes`). -/
 lemma HasSquareModuli.exists_chainCommutes [∀ (t : I) (n : ℕ), NeZero (w t n)]
-    (h_moduli : HasSquareModuli m w M L a d) (i n : ℕ) (hi : i + n < m) :
+    (h_moduli : HasSquareModuli m w M L A a d) (i n : ℕ) (hi : i + n < m) :
     ∃ β : I → ℂ, M β (∏ k ∈ Ioc (i + 1) (i + 1 + n), L (i + 1) k) ∧ ChainCommutes w a d i n β := by
   obtain ⟨c, hc⟩ :=
     exists_squareFactorFamily (n := n) (fun k hk ↦ h_moduli.exists_modulus_commutes i k (by lia))
@@ -337,20 +338,20 @@ maps `d` down a row, with `a` adjoint to `d` on the isometric copies `j i` of `V
 relation `M c f`, read "`c` has modulus `f`", is multiplicative, that the squares
 `w n • a ∘ d = (w (n + 2) / conj β) • d ∘ a` at `(i, n)` hold with `β` of modulus
 `L (i + 1) (i + n + 2)`, and that they obey the adjoint law `SquareAdjoint` with constants of
-modulus `1` (`HasSquareModuli`). Let `s : U → V` be a map, `S t i` endomorphisms of `U` for the
+modulus `A` (`HasSquareModuli`). Let `s : U → V` be a map, `S t i` endomorphisms of `U` for the
 parameters `t : I`, and `C i` functions of modulus `1`, with
 `w 0 * ⟪a x, a (s y)⟫ = C i * ⟪x, s (S t i y)⟫` for each row `i < m`. For `i + n = m` the weighted
 composite of the `n` arrows of row `i` has the Gram form `κ * (w 0 * w 1 ^ n / w n) * ⟪x, s (T y)⟫`,
-`T = S t i ⋯ S t (m - 1)`. The modulus of `κ` is the product of the `L r k` over `i < r < k ≤ m`. -/
+`T = S t i ⋯ S t (m - 1)`. The modulus of `κ` is the product of the `A * L r k` over `i < r < k ≤ m`. -/
 lemma IsTriangle.exists_inner_weightedChain_eq [∀ (t : I) (n : ℕ), NeZero (w t n)]
-    (h_tri : IsTriangle m w a d j) (h_moduli : HasSquareModuli m w M L a d)
+    (h_tri : IsTriangle m w a d j) (h_moduli : HasSquareModuli m w M L A a d)
     {U : Type*} [AddCommGroup U] [Module ℂ U]
     {s : U → V} (S : I → ℕ → End ℂ U) {C : ℕ → I → ℂ} (hC : ∀ i : ℕ, M (C i) 1)
     (hS : ∀ i < m, ∀ (t : I) (x : V) (y : U),
       w t 0 * ⟪a t i 0 (j i x), a t i 0 (j i (s y))⟫ = C i t * ⟪x, s (S t i y)⟫)
     (n i : ℕ) (hi : i + n = m) :
     ∃ κ : I → ℂ,
-      M κ (∏ r ∈ Ioc i m, ∏ k ∈ Ioc r m, L r k) ∧
+      M κ (∏ r ∈ Ioc i m, ∏ k ∈ Ioc r m, A * L r k) ∧
       ∀ (t : I) (x : V) (y : U),
         ⟪weightedChain w a t i n (j i x), weightedChain w a t i n (j i (s y))⟫ =
           κ t * (w t 0 * w t 1 ^ n / w t n) * ⟪x, s (((List.range' i n).map (S t)).prod y)⟫ := by
@@ -372,9 +373,12 @@ lemma IsTriangle.exists_inner_weightedChain_eq [∀ (t : I) (n : ℕ), NeZero (w
       simpa only [h_end] using h_moduli.exists_chainCommutes i n hin_lt
     obtain ⟨κ', hκ', h_adjoint⟩ := h_tri.exists_chainAdjoint h_moduli i n hin_lt
     -- The squares between rows `i` and `i + 1` give the factors with `r = i + 1`.
-    have h_modulus : M (κ' * β * κ * C i) (∏ r ∈ Ioc i m, ∏ k ∈ Ioc r m, L r k) := by
+    have h_row : A ^ n * (∏ k ∈ Ioc (i + 1) m, L (i + 1) k) =
+        ∏ k ∈ Ioc (i + 1) m, A * L (i + 1) k := by
+      rw [prod_mul_distrib, prod_const, Nat.card_Ioc, show m - (i + 1) = n by omega]
+    have h_modulus : M (κ' * β * κ * C i) (∏ r ∈ Ioc i m, ∏ k ∈ Ioc r m, A * L r k) := by
       rw [← prod_Ioc_consecutive _ i.le_succ hi_lt, Nat.Ioc_succ_singleton, prod_singleton]
-      simpa only [one_mul, mul_one] using
+      simpa only [h_row, mul_one] using
         h_moduli.modulus_mul (h_moduli.modulus_mul (h_moduli.modulus_mul hκ' hβ) hκ) (hC i)
     refine ⟨weightedChainStepFactor κ' β κ (C i), h_modulus, fun t x y ↦ ?_⟩
     unfold weightedChainStepFactor

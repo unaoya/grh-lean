@@ -761,15 +761,6 @@ lemma power_mem_of_associated {ϖ : O} {m : ℕ} {v : n → O}
   obtain ⟨u, hu⟩ := hp_pow
   simpa [← hu, mul_smul] using hN ((u : O) • v)
 
-omit [DVR O] in
-/-- If `Φ (p • O^n) ⊆ N`, `p` is associated to `ϖ ^ m` and `Φ v ∉ N`, then for some `k` the vector
-`Φ (ϖ ^ k • v)` is outside `N` and `Φ (ϖ ^ (k + 1) • v)` is inside. -/
-lemma exists_pow_smul_notMem_and_succ_mem {ϖ : O} {m : ℕ} {v : n → O}
-    (hp_pow : Associated p (ϖ ^ m)) (hN : ∀ v : n → O, Φ (p • v) ∈ N) (hvN : Φ v ∉ N) :
-    ∃ k : ℕ, Φ (ϖ ^ k • v) ∉ N ∧ Φ (ϖ ^ (k + 1) • v) ∈ N := by
-  have h_pow := power_mem_of_associated (v := v) hp_pow hN
-  exact ⟨beforeFirstPowerIn Φ N ϖ v h_pow, beforeFirstPowerIn_spec h_pow hvN⟩
-
 /-- Let `O` be a discrete valuation ring, `R` an `O`-algebra, `Φ : O^n → R^ι` an `O`-linear map
 with `n` finite, and `z` a family of vectors of `O^n` indexed by `G`. For `p : O` and a submodule
 `N` of `R^ι`, `formsMod Φ z N p` is the module of the functions `Ψ ∘ z` on `G`, where `Ψ` runs over

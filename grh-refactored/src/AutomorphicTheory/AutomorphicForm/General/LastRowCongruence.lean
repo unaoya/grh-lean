@@ -46,4 +46,13 @@ lemma principalLevel_le_lastRowCongruenceLevel {J : Subgroup (Gf E (n ⊕ Unit))
   have ha : g ∈ principalLevel (n ⊕ Unit) a := principalLevel_le_of_dvd hab hg
   exact mem_lastRowCongruenceLevel.2 ⟨hJ hg, ha.imp_right fun h _ j ↦ by simpa using h (.inr ()) j⟩
 
+/-- Imposing a last-row congruence modulo `a ≠ 0` on a level `J` still gives a level. -/
+lemma isLevel_lastRowCongruenceLevel (J : Subgroup (Gf E (n ⊕ Unit))) [IsLevel J]
+    {a : 𝓞 E} (ha : a ≠ 0) : IsLevel (lastRowCongruenceLevel J a) := by
+  have h_open : (J ⊓ principalLevel (n ⊕ Unit) a).IsOpen :=
+    (IsLevel.isOpen (K := J)).inter (isOpen_principalLevel ha)
+  refine ⟨inf_le_of_left_le IsLevel.le, isOpen_mono (fun g hg ↦ ?_) h_open⟩
+  have h_row := principalLevel_le_lastRowCongruenceLevel (J := ⊤) le_top dvd_rfl hg.2
+  exact mem_lastRowCongruenceLevel.2 ⟨hg.1, (mem_lastRowCongruenceLevel.1 h_row).2⟩
+
 end AutomorphicForm

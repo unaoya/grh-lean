@@ -45,8 +45,8 @@
   "New.Data.primeRemainder_le": {"group": "after", "stmt": "R_{q₀}(x) ≤ φ(q₀)·(log b)^6/m + |R_{q₀}(x₁)| + log b·|R₁(x₁)|", "role": "主不等式と rem の式から出る、素数の和の誤差の片側評価。ここから GRH へ（文書「主不等式からリーマン予想まで」）。主張に五つの量は現れないが、rem の出口"},
   "New.star_inequality": {"group": "main", "stmt": "m·rem ≤ f·a·(log b)^5", "role": "主不等式。A(a) の上界（main − m·rem を含む）と C の下界（main を含む）を比べて、main が消える"},
   "New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top": {"group": "upper", "stmt": "源の保型形式は、整で、すべての s、σ で ‖Θ₁ s𝔭φ‖²_σ ≤ exp( main − m·rem + f·a·(log b)^4 ) となる φ で張られる", "role": "定理 A(a)。main と rem が、主不等式の直前で一緒に現れる所"},
-  "New.Data.weylNormSq_compositeLift_le": {"group": "upper", "stmt": "σφ の値のノルム² ≤ e^B なら、合成持ち上げの σ 共役の値のノルム² ≤ exp( B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3 )", "role": "合成持ち上げの大きさ。指数の 2·Σ gain_p·log p は、③ の側の整除性（c_B で割る分）と打ち消して、A(a) の指数になる"},
-  "New.Data.weylNormSq_restrictedChain_le": {"group": "upper", "stmt": "制限した鎖について、同じ形の評価：指数は B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3", "role": "鎖の値を核の積の有限和に展開し、一本ずつ ① で抑えて足す。s_∞ はここで ① の指数（rowSizeSum）から入る"},
+  "ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp": {"group": "upper", "stmt": "σφ の値のノルム² ≤ e^B なら、合成持ち上げの σ 共役の値のノルム² ≤ exp( B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3 )", "role": "合成持ち上げの大きさ。指数の 2·Σ gain_p·log p は、③ の側の整除性（c_B で割る分）と打ち消して、A(a) の指数になる"},
+  "ThetaLift.ChainConjugateNormBound.weylNormSq_le_exp": {"group": "upper", "stmt": "制限した鎖について、同じ形の評価：指数は B + main − m·rem + 2·Σ_p gain_p·log p + f·a·(log b)^3", "role": "鎖の値を核の積の有限和に展開し、一本ずつ ① で抑えて足す。s_∞ はここで ① の指数（rowSizeSum）から入る"},
   "New.Data.mainAmount_sub_add_two_mul_sum_gain": {"group": "upper", "stmt": "main − m·rem + 2·Σ_p gain_p·log p = m·#Φ_a·s_main + m·k·Σ_τ s_∞(w(τ))（等式）", "role": "五つの量が全部現れる、ただ一つの等式。左辺の素数の和 s_fin は、main・rem・gain の中で打ち消し、右辺には s_∞ と s_main だけが残る。main と rem が「この形」で定義されている理由にあたる"},
   "New.Data.two_mul_sum_gain_mul_log": {"group": "upper", "stmt": "2·Σ_p gain_p·log p = m·Σ_{τ∈Φ_a} s_fin(a, τ) + m·k·Σ_τ s_fin(w(τ), τ)（p は x₁ 未満で K で分解しない素数）", "role": "求める整除性 gain を素数について足すと、長い行と短い行の素数の和になる。③ の側（素数ごと）と s_fin（素数について足したもの）をつなぐ"},
   "New.Data.primeSum_eq_sum_localPrimeSum": {"group": "elem", "stmt": "y ≤ a、U ≥ x₁ なら s_fin(y, τ) = Σ_{p<U、素数} 2·s_p(y, τ)·log p", "role": "s_fin を素数ごとの和 s_p に分ける。上界（gain の和）と下界（S_p の和）の両方が使う"},
@@ -59,9 +59,9 @@
   "New.Data.sum_localPrimeSumTotal_mul_log_le": {"group": "lower", "stmt": "素数の有限集合 T について Σ_{p∈T} 2·F(p)·log p ≤ Σ_τ s_fin(w(τ), τ)", "role": "④ が素数ごとに与える S_p = F(p) を足すと、短い行の素数の和で抑えられる。main の整除性の部分がここで出る"},
   "New.Data.norm_padic_normalizedMainPairReciprocal_le": {"group": "lower", "stmt": "主な組の正規化した逆数 G について、一つの ι とひねりで |ι G(ϑ)|_p ≤ exp(β′ + 2ρ + 2·fin_p·log p)", "role": "④ の側（割り切れ方）。fin_p = Σ_τ s_p(w(τ),τ)。無限素点の側（②）は norm_map_normalizedMainPairReciprocal_one_le"},
   "New.Data.norm_padic_normalizedHeckeValueReciprocal_le": {"group": "lower", "stmt": "L 値の積の逆数に当たる数 H_j について、一つの ι とひねりでの評価", "role": "主な組の G と、分岐した組の比の逆数を掛けたもの"},
-  "New.Data.norm_padic_normalizedLiftVolumeReciprocal_le": {"group": "lower", "stmt": "持ち上げ一本の正規化した逆体積 F_j について、|ι F_j(ϑ)|_p ≤ exp(d(rβ + k·a′ + 10mρ))", "role": "射影の分母 β、主な組 a′、分岐した組 ρ。素数について足して丸めると d(E_lift − k·dir) の有限素点の側"},
-  "New.Data.norm_map_normalizedLiftVolumeReciprocal_one_le": {"group": "lower", "stmt": "|σ F_j(1)| ≤ exp(d(3fmb·log²b + k·α))", "role": "持ち上げ一本の、無限素点の側。比較作用素の行列式の大きさと、主な組の分"},
-  "New.Data.norm_padic_normalizedChainVolumeReciprocal_le": {"group": "lower", "stmt": "鎖の正規化した逆体積 F について、|ι F(ψ)|_p ≤ exp(d·C(m,2)·tρ + m·a)", "role": "m 本分を掛けたもの。F(ψ)Z(ψ) = F(1)Z(1)。定理 C の中で、素数について足して、m·k·dir = main になる"},
-  "New.Data.integral_forms_long_of_targetIndexNorm_le": {"group": "lower", "stmt": "一次独立な族（本数 n ≥ (1 − 4/b²)·d、余体積 ≤ c、指数 ≤ δ）について c + 2δ ≥ d·( main − 3·f·a·(log b)^4 )", "role": "定理 C。main が下界として現れる。rem は現れない"}
+  "New.Data.normalizedLiftVolumeReciprocal_mul_normDet_sq": {"group": "lower", "stmt": "持ち上げ一本の正規化した逆体積 F_j について、|ι F_j(ϑ)|_p ≤ exp(d(rβ + k·a′ + 10mρ))", "role": "射影の分母 β、主な組 a′、分岐した組 ρ。素数について足して丸めると d(E_lift − k·dir) の有限素点の側"},
+  "New.Data.normalizedLiftVolumeReciprocal_mul_normDet_sq": {"group": "lower", "stmt": "|σ F_j(1)| ≤ exp(d(3fmb·log²b + k·α))", "role": "持ち上げ一本の、無限素点の側。比較作用素の行列式の大きさと、主な組の分"},
+  "New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le": {"group": "lower", "stmt": "鎖の正規化した逆体積 F について、|ι F(ψ)|_p ≤ exp(d·C(m,2)·tρ + m·a)", "role": "m 本分を掛けたもの。F(ψ)Z(ψ) = F(1)Z(1)。定理 C の中で、素数について足して、m·k·dir = main になる"},
+  "New.Data.mul_totalRemainder_le_of_short_target_family": {"group": "lower", "stmt": "一次独立な族（本数 n ≥ (1 − 4/b²)·d、余体積 ≤ c、指数 ≤ δ）について c + 2δ ≥ d·( main − 3·f·a·(log b)^4 )", "role": "定理 C。main が下界として現れる。rem は現れない"}
  }
 }

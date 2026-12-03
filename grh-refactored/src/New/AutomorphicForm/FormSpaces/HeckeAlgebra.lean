@@ -137,17 +137,10 @@ lemma mem_sphericalAlgebra_of_mem_universalLevelAlgebra {a : ℂ[D.offLevelGroup
   D.mem_sphericalAlgebra.2
     (mapDomain_mem_universalLevelAlgebra levelOf_le_stdLevel inf_trivialOn_le_levelOf ha)
 
-/-- A spherical group-ring element acts on the principal forms of every Hermitian space
-with the given rows and weight. -/
-def sphericalHeckeAction : D.sphericalAlgebra →ₐ[ℂ]
-    (∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.PrincipalForm V)) :=
-  AlgHom.pi fun s ↦ AlgHom.pi fun V ↦
-    sphericalHeckeActionOn D.offLevelGroup D.chosenLevel (V.formRep (typeKernel D.paramW s))
-
 /-- The Hecke algebra away from the level is the image of the spherical group-ring action. -/
 def heckeAlgebra : Subalgebra ℂ
     (∀ {s : D.RowIndex → ℤˣ} (V : Space D.E D.RowIndex s), End ℂ (D.PrincipalForm V)) :=
-  D.sphericalHeckeAction.range
+  (AutomorphicForm.sphericalHeckeActionOnForms D.offLevelGroup D.chosenLevel D.paramW).range
 
 /-- Let `G^M = D.offLevelGroup` be the group of the finite adelic elements that are `1` at the
 chosen places above the level `M`. A family `T` of operators on the forms of principal level of all
@@ -173,7 +166,8 @@ places, the prime divisors of `D.piM`. Let `a` be a spherical element of its gro
 gives a member `T` of the Hecke algebra `D.heckeAlgebra`. On each hermitian space `V` with signs `s`
 at the infinite places, `T` acts on `D.PrincipalForm V` as `a` does through `V.formRep`. -/
 noncomputable def sphericalHeckeOperator {a : ℂ[D.offLevelGroup]} (ha : a ∈ D.sphericalAlgebra) : D.heckeAlgebra :=
-  ⟨D.sphericalHeckeAction ⟨a, ha⟩, ⟨⟨a, ha⟩, rfl⟩⟩
+  ⟨AutomorphicForm.sphericalHeckeActionOnForms D.offLevelGroup D.chosenLevel D.paramW ⟨a, ha⟩,
+    ⟨⟨a, ha⟩, rfl⟩⟩
 
 /-- The spherical operator acts by the representation of the indicated group-ring element. -/
 lemma sphericalHeckeOperator_spec {a : ℂ[D.offLevelGroup]} (ha : a ∈ D.sphericalAlgebra) :

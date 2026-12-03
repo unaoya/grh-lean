@@ -90,17 +90,6 @@ lemma restrictTranslation_spec {q : ℕ} {x : D.Translations}
   ext1
   simp [translateDatum, Parameters.intVacuum, h_datum]
 
-/-- Let S be a set of finite places, and let x_j be integral at the places of `Set.conjClosure S`,
-those in S and their conjugates. Then the datum of x at j, the integral vacuum of the space
-Hom(X_j, X_{j+1}) (`homX j`) translated by x_j, is fixed by `projOn (homX j) S`. This operator is
-the mean, over integral vectors y, of the Heisenberg translations by the part of y at S and the
-conjugate places. -/
-lemma projOn_translateDatum {x : D.Translations} {j : ℕ} {S : Set (FinPlace (P.E D.towerExp))}
-    (h_int : x j ∈ integralAfter 1 (· ∈ Set.conjClosure S)) :
-    projOn (homX j) S (D.translateDatum x j).val = (D.translateDatum x j).val := by
-  simp_all [translateDatum, projOn_finHeisenbergOp, intVacuum, mem_integralBox, idem_mul_mem_Ô,
-    integralAfter]
-
 end New.Data
 
 end

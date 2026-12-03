@@ -2,6 +2,7 @@ module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.ComparisonOperators.FirstFactorPairings
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.ClassSumCombinations
 
 /-!
 # Gluing maps and adjoint periods
@@ -30,34 +31,17 @@ variable (hL : ∀ s, (splittingV j 1).IsGlued s (L s))
 
 /-! ### The gluing map and the slices of lifts -/
 
-/-- The class sum on the first factor for a fixed row choice and class on the second factor. -/
-def gluingClassSum (bases : D.ShortRowBases) (ζ : FormTuple j)
-    (b : ChoiceIndex j × D.SecondFactorClasses) : (D.descentPair ϑ j).FormV :=
-  stdClassSum (gluingLevel j ϑ b.1.1) fun h : Gf D.E (FirstFactorIndex j) ↦
-    (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
-      (firstFactor (bases := bases) j ϑ b.1 h) (ζ b)
-
 set_option backward.isDefEq.respectTransparency false in
 /-- The gluing map `glue_ϑ`. For `ζ` in the copy `i` of the forms on `V°` it is `M ^ l₁` times the
 sum, over the classes `h` of level `J_Λ` and `h°` of level `J (ϖ²)`, of the forms supported on the
 class of `(h, h°) 𝗀` formed from the product vector `φ″ (h) · ζ (h°)` (`productForm`). Here `𝗀`
 is the matrix of `glueLattice j ϑ L i`, `M = D.M`, and `l₁` is
 `DividedSplitting.denominatorExponent`, the exponent that repays the denominators of `𝗀`. -/
-def glue (bases : D.ShortRowBases) : FormTuple j →ₗ[ℂ] (D.descentPair ϑ j).FormV where
-  toFun ζ := (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ) •
-    ∑ b, gluingClassSum j ϑ L bases ζ b
-  map_add' := by
-    simp [gluingClassSum, ↓classAut_gluingLevel_eq_bot, classSum, ↓finsum_eq_sum_of_fintype,
-      sum_add_distrib]
-  map_smul' a := by
-    simp [gluingClassSum, ↓classAut_gluingLevel_eq_bot, smul_comm a, ← smul_sum, classSum,
-      ↓finsum_eq_sum_of_fintype]
-
-/-- The value of the gluing map as the sum of its first-factor class sums. -/
-lemma glue_eq_sum_gluingClassSum (bases : D.ShortRowBases) (ζ : FormTuple j) :
-    glue (bases := bases) j ϑ L ζ = (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ) •
-      ∑ b, gluingClassSum j ϑ L bases ζ b :=
-  rfl
+def glue (bases : D.ShortRowBases) : FormTuple j →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
+  scaledSumOfClassMaps (fun b : ChoiceIndex j × D.SecondFactorClasses ↦ gluingLevel j ϑ b.1.1)
+    (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ)
+    (fun b h ↦ (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
+      (firstFactor (bases := bases) j ϑ b.1 h) ∘ₗ PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ SecondFactorFormValues j) b)
 
 /-- The product forms in the class sums of the gluing map. -/
 lemma glue_apply (bases : D.ShortRowBases) (ζ : FormTuple j) :
@@ -65,7 +49,8 @@ lemma glue_apply (bases : D.ShortRowBases) (ζ : FormTuple j) :
       ∑ b : ChoiceIndex j × D.SecondFactorClasses,
         stdClassSum (gluingLevel j ϑ b.1.1) fun h : Gf D.E (FirstFactorIndex j) ↦
           (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
-            (firstFactor (bases := bases) j ϑ b.1 h) (ζ b) :=
+            (firstFactor (bases := bases) j ϑ b.1 h) (ζ b) := by
+  simp only [glue, scaledSumOfClassMaps_apply]
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -83,10 +68,10 @@ lemma inner_adjoint_glue (bases : D.ShortRowBases) (φ : (D.descentPair ϑ j).Fo
         stdClassSum (gluingLevel j ϑ i.1) fun h : Gf D.E (FirstFactorIndex j) ↦
           gramForm (cartanProduct (splittingV j ϑ).ε 1 (firstFactor (bases := bases) j ϑ i h) (ζ (i, c)))
             (φ (U.block (splittingV j ϑ).ε (h, c.out) * (glueLattice j ϑ L i).point)) := by
-  rw [adjoint_inner_right, glue_eq_sum_gluingClassSum, inner_smul_left, map_pow, map_natCast,
+  rw [adjoint_inner_right, glue_apply, inner_smul_left, map_pow, map_natCast,
     sum_inner, sum_prod_type]
   refine congrArg _ (sum_congr rfl fun i _ ↦ sum_congr rfl fun c _ ↦ ?_)
-  rw [gluingClassSum, ← innerSLFlip_apply_apply, map_classSum]
+  rw [← innerSLFlip_apply_apply, map_classSum]
   simp only [innerSLFlip_apply_apply, DividedSplitting.productForm_apply, inner_classForm,
     apply_eq_evalForm]
   rfl
@@ -141,8 +126,12 @@ lemma conj_normalizedDescent_glue (bases : D.ShortRowBases) (ϑ' : D.Twist) (ζ 
       (D.untwistedModulus 2) (Pi.single (inclMatrix (D.untwistedModulus 2).ResidueRing .inl) 1)
       (letterPoly (D.signsW j) (untwistedDescentPair j).numbering (-1)
         (untwistedDescentPair j).colsMinus (star (ζ b))) g' b.2.out
+  let formAt (b : ChoiceIndex j × D.SecondFactorClasses) :=
+    stdClassSum (gluingLevel j ϑ b.1.1) fun h : Gf D.E (FirstFactorIndex j) ↦
+      (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
+        (firstFactor (bases := bases) j ϑ b.1 h) (ζ b)
   have h_term (b : ChoiceIndex j × D.SecondFactorClasses) :
-      (D.descentPair ϑ j).normalizedDescent (gluingClassSum j ϑ L bases ζ b) g =
+      (D.descentPair ϑ j).normalizedDescent (formAt b) g =
         conj ((glueLattice j ϑ' L b.1).weilScalar *
           ∑ u, firstFactorPairing (bases := bases) j ϑ b.1 (gu u) * θ b (gu u)) :=
     (splittingV j ϑ).normalizedDescent_stdClassSum_productForm (isGlued_glueLattice j ϑ hL b.1)
@@ -151,11 +140,11 @@ lemma conj_normalizedDescent_glue (bases : D.ShortRowBases) (ϑ' : D.Twist) (ζ 
       thetaKernelPairing j (fun c ↦ ζ (i, c)) g' = ∑ c, θ (i, c) g' := rfl
   have h_descent : (D.descentPair ϑ j).normalizedDescent (glue (bases := bases) j ϑ L ζ) g =
       (D.M ^ (splittingV j ϑ').denominatorExponent : ℂ) *
-        ∑ b, (D.descentPair ϑ j).normalizedDescent (gluingClassSum j ϑ L bases ζ b) g := by
-    rw [glue_eq_sum_gluingClassSum, map_smul, map_sum]
+        ∑ b, (D.descentPair ϑ j).normalizedDescent (formAt b) g := by
+    rw [glue_apply, map_smul, map_sum]
     exact congrArg (fun z : ℂ ↦ (D.M ^ (splittingV j ϑ').denominatorExponent : ℂ) * z)
       (Finset.sum_apply g univ fun b ↦
-        (D.descentPair ϑ j).normalizedDescent (gluingClassSum j ϑ L bases ζ b))
+        (D.descentPair ϑ j).normalizedDescent (formAt b))
   simp only [h_descent, h_term, h_pairing, Pi.mul_apply, mul_sum, map_sum, map_mul,
     map_pow, map_natCast, Complex.conj_conj, sum_prod_type (α₂ := D.SecondFactorClasses), mul_assoc]
   exact sum_congr rfl fun i _ ↦ sum_comm

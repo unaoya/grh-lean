@@ -60,6 +60,33 @@ open scoped Polynomial
 
 variable {p : ℕ}
 
+section AffinePowers
+
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+
+/-- Iterating `u ↦ t + α • u` multiplies the input by `α ^ k` and adds the translate
+`(∑ i < k, α ^ i) • t`. The name `affineAction_pow_apply` referred to this formula when the
+affine map came from a Galois cocycle. -/
+lemma affinePerm_pow_apply (f : Equiv.Perm M) {t : M} {α : R}
+    (hf : ∀ u, f u = t + α • u) (k : ℕ) (u : M) :
+    (f ^ k) u = α ^ k • u + (∑ i ∈ range k, α ^ i) • t := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', Equiv.Perm.mul_apply, ih, hf, geom_sum_succ]
+    module
+
+/-- The affine map `u ↦ t + α • u` has `k`-th power the identity if the geometric sum vanishes.
+The name `affineAction_pow_eq_one` referred to the resulting triviality on a power of a
+Galois element. -/
+lemma affinePerm_pow_eq_one_of_geom_sum_eq_zero (f : Equiv.Perm M) {t : M} {α : R}
+    (hf : ∀ u, f u = t + α • u) {k : ℕ} (hα : ∑ i ∈ range k, α ^ i = 0) :
+    f ^ k = 1 := by
+  have h_pow : α ^ k = 1 := by rw [← sub_eq_zero, ← geom_sum_mul, hα, zero_mul]
+  exact Equiv.ext fun u ↦ by simp [affinePerm_pow_apply f hf, hα, h_pow]
+
+end AffinePowers
+
 section Affine
 
 open Matrix.Module
@@ -70,28 +97,6 @@ variable {E O n B : Type} [Field E] [EmbeddedNumberField E] [CommRing O] [Fintyp
 /-- The action of `g` applies the linear map `ρ g` and then translates by the cocycle value `c g`. -/
 lemma affineAction_apply (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h) (g : Gal(Ω/E))
     (u : n → B) : affineAction hc g u = c g + ρ g • u := rfl
-
-/-- If `g` acts through `ρ` by the scalar `α`, then the affine action `u ↦ c(g) + g u` of the
-cocycle `c` has `k`-th iterate `u ↦ α ^ k u + ∑ i < k, α ^ i c(g)` at `g`. At `u = 0` this says
-`c(g ^ k) = ∑ i < k, α ^ i c(g)`. -/
-lemma affineAction_pow_apply (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h)
-    {g : Gal(Ω/E)} {α : O} (hg : ρ g = α • 1) (k : ℕ) (u : n → B) :
-    (affineAction hc g ^ k) u = α ^ k • u + (∑ i ∈ range k, α ^ i) • c g := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ', Equiv.Perm.mul_apply, ih, affineAction_apply, hg, smul_assoc, one_smul,
-      geom_sum_succ]
-    module
-
-/-- If `g` acts through `ρ` by the scalar `α` and `∑ i < k, α ^ i = 0`, then the affine action
-`u ↦ c(g) + g u` of the cocycle `c` at `g` has `k`-th power `1`: the element `g ^ k` acts trivially
-and `c` vanishes at it. -/
-lemma affineAction_pow_eq_one (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h)
-    {g : Gal(Ω/E)} {α : O} (hg : ρ g = α • 1) {k : ℕ} (hα : ∑ i ∈ range k, α ^ i = 0) :
-    affineAction hc g ^ k = 1 := by
-  have h_pow : α ^ k = 1 := by rw [← sub_eq_zero, ← geom_sum_mul, hα, zero_mul]
-  exact Equiv.ext fun u ↦ by simp [affineAction_pow_apply hc hg, hα, h_pow]
 
 /-- Let `c` be a locally constant cocycle for `ρ`, let `A` be a place of `Ω` over the prime `v`, and
 let `ρ` be trivial on the elements of inertia at `A` near `1`. Each `g` acts by the affine map
@@ -126,24 +131,10 @@ lemma sub_one_smul_eq_of_commute (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ
   rw [sub_smul, sub_smul, one_smul, one_smul]
   linear_combination (norm := abel) h_swap
 
-/-- The relation `(φ - 1) c(γ) = (γ - 1) c(φ)` for a cocycle `c` passes from `φ` to `φ⁻¹` if `γ`
-acts by a scalar: multiply it by `-φ⁻¹` and use `c(φ⁻¹) = -φ⁻¹ c(φ)`. -/
-lemma inv_sub_one_smul_eq (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h)
-    {φ γ : Gal(Ω/E)} {α : O} (hγ : ρ γ = α • 1) (h_rel : (ρ φ - 1) • c γ = (ρ γ - 1) • c φ) :
-    (ρ φ⁻¹ - 1) • c γ = (ρ γ - 1) • c φ⁻¹ := by
-  have h_inv : ρ φ⁻¹ * ρ φ = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-  have h_comm : ρ φ⁻¹ * (ρ γ - 1) = (ρ γ - 1) * ρ φ⁻¹ := by simp [hγ, mul_sub, sub_mul]
-  calc
-    (ρ φ⁻¹ - 1) • c γ = -(ρ φ⁻¹ • (ρ φ - 1) • c γ) := by
-      rw [← mul_smul, mul_sub, h_inv, mul_one, ← neg_smul, neg_sub]
-    _ = -(ρ φ⁻¹ • (ρ γ - 1) • c φ) := by rw [h_rel]
-    _ = (ρ γ - 1) • c φ⁻¹ := by
-      rw [cocycle_apply_inv hc, smul_neg, ← mul_smul, h_comm, mul_smul]
-
-/-- The relation from tame inertia. Let `q` be prime to the place `A`, let `ρ` be trivial on
-inertia near `1`, and let each inertial element act by a scalar `α` with `∑ i < q, α ^ i = 0`. If
-`φ` or `φ⁻¹` is a Frobenius element of norm `k ≡ 1` modulo `q` and `γ` is inertial, every locally
-constant cocycle `c` has `(φ - 1) c(γ) = (γ - 1) c(φ)`. -/
+/-- The relation `(ρ φ - 1) • c γ = (ρ γ - 1) • c φ` holds for an inertial element `γ`
+and a Frobenius `φ` or its inverse of norm `k ≡ 1` modulo `q`. On tame inertia the affine action
+of each element has `q`-th power one, because its scalar `α` satisfies `∑ i < q, α ^ i = 0`.
+Tame conjugation then makes the two affine actions commute. -/
 lemma sub_one_smul_eq_of_tame (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h)
     {A : ClosurePlace} {v : FinPlace E} (hA : IsPlaceOver A v) (hc_lc : IsLocallyConstant c)
     (h_open : ∀ᶠ g : Gal(Ω/E) in nhds 1, g ∈ inertiaGroup Gal(Ω/E) A → ρ g = 1) {q k : ℕ}
@@ -151,15 +142,17 @@ lemma sub_one_smul_eq_of_tame (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g 
     (h_scalar : ∀ g ∈ inertiaGroup Gal(Ω/E) A, ∃ α : O, ρ g = α • 1 ∧ ∑ i ∈ range q, α ^ i = 0)
     (hk : k ≡ 1 [MOD q]) {φ γ : Gal(Ω/E)} (hφ : IsFrob A k φ ∨ IsFrob A k φ⁻¹)
     (hγ : γ ∈ inertiaGroup Gal(Ω/E) A) : (ρ φ - 1) • c γ = (ρ γ - 1) • c φ := by
-  have h_frob {φ' : Gal(Ω/E)} (hφ' : IsFrob A k φ') : (ρ φ' - 1) • c γ = (ρ γ - 1) • c φ' := by
-    refine sub_one_smul_eq_of_commute hc
-      (commute_affineAction hc hA hc_lc h_open hq (fun g hg ↦ ?_) hk hφ' hγ)
+  have h_frob {φ' : Gal(Ω/E)} (hφ' : IsFrob A k φ') :
+      Commute (affineAction hc φ') (affineAction hc γ) := by
+    refine commute_affineAction hc hA hc_lc h_open hq (fun g hg ↦ ?_) hk hφ' hγ
     obtain ⟨α, hα, h_sum⟩ := h_scalar g hg
-    exact affineAction_pow_eq_one hc hα h_sum
+    refine affinePerm_pow_eq_one_of_geom_sum_eq_zero (affineAction hc g)
+      (t := c g) (fun u ↦ ?_) h_sum
+    simp [affineAction_apply, hα]
   obtain hφ | hφ := hφ
-  · exact h_frob hφ
-  · obtain ⟨α, hα, -⟩ := h_scalar γ hγ
-    simpa only [inv_inv] using inv_sub_one_smul_eq hc hα (h_frob hφ)
+  · exact sub_one_smul_eq_of_commute hc (h_frob hφ)
+  · apply sub_one_smul_eq_of_commute hc
+    simpa only [map_inv, inv_inv] using (h_frob hφ).inv_left
 
 end Affine
 
@@ -249,12 +242,8 @@ same way on `(O' / p ^ M) ^ n`. -/
 lemma map_smul_eq_of_reduceModPow_eq {g g' : Gal(Ω/E)}
     (h_eq : reduceModPow p M ρ g = reduceModPow p M ρ g') {O' : Type} [CommRing O'] (e : O →+* O')
     (u : n → QuotSpan (p ^ M : O')) : (ρ g).map e • u = (ρ g').map e • u := by
-  let red : QuotSpan (p ^ M : O) →+* QuotSpan (p ^ M : O') := Ideal.quotientMap _ e (by simp)
-  have h_red (g : Gal(Ω/E)) :
-      ((ρ g).map e).map (Ideal.Quotient.mk _) = (reduceModPow p M ρ g).map red := by
-    ext i j
-    simp [reduceModPow, red]
-  rw [← map_mk_smul, ← map_mk_smul ((ρ g').map e), h_red, h_red, h_eq]
+  rw [← map_mk_smul, ← map_mk_smul ((ρ g').map e),
+    ← map_reduceModPow, ← map_reduceModPow, h_eq]
 
 /-- If `y` divides all coordinates of the point `x`, then it divides `ψ_x(g) - 1`, where `ψ_x(g)` is
 the value at `x` of the polynomial `universalChar h g = ∏ (1 + X_j) ^ (h_j g)`. -/
@@ -281,7 +270,20 @@ noncomputable def pointTwistRepresentation {σ O' : Type} [Fintype σ] [CommRing
   twistRep red χ (reduceModPow p M ρ)
 
 omit [NumberField.IsCMField E] in
-/-- Specification of the expression from `exists_monoidHom_smul_eq_pointTwist_smul`. -/
+/-- The matrix of the representation at the root point is the pointwise twist reduced
+coefficientwise modulo `p ^ M`. -/
+lemma pointTwistRepresentation_apply {σ O' : Type} [Fintype σ] [CommRing O'] {q : ℕ}
+    [NeZero q] (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)) (e : O →+* O') {x : σ → O'}
+    (hx_pow : ∀ j : σ, algebraMap O' (QuotSpan (p ^ M : O')) (1 + x j) ^ q = 1)
+    (g : Gal(Ω/E)) :
+    pointTwistRepresentation (ρ := ρ) h e hx_pow g =
+      (pointTwist h x e ρ g).map (Ideal.Quotient.mk (Ideal.span {(p ^ M : O')})) := by
+  ext i j
+  simp [pointTwistRepresentation, twistRep, pointTwist, reduceModPow, eval_universalChar]
+
+omit [NumberField.IsCMField E] in
+/-- The reduced representation acts on coefficient vectors by the pointwise twist.
+Where the original representation reduces to the identity, the action is scalar. -/
 lemma pointTwistRepresentation_spec {σ O' : Type} [Fintype σ] [CommRing O'] {q : ℕ}
     [NeZero q] (h : σ → Gal(Ω/E) →* Multiplicative (ZMod q)) (e : O →+* O') {x : σ → O'}
     (hx_pow : ∀ j : σ, algebraMap O' (QuotSpan (p ^ M : O')) (1 + x j) ^ q = 1) :
@@ -290,23 +292,9 @@ lemma pointTwistRepresentation_spec {σ O' : Type} [Fintype σ] [CommRing O'] {q
       ∀ g : Gal(Ω/E), reduceModPow p M ρ g = 1 →
         R g = algebraMap O' (QuotSpan (p ^ M : O')) (MvPolynomial.eval x (universalChar h g)) •
           1 := by
-  -- Modulo `p ^ M`, `ψ_x` is a character `χ`; take `R = χ • ρ`.
-  let B : Type := QuotSpan (p ^ M : O')
-  let χ : Gal(Ω/E) →* B := pointChar h (fun j ↦ algebraMap O' B (1 + x j)) hx_pow
-  have hχ (g : Gal(Ω/E)) : χ g = algebraMap O' B (MvPolynomial.eval x (universalChar h g)) := by
-    simp [χ, eval_universalChar]
-  let red : QuotSpan (p ^ M : O) →+* B := Ideal.quotientMap _ e (by simp)
-  let R : Gal(Ω/E) →* Matrix n n B := twistRep red χ (reduceModPow p M ρ)
-  have hR (g : Gal(Ω/E)) : R g = χ g • (reduceModPow p M ρ g).map red := rfl
-  change (∀ (g : Gal(Ω/E)) (u : n → QuotSpan (p ^ M : O')), R g • u = pointTwist h x e ρ g • u) ∧
-      ∀ g : Gal(Ω/E), reduceModPow p M ρ g = 1 →
-        R g = algebraMap O' (QuotSpan (p ^ M : O')) (MvPolynomial.eval x (universalChar h g)) •
-          1
-  refine ⟨fun g u ↦ ?_, fun g hg ↦ by simp [hR, hχ, hg, B]⟩
-  rw [← map_mk_smul]
-  congr 1
-  ext j k
-  simp [hR, hχ, pointTwist, reduceModPow, red, B]
+  refine ⟨fun g u ↦ ?_, fun g hg ↦ ?_⟩
+  · rw [pointTwistRepresentation_apply, map_mk_smul]
+  · simp [pointTwistRepresentation, twistRep, hg, eval_universalChar]
 
 /-- Let `v ∤ p` be a prime of the CM field `E` of norm `≡ 1` modulo `p ^ N`, and let `a` consist of
 a place over `v`, a Frobenius element `φ`, the tame generator `γ` and a character
@@ -498,11 +486,13 @@ lemma IsTiedPrimes.relLength_tied_le_sum_ker [ThePrime p]
   have h_tied : Sel L ⊓ ⨅ index, (tie index).ker ≤ Sel (L ∪ tieRelations I d i) := by
     rintro z ⟨hz, hz_tie⟩
     obtain ⟨h_cocycle, h_unram, hL, h_lc⟩ := mem_selmerModule_iff.1 hz
+    have h_ties : z ∈ obeying (mapRel e '' tieRelations I d i) B :=
+      (mem_obeying_mapRel_tieRelations_iff e).2 fun v hv b ↦ by
+        simpa [tie, φ, γ, sub_eq_zero] using (Submodule.mem_iInf _).1 hz_tie (⟨v, hv⟩, b)
     refine mem_selmerModule_iff.2 ⟨h_cocycle, h_unram, mem_obeying.2 ?_, h_lc⟩
-    rintro _ ⟨f, hf | ⟨index, rfl⟩, rfl⟩
+    rintro _ ⟨f, hf | hf, rfl⟩
     · exact mem_obeying.1 hL _ ⟨f, hf, rfl⟩
-    · simpa [tie, mapRel, Finsupp.mapRange_sub', Matrix.map_smul'] using
-        (Submodule.mem_iInf _).1 hz_tie index
+    · exact mem_obeying.1 h_ties _ ⟨f, hf, rfl⟩
   calc
     relLength (Sel L) (Sel (L ∪ tieRelations I d i)) ≤ relLength (Sel L) (⨅ index, (tie index).ker) :=
       relLength_le_of_mapsTo LinearMap.id (fun _ hz ↦ hz) fun z hz hz' ↦ h_tied ⟨hz, hz'⟩
@@ -555,8 +545,9 @@ lemma IsTiedPrimes.relLength_tied_le [ThePrime p]
       simp only [tiePolynomial, eval₂_finsetProd, eval₂_shiftedDet, addVal_prod,
         Fintype.sum_prod_type, Φ]
 
-/-- Release of the first prime. Let `J` be a finite set of primes of the CM field `E` that lie, with
-their conjugates, outside `S₀`. Let `d` attach to each `v ∈ J` a Frobenius element, a tame generator
+/-- Adding the ties at the first prime decreases the Selmer length by at most
+`∑ g, addVal O (ρ g - 1).det`, for `g = g₀, g₀^{-c}`.
+Let `J` be a finite set of primes of the CM field `E` that lie, with their conjugates, outside `S₀`. Let `d` attach to each `v ∈ J` a Frobenius element, a tame generator
 of inertia, a character to `ℤ / p ^ N` and a slope `(d v).2 i` in `O` for the index `i : ι`. The
 hypothesis `hp` (`IsTiedPrimes`) says this, singles out a first prime `P₀ ∈ J` of slope `0` with
 Frobenius element `φ₀` in `W`, and gives the property `V i` at the Frobenius elements of the primes
@@ -567,8 +558,7 @@ Let `ρ` modulo `p ^ M` be trivial on inertia outside `S₀` and at the elements
 `p ^ M` as `g₀` and `g₀^{-c}`. Consider the locally constant cocycles `z` for `ρ` in
 `(O / p ^ M) ^ n`, unramified outside `S` and obeying the linear relations `L` (`selmerModule`). The
 relations `tieRelations {P₀} d i` say `z(γ₀) = 0 = z(γ₀^{-c})` for the tame generator `γ₀` at `P₀`.
-Adding them lowers the length by at most `∑ v(det (ρ(g) - 1))`, over `g = g₀, g₀^{-c}` (`relLength`
-is the length of the quotient, `v = addVal` the normalised valuation). -/
+Here `relLength` is the length of the quotient and `addVal` is the normalised valuation. -/
 lemma IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det [ThePrime p] [DVR O]
     (hp : IsTiedPrimes p S₀ V W N P₀ J d) (hN : N ≠ 0)
     (i : ι) (h_unr : ∀ g ∈ inertiaAbove S₀ᶜ, reduceModPow p M ρ g = 1)

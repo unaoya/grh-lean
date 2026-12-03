@@ -33,8 +33,7 @@ Notions from other files:
 * `New.Data.eq_zero_of_weightedChain_triangleLift_eq_zero`,
   `New.Data.gridLevelForm_eq_map_transposedChain`: the chain of the `Ỹ` is injective on level `𝔟`,
   and its transpose `Θ^♭` is onto that level.
-* `New.Data.HasPeterssonDiagonalPeriodFormula`: the map `res^♭`, given by its pairings;
-  `New.Data.transposedChainPeterssonMap_range_eq_top`: at a suitable real point it is onto.
+* `New.Data.HasPeterssonDiagonalPeriodFormula`: the map `res^♭`, given by its pairings.
 * `New.Data.HasPeterssonDiagonalPeriodFormula.integral_eq_firstPathPeriod`: the pairing with the lifts of a restriction is a
   constant multiple of a period of path data on the first path.
 
@@ -76,14 +75,13 @@ lemma gridChar_detFin_eq_one (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) (n' : Type
     (gridChar ϑ (!z) i n').val (detFin s u.val) = 1 := by
   -- The tame part is trivial outside the modulus, so the value depends only on `u` modulo it.
   have h_unramified (w : FinPlace D.E) (hw : w ∉ (triangleModulus z ϑ).places) :
-      gridTamePart ϑ (!z) i w = 1 := by
+      gridLiftTamePart D.chiMLocal ϑ.tamePart (!z) i w = 1 := by
     -- The places of the modulus are the chosen and twist places, outside which the part is trivial.
-    rw [gridTamePart_apply]
     cases z <;> rw [Rows.places_levelModulus] at hw
     · exact (D.descentPair (ϑ.pow (i + 1)) (i + 1)).tame_eq_one w hw
     · exact (D.descentPair .one (i + 1)).tame_eq_one w hw
   have h_value : ((gridChar ϑ (!z) i n').val (detFin s u.val) : ℂ) =
-      (triangleModulus z ϑ).charOfTamePart (gridTamePart ϑ (!z) i)
+      (triangleModulus z ϑ).charOfTamePart (gridLiftTamePart D.chiMLocal ϑ.tamePart (!z) i)
         ((triangleModulus z ϑ).reductionGL u).val.det :=
     (gridChar_hasWeight ϑ (!z) i n').apply_det_eq_charOfTamePart h_unramified u
   ext
@@ -120,7 +118,7 @@ the identity modulo the triangle modulus. -/
 lemma formRep_pointTransposedLift_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ}
     (hi_lt : i < D.m) (x : D.GridForm z 0 (i + 1)) (u : stdLevel D.E (D.GridIndex z 0 i))
     (hu : (triangleModulus z ϑ).reductionGL u = 1) :
-    (D.gridSpace 0 z 0 i).formRep (D.gridKernel z 0 i true) u.val (pointTransposedLift ϑ z i x) =
+    (D.gridSpace 0 z 0 i).formRep (kernelPair (D.gridParam z 0 0 i) (D.gridSigns z 0 0 i) true) u.val (pointTransposedLift ϑ z i x) =
       pointTransposedLift ϑ z i x := by
   obtain ⟨-, h_arrow⟩ := (isEdgeFamily_grid_succ_right (z := z) id zero_le hi_lt).isArrow_modDatum
     (i := ϑ) (S := D.gridSpace 0 z 0 i) (T := D.gridSpace 0 z 0 (i + 1))
@@ -130,10 +128,10 @@ lemma formRep_pointTransposedLift_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : �
       (gridChar ϑ (!z) i)
       (D.gridHarmonic 0 false (!z) i z 0 i 0 (i + 1))
       (Exchange.pointDatum (triangleModulus z ϑ).ResidueRing)
-      (D.gridKernel z 0 (i + 1) true) (D.gridKernel z 0 i true)
+      (kernelPair (D.gridParam z 0 0 (i + 1)) (D.gridSigns z 0 0 (i + 1)) true) (kernelPair (D.gridParam z 0 0 i) (D.gridSigns z 0 0 i) true)
   -- As `(u, 1)` fixes the datum, `u` fixes every transposed lift.
   have h_datum := D.pairWeil_gridChar_modDatum_eq_self z ϑ i hu (u' := 1) (map_one _)
-  have h_law : (D.gridSpace 0 z 0 i).formRep (D.gridKernel z 0 i true) u.val (transposedLift x) =
+  have h_law : (D.gridSpace 0 z 0 i).formRep (kernelPair (D.gridParam z 0 0 i) (D.gridSigns z 0 0 i) true) u.val (transposedLift x) =
       transposedLift x := by
     simpa using! h_arrow.formRep_formLift_of_eq_smul (c := 1)
       ((h_datum _ _).trans (one_smul ℂ _).symm) x
@@ -144,12 +142,12 @@ lemma formRep_pointTransposedLift_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : �
 /-- Let `φ` be an element of `GridForm z 0 D.m`: a conjugate form on `Y_m` for `z = false`, a form
 on `Ỹ^m_0` for `z = true`. For a node `i < m` of that column, `transposedChain ϑ z i φ` is the image
 of `φ` at the node `i` under the composite of the transposed theta lifts between neighbouring nodes,
-a form with the weight `gridKernel z 0 i true`. Right translation `formRep` by a finite integral
+a form with the weight `-D.gridParam z 0 0 i`. Right translation `formRep` by a finite integral
 point `u` that is trivial modulo `triangleModulus z ϑ` fixes this image. -/
 lemma formRep_transposedChain_eq_self (z : Bool) (ϑ : D.MFoldTwist) {i : ℕ} (hi_lt : i < D.m)
     (φ : D.GridForm z 0 D.m) (u : stdLevel D.E (D.GridIndex z 0 i))
     (hu : (triangleModulus z ϑ).reductionGL u = 1) :
-    (D.gridSpace 0 z 0 i).formRep (D.gridKernel z 0 i true) u.val (transposedChain ϑ z i φ) =
+    (D.gridSpace 0 z 0 i).formRep (kernelPair (D.gridParam z 0 0 i) (D.gridSigns z 0 0 i) true) u.val (transposedChain ϑ z i φ) =
       transposedChain ϑ z i φ := by
   rw [transposedChain_of_lt ϑ hi_lt, LinearMap.comp_apply,
     D.formRep_pointTransposedLift_eq_self z ϑ hi_lt _ u hu]
@@ -240,7 +238,7 @@ lemma map_transposedChain_le_gridLevelForm :
     (D.GridLevelForm D.m).map (D.transposedChain 1 true 0) ≤ D.GridLevelForm 0 := by
   rintro _ ⟨φ, -, rfl⟩
   refine mem_levelSpace_formRep_iff.2 fun k hk g ↦ ?_
-  have h_fixed : (D.gridSpace 0 true 0 0).formRep (D.gridKernel true 0 0 true) k
+  have h_fixed : (D.gridSpace 0 true 0 0).formRep (kernelPair (D.gridParam true 0 0 0) (D.gridSigns true 0 0 0) true) k
       (D.transposedChain 1 true 0 φ) = D.transposedChain 1 true 0 φ :=
     D.formRep_transposedChain_eq_self true 1 (Nat.pos_of_neZero D.m) φ ⟨k, hk.1⟩
       ((mem_principalLevel_iff gridModulus_one_ideal _).1 hk)
@@ -306,23 +304,6 @@ open MeasureTheory Function Exchange Space Submodule
 
 variable {P : Parameters} (D : Data P)
 
-/-- At the given point `D.gridRestrictionPoint`, a principal-level form on `Y₀` vanishes if its
-diagonal periods against the transposed chain of every deep-level form on `Ỹ^m_0` vanish. -/
-lemma eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero :
-    let g₀ := D.gridRestrictionPoint
-    ∀ y ∈ D.PrincipalForm (D.spaceY 0),
-      (∀ φ ∈ D.GridLevelForm D.m,
-        diagonalPeriodForm 1 zero_le g₀ (conjForm D.gridKernel_zero_true_eq_star y)
-          (D.transposedChain 1 true 0 φ) = 0) → y = 0 := by
-  -- `Θ^♭` is onto the forms of level `𝔟`, and no `y ≠ 0` is orthogonal to all their restrictions.
-  let g₀ := D.gridRestrictionPoint
-  have h_eq_zero_of_orthogonal := D.gridRestrictionPoint_spec
-  dsimp only
-  intro y hy h_zero
-  refine Subtype.ext (h_eq_zero_of_orthogonal y hy fun ψ hψ ↦ ?_)
-  obtain ⟨φ, hφ, rfl⟩ := D.gridLevelForm_eq_map_transposedChain.le hψ
-  exact (D.petersson_gridRestriction_eq_diagonalPeriodForm g₀ y _).trans (h_zero φ hφ)
-
 variable {D} in
 /-- `r` is a restriction map `res^♭` at the real point `g` of the unitary group of `Ỹ^0_0`, the sum
 of `Y₀` and a line, in the sense of its pairings: every form `y` on `Y₀` of level `𝔪₀ = π_M Q`,
@@ -366,25 +347,6 @@ lemma transposedChainPeterssonMap_spec (g : GInf D.E (D.gridSigns true 0 0 0)) :
     HasPeterssonDiagonalPeriodFormula g (D.transposedChainPeterssonMap g) :=
   fun φ ↦ D.diagonalPeterssonMap_spec g (D.levelTransposedChain φ)
 
-/-- The image of `D.transposedChainPeterssonMap D.gridRestrictionPoint` is the whole space of principal-level
-forms on `Y₀`. Its source is the deep-level forms on `Ỹ^m_0`. -/
-lemma transposedChainPeterssonMap_range_eq_top :
-    (D.transposedChainPeterssonMap D.gridRestrictionPoint).range = ⊤ := by
-  let g := D.gridRestrictionPoint
-  let r := D.transposedChainPeterssonMap g
-  have hr := D.transposedChainPeterssonMap_spec g
-  -- The space is finite-dimensional, and a form `y` orthogonal to the range is zero.
-  refine orthogonal_eq_bot_iff.1 (bot_unique fun y hy ↦ Subtype.ext ?_)
-  refine D.eq_zero_of_gridRestrictionPoint_diagonalPeriodForm_eq_zero _ y.2 fun φ hφ ↦ ?_
-  have h_orthogonal : (D.spaceY 0).petersson y.1.1 (r ⟨φ, hφ⟩).1.1 = 0 :=
-    inner_eq_zero_symm.1 (hy _ (LinearMap.mem_range_self r ⟨φ, hφ⟩))
-  -- The forms of level `J_M` have the level `𝔪₀` of the trivial twist.
-  have h_pairing : (D.spaceY 0).petersson y.1.1 (r ⟨φ, hφ⟩).1.1 =
-      diagonalPeriodForm 1 zero_le g (conjForm D.gridKernel_zero_true_eq_star y.val)
-        (D.transposedChain 1 true 0 φ) :=
-    hr ⟨φ, hφ⟩ 1 _ (levelSpace_anti (levelY_le_chosenLevel ..) y.2)
-  exact h_pairing.symm.trans h_orthogonal
-
 variable {D} in
 /-- Let `r` be a restriction map at `g` (`HasPeterssonDiagonalPeriodFormula`): it sends a form `φ` of level `𝔟` on
 `Ỹ^m_0` to the form on `Y₀` with the Petersson products of `h ↦ (Θ^♭ φ) (h g)`. Let `y'` be in
@@ -401,14 +363,14 @@ lemma HasPeterssonDiagonalPeriodFormula.integral_lowerChainUpTo {g : GInf D.E (D
   -- Transpose to `Y₀`; against the transposed lift `y'Lift` of `y'`, of level `𝔪₀`, one may
   -- replace `r φ` by the restriction of `Θ^♭ φ`.
   let y'Lift : D.GridForm false 0 0 := transposedChain ϑ false 0 y'
-  let y'Lift_conj : (D.gridSpace 0 false 0 0).Form (D.gridKernel false 0 0 false) :=
+  let y'Lift_conj : (D.gridSpace 0 false 0 0).Form (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) false) :=
     conjForm (isConjKernelPair_gridKernel (by simp) true).2 y'Lift
   have h_level : y'Lift_conj ∈
       levelSpace ((D.spaceY 0).formRep (typeKernel D.paramW (D.signsY 0)))
         (levelY ϑ 0) := by
     refine mem_levelSpace_formRep_iff.2 fun k hk x ↦ ?_
     have h_fix :
-        (D.gridSpace 0 false 0 0).formRep (D.gridKernel false 0 0 true) k y'Lift = y'Lift :=
+        (D.gridSpace 0 false 0 0).formRep (kernelPair (D.gridParam false 0 0 0) (D.gridSigns false 0 0 0) true) k y'Lift = y'Lift :=
       D.formRep_transposedChain_eq_self false ϑ (Nat.pos_of_neZero D.m) y' ⟨k, (mem_levelOf.1 hk).1⟩
         ((LevelPlaces.ker_reductionGL_eq _).ge (mem_levelOf.1 hk).2)
     exact congrArg (fun F : D.GridForm false 0 0 ↦ star (F x)) h_fix
@@ -424,13 +386,13 @@ lemma HasPeterssonDiagonalPeriodFormula.integral_lowerChainUpTo {g : GInf D.E (D
     D.integral_transposedChain_mul_weightedChain false ϑ le_rfl (r φ).1 y'
 
 /-- The integral against a flat restriction is the first grid period, scaled by
-`firstPathFactor`. -/
+`ThetaLift.firstPathLevelFactor`. -/
 lemma HasPeterssonDiagonalPeriodFormula.integral_eq_firstPathPeriod
     {g : GInf D.E (D.gridSigns true 0 0 0)}
     {r : D.GridLevelForm D.m →ₗ[ℂ] D.PrincipalForm (D.spaceY 0)} (hr : HasPeterssonDiagonalPeriodFormula g r)
     (ϑ : D.MFoldTwist) (y' : D.GridForm false 0 D.m) (φ : D.GridLevelForm D.m) :
     ∫ x, y' x * D.lowerChainUpTo ϑ D.m (r φ) x ∂(D.spaceY D.m).quotMeasure =
-      D.firstPathFactor * gridPeriod (.first D.m) firstPathDatum g (ϑ, y', φ) :=
+      ThetaLift.firstPathLevelFactor (D.triangleModulus false 1) (D.gridModulus 1) D.m D.Y * gridPeriod (.first D.m) firstPathDatum g (ϑ, y', φ) :=
   (hr.integral_lowerChainUpTo ϑ y' φ).trans (diagonalPeriodForm_transposedChain_eq ϑ g y' φ)
 
 end FirstPath

@@ -226,7 +226,7 @@ def diagGL : (n → Rˣ) →* GL n R :=
 lemma coe_diagGL (t : n → Rˣ) : (diagGL t).val = Matrix.diagonal fun i : n ↦ ↑(t i) := rfl
 
 /-- The transpose of g, as an element of GL_n(R). -/
-@[simps]
+@[simps val]
 def transposeGL (g : GL n R) : GL n R where
   val := gᵀ
   inv := g⁻¹.1ᵀ
@@ -241,7 +241,7 @@ lemma invTransposeGL_apply (g : GL n R) : invTransposeGL g = transposeGL g⁻¹ 
 
 /-- For distinct indices i, j and a in R, the element 1 + aE_{ij} of GL_n(R), with inverse
 1 − aE_{ij}. -/
-@[simps]
+@[simps val]
 def transvectionGL {i j : n} (h : i ≠ j) (a : R) : GL n R where
   val := transvection i j a
   inv := transvection i j (-a)

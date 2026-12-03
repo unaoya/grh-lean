@@ -242,17 +242,6 @@ lemma gradeFlagBasis_spec (rows : List ι) (hr : ∀ i, i ∈ rows) (hn : rows.N
     simpa only [isPrimitiveMatrix_iff, ← Units.val_mul, Units.val_inj, exists_eq_right] using h_prim
   exact ⟨h_mem, h_deg h_tri, h_deg ((parabolic wt).inv_mem h_tri)⟩
 
-/-- Hermite form for the flag of the grades: for an invertible adelic matrix `Z`, the `Ô`-lattice
-spanned by its columns has a basis `b` (so `Z⁻¹ * b ∈ GL(Ô)`) such that `b` and `b⁻¹` do not lower
-the grades of the grading `Y`. -/
-lemma exists_basis_hasDegreeGe (Z : GL ι (𝔸f E)) :
-    ∃ b : GL ι (𝔸f E),
-      Z⁻¹ * b ∈ intGL ι (Ô E) ∧
-      HasDegreeGe Y.gradeOf Y.gradeOf 0 b.val ∧
-      HasDegreeGe Y.gradeOf Y.gradeOf 0 b⁻¹.val := by
-  obtain ⟨rows, hn, hr⟩ := ValuationPairOps.exists_fullOrder ι
-  exact ⟨_, Y.gradeFlagBasis_spec rows hr hn Z⟩
-
 /-- The matrix `gradedGram Y.indexEquiv M`, the standard Gram matrix for the indexing of `Y` with
 any constant `M`, has row `i` zero outside column `Y.stringReversal i`, so it pairs grade `d` only
 with grade `-d`; this is stated for its image in the finite adeles. -/
@@ -379,6 +368,22 @@ lemma exists_isGraded [Fintype X] [HasPrimitiveRoot5040 E] (x : Gf E ι) :
   intro i
   simpa [gradeProj, mulVec_diagonal, ite_mem, d', w] using
     fun (_ : Y.gradeOf i = e) ↦ hy i
+
+/-- Suppose that each translate `r x` by the finite Bessel subgroup `Y.besselFin` whose lattice is
+graded (closed under the projections to the grades) has the bounds `Y.HasLatticeBounds q k`. Then
+the orbit of `x` is bounded: some translate has both properties, as every orbit has a graded
+lattice. The field `E` is assumed to contain a primitive root of unity of order `5040`. -/
+lemma HasBoundedOrbit.of_forall {E X ι : Type} [Field E] [CMType E]
+    [Fintype ι] [DecidableEq ι] [Fintype X] [DecidableEq X] {ε : ι → ℤˣ} {s : ℕ} {N : E}
+    {V : Space E ι ε} [HasPrimitiveRoot5040 E] {Y : Grading V N X s} {q : 𝔸f E} {k : ℕ}
+    {x : Gf E ι} (h_bounds : ∀ r ∈ Y.besselFin,
+      Y.IsGraded (V.lattice (r * x)) → Y.HasLatticeBounds q k (r * x)) :
+    Y.HasBoundedOrbit q k x := by
+  obtain ⟨u, hu, h_graded⟩ :
+      ∃ u : Gf E ι, ((1, u) : G E ε) ∈ Y.unipotent ∧ Y.IsGraded (V.lattice (u * x)) :=
+    Y.exists_isGraded x
+  have hu_bessel : u ∈ Y.besselFin := Y.unipotent_le_besselGroup hu
+  exact ⟨u, hu_bessel, h_graded, h_bounds u hu_bessel h_graded⟩
 
 end Grading
 
