@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3.9 実素点の入力：離散系列の係数の周期 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>5.9 実素点の入力：離散系列の係数の周期 — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">3.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class=""><span class="no">3.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">3.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">3.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class=""><span class="no">3.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class=""><span class="no">3.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">3.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">3.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class="cur"><span class="no">3.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">4</span>定理 C：共体積と指数の下界</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
-<h2 id="sec:PM-real"><span class="secno" data-lv="1">3.9</span> 実素点の入力：離散系列の係数の周期</h2>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a></li><li><a href="part-A.html" class=""><span class="no">4</span>上の側の評価：大きさと、割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">5</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">5.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class=""><span class="no">5.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">5.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">5.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class=""><span class="no">5.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class=""><span class="no">5.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">5.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">5.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class="cur"><span class="no">5.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">6</span>下の側の評価：体積と、良いひねり</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">5 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
+<h2 id="sec:PM-real"><span class="secno" data-lv="1">5.9</span> 実素点の入力：離散系列の係数の周期</h2>
 <p><span class="anchor"></span></p>
 <p>（定義の本文を読んだ。離散系列の二つの定理は、主張だけ読んだ。）</p>
 <p>写像を作る段、残りの項の「大きさ」、主項の篩は、ベッセル関数の性質を使う。Lean では、それを<strong>ベッセル系</strong>の構造の欄として仮定し、具体的な関数（離散系列の係数の平均）が欄を満たすことを、別のまとまり（<span class="src">New/DiscreteSeries</span>、データの側の <a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/LocalBesselSystems.lean"><span class="src">New/BesselPoincare/LocalBesselSystems.lean</span></a>）で示す。ほかの段が使う性質は、この欄である。</p>
-<div class="env def" data-num="3.9.1" id="def:PM-bessel-function"><p class="env-head"><span class="env-name">定義 3.9.1</span><span class="env-title">（ベッセル関数、長さ）</span></p>
+<div class="env def" data-num="5.9.1" id="def:PM-bessel-function"><p class="env-head"><span class="env-name">定義 5.9.1</span><span class="env-title">（ベッセル関数、長さ）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L64"><code>besselLength</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L664"><code>InCut</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L64"><span class="src">New/PoincareMap/RealPlace/Basic/BesselBasic.lean:64</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L665"><span class="src">New/PoincareMap/RealPlace/Basic/BesselBasic.lean:665</span></a></p>
 <p><span class="math inline">\(\mathcal{I}\)</span> を有限集合、<span class="math inline">\(\pi : U(X_0)(\mathbb{C}) \to U_{\mathcal{I}}(\mathbb{C})\)</span> をユニタリ表現とする。<span class="math inline">\(F : G_1 \to \mathbb{C}^{\mathcal{I}}\)</span> が<strong>型 <span class="math inline">\(\pi\)</span> のベッセル関数</strong>（<code>IsBesselFunction</code>）とは、有界可測で、次の二つを満たすことである。</p>
@@ -19,7 +19,7 @@
 </ul>
 <p><span class="math inline">\(y \in G_1\)</span> の<strong>長さ</strong>は <span class="math inline">\(\ell(y) = \inf_{s \in \mathsf{S}(\mathbb{C})}(\|sy\| + 1)\)</span>（作用素ノルム）である。</p>
 </div>
-<div class="env def" data-num="3.9.2" id="def:PM-bessel-system"><p class="env-head"><span class="env-name">定義 3.9.2</span><span class="env-title">（ベッセル系）</span></p>
+<div class="env def" data-num="5.9.2" id="def:PM-bessel-system"><p class="env-head"><span class="env-name">定義 5.9.2</span><span class="env-title">（ベッセル系）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L827"><code>BesselSystem</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L798"><code>IsCutPair</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L828"><span class="src">New/PoincareMap/RealPlace/Basic/BesselBasic.lean:828</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/BesselBasic.lean#L799"><span class="src">New/PoincareMap/RealPlace/Basic/BesselBasic.lean:799</span></a></p>
 <p>実数 <span class="math inline">\(b\)</span> と自然数 <span class="math inline">\(f\)</span> について、<strong>ベッセル系</strong>は、次の組である。</p>
@@ -43,7 +43,7 @@
 <li><p><span class="math inline">\(8r \le b\)</span>。</p></li>
 </ol>
 </div>
-<div class="env def" data-num="3.9.3" id="def:PM-local-bounds"><p class="env-head"><span class="env-name">定義 3.9.3</span><span class="env-title">（局所の評価）</span></p>
+<div class="env def" data-num="5.9.3" id="def:PM-local-bounds"><p class="env-head"><span class="env-name">定義 5.9.3</span><span class="env-title">（局所の評価）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/LocalBounds.lean#L22"><code>HasLocalBounds</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/BesselLocalBounds.lean#L16"><code>BesselSeriesData.HasBesselLocalBounds</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/Basic/LocalBounds.lean#L22"><span class="src">New/PoincareMap/RealPlace/Basic/LocalBounds.lean:22</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/BesselLocalBounds.lean#L16"><span class="src">New/PoincareMap/Data/BesselLocalBounds.lean:16</span></a></p>
 <p><span class="math inline">\(W^\flat\)</span> と <span class="math inline">\(\deg\)</span>、<span class="math inline">\(J\)</span> が<strong>局所の評価を持つ</strong>とは、次の二つが成り立つことである。</p>
@@ -58,7 +58,7 @@
 </ol>
 <p><span class="math inline">\(S\)</span> のベッセル系が局所の評価を持つとは、各 <span class="math inline">\(v\)</span> で、<span class="math inline">\(S\)</span> のベッセル系 <span class="math inline">\((W_v^\flat, \deg_v, J_v)\)</span> がそうであることである。</p>
 </div>
-<div class="env def" data-num="3.9.4" id="def:PM-ds-bessel"><p class="env-head"><span class="env-name">定義 3.9.4</span><span class="env-title">（離散系列型のベッセル系）</span></p>
+<div class="env def" data-num="5.9.4" id="def:PM-ds-bessel"><p class="env-head"><span class="env-name">定義 5.9.4</span><span class="env-title">（離散系列型のベッセル系）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/BesselSystemType.lean#L31"><code>BesselSeriesData.IsDiscreteSeriesBessel</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RealPlace/BesselSystemType.lean#L26"><span class="src">New/PoincareMap/RealPlace/BesselSystemType.lean:26</span></a></p>
 <p>ベッセル系が<strong>型 <span class="math inline">\((l, k_w)\)</span></strong> であるとは、次の四つが成り立つことである。</p>
@@ -70,7 +70,7 @@
 </ol>
 </div>
 <p><strong>離散系列の側の二つの出口</strong>（主張だけ読んだ）。</p>
-<div class="env thm" data-num="3.9.5" id="thm:PM-stationary"><p class="env-head"><span class="env-name">定理 3.9.5</span><span class="env-title">（停留点での周期の下界）</span></p>
+<div class="env thm" data-num="5.9.5" id="thm:PM-stationary"><p class="env-head"><span class="env-name">定理 5.9.5</span><span class="env-title">（停留点での周期の下界）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/StationaryPeriod.lean#L774"><code>DiscreteSeries.IsSteep.stationaryPeriodPoint_spec</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/StationaryPeriod.lean#L774"><span class="src">New/DiscreteSeries/StationaryPeriod.lean:774</span></a></p>
 <p><span class="math inline">\(l\)</span> が <span class="math inline">\(U(\varepsilon)\)</span> の、<span class="math inline">\((X, M&#39;, B)\)</span> について急な（<code>IsSteep</code>）パラメータとし、<span class="math inline">\(-l&#39;\)</span> が <span class="math inline">\(U(\varepsilon \oplus 1)\)</span> の、<span class="math inline">\((X, M&#39; + 1, B)\)</span> について急なパラメータとする（<span class="math inline">\(M&#39;\)</span> は偶数、<span class="math inline">\(B \ge 1\)</span>）。次も仮定する。</p>
@@ -82,7 +82,7 @@
 </ul>
 <p>このとき、<span class="math inline">\(y \in U(\varepsilon \oplus 1)\)</span> があって、次の二つが成り立つ。 <span class="math display">\[\|y\|^2 \le \beta\]</span> <span class="math display">\[\mathrm{vol}\{g : \|g - 1\| \le 1\} \le \beta^{20(2\#n + 1)^2}\,\Bigl|\int_{U(\varepsilon)}c_l(g)\,\overline{c_{l&#39;}\bigl(y^{-1}(g \oplus 1)\,y\bigr)}\,dg\Bigr| .\]</span> ここで <span class="math inline">\(c_l\)</span> は離散系列の係数（<code>dsCoeff</code>）である。</p>
 </div>
-<div class="env thm" data-num="3.9.6" id="thm:PM-laplace"><p class="env-head"><span class="env-name">定理 3.9.6</span><span class="env-title">（ラプラスの方法）</span></p>
+<div class="env thm" data-num="5.9.6" id="thm:PM-laplace"><p class="env-head"><span class="env-name">定理 5.9.6</span><span class="env-title">（ラプラスの方法）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/LaplaceMethod.lean#L485"><code>DiscreteSeries.IsLaplaceDatum.laplace_method</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/LaplaceMethod.lean#L485"><span class="src">New/DiscreteSeries/LaplaceMethod.lean:485</span></a></p>
 <p><span class="math inline">\(j : S&#39; \to U(\varepsilon)\times U(\eta)\)</span> と <span class="math inline">\(\varphi\)</span> がラプラスのデータ（<code>IsLaplaceDatum</code>）で、パラメータの大きさについての上と同じ型の仮定を満たすとする。このとき、被積分関数 <span class="math inline">\(\theta\)</span> は可積分で、次が成り立つ。 <span class="math display">\[\nu&#39;\{s : \|j(s)_1\| \le \beta + 1,\ \|j(s)_2\| \le \beta + 1\} \le \beta^{20(\#n + \#m)^2}\Bigl\|\int\theta\,d\nu&#39;\Bigr\| .\]</span></p>
@@ -128,7 +128,7 @@
 </tbody>
 </table></div>
 </div>
-<div class="env ex" data-num="3.9.7" id="int:PM-real"><p class="env-head"><span class="env-name">解釈 3.9.7</span><span class="env-title">（読み方）</span></p>
+<div class="env ex" data-num="5.9.7" id="int:PM-real"><p class="env-head"><span class="env-name">解釈 5.9.7</span><span class="env-title">（読み方）</span></p>
 
 <ul>
 <li><p>ほかの段は、ベッセル関数を、欄（<span class="math inline">\(L^2\)</span> のノルム、切り取りの誤差 <span class="math inline">\(b^{-2r^3f}\)</span>、シューアの評価、局所の評価）としてだけ使う。離散系列の表現論は、データの側でベッセル系を作るときにだけ要る。</p></li>
@@ -136,4 +136,4 @@
 </ul>
 </div>
 
-<div class="pager"><span><a href="sec-PM-assemble.html">← 3.8 組み立て</a></span><span><a href="part-C.html">4 定理 C：共体積と指数の下界 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-PM-assemble.html">← 5.8 組み立て</a></span><span><a href="part-C.html">6 下の側の評価：体積と、良いひねり →</a></span></div></main></div></body></html>

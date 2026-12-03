@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3.2 議論の流れ — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<title>5.2 議論の流れ — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主不等式の組み立て</a></li><li><a href="part-A.html" class=""><span class="no">2</span>定理 A：持ち上げた保型形式の、大きさと割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">3.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class="cur"><span class="no">3.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">3.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">3.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class=""><span class="no">3.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class=""><span class="no">3.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">3.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">3.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class=""><span class="no">3.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">4</span>定理 C：共体積と指数の下界</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">3 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
-<h2 id="sec:PM-flow"><span class="secno" data-lv="1">3.2</span> 議論の流れ</h2>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a></li><li><a href="part-A.html" class=""><span class="no">4</span>上の側の評価：大きさと、割り切れ方</a></li><li><a href="part-PM.html" class=""><span class="no">5</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a><ol><li><a href="sec-PM-exits.html" class=""><span class="no">5.1</span>出口の主張</a></li><li><a href="sec-PM-flow.html" class="cur"><span class="no">5.2</span>議論の流れ</a></li><li><a href="sec-PM-map-build.html" class=""><span class="no">5.3</span>写像を作る：ベッセル周期と、ポアンカレ級数</a></li><li><a href="sec-PM-unfold.html" class=""><span class="no">5.4</span>展開：内積を、有理点の和に</a></li><li><a href="sec-PM-split.html" class=""><span class="no">5.5</span>和を二つに分ける：ベッセル部分群の項と、残りの項</a></li><li><a href="sec-PM-remaining.html" class=""><span class="no">5.6</span>残りの項が小さいこと</a></li><li><a href="sec-PM-main.html" class=""><span class="no">5.7</span>主項</a></li><li><a href="sec-PM-assemble.html" class=""><span class="no">5.8</span>組み立て</a></li><li><a href="sec-PM-real.html" class=""><span class="no">5.9</span>実素点の入力：離散系列の係数の周期</a></li></ol></li><li><a href="part-C.html" class=""><span class="no">6</span>下の側の評価：体積と、良いひねり</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">5 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
+<h2 id="sec:PM-flow"><span class="secno" data-lv="1">5.2</span> 議論の流れ</h2>
 <p><span class="anchor"></span></p>
 <p class="note"><strong>この章と、以下の章の確かさ。</strong>以下の各章は、段ごとに、ゴールの主張を定理の環境で述べ、Lean の宣言を引く（印 <code>snap-20261202-10</code>）。定理と定義の文面は、Lean の主張と定義を読んで、調査の担当（Claude のサブエージェント）が書いた。どこまで読んだか（証明まで／主張だけ）は、各章の初めに書いてある。書き手は、名前を Lean と機械で照合し、いくつかの主張を Lean と見比べた。全部は見比べていない。</p>
 <p>示したいのは、二つ：ポアンカレ写像（を定数倍したもの）が、長さをほぼ保つこと（ほぼ等長）と、有限群 <span class="math inline">\(\bar{\mathsf G}\)</span> で平行移動した像が、偏らずに広がっていること（二次モーメント）。議論は、次の段でできている。</p>
 <ol class="ol-plain">
-<li><p><strong>写像を作る</strong>（<a class="ref" href="sec-PM-map-build.html#sec:PM-map-build">3.3</a>）：ベッセル周期と、ポアンカレ級数。</p></li>
-<li><p><strong>展開</strong>（<a class="ref" href="sec-PM-unfold.html#sec:PM-unfold">3.4</a>）：二つのポアンカレ級数の内積を、有理点についての、積分の和に直す。ここから先は、保型形式は出てこない。</p></li>
-<li><p><strong>和を二つに分ける</strong>（<a class="ref" href="sec-PM-split.html#sec:PM-split">3.5</a>）：ベッセル部分群に入る項（ほぼ恒等写像）と、残りの項。</p></li>
-<li><p><strong>残りの項が小さい</strong>（<a class="ref" href="sec-PM-remaining.html#sec:PM-remaining">3.6</a>）：大きさ、利得、個数の三つの材料。二つの出口に共通の、本体。</p></li>
-<li><p><strong>主項</strong>（<a class="ref" href="sec-PM-main.html#sec:PM-main">3.7</a>）：二次モーメントだけが使う。</p></li>
-<li><p><strong>組み立て</strong>（<a class="ref" href="sec-PM-assemble.html#sec:PM-assemble">3.8</a>）：ほぼ等長と、二次モーメント。</p></li>
-<li><p><strong>実素点の入力</strong>（<a class="ref" href="sec-PM-real.html#sec:PM-real">3.9</a>）：離散系列の係数の周期。</p></li>
+<li><p><strong>写像を作る</strong>（<a class="ref" href="sec-PM-map-build.html#sec:PM-map-build">5.3</a>）：ベッセル周期と、ポアンカレ級数。</p></li>
+<li><p><strong>展開</strong>（<a class="ref" href="sec-PM-unfold.html#sec:PM-unfold">5.4</a>）：二つのポアンカレ級数の内積を、有理点についての、積分の和に直す。ここから先は、保型形式は出てこない。</p></li>
+<li><p><strong>和を二つに分ける</strong>（<a class="ref" href="sec-PM-split.html#sec:PM-split">5.5</a>）：ベッセル部分群に入る項（ほぼ恒等写像）と、残りの項。</p></li>
+<li><p><strong>残りの項が小さい</strong>（<a class="ref" href="sec-PM-remaining.html#sec:PM-remaining">5.6</a>）：大きさ、利得、個数の三つの材料。二つの出口に共通の、本体。</p></li>
+<li><p><strong>主項</strong>（<a class="ref" href="sec-PM-main.html#sec:PM-main">5.7</a>）：二次モーメントだけが使う。</p></li>
+<li><p><strong>組み立て</strong>（<a class="ref" href="sec-PM-assemble.html#sec:PM-assemble">5.8</a>）：ほぼ等長と、二次モーメント。</p></li>
+<li><p><strong>実素点の入力</strong>（<a class="ref" href="sec-PM-real.html#sec:PM-real">5.9</a>）：離散系列の係数の周期。</p></li>
 </ol>
-<div class="env ex" data-num="3.2.1" id="int:PM-flow"><p class="env-head"><span class="env-name">解釈 3.2.1</span><span class="env-title">（全体の性格）</span></p>
+<div class="env ex" data-num="5.2.1" id="int:PM-flow"><p class="env-head"><span class="env-name">解釈 5.2.1</span><span class="env-title">（全体の性格）</span></p>
 
 <ul>
 <li><p><strong>型としては、相対跡公式の、幾何の側の評価である。</strong>ポアンカレ級数の内積を、有理点の軌道の和に展開し、主項と、残りを分けて評価する。Lean の注釈が挙げる文献も、その系統（Petersson 1932、Jacquet–Ye 1999、Y. Liu 2014、Michel–Ramakrishnan–Yang 2023、Blomer 2023、Siegel 1935。中身は確かめていない）。</p></li>
@@ -28,4 +28,4 @@
 </ul>
 </div>
 
-<div class="pager"><span><a href="sec-PM-exits.html">← 3.1 出口の主張</a></span><span><a href="sec-PM-map-build.html">3.3 写像を作る：ベッセル周期と、ポアンカレ級数 →</a></span></div></main></div></body></html>
+<div class="pager"><span><a href="sec-PM-exits.html">← 5.1 出口の主張</a></span><span><a href="sec-PM-map-build.html">5.3 写像を作る：ベッセル周期と、ポアンカレ級数 →</a></span></div></main></div></body></html>
