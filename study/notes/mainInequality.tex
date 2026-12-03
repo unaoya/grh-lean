@@ -2762,6 +2762,36 @@ $p$ が例外（定義~\ref{def:exceptional}）でなければ、$m\cdot\mathrm{
 一段の評価：$\mathbf{x} \in \mathrm{supp}\,\Psi$、$j < m$ について $\phi_{\mathbf{x},j} \in \mathcal{R}_{\psi,j}(1, 1; p^{-D_{p,j}(\emptyset)})$（jet の割り切れ方。主張だけ）。定理~\ref{thm:divbound} を $S = \emptyset$ で使うと $-D_{p,j}(\emptyset) \le \mathrm{coll}_p(\emptyset) + (\mathrm{loss}_p - \mathrm{gain}_p)/m$。サブゴール（定理~\ref{thm:gaugechain}。$t_j = 1$、$d_j = 1$）で $j < m$ について足し、補題~\ref{lem:gaugeres} で制限する（$p \in \mathcal{P}_{\mathrm{ns}}$ なら $p \ne p_N$）。後半の $m\cdot\mathrm{coll}_p(\emptyset) \le \mathrm{loss}_p$ は、数の計算（主張だけ）。
 \end{proof}
 
+\begin{interpretation}[損 $\mathrm{loss}_p$ の中身]\label{int:Ab-loss}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}書き手が、定義と、損を使う補題の証明の骨組みを読んだ（\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}、\src{New/UpperBound/Divisibility/GainComparison.lean}、\src{New/NumberTheory/Marked/MarkedPlaces.lean}）。素数についての和の「本当の大きさ」は、書き手の概算で、Lean には無い。}}
+
+小さい非分裂の素数での損は、定義では
+\[
+  \mathrm{loss}_p = f\,(\log b)^2\,\frac{a}{p}\,\epsilon_p,\qquad \epsilon_p = m\ (p \equiv \pm1 \bmod m),\quad \epsilon_p = 1\ (\text{それ以外}),\qquad \mathrm{err}_p = 2\,\mathrm{loss}_p
+\]
+（\lean{Data.loss}、\lean{Data.allowedLoss}）。\textbf{$(\log b)^2$ は、小さい定数の代わりである。}$\mathrm{loss}_p$ は、三つの所で使われ、どこでも、証明が出す量は「定数 $\times\,f\,a/p$」で、定数を $(\log b)^2$ で上から抑えている。
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.46\linewidth}p{0.26\linewidth}@{}}
+\toprule
+使う所 & 証明が出す量 & 丸め \\
+\midrule
+衝突（例外でない $p$） & $m\cdot\mathrm{coll}_p(\emptyset) \le 2\,f\,a\,\epsilon_p/p$。衝突 $(\tau, e)$ は、$\tau$ と $u(-p^e)\tau$ の両方が $a$ の素点であること。$p \equiv \pm1$ なら $e \ge 1$ から、それ以外なら $e \ge \lceil\log_pm\rceil + 1$（例外でないこと）から & $2 \le (\log b)^2$（\lean{mul_collisionSum_le_loss}） \\
+図形の比べ（一段ごと） & $5\,f\,u$、$u = a/(pm)$。五つの項：素数の和の切り捨て $v_p\lceil\log_px_1\rceil\cdot2x^{60}$、階乗の損 $f\,n^3(1 + \log_p\mathrm{B})$、低い列 $\gamma_p\sum_\tau(\text{低い列の数})$、$p = d$ での重なり（$2fu$）。どれも、$u$ または $fu$ 以下、と抑えてある & $5 \le (\log b)^2$（\lean{le_divisibilityBound} の中）。項ごとの $u$ への丸めも、大きい（例：$n^3(1 + \log_p\mathrm{B}) \le a/(pm)$） \\
+例外の $p$ の余長 & $\sum_{\mathfrak{l} \in \Lambda}\bigl(12A_{\mathfrak{l}}/(mp) + j_p/(m^2f)\bigr) \le (14\,f\,a + p/m)/p$ & $14 + p/(mfa) \le (\log b)^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+つまり、\textbf{本当の損は、$p$ ごとに、高々 $14\,f\,a\,\epsilon_p/p$ の程度}（例外でない素数では、衝突の $2fa\epsilon_p/p$ と、図形の比べの $5fa/p$ 以下）で、定義の $\mathrm{loss}_p$ は、それより $(\log b)^2$ 倍ほど大きい。
+
+\textbf{素数についての和}（\lean{sum_allowedLoss_mul_log_le}：$\sum_p\mathrm{err}_p\log p \le u = f\,a\,(\log b)^3$）。証明は、項ごとに $\mathrm{err}_p\log p \le T/c$、$T = 8\,f\,a\,(\log b)^2\log x_1$（$c = p$、または $p = mc \pm 1$ の $c$。$p_N$ は $c = 1$）と置き、$c$ についての調和級数 $\sum_{c \le x_1}1/c \le 1 + \log x_1$ で足す。丸めは三つ：$\log p \le \log x_1$、素数についての和を、整数についての和に替えること、$(\log x_1)^2 \le (\log b)^{1/3}$ の程度の比べ。$p_N$ の項 $2mfb\log p_N \le T$ も、この中にある。
+
+\textbf{和の、本当の大きさ}（書き手の概算）。非分裂の素数の分は、メルテンスの評価 $\sum_{p < x_1}\log p/p \approx \log x_1$ から、$f\,a\log x_1$ の定数倍（$\epsilon_p = m$ の素数は、割合が $2/\varphi(m)$ なので、合わせても定数倍）。$p_N$ の分は、解釈~\ref{int:MI-pNflow} のとおり、$\tfrac{m}{2}\sum_\tau\kappa(\tau)\cdot\log p_N \approx f\,m^2\,b\log b$ の定数倍で、$m^2 \le 4x$ から、$f\,a\log b$ の定数倍。$\log x_1 \ll \log b$ なので、\textbf{和の主な項は、$p_N$ の分で、大きさは $f\,a\log b$ の定数倍}である。誤差の単位 $u = f\,a(\log b)^3$ は、それより $(\log b)^2$ 倍ほど大きい。
+
+\textbf{分かったこと。}定理 A(b) の、素数ごとの損は、(1) 非分裂の小さい素数では、衝突と、図形の比べの、$f\,a/p$ の定数倍、(2) $p_N$ では、持ち上げの重さの和、の二種類で、どちらも、定義の数は、$(\log b)^2$ か、定数倍の丸めを含む。主不等式の誤差の表の、指数の項（$10\log(1 + 2b^2)\cdot u \approx 20\,f\,a(\log b)^4$）は、本当の大きさ（$f\,a(\log b)^2$ の定数倍）より、$(\log b)^2$ 倍ほど大きい。本当の釣り合い（$m^2 \lesssim x$）は、$p_N$ の項だけにある。
+
+\textbf{まだ分からないこと。}図形の比べの五つの項を、それぞれ $u$ に丸めずに足した時の大きさ（低い列の項は、$b$ の素点で $2b/p$ の程度のはずで、$u = a/(pm)$ より、$\sqrt{x}/2$ 倍ほど小さい）。例外の素数の、$12A_{\mathfrak{l}}/(mp)$ の $12$ の出どころ。
+\end{interpretation}
+
 \subsubsection{素数ごとの加群：出口}\label{sec:Ab-localmodule}
 
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/Divisibility/LocalDivisibility.lean}、\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}。
