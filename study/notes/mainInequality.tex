@@ -707,6 +707,31 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[証明の概略]\label{int:MI-outline}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}人（数学者）と書き手のやり取りで整理した、大まかな筋である。正確な主張は、それぞれの節にある。式は、誤差と定数を省いてある。}}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{出発点は、下の側の、ベクトルの長さと体積の関係である。}目標の空間 $\mathcal{T}$（$Y_0$ の上の保型形式。$d$ 次元）を、下の反復持ち上げ $\Theta_1$ で、定値の空間 $Y_m$ の上の形式に送る。送った先で、ベクトル $\Theta_1y_1, \dots, \Theta_1y_n$ の長さの積は、それらが張る平行体の体積以上である（アダマール）。体積は、$\Theta_1$ の体積と、$y_i$ たちの、整な格子に対する指数で決まる（解釈~\ref{int:MI-lattice}）。
+\item \textbf{$\mathcal{T}$ のベクトルを、ポアンカレ写像で来るものに取りたい。}源の形式 $\varphi$（$X_0$ の上。定値）から、ポアンカレ写像で作った $y = s\mathfrak{p}\varphi \in \mathcal{T}$ を使う。
+\item \textbf{全部は取れないが、ほとんどは取れる}（定理 B）。一つの写像の像では、$\mathcal{T}$ は埋まらない。有限群の元 $s$ で平行移動した像を合わせると、$\mathcal{T}$ の $(1 - 4/b^2)$ 倍以上の次元を張る。残りは、補助の形式で補う。
+\item \textbf{ポアンカレ写像で来るベクトルは、上回りで測れる}（シーソー恒等式）。$\Theta_1(s\mathfrak{p}\varphi)$ は、$\varphi$ を上の列 $X_0 \to \cdots \to X_m$ で送って、$Y_m$ に制限したものに等しい。上の列は、定値の空間だけを通る。
+\item \textbf{上回りで測ることは、jet の話に持ち込むことである。}定値なので、持ち上げは有限和で、行列の積になる。行列の成分は、テータ関数を CM 点で微分したもの（jet）で、微分の階数は、ヤング図形の行の長さである。大きさ（無限素点）と、割り切れ方（有限素点）を、行ごとに測って足す（定理 A(a)、A(b)。解釈~\ref{int:MI-ell}）。
+\item \textbf{長さの上界は、三つの部分に分かれる}（解釈~\ref{int:MI-fourparts}）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 短い行の分：$\mathrm{main}$。
+\item 長い行の前半：超過。一つの素数 $p_N$ で打ち消す。
+\item 長い行の後半：$-m\cdot\mathrm{rem}$。素数の分布の、均等からのズレ（解釈~\ref{int:MI-excess}）。知りたい量。
+\end{itemize}
+\item \textbf{体積の下界に、同じ $\mathrm{main}$ が出る}（定理 C）。$\Theta_1$ の体積を、$L$ 値に書き直し、もう一度 jet に戻して測ると、短い行と同じ形の量が、同じ本数だけ出る（解釈~\ref{int:MI-main-vs-smain}）。
+\item \textbf{長さと体積の関係に入れると、$\mathrm{main}$ が消えて、ズレの評価が残る。}
+\[
+  \underbrace{d\cdot\mathrm{main}}_{\text{体積の下界}} \;\lesssim\; \underbrace{n\bigl(\mathrm{main} - m\cdot\mathrm{rem}\bigr)}_{\text{長さの上界}} + (\text{誤差})\quad\Longrightarrow\quad m\cdot\mathrm{rem} \;\lesssim\; (\text{誤差}) .
+\]
+これが主不等式である。$m \approx \sqrt{x}$ なので、ズレは、相対的に $x^{-1/2}$ の程度以下になる。
+\end{enumerate}
+二つの列があるのは、役目が分かれているからである：\textbf{上の列では、ベクトルを測れる}（定値。有限和、jet）が、体積は測れない。\textbf{下の列では、体積を測れる}（$L$ 値）が、ベクトルは直接には測れない。シーソー恒等式が、二つを、同じ格子の話にする。
+\end{interpretation}
+
 \begin{interpretation}[見通し：短いベクトルと、共体積の大きい格子]\label{int:MI-lattice}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}組み立ての節（\ref{sec:MI-assembly}）と、積公式の節（\ref{sec:MI-product}、\ref{sec:C-lattice}）を、格子の言葉でまとめた、書き手の絵である。「格子 $\Lambda$」は、説明のためのもので、Lean には、この形の対象は無い（下の「絵からずれる所」の 1）。}}
 
