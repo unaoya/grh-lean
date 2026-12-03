@@ -976,6 +976,55 @@ $H \ne 0$ なので、全部の素点での対数の和は、$0$ 以上である
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[積公式の使い方：ズレを評価するのではない。上界の和が、負になれない]\label{int:MI-productidea}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}二つの Lean の定理（\lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le}、\lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}）の、主張と証明を読んだ。「鋭さが要る」「何が設計されているか」は、書き手の読み。}}
+
+\textbf{問い。}「積公式に出てくる量を、各素点で丸めると、等式は成り立たなくなる。そのズレを評価するのが、主なアイディアか」。\textbf{答えは、少し違う。}ズレ（上界と、本当の値の差）は、証明のどこでも、評価しない。
+
+\textbf{やっていること}（\lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le}）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item $0$ でない複素数 $W$ を一つ作る（主不等式では $W = F(1)\cdot\det\bigl(\text{補った族の、グラム行列}\bigr)$）。
+\item 各素点で、$W$ の大きさを、\textbf{上から}抑える：
+\[
+  |\sigma(W)| \le e^{\alpha}\quad(\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}),\qquad |\iota(W)|_p \le p^{e_p}\quad(\forall\,p,\ \forall\,\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p) .
+\]
+（$p$ 進の上界が、すべての $\iota$ であることから、$W$ は代数的数になる。）
+\item 積公式は、\textbf{等式}である：$q = \mathrm{N}_{\mathbb{Q}(W)/\mathbb{Q}}(W) \ne 0$ について $\log|q| + \sum_p\log|q|_p = 0$。
+\item (2) を (3) に入れる：$n = [\mathbb{Q}(W) : \mathbb{Q}]$ として
+\[
+  0 \;=\; \log|q| + \sum_p\log|q|_p \;\le\; n\Bigl(\alpha + \sum_pe_p\log p\Bigr) .
+\]
+\end{enumerate}
+結論は、\textbf{「上界の和は、負になれない」}：$0 \le \alpha + \sum_pe_p\log p$。使ったのは、「本当の値の和は、ちょうど $0$」と、「各素点の上界」だけである。
+
+\textbf{二つの言い方の違い。}
+\begin{itemize}[leftmargin=*,nosep]
+\item ✗「丸めた量では等式が成り立たないので、そのズレを評価する」。
+\item ○「等式が成り立つ数について、各素点で上界を出す。等式があるので、上界の和は、負になれない」。
+\end{itemize}
+
+\textbf{主不等式が、ここから出る理由。}上界の和を計算すると、その中に $-m\cdot\mathrm{rem}$ が入っている：
+\[
+  \alpha + \sum_pe_p\log p \;=\; -\,n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})\qquad(\text{\ref{sec:MI-abstract} の現実の形。} n \text{ は、短いベクトルの本数}) .
+\]
+これが $0$ 以上なので、$n\,m\cdot\mathrm{rem} \le$ 誤差の項。内訳：無限素点の上界 $\alpha$ に、長さの上界 $\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$ と、体積の逆数の上界 $-\mathrm{main}$ が入り、$p$ 進の上界 $e_p$ に、指数の上界（利得 $-\hat{G}$）と、良いひねりでの $F$ の上界が入る。$\mathrm{main}$ と利得が消えて、$-m\cdot\mathrm{rem}$ が残る（\lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} が、この足し算をしている）。
+
+\textbf{「ズレ」という見方が当たっている所。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{上界は、ほぼ鋭くなければならない。}上界が、本当の値より、ずっと大きければ、「上界の和 $\ge 0$」は、中身のない不等式になる。意味があるのは、どの素点でも、上界が、本当の値に近いときだけである。ただし、近いことを\textbf{証明する必要は、ない}：近くなければ、出てくる不等式が弱くなるだけで、間違いにはならない。
+\item \textbf{鋭さを、実際に証明する所が、一つある。}体積の側である。積公式に乗せるのは、体積の\textbf{逆数} $F$ なので、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。これは、jet の評価の鋭さ（上界が、実際に達成されること）から出す（\ref{sec:C-flow} の「不等式の向き」）。
+\item \textbf{$\mathrm{rem}$ そのものが、釣り合いのずれである。}ふつうの階乗なら、無限素点での大きさと、素数での割り切れ方が、ちょうど釣り合う（解釈~\ref{int:MI-allplaces}）。ここでは、割り切れ方の上界に、類の条件と重さが付くので、\textbf{上界どうし}の釣り合いが、ずれる。そのずれが $\mathrm{rem}$ で、上界の和に残る。本当の値のずれではない。
+\end{itemize}
+
+\textbf{まとめ：何がアイディアで、何が設計か。}
+\begin{itemize}[leftmargin=*,nosep]
+\item アイディア：積公式で、上界の和が負になれないことを使う（超越数論、ディオファントス近似で、古くからある型の議論）。
+\item 設計 1：上界を、鋭く取れる対象を作る（テータ持ち上げと jet。\ref{sec:lift-jet}）。
+\item 設計 2：上界の和の中に、素数の分布のずれ $\mathrm{rem}$ が残り、ほかが消えるように、重さとレベルを選ぶ（解釈~\ref{int:MI-fourparts}）。
+\item 設計 3：残る項が $m$ 倍になり、誤差は $m$ 倍にならないように、持ち上げを $m$ 本つなぐ（$1/m \approx x^{-1/2}$ の節約）。
+\end{itemize}
+\end{interpretation}
+
 \begin{interpretation}[見通し：短いベクトルと、共体積の大きい格子]\label{int:MI-lattice}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}組み立ての節（\ref{sec:MI-assembly}）と、積公式の節（\ref{sec:MI-product}、\ref{sec:C-lattice}）を、格子の言葉でまとめた、書き手の絵である。「格子 $\Lambda$」は、説明のためのもので、Lean には、この形の対象は無い（下の「絵からずれる所」の 1）。}}
 

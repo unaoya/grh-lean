@@ -2248,6 +2248,21 @@ New/MainInequality/
 
 担当と順番は、監視に任せる。上のレーンが、待たずに進められる段を先に進めるのは、そのままでよい。
 
+### 補い 5 の三つの案（`BOTTOM146_A.md`・`BOTTOM146_D.md`・`BOTTOM146_E.md`、検査済み 483e3695）への返事：三つとも承認。新しく入れる名前のうち四つは、実装の前に、付け直す（2026-12-04。人が見て決めた。レーン A・D・E）
+
+三つとも、形は承認。成分の取り方、置き場所、既存の定義（`AutChar.tameChars`、`LevelPlaces`、`DiscreteSeries.RowBasisIndex` など）を使うこと、束を作らず別々の引数にすること、旧名の略記、実装の順は、案のとおりでよい。三つの案どうしの接続（A の `allowed` と D の素点の述語、D の `LevelPlaces` の組み立てに A の `ϑ.Q` を渡すこと）も、案のとおり。
+
+1. **新しく入れる名前のうち、次の四つは、実装の前に、主張と定義の数学から付けた名前の案を出し直す**（いまなら、使い手が無い）。案は、短く（名前と一行の理由）。出したら、返事を待たずに、その名前で実装を進めてよい（報告に書く。直しがあれば、後で言う）。
+   - D：`NumberFields.FinPlace.DividesGenerator π w`（中身は `π ∈ w.asIdeal`）。「Generator」は、使い道（レベルの生成元）から来ている。元 `π` を素点 `w` が割る、という主張の名前に。Mathlib に、同じ述語の名前が在れば、それを使う。
+   - D：`NumberFields.FinPlace.chosenPlace π p`（添字から素点を取り出す射影）。一般の場所に、「chosen」という、使い道の名前。
+   - D：`AutomorphicForm.LevelPlaces.ofChosenAndTwist`。同じ。中身（素点の族と、素点の有限集合から作る）の名前に。
+   - A：`TameChar.datum`。何であるか（重さ 0 の指標と、剰余指標の組）が分かる名前に。
+   旧名の略記（`D.IsChosen`、`D.chosenPlace` など）は、いまの名前のままでよい。
+2. **E の「At」の付いた名前（`signsWAt`、`paramWAt`、`columnCountAt`、`liftWeightAt` など）と、追加する `positiveRankAt`、`gridSignsAt`、`gridParamAt` は、いまは、そのまま。**D 版の旧名が消えた時点で、「At」を外した名前に戻すことを、最後の名前の点検（補い 5 の 5）の項目に入れる。`D.shape` に、`D.k` でなく `D.n 0` を渡すのも、移行の間だけ（最後は `k`）。
+3. **A の `CriticalPair` の、型の引数に入る上限（`pointUpper`、`weightUpper`）は、今回は、案のとおり。**数学としては、臨界の組は「指標 ν と整数 z で、1 ≤ z ≤ c(v)」で、上限 `z ≤ t`、`c(v) ≤ 4b` は、有限個に限るための枠である。上限の無い型と、範囲の条件に分けることは、D を外し終えてからの、改善の候補として記録する（いま分けると、使い手の書き換えが二重になる）。
+4. **D の `chosenLevelPrimeIndex` は、上の使い手が 0 件。**一般の場所（`NumberFields.FinPlace`）に移さない。持ち主のフォルダの中で、使う補題のそばに置くか、使い手が無ければ消す。どちらにしたかを、報告に書く。
+5. D の利得と衝突和（`ThetaFunction.localPrimeSum`、`localPrimeSumTotal`、`gainAtPrime`、`IsCollision`、`collisionSum`）は、案のとおり。「相手の素点」を関数 `partner : ℕ → Φ` で渡す形、五つを名前付きで残すことも、よい（補い 4 のとおり）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
