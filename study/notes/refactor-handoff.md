@@ -2212,6 +2212,17 @@ New/MainInequality/
 
 **確かでない所。**メインは、二つの案の節と、一行の要約を読んだ。局所のベッセル系の定義は、読んでいない。
 
+### すでに動かした層の中で、Data を読むモジュール（62）の扱い（2026-12-04。人が決めた。監視へ。作業は、フォルダの持ち主のレーン）
+
+監視の一覧（`study/private/par/for-main/moved-but-reading-Data.txt`）：第 1 波・第 2 波で下の層に動かしたモジュールのうち、import の閉包で `New.Setting.Data` を読むものが 62（`KeyTheorems.GoodTwists` 32、`AutomorphicTheory.ThetaFunction` 18、`AutomorphicTheory.ThetaLift` 7、`KeyTheorems.PoincareMap` 4、`AutomorphicTheory.AutomorphicForm` 1）。メインが、印 `snap-20261203-8` のソースで見た所：61 のうち 40 は、本文に `Data` も `Parameters` も出てこない。`Data` に届くのは、`src/New` に残るモジュール（`New.NumberTheory.Twists.TameCharacters`、`New.NumberTheory.Levels.LevelM.ChosenPlaceFamily`、`New.YoungDiagram.Indices.RowIndices`、`New.YoungDiagram.Sizes.TruncatedDiagramCounts` など）を読んでいるため。`New.Setting.Data` を直に読むのは 3。
+
+**扱い。上の層へは、戻さない。**持ち主のレーンが、段の切れ目で、次の三つに分けて、片付ける。
+- **ア. import が残っているだけ**（その先の宣言を、何も使っていない）：import を外す。
+- **イ. `Data` に関係ない宣言を、`Data` を読むモジュールから借りている**：その宣言を、`Data` を読まないモジュールに切り出して、下の層の、主題のフォルダへ動かす。借りる側の import を、そちらに付け替える。切り出す元が、一番下の三つ（`Setting`・`NumberTheory`・`YoungDiagram`）の中に在る時：**宣言を、そのまま、別のファイルに分けて動かすだけなら、行ってよい**（中身の書き換えではない。候補 137 の時の「置き場所だけの移動」と同じ扱い）。主張や定義を変える必要が出たら、止めて、案を報告に。
+- **ウ. 本当に、`Data` から作った対象を使っている**：候補 146 の対象。済むまで、いまの場所に置いたまま、一覧に残す。
+
+**数える。**区切りの印のたびに、この数（下の層で、`Data` を import の閉包で読むモジュール）を、監視が数えて、知らせる。ア・イ・ウの内訳も、分かる範囲で。最後に 0 になれば、「`Data` を読むのは、最後の層だけ」が、ファイルの単位でも成り立つ。道具は `study/tools/modules_not_importing.py`。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
