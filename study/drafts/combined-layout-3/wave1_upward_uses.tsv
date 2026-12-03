@@ -1,0 +1,16 @@
+主題	宣言	モジュール	使う先の主題	使う先の宣言	使う先のモジュール
+K2	New.BesselSeriesData.MatchesGradedSpace	New.PoincareMap.Series.FittingSpaceGroups	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.MatchesGradedSpace.J_eq_ratGram	New.PoincareMap.Series.FittingSpaceGroups	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.MatchesGradedSpace.coe_adelicEquiv_inclX	New.PoincareMap.Series.SourceFrameCoordinates	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.MatchesGradedSpace.gradeOf_eq_two_mul_sub_level	New.PoincareMap.Series.SourceFrameCoordinates	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.MatchesGradedSpace.index_eq	New.PoincareMap.Series.FittingSpaceGroups	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.MatchesGradedSpace.mem_besselGroup_iff_mem_besselS	New.PoincareMap.Series.SourceFrameCoordinates	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.MatchesGradedSpace.shift_eq_smul_besselCharMatrix	New.PoincareMap.Series.PeriodExpansion	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	New.BesselSeriesData.scaledSiegelConst_mul_archimedeanDecayFactor_le	New.PoincareMap.MainTerm.Constants	24	New.one_le_rootDiscr	New.Setting.Data
+K2	New.Shape.submatrix_fromBlocks_besselIndexEquiv	New.PoincareMap.Series.SourceFrameCoordinates	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	_private.New.PoincareMap.Series.FittingSpaceGroups.0.New.Shape.besselIndexEquiv.match_1.splitter	New.PoincareMap.Series.FittingSpaceGroups	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	_private.New.PoincareMap.Series.FittingSpaceGroups.0.New.Shape.besselIndexEquiv.match_3.splitter	New.PoincareMap.Series.FittingSpaceGroups	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	_private.New.PoincareMap.Series.PeriodExpansion.0.New.Shape.besselIndexEquiv.match_1.splitter	New.PoincareMap.Series.PeriodExpansion	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	_private.New.PoincareMap.Series.PeriodExpansion.0.New.Shape.besselIndexEquiv.match_3.splitter	New.PoincareMap.Series.PeriodExpansion	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	_private.New.PoincareMap.Series.SourceFrameCoordinates.0.New.Shape.besselIndexEquiv.match_1.splitter	New.PoincareMap.Series.SourceFrameCoordinates	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
+K2	_private.New.PoincareMap.Series.SourceFrameCoordinates.0.New.Shape.besselIndexEquiv.match_3.splitter	New.PoincareMap.Series.SourceFrameCoordinates	L2	New.Shape.besselIndexEquiv	New.AutomorphicForm.Spaces.GradedLiftSpaces
