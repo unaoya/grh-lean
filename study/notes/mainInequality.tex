@@ -707,6 +707,34 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[見通し：上の側の上界は、四つに分かれる]\label{int:MI-fourparts}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}組み立ての式（\ref{sec:MI-assembly}）と、量の意味の解釈（\ref{int:MI-excess}、\ref{int:MI-excess2}、\ref{int:MI-main-vs-smain}）を、言葉でまとめたもの。利得 $G$ の出入り（上界に $+2G$、指数に $-2\hat{G}$。組み立ての段 (5) で消える）は、省いてある。}}
+
+持ち上げた形式の「大きさ $-$ 割り切れ方」を、ヤング図形の行ごとに足す。上の側の上界（定理 A(a) の $\ell$）は、次の四つに分かれる。
+\begin{center}\small
+\begin{tabular}{@{}p{0.13\linewidth}p{0.13\linewidth}p{0.36\linewidth}p{0.28\linewidth}@{}}
+\toprule
+部分 & どの行か & 式 & どうなるか \\
+\midrule
+① $\mathrm{main}$ & 短い行 & $mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ & 下の側の下界（定理 C）と同じ式。消える \\
+② 超過 & 長い行の前半 & $\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ & $p_N$ で消す。端数だけ残る \\
+③ ズレ & 長い行の後半 & $-m\cdot\mathrm{rem}$ & 欲しいもの。残る \\
+④ 誤差 & --- & 丸め、持ち上げの費用、指数の損など & 上から抑えるだけ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{どの部分も、無限素点と有限素点の両方を含む。}大きさ $s_\infty$ が無限素点の側、割り切れ方 $s_{\mathrm{fin}}$ が有限素点の側で、積公式に乗せるために、合わせてある。
+\item \textbf{② だけが、特別である。}超過は、「大きさ」から「割り切れ方の平均」を引いた残りで、有限素点の側に、相手がいない。そこで、$p_N$ という一つの素数を、相手として用意する。
+\item \textbf{$s_{\mathrm{main}}$ は、長い行を ② と ③ に分ける線である。}どちらも、上の側の中の話で、下の側は、長い行を知らない。
+\item \textbf{結論。}上界と下界で挟むと
+\[
+  \underbrace{\mathrm{main}}_{\text{下界}} \;\lesssim\; \underbrace{\mathrm{main} + (\text{② の端数}) - m\cdot\mathrm{rem} + (\text{④})}_{\text{上界}} ,
+\]
+① が消えて、$m\cdot\mathrm{rem} \lesssim (\text{誤差の合計})$ が残る。これが主不等式で、右辺 $fa(\log b)^5$ が、誤差の合計の上界である。
+\end{itemize}
+\end{interpretation}
+
 \begin{interpretation}[主不等式の気持ち]\label{int:MI-feeling}
 細かい定義の前に、主不等式が何をしているかを、言葉で書く。根拠は、\ref{sec:MI-rem} と \ref{sec:MI-exponents} にある。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]

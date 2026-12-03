@@ -22,7 +22,62 @@
 <li><p>右辺 <span class="math inline">\(fa(\log b)^5 = u\,(\log b)^2\)</span> は、誤差の単位の、<span class="math inline">\((\log b)^2\)</span> 倍。下で見るように、証明の中の誤差の合計は、一次元あたり <span class="math inline">\(u\log b\)</span> の定数倍なので、最後に、<span class="math inline">\(\log b\)</span> ひとつ分の余裕がある。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="2.1.3" id="int:MI-feeling"><p class="env-head"><span class="env-name">解釈 2.1.3</span><span class="env-title">（主不等式の気持ち）</span></p>
+<div class="env ex" data-num="2.1.3" id="int:MI-fourparts"><p class="env-head"><span class="env-name">解釈 2.1.3</span><span class="env-title">（見通し：上の側の上界は、四つに分かれる）</span></p>
+
+<p class="note"><strong>確かさ。</strong>組み立ての式（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">2.7</a>）と、量の意味の解釈（<a class="ref" href="sec-goal.html#int:MI-excess">1.2.3</a>、<a class="ref" href="sec-goal.html#int:MI-excess2">1.2.4</a>、<a class="ref" href="sec-goal.html#int:MI-main-vs-smain">1.2.5</a>）を、言葉でまとめたもの。利得 <span class="math inline">\(G\)</span> の出入り（上界に <span class="math inline">\(+2G\)</span>、指数に <span class="math inline">\(-2\hat{G}\)</span>。組み立ての段 (5) で消える）は、省いてある。</p>
+<p>持ち上げた形式の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」を、ヤング図形の行ごとに足す。上の側の上界（定理 A(a) の <span class="math inline">\(\ell\)</span>）は、次の四つに分かれる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 36%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">部分</th>
+<th style="text-align: left;">どの行か</th>
+<th style="text-align: left;">式</th>
+<th style="text-align: left;">どうなるか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">① <span class="math inline">\(\mathrm{main}\)</span></td>
+<td style="text-align: left;">短い行</td>
+<td style="text-align: left;"><span class="math inline">\(mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span></td>
+<td style="text-align: left;">下の側の下界（定理 C）と同じ式。消える</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">② 超過</td>
+<td style="text-align: left;">長い行の前半</td>
+<td style="text-align: left;"><span class="math inline">\(\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p_N\)</span> で消す。端数だけ残る</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">③ ズレ</td>
+<td style="text-align: left;">長い行の後半</td>
+<td style="text-align: left;"><span class="math inline">\(-m\cdot\mathrm{rem}\)</span></td>
+<td style="text-align: left;">欲しいもの。残る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">④ 誤差</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">丸め、持ち上げの費用、指数の損など</td>
+<td style="text-align: left;">上から抑えるだけ</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<ul>
+<li><p><strong>どの部分も、無限素点と有限素点の両方を含む。</strong>大きさ <span class="math inline">\(s_\infty\)</span> が無限素点の側、割り切れ方 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が有限素点の側で、積公式に乗せるために、合わせてある。</p></li>
+<li><p><strong>② だけが、特別である。</strong>超過は、「大きさ」から「割り切れ方の平均」を引いた残りで、有限素点の側に、相手がいない。そこで、<span class="math inline">\(p_N\)</span> という一つの素数を、相手として用意する。</p></li>
+<li><p><strong><span class="math inline">\(s_{\mathrm{main}}\)</span> は、長い行を ② と ③ に分ける線である。</strong>どちらも、上の側の中の話で、下の側は、長い行を知らない。</p></li>
+<li><p><strong>結論。</strong>上界と下界で挟むと <span class="math display">\[\underbrace{\mathrm{main}}_{\text{下界}} \;\lesssim\; \underbrace{\mathrm{main} + (\text{② の端数}) - m\cdot\mathrm{rem} + (\text{④})}_{\text{上界}} ,\]</span> ① が消えて、<span class="math inline">\(m\cdot\mathrm{rem} \lesssim (\text{誤差の合計})\)</span> が残る。これが主不等式で、右辺 <span class="math inline">\(fa(\log b)^5\)</span> が、誤差の合計の上界である。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="2.1.4" id="int:MI-feeling"><p class="env-head"><span class="env-name">解釈 2.1.4</span><span class="env-title">（主不等式の気持ち）</span></p>
 <p> 細かい定義の前に、主不等式が何をしているかを、言葉で書く。根拠は、<a class="ref" href="#sec:MI-rem">2.1.2</a> と <a class="ref" href="sec-MI-scales.html#sec:MI-exponents">2.8.1</a> にある。</p>
 <ol class="ol-arabicparen">
 <li><p><strong>抑えたいのは <span class="math inline">\(\mathrm{rem}\)</span> である。</strong><span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(x\)</span> までの素数についての和の、期待値からのずれを、まとめたもの。</p></li>
@@ -67,7 +122,7 @@
 </table></div>
 </div>
 <p>評価したい点 <span class="math inline">\(x\)</span> は、対象の数としては、二つの重さの比 <span class="math inline">\(a/b\)</span> である。もう一つの切れ目 <span class="math inline">\(x_1\)</span> も、重さの比 <span class="math inline">\(a/(a/x_1)\)</span> として入る。</p></li>
-<li><p><strong><span class="math inline">\(m\)</span> だけが、<span class="math inline">\(\mathrm{rem}\)</span> と独立である。</strong><span class="math inline">\(m\)</span> は、テータ持ち上げを繰り返す回数で、<span class="math inline">\(\mathrm{rem}\)</span> の定義には現れない（<span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、パラメータ <span class="math inline">\(q_0\)</span>、<span class="math inline">\(d\)</span> と、素点の個数、<span class="math inline">\(a\)</span> だけで決まる。補題 <a class="ref" href="#lem:MI-remeq">2.1.5</a>）。主不等式は「<span class="math inline">\(m\)</span> 倍しても、まだ右辺以下」と言うので、<span class="math inline">\(m\)</span> を大きく取れるほど、<span class="math inline">\(\mathrm{rem}\)</span> の評価は強くなる。</p></li>
+<li><p><strong><span class="math inline">\(m\)</span> だけが、<span class="math inline">\(\mathrm{rem}\)</span> と独立である。</strong><span class="math inline">\(m\)</span> は、テータ持ち上げを繰り返す回数で、<span class="math inline">\(\mathrm{rem}\)</span> の定義には現れない（<span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span>、パラメータ <span class="math inline">\(q_0\)</span>、<span class="math inline">\(d\)</span> と、素点の個数、<span class="math inline">\(a\)</span> だけで決まる。補題 <a class="ref" href="#lem:MI-remeq">2.1.6</a>）。主不等式は「<span class="math inline">\(m\)</span> 倍しても、まだ右辺以下」と言うので、<span class="math inline">\(m\)</span> を大きく取れるほど、<span class="math inline">\(\mathrm{rem}\)</span> の評価は強くなる。</p></li>
 <li><p><strong>しかし、<span class="math inline">\(m\)</span> は、いくらでも大きくできるわけではない。</strong>持ち上げを繰り返すこと自体は、何回でもできる。制約は、誤差の側から来る：誤差の中に、<span class="math inline">\(m^2\)</span> に比例するもの（大きさ <span class="math inline">\(f\,m^2\,b\)</span>）があり、許される誤差は <span class="math inline">\(f\,a = f\,x\,b\)</span> の大きさなので、<span class="math inline">\(m^2 \lesssim x = a/b\)</span>。つまり、<span class="math inline">\(m\)</span> は <span class="math inline">\(\sqrt{x} = \sqrt{a/b}\)</span> の程度までしか取れない（<span class="math inline">\(a = xb\)</span> なので、<span class="math inline">\(x\)</span> は <span class="math inline">\(a/b\)</span>。<span class="math inline">\(m\)</span> は、その平方根まで）。</p></li>
 <li><p><strong>主不等式は、「<span class="math inline">\(m\)</span> が <span class="math inline">\(\sqrt{x}\)</span> の程度でも、成り立つ」と言っている。</strong>これで、<span class="math inline">\(\mathrm{rem}\)</span> の相対的な大きさが <span class="math inline">\(x^{-1/2}\)</span> の程度になり、後の議論（片側の評価から、零点が無いこと）に使える。</p></li>
 <li><p><strong>許容されるデータの条件は、そのためにある。</strong><span class="math inline">\(m \approx \sqrt{x}\)</span> という、ぎりぎりの設定で、定理 A・B・C の準備が、全部、整うように、ほかの数（<span class="math inline">\(r\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(x_1\)</span>、レベルの素数 <span class="math inline">\(M\)</span>、<span class="math inline">\(p_N\)</span>）の大きさを決めてある。</p></li>
@@ -104,27 +159,27 @@
 <li><p><strong>打ち消し合う量が、いくつもある。</strong>主な量 <span class="math inline">\(\mathrm{main}\)</span>（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ <span class="math inline">\(m\)</span> 本と、レベル <span class="math inline">\(p_N\)</span> の間）、そして <span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>（<span class="math inline">\(\mathrm{rem}\)</span> と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。<strong>打ち消しには、二種類ある。</strong>構造から、自動的に起きるもの（<span class="math inline">\(\mathrm{main}\)</span>、利得、<span class="math inline">\(f\)</span>・<span class="math inline">\(a\)</span>・<span class="math inline">\(b\)</span>）と、データの大きさを合わせて、起こすもの（無限素点での超過：<span class="math inline">\(\log p_N \approx m\log(\bar\kappa M\,\mathrm{rd}_E/2\pi)\)</span> と、<span class="math inline">\(p_N\)</span> を選ぶ）。後者の代償が、<span class="math inline">\(p_N\)</span> での、<span class="math inline">\(m^2\)</span> に比例する誤差である。打ち消した後に残る誤差が、<span class="math inline">\(m^2 \lesssim x\)</span> の制約を作る。</p></li>
 </ol>
 </div>
-<h3 id="zztok302zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">2.1.2</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
+<h3 id="zztok307zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">2.1.2</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
 <p><span class="anchor" id="sec:MI-rem"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a>。</p>
 <p>主不等式が、何を、どう抑えたいのかを、はっきりさせる。<span class="math inline">\(\mathrm{rem}\)</span> が、素数の分布のズレとして、どういう量かは、量の定義の所の解釈 <a class="ref" href="sec-goal.html#int:MI-excess">1.2.3</a> に書いた。主張は Lean の本文を読んだ。証明は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L31"><code>Data.primeRemainder_le</code></a> の本文だけ読んだ。</p>
-<div class="env def" data-num="2.1.4" id="def:MI-R"><p class="env-head"><span class="env-name">定義 2.1.4</span><span class="env-title">（素数の和の、剰余）</span></p>
+<div class="env def" data-num="2.1.5" id="def:MI-R"><p class="env-head"><span class="env-name">定義 2.1.5</span><span class="env-title">（素数の和の、剰余）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L75"><code>primeRemainder</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L67"><code>logDerivMean</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:75</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:67</span></p>
 <p><span class="math inline">\(q \ge 1\)</span>、<span class="math inline">\(y &gt; 0\)</span> について <span class="math display">\[R_q(y) \;=\; \sum_{n \le y}\lambda_q(n)\Bigl(\frac1n - \frac1y\Bigr) \;-\; \frac{\log y}{\varphi(q)} \;-\; c_q,\]</span> <span class="math inline">\(\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)\)</span>（<span class="math inline">\(n \equiv 1 \bmod q\)</span>）、<span class="math inline">\(\lambda_q(n) = 0\)</span>（それ以外）。<span class="math inline">\(c_q\)</span> は、<span class="math inline">\(R_q(y) \to 0\)</span>（<span class="math inline">\(y \to \infty\)</span>）となる定数。</p>
 </div>
-<div class="env thm" data-num="2.1.5" id="lem:MI-remeq"><p class="env-head"><span class="env-name">補題 2.1.5</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、剰余で書ける）</span></p>
+<div class="env thm" data-num="2.1.6" id="lem:MI-remeq"><p class="env-head"><span class="env-name">補題 2.1.6</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、剰余で書ける）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L186"><code>Data.totalRemainder_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L176"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:176</span></a></p>
 <p><span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> を、<span class="math inline">\(a\)</span> の素点、<span class="math inline">\(b\)</span> の素点の集合とすると <span class="math display">\[\mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .\]</span></p>
 </div>
-<div class="env thm" data-num="2.1.6" id="lem:MI-oneside"><p class="env-head"><span class="env-name">補題 2.1.6</span><span class="env-title">（主不等式から、片側の評価）</span></p>
+<div class="env thm" data-num="2.1.7" id="lem:MI-oneside"><p class="env-head"><span class="env-name">補題 2.1.7</span><span class="env-title">（主不等式から、片側の評価）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L31"><code>Data.primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L31"><span class="src">New/OneSidedBound.lean:31</span></a></p>
 <p><span class="math display">\[R_{q_0}(x) \;\le\; \frac{\varphi(q_0)\,(\log b)^6}{m} \;+\; \bigl|R_{q_0}(x_1)\bigr| \;+\; \log b\cdot\bigl|R_1(x_1)\bigr| .\]</span></p>
 </div>
-<p>証明：補題 <a class="ref" href="#lem:MI-remeq">2.1.5</a> を <span class="math inline">\(R_{q_0}(x)\)</span> について解き、<span class="math inline">\(\mathrm{rem} \le fa(\log b)^5/m\)</span>（定理 <a class="ref" href="#thm:MI">2.1.1</a>）を入れ、<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span> と <span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> を使う。</p>
-<div class="env ex" data-num="2.1.7" id="int:MI-four"><p class="env-head"><span class="env-name">解釈 2.1.7</span><span class="env-title">（どう評価が出ればよいか。四つの数は、どこに入るか）</span></p>
+<p>証明：補題 <a class="ref" href="#lem:MI-remeq">2.1.6</a> を <span class="math inline">\(R_{q_0}(x)\)</span> について解き、<span class="math inline">\(\mathrm{rem} \le fa(\log b)^5/m\)</span>（定理 <a class="ref" href="#thm:MI">2.1.1</a>）を入れ、<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span> と <span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> を使う。</p>
+<div class="env ex" data-num="2.1.8" id="int:MI-four"><p class="env-head"><span class="env-name">解釈 2.1.8</span><span class="env-title">（どう評価が出ればよいか。四つの数は、どこに入るか）</span></p>
 
 <ul>
 <li><p><strong>欲しいもの</strong>は、<span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span>（大きい <span class="math inline">\(x\)</span> で。上からだけ）。これがあれば、片側の判定法で、<span class="math inline">\(\mathrm{Re}\,s &gt; \tfrac12\)</span> に零点が無いことが出る（主不等式からリーマン予想までの文書）。<span class="math inline">\(R_q\)</span> は <span class="math inline">\(1/n\)</span> の重みの和なので、<span class="math inline">\(x^{-1/2}\)</span> は、ふつうの素数の和の誤差で言えば <span class="math inline">\(\sqrt{x}\)</span> に当たる。</p></li>
@@ -132,7 +187,7 @@
 <li><p><strong><span class="math inline">\(a = xb\)</span></strong>：<span class="math inline">\(\mathrm{rem}\)</span> 全体に掛かる因子。主不等式の右辺にも <span class="math inline">\(a\)</span> があるので、<strong>消える</strong>。</p></li>
 <li><p><strong><span class="math inline">\(f\)</span></strong>：<span class="math inline">\(\mathrm{rem}\)</span> には、素点の個数 <span class="math inline">\(\#\Phi_b\)</span>、<span class="math inline">\(\#\Phi_a\)</span> として入る（<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span>、<span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span>）。右辺の <span class="math inline">\(f\)</span> と、<strong><span class="math inline">\(\log b\)</span> ひとつを除いて消える</strong>。<span class="math inline">\(f\)</span> を大きくしても、不等式は緩くならない：<span class="math inline">\(\mathrm{rem}\)</span> も、同じ割合で大きくなる。</p></li>
 <li><p><strong><span class="math inline">\(b\)</span></strong>：<span class="math inline">\(R\)</span> の引数には入らない。<span class="math inline">\(a = xb\)</span> を通して因子として入り（消える）、残るのは <span class="math inline">\(\log b\)</span> の冪だけ。データは <span class="math inline">\(\log b \le 2x^{\varepsilon}\)</span> で取れる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L73"><code>eventually_exists_data_scales</code></a>）ので、<span class="math inline">\((\log b)^6 \le 64x^{6\varepsilon}\)</span>。逆に言えば、<span class="math inline">\(b\)</span> は <span class="math inline">\(\exp(x^{\varepsilon})\)</span> まで大きく取れる、ほぼ自由な数である。<a class="ref" href="sec-MI-scales.html#sec:MI-kinds">2.8.3</a> の (iii)（<span class="math inline">\(b \ge x^{93}\)</span>、<span class="math inline">\(b \ge 9x_1^2\)</span> など）に大きな余裕があるのは、このため。</p></li>
-<li><p><strong><span class="math inline">\(m\)</span></strong>：<strong><span class="math inline">\(\mathrm{rem}\)</span> には、入っていない。</strong><span class="math inline">\(m\)</span> は、証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。<span class="math inline">\(m\)</span> を大きく取れるほど、同じ <span class="math inline">\(\mathrm{rem}\)</span> について、強い評価になる。<span class="math inline">\(m \ge \sqrt{x}\)</span> なら、補題 <a class="ref" href="#lem:MI-oneside">2.1.6</a> の第一項は <span class="math inline">\(x^{-1/2 + 6\varepsilon}\)</span> の定数倍。</p></li>
+<li><p><strong><span class="math inline">\(m\)</span></strong>：<strong><span class="math inline">\(\mathrm{rem}\)</span> には、入っていない。</strong><span class="math inline">\(m\)</span> は、証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。<span class="math inline">\(m\)</span> を大きく取れるほど、同じ <span class="math inline">\(\mathrm{rem}\)</span> について、強い評価になる。<span class="math inline">\(m \ge \sqrt{x}\)</span> なら、補題 <a class="ref" href="#lem:MI-oneside">2.1.7</a> の第一項は <span class="math inline">\(x^{-1/2 + 6\varepsilon}\)</span> の定数倍。</p></li>
 <li><p><strong><span class="math inline">\(x_1\)</span></strong>：補助の、もっと大きい切れ目。<span class="math inline">\(R_{q_0}(x_1)\)</span>、<span class="math inline">\(R_1(x_1)\)</span> は、素数定理で小さい（<span class="math inline">\(\log x_1 \ge x^{\varepsilon/12}\)</span> と取って、<span class="math inline">\(x^{-2}\)</span> 以下。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L95"><code>eventually_abs_primeRemainder_exp_le</code></a>）。</p></li>
 <li><p><strong>まとめ。</strong><span class="math inline">\(a\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(b\)</span> は、両辺で打ち消し合う、舞台の大きさである（証明が動くために、大きく取る）。評価の強さを決めるのは、<span class="math inline">\(m\)</span> だけ。だから、問題は、「<span class="math inline">\(m\)</span> を、<span class="math inline">\(x\)</span> に対して、どこまで大きく取れるか」になる。答えが <span class="math inline">\(m \approx \sqrt{x}\)</span>（<a class="ref" href="sec-MI-scales.html#sec:MI-reading">2.8.5</a>）。</p></li>
 </ul>
