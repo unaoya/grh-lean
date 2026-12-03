@@ -2166,6 +2166,28 @@ New/MainInequality/
 **補い 3 への追加（全レーン。`code-quality.md` 7.2 に足した）。**
 > 純粋な計算の補題（有限積の式、行列式の式など）は、土台に置き、式として名前を付ける。数学の名前（体積、`L` 値、ひねり、持ち上げ）は、その対象を引数に取る定義と定理に付ける。
 
+### 候補 146 への補い 4：意味を持つ量の名前は、消さない。成分を引数に取る定義として、付け直す（2026-12-04。人が決めた。全レーン）
+
+メインが、補い 3 の点検の一覧（`REPORT_{A,B,C,D,E}.md`）と、見取り図の「補い 2」（`PLAN146_{A..E}.md`）を読み、人が決めた。
+
+**決まり（`code-quality.md` 7.2 に足した）。**
+> D 版の定義を消す時、評価の中で意味を持つ量（誤差の項、損、利得、因子、素数の種類の集合、構成の途中の対象）は、成分を引数に取る定義として、名前を残す。式に展開して、名前を消さない。一か所でしか使わない、意味の薄い略記は、展開してよい。
+
+理由：不等式を丸めずに、出どころの量のまま運ぶ（7.3.1）には、量に名前が付いていることが要る。素数ごとの評価を種類で分ける（7.3.2）には、種類に名前が付いていることが要る。D 版の定義を消す（補い 1・2）のは、成分からの定義に置き換えるためで、名前を無くすためではない。
+
+**点検の一覧の扱い。**
+- **そのままでよいもの**（対象を残して、一般の構成に付け替えたもの）。A：`initialCutPoints`、`movedDatum`、`unfoldedPeriod`、`doubleLiftRealFactor`、`cutPoints`、`cutMultiplicity`。D：`liftCompression`、`comparisonDet`、`chainDeterminant`、`singleLiftDeterminant`、`heckeMainPair`、`exchangePairAtPoint`、`gluingClassSum`。E：`liftTargetRep`、`integralRamifiedAt`、`heckeTransferScale`。B：`peterssonRestrictPoint`。C：該当なし、のとおり。
+- **そのままでよいと見ているもの**（組み合わせ的な対象を、一般の型にしたもの。害が見えれば、報告に）。A：`cutSumAt`・`cutSum` → `weightedCutSum`、`lowerChainCutScale` → `iteratedCutIntegral`。B：`turnPathDatum`、`applyPathTurns`、`firstLastPathDatum`、`GridPathDatum`。
+- **名前を付け直すもの**（成分を引数に取る定義として。D 版に戻すのではない）。
+  - **A**：誤差の項 `restrictionLogError`、`stirlingLevelExcess`、`expandedTranslationLogBound`、`chainLogClassCount`、`chainCombinationLogError`（`compositeLiftLogError` が、名前の付いた項の和として読めるように）。シーソーのシュワルツ関数 `seesawDatum`。
+  - **E**：素数の種類 `ordinaryPrimesModLifts`、`ordinaryPrimesOffModLifts`、`exceptionalSmallPrimes`、`IsLossFreePrime`。損 `ordinaryPrimeLoss`（候補 144 で作ったもの。種類ごとの損の定義と、種類ごとの和の補題が、名前で読めるように。見取り図の「補い 2」の順 1 のとおり、分類と費用を、成分から作る定義にする）。
+  - **D**：正規化した逆体積の二つ（六つの案への返事のとおり。対象を持つ定義に、名前を付ける）。
+- **レーンが判断して、報告するもの。**B：`firstPathIntegralFactor`、`lowerChainPairingFactor`、`lastPathPeriodTermCount`、`turnsPeriodFactor`。D：`chainGramIndexConstant`、`chainGramIndexFactor`、`chainGramCoefficient`、`chainDeterminantFactor`。評価の式（補助の形式の大きさ、鎖の行列式の因子分解）に、項や因子として現れるなら、付け直す。証明の中の、一度きりの略記なら、そのままでよい。どちらにしたかを、理由と一緒に。
+
+**見取り図の「補い 2」について。**五つとも、受け取った。向きは、そのままでよい（C の成分の表に、ほかが合わせる。大きな束を作らない。一番下の三つは、読み取りと境界の照合まで）。一番下の三つの書き換えの案は、出た時に、人が見る。D の見取り図の `chainRatioFactor`（任意の数の積）は、補い 3 への追加（純粋な計算は土台に、式として名前を。数学の名前は、対象を持つ定義に）に合わせる。
+
+**確かでない所。**メインは、一覧と見取り図を読んだだけで、消した定義の中身は、読んでいない。「そのままでよい」の判断は、報告の説明による。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
