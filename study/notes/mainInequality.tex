@@ -945,97 +945,125 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \item \textbf{指数}：$V$ の元の族 $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y)$。$T_\psi y_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形）。
 \end{itemize}
 
-\subsubsection{主張（案）：理想と、現実}\label{sec:MI-abstract-ideal}\label{sec:MI-abstract-partial}
+\subsubsection{理想の形}\label{sec:MI-abstract-ideal}
 
-出てくる数：
+まず、いちばん簡単な場合：$V$ の基底が、すべて、短いベクトルで取れる場合を考える。
+
+\textbf{出てくる数。}
 \begin{itemize}[leftmargin=*,nosep]
 \item $R$：知りたい量。
 \item $M$、$G$、$\hat{G}$：仮定に、逆の符号で二回ずつ現れて、結論から消える数。
-\item $\varepsilon$、$E$、$\delta$、$a_p$、$\beta$、$c_p$：誤差。
-\item $e_p$：素数ごとの指数の上界（負になりうる）。$a_p$、$c_p$、$e_p$ は、有限個の $p$ を除いて $0$。
+\item $\varepsilon$、$E$、$\delta$、$a_p$：誤差。
+\item $e_p$：素数ごとの指数の上界（負になりうる）。$a_p$、$e_p$ は、有限個の $p$ を除いて $0$。
 \end{itemize}
 
-\textbf{二つの場合に、共通の仮定}（体積の側）。
+\textbf{仮定。}
 \begin{center}\small
-\begin{tabular}{@{}p{0.07\linewidth}p{0.62\linewidth}p{0.23\linewidth}@{}}
+\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
 \toprule
  & 仮定 & 素点 \\
 \midrule
-(H1) & 関数 $F : \mathrm{Tw} \to \mathbb{C}^\times$ があって、$F(\psi)\,Z(\psi) = F(1)\,Z(1)$（$\forall\,\psi$） & 等式 \\
-(H2) & $|\sigma(F(1))| \le e^{-d\cdot M + E}$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$） & 無限素点。体積の下界 \\
-(H3) & 各 $\iota$（$p$ の上）に、$p$ で許される $\xi_\iota \in \mathrm{Tw}$ があって、$|\iota(F(\xi_\iota))|_p \le p^{a_p}$ & 有限素点。良いひねり \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{ベクトルの側の仮定}を、二つの場合で並べる。
-\begin{center}\small
-\begin{tabular}{@{}p{0.07\linewidth}p{0.41\linewidth}p{0.44\linewidth}@{}}
-\toprule
- & 理想：短い基底が取れる & 現実：短いベクトルは $n < d$ 本 \\
-\midrule
-(H4) & $V$ の基底 $y_1, \dots, y_d$ があって、$\|T_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$） & 一次独立な $y_1, \dots, y_n \in V$ があって、$\|T_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$） \\[3pt]
- & \multicolumn{2}{@{}l}{どちらも、$\ell = M - R + 2G + \varepsilon$} \\[3pt]
-(H5) & $N_{\iota,\psi}(y) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$）。$\ \sum_pe_p\log p \le -d\,\hat{G} + \delta$ & 同じ。$\ \sum_pe_p\log p \le -n\,\hat{G} + \delta$ \\[3pt]
-(H6) & （要らない） & $z_1, \dots, z_{d-n} \in V$ があって、$(y, z)$ は $V$ の基底。$\|T_1z_i\|_\sigma^2 \le e^{\beta}$。関数 $\gamma : \mathrm{Tw} \to \mathbb{C}^\times$ があって、各 $\iota$ で、$\gamma(\xi_\iota)\,T_{\xi_\iota}z_i \in \Lambda_{\xi_\iota,\iota} \cap \Lambda_{\xi_\iota,\bar\iota}$、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}$ \\[3pt]
-(H7) & （要らない） & $M \ge 0$ \\
+(H1) & 関数 $F : \mathrm{Tw} \to \mathbb{C}^\times$ があって、$F(\psi)\,Z(\psi) = F(1)\,Z(1)$（$\forall\,\psi$） & 等式 \\[3pt]
+(H2) & $|\sigma(F(1))| \le e^{-d\cdot M + E}$（$\forall\,\sigma \in \mathrm{Aut}\,\mathbb{C}$） & 無限素点。体積の下界 \\[3pt]
+(H3) & 各 $\iota$（$p$ の上）に、$p$ で許される $\xi_\iota \in \mathrm{Tw}$ があって、$|\iota(F(\xi_\iota))|_p \le p^{a_p}$ & 有限素点。良いひねり \\[3pt]
+(H4) & $V$ の基底 $y_1, \dots, y_d$ があって、$\|T_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$）。ここで $\ell = M - R + 2G + \varepsilon$ & 無限素点。短いベクトル \\[3pt]
+(H5) & 同じ基底 $y$ について、$N_{\iota,\psi}(y) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$）。ここで $\sum_pe_p\log p \le -d\,\hat{G} + \delta$ & 有限素点。指数 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \textbf{結論。}
-\begin{center}\small
-\begin{tabular}{@{}p{0.07\linewidth}p{0.86\linewidth}@{}}
-\toprule
-理想 & $\displaystyle d\cdot R \;\le\; d\cdot\varepsilon \;+\; 2d\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p$ \\[8pt]
-現実 & $\displaystyle n\cdot R \;\le\; n\cdot\varepsilon \;+\; 2n\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-右辺は、どちらも、誤差だけである。現実の場合は、$n = d$ で、理想の場合になる。
+\[
+  d\cdot R \;\le\; d\cdot\varepsilon \;+\; 2d\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p .
+\]
+右辺は、誤差だけである。
 
 \textbf{何が消えるか。}
 \begin{center}\small
-\begin{tabular}{@{}p{0.12\linewidth}p{0.36\linewidth}p{0.4\linewidth}@{}}
+\begin{tabular}{@{}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
 \toprule
 消える数 & 正の側 & 負の側 \\
 \midrule
-$M$ & 体積の下界 (H2)：$d\cdot M$ & 長さの上界 (H4) の $\ell$ の中：$n\cdot M$ \\
-$G$、$\hat{G}$ & 長さの上界 (H4) の $\ell$ の中：$2n\,G$ & 指数 (H5) の中：$-2n\,\hat{G}$ \\
+$M$ & 体積の下界 (H2)：$d\cdot M$ & 長さの上界 (H4) の $\ell$ の中：$d\cdot M$ \\
+$G$、$\hat{G}$ & 長さの上界 (H4) の $\ell$ の中：$2d\,G$ & 指数 (H5) の中：$-2d\,\hat{G}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-$\ell$ と $e_p$ は、どちらも、単独では大きな数である。$M$ は、ちょうど消える（理想）。$G$ と $\hat{G}$ は、差 $G - \hat{G}$ が、誤差として残る。
+$\ell$ と $e_p$ は、どちらも、単独では大きな数である。$M$ は、ちょうど消える。$G$ と $\hat{G}$ は、差 $G - \hat{G}$ が、誤差として残る。
 
-\subsubsection{証明の筋}
-
-$v = (y, z)$（理想の場合は $v = y$）として、数 $H = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)$ を、二通りに測る。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{無限素点。}アダマールと (H4)、(H6) で、行列式は $e^{n\ell + (d-n)\beta}$ 以下。(H2) と合わせて $|\sigma(H)| \le e^{n\ell + (d-n)\beta - dM + E}$。
-\item \textbf{素点 $\iota$。}グラム行列式は、体積と、基底の行列式の積なので、(H1) から $H = F(\xi_\iota)\cdot\det\bigl(\langle T_{\xi_\iota}v_i, T_{\xi_\iota}v_k\rangle\bigr)$ と書き直せる。これを
+\textbf{証明の筋。}数 $H = F(1)\cdot\det\bigl(\langle T_1y_i, T_1y_k\rangle\bigr)$ を、二通りに測る。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{無限素点。}アダマールと (H4) で、行列式は $e^{d\ell}$ 以下。(H2) と合わせて
 \[
-  H \;=\; \Bigl(|\gamma(\xi_\iota)|^{2(d-n)}\det\bigl(\langle T_{\xi_\iota}v_i, T_{\xi_\iota}v_k\rangle\bigr)\Bigr)\cdot\Bigl(|\gamma(\xi_\iota)|^{-2(d-n)}F(\xi_\iota)\Bigr)
+  |\sigma(H)| \;\le\; e^{d\ell - dM + E} .
 \]
-と分ける。一つ目の因子は、$z$ の行を $\gamma(\xi_\iota)$ 倍したグラム行列式である。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整で、$z$ の行は整なので、残るのは $y$ の指数だけ：(H5)（$\iota$ と $\bar\iota$ で）から、$p^{2e_p}$ 以下。二つ目の因子は、(H3)、(H6) から、$p^{(d-n)c_p + a_p}$ 以下。この段は、Lean の補題（補題~\ref{lem:C-product}）の主張そのものである。
-\item \textbf{積公式。}$T_1$ が単射で、$v$ が基底なので、$H \ne 0$。$0$ でない数は、すべての素点での大きさの対数の和が $0$ 以上（補題~\ref{lem:C-rational}）：
+\item \textbf{素点 $\iota$。}グラム行列式は、体積と、基底の行列式の積なので、(H1) から
+\[
+  H \;=\; F(\xi_\iota)\cdot\det\bigl(\langle T_{\xi_\iota}y_i, T_{\xi_\iota}y_k\rangle\bigr)
+\]
+と書き直せる。$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整なので、(H5)（$\iota$ と $\bar\iota$ で）から、行列式は $p^{2e_p}$ 以下。(H3) と合わせて
+\[
+  |\iota(H)|_p \;\le\; p^{2e_p + a_p} .
+\]
+\item \textbf{積公式。}$T_1$ が単射で、$y$ が基底なので、$H \ne 0$。$0$ でない数は、すべての素点での大きさの対数の和が $0$ 以上（補題~\ref{lem:C-rational}）：
+\[
+  d\cdot M \;\le\; d\cdot\ell + E + \sum_p(2e_p + a_p)\log p .
+\]
+\item \textbf{打ち消し。}$\ell = M - R + 2G + \varepsilon$ と、$\sum_pe_p\log p \le -d\hat{G} + \delta$ を入れると、$d\cdot M$ が両辺から消えて、結論になる。
+\end{enumerate}
+
+\subsubsection{現実の形：短いベクトルが、基底に足りない}\label{sec:MI-abstract-partial}
+
+\textbf{理想の形は、そのままでは実現できない。}(H4) を満たす、$V$ の基底は、取れない。取れるのは、$n < d$ 本の、一次独立な、短いベクトルだけである。そこで、残りの $d - n$ 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。少し複雑になるが、同じ仕組みで、不等式が出る。
+
+\textbf{仮定の変え方。}(H1)、(H2)、(H3) は、そのまま。(H4)、(H5) を、$n$ 本についての仮定に替え、二つ足す。新しい誤差の数：$\beta$、$c_p$（有限個の $p$ を除いて $0$）。
+\begin{center}\small
+\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.6\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+ & 仮定 & 素点 \\
+\midrule
+(H4$'$) & 一次独立な $y_1, \dots, y_n \in V$ があって、$\|T_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$）。ここで $\ell = M - R + 2G + \varepsilon$ & 無限素点。短いベクトル \\[3pt]
+(H5$'$) & その $y$ について、$N_{\iota,\psi}(y) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$）。ここで $\sum_pe_p\log p \le -n\,\hat{G} + \delta$ & 有限素点。指数 \\[3pt]
+(H6) & $z_1, \dots, z_{d-n} \in V$ があって、$(y, z)$ は $V$ の基底。大きさ：$\|T_1z_i\|_\sigma^2 \le e^{\beta}$（$\forall\,i$、$\forall\,\sigma$）。分母：関数 $\gamma : \mathrm{Tw} \to \mathbb{C}^\times$ があって、各 $\iota$ で、$\gamma(\xi_\iota)\,T_{\xi_\iota}z_i \in \Lambda_{\xi_\iota,\iota} \cap \Lambda_{\xi_\iota,\bar\iota}$、かつ $\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}$ & 補うベクトル \\[3pt]
+(H7) & $M \ge 0$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{結論。}
+\[
+  n\cdot R \;\le\; n\cdot\varepsilon \;+\; 2n\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) .
+\]
+$n = d$ なら、理想の形である。
+
+\textbf{証明の、変わる所。}$v = (y, z)$ として、同じ数 $H = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)$ を測る。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{無限素点。}アダマールで、$z$ の分が加わる：行列式は $e^{n\ell + (d-n)\beta}$ 以下。
+\item \textbf{素点 $\iota$。}$z$ の行は、そのままでは整でないので、$\gamma(\xi_\iota)$ を掛けて整にし、掛けた分を、外に出す：
+\[
+  H \;=\; \Bigl(|\gamma(\xi_\iota)|^{2(d-n)}\det\bigl(\langle T_{\xi_\iota}v_i, T_{\xi_\iota}v_k\rangle\bigr)\Bigr)\cdot\Bigl(|\gamma(\xi_\iota)|^{-2(d-n)}F(\xi_\iota)\Bigr) .
+\]
+一つ目の因子は、$z$ の行を $\gamma(\xi_\iota)$ 倍したグラム行列式で、$z$ の行は整なので、残るのは $y$ の指数だけ：$p^{2e_p}$ 以下。二つ目の因子は、$p^{(d-n)c_p + a_p}$ 以下。この段は、Lean の補題（補題~\ref{lem:C-product}）の主張そのものである。
+\item \textbf{積公式。}
 \[
   d\cdot M \;\le\; n\cdot\ell + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) + E + \sum_p(2e_p + a_p)\log p .
 \]
-\item \textbf{打ち消し。}$\ell = M - R + 2G + \varepsilon$ と、$\sum_pe_p\log p \le -n\hat{G} + \delta$ を入れる。左辺の $d\cdot M$ と、右辺の $n\cdot M$ の差 $(d - n)M$ は、(H7) で捨てる。
-\end{itemize}
+\item \textbf{打ち消し。}左辺は $d\cdot M$、右辺の $\ell$ の中は $n\cdot M$ なので、$(d - n)M$ が、左辺に残る。(H7) で捨てる。
+\end{enumerate}
 
-\subsubsection{理想と現実の違い}
-
+\textbf{理想の形との違い。}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$M$ が、全部は消えない。}$-(d - n)M$ が残る。符号が有利なので、$M \ge 0$ を仮定して捨てる。
+\item \textbf{$M$ が、全部は消えない。}$(d - n)M$ が残る。符号が有利なので、$M \ge 0$ を仮定して捨てる。
 \item \textbf{補う費用。}$(d - n)\bigl(\beta + \sum_pc_p\log p\bigr)$ が足される。$n$ で割るので、不足の割合 $(d - n)/d$ が小さければ、$\beta$ が大きくても、収まる。
-\item \textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
+\item \textbf{消える数の係数が、$d$ から $n$ に変わる。}$G$ と $\hat{G}$ は、どちらも $2n$ 倍で出るので、打ち消しは、同じように起きる。
 \end{itemize}
+
+\textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
 
 \subsubsection{具体的な入力との対応}
 
 \begin{center}\small
-\begin{tabular}{@{}p{0.07\linewidth}p{0.47\linewidth}p{0.38\linewidth}@{}}
+\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
 \toprule
  & 具体的には & 根拠 \\
 \midrule
@@ -1046,14 +1074,14 @@ $G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸�
 (H1) & 鎖の行列式の等式。$F$ は、$L$ 値の比などから、式で作る & ラリスの内積公式（等式）。\ref{sec:C-chain} \\
 (H2) & $F(1)$ の、無限素点での大きさ & jet の鋭さ（下の側） \\
 (H3) & 良いひねりの存在 & ガロア表現の側の議論。\ref{sec:C-goodtwists} \\
-(H4) & 短い形式が、$n \ge (1 - 4/b^2)\,d$ 本 & 定理 A(a) と定理 B。\textbf{上回り（シーソー）は、ここで使う} \\
-(H5) & 指数の評価。$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & 定理 A(b)。上回りは、ここでも使う \\
+(H4$'$) & 短い形式が、$n \ge (1 - 4/b^2)\,d$ 本 & 定理 A(a) と定理 B。\textbf{上回り（シーソー）は、ここで使う} \\
+(H5$'$) & 指数の評価。$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & 定理 A(b)。上回りは、ここでも使う \\
 (H6) & 補助の形式。$\beta = b_{\mathrm{aux}}$、$\sum_pc_p\log p = b_\gamma$ & \ref{sec:C-aux} \\
 (H7) & $\mathrm{main} \ge 0$ & \lean{mainAmount_nonneg} \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{上の列（補助の空間と、四角形）は、主張には現れない。}(H4)、(H5) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。組み立ての節（\ref{sec:MI-assembly}）の六つの段は、「現実」の場合の証明に、具体的な数を入れたものである。
+\textbf{上の列（補助の空間と、四角形）は、主張には現れない。}(H4$'$)、(H5$'$) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（\ref{sec:MI-assembly}）の六つの段は、現実の形の証明に、具体的な数を入れたものである。
 
 \subsubsection{注}
 
