@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">2 筋：不等式を組み立てる</a></div>
 <h2 id="sec:stateC"><span class="secno" data-lv="1">2.5</span> 定理 C の主張</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok576zz-記号"><span class="secno" data-lv="2">2.5.1</span> 記号</h3>
+<h3 id="zztok581zz-記号"><span class="secno" data-lv="2">2.5.1</span> 記号</h3>
 <p><span class="anchor" id="sec:C-notation"></span></p>
 <p>定理 A の部の記号を、そのまま使う。この章で要るものだけ、並べる。</p>
 <div class="center">
@@ -62,7 +62,7 @@
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok579zz-共体積と指数"><span class="secno" data-lv="2">2.5.2</span> 共体積と、指数</h3>
+<h3 id="zztok584zz-共体積と指数"><span class="secno" data-lv="2">2.5.2</span> 共体積と、指数</h3>
 <p><span class="anchor" id="sec:C-defs"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">NumberTheory/ProductFormula/TwistedLattice/Covolume.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/TargetLattice.lean"><span class="src">New/ThetaLift/LowerRow/TargetLattice.lean</span></a>、<span class="src">NumberTheory/ProductFormula/CoordinateMinors.lean</span>。</p>
 <div class="env def" data-num="2.5.1" id="def:C-covolume"><p class="env-head"><span class="env-name">定義 2.5.1</span><span class="env-title">（共役のグラム行列、共体積）</span></p>
@@ -76,7 +76,7 @@
 <p><span class="math inline">\(p\)</span> を素数、<span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、<span class="math inline">\(\psi \in \mathrm{Tw}^{(m)}\)</span> とする。<span class="math inline">\(\mathcal{A}(Y_m)_\psi\)</span> を <span class="math inline">\(\Theta_\psi\)</span> の行き先の空間、<span class="math inline">\(\Lambda_{\psi,\iota}\)</span> を、その中の、<span class="math inline">\(\iota\)</span> で整な形式の加群とする。<span class="math inline">\(J\)</span> を有限集合、<span class="math inline">\(c = (c_j)_{j \in J} : \mathcal{A}(Y_m)_\psi \to \mathbb{C}^J\)</span> を線形写像、<span class="math inline">\(y = (y_i)_{i \le n}\)</span> を <span class="math inline">\(\mathcal{T}\)</span> の元の族とする。 <span class="math display">\[\Lambda_\iota(c) = \{\eta : |\iota(c_j(\eta))|_p \le 1\ (\forall\,j)\},\qquad
   N_{\iota,\psi}(c; y) \;=\; \max_{e : \{1,\dots,n\} \to J}\Bigl|\iota\Bigl(\det\bigl(c_{e(k)}(\Theta_\psi y_i)\bigr)_{i,k \le n}\Bigr)\Bigr|_p .\]</span></p>
 </div>
-<h3 id="zztok598zz-定理-c"><span class="secno" data-lv="2">2.5.3</span> 定理 C</h3>
+<h3 id="zztok603zz-定理-c"><span class="secno" data-lv="2">2.5.3</span> 定理 C</h3>
 <p><span class="anchor" id="sec:C-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/RegularFamilyBudget.lean"><span class="src">New/Setting/Sizes/RegularFamilyBudget.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean"><span class="src">New/LowerBound/HeckeValues/MainPairReciprocal.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/SingleLiftVolumeReciprocal.lean"><span class="src">New/LowerBound/SingleLiftVolumeReciprocal.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeReciprocal.lean"><span class="src">New/LowerBound/ChainVolumeReciprocal.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryFormSpanning.lean"><span class="src">New/LowerBound/AuxiliaryFormSpanning.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/TheoremC.lean"><span class="src">New/LowerBound/TheoremC.lean</span></a>。</p>
 <div class="env def" data-num="2.5.3" id="def:C-errors"><p class="env-head"><span class="env-name">定義 2.5.3</span><span class="env-title">（誤差の量）</span></p>
@@ -112,7 +112,7 @@
 <li><p>以前の Lean には、指数を「成分が整な行列」で述べた形の定理があった（名前は <span class="sans-serif">integral_forms_long</span>。「長い」は、共体積と指数の和に下界がある、という意味）。主不等式が使わないので、消した。</p></li>
 </ul>
 </div>
-<h3 id="zztok624zz-定理-c-の組み立て"><span class="secno" data-lv="2">2.5.4</span> 定理 C の組み立て</h3>
+<h3 id="zztok629zz-定理-c-の組み立て"><span class="secno" data-lv="2">2.5.4</span> 定理 C の組み立て</h3>
 <p><span class="anchor" id="sec:C-assembly"></span></p>
 <p>定理 C の証明は、<strong>一つの数 <span class="math inline">\(W\)</span> を作り、その大きさを、すべての素点で上から抑えて、積公式に入れる</strong>（Lean の証明の本文を読んだ。印 <code>snap-20261203-1</code> の形）。<span class="math inline">\(y_1, \dots, y_n\)</span>、<span class="math inline">\(c\)</span>、<span class="math inline">\(\delta\)</span>、<span class="math inline">\((e_p)\)</span>、<span class="math inline">\(S\)</span> は、定理の仮定のもの。</p>
 <ol class="ol-plain">

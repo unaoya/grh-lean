@@ -945,7 +945,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \item \textbf{指数}：$v = (v_1, \dots, v_d) \in V^d$ について、$N_{\iota,\psi}(v)$。$F_\psi v_i$ たちが、格子 $\Lambda_{\psi,\iota}$ に対して、どれだけ大きいかを測る数（座標の行列の、小行列式のノルムの最大。定義~\ref{def:index} の形）。
 \end{itemize}
 
-\subsubsection{主張（案）}
+\subsubsection{主張（案）：理想の形}\label{sec:MI-abstract-ideal}
 
 実数 $M$、$E$、$\ell$ と、素数ごとの実数 $a_p$、$e_p$（有限個の $p$ を除いて $0$）について、次の五つを仮定する。
 \begin{center}\small
@@ -972,6 +972,49 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \item \textbf{素点 $\iota$。}グラム行列式は、体積と、基底の行列式の積なので、(H1) から $H = G(\xi_\iota)\cdot\det\bigl(\langle F_{\xi_\iota}v_i, F_{\xi_\iota}v_k\rangle\bigr)$ と書き直せる。$\bar\iota$ で整なものと $\iota$ で整なものの内積は整なので、(H5)（$\iota$ と $\bar\iota$ で）から、行列式は $p^{2e_p}$ 以下。(H3) と合わせて $|\iota(H)|_p \le p^{2e_p + a_p}$。
 \item \textbf{積公式。}$F_1$ が単射で、$v$ が基底なら、$H \ne 0$。$0$ でない数は、すべての素点での大きさの対数の和が $0$ 以上（補題~\ref{lem:C-rational}）：$0 \le (d\ell - dM + E) + \sum_p(2e_p + a_p)\log p$。
 \end{itemize}
+
+\subsubsection{主張（案）：短いベクトルが、基底に足りない場合}\label{sec:MI-abstract-partial}
+
+理想の形は、そのままでは実現できない：(H4) を満たす、$V$ の基底は、取れない。取れるのは、$n < d$ 本の、一次独立な、短いベクトルだけである。残りの $d - n$ 本を、別の種類のベクトル（短くはないが、大きさと分母が分かっているもの）で補う。同じ設定で、次の形になる。
+
+(H1)、(H2)、(H3) は、そのまま仮定する。(H4)、(H5) を、次の三つに替える。
+\begin{center}\small
+\begin{tabular}{@{}p{0.08\linewidth}p{0.61\linewidth}p{0.23\linewidth}@{}}
+\toprule
+ & 仮定 & 素点 \\
+\midrule
+(H4$'$) & 一次独立な $y_1, \dots, y_n \in V$ があって、$\|F_1y_i\|_\sigma^2 \le e^{\ell}$（$\forall\,i$、$\forall\,\sigma$） & 無限素点。短いベクトル \\
+(H5$'$) & $y = (y_1, \dots, y_n)$ について、$N_{\iota,\psi}(y) \le p^{e_p}$（$\forall\,\iota$、$p$ で許される $\forall\,\psi$） & 有限素点。指数 \\
+(H6) & $z_1, \dots, z_{d-n} \in V$ があって、$(y, z)$ は $V$ の基底。$\|F_1z_i\|_\sigma^2 \le e^{\beta}$（$\forall\,i$、$\forall\,\sigma$）。関数 $\gamma : \mathrm{Tw} \to \mathbb{C}^\times$ があって、各 $\iota$ で、$\gamma(\xi_\iota)\,F_{\xi_\iota}z_i \in \Lambda_{\xi_\iota,\iota} \cap \Lambda_{\xi_\iota,\bar\iota}$、$\bigl|\iota\bigl(|\gamma(\xi_\iota)|^{-2}\bigr)\bigr|_p \le p^{c_p}$ & 補うベクトル。大きさ $\beta$ と、分母 $c_p$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+このとき
+\[
+  d\cdot M \;\le\; n\cdot\ell \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) \;+\; E \;+\; \sum_p(2e_p + a_p)\log p .
+\]
+$n = d$ なら、理想の形である。
+
+\textbf{証明の筋。}$v = (y, z)$ として、同じ数 $H = G(1)\cdot\det\bigl(\langle F_1v_i, F_1v_k\rangle\bigr)$ を測る。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{無限素点。}アダマールで、行列式は $e^{n\ell + (d-n)\beta}$ 以下。
+\item \textbf{素点 $\iota$。}$H = \bigl(|\gamma(\xi_\iota)|^{2(d-n)}\det\langle F_{\xi_\iota}v_i, F_{\xi_\iota}v_k\rangle\bigr)\cdot\bigl(|\gamma(\xi_\iota)|^{-2(d-n)}G(\xi_\iota)\bigr)$ と分ける。一つ目の因子は、$z$ の行を $\gamma(\xi_\iota)$ 倍したグラム行列式で、$z$ の行は整なので、残るのは $y$ の指数だけ：$p^{2e_p}$ 以下。二つ目の因子は、$p^{(d-n)c_p + a_p}$ 以下。
+\item \textbf{積公式。}同じ。
+\end{itemize}
+素点 $\iota$ での段は、Lean の補題（補題~\ref{lem:C-product}）の主張そのものである。
+
+\textbf{知りたい量が出る形。}$\ell = M - R + \varepsilon$ を入れると
+\[
+  n\cdot R \;\le\; n\cdot\varepsilon \;-\; (d - n)\,M \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) \;+\; E \;+\; \sum_p(2e_p + a_p)\log p .
+\]
+理想の形との違いは、二つである。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$M$ が、全部は消えない。}下界の $d\cdot M$ に対して、上界に出るのは $n\cdot M$ で、$-(d - n)M$ が残る。$M \ge 0$ なら、符号が有利なので、捨てられる（仮定が一つ増える：$M \ge 0$）。
+\item \textbf{補う費用。}$(d - n)\bigl(\beta + \sum_pc_p\log p\bigr)$ が足される。$n$ で割るので、一本あたり $\tfrac{d-n}{n}(\beta + \cdots)$：不足の割合 $(d - n)/d$ が小さければ、$\beta$ が大きくても、収まる。
+\end{itemize}
+具体的には、$d - n \le 4d/b^2$（定理 B）、$\beta = b_{\mathrm{aux}}$、$\sum_pc_p\log p = b_\gamma$（補助の形式。\ref{sec:C-aux}）で、費用は $(d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b$。組み立ての段 (3)、(4)、(6) が、この形である。
+
+\textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$F_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
 
 \subsubsection{知りたい量は、主張の外で出る}
 
@@ -1006,7 +1049,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \subsubsection{調整が要る所}
 
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{基底が $d$ 本に足りない。}実際に取れるのは $n \ge (1 - 4/b^2)\,d$ 本である。(H4)、(H5) を $n$ 本で仮定し、残り $d - n$ 本を、補助のベクトル $z_i$ と、スカラー $\gamma(\xi)$（$\gamma(\xi)F_\xi z_i$ が整）で補う形にする。費用が、結論に足される。今の Lean の補題（補題~\ref{lem:C-product}）が、この形である。
+\item \textbf{補うベクトルの取り方。}(H6) は、$y$ を決めた後に、$z$ を取る形である。「大きさと分母の分かったベクトルが、$V$ を張る」と仮定しておけば、どの $y$ にも、その中から $z$ を選んで補える（基底の取り替え）。実際の定理（補助の形式が張る。定理~\ref{thm:C-aux}）は、この形である。
 \item \textbf{利得の打ち消し。}$\ell$ の中の $+2G_{\mathrm{gain}}$ と、$e_p$ の中の $-g_p$ の打ち消しは、主張の外（入力の側）である。
 \item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。(H3) の $\xi_\iota$ を先に決めて、(H5) を、その $\xi_\iota$ についてだけ仮定する形にもできる。その場合、(H3) と (H5) が、同じひねりの族を共有する。
 \end{itemize}
