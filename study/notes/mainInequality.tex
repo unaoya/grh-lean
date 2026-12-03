@@ -735,6 +735,45 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[定理 A(a) の $\ell$ とは何か：大きさの合計を、書き分けたもの]\label{int:MI-ell}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}下の二つの等式と、端数の不等式は、Lean の補題（主張と証明を読んだ。\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}、\src{New/UpperBound/Size/CompositeLiftSize.lean}）。(1)〜(4) の、証明の道筋の説明は、定理 A(a) の証明の節（\ref{sec:connect}）の内容で、ここでは読み直していない。}}
+
+$\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2$ の上界の、対数である（定理~\ref{thm:Aa}）：
+\[
+  \ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}},\qquad G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p .
+\]
+\textbf{出どころは、jet の行列の積の、大きさである。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{シーソー恒等式で、上の列に移す。}測りたいのは、下へ送ってから右へ送ったもの $\Theta_1(s\mathfrak{p}\varphi)$。これを、上の列の反復持ち上げ（$X_0 \to \cdots \to X_m$）を $Y_m$ に制限したものに書き直す。
+\item \textbf{上の列の持ち上げの値は、行列の積の有限和である。}一本の持ち上げは、テータ核の jet を成分とする行列を掛けること。$m$ 本で、$m$ 個の行列の積。
+\item \textbf{行列一つの大きさを、jet の評価で抑える。}ヤング図形の行ごとに、長さ $\ell'$ の行が $s_\infty(\ell')$ を出す。足すと、\textbf{大きさの合計}
+\[
+  S \;=\; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty(w(\tau))\Bigr)
+\]
+（\lean{chainSize}。第一項が長い行、第二項が短い行）。
+\item \textbf{制限の写像のスカラーで、$\#\Phi_a\cdot a\log p_N$ を引く}（解釈~\ref{int:MI-pNflow}）。
+\end{enumerate}
+ここまでで出るのは、大きさ $s_\infty$ だけである。割り切れ方 $s_{\mathrm{fin}}$ は、まだ出ていない。
+
+\textbf{$s_{\mathrm{fin}}$ は、足して引く。}利得の和は、素数の和の合計である（等式。\lean{two_mul_sum_gain_mul_log}）：
+\[
+  2G \;=\; m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) \;+\; m\,k\sum_{\tau \in \Phi}s_{\mathrm{fin}}(w(\tau), \tau) .
+\]
+これを使うと、(3)、(4) で出た量は、次のように書き分けられる（等式。\lean{mainAmount_sub_add_two_mul_sum_gain} と、その使い方）：
+\[
+  S - \#\Phi_a\cdot a\log p_N \;=\; \underbrace{\mathrm{main}}_{\text{①}} \;-\; \underbrace{m\cdot\mathrm{rem}}_{\text{③}} \;+\; \underbrace{2G}_{\text{割り切れ方の合計}} \;+\; \underbrace{\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N\bigr)}_{\text{② の端数。}\le 32\,f\,a\log b} .
+\]
+右辺で、$s_{\mathrm{fin}}$ は、$\mathrm{main}$ と $\mathrm{rem}$ の中に引かれた形で、$2G$ の中に足された形で入っていて、合わせると消える。$s_{\mathrm{main}}$ も、$\mathrm{rem}$ と端数の間で、足して引いているだけである。\textbf{つまり、$\ell$ の式は、大きさの合計 $S - \#\Phi_a\,a\log p_N$ を、書き分けたものにすぎない。}残りの $\log B_0$、$E_{\mathrm{comp}}$、$\log K_{\mathrm{cl}}$ が、誤差（④）で、端数は $E_{\mathrm{comp}}$ に入っている。
+
+\textbf{なぜ、わざわざ $2G$ を分けて持つか。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{定理 A(a) は、大きさだけを測る}（jet の行列の積。$s_\infty$）。
+\item \textbf{定理 A(b) は、割り切れ方だけを測る}（同じ行列の、$p$ 進の評価）：像は、素数 $p$ ごとに、ほぼ $p^{g_p}$ で割り切れる。指数に $-g_p$ として入り、定理 C の結論で $2$ 倍されて、$-2\hat{G}$ になる（$\hat{G} = \sum_pg_p\log p$）。
+\item 組み立てで、$+2G$ と $-2\hat{G}$ が打ち消し、差 $G - \hat{G}$（整数への丸めと、損 $\mathrm{err}_p$）だけが、誤差に残る。
+\end{itemize}
+大きさ（無限素点）と割り切れ方（有限素点）は、別々の定理で測り、積公式（定理 C の中）で、はじめて合わせる。$\ell$ の式に $2G$ が見えているのは、その合わせる相手を、あらかじめ名指ししてあるからである。係数が $2$ なのは、ノルムの二乗を測っているから（$\mathrm{gain}_p$ の定義の $v_p$ と、$s_{\mathrm{fin}}$ の $\Lambda_K$ の間で、ちょうど $2$ 倍になる。上の等式）。
+\end{interpretation}
+
 \begin{interpretation}[主不等式の気持ち]\label{int:MI-feeling}
 細かい定義の前に、主不等式が何をしているかを、言葉で書く。根拠は、\ref{sec:MI-rem} と \ref{sec:MI-exponents} にある。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
