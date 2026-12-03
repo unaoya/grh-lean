@@ -6202,6 +6202,32 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[$m \approx \sqrt{x}$ は、二種類の誤差の釣り合いである]\label{int:MI-m-balance}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}誤差の和の内訳（\lean{sum_allowedLoss_mul_log_le} の四つの項、\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）から読んだ、書き手の整理である。大きさは、$\log$ の冪を除いた概算。}}
+
+「$m^2$ は $x$ を超えられない」は、壁としてではなく、\textbf{二種類の誤差の、釣り合い}として見ると、分かりやすい。主不等式に至る不等式は、$\log$ の冪を除いて
+\[
+  \underbrace{m\cdot\mathrm{rem}}_{\text{残したい量。}m \text{ 回数える}} \;\lesssim\; \underbrace{f\,a}_{\text{(甲) } m \text{ によらない誤差}} \;+\; \underbrace{f\,m^2\,b}_{\text{(乙) } m^2 \text{ に比例する誤差}}
+\]
+の形をしている。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{(甲) $m$ によらない誤差}（$f\,a$ の大きさ）。長い行の長さ $a$ に比例する誤差で、持ち上げを増やしても、増えない。例：小さい素数での損の和 $\sum_{p < x_1}\mathrm{err}_p\log p \approx f\,a\log x_1$（$\mathrm{err}_p \le 7fa/p$ など。$m$ 本ぶん合わせた量が、この大きさ）。超過を $p_N$ で打ち消した残り $\le 32\,f\,a\log b$。
+\item \textbf{(乙) $m^2$ に比例する誤差}（$f\,m^2\,b$ の大きさ）。短い行の長さ（重さ）$b$ に比例し、一本あたり $m$ に比例する費用が、$m$ 本ぶん。例：$p_N$ での損、比較作用素の分母、射影の分母（解釈~\ref{int:MI-m-lossside}）。
+\end{itemize}
+$\mathrm{rem} \approx f\,a\cdot\delta$（$\delta$ は、素数の和の、相対的なずれ）なので、両辺を $m\,f\,a$ で割ると、$x = a/b$ として
+\[
+  \delta \;\lesssim\; \frac{1}{m} \;+\; \frac{m\,b}{a} \;=\; \frac{1}{m} + \frac{m}{x} .
+\]
+\begin{itemize}[leftmargin=*,nosep]
+\item 一つめの項は、$m$ を大きくすると、小さくなる：(甲) の誤差を、$m$ 回数えた量で割るから。\textbf{これが、持ち上げを $m$ 本つなぐ得である。}
+\item 二つめの項は、$m$ を大きくすると、大きくなる：(乙) の誤差が $m^2$ で増え、割るのは $m$ だから。
+\item 和は、$m = \sqrt{x}$ で最小で、そのとき $\delta \lesssim 2/\sqrt{x}$。データの条件 $\sqrt{x} \le m \le 2\sqrt{x}$ は、この最小の所に、$m$ を置いている。
+\end{itemize}
+\textbf{$x$ の意味。}$x = a/b$ は、長い行と、短い行の、長さの比である。素数の和の側では、$1 \bmod q_0$ の類を、どこまで数えるか（解釈~\ref{int:MI-excess}）。だから、「$x$ まで数えた和の、相対的なずれが、$x^{-1/2}$」になる。
+
+\textbf{「できるだけ近づける」という観点。}いまの証明は、すでに、最小の所にいる。指数 $-1/2$ からの損は、$\log$ の冪（$(\log b)^5 \le x^{5\varepsilon}$ の程度）だけである。これ以上を望むなら、(甲) か (乙) の、\textbf{$\log$ の冪を減らす}ことになる。(乙) を、$m$ について一次（$f\,m\,b$）に落とせたとすると、$\delta \lesssim 1/m + b/a$ となり、$m$ を $x$ まで大きく取れて、$\delta \lesssim 1/x$ になってしまう。これは、あり得ない（解釈~\ref{int:MI-m-unavoidable}）。だから、(乙) の $m^2$ は、この釣り合いの形の中で、ちょうど要る大きさである。
+\end{interpretation}
+
 \begin{interpretation}[見立て：$m^2$ の損は、避けられないか（推測）]\label{int:MI-m-unavoidable}
 \begin{itemize}[leftmargin=*,nosep]
 \item 主不等式は、相対的な誤差が $(\log b)^5/m$ 以下、と言っている。もし、$m$ を $\sqrt{x}$ より、ずっと大きく取れたら、素数の和の誤差が $x^{-1/2}$ より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（$\Omega$ 型）と、合わない。
