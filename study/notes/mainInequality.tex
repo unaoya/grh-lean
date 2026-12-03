@@ -261,7 +261,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \[
   k = r + 1 - m,\qquad \varrho = \lfloor m/2\rfloor - 1,\qquad t = 5r,\qquad n_j = k + j(t + 1)
 \]
-（下の補題で、$r + 1 = k + m$、$m = 2\varrho + 2$）。$E$ の上のエルミート空間を、次のように置く。次元は、$E$ の上の次元（階数）。符号は、対角の基底での、$\pm1$ の個数（正の個数, 負の個数）で、定義の符号の式から数えたもの（数え方は、解釈~\ref{int:MI-m-signs}）。
+（下の補題で、$r + 1 = k + m$、$m = 2\varrho + 2$）。$k$ は源 $X_0$ の次元、$r$ は目標の側の空間 $Y_0$ の次元、$\varrho$ は、$Y_0$ が $X_0$ より余分に持つ双曲平面の個数である。$E$ の上のエルミート空間を、次のように置く。次元は、$E$ の上の次元（階数）。符号は、対角の基底での、$\pm1$ の個数（正の個数, 負の個数）で、定義の符号の式から数えたもの（数え方は、解釈~\ref{int:MI-m-signs}）。
 \begin{center}\small
 \begin{tabular}{@{}p{0.2\linewidth}p{0.24\linewidth}p{0.46\linewidth}@{}}
 \toprule
@@ -278,7 +278,11 @@ $V_j$ & $\dim V_j = r + t$ & $(r + t,\ 0)$。定値 \\
 基底と、符号の式は、次のとおり。
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \textbf{$X_j$}（上の列）：符号は、すべて $+1$。$X_0$ が源で、$\dim X_0 = k$。
-\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける。つまり $Y_0 = X_0 \oplus Ez \oplus$（双曲平面 $\varrho$ 個）で、$r = k + 1 + 2\varrho$。
+\item \textbf{$Y_0$ の基底}：$r$ 個のベクトル。番号 $0, \dots, r - 1$ を、$e_1, \dots, e_\varrho$、$X_0$ の基底（$k$ 個）、$z$、$e^*_1, \dots, e^*_\varrho$ の順に付ける。つまり $Y_0 = X_0 \oplus Ez \oplus$（双曲平面 $\varrho$ 個）で、$r = k + 1 + 2\varrho$。\textbf{$\varrho$ は、$Y_0$ に含まれる双曲平面の個数}で、
+\[
+  \dim Y_0 - \dim X_0 \;=\; m - 1 \;=\; 1 + 2\varrho,\qquad \varrho = \frac{\dim Y_0 - \dim X_0 - 1}{2}
+\]
+（次元の差から、$z$ の一次元を除いた、半分）。
 \item \textbf{$Y_j$}（下の列）：$Y_0$ の基底に、長さ $t$ の塊を $j$ 個足したもの。符号は、番号 $n$ の基底ベクトルで
 \[
   \varepsilon_j(n) = \begin{cases} -1 & (a + \min(a, j) \text{ が奇数}) \\ +1 & (\text{偶数}) \end{cases}\qquad a = \max(n + 1 - k,\ 0),
