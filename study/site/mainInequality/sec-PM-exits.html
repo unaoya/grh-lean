@@ -132,7 +132,7 @@
 </div>
 <div class="env ex" data-num="3.1.9" id="int:PM-sizes"><p class="env-head"><span class="env-name">解釈 3.1.9</span><span class="env-title">（大きさの条件は、何のためにあるか）</span></p>
 
-<p class="note"><strong>確かさ。</strong>書き手が、条件の名前がソースに出る所（<span class="math inline">\(1 \le b\)</span>、<span class="math inline">\(1000 \le b\)</span> を除いて約 180 か所）のうち、レベル <span class="math inline">\(M\)</span> の条件と、<span class="math inline">\(\varrho\)</span>・<span class="math inline">\(k\)</span> の条件の約 60 か所について、使う所の補題の主張と、前後の数行を読んだ。証明の全体は、読んでいない。残りの条件（<span class="math inline">\(N\)</span> の上界、格子の安定化群の指数、ジーゲルの定数、体の定数）は、まだ読んでいない。</p>
+<p class="note"><strong>確かさ。</strong>書き手が、条件の名前がソースに出る所（<span class="math inline">\(1 \le b\)</span>、<span class="math inline">\(1000 \le b\)</span> を除いて約 180 か所）のうち、レベル <span class="math inline">\(M\)</span> の条件と、<span class="math inline">\(\varrho\)</span>・<span class="math inline">\(k\)</span> の条件の約 60 か所について、使う所の補題の主張と、前後の数行を読んだ。証明の全体は、読んでいない。残りの条件（<span class="math inline">\(N\)</span> の上界、格子の安定化群の指数、ジーゲルの定数、体の定数。約 45 か所）は、使う行と、主な補題の主張を読んだ。</p>
 <p>充填データの大きさの条件（定義 <a class="ref" href="#def:PM-filling">3.1.1</a> の表。28 個）は、どれも「<span class="math inline">\(b\)</span> の冪との比べ」の形をしている。使われ方を読むと、仕組みは、次の形である。</p>
 <p><strong>三つの物差し。</strong><span class="math inline">\(\tau = b^{kf/4}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Data/FillingDataAndTerms.lean#L519"><code>BesselSeriesData.tailScale</code></a>。誤差を測る単位）、<span class="math inline">\(\mathcal{D}_{\mathrm{id}} = \#\bar{R}_0\cdot D_X\)</span>（ベッセル部分群の項の大きさ）、<span class="math inline">\(\mathcal{D}_{\mathrm{main}} = D_X^2/(\deg\cdot\mathrm{mass})\)</span>（主項の大きさ）。二つの条件が、比を挟む： <span class="math display">\[b^{11kf} \;\le\; \frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}} \;\le\; \Bigl(\frac{M}{b^6}\Bigr)^{kf} .\]</span> データ <span class="math inline">\(D\)</span> では、この比に、漸近の式がある（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/LevelAndVolume.lean#L601"><code>abs_log_mainSecondMoment_div_identitySecondMoment_sub_le</code></a>）： <span class="math display">\[\Bigl|\log\frac{\mathcal{D}_{\mathrm{main}}}{\mathcal{D}_{\mathrm{id}}} - \Bigl(kf\bigl(\log M - \tfrac{15}{2}\log b\bigr) + \log\bigl(\#I\cdot((k-1)!)^f\bigr)\Bigr)\Bigr| \;\le\; \frac{kf\log b}{4} .\]</span> 比の本当の大きさは <span class="math inline">\((M\,b^{-15/2})^{kf}\)</span> の程度で、二つの条件は、<span class="math inline">\(M \approx b^{20}\)</span> を入れて、この式を、両側から丸めたものである。</p>
 <p><strong>利得は <span class="math inline">\(M\)</span> の <span class="math inline">\(kf\)</span> 乗、損は <span class="math inline">\(b\)</span> の（<span class="math inline">\(n\)</span> の多項式）<span class="math inline">\(\cdot f\)</span> 乗</strong>（<span class="math inline">\(n = \varrho + 1\)</span>）。</p>
@@ -142,12 +142,12 @@
 <li><p>損（個数、判別式、定数）は、<span class="math inline">\(b^{n^3f}\)</span>、<span class="math inline">\(b^{k^3f}\)</span>、<span class="math inline">\(b^{c\,n^9f}\)</span>（<span class="math inline">\(c\)</span> は <span class="math inline">\(2403\)</span>、<span class="math inline">\(10^5\)</span> など）の包みで抑えてある。<span class="math inline">\(b^{e} \le \tau\)</span>（<span class="math inline">\(e \le 10^5n^9f\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/Terms/Cells/Terms.lean#L492"><code>BesselSeriesData.pow_le_tailScale</code></a>）で、単位 <span class="math inline">\(\tau\)</span> に吸収する。条件 <span class="math inline">\(1000(2\varrho + 2)^9 \le k\)</span>（<span class="math inline">\(= 512000\,n^9 \le k\)</span>）は、このためにある。</p></li>
 <li><p><strong><span class="math inline">\(n^9\)</span> の出どころ</strong>（読める範囲で）：冪の鎖 <span class="math inline">\(n^4 \to n^6 \to n^7 \to n^9\)</span>。<span class="math inline">\(2\cdot10^9n^4\)</span> は、固定する直線の指数の条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/MainTerm/FiniteSieve/FixedLines.lean#L170"><code>fixedLineExponent_bounds</code></a>）。<span class="math inline">\(n^6\)</span> は、頭の重みの指数（<span class="math inline">\(10^{10}n^4 \le n^6\)</span>）。<span class="math inline">\(n^7\)</span> は、無限素点での減衰の指数 <span class="math inline">\(k - n^7\)</span> の欠け（<span class="math inline">\(3n^6 + 12 \le n^7\)</span>）。<span class="math inline">\(n^9\)</span> は、<span class="math inline">\((MN)^{n^7}\)</span> を <span class="math inline">\(b\)</span> の冪に直したもの（<span class="math inline">\(M \le b^{23}\)</span>、<span class="math inline">\(N \le b^{60n}\)</span> から、<span class="math inline">\(b^{(23 + 60n)n^7}\)</span>）。</p></li>
 </ul>
-<p><strong>条件の種類。</strong>読んだ範囲では、条件は、三種類に分かれる。</p>
+<p><strong>条件の種類。</strong>28 個の条件は、四種類に分かれる。</p>
 <div class="center">
-<div class="tablewrap"><table style="width:92%;">
+<div class="tablewrap"><table style="width:94%;">
 <colgroup>
-<col style="width: 32%" />
-<col style="width: 60%" />
+<col style="width: 26%" />
+<col style="width: 68%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -157,16 +157,20 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">中身がある（釣り合い）</td>
-<td style="text-align: left;">二次モーメントの比の二つ。<span class="math inline">\(k\)</span> が、<span class="math inline">\(n\)</span> の多項式より大きいこと（<span class="math inline">\(n^7 \le k\)</span>、<span class="math inline">\(512000\,n^9 \le k\)</span>）</td>
+<td style="text-align: left;">中身がある（数論の事実）</td>
+<td style="text-align: left;">二次モーメントの比の二つ（<span class="math inline">\(p_N\)</span> の窓）。ジーゲルの定数の上界（類の個数 <span class="math inline">\(\times\)</span> 局所密度の定数が、主項に、<span class="math inline">\(1 + b^{-9}\)</span> 倍まで等しい。質量の公式の形。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RemainingTerms/Data/OrbitSize.lean#L343"><code>BesselSeriesData.pairingBoundConst_le</code></a>、主項の定数の比べで使う）。格子の安定化群の指数 <span class="math inline">\(\ge (p_N^{\,k}/b)^f\)</span>（本当の値は <span class="math inline">\((p_N^{\,k} - 1)^f\)</span>。階数ごとの格子の和の評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/PoincareMap/RemainingTerms/Count/LatticesOfCorank.lean#L134"><code>sum_discriminant_inv_le</code></a> で使う）。構造の二つ（レベルの形、還元が全射）</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">余裕の取り方</td>
-<td style="text-align: left;"><span class="math inline">\(b^{19} \le M\)</span>、<span class="math inline">\(b^{10} \le p_i\)</span>（定数と、<span class="math inline">\(b\)</span> の小さい冪を、<span class="math inline">\(M\)</span> で吸収する）</td>
+<td style="text-align: left;">釣り合い（<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(512000\,n^9 \le k\)</span>、<span class="math inline">\(n^7 \le k\)</span> などの鎖、<span class="math inline">\(1000(2\varrho + 2) \le k\)</span>（収束の条件：ゼータの指数 <span class="math inline">\(2(3\varrho + 5) \le k\)</span> など）。<span class="math inline">\((\varrho + 1)[E : \mathbb{Q}] \le 2^{2\varrho}\)</span>（ゼータの値 <span class="math inline">\(\zeta(3\varrho + 4) \le 1 + 2^{-\varrho}\)</span> のため）</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">余裕の取り方</td>
+<td style="text-align: left;"><span class="math inline">\(b^{19} \le M\)</span>、<span class="math inline">\(b^{10} \le p_i\)</span>、<span class="math inline">\((200\,f\,k\,\mathrm{rd}_E)^{1000} \le b\)</span>（体の定数 <span class="math inline">\(X = 200fk\,\mathrm{rd}_E\)</span> の冪 <span class="math inline">\(X^{4kf}\)</span> を <span class="math inline">\(\tau\)</span> に吸収する）、<span class="math inline">\(1000 \le b\)</span>、<span class="math inline">\(10^5 \le \varrho\)</span>（<span class="math inline">\(23 \le n\)</span> などの、数の都合）</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><span class="math inline">\(b\)</span> の冪への換算</td>
-<td style="text-align: left;"><span class="math inline">\(M \le b^{23}\)</span>、<span class="math inline">\(p_i \le b^{11}\)</span>、<span class="math inline">\(N \le b^{60n}\)</span>、<span class="math inline">\(k \le f\)</span>、<span class="math inline">\(2^{-\varrho} \le b^{-6}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(M \le b^{23}\)</span>、<span class="math inline">\(p_i \le b^{11}\)</span>、<span class="math inline">\(p_N \le b^{60n}\)</span>、<span class="math inline">\(|\kappa_v| \le b^{23}\)</span>、<span class="math inline">\(|\varpi|_v \le b\)</span>、<span class="math inline">\(\mathrm{rd}_E \le b\)</span>、<span class="math inline">\(k \le b\)</span>、<span class="math inline">\(\varrho + 1 \le b\)</span>、<span class="math inline">\(f \le b/1000\)</span>、<span class="math inline">\(k \le f\)</span>、<span class="math inline">\(\#I \le b^{2kf}\)</span>、<span class="math inline">\(2^{-\varrho} \le b^{-6}\)</span>。どれも、使う所は、不等式の鎖の中で、量を <span class="math inline">\(b\)</span> の冪に置き換える一行である</td>
 </tr>
 </tbody>
 </table></div>

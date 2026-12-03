@@ -3003,7 +3003,7 @@ $S$、$\rho$、$P$ を、定理~\ref{thm:PM-isometry} のとおりとする（$g
 \end{interpretation}
 
 \begin{interpretation}[大きさの条件は、何のためにあるか]\label{int:PM-sizes}
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}書き手が、条件の名前がソースに出る所（$1 \le b$、$1000 \le b$ を除いて約 180 か所）のうち、レベル $M$ の条件と、$\varrho$・$k$ の条件の約 60 か所について、使う所の補題の主張と、前後の数行を読んだ。証明の全体は、読んでいない。残りの条件（$N$ の上界、格子の安定化群の指数、ジーゲルの定数、体の定数）は、まだ読んでいない。}}
+\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{確かさ。}書き手が、条件の名前がソースに出る所（$1 \le b$、$1000 \le b$ を除いて約 180 か所）のうち、レベル $M$ の条件と、$\varrho$・$k$ の条件の約 60 か所について、使う所の補題の主張と、前後の数行を読んだ。証明の全体は、読んでいない。残りの条件（$N$ の上界、格子の安定化群の指数、ジーゲルの定数、体の定数。約 45 か所）は、使う行と、主な補題の主張を読んだ。}}
 
 充填データの大きさの条件（定義~\ref{def:PM-filling} の表。28 個）は、どれも「$b$ の冪との比べ」の形をしている。使われ方を読むと、仕組みは、次の形である。
 
@@ -3029,15 +3029,16 @@ $M$ が打ち消し合って、$b$ の負の冪だけが残る。出口の誤差
 \item \textbf{$n^9$ の出どころ}（読める範囲で）：冪の鎖 $n^4 \to n^6 \to n^7 \to n^9$。$2\cdot10^9n^4$ は、固定する直線の指数の条件（\lean{fixedLineExponent_bounds}）。$n^6$ は、頭の重みの指数（$10^{10}n^4 \le n^6$）。$n^7$ は、無限素点での減衰の指数 $k - n^7$ の欠け（$3n^6 + 12 \le n^7$）。$n^9$ は、$(MN)^{n^7}$ を $b$ の冪に直したもの（$M \le b^{23}$、$N \le b^{60n}$ から、$b^{(23 + 60n)n^7}$）。
 \end{itemize}
 
-\textbf{条件の種類。}読んだ範囲では、条件は、三種類に分かれる。
+\textbf{条件の種類。}28 個の条件は、四種類に分かれる。
 \begin{center}\small
-\begin{tabular}{@{}p{0.32\linewidth}p{0.6\linewidth}@{}}
+\begin{tabular}{@{}p{0.26\linewidth}p{0.68\linewidth}@{}}
 \toprule
 種類 & 条件 \\
 \midrule
-中身がある（釣り合い） & 二次モーメントの比の二つ。$k$ が、$n$ の多項式より大きいこと（$n^7 \le k$、$512000\,n^9 \le k$） \\
-余裕の取り方 & $b^{19} \le M$、$b^{10} \le p_i$（定数と、$b$ の小さい冪を、$M$ で吸収する） \\
-$b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$N \le b^{60n}$、$k \le f$、$2^{-\varrho} \le b^{-6}$ \\
+中身がある（数論の事実） & 二次モーメントの比の二つ（$p_N$ の窓）。ジーゲルの定数の上界（類の個数 $\times$ 局所密度の定数が、主項に、$1 + b^{-9}$ 倍まで等しい。質量の公式の形。\lean{BesselSeriesData.pairingBoundConst_le}、主項の定数の比べで使う）。格子の安定化群の指数 $\ge (p_N^{\,k}/b)^f$（本当の値は $(p_N^{\,k} - 1)^f$。階数ごとの格子の和の評価 \lean{sum_discriminant_inv_le} で使う）。構造の二つ（レベルの形、還元が全射） \\
+釣り合い（$k$ と $\varrho$） & $512000\,n^9 \le k$、$n^7 \le k$ などの鎖、$1000(2\varrho + 2) \le k$（収束の条件：ゼータの指数 $2(3\varrho + 5) \le k$ など）。$(\varrho + 1)[E : \mathbb{Q}] \le 2^{2\varrho}$（ゼータの値 $\zeta(3\varrho + 4) \le 1 + 2^{-\varrho}$ のため） \\
+余裕の取り方 & $b^{19} \le M$、$b^{10} \le p_i$、$(200\,f\,k\,\mathrm{rd}_E)^{1000} \le b$（体の定数 $X = 200fk\,\mathrm{rd}_E$ の冪 $X^{4kf}$ を $\tau$ に吸収する）、$1000 \le b$、$10^5 \le \varrho$（$23 \le n$ などの、数の都合） \\
+$b$ の冪への換算 & $M \le b^{23}$、$p_i \le b^{11}$、$p_N \le b^{60n}$、$|\kappa_v| \le b^{23}$、$|\varpi|_v \le b$、$\mathrm{rd}_E \le b$、$k \le b$、$\varrho + 1 \le b$、$f \le b/1000$、$k \le f$、$\#I \le b^{2kf}$、$2^{-\varrho} \le b^{-6}$。どれも、使う所は、不等式の鎖の中で、量を $b$ の冪に置き換える一行である \\
 \bottomrule
 \end{tabular}
 \end{center}
