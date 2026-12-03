@@ -4589,7 +4589,7 @@ $p$ が、六つのどれにも入らなければ、$r_p = \mathrm{sel}_p = 2^{-
 \midrule
 どの集合にも入らない（$p > 2b$ の、ほとんど） & $2^{-p}$ だけ & ひねりは要る。局所の損は $0$（不分岐の道。フォンテーヌ・ラファイユの範囲に当たる） \\
 $S_{\mathrm{crys}}$（$p \le 2b$） & $\lambda_p \propto \mathrm{crys}_p \ge \lfloor 2b/p\rfloor$ & 局所の損の、三つの道：$p \le kt$（分岐した図）、$p > kt$ で $\mathrm{crys}_p \ge h^3$、$p > kt$ で $\mathrm{crys}_p < h^3$ \\
-$S_M$（$p_0$、$p_1$） & $\lambda_p \propto b$（丸め。本当は、$b$ によらない定数。候補 142） & 局所の損の、馴分岐の型の道。ひねりは、もう一方のレベルの素数から作る \\
+$S_M$（$p_0$、$p_1$） & $\lambda_p \propto b$（丸め。証明が要るのは、$b$ によらない定数 $t\cdot T$。候補 142） & 局所の損の、馴分岐の型の道。ひねりは、もう一方のレベルの素数から作る \\
 $S_{\mathrm{GL}}$、$S_\rho$、$S_{\mathrm{odd}}$、$S_1$ & それぞれの付値 & 議論は、ほかの素数と同じ。数だけが大きくなる \\
 \bottomrule
 \end{tabular}
@@ -4692,7 +4692,7 @@ $p > kt$、$\mathrm{crys}_p < h^3$ & 不分岐。$p > 2b$ では、損が $0$（
 \end{center}
 四つとも、共通の核（キシン加群の議論。約 1,570 宣言）を使う。$p > 2b$ で損が $0$ になることも、核の全体を通して示されている。損の形は「跳びの高さ $\div\,(p - 3)$」（\lean{killsCokernel_of_isUnramified}）で、$p$ が重さより大きいと $0$ になる。
 \item \textbf{$\mathrm{crys}_p = 0 \iff p > 2b$。}$\mathrm{crys}_p = v_p\bigl((2b)!\cdot\prod_{|k - b| \le 30h^3}k^{h^3}\bigr)$、$h = r^8$（\lean{crystallineLoss}）。費用を払う素数は、少数ではなく、$p \le 2b$ の全部（約 $2b/\log b$ 個）である。和の主な項 $\log C_{\mathrm{crys}} \approx 2b\log b$ は、ここから来る。素数ごとに $b$ の程度を払う粗い評価では、和が $b^2$ になって、予算に入らない。
-\item \textbf{$\lambda_p$ の $b\,v_p(M)$ は、丸めである。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$h$ の式）で、それを、大きさの比べで、$10^6\tfrac{m}{k}b$ 以下と見積もってある（\lean{two_mul_tame_exponent_le_defectBound}）。丸めを外す書き換えを、頼んである（候補 142）。
+\item \textbf{$\lambda_p$ の $b\,v_p(M)$ は、丸めである。}$p = p_i$ で証明が出す損は、$b$ によらない定数（$r$、$t$、$h$ の式）で、それを、大きさの比べで、$10^6\tfrac{m}{k}b$ 以下と見積もってある（\lean{two_mul_tame_exponent_le_defectBound}）。丸めを外す書き換えを、頼んである（候補 142）。 ただし、上界は、表現の成分ごとに、$x$ で割って使う（主成分は $x = 1$、階数 $1$ の指標の成分は $x = t$）。だから、丸めを外した入力は、定数 $T$ そのものでなく、$t\cdot T$ である（レーンの検査で分かった。依頼の式を、そう直した）。
 \item \textbf{$2, 3, 5, 7$ が導手に入っている理由の一つ。}不分岐な図の補題が $7 \le p$（一部は $5 \le p$）を使う。導手を割る素数は、全部、「分岐した図、符号が一定」の道へ行く。$p = 2$ を分ける所は、一か所（\lean{four_dvd_cyclotomicChar_sub_one}）。
 \end{itemize}
 
