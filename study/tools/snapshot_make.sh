@@ -46,7 +46,24 @@ if [[ -f $ROOT/study/private/par/remote.conf && ${6:-} != --local-build ]]; then
   [[ -s $TABLES/decls.decls.tsv ]] || { echo "分析の表が空"; exit 6; }
 fi
 cd $ROOT
-python3 -I study/tools/snapshot_diff.py $SNAP/decls-$BASETAG.tsv $SNAP/decls-$TAG.tsv grh-export.new/src $SNAP/$TAG grh-export.new $BASECOMMIT $COMMIT
+# 名前空間の付け替え（フォルダを合わせる作業）：起点の印の後に足された対応表 RENAMES_*.tsv が在れば、まとめて、
+# 逆向きの対応表を当てた宣言の表（指紋の中の定数名を、元の名前に戻したもの）を取り、それと起点を比べる。
+# 名前だけが変わった宣言は、差分に出ず、renamed-by-table.tsv に出る。次の印の起点には、ふつうの表を使う。
+NEWTAB=$SNAP/decls-$TAG.tsv; RENAMES=""
+for f in grh-export.new/RENAMES_*.tsv(N); do
+  git -C grh-export.new cat-file -e $BASECOMMIT:${f:t} 2>/dev/null || RENAMES="$RENAMES $f"
+done
+if [[ -n $RENAMES ]]; then
+  [[ -f $ROOT/study/private/par/remote.conf && ${6:-} != --local-build ]] || { echo "対応表つきの差分は、借りた機械でだけ作れる"; exit 7; }
+  { print 'old\tnew'; for f in ${=RENAMES}; do awk -F'\t' 'NR>1 && $1!=$2 {print $1"\t"$2}' $f; done } > $SNAP/renames-$TAG.tsv
+  awk -F'\t' 'NR>1 {print $2"\t"$1}' $SNAP/renames-$TAG.tsv > $SNAP/renames-$TAG.inverse.tsv
+  scp -q -o BatchMode=yes $SNAP/renames-$TAG.inverse.tsv $HOST:/tmp/renames-$TAG.inverse.tsv
+  ( cd grh-export.new && $RT exec lake env lean --run ../study/tools/snapshot_decls.lean /tmp/snap-asold-$TAG.tsv Main /tmp/renames-$TAG.inverse.tsv >/dev/null && ssh -o BatchMode=yes $HOST cat /tmp/snap-asold-$TAG.tsv > $SNAP/decls-$TAG.asold.tsv )
+  [[ -s $SNAP/decls-$TAG.asold.tsv ]] || { echo "逆向きの対応表を当てた表を作れなかった"; exit 7; }
+  NEWTAB=$SNAP/decls-$TAG.asold.tsv; export SNAPSHOT_RENAMES=$SNAP/renames-$TAG.tsv
+fi
+python3 -I study/tools/snapshot_diff.py $SNAP/decls-$BASETAG.tsv $NEWTAB grh-export.new/src $SNAP/$TAG grh-export.new $BASECOMMIT $COMMIT
+[[ -n $RENAMES ]] && cp $SNAP/renames-$TAG.tsv $SNAP/$TAG/renames.tsv
 grep -q '違う、または無い' $SNAP/$TAG/summary.txt && { echo "主定理の型が違う"; exit 4; }
 grep -q 'Statements の宣言 5 個のうち、型か値が変わったもの: 0 ' $SNAP/$TAG/summary.txt || { echo "Statements が変わった"; exit 4; }
 echo "残りの存在定理: $(wc -l < $SNAP/exists-$TAG.tsv)" | tee -a $SNAP/$TAG/summary.txt

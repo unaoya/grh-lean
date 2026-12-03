@@ -26,6 +26,7 @@ unsafe def main (args : List String) : IO Unit := do
     if n.isInternalDetail then continue
     let some idx := env.getModuleIdxFor? n | continue
     let m := names[idx.toNat]!
-    if m.getRoot != `New then continue
+    -- `Lib` 以外の本体（`New` と、新しい層。`code-quality.md` 7.6）
+    if !([`New, `Foundations, `NumberTheory, `Representations, `AutomorphicTheory, `GaloisRepresentations, `KeyTheorems, `LiftTower, `MainProof].contains m.getRoot) then continue
     let c := concl ci.type
     if c.isAppOf ``Exists || c.isAppOf `ExistsUnique then h.putStrLn s!"{n}\t{m}"

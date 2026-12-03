@@ -14,6 +14,8 @@
   def-changed.tsv     名前も型も同じで、中身（値）が変わった定義
   added.tsv           新しく足された宣言
   summary.txt         件数と、主定理の検査
+  renamed-by-table.tsv 名前空間の付け替えの対応表で、名前だけが変わった宣言（環境変数 SNAPSHOT_RENAMES に、対応表
+                      old<TAB>new を渡した時。新しい表は、逆向きの対応表を当てて取ったものを渡す。snapshot_make.sh が行う）
 
 自動生成の宣言（`_proof_1`、`match_1`、`eq_1` など）は数えない。
 「名前が変わった」の根拠は二種類：
@@ -39,6 +41,37 @@ def load(path):
         for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             d[r["name"]] = r
     return d
+
+
+def apply_renames(old, path):
+    """名前空間の付け替え（フォルダを合わせる作業）の対応表（old<TAB>new。完全な名前）を、元の表の名前に当てる。
+    自動生成・private の名前は、利用者が書いた部分の接頭辞で付け替える。返すのは、付け替えた表と、付け替わった
+    （自動生成でない）宣言の一覧。この時、新しい表は、`snapshot_decls.lean` に逆向きの対応表を渡して取ったもの
+    （指紋の中の定数名が、元の名前に戻してある）を渡すこと。そうすれば、名前だけが変わった宣言は、差分に出ない。"""
+    pm = []
+    for line in open(path, encoding="utf-8"):
+        c = line.rstrip("\n").split("\t")
+        if len(c) >= 2 and c[0] != "old" and c[0] != c[1]:
+            pm.append((c[0], c[1]))
+    exact = dict(pm)
+    pm.sort(key=lambda x: -len(x[0]))
+    pats = [(re.compile(r"(^|\.\d+\.)" + re.escape(a) + r"(?=\.|$)"), b) for a, b in pm]
+
+    def ren(name):
+        if name in exact:
+            return exact[name]
+        for pat, b in pats:
+            name2, k = pat.subn(lambda g: g.group(1) + b, name, count=1)
+            if k:
+                return name2
+        return name
+    out, moved = {}, []
+    for name, r in old.items():
+        n2 = ren(name)
+        if n2 != name and r["auto"] == "false":
+            moved.append((name, n2, r["module"]))
+        out[n2] = dict(r, name=n2)
+    return out, moved
 
 
 def doc_mentions(src):
@@ -81,6 +114,9 @@ def hunk_pairs(repo, base, tip):
 def main():
     old, new, src, outdir = load(sys.argv[1]), load(sys.argv[2]), sys.argv[3], sys.argv[4]
     os.makedirs(outdir, exist_ok=True)
+    by_table = []
+    if os.environ.get("SNAPSHOT_RENAMES"):
+        old, by_table = apply_renames(old, os.environ["SNAPSHOT_RENAMES"])
     real = lambda d: {n: r for n, r in d.items() if r["auto"] == "false"}
     o, n = real(old), real(new)
     gone = sorted(set(o) - set(n))
@@ -152,7 +188,10 @@ def main():
     write("added.tsv", ["name", "module", "kind", "from_rename"],
           [(a, n[a]["module"], n[a]["kind"], str(a in used)) for a in added])
     write("moved.tsv", ["name", "old_module", "new_module"], moved)
-    lines = [f"宣言（自動生成を除く）: 元 {len(o)}、新 {len(n)}",
+    if by_table:
+        write("renamed-by-table.tsv", ["old", "new", "old_module"], by_table)
+    lines = ([f"名前空間の付け替え（対応表による。下の数には入れない）: {len(by_table)}"] if by_table else []) + [
+             f"宣言（自動生成を除く）: 元 {len(o)}、新 {len(n)}",
              f"無くなった名前: {len(gone)}（うち、名前が変わった fp: {sum(r[3] == 'fp' for r in renamed)}、"
              f"docstring に置き換え先 doc: {len(set(r[0] for r in renamed if r[3] == 'doc'))}、"
              f"差分のまとまりから推測 hunk: {len(set(r[0] for r in renamed if r[3] == 'hunk'))}、置き換え先が分からない: {len(removed)}）",

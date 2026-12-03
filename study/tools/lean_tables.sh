@@ -17,7 +17,7 @@
 set -eu
 OUT="$1"; T=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
-( cd src && find Lib New -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort; for m in Main Statements; do if [ -f $m.lean ]; then echo $m; fi; done ) > "$OUT/module-list.txt"
+( cd src && find $(ls -d Lib New Foundations NumberTheory Representations AutomorphicTheory GaloisRepresentations KeyTheorems LiftTower MainProof 2>/dev/null) -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort; for m in Main Statements; do if [ -f $m.lean ]; then echo $m; fi; done ) > "$OUT/module-list.txt"
 lake env lean --run "$T/dump_decls.lean" "$OUT/module-list.txt" "$OUT/decls"
 lake env lean --run "$T/choose_uses.lean" "$OUT/module-list.txt" "$OUT/decls.choose.tsv"
 tail -n +2 "$OUT/decls.choose.tsv" | cut -f3 | sort -u > "$OUT/choose-theorems.txt"

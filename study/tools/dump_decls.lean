@@ -16,7 +16,7 @@ open Lean Meta
 - `<接頭辞>.axioms.tsv`：型か値で公理を直接使う宣言と、その公理（推移的な判定は Lean の `#print axioms` で別に確かめる）
 読むだけの道具。ソースも成果物も書き換えない。 -/
 
-def ownRoots : List Name := [`Lib, `New, `Main, `Statements]
+def ownRoots : List Name := [`Lib, `New, `Main, `Statements, `Foundations, `NumberTheory, `Representations, `AutomorphicTheory, `GaloisRepresentations, `KeyTheorems, `LiftTower, `MainProof]
 
 unsafe def main (args : List String) : IO Unit := do
   let mods := (← IO.FS.lines args[0]!).toList.filter (· ≠ "") |>.map String.toName
