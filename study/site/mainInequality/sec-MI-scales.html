@@ -89,7 +89,7 @@
 <ul>
 <li><p><strong><span class="math inline">\(x^{10^6} \le x_1\)</span>。</strong>証明の中の誤差は、ほとんどが、<span class="math inline">\(x\)</span> の冪の形である（<span class="math inline">\(\log K_{\mathrm{cl}} \le x^{99}\)</span>、補助の形式の <span class="math inline">\(x^{202}b^2\)</span>、<span class="math inline">\(\Delta \approx x^{40}\)</span> など）。それらを、一つずつ追わずに、「<span class="math inline">\(x_1\)</span> 以下」とまとめるために、<span class="math inline">\(x_1\)</span> を、<span class="math inline">\(x\)</span> の、証明に出てくるどの冪よりも大きく取る。表に在る <span class="math inline">\(x\)</span> の冪は、高々、数百乗である。</p></li>
 <li><p><strong><span class="math inline">\(x_1^{10^6} \le b\)</span>。</strong>同じ理由。<span class="math inline">\(x_1\)</span> の冪の形の誤差（<span class="math inline">\(m^2tx_1\)</span>、<span class="math inline">\(2x_1^2\)</span>、<span class="math inline">\(10mx_1\)</span> など）を、「<span class="math inline">\(b\)</span> 以下」とまとめる。</p></li>
-<li><p><strong><span class="math inline">\(x_1\)</span> そのものの役目</strong>は、余裕とは別にある：素数の和を、知りたい類は長さ <span class="math inline">\(x\)</span> まで、ほかは長さ <span class="math inline">\(x_1\)</span> まで数え、長さ <span class="math inline">\(x_1\)</span> でのズレを、知られた素数定理で、<span class="math inline">\(x^{-2}\)</span> 以下にする（解釈 <a class="ref" href="sec-goal.html#int:MI-excess">1.2.4</a> (3)）。これに要るのは、<span class="math inline">\(\log x_1 \ge x^{\varepsilon}\)</span> の程度である。</p></li>
+<li><p><strong><span class="math inline">\(x_1\)</span> そのものの役目</strong>は、余裕とは別にある：素数の和を、知りたい類は長さ <span class="math inline">\(x\)</span> まで、ほかは長さ <span class="math inline">\(x_1\)</span> まで数え、長さ <span class="math inline">\(x_1\)</span> でのズレを、知られた素数定理で、<span class="math inline">\(x^{-2}\)</span> 以下にする（解釈 <a class="ref" href="sec-goal.html#int:MI-excess">1.2.5</a> (3)）。これに要るのは、<span class="math inline">\(\log x_1 \ge x^{\varepsilon}\)</span> の程度である。</p></li>
 <li><p><strong><span class="math inline">\((\log b)^{100} \le x\)</span>。</strong>主不等式の右辺の <span class="math inline">\(\log b\)</span> の冪を、<span class="math inline">\(x^{\varepsilon}\)</span> に吸収するため（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-four">2.1.11</a>）。</p></li>
 </ul>
 <p>大きさの比べ 392 か所のうち、余裕が小さいのは、20 か所ほどである。本当に釣り合っているのは、尺度の間の隔たりではなく、<span class="math inline">\(m \approx \sqrt{x}\)</span>（上限は、<span class="math inline">\(p_N\)</span> での損から。解釈 <a class="ref" href="sec-MI-primes.html#int:MI-pNflow">1.3.4</a>）と、最後の比べ（誤差の合計 <span class="math inline">\(\le fa(\log b)^5\)</span>。余裕は <span class="math inline">\(\log b\)</span> ひとつ分）である。</p>
@@ -154,10 +154,10 @@
 </div>
 <p>本当に要る指数が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「<span class="math inline">\(x_1\)</span> 以下」「<span class="math inline">\(b\)</span> 以下」「<span class="math inline">\(u\)</span> 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。</p>
 </div>
-<h3 id="zztok2628zz-冪で読む"><span class="secno" data-lv="2">10.1.1</span> 冪で読む</h3>
+<h3 id="zztok2646zz-冪で読む"><span class="secno" data-lv="2">10.1.1</span> 冪で読む</h3>
 <p><span class="anchor" id="sec:MI-exponents"></span></p>
 <p class="note"><strong>この章の確かさ。</strong>Lean では、<a class="ref" href="#sec:MI-scales">10.1</a> の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 <span class="math inline">\(e^{l&#39;} \le F \le e^{l}\)</span> が登録してあり（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L52"><code>HasLogBound</code></a>）、<span class="math inline">\(l &lt; l&#39;\)</span> を、データの五つの条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L82"><code>scale_inequalities</code></a>）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。この章は、登録してある評価を読んで、手で計算したものである（機械で確かめたものではない）。</p>
-<h3 id="zztok2633zz-量の大きさ"><span class="secno" data-lv="2">10.1.2</span> 量の大きさ</h3>
+<h3 id="zztok2651zz-量の大きさ"><span class="secno" data-lv="2">10.1.2</span> 量の大きさ</h3>
 <p><span class="anchor" id="sec:MI-sizes"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean"><span class="src">New/Setting/Sizes/Magnitudes.lean</span></a>。</p>
 <div class="env def" data-num="10.1.3" id="def:MI-sizes"><p class="env-head"><span class="env-name">定義 10.1.3</span><span class="env-title">（データの大きさの条件と、量の評価）</span></p>
@@ -168,7 +168,7 @@
   x^5 &amp;\le t \le e^8x^5, &amp; x^{11} &amp;\le f \le e^{C}x^{11}(\log b)^{1/5}, &amp; a &amp;= x\,b .\end{aligned}\]</span></p>
 </div>
 <p>これから <span class="math display">\[u = fa(\log b)^3 \approx x^{12}\,b\,(\log b)^3,\qquad L = u\log b,\qquad \mathcal{B} = \frac{u}{mk} \approx x^{6.5}\,b\,(\log b)^3\]</span> （<span class="math inline">\(\approx\)</span> は、<span class="math inline">\(e^{C}(\log b)^{1/5}\)</span> と、絶対定数の倍を除いて）。</p>
-<h3 id="zztok2644zz-不等式の三つの種類"><span class="secno" data-lv="2">10.1.3</span> 不等式の三つの種類</h3>
+<h3 id="zztok2662zz-不等式の三つの種類"><span class="secno" data-lv="2">10.1.3</span> 不等式の三つの種類</h3>
 <p><span class="anchor" id="sec:MI-kinds"></span></p>
 <p><a class="ref" href="#sec:MI-scales">10.1</a> の不等式を、両辺の大きさで比べると、三つの種類に分かれる。</p>
 <div class="env ex" data-num="10.1.4" id="int:MI-kinds"><p class="env-head"><span class="env-name">解釈 10.1.4</span><span class="env-title">（種類ごとの一覧）</span></p>
@@ -243,7 +243,7 @@
 </table></div>
 </div>
 </div>
-<h3 id="zztok2649zz-釣り合いの出どころ"><span class="secno" data-lv="2">10.1.4</span> 釣り合いの出どころ</h3>
+<h3 id="zztok2667zz-釣り合いの出どころ"><span class="secno" data-lv="2">10.1.4</span> 釣り合いの出どころ</h3>
 <p><span class="anchor" id="sec:MI-origins"></span></p>
 <p>(i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で読んだ（読んだのは、丸めの一行と、その前後の式。そこに至る証明は読んでいない）。</p>
 <div class="env ex" data-num="10.1.5" id="int:MI-origins"><p class="env-head"><span class="env-name">解釈 10.1.5</span><span class="env-title">（<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差は、どこから来るか）</span></p>
@@ -255,7 +255,7 @@
 <li><p><strong>射影の分母（下界。予算の割り振り）。</strong><span class="math inline">\(r\,\mathcal{B}\)</span> の <span class="math inline">\(\mathcal{B} = u/(mk)\)</span> は、良いひねりの、分母の和 <span class="math inline">\(\sum_pd_p\)</span> の上界として決めた数で、<span class="math inline">\(m\cdot r\cdot\mathcal{B} = u\,r/k \le L\)</span> となるように取ってある。印 <code>snap-20261202-8</code> で、和の丸める前の式が出た（定理 C の部の、補題 <a class="ref" href="sec-C-goodtwists.html#lem:C-sums">8.1.10</a> の <span class="math inline">\(\Pi\)</span>）：主な項は <span class="math inline">\(4\cdot10^6\,f\,\tfrac{m}{k}\,b\log M\)</span>（<span class="math inline">\(\log M \approx 21\log b\)</span> なので、<span class="math inline">\(f\,\tfrac{m}{k}\,b\log b\)</span> の定数倍。印 <code>snap-20261202-11</code> より前は、<span class="math inline">\(27\,b\log b\)</span> に丸めてあった）。<span class="math inline">\(r\)</span> 倍して、<span class="math inline">\(m\)</span> 本ぶんで、<span class="math inline">\(f\,m^2\,b\log b\cdot(r/k)\)</span> の定数倍になる。つまり、これも、<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差である（局所の損 <span class="math inline">\(\lambda_p\)</span> の中の <span class="math inline">\(m/k\)</span> が、丸めでなければ）。</p></li>
 </ol>
 </div>
-<h3 id="zztok2658zz-ここから読めること"><span class="secno" data-lv="2">10.1.5</span> ここから読めること</h3>
+<h3 id="zztok2676zz-ここから読めること"><span class="secno" data-lv="2">10.1.5</span> ここから読めること</h3>
 <p><span class="anchor" id="sec:MI-reading"></span></p>
 <div class="env ex" data-num="10.1.6" id="int:MI-sqrt"><p class="env-head"><span class="env-name">解釈 10.1.6</span><span class="env-title">（<span class="math inline">\(m\)</span> が <span class="math inline">\(\sqrt{x}\)</span> である理由（いま分かっている範囲））</span></p>
 

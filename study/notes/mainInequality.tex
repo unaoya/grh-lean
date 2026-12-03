@@ -205,6 +205,65 @@ $\Phi_b \subset \Phi$ & $\tau \equiv -1 \bmod q_0$（$\forall\,\tau \in \Phi_b$�
 \end{enumerate}
 \end{definition}
 
+\begin{interpretation}[何が根本で、何が決まるか。$x$ の役目]\label{int:MI-parameters}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}データの存在の定理（\lean{eventually_exists_data}、\lean{IsLargeScale.exists_isAdmissibleData}。\src{New/NumberTheory/DataExistence/Existence.lean}）の主張と注釈を読んだ。証明は読んでいない。「$x$ は、対象には、比 $a/b$ としてしか現れない」は、定義からの書き手の読みで、レベルや指標の定義まで、全部は確かめていない。数の制約の出どころは、解釈~\ref{int:MI-bignumbers}。}}
+
+\textbf{根本にあるのは、$x$ である。}知りたいのは、「大きい $x$ で、長さ $x$ までの素数の和の、均等からのズレが、$x^{-1/2 + \varepsilon}$ 以下」（解釈~\ref{int:MI-excess}）。証明は、$x$ ごとに、その $x$ 専用の舞台（データ $D$）を作り、そこで、主不等式を一回示す。一つの決まった体や空間の上で $x$ を動かすのではない：\textbf{$x$ を大きくすると、体も、空間も、重さも、$x$ と一緒に大きくなる。}
+
+\textbf{三つの段。}
+\begin{center}\small
+\begin{tabular}{@{}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+段 & もの & どう決まるか \\
+\midrule
+問題が決める & $q_0$、$d$（パラメータ $P$）。$\varepsilon$ & 調べたい法から $q_0$。$d$ は、$q_0$ に合わせて取る素数。$\varepsilon \in (0, \tfrac1{100})$ は、欲しい精度 $x^{-1/2 + \varepsilon}$ の $\varepsilon$ に当たる \\[3pt]
+自由に動かす & $x$（大きい自然数） & すべての大きい $x$ について、データが在る \\[3pt]
+$x$ から、式で決まる & $x_1$、$b$、$a$ & $x_1 = \lfloor\exp(x^{\varepsilon/6})\rfloor$。$b$ は、$\exp(x^{\varepsilon})$ を超える、$q_1x_1$ の最小の倍数。$a = xb$。だから $\log b \approx x^{\varepsilon}$ \\
+ & $m$、$r$、$s$ & $m$ は、$\sqrt{x}$ 以上の、最小の $2$ の冪。$r$ は、$x^5$ 以上の、最小の $3$ の冪。$2^s = m^{22}$ \\
+ & $E$、$\Phi$、$f$、$\Phi_a$、$q_1$、$q_2$ & $s$ と $P$ から（定義~\ref{def:data}） \\
+ & $k$、$\varrho$、$t$、$\Delta$、$n_j$ & $m$、$r$ から（定義~\ref{def:MI-spaces}、\ref{def:data}） \\[3pt]
+在ることが示されて、選ぶ & $\Phi_b$ & 疎で、十分に多い、$\equiv -1 \bmod q_0$ の素点の集合。在ることは、組み合わせの議論（\src{New/NumberTheory/DataExistence/BehrendPlaces.lean}） \\
+ & $p_0$、$p_1$、$\pi_M$ & $[b^{10}, b^{11}]$ の中の、$\equiv 1 \bmod q_2^2$ の素数で、積が、$K$ の整数のノルムになるもの。在ることは、算術級数の素数と、類数についての鳩の巣（解釈~\ref{int:MI-twoprimes}） \\
+ & $p_N$、$\pi_N$ & 大きさの窓の中の、$\equiv 1 \bmod q_2^2$ の素数。窓は、重さ $w$ と $M$ から決まる（定義~\ref{def:MI-primes}）。$w$ は $\Phi_b$ から決まるので、$p_N$ は、$\Phi_b$、$p_0$、$p_1$ の後に選ぶ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{自由なのは、$x$（と、はじめに固定する $P$、$\varepsilon$）だけである。}存在の定理は、$x_1$、$b$、$m$、$r$ を、$x$ から、名指しで作る。
+\item \textbf{選ぶもの（$\Phi_b$、三つの素数、二つの整数）は、どれを選んでも、よい。}主不等式は、条件を満たすどのデータについても成り立ち、結論（$R_{q_0}(x)$ の評価）には、選び方が残らない。
+\item \textbf{構造体としてのデータは、もっと緩い。}データの定義（定義~\ref{def:data}）は、$x_1$、$b$、$m$、$r$ を、範囲と条件で縛るだけで、上の式のとおりであることは、要求しない。主不等式は、その緩い条件だけを使う。
+\item $m$ が $2$ の冪であることは、$2^s = m^{22}$ を、ちょうど成り立たせるために使う（$m$ が偶数であることも、ここから出る）。$r$ が $3$ の冪である理由は、調べていない。
+\end{itemize}
+
+\textbf{$x$ は、対象に、二つの形で入る。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{重さの比として：$x = a/b$。}$a$ は長い行の長さ、$b$ は $b$ の素点での重さで、どちらも、保型形式の重さ（ヤング図形）という、実際の対象である。素数の和 $s_{\mathrm{fin}}(a, \tau)$ は、重さ $b$ の素点に落ちる $\nu$ について、$\nu < a/b = x$ の範囲で、項が残る。つまり、\textbf{「長さ $x$ まで数える」は、「長い行が、短い行の $x$ 倍の長さである」こと}である。$x$ という数そのものは、空間にも、形式にも、現れない。
+\item \textbf{舞台の大きさを決める、物差しとして。}$m \approx x^{1/2}$（持ち上げの本数。空間 $X_0$ と $Y_0$ の次元の差）、$r \approx x^5$（階数）、$f \approx x^{11}$（体 $E$ の次数の半分）、$\Delta \approx x^{40}$（重さの間隔）。
+\end{enumerate}
+
+\textbf{数の間の、制約の関係。}矢印の元が決まると、先の数の、取れる範囲が決まる。
+\begin{center}\small
+\begin{tabular}{@{}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+数 & 制約 & 何のためか \\
+\midrule
+$m$ & $m \gtrsim \sqrt{x}$ & 精度。主不等式は、ズレ $\lesssim 1/m$ の形 \\
+ & $m^2 \lesssim x$ & $p_N$ での損が、$m\,f\,b$ の大きさで、$\log p_N \propto m$（解釈~\ref{int:MI-pNflow}） \\[3pt]
+$r$（と $k$） & $k \ge m^7$、$r \gtrsim x^3$ & ポアンカレ写像の、損の指数など \\[3pt]
+$f$ & $r^2 \times (\text{対数}) < f \lesssim x^{12}$ & 下：疎な集合 $\Phi_b$ が取れること、良い型の形式が在ること。上：選んだ群の位数の評価 \\[3pt]
+$\Delta$ & $\Delta \ge 10r^5$ & 良い形式の重複度（表現の型を、互いに離す） \\[3pt]
+$x_1$ & $x$ の、証明に出てくる、どの冪よりも大きい。$\log x_1 \gtrsim x^{\varepsilon/6}$ & 誤差をまとめる。長さ $x_1$ では、素数の和のズレが、知られた定理で小さい \\[3pt]
+$b$ & $x_1$ の冪より大きい。$\log b \le x^{1/100}$。$q_1x_1 \mid b$ & 誤差をまとめる。$\log b$ の冪を、$x^{\varepsilon}$ に吸収する。$a/x_1$ が整数 \\[3pt]
+$p_0$、$p_1$ & $b^{10} \le p_i \le b^{11}$ & 二次モーメントの利得 $M^{-kf}$ が、損 $b^{c\,n^9f}$ に勝つ（解釈~\ref{int:PM-sizes}） \\[3pt]
+$p_N$ & $\log p_N \approx m\log(\bar{w}M\mathrm{rd}_E/2\pi)$ & 長い行の超過を、打ち消す（解釈~\ref{int:MI-excess2}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+本当に釣り合っているのは、$m \approx \sqrt{x}$ の一行と、$p_N$ の大きさである。ほかは、「十分に大きい」「十分に離れている」という形の条件で、指数（$5$、$22$、$8$、$10^6$）には、余裕が在る（解釈~\ref{int:MI-bignumbers}）。
+
+\textbf{どこまでが、問題の側で、どこからが、証明の側か。}$x$ と、類（$q_0$）は、問題の側。$a = xb$ の $b$ は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には $\log b$ の冪しか残らない（解釈~\ref{int:MI-four}）。$m$ は、証明の側の数だが、結論の強さ（$1/m$）を決める、ただ一つの数である。ほかの数（$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、結論には、まったく現れない：$m$ 本の持ち上げが動き、誤差が $fa(\log b)^5$ に収まるための、舞台の作りである。
+\end{interpretation}
+
 \begin{definition}[主な量]\label{def:quantities}
 \leanhead{\lean{jetSize}、\lean{primeSum}、\lean{mainAmount}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/Setting/Data.lean:264、New/Setting/Data.lean:261、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:79}
 $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\nu)\bigl(1 - \chi_K(\nu)\bigr)$ とする。
