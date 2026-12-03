@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.1 定理 B：張ること（線形代数と、当てはめ） — 主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 組み立て、定理 A、ポアンカレ写像、定理 C（grh-lean の grh 版）</a><ol><li><a href="part-stage.html" class=""><span class="no">1</span>舞台</a></li><li><a href="part-assembly.html" class=""><span class="no">2</span>筋：不等式を組み立てる</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>根拠の定理：道具</a></li><li><a href="part-B.html" class=""><span class="no">4</span>短いベクトルを張る：定理 B と、ポアンカレ写像</a><ol><li><a href="sec-MI-spanning.html" class="cur"><span class="no">4.1</span>定理 B：張ること（線形代数と、当てはめ）</a></li><li><a href="sec-B-assembly.html" class=""><span class="no">4.2</span>張ること（定理 B）：証明の組み立て</a></li><li><a href="part-PM.html" class=""><span class="no">4.3</span>ポアンカレ写像：ほぼ等長と、二次モーメント</a></li></ol></li><li><a href="part-A.html" class=""><span class="no">5</span>長さ：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>指数：定理 A(b)</a></li><li><a href="part-C.html" class=""><span class="no">7</span>体積：等式と、下界</a></li><li><a href="part-twists.html" class=""><span class="no">8</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">9</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">10</span>補足：説明と、考えている途中のこと</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-B.html">4 短いベクトルを張る：定理 B と、ポアンカレ写像</a></div>
+<h2 id="sec:MI-spanning"><span class="secno" data-lv="1">4.1</span> 定理 B：張ること（線形代数と、当てはめ）</h2>
+<p><span class="anchor"></span></p>
+<p class="note"><strong>この章について。</strong>以前は、「定理 B」の文書として、別に書いていた内容である。定理 B は、線形代数の一般の定理（データも、保型形式も出てこない）と、その仮定を埋める、ポアンカレ写像の二つの定理（ほぼ等長、二次モーメント）でできている。前者と、当てはめは、主不等式の組み立ての一部なので、この文書に置く。後者は、ポアンカレ写像の部に書く。Lean では、まだ、データを取る形の定理 B が出口になっている（書き換えを依頼してある。候補 123）。</p>
+<h3 id="zztok817zz-記号"><span class="secno" data-lv="2">4.1.1</span> 記号</h3>
+<p><span class="anchor" id="sec:B-notation"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/AmplitudeBlocks.lean"><span class="src">New/BesselPoincare/AmplitudeBlocks.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean"><span class="src">New/AutomorphicForm/FormSpaces/GoodTypes.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean</span></a>。</p>
+<p>この章で要る記号を、並べる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:94%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 74%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">記号</th>
+<th style="text-align: left;">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathcal{A}_X\)</span>、<span class="math inline">\(\mathcal{A}_X^{\mathrm{ram}}\)</span></td>
+<td style="text-align: left;">源の保型形式の空間（<span class="math inline">\(X_0\)</span> の上、レベル <span class="math inline">\(p_N\)</span>）と、その部分空間（分岐した源の形式：<span class="math inline">\(p_N\)</span> の上の各素点での、巡回的な平均が消えるもの）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathcal{A}(Y_0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(Y_0\)</span> の上の保型形式の空間（型 <span class="math inline">\(\kappa_W\)</span>、選んだレベル）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{\mathsf G}\)</span></td>
+<td style="text-align: left;">有限群 <span class="math inline">\(\prod_wGL_r(k_w)\)</span>（<span class="math inline">\(w\)</span> は、レベルの二つの素数 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> の上の、選んだ素点）。<span class="math inline">\(\mathcal{A}(Y_0)\)</span> に、ユニタリに働く（<span class="math inline">\(\rho\)</span>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(e_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bar{\mathsf G}\)</span> の群環の、中心的な冪等元。<span class="math inline">\(\rho(e_0)\)</span> は直交射影</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathcal{T}\)</span>、<span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">目標の保型形式の空間 <span class="math inline">\(\mathcal{T} = \rho(e_0)\,\mathcal{A}(Y_0)\)</span>（良い形式）、その次元 <span class="math inline">\(d = \dim_{\mathbb{C}}\mathcal{T}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathcal{P}\)</span></td>
+<td style="text-align: left;">ポアンカレ写像 <span class="math inline">\(\mathcal{A}_X \to \mathcal{A}(Y_0)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(b\)</span></td>
+<td style="text-align: left;">データの大きさの一つ（定理 A の部）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="env def" data-num="4.1.1" id="def:B-maps"><p class="env-head"><span class="env-name">定義 4.1.1</span><span class="env-title">（平行移動して、目標に射影したポアンカレ写像）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/AmplitudeBlocks.lean#L63"><code>Data.scaledPoincare</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L30"><code>Data.chosenGL</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L61"><code>Data.TargetForm</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L64"><code>Data.targetDim</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L235"><code>Data.RamifiedSourceForm</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/AmplitudeBlocks.lean#L59"><span class="src">New/BesselPoincare/AmplitudeBlocks.lean:59</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean#L26"><span class="src">New/AutomorphicForm/FormSpaces/GoodTypes.lean:26</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L58"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean:58</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean#L61"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean:61</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean#L229"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean:229</span></a></p>
+<p><span class="math inline">\(P\)</span> を、定数倍したポアンカレ写像（定義 <a class="ref" href="sec-B-assembly.html#def:B-scaled">4.2.9</a>。源は、座標を取った <span class="math inline">\(\mathcal{A}_X\)</span>）とする。<span class="math inline">\(s \in \bar{\mathsf G}\)</span> について <span class="math display">\[\mathcal{P}_s \;=\; \rho(e_0)\circ\rho(s)\circ P\ :\ \mathcal{A}_X \longrightarrow \mathcal{T} .\]</span></p>
+</div>
+<p>定理 A の部の写像 <span class="math inline">\(s\mathfrak{p}\)</span>（定義「目標への写像」）とは、<span class="math inline">\(0\)</span> でない定数倍と、源の座標だけ違う。分岐した源の形式の像は同じである（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L68"><code>Data.map_scaledPoincare_eq_range_projectedPoincareAt</code></a>）。印 <code>snap-20261202-10</code> で、この写像に名前を付けた定義（<span class="math inline">\(\#\bar{\mathsf G}\)</span> 倍したもの）は無くなった。</p>
+<h3 id="zztok836zz-定理-b"><span class="secno" data-lv="2">4.1.2</span> 定理 B</h3>
+<p><span class="anchor" id="sec:B-thm"></span></p>
+<p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean"><span class="src">New/MainInequality/Application/PoincareSpanningInputs.lean</span></a>、<span class="src">KeyTheorems/PoincareMap/NearIsometry.lean</span>、<span class="src">KeyTheorems/PoincareMap/SecondMoment.lean</span>、<span class="src">Foundations/LinearAlgebra/TheoremB.lean</span>。</p>
+<p>印 <code>snap-20261202-10</code> から、定理 B は、データを取らない線形代数の定理（定理 <a class="ref" href="sec-B-assembly.html#int:B-nodata">4.2.7</a>）である。データを取る形の定理は、Lean から無くなった。データへの当てはめは、主不等式の証明の中で行う。当てはめた結果は、次のとおり（Lean では、名前の付いた定理でなく、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L108"><code>star_inequality</code></a> の証明の最初の段）。</p>
+<div class="env def" data-num="4.1.2" id="def:B-error"><p class="env-head"><span class="env-name">定義 4.1.2</span><span class="env-title">（張ることの誤差）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L36"><code>Data.poincareSpanningError</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/NearIsometry.lean#L158"><code>BesselSeriesData.nearIsometryError</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/SecondMoment.lean#L37"><code>BesselSeriesData.secondMomentFactor</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L34"><span class="src">New/MainInequality/Application/PoincareSpanningInputs.lean:34</span></a>、<span class="src">KeyTheorems/PoincareMap/NearIsometry.lean:156</span>、<span class="src">KeyTheorems/PoincareMap/SecondMoment.lean:35</span></p>
+<p><span class="math display">\[\varepsilon_{\mathrm{sp}} \;=\; \max\Bigl(b^{-6} + 4\,b^{-4},\ \ \frac{1 + 4\,b^{-4}}{1 - b^{-4}} - 1\Bigr) .\]</span> 一つめは、ほぼ等長の誤差（定理 <a class="ref" href="sec-B-assembly.html#thm:B-isometry">4.2.10</a>）、二つめは、二次モーメントの因子から <span class="math inline">\(1\)</span> を引いたもの（定理 <a class="ref" href="sec-B-assembly.html#thm:B-moment">4.2.11</a>）。</p>
+</div>
+<div class="env thm" data-num="4.1.3" id="thm:B"><p class="env-head"><span class="env-name">定理 4.1.3</span><span class="env-title">（定理 B を、データに当てはめた形）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/TheoremB.lean#L30"><code>exists_few_translates_finrank_map_ge</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L48"><code>Data.poincareSpanningError_lt_one_div_sixteen</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/TheoremB.lean:28</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L46"><span class="src">New/MainInequality/Application/PoincareSpanningInputs.lean:46</span></a></p>
+<p><span class="math inline">\(0 &lt; \varepsilon_{\mathrm{sp}} &lt; \tfrac1{16}\)</span> で、有限集合 <span class="math inline">\(t \subset \bar{\mathsf G}\)</span> があって <span class="math display">\[\begin{aligned}
+  \#t\cdot\dim\mathcal{A}_X &amp;\;\le\; \frac52\Bigl(1 + \log\frac{1}{16\,\varepsilon_{\mathrm{sp}}}\Bigr)\,d, \\
+  (1 - 16\,\varepsilon_{\mathrm{sp}})\,d \;-\; \#t\cdot\bigl(\dim\mathcal{A}_X - \dim\mathcal{A}_X^{\mathrm{ram}}\bigr) &amp;\;\le\; \dim\sum_{s \in t}\mathcal{P}_s\bigl(\mathcal{A}_X^{\mathrm{ram}}\bigr) .\end{aligned}\]</span></p>
+</div>
+<div class="env ex" data-num="4.1.4" id="int:B"><p class="env-head"><span class="env-name">解釈 4.1.4</span><span class="env-title">（何を言っているか）</span></p>
+
+<ul>
+<li><p><strong>大域の主張である。</strong>素数ごとの主張ではない。<span class="math inline">\(\bar{\mathsf G}\)</span> は、素点ごとの群の積だが、一つの有限群として扱う。</p></li>
+<li><p><strong>二つの数。</strong>一つめは、平行移動の個数が少ないこと：<span class="math inline">\(\#t\)</span> は、<span class="math inline">\(d/\dim\mathcal{A}_X\)</span>（一つの像で張れる割合の逆数）の、<span class="math inline">\(\log b\)</span> 倍程度。二つめは、像の和が、目標の、ほぼ全部を張ること。不足は、誤差の分 <span class="math inline">\(16\,\varepsilon_{\mathrm{sp}}\,d\)</span> と、源を分岐した形式に制限する分 <span class="math inline">\(\#t\cdot\mathrm{codim}\,\mathcal{A}_X^{\mathrm{ram}}\)</span> である。</p></li>
+<li><p><strong>丸めない形で渡る。</strong>結論の数は、仮定の三つの数（ほぼ等長の誤差、二次モーメントの誤差、余次元）の式のままである。主不等式の証明が、この後で、<span class="math inline">\(b\)</span> の大きさ（<span class="math inline">\(b \ge 1000\)</span>）と <span class="math inline">\(\tfrac{f}{p_N - 1} \le b^{-8}\)</span> を使って、<span class="math inline">\(\tfrac52(1 + \log\tfrac{1}{16\varepsilon_{\mathrm{sp}}}) \le 5\log(1 + 2b^2)\)</span> などの形に丸める（証明の本文の、この段の後を読んだ。丸めの全部は、追っていない）。</p></li>
+<li><p><strong>主不等式での使われ方。</strong>定理 B が与えるのは、平行移動の集合 <span class="math inline">\(t\)</span> である。定理 A(a) は、<span class="math inline">\(s \in t\)</span> ごとの像の中に、短い整な形式が張るだけあることを言い、二つめの不等式と合わせて、独立な族 <span class="math inline">\(y_1, \dots, y_n\)</span> を作る。<span class="math inline">\(d - n\)</span> が、定理 C で、補助の形式で補う個数である。一つめの不等式は、定理 A(b) の指数の上界の中の <span class="math inline">\(\#t\cdot\ell_p\)</span> を、素数について足すときに使う。</p></li>
+</ul>
+</div>
+
+<div class="pager"><span><a href="part-B.html">← 4 短いベクトルを張る：定理 B と、ポアンカレ写像</a></span><span><a href="sec-B-assembly.html">4.2 張ること（定理 B）：証明の組み立て →</a></span></div></main></div></body></html>
