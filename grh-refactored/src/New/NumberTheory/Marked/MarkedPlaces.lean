@@ -1,10 +1,10 @@
 module
 
-public import New.NumberTheory.Places.InducedPlaces
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
 public import KeyTheorems.HeckeColength.Setting.FrobeniusCycles
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import New.NumberTheory.Twists.TameCharacters
-public import New.NumberTheory.Field.PrimeDecomposition
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeDecomposition
 public import New.NumberTheory.PrimeSums.PrimeLossBounds
 public import New.Setting.Data.CyclotomicPlaceOrder
 public import New.Setting.Sizes.ScaleAndTowerBounds

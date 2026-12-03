@@ -1,8 +1,8 @@
 module
 
-public import New.AutomorphicForm.General.ShortForms
-public import New.ThetaLift.Chains.LiftChains
-public import New.ThetaLift.Kernels.KernelConjugateGrowth
+public import AutomorphicTheory.AutomorphicForm.General.ShortForms
+public import AutomorphicTheory.ThetaLift.Chains.LiftChains
+public import AutomorphicTheory.ThetaLift.Kernels.KernelConjugateGrowth
 
 /-!
 # Seesaw, norm, and spanning signatures

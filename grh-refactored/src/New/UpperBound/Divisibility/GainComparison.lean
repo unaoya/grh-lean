@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Places.PlaceClasses
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.PlaceClasses
 public import New.YoungDiagram.Sizes.TruncatedDiagramCounts
 public import New.UpperBound.Divisibility.DiagramComparison
 public import New.NumberTheory.PrimeSums.NearPairs

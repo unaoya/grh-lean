@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RealPlace.BesselSystemType
-public import New.DiscreteSeries.StationaryPeriod
+public import Representations.DiscreteSeries.StationaryPeriod
 
 /-!
 # The stationary point of a Bessel period

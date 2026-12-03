@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.HeckeColength.Setting.EdgeHeckeOperator
-public import New.LinearAlgebra.BlockMatrices
+public import Foundations.LinearAlgebra.BlockMatrices
 public import KeyTheorems.HeckeColength.Pairing.Edges
 
 /-!

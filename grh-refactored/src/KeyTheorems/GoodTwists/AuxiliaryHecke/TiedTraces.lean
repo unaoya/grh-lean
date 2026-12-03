@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.Hecke.HeckePolynomialCoefficients
-public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
-public import Lib.GaloisRep.TaylorWiles
-public import Lib.LocalGL.SphericalChainLemma
+public import AutomorphicTheory.AutomorphicForm.Adelic.Hecke.HeckePolynomialCoefficients
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.IwahoriCompatibility
+public import GaloisRepresentations.Selmer.GaloisRep.TaylorWiles
+public import AutomorphicTheory.AutomorphicForm.LocalGL.SphericalChainLemma
 public import KeyTheorems.GoodTwists.AuxiliaryHecke.OnePrime
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.MatrixMinors.GramDeterminant
+public import Foundations.LinearAlgebra.General.MatrixMinors.GramDeterminant
 public import NumberTheory.ProductFormula.TwistedLattice.Basic
 
 /-!

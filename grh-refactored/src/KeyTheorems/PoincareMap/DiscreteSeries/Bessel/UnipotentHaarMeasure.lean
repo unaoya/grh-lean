@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.Basic
-public import Lib.DiscreteSeries.UnitaryLieActions.RightDerivatives
+public import Representations.DiscreteSeries.UnitaryLieActions.RightDerivatives
 
 /-!
 # Haar measures on the Bessel unipotent groups 𝖴⁰ ⊆ 𝖴 and σ-finiteness on G₁

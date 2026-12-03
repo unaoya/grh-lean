@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
-public import New.AutomorphicForm.General.FreeLevelTrace
+public import AutomorphicTheory.AutomorphicForm.General.FreeLevelTrace
 public import New.AutomorphicForm.Levels.SourceForms
 
 /-!

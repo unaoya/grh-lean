@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Groups.BesselGroups
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
 
 /-!
 # Cosets of a parahoric with two blocks

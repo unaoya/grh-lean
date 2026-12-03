@@ -1,8 +1,8 @@
 module
 
 public import New.NumberTheory.Levels.LevelN.Idele
-public import Lib.Weil.Periods.LatticeBounds
-public import New.AutomorphicForm.General.IntegralAsCosetSum
+public import Representations.UnitaryGroups.Weil.Periods.LatticeBounds
+public import AutomorphicTheory.AutomorphicForm.General.IntegralAsCosetSum
 public import New.AutomorphicForm.Levels.TwistLevelContainment
 public import New.UpperBound.Seesaw.EdgePairEvaluation
 

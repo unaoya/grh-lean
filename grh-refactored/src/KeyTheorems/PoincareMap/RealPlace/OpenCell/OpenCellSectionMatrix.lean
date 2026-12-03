@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Analysis.HolomorphicIntegrals
+public import Foundations.Analysis.General.Analysis.HolomorphicIntegrals
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Periods.DescentVanishing
+public import AutomorphicTheory.ThetaLift.Weil.Periods.DescentVanishing
 
 /-!
 # Theta coefficients vanish off negative forms

@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 
 /-!
 # Coordinates on a line parabolic and Poisson's formula for terms along lines

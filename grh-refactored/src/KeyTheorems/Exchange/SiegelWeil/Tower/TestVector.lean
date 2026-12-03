@@ -31,7 +31,7 @@ Notions from other files:
 Source: known. The sources are listed in Lib.Weil.MixedModel.ZeroTerm; up to scaling, the test
 function is that of J. Tate's thesis (1950), §2.5.
 
-Known; see `Lib.Weil.MixedModel.ZeroTerm` for sources.
+Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 
 Part of a known result: analytic continuation and functional equation of Hecke `L`-functions. See
 `KeyTheorems.Exchange.SiegelWeil.Tower.FunctionalEquation`. Up to a scaling of the variable the test function is that

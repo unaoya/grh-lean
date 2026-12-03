@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.LinearAlgebra.ComplexUnitaryMatrices
-public import Lib.General.Groups.CongruenceSubgroups
+public import Foundations.LinearAlgebra.General.LinearAlgebra.ComplexUnitaryMatrices
+public import Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups
 public import KeyTheorems.Exchange.TopOfTower.SmoothMatrixInverse
 
 /-!

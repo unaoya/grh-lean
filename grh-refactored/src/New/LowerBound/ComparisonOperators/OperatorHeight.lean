@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import New.ThetaLift.DescentPair.DescentPairSplitPlaces
+public import AutomorphicTheory.ThetaLift.DescentPair.DescentPairSplitPlaces
 public import New.LowerBound.ChainDeterminants.RallisProductDeterminant
 public import New.LowerBound.ComparisonOperators.GluingMaps
 public import New.LowerBound.HeckeValues.MainPairReciprocal

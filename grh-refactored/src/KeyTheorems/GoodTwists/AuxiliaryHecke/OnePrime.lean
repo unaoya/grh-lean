@@ -1,6 +1,6 @@
 module
 
-public import Lib.LocalGL.HeckeGL
+public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 
 /-!
 # Norms, logarithms and first-order deformations of the norm

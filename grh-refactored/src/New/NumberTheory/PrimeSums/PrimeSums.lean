@@ -1,7 +1,7 @@
 module
 
 public import New.Setting.Data
-public import New.NumberTheory.Zeros.PrimeError
+public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 
 /-!
 # The weighted prime sum in each direction

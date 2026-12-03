@@ -3,11 +3,11 @@ module
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twists.TrivialTwist
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaLift.PairLifts.TameCharacterMeasures
 public import New.ThetaLift.PairLifts.NormalizedPairLiftExpansion
 public import New.NumberTheory.Levels.LevelM.PadicGeneratorNorm
-public import New.ThetaLift.Kernels.SchurJetGauge
+public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # The lift of a character: denominators, and one group ring element for all twists
@@ -53,7 +53,7 @@ Notions from other files:
 
 This file proves, for this data, versions of known results: integral group-ring elements that
 interpolate twisted values of Hecke L-functions (see `New.GoodTwists.Selmer.ClassSums`), which are
-squared norms of theta lifts from U(1) (see `Lib.SiegelWeil.RallisInner.SharpData`). Here only the
+squared norms of theta lifts from U(1) (see `AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData`). Here only the
 side of the squared norms is treated.
 -/
 

@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Twists.LValues.HeckeValueNormRatios
+public import NumberTheory.ClassField.NumberTheory.Twists.LValues.HeckeValueNormRatios
 public import New.NumberTheory.Twists.CriticalPairs
 
 /-!

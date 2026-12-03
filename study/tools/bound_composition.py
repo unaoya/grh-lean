@@ -22,8 +22,8 @@ from summarize_decls import read_tsv, fold_parents, resolve  # noqa: E402
 from concept_tree import load  # noqa: E402
 
 HYP = "仮に整理の案 2 も"
-ARITH = ["Lib.GaloisRep", "Lib.PadicHodge", "Lib.PadicComparison", "Lib.Cohomology", "Lib.Shimura",
-         "Lib.ClassField", "Lib.CM", "Lib.Cyclotomic", "New.Selmer", "New.Congruences"]
+ARITH = ["Lib.GaloisRep", "Lib.PadicHodge", "GaloisRepresentations.Existence.PadicComparison", "Lib.Cohomology", "Lib.Shimura",
+         "Lib.ClassField", "AutomorphicTheory.ThetaFunction.CM", "GaloisRepresentations.Selmer.Cyclotomic", "New.Selmer", "New.Congruences"]
 
 
 def edges(datadir, view):

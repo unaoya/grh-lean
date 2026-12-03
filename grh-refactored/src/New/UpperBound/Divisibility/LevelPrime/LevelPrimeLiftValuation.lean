@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.UpperRow.LiftsAtLevelPrime
-public import New.ThetaLift.Kernels.SchurJetGauge
+public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # Gauge bounds for direct data at the level prime

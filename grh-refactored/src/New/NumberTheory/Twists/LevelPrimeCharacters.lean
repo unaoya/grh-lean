@@ -1,10 +1,10 @@
 module
 
 public import New.NumberTheory.Twists.LiftCharacters
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import New.NumberTheory.Levels.LevelN.LevelPrimePlaces
 public import New.Setting.Sizes.LiftIndices
-public import New.NumberTheory.Levels.LevelN.EmbeddedMatrices
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.EmbeddedMatrices
 public import New.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import New.NumberTheory.Twists.TwistConductorPlaces
 

@@ -5,7 +5,7 @@ public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.PrimeSums.PrimeSums
 public import New.NumberTheory.PrimeSums.PrimeLossBounds
 public import Mathlib.Analysis.SpecialFunctions.Stirling
-public import New.NumberTheory.Zeros.PrimeError
+public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 
 /-!
 # Prime sums: main amount, expected value and total remainder

@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure
-public import Lib.Weil.Periods.Grading
+public import Representations.UnitaryGroups.Weil.Periods.Grading
 
 /-!
 # The group of the Bessel period at a real place

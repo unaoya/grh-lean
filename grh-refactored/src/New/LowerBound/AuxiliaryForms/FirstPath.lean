@@ -76,6 +76,7 @@ lemma gridChar_detFin_eq_one (z : Bool) (ϑ : D.MFoldTwist) (i : ℕ) (n' : Type
   have h_unramified (w : FinPlace D.E) (hw : w ∉ (triangleModulus z ϑ).places) :
       gridTamePart ϑ (!z) i w = 1 := by
     -- The places of the modulus are the chosen and twist places, outside which the part is trivial.
+    rw [gridTamePart_apply]
     cases z <;> rw [Rows.places_levelModulus] at hw
     · exact (D.descentPair (ϑ.pow (i + 1)) (i + 1)).tame_eq_one w hw
     · exact (D.descentPair .one (i + 1)).tame_eq_one w hw

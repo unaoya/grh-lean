@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式 A(a) から ①（アルキメデス的な jet の大きさ）へ
 
-根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（JetEstimates.Size.GaloisJetBounds:329）。
+根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。目標（箱）：`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`（AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:329）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 1034。そのうち**橋**（根から目標への道の上）6（行数 158）。目標に届く根：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 638。そのうち**橋**（根から目標への道の上）6（行数 158）。目標に届く根：`span_setOf_normSqAt_projectedPoincare_le_eq_top`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -33,37 +33,26 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `UpperBound.ProjectedPoincare` | 3 | 737 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `UpperBound.Seesaw` | 3 | 726 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaLift.UpperRow` | 18 | 626 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaLift.LowerRow` | 7 | 614 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `UpperBound.ProjectedPoincareNorm` | 3 | 595 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.PoincareMap` | 1 | 417 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.SourceForms` | 4 | 373 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.FormSpaces` | 6 | 288 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.Spaces` | 2 | 285 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.Sizes` | 3 | 269 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `UpperBound.Size` | 8 | 236 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `NumberTheory.Twists` | 11 | 216 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.Levels` | 4 | 164 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaFunction.IntegralVacuum` | 1 | 161 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaFunction.SpaceTheta` | 1 | 159 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `NumberTheory.PrimeSums` | 7 | 137 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.Weights` | 5 | 126 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaFunction.JetScale` | 1 | 93 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.Grids` | 1 | 88 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.Indices` | 6 | 87 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `NumberTheory.Field` | 1 | 86 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `Setting.Data` | 22 | 75 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `NumberTheory.Levels` | 3 | 58 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `Setting.Sizes` | 3 | 53 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `Setting.Parameters` | 8 | 24 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `JetEstimates.Size` | 2 | 21 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaFunction.Galois` | 1 | 15 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaLift.Chains` | 1 | 3 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `YoungDiagram.General` | 2 | 3 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `AutomorphicForm.General` | 1 | 1 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
-| `ThetaLift.Kernels` | 1 | 1 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.ProjectedPoincare` | 3 | 449 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.Seesaw` | 3 | 438 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaLift.LowerRow` | 7 | 402 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.ProjectedPoincareNorm` | 3 | 386 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `ThetaLift.UpperRow` | 18 | 358 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.PoincareMap` | 1 | 229 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.SourceForms` | 4 | 220 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Sizes` | 3 | 185 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `UpperBound.Size` | 8 | 182 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.FormSpaces` | 6 | 124 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.Spaces` | 2 | 121 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `NumberTheory.Twists` | 11 | 95 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `NumberTheory.PrimeSums` | 7 | 92 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Weights` | 5 | 84 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `AutomorphicForm.Levels` | 4 | 67 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Indices` | 6 | 46 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `YoungDiagram.Grids` | 1 | 45 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Setting.Data` | 22 | 34 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `NumberTheory.Levels` | 3 | 18 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
+| `Setting.Sizes` | 3 | 13 | span_setOf_normSqAt_projectedPoincare_le_eq_top |
 
 ### 橋の宣言
 

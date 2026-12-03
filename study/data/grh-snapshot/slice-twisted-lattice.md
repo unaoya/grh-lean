@@ -42,7 +42,7 @@
 
 | 宣言 | 閉包 | うち New |
 |---|---:|---:|
-| `star_inequality` | 28254 | 5843 |
-| `Data.integral_forms_long_of_targetIndexNorm_le` | 21647 | 4132 |
-| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6597 | 1114 |
+| `star_inequality` | 28265 | 3426 |
+| `Data.integral_forms_long_of_targetIndexNorm_le` | 21652 | 2555 |
+| `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 6597 | 647 |
 

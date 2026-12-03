@@ -1,7 +1,7 @@
 module
 
-public import Lib.Cyclotomic.Kolyvagin.OddSha
-public import Lib.GaloisRep.TaylorWiles
+public import GaloisRepresentations.Selmer.Cyclotomic.Kolyvagin.OddSha
+public import GaloisRepresentations.Selmer.GaloisRep.TaylorWiles
 public import KeyTheorems.GoodTwists.PrimeTriangles.KummerMaps
 
 /-!

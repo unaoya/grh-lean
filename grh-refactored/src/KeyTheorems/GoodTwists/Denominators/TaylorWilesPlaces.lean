@@ -4,7 +4,7 @@ public import KeyTheorems.GoodTwists.Denominators.HeckeStrings
 public import KeyTheorems.GoodTwists.Denominators.RibetElement
 public import KeyTheorems.GoodTwists.PrimeTriangles.TrianglePrimes
 public import KeyTheorems.GoodTwists.LiftRepresentations.BaseLevelOfLabel
-public import New.ThetaLift.DescentPair.DescentPairSplitPlaces
+public import AutomorphicTheory.ThetaLift.DescentPair.DescentPairSplitPlaces
 
 /-!
 # Taylor–Wiles places for lift representations

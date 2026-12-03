@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.UpperRow.ColumnLiftData
-public import New.ThetaLift.Kernels.KernelConjugateGrowth
+public import AutomorphicTheory.ThetaLift.Kernels.KernelConjugateGrowth
 
 /-!
 # Conjugate norm of a chain of theta kernels

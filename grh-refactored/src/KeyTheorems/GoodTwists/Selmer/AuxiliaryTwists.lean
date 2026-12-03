@@ -1,6 +1,6 @@
 module
 
-public import Lib.GaloisRep.Main.SelmerModules
+public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
 public import KeyTheorems.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
 
 /-!

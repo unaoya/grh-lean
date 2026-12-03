@@ -1,7 +1,7 @@
 module
 
-public import Lib.GaloisRep.Main.AttachedRepresentations
-public import Lib.General.NumberTheory.GaussValuation
+public import GaloisRepresentations.PadicHodge.GaloisRep.Main.AttachedRepresentations
+public import NumberTheory.NumberFields.General.NumberTheory.GaussValuation
 public import KeyTheorems.GoodTwists.Selmer.AuxiliaryPrimes -- shake: keep
 
 /-!

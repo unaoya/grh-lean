@@ -1,7 +1,7 @@
 module
 
-public import Lib.Adelic.Adeles.AdelicPairSplitCore
-public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 
 /-!
@@ -42,6 +42,14 @@ lemma colLattice_mul (B : Matrix l m A) (C : Matrix m n A) :
 def columnCoordinates [Fintype l] (L : Matrix m l A) (C : Matrix l n A) : Matrix m n A :=
   L * C
 
+private lemma mem_colLattice_iff_mulVec {B : Matrix l m A} {y : l → A} :
+    y ∈ colLattice R B ↔ ∃ v ∈ intVectors R m, B *ᵥ v = y := Iff.rfl
+
+omit [Fintype m] [Fintype n] in
+private lemma columnCoordinates_col [Fintype l] (L : Matrix m l A)
+    (C : Matrix l n A) (j : n) :
+    (columnCoordinates L C).col j = L *ᵥ C.col j := rfl
+
 /-- The coordinates are integral when the target columns are in the generating column lattice. -/
 lemma columnCoordinates_spec [Fintype l] {B : Matrix l m A} {C : Matrix l n A}
     {L : Matrix m l A} [DecidableEq m] (hL : L * B = 1)
@@ -51,11 +59,9 @@ lemma columnCoordinates_spec [Fintype l] {B : Matrix l m A} {C : Matrix l n A}
   have h_coords (j : n) : (columnCoordinates L C).col j ∈ intVectors R m ∧
       B *ᵥ (columnCoordinates L C).col j = C.col j := by
     have h_col : C.col j ∈ colLattice R B := h_le (col_mem_colLattice j)
-    obtain ⟨v, hv_int, hv⟩ := h_col
-    change B *ᵥ v = C.col j at hv
+    obtain ⟨v, hv_int, hv⟩ := mem_colLattice_iff_mulVec.mp h_col
     have h_v : (columnCoordinates L C).col j = v := by
-      change L *ᵥ C.col j = v
-      rw [← hv, mulVec_mulVec, hL, one_mulVec]
+      rw [columnCoordinates_col, ← hv, mulVec_mulVec, hL, one_mulVec]
     rw [h_v]
     exact ⟨hv_int, hv⟩
   exact ⟨fun i j ↦ (h_coords j).1 i, ext_col fun j ↦ (h_coords j).2⟩
@@ -68,7 +74,7 @@ lemma range_mulVecLin_le_of_colLattice_le {B : Matrix l m A} {C : Matrix l n A}
   rw [Matrix.range_mulVecLin]
   refine Submodule.span_le.2 ?_
   rintro _ ⟨j, rfl⟩
-  obtain ⟨v, -, hv⟩ := h_le (col_mem_colLattice j)
+  obtain ⟨v, -, hv⟩ := mem_colLattice_iff_mulVec.mp (h_le (col_mem_colLattice j))
   exact ⟨v, hv⟩
 
 /-- If `U` has entries in `R`, then the lattice of the columns of `B * U` lies in that of the
@@ -86,7 +92,8 @@ noncomputable def columnLatticeMap (B : Matrix m n A) : (n → R) →ₗ[R] (m �
   B.mulVecLin.restrictScalars R ∘ₗ (Algebra.linearMap R A).compLeft n
 
 omit [Fintype m] in
-/-- Specification of the expression from `exists_range_eq_colLattice`. -/
+/-- The image of `columnLatticeMap B` is `colLattice R B`, the span over `R` of the
+columns of `B`. -/
 lemma columnLatticeMap_spec (B : Matrix m n A) :
     let f := columnLatticeMap (R := R) B
     LinearMap.range f = colLattice R B := by
@@ -96,7 +103,7 @@ lemma columnLatticeMap_spec (B : Matrix m n A) :
     refine ⟨?_, fun hv ↦ ⟨fun i ↦ ⟨v i, hv i⟩, rfl⟩⟩
     rintro ⟨w, rfl⟩ i
     exact (w i).2
-  change LinearMap.range (B.mulVecLin.restrictScalars R ∘ₗ coeVec) = _
+  dsimp only [columnLatticeMap]
   rw [LinearMap.range_comp, h_range, colLattice]
 
 /-- Take a square set of columns after clearing the right block of `(0 | Y)`. -/

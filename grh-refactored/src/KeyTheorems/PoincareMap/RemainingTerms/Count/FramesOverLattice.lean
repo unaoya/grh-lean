@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.FrameParts
-public import New.NumberTheory.General.IntegralVectorCounts
+public import NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCounts
 
 /-!
 # Counting frames over a lattice of small discriminant

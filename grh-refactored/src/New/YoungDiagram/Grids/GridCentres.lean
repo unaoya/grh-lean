@@ -1,8 +1,8 @@
 module
 
 public import New.YoungDiagram.Grids.GridInterlacing
-public import New.YoungDiagram.Parameters.CentreSystem
-public import New.YoungDiagram.Parameters.GridBlocks
+public import AutomorphicTheory.Weil.YoungDiagram.Parameters.CentreSystem
+public import Representations.DiscreteSeries.YoungDiagram.Parameters.GridBlocks
 public import New.YoungDiagram.Parameters.GridCentres
 
 /-!

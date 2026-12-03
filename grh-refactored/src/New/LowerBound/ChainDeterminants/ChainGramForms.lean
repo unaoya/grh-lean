@@ -5,7 +5,7 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.LowerBound.Chain.Moduli
 public import New.LowerBound.ChainDeterminants.TriangleLifts
 public import New.LowerBound.ChainDeterminants.BlockParabolicOrders
-public import New.LinearAlgebra.WeightedTriangleChains
+public import Foundations.LinearAlgebra.WeightedTriangleChains
 public import KeyTheorems.Exchange.Squares
 
 /-!

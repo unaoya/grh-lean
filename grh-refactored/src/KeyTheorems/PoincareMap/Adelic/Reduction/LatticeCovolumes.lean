@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.Reduction.MinkowskiTheorems
-public import Lib.Adelic.AdelicMatrixSpaces.AdelicTorsion
-public import Lib.General.NumberTheory.NumberFieldEmbeddings
-public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import Representations.UnitaryGroups.Adelic.Reduction.MinkowskiTheorems
+public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.AdelicTorsion
+public import NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 
 /-!
 # Lattice indices, primitive matrices, Jacobi's identity and covolumes of fundamental domains

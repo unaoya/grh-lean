@@ -1,8 +1,8 @@
 module
 
-public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import New.NumberTheory.Field.WeilData
+public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 
 /-!

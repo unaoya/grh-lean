@@ -1,6 +1,6 @@
 module
 
-public import Lib.Analytic.PrimeNumberTheorem.Primes
+public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.Primes
 public import New.Setting.Data
 public import New.NumberTheory.Levels.LevelN.LevelRange
 

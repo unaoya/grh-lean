@@ -15,7 +15,7 @@ and their level, where M = p₀p₁ is the product of the primes p₀, p₁ of t
 
 * `GoodTwists.Selmer.isTameType_of_roots`: a class of polynomials containing those that vanish on a given
   multiset of at most N roots of unity of orders dividing p^a - 1, 1 ≤ a ≤ r, is
-  `GoodTwists.Lift.IsTameType`.
+  `New.Lift.IsTameType`.
 * `GoodTwists.Selmer.localLattice`: a lattice restricted to the decomposition group at a place above p.
 * `GoodTwists.Selmer.IsConjSelfDualOfLevel.hasJumps_localLattice`: a lattice in a conjugate self-dual
   representation of given level has the jumps of the representation at a place above p.

@@ -20,7 +20,7 @@
 | gain_p | `gain` | NumberTheory.PrimeSums.PrimeLossBounds:60 | m·( Σ_{τ∈Φ_a} s_p(a, τ) + k·F(p) )。鎖 m 本に素数 p で求める整除性。③ の側の主張に現れる | 18 |
 | chainSize | `chainSize` | NumberTheory.PrimeSums.PrimeSumRemainder:299 | m·( #Φ_a·s_∞(a) + k·Σ_τ s_∞(w(τ)) )。鎖 m 本の大きさの主要部 | 3 |
 | rowSizeSum_j | `rowSizeSum` | YoungDiagram.Sizes.RowSize:101 | j 本目の持ち上げの図形の、行の長さについての s_∞ の和。① を一本の核に当てたときの指数 | 10 |
-| R_q(y) | `primeRemainder` | NumberTheory.Zeros.PrimeError:75 | Σ_{n≤y} λ(n)(1/n − 1/y) − log y/φ(q) − c_q。算術級数の素数の和の誤差。rem はこれで書ける | 21 |
+| R_q(y) | `primeRemainder` | NumberTheory.ClassField.NumberTheory.Zeros.PrimeError:75 | Σ_{n≤y} λ(n)(1/n − 1/y) − log y/φ(q) − c_q。算術級数の素数の和の誤差。rem はこれで書ける | 21 |
 
 ### 宣言どうしの依存（全体）
 

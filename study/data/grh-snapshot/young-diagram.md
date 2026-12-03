@@ -2,7 +2,7 @@
 
 図形そのもの：`columnCount`（New.YoungDiagram.Weights.WeightColumns:26）。The number of columns of height `h` at the place `τ` of the weight on the definite space `X_j` of rank `n_j = k + j (t + 1)`, for `h < n_j` (see `weightX_eq`); here `k = D.k` and `t = D.t`.
 
-一般論：Lib のフォルダ `Lib.GLn.SchurModule`（宣言 18、モジュール 2）。
+一般論：Lib のフォルダ `AutomorphicTheory.AutomorphicForm.GLn.SchurModule`（宣言 18、モジュール 2）。
 
 ### 1. 図形を直接使う宣言：278（主張・型に出る 232、中身だけ 46）
 
@@ -99,7 +99,7 @@
 | `rowSizeSum` | YoungDiagram.Sizes.RowSize:101 | The sum of `s_∞ = D.jetSize` over the lengths of the first `n_j = D.n j` rows, at all infinite places `τ`, of the Young diagrams of the weight of the lift from `X_j` to `X_{j+1}`. |
 | `columnsY` | YoungDiagram.Weights.WeightColumns:57 | The number of columns of height `h` at `τ` of the weight on `Y_m`, for `h < n_m - 1` (see `weightY_eq`): the kept columns of height `h`, and the columns of height `h + 1` of the weight on `X_m` that are not kept. |
 
-### 2. 図形に依存する宣言（推移的）：436（New 436、New 全体 6232 の 7%）
+### 2. 図形に依存する宣言（推移的）：436（New 436、New 全体 3735 の 12%）
 
 | フォルダ（New） | 図形に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -149,25 +149,21 @@
 | 下界 C | `integral_forms_long_of_targetIndexNorm_le` | ○ | ○ | 16 |
 | 主不等式 | `star_inequality` | ○ | ○ | 16 |
 
-### 4. 一般論 `Lib.GLn.SchurModule` を直接使う New の宣言：54
+### 4. 一般論 `AutomorphicTheory.AutomorphicForm.GLn.SchurModule` を直接使う New の宣言：34
 
 | フォルダ | 数 |
 |---|---:|
-| `ThetaLift.DescentPair` | 12 |
 | `LowerBound.ComparisonOperators` | 8 |
 | `AutomorphicForm.SourceForms` | 6 |
-| `AutomorphicForm.General` | 5 |
 | `LowerBound.AuxiliaryForms` | 5 |
 | `ThetaLift.PairLifts` | 3 |
 | `UpperBound.Divisibility` | 3 |
 | `LowerBound.CarrierForms` | 2 |
 | `LowerBound.FalseLifts` | 2 |
 | `AutomorphicForm.FormSpaces` | 2 |
-| `ThetaLift.Kernels` | 2 |
 | `ThetaLift.LowerRow` | 1 |
 | `LowerBound.HeckeValues` | 1 |
-| `JetEstimates.Size` | 1 |
 | `ThetaLift.UpperRow` | 1 |
 
-よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`WeightRepresentation`（50）、`SchurNorm`（17）
+よく使われる一般論のモジュール（New からの直接の使用の延べ数）：`WeightRepresentation`（32）、`SchurNorm`（8）
 

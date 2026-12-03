@@ -5,10 +5,10 @@
 ## 全体
 
 - モジュール：1423
-- 宣言（自動で作られたものを含む）：70031
-- 宣言（親に寄せた後）：29461（定理 21924、定義 7038、帰納型・構造体 499、opaque 0、axiom 0）
-- うち instance 1054、private 1254、docstring あり 26219
-- New.grh の閉包に入る宣言（親に寄せた後）：28532（96.8%）。届かない：929
+- 宣言（自動で作られたものを含む）：70052
+- 宣言（親に寄せた後）：29476（定理 21939、定義 7038、帰納型・構造体 499、opaque 0、axiom 0）
+- うち instance 1054、private 1264、docstring あり 26226
+- New.grh の閉包に入る宣言（親に寄せた後）：28543（96.8%）。届かない：933
 - 根からの最短距離の最大：31
 - 標準の三つ以外の公理を直接使う宣言、axiom の宣言：0
 
@@ -16,47 +16,44 @@
 
 | フォルダ | モジュール | 宣言 | 定理 | 定義 | 構造体ほか | instance | docstring あり | 閉包に入る | 割合 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `KeyTheorems.PoincareMap` | 192 | 3889 | 2991 | 849 | 49 | 72 | 3526 | 3828 | 98% |
-| `Lib.General` | 107 | 2449 | 1798 | 601 | 50 | 157 | 2012 | 2354 | 96% |
-| `Lib.Adelic` | 94 | 2433 | 1848 | 554 | 31 | 182 | 2003 | 2339 | 96% |
-| `Lib.Weil` | 69 | 2048 | 1535 | 482 | 31 | 54 | 1788 | 1959 | 96% |
-| `KeyTheorems.GoodTwists` | 79 | 1830 | 1351 | 431 | 48 | 8 | 1718 | 1788 | 98% |
-| `New.LowerBound` | 84 | 1588 | 1052 | 513 | 23 | 18 | 1466 | 1534 | 97% |
-| `Lib.Shimura` | 44 | 1387 | 1070 | 270 | 47 | 52 | 1274 | 1326 | 96% |
-| `Lib.ClassField` | 53 | 1294 | 967 | 299 | 28 | 83 | 1159 | 1268 | 98% |
-| `Lib.PadicHodge` | 27 | 1143 | 855 | 271 | 17 | 149 | 954 | 1091 | 95% |
-| `Lib.Cohomology` | 36 | 1135 | 767 | 340 | 28 | 36 | 1007 | 1071 | 94% |
-| `New.ThetaLift` | 85 | 1012 | 681 | 316 | 15 | 7 | 965 | 991 | 98% |
-| `KeyTheorems.Exchange` | 43 | 950 | 703 | 235 | 12 | 7 | 881 | 929 | 98% |
-| `New.NumberTheory` | 77 | 949 | 685 | 248 | 16 | 24 | 835 | 927 | 98% |
-| `Lib.DiscreteSeries` | 30 | 933 | 774 | 143 | 16 | 16 | 842 | 918 | 98% |
-| `Lib.GaloisRep` | 34 | 811 | 648 | 138 | 25 | 18 | 754 | 793 | 98% |
-| `Lib.CM` | 17 | 646 | 556 | 85 | 5 | 6 | 516 | 636 | 98% |
-| `Lib.PadicComparison` | 20 | 580 | 348 | 223 | 9 | 48 | 519 | 562 | 97% |
-| `New.ThetaFunction` | 38 | 459 | 358 | 95 | 6 | 1 | 445 | 457 | 100% |
-| `New.AutomorphicForm` | 58 | 417 | 298 | 118 | 1 | 7 | 399 | 404 | 97% |
+| `KeyTheorems.PoincareMap` | 192 | 3895 | 2997 | 849 | 49 | 72 | 3526 | 3834 | 98% |
+| `GaloisRepresentations.Existence` | 119 | 3497 | 2454 | 943 | 100 | 169 | 3136 | 3341 | 96% |
+| `GaloisRepresentations.PadicHodge` | 49 | 1686 | 1278 | 379 | 29 | 160 | 1468 | 1620 | 96% |
+| `New.LowerBound` | 84 | 1593 | 1057 | 513 | 23 | 18 | 1471 | 1535 | 96% |
+| `AutomorphicTheory.ThetaFunction` | 85 | 1588 | 1261 | 308 | 19 | 18 | 1365 | 1563 | 98% |
+| `AutomorphicTheory.Weil` | 49 | 1532 | 1140 | 364 | 28 | 45 | 1333 | 1455 | 95% |
+| `NumberTheory.NumberFields` | 64 | 1524 | 1138 | 355 | 31 | 179 | 1166 | 1468 | 96% |
+| `AutomorphicTheory.AutomorphicForm` | 74 | 1480 | 1163 | 296 | 21 | 36 | 1338 | 1444 | 98% |
+| `KeyTheorems.GoodTwists` | 61 | 1349 | 967 | 343 | 39 | 6 | 1259 | 1319 | 98% |
+| `AutomorphicTheory.ThetaLift` | 59 | 1221 | 917 | 286 | 18 | 11 | 1156 | 1196 | 98% |
+| `GaloisRepresentations.Selmer` | 46 | 1147 | 924 | 191 | 32 | 21 | 1070 | 1126 | 98% |
+| `Representations.DiscreteSeries` | 40 | 1074 | 868 | 189 | 17 | 17 | 968 | 1059 | 99% |
+| `Representations.UnitaryGroups` | 39 | 1023 | 753 | 261 | 9 | 52 | 851 | 978 | 96% |
+| `KeyTheorems.Exchange` | 43 | 952 | 705 | 235 | 12 | 7 | 883 | 931 | 98% |
+| `Foundations.LinearAlgebra` | 52 | 913 | 636 | 263 | 14 | 38 | 750 | 865 | 95% |
+| `NumberTheory.ClassField` | 38 | 752 | 570 | 170 | 12 | 31 | 702 | 732 | 97% |
+| `New.NumberTheory` | 36 | 494 | 350 | 131 | 13 | 15 | 435 | 478 | 97% |
+| `New.ThetaLift` | 47 | 457 | 314 | 137 | 6 | 3 | 433 | 448 | 98% |
+| `Representations.SchurModule` | 22 | 444 | 311 | 131 | 2 | 5 | 403 | 434 | 98% |
 | `KeyTheorems.HeckeColength` | 27 | 407 | 287 | 113 | 7 | 1 | 344 | 395 | 97% |
-| `New.YoungDiagram` | 43 | 368 | 238 | 127 | 3 | 12 | 342 | 316 | 86% |
-| `New.DiscreteSeries` | 10 | 338 | 276 | 55 | 7 | 0 | 312 | 336 | 99% |
+| `Foundations.Analysis` | 15 | 326 | 274 | 48 | 4 | 32 | 263 | 319 | 98% |
 | `New.UpperBound` | 35 | 294 | 198 | 95 | 1 | 0 | 261 | 266 | 90% |
-| `New.Setting` | 11 | 279 | 199 | 77 | 3 | 68 | 249 | 276 | 99% |
+| `New.YoungDiagram` | 29 | 268 | 186 | 82 | 0 | 9 | 249 | 220 | 82% |
+| `NumberTheory.CyclotomicTower` | 16 | 265 | 207 | 55 | 3 | 19 | 211 | 261 | 98% |
 | `Representations.FiniteGL` | 9 | 264 | 204 | 59 | 1 | 12 | 238 | 261 | 99% |
-| `Lib.SiegelWeil` | 8 | 256 | 221 | 31 | 4 | 0 | 241 | 255 | 100% |
-| `New.LinearAlgebra` | 21 | 229 | 177 | 49 | 3 | 1 | 206 | 222 | 97% |
-| `Lib.LocalGL` | 7 | 212 | 182 | 29 | 1 | 7 | 193 | 210 | 99% |
-| `New.JetEstimates` | 19 | 170 | 101 | 66 | 3 | 2 | 140 | 159 | 94% |
-| `Lib.Analytic` | 10 | 151 | 140 | 10 | 1 | 0 | 143 | 151 | 100% |
-| `Lib.Cyclotomic` | 5 | 148 | 137 | 8 | 3 | 0 | 140 | 147 | 99% |
-| `Lib.GLn` | 5 | 145 | 97 | 45 | 3 | 0 | 135 | 140 | 97% |
+| `New.AutomorphicForm` | 37 | 258 | 180 | 78 | 0 | 7 | 251 | 253 | 98% |
+| `New.Setting` | 9 | 211 | 154 | 55 | 2 | 55 | 201 | 209 | 99% |
+| `Foundations.PowerSeries` | 16 | 202 | 169 | 30 | 3 | 10 | 177 | 197 | 98% |
 | `NumberTheory.ProductFormula` | 9 | 116 | 80 | 34 | 2 | 3 | 97 | 106 | 91% |
 | `New.BesselPoincare` | 7 | 99 | 76 | 23 | 0 | 3 | 87 | 94 | 95% |
+| `Lib.Analytic` | 4 | 85 | 77 | 7 | 1 | 0 | 80 | 85 | 100% |
+| `New.JetEstimates` | 2 | 30 | 19 | 10 | 1 | 0 | 28 | 30 | 100% |
 | `New.OneSidedBound` | 1 | 9 | 9 | 0 | 0 | 0 | 9 | 9 | 100% |
 | `New.MainInequality` | 3 | 8 | 7 | 1 | 0 | 0 | 8 | 8 | 100% |
 | `Main` | 1 | 5 | 5 | 0 | 0 | 0 | 5 | 0 | 0% |
 | `Statements` | 1 | 4 | 0 | 4 | 0 | 0 | 0 | 2 | 50% |
-| `Lib.Speed` | 1 | 2 | 1 | 1 | 0 | 0 | 2 | 2 | 100% |
 | `New.Main` | 1 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 0% |
-| `Lib.Base` | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 100% |
+| `New.LinearAlgebra` | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 100% |
 | `New.Criterion` | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 100% |
 
 ## 根からの距離の分布（閉包の中）
@@ -74,15 +71,15 @@
 | 8 | 1538 |
 | 9 | 1959 |
 | 10 | 2190 |
-| 11 | 2240 |
-| 12 | 2439 |
+| 11 | 2244 |
+| 12 | 2435 |
 | 13 | 2200 |
-| 14 | 2073 |
-| 15 | 1909 |
-| 16 | 1585 |
+| 14 | 2075 |
+| 15 | 1911 |
+| 16 | 1586 |
 | 17 | 1321 |
-| 18 | 1070 |
-| 19 | 984 |
+| 18 | 1073 |
+| 19 | 987 |
 | 20 | 943 |
 | 21 | 965 |
 | 22 | 925 |
@@ -100,34 +97,34 @@
 
 | モジュール | 届かない | 届く |
 |---|---:|---:|
-| `Lib.Shimura.Deformation.TangentBound` | 20 | 24 |
-| `Lib.Adelic.Unitary.Defs` | 16 | 97 |
+| `GaloisRepresentations.Existence.Shimura.Deformation.TangentBound` | 20 | 24 |
+| `Representations.UnitaryGroups.Adelic.Unitary.Defs` | 16 | 97 |
 | `New.LowerBound.GridPaths.Paths` | 13 | 41 |
-| `Lib.Cohomology.PointClass.NoetherNormalization` | 11 | 33 |
-| `Lib.Cohomology.PointClass.LinearIndependence` | 11 | 19 |
-| `Lib.General.Topology` | 10 | 29 |
+| `GaloisRepresentations.Existence.Cohomology.PointClass.NoetherNormalization` | 11 | 33 |
+| `GaloisRepresentations.Existence.Cohomology.PointClass.LinearIndependence` | 11 | 19 |
+| `Foundations.LinearAlgebra.General.Topology` | 10 | 29 |
 | `New.UpperBound.SpanningSignatures` | 10 | 0 |
-| `Lib.General.Groups.CongruenceSubgroups` | 9 | 84 |
-| `Lib.Adelic.FiniteAdeles.Basic` | 9 | 148 |
-| `Lib.Weil.DualPair.WeilAction` | 9 | 57 |
+| `Foundations.LinearAlgebra.General.Groups.CongruenceSubgroups` | 9 | 84 |
+| `NumberTheory.NumberFields.Adelic.FiniteAdeles.Basic` | 9 | 148 |
+| `AutomorphicTheory.Weil.DualPair.WeilAction` | 9 | 57 |
 | `New.UpperBound.StandardSpanningComponents` | 8 | 0 |
-| `Lib.Weil.TameAndSplittingCharacters.SplittingCharacters` | 8 | 3 |
+| `AutomorphicTheory.Weil.TameAndSplittingCharacters.SplittingCharacters` | 8 | 3 |
 | `New.YoungDiagram.Grids.GridNodes` | 7 | 27 |
-| `Lib.Weil.HeisenbergRepresentation.HeisenbergModel` | 7 | 87 |
-| `Lib.Cohomology.ProjectiveLine.PerfectLine` | 7 | 38 |
-| `Lib.General.Algebra.AdicCompletion` | 7 | 83 |
+| `GaloisRepresentations.Existence.Cohomology.ProjectiveLine.PerfectLine` | 7 | 38 |
+| `AutomorphicTheory.Weil.HeisenbergRepresentation.HeisenbergModel` | 7 | 87 |
+| `NumberTheory.NumberFields.General.Algebra.AdicCompletion` | 7 | 83 |
 | `New.YoungDiagram.Indices.RowIndices` | 6 | 10 |
-| `Lib.Shimura.AbelianScheme.Basic` | 6 | 39 |
+| `GaloisRepresentations.Existence.Shimura.AbelianScheme.Basic` | 6 | 39 |
 | `New.YoungDiagram.Weights.WeightParameters` | 6 | 30 |
-| `Lib.Weil.Lift` | 6 | 46 |
+| `AutomorphicTheory.ThetaLift.Weil.Lift` | 6 | 46 |
 | `New.LowerBound.ComparisonGeometry.GluedLattices` | 6 | 72 |
-| `Lib.PadicHodge.Kisin.RadiusLemma` | 6 | 21 |
+| `GaloisRepresentations.Existence.PadicComparison.HodgeTate.Map` | 6 | 49 |
+| `GaloisRepresentations.PadicHodge.Kisin.RadiusLemma` | 6 | 21 |
 | `KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic` | 6 | 92 |
-| `Lib.Weil.Construction.AdelicRepresentation` | 6 | 93 |
-| `New.JetEstimates.Divisibility.CongruenceCover` | 6 | 25 |
+| `AutomorphicTheory.Weil.Construction.AdelicRepresentation` | 6 | 93 |
+| `AutomorphicTheory.ThetaFunction.CM.Sigma.Basic` | 6 | 86 |
+| `AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.CongruenceCover` | 6 | 25 |
 | `KeyTheorems.GoodTwists.LiftRepresentations.CrystallineDefect` | 6 | 14 |
-| `Lib.CM.Sigma.Basic` | 6 | 86 |
-| `Lib.Adelic.Hecke.Basic` | 6 | 36 |
-| `Lib.Shimura.ThetaModuli.FlatClosure` | 6 | 39 |
-| `Lib.Adelic.SemilocalAnalysis.LocalFactors` | 6 | 48 |
+| `NumberTheory.NumberFields.Adelic.Hecke.Basic` | 6 | 36 |
+| `GaloisRepresentations.Existence.Shimura.ThetaModuli.FlatClosure` | 6 | 39 |
 

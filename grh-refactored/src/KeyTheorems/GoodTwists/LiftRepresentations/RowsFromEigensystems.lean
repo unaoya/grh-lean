@@ -8,22 +8,22 @@ public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.LowerRow.RowLiftData
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.YoungDiagram.Indices.RowIndices
 public import New.YoungDiagram.Indices.LiftRanks
-public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
-public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
 public import New.YoungDiagram.Grids.Parameters
 public import New.ThetaLift.SingleLifts.ParamWOrdering
-public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
+public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 
 /-!

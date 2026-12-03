@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.AdelicPairSplit
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import New.LowerBound.GridPaths.PathData
 public import New.LowerBound.Chain.Moduli
 public import KeyTheorems.Exchange.Squares

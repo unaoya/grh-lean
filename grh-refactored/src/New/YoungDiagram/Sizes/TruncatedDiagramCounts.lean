@@ -1,9 +1,9 @@
 module
 
-public import Lib.Weil.ThetaExpansions.ThetaJets
+public import AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets
 public import New.Setting.Sizes.LiftIndices
 public import New.YoungDiagram.Weights.Weights
-public import New.YoungDiagram.General.ColumnCounts
+public import Representations.SchurModule.YoungDiagram.General.ColumnCounts
 
 /-!
 # Counts in truncated diagrams

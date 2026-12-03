@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Ranks, weights and level for the main summand of a theta lift

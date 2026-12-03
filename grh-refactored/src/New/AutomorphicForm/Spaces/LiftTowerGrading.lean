@@ -2,7 +2,7 @@ module
 
 public import New.NumberTheory.Levels.LevelN.Idele
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.AutomorphicForm.Spaces.StandardLines
+public import AutomorphicTheory.AutomorphicForm.Spaces.StandardLines
 
 /-!
 # Grading of the spaces in the lift tower

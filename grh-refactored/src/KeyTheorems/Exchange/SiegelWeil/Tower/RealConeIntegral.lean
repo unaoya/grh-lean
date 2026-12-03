@@ -3,7 +3,7 @@ module
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
 public import KeyTheorems.Exchange.SiegelWeil.Tower.PrincipalIdeles
 public import KeyTheorems.Exchange.Weil.LineSlices.Slices
-public import Lib.Weil.MixedModel.AdelicInvolutions
+public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 
 /-!
 # The real cone integral

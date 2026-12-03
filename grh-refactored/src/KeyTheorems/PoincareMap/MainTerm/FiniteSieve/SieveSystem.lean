@@ -6,24 +6,24 @@ public import KeyTheorems.PoincareMap.MainTerm.Localization
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.LocalFrequency
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces
 public import KeyTheorems.PoincareMap.MainTerm.FiniteSieve.FixedLines
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.General.LinearAlgebra.TensorChains
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteShells
 public import KeyTheorems.PoincareMap.MainTerm.BigCell
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelData
-public import Lib.Adelic.Adeles.AdelicPairSplit
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.StandardLevel.FramesStandardLevel
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLocalCharacter
 public import KeyTheorems.PoincareMap.MainTerm.GlobalSieve
-public import New.NumberTheory.General.FrequencySums
+public import NumberTheory.NumberFields.NumberTheory.General.FrequencySums
 public import KeyTheorems.PoincareMap.Data.Box.BoxMeasurability
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import KeyTheorems.PoincareMap.Data.BesselLevelStructure
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
-public import Lib.Shimura.HeckeTower.HeckeData
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
-public import New.NumberTheory.General.AdelicRepresentatives
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 
 /-!

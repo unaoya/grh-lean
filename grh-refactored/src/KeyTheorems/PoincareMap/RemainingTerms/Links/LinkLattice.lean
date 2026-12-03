@@ -217,9 +217,7 @@ lemma IsOrthogonalLift.eq_mul_of_isotropicRows_mul_eq_zero {σ : Type}
     have h_shared :
         (isotropicRows (finAdeleMatrix (S.frameProducts γ)))ᴴ * finAdeleMatrix u.toCols₁.toRows₁ =
           0 := by
-      change (finAdeleMatrix (isotropicRows (S.frameProducts γ)))ᴴ * finAdeleMatrix
-        u.toCols₁.toRows₁ = 0
-      rw [← finAdeleMatrix_conjTranspose, ← Matrix.map_mul,
+      rw [isotropicRows, Matrix.submatrix_map, ← finAdeleMatrix_conjTranspose, ← Matrix.map_mul,
         hu.conjTranspose_isotropicRows_mul_eq_zero]
       simp
     rw [hd, Matrix.mul_sub, hω, ← Matrix.mul_assoc, h_shared, Matrix.zero_mul, sub_zero]

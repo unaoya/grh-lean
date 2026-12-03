@@ -1,9 +1,9 @@
 module
 
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
-public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
-public import New.ThetaFunction.GaloisConjugation
+public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
+public import AutomorphicTheory.ThetaFunction.GaloisConjugation
 
 /-!
 # Conjugation of the pair lift

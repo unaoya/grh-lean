@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
-public import Lib.General.LinearAlgebra.SchurModule.Basic
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 public import KeyTheorems.PoincareMap.RealPlace.Average
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
 

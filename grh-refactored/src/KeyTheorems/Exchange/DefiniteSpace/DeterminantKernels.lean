@@ -1,12 +1,12 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.LevelForms
-public import Lib.Adelic.Reduction.DefiniteClassSums
-public import Lib.DiscreteSeries.UnitaryLieActions.Polarisation
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
+public import Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums
+public import Representations.DiscreteSeries.UnitaryLieActions.Polarisation
 public import KeyTheorems.Exchange.ExchangeIdentity
-public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
+public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import KeyTheorems.Exchange.DefiniteSpace.ModifiedKernelDecay -- shake: keep
-public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import KeyTheorems.Exchange.MatchedFunctions.MatchingPartners
 
 /-!
@@ -297,7 +297,55 @@ noncomputable def standardDeterminantCircleOrbit (σW : m ⊕ l ≃ n) (e : p �
     realPairWeil weilWeight 0 (posBlockEmb σW (twoBlockInversePowerTorus E e z),
       fun _ : InfinitePlace E ↦ diagTorus 1 (const a z⁻¹)) v
 
--- Keeps definitional checks from unfolding the finite sums.
+omit [Fintype p] [DecidableEq p] in
+/-- The scalar factor of the circle orbit is the product of the powers of the
+determinants of the scalar points, one at each infinite place. -/
+private lemma standardDeterminantCircleOrbit_eq_det_smul (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
+    (ι : InfinitePlace E → Type) [∀ τ : InfinitePlace E, Fintype (ι τ)]
+    (weilWeight : InfinitePlace E → ℤ) (v : PairFock E (blockSigns σW) (1 : a → ℤˣ))
+    (z : Circle) :
+    standardDeterminantCircleOrbit σW e ι weilWeight v z =
+      (∏ τ : InfinitePlace E, (diagTorus 1 (const a z⁻¹) : Matrix a a ℂ).det ^ card (ι τ)) •
+        realPairWeil weilWeight 0 (posBlockEmb σW (twoBlockInversePowerTorus E e z),
+          fun _ : InfinitePlace E ↦ diagTorus 1 (const a z⁻¹)) v := by
+  simp [standardDeterminantCircleOrbit, pow_mul, prod_pow_eq_pow_sum]
+
+/-- The circle mean of a polynomial vector evaluates the polynomial with the variables
+outside the columns `σW ∘ inl ∘ e ∘ inr` set to zero. -/
+private lemma standardDeterminantCircleMean_polyVector (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m)
+    {ι : InfinitePlace E → Type} [∀ τ : InfinitePlace E, Fintype (ι τ)]
+    {weilWeight : InfinitePlace E → ℤ}
+    (hγ : weilWeight = fun τ : InfinitePlace E ↦ (card l - card (ι τ) : ℤ))
+    (P : MvPolynomial (InfinitePlace E × a × n) ℂ)
+    (ℓ : PairFock E (blockSigns σW) (1 : a → ℤˣ) →L[ℂ] ℂ) :
+    (2 * π)⁻¹ • ∫ θ : ℝ in 0..2 * π,
+      ℓ (standardDeterminantCircleOrbit σW e ι weilWeight (polyVector _ P) (Circle.exp θ)) =
+        ℓ (polyVector _ (P.bind₁ fun (τ, i, k) ↦
+          (0 : ℂ) ^ extend (σW ∘ inl ∘ e ∘ inr) 0 1 k • X (τ, i, k))) := by
+  let cols : a → n := σW ∘ inl ∘ e ∘ inr
+  -- The torus scales the variables outside the columns `cols` by `z`; the result is polynomial in
+  -- `z`, so its circle mean is the value `scaled 0`.
+  let scaled (s : ℂ) : ℂ :=
+    ℓ (polyVector _ (P.bind₁ fun (τ, i, k) ↦ s ^ extend cols 0 1 k • X (τ, i, k)))
+  have h_torus (z : Circle) :
+      ℓ (standardDeterminantCircleOrbit σW e ι weilWeight (polyVector _ P) z) = scaled z := by
+    rw [standardDeterminantCircleOrbit_eq_det_smul]
+    simp [hγ, principalMinor_of_forall, DiscreteSeries.principalMinor_of_forall_not,
+      ↓coe_inv_posBlockEmb, ↓posBlockEmb_mem_blockDiagAlg, ↓principalMinor_posBlockEmb_eq_det,
+      ↓principalMinor_posBlockEmb_eq_one, ↓realPairWeil_polyVector, ↓prod_pair,
+      ↓Nat.card_eq_fintype_card, ↓val_posBlockEmb_apply_coe, ↓prod_ne_zero_iff,
+      GeneralLinearGroup.det_ne_zero, -diagTorus_val]
+    -- The scalars cancel; it remains to compare the substitutions variable by variable.
+    congr
+    simp [cols, twoBlockInversePowerTorus, extend, reindex_equiv σW, reindex_equiv e, inv_diagonal, Ring.inverse,
+      Pi.isUnit_iff, sq, ↓_root_.funext_iff, ↓diagTorus, ↓diagonal_apply, Matrix.one_apply]
+  have h_diff : Differentiable ℂ scaled :=
+    differentiable_apply_bind₁_pow_smul (ℓ.toLinearMap ∘ₗ polyVector _) _ P
+  calc
+    _ = scaled 0 := by
+      simp [h_torus, ← h_diff.diffContOnCl.circleAverage (c := 0) (R := 1), circleAverage, circleMap]
+    _ = _ := rfl
+
 /-- Let `weilWeight τ = card l - card (ι τ)` and let `y` lie in `PairFock`, the Fock space of the pair
 U(signs on `n`) × U(`a`), on which `(x, u)` acts by the real Weil representation `realPairWeil weilWeight 0`,
 twisted by `∏_τ (det u_τ) ^ weilWeight τ` and not by `det x`.
@@ -325,8 +373,9 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
       PairFock E (blockSigns σW) 1 :=
     (∏ τ : InfinitePlace E, (diagTorus 1 (const a z⁻¹) : Matrix a a ℂ).det ^ card (ι τ)) •
       realPairWeil weilWeight 0 (posBlockEmb σW (twoBlockInversePowerTorus E e z), fun _ ↦ diagTorus 1 (const a z⁻¹)) y
-  have h_orbit (z : Circle) : standardDeterminantCircleOrbit σW e ι weilWeight y z = orbit y z := by
-    simp [standardDeterminantCircleOrbit, orbit, pow_mul, prod_pow_eq_pow_sum]
+  have h_orbit (v : PairFock E (blockSigns σW) (1 : a → ℤˣ)) (z : Circle) :
+      standardDeterminantCircleOrbit σW e ι weilWeight v z = orbit v z :=
+    standardDeterminantCircleOrbit_eq_det_smul σW e ι weilWeight v z
   simp_rw [h_orbit]
   let cols : a → n := σW ∘ inl ∘ e ∘ inr
   let mean (y : PairFock E (blockSigns σW) 1)
@@ -349,32 +398,18 @@ private lemma exists_mul_eq_circle_mean (σW : m ⊕ l ≃ n) (e : p ⊕ a ≃ m
   let c' := determinantAverageCoeff (fun τ ↦ card (ι τ)) P₀
   have hκ := determinantAverageCoeff_spec (fun τ ↦ card (ι τ)) P₀
   refine ⟨c', funext fun ⟨ℓ, hℓ⟩ ↦ ?_⟩
-  -- The torus scales the variables outside the columns `cols` by `z`; the result is polynomial in
-  -- `z`, so its circle mean is the value `scaled 0`.
-  let scaled (s : ℂ) : ℂ :=
-    ℓ (polyVector _ (P.bind₁ fun (τ, i, k) ↦ s ^ extend cols 0 1 k • X (τ, i, k)))
-  have h_torus (z : Circle) : ℓ (orbit (polyVector _ P) z) = scaled z := by
-    simp [orbit, hγ, principalMinor_of_forall, DiscreteSeries.principalMinor_of_forall_not,
-      ↓coe_inv_posBlockEmb, ↓posBlockEmb_mem_blockDiagAlg, ↓principalMinor_posBlockEmb_eq_det,
-      ↓principalMinor_posBlockEmb_eq_one, ↓realPairWeil_polyVector, ↓prod_pair,
-      ↓Nat.card_eq_fintype_card, ↓val_posBlockEmb_apply_coe, ↓prod_ne_zero_iff,
-      GeneralLinearGroup.det_ne_zero, -diagTorus_val]
-    -- The scalars cancel; it remains to compare the substitutions variable by variable.
-    congr
-    simp [cols, twoBlockInversePowerTorus, extend, reindex_equiv σW, reindex_equiv e, inv_diagonal, Ring.inverse,
-      Pi.isUnit_iff, sq, ↓_root_.funext_iff, ↓diagTorus, ↓diagonal_apply, Matrix.one_apply]
-  have h_diff : Differentiable ℂ scaled :=
-    differentiable_apply_bind₁_pow_smul (ℓ.toLinearMap ∘ₗ polyVector _) _ P
-  have mean_eq : mean (polyVector _ P) ⟨ℓ, hℓ⟩ = scaled 0 := by
-    simp [mean, h_torus, ← h_diff.diffContOnCl.circleAverage (c := 0) (R := 1), circleAverage,
-      circleMap]
+  let zeroedValue : ℂ :=
+    ℓ (polyVector _ (P.bind₁ fun (τ, i, k) ↦ (0 : ℂ) ^ extend cols 0 1 k • X (τ, i, k)))
+  have mean_eq : mean (polyVector _ P) ⟨ℓ, hℓ⟩ = zeroedValue := by
+    simpa only [mean, ← h_orbit, zeroedValue, cols] using
+      standardDeterminantCircleMean_polyVector σW e hγ P ℓ
   -- `evalCols` reads a polynomial in square matrices in the columns `cols` and applies `ℓ`. As `ℓ`
-  -- is invariant, its value at the translate of `P₀` by `u` is `scaled 0` times powers of `det u`.
+  -- is invariant, its value at the translate of `P₀` by `u` is `zeroedValue` times powers of `det u`.
   let evalCols : MvPolynomial (InfinitePlace E × a × a) ℂ →ₗ[ℂ] ℂ :=
     ℓ.toLinearMap ∘ₗ polyVector _ ∘ₗ (renameRowsCols id cols).toLinearMap
-  have h_average : scaled 0 = c' * evalCols (∏ τ, variableMinor τ id id ^ card (ι τ)) := by
-    refine hκ evalCols (scaled 0) fun u ↦ ?_
-    unfold scaled
+  have h_average : zeroedValue = c' * evalCols (∏ τ, variableMinor τ id id ^ card (ι τ)) := by
+    refine hκ evalCols zeroedValue fun u ↦ ?_
+    unfold zeroedValue
     rw [← hℓ u]
     have h_det : ∏ τ, (u τ : Matrix a a ℂ).det ^ card (ι τ) ≠ 0 :=
       prod_ne_zero_iff.2 fun τ _ ↦ pow_ne_zero _ (GeneralLinearGroup.det_ne_zero _)
@@ -665,40 +700,6 @@ lemma modDatumThetaFunctional_apply {s : n → ℤˣ} (S : Space E n s) (α β :
   simp [modDatumThetaFunctional, ← (pairThetaKer S (stdSpace E a) α β).swap.liftFunctional_apply h_one,
     lift, thetaIntegral, modDatum, pairTheta]
 
-omit [Fintype a] [DecidableEq a] in
-/-- Let `𝔪` not be the unit ideal, and let `Φ`, `Ψ` be matched functions for `χ` (`AreMatched`). Fix
-`g` in `G E t`. Integrate over the quotient of `G E s` by the rational points of `S`
-(`quotMeasure`). The integrand is the theta kernel `modKernel` of `(S, T)` at `(x, g)`, twisted by
-`α`, `β`, with data `Ψ`, `Q`. The integral is a linear form `ℓ` in the polynomial `Q`. -/
-noncomputable def modKernelIntegralForm {s : b → ℤˣ} {t : n → ℤˣ} (S : Space E b s)
-    (T : Space E n t) (α β : AutChar E) {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {σ : b ⊕ a ≃ n}
-    {χ : MulChar 𝔪.ResidueRing ℂ} {Φ : Matrix a n 𝔪.ResidueRing → ℂ}
-    {Ψ : Matrix n b 𝔪.ResidueRing → ℂ} (h_matched : AreMatched ⊤ σ χ Φ Ψ) (g : G E t) :
-    MvPolynomial (InfinitePlace E × n × b) ℂ →ₗ[ℂ] ℂ :=
-  have hΨ (y : Matrix n b 𝔪.ResidueRing) (hy : Ψ y ≠ 0) : HasLeftInv y := by
-    obtain ⟨k, -, rfl⟩ := h_matched.supp_right y hy -- `y` is the matrix of first columns of `k`
-    exact ⟨invFirstRows σ k, invFirstRows_mul_firstCols σ k⟩
-  have h_int (Q : MvPolynomial (InfinitePlace E × n × b) ℂ) :
-      Integrable (fun x : G E s ↦ modKernelBilin S T α β 𝔪 x g Ψ Q) S.quotMeasure :=
-    (isRapid_modKernel S T α β h𝔪 hΨ Q g).integrable (by fun_prop [modKernel])
-  { toFun Q := ∫ x : G E s, modKernelBilin S T α β 𝔪 x g Ψ Q ∂S.quotMeasure
-    map_add' Q Q' := by simp only [map_add, integral_add (h_int Q) (h_int Q')]
-    map_smul' c Q := by simp [integral_const_mul] }
-
-omit [Fintype a] [DecidableEq a] in
-/-- For a polynomial `Q`, the value is
-`∫ x : G E s, modKernel S T α β 𝔪 Ψ Q x g ∂S.quotMeasure`.
-The integration is in the group of `S`, with the point `g` of the group of `T` held fixed. -/
-lemma modKernelIntegralForm_spec {s : b → ℤˣ} {t : n → ℤˣ} (S : Space E b s)
-    (T : Space E n t) (α β : AutChar E) {𝔪 : Modulus E} (h𝔪 : Nonempty 𝔪.places) {σ : b ⊕ a ≃ n}
-    {χ : MulChar 𝔪.ResidueRing ℂ} {Φ : Matrix a n 𝔪.ResidueRing → ℂ}
-    {Ψ : Matrix n b 𝔪.ResidueRing → ℂ} (h_matched : AreMatched ⊤ σ χ Φ Ψ) (g : G E t) :
-    let ℓ := modKernelIntegralForm S T α β h𝔪 h_matched g
-    ∀ Q : MvPolynomial (InfinitePlace E × n × b) ℂ,
-        ℓ Q = ∫ x : G E s, modKernel S T α β 𝔪 Ψ Q x g ∂S.quotMeasure := by
-  -- `Ψ` lives on left invertible matrices, so the kernels are rapidly decreasing, hence integrable.
-  exact fun _ ↦ rfl
-
 /-- Let `W` have `card l` negative signs and let `I_a` be the positive definite standard space
 `stdSpace E a`. Let the character `α` be tame for `(𝔪, χ)` of weight `card l - card (ι τ)`. Let `Φ`
 have a matched function `Ψ` for `χ⁻¹` (`AreMatched`): for invertible `k` modulo `𝔪` they vanish off
@@ -810,8 +811,12 @@ lemma standardFrameDeterminantPoly_classSum (f : p ⊕ l ≃ b) (V' : Space E b 
   have hL (x : G E (blockSigns σW)) (w : PairFock E (blockSigns σW) 1) :
       L x w = thetaIntegral W (stdSpace E a) α 1 (modDatum W (stdSpace E a) 𝔪 Φ w) x :=
     modDatumThetaFunctional_apply W α 1 Φ x w
-  let ℓ' := modKernelIntegralForm V' W α α h_tame.1 h_matched g
-  have hℓ' := modKernelIntegralForm_spec V' W α α h_tame.1 h_matched g
+  -- A first-column block of an invertible matrix has a left inverse.
+  have hΨ (y : Matrix n b 𝔪.ResidueRing) (hy : Ψ y ≠ 0) : HasLeftInv y := by
+    obtain ⟨k, -, rfl⟩ := h_matched.supp_right y hy
+    exact ⟨invFirstRows σ k, invFirstRows_mul_firstCols σ k⟩
+  let ℓ' := modKernelIntegralForm V' W α α h_tame.1 hΨ g
+  have hℓ' := modKernelIntegralForm_spec V' W α α h_tame.1 hΨ g
   have h_equivariant (y : GInf E (blockSigns σW))
       (z : GInf E (blockSigns σW) × GInf E (1 : a → ℤˣ)) (w : PairFock E (blockSigns σW) 1) :
       L (g * (y, 1)) (realPairWeil (fun τ ↦ card l - card (ι τ)) 0 z w) =

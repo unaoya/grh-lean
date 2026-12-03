@@ -1,0 +1,242 @@
+module
+
+public import Foundations.LinearAlgebra.General.LinearAlgebra.ComplexUnitaryMatrices
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
+
+/-!
+# Gram–Schmidt, tight frames, polar decomposition in U(p,q), forms representing one
+
+This file collects four topics of linear algebra. The first is a Gram–Schmidt process
+whose change of basis is block triangular for a weight on the columns. The second concerns tight
+frames of `ℂ^Φ` made of vectors of the lattice `𝔞₀` attached to a CM field. The third is the polar
+decomposition in the unitary group of a diagonal sign form, with properties of accretive matrices.
+The last gives a condition under which a Hermitian form takes the value `1` on a subspace.
+
+## Main definitions and results
+
+* `New.exists_orthonormal_mul`: the columns of a complex matrix with a left inverse
+  (`New.HasLeftInv`) become orthonormal after right multiplication by an invertible matrix `b` that
+  is block triangular for a given weight `wt` on the columns: `b i j = 0` whenever `wt j < wt i`.
+* `New.exists_polar`: `g = k * z` with `k` unitary and `z` positive definite and an exponential.
+* `New.isAccretive_blockDiagPart_inv_mul`: the block diagonal part of `g` is invertible and
+  `(blockDiagPart ε g)⁻¹ * g` is accretive.
+* `New.normalizeHermitianVector_spec`: a vector of positive Hermitian value can be normalized
+  to have value `1`.
+
+Notions from other files:
+* `New.signMatrix ε`: the diagonal matrix of the signs `ε`; `New.USign ε` is its unitary group, the
+  invertible complex matrices `g` with `gᴴ * signMatrix ε * g = signMatrix ε`.
+* `New.unitaryLie J`: the Lie algebra of this group for `J = signMatrix ε`: the real vector space
+  of complex matrices `X` with `Xᴴ * J + J * X = 0`; `New.expU X` is `exp X` in the group.
+* `Matrix.IsAccretive z`: the matrix `z + zᴴ` is positive definite.
+-/
+
+/-! ## Gram–Schmidt with a block triangular change of basis -/
+
+@[expose] public section
+
+section GramSchmidt
+
+open Matrix InnerProductSpace
+
+/-- Apply ordered Gram–Schmidt to the columns of an injective matrix. -/
+noncomputable def New.orderedGramSchmidtMatrix {n k : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
+    (hX : Function.Injective X.toEuclideanLin) : Matrix k k ℂ :=
+  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
+  let _pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX
+  let _pulledInner := induced X.toEuclideanLin
+  of fun i j ↦ gramSchmidtNormed ℂ B j i
+
+/-- The ordered Gram–Schmidt matrix makes the columns orthonormal. -/
+lemma New.orderedGramSchmidtMatrix_orthonormal {n k : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
+    (hX : Function.Injective X.toEuclideanLin) :
+    (X * orderedGramSchmidtMatrix hX)ᴴ * (X * orderedGramSchmidtMatrix hX) = 1 := by
+  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
+  let pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX
+  let pulledInner := induced X.toEuclideanLin
+  have h_gram : (X * orderedGramSchmidtMatrix hX)ᴴ * (X * orderedGramSchmidtMatrix hX) =
+      gram ℂ (gramSchmidtNormed ℂ B) :=
+    Matrix.ext fun _ _ ↦ dotProduct_comm _ _
+  exact h_gram.trans (gram_eq_one_iff_orthonormal.2 (gramSchmidtNormed_orthonormal B.linearIndependent))
+
+/-- The square change of basis, with its explicit left inverse, as a general linear element. -/
+noncomputable def New.orderedOrthonormalMultiplier {n k : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] {X : Matrix n k ℂ}
+    (hX : Function.Injective X.toEuclideanLin) : GL k ℂ :=
+  let G := orderedGramSchmidtMatrix hX
+  (Units.mkOfMulEqOne ((X * G)ᴴ * X) G (by
+    rw [Matrix.mul_assoc, orderedGramSchmidtMatrix_orthonormal hX]))⁻¹
+
+/-- If weights are nondecreasing in the chosen order, the change of basis is block triangular. -/
+lemma New.orderedOrthonormalMultiplier_spec {n k α : Type*} [Fintype n] [Fintype k]
+    [DecidableEq k] [LinearOrder k] [LocallyFiniteOrderBot k] [LinearOrder α] {wt : k → α}
+    (hwt : Monotone wt) {X : Matrix n k ℂ} (hX : Function.Injective X.toEuclideanLin) :
+    (orderedOrthonormalMultiplier hX).val.BlockTriangular wt ∧
+      (X * (orderedOrthonormalMultiplier hX).val)ᴴ * (X * (orderedOrthonormalMultiplier hX).val) = 1 := by
+  let G := orderedGramSchmidtMatrix hX
+  change G.BlockTriangular wt ∧ (X * G)ᴴ * (X * G) = 1
+  refine ⟨fun i j hij ↦ ?_, orderedGramSchmidtMatrix_orthonormal hX⟩
+  let B : Module.Basis k ℂ (EuclideanSpace ℂ k) := PiLp.basisFun 2 ℂ k
+  let pulledNorm : NormedAddCommGroup (EuclideanSpace ℂ k) := .induced _ _ X.toEuclideanLin hX
+  let pulledInner := induced X.toEuclideanLin
+  have h_lt : j < i := lt_of_not_ge fun h ↦ hij.not_ge (hwt h)
+  have h_zero : gramSchmidt ℂ B j i = 0 := gramSchmidt_triangular h_lt B
+  change gramSchmidtNormed ℂ B j i = 0
+  simp [gramSchmidtNormed, h_zero]
+
+/-- Gram–Schmidt: if the complex n × k matrix X has a left inverse and wt is a weight on its
+columns with values in a linear order, then there is an invertible matrix b, block upper triangular
+for wt, such that the columns of X b are orthonormal.
+An order refining the weights gives the multiplier `orderedOrthonormalMultiplier`. -/
+lemma New.exists_orthonormal_mul {n k α : Type*} [Fintype n] [Fintype k] [DecidableEq k]
+    [LinearOrder α] (wt : k → α) {X : Matrix n k ℂ} (hX : HasLeftInv X) :
+    ∃ b : GL k ℂ, b.val.BlockTriangular wt ∧ (X * b.val)ᴴ * (X * b.val) = 1 := by
+  obtain ⟨L, hL⟩ : ∃ L : Matrix k n ℂ, L * X = 1 := hX
+  let order : LinearOrder k :=
+    .lift' (fun i : k ↦ toLex (wt i, embeddingToCardinal i)) (fun _ _ _ ↦ by simp_all)
+  let finiteOrder : LocallyFiniteOrderBot k := (monoEquivOfFin k rfl).symm.locallyFiniteOrderBot
+  have hX_inj : Function.Injective X.toEuclideanLin := Function.LeftInverse.injective
+    (g := fun v : EuclideanSpace ℂ n ↦ WithLp.toLp 2 (L *ᵥ v.ofLp)) fun v ↦ by simp [hL]
+  have hwt : Monotone wt := by
+    intro i j hij
+    exact le_of_not_gt fun h ↦ (not_lt_of_ge hij) (Prod.Lex.toLex_lt_toLex.2 (Or.inl h))
+  exact ⟨_, orderedOrthonormalMultiplier_spec hwt hX_inj⟩
+
+end GramSchmidt
+
+/-! ## Polar decomposition in U(p,q) and accretive matrices -/
+
+section PolarDecomposition
+
+open New Matrix Norms.L2Operator ComplexOrder MatrixOrder CFC IsHermitianInvolution U
+
+variable {n : Type _} [Fintype n] [DecidableEq n]
+
+/-- Polar decomposition in `USign ε = U(diag ε)`, the unitary group of the diagonal form with signs
+ε: every g is kz with k in `maxCompactU ε`, the subgroup of unitary matrices, and z positive
+definite and in the range of `expU`, the exponential map on the Lie algebra of the group. -/
+theorem New.exists_polar {ε : n → ℤˣ} (g : USign ε) :
+    ∃ (k : maxCompactU ε) (z : USign ε), z.val.val.PosDef ∧ g = k * z ∧ z ∈ Set.range expU := by
+  -- Put `P = gᴴ g`, `L = log P`, `J = signMatrix ε`. The map `X ↦ -J⁻¹ Xᴴ J` fixes `L`, as
+  -- `x ↦ (J⁻¹ xᴴ J)⁻¹` fixes `P`; so `L` is in the Lie algebra. Take `z = exp (L / 2)` and
+  -- `k = g z⁻¹`.
+  let P : Matrix n n ℂ := g.val.valᴴ * g.val.val
+  let L : Matrix n n ℂ := log P
+  have exp_L : NormedSpace.exp L = P := exp_log P ⟨star_mul_self_nonneg _, by simp [P]⟩
+  have L_herm : Lᴴ = L := IsSelfAdjoint.log
+  have J_inv : (signMatrix ε)⁻¹ = signMatrix ε := inv_eq_left_inv IsHermitianInvolution.mul_self
+  -- `g⁻¹ = J gᴴ J` and `J² = 1` give `(J⁻¹ P J)⁻¹ = P`.
+  have P_fixed : ((signMatrix ε)⁻¹ * Pᴴ * signMatrix ε)⁻¹ = P := by
+    simp [P, J_inv, ← conjTranspose_nonsing_inv, isHermitian.eq, Matrix.mul_inv_rev,
+      inv_coe_eq_mul_conjTranspose_mul,
+      ← mul_assoc (signMatrix ε) (signMatrix ε), IsHermitianInvolution.mul_self, mul_assoc]
+  have L_fixed : -((signMatrix ε)⁻¹ * Lᴴ * signMatrix ε) = L := by
+    -- The left side is hermitian, hence the logarithm of its exponential.
+    have h_selfAdjoint : IsSelfAdjoint (-((signMatrix ε)⁻¹ * Lᴴ * signMatrix ε)) := by
+      simp [J_inv, star, IsSelfAdjoint, isHermitian.eq, L_herm, mul_assoc]
+    rw [← log_exp _ h_selfAdjoint, exp_neg, exp_conj' _ _ isUnit, exp_conjTranspose, exp_L, P_fixed]
+  have L_mem : Lᴴ * signMatrix ε + signMatrix ε * L = 0 := by
+    nth_rw 2 [← L_fixed]
+    simp [IsHermitianInvolution.det_ne_zero, mul_assoc]
+  let z : USign ε := expU ((⅟2 : ℝ) • (⟨L, L_mem⟩ : unitaryLie (signMatrix ε)))
+  have z_pos : z.val.val.PosDef :=
+    (z.val.isStrictlyPositive_of_le (show 0 ≤ z.val.val by cfc_tac)).posDef
+  -- `invOf_eq_inv` is excluded so that `⅟2 • L + ⅟2 • L` simplifies to `L`.
+  have z_sq : z.val.val * z.val.val = P := by
+    simp [z, ← exp_add_of_commute, -invOf_eq_inv, exp_L]
+  -- `z² = gᴴ g` and `z` is hermitian, so `g z⁻¹` is unitary.
+  have g_adj : g.val.valᴴ = z * z * g⁻¹ := by simp [z_sq, P]
+  have k_mem : g * z⁻¹ ∈ maxCompactU ε :=
+    mem_U.2 (by simp [z_pos.inv.isHermitian.eq, g_adj, mul_assoc])
+  exact ⟨⟨g * z⁻¹, k_mem⟩, z, z_pos, by simp, Set.mem_range_self _⟩
+
+/-- The accretive matrices, those with `z + zᴴ` positive definite, form a neighbourhood of each
+accretive matrix `z`. -/
+theorem Matrix.IsAccretive.setOf_mem_nhds {z : Matrix n n ℂ} (hz : z.IsAccretive) :
+    {y : Matrix n n ℂ | y.IsAccretive} ∈ nhds z := by
+  -- `y` is accretive exactly when the real spectrum of `y + star y` lies in the open set
+  -- `(0, ∞)`, and the spectrum is upper hemicontinuous.
+  have h_spec : UpperHemicontinuous fun y : Matrix n n ℂ ↦ spectrum ℝ (y + star y) :=
+    (upperHemicontinuous_spectrum ℝ _).comp (continuous_id.add continuous_star)
+  have h_iff (y : Matrix n n ℂ) : y.IsAccretive ↔ spectrum ℝ (y + star y) ⊆ Set.Ioi 0 := by
+    simp [IsAccretive, ← star_eq_conjTranspose, ← isStrictlyPositive_iff_posDef, Set.subset_def,
+      CStarAlgebra.isStrictlyPositive_iff_isSelfAdjoint_and_spectrum_pos]
+  filter_upwards [h_spec z (Set.Ioi 0) (isOpen_Ioi.mem_nhdsSet.2 ((h_iff z).1 hz))] with y hy
+  exact (h_iff y).2 (isOpen_Ioi.mem_nhdsSet.1 hy)
+
+/-- If `z` is accretive (`z + zᴴ` positive definite) and `w` assigns integer weights to the indices,
+then `weightMinors w z` is non-zero. Here `weightMinors w z` is the product over `t : ℤ` of the
+principal minor of `z` on `{i | t ≤ w i}`, each factor with `t ≤ 0` divided by `det z`. -/
+@[simp]
+theorem Matrix.IsAccretive.weightMinors_ne_zero {z : Matrix n n ℂ} (hz : z.IsAccretive)
+    (w : n → ℤ) : weightMinors w z ≠ 0 := by
+  have h_minor (t : ℤ) : principalMinor z (fun i ↦ t ≤ w i) ≠ 0 :=
+    det_ne_zero (hz.submatrix (by simp))
+  have h_denom (t : ℤ) : (if t ≤ 0 then z.det else 1) ≠ 0 := by grind [det_ne_zero]
+  exact finprod_ne_zero fun t ↦ div_ne_zero (h_minor t) (h_denom t)
+
+/-- If `z` is accretive (`z + zᴴ` positive definite) and `k` has non-zero determinant, then
+`kᴴ * z * k` is accretive. -/
+@[simp]
+lemma Matrix.IsAccretive.conjTranspose_mul_mul {z k : Matrix n n ℂ} (hz : z.IsAccretive)
+    (hk : k.det ≠ 0) : (kᴴ * z * k).IsAccretive := by
+  simpa [IsAccretive, mul_assoc, mul_add, add_mul] using
+    PosDef.conjTranspose_mul_mul_same hz (mulVec_injective_of_det_ne_zero hk)
+
+/-- If `k⁻¹ * z` is accretive (its sum with its conjugate transpose is positive definite), then `z`
+has non-zero determinant and `z⁻¹ * k` is accretive. -/
+theorem Matrix.IsAccretive.det_ne_zero_and_inv_mul {z k : Matrix n n ℂ}
+    (h_accr : (k⁻¹ * z).IsAccretive) : z.det ≠ 0 ∧ (z⁻¹ * k).IsAccretive := by
+  obtain ⟨hk_det, hz_det⟩ : k.det ≠ 0 ∧ z.det ≠ 0 := by simpa using h_accr.det_ne_zero
+  -- With `y = z⁻¹ * k` the inverse of `k⁻¹ * z`, the accretive `yᴴ * (k⁻¹ * z) * y` equals `yᴴ`,
+  -- and `yᴴ` has the same hermitian part as `y`.
+  have h_adj : (z⁻¹ * k)ᴴ.IsAccretive := by
+    simpa [hk_det, hz_det, mul_assoc] using
+      h_accr.conjTranspose_mul_mul (k := z⁻¹ * k) (by simp [hk_det, hz_det])
+  exact ⟨hz_det, by simpa [IsAccretive, add_comm] using h_adj⟩
+
+/-- For g in `USign ε`, the unitary group of the diagonal form with signs ε, the block diagonal
+part B of g (the entries g_ij with ε_i = ε_j) is invertible and B⁻¹ g is accretive: the sum of
+B⁻¹ g and its conjugate transpose is positive definite. -/
+@[simp]
+theorem New.isAccretive_blockDiagPart_inv_mul {ε : n → ℤˣ} (g : USign ε) :
+    (blockDiagPart ε g).det ≠ 0 ∧ ((blockDiagPart ε g)⁻¹ * g).IsAccretive := by
+  -- With `J = signMatrix ε` the block diagonal part is `(g + J g J) / 2` and `J g J = g⁻¹ᴴ`, so
+  -- `g⁻¹ * blockDiagPart ε g = (1 + g⁻¹ g⁻¹ᴴ) / 2` is positive definite; now invert it.
+  have h_pos : ((1 / 2 : ℂ) • (1 + g.val.val⁻¹ * g.val.val⁻¹ᴴ)).PosDef :=
+    (PosDef.one.add_posSemidef (posSemidef_self_mul_conjTranspose _)).smul one_half_pos
+  have h_conj : signMatrix ε * g.val.val * signMatrix ε = g.val.val⁻¹ᴴ := by
+    simp [inv_coe_eq_mul_conjTranspose_mul, isHermitian.eq, mul_assoc]
+  exact IsAccretive.det_ne_zero_and_inv_mul
+    (PosDef.isAccretive (by simpa [blockDiagPart_eq, h_conj, mul_add] using h_pos))
+
+end PolarDecomposition
+
+/-! ## Hermitian forms that represent one -/
+
+section HermitianRepresentsOne
+
+open Matrix ComplexOrder
+
+/-- Rescale a supplied vector by the inverse square root of its real form value. -/
+noncomputable def New.normalizeHermitianVector {m : Type*} [Fintype m]
+    (β : Matrix m m ℂ) (v : m → ℂ) : m → ℂ :=
+  ((√((star v ⬝ᵥ β *ᵥ v).re))⁻¹ : ℂ) • v
+
+/-- A vector of positive form value normalizes to form value one in the same subspace. -/
+lemma New.normalizeHermitianVector_spec {m : Type*} [Fintype m] {β : Matrix m m ℂ}
+    (hβ : β.IsHermitian) (S : Submodule ℂ (m → ℂ)) {v : m → ℂ}
+    (hv : v ∈ S) (h_pos : 0 < (star v ⬝ᵥ β *ᵥ v).re) :
+    let w := normalizeHermitianVector β v
+    w ∈ S ∧ star w ⬝ᵥ β *ᵥ w = 1 := by
+  have h_real : (star v ⬝ᵥ β *ᵥ v).im = 0 := hβ.im_star_dotProduct_mulVec_self v
+  set c : ℝ := (star v ⬝ᵥ β *ᵥ v).re with hc
+  have h_scale : (√c)⁻¹ * ((√c)⁻¹ * c) = 1 := by simp [field, Real.sq_sqrt h_pos.le]
+  change ((√c)⁻¹ : ℂ) • v ∈ S ∧ _
+  refine ⟨S.smul_mem _ hv, ?_⟩
+  simp [normalizeHermitianVector, Complex.ext_iff, h_real, mulVec_smul, ← hc, h_scale]
+
+end HermitianRepresentsOne

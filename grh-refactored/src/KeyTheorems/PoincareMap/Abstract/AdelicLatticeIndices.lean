@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 
 /-!
 # Indices of scalar multiples of an adelic lattice

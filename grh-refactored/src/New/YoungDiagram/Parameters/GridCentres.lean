@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.Parameters.CentreSystem
+public import AutomorphicTheory.Weil.YoungDiagram.Parameters.CentreSystem
 
 /-!
 # Centres of grids and descent pairs

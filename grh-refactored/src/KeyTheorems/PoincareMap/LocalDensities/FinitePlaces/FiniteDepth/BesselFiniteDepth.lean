@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 
 /-!
 # A weight for finite heads

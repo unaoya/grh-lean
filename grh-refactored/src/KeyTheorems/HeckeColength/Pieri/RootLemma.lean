@@ -1,9 +1,9 @@
 module
 
 public import KeyTheorems.HeckeColength.Setting.TwistingData
-public import New.NumberTheory.Polynomials.ShiftCoefficients
-public import New.NumberTheory.Polynomials.WeightedPolynomialFiltrations
-public import New.NumberTheory.Polynomials.MultiplicityCount
+public import Foundations.PowerSeries.NumberTheory.Polynomials.ShiftCoefficients
+public import Foundations.PowerSeries.NumberTheory.Polynomials.WeightedPolynomialFiltrations
+public import Foundations.PowerSeries.NumberTheory.Polynomials.MultiplicityCount
 public import KeyTheorems.HeckeColength.Pieri.RootSubstitutions
 
 /-!

@@ -1,8 +1,8 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-public import Lib.GLn.SchurModule.SchurNorm
-public import Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm
+public import Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
 public import KeyTheorems.PoincareMap.RealPlace.Average
 
 /-!

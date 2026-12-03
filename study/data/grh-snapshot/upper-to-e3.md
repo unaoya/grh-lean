@@ -1,8 +1,8 @@
 ## grh-snapshot：上界の不等式から標準データの jet の評価へ
 
-根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`、`targetIndexNorm_projectedPoincare_le`、`exists_few_translates_finrank_map_ge`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（JetEstimates.Divisibility.VacuumJetBounds:185）。
+根（上界の不等式）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`、`targetIndexNorm_projectedPoincare_le`、`exists_few_translates_finrank_map_ge`。目標（箱）：`norm_schurJet_jetSeries_le_of_charges`（AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility.VacuumJetBounds:185）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 1914。そのうち**橋**（根から目標への道の上）0（行数 0）。目標に届く根：。
+根の閉包（New の中の辺、目標は箱）：New の宣言 928。そのうち**橋**（根から目標への道の上）0（行数 0）。目標に届く根：。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 

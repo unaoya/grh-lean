@@ -1,8 +1,8 @@
 module
 
-public import New.NumberTheory.PrimeSums.PrimeValuationSums
+public import NumberTheory.ClassField.NumberTheory.PrimeSums.PrimeValuationSums
 public import NumberTheory.ProductFormula.RationalProductFormula
-public import Lib.Cyclotomic.Kolyvagin.OddSha -- shake: keep
+public import GaloisRepresentations.Selmer.Cyclotomic.Kolyvagin.OddSha -- shake: keep
 public import New.LowerBound.RegularFamily.SelmerHypothesesData
 public import New.LowerBound.RegularFamily.LevelGroupOrders
 public import New.LowerBound.RegularFamily.Statement

@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure
-public import Lib.DiscreteSeries.Haar.GramFibre
+public import Representations.DiscreteSeries.Haar.GramFibre
 
 /-!
 # Haar measure of G₁ and the fibre measure on frames

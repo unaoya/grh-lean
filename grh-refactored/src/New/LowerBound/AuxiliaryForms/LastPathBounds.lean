@@ -5,7 +5,7 @@ public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twists.TrivialTwist
 public import New.ThetaLift.Kernels.DefiniteKernelSize -- shake: keep
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
-public import New.AutomorphicForm.General.ClassCount
+public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 
 /-!
 # Denominator and norm bounds for the last-path period

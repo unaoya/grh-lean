@@ -2,7 +2,7 @@ module
 
 public import New.LowerBound.FalseLifts.HyperbolicPlaneStep
 public import New.LowerBound.FalseLifts.InitialDescentVanishing
-public import New.ThetaLift.DescentPair.FalseLifts
+public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 
 /-!
 # Vanishing descents up the hyperbolic tower

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.Eigenvalues
+public import Foundations.LinearAlgebra.General.LinearAlgebra.Eigenvalues
 public import KeyTheorems.GoodTwists.Ribet.TraceIdeals
 
 /-!

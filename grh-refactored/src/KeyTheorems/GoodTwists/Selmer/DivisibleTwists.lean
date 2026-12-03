@@ -1,6 +1,6 @@
 module
 
-public import Lib.PadicHodge.BlochKato
+public import GaloisRepresentations.PadicHodge.BlochKato
 public import KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses
 public import KeyTheorems.GoodTwists.Selmer.AuxiliaryTwists
 public import KeyTheorems.GoodTwists.Selmer.GeneralTheorem

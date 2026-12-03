@@ -3,10 +3,10 @@ module
 public import New.NumberTheory.Sizes.LevelPrimes
 public import New.NumberTheory.Levels.LevelN.Idele
 public import New.ThetaLift.UpperRow.FlipScaleOfData
-public import New.ThetaFunction.SpaceTheta.VacuumLattice
-public import New.ThetaFunction.SpaceTheta.StandardDataStability
-public import New.ThetaLift.EdgePairs.AdmissibleEvaluation
-public import New.ThetaLift.EdgePairs.NeighbourVacuum
+public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumLattice
+public import AutomorphicTheory.ThetaFunction.SpaceTheta.StandardDataStability
+public import AutomorphicTheory.ThetaLift.EdgePairs.AdmissibleEvaluation
+public import AutomorphicTheory.ThetaLift.EdgePairs.NeighbourVacuum
 public import New.ThetaLift.LowerRow.RowChain
 public import New.UpperBound.Seesaw.EdgePairEvaluation
 public import New.UpperBound.Seesaw.WeightedLevelClasses

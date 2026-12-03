@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorMeasures
-public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 
 /-!

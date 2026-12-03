@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
-public import New.ThetaLift.Chains.FlipScale
+public import AutomorphicTheory.ThetaLift.Chains.FlipScale
 
 /-! # Finite scaling for the glued spaces of the admissible data -/
 

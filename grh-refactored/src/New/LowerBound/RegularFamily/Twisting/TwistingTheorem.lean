@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.RegularFamily.LevelGroupOrders
-public import Lib.ClassField.Places.LargeResidueField
+public import NumberTheory.NumberFields.ClassField.Places.LargeResidueField
 public import New.LowerBound.RegularFamily.LocalExponents
 public import KeyTheorems.GoodTwists.Selmer.AuxiliaryTwists
 public import KeyTheorems.GoodTwists.Selmer.DivisibleTwists

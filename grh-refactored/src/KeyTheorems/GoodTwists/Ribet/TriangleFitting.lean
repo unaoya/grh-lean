@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Algebra.BlockFittingBound
+public import GaloisRepresentations.Selmer.General.Algebra.BlockFittingBound
 public import KeyTheorems.GoodTwists.LocalLoss.Basic
 
 /-!

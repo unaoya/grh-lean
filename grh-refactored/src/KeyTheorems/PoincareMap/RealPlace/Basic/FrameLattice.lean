@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.Groups.BesselGroups
-public import Lib.General.LinearAlgebra.IntegralLattices
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 
 /-!
 # Lattice basis, frame discriminant and link

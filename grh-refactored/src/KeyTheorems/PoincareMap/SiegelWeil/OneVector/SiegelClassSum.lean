@@ -1,8 +1,8 @@
 module
 
-public import Lib.Analytic.EntireLFunction
-public import Lib.SiegelWeil.Formula.WeilRange
-public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
+public import NumberTheory.ClassField.Analytic.EntireLFunction
+public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.WeilRange
+public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 
 /-!

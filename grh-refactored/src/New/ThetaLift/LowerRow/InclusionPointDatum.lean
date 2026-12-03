@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.Seesaw
-public import Lib.Weil.DualPair.LevelModulus
+public import AutomorphicTheory.ThetaLift.Weil.Seesaw
+public import AutomorphicTheory.Weil.DualPair.LevelModulus
 
 /-!
 # Inclusion data for a pair of hermitian spaces

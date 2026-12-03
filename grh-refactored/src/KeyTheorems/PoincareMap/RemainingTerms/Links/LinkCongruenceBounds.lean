@@ -279,17 +279,6 @@ lemma det_conjTranspose_mul_linkForm_mul_ne_zero {ρ : Type} [Fintype ρ] {i : �
     fromRows_mulVec, h_orth_m, h_orth_y]
   simp
 
-omit [HasPrimitiveRoot5040 E] in
-/-- Let `a w` and `b w'` be adelic combinations of the rational columns `a` and `b`. Their matrix
-of products for the form `r B` is `wᴴ (r aᴴ B b) w'`, with `finAdeleMatrix` the diagonal embedding
-of rational matrices into adelic ones. -/
-lemma gram_finAdeleMatrix_mul {n σ τ ι : Type} [Fintype n] [Fintype σ] [Fintype τ] (r : E)
-    (B : Matrix n n E) (a : Matrix n σ E) (b : Matrix n τ E) (w : Matrix σ ι (𝔸f E))
-    (w' : Matrix τ ι (𝔸f E)) :
-    (finAdeleMatrix a * w)ᴴ * finAdeleMatrix (r • B) * (finAdeleMatrix b * w') =
-      wᴴ * (finAdeleMatrix (r • (aᴴ * B * b)) * w') := by
-  simp [finAdeleMatrix_conjTranspose, Matrix.mul_assoc]
-
 /-- **The congruence.** Let `γ`, `γ'` lie in `S.termsOver c s c'`.
 `D : S.LinkComplementLattice c c' j x γ γ' i` splits the link of `γ` into its intersection with the link of
 `γ'` and a complement of rank `i` with a lattice. `D'` does the same for `γ'`, with `j'`, `x'`. The

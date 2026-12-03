@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Levels.LevelN.Size
-public import New.NumberTheory.Field.WeilData
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 
 /-!
 # Valuations at the split level prime

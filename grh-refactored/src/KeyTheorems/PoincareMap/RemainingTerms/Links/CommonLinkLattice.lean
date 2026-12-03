@@ -244,6 +244,17 @@ theorem nonempty_linkComplementLattice {c c' : S.Classes} {γ : S.G E} {j : Fin 
       field_simp
 
 omit [HasPrimitiveRoot5040 E] in
+/-- Let `a w` and `b w'` be adelic combinations of the rational columns `a` and `b`. Their matrix
+of products for the form `r B` is `wᴴ (r aᴴ B b) w'`, with `finAdeleMatrix` the diagonal embedding
+of rational matrices into adelic ones. -/
+lemma gram_finAdeleMatrix_mul {n σ τ ι κ : Type} [Fintype n] [Fintype σ] [Fintype τ] (r : E)
+    (B : Matrix n n E) (a : Matrix n σ E) (b : Matrix n τ E) (w : Matrix σ ι (𝔸f E))
+    (w' : Matrix τ κ (𝔸f E)) :
+    (finAdeleMatrix a * w)ᴴ * finAdeleMatrix (r • B) * (finAdeleMatrix b * w') =
+      wᴴ * (finAdeleMatrix (r • (aᴴ * B * b)) * w') := by
+  simp [finAdeleMatrix_conjTranspose, Matrix.mul_assoc]
+
+omit [HasPrimitiveRoot5040 E] in
 /-- Let `γ` and `γ'` be terms over the classes `c`, `c'` with the same reduction `s` modulo the
 level `M = S.M`. Let `w` and `w'` have integral lifts (`HasIntegralOrthogonalLinkLifts`): their columns are the
 images, in the links of `γ` and `γ'`, of vectors of the lattice of `c`. Then the products of the
@@ -298,8 +309,9 @@ lemma HasIntegralOrthogonalLinkLifts.isIntMatrix_linkForm {c c' : S.Classes} {s 
           (finAdeleMatrix (linkMatrix γ' * t') * u')
       _ = uᴴ * finAdeleMatrix
           ((linkMatrix γ * t)ᴴ * ((S.M⁻¹ : E) • S.linkForm) * (linkMatrix γ' * t')) * u' := by
-        simp only [conjTranspose_mul, Matrix.map_mul, finAdeleMatrix_conjTranspose,
-          Matrix.mul_assoc]
+        simpa only [Matrix.mul_assoc, Matrix.smul_mul, Matrix.mul_smul] using
+          gram_finAdeleMatrix_mul (S.M⁻¹ : E) S.linkForm (linkMatrix γ * t)
+            (linkMatrix γ' * t') u u'
       _ = S.ideleM⁻¹.val • (uᴴ * finAdeleMatrix (tᴴ * S.ratGram * t') * u') -
           S.ideleM⁻¹.val • (uᴴ * finAdeleMatrix (tᴴ * S.ratGram * (δ * t')) * u') := by
         rw [h_rat, ← hM_inv]

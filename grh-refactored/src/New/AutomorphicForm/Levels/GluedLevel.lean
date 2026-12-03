@@ -1,14 +1,14 @@
 module
 
-public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
-public import New.AutomorphicForm.Spaces.GradedLattices
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.DualPair.WeilAction
-public import New.NumberTheory.General.IntegralMatrixScaling
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
+public import Representations.UnitaryGroups.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
+public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.Weil.DualPair.WeilAction
+public import NumberTheory.NumberFields.NumberTheory.General.IntegralMatrixScaling
 
 /-!
 # Congruence levels inside the stabilizer of a glued lattice

@@ -1,8 +1,8 @@
 module
 
-public import Lib.General.NumberTheory.ImaginaryQuadraticField -- shake: keep
-public import Lib.General.NumberTheory.PadicAlgebraicClosure
-public import Lib.General.Algebra.AdicCompletion
+public import NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticField -- shake: keep
+public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosure
+public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 
 /-!
 # p-adic embeddings of complex numbers

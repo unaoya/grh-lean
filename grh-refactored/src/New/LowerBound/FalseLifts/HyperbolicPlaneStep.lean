@@ -1,8 +1,8 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
-public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-public import Lib.Weil.Periods.DescentVanishing
+public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTerms
+public import AutomorphicTheory.ThetaLift.Weil.Periods.DescentVanishing
 
 /-!
 # Vanishing of theta descents from W to W plus hyperbolic planes

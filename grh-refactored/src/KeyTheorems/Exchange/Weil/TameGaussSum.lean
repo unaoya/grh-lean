@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 
 /-!
 # Tame local characters, integral frames and the local Gauss sum
@@ -14,7 +14,7 @@ shows that the Fourier transform of `New.invOnUnits χ` over `O` is γ·χ(ϖ t)
 unit and zero otherwise, for some constant γ with ‖γ‖² = 1 / card R.
 
 The quadratic Gauss sum that gives the product rule of the Weil representation at the finite places
-is a different one; it is in `Lib.Weil.Construction.FiniteCocycle`.
+is a different one; it is in `AutomorphicTheory.Weil.Construction.FiniteCocycle`.
 
 ## Main definitions and results
 
@@ -49,7 +49,7 @@ attached to the general linear groups over finite fields, J. Math. Soc. Japan 15
 the scalar case over finite rings, E. Lamprecht, Math. Nachr. 9 (1953), see K. Conrad, Gauss and
 Jacobi sums on finite fields and Z/mZ, §4; for the local scalar case, Tate's thesis §2.5.
 
-See also `Lib.Weil.MixedModel.ZeroTerm`.
+See also `AutomorphicTheory.Weil.MixedModel.ZeroTerm`.
 -/
 
 /-! ## First facts on tame local characters -/

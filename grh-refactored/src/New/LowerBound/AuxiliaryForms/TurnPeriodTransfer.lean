@@ -134,8 +134,8 @@ lemma edgeChar_columnEdge_mul_rowEdge (z : Bool) (ha : a < D.m) (hb : b < D.m) (
   congr 1
   -- One of the two tame parts carries a power of the twist, the other the trivial twist.
   have h_one : (1 : D.Twist).tamePart = 1 := rfl
-  cases z <;> simp [squarePair, liftTamePart, TameChar.pow, h_one, zpow_add, mul_assoc, mul_comm,
-    mul_left_comm]
+  cases z <;> simp [gridTamePart, squarePair, liftTamePart, TameChar.pow, h_one, zpow_add,
+    mul_assoc, mul_comm, mul_left_comm]
 
 /-- Let `a, b < D.m`, let `r` be the sum of the ranks of the corners `(a, b + 1)` and `(a + 1, b)`
 of the grid `z`, and let `p`, `q` be index types with `card p + card q = r`. The character

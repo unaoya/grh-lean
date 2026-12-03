@@ -5,7 +5,7 @@ public import New.YoungDiagram.Indices.IndexCounts
 public import New.AutomorphicForm.FormSpaces.PrincipalForms -- shake: keep
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.YoungDiagram.Weights.Weights
 
 /-!

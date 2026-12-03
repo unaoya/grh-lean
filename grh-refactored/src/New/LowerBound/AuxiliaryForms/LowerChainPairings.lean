@@ -3,7 +3,7 @@ module
 public import New.LowerBound.AuxiliaryForms.LastPathBounds
 public import New.LowerBound.AuxiliaryForms.DiagonalTurns
 public import New.LowerBound.AuxiliaryForms.FirstPath
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Lower-chain pairings from the last-path period

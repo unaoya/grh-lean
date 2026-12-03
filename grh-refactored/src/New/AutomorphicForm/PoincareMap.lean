@@ -1,16 +1,16 @@
 module
 
-public import New.AutomorphicForm.General.LevelTrace
+public import AutomorphicTheory.AutomorphicForm.General.LevelTrace
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.YoungDiagram.Grids.TargetParameter -- shake: keep
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.YoungDiagram.Indices.RowIndices
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.YoungDiagram.Weights.Weights
-public import Lib.Weil.Periods.Grading
+public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import New.YoungDiagram.Grids.Parameters
 
 /-!

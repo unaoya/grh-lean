@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Algebra.FittingIdealsAndLengths
+public import NumberTheory.NumberFields.General.Algebra.FittingIdealsAndLengths
 
 /-!
 # Multiplication between quotient levels

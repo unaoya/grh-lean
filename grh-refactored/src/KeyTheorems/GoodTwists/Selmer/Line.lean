@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.NumberTheory.CoefficientInclusion
+public import NumberTheory.NumberFields.General.NumberTheory.CoefficientInclusion
 public import KeyTheorems.GoodTwists.Selmer.Descent
 public import KeyTheorems.GoodTwists.Selmer.StickelbergerLine
 public import KeyTheorems.GoodTwists.Selmer.Untied

@@ -1,8 +1,8 @@
 module
 
-public import New.YoungDiagram.General.DiagramWeightBounds
-public import New.JetEstimates.Divisibility
-public import New.NumberTheory.PrimeSums.PartnerWeightSums
+public import AutomorphicTheory.ThetaFunction.YoungDiagram.General.DiagramWeightBounds
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Divisibility
+public import AutomorphicTheory.ThetaFunction.NumberTheory.PrimeSums.PartnerWeightSums
 
 /-! # Divisibility from diagram weights and partner places -/
 

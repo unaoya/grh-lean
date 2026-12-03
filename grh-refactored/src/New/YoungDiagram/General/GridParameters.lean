@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.General.Signs
+public import Representations.DiscreteSeries.YoungDiagram.General.Signs
 
 /-!
 # Signs and doubled parameters of grid blocks

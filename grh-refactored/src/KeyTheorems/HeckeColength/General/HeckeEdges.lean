@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import KeyTheorems.HeckeColength.General.ParahoricCosets
-public import Lib.Adelic.AutomorphicForms.LevelForms
-public import Lib.Weil.Unramified.SplitHecke
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
+public import AutomorphicTheory.AutomorphicForm.Weil.Unramified.SplitHecke
 
 /-!
 # Edges indexing Hecke cosets

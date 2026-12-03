@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
-public import Lib.General.Measure.FibreMeasure
+public import Foundations.Analysis.General.Measure.FibreMeasure
 
 /-!
 # Measures of a floor below fibre measures, at the place ℂ

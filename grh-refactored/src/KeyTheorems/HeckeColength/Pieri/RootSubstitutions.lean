@@ -2,7 +2,7 @@ module
 
 public import KeyTheorems.HeckeColength.General.RootSubgroups
 public import KeyTheorems.HeckeColength.Setting.TwistingData
-public import New.NumberTheory.Polynomials.WeightedPolynomialFiltrations -- shake: keep
+public import Foundations.PowerSeries.NumberTheory.Polynomials.WeightedPolynomialFiltrations -- shake: keep
 
 /-!
 # Substitution data along a root

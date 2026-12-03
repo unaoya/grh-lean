@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.Groups.BesselGroups
-public import New.YoungDiagram.General.BlockIndex
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
+public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 
 /-!
 # Basis indices of the row spaces

@@ -3,7 +3,7 @@ module
 public import New.NumberTheory.Levels.LevelN.LevelPrimePlaces
 public import New.ThetaLift.UpperRow.TranslationSupport
 public import New.NumberTheory.Marked.MarkedPlaces
-public import New.ThetaLift.Kernels.KernelGauge
+public import AutomorphicTheory.ThetaLift.Kernels.KernelGauge
 public import New.ThetaLift.UpperRow.ColumnLiftData
 
 /-!

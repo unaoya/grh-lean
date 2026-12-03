@@ -41,7 +41,7 @@ Source: new. Matched functions and same-section pairs, shown for this proof. Rel
 in KeyTheorems.Exchange.ExchangeIdentity and sources in Lib.Adelic.Hecke.ClassSums.
 
 See `New.Exchange.ExplicitMatching.DefiniteExchange` and
-`KeyTheorems.Exchange.ExchangeIdentity` for related work. See `Lib.Adelic.Hecke.ClassSums` for sources.
+`KeyTheorems.Exchange.ExchangeIdentity` for related work. See `NumberTheory.NumberFields.Adelic.Hecke.ClassSums` for sources.
 -/
 
 @[expose] public section

@@ -9,48 +9,43 @@
 | `Data.span_setOf_normSqAt_projectedPoincare_le_eq_top` | 上界 | 6166 |
 | `Data.targetIndexNorm_projectedPoincare_le` | 上界 | 6384 |
 | `exists_few_translates_finrank_map_ge` | 上界 | 36 |
-| `Data.integral_forms_long_of_targetIndexNorm_le` | 下界 | 21395 |
+| `Data.integral_forms_long_of_targetIndexNorm_le` | 下界 | 21400 |
 
-上界の合併 7511、下界の合併 21395、上界だけ 761、下界だけ 14645、共通 6750。
+上界の合併 7511、下界の合併 21400、上界だけ 761、下界だけ 14650、共通 6750。
 
 ## 2. フォルダごと
 
 | フォルダ | `span_setOf_normSqAt_projectedPoincare_le_eq_top` | `targetIndexNorm_projectedPoincare_le` | `exists_few_translates_finrank_map_ge` | `integral_forms_long_of_targetIndexNorm_le` | 上界だけ | 下界だけ | 共通 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Lib.Adelic | 1135 | 997 | 0 | 2218 | 1 | 1002 | 1216 |
-| Lib.Analytic | 3 | 3 | 0 | 9 | 0 | 6 | 3 |
-| Lib.Base | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
-| Lib.CM | 434 | 579 | 0 | 635 | 0 | 15 | 620 |
-| Lib.ClassField | 617 | 181 | 0 | 1254 | 0 | 624 | 630 |
-| Lib.Cohomology | 0 | 0 | 0 | 1058 | 0 | 1058 | 0 |
-| Lib.Cyclotomic | 0 | 0 | 0 | 147 | 0 | 147 | 0 |
-| Lib.DiscreteSeries | 636 | 636 | 0 | 884 | 0 | 248 | 636 |
-| Lib.GLn | 71 | 61 | 0 | 138 | 0 | 67 | 71 |
-| Lib.GaloisRep | 0 | 2 | 0 | 789 | 0 | 787 | 2 |
-| Lib.General | 975 | 1044 | 6 | 2176 | 4 | 1099 | 1077 |
-| Lib.LocalGL | 2 | 31 | 0 | 204 | 3 | 176 | 28 |
-| Lib.PadicComparison | 0 | 0 | 0 | 551 | 0 | 551 | 0 |
-| Lib.PadicHodge | 0 | 0 | 0 | 1087 | 0 | 1087 | 0 |
-| Lib.Shimura | 86 | 86 | 0 | 1319 | 0 | 1233 | 86 |
-| Lib.SiegelWeil | 0 | 0 | 0 | 252 | 0 | 252 | 0 |
-| Lib.Speed | 2 | 2 | 0 | 2 | 0 | 0 | 2 |
-| Lib.Weil | 930 | 873 | 0 | 1580 | 27 | 600 | 980 |
-| KeyTheorems.Exchange | 1 | 1 | 0 | 918 | 0 | 917 | 1 |
-| KeyTheorems.GoodTwists | 0 | 0 | 0 | 1773 | 0 | 1773 | 0 |
+| AutomorphicTheory.AutomorphicForm | 283 | 385 | 0 | 1234 | 105 | 920 | 314 |
+| AutomorphicTheory.ThetaFunction | 801 | 1170 | 0 | 1479 | 72 | 222 | 1257 |
+| AutomorphicTheory.ThetaLift | 85 | 138 | 0 | 756 | 30 | 645 | 111 |
+| AutomorphicTheory.Weil | 908 | 851 | 0 | 1394 | 3 | 449 | 945 |
+| Foundations.Analysis | 199 | 199 | 0 | 254 | 0 | 49 | 205 |
+| Foundations.LinearAlgebra | 393 | 399 | 31 | 676 | 41 | 271 | 405 |
+| Foundations.PowerSeries | 46 | 112 | 0 | 154 | 0 | 40 | 114 |
+| GaloisRepresentations.Existence | 7 | 7 | 5 | 3302 | 0 | 3295 | 7 |
+| GaloisRepresentations.PadicHodge | 0 | 0 | 0 | 1616 | 0 | 1616 | 0 |
+| GaloisRepresentations.Selmer | 0 | 2 | 0 | 1120 | 0 | 1118 | 2 |
+| KeyTheorems.Exchange | 1 | 1 | 0 | 920 | 0 | 919 | 1 |
+| KeyTheorems.GoodTwists | 0 | 0 | 0 | 1303 | 0 | 1303 | 0 |
 | KeyTheorems.PoincareMap | 0 | 0 | 0 | 7 | 0 | 7 | 0 |
-| New.AutomorphicForm | 121 | 124 | 0 | 172 | 84 | 110 | 62 |
-| New.DiscreteSeries | 0 | 0 | 0 | 326 | 0 | 326 | 0 |
-| New.JetEstimates | 14 | 66 | 0 | 92 | 64 | 76 | 16 |
-| New.LinearAlgebra | 0 | 0 | 30 | 36 | 30 | 36 | 0 |
-| New.LowerBound | 0 | 0 | 0 | 1532 | 0 | 1532 | 0 |
-| New.NumberTheory | 228 | 436 | 0 | 423 | 198 | 151 | 272 |
-| New.Setting | 236 | 226 | 0 | 264 | 1 | 22 | 242 |
-| New.ThetaFunction | 106 | 253 | 0 | 446 | 6 | 131 | 315 |
-| New.ThetaLift | 132 | 241 | 0 | 517 | 163 | 429 | 88 |
+| New.AutomorphicForm | 74 | 77 | 0 | 118 | 58 | 87 | 31 |
+| New.JetEstimates | 0 | 0 | 0 | 30 | 0 | 30 | 0 |
+| New.LowerBound | 0 | 0 | 0 | 1533 | 0 | 1533 | 0 |
+| New.NumberTheory | 100 | 168 | 0 | 200 | 98 | 114 | 86 |
+| New.Setting | 177 | 167 | 0 | 200 | 1 | 19 | 181 |
+| New.ThetaLift | 100 | 177 | 0 | 277 | 144 | 235 | 42 |
 | New.UpperBound | 29 | 98 | 0 | 0 | 116 | 0 | 0 |
-| New.YoungDiagram | 200 | 196 | 0 | 262 | 50 | 93 | 169 |
+| New.YoungDiagram | 146 | 134 | 0 | 175 | 39 | 59 | 116 |
+| NumberTheory.ClassField | 339 | 80 | 0 | 632 | 1 | 289 | 343 |
+| NumberTheory.CyclotomicTower | 152 | 160 | 0 | 220 | 16 | 59 | 161 |
+| NumberTheory.NumberFields | 834 | 648 | 0 | 1389 | 1 | 503 | 886 |
 | NumberTheory.ProductFormula | 5 | 45 | 0 | 65 | 14 | 34 | 31 |
+| Representations.DiscreteSeries | 479 | 478 | 0 | 1022 | 0 | 543 | 479 |
 | Representations.FiniteGL | 202 | 202 | 0 | 258 | 0 | 56 | 202 |
+| Representations.SchurModule | 282 | 285 | 0 | 322 | 9 | 40 | 282 |
+| Representations.UnitaryGroups | 524 | 401 | 0 | 744 | 13 | 195 | 549 |
 
 ## 3. 上界の閉包に入る数論のフォルダの宣言
 
@@ -58,8 +53,4 @@
 
 | フォルダ | 宣言 | 主なモジュール | 入口の数 | 主な入口（モジュール） |
 |---|---:|---|---:|---|
-| Lib.GaloisRep | 2 | Lib.GaloisRep.LocalGlobal.HeckeBaseChange 2 | 4 | `Data.charUnramifiedAt_rankTwist_of_N_mem`（New.ThetaLift.UpperRow.RamifiedLiftVanishing）、`SiegelWeil.spaceChar_div_sqrt_ideleAbs_pow`（Lib.Weil.Unramified.HeckeTransfer）、`Data.IsMarked.charUnramifiedAt_rankTwist`（New.ThetaLift.UpperRow.HeckeTransfer）、`IsSplitLevel.detCharAt_inclGL`（New.NumberTheory.Levels.LevelN.EmbeddedMatrices） |
-| Lib.Shimura | 86 | Lib.Shimura.ComplexTheta.AppellHumbertData 58、Lib.Shimura.ComplexTheta.DimensionFormula 28 | 112 | `CMLattice.exists_mul_sigma_sq_eq_translatedX_mul_theta_sq`（Lib.CM.Sigma.ThetaSections）、`finrank_thetaSpace_realLattice`（Lib.Weil.ThetaExpansions.ThetaDictionary）、`CMLattice.twistedTranslate_comp_mem`（Lib.CM.Sigma.ThetaSections）、`IsAppellHumbert.finrank_thetaSpace_nsmul`（Lib.CM.Sigma.Basic）、`PeriodPair.exists_weierstrassP_eq_of_cubic`（Lib.CM.Sigma.Basic）、`Parameters.normalizedShift_prod_comp_of_mem_lattice`（New.ThetaFunction.SpaceTheta.ResolutionProducts） |
-| Lib.ClassField | 630 | Lib.ClassField.Places.LocalFields 51、Lib.ClassField.GaloisCohomology.ContinuousCocycles 49、Lib.ClassField.Places.ValuationSubrings 48、Lib.ClassField.GaloisActions.GaloisDefs 45 | 214 | `_private.ThetaLift.UpperRow.LiftsAtLevelPrime.0.Data.norm_detCharAt_diagN_le_liftWeights`（New.ThetaLift.UpperRow.LiftsAtLevelPrime）、`AutChar.HasWeight.apply_det_eq_prod`（Lib.Weil.TameAndSplittingCharacters.TameModulus）、`AutChar.HasWeight.norm_apply_detFin_eq_one`（New.ThetaFunction.SpaceTheta.StandardDataStability）、`Data.IsMarked.norm_baseChange_atUniformizer`（New.ThetaLift.UpperRow.HeckeTransfer）、`CharUnramifiedAt.det_maxCompactAt_eq_one`（Lib.Weil.Unramified.HeckeTransfer）、`Parameters.irreducible_cyclotomic`（New.Setting.Parameters.FieldTower） |
-| Lib.CM | 620 | Lib.CM.Sigma.Basic 86、Lib.CM.Sigma.ThetaSections 66、Lib.CM.Integrality.GoodReduction 53、Lib.CM.Integrality.IntegralParameter 52 | 196 | `CMLattice.rescaledThetaPolynomial_spec`（New.ThetaFunction.CurveTheta.FrobeniusCongruence）、`CMLattice.thetaRescaleQuotientSubOneDivPrime_spec`（New.ThetaFunction.CurveTheta.FrobeniusCongruence）、`CMLattice.twistedTranslateThetaProdQuotient_spec`（New.ThetaFunction.Bridge.StandardDataProducts）、`CMLattice.smul_derivative_derivative_negLogTheta_mem`（New.ThetaFunction.ThetaProducts.JetRing）、`CMLattice.expSubst_negLogThetaPart_sub_mem`（New.ThetaFunction.CurveTheta.Exponent）、`CMLattice.rescale_mem_range_of_mem_multiSeriesRing`（New.ThetaFunction.ThetaProducts.NormalForm） |
 

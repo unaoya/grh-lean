@@ -1,12 +1,12 @@
 module
 
-public import Lib.General.Measure.IntegralOperators
-public import New.NumberTheory.Polynomials.HomogeneousExponentPacking
+public import Foundations.Analysis.General.Measure.IntegralOperators
+public import Foundations.PowerSeries.NumberTheory.Polynomials.HomogeneousExponentPacking
 public import Representations.FiniteGL.Green.CuspidalFunctions
-public import New.LinearAlgebra.InterlacingGeometry.PieriCone
+public import Foundations.LinearAlgebra.InterlacingGeometry.PieriCone
 public import KeyTheorems.HeckeColength.Pieri.RootLemma
 public import KeyTheorems.HeckeColength.General.FlagCount
-public import New.LinearAlgebra.InterlacingGeometry.DegreeSlabEstimates
+public import Foundations.LinearAlgebra.InterlacingGeometry.DegreeSlabEstimates
 
 /-!
 # The dimension of the forms of bounded defect

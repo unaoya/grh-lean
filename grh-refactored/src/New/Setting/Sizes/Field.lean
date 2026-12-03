@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Field.WeilData
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import New.Setting.Sizes.Magnitudes
 
 /-! # Bounds on the different and the root discriminant -/

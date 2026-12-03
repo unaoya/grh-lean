@@ -1,10 +1,10 @@
 module
 
 public import New.NumberTheory.Twists.TameCharacters
-public import New.ThetaLift.Chains.VacuumDatumCombinations
-public import New.ThetaFunction.Bridge.Scale
-public import New.ThetaFunction.Galois.JetConjugationData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import AutomorphicTheory.ThetaLift.Chains.VacuumDatumCombinations
+public import AutomorphicTheory.ThetaFunction.Bridge.Scale
+public import AutomorphicTheory.ThetaFunction.Galois.JetConjugationData
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 
 /-! # The normalization of definite theta kernels -/
 

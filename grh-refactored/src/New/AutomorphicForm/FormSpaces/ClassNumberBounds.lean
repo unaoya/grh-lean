@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Twists.TameCharacters
-public import New.AutomorphicForm.General.ClassCount
+public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 
 /-!
 # Class counts for admissible data

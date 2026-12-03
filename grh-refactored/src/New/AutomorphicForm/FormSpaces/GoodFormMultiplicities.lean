@@ -1,7 +1,7 @@
 module
 
-public import New.AutomorphicForm.General.TraceTupleIdempotent
-public import New.LinearAlgebra.TraceEigenspaceProjection
+public import AutomorphicTheory.AutomorphicForm.General.TraceTupleIdempotent
+public import Foundations.LinearAlgebra.TraceEigenspaceProjection
 public import New.AutomorphicForm.FormSpaces.HeckeEigensystems
 
 /-!

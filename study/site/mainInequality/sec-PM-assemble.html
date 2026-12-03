@@ -7,21 +7,21 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-PM.html">5 ポアンカレ写像：ほぼ等長と、二次モーメント</a></div>
 <h2 id="sec:PM-assemble"><span class="secno" data-lv="1">5.8</span> 組み立て</h2>
 <p><span class="anchor"></span></p>
-<p>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean</span></a> の、ここで引く補題の証明を読んだ。）</p>
+<p>（<span class="src">New/LinearAlgebra/HilbertSchmidt.lean</span> の、ここで引く補題の証明を読んだ。）</p>
 <p>二つの出口を組み立てる、線形代数の補題を先に書く。<span class="math inline">\(\mathcal{S}\)</span>、<span class="math inline">\(\mathcal{V}\)</span> は、内積のある有限次元の複素空間とする。</p>
 <div class="env thm" data-num="5.8.1" id="lem:PM-HS-neariso"><p class="env-head"><span class="env-name">補題 5.8.1</span><span class="env-title">（<span class="math inline">\(A^*A - 1\)</span> が小さければ、ほぼ等長）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L150"><code>isNearIsometry_of_hilbertSchmidtNorm_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L142"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean:142</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/HilbertSchmidt.lean#L150"><code>isNearIsometry_of_hilbertSchmidtNorm_le</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean:150</span></p>
 <p><span class="math inline">\(A : \mathcal{S} \to \mathcal{V}\)</span>、<span class="math inline">\(\varepsilon \ge 0\)</span> とする。<span class="math inline">\(\|A^*A - 1\|_{\mathrm{HS}}^2 \le \varepsilon^2\dim\mathcal{S}\)</span> ならば、<span class="math inline">\(A\)</span> は誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長である（定義 <a class="ref" href="sec-PM-exits.html#def:PM-near">5.1.5</a>）。</p>
 </div>
 <div class="env thm" data-num="5.8.2" id="lem:PM-HS-projcomp"><p class="env-head"><span class="env-name">補題 5.8.2</span><span class="env-title">（射影を合成したほぼ等長）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L221"><code>IsNearIsometry.proj_comp</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L224"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean:224</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/HilbertSchmidt.lean#L221"><code>IsNearIsometry.proj_comp</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean:221</span></p>
 <p><span class="math inline">\(A\)</span> が誤差 <span class="math inline">\(\varepsilon\)</span> でほぼ等長で、<span class="math inline">\(\mathrm{pr}\)</span> が <span class="math inline">\(\mathcal{V}\)</span> の直交射影、<span class="math inline">\(\|(1 - \mathrm{pr})A\|_{\mathrm{HS}}^2 \le \delta\dim\mathcal{S}\)</span> ならば、<span class="math inline">\(\mathrm{pr}\circ A\)</span> は誤差 <span class="math inline">\(\varepsilon + \delta\)</span> でほぼ等長である。</p>
 </div>
 <div class="env thm" data-num="5.8.3" id="lem:PM-HS-onesub"><p class="env-head"><span class="env-name">補題 5.8.3</span><span class="env-title">（二つの射影の積が削る分）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L199"><code>hilbertSchmidtNorm_one_sub_mul_comp_sq_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L202"><span class="src">New/LinearAlgebra/HilbertSchmidt.lean:202</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/HilbertSchmidt.lean#L199"><code>hilbertSchmidtNorm_one_sub_mul_comp_sq_le</code></a><br>Lean の場所：<span class="src">Foundations/LinearAlgebra/HilbertSchmidt.lean:199</span></p>
 <p><span class="math inline">\(p\)</span> が直交射影で、<span class="math inline">\(q\)</span> が任意の自己準同型ならば、次が成り立つ。 <span class="math display">\[\|(1 - pq)A\|_{\mathrm{HS}}^2 \le \|(1 - p)A\|_{\mathrm{HS}}^2 + \|(1 - q)A\|_{\mathrm{HS}}^2 .\]</span></p>
 </div>
 <p><strong>証明の筋。</strong></p>
@@ -31,7 +31,7 @@
 <li><p>補題 <a class="ref" href="#lem:PM-HS-onesub">5.8.3</a>：<span class="math inline">\(1 - pq = p(1 - q) + (1 - p)\)</span> を、直交する二つの部分に分ける。</p></li>
 </ul>
 <p>三つとも既知の線形代数で、Lean では New に置いてある。</p>
-<h3 id="zztok2086zz-ほぼ等長"><span class="secno" data-lv="2">5.8.1</span> ほぼ等長</h3>
+<h3 id="zztok2087zz-ほぼ等長"><span class="secno" data-lv="2">5.8.1</span> ほぼ等長</h3>
 <p><span class="anchor" id="sec:PM-isometry"></span></p>
 <p>（証明まで読んだ。）</p>
 <div class="env def" data-num="5.8.4" id="def:PM-error"><p class="env-head"><span class="env-name">定義 5.8.4</span><span class="env-title">（ほぼ等長の誤差）</span></p>
@@ -72,7 +72,7 @@
 <li><p><span class="math inline">\(b^{-4}\)</span> の出どころは、跡の評価（定理 <a class="ref" href="sec-PM-split.html#thm:PM-translate-trace">5.5.5</a> (3)）の <span class="math inline">\(\sqrt{\tfrac12b^{-8}\cdot 2}\)</span> である。つまり、射影が単位元で持つ係数の小ささ（悪い型の割合）が、誤差の主要部を決めている。残りの項の小ささ（<span class="math inline">\(b^{-6}\)</span>）は、二番目の項である。</p></li>
 </ul>
 </div>
-<h3 id="zztok2116zz-二次モーメント"><span class="secno" data-lv="2">5.8.2</span> 二次モーメント</h3>
+<h3 id="zztok2117zz-二次モーメント"><span class="secno" data-lv="2">5.8.2</span> 二次モーメント</h3>
 <p><span class="anchor" id="sec:PM-moment"></span></p>
 <p>（証明まで読んだ。）</p>
 <div class="env def" data-num="5.8.9" id="def:PM-factor"><p class="env-head"><span class="env-name">定義 5.8.9</span><span class="env-title">（二次モーメントの因子）</span></p>
@@ -107,7 +107,7 @@
 </div>
 <p><strong>どこから出るか</strong>（証明を読んだ）。</p>
 <ul>
-<li><p><strong>定理 <a class="ref" href="#thm:PM-moment-goal">5.8.10</a></strong>。<span class="math inline">\(u(s) = \rho(s)P(\rho(s)P)^*\)</span> とすると、<span class="math inline">\(\langle u(s), u(t)\rangle_{\mathrm{HS}} = \|P_{s^{-1}t}\|^2\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LinearAlgebra/HilbertSchmidt.lean#L247"><code>inner_hilbertSchmidtVector_translate</code></a>）。定理 <a class="ref" href="#thm:PM-hs-moment">5.8.11</a> で、これが <span class="math inline">\(\beta(s^{-1}t)\)</span> になる。</p></li>
+<li><p><strong>定理 <a class="ref" href="#thm:PM-moment-goal">5.8.10</a></strong>。<span class="math inline">\(u(s) = \rho(s)P(\rho(s)P)^*\)</span> とすると、<span class="math inline">\(\langle u(s), u(t)\rangle_{\mathrm{HS}} = \|P_{s^{-1}t}\|^2\)</span> である（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Foundations/LinearAlgebra/HilbertSchmidt.lean#L247"><code>inner_hilbertSchmidtVector_translate</code></a>）。定理 <a class="ref" href="#thm:PM-hs-moment">5.8.11</a> で、これが <span class="math inline">\(\beta(s^{-1}t)\)</span> になる。</p></li>
 <li><p>第二の仮定は、定理 <a class="ref" href="#thm:PM-hs-moment">5.8.11</a> (2)、<span class="math inline">\((1 + b^{-6})^2 \le 4\)</span>、<span class="math inline">\(8M^f\mathcal{D}_{\mathrm{id}} \le (b^{6k})^{-\#\mathrm{Pl}_0}\mathcal{D}_{\mathrm{main}}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/PoincareMap/AmplitudeBlocks/FixerBounds.lean#L121"><code>BesselSeriesData.eight_mul_M_pow_mul_identitySecondMoment_le</code></a>）から出る。そのうえで定理 <a class="ref" href="#thm:PM-moment-abstract">5.8.12</a> を使う。</p></li>
 <li><p><strong>定理 <a class="ref" href="#thm:PM-moment-abstract">5.8.12</a></strong>。</p>
 <ul>

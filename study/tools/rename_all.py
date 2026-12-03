@@ -37,7 +37,8 @@ import sys
 
 csv.field_size_limit(10 ** 9)
 sys.setrecursionlimit(100000)
-ID = r"A-Za-z0-9_'!?ª-￿"
+ID = (r"A-Za-z0-9_'!?\u00aa\u00b5\u00ba\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f\u0370-\u03ff\u1d00-\u1dbf\u1e00-\u1fff"
+      r"\u2070-\u209f\u2100-\u214f\U0001d400-\U0001d7ff")   # 識別子に使う文字（括弧・演算子は含めない）
 INTERNAL = re.compile(r'(^|\.)(_|match_\d|proof_\d|eq_\d|unfold_\d|sizeOf_spec|congr_simp|rec$|recOn$|casesOn$|noConfusion)')
 HEAD = re.compile(r'^(\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|unsafe|partial|public|meta)\s+)*'
                   r'(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|alias)\s+)([' + ID + r'.«»]+)')
@@ -191,10 +192,30 @@ def main():
                 t = target(q)
                 return t + full[len(q):] if t != q else None
         return None
+    alias = {}
+    for m_, t_ in text.items():
+        st_ = []
+        for line in t_.split('\n'):
+            g = re.match(r'^namespace ([' + ID + r'.«»]+)\s*$', line)
+            if g:
+                st_.append(('ns', (st_ and next((x[1] for x in reversed(st_) if x[0] == 'ns'), '') + '.' or '') + g.group(1) if any(x[0] == 'ns' for x in st_) else g.group(1), len(g.group(1).split('.'))))
+                continue
+            if re.match(r'^(?:noncomputable\s+|public\s+|@\[expose\]\s+)*section\b', line):
+                st_.append(('sec', '', 1))
+                continue
+            if re.match(r'^end\b', line) and st_:
+                st_.pop()
+                continue
+            g = re.match(r'^\s*export\s+[' + ID + r'.]+\s*\(([^)]*)\)', line)
+            if g:
+                cur_old = next((x[1] for x in reversed(st_) if x[0] == 'ns'), '')
+                if cur_old:
+                    for nm in g.group(1).split():
+                        alias[cur_old + '.' + nm] = ns_target(cur_old, m_) + '.' + nm
     tok = re.compile(r'(?:(?<=_root_\.)|(?<![' + ID + r'.]))' + re.escape(frm) + r'((?:\.[' + ID + r']+)+)')
 
     def fix_tokens(line):
-        return tok.sub(lambda g: full_target(g.group(0)) or g.group(0), line)
+        return tok.sub(lambda g: full_target(g.group(0)) or alias.get(g.group(0)) or g.group(0), line)
 
     def decl_start(out):
         j = len(out)
@@ -213,6 +234,8 @@ def main():
                 break
         return j
 
+    # 付け替えた後も、古い一番外の名前空間に残る宣言を持つモジュール（それを読むファイルだけが、`open <from>` できる）
+    stay_mods = {m for n, m in own.items() if target(n).startswith(frm + '.')}
     n_files = 0
     stats = {'split': 0, 'fallback': 0, 'heads': 0, 'opens': 0}
     for p in sorted(files):
@@ -229,6 +252,7 @@ def main():
         cur = lambda: next((f for f in reversed(stack) if f['kind'] == 'ns'), None)
         emitted = lambda: next((f['E'] for f in reversed(stack) if f['kind'] == 'ns'), '')
         head_done = False
+        register = []           # 空の `namespace … end` で、在ることにする名前空間（`_root_` で書く宣言の持ち主）
         in_block = False        # `/- … -/` の中（注釈）。完全な名前の付け替えだけ行う
         for line in s.split('\n'):
             if in_block:
@@ -245,39 +269,34 @@ def main():
                 continue
             if not head_done and re.match(r'^(@\[expose\] )?public section\s*$', line):
                 out.append(line)
+                opened = ([frm] if (stay_mods & vis) else []) + head_ns
+                if opened:
+                    out += ['', 'open ' + ' '.join(opened)]
+                    stats['opens'] += 1
                 head_done = True
                 continue
-            if head_done is True and line.strip() and not line.startswith('open '):
-                # 頭の `open` の行が無い：足す
-                opens = ([frm] if any(x.split('.')[0] not in EXTERNAL for x in imports[mod]) else []) + head_ns
-                if opens:
-                    out += ['open ' + ' '.join(opens), '']
-                    stats['opens'] += 1
+            if head_done is True and line.strip():
                 head_done = 2
-            if head_done is True and line.startswith('open '):
-                toks = line.split()[1:]
-                if toks and toks[0] == frm or any(t in all_ns for t in toks):
-                    extra = [x for x in head_ns if x not in toks]
-                    keep = []
-                    for t in toks:      # 古い名前空間の語は、行き先に
-                        if t.startswith(frm + '.'):
-                            keep += [x for x in (spread(t, mod) or [ns_target(t, mod)]) if x not in keep]
-                        elif t not in keep:
-                            keep.append(t)
-                    line = 'open ' + ' '.join(keep + [x for x in extra if x not in keep])
-                    out.append(line)
-                    head_done = 2
-                    continue
-                opens = ([frm] if any(x.split('.')[0] not in EXTERNAL for x in imports[mod]) else []) + head_ns
-                if opens:
-                    out += ['open ' + ' '.join(opens), '']
-                    stats['opens'] += 1
-                head_done = 2
+                if line.startswith('open ') and not line.rstrip().endswith(' in'):
+                    toks = line.split()[1:]
+                    if (toks and toks[0] == frm) or any(t in all_ns for t in toks):
+                        # 前の波で入れた、頭の `open New 主題 …` の行：もう開いたものを除いて、残りだけ
+                        keep = []
+                        for t in toks:
+                            if t.startswith(frm + '.'):
+                                keep += [x for x in spread(t, mod) if x not in keep]
+                            elif t != frm and t not in keep:
+                                keep.append(t)
+                        keep = [x for x in keep if x not in opened]
+                        if keep:
+                            out.append('open ' + ' '.join(keep))
+                        continue
             g_ns = re.match(r'^namespace ([' + ID + r'.«»]+)\s*$', line)
             g_sec = re.match(r'^(?:noncomputable\s+|public\s+|@\[expose\]\s+)*section(?:\s+([' + ID + r'.«»]+))?\s*(--.*)?$', line)
             g_end = re.match(r'^end(?:\s+([' + ID + r'.«»]+))?\s*(--.*)?$', line)
             if g_ns:
-                for comp in g_ns.group(1).split('.'):
+                mark_ns = len(out)
+                for comp in g_ns.group(1).replace('«', '').replace('»', '').split('.'):
                     c = cur()
                     old = (c['old'] + '.' if c else '') + comp
                     R = ns_target(old, mod)
@@ -293,7 +312,7 @@ def main():
                     elif not par_fallback and R.startswith(E + '.'):
                         out.append(f'namespace {R[len(E) + 1:]}')
                     elif not par_fallback and not any(x['kind'] == 'sec' for x in stack):
-                        out += [f'end {E}', f'namespace {R}']       # 外を閉じて、持ち主の名前空間の区画に
+                        out += [f'end {E}\x00', f'namespace {R}\x00']       # 外を閉じて、持ち主の名前空間の区画に
                         f['emit'], f['reopen'] = 'split', E
                         stats['split'] += 1
                     else:
@@ -309,8 +328,11 @@ def main():
                             need.append(R)
                         if need:
                             out.append('open ' + ' '.join(need))
-                    elif stack[-1]['emit'] != 'nested' or (N is None):
-                        pass
+                new_lines = out[mark_ns:]
+                nsl = [x for x in new_lines if x.startswith('namespace ')]
+                rest_l = [x for x in new_lines if not x.startswith('namespace ')]
+                if len(nsl) > 1 and all(re.match(r'^namespace [^\x00]+$', x) for x in nsl) and all(x.startswith('open ') for x in rest_l):
+                    out[mark_ns:] = ['namespace ' + '.'.join(x[len('namespace '):] for x in nsl)] + rest_l
                 continue
             if g_sec:
                 stack.append({'kind': 'sec', 'text': g_sec.group(1) or '', 'emit': 'sec'})
@@ -322,18 +344,24 @@ def main():
                     stack.pop()
                     out.append(line)
                     continue
-                for _ in x.split('.'):
+                mark_end = len(out)
+                for comp_text in reversed(x.split('.')):
                     if not stack or stack[-1]['kind'] != 'ns':
                         break
                     f = stack.pop()
                     c = cur()
                     E_parent = emitted()
                     if f['emit'] == 'nested':
-                        out.append('end ' + (f['E'] if c is None else f['E'][len(E_parent) + 1:]))
+                        tail = f['E'] if c is None else f['E'][len(E_parent) + 1:]
+                        # 名前が変わらない成分は、元の書き方のまま（`«GL»` のように、囲んで書いてあるもの）
+                        out.append('end ' + (comp_text if comp_text.strip('«»') == tail else tail))
                     elif f['emit'] in ('same', 'fallback'):
                         out.append('end')
                     else:
-                        out += [f"end {f['new']}", f"namespace {f['reopen']}"]
+                        out += [f"end {f['new']}\x00", f"namespace {f['reopen']}\x00"]
+                new_lines = out[mark_end:]
+                if len(new_lines) > 1 and all(re.match(r'^end [^\x00]+$', x) for x in new_lines):
+                    out[mark_end:] = ['end ' + '.'.join(x[len('end '):] for x in reversed(new_lines))]
                 continue
             # 宣言の頭
             h = HEAD.match(line)
@@ -361,10 +389,19 @@ def main():
                     base = len((c['old'] if (c and not root) else '').split('.')) if (c and not root) else 0
                     autos = ['.'.join(olds[:i]) for i in range(max(base + 1, 2), len(olds))]
                     tgt_pre = {'.'.join(tgt.split('.')[:i]) for i in range(1, len(tgt.split('.')))}
+                    if default != tgt and newname.startswith('_root_.'):
+                        tgt_pre = set()             # `_root_.…` の頭は、名前空間を開かない
+                        for q in autos:             # 持ち主の名前空間（まだ宣言が無くても）
+                            x = ns_target(q, mod)
+                            if x not in register:
+                                register.append(x)
                     Enow = emitted()
                     need = []
                     for q in autos:
-                        for x in spread(q, mod):
+                        cand = spread(q, mod)
+                        if default != tgt and newname.startswith('_root_.') and ns_target(q, mod) not in cand:
+                            cand = cand + [ns_target(q, mod)]
+                        for x in cand:
                             if x not in tgt_pre and not (Enow == x or Enow.startswith(x + '.')) and x not in need and x not in head_ns and x != frm:
                                 need.append(x)
                     if need:
@@ -378,17 +415,45 @@ def main():
                     if q in own:
                         return target(q)
                     sp = spread(q, mod)
-                    return ' '.join(sp) if sp else ns_target(q, mod)
-                out.append(tok.sub(sub, line))
+                    if sp:
+                        return ' '.join(sp)
+                    # 見える宣言が無い：古い名前空間が、まだ在る（残る宣言が見える）時だけ、そのまま
+                    return q if any(m_ in vis for ns_, ms in members.get(q, {}).items() if ns_.startswith(frm) for m_ in ms) else '\x01'
+                l2 = tok.sub(sub, line)
+                if not (stay_mods & vis):
+                    l2 = re.sub(r'(?<![' + ID + r'.])' + re.escape(frm) + r'(?![' + ID + r'.])', '\x01', l2)
+                l2 = re.sub(r'\s*\x01', '', l2)
+                if re.match(r'^\s*open(\s+scoped)?\s*(in)?\s*$', l2):
+                    continue                # 開くものが無くなった
+                out.append(l2)
+                continue
+            g_exp = re.match(r'^(\s*export\s+)([' + ID + r'.]+)(\s*\(.*)$', line)
+            if g_exp:
+                # `export X (…)`：`open` と名前空間の両方から同じ名前が見えると、取り違えになるので、完全な名前で
+                c = cur()
+                x = g_exp.group(2)
+                cands = ([c['old'] + '.' + x] if c else []) + [frm + '.' + x, x]
+                q = next((y for y in cands if y in own or y in members), None)
+                if q:
+                    line = g_exp.group(1) + ns_target(q, mod) + g_exp.group(3)
+                out.append(line)
                 continue
             out.append(fix_tokens(line))
+        if register:
+            k = next((i for i, l in enumerate(out) if l.startswith('namespace ')), None)
+            if k is not None:
+                reg = []
+                for q in register:
+                    reg += [f'namespace {q}', f'end {q}']
+                out[k:k] = reg + ['']
         t = '\n'.join(out)
         # 空の区画（開いて、すぐ閉じる）を消す
         prev = None
         while prev != t:
             prev = t
-            t = re.sub(r'^namespace ([^\n]+)\n(?:\s*\n)*end \1\n', '', t, flags=re.M)
-            t = re.sub(r'^end ([^\n]+)\n(?:\s*\n)*namespace \1\n', '', t, flags=re.M)
+            t = re.sub(r'^namespace ([^\n\x00]+)\x00\n(?:\s*\n)*end \1\x00\n', '', t, flags=re.M)
+            t = re.sub(r'^end ([^\n\x00]+)\x00\n(?:\s*\n)*namespace \1\x00\n', '', t, flags=re.M)
+        t = t.replace('\x00', '')
         if t != s:
             n_files += 1
             if not a.dry:

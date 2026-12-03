@@ -1,11 +1,11 @@
 module
 
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
-public import Lib.Adelic.Adeles.AdelicPairSplitCore
-public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
 public import KeyTheorems.PoincareMap.Adelic.Reduction.LatticeCovolumes
-public import Lib.General.Analysis.PackingAndSobolev
-public import New.NumberTheory.General.AdelicMatrices
+public import Foundations.Analysis.General.Analysis.PackingAndSobolev
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicMatrices
 public import KeyTheorems.PoincareMap.Abstract.SubmoduleIndexZeta
 
 /-!
@@ -277,22 +277,25 @@ noncomputable def sublatticeCoordinateChange (hLH : L * H = 1) {V : Submodule E 
   (sublatticeMultiplier hLH V)⁻¹ * GeneralLinearGroup.map (algebraMap E (𝔸f E)) B * w
 
 omit [HasPrimitiveRoot5040 E] in
-/-- Let `E` be a CM field containing a primitive `5040`-th root of unity, and let the finite adelic
-matrix `H` have a left inverse `L`. The columns of `m = sublatticeBasis hLH V` are an `Ô`-basis of
-the adelic points of the subspace `V` that `H` makes integral. Let the matrix `x` over `E` have
-`dim V` columns, all in `V`, with `det xᴴ x ≠ 0`. Then for every invertible finite adelic `w` there
-is an invertible finite adelic `A` with `x w = m A`. -/
+private lemma sublatticeCoordinateChange_val (hLH : L * H = 1) {V : Submodule E (σ → E)}
+    {x : Matrix σ (Fin (finrank E V)) E} (hx : colSpan x ≤ V) (hx_det : (xᴴ * x).det ≠ 0)
+    (w : GL (Fin (finrank E V)) (𝔸f E)) :
+    (sublatticeCoordinateChange hLH hx hx_det w).val =
+      (sublatticeMultiplier hLH V)⁻¹.val *
+        finAdeleMatrix (subspaceBasisCoordinateMatrix x) * w.val := rfl
+
+omit [HasPrimitiveRoot5040 E] in
+/-- The columns of `m = sublatticeBasis hLH V` are a basis of the adelic points of `V` that
+`H` makes integral. If the columns of `x` lie in `V` and `det (xᴴ * x) ≠ 0`, then over the
+finite adeles `x * w = m * sublatticeCoordinateChange hLH hx hx_det w`. -/
 lemma sublatticeCoordinateChange_spec (hLH : L * H = 1) {V : Submodule E (σ → E)}
     {x : Matrix σ (Fin (finrank E V)) E} (hx : colSpan x ≤ V) (hx_det : (xᴴ * x).det ≠ 0)
     (w : GL (Fin (finrank E V)) (𝔸f E)) :
     finAdeleMatrix x * w.val = (sublatticeBasis hLH V) *
       (sublatticeCoordinateChange hLH hx hx_det w).val := by
-  rw [sublatticeBasis_eq]
-  change finAdeleMatrix x * w.val = _ * (_ * finAdeleMatrix (subspaceBasisCoordinateMatrix x) * w.val)
+  rw [sublatticeBasis_eq, sublatticeCoordinateChange_val]
   let b := sublatticeMultiplier hLH V
   let B := finAdeleMatrix (subspaceBasisCoordinateMatrix x)
-  change finAdeleMatrix x * w.val =
-    (finAdeleMatrix (subspaceColumnBasis V) * b.val) * (b⁻¹.val * B * w.val)
   rw [Matrix.mul_assoc, ← Matrix.mul_assoc b.val (b⁻¹.val * B) w.val,
     ← Matrix.mul_assoc b.val b⁻¹.val B, Units.mul_inv, Matrix.one_mul,
     ← Matrix.mul_assoc, ← Matrix.map_mul, subspaceBasisCoordinateMatrix_spec hx]

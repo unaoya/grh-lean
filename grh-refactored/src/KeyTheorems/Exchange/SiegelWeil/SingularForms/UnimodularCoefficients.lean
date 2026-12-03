@@ -1,8 +1,8 @@
 module
 
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.CentreCoefficients
-public import Lib.Weil.DualPairIntegrals.AdaptedSplitting
-public import Lib.Weil.MixedModel.AdelicInvolutions
+public import AutomorphicTheory.Weil.DualPairIntegrals.AdaptedSplitting
+public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 
 /-!
 # Singular forms governed by unimodular coefficients

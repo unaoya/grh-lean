@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.PairLifts.PairLiftGaloisEquivariance
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
-public import Lib.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
+public import Representations.DiscreteSeries.UnitaryLieActions.SchurOrthogonality
 public import New.NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm
 public import New.NumberTheory.Sizes.JetSizeBound
 

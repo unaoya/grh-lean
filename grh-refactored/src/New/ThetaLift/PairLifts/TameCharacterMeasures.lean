@@ -1,7 +1,7 @@
 module
 
 public import New.NumberTheory.Twists.TameCharacters
-public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
+public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
 
 /-! # Integral measures evaluated at tame characters -/
 

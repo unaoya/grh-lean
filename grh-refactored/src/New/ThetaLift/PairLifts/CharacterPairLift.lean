@@ -1,8 +1,8 @@
 module
 
-public import Lib.Weil.CompactLift.DefiniteThetaLift
-public import New.ThetaFunction.SpaceTheta.ResolutionProducts
-public import New.ThetaLift.DescentPair.VectorKernel
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
+public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts
+public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
 
 /-!
 # Pair lift of critical characters

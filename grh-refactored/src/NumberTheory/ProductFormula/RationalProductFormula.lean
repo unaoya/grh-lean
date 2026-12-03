@@ -1,8 +1,8 @@
 module
 
 public import NumberTheory.ProductFormula.PrimePadicIso
-public import Lib.General.NumberTheory.PadicLimitsValuation
-public import Lib.General.NumberTheory.FinitePlaces
+public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
+public import NumberTheory.NumberFields.General.NumberTheory.FinitePlaces
 
 /-!
 # Product formulas for local norm bounds

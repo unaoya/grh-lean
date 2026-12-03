@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.PairLifts.AlgebraicPartIntegrality
 public import New.ThetaLift.PairLifts.PairLiftConjugateNorm
-public import New.JetEstimates.Size
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Size
 
 /-!
 # Jet estimates for the algebraic part

@@ -1,11 +1,11 @@
 module
 
 public import KeyTheorems.HeckeColength.Setting.FrobeniusCycleArithmetic
-public import New.NumberTheory.Polynomials.HomogeneousExponentPacking
-public import New.NumberTheory.Polynomials.LinearSubstitutionDegree
+public import Foundations.PowerSeries.NumberTheory.Polynomials.HomogeneousExponentPacking
+public import Foundations.PowerSeries.NumberTheory.Polynomials.LinearSubstitutionDegree
 public import KeyTheorems.HeckeColength.General.ParahoricCosets
-public import Lib.General.LinearAlgebra.SchurModule.Basic
-public import Lib.General.Groups.BesselGroups
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
 
 /-!
 # Frobenius cycles, the twisted action of GL_k(W), depth and defect

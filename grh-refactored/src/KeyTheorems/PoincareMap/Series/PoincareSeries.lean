@@ -4,8 +4,8 @@ public import KeyTheorems.PoincareMap.Series.SourceFrameCoordinates
 public import KeyTheorems.PoincareMap.RealPlace.LargeFunction
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
-public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
-public import Lib.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import Representations.UnitaryGroups.Weil.Periods.Grading
 
 /-!
 # Poincaré series and the Petersson product

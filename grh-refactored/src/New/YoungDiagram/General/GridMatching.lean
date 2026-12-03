@@ -1,6 +1,6 @@
 module
 
-public import Lib.DiscreteSeries.HarishChandra.Parameters
+public import Representations.DiscreteSeries.HarishChandra.Parameters
 public import New.YoungDiagram.General.GridIndices
 
 /-!

@@ -1,7 +1,7 @@
 module
 
-public import Lib.Adelic.FiniteAdeles.AdditiveCharacter
-public import Lib.Weil.MixedModel.AdelicInvolutions
+public import NumberTheory.NumberFields.Adelic.FiniteAdeles.AdditiveCharacter
+public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 
 /-!
 # Principal ideles and a majorant on the complex torus

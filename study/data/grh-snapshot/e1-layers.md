@@ -3,31 +3,31 @@
 ```mermaid
 flowchart TD
   subgraph L1["一段目：根"]
-    n0["sqrt_weylNormSq_schurJet_le_of_isVacuumCombination<br/>（組み立て）"]
+    n0{{"sqrt_weylNormSq_schurJet_le_of_isVacuumCombination<br/>（組み立て）"}}
     n1{{"sqrt_weylNormSq_le_of_dual<br/>（組合せ）"}}
   end
   subgraph L2["二段目：二つの部品"]
-    n2["hasConjugateGrowth_schurCoeffPoly<br/>（組合せ）"]
+    n2{{"hasConjugateGrowth_schurCoeffPoly<br/>（組合せ）"}}
     n3{{"weylNormSq_schur_le<br/>（組合せ）"}}
-    n4["sqrt_prod_pow_le_exp<br/>（初等的な不等式）"]
-    n5["norm_jet_le_of_isVacuumCombination<br/>（組み立て）"]
+    n4{{"sqrt_prod_pow_le_exp<br/>（初等的な不等式）"}}
+    n5{{"norm_jet_le_of_isVacuumCombination<br/>（組み立て）"}}
     n6{{"pairWeil_apply<br/>（代数）"}}
     n7{{"exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho<br/>（代数）"}}
   end
   subgraph L3["三段目：コーシーの評価"]
-    n8["norm_jet_translate_le<br/>（解析）"]
-    n9["map_jet_eq_integral<br/>（解析）"]
+    n8{{"norm_jet_translate_le<br/>（解析）"}}
+    n9{{"map_jet_eq_integral<br/>（解析）"}}
     n10{{"jet_jetSeries_eq_theta<br/>（解析）"}}
     n11{{"theta_integrated<br/>（解析）"}}
-    n12["norm_integral_normalizedVolume_le<br/>（解析）"]
+    n12{{"norm_integral_normalizedVolume_le<br/>（解析）"}}
   end
   subgraph L4["四段目：ガロア共役と真空の大きさ"]
-    n13["exists_isJetConjugation<br/>（代数）"]
-    n14["exists_isJetConjugate_translates<br/>（代数）"]
+    n13{{"exists_isJetConjugation<br/>（代数）"}}
+    n14{{"exists_isJetConjugate_translates<br/>（代数）"}}
     n15{{"ScalesTranslations.map_omega<br/>（代数）"}}
-    n16["IsJetConjugation.norm_map_intVacuum_le<br/>（代数）"]
-    n17["norm_gal_intVacuum_le<br/>（代数）"]
-    n18["norm_omega_vac_le_packing<br/>（解析）"]
+    n16{{"IsJetConjugation.norm_map_intVacuum_le<br/>（代数）"}}
+    n17{{"norm_gal_intVacuum_le<br/>（代数）"}}
+    n18{{"norm_omega_vac_le_packing<br/>（解析）"}}
   end
   n0 --> n1
   n0 --> n2
@@ -76,27 +76,27 @@ flowchart TD
 
 図：四角が New、六角形が Lib。色は種類（灰：組み立て、赤：代数、青：解析、緑：組合せ、黄：初等的な不等式）。X → Y は、X から、ほかの節点を通らずに Y に届くこと。jet を積分で書く基本の式（`jet_jetSeries_eq_theta`・`theta_integrated`）への辺は三段目からのものだけを描いた（ほかの節点からの辺：`IsJetConjugation.norm_map_intVacuum_le`、`exists_isJetConjugate_translates`、`exists_isJetConjugation`、`norm_gal_intVacuum_le`、`norm_jet_le_of_isVacuumCombination`、`sqrt_weylNormSq_schurJet_le_of_isVacuumCombination`）。
 
-表：Claude の分類と、閉包に入る Lib の宣言の数（機械の判定）。代数＝ `Lib.Shimura`、解析＝ `Lib.General.Measure`・`Lib.General.Analysis`・`Lib.Weil.Fock`・`Lib.Weil.MixedModel`、組合せ＝ `Lib.GLn.SchurModule`。
+表：Claude の分類と、閉包に入る Lib の宣言の数（機械の判定）。代数＝ `Lib.Shimura`、解析＝ `Foundations.Analysis.General.Measure`・`Lib.General.Analysis`・`AutomorphicTheory.Weil.Fock`・`AutomorphicTheory.Weil.MixedModel`、組合せ＝ `AutomorphicTheory.AutomorphicForm.GLn.SchurModule`。
 
 | 層 | 宣言 |  | 場所 | Claude の分類 | 代数（Shimura） | 解析 | 組合せ（シューア加群） | 閉包 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 一段目 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New | JetEstimates.Size.GaloisJetBounds:329 | 組み立て | 86 | 204 | 7 | 3488 |
-| 一段目 | `sqrt_weylNormSq_le_of_dual` | Lib | General.LinearAlgebra.SchurModule.GramMatrix:638 | 組合せ | 0 | 0 | 0 | 132 |
-| 二段目 | `hasConjugateGrowth_schurCoeffPoly` | New | JetEstimates.Size.GaloisJetBounds:290 | 組合せ | 0 | 1 | 7 | 245 |
-| 二段目 | `weylNormSq_schur_le` | Lib | GLn.SchurModule.SchurNorm:205 | 組合せ | 0 | 0 | 7 | 163 |
-| 二段目 | `sqrt_prod_pow_le_exp` | New | JetEstimates.Size.GaloisJetBounds:251 | 初等的な不等式 | 0 | 1 | 0 | 2 |
-| 二段目 | `norm_jet_le_of_isVacuumCombination` | New | JetEstimates.Size.GaloisJetBounds:187 | 組み立て | 86 | 203 | 0 | 3322 |
-| 二段目 | `pairWeil_apply` | Lib | Weil.DualPair.WeilAction:234 | 代数 | 0 | 48 | 0 | 792 |
-| 二段目 | `exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho` | Lib | Weil.Construction.VacuumProjections:129 | 代数 | 0 | 12 | 0 | 281 |
-| 三段目 | `norm_jet_translate_le` | New | JetEstimates.Size.GaloisJetBounds:113 | 解析 | 86 | 202 | 0 | 3300 |
-| 三段目 | `map_jet_eq_integral` | New | JetEstimates.Size.GaloisJetBounds:77 | 解析 | 77 | 104 | 0 | 2366 |
-| 三段目 | `jet_jetSeries_eq_theta` | Lib | Weil.ThetaExpansions.ThetaJets:91 | 解析 | 0 | 73 | 0 | 953 |
-| 三段目 | `theta_integrated` | Lib | Weil.Construction.RealThetaFunctions:79 | 解析 | 0 | 56 | 0 | 934 |
-| 三段目 | `norm_integral_normalizedVolume_le` | New | JetEstimates.Size.GaloisJetBounds:47 | 解析 | 0 | 4 | 0 | 7 |
-| 四段目 | `exists_isJetConjugation` | New | ThetaFunction.GaloisConjugation:12 | 代数 | 86 | 103 | 0 | 2732 |
-| 四段目 | `exists_isJetConjugate_translates` | New | ThetaFunction.Galois.ConjugateTranslates:199 | 代数 | 86 | 103 | 0 | 2725 |
-| 四段目 | `ScalesTranslations.map_omega` | Lib | Weil.DualPair.GaloisLaw:412 | 代数 | 0 | 93 | 0 | 962 |
-| 四段目 | `IsJetConjugation.norm_map_intVacuum_le` | New | ThetaFunction.GaloisConjugation:123 | 代数 | 86 | 198 | 0 | 3244 |
-| 四段目 | `norm_gal_intVacuum_le` | New | ThetaFunction.SpaceTheta.VacuumData:268 | 代数 | 86 | 156 | 0 | 2833 |
-| 四段目 | `norm_omega_vac_le_packing` | New | ThetaFunction.Galois.JetConjugationData:304 | 解析 | 0 | 75 | 0 | 1841 |
+| 一段目 | `sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:329 | 組み立て | 0 | 167 | 7 | 3488 |
+| 一段目 | `sqrt_weylNormSq_le_of_dual` | Lib | Representations.SchurModule.General.LinearAlgebra.SchurModule.GramMatrix:638 | 組合せ | 0 | 0 | 0 | 132 |
+| 二段目 | `hasConjugateGrowth_schurCoeffPoly` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:290 | 組合せ | 0 | 0 | 7 | 245 |
+| 二段目 | `weylNormSq_schur_le` | Lib | AutomorphicTheory.AutomorphicForm.GLn.SchurModule.SchurNorm:205 | 組合せ | 0 | 0 | 7 | 163 |
+| 二段目 | `sqrt_prod_pow_le_exp` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:251 | 初等的な不等式 | 0 | 0 | 0 | 2 |
+| 二段目 | `norm_jet_le_of_isVacuumCombination` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:187 | 組み立て | 0 | 167 | 0 | 3322 |
+| 二段目 | `pairWeil_apply` | Lib | AutomorphicTheory.Weil.DualPair.WeilAction:234 | 代数 | 0 | 48 | 0 | 792 |
+| 二段目 | `exists_isOfFinOrder_finHeisenbergOp_eq_smul_rho` | Lib | AutomorphicTheory.Weil.Construction.VacuumProjections:129 | 代数 | 0 | 12 | 0 | 281 |
+| 三段目 | `norm_jet_translate_le` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:113 | 解析 | 0 | 166 | 0 | 3300 |
+| 三段目 | `map_jet_eq_integral` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:77 | 解析 | 0 | 71 | 0 | 2366 |
+| 三段目 | `jet_jetSeries_eq_theta` | Lib | AutomorphicTheory.ThetaFunction.Weil.ThetaExpansions.ThetaJets:91 | 解析 | 0 | 62 | 0 | 953 |
+| 三段目 | `theta_integrated` | Lib | AutomorphicTheory.Weil.Construction.RealThetaFunctions:79 | 解析 | 0 | 50 | 0 | 934 |
+| 三段目 | `norm_integral_normalizedVolume_le` | Lib | AutomorphicTheory.ThetaFunction.JetEstimates.Size.GaloisJetBounds:47 | 解析 | 0 | 4 | 0 | 7 |
+| 四段目 | `exists_isJetConjugation` | Lib | AutomorphicTheory.ThetaFunction.GaloisConjugation:12 | 代数 | 0 | 70 | 0 | 2732 |
+| 四段目 | `exists_isJetConjugate_translates` | Lib | AutomorphicTheory.ThetaFunction.Galois.ConjugateTranslates:199 | 代数 | 0 | 70 | 0 | 2725 |
+| 四段目 | `ScalesTranslations.map_omega` | Lib | AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw:412 | 代数 | 0 | 81 | 0 | 962 |
+| 四段目 | `IsJetConjugation.norm_map_intVacuum_le` | Lib | AutomorphicTheory.ThetaFunction.GaloisConjugation:123 | 代数 | 0 | 162 | 0 | 3244 |
+| 四段目 | `norm_gal_intVacuum_le` | Lib | AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData:268 | 代数 | 0 | 123 | 0 | 2833 |
+| 四段目 | `norm_omega_vac_le_packing` | Lib | AutomorphicTheory.ThetaFunction.Galois.JetConjugationData:304 | 解析 | 0 | 56 | 0 | 1841 |
 

@@ -1,14 +1,14 @@
 module
 
 public import KeyTheorems.PoincareMap.Data.Box.UnfoldingBox
-public import New.NumberTheory.General.AdelicMatrices
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicMatrices
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
 public import KeyTheorems.PoincareMap.Data.BesselLevelStructure
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
-public import Lib.Shimura.HeckeTower.HeckeData
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
-public import New.NumberTheory.General.AdelicRepresentatives
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # Near terms in the filling theorem: frames, cell ranks, nearness and integrality

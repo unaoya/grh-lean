@@ -1,10 +1,10 @@
 module
 
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
-public import Lib.Weil.MixedModel.AdelicInvolutions
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.Weil.MixedModel.AdelicInvolutions
 public import KeyTheorems.Exchange.SiegelWeil.LineParabolics.LineTerms
 public import KeyTheorems.Exchange.Weil.LineSlices.Slices
-public import Lib.Weil.DualPairIntegrals.MixedModel
+public import AutomorphicTheory.Weil.DualPairIntegrals.MixedModel
 
 /-!
 # Zero terms of the mixed models of the Weil representation at the real places
@@ -41,7 +41,7 @@ Notions from other files:
 
 Source: known. The sources are listed in Lib.Weil.MixedModel.ZeroTerm.
 
-Known; see `Lib.Weil.MixedModel.ZeroTerm` for sources.
+Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
 @[expose] public section

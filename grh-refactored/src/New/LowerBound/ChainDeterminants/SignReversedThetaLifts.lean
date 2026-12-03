@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.OppositeSigns
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.OppositeSigns
 public import New.LowerBound.GridPaths.PathData
 
 /-!

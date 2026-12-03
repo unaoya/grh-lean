@@ -1,7 +1,7 @@
 module
 
 public import New.YoungDiagram.Grids.GridNodes
-public import New.YoungDiagram.General.Arithmetic
+public import Representations.DiscreteSeries.YoungDiagram.General.Arithmetic
 
 /-!
 # Interlacing at the diagonal grid nodes

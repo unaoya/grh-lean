@@ -1,27 +1,27 @@
 module
 
 public import New.NumberTheory.Twists.LiftCharacters
-public import New.NumberTheory.Levels.LevelN.Residues
-public import Lib.Weil.DualPair.LevelModulus
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import New.NumberTheory.Twists.TwistConductorPlaces
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.AutomorphicForm.General.ModulusQuotientValuation
-public import New.AutomorphicForm.General.LocalCongruenceConjugation
+public import AutomorphicTheory.AutomorphicForm.General.ModulusQuotientValuation
+public import AutomorphicTheory.AutomorphicForm.General.LocalCongruenceConjugation
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.Setting.Sizes.ResidueCharacterOrder
 public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import New.NumberTheory.Levels.LevelN.MatrixReduction
-public import Lib.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 

@@ -1,7 +1,7 @@
 module
 
 public import New.Setting.Data
-public import New.ThetaFunction.CMConstants.VacuumCMConstants
+public import AutomorphicTheory.ThetaFunction.CMConstants.VacuumCMConstants
 
 /-!
 # Logarithmic bounds for the sizes of the data

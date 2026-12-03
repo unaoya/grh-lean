@@ -5,7 +5,7 @@
  "G3 ひねりの定理の適用": ["KeyTheorems.GoodTwists.Selmer.ClassSums","KeyTheorems.GoodTwists.Selmer.LValueSystems","KeyTheorems.GoodTwists.Selmer.MainSummands","KeyTheorems.GoodTwists.Selmer.TwistingTheorem"],
  "G4 持ち上げのガロア表現": ["KeyTheorems.GoodTwists.GaloisRepresentations"],
  "G5 p の上の局所の損失": ["KeyTheorems.GoodTwists.LocalLoss"],
- "G6 カップ積の直交（整 p 進ホッジ）": ["KeyTheorems.GoodTwists.Lifting"],
+ "G6 カップ積の直交（整 p 進ホッジ）": ["GaloisRepresentations.PadicHodge.Lifting"],
  "G7 リベの方法（代数）": ["KeyTheorems.GoodTwists.FirstOrder.FittingBlock","KeyTheorems.GoodTwists.FirstOrder.RibetMatrices","KeyTheorems.GoodTwists.FirstOrder.RibetMethod","KeyTheorems.GoodTwists.FirstOrder.RibetLemma"],
  "G8 補助素点のヘッケ環と一次の変形": ["KeyTheorems.GoodTwists.FirstOrder.OnePrime","KeyTheorems.GoodTwists.FirstOrder.TiedTraces","KeyTheorems.GoodTwists.FirstOrder.AuxiliaryPrimeTie"],
  "G9 偶の類と三角の素点": ["KeyTheorems.GoodTwists.FirstOrder.EvenClasses","KeyTheorems.GoodTwists.FirstOrder.KummerMaps","KeyTheorems.GoodTwists.FirstOrder.TrianglePrimes","KeyTheorems.GoodTwists.FirstOrder.TateTwistCocycles"],

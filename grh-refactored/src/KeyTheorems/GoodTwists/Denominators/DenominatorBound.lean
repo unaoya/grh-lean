@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaLift.DescentPair.ProjectionDenominators
+public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
 public import KeyTheorems.GoodTwists.Denominators.RibetOperators
 
 /-!

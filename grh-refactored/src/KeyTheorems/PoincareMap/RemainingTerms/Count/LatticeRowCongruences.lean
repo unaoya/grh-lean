@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.IntegralMatrixColumns
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralMatrixColumns
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.LatticeCosetAverages
 
 /-!

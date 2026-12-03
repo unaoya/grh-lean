@@ -1,6 +1,6 @@
 module
 
-public import Lib.Analytic.EntireLFunction
+public import NumberTheory.ClassField.Analytic.EntireLFunction
 
 /-!
 # Landau's lemma
@@ -9,7 +9,7 @@ This part proves Landau's lemma: the moment generating function of a measure is 
 its abscissa of convergence. It applies the lemma to transforms satisfying `New.IsPolar`. Assume
 a one-sided bound on the error term `E`, and assume that the residues `r x` at real `x > β` have
 non-negative real part. Then the part concludes that there is no pole to the right of `β`.
-Together with `Lib.Analytic.EntireLFunction`, these are the analytic tools for passing from a
+Together with `NumberTheory.ClassField.Analytic.EntireLFunction`, these are the analytic tools for passing from a
 one-sided bound on an error term to the absence of zeros of L-functions.
 
 ## Main definitions and results
@@ -20,7 +20,7 @@ one-sided bound on an error term to the absence of zeros of L-functions.
   for real `x > β`, then `r ρ = 0` for `re ρ > β`.
 
 Notions from other files:
-* `New.IsPolar` (from `Lib.Analytic.EntireLFunction`): `E` is measurable, `|E v| ≤ C e^v` for
+* `New.IsPolar` (from `NumberTheory.ClassField.Analytic.EntireLFunction`): `E` is measurable, `|E v| ≤ C e^v` for
   `v ≥ 0`, and `∫₀^∞ E(v) e^{(1-s)v} dv` continues meromorphically with at most simple poles of
   residue `r ρ` in `re ρ > 0`.
 

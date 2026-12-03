@@ -1,6 +1,6 @@
 module
 
-public import New.LinearAlgebra.Colength
+public import Foundations.LinearAlgebra.Colength
 public import KeyTheorems.HeckeColength.Factorization.EndDeterminants
 public import KeyTheorems.HeckeColength.Factorization.NearInverse
 

@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import Lib.SiegelWeil.RallisInner.Reproduction
+public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
 public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
 public import KeyTheorems.Exchange.DefiniteClassSums
 public import KeyTheorems.Exchange.DefiniteSpace.ClassSumConjugation

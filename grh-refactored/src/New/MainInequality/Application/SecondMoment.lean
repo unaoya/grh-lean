@@ -1,10 +1,10 @@
 module
 
-public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
+public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import New.AutomorphicForm.FormSpaces.GoodFormMultiplicities
 public import New.AutomorphicForm.FormSpaces.PrincipalLevelDimension
-public import Lib.Adelic.TraceFormula.CuspidalComparison
-public import Lib.Adelic.TraceFormula.CuspidalType
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CuspidalComparison
+public import AutomorphicTheory.AutomorphicForm.Adelic.TraceFormula.CuspidalType
 public import New.ThetaLift.SingleLifts.LiftHeckePolynomials
 public import New.BesselPoincare.NearIsometry
 public import New.ThetaLift.SingleLifts.ParamWOrdering

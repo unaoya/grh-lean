@@ -1,7 +1,7 @@
 module
 
-public import New.AutomorphicForm.General.UpOperator
-public import Lib.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.AutomorphicForm.General.UpOperator
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 
 /-!
 # Lift laws for the direct and mirror data and the operator `Up`

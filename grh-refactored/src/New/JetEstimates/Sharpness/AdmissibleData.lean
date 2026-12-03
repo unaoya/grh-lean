@@ -1,6 +1,6 @@
 module
 
-public import New.JetEstimates.Sharpness.BoundAttained
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness.BoundAttained
 public import New.NumberTheory.PrimeSums.NearPairs
 public import New.JetEstimates.Sharpness.LevelFrame
 

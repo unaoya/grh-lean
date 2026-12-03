@@ -1,6 +1,6 @@
 module
 
-public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+public import AutomorphicTheory.ThetaLift.SiegelWeil.Formula.LagrangianZeroTerms
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
 
 /-!

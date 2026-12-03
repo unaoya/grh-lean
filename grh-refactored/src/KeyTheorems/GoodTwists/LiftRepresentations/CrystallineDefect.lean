@@ -45,7 +45,7 @@ case uses the chart together with the count of jumps in the central window.
 Source: new. The bound on the defect of the dual of a summand at a place above p, shown for this
 proof; sources of the inputs are in Lib.PadicHodge.BlochKato.
 
-See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work. See `Lib.PadicHodge.BlochKato` for
+See `KeyTheorems.GoodTwists.Denominators.RibetElement` for related work. See `GaloisRepresentations.PadicHodge.BlochKato` for
 sources.
 -/
 

@@ -1,8 +1,8 @@
 module
 
 public import New.NumberTheory.Twists.LiftCharacters
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
-public import New.NumberTheory.Field.WeilData
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import New.YoungDiagram.Indices.LiftRanks
 
 /-!

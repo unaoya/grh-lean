@@ -1,12 +1,12 @@
 module
 
-public import Lib.Adelic.Adeles.AdelicPairSplit
-public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 public import KeyTheorems.Exchange.DefiniteSpace.CarrierClassSumIntegrals
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import New.ThetaLift.DescentPair.PointForms
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import AutomorphicTheory.ThetaLift.DescentPair.PointForms
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Gluing: residue rings, divided lattices, the congruence group and glued lattices

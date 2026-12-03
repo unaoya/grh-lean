@@ -1,42 +1,42 @@
 {
  "Θ1 曲線のテータの p 進（一変数：フロベニウス合同・指数・Katz の限界）": [
-  "New.ThetaFunction.FormalGroup.FrobeniusCongruence",
-  "New.ThetaFunction.FormalGroup.Exponent",
-  "New.ThetaFunction.FormalGroup.OneCurve"
+  "AutomorphicTheory.ThetaFunction.FormalGroup.FrobeniusCongruence",
+  "AutomorphicTheory.ThetaFunction.FormalGroup.Exponent",
+  "AutomorphicTheory.ThetaFunction.FormalGroup.OneCurve"
  ],
  "Θ2 結合と正規形（𝒪_{ℂ_p} 上の一般の冪級数）": [
-  "New.ThetaFunction.FormalGroup.NormalForm"
+  "AutomorphicTheory.ThetaFunction.FormalGroup.NormalForm"
  ],
  "Θ3 線形形式に沿ったテータの積とその正規形": [
-  "New.ThetaFunction.FormalGroup.Resolution",
-  "New.ThetaFunction.FormalGroup.ThetaProducts",
-  "New.ThetaFunction.FormalGroup.JetRing"
+  "AutomorphicTheory.ThetaFunction.FormalGroup.Resolution",
+  "AutomorphicTheory.ThetaFunction.FormalGroup.ThetaProducts",
+  "AutomorphicTheory.ThetaFunction.FormalGroup.JetRing"
  ],
  "Θ4 テータの積の係数の最小付値（六つの複写）": [
-  "New.ThetaFunction.FormalGroup.LeastValuation",
-  "New.ThetaFunction.FormalGroup.Couplings"
+  "AutomorphicTheory.ThetaFunction.FormalGroup.LeastValuation",
+  "AutomorphicTheory.ThetaFunction.FormalGroup.Couplings"
  ],
  "Θ5 タイトフレーム（円分体 E=K(ζ) の算術。D を取る 9 を含む）": [
-  "New.ThetaFunction.Vacuum.ShortVectors"
+  "AutomorphicTheory.ThetaFunction.Vacuum.ShortVectors"
  ],
  "Θ6 空間のテータ：jet の尺度と、フレームに沿った分解積": [
-  "New.ThetaFunction.Vacuum.TightFrames"
+  "AutomorphicTheory.ThetaFunction.Vacuum.TightFrames"
  ],
  "Θ7 整な真空 θ° と標準データ": [
-  "New.ThetaFunction.Vacuum.IntegralVacuum",
-  "New.ThetaFunction.Vacuum.IntegralVacuumLattice",
-  "New.ThetaFunction.Vacuum.VacuumCombinations",
-  "New.ThetaFunction.Vacuum.StandardDataStability"
+  "AutomorphicTheory.ThetaFunction.Vacuum.IntegralVacuum",
+  "AutomorphicTheory.ThetaFunction.Vacuum.IntegralVacuumLattice",
+  "AutomorphicTheory.ThetaFunction.Vacuum.VacuumCombinations",
+  "AutomorphicTheory.ThetaFunction.Vacuum.StandardDataStability"
  ],
  "Θ8 橋：標準データの jet ＝ 曲線のテータの積 × 整": [
-  "New.ThetaFunction.Vacuum.StandardDataProducts",
-  "New.ThetaFunction.Vacuum.StandardDataNormalForm",
-  "New.ThetaFunction.Vacuum.Scale"
+  "AutomorphicTheory.ThetaFunction.Vacuum.StandardDataProducts",
+  "AutomorphicTheory.ThetaFunction.Vacuum.StandardDataNormalForm",
+  "AutomorphicTheory.ThetaFunction.Vacuum.Scale"
  ],
  "Θ9 jet のガロア共役": [
-  "New.ThetaFunction.Vacuum.GaloisConjugation"
+  "AutomorphicTheory.ThetaFunction.Vacuum.GaloisConjugation"
  ],
  "Θ10 有限アデールの有理代表元（一般）": [
-  "New.ThetaFunction.Vacuum.AdelicRepresentatives"
+  "AutomorphicTheory.ThetaFunction.Vacuum.AdelicRepresentatives"
  ]
 }

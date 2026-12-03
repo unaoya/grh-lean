@@ -19,9 +19,9 @@ from depgraph import base, Graph, md_table  # noqa: E402
 from young_diagram import KEYS  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-GROUPS = [("Lib のガロア表現", ("Lib.GaloisRep",)), ("Lib のガロアコホモロジー", ("Lib.ClassField.GaloisCohomology",)),
-          ("New の合同・セルマー", ("New.Congruences", "New.Selmer")), ("Lib のジーゲル–ヴェイユ", ("Lib.SiegelWeil",)),
-          ("Lib のヘッケの L 関数", ("Lib.ClassField.HeckeL",))]
+GROUPS = [("Lib のガロア表現", ("Lib.GaloisRep",)), ("Lib のガロアコホモロジー", ("NumberTheory.ClassField.GaloisCohomology",)),
+          ("New の合同・セルマー", ("New.Congruences", "New.Selmer")), ("Lib のジーゲル–ヴェイユ", ("AutomorphicTheory.ThetaLift.SiegelWeil",)),
+          ("Lib のヘッケの L 関数", ("NumberTheory.ClassField.HeckeL",))]
 LOWER = {"grh": "New.Data.integral_forms_long_of_targetIndexNorm_le", "grh-compact": "Data.integral_forms_long"}
 CONG = ("New.Congruences", "New.Selmer")
 

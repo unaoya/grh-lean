@@ -1,7 +1,7 @@
 module
 
-public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import KeyTheorems.Exchange.SiegelWeil.Tower.RealConeIntegral
 
 /-!

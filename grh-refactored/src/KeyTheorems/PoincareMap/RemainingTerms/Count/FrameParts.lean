@@ -68,26 +68,23 @@ lemma HasCellRank.sum_norm_sq_sub_mul_inv_lt_one (hγ : S.HasCellRank j γ)
       rw [← Finset.mul_sum, Finset.sum_add_distrib]
       linarith
 
-/-- Let `E` contain a primitive 5040th root of unity, and let `S` have the congruence level
-`M = S.M`. Let `γ` and `γ'` have the same integral matrix `Z = S.frameProducts γ` of products of the
-standard frame with its image, with the leading minor `δ` of order `j`. Let both have the cell rank
-`j`: the flags of the frame and of its image share vectors at all indices from `j` on, up to a
-number of norm one, `δ ≠ 0`, and `S.termDisc`, formed from the last two leading minors of `Z`, is
-nonzero exactly when `j = ϱ + 1`. Let the idele `d` be the number `M δ`. If the coordinates in `X₀`
-of the images of the frame under `γ'` and `γ` (`framePartX₀`) are congruent modulo `d (Λ ∩ X₀)`,
-with `Λ` the lattice of the class `c`, then they differ by `M η Ξ₀`, where the columns of `η` are
-rational vectors of `Λ ∩ X₀` and `Ξ₀` consists of the first `ϱ` rows of `Z`. -/
+/-- The quotient `(M * det Y)⁻¹ • Δ * Y.adjugate`, where `M = S.M`,
+`Δ = framePartX₀ γ' - framePartX₀ γ` and `Y` is the matrix of leading rows of
+`S.frameProducts γ` padded by rows of the identity. -/
 noncomputable def frameDifferenceQuotient (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
     Matrix 𝔰.κ (Fin (𝔰.ϱ + 1)) E :=
   let Y := paddedLeadingRows j (S.frameProducts γ)
   (S.M * Y.det)⁻¹ • (framePartX₀ γ' - framePartX₀ γ) * Y.adjugate
 
-/-- The first columns of the quotient in `HasCellRank.exists_framePartX₀_sub_eq`. -/
+/-- The first `ϱ` columns of `frameDifferenceQuotient`, indexed by `Fin.castSucc`. -/
 noncomputable def frameDifferenceColumns (S : BesselSeriesData E 𝔰) (j : Fin (𝔰.ϱ + 2)) (γ γ' : S.G E) :
     Matrix 𝔰.κ (Fin 𝔰.ϱ) E :=
   (S.frameDifferenceQuotient j γ γ').submatrix id Fin.castSucc
 
-/-- The integrality and factorization in `HasCellRank.exists_framePartX₀_sub_eq`. -/
+/-- For two terms of cell rank `j` with the same integral frame product `Z`, suppose the
+columns of the difference `Δ` of their `X₀` frame coordinates lie in `d • S.classLatticeX₀ c`
+after embedding in the finite adeles, with `d = M * leadingMinor Z j`. Then the columns of `η = S.frameDifferenceColumns j γ γ'` are
+integral in the coordinates `S.classCoordX₀ c`, and `Δ = M • (η * isotropicRows Z)`. -/
 lemma HasCellRank.frameDifferenceColumns_spec {d : (𝔸f E)ˣ} (hγ : S.HasCellRank j γ)
     (hγ' : S.HasCellRank j γ') (hZ : S.frameProducts γ' = S.frameProducts γ)
     (hd : d.val = ((S.M * leadingMinor (S.frameProducts γ) j : E) : 𝔸f E))
@@ -166,6 +163,21 @@ lemma genIndex_algebraMap_le_pow_of_norm_sq_le {x : E} {e : ℕ}
   grw [genIndex_algebraMap, abs_norm_eq_prod_norm_sq, pow_mul, h_place]
   simp
 
+omit [HasPrimitiveRoot5040 E] [S.HasLevelAndSizeBounds] in
+private lemma mul_level_sq_pow_le_of_le_two [S.HasLevelAndSizeBounds] {a : ℝ} (ha : 0 ≤ a)
+    (h_a : a ≤ S.b ^ (270 * 𝔰.n ^ 2)) {r : ℕ} (hr : r ≤ 2) :
+    (S.M : ℝ) ^ 2 * a ^ r ≤ S.b ^ (2 * 𝔰.n ^ 3) := by
+  have h_cube : 300 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
+  have h_exponent_two : 23 * 2 + 270 * 𝔰.n ^ 2 * 2 ≤ 2 * 𝔰.n ^ 3 := by
+    linarith [pow_pos 𝔰.ϱ.succ_pos 2]
+  have h_exponent : 23 * 2 + 270 * 𝔰.n ^ 2 * r ≤ 2 * 𝔰.n ^ 3 :=
+    (Nat.add_le_add_left (Nat.mul_le_mul_left _ hr) _).trans h_exponent_two
+  calc (S.M : ℝ) ^ 2 * a ^ r ≤ (S.b ^ 23) ^ 2 * (S.b ^ (270 * 𝔰.n ^ 2)) ^ r := by
+        grw [M_le_b_pow, h_a]
+      _ ≤ S.b ^ (2 * 𝔰.n ^ 3) := by
+        rw [← pow_mul, ← pow_mul, ← pow_add]
+        exact pow_le_pow_right₀ S.one_le_b h_exponent
+
 omit [HasPrimitiveRoot5040 E] in
 /-- Let `S` be admissible, with size parameter `b = S.b` and `M = S.M`, the product of the two level
 primes. Let `ϱ = 𝔰.ϱ` and `n = 𝔰.n = ϱ + 1`, and let `f` be the number of infinite places. Let `γ`
@@ -176,17 +188,12 @@ absolute value of its norm to `ℚ`, is at most `b ^ (2 n³ f)`. -/
 lemma HasBoxOverlap.genIndex_M_mul_leadingMinor_le {γ : S.G E} (j : Fin (𝔰.ϱ + 2)) (h_near : S.HasBoxOverlap γ) :
     genIndex ((S.M * leadingMinor (S.frameProducts γ) j : E) : 𝔸f E) ≤
       S.b ^ (2 * 𝔰.n ^ 3 * numInfPlaces E) := by
-  have h_exponent : 23 * 2 + 270 * 𝔰.n ^ 2 ≤ 2 * 𝔰.n ^ 3 := by
-    have h_cube : 300 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
-    linarith [pow_pos 𝔰.ϱ.succ_pos 2]
   refine genIndex_algebraMap_le_pow_of_norm_sq_le fun v ↦ ?_
   calc ‖Φ v (S.M * leadingMinor (S.frameProducts γ) j)‖ ^ 2
       = S.M ^ 2 * ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ ^ 2 := by simp [mul_pow]
-    _ ≤ (S.b ^ 23) ^ 2 * S.b ^ (270 * 𝔰.n ^ 2) := by
-        grw [M_le_b_pow, h_near.norm_map_leadingMinor_sq_le]
     _ ≤ S.b ^ (2 * 𝔰.n ^ 3) := by
-        rw [← pow_mul, ← pow_add]
-        exact pow_le_pow_right₀ S.one_le_b h_exponent
+        simpa only [pow_one] using mul_level_sq_pow_le_of_le_two (S := S) (r := 1)
+          (sq_nonneg _) (h_near.norm_map_leadingMinor_sq_le j v) (by decide)
 
 omit [S.HasLevelAndSizeBounds] in
 /-- If `Z` has integral entries, then the modulus `S.frameModulus j Z = M det (Y Yᴴ)` is integral,
@@ -210,18 +217,13 @@ at most `b ^ (2 n³ f)`. -/
 lemma HasBoxOverlap.genIndex_frameModulus_le {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h_near : S.HasBoxOverlap γ) :
     genIndex (S.frameModulus j (S.frameProducts γ) : 𝔸f E) ≤
       S.b ^ (2 * 𝔰.n ^ 3 * numInfPlaces E) := by
-  have h_exponent : 23 * 2 + 270 * 𝔰.n ^ 2 * 2 ≤ 2 * 𝔰.n ^ 3 := by
-    have h_cube : 300 * 𝔰.n ^ 2 ≤ 𝔰.n ^ 3 := S.mul_sq_le_cube (by norm_num)
-    linarith [pow_pos 𝔰.ϱ.succ_pos 2]
   refine genIndex_algebraMap_le_pow_of_norm_sq_le fun v ↦ ?_
-  have hb : 1 ≤ S.b := S.one_le_b
   calc ‖Φ v (S.frameModulus j (S.frameProducts γ))‖ ^ 2
       = (S.M * ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ ^ 2) ^ 2 := by
         simp [frameModulus, sq, mul_assoc]
-    _ ≤ (S.b ^ 23 * S.b ^ (270 * 𝔰.n ^ 2)) ^ 2 := by
-        grw [M_le_b_pow, h_near.norm_map_leadingMinor_sq_le]
     _ ≤ S.b ^ (2 * 𝔰.n ^ 3) := by
-        rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_add]
-        exact pow_le_pow_right₀ hb h_exponent
+        rw [mul_pow]
+        exact mul_level_sq_pow_le_of_le_two (S := S) (sq_nonneg _)
+          (h_near.norm_map_leadingMinor_sq_le j v) le_rfl
 
 end PoincareMap.BesselSeriesData

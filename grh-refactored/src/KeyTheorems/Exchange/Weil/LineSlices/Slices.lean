@@ -1,8 +1,8 @@
 module
 
 public import KeyTheorems.Exchange.SiegelWeil.LineParabolics.LineTerms
-public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
-public import Lib.Weil.MixedModel.FockSections
+public import AutomorphicTheory.Weil.DualPairIntegrals.ThetaIntegrals
+public import AutomorphicTheory.Weil.MixedModel.FockSections
 public import KeyTheorems.Exchange.Weil.TameGaussSum
 
 /-!
@@ -50,7 +50,7 @@ Notions from other files:
 
 Source: known. The sources are listed in Lib.Weil.MixedModel.ZeroTerm.
 
-Known; see `Lib.Weil.MixedModel.ZeroTerm` for sources.
+Known; see `AutomorphicTheory.Weil.MixedModel.ZeroTerm` for sources.
 -/
 
 @[expose] public section

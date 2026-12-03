@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.LinearAlgebra.IntegralMatrixColumns
-public import Lib.General.LinearAlgebra.HermiteAlgorithm
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralMatrixColumns
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermiteAlgorithm
 
 /-!
 # Rows and columns of integral matrices, primitive matrices and the law of partners

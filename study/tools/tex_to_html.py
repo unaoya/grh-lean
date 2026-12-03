@@ -376,12 +376,13 @@ def main():
     # pandoc に渡す：本文で使う簡単なマクロだけ前に置く
     macros = "\n".join(m.group(0) for m in re.finditer(r"^\\newcommand\{\\(interp|Cp|cO)\}.*$", preamble, re.M))
     def box(t):   # \fbox{\parbox{幅}{中身}} を、枠つきの段落にする
+        t = t.replace(r"\mbox{}\par\noindent\fbox", r"\noindent\fbox")   # 見出しの行を詰まらせないための空の箱（PDF 用）
         while True:
             m = re.search(r"\\fbox\{\\parbox\{[^}]*\}\{", t)
             if not m:
                 return t
             inner, j = braced(t, m.end() - 1)
-            inner = re.sub(r"^\s*\\small\s*", "", inner)
+            inner = re.sub(r"^\s*\\small\s*(\\raggedright\s*)?", "", inner)
             t = t[:m.start()] + "\n\nZZNOTEBZZ " + inner + " ZZNOTEEZZ\n\n" + t[j + 1:]
     r = subprocess.run(["pandoc", "-f", "latex", "-t", "html5", "--mathjax", "--wrap=none"],
                        input=macros + "\n\n" + box(pre), capture_output=True, text=True)

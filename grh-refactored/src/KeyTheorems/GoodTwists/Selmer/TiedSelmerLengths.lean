@@ -1,7 +1,7 @@
 module
 
-public import Lib.GaloisRep.Main.SelmerModules
-public import Lib.ClassField.GreenbergWiles.Relations
+public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
+public import GaloisRepresentations.Selmer.ClassField.GreenbergWiles.Relations
 public import KeyTheorems.GoodTwists.Selmer.SelmerData
 
 /-!

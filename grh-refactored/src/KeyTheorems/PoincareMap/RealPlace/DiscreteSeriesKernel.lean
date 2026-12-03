@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bessel.SchurBound
-public import Lib.DiscreteSeries.Character.FormalDegree
+public import Representations.DiscreteSeries.Character.FormalDegree
 public import KeyTheorems.PoincareMap.RealPlace.Average
 
 /-!

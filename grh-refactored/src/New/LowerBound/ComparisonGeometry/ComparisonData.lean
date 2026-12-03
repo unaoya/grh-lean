@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import Lib.Weil.HolomorphicTheta.HolomorphicData
+public import AutomorphicTheory.ThetaLift.Weil.HolomorphicTheta.HolomorphicData
 public import New.YoungDiagram.Indices.LabelsAndIndexTypes
 public import New.AutomorphicForm.Levels.ExchangeModuli
 public import New.NumberTheory.Twists.TwistConductorPlaces
@@ -11,46 +11,46 @@ public import New.AutomorphicForm.Levels.TwistLevels
 public import New.AutomorphicForm.Spaces.GradedLiftSpaces
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.ThetaLift.LowerRow.RowLiftData
-public import Lib.Weil.Seesaw
-public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import New.ThetaFunction.SpaceTheta.VacuumData
+public import AutomorphicTheory.ThetaLift.Weil.Seesaw
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaFunction.SpaceTheta.VacuumData
 public import New.YoungDiagram.Indices.RowIndices
 public import New.ThetaLift.UpperRow.LiftLawsModuloN
-public import New.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
-public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
-public import Lib.GLn.Branching.IntegralMap
-public import Lib.Weil.DualPair.LevelModulus
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import Representations.SchurModule.GLn.Branching.IntegralMap
+public import AutomorphicTheory.Weil.DualPair.LevelModulus
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.Setting.Sizes.ResidueCharacterOrder
 public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
-public import New.ThetaLift.Chains.LiftChains
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import AutomorphicTheory.ThetaLift.Chains.LiftChains
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import New.NumberTheory.Levels.LevelN.MatrixReduction
-public import Lib.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
-public import New.AutomorphicForm.Spaces.GradedLattices
-public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.Weil.DualPair.WeilAction
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
+public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
+public import Representations.UnitaryGroups.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
+public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
+public import AutomorphicTheory.Weil.DualPair.WeilAction
 public import New.YoungDiagram.Grids.Parameters
 
 /-!
@@ -218,6 +218,23 @@ abbrev FirstFactorIndex : Type := (D.RowIndex ⊕ PadIndex j) ⊕ D.FlatIndex
 /-- The signs of the padded space W_j ⊕ I_j⁻ ⊕ I_{3m−j}: those of W_j, then −1 on j indices and +1
 on 2m + (m − j) indices. -/
 abbrev padSigns : D.RowIndex ⊕ PadIndex j → ℤˣ := D.signsW j ⊕ᵥ (-1 ⊕ᵥ 1)
+
+/-- The original signs followed by the negative and positive padding. -/
+lemma padSigns_eq_sum : padSigns j = D.signsW j ⊕ᵥ (-1 ⊕ᵥ 1) :=
+  rfl
+
+/-- An original row keeps its sign. -/
+lemma padSigns_inl (a : D.RowIndex) : padSigns j (.inl a) = D.signsW j a :=
+  rfl
+
+/-- The first padding block has sign `-1`. -/
+lemma padSigns_inr_inl (a : Fin j) : padSigns j (.inr (.inl a)) = -1 :=
+  rfl
+
+/-- The second padding block has sign `1`. -/
+lemma padSigns_inr_inr (a : Fin (2 * D.m + (D.m - j))) :
+    padSigns j (.inr (.inr a)) = 1 :=
+  rfl
 
 /-- The m chosen negative rows of the padded W_j: i < m goes to the i-th index of the padding block
 of size j if i < j, and to `New.Data.rowIndexOfNumber`(k + i − 1) otherwise. -/

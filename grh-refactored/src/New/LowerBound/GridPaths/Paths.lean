@@ -1,6 +1,6 @@
 module
 
-public import Lib.Base -- shake: keep
+public import Foundations.LinearAlgebra.Base -- shake: keep
 
 /-!
 # Monotone paths through two square grids, and their turns

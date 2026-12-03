@@ -1,7 +1,7 @@
 module
 
 public import New.LowerBound.AuxiliaryForms.RationalLineColumns
-public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
 
 /-!
 # Unfolding periods over rational cosets

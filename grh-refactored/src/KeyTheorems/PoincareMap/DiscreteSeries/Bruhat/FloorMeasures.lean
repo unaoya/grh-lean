@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.DiscreteSeries.Bruhat.FloorGroups
-public import Lib.General.Measure.IntegralOperators
+public import Foundations.Analysis.General.Measure.IntegralOperators
 public import KeyTheorems.PoincareMap.General.Measure.QuadricDisintegration
 
 /-!

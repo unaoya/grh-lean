@@ -1,11 +1,11 @@
 module
 
-public import Lib.GaloisRep.Main.SelmerModules
-public import Lib.GaloisRep.Main.LocalConditions
-public import Lib.General.NumberTheory.PadicLimitsValuation
+public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
+public import GaloisRepresentations.PadicHodge.GaloisRep.Main.LocalConditions
+public import NumberTheory.NumberFields.General.NumberTheory.PadicLimitsValuation
 public import New.Setting.Data
 public import KeyTheorems.GoodTwists.Ribet.RelationsGraph
-public import New.ThetaFunction.SpaceTheta.ResolutionProducts -- shake: keep
+public import AutomorphicTheory.ThetaFunction.SpaceTheta.ResolutionProducts -- shake: keep
 
 /-!
 # Crystalline relations and local embeddings
@@ -41,7 +41,7 @@ Notions from other files:
 Source: new. Crystalline relations, summands of a lift and the crystalline colength, defined for
 this proof; sources of the inputs are in Lib.PadicHodge.BlochKato.
 
-See `Lib.PadicHodge.BlochKato` and `Lib.ClassField.Places.LocalFields` for sources.
+See `GaloisRepresentations.PadicHodge.BlochKato` and `NumberTheory.NumberFields.ClassField.Places.LocalFields` for sources.
 -/
 
 @[expose] public section

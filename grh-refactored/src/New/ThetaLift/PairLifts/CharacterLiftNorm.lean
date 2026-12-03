@@ -1,28 +1,28 @@
 module
 
 public meta import Mathlib.Tactic.Eqns
-public import New.ThetaLift.DescentPair.ThetaLift
+public import AutomorphicTheory.ThetaLift.DescentPair.ThetaLift
 public import New.AutomorphicForm.Levels.TwistLevels
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.NumberTheory.Twists.CriticalPairs
 public import New.ThetaLift.PairLifts.CriticalCharacterPairLift
 public import New.ThetaLift.PairLifts.PairLiftLocalFactors
-public import Lib.Weil.CompactLift.DefiniteThetaLift
-public import New.ThetaLift.DescentPair.VectorKernel
-public import New.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.Weil.DualPair.GaloisLaw
-public import New.NumberTheory.Field.CyclotomicFrames
-public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
-public import New.AutomorphicForm.Spaces.GradedLattices
-public import New.ThetaLift.Chains.AdmissibleTranslateCombinations
-public import Lib.Weil.Periods.Grading
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
-public import Lib.Adelic.Unitary.NegativeSignCounts
-public import Lib.ClassField.HeckeCharacter.AlgebraicValues
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Weil.DualPair.WeilAction
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift
+public import AutomorphicTheory.ThetaLift.DescentPair.VectorKernel
+public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.CompatibleDiagramBoxes
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
+public import AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw
+public import AutomorphicTheory.ThetaFunction.NumberTheory.Field.CyclotomicFrames
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
+public import AutomorphicTheory.ThetaLift.Chains.AdmissibleTranslateCombinations
+public import Representations.UnitaryGroups.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
+public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
+public import NumberTheory.ClassField.HeckeCharacter.AlgebraicValues
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.Weil.DualPair.WeilAction
 
 /-!
 # The lift of a character and its squared norm as a Hecke L-value
@@ -72,7 +72,7 @@ Notions from other files:
 Source: variant of known. G. Shimura, On some arithmetic properties of modular forms of one and
 several variables, 1975. The lift here is from the definite line, and its squared norm is expressed
 with the local factors for the chosen level and the tame twist. See
-`Lib.SiegelWeil.RallisInner.SharpData` for the doubling formula used in the proof.
+`AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData` for the doubling formula used in the proof.
 -/
 
 @[expose] public section

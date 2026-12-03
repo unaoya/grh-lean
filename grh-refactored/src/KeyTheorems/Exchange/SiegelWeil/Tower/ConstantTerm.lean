@@ -3,7 +3,7 @@ module
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
 public import KeyTheorems.Exchange.SiegelWeil.LineParabolics.LineTerms
 public import KeyTheorems.Exchange.SiegelWeil.Tower.PrincipalIdeles
-public import Lib.Weil.DualPairIntegrals.ThetaIntegrals
+public import AutomorphicTheory.Weil.DualPairIntegrals.ThetaIntegrals
 
 /-!
 # The constant term of a theta integral, unfolded along isotropic lines

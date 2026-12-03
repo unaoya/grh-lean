@@ -1,10 +1,10 @@
 module
 
-public import Lib.GaloisRep.TaylorWiles
+public import GaloisRepresentations.Selmer.GaloisRep.TaylorWiles
 public import KeyTheorems.GoodTwists.LiftRepresentations.RowsAndColumnsFromLabels
 public import KeyTheorems.GoodTwists.LiftRepresentations.AuxiliaryInertia
-public import New.ThetaLift.DescentPair.ChosenGLRep
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.ChosenGLRep
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Base data whose forms contain those with given labels in a lift setting

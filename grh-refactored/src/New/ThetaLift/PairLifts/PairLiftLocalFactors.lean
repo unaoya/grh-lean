@@ -1,8 +1,8 @@
 module
 
 public import New.ThetaLift.PairLifts.CharacterPairLift
-public import New.ThetaLift.DescentPair.ThetaLift
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.ThetaLift.DescentPair.ThetaLift
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 
 /-!
 # Local factors in the norm of the character pair lift

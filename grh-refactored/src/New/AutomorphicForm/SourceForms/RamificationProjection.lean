@@ -1,15 +1,15 @@
 module
 
 public import New.NumberTheory.Sizes.LevelPrimes
-public import New.AutomorphicForm.General.CentralTranslation
-public import New.AutomorphicForm.General.CyclicAverages
-public import New.AutomorphicForm.General.LocalScalingUnits
-public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import AutomorphicTheory.AutomorphicForm.General.CentralTranslation
+public import AutomorphicTheory.AutomorphicForm.General.CyclicAverages
+public import AutomorphicTheory.AutomorphicForm.General.LocalScalingUnits
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.AutomorphicForm.Levels.SourceForms
-public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.AutomorphicForm.Levels.SourceLevelMembership
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 

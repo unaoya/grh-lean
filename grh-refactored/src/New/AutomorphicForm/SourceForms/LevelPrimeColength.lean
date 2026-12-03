@@ -1,9 +1,9 @@
 module
 
-public import Lib.GLn.Dual
+public import AutomorphicTheory.AutomorphicForm.GLn.Dual
 public import New.YoungDiagram.Weights.SourceDiagramBoxes
-public import New.LinearAlgebra.Colength
-public import New.NumberTheory.Field.WeilData
+public import Foundations.LinearAlgebra.Colength
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import New.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import New.NumberTheory.Field.PrimeDecomposition
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimeDecomposition
 public import New.Setting.Data
 
 /-!

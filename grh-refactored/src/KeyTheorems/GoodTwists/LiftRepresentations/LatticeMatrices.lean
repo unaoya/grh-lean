@@ -1,6 +1,6 @@
 module
 
-public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import GaloisRepresentations.Selmer.GaloisRep.Pseudocharacter.SemisimpleRepresentations
 
 /-!
 # Matrices of a lattice in a Galois representation

@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.GoodTwists.Denominators.DiagonalOperators
-public import Lib.LocalGL.SphericalChainLemma
+public import AutomorphicTheory.AutomorphicForm.LocalGL.SphericalChainLemma
 public import KeyTheorems.GoodTwists.LiftRepresentations.SelmerHypotheses
 
 /-!

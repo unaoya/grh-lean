@@ -6,7 +6,7 @@
  "T5 定値の核の正規化と大きさ": ["New.ThetaLift.Norms.DefiniteKernelScale","New.ThetaLift.Norms.DefiniteKernelSize","New.ThetaLift.PairLifts.StandardKernelTranslation"],
  "T6 核のゲージと共役の伸び": ["New.ThetaLift.Chain.KernelGauge","New.ThetaLift.Chain.SchurJetGauge","New.ThetaLift.Chain.KernelConjugateGrowth"],
  "T7 一般の鎖と平行移動の許容結合": ["New.ThetaLift.LiftChains","New.ThetaLift.AdmissibleTranslateCombinations","New.ThetaLift.VacuumDatumCombinations"],
- "T8 辺の対の評価（シーソーの局所）": ["New.ThetaLift.EdgePairs"],
+ "T8 辺の対の評価（シーソーの局所）": ["AutomorphicTheory.ThetaLift.EdgePairs"],
  "T9 上の列の持ち上げ X_j（D）": ["New.ThetaLift.ColumnLiftData","New.ThetaLift.ChainDatumExpansion","New.ThetaLift.TranslationSupport","New.ThetaLift.FinalRestriction","New.ThetaLift.RamifiedLiftVanishing","New.ThetaLift.RankTwistSpaceCharacter"],
  "T10 上の列の p 進と大きさ（レベルの素数、ヘッケの移し）": ["New.ThetaLift.Chain.LiftsAtLevelPrime","New.ThetaLift.Chain.HeckeTransfer","New.ThetaLift.Chain.ChainValuation","New.ThetaLift.Chain.ChainConjugateNorm","New.ThetaLift.LiftLawsModuloN"],
  "T11 下の列の持ち上げ Y_j（D）": ["New.ThetaLift.RowLiftData","New.ThetaLift.RowChain","New.ThetaLift.Chain.RowChainLift","New.ThetaLift.TargetLattice","New.ThetaLift.GoodProjectionLifts","New.ThetaLift.SecondMoment"],

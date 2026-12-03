@@ -5,23 +5,23 @@ public import New.YoungDiagram.Grids.DescentCentres
 public import New.YoungDiagram.Sizes.SourceColumnBounds
 public import New.YoungDiagram.Indices.IndexCounts
 public import KeyTheorems.PoincareMap.Data.BesselLocalBounds
-public import Lib.DiscreteSeries.Character.FormalDegree -- shake: keep
+public import Representations.DiscreteSeries.Character.FormalDegree -- shake: keep
 public import New.YoungDiagram.Grids.SteepNumbering
 public import New.YoungDiagram.Indices.RowIndices
-public import New.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.AutomorphicForm.Levels.SourceLevel
-public import New.NumberTheory.Levels.LevelN.ScalarFinAtPlace
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.ScalarFinAtPlace
 public import New.ThetaLift.UpperRow.ColumnLiftData
 public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import New.NumberTheory.Levels.LevelN.MatrixReduction
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
 public import New.YoungDiagram.Weights.Weights
-public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
-public import New.AutomorphicForm.Spaces.GradedLattices
-public import Lib.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
+public import Representations.UnitaryGroups.Weil.Periods.Grading
 public import New.YoungDiagram.Grids.Parameters
 public import KeyTheorems.PoincareMap.RealPlace.CutTailBound
 public import KeyTheorems.PoincareMap.RealPlace.SchurBound

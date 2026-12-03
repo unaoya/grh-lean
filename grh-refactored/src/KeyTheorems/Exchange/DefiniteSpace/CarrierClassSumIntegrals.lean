@@ -1,7 +1,7 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.LevelForms
-public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.LevelForms
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import KeyTheorems.Exchange.MatchedFunctions.MatchingPartners
 public import KeyTheorems.Exchange.DefiniteSpace.ModifiedKernelDecay
 

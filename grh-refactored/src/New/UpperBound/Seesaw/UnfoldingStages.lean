@@ -2,13 +2,13 @@ module
 
 public import New.NumberTheory.Sizes.LevelPrimes
 public import New.NumberTheory.Levels.LevelN.Idele
-public import Lib.Weil.Periods.Unfolding
-public import New.ThetaLift.EdgePairs.ZeroTermLatticeMaps
+public import AutomorphicTheory.ThetaLift.Weil.Periods.Unfolding
+public import AutomorphicTheory.ThetaLift.EdgePairs.ZeroTermLatticeMaps
 public import New.UpperBound.Seesaw.Sandwich
 public import New.ThetaLift.LowerRow.RowChain
 public import New.ThetaLift.UpperRow.RamifiedLiftVanishing
-public import New.ThetaLift.EdgePairs.CompositeThetaIntegral
-public import New.ThetaLift.EdgePairs.BesselConstantTerms
+public import AutomorphicTheory.ThetaLift.EdgePairs.CompositeThetaIntegral
+public import AutomorphicTheory.ThetaLift.EdgePairs.BesselConstantTerms
 public import New.UpperBound.Seesaw.EdgePairEvaluation
 
 public import New.UpperBound.Seesaw.UnfoldingStageEvaluation

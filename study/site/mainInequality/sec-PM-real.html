@@ -72,7 +72,7 @@
 <p><strong>離散系列の側の二つの出口</strong>（主張だけ読んだ）。</p>
 <div class="env thm" data-num="5.9.5" id="thm:PM-stationary"><p class="env-head"><span class="env-name">定理 5.9.5</span><span class="env-title">（停留点での周期の下界）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/StationaryPeriod.lean#L811"><code>DiscreteSeries.IsSteep.stationaryPeriodPoint_spec</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/StationaryPeriod.lean#L811"><span class="src">New/DiscreteSeries/StationaryPeriod.lean:811</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/DiscreteSeries/StationaryPeriod.lean#L811"><code>DiscreteSeries.IsSteep.stationaryPeriodPoint_spec</code></a><br>Lean の場所：<span class="src">Representations/DiscreteSeries/StationaryPeriod.lean:811</span></p>
 <p><span class="math inline">\(l\)</span> が <span class="math inline">\(U(\varepsilon)\)</span> の、<span class="math inline">\((X, M&#39;, B)\)</span> について急な（<code>IsSteep</code>）パラメータとし、<span class="math inline">\(-l&#39;\)</span> が <span class="math inline">\(U(\varepsilon \oplus 1)\)</span> の、<span class="math inline">\((X, M&#39; + 1, B)\)</span> について急なパラメータとする（<span class="math inline">\(M&#39;\)</span> は偶数、<span class="math inline">\(B \ge 1\)</span>）。次も仮定する。</p>
 <ul>
 <li><p>二つとも、間隔 <span class="math inline">\(h\)</span> が大きい（<code>HasLargeGap h</code>）。</p></li>
@@ -84,7 +84,7 @@
 </div>
 <div class="env thm" data-num="5.9.6" id="thm:PM-laplace"><p class="env-head"><span class="env-name">定理 5.9.6</span><span class="env-title">（ラプラスの方法）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/LaplaceMethod.lean#L521"><code>DiscreteSeries.IsLaplaceDatum.laplace_method</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/LaplaceMethod.lean#L521"><span class="src">New/DiscreteSeries/LaplaceMethod.lean:521</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/DiscreteSeries/LaplaceMethod.lean#L521"><code>DiscreteSeries.IsLaplaceDatum.laplace_method</code></a><br>Lean の場所：<span class="src">Representations/DiscreteSeries/LaplaceMethod.lean:521</span></p>
 <p><span class="math inline">\(j : S&#39; \to U(\varepsilon)\times U(\eta)\)</span> と <span class="math inline">\(\varphi\)</span> がラプラスのデータ（<code>IsLaplaceDatum</code>）で、パラメータの大きさについての上と同じ型の仮定を満たすとする。このとき、被積分関数 <span class="math inline">\(\theta\)</span> は可積分で、次が成り立つ。 <span class="math display">\[\nu&#39;\{s : \|j(s)_1\| \le \beta + 1,\ \|j(s)_2\| \le \beta + 1\} \le \beta^{20(\#n + \#m)^2}\Bigl\|\int\theta\,d\nu&#39;\Bigr\| .\]</span></p>
 </div>
 <p><strong>ほかの段が使う欄</strong>（ファイル単位の検索による。宣言の単位では確かめていない）。</p>
@@ -132,7 +132,7 @@
 
 <ul>
 <li><p>ほかの段は、ベッセル関数を、欄（<span class="math inline">\(L^2\)</span> のノルム、切り取りの誤差 <span class="math inline">\(b^{-2r^3f}\)</span>、シューアの評価、局所の評価）としてだけ使う。離散系列の表現論は、データの側でベッセル系を作るときにだけ要る。</p></li>
-<li><p>既知の理論との関係（Lean の注釈による。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/DiscreteSeries/LaplaceMethod.lean"><span class="src">New/DiscreteSeries/LaplaceMethod.lean</span></a>）。係数の積分公式、周期の非消滅、固定した階数での漸近は既知である（Nelson–Venkatesh 2021、H. He 2017、B. Sun 2007）。ここで示す形（単位元の近くで、係数が位相と <span class="math inline">\([0, 1]\)</span> に近い数の積になり、損失が重さの冪で済む）は New。</p></li>
+<li><p>既知の理論との関係（Lean の注釈による。<span class="src">New/DiscreteSeries/LaplaceMethod.lean</span>）。係数の積分公式、周期の非消滅、固定した階数での漸近は既知である（Nelson–Venkatesh 2021、H. He 2017、B. Sun 2007）。ここで示す形（単位元の近くで、係数が位相と <span class="math inline">\([0, 1]\)</span> に近い数の積になり、損失が重さの冪で済む）は New。</p></li>
 </ul>
 </div>
 

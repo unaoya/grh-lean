@@ -4,7 +4,7 @@ public import New.AutomorphicForm.SourceForms.RamificationDimensions
 public import New.LowerBound.TheoremC
 public import New.MainInequality.Application.PoincareSpanningInputs
 public import New.MainInequality.Application.SecondMoment
-public import New.LinearAlgebra.TheoremB
+public import Foundations.LinearAlgebra.TheoremB
 public import New.BesselPoincare.NearIsometry
 public import New.AutomorphicForm.FormSpaces.GoodLevelDimension
 public import New.UpperBound.TheoremASpanning

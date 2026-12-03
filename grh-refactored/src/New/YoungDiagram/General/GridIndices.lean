@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.General.BlockIndex
+public import Representations.DiscreteSeries.YoungDiagram.General.BlockIndex
 
 /-!
 # Basis indices of grid nodes

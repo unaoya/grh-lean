@@ -1,44 +1,34 @@
 ## grh-snapshot：テータ持ち上げの位置
 
-中心（Lib）：`Kernel`（Lib.Weil.CompactLift.ThetaKernelDefs:116）、`Kernel.lift`（Lib.Weil.CompactLift.ThetaKernelDefs:174）、`thetaKernel`（Lib.Weil.CompactLift.ThetaKernelDefs:356）。
-一般論：Lib のフォルダ `Lib.Weil.CompactLift`（宣言 35、モジュール 2）。
+中心（Lib）：`Kernel`（AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:116）、`Kernel.lift`（AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:174）、`thetaKernel`（AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs:356）。
+一般論：Lib のフォルダ `AutomorphicTheory.ThetaLift.Weil.CompactLift`（宣言 35、モジュール 2）。
 
 - `Kernel`：An abstract theta kernel with data in S.
 - `Kernel.lift`：The theta lift with datum Φ.
 - `thetaKernel`：The theta kernel of the definite pair `stdSpace E n`, `stdSpace E n'`, for characters `a`, `b` of weights `ea`, `eb` and a subgroup `K` of the finite points.
 
-### 1. 中心を直接使う New の宣言：59（主張・型に出る 40、中身だけ 19）
+### 1. 中心を直接使う New の宣言：37（主張・型に出る 18、中身だけ 19）
 
 | フォルダ | 主張・型に出る | 中身だけ |
 |---|---:|---:|
 | `ThetaLift.UpperRow` | 9 | 7 |
-| `ThetaLift.Chains` | 14 | 0 |
 | `UpperBound.Divisibility` | 5 | 7 |
-| `ThetaLift.Kernels` | 8 | 0 |
 | `UpperBound.Seesaw` | 1 | 3 |
 | `LowerBound.AuxiliaryForms` | 1 | 1 |
 | `ThetaLift.PairLifts` | 1 | 1 |
 | `UpperBound.SpanningSignatures` | 1 | 0 |
 
-中心を使う New の定義（13。New の中で持ち上げを作る所）：
+中心を使う New の定義（5。New の中で持ち上げを作る所）：
 
 | 定義 | 場所 | docstring の最初の文 |
 |---|---:|---:|
 | `lastPathKernel` | LowerBound.AuxiliaryForms.LastPathData:669 | The theta kernel of the edge from `(z, j, m)` to `(z, j + 1, m)`, for the characters `gridChar` at the two ends and the level at `(z, j, m)`. |
-| `IsJointlyInvariant` | ThetaLift.Chains.LiftChains:170 | Joint invariance: the tensor ∑_{x∈s} L_x ⊗ Φ_{x,m−1} ⊗ ⋯ ⊗ Φ_{x,0} is unchanged by the joint action of every tuple a with a_j ∈ K_j and a_j = 1 for j ≥ m, as tested against all linear maps β from S_{m−1} ⊗ ⋯ ⊗ S_0 to the Weyl module `WeylIn |
-| `chain` | ThetaLift.Chains.LiftChains:55 | The chain of `j` lifts is `L_{j-1} ∘ ⋯ ∘ L₀`, with `L_i = (k i).lift (Φ i)`. |
-| `doubleLiftChain` | ThetaLift.Chains.LiftChains:144 | The chain of `p` pairs is `B_{p-1} ∘ ⋯ ∘ B₀`, with `B_i = liftInPairs (fun j ↦ (k j).lift) i (Φ i)`. |
-| `kernelProduct` | ThetaLift.Chains.LiftChains:190 | The product of the first `m` kernels, applied to the value of `φ` at `g 0`. |
-| `tensorChainEvaluation` | ThetaLift.Chains.LiftChains:157 | Fix `φ` and `g`. |
-| `twoKernelAction` | ThetaLift.Chains.LiftChains:150 | For a_j in `Gf E (n j)`, the operator ω(a_{2i}, a_{2i+1}) ⊗ ω(a_{2i+1}, a_{2i+2}) on the space S_{2i} ⊗ S_{2i+1}. |
-| `Kernel.conjGrowth` | ThetaLift.Kernels.KernelConjugateGrowth:23 | Data whose jet maps after all Weil translates multiply the conjugated Gram norm by at most `c`. |
-| `Kernel.raises` | ThetaLift.Kernels.KernelGauge:30 | The data `Φ` whose kernel multiplies the `p`-adic gauge by at most `c`: for all `g`, `h` and `ξ`, the gauge at `h * d'` of `jetMap (ω (g, h) Φ) ξ` is at most `max c 0` times the gauge at `g * d` of `ξ`. |
 | `LValueData.liftKernel` | ThetaLift.PairLifts.CharacterPairLift:127 | The theta kernel `New.thetaKernel` between the standard spaces of ranks `1` and `card n`, for the weight and the characters of `X`, with derivatives scaled by `1`. |
 | `chainOfTensor` | ThetaLift.UpperRow.ColumnLiftData:351 | The composite of the `ϱ + 1` double lifts of a form on `X_0`, as a linear map on the tensor of their data. |
 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | The theta kernel of lift j + 1, for a character ϑ of U(1)(𝔸) of weight 0 with given tame part (`New.Data.TameChar`). |
 | `liftAtN` | ThetaLift.UpperRow.LiftsAtLevelPrime:68 | The lift from `X_j` to `X_{j+1}` by `v` with the function `Ψ` at `Σ_N`, written in bases of `L_j` and `L_{j+1}`, as a linear map in `Ψ`. |
 
-### 2. 中心に依存する New の宣言（推移的）：263（New 全体 6232 の 4%）
+### 2. 中心に依存する New の宣言（推移的）：241（New 全体 3735 の 6%）
 
 | フォルダ（New） | 中心に依存 | フォルダの宣言 | 割合 |
 |---|---:|---:|---:|
@@ -48,9 +38,7 @@
 | `LowerBound.AuxiliaryForms` | 24 | 363 | 7% |
 | `LowerBound.HeckeValues` | 23 | 69 | 33% |
 | `LowerBound.RegularFamily` | 19 | 188 | 10% |
-| `ThetaLift.Chains` | 14 | 86 | 16% |
 | `UpperBound.Seesaw` | 11 | 105 | 10% |
-| `ThetaLift.Kernels` | 8 | 34 | 24% |
 | `Main` | 5 | 5 | 100% |
 | `UpperBound.Size` | 4 | 18 | 22% |
 | `OneSidedBound` | 4 | 9 | 44% |
@@ -71,13 +59,13 @@
 | 持ち上げ | 宣言 | 場所 | 直接使う New | 推移的に依存する New | 依存する主な部品 |
 |---|---:|---:|---:|---:|---:|
 | 上界の鎖の核 | `liftKernel` | ThetaLift.UpperRow.ColumnLiftData:204 | 58 | 102 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
-| 鎖 | `chain` | ThetaLift.Chains.LiftChains:55 | 20 | 69 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
-| 核の積 | `kernelProduct` | ThetaLift.Chains.LiftChains:190 | 8 | 47 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 鎖 | `chain` | AutomorphicTheory.ThetaLift.Chains.LiftChains:55 | 16 | 65 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
+| 核の積 | `kernelProduct` | AutomorphicTheory.ThetaLift.Chains.LiftChains:190 | 4 | 43 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、下界 C、主不等式 |
 | 合成持ち上げ | `compositeLift` | ThetaLift.UpperRow.ColumnLiftData:358 | 11 | 27 | 合成持ち上げの整除性、合成持ち上げの大きさ、A(a)、A(b)、主不等式 |
 | 下の鎖 | `lowerChain` | ThetaLift.LowerRow.RowChain:162 | 25 | 61 | A(a)、A(b)、下界 C、主不等式 |
 | ② の階数 1 の核 | `LValueData.liftKernel` | ThetaLift.PairLifts.CharacterPairLift:127 | 2 | 114 | ② 大きさ＝L 値、下界 C、主不等式 |
 | ② の持ち上げ | `LValueData.pairLift` | ThetaLift.PairLifts.CharacterPairLift:195 | 39 | 99 | ② 大きさ＝L 値、下界 C、主不等式 |
-| 行列式の側の持ち上げ | `DescentPair.thetaLift` | ThetaLift.DescentPair.ThetaLift:121 | 20 | 129 | ② 大きさ＝L 値、下界 C、主不等式 |
+| 行列式の側の持ち上げ | `DescentPair.thetaLift` | AutomorphicTheory.ThetaLift.DescentPair.ThetaLift:121 | 13 | 120 | ② 大きさ＝L 値、下界 C、主不等式 |
 
 ### 4. 証明の主な部品は中心と一般論に依存するか
 
@@ -98,7 +86,7 @@
 | 下界 C | `integral_forms_long_of_targetIndexNorm_le` | ○ | 30 |
 | 主不等式 | `star_inequality` | ○ | 34 |
 
-### 5. jet の核の持ち上げが本物のテータ持ち上げを計算すること（`isThetaLift_thetaKernel`、Lib.Weil.CompactLift.DefiniteThetaLift:356）
+### 5. jet の核の持ち上げが本物のテータ持ち上げを計算すること（`isThetaLift_thetaKernel`、AutomorphicTheory.ThetaLift.Weil.CompactLift.DefiniteThetaLift:356）
 
 Let `(κ, e)` go up from rank `n > 0` to rank `n' > 0` along `eb`, let `a o n` and `a o n'` be characters at the ranks `n` and `n'` of weights `ea` and `eb` (with residue-field characters `ψ o`, `ψ' o` at the finite places), let `c ≠ 0` and 
 

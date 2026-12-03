@@ -51,6 +51,17 @@ lemma IsNearPairOverAgreeingBlock.pairDiscriminant_sq_le {E : Type} [Field E] [C
   simpa only [ite_self, Nat.cast_one, mul_one] using
     BesselSeriesData.pairDiscriminant_sq_le h_agrees (one_le_frameIntersectionPlaceNormProd s) h_over h_over' h_cell h_cell'
 
+private lemma pow_mul_le_of_sq_le_inv_pow_mul {a d B : ℝ} (ha : 0 < a) (hB : 0 ≤ B)
+    {m : ℕ} (h_sq : d ^ 2 ≤ a⁻¹ ^ (2 * m) * (B * B)) : a ^ m * d ≤ B := by
+  refine le_of_sq_le_sq ?_ hB
+  calc (a ^ m * d) ^ 2 = d ^ 2 * (a ^ m) ^ 2 := by ring
+    _ = d ^ 2 * a ^ (2 * m) := by rw [← pow_mul, Nat.mul_comm m 2]
+    _ ≤ (a⁻¹ ^ (2 * m) * (B * B)) * a ^ (2 * m) :=
+      mul_le_mul_of_nonneg_right h_sq (by positivity)
+    _ = B ^ 2 := by
+      rw [inv_pow]
+      field_simp
+
 /-- Let `S` be data of the filling theorem that satisfy the standing hypotheses `S.HasLevelAndSizeBounds`.
 Let `(γ, γ')` be a near pair over the classes `c`, `c'`. Its common lattice has corank at most `n³`
 and discriminant at most `S.discriminantBound = b ^ (n³ f)`. -/
@@ -82,16 +93,14 @@ lemma IsNearPairOverAgreeingBlock.corank_le_and_pairDiscriminant_le {E : Type} [
       2 * S.b ^ 18 ≤ S.b ^ 19 := by grw [hb₂, ← pow_succ']
       _ ≤ (S.M : ℝ) := S.le_M
   have h_pow_mul_disc_le : S.b ^ (18 * i * numInfPlaces E) * d ≤ S.discriminantBound := by
-    refine le_of_sq_le_sq ?_ h_bound
-    calc
-      _ = d ^ 2 * (S.b ^ 18) ^ (2 * i * numInfPlaces E) := by ring
-      _ ≤ (S.b ^ 18)⁻¹ ^ (2 * i * numInfPlaces E) * (S.discriminantBound * S.discriminantBound) *
-          (S.b ^ 18) ^ (2 * i * numInfPlaces E) := by
-        grw [h_gain, h_near.congruenceScaledGauge_le h_over h_cell,
-          h_near'.congruenceScaledGauge_le h_over' h_cell', h_ratio]
-      _ = S.discriminantBound ^ 2 := by
-        rw [inv_pow]
-        field_simp
+    have h_sq :
+        d ^ 2 ≤ (S.b ^ 18)⁻¹ ^ (2 * (i * numInfPlaces E)) *
+          (S.discriminantBound * S.discriminantBound) := by
+      rw [← Nat.mul_assoc]
+      grw [h_gain, h_near.congruenceScaledGauge_le h_over h_cell,
+        h_near'.congruenceScaledGauge_le h_over' h_cell', h_ratio]
+    simpa only [← pow_mul, ← Nat.mul_assoc] using
+      pow_mul_le_of_sq_le_inv_pow_mul (by positivity) h_bound h_sq
   refine ⟨?_,
     (le_mul_of_one_le_left (by positivity) (one_le_pow₀ S.one_le_b)).trans h_pow_mul_disc_le⟩
   have h_exp : 18 * i * numInfPlaces E ≤ 𝔰.n ^ 3 * numInfPlaces E :=

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Adeles.AdelicPairSplitCore
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplitCore
 public import KeyTheorems.PoincareMap.RemainingTerms.Count.FramesOverLattice
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 

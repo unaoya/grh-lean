@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelData
-public import Lib.Adelic.Adeles.AdelicPairSplit
+public import NumberTheory.NumberFields.Adelic.Adeles.AdelicPairSplit
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.BesselVector
 
 /-!

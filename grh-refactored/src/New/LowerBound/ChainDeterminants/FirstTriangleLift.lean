@@ -2,8 +2,8 @@ module
 
 public import New.YoungDiagram.Grids.CornerCounts
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import New.AutomorphicForm.General.StandardLevelBlocks
-public import Lib.SiegelWeil.RallisInner.SharpData
+public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
+public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.SharpData
 public import New.LowerBound.ChainDeterminants.SignReversedThetaLifts
 
 /-!

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.Reduction.DefiniteClassSums -- shake: keep
+public import Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums -- shake: keep
 public import KeyTheorems.PoincareMap.RealPlace.Basic.BesselBasic
 
 /-!

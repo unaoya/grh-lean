@@ -3,8 +3,8 @@ module
 public import New.AutomorphicForm.Spaces.Forms
 public import New.ThetaLift.UpperRow.ColumnLiftData
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import Lib.Adelic.AutomorphicForms.BlockPeriods
-public import Lib.Weil.Periods.Grading
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BlockPeriods
+public import Representations.UnitaryGroups.Weil.Periods.Grading
 
 /-!
 # Restriction at the end of the columns of lifts

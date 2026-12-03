@@ -1,7 +1,7 @@
 module
 
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
-public import New.ThetaLift.EdgePairs.Evaluation
+public import AutomorphicTheory.ThetaLift.EdgePairs.Evaluation
 public import New.ThetaLift.LowerRow.RowLiftData
 public import New.ThetaLift.UpperRow.ColumnLiftData
 

@@ -1,12 +1,12 @@
 module
 
-public import Lib.Adelic.Adeles.ComplexUnitarySigmaCompact
-public import Lib.Adelic.QuotientMeasure.MovingTheQuotient
+public import NumberTheory.NumberFields.Adelic.Adeles.ComplexUnitarySigmaCompact
+public import Foundations.Analysis.Adelic.QuotientMeasure.MovingTheQuotient
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
-public import Lib.Weil.Periods.RealAndFinitePoints
+public import Representations.UnitaryGroups.Weil.Periods.RealAndFinitePoints
 public import KeyTheorems.PoincareMap.Series.BesselFormula
-public import New.AutomorphicForm.General.LevelTrace
-public import New.NumberTheory.General.AdelicRepresentatives
+public import AutomorphicTheory.AutomorphicForm.General.LevelTrace
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # The Poincaré map as a Poincaré series of the Bessel function

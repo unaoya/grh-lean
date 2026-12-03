@@ -1,8 +1,8 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.BlockPeriods
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.BlockPeriods
 public import New.LowerBound.AuxiliaryForms.GridFirstColumns
-public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
+public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 
 /-!
 # Interlacing weights and the last path datum

@@ -1,7 +1,7 @@
 module
 
-public import New.NumberTheory.General.IntegralMatrixScaling
-public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
+public import NumberTheory.NumberFields.NumberTheory.General.IntegralMatrixScaling
+public import Foundations.Analysis.Adelic.QuotientMeasure.UnfoldingInStages
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.AmplitudeSums
 
 /-!

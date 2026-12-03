@@ -1,10 +1,10 @@
 module
 
-public import Lib.General.Groups.CharacterTheory
+public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteShells
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingLevelComparison
 public import KeyTheorems.PoincareMap.MainTerm.FillingLevel.FillingChosenPlaces
-public import New.LinearAlgebra.HilbertSchmidt
+public import Foundations.LinearAlgebra.HilbertSchmidt
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.SecondMoment
 public import KeyTheorems.PoincareMap.RemainingTerms.SquareExpansion
 public import KeyTheorems.PoincareMap.Terms.Contributing.ReducedGroups

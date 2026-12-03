@@ -2,8 +2,8 @@ module
 
 public import KeyTheorems.HeckeColength.Pieri.LargeDefectDivisibility
 public import KeyTheorems.HeckeColength.Averaging.FrobeniusFactors
-public import New.LinearAlgebra.LeviSchur.InvariantAverage
-public import New.LinearAlgebra.LeviSchur.TensorProductFunctionals
+public import Representations.SchurModule.LinearAlgebra.LeviSchur.InvariantAverage
+public import Representations.SchurModule.LinearAlgebra.LeviSchur.TensorProductFunctionals
 
 /-!
 # Averaging: removing the terms of large defect in all Levi translates at once

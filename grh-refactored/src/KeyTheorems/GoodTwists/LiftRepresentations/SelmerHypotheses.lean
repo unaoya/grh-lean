@@ -1,13 +1,13 @@
 module
 
 public import Representations.FiniteGL.Labels
-public import Lib.GaloisRep.LocalGlobal.LabelCompatibility
-public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.LabelCompatibility
+public import GaloisRepresentations.Selmer.GaloisRep.Main.DivisibleSelmerModules
 public import KeyTheorems.GoodTwists.LiftRepresentations.MainSummandWeights
 public import KeyTheorems.GoodTwists.LiftRepresentations.LevelAndWeights
-public import New.ThetaLift.DescentPair.FalseLifts
+public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.Setting.Data.CyclotomicPlaceOrder
 public import New.AutomorphicForm.Levels.ChosenLevelPlaces
 

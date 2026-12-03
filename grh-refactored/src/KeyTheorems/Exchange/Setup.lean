@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.AdelicMatrixSpaces.MatrixConstructions
+public import NumberTheory.NumberFields.Adelic.AdelicMatrixSpaces.MatrixConstructions
 public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import KeyTheorems.Exchange.SiegelWeil.Tower.LineGaussSums
 

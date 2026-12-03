@@ -1,9 +1,9 @@
 module
 
-public import New.ThetaFunction.IntegralVacuum
+public import AutomorphicTheory.ThetaFunction.IntegralVacuum
 public import New.ThetaLift.Kernels.DefiniteKernelScale
-public import New.JetEstimates.Size
-public import New.ThetaLift.Kernels.SchurJetGauge
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Size
+public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # Integrality and size of definite theta kernels

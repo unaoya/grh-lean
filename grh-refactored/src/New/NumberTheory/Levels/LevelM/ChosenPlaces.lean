@@ -1,7 +1,7 @@
 module
 
-public import Lib.ClassField.HeckeCharacter.Basic
-public import New.NumberTheory.Field.WeilData
+public import NumberTheory.ClassField.HeckeCharacter.Basic
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 public import New.Setting.Sizes.Magnitudes
 public import New.Setting.Sizes.Field
 

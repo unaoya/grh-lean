@@ -36,7 +36,7 @@ Notions from other files:
 Source: new. Descent of the exchange identity by removing hyperbolic planes, shown for this proof.
 Sources for ingredients are listed in Lib.Weil.DualPair.ThetaLiftConvergence.
 
-See `Lib.Weil.DualPair.ThetaLiftConvergence` for sources.
+See `AutomorphicTheory.Weil.DualPair.ThetaLiftConvergence` for sources.
 -/
 
 @[expose] public section

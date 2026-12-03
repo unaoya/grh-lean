@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Groups.CharacterTheory
+public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 
 /-!
 # Central orthogonal projections

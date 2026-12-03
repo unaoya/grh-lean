@@ -2,7 +2,7 @@
 
 根（上界の不等式）：`integral_forms_long_of_targetIndexNorm_le`。目標（箱）：`sharpnessVacuumScale_spec`（JetEstimates.Sharpness.AdmissibleData:342）。
 
-根の閉包（New の中の辺、目標は箱）：New の宣言 3719。そのうち**橋**（根から目標への道の上）3（行数 387）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
+根の閉包（New の中の辺、目標は箱）：New の宣言 2489。そのうち**橋**（根から目標への道の上）3（行数 387）。目標に届く根：`integral_forms_long_of_targetIndexNorm_le`。
 
 （辺は、共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。New の部分は New の中の辺だけでたどる。）
 
@@ -29,40 +29,33 @@ flowchart TD
 
 | フォルダ | 入口の数 | 入口から届く New の宣言 | その入口を閉包に含む根 |
 |---|---:|---:|---:|
-| `LowerBound.AuxiliaryFormSpanning` | 7 | 2176 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ComparisonOperators` | 7 | 1750 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.RegularFamily` | 12 | 1428 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.HeckeValues` | 30 | 1300 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.AuxiliaryForms` | 4 | 1148 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ChainDeterminants` | 4 | 1100 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ChainVolumeReciprocal` | 7 | 955 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.PairLifts` | 17 | 915 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.SingleLiftVolumeReciprocal` | 6 | 827 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.LowerRow` | 6 | 634 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.TheoremC` | 6 | 517 | integral_forms_long_of_targetIndexNorm_le |
-| `AutomorphicForm.FormSpaces` | 7 | 316 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.CarrierForms` | 1 | 291 | integral_forms_long_of_targetIndexNorm_le |
-| `AutomorphicForm.Spaces` | 1 | 273 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.SingleLifts` | 1 | 260 | integral_forms_long_of_targetIndexNorm_le |
-| `AutomorphicForm.Levels` | 7 | 238 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.Chain` | 4 | 234 | integral_forms_long_of_targetIndexNorm_le |
-| `YoungDiagram.Grids` | 2 | 213 | integral_forms_long_of_targetIndexNorm_le |
-| `NumberTheory.Levels` | 11 | 206 | integral_forms_long_of_targetIndexNorm_le |
-| `JetEstimates.Sharpness` | 4 | 192 | integral_forms_long_of_targetIndexNorm_le |
-| `NumberTheory.Twists` | 29 | 179 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaFunction.IntegralVacuum` | 1 | 166 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaFunction.SpaceTheta` | 2 | 159 | integral_forms_long_of_targetIndexNorm_le |
-| `LowerBound.ComparisonGeometry` | 10 | 116 | integral_forms_long_of_targetIndexNorm_le |
-| `Setting.Sizes` | 10 | 103 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaFunction.JetScale` | 1 | 93 | integral_forms_long_of_targetIndexNorm_le |
-| `YoungDiagram.Indices` | 5 | 86 | integral_forms_long_of_targetIndexNorm_le |
-| `NumberTheory.Field` | 1 | 86 | integral_forms_long_of_targetIndexNorm_le |
-| `YoungDiagram.Weights` | 2 | 69 | integral_forms_long_of_targetIndexNorm_le |
-| `Setting.Data` | 21 | 68 | integral_forms_long_of_targetIndexNorm_le |
-| `NumberTheory.PrimeSums` | 2 | 68 | integral_forms_long_of_targetIndexNorm_le |
-| `ThetaLift.DescentPair` | 10 | 42 | integral_forms_long_of_targetIndexNorm_le |
-| `Setting.Parameters` | 8 | 23 | integral_forms_long_of_targetIndexNorm_le |
-| `YoungDiagram.General` | 2 | 3 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.AuxiliaryFormSpanning` | 7 | 1183 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ComparisonOperators` | 7 | 1026 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.RegularFamily` | 12 | 743 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ChainDeterminants` | 4 | 726 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.AuxiliaryForms` | 4 | 725 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.HeckeValues` | 30 | 664 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ChainVolumeReciprocal` | 7 | 632 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.SingleLiftVolumeReciprocal` | 6 | 469 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.LowerRow` | 6 | 406 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.PairLifts` | 17 | 321 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.TheoremC` | 6 | 303 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.CarrierForms` | 1 | 170 | integral_forms_long_of_targetIndexNorm_le |
+| `YoungDiagram.Grids` | 2 | 161 | integral_forms_long_of_targetIndexNorm_le |
+| `AutomorphicForm.FormSpaces` | 7 | 152 | integral_forms_long_of_targetIndexNorm_le |
+| `ThetaLift.SingleLifts` | 1 | 135 | integral_forms_long_of_targetIndexNorm_le |
+| `AutomorphicForm.Levels` | 7 | 122 | integral_forms_long_of_targetIndexNorm_le |
+| `NumberTheory.Levels` | 11 | 116 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.Chain` | 4 | 110 | integral_forms_long_of_targetIndexNorm_le |
+| `AutomorphicForm.Spaces` | 1 | 109 | integral_forms_long_of_targetIndexNorm_le |
+| `NumberTheory.Twists` | 29 | 95 | integral_forms_long_of_targetIndexNorm_le |
+| `Setting.Sizes` | 10 | 62 | integral_forms_long_of_targetIndexNorm_le |
+| `LowerBound.ComparisonGeometry` | 10 | 53 | integral_forms_long_of_targetIndexNorm_le |
+| `YoungDiagram.Indices` | 5 | 45 | integral_forms_long_of_targetIndexNorm_le |
+| `YoungDiagram.Weights` | 2 | 29 | integral_forms_long_of_targetIndexNorm_le |
+| `Setting.Data` | 21 | 27 | integral_forms_long_of_targetIndexNorm_le |
+| `JetEstimates.Sharpness` | 4 | 26 | integral_forms_long_of_targetIndexNorm_le |
+| `NumberTheory.PrimeSums` | 2 | 25 | integral_forms_long_of_targetIndexNorm_le |
 
 ### 橋の宣言
 

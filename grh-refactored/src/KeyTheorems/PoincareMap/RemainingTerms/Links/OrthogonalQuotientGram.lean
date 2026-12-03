@@ -165,6 +165,15 @@ noncomputable def orthogonalLiftCorrection [DecidableEq τ]
     (t : Matrix 𝔰.BesselIndex τ (𝔸f E)) : Matrix (IsotropicIndexAtOrAbove j ⊕ τ) τ (𝔸f E) :=
   fromRows (-(a.val * (l * t))) 1
 
+private lemma fromCols_mul_orthogonalLiftCorrection {ι : Type*} [Fintype τ] [DecidableEq τ]
+    (a : GL (IsotropicIndexAtOrAbove j) (𝔸f E))
+    (l : Matrix (IsotropicIndexAtOrAbove j) 𝔰.BesselIndex (𝔸f E))
+    (t : Matrix 𝔰.BesselIndex τ (𝔸f E))
+    (p₁ : Matrix ι (IsotropicIndexAtOrAbove j) (𝔸f E)) (p₂ : Matrix ι τ (𝔸f E)) :
+    fromCols p₁ p₂ * orthogonalLiftCorrection a l t = -(p₁ * a.val * (l * t)) + p₂ := by
+  rw [orthogonalLiftCorrection, fromCols_mul_fromRows, Matrix.mul_neg, Matrix.mul_one,
+    ← Matrix.mul_assoc _ a.val]
+
 omit [DecidableEq μ] in
 lemma IsOrthogonalLift.orthogonalLiftCorrection_spec [Fintype τ] [DecidableEq τ]
     (hu : IsOrthogonalLift j γ v u)
@@ -179,13 +188,11 @@ lemma IsOrthogonalLift.orthogonalLiftCorrection_spec [Fintype τ] [DecidableEq �
       fromCols (S.classCoord c * finAdeleMatrix u.toCols₁) t :=
     (fromCols_toCols _).symm
   have h_class : t = S.classCoord c * finAdeleMatrix u.toCols₁ * a.val * (l * t) + B * (q * t) := hl
-  dsimp only [orthogonalLiftCorrection]
-  change B * classOf c q u.toCols₂ = S.classCoord c * finAdeleMatrix u * fromRows (-(a.val * (l * t))) 1 ∧ _
+  dsimp only
   refine ⟨?_, ?_⟩
-  · rw [h_split, fromCols_mul_fromRows, Matrix.mul_neg, Matrix.mul_one, ← Matrix.mul_assoc _ a.val]
+  · rw [h_split, fromCols_mul_orthogonalLiftCorrection]
     exact eq_neg_add_of_add_eq h_class.symm
-  · change finAdeleMatrix (linkMatrix γ * u) * fromRows (-(a.val * (l * t))) 1 = finAdeleMatrix v
-    rw [hu.linkMatrix_mul, finAdeleMatrix, fromCols_map, fromCols_mul_fromRows]
+  · rw [hu.linkMatrix_mul, finAdeleMatrix, fromCols_map, fromCols_mul_orthogonalLiftCorrection]
     simp
 
 /-- Let `u` be an orthogonal lift of `v`, and let `B` be a basis with coordinates `q` of the

@@ -1,6 +1,6 @@
 module
 
-public import Lib.PadicHodge.Kisin.CrystallineDuality
+public import GaloisRepresentations.PadicHodge.Kisin.CrystallineDuality
 
 /-!
 # Dividing lattice coboundaries by a power of p

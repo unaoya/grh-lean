@@ -1,8 +1,8 @@
 module
 
-public import Lib.Weil.DualPair.FiniteAction
-public import Lib.Weil.Periods.GradedLattice
-public import New.AutomorphicForm.Spaces.StandardLines
+public import AutomorphicTheory.Weil.DualPair.FiniteAction
+public import Representations.UnitaryGroups.Weil.Periods.GradedLattice
+public import AutomorphicTheory.AutomorphicForm.Spaces.StandardLines
 
 /-!
 # Bounds for the lattices of points on graded spaces

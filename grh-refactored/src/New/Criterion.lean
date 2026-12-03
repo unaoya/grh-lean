@@ -2,7 +2,7 @@ module
 
 public import Lib.Analytic.Landau
 public import Lib.Analytic.QuadraticTwist
-public import New.NumberTheory.Zeros.PrimeError
+public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeError
 
 /-!
 # The one-sided criterion for a zero-free half-plane

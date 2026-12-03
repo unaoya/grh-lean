@@ -1,8 +1,8 @@
 module
 
-public import Lib.Adelic.Reduction.FirstMinimumShortBases
-public import New.NumberTheory.General.IntegralVectorCounts
-public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
+public import NumberTheory.NumberFields.NumberTheory.General.IntegralVectorCounts
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
 public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
 
 /-!

@@ -2,7 +2,7 @@ module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.Setting.Sizes.RegularFamilyBudget
-public import New.ThetaLift.DescentPair.ProjectionDenominators
+public import AutomorphicTheory.ThetaLift.DescentPair.ProjectionDenominators
 public import New.ThetaLift.SingleLifts.TwistGoodLifts
 public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.ThetaLift.PairLifts.CharacterLiftNorm

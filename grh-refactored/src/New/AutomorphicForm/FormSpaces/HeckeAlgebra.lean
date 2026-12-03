@@ -1,7 +1,7 @@
 module
 
-public import New.AutomorphicForm.General.SphericalHeckeAction
-public import New.AutomorphicForm.General.SphericalHeckeAtSplitPlace
+public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAction
+public import AutomorphicTheory.AutomorphicForm.General.SphericalHeckeAtSplitPlace
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 
 /-!

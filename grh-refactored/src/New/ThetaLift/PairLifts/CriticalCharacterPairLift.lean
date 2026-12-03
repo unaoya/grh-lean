@@ -1,7 +1,7 @@
 module
 
 public import New.ThetaLift.PairLifts.CharacterPairLift
-public import Lib.Weil.DualPair.GaloisLaw
+public import AutomorphicTheory.ThetaFunction.Weil.DualPair.GaloisLaw
 
 /-!
 # Galois conjugates of character pair lifts

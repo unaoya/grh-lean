@@ -5,7 +5,7 @@ public import New.UpperBound.Size.CompositeLiftSize
 public import New.ThetaLift.LowerRow.GoodProjectionLifts
 public import New.NumberTheory.PrimeSums.PrimeLossBounds
 public import New.NumberTheory.PrimeSums.PrimeSumRemainder
-public import New.AutomorphicForm.General.ExponentialSupremum
+public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
 
 /-!
 # Squared norm of the projected Poincaré lift

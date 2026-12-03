@@ -1,7 +1,7 @@
 module
 
-public import New.NumberTheory.Levels.LevelN.Residues
-public import New.NumberTheory.Levels.LevelN.SquarefreeIdeles
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.SquarefreeIdeles
 
 /-! # The principal idele at level N -/
 

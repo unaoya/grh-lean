@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.PAdicGauge
 public import New.AutomorphicForm.SourceForms.RamificationProjection
 public import NumberTheory.ProductFormula.ProductFormula
 

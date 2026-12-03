@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.WeightsAndPolynomials
+public import Foundations.LinearAlgebra.General.LinearAlgebra.WeightsAndPolynomials
 
 /-!
 # Costs of the rows and boxes of a lift diagram

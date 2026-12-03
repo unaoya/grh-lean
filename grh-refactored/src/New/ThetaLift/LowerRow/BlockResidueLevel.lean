@@ -1,8 +1,8 @@
 module
 
-public import Lib.General.Groups.BesselGroups
-public import Lib.Adelic.Unitary.ResidueData
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
+public import Representations.UnitaryGroups.Adelic.Unitary.ResidueData
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 
 /-!
 # Block triangular levels and characters

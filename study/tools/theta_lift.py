@@ -5,7 +5,7 @@
 
 対象：
 - 中心 CORE（Lib）：抽象的なテータ核 `Kernel`、持ち上げ `Kernel.lift`、定値の対のテータ核 `thetaKernel`。
-- 一般論 THEORY：Lib のフォルダ `Lib.Weil.CompactLift`（定値の持ち上げ、ラリスの公式など）。
+- 一般論 THEORY：Lib のフォルダ `AutomorphicTheory.ThetaLift.Weil.CompactLift`（定値の持ち上げ、ラリスの公式など）。
 - New の中の具体的な持ち上げ INSTANCES（手で選んだ）：上界の鎖の核、② の階数 1 の持ち上げ、鎖、合成持ち上げなど。
 
 角度：
@@ -28,7 +28,7 @@ from young_diagram import KEYS  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CORE = ["Kernel", "Kernel.lift", "thetaKernel"]
-THEORY = "Lib.Weil.CompactLift"
+THEORY = "AutomorphicTheory.ThetaLift.Weil.CompactLift"
 IDENT = "isThetaLift_thetaKernel"
 INSTANCES = {
     "grh": [("上界の鎖の核", "New.Data.liftKernel"), ("鎖", "New.chain"), ("核の積", "New.kernelProduct"),

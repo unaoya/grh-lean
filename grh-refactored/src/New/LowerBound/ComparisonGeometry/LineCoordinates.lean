@@ -1,6 +1,6 @@
 module
 
-public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
+public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
 public import New.LowerBound.ComparisonGeometry.GluedLattices
 public import New.LowerBound.ComparisonGeometry.ComparisonData
 

@@ -1,6 +1,6 @@
 module
 
-public import Lib.Shimura.HeckeTower.HeckeData
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 
 /-!

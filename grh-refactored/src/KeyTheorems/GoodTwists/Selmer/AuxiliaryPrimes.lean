@@ -1,9 +1,9 @@
 module
 
-public import Lib.ClassField.Global.CMSplittingCharacters
-public import Lib.ClassField.Global.Chebotarev
-public import Lib.ClassField.Global.ExistenceTheorem
-public import Lib.General.NumberTheory.FrobeniusOrbits
+public import NumberTheory.CyclotomicTower.ClassField.Global.CMSplittingCharacters
+public import NumberTheory.ClassField.Global.Chebotarev
+public import NumberTheory.ClassField.Global.ExistenceTheorem
+public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 public import KeyTheorems.GoodTwists.Auxiliary.PrimeSets
 
 /-!

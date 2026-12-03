@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.CompactLift.ThetaKernelDefs
-public import Lib.Weil.Periods.Equivariant
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
+public import AutomorphicTheory.ThetaLift.Weil.Periods.Equivariant
 public import KeyTheorems.PoincareMap.Series.PoincareSeries
 
 /-!

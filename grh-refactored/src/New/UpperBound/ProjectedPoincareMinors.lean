@@ -1,7 +1,7 @@
 module
 
 public import New.UpperBound.ProjectedPoincareIndex
-public import New.AutomorphicForm.General.FreeLevelCoordinates
+public import AutomorphicTheory.AutomorphicForm.General.FreeLevelCoordinates
 
 /-!
 # Local integrality and minor norms of the projected Poincaré forms

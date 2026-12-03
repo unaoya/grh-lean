@@ -1,9 +1,9 @@
 module
 
-public import Lib.Adelic.Unitary.Defs
-public import Lib.General.Analysis.FiniteFourier
-public import Lib.General.LinearAlgebra.IntegralLattices
-public import New.LinearAlgebra.HilbertSchmidt
+public import Representations.UnitaryGroups.Adelic.Unitary.Defs
+public import Foundations.Analysis.General.Analysis.FiniteFourier
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
+public import Foundations.LinearAlgebra.HilbertSchmidt
 
 /-!
 # Functions of positive type and singular minors

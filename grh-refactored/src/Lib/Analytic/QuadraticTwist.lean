@@ -1,7 +1,7 @@
 module
 
 public import Lib.Analytic.DirichletTheta
-public import Lib.Analytic.EntireLFunction
+public import NumberTheory.ClassField.Analytic.EntireLFunction
 
 /-!
 # A prime `d` in a class whose quadratic twists have no zero in a box

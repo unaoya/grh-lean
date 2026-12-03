@@ -1,7 +1,7 @@
 module
 
 public import New.YoungDiagram.Grids.Parameters
-public import New.DiscreteSeries.SteepParameters
+public import Representations.DiscreteSeries.SteepParameters
 public import New.YoungDiagram.Indices.RowIndices
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.NumberTheory.Twists.TameCharacters

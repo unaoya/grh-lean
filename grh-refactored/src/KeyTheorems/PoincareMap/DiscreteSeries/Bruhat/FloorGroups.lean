@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.HermitianIsometries.WittTheorem
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.WittTheorem
 
 /-!
 # Floor groups, Weyl elements and the Bessel subgroup of a split unitary group

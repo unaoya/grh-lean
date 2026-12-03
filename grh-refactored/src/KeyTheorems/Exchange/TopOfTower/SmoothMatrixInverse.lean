@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Analysis.MeanValueAndTaylor
+public import Foundations.PowerSeries.General.Analysis.MeanValueAndTaylor
 
 /-!
 # Smooth cutoff of complex matrix inversion

@@ -1,6 +1,6 @@
 module
 
-public import Lib.CM.FormalGroup.PrimeNotation
+public import AutomorphicTheory.ThetaFunction.CM.FormalGroup.PrimeNotation
 public import New.Setting.Data
 
 /-!

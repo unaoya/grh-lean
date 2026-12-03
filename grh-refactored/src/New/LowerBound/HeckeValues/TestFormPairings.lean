@@ -1,20 +1,20 @@
 module
 
 public import New.ThetaLift.SingleLifts.DescentPairOfData
-public import New.ThetaFunction.IntegralVacuum
+public import AutomorphicTheory.ThetaFunction.IntegralVacuum
 public import New.ThetaLift.PairLifts.MonomialWeylCoefficients
 public import New.AutomorphicForm.Levels.ChosenLevelPlaces
-public import New.JetEstimates.Sharpness
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Sharpness
 public import New.LowerBound.CarrierForms.ClassSumExchanges
 public import New.NumberTheory.Twists.TrivialTwist
 public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.NumberTheory.Twists.CriticalPairRamification
 public import New.LowerBound.RegularFamily.Statement
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
-public import New.ThetaLift.DescentPair.PointForms
-public import New.ThetaLift.DescentPair.FalseLifts
+public import AutomorphicTheory.ThetaLift.DescentPair.PointForms
+public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import NumberTheory.ProductFormula.PrimePadicIso
 public import New.NumberTheory.PrimeSums.PrimeSumBounds
 public import New.LowerBound.FalseLifts.PeriodVanishing -- shake: keep
@@ -25,7 +25,7 @@ public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.Twists.LValues.LValueRatios
 public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
 public import New.ThetaLift.PairLifts.CentralAction
-public import New.AutomorphicForm.General.StandardLevelBlocks
+public import AutomorphicTheory.AutomorphicForm.General.StandardLevelBlocks
 
 /-!
 # Local pairings with test forms

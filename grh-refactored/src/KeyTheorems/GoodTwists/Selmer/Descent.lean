@@ -1,6 +1,6 @@
 module
 
-public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import GaloisRepresentations.Selmer.GaloisRep.Main.DivisibleSelmerModules
 public import KeyTheorems.GoodTwists.Selmer.Mirror
 public import KeyTheorems.GoodTwists.Selmer.OneSystem
 public import KeyTheorems.GoodTwists.Selmer.ResidueKernelLengths

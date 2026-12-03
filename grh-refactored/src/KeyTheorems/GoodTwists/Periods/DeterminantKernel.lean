@@ -1,9 +1,9 @@
 module
 
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
-public import Lib.Weil.Unramified.HeckeTransfer
-public import New.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
-public import New.ThetaLift.Kernels.StandardKernelTranslation
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
+public import Representations.SchurModule.YoungDiagram.General.DeterminantProducts.TwoSidedSubstitution
+public import AutomorphicTheory.ThetaLift.Kernels.StandardKernelTranslation
 public import New.ThetaLift.Kernels.DefiniteKernelSize
 
 /-!

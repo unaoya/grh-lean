@@ -1,8 +1,8 @@
 module
 
-public import New.NumberTheory.Places.InducedPlaces
-public import New.NumberTheory.Levels.LevelN.Residues
-public import New.NumberTheory.Field.WeilData
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.WeilData
 
 /-!
 # Places above the level prime

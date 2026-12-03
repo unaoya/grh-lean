@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.HeckeColength.General.ParahoricCosets
-public import Lib.General.Groups.BesselGroups
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
 
 /-!
 # Root subgroups of the general linear group

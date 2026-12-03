@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.Exchange.DefiniteSpace.DeterminantKernels
-public import Lib.SiegelWeil.RallisInner.Reproduction
+public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
 
 /-!
 # Conjugating class sums and invariant Fock coefficients

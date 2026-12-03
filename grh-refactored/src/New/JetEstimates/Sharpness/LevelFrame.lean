@@ -1,6 +1,6 @@
 module
 
-public import New.ThetaFunction.TightFrames.UnitLinearForm
+public import AutomorphicTheory.ThetaFunction.TightFrames.UnitLinearForm
 public import New.NumberTheory.Levels.LevelM.ChosenPlaces
 
 /-!

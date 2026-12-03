@@ -1,7 +1,7 @@
 module
 
-public import Lib.Speed
-public import New.YoungDiagram.General.Blocks
+public import Foundations.LinearAlgebra.Speed
+public import Representations.SchurModule.YoungDiagram.General.Blocks
 
 /-!
 # Weights and column counts in the lift tower

@@ -1,8 +1,8 @@
 module
 
-public import New.NumberTheory.Places.PlaceClasses
-public import Lib.General.Algebra.IntegralPowerSeries
-public import New.NumberTheory.Field.PrimePartners
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.PlaceClasses
+public import Foundations.PowerSeries.General.Algebra.IntegralPowerSeries
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.NumberTheory.PrimeSums.LocalPrimeSums
 public import New.Setting.Sizes.ScaleAndTowerBounds

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Lib.Base
+public import Foundations.LinearAlgebra.Base
 
 /-!
 # Cycles of ring maps related by Frobenius

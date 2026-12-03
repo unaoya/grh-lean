@@ -1,7 +1,7 @@
 module
 
 public import New.Setting.Data
-public import New.Setting.Parameters.FieldsAndPlaces
+public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 
 /-!
 # The order on the infinite places of admissible data

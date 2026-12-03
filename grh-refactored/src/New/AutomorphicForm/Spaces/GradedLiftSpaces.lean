@@ -4,7 +4,7 @@ public import New.NumberTheory.Levels.LevelN.Idele
 public import New.YoungDiagram.Grids.Parameters
 public import New.YoungDiagram.Indices.LiftRanks
 public import New.NumberTheory.Levels.LevelM.ChosenIdeles
-public import New.AutomorphicForm.Spaces.GradedLattices
+public import AutomorphicTheory.AutomorphicForm.Spaces.GradedLattices
 
 /-!
 # Hermitian spaces for the lift and its target

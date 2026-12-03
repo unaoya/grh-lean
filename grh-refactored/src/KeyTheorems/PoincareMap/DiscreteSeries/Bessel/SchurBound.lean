@@ -37,7 +37,7 @@ Source: known. Sources are listed in
 KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure and
 Lib.DiscreteSeries.CuspKernel.
 
-Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure` and `Lib.DiscreteSeries.CuspKernel` for
+Known; see `KeyTheorems.PoincareMap.DiscreteSeries.Bessel.UnipotentHaarMeasure` and `AutomorphicTheory.AutomorphicForm.DiscreteSeries.CuspKernel` for
 sources.
 -/
 

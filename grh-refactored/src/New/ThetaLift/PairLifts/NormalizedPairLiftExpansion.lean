@@ -2,10 +2,10 @@ module
 
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
-public import New.AutomorphicForm.General.ClassCount
+public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 public import New.NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm
-public import New.ThetaLift.DescentPair.AuxiliaryPair
-public import Lib.Weil.DualPair.KernelLaws
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.Weil.DualPair.KernelLaws
 
 /-! # Expansion of the normalized pair lift in kernel values -/
 

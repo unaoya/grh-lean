@@ -3,7 +3,7 @@ module
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.Moments
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.FixerBounds
 public import KeyTheorems.PoincareMap.AmplitudeBlocks.ClosedReductions
-public import New.LinearAlgebra.HilbertSchmidt
+public import Foundations.LinearAlgebra.HilbertSchmidt
 
 /-!
 # The second moment of the Poincaré map

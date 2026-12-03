@@ -1,14 +1,14 @@
 module
 
-public import New.ThetaFunction.IntegralVacuum
+public import AutomorphicTheory.ThetaFunction.IntegralVacuum
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
-public import New.JetEstimates.Size
+public import AutomorphicTheory.ThetaFunction.JetEstimates.Size
 public import New.NumberTheory.Levels.LevelM.ArchimedeanGeneratorNorm
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.NumberTheory.Sizes.JetSizeBound
 public import New.YoungDiagram.Sizes.RowSize
 public import New.ThetaLift.UpperRow.ChainConjugateNorm
-public import New.AutomorphicForm.General.ExponentialSupremum
+public import AutomorphicTheory.AutomorphicForm.General.ExponentialSupremum
 
 /-!
 # Archimedean size of the chain on the upper column

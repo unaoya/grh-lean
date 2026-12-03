@@ -1,12 +1,12 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.RealConvolution
-public import Lib.Adelic.Reduction.FirstMinimumShortBases
-public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
-public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
-public import Lib.DiscreteSeries.Haar.TotalMass
-public import Lib.General.Analysis.PackingAndSobolev
-public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.RealConvolution
+public import Representations.UnitaryGroups.Adelic.Reduction.FirstMinimumShortBases
+public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
+public import Representations.DiscreteSeries.FlenstedJensen.SquareIntegrability
+public import Representations.DiscreteSeries.Haar.TotalMass
+public import Foundations.Analysis.General.Analysis.PackingAndSobolev
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import New.LowerBound.AuxiliaryForms.QuotientPeriods
 
 /-!

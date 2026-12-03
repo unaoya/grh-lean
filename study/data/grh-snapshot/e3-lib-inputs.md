@@ -2,30 +2,28 @@
 
 | 部品 | Lib の宣言 | データの設定を除くと | フォルダ（データの設定を除く） |
 |---|---:|---:|---:|
-| 勘定 | 145 | 145 | `Lib.General.Algebra`（48）、`Lib.ClassField.Places`（27）、`Lib.General.NumberTheory`（26）、`Lib.CM.FormalGroup`（19）、`Lib.ClassField.GaloisActions`（14）、`Lib.General.LinearAlgebra`（9）、`Lib.Weil.ThetaExpansions`（1）、`Lib.General.Topology`（1） |
-| 正規形を持つこと | 3050 | 3050 | `Lib.CM.Integrality`（258）、`Lib.ClassField.Places`（257）、`Lib.Weil.Construction`（244）、`Lib.Adelic.FiniteAdeles`（190）、`Lib.CM.Sigma`（152）、`Lib.Adelic.HermitianIsometries`（149）、`Lib.General.NumberTheory`（130）、`Lib.Weil.HeisenbergRepresentation`（120）、`Lib.Adelic.Unitary`（113）、`Lib.General.Groups`（110） |
+| 勘定 | 276 | 276 | `AutomorphicTheory.ThetaFunction.JetEstimates`（61）、`NumberTheory.NumberFields.ClassField`（41）、`Foundations.PowerSeries.General`（39）、`NumberTheory.NumberFields.General`（35）、`NumberTheory.CyclotomicTower.Setting`（32）、`AutomorphicTheory.ThetaFunction.CM`（19）、`AutomorphicTheory.ThetaFunction.General`（19）、`Foundations.LinearAlgebra.NumberTheory`（8）、`Representations.SchurModule.General`（7）、`Representations.SchurModule.YoungDiagram`（6） |
+| 正規形を持つこと | 3387 | 3387 | `AutomorphicTheory.ThetaFunction.CM`（573）、`NumberTheory.NumberFields.ClassField`（299）、`Representations.UnitaryGroups.Adelic`（293）、`NumberTheory.NumberFields.Adelic`（272）、`AutomorphicTheory.Weil.Construction`（233）、`NumberTheory.NumberFields.General`（198）、`Foundations.LinearAlgebra.General`（167）、`AutomorphicTheory.Weil.HeisenbergRepresentation`（120）、`AutomorphicTheory.ThetaFunction.Weil`（116）、`NumberTheory.ClassField.GaloisCohomology`（104） |
 
 正規形を持つことの部品で、New の宣言が直接使う Lib の定理（閉包の大きい順）：
 
 | Lib の定理 | モジュール | 閉包 | 使う New の宣言 |
 |---|---:|---:|---:|
-| `Space.vacElem_apply_eq_prod_lineTheta` | Lib.Weil.ThetaFunctionals.CanonicalTheta | 1940 | `intVacuum_finVec_eq_prod` |
-| `Space.thetaFourierReconstruction_spec` | Lib.Weil.ThetaExpansions.FourierInversion | 1209 | `resolutionProductReconstruction_spec` |
-| `Space.weilFourierCoefficient_spec` | Lib.Weil.ThetaExpansions.FourierInversion | 1202 | `intVacuum_eq_sum_of_fourierRepresentatives`、`weilFourierCoefficient_vacuumExpansion` |
-| `Cohomology.upsilon_atUniformizer_eq_neg_one` | Lib.ClassField.Global.CMSplittingCharacters | 1009 | `instWeilDataE` |
-| `nonempty_splittingChar` | Lib.ClassField.Global.CMSplittingCharacters | 999 | `instWeilDataE` |
-| `Space.range_apply_finVec_eq_range_ratShift_entireTheta` | Lib.Weil.ThetaExpansions.ThetaDictionary | 972 | `vacuumBounds_of_fourierExpansion` |
-| `Space.jet_jetSeries_eq_theta` | Lib.Weil.ThetaExpansions.ThetaJets | 953 | `taylor_line_eq_subst_jetSeries` |
-| `Space.entireTheta_rho` | Lib.Weil.ThetaExpansions.ThetaDictionary | 949 | `vacuumBounds_of_fourierExpansion` |
-| `Space.jetSeries_apply` | Lib.Weil.ThetaExpansions.ThetaJets | 948 | `jetSeries_mul_eq_rescale` |
-| `Space.entireTheta_vacElem_ne_zero` | Lib.Weil.ThetaExpansions.ThetaDictionary | 943 | `exists_isThetaProduct`、`exists_jetSeries_map_eq_thetaProd_pow_mul` |
-| `entireTheta_translate_finiteImage` | Lib.Weil.ThetaExpansions.ThetaJets | 942 | `resolutionProductReconstruction_spec` |
-| `Space.entireTheta_eq_integral` | Lib.Weil.Construction.RealThetaFunctions | 942 | `taylor_line_eq_subst_jetSeries` |
-| `Space.norm_mul_vacElem_le_one_of_eq_sum` | Lib.Weil.ThetaExpansions.FourierInversion | 941 | `vacuumBounds_of_fourierExpansion` |
-| `Space.sum_finHeisenbergOp_apply_eq` | Lib.Weil.ThetaExpansions.FourierInversion | 936 | `vacuumBounds_of_fourierExpansion` |
-| `Space.theta_integrated` | Lib.Weil.Construction.RealThetaFunctions | 934 | `taylor_line_eq_subst_jetSeries` |
+| `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | AutomorphicTheory.ThetaFunction.JetNormalForm | 3025 | `hasNormalForm_jetSeries_atRoot` |
+| `Parameters.norm_iota_periodFactor_eq_one` | AutomorphicTheory.ThetaFunction.JetScale.Periods | 1824 | `hasNormalForm_jetSeries_atRoot` |
+| `Parameters.isIntegralAbove_of_finiteImage_mem` | AutomorphicTheory.ThetaFunction.JetNormalForm | 1252 | `hasNormalForm_jetSeries_atRoot` |
+| `Parameters.hasNormalForm_atRoot` | AutomorphicTheory.ThetaFunction.ThetaProducts.NormalForm | 1085 | `hasNormalForm_jetSeries_atRoot` |
+| `Space.jetSeries_mul_eq_rescale` | AutomorphicTheory.ThetaFunction.SpaceTheta.JetLines | 949 | `hasNormalForm_jetSeries_atRoot` |
+| `CMLattice.scaledFormalSeries_spec` | AutomorphicTheory.ThetaFunction.CM.FormalGroup.FormalParameter | 673 | `hasNormalForm_jetSeries_atRoot` |
+| `HasNormalForm.rescale` | AutomorphicTheory.ThetaFunction.General.CouplingNormalForm | 26 | `hasNormalForm_jetSeries_atRoot` |
+| `Parameters.chiK_eq_one_of_dvd` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 19 | `hasNormalForm_jetSeries_atRoot` |
+| `Parameters.instNumberFieldE` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 12 | `hasNormalForm_jetSeries_atRoot` |
+| `Parameters.instPrimeSevenModEight` | NumberTheory.CyclotomicTower.Setting.Parameters.FieldTower | 7 | `hasNormalForm_jetSeries_atRoot` |
+| `CMType.toNumberField` | NumberTheory.NumberFields.General.NumberTheory.NumberFieldEmbeddings | 3 | `hasNormalForm_jetSeries_atRoot` |
+| `PrimeSevenModEight.toFact` | NumberTheory.NumberFields.General.NumberTheory.ImaginaryQuadraticField | 2 | `hasNormalForm_jetSeries_atRoot` |
+| `map_rescale` | AutomorphicTheory.ThetaFunction.General.LinearSubstitution | 1 | `hasNormalForm_jetSeries_atRoot` |
 
-辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（New.ThetaFunction.JetNormalForm:23）の閉包：New の宣言 269、Lib の宣言 2756。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
+辞書 `Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul`（AutomorphicTheory.ThetaFunction.JetNormalForm:23）の閉包：New の宣言 1、Lib の宣言 3025。辞書と、正規形を持つこと（`hasNormalForm_jetSeries_atRoot`）の閉包に入るか：
 
 | 宣言 | 辞書の閉包 | 正規形を持つことの閉包 |
 |---|---:|---:|

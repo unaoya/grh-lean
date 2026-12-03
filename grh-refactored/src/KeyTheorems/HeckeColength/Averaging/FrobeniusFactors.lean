@@ -2,7 +2,7 @@ module
 
 public import KeyTheorems.HeckeColength.Pieri.RootLemma
 public import New.LinearAlgebra.AdjugateConjugation
-public import New.LinearAlgebra.InterlacingGeometry.RootVectors
+public import Foundations.LinearAlgebra.InterlacingGeometry.RootVectors
 
 /-!
 # The substitution by Frobenius powers of generic matrices; weight and defect

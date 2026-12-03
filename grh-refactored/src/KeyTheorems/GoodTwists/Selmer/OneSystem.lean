@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Algebra.SharpMinors
+public import GaloisRepresentations.Selmer.General.Algebra.SharpMinors
 public import KeyTheorems.GoodTwists.Selmer.SelmerData -- shake: keep
 
 /-!

@@ -1,9 +1,9 @@
 module
 
-public import Lib.General.LinearAlgebra.MatrixPolynomials
-public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Foundations.LinearAlgebra.General.LinearAlgebra.MatrixPolynomials
+public import NumberTheory.NumberFields.General.NumberTheory.FrobeniusOrbits
 public import Representations.FiniteGL.Green.HallAlgebra
-public import Lib.General.NumberTheory.FiniteFieldCharacters
+public import Foundations.LinearAlgebra.General.NumberTheory.FiniteFieldCharacters
 
 /-!
 # Cuspidal class functions on GL_n over a finite field: μ, supports, values, inner products

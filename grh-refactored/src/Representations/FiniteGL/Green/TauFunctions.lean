@@ -1,7 +1,7 @@
 module
 
 public import Representations.FiniteGL.Green.CuspidalFunctions
-public import Lib.General.NumberTheory.FiniteFieldCharacters
+public import Foundations.LinearAlgebra.General.NumberTheory.FiniteFieldCharacters
 
 /-!
 # Green's characters of GL_n over a finite field: θ_x, τ_P, labels and their degrees

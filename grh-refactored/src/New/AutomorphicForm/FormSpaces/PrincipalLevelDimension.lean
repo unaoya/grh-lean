@@ -1,10 +1,10 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 public import KeyTheorems.PoincareMap.SiegelWeil.Mass
 public import New.AutomorphicForm.FormSpaces.PrincipalForms
 public import New.AutomorphicForm.Levels.ChosenLevel
-public import New.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
+public import Representations.DiscreteSeries.YoungDiagram.General.RegularParameters.WeightsOfRegularParameters
 public import New.YoungDiagram.Grids.TargetParameter
 
 /-!

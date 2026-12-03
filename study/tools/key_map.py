@@ -66,22 +66,22 @@ KEYS = [
 # （id、呼び名、広がり、芯の宣言、フォルダ、一言）
 CONCEPTS = [
     ("lift", "テータ持ち上げ", "全体", ["New.Kernel", "New.Kernel.lift", "New.thetaKernel", "New.Space.lift", "New.chain", "New.kernelProduct"],
-     ["Lib.Weil.CompactLift", "Lib.Weil.Lift", "Lib.Weil.DualPair", "Lib.Weil.Seesaw"], "核、持ち上げ、鎖"),
+     ["AutomorphicTheory.ThetaLift.Weil.CompactLift", "AutomorphicTheory.ThetaLift.Weil.Lift", "Lib.Weil.DualPair", "AutomorphicTheory.ThetaLift.Weil.Seesaw"], "核、持ち上げ、鎖"),
     ("theta", "テータ関数（ヴェイユ表現の側）", "全体", ["New.Space.θ", "New.Space.entireTheta", "New.Space.vacElem", "New.Parameters.intVacuum"],
-     ["Lib.Weil.Construction", "Lib.Weil.Fock", "Lib.Weil.MixedModel", "New.Derivatives.Vacuum"], "ヴェイユ表現、真空、テータ汎関数"),
+     ["Lib.Weil.Construction", "AutomorphicTheory.Weil.Fock", "AutomorphicTheory.Weil.MixedModel", "New.Derivatives.Vacuum"], "ヴェイユ表現、真空、テータ汎関数"),
     ("jet", "jet", "全体", ["New.jet", "New.schurJet", "New.Space.jetSeries"], [], "テイラー級数と、多項式による微分"),
     ("young", "ヤング図形（一般の図形）", "全体", ["New.WeylIndex", "New.schur"], ["Lib.GLn"], "ワイル加群、シューア行列"),
     ("youngc", "ヤング図形（Alpöge の証明の図形 c）", "全体", ["New.Data.columnCount"], [], "長い行と短い行を持つ特定の図形"),
-    ("cm", "CM（虚数乗法）", "全体", ["New.CMLattice", "New.Parameters.cmCurve"], ["Lib.CM", "New.Derivatives.FormalGroup"], "CM 楕円曲線のテータ関数、形式群"),
+    ("cm", "CM（虚数乗法）", "全体", ["New.CMLattice", "New.Parameters.cmCurve"], ["AutomorphicTheory.ThetaFunction.CM", "New.Derivatives.FormalGroup"], "CM 楕円曲線のテータ関数、形式群"),
     ("height", "格子と高さ", "全体", ["ProductFormula.TwistedLattice"], ["New.Reduction.Lattices"], "ひねり付きの格子、余体積と指数、積公式"),
-    ("algform", "代数的保型形式", "全体", ["New.AlgForm"], ["Lib.Adelic.AutomorphicForms", "Lib.Adelic.Hecke"], "定値の群の上の、有限個の値で決まる保型形式"),
+    ("algform", "代数的保型形式", "全体", ["New.AlgForm"], ["AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms", "Lib.Adelic.Hecke"], "定値の群の上の、有限個の値で決まる保型形式"),
     ("lvalue", "L 値と内積公式", "一か所", ["New.LValueData.trivialLift"],
-     ["Lib.SiegelWeil.RallisInner", "Lib.SiegelWeil.UnramifiedSeries", "KeyTheorems.Exchange.SiegelWeil.Tower", "New.OneLift.HeckeValues"], "Rallis の内積公式、階数 1 の持ち上げのノルム"),
+     ["AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner", "AutomorphicTheory.ThetaLift.SiegelWeil.UnramifiedSeries", "KeyTheorems.Exchange.SiegelWeil.Tower", "New.OneLift.HeckeValues"], "Rallis の内積公式、階数 1 の持ち上げのノルム"),
     ("periods", "ベッセル周期と、周期の移り方", "一か所", ["New.Data.poincareAt", "New.Data.besselPeriod"], ["Lib.Weil.Periods"], "次数付きの空間、ベッセル群、展開の一段"),
     ("ds", "離散系列", "一か所", [], ["Lib.DiscreteSeries"], "実の群の表現論。係数、ベッセル関数、最低 K 型"),
     ("spanning", "張る理論（定理 B の側）", "一か所", [], ["New.Spanning"], "ポアンカレ級数、二次モーメント、重複度"),
     ("galois", "ガロア表現と数論幾何", "一か所", [],
-     ["Lib.GaloisRep", "Lib.Shimura", "Lib.Cohomology", "Lib.PadicHodge", "Lib.PadicComparison", "New.Congruences"], "良いひねりの存在"),
+     ["Lib.GaloisRep", "Lib.Shimura", "Lib.Cohomology", "Lib.PadicHodge", "GaloisRepresentations.Existence.PadicComparison", "New.Congruences"], "良いひねりの存在"),
 ]
 
 

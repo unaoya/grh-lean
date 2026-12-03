@@ -1,7 +1,7 @@
 module
 
 public import NumberTheory.ProductFormula.PrimePadicIso
-public import Lib.General.MatrixMinors.GramDeterminant
+public import Foundations.LinearAlgebra.General.MatrixMinors.GramDeterminant
 
 /-!
 # Twisted lattices

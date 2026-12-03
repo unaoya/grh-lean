@@ -4,7 +4,7 @@ public import KeyTheorems.PoincareMap.SiegelWeil.OneVector.StandardQuadrics
 public import KeyTheorems.PoincareMap.LocalDensities.Places.QuadricPlancherel
 public import KeyTheorems.PoincareMap.LocalDensities.FinitePlaces.FiniteDepth.BesselFiniteDepth -- shake: keep
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
-public import Lib.Adelic.SemilocalAnalysis.LocalFactors
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.LocalFactors
 
 /-!
 # The finite-place lattice datum

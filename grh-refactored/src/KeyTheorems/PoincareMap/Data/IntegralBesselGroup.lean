@@ -1,9 +1,9 @@
 module
 
-public import Lib.Shimura.HeckeTower.HeckeData
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
 public import KeyTheorems.PoincareMap.Data.FillingDataAndTerms
 public import KeyTheorems.PoincareMap.RealPlace.Basic.FrameLattice
-public import New.NumberTheory.General.AdelicRepresentatives
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # Integral points and the level of the Bessel group

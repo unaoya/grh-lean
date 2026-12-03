@@ -1,9 +1,9 @@
 module
 
 public import KeyTheorems.HeckeColength.General.ParahoricCosets
-public import New.LinearAlgebra.LeviSchur.AdjointWeights
+public import Representations.SchurModule.LinearAlgebra.LeviSchur.AdjointWeights
 public import KeyTheorems.HeckeColength.Setting.TwistingData
-public import New.LinearAlgebra.ValuationMatrices
+public import Foundations.LinearAlgebra.ValuationMatrices
 
 /-!
 # Edges, halfway lattices and duality

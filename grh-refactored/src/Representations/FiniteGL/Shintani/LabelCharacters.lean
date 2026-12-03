@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.Geometry.GaloisCovers
-public import Lib.General.LinearAlgebra.IntegralLattices
+public import GaloisRepresentations.Existence.General.Geometry.GaloisCovers
+public import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 public import Representations.FiniteGL.Shintani.CosetDescent
 public import Representations.FiniteGL.Green.TauFunctions
 

@@ -1,6 +1,6 @@
 module
 
-public import KeyTheorems.GoodTwists.Lifting.CupOrthogonalityBounds
+public import GaloisRepresentations.PadicHodge.Lifting.CupOrthogonalityBounds
 public import KeyTheorems.GoodTwists.LocalLoss.CrystallineRanks
 
 /-!
@@ -50,7 +50,7 @@ open New GoodTwists
 /-!
 ## The defect of a crystalline lattice with jumps in a window
 
-`GoodTwists.Lift.FitsWindows η ε b W U` says that the jump set `U` lies in the union of the low window
+`New.Lift.FitsWindows η ε b W U` says that the jump set `U` lies in the union of the low window
 `[-η, η]` and the far window `ε [b, b + W]`.
 -/
 

@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.Exchange.SiegelWeil.Tower.FiniteTateIntegral
-public import Lib.GaloisRep.LocalGlobal.HeckeBaseChange
+public import GaloisRepresentations.Selmer.GaloisRep.LocalGlobal.HeckeBaseChange
 public import New.NumberTheory.Twists.LValues.CriticalPairRatio
 public import New.NumberTheory.Twists.TwistConductorPlaces
 public import New.NumberTheory.Twists.TameCharacters

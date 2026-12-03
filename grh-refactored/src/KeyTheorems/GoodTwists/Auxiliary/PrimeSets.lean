@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.Places.DecompositionCompletion
+public import NumberTheory.NumberFields.ClassField.Places.DecompositionCompletion
 
 /-!
 # Sets of auxiliary primes

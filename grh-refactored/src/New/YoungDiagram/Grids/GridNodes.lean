@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.Lift
-public import Lib.Adelic.Unitary.NegativeSignCounts
+public import AutomorphicTheory.ThetaLift.Weil.Lift
+public import Foundations.LinearAlgebra.Adelic.Unitary.NegativeSignCounts
 public import New.YoungDiagram.Indices.RowIndices
 public import New.YoungDiagram.General.GridMatching
 public import New.NumberTheory.Twists.TameCharacters

@@ -1,13 +1,7 @@
 # grh-snapshot：左 ['New.Data.weylNormSq_compositeLift_le', 'New.Data.IsWeakChainDatum.gaugeLe_restrictedChain_collisionSum']／右 ['New.Data.norm_padic_normalizedMainPairReciprocal_le']
-閉包 左 5238、右 7942、共通 4663、極大 70（表示 42）
+閉包 左 5238、右 7942、共通 4663、極大 70（表示 27）
 | 宣言 | モジュール | 種類 | 左からの距離 | 右からの距離 | 閉包 |
 |---|---|---|---:|---:|---:|
-| `New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination` | New.JetEstimates.Size.GaloisJetBounds | thm | 4 | 6 | 3490 |
-| `New.Parameters.omega_mem_raises_of_schurJet_le` | New.ThetaLift.Kernels.SchurJetGauge | thm | 4 | 8 | 3440 |
-| `New.Parameters.exists_jetSeries_map_eq_thetaProd_pow_mul` | New.ThetaFunction.JetNormalForm | thm | 6 | 10 | 3114 |
-| `New.Parameters.norm_iota_periodFactor_eq_one` | New.ThetaFunction.JetScale.Periods | thm | 6 | 9 | 1829 |
-| `New.Parameters.hasNormalForm_atRoot` | New.ThetaFunction.ThetaProducts.NormalForm | thm | 6 | 8 | 1090 |
-| `New.Space.jetSeries_mul_eq_rescale` | New.ThetaFunction.SpaceTheta.JetLines | thm | 6 | 9 | 953 |
 | `New.Data.classAut_eq_bot_of_le_chosenLevel` | New.AutomorphicForm.Levels.ChosenLevel | thm | 5 | 2 | 674 |
 | `New.Data.chiMLocal_eq_one_of_not_isChosen` | New.NumberTheory.Levels.LevelM.ChosenPlaces | thm | 6 | 6 | 462 |
 | `New.Data.chiMLocal_of_isChosen` | New.NumberTheory.Levels.LevelM.ChosenPlaces | thm | 7 | 7 | 462 |
@@ -35,12 +29,3 @@
 | `New.Data.instFactPrimeN` | New.NumberTheory.Levels.LevelN.Size | thm | 2 | 5 | 341 |
 | `New.Data.instHasLogBoundCastRealCeilIteEqBoolTrueOfHasLogUpperHAddAbsOfNat` | New.Setting.Sizes.Magnitudes | thm | 5 | 4 | 341 |
 | `New.Data.instHasLogUpperAbsReal` | New.Setting.Sizes.Magnitudes | thm | 5 | 4 | 341 |
-| `New.Parameters.intValuation_eq_of_mul_star` | New.NumberTheory.Field.SplitPrimePlaces | thm | 5 | 5 | 143 |
-| `New.HasNormalForm.rescale` | New.ThetaFunction.General.CouplingNormalForm | thm | 6 | 8 | 26 |
-| `New.diagonalWeight_one` | New.ThetaLift.Kernels.DiagonalWeight | thm | 4 | 8 | 24 |
-| `New.weightPrimeSum` | New.NumberTheory.PrimeSums.PartnerWeightSums | def | 2 | 4 | 9 |
-| `New.Seesaw.IsAdmissibleCombination.bindCoeffs_spec` | New.ThetaLift.Chains.AdmissibleCombinations | thm | 2 | 9 | 7 |
-| `New.Seesaw.translations` | New.ThetaLift.Chains.AdmissibleTranslateCombinations | def | 3 | 8 | 5 |
-| `New.Seesaw.IsAdmissibleCombination.singleCoeffs_spec` | New.ThetaLift.Chains.AdmissibleCombinations | thm | 3 | 10 | 3 |
-| `New.Seesaw.IsAdmissibleCombination.sumCoeffs_spec` | New.ThetaLift.Chains.AdmissibleCombinations | thm | 3 | 11 | 3 |
-| `New.map_rescale` | New.ThetaFunction.General.LinearSubstitution | thm | 6 | 10 | 1 |

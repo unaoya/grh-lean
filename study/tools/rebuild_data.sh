@@ -82,7 +82,7 @@ run e2-proof $PY $T/decl_graph.py $ED $A2 e2-proof --title '② の証明（New 
 run e2-parts $PY $T/decl_parts.py $ED $A2 e2-parts --title '② 大きさ＝L 値の部品' --expand exists_log_norm_inner_trivialLift_eq exists_norm_map_inner_trivialLift_eq_mul
 run e4-proof $PY $T/decl_graph.py $ED $A4 e4-proof --title '④ の証明（New の部分）' --min-lines 30 $HIDE
 run e4-parts $PY $T/decl_parts.py $ED $A4 e4-parts --title '④ 鋭さの部品' --expand leastValLE_twelve_of_couplings exists_le_norm_coeff_indicatorDatum
-run e2-lib   $PY $T/lib_inputs.py $ED $A2 e2-lib-inputs --prefix Lib.SiegelWeil Lib.ClassField.HeckeL Lib.DiscreteSeries Lib.Adelic.AutomorphicForms Lib.Weil.CompactLift.RallisFormula --title '② が使う L 値・保型形式の Lib の定理'
+run e2-lib   $PY $T/lib_inputs.py $ED $A2 e2-lib-inputs --prefix AutomorphicTheory.ThetaLift.SiegelWeil NumberTheory.ClassField.HeckeL Lib.DiscreteSeries AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms AutomorphicTheory.ThetaLift.Weil.CompactLift.RallisFormula --title '② が使う L 値・保型形式の Lib の定理'
 run nf-one   $PY $T/decl_graph.py $ED CMLattice.exponentAtRoot_spec normal-form-proof --title '一変数の正規形（命題 6）' --min-lines 15
 run nf-multi $PY $T/decl_graph.py $ED Parameters.hasNormalForm_atRoot nf-multi --title '一変数から多変数へ（定理 5）' --stop CMLattice.exponentAtRoot_spec --min-lines 15
 run count    $PY $T/decl_graph.py $ED Parameters.norm_jet_minorProd_le_of_charges count-proof --title '勘定（正規形 ⇒ jet の付値）' --min-lines 15 --hide New.Reduction.Data --theorems-only

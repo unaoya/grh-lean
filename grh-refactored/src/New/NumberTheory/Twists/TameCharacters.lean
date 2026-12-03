@@ -2,7 +2,7 @@ module
 
 public import New.Setting.Sizes.LiftIndices
 public import New.NumberTheory.Levels.LevelN.Size
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaces
 public import New.NumberTheory.Levels.LevelN.LevelRange
 public import New.Setting.Sizes.Weights

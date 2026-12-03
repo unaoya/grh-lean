@@ -6,7 +6,7 @@ public import New.ThetaLift.PairLifts.AlgebraicPart
 public import New.NumberTheory.Twists.CriticalPairRamification
 public import New.ThetaLift.PairLifts.CharacterLiftNorm
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 
 /-!
 # Conjugate self-duality and local types of attached Galois representations

@@ -1,7 +1,7 @@
 module
 
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
 
 /-!
 # Reduction of integral components at the ramified places

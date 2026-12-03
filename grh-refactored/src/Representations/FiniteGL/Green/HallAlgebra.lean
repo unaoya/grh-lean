@@ -1,7 +1,7 @@
 module
 
-public import Lib.General.Groups.BesselGroups
-public import Lib.General.Groups.CharacterTheory
+public import Foundations.LinearAlgebra.General.Groups.BesselGroups
+public import Foundations.LinearAlgebra.General.Groups.CharacterTheory
 
 /-!
 # Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity

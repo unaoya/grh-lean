@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.Exchange.Setup
-public import Lib.Adelic.HermitianIsometries.SmoothWitt
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.SmoothWitt
 public import KeyTheorems.Exchange.SiegelWeil.Tower.LargeSideConstantTerm
 public import KeyTheorems.Exchange.Weil.LineSlices.TargetZeroTerm
 

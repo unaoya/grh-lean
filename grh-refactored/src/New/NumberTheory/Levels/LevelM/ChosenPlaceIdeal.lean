@@ -3,7 +3,7 @@ module
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds -- shake: keep
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
-public import Lib.Adelic.UnitaryArithmetic.CongruenceLevels
+public import Representations.UnitaryGroups.Adelic.UnitaryArithmetic.CongruenceLevels
 
 /-! # The ideal of the chosen places -/
 

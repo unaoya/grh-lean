@@ -1,11 +1,11 @@
 module
 
-public import New.NumberTheory.Places.PlaceClasses
-public import New.NumberTheory.Places.InducedPlaces
-public import New.NumberTheory.Levels.LevelN.Residues
-public import Lib.General.NumberTheory.PadicAlgebraicClosure
-public import New.NumberTheory.Field.PrimePartners
-public import Lib.General.Algebra.AdicCompletion
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.PlaceClasses
+public import NumberTheory.CyclotomicTower.NumberTheory.Places.InducedPlaces
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.Residues
+public import NumberTheory.NumberFields.General.NumberTheory.PadicAlgebraicClosure
+public import NumberTheory.CyclotomicTower.NumberTheory.Field.PrimePartners
+public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 public import Mathlib.NumberTheory.Harmonic.Bounds
 public import New.NumberTheory.PrimeSums.PrimeSumBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds

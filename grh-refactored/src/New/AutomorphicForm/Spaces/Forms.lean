@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.SmoothAlgebraicForms
 public import New.AutomorphicForm.Spaces.LiftTowerGrading
 public import New.YoungDiagram.Weights.Weights
 

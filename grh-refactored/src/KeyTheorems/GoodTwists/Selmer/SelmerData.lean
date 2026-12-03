@@ -1,8 +1,8 @@
 module
 
-public import Lib.ClassField.SelmerConditions.TameSelmerCocycles
-public import Lib.ClassField.GreenbergWiles.SelmerLevels
-public import Lib.General.NumberTheory.CoefficientRings
+public import GaloisRepresentations.Selmer.ClassField.SelmerConditions.TameSelmerCocycles
+public import GaloisRepresentations.Selmer.ClassField.GreenbergWiles.SelmerLevels
+public import NumberTheory.NumberFields.General.NumberTheory.CoefficientRings
 public import KeyTheorems.GoodTwists.Selmer.AuxiliaryPrimes
 
 /-!

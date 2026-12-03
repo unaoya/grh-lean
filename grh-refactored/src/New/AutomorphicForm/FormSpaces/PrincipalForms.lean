@@ -7,19 +7,19 @@ public import New.AutomorphicForm.Levels.ChosenLevel
 public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 public import New.Setting.Sizes.ResidueCharacterOrder
 public import New.NumberTheory.Levels.LevelN.SplitPrimeValuations
-public import Lib.General.LinearAlgebra.BlockEmbeddings
-public import Lib.Shimura.HeckeTower.HeckeData
-public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
+public import GaloisRepresentations.Existence.Shimura.HeckeTower.HeckeData
+public import AutomorphicTheory.ThetaLift.Weil.CompactLift.ThetaKernelDefs
 public import New.NumberTheory.Sizes.ArithmeticScaleBounds
 public import New.Setting.Sizes.ScaleAndTowerBounds
 public import New.NumberTheory.Twists.TameCharacters
 public import New.NumberTheory.Levels.LevelM.ChosenPlaceFamily
 public import New.YoungDiagram.Indices.RowIndices
 public import Representations.FiniteGL.Shintani.LabelCharacters
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import New.NumberTheory.Levels.LevelN.MatrixReduction
-public import Lib.General.LinearAlgebra.TensorChains
-public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.AutomorphicForm.NumberTheory.Levels.LevelN.MatrixReduction
+public import Foundations.LinearAlgebra.General.LinearAlgebra.TensorChains
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.HeckeEigenforms
 
 /-!
 # Principal, good, and target forms

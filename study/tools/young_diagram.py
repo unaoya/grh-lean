@@ -6,13 +6,13 @@
 対象：
 - 図形そのもの DIAGRAM：持ち上げで使う重さのヤング図形（素点ごとに高さ h の列の本数）。grh `New.Data.columnCount`、
   compact `Data.κ`。
-- 一般論 THEORY：Lib のフォルダ `Lib.GLn.SchurModule`（シューア加群・ワイル加群、詰め方、シューア行列など）。
+- 一般論 THEORY：Lib のフォルダ `AutomorphicTheory.AutomorphicForm.GLn.SchurModule`（シューア加群・ワイル加群、詰め方、シューア行列など）。
 
 角度：
 1. 図形を直接使う宣言：主張（型）に出るか、中身（証明・定義の値）だけに出るか。フォルダごと。定義（def）で中身に使うものの一覧。
 2. 図形に依存する宣言（推移的）：フォルダごとの数。
 3. 証明の主な部品（KEYS）が、図形と一般論のそれぞれに依存するか。
-4. 一般論（Lib.GLn.SchurModule）を直接使う New の宣言：フォルダごと。
+4. 一般論（AutomorphicTheory.AutomorphicForm.GLn.SchurModule）を直接使う New の宣言：フォルダごと。
 辺は共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。
 """
 import builtins
@@ -26,7 +26,7 @@ from depgraph import base, Graph, md_table  # noqa: E402
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DIAGRAM = {"grh": "New.Data.columnCount", "grh-compact": "Data.κ"}
-THEORY = "Lib.GLn.SchurModule"
+THEORY = "AutomorphicTheory.AutomorphicForm.GLn.SchurModule"
 KEYS = {
     "grh": [("⓪ 正規形（多変数）", "Parameters.hasNormalForm_atRoot"),
             ("① 大きさ", "New.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination"),
@@ -131,7 +131,7 @@ def main():
                                           g.count_by(users_theory, level=3).most_common(20)]) + "\n")
         thm = collections.Counter(g.module(t) for x in users_theory for t in g.succ[x] if t in theory)
         print("よく使われる一般論のモジュール（New からの直接の使用の延べ数）：" +
-              "、".join(f"`{m.removeprefix('Lib.GLn.SchurModule.')}`（{k}）" for m, k in thm.most_common(10)) + "\n")
+              "、".join(f"`{m.removeprefix('AutomorphicTheory.AutomorphicForm.GLn.SchurModule.')}`（{k}）" for m, k in thm.most_common(10)) + "\n")
         out = os.path.join(ROOT_DIR, "study", "data", ed, "young-diagram.md")
         open(out, "w", encoding="utf-8").write("\n".join(buf) + "\n")
 

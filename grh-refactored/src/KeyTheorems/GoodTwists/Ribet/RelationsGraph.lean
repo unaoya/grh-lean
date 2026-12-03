@@ -1,6 +1,6 @@
 module
 
-public import Lib.GaloisRep.Main.SelmerModules
+public import GaloisRepresentations.Selmer.GaloisRep.Main.SelmerModules
 
 /-!
 # Cocycles preserving matrix-difference relations and the Artin–Rees graph

@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.MatrixMinors.MinorProducts
+public import Foundations.LinearAlgebra.General.MatrixMinors.MinorProducts
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 
 /-! # Norms of matrix minors under a field homomorphism

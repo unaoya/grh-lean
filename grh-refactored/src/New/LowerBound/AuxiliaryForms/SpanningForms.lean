@@ -6,11 +6,11 @@ public import New.LowerBound.AuxiliaryForms.FirstPath
 public import New.LowerBound.AuxiliaryForms.LastPathPeriods
 public import New.AutomorphicForm.Levels.FirstFactorModulus
 public import New.NumberTheory.Twists.TrivialTwist
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.ThetaLift.Kernels.DefiniteKernelSize -- shake: keep
 public import New.AutomorphicForm.FormSpaces.ClassNumberBounds
-public import New.AutomorphicForm.General.ClassCount
-public import New.AutomorphicForm.General.ShortForms
+public import AutomorphicTheory.AutomorphicForm.General.ClassCount
+public import AutomorphicTheory.AutomorphicForm.General.ShortForms
 
 /-!
 # Spanning by scaled short lifts

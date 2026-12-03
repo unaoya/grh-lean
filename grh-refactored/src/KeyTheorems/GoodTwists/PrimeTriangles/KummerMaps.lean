@@ -1,6 +1,6 @@
 module
 
-public import Lib.ClassField.GreenbergWiles.RelationsModL
+public import GaloisRepresentations.Selmer.ClassField.GreenbergWiles.RelationsModL
 public import KeyTheorems.GoodTwists.PrimeTriangles.MaximalRealGalois
 
 /-!

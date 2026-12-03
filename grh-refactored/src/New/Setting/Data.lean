@@ -1,9 +1,9 @@
 module
 
-public import Lib.General.Geometry.HolomorphicJets
-public import Lib.General.NumberTheory.EmbeddingsAndDifferent
-public import New.ThetaFunction.CMConstants.VacuumCMConstants
-public import New.Setting.Parameters.FieldsAndPlaces
+public import GaloisRepresentations.Existence.General.Geometry.HolomorphicJets
+public import NumberTheory.NumberFields.General.NumberTheory.EmbeddingsAndDifferent
+public import AutomorphicTheory.ThetaFunction.CMConstants.VacuumCMConstants
+public import NumberTheory.CyclotomicTower.Setting.Parameters.FieldsAndPlaces
 
 /-!
 # Admissible data

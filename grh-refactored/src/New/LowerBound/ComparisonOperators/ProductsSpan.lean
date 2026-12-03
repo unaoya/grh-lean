@@ -4,12 +4,12 @@ public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import KeyTheorems.PoincareMap.DiscreteSeries.ArchimedeanCells.ComplexPlace
 public import New.LowerBound.ComparisonOperators.ThetaKernelIsolation
 public import New.LowerBound.CarrierForms.ClassSumExchanges
-public import Lib.SiegelWeil.RallisInner.Reproduction
+public import AutomorphicTheory.ThetaLift.SiegelWeil.RallisInner.Reproduction
 public import New.ThetaLift.PairLifts.CharacterLiftNorm -- shake: keep
 public import New.ThetaLift.SingleLifts.AdjointThetaLift
-public import New.ThetaLift.DescentPair.AuxiliaryPair
+public import AutomorphicTheory.ThetaLift.DescentPair.AuxiliaryPair
 public import New.LowerBound.ComparisonGeometry.LineCoordinates
-public import New.AutomorphicForm.General.ClassCount
+public import AutomorphicTheory.AutomorphicForm.General.ClassCount
 
 /-!
 # Products span
@@ -324,7 +324,8 @@ lemma polyMatrixCoeff_paddedMinorProd (γ : D.Φ → ℤ) (h : GInf D.E (1 ⊕�
       1 1 * holMinorsPi (1 ⊕ᵥ -1) (holomorphicWeight j) h *
         starRingEnd ℂ (holMinorsPi (1 ⊕ᵥ -1) (antiholomorphicWeight j) h) := by
   obtain ⟨-, h_neg_rows, h_pos_rows⟩ := negIndex_posRowIndex_injective_and_padSigns j
-  have h_neg : Exchange.negCount (padSigns j) = D.m := by simp [negCount_signsW, j.2.2]
+  have h_neg : Exchange.negCount (padSigns j) = D.m := by
+    simp [padSigns_eq_sum, negCount_signsW, j.2.2]
   let ν (w : D.Φ) : ℕ := ∑ k : Fin (D.posRank j), (untwistedDescentPair j).colsPlus w k
   let κ (w : D.Φ) : ℕ := card (DetIndex j w) + card (FirstFactorIndex j) + D.m
   -- Each minor in `paddedMinorProd` uses all columns of one sign, so a substitution multiplies it

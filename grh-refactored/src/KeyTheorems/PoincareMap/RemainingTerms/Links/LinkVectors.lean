@@ -110,15 +110,13 @@ lemma frameImage_conjTranspose_mulVec_eq_zero_iff (γ : S.G E) (y : 𝔰.BesselI
   simp only [Function.comp_apply, h_dual, h_z]
   simp [S.N_prime.ne_zero]
 
-/-- Let `γ` have a cell rank `j` (`HasCellRank`): it is in the normal form
-`HasNormOneCommonFrameTail j γ`, the leading minor of order `j` of the products of the frame with its
-image under `γ` is not zero, and `j` is the top index `ϱ + 1` exactly if the discriminant
-`𝗀 = S.termDisc γ` of these two frames is not zero. If `𝗀 = 0`, then `Υ_γ⁻¹ z⁺` is a multiple of
-`z⁺`. -/
+/-- The `z⁺`-coordinate of `Υ_γ⁻¹ z⁺` in `X₀ ⊥ E z⁺`, where `Υ_γ = linkIsometry γ`
+and `inr ()` is the index of `z⁺`. -/
 noncomputable def linkLastCoordinate (γ : S.G E) : E :=
   (linkIsometry γ).symm (Pi.single (inr ()) 1) (inr ())
 
-/-- The scalar action in `HasCellRank.exists_linkIsometry_symm_eq_smul`. -/
+/-- If `γ` has cell rank `j` and the discriminant `S.termDisc γ` vanishes, then
+`Υ_γ⁻¹ z⁺ = linkLastCoordinate γ • z⁺`. -/
 theorem HasCellRank.linkLastCoordinate_spec (hγ : S.HasCellRank j γ)
     (h_disc : S.termDisc γ = 0) :
     (linkIsometry γ).symm (Pi.single (inr ()) 1) = linkLastCoordinate γ • Pi.single (inr ()) 1 := by

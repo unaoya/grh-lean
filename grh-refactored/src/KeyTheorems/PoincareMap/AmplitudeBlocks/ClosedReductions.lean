@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Foundations.LinearAlgebra.General.LinearAlgebra.BlockEmbeddings
 public import KeyTheorems.PoincareMap.Abstract.PositiveType
 public import KeyTheorems.PoincareMap.Terms.Contributing.BesselCharacterAgreement
 

@@ -60,7 +60,7 @@ lemma New.Selmer.mem_range_of_modEq_one {P : Parameters} {D : Data P} {p : ℕ} 
 
 /-- Let `p = D.levelPrime n` be one of the two level primes of the data `D`, let `r = D.r` be the
 rank, `t = D.t = 5 r` and `0 < x ≤ t`. The number `3 r² ((r + t) r + 1)² + 150 (h₂² + 4 t + 2)` is
-the exponent of `p` that `GoodTwists.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
+the exponent of `p` that `New.Lift.hasCupExponent_of_isTameType` gives at the sizes of the data.
 Twice this number is at most `defectBound D p / x`, with
 `defectBound D p = 10⁶ (m / k) (b v_p(M) + λ)` in the nonnegative reals, where `m = D.m`,
 `k = D.k = D.r + 1 - m`, `b = D.natB` is the weight at the b-places, `M = D.M` is the product of the

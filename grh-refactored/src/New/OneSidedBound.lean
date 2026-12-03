@@ -3,7 +3,7 @@ module
 public import New.NumberTheory.DataExistence.Existence
 public import New.MainInequality.MainInequality
 public import New.Criterion
-public import New.NumberTheory.Zeros.PrimeNumberTheorem
+public import NumberTheory.ClassField.NumberTheory.Zeros.PrimeNumberTheorem
 public import Statements
 
 /-!

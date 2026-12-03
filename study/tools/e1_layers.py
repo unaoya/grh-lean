@@ -5,8 +5,8 @@
 - 節点 NODES：(層, 種類, 宣言)。層と種類は手で付けた（種類は Claude の分類）。
 - X → Y は「X から、ほかの節点を通らずに Y に届く」（contract_graph.contracted）。間の宣言は飛ばした。
 - 機械の判定：節点の閉包の、フォルダ SETS の Lib の宣言の数。代数＝ `Lib.Shimura`（CM の一意化と複素テータ。
-  データの土台の `Lib.ClassField`・`Lib.CM` はどこにでも入るので数えない）、解析＝測度・解析・フォック模型・混合模型、
-  組合せ＝ `Lib.GLn.SchurModule`。
+  データの土台の `Lib.ClassField`・`AutomorphicTheory.ThetaFunction.CM` はどこにでも入るので数えない）、解析＝測度・解析・フォック模型・混合模型、
+  組合せ＝ `AutomorphicTheory.AutomorphicForm.GLn.SchurModule`。
 - jet を積分で書く Lib の基本の式 BASE（`jet_jetSeries_eq_theta`・`theta_integrated`）にはほぼすべての節点が届くので、
   図では三段目の節点からの辺だけを描く（表にはすべての節点の数がある）。
 辺は共有の補助の証明 `_proof_N` だけを通る辺を除いた見方。Lib の節点は六角形。
@@ -60,8 +60,8 @@ NODES = {
         (4, "代", "norm_intVacuum_le"),
     ],
 }
-SETS = {"代": ("Lib.Shimura",), "解": ("Lib.General.Measure", "Lib.General.Analysis", "Lib.Weil.Fock", "Lib.Weil.MixedModel"),
-        "合": ("Lib.GLn.SchurModule",)}
+SETS = {"代": ("Lib.Shimura",), "解": ("Foundations.Analysis.General.Measure", "Lib.General.Analysis", "AutomorphicTheory.Weil.Fock", "AutomorphicTheory.Weil.MixedModel"),
+        "合": ("AutomorphicTheory.AutomorphicForm.GLn.SchurModule",)}
 BASE = ("Space.jet_jetSeries_eq_theta", "Space.theta_integrated")
 
 
@@ -115,8 +115,8 @@ def main():
             rows.append([LAYERS[lay].split("：")[0], f"`{short(n)}`", "New" if g.is_new(n) else "Lib",
                          f"{g.module(n).removeprefix('New.').removeprefix('Lib.')}:{g.decls[n]['line']}", KINDS[k]] + hit +
                         [len(cl)])
-        print("表：Claude の分類と、閉包に入る Lib の宣言の数（機械の判定）。代数＝ `Lib.Shimura`、解析＝ `Lib.General.Measure`・"
-              "`Lib.General.Analysis`・`Lib.Weil.Fock`・`Lib.Weil.MixedModel`、組合せ＝ `Lib.GLn.SchurModule`。\n")
+        print("表：Claude の分類と、閉包に入る Lib の宣言の数（機械の判定）。代数＝ `Lib.Shimura`、解析＝ `Foundations.Analysis.General.Measure`・"
+              "`Lib.General.Analysis`・`AutomorphicTheory.Weil.Fock`・`AutomorphicTheory.Weil.MixedModel`、組合せ＝ `AutomorphicTheory.AutomorphicForm.GLn.SchurModule`。\n")
         print(md_table(["層", "宣言", "", "場所", "Claude の分類", "代数（Shimura）", "解析", "組合せ（シューア加群）", "閉包"], rows) + "\n")
         open(os.path.join(ROOT_DIR, "study", "data", ed, "e1-layers.md"), "w", encoding="utf-8").write("\n".join(buf) + "\n")
 

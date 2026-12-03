@@ -1,9 +1,9 @@
 module
 
-public import Lib.Weil.TameAndSplittingCharacters.TameModulus
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.TameModulus
 public import KeyTheorems.Exchange.SiegelWeil.SingularForms.UnimodularCoefficients
 public import KeyTheorems.Exchange.Weil.LineSlices.Slices
-public import Lib.Weil.Construction.SchwartzBruhat
+public import AutomorphicTheory.Weil.Construction.SchwartzBruhat
 
 /-!
 # Standard partners, shear invariance, Gauss sums along lines and coefficients of lifts

@@ -1,7 +1,7 @@
 module
 
-public import New.LinearAlgebra.Colength
-import Lib.General.LinearAlgebra.IntegralLattices
+public import Foundations.LinearAlgebra.Colength
+import Foundations.LinearAlgebra.General.LinearAlgebra.IntegralLattices
 import Mathlib.Algebra.Divisibility.Prod
 
 /-!

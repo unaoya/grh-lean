@@ -1,6 +1,6 @@
 module
 
-public import Lib.LocalGL.HeckeGL
+public import AutomorphicTheory.AutomorphicForm.LocalGL.HeckeGL
 public import New.AutomorphicForm.Levels.SourceLevel
 
 /-!

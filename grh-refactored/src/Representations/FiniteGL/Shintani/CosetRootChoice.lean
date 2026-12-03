@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Groups.TameHilbert90
+public import NumberTheory.NumberFields.General.Groups.TameHilbert90
 public import Representations.FiniteGL.Green.HallAlgebra
 
 /-!

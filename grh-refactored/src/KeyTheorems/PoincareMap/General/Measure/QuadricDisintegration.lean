@@ -1,8 +1,8 @@
 module
 
-public import Lib.General.LinearAlgebra.HermitianMatrices
-public import Lib.General.Measure.HaarModulus
-public import Lib.General.Topology
+public import Foundations.LinearAlgebra.General.LinearAlgebra.HermitianMatrices
+public import Foundations.Analysis.General.Measure.HaarModulus
+public import Foundations.LinearAlgebra.General.Topology
 
 /-!
 # Measures on hermitian quadrics: existence and uniqueness of disintegrations

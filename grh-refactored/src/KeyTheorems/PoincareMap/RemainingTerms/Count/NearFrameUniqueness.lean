@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.LinearAlgebra.SchurModule.Basic
+public import Representations.SchurModule.General.LinearAlgebra.SchurModule.Basic
 public import KeyTheorems.PoincareMap.Terms.Cutoffs.ReducedPoints
 
 /-!

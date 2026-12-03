@@ -1,6 +1,6 @@
 module
 
-public import Lib.Weil.Seesaw
+public import AutomorphicTheory.ThetaLift.Weil.Seesaw
 public import KeyTheorems.Exchange.Squares.SquareLaw
 public import KeyTheorems.Exchange.ExchangeIdentity
 

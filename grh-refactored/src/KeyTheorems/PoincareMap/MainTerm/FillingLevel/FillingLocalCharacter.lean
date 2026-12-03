@@ -1,6 +1,6 @@
 module
 
-public import Lib.Adelic.SemilocalAnalysis.SemilocalProducts
+public import NumberTheory.NumberFields.Adelic.SemilocalAnalysis.SemilocalProducts
 public import KeyTheorems.PoincareMap.Data.BesselLevelStructure
 
 /-!

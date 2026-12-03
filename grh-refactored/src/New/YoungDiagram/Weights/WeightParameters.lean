@@ -2,7 +2,7 @@ module
 
 public import New.YoungDiagram.Indices.TargetParameter
 public import New.YoungDiagram.Weights.WeightColumns
-public import New.YoungDiagram.General.Blocks
+public import Representations.SchurModule.YoungDiagram.General.Blocks
 
 /-!
 # Harish-Chandra parameters, weights and lift diagrams of the definite spaces

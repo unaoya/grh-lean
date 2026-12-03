@@ -1,8 +1,8 @@
 module
 
 public import New.Setting.Data
-public import Lib.General.NumberTheory.IntegralElementsNorm
-public import Lib.General.Algebra.AdicCompletion
+public import NumberTheory.NumberFields.General.NumberTheory.IntegralElementsNorm
+public import NumberTheory.NumberFields.General.Algebra.AdicCompletion
 
 /-!
 # The p-adic size of the chosen-level generator

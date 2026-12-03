@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.HeckeColength.Factorization.EdgeConditions
-public import New.LinearAlgebra.BlockMatrices
+public import Foundations.LinearAlgebra.BlockMatrices
 
 /-!
 # The near inverse of the pairing on edges

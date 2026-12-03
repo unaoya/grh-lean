@@ -66,34 +66,35 @@ namespace PoincareMap.BesselSeriesData
 
 open PoincareMap.Filling New.Filling
 
-/-- The pieces into which a block is split: one for each link, and one for `𝗀 = 0`. -/
-abbrev Piece (E : Type) [Field E] (𝔰 : Shape) : Type :=
+/-- The labels for a block: `some Λ` for each link `Λ` and `none` for terms with `𝗀 = 0`.
+The former name `Piece` referred to the parts of this partition. -/
+abbrev LinkOrDegenerate (E : Type) [Field E] (𝔰 : Shape) : Type :=
   Option (Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E))
 
 open scoped Classical in
-/-- The piece of a term `γ`: its link if `𝗀(γ) = S.termDisc γ ≠ 0`; the terms with `𝗀 = 0` form one
-further piece. -/
-noncomputable def piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : BesselSeriesData E 𝔰)
-    (γ : S.G E) : Piece E 𝔰 :=
+/-- The label of a term `γ` is `some (link γ)` when `S.termDisc γ ≠ 0` and `none` otherwise.
+The former name `piece` referred to the part of the partition indexed by this label. -/
+noncomputable def linkOrDegenerate {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+    (S : BesselSeriesData E 𝔰) (γ : S.G E) : LinkOrDegenerate E 𝔰 :=
   if S.termDisc γ = 0 then none else some (link γ)
 
-/-- The piece of `γ` is the submodule `Λ` if and only if `𝗀(γ) = S.termDisc γ` is not zero and the
-link of `γ` is `Λ`. -/
-lemma piece_eq_some_iff {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
+/-- The label of `γ` is `some Λ` exactly when its discriminant is nonzero and its link is `Λ`. -/
+lemma linkOrDegenerate_eq_some_iff {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+    {S : BesselSeriesData E 𝔰}
     {γ : S.G E} {Λ : Submodule E (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex → E)} :
-    S.piece γ = some Λ ↔ S.termDisc γ ≠ 0 ∧ link γ = Λ := by
-  by_cases h_disc : S.termDisc γ = 0 <;> simp [piece, h_disc]
+    S.linkOrDegenerate γ = some Λ ↔ S.termDisc γ ≠ 0 ∧ link γ = Λ := by
+  by_cases h_disc : S.termDisc γ = 0 <;> simp [linkOrDegenerate, h_disc]
 
-/-- The part `T ∩ S.piece ⁻¹' {κ}` of a stable set `T` in one piece `κ` is stable. A stable set is
-one invariant on both sides under the rational points of the Bessel unipotent group. This holds
-because `S.termDisc` and the link are invariant. -/
-lemma IsStable.inter_piece {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S : BesselSeriesData E 𝔰}
-    {T : Set (S.G E)} (hT : S.IsStable T) (κ : Piece E 𝔰) :
-    S.IsStable (T ∩ S.piece ⁻¹' {κ}) := by
+/-- Restricting a stable set `T` to one label `κ` preserves stability under the rational Bessel
+unipotent points acting on either side. The discriminant and link are invariant under this action. -/
+lemma IsStable.inter_linkOrDegenerate {E : Type} [Field E] [CMType E] {𝔰 : Shape}
+    {S : BesselSeriesData E 𝔰}
+    {T : Set (S.G E)} (hT : S.IsStable T) (κ : LinkOrDegenerate E 𝔰) :
+    S.IsStable (T ∩ S.linkOrDegenerate ⁻¹' {κ}) := by
   classical
   intro u hu u' hu' γ
-  have h_piece : S.piece (u⁻¹ * γ * u') = S.piece γ := by
-    simp [piece, frameDisc_frameGram_inv_mul_mul_of_mem_besselU hu hu',
+  have h_piece : S.linkOrDegenerate (u⁻¹ * γ * u') = S.linkOrDegenerate γ := by
+    simp [linkOrDegenerate, frameDisc_frameGram_inv_mul_mul_of_mem_besselU hu hu',
       link_inv_mul_mul_of_mem_besselU hu hu']
   simp [hT u hu u' hu' γ, h_piece]
 
@@ -188,31 +189,34 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
   -- Expand the square into pairs of pieces. The squares of the pieces with `𝗀 ≠ 0` stay; every
   -- other product is bounded by the sizes of pairs of near representatives that do not lie in the
   -- same link class.
-  let part (κ : Piece E 𝔰) : ℝ≥0∞ := ‖S.amplitudeSum .cut (T ∩ S.piece ⁻¹' {κ}) c s c'‖ₑ
-  let product (p : Piece E 𝔰 × Piece E 𝔰) : ℝ≥0∞ := part p.1 * part p.2
-  let diagonal : Set (Piece E 𝔰 × Piece E 𝔰) := Set.range fun Λ ↦ (some Λ, some Λ)
+  let part (κ : LinkOrDegenerate E 𝔰) : ℝ≥0∞ :=
+    ‖S.amplitudeSum .cut (T ∩ S.linkOrDegenerate ⁻¹' {κ}) c s c'‖ₑ
+  let product (p : LinkOrDegenerate E 𝔰 × LinkOrDegenerate E 𝔰) : ℝ≥0∞ := part p.1 * part p.2
+  let diagonal : Set (LinkOrDegenerate E 𝔰 × LinkOrDegenerate E 𝔰) :=
+    Set.range fun Λ ↦ (some Λ, some Λ)
   have h_diagonal : ∑' p : diagonal, product p =
       ∑' Λ, ‖S.amplitudeSum .cut (T ∩ {γ | S.termDisc γ ≠ 0} ∩ link ⁻¹' {Λ}) c s c'‖ₑ ^ 2 := by
     refine (tsum_range product fun Λ Λ' h ↦ by simpa using h).trans (tsum_congr fun Λ ↦ ?_)
-    have h_set : T ∩ S.piece ⁻¹' {some Λ} = T ∩ {γ | S.termDisc γ ≠ 0} ∩ link ⁻¹' {Λ} :=
-      Set.ext fun γ ↦ by simp [piece_eq_some_iff, and_assoc]
+    have h_set : T ∩ S.linkOrDegenerate ⁻¹' {some Λ} = T ∩ {γ | S.termDisc γ ≠ 0} ∩ link ⁻¹' {Λ} :=
+      Set.ext fun γ ↦ by simp [linkOrDegenerate_eq_some_iff, and_assoc]
     simp only [product, part, h_set, sq]
-  let nearRepsOfPiece (κ : Piece E 𝔰) : Set (S.G E) :=
-    S.nearRepresentativesOver (T ∩ S.piece ⁻¹' {κ}) c s c'
+  let nearRepsOfPiece (κ : LinkOrDegenerate E 𝔰) : Set (S.G E) :=
+    S.nearRepresentativesOver (T ∩ S.linkOrDegenerate ⁻¹' {κ}) c s c'
   let apart : Set (S.G E × S.G E) :=
     {q ∈ S.nearRepresentativesOver T c s c' ×ˢ S.nearRepresentativesOver T c s c' |
       ¬S.InSameLinkClass q.1 q.2}
-  have h_nearReps_subset {κ : Piece E 𝔰} :
+  have h_nearReps_subset {κ : LinkOrDegenerate E 𝔰} :
       nearRepsOfPiece κ ⊆ S.nearRepresentativesOver T c s c' :=
     fun q ⟨⟨⟨hγ, _⟩, h_over⟩, h_rest⟩ ↦ ⟨⟨hγ, h_over⟩, h_rest⟩
-  have h_piece {κ : Piece E 𝔰} {q : S.G E} (hq : q ∈ nearRepsOfPiece κ) : S.piece q = κ :=
+  have h_piece {κ : LinkOrDegenerate E 𝔰} {q : S.G E} (hq : q ∈ nearRepsOfPiece κ) :
+      S.linkOrDegenerate q = κ :=
     (mem_of_mem_nearRepresentativesOver hq).right
   have h_mem (p : ↥diagonalᶜ) (q : nearRepsOfPiece p.val.1) (q' : nearRepsOfPiece p.val.2) :
       (q.val, q'.val) ∈ apart := by
     refine ⟨⟨h_nearReps_subset q.prop, h_nearReps_subset q'.prop⟩,
       fun ⟨h_disc, h_disc', h_link⟩ ↦ p.prop ?_⟩
-    have h_left := piece_eq_some_iff.2 ⟨h_disc, rfl⟩
-    have h_right := piece_eq_some_iff.2 ⟨h_disc', h_link.symm⟩
+    have h_left := linkOrDegenerate_eq_some_iff.2 ⟨h_disc, rfl⟩
+    have h_right := linkOrDegenerate_eq_some_iff.2 ⟨h_disc', h_link.symm⟩
     exact ⟨link q.val, Prod.ext (h_left.symm.trans (h_piece q.prop))
       (h_right.symm.trans (h_piece q'.prop))⟩
   have h_others : ∑' p : ↥diagonalᶜ, product p ≤
@@ -230,20 +234,21 @@ lemma enorm_amplitudeSum_sq_le {E : Type} [Field E] [CMType E] {𝔰 : Shape} {S
       have h_first : q.1.val = q'.1.val := congrArg Prod.fst h
       have h_second : q.2.val = q'.2.val := congrArg Prod.snd h
       exact Prod.ext ((h_piece q.1.prop).symm.trans
-        ((congrArg S.piece h_first).trans (h_piece q'.1.prop)))
-        ((h_piece q.2.prop).symm.trans ((congrArg S.piece h_second).trans (h_piece q'.2.prop)))
+        ((congrArg S.linkOrDegenerate h_first).trans (h_piece q'.1.prop)))
+        ((h_piece q.2.prop).symm.trans ((congrArg S.linkOrDegenerate h_second).trans (h_piece q'.2.prop)))
     calc
       _ ≤ ∑' p, ∑' q, size (terms p q) :=
         ENNReal.tsum_le_tsum fun p ↦
-          enorm_amplitudeSum_mul_le (hT.inter_piece p.val.1) (hT.inter_piece p.val.2)
+          enorm_amplitudeSum_mul_le
+            (hT.inter_linkOrDegenerate p.val.1) (hT.inter_linkOrDegenerate p.val.2)
             (Set.inter_subset_left.trans h_sub) (Set.inter_subset_left.trans h_sub)
       _ ≤ ∑' q : apart, size q :=
         tsum_by_label_le terms size (fun p q ↦ h_mem p q.1 q.2)
           (fun _ ↦ Subtype.val_injective.prodMap Subtype.val_injective) h_label
       _ = _ := ENNReal.tsum_mul_left
   calc
-    _ ≤ (∑' κ, part κ) ^ 2 := by grw [enorm_amplitudeSum_le_tsum_fibre S.piece]
-    _ = ∑' p : Piece E 𝔰 × Piece E 𝔰, product p := by
+    _ ≤ (∑' κ, part κ) ^ 2 := by grw [enorm_amplitudeSum_le_tsum_fibre S.linkOrDegenerate]
+    _ = ∑' p : LinkOrDegenerate E 𝔰 × LinkOrDegenerate E 𝔰, product p := by
       simp_rw [product, sq, ← ENNReal.tsum_mul_right, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_prod]
     _ = ∑' p : diagonal, product p + ∑' p : ↥diagonalᶜ, product p :=
       (ENNReal.summable.tsum_add_tsum_compl (s := diagonal) ENNReal.summable).symm
@@ -347,11 +352,11 @@ theorem linkSecondMoment_le_of_le_frameIntersectionPlaceNormProd {E : Type} [Fie
       {γ : S.G E | S.termDisc γ ≠ 0} ∩ link ⁻¹' {Λ} = terms Λ :=
     Set.ext fun γ ↦ by simp [terms, termsOfLink]
   have h_stable (Λ : Link) : S.IsStable (terms Λ) := by
-    have h_fibre : S.piece ⁻¹' {some Λ} = terms Λ := Set.ext fun γ ↦ by
+    have h_fibre : S.linkOrDegenerate ⁻¹' {some Λ} = terms Λ := Set.ext fun γ ↦ by
       simpa only [Set.mem_preimage, Set.mem_singleton_iff, terms, termsOfLink,
-        Set.mem_ofPred_eq] using (piece_eq_some_iff (γ := γ) (Λ := Λ))
+        Set.mem_ofPred_eq] using (linkOrDegenerate_eq_some_iff (γ := γ) (Λ := Λ))
     have h_all : S.IsStable Set.univ := by simp [IsStable]
-    simpa only [Set.univ_inter, h_fibre] using h_all.inter_piece (some Λ)
+    simpa only [Set.univ_inter, h_fibre] using h_all.inter_linkOrDegenerate (some Λ)
   have h_sub (Λ : Link) : terms Λ ⊆ S.remainingTerms := fun γ ⟨h_disc, _⟩ ↦ .inl h_disc
   let nearRepsInLink (c c' : S.Classes) (p : Ω × Link) : Set (S.G E) :=
     S.nearRepresentativesOver (terms p.2) c p.1 c'

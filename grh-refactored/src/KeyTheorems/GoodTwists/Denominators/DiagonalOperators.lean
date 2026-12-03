@@ -1,6 +1,6 @@
 module
 
-public import Lib.General.Algebra.SeriesBounds
+public import Foundations.PowerSeries.General.Algebra.SeriesBounds
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 

@@ -4,7 +4,7 @@ public import New.AutomorphicForm.FormSpaces.GoodTypes
 public import New.ThetaLift.SingleLifts.DescentPairOfData
 public import New.ThetaLift.SingleLifts.LiftHeckePolynomials -- shake: keep
 public import New.ThetaLift.SingleLifts.TwistGoodLifts
-public import New.ThetaLift.DescentPair.FalseLifts
+public import AutomorphicTheory.ThetaLift.DescentPair.FalseLifts
 
 /-!
 # Composition on good form spaces

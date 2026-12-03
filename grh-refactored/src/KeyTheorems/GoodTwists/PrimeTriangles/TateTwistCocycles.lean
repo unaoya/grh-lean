@@ -1,6 +1,6 @@
 module
 
-public import Lib.PadicHodge.BlochKato
+public import GaloisRepresentations.PadicHodge.BlochKato
 public import KeyTheorems.GoodTwists.PrimeTriangles.EvenClasses
 public import KeyTheorems.GoodTwists.Ribet.FittingBlock
 

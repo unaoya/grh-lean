@@ -2,14 +2,14 @@ module
 
 public import New.YoungDiagram.Sizes.SourceBoxCounts
 public import New.AutomorphicForm.SourceForms.Integrality
-public import Lib.Weil.Unramified.HeckeTransfer
+public import AutomorphicTheory.ThetaLift.Weil.Unramified.HeckeTransfer
 public import New.NumberTheory.Twists.TwistConductorPlaces
 public import New.NumberTheory.Levels.LevelM.PadicGeneratorNorm
 public import New.ThetaLift.UpperRow.ChainValuation
 public import New.AutomorphicForm.SourceForms.MarkedHeckeOperators
 public import New.ThetaLift.UpperRow.RankTwistSpaceCharacter
 public import New.UpperBound.Divisibility.GainComparison
-public import New.ThetaLift.Kernels.SchurJetGauge
+public import AutomorphicTheory.ThetaLift.Kernels.SchurJetGauge
 
 /-!
 # Divisibility of one lift at a neighboring point

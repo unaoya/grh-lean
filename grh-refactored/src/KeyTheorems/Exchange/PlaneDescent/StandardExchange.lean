@@ -1,8 +1,8 @@
 module
 
-public import Lib.Adelic.AutomorphicForms.OppositeSigns
-public import Lib.Adelic.Reduction.DefiniteClassSums
-public import Lib.Weil.DualPair.Flip
+public import AutomorphicTheory.AutomorphicForm.Adelic.AutomorphicForms.OppositeSigns
+public import Representations.UnitaryGroups.Adelic.Reduction.DefiniteClassSums
+public import AutomorphicTheory.Weil.DualPair.Flip
 public import KeyTheorems.Exchange.TopOfTower.ArchimedeanData
 public import KeyTheorems.Exchange.PlaneDescent.RemovingPlanes
 

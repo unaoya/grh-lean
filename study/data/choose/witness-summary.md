@@ -160,31 +160,18 @@
 | `Data.gridDiagEquiv` | `Data.gridDiagEquiv._proof_1` | 0 | 構成的 | exists_equiv_of_card_neg |
 | `Parameters.periodFactor` | `Parameters.periodFactor._proof_6` | 0 | Mathlib などの定理（IsAlgClosed.exists_pow_nat_eq） | CMLattice.chowla_selberg → Exists.imp |
 
-## grh-snapshot（New の choose の箇所 13）
+## grh-snapshot（New の choose の箇所 4）
 
 | 分類 | 箇所 |
 |---|---:|
-| 任意の元（Nonempty） | 4 |
-| 取り出した値から構成 | 3 |
-| 取り出した値の性質 | 2 |
+| Mathlib などの定理（New.AutChar.exists_hasWeight_of_prod_eq_one） | 2 |
 | Mathlib などの定理（Filter.Eventually.exists） | 1 |
-| choose の性質 | 1 |
-| その他（要確認） | 1 |
 | 場合分け・古典（dite） | 1 |
 
 | 定義 | 選ばれる定理 | 定理の閉包 | 分類 | 経路 |
 |---|---|---:|---|---|
-| `New.Parameters.vacuumScale` | `New.Parameters.vacuumBoundConst_spec` | 2670 | 取り出した値から構成（取り出し元：取り出した値の性質） | Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：場合分け・古典（False.elim）））、New.Parameters.exists_isThetaProduct_cmCurve_and_vacuumExpansion → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：場合分け・古典（False.elim |
 | `New.Data.spaceY` | `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt` | 1733 | 場合分け・古典（dite） |  |
 | `New.Data.conjCongruenceExponent` | `New.Data.exists_conj_localCongruence_le` | 471 | Mathlib などの定理（Filter.Eventually.exists） |  |
-| `New.Parameters.cmCurve` | `New.Parameters.cmCurve._proof_1` | 0 | 取り出した値の性質 | New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal → Exists.casesOn［取り出し元：Mathlib などの定理（not_or_intro）、New.exists_mem_lattice_quadGen_mul_half_notMem → Eq.mp → Iff.mpr］ → And.casesOn［取り出し元：取り出 |
-| `New.Data.chiZero` | `New.Data.chiZero._proof_1` | 0 | 取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Module.Baer.extension_property_addMonoidHom）））） | New.Data.exists_char_hasWeight → New.AutChar.exists_hasWeight_of_prod_eq_one → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Module.Baer.extension_property_addMonoidHom）））、New.e |
-| `New.Parameters.cmPeriod` | `New.Parameters.cmCurve._proof_1` | 0 | 取り出した値の性質 | New.QuadField.exists_cmLattice_latticeModule_eq_scaledIdeal → Exists.casesOn［取り出し元：Mathlib などの定理（not_or_intro）、New.exists_mem_lattice_quadGen_mul_half_notMem → Eq.mp → Iff.mpr］ → And.casesOn［取り出し元：取り出 |
-| `New.Parameters.cmPeriod` | `New.Parameters.cmPeriod._proof_1` | 0 | choose の性質 |  |
-| `New.Data.chiM` | `New.Data.chiM._proof_1` | 0 | 取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Module.Baer.extension_property_addMonoidHom）））） | New.Data.exists_char_hasWeight → New.AutChar.exists_hasWeight_of_prod_eq_one → Exists.casesOn［取り出し元：取り出した値から構成（取り出し元：取り出した値から構成（取り出し元：Mathlib などの定理（Module.Baer.extension_property_addMonoidHom）））、New.e |
-| `New.diagonalWeight` | `New.diagonalWeight._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
-| `New.Parameters.chowlaSelbergUnit` | `New.Parameters.chowlaSelbergUnit._proof_7` | 0 | その他（要確認） | New.CMLattice.chowla_selberg → Exists.casesOn［取り出し元：構成：値に choose、New.QuadField.exists_mk_eq_and_prod_eq_one］ → And.casesOn［取り出し元：取り出した値の性質］ |
-| `New.fillingCharge` | `New.fillingCharge._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
-| `New.minorProd` | `New.minorProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
-| `New.columnDetProd` | `New.columnDetProd._proof_1` | 0 | 任意の元（Nonempty） | New.BasisTableau._proof_1 |
+| `New.Data.chiZero` | `New.Data.chiZero._proof_1` | 0 | Mathlib などの定理（New.AutChar.exists_hasWeight_of_prod_eq_one） | New.Data.exists_char_hasWeight |
+| `New.Data.chiM` | `New.Data.chiM._proof_1` | 0 | Mathlib などの定理（New.AutChar.exists_hasWeight_of_prod_eq_one） | New.Data.exists_char_hasWeight |
 

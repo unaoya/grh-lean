@@ -1,10 +1,10 @@
 module
 
-public import Lib.Weil.DualPair.AutomorphicFunctions
-public import Lib.Adelic.HermitianIsometries.IwasawaDecomposition
-public import Lib.Weil.TameAndSplittingCharacters.SplitTameCharacters
-public import Lib.Weil.MixedModel.ZeroTerm
-public import Lib.ClassField.Local.AdelesAtPlaces
+public import AutomorphicTheory.Weil.DualPair.AutomorphicFunctions
+public import Representations.UnitaryGroups.Adelic.HermitianIsometries.IwasawaDecomposition
+public import AutomorphicTheory.Weil.TameAndSplittingCharacters.SplitTameCharacters
+public import AutomorphicTheory.Weil.MixedModel.ZeroTerm
+public import Representations.UnitaryGroups.ClassField.Local.AdelesAtPlaces
 
 /-!
 # Fourier coefficients along the centre of a unipotent radical and their partial means

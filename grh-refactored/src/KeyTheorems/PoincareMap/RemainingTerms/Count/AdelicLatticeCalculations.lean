@@ -1,7 +1,7 @@
 module
 
 public import KeyTheorems.PoincareMap.RemainingTerms.Data.Data
-public import New.NumberTheory.General.AdelicRepresentatives
+public import NumberTheory.NumberFields.NumberTheory.General.AdelicRepresentatives
 
 /-!
 # Matrices and lattice indices over the finite adeles
