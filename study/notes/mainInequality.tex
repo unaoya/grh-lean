@@ -2820,6 +2820,59 @@ $p \ne p_N$、$c \in \mathbb{R}$、$F \in \mathcal{A}(X_m)$ とする。$\|F(g)\
 \end{lemma}
 定理 A(a) の定理~\ref{sub:thm:restrict}（制限の大きさ）に当たる。あちらでは、制限で $p_N^{-(\#\Phi_a\cdot a - fm\Delta/2)}$ 倍を得する。こちらでは、$p \ne p_N$ なら、制限の式の中の $\tau(\bar\pi_N)$ も、行列 $\mathsf{B}$ も、$p$ 進の大きさを変えない。$p = p_N$ は、\ref{sec:Ab-levelN}。
 
+\subsubsection{素数の種類}\label{sec:Ab-kinds}
+
+\noindent\textbf{Lean のファイル}：\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}、\src{New/NumberTheory/PrimeSums/LocalPrimeSums.lean}。
+
+定理 A(b) の評価は、素数ごとに行い、素数の種類で、議論と数が違う。種類を、先に並べる。
+
+\begin{definition}[素数の種類（上界の側）]\label{def:Ab-kinds}
+\leanhead{\lean{Data.IsSmallNonsplit}、\lean{Data.smallNonsplitPrimes}、\lean{Data.IsPlusMinusOneModLifts}、\lean{Data.o₀}、\lean{Data.IsExceptional}、\lean{Data.gain}、\lean{Data.loss}、\lean{Data.allowedLoss}}{New/NumberTheory/PrimeSums/PrimeLossBounds.lean:33、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:160、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:42、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:62、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:68、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:37、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:47、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:200}
+素数 $p$ について：
+\begin{enumerate}[label=(\arabic*),nosep]
+\item \textbf{小さい非分裂}：$p < x_1$ かつ $\chi_K(p) \ne 1$。その全体が $\mathcal{P}_{\mathrm{ns}}$。
+\item \textbf{$\pm1 \bmod m$}：$m \mid p - 1$ または $m \mid p + 1$。
+\item \textbf{例外}：$\chi_K(p) = -1$、(2) でなく、$o_0(p)$ が奇数で $o_0(p) \le \lceil\log_pm\rceil$。$o_0(p)$ は、$-p$ の類の、$(\mathbb{Z}/q_0)^\times$ での位数。
+\item \textbf{分岐}：$p = d$（$K = \mathbb{Q}(\sqrt{-d})$）。$\chi_K(d) = 0$ なので、(1) に入る。
+\item \textbf{レベルの素数}：$p = p_N$。
+\end{enumerate}
+利得と損は、種類で決まる：
+\[
+  \mathrm{gain}_p = m\Bigl(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\sigma}s_p(\kappa(\sigma), \sigma)\Bigr),\qquad
+  \mathrm{err}_p = \begin{cases} 2f(\log b)^2\tfrac{a}{p}\,\epsilon_p & (p \in \mathcal{P}_{\mathrm{ns}}) \\ 2mfb & (p = p_N) \\ 0 & (\text{それ以外}) \end{cases}
+\]
+$s_p(y, \sigma) = v_p\sum_{e \in I_p}\bigl(y/p^e - \kappa(-p^e\sigma)\bigr)_+$ は、素数の和の、$p$ での項。$\epsilon_p = m$（(2) のとき）、$1$（それ以外）。
+\end{definition}
+
+\begin{lemma}[利得が $0$ の素数]\label{lem:Ab-gainzero}
+\leanhead{\lean{Data.gain_eq_zero}、\lean{Data.divisibilityError_eq_zero}}{New/NumberTheory/PrimeSums/PrimeLossBounds.lean:190、New/NumberTheory/PrimeSums/PrimeLossBounds.lean:299}
+$\chi_K(p) = 1$（$K$ で分解）または $p \ge x_1$ なら、$\mathrm{gain}_p = 0$。さらに $p \ne p_N$ なら $\mathrm{err}_p = 0$。
+\end{lemma}
+$p_N$ は、$K$ で分解し、$x_1$ より大きいので、$\mathrm{gain}_{p_N} = 0$ である。
+
+\begin{interpretation}[種類ごとの、議論と数]\label{int:Ab-kinds}
+\begin{center}\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.1\linewidth}p{0.3\linewidth}p{0.3\linewidth}@{}}
+\toprule
+種類 & 利得 & 損（証明が出す量。解釈~\ref{int:Ab-loss}） & 議論 \\
+\midrule
+分解、または $p \ge x_1$（$p \ne p_N$） & $0$ & $0$ & 整を保つ（定理~\ref{thm:generic}） \\
+小さい非分裂、例外でない、$\not\equiv \pm1$ & あり & 衝突 $\le 2fa/p$（$e \ge \lceil\log_pm\rceil + 1$ から）＋図形の比べ $\le 5fa/p$ & 一段の割り切れ方を、$m$ 段ぶん足す（定理~\ref{thm:nonexc}） \\
+小さい非分裂、$\equiv \pm1 \bmod m$ & あり & 衝突 $\le 2mfa/p$（$e \ge 1$ から。$m$ 倍）＋図形の比べ & 同じ議論。損だけ $m$ 倍 \\
+例外 & あり & 余長 $\le (14fa + p/m)/p$ 倍の次元 & 加群 $S_p$ を、ヘッケ作用素でずらす。ヘッケの余長の定理（\ref{sec:Ab-exceptional}） \\
+分岐（$p = d$） & あり & 上に、重なりの項 $\le 2fu$ が加わる & 非分裂と同じ議論の中の、一項 \\
+$p_N$ & $0$ & 重さの和 $\tfrac{m}{2}\sum_\tau\kappa(\tau)$ の程度＋フーリエ変換の分母 & 直接の持ち上げに直す。格子をずらす（\ref{sec:Ab-levelN}、解釈~\ref{int:MI-pNflow}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{種類を分けているのは、衝突である。}衝突は、$\tau$ と $u(-p^e)\tau$ の両方が $a$ の素点（長い行を持つ素点）になること。$u(-p^e)\tau \in \Phi_a$ は、$o_0(p) \mid e$ と同じ（\lean{Data.placeOfInt_mul_mem_aPlaces_iff}）。だから、衝突が起きる最小の $e$ は $o_0(p)$ の倍数で、それが大きければ（$p^e \ge mp$）、損は $m$ で割れる。$\pm1 \bmod m$ と、例外は、それが効かない二つの場合である。
+\item \textbf{Lean の定義は、種類の違う損を、一つの式にまとめてある}（$(\log b)^2$ で一律に抑える。解釈~\ref{int:Ab-loss}）。種類ごとの量に分ける書き換えを、頼んである（候補 144）。
+\item \textbf{和への寄与。}非分裂の小さい素数の分は、合わせて $f\,a\log x_1$ の定数倍。$p_N$ の分は $f\,a\log b$ の定数倍で、こちらが主である。
+\item \textbf{下界の側の種類は、別の分け方である}（解釈~\ref{int:C-primekinds}）：$p > 2b$／$p \le 2b$（結晶的な損）／$p = p_0, p_1$（馴分岐の型）／$N_{\mathrm{GL}}$、$p_i - 1$、類数を割る素数（付値）／$p \le kt$（別の道）。素数の和の側は、大きさ（$p < x$／$x \le p < x_1$）と、$q_0$ を法とする類。\textbf{三つの分け方に、共通の素数の集合は、ほとんど無い}：上界の側は $K$ での分解と $x_1$、下界の側は重さ $b$ とレベル $M$ で決まる。
+\end{itemize}
+\end{interpretation}
+
 \subsubsection{一段の割り切れ方と、足し上げ}\label{sec:Ab-onestep}
 
 \noindent\textbf{Lean のファイル}：\src{New/UpperBound/Divisibility/RestrictedChainValuation.lean}、\src{New/UpperBound/Divisibility/GainComparison.lean}、\src{New/UpperBound/Divisibility/StandardLiftValuation.lean}、\src{New/NumberTheory/PrimeSums/PrimeLossBounds.lean}。
