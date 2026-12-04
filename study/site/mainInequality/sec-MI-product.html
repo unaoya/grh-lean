@@ -70,9 +70,105 @@
 <li><p><strong>二つの側をつなぐのは</strong>、「<span class="math inline">\(p\)</span> で許される」という条件（ひねりの導手が、<span class="math inline">\(p\)</span> とも、<span class="math inline">\(MN\)</span> とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の <span class="math inline">\(\mathrm{gain}_p\)</span> と、下界の側の <span class="math inline">\(2k\,F(p)\log p\)</span> が、対になる）の二つである。どちらも、ひねりへの要求ではない。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="3.2.4" id="int:MI-F-what"><p class="env-head"><span class="env-name">解釈 3.2.4</span><span class="env-title">（<span class="math inline">\(F\)</span> とは何か。なぜ、比にするか）</span></p>
+<div class="env ex" data-num="3.2.4" id="int:MI-sixterms"><p class="env-head"><span class="env-name">解釈 3.2.4</span><span class="env-title">（六つの項：三つの因子 <span class="math inline">\(\times\)</span> 二種類の素点）</span></p>
+
+<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）による。式は、<a class="ref" href="sec-MI-application.html#sec:MI-check">2.3.1</a>、<a class="ref" href="sec-MI-H2.html#sec:MI-H2">2.6</a>〜<a class="ref" href="sec-MI-H6.html#sec:MI-H6">2.10</a> と、格子の定理の主張から。三つの注意は、芯の定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a> の証明を、質問役が読んだもの。</p>
+<p>話の軸（積公式の各項を、打ち消し合うように、上から評価する）を、表にすると、こうなる。<span class="math inline">\(W = F\cdot\det(\text{グラム行列})\)</span> で、グラム行列は、短いベクトル <span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）の部分と、補うベクトル <span class="math inline">\(z\)</span>（<span class="math inline">\(n&#39; = d - n\)</span> 本）の部分からなる。対数を取って、<strong>三つの因子（<span class="math inline">\(y\)</span>、<span class="math inline">\(z\)</span>、<span class="math inline">\(F\)</span>）を、二種類の素点（無限、有限）で</strong>、評価する。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:93%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">因子</th>
+<th style="text-align: left;">無限素点</th>
+<th style="text-align: left;">有限素点（<span class="math inline">\(p\)</span> について足したもの）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）</td>
+<td style="text-align: left;"><span class="math inline">\(n\,\ell\)</span>、<span class="math inline">\(\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \varepsilon\)</span>。長さの定理（シーソーで上の列に移し、jet の行列の積の大きさ）と、張ること、アダマール</td>
+<td style="text-align: left;"><span class="math inline">\(2\sum_pe_p\log p \le 2(d\,I_0 - n\,\hat{G})\)</span>。指数の定理（同じ行列の、割り切れ方。正規形から <span class="math inline">\(s_{\mathrm{fin}}\)</span>）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(z\)</span>（<span class="math inline">\(n&#39;\)</span> 本）</td>
+<td style="text-align: left;"><span class="math inline">\(n&#39;\,b_{\mathrm{aux}}\)</span>、<span class="math inline">\(b_{\mathrm{aux}} = x^{99} + x^{202}b^2\)</span>。粗い長さ</td>
+<td style="text-align: left;"><span class="math inline">\(n&#39;\,b_\gamma\)</span>、<span class="math inline">\(b_\gamma = 2m^2t\,x_1\)</span>。共通の分母 <span class="math inline">\(\gamma\)</span> の費用</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F\)</span>（体積の逆数）</td>
+<td style="text-align: left;"><span class="math inline">\(m\,d\bigl(3fmb(\log b)^2 + k\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fmb}{k} + 3x^{34})\bigr)\bigr)\)</span>。<span class="math inline">\(\psi = 1\)</span>：内積公式で <span class="math inline">\(-s_\infty\)</span>（短い行だけ）、比較作用素のノルム</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_pa_p\log p\)</span>。<span class="math inline">\(\xi_\iota\)</span>：jet の鋭さで <span class="math inline">\(+s_{\mathrm{fin}}\)</span>（短い行だけ。<span class="math inline">\(2k\,F(p)\log p\)</span>）、良いひねりの費用</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><span class="math inline">\(F\)</span> の二つは、合わせて、<span class="math inline">\(d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span> 以下。六つを足すと、積公式で <span class="math inline">\(0\)</span> 以上。消えるもの：<span class="math inline">\(\mathrm{main}\)</span>（<span class="math inline">\(y\)</span> の無限素点と、<span class="math inline">\(F\)</span>）、<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span>（<span class="math inline">\(y\)</span> の無限素点と、<span class="math inline">\(y\)</span> の有限素点。差 <span class="math inline">\(G - \hat{G} \le u + b\)</span> が残る）。移項して、<span class="math inline">\(n \ge d/2\)</span> で割ると、<span class="math inline">\(m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5\)</span>。</p>
+<p><strong>三つの注意。</strong></p>
+<ul>
+<li><p><strong><span class="math inline">\(F\)</span> と、グラム行列式への分け方は、素点ごとに違う。</strong>無限素点では <span class="math inline">\(W = F(1)\cdot\det\mathrm{Gram}(\Theta_1v)\)</span>、素点 <span class="math inline">\(\iota\)</span> では <span class="math inline">\(W = F(\xi_\iota)\cdot\det\mathrm{Gram}(\Theta_{\xi_\iota}v)\)</span>。積は同じ数だが、因子は違う（等式 <span class="math inline">\(F(\xi)\mathrm{vol}(\xi) = F(1)\mathrm{vol}(1)\)</span> がつなぐ）。</p></li>
+<li><p><strong><span class="math inline">\(y\)</span> と <span class="math inline">\(z\)</span> への分かれ方は、等式でなく、上界だけ。</strong>グラム行列式には、<span class="math inline">\(\langle y, z\rangle\)</span> の交差の項があり、二つの積にはならない。無限素点では、<span class="math inline">\(\det\mathrm{Gram}(y, z) \le (y \text{ の共体積})\cdot\prod\|z_i\|^2\)</span>。素点 <span class="math inline">\(\iota\)</span> では、<span class="math inline">\(z\)</span> の行が整（<span class="math inline">\(\gamma\)</span> 倍して）なので、<span class="math inline">\(y\)</span> の小行列式のノルムだけで抑える。上界の和だけが要るので、これで足りる。</p></li>
+<li><p><strong><span class="math inline">\(y\)</span> の、有限素点の分は、二つの埋め込みで測る。</strong><span class="math inline">\(\iota\)</span> と、<span class="math inline">\(\iota \circ\)</span>（複素共役）の両方の指数を掛けるので、<span class="math inline">\(p^{2e_p}\)</span>。結論の <span class="math inline">\(2\delta\)</span> の <span class="math inline">\(2\)</span> は、ここから来る。</p></li>
+</ul>
+<p><strong>長さの側（<span class="math inline">\(y\)</span>）と、体積の側（<span class="math inline">\(F\)</span>）は、どちらも、最後は jet に行く。違い：</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 38%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><span class="math inline">\(y\)</span> の側（長さ、指数）</th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span> の側（体積）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">図形の行</td>
+<td style="text-align: left;">長い行（長さ <span class="math inline">\(a\)</span>。<span class="math inline">\(\Phi_a\)</span>）と、短い行（<span class="math inline">\(w(\tau)\)</span>。<span class="math inline">\(k\)</span> 本）</td>
+<td style="text-align: left;">素点ごとに一行（長さ <span class="math inline">\(c(\tau) - z\)</span>。<span class="math inline">\(w(\tau)\)</span> から <span class="math inline">\(x^{42}\)</span> 以内）。長い行は、無い</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">不等式の向き</td>
+<td style="text-align: left;">jet の上界（大きさは小さい、割り切れ方は大きい）</td>
+<td style="text-align: left;">ノルムの下界（<span class="math inline">\(F\)</span> は、体積の逆数）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">無限素点</td>
+<td style="text-align: left;">jet の行列の積の、大きさの上界</td>
+<td style="text-align: left;">内積公式で、等式。単調性で、<span class="math inline">\(w(\tau)\)</span> に下げる所だけ、不等式</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">有限素点</td>
+<td style="text-align: left;">正規形から、割り切れ方の下界</td>
+<td style="text-align: left;">同じ正規形を、逆向きに（鋭さ）。ある係数の付値が <span class="math inline">\(F(p)\)</span> 以下</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ひねり</td>
+<td style="text-align: left;">許される、すべてのひねりで、同じ評価</td>
+<td style="text-align: left;"><span class="math inline">\(\iota\)</span> ごとの、良いひねり <span class="math inline">\(\xi_\iota\)</span> で、評価</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">大きな補正</td>
+<td style="text-align: left;">長い行の超過を、<span class="math inline">\(p_N\)</span> で落とす</td>
+<td style="text-align: left;">行の長さと <span class="math inline">\(w(\tau)\)</span> のずれを、数 <span class="math inline">\(t\)</span> で吸収。無限素点で <span class="math inline">\(fmb/k\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>短い行が消えるのは、「同じ対象だから、自動的に」ではなく、主項が同じ、二つの別の不等式（上界と、鋭さ）を、示しているからである（解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.5.1</a>）。</p>
+</div>
+<div class="env ex" data-num="3.2.5" id="int:MI-F-what"><p class="env-head"><span class="env-name">解釈 3.2.5</span><span class="env-title">（<span class="math inline">\(F\)</span> とは何か。なぜ、比にするか）</span></p>
 
 <p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、8 章の補題と定義の主張（補題 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">8.4.2</a>、定理 <a class="ref" href="sec-C-liftcost.html#thm:C-liftcost">8.9.3</a>、補題 <a class="ref" href="sec-C-hecke.html#lem:C-G">8.7.2</a>、定義 <a class="ref" href="sec-C-liftcost.html#def:C-Fj">8.9.2</a>、<a class="ref" href="sec-C-chain.html#def:C-F">8.4.3</a>）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 <span class="lean"><code>HasAbsUpToNormPower</code></span> は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。</p>
+<p><strong>なぜ、ひねるか。</strong>ひねらない体積の、<span class="math inline">\(p\)</span> 進の大きさは、抑えられない：<span class="math inline">\(L\)</span> 値の比や、射影の分母が、<span class="math inline">\(p\)</span> で、割れうるからである。そこで、素点 <span class="math inline">\(\iota\)</span> ごとに、それらが、<span class="math inline">\(p\)</span> で、ほとんど割れないひねり <span class="math inline">\(\xi_\iota\)</span> を選び、ひねった体積で評価する。無限素点は、ひねらないまま、測る。ひねった体積と、もとの体積をつなぐ補正が、<span class="math inline">\(F\)</span> である。</p>
 <p><strong><span class="math inline">\(F\cdot\)</span> 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。</strong>体積を、等式で運ぶと（<a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a> の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。<span class="math inline">\(F\)</span> は、その値の分かる因子の、逆数を並べたものである。</p>
 <p><strong>等式に出る数は、三種類。</strong></p>
 <ul>
@@ -123,13 +219,13 @@
 <p><span class="math inline">\(\mathrm{main}\)</span> が出るのは、主な組の行だけで、ほかの行は、費用（誤差）である。主な組は、主項を運ぶので、鋭く測る。分岐した組は、誤差なので、粗くてよい。<strong>良いひねりは、書き換え（等式）には使わない。</strong>等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 <span class="math inline">\(\iota\)</span> で、<span class="math inline">\(F(\xi_\iota)\)</span> の各因子の、<span class="math inline">\(p\)</span> 進の大きさを抑える所だけである。</p>
 <p><strong>説明の順序</strong>（利用者の提案）。<span class="math inline">\(F\)</span> より先に、ひねらない体積の書き換えを述べると、<span class="math inline">\(F\)</span> の意味が分かりやすい：(あ) ひねらない体積は、未知の定数 <span class="math inline">\(\times\)</span>（目標の形式の、<span class="math inline">\(L\)</span> 値に当たる数の積）、(い) ひねると変わる部分は、式で分かる、(う) <span class="math inline">\(F\)</span> は、その式で分かる部分の、逆数、(え) <span class="math inline">\(F(1)\)</span> を無限素点で、<span class="math inline">\(F(\xi_\iota)\)</span> を <span class="math inline">\(\iota\)</span> で測ると、合わせて、全素点での体積 <span class="math inline">\(\approx e^{d\cdot\mathrm{main}}\)</span> が出る（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-lattice">2.1.6</a> の、格子の共体積）。</p>
 </div>
-<div class="env ex" data-num="3.2.5" id="int:MI-product-plan"><p class="env-head"><span class="env-name">解釈 3.2.5</span><span class="env-title">（定理 C の形は、直った：積公式は、組み立てへ）</span></p>
+<div class="env ex" data-num="3.2.6" id="int:MI-product-plan"><p class="env-head"><span class="env-name">解釈 3.2.6</span><span class="env-title">（定理 C の形は、直った：積公式は、組み立てへ）</span></p>
 
 <p class="note">2026-12-04 に、書き直した。以前は「直す予定」だった（候補 145。利用者の方針）。印 <code>snap-20261204-1</code> で、Lean が、この形になった。8 章（<a class="ref" href="part-C.html#part:C">8</a>）の本文は、まだ、以前の形（定理 C が、族 <span class="math inline">\(y\)</span> を仮定に取る形）のままで書いてある所がある。</p>
 <p><strong>以前の形。</strong>定理 C（<code>integral_forms_long_of_targetIndexNorm_le</code>。印 <code>snap-20261204-1</code> で消えた）は、族 <span class="math inline">\(y\)</span> と、その共体積 <span class="math inline">\(c\)</span>、指数 <span class="math inline">\(e_p\)</span>、和 <span class="math inline">\(\delta\)</span> を、仮定に取っていた。これは、定理 A(a)・A(b) の結論の写しで、積公式に乗せるためだけにあった。上界と下界が出会う所が、定理 C の証明の中に、隠れていた。</p>
 <p><strong>何が変わったか。</strong>積公式は、ひねり付きの格子についての一般の定理（格子の定理）として、一度だけ述べる。体積の側は、族 <span class="math inline">\(y\)</span> を取らない主張になり、条件つきの主張でなく、テータ持ち上げの列についての主張として読める。上界と下界が出会う所は、格子の定理の証明の中に、見える。今の形の、定理ごとの一覧は、<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract-lean">2.2.6</a>。</p>
 </div>
-<div class="env ex" data-num="3.2.6" id="int:MI-param-roles"><p class="env-head"><span class="env-name">解釈 3.2.6</span><span class="env-title">（パラメータは、何のために選んであるか：三つの役目）</span></p>
+<div class="env ex" data-num="3.2.7" id="int:MI-param-roles"><p class="env-head"><span class="env-name">解釈 3.2.7</span><span class="env-title">（パラメータは、何のために選んであるか：三つの役目）</span></p>
 
 <p class="note"><strong>確かさ。</strong>利用者のまとめ（積公式の各項の上界が打ち消し合い、「欲しい量 <span class="math inline">\(-\)</span> 小さい誤差 <span class="math inline">\(\ge 0\)</span>」の形になるように、図形・次元・符号・関数を調整している）を、質問に答える役のチャットが、この文書の定義と解釈から、役目で分けたもの（2026-12-04）。Lean を読み直したものではない。</p>
 <div class="center">

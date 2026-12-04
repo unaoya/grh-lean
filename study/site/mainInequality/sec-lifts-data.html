@@ -10,7 +10,7 @@
 <p class="note"><strong>確かさ。</strong>一つめの表は、質問に答える役のチャットが、Lean の定義と説明文を読んで作った表（2026-12-04。Claude Docs の文書「解説の執筆への伝言」の 46 節）を、形を変えて写したものである。二つめの表は、この文書の、ほかの所に書いてあること（とくに、2026-12-04 の調査）を、「何と何を合わせるか」で並べ直した、書き手の整理である。この節のために、新しく Lean を読んではいない。</p>
 <p><strong>問い。</strong>積公式で、意味のある不等式が出るのは、各素点の上界の、大きな項が、ちょうど打ち消すからである（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">2.1.5</a>）。そうなるように、テータ持ち上げたちを、どう用意してあるか。そのための、パラメータの設定は、何か。</p>
 <h4 id="持ち上げ一本を決めるもの">持ち上げ一本を決めるもの。</h4>
-<p>テータ持ち上げは、次の四つで決まる（解釈 <a class="ref" href="sec-lift-jet.html#int:lift-to-theta">4.5.2</a>）。</p>
+<p>テータ持ち上げは、次の四つで決まる（解釈 <a class="ref" href="sec-lift-jet.html#int:lift-to-theta">4.5.3</a>）。</p>
 <ol class="ol-alphparen">
 <li><p><strong>二つの空間</strong>：階数と、符号。</p></li>
 <li><p><strong>無限素点のデータ</strong>：同時調和多項式 <span class="math inline">\(\times\)</span> ガウス関数。源と行き先の、形式の型（定値ならヤング図形、定値でなければ離散系列のパラメータ）を決める。jet では、何階の微分かを決める。</p></li>
@@ -161,7 +161,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>ひねった体積と、ひねらない体積を、同じ数にする</strong>（<span class="math inline">\(F\)</span>）</td>
 <td style="text-align: left;">ひねりは、分裂の指標に <span class="math inline">\(\vartheta^{j+1}\)</span>。ひねりの素点 <span class="math inline">\(Q\)</span> は、<span class="math inline">\(MN\)</span> と素で、共役と交わらない。選んだ素点 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>（<span class="math inline">\(q_2^2\)</span> を法として <span class="math inline">\(1\)</span>）と、指標 <span class="math inline">\(\omega\)</span>。良いひねりを、<span class="math inline">\(\iota\)</span> ごとに選ぶ</td>
-<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-product.html#int:MI-F-what">3.2.4</a>、<a class="ref" href="part-twists.html#part:twists">9</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-product.html#int:MI-F-what">3.2.5</a>、<a class="ref" href="part-twists.html#part:twists">9</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -253,7 +253,7 @@
 <li><p><strong>鋭さは、二つの持ち上げ（上の列と、階数 <span class="math inline">\(1\)</span>）の間で、合わせてある。</strong>3 がその中心で、行の長さ、本数、正規化の三つを、そろえている。4〜6 は、そろえた上で、長い行の分だけが残り、それが、知りたい素数の和になるための設定である。</p></li>
 <li><p><strong>評価の鋭さを保つための設定が、7 と 8 である。</strong>どちらも、「相手の素点が、どこに落ちるか」の話で、素点の集合 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> と、体 <span class="math inline">\(E\)</span> の大きさ、<span class="math inline">\(m\)</span> に、条件を付ける。7 は上界の側（<span class="math inline">\(\Phi_a\)</span> どうし）、8 は下界の側（<span class="math inline">\(\Phi_b\)</span> どうし）。</p></li>
 <li><p><strong>1、2、9、10、11 は、測れる所へ運ぶための設定である。</strong>測れるのは、定値の群の上だけなので、定値でない空間を通る下の列を、恒等式（シーソー、内積公式、交換）で、定値の空間につなぐ。ここで要る精度は、主項を運ぶ所（主な組）だけが鋭く、ほかは、誤差として、粗くてよい。</p></li>
-<li><p>役目で分けると（解釈 <a class="ref" href="sec-MI-product.html#int:MI-param-roles">3.2.6</a>）、6 が「量の形を決める」、3・4・5 が「ちょうど打ち消す」、7〜11 と、大きさの条件が「残りを小さくする、または、測れるようにする」に当たる。</p></li>
+<li><p>役目で分けると（解釈 <a class="ref" href="sec-MI-product.html#int:MI-param-roles">3.2.7</a>）、6 が「量の形を決める」、3・4・5 が「ちょうど打ち消す」、7〜11 と、大きさの条件が「残りを小さくする、または、測れるようにする」に当たる。</p></li>
 </ul>
 <h4 id="正規化が共通であること">正規化が共通であること</h4>
 <p>（表の 3。2026-12-04 に、Lean の証明を読む調査で確かめた。核の定義は、書き手も読んだ）。</p>

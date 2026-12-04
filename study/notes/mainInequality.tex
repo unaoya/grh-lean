@@ -1761,8 +1761,52 @@ $F$ & $F(1)$ の大きさ（式から） & $F(\xi_\iota)$ の大きさ $\mathrm{
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[六つの項：三つの因子 $\times$ 二種類の素点]\label{int:MI-sixterms}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）による。式は、\ref{sec:MI-check}、\ref{sec:MI-H2}〜\ref{sec:MI-H6} と、格子の定理の主張から。三つの注意は、芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} の証明を、質問役が読んだもの。}}
+
+話の軸（積公式の各項を、打ち消し合うように、上から評価する）を、表にすると、こうなる。$W = F\cdot\det(\text{グラム行列})$ で、グラム行列は、短いベクトル $y$（$n$ 本）の部分と、補うベクトル $z$（$n' = d - n$ 本）の部分からなる。対数を取って、\textbf{三つの因子（$y$、$z$、$F$）を、二種類の素点（無限、有限）で}、評価する。
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\toprule
+因子 & 無限素点 & 有限素点（$p$ について足したもの） \\
+\midrule
+$y$（$n$ 本） & $n\,\ell$、$\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \varepsilon$。長さの定理（シーソーで上の列に移し、jet の行列の積の大きさ）と、張ること、アダマール & $2\sum_pe_p\log p \le 2(d\,I_0 - n\,\hat{G})$。指数の定理（同じ行列の、割り切れ方。正規形から $s_{\mathrm{fin}}$） \\[3pt]
+$z$（$n'$ 本） & $n'\,b_{\mathrm{aux}}$、$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$。粗い長さ & $n'\,b_\gamma$、$b_\gamma = 2m^2t\,x_1$。共通の分母 $\gamma$ の費用 \\[3pt]
+$F$（体積の逆数） & $m\,d\bigl(3fmb(\log b)^2 + k\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fmb}{k} + 3x^{34})\bigr)\bigr)$。$\psi = 1$：内積公式で $-s_\infty$（短い行だけ）、比較作用素のノルム & $\sum_pa_p\log p$。$\xi_\iota$：jet の鋭さで $+s_{\mathrm{fin}}$（短い行だけ。$2k\,F(p)\log p$）、良いひねりの費用 \\
+\bottomrule
+\end{tabular}
+\end{center}
+$F$ の二つは、合わせて、$d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$ 以下。六つを足すと、積公式で $0$ 以上。消えるもの：$\mathrm{main}$（$y$ の無限素点と、$F$）、$G$ と $\hat{G}$（$y$ の無限素点と、$y$ の有限素点。差 $G - \hat{G} \le u + b$ が残る）。移項して、$n \ge d/2$ で割ると、$m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5$。
+
+\textbf{三つの注意。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{$F$ と、グラム行列式への分け方は、素点ごとに違う。}無限素点では $W = F(1)\cdot\det\mathrm{Gram}(\Theta_1v)$、素点 $\iota$ では $W = F(\xi_\iota)\cdot\det\mathrm{Gram}(\Theta_{\xi_\iota}v)$。積は同じ数だが、因子は違う（等式 $F(\xi)\mathrm{vol}(\xi) = F(1)\mathrm{vol}(1)$ がつなぐ）。
+\item \textbf{$y$ と $z$ への分かれ方は、等式でなく、上界だけ。}グラム行列式には、$\langle y, z\rangle$ の交差の項があり、二つの積にはならない。無限素点では、$\det\mathrm{Gram}(y, z) \le (y \text{ の共体積})\cdot\prod\|z_i\|^2$。素点 $\iota$ では、$z$ の行が整（$\gamma$ 倍して）なので、$y$ の小行列式のノルムだけで抑える。上界の和だけが要るので、これで足りる。
+\item \textbf{$y$ の、有限素点の分は、二つの埋め込みで測る。}$\iota$ と、$\iota \circ$（複素共役）の両方の指数を掛けるので、$p^{2e_p}$。結論の $2\delta$ の $2$ は、ここから来る。
+\end{itemize}
+
+\textbf{長さの側（$y$）と、体積の側（$F$）は、どちらも、最後は jet に行く。違い：}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\toprule
+ & $y$ の側（長さ、指数） & $F$ の側（体積） \\
+\midrule
+図形の行 & 長い行（長さ $a$。$\Phi_a$）と、短い行（$w(\tau)$。$k$ 本） & 素点ごとに一行（長さ $c(\tau) - z$。$w(\tau)$ から $x^{42}$ 以内）。長い行は、無い \\[2pt]
+不等式の向き & jet の上界（大きさは小さい、割り切れ方は大きい） & ノルムの下界（$F$ は、体積の逆数） \\[2pt]
+無限素点 & jet の行列の積の、大きさの上界 & 内積公式で、等式。単調性で、$w(\tau)$ に下げる所だけ、不等式 \\[2pt]
+有限素点 & 正規形から、割り切れ方の下界 & 同じ正規形を、逆向きに（鋭さ）。ある係数の付値が $F(p)$ 以下 \\[2pt]
+ひねり & 許される、すべてのひねりで、同じ評価 & $\iota$ ごとの、良いひねり $\xi_\iota$ で、評価 \\[2pt]
+大きな補正 & 長い行の超過を、$p_N$ で落とす & 行の長さと $w(\tau)$ のずれを、数 $t$ で吸収。無限素点で $fmb/k$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+短い行が消えるのは、「同じ対象だから、自動的に」ではなく、主項が同じ、二つの別の不等式（上界と、鋭さ）を、示しているからである（解釈~\ref{int:sfin-birth}）。
+\end{interpretation}
+
 \begin{interpretation}[$F$ とは何か。なぜ、比にするか]\label{int:MI-F-what}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、8 章の補題と定義の主張（補題~\ref{lem:C-chaineq}、定理~\ref{thm:C-liftcost}、補題~\ref{lem:C-G}、定義~\ref{def:C-Fj}、\ref{def:C-F}）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 \lean{HasAbsUpToNormPower} は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。}}
+
+\textbf{なぜ、ひねるか。}ひねらない体積の、$p$ 進の大きさは、抑えられない：$L$ 値の比や、射影の分母が、$p$ で、割れうるからである。そこで、素点 $\iota$ ごとに、それらが、$p$ で、ほとんど割れないひねり $\xi_\iota$ を選び、ひねった体積で評価する。無限素点は、ひねらないまま、測る。ひねった体積と、もとの体積をつなぐ補正が、$F$ である。
 
 \textbf{$F\cdot$ 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。}体積を、等式で運ぶと（\ref{sec:C-flow} の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。$F$ は、その値の分かる因子の、逆数を並べたものである。
 
@@ -3268,6 +3312,31 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 運ぶ形式の持ち上げで、jet をどう使うかは、読んでいない。
 
 \textbf{素数の分布との結びつき}（解釈~\ref{int:MI-why}）。知りたいのは、素数の和 $s_{\mathrm{fin}}$ の、平均からのズレである。$s_{\mathrm{fin}}$ は、jet の割り切れ方としてしか出てこない。だから、jet が成分に出る対象（持ち上げた形式）を作り、割り切れ方を、大きさと一緒に測って、積公式で比べる。\textbf{行の長さと、重さの選び方が、どの類の素数を、どの長さまで数えた和が出るかを決める}：長い行 $a$ が、$1 \bmod q_0$ の類を $x$ まで、短い行 $w$ が、ほかの類を $x_1$ まで（解釈~\ref{int:MI-excess}）。重さの図形の設計（定義~\ref{def:forms}）は、この原理を通して、素数の和の形の設計になっている。
+
+\begin{interpretation}[定値の群では、形式が、有限個の値で決まる：代数的保型形式]\label{int:definite-groups}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）による。数学の部分は、標準の事実（Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）。Lean との対応は、質問役が読んだ定義と注釈による。}}
+
+\textbf{設定。}$G = U(V)$、$V$ は、CM 体 $E$ の上の、正定値のエルミート空間。すると、$G(\mathbb{R}) = \prod_\tau U(n)$ は、コンパクトである。保型形式は、$G(\mathbb{Q})\backslash G(\mathbb{A})$ の上の関数で、右から、レベル $K_f$（有限アデールの、開コンパクト部分群）で不変、$G(\mathbb{R})$ について、決まった型（有限次元の表現 $W$）を持つもの。
+
+\textbf{コンパクトであることから、出ること。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item $G(\mathbb{R})$ がコンパクトなので、$G(\mathbb{Q})$ は、$G(\mathbb{A}_f)$ の中で離散。だから、$\Gamma_i = G(\mathbb{Q}) \cap g_iK_fg_i^{-1}$ は、有限群。
+\item 両側剰余類 $G(\mathbb{Q})\backslash G(\mathbb{A}_f)/K_f$ は、有限集合（類数の有限性）。格子の言葉では、同じ種に属する格子の、類の数である。
+\item だから、形式は、代表 $g_1, \dots, g_h$ での値 $f(g_i) \in W^{\Gamma_i}$ で決まる。空間は、有限次元で、解析的な条件（正則性、増大度）は、一切、要らない。
+\end{enumerate}
+
+\textbf{代数的保型形式}（Gross）。$f : G(\mathbb{A}_f)/K_f \to W$、$f(\gamma g) = \gamma\cdot f(g)$（$\gamma \in G(\mathbb{Q})$）。$W$ は、代数的な表現（ヤング図形で決まる、ワイル加群）なので、有理構造と、整な構造が、自然に在る：値が、$W$ の格子に入れば、整。大きさは、有限個の値の、共役のノルムの上限で、測れる。
+
+\textbf{定値でない群との違い。}$G(\mathbb{R})$ がコンパクトでないと、$G(\mathbb{Q})\backslash G(\mathbb{A})/K_f$ は、局所対称空間の、有限個の和（無限集合）で、形式は、解析的な関数（離散系列の型、増大度）である。整数性も、大きさも、直接は、扱えない。
+
+\textbf{この証明での使われ方。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 源 $X_0$、上の列 $X_j$、行き先 $Y_m$、補助の $V_j$、階数 $1$ の持ち上げの行き先 $U(2z)$、もう一つの格子 $\tilde{Y}$ の端は、すべて、定値である。そこで、整数性と、大きさを測る。
+\item 上限ノルム（有限個の値の、最大）と、二乗和のノルムの切り替えに、類の数が入る（長さの定理の、定数 $K_{\mathrm{cl}}$）。
+\item 定値の群への、テータ持ち上げの、点 $g_i$ での値は、有限のテータ和で、重さの成分を取ると、CM 点での jet になる（次の解釈）。だから、定値の側では、大きさも、割り切れ方も、jet で測れる。
+\item \textbf{作用素のノルム（比）を、絶対的な大きさにする所}：jet の行列の評価は、入力と出力の、比しか与えない。源の空間（定値の $X_0$ の上の形式）で、整で、上限ノルムが有界な形式が、空間を張る（定理~\ref{thm:span}）ことを使って、「短い入力の像は、短い」にする。入力を整に取るので、同じベクトルの割り切れ方を、指数の定理で測れる。
+\end{itemize}
+\end{interpretation}
 
 \begin{interpretation}[テータ持ち上げの定義から、テータ関数が出てくるまで]\label{int:lift-to-theta}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。Lean の定義と説明文（\textsf{ThetaLift/Weil}、\textsf{CompactLift/DefiniteThetaLift}、\textsf{ThetaFunction/Weil}、\textsf{JetNormalForm}、\textsf{TightFrames}、\textsf{VacuumData}）を読んだもので、証明は読んでいない、とのこと。定値の群についての部分は、標準の事実（Gross 1999、Borel–Harish-Chandra）。この節の終わりに、以前「書いていない」としていた二点（重さと微分、CM 点）を、埋めるものである。}}
@@ -6149,6 +6218,14 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 良いひねりは、書き換え（等式）には使わない。等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 $\iota$ で、各因子の、$p$ 進の大きさを抑える所だけである。ひねりは、$\iota$ ごとに選ぶ。
 
 \paragraph{段 (4)：比較作用素の構成。}運ぶ形式から、比較作用素までの、七つの段と、空間 $S$ の符号への条件は、\ref{sec:lifts-data} の「比較作用素と、空間 $S$」に書いた。下の「分かっていないこと」の一つめの項目（$S$ の階数、$6m + 1$）は、そこで、分かった範囲を埋めてある：負の個数 $m$ は強制され、正の個数は、$m$ 以上の偶数であれば足り、$6m + 1$ は、$2\cdot3m$ より大きい、最小の数である。$t = 5r$ が要る条件（$t > 3r + 18m + 5$）は、偽の持ち上げの降下を、双曲平面の塔の上で消す所に在る（解釈~\ref{int:MI-parameters}）。
+
+\paragraph{階数 $1$ の持ち上げ $U(1) \to U(2z)$：三つの言い換え}（質問役が、Lean の説明文と主張を読んだもの。証明は読んでいない）。源は、定値の直線のユニタリ群 $U(1)$ と、その上の指標 $\nu\vartheta$。行き先は、定値の $U(2z)$。持ち上げるのは、定数関数 $1$ で、指標 $\nu\vartheta$ は、ヴェイユ表現の、分裂の指標に入る。できる形式 $\varphi$ の重さは、素点 $\tau$ ごとに、長さ $c(\tau) - z$ の行、一つ。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{形式として}：行き先が定値なので、$\varphi$ は、有限個の類での値の並び。各値は、テータの有限和で、重さの成分を取ると、CM 点での、$(c(\tau) - z)$ 階の微分（jet）。
+\item \textbf{$L$ 値として}（内積公式の、二回目）：$\|\theta(1)\|^2$ は、真空の係数の和の、定数倍。階数 $2z'$（$z' > 1$）では、その和が、$\nu\vartheta$ の逆の、部分ヘッケ $L$ 値を、オイラー因子の部分積で割ったものになる。
+\item \textbf{jet として}：だから、$L$ 値（の代数的な部分）は、jet の、有限個の値の、二乗和である。
+\end{itemize}
+測り方：主な組の、正規化した $1/\|\varphi\|^2$ を測る。素点 $\iota$ では、$1/\|\varphi\|^2 = \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle/(\langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle)$（$\Xi$、$\Xi'$ は、$\iota$ と、その共役についての、試験の形式）。分子は、射影の分母（良いひねり）。分母は、「$\varphi$ の jet が、$p$ で、$F(p)$ より余計には割れない」（鋭さ）。なぜ、扱いやすいか：源が指標で（未知の固有形式でない）、図形が行一つで、$L$ 値が、CM 体のヘッケ指標のものだから。
 
 \paragraph{段 (5)(6)：主な組と、鋭さ。}無限素点は、鋭さでなく、内積公式による、正確な値（単調性で、行の長さを、重さに下げる所だけが、不等式）。$p$ 進は、鋭さ（上界の側と同じ正規形の定理を、逆向きに使う。分解する素数では、カッツの評価）。上の列と、階数 $1$ の持ち上げの、正規化が共通であること、試験の形式の区画、六つの写し、近い組は、解釈~\ref{int:sfin-birth} と \ref{sec:lifts-data} に書いた。
 

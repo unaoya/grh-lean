@@ -170,7 +170,27 @@
 </div>
 <p>運ぶ形式の持ち上げで、jet をどう使うかは、読んでいない。</p>
 <p><strong>素数の分布との結びつき</strong>（解釈 <a class="ref" href="part-stage.html#int:MI-why">1.0.14</a>）。知りたいのは、素数の和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> の、平均からのズレである。<span class="math inline">\(s_{\mathrm{fin}}\)</span> は、jet の割り切れ方としてしか出てこない。だから、jet が成分に出る対象（持ち上げた形式）を作り、割り切れ方を、大きさと一緒に測って、積公式で比べる。<strong>行の長さと、重さの選び方が、どの類の素数を、どの長さまで数えた和が出るかを決める</strong>：長い行 <span class="math inline">\(a\)</span> が、<span class="math inline">\(1 \bmod q_0\)</span> の類を <span class="math inline">\(x\)</span> まで、短い行 <span class="math inline">\(w\)</span> が、ほかの類を <span class="math inline">\(x_1\)</span> まで（解釈 <a class="ref" href="part-stage.html#int:MI-excess">1.0.15</a>）。重さの図形の設計（定義 <a class="ref" href="part-stage.html#def:forms">1.0.7</a>）は、この原理を通して、素数の和の形の設計になっている。</p>
-<div class="env ex" data-num="4.5.2" id="int:lift-to-theta"><p class="env-head"><span class="env-name">解釈 4.5.2</span><span class="env-title">（テータ持ち上げの定義から、テータ関数が出てくるまで）</span></p>
+<div class="env ex" data-num="4.5.2" id="int:definite-groups"><p class="env-head"><span class="env-name">解釈 4.5.2</span><span class="env-title">（定値の群では、形式が、有限個の値で決まる：代数的保型形式）</span></p>
+
+<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）による。数学の部分は、標準の事実（Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）。Lean との対応は、質問役が読んだ定義と注釈による。</p>
+<p><strong>設定。</strong><span class="math inline">\(G = U(V)\)</span>、<span class="math inline">\(V\)</span> は、CM 体 <span class="math inline">\(E\)</span> の上の、正定値のエルミート空間。すると、<span class="math inline">\(G(\mathbb{R}) = \prod_\tau U(n)\)</span> は、コンパクトである。保型形式は、<span class="math inline">\(G(\mathbb{Q})\backslash G(\mathbb{A})\)</span> の上の関数で、右から、レベル <span class="math inline">\(K_f\)</span>（有限アデールの、開コンパクト部分群）で不変、<span class="math inline">\(G(\mathbb{R})\)</span> について、決まった型（有限次元の表現 <span class="math inline">\(W\)</span>）を持つもの。</p>
+<p><strong>コンパクトであることから、出ること。</strong></p>
+<ol class="ol-arabicparen">
+<li><p><span class="math inline">\(G(\mathbb{R})\)</span> がコンパクトなので、<span class="math inline">\(G(\mathbb{Q})\)</span> は、<span class="math inline">\(G(\mathbb{A}_f)\)</span> の中で離散。だから、<span class="math inline">\(\Gamma_i = G(\mathbb{Q}) \cap g_iK_fg_i^{-1}\)</span> は、有限群。</p></li>
+<li><p>両側剰余類 <span class="math inline">\(G(\mathbb{Q})\backslash G(\mathbb{A}_f)/K_f\)</span> は、有限集合（類数の有限性）。格子の言葉では、同じ種に属する格子の、類の数である。</p></li>
+<li><p>だから、形式は、代表 <span class="math inline">\(g_1, \dots, g_h\)</span> での値 <span class="math inline">\(f(g_i) \in W^{\Gamma_i}\)</span> で決まる。空間は、有限次元で、解析的な条件（正則性、増大度）は、一切、要らない。</p></li>
+</ol>
+<p><strong>代数的保型形式</strong>（Gross）。<span class="math inline">\(f : G(\mathbb{A}_f)/K_f \to W\)</span>、<span class="math inline">\(f(\gamma g) = \gamma\cdot f(g)\)</span>（<span class="math inline">\(\gamma \in G(\mathbb{Q})\)</span>）。<span class="math inline">\(W\)</span> は、代数的な表現（ヤング図形で決まる、ワイル加群）なので、有理構造と、整な構造が、自然に在る：値が、<span class="math inline">\(W\)</span> の格子に入れば、整。大きさは、有限個の値の、共役のノルムの上限で、測れる。</p>
+<p><strong>定値でない群との違い。</strong><span class="math inline">\(G(\mathbb{R})\)</span> がコンパクトでないと、<span class="math inline">\(G(\mathbb{Q})\backslash G(\mathbb{A})/K_f\)</span> は、局所対称空間の、有限個の和（無限集合）で、形式は、解析的な関数（離散系列の型、増大度）である。整数性も、大きさも、直接は、扱えない。</p>
+<p><strong>この証明での使われ方。</strong></p>
+<ul>
+<li><p>源 <span class="math inline">\(X_0\)</span>、上の列 <span class="math inline">\(X_j\)</span>、行き先 <span class="math inline">\(Y_m\)</span>、補助の <span class="math inline">\(V_j\)</span>、階数 <span class="math inline">\(1\)</span> の持ち上げの行き先 <span class="math inline">\(U(2z)\)</span>、もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span> の端は、すべて、定値である。そこで、整数性と、大きさを測る。</p></li>
+<li><p>上限ノルム（有限個の値の、最大）と、二乗和のノルムの切り替えに、類の数が入る（長さの定理の、定数 <span class="math inline">\(K_{\mathrm{cl}}\)</span>）。</p></li>
+<li><p>定値の群への、テータ持ち上げの、点 <span class="math inline">\(g_i\)</span> での値は、有限のテータ和で、重さの成分を取ると、CM 点での jet になる（次の解釈）。だから、定値の側では、大きさも、割り切れ方も、jet で測れる。</p></li>
+<li><p><strong>作用素のノルム（比）を、絶対的な大きさにする所</strong>：jet の行列の評価は、入力と出力の、比しか与えない。源の空間（定値の <span class="math inline">\(X_0\)</span> の上の形式）で、整で、上限ノルムが有界な形式が、空間を張る（定理 <a class="ref" href="sec-connect.html#thm:span">6.2.14</a>）ことを使って、「短い入力の像は、短い」にする。入力を整に取るので、同じベクトルの割り切れ方を、指数の定理で測れる。</p></li>
+</ul>
+</div>
+<div class="env ex" data-num="4.5.3" id="int:lift-to-theta"><p class="env-head"><span class="env-name">解釈 4.5.3</span><span class="env-title">（テータ持ち上げの定義から、テータ関数が出てくるまで）</span></p>
 
 <p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。Lean の定義と説明文（<span class="sans-serif">ThetaLift/Weil</span>、<span class="sans-serif">CompactLift/DefiniteThetaLift</span>、<span class="sans-serif">ThetaFunction/Weil</span>、<span class="sans-serif">JetNormalForm</span>、<span class="sans-serif">TightFrames</span>、<span class="sans-serif">VacuumData</span>）を読んだもので、証明は読んでいない、とのこと。定値の群についての部分は、標準の事実（Gross 1999、Borel–Harish-Chandra）。この節の終わりに、以前「書いていない」としていた二点（重さと微分、CM 点）を、埋めるものである。</p>
 <ol class="ol-arabicparen">
@@ -185,7 +205,7 @@
 </div>
 <p><strong>この節を書いて分かったこと、確かでないこと。</strong></p>
 <ul>
-<li><p>「重さの成分を取り出すこと <span class="math inline">\(=\)</span> 多項式の微分を当てること」の理由と、CM 点が出る理由は、上の解釈 <a class="ref" href="#int:lift-to-theta">4.5.2</a> の (4)(5) に書いた（Lean の定義と説明文による。証明は読んでいない）。</p></li>
+<li><p>「重さの成分を取り出すこと <span class="math inline">\(=\)</span> 多項式の微分を当てること」の理由と、CM 点が出る理由は、上の解釈 <a class="ref" href="#int:lift-to-theta">4.5.3</a> の (4)(5) に書いた（Lean の定義と説明文による。証明は読んでいない）。</p></li>
 <li><p>割り切れ方の評価から <span class="math inline">\(s_{\mathrm{fin}}\)</span> の式までの勘定は、解釈 <a class="ref" href="#int:sfin-birth">4.5.1</a> に書いた。</p></li>
 </ul>
 
