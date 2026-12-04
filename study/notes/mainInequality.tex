@@ -2959,6 +2959,32 @@ $c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）
 \item \textbf{鋭さ}（\ref{sec:C-flow} の「不等式の向き」）。上の二つは、上からの評価（大きすぎない、十分割り切れる）である。下の側では、逆向き（ノルムが、実際にそれだけ大きい。それより余計には、割り切れない）が要る。これが、jet の評価の鋭さで、三つめの測り方である。
 \end{itemize}
 
+\begin{interpretation}[$s_{\mathrm{fin}}$ が生まれる場所：正規形から、割り切れ方へ]\label{int:sfin-birth}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}正規形の主張（\lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）と、割り切れ方の定理（定理~\ref{thm:jetdiv}、定義~\ref{def:predicted}）は、主張を読んだ。「$\exp$ の展開から、どうやって $(\ell/p^e - w)_+$ が出るか」の勘定は、コードの調査の報告と、式の形からの、書き手の読みで、証明は読んでいない。分解する素数についての項目も、主張の形からの理解である。}}
+
+知りたい量 $s_{\mathrm{fin}}$ が、証明の中で、実際に生まれるのは、\textbf{テータ関数のテイラー級数の正規形から、jet が素数 $p$ で、どれだけ割り切れるかを数える}所である。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{整な級数なら、階乗ぶん、割り切れる。}jet は、$\ell$ 階の微分の値で、テイラー係数の $\ell!$ 倍である。テイラー級数の係数が、$p$ 進で整なら、jet は $\ell!$ で割り切れる。$\ell!$ の中の $p$ の指数は $\sum_e\lfloor\ell/p^e\rfloor$。これが、「箱一つにつき、ほぼ $\tfrac{1}{p-1}$」という、割り切れ方の主な部分（$\gamma_p$）である。
+\item \textbf{分解しない素数では、整でない因子が付く。}テイラー級数は、正規形
+\[
+  F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e}\sum_j\lambda_{ej}\,\Gamma_e^{\,p^j}\Bigr),\qquad \Gamma_e = \sum_iz_{\tau,i}^{\,p^e}\,z_{\tau',i},\qquad \tau' = u(-p^e)\,\tau
+\]
+を持つ。$W$ は、整な級数。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたものである。出どころは、CM 楕円曲線の形式群の、フロベニウスの合同で、有限素点だけの主張である。
+\item \textbf{$\exp$ の分だけ、割り切れ方が、階乗から、ずれる。}$\exp$ を展開すると、階乗の分母が出る。ずれ方は、$\tau$ の行の長さ $\ell$ と、相手の素点の重さ $w(\tau')$ の兼ね合いで決まり、指数 $e$ ごとに、$(\ell/p^e - w(u(-p^e)\tau))_+$ の形の項が出る。$e$ と $p$ について足したものが
+\[
+  s_{\mathrm{fin}}(\ell, \tau) \;=\; \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{\ell}{\nu} - w\bigl(u(-\nu)\tau\bigr)\Bigr)_+\qquad(\nu = p^e)
+\]
+である。式の中の $u(-\nu)\tau$ は、正規形の「相手の素点」そのものである。
+\end{enumerate}
+\textbf{読めること。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{素数の和に、類の条件と重さが付くのは、正規形のためである。}整な級数だけなら、割り切れ方は、ふつうの階乗で、無限素点での大きさと、ちょうど釣り合い、何の情報も出ない（解釈~\ref{int:MI-allplaces}）。$\exp$ の因子が、素点 $\tau$ を、別の素点 $u(-p^e)\tau$ と結びつけるので、「どの類の素数を、どこまで数えるか」が、重さの配置で決まるようになる。
+\item \textbf{分解する素数では、何も起きない}（利得も、損も $0$）。重み $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ が、分解する素数で $0$ になることに当たる。
+\item \textbf{衝突}（解釈~\ref{int:MI-m-whyA}）は、$\tau$ と、相手の素点 $u(-p^e)\tau$ が、どちらも長い行を持つ場合で、(3) のずれが、$s_{\mathrm{fin}}$ の式より、さらに $a/p^e$ だけ大きくなる所である。
+\end{itemize}
+\textbf{まだ書いていないこと。}ここは、証明全体の中で、知りたい量が実際に生まれる場所なのに、この文書では、(3) の勘定も、正規形の証明も、書いていない。Lean では、形式群のフォルダ（\textsf{AutomorphicTheory/ThetaFunction/CM/FormalGroup}）と、jet の割り切れ方のフォルダ（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}）にある。次に読む所である。
+\end{interpretation}
+
 \textbf{どの持ち上げで、この原理を使うか}（持ち上げの一覧は \ref{sec:lifts-overview}）。
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
