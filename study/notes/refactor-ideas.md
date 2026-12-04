@@ -1475,3 +1475,14 @@ D をほどくと、もともと一つだったものが別々の引数になり
 - 危ない所：(i) `x₁` を動かしたとき、`p_N` の窓の下限が `x₁` を通して変わり、素数の窓の範囲の条件（`U ≤ W^A`）を満たし続けるかは、確かめていない。(ii) 窓の補題を当てるとき、`d ≡ 7 (mod 8)` を仮定する `isPolar_primeRemainder` の形か、`d ≠ 2` だけの直接の形か。
 - 直線 `Re s = 1` の上の非零性は、議論としては A・B で要らなくなるが、Lean の依存からは消えない（Mathlib の `LFunction_ne_zero_of_one_le_re` を、判定法、GRH、`QuadraticTwist`、`entireL_ne_zero` が使う）。
 - `x₁` は、`log x₁ ≈ (log x)^2` の程度に小さくなる。主不等式の証明への影響は無いはず（推測）。
+
+## 2026-12-05 の追記：「書き直しの議論」の残る問いを調べた（依頼は、まだ出さない）
+
+調査の報告による（存在の証明を全部読んだ、とのこと。Lean で動かしてはいない）。結果は endgame-grh.tex の 7 章に書いた。
+
+- **x₁ を動かしても、データの存在は通る。**`W = x^(ε/6)` は固定のまま、`x₁` を `10^6 log x ≤ log X₁ ≤ W` の整数 `X₁` に替えて、壊れるのは、出力の `W − 1 ≤ log x₁`（`Existence.lean:289` ほか、`OneSidedBound.lean:82`）だけ。使い手は素数定理の入口だけなので、A と一緒に消える。`b`：`⌊e^W⌋ ≤ e^W`（`DataScales.lean:165`）の一か所だけ。`p₀`、`p₁`：`log b` を通してだけ。`p_N`：`logLevelMin_mem_Icc`（`LevelRange.lean:34`）が使うのは、重さが `[1, b]` に入ることだけで、`log N₋` が上がる分は `m W ≤ m log b / (2·10^8)` 以下。Behrend・類数・`sparsePlaces` は `log x`、`W`、`n` だけ。データの欄で `x₁` を下から抑えるのは `logX_le_logX₁` だけ。窓は `[t, t²]`、`t = 10^6 log x + 1`。
+- **二段に分けられる。**前段（`x`、`ε` だけ）：`n`、`W`、`m`、`r`、`s`、`q₁`、`E`、`Φ`、`q₂`、`Φ_b`、`#Φ_a`。後段（`X₁` から）：`b`、重さ、`p₀`、`p₁`、`α`、`p_N`、`β`。`c = #Φ_a / #Φ_b` は前段で、`0 < c ≤ x^ε`（`DataScales.lean:187`）。
+- **窓の補題は、直接の形で**：変換が `(F s − F 1) / (s − 1)` の形（`integral_primeRemainder`、`primeRemainderLaplace_eq_dslope`）であることを仮定に。`iteratedDeriv_transform` と `norm_iteratedDeriv_dslope_le` を `H = 3` でつなぐと、モーメントの評価が出る。仮定は `d ≠ 2` と互いに素だけ。仮定の形は、いまの `eventually_abs_le_inv_pow_of_transform` の `h_transform` と同じなので、差し替えは一か所。`IsPolar` のまま述べる道は、値の付け替え（`toMeromorphicNFOn`）が要る。
+- **床の直接の計算は、両向きに出る**：`−(y − ⌊y⌋) / (φ(q) ⌊y⌋) ≤ R y − R ⌊y⌋ ≤ 12 (y − ⌊y⌋) / y`（`y ≥ 1`）。いまの `26 / y`（`y ≥ 2`）は `12 / y` にできる。A と C の後、`countError`、`abs_countError_le`、`intervalIntegrable_countError_div_sq`、`primeRemainder_eq_integral_countError_sub`、`abs_primeRemainder_sub_le`、`abs_primeRemainder_exp_sub_le` の六つが、使い手なしになる（上の追記の「12 / ⌊y⌋ が正しい」は、粗すぎた。`12 / y` が出る）。
+- **`Tauberian.lean` は、丸ごとは消せない。**窓の補題に要る三つ（`iteratedDeriv_transform`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`norm_iteratedDeriv_dslope_le`）が残る。12 のうち 9 が消える。ランダウの補題は、Mathlib の `complexMGF` で書かれていて、道具の重複は無い。
+- **コードの書き換えの考え（八つ）**：(1) 窓の補題を直接の形で、`eventually_abs_le_inv_pow_of_transform` を差し替える。(2) `Tauberian.lean` の三つを残して窓の補題の隣へ、九つを消す。(3) `isPolar_primeRemainder` の仮定 `d % 8 = 7` を `d ≠ 2` に弱める（証明は、`d ≠ 2` を出す一行にしか使っていない）。(4) `firstMultiple_log_log_bounds` を「`X₁ ≤ e^W`」に一般化し、`IsAdmissibleData` の `⌊exp W⌋₊` を引数に。出力 `W − 1 ≤ log x₁` は外す。(5) 存在を二段に。(6) `p₀`、`p₁` を `log p ∈ [10 (W^6 + 1), 11 W^6]` から選び、`X₁` によらなくする（推測。窓の長さは未確認）。(7) 短い版のように、データから `p_N` を外して「窓の中の素数の存在」を持たせる（データの定義を変える、大きい変更）。(8) 床の補題を直接の計算に。

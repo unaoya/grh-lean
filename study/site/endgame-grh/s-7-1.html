@@ -10,8 +10,8 @@
 <p><span class="anchor" id="rem:plan-map"></span> 変えるのは、次の四つである。</p>
 <ul>
 <li><p><strong>A</strong>：遠い点 <span class="math inline">\(x_1\)</span> での剰余を、算術級数の素数定理（定理 <a class="ref" href="s-4-2.html#thm:pnt">4.9</a>）でなく、<strong>窓の補題</strong>（注意 <a class="ref" href="s-7-3.html#rem:plan-window">7.4</a>）で片づける。</p></li>
-<li><p><strong>B</strong>：素数の窓（データの存在で使う、算術級数の中の素数。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Primes.lean#L392"><code>ClassField.exists_prime_modEq_one_log_mem</code></a>）の入力を、古典的な零点の無い領域でなく、<strong><span class="math inline">\(s=1\)</span> の近くの円板での非零性</strong>（注意 <a class="ref" href="s-7-4.html#rem:plan-disc">7.10</a>）にする。</p></li>
-<li><p><strong>C</strong>：整数から実数への移り（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>primeRemainder_sub_primeRemainder_floor_le</code></a>）を、積分表示でなく、<strong>直接の計算</strong>（注意 <a class="ref" href="s-7-5.html#rem:plan-floor">7.11</a>）にする。</p></li>
+<li><p><strong>B</strong>：素数の窓（データの存在で使う、算術級数の中の素数。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Primes.lean#L392"><code>ClassField.exists_prime_modEq_one_log_mem</code></a>）の入力を、古典的な零点の無い領域でなく、<strong><span class="math inline">\(s=1\)</span> の近くの円板での非零性</strong>（注意 <a class="ref" href="s-7-4.html#rem:plan-disc">7.11</a>）にする。</p></li>
+<li><p><strong>C</strong>：整数から実数への移り（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>primeRemainder_sub_primeRemainder_floor_le</code></a>）を、積分表示でなく、<strong>直接の計算</strong>（注意 <a class="ref" href="s-7-5.html#rem:plan-floor">7.12</a>）にする。</p></li>
 <li><p><strong>D</strong>：最後の定理に使われていない補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L218"><code>tendsto_primeRemainder</code></a> を消す。</p></li>
 </ul>
 <p>順は A <span class="math inline">\(\to\)</span> B <span class="math inline">\(\to\)</span> C。B と C は、A の後でないと、消える量が少ない（下の「大きさの見積もり」）。</p>
@@ -37,31 +37,31 @@
 <tr class="odd">
 <td style="text-align: left;">段階 1：データごとの上界</td>
 <td style="text-align: left;">系 <a class="ref" href="s-4-1.html#cor:Rx">4.3</a>。<span class="math inline">\(R_{d,q_0}(x_1)\)</span>、<span class="math inline">\(R_{d,1}(x_1)\)</span> を絶対値に落とす</td>
-<td style="text-align: left;">括弧 <span class="math inline">\(R_{d,q_0}(x_1)-c\,R_{d,1}(x_1)\)</span> を残す（注意 <a class="ref" href="s-7-3.html#rem:plan-data-bound">7.7</a>）</td>
+<td style="text-align: left;">括弧 <span class="math inline">\(R_{d,q_0}(x_1)-c\,R_{d,1}(x_1)\)</span> を残す（注意 <a class="ref" href="s-7-3.html#rem:plan-data-bound">7.8</a>）</td>
 <td style="text-align: left;">A</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">段階 2：データの存在</td>
 <td style="text-align: left;"><span class="math inline">\(x_1=\lfloor\exp(x^{\varepsilon/6})\rfloor\)</span> に決めて作る（命題 <a class="ref" href="s-4-2.html#prop:exists">4.4</a>）</td>
-<td style="text-align: left;"><span class="math inline">\(x_1\)</span> を引数に取り、<span class="math inline">\(c=\#\Phi_a/\#\Phi_b\)</span> を先に出す（注意 <a class="ref" href="s-7-3.html#rem:plan-exists">7.5</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span> を引数に取り、<span class="math inline">\(c=\#\Phi_a/\#\Phi_b\)</span> を先に出す（注意 <a class="ref" href="s-7-3.html#rem:plan-exists">7.6</a>）</td>
 <td style="text-align: left;">A</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">段階 2：素数の窓の入力</td>
 <td style="text-align: left;">古典的な零点の無い領域と、<span class="math inline">\(L\)</span> 関数の増え方</td>
-<td style="text-align: left;"><span class="math inline">\(s=1\)</span> の近くの円板での非零性（注意 <a class="ref" href="s-7-4.html#rem:plan-disc">7.10</a>）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span> の近くの円板での非零性（注意 <a class="ref" href="s-7-4.html#rem:plan-disc">7.11</a>）</td>
 <td style="text-align: left;">B</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">段階 2：遠い点 <span class="math inline">\(x_1\)</span></td>
 <td style="text-align: left;">素数定理で <span class="math inline">\(|R_{d,q}(x_1)|\le x^{-2}\)</span>（定理 <a class="ref" href="s-4-2.html#thm:pnt">4.9</a>、補題 <a class="ref" href="s-4-2.html#lem:x1">4.10</a>）</td>
-<td style="text-align: left;">窓の補題で、窓の中に <span class="math inline">\(x_1\)</span> を選ぶ（注意 <a class="ref" href="s-7-3.html#rem:plan-window">7.4</a>、<a class="ref" href="s-7-3.html#rem:plan-x1">7.6</a>）</td>
+<td style="text-align: left;">窓の補題で、窓の中に <span class="math inline">\(x_1\)</span> を選ぶ（注意 <a class="ref" href="s-7-3.html#rem:plan-window">7.4</a>、<a class="ref" href="s-7-3.html#rem:plan-x1">7.7</a>）</td>
 <td style="text-align: left;">A</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">段階 3：整数から実数へ</td>
 <td style="text-align: left;">剰余の積分表示（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L45"><code>countError</code></a>）から <span class="math inline">\(R(y)-R(\lfloor y\rfloor)\le 26/y\)</span></td>
-<td style="text-align: left;">和が変わらないことからの直接の計算（注意 <a class="ref" href="s-7-5.html#rem:plan-floor">7.11</a>）</td>
+<td style="text-align: left;">和が変わらないことからの直接の計算（注意 <a class="ref" href="s-7-5.html#rem:plan-floor">7.12</a>）</td>
 <td style="text-align: left;">C</td>
 </tr>
 <tr class="even">

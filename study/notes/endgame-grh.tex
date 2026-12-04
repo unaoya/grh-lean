@@ -1049,7 +1049,7 @@ $\mathcal{E}_1$ を留数 $r_1$ の、$\mathcal{E}_2$ を留数 $r_2$ の極の�
 \]
 \end{remark}
 
-使うのは $\mathcal{E}_1(v)=R_{d,q_0}(e^v)$、$\mathcal{E}_2(v)=R_{d,1}(e^v)$、$X=c$ のときである。留数 $r_1$、$r_2$ は、主張にも証明にも使わない。
+使うのは $\mathcal{E}_1(v)=R_{d,q_0}(e^v)$、$\mathcal{E}_2(v)=R_{d,1}(e^v)$、$X=c$ のときである。留数 $r_1$、$r_2$ は、主張にも証明にも使わない。いまの版で述べる形は、小節「いまの版で、窓の補題をどの形で述べるか」の注意~\ref{rem:plan-window-now}。
 
 \subsubsection{証明の筋}
 
@@ -1090,10 +1090,52 @@ $\mathcal{E}_1$ を留数 $r_1$ の、$\mathcal{E}_2$ を留数 $r_2$ の極の�
 
 窓の補題が $L$ 関数について要るのは、$\widehat{\mathcal{E}}$ が閉円板 $\{|s-4|\le3\}$ の近くで解析的であること、つまり、$\operatorname{Re}s>1$ での非零性（オイラー積）と、$s=1$ の近くでの非零性（$L(1,\chi)\ne0$ と連続性）だけである。要らなくなるのは、次の二つ。
 \begin{itemize}[nosep]
-  \item \textbf{タウバー型の定理}（\lean{eventually_abs_le_inv_pow_of_transform} と、\src{PrimeNumberTheorem/Tauberian.lean} のほかの補題）と、それを当てた素数定理（定理~\ref{thm:pnt}）。
+  \item \textbf{タウバー型の定理}（\lean{eventually_abs_le_inv_pow_of_transform} と、\src{PrimeNumberTheorem/Tauberian.lean} のほかの補題）と、それを当てた素数定理（定理~\ref{thm:pnt}）。ただし、そのファイルの十二の補題のうち、\lean{iteratedDeriv_transform}、\lean{integrableOn_and_integral_pow_mul_exp_neg_mul}、\lean{norm_iteratedDeriv_dslope_le} の三つは、窓の補題の道具として残る（次の小節。消えるのは残りの九つ）。
   \item 素数定理が要する、\textbf{虚部の大きい所までの零点の無い領域}（\lean{eventually_norm_logDeriv_entireL_le}。$\operatorname{Re}s\ge1-l^{-25}$、$|s|\le e^l$）。ただし、零点の無い領域のほかの部分と $L$ 関数の増え方は、素数の窓の入力として残る（B で消す）。
 \end{itemize}
 直線 $\operatorname{Re}s=1$ の上の非零性（Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}）は、議論としては窓の補題に要らないが、Lean の依存からは消えない。短い版の極の型の条件 (c) の証明がこれを使い、いまの版でも、片側の判定法（定理~\ref{thm:criterion} の証明の (3)）、定理~\ref{thm:grh} の証明の (0)、$d$ の選び方（\src{Lib/Analytic/QuadraticTwist.lean}）、\lean{entireL_ne_zero} を通して使っている。
+
+\subsubsection{いまの版で、窓の補題をどの形で述べるか}
+
+二つの形を比べた。使う宣言の主張と証明は読んだが、どちらの形も Lean では確かめていない（見立て）。
+
+\textbf{(i) いまの版の極の型のまま。}定義~\ref{def:polar}（\lean{IsPolar}、\src{NumberTheory/ClassField/Analytic/EntireLFunction.lean:82}）は、可測性、(a) 増え方、(b) $\operatorname{Re}s>2$ での変換、$\mathbb{C}$ 上の有理型の $\widehat{\mathcal{E}}$、(d) $\operatorname{Re}\rho>0$ での $(z-\rho)\widehat{\mathcal{E}}(z)\to r(\rho)$ からなる（定義を読んだ）。窓の補題の仮定に「開集合 $U\supset\bar D=\{|s-4|\le3\}$、$U\subset\{\operatorname{Re}s>0\}$ が在って、$U$ の上で $r=0$」を足す。$U$ の各点 $\rho$ で、$\widehat{\mathcal{E}}$ は有理型で $(z-\rho)\widehat{\mathcal{E}}(z)\to0$ なので、位数は $0$ 以上、つまり、穴あきの近傍で、$\rho$ で解析的な関数と一致する。ただし、$\rho$ での値そのものは、有理型という条件では縛られない（Mathlib の \texttt{Meromorphic} は値を決めない）ので、\textbf{値の付け替えが要る}。付け替えた関数は Mathlib の \texttt{toMeromorphicNFOn}（\texttt{Mathlib/Analysis/Meromorphic/NormalForm.lean:830}）で作れ、位数が $0$ 以上なので $U$ の上で解析的である（同じファイルの \texttt{MeromorphicNFOn.divisor\_nonneg\_iff\_analyticOnNhd}、:646）。$\operatorname{Re}s>2$ では $\widehat{\mathcal{E}}$ は積分で、もともと解析的なので、値は変わらない。モーメントの評価（注意~\ref{rem:plan-moment}）が使うのは、$s=4$ でのテイラー係数と、そのテイラー級数の収束だけなので、これで済む。同じ「位数が $0$ 以上なら解析的」の段は、いまの版のランダウの補題の証明にも在る（\src{Lib/Analytic/Landau.lean:212}--219。\texttt{MeromorphicAt.analyticAt} と \texttt{dslope}）。$R_{d,q}(e^v)$ に当てるなら \lean{isPolar_primeRemainder} を使う。その留数 $r(\rho)=\sum_\psi(\mathrm{ord}_\rho E_\psi-\mathrm{ord}_\rho E_{\psi\chi_d})/(\varphi(q)\rho(1-\rho))$ は、$E_\psi$、$E_{\psi\chi_d}$ が $0$ にならない所で $0$ である（$\rho=1$ では、Lean の割り算で $0$）。
+
+\textbf{(ii) 変換が傾きの形のとき（直接の形）。}$\mathcal{E}(v)=R_{d,q}(e^v)$ の変換は、$\operatorname{Re}s>2$ で $(F(s)-F(1))/(s-1)$、$F(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$ の形である（\lean{integral_primeRemainder}、\lean{primeRemainderLaplace_eq_dslope}。仮定は $d\ne2$ と $(q,d)=1$）。$F$ は、法 $q$ のすべての指標 $\psi$ で $E_\psi$ と $E_{\psi\chi_d}$ が $0$ にならず、$s\ne0$ である点で解析的である（\lean{analyticAt_logDerivMean}。$\operatorname{Re}s\ge1$ の全体で言ったものが \lean{analyticAt_logDerivMean_of_one_le_re}）。この形なら、モーメントの評価は、タウバー型の定理のファイルに在る二つの補題をつなぐだけで出る（主張と証明を読んだ）。
+\begin{itemize}[nosep]
+  \item 積分記号下の微分（\lean{iteratedDeriv_transform}）：$\operatorname{Re}s>2$ で $\widehat{\mathcal{E}}^{(k)}(s)=\int_0^\infty(-v)^k\mathcal{E}(v)\,e^{(1-s)v}\,dv$。
+  \item コーシーの評価（\lean{norm_iteratedDeriv_dslope_le}）：$H\ge0$、$\eta>0$、$M\ge0$ で、$F$ が閉円板 $\{|s-(1+H)|\le H+\eta\}$ の各点で微分可能で $|F(s)|\le M$ なら、$s\mapsto(F(s)-F(1))/(s-1)$（$s=1$ では $F'(1)$）の $k$ 階微分の $1+H$ での値の絶対値は、$k!\,(2M/\eta)/(H+\eta)^k$ 以下。
+\end{itemize}
+$H=3$ とおくと、閉円板は $\{|s-4|\le3+\eta\}$ で、
+\[
+  \Bigl|\int_0^\infty v^k e^{-3v}\,\mathcal{E}(v)\,dv\Bigr| \le \frac{k!\,(2M/\eta)}{(3+\eta)^k}.
+\]
+これは、注意~\ref{rem:plan-moment} の形（$R=3+\eta$、$t\ge2M/\eta$）そのものである。除ける特異点の議論（短い版の \texttt{summable\_taylor\_of\_removable}、(i) の値の付け替え）は要らない：傾き（Lean の \texttt{dslope}）が、はじめから $s=1$ で値を持つ。
+
+\textbf{どちらが軽いか。}(ii) である（見立て）。(1) 道具が、いまの版に在る：上の二つと、\lean{integrableOn_and_integral_pow_mul_exp_neg_mul}（$\int_0^\infty v^je^{-Hv}dv=j!/H^{j+1}$。窓の補題の証明の (2) で使う）。(2) 仮定は $d\ne2$ と $(q,d)=1$ だけ。(i) で \lean{isPolar_primeRemainder} を使うと $d\equiv7\pmod8$ が要るが、その証明で $d\equiv7\pmod8$ を使うのは、$d\ne2$ を出す一行（\texttt{have hd\_ne : d ≠ 2 := by lia}）だけである（証明を読んだ）。(3) 仮定の形が、いまの素数定理の入口（\lean{eventually_abs_primeRemainder_le} の証明の \texttt{h\_transform}、$(F(s)-F(1))/(s-1)=\int_0^\infty\cdots$）と同じなので、置き換えは、タウバー型の定理 \lean{eventually_abs_le_inv_pow_of_transform} を窓の補題に替える一か所で済む。違いは、$F$ の正則性を、広がる領域（$\operatorname{Re}s\ge1-l^{-A}$、$|s|\le e^l$）でなく、固定した閉円板で要ることと、結論が、すべての大きい点での絶対値の評価でなく、窓の一点での片側の評価であること。
+
+\begin{remark}[予定の主張：窓の補題（いまの版の形）]\label{rem:plan-window-now}
+注意~\ref{rem:plan-window} を、(ii) の仮定で述べ直したもの。いまの版にも短い版にも、この形の宣言は無い。
+
+$\mathcal{E}_1,\mathcal{E}_2:\mathbb{R}\to\mathbb{R}$ を可測とし、実数 $C$ について、$v\ge0$ で $|\mathcal{E}_i(v)|\le C e^{v}$（$i=1,2$）とする。$F_1,F_2:\mathbb{C}\to\mathbb{C}$ と実数 $\eta>0$ について、$F_i$ は $\{s\in\mathbb{C}:|s-4|\le3+\eta\}$ の各点で微分可能で、$\operatorname{Re}s>2$ のどの $s\in\mathbb{C}$ でも
+\[
+  \int_0^\infty \mathcal{E}_i(v)\,e^{(1-s)v}\,dv = \frac{F_i(s)-F_i(1)}{s-1}
+\]
+とする。このとき、十分大きいどの実数 $t$ と、どの $X\in[0,e^{t}]$ についても、$u\in[t,t^2]$ が在って
+\[
+  \mathcal{E}_1(u) - X\,\mathcal{E}_2(u) \le e^{-t}.
+\]
+\end{remark}
+
+半径 $3+\eta$ は仮定に出るので、注意~\ref{rem:plan-window} の証明の $R$ は $R=3+\eta$ と、主張の外で決まる。結論の形は、短い版と同じである。
+
+\textbf{$R_{d,q}$ に当てるときの $\eta$。$s=1$ の近く。}閉円板 $\bar D$ が直線 $\operatorname{Re}s=1$ に触れるのは $s=1$ だけである。書き手の計算：$|s-4|\le3+\eta$ かつ $\operatorname{Re}s\le1$ なら、$1-\eta\le\operatorname{Re}s\le1$ で $(\operatorname{Im}s)^2\le(3+\eta)^2-9=6\eta+\eta^2$ なので、$|s-1|^2\le6\eta+2\eta^2$。だから、有限個の $E_\psi$、$E_{\psi\chi_d}$ が $0$ にならない円板 $\{|s-1|<\delta\}$ を取り、$6\eta+2\eta^2<\delta^2$ とすれば、$\{|s-4|\le3+\eta\}\subset\{\operatorname{Re}s>1\}\cup\{|s-1|<\delta\}$ で、どこでも $0$ にならない。議論として要るのは、$\operatorname{Re}s>1$ での非零性（オイラー積。Mathlib の \texttt{LSeries\_ne\_zero\_of\_one\_lt\_re}）、$E_\psi(1)\ne0$（主指標なら $s=1$ での留数で、Mathlib の \texttt{LFunctionTrivChar₁\_apply\_one\_ne\_zero}。そうでなければ $L(1,\psi)\ne0$）、連続性（\texttt{analyticAt\_entireL}）だけで、直線 $\operatorname{Re}s=1$ の上の $s\ne1$ は要らない。短い版の条件 (c) の証明（\texttt{isPolar\_primeError}、\src{grh-compact/src/New/Endgame/PrimeError.lean:69}）は、$\{\operatorname{Re}s\ge1\}$ の全体での解析性を \texttt{entireL\_ne\_zero}（直線の上の非零性を含む）で出し、さらに $G_{d,q}(1)$ が実数であることを、実軸の上の一致の定理で示している（証明を読んだ）。ただし Lean の依存では、Mathlib の $L(1,\psi)\ne0$（\texttt{LFunction\_apply\_one\_ne\_zero}）そのものが、直線の上の非零性 \texttt{LFunction\_ne\_zero\_of\_one\_le\_re} の系として示されている（\texttt{Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405}）。だから、直線の上の非零性は、どちらの形でも依存からは消えない。
+
+\textbf{使う場面で、仮定は満たされるか。}満たされる。$\mathcal{E}_1$ は $q=q_0$、$\mathcal{E}_2$ は $q=1$。パラメータの $d$ は $d\equiv7\pmod8$ である（インスタンス \texttt{instPrimeSevenModEight}、\src{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:55}。\lean{eventually_abs_primeRemainder_exp_le} の証明は、ここから $d\ne2$ を出している）。$(q_0,d)=1$（\texttt{P.coprime\_q₁\_d 0} から）、$(1,d)=1$。法 $1$ の $R_{d,1}$ も、同じ補題で扱える：\lean{integral_primeRemainder} も \lean{isPolar_primeRemainder} も $q=1$ を除かず、いまの版の素数定理も、$q_0$ と $1$ の二つに同じ定理を当てている（\lean{eventually_abs_primeRemainder_exp_le} の証明を読んだ）。
+
+\textbf{ランダウの補題との、道具の共有。}いまの版のランダウの補題（\lean{IsPolar.landau}、\src{Lib/Analytic/Landau.lean:227}）の証明を読んだ。片側の評価から、密度 $K e^{\beta v}-\mathcal{E}(v)e^{v}\ge0$ の測度 $\mu$ を作り（:113）、変換を $\mu$ のモーメント母関数（Mathlib の \texttt{complexMGF}）として扱う。テイラー係数は Mathlib の \texttt{iteratedDeriv\_complexMGF}（:78）で積分に直し、テイラー級数の収束は Mathlib の \texttt{hasSum\_taylorSeries\_on\_ball}（:183）、除ける特異点は \texttt{MeromorphicAt.analyticAt} と \texttt{dslope}（:212--219）で扱う。タウバー型の定理のファイルの道具は使っていない。二つが共有するのは、変換の収束の補題 \texttt{integrableOn\_laplace\_of\_abs\_le}（\src{NumberTheory/ClassField/Analytic/EntireLFunction.lean}）だけである（\lean{laplace_pow} は、タウバー型の定理と \lean{integral_primeRemainder} の証明が使い、ランダウは使わない）。だから、同じことを二度やっている所は無い。窓の補題は、符号の定まらない $\mathcal{E}_1-X\mathcal{E}_2$ のモーメントを扱うので、測度に直すランダウの道具は、そのままは使えない（見立て）。窓の補題に要る三つ（積分記号下の微分、$v^ke^{-\sigma v}$ の積分、テイラー係数の評価）は、タウバー型の定理のファイルの三つの補題が、ちょうど与える。だから \src{NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Tauberian.lean} は丸ごとは消せない。三つを残して、窓の補題の隣へ移すのが筋である（見立て）。
+
+短い版では、窓の補題（\texttt{IsPolar.eventually\_moment\_le}）とランダウの補題（\texttt{IsPolar.landau}）が共有するのは、\texttt{summable\_taylor\_of\_removable} と \texttt{integrableOn\_laplace\_of\_abs\_le} の二つである。\texttt{laplace\_pow} は、窓の補題と \texttt{isPolar\_primeError} が使い、ランダウは使わない。積分記号下の微分は、窓の補題の証明の中に書いてあり（いまの版の \lean{iteratedDeriv_transform} と同じ議論。\src{grh-compact/src/New/Endgame/OneSidedCriterion.lean:49}--60）、ランダウは Mathlib の \texttt{iteratedDeriv\_complexMGF} を使う（証明を読んだ）。
 
 \subsubsection{いまの版での使い方（道 B）}
 
@@ -1102,27 +1144,31 @@ $\mathcal{E}_1$ を留数 $r_1$ の、$\mathcal{E}_2$ を留数 $r_2$ の極の�
 \begin{remark}[予定の主張：$x_1$ を引数に取る、データの存在]\label{rem:plan-exists}
 いまの版の \lean{eventually_exists_data}・\lean{eventually_exists_data_scales} を、述べ直したもの。短い版に、同じ形の主張は無い（短い版のやり方は、下に書く）。
 
-パラメータ $P$ と $0<\varepsilon<1/100$ について、十分大きいどの整数 $x$ にも、実数 $c\in[0,2x^{\varepsilon}]$ が在って、次が成り立つ：$2\cdot10^6\log x\le\log X_1\le x^{\varepsilon/6}$ を満たすどの正の整数 $X_1$ にも、パラメータ $P$ の許容されるデータ $D$ で、スケールが $x$、$x_1=X_1$ で、
+パラメータ $P$ と $0<\varepsilon<1/100$ について、十分大きいどの整数 $x$ にも、実数 $c\in(0,x^{\varepsilon}]$ が在って、次が成り立つ：$10^6\log x\le\log X_1\le x^{\varepsilon/6}$ を満たすどの正の整数 $X_1$ にも、パラメータ $P$ の許容されるデータ $D$ で、スケールが $x$、$x_1=X_1$ で、
 \[
   \log b\le 2x^{\varepsilon},\qquad \sqrt x\le m,\qquad \frac{\#\Phi_a}{\#\Phi_b}=c
 \]
 となるものが在る。
 \end{remark}
 
-\textbf{$c$ を $X_1$ より先に決める理由。}窓の補題（注意~\ref{rem:plan-window}）の $X$ に $c$ を入れて、点 $u$ を得て、$X_1=\lfloor e^u\rfloor$ とする。$c$ が $X_1$ によって決まるなら、$X_1$ を選ぶのに $c$ が要り、$c$ を決めるのに $X_1$ が要る、という堂々めぐりになる。調査の報告によれば、存在の証明で選ぶ順は $x\to W=x^{\varepsilon/6}\to(m,r,s)\to\Phi_b\to x_1=\lfloor e^W\rfloor\to b\to p_0,p_1\to p_N$ で、$\#\Phi_a=\mathrm{towerDeg}(s)$ と $\Phi_b$ は $x$ だけで決まる。だから $c$ を先に出せる。
+\textbf{$c$ を $X_1$ より先に決める理由。}窓の補題（注意~\ref{rem:plan-window}）の $X$ に $c$ を入れて、点 $u$ を得て、$X_1=\lfloor e^u\rfloor$ とする。$c$ が $X_1$ によって決まるなら、$X_1$ を選ぶのに $c$ が要り、$c$ を決めるのに $X_1$ が要る、という堂々めぐりになる。存在の証明（\lean{CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData}、\src{New/NumberTheory/DataExistence/Existence.lean:429}）を読んで確かめた：選ぶ順は $x\to W=x^{\varepsilon/6}\to(m,r,s)\to\Phi_b\to x_1=\lfloor e^W\rfloor\to b\to p_0,p_1\to p_N$ で、$\#\Phi_a=\mathrm{towerDeg}(s)$ と $\Phi_b$ は $x$（と $\varepsilon$）だけで決まる（小節「データの存在を二段に分ける」の表）。だから $c$ を先に出せる。この注意の前の下書きは $c\in[0,2x^{\varepsilon}]$、範囲の下端 $2\cdot10^6\log x$ だった。$c\le x^{\varepsilon}$ は $\mathrm{towerDeg}(s)\le\#\Phi_b\,W^6$（\lean{CyclotomicTower.Parameters.sparsePlaces_ranks_spec}）から、下端は小節「$x_1$ を動かしても、データの存在は通るか」の表の行 3 から。
 
-\textbf{$x_1$ を動かしてよい理由。}定義~\ref{def:data} の $x_1$ についての条件は、$q_1x_1\mid b$ のほかは、どれも不等式である：$x^{10^6}\le x_1$、$x_1^{10^6}\le b$、$(\log x_1)^6\le\log b$。$\log b$ を上から $\log x_1$ で抑える条件は無い。だから、$b$ を「$q_1X_1$ の倍数で $\exp(x^{\varepsilon})$ を超える最小のもの」とし、素数 $p_0,p_1,p_N$ を、それに合わせて選び直せばよい（調査の見立て。直す所は、\lean{CyclotomicTower.Parameters.IsAdmissibleData} の欄 \texttt{isLeast\_b}、\texttt{log\_N\_mem} の中の $\lfloor\exp W\rfloor$ を引数 $X_1$ に置き換えることと、\lean{firstMultiple_log_log_bounds} を「$X_1\le e^W$」の形に一般化することなど）。上端 $\log X_1\le x^{\varepsilon/6}=W$ は、そこで $10^6\log x_1\le\log b$ と $(\log x_1)^6\le\log b$ を出すのに使う。
+\textbf{$x_1$ を動かしてよい理由。}定義~\ref{def:data} の $x_1$ についての条件は、$q_1x_1\mid b$ のほかは、どれも不等式である：$x^{10^6}\le x_1$、$x_1^{10^6}\le b$、$(\log x_1)^6\le\log b$。$\log b$ を上から $\log x_1$ で抑える条件は無い。存在の証明を頭から終わりまで読み、$x_1$ が入る所を全部挙げて、小さい $X_1$ でも通ることを確かめた（小節「$x_1$ を動かしても、データの存在は通るか」）。直す所は、\lean{CyclotomicTower.Parameters.IsAdmissibleData} の欄 \texttt{isLeast\_b}、\texttt{log\_N\_mem} の中の $\lfloor\exp W\rfloor$ を引数 $X_1$ に置き換えること、\lean{firstMultiple_log_log_bounds} の証明の中の $\lfloor e^W\rfloor\le e^W$ を仮定「$X_1\le e^W$」に替えること、出力の $W-1\le\log x_1$ を外すこと（見立て。Lean では直していない）。上端 $\log X_1\le x^{\varepsilon/6}=W$ は、$10^6\log x_1\le\log b$ と $(\log x_1)^6\le\log b$ を出すのに使う。
 
 \begin{remark}[予定の主張：窓の点から、整数の $x_1$ へ]\label{rem:plan-x1}
-いまの版の \lean{abs_primeRemainder_sub_le}（$1\le y\le z$ で $|R_{d,q}(z)-R_{d,q}(y)|\le13(z-y)/y$。いまの版に在る）を当てたもの。
+C の直接の計算（注意~\ref{rem:plan-floor}）を、二つの剰余に、向きを選んで当てたもの。
 
-$u\ge1$、$x_1=\lfloor e^u\rfloor$、$c\ge0$ とする。このとき
-\[
-  R_{d,q_0}(x_1)-c\,R_{d,1}(x_1) \le \Bigl(R_{d,q_0}(e^u)-c\,R_{d,1}(e^u)\Bigr) + \frac{13(1+c)}{x_1}.
-\]
+$d$ を素数、$u\ge0$、$x_1=\lfloor e^u\rfloor$、$c\ge0$ とする。このとき
+\begin{align*}
+  R_{d,q_0}(x_1)-c\,R_{d,1}(x_1)
+  &\le \Bigl(R_{d,q_0}(e^u)-c\,R_{d,1}(e^u)\Bigr) + \frac{1}{x_1} + 12c\,e^{-u}\\
+  &\le \Bigl(R_{d,q_0}(e^u)-c\,R_{d,1}(e^u)\Bigr) + \frac{1+12c}{x_1}.
+\end{align*}
 \end{remark}
 
-$x_1\le e^u<x_1+1$ なので、$13(e^u-x_1)/x_1\le13/x_1$ を、二つの剰余に一回ずつ使う。C の直接の計算（注意~\ref{rem:plan-floor}）を使えば、右辺の最後の項は $(1+12c)/x_1$ にでき、\lean{abs_primeRemainder_sub_le} も要らなくなる（注意~\ref{rem:plan-floor} の後）。
+$R_{d,q_0}$ は、$x_1$ での値を上から抑えたいので、注意~\ref{rem:plan-floor} の下からの評価を $y=e^u$ で使う：$R_{d,q_0}(x_1)-R_{d,q_0}(e^u)\le(e^u-x_1)/(\varphi(q_0)\,x_1)\le1/x_1$。$R_{d,1}$ には係数 $-c$ が掛かるので、$x_1$ での値を下から抑えたい。上からの評価を使う：$c\,(R_{d,1}(e^u)-R_{d,1}(x_1))\le12c\,(e^u-x_1)/e^u\le12c\,e^{-u}$。両方とも、直接の計算で出る（書き手の計算）。
+
+この注意の前の下書きは、いまの版の \lean{abs_primeRemainder_sub_le}（$1\le y\le z$ で $|R_{d,q}(z)-R_{d,q}(y)|\le13(z-y)/y$）を二つの剰余に一回ずつ当てて、最後の項を $13(1+c)/x_1$ としていた。それでも足りるが、直接の計算を使えば、剰余の積分表示の系統が要らなくなる（注意~\ref{rem:plan-floor} の後）。
 
 \begin{remark}[予定の主張：データごとの片側の上界（括弧を残す形）]\label{rem:plan-data-bound}
 いまの版の系~\ref{cor:Rx}（\lean{Data.primeRemainder_le}）の、絶対値に落とす前の形。
@@ -1153,21 +1199,88 @@ $x_1\le e^u<x_1+1$ なので、$13(e^u-x_1)/x_1\le13/x_1$ を、二つの剰余�
 
 証明の筋（書き手の計算。Lean で確かめていない）。$x$ を大きい整数とする。
 \begin{enumerate}[nosep]
-  \item 注意~\ref{rem:plan-exists} から $c\in[0,2x^\varepsilon]$ を取る。
-  \item $t=2\cdot10^6\log x+1$ とおく。$x$ が大きいので $t$ は窓の補題の「十分大きい」を満たし、$c\le2x^{\varepsilon}\le e\,x^{2\cdot10^6}=e^{t}$。窓の補題（注意~\ref{rem:plan-window}）を $\mathcal{E}_1(v)=R_{d,q_0}(e^v)$、$\mathcal{E}_2(v)=R_{d,1}(e^v)$、$X=c$ で使い、$u\in[t,t^2]$ で $R_{d,q_0}(e^u)-c\,R_{d,1}(e^u)\le e^{-t}$ となるものを取る。
-  \item $X_1=\lfloor e^u\rfloor$ とおく。$\log X_1\in[u-1,u]$（\lean{log_floor_exp_mem_Icc}）なので $2\cdot10^6\log x=t-1\le\log X_1\le t^2$。$x$ が大きければ $t^2=(2\cdot10^6\log x+1)^2\le x^{\varepsilon/6}$。注意~\ref{rem:plan-exists} から、$x_1=X_1$ のデータ $D$ を取る。
+  \item 注意~\ref{rem:plan-exists} から $c\in(0,x^\varepsilon]$ を取る。
+  \item $t=10^6\log x+1$ とおく。$x$ が大きいので $t$ は窓の補題の「十分大きい」を満たし、$c\le x^{\varepsilon}\le e\,x^{10^6}=e^{t}$。窓の補題（注意~\ref{rem:plan-window}）を $\mathcal{E}_1(v)=R_{d,q_0}(e^v)$、$\mathcal{E}_2(v)=R_{d,1}(e^v)$、$X=c$ で使い、$u\in[t,t^2]$ で $R_{d,q_0}(e^u)-c\,R_{d,1}(e^u)\le e^{-t}$ となるものを取る。
+  \item $X_1=\lfloor e^u\rfloor$ とおく。$\log X_1\in[u-1,u]$（\lean{log_floor_exp_mem_Icc}）なので $10^6\log x=t-1\le\log X_1\le t^2$。$x$ が大きければ $t^2=(10^6\log x+1)^2\le x^{\varepsilon/6}$。注意~\ref{rem:plan-exists} から、$x_1=X_1$ のデータ $D$ を取る。
   \item 注意~\ref{rem:plan-data-bound}・\ref{rem:plan-x1} と、$x_1\ge e^u/2\ge e^t/2$ から
   \begin{align*}
     R_{d,q_0}(x)
-    &\le \frac{\varphi(q_0)(\log b)^6}{m} + e^{-t} + \frac{13(1+c)}{x_1}\\
-    &\le \varphi(q_0)\frac{(2x^{\varepsilon})^6}{x^{1/2}} + e^{-t}\bigl(1+26(1+c)\bigr)\\
-    &\le 64\varphi(q_0)\,x^{-1/2+6\varepsilon} + e^{-1}x^{-2\cdot10^6}\bigl(27+52x^{\varepsilon}\bigr).
+    &\le \frac{\varphi(q_0)(\log b)^6}{m} + e^{-t} + \frac{1}{x_1} + 12c\,e^{-u}\\
+    &\le \varphi(q_0)\frac{(2x^{\varepsilon})^6}{x^{1/2}} + e^{-t}\bigl(3+12c\bigr)\\
+    &\le 64\varphi(q_0)\,x^{-1/2+6\varepsilon} + e^{-1}x^{-10^6}\bigl(3+12x^{\varepsilon}\bigr).
   \end{align*}
   \item $x$ が大きければ、最後の項は $x^{-1/2+6\varepsilon}$ 以下。
 \end{enumerate}
-整数から実数への段（定理~\ref{thm:onesided} の証明）は、そのまま（$7\delta\le\varepsilon$ の $\delta$ で、この主張を使う）。
+整数から実数への段（定理~\ref{thm:onesided} の証明）は、そのまま（$7\delta\le\varepsilon$ の $\delta$ で、この主張を使う。C の後は、そこの $26/y$ が $12/y$ になる）。
 
 \textbf{$\varepsilon$ の出方。}結論の指数は、いまと同じ $-1/2+6\varepsilon$ で、$6\varepsilon$ は $(\log b)^6$ と $\log b\le2x^{\varepsilon}$ から来る。定数は $64\varphi(q_0)+3$ から $64\varphi(q_0)+1$ になる。いまの版の系~\ref{cor:scales} の条件 $x^{\varepsilon/12}\le\log x_1$（素数定理の入口。補題~\ref{lem:x1}）は要らなくなる。$\log b\le2x^{\varepsilon}$ は残る。$\varepsilon$ が窓に入るのは、上端 $t^2\le x^{\varepsilon/6}$ の一か所だけである。
+
+\subsubsection{$x_1$ を動かしても、データの存在は通るか}
+
+\textbf{答え：通る。}存在の証明（\src{New/NumberTheory/DataExistence/Existence.lean}、\src{New/NumberTheory/DataExistence/DataScales.lean}、\src{New/NumberTheory/DataExistence/PrimeWindowNorms.lean}、\src{New/NumberTheory/Levels/LevelN/LevelRange.lean}、\src{New/OneSidedBound.lean} の \lean{eventually_exists_data_scales}）を頭から終わりまで読み、$x_1=\lfloor e^W\rfloor$（$W=x^{\varepsilon/6}$）が入る所を全部挙げて、$x_1$ を、$10^6\log x\le\log X_1\le W$ の整数 $X_1$ に替えても成り立つかを、一つずつ判定した。$W$ は固定のまま、$X_1$ だけを動かす。Lean では確かめていない。
+
+表の「E」は \src{New/NumberTheory/DataExistence/Existence.lean}、「S」は \src{New/NumberTheory/DataExistence/DataScales.lean}、「O」は \src{New/OneSidedBound.lean} の行。$L=\log b$。
+
+\begin{center}
+\small
+\begin{tabular}{p{0.04\linewidth}p{0.2\linewidth}p{0.22\linewidth}p{0.11\linewidth}p{0.33\linewidth}}
+\toprule
+ & 場所 & 条件 & $X_1$ で & 理由 \\
+\midrule
+1 & E:86（欄 \texttt{isLeast\_b}） & $b=\min\{c:q_1x_1\mid c,\ e^{W^6}<c\}$ & 通る & $b$ を $X_1$ ごとに選び直す。$L\in[W^6,W^6+1]$ は、$q_1X_1\le e^{W^6}$ だけから出る（行 2）。 \\
+2 & S:155--171（\lean{firstMultiple_log_log_bounds}）、E:254--265 & $q_1\lfloor e^W\rfloor\le e^{W^6}$ & 通る（$X_1\le e^W$ なら） & $\lfloor e^W\rfloor$ が入るのは $\lfloor e^W\rfloor\le e^W$（S:165）だけ。あとは $q_1\le W^n$ と $W^ne^W\le e^{W^6}$（\lean{pow_mul_exp_le_exp_pow_six}）。 \\
+3 & E:279（\lean{AdmissibleFieldBounds}、データの欄 $x^{10^6}\le x_1$） & $10^6\log x\le\log x_1$ & 範囲の下端として仮定する & いまは $W-1\le\log\lfloor e^W\rfloor$ と $2\cdot10^6\log x\le W$（\lean{CyclotomicTower.Parameters.IsLargeScale} の欄 \texttt{mul\_y\_le\_W}）から出す。 \\
+4 & E:280（欄 $x_1^{10^6}\le b$） & $10^6\log x_1\le L$ & 通る（$\log X_1\le W$ なら） & $L\ge W^6\ge2\cdot10^8W$（E:328）。 \\
+5 & E:281（欄 $(\log x_1)^6\le\log b$） & $6\log\log x_1\le\log L$ & 通る（$0<\log X_1\le W$ なら） & $\log\log X_1\le\log W$（E:331）と $\log L\ge6\log W$。 \\
+6 & E:275、288 & $x_1\ge1$、$q_1x_1\mid b$ & 通る & $b$ の選び方から。 \\
+7 & E:289（\texttt{floor\_lower}）、E:398、413、524、O:82 & $W-1\le\log x_1$、O では $x^{\varepsilon/12}\le\log x_1$ & \textbf{壊れる} & $\log X_1$ は $(\log x)^2$ の程度。ただし使い手は素数定理の入口（O:140--144）だけで、A で一緒に消える。 \\
+8 & E:468 & $x\le x_1$ & 通る & $\log x\le10^6\log x\le\log X_1$。 \\
+9 & E:469 & $x_1\le b$ & 通る & $q_1X_1\mid b$。 \\
+10 & E:471--473（重さ。\lean{ite_mul_div_mem_Icc}） & 重さ $\kappa(\tau)\in[1,b]$ & 通る & $1\le x\le X_1\le b$ だけを使う。$b$ の素点の外の重さは $xb/X_1$ で、$\log(xb/X_1)=L+\log x-\log X_1\in[L-W+\log x,\ L-(10^6-1)\log x]\subset[0,L]$。 \\
+11 & E:475--484 & 窓の始まり $[L,24mL]\subset[W,W^{n+7}]$ & 通る & $X_1$ が入らない。$L\le W^6+1$ だけを使う。 \\
+12 & E:487（$p_0,p_1$。\lean{CyclotomicTower.Parameters.exists_prime_pair_norm}） & 窓 $[10L,11L]$、$(2h+2)W\le L$ & 通る & $X_1$ は $b$ を通してだけ入り、$L\in[W^6,W^6+1]$ は変わらない。 \\
+13 & E:492--496（$p_N$。\lean{Parameters.levelPrimeInLogWindow_spec}） & $\log N_-\in[mL,24mL]$ & 通る & \lean{Parameters.logLevelMin_mem_Icc} は、重さが $[1,b]$ に入ることだけを使う（下の段落）。 \\
+14 & データの側（\lean{Data.log_N_mem_Icc}） & $\log N\le30mL$ & 通る & 同じく、重さ $\in[1,b]$ と $\sqrt{L}\le6mL$ から。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{$p_N$ の窓（行 13）を数で。}$\log N_-=m\,\overline{\log w}+(m-1)\log(M\,\mathrm{rd}_E/2\pi)-\tfrac{15}{2}L$ で、$\overline{\log w}$ は、すべての無限素点についての重さの対数の平均である。\lean{CyclotomicTower.Parameters.logLevelMin_mem_Icc}（\src{New/NumberTheory/Levels/LevelN/LevelRange.lean:34}）の証明は、重さ $\in[1,b]$ から $\overline{\log w}\in[0,L]$、$M\in[b^{20},b^{22}]$ と $1\le\mathrm{rd}_E\le q_1d\le b$ から $\log(M\,\mathrm{rd}_E/2\pi)\in[19L,23L]$ を出し、$mL\le\log N_-\le mL+23(m-1)L-\tfrac{15}{2}L\le24mL$ とする（証明を読んだ）。$X_1$ を $e^W$ から $x^{10^6}$ まで小さくすると、$b$ の素点の外の重さの対数は、高々 $W-(10^6-1)\log x$ だけ上がる。だから $\overline{\log w}$ も高々 $W$ だけ上がり、$\log N_-$ は高々 $mW$ だけ上がる。$mW\le mL/(2\cdot10^8)$ なので、窓 $[mL,24mL]$ の中での小さな動きで、窓の補題の範囲（$[mL,24mL]\subset[W,W^{n+7}]$、行 11）にも、データの $\log N\le30mL$（行 14）にも、触れない。$\log(a/x_1)$ は、$x_1$ がどれだけ小さくても $\log a=\log x+L$ 以下で、$x_1\ge x$ なら $L$ 以下である。
+
+\textbf{$x_1$ によらない所。}$m,r,s$（E:446--448）、$n$（\lean{CyclotomicTower.Parameters.largeScaleRank}）、$\Phi_b=\mathrm{sparsePlaces}(s,n,W)$（E:458。\lean{CyclotomicTower.Parameters.sparsePlaces_ranks_spec}）、Behrend 型の条件と類数の条件（\lean{CyclotomicTower.Parameters.IsLargeScale} の欄、E:147--166）は、$\log x$、$W$、$n$ だけで決まる（読んだ）。素数の窓の仮定（E:531）も $W$ だけ。
+
+\textbf{主不等式の側（問い (f)）。}定理~\ref{thm:star}（\lean{New.star_inequality}、\src{New/MainInequality/MainInequality.lean:111}）は、どのデータ $D$ についても成り立つ主張である。データの欄で $x_1$ に触れるのは、$\exp(\log x_1)=x_1$、$10^6\log x\le\log x_1$、$10^6\log x_1\le\log b$、$6\log\log x_1\le\log\log b$、$q_1x_1\mid b$、重さの式だけである（\src{New/Setting/Data.lean:101}--115、133、146--147）。だから、主不等式の証明が $x_1$ について使えるのは、これらから出ることだけで、下から抑える条件は $10^6\log x\le\log x_1$ だけである（型による。\texttt{grep} で $x_1$ の使い手のファイルを洗い、たとえば $s\le\log x_1$（\src{New/Setting/Sizes/Magnitudes.lean:353}）、$x_1^{3l_0^2}\le\sqrt b$（\src{New/Setting/Sizes/ScaleAndTowerBounds.lean:32}）が、この欄から出ていることを読んだ）。
+
+\textbf{範囲の取り方。}窓を $[t,t^2]$、$t=10^6\log x+1$ とすれば、$\log X_1\in[t-1,t^2]$ で、$x$ が大きければ $t^2\le W$。範囲を広げる必要は無い。上端 $W$ より大きい $\log X_1$ は、$b$ を $e^{W^6}$ の上に取る今の選び方では、行 2・5 が壊れうる（行 2 は $X_1\le e^{W^6}/W^n$ まで、行 5 は $\log X_1\le(\log b)^{1/6}$ まで通る。書き手の計算）。
+
+\subsubsection{データの存在を二段に分ける}
+
+存在の証明（\lean{CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData}）を読んで、\lean{CyclotomicTower.Parameters.IsAdmissibleData} の引数と欄を、何で決まるかで分けた。前段は $x$ と $\varepsilon$（と $P$）だけで決まるもの、後段は $X_1$ を引数に取ってから決まるもの。行は E の行。
+
+\begin{center}
+\small
+\begin{tabular}{p{0.2\linewidth}p{0.2\linewidth}p{0.08\linewidth}p{0.42\linewidth}}
+\toprule
+量 & 何で決まるか & 段 & 場所・欄 \\
+\midrule
+$n$ & $P$、$\varepsilon$ & 前 & E:170（\lean{CyclotomicTower.Parameters.largeScaleRank}） \\
+$W=x^{\varepsilon/6}$ & $x$、$\varepsilon$ & 前 & E:531 \\
+$m$、$r$、$s$ & $\log x$ & 前 & E:446--448。欄 \texttt{isLeast\_m}、\texttt{isLeast\_r}、\texttt{two\_pow\_eq} \\
+$q_1=q_0\,\mathrm{towerDeg}(s)$、$E$、$\Phi$、$q_2$ & $s$（と $P$） & 前 & \lean{Parameters.q₁}、\lean{Parameters.E} の引数は $s$ だけ \\
+$\Phi_b=\mathrm{sparsePlaces}(s,n,W)$ & $s$、$n$、$W$ & 前 & E:458。欄 \texttt{placeClass\_eq\_neg\_one}、\texttt{sparse} \\
+$\#\Phi_a=\mathrm{towerDeg}(s)$、$c=\#\Phi_a/\#\Phi_b$ & $s$、$\Phi_b$ & 前 & 欄 \texttt{towerDeg\_le}（前段では $\mathrm{towerDeg}(s)\le\#\Phi_b\,W^6$ の形） \\
+$x_1=X_1$ & 引数 & 後 & \\
+$b$ & $q_1$、$X_1$、$W$ & 後 & E:462。欄 \texttt{isLeast\_b} \\
+重さ $\kappa$ & $x$、$b$、$X_1$、$\Phi_b$ & 後 & E:471。欄 \texttt{log\_N\_mem} の中 \\
+$p_0$、$p_1$、$\alpha$ & $\log b$、$q_2$、類群 & 後 & E:487。欄 \texttt{levelPrime\_*}、$\alpha\bar\alpha=p_0p_1$ の欄 \\
+$p_N$、$\beta$ & $m$、$\kappa$、$p_0p_1$、$\log b$、$W$ & 後 & E:492--496。欄 \texttt{N\_prime}、\texttt{N\_modEq\_one}、\texttt{log\_N\_mem}、$\beta\bar\beta=p_N$ の欄 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+前段の量は、どれも $x_1$、$b$、$p_0$、$p_1$、$p_N$ によらない（証明の中で、それらを選ぶ前に決まっている）。$q_1$、体 $E$、その無限素点の集合 $\Phi$、$q_2$ は、$s$ と $P$ だけで決まる。$c$ は前段の量で、\lean{CyclotomicTower.Parameters.sparsePlaces_ranks_spec} の $\mathrm{towerDeg}(s)\le\#\Phi_b\,W^6$（S:187）から $0<c\le W^6=x^{\varepsilon}$。欄 \texttt{towerDeg\_le}（$\mathrm{towerDeg}(s)\le\#\Phi_b\log b$）は $b$ を含むが、前段では $W^6$ の形で持ち、後段で $W^6\le\log b$ を足せば出る。前段の $m,r,s,\Phi_b$ は、選ぶものではなく一通りに決まる（最小のべきと、明示の集合）。
+
+二段の存在の定理にすると（見立て）：前段は「十分大きい $x$ に、$(m,r,s,\Phi_b)$ で、上の前段の欄と $\mathrm{towerDeg}(s)\le\#\Phi_b\,W^6$ を満たすもの」、後段は「前段と、$10^6\log x\le\log X_1\le W$ の整数 $X_1$ から、$(b,p_0,p_1,\alpha,p_N,\beta)$ で、後段の欄を満たすもの」。注意~\ref{rem:plan-exists} の $c$ は、前段の $\mathrm{towerDeg}(s)/\#\Phi_b$ である。
 
 \subsection{B：$s=1$ の近くの円板}
 
@@ -1239,24 +1352,27 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ とし、$A_{d,q}(y)=\sum_{n\le y}
 \]
 したがって
 \[
-  -\frac{1}{\lfloor y\rfloor} \le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor) \le \frac{12}{\lfloor y\rfloor}.
+  -\frac{y-\lfloor y\rfloor}{\varphi(q)\,\lfloor y\rfloor} \le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor) \le \frac{12\,(y-\lfloor y\rfloor)}{y},
 \]
+とくに $-1/\lfloor y\rfloor\le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor)\le12/y$。
 \end{remark}
 
 書き手の計算（定義~\ref{def:R} と、Lean の \lean{primeRemainder}、\lean{lambdaKSum} の定義に照らした）。$R_{d,q}(z)=\sum_{n\le z}\lambda_{d,q}(n)(1/n-1/z)-\log z/\varphi(q)-c_{d,q}$ で、和の範囲 $\{n:n\le z\}$ は、$z=y$ でも $z=\lfloor y\rfloor$ でも同じ $\{1,\dots,\lfloor y\rfloor\}$ である。だから $1/n$ の項と $c_{d,q}$ は打ち消し合い、残るのが上の等式である。
 \begin{itemize}[nosep]
-  \item 上から：第二項は $0$ 以下。第一項は、$\lambda_{d,q}\le2\Lambda$（\lean{lambdaKResidueClass_le_two_mul_vonMangoldt}）とチェビシェフの評価 $\sum_{n\le y}\Lambda(n)\le6y$（\lean{sum_Icc_vonMangoldt_le_six_mul}）から $A_{d,q}(y)\le12y$ で、$1/\lfloor y\rfloor-1/y=(y-\lfloor y\rfloor)/(y\lfloor y\rfloor)\le1/(y\lfloor y\rfloor)$ なので、$12/\lfloor y\rfloor$ 以下。
-  \item 下から：第一項は $0$ 以上。第二項は $-\log(y/\lfloor y\rfloor)/\varphi(q)\ge-(y-\lfloor y\rfloor)/\lfloor y\rfloor\ge-1/\lfloor y\rfloor$。
+  \item 上から：第二項は $0$ 以下。第一項の和の範囲は $\{1,\dots,\lfloor y\rfloor\}$ なので $A_{d,q}(y)=A_{d,q}(\lfloor y\rfloor)$。$\lambda_{d,q}\le2\Lambda$（\lean{lambdaKResidueClass_le_two_mul_vonMangoldt}）と、チェビシェフの評価 $\sum_{n\le z}\Lambda(n)\le6z$（\lean{sum_Icc_vonMangoldt_le_six_mul}）を $z=\lfloor y\rfloor$ で使って $A_{d,q}(y)\le12\lfloor y\rfloor$。$1/\lfloor y\rfloor-1/y=(y-\lfloor y\rfloor)/(y\lfloor y\rfloor)$ なので、第一項は $12(y-\lfloor y\rfloor)/y$ 以下。
+  \item 下から：第一項は $0$ 以上（$\lambda_{d,q}\ge0$）。第二項は、$\log(1+h)\le h$ から $-\log(y/\lfloor y\rfloor)/\varphi(q)\ge-(y-\lfloor y\rfloor)/(\varphi(q)\lfloor y\rfloor)$。
 \end{itemize}
-$y\ge2$ なら $\lfloor y\rfloor\ge y/2$ なので、上からの評価は $24/y$ 以下で、いまの版の主張（$26/y$）が出る。
+上からの評価 $12/y$ は、いまの版の主張（$y\ge2$ で $26/y$）より強く、$y\ge2$ の仮定も要らない。
 
-\textbf{材料の報告との食い違い。}調査の報告は、第一項を「$12/y$ 以下」としていたが、上の計算で出るのは $12/\lfloor y\rfloor$（$y\ge2$ で $24/y$）である。主張の $26/y$ には足りるので、結論は変わらない。
+\textbf{前の下書きとの違い。}この注意の前の下書きは、$A_{d,q}(y)\le12y$ とだけ見て、上からの評価を $12/\lfloor y\rfloor$（$y\ge2$ で $24/y$）にとどめ、調査の報告の「$12/y$」と食い違うとしていた。$A_{d,q}(y)=A_{d,q}(\lfloor y\rfloor)$ に、チェビシェフの評価を $\lfloor y\rfloor$ で当てれば、報告のとおり $12/y$ が出る（書き手の計算）。
 
-\textbf{道 B の窓の点にも使える。}上の両側の評価を、注意~\ref{rem:plan-x1} の二つの剰余に、向きを選んで使うと（$q_0$ の剰余には下からの評価、法 $1$ の剰余には上からの評価）
-\[
-  R_{d,q_0}(x_1)-c\,R_{d,1}(x_1) \le \Bigl(R_{d,q_0}(e^u)-c\,R_{d,1}(e^u)\Bigr) + \frac{1+12c}{x_1}
-\]
-で、\lean{abs_primeRemainder_sub_le} も要らない。そうすれば、剰余の積分表示の系統（\lean{countError} と、その上の補題）は、最後の定理の依存から、全部消える（推測。調査の報告の集計は、床の補題だけを直す場合のもの）。
+\textbf{道 B の窓の点にも使える。}上の両側の評価を、注意~\ref{rem:plan-x1} のように向きを選んで使えば（$q_0$ の剰余には下からの評価、法 $1$ の剰余には上からの評価）、\lean{abs_primeRemainder_sub_le} は要らない。使い手を、いまの版の \src{grh-snapshot/src/} の全体で \texttt{grep -rnw} して確かめた：
+\begin{itemize}[nosep]
+  \item \lean{countError}、\lean{abs_countError_le}、\lean{intervalIntegrable_countError_div_sq}、\lean{primeRemainder_eq_integral_countError_sub} の使い手は、\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean} の中だけ。
+  \item \lean{abs_primeRemainder_sub_le} の使い手は、同じファイルの \lean{abs_primeRemainder_exp_sub_le}（:142）と、床の補題 \lean{primeRemainder_sub_primeRemainder_floor_le}（\src{New/OneSidedBound.lean:172}）の二つ。
+  \item \lean{abs_primeRemainder_exp_sub_le} の使い手は、素数定理 \lean{eventually_abs_primeRemainder_le}（:214）だけ。
+\end{itemize}
+だから、A（素数定理を消す）と C（床の補題を直接の計算にする）をすると、この六つ（ファイルの前半の五つと \lean{abs_primeRemainder_exp_sub_le}）は、どこからも使われなくなる（\texttt{grep} による。ビルドでは確かめていない）。直接の計算が使う \lean{sum_Icc_vonMangoldt_le_six_mul}（いまの使い手は \lean{abs_countError_le} だけ）と \lean{lambdaKResidueClass_le_two_mul_vonMangoldt} は残る。
 
 \textbf{D。}\lean{tendsto_primeRemainder}（$R_{d,q}(x)\to0$）は、最後の定理に使われていない。素数定理の系として在るので、A と一緒に消える。ただし、定義~\ref{def:R} の後の説明（「$c_{d,q}$ は、ちょうど $R_{d,q}(x)\to0$ となる定数」）と、\lean{primeRemainder} の docstring と \src{New/OneSidedBound.lean} の冒頭の注釈が、この定理を引いている。消すなら、その言い方を「$c_{d,q}=\operatorname{Re}G_{d,q}(1)$」に直すか、「Lean では示していない」と断る。
 
@@ -1332,22 +1448,30 @@ D & 1 宣言・8 行 & 0 & 触らない。A と一緒に消える \\
 \subsection{書いていて分かったこと・残る問い}
 
 \begin{remark}[書いていて分かったこと]\label{rem:plan-learned}
-推測は「推測」と書く。
+推測は「推測」「見立て」と書く。決着した項目は「（決着）」と書き、中身は本文に移した。
 \begin{enumerate}[nosep]
-  \item \textbf{窓の補題が要るのは、閉円板 $\{|s-4|\le3\}$ の近くでの正則性だけ。}短い版の極の型の条件 (c) は $\{\operatorname{Re}s\ge1\}$ の全体での正則性で、それを示すのに直線 $\operatorname{Re}s=1$ の上の非零性を使う。窓の補題の仮定を「閉円板の近くで正則」にすれば、議論として要るのは $L(1,\chi)\ne0$ と $\operatorname{Re}s>1$ だけになる。短い版のランダウの補題は (c) を使っていない（\texttt{IsPolar.landau} の証明は、その成分を捨てている）。だから (c) は、窓の補題のためだけの条件である。
-  \item \textbf{いまの版の極の型（定義~\ref{def:polar}）のままで、窓の補題を述べられる（推測）。}(d) の留数 $r$ が、閉円板の近くで $0$ なら、有理型の $\widehat{\mathcal{E}}$ は、そこで除ける特異点しか持たない。$R_{d,q}(e^v)$ では、留数（補題~\ref{lem:polar}）は $\operatorname{Re}s>1$ と、$s=1$ の近く（$L(1,\chi)\ne0$ と連続性）で $0$ である。定義を変えずに、「$r$ が閉円板の近くで $0$」を窓の補題の仮定にすればよい。
-  \item \textbf{窓の補題とランダウの補題は、対になる。}どちらも、変換のテイラー係数（重み $v^ke^{-\sigma v}$ のモーメント）で議論する。ランダウは「片側の評価 $\Rightarrow$ 実軸の右に極が無い」、窓は「$s=1$ を越えて極が無い $\Rightarrow$ 長い窓のどこかで片側に小さい」。短い版では、二つが \texttt{summable\_taylor\_of\_removable} を共有する。いまの版では、タウバー型の定理のファイルのモーメントの道具（\lean{iteratedDeriv_transform}、\lean{integrableOn_and_integral_pow_mul_exp_neg_mul}、\lean{norm_iteratedDeriv_dslope_le}）と、ランダウの補題のファイルが別に在る。窓の補題を足すとき、モーメントの道具を、ランダウの補題の隣の一つのファイルにまとめられるかもしれない（推測。いまの版のランダウの補題の証明は読んでいない）。
-  \item \textbf{$X$ について一様であることが要る。}係数 $c=\#\Phi_a/\#\Phi_b$ は $x$ とともに動く（$c\le\log b\le2x^{\varepsilon}$）。窓の補題が一つの関数でなく、二つの関数と係数 $X\in[0,e^t]$ の形なのは、このためである。$X$ の範囲の上端 $e^t$ は、$c$ に比べてずっと大きく、余裕がある。
-  \item \textbf{データの存在を、二段に分ける案（推測）。}$c$ を $X_1$ より先に出す形（注意~\ref{rem:plan-exists}）は、少し不格好である。データの欄を、$x$ だけで決まる部分（$m$、$r$、$s$、$\Phi_b$、$\#\Phi_a$）と、$x_1$ から決まる部分（$b$、$p_0$、$p_1$、$p_N$）に分けて、存在の定理も二段（前半を作る定理と、前半と $X_1$ から後半を作る定理）にすれば、$c$ は前半の量として自然に先に決まる。
-  \item \textbf{範囲の下端の $2$ は要らない（推測）。}データの条件は $10^6\log x\le\log x_1$ なので、$t=10^6\log x+1$ でも $\log X_1\ge t-1$ で足りる。調査の報告の $2\cdot10^6$ は余裕である。
-  \item \textbf{$x_1$ の大きさが変わる。}いまは $\log x_1\approx x^{\varepsilon/6}$。変えた後は $\log x_1\in[t-1,t^2]$、$t\approx2\cdot10^6\log x$ で、$\log x_1$ は $(\log x)^2$ の程度になる。$b$（$\log b\approx x^{\varepsilon}$）はそのまま。主不等式の証明で $x_1$ が入るのは重さ $a/x_1$ の所で、条件 $x_1^{10^6}\le b$ などは満たすので、影響は無いはず（推測）。注意「量の対応」（定理~\ref{thm:grh} の後）の $x_1\approx\exp(x^{\varepsilon/6})$ は、書き直しの後は変わる。
+  \item \textbf{窓の補題が要るのは、閉円板 $\{|s-4|\le3\}$ の近くでの正則性だけ。}短い版の極の型の条件 (c) は $\{\operatorname{Re}s\ge1\}$ の全体での正則性で、それを示すのに直線 $\operatorname{Re}s=1$ の上の非零性を使う。議論として要るのは $\operatorname{Re}s>1$ と $s=1$ の近くだけである（小節「いまの版で、窓の補題をどの形で述べるか」）。短い版のランダウの補題は (c) を使っていない（\texttt{IsPolar.landau} の証明は、その成分を捨てている）。だから (c) は、窓の補題のためだけの条件である。
+  \item \textbf{（決着）いまの版の極の型のままでも、窓の補題を述べられる。}「$r$ が閉円板の近くで $0$」を仮定に足し、証明の中で値を付け替える（\texttt{toMeromorphicNFOn}）。ただし、変換が傾き $(F(s)-F(1))/(s-1)$ の形であることを仮定にする方が軽い（注意~\ref{rem:plan-window-now}）。\lean{primeRemainderLaplace_eq_dslope} が、$R_{d,q}$ についてその形を与える。
+  \item \textbf{（決着）窓の補題とランダウの補題は、議論としては対になるが、いまの版では道具を共有していない。}ランダウの補題は、測度のモーメント母関数（Mathlib）で書かれている。窓の補題に要るのは、タウバー型の定理のファイルの \lean{iteratedDeriv_transform}、\lean{integrableOn_and_integral_pow_mul_exp_neg_mul}、\lean{norm_iteratedDeriv_dslope_le} の三つで、このファイルは丸ごとは消えず、三つが残る。
+  \item \textbf{$X$ について一様であることが要る。}係数 $c=\#\Phi_a/\#\Phi_b$ は $x$ とともに動く（$0<c\le x^{\varepsilon}$）。窓の補題が一つの関数でなく、二つの関数と係数 $X\in[0,e^t]$ の形なのは、このためである。$X$ の範囲の上端 $e^t$ は、$c$ に比べてずっと大きく、余裕がある。
+  \item \textbf{（決着）データの存在を二段に分けられる。}前段は $n,W,m,r,s,\Phi_b$（と $q_1$、$E$）、後段は $b,\kappa,p_0,p_1,\alpha,p_N,\beta$（小節「データの存在を二段に分ける」の表）。$c$ は前段の量である。
+  \item \textbf{（決着）範囲の下端の $2$ は要らない。}データの欄は $10^6\log x\le\log x_1$ で、$\log\lfloor e^u\rfloor\ge u-1$（\lean{log_floor_exp_mem_Icc}）なので、$t=10^6\log x+1$ で足りる。注意~\ref{rem:plan-exists}・\ref{rem:plan-int} を直した。
+  \item \textbf{（決着）主不等式の側で、$x_1$ を下から抑えるのは $10^6\log x\le\log x_1$ だけ。}定理~\ref{thm:star} は任意のデータについての主張で、データの欄がそれしか持たないから（小節「$x_1$ を動かしても…」の最後）。$\log x_1$ は、いまの $\approx x^{\varepsilon/6}$ から、$[10^6\log x,(10^6\log x+1)^2]$ に入る大きさに変わる。注意「量の対応」（定理~\ref{thm:grh} の後）の $x_1\approx\exp(x^{\varepsilon/6})$ は、書き直しの後は変わる。
   \item \textbf{不等式を丸めない形。}データごとの片側の上界の第一項は $\varphi(q_0)\,c\,(\log b)^5/m$ のまま書ける（注意~\ref{rem:plan-data-bound} の一つ目の不等号）。$c$ は括弧の中にも出るので、$c$ で書いておくと、二つの項の出どころがそろう。$\#\Phi_a\le\#\Phi_b\log b$ で $(\log b)^6$ に丸めるのは、命題~\ref{prop:int} の中で一度だけにできる。
-  \item \textbf{床の補題は、両側に効く。}直接の計算（注意~\ref{rem:plan-floor}）は、上からも下からも $1/\lfloor y\rfloor$ の程度の評価を与える。だから、道 B の窓の点から整数の $x_1$ への移り（注意~\ref{rem:plan-x1}）にも使え、剰余の積分表示の系統は、全部要らなくなる（推測）。C は「A の後の上積み」より、A の一部として一緒にやる方が、減る量が多い。
-  \item \textbf{$\varepsilon$ と定数。}$\varepsilon$ が窓に入るのは、$t^2\le x^{\varepsilon/6}$ の一か所だけで、結論の指数 $-1/2+6\varepsilon$ は変わらない。括弧の項は $x^{-2\cdot10^6}$ の程度で、主項に比べて桁違いに小さい。短い版の結論 $x^{8\varepsilon-1/2}$（$0<\varepsilon<1/100$）と、いまの版の $y^{-1/2+\varepsilon}$（どの $\varepsilon>0$ でも）は、定理~\ref{thm:grh} では同じ強さで、形を合わせる必要は無い。
-  \item \textbf{窓の補題の量化子の順。}半径 $R$ を先に（二つの関数に共通に）取り、$t$ の下限 $99/(\log R-\log3)$ はその後に決まる。いまの版で述べるとき、$R$ を主張の外に出す（「$R>3$ が在って」）か、中に閉じ込める（短い版の形）かを決める必要がある。
+  \item \textbf{（決着）床の補題は、両側に効く。}$-(y-\lfloor y\rfloor)/(\varphi(q)\lfloor y\rfloor)\le R_{d,q}(y)-R_{d,q}(\lfloor y\rfloor)\le12(y-\lfloor y\rfloor)/y$（注意~\ref{rem:plan-floor}）。窓の点から $x_1$ への移り（注意~\ref{rem:plan-x1}）にも使え、剰余の積分表示の系統の六つの宣言は、A と C の後、どこからも使われない（\texttt{grep -rnw} で確かめた。ビルドはしていない）。C は「A の後の上積み」より、A の一部として一緒にやる方がよい。
+  \item \textbf{$\varepsilon$ と定数。}$\varepsilon$ が窓に入るのは、$t^2\le x^{\varepsilon/6}$ の一か所だけで、結論の指数 $-1/2+6\varepsilon$ は変わらない。括弧の項は $x^{-10^6}$ の程度で、主項に比べて桁違いに小さい。短い版の結論 $x^{8\varepsilon-1/2}$（$0<\varepsilon<1/100$）と、いまの版の $y^{-1/2+\varepsilon}$（どの $\varepsilon>0$ でも）は、定理~\ref{thm:grh} では同じ強さで、形を合わせる必要は無い。
+  \item \textbf{（決着）窓の補題の量化子の順。}注意~\ref{rem:plan-window-now} の形では、半径 $3+\eta$ が仮定に出るので、$R=3+\eta$ は主張の外で決まる。(i) の形でも、短い版と同じく $R$ を証明の中で取り、主張は「十分大きいどの $t$ …」と閉じた形で述べられる（どちらの主張にも、$R$ は出てこない）。
   \item \textbf{円板の議論の、平方が自明な指標。}法 $M^2$ の有限個の指標に帰着するので、$\eta$ の「十分小さい」は $L(1,\chi_0)$（$\chi_0$ は法 $M^2$）の大きさに依り、実効的でない。いまの版の \lean{ClassField.eventually_norm_logDeriv_entireL_le_near_one} も同じ帰着を使う（\lean{ClassField.exists_regularL_eq_of_sq_eq_one}）ので、ここは変わらない。
   \item \textbf{文書の側の直し。}A の後は、定理~\ref{thm:pnt}、補題~\ref{lem:x1} が無くなり、「素数定理」の小節は「窓の補題」の小節になる。補題~\ref{lem:laplace}・\ref{lem:lseries} は後半（補題~\ref{lem:polar}）だけが使うので、後半へ移す方が筋に合う。D で、定義~\ref{def:R} の後の \lean{tendsto_primeRemainder} を引く文も直す。命題~\ref{prop:exists} と系~\ref{cor:scales} は、注意~\ref{rem:plan-exists} の形に替わる。
-  \item \textbf{危ない所。}(i) 存在の証明の中で、$x_1$ を動かしたとき、$p_N$ の窓の下限 $p_N^-$（$w$、$m$、$b$ から決まる）が $x_1$ を通して変わるので、素数の窓の補題の範囲の条件（$U\le W^A$）を満たし続けるかは、確かめていない。(ii) 窓の補題を、いまの版の留数の補題（補題~\ref{lem:polar}）の仮定 $d\equiv7\pmod8$ のもとで当てるか、$d\ne2$ だけで済む直接の形（\lean{primeRemainderLaplace_eq_dslope} と \lean{analyticAt_logDerivMean_of_one_le_re}）で当てるかで、仮定の形が変わる。パラメータの $d$ は $d\equiv7\pmod8$ なので、どちらでも使えるはずである（推測）。
+  \item \textbf{（決着）危ない所。}(i) $x_1$ を動かしても、$p_N$ の窓は保たれる：窓の下限 $\log N_-$ の評価は、重さが $[1,b]$ に入ることしか使わない（小節「$x_1$ を動かしても…」の行 13）。(ii) 窓の補題は、$d\ne2$ だけで済む直接の形（\lean{primeRemainderLaplace_eq_dslope}、\lean{analyticAt_logDerivMean_of_one_le_re} の系統）で当てるのが軽い。パラメータの $d$ は $d\equiv7\pmod8$ なので、\lean{isPolar_primeRemainder} の形でも当てられる。
+  \item \textbf{$c\le x^{\varepsilon}$。}$\mathrm{towerDeg}(s)\le\#\Phi_b\,W^6$ から。前の下書きの $c\le2x^{\varepsilon}$（$\log b\le2x^{\varepsilon}$ 経由）より一つ細かい。
+  \item \textbf{\lean{isPolar_primeRemainder} の仮定 $d\equiv7\pmod8$ は、$d\ne2$ に弱められる（コードの書き換えの考え）。}証明で使うのは $d\ne2$ だけ。判定法（\lean{New.LFunction_ne_zero_of_primeRemainder_le}）では、$d\equiv7\pmod8$ は零点密度の補題 \lean{exists_entireL_quadTwist_ne_zero} の仮定として、別に要る（主張を読んだ）。
+  \item \textbf{短い版のデータには $p_N$ が無い（コードの書き換えの考え）。}短い版の \texttt{Data}（\src{grh-compact/src/New/Data/AdmissibleData.lean:22}）は、$p_N$ の代わりに、窓の中の素数の存在（欄 \texttt{exists\_prime\_window}）を持ち、$p_N$ は主不等式の証明の中で選ぶ。だから短い版は、$\log x_1$ を付け替えても、選び直すものが無い。いまの版で同じにすれば、後段が $b,p_0,p_1,\alpha$ に減る。データの定義を変えるので、道 B（データを変えない）とは別の、大きい変更である。
+  \item \textbf{$p_0,p_1,\alpha$ も前段に移せるかもしれない（推測）。}$\log b\in[W^6,W^6+1]$ はどの $X_1$ でも同じなので、$\log p\in[10(W^6+1),11W^6]$ から $p_0,p_1$ を選べば、どの $X_1$ の $b$ についても $p\in[b^{10},b^{11}]$ である。そうすれば、後段は $b$、$p_N$、$\beta$ だけになる。窓の長さ $W^6-10$ が、類数の個数の窓（\lean{CyclotomicTower.Parameters.exists_prime_pair_norm}）に足りるかは、$(2h+2)W\le W^6-10$ で、足りるはず（確かめていない）。
+  \item \textbf{出力 $W-1\le\log x_1$ は、素数定理のためだけに在る。}\lean{eventually_exists_data}、\lean{CyclotomicTower.Parameters.IsAdmissibleData.toData_spec}、\lean{eventually_exists_data_of_isAdmissibleData} の出力と、\lean{eventually_exists_data_scales} の $x^{\varepsilon/12}\le\log x_1$ の使い手は、素数定理の入口（\lean{eventually_primeRemainder_natCast_le}）だけで、A で一緒に外せる。
+  \item \textbf{窓の補題（直接の形）とタウバー型の定理は、仮定の形がほぼ同じ。}どちらも、変換が $(F(s)-F(1))/(s-1)$ であることを仮定にする。違いは、$F$ の正則性を要る範囲（固定した閉円板か、広がる領域か）と、結論（窓の一点での片側の評価か、すべての大きい点での絶対値の評価か）。
+  \item \textbf{Lean の依存の上では、直線の上の非零性は消えない。}Mathlib の $L(1,\chi)\ne0$ は、直線の上の非零性の系として示されている（\texttt{Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405}）。数学として要るのが $s=1$ の近くだけ、ということと、Lean の依存とは別である。
+  \item \textbf{分からないこと。}(a) (i) の形の値の付け替えが、Lean でどれだけ短く書けるか。(b) (ii) の形で $R_{d,q}$ に当てるとき、閉円板 $\{|s-4|\le3+\eta\}$ を $\{\operatorname{Re}s>1\}\cup\{|s-1|<\delta\}$ に入れる段（書き手の計算は小節の中）を、Lean でどう書くか。(c) 二段に分けたときに、存在の定理の主張がどれだけ短くなるか。この章の主張で、Lean で確かめたものは無い。
 \end{enumerate}
 \end{remark}
 
