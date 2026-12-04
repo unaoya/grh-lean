@@ -2982,6 +2982,23 @@ $c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）
 \item \textbf{分解する素数では、何も起きない}（利得も、損も $0$）。重み $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ が、分解する素数で $0$ になることに当たる。
 \item \textbf{衝突}（解釈~\ref{int:MI-m-whyA}）は、$\tau$ と、相手の素点 $u(-p^e)\tau$ が、どちらも長い行を持つ場合で、(3) のずれが、$s_{\mathrm{fin}}$ の式より、さらに $a/p^e$ だけ大きくなる所である。
 \end{itemize}
+\textbf{下界の側にも、出る。出ないのは、長い行の分だけである}（8 章 \ref{sec:C-step6} の内容と、解釈~\ref{int:MI-m-gainside} による。証明は読んでいない）。
+\begin{itemize}[leftmargin=*,nosep]
+\item 下界の側（体積）でも、最後は jet まで行き、有限素点での割り切れ方を使う。階数 $1$ からの持ち上げの図形は、素点ごとに一行で、長さは、短い行の程度である。その jet の $p$ 進の大きさに、素数の和の、$p$ での項 $F(p) = \sum_\tau s_p(w(\tau), \tau)$ が出る（体積の逆数の $p$ 進の評価の中の $2k\,F(p)\log p$）。素数について足したものが、$\mathrm{main} = mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の中の、$s_{\mathrm{fin}}$ の部分である。
+\item 長い行の $s_{\mathrm{fin}}(a, \tau)$ は、下界の側には出ない：$X_m$ から $Y_m$ への分岐で、高さが $k$ より小さい列は残らないので、長い行（高さ $1$ の、$a$ 本の列）は消える。
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\toprule
+ & 上界の側 & 下界の側 \\
+\midrule
+短い行の $s_{\mathrm{fin}}(w(\tau), \tau)$ & 出る（利得の一部） & 出る（$\mathrm{main}$ の一部）。\textbf{上と下で消える} \\[2pt]
+長い行の $s_{\mathrm{fin}}(a, \tau)$ & 出る（利得の残り） & 出ない。\textbf{残る}（これが $\mathrm{rem}$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{向きは、逆である。}上界の側が使うのは、「jet は、少なくとも、これだけ割り切れる」（割り切れ方の下界）。下界の側が使うのは、「jet は、それより余計には、割り切れない」（割り切れ方の上限。鋭さ。試験の形式との内積を取って示す）。短い行の分が消えるのは、上の側の評価と、下の側の評価が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからで、同じ対象だから自動的に、ではない（\ref{sec:C-flow} の「不等式の向き」）。鋭さの証明の中で、正規形を、どう使うか（上界の側と同じ補題を、逆向きに使うのか、別の議論か）は、分かっていない。
+
 \textbf{まだ書いていないこと。}ここは、証明全体の中で、知りたい量が実際に生まれる場所なのに、この文書では、(3) の勘定も、正規形の証明も、書いていない。Lean では、形式群のフォルダ（\textsf{AutomorphicTheory/ThetaFunction/CM/FormalGroup}）と、jet の割り切れ方のフォルダ（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}）にある。次に読む所である。
 \end{interpretation}
 

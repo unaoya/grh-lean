@@ -78,6 +78,40 @@
 <li><p><strong>分解する素数では、何も起きない</strong>（利得も、損も <span class="math inline">\(0\)</span>）。重み <span class="math inline">\(\Lambda_K = \Lambda\cdot(1 - \chi_K)\)</span> が、分解する素数で <span class="math inline">\(0\)</span> になることに当たる。</p></li>
 <li><p><strong>衝突</strong>（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-whyA">3.3.8</a>）は、<span class="math inline">\(\tau\)</span> と、相手の素点 <span class="math inline">\(u(-p^e)\tau\)</span> が、どちらも長い行を持つ場合で、(3) のずれが、<span class="math inline">\(s_{\mathrm{fin}}\)</span> の式より、さらに <span class="math inline">\(a/p^e\)</span> だけ大きくなる所である。</p></li>
 </ul>
+<p><strong>下界の側にも、出る。出ないのは、長い行の分だけである</strong>（8 章 <a class="ref" href="sec-C-step6.html#sec:C-step6">8.8</a> の内容と、解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-gainside">3.3.7</a> による。証明は読んでいない）。</p>
+<ul>
+<li><p>下界の側（体積）でも、最後は jet まで行き、有限素点での割り切れ方を使う。階数 <span class="math inline">\(1\)</span> からの持ち上げの図形は、素点ごとに一行で、長さは、短い行の程度である。その jet の <span class="math inline">\(p\)</span> 進の大きさに、素数の和の、<span class="math inline">\(p\)</span> での項 <span class="math inline">\(F(p) = \sum_\tau s_p(w(\tau), \tau)\)</span> が出る（体積の逆数の <span class="math inline">\(p\)</span> 進の評価の中の <span class="math inline">\(2k\,F(p)\log p\)</span>）。素数について足したものが、<span class="math inline">\(\mathrm{main} = mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span> の中の、<span class="math inline">\(s_{\mathrm{fin}}\)</span> の部分である。</p></li>
+<li><p>長い行の <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> は、下界の側には出ない：<span class="math inline">\(X_m\)</span> から <span class="math inline">\(Y_m\)</span> への分岐で、高さが <span class="math inline">\(k\)</span> より小さい列は残らないので、長い行（高さ <span class="math inline">\(1\)</span> の、<span class="math inline">\(a\)</span> 本の列）は消える。</p></li>
+</ul>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 26%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">上界の側</th>
+<th style="text-align: left;">下界の側</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">短い行の <span class="math inline">\(s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;">出る（利得の一部）</td>
+<td style="text-align: left;">出る（<span class="math inline">\(\mathrm{main}\)</span> の一部）。<strong>上と下で消える</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">長い行の <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span></td>
+<td style="text-align: left;">出る（利得の残り）</td>
+<td style="text-align: left;">出ない。<strong>残る</strong>（これが <span class="math inline">\(\mathrm{rem}\)</span>）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>向きは、逆である。</strong>上界の側が使うのは、「jet は、少なくとも、これだけ割り切れる」（割り切れ方の下界）。下界の側が使うのは、「jet は、それより余計には、割り切れない」（割り切れ方の上限。鋭さ。試験の形式との内積を取って示す）。短い行の分が消えるのは、上の側の評価と、下の側の評価が、同じ式 <span class="math inline">\(s_\infty - s_{\mathrm{fin}}\)</span> で与えられるからで、同じ対象だから自動的に、ではない（<a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a> の「不等式の向き」）。鋭さの証明の中で、正規形を、どう使うか（上界の側と同じ補題を、逆向きに使うのか、別の議論か）は、分かっていない。</p>
 <p><strong>まだ書いていないこと。</strong>ここは、証明全体の中で、知りたい量が実際に生まれる場所なのに、この文書では、(3) の勘定も、正規形の証明も、書いていない。Lean では、形式群のフォルダ（<span class="sans-serif">AutomorphicTheory/ThetaFunction/CM/FormalGroup</span>）と、jet の割り切れ方のフォルダ（<span class="sans-serif">AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility</span>）にある。次に読む所である。</p>
 </div>
 <p><strong>どの持ち上げで、この原理を使うか</strong>（持ち上げの一覧は <a class="ref" href="sec-lifts-overview.html#sec:lifts-overview">4.1</a>）。</p>
