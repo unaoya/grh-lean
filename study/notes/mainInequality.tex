@@ -548,7 +548,7 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \end{enumerate}
 $s_\infty$、$\mathrm{main}$、超過、$p_N$、良いひねりなどは、すべて、$s_{\mathrm{fin}}$ のズレだけを残すための、周りの仕掛けである。行の長さと、重さの選び方（長い行 $a$、短い行 $w$、$\Phi_a$ と $\Phi_b$）が、どの類の素数を、どの長さまで数えた和が出るかを、決めている。
 
-\textbf{大きさと、割り切れ方。}$s_\infty(j) = \log j! + j\log(M/\Omega)$ は、$j$ 階の jet の大きさで、主な項は階乗である。階乗 $j!$ の中の、素数 $p$ の指数は $\sum_e\lfloor j/p^e\rfloor$（ルジャンドル）で、素数について足すと $\log j!$ になる。つまり、大きさ $s_\infty$ と、割り切れ方 $s_{\mathrm{fin}}$ は、もともと、同じ階乗を、無限素点と有限素点から見たものである。ふつうの階乗なら、二つは、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さ（$(y/\nu - w(u(-\nu)\tau))_+$）が付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である。
+\textbf{大きさと、割り切れ方}（大づかみの絵。割り切れ方の、正確な出方は、解釈~\ref{int:sfin-birth}：テイラー級数そのものは整でなく、変数を取り替えて整にし、その費用を引く）\textbf{。}$s_\infty(j) = \log j! + j\log(M/\Omega)$ は、$j$ 階の jet の大きさで、主な項は階乗である。階乗 $j!$ の中の、素数 $p$ の指数は $\sum_e\lfloor j/p^e\rfloor$（ルジャンドル）で、素数について足すと $\log j!$ になる。つまり、大きさ $s_\infty$ と、割り切れ方 $s_{\mathrm{fin}}$ は、もともと、同じ階乗を、無限素点と有限素点から見たものである。ふつうの階乗なら、二つは、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さ（$(y/\nu - w(u(-\nu)\tau))_+$）が付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である。
 
 \textbf{どの量に、$s_\infty$ と $s_{\mathrm{fin}}$ が入るか。}
 \begin{center}\small
@@ -2954,52 +2954,75 @@ $c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）
 \[
   F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e}\sum_j\lambda_{ej}\Gamma_e^{p^j}\Bigr)\qquad(W \text{ は整な冪級数。} \Gamma_e = \textstyle\sum z_{\tau,i}^{p^e}z_{\tau',i})
 \]
-を持つ（CM 楕円曲線の形式群の、フロベニウスの合同から）。$\exp$ の展開の階乗の付値から、箱一つにつき $\gamma_p$ の割り切れ方が出て、素点 $\tau$ と、相手の素点 $\tau' = u(-p^e)\tau$ の重なりの分が、引かれる（$\mathrm{D}_p$。定義~\ref{def:predicted}）。素数について足すと、$s_{\mathrm{fin}}$ の形になる：$(y/\nu - w(u(-\nu)\tau))_+$ の、$u(-\nu)\tau$ は、この「相手の素点」である。
-\item \textbf{二つは、同じ階乗を、二つの側から見たものである}（解釈~\ref{int:MI-why}、\ref{int:MI-allplaces}）。ふつうの階乗なら $\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p$ で、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さが付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である。
+を持つ（CM 楕円曲線の形式群の、フロベニウスの合同から）。変数を取り替えて、$\exp$ の因子を整にすると、箱一つにつき $\gamma_p$ の割り切れ方が出る。取り替えの費用が、素点 $\tau$ と、相手の素点 $u(-p^e)\tau$ の、列の数の、小さい方の分だけ、引かれる（$\mathrm{D}_p$。定義~\ref{def:predicted}。仕組みは、解釈~\ref{int:sfin-birth}）。素数について足すと、$s_{\mathrm{fin}}$ の形になる：$(y/\nu - w(u(-\nu)\tau))_+$ の、$u(-\nu)\tau$ は、この「相手の素点」である。
+\item \textbf{二つは、同じ階乗を、二つの側から見たものである}（解釈~\ref{int:MI-why}、\ref{int:MI-allplaces}。大づかみの絵である。テイラー級数そのものは整でなく、階乗が、そのまま割り切れ方になるのではない。正確な仕組みは、解釈~\ref{int:sfin-birth}）。ふつうの階乗なら $\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p$ で、ちょうど釣り合う。ここでは、割り切れ方の側に、類の条件と重さが付くので、釣り合いがずれる。そのずれが、$\mathrm{main}$、超過、$\mathrm{rem}$ である。
 \item \textbf{鋭さ}（\ref{sec:C-flow} の「不等式の向き」）。上の二つは、上からの評価（大きすぎない、十分割り切れる）である。下の側では、逆向き（ノルムが、実際にそれだけ大きい。それより余計には、割り切れない）が要る。これが、jet の評価の鋭さで、三つめの測り方である。
 \end{itemize}
 
 \begin{interpretation}[$s_{\mathrm{fin}}$ が生まれる場所：正規形から、割り切れ方へ]\label{int:sfin-birth}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}正規形の主張（\lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）と、割り切れ方の定理（定理~\ref{thm:jetdiv}、定義~\ref{def:predicted}）は、主張を読んだ。「$\exp$ の展開から、どうやって $(\ell/p^e - w)_+$ が出るか」の勘定は、コードの調査の報告と、式の形からの、書き手の読みで、証明は読んでいない。分解する素数についての項目も、主張の形からの理解である。}}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}2026-12-04 に、Lean の証明を読む調査を二つ頼み、その報告から書き直した（その前の版は、主張の形からの読みで、(1) と (3) が間違っていた）。「証明を読んだ」は、調査の報告の区別による。書き手自身が Lean と照らしたのは、正規形の定義（\lean{HasNormalForm}）、割り切れ方の式の言い換え（\lean{predictedDivisibility_eq_posPart}）、下界の側の二つの式（\lean{chainReciprocalArchLogBound}、\lean{liftReciprocalLocalLogBound}）の、三か所である。推測は、推測と書く。}}
 
 知りたい量 $s_{\mathrm{fin}}$ が、証明の中で、実際に生まれるのは、\textbf{テータ関数のテイラー級数の正規形から、jet が素数 $p$ で、どれだけ割り切れるかを数える}所である。
+
+\textbf{上界の側：六つの段}（(2)〜(5) は、証明を読んだ）。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{整な級数なら、階乗ぶん、割り切れる。}jet は、$\ell$ 階の微分の値で、テイラー係数の $\ell!$ 倍である。テイラー級数の係数が、$p$ 進で整なら、jet は $\ell!$ で割り切れる。$\ell!$ の中の $p$ の指数は $\sum_e\lfloor\ell/p^e\rfloor$。これが、「箱一つにつき、ほぼ $\tfrac{1}{p-1}$」という、割り切れ方の主な部分（$\gamma_p$）である。
-\item \textbf{分解しない素数では、整でない因子が付く。}テイラー級数は、正規形
+\item \textbf{正規形}（\lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。分解しない素数 $p$ で、整な級数 $W$ があって
 \[
-  F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e}\sum_j\lambda_{ej}\,\Gamma_e^{\,p^j}\Bigr),\qquad \Gamma_e = \sum_iz_{\tau,i}^{\,p^e}\,z_{\tau',i},\qquad \tau' = u(-p^e)\,\tau
+  F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e \in I_p^{\circ}}\sum_{j \ge 0}\lambda_{ej}\,\Gamma_e^{\,p^j}\Bigr),\qquad c_\varpi = \frac{\varpi^{p+1}}{p},\qquad \Gamma_e = \sum_{(\tau, i)}z_{\tau,i}^{\,p^e}\,z_{\tau',i},\qquad \tau' = u(-p^e)\,\tau .
 \]
-を持つ。$W$ は、整な級数。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたものである。出どころは、CM 楕円曲線の形式群の、フロベニウスの合同で、有限素点だけの主張である。
-\item \textbf{$\exp$ の分だけ、割り切れ方が、階乗から、ずれる。}$\exp$ を展開すると、階乗の分母が出る。ずれ方は、$\tau$ の行の長さ $\ell$ と、相手の素点の重さ $w(\tau')$ の兼ね合いで決まり、指数 $e$ ごとに、$(\ell/p^e - w(u(-p^e)\tau))_+$ の形の項が出る。$e$ と $p$ について足したものが
+$\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$。$\varpi$ は、$p$ の上の素元 $\pi_p$ の、決まった冪根で、付値は $\rho_p = v(\pi_p)/(q_p - 1)$（惰性なら $\tfrac{1}{p^2 - 1}$、$p = d$ なら $\tfrac{1}{2p - 2}$。$v(\pi_p)$ は、$p = d$ で $\tfrac12$、ほかは $1$）。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたもの。テイラー級数 $F$ そのものは、整ではない。
+\item \textbf{相手の素点が $u(-p^e)\tau$ である理由。}合同 $\tau(\alpha)^{p^e} \equiv \overline{\tau'(\alpha)} \pmod{\pi_p}$（$\alpha \in \mathcal{O}_E$。\lean{norm_pow_sub_conj_partner_le}）。フロベニウスの $p^e$ 乗と、複素共役を合わせたものが、類 $-p^e$ の作用になる。成り立つのは、$\chi_K(p)^e = -1$ のとき（と、$p = d$ のとき）で、これが $I_p^{\circ}$ の条件である。
+\item \textbf{変数を取り替えて、$\exp$ を整にする。}$\exp$ は、障害である。変数の一次の置き換え $z = z(s)$（新しい方向は、行に合同式を課す、行の基本変形で作る）で、要るすべての $e$ について、$\Gamma_e(z(s)) \equiv 0 \pmod{\pi_p}$ となるようにする。$v(c_\varpi\,\pi_p) = \tfrac{1}{p-1}$ なので、$\exp$ の因子が整になり、$G(s) = F(\varpi\,z(s))$ が、要る次数 $B$（箱の数）まで、整になる。
+\item \textbf{利得：箱一つにつき $\gamma_p$。}整になった $G$ に、新しい変数 $s$ ごとの、ルジャンドルの評価を当てると、箱一つにつき $\tfrac{1}{p-1}$。変数の尺度を $\varpi$ 倍にした分 $\rho_p$ を引いて、箱一つにつき $\gamma_p = \tfrac{1}{p-1} - \rho_p$。損は、（変数の数）$\times\log$ の程度（階乗の損。\lean{directionJetFactorialLoss}）。
+\item \textbf{控除：取り替えの費用。}置き換えの行列式の付値を払う。$\Gamma_e$ を割り切れるようにする合同式を、\textbf{どちらの側に課すか}で、費用が違う：
+\begin{itemize}[nosep]
+\item 元の素点 $\tau$ の側に課す：$p^e$ 乗されるので、$\pi_p$ の $p^e$ 乗根を法とすれば足りる。費用は、一つあたり $v(\pi_p)/p^e$。
+\item 相手の素点 $\tau'$ の側に課す：$\pi_p$ を法とする。費用は、一つあたり $v(\pi_p)$。
+\end{itemize}
+\textbf{安い方を選ぶ}ので、定義~\ref{def:predicted} の $\min\bigl(\tfrac{a_\tau}{p^e},\ a_{\tau'} + a'_{\tau'}\bigr)$、$\min\bigl(\tfrac{l_\tau}{p^e},\ l_{\tau'}\bigr)$ になる。$a'_\tau/p^e$ は、対を取るのに、いつも払う分。
+\item \textbf{$(x - w)_+$ の形。}$\gamma_p = v(\pi_p)\sum_{e \in I_p}p^{-e}$ なので、利得 $\gamma_p\cdot B$ は、$e$ ごとに分けられる。一つの $e$ について、利得「$\tau$ の列の数 $/p^e$」から、控除の $\min$ を引くと、$x - \min(x, w) = (x - w)_+$ で
 \[
-  s_{\mathrm{fin}}(\ell, \tau) \;=\; \sum_{\nu \le a}\Lambda_K(\nu)\Bigl(\frac{\ell}{\nu} - w\bigl(u(-\nu)\tau\bigr)\Bigr)_+\qquad(\nu = p^e)
+  \mathrm{D}_p \;=\; v(\pi_p)\sum_{e \in I_p}\sum_\tau\Bigl[\Bigl(\frac{a_\tau}{p^e} - a_{\tau'} - a'_{\tau'}\Bigr)_+ + \Bigl(\frac{l_\tau}{p^e} - l_{\tau'}\Bigr)_+ - \frac{a'_\tau}{p^e}\Bigr] \;-\; [p = d]\cdot(e = 0 \text{ の項})
 \]
-である。式の中の $u(-\nu)\tau$ は、正規形の「相手の素点」そのものである。
+（等式。\lean{predictedDivisibility_eq_posPart}）。図形を入れる：$a_\tau = a\cdot[\tau \in \Phi_a]$（長い行）、相手の列の数 $a_{\tau'} + a'_{\tau'} \approx w(\tau')$、$l_\tau \approx k\,w(\tau)$（短い行が $k$ 本）。すると、第一項が $\bigl(\tfrac{a}{p^e} - w(\tau')\bigr)_+$（長い行）、第二項が $k\bigl(\tfrac{w(\tau)}{p^e} - w(\tau')\bigr)_+$（短い行）で、持ち上げ一本について
+\[
+  \sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_\tau s_p(w(\tau), \tau) - (\text{衝突}) - (\text{損}) \;\le\; \mathrm{D}_p ,\qquad s_p(y, \tau) = v(\pi_p)\sum_{e \in I_p}\Bigl(\frac{y}{p^e} - w\bigl(u(-p^e)\tau\bigr)\Bigr)_+
+\]
+（不等式。\lean{le_divisibilityBound_sub_liftDiagramLoss}。損は、合わせて $5fa/(pm)$ 以下）。左辺の頭の二項が、$\mathrm{gain}_p/m$ である。
 \end{enumerate}
-\textbf{読めること。}
+最後に、$2\log p$ を掛けて、$p$ について足すと、$s_{\mathrm{fin}}(y, \tau) = \sum_p2\log p\cdot s_p(y, \tau)$（等式）。
+
+\textbf{一文で。}「相手の素点の重さ $w(u(-p^e)\tau)$ を引く」のは、\textbf{合同式を、相手の側に課したときの費用が、相手の側の列の数だから}である。割り切れ方は、「箱の数 $/p^e$ の利得」と、「相手の側の列の数の費用」の、差の正の部分になる。
+
+\textbf{重み $\Lambda_K$ の出どころ。}$\tfrac12(1 - \chi_K(p)^e) = v(\pi_p)\cdot[e \in I_p]$（\lean{one_sub_chiK_pow_div_two}）。だから $\Lambda_K(p^e) = 2\log p\cdot v(\pi_p)\cdot[e \in I_p]$：惰性の素数では、奇数乗で $2\log p$、偶数乗で $0$。分岐する $d$ では、すべての冪で $\log d$。合同式一つあたりの費用 $v(\pi_p)$ と、フロベニウスの合同が成り立つ $e$ の条件が、そのまま、重みになっている。$2$ が、ノルムのどの正規化から来るかは、分かっていない。
+
+\textbf{分解する素数。}Lean が示すのは、「jet は整」だけである（微分で閉じた、級数の環に入ることから。テイラー係数が整、ではない）。利得についての主張は、無い。正規形は、分解しない素数でしか、示されていない。定義の上では、$\rho_p = \tfrac{1}{p-1}$、$\gamma_p = 0$、$I_p = \emptyset$。推測：分解する素数では、形式群が通常（高さ $1$）で、尺度の $\rho_p$ が、階乗の利得と、ちょうど打ち消す。実際の割り切れ方が $0$ かどうかは、Lean からは、分からない。
+
+\textbf{衝突}（解釈~\ref{int:MI-m-whyA}）は、(6) の第一項で、相手の素点 $\tau'$ も $\Phi_a$ に入る場合である：相手の側の列の数が、$w(\tau')$ でなく $a$ になり、正の部分が $0$ になって、高々 $a/p^e$ を失う。
+
+\textbf{下界の側：同じ正規形を、逆向きに}（証明を読んだ）。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{素数の和に、類の条件と重さが付くのは、正規形のためである。}整な級数だけなら、割り切れ方は、ふつうの階乗で、無限素点での大きさと、ちょうど釣り合い、何の情報も出ない（解釈~\ref{int:MI-allplaces}）。$\exp$ の因子が、素点 $\tau$ を、別の素点 $u(-p^e)\tau$ と結びつけるので、「どの類の素数を、どこまで数えるか」が、重さの配置で決まるようになる。
-\item \textbf{分解する素数では、何も起きない}（利得も、損も $0$）。重み $\Lambda_K = \Lambda\cdot(1 - \chi_K)$ が、分解する素数で $0$ になることに当たる。
-\item \textbf{衝突}（解釈~\ref{int:MI-m-whyA}）は、$\tau$ と、相手の素点 $u(-p^e)\tau$ が、どちらも長い行を持つ場合で、(3) のずれが、$s_{\mathrm{fin}}$ の式より、さらに $a/p^e$ だけ大きくなる所である。
+\item \textbf{鋭さの主張}（\lean{New.Data.sharpnessVacuumScale_spec}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$F(p) = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $t \ne 0$（$|\sigma(t)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-F(p)} \le |\cdots|_p$。
+\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論：$z''$ での微分のたびに、$c_\varpi$ が降りてくる項が、支配的になる（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。分解する素数では、正規形を使わず、カッツの評価を使う（$F(p) = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
+\item \textbf{$2F(p)\log p$ になる所。}試験の形式との内積 $|\langle\Xi, \varphi\rangle|_p$ を、鋭さで下から抑え（\lean{mainPairTestCoefficient_spec}）、$\iota$ と $\iota \circ$（複素共役）の、二つの試験の形式で、$1/\|\varphi\|^2$ を抑える（\lean{norm_padic_testFormReciprocal_le}）。ここで、$F(p)$ が二回入る。主な組は $k/2$ 個で、$L$ 値の比の二乗で $k$ 倍。持ち上げ一本の式（\lean{liftReciprocalLocalLogBound}）の中の $k\cdot2F(p)\log p$ が、これである。
+\item \textbf{無限素点の側は、鋭さでなく、正確な値。}ラリスの内積公式で、ノルムの二乗を書くと、$\sum_\tau s_\infty(c(\tau) - z)$ が、等式で出る（\lean{log_norm_map_norm_sq_normalizedPairLift_sub_eq}）。単調性で、$\sum_\tau s_\infty(w(\tau))$ に下げる（ここだけが不等式）。\lean{chainReciprocalArchLogBound} の中の $-k\sum_\tau s_\infty(w(\tau))$ が、これである。
+\item \textbf{次数のずれの損は、$t$ に移す。}次数 $l$ と重さ $w$ の差は、$t$ の中の整数の積で吸収し、$t$ で割る。$p$ 進の損は消え、代わりに、無限素点で $|\sigma(t)| \le \exp(fmb/k)$ を払う。これが、下界の側の損 $\tfrac{fm}{k}b$ である。
 \end{itemize}
-\textbf{下界の側にも、出る。出ないのは、長い行の分だけである}（8 章 \ref{sec:C-step6} の内容と、解釈~\ref{int:MI-m-gainside} による。証明は読んでいない）。
-\begin{itemize}[leftmargin=*,nosep]
-\item 下界の側（体積）でも、最後は jet まで行き、有限素点での割り切れ方を使う。階数 $1$ からの持ち上げの図形は、素点ごとに一行で、長さは、短い行の程度である。その jet の $p$ 進の大きさに、素数の和の、$p$ での項 $F(p) = \sum_\tau s_p(w(\tau), \tau)$ が出る（体積の逆数の $p$ 進の評価の中の $2k\,F(p)\log p$）。素数について足したものが、$\mathrm{main} = mk\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ の中の、$s_{\mathrm{fin}}$ の部分である。
-\item 長い行の $s_{\mathrm{fin}}(a, \tau)$ は、下界の側には出ない：$X_m$ から $Y_m$ への分岐で、高さが $k$ より小さい列は残らないので、長い行（高さ $1$ の、$a$ 本の列）は消える。
-\end{itemize}
+
+\textbf{上と下の勘定}（係数まで合う）。
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
 \toprule
  & 上界の側 & 下界の側 \\
 \midrule
-短い行の $s_{\mathrm{fin}}(w(\tau), \tau)$ & 出る（利得の一部） & 出る（$\mathrm{main}$ の一部）。\textbf{上と下で消える} \\[2pt]
-長い行の $s_{\mathrm{fin}}(a, \tau)$ & 出る（利得の残り） & 出ない。\textbf{残る}（これが $\mathrm{rem}$） \\
+短い行の $s_{\mathrm{fin}}(w(\tau), \tau)$ & $m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（$2\sum_p\mathrm{gain}_p\log p$ の一部） & 一次元あたり $m\,k\sum_p2F(p)\log p = m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。\textbf{消える} \\[2pt]
+長い行の $s_{\mathrm{fin}}(a, \tau)$ & $m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ & 出ない（$F(p)$ は、重さ $w$ だけで決まり、$a$ は入らない）。\textbf{残る}（$\mathrm{rem}$） \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{向きは、逆である。}上界の側が使うのは、「jet は、少なくとも、これだけ割り切れる」（割り切れ方の下界）。下界の側が使うのは、「jet は、それより余計には、割り切れない」（割り切れ方の上限。鋭さ。試験の形式との内積を取って示す）。短い行の分が消えるのは、上の側の評価と、下の側の評価が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからで、同じ対象だから自動的に、ではない（\ref{sec:C-flow} の「不等式の向き」）。鋭さの証明の中で、正規形を、どう使うか（上界の側と同じ補題を、逆向きに使うのか、別の議論か）は、分かっていない。
+\textbf{向きは、逆である。}上界の側は、「jet の付値 $\ge$（$s_p$ の項）$-$ 損」。下界の側は、「ある jet の係数の付値 $\le F(p)$ $+$ 損」。同じ主項を持つ、二つの不等式なので、短い行の分が消える。同じ対象だから自動的に、ではない。
 
-\textbf{まだ書いていないこと。}ここは、証明全体の中で、知りたい量が実際に生まれる場所なのに、この文書では、(3) の勘定も、正規形の証明も、書いていない。Lean では、形式群のフォルダ（\textsf{AutomorphicTheory/ThetaFunction/CM/FormalGroup}）と、jet の割り切れ方のフォルダ（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}）にある。次に読む所である。
+\textbf{分かっていないこと。}上界の側で、利得に掛かる $2$ の出どころ。$p = d$ での、鋭さの細部。シューア行列の成分を、小行列式の積に置き換える所（上界の側）。鋭さの核の補題の内部。
 \end{interpretation}
 
 \textbf{どの持ち上げで、この原理を使うか}（持ち上げの一覧は \ref{sec:lifts-overview}）。
@@ -3103,7 +3126,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{定理 A(a)}（当てはめの数は、調査の報告による）\textbf{。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
 \item \textbf{定理 A(b)。}(1) は、$p \nmid Nd\,q_\psi$ の場合（定理~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（定義~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - (\sum_{h < n_{j+1}}h)\,f\,n_{j+1}(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$ である（引く項は、階乗の損。丸めると $f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ 以下）。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
-\item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：テータ関数のテイラー級数は、整な級数 $\times \exp(\text{素点 } \tau \text{ と相手の素点 } u(-p^e)\tau \text{ の変数の積の和})$ の形を持つ。方向を取り替えて $\exp$ の中を $p$ で割れるようにし、階乗の付値で、箱一つにつき $\gamma_p$ を得る。相手の素点との間で、取り替えに費用がかかる分が、$\mathrm{D}_p$ の中の引き算である。
+\item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：テータ関数のテイラー級数は、整な級数 $\times \exp(\text{素点 } \tau \text{ と相手の素点 } u(-p^e)\tau \text{ の変数の積の和})$ の形を持つ。変数の一次の置き換えで、各 $\Gamma_e$ を $\pi_p$ で割り切れるようにすると、$\exp$ の因子が整になり、置き換えた後の級数が、要る次数まで整になる。そこに、変数ごとのルジャンドルの評価を当てて、箱一つにつき $\gamma_p = \tfrac{1}{p-1} - \rho_p$ を得る。置き換えの行列式の付値が、控除で、合同式を、元の素点の側（費用 $1/p^e$）と、相手の素点の側（費用 $1$）の、安い方に課すので、$\mathrm{D}_p$ の中の $\min$ になる（2026-12-04 に、証明を読む調査から書き直した。詳しくは、解釈~\ref{int:sfin-birth}）。
 \end{itemize}
 
 \textbf{割り切れ方の土台：テータ積の正規形。}定理~\ref{thm:jetdiv} は、分解しない素数 $p$ での、テータ関数の積の\textbf{正規形}に頼る：$F(\varpi z) = W\cdot\exp\bigl(c_\varpi\sum_{e \in S}\sum_j\lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整な冪級数、$\Gamma_e = \sum z_{\tau,i}^{p^e}z_{\tau',i}$ は、素点 $\tau$ と相手 $\tau'$ の結合。Lean の \lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{AutomorphicTheory/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{AutomorphicTheory/ThetaFunction/Vacuum}）、\lean{norm_jet_minorProd_le_of_charges}、\lean{norm_schurJet_jetSeries_le_of_charges}（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}、\textsf{Vacuum}）を通って入る。この文書では、主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
@@ -5566,7 +5589,7 @@ Lean の主張は、添字の集合を $I \cong \mathrm{Exp} \times H$ と一般
 \begin{itemize}[leftmargin=*,nosep]
 \item 上界の側が要るのは、jet が「大きすぎない」（$\exp(s_\infty)$ 以下）、「十分割り切れる」（$s_{\mathrm{fin}}$ 以上）。上からの評価。
 \item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{norm_map_normalizedMainPairReciprocal_one_le}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $F(p)$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
-\item この逆向きの評価は、jet の評価の\textbf{鋭さ}（上界が、実際に達成されること）から来る。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\src{New/JetEstimates/}）。下の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
+\item この逆向きの評価のうち、\textbf{$p$ 進の側}は、jet の評価の\textbf{鋭さ}（ある係数の付値が、ちょうどの値を持つこと）から来る。\textbf{無限素点の側}は、鋭さでなく、ラリスの内積公式による、ノルムの正確な値から来る（2026-12-04 に直した。解釈~\ref{int:sfin-birth}）。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/} と、当てはめの \textsf{New/JetEstimates/}）。下の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
 \item \textbf{$\mathrm{main}$ が消えるのは、上の側の上界と、下の側の下界が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからである。}同じ対象が出るから自動的に、ではない。等式で運べるのは、小さい持ち上げのノルムまでで、最後の一歩は、両側とも不等式。鋭さが、二つをつなぐ。ずれの分（下の側では $\tfrac{fm}{k}b + 3x^{34}$、$x^{33} + 8f$ など）が、誤差 $E_{\mathrm{lift}}$ に入る。
 \end{itemize}
 
