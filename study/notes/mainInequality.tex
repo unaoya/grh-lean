@@ -1684,7 +1684,46 @@ Lean では、これが、ひねり付きの格子 \lean{Data.targetLattice}（\
 
 \noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点）：決まった焦点は無い。数の大小は \texttt{New/Setting/Sizes}、素数の和と損は \texttt{New/NumberTheory/PrimeSums}、積公式は \texttt{NumberTheory/ProductFormula}。
 
-\noindent\textbf{この章について}（2026-12-04）。筋（\ref{part:assembly}）を読んだ後、根拠の定理に入る前に、\textbf{証明の設計の理由}を、まとめて述べる：積公式を、どう使うか。なぜ $m \approx \sqrt{x}$ か、なぜ持ち上げを $m$ 本つなぐと得か、なぜ空間がこの形か。大きさの条件は、何のためか。評価の全体図。素数の種類。なぜ、平行移動した像を使うか。どの節も、以前は、最後の補足の部にあった。\textbf{後の章で定義する言葉}（素数での損、衝突、比較作用素、良いひねり、ポアンカレ写像の二次モーメントなど）\textbf{を、先に使う。ここでは、名前と大きさだけを見ればよい。詳しくは、それぞれの章にある。}中身は、ほとんどが解釈で、確かさは、節ごとの箱に書いてある。
+\noindent\textbf{この章について}（2026-12-04）。筋（\ref{part:assembly}）を読んだ後、根拠の定理に入る前に、\textbf{証明の設計の理由}を、まとめて述べる：発想の経緯（著者の言葉から）。積公式を、どう使うか。なぜ $m \approx \sqrt{x}$ か、なぜ持ち上げを $m$ 本つなぐと得か、なぜ空間がこの形か。大きさの条件は、何のためか。評価の全体図。素数の種類。なぜ、平行移動した像を使うか。どの節も、以前は、最後の補足の部にあった。\textbf{後の章で定義する言葉}（素数での損、衝突、比較作用素、良いひねり、ポアンカレ写像の二次モーメントなど）\textbf{を、先に使う。ここでは、名前と大きさだけを見ればよい。詳しくは、それぞれの章にある。}中身は、ほとんどが解釈で、確かさは、節ごとの箱に書いてある。
+
+\subsection{発想の経緯：著者の言葉から}\label{sec:design-origin}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}証明の著者 Levent Alpöge が、X に書いた投稿（\texttt{https://x.com/\_\_alpoge\_\_/status/2127854463473815749}。くだけた調子の文章）を、利用者が示した。書き手は、貼られた本文を読んだ（ページ自体は、開いていない）。「著者の言葉」は、その要約と、短い引用である。「この文書との対応」は、書き手の読みで、著者が、そう言っているのではない。読み切れなかった所は、最後に書く。}}
+
+\textbf{著者の言葉}（要約）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{持ち上げの本数が $\sqrt{x}$ であることは、強制される。}“Square root many is simply forced so in a literal reading not even an idea (provided one can get the parameters to work out)”。強調したかったのは、心理的な驚きの方である：テータ持ち上げの本数が、変数で、しかも冪である（“a variable, hell a freaking power, number of theta lifts”）。
+\item \textbf{前の段階の試み。}素数の和の関数を、$\mathrm{GL}_5$ の六重被覆の上のテータ（「メビウスは保型的」）と、ポアンカレ級数の内積に書き、コーシー・シュワルツを使う証明があった。一つめのノルムは易しく、二つめを、ミラボリック部分群を通して、階数 $2$（か $3$）の格子についての和に整理する。その線で、$9/10$ くらいまでは、自然に行ける。しかし、それは「ハッセのために戦うダヴェンポート」のようなもので、最後まで、その線で戦う気は無かった。
+\item \textbf{ヴェイユの議論からの類推。}ヴェイユの、もとの議論は、コーシー・シュワルツと、いくつかの内積の計算である（$\langle\Delta, \mathrm{Frob}\rangle$ と、二つのノルム。ホッジの指数定理が、コーシー・シュワルツを与える）。それを眺めていて、\textbf{テータは $\Delta$ のようなもの}だと思い始めた：ポアンカレ級数は、$\mathrm{Frob}$ と同じように、「全部を含んでいる」から。\textbf{シーソーは、$C \times C$ のようなもの}に見えた。
+\item \textbf{転機。}その考え方は、次のことが見つかるまでは、役に立たなかった：ヴェイユの自己ペアリング $W(\mathbf{1}_A + 2\,\mathbf{1}_B)$（$A$、$B$ は区間。$(0, 1/X)$ と $(1, X)$ かもしれない、と著者）が、$O(2, n)$（$n \to \infty$）から来る、\textbf{周期の行列式}として現れた。そして、\textbf{テータ持ち上げが、その $2$ を持ち上げた}（“theta lifting raised that 2 and it was home free”）。
+\item \textbf{ステパノフ型の行列式。}残ったのは、「生まれつき保型的な」ステパノフ型の行列式（“a relevant ‘natively-automorphic’ … Stepanov-style determinant”）で、だから、失敗する可能性は無い、と思った。
+\item \textbf{符号と、整性。}ヴェイユやドリーニュの定理の、簡単な証明は、左辺の符号が一つ分かれば済む（あるいは、単数根の整性）。その「符号が定まること」「整性」を、正則性として解釈した。関数体では、ラフォルグを通して、保型的になるが、ここでは、全部を、保型の世界でやる必要があると考えた。
+\end{enumerate}
+
+\textbf{この文書との対応}（書き手の読み）。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.58\linewidth}@{}}
+\toprule
+著者の言葉 & この文書で調べたこと \\
+\midrule
+$\sqrt{x}$ 本は、強制される & 二種類の誤差の釣り合い $\delta \lesssim 1/m + m/x$。最小が $m = \sqrt{x}$（解釈~\ref{int:MI-m-balance}） \\[2pt]
+ステパノフ型の行列式 & グラム行列式を含む数 $W \ne 0$ を、各素点で上から抑え、積公式で、「上界の和は、負になれない」（解釈~\ref{int:MI-productidea}、\ref{sec:MI-product}） \\[2pt]
+二つの区間 $A$、$B$ に、重みの付いた試験関数 & $\mathrm{rem}$ の形：$q_0$ を法として $1$ の類を $x$ まで、ほかを $x_1$ まで数えた和の、ずれ（解釈~\ref{int:MI-excess}） \\[2pt]
+テータ持ち上げが、$2$ を持ち上げた & 主不等式の左辺の $m$：長い行のずれが、$m$ 回数えられる（解釈~\ref{int:MI-m-gainside}）。「$2$ が $m$ になった」は、書き手の推測 \\[2pt]
+周期の行列式 & シーソーで運ぶベッセル周期（\ref{sec:seesaw}）と、その値を並べたグラム行列式 \\[2pt]
+テータは $\Delta$、ポアンカレ級数は $\mathrm{Frob}$、シーソーは $C \times C$ & 四角形（図~\ref{fig:square}）：ポアンカレ写像で下ろしてから持ち上げたものと、持ち上げてから制限したものが、等しい \\[2pt]
+符号が定まること、整性 & 測れるのは、定値の群の上だけ（\ref{sec:lifts-overview} の原則）。整な格子 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{読み切れなかった所。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 「QRH」「$9/10$」は、零点の無い領域が $\mathrm{Re}\,s > 9/10$ まで、という弱い形のことと読んだが、確かでない。
+\item $W(\mathbf{1}_A + 2\,\mathbf{1}_B)$ の、正確な形（区間と、ヴェイユの汎関数の正規化）は、著者も、手元に無い、と書いている。
+\item $O(2, n)$、$n \to \infty$ という構成は、いまの Lean の証明（ユニタリ群）には出てこない。発見の途中の形だと思う。
+\item ヴェイユの議論との類推（$\Delta$、$\mathrm{Frob}$、$C \times C$）を、いまの証明の、どの式に当てるのが正しいかは、分からない。上の表の対応は、言葉が近い所を並べただけである。
+\end{itemize}
 
 \subsection{積公式：一つの数 $W$ を、二通りに測る}\label{sec:MI-product}
 
@@ -1780,6 +1819,7 @@ $F$ & $F(1)$ の大きさ（式から） & $F(\xi_\iota)$ の大きさ $\mathrm{
 \item \textbf{$f$、$a$、$b$ は、両辺で釣り合っている。}$\mathrm{rem} = a\bigl(\#\Phi_b(R_{q_0}(x) - R_{q_0}(x_1)) + \#\Phi_aR_1(x_1)\bigr)$（補題~\ref{lem:MI-remeq}）なので、$a$ は全体に掛かる因子、$f$ は素点の個数として、$\mathrm{rem}$ の中に入っている。右辺の $f\,a$ と打ち消して、残るのは $\log b$ の冪だけである。
 \item \textbf{$m$ は、$\mathrm{rem}$ に入っていない。}左辺に掛かるだけである。だから、$m$ を大きく取れるほど、同じ $\mathrm{rem}$ について強い評価になる：$R_{q_0}(x) \lesssim (\log b)^6/m$（補題~\ref{lem:MI-oneside}）。
 \item \textbf{欲しいのは、$R_{q_0}(x) \le x^{-1/2 + \varepsilon}$。}そのために、$m$ を $\sqrt{x}$ の程度に取りたい（データの条件は $\sqrt{x} \le m \le 2\sqrt{x}$）。
+\item 著者の言葉では、「$\sqrt{x}$ 本は、強制されるだけで、文字どおりには、アイディアですらない。驚きは、テータ持ち上げの本数が、変数で、しかも冪であること」（\ref{sec:design-origin}）。
 \item \textbf{$m$ を、それより大きくは取れない。}誤差の中に、$f\,m^2\,b$ の大きさのものがあり、許される誤差は $f\,a = f\,x\,b$ の大きさなので、$m^2 \lesssim x = a/b$。いま分かっている出どころは三つ（\ref{sec:MI-origins}）：レベルの素数 $p_N$ での指数（定理 A の側）、比較作用素の分母と、射影の分母の和（どちらも定理 C の側）。
 \item そこで、問いは、「なぜ、誤差が $m^2$ に比例するのか」になる。この節の残りは、その答え（得と損の釣り合い）と、$m$ が、空間の形のどこに入っているかを確かめる。
 \end{itemize}
