@@ -1092,7 +1092,7 @@ $\mathcal{E}_1$ を留数 $r_1$ の、$\mathcal{E}_2$ を留数 $r_2$ の極の�
 
 $s=1$ の近くで要るものは、指標によって違う（$\widehat{\mathcal{E}}$ の特異点は、対数微分 $L'/L$ の極から来る）。
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.3\linewidth}p{0.42\linewidth}@{}}
 \toprule
 指標 & $L$ の、$s=1$ での様子 & $s=1$ の近くで $L'/L$ を扱うのに要るもの \\
 \midrule
@@ -1101,7 +1101,7 @@ $s=1$ の近くで要るものは、指標によって違う（$\widehat{\mathca
 \bottomrule
 \end{tabular}
 \end{center}
-法 $q_0$ と $d$ は固定で、指標は有限個なので、円板の半径は、連続性だけで取れる（法が $x$ とともに大きくなる素数の窓の側では、そうはいかない。\ref{sec:plan-B}）。数学として要る非零性の定理は、$L(1,\chi)\ne0$ の一つだけである。要らなくなるのは、次の二つ。
+法 $q_0$ と $d$ は固定で、指標は有限個なので、円板の半径は、連続性だけで取れる（法が $x$ とともに大きくなる素数の窓の側では、そうはいかない。\ref{sec:plan-B}）。数学として要る非零性の定理は、$L(1,\chi)\ne0$ の一つだけである。これは、ディリクレの算術級数定理の、要の部分に当たる、古典的な事実である。要らなくなるのは、次の二つ。
 \begin{itemize}[nosep]
   \item \textbf{タウバー型の定理}（\lean{eventually_abs_le_inv_pow_of_transform} と、\src{PrimeNumberTheorem/Tauberian.lean} のほかの補題）と、それを当てた素数定理（定理~\ref{thm:pnt}）。ただし、そのファイルの十二の補題のうち、\lean{iteratedDeriv_transform}、\lean{integrableOn_and_integral_pow_mul_exp_neg_mul}、\lean{norm_iteratedDeriv_dslope_le} の三つは、窓の補題の道具として残る（次の小節。消えるのは残りの九つ）。
   \item 素数定理が要する、\textbf{虚部の大きい所までの零点の無い領域}（\lean{eventually_norm_logDeriv_entireL_le}。$\operatorname{Re}s\ge1-l^{-25}$、$|s|\le e^l$）。ただし、零点の無い領域のほかの部分と $L$ 関数の増え方は、素数の窓の入力として残る（B で消す）。
