@@ -2325,6 +2325,18 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 
 **監視が通した二つ（A の「146-近接対の型の成分化」、C の「146-ファイル-22-係数」）は、人に見せた。直す点は無い。**
 
+### レーン D：「146-署名案-リフト生成元の整射影」への返事（2026-12-04、人が決めた）
+
+対象：`New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData`（`New/LowerBound/RegularFamily/DenominatorForLifts.lean`）を、一般の主張 `GoodTwists.Selmer.exists_integral_projection_operator` に述べ直す案。
+
+- **生成元の標準のデータを、既存の束（`LiftLevel`、`LiftRankBounds`、`LiftWeightSchedule`、`LevelPlaces`、`LiftJumpWindows`）と、ひねり・降下の対・射影子・部分空間に分けること**：よい。
+- **レベルの側の束（案の `ProjectionLevelHypotheses`）**：作ってよい。入れるのは、構造の条件（選んだ素点の包含、素点が互いに素で共役と交わらないこと、レベルと類の安定化群の位数の整除）。
+  - **名前を付け直す**：「〜Hypotheses」は使い道から付けた名前なので、使わない。中身を言う述語の名前にする。既存の `LiftLevel.IsSplit`、`LiftLevel.IsCommonInertiaOrder` のように、既存の束に付く述語の形がよい。
+- **結晶的な側の束（案の `ProjectionCrystallineHypotheses`）**：**数の不等式は、束に入れない。**素数の下界 `h_large`、分離の条件 `h_far`、大きさの上界（`CrystallineSizes` と奇類の長さの数の上界）は、名前の付いた仮定として、主張に並べる。どの定理が、どの大きさの条件を要るかを、主張から読めるようにするためである（D を外す目的の一つ）。
+  - 数の不等式を外した後に残る構造の条件（跳びの始点と重さの関係 `h_weight` など）が少なければ、束にせず、明示の仮定にする。束にするなら、名前は上と同じ決まりで。
+- 許容のひねり、生成元が部分空間を張ること、セルマーの上界が有限、指定の生成元が非零を、名前の付いた仮定として明示すること：よい。結論を同じ形に保つこと：よい。
+- **実装の前に、名前と欄の案を、もう一度見せる**（束の名前、欄の一覧、主張に並ぶ明示の仮定の一覧）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
