@@ -6120,6 +6120,38 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 出口の主張は、これから書く。
 
 
+\subsection{質疑と調査で、整理し直したこと（2026-12-04）}\label{sec:C-qa}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）と、同じ日の、書き手の側の調査を、合わせたもの。この章の、上の節の本文（以前の定理 C の形で書いてある）は、まだ、書き直していない。ここには、書き直すときの骨組みになる整理を、まとめて置く。詳しくは、3 章の解釈~\ref{int:MI-F-what} と、4 章の \ref{sec:lifts-data}、解釈~\ref{int:sfin-birth} にある。}}
+
+\paragraph{体積の側の、まとめ。}体積は、ひねりごとの等式で、「値の分からない定数 $\times$ 式で分かる量」に書ける。定数は、比で消す。式で分かる量は、無限素点では、ひねらない値を、各 $p$ では、良いひねりでの値を、それぞれの道具で抑える。そのうち、主な組だけが、jet まで行き、$\mathrm{main}$ を出す。
+\begin{itemize}[leftmargin=*,nosep]
+\item 等式で結べるのは、階数 $1$ の持ち上げのノルム（段 (5)）まで。jet を、数で抑える所は、不等式。
+\item 式で書けても、それだけでは、評価できない。分岐した組の比の逆数の、$p$ 進の大きさには、良いひねりの存在（ガロア表現の側の、別の定理）が要る。
+\item ひねらない体積の、絶対的な大きさは、どこからも出ない。段 (1)〜(3) は、$\psi = 1$ でも意味のある書き換えだが、段 (4)(5) は、$\psi = 1$ では、恒等式になる。分かるのは、比だけである。
+\end{itemize}
+
+\paragraph{段ごとの、道具と、良いひねりが効く所。}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+段 & 書き換えの道具 & 値の分からない定数 & 素点 $\iota$ で測る因子と、良いひねりの条件 \\
+\midrule
+(1) 一本ずつに分ける & 持ち上げの合成。ラリスの級数の作用素 & $c(\psi)$（大きさだけ、未知の定数 $\times$ 式） & スカラー（$L$ 値の比 $\rho_{ij}$）。比の逆数が、$p$ で、ほとんど割れない \\[2pt]
+(2) $Y_0$ から $W_j$ へ & ヘッケ固有系への分解。重複度が、符号によらないこと & 無し & --- \\[2pt]
+(3) 一本の体積 & ラリスの内積公式（一回目） & $A_j$ & --- \\[2pt]
+(4) 比較作用素 & 運ぶ形式、貼り合わせ、交換の恒等式（三回）、像への圧縮 & $c'_\psi$、$C_j$ & 比較作用素の行列式。導手が $p$ と素（整を整に移す）。射影の分母が小さい \\[2pt]
+(5) $L$ 値を、ノルムに & 内積公式（二回目）を、$U(1) \to U(2z)$ の、定数関数 $1$ に & （明示的な定数。Lean では未確認） & 分岐した組の比の逆数。主な組には、分母の条件と、階数 $4$ の組の比 \\[2pt]
+(6) jet で測る & jet の大きさ、正規形と鋭さ、試験の形式 & --- & 主な組の主項 $2F(p)\log p$。ひねりによらない \\
+\bottomrule
+\end{tabular}
+\end{center}
+良いひねりは、書き換え（等式）には使わない。等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 $\iota$ で、各因子の、$p$ 進の大きさを抑える所だけである。ひねりは、$\iota$ ごとに選ぶ。
+
+\paragraph{段 (4)：比較作用素の構成。}運ぶ形式から、比較作用素までの、七つの段と、空間 $S$ の符号への条件は、\ref{sec:lifts-data} の「比較作用素と、空間 $S$」に書いた。下の「分かっていないこと」の一つめの項目（$S$ の階数、$6m + 1$）は、そこで、分かった範囲を埋めてある：負の個数 $m$ は強制され、正の個数は、$m$ 以上の偶数であれば足り、$6m + 1$ は、$2\cdot3m$ より大きい、最小の数である。$t = 5r$ が要る条件（$t > 3r + 18m + 5$）は、偽の持ち上げの降下を、双曲平面の塔の上で消す所に在る（解釈~\ref{int:MI-parameters}）。
+
+\paragraph{段 (5)(6)：主な組と、鋭さ。}無限素点は、鋭さでなく、内積公式による、正確な値（単調性で、行の長さを、重さに下げる所だけが、不等式）。$p$ 進は、鋭さ（上界の側と同じ正規形の定理を、逆向きに使う。分解する素数では、カッツの評価）。上の列と、階数 $1$ の持ち上げの、正規化が共通であること、試験の形式の区画、六つの写し、近い組は、解釈~\ref{int:sfin-birth} と \ref{sec:lifts-data} に書いた。
+
 \subsection{分かっていないこと}\label{sec:C-open}
 
 \begin{itemize}[leftmargin=*,nosep]
@@ -6806,6 +6838,24 @@ $0 \le i, j < m$、$\psi \in \mathrm{Tw}^{(m)}$ について
   \mathrm{span}_{\mathbb{C}}\bigl\{z \in \mathcal{T} : z \text{ は } \gamma\text{、}b_{\mathrm{aux}} \text{ についての補助の形式}\bigr\} = \mathcal{T} .
 \]
 \end{theorem}
+
+\begin{interpretation}[補助の形式が張ること：証明の概略と、要る精度]\label{int:C-aux-sketch}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットの整理による（2026-12-04）。本体 \lean{New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer} の証明を読み、呼ばれる補題は、主張と説明文だけを読んだ、とのこと。書き手は、Lean と照らしていない。}}
+
+\textbf{要る精度は、粗い。}補うベクトルの費用は $(d - n)(b_{\mathrm{aux}} + b_\gamma)$ で、足りない方向は $d - n \le 4d/b^2$（定理 B）。だから、$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$ と、主不等式の誤差より、ずっと大きくてもよい。補うベクトルには、鋭い評価も、$\mathrm{rem}$ も、入らない。\textbf{難しいのは、精度でなく、整数性である}：目標の空間を張ることと、すべての許されるひねり $\vartheta$ で、$\gamma(\vartheta)\,\Theta_\vartheta(z)$ が整になる、$z$ によらない、共通の分母 $\gamma(\vartheta)$ が取れること。
+
+\textbf{筋：短い形式を、周期で運んで、射影する。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{定値の空間で、短い基底を取る。}もう一つの格子 $\tilde{Y}$ の端の空間（定値。上の列の $X$ ではなく、別の空間。次元は $k + mt$）の上の形式で、値が整で、共役のノルムが $\exp(x^{99}b^2)$ 以下のものが、空間を張る。
+\item \textbf{$Y_0$ の上の形式へ送る。}制限のペターソン周期で作った写像 $r$ は、全射である（どの制限とも直交する、$0$ でない形式は無い）。だから、短い形式の像も、張る。
+\item \textbf{ひねった持ち上げの値を、周期で表す。}ひねり $\vartheta$ での持ち上げを、双対の試験ベクトルで測った値は、定数を除いて、格子の、最後の道の周期に等しい。この等式は、最初の道から、最後の道へ、格子の正方形を $m^2$ 回「曲がる」（正方形ごとの、交換の恒等式）ことで得る。曲がるたびに出る定数の絶対値が、$L$ 値の比 $\tau_{ij}$ で、積が $|\gamma(\vartheta)| = q^{e/2}\prod\tau_{ij}$。だから、$\gamma$ は、ひねりだけで決まり、$z$ によらない。
+\item \textbf{周期を、両方の素点で抑える。}有限素点：ひねりによらない整数を掛けると、許される $p$ で整。無限素点：大きさの上界。ここから、$\gamma$ 倍した持ち上げは整、ひねらない持ち上げのノルムは、有界。
+\item \textbf{目標の空間へ、射影する。}群環の、中心冪等元で射影する。平行移動は、整性を保ち、ノルムは、$\exp(x^{99})$ 倍までしか増えない。
+\end{enumerate}
+$b_{\mathrm{aux}}$ の $x^{99}$ は (5)、$x^{202}b^2$ は (1)(4) から。分母の費用 $b_\gamma = 2m^2t\,x_1$ は、$|\gamma|$ が、$L$ 値の比の積なので、良いひねりの条件から出る（次の補題）。
+
+\textbf{体積の側との、道具の対応。}どちらも、「定値でない空間を通る持ち上げを、恒等式で、定値の空間につなぐ」型で、ひねりによる定数が、$L$ 値の比として出て、良いひねりで抑える。違うのは、要る精度である：体積の側は、主項が上界と一致する、鋭い値が要るので、内積公式と jet。補うベクトルは、張ればよいので、周期と、短い基底。U$(n + 1)$ から $U(n)$ への制限が、深いレベルで張ること（(2)）に、先行する結果が在るかは、確かめていない。
+\end{interpretation}
 
 \begin{lemma}[分岐した比の積の逆数の、一つの $\iota$ での大きさ]\label{lem:C-auxheight}
 \leanhead{\texttt{norm\_padic\_inv\_rpow\_mul\_prod\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le}）}{NumberTheory/ClassField/NumberTheory/Twists/LValues/FinitePlaceRatioBounds.lean:23}
