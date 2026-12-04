@@ -10,6 +10,7 @@
 </div>
 <h2 id=""><span class="secno" data-lv="0"></span> この文書について</h2>
 <p>Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、<strong>主不等式</strong>の証明を書く文書である。主不等式からリーマン予想までは、別の文書にある。</p>
+<p><strong>話の軸。</strong>主不等式の証明は、一つの数 <span class="math inline">\(W \ne 0\)</span> についての積公式（各素点での大きさの対数の和が <span class="math inline">\(0\)</span>）を使う。<strong>積公式の各項を、互いに、うまく打ち消し合うように、上から評価する</strong>ことで、意味のある不等式を出す。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である。この文書の、ほかの部分は、すべて、この一文の、どこかを受け持つ：どの数 <span class="math inline">\(W\)</span> か（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">2.2</a>）、各項を、何で評価するか（<a class="ref" href="part-tools.html#part:tools">4</a> 以降）、なぜ、打ち消し合うか（<a class="ref" href="sec-lifts-data.html#sec:lifts-data">4.2</a>）、何が残るか（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">2.1.5</a>）。</p>
 <p><strong>この文書の原則。</strong></p>
 <ul>
 <li><p><strong>定理と定義の環境の中身は、Lean のコードを翻訳したものである。</strong>Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、それに対応する形で、自然言語と数式に直した。人が、数学として自然な形に述べ直したものではない。見出しの次の行に、もとの Lean の宣言の名前と、ファイルの場所を小さい字で書く。翻訳が正しいことを、人が一つずつ確かめたわけではない。確かなのは、Lean のコードの方である。</p></li>

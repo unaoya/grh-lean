@@ -128,3 +128,7 @@
 
 **Lean の注釈の誤りの可能性（レーンへの依頼は、まだ出していない）**
 - `SeesawIdentity.lean` の「B. Wang, Global theta lifting and periods associated to nilpotent orbits, 2025」は、arXiv 2311.14234 では、著者 Bryan Wang Peng Jun、題名は「…automorphic periods…」、初版 2023 年 11 月、とのこと（伝言の 25 節。こちらでは確かめていない）。
+
+## 2026-12-04 の追記：話の軸（利用者）
+
+説明のメインのストーリー：**積公式の各項を、互いにうまく打ち消し合うように、上から評価することで、うまい不等式を出す。**新しい文書も、スライドも、これを軸にする。材料は、`int:MI-productidea`（上界の和は負になれない。rem は二つの側の釣り合いのずれ）、`sec:lifts-data`（辻褄を合わせるパラメータ）、`int:MI-F-what`、`int:MI-param-roles`、質問に答える役のチャットの文書の 4・9・22 節（「3 因子 × 2 素点」の表で評価する）。
