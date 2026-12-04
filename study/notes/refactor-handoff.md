@@ -2271,6 +2271,22 @@ New/MainInequality/
 - 案の署名のとおり、範囲（`i ≤ poly.natDegree`、`i ≤ card n`）を主張に出すこと。外側の出口は変えないこと。
 - **これは、この場所についての判断で、決まりの変更ではない。**`code-quality.md` 7.3（存在より、定義）は、そのまま。定義を存在に替えたい所が、ほかに出たら、その都度、案を出して、人に確かめる（人の指示：決まりは増やさず、都度確認する）。
 
+### レーン C の「146-ファイル-5 — 臨界値の持ち上げに渡すレベルの素点（案）」への返事：不分岐そのものを、仮定に受け取る（2026-12-04。人が見て決めた。レーン C）
+
+`lValueData`（`New/ThetaLift/PairLifts/CharacterLiftNorm.lean`）を、D なしで書くときの、レベルの素点の受け取り方は、C が挙げた三つのうち **(b)**：レベルの素点 `places : LevelPlaces E` と、**実際に使う積の指標の不分岐**を、仮定として受け取る。
+
+```lean
+-- 形の目安（引数の名前と順番は、C に任せる）
+ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameChar E levelModulus)
+    (places : LevelPlaces E)
+    (h_unramified : ∀ w ∉ places.places, p.tamePart w * ϑ.tamePart w = 1) : LValueData E n
+```
+
+- 理由：数学として要る条件は、「レベルが、指標 ν ϑ の分岐する素点を含む」ことで、構造体 `LValueData` の欄 `unramified` も、この形である。C の勧める形（`allowed ∪ ϑ.Q ⊆ places.places`）と (a)（二つの包含）は、その十分条件で、臨界の組の型の引数 `allowed`（有限個に限るための枠。あとで型から外す候補として記録してある）に触れる。定義が、それに寄りかからない方が、あとの整理が楽である。
+- **補題を一つ添える**：二つの包含（`allowed ⊆ places.places`、`↑ϑ.Q ⊆ places.places`。または和集合の形）から、上の不分岐が出ること（既存の二つの `tamePart_eq_one` から）。標準の当てはめ（`D.levelPlaces ϑ`）は、この補題を呼ぶ。
+- 8 つの宣言は、案のとおり、同じコミットで切り替えてよい。旧名の略記は、いままでどおり。
+- 仮定の式の書き方（`p.tamePart w * ϑ.tamePart w = 1` か、`(p.tamePart * ϑ.tamePart) w = 1` か）は、`unramified` の欄と定義上で合う方を、C が選ぶ。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
