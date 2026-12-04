@@ -996,16 +996,31 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \item ○「等式が成り立つ数について、各素点で上界を出す。等式があるので、上界の和は、負になれない」。
 \end{itemize}
 
-\textbf{主不等式が、ここから出る理由。}上界の和を計算すると、その中に $-m\cdot\mathrm{rem}$ が入っている：
+\textbf{主不等式が、ここから出る理由。}上界の和を計算すると、その中に $-m\cdot\mathrm{rem}$ が残る：
 \[
   \alpha + \sum_pe_p\log p \;=\; -\,n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})\qquad(\text{\ref{sec:MI-abstract} の現実の形。} n \text{ は、短いベクトルの本数}) .
 \]
-これが $0$ 以上なので、$n\,m\cdot\mathrm{rem} \le$ 誤差の項。内訳：無限素点の上界 $\alpha$ に、長さの上界 $\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$ と、体積の逆数の上界 $-\mathrm{main}$ が入り、$p$ 進の上界 $e_p$ に、指数の上界（利得 $-\hat{G}$）と、良いひねりでの $F$ の上界が入る。$\mathrm{main}$ と利得が消えて、$-m\cdot\mathrm{rem}$ が残る（\lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} が、この足し算をしている）。
+これが $0$ 以上なので、$n\,m\cdot\mathrm{rem} \le$ 誤差の項（足し算は \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}）。背理法で読むと：$\mathrm{rem}$ が大きいと、上界が良すぎて、$W$ の、全素点での大きさの積が $1$ より小さくなり、矛盾する（格子の絵は、解釈~\ref{int:MI-lattice}）。
 
-\textbf{「ズレ」という見方が当たっている所。}
+\textbf{$\mathrm{rem}$ は、無限素点と、有限素点の、どちらから来るか。}どちらか一方からではない。Lean の式では、$-m\cdot\mathrm{rem}$ は、無限素点の上界（長さ $\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$）の中に見えるが、これは、$+2G$ と組にして、書き直してあるからである（解釈~\ref{int:MI-ell}）：長さの定理が実際に測るのは、$s_\infty$ だけでできた、大きさの合計である。$2G$ を消して、各項を、本当の出どころに戻すと（持ち上げ $m$ 本ぶん。ノルムの二乗の単位。誤差を省く）
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+行 & 無限素点 & 有限素点 & 和 \\
+\midrule
+短い行（長さと指数） & $+\,mk\sum_\tau s_\infty(w(\tau))$ & $-\,mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & \\[2pt]
+短い行（体積の側） & $-\,mk\sum_\tau s_\infty(w(\tau))$ & $+\,mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & $0$ \\[2pt]
+長い行（長さと指数） & $m\,\#\Phi_a\,s_\infty(a) - \#\Phi_a\,a\log p_N \approx m\,\#\Phi_a\,s_{\mathrm{main}}$ & $-\,m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ & $-\,m\cdot\mathrm{rem}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+短い行は、四つの上界（長さ、指数、体積の無限素点、体積の有限素点）の間で、全部消える。長い行は、体積の側に相手がいない。無限素点に大きさ、有限素点に割り切れ方が残り、その差が $-m\cdot\mathrm{rem}$ になる：$s_{\mathrm{fin}}(a, \tau)$ は、有限素点（指数の定理。解釈~\ref{int:sfin-birth}）から、$s_{\mathrm{main}}$ は、無限素点（長さの定理の $s_\infty(a)$ を、$p_N$ で直したもの）から来て、\textbf{$\mathrm{rem}$ は、二つの側の、釣り合いのずれである。}言い直すと：長い行の割り切れ方（有限素点）が、その大きさ（無限素点）が許すより、大きすぎると、積公式に反する。（表の行の割り振りは、解釈~\ref{int:MI-fourparts}、\ref{int:MI-ell}、\ref{int:MI-product-lower}、\ref{int:sfin-birth} を合わせた読みで、Lean の一つの補題として確かめたものではない。質問に答える役のチャットの整理による。2026-12-04。）
+
+\textbf{「十分よく押さえる」とは、何か。}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{上界は、ほぼ鋭くなければならない。}上界が、本当の値より、ずっと大きければ、「上界の和 $\ge 0$」は、中身のない不等式になる。意味があるのは、どの素点でも、上界が、本当の値に近いときだけである。ただし、近いことを\textbf{証明する必要は、ない}：近くなければ、出てくる不等式が弱くなるだけで、間違いにはならない。
-\item \textbf{鋭さを、実際に証明する所が、一つある。}体積の側である。積公式に乗せるのは、体積の\textbf{逆数} $F$ なので、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。これは、jet の評価の鋭さ（上界が、実際に達成されること）から出す（\ref{sec:C-flow} の「不等式の向き」）。
+\item \textbf{精度を、別に証明する段は、無い。}本当の値の和は、ちょうど $0$ なので、上界の取りこぼしの合計は、上界の和そのもの（$= -n\,m\cdot\mathrm{rem} +$ 誤差）に等しい。結論は、「取りこぼしの合計は、負になれない」と言っているだけで、どんな上界からでも出る。上界が粗ければ、出てくる不等式が弱くなるだけで、間違いにはならない。
+\item \textbf{精度に当たるのは、設計である}：大きな項（$\mathrm{main}$、利得 $G$）が、素点をまたいで、ちょうど打ち消し、$\mathrm{rem}$ だけが残るように、作ってある。$\mathrm{main}$ は、長さの側に $+n\,\mathrm{main}$、体積の側に $-d\,\mathrm{main}$ で入り、\textbf{同じ $\mathrm{main}$ であること}が要る。$G$ と $\hat{G}$ は、差 $G - \hat{G}$ だけが残る。
+\item \textbf{体積の側が示すのは、「$F(1)$ の上界の、主な項が、長さの上界と同じ $\mathrm{main}$ になる」ことである。}積公式に乗せるのは、体積の\textbf{逆数} $F$ なので、ノルムの下界に当たる評価が要る。無限素点では、内積公式による、正確な値。$p$ 進では、jet の評価の鋭さ。jet の、上と下の評価の一致は、このために使う（\ref{sec:C-flow} の「不等式の向き」、解釈~\ref{int:sfin-birth}）。
 \item \textbf{$\mathrm{rem}$ そのものが、釣り合いのずれである。}ふつうの階乗なら、無限素点での大きさと、素数での割り切れ方が、ちょうど釣り合う（解釈~\ref{int:MI-allplaces}）。ここでは、割り切れ方の上界に、類の条件と重さが付くので、\textbf{上界どうし}の釣り合いが、ずれる。そのずれが $\mathrm{rem}$ で、上界の和に残る。本当の値のずれではない。
 \end{itemize}
 
@@ -1487,7 +1502,7 @@ $w(\psi) = \det\bigl(\langle\Theta_\psi v_i, \Theta_\psi v_k\rangle\bigr)$ と�
 \[
   |\iota(X)|_p \;\le\; N_{\iota,\xi}(c; y)\cdot N_{\bar\iota,\xi}(c'; y) \;\le\; p^{2e} .
 \]
-\item \textbf{$Y$ は、仮定 (4) そのまま。}$|\iota(Y)|_p \le e^{n'g + a}$。\qedhere
+\item \textbf{$Y$ は、仮定 (4) そのまま。}$|\iota(Y)|_p \le e^{n'g + a}$。$Y$ は、二つの因子の積である：$|\gamma(\xi)|^{-2n'}$（補うベクトルの、分母の費用。$e^{n'g}$）と、$F(\xi)$（良いひねりでの上界。$e^{a}$）。$1 = |\gamma|^{2n'}\cdot|\gamma|^{-2n'}$ を掛けて、因子の組み方を変えているだけで、$F$ の定義にも、無限素点での評価にも、触れない。論理の上では、$W$ の因子は三つ（$y$ の分、$z$ の分、$F$）である。\qedhere
 \end{enumerate}
 \end{proof}
 
@@ -2365,7 +2380,7 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4k
 
 \noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}この文書の、ほかの所に書いてあることを、集めて並べたものである（空間は定義~\ref{def:MI-spaces}、\ref{def:C-auxspaces}。持ち上げの役目は \ref{sec:C-flow}）。この節のために、新しく Lean を読んではいない。次数と符号は、定義の式から、手で数えたもの。}}
 
-証明に出てくるテータ持ち上げは、五種類である。どれも、CM 体 $E$ の上のエルミート空間の組についての持ち上げで、\textbf{三つが主役}（上の列、下の列、階数 $1$ からの持ち上げ）、\textbf{二つが補助}（$W_j \to V_j$、運ぶ形式）である。
+証明に出てくるテータ持ち上げは、下の表の五種類と、補うベクトルを作るのに使う、格子の道の持ち上げ（表の後に書く）である。どれも、CM 体 $E$ の上のエルミート空間の組についての持ち上げで、\textbf{三つが主役}（上の列、下の列、階数 $1$ からの持ち上げ）、\textbf{二つが補助}（$W_j \to V_j$、運ぶ形式）である。
 
 \begin{center}\small
 \begin{tabular}{@{}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}@{}}
@@ -2380,6 +2395,8 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4k
 \bottomrule
 \end{tabular}
 \end{center}
+\textbf{六つめ：格子の道の持ち上げ}（補うベクトル。10 章 \ref{part:aux}）。下の列の格子 $Y$ と、もう一つの格子 $\tilde{Y}$ の節点を、辺ごとの持ち上げでつなぎ、道に沿って、周期を運ぶ（Lean の \textsf{New/LowerBound/GridPaths}）。辺ごとに、行列一つの、有限のデータを取る。jet では測らない。この表を作った時（2026-12-04 の朝）には、入れ忘れていた（質問に答える役のチャットの指摘）。
+
 このほかに、持ち上げでない写像が二つ、列をつなぐ：ポアンカレ写像（$X_0$ の上の形式から、$Y_0$ の上の形式へ。定義~\ref{def:poincare}）と、制限（$X_m$ の上の形式から、$Y_m$ の上の形式へ）。
 
 \begin{figure}[ht]

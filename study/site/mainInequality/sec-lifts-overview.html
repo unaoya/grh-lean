@@ -8,7 +8,7 @@
 <h2 id="sec:lifts-overview"><span class="secno" data-lv="1">4.1</span> テータ持ち上げの全体像：出てくる持ち上げと、その関係</h2>
 <p><span class="anchor"></span></p>
 <p class="note"><strong>確かさ。</strong>この文書の、ほかの所に書いてあることを、集めて並べたものである（空間は定義 <a class="ref" href="part-stage.html#def:MI-spaces">1.0.4</a>、<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">8.2.1</a>。持ち上げの役目は <a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a>）。この節のために、新しく Lean を読んではいない。次数と符号は、定義の式から、手で数えたもの。</p>
-<p>証明に出てくるテータ持ち上げは、五種類である。どれも、CM 体 <span class="math inline">\(E\)</span> の上のエルミート空間の組についての持ち上げで、<strong>三つが主役</strong>（上の列、下の列、階数 <span class="math inline">\(1\)</span> からの持ち上げ）、<strong>二つが補助</strong>（<span class="math inline">\(W_j \to V_j\)</span>、運ぶ形式）である。</p>
+<p>証明に出てくるテータ持ち上げは、下の表の五種類と、補うベクトルを作るのに使う、格子の道の持ち上げ（表の後に書く）である。どれも、CM 体 <span class="math inline">\(E\)</span> の上のエルミート空間の組についての持ち上げで、<strong>三つが主役</strong>（上の列、下の列、階数 <span class="math inline">\(1\)</span> からの持ち上げ）、<strong>二つが補助</strong>（<span class="math inline">\(W_j \to V_j\)</span>、運ぶ形式）である。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
 <colgroup>
@@ -59,6 +59,7 @@
 </tbody>
 </table></div>
 </div>
+<p><strong>六つめ：格子の道の持ち上げ</strong>（補うベクトル。10 章 <a class="ref" href="part-aux.html#part:aux">10</a>）。下の列の格子 <span class="math inline">\(Y\)</span> と、もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span> の節点を、辺ごとの持ち上げでつなぎ、道に沿って、周期を運ぶ（Lean の <span class="sans-serif">New/LowerBound/GridPaths</span>）。辺ごとに、行列一つの、有限のデータを取る。jet では測らない。この表を作った時（2026-12-04 の朝）には、入れ忘れていた（質問に答える役のチャットの指摘）。</p>
 <p>このほかに、持ち上げでない写像が二つ、列をつなぐ：ポアンカレ写像（<span class="math inline">\(X_0\)</span> の上の形式から、<span class="math inline">\(Y_0\)</span> の上の形式へ。定義 <a class="ref" href="part-stage.html#def:poincare">1.0.9</a>）と、制限（<span class="math inline">\(X_m\)</span> の上の形式から、<span class="math inline">\(Y_m\)</span> の上の形式へ）。</p>
 <div class="figure-block">
 <p><div class="figure"><img src="fig-329fd78484c4.svg" alt="図"></div></p>

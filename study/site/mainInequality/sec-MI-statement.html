@@ -77,11 +77,52 @@
 <li><p>✗「丸めた量では等式が成り立たないので、そのズレを評価する」。</p></li>
 <li><p>○「等式が成り立つ数について、各素点で上界を出す。等式があるので、上界の和は、負になれない」。</p></li>
 </ul>
-<p><strong>主不等式が、ここから出る理由。</strong>上界の和を計算すると、その中に <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> が入っている： <span class="math display">\[\alpha + \sum_pe_p\log p \;=\; -\,n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})\qquad(\text{<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">2.2</a> の現実の形。} n \text{ は、短いベクトルの本数}) .\]</span> これが <span class="math inline">\(0\)</span> 以上なので、<span class="math inline">\(n\,m\cdot\mathrm{rem} \le\)</span> 誤差の項。内訳：無限素点の上界 <span class="math inline">\(\alpha\)</span> に、長さの上界 <span class="math inline">\(\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon\)</span> と、体積の逆数の上界 <span class="math inline">\(-\mathrm{main}\)</span> が入り、<span class="math inline">\(p\)</span> 進の上界 <span class="math inline">\(e_p\)</span> に、指数の上界（利得 <span class="math inline">\(-\hat{G}\)</span>）と、良いひねりでの <span class="math inline">\(F\)</span> の上界が入る。<span class="math inline">\(\mathrm{main}\)</span> と利得が消えて、<span class="math inline">\(-m\cdot\mathrm{rem}\)</span> が残る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a> が、この足し算をしている）。</p>
-<p><strong>「ズレ」という見方が当たっている所。</strong></p>
+<p><strong>主不等式が、ここから出る理由。</strong>上界の和を計算すると、その中に <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> が残る： <span class="math display">\[\alpha + \sum_pe_p\log p \;=\; -\,n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})\qquad(\text{<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">2.2</a> の現実の形。} n \text{ は、短いベクトルの本数}) .\]</span> これが <span class="math inline">\(0\)</span> 以上なので、<span class="math inline">\(n\,m\cdot\mathrm{rem} \le\)</span> 誤差の項（足し算は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>）。背理法で読むと：<span class="math inline">\(\mathrm{rem}\)</span> が大きいと、上界が良すぎて、<span class="math inline">\(W\)</span> の、全素点での大きさの積が <span class="math inline">\(1\)</span> より小さくなり、矛盾する（格子の絵は、解釈 <a class="ref" href="#int:MI-lattice">2.1.6</a>）。</p>
+<p><strong><span class="math inline">\(\mathrm{rem}\)</span> は、無限素点と、有限素点の、どちらから来るか。</strong>どちらか一方からではない。Lean の式では、<span class="math inline">\(-m\cdot\mathrm{rem}\)</span> は、無限素点の上界（長さ <span class="math inline">\(\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon\)</span>）の中に見えるが、これは、<span class="math inline">\(+2G\)</span> と組にして、書き直してあるからである（解釈 <a class="ref" href="#int:MI-ell">2.1.8</a>）：長さの定理が実際に測るのは、<span class="math inline">\(s_\infty\)</span> だけでできた、大きさの合計である。<span class="math inline">\(2G\)</span> を消して、各項を、本当の出どころに戻すと（持ち上げ <span class="math inline">\(m\)</span> 本ぶん。ノルムの二乗の単位。誤差を省く）</p>
+<div class="center">
+<div class="tablewrap"><table style="width:90%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 30%" />
+<col style="width: 28%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">行</th>
+<th style="text-align: left;">無限素点</th>
+<th style="text-align: left;">有限素点</th>
+<th style="text-align: left;">和</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">短い行（長さと指数）</td>
+<td style="text-align: left;"><span class="math inline">\(+\,mk\sum_\tau s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">短い行（体積の側）</td>
+<td style="text-align: left;"><span class="math inline">\(-\,mk\sum_\tau s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+\,mk\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">長い行（長さと指数）</td>
+<td style="text-align: left;"><span class="math inline">\(m\,\#\Phi_a\,s_\infty(a) - \#\Phi_a\,a\log p_N \approx m\,\#\Phi_a\,s_{\mathrm{main}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\,m\cdot\mathrm{rem}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>短い行は、四つの上界（長さ、指数、体積の無限素点、体積の有限素点）の間で、全部消える。長い行は、体積の側に相手がいない。無限素点に大きさ、有限素点に割り切れ方が残り、その差が <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> になる：<span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> は、有限素点（指数の定理。解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.4.1</a>）から、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、無限素点（長さの定理の <span class="math inline">\(s_\infty(a)\)</span> を、<span class="math inline">\(p_N\)</span> で直したもの）から来て、<strong><span class="math inline">\(\mathrm{rem}\)</span> は、二つの側の、釣り合いのずれである。</strong>言い直すと：長い行の割り切れ方（有限素点）が、その大きさ（無限素点）が許すより、大きすぎると、積公式に反する。（表の行の割り振りは、解釈 <a class="ref" href="#int:MI-fourparts">2.1.7</a>、<a class="ref" href="#int:MI-ell">2.1.8</a>、<a class="ref" href="sec-MI-product.html#int:MI-product-lower">3.2.2</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.4.1</a> を合わせた読みで、Lean の一つの補題として確かめたものではない。質問に答える役のチャットの整理による。2026-12-04。）</p>
+<p><strong>「十分よく押さえる」とは、何か。</strong></p>
 <ul>
-<li><p><strong>上界は、ほぼ鋭くなければならない。</strong>上界が、本当の値より、ずっと大きければ、「上界の和 <span class="math inline">\(\ge 0\)</span>」は、中身のない不等式になる。意味があるのは、どの素点でも、上界が、本当の値に近いときだけである。ただし、近いことを<strong>証明する必要は、ない</strong>：近くなければ、出てくる不等式が弱くなるだけで、間違いにはならない。</p></li>
-<li><p><strong>鋭さを、実際に証明する所が、一つある。</strong>体積の側である。積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> なので、<span class="math inline">\(F\)</span> の上界、つまり、ノルムの<strong>下界</strong>が要る。これは、jet の評価の鋭さ（上界が、実際に達成されること）から出す（<a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a> の「不等式の向き」）。</p></li>
+<li><p><strong>精度を、別に証明する段は、無い。</strong>本当の値の和は、ちょうど <span class="math inline">\(0\)</span> なので、上界の取りこぼしの合計は、上界の和そのもの（<span class="math inline">\(= -n\,m\cdot\mathrm{rem} +\)</span> 誤差）に等しい。結論は、「取りこぼしの合計は、負になれない」と言っているだけで、どんな上界からでも出る。上界が粗ければ、出てくる不等式が弱くなるだけで、間違いにはならない。</p></li>
+<li><p><strong>精度に当たるのは、設計である</strong>：大きな項（<span class="math inline">\(\mathrm{main}\)</span>、利得 <span class="math inline">\(G\)</span>）が、素点をまたいで、ちょうど打ち消し、<span class="math inline">\(\mathrm{rem}\)</span> だけが残るように、作ってある。<span class="math inline">\(\mathrm{main}\)</span> は、長さの側に <span class="math inline">\(+n\,\mathrm{main}\)</span>、体積の側に <span class="math inline">\(-d\,\mathrm{main}\)</span> で入り、<strong>同じ <span class="math inline">\(\mathrm{main}\)</span> であること</strong>が要る。<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> は、差 <span class="math inline">\(G - \hat{G}\)</span> だけが残る。</p></li>
+<li><p><strong>体積の側が示すのは、「<span class="math inline">\(F(1)\)</span> の上界の、主な項が、長さの上界と同じ <span class="math inline">\(\mathrm{main}\)</span> になる」ことである。</strong>積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> なので、ノルムの下界に当たる評価が要る。無限素点では、内積公式による、正確な値。<span class="math inline">\(p\)</span> 進では、jet の評価の鋭さ。jet の、上と下の評価の一致は、このために使う（<a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a> の「不等式の向き」、解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.4.1</a>）。</p></li>
 <li><p><strong><span class="math inline">\(\mathrm{rem}\)</span> そのものが、釣り合いのずれである。</strong>ふつうの階乗なら、無限素点での大きさと、素数での割り切れ方が、ちょうど釣り合う（解釈 <a class="ref" href="#int:MI-allplaces">2.1.4</a>）。ここでは、割り切れ方の上界に、類の条件と重さが付くので、<strong>上界どうし</strong>の釣り合いが、ずれる。そのずれが <span class="math inline">\(\mathrm{rem}\)</span> で、上界の和に残る。本当の値のずれではない。</p></li>
 </ul>
 <p><strong>まとめ：何がアイディアで、何が設計か。</strong></p>
@@ -275,7 +316,7 @@
 <li><p><strong>打ち消し合う量が、いくつもある。</strong>主な量 <span class="math inline">\(\mathrm{main}\)</span>（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ <span class="math inline">\(m\)</span> 本と、レベル <span class="math inline">\(p_N\)</span> の間）、そして <span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>（<span class="math inline">\(\mathrm{rem}\)</span> と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。<strong>打ち消しには、二種類ある。</strong>構造から、自動的に起きるもの（<span class="math inline">\(\mathrm{main}\)</span>、利得、<span class="math inline">\(f\)</span>・<span class="math inline">\(a\)</span>・<span class="math inline">\(b\)</span>）と、データの大きさを合わせて、起こすもの（無限素点での超過：<span class="math inline">\(\log p_N \approx m\log(\bar{w}M\,\mathrm{rd}_E/2\pi)\)</span> と、<span class="math inline">\(p_N\)</span> を選ぶ。解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">1.0.22</a>）。後者の代償が、<span class="math inline">\(p_N\)</span> での損で、<span class="math inline">\(f\,m^2\,b\)</span> の型の誤差の一つになる。</p></li>
 </ol>
 </div>
-<h3 id="zztok449zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">2.1.2</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
+<h3 id="zztok457zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">2.1.2</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
 <p><span class="anchor" id="sec:MI-rem"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a>。</p>
 <p>主不等式が、何を、どう抑えたいのかを、はっきりさせる。<span class="math inline">\(\mathrm{rem}\)</span> が、素数の分布のズレとして、どういう量かは、量の定義の所の解釈 <a class="ref" href="part-stage.html#int:MI-excess">1.0.15</a> に書いた。主張は Lean の本文を読んだ。証明は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a> の本文だけ読んだ。</p>
