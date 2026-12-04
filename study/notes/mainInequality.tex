@@ -1037,13 +1037,26 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 
 \section{抽象的な形と、当てはめ}\label{part:framework}
 
-\noindent 主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張として述べ（\ref{sec:MI-abstract}）、具体的な数を入れて、主不等式が出ることを確かめる（\ref{sec:MI-application}）。その後に、枠組みの仮定 (H1)〜(H7) を、一つずつ、どの章が受け持つかを示す。
+\noindent 主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張として述べ（\ref{sec:MI-abstract}）、その証明の部品を、Lean の形で置く（\ref{sec:C-lattice}）。次に、具体的な対象を入れる：対応の一覧（\ref{sec:MI-application}）、設定と、仮定 (H1)〜(H7) を一つずつ、何が実現し、どの章が受け持つか（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）、入力（\ref{sec:MI-inputs}）、組み立ての六つの段（\ref{sec:MI-assembly}）。最後に、数を入れると、主不等式が出ることを確かめる（\ref{sec:MI-check}）。話の筋（何が消えて、何が残るか）は \ref{part:assembly} に、定義の読みは \ref{part:stage} に、設計の理由は \ref{part:design} に置く。
 
 \noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点）：\texttt{NumberTheory/ProductFormula/TwistedLattice}、\texttt{New/MainInequality}。
 
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この章の確かさ。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{抽象的な形（\ref{sec:MI-abstract}）は、Lean の定理の主張を、記号を整えて述べたもの}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）で、そのため、定理環境は使わない。Lean の主張そのものは、定義と補題の環境（\ref{sec:C-lattice}）の中だけ。
+\item \textbf{Lean に在るもの}（\ref{sec:MI-abstract-lean}）：書き手は、二つの定理の主張と、現実の形の証明のうち、芯を呼ぶ所を読み（2026-12-04）、抽象的な形の仮定と結論に、項ごとに当てた。
+\item \textbf{確かめ}（\ref{sec:MI-check}）：Lean の主不等式の証明（\src{New/MainInequality/MainInequality.lean}。定理 \lean{star_inequality}）の本文を、全部読んで、現実の形の仮定と結論に、一つずつ当てた。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）は、主張と証明を読んだ（2026-12-04）。結果：\textbf{現実の形に、数を入れると、Lean の証明の式と、一致する。}素数についての和の読み方に、注意が一つ在る（\ref{sec:MI-check} の解釈「素数についての和の読み方」）。
+\item \textbf{一つの $\iota$ での評価}（補題~\ref{lem:C-product}）：Lean の本文を読んだ。行列を掛けてグラム行列式を抑える補題は、主張だけ（証明の骨組みの見出しに書いた）。
+\item \textbf{設定の実現}（\ref{sec:MI-H-setting}）：「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」が、$Y_m$ のレベルが十分小さいことから出ることは、その欄の証明を読んだ。
+\item \textbf{(H2) の誤差の分け方}（\ref{sec:MI-H2}）：当てはめ \lean{New.Data.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ。
+\item \textbf{仮定ごとの「実現」}（\ref{sec:MI-H1}〜\ref{sec:MI-H7}）は、それぞれを受け持つ章の主張を、短く言ったもので、確かさは、その章による。
+\item \textbf{書き手の考え}：なぜ、部分空間で済ませないか（\ref{sec:MI-abstract-partial} の解釈）。
+\item 確かでない所は、章の終わりの解釈~\ref{int:MI-ch3-uncertain} に、まとめた。
+\end{itemize}}}
+
 \subsection{抽象的な形：不等式が出る仕組み}\label{sec:MI-abstract}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この節について。}主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出したものである。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。\textbf{Lean に在る}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}。\ref{sec:MI-abstract-lean}）。この節は、その主張を、記号を整えて述べたものである（そのため、定理環境は使わない）。}}
+\noindent 主不等式の証明の骨組みを、保型形式もテータも出てこない、ひねり付きの格子と、計量の付いたベクトル空間だけの主張として、取り出したものである。この枠組みの対象を、仮定を満たすように、結論が主不等式になるように、実際に作ることが、証明の中身である。\textbf{Lean に在る}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}。\ref{sec:MI-abstract-lean}）。
 
 \subsubsection{設定}
 
@@ -1104,7 +1117,7 @@ $G$、$\hat{G}$ & 長さの上界 (H4) の $\ell$ の中：$2d\,G$ & 指数 (H5)
 \bottomrule
 \end{tabular}
 \end{center}
-$\ell$ と $e_p$ は、どちらも、単独では大きな数である。$M$ は、ちょうど消える。$G$ と $\hat{G}$ は、差 $G - \hat{G}$ が、誤差として残る。
+具体的な数での読み（$\mathrm{main}$ と利得が、組み立てのどの段で消えるか）は、解釈~\ref{int:MI-cancel}。話の筋としての読みは、解釈~\ref{int:MI-fourparts}、\ref{int:MI-cancel-condition}（\ref{part:assembly}）。
 
 \textbf{証明の筋。}数 $W = F(1)\cdot\det\bigl(\langle T_1y_i, T_1y_k\rangle\bigr)$ を、二通りに測る。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
@@ -1166,49 +1179,30 @@ $n = d$ なら、理想の形である。
 \item \textbf{打ち消し。}左辺は $d\cdot M$、右辺の $\ell$ の中は $n\cdot M$ なので、$(d - n)M$ が、左辺に残る。(H7) で捨てる。
 \end{enumerate}
 
-\textbf{理想の形との違い。}
+\begin{interpretation}[理想の形との違い]
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{$M$ が、全部は消えない。}$(d - n)M$ が残る。符号が有利なので、$M \ge 0$ を仮定して捨てる。
 \item \textbf{補う費用。}$(d - n)\bigl(\beta + \sum_pc_p\log p\bigr)$ が足される。$n$ で割るので、不足の割合 $(d - n)/d$ が小さければ、$\beta$ が大きくても、収まる。
 \item \textbf{消える数の係数が、$d$ から $n$ に変わる。}$G$ と $\hat{G}$ は、どちらも $2n$ 倍で出るので、打ち消しは、同じように起きる。
 \end{itemize}
+\end{interpretation}
 
-\textbf{なぜ、部分空間で済ませないか}（書き手の考え）。$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
+\begin{interpretation}[なぜ、部分空間で済ませないか]
+（書き手の考え）$y$ が張る部分空間 $V_0 \subset V$ に制限して、理想の形を当てれば、補うベクトルは要らない。しかし、その時に要るのは、$T_\psi|_{V_0}$ の体積についての (H1)、(H2) で、これは手に入らない：体積の等式と下界は、$V$ の全体での行列式についてのものである。だから、$V$ の基底まで補って、全体の行列式に戻す。
+\end{interpretation}
 
-\subsubsection{具体的な入力との対応}
-
-\begin{center}\small
-\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
-\toprule
- & 具体的には & 根拠 \\
-\midrule
-設定 & $V = \mathcal{T}$（目標の形式）、$T_\psi = \Theta_\psi$（ひねった、下の反復持ち上げ）、$W_\psi$ は $Y_m$ の上の形式、$\Lambda_{\psi,\iota}$ は $\iota$ で整な形式 & 定義~\ref{def:target}、\ref{def:lower} \\
-$R$ & $m\cdot\mathrm{rem}$（素数の分布のズレ） & 解釈~\ref{int:MI-excess} \\
-$M$ & $\mathrm{main}$（短い行の、大きさ $-$ 割り切れ方） & 解釈~\ref{int:MI-main-vs-smain} \\
-$G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸めた $\sum_pg_p\log p$ & 解釈~\ref{int:MI-ell-detail} \\
-(H1) & 鎖の行列式の等式。$F$ は、$L$ 値の比などから、式で作る & ラリスの内積公式（等式）。\ref{sec:C-chain} \\
-(H2) & $F(1)$ の、無限素点での大きさ & jet の鋭さ（下の側） \\
-(H3) & 良いひねりの存在 & ガロア表現の側の議論。\ref{sec:C-goodtwists} \\
-(H4$'$) & 短い形式が、$n \ge (1 - 4/b^2)\,d$ 本 & 定理 A(a) と定理 B。\textbf{上回り（シーソー）は、ここで使う} \\
-(H5$'$) & 指数の評価。$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & 定理 A(b)。上回りは、ここでも使う \\
-(H6) & 補助の形式。$\beta = b_{\mathrm{aux}}$、$\sum_pc_p\log p = b_\gamma$ & \ref{sec:C-aux} \\
-(H7) & $\mathrm{main} \ge 0$ & \lean{mainAmount_nonneg} \\
-\bottomrule
-\end{tabular}
-\end{center}
-\textbf{上の列（補助の空間と、四角形）は、主張には現れない。}(H4$'$)、(H5$'$) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（\ref{sec:MI-assembly}）の六つの段は、現実の形の証明に、具体的な数を入れたものである。
-
-\subsubsection{注}
-
+\begin{interpretation}[仮定の形についての注]\label{int:MI-abstract-notes}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。
+\item \textbf{(H5) は、すべての許されるひねりについての仮定。}証明が使うのは、$\iota$ ごとに、(H3) の $\xi_\iota$ 一つでの値だけである。それでも、「すべての」で仮定するのは、(H3) と (H5) を、互いに参照しない、独立な仮定にするためである。実際に、定理 A(b) は、すべての許されるひねりについて、示されている。指数の仮定は、格子の定理の仮定 (H5$'$) として入ってきて（定理 A(b) が作る）、補題~\ref{lem:C-product} の証明の段 1 でだけ使われる。
 \item \textbf{補うベクトルの取り方。}(H6) は、$y$ を決めた後に、$z$ を取る形である。「大きさと分母の分かったベクトルが、$V$ を張る」と仮定しておけば、どの $y$ にも、その中から $z$ を選んで補える。実際の定理（補助の形式が張る。定理~\ref{thm:C-aux}）は、この形である。
 \item \textbf{(H5) の関係式}$\ \sum_pe_p\log p \le -n\hat{G} + \delta$ は、組み立ての段 (2) の式 $\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$ に合わせた（$\delta = d\cdot I_0$）。Lean の主不等式の証明との照合は、\ref{sec:MI-check}。
 \end{itemize}
+\end{interpretation}
 
 \subsubsection{Lean に在るもの}\label{sec:MI-abstract-lean}
 
-この節の形の定理が、Lean に在る（\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean}）。書き手は、二つの定理の主張と、現実の形の証明のうち、芯を呼ぶ所を読み（2026-12-04）、この節の仮定と結論に、項ごとに当てた。定理 C（以前の形）との関係は、解釈~\ref{int:MI-product-plan}。
+この節の形の定理が、Lean に在る（\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean}、\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean}）。定理 C（以前の形）との関係は、解釈~\ref{int:MI-product-plan}。
+\begin{interpretation}[Lean の定理と、抽象的な形の対応]
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{設定}：ひねり付きの格子の構造 \lean{TwistedLattice}。保型形式も、データも、出てこない。
 \item \textbf{芯}（\lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}）：現実の形の証明の、積公式までの段（(1)〜(3)）。族 $y$ は、長さでなく、共体積 $c$ で受け取る。補うベクトル $z$（$n'$ 本。長さの二乗の対数の上界 $h$、分母の和の上界 $G'$）と、ひねりの族 $\theta$ を引数に取り、指数は $\theta_\iota$ でだけ仮定する。$F(1)$ の無限素点での指数と、素点ごとの指数の和の上界を $B$ とすると、結論は $-B \le c + 2\delta + n'(h + G')$（Lean では $G'$ も $G$ と書くが、利得の和 $G$ とは別の数である）。部品は、一つの $\iota$ での評価（補題~\ref{lem:C-product}）と、積公式の補題（補題~\ref{lem:C-rational}）。
@@ -1221,75 +1215,9 @@ $G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸�
 \item \textbf{当てはめ}（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）：目標の格子に、体積の側、良いひねり、補助の形式を入れて、現実の形の定理を当てたもの。主不等式 \lean{star_inequality} は、これに、定理 A(a)、A(b)、B から作った族を渡し、誤差を比べる（\ref{sec:MI-check}）。
 \end{itemize}
 こうなって、上界と下界が出会う所は、格子の定理の証明の中に、見える。「$p$ で許される、すべてのひねりについて」という条件は、指数の側（定理 A(b) の結論、仮定 (H5$'$)）にだけ残る。
+\end{interpretation}
 
-\subsection{当てはめ：具体的な数での計算}\label{sec:MI-application}
-
-抽象的な形（\ref{sec:MI-abstract}）の「現実の形」に、具体的な対象と数を入れると、主不等式が、本当に出るかを、確かめる。使う定理（仮定 (H1)〜(H7) を実現するもの）は、後の節（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）に、仮定ごとに置く。
-
-\subsubsection{確かめ：現実の形に、数を入れる}\label{sec:MI-check}
-
-\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}Lean の主不等式の証明（\src{New/MainInequality/MainInequality.lean}。定理 \lean{star_inequality}）の本文を、全部読んで、現実の形の仮定と結論に、一つずつ当てた。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）は、主張と証明を読んだ（2026-12-04）。結果：\textbf{現実の形に、下の数を入れると、Lean の証明の式と、一致する。}素数についての和の読み方に、注意が一つ在る（下の「素数についての和」）。}}
-
-\textbf{入れる数。}$d = \dim\mathcal{T}$、$u = fa(\log b)^3$、$L = u\log b$ とする。
-\begin{center}\small
-\begin{tabular}{@{}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
-\toprule
-現実の形 & 入れるもの（Lean の名前） & 上界（Lean の証明の中） \\
-\midrule
-$R$ & $m\cdot\mathrm{rem}$（\lean{totalRemainder}） & --- \\
-$M$ & $\mathrm{main}$（\lean{mainAmount}） & --- \\
-$G$ & $\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ & --- \\
-$\hat{G}$ & $\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$（\lean{gainExponent}） & $G - \hat{G} \le u + b$ \\
-$n$ & 像の和 $\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ の次元 & $(1 - 4/b^2)\,d \le n \le d$ \\
-$\varepsilon$ & $\log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}） & $u$、$u$、$x^{99}$ \\
-$e_p$ & $\#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & --- \\
-$\delta$ & $d\cdot I_0$、$I_0 = \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\cdot u$（$\epsilon_{\mathrm{B}}$ は定理 B の誤差） & $I_0 \le 5\log(1 + 2b^2)\cdot u$ \\
-$E + \sum_pa_p\log p$ & $d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$（\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}） & $m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$ \\
-$\beta$ & $b_{\mathrm{aux}}$（\lean{auxiliaryFormLogNormSqBound}） & $2x_1^2b^2$ \\
-$\sum_pc_p\log p$ & $b_\gamma$（\lean{auxiliaryScalarInverseNormSqLogBound}） & $b$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{仮定が、どこで満たされるか}（Lean の証明の行の順）。
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{族 $y$ を作る}（(H4$'$) の「$n$ 本」）。シーソーのスケールを取り、定理 B で、平行移動の集合 $t$ を取る。定理 A(a) の短い形式の像 $s\mathfrak{p}\varphi$ の全体が張る空間から、基底 $y_1, \dots, y_n$ を選ぶ。$n \ge d - (\text{不足})$、不足 $\le 4d/b^2$。
-\item \textbf{長さ}（(H4$'$) の「短い」）。$y_i$ は、短い形式の像なので、$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$。Lean では、長さのまま、当てはめに渡す（\texttt{hy\_short}）。アダマール（\lean{TwistedLattice.covolumeLe_of_normSqAt_le}）は、格子の定理の証明の中で、長さを、共体積 $\le n\,\ell$ に直す所で使う。
-\item \textbf{指数}（(H5$'$)）。定理 A(b) から、すべての $\iota$ と、導手が $p$ と素なすべてのひねりで、指数 $\le p^{e_p}$。素数について足す：損の和 $\sum_p\mathrm{err}_p\log p \le u$ と、個数 $\#t\cdot\dim\mathcal{A}_X \le \tfrac{I_0}{u}\,d$ から、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
-\item \textbf{体積の側と、補うベクトル}（(H1)、(H2)、(H3)、(H6)）。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）の中で、良いひねりの族（\lean{New.exists_isRegularFamily}）、体積の側の $F$（\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}）、補助の形式（\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}）を取り出し、族の長さ・指数と一緒に、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）に渡す。当てはめの結論は、現実の形の結論に、上の数を入れたもの、そのものである：
-\[
-  n\cdot m\cdot\mathrm{rem} \;\le\; n\,\varepsilon + 2n\,(G - \hat{G}) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)
-\]
-（主不等式の証明の \texttt{h\_remainder}）。$E$ と $\sum_pa_p\log p$ の分け方は、\ref{sec:MI-H2}。
-\item \textbf{$M \ge 0$}（(H7)）。\lean{mainAmount_nonneg}。当てはめが、格子の定理に、最後の仮定として渡す。
-\end{enumerate}
-
-\textbf{結論に、数を入れる。}現実の形の結論は
-\[
-  n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + \Bigl(E + \sum_pa_p\log p\Bigr) + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) .
-\]
-数を入れて、上界を使うと
-\begin{align*}
-  n\cdot m\cdot\mathrm{rem} &\le n\,\bigl(\varepsilon + 2(G - \hat{G})\bigr) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma) \\
-  &\le n\,L + 2\,d\,I_0 + d\,(L + b) + d\,b \\
-  &\le d\,(4L + 2I_0) .
-\end{align*}
-二行目は、四つの上界：$\varepsilon + 2(G - \hat{G}) \le x^{99} + 4u + 2b \le L$、$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le \tfrac{4d}{b^2}(2x_1^2b^2 + b) \le d\,b$。三行目は、$n \le d$ と $b \le L$。最後に、$n \ge d/2$ で割ると
-\[
-  m\cdot\mathrm{rem} \;\le\; 2\,(4L + 2I_0) \;\le\; 8L + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .
-\]
-二つめの不等号で、Lean は、$I_0 \le 5\log(1 + 2b^2)\cdot u$ を緩めた $I_0 \le 10\log(1 + 2b^2)\cdot u$ を使う（\texttt{h\_idx\_le}）。Lean の証明の式（\texttt{h\_remainder}、\texttt{h\_volume\_completion}、\texttt{h\_round}、\texttt{h\_both}、\texttt{h\_half}、\texttt{h\_idx\_le}、\texttt{h\_err}）は、この順の計算である。$M \ge 0$ は、格子の定理の中で使う。主不等式の証明の側では、$n\,L \le d\,L$ を使う。
-
-\textbf{確かめて分かったこと。}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{主不等式の証明に、現実の形に入らない議論は、無かった。}当てはめの側に残るのは、(a) 族 $y$ を選ぶ線形代数（張る空間の基底を取る）、(b) 定理 B の個数と不足を、数に直す計算、(c) 誤差を $L$ と $I_0$ にまとめる、大きさの比べ（\lean{le_of_hasLogBound} が十四か所）、だけである。
-\item \textbf{仮定の束ね方。}当てはめは、(H4$'$) を長さのまま受け取り、格子の定理に渡す。アダマールは、格子の定理の証明の中で、族の長さを共体積に直す所で使う（共体積で受け取るのは、芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} だけ）。(H1)、(H2)、(H3)、(H6) は、当てはめの中で、体積の側の定理と、補助の形式から取り出す。$T_1 = \Theta_1$ が単射であること（設定の条件。補題~\ref{lem:C-inj}）も、当てはめが、格子の定理に渡す。
-\item \textbf{定数の出どころが見える。}最後の $8L + 4I_0$ の係数は、$4L = L$（長さの誤差）$+\,L$（持ち上げの費用）$+\,2L$（$E_{\mathrm{scal}} \le b$ と、補う費用 $\le b$ を、それぞれ $L$ に上げた分）、$2I_0$ は指数が二回入る分、全体の $2$ 倍は $n \ge d/2$。
-\end{itemize}
-
-\textbf{素数についての和。}$e_p$ は、有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$）でだけ $0$ でないが、\textbf{体積の側の $a_p$ は、すべての素数で $0$ でない}（良いひねりの数に、$2^{-p}$ の項がある。定義~\ref{def:C-localexp}）。補うベクトルの $c_p$ が、どの素数で $0$ でないかは、確かめていない。だから、「有限個の $p$ を除いて $0$」とは仮定できない。Lean は、和の仮定を、「決まった有限集合 $S$ を含む、すべての有限集合 $U$ について、$\sum_{p \in U} \le$ 上界」の形で述べる（補題~\ref{lem:C-rational} の仮定 (3)）。抽象的な形も、この形で書いてある。
-
-\subsubsection{Lean の部品：指数、一つの $\iota$ での評価、積公式}\label{sec:C-lattice}
+\subsection{Lean の部品：指数、一つの $\iota$ での評価、積公式}\label{sec:C-lattice}
 
 指数（定義~\ref{def:C-index}）は、ひねり一つごとの、式で定めた数である（定義の形についての議論は、\ref{sec:C-defissue}）。
 
@@ -1341,70 +1269,42 @@ $H \ne 0$ を複素数、$\alpha, c \in \mathbb{R}$、$(e_p)_p$ を素数ごと�
 \end{enumerate}
 なら、$0 \le c$。
 \end{lemma}
+\begin{interpretation}[積公式の補題の読み]
 有理数の積公式の言い換えである（この補題は New。証明は、同じファイルの中の、有理数の積公式 \lean{log_product_formula} に帰着する）。仮定に「$H$ は代数的」は無い：(2) を $p = 2$ で使うと、$H$ が代数的であることが出る（\ref{sec:C-defissue} の「代数性は、どこにあるか」）。あとは、$\mathbb{Q}(H)$ から $\mathbb{Q}$ へのノルムを取る。$U$ は、$S$ と、ノルムの分子・分母に出る素数を含むように取る。
+\end{interpretation}
 
 \begin{interpretation}[指数と $F$：ひねった側と、ひねらない側をつなぐもの]\label{int:C-whydefs}
 測れる素点が、量によって違うので、積公式に乗せる一つの数を、$F$ で作る（理由は、解釈~\ref{int:MI-product-why} の一つめ）。$W = F(1)\,w(1) = F(\xi_\iota)\,w(\xi_\iota)$ を、無限素点では左の書き方（$F(1)$ と $w(1)$）で、$\iota$ では右の書き方（$F(\xi_\iota)$ は良いひねりの条件で、$w(\xi_\iota)$ は指数で）で測る。
 
-指数が測っているのは、ひねった像 $\Theta_{\xi}(y)$ が、整な格子 $\Lambda_{\xi,\iota}$ に対して、どれだけ大きいか（負なら、どれだけ割り切れるか）である。指数の仮定は、格子の定理の仮定 (H5$'$) として入ってきて（定理 A(b) が作る）、補題~\ref{lem:C-product} の証明の段 1 でだけ使われる。仮定は、すべての許されるひねりについてのものだが、証明が使うのは、$\iota$ ごとに、良いひねり $\xi_\iota$ 一つでの値だけである。$F$ は、体積の側の定理が作り、当てはめが取り出して、格子の定理に渡す。
+指数が測っているのは、ひねった像 $\Theta_{\xi}(y)$ が、整な格子 $\Lambda_{\xi,\iota}$ に対して、どれだけ大きいか（負なら、どれだけ割り切れるか）である。指数の仮定が、どこから入り、どこで使われるか（すべての許されるひねりについて仮定し、証明は $\xi_\iota$ 一つでの値だけを使う）は、解釈~\ref{int:MI-abstract-notes} の一つめ。$F$ は、体積の側の定理が作り、当てはめが取り出して、格子の定理に渡す。
 \end{interpretation}
 
-\subsubsection{入力：具体的な数}\label{sec:MI-inputs}
+\subsection{当てはめ：具体的な入力との対応}\label{sec:MI-application}
 
-\paragraph{記号。}\label{sec:MI-notation}組み立てで使う記号：$d = \dim\mathcal{T}$（目標の次元）、$n$（作る族の個数）、
-\[
-  u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad L = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .
-\]
+抽象的な形（\ref{sec:MI-abstract}）の「現実の形」に、具体的な対象と数を入れると、主不等式が、本当に出るかを、確かめる。使う定理（仮定 (H1)〜(H7) を実現するもの）は、後の節（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）に、仮定ごとに置く。
 
-証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、\ref{part:tools} と、第 III 部（\ref{part:A}〜\ref{part:aux}）にある。数を入れた計算は、\ref{sec:MI-check}。
-
-\begin{center}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\noindent\textbf{具体的な入力との対応。}
+\begin{center}\small
+\begin{tabular}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
 \toprule
-入力 & 渡すもの & そこから来る量 \\
+ & 具体的には & 根拠 \\
 \midrule
-定理 B & 平行移動の集合 $t \subset \bar{\mathsf G}$ & 個数：$\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\,d \le 5\,d\log(1 + 2b^2)$。不足：$d - n \le 4d/b^2$（ほぼ等長の誤差の分 $2d/b^2$ と、源を分岐した形式に限る分 $2d/b^2$） \\
-定理 A(a) & 整で、すべての $s$、$\sigma$ で $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}$ となる $\varphi$ が、$\mathcal{A}_X^{\mathrm{ram}}$ を張る & $\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$ \\
-定理 A(b) & 各 $\iota$ と、許されるひねり $\psi$ で、族の指数（小行列式のノルムの対数）$\le e_p$ & $e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ \\
-当てはめの中で取り出すもの & 体積の側の $F$ と、良いひねりの族（(H1)〜(H3)）。補助の形式（(H6)） & $E_{\mathrm{lift}}$、$E_{\mathrm{scal}}$、$b_{\mathrm{aux}}$、$b_\gamma$ \\
-アダマール（格子の定理の中） & 族の長さから、共体積 $\le n\,\ell$ & （足す量は無い） \\
+設定 & $V = \mathcal{T}$（目標の形式）、$T_\psi = \Theta_\psi$（ひねった、下の反復持ち上げ）、$W_\psi$ は $Y_m$ の上の形式、$\Lambda_{\psi,\iota}$ は $\iota$ で整な形式 & 定義~\ref{def:target}、\ref{def:lower} \\
+$R$ & $m\cdot\mathrm{rem}$（素数の分布のズレ） & 解釈~\ref{int:MI-excess} \\
+$M$ & $\mathrm{main}$（短い行の、大きさ $-$ 割り切れ方） & 解釈~\ref{int:MI-main-vs-smain} \\
+$G$、$\hat{G}$ & 利得の和 $\sum_p\mathrm{gain}_p\log p$ と、整数に丸めた $\sum_pg_p\log p$ & 解釈~\ref{int:MI-ell-detail} \\
+(H1) & 鎖の行列式の等式。$F$ は、$L$ 値の比などから、式で作る & ラリスの内積公式（等式）。\ref{sec:C-chain} \\
+(H2) & $F(1)$ の、無限素点での大きさ & jet の鋭さ（下の側） \\
+(H3) & 良いひねりの存在 & ガロア表現の側の議論。\ref{sec:C-goodtwists} \\
+(H4$'$) & 短い形式が、$n \ge (1 - 4/b^2)\,d$ 本 & 定理 A(a) と定理 B。\textbf{上回り（シーソー）は、ここで使う} \\
+(H5$'$) & 指数の評価。$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & 定理 A(b)。上回りは、ここでも使う \\
+(H6) & 補助の形式。$\beta = b_{\mathrm{aux}}$、$\sum_pc_p\log p = b_\gamma$ & \ref{sec:C-aux} \\
+(H7) & $\mathrm{main} \ge 0$ & \lean{mainAmount_nonneg} \\
 \bottomrule
 \end{tabular}
 \end{center}
-ここで
-\[
-  G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p
-\]
-（$\mathrm{gain}_p$ は利得、$g_p \in \mathbb{Z}$ は、それを整数に丸めた、割り切れる指数）。ほかに、目標の次元 $d > 0$（\lean{targetDim_pos}）と、$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）を使う。
-
-\noindent\textbf{入力の側で、すでに丸めてある不等式}（この文書の証明は、これらを、そのまま使う）：
-\begin{align*}
-  \log B_0 &\le u, & E_{\mathrm{comp}} &\le u, & \log K_{\mathrm{cl}} &\le x^{99}, \\
-  G - \hat{G} &\le u + b, & \sum_{p \in U}\mathrm{err}_p\log p &\le u .
-\end{align*}
-
-\subsubsection{組み立て：六つの段}\label{sec:MI-assembly}
-
-\noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}。
-
-証明は、六つの段でできている。計算の中身と、Lean の式との照合は、\ref{sec:MI-check} にある。ここには、段の一覧だけを置く（段の番号は、\ref{sec:MI-scales} の表が使う）。
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{族を作る。}シーソー恒等式（\ref{sec:seesaw}）から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める。定理 B の $t$ を取り、定理 A(a) の短い形式の像から、一次独立な族 $y_1, \dots, y_n$ を選ぶ：$(1 - 4/b^2)\,d \le n \le d$。
-\item \textbf{指数を、素数について足す。}定理 A(b) の $e_p$ を足して、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
-\item \textbf{当てはめ（格子の定理）に入れる。}族の長さと指数を渡すと、体積の側、良いひねり、補うベクトルと合わせて、$n\cdot m\,\mathrm{rem} \le n\,\varepsilon + 2n(G - \hat{G}) + 2d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)$。$\mathrm{main}$ は、ここで消える。
-\item \textbf{下界の側の誤差をまとめる。}$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b$。
-\item \textbf{上界の側の誤差をまとめる。}$\varepsilon + 2(G - \hat{G}) \le L$、$b \le L$。
-\item \textbf{$n$ で割る。}$n\cdot m\,\mathrm{rem} \le d\,(4L + 2I_0)$ と $n \ge d/2$ から、$m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5$。
-\end{enumerate}
-
-\begin{interpretation}[打ち消しが起きている所]\label{int:MI-cancel}
-誤差なしで合っていなければならないのは、二か所である。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{主な量 $\mathrm{main}$。}体積の側の $d\cdot\mathrm{main}$ と、長さの上界（定理 A(a) の $\ell$ の中）の $n\cdot\mathrm{main}$ が、格子の定理の中で消える（段 (3)）。$n < d$ の分 $(d - n)\,\mathrm{main}$ は、符号が有利なので、捨てている（$\mathrm{main} \ge 0$ を、格子の定理に渡す）。
-\item \textbf{利得。}定理 A(a) の大きさに入る $+2G$ と、定理 A(b) の指数から来る $-2\hat{G}$ が、格子の定理の結論で、差 $2n(G - \hat{G})$ になる（段 (3)）。残るのは、整数に丸めた差 $G - \hat{G} \le u + b$ で、(5) で $L$ 以下にまとめる。
-\end{itemize}
-残りは、すべて、誤差を上から抑えるだけの不等式である。
+\begin{interpretation}[上の列（補助の空間と、四角形）は、主張には現れない]
+(H4$'$)、(H5$'$) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（\ref{sec:MI-assembly}）の六つの段は、現実の形の証明に、具体的な数を入れたものである。
 \end{interpretation}
 
 \subsection{設定の実現}\label{sec:MI-H-setting}
@@ -1425,7 +1325,7 @@ $\|\cdot\|_\sigma$ & 共役のノルム（二乗和のノルム） & 定義~\ref
 \bottomrule
 \end{tabular}
 \end{center}
-Lean では、これが、ひねり付きの格子 \lean{Data.targetLattice}（\src{New/ThetaLift/LowerRow/TargetLattice.lean}）である。「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」は、$Y_m$ のレベルが十分小さい（類の固定群が自明）ことから出る（その欄の証明を読んだ）。データ、空間、形式の定義は、\ref{part:stage} にある。
+Lean では、これが、ひねり付きの格子 \lean{Data.targetLattice}（\src{New/ThetaLift/LowerRow/TargetLattice.lean}）である。「$\bar\iota$ で整なものと、$\iota$ で整なものの内積は整」は、$Y_m$ のレベルが十分小さい（類の固定群が自明）ことから出る。データ、空間、形式の定義は、\ref{part:stage} にある。
 
 \subsection{仮定 (H1)：体積の等式}\label{sec:MI-H1}
 
@@ -1439,7 +1339,7 @@ Lean では、これが、ひねり付きの格子 \lean{Data.targetLattice}（\
 
 \textbf{実現。}$F$ の三つの性質のうちの、無限素点での評価（補題~\ref{lem:C-chainF}、定理~\ref{thm:C-liftcost}）。$L$ 値を、小さい持ち上げ（$U(1)$ から定値の $U(2z)$ へ）のノルムに戻し、jet で測る（\ref{sec:C-flow}、解釈~\ref{int:MI-main-vs-smain}）。誤差は、(H3) の素点ごとの分と合わせて、$E + \sum_pa_p\log p \le d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$ の形で出る。
 
-\textbf{誤差の分け方}（当てはめ \lean{New.Data.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ）。$F(1)$ の無限素点での上界は $|\sigma(F(1))| \le e^{A_\infty}$ で、$A_\infty$ は \lean{New.Data.chainReciprocalArchLogBound}：
+\textbf{誤差の分け方。}$F(1)$ の無限素点での上界は $|\sigma(F(1))| \le e^{A_\infty}$ で、$A_\infty$ は \lean{New.Data.chainReciprocalArchLogBound}：
 \[
   A_\infty \;=\; m\,d\Bigl(3fmb(\log b)^2 + k\Bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2\bigl(\tfrac{fm}{k}\,b + 3x^{34}\bigr)\Bigr)\Bigr) .
 \]
@@ -1482,7 +1382,140 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 
 \textbf{言っていること。}体積の下界は $d\cdot M$、長さの上界に出るのは $n\cdot M$ で、差 $(d - n)M$ が残る。$M \ge 0$ なら、符号が有利なので、捨てられる。
 
-\textbf{実現。}$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）。短い行の、大きさ $-$ 割り切れ方が、$0$ 以上であること。証明は、読んでいない。
+\textbf{実現。}$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）。短い行の、大きさ $-$ 割り切れ方が、$0$ 以上であること。
+
+\subsection{入力：具体的な数}\label{sec:MI-inputs}
+
+\paragraph{記号。}\label{sec:MI-notation}組み立てで使う記号：$d = \dim\mathcal{T}$（目標の次元）、$n$（作る族の個数）、
+\[
+  u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad L = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .
+\]
+
+証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、\ref{part:tools} と、第 III 部（\ref{part:A}〜\ref{part:aux}）にある。数を入れた計算は、\ref{sec:MI-check}。
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
+\toprule
+入力 & 渡すもの & そこから来る量 \\
+\midrule
+定理 B & 平行移動の集合 $t \subset \bar{\mathsf G}$ & 個数：$\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\,d \le 5\,d\log(1 + 2b^2)$。不足：$d - n \le 4d/b^2$（ほぼ等長の誤差の分 $2d/b^2$ と、源を分岐した形式に限る分 $2d/b^2$） \\
+定理 A(a) & 整で、すべての $s$、$\sigma$ で $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le e^{\ell}$ となる $\varphi$ が、$\mathcal{A}_X^{\mathrm{ram}}$ を張る & $\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$ \\
+定理 A(b) & 各 $\iota$ と、許されるひねり $\psi$ で、族の指数（小行列式のノルムの対数）$\le e_p$ & $e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ \\
+当てはめの中で取り出すもの & 体積の側の $F$ と、良いひねりの族（(H1)〜(H3)）。補助の形式（(H6)） & $E_{\mathrm{lift}}$、$E_{\mathrm{scal}}$、$b_{\mathrm{aux}}$、$b_\gamma$ \\
+アダマール（格子の定理の中） & 族の長さから、共体積 $\le n\,\ell$ & （足す量は無い） \\
+\bottomrule
+\end{tabular}
+\end{center}
+ここで
+\[
+  G = \sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p,\qquad \hat{G} = \sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p
+\]
+（$\mathrm{gain}_p$ は利得、$g_p \in \mathbb{Z}$ は、それを整数に丸めた、割り切れる指数）。ほかに、目標の次元 $d > 0$（\lean{targetDim_pos}）と、$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）を使う。
+
+\noindent\textbf{入力の側で、すでに丸めてある不等式}（この文書の証明は、これらを、そのまま使う）：
+\begin{align*}
+  \log B_0 &\le u, & E_{\mathrm{comp}} &\le u, & \log K_{\mathrm{cl}} &\le x^{99}, \\
+  G - \hat{G} &\le u + b, & \sum_{p \in U}\mathrm{err}_p\log p &\le u .
+\end{align*}
+
+\subsection{組み立て：六つの段}\label{sec:MI-assembly}
+
+\noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}。
+
+証明は、六つの段でできている。計算の中身と、Lean の式との照合は、\ref{sec:MI-check} にある。ここには、段の一覧だけを置く（段の番号は、\ref{sec:MI-scales} の表が使う）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{族を作る。}シーソー恒等式（\ref{sec:seesaw}）から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める。定理 B の $t$ を取り、定理 A(a) の短い形式の像から、一次独立な族 $y_1, \dots, y_n$ を選ぶ：$(1 - 4/b^2)\,d \le n \le d$。
+\item \textbf{指数を、素数について足す。}定理 A(b) の $e_p$ を足して、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
+\item \textbf{当てはめ（格子の定理）に入れる。}族の長さと指数を渡すと、体積の側、良いひねり、補うベクトルと合わせて、$n\cdot m\,\mathrm{rem} \le n\,\varepsilon + 2n(G - \hat{G}) + 2d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)$。$\mathrm{main}$ は、ここで消える。
+\item \textbf{下界の側の誤差をまとめる。}$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b$。
+\item \textbf{上界の側の誤差をまとめる。}$\varepsilon + 2(G - \hat{G}) \le L$、$b \le L$。
+\item \textbf{$n$ で割る。}$n\cdot m\,\mathrm{rem} \le d\,(4L + 2I_0)$ と $n \ge d/2$ から、$m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5$。
+\end{enumerate}
+
+\begin{interpretation}[打ち消しが起きている所]\label{int:MI-cancel}
+誤差なしで合っていなければならないのは、二か所である。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{主な量 $\mathrm{main}$。}体積の側の $d\cdot\mathrm{main}$ と、長さの上界（定理 A(a) の $\ell$ の中）の $n\cdot\mathrm{main}$ が、格子の定理の中で消える（段 (3)）。$n < d$ の分 $(d - n)\,\mathrm{main}$ は、符号が有利なので、捨てている（$\mathrm{main} \ge 0$ を、格子の定理に渡す）。
+\item \textbf{利得。}定理 A(a) の大きさに入る $+2G$ と、定理 A(b) の指数から来る $-2\hat{G}$ が、格子の定理の結論で、差 $2n(G - \hat{G})$ になる（段 (3)）。残るのは、整数に丸めた差 $G - \hat{G} \le u + b$ で、(5) で $L$ 以下にまとめる。
+\end{itemize}
+残りは、すべて、誤差を上から抑えるだけの不等式である。抽象的な形の記号では、$\mathrm{main}$ が $M$、利得が $G$ と $\hat{G}$ に当たる（\ref{sec:MI-abstract-ideal} の「何が消えるか」の表）。$\ell$ と $e_p$ は、どちらも、単独では大きな数である。理想の形（$n = d$）では、$M$ は、ちょうど消える。$G$ と $\hat{G}$ は、差 $G - \hat{G}$ が、誤差として残る。
+\end{interpretation}
+
+\subsection{確かめ：現実の形に、数を入れる}\label{sec:MI-check}
+
+\textbf{入れる数。}$d = \dim\mathcal{T}$、$u = fa(\log b)^3$、$L = u\log b$ とする。
+\begin{center}\small
+\begin{tabular}{@{}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+現実の形 & 入れるもの（Lean の名前） & 上界（Lean の証明の中） \\
+\midrule
+$R$ & $m\cdot\mathrm{rem}$（\lean{totalRemainder}） & --- \\
+$M$ & $\mathrm{main}$（\lean{mainAmount}） & --- \\
+$G$ & $\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p$ & --- \\
+$\hat{G}$ & $\sum_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}g_p\log p$（\lean{gainExponent}） & $G - \hat{G} \le u + b$ \\
+$n$ & 像の和 $\sum_{s \in t}\mathrm{im}(s\mathfrak{p})$ の次元 & $(1 - 4/b^2)\,d \le n \le d$ \\
+$\varepsilon$ & $\log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$（\lean{shortSpanningThreshold}、\lean{compositeLiftLogError}、\lean{projectedPoincareClassFactor}） & $u$、$u$、$x^{99}$ \\
+$e_p$ & $\#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$ & --- \\
+$\delta$ & $d\cdot I_0$、$I_0 = \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\cdot u$（$\epsilon_{\mathrm{B}}$ は定理 B の誤差） & $I_0 \le 5\log(1 + 2b^2)\cdot u$ \\
+$E + \sum_pa_p\log p$ & $d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$（\lean{liftDeterminantRatioLogError}、\lean{chainDeterminantRatioScalarLogBound}） & $m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$ \\
+$\beta$ & $b_{\mathrm{aux}}$（\lean{auxiliaryFormLogNormSqBound}） & $2x_1^2b^2$ \\
+$\sum_pc_p\log p$ & $b_\gamma$（\lean{auxiliaryScalarInverseNormSqLogBound}） & $b$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{仮定が、どこで満たされるか}（Lean の証明の行の順）。
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{族 $y$ を作る}（(H4$'$) の「$n$ 本」）。シーソーのスケールを取り、定理 B で、平行移動の集合 $t$ を取る。定理 A(a) の短い形式の像 $s\mathfrak{p}\varphi$ の全体が張る空間から、基底 $y_1, \dots, y_n$ を選ぶ。$n \ge d - (\text{不足})$、不足 $\le 4d/b^2$。
+\item \textbf{長さ}（(H4$'$) の「短い」）。$y_i$ は、短い形式の像なので、$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$。Lean では、長さのまま、当てはめに渡す（\texttt{hy\_short}）。アダマール（\lean{TwistedLattice.covolumeLe_of_normSqAt_le}）は、格子の定理の証明の中で、長さを、共体積 $\le n\,\ell$ に直す所で使う。
+\item \textbf{指数}（(H5$'$)）。定理 A(b) から、すべての $\iota$ と、導手が $p$ と素なすべてのひねりで、指数 $\le p^{e_p}$。素数について足す：損の和 $\sum_p\mathrm{err}_p\log p \le u$ と、個数 $\#t\cdot\dim\mathcal{A}_X \le \tfrac{I_0}{u}\,d$ から、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
+\item \textbf{体積の側と、補うベクトル}（(H1)、(H2)、(H3)、(H6)）。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）の中で、良いひねりの族（\lean{New.exists_isRegularFamily}）、体積の側の $F$（\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}）、補助の形式（\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}）を取り出し、族の長さ・指数と一緒に、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）に渡す。当てはめの結論は、現実の形の結論に、上の数を入れたもの、そのものである：
+\[
+  n\cdot m\cdot\mathrm{rem} \;\le\; n\,\varepsilon + 2n\,(G - \hat{G}) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)
+\]
+（主不等式の証明の \texttt{h\_remainder}）。$E$ と $\sum_pa_p\log p$ の分け方は、\ref{sec:MI-H2}。
+\item \textbf{$M \ge 0$}（(H7)）。\lean{mainAmount_nonneg}。当てはめが、格子の定理に、最後の仮定として渡す。
+\end{enumerate}
+
+\textbf{結論に、数を入れる。}現実の形の結論は
+\[
+  n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + \Bigl(E + \sum_pa_p\log p\Bigr) + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) .
+\]
+数を入れて、上界を使うと
+\begin{align*}
+  n\cdot m\cdot\mathrm{rem} &\le n\,\bigl(\varepsilon + 2(G - \hat{G})\bigr) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma) \\
+  &\le n\,L + 2\,d\,I_0 + d\,(L + b) + d\,b \\
+  &\le d\,(4L + 2I_0) .
+\end{align*}
+二行目は、四つの上界：$\varepsilon + 2(G - \hat{G}) \le x^{99} + 4u + 2b \le L$、$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le \tfrac{4d}{b^2}(2x_1^2b^2 + b) \le d\,b$。三行目は、$n \le d$ と $b \le L$。最後に、$n \ge d/2$ で割ると
+\[
+  m\cdot\mathrm{rem} \;\le\; 2\,(4L + 2I_0) \;\le\; 8L + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .
+\]
+二つめの不等号で、Lean は、$I_0 \le 5\log(1 + 2b^2)\cdot u$ を緩めた $I_0 \le 10\log(1 + 2b^2)\cdot u$ を使う（\texttt{h\_idx\_le}）。Lean の証明の式（\texttt{h\_remainder}、\texttt{h\_volume\_completion}、\texttt{h\_round}、\texttt{h\_both}、\texttt{h\_half}、\texttt{h\_idx\_le}、\texttt{h\_err}）は、この順の計算である。$M \ge 0$ は、格子の定理の中で使う。主不等式の証明の側では、$n\,L \le d\,L$ を使う。
+
+\begin{interpretation}[確かめて分かったこと]
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{主不等式の証明に、現実の形に入らない議論は、無かった。}当てはめの側に残るのは、(a) 族 $y$ を選ぶ線形代数（張る空間の基底を取る）、(b) 定理 B の個数と不足を、数に直す計算、(c) 誤差を $L$ と $I_0$ にまとめる、大きさの比べ（\lean{le_of_hasLogBound} が十四か所）、だけである。
+\item \textbf{仮定の束ね方。}当てはめは、(H4$'$) を長さのまま受け取り、格子の定理に渡す。アダマールは、格子の定理の証明の中で、族の長さを共体積に直す所で使う（共体積で受け取るのは、芯の定理 \lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula} だけ）。(H1)、(H2)、(H3)、(H6) は、当てはめの中で、体積の側の定理と、補助の形式から取り出す。$T_1 = \Theta_1$ が単射であること（設定の条件。補題~\ref{lem:C-inj}）も、当てはめが、格子の定理に渡す。
+\item \textbf{定数の出どころが見える。}最後の $8L + 4I_0$ の係数は、$4L = L$（長さの誤差）$+\,L$（持ち上げの費用）$+\,2L$（$E_{\mathrm{scal}} \le b$ と、補う費用 $\le b$ を、それぞれ $L$ に上げた分）、$2I_0$ は指数が二回入る分、全体の $2$ 倍は $n \ge d/2$。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[素数についての和の読み方]
+$e_p$ は、有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$）でだけ $0$ でないが、\textbf{体積の側の $a_p$ は、すべての素数で $0$ でない}（良いひねりの数に、$2^{-p}$ の項がある。定義~\ref{def:C-localexp}）。補うベクトルの $c_p$ が、どの素数で $0$ でないかは、確かめていない。だから、「有限個の $p$ を除いて $0$」とは仮定できない。Lean は、和の仮定を、「決まった有限集合 $S$ を含む、すべての有限集合 $U$ について、$\sum_{p \in U} \le$ 上界」の形で述べる（補題~\ref{lem:C-rational} の仮定 (3)）。抽象的な形も、この形で書いてある。
+\end{interpretation}
+
+\begin{interpretation}[この章の、確かでない所]\label{int:MI-ch3-uncertain}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{補うベクトルの $c_p$} が、どの素数で $0$ でないかは、確かめていない（\ref{sec:MI-check} の解釈「素数についての和の読み方」。そのため、和の仮定は、有限集合 $U \supseteq S$ についての、一様な上界の形にしてある）。
+\item \textbf{(H7)}：$\mathrm{main} \ge 0$（\lean{mainAmount_nonneg}）の証明は、読んでいない。
+\item \textbf{補題~\ref{lem:C-product} の証明}：行列を掛けてグラム行列式を抑える補題（\lean{TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul}）は、主張だけ読んだ。
+\item \textbf{なぜ、部分空間で済ませないか}（\ref{sec:MI-abstract-partial}）は、書き手の考えで、Lean で確かめたものではない。
+\item \textbf{仮定ごとの「実現」}（\ref{sec:MI-H1}〜\ref{sec:MI-H7}）の確かさは、それを受け持つ章の、確かさの箱と、終わりの解釈による。
+\end{itemize}
+\end{interpretation}
+
 
 
 % ======================= 第 II 部　なぜ、打ち消し合うか =======================
@@ -1493,11 +1526,19 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 
 \noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点。設定のデータを外す書き換えで、当てはめの側は、動く）：\texttt{AutomorphicTheory/ThetaLift}（持ち上げ、鎖、シーソー恒等式）、\texttt{AutomorphicTheory/ThetaFunction}（jet の評価）、\texttt{AutomorphicTheory/Weil}（ヴェイユ表現）。
 
-\noindent 積公式（\ref{sec:C-lattice}）、ラリスの内積公式、素数の和の等式、jet の鋭さ、データの存在は、まだ、独立した節が無い。
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{この章の確かさ。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{この章は、定義と定理の環境（\ref{sec:jet}）のほかは、読み（解釈）と、表である。}定理の主張は、Lean と照らした。
+\item \textbf{集めて並べたもの}（この章のために、新しく Lean を読んではいない）：持ち上げの全体像（\ref{sec:lifts-overview}。空間は定義~\ref{def:MI-spaces}、\ref{def:C-auxspaces}。持ち上げの役目は \ref{sec:C-flow}。次数と符号は、定義の式から、手で数えたもの）。持ち上げのデータの表（\ref{sec:lifts-data}。質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」の 46 節。Lean の定義と説明文を読んで作ったもの）を、形を変えて写したもの）。持ち上げと jet を結ぶ原理（\ref{sec:lift-jet}。この文書の、ほかの所に散らばっている説明を集めたもの。「仕組み」の部分は、コードの調査の報告と、注釈による）。
+\item \textbf{なぜ、その入力に決めるか}（\ref{sec:lifts-data}）：2026-12-04 の調査。Lean の主張と注釈を読み、一部は証明も読んだ。段ごとに足す列の本数は、調査の手の計算。
+\item \textbf{$s_{\mathrm{fin}}$ が生まれる場所}（解釈~\ref{int:sfin-birth}）：Lean の証明を読む調査二つ（2026-12-04）の報告による。「証明を読んだ」は、調査の報告の区別による：上界の側の段 (2)〜(5)、下界の側、$2$ の出どころ、分解する素数、シューア行列の成分から小行列式の積へ、試験の形式の区画は、証明を読んだ調査による。書き手自身が Lean と照らしたのは、正規形の定義（\lean{HasNormalForm}）、割り切れ方の式の言い換え（\lean{predictedDivisibility_eq_posPart}）、下界の側の二つの式（\lean{chainReciprocalArchLogBound}、\lean{liftReciprocalLocalLogBound}）の、三か所である。$\Phi_b$ が疎であることの理由は、質問に答える役のチャットの整理による（Lean の主張を読んだ、とのこと）。
+\item \textbf{代数的保型形式}（解釈~\ref{int:definite-groups}）：出どころは、質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）。数学の部分は、標準の事実（Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）。Lean との対応は、質問役が読んだ定義と注釈による。
+\item \textbf{テータ持ち上げの定義から、テータ関数が出てくるまで}（解釈~\ref{int:lift-to-theta}）：出どころは、質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめたもの。主張と注釈による：Lean の定義と説明文（\textsf{ThetaLift/Weil}、\textsf{CompactLift/DefiniteThetaLift}、\textsf{ThetaFunction/Weil}、\textsf{JetNormalForm}、\textsf{TightFrames}、\textsf{VacuumData}）。証明は読んでいない、とのこと。
+\item \textbf{jet の評価}（\ref{sec:jet}）：出口の主張と、それを述べるのに要る定義だけを書く。主張は、Lean と照らした。証明は、読んでいない（コードの調査の報告で、筋だけ知っている）。「箱の利得 $-$ 控除」の形は、定義の本文と注釈を読んだ。定理 A(a) での当てはめの数と、仕組みは、調査の報告による。
+\item 推測は、その場に「推測」と書いた。確かでない所と、書いていないものは、章の終わりの解釈~\ref{int:MI-ch4-uncertain} に、まとめた。
+\end{itemize}}}
 
 \subsection{テータ持ち上げの全体像：出てくる持ち上げと、その関係}\label{sec:lifts-overview}
-
-\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}この文書の、ほかの所に書いてあることを、集めて並べたものである（空間は定義~\ref{def:MI-spaces}、\ref{def:C-auxspaces}。持ち上げの役目は \ref{sec:C-flow}）。この節のために、新しく Lean を読んではいない。次数と符号は、定義の式から、手で数えたもの。}}
 
 証明に出てくるテータ持ち上げは、下の表の五種類と、補うベクトルを作るのに使う、格子の道の持ち上げ（表の後に書く）である。どれも、CM 体 $E$ の上のエルミート空間の組についての持ち上げで、\textbf{三つが主役}（上の列、下の列、階数 $1$ からの持ち上げ）、\textbf{二つが補助}（$W_j \to V_j$、運ぶ形式）である。
 
@@ -1548,20 +1589,22 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 \caption{出てくるテータ持ち上げ。上の二行が、主不等式の四角形。下の二行は、下の列の体積を測るための持ち上げで、行き先が、どれも定値である。運ぶ形式は、省いた。}\label{fig:lifts-overview}
 \end{figure}
 
-\textbf{相互の関係。}
+\begin{interpretation}[持ち上げの、相互の関係]
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{二つの列は、四角形を作る}（シーソー恒等式。\ref{sec:seesaw}）。$X_0$ の上の形式を、ポアンカレ写像で下ろしてから、下の列で送ったものは、上の列で送ってから、$Y_m$ に制限したものに等しい（定数倍を除いて）。上の列で測ったベクトルが、下の列の像であることを、保証する。
 \item \textbf{次元の関係}（定義~\ref{def:MI-spaces}）。出発点：$\dim Y_0 - \dim X_0 = m - 1 = 1 + 2\varrho$（$Y_0 = X_0 \oplus Ez \oplus$ 双曲平面 $\varrho$ 個）。一本ごとに、上の列は $t + 1$、下の列は $t$ だけ増えるので、$m$ 本の後は、逆転して $\dim X_m - \dim Y_m = 1$。だから、最後は、$X_m$ から、一次元小さい $Y_m$ への制限になる。
-\item \textbf{符号の関係。}下の列は、$Y_0$ の負の方向（$m/2$ 個）を、最初の一本で一つ、その後は二本ごとに一つ消して、$m$ 本で、定値の $Y_m$ に着く。上の列は、定値の空間だけを通る。
-\item \textbf{$W_j$ は、$Y_0$ の、符号だけを変えた空間である。}階数は、どちらも $r$。良い形式の、ヘッケ固有値の系ごとの次元が、$Y_0$ と $W_j$ で同じなので、下の列の $j$ 本目を表す作用素 $R_j$ の行列式は、$W_j$ の上で計算してよい。$W_j$ の符号 $(k + j - 1, m - j)$ は、行き先 $V_j$（階数が $t$ 大きい）が、定値になるように取ってある。階数の差 $t$ は、下の列の一本と同じである。
+\item \textbf{符号の関係。}下の列は、$Y_0$ の負の方向（$m/2$ 個）を、最初の一本で一つ、その後は二本ごとに一つ消して、$m$ 本で、定値の $Y_m$ に着く。上の列は、定値の空間だけを通る（符号の読みは、解釈~\ref{int:MI-m-signs}）。
+\item \textbf{$W_j$ は、$Y_0$ の、符号だけを変えた空間である。}階数は、どちらも $r$。行き先 $V_j$ は、階数が $t$ 大きく、定値で、階数の差 $t$ は、下の列の一本と同じである。$W_j$ に取り替えてよい理由（作用素 $R_j$ の行列式が、$Y_0$ と $W_j$ で同じ）と、符号 $(k + j - 1, m - j)$ の理由は、\ref{sec:match-params} の解釈「なぜ、$W_j$ を取るか」。
 \item \textbf{階数 $1$ からの持ち上げは、$L$ 値を通して、$u_j$ とつながる。}$u_j$ の体積は、内積公式で、$L$ 値の積になる。同じ内積公式を、$U(1)$ の上の定数関数に当てると、その $L$ 値が、$U(1) \to U(2z)$ の持ち上げのノルムになる。
 \end{enumerate}
+\end{interpretation}
 
-\textbf{二つの原則}（\ref{sec:C-flow}）。
+\begin{interpretation}[二つの原則（\ref{sec:C-flow}）]
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{測れるのは、定値の群の上だけである。}定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。上の列、$V_j$、$U(2z)$、$Y_m$ が、定値である。
+\item \textbf{測れるのは、定値の群の上だけである。}定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える（解釈~\ref{int:definite-groups}。どの空間が定値かも、そこに並べた）。
 \item \textbf{量を等式で結ぶ道具は、内積公式（ラリスの公式）しかない。}二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、持ち上げが、何種類も出てくる。
 \end{itemize}
+\end{interpretation}
 
 持ち上げごとのデータ（無限素点、有限素点、指標）と、辻褄を合わせるためのパラメータは、次の節（\ref{sec:lifts-data}）にまとめる。
 
@@ -1569,11 +1612,10 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 
 \subsection{持ち上げのデータと、辻褄を合わせるパラメータ}\label{sec:lifts-data}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}表は、質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」の 46 節。Lean の定義と説明文を読んで作ったもの）を、形を変えて写したものである。この節のために、新しく Lean を読んではいない。}}
-
 \textbf{問い。}積公式で、意味のある不等式が出るのは、各素点の上界の、大きな項が、ちょうど打ち消すからである（解釈~\ref{int:MI-cancel-condition}）。そうなるように、テータ持ち上げたちを、どう用意してあるか。そのための、パラメータの設定は、何か。
 
-\paragraph{持ち上げ一本を決めるもの。}テータ持ち上げは、次の四つで決まる（解釈~\ref{int:lift-to-theta}）。
+\begin{interpretation}[持ち上げ一本を決めるもの]
+テータ持ち上げは、次の四つで決まる（各々の中身は、解釈~\ref{int:lift-to-theta} の (1)(2)）。下の表の列 (b)〜(d) は、これである。
 \begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
 \item \textbf{二つの空間}：階数と、符号。
 \item \textbf{無限素点のデータ}：同時調和多項式 $\times$ ガウス関数。源と行き先の、形式の型（定値ならヤング図形、定値でなければ離散系列のパラメータ）を決める。jet では、何階の微分かを決める。
@@ -1581,6 +1623,7 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 \item \textbf{分裂の指標と、ひねり}：ヴェイユ表現を決める、$U(1)$ の指標。重さと、ひねりは、ここに入る。
 \end{enumerate}
 ほかに、\textbf{正規化}（真空の尺度、jet の尺度）が在る。
+\end{interpretation}
 
 \paragraph{種類ごとのデータ。}
 \begin{center}\footnotesize
@@ -1597,11 +1640,13 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{jet で測るのは、上の列と、階数 $1$ の持ち上げの、二つだけである。}上の列は、係数に自由度が在り、階数 $1$ は、鋭いデータで、自由度が無い。この二つが、同じ尺度で、同じ形の量を出すように、作ってある。
+\begin{interpretation}[jet で測るのは、二つだけ]
+上の列と、階数 $1$ の持ち上げの、二つだけである。上の列は、係数に自由度が在り、階数 $1$ は、鋭いデータで、自由度が無い。この二つが、同じ尺度で、同じ形の量を出すように、作ってある。
+\end{interpretation}
 
-\paragraph{なぜ、その入力に決めるか：共通の原理}（2026-12-04 の調査。Lean の主張と注釈を読み、一部は証明も読んだ。「推測」は、そう書く）。
+\begin{interpretation}[なぜ、その入力に決めるか：共通の原理]
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{無限素点：型の対応が、ほとんど全部を決める。}持ち上げの前後で、型（重さ、または、離散系列のパラメータ）が対応する、という条件（定値どうしでは \lean{IsLiftWeight}：高さが $n_j$ と $n_{j+1}$ の間の列は無い、など。定値でない所では、パラメータの対応）が、同時調和多項式と、ヤング図形の列の本数を、\textbf{強制する}。段ごとに足す、高さ $n_j$ の列の本数 $\Delta - (t + 1)$ は、選んだ数ではない：指標の重さの間隔 $\Delta$ と、階数の増分 $t + 1$ から決まる（\lean{isLiftWeight_columnCount}。本数は、調査の手の計算）。\textbf{自由に選べるのは、高さ $1$ の列（長い行）だけ}で、そこに、$\Phi_a$ の素点で $a$ 本を置く。長い行は、型の対応に縛られない、ただ一つの自由度を使って、入れてある。
+\item \textbf{無限素点：型の対応が、ほとんど全部を決める。}持ち上げの前後で、型（重さ、または、離散系列のパラメータ）が対応する、という条件（定値どうしでは \lean{IsLiftWeight}：高さが $n_j$ と $n_{j+1}$ の間の列は無い、など。定値でない所では、パラメータの対応）が、同時調和多項式と、ヤング図形の列の本数を、\textbf{強制する}。段ごとに足す、高さ $n_j$ の列の本数 $\Delta - (t + 1)$ は、選んだ数ではない：指標の重さの間隔 $\Delta$ と、階数の増分 $t + 1$ から決まる（\lean{isLiftWeight_columnCount}）。\textbf{自由に選べるのは、高さ $1$ の列（長い行）だけ}で、そこに、$\Phi_a$ の素点で $a$ 本を置く。長い行は、型の対応に縛られない、ただ一つの自由度を使って、入れてある。
 \item \textbf{有限素点：レベルの素点のデータは、一つの形に統一してある。}下の列、補助の持ち上げ、階数 $1$ の持ち上げ、格子の道の、どれも、「包含の行列を選ぶ、指示関数」（ひねりの素点では、指標つき）である。レベルの外は、真空。この一つの形から、三つの性質が、同時に出る：
 \begin{itemize}[nosep]
 \item レベルと、従順な指標で、正しく変換する（持ち上げが、決まったレベルの空間に入る）。
@@ -1611,18 +1656,18 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 \item \textbf{上の列だけは、データを、自分で選ばない。}上の列のデータ（真空の平行移動の一次結合）は、シーソーが出してくるものである：下の列のデータを、二本ずつ評価すると、上の列の、貼り合わせた平行移動の結合になる。係数の四つの条件（定義~\ref{sub:def:weak}）は、jet の評価の仮定、そのものである：平行移動が整 $\to$ 割り切れ方（核の尺度 $\bar\pi_M\varpi_{\mathrm{jet}}$ と打ち消して、損が $0$）、係数が整 $\to$ 割り切れ方、係数の絶対値の和 $\to$ 大きさ、不変性 $\to$ 和を、類ごとの行列の積として評価すること。
 \item \textbf{指標は、等比の形。}$j$ 本目の持ち上げの指標は、$\mu^\flat\cdot(\upsilon^{-\Delta}\chi)^j$ に、ひねりの冪を掛けたもの（$\mu^\flat$ は重さ $-w_0$。$\chi$ は重さ $0$ で、選んだ素点でだけ分岐する。$\upsilon$ は重さ $1$）。$\upsilon^{-\Delta}$ の $j$ 乗が、重さ $w_j = w + (2j + 1)h_2$ を作る。二つの持ち上げの指標の比は、番号の差だけで決まり、選んだ素点で、ちょうど分岐する。主な組の、馴分岐の部分が $\omega^j$ になり、どの持ち上げの分かを、区別できる。全体を、一つの等比の形にそろえてある、というのは、推測。
 \end{enumerate}
+\end{interpretation}
 
 持ち上げの組ごとに、何で合わせてあるかの表と、辻褄を合わせるためのパラメータ（何と何を合わせるか、正規化、$W_j$、空間 $S$）は、次の章の \ref{sec:match-params} にある。
 
 \subsection{テータ持ち上げと jet を結ぶ原理}\label{sec:lift-jet}
 
-\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}この文書の、ほかの所に散らばっている説明を、集めて並べたものである（出どころは、項目ごとに書く）。この節のために、新しく Lean を読んではいない。定理の主張は Lean と照らしてあるが、「仕組み」の部分は、コードの調査の報告と、注釈による。}}
-
-\textbf{原理}（一文で）\textbf{。}定値の空間の間のテータ持ち上げは、有限個の行列を掛けることで、その行列の成分は、\textbf{テータ関数を CM 点で微分したもの}（テイラー係数。jet）である。微分の階数は、重さのヤング図形の\textbf{行の長さ}である。だから、持ち上げた形式の大きさと割り切れ方は、テータ関数のテイラー係数の、大きさと割り切れ方に帰着する。
+\begin{interpretation}[原理：持ち上げは、jet の行列を掛けること]
+\textbf{一文で。}定値の空間の間のテータ持ち上げは、有限個の行列を掛けることで、その行列の成分は、\textbf{テータ関数を CM 点で微分したもの}（テイラー係数。jet）である。微分の階数は、重さのヤング図形の\textbf{行の長さ}である。だから、持ち上げた形式の大きさと割り切れ方は、テータ関数のテイラー係数の、大きさと割り切れ方に帰着する。
 
 \textbf{三つの段。}
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{定値だから、形式は、有限個の値を並べたベクトルである。}定値の群の上の保型形式は、有限個の類 $\mathrm{Cl} = \Gamma\backslash G/K$ の代表での値で決まる。値は、重さのワイル加群の元である。
+\item \textbf{定値だから、形式は、有限個の値を並べたベクトルである。}定値の群の上の保型形式は、有限個の類 $\mathrm{Cl} = \Gamma\backslash G/K$ の代表での値で決まる。値は、重さのワイル加群の元である（解釈~\ref{int:definite-groups}）。
 \item \textbf{持ち上げは、行列を掛けることである}（定義~\ref{sub:def:classes}、定理~\ref{sub:thm:sum}）。テータ核との積分は、類についての有限和になる。類の組 $(c, c')$ ごとに、小さい行列 $J(\omega(g_c, g_{c'})\phi)$ があり、持ち上げは、それを並べたブロック行列を掛けることである（\ref{sec:blockview}）。$m$ 本の持ち上げは、$m$ 個の行列の積になる：
 \[
   (\Theta^X_\Psi\varphi)(g_m) \;=\; \sum_{(c_0, \dots, c_{m-1})}\ \sum_{\mathbf{x}}\Psi(\mathbf{x})\cdot J_{m-1}\cdots J_1J_0\,\varphi(g_{c_0}) .
@@ -1649,31 +1694,86 @@ $m$ 本の持ち上げ & $m$ 個の行列の積の、有限和 \\
 \bottomrule
 \end{tabular}
 \end{center}
+\end{interpretation}
 
-\textbf{jet の、二つの測り方}（主張は \ref{sec:jet}。仕組みは、解釈~\ref{int:jet} と \ref{sec:blockview}）。
+\begin{interpretation}[定値の群では、形式が、有限個の値で決まる：代数的保型形式]\label{int:definite-groups}
+
+\textbf{設定}（標準の事実。Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）\textbf{。}$G = U(V)$、$V$ は、CM 体 $E$ の上の、正定値のエルミート空間。すると、$G(\mathbb{R}) = \prod_\tau U(n)$ は、コンパクトである。保型形式は、$G(\mathbb{Q})\backslash G(\mathbb{A})$ の上の関数で、右から、レベル $K_f$（有限アデールの、開コンパクト部分群）で不変、$G(\mathbb{R})$ について、決まった型（有限次元の表現 $W$）を持つもの。
+
+\textbf{コンパクトであることから、出ること。}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item $G(\mathbb{R})$ がコンパクトなので、$G(\mathbb{Q})$ は、$G(\mathbb{A}_f)$ の中で離散。だから、$\Gamma_i = G(\mathbb{Q}) \cap g_iK_fg_i^{-1}$ は、有限群。
+\item 両側剰余類 $G(\mathbb{Q})\backslash G(\mathbb{A}_f)/K_f$ は、有限集合（類数の有限性）。格子の言葉では、同じ種に属する格子の、類の数である。
+\item だから、形式は、代表 $g_1, \dots, g_h$ での値 $f(g_i) \in W^{\Gamma_i}$ で決まる。空間は、有限次元で、解析的な条件（正則性、増大度）は、一切、要らない。
+\end{enumerate}
+
+\textbf{代数的保型形式}（Gross）。$f : G(\mathbb{A}_f)/K_f \to W$、$f(\gamma g) = \gamma\cdot f(g)$（$\gamma \in G(\mathbb{Q})$）。$W$ は、代数的な表現（ヤング図形で決まる、ワイル加群）なので、有理構造と、整な構造が、自然に在る：値が、$W$ の格子に入れば、整。大きさは、有限個の値の、共役のノルムの上限で、測れる。
+
+\textbf{定値でない群との違い。}$G(\mathbb{R})$ がコンパクトでないと、$G(\mathbb{Q})\backslash G(\mathbb{A})/K_f$ は、局所対称空間の、有限個の和（無限集合）で、形式は、解析的な関数（離散系列の型、増大度）である。整数性も、大きさも、直接は、扱えない。
+
+\textbf{この証明での使われ方。}
+\begin{itemize}[leftmargin=*,nosep]
+\item 源 $X_0$、上の列 $X_j$、行き先 $Y_m$、補助の $V_j$、階数 $1$ の持ち上げの行き先 $U(2z)$、もう一つの格子 $\tilde{Y}$ の端は、すべて、定値である。そこで、整数性と、大きさを測る。
+\item 上限ノルム（有限個の値の、最大）と、二乗和のノルムの切り替えに、類の数が入る（長さの定理の、定数 $K_{\mathrm{cl}}$）。
+\item 定値の群への、テータ持ち上げの、点 $g_i$ での値は、有限のテータ和で、重さの成分を取ると、CM 点での jet になる（次の解釈）。だから、定値の側では、大きさも、割り切れ方も、jet で測れる。
+\item \textbf{作用素のノルム（比）を、絶対的な大きさにする所}：jet の行列の評価は、入力と出力の、比しか与えない。源の空間（定値の $X_0$ の上の形式）で、整で、上限ノルムが有界な形式が、空間を張る（定理~\ref{thm:span}）ことを使って、「短い入力の像は、短い」にする。入力を整に取るので、同じベクトルの割り切れ方を、指数の定理で測れる。
+\end{itemize}
+\end{interpretation}
+
+\begin{interpretation}[テータ持ち上げの定義から、テータ関数が出てくるまで]\label{int:lift-to-theta}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{ヴェイユ表現と、テータ核。}CM 体 $E$ の上のエルミート空間 $S$、$T$ について、$U(S)(\mathbb{A}) \times U(T)(\mathbb{A})$ が、$\mathrm{Hom}(S, T)$ の上のシュワルツ関数に、ヴェイユ表現 $\omega$ で働く（分裂の指標を、二つ選ぶ）。テータ汎関数 $\theta$ は、有理点についての和。持ち上げは $y \mapsto \bigl(h \mapsto \int_{[U(S)]}\theta(\omega(g, h)\phi)\,y(g)\,dg\bigr)$。$\phi$ が、データ（シュワルツ関数）である。
+\item \textbf{データ $\phi = \phi_\infty \otimes \phi_f$。}$\phi_\infty$ は、同時調和多項式 $\times$ ガウス関数で、型を決める（定値ならヤング図形。定値でなければ、離散系列のパラメータ）。同時調和多項式は、入れ子になった小行列式の冪の積である（コンパクトな双対対の、最高ウェイトの対応。Kashiwara–Vergne, Invent.\ Math.\ 44 (1978)。Lean も引いている）。$\phi_f$ は、レベルの素点の外では\textbf{真空}（ハイゼンベルク表現の、基底状態に当たる関数。格子の特性関数）、レベルの素点では指示関数、上の列では、真空の平行移動 $T(x)\phi^\circ$ の一次結合。ひねりは、分裂の指標に $\vartheta^{j+1}$ を掛け、有限素点のデータとレベルに、$Q$ の素点を加える。
+\item \textbf{定値なら、積分は、有限和。}形式は、有限個の類の代表での値で決まる（理由と、整な構造、定値でない群との違いは、解釈~\ref{int:definite-groups}。標準の事実：Gross 1999、Borel–Harish-Chandra）。持ち上げは $(\Theta y)(h) = \sum_c\tfrac{1}{\#\Gamma_c}\theta(\omega(g_c, h)\phi)\,y(g_c)$ で、類の組ごとの、小さい行列を掛けることになる。
+\item \textbf{行列の成分が、テータ関数のテイラー係数。}$\theta(\omega(g_c, h)\phi)$ は、正定値のエルミート格子の上の和 $\sum_xP(x)e^{-\pi\langle x, x\rangle}$ である。\textbf{重さの成分を取り出すことは、その重さの多項式 $P$ を、和に入れることで、テータ関数の側では、その多項式の微分を、$0$ で当てることになる}（フォック模型と、古典的なテータ関数の対応）。長さ $\ell$ の行が、$\ell$ 階の微分に当たるのは、このためである。
+\item \textbf{CM 曲線の、一変数のテータ関数の積へ。}\textbf{タイトな枠}（$E$ の元 $w_i$ と重複度 $m_i$ で、$\sum_im_i\,\sigma(w_i)\overline{\tau(w_i)} = M\,\delta_{\sigma\tau}$ となるもの。正規直交基底のように、単位の分解を与えるが、本数は、次元より多くてよく、その代わり、成分を整に取れる）を使うと、$\|z\|^2 = \sum_jm_j|u_j^\dagger z|^2$ なので、ガウス関数が、一変数のガウス関数の積に分かれ、多変数のテータ関数が、CM 楕円曲線の、一変数のテータ関数 $\theta(u_j^\dagger z)^{m_j}$ の積（$\times$ 整な級数）になる。$E = K(\zeta_{q_1})$ が円分的なので、$1$ の冪根の冪を並べると、指標の直交性から、タイトな枠ができる。「$0$ でのテイラー級数」の $0$ は、この CM 楕円曲線の原点で、周期 $\Omega$（チョウラ・セルバーグ）で、変数を正規化する。
+\item \textbf{jet を測る。}曲線一つ（一変数）の理論は、既知である（Lubin–Tate の形式群、Katz、Bannai–Kobayashi、Shimura、Chowla–Selberg）。この証明の組み立ては、タイトな枠で、多変数を一変数の積にし、フロベニウスの合同で、素点どうしを結ぶ所（正規形の $\Gamma_e$。解釈~\ref{int:sfin-birth}）にある。タイトな枠は、$p$ 進の整性を保つために、$p$ によって選ぶ。
+\end{enumerate}
+\textbf{測られる形式を作るデータは、素点ごとに変えない。}短いベクトルを作る持ち上げのデータは、一つのアデール的な関数で、同じ形式を、無限素点（大きさ）でも、$p$ 進（割り切れ方）でも測る。素点ごとに変えるのは、測るための道具（タイトな枠、正規形、鋭さの試験の形式）と、体積の側のひねり $\xi_\iota$ である。
+\end{interpretation}
+
+\begin{interpretation}[jet の、二つの測り方（と、鋭さ）]\label{int:jet-measures}
+主張は \ref{sec:jet}。上の列での、項ごとの出どころは \ref{sec:blockview}。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{無限素点：大きさ}（定理~\ref{thm:jetsize}）。長さ $\ell$ の行ごとに、倍率の対数の主な項は
 \[
   \tfrac12\Bigl(\log\ell! + \ell\log\frac{|\sigma(c)|^2}{\Omega}\Bigr) ,
 \]
-$c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）。$\ell!$ は、$\ell$ 階の微分から、$M/\Omega$ は、変数の尺度（核の正規化の $M$ と、周期 $\Omega$）から出る。仕組み：テイラー係数を、ガウスの重みでの積分に書き、テータ関数の値を、格子によらない定数で抑える。共役 $\sigma$ を当てたテイラー係数は、別の格子のテータ関数のテイラー係数なので、どの共役でも、同じ評価になる。
+$c = \pi_M$ のとき $\tfrac12 s_\infty(\ell)$（定義~\ref{def:quantities}）。$\ell!$ は、$\ell$ 階の微分から、$M/\Omega$ は、変数の尺度（核の正規化の $M$ と、周期 $\Omega$）から出る。仕組み：テイラー係数を、多項式とテータ関数の、ガウスの重みでの積分に書き、テータ関数の値を、格子によらない定数で抑える。共役 $\sigma$ を当てたテイラー係数は、別の格子のテータ関数のテイラー係数なので、どの共役でも、同じ評価になる。
 \item \textbf{有限素点：割り切れ方}（定理~\ref{thm:jetdiv}）。分解しない素数 $p$ で、テータ関数のテイラー級数は、正規形を持つ（CM 楕円曲線の形式群の、フロベニウスの合同から）。変数を取り替えて、正規形の $\exp$ の因子を整にすると、箱一つにつき $\gamma_p$ の割り切れ方が出て、取り替えの費用が引かれる（$\mathrm{D}_p$。定義~\ref{def:predicted}）。素数について足すと、$s_{\mathrm{fin}}$ の形になる：$(y/\nu - w(u(-\nu)\tau))_+$ の、$u(-\nu)\tau$ は、「相手の素点」である。正規形の式と仕組みは、解釈~\ref{int:sfin-birth}。
 \item \textbf{二つは、同じ階乗を、二つの側から見たものである}（大づかみの絵。解釈~\ref{int:MI-allplaces} の「階乗の絵」。正確な仕組みは、解釈~\ref{int:sfin-birth}）。
 \item \textbf{鋭さ}（\ref{sec:C-flow} の「不等式の向き」）。上の二つは、上からの評価（大きすぎない、十分割り切れる）である。下の側では、逆向き（ノルムが、実際にそれだけ大きい。それより余計には、割り切れない）が要る。これが、jet の評価の鋭さで、三つめの測り方である。
 \end{itemize}
+\end{interpretation}
+
+\textbf{どの持ち上げで、この原理を使うか}（持ち上げの一覧は \ref{sec:lifts-overview}）。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+持ち上げ & 図形の行 & jet で測るもの \\
+\midrule
+上の列 $X_j \to X_{j+1}$ & 長い行（長さ $a$。$\Phi_a$ の素点）と、短い行（長さ $w(\tau)$） & 大きさ（定理 A(a)。部品 2、定理~\ref{sub:thm:onekernel}）と、割り切れ方（定理 A(b)。\ref{sec:Ab-onestep}）。上からの評価 \\[3pt]
+階数 $1$ からの持ち上げ $U(1) \to U(2z)$ & 素点 $\tau$ ごとに一行（長さ $c(\tau) - z$） & ノルムの下界と、割り切れ方の上限。鋭さ（\ref{sec:C-step6}）。$\mathrm{main}$ が、ここから出る \\[3pt]
+下の列、補助の $u_j$ & — & jet では、直接は測らない。内積公式で $L$ 値に書き直し、上の行の持ち上げに戻してから、測る（\ref{sec:C-flow}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{interpretation}[素数の分布との結びつき]
+なぜ jet を測るか（知りたいのは $s_{\mathrm{fin}}$ のズレで、それは jet の割り切れ方としてしか出てこないので、大きさと一緒に測り、積公式で比べる）は、解釈~\ref{int:MI-why}（\ref{part:stage}）。\textbf{行の長さと、重さの選び方が、どの類の素数を、どの長さまで数えた和が出るかを決める}：長い行 $a$ が、$1 \bmod q_0$ の類を $x$ まで、短い行 $w$ が、ほかの類を $x_1$ まで（解釈~\ref{int:MI-excess}）。重さの図形の設計（定義~\ref{def:forms}）は、この原理を通して、素数の和の形の設計になっている。
+\end{interpretation}
 
 \begin{interpretation}[$s_{\mathrm{fin}}$ が生まれる場所：正規形から、割り切れ方へ]\label{int:sfin-birth}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}Lean の証明を読む調査二つ（2026-12-04）の報告による。「証明を読んだ」は、調査の報告の区別による。書き手自身が Lean と照らしたのは、正規形の定義（\lean{HasNormalForm}）、割り切れ方の式の言い換え（\lean{predictedDivisibility_eq_posPart}）、下界の側の二つの式（\lean{chainReciprocalArchLogBound}、\lean{liftReciprocalLocalLogBound}）の、三か所である。推測は、推測と書く。}}
 
 知りたい量 $s_{\mathrm{fin}}$ が、証明の中で、実際に生まれるのは、\textbf{テータ関数のテイラー級数の正規形から、jet が素数 $p$ で、どれだけ割り切れるかを数える}所である。
 
-\textbf{上界の側：六つの段}（(2)〜(5) は、証明を読んだ）。
+\textbf{上界の側：六つの段。}
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{正規形}（\lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。分解しない素数 $p$ で、整な級数 $W$ があって
 \[
   F(\varpi z) \;=\; W\cdot\exp\Bigl(c_\varpi\sum_{e \in I_p^{\circ}}\sum_{j \ge 0}\lambda_{ej}\,\Gamma_e^{\,p^j}\Bigr),\qquad c_\varpi = \frac{\varpi^{p+1}}{p},\qquad \Gamma_e = \sum_{(\tau, i)}z_{\tau,i}^{\,p^e}\,z_{\tau',i},\qquad \tau' = u(-p^e)\,\tau .
 \]
-$\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$。$\varpi$ は、$p$ の上の素元 $\pi_p$ の、決まった冪根で、付値は $\rho_p = v(\pi_p)/(q_p - 1)$（惰性なら $\tfrac{1}{p^2 - 1}$、$p = d$ なら $\tfrac{1}{2p - 2}$。$v(\pi_p)$ は、$p = d$ で $\tfrac12$、ほかは $1$）。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたもの。テイラー級数 $F$ そのものは、整ではない。
+$\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$。$\varpi$ は、$p$ の上の素元 $\pi_p$ の、決まった冪根で、付値は $\rho_p = v(\pi_p)/(q_p - 1)$（惰性なら $\tfrac{1}{p^2 - 1}$、$p = d$ なら $\tfrac{1}{2p - 2}$。$v(\pi_p)$ は、$p = d$ で $\tfrac12$、ほかは $1$）。$\Gamma_e$ は、素点 $\tau$ の変数の $p^e$ 乗と、\textbf{相手の素点} $\tau'$ の変数を、掛けたもの。テイラー級数 $F$ そのものは、整ではない。正規形は、CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、割り切れ方の定理（定理~\ref{thm:jetdiv}）は、これに頼り、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{AutomorphicTheory/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{AutomorphicTheory/ThetaFunction/Vacuum}）、\lean{norm_jet_minorProd_le_of_charges}、\lean{norm_schurJet_jetSeries_le_of_charges}（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}、\textsf{Vacuum}）を通って入る。この文書では、正規形の主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
 \item \textbf{相手の素点が $u(-p^e)\tau$ である理由。}合同 $\tau(\alpha)^{p^e} \equiv \overline{\tau'(\alpha)} \pmod{\pi_p}$（$\alpha \in \mathcal{O}_E$。\lean{norm_pow_sub_conj_partner_le}）。フロベニウスの $p^e$ 乗と、複素共役を合わせたものが、類 $-p^e$ の作用になる。成り立つのは、$\chi_K(p)^e = -1$ のとき（と、$p = d$ のとき）で、これが $I_p^{\circ}$ の条件である。
 \item \textbf{変数を取り替えて、$\exp$ を整にする。}$\exp$ は、障害である。変数の一次の置き換え $z = z(s)$（新しい方向は、行に合同式を課す、行の基本変形で作る）で、要るすべての $e$ について、$\Gamma_e(z(s)) \equiv 0 \pmod{\pi_p}$ となるようにする。$v(c_\varpi\,\pi_p) = \tfrac{1}{p-1}$ なので、$\exp$ の因子が整になり、$G(s) = F(\varpi\,z(s))$ が、要る次数 $B$（箱の数）まで、整になる。
 \item \textbf{利得：箱一つにつき $\gamma_p$。}整になった $G$ に、新しい変数 $s$ ごとの、ルジャンドルの評価を当てると、箱一つにつき $\tfrac{1}{p-1}$。変数の尺度を $\varpi$ 倍にした分 $\rho_p$ を引いて、箱一つにつき $\gamma_p = \tfrac{1}{p-1} - \rho_p$。損は、（変数の数）$\times\log$ の程度（階乗の損。\lean{directionJetFactorialLoss}）。
@@ -1699,9 +1799,9 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 \textbf{重み $\Lambda_K$ の出どころ。}$\tfrac12(1 - \chi_K(p)^e) = v(\pi_p)\cdot[e \in I_p]$（\lean{one_sub_chiK_pow_div_two}）。だから $\Lambda_K(p^e) = 2\log p\cdot v(\pi_p)\cdot[e \in I_p]$：惰性の素数では、奇数乗で $2\log p$、偶数乗で $0$。分岐する $d$ では、すべての冪で $\log d$。合同式一つあたりの費用 $v(\pi_p)$ と、フロベニウスの合同が成り立つ $e$ の条件が、そのまま、重みになっている。
 
-\textbf{$2$ の出どころ：量は、ノルムの二乗の単位で書いてある}（証明を読んだ調査による。$2$ の意味を、直接述べた注釈は、見つかっていない）。無限素点の側：大きさの定理（定理~\ref{thm:jetsize}）は、ノルムを $\exp(\tfrac12\sum\cdots)$ で抑え、$s_\infty$ は、ノルムの二乗の対数である。$p$ 進の側：割り切れ方は、ノルム（ゲージ。座標の上限ノルム）の単位で測り、積公式に乗せる所で、エルミートのグラム行列式（$\iota$ と、その複素共役の、二つで評価する）を通して、二乗になる（格子の定理の結論の $2\delta$）。$s_{\mathrm{fin}} = \sum_p2\log p\cdot s_p$ の $2$ は、その換算である。$\Lambda_K$ の「惰性で $2$」も、同じ $2$（$2 \times v(\pi_p)$）と読める。
+\textbf{$2$ の出どころ：量は、ノルムの二乗の単位で書いてある。}無限素点の側：大きさの定理（定理~\ref{thm:jetsize}）は、ノルムを $\exp(\tfrac12\sum\cdots)$ で抑え、$s_\infty$ は、ノルムの二乗の対数である。$p$ 進の側：割り切れ方は、ノルム（ゲージ。座標の上限ノルム）の単位で測り、積公式に乗せる所で、エルミートのグラム行列式（$\iota$ と、その複素共役の、二つで評価する）を通して、二乗になる（格子の定理の結論の $2\delta$）。$s_{\mathrm{fin}} = \sum_p2\log p\cdot s_p$ の $2$ は、その換算である。$\Lambda_K$ の「惰性で $2$」も、同じ $2$（$2 \times v(\pi_p)$）と読める。
 
-\textbf{分解する素数：割り切れ方は、ちょうど $0$}（証明を読んだ調査による）。分解する素数でも、$\varpi$ は $\varpi^{p-1} = -p/b_1$（$b_1$ は単数）の根で、$v(\varpi) = \tfrac{1}{p-1}$、$\gamma_p = 0$。Lean は、両向きを示している：
+\textbf{分解する素数：割り切れ方は、ちょうど $0$。}分解する素数でも、$\varpi$ は $\varpi^{p-1} = -p/b_1$（$b_1$ は単数）の根で、$v(\varpi) = \tfrac{1}{p-1}$、$\gamma_p = 0$。Lean は、両向きを示している：
 \begin{itemize}[leftmargin=*,nosep]
 \item 上界の側：jet（微分の値）は整（付値 $\ge 0$。\lean{norm_jet_jetSeries_le_one}）。
 \item 鋭さの側：ある微分は、単数（付値 $\le 0$。カッツの評価 \lean{katz_divisibility_bound} と \lean{leastValLE_of_unit_coefficients}）。
@@ -1710,7 +1810,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 \textbf{分岐する素数 $p = d$。}$I_p^{\circ}$ に $e = 0$ が入る。合同は $\tau(\alpha) \equiv \overline{\tau'(\alpha)} \pmod{\sqrt{-d}}$、$\tau' = u(-1)\tau$。定義~\ref{def:predicted} の「$p = d$ なら引く」項は、$\Gamma_0 = \sum z_{\tau,i}z_{\tau',i}$ を割り切れるようにする費用である。利得 $\gamma_p$ は、$e \ge 1$ だけを足すので、$e = 0$ は、費用だけになる。$\tau$ と $u(-1)\tau$ は、$q_0$ を法として別の類にあるので、両方が長い行を持つことは無く、この項は、小さい誤差として処理される。鋭さの側では、$p = d$ に「近い組」が無く、カッツの評価だけを使う。
 
-\textbf{シューア行列の成分から、小行列式の積へ}（上界の側。証明を読んだ調査による）。等式
+\textbf{シューア行列の成分から、小行列式の積へ}（上界の側）。等式
 \[
   (\text{詰め方 } i' \text{ の、小行列式の積})(y) \;=\; \sum_i b_i(y)\cdot\mathrm{schur}_{i',i}(z)
 \]
@@ -1718,10 +1818,10 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 \textbf{衝突}（解釈~\ref{int:MI-m-whyA}）は、(6) の第一項で、相手の素点 $\tau'$ も $\Phi_a$ に入る場合である：相手の側の列の数が、$w(\tau')$ でなく $a$ になり、正の部分が $0$ になって、高々 $a/p^e$ を失う。
 
-\textbf{下界の側：同じ正規形を、逆向きに}（証明を読んだ）。
+\textbf{下界の側：同じ正規形を、逆向きに。}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{鋭さの主張}（\lean{New.Data.sharpnessVacuumScale_spec}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$F(p) = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $t \ne 0$（$|\sigma(t)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-F(p)} \le |\cdots|_p$。
-\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$。証明を読んだ調査による）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$F(p)$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $F(p)$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。どの素数 $\ell \le kt$ についても、比が $\pm\ell^i$、$\pm\ell^j$ となる三つ組が無い）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである（質問に答える役のチャットの整理による。Lean の主張を読んだ、とのこと）。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。分解する素数では、正規形を使わず、カッツの評価を使う（$F(p) = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
+\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$F(p)$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $F(p)$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。どの素数 $\ell \le kt$ についても、比が $\pm\ell^i$、$\pm\ell^j$ となる三つ組が無い）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。分解する素数では、正規形を使わず、カッツの評価を使う（$F(p) = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
 \item \textbf{$2F(p)\log p$ になる所。}試験の形式との内積 $|\langle\Xi, \varphi\rangle|_p$ を、鋭さで下から抑え（\lean{mainPairTestCoefficient_spec}）、$\iota$ と $\iota \circ$（複素共役）の、二つの試験の形式で、$1/\|\varphi\|^2$ を抑える（\lean{norm_padic_testFormReciprocal_le}）。ここで、$F(p)$ が二回入る。主な組は $k/2$ 個で、$L$ 値の比の二乗で $k$ 倍。持ち上げ一本の式（\lean{liftReciprocalLocalLogBound}）の中の $k\cdot2F(p)\log p$ が、これである。
 \item \textbf{無限素点の側は、鋭さでなく、正確な値。}ラリスの内積公式で、ノルムの二乗を書くと、$\sum_\tau s_\infty(c(\tau) - z)$ が、等式で出る（\lean{log_norm_map_norm_sq_normalizedPairLift_sub_eq}）。単調性で、$\sum_\tau s_\infty(w(\tau))$ に下げる（ここだけが不等式）。\lean{chainReciprocalArchLogBound} の中の $-k\sum_\tau s_\infty(w(\tau))$ が、これである。
 \item \textbf{次数のずれの損は、$t$ に移す。}次数は、外から与えられる数（主な組の行の長さ $c(\tau) - z$）で、重さ $w(\tau)$ から、$x^{42}$ 以内にある。次数 $l$ と重さ $w$ の差は、$t$ の中の、連続する整数の積（$l$ の手前の $\lceil 6b/k\rceil$ 個。$p \le k$ で、付値が足りる）で吸収し、$t$ で割る。$p$ 進の損は消え、代わりに、無限素点で $|\sigma(t)| \le \exp(fmb/k)$ を払う。これが、下界の側の損 $\tfrac{fm}{k}b$ である。
@@ -1740,72 +1840,16 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \end{center}
 \textbf{向きは、逆である。}上界の側は、「jet の付値 $\ge$（$s_p$ の項）$-$ 損」。下界の側は、「ある jet の係数の付値 $\le F(p)$ $+$ 損」。同じ主項を持つ、二つの不等式なので、短い行の分が消える。同じ対象だから自動的に、ではない。
 
-\textbf{分かっていないこと。}小行列式の展開の等式の、文献。$u(-1)\tau$ と、複素共役の関係の、正確な言い方（合同式の主張からの読みである）。
 \end{interpretation}
 
-\textbf{どの持ち上げで、この原理を使うか}（持ち上げの一覧は \ref{sec:lifts-overview}）。
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
-\toprule
-持ち上げ & 図形の行 & jet で測るもの \\
-\midrule
-上の列 $X_j \to X_{j+1}$ & 長い行（長さ $a$。$\Phi_a$ の素点）と、短い行（長さ $w(\tau)$） & 大きさ（定理 A(a)。部品 2、定理~\ref{sub:thm:onekernel}）と、割り切れ方（定理 A(b)。\ref{sec:Ab-onestep}）。上からの評価 \\[3pt]
-階数 $1$ からの持ち上げ $U(1) \to U(2z)$ & 素点 $\tau$ ごとに一行（長さ $c(\tau) - z$） & ノルムの下界と、割り切れ方の上限。鋭さ（\ref{sec:C-step6}）。$\mathrm{main}$ が、ここから出る \\[3pt]
-下の列、補助の $u_j$ & — & jet では、直接は測らない。内積公式で $L$ 値に書き直し、上の行の持ち上げに戻してから、測る（\ref{sec:C-flow}） \\
-\bottomrule
-\end{tabular}
-\end{center}
-運ぶ形式の持ち上げで、jet をどう使うかは、読んでいない。
-
-\textbf{素数の分布との結びつき}（解釈~\ref{int:MI-why}）。知りたいのは、素数の和 $s_{\mathrm{fin}}$ の、平均からのズレである。$s_{\mathrm{fin}}$ は、jet の割り切れ方としてしか出てこない。だから、jet が成分に出る対象（持ち上げた形式）を作り、割り切れ方を、大きさと一緒に測って、積公式で比べる。\textbf{行の長さと、重さの選び方が、どの類の素数を、どの長さまで数えた和が出るかを決める}：長い行 $a$ が、$1 \bmod q_0$ の類を $x$ まで、短い行 $w$ が、ほかの類を $x_1$ まで（解釈~\ref{int:MI-excess}）。重さの図形の設計（定義~\ref{def:forms}）は、この原理を通して、素数の和の形の設計になっている。
-
-\begin{interpretation}[定値の群では、形式が、有限個の値で決まる：代数的保型形式]\label{int:definite-groups}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}出どころ：質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）。数学の部分は、標準の事実（Gross 1999「Algebraic modular forms」、Borel–Harish-Chandra）。主張と注釈による：Lean との対応（質問役が読んだ定義と注釈）。}}
-
-\textbf{設定。}$G = U(V)$、$V$ は、CM 体 $E$ の上の、正定値のエルミート空間。すると、$G(\mathbb{R}) = \prod_\tau U(n)$ は、コンパクトである。保型形式は、$G(\mathbb{Q})\backslash G(\mathbb{A})$ の上の関数で、右から、レベル $K_f$（有限アデールの、開コンパクト部分群）で不変、$G(\mathbb{R})$ について、決まった型（有限次元の表現 $W$）を持つもの。
-
-\textbf{コンパクトであることから、出ること。}
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item $G(\mathbb{R})$ がコンパクトなので、$G(\mathbb{Q})$ は、$G(\mathbb{A}_f)$ の中で離散。だから、$\Gamma_i = G(\mathbb{Q}) \cap g_iK_fg_i^{-1}$ は、有限群。
-\item 両側剰余類 $G(\mathbb{Q})\backslash G(\mathbb{A}_f)/K_f$ は、有限集合（類数の有限性）。格子の言葉では、同じ種に属する格子の、類の数である。
-\item だから、形式は、代表 $g_1, \dots, g_h$ での値 $f(g_i) \in W^{\Gamma_i}$ で決まる。空間は、有限次元で、解析的な条件（正則性、増大度）は、一切、要らない。
-\end{enumerate}
-
-\textbf{代数的保型形式}（Gross）。$f : G(\mathbb{A}_f)/K_f \to W$、$f(\gamma g) = \gamma\cdot f(g)$（$\gamma \in G(\mathbb{Q})$）。$W$ は、代数的な表現（ヤング図形で決まる、ワイル加群）なので、有理構造と、整な構造が、自然に在る：値が、$W$ の格子に入れば、整。大きさは、有限個の値の、共役のノルムの上限で、測れる。
-
-\textbf{定値でない群との違い。}$G(\mathbb{R})$ がコンパクトでないと、$G(\mathbb{Q})\backslash G(\mathbb{A})/K_f$ は、局所対称空間の、有限個の和（無限集合）で、形式は、解析的な関数（離散系列の型、増大度）である。整数性も、大きさも、直接は、扱えない。
-
-\textbf{この証明での使われ方。}
+\begin{interpretation}[この節を書いて分かったこと]
 \begin{itemize}[leftmargin=*,nosep]
-\item 源 $X_0$、上の列 $X_j$、行き先 $Y_m$、補助の $V_j$、階数 $1$ の持ち上げの行き先 $U(2z)$、もう一つの格子 $\tilde{Y}$ の端は、すべて、定値である。そこで、整数性と、大きさを測る。
-\item 上限ノルム（有限個の値の、最大）と、二乗和のノルムの切り替えに、類の数が入る（長さの定理の、定数 $K_{\mathrm{cl}}$）。
-\item 定値の群への、テータ持ち上げの、点 $g_i$ での値は、有限のテータ和で、重さの成分を取ると、CM 点での jet になる（次の解釈）。だから、定値の側では、大きさも、割り切れ方も、jet で測れる。
-\item \textbf{作用素のノルム（比）を、絶対的な大きさにする所}：jet の行列の評価は、入力と出力の、比しか与えない。源の空間（定値の $X_0$ の上の形式）で、整で、上限ノルムが有界な形式が、空間を張る（定理~\ref{thm:span}）ことを使って、「短い入力の像は、短い」にする。入力を整に取るので、同じベクトルの割り切れ方を、指数の定理で測れる。
-\end{itemize}
-\end{interpretation}
-
-\begin{interpretation}[テータ持ち上げの定義から、テータ関数が出てくるまで]\label{int:lift-to-theta}
-\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}出どころ：質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。主張と注釈による：Lean の定義と説明文（\textsf{ThetaLift/Weil}、\textsf{CompactLift/DefiniteThetaLift}、\textsf{ThetaFunction/Weil}、\textsf{JetNormalForm}、\textsf{TightFrames}、\textsf{VacuumData}）。証明は読んでいない、とのこと。定値の群についての部分は、標準の事実（Gross 1999、Borel–Harish-Chandra）。}}
-\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
-\item \textbf{ヴェイユ表現と、テータ核。}CM 体 $E$ の上のエルミート空間 $S$、$T$ について、$U(S)(\mathbb{A}) \times U(T)(\mathbb{A})$ が、$\mathrm{Hom}(S, T)$ の上のシュワルツ関数に、ヴェイユ表現 $\omega$ で働く（分裂の指標を、二つ選ぶ）。テータ汎関数 $\theta$ は、有理点についての和。持ち上げは $y \mapsto \bigl(h \mapsto \int_{[U(S)]}\theta(\omega(g, h)\phi)\,y(g)\,dg\bigr)$。$\phi$ が、データ（シュワルツ関数）である。
-\item \textbf{データ $\phi = \phi_\infty \otimes \phi_f$。}$\phi_\infty$ は、同時調和多項式 $\times$ ガウス関数で、型を決める（定値ならヤング図形。定値でなければ、離散系列のパラメータ）。同時調和多項式は、入れ子になった小行列式の冪の積である（コンパクトな双対対の、最高ウェイトの対応。Kashiwara–Vergne, Invent.\ Math.\ 44 (1978)。Lean も引いている）。$\phi_f$ は、レベルの素点の外では\textbf{真空}（ハイゼンベルク表現の、基底状態に当たる関数。格子の特性関数）、レベルの素点では指示関数、上の列では、真空の平行移動 $T(x)\phi^\circ$ の一次結合。ひねりは、分裂の指標に $\vartheta^{j+1}$ を掛け、有限素点のデータとレベルに、$Q$ の素点を加える。
-\item \textbf{定値なら、積分は、有限和。}定値の群では、実点の群がコンパクトなので、有理点の群は離散で、両側剰余類は有限個。形式は、類の代表での値（代数的な表現の元）で決まり、有理構造と、整な構造が、自然に在る（代数的保型形式）。持ち上げは $(\Theta y)(h) = \sum_c\tfrac{1}{\#\Gamma_c}\theta(\omega(g_c, h)\phi)\,y(g_c)$ で、類の組ごとの、小さい行列を掛けることになる。定値でない群では、形式は、解析的な関数で、整性も、大きさも、直接は扱えない。
-\item \textbf{行列の成分が、テータ関数のテイラー係数。}$\theta(\omega(g_c, h)\phi)$ は、正定値のエルミート格子の上の和 $\sum_xP(x)e^{-\pi\langle x, x\rangle}$ である。\textbf{重さの成分を取り出すことは、その重さの多項式 $P$ を、和に入れることで、テータ関数の側では、その多項式の微分を、$0$ で当てることになる}（フォック模型と、古典的なテータ関数の対応）。長さ $\ell$ の行が、$\ell$ 階の微分に当たるのは、このためである。
-\item \textbf{CM 曲線の、一変数のテータ関数の積へ。}\textbf{タイトな枠}（$E$ の元 $w_i$ と重複度 $m_i$ で、$\sum_im_i\,\sigma(w_i)\overline{\tau(w_i)} = M\,\delta_{\sigma\tau}$ となるもの。正規直交基底のように、単位の分解を与えるが、本数は、次元より多くてよく、その代わり、成分を整に取れる）を使うと、$\|z\|^2 = \sum_jm_j|u_j^\dagger z|^2$ なので、ガウス関数が、一変数のガウス関数の積に分かれ、多変数のテータ関数が、CM 楕円曲線の、一変数のテータ関数 $\theta(u_j^\dagger z)^{m_j}$ の積（$\times$ 整な級数）になる。$E = K(\zeta_{q_1})$ が円分的なので、$1$ の冪根の冪を並べると、指標の直交性から、タイトな枠ができる。「$0$ でのテイラー級数」の $0$ は、この CM 楕円曲線の原点で、周期 $\Omega$（チョウラ・セルバーグ）で、変数を正規化する。
-\item \textbf{jet を測る。}曲線一つ（一変数）の理論は、既知である（Lubin–Tate の形式群、Katz、Bannai–Kobayashi、Shimura、Chowla–Selberg）。この証明の組み立ては、タイトな枠で、多変数を一変数の積にし、フロベニウスの合同で、素点どうしを結ぶ所（正規形の $\Gamma_e$。解釈~\ref{int:sfin-birth}）にある。タイトな枠は、$p$ 進の整性を保つために、$p$ によって選ぶ。
-\end{enumerate}
-\textbf{測られる形式を作るデータは、素点ごとに変えない。}短いベクトルを作る持ち上げのデータは、一つのアデール的な関数で、同じ形式を、無限素点（大きさ）でも、$p$ 進（割り切れ方）でも測る。素点ごとに変えるのは、測るための道具（タイトな枠、正規形、鋭さの試験の形式）と、体積の側のひねり $\xi_\iota$ である。
-\end{interpretation}
-
-\textbf{この節を書いて分かったこと、確かでないこと。}
-\begin{itemize}[leftmargin=*,nosep]
-\item 「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由は、上の解釈~\ref{int:lift-to-theta} の (4)(5) に書いた（Lean の定義と説明文による。証明は読んでいない）。
+\item 「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由は、上の解釈~\ref{int:lift-to-theta} の (4)(5) に書いた。
 \item 割り切れ方の評価から $s_{\mathrm{fin}}$ の式までの勘定は、解釈~\ref{int:sfin-birth} に書いた。
 \end{itemize}
+\end{interpretation}
 
 \subsection{jet の評価：持ち上げ一本の、大きさと割り切れ方}\label{sec:jet}
-
-\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{この節の確かさ。}出口の主張と、それを述べるのに要る定義だけを書く。主張は、Lean と照らした。証明は、読んでいない（コードの調査の報告で、筋だけ知っている）。}}
 
 二つのサブゴール（定理~\ref{sub:thm:goalA}、\ref{thm:gaugechain}）に渡す「一段の評価」の出どころである。持ち上げ一本の核の行列が、ベクトルの大きさを何倍にするかを、無限素点（共役のノルム）と、有限素点（$p$ 進のゲージ）で評価する。Lean では、上の列の空間 $X_j$ に限らず、標準の定値の空間の対について述べてある。
 
@@ -1859,7 +1903,9 @@ $C_P$ は、パラメータだけで決まる定数、$\Omega$ は、定義~\ref
 \]
 $\mathrm{B}(\kappa, n')$ は、高さ $n'$ 未満の列の箱の数、$\gamma_p$ は箱一つあたりの利得（\lean{gammaPrime}。$\tfrac{1}{p - 1}$ から、$\varpi_p$ の付値を引いたもの）、$v_p$ は定義~\ref{def:primenumbers} (1) のもの。$I_p^{\circ}$ は、相手の指数の集合（\lean{partnerExponents}）：$p = d$ ならすべての $e \ge 0$、$\chi_K(p) = -1$ なら奇数の $e$、ほかは空。
 \end{definition}
-\textbf{「箱の利得 $-$ 控除」の形である}（定義の本文と注釈を読んだ）。一つめの項は、箱一つごとの利得。二つめは、素点 $\tau$ と相手 $\tau^{(e)}$ の、列と箱の重なりの分の控除（\lean{columnBoxOverlapBound}、\lean{deductionAt}）。
+\begin{interpretation}[割り切れ方の予想の値は、「箱の利得 $-$ 控除」の形である]
+一つめの項は、箱一つごとの利得。二つめは、素点 $\tau$ と相手 $\tau^{(e)}$ の、列と箱の重なりの分の控除（\lean{columnBoxOverlapBound}、\lean{deductionAt}）。
+\end{interpretation}
 
 \begin{theorem}[割り切れ方：標準のデータは、ゲージを高々これだけ増やす]\label{thm:jetdiv}
 \leanhead{\lean{mem_raises_of_standardData}、\lean{mem_raises_predictedDivisibility_factorialLoss}、\lean{directionJetFactorialLoss}}{AutomorphicTheory/ThetaLift/Kernels/SchurJetGauge.lean:134、AutomorphicTheory/ThetaLift/Kernels/SchurJetGauge.lean:173、AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/MinorDirectionJets.lean:51}
@@ -1879,12 +1925,23 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \begin{interpretation}[二つの定理の対応と、使われ方]\label{int:jet}
 どちらも、「平行移動したデータの核の行列 $J_c(\omega(g, h)\phi)$ が、ベクトルの大きさを何倍にするか」の評価である。データの条件は、大きさの側が「係数の絶対値の和が、すべての共役で $B$ 以下」、割り切れ方の側が「係数が $p$ 進で整」。倍率の主な項は、大きさの側が、行の長さ $\ell$ ごとの $\tfrac12(\log\ell! + \ell\log(|\sigma(c)|^2/\Omega))$、割り切れ方の側が、列の数から決まる $\mathrm{D}_p$ である。
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{定理 A(a)}（当てはめの数は、調査の報告による）\textbf{。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
+\item \textbf{定理 A(a)。}$j$ 番目の持ち上げでは $c = \pi_M$ の類で $|\sigma(c)|^2 = M$、$B = 1$、$L = a + 1$。主な項が $\tfrac12\sum_{\tau,i}s_\infty(\ell_{\tau,i}) = S_j/2$（定義~\ref{def:diagramsize}）になり、残りが $x^{50}$ に入る。これが部品 2（定理~\ref{sub:thm:onekernel}）である（項ごとの出どころは \ref{sec:blockview}）。
 \item \textbf{定理 A(b)。}(1) は、$p \nmid Nd\,q_\psi$ の場合（定理~\ref{thm:generic}）と、$p = p_N$ の枝で使う。(2) は、小さい非分裂の素数で使う：一段の割り切れ方の指数（定義~\ref{def:divbound}）は、$D_{p,j}(\emptyset) = \mathrm{D}_p(\kappa, n_{j+1}) - (\sum_{h < n_{j+1}}h)\,f\,n_{j+1}(\lfloor\log_p\mathrm{B}(\kappa)\rfloor + 1)$ である（引く項は、階乗の損。丸めると $f\,n_{j+1}^3(1 + \log_p\max(\mathrm{B}(\kappa), 1))$ 以下）。一般の $S$ では、$S$ の素点の高さ $1$ の列を除いた $\kappa$ についての $\mathrm{D}_p$ に、除いた箱の数 $\times\,\gamma_p$ を足す（$\gamma_p = v_p\sum_{e \in I_p}p^{-e}$）。その場合の評価（印の付いた素点を除く版）もあるが、ここには書かない。
-\item \textbf{仕組み}（調査の報告による）。大きさ：核の行列の成分を、多項式とテータ関数の、ガウスの重みでの積分に書き、共役なテータ関数の値を、格子によらない定数で抑える。割り切れ方：正規形の $\exp$ の因子を、変数の一次の置き換えで整にし、変数ごとのルジャンドルの評価で、箱一つにつき $\gamma_p = \tfrac{1}{p-1} - \rho_p$ を得る。置き換えの費用（控除）は、合同式を、元の素点の側（費用 $1/p^e$）と、相手の素点の側（費用 $1$）の、安い方に課すので、$\mathrm{D}_p$ の中の $\min$ になる（詳しくは、解釈~\ref{int:sfin-birth}）。
+\item \textbf{仕組み}は、\ref{sec:lift-jet} の解釈~\ref{int:jet-measures}（大きさと、割り切れ方の、それぞれ）と、解釈~\ref{int:sfin-birth}（割り切れ方の段ごと。置き換えの費用が、合同式を安い側に課すので $\mathrm{D}_p$ の中の $\min$ になること）。
 \end{itemize}
 
-\textbf{割り切れ方の土台：テータ積の正規形。}定理~\ref{thm:jetdiv} は、分解しない素数 $p$ での、テータ関数の積の\textbf{正規形}に頼る：$F(\varpi z) = W\cdot\exp\bigl(c_\varpi\sum_{e \in S}\sum_j\lambda_{ej}\Gamma_e^{p^j}\bigr)$（$W$ は整な冪級数、$\Gamma_e = \sum z_{\tau,i}^{p^e}z_{\tau',i}$ は、素点 $\tau$ と相手 $\tau'$ の結合。Lean の \lean{HasNormalForm}、\lean{hasNormalForm_atRoot}）。CM 楕円曲線の形式群の、フロベニウスの合同から出る、有限素点だけの主張で、大きさの側（定理~\ref{thm:jetsize}）は使わない。Lean では \textsf{AutomorphicTheory/ThetaFunction/FormalGroup}（5 ファイル）にあり、jet の割り切れ方へは \lean{hasNormalForm_jetSeries_atRoot}（\textsf{AutomorphicTheory/ThetaFunction/Vacuum}）、\lean{norm_jet_minorProd_le_of_charges}、\lean{norm_schurJet_jetSeries_le_of_charges}（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility}、\textsf{Vacuum}）を通って入る。この文書では、主張も証明も書いていない（古い版の「⓪ 正規形」の節にある）。
+\textbf{割り切れ方の土台は、テータ積の正規形である}（解釈~\ref{int:sfin-birth} の (1)。Lean の場所も、そこに書いた）。
+\end{interpretation}
+
+\begin{interpretation}[この章の、確かでない所]\label{int:MI-ch4-uncertain}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{推測のもの。}指標を、全体で一つの等比の形にそろえてある、ということ（\ref{sec:lifts-data} の解釈「なぜ、その入力に決めるか」の (4)）。
+\item \textbf{運ぶ形式。}$I_m^-$ の階数は、確かめていない（\ref{sec:lifts-overview} の表）。運ぶ形式の持ち上げで、jet をどう使うかは、読んでいない。
+\item \textbf{$s_{\mathrm{fin}}$ が生まれる場所}（解釈~\ref{int:sfin-birth}）で、分かっていないこと：小行列式の展開の等式の、文献。$u(-1)\tau$ と、複素共役の関係の、正確な言い方（合同式の主張からの読みである）。$2$ の意味を、直接述べた注釈は、見つかっていない（$2$ の出どころは、証明を読んだ調査による読み）。
+\item \textbf{「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由}（解釈~\ref{int:lift-to-theta} の (4)(5)）は、Lean の定義と説明文による。証明は読んでいない。
+\item \textbf{jet の評価の証明}（定理~\ref{thm:jetsize}、\ref{thm:jetdiv}）は、読んでいない。
+\item \textbf{書いていないもの}：積公式（\ref{sec:C-lattice}）、ラリスの内積公式、素数の和の等式、jet の鋭さ、データの存在は、まだ、独立した節が無い。テータ積の正規形の主張と証明（古い版の「⓪ 正規形」の節にある）。割り切れ方の評価の、印の付いた素点を除く版。
+\end{itemize}
 \end{interpretation}
 
 

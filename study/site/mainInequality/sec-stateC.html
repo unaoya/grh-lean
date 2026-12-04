@@ -8,7 +8,7 @@
 <h2 id="sec:stateC"><span class="secno" data-lv="1">9.15</span> 今の Lean の形：定理 C</h2>
 <p><span class="anchor"></span></p>
 <p>今の Lean では、仮定 (H1)、(H2)、(H3)、(H6) と、積公式での組み立てが、一つの定理（定理 C）に入っている。定理 C は、族 <span class="math inline">\(y\)</span> と、その共体積・指数（(H4<span class="math inline">\(&#39;\)</span>)、(H5<span class="math inline">\(&#39;\)</span>) の結論の写し）を仮定に取り、<span class="math inline">\(\mathrm{main}\)</span> の下界を結論にする。これを、族を取らない体積の下界と、主不等式の側の組み立てに分けるのが、候補 145 である（解釈 <a class="ref" href="sec-F-what.html#int:MI-product-plan">9.1.2</a>）。</p>
-<h3 id="zztok3091zz-記号"><span class="secno" data-lv="2">9.15.1</span> 記号</h3>
+<h3 id="zztok3149zz-記号"><span class="secno" data-lv="2">9.15.1</span> 記号</h3>
 <p><span class="anchor" id="sec:C-notation"></span></p>
 <p><a class="ref" href="part-stage.html#part:stage">2</a>、<a class="ref" href="part-A.html#part:A">6</a> の記号を、そのまま使う。この節で要るものだけ、並べる。</p>
 <div class="center">
@@ -63,7 +63,7 @@
 </tbody>
 </table></div>
 </div>
-<h3 id="zztok3096zz-共体積と指数"><span class="secno" data-lv="2">9.15.2</span> 共体積と、指数</h3>
+<h3 id="zztok3154zz-共体積と指数"><span class="secno" data-lv="2">9.15.2</span> 共体積と、指数</h3>
 <p><span class="anchor" id="sec:C-defs"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">NumberTheory/ProductFormula/TwistedLattice/Covolume.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/TargetLattice.lean"><span class="src">New/ThetaLift/LowerRow/TargetLattice.lean</span></a>、<span class="src">NumberTheory/ProductFormula/CoordinateMinors.lean</span>。</p>
 <div class="env def" data-num="9.15.1" id="def:C-covolume"><p class="env-head"><span class="env-name">定義 9.15.1</span><span class="env-title">（共役のグラム行列、共体積）</span></p>
@@ -77,7 +77,7 @@
 <p><span class="math inline">\(p\)</span> を素数、<span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、<span class="math inline">\(\psi \in \mathrm{Tw}^{(m)}\)</span> とする。<span class="math inline">\(\mathcal{A}(Y_m)_\psi\)</span> を <span class="math inline">\(\Theta_\psi\)</span> の行き先の空間、<span class="math inline">\(\Lambda_{\psi,\iota}\)</span> を、その中の、<span class="math inline">\(\iota\)</span> で整な形式の加群とする。<span class="math inline">\(J\)</span> を有限集合、<span class="math inline">\(c = (c_j)_{j \in J} : \mathcal{A}(Y_m)_\psi \to \mathbb{C}^J\)</span> を線形写像、<span class="math inline">\(y = (y_i)_{i \le n}\)</span> を <span class="math inline">\(\mathcal{T}\)</span> の元の族とする。 <span class="math display">\[\Lambda_\iota(c) = \{\eta : |\iota(c_j(\eta))|_p \le 1\ (\forall\,j)\},\qquad
   N_{\iota,\psi}(c; y) \;=\; \max_{e : \{1,\dots,n\} \to J}\Bigl|\iota\Bigl(\det\bigl(c_{e(k)}(\Theta_\psi y_i)\bigr)_{i,k \le n}\Bigr)\Bigr|_p .\]</span></p>
 </div>
-<h3 id="zztok3116zz-定理-c"><span class="secno" data-lv="2">9.15.3</span> 定理 C</h3>
+<h3 id="zztok3174zz-定理-c"><span class="secno" data-lv="2">9.15.3</span> 定理 C</h3>
 <p><span class="anchor" id="sec:C-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/RegularFamilyBudget.lean"><span class="src">New/Setting/Sizes/RegularFamilyBudget.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/MainPairReciprocal.lean"><span class="src">New/LowerBound/HeckeValues/MainPairReciprocal.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/SingleLiftVolumeReciprocal.lean"><span class="src">New/LowerBound/SingleLiftVolumeReciprocal.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeReciprocal.lean"><span class="src">New/LowerBound/ChainVolumeReciprocal.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryFormSpanning.lean"><span class="src">New/LowerBound/AuxiliaryFormSpanning.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean"><span class="src">New/MainInequality/Application/VolumeProductFormula.lean</span></a>。</p>
 <div class="env def" data-num="9.15.3" id="def:C-errors"><p class="env-head"><span class="env-name">定義 9.15.3</span><span class="env-title">（誤差の量）</span></p>
@@ -112,7 +112,7 @@
 <li><p>主不等式の証明は、<span class="math inline">\(c\)</span> を定理 A(a) から、<span class="math inline">\(e_p\)</span> を定理 A(b) から作り、<span class="math inline">\(S = \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}\)</span> として、この定理に渡す。</p></li>
 </ul>
 </div>
-<h3 id="zztok3142zz-定理-c-の組み立て"><span class="secno" data-lv="2">9.15.4</span> 定理 C の組み立て</h3>
+<h3 id="zztok3200zz-定理-c-の組み立て"><span class="secno" data-lv="2">9.15.4</span> 定理 C の組み立て</h3>
 <p><span class="anchor" id="sec:C-assembly"></span></p>
 <p>定理 C の証明は、<strong>一つの数 <span class="math inline">\(W\)</span> を作り、その大きさを、すべての素点で上から抑えて、積公式に入れる</strong>（Lean の証明の本文を読んだ。印 <code>snap-20261203-1</code> の形）。<span class="math inline">\(y_1, \dots, y_n\)</span>、<span class="math inline">\(c\)</span>、<span class="math inline">\(\delta\)</span>、<span class="math inline">\((e_p)\)</span>、<span class="math inline">\(S\)</span> は、定理の仮定のもの。</p>
 <ol class="ol-plain">
@@ -125,10 +125,10 @@
 <li><p><strong>一つの数 <span class="math inline">\(W\)</span>。</strong><span class="math inline">\(v = (y_1, \dots, y_n, z_1, \dots, z_{n&#39;})\)</span>、<span class="math inline">\(w = \det\bigl(\langle\Theta_1v_i, \Theta_1v_k\rangle\bigr)\)</span> として <span class="math display">\[W \;=\; F(1)\cdot w .\]</span> <span class="math inline">\(\Theta_1\)</span> は単射（補題 <a class="ref" href="sec-C-chain.html#lem:C-inj">9.5.5</a>）なので <span class="math inline">\(W \ne 0\)</span>。<span class="math inline">\(W\)</span> は、<span class="math inline">\(\iota\)</span> にも、ひねりの族にもよらない。</p>
 <ul>
 <li><p>無限素点：仮定の共体積と、補助の形式が短いことと、4 から、<span class="math inline">\(|\sigma(W)| \le \exp\bigl(c + n&#39;\,b_{\mathrm{aux}} + A\bigr)\)</span>。</p></li>
-<li><p><span class="math inline">\(\iota\)</span>：仮定の指数（<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\bar\iota\)</span>）と、3、5、6 を、補題 <a class="ref" href="sec-MI-application.html#lem:C-product">3.2.2</a> に渡して、<span class="math inline">\(|\iota(W)|_p \le \exp\bigl(2e_p\log p + 2n&#39;m^2t\,\rho_p + L_p\bigr)\)</span>。</p></li>
+<li><p><span class="math inline">\(\iota\)</span>：仮定の指数（<span class="math inline">\(\iota\)</span> と <span class="math inline">\(\bar\iota\)</span>）と、3、5、6 を、補題 <a class="ref" href="sec-C-lattice.html#lem:C-product">3.2.2</a> に渡して、<span class="math inline">\(|\iota(W)|_p \le \exp\bigl(2e_p\log p + 2n&#39;m^2t\,\rho_p + L_p\bigr)\)</span>。</p></li>
 </ul></li>
 <li><p><strong>素数についての和</strong>（ここで一度だけ）。素数のすべての有限集合 <span class="math inline">\(U\)</span> について <span class="math display">\[A + \sum_{p \in U}L_p \;\le\; d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr),\qquad \sum_{p \in U}2\,m^2\,t\,\rho_p \;\le\; b_\gamma .\]</span> 左の不等式は、補題 <a class="ref" href="sec-C-goodtwists.html#lem:C-sums">10.1.10</a> の三つの和を <span class="math inline">\(R \le x_1\)</span>、<span class="math inline">\(\Pi \le \mathcal{B}\)</span>、<span class="math inline">\(\Pi + \log h_1 \le \mathcal{B}\)</span> と丸め、<span class="math inline">\(\sum_{p \in U}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumBounds.lean#L103"><code>sum_localPrimeSumTotal_mul_log_le</code></a>）を使って、<span class="math inline">\(A\)</span> と合わせたものである（定理 C のファイルの中の、名前の無い補題）。<span class="math inline">\(S \subseteq U\)</span> なら、仮定から <span class="math inline">\(\sum_{p \in U}e_p\log p \le \delta\)</span>。</p></li>
-<li><p><strong>積公式</strong>（補題 <a class="ref" href="sec-MI-application.html#lem:C-rational">3.2.3</a>）。<span class="math inline">\(0\)</span> でない数 <span class="math inline">\(W\)</span> に、7 と 8 を渡して <span class="math display">\[0 \;\le\; c + 2\delta + n&#39;\bigl(b_{\mathrm{aux}} + b_\gamma\bigr) + d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .\]</span> 移項すると、定理の不等式になる。</p></li>
+<li><p><strong>積公式</strong>（補題 <a class="ref" href="sec-C-lattice.html#lem:C-rational">3.2.3</a>）。<span class="math inline">\(0\)</span> でない数 <span class="math inline">\(W\)</span> に、7 と 8 を渡して <span class="math display">\[0 \;\le\; c + 2\delta + n&#39;\bigl(b_{\mathrm{aux}} + b_\gamma\bigr) + d\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .\]</span> 移項すると、定理の不等式になる。</p></li>
 </ol>
 <p>大域の議論は、9 の積公式の一か所である。素数についての和は、8 で一度だけ取る。定理 C の中の丸めは、8 の <span class="math inline">\(R \le x_1\)</span>、<span class="math inline">\(\Pi \le \mathcal{B}\)</span>、<span class="math inline">\(\Pi + \log h_1 \le \mathcal{B}\)</span> の三つで、<span class="math inline">\(A\)</span> と <span class="math inline">\(L_p\)</span> は、出口の数、そのままである。</p>
 <p>乗数は、式で定めた関数 <span class="math inline">\(F\)</span> の値 <span class="math inline">\(F(1)\)</span> として名指しされ（主張と、定理 C の証明を読んだ）、主張は、等式（3）、無限素点の評価（4）、一つの <span class="math inline">\(\iota\)</span> とひねりでの評価（5）の三つに分かれている。以前の述語との対応は、<a class="ref" href="sec-history.html#sec:history">A.1</a>。</p>

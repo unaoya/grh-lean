@@ -8,12 +8,12 @@
 <h2 id="sec:MI-m"><span class="secno" data-lv="1">5.3</span> <span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</h2>
 <p><span class="anchor"></span></p>
 <p>全体像に関わる話を、一つの節にまとめる：主不等式の中で、評価の強さを決めるのは <span class="math inline">\(m\)</span> だけであること。<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> より大きく取れないのは、どこで効いているか。そして、<span class="math inline">\(m\)</span> は、持ち上げの回数である前に、空間の形（階数と符号）を決めている数であること。</p>
-<h3 id="zztok1045zz-m-を-sqrtx-に近く取りたい"><span class="secno" data-lv="2">5.3.1</span> <span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> に近く取りたい</h3>
+<h3 id="zztok1103zz-m-を-sqrtx-に近く取りたい"><span class="secno" data-lv="2">5.3.1</span> <span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> に近く取りたい</h3>
 <p><span class="anchor" id="sec:MI-m-want"></span></p>
 <div class="env ex" data-num="5.3.1" id="int:MI-m-want"><p class="env-head"><span class="env-name">解釈 5.3.1</span><span class="env-title">（主不等式の四つの数と、<span class="math inline">\(m\)</span>）</span></p>
 <p> 評価の強さを決めるのは <span class="math inline">\(m\)</span> だけである（解釈 <a class="ref" href="sec-MI-to-primes.html#int:MI-four">1.7.4</a>）。欲しい <span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span> のために、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取りたい（データの条件は <span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>。著者の言葉は <a class="ref" href="sec-design-origin.html#sec:design-origin">B.1</a>）。それより大きく取れない理由は、誤差の釣り合いである。この節は、まず、<span class="math inline">\(m\)</span> が空間の形のどこに入っているかを確かめ（<a class="ref" href="#sec:MI-m-three">5.3.2</a>）、次に、得と損の釣り合いを述べる（<a class="ref" href="#sec:MI-m-deeper">5.3.3</a>）。最後に、まとめる（解釈 <a class="ref" href="#int:MI-m-summary">5.3.11</a>）。</p>
 </div>
-<h3 id="zztok1053zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">5.3.2</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
+<h3 id="zztok1111zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">5.3.2</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
 <p><span class="anchor" id="sec:MI-m-three"></span></p>
 <p>図式で言うと、横が二本（上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>、下の列 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span>）、縦が一本（ポアンカレ写像 <span class="math inline">\(\mathcal{A}(X_0) \to \mathcal{A}(Y_0)\)</span>）である。</p>
 <div class="env ex" data-num="5.3.2" id="int:MI-m-vertical"><p class="env-head"><span class="env-name">解釈 5.3.2</span><span class="env-title">（縦：ポアンカレ写像）</span></p>
@@ -55,7 +55,7 @@
 <p><strong><span class="math inline">\(m\)</span> の二つの顔。</strong>推測： <span class="math display">\[m \;=\; \text{中心の個数} \;=\; \text{弦の長さ} + 1 \;=\; \text{持ち上げの本数} .\]</span> 「<span class="math inline">\(Y_0\)</span> の負の方向が <span class="math inline">\(m/2\)</span> 個」は、その結果で、独立に決めたものではない。解釈 <a class="ref" href="part-stage.html#int:MI-m-signs">2.0.4</a> の「<span class="math inline">\(X_0\)</span> を、どれだけ大きい <span class="math inline">\(Y_0\)</span> に入れるか」は、同じことを、<span class="math inline">\(Y_0\)</span> の側から言ったものである。</p>
 <p><strong><span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1,\ m - j)\)</span>。</strong>「中心 <span class="math inline">\(-w_j\)</span> 一つだけを入れる前」の符号である：番号 <span class="math inline">\(k + j - 1\)</span> より前の成分は、<span class="math inline">\(-w_j\)</span> より上、後の成分は、下にある（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridCentres.lean#L55"><code>halfGap_le_targetParameter_add_liftWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridCentres.lean#L76"><code>targetParameter_add_liftWeight_le_neg_halfGap</code></a>）。その一つの中心（長さ <span class="math inline">\(t\)</span> の塊）を入れると、全部が正になるので、<span class="math inline">\(V_j\)</span>（階数 <span class="math inline">\(r + t\)</span>）は、定値である。</p>
 </div>
-<h3 id="zztok1080zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">5.3.3</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
+<h3 id="zztok1138zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">5.3.3</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
 <p><span class="anchor" id="sec:MI-m-deeper"></span></p>
 <div class="env ex" data-num="5.3.6" id="int:MI-m-balance"><p class="env-head"><span class="env-name">解釈 5.3.6</span><span class="env-title">（<span class="math inline">\(m \approx \sqrt{x}\)</span> は、二種類の誤差の釣り合いである）</span></p>
 <p> 「<span class="math inline">\(m^2\)</span> は <span class="math inline">\(x\)</span> を超えられない」は、壁としてではなく、<strong>二種類の誤差の、釣り合い</strong>として見ると、分かりやすい。主不等式に至る不等式は、<span class="math inline">\(\log\)</span> の冪を除いて <span class="math display">\[\underbrace{m\cdot\mathrm{rem}}_{\text{残したい量。}m \text{ 回数える}} \;\lesssim\; \underbrace{f\,a}_{\text{(甲) } m \text{ によらない誤差}} \;+\; \underbrace{f\,m^2\,b}_{\text{(乙) } m^2 \text{ に比例する誤差}}\]</span> の形をしている。</p>
@@ -153,7 +153,7 @@
 <li><p><span class="math inline">\(p_N\)</span> の損は、作り方による面がある（<span class="math inline">\(m\)</span> 本ぶんの超過を、一つの素数で払う）。素数を何個かに分けても、<span class="math inline">\(\sum\log p\)</span> は <span class="math inline">\(m\)</span> に比例するので、「組の数 <span class="math inline">\(\times\)</span> 要る <span class="math inline">\(\log\)</span>」の積は、残りそうである。</p></li>
 </ul>
 </div>
-<h3 id="zztok1111zz-まとめ"><span class="secno" data-lv="2">5.3.4</span> まとめ</h3>
+<h3 id="zztok1169zz-まとめ"><span class="secno" data-lv="2">5.3.4</span> まとめ</h3>
 <div class="env ex" data-num="5.3.11" id="int:MI-m-summary"><p class="env-head"><span class="env-name">解釈 5.3.11</span><span class="env-title">（まとめと、分かっていないこと）</span></p>
 
 <div class="center">

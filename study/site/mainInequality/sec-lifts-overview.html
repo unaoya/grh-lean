@@ -7,7 +7,6 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-tools.html">4 テータ持ち上げたち</a></div>
 <h2 id="sec:lifts-overview"><span class="secno" data-lv="1">4.1</span> テータ持ち上げの全体像：出てくる持ち上げと、その関係</h2>
 <p><span class="anchor"></span></p>
-<p class="note"><strong>確かさ。</strong>この文書の、ほかの所に書いてあることを、集めて並べたものである（空間は定義 <a class="ref" href="part-stage.html#def:MI-spaces">2.0.3</a>、<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">9.3.1</a>。持ち上げの役目は <a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a>）。この節のために、新しく Lean を読んではいない。次数と符号は、定義の式から、手で数えたもの。</p>
 <p>証明に出てくるテータ持ち上げは、下の表の五種類と、補うベクトルを作るのに使う、格子の道の持ち上げ（表の後に書く）である。どれも、CM 体 <span class="math inline">\(E\)</span> の上のエルミート空間の組についての持ち上げで、<strong>三つが主役</strong>（上の列、下の列、階数 <span class="math inline">\(1\)</span> からの持ち上げ）、<strong>二つが補助</strong>（<span class="math inline">\(W_j \to V_j\)</span>、運ぶ形式）である。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -66,19 +65,21 @@
 <p class="caption">図 2：出てくるテータ持ち上げ。上の二行が、主不等式の四角形。下の二行は、下の列の体積を測るための持ち上げで、行き先が、どれも定値である。運ぶ形式は、省いた。</p>
 <p><span class="anchor" id="fig:lifts-overview"></span></p>
 </div>
-<p><strong>相互の関係。</strong></p>
+<div class="env ex" data-num="4.1.1"><p class="env-head"><span class="env-name">解釈 4.1.1</span><span class="env-title">（持ち上げの、相互の関係）</span></p>
 <ol class="ol-arabicparen">
 <li><p><strong>二つの列は、四角形を作る</strong>（シーソー恒等式。<a class="ref" href="sec-seesaw.html#sec:seesaw">6.2</a>）。<span class="math inline">\(X_0\)</span> の上の形式を、ポアンカレ写像で下ろしてから、下の列で送ったものは、上の列で送ってから、<span class="math inline">\(Y_m\)</span> に制限したものに等しい（定数倍を除いて）。上の列で測ったベクトルが、下の列の像であることを、保証する。</p></li>
 <li><p><strong>次元の関係</strong>（定義 <a class="ref" href="part-stage.html#def:MI-spaces">2.0.3</a>）。出発点：<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1 = 1 + 2\varrho\)</span>（<span class="math inline">\(Y_0 = X_0 \oplus Ez \oplus\)</span> 双曲平面 <span class="math inline">\(\varrho\)</span> 個）。一本ごとに、上の列は <span class="math inline">\(t + 1\)</span>、下の列は <span class="math inline">\(t\)</span> だけ増えるので、<span class="math inline">\(m\)</span> 本の後は、逆転して <span class="math inline">\(\dim X_m - \dim Y_m = 1\)</span>。だから、最後は、<span class="math inline">\(X_m\)</span> から、一次元小さい <span class="math inline">\(Y_m\)</span> への制限になる。</p></li>
-<li><p><strong>符号の関係。</strong>下の列は、<span class="math inline">\(Y_0\)</span> の負の方向（<span class="math inline">\(m/2\)</span> 個）を、最初の一本で一つ、その後は二本ごとに一つ消して、<span class="math inline">\(m\)</span> 本で、定値の <span class="math inline">\(Y_m\)</span> に着く。上の列は、定値の空間だけを通る。</p></li>
-<li><p><strong><span class="math inline">\(W_j\)</span> は、<span class="math inline">\(Y_0\)</span> の、符号だけを変えた空間である。</strong>階数は、どちらも <span class="math inline">\(r\)</span>。良い形式の、ヘッケ固有値の系ごとの次元が、<span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> で同じなので、下の列の <span class="math inline">\(j\)</span> 本目を表す作用素 <span class="math inline">\(R_j\)</span> の行列式は、<span class="math inline">\(W_j\)</span> の上で計算してよい。<span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1, m - j)\)</span> は、行き先 <span class="math inline">\(V_j\)</span>（階数が <span class="math inline">\(t\)</span> 大きい）が、定値になるように取ってある。階数の差 <span class="math inline">\(t\)</span> は、下の列の一本と同じである。</p></li>
+<li><p><strong>符号の関係。</strong>下の列は、<span class="math inline">\(Y_0\)</span> の負の方向（<span class="math inline">\(m/2\)</span> 個）を、最初の一本で一つ、その後は二本ごとに一つ消して、<span class="math inline">\(m\)</span> 本で、定値の <span class="math inline">\(Y_m\)</span> に着く。上の列は、定値の空間だけを通る（符号の読みは、解釈 <a class="ref" href="part-stage.html#int:MI-m-signs">2.0.4</a>）。</p></li>
+<li><p><strong><span class="math inline">\(W_j\)</span> は、<span class="math inline">\(Y_0\)</span> の、符号だけを変えた空間である。</strong>階数は、どちらも <span class="math inline">\(r\)</span>。行き先 <span class="math inline">\(V_j\)</span> は、階数が <span class="math inline">\(t\)</span> 大きく、定値で、階数の差 <span class="math inline">\(t\)</span> は、下の列の一本と同じである。<span class="math inline">\(W_j\)</span> に取り替えてよい理由（作用素 <span class="math inline">\(R_j\)</span> の行列式が、<span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> で同じ）と、符号 <span class="math inline">\((k + j - 1, m - j)\)</span> の理由は、<a class="ref" href="sec-match-params.html#sec:match-params">5.1</a> の解釈「なぜ、<span class="math inline">\(W_j\)</span> を取るか」。</p></li>
 <li><p><strong>階数 <span class="math inline">\(1\)</span> からの持ち上げは、<span class="math inline">\(L\)</span> 値を通して、<span class="math inline">\(u_j\)</span> とつながる。</strong><span class="math inline">\(u_j\)</span> の体積は、内積公式で、<span class="math inline">\(L\)</span> 値の積になる。同じ内積公式を、<span class="math inline">\(U(1)\)</span> の上の定数関数に当てると、その <span class="math inline">\(L\)</span> 値が、<span class="math inline">\(U(1) \to U(2z)\)</span> の持ち上げのノルムになる。</p></li>
 </ol>
-<p><strong>二つの原則</strong>（<a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a>）。</p>
+</div>
+<div class="env ex" data-num="4.1.2"><p class="env-head"><span class="env-name">解釈 4.1.2</span><span class="env-title">（二つの原則（<a href="#sec:C-flow" data-reference-type="ref" data-reference="sec:C-flow">[sec:C-flow]</a>））</span></p>
 <ul>
-<li><p><strong>測れるのは、定値の群の上だけである。</strong>定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える。上の列、<span class="math inline">\(V_j\)</span>、<span class="math inline">\(U(2z)\)</span>、<span class="math inline">\(Y_m\)</span> が、定値である。</p></li>
+<li><p><strong>測れるのは、定値の群の上だけである。</strong>定値の群の上の形式は、有限個の点の上の値で決まり、整性も、大きさも、直接扱える（解釈 <a class="ref" href="sec-lift-jet.html#int:definite-groups">4.3.2</a>。どの空間が定値かも、そこに並べた）。</p></li>
 <li><p><strong>量を等式で結ぶ道具は、内積公式（ラリスの公式）しかない。</strong>二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、持ち上げが、何種類も出てくる。</p></li>
 </ul>
+</div>
 <p>持ち上げごとのデータ（無限素点、有限素点、指標）と、辻褄を合わせるためのパラメータは、次の節（<a class="ref" href="sec-lifts-data.html#sec:lifts-data">4.2</a>）にまとめる。</p>
 <p><strong>どの持ち上げを、どこで扱うか。</strong>上の列は <a class="ref" href="sec-chain.html#sec:chain">6.1</a>。シーソーは <a class="ref" href="sec-seesaw.html#sec:seesaw">6.2</a>。持ち上げ一本の、jet による評価は <a class="ref" href="sec-jet.html#sec:jet">4.4</a>。下の列と、補助の持ち上げ、階数 <span class="math inline">\(1\)</span> からの持ち上げ、運ぶ形式は、体積の章（<a class="ref" href="part-C.html#part:C">9</a>）。ポアンカレ写像は、短いベクトルが張ることの章（<a class="ref" href="part-B.html#part:B">8</a>）。</p>
 
