@@ -1486,3 +1486,13 @@ D をほどくと、もともと一つだったものが別々の引数になり
 - **床の直接の計算は、両向きに出る**：`−(y − ⌊y⌋) / (φ(q) ⌊y⌋) ≤ R y − R ⌊y⌋ ≤ 12 (y − ⌊y⌋) / y`（`y ≥ 1`）。いまの `26 / y`（`y ≥ 2`）は `12 / y` にできる。A と C の後、`countError`、`abs_countError_le`、`intervalIntegrable_countError_div_sq`、`primeRemainder_eq_integral_countError_sub`、`abs_primeRemainder_sub_le`、`abs_primeRemainder_exp_sub_le` の六つが、使い手なしになる（上の追記の「12 / ⌊y⌋ が正しい」は、粗すぎた。`12 / y` が出る）。
 - **`Tauberian.lean` は、丸ごとは消せない。**窓の補題に要る三つ（`iteratedDeriv_transform`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`norm_iteratedDeriv_dslope_le`）が残る。12 のうち 9 が消える。ランダウの補題は、Mathlib の `complexMGF` で書かれていて、道具の重複は無い。
 - **コードの書き換えの考え（八つ）**：(1) 窓の補題を直接の形で、`eventually_abs_le_inv_pow_of_transform` を差し替える。(2) `Tauberian.lean` の三つを残して窓の補題の隣へ、九つを消す。(3) `isPolar_primeRemainder` の仮定 `d % 8 = 7` を `d ≠ 2` に弱める（証明は、`d ≠ 2` を出す一行にしか使っていない）。(4) `firstMultiple_log_log_bounds` を「`X₁ ≤ e^W`」に一般化し、`IsAdmissibleData` の `⌊exp W⌋₊` を引数に。出力 `W − 1 ≤ log x₁` は外す。(5) 存在を二段に。(6) `p₀`、`p₁` を `log p ∈ [10 (W^6 + 1), 11 W^6]` から選び、`X₁` によらなくする（推測。窓の長さは未確認）。(7) 短い版のように、データから `p_N` を外して「窓の中の素数の存在」を持たせる（データの定義を変える、大きい変更）。(8) 床の補題を直接の計算に。
+
+## 2026-12-05 の追記：六つめのレーン（F）で、主不等式の後の部分を書き換える（人が、準備を始めると決めた）
+
+人の意向：主不等式の後の部分の Lean の書き換えを、文書（endgame-grh.tex の 7 章）と行き来しながら進めたい。いまの五つのレーンとは独立に、レーンを一つ足す。
+
+配置に照らした見立て：触るファイルの大半は、木の端（`New/OneSidedBound.lean`、`New/NumberTheory/DataExistence/`、`Zeros/PrimeNumberTheorem.lean`、`Tauberian.lean`。上流は最終の定理まで 2〜4 モジュール）。`Primes.lean` だけ、上流が 28。持ち場は、DataExistence がレーン A（「最後」とされ、触っていない）、ほかは、どのレーンにも割り振っていない。
+
+監視の調べ：ファイルは同じ場所・同じ名前。作業のフォルダは `grh-par-pilot` の転用（VM の空きを増やさない）。CPU・メモリは足りる。道具の直しに 30〜40 分。Codex のセッションを一つ、人が起こす。監視の勧めは「層 1 が一巡した午後」だったが、理由は、監視の手が、今朝の合流のつかえ（6 度）の解消と取り合うこと。人の決定：**準備を、いまから始める。**五つのつかえが出たら、そちらが先。
+
+依頼文の下書きは refactor-handoff.md の「レーン F」。段 1（床の補題、仮定を弱める）→ 段 2（窓の補題、存在の定理を `x₁` を引数に、片側の上界を丸めない形に、素数定理を消す）→ 段 3（素数の窓の入力。`Primes.lean` の import の差し替えは、一つのコミットに分け、上流の 28 モジュールを指定ビルド）→ 段 4（後で）。

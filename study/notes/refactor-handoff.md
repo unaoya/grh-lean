@@ -2395,6 +2395,46 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 - 引数に出す数（`B`、`R`）は、標準の当てはめで、いまと同じ数（`exp (f * m * b * log b ^ 2)`、`D.M ^ 4`）を入れる。結論は丸めない。
 - 理由：どちらも、数の上界を、名前の付いた束に包んだもの。D を外すと、その数を引数に出すことになり、述語には、二つの不等式を並べただけの中身しか残らない。使われている所も少ない（5 か所と 4 か所）。文書（mainInequality.tex、endgame-grh.tex）は、どちらの名前も引いていない。
 
+### レーン F：主不等式の後の部分の書き換え（下書き。2026-12-05。人が、準備を始めると決めた。配るのは、監視の準備ができてから）
+
+**何をするか。**主不等式 `New.star_inequality` の**後**の部分（主不等式 → 片側の評価 → GRH）を、短い版（`grh-compact`）で使われている、より弱い道具に替えて、短くする。主不等式の証明の側と、`New.Data` の定義には、触らない。最終の定理（`New.grh`、`New.zeros_on_line`、`New.zeta_zeros_on_line`）の主張は、変えない。公理を足さない。
+
+**読むもの。**
+- 解説 `study/notes/endgame-grh.tex` の 7 章「書き直しの議論：形式化を変えると、こうなるはず」。変えた後の議論を、予定として、式で書いてある（「予定の主張：…」という題の注意。`rem:plan-…`）。**この章が、この依頼の中身である。**章の終わりの注意「書いていて分かったこと」（`rem:plan-learned`）に、危ない所と、確かめていない所が在る。
+- 短い版の該当のファイル（読むだけ。写すのでなく、いまの版の書き方——名前の付いた補題、注釈、calc——で書き直す）：`grh-compact/src/New/Endgame/OneSidedCriterion.lean`（窓の補題）、`grh-compact/src/New/Main.lean`（`eventually_primeError_le_rpow`）、`grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean`（1 の近くの円板）。
+- 品質の約束 `code-quality.md`。名前は、主張の数学から付ける。数の不等式は丸めない。
+
+**持ち場。**`New/OneSidedBound.lean`、`New/NumberTheory/DataExistence/`、`NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean`・`PrimeError.lean`、`NumberTheory/ClassField/Analytic/PrimeNumberTheorem/`（`Tauberian.lean`、`ZeroFreeRegion.lean`、`LFunctionGrowth.lean`、`Primes.lean`）、`NumberTheory/ClassField/Analytic/EntireLFunction.lean`。ほかのレーンの持ち場（`New/NumberTheory/PrimeSums`、`New/NumberTheory/Sizes`、`Zeros/WeightedPrimeSums.lean` など）は、触らない。要る時は、止めて知らせる。
+
+**段。**段ごとに、ビルドを通して、合流する。段の途中で、主張の形を変える必要が出たら（下に書いた形と違う形が要る、新しい定義・束・述語が要る）、止めて、案を報告に書く。
+
+**段 1（木の端の、小さな変更。最初に）**
+1. 床の補題 `primeRemainder_sub_primeRemainder_floor_le`（`New/OneSidedBound.lean`）を、直接の計算に替える。`⌊y⌋ ≤ n ≤ y` の範囲で和が変わらないことと、チェビシェフの評価 `sum_Icc_vonMangoldt_le_six_mul` から、両向きに：`−(y − ⌊y⌋) / (φ(q) ⌊y⌋) ≤ R y − R ⌊y⌋ ≤ 12 (y − ⌊y⌋) / y`（`y ≥ 1`。7 章の `rem:plan-floor`。式は、文書の書き手の手の計算なので、Lean で確かめる。合わなければ、合う形を報告する）。上からの評価は、いまの `26 / y`（`y ≥ 2`）より良い形で述べてよい。使い手（`eventually_primeRemainder_le_rpow`）を合わせる。
+2. `isPolar_primeRemainder`（`Zeros/PrimeError.lean`）の仮定 `d % 8 = 7` を、`d ≠ 2`（と、いま在る互いに素の仮定）に弱められるかを確かめ、弱められるなら弱める（証明は、`d ≠ 2` を出す一行にしか使っていない、という調査の報告による）。使い手を合わせる。
+3. `ClassField.tendsto_primeRemainder`（`Zeros/PrimeNumberTheorem.lean`）は、最終の定理から使われていない。段 2 で、素数定理と一緒に消す（いまは、注釈 `OneSidedBound.lean`・`PrimeError.lean` の「`c_q` は、`R_q → 0` となる定数」という言い方が、これに頼っているので、段 2 で注釈も直す）。
+
+**段 2（窓の補題。この依頼の芯）**
+4. 窓の補題を足す（7 章の `rem:plan-window-now`、`rem:plan-moment`、`rem:plan-window`）。**直接の形**で述べる：変換が `(F s − F 1) / (s − 1)` の形（`integral_primeRemainder`、`primeRemainderLaplace_eq_dslope`）で、`F` が、閉円板 `|s − 4| ≤ 3` の近くで解析的、という仮定から、十分大きい `t` と `X ∈ [0, e^t]` に、`u ∈ [t, t^2]` で `E u − X * E' u ≤ e^(−t)`。道具は `Tauberian.lean` の `iteratedDeriv_transform`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`norm_iteratedDeriv_dslope_le`。置き場所は、この三つの隣（ファイルの名前は、中身に合わせて付け直してよい）。仮定の形は、いまの `eventually_abs_le_inv_pow_of_transform` の `h_transform` に合わせると、差し替えが一か所で済む見込み。
+   - `s = 1` の近くでの解析性に要るのは、主指標は極なので何も要らず、ほかの指標は `L(1, χ) ≠ 0` と連続性だけ（7 章の表）。Mathlib の補題の名前としては `LFunction_ne_zero_of_one_le_re`（いまの版の `entireL_ne_zero`、`analyticAt_logDerivMean_of_one_le_re`）を使ってよい。
+5. データの存在を、`x₁` を引数に取る形にする（7 章の `rem:plan-exists` と、小節「`x₁` を動かしても、データの存在は通るか」「データの存在を二段に分ける」）。`IsAdmissibleData` の `isLeast_b`・`log_N_mem` の `⌊exp W⌋₊` を、引数 `X₁` に。`firstMultiple_log_log_bounds` を「`X₁ ≤ e^W`」の仮定に一般化。出力の `W − 1 ≤ log x₁`（と `x^(ε/12) ≤ log x₁`）は、外す。主張の形：十分大きい `x` に、`c ∈ (0, x^ε]` が在って、`10^6 * log x ≤ log X₁ ≤ x^(ε/6)` のどの整数 `X₁` にも、`natX = x`、`natX₁ = X₁`、`logB ≤ 2 * x^ε`、`√x ≤ m`、`#aPlaces / #bPlaces = c` のデータが在る。**`c` を、`X₁` より先に出す**（`Φ_a`、`Φ_b` は `x` だけで決まる）。
+   - 二段に分ける（`x`、`ε` だけで決まる前段：`n`、`W`、`m`、`r`、`s`、`q₁`、`E`、`Φ`、`q₂`、`Φ_b`、`#Φ_a`。`X₁` から決まる後段：`b`、重さ、`p₀`、`p₁`、`π_M`、`p_N`、`π_N`）のがよい、というのが文書の見立て。二段にすると、新しい中間の述語か構造が要るはず。**その形は、実装の前に、案として報告に書く**（欄の一覧と名前）。一段のまま `X₁` を引数にするだけなら、案は要らない。
+   - `New.Data` の定義は、変えない。
+6. `Data.primeRemainder_le`（`New/OneSidedBound.lean`）を、絶対値に落とさない形にする（7 章の `rem:plan-data-bound`）：`R_{q₀}(x) ≤ φ(q₀) * c * (log b)^5 / m + (R_{q₀}(x₁) − c * R₁(x₁))`、`c = #Φ_a / #Φ_b`。丸めない（`(log b)^6` への丸めは、次の 7 で一度だけ）。
+7. 整数での評価 `eventually_primeRemainder_natCast_le` を、素数定理を使わない証明に替える（7 章の `rem:plan-x1`、`rem:plan-int`）：`t = 10^6 * log x + 1`、窓の補題で `u ∈ [t, t^2]`、`x₁ = ⌊e^u⌋`、段 1 の床の評価で `e^u` から `x₁` へ。結論の指数は、いまと同じ `−1/2 + 6ε`（定数は変わってよい。報告に書く）。
+8. 使われなくなったものを消す：`eventually_abs_primeRemainder_exp_le`、`eventually_abs_primeRemainder_le`、`tendsto_primeRemainder`、`Zeros/PrimeNumberTheorem.lean` の素数定理に固有の補題、`countError` の系統（`countError`、`abs_countError_le`、`intervalIntegrable_countError_div_sq`、`primeRemainder_eq_integral_countError_sub`、`abs_primeRemainder_sub_le`、`abs_primeRemainder_exp_sub_le`。使い手が残っていないことを確かめてから）、`Tauberian.lean` の、窓の補題に要らない補題。`eventually_norm_logDeriv_entireL_le`（`ZeroFreeRegion.lean`）は、段 3 で。
+
+**段 3（素数の窓の入力。上流が 28 モジュールなので、一つのコミットに分ける）**
+9. `ClassField.exists_prime_modEq_one_log_mem`（`Primes.lean`）の入力 `eventually_norm_logDeriv_entireL_le_near_one` を、古典的な零点の無い領域を経由しない証明に替える（7 章の `rem:plan-Lbound`、`rem:plan-disc`）：固定した円板での `|L(s, χ)| ≤ C_r * q^(2r)`（テータ級数のメリン変換。材料は `Lib/Analytic/DirichletTheta.lean` に在る）、Mathlib の 3-4-1 `norm_LFunction_product_ge_one` を `s = 1 + η` で、コーシーの評価。平方が自明な指標は、法 `M^2` の有限個の指標に帰着。`exists_prime_modEq_one_log_mem` の**主張は、変えない**。
+10. `Primes.lean` の import から `ZeroFreeRegion` を外す。**このコミットは、ほかの変更と混ぜない。**外した後、`Primes.lean` を import の閉包で読む 28 モジュールを、指定してビルドする（推移的な import に頼っているものが在れば、そこで落ちる。落ちたら、そのモジュールに、要る import を足す——ほかのレーンの持ち場なら、止めて知らせる）。
+11. 使われなくなった `ZeroFreeRegion.lean`、`LFunctionGrowth.lean` の宣言を消す（使い手が残っていないことを確かめてから。`Primes.lean` の、主不等式の閉包が使う宣言——`le_totient_mul_log` など——は消さない）。
+
+**段 4（後で。いまは手を付けない）**
+- `p₀`、`p₁` を、`X₁` によらない窓から選ぶ。データから `p_N` を外して「窓の中の素数の存在」を持たせる（データの定義を変える）。後半（片側の判定法、`d` の選び方）で、直線 `Re s = 1` の上の非零性を使う所の見直し（文書の側で、調べている）。
+
+**報告に書くこと。**段ごとに：変えた宣言と、消した宣言の一覧（数と行数）、足した宣言の主張、文書の予定の主張と違う形になった所（どこが、なぜ）、定数の変化、確かめられなかったこと。文書の書き手が、それを 7 章に戻し、済んだ所から、本文（1〜6 章）を書き直す。
+
+**大きさの見込み**（調査による。機械の集計と推測）：消えるのは、約 53 宣言・約 1,140 行。足すのは、170〜220 行。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
