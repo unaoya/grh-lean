@@ -9,16 +9,16 @@
 <p><span class="anchor"></span></p>
 <p>主な主張を、不等式の評価だけに注目して、一枚にまとめる。「何を評価すると、何が評価できるか」の流れである。数の出どころと丸めは、各章の解釈（解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">5.2.2</a>、<a class="ref" href="sec-proofAb.html#int:Ab-loss">7.3.16</a>、<a class="ref" href="part-PM.html#int:PM-sizes">8.3.9</a>、<a class="ref" href="sec-C-goodtwists.html#int:C-primekinds">10.1.12</a>）。</p>
 <div class="figure-block">
-<p><div class="figure"><img src="fig-c9548456b951.svg" alt="図"></div></p>
-<p class="caption">図 3：不等式の評価の流れ。右の「体積の逆数 <span class="math inline">\(F\)</span>：下界」は、印 <code>snap-20261203-8</code> までの形（そのころの呼び名は「定理 C」。今は、体積の評価（<a href="#part:C" data-reference-type="ref" data-reference="part:C">[part:C]</a>）と、格子の定理に分かれている。解釈 <a href="#int:MI-product-plan" data-reference-type="ref" data-reference="int:MI-product-plan">[int:MI-product-plan]</a>）。不等式の中身は、同じである。太い枠と <span class="math inline">\(\bigstar\)</span> は、本当の釣り合いが入る所：<span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、A(b) と体積の側（図の「体積の逆数 <span class="math inline">\(F\)</span>」）の <span class="math inline">\(\bigstar\)</span>。A(a) の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型の誤差、ポアンカレ写像の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span> の条件。辺のラベルは、渡る量。<span class="math inline">\(\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})\)</span>。</p>
+<p><div class="figure"><img src="fig-0cdf3db7b928.svg" alt="図"></div></p>
+<p class="caption">図 6：不等式の評価の全体図。真ん中の六つの枠が、六つの項（図 <a href="#fig:MI-sixterms" data-reference-type="ref" data-reference="fig:MI-sixterms">[fig:MI-sixterms]</a>）で、格子の定理（<a href="#sec:MI-abstract" data-reference-type="ref" data-reference="sec:MI-abstract">[sec:MI-abstract]</a>）の仮定 (H1)〜(H6) の形で書いた。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（<a href="#sec:MI-assembly" data-reference-type="ref" data-reference="sec:MI-assembly">[sec:MI-assembly]</a>）。太い枠と <span class="math inline">\(\bigstar\)</span> は、本当の釣り合いが入る所：<span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、定理 A(b) と、体積の逆数 <span class="math inline">\(F\)</span> の <span class="math inline">\(\bigstar\)</span>。定理 A(a) の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型の誤差、定理 B（ポアンカレ写像）の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span> の条件。矢印の横の記号は、渡る量。</p>
 <p><span class="anchor" id="fig:MI-estimates"></span></p>
 </div>
 <div class="env ex" data-num="5.6.1" id="int:MI-estimates"><p class="env-head"><span class="env-name">解釈 5.6.1</span><span class="env-title">（図の読み方）</span></p>
 
 <ul>
 <li><p><strong>下から読む。</strong>最後の主張は、素数定理の余り <span class="math inline">\(R_{q_0}(x)\)</span> の、片側の評価である。主不等式 <span class="math inline">\(m\cdot\mathrm{rem} \le f\,a(\log b)^5\)</span> を、<span class="math inline">\(\mathrm{rem}\)</span> の等式に入れて、<span class="math inline">\(m\,a\,\#\Phi_b\)</span> で割ると出る（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a>）。<strong>右辺の <span class="math inline">\(1/m\)</span> が、<span class="math inline">\(x^{-1/2}\)</span> になる</strong>（<span class="math inline">\(m \ge \sqrt{x}\)</span>）。<span class="math inline">\(\log b\)</span> の冪は、<span class="math inline">\(x^{6\varepsilon}\)</span> にしかならないので、<span class="math inline">\((\log b)^5\)</span> が <span class="math inline">\((\log b)^2\)</span> でも <span class="math inline">\((\log b)^{50}\)</span> でも、最後の定理は変わらない。<strong>効くのは、<span class="math inline">\(m\)</span> をどこまで大きく取れるか（<span class="math inline">\(m^2 \lesssim x\)</span>）だけ</strong>である。</p></li>
-<li><p><strong>主不等式は、四つの定理の組み立て。</strong>定理 A(a) が長さ（格子の定理の中で、アダマールで共体積 <span class="math inline">\(c\)</span> に直す）を、定理 A(b) が指数の和 <span class="math inline">\(\delta\)</span> を、定理 B が個数 <span class="math inline">\(n\)</span>、<span class="math inline">\(\#t\)</span> を与え、積公式の不等式（格子の定理）に入れる。<span class="math inline">\(\mathrm{main}\)</span> は両辺で消え、<span class="math inline">\(m\cdot\mathrm{rem}\)</span> が、誤差の和で抑えられる。</p></li>
-<li><p><strong><span class="math inline">\(\bigstar\)</span> は、本当の釣り合いが入る所である。</strong><span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、A(b) と体積の側の <span class="math inline">\(\bigstar\)</span>（<span class="math inline">\(p_N\)</span> での損。比較作用素の分母と、射影の分母）。A(a) の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型の誤差（超過の残り <span class="math inline">\(32fa\log b\)</span>）、ポアンカレ写像の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span> の条件（<span class="math inline">\(p_N\)</span> の窓、<span class="math inline">\(512000\,n^9 \le k\)</span>。<span class="math inline">\(n = m/2\)</span> なので <span class="math inline">\(1000\,m^9 \le k\)</span>）。<span class="math inline">\(m^2 \lesssim x\)</span> なら、<span class="math inline">\(f\,m^2\,b\)</span> は、<span class="math inline">\(f\,a = f\,x\,b\)</span> の定数倍に収まる（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">5.3.6</a>）。本当の大きさの概算は、下の表。</p></li>
+<li><p><strong>主不等式は、六つの項の組み立て。</strong>定理 A(a)（<a class="ref" href="part-A.html#part:A">6</a>）が <span class="math inline">\(y\)</span> の長さ（格子の定理の中で、アダマールで共体積 <span class="math inline">\(c\)</span> に直す）を、定理 A(b)（<a class="ref" href="part-Ab.html#part:Ab">7</a>）が指数の和 <span class="math inline">\(\delta\)</span> を、定理 B（<a class="ref" href="part-B.html#part:B">8</a>）が個数 <span class="math inline">\(n\)</span>、<span class="math inline">\(\#t\)</span> を、体積の逆数（<a class="ref" href="part-C.html#part:C">9</a>）と良いひねり（<a class="ref" href="part-twists.html#part:twists">10</a>）が <span class="math inline">\(F\)</span> の二つを、補う族（<a class="ref" href="part-aux.html#part:aux">11</a>）が <span class="math inline">\(z\)</span> の二つを与え、積公式の不等式（格子の定理）に入れる。<span class="math inline">\(\mathrm{main}\)</span> は両辺で消え、<span class="math inline">\(m\cdot\mathrm{rem}\)</span> が、誤差の和で抑えられる。</p></li>
+<li><p><strong><span class="math inline">\(\bigstar\)</span> は、本当の釣り合いが入る所である。</strong><span class="math inline">\(f\,m^2\,b\)</span> の型の誤差は、定理 A(b) と、体積の逆数 <span class="math inline">\(F\)</span> の <span class="math inline">\(\bigstar\)</span>（<span class="math inline">\(p_N\)</span> での損。比較作用素の分母と、射影の分母）。定理 A(a) の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型の誤差（超過の残り <span class="math inline">\(32fa\log b\)</span>）、定理 B（ポアンカレ写像）の <span class="math inline">\(\bigstar\)</span> は、<span class="math inline">\(k\)</span> と <span class="math inline">\(\varrho\)</span> の条件（<span class="math inline">\(p_N\)</span> の窓、<span class="math inline">\(512000\,n^9 \le k\)</span>。<span class="math inline">\(n = m/2\)</span> なので <span class="math inline">\(1000\,m^9 \le k\)</span>）。<span class="math inline">\(m^2 \lesssim x\)</span> なら、<span class="math inline">\(f\,m^2\,b\)</span> は、<span class="math inline">\(f\,a = f\,x\,b\)</span> の定数倍に収まる（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">5.3.6</a>）。本当の大きさの概算は、下の表。</p></li>
 <li><p><strong>素数ごとの評価は、三か所</strong>：定理 A(b) の <span class="math inline">\(\mathrm{err}_p\)</span>・<span class="math inline">\(\mathrm{gain}_p\)</span>（素数の種類：分解／小さい非分裂（<span class="math inline">\(\pm1 \bmod m\)</span>、例外、<span class="math inline">\(p = d\)</span>）／<span class="math inline">\(p_N\)</span>）、良いひねりの <span class="math inline">\(\rho_p\)</span>・<span class="math inline">\(\pi_p\)</span>・<span class="math inline">\(d_p\)</span>（<span class="math inline">\(p &gt; 2b\)</span>／<span class="math inline">\(p \le 2b\)</span>／<span class="math inline">\(p_0, p_1\)</span>／<span class="math inline">\(N_{\mathrm{GL}}\)</span> などを割る素数）、素数の和（大きさ <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1\)</span> と、<span class="math inline">\(q_0\)</span> を法とする類）。どれも、素数ごとの数を作って、和を一度だけ取る。</p></li>
 </ul>
 </div>
@@ -42,55 +42,55 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">A(a)：<span class="math inline">\(p_N\)</span> の超過の残り</td>
+<td style="text-align: left;">定理 A(a)：<span class="math inline">\(p_N\)</span> の超過の残り</td>
 <td style="text-align: left;"><span class="math inline">\(32\,f\,a\log b\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\approx 28\,f\,a\log b\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\log(M\mathrm{rd}_E/2\pi) \le 23\log b\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">A(b)：非分裂の小さい素数</td>
+<td style="text-align: left;">定理 A(b)：非分裂の小さい素数</td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{err}_p\)</span> は、種類ごとの損の量そのもの。上界 <span class="math inline">\(7f\tfrac{a}{p}\epsilon_p\)</span>（例外は <span class="math inline">\(22f\tfrac{a}{p}\)</span>）</td>
 <td style="text-align: left;">同じ</td>
 <td style="text-align: left;">定数 <span class="math inline">\(7\)</span>、<span class="math inline">\(22\)</span> まで</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">A(b)：<span class="math inline">\(p_N\)</span></td>
+<td style="text-align: left;">定理 A(b)：<span class="math inline">\(p_N\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{err}_{p_N}\)</span> は、重さの和とフーリエ変換の分母。上界 <span class="math inline">\(2mfb\)</span> は、和の所でだけ</td>
 <td style="text-align: left;"><span class="math inline">\(\tfrac{m}{2}\sum_\tau w(\tau) + 2f\sum_jn_{j+1}n_j\)</span>（<span class="math inline">\(\approx m\cdot\#\Phi_b\cdot b/2\)</span>）</td>
 <td style="text-align: left;"><span class="math inline">\(w_j \le 2b\)</span>、<span class="math inline">\(2n_{j+1}n_j \le b\)</span>（和の所で）</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">A(b)：和</td>
+<td style="text-align: left;">定理 A(b)：和</td>
 <td style="text-align: left;"><span class="math inline">\(\sum_p\mathrm{err}_p\log p \le f\,a(\log b)^3\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(f\,a\log b\)</span> の定数倍（<span class="math inline">\(p_N\)</span> の分が主）</td>
 <td style="text-align: left;">調和級数、<span class="math inline">\(\log p \le \log x_1\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">B：重複</td>
-<td style="text-align: left;"><span class="math inline">\(\tfrac52(1 + \log\tfrac{1}{16\varepsilon}) \le 5\log(1 + 2b^2)\)</span></td>
+<td style="text-align: left;">定理 B：重複</td>
+<td style="text-align: left;"><span class="math inline">\(\tfrac52(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}) \le 5\log(1 + 2b^2)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\approx 20\log b\)</span></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(F\)</span>：比較作用素</td>
+<td style="text-align: left;">体積の逆数 <span class="math inline">\(F\)</span>：比較作用素</td>
 <td style="text-align: left;"><span class="math inline">\(3\,f\,m\,b(\log b)^2\)</span>（一本）</td>
 <td style="text-align: left;"><span class="math inline">\(f\,m\,b\log M\)</span> の数百倍</td>
 <td style="text-align: left;"><span class="math inline">\(\log M\)</span> と定数を <span class="math inline">\((\log b)^2\)</span> で</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(F\)</span>：射影の分母</td>
+<td style="text-align: left;">体積の逆数 <span class="math inline">\(F\)</span>：射影の分母</td>
 <td style="text-align: left;"><span class="math inline">\(r\,\mathcal{B}\)</span>、<span class="math inline">\(\mathcal{B} = \tfrac{fa(\log b)^3}{mk}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(r\cdot4\cdot10^6f\tfrac{m}{k}\cdot2b\log b\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\Pi \le \mathcal{B}\)</span>。<span class="math inline">\(b\log M\)</span> の項（候補 142）</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(F\)</span>：補助の形式</td>
+<td style="text-align: left;">補う族：補助の形式</td>
 <td style="text-align: left;"><span class="math inline">\((d - n)(x^{99} + x^{202}b^2)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(b^2\)</span> は本物（レベル <span class="math inline">\(\pi_M^{\,b}\)</span>）</td>
 <td style="text-align: left;"><span class="math inline">\(x\)</span> の冪は包み</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">PM：誤差</td>
+<td style="text-align: left;">ポアンカレ写像：誤差</td>
 <td style="text-align: left;"><span class="math inline">\(b^{-6} + 4b^{-4}\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(2^{-\varrho}\)</span> と、<span class="math inline">\((b^3/M)^{kf}\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(b\)</span> の冪への換算</td>

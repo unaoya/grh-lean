@@ -139,6 +139,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \item \textbf{主張と注釈によるもの}：六つの項の表の式（\ref{sec:MI-check}、\ref{sec:MI-H2}〜\ref{sec:MI-H6} と、格子の定理の主張から）。何が消えて、何が残るか（\ref{sec:MI-cancel-remain}）の四つの部分は、組み立ての式（\ref{sec:MI-assembly}）と、量の意味の解釈（\ref{int:MI-excess}、\ref{int:MI-excess2}、\ref{int:MI-main-vs-smain}）を、言葉でまとめたもの。格子の絵（\ref{sec:MI-picture}）は、組み立ての節（\ref{sec:MI-assembly}）と、積公式の節（\ref{sec:MI-product}、\ref{sec:C-lattice}）を、格子の言葉でまとめたもの。
 \item \textbf{推測（書き手の読み）}：「鋭さが要る」「何が設計されているか」、勘定の表（\ref{sec:MI-cancel-remain}）の行の割り振り。階乗の絵は、大づかみの絵である。
 \item \textbf{出どころ}：人（数学者）と書き手のやり取りで整理した、大まかな筋（\ref{sec:MI-reading-guide} の道筋。式は、誤差と定数を省いてある）。質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）：積公式の使い方、六つの項、勘定の表。すべての素点を合わせる理由（\ref{sec:MI-tool}）は、人の問いへの、書き手の説明で、数学として新しいことは言っていない（積公式と、格子の点の議論）。
+\item 図~\ref{fig:MI-sixterms} は、本文の解釈~\ref{int:MI-sixterms}、\ref{int:MI-fourparts}、\ref{int:MI-cancel-condition} を絵にしたもの。
 \item 確かでない所は、章の終わりの解釈~\ref{int:MI-ch1-uncertain} に、まとめた。
 \end{itemize}}}
 
@@ -274,7 +275,7 @@ $F$（体積の逆数） & $F(1)$ の大きさ（式から）：$m\,d\bigl(3fmb(
 \[
   \beta_p\log p \;=\; 2\,e_p\log p \;+\; n'\cdot\mathrm{aux}_p \;+\; \mathrm{chain}_p .
 \]
-$F$ の二つは、合わせて、$d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$ 以下（\ref{sec:MI-cancel-remain}）。六つを足すと、積公式で $0$ 以上。消えるもの：$\mathrm{main}$（$y$ の無限素点と、$F$）、$G$ と $\hat{G}$（$y$ の無限素点と、$y$ の有限素点。差 $G - \hat{G} \le u + b$ が残る）。移項して、$n \ge d/2$ で割ると、$m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5$。
+$F$ の二つは、合わせて、$d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$ 以下（\ref{sec:MI-cancel-remain}）。六つを足すと、積公式で $0$ 以上（打ち消し合う組の絵は、図~\ref{fig:MI-sixterms}）。消えるもの：$\mathrm{main}$（$y$ の無限素点と、$F$）、$G$ と $\hat{G}$（$y$ の無限素点と、$y$ の有限素点。差 $G - \hat{G} \le u + b$ が残る）。移項して、$n \ge d/2$ で割ると、$m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5$。
 
 \textbf{三つの注意。}
 \begin{itemize}[leftmargin=*,nosep]
@@ -293,8 +294,53 @@ $F$ の二つは、合わせて、$d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} 
 
 \subsection{何が消えて、何が残るか}\label{sec:MI-cancel-remain}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, >=stealth, font=\footnotesize,
+  cell/.style={draw, minimum width=42mm, minimum height=13mm, align=center, inner sep=1mm},
+  hd/.style={font=\footnotesize\bfseries, align=center},
+  can/.style={draw=blue!60!black, line width=0.8pt},
+  canlab/.style={font=\scriptsize, text=blue!60!black, fill=white, inner sep=1pt, align=center}]
+% 見出し
+\node[hd] at (36,9) {無限素点};
+\node[hd] at (80,9) {有限素点};
+\node[anchor=east, align=right] at (9,0) {$y$\\[-1pt]{\scriptsize 短いベクトル}\\[-1pt]{\scriptsize $n$ 本}};
+\node[anchor=east, align=right] at (9,-20) {$z$\\[-1pt]{\scriptsize 補うベクトル}\\[-1pt]{\scriptsize $d - n$ 本}};
+\node[anchor=east, align=right] at (9,-35) {$F$\\[-1pt]{\scriptsize 体積の逆数}};
+% 格子
+\node[cell] (yi) at (36,0) {};
+\node[cell] (yf) at (80,0) {};
+\node[cell] (zi) at (36,-20) {誤差（粗い長さ）};
+\node[cell] (zf) at (80,-20) {誤差（整にする分母）};
+\node[cell] (Fi) at (36,-35) {$F(1)$ の大きさ};
+\node[cell] (Ff) at (80,-35) {$F(\xi_\iota)$ の大きさ};
+% y の中身
+\node[text=red!70!black, font=\footnotesize\bfseries] (yrem) at (30,3) {$-\,n\,m\cdot\mathrm{rem}$};
+\node at (48,3) {＋誤差};
+\node (ymain) at (27,-3) {$+\,n\cdot\mathrm{main}$};
+\node (yG) at (48,-3) {$+\,2nG$};
+\node at (80,3) {＋誤差};
+\node (yGh) at (74,-3) {$-\,2n\hat{G}$};
+% F の二つを合わせて
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}] (15.5,-42.5) -- (101.5,-42.5);
+\node (Fsum) at (70,-50) {合わせて $\;-\,d\cdot\mathrm{main}\;$ ＋誤差};
+% 打ち消し
+\draw[can, <->] (yG.east) -- (yGh.west);
+\node[canlab] at (58,-10) {差 $2n(G - \hat{G})$ だけ残る};
+\draw[can, <->] (ymain.west) -- (12,-3) |- node[canlab, pos=0.75, below=2pt] {$\mathrm{main}$ が消える} (Fsum.west);
+% 残るもの
+\node[draw=red!70!black, line width=0.8pt, align=left, font=\footnotesize] (rest) at (128,-10) {六つの和 $\ge 0$（積公式）から\\[2pt]
+  $n\,m\cdot\mathrm{rem} \le$ 誤差の和\\[1pt]
+  {\scriptsize（$(n - d)\,\mathrm{main} \le 0$ は捨てる）}};
+\node[draw, align=center, font=\footnotesize] (mi) at (128,-36) {主不等式\\ $m\cdot\mathrm{rem} \le f\,a\,(\log b)^5$};
+\draw[->, red!70!black, line width=0.8pt] ($(yrem.north west)+(3,0)$) -- ($(yrem.north west)+(3,8)$) -| node[pos=0.25, above, font=\scriptsize] {残る} (rest.north);
+\draw[->] (rest) -- node[right, font=\scriptsize, align=left] {誤差をまとめ、\\$n \ge d/2$ で割る} (mi);
+\end{tikzpicture}
+\caption{積公式の六つの項（解釈~\ref{int:MI-sixterms} の表）と、打ち消し合う組。青い線で結んだ二組が消える：$\mathrm{main}$（$y$ の無限素点の $+n\cdot\mathrm{main}$ と、$F$ の二つを合わせた $-d\cdot\mathrm{main}$）と、利得（$y$ の無限素点の $+2nG$ と、有限素点の $-2n\hat{G}$。差だけが残る）。残るのは、赤の $-n\,m\cdot\mathrm{rem}$ と、誤差である。$F$ の二つの項は、Lean では、和の上界一つにまとめてある（\ref{sec:MI-H2}）。}\label{fig:MI-sixterms}
+\end{figure}
+
 \begin{interpretation}[行で分ける：短い行は消え、長い行のずれが残る]\label{int:MI-fourparts}\label{int:MI-product-lower}
-持ち上げた形式の「大きさ $-$ 割り切れ方」を、ヤング図形の行ごとに足す。行は二種類：短い行（長さ $w(\tau)$。$k$ 本）と、長い行（長さ $a$。$a$ の素点 $\Phi_a$ だけ）。上界の側の上界（定理 A(a) の $\ell$）は、次の四つに分かれる。
+六つの項のうち、どれとどれが消えるかは、図~\ref{fig:MI-sixterms} にまとめた。ここでは、それを行で分けて見る。持ち上げた形式の「大きさ $-$ 割り切れ方」を、ヤング図形の行ごとに足す。行は二種類：短い行（長さ $w(\tau)$。$k$ 本）と、長い行（長さ $a$。$a$ の素点 $\Phi_a$ だけ）。上界の側の上界（定理 A(a) の $\ell$）は、次の四つに分かれる。
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
 \toprule
@@ -680,7 +726,7 @@ $Y_j$（$0 \le j \le m$） & $\dim Y_j = r + jt$ & $\bigl(r + jt - \nu_j,\ \nu_j
 \item \textbf{階数の関係。}$\dim Y_0 - \dim X_0 = m - 1$、$\dim X_m - \dim Y_m = 1$。上の列は、一本ごとに $t + 1$、下の列は、一本ごとに $t$ だけ、階数が増える。$m$ 本の持ち上げの後で、$X_m$ の上の形式を、一次元小さい $Y_m$ に制限して、二つの列を比べる（シーソー）。
 \item \textbf{$m$ の意味。}「$m$ を大きく取る」は、「持ち上げを何回も繰り返す」というより、「定値の空間 $X_0$ を、どれだけ大きい、定値でない空間 $Y_0$ に入れるか（次元の差 $m - 1$、負の方向 $m/2$ 個）」を決めることである。
 \item \textbf{符号は、なぜ大事か。}測れるのが、定値の空間の上だけだからである：定値の空間の上の保型形式は、有限個の点の上の関数で、整な構造と、大きさが、直接扱える（上の列と、$Y_m$）。定値でない空間では、無限素点の成分に、離散系列の表現を選ぶ必要があり、直接は計算できない。証明は、定値でない空間を通る下の列を、定値の空間の話に直す工夫（シーソー、三角形、補助の持ち上げ）でできている。
-\item \textbf{符号は、何で決まるか。}二つの独立な理由から決まる：無限素点でのテータ対応の、パラメータの規則と、ベッセル周期を運ぶ弦が、一本ごとに $1$ 短くなること。細部は、解釈~\ref{int:MI-m-twosources}。残る問いは、章の終わり（解釈~\ref{int:MI-ch2-uncertain}）。
+\item \textbf{符号は、何で決まるか。}二つの独立な理由から決まる：無限素点でのテータ対応の、パラメータの規則と、ベッセル周期を運ぶ弦が、一本ごとに $1$ 短くなること。細部は、解釈~\ref{int:MI-m-twosources}（$m = 4$ の例の絵は、図~\ref{fig:MI-signs}）。残る問いは、章の終わり（解釈~\ref{int:MI-ch2-uncertain}）。
 \end{itemize}
 \end{interpretation}
 
@@ -2006,6 +2052,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \item 冪で読む（\ref{sec:MI-exponents}）から先は、登録してある評価を読んでの、手の計算で、機械で確かめたものではない。釣り合いの出どころ（\ref{sec:MI-origins}）で読んだのは、丸めの一行と、その前後の式で、そこに至る証明は読んでいない。
 \item 評価の全体図（\ref{sec:MI-estimates}）：数の出どころと丸めは、記録 \texttt{study/notes/findings-inequalities-survey.md}、\texttt{findings-log-bounds.md} にもよる。「本当の大きさ」は、書き手の概算。
 \end{itemize}
+\item 図~\ref{fig:comparison}、\ref{fig:MI-signs}、\ref{fig:MI-estimates} は、本文の、\ref{sec:match-params} の解釈「比較作用素と、空間 $S$」と \ref{sec:C-comparison}、解釈~\ref{int:MI-m-twosources} と定義~\ref{def:MI-spaces}、六つの項（解釈~\ref{int:MI-sixterms}）・格子の定理（\ref{sec:MI-abstract}）・各章の主張を、絵にしたもの。図~\ref{fig:MI-signs} の数は、$m = 4$ の例を、定義の式から手で数えたもの。
 \item 推測は、その場に「推測」と書いた。確かでない所と、分かっていないことは、章の終わりの解釈~\ref{int:MI-ch5-uncertain} に、まとめた。
 \end{itemize}}}
 
@@ -2091,7 +2138,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \end{interpretation}
 
 \begin{interpretation}[比較作用素と、空間 $S$：なぜ、符号 $(2m, m)$ か]
-\textbf{構成}（$j$ 本目の持ち上げについて）。
+\textbf{構成}（$j$ 本目の持ち上げについて。七つの段と、出てくる空間を、図~\ref{fig:comparison} に描いた）。
 \begin{enumerate}[label=(\arabic*),start=0,leftmargin=*,nosep]
 \item \textbf{運ぶ形式}：定数 $1$ を、負の定値の $I_m^-$ から、$S$ へ、テータで持ち上げたもの。多項式は $\prod_\tau\det(y^-_\tau)^{p}$（$p$ は、$S$ の正の個数）。
 \item \textbf{ひねりによらない関数}：運ぶ形式を、$(S, W')$ のテータ核で、$U(S)$ の上で積分する。$W' = W_j \oplus (\text{詰め物}) \oplus W^\flat$。
@@ -2110,6 +2157,38 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \item \textbf{詰め物の、正の部分 $2m + (m - j)$ 個の内訳}：最初の $2m$ 個が、窓の幅（$= p$）。残りの $m - j$ 個は、どこにも使われていない：$V''$ の階数を、$j$ によらない数にするためだけのもの、と読める。合計が $3m = \#S$ になるのは、この選び方の結果である。
 \end{itemize}
 \end{interpretation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, >=stealth, font=\scriptsize,
+  st/.style={draw, rounded corners=1pt, align=left, inner sep=1.3mm, minimum width=46mm},
+  sp/.style={draw, fill=blue!8, align=left, inner sep=1mm, font=\scriptsize}]
+% 段
+\node[st] (s0) at (24,0) {\textbf{(0) 運ぶ形式}\\ 定数 $1$ を、$I_m^-$ から $S$ へ、\\ テータで持ち上げたもの};
+\node[st] (s1) at (79,0) {\textbf{(1) ひねりによらない関数}\\ 運ぶ形式を、$(S, W')$ のテータ核で、\\ $U(S)$ の上で積分する};
+\node[st] (s2) at (134,0) {\textbf{(2) ひねった級数}\\ $(W_j, V'')$ の核の、\\ 類についての和};
+\node[st, line width=0.8pt] (s3) at (79,-20) {\textbf{(3) 三度目の交換}\\ (2) の定数倍 $c_\vartheta$ が、(1) に等しい。\\ $|c_\vartheta|^2 = C/(L\text{ 値の積})$\\ ひねりは、数 $c_\vartheta$ だけに残る};
+\node[st] (s4) at (24,-44) {\textbf{(4) 貼り合わせ}\\ $V''$ の上の形式と、$V^{\circ}$ の上の形式の\\ 積を、割った格子の点で平行移動\\ して、$V_j = V'' \oplus V^{\circ}$ の上の形式に};
+\node[st] (s5) at (79,-44) {\textbf{(5) 恒等式}\\ $c_\vartheta\cdot(\text{貼り合わせ})^*\circ\Theta_{j,\vartheta}$\\ $\quad = \Theta^{\circ}$\\ 右辺は、ひねりによらない};
+\node[st] (s6) at (134,-44) {\textbf{(6) 比較作用素}\\ $U_\vartheta = (\text{定数})\cdot(\text{貼り合わせ})$\\ $\qquad\circ(\text{貼り合わせ})^*$};
+% 矢印
+\draw[->] (s0) -- (s1);
+\draw[->] (s1) -- (s3);
+\draw[->] (s2.south) |- (s3.east);
+\draw[->] (s3) -- (s5);
+\draw[->] (s4) -- (s5);
+\draw[->] (s5) -- (s6);
+\node[align=center] (out) at (130,-61) {$\langle\Theta_\vartheta y', U_\vartheta\Theta_\vartheta y\rangle = \dfrac{\Gamma_j(\vartheta)}{\Gamma_j(1)}\,\langle y', U_0y\rangle$};
+\draw[->] (s6.south -| out) -- (out);
+% 空間
+\node[font=\scriptsize\bfseries, anchor=west] at (0,-60) {出てくる空間};
+\node[sp, anchor=north west] (pI) at (0,-66) {$I_m^-$：負の定値\\ 階数 $m$};
+\node[sp, anchor=north west] (pS) at (24,-66) {$S$：符号 $(2m,\ m)$\\ 階数 $3m$};
+\node[sp, anchor=north west] (pW) at (52,-66) {$W' = W_j \oplus (I_j^- \oplus I_{3m-j}) \oplus W^\flat$\\ 負の個数 $(m - j) + j = m$\\ $W_j$：符号 $(k + j - 1,\ m - j)$\\ $W^\flat$：定値、階数 $6m + 1$};
+\node[sp, anchor=north west] (pV) at (112,-70) {$V''$：階数 $r + 9m + 1$\\ $\quad = r + 3m + (6m + 1)$\\ $V_j = V'' \oplus V^{\circ}$：定値、\\ 階数 $r + t$};
+\end{tikzpicture}
+\caption{比較作用素の作り（$j$ 本目の持ち上げについて。上の解釈の段 (0)〜(6)）。(1) は、ひねりによらない。ひねりは、(3) で、数 $c_\vartheta$ だけに押し込められ、(5) の右辺は、ひねりによらない。下の段は、出てくる空間の符号と階数（\ref{sec:C-comparison} の「比較作用素の作り」による）。ひねりの文字は、上の解釈に合わせて $\vartheta$ とした（\ref{sec:C-comparison} では $\psi$）。}\label{fig:comparison}
+\end{figure}
 
 \begin{interpretation}[表から読めること：鋭さを合わせる所と、運ぶ所]
 \begin{itemize}[leftmargin=*,nosep]
@@ -2345,7 +2424,7 @@ $\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p
 \item \textbf{弦の真ん中が $-p_N$ である理由}。符号：弦（長さ $s$ が奇数）の負の個数は $\lfloor s/2\rfloor + 1$ で、この $+1$ が、真ん中の $-p_N$ である。$+p_N$ では、パラメータの側の負の個数と、一つ合わない。大きさ $p_N = \pi_N\bar\pi_N$：格子の基底で、$x_{k_0}$ を $v = x_{k_0}/\bar\pi_N + z/p_N$ に替えると、$\langle v, v\rangle = \tfrac1{p_N} - \tfrac1{p_N} = 0$、$\langle v, z\rangle = -1$ で、中央のグラム行列が $\begin{pmatrix}0 & -1\\ -1 & -p_N\end{pmatrix}$（単模）になる（\lean{gram_besselLatticeBasis} の注釈）。$-p_N$ でなければ、$v$ は等方にならない。$X_j$ のレベル（最後の行が、$\pi_N$ を法として $(0, \dots, 0, 1)$）は、この $\bar\pi_N$ と同じ素点である。推測：制限のスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$（超過を打ち消す $a\log p_N$ の出どころ）は、この基底の取り替えに由来する。
 \end{itemize}
 
-\textbf{二つが接する所は、一か所。}「パラメータの規則から出る符号の、負の個数」と、「弦のグラム行列の、負の個数（双曲平面 $\lfloor s/2\rfloor$ 個と、$-p_N$）」が等しい、という一つの等式である（\lean{exists_space_isStd_of_le_and_gram_eq_of_lt} の証明の中）。
+\textbf{二つが接する所は、一か所。}「パラメータの規則から出る符号の、負の個数」と、「弦のグラム行列の、負の個数（双曲平面 $\lfloor s/2\rfloor$ 個と、$-p_N$）」が等しい、という一つの等式である（\lean{exists_space_isStd_of_le_and_gram_eq_of_lt} の証明の中）。$m = 4$ の例を、図~\ref{fig:MI-signs} に描いた（弦の形は、図~\ref{fig:strings}）。
 
 \textbf{$m$ の二つの顔。}推測：
 \[
@@ -2355,6 +2434,60 @@ $\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p
 
 \textbf{$W_j$ の符号 $(k + j - 1,\ m - j)$。}「中心 $-w_j$ 一つだけを入れる前」の符号である：番号 $k + j - 1$ より前の成分は、$-w_j$ より上、後の成分は、下にある（\lean{halfGap_le_targetParameter_add_liftWeight}、\lean{targetParameter_add_liftWeight_le_neg_halfGap}）。その一つの中心（長さ $t$ の塊）を入れると、全部が正になるので、$V_j$（階数 $r + t$）は、定値である。
 \end{interpretation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize,
+  cen/.style={draw, minimum size=2.2mm, inner sep=0pt},
+  ins/.style={cen, fill=black!55},
+  sp/.style={circle, draw, minimum size=4mm, inner sep=0pt, font=\scriptsize},
+  neg/.style={sp, fill=black!20},
+  hd/.style={font=\scriptsize, align=center}]
+% 見出し
+\node[hd] at (5,9) {$-w_4$};
+\node[hd] at (21,9) {$-w_3$};
+\node[hd] at (37,9) {$-w_2$};
+\node[hd] at (53,9) {$-w_1$};
+\node[hd] at (66,9) {$0$ の近く};
+\node[hd] at (13,14) {$a = 3$};
+\node[hd] at (29,14) {$a = 2$};
+\node[hd] at (45,14) {$a = 1$};
+\node[hd, text=blue!60!black] at (84,10) {中心の側\\ $\lfloor\tfrac{m - j}{2}\rfloor$};
+\node[hd, text=orange!70!black] at (100,10) {弦の側 $\nu_j$\\ $\lceil\tfrac{m - 1 - j}{2}\rceil$};
+\node[hd, text=orange!70!black] at (115,10) {弦の長さ\\ $m - 1 - j$};
+\node[hd] at (133,11) {$W_j$ の符号\\ $(k + j - 1,$\\ $m - j)$};
+% 各段
+\foreach \j/\sa/\sb/\sc/\nc/\ns/\sl/\w in {
+  0/-/+/-/2/2/3/{---},
+  1/+/-/+/1/1/2/{$(k,\ 3)$},
+  2/+/+/-/1/1/1/{$(k + 1,\ 2)$},
+  3/+/+/+/0/0/0/{$(k + 2,\ 1)$},
+  4/+/+/+/0/0/{---}/{$(k + 3,\ 0)$}} {
+  \pgfmathsetmacro{\y}{-9*\j}
+  \node[anchor=east] at (-1,\y) {$j = \j$};
+  \draw[gray] (1,\y) -- (71,\y);
+  \foreach \c/\x in {4/5, 3/21, 2/37, 1/53} {
+    \ifnum\c>\j\relax \node[cen, fill=white] at (\x,\y) {}; \else \node[ins] at (\x,\y) {}; \fi
+  }
+  \foreach \s/\x in {\sa/45, \sb/29, \sc/13} {
+    \if\s-\node[neg] at (\x,\y) {$-$};\else\node[sp] at (\x,\y) {$+$};\fi
+  }
+  \node[sp] at (66,\y) {$+$};
+  \node[text=blue!60!black] at (84,\y) {$\nc$};
+  \node[text=orange!70!black] at (100,\y) {$\ns$};
+  \node[text=orange!70!black] at (115,\y) {\sl};
+  \node at (133,\y) {\w};
+}
+% 二つの列が等しい所
+\draw[densely dashed, rounded corners=2pt] (75,4.5) rectangle (108.5,-40);
+\node[hd] at (92,-44) {一か所で接する：二つの列が、どの $j$ でも等しい};
+% 凡例
+\node[ins, label={[font=\scriptsize]right:入れた中心}] at (2,-50) {};
+\node[cen, fill=white, label={[font=\scriptsize]right:まだ入れていない中心}] at (22,-50) {};
+\node[neg, label={[font=\scriptsize]right:負の成分}] at (58,-50) {$-$};
+\end{tikzpicture}
+\caption{符号の進み方（例：$m = 4$、$\varrho = 1$）。段 $j$ は $Y_j$ の符号。左は、$Y_0$ のパラメータの並び（右ほど大きい）：中心 $-w_1, \dots, -w_m$ と、中心の間に一つずつ置いた尾の成分 $a = 1, \dots, m - 1$。持ち上げを一本進むごとに、中心を一つ入れる。$a$ 番目の成分の符号は $(-1)^{a + \min(a, j)}$ で、まだ入れていない中心のうち、その成分より上にあるものの個数の偶奇である（解釈~\ref{int:MI-m-twosources} の理由 1）。右の二つの列は、負の個数の二つの出どころ：中心の側 $\lfloor(m - j)/2\rfloor$ と、弦の側 $\nu_j = \lceil(m - 1 - j)/2\rceil$（$Y_j = X_j \oplus$ 弦で、$X_j$ は定値。弦の形は図~\ref{fig:strings}。長さが奇数の弦の負の個数 $\lfloor s/2\rfloor + 1$ の $+1$ が、真ん中の $-p_N$）。この二つが等しいことが、二つの出どころの接する、ただ一つの所である。$j = m$ では弦が無い。右端は $W_j$ の符号：中心 $-w_j$ 一つだけを入れる前の符号で、$-w_j$ より下の $m - j$ 個が負。}\label{fig:MI-signs}
+\end{figure}
 
 \subsubsection{$m$ の得と損：なぜ、$\sqrt{x}$ か}\label{sec:MI-m-deeper}
 
@@ -2855,69 +2988,76 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=1mm, y=1mm, >=stealth, scale=0.92, transform shape,
-  box/.style={draw, rounded corners=1pt, align=left, inner sep=1.3mm, font=\scriptsize},
-  key/.style={box, line width=0.9pt},
+\begin{tikzpicture}[x=1mm, y=1mm, >=stealth, font=\scriptsize,
+  ch/.style={draw, rounded corners=1pt, align=left, minimum width=34mm, inner sep=1.2mm, font=\scriptsize},
+  key/.style={ch, line width=0.9pt},
+  cell/.style={draw, align=center, minimum width=39mm, inner sep=1mm, font=\scriptsize},
+  hd/.style={font=\scriptsize\bfseries},
   lab/.style={font=\tiny, fill=white, inner sep=0.6pt}]
-% 入力の段
-\node[box] (P) at (0,0) {\textbf{素数の和}（等式）\\[1pt]
-  $\mathrm{rem} = a\,(\#\Phi_b\,\Delta R + \#\Phi_aR_1(x_1))$\\[1pt]
-  $\Delta R = R_{q_0}(x) - R_{q_0}(x_1)$\\[1pt]
-  $2\sum_p\mathrm{gain}_p\log p =$ 素数の和};
-\node[box] (HC) at (46,0) {\textbf{ヘッケの余長}\\[1pt]
-  余長の指数 $\le (3c_{\mathrm{div}} + \theta j)\dim$\\[1pt]
-  $c_{\mathrm{div}} = Na\,(P^{-2r} + \tfrac{r^2}{kP})$};
-\node[key] (PM) at (91,0) {\textbf{ポアンカレ写像}\\[1pt]
-  ほぼ等長：誤差 $b^{-6} + 4b^{-4}$\\[1pt]
-  $\sum_s\|P^*sP\|^2 \le \mathrm{sm}(b)\,\tfrac{D_X^2}{\deg\,\mathrm{mass}_r}$\\[1pt]
-  $\bigstar$ $p_N$ の窓、$k \ge 512000\,n^9$};
-\node[box] (GT) at (136,0) {\textbf{良いひねり}（素数ごと）\\[1pt]
-  $p \nmid q_\psi$\\[1pt]
-  比 $\le p^{r_p}$、分母 $\le p^{c_p}$\\[1pt]
-  $\sum_p\rho_p \le R$、$\sum_p\pi_p \le \Pi$};
-% 定理の段
-\node[key] (Aa) at (0,-46) {\textbf{定理 A(a)}：大きさ\\[1pt]
-  $\log\|\Theta(s\mathfrak{p}\varphi)\|^2 \le B + \mathrm{main}$\\[1pt]
-  $\quad - m\,\mathrm{rem} + 2\sum_p\mathrm{gain}_p\log p + E_a$\\[1pt]
-  $\bigstar$ $E_a \ni 32fa\log b$};
-\node[key] (Ab) at (46,-46) {\textbf{定理 A(b)}：指数\\[1pt]
-  $N_{\iota} \le p^{e_p}$\\[1pt]
-  $e_p = \#t\,D_X\,\mathrm{err}_p - n\,g_p$\\[1pt]
+% 見出し
+\node[hd] at (58,14) {無限素点};
+\node[hd] at (100,14) {有限素点};
+% 六つの項（格子の定理の仮定）
+\node[cell, minimum height=18mm] (yi) at (58,0) {$y$（$n$ 本）：(H4$'$) 長さ\\[1pt]
+  $\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$\\[1pt]
+  $\ell = \mathrm{main} - m\cdot\mathrm{rem}$\\ $\qquad + 2G + \varepsilon$};
+\node[cell, minimum height=18mm] (yf) at (100,0) {$y$：(H5$'$) 指数\\[1pt]
+  $N_{\iota,\psi}(y) \le p^{e_p}$\\[1pt]
+  $\sum_pe_p\log p \le -n\,\hat{G} + \delta$\\ $\delta = d\,I_0$};
+\node[cell, minimum height=12mm] (zi) at (58,-26) {$z$（$d - n$ 本）：(H6) 大きさ\\[1pt]
+  $\|\Theta_1z_i\|_\sigma^2 \le e^{\beta}$、$\beta = b_{\mathrm{aux}}$};
+\node[cell, minimum height=12mm] (zf) at (100,-26) {$z$：(H6) 分母\\[1pt]
+  $\sum_pc_p\log p = b_\gamma$};
+\node[cell, minimum height=14mm] (Fi) at (58,-50) {$F$：(H1)(H2)\\[1pt]
+  $|\sigma(F(1))| \le e^{-d\cdot\mathrm{main} + E}$};
+\node[cell, minimum height=14mm] (Ff) at (100,-50) {$F$：(H3)\\[1pt]
+  $|\iota(F(\xi_\iota))|_p \le p^{a_p}$};
+% 章（左：無限素点の側と、本数）
+\node[key] (Aa) at (17,2) {\textbf{\ref{part:A} 章　定理 A(a)}\\ 長さ：シーソー、\\ jet の大きさ\\[1pt]
+  $\bigstar$ 超過の残り\\ $\quad\le 32fa\log b$};
+\node[key] (B) at (17,-27) {\textbf{\ref{part:B} 章　定理 B}\\ $n \ge (1 - 4/b^2)\,d$\\
+  $\#t\cdot\dim\mathcal{A}_X$\\ $\quad\le \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\,d$\\[1pt]
+  ポアンカレ写像の誤差\\ $\quad b^{-6} + 4b^{-4}$\\
+  $\bigstar$ $p_N$ の窓、\\ $\quad 512000\,n^9 \le k$};
+\node[key] (F) at (17,-57) {\textbf{\ref{part:C} 章　体積の逆数 $F$}\\ $F(\psi)Z(\psi) = F(1)Z(1)$\\ 内積公式、比較作用素\\[1pt]
+  $\bigstar$ $E_{\mathrm{lift}}$ の中の\\ $\quad 3fmb(\log b)^2$、$r\,\mathcal{B}$};
+% 章（右：有限素点の側）
+\node[key] (Ab) at (141,0) {\textbf{\ref{part:Ab} 章　定理 A(b)}\\ 割り切れ方、\\ 単因子の定理\\
+  $e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p$\\ $\qquad - n\,g_p$\\[1pt]
   $\bigstar$ $\mathrm{err}_{p_N} \le 2mfb$};
-\node[box] (B) at (91,-46) {\textbf{定理 B}：張る\\[1pt]
-  $\#t\,D_X \le \tfrac52(1 + \log\tfrac{1}{16\varepsilon})\,d$\\[1pt]
-  $n \ge (1 - 4/b^2)\,d$};
-\node[key] (C) at (136,-46) {\textbf{体積の逆数 $F$}：下界\\[1pt]
-  $d\,(\mathrm{main} - mE_{\mathrm{lift}} - E_{\mathrm{ch}})$\\[1pt]
-  $\quad \le c + 2\delta + (d - n)\,b_{\mathrm{aux}}$\\[1pt]
-  $\bigstar$ $E_{\mathrm{lift}} \ni 3fmb\log^2b,\ r\mathcal{B}$\\[1pt]
-  $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$};
+\node[ch] (Z) at (141,-26) {\textbf{\ref{part:aux} 章　補う族}\\ 補助の形式\\
+  $b_{\mathrm{aux}} = x^{99} + x^{202}b^2$\\ $b_\gamma = 2m^2t\,x_1$};
+\node[ch] (GT) at (141,-50) {\textbf{\ref{part:twists} 章　良いひねり}\\ $\xi_\iota$：$p \nmid q_{\xi_\iota}$、\\ $L$ 値の比の逆数 $\le e^{\rho_p}$、\\ 射影の分母 $\pi_p$、$d_p$};
+% 章から項へ
+\draw[->] (Aa) -- (yi);
+\draw[->] ($(B.north east)+(0,-3)$) -| node[lab, pos=0.3] {$n$} ($(yi.south west)+(4,0)$);
+\draw[->] (B.east |- zi) -- (zi);
+\draw[->] (F.east |- Fi) -- (Fi);
+\draw[->] (Ab) -- (yf);
+\draw[->] (Z.west |- zf) -- (zf);
+\draw[->] ($(Z.south west)+(4,0)$) |- ($(zi.south)+(6,-3.5)$) -- node[lab, pos=0.5, right] {$\beta$} ($(zi.south)+(6,0)$);
+\draw[->] (GT.west |- Ff) -- (Ff);
+% 格子の定理
+\node[draw, line width=0.9pt, align=center, font=\scriptsize] (L) at (79,-81) {\textbf{格子の定理}（\ref{part:framework} 章）：仮定 (H1)〜(H7) から\\[2pt]
+  $n\cdot R \le n\,\varepsilon + 2n\,(G - \hat{G}) + 2\delta + E + \sum_pa_p\log p + (d - n)\bigl(\beta + \sum_pc_p\log p\bigr)$、\quad $R = m\cdot\mathrm{rem}$\\[2pt]
+  $\mathrm{main}$ は $y$ の無限素点と $F$ で消え、$G$ は差 $G - \hat{G}$ だけ残る};
+\draw[->] (79,-58) -- node[lab, right] {六つの項と、(H7) $\mathrm{main} \ge 0$} (L.north);
 % 主不等式と、その後
-\node[key] (S) at (68,-90) {\textbf{主不等式}：$\ m\cdot\mathrm{rem} \le f\,a\,(\log b)^5$};
-\node[box] (F) at (68,-108) {$R_{q_0}(x) \le \varphi(q_0)\,\dfrac{(\log b)^6}{m} + |R_{q_0}(x_1)| + \log b\cdot|R_1(x_1)|$\quad（$m \ge \sqrt{x}$）};
-% 辺
-\draw[->] (P) -- node[lab] {素数の和が消える} (Aa);
-\draw[->] (P.south east) -- node[lab, pos=0.5] {$\mathrm{gain}_p$} (Ab.north west);
-\draw[->] (HC) -- node[lab] {例外の素数の余長} (Ab);
-\draw[->] (PM) -- node[lab] {誤差 $\varepsilon$、二次モーメント} (B);
-\draw[->] (GT) -- node[lab] {$\rho_p$、$\pi_p$、$d_p$} (C);
-\draw[->] (B.south west) to[bend left=25] node[lab] {$\#t\,D_X$} (Ab.south east);
-\draw[->] (B.south east) to[bend right=25] node[lab] {$n$} (C.south west);
-\draw[->] (Aa.south) -- node[lab, pos=0.45] {共体積 $c \le n\,\ell$} (S.north west);
-\draw[->] ($(Ab.south)+(-6,0)$) -- node[lab, pos=0.45] {$\sum_pe_p\log p \le \delta$} ($(S.north)+(-10,0)$);
-\draw[->] ($(B.south)+(6,0)$) -- node[lab, pos=0.45] {$n$、$\#t$} ($(S.north)+(10,0)$);
-\draw[->] (C.south) -- node[lab, pos=0.45] {下界} (S.north east);
-\draw[->] (S) -- (F);
-\draw[->] (P.west) -- ++(-3,0) |- node[lab, pos=0.75] {$\mathrm{rem}$ の等式} (F.west);
+\node[draw, line width=0.9pt, align=center] (S) at (106,-99) {\textbf{主不等式}\\ $m\cdot\mathrm{rem} \le 8L + 4I_0 \le f\,a\,(\log b)^5$};
+\node[draw, align=left] (P) at (34,-99) {\textbf{素数の和}（等式）\\ $\mathrm{rem} = a\,\bigl(\#\Phi_b\,(R_{q_0}(x) - R_{q_0}(x_1))$\\ $\qquad + \#\Phi_a\,R_1(x_1)\bigr)$};
+\node[draw, align=center] (R) at (79,-117) {$R_{q_0}(x) \le \varphi(q_0)\,\dfrac{(\log b)^6}{m} + |R_{q_0}(x_1)| + \log b\cdot|R_1(x_1)|$\quad（$m \ge \sqrt{x}$）};
+\draw[->] (L.south -| S) -- node[lab, right] {誤差をまとめ、$n \ge d/2$ で割る} (S);
+\draw[->] (S) -- (S |- R.north);
+\draw[->] (P) -- (P |- R.north);
 \end{tikzpicture}
-\caption{不等式の評価の流れ。右の「体積の逆数 $F$：下界」は、印 \texttt{snap-20261203-8} までの形（そのころの呼び名は「定理 C」。今は、体積の評価（\ref{part:C}）と、格子の定理に分かれている。解釈~\ref{int:MI-product-plan}）。不等式の中身は、同じである。太い枠と $\bigstar$ は、本当の釣り合いが入る所：$f\,m^2\,b$ の型の誤差は、A(b) と体積の側（図の「体積の逆数 $F$」）の $\bigstar$。A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差、ポアンカレ写像の $\bigstar$ は、$k$ と $\varrho$ の条件。辺のラベルは、渡る量。$\mathrm{sm}(b) = (1 + 4b^{-4})/(1 - b^{-4})$。}\label{fig:MI-estimates}
+\caption{不等式の評価の全体図。真ん中の六つの枠が、六つの項（図~\ref{fig:MI-sixterms}）で、格子の定理（\ref{sec:MI-abstract}）の仮定 (H1)〜(H6) の形で書いた。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（\ref{sec:MI-assembly}）。太い枠と $\bigstar$ は、本当の釣り合いが入る所：$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件。矢印の横の記号は、渡る量。}\label{fig:MI-estimates}
 \end{figure}
 
 \begin{interpretation}[図の読み方]\label{int:MI-estimates}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{下から読む。}最後の主張は、素数定理の余り $R_{q_0}(x)$ の、片側の評価である。主不等式 $m\cdot\mathrm{rem} \le f\,a(\log b)^5$ を、$\mathrm{rem}$ の等式に入れて、$m\,a\,\#\Phi_b$ で割ると出る（\lean{Data.primeRemainder_le}）。\textbf{右辺の $1/m$ が、$x^{-1/2}$ になる}（$m \ge \sqrt{x}$）。$\log b$ の冪は、$x^{6\varepsilon}$ にしかならないので、$(\log b)^5$ が $(\log b)^2$ でも $(\log b)^{50}$ でも、最後の定理は変わらない。\textbf{効くのは、$m$ をどこまで大きく取れるか（$m^2 \lesssim x$）だけ}である。
-\item \textbf{主不等式は、四つの定理の組み立て。}定理 A(a) が長さ（格子の定理の中で、アダマールで共体積 $c$ に直す）を、定理 A(b) が指数の和 $\delta$ を、定理 B が個数 $n$、$\#t$ を与え、積公式の不等式（格子の定理）に入れる。$\mathrm{main}$ は両辺で消え、$m\cdot\mathrm{rem}$ が、誤差の和で抑えられる。
-\item \textbf{$\bigstar$ は、本当の釣り合いが入る所である。}$f\,m^2\,b$ の型の誤差は、A(b) と体積の側の $\bigstar$（$p_N$ での損。比較作用素の分母と、射影の分母）。A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差（超過の残り $32fa\log b$）、ポアンカレ写像の $\bigstar$ は、$k$ と $\varrho$ の条件（$p_N$ の窓、$512000\,n^9 \le k$。$n = m/2$ なので $1000\,m^9 \le k$）。$m^2 \lesssim x$ なら、$f\,m^2\,b$ は、$f\,a = f\,x\,b$ の定数倍に収まる（解釈~\ref{int:MI-m-balance}）。本当の大きさの概算は、下の表。
+\item \textbf{主不等式は、六つの項の組み立て。}定理 A(a)（\ref{part:A}）が $y$ の長さ（格子の定理の中で、アダマールで共体積 $c$ に直す）を、定理 A(b)（\ref{part:Ab}）が指数の和 $\delta$ を、定理 B（\ref{part:B}）が個数 $n$、$\#t$ を、体積の逆数（\ref{part:C}）と良いひねり（\ref{part:twists}）が $F$ の二つを、補う族（\ref{part:aux}）が $z$ の二つを与え、積公式の不等式（格子の定理）に入れる。$\mathrm{main}$ は両辺で消え、$m\cdot\mathrm{rem}$ が、誤差の和で抑えられる。
+\item \textbf{$\bigstar$ は、本当の釣り合いが入る所である。}$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$（$p_N$ での損。比較作用素の分母と、射影の分母）。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差（超過の残り $32fa\log b$）、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件（$p_N$ の窓、$512000\,n^9 \le k$。$n = m/2$ なので $1000\,m^9 \le k$）。$m^2 \lesssim x$ なら、$f\,m^2\,b$ は、$f\,a = f\,x\,b$ の定数倍に収まる（解釈~\ref{int:MI-m-balance}）。本当の大きさの概算は、下の表。
 \item \textbf{素数ごとの評価は、三か所}：定理 A(b) の $\mathrm{err}_p$・$\mathrm{gain}_p$（素数の種類：分解／小さい非分裂（$\pm1 \bmod m$、例外、$p = d$）／$p_N$）、良いひねりの $\rho_p$・$\pi_p$・$d_p$（$p > 2b$／$p \le 2b$／$p_0, p_1$／$N_{\mathrm{GL}}$ などを割る素数）、素数の和（大きさ $x$、$x_1$ と、$q_0$ を法とする類）。どれも、素数ごとの数を作って、和を一度だけ取る。
 \end{itemize}
 \end{interpretation}
@@ -2929,15 +3069,15 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \toprule
 評価 & 定義の数 & 本当の大きさ（概算） & 丸めの中身 \\
 \midrule
-A(a)：$p_N$ の超過の残り & $32\,f\,a\log b$ & $\approx 28\,f\,a\log b$ & $\log(M\mathrm{rd}_E/2\pi) \le 23\log b$ \\
-A(b)：非分裂の小さい素数 & $\mathrm{err}_p$ は、種類ごとの損の量そのもの。上界 $7f\tfrac{a}{p}\epsilon_p$（例外は $22f\tfrac{a}{p}$） & 同じ & 定数 $7$、$22$ まで \\
-A(b)：$p_N$ & $\mathrm{err}_{p_N}$ は、重さの和とフーリエ変換の分母。上界 $2mfb$ は、和の所でだけ & $\tfrac{m}{2}\sum_\tau w(\tau) + 2f\sum_jn_{j+1}n_j$（$\approx m\cdot\#\Phi_b\cdot b/2$） & $w_j \le 2b$、$2n_{j+1}n_j \le b$（和の所で） \\
-A(b)：和 & $\sum_p\mathrm{err}_p\log p \le f\,a(\log b)^3$ & $f\,a\log b$ の定数倍（$p_N$ の分が主） & 調和級数、$\log p \le \log x_1$ \\
-B：重複 & $\tfrac52(1 + \log\tfrac{1}{16\varepsilon}) \le 5\log(1 + 2b^2)$ & $\approx 20\log b$ & --- \\
-$F$：比較作用素 & $3\,f\,m\,b(\log b)^2$（一本） & $f\,m\,b\log M$ の数百倍 & $\log M$ と定数を $(\log b)^2$ で \\
-$F$：射影の分母 & $r\,\mathcal{B}$、$\mathcal{B} = \tfrac{fa(\log b)^3}{mk}$ & $r\cdot4\cdot10^6f\tfrac{m}{k}\cdot2b\log b$ & $\Pi \le \mathcal{B}$。$b\log M$ の項（候補 142） \\
-$F$：補助の形式 & $(d - n)(x^{99} + x^{202}b^2)$ & $b^2$ は本物（レベル $\pi_M^{\,b}$） & $x$ の冪は包み \\
-PM：誤差 & $b^{-6} + 4b^{-4}$ & $2^{-\varrho}$ と、$(b^3/M)^{kf}\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})$ & $b$ の冪への換算 \\
+定理 A(a)：$p_N$ の超過の残り & $32\,f\,a\log b$ & $\approx 28\,f\,a\log b$ & $\log(M\mathrm{rd}_E/2\pi) \le 23\log b$ \\
+定理 A(b)：非分裂の小さい素数 & $\mathrm{err}_p$ は、種類ごとの損の量そのもの。上界 $7f\tfrac{a}{p}\epsilon_p$（例外は $22f\tfrac{a}{p}$） & 同じ & 定数 $7$、$22$ まで \\
+定理 A(b)：$p_N$ & $\mathrm{err}_{p_N}$ は、重さの和とフーリエ変換の分母。上界 $2mfb$ は、和の所でだけ & $\tfrac{m}{2}\sum_\tau w(\tau) + 2f\sum_jn_{j+1}n_j$（$\approx m\cdot\#\Phi_b\cdot b/2$） & $w_j \le 2b$、$2n_{j+1}n_j \le b$（和の所で） \\
+定理 A(b)：和 & $\sum_p\mathrm{err}_p\log p \le f\,a(\log b)^3$ & $f\,a\log b$ の定数倍（$p_N$ の分が主） & 調和級数、$\log p \le \log x_1$ \\
+定理 B：重複 & $\tfrac52(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}) \le 5\log(1 + 2b^2)$ & $\approx 20\log b$ & --- \\
+体積の逆数 $F$：比較作用素 & $3\,f\,m\,b(\log b)^2$（一本） & $f\,m\,b\log M$ の数百倍 & $\log M$ と定数を $(\log b)^2$ で \\
+体積の逆数 $F$：射影の分母 & $r\,\mathcal{B}$、$\mathcal{B} = \tfrac{fa(\log b)^3}{mk}$ & $r\cdot4\cdot10^6f\tfrac{m}{k}\cdot2b\log b$ & $\Pi \le \mathcal{B}$。$b\log M$ の項（候補 142） \\
+補う族：補助の形式 & $(d - n)(x^{99} + x^{202}b^2)$ & $b^2$ は本物（レベル $\pi_M^{\,b}$） & $x$ の冪は包み \\
+ポアンカレ写像：誤差 & $b^{-6} + 4b^{-4}$ & $2^{-\varrho}$ と、$(b^3/M)^{kf}\cdot(\mathcal{D}_{\mathrm{main}}/\mathcal{D}_{\mathrm{id}})$ & $b$ の冪への換算 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -6171,7 +6311,7 @@ $e$、$(F_j)$ から定義~\ref{def:C-F} で作った $F$ について：
 \item ガロア表現の側への言い換え（射影の分母は、セルマー群の長さで抑える。$L$ 値の比は、群環の元の値に等しい）は、\ref{sec:C-bridge} に書く。
 \end{itemize}
 
-\textbf{比較作用素の作り。}$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。$U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を、貼り合わせる写像）。
+\textbf{比較作用素の作り}（段の流れの絵は、図~\ref{fig:comparison}）。$V_j$（定値、階数 $r + t$）を、$V'' \oplus V^{\circ}$ と分ける。$V''$ の添字は、$W_j$ の添字（$r$ 個）、詰め物（$3m$ 個）、定値の空間 $W^\flat$（$6m + 1$ 個）。$V^{\circ}$ は、残りの $t - 9m - 1$ 個。$U_\psi = n_{\mathrm{GL}}\cdot\mathrm{hk}^2\cdot\mathrm{glue}_\psi\circ\mathrm{glue}_\psi^*$（$\mathrm{glue}$ は、小さい空間の上の形式を、貼り合わせる写像）。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{詰め物}：$W_j$ に、負の空間 $I_j^-$（階数 $j$）と、正の空間 $I_{3m - j}$ を足す。負の個数は $(m - j) + j = m$ で、$j$ によらない。$W' = W_j \oplus(\text{詰め物})\oplus W^\flat$ と置く。
 \item \textbf{空間 $S$（符号 $(2m, m)$、階数 $3m$）の役目}：$S$ は、$W'$ と対になる空間である。$U(S)$ の上の、決まった形式（「運ぶ形式」。負の定値の空間 $I_m^-$ からの、テータ持ち上げ。\lean{carrierForm}）を、$S$ と $W'$ の対のテータ核で積分して、$U(W_j)$ の上の、\textbf{ひねりによらない}関数を作る（\lean{traceDatumCarrierPeriod}）。貼り合わせの相手として出てくる、ひねった量（一つ目の因子の級数）は、この関数の定数倍 $c'^{-1}_\psi$ である。こうして、ひねり $\psi$ が、数 $c'_\psi$ だけに押し込められる。$|c'_\psi|^{-2}$ が、$L$ 値の積 $\Gamma_j(\psi)$ の定数倍であること（性質の式の $\Gamma_j(\psi)/\Gamma_j(1)$）は、\textbf{交換の恒等式}を三回使って示す（注釈による）。

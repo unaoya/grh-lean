@@ -8,7 +8,7 @@
 <h2 id="sec:MI-spanning"><span class="secno" data-lv="1">8.1</span> 定理 B：張ること（線形代数と、当てはめ）</h2>
 <p><span class="anchor"></span></p>
 <p class="note"><strong>この節について。</strong>定理 B は、線形代数の一般の定理（データも、保型形式も出てこない）と、その仮定を埋める、ポアンカレ写像の二つの定理（ほぼ等長、二次モーメント）でできている。前者と、当てはめは、この節と <a class="ref" href="sec-B-assembly.html#sec:B-assembly">8.2</a> に置く。後者は、<a class="ref" href="part-PM.html#part:PM">8.3</a> に書く。Lean では、まだ、データを取る形の定理 B が出口になっている（書き換えを依頼してある。候補 123）。</p>
-<h3 id="zztok2315zz-記号"><span class="secno" data-lv="2">8.1.1</span> 記号</h3>
+<h3 id="zztok2347zz-記号"><span class="secno" data-lv="2">8.1.1</span> 記号</h3>
 <p><span class="anchor" id="sec:B-notation"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/BesselPoincare/AmplitudeBlocks.lean"><span class="src">New/BesselPoincare/AmplitudeBlocks.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/GoodTypes.lean"><span class="src">New/AutomorphicForm/FormSpaces/GoodTypes.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/FormSpaces/PrincipalForms.lean"><span class="src">New/AutomorphicForm/FormSpaces/PrincipalForms.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamificationProjection.lean"><span class="src">New/AutomorphicForm/SourceForms/RamificationProjection.lean</span></a>。</p>
 <p>この節で要る記号を、並べる。</p>
@@ -62,7 +62,7 @@
 <p><span class="math inline">\(P\)</span> を、定数倍したポアンカレ写像（定義 <a class="ref" href="sec-B-assembly.html#def:B-scaled">8.2.9</a>。源は、座標を取った <span class="math inline">\(\mathcal{A}_X\)</span>）とする。<span class="math inline">\(s \in \bar{\mathsf G}\)</span> について <span class="math display">\[\mathcal{P}_s \;=\; \rho(e_0)\circ\rho(s)\circ P\ :\ \mathcal{A}_X \longrightarrow \mathcal{T} .\]</span></p>
 </div>
 <p>定義 <a class="ref" href="part-stage.html#def:maps">2.0.11</a> の写像 <span class="math inline">\(s\mathfrak{p}\)</span> とは、<span class="math inline">\(0\)</span> でない定数倍と、源の座標だけ違う。分岐した源の形式の像は同じである（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean#L68"><code>Data.map_scaledPoincare_eq_range_projectedPoincareAt</code></a>）。</p>
-<h3 id="zztok2336zz-定理-b"><span class="secno" data-lv="2">8.1.2</span> 定理 B</h3>
+<h3 id="zztok2368zz-定理-b"><span class="secno" data-lv="2">8.1.2</span> 定理 B</h3>
 <p><span class="anchor" id="sec:B-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/PoincareSpanningInputs.lean"><span class="src">New/MainInequality/Application/PoincareSpanningInputs.lean</span></a>、<span class="src">KeyTheorems/PoincareMap/NearIsometry.lean</span>、<span class="src">KeyTheorems/PoincareMap/SecondMoment.lean</span>、<span class="src">Foundations/LinearAlgebra/TheoremB.lean</span>。</p>
 <p>定理 B は、データを取らない線形代数の定理（定理 <a class="ref" href="sec-B-assembly.html#int:B-nodata">8.2.7</a>）である。データへの当てはめは、主不等式の証明の中で行う。当てはめた結果は、次のとおり（Lean では、名前の付いた定理でなく、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>star_inequality</code></a> の証明の最初の段）。</p>
