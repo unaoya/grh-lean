@@ -28,36 +28,7 @@
   \underbrace{d\cdot\mathrm{main}}_{\text{体積の下界}} \;\lesssim\; \underbrace{n\bigl(\mathrm{main} - m\cdot\mathrm{rem}\bigr)}_{\text{長さの上界}} + (\text{誤差})\]</span> で、<span class="math inline">\(\mathrm{main}\)</span> が消えて、<span class="math inline">\(m\cdot\mathrm{rem} \lesssim (\text{誤差の合計})\)</span> が残る。これが主不等式で、右辺 <span class="math inline">\(fa(\log b)^5\)</span> が、誤差の合計の上界である（②、④ は、解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-fourparts">1.5.1</a> の番号）。</p>
 </div>
 <div class="env ex" data-num="3.13.2" id="int:MI-shortrows"><p class="env-head"><span class="env-name">解釈 3.13.2</span><span class="env-title">（短い行は、素点の種類ごとに消える）</span></p>
-<p> <span class="math inline">\(\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span> の二つの半分は、別々の素点から出て、別々の素点で消える：<span class="math inline">\(s_\infty\)</span> の半分は無限素点どうし（<span class="math inline">\(y\)</span> の上界と <span class="math inline">\(F\)</span> の上界）、<span class="math inline">\(s_{\mathrm{fin}}\)</span> の半分は有限素点どうし（<span class="math inline">\(y\)</span> の利得 <span class="math inline">\(2\hat{G}\)</span> と <span class="math inline">\(F\)</span> の上界）。格子の定理の入口では、これを <span class="math inline">\(M\)</span> と <span class="math inline">\(G\)</span>、<span class="math inline">\(\hat{G}\)</span> にまとめた形で見ている（解釈 <a class="ref" href="#int:MI-cancel">3.13.1</a>）。1 章の絵（解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-fourparts">1.5.1</a>、図 <a class="ref" href="sec-MI-cancel-remain.html#fig:MI-sixterms">1</a>）は、この表を、そのまま描いたものである。積公式の和に入る量を、素点の種類で分けると（誤差と、<span class="math inline">\(G - \hat{G}\)</span> を省く）</p>
-<div class="center">
-<div class="tablewrap"><table style="width:92%;">
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 52%" />
-<col style="width: 28%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">素点</th>
-<th style="text-align: left;"><span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）</th>
-<th style="text-align: left;"><span class="math inline">\(F\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">無限素点</td>
-<td style="text-align: left;"><span class="math inline">\(n\,\ell\)</span> の中の <span class="math inline">\(n\,m\,\#\Phi_a\,s_{\mathrm{main}} + n\,m\,k\sum_\tau s_\infty(w(\tau))\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(-\,d\,m\,k\sum_\tau s_\infty(w(\tau))\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">有限素点</td>
-<td style="text-align: left;"><span class="math inline">\(-2n\hat{G} \approx -\,n\,m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) - n\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(+\,d\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span></td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p>行ごとに足すと、無限素点は <span class="math inline">\(n\,m\,\#\Phi_a\,s_{\mathrm{main}} - (d - n)\,m\,k\sum_\tau s_\infty(w(\tau))\)</span>、有限素点は <span class="math inline">\(-\,n\,m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + (d - n)\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span>。二行を足すと <span class="math inline">\(-(d - n)\,\mathrm{main} - n\,m\cdot\mathrm{rem}\)</span>。残るのは、長い行の <span class="math inline">\(n\,m\bigl(\#\Phi_a\,s_{\mathrm{main}} - \sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)\bigr) = -\,n\,m\cdot\mathrm{rem}\)</span> で、<span class="math inline">\(-(d - n)\,\mathrm{main} \le 0\)</span> は (H7) で捨てる。根拠：</p>
+<p> <span class="math inline">\(\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)\)</span> の二つの半分は、別々の素点から出て、別々の素点で消える：<span class="math inline">\(s_\infty\)</span> の半分は無限素点どうし（<span class="math inline">\(y\)</span> の上界と <span class="math inline">\(F\)</span> の上界）、<span class="math inline">\(s_{\mathrm{fin}}\)</span> の半分は有限素点どうし（<span class="math inline">\(y\)</span> の利得 <span class="math inline">\(2\hat{G}\)</span> と <span class="math inline">\(F\)</span> の上界）。格子の定理の入口では、これを <span class="math inline">\(M\)</span> と <span class="math inline">\(G\)</span>、<span class="math inline">\(\hat{G}\)</span> にまとめた形で見ている（解釈 <a class="ref" href="#int:MI-cancel">3.13.1</a>）。1 章の絵（解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-fourparts">1.5.1</a>、図 <a class="ref" href="sec-MI-cancel-remain.html#fig:MI-sixterms">1</a>）は、この表を、そのまま描いたものである。積公式の和に入る量を、素点の種類で分けると（誤差と、<span class="math inline">\(G - \hat{G}\)</span> を省く） 式を並べた表は、1 章の解釈 <a class="ref" href="sec-MI-cancel-remain.html#int:MI-fourparts">1.5.1</a>（図 <a class="ref" href="sec-MI-cancel-remain.html#fig:MI-sixterms">1</a>）に在る。ここには、その根拠を置く。その表を、素点の種類ごとに足すと、無限素点は <span class="math inline">\(n\,m\,\#\Phi_a\,s_{\mathrm{main}} - (d - n)\,m\,k\sum_\tau s_\infty(w(\tau))\)</span>、有限素点は <span class="math inline">\(-\,n\,m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + (d - n)\,m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)\)</span>。二行を足すと <span class="math inline">\(-(d - n)\,\mathrm{main} - n\,m\cdot\mathrm{rem}\)</span>。残るのは、長い行の <span class="math inline">\(n\,m\bigl(\#\Phi_a\,s_{\mathrm{main}} - \sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)\bigr) = -\,n\,m\cdot\mathrm{rem}\)</span> で、<span class="math inline">\(-(d - n)\,\mathrm{main} \le 0\)</span> は (H7) で捨てる。根拠：</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
 <colgroup>
