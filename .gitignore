@@ -25,3 +25,10 @@ grh-edit/
 grh-export/
 grh-snapshot/
 grh-par-*/
+# 公開しない古い文書と、理解の記録（手元にだけ置く。2026-12-04、利用者の指示）
+study/notes/mainproof.tex
+study/notes/mainproof.pdf
+study/notes/understanding.tex
+study/notes/understanding.pdf
+study/notes/archive/
+study/site/mainproof/
