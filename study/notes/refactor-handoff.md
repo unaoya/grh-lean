@@ -2364,6 +2364,27 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 - **引数が十数個を超えた主張は、区切りの時に、数と場所を、監視がまとめて知らせる。**人が一覧で見て、読みにくいものは、分け方を相談する。
 - 人の見立て：この辺り（D をほどいた後の、仮定の並べ方とまとめ方）は、後で、さらに整理する必要がありそう。D を外し切った後の、配置の整理の時に、改めて見る。
 
+### 進め方の変更：途中の当てはめを無くす（2026-12-05、人が決めた）
+
+**分かったこと**（監視が数えた。検査済み 08221fe3d）：D が残る定理 670 のうち、途中のほかの D 版だけが使うものが 523、最後の組み立てだけが使うものは 30。当てはめの 9 割が、出口ではなく、途中に在る。理由は、下の定理の**結論**を、上の一般の定理の仮定にして切っているため（上の当てはめが、下の当てはめを呼ぶ）。人の指摘：当てはめが要るのは、最終的な出口の後だけのはず。
+
+**決まったこと**
+1. **一般の定理の証明は、下の一般の定理を、自分で呼ぶ。**下の定理の結論を仮定に押し出して切らない。上の主張は、下の定理の仮定まで引き受ける（引数は増える）。
+2. **使い手が無くなった D 版は、消す**（当てはめの表に書かない）。
+3. **順は、依存の下の層から。**一般の定理の証明が呼ぶ、下の一般の定理が、先に在るように。層の順は、監視が依存の表から決めて配る。レーンをまたぐ順番も、この層の順で決める。
+4. **切ってよい（結論を仮定にしてよい）のは、積公式の六つの項の出口と、枠組み（格子の定理）の境だけ。**当てはめ（D 版）は、そこに置く。一つの項の中では、つなぐ。
+   - 枠組み：`ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le`、`ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula`、`ProductFormula.TwistedLattice.mul_remainder_le_of_short_family`（すでに、六つの上界を仮定に取る形）。
+   - 項の出口（いまの D 版の名前。文書 `study/notes/mainInequality.tex` の節「六つの項と、根拠の定理」`sec:MI-ground` に、項ごとの定理と次の層の一覧が在る）：
+     - y・無限素点（長さ）：`span_setOf_normSqAt_projectedPoincare_le_eq_top`
+     - y・有限素点（割り切れ方）：`exists_targetMinorCoordinates_projectedPoincare`
+     - y の本数（ポアンカレ写像）：`exists_few_translates_finrank_map_ge`
+     - F（無限素点・有限素点）：`exists_normalizedChainVolume_at_goodTwists`（良いひねりの族 `exists_isRegularFamily`）
+     - z（補う族）：`exists_spanningAuxiliaryForms_at_goodTwists`
+     - 当てはめと組み立て：`New.Data.mul_totalRemainder_le_of_short_target_family`、`New.star_inequality`
+   - 出口の一覧は、目安である。ここに無い定理で、切るのが自然に見えるもの（一つの項の中の、大きな主題の境）が在れば、切らずに、案として出す。
+5. **(甲)（短い当てはめを、当てはめの層へまとめて移す）は、1〜4 の後。**対象は、残った出口の当てはめだけ。2026-12-04 の「(甲) をやってから (乙)」は、移すものの大半が途中の当てはめだと分かる前の決定なので、順を入れ替える。
+6. **引数が増えるのは、いまは受け入れる。**十数個を超えた主張は、これまでどおり、報告に一行ずつ書き、監視が区切りで一覧にする。新しい束・述語・構造体を作る時は、止めて案を出す（変わらない）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
