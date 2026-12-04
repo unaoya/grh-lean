@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-design.html">3 設計の理由：なぜ、この形か</a></div>
 <h2 id="sec:MI-scales"><span class="secno" data-lv="1">3.4</span> 大きさの条件と、誤差の出どころ</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok802zz-量の大きさ"><span class="secno" data-lv="2">3.4.1</span> 量の大きさ</h3>
+<h3 id="zztok803zz-量の大きさ"><span class="secno" data-lv="2">3.4.1</span> 量の大きさ</h3>
 <p><span class="anchor" id="sec:MI-sizes"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean"><span class="src">New/Setting/Sizes/Magnitudes.lean</span></a>。</p>
 <div class="env def" data-num="3.4.1" id="def:MI-sizes"><p class="env-head"><span class="env-name">定義 3.4.1</span><span class="env-title">（データの大きさの条件と、量の評価）</span></p>
@@ -44,13 +44,18 @@
 <li><p>ほかに、<span class="math inline">\(100m + 9 &lt; k\)</span>、<span class="math inline">\(m \le r/2\)</span> などが在るが、余裕は <span class="math inline">\(4.5\)</span> で、厳しくない。</p></li>
 </ul>
 <p>見つかった中で、いちばん厳しいのは <span class="math inline">\(1000\,m^9 \le k\)</span>（<span class="math inline">\(m^9 \approx x^{4.5}\)</span>）で、<span class="math inline">\(k \approx x^5\)</span> に対する余裕は <span class="math inline">\(x^{0.5}\)</span> である。指数は、<span class="math inline">\(4.5\)</span> を少し超えれば足りる。</p>
-<p><strong><span class="math inline">\(8\)</span>（<span class="math inline">\(\Delta = 2r^8\)</span>）：<span class="math inline">\(\Delta\)</span> は、<span class="math inline">\(10r^5\)</span> より大きくなければならない。</strong></p>
+<p><strong><span class="math inline">\(8\)</span>（<span class="math inline">\(\Delta = 2r^8\)</span>）：<span class="math inline">\(\Delta\)</span> は、下から <span class="math inline">\(r^7\)</span>、上から <span class="math inline">\(x^{42}/m\)</span> で、挟まれている</strong>（2026-12-04 の、二度目の調べで直した。その前は、「いちばん厳しいのは <span class="math inline">\(10r^5\)</span>、<span class="math inline">\(8\)</span> は余裕」と書いていたが、誤りだった。数の比べの中身は、主張だけ読んだ調査による）<strong>。</strong></p>
+<ul>
+<li><p><strong>下から、いちばん厳しいのは <span class="math inline">\(r^7 + 500r^3 \le \Delta = 2r^8\)</span></strong>（補うベクトルの側。制限が張ること。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/AuxiliaryForms/DeepLevelVanishing.lean"><span class="src">New/LowerBound/AuxiliaryForms/DeepLevelVanishing.lean</span></a> の中で、パラメータの間隔が <span class="math inline">\(r^7\)</span> 以上であることを使う。<span class="math inline">\(r^7\)</span> 自体は、<span class="math inline">\(10^{30}((2r + 1)^2\log\beta)^3 \le r^7\)</span> から要る）。推測：<span class="math inline">\((r^2)^3 = r^6\)</span> に、対数の因子が付くので <span class="math inline">\(r^7\)</span>、間隔は、それより大きいので <span class="math inline">\(r^8\)</span>。</p></li>
+<li><p><strong>上から</strong>：<span class="math inline">\((4m + 1)\,h_2 \le x^{42}\)</span>（<span class="math inline">\(h_2 = \Delta/2 = r^8 \approx x^{40}\)</span>。余裕は <span class="math inline">\(x^{1.5}\)</span> の程度）。階数 <span class="math inline">\(1\)</span> の持ち上げの、行の長さの幅 <span class="math inline">\(x^{42}\)</span>（解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.5.1</a>）は、ここから来る。ほかに、<span class="math inline">\(h_2^2 + b + a/x_1 \le a\)</span> など。</p></li>
+</ul>
+<p>以前に見つけていた条件（これらは、上の条件より、ゆるい）：</p>
 <ul>
 <li><p><span class="math inline">\(500r^3 + 10r^5 \le \Delta\)</span>（良い形式の重複度。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Representations/DiscreteSeries/HarishChandra/Parameters.lean#L81"><code>gapThreshold</code></a> の、<span class="math inline">\(A = 10r^5\)</span> での値）。これが、見つかった中で、いちばん大きい下からの条件である。</p></li>
 <li><p>ほかの下からの条件：<span class="math inline">\(500r^3 \le \Delta/2\)</span>、<span class="math inline">\(40k \le \Delta\)</span>、<span class="math inline">\(n_m \le \Delta/2\)</span>、<span class="math inline">\(q_1d &lt; \Delta/2\)</span>（<span class="math inline">\(q_1d\)</span> は、<span class="math inline">\(E\)</span> を含む円分体の導手。<span class="math inline">\(x^{11}\)</span> の程度）、<span class="math inline">\(3t \le \Delta/2\)</span>。</p></li>
 <li><p>上からの条件：<span class="math inline">\(\Delta^2 \le w_0(\tau)\)</span>、<span class="math inline">\(99(\Delta/2)^3 \le a/x_1\)</span> など。重さ <span class="math inline">\(w \ge a/x_1\)</span> が、<span class="math inline">\(x\)</span> のどの冪よりも大きいので、効かない。</p></li>
 </ul>
-<p>指数は、<span class="math inline">\(5\)</span> を少し超えれば足りる。<span class="math inline">\(8\)</span> は、余裕を見た数である。<span class="math inline">\(\Delta\)</span> が、重さの間の間隔として、なぜ要るか（表現の型を、互いに離す）は、ここでは説明していない。</p>
+<p>指数は、<span class="math inline">\(7\)</span> を超えなければならず、<span class="math inline">\(8.4\)</span> ほど（<span class="math inline">\(x^{42}/m\)</span>）より小さくなければならない。<span class="math inline">\(8\)</span> は、その間の数である。<span class="math inline">\(\Delta\)</span> が、重さの間の間隔として、なぜ要るか（表現の型を、互いに離す）は、ここでは説明していない。</p>
 <p><strong>まとめ。</strong></p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -84,15 +89,15 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(8\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\Delta \ge 10r^5\)</span></td>
-<td style="text-align: left;">余裕を見た数</td>
+<td style="text-align: left;"><span class="math inline">\(r^7 + 500r^3 \le \Delta\)</span>、<span class="math inline">\((4m + 1)\Delta/2 \le x^{42}\)</span></td>
+<td style="text-align: left;">下と上から、挟まれている（余裕は、<span class="math inline">\(r\)</span> 一つ分と、<span class="math inline">\(x^{1.5}\)</span>）</td>
 </tr>
 </tbody>
 </table></div>
 </div>
 <p>本当に要る指数が、いくつかは、丸めを外した後でないと、分からない：多くの誤差が、「<span class="math inline">\(x_1\)</span> 以下」「<span class="math inline">\(b\)</span> 以下」「<span class="math inline">\(u\)</span> 以下」と丸めてあり、元の大きさが見えない。途中の定理が、「この比べを仮定する」という形になれば（設定のデータを外す書き換え）、どの定理が、どの比べを要るかが、主張に出てくる。</p>
 </div>
-<h3 id="zztok831zz-主不等式の証明の中の大きさの比べ"><span class="secno" data-lv="2">3.4.2</span> 主不等式の証明の中の、大きさの比べ</h3>
+<h3 id="zztok834zz-主不等式の証明の中の大きさの比べ"><span class="secno" data-lv="2">3.4.2</span> 主不等式の証明の中の、大きさの比べ</h3>
 <p>主不等式の証明（段 (1)〜(6) は <a class="ref" href="sec-MI-application.html#sec:MI-assembly">2.3.4</a>）の中で、データの大きさの比べ（Lean では <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L428"><code>le_of_hasLogBound</code></a>）を使う所は、十四ある（2026-12-04 に数えた）。下の表は、そのうち、段 (4)〜(6) の十二である。ほかの二つは、段 (1) で、ほぼ等長の誤差を <span class="math inline">\(1/(8b^2)\)</span> 以下に（<span class="math inline">\(9/b^4 \le (8b^2)^{-1}\)</span>）、源を分岐した形式に限る損を <span class="math inline">\(2d/b^2\)</span> 以下に（<span class="math inline">\(b^{-8}\cdot5\log(1 + 2b^2) \le 2/b^2\)</span>）抑える所である。式は、Lean の証明に書いてあるもの。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:93%;">
@@ -167,10 +172,10 @@
 <li><p><strong>データの大きさの条件の役目。</strong>データの条件 <span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span> は、上の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、Lean の証明には書かれていない（自動の比べ。<a class="ref" href="#sec:MI-exponents">3.4.3</a>）。手の計算は、解釈 <a class="ref" href="#int:MI-which">3.4.7</a>。</p></li>
 </ul>
 </div>
-<h3 id="zztok841zz-冪で読む"><span class="secno" data-lv="2">3.4.3</span> 冪で読む</h3>
+<h3 id="zztok844zz-冪で読む"><span class="secno" data-lv="2">3.4.3</span> 冪で読む</h3>
 <p><span class="anchor" id="sec:MI-exponents"></span></p>
 <p class="note"><strong>この節の確かさ。</strong>Lean では、<a class="ref" href="#sec:MI-scales">3.4</a> の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 <span class="math inline">\(e^{l&#39;} \le F \le e^{l}\)</span> が登録してあり（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L52"><code>HasLogBound</code></a>）、<span class="math inline">\(l &lt; l&#39;\)</span> を、データの五つの条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L82"><code>scale_inequalities</code></a>）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。この節は、登録してある評価を読んで、手で計算したものである（機械で確かめたものではない）。</p>
-<h3 id="zztok846zz-不等式の三つの種類"><span class="secno" data-lv="2">3.4.4</span> 不等式の三つの種類</h3>
+<h3 id="zztok849zz-不等式の三つの種類"><span class="secno" data-lv="2">3.4.4</span> 不等式の三つの種類</h3>
 <p><span class="anchor" id="sec:MI-kinds"></span></p>
 <p><a class="ref" href="#sec:MI-scales">3.4</a> の不等式を、両辺の大きさで比べると、三つの種類に分かれる。</p>
 <div class="env ex" data-num="3.4.4" id="int:MI-kinds"><p class="env-head"><span class="env-name">解釈 3.4.4</span><span class="env-title">（種類ごとの一覧）</span></p>
@@ -245,7 +250,7 @@
 </table></div>
 </div>
 </div>
-<h3 id="zztok852zz-釣り合いの出どころ"><span class="secno" data-lv="2">3.4.5</span> 釣り合いの出どころ</h3>
+<h3 id="zztok855zz-釣り合いの出どころ"><span class="secno" data-lv="2">3.4.5</span> 釣り合いの出どころ</h3>
 <p><span class="anchor" id="sec:MI-origins"></span></p>
 <p>(i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で読んだ（読んだのは、丸めの一行と、その前後の式。そこに至る証明は読んでいない）。</p>
 <div class="env ex" data-num="3.4.5" id="int:MI-origins"><p class="env-head"><span class="env-name">解釈 3.4.5</span><span class="env-title">（<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差は、どこから来るか）</span></p>
@@ -257,7 +262,7 @@
 <li><p><strong>射影の分母（下界。本当の釣り合い）。</strong><span class="math inline">\(r\,\mathcal{B}\)</span> の <span class="math inline">\(\mathcal{B} = u/(mk)\)</span> は、良いひねりの、分母の和 <span class="math inline">\(\sum_pd_p\)</span> の上界として決めた数で、<span class="math inline">\(m\cdot r\cdot\mathcal{B} = u\,r/k \le L\)</span> となるように取ってある。印 <code>snap-20261202-8</code> で、和の丸める前の式が出た（9 章の、補題 <a class="ref" href="sec-C-goodtwists.html#lem:C-sums">9.1.10</a> の <span class="math inline">\(\Pi\)</span>）：主な項は <span class="math inline">\(4\cdot10^6\,f\,\tfrac{m}{k}\,b\log M\)</span>（<span class="math inline">\(\log M \approx 21\log b\)</span> なので、<span class="math inline">\(f\,\tfrac{m}{k}\,b\log b\)</span> の定数倍。印 <code>snap-20261202-11</code> より前は、<span class="math inline">\(27\,b\log b\)</span> に丸めてあった）。<span class="math inline">\(r\)</span> 倍して、<span class="math inline">\(m\)</span> 本ぶんで、<span class="math inline">\(f\,m^2\,b\log b\cdot(r/k)\)</span> の定数倍になる。つまり、これも、<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差である。2026-12-04 に確かめた：和で主になる結晶的な項の <span class="math inline">\(m/k\)</span> は、本当の量から来る。馴分岐の項の <span class="math inline">\(m/k\)</span> は、丸めである（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-lossside">3.3.9</a>）。</p></li>
 </ol>
 </div>
-<h3 id="zztok866zz-ここから読めること"><span class="secno" data-lv="2">3.4.6</span> ここから読めること</h3>
+<h3 id="zztok869zz-ここから読めること"><span class="secno" data-lv="2">3.4.6</span> ここから読めること</h3>
 <p><span class="anchor" id="sec:MI-reading"></span></p>
 <div class="env ex" data-num="3.4.6" id="int:MI-sqrt"><p class="env-head"><span class="env-name">解釈 3.4.6</span><span class="env-title">（<span class="math inline">\(m\)</span> が <span class="math inline">\(\sqrt{x}\)</span> である理由：案内）</span></p>
 

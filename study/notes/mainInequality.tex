@@ -253,7 +253,7 @@ $m$ & $m \gtrsim \sqrt{x}$ & 精度。主不等式は、ズレ $\lesssim 1/m$ �
  & $m^2 \lesssim x$ & $m$ によらない $f\,a$ の型の誤差と、$f\,m^2\,b$ の型の誤差の釣り合い（解釈~\ref{int:MI-m-balance}） \\[3pt]
 $r$（と $k$） & $1000\,m^9 \le k$、$r \gtrsim x^3$ & ポアンカレ写像の、損の指数など。いちばん厳しいのは $1000\,m^9 \le k$（解釈~\ref{int:MI-bignumbers}） \\[3pt]
 $f$ & $r^2 \times (\text{対数}) < f \lesssim x^{12}$ & 下：疎な集合 $\Phi_b$ が取れること、良い型の形式が在ること。上：選んだ群の位数の評価 \\[3pt]
-$\Delta$ & $\Delta \ge 10r^5$ & 良い形式の重複度（表現の型を、互いに離す） \\[3pt]
+$\Delta$ & $r^7 + 500r^3 \le \Delta$、$(4m + 1)\Delta/2 \le x^{42}$ & 補うベクトルの側の、制限が張ること（下から）。行の長さの幅（上から）。解釈~\ref{int:MI-bignumbers} \\[3pt]
 $x_1$ & $x$ の、証明に出てくる、どの冪よりも大きい。$\log x_1 \gtrsim x^{\varepsilon/6}$ & 誤差をまとめる。長さ $x_1$ では、素数の和のズレが、知られた定理で小さい \\[3pt]
 $b$ & $x_1$ の冪より大きい。$\log b \le x^{1/100}$。$q_1x_1 \mid b$ & 誤差をまとめる。$\log b$ の冪を、$x^{\varepsilon}$ に吸収する。$a/x_1$ が整数 \\[3pt]
 $p_0$、$p_1$ & $b^{10} \le p_i \le b^{11}$ & 二次モーメントの利得 $M^{-kf}$ が、損 $b^{c\,n^9f}$ に勝つ（解釈~\ref{int:PM-sizes}） \\[3pt]
@@ -2067,13 +2067,18 @@ $X = \log x$、$Y = \log x_1$、$B = \log b$、$\lambda = \log\log b$ と書く�
 \end{itemize}
 見つかった中で、いちばん厳しいのは $1000\,m^9 \le k$（$m^9 \approx x^{4.5}$）で、$k \approx x^5$ に対する余裕は $x^{0.5}$ である。指数は、$4.5$ を少し超えれば足りる。
 
-\textbf{$8$（$\Delta = 2r^8$）：$\Delta$ は、$10r^5$ より大きくなければならない。}
+\textbf{$8$（$\Delta = 2r^8$）：$\Delta$ は、下から $r^7$、上から $x^{42}/m$ で、挟まれている}（2026-12-04 の、二度目の調べで直した。その前は、「いちばん厳しいのは $10r^5$、$8$ は余裕」と書いていたが、誤りだった。数の比べの中身は、主張だけ読んだ調査による）\textbf{。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{下から、いちばん厳しいのは $r^7 + 500r^3 \le \Delta = 2r^8$}（補うベクトルの側。制限が張ること。\src{New/LowerBound/AuxiliaryForms/DeepLevelVanishing.lean} の中で、パラメータの間隔が $r^7$ 以上であることを使う。$r^7$ 自体は、$10^{30}((2r + 1)^2\log\beta)^3 \le r^7$ から要る）。推測：$(r^2)^3 = r^6$ に、対数の因子が付くので $r^7$、間隔は、それより大きいので $r^8$。
+\item \textbf{上から}：$(4m + 1)\,h_2 \le x^{42}$（$h_2 = \Delta/2 = r^8 \approx x^{40}$。余裕は $x^{1.5}$ の程度）。階数 $1$ の持ち上げの、行の長さの幅 $x^{42}$（解釈~\ref{int:sfin-birth}）は、ここから来る。ほかに、$h_2^2 + b + a/x_1 \le a$ など。
+\end{itemize}
+以前に見つけていた条件（これらは、上の条件より、ゆるい）：
 \begin{itemize}[leftmargin=*,nosep]
 \item $500r^3 + 10r^5 \le \Delta$（良い形式の重複度。\lean{gapThreshold} の、$A = 10r^5$ での値）。これが、見つかった中で、いちばん大きい下からの条件である。
 \item ほかの下からの条件：$500r^3 \le \Delta/2$、$40k \le \Delta$、$n_m \le \Delta/2$、$q_1d < \Delta/2$（$q_1d$ は、$E$ を含む円分体の導手。$x^{11}$ の程度）、$3t \le \Delta/2$。
 \item 上からの条件：$\Delta^2 \le w_0(\tau)$、$99(\Delta/2)^3 \le a/x_1$ など。重さ $w \ge a/x_1$ が、$x$ のどの冪よりも大きいので、効かない。
 \end{itemize}
-指数は、$5$ を少し超えれば足りる。$8$ は、余裕を見た数である。$\Delta$ が、重さの間の間隔として、なぜ要るか（表現の型を、互いに離す）は、ここでは説明していない。
+指数は、$7$ を超えなければならず、$8.4$ ほど（$x^{42}/m$）より小さくなければならない。$8$ は、その間の数である。$\Delta$ が、重さの間の間隔として、なぜ要るか（表現の型を、互いに離す）は、ここでは説明していない。
 
 \textbf{まとめ。}
 \begin{center}\small
@@ -2084,7 +2089,7 @@ $X = \log x$、$Y = \log x_1$、$B = \log b$、$\lambda = \log\log b$ と書く�
 $10^6$、$100$ & 表に在る $x$、$x_1$ の冪は、高々、数百乗 & 余裕 \\
 $22$ & $f > r^2\times(\text{対数})$。上からは $f \lesssim x^{12}$ & 窓の下の端。$r \approx x^5$ から決まる \\
 $5$ & $1000\,m^9 \le k$（$m^9 \approx x^{4.5}$） & 余裕は $x^{0.5}$ \\
-$8$ & $\Delta \ge 10r^5$ & 余裕を見た数 \\
+$8$ & $r^7 + 500r^3 \le \Delta$、$(4m + 1)\Delta/2 \le x^{42}$ & 下と上から、挟まれている（余裕は、$r$ 一つ分と、$x^{1.5}$） \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2538,7 +2543,7 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4k
 \midrule
 1 & \textbf{上の列で測ったベクトルが、下の列の像である}（シーソー） & 階数：$\dim Y_0 - \dim X_0 = m - 1$、一本ごとに、上は $t + 1$、下は $t$ 増える（弦が $1$ ずつ短くなる）。上の列の係数 $\Psi$ を、シーソーが要求するテンソルに合わせる（自由度の使い道）。弦の真ん中 $-N$ と、$X_j$ のレベル（$\pi_N$ を法とする条件） & \ref{sec:seesaw}、解釈~\ref{int:MI-m-twosources} \\[3pt]
 2 & \textbf{下の列が、定値の空間に着く} & 中心 $-w_1, \dots, -w_m$（$w_j = w + (2j + 1)h_2$）と、$Y_0$ のパラメータを、中心の間に、交互に置くこと。負の個数が、弦の側と一致する。持ち上げ一本で、中心を一つ入れる（長さ $t$ の塊） & 解釈~\ref{int:MI-m-twosources} \\[3pt]
-3 & \textbf{短い行が、上と下で、同じ量を出して、消える}（$\mathrm{main}$） & 上の列の短い行の長さ $w(\tau)$（$k$ 本）と、階数 $1$ の持ち上げの行の長さ $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。本数：主な組 $k/2$ 個を二乗して $k$ 本ぶん、持ち上げ $m$ 本。\textbf{正規化が共通}（真空の尺度、$\pi_M$ と jet の尺度。どちらも $s_\infty$ の $M/\Omega$ になる）。次数のずれ（$\le x^{42}$）は、数 $t$ に吸収する & 解釈~\ref{int:sfin-birth}、\ref{int:MI-main-vs-smain} \\[3pt]
+3 & \textbf{短い行が、上と下で、同じ量を出して、消える}（$\mathrm{main}$） & 上の列の短い行の長さ $w(\tau)$（$k$ 本）と、階数 $1$ の持ち上げの行の長さ $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。本数：主な組 $k/2$ 個を二乗して $k$ 本ぶん、持ち上げ $m$ 本。\textbf{正規化が共通}：どちらも、尺度 $\bar\pi_M\cdot\varpi_{\mathrm{jet}}$ と、真空の尺度の冪で、正規化してある（Lean で確かめた。下の「正規化が共通であること」）。行の長さのずれは、無限素点では単調性、有限素点では数 $t$ で払う & 解釈~\ref{int:sfin-birth}、\ref{int:MI-main-vs-smain} \\[3pt]
 4 & \textbf{長い行が、下の側に出ない} & 長い行は、高さ $1$ の列（$\Phi_a$ の素点で $a$ 本）にする。$X_m$ から $Y_m$ への分岐で、高さが $k$ より小さい列は、残らない & 解釈~\ref{int:MI-m-gainside} \\[3pt]
 5 & \textbf{長い行の、大きさの超過を消す} & レベルの素数 $p_N$ の窓：$\log p_N \approx m\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi)$。制限のスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ & 解釈~\ref{int:MI-pNflow}、\ref{int:MI-excess2} \\[3pt]
 6 & \textbf{残る量が、知りたい素数の和になる} & 体 $K$（重み $\Lambda_K$、周期 $\Omega$）。素点の集合 $\Phi_a$（$1 \bmod q_0$）と $\Phi_b$（$-1 \bmod q_0$）。重さ：$\Phi_b$ で $b$、ほかで $a/x_1$。相手の素点 $u(-\nu)\tau$ の重さが、どの類を、どこまで数えるかを決める & 解釈~\ref{int:MI-excess}、\ref{int:sfin-birth} \\[3pt]
@@ -2559,7 +2564,16 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4k
 \item 役目で分けると（解釈~\ref{int:MI-param-roles}）、6 が「量の形を決める」、3・4・5 が「ちょうど打ち消す」、7〜11 と、大きさの条件が「残りを小さくする、または、測れるようにする」に当たる。
 \end{itemize}
 
-\paragraph{分かっていないこと。}中心の間隔 $h_2 = r^8$ が、なぜ、その大きさか（規則が要る間隔より、ずっと大きい）。$S$ の階数を、$3m$ に選ぶ理由。$t$ を、$r$ の倍数にする理由。正規化が共通であること（3）を、Lean のどの補題が述べているか（定義の形からの読みで、一つの補題として確かめてはいない）。
+\paragraph{正規化が共通であること}（表の 3。2026-12-04 に、Lean の証明を読む調査で確かめた。核の定義は、書き手も読んだ）。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{同じ二つの定数で、正規化してある。}上の列の核（\lean{liftKernel}）は、微分を $\bar\pi_M\cdot\varpi_{\mathrm{jet}}$ 倍で測り、データは、整な真空（真空 $\times$ 真空の尺度の、階数乗）の平行移動である。階数 $1$ の持ち上げ（\lean{normalizedPairLift}）は、持ち上げに、（真空の尺度）${}^{\text{階数}}\cdot(\bar\pi_M\cdot\varpi_{\mathrm{jet}})^{\text{行の長さの和}}$ を掛けたものである。
+\item \textbf{$M/\Omega$ は、両側で、同じ仕組みから出る。}$M$ は $|\sigma(\bar\pi_M)|^2 = M$ から。$\Omega$ は、共役を取ったときの尺度 $|t|^2 = \Omega^{-1}$ から（\lean{exists_isJetConjugation}。上の列の大きさの定理も、階数 $1$ のノルムの等式も、この同じ補題を通る）。だから、両側に、同じ関数 \lean{jetSize}（$s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)$）が出る。\textbf{換算の定数は、無い。}
+\item \textbf{階乗の出どころは、違う。}上の列では、コーシー型の評価（$\rho^\ell \le \ell!\,e^{\cdots}$）から。階数 $1$ では、内積公式の側の、フック数（行一つの図形で $\ell!$）から。真空の尺度は、上では誤差の項になり、下では、同じ階数の組との比を取るので、消える。
+\item \textbf{有限素点でも、尺度は同じ}で、素数の和の $p$ での項は、両側とも、同じ関数 \lean{localPrimeSumTotal}。$\mathrm{main}$ は、両側とも、同じ \lean{mainAmount} として出る。
+\item \textbf{行の長さは、どちらも、ちょうど $w(\tau)$ ではない。}本当は、どちらも、持ち上げの重さ $w_j = w(\tau) + (2j + 1)h_2$ の近くにある（主な組の指標が、$j$ 本目の持ち上げの重さに結びついているから）。Lean は、どちらも、\textbf{共通の基準 $w(\tau)$} と比べている：上の列は、短い行の長さ $\le w(\tau) + h_2^2$、階数 $1$ は、$c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。ずれの費用：上の列は、無限素点で、箱の数ぶんの損、有限素点で、図形の比べの損（丸め $x^{60}$）。階数 $1$ は、無限素点で、単調性（向きが有利なので、ただ）、有限素点で、数 $t$（$|\sigma(t)| \le \exp(fmb/k)$）。
+\end{itemize}
+
+\paragraph{分かっていないこと。}$S$ の階数を、$3m$ に選ぶ理由。$t$ を、$r$ の倍数にする理由。$\Omega$ の値を、チョウラ・セルバーグの公式に結びつける証明（読んでいない）。中心の間隔 $h_2 = r^8$ は、下から $r^7$、上から $x^{42}/m$ で挟まれている、と分かった（解釈~\ref{int:MI-bignumbers}）。
 
 \subsection{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}
 

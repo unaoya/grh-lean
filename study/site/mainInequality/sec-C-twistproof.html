@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-twists.html">9 良いひねり</a></div>
 <h2 id="sec:C-twistproof"><span class="secno" data-lv="1">9.2</span> 良いひねりの存在：証明</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok3063zz-証明の流れ大まかに"><span class="secno" data-lv="2">9.2.1</span> 証明の流れ（大まかに）</h3>
+<h3 id="zztok3073zz-証明の流れ大まかに"><span class="secno" data-lv="2">9.2.1</span> 証明の流れ（大まかに）</h3>
 <p><span class="anchor" id="sec:C-twistflow"></span></p>
 <p class="note"><strong>この節の確かさ。</strong>調査の報告による。報告が証明の本文を読んだのは、出口の定理と、その下の二層までで、それより下（降下、リベの方法、整な <span class="math inline">\(p\)</span> 進ホッジ理論）は、注釈と主張だけである。文献の名前は、Lean の注釈に挙がっているもので、中身は確かめていない。</p>
 <p>定理 <a class="ref" href="sec-C-goodtwists.html#thm:C-goodtwists">9.1.9</a> の証明は、四つの段でできている。</p>
@@ -27,7 +27,7 @@
 <p>(b) から <span class="math inline">\(L\)</span> 値の比の条件が出て、(b) と (c) から分母の条件が出る。</p>
 <p><strong>議論の全体が、一つの <span class="math inline">\(p\)</span> について、<span class="math inline">\(p\)</span> 進の世界で行われる。</strong>(a) のガロア表現は <span class="math inline">\(p\)</span> 進の表現で、(b) のひねりは、<span class="math inline">\(p\)</span> を法とするセルマー群を小さくするように、<span class="math inline">\(p\)</span> に合わせて補助の素点を選び、(c) の合同も、<span class="math inline">\(p\)</span> を法とする合同である。別の素数については、別のガロア表現、別の補助の素点、別のひねりになる。定理 C で、ひねりを素点ごとに選ぶことになる理由は、ここにある（<a class="ref" href="sec-C-defissue.html#sec:C-defissue">11.1</a>）。</p>
 <p><strong>規模。</strong>Lean では、データによらない一般の理論が 38 ファイル（約 25,600 行。(b) の降下とひねりの一般形、(c) の代数、補助の素点のヘッケ環、整な <span class="math inline">\(p\)</span> 進ホッジ理論）、データへの当てはめが 19 ファイル（約 11,400 行。(a) と、(b)・(c) の仮定を確かめる所）。</p>
-<h3 id="zztok3070zz-ひねりの定理一般の形"><span class="secno" data-lv="2">9.2.2</span> ひねりの定理（一般の形）</h3>
+<h3 id="zztok3080zz-ひねりの定理一般の形"><span class="secno" data-lv="2">9.2.2</span> ひねりの定理（一般の形）</h3>
 <p><span class="anchor" id="sec:C-twistgeneral"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">KeyTheorems/GoodTwists/Auxiliary/PrimeSets.lean</span>、<span class="src">NumberTheory/NumberFields/General/NumberTheory/CoefficientRings.lean</span>、<span class="src">KeyTheorems/GoodTwists/Selmer/SelmerData.lean</span>、<span class="src">KeyTheorems/GoodTwists/Selmer/StickelbergerSystems.lean</span>、<span class="src">KeyTheorems/GoodTwists/Selmer/GeneralTheorem.lean</span>、<span class="src">KeyTheorems/GoodTwists/Selmer/Line.lean</span>。</p>
 <p>流れの (b) の、中心の定理である。データは出てこない。設定は、CM 体 <span class="math inline">\(E\)</span>、素数 <span class="math inline">\(p\)</span>、ガロア群 <span class="math inline">\(\Gamma_E = \mathrm{Gal}(\bar{\mathbb{Q}}/E)\)</span> だけである。<span class="math inline">\(v\)</span> を、<span class="math inline">\(\bar{\mathbb{Q}}_p\)</span> の付値で <span class="math inline">\(v(p) = 1\)</span> のものとする。定義と主張は、Lean の本文を読んだ。証明は、冒頭しか読んでいない。</p>
@@ -81,7 +81,7 @@
 <li><p><strong>定理 C への当てはめ</strong>（調査の報告による。まだ読んでいない）。<span class="math inline">\(T_i\)</span> は、持ち上げの空間の固有系のガロア表現の主成分から作り、<span class="math inline">\(\beta_{T_i} \le (4f + 3)\,r\,v_p(N_{\mathrm{GL}})\)</span>。<span class="math inline">\(Y_k\)</span> は、ひねったヘッケの <span class="math inline">\(L\)</span> 値を補間する群環の元から作る。<span class="math inline">\(\varepsilon = 2^{-p}\)</span> と取ると、(2) のセルマー群の長さの上界が <span class="math inline">\(\mathrm{sel}_p = (4f + 3)\,r\,v_p(N_{\mathrm{GL}}) + 2^{-p}\)</span>、(4) の分岐の上界が <span class="math inline">\(\mathrm{ram}_p = 2^{-p}\)</span> になる（印 <code>snap-20261202-11</code> の定義による読み。(3) の <span class="math inline">\(L\)</span> 値の側は <span class="math inline">\(r_p\)</span>）。</p></li>
 </ul>
 </div>
-<h3 id="zztok3106zz-リベの方法セルマー群が短ければ射影の分母は小さい"><span class="secno" data-lv="2">9.2.3</span> リベの方法：セルマー群が短ければ、射影の分母は小さい</h3>
+<h3 id="zztok3116zz-リベの方法セルマー群が短ければ射影の分母は小さい"><span class="secno" data-lv="2">9.2.3</span> リベの方法：セルマー群が短ければ、射影の分母は小さい</h3>
 <p><span class="anchor" id="sec:C-ribet"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaLift/DescentPair/ProjectionDenominators.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/DescentPair/FalseLifts.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/DenominatorForLifts.lean"><span class="src">New/LowerBound/RegularFamily/DenominatorForLifts.lean</span></a>、<span class="src">KeyTheorems/GoodTwists/LiftRepresentations/SelmerHypotheses.lean</span>、<span class="src">KeyTheorems/GoodTwists/Denominators/DenominatorBound.lean</span>、<span class="src">KeyTheorems/GoodTwists/Denominators/RibetOperators.lean</span>、<span class="src">KeyTheorems/GoodTwists/Selmer/AuxiliaryTwists.lean</span>。</p>
 <p>流れの (c) である。設定は、持ち上げ一つ：対 <span class="math inline">\(O\)</span>（階数 <span class="math inline">\(r&#39;\)</span> の空間 <span class="math inline">\(W\)</span> から、階数 <span class="math inline">\(n&#39;\)</span> の定値の空間 <span class="math inline">\(V\)</span> へ。<span class="math inline">\(t&#39; = n&#39; - r&#39;\)</span>）、素数 <span class="math inline">\(p\)</span> と <span class="math inline">\(\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p\)</span>、ひねり <span class="math inline">\(\vartheta\)</span>。<span class="math inline">\(\mathcal{A}(V)\)</span> を、<span class="math inline">\(V\)</span> の上の形式の空間とする。出口の定理の主張と、そこに出る定義は、Lean の本文を読んだ。証明は読んでいない（下の「仕組み」は、ファイルの冒頭の解説による）。</p>
@@ -171,7 +171,7 @@
 <li><p><strong>もとのテイラー・ワイルズの議論との違い</strong>：極限は取らない。補助の素点の集合を一つ取り、その上で、「ノルムで、<span class="math inline">\(c\)</span> 倍まで割れる」という一点だけを使う。目的が、「等しいこと」（<span class="math inline">\(R = T\)</span>）でなく、「分母の上界」なので、弱い形（<span class="math inline">\(c\)</span> 倍まで）で足り、<span class="math inline">\(c\)</span> の分は、費用として払う。素数ごとの費用の式に、有限群の位数の付値が出てくるのは、ここからだと思われる（推測。<span class="math inline">\(c\)</span> と <span class="math inline">\(N_{\mathrm{GL}}\)</span> の関係は、確かめていない）。</p></li>
 </ul>
 </div>
-<h3 id="zztok3180zz-二つの世界をつなぐ主張l-値の比と群環の元射影の分母とセルマー群"><span class="secno" data-lv="2">9.2.4</span> 二つの世界をつなぐ主張：<span class="math inline">\(L\)</span> 値の比と群環の元、射影の分母とセルマー群</h3>
+<h3 id="zztok3190zz-二つの世界をつなぐ主張l-値の比と群環の元射影の分母とセルマー群"><span class="secno" data-lv="2">9.2.4</span> 二つの世界をつなぐ主張：<span class="math inline">\(L\)</span> 値の比と群環の元、射影の分母とセルマー群</h3>
 <p><span class="anchor" id="sec:C-bridge"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/RegularFamily/Twisting/LValueSystems.lean"><span class="src">New/LowerBound/RegularFamily/Twisting/LValueSystems.lean</span></a>、<span class="src">KeyTheorems/GoodTwists/Selmer/DivisibleTwists.lean</span>。</p>
 <p>良いひねりの条件は、保型形式の側の言葉（<span class="math inline">\(L\)</span> 値の比、射影の分母）で述べてある。証明は、それを、ガロア表現の側の言葉（群環の元の値、セルマー群の長さ）に直して行う。両方の言葉が、一つの主張に出てくる定理を、ここに並べる。主張と docstring は読んだ。証明は読んでいない。</p>
