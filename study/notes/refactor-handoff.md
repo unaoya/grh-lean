@@ -2385,6 +2385,16 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 5. **(甲)（短い当てはめを、当てはめの層へまとめて移す）は、1〜4 の後。**対象は、残った出口の当てはめだけ。2026-12-04 の「(甲) をやってから (乙)」は、移すものの大半が途中の当てはめだと分かる前の決定なので、順を入れ替える。
 6. **引数が増えるのは、いまは受け入れる。**十数個を超えた主張は、これまでどおり、報告に一行ずつ書き、監視が区切りで一覧にする。新しい束・述語・構造体を作る時は、止めて案を出す（変わらない）。
 
+### レーン B：「146-層1-射影と自動生成の宣言」への返事（2026-12-05、人が決めた）
+
+既存の二つの構造体（述語）をやめて、不等式をそのまま並べる案。**案のとおりでよい。**
+
+- `New.Data.IsIntegralAndSmall`（`New/LowerBound/CarrierForms/FirstFactorKernelBounds.lean`。欄 `weylGauge_le_one`、`weylNormSq_le`）：やめる。第一因子の一般の定理の結論に、二つの評価を連言で書く。許す素数 `allowed : ℕ → Prop`、共役の評価が要る条件 `atTrivial : Prop`、ノルムの上界 `B : ℝ` を引数に。
+  - 二つの評価に付いている条件（法と素な素数で／ひねりが無いとき）は、並べた後も、そのまま保つ。
+- `New.Data.IsSmallSpecialization`（`New/LowerBound/ComparisonGeometry/LineCoordinates.lean`。欄 `norm_entry_le`、`norm_value_le`）：やめる。既存の `HasWeightNormSqLeIf` の条件の引数に、二つの一様な上界を連言で渡す。比べる数 `R : ℝ` を明示する。
+- 引数に出す数（`B`、`R`）は、標準の当てはめで、いまと同じ数（`exp (f * m * b * log b ^ 2)`、`D.M ^ 4`）を入れる。結論は丸めない。
+- 理由：どちらも、数の上界を、名前の付いた束に包んだもの。D を外すと、その数を引数に出すことになり、述語には、二つの不等式を並べただけの中身しか残らない。使われている所も少ない（5 か所と 4 か所）。文書（mainInequality.tex、endgame-grh.tex）は、どちらの名前も引いていない。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
