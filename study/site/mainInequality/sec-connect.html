@@ -17,7 +17,7 @@
 <li><p>シーソー恒等式（<a class="ref" href="sec-seesaw.html#sec:seesaw">6.2</a>）：<span class="math inline">\(\mathrm{L}_{1,\mathbf{c}_1}(\varphi) = \Theta_1(c_{\mathrm{ss}}^{-1}\mathcal{P}\varphi)\)</span>。下の列の側の量の、上限ノルムの評価になる。</p></li>
 <li><p>上限ノルムから、二乗和のノルムへ（類の数を掛ける）。<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける（部品 6）：二乗和のノルムのまま。合わせて <span class="math inline">\(K_{\mathrm{cl}}\)</span> 倍。これで、定理 A(a)（定理 <a class="ref" href="sec-stateAa.html#thm:Aa">6.3.4</a>）。</p></li>
 </ol>
-<h3 id="zztok1434zz-図形の大きさと行の勘定"><span class="secno" data-lv="2">6.4.1</span> 図形の大きさと、行の勘定</h3>
+<h3 id="zztok1523zz-図形の大きさと行の勘定"><span class="secno" data-lv="2">6.4.1</span> 図形の大きさと、行の勘定</h3>
 <p><span class="anchor" id="sec:rows"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Sizes/RowSize.lean"><span class="src">New/YoungDiagram/Sizes/RowSize.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ChainSize.lean"><span class="src">New/UpperBound/Size/ChainSize.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>。</p>
 <p>サブゴールの右辺に出てくる量 <span class="math inline">\(S_j\)</span>（図形の大きさ）を定義し、それを主な量 <span class="math inline">\(\mathrm{main}\)</span>、<span class="math inline">\(\mathrm{rem}\)</span> と比べる。中身は、ヤング図形の箱の数え上げと、数の計算だけである。定理 A(b) では、割り切れ方の指数と <span class="math inline">\(\mathrm{gain}_p\)</span> の比較（定理 <a class="ref" href="sec-proofAb.html#thm:divbound">7.3.13</a>）が、これに当たる。</p>
@@ -87,11 +87,11 @@
   &amp; m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) - \#\Phi_a\,a\log p_N \\
   &amp;\qquad\le\; \mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + 32fa\log b .\end{aligned}\]</span> Lean に、この形の独立した補題は無い（使う所で、(2) と (3) から出す）。</p>
 <ul>
-<li><p><strong>保型形式も、テータ関数も、出てこない。</strong>定義 <a class="ref" href="part-stage.html#def:data">2.0.1</a>、<a class="ref" href="part-stage.html#def:quantities">2.0.13</a>、<a class="ref" href="part-stage.html#def:primenumbers">2.0.18</a> の数の間の関係で、使うのは、定義と、<span class="math inline">\(D\)</span> の条件と、初等的な計算だけである（Lean で、使う宣言を全部たどって確かめた：データの定義と、素数の和の定義だけ）。</p></li>
+<li><p><strong>保型形式も、テータ関数も、出てこない。</strong>定義 <a class="ref" href="part-stage.html#def:data">2.0.1</a>、<a class="ref" href="part-stage.html#def:quantities">2.0.13</a>、<a class="ref" href="part-stage.html#def:primenumbers">2.0.19</a> の数の間の関係で、使うのは、定義と、<span class="math inline">\(D\)</span> の条件と、初等的な計算だけである（Lean で、使う宣言を全部たどって確かめた：データの定義と、素数の和の定義だけ）。</p></li>
 <li><p>(1) は、素数ごとの <span class="math inline">\(s_p\)</span> を、素数について足すと <span class="math inline">\(s_{\mathrm{fin}}\)</span> になる、という和の並べ替え（<span class="math inline">\(\Lambda(p^e) = \log p\)</span>）。(2) は、(1) と、main、rem の定義から。</p></li>
 <li><p><strong>(3) は、<span class="math inline">\(p_N\)</span> の大きさの条件が、何のためにあるかを示す。</strong>スターリングの公式で <span class="math inline">\(s_\infty(a) - s_{\mathrm{main}} \le a\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi) + 1 + \tfrac12\log a\)</span>（<span class="math inline">\(a\log a\)</span> と定数 <span class="math inline">\(c_1\)</span> は打ち消す）。これの <span class="math inline">\(m\)</span> 倍は、<span class="math inline">\(a\)</span> に比例する大きい量である。<span class="math inline">\(\log p_N \ge \log p_N^- = m\log\bar{w} + (m - 1)\log(M\,\mathrm{rd}_E/2\pi) - \tfrac{15}{2}\log b\)</span> なので、<span class="math inline">\(a\log p_N\)</span> を引くと、大きい項が打ち消して、<span class="math inline">\(a\log b\)</span> の定数倍が残る。つまり、<strong><span class="math inline">\(p_N\)</span> は、長い行の大きさ <span class="math inline">\(m\,s_\infty(a)\)</span> が、素数の和の期待値 <span class="math inline">\(m\,s_{\mathrm{main}}\)</span> より余る分を、<span class="math inline">\(p_N^{-a}\)</span> で打ち消す大きさに選んである</strong>。使うのは、窓の下の端だけ（証明の本文を読んだ）。</p></li>
 </ul>
-<h3 id="zztok1479zz-サブゴール上の列の反復持ち上げの大きさ"><span class="secno" data-lv="2">6.4.2</span> サブゴール：上の列の反復持ち上げの大きさ</h3>
+<h3 id="zztok1568zz-サブゴール上の列の反復持ち上げの大きさ"><span class="secno" data-lv="2">6.4.2</span> サブゴール：上の列の反復持ち上げの大きさ</h3>
 <p><span class="anchor" id="sec:subgoal"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/ChainSize.lean"><span class="src">New/UpperBound/Size/ChainSize.lean</span></a>、<span class="src">AutomorphicTheory/ThetaFunction/Galois/JetConjugationData.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Sizes/RowSize.lean"><span class="src">New/YoungDiagram/Sizes/RowSize.lean</span></a>、<span class="src">AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean</span>。</p>
 <p>定理 A(a) の証明の中で、まず目指す定理を一つ決める。<strong>上の列だけ</strong>で述べられ、上の列だけで証明される定理である。下の列も、ポアンカレ写像も、シーソー恒等式も、<span class="math inline">\(Y_m\)</span> への制限も出てこない。</p>
@@ -122,7 +122,7 @@
 <p><span class="math inline">\(\psi \in \mathrm{Tm}\)</span>、<span class="math inline">\(\Psi\)</span> を、条件 (d)（不変性）を満たす係数、<span class="math inline">\(\sigma \in \mathrm{Aut}\,\mathbb{C}\)</span> とし、実数 <span class="math inline">\(c_j \ge 0\)</span>（<span class="math inline">\(j &lt; m\)</span>）が <span class="math display">\[\bigl\|\sigma\bigl(J_j(\omega(g, g&#39;)\phi_{\mathbf{x},j})\,\xi\bigr)\bigr\| \le c_j\cdot\|\sigma(\xi)\|\qquad(\forall\,\mathbf{x} \in \mathrm{supp}\,\Psi,\ g,\ g&#39;,\ \xi)\]</span> を満たすとする。<span class="math inline">\(\varphi \in \mathcal{A}_X\)</span>、<span class="math inline">\(R \in \mathbb{R}\)</span>、<span class="math inline">\(\|\sigma(\varphi(g))\| \le R\)</span>（<span class="math inline">\(\forall\,g \in G_0\)</span>）なら <span class="math display">\[\bigl\|\sigma\bigl((\Theta^X_{\psi,\Psi}\varphi)(g_m)\bigr)\bigr\| \;\le\; \prod_{j &lt; m}\#\mathrm{Cl}_j\;\cdot\;\sum_{\mathbf{x}}|\sigma(\Psi(\mathbf{x}))|\;\cdot\;\prod_{j &lt; m}c_j\;\cdot\;R\qquad(\forall\,g_m \in G_m) .\]</span></p>
 </div>
 <p><a class="ref" href="#sec:blockview">6.4.4</a> の読み方（ブロックベクトルに、ブロック行列を <span class="math inline">\(m\)</span> 回掛ける）を、そのまま不等式にしたものである：項の数（類の数の積）、係数の和、行列一つの倍率の積、源の大きさ。</p>
-<h3 id="zztok1512zz-部品-2-とサブゴールの証明"><span class="secno" data-lv="2">6.4.3</span> 部品 2 と、サブゴールの証明</h3>
+<h3 id="zztok1601zz-部品-2-とサブゴールの証明"><span class="secno" data-lv="2">6.4.3</span> 部品 2 と、サブゴールの証明</h3>
 <p><span class="anchor" id="sec:part2"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean</span>、<span class="src">AutomorphicTheory/ThetaLift/Kernels/KernelConjugateGrowth.lean</span>。</p>
 <div class="env thm" data-num="6.4.10" id="sub:thm:onekernel"><p class="env-head"><span class="env-name">定理 6.4.10</span><span class="env-title">（部品 2：行列一つの大きさ（jet の評価 ①））</span></p>
@@ -134,7 +134,7 @@
 <div class="proof">
 <p><em>定理 <a class="ref" href="#sub:thm:goalA">6.4.7</a>（サブゴール）の証明（Lean の証明の本文を読んだ）.</em> 定理 <a class="ref" href="#sub:thm:goalAnat">6.4.9</a> を、<span class="math inline">\(\psi = 1\)</span>、<span class="math inline">\(c_j = \exp(\gamma_j)\)</span>（部品 2）、<span class="math inline">\(R = e^{B/2}\)</span> で使う。<span class="math inline">\(\Psi \in \mathrm{Ch}^{\mathrm{w}}_1(C)\)</span> なので、係数の和は <span class="math inline">\(e^C\)</span> 以下。 <span class="math display">\[\bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\| \;\le\; \prod_{j &lt; m}\#\mathrm{Cl}_j\cdot e^{C}\cdot\exp\Bigl(\sum_{j &lt; m}\gamma_j\Bigr)\cdot e^{B/2} .\]</span> 二乗して、<span class="math inline">\(\sum_j\gamma_j = \tfrac12\sum_jS_j + \sum_j(\gamma_j - \tfrac12S_j)\)</span> と分ける。 ◻</p>
 </div>
-<h3 id="zztok1526zz-サブゴールの読み方ブロック行列の積と誤差の出どころ"><span class="secno" data-lv="2">6.4.4</span> サブゴールの読み方：ブロック行列の積と、誤差の出どころ</h3>
+<h3 id="zztok1615zz-サブゴールの読み方ブロック行列の積と誤差の出どころ"><span class="secno" data-lv="2">6.4.4</span> サブゴールの読み方：ブロック行列の積と、誤差の出どころ</h3>
 <p><span class="anchor" id="sec:blockview"></span></p>
 <p>サブゴール（定理 <a class="ref" href="#sub:thm:goalA">6.4.7</a>）は、「ベクトルに、行列を繰り返し掛けたものの大きさ」の評価である。その見方と、右辺の四つの項（<span class="math inline">\(\sum_jS_j\)</span> と、<span class="math inline">\(E_{\mathrm{chain}}(C)\)</span> の三つの項：類の数、係数の和、行列一つの定数。丸めた形では <span class="math inline">\(m\,x^{30}\)</span>、<span class="math inline">\(x^{60}\)</span>、<span class="math inline">\(m\,x^{50}\)</span>）の出どころを、ここにまとめる。主張は、Lean と照らしたものである。仕組みの説明のうち、行列一つの評価の中身は、コードの調査の報告による。</p>
 <h4 id="保型形式はブロックベクトル">保型形式は、ブロックベクトル。</h4>
@@ -222,14 +222,14 @@
 </div>
 <p>持ち上げの中身を見ているのは、<span class="math inline">\(S_j\)</span> だけである。ほかの三つは、数え上げの数で、<span class="math inline">\(x^{30}\)</span>、<span class="math inline">\(x^{50}\)</span>、<span class="math inline">\(x^{60}\)</span> という指数そのものに意味は無い（それぞれの定数を、<span class="math inline">\(x\)</span> の冪で丸めたもの）。類の数は、一行のブロックを、ただ三角不等式で足した結果で、ブロックどうしの打ち消しは使っていない。係数の条件 (c) を満たす <span class="math inline">\(\Psi\)</span> が実際にあることは、シーソー恒等式の側で示される（定義 <a class="ref" href="sec-seesaw.html#def:composite">6.2.1</a> (5) の (c) と、定理 <a class="ref" href="#sub:thm:glued">6.4.20</a> の証明）。</p>
 <p>割り切れ方のサブゴール（定理 <a class="ref" href="sec-proofAb.html#thm:gaugechain">7.3.5</a>）も、同じブロック行列の積の評価である。<span class="math inline">\(p\)</span> 進のゲージは超距離なので、一行のブロックを足しても、係数を掛けて足しても、最大より大きくならない：類の数も、係数の絶対値の和も出てこず、行列一つの倍率の積だけが残る。</p>
-<h3 id="zztok1539zz-サブゴールの後行の勘定を入れた形"><span class="secno" data-lv="2">6.4.5</span> サブゴールの後：行の勘定を入れた形</h3>
+<h3 id="zztok1628zz-サブゴールの後行の勘定を入れた形"><span class="secno" data-lv="2">6.4.5</span> サブゴールの後：行の勘定を入れた形</h3>
 <p><span class="anchor" id="sub:sec:rowsB"></span><span class="anchor" id="sub:thm:goal"></span></p>
 <p>サブゴール（定理 <a class="ref" href="#sub:thm:goalA">6.4.7</a>）の右辺の <span class="math inline">\(\sum_{j&lt;m}S_j\)</span> を、補題 <a class="ref" href="#sub:thm:rows">6.4.4</a> で抑えると <span class="math display">\[\bigl\|\sigma\bigl((\Theta^X_\Psi\varphi)(g_m)\bigr)\bigr\|^2
   \;\le\; \exp\biggl(B + m\Bigl(\#\Phi_a\cdot s_\infty(a) + k\sum_{\tau \in \Phi}s_\infty\bigl(w(\tau)\bigr)\Bigr) + \mathrm{slack} + E_{\mathrm{chain}}(C)\biggr) .\]</span> Lean では、これは、次の節（制限した反復持ち上げ）の証明の中の、一段である。</p>
 <ul>
 <li><p>右辺の主な部分は、主な行だけの和：持ち上げ一本につき、a-place ごとに長さ <span class="math inline">\(a\)</span> の長い行一本と、素点ごとに長さ <span class="math inline">\(w(\tau)\)</span> の短い行 <span class="math inline">\(k\)</span> 本。主不等式の主項 main の中の <span class="math inline">\(k\)</span> と <span class="math inline">\(s_\infty(w(\tau))\)</span> が、この形で現れる。</p></li>
 </ul>
-<h3 id="zztok1544zz-部品-4値が小さい形式が張る"><span class="secno" data-lv="2">6.4.6</span> 部品 4：値が小さい形式が張る</h3>
+<h3 id="zztok1633zz-部品-4値が小さい形式が張る"><span class="secno" data-lv="2">6.4.6</span> 部品 4：値が小さい形式が張る</h3>
 <p><span class="anchor" id="sec:step-span"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">AutomorphicTheory/AutomorphicForm/General/ShortForms.lean</span>、<span class="src">Representations/UnitaryGroups/Adelic/Reduction/FirstMinimumShortBases.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/AutomorphicForm/SourceForms/RamifiedShortSpanning.lean"><span class="src">New/AutomorphicForm/SourceForms/RamifiedShortSpanning.lean</span></a>。</p>
 <div class="env def" data-num="6.4.11" id="def:valueshort"><p class="env-head"><span class="env-name">定義 6.4.11</span><span class="env-title">（値が小さい形式）</span></p>
@@ -280,7 +280,7 @@
 <li><p>源の空間だけの主張で、持ち上げは出てこない。Lean でも、保型形式のまとまり（<span class="sans-serif">AutomorphicForm</span>）に置いてある。定理 A(b) の「余長が小さい加群」（定理 <a class="ref" href="sec-proofAb.html#thm:localmodule">7.3.17</a>）に当たる段だが、こちらは、損なしに張る。</p></li>
 </ul>
 </div>
-<h3 id="zztok1582zz-部品-5合成持ち上げの大きさ制限レベル-p_n糊付け"><span class="secno" data-lv="2">6.4.7</span> 部品 5：合成持ち上げの大きさ（制限、レベル <span class="math inline">\(p_N\)</span>、糊付け）</h3>
+<h3 id="zztok1671zz-部品-5合成持ち上げの大きさ制限レベル-p_n糊付け"><span class="secno" data-lv="2">6.4.7</span> 部品 5：合成持ち上げの大きさ（制限、レベル <span class="math inline">\(p_N\)</span>、糊付け）</h3>
 <p><span class="anchor" id="sec:step-restrict"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean"><span class="src">New/ThetaLift/UpperRow/ColumnLiftData.lean</span></a>、<span class="src">AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Size/CompositeLiftSize.lean"><span class="src">New/UpperBound/Size/CompositeLiftSize.lean</span></a>、<span class="src">AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Weights/Weights.lean"><span class="src">New/YoungDiagram/Weights/Weights.lean</span></a>、<span class="src">AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ChainDatumExpansion.lean"><span class="src">New/ThetaLift/UpperRow/ChainDatumExpansion.lean</span></a>。</p>
 <div class="env def" data-num="6.4.16" id="def:complifterr"><p class="env-head"><span class="env-name">定義 6.4.16</span><span class="env-title">（制限と、合成持ち上げの誤差）</span></p>
@@ -327,7 +327,7 @@
 <div class="env ex" data-num="6.4.21"><p class="env-head"><span class="env-name">解釈 6.4.21</span><span class="env-title">（合成持ち上げのノルム）</span></p>
 <p>定理 <a class="ref" href="#sub:thm:glued">6.4.20</a> は、合成持ち上げ <span class="math inline">\(\mathrm{L}_{1,\mathbf{c}} : \mathcal{A}_X \to \mathcal{A}(Y_m)\)</span> が、上限ノルムをどれだけ増やすかの上界である： <span class="math display">\[\bigl\|\mathrm{L}_{1,\mathbf{c}}(\varphi)\bigr\|_{\infty,\sigma}^2 \;\le\; \exp\Bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + E_{\mathrm{comp}}\Bigr)\cdot\|\varphi\|_{\infty,\sigma}^2 .\]</span> <span class="math inline">\(E_{\mathrm{comp}} \le fa(\log b)^3\)</span>（補題 <a class="ref" href="sec-stateAa.html#thm:Aapre">6.3.5</a>）。</p>
 </div>
-<h3 id="zztok1633zz-部品-6tildee_0s-を掛ける"><span class="secno" data-lv="2">6.4.8</span> 部品 6：<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける</h3>
+<h3 id="zztok1722zz-部品-6tildee_0s-を掛ける"><span class="secno" data-lv="2">6.4.8</span> 部品 6：<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛ける</h3>
 <p><span class="anchor" id="sec:step-cB"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/LowerRow/GoodProjectionLifts.lean"><span class="src">New/ThetaLift/LowerRow/GoodProjectionLifts.lean</span></a>。</p>
 <div class="env thm" data-num="6.4.22" id="lem:goodproj"><p class="env-head"><span class="env-name">補題 6.4.22</span><span class="env-title">（<span class="math inline">\(\tilde{e}_0\,s\)</span> を掛けても、二乗和のノルムは高々 <span class="math inline">\((\#\bar{\mathsf G})^4\)</span> 倍）</span></p>
@@ -356,7 +356,7 @@
 <li><p><span class="math inline">\(e_0\,s\)</span> は、直交射影と、ノルムを変えない作用の合成なので、ノルムを増やさないはずである。<span class="math inline">\((\#\bar{\mathsf G})^4\)</span> のうち、<span class="math inline">\((\#\bar{\mathsf G})^2\)</span> は、<span class="math inline">\(\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0\)</span> の <span class="math inline">\(\#\bar{\mathsf G}\)</span> から、残りの <span class="math inline">\((\#\bar{\mathsf G})^2\)</span> は、和を項ごとに評価したことから来る（解釈 <a class="ref" href="part-stage.html#int:cB">2.0.12</a>）。</p></li>
 <li><p>保型形式の話は、段 1、2。段 3 は有限群の表現論、段 4、5 は数え上げ。</p></li>
 </ul>
-<h3 id="zztok1644zz-組み立て定理-aa-の証明"><span class="secno" data-lv="2">6.4.9</span> 組み立て：定理 A(a) の証明</h3>
+<h3 id="zztok1733zz-組み立て定理-aa-の証明"><span class="secno" data-lv="2">6.4.9</span> 組み立て：定理 A(a) の証明</h3>
 <p><span class="anchor" id="sec:assemble"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/ProjectedPoincareNorm.lean"><span class="src">New/UpperBound/ProjectedPoincareNorm.lean</span></a>。</p>
 <p>Lean の証明は、二つの宣言に分かれている（ノルムの含意、定理）。順に書く。</p>

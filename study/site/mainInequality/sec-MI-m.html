@@ -9,12 +9,12 @@
 <p><span class="anchor"></span></p>
 <p>全体像に関わる話を、一つの節にまとめる：主不等式の中で、評価の強さを決めるのは <span class="math inline">\(m\)</span> だけであること。<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> より大きく取れないのは、どこで効いているか。そして、<span class="math inline">\(m\)</span> は、持ち上げの回数である前に、空間の形（階数と符号）を決めている数であること。</p>
 <p class="note"><strong>この節の確かさ。</strong>空間の添字の集合と、符号の定義は、Lean の定義を読んだ。符号の個数は、定義の式から手で数えた（Lean に、個数を述べる補題があるかは、探していない）。三角形と比較作用素の説明は、定義と、主張の一部と、ファイルの注釈による。証明は読んでいない。「なぜそうなっているか」の部分は、解釈である。</p>
-<h3 id="zztok910zz-m-を-sqrtx-に近く取りたい"><span class="secno" data-lv="2">5.2.1</span> <span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> に近く取りたい</h3>
+<h3 id="zztok999zz-m-を-sqrtx-に近く取りたい"><span class="secno" data-lv="2">5.2.1</span> <span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> に近く取りたい</h3>
 <p><span class="anchor" id="sec:MI-m-want"></span></p>
 <div class="env ex" data-num="5.2.1" id="int:MI-m-want"><p class="env-head"><span class="env-name">解釈 5.2.1</span><span class="env-title">（主不等式の四つの数と、<span class="math inline">\(m\)</span>）</span></p>
-<p> 評価の強さを決めるのは <span class="math inline">\(m\)</span> だけである（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-four">1.1.14</a>）。欲しい <span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span> のために、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取りたい（データの条件は <span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>。著者の言葉は <a class="ref" href="sec-design-origin.html#sec:design-origin">B.1</a>）。それより大きく取れない理由は、誤差の釣り合いである。この節は、まず、<span class="math inline">\(m\)</span> が空間の形のどこに入っているかを確かめ（<a class="ref" href="#sec:MI-m-three">5.2.2</a>）、次に、得と損の釣り合いを述べる（<a class="ref" href="#sec:MI-m-deeper">5.2.3</a>）。最後に、まとめる（解釈 <a class="ref" href="#int:MI-m-summary">5.2.11</a>）。</p>
+<p> 評価の強さを決めるのは <span class="math inline">\(m\)</span> だけである（解釈 <a class="ref" href="sec-MI-to-primes.html#int:MI-four">1.7.4</a>）。欲しい <span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span> のために、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> の程度に取りたい（データの条件は <span class="math inline">\(\sqrt{x} \le m \le 2\sqrt{x}\)</span>。著者の言葉は <a class="ref" href="sec-design-origin.html#sec:design-origin">B.1</a>）。それより大きく取れない理由は、誤差の釣り合いである。この節は、まず、<span class="math inline">\(m\)</span> が空間の形のどこに入っているかを確かめ（<a class="ref" href="#sec:MI-m-three">5.2.2</a>）、次に、得と損の釣り合いを述べる（<a class="ref" href="#sec:MI-m-deeper">5.2.3</a>）。最後に、まとめる（解釈 <a class="ref" href="#int:MI-m-summary">5.2.11</a>）。</p>
 </div>
-<h3 id="zztok918zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">5.2.2</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
+<h3 id="zztok1007zz-m-は三つの方向にどう入っているか"><span class="secno" data-lv="2">5.2.2</span> <span class="math inline">\(m\)</span> は、三つの方向に、どう入っているか</h3>
 <p><span class="anchor" id="sec:MI-m-three"></span></p>
 <p>図式で言うと、横が二本（上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>、下の列 <span class="math inline">\(Y_0 \to \cdots \to Y_m\)</span>）、縦が一本（ポアンカレ写像 <span class="math inline">\(\mathcal{A}(X_0) \to \mathcal{A}(Y_0)\)</span>）である。</p>
 <div class="env ex" data-num="5.2.2" id="int:MI-m-vertical"><p class="env-head"><span class="env-name">解釈 5.2.2</span><span class="env-title">（縦：ポアンカレ写像）</span></p>
@@ -29,8 +29,8 @@
 
 <ul>
 <li><p>上の列の空間は、すべて定値で、一本の持ち上げの大きさと割り切れ方の評価（<a class="ref" href="sec-jet.html#sec:jet">4.4</a> の、jet の評価）には、<span class="math inline">\(m\)</span> は、直接は出ない（確かめた範囲で）。</p></li>
-<li><p><span class="math inline">\(m\)</span> は、本数として入る。持ち上げ一本ごとの、長い行の超過を、<span class="math inline">\(m\)</span> 本ぶん、レベルの素数 <span class="math inline">\(p_N\)</span> で打ち消す（仕組みは、解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">2.0.22</a>）。</p></li>
-<li><p>その代わりに、<span class="math inline">\(p = p_N\)</span> での指数の損 <span class="math inline">\(\mathrm{err}_{p_N}\log p_N\)</span> が、<span class="math inline">\(2mfb\cdot22m\log b\)</span> の大きさになる。<span class="math inline">\(\mathrm{err}_{p_N} \le 2mfb\)</span> が、なぜ <span class="math inline">\(m\)</span> に比例するかは、解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">2.0.22</a> に書いた（持ち上げの重さを、二本の組ごとに足すから。丸めでないことは、解釈 <a class="ref" href="#int:MI-m-lossside">5.2.9</a>）。</p></li>
+<li><p><span class="math inline">\(m\)</span> は、本数として入る。持ち上げ一本ごとの、長い行の超過を、<span class="math inline">\(m\)</span> 本ぶん、レベルの素数 <span class="math inline">\(p_N\)</span> で打ち消す（仕組みは、解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">2.0.23</a>）。</p></li>
+<li><p>その代わりに、<span class="math inline">\(p = p_N\)</span> での指数の損 <span class="math inline">\(\mathrm{err}_{p_N}\log p_N\)</span> が、<span class="math inline">\(2mfb\cdot22m\log b\)</span> の大きさになる。<span class="math inline">\(\mathrm{err}_{p_N} \le 2mfb\)</span> が、なぜ <span class="math inline">\(m\)</span> に比例するかは、解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">2.0.23</a> に書いた（持ち上げの重さを、二本の組ごとに足すから。丸めでないことは、解釈 <a class="ref" href="#int:MI-m-lossside">5.2.9</a>）。</p></li>
 </ul>
 </div>
 <div class="env ex" data-num="5.2.4" id="int:MI-m-lower-short"><p class="env-head"><span class="env-name">解釈 5.2.4</span><span class="env-title">（横（下）：下の列と、補助の空間）</span></p>
@@ -59,7 +59,7 @@
 <p><strong><span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1,\ m - j)\)</span>。</strong>「中心 <span class="math inline">\(-w_j\)</span> 一つだけを入れる前」の符号である：番号 <span class="math inline">\(k + j - 1\)</span> より前の成分は、<span class="math inline">\(-w_j\)</span> より上、後の成分は、下にある（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridCentres.lean#L55"><code>halfGap_le_targetParameter_add_liftWeight</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/YoungDiagram/Grids/GridCentres.lean#L76"><code>targetParameter_add_liftWeight_le_neg_halfGap</code></a>。証明を読んだ）。その一つの中心（長さ <span class="math inline">\(t\)</span> の塊）を入れると、全部が正になるので、<span class="math inline">\(V_j\)</span>（階数 <span class="math inline">\(r + t\)</span>）は、定値である。</p>
 <p><strong>残り。</strong>もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span>（塊の長さ <span class="math inline">\(t + 1\)</span> と <span class="math inline">\(t - 1\)</span>）は、下界の側でだけ使われる。上の列との対応は、確かめていない。</p>
 </div>
-<h3 id="zztok945zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">5.2.3</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
+<h3 id="zztok1034zz-m-の得と損なぜsqrtx-か"><span class="secno" data-lv="2">5.2.3</span> <span class="math inline">\(m\)</span> の得と損：なぜ、<span class="math inline">\(\sqrt{x}\)</span> か</h3>
 <p><span class="anchor" id="sec:MI-m-deeper"></span></p>
 <p class="note"><strong>確かさ。</strong>書き手が頼んだ二つの調査（2026-12-04。印 <code>snap-20261204-1</code>）の報告による。書き手自身は、報告を読んだだけで、Lean と照らし直してはいない。残りは、この節の終わりの解釈 <a class="ref" href="#int:MI-m-summary">5.2.11</a>。「証明を読んだ」「主張だけ」は、調査の報告の区別による。推測は、推測と書く。</p>
 <div class="env ex" data-num="5.2.6" id="int:MI-m-balance"><p class="env-head"><span class="env-name">解釈 5.2.6</span><span class="env-title">（<span class="math inline">\(m \approx \sqrt{x}\)</span> は、二種類の誤差の釣り合いである）</span></p>
@@ -158,13 +158,13 @@
 <div class="env ex" data-num="5.2.10" id="int:MI-m-unavoidable"><p class="env-head"><span class="env-name">解釈 5.2.10</span><span class="env-title">（見立て：<span class="math inline">\(m^2\)</span> の損は、避けられないか（推測））</span></p>
 
 <ul>
-<li><p>主不等式は、相対的な誤差が <span class="math inline">\((\log b)^5/m\)</span> 以下、と言っている（<span class="math inline">\(R_{q_0}\)</span> の形では、<span class="math inline">\(\#\Phi_b\)</span> で割るので <span class="math inline">\((\log b)^6/m\)</span>。補題 <a class="ref" href="sec-MI-statement.html#lem:MI-oneside">1.1.13</a>）。もし、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> より、ずっと大きく取れたら、素数の和の誤差が <span class="math inline">\(x^{-1/2}\)</span> より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（<span class="math inline">\(\Omega\)</span> 型）と、合わない。</p></li>
+<li><p>主不等式は、相対的な誤差が <span class="math inline">\((\log b)^5/m\)</span> 以下、と言っている（<span class="math inline">\(R_{q_0}\)</span> の形では、<span class="math inline">\(\#\Phi_b\)</span> で割るので <span class="math inline">\((\log b)^6/m\)</span>。補題 <a class="ref" href="sec-MI-to-primes.html#lem:MI-oneside">1.7.3</a>）。もし、<span class="math inline">\(m\)</span> を <span class="math inline">\(\sqrt{x}\)</span> より、ずっと大きく取れたら、素数の和の誤差が <span class="math inline">\(x^{-1/2}\)</span> より、ずっと小さい、という評価になる。これは、臨界線の上に零点があることから出る、下からの評価（<span class="math inline">\(\Omega\)</span> 型）と、合わない。</p></li>
 <li><p>だから、この方法で <span class="math inline">\(m^2 \lesssim x\)</span> を破ることは、原理的にできないはずで、<strong>どれかの <span class="math inline">\(m^2\)</span> の損は、必ず残る</strong>。どの出どころが、その役を担うのかは、Lean からは、分からない。</p></li>
 <li><p><span class="math inline">\(p_N\)</span> の損は、作り方による面がある（<span class="math inline">\(m\)</span> 本ぶんの超過を、一つの素数で払う）。素数を何個かに分けても、<span class="math inline">\(\sum\log p\)</span> は <span class="math inline">\(m\)</span> に比例するので、「組の数 <span class="math inline">\(\times\)</span> 要る <span class="math inline">\(\log\)</span>」の積は、残りそうである。</p></li>
 <li><p>この見立ては、<span class="math inline">\(R_q\)</span> の正規化と、<span class="math inline">\(\Omega\)</span> 型の評価を、照らし合わせて確かめたものではない。</p></li>
 </ul>
 </div>
-<h3 id="zztok982zz-まとめ"><span class="secno" data-lv="2">5.2.4</span> まとめ</h3>
+<h3 id="zztok1071zz-まとめ"><span class="secno" data-lv="2">5.2.4</span> まとめ</h3>
 <div class="env ex" data-num="5.2.11" id="int:MI-m-summary"><p class="env-head"><span class="env-name">解釈 5.2.11</span><span class="env-title">（まとめと、分かっていないこと）</span></p>
 
 <div class="center">
