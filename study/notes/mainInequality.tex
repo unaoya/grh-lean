@@ -10,6 +10,7 @@
 \usepackage{fvextra}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{longtable}
 \usepackage{enumitem}
 \usepackage[margin=24mm]{geometry}
 \usepackage[hidelinks]{hyperref}
@@ -276,7 +277,7 @@ $\Theta_1$ は、ひねらない持ち上げ。$F$ は、ひねりの関数（�
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
 \toprule
-項（因子と素点） & 何の上界か & 受け持つ章 \\
+項（因子と素点） & 何の上界か & 受け持つ章（根拠の定理の一覧は \ref{sec:MI-ground}） \\
 \midrule
 $y$（$n$ 本）、無限素点 & $\Theta_1y_i$ の長さ（ひねらない）。アダマールで共体積に & \ref{part:A}（定理 A(a)）、\ref{part:B}（定理 B） \\[2pt]
 $y$、有限素点 & $y$ の指数（$\iota$ と $\bar\iota$ で。$p^{2e_p}$） & \ref{part:Ab}（定理 A(b)） \\[2pt]
@@ -373,7 +374,7 @@ $\mathrm{main} \ge 0$ なので $(n - d)\,\mathrm{main} \le 0$ は捨て、誤�
 
 \textbf{行ごとに読む。}（①〜④ の番号は、解釈~\ref{int:MI-ell-detail} でも使う。）
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{① 短い行 $\to$ $\mathrm{main}$。消える。}無限素点の中（大きさ $s_\infty$ どうし）と、有限素点の中（割り切れ方 $s_{\mathrm{fin}}$ どうし）で、$y$ と $F$ が打ち消す。$F$ の側は $d$ 次元ぶん、$y$ の側は $n$ 本なので、$(d - n)$ 倍の分が $(n - d)\,\mathrm{main}$ として残り、符号が有利なので捨てる。$F$ の無限素点の分は $F(1)$ の大きさ（内積公式）から、有限素点の分は、非分裂の小さい素数での $\mathrm{chain}_p$ の中の $2k\,F(p)\log p$ から出る。つまり、持ち上げの像は、全部の素点を合わせると、$\mathrm{main}$ ぶん、大きい。
+\item \textbf{① 短い行 $\to$ $\mathrm{main}$。消える。}無限素点の中（大きさ $s_\infty$ どうし）と、有限素点の中（割り切れ方 $s_{\mathrm{fin}}$ どうし）で、$y$ と $F$ が打ち消す。$F$ の側は $d$ 次元ぶん、$y$ の側は $n$ 本なので、$(d - n)$ 倍の分が $(n - d)\,\mathrm{main}$ として残り、符号が有利なので捨てる。$F$ の無限素点の分は $F(1)$ の大きさ（内積公式）から、有限素点の分は、非分裂の小さい素数での $\mathrm{chain}_p$ の中の $2k\,\mathrm{fin}_p\log p$（$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$。素数の和の、$p$ での項）から出る。つまり、持ち上げの像は、全部の素点を合わせると、$\mathrm{main}$ ぶん、大きい。
 \item \textbf{② 長い行の超過 $\to$ $p_N$ で払う。端数だけ残る。}無限素点で、長さの定理が実際に測る長い行の大きさは $m\,\#\Phi_a\,s_\infty(a)$ で、超過 $\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ は、「大きさ」から「割り切れ方の平均」を引いた残りで、有限素点の側にも、$F$ の側にも、相手がいない。そこで、$p_N$（三つの特別な素数の一つ）という一つの素数を、相手として用意し、制限のスカラー $\#\Phi_a\,a\log p_N$ で打ち消す：$m\,\#\Phi_a\,s_\infty(a) - \#\Phi_a\,a\log p_N \approx m\,\#\Phi_a\,s_{\mathrm{main}}$（解釈~\ref{int:MI-pNflow}）。
 \item \textbf{③ 長い行のずれ $\to$ $-m\cdot\mathrm{rem}$（$y$ 一本あたり）。残る。欲しいもの。}無限素点に大きさ、有限素点に割り切れ方が残り、その差が $-m\cdot\mathrm{rem}$ になる：$s_{\mathrm{fin}}(a, \tau)$ は、有限素点（指数の定理。解釈~\ref{int:sfin-birth}）から、$s_{\mathrm{main}}$ は、無限素点（長さの定理の $s_\infty(a)$ を、$p_N$ で直したもの）から来る。$s_{\mathrm{main}}$ は、長い行を ② と ③ に分ける線である。どちらも、上界の側（$y$）の中の話で、体積の側（$F$）の図形には、長い行が無い。
 \item \textbf{④ 誤差。}丸め、持ち上げの費用、指数の損、$z$ の二つの欄、$G - \hat{G}$ など。上から抑えるだけ。
@@ -385,7 +386,7 @@ $\mathrm{main} \ge 0$ なので $(n - d)\,\mathrm{main} \le 0$ は捨て、誤�
 \textbf{打ち消しの条件}（誤差なしで、同じ量が出なければならない所）。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{短い行の大きさ（無限素点）。}$y$ の上界と $F$ の上界に、同じ $m\,k\sum_\tau s_\infty(w(\tau))$（一次元あたり）が出ることが要る。$F$ の側に同じ量が出るのは、$\Theta_1$ の体積を、$L$ 値に書き直し、もう一度 jet に戻して測ると、短い行と同じ形の量が、同じ本数だけ出るからである（\ref{part:C}、解釈~\ref{int:MI-main-vs-smain}）。無限素点では、内積公式による、正確な値。
-\item \textbf{短い行の割り切れ方（有限素点）。}$y$ の利得の中の $m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ と、$F$ の上界の中の $2k\,F(p)\log p$ の和が、同じ量であることが要る。積公式に乗せるのは、体積の\textbf{逆数} $F$ なので、ノルムの下界に当たる評価が要る。$p$ 進では、jet の評価の鋭さ。jet の、上と下の評価の一致は、このために使う（\ref{sec:C-flow} の「不等式の向き」、解釈~\ref{int:sfin-birth}）。
+\item \textbf{短い行の割り切れ方（有限素点）。}$y$ の利得の中の $m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ と、$F$ の上界の中の $2k\,\mathrm{fin}_p\log p$ の和が、同じ量であることが要る。積公式に乗せるのは、体積の\textbf{逆数} $F$ なので、ノルムの下界に当たる評価が要る。$p$ 進では、jet の評価の鋭さ。jet の、上と下の評価の一致は、このために使う（\ref{sec:C-flow} の「不等式の向き」、解釈~\ref{int:sfin-birth}）。
 \item \textbf{利得 $G$ と $\hat{G}$ は、差 $G - \hat{G}$ だけが残る。}
 \item 短い行が消えるのは、「同じ対象だから、自動的に」ではなく、主項が同じ、二つの別の不等式（上界と、鋭さ）を、示しているからである（解釈~\ref{int:sfin-birth}）。$y$ の側と $F$ の側の違い（図形の行、不等式の向き、ひねり、大きな補正）は、解釈~\ref{int:MI-shortrows} の終わりの表。
 \item \textbf{打ち消し合う量は、いくつもある。}短い行（$\mathrm{main}$。$y$ と $F$ の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ $m$ 本と、レベル $p_N$ の間）、そして $f$、$a$、$b$（$\mathrm{rem}$ と右辺の間。解釈~\ref{int:MI-four}）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。\textbf{打ち消しには、二種類ある。}構造から、自動的に起きるもの（$\mathrm{main}$、利得、$f$・$a$・$b$）と、データの大きさを合わせて、起こすもの（無限素点での超過：$\log p_N \approx m\log(\bar{w}M\,\mathrm{rd}_E/2\pi)$ と、$p_N$ を選ぶ。解釈~\ref{int:MI-pNflow}）。後者の代償が、$p_N$ での損で、$f\,m^2\,b$ の型の誤差の一つになる（\ref{sec:MI-why-m}）。
@@ -865,7 +866,7 @@ $\Lambda$ をフォン・マンゴルトの関数、$\Lambda_K(\nu) = \Lambda(\n
 \item \textbf{素数の和}：実数 $y$ と $\tau \in \Phi$ について $s_{\mathrm{fin}}(y, \tau) = \sum_{1 \le \nu \le a}\Lambda_K(\nu)\bigl(y/\nu - w(-\nu\tau)\bigr)_+$。$(u)_+ = \max(u, 0)$。$-\nu\tau = u(-\nu)\tau \in \Phi$（定義~\ref{def:data} の $u$）。
 \item \textbf{主項}：$\mathrm{main} = m\,k\sum_{\tau \in \Phi}\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$。
 \item \textbf{期待値}：$s_{\mathrm{main}} = a\bigl(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1\bigr)$。$c_1$ は、虚二次体だけで決まる定数。
-\item \textbf{誤差項}：$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。
+\item \textbf{ずれ}：$\mathrm{rem} = \sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$。
 \end{enumerate}
 \end{definition}
 足し引きの勘定（超過、$p_N$、利得、長さの上界）は、\ref{sec:accounts}。
@@ -1050,7 +1051,7 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 
 \section{抽象的な形と、当てはめ}\label{part:framework}
 
-\noindent 主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張として述べ（\ref{sec:MI-abstract}）、その証明の部品を、Lean の形で置く（\ref{sec:C-lattice}）。次に、具体的な対象を入れる：対応の一覧（\ref{sec:MI-application}）、設定と、仮定 (H1)〜(H7) を一つずつ、何が実現し、どの章が受け持つか（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）、入力（\ref{sec:MI-inputs}）、組み立ての六つの段（\ref{sec:MI-assembly}）。最後に、数を入れると、主不等式が出ることを確かめる（\ref{sec:MI-check}）。話の筋（何が消えて、何が残るか）は \ref{part:assembly} に、定義の読みは \ref{part:stage} に、設計の理由は \ref{part:design} に置く。
+\noindent 主不等式の証明の骨組みを、ひねり付きの格子についての、一般の主張として述べ（\ref{sec:MI-abstract}）、その証明の部品を、Lean の形で置く（\ref{sec:C-lattice}）。次に、具体的な対象を入れる：対応の一覧（\ref{sec:MI-application}）、設定と、仮定 (H1)〜(H7) を一つずつ、何が実現し、どの章が受け持つか（\ref{sec:MI-H-setting}〜\ref{sec:MI-H7}）、入力（\ref{sec:MI-inputs}）、組み立ての六つの段（\ref{sec:MI-assembly}）、六つの項の根拠の定理の一覧（\ref{sec:MI-ground}）。最後に、数を入れると、主不等式が出ることを確かめる（\ref{sec:MI-check}）。話の筋（何が消えて、何が残るか）は \ref{part:assembly} に、定義の読みは \ref{part:stage} に、設計の理由は \ref{part:design} に置く。
 
 \noindent\textbf{焦点のディレクトリ}（印 \texttt{snap-20261204-1} の時点）：\texttt{NumberTheory/ProductFormula/TwistedLattice}、\texttt{New/MainInequality}。
 
@@ -1064,6 +1065,7 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 \item \textbf{(H2) の誤差の分け方}（\ref{sec:MI-H2}）：当てはめ \lean{New.Data.mul_totalRemainder_le_of_short_target_family} の証明と、\src{New/LowerBound/ChainVolumeBounds.lean} の定義と主張を読んだ。
 \item \textbf{$F$ の二つの上界、短い行が素点の種類ごとに消えること、細かい打ち消し}（解釈~\ref{int:MI-story-in-lean}、\ref{int:MI-shortrows}、\ref{int:MI-fine}）：証明を読んだ調査の報告（2026-12-04）による。書き手は、表に挙げた宣言の主張を \texttt{grh-snapshot} で見た（\lean{chainReciprocalLogBound_add_sum_le} と \lean{mul_jetSize_sub_mainPrimeSum_sub_le} の証明の頭も）。分けて述べたときの $(d - n)$ 倍の扱いは、推測。
 \item \textbf{仮定ごとの「実現」}（\ref{sec:MI-H1}〜\ref{sec:MI-H7}）は、それぞれを受け持つ章の主張を、短く言ったもので、確かさは、その章による。
+\item \textbf{根拠の定理の一覧}（\ref{sec:MI-ground}。2026-12-05）：調査の担当が、\texttt{grh-snapshot} で、宣言の主張と、証明の中での使われ方（どの補題を呼ぶか）を見て作った。書き手は、すべての名前が版に在ること、場所の行、共有の主な呼び出し（シーソー、正規形、良いひねり）を、確かめた。主張だけ見たもの、証明の一部だけ見たものは、表の場所の欄に書いた。「何を言うか」は、主張を短く写したもので、丸めていないが、一部は言葉で縮めた。「既知の結果」の欄は、Lean のファイルの注釈だけによる（書き手は、既知かどうかを判定していない）。
 \item \textbf{書き手の考え}：なぜ、部分空間で済ませないか（\ref{sec:MI-abstract-partial} の解釈）。
 \item 確かでない所は、章の終わりの解釈~\ref{int:MI-ch3-uncertain} に、まとめた。
 \end{itemize}}}
@@ -1405,7 +1407,7 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
   u = f\,a\,(\log b)^3\ (\text{誤差の単位}),\qquad L = u\log b = f\,a\,(\log b)^4,\qquad \mathcal{B} = \frac{u}{mk} .
 \]
 
-証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、\ref{part:tools} と、第 III 部（\ref{part:A}〜\ref{part:aux}）にある。数を入れた計算は、\ref{sec:MI-check}。
+証明が使う定理と、そこから来る量を、並べる。主張の正確な形は、\ref{part:tools} と、第 III 部（\ref{part:A}〜\ref{part:aux}）にある。数を入れた計算は、\ref{sec:MI-check}。各入力の根拠の定理を、下の層まで並べた一覧は、\ref{sec:MI-ground}。
 
 \begin{center}
 \small
@@ -1488,11 +1490,12 @@ $\mathrm{main} = m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau)
 $\mathrm{main} - m\cdot\mathrm{rem} + 2G = m\,\#\Phi_a\,s_{\mathrm{main}} + m\,k\sum_\tau s_\infty(w(\tau))$（等式。$y$ の無限素点の行） & \lean{mainAmount_sub_add_two_mul_sum_gain} \\[2pt]
 $2G = m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（等式。$y$ の有限素点の行。$\hat{G}$ との差は誤差） & \lean{two_mul_sum_gain_mul_log} \\[2pt]
 $F$ の無限素点の上界は $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ を含む（主な組 $k/2$ 個、二乗、持ち上げ $m$ 本、$d$ 次元） & \lean{chainReciprocalArchLogBound}。出どころは \lean{norm_map_untwistedNormMultiplier_le}（内積公式による、主な組の持ち上げのノルム） \\[2pt]
-$F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,F(p)\log p$ を含む。$\sum_p 2F(p)\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & \lean{chainReciprocalLocalLogBound}、\lean{liftReciprocalLocalLogBound}。出どころは \lean{norm_padic_normalizedMainPairReciprocal_le}（鋭さ \lean{sharpnessVacuumScale_spec}）。和は \lean{sum_localPrimeSumTotal_mul_log_le} \\[2pt]
+$F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,\mathrm{fin}_p\log p$ を含む。$\sum_p 2\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & \lean{chainReciprocalLocalLogBound}、\lean{liftReciprocalLocalLogBound}。出どころは \lean{norm_padic_normalizedMainPairReciprocal_le}（鋭さ \lean{sharpnessVacuumScale_spec}）。和は \lean{sum_localPrimeSumTotal_mul_log_le} \\[2pt]
 二つを足して $d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$ 以下 & \lean{chainReciprocalLogBound_add_sum_le}（最初の段が、有限素点だけの上界。次の \texttt{ring} の段で、無限素点の $-\sum s_\infty$ と合わせる） \\
 \bottomrule
 \end{tabular}
 \end{center}
+この表は、打ち消しに要る等式と上界だけである。項ごとの根拠の定理（その下の層まで）は、\ref{sec:MI-ground}。
 \textbf{$y$ の側（長さ、指数）と、$F$ の側（体積）は、どちらも、最後は jet に行く。違い}（1 章の打ち消しの条件、解釈~\ref{int:MI-cancel-condition}）：
 \begin{center}\footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}@{}}
@@ -1502,7 +1505,7 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,F
 図形の行 & 長い行（長さ $a$。$\Phi_a$）と、短い行（$w(\tau)$。$k$ 本） & 素点ごとに一行（長さ $c(\tau) - z$。$w(\tau)$ から $x^{42}$ 以内）。長い行は、無い \\[2pt]
 不等式の向き & jet の上界（大きさは小さい、割り切れ方は大きい） & ノルムの下界（$F$ は、体積の逆数） \\[2pt]
 無限素点 & jet の行列の積の、大きさの上界 & 内積公式で、等式。単調性で、$w(\tau)$ に下げる所だけ、不等式 \\[2pt]
-有限素点 & 正規形から、割り切れ方の下界 & 同じ正規形を、逆向きに（鋭さ）。ある係数の付値が $F(p)$ 以下 \\[2pt]
+有限素点 & 正規形から、割り切れ方の下界 & 同じ正規形を、逆向きに（鋭さ）。ある係数の付値が $\mathrm{fin}_p$ 以下 \\[2pt]
 ひねり & 許される、すべてのひねりで、同じ評価 & $\iota$ ごとの、良いひねり $\xi_\iota$ で、評価 \\[2pt]
 大きな補正 & 長い行の超過を、$p_N$ で落とす & 行の長さと $w(\tau)$ のずれを、数 $t$ で吸収。無限素点で $fmb/k$ \\
 \bottomrule
@@ -1545,9 +1548,125 @@ $F$ の有限素点の上界は、持ち上げ一本、一次元あたり $2k\,F
 
 \textbf{外れている所。}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$F$ の二つの上界は、別々に在るが、格子の定理の入口の形に合わせて、和にしてある。}無限素点の上界 \lean{chainReciprocalArchLogBound}（$-m\,k\,d\sum_\tau s_\infty(w(\tau))$ を含む）と、有限素点の上界 \lean{chainReciprocalLocalLogBound}（持ち上げ一本あたり $2k\,F(p)\log p$ を含む。$F(p)$ は \lean{localPrimeSumTotal}。$p$ について足すと $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ 以下）は、Lean で別々に定義され、別々に証明されている。和にするのは、最後の補題 \lean{chainReciprocalLogBound_add_sum_le} だけで、格子の定理の入口の形（(H2) の $-d\,M + E$ と、(H3) の和の上界 $A$）に合わせるためである。段 3 の $E$ は「無限素点の上界 $+\, d\cdot\mathrm{main}$」、$A$ は「全体 $- E$」と置く。だから、$E$ も $A$ も、単独では大きく（$E$ は $-m\,k\,d\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ を含み、$A$ はそれを打ち消す正の項を含む）、小さいのは和 $E + A$ だけである。素点の種類ごとの打ち消しは、解釈~\ref{int:MI-shortrows}。
+\item \textbf{$F$ の二つの上界は、別々に在るが、格子の定理の入口の形に合わせて、和にしてある。}無限素点の上界 \lean{chainReciprocalArchLogBound}（$-m\,k\,d\sum_\tau s_\infty(w(\tau))$ を含む）と、有限素点の上界 \lean{chainReciprocalLocalLogBound}（持ち上げ一本あたり $2k\,\mathrm{fin}_p\log p$ を含む。$\mathrm{fin}_p$ は \lean{localPrimeSumTotal}。$p$ について足すと $\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ 以下）は、Lean で別々に定義され、別々に証明されている。和にするのは、最後の補題 \lean{chainReciprocalLogBound_add_sum_le} だけで、格子の定理の入口の形（(H2) の $-d\,M + E$ と、(H3) の和の上界 $A$）に合わせるためである。段 3 の $E$ は「無限素点の上界 $+\, d\cdot\mathrm{main}$」、$A$ は「全体 $- E$」と置く。だから、$E$ も $A$ も、単独では大きく（$E$ は $-m\,k\,d\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ を含み、$A$ はそれを打ち消す正の項を含む）、小さいのは和 $E + A$ だけである。素点の種類ごとの打ち消しは、解釈~\ref{int:MI-shortrows}。
 \item \textbf{細かい打ち消しは、積公式の段でなく、入力の定理の中で起きる。}定数 $c_1$、超過と $a\log p_N$、素数の和の主項（$\log x$、$\log x_1$）である（解釈~\ref{int:MI-fine}）。積公式の段で見えるのは、$\mathrm{main}$ と利得の二つだけである（解釈~\ref{int:MI-cancel}）。
 \item \textbf{最後の定理は、長い一本の証明である。}量を、証明の中で置きながら進むので、六つの項のどれを作っているかは、名前からは読めない。有限素点の側の言葉は、「素点 $p$ での上界」でなく、格子の指数と、小行列式のノルムである。
+\end{itemize}
+\end{interpretation}
+
+\subsection{六つの項と、根拠の定理}\label{sec:MI-ground}
+
+\noindent 六つの項（と、$y$ の本数）ごとに、その上界の形を決めている Lean の定理を、上の層から、二、三層下まで並べる（全部の補題ではない。確かさは、この章の頭の箱）。
+
+\begingroup
+% この節の表の中だけ、Lean の名前を、どの文字の後でも折り返せるようにする（記号の表と同じ）
+\renewcommand{\UrlBreaks}{\do\_\do\.\do\/\do\:\do a\do b\do c\do d\do e\do f\do g\do h\do i\do j\do k\do l\do m\do n\do o\do p\do q\do r\do s\do t\do u\do v\do w\do x\do y\do z\do A\do B\do C\do D\do E\do F\do G\do H\do I\do J\do K\do L\do M\do N\do O\do P\do Q\do R\do S\do T\do U\do V\do W\do X\do Y\do Z}%
+% 表は、ページをまたいでよい（longtable）。見出しの行は、ページごとに繰り返す
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
+\newenvironment{groundtable}{\begingroup\footnotesize\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{\extracolsep{\fill}}}\toprule
+Lean の定理（場所） & 何を言うか & 次の層 & 既知の結果（Lean の注釈の文献） \\ \midrule\endhead}{\bottomrule\end{longtable}\endgroup\par\medskip}%
+
+\par\medskip\noindent\textbf{1.\ $y$、無限素点（長さ。定理 A(a)）}\par\nopagebreak
+\noindent 何の上界か：$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$、$\varepsilon = \log B_0 + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}$\quad 受け持つ章：\ref{part:A}\par\nopagebreak
+\begin{groundtable}
+\lean{New.Data.span_setOf_normSqAt_projectedPoincare_le_eq_top}（\src{New/UpperBound/TheoremASpanning.lean:37}） & 整な $\varphi \in \mathcal{A}_X^{\mathrm{ram}}$ で、すべての $s$、$\sigma$ で $\|\Theta_1(s\mathfrak{p}\varphi)\|_\sigma^2 \le \exp\bigl(\mathrm{main} - m\cdot\mathrm{rem} + 2\sum_{p \in \mathcal{P}_{\mathrm{ns}}}\mathrm{gain}_p\log p + B + E_{\mathrm{comp}} + \log K_{\mathrm{cl}}\bigr)$ となるものが、$\mathcal{A}_X^{\mathrm{ram}}$ を張る（$\log B_0 \le B$） & \lean{New.Data.IsSeesawScale}、\lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}、\lean{New.Data.mainAmount_sub_add_two_mul_sum_gain}、\lean{ThetaLift.span_integral_with_bounded_projectedLifts_of_centralDifferences} & \\[2pt]
+\lean{New.Data.seesaw_identity}（\src{New/UpperBound/Seesaw/SeesawIdentity.lean:295}。主張だけ） & シーソー恒等式：$c_{\mathrm{ss}} \in \mathbb{C}^\times$ があって、$\Theta_\psi(\mathcal{P}\varphi)$ は、合成持ち上げの $\varphi$ での値の $c_{\mathrm{ss}}$ 倍（\lean{New.Data.IsSeesawScale} の形） & （主張だけ見た） & 注釈の関連文献：B. Wang 2025、Gomez–Zhu 2014、Gan–Ichino 2016、Gross 1999、Hsieh–Namikawa 2015、X. Zhang 2022 \\[2pt]
+\lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Size/GaloisJetBounds.lean:362}） & jet の大きさ：jet の行列を当てたベクトルの $\sigma$ でのノルム $\le$（jet の大きさの上界）$\cdot$（もとのノルム） & \lean{CyclotomicTower.Parameters.norm_jet_le_of_isVacuumCombination}、\lean{CyclotomicTower.Parameters.hasConjugateGrowth_schurCoeffPoly} & \\[2pt]
+\lean{ThetaLift.chainConjugateNormBound_of_jointInvariance}（\src{AutomorphicTheory/ThetaLift/Chains/ConjugateNorm.lean:78}。証明は一部） & 反復持ち上げの値は、行列の積の和：大きさは、類の数と $\bigl(\sum_t\|\sigma(\Psi_t)\|\bigr)\cdot\prod_jc_j\cdot B$ の積以下 & \lean{ThetaLift.apply_kernelProduct_le_prod_mul} & \\[2pt]
+\lean{ThetaLift.weylNormSq_smul_mulVec_le_of_mul_star}（\src{AutomorphicTheory/ThetaLift/Weil/BranchingRestrictionNorm.lean:40}。主張だけ） & $Y_m$ への制限：ノルムの二乗 $\le \exp\bigl(L - (\sum_\tau\beta_\tau)\log p_N\bigr)\cdot$（もとのノルムの二乗）。$p_N$ の制限のスカラー & （主張だけ見た） & \\[2pt]
+\lean{New.Data.mainAmount_sub_add_two_mul_sum_gain}（\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:418}） & 等式 $\mathrm{main} - m\cdot\mathrm{rem} + 2G = m\,\#\Phi_a\,s_{\mathrm{main}} + m\,k\sum_\tau s_\infty(w(\tau))$ & \lean{New.Data.two_mul_sum_gain_mul_log}、\lean{New.Data.primeSum_eq_sum_localPrimeSum} & \\[2pt]
+\lean{New.Data.compositeLiftLogError}、\lean{ThetaLift.stirlingLevelExcess}（\src{New/UpperBound/Size/CompositeLiftSize.lean:34}、\src{AutomorphicTheory/ThetaLift/Chains/CompositeLogErrors.lean:33}。定義） & $E_{\mathrm{comp}}$ は四つの和で、四つめが $\#\Phi_a\bigl(m(s_\infty(a) - s_{\mathrm{main}}) - a\log p_N\bigr)$ & \lean{New.Data.compositeLiftLogError_le_errorUnit}（$E_{\mathrm{comp}} \le u$。主不等式の証明が使う） & \\[2pt]
+\lean{New.Data.mul_jetSize_sub_mainPrimeSum_sub_le}（\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:347}） & $m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr) - a\log p_N \le 32\,a\log b$（超過を $p_N$ で払った端数） & \lean{New.Data.jetSize_sub_mainPrimeSum_le}（スターリング）、\lean{New.Data.log_N_mem_Icc_logLevelTarget} & \\
+\end{groundtable}
+
+\par\medskip\noindent\textbf{2.\ $y$、有限素点（割り切れ方。定理 A(b)）}\par\nopagebreak
+\noindent 何の上界か：$N_{\iota,\psi}(y) \le p^{e_p}$、$e_p = \#t\cdot\dim\mathcal{A}_X\cdot\mathrm{err}_p - n\,g_p$。足して $\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$（この和は、主不等式の証明の中の段）\quad 受け持つ章：\ref{part:Ab}\par\nopagebreak
+\begin{groundtable}
+\lean{New.Data.exists_targetMinorCoordinates_projectedPoincare}（\src{New/UpperBound/ProjectedPoincareLocalBounds.lean:32}） & 素数ごとの余長 $\kappa_p \le \mathrm{err}_p\cdot\dim\mathcal{A}_X$ と、$p$ で許されるひねり $\psi$ で、指数 $\le p^{\#t\,\kappa_p - n\,g_p}$ & \lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}、\lean{New.Data.localSourceModule_gauge}、\lean{New.Data.IsSeesawScale} & \\[2pt]
+\lean{ProductFormula.TwistedLattice.exists_primeSourceColength_and_coordinateMinor_le}（\src{NumberTheory/ProductFormula/TwistedLattice/LocalMinorBounds.lean:23}） & 源の側の余長から、小行列式のノルム $\le p^{\#t\,\kappa_p - n\,g_p}$ & \lean{ProductFormula.coordinateMinorNorm_le_of_colengthNorm} & \\[2pt]
+\lean{New.Data.localSourceModule_gauge}（\src{New/UpperBound/Divisibility/LocalDivisibility.lean:106}） & 素数ごとの加群の元 $\varphi$ について、合成持ち上げのゲージ $\le p^{\mathrm{err}_p - \mathrm{gain}_p}$（素数の種類で場合分け） & \lean{New.Data.IsWeakChainDatum.gaugeLe_chain_collisionSum}、\lean{New.Data.IsWeakChainDatum.gaugeLe_chain_on_fullMarkModule}、\lean{New.Data.gaugeLe_terminalChain_at_N} & 注釈の関連文献：X. Zhang 2022、Berger 2009、Prasanna 2006、Rallis 1982、V. Lafforgue 2011、Z. Liu 2025 \\[2pt]
+\lean{CyclotomicTower.Parameters.norm_schurJet_jetSeries_le_of_charges_factorialLoss}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Divisibility/VacuumJetBounds.lean:168}） & jet の割り切れ方：jet の行列の成分の $|\iota(\cdot)|_p$ は、$p$ の（充填の電荷 $-$ 予測の割り切れ方 $+$ 階乗の損）乗以下 & \lean{CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot} & \\[2pt]
+\lean{CyclotomicTower.Parameters.hasNormalForm_atRoot}（\src{AutomorphicTheory/ThetaFunction/ThetaProducts/NormalForm.lean:390}。主張だけ） & 正規形：$\|\varpi\| = p^{-v(\varpi)}$、惰性の素数で $\lambda_{e0}$ は単数、テータ関数の積は正規形を持つ & （主張だけ見た） & \\[2pt]
+\lean{New.Data.IsWeakChainDatum.gaugeLe_chain_on_fullMarkModule}（\src{New/UpperBound/Divisibility/ExceptionalPrimes/ExceptionalSourceValuation.lean:140}） & 例外の素数：ヘッケ作用素の積の $m$ 乗の像（と、衝突の指数での $p$ 冪倍）の上で、ゲージは、$p$ の（損 $-\,\mathrm{gain}_p$）乗以下 & \lean{New.Data.IsWeakChainDatum.gaugeLe_chain_collisionSum} & \\[2pt]
+\lean{New.Data.gaugeLe_terminalChain_at_N}（\src{New/UpperBound/Divisibility/LevelPrime/ValuationAtLevel.lean:38}。証明は冒頭だけ） & $p_N$ での損：ゲージ $\le p_N^{\mathrm{err}_{p_N}}$ の形 & \lean{New.Data.gluedDoubleLiftChainFactor_spec} & \\[2pt]
+\lean{New.Data.sum_allowedLoss_mul_log_le}（\src{New/UpperBound/Divisibility/PrimeLossTotals.lean:163}。証明は前半） & $\sum_{p \in U}\mathrm{err}_p\log p \le u$ & \lean{Analysis.sum_mul_log_le_of_two_congruence_classes}、\lean{Analysis.sum_mul_log_le_of_le_div} & \\
+\end{groundtable}
+
+\par\medskip\noindent\textbf{3.\ $y$ の本数（定理 B。ポアンカレ写像）}\par\nopagebreak
+\noindent 何の上界か：$n \ge (1 - 4/b^2)\,d$、$\#t\cdot\dim\mathcal{A}_X \le \tfrac52\bigl(1 + \log\tfrac{1}{16\epsilon_{\mathrm{B}}}\bigr)\,d$（$n$ の下界は、主不等式の証明の中の段）\quad 受け持つ章：\ref{part:B}\par\nopagebreak
+\begin{groundtable}
+\lean{MatrixAlgebra.exists_few_translates_finrank_map_ge}（\src{Foundations/LinearAlgebra/TheoremB.lean:33}） & ほぼ等長（誤差 $\epsilon$）と二次モーメントから、$t$ があって $\#t\cdot\dim S \le \tfrac52\bigl(1 + \log(16\epsilon)^{-1}\bigr)\dim$、$(1 - 16\epsilon)\dim - \#t(\dim S - \dim U)$ は、$s \in t$ の像の和の次元以下 & \lean{MatrixAlgebra.hasSmallPreimageFinrank_of_second_moment}、\lean{MatrixAlgebra.HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range}、\lean{MatrixAlgebra.finrank_biSup_range_le} & \\[2pt]
+\lean{MatrixAlgebra.HasSmallPreimageFinrank.exists_few_le_finrank_iSup_range}（\src{Foundations/LinearAlgebra/FewTranslates.lean:271}） & 貪欲に選ぶ：$\#t\cdot\dim V \le \tfrac52(1 + \log(16\epsilon)^{-1})\dim W$、$(1 - 16\epsilon)\dim W$ は、像の和の次元以下 & \lean{MatrixAlgebra.HasSmallPreimageFinrank.exists_codim_le_max} & 注釈：Welch 1974（二次モーメントからの階数の評価）、Wolsey 1982（貪欲な被覆） \\[2pt]
+\lean{MatrixAlgebra.hasSmallPreimageFinrank_of_second_moment}（\src{Foundations/LinearAlgebra/FewTranslates.lean:93}。証明は冒頭だけ） & 二次モーメントから、逆像の次元が小さい（$\tfrac32\epsilon$） & \lean{MatrixAlgebra.sq_sum_hilbertSchmidtNorm_orthoProj_comp_le} & 同上 \\[2pt]
+\lean{New.Data.isNearIsometry_e₀_comp_scaledPoincare}（\src{New/BesselPoincare/NearIsometry.lean:30}） & $e_0 \circ \mathcal{P}$ は、誤差 $b^{-6} + 4b^{-4}$ で、ほぼ等長 & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp}、\lean{New.Data.hasAmplitudeBlocks_scaledPoincare} & \\[2pt]
+\lean{New.Data.targetDim_mul_sum_hilbertSchmidtNorm_sq_le}（\src{New/MainInequality/Application/SecondMoment.lean:86}） & 二次モーメント：$d\cdot\sum_s\|L^*\rho(s)L\|_{\mathrm{HS}}^2 \le \#\bar{\mathsf G}\cdot\frac{1 + 4b^{-4}}{1 - b^{-4}}\cdot(\dim)^2$ & \lean{PoincareMap.BesselSeriesData.HasAmplitudeBlocks.sum_hilbertSchmidtNorm_sq_le} & \\[2pt]
+\lean{New.Data.hasAmplitudeBlocks_scaledPoincare}（\src{New/BesselPoincare/AmplitudeBlocks.lean:36}） & ベッセル周期で作ったポアンカレ写像は、振幅の区画を持つ & \lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare}（主張も見ていない） & \\[2pt]
+\lean{New.Data.le_finrank_ramifiedSourceForm}（\src{New/AutomorphicForm/SourceForms/RamificationDimensions.lean:32}） & 分岐した源の空間 $\mathcal{A}_X^{\mathrm{ram}}$ の余次元は小さい（不足 $4d/b^2$ の半分の出どころ） & & \\
+\end{groundtable}
+
+\par\medskip\noindent\textbf{4.\ $F$、無限素点（と、等式 (H1)）}\par\nopagebreak
+\noindent 何の上界か：$|\sigma(F(1))| \le e^{A_\infty}$、$A_\infty = m\,d\bigl(3fmb(\log b)^2 + k\bigl(x^{33} + 8f - \sum_{\tau \in \Phi}s_\infty(w(\tau)) + 2(\tfrac{fm}{k}\,b + 3x^{34})\bigr)\bigr)$。$F(\psi)Z(\psi) = F(1)Z(1)$\quad 受け持つ章：\ref{part:C}\par\nopagebreak
+\begin{groundtable}
+\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}（\src{New/LowerBound/TheoremC.lean:58}） & $F$ があって、$F(\psi)Z(\psi) = F(1)Z(1)$、$F(1) \ne 0$、$|\sigma(F(1))| \le e^{A_\infty}$、$|\iota(F(\theta_\iota))|_p \le e^{\mathrm{chain}_p}$ & \lean{New.Data.chainVolumeReciprocalAtVacuumPoint_mul_volume}、\lean{New.Data.norm_map_chainVolumeReciprocalAtVacuumPoint_one_le}、\lean{New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le}、\lean{New.Data.comparisonOp_pairing} & \\[2pt]
+\lean{New.Data.chainVolumeReciprocalAtVacuumPoint_mul_volume}（\src{New/LowerBound/ChainVolumeBounds.lean:144}） & 等式 $F(\psi)Z(\psi) = F(1)Z(1)$（(H1)） & \lean{New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero}、\lean{New.Data.normalizedLiftVolumeReciprocal_mul_normDet_sq}、\lean{New.Data.normalizedMainPairReciprocal_mul_ratio} & 次の層のファイルの注釈：Böcherer–Dummigan–Schulze-Pillot 2012、X. Zhang 2018、Hida 1981 \\[2pt]
+\lean{New.Data.chainDeterminant_eq_pow_mul_prod_liftDeterminant_of_target_ne_zero}（\src{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:150}） & $|\det\Theta_\psi|^2 = X_\psi^{\,d}\prod_j|\det\Theta^{(j)}|^2$。$X_\psi$ は、$C\,q_\psi^{e/2}$ と、ヘッケ値の比 $(i < j)$ の積。$\Theta^{(j)}$ は $j$ 本目の持ち上げ & \lean{New.Data.exists_inner_chain_eq}、\lean{ThetaLift.normDet_sq_eq_mul_prod_of_rallis} & \\[2pt]
+\lean{New.Data.exists_inner_chain_eq}（\src{New/LowerBound/ChainDeterminants/RallisProductDeterminant.lean:54}） & 反復持ち上げのグラム形式（ラリスの内積公式）：$\langle\Theta_\psi x, \Theta_\psi y\rangle = c(\psi)\,\epsilon_\psi^{\,m}\,\langle x, H_\psi y\rangle$。$\epsilon_\psi$ はひねりの因子、$H_\psi$ はヘッケ作用素の積 & \lean{MatrixAlgebra.Exchange.IsTriangle.exists_inner_weightedChain_eq_rallisProduct}、\lean{New.Data.inner_lowerChainAtLevel} & 次の層のファイルの注釈：Gan–Qiu–Takeda 2014、Bruinier–Funke 2010、He 2005 \\[2pt]
+\lean{New.Data.norm_map_chainVolumeReciprocalAtVacuumPoint_one_le}（\src{New/LowerBound/ChainVolumeBounds.lean:225}） & $|\sigma(F(1))| \le e^{A_\infty}$。$3fmb(\log b)^2$ は比較作用素の行列式、$k(\cdots)$ は主な組 & \lean{ThetaLift.DescentPair.norm_map_det_compressToRange_le}、\lean{New.Data.normSqAt_comparisonOp_le}、\lean{New.Data.norm_map_normalizedHeckeValueReciprocal_one_le}、\lean{Finset.norm_map_inv_pow_mul_prod_le} & \\[2pt]
+\lean{New.Data.comparisonOp_pairing}（\src{New/LowerBound/ComparisonOperators/OperatorHeight.lean:348}） & 比較作用素：$\langle\Theta x', U_\psi\Theta y\rangle = \frac{h(\psi)}{h(1)}\langle x', U_0y\rangle$（$h$ はヘッケ値の積）、$U_0$ は正定値 & \lean{New.Data.exists_mul_thirdExchangeLeftSide_eq_traceDatumCarrierPeriod} & \\[2pt]
+\lean{New.Data.norm_map_normalizedMainPairReciprocal_one_le}（\src{New/LowerBound/HeckeValues/MainPairReciprocal.lean:110}） & $|\sigma(G(1))| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fm}{k}\,b + 3x^{34})\bigr)$ & \lean{New.Data.norm_map_untwistedNormMultiplier_le}、\lean{New.Data.mainPairTestCoefficient_spec} & 注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024 \\[2pt]
+\lean{New.Data.norm_map_untwistedNormMultiplier_le}（\src{New/LowerBound/HeckeValues/UntwistedPairNorm.lean:128}） & $|\sigma(\mu)| \le \exp\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau))\bigr)$（主な組の持ち上げのノルム。$s_\infty$ は jet の大きさ） & \lean{New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq}、\lean{New.Data.jetSize_le_add} & \\
+\end{groundtable}
+
+\par\medskip\noindent\textbf{5.\ $F$、有限素点}\par\nopagebreak
+\noindent 何の上界か：$|\iota(F(\xi_\iota))|_p \le e^{\mathrm{chain}_p}$、$\mathrm{chain}_p = d\binom{m}{2}t\,\rho_p + m\,d\bigl(r\,\pi_p + k(d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p) + 10\,m\,\rho_p\bigr)$。$\sum_{p \in U}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$\quad 受け持つ章：\ref{part:C}、\ref{part:twists}\par\nopagebreak
+\begin{groundtable}
+\lean{New.Data.norm_padic_chainVolumeReciprocalAtVacuumPoint_le}（\src{New/LowerBound/ChainVolumeBounds.lean:272}） & $p \nmid q_{\theta_\iota}$、$|\iota(F(\theta_\iota))|_p \le e^{\mathrm{chain}_p}$ & \lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le}、\lean{ThetaLift.DescentPair.norm_padic_det_compressToRange_le}、\lean{New.Data.norm_padic_normalizedHeckeValueReciprocal_le} & \\[2pt]
+\lean{New.Data.norm_padic_normalizedMainPairReciprocal_le}（\src{New/LowerBound/HeckeValues/MainPairReciprocal.lean:126}） & $|\iota(G(\psi))|_p \le \exp\bigl(d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p\bigr)$ & \lean{New.Data.mainPairTestCoefficient_spec}、\lean{ThetaLift.norm_padic_testFormReciprocal_le} & 注釈：Prasanna 2006、Coates–Liang–Sujatha 2010（after Katz 1977）、Y.-S. Lee 2024 \\[2pt]
+\lean{New.Data.mainPairTestCoefficient_spec}（\src{New/LowerBound/HeckeValues/TestFormPairings.lean:787}。証明は中盤まで） & 試験の形式 $\Xi$ があって、$|\iota(c_0\,\varrho(\psi))|_p\cdot p^{-\mathrm{fin}_p} \le |\iota\langle\Xi, \varphi_\psi\rangle|_p$ & \lean{New.Data.sharpnessVacuumScale_spec} & \\[2pt]
+\lean{New.Data.sharpnessVacuumScale_spec}（\src{New/JetEstimates/Sharpness/AdmissibleData.lean:255}） & 鋭さ：$t \ne 0$、$|\sigma(t)| \le \exp(fmb/k)$、ある jet の係数について $p^{-\mathrm{fin}_p} \le |\iota(\cdots)|_p$ & \lean{ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame} & \\[2pt]
+\lean{ThetaFunction.sharpnessVacuumScale_spec_of_tightFrame}（\src{AutomorphicTheory/ThetaFunction/JetEstimates/Sharpness/BoundAttained.lean:45}） & 局所の下界が、ちょうど達せられる & \lean{ThetaFunction.leastValLE_twelve_of_couplings}（その中で正規形 \lean{CyclotomicTower.Parameters.hasNormalForm_atRoot}） & 注釈：Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001、Bannai–Kobayashi 2016（一つの曲線の場合） \\[2pt]
+\lean{New.Data.sum_localPrimeSumTotal_mul_log_le}（\src{New/NumberTheory/PrimeSums/PrimeSumBounds.lean:109}） & $\sum_{p \in T}2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & \lean{New.Data.primeSum_eq_sum_localPrimeSum} & \\[2pt]
+\lean{New.exists_isRegularFamily}（\src{New/LowerBound/RegularFamily.lean:21}） & 良いひねりの族 $\theta$：$p \nmid q_{\theta_\iota}$、$L$ 値の比の逆数 $\le e^{\rho_p}$、射影の分母 $\pi_p$、$d_p$ & \lean{New.Selmer.exists_mFoldTwist_hasDenominatorsLe} & \\[2pt]
+\lean{New.Selmer.exists_linearMap_eq_smul_mem_integralForm_of_admissibleData}（\src{New/LowerBound/RegularFamily/DenominatorForLifts.lean:223}。主張と証明の冒頭） & 射影の分母：作用素 $G$ があって、偽の持ち上げに直交する整な形式の射影を、$G$ で整にでき、$G$ のスカラーの付値は上界以下 & \lean{GoodTwists.Selmer.denominatorLe_projectionDenominatorValuationBound} & 次の層のファイルの注釈：Dasgupta–Kakde–Silliman–Wang 2023、Dotto–Thorne 2026、Martin–Wakatsuki 2024 \\
+\end{groundtable}
+
+\par\medskip\noindent\textbf{6.\ $z$（補う族）、無限素点と有限素点}\par\nopagebreak
+\noindent 何の上界か：$\|\Theta_1z_i\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$、$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$。$|\iota(|\gamma(\xi_\iota)|^{-2})|_p \le \exp(2m^2t\,\rho_p)$、足して $b_\gamma = 2m^2t\,x_1$\quad 受け持つ章：\ref{part:aux}\par\nopagebreak
+\begin{groundtable}
+\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}（\src{New/LowerBound/TheoremC.lean:170}） & $\gamma \ne 0$ があって、補助の形式（$\gamma(\psi)\Theta_\psi z$ が整、$\|\Theta_1z\|_\sigma^2 \le e^{b_{\mathrm{aux}}}$）が $\mathcal{T}$ を張り、$|\iota(|\gamma(\theta_\iota)|^{-2})|_p \le \exp(2m^2t\,\rho_p)$ & \lean{New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer}、\lean{New.Data.norm_padic_inv_sq_le_of_norm_eq_turnRatio}、\lean{New.Data.exists_firstPathPeriodTransfer} & \\[2pt]
+\lean{New.Data.span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer}（\src{New/LowerBound/AuxiliaryFormSpanning.lean:52}） & $|\gamma(\psi)|$ は、$q_\psi^{e/2}$ と、比 $(i, j)$ の積で、補助の形式が張る。$e^{b_{\mathrm{aux}}}$ は、類の因子 $e^{x^{99}}$ と、フック数 $h$ を使った $(h\,N\,C)^2 \le e^{x^{202}b^2}$ の積 & \lean{ThetaLift.span_auxiliaryLifts_of_gridRestriction}、\lean{New.Data.lastPathPeriodDenominator_spec}、\lean{New.Data.norm_lastPathPeriod_le}、\lean{New.Data.dualHook_mul_exp_le} & \\[2pt]
+\lean{ThetaLift.span_auxiliaryLifts_of_gridRestriction}（\src{AutomorphicTheory/ThetaLift/Chains/AuxiliaryLiftSpanning.lean:116}） & 持ち上げが、ノルムの二乗が、類の因子と $(h\,N\,C)^2$ の積以下（$h$ はフック数）のもので張る & \lean{ThetaLift.span_shortLifts_of_periodPairing}、\lean{ThetaLift.normSqAt_lift_scaledCentralProjection_le}、\lean{UnitaryGroups.Space.span_isIntegralAndWeylNormSqLe_levelSpace} & \\[2pt]
+\lean{New.Data.lastPathPeriodDenominator_spec}（\src{New/LowerBound/AuxiliaryForms/LastPathBounds.lean:82}。主張だけ） & 周期の分母：$0 < N \le \exp(x^{99}b^2)$ で、周期の $N$ 倍は整 & （主張だけ見た） & \\[2pt]
+\lean{New.Data.norm_lastPathPeriod_le}（\src{New/LowerBound/AuxiliaryForms/LastPathBounds.lean:217}。証明は前半） & 周期の $\sigma$ での大きさは $\exp(x^{200}b^2)\sqrt{B}\sqrt{B'}$ 以下 & \lean{New.Data.sqrt_weylNormSq_lastPathKernel_le} & \\[2pt]
+\lean{New.Data.norm_padic_inv_sq_le_of_norm_eq_turnRatio}（\src{New/LowerBound/TheoremC.lean:132}） & $|\iota(|\gamma(\theta_\iota)|^{-2})|_p \le \exp(2m^2t\,\rho_p)$（$m^2$ 個の比、各 $t$ 個、二乗） & \lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le} & \\[2pt]
+\lean{New.Data.sum_auxiliaryScalarInverseLocalLogBound_le}（\src{New/LowerBound/TheoremC.lean:49}） & $\sum_{p \in T}2m^2t\,\rho_p \le 2m^2t\,x_1$ & \lean{New.Data.sum_regularRatioLogBound_le}、\lean{New.Data.regularRatioLogSumBound_le_x₁} & \\
+\end{groundtable}
+
+\par\medskip\noindent\textbf{7.\ 枠組み（積公式から、主不等式と片側の評価まで）}\par\nopagebreak
+\noindent 何の上界か：$0 \le \alpha + \sum_pe_p\log p$。$n\cdot m\cdot\mathrm{rem} \le n\,\varepsilon + 2n(G - \hat{G}) + 2\,d\,I_0 + d(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)$。$m\cdot\mathrm{rem} \le fa(\log b)^5$\quad 受け持つ章：\ref{part:framework}、\ref{sec:MI-to-primes}\par\nopagebreak
+\begin{groundtable}
+\lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le}（\src{NumberTheory/ProductFormula/RationalProductFormula.lean:87}） & 補題~\ref{lem:C-rational}：$H \ne 0$、$|\sigma H| \le e^{\alpha}$、$|\iota H|_p \le p^{e_p}$、$\alpha + \sum_{p \in U}e_p\log p \le c$ なら $0 \le c$ & \lean{ProductFormula.log_product_formula}（$\log|q| + \sum_p\log|q|_p = 0$） & \\[2pt]
+\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le}（\src{NumberTheory/ProductFormula/TwistedLattice/Covolume.lean:93}） & $\|T y_i\|_\sigma^2 \le e^h$ なら、共体積 $\le n\,h$ & \lean{MatrixAlgebra.norm_det_formGram_le} & 注釈：アダマールの不等式 \\[2pt]
+\lean{ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}（\src{NumberTheory/ProductFormula/ProductFormula.lean:163}） & 補題~\ref{lem:C-product}：$|\iota(F(1)\det\mathrm{Gram})|_p \le \exp(2e\log p + n'g + a)$ & \lean{ProductFormula.TwistedLattice.nnnorm_padic_scaled_det_gram_le_minorNorm_mul} & 注釈の関連文献：Bost 2001、Laurent 1994 \\[2pt]
+\lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}（\src{NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean:30}） & $-B \le c + 2\delta + n'(h + G')$（$W = F(1)\det\mathrm{Gram}(y, z)$ に積公式） & \lean{ProductFormula.TwistedLattice.CovolumeLe.sumElim}、\lean{ProductFormula.TwistedLattice.norm_padic_mul_det_gram_one_le_of_volume_mul_eq}、\lean{ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le} & \\[2pt]
+\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}（\src{NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean:26}） & 現実の形：$n R \le n\varepsilon + 2n(G - \hat{G}) + 2\delta + E + A + (d - n)(\beta + C)$。$d\,M = n\,M + n'M$ と分け、$n'M \ge 0$ を捨てる & \lean{MatrixAlgebra.exists_extend_basis_of_span_eq_top}、\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le} & \\[2pt]
+\lean{New.Data.mul_totalRemainder_le_of_short_target_family}（\src{New/MainInequality/Application/VolumeProductFormula.lean:45}） & 上の式（$R = m\cdot\mathrm{rem}$）。良いひねり $\theta$ を一度取り、体積の側と補助の形式に渡す & \lean{New.Data.chainReciprocalLogBound_add_sum_le}（$A_\infty + \sum_p\mathrm{chain}_p \le d(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})$）、\lean{New.Data.sum_auxiliaryScalarInverseLocalLogBound_le}、\lean{New.Data.mainAmount_nonneg} & \\[2pt]
+\lean{star_inequality}（\src{New/MainInequality/MainInequality.lean:111}） & $m\cdot\mathrm{rem} \le fa(\log b)^5$ & 1〜3 の定理、\lean{New.Data.sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}（$G - \hat{G} \le u + b$）、\lean{New.Data.compositeLiftLogError_le_errorUnit} & 注釈（大きさと割り切れ方による素数の和の評価）：Pritsker 2005、Granville–Stark 2000、Bombieri 1973、van Frankenhuijsen 2008 \\[2pt]
+\lean{Data.primeRemainder_le}（\src{New/OneSidedBound.lean:39}） & 補題~\ref{lem:MI-oneside} & \lean{New.Data.totalRemainder_eq}（補題~\ref{lem:MI-remeq}） & \\
+\end{groundtable}
+\endgroup
+
+\begin{interpretation}[一覧から読めること]\label{int:MI-ground}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{シーソー恒等式は、1 と 2 で共有。}\lean{New.Data.seesaw_identity} は主不等式の証明で一度だけ呼ばれ、同じスケールが、定理 A(a)（$\psi = 1$）と定理 A(b)（$p$ で許される $\psi$）に渡る。係数の展開 \lean{New.Data.IsChainDatum.expandedChainDatum_isWeakChainDatum_and_compositeLift_eq} も、二つで共有。
+\item \textbf{正規形は、2 と 5 で共有。}\lean{CyclotomicTower.Parameters.hasNormalForm_atRoot} を、2 は jet の割り切れ方の上界（\lean{CyclotomicTower.Parameters.hasNormalForm_jetSeries_atRoot} を経て）で、5 は鋭さ（\lean{ThetaFunction.leastValLE_twelve_of_couplings} から、惰性と小さい素数の場合に）で呼ぶ。向きは逆である（解釈~\ref{int:MI-shortrows} の終わりの表）。5 の無限素点の分（$|\sigma(t)|$）は、正規形を使わない。
+\item \textbf{jet の大きさは、1 と 4 で、量（$s_\infty$、\lean{jetSize}）は同じだが、通る定理は別。}1 は jet の行列のノルム（\lean{CyclotomicTower.Parameters.sqrt_weylNormSq_schurJet_le_of_isVacuumCombination}）、4 は主な組の持ち上げのノルムの対数の等式（\lean{New.Data.CriticalPair.log_norm_map_norm_sq_normalizedPairLift_sub_eq}）。共通の補題を経るかは、確かめていない。
+\item \textbf{ラリスの内積公式は、等式 (H1) でだけ使う。}\lean{New.Data.exists_inner_chain_eq} は $F(\psi)Z(\psi) = F(1)Z(1)$ の証明に入り、4・5 の上界の証明にも、6 にも、出てこない。4 と 5 は、$F$ の形を通して、それに依る。
+\item \textbf{良いひねりは、5 と 6 で共有。}当てはめが \lean{New.exists_isRegularFamily} の $\theta$ を一度取り、体積の側と補助の形式の両方に渡す。$L$ 値の比の $p$ 進の評価 \lean{ClassField.AutChar.norm_padic_inv_mul_lValueNormRatioProd_le} と、和 \lean{New.Data.sum_regularRatioLogBound_le} も、5 と 6 の両方で使う。6 が使うのは、良いひねりの条件のうち、比の逆数（$\rho_p$）だけ。
+\item \textbf{短い形式が張ること}（\lean{AutomorphicForm.span_isShort_eq_top}）は、1（射影した持ち上げが張る）と 6（補助の形式が張る）の両方から呼ばれる。
+\item \textbf{誤差の単位 $u$} は、1 の $E_{\mathrm{comp}} \le u$ と、2 の $\sum_p\mathrm{err}_p\log p \le u$ の右辺に共通。定理 B の個数 $\#t\cdot\dim\mathcal{A}_X$（3）は、2 の和の段に入る。
+\item \textbf{比較作用素と、行列式の合成の補題}（\lean{Finset.norm_map_inv_pow_mul_prod_le}）は、4 と 5 で共有。
+\item 7 の枠組みは、保型形式もテータも使わない。文献の名前が注釈に在るのは、主に 4・5（$L$ 値、鋭さ）、3（二次モーメント）、7（行列式の評価）である。
 \end{itemize}
 \end{interpretation}
 
@@ -1584,11 +1703,11 @@ $\sum_pc_p\log p$ & $b_\gamma$（\lean{auxiliaryScalarInverseNormSqLogBound}） 
 $W$ の書き方 & ひねらない：$F(1)\cdot\det\langle\Theta_1v, \Theta_1v\rangle$ & $\iota$ のための良いひねり $\xi_\iota$ で：$F(\xi_\iota)\cdot\det\langle\Theta_{\xi_\iota}v, \Theta_{\xi_\iota}v\rangle$ \\[3pt]
 $y$（$n$ 本） & $n\,\ell$、$\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \varepsilon$。長さの定理 A(a)（ひねらない。シーソーで上の列に移し、jet の行列の積の大きさ）と、張ること（定理 B）、アダマールで共体積 $c$ に。\ref{part:A}、\ref{part:B} & 指数：$p^{2e_p}$ 以下。$2\sum_pe_p\log p \le 2(d\,I_0 - n\,\hat{G})$。指数の定理 A(b)（同じ行列の、割り切れ方。正規形から $s_{\mathrm{fin}}$。$p$ で許される、すべての指標について示してある）。\ref{part:Ab} \\[3pt]
 $z$（$n'$ 本） & $n'\,b_{\mathrm{aux}}$、$b_{\mathrm{aux}} = x^{99} + x^{202}b^2$。粗い長さ。\ref{part:aux} & スカラー $\gamma(\xi_\iota)$ を掛けて整にし、その逆数の分 $n'\cdot\mathrm{aux}_p$ を払う。足して $n'\,b_\gamma$、$b_\gamma = 2m^2t\,x_1$（共通の分母 $\gamma$ の費用）。\ref{part:aux} \\[3pt]
-$F$（体積の逆数） & $F(1)$ の大きさ（式から）：$A_\infty$（式は \ref{sec:MI-H2}）。$\psi = 1$：内積公式で $-s_\infty$（短い行だけ）、比較作用素のノルム。\ref{part:C} & $F(\xi_\iota)$ の大きさ $\mathrm{chain}_p$（良いひねりの三つの条件から）。足して $\sum_pa_p\log p$。$\xi_\iota$：jet の鋭さで $+s_{\mathrm{fin}}$（短い行だけ。$2k\,F(p)\log p$）、良いひねりの費用。\ref{part:C}、\ref{part:twists} \\
+$F$（体積の逆数） & $F(1)$ の大きさ（式から）：$A_\infty$（式は \ref{sec:MI-H2}）。$\psi = 1$：内積公式で $-s_\infty$（短い行だけ）、比較作用素のノルム。\ref{part:C} & $F(\xi_\iota)$ の大きさ $\mathrm{chain}_p$（良いひねりの三つの条件から）。足して $\sum_pa_p\log p$。$\xi_\iota$：jet の鋭さで $+s_{\mathrm{fin}}$（短い行だけ。$2k\,\mathrm{fin}_p\log p$）、良いひねりの費用。\ref{part:C}、\ref{part:twists} \\
 \bottomrule
 \end{tabular}
 \end{center}
-$G$ は利得の和、$\hat{G}$ はそれを整数に丸めた和。$\varepsilon$、$I_0$、$L$、$E_{\mathrm{lift}}$、$E_{\mathrm{scal}}$ は誤差の量（上の表）。$\mathrm{chain}_p = a_p\log p$ は、素点ごとの $F$ の上界（(H3)。\lean{New.Data.chainReciprocalLocalLogBound}）、$\mathrm{aux}_p = c_p\log p$ は、補うベクトルの分母（(H6)）。$F(p)$ は、体積の逆数 $F$ とは別の、素数ごとの数（解釈~\ref{int:sfin-birth}）。素点 $\iota$ での $W$ の指数を $\beta_p$ と書くと（$|\iota(W)|_p \le p^{\beta_p}$）、足し算である（補題~\ref{lem:C-product}）：
+$G$ は利得の和、$\hat{G}$ はそれを整数に丸めた和。$\varepsilon$、$I_0$、$L$、$E_{\mathrm{lift}}$、$E_{\mathrm{scal}}$ は誤差の量（上の表）。$\mathrm{chain}_p = a_p\log p$ は、素点ごとの $F$ の上界（(H3)。\lean{New.Data.chainReciprocalLocalLogBound}）、$\mathrm{aux}_p = c_p\log p$ は、補うベクトルの分母（(H6)）。$\mathrm{fin}_p = \sum_{\tau \in \Phi}s_p(w(\tau), \tau)$ は、素数の和の、$p$ での項（\lean{localPrimeSumTotal}。解釈~\ref{int:sfin-birth}）。素点 $\iota$ での $W$ の指数を $\beta_p$ と書くと（$|\iota(W)|_p \le p^{\beta_p}$）、足し算である（補題~\ref{lem:C-product}）：
 \[
   \beta_p\log p \;=\; 2\,e_p\log p \;+\; n'\cdot\mathrm{aux}_p \;+\; \mathrm{chain}_p .
 \]
@@ -1643,6 +1762,7 @@ $e_p$ は、有限個の素数（$\mathcal{P}_{\mathrm{ns}} \cup \{p_N\}$）で�
 \item \textbf{なぜ、部分空間で済ませないか}（\ref{sec:MI-abstract-partial}）は、書き手の考えで、Lean で確かめたものではない。
 \item \textbf{仮定ごとの「実現」}（\ref{sec:MI-H1}〜\ref{sec:MI-H7}）の確かさは、それを受け持つ章の、確かさの箱と、終わりの解釈による。
 \item \textbf{入口を素点の種類で分けた形}（解釈~\ref{int:MI-shortrows} の終わり）：$(d - n)$ 倍の残りが小さいことは、推測で、Lean で確かめていない。
+\item \textbf{根拠の定理の一覧}（\ref{sec:MI-ground}）：正規形 \lean{CyclotomicTower.Parameters.hasNormalForm_atRoot}、シーソー恒等式 \lean{New.Data.seesaw_identity}、周期の分母 \lean{New.Data.lastPathPeriodDenominator_spec} などは、主張だけ見た。\lean{PoincareMap.BesselSeriesData.MatchesGradedSpace.petersson_poincare} は、主張も見ていない。jet の大きさの、1（定理 A(a)）と 4（$F$ の無限素点）の評価が、共通の補題を経るかは、確かめていない。$p_N$ での損（\lean{New.Data.gaugeLe_terminalChain_at_N}）と例外の素数の欄の「何を言うか」は、指数の形だけを書き、損の量の式は写していない。
 \end{itemize}
 \end{interpretation}
 
@@ -1952,9 +2072,9 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 \textbf{下界の側：同じ正規形を、逆向きに。}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{鋭さの主張}（\lean{New.Data.sharpnessVacuumScale_spec}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$F(p) = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $t \ne 0$（$|\sigma(t)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-F(p)} \le |\cdots|_p$。
-\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$F(p)$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $F(p)$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。$kt$ 以下のどの素数 $p$ についても、比が $\pm p^i$、$\pm p^j$ となる三つ組が無い。近い組の比は $-p^e$ なので、この $p$ は、上の $p$ と同じ役である）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。分解する素数では、正規形を使わず、カッツの評価を使う（$F(p) = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
-\item \textbf{$2F(p)\log p$ になる所。}試験の形式との内積 $|\langle\Xi, \varphi\rangle|_p$ を、鋭さで下から抑え（\lean{mainPairTestCoefficient_spec}）、$\iota$ と $\iota \circ$（複素共役）の、二つの試験の形式で、$1/\|\varphi\|^2$ を抑える（\lean{norm_padic_testFormReciprocal_le}）。ここで、$F(p)$ が二回入る。主な組は $k/2$ 個で、$L$ 値の比の二乗で $k$ 倍。持ち上げ一本の式（\lean{liftReciprocalLocalLogBound}）の中の $k\cdot2F(p)\log p$ が、これである。
+\item \textbf{鋭さの主張}（\lean{New.Data.sharpnessVacuumScale_spec}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $t \ne 0$（$|\sigma(t)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-\mathrm{fin}_p} \le |\cdots|_p$。
+\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$\mathrm{fin}_p$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $\mathrm{fin}_p$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。$kt$ 以下のどの素数 $p$ についても、比が $\pm p^i$、$\pm p^j$ となる三つ組が無い。近い組の比は $-p^e$ なので、この $p$ は、上の $p$ と同じ役である）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。分解する素数では、正規形を使わず、カッツの評価を使う（$\mathrm{fin}_p = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
+\item \textbf{$2\mathrm{fin}_p\log p$ になる所。}試験の形式との内積 $|\langle\Xi, \varphi\rangle|_p$ を、鋭さで下から抑え（\lean{mainPairTestCoefficient_spec}）、$\iota$ と $\iota \circ$（複素共役）の、二つの試験の形式で、$1/\|\varphi\|^2$ を抑える（\lean{norm_padic_testFormReciprocal_le}）。ここで、$\mathrm{fin}_p$ が二回入る。主な組は $k/2$ 個で、$L$ 値の比の二乗で $k$ 倍。持ち上げ一本の式（\lean{liftReciprocalLocalLogBound}）の中の $k\cdot2\mathrm{fin}_p\log p$ が、これである。
 \item \textbf{無限素点の側は、鋭さでなく、正確な値。}ラリスの内積公式で、ノルムの二乗を書くと、$\sum_\tau s_\infty(c(\tau) - z)$ が、等式で出る（\lean{log_norm_map_norm_sq_normalizedPairLift_sub_eq}）。単調性で、$\sum_\tau s_\infty(w(\tau))$ に下げる（ここだけが不等式）。\lean{chainReciprocalArchLogBound} の中の $-k\sum_\tau s_\infty(w(\tau))$ が、これである。
 \item \textbf{次数のずれの損は、$t$ に移す。}次数は、外から与えられる数（主な組の行の長さ $c(\tau) - z$）で、重さ $w(\tau)$ から、$x^{42}$ 以内にある。次数 $l$ と重さ $w$ の差は、$t$ の中の、連続する整数の積（$l$ の手前の $\lceil 6b/k\rceil$ 個。$p \le k$ で、付値が足りる）で吸収し、$t$ で割る。$p$ 進の損は消え、代わりに、無限素点で $|\sigma(t)| \le \exp(fmb/k)$ を払う。これが、下界の側の損 $\tfrac{fm}{k}b$ である。
 \end{itemize}
@@ -1965,12 +2085,12 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \toprule
  & 上界の側 & 下界の側 \\
 \midrule
-短い行の $s_{\mathrm{fin}}(w(\tau), \tau)$ & $m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（$2\sum_p\mathrm{gain}_p\log p$ の一部） & 一次元あたり $m\,k\sum_p2F(p)\log p = m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。\textbf{消える} \\[2pt]
-長い行の $s_{\mathrm{fin}}(a, \tau)$ & $m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ & 出ない（$F(p)$ は、重さ $w$ だけで決まり、$a$ は入らない）。\textbf{残る}（$\mathrm{rem}$） \\
+短い行の $s_{\mathrm{fin}}(w(\tau), \tau)$ & $m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$（$2\sum_p\mathrm{gain}_p\log p$ の一部） & 一次元あたり $m\,k\sum_p2\mathrm{fin}_p\log p = m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$。\textbf{消える} \\[2pt]
+長い行の $s_{\mathrm{fin}}(a, \tau)$ & $m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau)$ & 出ない（$\mathrm{fin}_p$ は、重さ $w$ だけで決まり、$a$ は入らない）。\textbf{残る}（$\mathrm{rem}$） \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{向きは、逆である。}上界の側は、「jet の付値 $\ge$（$s_p$ の項）$-$ 損」。下界の側は、「ある jet の係数の付値 $\le F(p)$ $+$ 損」。同じ主項を持つ、二つの不等式なので、短い行の分が消える。同じ対象だから自動的に、ではない。
+\textbf{向きは、逆である。}上界の側は、「jet の付値 $\ge$（$s_p$ の項）$-$ 損」。下界の側は、「ある jet の係数の付値 $\le \mathrm{fin}_p$ $+$ 損」。同じ主項を持つ、二つの不等式なので、短い行の分が消える。同じ対象だから自動的に、ではない。
 
 \end{interpretation}
 
@@ -3146,7 +3266,7 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \draw[->] (S) -- (S |- R.north);
 \draw[->] (P) -- (P |- R.north);
 \end{tikzpicture}
-\caption{不等式の評価の全体図。真ん中の六つの枠が、六つの項（図~\ref{fig:MI-sixterms}）で、格子の定理（\ref{sec:MI-abstract}）の仮定 (H1)〜(H6) の形で書いた。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（\ref{sec:MI-assembly}）。太い枠と $\bigstar$ は、本当の釣り合いが入る所：$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件。矢印の横の記号は、渡る量。}\label{fig:MI-estimates}
+\caption{不等式の評価の全体図。真ん中の六つの枠が、六つの項（図~\ref{fig:MI-sixterms}）で、格子の定理（\ref{sec:MI-abstract}）の仮定 (H1)〜(H6) の形で書いた。左右の枠は、それを与える章の定理。それらを格子の定理に入れると、主不等式になる（\ref{sec:MI-assembly}）。太い枠と $\bigstar$ は、本当の釣り合いが入る所：$f\,m^2\,b$ の型の誤差は、定理 A(b) と、体積の逆数 $F$ の $\bigstar$。定理 A(a) の $\bigstar$ は、$m$ によらない $f\,a$ の型の誤差、定理 B（ポアンカレ写像）の $\bigstar$ は、$k$ と $\varrho$ の条件。矢印の横の記号は、渡る量。各枠の根拠の定理の一覧は、\ref{sec:MI-ground}。}\label{fig:MI-estimates}
 \end{figure}
 
 \begin{interpretation}[図の読み方]\label{int:MI-estimates}
@@ -6227,7 +6347,7 @@ $F$ の因子 & 無限素点（$\psi = 1$） & 素点 $\iota$（$\psi = \xi_\iot
 \midrule
 スカラー（$L$ 値の比 $\rho_{ij}$） & $1$（何もしない） & 良いひねり。費用 $E_{\mathrm{scal}}$ \\[2pt]
 比較作用素の行列式 & 分母 $M$ の冪。$3fmb(\log b)^2$ & 射影の分母（セルマー群の長さ） \\[2pt]
-主な組（$k/2$ 個） & 内積公式で、等式。$-\sum_\tau s_\infty(w(\tau))$ & jet の鋭さ。$+2F(p)\log p$ \\[2pt]
+主な組（$k/2$ 個） & 内積公式で、等式。$-\sum_\tau s_\infty(w(\tau))$ & jet の鋭さ。$+2\mathrm{fin}_p\log p$ \\[2pt]
 分岐した組（$5m$ 個） & $1$ & 良いひねりで、粗く \\
 \bottomrule
 \end{tabular}
@@ -6240,7 +6360,7 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 \item \textbf{定理 A(a) には、ひねりは出てこない。定理 A(b) は、$p$ で許される、すべての指標について、同じ評価を与える。}だから、下界の側が、$\iota$ ごとに、どのひねりを選んでも、上界の側は困らない。上界の側は、ひねりに、注文を付けない。
 \item \textbf{$\iota$ での指数は、足し算で分かれる。}上界の側のずれ（$e_p$。素数の種類で違う。\ref{sec:Ab-kinds}）と、ひねりの費用（$\mathrm{chain}_p$。良いひねりの種類で違う。解釈~\ref{int:C-primekinds}）は、互いに相手を知らない。\textbf{上界の側のずれが、素数ごとに違っても、良いひねりに要求される条件は、どの素数でも、同じ三つである}（導手が $p$ と素、比、分母）。二つが出会うのは、和を取る所だけである。
 \item \textbf{特別な素数は、二つの側で、ほとんど重ならない。}$p_N$ は、上界の側で損が大きく、ひねりの側では、ほぼ何もない。$p_0$、$p_1$ は、上界の側では何もなく（分解していて、$x_1$ より大きい）、ひねりの側で、馴分岐の型の損を払う。
-\item \textbf{二つの側をつなぐのは}、「$p$ で許される」という条件（ひねりの導手が、$p$ とも、$Mp_N$ とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の $\mathrm{gain}_p$ と、下界の側の $2k\,F(p)\log p$ が、対になる）の二つである。どちらも、ひねりへの要求ではない。
+\item \textbf{二つの側をつなぐのは}、「$p$ で許される」という条件（ひねりの導手が、$p$ とも、$Mp_N$ とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の $\mathrm{gain}_p$ と、下界の側の $2k\,\mathrm{fin}_p\log p$ が、対になる）の二つである。どちらも、ひねりへの要求ではない。
 \end{itemize}
 \end{interpretation}
 
@@ -6295,7 +6415,7 @@ $\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、�
 \textbf{不等式の向きは、二つの側で、逆である。}
 \begin{itemize}[leftmargin=*,nosep]
 \item 上界の側が要るのは、jet が「大きすぎない」（$\exp(s_\infty)$ 以下）、「十分割り切れる」（$s_{\mathrm{fin}}$ 以上）。上からの評価。
-\item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{norm_map_normalizedMainPairReciprocal_one_le}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $F(p)$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
+\item 下界の側が、積公式に乗せるのは、体積の\textbf{逆数} $F$ である。だから、$F$ の上界、つまり、ノルムの\textbf{下界}が要る。無限素点では、主な組の逆数が $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$ 以下（\lean{norm_map_normalizedMainPairReciprocal_one_le}）：ノルムが、$\exp(\sum s_\infty)$ の程度まで、実際に大きい。素点 $\iota$ では、逆数の $p$ 進の大きさが、素数の和の項 $\mathrm{fin}_p$ の分まで：$s_{\mathrm{fin}}$ より余計には、割り切れない。
 \item この逆向きの評価のうち、\textbf{$p$ 進の側}は、jet の評価の\textbf{鋭さ}（ある係数の付値が、ちょうどの値を持つこと）から来る。\textbf{無限素点の側}は、鋭さでなく、ラリスの内積公式による、ノルムの正確な値から来る（解釈~\ref{int:sfin-birth}）。jet の評価のフォルダは、大きさ・割り切れ・鋭さの三つに分かれている（\textsf{AutomorphicTheory/ThetaFunction/JetEstimates/} と、当てはめの \textsf{New/JetEstimates/}）。下界の側では、試験の形式を取り、小さい持ち上げとの内積で、ノルムを下から抑える。その係数の評価に、鋭さを使う（注釈による。既知の結果として、一つの曲線の場合の Bannai–Kobayashi などが挙がっている）。
 \item \textbf{$\mathrm{main}$ が消えるのは、上界の側の上界と、下界の側の下界が、同じ式 $s_\infty - s_{\mathrm{fin}}$ で与えられるからである。}同じ対象が出るから自動的に、ではない。等式で運べるのは、小さい持ち上げのノルムまでで、最後の一歩は、両側とも不等式。鋭さが、二つをつなぐ。ずれの分（下界の側では $\tfrac{fm}{k}b + 3x^{34}$、$x^{33} + 8f$ など）が、誤差 $E_{\mathrm{lift}}$ に入る。
 \end{itemize}
@@ -6493,7 +6613,7 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
   \item \textbf{無限素点}：ひねらない $G(1)$ だけを測る。上界は $\exp\bigl(\cdots - \sum_\tau s_\infty(\kappa(\tau)) + \cdots\bigr)$。
   \item \textbf{素点 $\iota$}：上界は、三つの項の和（\lean{norm_padic_normalizedMainPairReciprocal_le}）：
   \[
-    |\iota(G(\psi))|_p \;\le\; \exp\bigl(d_p + 2\rho_p + 2\,F(p)\log p\bigr) .
+    |\iota(G(\psi))|_p \;\le\; \exp\bigl(d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p\bigr) .
   \]
   \begin{center}\small
   \begin{tabular}{@{}p{0.16\linewidth}p{0.4\linewidth}p{0.34\linewidth}@{}}
@@ -6502,7 +6622,7 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
   \midrule
   $d_p$ & 試験の形式の、$\varphi$ の直線への射影の内積 & ガロア表現の側（リベの方法）。良いひねりの条件 \\
   $2\rho_p$ & ひねった $L$ 値と、ひねらない $L$ 値の比 & ガロア表現の側（ひねりの定理）。良いひねりの条件 \\
-  $2F(p)\log p$ & 素数の和の、$p$ での項 & \textbf{jet の割り切れの、鋭さ} \\
+  $2\mathrm{fin}_p\log p$ & 素数の和の、$p$ での項 & \textbf{jet の割り切れの、鋭さ} \\
   \bottomrule
   \end{tabular}
   \end{center}
@@ -6510,8 +6630,8 @@ $A$ は、空の行を持つ組の、ひねらない値の、整な代数的部�
   \[
     \frac{1}{\|\varphi\|^2} \;=\; \frac{\langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle}{\langle\Xi, \varphi\rangle\,\langle\varphi, \Xi'\rangle} .
   \]
-  分子は、$p$ で大きくなりうる量で、これを $d_p$ で抑えるのが、良いひねりの条件（ガロア表現の側。jet は使わない）。分母は、$p$ で小さすぎないことが要り、ここが jet の話になる：試験の形式 $\Xi$ があって、$|\langle\Xi, \varphi\rangle|_p \ge |c_0\cdot\varrho|_p\cdot p^{-F(p)}$（\lean{mainPairTestCoefficient_spec}。注釈：局所の鋭さと、指標の和による）。$\varphi$ の値（テータ関数の jet）は、$p$ で、素数の和 $F(p)$ の分までしか割り切れない。
-  \item \textbf{まとめ}：ひねりによる変化（$\rho_p$、$d_p$。持ち上げ全体への射影の分母 $\pi_p$ も）は、$L$ 値とガロア表現の段階で抑え、jet までは行かない。主な量に当たる部分（$F(p)$）は、$p$ 進でも jet まで行き、上界の側の利得 $\mathrm{gain}_p$ の、短い行の分と対になる。無限素点の $s_\infty$ と、素点の $F(p)$ を合わせたものが、$\mathrm{main}$ である。
+  分子は、$p$ で大きくなりうる量で、これを $d_p$ で抑えるのが、良いひねりの条件（ガロア表現の側。jet は使わない）。分母は、$p$ で小さすぎないことが要り、ここが jet の話になる：試験の形式 $\Xi$ があって、$|\langle\Xi, \varphi\rangle|_p \ge |c_0\cdot\varrho|_p\cdot p^{-\mathrm{fin}_p}$（\lean{mainPairTestCoefficient_spec}。注釈：局所の鋭さと、指標の和による）。$\varphi$ の値（テータ関数の jet）は、$p$ で、素数の和 $\mathrm{fin}_p$ の分までしか割り切れない。
+  \item \textbf{まとめ}：ひねりによる変化（$\rho_p$、$d_p$。持ち上げ全体への射影の分母 $\pi_p$ も）は、$L$ 値とガロア表現の段階で抑え、jet までは行かない。主な量に当たる部分（$\mathrm{fin}_p$）は、$p$ 進でも jet まで行き、上界の側の利得 $\mathrm{gain}_p$ の、短い行の分と対になる。無限素点の $s_\infty$ と、素点の $\mathrm{fin}_p$ を合わせたものが、$\mathrm{main}$ である。
   \end{itemize}
   主な組 $k/2$ 個の二乗で、$k$ 本ぶんの行になる。$m$ 本の持ち上げについて合わせたものが、主な量
   \[
@@ -6618,7 +6738,7 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 (3) 一本の体積 & ラリスの内積公式（一回目） & $A_j$ & --- \\[2pt]
 (4) 比較作用素 & 運ぶ形式、貼り合わせ、交換の恒等式（三回）、像への圧縮 & $c'_\psi$、$C_j$ & 比較作用素の行列式。導手が $p$ と素（整を整に移す）。射影の分母が小さい \\[2pt]
 (5) $L$ 値を、ノルムに & 内積公式（二回目）を、$U(1) \to U(2z)$ の、定数関数 $1$ に & （明示的な定数。Lean では未確認） & 分岐した組の比の逆数。主な組には、分母の条件と、階数 $4$ の組の比 \\[2pt]
-(6) jet で測る & jet の大きさ、正規形と鋭さ、試験の形式 & --- & 主な組の主項 $2F(p)\log p$。ひねりによらない \\
+(6) jet で測る & jet の大きさ、正規形と鋭さ、試験の形式 & --- & 主な組の主項 $2\mathrm{fin}_p\log p$。ひねりによらない \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -6632,7 +6752,7 @@ $\beta = \pi_p$、$a' = d_p + 2\rho_p + 2\,\mathrm{fin}_p\log p$、$\rho = \rho_
 \item \textbf{$L$ 値として}（内積公式の、二回目）：$\|\theta(1)\|^2$ は、真空の係数の和の、定数倍。階数 $2z'$（$z' > 1$）では、その和が、$\nu\vartheta$ の逆の、部分ヘッケ $L$ 値を、オイラー因子の部分積で割ったものになる。
 \item \textbf{jet として}：だから、$L$ 値（の代数的な部分）は、jet の、有限個の値の、二乗和である。
 \end{itemize}
-測り方：主な組の、正規化した $1/\|\varphi\|^2$ を測る。素点 $\iota$ では、$1/\|\varphi\|^2 = \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle/(\langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle)$（$\Xi$、$\Xi'$ は、$\iota$ と、その共役についての、試験の形式）。分子は、射影の分母（良いひねり）。分母は、「$\varphi$ の jet が、$p$ で、$F(p)$ より余計には割れない」（鋭さ）。なぜ、扱いやすいか：源が指標で（未知の固有形式でない）、図形が行一つで、$L$ 値が、CM 体のヘッケ指標のものだから。
+測り方：主な組の、正規化した $1/\|\varphi\|^2$ を測る。素点 $\iota$ では、$1/\|\varphi\|^2 = \langle\mathrm{pr}\,\Xi, \mathrm{pr}\,\Xi'\rangle/(\langle\Xi, \varphi\rangle\langle\varphi, \Xi'\rangle)$（$\Xi$、$\Xi'$ は、$\iota$ と、その共役についての、試験の形式）。分子は、射影の分母（良いひねり）。分母は、「$\varphi$ の jet が、$p$ で、$\mathrm{fin}_p$ より余計には割れない」（鋭さ）。なぜ、扱いやすいか：源が指標で（未知の固有形式でない）、図形が行一つで、$L$ 値が、CM 体のヘッケ指標のものだから。
 
 \paragraph{段 (5)(6)：主な組と、鋭さ。}無限素点は、鋭さでなく、内積公式による、正確な値（単調性で、行の長さを、重さに下げる所だけが、不等式）。$p$ 進は、鋭さ（上界の側と同じ正規形の定理を、逆向きに使う。分解する素数では、カッツの評価）。上の列と、階数 $1$ の持ち上げの、正規化が共通であること、試験の形式の区画、六つの写し、近い組は、解釈~\ref{int:sfin-birth} と \ref{sec:lifts-data} に書いた。
 
@@ -7586,10 +7706,11 @@ $\Omega$ & $e^{\gamma - \mathrm{Re}\,L'/L(1,\chi_K)}\cdot 2\pi/\mathrm{rd}_E$ & 
 $s_{\mathrm{fin}}(y, \tau)$ & $\sum_{1 \le \nu \le a}\Lambda_K(\nu)(y/\nu - w(-\nu\tau))_+$（素数の和） & \ref{def:quantities} & \lean{primeSum} \\
 $\mathrm{main}$ & $m\,k\sum_{\tau \in \Phi}(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau))$（主項） & \ref{def:quantities} & \lean{mainAmount} \\
 $s_{\mathrm{main}}$ & $a(\log a - \tfrac1f\sum_{\tau \in \Phi}\log w(\tau) + c_1)$（期待値） & \ref{def:quantities} & \lean{mainPrimeSum} \\
-$\mathrm{rem}$ & $\sum_{\tau \in \Phi_a}(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}})$（誤差項） & \ref{def:quantities} & \lean{totalRemainder} \\
+$\mathrm{rem}$ & $\sum_{\tau \in \Phi_a}(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}})$（ずれ。釣り合いのずれ） & \ref{def:quantities} & \lean{totalRemainder} \\
 $R_q(y)$ & $\sum_{n \le y}\lambda_q(n)(1/n - 1/y) - \log y/\varphi(q) - c_q$（剰余） & \ref{def:MI-R} & \lean{primeRemainder} \\
 超過 & $\#\Phi_a\cdot m(s_\infty(a) - s_{\mathrm{main}})$ & \ref{sec:accounts} & \\
 $s_p(y, \tau)$ & $v_p\sum_{e \in I_p}(y/p^e - w(u(-p^e)\tau))_+$ & \ref{def:primenumbers} & \lean{localPrimeSum} \\
+$\mathrm{fin}_p$ & $\sum_{\tau \in \Phi}s_p(w(\tau), \tau)$（素数の和の、$p$ での項。短い行だけ）。$\sum_p2\,\mathrm{fin}_p\log p \le \sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & \ref{lem:C-G} & \lean{localPrimeSumTotal} \\
 $\mathrm{gain}_p$ & $m(\sum_{\tau \in \Phi_a}s_p(a, \tau) + k\sum_{\tau \in \Phi}s_p(w(\tau), \tau))$（利得） & \ref{def:primenumbers} & \lean{Data.gain} \\
 $\mathrm{err}_p$ & 素数の種類ごとの損 & \ref{def:primenumbers}、\ref{def:Ab-kinds} & \lean{Data.allowedLoss} \\
 $g_p$ & $\lfloor\mathrm{gain}_p - \mathrm{err}_p\rfloor$（割り切れる指数） & \ref{def:primenumbers} & \lean{gainExponent} \\
@@ -7626,7 +7747,7 @@ $c_P$、$c_1$ & $P$ だけで決まる定数、虚二次体だけで決まる定
 \item $\ell$：長さの上界と、行の長さ $\ell_{\tau,i}$。
 \item $\varepsilon$：長さの上界の誤差、精度の指数（$x^{-1/2+\varepsilon}$）、符号 $\varepsilon_j(n)$。$\delta$：指数の誤差 $d\,I_0$（相対的なずれは、文字を置かず $\mathrm{rem}/(f\,a)$ と書く。\ref{sec:MI-why-m}）。
 \item $M$：$p_0p_1$ と、抽象的な形の $M$（$= \mathrm{main}$。\ref{sec:MI-abstract}）。$R$、$E$ も、抽象的な形では $m\cdot\mathrm{rem}$、誤差を指す（\ref{sec:MI-check} の表）。
-\item $G$：利得の和と、群 $G_j$、9 章の $G(\vartheta)$（\ref{def:C-G}）。$F$：体積の逆数と、保型形式 $F$（\ref{sub:def:forms}）、9 章の $F(p)$。
+\item $G$：利得の和と、群 $G_j$、9 章の $G(\vartheta)$（\ref{def:C-G}）。$F$：体積の逆数と、保型形式 $F$（\ref{sub:def:forms}）。4 章の、局所的な $F(\varpi z)$（正規形）と $F_{c,\phi}$（テータ関数のテイラー級数）。
 \item $c$：共体積、行の長さ $c(\tau)$、類 $c \bmod q$、座標 $c$。$L$：誤差の量 $u\log b$ と、$L$ 値。$\Lambda$：フォン・マンゴルトの関数と、格子 $\Lambda$（\ref{sec:MI-picture}）。
 \end{itemize}
 

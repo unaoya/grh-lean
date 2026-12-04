@@ -118,7 +118,7 @@
 <p>つまり、<strong><span class="math inline">\(\omega\)</span> の位数は、<span class="math inline">\(m(4r + 2) \approx 4x^{5.5}\)</span>（上のとおり、<span class="math inline">\(m\,r\)</span> で足りるはず）より大きい素数冪を、二つの素数について含まなければならず、それ自体が、<span class="math inline">\(x\)</span> の冪の大きさである</strong>（二乗は <span class="math inline">\(x^{11}\)</span> 以上）。法が <span class="math inline">\(x\)</span> の冪になる理由は、<span class="math inline">\(E\)</span> の導手（<span class="math inline">\(x^{11}\)</span>）と、<span class="math inline">\(\omega\)</span> の位数（<span class="math inline">\(x^{5.5}\)</span> 以上）の、二つ在ることになる。<span class="math inline">\(q_2 = (q_0d)^{s+6}\)</span> は、これらを、まとめて満たす、作りやすい数で、最小ではない。</p>
 <p><strong>どこまでが、問題の側で、どこからが、証明の側か。</strong><span class="math inline">\(x\)</span> と、類（<span class="math inline">\(q_0\)</span>）は、問題の側。<span class="math inline">\(a = xb\)</span> の <span class="math inline">\(b\)</span> は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には <span class="math inline">\(\log b\)</span> の冪しか残らない（解釈 <a class="ref" href="sec-MI-to-primes.html#int:MI-four">1.8.4</a>）。<span class="math inline">\(m\)</span> は、証明の側の数だが、結論の強さ（<span class="math inline">\(1/m\)</span>）を決める、ただ一つの数である。ほかの数（<span class="math inline">\(r\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(\Delta\)</span>、<span class="math inline">\(x_1\)</span>、三つの素数、<span class="math inline">\(\Phi_b\)</span>）は、結論には、まったく現れない：<span class="math inline">\(m\)</span> 本の持ち上げが動き、誤差が <span class="math inline">\(fa(\log b)^5\)</span> に収まるための、舞台の作りである。</p>
 </div>
-<h3 id="zztok1424zz-量の大きさ"><span class="secno" data-lv="2">5.5.1</span> 量の大きさ</h3>
+<h3 id="zztok1671zz-量の大きさ"><span class="secno" data-lv="2">5.5.1</span> 量の大きさ</h3>
 <p><span class="anchor" id="sec:MI-sizes"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean"><span class="src">New/Setting/Sizes/Magnitudes.lean</span></a>。</p>
 <div class="env def" data-num="5.5.2" id="def:MI-sizes"><p class="env-head"><span class="env-name">定義 5.5.2</span><span class="env-title">（データの大きさの条件と、量の評価）</span></p>
@@ -280,7 +280,7 @@
 </table></div>
 </div>
 </div>
-<h3 id="zztok1462zz-主不等式の証明の中の大きさの比べ"><span class="secno" data-lv="2">5.5.2</span> 主不等式の証明の中の、大きさの比べ</h3>
+<h3 id="zztok1709zz-主不等式の証明の中の大きさの比べ"><span class="secno" data-lv="2">5.5.2</span> 主不等式の証明の中の、大きさの比べ</h3>
 <div class="env ex" data-num="5.5.4"><p class="env-head"><span class="env-name">解釈 5.5.4</span><span class="env-title">（十四の比べ）</span></p>
 <p>主不等式の証明（段 (1)〜(6) は <a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">3.13</a>）の中で、データの大きさの比べ（Lean では <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L428"><code>le_of_hasLogBound</code></a>）を使う所は、十四ある（2026-12-04 に数えた）。下の表は、そのうち、段 (4)〜(6) の十二である。ほかの二つは、段 (1) で、ほぼ等長の誤差を <span class="math inline">\(1/(8b^2)\)</span> 以下に（<span class="math inline">\(9/b^4 \le (8b^2)^{-1}\)</span>）、源を分岐した形式に限る損を <span class="math inline">\(2d/b^2\)</span> 以下に（<span class="math inline">\(b^{-8}\cdot5\log(1 + 2b^2) \le 2/b^2\)</span>）抑える所である。式は、Lean の証明に書いてあるもの。</p>
 <div class="center">
@@ -357,12 +357,12 @@
 <li><p><strong>データの大きさの条件の役目。</strong>データの条件 <span class="math inline">\((\log b)^{100} \le x\)</span>、<span class="math inline">\(x^{10^6} \le x_1\)</span>、<span class="math inline">\(x_1^{10^6} \le b\)</span> は、上の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、Lean の証明には書かれていない（自動の比べ。<a class="ref" href="#sec:MI-exponents">5.5.3</a>）。手の計算は、解釈 <a class="ref" href="#int:MI-which">5.5.10</a>。</p></li>
 </ul>
 </div>
-<h3 id="zztok1472zz-冪で読む"><span class="secno" data-lv="2">5.5.3</span> 冪で読む</h3>
+<h3 id="zztok1719zz-冪で読む"><span class="secno" data-lv="2">5.5.3</span> 冪で読む</h3>
 <p><span class="anchor" id="sec:MI-exponents"></span></p>
 <div class="env ex" data-num="5.5.6"><p class="env-head"><span class="env-name">解釈 5.5.6</span><span class="env-title">（Lean での確かめ方：自動の比べ）</span></p>
 <p>Lean では、<a class="ref" href="#sec:MI-scales">5.5</a> の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 <span class="math inline">\(e^{l&#39;} \le F \le e^{l}\)</span> が登録してあり（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L52"><code>HasLogBound</code></a>）、<span class="math inline">\(l &lt; l&#39;\)</span> を、データの五つの条件（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Sizes/Magnitudes.lean#L82"><code>scale_inequalities</code></a>）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。以下は、登録してある評価を読んでの、手の計算である。</p>
 </div>
-<h3 id="zztok1477zz-不等式の三つの種類"><span class="secno" data-lv="2">5.5.4</span> 不等式の三つの種類</h3>
+<h3 id="zztok1724zz-不等式の三つの種類"><span class="secno" data-lv="2">5.5.4</span> 不等式の三つの種類</h3>
 <p><span class="anchor" id="sec:MI-kinds"></span></p>
 <p><a class="ref" href="#sec:MI-scales">5.5</a> の不等式を、両辺の大きさで比べると、三つの種類に分かれる。</p>
 <div class="env ex" data-num="5.5.7" id="int:MI-kinds"><p class="env-head"><span class="env-name">解釈 5.5.7</span><span class="env-title">（種類ごとの一覧）</span></p>
@@ -437,7 +437,7 @@
 </table></div>
 </div>
 </div>
-<h3 id="zztok1483zz-釣り合いの出どころ"><span class="secno" data-lv="2">5.5.5</span> 釣り合いの出どころ</h3>
+<h3 id="zztok1730zz-釣り合いの出どころ"><span class="secno" data-lv="2">5.5.5</span> 釣り合いの出どころ</h3>
 <p><span class="anchor" id="sec:MI-origins"></span></p>
 <p>(i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で見る。</p>
 <div class="env ex" data-num="5.5.8" id="int:MI-origins"><p class="env-head"><span class="env-name">解釈 5.5.8</span><span class="env-title">（<span class="math inline">\(f\,m^2\,b\)</span> の大きさの誤差は、どこから来るか）</span></p>
@@ -450,7 +450,7 @@
 </ol>
 <p>ほかに、持ち上げの対の誤差の <span class="math inline">\(\pm4f\)</span> は、丸めである（オイラー積の評価の変数を <span class="math inline">\(2\)</span> に固定したため。<span class="math inline">\(4f\cdot2^{2-k}\)</span> まで下げられる）。</p>
 </div>
-<h3 id="zztok1498zz-ここから読めること"><span class="secno" data-lv="2">5.5.6</span> ここから読めること</h3>
+<h3 id="zztok1745zz-ここから読めること"><span class="secno" data-lv="2">5.5.6</span> ここから読めること</h3>
 <p><span class="anchor" id="sec:MI-reading"></span></p>
 <div class="env ex" data-num="5.5.9" id="int:MI-sqrt"><p class="env-head"><span class="env-name">解釈 5.5.9</span><span class="env-title">（<span class="math inline">\(m\)</span> が <span class="math inline">\(\sqrt{x}\)</span> である理由：案内）</span></p>
 <p> 説明は、<a class="ref" href="sec-MI-m.html#sec:MI-m-deeper">5.3.3</a> にある：二種類の誤差の釣り合い（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">5.3.6</a>）、<span class="math inline">\(m\)</span> の得（<a class="ref" href="sec-MI-m.html#int:MI-m-gainside">5.3.7</a>、<a class="ref" href="sec-MI-m.html#int:MI-m-whyA">5.3.8</a>）、<span class="math inline">\(m\)</span> の損（<a class="ref" href="sec-MI-m.html#int:MI-m-lossside">5.3.9</a>）、相対的な誤差の大きさ（<a class="ref" href="sec-MI-m.html#int:MI-m-unavoidable">5.3.10</a>）。<span class="math inline">\(p_N\)</span> と超過は、解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">5.2.2</a>、<a class="ref" href="sec-accounts.html#int:MI-excess2">5.2.1</a>。</p>
