@@ -1440,3 +1440,24 @@ D をほどくと、もともと一つだったものが別々の引数になり
 ## 2026-12-05 の追記：レーン B、既存の述語二つをやめる案（人が決めた。送った）
 
 `New.Data.IsIntegralAndSmall` と `New.Data.IsSmallSpecialization` をやめて、不等式を連言で並べる。案のとおりでよい。条件（法と素な素数で／ひねりが無いとき）は保つ。引数に出す数は、標準では、いまと同じ数。返事は refactor-handoff.md。
+
+## 2026-12-05 の追記：主不等式の後の部分を、短い版と比べる（調べて分かったこと。依頼は、まだ出さない）
+
+人の指示（短い版を改めて見て、短くできるなら、したい）。調査の報告による（依存のデータ `study/data/grh-snapshot/decls.deps.tsv`、`study/data/grh-compact/decls.deps.tsv` からの集計と、両方の版の読み比べ）。最終の三定理の閉包から、`star_inequality` の閉包を引いたもの：いまの版 324 宣言・5,088 行、短い版 62 宣言・896 行。
+
+**ほとんどは、書き方の違い**（同じ議論。分け方、注釈、構成を明示する方針）。rem を剰余で書く等式、ラプラス変換と極、ランダウの補題、零点を避ける d の選び方、片側の判定法、最終の系、データの存在（道具は、どちらも Behrend・類群の鳩の巣・素数の窓）。短くする対象にしない。
+
+**短くできる所（四つ）**
+- A. 遠い点での剰余：素数定理 → 窓の補題（上の追記）。消える 17 宣言・428 行（`Tauberian.lean` 12／335、`Zeros/PrimeNumberTheorem.lean` 3／69 ほか）。存在の定理の主張を、`x₁` を引数に取る形に。
+- B. 素数の窓 `ClassField.exists_prime_modEq_one_log_mem` の入力 `eventually_norm_logDeriv_entireL_le_near_one`：古典的な零点の無い領域（`ZeroFreeRegion.lean`、`LFunctionGrowth.lean`）を経由せず、短い版の `eventually_mul_norm_deriv_entireL_lt`（1 の近くの円板。固定した円板での `|L| ≤ C q^(2r)`〔テータ級数のメリン変換〕、Mathlib の 3-4-1 `norm_LFunction_product_ge_one`、コーシーの評価）に。A の後で、さらに 26 宣言・574 行。主張もデータも変わらない。材料（`Lib/Analytic/DirichletTheta.lean`）は、いまの版に在る。足すのは約 48 行。
+- C. `primeRemainder_sub_primeRemainder_floor_le`：`countError` の積分表示を使わず、`⌊y⌋ ≤ n ≤ y` で和が変わらないことと、チェビシェフの評価 `sum_Icc_vonMangoldt_le_six_mul` で直接（約 20 行。推測）。A の後で、さらに 9 宣言・105 行。
+- D. `ClassField.tendsto_primeRemainder`：最終の定理から使われていない。A と一緒に消える。
+- 合わせて約 53 宣言・約 1,140 行が消え、足すのは 170〜220 行。順は A → B → C。
+
+**既知の結果か（注釈の言い方による。こちらでは判定していない）**
+- 注釈が「Known result」と言う段：素数の窓（MV Cor. 11.19）、零点の無い領域と L の増え方（MV 11 章、Lemma 10.15）、素数定理（MV Cor. 11.19、Section 6.2）、ランダウの補題（MV Lemma 15.1、Widder）、零点密度（Jutila 1975、Heath-Brown 1995）、ポリヤ・ヴィノグラードフ（MV Thm 9.18）、テータ級数（Davenport、MV 10 章）、臨界線への移行（関数等式）。
+- 既知の議論の型を述べ直した、と言う段：窓の補題（Pintz、Kaczorowski）、片側の評価から零点の無い半平面（Suzuki 2024、MV §15.1–15.2、Landau 1905）、ラプラス変換の計算（Davenport）、Behrend の構成（Shapira 2006、Behrend 1946）。
+- 文献が無い、または固有：rem を剰余で書く等式、データごとの片側の上界、データの存在の全体、床、片側の評価の組み立て。
+- 文書（endgame-grh.tex）の側で、既知の段の証明の説明を省く整理に使える。Lean の側で仮定に置くことは、勧めない（公理を足さないことが値打ち）。
+
+この部分は、D を外す作業の対象の外で、いま、どのレーンも大きく動かす予定は無い（監視に確かめた）。`New/NumberTheory/DataExistence/` はレーン A の持ち場。
