@@ -1759,12 +1759,60 @@ $F$ & $F(1)$ の大きさ（式から） & $F(\xi_\iota)$ の大きさ $\mathrm{
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[$F$ とは何か。なぜ、比にするか]\label{int:MI-F-what}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、8 章の補題と定義の主張（補題~\ref{lem:C-chaineq}、定理~\ref{thm:C-liftcost}、補題~\ref{lem:C-G}、定義~\ref{def:C-Fj}、\ref{def:C-F}）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 \lean{HasAbsUpToNormPower} は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。}}
+
+\textbf{$F\cdot$ 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。}体積を、等式で運ぶと（\ref{sec:C-flow} の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。$F$ は、その値の分かる因子の、逆数を並べたものである。
+
+\textbf{等式に出る数は、三種類。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{ひねりによらず、値は分からない定数}（$C$、$A_j$、$C_j$）。主張が「定数があって、すべてのひねりで」の順なので、ひねりによらないこと自体は、示されている。
+\item \textbf{ひねりにより、存在だけ分かる数}（段 (1) の $c(\psi)$、段 (4) の $c'_\psi$）。大きさが、「共通の未知の定数 $\times$ 式で分かる量」と分かる。
+\item \textbf{ひねりにより、式で分かる量}：$q_\psi$ の冪、$L$ 値と、その比、比較作用素の行列式、階数 $1$ の持ち上げのノルム。
+\end{itemize}
+
+\textbf{もとの事実は、どれも、ひねり一つごとの等式である。比の形は、値の分からない定数を消すために、後からまとめたもの。}どの段も、「体積 $=$（未知の定数）$\times$（ひねりの式）」の形で、この情報は、比を知ることと同じである。ひねらない体積の、絶対的な大きさは、どこからも出ない（段 (4)(5) は、$\psi = 1$ では、恒等式になる）。
+
+\textbf{なぜ、未知の定数を、$W$ に入れられないか。}積公式の補題は、すべての共役 $\sigma$ での大きさと、すべての $\iota$ での $p$ 進の大きさを要る（高さの評価）。未知の定数について分かるのは、せいぜい、ふつうの絶対値だけで、代数的かどうかも分からない。入れると、どの素点でも測れない。だから、比で消すしかない。一方、式で分かる、ひねりの関数は、\textbf{測りやすい所でだけ、測ればよい}：無限素点では $\psi = 1$ での値、素点 $\iota$ では、良いひねり $\xi_\iota$ での値。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+$F$ の因子 & 無限素点（$\psi = 1$） & 素点 $\iota$（$\psi = \xi_\iota$） \\
+\midrule
+スカラー（$L$ 値の比 $\rho_{ij}$） & $1$（何もしない） & 良いひねり。費用 $E_{\mathrm{scal}}$ \\[2pt]
+比較作用素の行列式 & 分母 $M$ の冪。$3fmb(\log b)^2$ & 射影の分母（セルマー群の長さ） \\[2pt]
+主な組（$k/2$ 個） & 内積公式で、等式。$-\sum_\tau s_\infty(w(\tau))$ & jet の鋭さ。$+2F(p)\log p$ \\[2pt]
+分岐した組（$5m$ 個） & $1$ & 良いひねりで、粗く \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\mathrm{main}$ が出るのは、主な組の行だけで、ほかの行は、費用（誤差）である。主な組は、主項を運ぶので、鋭く測る。分岐した組は、誤差なので、粗くてよい。\textbf{良いひねりは、書き換え（等式）には使わない。}等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 $\iota$ で、$F(\xi_\iota)$ の各因子の、$p$ 進の大きさを抑える所だけである。
+
+\textbf{説明の順序}（利用者の提案）。$F$ より先に、ひねらない体積の書き換えを述べると、$F$ の意味が分かりやすい：(あ) ひねらない体積は、未知の定数 $\times$（目標の形式の、$L$ 値に当たる数の積）、(い) ひねると変わる部分は、式で分かる、(う) $F$ は、その式で分かる部分の、逆数、(え) $F(1)$ を無限素点で、$F(\xi_\iota)$ を $\iota$ で測ると、合わせて、全素点での体積 $\approx e^{d\cdot\mathrm{main}}$ が出る（解釈~\ref{int:MI-lattice} の、格子の共体積）。
+\end{interpretation}
+
 \begin{interpretation}[定理 C の形は、直った：積公式は、組み立てへ]\label{int:MI-product-plan}
 \mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright 2026-12-04 に、書き直した。以前は「直す予定」だった（候補 145。利用者の方針）。印 \texttt{snap-20261204-1} で、Lean が、この形になった。8 章（\ref{part:C}）の本文は、まだ、以前の形（定理 C が、族 $y$ を仮定に取る形）のままで書いてある所がある。}}
 
 \textbf{以前の形。}定理 C（\texttt{integral\_forms\_long\_of\_targetIndexNorm\_le}。印 \texttt{snap-20261204-1} で消えた）は、族 $y$ と、その共体積 $c$、指数 $e_p$、和 $\delta$ を、仮定に取っていた。これは、定理 A(a)・A(b) の結論の写しで、積公式に乗せるためだけにあった。上界と下界が出会う所が、定理 C の証明の中に、隠れていた。
 
 \textbf{何が変わったか。}積公式は、ひねり付きの格子についての一般の定理（格子の定理）として、一度だけ述べる。体積の側は、族 $y$ を取らない主張になり、条件つきの主張でなく、テータ持ち上げの列についての主張として読める。上界と下界が出会う所は、格子の定理の証明の中に、見える。今の形の、定理ごとの一覧は、\ref{sec:MI-abstract-lean}。
+\end{interpretation}
+
+\begin{interpretation}[パラメータは、何のために選んであるか：三つの役目]\label{int:MI-param-roles}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}利用者のまとめ（積公式の各項の上界が打ち消し合い、「欲しい量 $-$ 小さい誤差 $\ge 0$」の形になるように、図形・次元・符号・関数を調整している）を、質問に答える役のチャットが、この文書の定義と解釈から、役目で分けたもの（2026-12-04）。Lean を読み直したものではない。}}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\toprule
+役目 & パラメータ & 場所 \\
+\midrule
+(い) 欲しい量の形を決める：どの類の素数を、どの長さまで数えるか & 長い行 $a = xb$（$\Phi_a$。$1 \bmod q_0$ の類を $x$ まで）、短い行 $w(\tau)$（$\Phi_b$ は $b$、ほかは $a/x_1$。ほかの類を $x_1$ まで）、$K$ と $\chi_K$（重み $\Lambda_K$、周期 $\Omega$） & 定義~\ref{def:data}、解釈~\ref{int:MI-excess}、\ref{int:sfin-birth} \\[3pt]
+(ろ) 大きな項を、ちょうど打ち消す & 短い行の重さ $w(\tau)$ を、上の列と、階数 $1$ の持ち上げで、共通にする（$\mathrm{main}$ が、両側で同じ）。$p_N$ の大きさの窓。符号と、補助の空間 $W_j$、$V_j$（行き先を定値にして、測れるようにする） & 解釈~\ref{int:MI-fourparts}、\ref{int:MI-pNflow}、\ref{sec:C-flow} \\[3pt]
+(は) 残りを、小さくする & $m \approx \sqrt{x}$（二種類の誤差の釣り合い）、尺度の列 $\log b \ll x \ll x_1 \ll b$、$r \approx x^5$、$f \approx x^{11}$、定理 B の不足 $\le 4d/b^2$、良いひねり & 解釈~\ref{int:MI-m-balance}、\ref{int:MI-bignumbers} \\
+\bottomrule
+\end{tabular}
+\end{center}
+一つのパラメータが、一つの項だけに効くのではない。同じヤング図形が、長さと指数の両方を決め、同じ重さ $w$ が、上と下の両方に出る。だから、「打ち消すように合わせる」ことができる。（役目の名前 (い)(ろ)(は) は、解釈~\ref{int:MI-m-balance} の、誤差の種類 (甲)(乙) とは、別である。）
 \end{interpretation}
 
 \subsection{$m$ の役目：$\sqrt{x}$ と、空間の符号}\label{sec:MI-m}
@@ -3047,7 +3095,7 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \textbf{下界の側：同じ正規形を、逆向きに}（証明を読んだ）。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{鋭さの主張}（\lean{New.Data.sharpnessVacuumScale_spec}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$F(p) = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $t \ne 0$（$|\sigma(t)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-F(p)} \le |\cdots|_p$。
-\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。$0$ を足して六つにした理由は、注釈にも、証明にも、見つからない（推測：二つの半分を、同じ個数にそろえる便宜）。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$）は、$12$ が微分（jet）、$4$ がひねりの区画、$4$ と $2z - 20$ が、$U(1)$ の類の指標の、二つの因子である。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$F(p)$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。分解する素数では、正規形を使わず、カッツの評価を使う（$F(p) = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
+\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。$0$ を足して六つにした理由は、注釈にも、証明にも、見つからない（推測：二つの半分を、同じ個数にそろえる便宜）。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$）は、$12$ が微分（jet）、$4$ がひねりの区画、$4$ と $2z - 20$ が、$U(1)$ の類の指標の、二つの因子である。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$F(p)$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $F(p)$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。どの素数 $\ell \le kt$ についても、比が $\pm\ell^i$、$\pm\ell^j$ となる三つ組が無い）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである（質問に答える役のチャットの整理による。Lean の主張を読んだ、とのこと）。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。分解する素数では、正規形を使わず、カッツの評価を使う（$F(p) = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
 \item \textbf{$2F(p)\log p$ になる所。}試験の形式との内積 $|\langle\Xi, \varphi\rangle|_p$ を、鋭さで下から抑え（\lean{mainPairTestCoefficient_spec}）、$\iota$ と $\iota \circ$（複素共役）の、二つの試験の形式で、$1/\|\varphi\|^2$ を抑える（\lean{norm_padic_testFormReciprocal_le}）。ここで、$F(p)$ が二回入る。主な組は $k/2$ 個で、$L$ 値の比の二乗で $k$ 倍。持ち上げ一本の式（\lean{liftReciprocalLocalLogBound}）の中の $k\cdot2F(p)\log p$ が、これである。
 \item \textbf{無限素点の側は、鋭さでなく、正確な値。}ラリスの内積公式で、ノルムの二乗を書くと、$\sum_\tau s_\infty(c(\tau) - z)$ が、等式で出る（\lean{log_norm_map_norm_sq_normalizedPairLift_sub_eq}）。単調性で、$\sum_\tau s_\infty(w(\tau))$ に下げる（ここだけが不等式）。\lean{chainReciprocalArchLogBound} の中の $-k\sum_\tau s_\infty(w(\tau))$ が、これである。
 \item \textbf{次数のずれの損は、$t$ に移す。}次数は、外から与えられる数（主な組の行の長さ $c(\tau) - z$）で、重さ $w(\tau)$ から、$x^{42}$ 以内にある。次数 $l$ と重さ $w$ の差は、$t$ の中の、連続する整数の積（$l$ の手前の $\lceil 6b/k\rceil$ 個。$p \le k$ で、付値が足りる）で吸収し、$t$ で割る。$p$ 進の損は消え、代わりに、無限素点で $|\sigma(t)| \le \exp(fmb/k)$ を払う。これが、下界の側の損 $\tfrac{fm}{k}b$ である。
@@ -3085,11 +3133,23 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 
 \textbf{素数の分布との結びつき}（解釈~\ref{int:MI-why}）。知りたいのは、素数の和 $s_{\mathrm{fin}}$ の、平均からのズレである。$s_{\mathrm{fin}}$ は、jet の割り切れ方としてしか出てこない。だから、jet が成分に出る対象（持ち上げた形式）を作り、割り切れ方を、大きさと一緒に測って、積公式で比べる。\textbf{行の長さと、重さの選び方が、どの類の素数を、どの長さまで数えた和が出るかを決める}：長い行 $a$ が、$1 \bmod q_0$ の類を $x$ まで、短い行 $w$ が、ほかの類を $x_1$ まで（解釈~\ref{int:MI-excess}）。重さの図形の設計（定義~\ref{def:forms}）は、この原理を通して、素数の和の形の設計になっている。
 
+\begin{interpretation}[テータ持ち上げの定義から、テータ関数が出てくるまで]\label{int:lift-to-theta}
+\mbox{}\par\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。Lean の定義と説明文（\textsf{ThetaLift/Weil}、\textsf{CompactLift/DefiniteThetaLift}、\textsf{ThetaFunction/Weil}、\textsf{JetNormalForm}、\textsf{TightFrames}、\textsf{VacuumData}）を読んだもので、証明は読んでいない、とのこと。定値の群についての部分は、標準の事実（Gross 1999、Borel–Harish-Chandra）。この節の終わりに、以前「書いていない」としていた二点（重さと微分、CM 点）を、埋めるものである。}}
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
+\item \textbf{ヴェイユ表現と、テータ核。}CM 体 $E$ の上のエルミート空間 $S$、$T$ について、$U(S)(\mathbb{A}) \times U(T)(\mathbb{A})$ が、$\mathrm{Hom}(S, T)$ の上のシュワルツ関数に、ヴェイユ表現 $\omega$ で働く（分裂の指標を、二つ選ぶ）。テータ汎関数 $\theta$ は、有理点についての和。持ち上げは $y \mapsto \bigl(h \mapsto \int_{[U(S)]}\theta(\omega(g, h)\phi)\,y(g)\,dg\bigr)$。$\phi$ が、データ（シュワルツ関数）である。
+\item \textbf{データ $\phi = \phi_\infty \otimes \phi_f$。}$\phi_\infty$ は、同時調和多項式 $\times$ ガウス関数で、型を決める（定値ならヤング図形。定値でなければ、離散系列のパラメータ）。同時調和多項式は、入れ子になった小行列式の冪の積である（コンパクトな双対対の、最高ウェイトの対応。Kashiwara–Vergne, Invent.\ Math.\ 44 (1978)。Lean も引いている）。$\phi_f$ は、レベルの素点の外では\textbf{真空}（ハイゼンベルク表現の、基底状態に当たる関数。格子の特性関数）、レベルの素点では指示関数、上の列では、真空の平行移動 $T(x)\phi^\circ$ の一次結合。ひねりは、分裂の指標に $\vartheta^{j+1}$ を掛け、有限素点のデータとレベルに、$Q$ の素点を加える。
+\item \textbf{定値なら、積分は、有限和。}定値の群では、実点の群がコンパクトなので、有理点の群は離散で、両側剰余類は有限個。形式は、類の代表での値（代数的な表現の元）で決まり、有理構造と、整な構造が、自然に在る（代数的保型形式）。持ち上げは $(\Theta y)(h) = \sum_c\tfrac{1}{\#\Gamma_c}\theta(\omega(g_c, h)\phi)\,y(g_c)$ で、類の組ごとの、小さい行列を掛けることになる。定値でない群では、形式は、解析的な関数で、整性も、大きさも、直接は扱えない。
+\item \textbf{行列の成分が、テータ関数のテイラー係数。}$\theta(\omega(g_c, h)\phi)$ は、正定値のエルミート格子の上の和 $\sum_xP(x)e^{-\pi\langle x, x\rangle}$ である。\textbf{重さの成分を取り出すことは、その重さの多項式 $P$ を、和に入れることで、テータ関数の側では、その多項式の微分を、$0$ で当てることになる}（フォック模型と、古典的なテータ関数の対応）。長さ $\ell$ の行が、$\ell$ 階の微分に当たるのは、このためである。
+\item \textbf{CM 曲線の、一変数のテータ関数の積へ。}\textbf{タイトな枠}（$E$ の元 $w_i$ と重複度 $m_i$ で、$\sum_im_i\,\sigma(w_i)\overline{\tau(w_i)} = M\,\delta_{\sigma\tau}$ となるもの。正規直交基底のように、単位の分解を与えるが、本数は、次元より多くてよく、その代わり、成分を整に取れる）を使うと、$\|z\|^2 = \sum_jm_j|u_j^\dagger z|^2$ なので、ガウス関数が、一変数のガウス関数の積に分かれ、多変数のテータ関数が、CM 楕円曲線の、一変数のテータ関数 $\theta(u_j^\dagger z)^{m_j}$ の積（$\times$ 整な級数）になる。$E = K(\zeta_{q_1})$ が円分的なので、$1$ の冪根の冪を並べると、指標の直交性から、タイトな枠ができる。「$0$ でのテイラー級数」の $0$ は、この CM 楕円曲線の原点で、周期 $\Omega$（チョウラ・セルバーグ）で、変数を正規化する。
+\item \textbf{jet を測る。}曲線一つ（一変数）の理論は、既知である（Lubin–Tate の形式群、Katz、Bannai–Kobayashi、Shimura、Chowla–Selberg）。この証明の組み立ては、タイトな枠で、多変数を一変数の積にし、フロベニウスの合同で、素点どうしを結ぶ所（正規形の $\Gamma_e$。解釈~\ref{int:sfin-birth}）にある。タイトな枠は、$p$ 進の整性を保つために、$p$ によって選ぶ。
+\end{enumerate}
+\textbf{測られる形式を作るデータは、素点ごとに変えない。}短いベクトルを作る持ち上げのデータは、一つのアデール的な関数で、同じ形式を、無限素点（大きさ）でも、$p$ 進（割り切れ方）でも測る。素点ごとに変えるのは、測るための道具（タイトな枠、正規形、鋭さの試験の形式）と、体積の側のひねり $\xi_\iota$ である。
+\end{interpretation}
+
 \textbf{この節を書いて分かったこと、確かでないこと。}
 \begin{itemize}[leftmargin=*,nosep]
-\item 「重さの成分を取り出すことが、多項式の微分を当てること」の理由（ヴェイユ表現の中で、重さのベクトルが、多項式 $\times$ ガウス関数であること、と書き手は理解している）は、この文書のどこにも、きちんと書いていない。Lean では \texttt{AutomorphicTheory/Weil} と \texttt{ThetaFunction} の、核の定義の所にあるはずである。次に読む所。
-\item CM 点が出るのは、定値の群の点が、CM アーベル多様体（CM 楕円曲線の積）に当たるからである。「$0$ でのテイラー級数」の $0$ が、その点である。周期 $\Omega$ と $\varpi_{\mathrm{jet}}$ は、そこから来る。この対応も、文書では、定義の中の一言だけである。
-\item 割り切れ方の評価から $s_{\mathrm{fin}}$ の式までの勘定（$\mathrm{D}_p$ を素数について足すこと）は、定理 A(b) の部にあるが、一本の式としては、書いていない。
+\item 「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由は、上の解釈~\ref{int:lift-to-theta} の (4)(5) に書いた（Lean の定義と説明文による。証明は読んでいない）。
+\item 割り切れ方の評価から $s_{\mathrm{fin}}$ の式までの勘定は、解釈~\ref{int:sfin-birth} に書いた。
 \end{itemize}
 
 \subsection{jet の評価：持ち上げ一本の、大きさと割り切れ方}\label{sec:jet}

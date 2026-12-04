@@ -70,11 +70,102 @@
 <li><p><strong>二つの側をつなぐのは</strong>、「<span class="math inline">\(p\)</span> で許される」という条件（ひねりの導手が、<span class="math inline">\(p\)</span> とも、<span class="math inline">\(MN\)</span> とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の <span class="math inline">\(\mathrm{gain}_p\)</span> と、下界の側の <span class="math inline">\(2k\,F(p)\log p\)</span> が、対になる）の二つである。どちらも、ひねりへの要求ではない。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="3.2.4" id="int:MI-product-plan"><p class="env-head"><span class="env-name">解釈 3.2.4</span><span class="env-title">（定理 C の形は、直った：積公式は、組み立てへ）</span></p>
+<div class="env ex" data-num="3.2.4" id="int:MI-F-what"><p class="env-head"><span class="env-name">解釈 3.2.4</span><span class="env-title">（<span class="math inline">\(F\)</span> とは何か。なぜ、比にするか）</span></p>
+
+<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）を、書き手が読んで、まとめた。等式と定義は、8 章の補題と定義の主張（補題 <a class="ref" href="sec-C-chain.html#lem:C-chaineq">8.4.2</a>、定理 <a class="ref" href="sec-C-liftcost.html#thm:C-liftcost">8.9.3</a>、補題 <a class="ref" href="sec-C-hecke.html#lem:C-G">8.7.2</a>、定義 <a class="ref" href="sec-C-liftcost.html#def:C-Fj">8.9.2</a>、<a class="ref" href="sec-C-chain.html#def:C-F">8.4.3</a>）による。打ち消しの計算は、質問役が手で確かめたもの。Lean の型 <span class="lean"><code>HasAbsUpToNormPower</code></span> は、定義を読んだ、とのこと。「値の分からない定数」の正体は、推測。</p>
+<p><strong><span class="math inline">\(F\cdot\)</span> 体積が、ひねりによらないのは、そうなるように、式で作ってあるからである。</strong>体積を、等式で運ぶと（<a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a> の段 (1)〜(5)）、ひねりによる部分は、「値の分かる因子の積」になり、値の分からない定数は、ひねりによらない。<span class="math inline">\(F\)</span> は、その値の分かる因子の、逆数を並べたものである。</p>
+<p><strong>等式に出る数は、三種類。</strong></p>
+<ul>
+<li><p><strong>ひねりによらず、値は分からない定数</strong>（<span class="math inline">\(C\)</span>、<span class="math inline">\(A_j\)</span>、<span class="math inline">\(C_j\)</span>）。主張が「定数があって、すべてのひねりで」の順なので、ひねりによらないこと自体は、示されている。</p></li>
+<li><p><strong>ひねりにより、存在だけ分かる数</strong>（段 (1) の <span class="math inline">\(c(\psi)\)</span>、段 (4) の <span class="math inline">\(c&#39;_\psi\)</span>）。大きさが、「共通の未知の定数 <span class="math inline">\(\times\)</span> 式で分かる量」と分かる。</p></li>
+<li><p><strong>ひねりにより、式で分かる量</strong>：<span class="math inline">\(q_\psi\)</span> の冪、<span class="math inline">\(L\)</span> 値と、その比、比較作用素の行列式、階数 <span class="math inline">\(1\)</span> の持ち上げのノルム。</p></li>
+</ul>
+<p><strong>もとの事実は、どれも、ひねり一つごとの等式である。比の形は、値の分からない定数を消すために、後からまとめたもの。</strong>どの段も、「体積 <span class="math inline">\(=\)</span>（未知の定数）<span class="math inline">\(\times\)</span>（ひねりの式）」の形で、この情報は、比を知ることと同じである。ひねらない体積の、絶対的な大きさは、どこからも出ない（段 (4)(5) は、<span class="math inline">\(\psi = 1\)</span> では、恒等式になる）。</p>
+<p><strong>なぜ、未知の定数を、<span class="math inline">\(W\)</span> に入れられないか。</strong>積公式の補題は、すべての共役 <span class="math inline">\(\sigma\)</span> での大きさと、すべての <span class="math inline">\(\iota\)</span> での <span class="math inline">\(p\)</span> 進の大きさを要る（高さの評価）。未知の定数について分かるのは、せいぜい、ふつうの絶対値だけで、代数的かどうかも分からない。入れると、どの素点でも測れない。だから、比で消すしかない。一方、式で分かる、ひねりの関数は、<strong>測りやすい所でだけ、測ればよい</strong>：無限素点では <span class="math inline">\(\psi = 1\)</span> での値、素点 <span class="math inline">\(\iota\)</span> では、良いひねり <span class="math inline">\(\xi_\iota\)</span> での値。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 32%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(F\)</span> の因子</th>
+<th style="text-align: left;">無限素点（<span class="math inline">\(\psi = 1\)</span>）</th>
+<th style="text-align: left;">素点 <span class="math inline">\(\iota\)</span>（<span class="math inline">\(\psi = \xi_\iota\)</span>）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">スカラー（<span class="math inline">\(L\)</span> 値の比 <span class="math inline">\(\rho_{ij}\)</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span>（何もしない）</td>
+<td style="text-align: left;">良いひねり。費用 <span class="math inline">\(E_{\mathrm{scal}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">比較作用素の行列式</td>
+<td style="text-align: left;">分母 <span class="math inline">\(M\)</span> の冪。<span class="math inline">\(3fmb(\log b)^2\)</span></td>
+<td style="text-align: left;">射影の分母（セルマー群の長さ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">主な組（<span class="math inline">\(k/2\)</span> 個）</td>
+<td style="text-align: left;">内積公式で、等式。<span class="math inline">\(-\sum_\tau s_\infty(w(\tau))\)</span></td>
+<td style="text-align: left;">jet の鋭さ。<span class="math inline">\(+2F(p)\log p\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">分岐した組（<span class="math inline">\(5m\)</span> 個）</td>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">良いひねりで、粗く</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><span class="math inline">\(\mathrm{main}\)</span> が出るのは、主な組の行だけで、ほかの行は、費用（誤差）である。主な組は、主項を運ぶので、鋭く測る。分岐した組は、誤差なので、粗くてよい。<strong>良いひねりは、書き換え（等式）には使わない。</strong>等式は、すべてのひねりで成り立つ。良いひねりが要るのは、素点 <span class="math inline">\(\iota\)</span> で、<span class="math inline">\(F(\xi_\iota)\)</span> の各因子の、<span class="math inline">\(p\)</span> 進の大きさを抑える所だけである。</p>
+<p><strong>説明の順序</strong>（利用者の提案）。<span class="math inline">\(F\)</span> より先に、ひねらない体積の書き換えを述べると、<span class="math inline">\(F\)</span> の意味が分かりやすい：(あ) ひねらない体積は、未知の定数 <span class="math inline">\(\times\)</span>（目標の形式の、<span class="math inline">\(L\)</span> 値に当たる数の積）、(い) ひねると変わる部分は、式で分かる、(う) <span class="math inline">\(F\)</span> は、その式で分かる部分の、逆数、(え) <span class="math inline">\(F(1)\)</span> を無限素点で、<span class="math inline">\(F(\xi_\iota)\)</span> を <span class="math inline">\(\iota\)</span> で測ると、合わせて、全素点での体積 <span class="math inline">\(\approx e^{d\cdot\mathrm{main}}\)</span> が出る（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-lattice">2.1.6</a> の、格子の共体積）。</p>
+</div>
+<div class="env ex" data-num="3.2.5" id="int:MI-product-plan"><p class="env-head"><span class="env-name">解釈 3.2.5</span><span class="env-title">（定理 C の形は、直った：積公式は、組み立てへ）</span></p>
 
 <p class="note">2026-12-04 に、書き直した。以前は「直す予定」だった（候補 145。利用者の方針）。印 <code>snap-20261204-1</code> で、Lean が、この形になった。8 章（<a class="ref" href="part-C.html#part:C">8</a>）の本文は、まだ、以前の形（定理 C が、族 <span class="math inline">\(y\)</span> を仮定に取る形）のままで書いてある所がある。</p>
 <p><strong>以前の形。</strong>定理 C（<code>integral_forms_long_of_targetIndexNorm_le</code>。印 <code>snap-20261204-1</code> で消えた）は、族 <span class="math inline">\(y\)</span> と、その共体積 <span class="math inline">\(c\)</span>、指数 <span class="math inline">\(e_p\)</span>、和 <span class="math inline">\(\delta\)</span> を、仮定に取っていた。これは、定理 A(a)・A(b) の結論の写しで、積公式に乗せるためだけにあった。上界と下界が出会う所が、定理 C の証明の中に、隠れていた。</p>
 <p><strong>何が変わったか。</strong>積公式は、ひねり付きの格子についての一般の定理（格子の定理）として、一度だけ述べる。体積の側は、族 <span class="math inline">\(y\)</span> を取らない主張になり、条件つきの主張でなく、テータ持ち上げの列についての主張として読める。上界と下界が出会う所は、格子の定理の証明の中に、見える。今の形の、定理ごとの一覧は、<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract-lean">2.2.6</a>。</p>
+</div>
+<div class="env ex" data-num="3.2.6" id="int:MI-param-roles"><p class="env-head"><span class="env-name">解釈 3.2.6</span><span class="env-title">（パラメータは、何のために選んであるか：三つの役目）</span></p>
+
+<p class="note"><strong>確かさ。</strong>利用者のまとめ（積公式の各項の上界が打ち消し合い、「欲しい量 <span class="math inline">\(-\)</span> 小さい誤差 <span class="math inline">\(\ge 0\)</span>」の形になるように、図形・次元・符号・関数を調整している）を、質問に答える役のチャットが、この文書の定義と解釈から、役目で分けたもの（2026-12-04）。Lean を読み直したものではない。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 50%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">役目</th>
+<th style="text-align: left;">パラメータ</th>
+<th style="text-align: left;">場所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(い) 欲しい量の形を決める：どの類の素数を、どの長さまで数えるか</td>
+<td style="text-align: left;">長い行 <span class="math inline">\(a = xb\)</span>（<span class="math inline">\(\Phi_a\)</span>。<span class="math inline">\(1 \bmod q_0\)</span> の類を <span class="math inline">\(x\)</span> まで）、短い行 <span class="math inline">\(w(\tau)\)</span>（<span class="math inline">\(\Phi_b\)</span> は <span class="math inline">\(b\)</span>、ほかは <span class="math inline">\(a/x_1\)</span>。ほかの類を <span class="math inline">\(x_1\)</span> まで）、<span class="math inline">\(K\)</span> と <span class="math inline">\(\chi_K\)</span>（重み <span class="math inline">\(\Lambda_K\)</span>、周期 <span class="math inline">\(\Omega\)</span>）</td>
+<td style="text-align: left;">定義 <a class="ref" href="part-stage.html#def:data">1.0.1</a>、解釈 <a class="ref" href="part-stage.html#int:MI-excess">1.0.15</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.4.1</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(ろ) 大きな項を、ちょうど打ち消す</td>
+<td style="text-align: left;">短い行の重さ <span class="math inline">\(w(\tau)\)</span> を、上の列と、階数 <span class="math inline">\(1\)</span> の持ち上げで、共通にする（<span class="math inline">\(\mathrm{main}\)</span> が、両側で同じ）。<span class="math inline">\(p_N\)</span> の大きさの窓。符号と、補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span>（行き先を定値にして、測れるようにする）</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-statement.html#int:MI-fourparts">2.1.7</a>、<a class="ref" href="part-stage.html#int:MI-pNflow">1.0.22</a>、<a class="ref" href="sec-C-flow.html#sec:C-flow">8.1</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(は) 残りを、小さくする</td>
+<td style="text-align: left;"><span class="math inline">\(m \approx \sqrt{x}\)</span>（二種類の誤差の釣り合い）、尺度の列 <span class="math inline">\(\log b \ll x \ll x_1 \ll b\)</span>、<span class="math inline">\(r \approx x^5\)</span>、<span class="math inline">\(f \approx x^{11}\)</span>、定理 B の不足 <span class="math inline">\(\le 4d/b^2\)</span>、良いひねり</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">3.3.6</a>、<a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">3.4.2</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>一つのパラメータが、一つの項だけに効くのではない。同じヤング図形が、長さと指数の両方を決め、同じ重さ <span class="math inline">\(w\)</span> が、上と下の両方に出る。だから、「打ち消すように合わせる」ことができる。（役目の名前 (い)(ろ)(は) は、解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">3.3.6</a> の、誤差の種類 (甲)(乙) とは、別である。）</p>
 </div>
 
 <div class="pager"><span><a href="sec-design-origin.html">← 3.1 発想の経緯：著者の言葉から</a></span><span><a href="sec-MI-m.html">3.3 \(m\) の役目：\(\sqrt{x}\) と、空間の符号 →</a></span></div></main></div></body></html>
