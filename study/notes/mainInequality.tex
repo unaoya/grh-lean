@@ -2492,7 +2492,72 @@ $\#I_X \le b^{2kf}$、$(k-1)! \le b^k$ なので、$d/D_X \ge M^{(m-1)kf}\,b^{4k
 \item \textbf{量を等式で結ぶ道具は、内積公式（ラリスの公式）しかない。}二つの量を結ぶたびに、公式が成り立つ空間の組に移る。だから、持ち上げが、何種類も出てくる。
 \end{itemize}
 
+持ち上げごとのデータ（無限素点、有限素点、指標）と、辻褄を合わせるためのパラメータは、次の節（\ref{sec:lifts-data}）にまとめる。
+
 \textbf{どの持ち上げを、どこで扱うか。}上の列は、この部の \ref{sec:chain}。シーソーは \ref{sec:seesaw}。持ち上げ一本の、jet による評価は \ref{sec:jet}。下の列と、補助の持ち上げ、階数 $1$ からの持ち上げ、運ぶ形式は、体積の部（\ref{part:C}）。ポアンカレ写像は、短いベクトルを張る部（\ref{part:B}）。
+
+\subsection{持ち上げのデータと、辻褄を合わせるパラメータ}\label{sec:lifts-data}
+
+\noindent\fbox{\parbox{0.96\linewidth}{\small\raggedright \textbf{確かさ。}一つめの表は、質問に答える役のチャットが、Lean の定義と説明文を読んで作った表（2026-12-04。Claude Docs の文書「解説の執筆への伝言」の 46 節）を、形を変えて写したものである。二つめの表は、この文書の、ほかの所に書いてあること（とくに、2026-12-04 の調査）を、「何と何を合わせるか」で並べ直した、書き手の整理である。この節のために、新しく Lean を読んではいない。}}
+
+\textbf{問い。}積公式で、意味のある不等式が出るのは、各素点の上界の、大きな項が、ちょうど打ち消すからである（解釈~\ref{int:MI-productidea}）。そうなるように、テータ持ち上げたちを、どう用意してあるか。そのための、パラメータの設定は、何か。
+
+\paragraph{持ち上げ一本を決めるもの。}テータ持ち上げは、次の四つで決まる（解釈~\ref{int:lift-to-theta}）。
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+\item \textbf{二つの空間}：階数と、符号。
+\item \textbf{無限素点のデータ}：同時調和多項式 $\times$ ガウス関数。源と行き先の、形式の型（定値ならヤング図形、定値でなければ離散系列のパラメータ）を決める。jet では、何階の微分かを決める。
+\item \textbf{有限素点のデータ}：レベルの素点の外では真空。レベルの素点では、指示関数。上の列では、真空の平行移動の一次結合（係数に、自由度が在る）。
+\item \textbf{分裂の指標と、ひねり}：ヴェイユ表現を決める、$U(1)$ の指標。重さと、ひねりは、ここに入る。
+\end{enumerate}
+ほかに、\textbf{正規化}（真空の尺度、jet の尺度）が在る。
+
+\paragraph{種類ごとのデータ。}
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+持ち上げ & (b) 無限素点 & (c) 有限素点 & (d) 指標、ひねり & 測り方 \\
+\midrule
+上の列 $X_j \to X_{j+1}$（すべて定値） & ヤング図形どうしの、同時調和多項式。段ごとに、高さ $n_j$ の列を足す & 整な真空の平行移動 $T(x_j)\phi^\circ$ を、有限個の係数 $\Psi(\mathbf{x})$ で結合。\textbf{係数に自由度}。係数の条件（絶対値の和、$p$ 進で整、$\bar\pi_Mx_j$ の整性）が、jet の評価の仮定 & ひねった版も在る。シーソーの係数は、ひねりごと & jet で測る。大きさ（長さ）と、割り切れ方（指数） \\[3pt]
+下の列 $Y_j \to Y_{j+1}$（$Y_m$ だけ定値） & 離散系列のパラメータが対応する、同時調和多項式 & レベルの素点（選んだ素点と、ひねりの $Q$）で、指示関数。ほかは真空。\textbf{自由度は無い} & $j + 1$ 本目に、$\vartheta^{j+1}$ & 測らない。体積を知りたい相手。内積公式で運ぶ \\[3pt]
+補助 $u_j : W_j \to V_j$（行き先が定値） & 型を合わせる調和多項式 & 「随伴の後に持ち上げ $=$ ラリスの級数 $\times$ 定数」が成り立つ形のデータ & $j$ 本目と同じ指標 & 測らない。体積を、内積公式で $L$ 値に \\[3pt]
+階数 $1$：$U(1) \to U(2z)$（行き先が定値） & 素点 $\tau$ ごとに、長さ $c(\tau) - z$ の行、一つ & \textbf{鋭いデータ}（内積公式を、剰余類の和で使える形）。持ち上げるのは、定数関数 $1$ & 指標 $\nu\vartheta$（臨界の組の指標 $\times$ ひねり） & jet で測る。無限素点は等式、$p$ 進は鋭さ \\[3pt]
+運ぶ形式 $I_m^- \to S$（$S$ は符号 $(2m, m)$） & --- & 決まった形式。$(S, W')$ のテータ核で積分して、ひねりによらない関数を作る & ひねりを、一つの数 $c'_\psi$ に押し込める & 測らない。分母（$M$ の冪）が出る \\[3pt]
+格子の道（補うベクトル） & 格子のパラメータの型 & 辺ごとに、行列一つの、有限のデータ & 縦の辺に、ひねりの冪 & 測らない。周期を運ぶ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{jet で測るのは、上の列と、階数 $1$ の持ち上げの、二つだけである。}上の列は、係数に自由度が在り、階数 $1$ は、鋭いデータで、自由度が無い。この二つが、同じ尺度で、同じ形の量を出すように、作ってある。
+
+\paragraph{辻褄を合わせるパラメータ。}「何と何を、合わせるか」ごとに、そのために決めてあるパラメータを並べる。
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.03\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+ & 合わせること & そのためのパラメータ & 場所 \\
+\midrule
+1 & \textbf{上の列で測ったベクトルが、下の列の像である}（シーソー） & 階数：$\dim Y_0 - \dim X_0 = m - 1$、一本ごとに、上は $t + 1$、下は $t$ 増える（弦が $1$ ずつ短くなる）。上の列の係数 $\Psi$ を、シーソーが要求するテンソルに合わせる（自由度の使い道）。弦の真ん中 $-N$ と、$X_j$ のレベル（$\pi_N$ を法とする条件） & \ref{sec:seesaw}、解釈~\ref{int:MI-m-twosources} \\[3pt]
+2 & \textbf{下の列が、定値の空間に着く} & 中心 $-w_1, \dots, -w_m$（$w_j = w + (2j + 1)h_2$）と、$Y_0$ のパラメータを、中心の間に、交互に置くこと。負の個数が、弦の側と一致する。持ち上げ一本で、中心を一つ入れる（長さ $t$ の塊） & 解釈~\ref{int:MI-m-twosources} \\[3pt]
+3 & \textbf{短い行が、上と下で、同じ量を出して、消える}（$\mathrm{main}$） & 上の列の短い行の長さ $w(\tau)$（$k$ 本）と、階数 $1$ の持ち上げの行の長さ $c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]$。本数：主な組 $k/2$ 個を二乗して $k$ 本ぶん、持ち上げ $m$ 本。\textbf{正規化が共通}（真空の尺度、$\pi_M$ と jet の尺度。どちらも $s_\infty$ の $M/\Omega$ になる）。次数のずれ（$\le x^{42}$）は、数 $t$ に吸収する & 解釈~\ref{int:sfin-birth}、\ref{int:MI-main-vs-smain} \\[3pt]
+4 & \textbf{長い行が、下の側に出ない} & 長い行は、高さ $1$ の列（$\Phi_a$ の素点で $a$ 本）にする。$X_m$ から $Y_m$ への分岐で、高さが $k$ より小さい列は、残らない & 解釈~\ref{int:MI-m-gainside} \\[3pt]
+5 & \textbf{長い行の、大きさの超過を消す} & レベルの素数 $p_N$ の窓：$\log p_N \approx m\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi)$。制限のスカラー $\prod_\tau\tau(\bar\pi_N)^{-n_\tau}$ & 解釈~\ref{int:MI-pNflow}、\ref{int:MI-excess2} \\[3pt]
+6 & \textbf{残る量が、知りたい素数の和になる} & 体 $K$（重み $\Lambda_K$、周期 $\Omega$）。素点の集合 $\Phi_a$（$1 \bmod q_0$）と $\Phi_b$（$-1 \bmod q_0$）。重さ：$\Phi_b$ で $b$、ほかで $a/x_1$。相手の素点 $u(-\nu)\tau$ の重さが、どの類を、どこまで数えるかを決める & 解釈~\ref{int:MI-excess}、\ref{int:sfin-birth} \\[3pt]
+7 & \textbf{上界の側の評価が、$1/m$ より良い精度で、鋭い}（衝突を避ける） & $m$ は $2$ の冪、$2^s = m^{22}$（$E$ の $2$ 部分）。衝突は、$p^e \ge m\,p$ でしか起きない。例外の素数では、印の付いた素点で長い行を消し、ヘッケ作用素の像に取り替える & 解釈~\ref{int:MI-m-whyA} \\[3pt]
+8 & \textbf{下界の側の評価が、鋭い}（近い組を孤立させる） & $\Phi_b$ が疎（ベーレンドの構成。$f \gtrsim m^{22}$ は、そのための広さ）。六つの写し（$-1$ が四つの平方の和）。試験の形式の区画 $12 + 4 + 4 + (2z - 20)$ & 解釈~\ref{int:sfin-birth}、\ref{int:MI-parameters} \\[3pt]
+9 & \textbf{下の列の体積を、測れる量に運ぶ} & 補助の空間：$W_j$（符号 $(k + j - 1, m - j)$）と、定値の $V_j$（階数 $r + t$）。$t > 3r + 18m + 5$（偽の持ち上げを消す。$t = 5r$）。$V_j = V'' \oplus V^{\circ}$、$S$（階数 $3m$）、$W^\flat$（階数 $6m + 1$）。$r$ は $3$ の冪、$r \approx x^5$（良い形式が在る、補助の素点を選べる） & 定義~\ref{def:C-auxspaces}、解釈~\ref{int:MI-m-lossside}、\ref{int:MI-parameters} \\[3pt]
+10 & \textbf{ひねった体積と、ひねらない体積を、同じ数にする}（$F$） & ひねりは、分裂の指標に $\vartheta^{j+1}$。ひねりの素点 $Q$ は、$MN$ と素で、共役と交わらない。選んだ素点 $p_0$、$p_1$（$q_2^2$ を法として $1$）と、指標 $\omega$。良いひねりを、$\iota$ ごとに選ぶ & 解釈~\ref{int:MI-F-what}、\ref{part:twists} \\[3pt]
+11 & \textbf{足りない方向を、補う} & もう一つの格子 $\tilde{Y}$ と、その定値の端。共通の分母 $\gamma$（$L$ 値の比の積）。精度は粗くてよい（足りない方向は、$4d/b^2$ 以下） & \ref{part:aux} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{読めること。}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{鋭さは、二つの持ち上げ（上の列と、階数 $1$）の間で、合わせてある。}3 がその中心で、行の長さ、本数、正規化の三つを、そろえている。4〜6 は、そろえた上で、長い行の分だけが残り、それが、知りたい素数の和になるための設定である。
+\item \textbf{評価の鋭さを保つための設定が、7 と 8 である。}どちらも、「相手の素点が、どこに落ちるか」の話で、素点の集合 $\Phi_a$、$\Phi_b$ と、体 $E$ の大きさ、$m$ に、条件を付ける。7 は上界の側（$\Phi_a$ どうし）、8 は下界の側（$\Phi_b$ どうし）。
+\item \textbf{1、2、9、10、11 は、測れる所へ運ぶための設定である。}測れるのは、定値の群の上だけなので、定値でない空間を通る下の列を、恒等式（シーソー、内積公式、交換）で、定値の空間につなぐ。ここで要る精度は、主項を運ぶ所（主な組）だけが鋭く、ほかは、誤差として、粗くてよい。
+\item 役目で分けると（解釈~\ref{int:MI-param-roles}）、6 が「量の形を決める」、3・4・5 が「ちょうど打ち消す」、7〜11 と、大きさの条件が「残りを小さくする、または、測れるようにする」に当たる。
+\end{itemize}
+
+\paragraph{分かっていないこと。}中心の間隔 $h_2 = r^8$ が、なぜ、その大きさか（規則が要る間隔より、ずっと大きい）。$S$ の階数を、$3m$ に選ぶ理由。$t$ を、$r$ の倍数にする理由。正規化が共通であること（3）を、Lean のどの補題が述べているか（定義の形からの読みで、一つの補題として確かめてはいない）。
 
 \subsection{上の列の反復持ち上げ（二つの証明に共通）}\label{sec:chain}
 
