@@ -229,6 +229,16 @@
 </tbody>
 </table></div>
 </div>
+<h4 id="なぜw_j-を取るかy_0-から直接定値の空間へは持ち上げられない">なぜ、<span class="math inline">\(W_j\)</span> を取るか：<span class="math inline">\(Y_0\)</span> から、直接、定値の空間へは、持ち上げられない</h4>
+<p>（利用者の問い。2026-12-04。符号の規則と、<span class="math inline">\(W_j\)</span> の符号は、Lean の証明を読んだ調査による。「だから、できない」は、そこからの、書き手の読み）。</p>
+<ul>
+<li><p><strong>行き先の符号は、選べない。</strong>無限素点でのテータ対応では、源の型（パラメータと符号）と、持ち上げの重さ（中心 <span class="math inline">\(-w_j\)</span>）を決めると、行き先の符号が決まる：中心より上にある成分は、符号を保ち、下にある成分は、符号が反転する（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">3.3.5</a>）。</p></li>
+<li><p><strong><span class="math inline">\(j\)</span> 本目の持ち上げ一本で、定値に着く源の符号は、一通りしか無い</strong>：中心 <span class="math inline">\(-w_j\)</span> より上の成分が <span class="math inline">\(+\)</span>、下の成分が <span class="math inline">\(-\)</span>。これが、<span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1,\ m - j)\)</span> である。</p></li>
+<li><p><strong><span class="math inline">\(Y_0\)</span> の符号は、それと違う。</strong><span class="math inline">\(Y_0\)</span> の符号は、中心の間に、交互に並んでいて（負が <span class="math inline">\(m/2\)</span> 個）、どの <span class="math inline">\(j\)</span> についても、「<span class="math inline">\(-w_j\)</span> より下だけが負」の形ではない。だから、<span class="math inline">\(Y_0\)</span> から、<span class="math inline">\(j\)</span> 本目の重さで、一本持ち上げても、定値の空間には着かない。<span class="math inline">\(Y_0\)</span> が定値に着くのは、<span class="math inline">\(m\)</span> 個の中心を、全部入れた後（<span class="math inline">\(Y_m\)</span>）である。</p></li>
+<li><p><strong>それでも、<span class="math inline">\(W_j\)</span> に取り替えてよい理由。</strong>知りたいのは、<span class="math inline">\(j\)</span> 本目の持ち上げを表す作用素 <span class="math inline">\(R_j\)</span> の、行列式である。<span class="math inline">\(R_j\)</span> は、ヘッケ固有系ごとに、スカラーで働き、良い形式の、固有系ごとの次元は、<span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> で同じ（符号によらない）。だから、<span class="math inline">\(\det R_j^{Y_0} = \det R_j^{W_j}\)</span>（段 (2)）。空間の階数 <span class="math inline">\(r\)</span> と、パラメータは同じにして、符号だけを、<span class="math inline">\(j\)</span> に合わせて取り替えたものが、<span class="math inline">\(W_j\)</span> である。</p></li>
+<li><p><strong>なぜ、行き先を定値にしたいか。</strong><span class="math inline">\(\det R_j\)</span> を、<span class="math inline">\(u_j^*u_j\)</span>（一本の持ち上げの体積）として実現し、ひねった場合と、ひねらない場合を、比較作用素で比べる。比較作用素は、<span class="math inline">\(V_j\)</span> の上の形式（有限個の値で決まる。整な構造が在る）の、自己準同型として作り、その行列式を、無限素点（分母）と、<span class="math inline">\(p\)</span> 進（射影の分母）で測る。測れるのは、定値の群の上だけである。</p></li>
+</ul>
+<p>まとめると：下の列は、<span class="math inline">\(m\)</span> 本つないで、初めて定値に着く。一本ずつの寄与を、測れる形にするには、一本ごとに、「その一本で定値に着く」ような源が要り、それが、<span class="math inline">\(W_j\)</span> である。</p>
 <h4 id="比較作用素と空間-sなぜ符号-2m-m-か">比較作用素と、空間 <span class="math inline">\(S\)</span>：なぜ、符号 <span class="math inline">\((2m, m)\)</span> か</h4>
 <p>（2026-12-04 の調査。定義と、交換の証明を読んだ）。 <strong>構成</strong>（<span class="math inline">\(j\)</span> 本目の持ち上げについて）。</p>
 <ol class="ol-arabicparen">
