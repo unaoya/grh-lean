@@ -1337,3 +1337,18 @@ $p_N$ による打ち消しは、割り切れの利得ではなく、制限の�
 1. **ファイル単位で進める。**D を型で取る宣言の減り方が遅かった（12:44 の版で 2,158）。ファイルを一つ選び、その中の D を取る宣言を全部 0 にしてから次へ。使い手は、呼び出しに D の成分を渡す形に直すだけ。進み具合は、0 になったファイルの数で見る。Setting と MainInequality は対象外。
 2. **D を外し切るのが先。配置の検討は、その後で、改めて。**ファイルの移動は、いまは止めた（区切りの印ごとに動かす、という 2026-12-04 朝の決定と、下の層の 62 の片付けの残りも、止めた）。新しい一般の宣言の置き場所と名前に、時間を使わせない。
 3. 補い 5 の後の線引き（利用者が確かめた）：D をほどいて、同じ式を D なしで書くだけなら、止めずに進める。新しい束・構造体・述語、式の変更、成分の選び方が複数ある時、定義を存在に替える時は、止めて案を見せる。決まりは増やさず、都度確認する。
+
+## 2026-12-04 の追記：Lean は、話の軸（積公式の各項を、打ち消し合うように上から評価する）の形になっているか（調べて分かったこと。依頼は、まだ出さない）
+
+人の問い。版 grh-snapshot の主張を読んで確かめた。
+
+**形になっている所。**四段の重ね。(1) `ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le`：`H ≠ 0`、無限素点で `≤ exp α`、各素数で `≤ p ^ e p`、`α + ∑ e p * log p ≤ c` なら `0 ≤ c`。(2) `TwistedLattice.neg_le_covolume_add_index_of_product_formula`：`H = F 1 * det Gram (y, z)` に当てる。(3) `TwistedLattice.mul_remainder_le_of_short_family`：六つの項（y・z・F × 無限・有限）が、別々の仮定。y は `exp (M - R + 2 * G + ε)` と `-(n * Ghat) + δ`、F は `exp (-(finrank * M) + E)` と `A`、z は `β` と `C`。結論は `n * R ≤ n * ε + 2 * n * (G - Ghat) + 2 * δ + E + A + (finrank - n) * (β + C)`。M が消え、利得は差だけ残ることが、主張から読める。(4) `New.Data.mul_totalRemainder_le_of_short_target_family`：当てはめ。`MainInequality.lean` の冒頭に「What cancels, and where」の節がある。
+
+**外れている所。**
+- 当てはめ (4) で、F の無限素点と有限素点の上界が、和の上界一つ（`chainReciprocalLogBound_add_sum_le`）にまとめてある。`E` と `A` は、形を合わせるために置いた数（`archError`、`finiteError = volumeError - archError`）。F の側で main がちょうど出る所が、主張から見えない。
+- 細かい打ち消し（定数 c₁、超過と `a log N`、素数の和の主項）は、積公式の段でなく、入力の補題の中（`jetSize_sub_mainPrimeSum_le`、`mul_jetSize_sub_mainPrimeSum_sub_le`、`totalRemainder_eq`。冒頭の注釈による。証明は読んでいない）。
+- 主不等式の証明は、局所の `let` で量を置く長い一本。どの項を作っているかが、名前から読めない。
+
+**候補（D を外し切った後の、配置の整理で）。**
+- F の上界を、無限素点（`≤ exp (-(dim * main) + E)`）と有限素点（和 `≤ A`）に分けて述べる。証明の形が変わるので、人の判断が要る。
+- 主不等式の証明を、六つの項に対応する名前付きの補題に切る（中身は変えない）。

@@ -3,7 +3,7 @@
 <title>3.13 組み立て：六つの段 — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a><ol><li><a href="sec-MI-abstract.html" class=""><span class="no">3.1</span>抽象的な形：不等式が出る仕組み</a></li><li><a href="sec-C-lattice.html" class=""><span class="no">3.2</span>Lean の部品：指数、一つの <span class="math inline">\(\iota\)</span> での評価、積公式</a></li><li><a href="sec-MI-application.html" class=""><span class="no">3.3</span>当てはめ：具体的な入力との対応</a></li><li><a href="sec-MI-H-setting.html" class=""><span class="no">3.4</span>設定の実現</a></li><li><a href="sec-MI-H1.html" class=""><span class="no">3.5</span>仮定 (H1)：体積の等式</a></li><li><a href="sec-MI-H2.html" class=""><span class="no">3.6</span>仮定 (H2)：体積の下界</a></li><li><a href="sec-MI-H3.html" class=""><span class="no">3.7</span>仮定 (H3)：良いひねり</a></li><li><a href="sec-MI-H4.html" class=""><span class="no">3.8</span>仮定 (H4<span class="math inline">\(&#39;\)</span>)：短いベクトル</a></li><li><a href="sec-MI-H5.html" class=""><span class="no">3.9</span>仮定 (H5<span class="math inline">\(&#39;\)</span>)：指数</a></li><li><a href="sec-MI-H6.html" class=""><span class="no">3.10</span>仮定 (H6)：補うベクトル</a></li><li><a href="sec-MI-H7.html" class=""><span class="no">3.11</span>仮定 (H7)：<span class="math inline">\(M \ge 0\)</span></a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">3.12</span>入力：具体的な数</a></li><li><a href="sec-MI-assembly.html" class="cur"><span class="no">3.13</span>組み立て：六つの段</a></li><li><a href="sec-MI-check.html" class=""><span class="no">3.14</span>確かめ：現実の形に、数を入れる</a></li></ol></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="part-origin.html" class=""><span class="no">B</span>発想の経緯</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a><ol><li><a href="sec-MI-abstract.html" class=""><span class="no">3.1</span>抽象的な形：不等式が出る仕組み</a></li><li><a href="sec-C-lattice.html" class=""><span class="no">3.2</span>Lean の部品：指数、一つの <span class="math inline">\(\iota\)</span> での評価、積公式</a></li><li><a href="sec-MI-application.html" class=""><span class="no">3.3</span>当てはめ：具体的な入力との対応</a></li><li><a href="sec-MI-H-setting.html" class=""><span class="no">3.4</span>設定の実現</a></li><li><a href="sec-MI-H1.html" class=""><span class="no">3.5</span>仮定 (H1)：体積の等式</a></li><li><a href="sec-MI-H2.html" class=""><span class="no">3.6</span>仮定 (H2)：体積の下界</a></li><li><a href="sec-MI-H3.html" class=""><span class="no">3.7</span>仮定 (H3)：良いひねり</a></li><li><a href="sec-MI-H4.html" class=""><span class="no">3.8</span>仮定 (H4<span class="math inline">\(&#39;\)</span>)：短いベクトル</a></li><li><a href="sec-MI-H5.html" class=""><span class="no">3.9</span>仮定 (H5<span class="math inline">\(&#39;\)</span>)：指数</a></li><li><a href="sec-MI-H6.html" class=""><span class="no">3.10</span>仮定 (H6)：補うベクトル</a></li><li><a href="sec-MI-H7.html" class=""><span class="no">3.11</span>仮定 (H7)：<span class="math inline">\(M \ge 0\)</span></a></li><li><a href="sec-MI-inputs.html" class=""><span class="no">3.12</span>入力：具体的な数</a></li><li><a href="sec-MI-assembly.html" class="cur"><span class="no">3.13</span>組み立て：六つの段</a></li><li><a href="sec-MI-check.html" class=""><span class="no">3.14</span>確かめ：現実の形に、数を入れる</a></li></ol></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-framework.html">3 抽象的な形と、当てはめ</a></div>
 <h2 id="sec:MI-assembly"><span class="secno" data-lv="1">3.13</span> 組み立て：六つの段</h2>
 <p><span class="anchor"></span></p>
@@ -24,6 +24,54 @@
 <li><p><strong>利得。</strong>定理 A(a) の大きさに入る <span class="math inline">\(+2G\)</span> と、定理 A(b) の指数から来る <span class="math inline">\(-2\hat{G}\)</span> が、格子の定理の結論で、差 <span class="math inline">\(2n(G - \hat{G})\)</span> になる（段 (3)）。残るのは、整数に丸めた差 <span class="math inline">\(G - \hat{G} \le u + b\)</span> で、(5) で <span class="math inline">\(L\)</span> 以下にまとめる。</p></li>
 </ul>
 <p>残りは、すべて、誤差を上から抑えるだけの不等式である。抽象的な形の記号では、<span class="math inline">\(\mathrm{main}\)</span> が <span class="math inline">\(M\)</span>、利得が <span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> に当たる（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract-ideal">3.1.2</a> の「何が消えるか」の表）。<span class="math inline">\(\ell\)</span> と <span class="math inline">\(e_p\)</span> は、どちらも、単独では大きな数である。理想の形（<span class="math inline">\(n = d\)</span>）では、<span class="math inline">\(M\)</span> は、ちょうど消える。<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> は、差 <span class="math inline">\(G - \hat{G}\)</span> が、誤差として残る。</p>
+</div>
+<div class="env ex" data-num="3.13.2" id="int:MI-story-in-lean"><p class="env-head"><span class="env-name">解釈 3.13.2</span><span class="env-title">（Lean は、話の軸の形になっているか）</span></p>
+<p> 話の軸（積公式の各項を、打ち消し合うように、上から評価する）は、Lean では、四段の重ねとして現れる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 40%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">Lean の宣言</th>
+<th style="text-align: left;">言っていること</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L85"><code>ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le</code></a></td>
+<td style="text-align: left;"><span class="math inline">\(H \ne 0\)</span>、無限素点で <span class="math inline">\(|\sigma H| \le e^{\alpha}\)</span>、各素数で <span class="math inline">\(|H|_p \le p^{e_p}\)</span>、<span class="math inline">\(\alpha + \sum_p e_p\log p \le c\)</span> なら、<span class="math inline">\(0 \le c\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a></td>
+<td style="text-align: left;"><span class="math inline">\(H = F(1)\cdot\det\mathrm{Gram}(y, z)\)</span> に、段 1 を当てる</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.mul_remainder_le_of_short_family</code></a></td>
+<td style="text-align: left;">六つの項が、別々の仮定。<span class="math inline">\(M\)</span> が消え、利得は差 <span class="math inline">\(G - \hat{G}\)</span> だけが残る</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L42"><code>New.Data.mul_totalRemainder_le_of_short_target_family</code></a></td>
+<td style="text-align: left;">データへの当てはめ</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>形になっている所。</strong>段 1 は、差を評価する形でなく、上界を足す形である。段 3 では、<span class="math inline">\(y\)</span>、<span class="math inline">\(z\)</span>、<span class="math inline">\(F\)</span> の、無限素点と有限素点の上界が、六つの仮定に分かれていて、何が消えるかが、仮定の形から読める（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a> の表）。主不等式のファイルの冒頭の注釈にも、何が、どの補題で消えるかが、挙げてある。</p>
+<p><strong>外れている所。</strong></p>
+<ul>
+<li><p><strong><span class="math inline">\(F\)</span> の二つの項は、当てはめで、一つにまとめてある。</strong>段 4 で証明されているのは、<span class="math inline">\(F\)</span> の、無限素点の上界と有限素点の上界の、和の上界一つである（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L52"><code>chainReciprocalLogBound_add_sum_le</code></a>）。段 3 の <span class="math inline">\(E\)</span> は「無限素点の上界 <span class="math inline">\(+\, d\cdot\mathrm{main}\)</span>」、<span class="math inline">\(A\)</span> は「全体 <span class="math inline">\(- E\)</span>」と置いて、形を合わせてある。<span class="math inline">\(F\)</span> の側で <span class="math inline">\(\mathrm{main}\)</span> がちょうど出る所は、この段の主張からは、見えない。</p></li>
+<li><p><strong>細かい打ち消しは、積公式の段でなく、入力の定理の中で起きる。</strong>定数 <span class="math inline">\(c_1\)</span>、超過と <span class="math inline">\(a\log p_N\)</span>、素数の和の主項（<span class="math inline">\(\log x\)</span>、<span class="math inline">\(\log x_1\)</span>）である。積公式の段で見えるのは、<span class="math inline">\(\mathrm{main}\)</span> と利得の二つだけである（解釈 <a class="ref" href="#int:MI-cancel">3.13.1</a>）。</p></li>
+<li><p><strong>最後の定理は、長い一本の証明である。</strong>量を、証明の中で置きながら進むので、六つの項のどれを作っているかは、名前からは読めない。有限素点の側の言葉は、「素点 <span class="math inline">\(p\)</span> での上界」でなく、格子の指数と、小行列式のノルムである。</p></li>
+</ul>
 </div>
 
 <div class="pager"><span><a href="sec-MI-inputs.html">← 3.12 入力：具体的な数</a></span><span><a href="sec-MI-check.html">3.14 確かめ：現実の形に、数を入れる →</a></span></div></main></div></body></html>
