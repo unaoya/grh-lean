@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.1 何と何を、合わせるか — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、話の軸</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-framework.html" class=""><span class="no">3</span>抽象的な形と、当てはめ</a></li><li><a href="part-tools.html" class=""><span class="no">4</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">5</span>辻褄を合わせるパラメータ</a><ol><li><a href="sec-match-params.html" class="cur"><span class="no">5.1</span>何と何を、合わせるか</a></li><li><a href="sec-MI-m.html" class=""><span class="no">5.2</span><span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">5.3</span>大きさの条件と、誤差の出どころ</a></li><li><a href="sec-MI-estimates.html" class=""><span class="no">5.4</span>不等式の評価の全体図</a></li><li><a href="sec-MI-primekinds.html" class=""><span class="no">5.5</span>素数の種類：三つの側を、並べる</a></li></ol></li><li><a href="part-A.html" class=""><span class="no">6</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">7</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">8</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">9</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">10</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">11</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="part-origin.html" class=""><span class="no">B</span>発想の経緯</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="part-design.html">5 辻褄を合わせるパラメータ</a></div>
+<h2 id="sec:match-params"><span class="secno" data-lv="1">5.1</span> 何と何を、合わせるか</h2>
+<p><span class="anchor"></span></p>
+<p><strong>確かさ。</strong>表は、この文書の、ほかの所に書いてあること（とくに、2026-12-04 の調査）を、「何と何を合わせるか」で並べ直した、書き手の整理である。段落ごとの確かさは、それぞれに書く。持ち上げごとのデータは、前の章の <a class="ref" href="sec-lifts-data.html#sec:lifts-data">4.2</a> にある。</p>
+<h4 id="辻褄を合わせるパラメータ">辻褄を合わせるパラメータ。</h4>
+<p>「何と何を、合わせるか」ごとに、そのために決めてあるパラメータを並べる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:91%;">
+<colgroup>
+<col style="width: 3%" />
+<col style="width: 27%" />
+<col style="width: 44%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">合わせること</th>
+<th style="text-align: left;">そのためのパラメータ</th>
+<th style="text-align: left;">場所</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>上の列で測ったベクトルが、下の列の像である</strong>（シーソー）</td>
+<td style="text-align: left;">階数：<span class="math inline">\(\dim Y_0 - \dim X_0 = m - 1\)</span>、一本ごとに、上は <span class="math inline">\(t + 1\)</span>、下は <span class="math inline">\(t\)</span> 増える（弦が <span class="math inline">\(1\)</span> ずつ短くなる）。上の列の係数 <span class="math inline">\(\Psi\)</span> を、シーソーが要求するテンソルに合わせる（自由度の使い道）。弦の真ん中 <span class="math inline">\(-N\)</span> と、<span class="math inline">\(X_j\)</span> のレベル（<span class="math inline">\(\pi_N\)</span> を法とする条件）</td>
+<td style="text-align: left;"><a class="ref" href="sec-seesaw.html#sec:seesaw">6.2</a>、解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">5.2.5</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>下の列が、定値の空間に着く</strong></td>
+<td style="text-align: left;">中心 <span class="math inline">\(-w_1, \dots, -w_m\)</span>（<span class="math inline">\(w_j = w + (2j + 1)h_2\)</span>）と、<span class="math inline">\(Y_0\)</span> のパラメータを、中心の間に、交互に置くこと。負の個数が、弦の側と一致する。持ち上げ一本で、中心を一つ入れる（長さ <span class="math inline">\(t\)</span> の塊）</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">5.2.5</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>短い行が、上と下で、同じ量を出して、消える</strong>（<span class="math inline">\(\mathrm{main}\)</span>）</td>
+<td style="text-align: left;">上の列の短い行の長さ <span class="math inline">\(w(\tau)\)</span>（<span class="math inline">\(k\)</span> 本）と、階数 <span class="math inline">\(1\)</span> の持ち上げの行の長さ <span class="math inline">\(c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]\)</span>。本数：主な組 <span class="math inline">\(k/2\)</span> 個を二乗して <span class="math inline">\(k\)</span> 本ぶん、持ち上げ <span class="math inline">\(m\)</span> 本。<strong>正規化が共通</strong>：どちらも、尺度 <span class="math inline">\(\bar\pi_M\cdot\varpi_{\mathrm{jet}}\)</span> と、真空の尺度の冪で、正規化してある（Lean で確かめた。下の「正規化が共通であること」）。行の長さのずれは、無限素点では単調性、有限素点では数 <span class="math inline">\(t\)</span> で払う</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>、<a class="ref" href="part-stage.html#int:MI-main-vs-smain">2.0.17</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>長い行が、下の側に出ない</strong></td>
+<td style="text-align: left;">長い行は、高さ <span class="math inline">\(1\)</span> の列（<span class="math inline">\(\Phi_a\)</span> の素点で <span class="math inline">\(a\)</span> 本）にする。<span class="math inline">\(X_m\)</span> から <span class="math inline">\(Y_m\)</span> への分岐で、高さが <span class="math inline">\(k\)</span> より小さい列は、残らない</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-gainside">5.2.7</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>長い行の、大きさの超過を消す</strong></td>
+<td style="text-align: left;">レベルの素数 <span class="math inline">\(p_N\)</span> の窓：<span class="math inline">\(\log p_N \approx m\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi)\)</span>。制限のスカラー <span class="math inline">\(\prod_\tau\tau(\bar\pi_N)^{-n_\tau}\)</span></td>
+<td style="text-align: left;">解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">2.0.22</a>、<a class="ref" href="part-stage.html#int:MI-excess2">2.0.16</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>残る量が、知りたい素数の和になる</strong></td>
+<td style="text-align: left;">体 <span class="math inline">\(K\)</span>（重み <span class="math inline">\(\Lambda_K\)</span>、周期 <span class="math inline">\(\Omega\)</span>）。素点の集合 <span class="math inline">\(\Phi_a\)</span>（<span class="math inline">\(1 \bmod q_0\)</span>）と <span class="math inline">\(\Phi_b\)</span>（<span class="math inline">\(-1 \bmod q_0\)</span>）。重さ：<span class="math inline">\(\Phi_b\)</span> で <span class="math inline">\(b\)</span>、ほかで <span class="math inline">\(a/x_1\)</span>。相手の素点 <span class="math inline">\(u(-\nu)\tau\)</span> の重さが、どの類を、どこまで数えるかを決める</td>
+<td style="text-align: left;">解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>上界の側の評価が、<span class="math inline">\(1/m\)</span> より良い精度で、鋭い</strong>（衝突を避ける）</td>
+<td style="text-align: left;"><span class="math inline">\(m\)</span> は <span class="math inline">\(2\)</span> の冪、<span class="math inline">\(2^s = m^{22}\)</span>（<span class="math inline">\(E\)</span> の <span class="math inline">\(2\)</span> 部分）。衝突は、<span class="math inline">\(p^e \ge m\,p\)</span> でしか起きない。例外の素数では、印の付いた素点で長い行を消し、ヘッケ作用素の像に取り替える</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-whyA">5.2.8</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>下界の側の評価が、鋭い</strong>（近い組を孤立させる）</td>
+<td style="text-align: left;"><span class="math inline">\(\Phi_b\)</span> が疎（ベーレンドの構成。<span class="math inline">\(f \gtrsim m^{22}\)</span> は、そのための広さ）。六つの写し（<span class="math inline">\(-1\)</span> が四つの平方の和）。試験の形式の区画 <span class="math inline">\(12 + 4 + 4 + (2z - 20)\)</span></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>、<a class="ref" href="part-stage.html#int:MI-parameters">2.0.3</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>下の列の体積を、測れる量に運ぶ</strong></td>
+<td style="text-align: left;">補助の空間：<span class="math inline">\(W_j\)</span>（符号 <span class="math inline">\((k + j - 1, m - j)\)</span>）と、定値の <span class="math inline">\(V_j\)</span>（階数 <span class="math inline">\(r + t\)</span>）。<span class="math inline">\(t &gt; 3r + 18m + 5\)</span>（偽の持ち上げを消す。<span class="math inline">\(t = 5r\)</span>）。<span class="math inline">\(V_j = V&#39;&#39; \oplus V^{\circ}\)</span>、<span class="math inline">\(S\)</span>（階数 <span class="math inline">\(3m\)</span>）、<span class="math inline">\(W^\flat\)</span>（階数 <span class="math inline">\(6m + 1\)</span>）。<span class="math inline">\(r\)</span> は <span class="math inline">\(3\)</span> の冪、<span class="math inline">\(r \approx x^5\)</span>（良い形式が在る、補助の素点を選べる）</td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">9.3.1</a>、解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-lossside">5.2.9</a>、<a class="ref" href="part-stage.html#int:MI-parameters">2.0.3</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>ひねった体積と、ひねらない体積を、同じ数にする</strong>（<span class="math inline">\(F\)</span>）</td>
+<td style="text-align: left;">ひねりは、分裂の指標に <span class="math inline">\(\vartheta^{j+1}\)</span>。ひねりの素点 <span class="math inline">\(Q\)</span> は、<span class="math inline">\(MN\)</span> と素で、共役と交わらない。選んだ素点 <span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span>（<span class="math inline">\(q_2^2\)</span> を法として <span class="math inline">\(1\)</span>）と、指標 <span class="math inline">\(\omega\)</span>。良いひねりを、<span class="math inline">\(\iota\)</span> ごとに選ぶ</td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-F-what.html#int:MI-F-what">9.1.1</a>、<a class="ref" href="part-twists.html#part:twists">10</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>足りない方向を、補う</strong></td>
+<td style="text-align: left;">もう一つの格子 <span class="math inline">\(\tilde{Y}\)</span> と、その定値の端。共通の分母 <span class="math inline">\(\gamma\)</span>（<span class="math inline">\(L\)</span> 値の比の積）。精度は粗くてよい（足りない方向は、<span class="math inline">\(4d/b^2\)</span> 以下）</td>
+<td style="text-align: left;"><a class="ref" href="part-aux.html#part:aux">11</a></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h4 id="正規化が共通であること">正規化が共通であること</h4>
+<p>（表の 3。2026-12-04 に、Lean の証明を読む調査で確かめた。核の定義は、書き手も読んだ）。</p>
+<ul>
+<li><p><strong>同じ二つの定数で、正規化してある。</strong>上の列の核（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean#L206"><code>liftKernel</code></a>）は、微分を <span class="math inline">\(\bar\pi_M\cdot\varpi_{\mathrm{jet}}\)</span> 倍で測り、データは、整な真空（真空 <span class="math inline">\(\times\)</span> 真空の尺度の、階数乗）の平行移動である。階数 <span class="math inline">\(1\)</span> の持ち上げ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/PairLifts/CharacterLiftNorm.lean#L121"><code>normalizedPairLift</code></a>）は、持ち上げに、（真空の尺度）<span class="math inline">\({}^{\text{階数}}\cdot(\bar\pi_M\cdot\varpi_{\mathrm{jet}})^{\text{行の長さの和}}\)</span> を掛けたものである。</p></li>
+<li><p><strong><span class="math inline">\(M/\Omega\)</span> は、両側で、同じ仕組みから出る。</strong><span class="math inline">\(M\)</span> は <span class="math inline">\(|\sigma(\bar\pi_M)|^2 = M\)</span> から。<span class="math inline">\(\Omega\)</span> は、共役を取ったときの尺度 <span class="math inline">\(|t|^2 = \Omega^{-1}\)</span> から（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaFunction/GaloisConjugation.lean#L14"><code>exists_isJetConjugation</code></a>。上の列の大きさの定理も、階数 <span class="math inline">\(1\)</span> のノルムの等式も、この同じ補題を通る）。だから、両側に、同じ関数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean#L268"><code>jetSize</code></a>（<span class="math inline">\(s_\infty(\ell) = \log\ell! + \ell\log(M/\Omega)\)</span>）が出る。<strong>換算の定数は、無い。</strong></p></li>
+<li><p><strong>階乗の出どころは、違う。</strong>上の列では、コーシー型の評価（<span class="math inline">\(\rho^\ell \le \ell!\,e^{\cdots}\)</span>）から。階数 <span class="math inline">\(1\)</span> では、内積公式の側の、フック数（行一つの図形で <span class="math inline">\(\ell!\)</span>）から。真空の尺度は、上では誤差の項になり、下では、同じ階数の組との比を取るので、消える。</p></li>
+<li><p><strong>有限素点でも、尺度は同じ</strong>で、素数の和の <span class="math inline">\(p\)</span> での項は、両側とも、同じ関数 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/LocalPrimeSums.lean#L32"><code>localPrimeSumTotal</code></a>。<span class="math inline">\(\mathrm{main}\)</span> は、両側とも、同じ <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L72"><code>mainAmount</code></a> として出る。</p></li>
+<li><p><strong>行の長さは、どちらも、ちょうど <span class="math inline">\(w(\tau)\)</span> ではない。</strong>本当は、どちらも、持ち上げの重さ <span class="math inline">\(w_j = w(\tau) + (2j + 1)h_2\)</span> の近くにある（主な組の指標が、<span class="math inline">\(j\)</span> 本目の持ち上げの重さに結びついているから）。Lean は、どちらも、<strong>共通の基準 <span class="math inline">\(w(\tau)\)</span></strong> と比べている：上の列は、短い行の長さ <span class="math inline">\(\le w(\tau) + h_2^2\)</span>、階数 <span class="math inline">\(1\)</span> は、<span class="math inline">\(c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]\)</span>。ずれの費用：上の列は、無限素点で、箱の数ぶんの損、有限素点で、図形の比べの損（丸め <span class="math inline">\(x^{60}\)</span>）。階数 <span class="math inline">\(1\)</span> は、無限素点で、単調性（向きが有利なので、ただ）、有限素点で、数 <span class="math inline">\(t\)</span>（<span class="math inline">\(|\sigma(t)| \le \exp(fmb/k)\)</span>）。</p></li>
+</ul>
+<h4 id="なぜw_j-を取るかy_0-から直接定値の空間へは持ち上げられない">なぜ、<span class="math inline">\(W_j\)</span> を取るか：<span class="math inline">\(Y_0\)</span> から、直接、定値の空間へは、持ち上げられない</h4>
+<p>（利用者の問い。2026-12-04。符号の規則と、<span class="math inline">\(W_j\)</span> の符号は、Lean の証明を読んだ調査による。「だから、できない」は、そこからの、書き手の読み）。</p>
+<ul>
+<li><p><strong>行き先の符号は、選べない。</strong>無限素点でのテータ対応では、源の型（パラメータと符号）と、持ち上げの重さ（中心 <span class="math inline">\(-w_j\)</span>）を決めると、行き先の符号が決まる：中心より上にある成分は、符号を保ち、下にある成分は、符号が反転する（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">5.2.5</a>）。</p></li>
+<li><p><strong><span class="math inline">\(j\)</span> 本目の持ち上げ一本で、定値に着く源の符号は、一通りしか無い</strong>：中心 <span class="math inline">\(-w_j\)</span> より上の成分が <span class="math inline">\(+\)</span>、下の成分が <span class="math inline">\(-\)</span>。これが、<span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1,\ m - j)\)</span> である。</p></li>
+<li><p><strong><span class="math inline">\(Y_0\)</span> の符号は、それと違う。</strong><span class="math inline">\(Y_0\)</span> の符号は、中心の間に、交互に並んでいて（負が <span class="math inline">\(m/2\)</span> 個）、どの <span class="math inline">\(j\)</span> についても、「<span class="math inline">\(-w_j\)</span> より下だけが負」の形ではない。だから、<span class="math inline">\(Y_0\)</span> から、<span class="math inline">\(j\)</span> 本目の重さで、一本持ち上げても、定値の空間には着かない。<span class="math inline">\(Y_0\)</span> が定値に着くのは、<span class="math inline">\(m\)</span> 個の中心を、全部入れた後（<span class="math inline">\(Y_m\)</span>）である。</p></li>
+<li><p><strong>それでも、<span class="math inline">\(W_j\)</span> に取り替えてよい理由。</strong>知りたいのは、<span class="math inline">\(j\)</span> 本目の持ち上げを表す作用素 <span class="math inline">\(R_j\)</span> の、行列式である。<span class="math inline">\(R_j\)</span> は、ヘッケ固有系ごとに、スカラーで働き、良い形式の、固有系ごとの次元は、<span class="math inline">\(Y_0\)</span> と <span class="math inline">\(W_j\)</span> で同じ（符号によらない）。だから、<span class="math inline">\(\det R_j^{Y_0} = \det R_j^{W_j}\)</span>（段 (2)）。空間の階数 <span class="math inline">\(r\)</span> と、パラメータは同じにして、符号だけを、<span class="math inline">\(j\)</span> に合わせて取り替えたものが、<span class="math inline">\(W_j\)</span> である。</p></li>
+<li><p><strong>なぜ、行き先を定値にしたいか。</strong><span class="math inline">\(\det R_j\)</span> を、<span class="math inline">\(u_j^*u_j\)</span>（一本の持ち上げの体積）として実現し、ひねった場合と、ひねらない場合を、比較作用素で比べる。比較作用素は、<span class="math inline">\(V_j\)</span> の上の形式（有限個の値で決まる。整な構造が在る）の、自己準同型として作り、その行列式を、無限素点（分母）と、<span class="math inline">\(p\)</span> 進（射影の分母）で測る。測れるのは、定値の群の上だけである。</p></li>
+</ul>
+<p>まとめると：下の列は、<span class="math inline">\(m\)</span> 本つないで、初めて定値に着く。一本ずつの寄与を、測れる形にするには、一本ごとに、「その一本で定値に着く」ような源が要り、それが、<span class="math inline">\(W_j\)</span> である。</p>
+<h4 id="比較作用素と空間-sなぜ符号-2m-m-か">比較作用素と、空間 <span class="math inline">\(S\)</span>：なぜ、符号 <span class="math inline">\((2m, m)\)</span> か</h4>
+<p>（2026-12-04 の調査。定義と、交換の証明を読んだ）。 <strong>構成</strong>（<span class="math inline">\(j\)</span> 本目の持ち上げについて）。</p>
+<ol class="ol-arabicparen">
+<li><p><strong>運ぶ形式</strong>：定数 <span class="math inline">\(1\)</span> を、負の定値の <span class="math inline">\(I_m^-\)</span> から、<span class="math inline">\(S\)</span> へ、テータで持ち上げたもの。多項式は <span class="math inline">\(\prod_\tau\det(y^-_\tau)^{p}\)</span>（<span class="math inline">\(p\)</span> は、<span class="math inline">\(S\)</span> の正の個数）。</p></li>
+<li><p><strong>ひねりによらない関数</strong>：運ぶ形式を、<span class="math inline">\((S, W&#39;)\)</span> のテータ核で、<span class="math inline">\(U(S)\)</span> の上で積分する。<span class="math inline">\(W&#39; = W_j \oplus (\text{詰め物}) \oplus W^\flat\)</span>。</p></li>
+<li><p><strong>ひねった級数</strong>：<span class="math inline">\((W_j, V&#39;&#39;)\)</span> の核の、類についての和。</p></li>
+<li><p><strong>三度目の交換</strong>：(2) の定数倍 <span class="math inline">\(c_\vartheta\)</span> が、(1) に等しい。<span class="math inline">\(|c_\vartheta|^2 = C/(\text{$L$ 値の積})\)</span>。<strong>ひねりは、数 <span class="math inline">\(c_\vartheta\)</span> だけに残る。</strong></p></li>
+<li><p><strong>貼り合わせ</strong>：<span class="math inline">\(V&#39;&#39;\)</span> の上の形式と、<span class="math inline">\(V^{\circ}\)</span> の上の形式の積を、「割った格子」の点で平行移動して、<span class="math inline">\(V_j = V&#39;&#39; \oplus V^{\circ}\)</span> の上の形式にする（割る向きは、<span class="math inline">\(S\)</span> の添字を、<span class="math inline">\(V&#39;&#39;\)</span> の中の <span class="math inline">\(W^\flat\)</span> の、最初の部分に埋め込むもの。ここで、<span class="math inline">\(M\)</span> の冪の分母が出る）。</p></li>
+<li><p><strong>恒等式</strong>：<span class="math inline">\(c_\vartheta\cdot(\text{貼り合わせ})^*\circ\Theta_{j,\vartheta} = \Theta^{\circ}\)</span>。右辺は、ひねりによらない。</p></li>
+<li><p><strong>比較作用素</strong>：<span class="math inline">\(U_\vartheta = (\text{定数})\cdot(\text{貼り合わせ})\circ(\text{貼り合わせ})^*\)</span>。<span class="math inline">\(\langle\Theta_\vartheta y&#39;, U_\vartheta\Theta_\vartheta y\rangle = \tfrac{\Gamma_j(\vartheta)}{\Gamma_j(1)}\langle y&#39;, U_0y\rangle\)</span>。比は、<span class="math inline">\(|c_1|^2/|c_\vartheta|^2\)</span> から来る。</p></li>
+</ol>
+<p><strong><span class="math inline">\(S\)</span> の符号への条件</strong>（正を <span class="math inline">\(p\)</span>、負を <span class="math inline">\(q\)</span> と書く）。</p>
+<ul>
+<li><p><strong><span class="math inline">\(q = m\)</span> は、強制される。</strong>交換の恒等式は、二つの空間の、負の個数が等しいことを仮定する。相手は、<span class="math inline">\(I_m^-\)</span>（階数 <span class="math inline">\(m\)</span>）と、詰め物をした <span class="math inline">\(W_j\)</span>（負が <span class="math inline">\((m - j) + j = m\)</span>）。詰め物は、負の個数を、<span class="math inline">\(j\)</span> によらず <span class="math inline">\(m\)</span> にそろえるためのものである。<span class="math inline">\(m\)</span> が偶数であることは、一度目の交換（定数 <span class="math inline">\(1\)</span> を、類の和で書く。<span class="math inline">\(L\)</span> 値の点が <span class="math inline">\(m/2\)</span> まで）で要る。</p></li>
+<li><p><strong><span class="math inline">\(p\)</span> に要る条件は、三つだけ</strong>（二度目の調べで、窓、重さ、<span class="math inline">\(L\)</span> 値の点、詰め物、格子と分母の側を、全部見た）：<span class="math inline">\(p\)</span> は偶数（二度目の交換で、<span class="math inline">\(p = 2\times\)</span>（<span class="math inline">\(L\)</span> 値の点の個数））、<span class="math inline">\(p \ge 2\)</span>、<span class="math inline">\(p \ge m\)</span>。最後のものは、比較の行列式の「窓」から来る：交換の定理で使う行列が <span class="math inline">\(p \times m\)</span> 行列で、定数の単位行が <span class="math inline">\(p\)</span> 本ある。高さ <span class="math inline">\(h\)</span> の列で、余った列（高々 <span class="math inline">\(j\)</span> 本）を、この行で消して、多項式を、「高さ <span class="math inline">\(h\)</span> の列一本」の形にする。<span class="math inline">\(j = m\)</span> のときが、いちばん厳しい。</p></li>
+<li><p><strong><span class="math inline">\(p = 2m\)</span> を決める条件は、見つからなかった。</strong>重さの恒等式は、どの <span class="math inline">\(p\)</span> でも成り立つ。主な組の個数 <span class="math inline">\(k/2\)</span> は、<span class="math inline">\(p\)</span> によらない（主な組の区間は、「上から <span class="math inline">\(k/2\)</span> 個」として定義してある）。分母、次数、<span class="math inline">\(W^\flat\)</span> の行の選び方の数は、<span class="math inline">\(p\)</span> を小さくすると、どれも減る。一度目の調べの上界「<span class="math inline">\(p \le 2m\)</span>」は、詰め物を <span class="math inline">\(3m\)</span> に固定した場合だけの話で、条件ではなかった。確かめた範囲で、いちばん安いのは <span class="math inline">\(p = m\)</span> で、<span class="math inline">\(2m\)</span> を選ぶ必然は、Lean の中に、見当たらない。<span class="math inline">\(2m\)</span> を選んだ理由を述べた注釈も、無い。確かめていない所：貼り合わせの格子の条件の中身、交換の係数が <span class="math inline">\(0\)</span> でないことの保証（ここに、理由が隠れている可能性は、残る）。</p></li>
+<li><p><strong>ほかの数は、<span class="math inline">\(p\)</span> と <span class="math inline">\(q = m\)</span> から、導かれる</strong>：運ぶ形式の <span class="math inline">\(\det\)</span> の指数 <span class="math inline">\(= p\)</span>。<span class="math inline">\(E^{p + m}\)</span>（二度目の交換の相手。三度目の交換で、<span class="math inline">\(W\)</span> の側に入る）。<span class="math inline">\(W^\flat\)</span> の階数 <span class="math inline">\(= 2(p + m) + 1\)</span>（再生公式の条件を満たす、最小の数）。分岐した組の個数 <span class="math inline">\(= 2m + \tfrac{3p}{2}\)</span>（<span class="math inline">\(p = 2m\)</span> で <span class="math inline">\(5m\)</span>。調査の計算）。</p></li>
+<li><p><strong>詰め物の、正の部分 <span class="math inline">\(2m + (m - j)\)</span> 個の内訳</strong>：最初の <span class="math inline">\(2m\)</span> 個が、窓の幅（<span class="math inline">\(= p\)</span>）。残りの <span class="math inline">\(m - j\)</span> 個は、どこにも使われていない：<span class="math inline">\(V&#39;&#39;\)</span> の階数を、<span class="math inline">\(j\)</span> によらない数にするためだけのもの、と読める。合計が <span class="math inline">\(3m = \#S\)</span> になるのは、この選び方の結果である。</p></li>
+</ul>
+<h4 id="読めること">読めること。</h4>
+<ul>
+<li><p><strong>鋭さは、二つの持ち上げ（上の列と、階数 <span class="math inline">\(1\)</span>）の間で、合わせてある。</strong>3 がその中心で、行の長さ、本数、正規化の三つを、そろえている。4〜6 は、そろえた上で、長い行の分だけが残り、それが、知りたい素数の和になるための設定である。</p></li>
+<li><p><strong>評価の鋭さを保つための設定が、7 と 8 である。</strong>どちらも、「相手の素点が、どこに落ちるか」の話で、素点の集合 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> と、体 <span class="math inline">\(E\)</span> の大きさ、<span class="math inline">\(m\)</span> に、条件を付ける。7 は上界の側（<span class="math inline">\(\Phi_a\)</span> どうし）、8 は下界の側（<span class="math inline">\(\Phi_b\)</span> どうし）。</p></li>
+<li><p><strong>1、2、9、10、11 は、測れる所へ運ぶための設定である。</strong>測れるのは、定値の群の上だけなので、定値でない空間を通る下の列を、恒等式（シーソー、内積公式、交換）で、定値の空間につなぐ。ここで要る精度は、主項を運ぶ所（主な組）だけが鋭く、ほかは、誤差として、粗くてよい。</p></li>
+<li><p>役目で分けると（解釈 <a class="ref" href="part-design.html#int:MI-param-roles">5.0.1</a>）、6 が「量の形を決める」、3・4・5 が「ちょうど打ち消す」、7〜11 と、大きさの条件が「残りを小さくする、または、測れるようにする」に当たる。</p></li>
+</ul>
+<h4 id="選び方に遊びが在る所">選び方に、遊びが在る所</h4>
+<p>（2026-12-04 の調べで分かった）。主項 <span class="math inline">\(\mathrm{main}\)</span> に効く数（行の長さ、本数、正規化、負の個数）は、どれも、理由が在った。一方、誤差にしか効かない数には、条件を満たす範囲で選んであるだけ、というものが在る：</p>
+<ul>
+<li><p><span class="math inline">\(S\)</span> の正の個数 <span class="math inline">\(2m\)</span>：<span class="math inline">\(m\)</span> 以上の偶数であれば、足りる（上の段落）。</p></li>
+<li><p><span class="math inline">\(t = 5r\)</span>：使い道は、すべて、不等式（<span class="math inline">\(t &gt; 3r + 18m + 5\)</span>、<span class="math inline">\(2z \le t\)</span> など）か、階数を数える等式で、<span class="math inline">\(t\)</span> が <span class="math inline">\(r\)</span> の倍数であることを使う所は、見つからなかった。良いひねりの、一般の定理は、<span class="math inline">\(r\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(m\)</span>、<span class="math inline">\(k\)</span> を、独立した数として受け取る。<span class="math inline">\(t\)</span> は奇数でなければならず、<span class="math inline">\(5r\)</span> は、条件を満たす、簡単な取り方である。</p></li>
+<li><p>鋭さの、六つめの写し（尺度 <span class="math inline">\(0\)</span>）：要るのは五つ。六つの写しを返す補題たちの、個数をそろえるための、詰め物である（主な補題は、写しの個数について一般で、<span class="math inline">\(6\)</span> が偶数であることも、<span class="math inline">\(12\)</span> が偶数であることも、使われていない）。</p></li>
+</ul>
+<h4 id="分かっていないこと">分かっていないこと。</h4>
+<p>交換の係数が <span class="math inline">\(0\)</span> でないことが、どこで保証されるか（<span class="math inline">\(S\)</span> の正の個数に、よるかもしれない）。主な組に、<span class="math inline">\(L\)</span> 値の点の、上から <span class="math inline">\(k/2\)</span> 個を選ぶ理由（下の点も、条件は満たしそうである）。<span class="math inline">\(\Omega\)</span> の値を、チョウラ・セルバーグの公式に結びつける証明。</p>
+
+<div class="pager"><span><a href="part-design.html">← 5 辻褄を合わせるパラメータ</a></span><span><a href="sec-MI-m.html">5.2 \(m\) の役目：\(\sqrt{x}\) と、空間の符号 →</a></span></div></main></div></body></html>
