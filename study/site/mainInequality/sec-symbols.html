@@ -391,7 +391,7 @@
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(W\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(W = F(1)\cdot\det(\langle\Theta_1v_i, \Theta_1v_k\rangle)\)</span>、<span class="math inline">\(v = (y, z)\)</span></td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-product">1.3</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-product.html#sec:MI-product">1.4</a></td>
 <td style="text-align: left;"></td>
 </tr>
 </tbody>
@@ -458,7 +458,7 @@
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(R_q(y)\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\sum_{n \le y}\lambda_q(n)(1/n - 1/y) - \log y/\varphi(q) - c_q\)</span>（剰余）</td>
-<td style="text-align: left;"><a class="ref" href="sec-MI-to-primes.html#def:MI-R">1.7.1</a></td>
+<td style="text-align: left;"><a class="ref" href="sec-MI-to-primes.html#def:MI-R">1.8.1</a></td>
 <td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L77"><code>primeRemainder</code></a></td>
 </tr>
 <tr class="odd">
@@ -622,10 +622,10 @@
 <li><p><span class="math inline">\(V_j\)</span>：ワイル加群（<a class="ref" href="part-stage.html#sub:def:forms">2.0.5</a>）と、補助の空間（<a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">9.3.1</a>）。</p></li>
 <li><p><span class="math inline">\(t\)</span>：<span class="math inline">\(t = 5r\)</span> と、線形形式 <span class="math inline">\(t\)</span>（<a class="ref" href="part-stage.html#def:poincare">2.0.9</a>）、平行移動の集合 <span class="math inline">\(t \subset \bar{\mathsf G}\)</span>（<a class="ref" href="sec-MI-inputs.html#sec:MI-inputs">3.12</a>）、<span class="math inline">\(\bar{\mathsf G}\)</span> の元 <span class="math inline">\(t\)</span>。</p></li>
 <li><p><span class="math inline">\(\ell\)</span>：長さの上界と、行の長さ <span class="math inline">\(\ell_{\tau,i}\)</span>。</p></li>
-<li><p><span class="math inline">\(\varepsilon\)</span>：長さの上界の誤差、精度の指数（<span class="math inline">\(x^{-1/2+\varepsilon}\)</span>）、符号 <span class="math inline">\(\varepsilon_j(n)\)</span>。<span class="math inline">\(\delta\)</span>：指数の誤差 <span class="math inline">\(d\,I_0\)</span> と、相対的なずれ（<a class="ref" href="sec-MI-why-m.html#sec:MI-why-m">1.5</a>）。</p></li>
+<li><p><span class="math inline">\(\varepsilon\)</span>：長さの上界の誤差、精度の指数（<span class="math inline">\(x^{-1/2+\varepsilon}\)</span>）、符号 <span class="math inline">\(\varepsilon_j(n)\)</span>。<span class="math inline">\(\delta\)</span>：指数の誤差 <span class="math inline">\(d\,I_0\)</span>（相対的なずれは、文字を置かず <span class="math inline">\(\mathrm{rem}/(f\,a)\)</span> と書く。<a class="ref" href="sec-MI-why-m.html#sec:MI-why-m">1.6</a>）。</p></li>
 <li><p><span class="math inline">\(M\)</span>：<span class="math inline">\(p_0p_1\)</span> と、抽象的な形の <span class="math inline">\(M\)</span>（<span class="math inline">\(= \mathrm{main}\)</span>。<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>）。<span class="math inline">\(R\)</span>、<span class="math inline">\(E\)</span> も、抽象的な形では <span class="math inline">\(m\cdot\mathrm{rem}\)</span>、誤差を指す（<a class="ref" href="sec-MI-check.html#sec:MI-check">3.14</a> の表）。</p></li>
 <li><p><span class="math inline">\(G\)</span>：利得の和と、群 <span class="math inline">\(G_j\)</span>、9 章の <span class="math inline">\(G(\vartheta)\)</span>（<a class="ref" href="sec-C-hecke.html#def:C-G">9.8.1</a>）。<span class="math inline">\(F\)</span>：体積の逆数と、保型形式 <span class="math inline">\(F\)</span>（<a class="ref" href="part-stage.html#sub:def:forms">2.0.5</a>）、9 章の <span class="math inline">\(F(p)\)</span>。</p></li>
-<li><p><span class="math inline">\(c\)</span>：共体積、行の長さ <span class="math inline">\(c(\tau)\)</span>、類 <span class="math inline">\(c \bmod q\)</span>、座標 <span class="math inline">\(c\)</span>。<span class="math inline">\(L\)</span>：誤差の量 <span class="math inline">\(u\log b\)</span> と、<span class="math inline">\(L\)</span> 値。<span class="math inline">\(\Lambda\)</span>：フォン・マンゴルトの関数と、格子 <span class="math inline">\(\Lambda\)</span>（<a class="ref" href="sec-MI-picture.html#sec:MI-picture">1.6</a>）。</p></li>
+<li><p><span class="math inline">\(c\)</span>：共体積、行の長さ <span class="math inline">\(c(\tau)\)</span>、類 <span class="math inline">\(c \bmod q\)</span>、座標 <span class="math inline">\(c\)</span>。<span class="math inline">\(L\)</span>：誤差の量 <span class="math inline">\(u\log b\)</span> と、<span class="math inline">\(L\)</span> 値。<span class="math inline">\(\Lambda\)</span>：フォン・マンゴルトの関数と、格子 <span class="math inline">\(\Lambda\)</span>（<a class="ref" href="sec-MI-picture.html#sec:MI-picture">1.7</a>）。</p></li>
 </ul>
 <h4 id="用語の対応古い呼び名といまの呼び名">用語の対応：古い呼び名と、いまの呼び名</h4>
 
