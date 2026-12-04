@@ -52,12 +52,12 @@
 <tr class="even">
 <td style="text-align: left;">(H2)</td>
 <td style="text-align: left;"><span class="math inline">\(F(1)\)</span> の、無限素点での大きさ</td>
-<td style="text-align: left;">jet の鋭さ（下界の側）</td>
+<td style="text-align: left;">内積公式による、主な組の持ち上げのノルムの正確な値（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/UntwistedPairNorm.lean#L126"><code>norm_map_untwistedNormMultiplier_le</code></a>。単調性で <span class="math inline">\(w(\tau)\)</span> に下げる所だけ不等式。<a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a>）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(H3)</td>
-<td style="text-align: left;">良いひねりの存在</td>
-<td style="text-align: left;">ガロア表現の側の議論。<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">10.1</a></td>
+<td style="text-align: left;">良いひねりの存在と、<span class="math inline">\(F(\xi_\iota)\)</span> の <span class="math inline">\(p\)</span> 進の大きさ</td>
+<td style="text-align: left;">ガロア表現の側の議論（<a class="ref" href="sec-C-goodtwists.html#sec:C-goodtwists">10.1</a>）。主な組の分は、jet の鋭さ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/JetEstimates/Sharpness/AdmissibleData.lean#L242"><code>sharpnessVacuumScale_spec</code></a>。解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a>）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(H4<span class="math inline">\(&#39;\)</span>)</td>
@@ -82,8 +82,8 @@
 </tbody>
 </table></div>
 </div>
-<div class="env ex" data-num="3.3.1"><p class="env-head"><span class="env-name">解釈 3.3.1</span><span class="env-title">（上の列（補助の空間と、四角形）は、主張には現れない）</span></p>
-<p>(H4<span class="math inline">\(&#39;\)</span>)、(H5<span class="math inline">\(&#39;\)</span>) を示すための道具である。主張は、下の列だけで述べられ、上の列は、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">3.13</a>）の六つの段は、現実の形の証明に、具体的な数を入れたものである。</p>
+<div class="env ex" data-num="3.3.1"><p class="env-head"><span class="env-name">解釈 3.3.1</span><span class="env-title">（上の列（四角形）と、補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span> は、主張には現れない）</span></p>
+<p>上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span>（シーソーの四角形の上の辺）は、(H4<span class="math inline">\(&#39;\)</span>)、(H5<span class="math inline">\(&#39;\)</span>) を示すための道具である。補助の空間 <span class="math inline">\(W_j\)</span>、<span class="math inline">\(V_j\)</span>（<a class="ref" href="sec-C-auxspaces.html#sec:C-auxspaces">9.3</a>）は、体積の側、(H1)〜(H3) を示すための道具である。主張は、下の列 <span class="math inline">\(\Theta_\psi\)</span> と目標の空間 <span class="math inline">\(\mathcal{T}\)</span> だけで述べられ、どちらも、仮定を満たす証明の中にだけ出る。実際の証明は、現実の形である：組み立ての節（<a class="ref" href="sec-MI-assembly.html#sec:MI-assembly">3.13</a>）の六つの段は、現実の形の証明に、具体的な数を入れたものである。</p>
 </div>
 
 <div class="pager"><span><a href="sec-C-lattice.html">← 3.2 Lean の部品：指数、一つの \(\iota\) での評価、積公式</a></span><span><a href="sec-MI-H-setting.html">3.4 設定の実現 →</a></span></div></main></div></body></html>

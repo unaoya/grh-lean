@@ -10,7 +10,7 @@
 </div>
 <h2 id=""><span class="secno" data-lv="0"></span> この文書について</h2>
 <p>Lean で形式化された、Levent Alpöge による一般リーマン予想の証明（grh-lean）のうち、<strong>主不等式</strong>の証明を書く文書である。主不等式からリーマン予想までは、別の文書にある。</p>
-<p><strong>話の軸。</strong>主不等式の証明は、一つの数 <span class="math inline">\(W \ne 0\)</span> についての積公式（各素点での大きさの対数の和が <span class="math inline">\(0\)</span>）を使う。<strong>積公式の各項を、互いに、うまく打ち消し合うように、上から評価する</strong>ことで、意味のある不等式を出す。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である。この文書の、ほかの部分は、すべて、この一文の、どこかを受け持つ：どの数 <span class="math inline">\(W\)</span> か（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>）、なぜ、打ち消し合うか（第 II 部：<a class="ref" href="part-tools.html#part:tools">4</a>、<a class="ref" href="part-design.html#part:design">5</a>）、各項を、何で評価するか（第 III 部：<a class="ref" href="part-A.html#part:A">6</a>〜<a class="ref" href="part-aux.html#part:aux">11</a>）、何が残るか（<a class="ref" href="sec-MI-cancel-remain.html#sec:MI-cancel-remain">1.4</a>）。</p>
+<p><strong>話の軸。</strong>主不等式の証明は、一つの数 <span class="math inline">\(W \ne 0\)</span> についての積公式（各素点での大きさの対数の和が <span class="math inline">\(0\)</span>）を使う。<strong>積公式の各項を、互いに、うまく打ち消し合うように、上から評価する</strong>ことで、意味のある不等式を出す。打ち消した後に残るのが、知りたい量（素数の和の、ずれ）である。この文書の、ほかの部分は、すべて、この一文の、どこかを受け持つ：どの数 <span class="math inline">\(W\)</span> か（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.3</a>。抽象的な形は <a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>）、なぜ、打ち消し合うか（第 II 部：<a class="ref" href="part-tools.html#part:tools">4</a>、<a class="ref" href="part-design.html#part:design">5</a>）、各項を、何で評価するか（第 III 部：<a class="ref" href="part-A.html#part:A">6</a>〜<a class="ref" href="part-aux.html#part:aux">11</a>）、何が残るか（<a class="ref" href="sec-MI-cancel-remain.html#sec:MI-cancel-remain">1.4</a>）。</p>
 <p><strong>この文書の原則。</strong></p>
 <ul>
 <li><p><strong>定理と定義の環境の中身は、Lean のコードを翻訳したものである。</strong>Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、それに対応する形で、自然言語と数式に直した。人が、数学として自然な形に述べ直したものではない。見出しの次の行に、もとの Lean の宣言の名前と、ファイルの場所を小さい字で書く。翻訳が正しいことを、人が一つずつ確かめたわけではない。確かなのは、Lean のコードの方である。</p></li>
@@ -21,13 +21,13 @@
 <p><strong>第 I 部　筋</strong></p>
 <ol class="ol-plain">
 <li><p><strong>主張と、話の軸</strong>（<a class="ref" href="part-assembly.html#part:assembly">1</a>）：主不等式、積公式の使い方、六つの項、何が消えて、何が残るか。</p></li>
-<li><p><strong>舞台</strong>（<a class="ref" href="part-stage.html#part:stage">2</a>）：データ、空間、保型形式、量。</p></li>
-<li><p><strong>抽象的な形と、当てはめ</strong>（<a class="ref" href="part-framework.html#part:framework">3</a>）：ひねり付きの格子の定理、数を入れた確認、仮定 (H1)〜(H7) の提示。</p></li>
+<li><p><strong>舞台</strong>（<a class="ref" href="part-stage.html#part:stage">2</a>）：データ、特別な素数、空間、保型形式、写像、量。</p></li>
+<li><p><strong>抽象的な形と、当てはめ</strong>（<a class="ref" href="part-framework.html#part:framework">3</a>）：ひねり付きの格子の定理と、その Lean の部品、仮定 (H1)〜(H7) の実現、組み立ての六つの段、数を入れた確認。</p></li>
 </ol>
 <p><strong>第 II 部　なぜ、打ち消し合うか</strong></p>
 <ol class="ol-plain">
 <li><p><strong>テータ持ち上げたち</strong>（<a class="ref" href="part-tools.html#part:tools">4</a>）：出てくる持ち上げ、そのデータ、定値の群、持ち上げから jet へ、<span class="math inline">\(s_{\mathrm{fin}}\)</span> が生まれる場所、jet の評価。</p></li>
-<li><p><strong>辻褄を合わせるパラメータ</strong>（<a class="ref" href="part-design.html#part:design">5</a>）：何と何を合わせるか、<span class="math inline">\(m \approx \sqrt{x}\)</span> の釣り合い、得と損、大きさの条件、評価の全体図、素数の種類。</p></li>
+<li><p><strong>辻褄を合わせるパラメータ</strong>（<a class="ref" href="part-design.html#part:design">5</a>）：パラメータの三つの役目、何と何を合わせるか、量の勘定（超過、<span class="math inline">\(p_N\)</span>、利得）、<span class="math inline">\(m\)</span> の役目（<span class="math inline">\(m \approx \sqrt{x}\)</span> の釣り合い、得と損、符号）、三つの特別な素数の役目、大きさの条件、評価の全体図、素数の種類。</p></li>
 </ol>
 <p><strong>第 III 部　六つの項を、評価する</strong></p>
 <ol class="ol-plain">
