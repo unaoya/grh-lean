@@ -61,7 +61,7 @@
 
 \title{主不等式からリーマン予想まで\\[2pt]\large grh-lean（grh 版）の Lean のコードに沿った解説}
 \author{Claude \and Naoya Umezaki（ZEN University, ZMC）}
-\date{2026年11月27日}
+\date{2026年12月5日}
 
 % 節の番号は付けない。定理類は通し番号
 \setcounter{secnumdepth}{0}
@@ -78,19 +78,19 @@
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
 
-証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261204-1}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容データの存在の証明の中の、等差数列を含まない集合の補題）。
+証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \lean{snap-20261204-1}（コミット \lean{9721527}）の時点に合わせてある。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。この文書が挙げる宣言のうち、grh 版から名前が変わったのは一つだけである（許容されるデータの存在の証明の中の、等差数列を含まない集合の補題）。
 
 定理・定義の環境の中身は、Lean のコードを翻訳したものである：Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、対応する形に、自然言語と数式で直した。人が、数学として自然な形に述べ直したものではなく、翻訳が正しいことを、人が一つずつ確かめたわけでもない。見出しの次の行に、対応する Lean の宣言の名前と、場所（リファクタリング中の写しの、\texttt{src} からの相対パス。上に書いた印の時点のもの）を、小さい字で書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。「\interp」と書いた所と、「計算の筋」と書いた所は、私の理解で、Lean の証明の各行とは照らし合わせていない。
 
-\textbf{「主不等式の証明」の文書との関係。}主不等式（定理~\ref{thm:star}）の証明は、別の文書「主不等式の証明」に書いてある。用語と記号は、その文書の付録 B（記号の表と、用語の対応の表）に合わせた（重さ $w$、$b$ の素点の集合 $\Phi_b$、非分裂の素数、$\pi_M$、素数 $p_N$ など）。ただし、この文書では素数 $d$ を動かす（後半の片側の判定法）ので、誤差項に $d$ を添えて $R_{d,q}$、$\lambda_{d,q}$、$c_{d,q}$ と書く。その文書では、$d$ を固定して $R_q$、$\lambda_q$、$c_q$ と書き、$R_q$ を「素数の和の、剰余」と呼ぶ。
+\textbf{「主不等式の証明」の文書との関係。}主不等式（定理~\ref{thm:star}）の証明は、別の文書「主不等式の証明」に書いてある。用語と記号は、その文書の付録 B（記号の表と、用語の対応の表）に合わせた（重さ $w$、$b$ の素点の集合 $\Phi_b$、非分裂の素数、$\pi_M$、素数 $p_N$ など）。ただし、この文書では素数 $d$ を動かす（後半の片側の判定法）ので、剰余に $d$ を添えて $R_{d,q}$、$\lambda_{d,q}$、$c_{d,q}$ と書く。その文書では、$d$ を固定して $R_q$、$\lambda_q$、$c_q$ と書き、$R_q$ を「素数の和の、剰余」と呼ぶ。
 
 \tableofcontents
 
 \section{誤差項とは何か}
 
-この節は、一般の話である。Alpöge の証明に固有の設定（パラメータ、許容データ）は使わない。要るのは、素数 $d$ と正の整数 $q$ だけ。設定は次の節で述べる。
+この節は、一般の話である。Alpöge の証明に固有の設定（パラメータ、許容されるデータ）は使わない。要るのは、素数 $d$ と正の整数 $q$ だけ。設定は次の節で述べる。
 
-誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。はじめに、ゼータとディリクレ $L$ 関数の場合を復習する。そのあと、同じ型の三つ目の例として、Alpöge の証明の誤差項 $R_{d,q}$ を定義する。
+誤差項とは、素数を数えた実際の値と、期待される値（主項）との差である。はじめに、ゼータとディリクレ $L$ 関数の場合を復習する。そのあと、同じ型の三つ目の例として、Alpöge の証明の剰余 $R_{d,q}$（等分布からの外れを測る量。零点の言葉では、誤差項に当たる）を定義する。
 
 \subsection{ゼータとディリクレ $L$ 関数の場合}
 
@@ -153,7 +153,7 @@ $\operatorname{Re}s>1$ で
 
 \subsection{三つの比較}
 
-上の二つは、同じ型をしている。素数べきを、ある条件で数える。期待値（主項）がある。その差（誤差）の大きさは、対応する $L$ 関数の零点の位置で決まる。Alpöge の証明の誤差項は、この型の三つ目の例である。
+上の二つは、同じ型をしている。素数べきを、ある条件で数える。期待値（主項）がある。その差（誤差）の大きさは、対応する $L$ 関数の零点の位置で決まる。Alpöge の証明の剰余は、この型の三つ目の例である。
 
 \begin{center}
 \small
@@ -170,13 +170,13 @@ Alpöge の証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の�
 
 三つ目が上の二つと違うのは、次の三点である。
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{誤差そのものではなく、その平均を見る。}誤差項 $R_{d,q}(x)$ は、数え上げの誤差 $A_{d,q}(t) - t/\varphi(q)$ を、$x$ より先で重み $1/t^2$ で積分したものである。そのため指数が $1$ 下がる。
+  \item \textbf{誤差そのものではなく、その平均を見る。}剰余 $R_{d,q}(x)$ は、数え上げの誤差 $A_{d,q}(t) - t/\varphi(q)$ を、$x$ より先で重み $1/t^2$ で積分したものである。そのため指数が $1$ 下がる。
   \item \textbf{片側の評価だけを使う。}上の二つは絶対値の評価 $O(\cdot)$ だが、主不等式から出るのは、上からの評価 $R_{d,q}(x) \le x^{-1/2+\varepsilon}$ だけである。片側だけで零点の無い領域が出るのは、重みが非負だから。
   \item \textbf{使う向きは一方だけ。}上の二つは同値だが、Alpöge の証明で使うのは「誤差の評価 $\Rightarrow$ 零点が無い」の向きだけである。
 \end{enumerate}
 以下、上の二つと同じ順に述べる：重みと数え上げ（定義~\ref{def:vonmangoldt}、\ref{def:chebyshev} にあたる）、主項と零点（素数定理と GRH にあたる）、そのあとに違いの三点。
 
-\subsection{Alpöge の証明の誤差項}
+\subsection{Alpöge の証明の剰余}
 
 \subsubsection{上の二つと同じ形の部分：重み、数え上げ、主項と零点}
 
@@ -233,9 +233,9 @@ $-\zeta'/\zeta$、$-L'/L$ の式にあたるのは、$\operatorname{Re}s>1$ で�
 
 係数 $1/n - 1/x$ の付いた和は、$A_{d,q}$ を重み $1/t^2$ で積分したものである（部分和の公式 $\sum_{n\le x} a_n(1/n - 1/x) = \int_1^x A(t)\,t^{-2}\,dt$）。だから、この和から出るのは、誤差 $A_{d,q}(t) - t/\varphi(q)$ そのものではなく、それを重み $1/t^2$ で平均した量の評価である。この平均を $R_{d,q}(x)$ と名付ける。つまり、評価したいのは $A_{d,q}$ の誤差だが、Alpöge の証明が実際に評価するのは $R_{d,q}$ である。
 
-\begin{definition}[誤差項]\label{def:R}\label{def:G}
+\begin{definition}[剰余]\label{def:R}\label{def:G}
 \leanhead{\lean{primeRemainder}、\lean{logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:77、NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:69}
-実数 $x \ge 1$ に対し、\textbf{誤差項}を
+実数 $x \ge 1$ に対し、\textbf{剰余}を
 \[
   R_{d,q}(x) = \sum_{n \le x} \lambda_{d,q}(n)\Bigl(\frac1n - \frac1x\Bigr) - \frac{\log x}{\varphi(q)} - c_{d,q}
 \]
@@ -301,13 +301,13 @@ $q_0$ と $d$ の条件は、次の節のパラメータの条件である。定
 
 \section{Alpöge の証明の設定と主不等式}
 
-\subsection{パラメータと許容データ}
+\subsection{パラメータと許容されるデータ}
 
-ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ $P$ と許容データ $D$ について述べられる。
+ここからが、Alpöge の証明に固有の設定である。主不等式は、パラメータ $P$ と許容されるデータ $D$ について述べられる。
 
 \begin{definition}[パラメータ]\label{def:param}
 \leanhead{\lean{Parameters}}{NumberTheory/CyclotomicTower/Setting/Parameters/FieldTower.lean:28}
-$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $d \equiv q_0/2 - 1 \pmod{q_0}$ を満たすものの組 $P = (q_0, d)$をパラメータという。前の節の $d$ をこの素数に取り、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$ とする。誤差項は、主に法 $q = q_0$ と $q = 1$ で使う。
+$18480 = 16\cdot 3\cdot 5\cdot 7\cdot 11$ の倍数 $q_0$ と、素数 $d$ で $d \equiv q_0/2 - 1 \pmod{q_0}$ を満たすものの組 $P = (q_0, d)$をパラメータという。前の節の $d$ をこの素数に取り、$K = \mathbb{Q}(\sqrt{-d})$、$\chi_K = (\cdot/d)$ とする。剰余は、主に法 $q = q_0$ と $q = 1$ で使う。
 \end{definition}
 構造体 \lean{CyclotomicTower.Parameters}（体 \lean{Parameters.K}、指標 \lean{chiK d}）。
 
@@ -317,12 +317,12 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \[
   \Phi_a = \{\tau \in \Phi : \tau \equiv 1 \pmod{q_0}\}
 \]
-とする。Lean の名前は \lean{aPlaces}（a-places）。添字の $a$ は名前の一部で、あとで出てくる数 $a = xb$ とは別である（$\Phi_a$ は $a$ によらない。同じく、定義~\ref{def:data} の $\Phi_b$ の $b$ も名前）。$\#\Phi_a = \mathrm{towerDeg}(s) = q_1/q_0$、$f = \varphi(q_0)\,\#\Phi_a$。整数 $n$ の類の素点を $n$ と書き、$n\sigma$ は群 $\Phi$ での積（$n$ が $q_1$ と素でなければ単位元）。
+とする。Lean の名前は \lean{aPlaces}（a-places）。集合 $\Phi_a$ は、あとで出てくる数 $a = xb$ によらずに決まる（定義~\ref{def:data} の $\Phi_b$ も、数 $b$ によらずに選ぶ）。名前は、$\Phi_a$ の素点で、主不等式の証明の重さの図形の長い行の長さが $a$ であること、$\Phi_b$ の素点で重さ $w$ が $b$ であること（定義~\ref{def:data} の 4）から来る（「主不等式の証明」の 2 章）。$\#\Phi_a = \mathrm{towerDeg}(s) = q_1/q_0$、$f = \varphi(q_0)\,\#\Phi_a$。整数 $n$ の類の素点を $n$ と書き、$n\sigma$ は群 $\Phi$ での積（$n$ が $q_1$ と素でなければ単位元）。
 \end{definition}
 
-\begin{definition}[許容データ]\label{def:data}
+\begin{definition}[許容されるデータ]\label{def:data}
 \leanhead{\lean{Data}}{New/Setting/Data.lean:80}
-パラメータ $P$ の\textbf{許容データ} $D$ とは、次の組である。
+パラメータ $P$ の\textbf{許容されるデータ} $D$ とは、次の組である。
 \begin{enumerate}[nosep]
   \item 整数のスケール $x, x_1$、\textbf{$b$} で、$(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$、$(\log x_1)^6 \le \log b$、$\log\log b \ge 10^{12}\,c_P$（$c_P$ は $P$ だけで決まる定数）。$q_1 x_1 \mid b$。\textbf{$a = xb$} とおく。
   \item 持ち上げの数 \textbf{$m$}：$2$ のべきで $m \in [\sqrt x, 2\sqrt x]$。階数 $r$：$3$ のべきで $r \in [x^5, 3x^5]$。指数 $s$：$2^s = m^{22}$、$s \le 32\log x$。体 $E$ と $\Phi, \Phi_a$ は $s$ から定義~\ref{def:E} で決まる。
@@ -334,9 +334,9 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \end{definition}
 構造体 \lean{New.Data}（欄 \texttt{natX}、\texttt{natX₁}、\texttt{natB}、\texttt{m}、\texttt{r}、\texttt{towerExp}、\texttt{bPlaces}、\texttt{weight}、\texttt{levelPrime}、\texttt{piMBar}（$= \bar\pi_M$）、\texttt{N}（$= p_N$）、\texttt{piN}（$= \pi_N$）と、その条件。欄の名前は \src{New/Setting/Data.lean} で見た）。
 
-\begin{definition}[素数の和と総誤差]\label{def:rem}
+\begin{definition}[素数の和と、ずれ]\label{def:rem}
 \leanhead{\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/NumberTheory/PrimeSums/PrimeSums.lean:23、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:77、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:84}
-許容データ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
+許容されるデータ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
   s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\sigma) \bigr)_+ \qquad (y \in \Rp,\ \sigma \in \Phi),\\
   s_{\mathrm{main}} &= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log w(\tau) + c_{d,1} \Bigr),\\
@@ -363,7 +363,7 @@ $b$ & 一番大きいスケール（整数） & 定義~\ref{def:data} の 1 & \t
 $a$ & $a = xb$（$x$ は小さい方のスケール） & 定義~\ref{def:data} の 1 & \lean{Data.a} \\
 $m$ & 持ち上げの数。$2$ のべきで $\sqrt x \le m \le 2\sqrt x$ & 定義~\ref{def:data} の 2 & \texttt{m}（欄） \\
 $f$ & 体 $E$ の無限素点の数。$f = \#\Phi = \varphi(q_0)\,\#\Phi_a$ & 定義~\ref{def:E} & \lean{Data.f} \\
-$\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}$ の和 & 定義~\ref{def:rem} & \lean{totalRemainder} \\
+$\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}$ の和 & 定義~\ref{def:rem} & \lean{totalRemainder} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -372,7 +372,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 \begin{theorem}[主不等式]\label{thm:star}
 \leanhead{\lean{star_inequality}}{New/MainInequality/MainInequality.lean:106}
-パラメータ $P$ の任意の許容データ $D$ について
+パラメータ $P$ の任意の許容されるデータ $D$ について
 \[
   m\cdot\mathrm{rem} \le f\,a\,(\log b)^5 .
 \]
@@ -385,7 +385,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 定理~\ref{thm:star} は、その文書の定理 1.1.1 と同じものである。主不等式の中の数 $m$、$f$、$a$、$b$ の役目（$f$、$a$、$b$ は両辺で打ち消し合い、評価の強さを決めるのは $m$ だけであること）は、その文書の 1.7 節の解釈「四つの数は、どこに入るか」に、$m$ を $\sqrt{x}$ の程度に取る理由は 1.5 節と 5 章にある。この文書では証明に立ち入らず、以下、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
 
 \begin{remark}[大きさ]
-一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均の誤差は $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
+一つの $\tau$ あたり $s_{\mathrm{fin}}(a,\tau)$ は $a\log(\cdot)$ 程度。$f = \varphi(q_0)\#\Phi_a$ なので、定理~\ref{thm:star} は「$\tau$ あたりの平均のずれは $\varphi(q_0)\,a(\log b)^5/m$ 以下」と言い換えられる。素朴な大きさに比べて $1/m \approx x^{-1/2}$ だけ小さい。
 \end{remark}
 
 \section{全体の流れ}
@@ -405,7 +405,7 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 — & 定理~\ref{thm:star} & \lean{New.star_inequality} & 主不等式 $m\,\mathrm{rem} \le f a (\log b)^5$ \\
 1 & 補題~\ref{lem:rem} & \lean{Data.totalRemainder_eq} & $\mathrm{rem}$ を $R_{d,q_0}(x), R_{d,q_0}(x_1), R_{d,1}(x_1)$ で書く \\
 1 & 系~\ref{cor:Rx} & \lean{Data.primeRemainder_le} & $R_{d,q_0}(x)$ の上からの評価 \\
-2 & 命題~\ref{prop:exists} & \lean{eventually_exists_data} & 大きいどの $x$ にも許容データ \\
+2 & 命題~\ref{prop:exists} & \lean{eventually_exists_data} & 大きいどの $x$ にも許容されるデータ \\
 2 & 定理~\ref{thm:pnt} & \lean{eventually_abs_primeRemainder_le} & 素数定理 \\
 2 & 命題~\ref{prop:int} & \lean{eventually_primeRemainder_natCast_le} & 整数 $x$ で $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ \\
 3 & 定理~\ref{thm:onesided} & \lean{eventually_primeRemainder_le_rpow} & 片側の評価 \\
@@ -444,19 +444,19 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 \end{center}
 {\small 補題~\ref{lem:laplace}・\ref{lem:lseries} は、素数定理（定理~\ref{thm:pnt}）の証明が使う。後半の補題~\ref{lem:polar} も同じ補題を使う。}
 
-前半の構造は、次のとおりである。主役は誤差項 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。三つの段階で進む。
+前半の構造は、次のとおりである。主役は剰余 $R_{d,q_0}(x)$（定義~\ref{def:R}）である。前半は、主不等式から、その片側の評価を出す。三つの段階で進む。
 \begin{enumerate}
   \item \textbf{主不等式（定理~\ref{thm:star}）から、系~\ref{cor:Rx} を出す。}
-  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は誤差項の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での誤差と遠い点 $x_1$ での誤差を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると、系~\ref{cor:Rx}
+  定理~\ref{thm:star}（$m\cdot\mathrm{rem} \le fa(\log b)^5$）は $\mathrm{rem}$ についての主張だが、補題~\ref{lem:rem} により $\mathrm{rem}$ は剰余の組み合わせ $a(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1))$ に等しい。つまり主不等式は、点 $x$ での剰余と遠い点 $x_1$ での剰余を組み合わせた量についての主張である。これにデータの性質 $f = \varphi(q_0)\#\Phi_a$、$\#\Phi_a \le \#\Phi_b\log b$ を入れて割り算すると、系~\ref{cor:Rx}
   \[
     R_{d,q_0}(x) \le \varphi(q_0)\frac{(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\,|R_{d,1}(x_1)|
   \]
-  が出る。計算の要は補題~\ref{lem:rem} の恒等式（$b$ の素点の重さが、$x$ までの非分裂の素数を選び出す仕掛け）。この段階は、一つの許容データ $D$ についての話である。
+  が出る。計算の要は補題~\ref{lem:rem} の恒等式（$b$ の素点の重さが、$x$ までの非分裂の素数を選び出す仕掛け）。この段階は、一つの許容されるデータ $D$ についての話である。
   \item \textbf{系~\ref{cor:Rx} から、整数 $x$ での評価（命題~\ref{prop:int}）を出す。}
   系~\ref{cor:Rx} を、具体的な $x$ についての評価 $R_{d,q_0}(x) \le Cx^{-1/2+6\varepsilon}$ にする。足りないものが二つあり、それを外から持ってくる。
   \begin{enumerate}
-    \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}）：大きいどの $x$ にも、大きさのよい許容データ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。
-    \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での誤差を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。この重みと算術級数の版の、既知の結果である（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。証明は、誤差項のラプラス変換の式（補題~\ref{lem:laplace}・\ref{lem:lseries}）を使う。
+    \item \textbf{データの存在}（命題~\ref{prop:exists}、系~\ref{cor:scales}）：大きいどの $x$ にも、大きさのよい許容されるデータ $D$ が在る。主不等式は「どの $D$ についても」の主張なので、具体的な $x$ に使うにはこれが要る。既知の道具（Behrend 型の構成、算術級数の素数の窓、類群）の組み合わせだが、主不等式の条件に合わせた構成である。
+    \item \textbf{素数定理}（定理~\ref{thm:pnt}、補題~\ref{lem:x1}）：系~\ref{cor:Rx} の右辺に残る、遠い点 $x_1$ での剰余を $x^{-2}$ 以下にする。主不等式だけでは $R(x)$ と $R(x_1)$ を比べることしかできず、$R(x_1)$ が小さいことは外から持ってくる。この重みと算術級数の版の、既知の結果である（ジーゲル–ウォルフィッツからも出る。Lean ではタウバー型の議論で証明）。証明は、剰余のラプラス変換の式（補題~\ref{lem:laplace}・\ref{lem:lseries}）を使う。
   \end{enumerate}
   残る第一項 $\varphi(q_0)(\log b)^6/m$ は、$m \ge \sqrt x$ と、データの大きさ $\log b \le 2x^{\varepsilon}$（系~\ref{cor:scales}）から、$x^{-1/2+6\varepsilon}$ 程度になる。
   \item \textbf{整数から実数へ（定理~\ref{thm:onesided}）。}
@@ -516,12 +516,12 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 {\small 点線の枠（補題~\ref{lem:laplace}・\ref{lem:lseries}）は、前半のグラフにある補題である。素数定理（定理~\ref{thm:pnt}）と、補題~\ref{lem:polar} の両方が使う。}
 
-後半の構造は、次のとおりである。後半は「誤差項の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。
+後半の構造は、次のとおりである。後半は「剰余の片側の評価 $\Rightarrow$ 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。
 \begin{enumerate}
   \item \textbf{片側の判定法（定理~\ref{thm:criterion}）を示す。}
-  誤差項と $L$ 関数が結びつく所で、Landau 型の古典的な議論である。主張は、類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$、というもの。前半の結論は使わない。材料は三つ。
+  剰余と $L$ 関数が結びつく所で、Landau 型の古典的な議論である。主張は、類 $d \equiv d_0 \pmod{q_0}$ の\emph{すべての}素数 $d$ について片側の評価 $R_{d,q_0}(x) \le x^{\beta-1}$ が成り立てば、$\operatorname{Re}s > \beta$ で $L(s,\psi) \ne 0$、というもの。前半の結論は使わない。材料は三つ。
   \begin{enumerate}
-    \item \textbf{留数の式}（補題~\ref{lem:polar}）：誤差項のラプラス変換は、$L$ 関数の零点に極を持つ。補題~\ref{lem:Gres}（$G_{d,q}$ の留数）と、補題~\ref{lem:laplace}・\ref{lem:lseries}（ラプラス変換の式）から出る。
+    \item \textbf{留数の式}（補題~\ref{lem:polar}）：剰余のラプラス変換は、$L$ 関数の零点に極を持つ。補題~\ref{lem:Gres}（$G_{d,q}$ の留数）と、補題~\ref{lem:laplace}・\ref{lem:lseries}（ラプラス変換の式）から出る。
     \item \textbf{Landau の補題}（補題~\ref{lem:landau}）：非負の重みのラプラス変換について、片側の評価から、極の無い領域が出る。
     \item \textbf{素数 $d$ の選び方}（補題~\ref{lem:choose-d}）：ひねった $L(s,\psi\chi_K)$ の零点を避けるように、$d$ を選ぶ。仮定が「すべての $d$ について」なのは、このためである。
   \end{enumerate}
@@ -538,11 +538,11 @@ $\mathrm{rem}$ & 総誤差。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,
 
 \subsection{段階 1：主不等式から、一つのデータについての評価へ}
 
-主不等式の $\mathrm{rem}$ を誤差項で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。
+主不等式の $\mathrm{rem}$ を剰余で書き直し（補題~\ref{lem:rem}）、$R_{d,q_0}(x)$ の上からの評価（系~\ref{cor:Rx}）にする。
 
-\begin{lemma}[]\label{lem:rem}
+\begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:rem}
 \leanhead{\lean{totalRemainder_eq}}{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:188}
-許容データ $D$ について
+許容されるデータ $D$ について
 \[
   \mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).
 \]
@@ -567,9 +567,9 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 \textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの非分裂の素数」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。
 \end{remark}
 
-\begin{corollary}[]\label{cor:Rx}
+\begin{corollary}[主不等式から、片側の評価]\label{cor:Rx}
 \leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:33}
-許容データ $D$ について
+許容されるデータ $D$ について
 \[
   R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .
 \]
@@ -580,13 +580,13 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 
 \subsection{段階 2：整数 $x$ での評価}
 
-系~\ref{cor:Rx} を、具体的な整数 $x$ での評価（命題~\ref{prop:int}）にする。外から持ってくるものが二つある：許容データの存在と、素数定理。
+系~\ref{cor:Rx} を、具体的な整数 $x$ での評価（命題~\ref{prop:int}）にする。外から持ってくるものが二つある：許容されるデータの存在と、素数定理。
 
-\subsubsection{許容データの存在}
+\subsubsection{許容されるデータの存在}
 
-\begin{proposition}[許容データの存在]\label{prop:exists}
+\begin{proposition}[許容されるデータの存在]\label{prop:exists}
 \leanhead{\lean{eventually_exists_data}}{New/NumberTheory/DataExistence/Existence.lean:509}
-$0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、パラメータ $P$ の許容データ $D$ で、$D$ のスケール $x$ が与えられた $x$ に等しく、
+$0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、パラメータ $P$ の許容されるデータ $D$ で、$D$ のスケール $x$ が与えられた $x$ に等しく、
 \begin{itemize}[nosep]
   \item $x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor$、
   \item $b$ は $\exp(x^\varepsilon)$ を超える $q_1x_1$ の倍数のうち最小のもの、
@@ -599,14 +599,14 @@ $0 < \varepsilon < 1/100$ とする。十分大きいどの整数 $x$ にも、�
 ファイルの冒頭の説明による。スケール、$m$、$r$、$s$、体 $E$ は $x$ から上のとおり決まる。$b$ の素点は $-g^e$（$g = 1 + 3l_0q_0$、$e$ は \textbf{Behrend 型の集合}。\lean{behrendExponents_spec}、Shapira 2006）の形の素点。素数 $p_0, p_1, p_N$ は算術級数の素数の窓（\lean{exists_prime_modEq_one_log_mem}、\textbf{ジーゲル–ウォルフィッツの定理}の帰結）から、$\pi_M\bar\pi_M = p_0p_1$ の $\pi_M$ は $K$ の類群での鳩の巣論法から、$\pi_N\bar\pi_N = p_N$ の $\pi_N$ は二平方和の議論から得る。定数が実効的でなくても、十分大きい $x$ での存在だけを使うので差し支えない。
 \end{remark}
 
-\begin{corollary}[]\label{cor:scales}
+\begin{corollary}[スケールの大きさを抑えた、許容されるデータの存在]\label{cor:scales}
 \leanhead{\lean{eventually_exists_data_scales}}{New/OneSidedBound.lean:75}
-$0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、スケール $x$ の許容データで $\log b \le 2x^\varepsilon$、$\sqrt x \le m$、$x^{\varepsilon/12} \le \log x_1$ のものが在る。
+$0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、スケール $x$ の許容されるデータで $\log b \le 2x^\varepsilon$、$\sqrt x \le m$、$x^{\varepsilon/12} \le \log x_1$ のものが在る。
 \end{corollary}
 
 \subsubsection{素数定理}
 
-素数定理の証明は、誤差項 $R_{d,q}$ のラプラス変換を使う。その式を先に述べる（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、$E_\psi$ は $L(s,\psi)$ に対応する整関数（\lean{entireL}。定義~\ref{def:R} の後を参照）。
+素数定理の証明は、剰余 $R_{d,q}$ のラプラス変換を使う。その式を先に述べる（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、$E_\psi$ は $L(s,\psi)$ に対応する整関数（\lean{entireL}。定義~\ref{def:R} の後を参照）。
 
 \begin{lemma}[重みのディリクレ級数]\label{lem:lseries}
 \leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:261}
@@ -627,7 +627,7 @@ $\sum_n \psi(n)\Lambda(n)n^{-s} = -L'/L(s,\psi)$ なので
 ひねった $\psi\chi_K$ は主指標にならない（\lean{quadTwist_ne_one}）ので、$s=1$ の極 $1/(s-1)$ は $\psi = 1$ の項だけから出る。それを分けたものが $G_{d,q}$。
 \end{proof}
 
-\begin{lemma}[誤差項のラプラス変換]\label{lem:laplace}
+\begin{lemma}[剰余のラプラス変換]\label{lem:laplace}
 \leanhead{\lean{integral_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:292}
 $d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
 \[
@@ -645,7 +645,7 @@ $d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。どの自然�
 \end{theorem}
 docstring によれば、$v \mapsto R_{d,q}(e^v)$ のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。
 
-\begin{lemma}[]\label{lem:x1}
+\begin{lemma}[遠い点での、剰余の評価]\label{lem:x1}
 \leanhead{\lean{eventually_abs_primeRemainder_exp_le}}{New/OneSidedBound.lean:97}
 $\varepsilon > 0$ とする。十分大きい整数 $x$ と、$l \ge x^{\varepsilon/12}$ のどの実数 $l$ についても
 $|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
@@ -656,7 +656,7 @@ $|R_{d,q_0}(e^l)| \le x^{-2}$、$|R_{d,1}(e^l)| \le x^{-2}$。
 
 \subsubsection{合わせる：整数 $x$ での評価}
 
-\begin{proposition}[]\label{prop:int}
+\begin{proposition}[整数での、剰余の上からの評価]\label{prop:int}
 \leanhead{\lean{eventually_primeRemainder_natCast_le}}{New/OneSidedBound.lean:126}
 $0<\varepsilon<1/100$ とする。十分大きいどの整数 $x$ でも
 \[
@@ -709,9 +709,9 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 
 以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
 
-\subsubsection{誤差項のラプラス変換と $L$ 関数の零点}
+\subsubsection{剰余のラプラス変換と $L$ 関数の零点}
 
-定理~\ref{thm:criterion} の要は、誤差項 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
+定理~\ref{thm:criterion} の要は、剰余 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
 
 \begin{lemma}[$G_{d,q}$ の留数]\label{lem:Gres}
 \leanhead{\lean{tendsto_sub_mul_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:359}
@@ -737,8 +737,8 @@ $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q
 補題~\ref{lem:laplace} の右辺の、$\rho \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $\rho(\rho-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$ の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
 \end{proof}
 
-\begin{remark}[誤差項と $L$ 関数が結びつく所]
-誤差項 $R_{d,q}$ のラプラス変換の\textbf{極は $L$ 関数の零点}で、\textbf{留数は}「$L(s,\psi)$ の零点の位数」から「ひねった $L(s,\psi\chi_K)$ の零点の位数」を引いたもの（を $\varphi(q)s(1-s)$ で割ったもの）。実軸の $0<x<1$ では $x(1-x)>0$ なので、$L(s,\psi)$ の零点は\textbf{正}の、ひねった $L$ の零点は\textbf{負}の留数を与える。
+\begin{remark}[剰余と $L$ 関数が結びつく所]
+剰余 $R_{d,q}$ のラプラス変換の\textbf{極は $L$ 関数の零点}で、\textbf{留数は}「$L(s,\psi)$ の零点の位数」から「ひねった $L(s,\psi\chi_K)$ の零点の位数」を引いたもの（を $\varphi(q)s(1-s)$ で割ったもの）。実軸の $0<x<1$ では $x(1-x)>0$ なので、$L(s,\psi)$ の零点は\textbf{正}の、ひねった $L$ の零点は\textbf{負}の留数を与える。
 \end{remark}
 
 \begin{lemma}[Landau]\label{lem:landau}
@@ -790,7 +790,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 \end{remark}
 
 \begin{remark}[族の和から、個々の $L$ 関数へ]
-誤差項は一つの $L$ 関数ではなく、法 $q_0$ の全部の $L(s,\psi)$（とそのひねり）の族に対応する。それでも個々の $L$ 関数についての結論が出るのは、\textbf{零点の位数が非負で、族の和では打ち消し合えない}からである。Landau の補題の結論 $r(\rho)=0$ は、ひねった側の位数が $0$ なので $\sum_\psi \ord_\rho E_\psi = 0$ と同じで、各項は非負の整数だから、どの $\psi$ でも $E_\psi(\rho) \ne 0$。
+剰余は一つの $L$ 関数ではなく、法 $q_0$ の全部の $L(s,\psi)$（とそのひねり）の族に対応する。それでも個々の $L$ 関数についての結論が出るのは、\textbf{零点の位数が非負で、族の和では打ち消し合えない}からである。Landau の補題の結論 $r(\rho)=0$ は、ひねった側の位数が $0$ なので $\sum_\psi \ord_\rho E_\psi = 0$ と同じで、各項は非負の整数だから、どの $\psi$ でも $E_\psi(\rho) \ne 0$。
 
 \interp 打ち消し合わないのは、\textbf{類 $1$} で数えているから（重みは \lean{residueClass (1 : ZMod q)} で類 $1$ に制限されている。ここまではソースで確かめた）。類 $a$ への制限は $\mathbf{1}_{n\equiv a} = \frac{1}{\varphi(q)}\sum_\psi \bar\psi(a)\psi(n)$ で、変換の極では $L(s,\psi)$ の零点が係数 $\bar\psi(a)$ つきで現れる。$a = 1$ なら全部の係数が $1$ で正にそろう。$a \ne 1$ なら係数は $1$ の冪根で、異なる $\psi$ の零点が打ち消し合いうる。逆に、この方法では個々の $L$ 関数ごとの誤差項の評価は得られないが、零点の結論には要らない。
 \end{remark}
@@ -807,7 +807,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 
 一言でいうと、\textbf{法を $q_0 = 18480\,q$ に上げ、定理~\ref{thm:onesided}（片側の評価）を定理~\ref{thm:criterion}（判定法）の仮定に差し込み、最後に法を下げる}（\src{New/OneSidedBound.lean:244}、29 行）。
 
-\begin{theorem}[]\label{thm:grh}
+\begin{theorem}[一般リーマン予想]\label{thm:grh}
 \leanhead{\lean{grh}}{New/OneSidedBound.lean:244}
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
@@ -828,11 +828,11 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 \end{proof}
 
 \begin{remark}[$d$ ごとに別のデータ]
-(3) では、類 $d_0$ の\emph{無限個の}素数 $d$ のそれぞれについて、別のパラメータ $P = (q_0, d)$、別の体 $K = \mathbb{Q}(\sqrt{-d})$、別の許容データで、主不等式を一から使って片側の評価を示している。
+(3) では、類 $d_0$ の\emph{無限個の}素数 $d$ のそれぞれについて、別のパラメータ $P = (q_0, d)$、別の体 $K = \mathbb{Q}(\sqrt{-d})$、別の許容されるデータで、主不等式を一から使って片側の評価を示している。
 \end{remark}
 
 \begin{remark}[なぜ法を $18480\,q$ に上げるか]
-定理~\ref{thm:criterion} は法 $q_0$ の指標についてしか結論を出さないので、$\chi$ を一度法 $q_0$ に上げる。法を上げても $L$ 関数は有限個のオイラー因子が変わるだけなので、$\operatorname{Re}s > 0$ の零点の情報は失われない。$q_0$ が $18480$ の倍数で $d \equiv q_0/2-1$ であることは、定理~\ref{thm:onesided}（許容データの構成）の側の条件である。\interp $d \equiv q_0/2 - 1$ は $-d \equiv 1 \pmod{q_0/2}$ と同じで、$q_0$ を割る奇素数 $p$ では $-d$ が平方剰余になり $p$ は $K$ で分解する。$d \equiv 7 \pmod 8$ から $-d \equiv 1 \pmod 8$ で $2$ も分解する（GUIDE の「$q_0$ を割る素数は $K$ で分解する」と合う。補題~\ref{lem:rem} の計算の「$q_1$ と素でない $n$ では $\Lambda_K(n)=0$」はこれによる）。$18480 = 16\cdot3\cdot5\cdot7\cdot11$ という具体的な数が要る理由は、データの構成の細部による（未読）。
+定理~\ref{thm:criterion} は法 $q_0$ の指標についてしか結論を出さないので、$\chi$ を一度法 $q_0$ に上げる。法を上げても $L$ 関数は有限個のオイラー因子が変わるだけなので、$\operatorname{Re}s > 0$ の零点の情報は失われない。$q_0$ が $18480$ の倍数で $d \equiv q_0/2-1$ であることは、定理~\ref{thm:onesided}（許容されるデータの構成）の側の条件である。\interp $d \equiv q_0/2 - 1$ は $-d \equiv 1 \pmod{q_0/2}$ と同じで、$q_0$ を割る奇素数 $p$ では $-d$ が平方剰余になり $p$ は $K$ で分解する。$d \equiv 7 \pmod 8$ から $-d \equiv 1 \pmod 8$ で $2$ も分解する（GUIDE の「$q_0$ を割る素数は $K$ で分解する」と合う。補題~\ref{lem:rem} の計算の「$q_1$ と素でない $n$ では $\Lambda_K(n)=0$」はこれによる）。$18480 = 16\cdot3\cdot5\cdot7\cdot11$ という具体的な数が要る理由は、データの構成の細部による（未読）。
 \end{remark}
 
 \begin{remark}[量の対応]
@@ -843,7 +843,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 
 定理~\ref{thm:grh} は「右半分」$\operatorname{Re}s>1/2$ の主張である。零点が臨界線の上に在ることには、「左半分」$\operatorname{Re}s<1/2$ に零点が無いことも要る。これを関数等式で右半分に折り返す。どちらの証明も、零点 $s$ を関数等式で $1-s$ と組にし、組の両方に定理~\ref{thm:grh} を当てる、という形である（\src{New/Main.lean}、それぞれ 20 行ほど）。
 
-\begin{corollary}[]\label{cor:line}
+\begin{corollary}[ディリクレ $L$ 関数の零点は、臨界線の上にある]\label{cor:line}
 \leanhead{\lean{zeros_on_line}}{New/Main.lean:31}
 どの法 $N$ のどの指標 $\chi$ についても、$0 < \operatorname{Re}s < 1$ で $L(s,\chi) = 0$ なら $\operatorname{Re}s = 1/2$。
 \end{corollary}
@@ -865,7 +865,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 主張は $0<\operatorname{Re}s<1$ の零点だけを扱う（README もそう断っている）。法 $N$ の指標 $\chi$ が原始的でないとき、$L(s,\chi)$ は原始指標 $\chi^*$ の $L$ 関数に有限個のオイラー因子 $(1-\chi^*(p)p^{-s})$ を掛けたもので、これらの因子は直線 $\operatorname{Re}s = 0$ の上に零点を持つ。だから $\operatorname{Re}s \le 0$ には自明な零点以外の零点もありえて、「全部の零点が臨界線の上」とは言えない。
 \end{remark}
 
-\begin{corollary}[]\label{cor:zeta}
+\begin{corollary}[ゼータの零点は、臨界線の上にある]\label{cor:zeta}
 \leanhead{\lean{zeta_zeros_on_line}}{New/Main.lean:50}
 $s \notin \{1,-2,-4,\dots\}$ で $\zeta(s) = 0$ なら $\operatorname{Re}s = 1/2$。
 \end{corollary}
@@ -901,7 +901,7 @@ Mathlib の \texttt{RiemannHypothesis} が成り立つ。
 \section{要点}
 
 \begin{itemize}
-  \item \textbf{指数 $1/2$ の出どころ}：主不等式の左辺の $m \ge \sqrt x$ が、誤差項の評価に節約 $1/m \le x^{-1/2}$ を与え（系~\ref{cor:Rx}、命題~\ref{prop:int}）、片側の評価の指数 $-1/2$ になる。これが判定法の $\beta - 1$ を通して $\operatorname{Re}s > 1/2$ に対応する。
+  \item \textbf{指数 $1/2$ の出どころ}：主不等式の左辺の $m \ge \sqrt x$ が、剰余の評価に節約 $1/m \le x^{-1/2}$ を与え（系~\ref{cor:Rx}、命題~\ref{prop:int}）、片側の評価の指数 $-1/2$ になる。これが判定法の $\beta - 1$ を通して $\operatorname{Re}s > 1/2$ に対応する。
   \item \textbf{二つの切り口}：$b$ の素点の重さ $b$ が $x$ までの和を、それ以外の重さ $a/x_1$ が $x_1$ までの和を選び出し（補題~\ref{lem:rem}）、主不等式は $R(x)$ を、ずっと大きい $x_1$ での値と比べる形になる。$x_1$ では素数定理で $R$ がほぼ $0$（補題~\ref{lem:x1}）。
   \item \textbf{非負性}：$\lambda \ge 0$ と、ひねった $L$ の零点を避ける $d$ の選び方で、留数の符号がそろい、Landau の補題が使える。
   \item \textbf{データの存在にも数論が要る}：Behrend 型の構成、ジーゲル–ウォルフィッツ、類群（命題~\ref{prop:exists} の後の注意）。

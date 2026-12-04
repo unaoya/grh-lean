@@ -6,11 +6,11 @@
 </head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>全体の流れ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>前半：主不等式から片側の評価へ</a><ol><li><a href="s-4-1.html" class="cur"><span class="no">4.1</span>段階 1：主不等式から、一つのデータについての評価へ</a></li><li><a href="s-4-2.html" class=""><span class="no">4.2</span>段階 2：整数 <span class="math inline">\(x\)</span> での評価</a></li><li><a href="s-4-3.html" class=""><span class="no">4.3</span>段階 3：整数から実数へ</a></li></ol></li><li><a href="s-5.html" class=""><span class="no">5</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-6.html" class=""><span class="no">6</span>要点</a></li><li><a href="s-7.html" class=""><span class="no">7</span>compact 版との違い</a></li><li><a href="s-8.html" class=""><span class="no">8</span>読んでいない所</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="s-4.html">4 前半：主不等式から片側の評価へ</a></div>
 <h2 id="s-4-1"><span class="secno" data-lv="1">4.1</span> 段階 1：主不等式から、一つのデータについての評価へ</h2>
-<p>主不等式の <span class="math inline">\(\mathrm{rem}\)</span> を誤差項で書き直し（補題 <a class="ref" href="#lem:rem">4.1</a>）、<span class="math inline">\(R_{d,q_0}(x)\)</span> の上からの評価（系 <a class="ref" href="#cor:Rx">4.3</a>）にする。</p>
-<div class="env thm" data-num="4.1"><p class="env-head"><span class="env-name">補題 4.1</span></p>
+<p>主不等式の <span class="math inline">\(\mathrm{rem}\)</span> を剰余で書き直し（補題 <a class="ref" href="#lem:rem">4.1</a>）、<span class="math inline">\(R_{d,q_0}(x)\)</span> の上からの評価（系 <a class="ref" href="#cor:Rx">4.3</a>）にする。</p>
+<div class="env thm" data-num="4.1"><p class="env-head"><span class="env-name">補題 4.1</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、剰余で書ける）</span></p>
 <p><span class="anchor" id="lem:rem"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><code>totalRemainder_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:188</span></a></p>
-<p>許容データ <span class="math inline">\(D\)</span> について <span class="math display">\[\mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).\]</span></p>
+<p>許容されるデータ <span class="math inline">\(D\)</span> について <span class="math display">\[\mathrm{rem} = a\Bigl( \#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1) \Bigr).\]</span></p>
 </div>
 <div class="proof">
 <p><em>計算の筋.</em> （定義からの私の計算。補題の主張と合うことは確かめたが、Lean の証明の各行とは照らし合わせていない。）<span class="math inline">\(\tau \in \Phi_a\)</span>、<span class="math inline">\(1 \le n\le a\)</span> とする。<span class="math inline">\(a = xb\)</span> なので <span class="math display">\[\bigl(a/n- w(-n\tau)\bigr)_+ =
@@ -20,10 +20,10 @@
 <div class="env ex" data-num="4.2"><p class="env-head"><span class="env-name">注意 4.2</span></p>
 <p><strong><span class="math inline">\(b\)</span> の素点の重さ <span class="math inline">\(b\)</span> が、「法 <span class="math inline">\(q_0\)</span> で <span class="math inline">\(1\)</span> の類の、<span class="math inline">\(x\)</span> までの非分裂の素数」を選び出す仕掛け</strong>になっている。それ以外の重さ <span class="math inline">\(a/x_1\)</span> は、<span class="math inline">\(x_1\)</span> までの全体の和を与える。</p>
 </div>
-<div class="env thm" data-num="4.3"><p class="env-head"><span class="env-name">系 4.3</span></p>
+<div class="env thm" data-num="4.3"><p class="env-head"><span class="env-name">系 4.3</span><span class="env-title">（主不等式から、片側の評価）</span></p>
 <p><span class="anchor" id="cor:Rx"></span></p>
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><span class="src">New/OneSidedBound.lean:33</span></a></p>
-<p>許容データ <span class="math inline">\(D\)</span> について <span class="math display">\[R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .\]</span></p>
+<p>許容されるデータ <span class="math inline">\(D\)</span> について <span class="math display">\[R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| .\]</span></p>
 </div>
 <div class="proof">
 <p><em>Proof.</em> 補題 <a class="ref" href="#lem:rem">4.1</a> より <span class="math inline">\(R_{d,q_0}(x) = \mathrm{rem}/(a\#\Phi_b) + R_{d,q_0}(x_1) - (\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)\)</span>。定理 <a class="ref" href="s-2-2.html#thm:star">2.6</a> より <span class="math inline">\(\mathrm{rem} \le fa(\log b)^5/m\)</span>。<span class="math inline">\(f = \varphi(q_0)\#\Phi_a\)</span> と <span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> を入れる。 ◻</p>
