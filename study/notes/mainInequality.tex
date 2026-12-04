@@ -148,7 +148,7 @@ Lean で形式化された、Levent Alpöge による一般リーマン予想の
 \noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}、\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}、\src{New/Setting/Data.lean}。
 
 \begin{theorem}[主不等式]\label{thm:MI}
-\leanhead{\lean{star_inequality}、\lean{Data.totalRemainder}、\lean{Data.mainAmount}、\lean{Data.errorUnit}}{New/MainInequality/MainInequality.lean:101、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:79、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73、New/Setting/Data.lean:261}
+\leanhead{\lean{star_inequality}、\lean{Data.totalRemainder}、\lean{Data.mainAmount}、\lean{Data.errorUnit}}{New/MainInequality/MainInequality.lean:106、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:79、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:73、New/Setting/Data.lean:261}
 すべてのデータ $D$ について
 \[
   m\cdot\mathrm{rem} \;\le\; f\,a\,(\log b)^5 .
@@ -500,7 +500,7 @@ $\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)$（$n \equiv 1 \bmod q$）�
 \end{definition}
 
 \begin{lemma}[$\mathrm{rem}$ は、剰余で書ける]\label{lem:MI-remeq}
-\leanhead{\lean{Data.totalRemainder_eq}}{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:176}
+\leanhead{\lean{Data.totalRemainder_eq}}{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:188}
 $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \[
   \mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .
@@ -508,7 +508,7 @@ $\Phi_a$、$\Phi_b$ を、$a$ の素点、$b$ の素点の集合とすると
 \end{lemma}
 
 \begin{lemma}[主不等式から、片側の評価]\label{lem:MI-oneside}
-\leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:31}
+\leanhead{\lean{Data.primeRemainder_le}}{New/OneSidedBound.lean:33}
 \[
   R_{q_0}(x) \;\le\; \frac{\varphi(q_0)\,(\log b)^6}{m} \;+\; \bigl|R_{q_0}(x_1)\bigr| \;+\; \log b\cdot\bigl|R_1(x_1)\bigr| .
 \]

@@ -15,12 +15,12 @@
 </div>
 <div class="env thm" data-num="1.7.2" id="lem:MI-remeq"><p class="env-head"><span class="env-name">補題 1.7.2</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、剰余で書ける）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><code>Data.totalRemainder_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L176"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:176</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><code>Data.totalRemainder_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:188</span></a></p>
 <p><span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> を、<span class="math inline">\(a\)</span> の素点、<span class="math inline">\(b\)</span> の素点の集合とすると <span class="math display">\[\mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .\]</span></p>
 </div>
 <div class="env thm" data-num="1.7.3" id="lem:MI-oneside"><p class="env-head"><span class="env-name">補題 1.7.3</span><span class="env-title">（主不等式から、片側の評価）</span></p>
 
-<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L31"><span class="src">New/OneSidedBound.lean:31</span></a></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><span class="src">New/OneSidedBound.lean:33</span></a></p>
 <p><span class="math display">\[R_{q_0}(x) \;\le\; \frac{\varphi(q_0)\,(\log b)^6}{m} \;+\; \bigl|R_{q_0}(x_1)\bigr| \;+\; \log b\cdot\bigl|R_1(x_1)\bigr| .\]</span></p>
 </div>
 <p>証明：補題 <a class="ref" href="#lem:MI-remeq">1.7.2</a> を <span class="math inline">\(R_{q_0}(x)\)</span> について解き、<span class="math inline">\(\mathrm{rem} \le fa(\log b)^5/m\)</span>（定理 <a class="ref" href="sec-MI-statement.html#thm:MI">1.1.1</a>）を入れ、<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span> と <span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> を使う。</p>

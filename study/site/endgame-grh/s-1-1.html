@@ -8,13 +8,13 @@
 <h2 id="s-1-1"><span class="secno" data-lv="1">1.1</span> ゼータとディリクレ <span class="math inline">\(L\)</span> 関数の場合</h2>
 <div class="env def" data-num="1.1" id="def:vonmangoldt"><p class="env-head"><span class="env-name">定義 1.1</span><span class="env-title">（フォン・マンゴルト関数）</span></p>
 
-<p class="leanhead">Lean の宣言：<span class="lean"><code>ArithmeticFunction.vonMangoldt</code></span></p>
+<p class="leanhead">Lean の宣言：<code>ArithmeticFunction.vonMangoldt</code>（Mathlib）</p>
 <p>正の整数 <span class="math inline">\(n\)</span> に対し <span class="math display">\[\Lambda(n) = \begin{cases} \log p &amp; n = p^k\ (p \text{ は素数}、k \ge 1),\\ 0 &amp; \text{それ以外}\end{cases}\]</span> とおく。</p>
 </div>
 <p><span class="math inline">\(\operatorname{Re}s&gt;1\)</span> で <span class="math display">\[\sum_{n\ge1}\frac{\Lambda(n)}{n^{s}} = -\frac{\zeta&#39;(s)}{\zeta(s)},\]</span> 指標 <span class="math inline">\(\chi\)</span> について同様に <span class="math display">\[\sum_{n\ge1}\frac{\chi(n)\Lambda(n)}{n^{s}} = -\frac{L&#39;(s,\chi)}{L(s,\chi)}.\]</span></p>
 <div class="env def" data-num="1.2" id="def:chebyshev"><p class="env-head"><span class="env-name">定義 1.2</span><span class="env-title">（チェビシェフ関数と、算術級数のチェビシェフ関数）</span></p>
 <p><span class="anchor" id="def:chebyshev-ap"></span></p>
-<p class="leanhead">Lean の宣言：<span class="lean"><code>Chebyshev.psi</code></span></p>
+<p class="leanhead">Lean の宣言：<code>Chebyshev.psi</code>（Mathlib）</p>
 <p>実数 <span class="math inline">\(x \ge 1\)</span> に対し <span class="math display">\[\psi(x) = \sum_{n\le x}\Lambda(n)\]</span> とおく。素数べき <span class="math inline">\(p^k \le x\)</span> を、重み <span class="math inline">\(\log p\)</span> で数えたものである。また、正の整数 <span class="math inline">\(q\)</span>、<span class="math inline">\(q\)</span> と互いに素な整数 <span class="math inline">\(a\)</span>、法 <span class="math inline">\(q\)</span> のディリクレ指標 <span class="math inline">\(\chi\)</span> に対し <span class="math display">\[\psi(x;q,a) = \sum_{\substack{n\le x\\ n\equiv a \bmod q}}\Lambda(n),
   \qquad
   \psi(x,\chi) = \sum_{n\le x}\chi(n)\Lambda(n)\]</span> とおく。</p>
