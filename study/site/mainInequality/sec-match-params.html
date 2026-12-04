@@ -43,7 +43,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>短い行が、上と下で、同じ量を出して、消える</strong>（<span class="math inline">\(\mathrm{main}\)</span>）</td>
 <td style="text-align: left;">上の列の短い行の長さ <span class="math inline">\(w(\tau)\)</span>（<span class="math inline">\(k\)</span> 本）と、階数 <span class="math inline">\(1\)</span> の持ち上げの行の長さ <span class="math inline">\(c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]\)</span>。本数：主な組 <span class="math inline">\(k/2\)</span> 個を二乗して <span class="math inline">\(k\)</span> 本ぶん、持ち上げ <span class="math inline">\(m\)</span> 本。<strong>正規化が共通</strong>：どちらも、尺度 <span class="math inline">\(\pi_M\cdot\varpi_{\mathrm{jet}}\)</span> と、真空の尺度の冪で、正規化してある（Lean で確かめた。下の「正規化が共通であること」）。行の長さのずれは、無限素点では単調性、有限素点では数 <span class="math inline">\(t\)</span> で払う</td>
-<td style="text-align: left;">解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a>、<a class="ref" href="part-stage.html#int:MI-main-vs-smain">2.0.19</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a>、<a class="ref" href="part-stage.html#int:MI-main-vs-smain">2.0.18</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -61,7 +61,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>残る量が、知りたい素数の和になる</strong></td>
 <td style="text-align: left;">体 <span class="math inline">\(K\)</span>（重み <span class="math inline">\(\Lambda_K\)</span>、周期 <span class="math inline">\(\Omega\)</span>）。素点の集合 <span class="math inline">\(\Phi_a\)</span>（<span class="math inline">\(1 \bmod q_0\)</span>）と <span class="math inline">\(\Phi_b\)</span>（<span class="math inline">\(-1 \bmod q_0\)</span>）。重さ：<span class="math inline">\(\Phi_b\)</span> で <span class="math inline">\(b\)</span>、ほかで <span class="math inline">\(a/x_1\)</span>。相手の素点 <span class="math inline">\(u(-\nu)\tau\)</span> の重さが、どの類を、どこまで数えるかを決める</td>
-<td style="text-align: left;">解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.16</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.6</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -79,7 +79,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>下の列の体積を、測れる量に運ぶ</strong></td>
 <td style="text-align: left;">補助の空間：<span class="math inline">\(W_j\)</span>（符号 <span class="math inline">\((k + j - 1, m - j)\)</span>）と、定値の <span class="math inline">\(V_j\)</span>（階数 <span class="math inline">\(r + t\)</span>）。<span class="math inline">\(t &gt; 3r + 18m + 5\)</span>（偽の持ち上げを消す。<span class="math inline">\(t = 5r\)</span>）。<span class="math inline">\(V_j = V&#39;&#39; \oplus V^{\circ}\)</span>、<span class="math inline">\(S\)</span>（階数 <span class="math inline">\(3m\)</span>）、<span class="math inline">\(W^\flat\)</span>（階数 <span class="math inline">\(6m + 1\)</span>）。<span class="math inline">\(r\)</span> は <span class="math inline">\(3\)</span> の冪、<span class="math inline">\(r \approx x^5\)</span>（良い形式が在る、補助の素点を選べる）</td>
-<td style="text-align: left;">定義 <a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">9.3.1</a>、解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-lossside">5.3.9</a>、<a class="ref" href="sec-MI-scales.html#int:MI-parameters">5.5.1</a></td>
+<td style="text-align: left;">定義 <a class="ref" href="sec-C-auxspaces.html#def:C-auxspaces">9.3.1</a>、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-m-lossside">5.5.8</a>、<a class="ref" href="sec-MI-scales.html#int:MI-parameters">5.5.1</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -262,7 +262,7 @@
 <p>主項 <span class="math inline">\(\mathrm{main}\)</span> に効く数（行の長さ、本数、正規化、負の個数）は、どれも、理由が在った。一方、誤差にしか効かない数には、条件を満たす範囲で選んであるだけ、というものが在る：</p>
 <ul>
 <li><p><span class="math inline">\(S\)</span> の正の個数 <span class="math inline">\(2m\)</span>：<span class="math inline">\(m\)</span> 以上の偶数であれば、足りる（上の解釈「比較作用素と、空間 <span class="math inline">\(S\)</span>」）。</p></li>
-<li><p><span class="math inline">\(t = 5r\)</span>：要るのは <span class="math inline">\(t &gt; 3r + 18m + 5\)</span> と、<span class="math inline">\(t\)</span> が奇数であることで、<span class="math inline">\(5r\)</span> は、条件を満たす、簡単な取り方である（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">5.5.3</a> の「<span class="math inline">\(t = 5r\)</span> の <span class="math inline">\(5\)</span>」）。</p></li>
+<li><p><span class="math inline">\(t = 5r\)</span>：要るのは <span class="math inline">\(t &gt; 3r + 18m + 5\)</span> と、<span class="math inline">\(t\)</span> が奇数であることで、<span class="math inline">\(5r\)</span> は、条件を満たす、簡単な取り方である（解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">5.5.4</a> の「<span class="math inline">\(t = 5r\)</span> の <span class="math inline">\(5\)</span>」）。</p></li>
 <li><p>鋭さの、六つめの写し（尺度 <span class="math inline">\(0\)</span>）：要るのは五つ。六つの写しを返す補題たちの、個数をそろえるための、詰め物である（主な補題は、写しの個数について一般で、<span class="math inline">\(6\)</span> が偶数であることも、<span class="math inline">\(12\)</span> が偶数であることも、使われていない）。</p></li>
 </ul>
 </div>

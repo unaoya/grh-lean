@@ -300,7 +300,7 @@ $F$、有限素点 & $F(\xi_\iota)$ の大きさ（$\iota$ のための良いひ
 \begin{interpretation}[なぜ、一つの数にするか]\label{int:MI-product-why}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{測れる素点が、量によって違う。}ひねらない量は、無限素点でしか測れない（大きさの評価は、$\psi = 1$ だけ）。ひねった量は、そのひねりを選んだ $\iota$ でしか測れない（ひねりは、$\iota$ ごとに違う）。積公式に乗せられるのは、素点によらない、一つの数だけである。$F(\psi)\,\mathrm{vol}(\psi)$ が $\psi$ によらない、という等式が、その一つの数を作る。
-\item \textbf{費用が、上界の側と、ひねりの側に、分かれること}（上界の側は、ひねりに注文を付けない。$\iota$ での指数は、足し算で分かれる。特別な素数は、二つの側で、ほとんど重ならない。二つの側をつなぐもの）は、9 章の解釈~\ref{int:MI-F-what} の終わりに書いた。
+\item \textbf{費用は、上界の側と、ひねりの側に、足し算で分かれる。}上界の側は、ひねりに注文を付けず（定理 A(b) は、$p$ で許される、すべての指標について、同じ評価を与える）、二つの側が出会うのは、素数について和を取る所だけである（細部は、9 章の解釈~\ref{int:MI-F-what} の終わり）。
 \end{itemize}
 \end{interpretation}
 
@@ -824,19 +824,6 @@ Lean の定義は、任意の点 $g$、線形形式 $t$、数 $c \in \mathbb{C}^
 \end{enumerate}
 \end{definition}
 
-\begin{interpretation}[$\mathrm{gain}_p$ の行き先。前の形の定数 $c_B$]\label{int:cB}
-二つの定理（定理 A(a)、A(b)。\ref{sec:stateAa}、\ref{sec:stateAb}）は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う（$\mathrm{gain}_p$、$g_p$、$\mathcal{P}_{\mathrm{ns}}$ は、この章の後の「量」の所の、定義~\ref{def:primenumbers}）。
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{大きさ}（定理 A(a)）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2$ の上界に、$+2\sum_{p}\mathrm{gain}_p\log p$ が入る（大きい）。
-\item \textbf{割り切れ方}（定理 A(b)）：素数 $p$ ごとに、$s\mathfrak{p}\,\varphi$ は、ほぼ $p^{g_p}$ で割り切れる（$p^{-g_p}\cdot s\mathfrak{p}\,\varphi$ が、余長の小さい範囲で整）。
-\end{itemize}
-二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$（\lean{sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}）。
-
-\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（「正規化したポアンカレ写像」）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、主不等式が使わないので、Lean から消した。
-
-\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
-\end{interpretation}
-
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1mm, y=1mm, font=\footnotesize, >=stealth]
@@ -900,7 +887,7 @@ $s_\infty$、$\mathrm{main}$、超過、$p_N$、良いひねりなどは、す�
 $\mathrm{main}$ & $m\,k\sum_\tau\bigl(s_\infty(w(\tau)) - s_{\mathrm{fin}}(w(\tau), \tau)\bigr)$ & 入る（短い行） & 入る \\
 超過 & $\#\Phi_a\cdot m\bigl(s_\infty(a) - s_{\mathrm{main}}\bigr)$ & 入る（長い行） & 入らない（平均 $s_{\mathrm{main}}$ で代える） \\
 $\mathrm{rem}$ & $\sum_{\tau \in \Phi_a}\bigl(s_{\mathrm{fin}}(a, \tau) - s_{\mathrm{main}}\bigr)$ & 入らない & 入る \\
-$2G$ & $m\sum_{\tau \in \Phi_a}s_{\mathrm{fin}}(a, \tau) + m\,k\sum_\tau s_{\mathrm{fin}}(w(\tau), \tau)$ & 入らない & 入る \\
+$2G$ & 割り切れ方 $s_{\mathrm{fin}}$ の、長い行と短い行の合計（$G$ は利得の和。式は、解釈~\ref{int:MI-gain}） & 入らない & 入る \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1039,6 +1026,19 @@ $m$ & ズレを、どこまで強く抑えられるか。$\mathrm{rem}$ には�
 \end{definition}
 目標への写像（定義~\ref{def:maps}）は、これらの数を使わない。使うのは、定理 A(a) の大きさ（$\mathrm{gain}_p$）と、定理 A(b) の指数（$\mathrm{err}_p$、$g_p$）である。利得の意味（解釈~\ref{int:MI-gain}）と、足し引きの勘定は、\ref{sec:accounts}。
 
+\begin{interpretation}[$\mathrm{gain}_p$ の行き先。前の形の定数 $c_B$]\label{int:cB}
+二つの定理（定理 A(a)、A(b)。\ref{sec:stateAa}、\ref{sec:stateAb}）は、同じ写像 $s\mathfrak{p}$ について、同じ数 $\mathrm{gain}_p$ を、別の側で言う。
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{大きさ}（定理 A(a)）：$\|\Theta_1(s\mathfrak{p}\,\varphi)\|_{2,\sigma}^2$ の上界に、$+2\sum_{p}\mathrm{gain}_p\log p$ が入る（大きい）。
+\item \textbf{割り切れ方}（定理 A(b)）：素数 $p$ ごとに、$s\mathfrak{p}\,\varphi$ は、ほぼ $p^{g_p}$ で割り切れる（$p^{-g_p}\cdot s\mathfrak{p}\,\varphi$ が、余長の小さい範囲で整）。
+\end{itemize}
+二つが打ち消すのは、主不等式の証明の中で、素数についての和を取るときである：$\sum_p(\mathrm{gain}_p - g_p)\log p \le fa(\log b)^3 + b$（\lean{sum_gain_mul_log_sub_sum_gainExponent_mul_log_le}）。
+
+\textbf{前の形。}以前の Lean は、正の有理数 $c_B = \prod_{p \in \mathcal{P}_{\mathrm{ns}} \cup \{p_N\}}p^{-g_p}$ を掛けた写像 $c_B\cdot s\mathfrak{p}$（「正規化したポアンカレ写像」）で、二つの定理を述べていた：$c_B$ を掛けると、大きさは $c_B^2$ 倍になって $\mathrm{gain}_p$ の項が消え、$|c_B|_p = p^{g_p}$ なので、整のままである。あらかじめ打ち消してから述べる形だった。今の形は、打ち消す前の量をそのまま述べ、割り切れる分は、負になりうる指数（定義~\ref{def:index}）で持つ。$c_B$ を掛けた版は、主不等式が使わないので、Lean から消した。
+
+\textbf{$\#\bar{\mathsf G}$。}$\tilde{e}_0 = \#\bar{\mathsf G}\cdot e_0$ の中の $\#\bar{\mathsf G}$ は、$e_0$ の係数の分母を払うためのもので、有限素点の側の事情である。大きさの側では、その分だけ損をしている（補題~\ref{lem:goodproj} の $(\#\bar{\mathsf G})^4$）。$c_{\mathrm{ss}}$ は、$0$ でない複素数というだけなので、同じようには扱えない（解釈~\ref{int:cssuse}）。
+\end{interpretation}
+
 \begin{interpretation}[この章の、確かでない所]\label{int:MI-ch2-uncertain}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{量の意味}（解釈~\ref{int:MI-excess}〜\ref{int:MI-excess-shift}）。次のものは、書き手の計算で、Lean の補題と照らしていない：簡単な場合の式（解釈~\ref{int:MI-excess-classes}）、「$\Phi$ の全体での平均と、主項は同じ」と、$\Phi_a$ で足した時の数え方（解釈~\ref{int:MI-excess-shift}）。
@@ -1175,9 +1175,9 @@ $G$、$\hat{G}$ & 長さの上界 (H4) の $\ell$ の中：$2d\,G$ & 指数 (H5)
 \end{center}
 
 \textbf{結論。}
-\[
+\begin{equation}\label{eq:MI-partial-conclusion}
   n\cdot R \;\le\; n\cdot\varepsilon \;+\; 2n\,(G - \hat{G}) \;+\; 2\delta \;+\; E \;+\; \sum_pa_p\log p \;+\; (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) .
-\]
+\end{equation}
 $n = d$ なら、理想の形である。
 
 \textbf{証明の、変わる所。}$v = (y, z)$ として、同じ数 $W = F(1)\cdot\det\bigl(\langle T_1v_i, T_1v_k\rangle\bigr)$ を測る。
@@ -1222,11 +1222,7 @@ $n = d$ なら、理想の形である。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{設定}：ひねり付きの格子の構造 \lean{TwistedLattice}。保型形式も、データも、出てこない。
 \item \textbf{芯}（\lean{ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula}）：現実の形の証明の、積公式までの段（(1)〜(3)）。族 $y$ は、長さでなく、共体積 $c$ で受け取る。補うベクトル $z$（$n'$ 本。長さの二乗の対数の上界 $h$、分母の和の上界 $G'$）と、ひねりの族 $\theta$ を引数に取り、指数は $\theta_\iota$ でだけ仮定する。$F(1)$ の無限素点での指数と、素点ごとの指数の和の上界を $B$ とすると、結論は $-B \le c + 2\delta + n'(h + G')$（Lean では $G'$ も $G$ と書くが、利得の和 $G$ とは別の数である）。部品は、一つの $\iota$ での評価（補題~\ref{lem:C-product}）と、積公式の補題（補題~\ref{lem:C-rational}）。
-\item \textbf{現実の形}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）：仮定は、(H1)、(H2)（右辺が $\exp(-dM + E)$）、(H3)（良いひねりの族 $\theta$ と、その上界。和は $A$ 以下）、(H4$'$)（$\ell = M - R + 2G + \varepsilon$）、(H5$'$)（許されるすべてのひねりで。和は $-n\hat{G} + \delta$ 以下）、(H6)（大きさ $\beta$ と、分母 $c_p$ の分かったベクトルの集合 $Z$ が、$V$ を張る。和は $C$ 以下）、(H7)。結論は
-\[
-  n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + E + A + (d - n)(\beta + C)
-\]
-で、この節の現実の形の結論と、項ごとに同じである。素数についての和は、有限集合 $U \supseteq S$ についての、一様な上界の形。証明は、$Z$ から基底に補い、族の長さを、アダマール（\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le}）で共体積に直して、芯に渡す。
+\item \textbf{現実の形}（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）：仮定は、(H1)、(H2)（右辺が $\exp(-dM + E)$）、(H3)（良いひねりの族 $\theta$ と、その上界。和は $A$ 以下）、(H4$'$)（$\ell = M - R + 2G + \varepsilon$）、(H5$'$)（許されるすべてのひねりで。和は $-n\hat{G} + \delta$ 以下）、(H6)（大きさ $\beta$ と、分母 $c_p$ の分かったベクトルの集合 $Z$ が、$V$ を張る。和は $C$ 以下）、(H7)。結論は、現実の形の結論、式~\eqref{eq:MI-partial-conclusion} の $\sum_pa_p\log p$、$\sum_pc_p\log p$ を、その和の上界 $A$、$C$ に置き換えたもので、項ごとに同じである。素数についての和は、有限集合 $U \supseteq S$ についての、一様な上界の形。証明は、$Z$ から基底に補い、族の長さを、アダマール（\lean{ProductFormula.TwistedLattice.covolumeLe_of_normSqAt_le}）で共体積に直して、芯に渡す。
 \item \textbf{体積の側}：族 $y$ は、出てこない。$F$ と、良いひねりの族について、(i) $F(\psi)\,\mathrm{vol}(\psi) = F(1)\,\mathrm{vol}(1)$、$F(1) \ne 0$、(ii) 無限素点での上界、(iii) 素点ごとの上界、(iv) それらの和の上界。抽象的な形の仮定 (H1)〜(H3) に当たる（\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}。\ref{sec:MI-H1}〜\ref{sec:MI-H3}）。補うベクトルの主張 (H6) は、\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}。
 \item \textbf{当てはめ}（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）：目標の格子に、体積の側、良いひねり、補助の形式を入れて、現実の形の定理を当てたもの。主不等式 \lean{star_inequality} は、これに、定理 A(a)、A(b)、B から作った族を渡し、誤差を比べる（\ref{sec:MI-check}）。
 \end{itemize}
@@ -1439,11 +1435,11 @@ $A_\infty$ の中の $-m\,k\,d\sum_\tau s_\infty(w(\tau))$ と、素点ごとの
 
 \noindent\textbf{Lean のファイル}：\src{New/MainInequality/MainInequality.lean}。
 
-証明は、六つの段でできている。計算の中身と、Lean の式との照合は、\ref{sec:MI-check} にある。ここには、段の一覧だけを置く（段の番号は、\ref{sec:MI-scales} の表が使う）。
+証明は、六つの段でできている。計算の中身と、Lean の式との照合は、\ref{sec:MI-check} にある。ここには、段の一覧だけを置く（段の番号は、\ref{sec:MI-comparisons} の表が使う）。
 \begin{enumerate}[label=(\arabic*),leftmargin=*,nosep]
 \item \textbf{族を作る。}シーソー恒等式（\ref{sec:seesaw}）から、$(g_{\mathrm{B}}, t_{\mathrm{B}})$ についてのスケールを一つ取り、目標への写像 $s\mathfrak{p}$ を決める。定理 B の $t$ を取り、定理 A(a) の短い形式の像から、一次独立な族 $y_1, \dots, y_n$ を選ぶ：$(1 - 4/b^2)\,d \le n \le d$。
 \item \textbf{指数を、素数について足す。}定理 A(b) の $e_p$ を足して、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
-\item \textbf{当てはめ（格子の定理）に入れる。}族の長さと指数を渡すと、体積の側、良いひねり、補うベクトルと合わせて、$n\cdot m\,\mathrm{rem} \le n\,\varepsilon + 2n(G - \hat{G}) + 2d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)$。$\mathrm{main}$ は、ここで消える。
+\item \textbf{当てはめ（格子の定理）に入れる。}族の長さと指数を渡すと、体積の側、良いひねり、補うベクトルと合わせて、$n\cdot m\,\mathrm{rem}$ の上界、式~\eqref{eq:MI-h-remainder}（\ref{sec:MI-check}）が出る。$\mathrm{main}$ は、ここで消える。
 \item \textbf{下界の側の誤差をまとめる。}$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le d\,b$。
 \item \textbf{上界の側の誤差をまとめる。}$\varepsilon + 2(G - \hat{G}) \le L$、$b \le L$。
 \item \textbf{$n$ で割る。}$n\cdot m\,\mathrm{rem} \le d\,(4L + 2I_0)$ と $n \ge d/2$ から、$m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5$。
@@ -1718,25 +1714,20 @@ $G$ は利得の和、$\hat{G}$ はそれを整数に丸めた和。$\varepsilon
 \item \textbf{族 $y$ を作る}（(H4$'$) の「$n$ 本」）。シーソーのスケールを取り、定理 B で、平行移動の集合 $t$ を取る。定理 A(a) の短い形式の像 $s\mathfrak{p}\varphi$ の全体が張る空間から、基底 $y_1, \dots, y_n$ を選ぶ。$n \ge d - (\text{不足})$、不足 $\le 4d/b^2$。
 \item \textbf{長さ}（(H4$'$) の「短い」）。$y_i$ は、短い形式の像なので、$\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}$、$\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon$。Lean では、長さのまま、当てはめに渡す（\texttt{hy\_short}）。アダマール（\lean{TwistedLattice.covolumeLe_of_normSqAt_le}）は、格子の定理の証明の中で、長さを、共体積 $\le n\,\ell$ に直す所で使う。
 \item \textbf{指数}（(H5$'$)）。定理 A(b) から、すべての $\iota$ と、導手が $p$ と素なすべてのひねりで、指数 $\le p^{e_p}$。素数について足す：損の和 $\sum_p\mathrm{err}_p\log p \le u$ と、個数 $\#t\cdot\dim\mathcal{A}_X \le \tfrac{I_0}{u}\,d$ から、$\sum_{p \in U}e_p\log p \le d\,I_0 - n\,\hat{G}$。
-\item \textbf{体積の側と、補うベクトル}（(H1)、(H2)、(H3)、(H6)）。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）の中で、良いひねりの族（\lean{New.exists_isRegularFamily}）、体積の側の $F$（\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}）、補助の形式（\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}）を取り出し、族の長さ・指数と一緒に、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）に渡す。当てはめの結論は、現実の形の結論に、上の数を入れたもの、そのものである：
-\[
+\item \textbf{体積の側と、補うベクトル}（(H1)、(H2)、(H3)、(H6)）。当てはめ（\lean{New.Data.mul_totalRemainder_le_of_short_target_family}）の中で、良いひねりの族（\lean{New.exists_isRegularFamily}）、体積の側の $F$（\lean{New.Data.exists_normalizedChainVolume_at_goodTwists}）、補助の形式（\lean{New.Data.exists_spanningAuxiliaryForms_at_goodTwists}）を取り出し、族の長さ・指数と一緒に、格子の定理（\lean{ProductFormula.TwistedLattice.mul_remainder_le_of_short_family}）に渡す。当てはめの結論は、現実の形の結論（式~\eqref{eq:MI-partial-conclusion}）に、上の数を入れたもの、そのものである：
+\begin{equation}\label{eq:MI-h-remainder}
   n\cdot m\cdot\mathrm{rem} \;\le\; n\,\varepsilon + 2n\,(G - \hat{G}) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma)
-\]
+\end{equation}
 （主不等式の証明の \texttt{h\_remainder}）。$E$ と $\sum_pa_p\log p$ の分け方は、\ref{sec:MI-H2}。
 \item \textbf{$M \ge 0$}（(H7)）。\lean{mainAmount_nonneg}。当てはめが、格子の定理に、最後の仮定として渡す。
 \end{enumerate}
 
-\textbf{結論に、数を入れる。}現実の形の結論は
-\[
-  n\cdot R \;\le\; n\cdot\varepsilon + 2n\,(G - \hat{G}) + 2\delta + \Bigl(E + \sum_pa_p\log p\Bigr) + (d - n)\Bigl(\beta + \sum_pc_p\log p\Bigr) .
-\]
-数を入れて、上界を使うと
+\textbf{結論に、数を入れる。}数を入れた結論は、式~\eqref{eq:MI-h-remainder}（$E$ と $\sum_pa_p\log p$ は、和 $d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}})$ として入る）。その右辺を $n\,\bigl(\varepsilon + 2(G - \hat{G})\bigr) + \cdots$ とまとめて、上界を使うと
 \begin{align*}
-  n\cdot m\cdot\mathrm{rem} &\le n\,\bigl(\varepsilon + 2(G - \hat{G})\bigr) + 2\,d\,I_0 + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}}) + (d - n)(b_{\mathrm{aux}} + b_\gamma) \\
-  &\le n\,L + 2\,d\,I_0 + d\,(L + b) + d\,b \\
+  n\cdot m\cdot\mathrm{rem} &\le n\,L + 2\,d\,I_0 + d\,(L + b) + d\,b \\
   &\le d\,(4L + 2I_0) .
 \end{align*}
-二行目は、四つの上界：$\varepsilon + 2(G - \hat{G}) \le x^{99} + 4u + 2b \le L$、$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le \tfrac{4d}{b^2}(2x_1^2b^2 + b) \le d\,b$。三行目は、$n \le d$ と $b \le L$。最後に、$n \ge d/2$ で割ると
+一行目は、四つの上界：$\varepsilon + 2(G - \hat{G}) \le x^{99} + 4u + 2b \le L$、$m\,E_{\mathrm{lift}} \le L$、$E_{\mathrm{scal}} \le b$、$(d - n)(b_{\mathrm{aux}} + b_\gamma) \le \tfrac{4d}{b^2}(2x_1^2b^2 + b) \le d\,b$。二行目は、$n \le d$ と $b \le L$。最後に、$n \ge d/2$ で割ると
 \[
   m\cdot\mathrm{rem} \;\le\; 2\,(4L + 2I_0) \;\le\; 8L + 40\log(1 + 2b^2)\cdot u \;\le\; fa(\log b)^5 .
 \]
@@ -2073,7 +2064,11 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \textbf{下界の側：同じ正規形を、逆向きに。}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{鋭さの主張}（\lean{New.Data.sharpnessVacuumScale_spec}）。有限素点だけの主張で、「ある特定の jet の係数の付値が、$\mathrm{fin}_p = \sum_\tau s_p(w(\tau), \tau)$ 以下」という形である：次数 $l(\tau) \in [w(\tau),\ w(\tau) + x^{42}]$ と、数 $t \ne 0$（$|\sigma(t)| \le \exp(fmb/k)$）があって、どの $p$、$\iota$ でも、ある係数について、$p^{-\mathrm{fin}_p} \le |\cdots|_p$。
-\item \textbf{使うのは、同じ正規形の定理}（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。\textbf{六つの写し}：$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。試験の形式の区画（階数 $12$、$4$、$4$、$2z - 20$）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。\textbf{近い組}：素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$\mathrm{fin}_p$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $\mathrm{fin}_p$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。$kt$ 以下のどの素数 $p$ についても、比が $\pm p^i$、$\pm p^j$ となる三つ組が無い。近い組の比は $-p^e$ なので、この $p$ は、上の $p$ と同じ役である）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。分解する素数では、正規形を使わず、カッツの評価を使う（$\mathrm{fin}_p = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
+\item \textbf{同じ正規形を、逆向きに使う。}使うのは、同じ正規形の定理（\lean{hasNormalForm_atRoot}）で、通る補題は別である。上界の側が捨てている仮定「$\lambda_{e0}$ が単数」（惰性の素数、奇数の $e$）を、鋭さの側は使う。型は、「特定の係数が、ちょうどの付値を持つ」議論である：相手の素点の変数 $z''$ での微分のたびに、$c_\varpi$（付値 $\tfrac{1}{p-1} - 1 < 0$）が降りてくる項が、支配的になる単項式を選ぶ（\lean{IsCouplingFamily.norm_coeff_pairExponent} は、等式）。
+\item \textbf{六つの写し。}$\theta = \exp(-g)$ と書くと、尺度 $\delta$ について、$\theta(\delta z)/\theta(z)^{\delta^2}$ は整である（$\sigma(kz)/\sigma(z)^{k^2}$ の型。CM の元では同種写像から出て、$p$ 進の極限で延ばす）。$-1$ が、$p$ 進整数で、四つの平方の和になる（$p = 2$ も含む）ので、尺度 $(1, a_0, a_1, a_2, a_3, 0)$ は、二乗の和が $0$ で、$\prod_c\theta(\delta_cz) = \prod_c\theta(\delta_cz)/\theta(z)^{\delta_c^2}$ が、整な単元になる。消えるのは、指数が尺度について二次の因子 $\theta(z)^{\delta^2}$ である（準周期の因子でも、正規形の $\exp$ でもない）。役目は、\textbf{相手の素点の変数 $z''$ の方向のほかを、単元にすること}：$G(z', z'') = \Theta(z' + z'')\prod_{c \ne 0}\Theta(\delta_cz')$ とすると、$G(z', 0)$ は単元で、$z''$ で一回微分するごとに、$c_\varpi$ が一つ降りる。だから、係数の付値が、ちょうど決まる。六つめ（尺度 $0$）は、$\Theta(0) = 1$ で、何も効かない：要るのは、五つである。主な補題は、写しの個数について一般で、$6$ であることを使うのは、型をそろえる所だけなので、$0$ は、六つの写しを返す補題たちの、個数をそろえるための詰め物、と読める。$12 = 6 + 6$ で、結びつきの部分と、残りの部分に、六つずつ使う。
+\item \textbf{試験の形式の区画}（階数 $12$、$4$、$4$、$2z - 20$）：$12$ は、微分（jet）を担う、写しの個数。一つめの $4$ は、ひねり $\vartheta$ を運ぶ区画（ひねりの素点の行が、ここに在る。費用は、粗い比の評価で払う）。二つめの $4$ と、$2z - 20$ は、$U(1)$ の類の指標 $\psi$ を、$\psi = \psi_3\psi_1$ と、二つの因子に分けるための区画である：$\psi$ は、直交性による鳩の巣で選び、その後の、乗法の鳩の巣が、積 $\prod_\chi a(\chi)b(\chi)$ の形を要る。この積が、$\psi$ によらないのは、因子が二つあるときである。階数 $4$ は、階数 $2z'$、$z' \ge 2$ を満たす、最小の値（$z' \ge 2$ は、$L$ 値が $0$ でないことと、オイラー積が収束する範囲のため）。最後の区画の $2z - 20$ は、偽の持ち上げの周期を消す補題の条件（和を取る区画が、ほかの区画より、十分大きいこと。$45 < 2z$）のためで、主な組の $z > m$ から出る。分岐した組は、この区画を使わず、良いひねりの比の評価で、粗く測る。
+\item \textbf{近い組。}素点も、相手の素点も、$\Phi_b$ に入る組。重さが両方 $b$ なので、$\mathrm{fin}_p$ には何も足さないが、合同式の費用が大きい。これを、上の結びつきで、打ち消す。近い組は、\textbf{鋭さの損のうち、大きくて、丸められない部分}を名指しする概念である：素朴な利得と、予測値 $\mathrm{fin}_p$ の差は、合同式の費用の和 $v(\pi_p)\sum_\tau\sum_e\min\bigl(\tfrac{w(\tau)}{p^e}, w(u(-p^e)\tau)\bigr)$ で、近い組の項（$b/p^e$）だけが大きく、ほかは、連続する整数の積で覆える。$\Phi_b$ が疎である、という条件（定義~\ref{def:data}。$kt$ 以下のどの素数 $p$ についても、比が $\pm p^i$、$\pm p^j$ となる三つ組が無い。近い組の比は $-p^e$ なので、この $p$ は、上の $p$ と同じ役である）は、近い組が鎖にならず、各素点が、高々一つの近い組にしか入らないようにするためである。衝突が、$\Phi_a$ どうしの、上界の側の損であるのに対して、近い組は、$\Phi_b$ どうしの、下界の側の損である。
+\item \textbf{分解する素数と、使わないもの。}分解する素数では、正規形を使わず、カッツの評価を使う（$\mathrm{fin}_p = 0$）。$L$ 値や、チョウラ・セルバーグは、鋭さの証明には、使わない。一つの曲線の場合は、既知とある（Bannai–Kobayashi 2006、Bannai–Kobayashi–Yasuda 2017、Schneider–Teitelbaum 2001）。
 \item \textbf{$2\mathrm{fin}_p\log p$ になる所。}試験の形式との内積 $|\langle\Xi, \varphi\rangle|_p$ を、鋭さで下から抑え（\lean{mainPairTestCoefficient_spec}）、$\iota$ と $\iota \circ$（複素共役）の、二つの試験の形式で、$1/\|\varphi\|^2$ を抑える（\lean{norm_padic_testFormReciprocal_le}）。ここで、$\mathrm{fin}_p$ が二回入る。主な組は $k/2$ 個で、$L$ 値の比の二乗で $k$ 倍。持ち上げ一本の式（\lean{liftReciprocalLocalLogBound}）の中の $k\cdot2\mathrm{fin}_p\log p$ が、これである。
 \item \textbf{無限素点の側は、鋭さでなく、正確な値。}ラリスの内積公式で、ノルムの二乗を書くと、$\sum_\tau s_\infty(c(\tau) - z)$ が、等式で出る（\lean{log_norm_map_norm_sq_normalizedPairLift_sub_eq}）。単調性で、$\sum_\tau s_\infty(w(\tau))$ に下げる（ここだけが不等式）。\lean{chainReciprocalArchLogBound} の中の $-k\sum_\tau s_\infty(w(\tau))$ が、これである。
 \item \textbf{次数のずれの損は、$t$ に移す。}次数は、外から与えられる数（主な組の行の長さ $c(\tau) - z$）で、重さ $w(\tau)$ から、$x^{42}$ 以内にある。次数 $l$ と重さ $w$ の差は、$t$ の中の、連続する整数の積（$l$ の手前の $\lceil 6b/k\rceil$ 個。$p \le k$ で、付値が足りる）で吸収し、$t$ で割る。$p$ 進の損は消え、代わりに、無限素点で $|\sigma(t)| \le \exp(fmb/k)$ を払う。これが、下界の側の損 $\tfrac{fm}{k}b$ である。
@@ -2092,13 +2087,6 @@ $\lambda_{ej}$ は、$p$ 進で整な数。$I_p^{\circ}$ は、$p = d$ ならす
 \end{center}
 \textbf{向きは、逆である。}上界の側は、「jet の付値 $\ge$（$s_p$ の項）$-$ 損」。下界の側は、「ある jet の係数の付値 $\le \mathrm{fin}_p$ $+$ 損」。同じ主項を持つ、二つの不等式なので、短い行の分が消える。同じ対象だから自動的に、ではない。
 
-\end{interpretation}
-
-\begin{interpretation}[この節を書いて分かったこと]
-\begin{itemize}[leftmargin=*,nosep]
-\item 「重さの成分を取り出すこと $=$ 多項式の微分を当てること」の理由と、CM 点が出る理由は、上の解釈~\ref{int:lift-to-theta} の (4)(5) に書いた。
-\item 割り切れ方の評価から $s_{\mathrm{fin}}$ の式までの勘定は、解釈~\ref{int:sfin-birth} に書いた。
-\end{itemize}
 \end{interpretation}
 
 \subsection{jet の評価：持ち上げ一本の、大きさと割り切れ方}\label{sec:jet}
@@ -2230,7 +2218,7 @@ $p$ を素数、$\iota : \mathbb{C} \cong \bar{\mathbb{Q}}_p$、$c \in \mathbb{C
 \item $m \approx \sqrt{x}$ の釣り合い（解釈~\ref{int:MI-m-balance}）：誤差の和の内訳（\lean{sum_allowedLoss_mul_log_le} の四つの項、\lean{mul_jetSize_sub_mainPrimeSum_sub_le}）から読んだ整理。大きさは、$\log$ の冪を除いた概算。
 \item 「$x$ は、対象には、比 $a/b$ としてしか現れない」（解釈~\ref{int:MI-parameters}）は、定義からの読みで、レベルや指標の定義まで、全部は確かめていない。
 \item 「いちばん厳しい条件」（解釈~\ref{int:MI-bignumbers}）は、表に在る比べの中での話で、表が読めなかった 54 か所と、比べの仕組みを通らない条件は、見ていない（そういう条件の一つ $1000\,m^9 \le k$ は、別に拾った）。
-\item 冪で読む（\ref{sec:MI-exponents}）から先は、登録してある評価を読んでの、手の計算で、機械で確かめたものではない。釣り合いの出どころ（\ref{sec:MI-origins}）で読んだのは、丸めの一行と、その前後の式で、そこに至る証明は読んでいない。
+\item 不等式の種類と五つの条件（\ref{sec:MI-comparisons}）、誤差の出どころ（\ref{sec:MI-origins}）は、登録してある評価（\ref{sec:MI-exponents}）を読んでの、手の計算で、機械で確かめたものではない。誤差の出どころで読んだのは、丸めの一行と、その前後の式で、そこに至る証明は読んでいない。そこに移した $m$ の損の部分（$S$ の階数、$p_N$ での損の二つの項、射影の分母の結晶的な項と馴分岐の項）は、\ref{sec:MI-m} と同じ、調査の報告による。
 \item 評価の全体図（\ref{sec:MI-estimates}）：数の出どころと丸めは、記録 \texttt{study/notes/findings-inequalities-survey.md}、\texttt{findings-log-bounds.md} にもよる。「本当の大きさ」は、書き手の概算。
 \end{itemize}
 \item 図~\ref{fig:comparison}、\ref{fig:MI-signs}、\ref{fig:MI-estimates} は、本文の、\ref{sec:match-params} の解釈「比較作用素と、空間 $S$」と \ref{sec:C-comparison}、解釈~\ref{int:MI-m-twosources} と定義~\ref{def:MI-spaces}、六つの項（解釈~\ref{int:MI-sixterms}）・格子の定理（\ref{sec:MI-abstract}）・各章の主張を、絵にしたもの。図~\ref{fig:MI-signs} の数は、$m = 4$ の例を、定義の式から手で数えたもの。
@@ -2523,7 +2511,7 @@ $p_N$ 自身の条件 & 設定：$p_N \equiv 1 \bmod q_2^2$、$\pi_N\bar\pi_N = 
 \begin{itemize}[leftmargin=*,nosep]
 \item $p_N$ の「利得」は、割り切れの評価（定理 A(b) の $\mathrm{gain}_p$）ではなく、写像の正規化である。非分裂の素数の利得（値が $p$ で割り切れる）とは、仕組みが違う。
 \item $p_N$ での損のうち、フーリエ変換の分母の分は、$f\,m\,k^2$ の程度で、小さい。主なのは、スカラー $c$ の分で、$m\cdot\#\Phi_b\cdot b/2$ の程度である（上の (2)。解釈~\ref{int:MI-m-lossside}）。
-\item だから、\textbf{$p_N$ での損は、本当に $m$ に比例し、$\log p_N \propto m$ と合わせて、$f\,m^2\,b$ の型の誤差の一つになる}。この型の誤差は、ほかに二つ（比較作用素の分母、射影の分母）あり、$m \approx \sqrt{x}$ は、$m$ によらない誤差との釣り合いで決まる（解釈~\ref{int:MI-m-balance}）。
+\item だから、\textbf{$p_N$ での損は、本当に $m$ に比例し、$\log p_N \propto m$ と合わせて、$f\,m^2\,b$ の型の誤差の一つになる}（三つの全体は、解釈~\ref{int:MI-origins}。釣り合いは、解釈~\ref{int:MI-m-balance}）。
 \end{itemize}
 \end{interpretation}
 
@@ -2707,7 +2695,7 @@ $\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p
 
 \subsubsection{$m$ の得と損：なぜ、$\sqrt{x}$ か}\label{sec:MI-m-deeper}
 
-\begin{interpretation}[$m \approx \sqrt{x}$ は、二種類の誤差の釣り合いである]\label{int:MI-m-balance}
+\begin{interpretation}[$m \approx \sqrt{x}$ は、二種類の誤差の釣り合いである]\label{int:MI-m-balance}\label{int:MI-sqrt}
 「$m^2$ は $x$ を超えられない」は、壁としてではなく、\textbf{二種類の誤差の、釣り合い}として見ると、分かりやすい。主不等式に至る不等式は、$\log$ の冪を除いて
 \[
   \underbrace{m\cdot\mathrm{rem}}_{\text{残したい量。}m \text{ 回数える}} \;\lesssim\; \underbrace{f\,a}_{\text{(甲) } m \text{ によらない誤差}} \;+\; \underbrace{f\,m^2\,b}_{\text{(乙) } m^2 \text{ に比例する誤差}}
@@ -2778,14 +2766,7 @@ $\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p
 \end{itemize}
 \end{interpretation}
 
-\begin{interpretation}[$m$ の損：三つの $m^2$ は、どれも、丸めではない]\label{int:MI-m-lossside}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{$p_N$ での損 $2mfb$。}定義（\lean{levelPrimeLoss}）、二つの項の大きさ（丸める前は $m\cdot\#\Phi_b\cdot b/2$ の程度で、\textbf{$m$ に比例することは、本当である}）は、解釈~\ref{int:MI-pNflow} の (2)。
-\item \textbf{比較作用素の分母（一本あたり $\propto m$）。}指数（\lean{denominatorExponent}）の中の $3m$ は、\textbf{空間 $S$ の階数}である（添字が $\mathrm{Fin}\,2m \oplus \mathrm{Fin}\,m$）。符号 $(2m, m)$ の理由は、\ref{sec:match-params} の解釈「比較作用素と、空間 $S$」：負の $m$ 個は、詰め物をした $W_j$ の負の個数 $(m - j) + j = m$ に合わせることで強制され、$S$ の階数を $3m$ に取ると、正は $2m$（運ぶ形式の $\det$ の指数 $2m$ も、同じ数）。正の個数は、$m$ 以上の偶数であれば足りる。\textbf{決め手は、「$S$ の階数を $3m$ にする」選択}で、その理由を述べた注釈は、見つからなかった。持ち上げ一本の体積の比に出る、$L$ 値の積 $\Gamma_j$ は、三つの交換の積である：一度目が $z \le m/2$、二度目（運ぶ形式）が $z \le m$、三度目が $z \le z_* = \tfrac{7m}{2} + \tfrac{k}{2}$。主な組 $k/2$ 個は、三度目の上の端 $z \in (\tfrac{7m}{2}, z_*]$ だけで、残りの $5m$ 個が、分岐した組である。$V''$ の階数の $9m + 1$ と、$W^\flat$ の $6m + 1$ も、同じ解釈にある。
-\item \textbf{射影の分母の $m/k$。}二つの項で、事情が違う。結晶的な項の $m/k$ は、本当の量から来る（「小さい跳びの数 $\times\,k \le r\,m$」。\lean{IsMainSummandWeights} の条件 \texttt{card\_small\_le}）。馴分岐の項の $m/k$ は、丸めである。和で主になるのは、結晶的な項なので、全体としては、$f\,m^2\,b\log b\cdot(r/k)$ の程度で、丸めではない。
-\item \textbf{共通の形。}三つとも、「一本あたりの費用が $m$ に比例し、それが $m$ 本」である。$m$ は、反復持ち上げの幾何（組の数 $m/2$、$W_j$ の負の個数、補助の空間の階数）を通して、一本の費用に入っている。
-\end{itemize}
-\end{interpretation}
+\noindent\textbf{$m$ の損}（三つの $f\,m^2\,b$ の型の誤差。どれも、丸めではない）は、丸める前の式と一緒に、\ref{sec:MI-origins} の解釈~\ref{int:MI-origins} に書いた。
 
 \begin{interpretation}[見立て：$m^2$ の損は、避けられないか（推測）]\label{int:MI-m-unavoidable}
 \begin{itemize}[leftmargin=*,nosep]
@@ -2814,7 +2795,7 @@ $\ell$ は、持ち上げた形式のノルムの二乗 $\|\Theta_1(s\mathfrak{p
 \begin{itemize}[leftmargin=*,nosep]
 \item 符号が、なぜ、この形か：二つの理由が分かった（解釈~\ref{int:MI-m-twosources}）。弦の真ん中が $-p_N$ である理由も、分かった（同じ解釈）。パラメータを、中心と交互に置く理由は、推測まで（二つの側の、負の個数を合わせるため）。
 \item なぜ、$\mathrm{rem}$ が $m$ 倍で出るか：分かった（解釈~\ref{int:MI-m-gainside}、\ref{int:MI-m-whyA}）。
-\item $p_N$ での損が $2mfb$ である理由、補助の空間の階数、射影の分母の $m/k$：分かった範囲を、解釈~\ref{int:MI-m-lossside} に書いた。$S$ の負の個数 $m$ は、強制される。正の個数は、$m$ 以上の偶数であれば足り、$2m$ を決める条件は、見つかっていない（\ref{sec:match-params}）。
+\item $p_N$ での損が $2mfb$ である理由、補助の空間の階数、射影の分母の $m/k$：分かった範囲を、解釈~\ref{int:MI-m-lossside} に書いた。$S$ の負の個数 $m$ は、強制される。正の個数 $s_+ = 2m$ は、条件（$s_+$ は偶数で、$s_+ \ge \max(2, m)$）を満たす範囲から選んだ一つで、一般の $s_+$ での形は、手の計算である（\ref{sec:match-params}）。
 \item 上の列の一本の評価に、$m$ が隠れていないか：一本の損は、長い行の長さ $a$ に比例しない（解釈~\ref{int:MI-m-whyA}）。$m$ が入るのは、衝突の起きる冪（$p^e \ge m\,p$）を通してである。
 \end{itemize}
 \end{interpretation}
@@ -2869,6 +2850,10 @@ Lean の証明の構造から読める理由は、次のとおり（「一つで
 \end{interpretation}
 
 \subsection{大きさの条件と、誤差の出どころ}\label{sec:MI-scales}
+
+\noindent この節で答える問い：何が自由で、何が決まるか（\ref{sec:MI-free}）。量は、どのくらいの大きさか（\ref{sec:MI-sizes}）。大きな数の条件は、何のためか（\ref{sec:MI-big}）。主不等式の証明の中で、大きさを、どう比べるか（\ref{sec:MI-comparisons}）。$f\,m^2\,b$ の誤差は、どこから来るか（\ref{sec:MI-origins}）。書いていて分かったこと（\ref{sec:MI-reading}）。
+
+\subsubsection{何が自由で、何が決まるか}\label{sec:MI-free}
 
 \begin{interpretation}[何が根本で、何が決まるか。$x$ の役目]\label{int:MI-parameters}
 \textbf{根本にあるのは、$x$ である。}知りたいのは、「大きい $x$ で、長さ $x$ までの素数の和の、均等からのズレが、$x^{-1/2 + \varepsilon}$ 以下」（解釈~\ref{int:MI-excess}）。証明は、$x$ ごとに、その $x$ 専用の舞台（データ $D$）を作り、そこで、主不等式を一回示す。一つの決まった体や空間の上で $x$ を動かすのではない：\textbf{$x$ を大きくすると、体も、空間も、重さも、$x$ と一緒に大きくなる。}
@@ -2947,8 +2932,7 @@ $x$ から、式で決まる & $x_1$、$b$、$a$ & $x_1 = \lfloor\exp(x^{\vareps
 \textbf{どこまでが、問題の側で、どこからが、証明の側か。}$x$ と、類（$q_0$）は、問題の側。$a = xb$ の $b$ は、問題には現れない、証明の側の尺度で、両辺で打ち消して、結論には $\log b$ の冪しか残らない（解釈~\ref{int:MI-four}）。$m$ は、証明の側の数だが、結論の強さ（$1/m$）を決める、ただ一つの数である。ほかの数（$r$、$f$、$\Delta$、$x_1$、三つの素数、$\Phi_b$）は、結論には、まったく現れない：$m$ 本の持ち上げが動き、誤差が $fa(\log b)^5$ に収まるための、舞台の作りである。
 \end{interpretation}
 
-
-\subsubsection{量の大きさ}\label{sec:MI-sizes}
+\subsubsection{量の大きさ}\label{sec:MI-sizes}\label{sec:MI-exponents}
 
 \noindent\textbf{Lean のファイル}：\src{New/Setting/Sizes/Magnitudes.lean}。
 
@@ -2969,6 +2953,12 @@ $X = \log x$、$Y = \log x_1$、$B = \log b$、$\lambda = \log\log b$ と書く�
   u = fa(\log b)^3 \approx x^{12}\,b\,(\log b)^3,\qquad L = u\log b,\qquad \mathcal{B} = \frac{u}{mk} \approx x^{6.5}\,b\,(\log b)^3
 \]
 （$\approx$ は、$e^{C}(\log b)^{1/5}$ と、絶対定数の倍を除いて）。
+
+\begin{interpretation}[Lean での確かめ方：自動の比べ]
+Lean では、\ref{sec:MI-scales} の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 $e^{l'} \le F \le e^{l}$ が登録してあり（\lean{HasLogBound}）、$l < l'$ を、データの五つの条件（\lean{scale_inequalities}）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。不等式の種類と、五つの条件の働き（解釈~\ref{int:MI-kinds}、\ref{int:MI-which}）は、登録してある評価を読んでの、手の計算である。
+\end{interpretation}
+
+\subsubsection{大きな数の条件は、何のためか}\label{sec:MI-big}
 
 \begin{interpretation}[大きな数の条件は、何のためか。$10^6$、$22$、$5$、$8$ の出どころ]\label{int:MI-bignumbers}
 \textbf{尺度の列。}データは、四つの尺度を、桁違いに離して取る：
@@ -3057,7 +3047,7 @@ $5$（$t = 5r$） & $t > 3r + 18m + 5$、$t$ は奇数 & 遊び。$3r$ では足
 \end{center}
 \end{interpretation}
 
-\subsubsection{主不等式の証明の中の、大きさの比べ}
+\subsubsection{主不等式の証明の中の、大きさの比べ}\label{sec:MI-comparisons}\label{sec:MI-kinds}
 
 \begin{interpretation}[十四の比べ]
 主不等式の証明（段 (1)〜(6) は \ref{sec:MI-assembly}）の中で、データの大きさの比べ（Lean では \lean{le_of_hasLogBound}）を使う所は、十四ある（2026-12-04 に数えた）。下の表は、そのうち、段 (4)〜(6) の十二である。ほかの二つは、段 (1) で、ほぼ等長の誤差を $1/(8b^2)$ 以下に（$9/b^4 \le (8b^2)^{-1}$）、源を分岐した形式に限る損を $2d/b^2$ 以下に（$b^{-8}\cdot5\log(1 + 2b^2) \le 2/b^2$）抑える所である。式は、Lean の証明に書いてあるもの。
@@ -3082,24 +3072,6 @@ $5$（$t = 5r$） & $t > 3r + 18m + 5$、$t$ は奇数 & 遊び。$3r$ では足
 \end{center}
 \end{interpretation}
 
-\begin{interpretation}[書いていて分かったこと]\label{int:MI-notes}
-\begin{itemize}[leftmargin=*,nosep]
-\item \textbf{余裕は、$\log b$ ひとつ分。}誤差の合計は、一次元あたり $8L + 4I_0$ で、$u\log b$ の定数倍（$I_0$ の中の $\log(1 + 2b^2)$ も、$\log b$ の定数倍）。目標は $u(\log b)^2$。だから、最後の比べは、「$\log b$ が、ある定数より大きい」という条件にすぎない。
-\item \textbf{どの誤差が大きいかは、Lean の証明（丸めた形）には書かれていない。}どの誤差も、$u$ か $L$ 以下、という形に丸めてある。丸めは三段になっている：入力の中（$E_{\mathrm{comp}} \le u$ など、\ref{sec:MI-inputs} の五つ）、この証明の (4)、(5)（$L$ 以下にまとめる）、最後の (6)。手の計算は、解釈~\ref{int:MI-which}、\ref{int:MI-bignumbers} と、\ref{sec:MI-estimates} の表。
-\item \textbf{いちばん込み入っているのは、(4) の二行目である。}$E_{\mathrm{lift}}$ の四つの項（比較作用素の行列式の大きさ $3fmb(\log b)^2$、射影の分母 $r\,\mathcal{B}$、分岐した組の比 $10mx_1$、主な組の比 $k\,E_{\mathrm{pair}}$）が、どれも $k\log b\cdot\mathcal{B} = u\log b/m$ 以下であることを言う。$b$、$x_1$、$m$、$k$ の間の関係が、ここで使われる。
-\item \textbf{定数倍の損が二つある。}$n \ge d/2$ で割る所（$8L + 4I_0$ の $2$）と、最後の比べで、$I_0 \le 5\log(1 + 2b^2)\,u$ を $10\log(1 + 2b^2)\,u$ に緩める所（\texttt{h\_idx\_le}）。どちらも、余裕の中に収まっている。
-\item \textbf{データの大きさの条件の役目。}データの条件 $(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$ は、上の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、Lean の証明には書かれていない（自動の比べ。\ref{sec:MI-exponents}）。手の計算は、解釈~\ref{int:MI-which}。
-\end{itemize}
-\end{interpretation}
-
-\subsubsection{冪で読む}\label{sec:MI-exponents}
-
-\begin{interpretation}[Lean での確かめ方：自動の比べ]
-Lean では、\ref{sec:MI-scales} の不等式は、どれも、同じ仕組みで自動で確かめられている：それぞれの量に、上下の評価 $e^{l'} \le F \le e^{l}$ が登録してあり（\lean{HasLogBound}）、$l < l'$ を、データの五つの条件（\lean{scale_inequalities}）から、自動の手続きで示す。だから、どの不等式がどの条件を使うかは、Lean の証明には書かれていない。以下は、登録してある評価を読んでの、手の計算である。
-\end{interpretation}
-
-\subsubsection{不等式の三つの種類}\label{sec:MI-kinds}
-
 \ref{sec:MI-scales} の不等式を、両辺の大きさで比べると、三つの種類に分かれる。
 
 \begin{interpretation}[種類ごとの一覧]\label{int:MI-kinds}
@@ -3118,7 +3090,7 @@ $r\,\mathcal{B} \le k\log b\cdot\mathcal{B}$ & $r \le k\log b$ & $r \le 3x^5$、
 \end{center}
 （実際の比べは、$f$ の上下の評価の差 $e^{C}(\log b)^{1/5}$ と、絶対定数も払うので、$\log b$ の冪の余裕が要る。$e^{C}$ を払うのに、(S1) を使う。）
 
-\noindent\textbf{ただし、この三つが、本当の釣り合いとは限らない。}両辺の量そのものが、すでに丸めた数だからである。出どころを Lean で読んだ結果（\ref{sec:MI-origins}、解釈~\ref{int:MI-m-lossside}）：一行目は丸めの作りもの（主な組の試験形式の乗数で、本当は $m$ について一次）、二行目と三行目は、本当の釣り合い（比較作用素の分母と、射影の分母の結晶的な項）である。
+\noindent\textbf{ただし、この三つが、本当の釣り合いとは限らない。}両辺の量そのものが、すでに丸めた数だからである。出どころを Lean で読んだ結果（解釈~\ref{int:MI-origins}）：一行目は丸めの作りもの（主な組の試験形式の乗数で、本当は $m$ について一次）、二行目と三行目は、本当の釣り合い（比較作用素の分母と、射影の分母の結晶的な項）である。
 
 \textbf{(ii) 両辺が、$\log b$ の冪だけ違うもの。}$6k\,\mathcal{B} \le k\log b\cdot\mathcal{B}$、$4u \le L$、$2(4L + 2I_0) \le u(\log b)^2$。どれも、「$\log b$ が、ある定数より大きい」。
 
@@ -3138,41 +3110,8 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \end{center}
 \end{interpretation}
 
-\subsubsection{釣り合いの出どころ}\label{sec:MI-origins}
-
-(i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で見る。
-
-\begin{interpretation}[$f\,m^2\,b$ の大きさの誤差は、どこから来るか]\label{int:MI-origins}
-丸める前の式の記録である。どれが本当の釣り合いかの結論は、解釈~\ref{int:MI-m-lossside} にまとめた。
-\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
-\item \textbf{比較作用素の分母（下界。本当の釣り合い）。}持ち上げ一本ごとの、比較作用素の大きさの上界 $f\,m\,b\,(\log b)^2$ の中身は、レベル $M$ の冪 $M^{2e}$ などで、指数は
-\[
-  e \;\approx\; 3m\cdot f\cdot(b + \cdots)
-\]
-（\lean{M_pow_denominatorExponent_sq_mul_le_exp}、\lean{firstFactorSize_sq_le_exp}。$f(b + \cdots)$ は箱の数の程度、$3m$ は、空間 $S$ の階数（添字が $\mathrm{Fin}\,2m \oplus \mathrm{Fin}\,m$。解釈~\ref{int:MI-m-lossside}））。$\log M \approx 21\log b$ なので、丸める前の大きさは、$f\,m\,b\,\log b$ の定数倍。持ち上げが $m$ 本あるので、一次元あたり、$f\,m^2\,b\,\log b$ の定数倍。
-\item \textbf{素数 $p_N$ での指数（上界。本当の釣り合い）。}$p_N$ での損は $\mathrm{err}_{p_N} \le 2mfb$。レベル $p_N$ は、データの条件で
-\[
-  \log p_N \;\approx\; m\log\bar{w} + (m - 1)\log\frac{M\,\mathrm{rd}_E}{2\pi} - \tfrac{15}{2}\log b \;\approx\; 22\,m\log b
-\]
-と決められている（\lean{logLevelMin}。$\bar{w}$ は重さの幾何平均、$\mathrm{rd}_E$ は根判別式。$p_N \approx b^{22m}$）。だから $\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\,\log b$。これが、指数の和 $\sum_p\mathrm{err}_p\log p \le u$ の中に入っている。$\mathrm{err}_{p_N}$ が $m$ に比例することは、本当である（解釈~\ref{int:MI-pNflow} の (2)、\ref{int:MI-m-lossside}）。
-\item \textbf{主な組の、試験形式の乗数（下界。丸めの作りもの）。}上界 $\tfrac{fm}{k}\,b$ の、丸める前の式は
-\[
-  12f\log M + 2f\,n\log(2b + n) + 12\,C\,q_1^2,\qquad n = \lceil 6b/k\rceil
-\]
-（\texttt{sharpnessVacuumConjugateBound\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaFunction.sharpnessVacuumConjugateBound_le_exp}、\lean{New.Data.hasSharpnessCouplings_of_degreeConditions}）。丸める前の数は、定義 \lean{sharpnessVacuumScale_spec_of_degreeConditions}（整数の因子 $M^{12f}\prod_\tau B_\tau^2$ と、真空の共役の上界の積）として、取り出されている）。主な項は $12fb\log(2b)/k$ で、$m$ を含まない。$\tfrac{fm}{k}b$ に丸めるのに、$12\log(2b) \lesssim m$ を使っている。組は、一本あたり $k/2$ 個で、ノルムの二乗で $2$ 倍（$\mathrm{main}$ の式では $k$ 本）、持ち上げは $m$ 本なので、一次元あたりの本当の大きさは、$f\,m\,b\,\log b$ の定数倍で、$m$ について一次である。
-\item \textbf{射影の分母（下界。本当の釣り合い）。}$r\,\mathcal{B}$ の $\mathcal{B} = u/(mk)$ は、良いひねりの、分母の和 $\sum_pd_p$ の上界として決めた数で、$m\cdot r\cdot\mathcal{B} = u\,r/k \le L$ となるように取ってある。和の丸める前の式（補題~\ref{lem:C-sums} の $\Pi$）の主な項は $4\cdot10^6\,f\,\tfrac{m}{k}\,b\log M$（$\log M \approx 21\log b$ なので、$f\,\tfrac{m}{k}\,b\log b$ の定数倍）。$r$ 倍して、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍になる。つまり、これも、$f\,m^2\,b$ の大きさの誤差である（結晶的な項と、馴分岐の項の違いは、解釈~\ref{int:MI-m-lossside}）。
-\end{enumerate}
-ほかに、持ち上げの対の誤差の $\pm4f$ は、丸めである（オイラー積の評価の変数を $2$ に固定したため。$4f\cdot2^{2-k}$ まで下げられる）。
-\end{interpretation}
-
-\subsubsection{ここから読めること}\label{sec:MI-reading}
-
-\begin{interpretation}[$m$ が $\sqrt{x}$ である理由：案内]\label{int:MI-sqrt}
-説明は、\ref{sec:MI-m-deeper} にある：二種類の誤差の釣り合い（解釈~\ref{int:MI-m-balance}）、$m$ の得（\ref{int:MI-m-gainside}、\ref{int:MI-m-whyA}）、$m$ の損（\ref{int:MI-m-lossside}）、相対的な誤差の大きさ（\ref{int:MI-m-unavoidable}）。$p_N$ と超過は、解釈~\ref{int:MI-pNflow}、\ref{int:MI-excess2}。
-\end{interpretation}
-
 \begin{interpretation}[五つの条件は、どこで要るか]\label{int:MI-which}
-主不等式の証明の、\ref{sec:MI-scales} の表の十二の不等式についての、手の計算の結果。
+主不等式の証明の、\ref{sec:MI-comparisons} の表の十二の不等式についての、手の計算の結果。
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{(S1)}（$C$ は $\lambda$ に比べて小さい）：解釈~\ref{int:MI-kinds} の (i) の三つで、$f$ の評価の中の定数 $e^{C}$ を、$\log b$ の冪で払うのに使う。
 \item \textbf{(S3)}（$x^{10^6} \le x_1$）：使うのは $x_1 \ge x^{101}$ の一か所（補助の形式の大きさ $x^{202}b^2 \le x_1^2b^2$）。$10^6$ は、この証明には要らない。
@@ -3184,19 +3123,56 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \end{itemize}
 \end{interpretation}
 
-\begin{interpretation}[書いていて分かったこと（この節）]\label{int:MI-notes2}
+\subsubsection{$f\,m^2\,b$ の誤差は、どこから来るか}\label{sec:MI-origins}
+
+解釈~\ref{int:MI-kinds} の (i) の三つと、入力の側の指数の和について、丸める前の量を、Lean の証明の中の式で見る。
+
+\begin{interpretation}[$f\,m^2\,b$ の大きさの誤差は、どこから来るか：三つは、どれも丸めではない]\label{int:MI-origins}\label{int:MI-m-lossside}
+本当に $f\,m^2\,b$ の型の誤差は、(a)(b)(d) の三つで、どれも、丸めではない。(c) は、丸めの作りものである。
+\begin{enumerate}[label=(\alph*),leftmargin=*,nosep]
+\item \textbf{比較作用素の分母（下界。本当の釣り合い）。}持ち上げ一本ごとの、比較作用素の大きさの上界 $f\,m\,b\,(\log b)^2$ の中身は、レベル $M$ の冪 $M^{2e}$ などで、指数は
+\[
+  e \;\approx\; 3m\cdot f\cdot(b + \cdots)
+\]
+（\lean{M_pow_denominatorExponent_sq_mul_le_exp}、\lean{firstFactorSize_sq_le_exp}。$f(b + \cdots)$ は箱の数の程度）。$\log M \approx 21\log b$ なので、丸める前の大きさは、$f\,m\,b\,\log b$ の定数倍。持ち上げが $m$ 本あるので、一次元あたり、$f\,m^2\,b\,\log b$ の定数倍。
+$e$ の中の $3m$（\lean{denominatorExponent}）は、\textbf{空間 $S$ の階数}である（添字が $\mathrm{Fin}\,2m \oplus \mathrm{Fin}\,m$）。符号 $(2m, m)$ の理由は、\ref{sec:match-params} の解釈「比較作用素と、空間 $S$」：負の $m$ 個は、詰め物をした $W_j$ の負の個数 $(m - j) + j = m$ に合わせることで強制され、$S$ の階数を $3m$ に取ると、正は $2m$（運ぶ形式の $\det$ の指数 $2m$ も、同じ数）。正の個数 $s_+ = 2m$ は、範囲（$s_+$ は偶数で、$s_+ \ge \max(2, m)$）の中から選んだ一つで、一般の $s_+$ での形は、手の計算である。\textbf{決め手は、「$S$ の階数を $3m$ にする」選択}で、その理由を述べた注釈は、見つからなかった。持ち上げ一本の体積の比に出る、$L$ 値の積 $\Gamma_j$ は、三つの交換の積である：一度目が $z \le m/2$、二度目（運ぶ形式）が $z \le m$、三度目が $z \le z_* = \tfrac{7m}{2} + \tfrac{k}{2}$。主な組 $k/2$ 個は、三度目の上の端 $z \in (\tfrac{7m}{2}, z_*]$ だけで、残りの $5m$ 個が、分岐した組である。$V''$ の階数の $9m + 1$ と、$W^\flat$ の $6m + 1$ も、同じ解釈にある。
+\item \textbf{素数 $p_N$ での指数（上界。本当の釣り合い）。}$p_N$ での損は $\mathrm{err}_{p_N} \le 2mfb$。レベル $p_N$ は、データの条件で
+\[
+  \log p_N \;\approx\; m\log\bar{w} + (m - 1)\log\frac{M\,\mathrm{rd}_E}{2\pi} - \tfrac{15}{2}\log b \;\approx\; 22\,m\log b
+\]
+と決められている（\lean{logLevelMin}。$\bar{w}$ は重さの幾何平均、$\mathrm{rd}_E$ は根判別式。$p_N \approx b^{22m}$）。だから $\mathrm{err}_{p_N}\log p_N \approx 44\,f\,m^2\,b\,\log b$。これが、入力の側の丸め、指数の和 $\sum_p\mathrm{err}_p\log p \le u$ の中に入っていて、主不等式の証明の中には見えない。$\mathrm{err}_{p_N}$ の定義（\lean{levelPrimeLoss}）、二つの項の大きさ（丸める前は $m\cdot\#\Phi_b\cdot b/2$ の程度で、\textbf{$m$ に比例することは、本当である}）は、解釈~\ref{int:MI-pNflow} の (2)。
+\item \textbf{主な組の、試験形式の乗数（下界。丸めの作りもの）。}上界 $\tfrac{fm}{k}\,b$ の、丸める前の式は
+\[
+  12f\log M + 2f\,n\log(2b + n) + 12\,C\,q_1^2,\qquad n = \lceil 6b/k\rceil
+\]
+（\texttt{sharpnessVacuumConjugateBound\_le}（印 \texttt{snap-20261204-1} で消えた。代わり：\lean{ThetaFunction.sharpnessVacuumConjugateBound_le_exp}、\lean{New.Data.hasSharpnessCouplings_of_degreeConditions}）。丸める前の数は、定義 \lean{sharpnessVacuumScale_spec_of_degreeConditions}（整数の因子 $M^{12f}\prod_\tau B_\tau^2$ と、真空の共役の上界の積）として、取り出されている）。主な項は $12fb\log(2b)/k$ で、$m$ を含まない。$\tfrac{fm}{k}b$ に丸めるのに、$12\log(2b) \lesssim m$ を使っている。組は、一本あたり $k/2$ 個で、ノルムの二乗で $2$ 倍（$\mathrm{main}$ の式では $k$ 本）、持ち上げは $m$ 本なので、一次元あたりの本当の大きさは、$f\,m\,b\,\log b$ の定数倍で、$m$ について一次である。
+\item \textbf{射影の分母（下界。本当の釣り合い）。}$r\,\mathcal{B}$ の $\mathcal{B} = u/(mk)$ は、良いひねりの、分母の和 $\sum_pd_p$ の上界として決めた数で、$m\cdot r\cdot\mathcal{B} = u\,r/k \le L$ となるように取ってある。和の丸める前の式（補題~\ref{lem:C-sums} の $\Pi$）の主な項は $4\cdot10^6\,f\,\tfrac{m}{k}\,b\log M$（$\log M \approx 21\log b$ なので、$f\,\tfrac{m}{k}\,b\log b$ の定数倍）。$r$ 倍して、$m$ 本ぶんで、$f\,m^2\,b\log b\cdot(r/k)$ の定数倍になる。つまり、これも、$f\,m^2\,b$ の大きさの誤差である。二つの項で、事情が違う。結晶的な項の $m/k$ は、本当の量から来る（「小さい跳びの数 $\times\,k \le r\,m$」。\lean{IsMainSummandWeights} の条件 \texttt{card\_small\_le}）。馴分岐の項の $m/k$ は、丸めである。和で主になるのは、結晶的な項なので、全体としては、$f\,m^2\,b\log b\cdot(r/k)$ の程度で、丸めではない。
+\end{enumerate}
+\textbf{共通の形。}三つとも、「一本あたりの費用が $m$ に比例し、それが $m$ 本」である。$m$ は、反復持ち上げの幾何（組の数 $m/2$、$W_j$ の負の個数、補助の空間の階数）を通して、一本の費用に入っている。
+ほかに、持ち上げの対の誤差の $\pm4f$ は、丸めである（オイラー積の評価の変数を $2$ に固定したため。$4f\cdot2^{2-k}$ まで下げられる）。
+\end{interpretation}
+
+\subsubsection{書いていて分かったこと}\label{sec:MI-reading}
+
+\noindent $m$ が $\sqrt{x}$ である理由は、\ref{sec:MI-m-deeper}（釣り合いは解釈~\ref{int:MI-m-balance}、得は \ref{int:MI-m-gainside}、\ref{int:MI-m-whyA}、損は \ref{int:MI-origins}、相対的な誤差の大きさは \ref{int:MI-m-unavoidable}）。$p_N$ と超過は、解釈~\ref{int:MI-pNflow}、\ref{int:MI-excess2}。
+
+\begin{interpretation}[書いていて分かったこと]\label{int:MI-notes}\label{int:MI-notes2}
 \begin{itemize}[leftmargin=*,nosep]
-\item \textbf{本当に $f\,m^2\,b$ の型の誤差は、三つ}（解釈~\ref{int:MI-m-lossside}）。$p_N$ での損は、主不等式の証明の中には見えず、入力の側の丸め（指数の和 $\le u$）の中に入っている。
-\item \textbf{丸めた数を見て、釣り合いを論じるのは危ない。}丸めた上界 $\tfrac{fm}{k}b$ は、予算に合うように $m$ を掛けた形になっていて、そこから「$m^2 \lesssim x$ が要る」と読むと、間違う。丸める前の式まで戻って、初めて分かる。
+\item \textbf{余裕は、$\log b$ ひとつ分。}誤差の合計は、一次元あたり $8L + 4I_0$ で、$u\log b$ の定数倍（$I_0$ の中の $\log(1 + 2b^2)$ も、$\log b$ の定数倍）。目標は $u(\log b)^2$。だから、最後の比べは、「$\log b$ が、ある定数より大きい」という条件にすぎない。
+\item \textbf{どの誤差が大きいかは、Lean の証明（丸めた形）には書かれていない。}どの誤差も、$u$ か $L$ 以下、という形に丸めてある。丸めは三段になっている：入力の中（$E_{\mathrm{comp}} \le u$ など、\ref{sec:MI-inputs} の五つ）、この証明の (4)、(5)（$L$ 以下にまとめる）、最後の (6)。手の計算は、解釈~\ref{int:MI-which}、\ref{int:MI-bignumbers} と、\ref{sec:MI-estimates} の表。
+\item \textbf{いちばん込み入っているのは、(4) の二行目である。}$E_{\mathrm{lift}}$ の四つの項（比較作用素の行列式の大きさ $3fmb(\log b)^2$、射影の分母 $r\,\mathcal{B}$、分岐した組の比 $10mx_1$、主な組の比 $k\,E_{\mathrm{pair}}$）が、どれも $k\log b\cdot\mathcal{B} = u\log b/m$ 以下であることを言う。$b$、$x_1$、$m$、$k$ の間の関係が、ここで使われる。
+\item \textbf{定数倍の損が二つある。}$n \ge d/2$ で割る所（$8L + 4I_0$ の $2$）と、最後の比べで、$I_0 \le 5\log(1 + 2b^2)\,u$ を $10\log(1 + 2b^2)\,u$ に緩める所（\texttt{h\_idx\_le}）。どちらも、余裕の中に収まっている。
 \item \textbf{丸めた形で、いちばん大きい誤差は、指数の項 $4I_0 \le 20\log(1 + 2b^2)\,u$}（$\approx 40L$。Lean の最後の比べでは、緩めて $40\log(1 + 2b^2)\,u$）。下界と上界の側の $8L$ より大きい。ただし、どちらも丸めた後の数なので、本当の大きさの順は、分からない。
-\item \textbf{自動の比べは、便利だが、理由を隠す。}Lean の証明は、「大きさを比べれば分かる」としか言わない。上の (i) のような、ちょうどの釣り合いと、(iii) のような、大きな余裕が、同じ一行で書かれている。丸めを外して、(i) の種類の不等式だけを、名前の付いた仮定として主張に出せば、データの選び方の理由が、主張から読める。
+\item \textbf{本当に $f\,m^2\,b$ の型の誤差は、三つ}（解釈~\ref{int:MI-origins}。$p_N$ での損が、入力の側の丸めの中に入っていることも、そこに）。
+\item \textbf{丸めた数を見て、釣り合いを論じるのは危ない。}丸めた上界 $\tfrac{fm}{k}b$ は、予算に合うように $m$ を掛けた形になっていて、そこから「$m^2 \lesssim x$ が要る」と読むと、間違う。丸める前の式まで戻って、初めて分かる。
+\item \textbf{データの大きさの条件の役目。}データの条件 $(\log b)^{100} \le x$、$x^{10^6} \le x_1$、$x_1^{10^6} \le b$ は、\ref{sec:MI-comparisons} の表の十二の不等式と、入力の中の不等式を、まとめて成り立たせるために置かれている。どの不等式が、どの条件を要るかは、Lean の証明には書かれていない（自動の比べ。\ref{sec:MI-exponents}）。手の計算は、解釈~\ref{int:MI-which}。
+\item \textbf{自動の比べは、便利だが、理由を隠す。}Lean の証明は、「大きさを比べれば分かる」としか言わない。解釈~\ref{int:MI-kinds} の (i) のような、ちょうどの釣り合いと、(iii) のような、大きな余裕が、同じ一行で書かれている。丸めを外して、(i) の種類の不等式だけを、名前の付いた仮定として主張に出せば、データの選び方の理由が、主張から読める。
 \end{itemize}
 \end{interpretation}
 
 \begin{interpretation}[Lean の側：データを、主不等式の組み立てだけに置く]
-方針（人が決めた。2026-12-02）：三つの定理は、データを取らず、要る仮定と、ずれの量を、主張に出す。データが現れるのは、この主不等式の組み立てだけにする。そうなれば、\ref{sec:MI-inputs} の五つの不等式と、\ref{sec:MI-scales} の表が、一か所に集まり、「データの大きさを、なぜ、こう選ぶか」の一覧になる。依頼は、候補 122（良いひねり）、123（ポアンカレ写像、定理 B、主不等式のフォルダ）、124（jet の評価）で出してある。上界と下界そのものから、データを外す依頼は、2026-12-03 に候補 146 として出してあり、印 \texttt{snap-20261204-1} の時点で、進行中である（積公式は、データを取らない格子の定理に分かれた。\ref{sec:MI-abstract-lean}）。
+方針（人が決めた。2026-12-02）：三つの定理は、データを取らず、要る仮定と、ずれの量を、主張に出す。データが現れるのは、この主不等式の組み立てだけにする。そうなれば、\ref{sec:MI-inputs} の五つの不等式と、\ref{sec:MI-comparisons} の表が、一か所に集まり、「データの大きさを、なぜ、こう選ぶか」の一覧になる。依頼は、候補 122（良いひねり）、123（ポアンカレ写像、定理 B、主不等式のフォルダ）、124（jet の評価）で出してある。上界と下界そのものから、データを外す依頼は、2026-12-03 に候補 146 として出してあり、印 \texttt{snap-20261204-1} の時点で、進行中である（積公式は、データを取らない格子の定理に分かれた。\ref{sec:MI-abstract-lean}）。
 \end{interpretation}
-
 
 \subsection{不等式の評価の全体図}\label{sec:MI-estimates}
 
@@ -3302,7 +3278,7 @@ $x^{99} + x^{202}b^2 \le 2x_1^2b^2$ & $x_1 \ge x^{101}$ \\
 \begin{interpretation}[分かったこと]\label{int:MI-estimates-notes}
 \begin{itemize}[leftmargin=*,nosep]
 \item \textbf{$\log b$ の冪の余裕は、最後の定理に効かない。}だから、Lean は、途中の評価を、$(\log b)^2$、$(\log b)^3$ で、ゆるく一律に抑えている。丸めを外しても、結論は強くならない。外す意味は、どこが本当の釣り合いかが、式から読めることにある。
-\item \textbf{本当の釣り合いは、$m$ の上限である。}$f\,m^2\,b$ の型の誤差が、三つ（A(b) の $p_N$ での損、体積の側の比較作用素、射影の分母。解釈~\ref{int:MI-m-lossside}）。A(a) の超過の残り（$32fa\log b$）は、$m$ によらない、$f\,a$ の型の誤差である（解釈~\ref{int:MI-m-balance} の (甲)）。
+\item \textbf{本当の釣り合いは、$m$ の上限である}（$f\,m^2\,b$ の型の三つは、解釈~\ref{int:MI-origins}。図の $\bigstar$ では、A(b) と $F$ の所）。A(a) の超過の残り（$32fa\log b$）は、$m$ によらない、$f\,a$ の型の誤差である（解釈~\ref{int:MI-m-balance} の (甲)）。
 \item \textbf{$p_N$ の大きさは、三つの所で効く}：A(a) の超過を打ち消す（下から）、ポアンカレ写像の源の次元の窓（両側から）、A(b) の損（$\log p_N \propto m$）。一つめと二つめは、因子一つぶん、ずれていて、その分が、A(a) の誤差の主な項になる。
 \item \textbf{ポアンカレ写像の精度（$b$ の負の冪）は、補助の形式の大きさ（$b^2$）のために要る。}$m \gtrsim \log b$ も、そこから来る。
 \end{itemize}
