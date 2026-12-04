@@ -391,7 +391,10 @@ def main():
     h = c.post(r.stdout)
     h = re.sub(r"<table", '<div class="tablewrap"><table', h).replace("</table>", "</table></div>")
     h = re.sub(r"<p>\s*</p>", "", h)
-    h = re.sub(r"<p>ZZNOTEBZZ (.*?) ZZNOTEEZZ</p>", r'<p class="note">\1</p>', h, flags=re.S)
+    h = re.sub(r"<p>ZZNOTEBZZ ((?:(?!</p>).)*?) ZZNOTEEZZ</p>", r'<p class="note">\1</p>', h, flags=re.S)
+    # 箱の中に箇条書きなどが在って、段落が分かれた場合：箱の全体を div で包む
+    h = h.replace("<p>ZZNOTEBZZ ", '<div class="note"><p>').replace(" ZZNOTEEZZ</p>", "</p></div>")
+    h = h.replace("<p>ZZNOTEEZZ</p>", "</div>").replace("ZZNOTEEZZ", "</div>").replace("ZZNOTEBZZ ", '<div class="note">')
 
     # ---- 見出しで分ける
     parts = re.split(r"(?=<h[12][ >])", h)
