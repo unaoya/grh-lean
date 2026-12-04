@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">1 主張と、話の軸</a></div>
 <h2 id="sec:MI-statement"><span class="secno" data-lv="1">1.1</span> 主張</h2>
 <p><span class="anchor"></span></p>
-<h3 id="zztok26zz-主不等式"><span class="secno" data-lv="2">1.1.1</span> 主不等式</h3>
+<h3 id="zztok39zz-主不等式"><span class="secno" data-lv="2">1.1.1</span> 主不等式</h3>
 <p><span class="anchor" id="sec:MI-thm"></span></p>
 <p><strong>Lean のファイル</strong>：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean"><span class="src">New/MainInequality/MainInequality.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Setting/Data.lean"><span class="src">New/Setting/Data.lean</span></a>。</p>
 <div class="env thm" data-num="1.1.1" id="thm:MI"><p class="env-head"><span class="env-name">定理 1.1.1</span><span class="env-title">（主不等式）</span></p>
@@ -19,14 +19,14 @@
 
 <ul>
 <li><p><span class="math inline">\(\mathrm{rem}\)</span> は、素数についての和 <span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> が、その期待値（平均の主項 <span class="math inline">\(s_{\mathrm{main}}\)</span>）から、どれだけずれているかの合計である（解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>）。主不等式は、そのずれが、上から抑えられる、と言う。これが、主不等式からリーマン予想までの文書の、入り口である。</p></li>
-<li><p>右辺 <span class="math inline">\(fa(\log b)^5 = u\,(\log b)^2\)</span> は、誤差の単位の、<span class="math inline">\((\log b)^2\)</span> 倍。下で見るように、証明の中の誤差の合計は、一次元あたり <span class="math inline">\(u\log b\)</span> の定数倍なので、最後に、<span class="math inline">\(\log b\)</span> ひとつ分の余裕がある。</p></li>
+<li><p>右辺 <span class="math inline">\(fa(\log b)^5 = u\,(\log b)^2\)</span> は、誤差の単位の、<span class="math inline">\((\log b)^2\)</span> 倍。<a class="ref" href="sec-MI-application.html#sec:MI-check">3.2.1</a> で見るように、証明の中の誤差の合計は、一次元あたり <span class="math inline">\(u\log b\)</span> の定数倍なので、最後に、<span class="math inline">\(\log b\)</span> ひとつ分の余裕がある。</p></li>
 </ul>
 </div>
 <div class="env ex" data-num="1.1.3" id="int:MI-outline"><p class="env-head"><span class="env-name">解釈 1.1.3</span><span class="env-title">（証明の概略）</span></p>
 
 <p class="note"><strong>確かさ。</strong>人（数学者）と書き手のやり取りで整理した、大まかな筋である。正確な主張は、それぞれの節にある。式は、誤差と定数を省いてある。</p>
 <ol class="ol-arabicparen">
-<li><p><strong>出発点は、下の側の、ベクトルの長さと体積の関係である。</strong>目標の空間 <span class="math inline">\(\mathcal{T}\)</span>（<span class="math inline">\(Y_0\)</span> の上の保型形式。<span class="math inline">\(d\)</span> 次元）を、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> で、定値の空間 <span class="math inline">\(Y_m\)</span> の上の形式に送る。送った先で、ベクトル <span class="math inline">\(\Theta_1y_1, \dots, \Theta_1y_n\)</span> の長さの積は、それらが張る平行体の体積以上である（アダマール）。体積は、<span class="math inline">\(\Theta_1\)</span> の体積と、<span class="math inline">\(y_i\)</span> たちの、整な格子に対する指数で決まる（解釈 <a class="ref" href="#int:MI-lattice">1.1.6</a>）。</p></li>
+<li><p><strong>出発点は、下の側の、ベクトルの長さと体積の関係である。</strong>目標の空間 <span class="math inline">\(\mathcal{T}\)</span>（<span class="math inline">\(Y_0\)</span> の上の保型形式。<span class="math inline">\(d\)</span> 次元）を、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> で、定値の空間 <span class="math inline">\(Y_m\)</span> の上の形式に送る。送った先で、ベクトル <span class="math inline">\(\Theta_1y_1, \dots, \Theta_1y_n\)</span> の長さの積は、それらが張る平行体の体積以上である（アダマール）。体積は、<span class="math inline">\(\Theta_1\)</span> の体積と、<span class="math inline">\(y_i\)</span> たちの、整な格子に対する指数で決まる（解釈 <a class="ref" href="#int:MI-lattice">1.1.9</a>）。</p></li>
 <li><p><strong><span class="math inline">\(\mathcal{T}\)</span> のベクトルを、ポアンカレ写像で来るものに取りたい。</strong>源の形式 <span class="math inline">\(\varphi\)</span>（<span class="math inline">\(X_0\)</span> の上。定値）から、ポアンカレ写像で作った <span class="math inline">\(y = s\mathfrak{p}\varphi \in \mathcal{T}\)</span> を使う。</p></li>
 <li><p><strong>全部は取れないが、ほとんどは取れる</strong>（定理 B）。一つの写像の像では、<span class="math inline">\(\mathcal{T}\)</span> は埋まらない。有限群の元 <span class="math inline">\(s\)</span> で平行移動した像を合わせると、<span class="math inline">\(\mathcal{T}\)</span> の <span class="math inline">\((1 - 4/b^2)\)</span> 倍以上の次元を張る。残りは、補助の形式で補う。</p></li>
 <li><p><strong>ポアンカレ写像で来るベクトルは、上回りで測れる</strong>（シーソー恒等式）。<span class="math inline">\(\Theta_1(s\mathfrak{p}\varphi)\)</span> は、<span class="math inline">\(\varphi\)</span> を上の列 <span class="math inline">\(X_0 \to \cdots \to X_m\)</span> で送って、<span class="math inline">\(Y_m\)</span> に制限したものに等しい。上の列は、定値の空間だけを通る。</p></li>
@@ -37,32 +37,14 @@
 <li><p>長い行の前半：超過。一つの素数 <span class="math inline">\(p_N\)</span> で打ち消す。</p></li>
 <li><p>長い行の後半：<span class="math inline">\(-m\cdot\mathrm{rem}\)</span>。素数の分布の、均等からのズレ（解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>）。知りたい量。</p></li>
 </ul></li>
-<li><p><strong>体積の下界に、同じ <span class="math inline">\(\mathrm{main}\)</span> が出る</strong>（体積の側。8 章）。<span class="math inline">\(\Theta_1\)</span> の体積を、<span class="math inline">\(L\)</span> 値に書き直し、もう一度 jet に戻して測ると、短い行と同じ形の量が、同じ本数だけ出る（解釈 <a class="ref" href="part-stage.html#int:MI-main-vs-smain">2.0.17</a>）。</p></li>
+<li><p><strong>体積の下界に、同じ <span class="math inline">\(\mathrm{main}\)</span> が出る</strong>（体積の側。<a class="ref" href="part-C.html#part:C">9</a>）。<span class="math inline">\(\Theta_1\)</span> の体積を、<span class="math inline">\(L\)</span> 値に書き直し、もう一度 jet に戻して測ると、短い行と同じ形の量が、同じ本数だけ出る（解釈 <a class="ref" href="part-stage.html#int:MI-main-vs-smain">2.0.17</a>）。</p></li>
 <li><p><strong>長さと体積の関係に入れると、<span class="math inline">\(\mathrm{main}\)</span> が消えて、ズレの評価が残る。</strong> <span class="math display">\[\underbrace{d\cdot\mathrm{main}}_{\text{体積の下界}} \;\lesssim\; \underbrace{n\bigl(\mathrm{main} - m\cdot\mathrm{rem}\bigr)}_{\text{長さの上界}} + (\text{誤差})\quad\Longrightarrow\quad m\cdot\mathrm{rem} \;\lesssim\; (\text{誤差}) .\]</span> これが主不等式である。<span class="math inline">\(m \approx \sqrt{x}\)</span> なので、ズレは、相対的に <span class="math inline">\(x^{-1/2}\)</span> の程度以下になる。</p></li>
 </ol>
 <p>二つの列があるのは、役目が分かれているからである：<strong>上の列では、ベクトルを測れる</strong>（定値。有限和、jet）が、体積は測れない。<strong>下の列では、体積を測れる</strong>（<span class="math inline">\(L\)</span> 値）が、ベクトルは直接には測れない。シーソー恒等式が、二つを、同じ格子の話にする。</p>
 </div>
-<div class="env ex" data-num="1.1.4" id="int:MI-allplaces"><p class="env-head"><span class="env-name">解釈 1.1.4</span><span class="env-title">（なぜ、無限素点と、すべての素数を、合わせて考えるか）</span></p>
+<div class="env ex" data-num="1.1.4" id="int:MI-productidea"><p class="env-head"><span class="env-name">解釈 1.1.4</span><span class="env-title">（積公式の使い方：ズレを評価するのではない。上界の和が、負になれない）</span></p>
 
-<p class="note"><strong>確かさ。</strong>人（数学者）の問いに、書き手が答えた説明である。数学として新しいことは、言っていない（積公式と、格子の点の議論）。</p>
-<p><strong>無限素点だけでは、何も言えない。</strong>示したいのは、「体積の下界 <span class="math inline">\(\lesssim\)</span> 長さの上界」である（解釈 <a class="ref" href="#int:MI-lattice">1.1.6</a>）。しかし、複素ベクトル空間と内積だけで考えると、ベクトルの長さも、体積も、スカラー倍で、いくらでも変えられる。ベクトル <span class="math inline">\(y_i\)</span> を、全部 <span class="math inline">\(1/1000\)</span> 倍すれば、長さは、いくらでも短くなる。「短いベクトルが、たくさんある」ことと、「体積が大きい」ことは、複素数の世界では、矛盾しない。</p>
-<p><strong>不等式になるのは、ベクトルが、格子の点だからである。</strong>格子の点は、勝手に <span class="math inline">\(1/1000\)</span> 倍できない。そして、「格子に入っている（整である）」とは、「すべての素数 <span class="math inline">\(p\)</span> で、<span class="math inline">\(p\)</span> 進の大きさが <span class="math inline">\(1\)</span> 以下」ということである。ベクトルを <span class="math inline">\(1/p\)</span> 倍すると、無限素点での長さは <span class="math inline">\(1/p\)</span> 倍に小さくなるが、<span class="math inline">\(p\)</span> 進の大きさは <span class="math inline">\(p\)</span> 倍に大きくなる。<strong>無限素点で得をすると、<span class="math inline">\(p\)</span> 進で、同じだけ損をする。</strong>この取り引きを、正確に言うのが、積公式である：<span class="math inline">\(0\)</span> でない有理数（代数的数でも、同じ形）<span class="math inline">\(H\)</span> について <span class="math display">\[\log|H|_\infty + \sum_p\log|H|_p \;=\; 0 .\]</span></p>
-<p><strong>証明での使い方。</strong>一つの数 <span class="math inline">\(W\)</span>（グラム行列式に、体積の逆数を掛けたもの。<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>）を、すべての素点で測る：無限素点では、ベクトルの長さ（定理 A(a)）と、体積の大きさ（体積の側）。素数 <span class="math inline">\(p\)</span> では、ベクトルの指数（定理 A(b)）と、体積が <span class="math inline">\(p\)</span> でどれだけ割れるか（良いひねり）。どの素点で何を測るかの表は、解釈 <a class="ref" href="sec-MI-product.html#int:MI-product">1.2.1</a>。<span class="math inline">\(W \ne 0\)</span> なので、全部の素点での対数の和は、<span class="math inline">\(0\)</span> 以上である。これが、不等式の源である。<strong>どれか一つの素点を測り残すと、そこで、いくらでも小さくできてしまうので、何も言えない。</strong>だから、全部を合わせる。</p>
-<p><strong>知りたい量は、<span class="math inline">\(p\)</span> 進の側に入っている。</strong>テータ関数の <span class="math inline">\(j\)</span> 階の微分（jet）で考える。</p>
-<ul>
-<li><p>無限素点での大きさ：<span class="math inline">\(j!\)</span> の程度（<span class="math inline">\(s_\infty\)</span>）。</p></li>
-<li><p>素数 <span class="math inline">\(p\)</span> での割り切れ方：<span class="math inline">\(j!\)</span> の中の、<span class="math inline">\(p\)</span> の冪（ルジャンドル）。<span class="math inline">\(p\)</span> について足すと、<span class="math inline">\(s_{\mathrm{fin}}\)</span>。</p></li>
-</ul>
-<p>ふつうの階乗なら、<span class="math inline">\(\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p\)</span> で、二つは、ちょうど釣り合う（積公式そのもの）。ここでは、割り切れ方の側に、類の条件と重さが付くので、釣り合いが、少しずれる。そのずれが、素数の分布のズレ <span class="math inline">\(\mathrm{rem}\)</span> である（解釈 <a class="ref" href="part-stage.html#int:MI-why">2.0.14</a>、<a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>）。</p>
-<ul>
-<li><p>無限素点だけ見ると、<span class="math inline">\(j!\)</span> という、素数と関係のない数しか出ない。</p></li>
-<li><p><span class="math inline">\(p\)</span> 進だけ見ると、<span class="math inline">\(p\)</span> ごとの割り切れ方しか出ず、足し合わせる理由が無い。</p></li>
-<li><p><strong>両方を、積公式で合わせて、初めて、素数についての和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が、大きさ <span class="math inline">\(s_\infty\)</span> と比べられる。</strong>知りたい量（素数の分布）は、<span class="math inline">\(p\)</span> 進の側に入っていて、それを取り出す相手が、無限素点の側の大きさである。</p></li>
-</ul>
-</div>
-<div class="env ex" data-num="1.1.5" id="int:MI-productidea"><p class="env-head"><span class="env-name">解釈 1.1.5</span><span class="env-title">（積公式の使い方：ズレを評価するのではない。上界の和が、負になれない）</span></p>
-
-<p class="note"><strong>確かさ。</strong>二つの Lean の定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L85"><code>ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>）の、主張と証明を読んだ。「鋭さが要る」「何が設計されているか」は、書き手の読み。</p>
+<p class="note"><strong>確かさ。</strong>Lean の証明を読んだ：二つの定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L85"><code>ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>）の主張と証明。推測（書き手の読み）：「鋭さが要る」「何が設計されているか」、勘定の表の行の割り振り（出どころ：質疑の整理、2026-12-04）。</p>
 <p><strong>問い。</strong>「積公式に出てくる量を、各素点で丸めると、等式は成り立たなくなる。そのズレを評価するのが、主なアイディアか」。<strong>答えは、少し違う。</strong>ズレ（上界と、本当の値の差）は、証明のどこでも、評価しない。</p>
 <p><strong>やっていること</strong>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/RationalProductFormula.lean#L85"><code>ProductFormula.nonneg_of_norm_le_of_sum_mul_log_le</code></a>）。</p>
 <ol class="ol-arabicparen">
@@ -77,7 +59,7 @@
 <li><p>✗「丸めた量では等式が成り立たないので、そのズレを評価する」。</p></li>
 <li><p>○「等式が成り立つ数について、各素点で上界を出す。等式があるので、上界の和は、負になれない」。</p></li>
 </ul>
-<p><strong>主不等式が、ここから出る理由。</strong>上界の和を計算すると、その中に <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> が残る： <span class="math display">\[\alpha + \sum_pe_p\log p \;=\; -\,n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})\qquad(\text{<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a> の現実の形。} n \text{ は、短いベクトルの本数}) .\]</span> これが <span class="math inline">\(0\)</span> 以上なので、<span class="math inline">\(n\,m\cdot\mathrm{rem} \le\)</span> 誤差の項（足し算は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>）。背理法で読むと：<span class="math inline">\(\mathrm{rem}\)</span> が大きいと、上界が良すぎて、<span class="math inline">\(W\)</span> の、全素点での大きさの積が <span class="math inline">\(1\)</span> より小さくなり、矛盾する（格子の絵は、解釈 <a class="ref" href="#int:MI-lattice">1.1.6</a>）。</p>
+<p><strong>主不等式が、ここから出る理由。</strong>上界の和を計算すると、その中に <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> が残る： <span class="math display">\[\alpha + \sum_pe_p\log p \;=\; -\,n\,m\cdot\mathrm{rem} \;+\; (\text{誤差の項})\qquad(\text{<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a> の現実の形。} n \text{ は、短いベクトルの本数}) .\]</span> これが <span class="math inline">\(0\)</span> 以上なので、<span class="math inline">\(n\,m\cdot\mathrm{rem} \le\)</span> 誤差の項（足し算は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a>）。背理法で読むと：<span class="math inline">\(\mathrm{rem}\)</span> が大きいと、上界が良すぎて、<span class="math inline">\(W\)</span> の、全素点での大きさの積が <span class="math inline">\(1\)</span> より小さくなり、矛盾する（格子の絵は、解釈 <a class="ref" href="#int:MI-lattice">1.1.9</a>）。</p>
 <p><strong><span class="math inline">\(\mathrm{rem}\)</span> は、無限素点と、有限素点の、どちらから来るか。</strong>どちらか一方からではない。Lean の式では、<span class="math inline">\(-m\cdot\mathrm{rem}\)</span> は、無限素点の上界（長さ <span class="math inline">\(\ell = \mathrm{main} - m\cdot\mathrm{rem} + 2G + \varepsilon\)</span>）の中に見えるが、これは、<span class="math inline">\(+2G\)</span> と組にして、書き直してあるからである（解釈 <a class="ref" href="#int:MI-ell">1.1.8</a>）：長さの定理が実際に測るのは、<span class="math inline">\(s_\infty\)</span> だけでできた、大きさの合計である。<span class="math inline">\(2G\)</span> を消して、各項を、本当の出どころに戻すと（持ち上げ <span class="math inline">\(m\)</span> 本ぶん。ノルムの二乗の単位。誤差を省く）</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -117,13 +99,24 @@
 </tbody>
 </table></div>
 </div>
-<p>短い行は、四つの上界（長さ、指数、体積の無限素点、体積の有限素点）の間で、全部消える。長い行は、体積の側に相手がいない。無限素点に大きさ、有限素点に割り切れ方が残り、その差が <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> になる：<span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> は、有限素点（指数の定理。解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>）から、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、無限素点（長さの定理の <span class="math inline">\(s_\infty(a)\)</span> を、<span class="math inline">\(p_N\)</span> で直したもの）から来て、<strong><span class="math inline">\(\mathrm{rem}\)</span> は、二つの側の、釣り合いのずれである。</strong>言い直すと：長い行の割り切れ方（有限素点）が、その大きさ（無限素点）が許すより、大きすぎると、積公式に反する。（表の行の割り振りは、解釈 <a class="ref" href="#int:MI-fourparts">1.1.7</a>、<a class="ref" href="#int:MI-ell">1.1.8</a>、<a class="ref" href="sec-MI-product.html#int:MI-product-lower">1.2.2</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a> を合わせた読みで、Lean の一つの補題として確かめたものではない。質問に答える役のチャットの整理による。2026-12-04。）</p>
+<p>短い行は、四つの上界（長さ、指数、体積の無限素点、体積の有限素点）の間で、全部消える。長い行は、体積の側に相手がいない。無限素点に大きさ、有限素点に割り切れ方が残り、その差が <span class="math inline">\(-m\cdot\mathrm{rem}\)</span> になる：<span class="math inline">\(s_{\mathrm{fin}}(a, \tau)\)</span> は、有限素点（指数の定理。解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>）から、<span class="math inline">\(s_{\mathrm{main}}\)</span> は、無限素点（長さの定理の <span class="math inline">\(s_\infty(a)\)</span> を、<span class="math inline">\(p_N\)</span> で直したもの）から来て、<strong><span class="math inline">\(\mathrm{rem}\)</span> は、二つの側の、釣り合いのずれである。</strong>言い直すと：長い行の割り切れ方（有限素点）が、その大きさ（無限素点）が許すより、大きすぎると、積公式に反する。（表の行の割り振りは、解釈 <a class="ref" href="#int:MI-fourparts">1.1.7</a>、<a class="ref" href="#int:MI-ell">1.1.8</a>、<a class="ref" href="sec-MI-product.html#int:MI-product-lower">1.2.2</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a> を合わせた読みで、Lean の一つの補題として確かめたものではない。）</p>
 <p><strong>「十分よく押さえる」とは、何か。</strong></p>
 <ul>
 <li><p><strong>精度を、別に証明する段は、無い。</strong>本当の値の和は、ちょうど <span class="math inline">\(0\)</span> なので、上界の取りこぼしの合計は、上界の和そのもの（<span class="math inline">\(= -n\,m\cdot\mathrm{rem} +\)</span> 誤差）に等しい。結論は、「取りこぼしの合計は、負になれない」と言っているだけで、どんな上界からでも出る。上界が粗ければ、出てくる不等式が弱くなるだけで、間違いにはならない。</p></li>
 <li><p><strong>精度に当たるのは、設計である</strong>：大きな項（<span class="math inline">\(\mathrm{main}\)</span>、利得 <span class="math inline">\(G\)</span>）が、素点をまたいで、ちょうど打ち消し、<span class="math inline">\(\mathrm{rem}\)</span> だけが残るように、作ってある。<span class="math inline">\(\mathrm{main}\)</span> は、長さの側に <span class="math inline">\(+n\,\mathrm{main}\)</span>、体積の側に <span class="math inline">\(-d\,\mathrm{main}\)</span> で入り、<strong>同じ <span class="math inline">\(\mathrm{main}\)</span> であること</strong>が要る。<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span> は、差 <span class="math inline">\(G - \hat{G}\)</span> だけが残る。</p></li>
 <li><p><strong>体積の側が示すのは、「<span class="math inline">\(F(1)\)</span> の上界の、主な項が、長さの上界と同じ <span class="math inline">\(\mathrm{main}\)</span> になる」ことである。</strong>積公式に乗せるのは、体積の<strong>逆数</strong> <span class="math inline">\(F\)</span> なので、ノルムの下界に当たる評価が要る。無限素点では、内積公式による、正確な値。<span class="math inline">\(p\)</span> 進では、jet の評価の鋭さ。jet の、上と下の評価の一致は、このために使う（<a class="ref" href="sec-C-flow.html#sec:C-flow">9.2</a> の「不等式の向き」、解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>）。</p></li>
-<li><p><strong><span class="math inline">\(\mathrm{rem}\)</span> そのものが、釣り合いのずれである。</strong>ふつうの階乗なら、無限素点での大きさと、素数での割り切れ方が、ちょうど釣り合う（解釈 <a class="ref" href="#int:MI-allplaces">1.1.4</a>）。ここでは、割り切れ方の上界に、類の条件と重さが付くので、<strong>上界どうし</strong>の釣り合いが、ずれる。そのずれが <span class="math inline">\(\mathrm{rem}\)</span> で、上界の和に残る。本当の値のずれではない。</p></li>
+<li><p><strong><span class="math inline">\(\mathrm{rem}\)</span> そのものが、釣り合いのずれである。</strong>ふつうの階乗なら、無限素点での大きさと、素数での割り切れ方が、ちょうど釣り合う（下の「階乗の絵」）。ここでは、割り切れ方の上界に、類の条件と重さが付くので、<strong>上界どうし</strong>の釣り合いが、ずれる。そのずれが <span class="math inline">\(\mathrm{rem}\)</span> で、上界の和に残る。本当の値のずれではない。</p></li>
+</ul>
+<p><strong>階乗の絵：大きさと割り切れ方は、同じ階乗を、二つの側から見たもの。</strong>大づかみの絵である（テイラー級数そのものは整でなく、階乗が、そのまま割り切れ方になるのではない。割り切れ方の正確な出方は、解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>：変数を取り替えて整にし、その費用を引く）。テータ関数の <span class="math inline">\(j\)</span> 階の微分（jet）で考える。</p>
+<ul>
+<li><p>無限素点での大きさ：<span class="math inline">\(j!\)</span> の程度（<span class="math inline">\(s_\infty(j) = \log j! + j\log(M/\Omega)\)</span>。主な項は階乗）。</p></li>
+<li><p>素数 <span class="math inline">\(p\)</span> での割り切れ方：<span class="math inline">\(j!\)</span> の中の、<span class="math inline">\(p\)</span> の指数は <span class="math inline">\(\sum_e\lfloor j/p^e\rfloor\)</span>（ルジャンドル）。<span class="math inline">\(p\)</span> について足すと、<span class="math inline">\(s_{\mathrm{fin}}\)</span>。</p></li>
+</ul>
+<p>ふつうの階乗なら、<span class="math inline">\(\log j! = \sum_p(j! \text{ の中の } p \text{ の指数})\log p\)</span> で、二つは、ちょうど釣り合う（積公式そのもの）。ここでは、割り切れ方の側に、類の条件と重さ（<span class="math inline">\((y/\nu - w(u(-\nu)\tau))_+\)</span>）が付くので、釣り合いがずれる。そのずれが、<span class="math inline">\(\mathrm{main}\)</span>、超過、<span class="math inline">\(\mathrm{rem}\)</span> である（解釈 <a class="ref" href="part-stage.html#int:MI-why">2.0.14</a>、<a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>）。</p>
+<ul>
+<li><p>無限素点だけ見ると、<span class="math inline">\(j!\)</span> という、素数と関係のない数しか出ない。</p></li>
+<li><p><span class="math inline">\(p\)</span> 進だけ見ると、<span class="math inline">\(p\)</span> ごとの割り切れ方しか出ず、足し合わせる理由が無い。</p></li>
+<li><p><strong>両方を、積公式で合わせて、初めて、素数についての和 <span class="math inline">\(s_{\mathrm{fin}}\)</span> が、大きさ <span class="math inline">\(s_\infty\)</span> と比べられる。</strong>知りたい量（素数の分布）は、<span class="math inline">\(p\)</span> 進の側に入っていて、それを取り出す相手が、無限素点の側の大きさである。</p></li>
 </ul>
 <p><strong>まとめ：何がアイディアで、何が設計か。</strong></p>
 <ul>
@@ -133,60 +126,108 @@
 <li><p>設計 3：残る項が <span class="math inline">\(m\)</span> 倍になり、誤差は <span class="math inline">\(m\)</span> 倍にならないように、持ち上げを <span class="math inline">\(m\)</span> 本つなぐ（<span class="math inline">\(1/m \approx x^{-1/2}\)</span> の節約）。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="1.1.6" id="int:MI-lattice"><p class="env-head"><span class="env-name">解釈 1.1.6</span><span class="env-title">（見通し：短いベクトルと、共体積の大きい格子）</span></p>
+<div class="env ex" data-num="1.1.5" id="int:MI-allplaces"><p class="env-head"><span class="env-name">解釈 1.1.5</span><span class="env-title">（なぜ、無限素点と、すべての素数を、合わせて考えるか）</span></p>
 
-<p class="note"><strong>確かさ。</strong>組み立ての節（<a class="ref" href="sec-MI-application.html#sec:MI-assembly">3.2.4</a>）と、積公式の節（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.2</a>、<a class="ref" href="sec-MI-application.html#sec:C-lattice">3.2.2</a>）を、格子の言葉でまとめた、書き手の絵である。「格子 <span class="math inline">\(\Lambda\)</span>」は、説明のためのもので、Lean には、この形の対象は無い（下の「絵からずれる所」の 1）。</p>
-<p>主不等式の証明は、数の幾何の形をしている：<strong>共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。</strong>舞台は、目標の空間 <span class="math inline">\(\mathcal{T}\)</span>（<span class="math inline">\(d\)</span> 次元）を、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> で送った先である。</p>
-<ul>
-<li><p><strong>格子 <span class="math inline">\(\Lambda\)</span></strong>：送った先の、整な形式の全体。</p></li>
-<li><p><strong><span class="math inline">\(\Lambda\)</span> の共体積は、大きい</strong>（下界。体積の側。8 章）：グラム行列式で測って、<span class="math inline">\(e^{d\cdot\mathrm{main}}\)</span> の程度以上。<span class="math inline">\(\Theta_1\)</span> の体積 <span class="math inline">\(\det(\Theta_1^*\Theta_1)\)</span> を、<span class="math inline">\(L\)</span> 値に書き直し、jet に戻して測る。</p></li>
-<li><p><strong>短いベクトルが、<span class="math inline">\(n \approx d\)</span> 本ある</strong>（上界。定理 A(a) と定理 B）：<span class="math inline">\(y_1, \dots, y_n \in \mathcal{T}\)</span> で、<span class="math inline">\(\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}\)</span>。</p></li>
-<li><p><strong>それらは、ほぼ <span class="math inline">\(\Lambda\)</span> に入っている</strong>（定理 A(b)）：ずれは、素数ごとの指数 <span class="math inline">\(e_p\)</span> で測る。</p></li>
-</ul>
-<p>すると、<span class="math inline">\(\Theta_1y_i\)</span> たちのグラム行列式について <span class="math display">\[\underbrace{\prod_pp^{-2e_p}}_{\text{指数の二乗}}\cdot\underbrace{e^{d\cdot\mathrm{main}}}_{\Lambda\text{ のグラム行列式}} \;\lesssim\; \det\bigl(\langle\Theta_1y_i, \Theta_1y_k\rangle\bigr) \;\le\; \prod_i\|\Theta_1y_i\|^2 \;\le\; e^{n\ell}\]</span> （右から二つ目の不等式が、アダマール）。対数を取ると <span class="math display">\[d\cdot\mathrm{main} \;\lesssim\; n\,\ell + 2\sum_pe_p\log p\]</span> で、これが、組み立ての段 (3)（格子の定理の中の、積公式の段）の式である。<span class="math inline">\(\ell\)</span> の中の <span class="math inline">\(\mathrm{main}\)</span> と、左辺の <span class="math inline">\(\mathrm{main}\)</span> が消え、<span class="math inline">\(\ell\)</span> の中の <span class="math inline">\(2G\)</span> と、指数の中の <span class="math inline">\(-2\hat{G}\)</span> が消えて、<span class="math inline">\(m\cdot\mathrm{rem} \lesssim (\text{誤差})\)</span> が残る（解釈 <a class="ref" href="#int:MI-fourparts">1.1.7</a>、<a class="ref" href="#int:MI-ell">1.1.8</a>）。</p>
+<p class="note"><strong>確かさ。</strong>書き手の説明（出どころ：人（数学者）の問い）。数学として新しいことは、言っていない（積公式と、格子の点の議論）。</p>
+<p><strong>無限素点だけでは、何も言えない。</strong>示したいのは、「体積の下界 <span class="math inline">\(\lesssim\)</span> 長さの上界」である（解釈 <a class="ref" href="#int:MI-lattice">1.1.9</a>）。しかし、複素ベクトル空間と内積だけで考えると、ベクトルの長さも、体積も、スカラー倍で、いくらでも変えられる。ベクトル <span class="math inline">\(y_i\)</span> を、全部 <span class="math inline">\(1/1000\)</span> 倍すれば、長さは、いくらでも短くなる。「短いベクトルが、たくさんある」ことと、「体積が大きい」ことは、複素数の世界では、矛盾しない。</p>
+<p><strong>不等式になるのは、ベクトルが、格子の点だからである。</strong>格子の点は、勝手に <span class="math inline">\(1/1000\)</span> 倍できない。そして、「格子に入っている（整である）」とは、「すべての素数 <span class="math inline">\(p\)</span> で、<span class="math inline">\(p\)</span> 進の大きさが <span class="math inline">\(1\)</span> 以下」ということである。ベクトルを <span class="math inline">\(1/p\)</span> 倍すると、無限素点での長さは <span class="math inline">\(1/p\)</span> 倍に小さくなるが、<span class="math inline">\(p\)</span> 進の大きさは <span class="math inline">\(p\)</span> 倍に大きくなる。<strong>無限素点で得をすると、<span class="math inline">\(p\)</span> 進で、同じだけ損をする。</strong>この取り引きを、正確に言うのが、積公式である：<span class="math inline">\(0\)</span> でない有理数（代数的数でも、同じ形）<span class="math inline">\(H\)</span> について <span class="math display">\[\log|H|_\infty + \sum_p\log|H|_p \;=\; 0 .\]</span></p>
+<p><strong>証明での使い方</strong>は、解釈 <a class="ref" href="#int:MI-productidea">1.1.4</a>（一つの数 <span class="math inline">\(W\)</span> の、各素点での上界の和は、負になれない）。どの素点で何を測るかは、解釈 <a class="ref" href="#int:MI-sixterms">1.1.6</a>、<a class="ref" href="sec-MI-product.html#int:MI-product">1.2.1</a>。<strong>どれか一つの素点を測り残すと、そこで、いくらでも小さくできてしまうので、何も言えない。</strong>だから、全部を合わせる。</p>
+<p><strong>知りたい量は、<span class="math inline">\(p\)</span> 進の側に入っている。</strong>無限素点だけ、<span class="math inline">\(p\)</span> 進だけでは、素数の和は取り出せない（解釈 <a class="ref" href="#int:MI-productidea">1.1.4</a> の「階乗の絵」）。</p>
+</div>
+<div class="env ex" data-num="1.1.6" id="int:MI-sixterms"><p class="env-head"><span class="env-name">解釈 1.1.6</span><span class="env-title">（六つの項：三つの因子 <span class="math inline">\(\times\)</span> 二種類の素点）</span></p>
+
+<p class="note"><strong>確かさ。</strong>出どころ：質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）。主張と注釈による：式は、<a class="ref" href="sec-MI-application.html#sec:MI-check">3.2.1</a>、<a class="ref" href="sec-MI-H2.html#sec:MI-H2">3.5</a>〜<a class="ref" href="sec-MI-H6.html#sec:MI-H6">3.9</a> と、格子の定理の主張から。Lean の証明を読んだ（質問役が）：三つの注意（芯の定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a> の証明）。</p>
+<p>話の軸（積公式の各項を、打ち消し合うように、上から評価する）を、表にすると、こうなる。<span class="math inline">\(W = F\cdot\det(\text{グラム行列})\)</span>（定義と、二通りの測り方は、解釈 <a class="ref" href="sec-MI-product.html#int:MI-product">1.2.1</a>）で、グラム行列は、短いベクトル <span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）の部分と、補うベクトル <span class="math inline">\(z\)</span>（<span class="math inline">\(n&#39; = d - n\)</span> 本）の部分からなる。対数を取って、<strong>三つの因子（<span class="math inline">\(y\)</span>、<span class="math inline">\(z\)</span>、<span class="math inline">\(F\)</span>）を、二種類の素点（無限、有限）で</strong>、評価する。</p>
 <div class="center">
-<div class="tablewrap"><table style="width:92%;">
+<div class="tablewrap"><table style="width:93%;">
 <colgroup>
-<col style="width: 46%" />
-<col style="width: 46%" />
+<col style="width: 13%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">格子の言葉</th>
-<th style="text-align: left;">組み立ての段（<a class="ref" href="sec-MI-application.html#sec:MI-assembly">3.2.4</a>）</th>
+<th style="text-align: left;">因子</th>
+<th style="text-align: left;">無限素点</th>
+<th style="text-align: left;">有限素点（<span class="math inline">\(p\)</span> について足したもの）</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">短いベクトルを <span class="math inline">\(n\)</span> 本選ぶ</td>
-<td style="text-align: left;">(1)。定理 B と定理 A(a)</td>
+<td style="text-align: left;"><span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）</td>
+<td style="text-align: left;"><span class="math inline">\(n\,\ell\)</span>、<span class="math inline">\(\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \varepsilon\)</span>。長さの定理（シーソーで上の列に移し、jet の行列の積の大きさ）と、張ること、アダマール</td>
+<td style="text-align: left;"><span class="math inline">\(2\sum_pe_p\log p \le 2(d\,I_0 - n\,\hat{G})\)</span>。指数の定理（同じ行列の、割り切れ方。正規形から <span class="math inline">\(s_{\mathrm{fin}}\)</span>）</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">アダマール：グラム行列式 <span class="math inline">\(\le\)</span> 長さの二乗の積</td>
-<td style="text-align: left;">(3)。格子の定理の中（長さを、共体積 <span class="math inline">\(\le n\,\ell\)</span> に直す）</td>
+<td style="text-align: left;"><span class="math inline">\(z\)</span>（<span class="math inline">\(n&#39;\)</span> 本）</td>
+<td style="text-align: left;"><span class="math inline">\(n&#39;\,b_{\mathrm{aux}}\)</span>、<span class="math inline">\(b_{\mathrm{aux}} = x^{99} + x^{202}b^2\)</span>。粗い長さ</td>
+<td style="text-align: left;"><span class="math inline">\(n&#39;\,b_\gamma\)</span>、<span class="math inline">\(b_\gamma = 2m^2t\,x_1\)</span>。共通の分母 <span class="math inline">\(\gamma\)</span> の費用</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">指数</td>
-<td style="text-align: left;">(2)。定理 A(b) を、素数について足す</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">格子の共体積の下界</td>
-<td style="text-align: left;">(3)。体積の側と良いひねりを、格子の定理に入れる</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span> と <span class="math inline">\(G\)</span> を消す</td>
-<td style="text-align: left;">(3)（格子の定理の中）。残る誤差を (4)〜(6) でまとめる</td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span>（体積の逆数）</td>
+<td style="text-align: left;"><span class="math inline">\(m\,d\bigl(3fmb(\log b)^2 + k\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fmb}{k} + 3x^{34})\bigr)\bigr)\)</span>。<span class="math inline">\(\psi = 1\)</span>：内積公式で <span class="math inline">\(-s_\infty\)</span>（短い行だけ）、比較作用素のノルム</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_pa_p\log p\)</span>。<span class="math inline">\(\xi_\iota\)</span>：jet の鋭さで <span class="math inline">\(+s_{\mathrm{fin}}\)</span>（短い行だけ。<span class="math inline">\(2k\,F(p)\log p\)</span>）、良いひねりの費用</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p><strong>実際の計算が、この絵からずれる所。</strong></p>
-<ol class="ol-arabicparen">
-<li><p><strong>大域的な格子 <span class="math inline">\(\Lambda\)</span> は、一つに決まっていない。</strong>「整」は、素点 <span class="math inline">\(\iota\)</span> ごとに決まり、良い評価が出るのは、<span class="math inline">\(\iota\)</span> ごとに選んだひねり <span class="math inline">\(\xi_\iota\)</span> で送った先である。だから、「<span class="math inline">\(\Lambda\)</span> の共体積」という一つの数は無い。代わりに、一つの数 <span class="math inline">\(W = F(1)\cdot\det(\text{グラム行列})\)</span> を、無限素点では、ひねらない形で、<span class="math inline">\(\iota\)</span> では、ひねった形で測り、積公式で合わせる（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.2</a>）。積公式が、「指数 <span class="math inline">\(\times\)</span> 共体積 <span class="math inline">\(=\)</span> 部分格子の共体積」の等式の代わりである。</p></li>
-<li><p><strong>ベクトルが、<span class="math inline">\(d\)</span> 本に足りない。</strong><span class="math inline">\(n \ge (1 - 4/b^2)\,d\)</span> 本しか取れないので、残りを、補助の形式で補う。費用が <span class="math inline">\((d - n)(b_{\mathrm{aux}} + b_\gamma)\)</span>。</p></li>
-<li><p><strong>共体積の下界は、直接は測れない。</strong><span class="math inline">\(\Theta_1\)</span> は、定値でない群を通るので、体積を <span class="math inline">\(L\)</span> 値に書き直し、もう一度 jet に戻して測る。8 章（<a class="ref" href="part-C.html#part:C">9</a>）の中身は、ほぼ、これである。</p></li>
-</ol>
-<p><strong>この形になった。</strong>以前の定理 C は、(1) の積公式と、(3) の体積の下界が、一つの定理に入っていた。印 <code>snap-20261204-1</code> で、体積の側（族 <span class="math inline">\(y_i\)</span> を取らない主張）と、格子の定理（積公式での組み立て）に分かれ、主不等式の証明が、上の順（短いベクトル、アダマール、指数、積公式、体積の下界）に、そのまま並ぶ（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract-lean">3.1.6</a>、解釈 <a class="ref" href="sec-F-what.html#int:MI-product-plan">9.1.2</a>）。上の式の定数（グラム行列式の正規化、<span class="math inline">\(\lesssim\)</span> の中身）は、絵のために合わせたもので、正確な式は、組み立ての節にある。</p>
+<p><span class="math inline">\(F\)</span> の二つは、合わせて、<span class="math inline">\(d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span> 以下。六つを足すと、積公式で <span class="math inline">\(0\)</span> 以上。消えるもの：<span class="math inline">\(\mathrm{main}\)</span>（<span class="math inline">\(y\)</span> の無限素点と、<span class="math inline">\(F\)</span>）、<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span>（<span class="math inline">\(y\)</span> の無限素点と、<span class="math inline">\(y\)</span> の有限素点。差 <span class="math inline">\(G - \hat{G} \le u + b\)</span> が残る）。移項して、<span class="math inline">\(n \ge d/2\)</span> で割ると、<span class="math inline">\(m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5\)</span>。</p>
+<p><strong>三つの注意。</strong></p>
+<ul>
+<li><p><strong><span class="math inline">\(F\)</span> と、グラム行列式への分け方は、素点ごとに違う。</strong>無限素点では <span class="math inline">\(W = F(1)\cdot\det\mathrm{Gram}(\Theta_1v)\)</span>、素点 <span class="math inline">\(\iota\)</span> では <span class="math inline">\(W = F(\xi_\iota)\cdot\det\mathrm{Gram}(\Theta_{\xi_\iota}v)\)</span>。積は同じ数だが、因子は違う（等式 <span class="math inline">\(F(\xi)\mathrm{vol}(\xi) = F(1)\mathrm{vol}(1)\)</span> がつなぐ）。</p></li>
+<li><p><strong><span class="math inline">\(y\)</span> と <span class="math inline">\(z\)</span> への分かれ方は、等式でなく、上界だけ。</strong>グラム行列式には、<span class="math inline">\(\langle y, z\rangle\)</span> の交差の項があり、二つの積にはならない。無限素点では、<span class="math inline">\(\det\mathrm{Gram}(y, z) \le (y \text{ の共体積})\cdot\prod\|z_i\|^2\)</span>。素点 <span class="math inline">\(\iota\)</span> では、<span class="math inline">\(z\)</span> の行が整（<span class="math inline">\(\gamma\)</span> 倍して）なので、<span class="math inline">\(y\)</span> の小行列式のノルムだけで抑える。上界の和だけが要るので、これで足りる。</p></li>
+<li><p><strong><span class="math inline">\(y\)</span> の、有限素点の分は、二つの埋め込みで測る。</strong><span class="math inline">\(\iota\)</span> と、<span class="math inline">\(\iota \circ\)</span>（複素共役）の両方の指数を掛けるので、<span class="math inline">\(p^{2e_p}\)</span>。結論の <span class="math inline">\(2\delta\)</span> の <span class="math inline">\(2\)</span> は、ここから来る。</p></li>
+</ul>
+<p><strong>長さの側（<span class="math inline">\(y\)</span>）と、体積の側（<span class="math inline">\(F\)</span>）は、どちらも、最後は jet に行く。違い：</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 38%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><span class="math inline">\(y\)</span> の側（長さ、指数）</th>
+<th style="text-align: left;"><span class="math inline">\(F\)</span> の側（体積）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">図形の行</td>
+<td style="text-align: left;">長い行（長さ <span class="math inline">\(a\)</span>。<span class="math inline">\(\Phi_a\)</span>）と、短い行（<span class="math inline">\(w(\tau)\)</span>。<span class="math inline">\(k\)</span> 本）</td>
+<td style="text-align: left;">素点ごとに一行（長さ <span class="math inline">\(c(\tau) - z\)</span>。<span class="math inline">\(w(\tau)\)</span> から <span class="math inline">\(x^{42}\)</span> 以内）。長い行は、無い</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">不等式の向き</td>
+<td style="text-align: left;">jet の上界（大きさは小さい、割り切れ方は大きい）</td>
+<td style="text-align: left;">ノルムの下界（<span class="math inline">\(F\)</span> は、体積の逆数）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">無限素点</td>
+<td style="text-align: left;">jet の行列の積の、大きさの上界</td>
+<td style="text-align: left;">内積公式で、等式。単調性で、<span class="math inline">\(w(\tau)\)</span> に下げる所だけ、不等式</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">有限素点</td>
+<td style="text-align: left;">正規形から、割り切れ方の下界</td>
+<td style="text-align: left;">同じ正規形を、逆向きに（鋭さ）。ある係数の付値が <span class="math inline">\(F(p)\)</span> 以下</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ひねり</td>
+<td style="text-align: left;">許される、すべてのひねりで、同じ評価</td>
+<td style="text-align: left;"><span class="math inline">\(\iota\)</span> ごとの、良いひねり <span class="math inline">\(\xi_\iota\)</span> で、評価</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">大きな補正</td>
+<td style="text-align: left;">長い行の超過を、<span class="math inline">\(p_N\)</span> で落とす</td>
+<td style="text-align: left;">行の長さと <span class="math inline">\(w(\tau)\)</span> のずれを、数 <span class="math inline">\(t\)</span> で吸収。無限素点で <span class="math inline">\(fmb/k\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>短い行が消えるのは、「同じ対象だから、自動的に」ではなく、主項が同じ、二つの別の不等式（上界と、鋭さ）を、示しているからである（解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>）。</p>
 </div>
 <div class="env ex" data-num="1.1.7" id="int:MI-fourparts"><p class="env-head"><span class="env-name">解釈 1.1.7</span><span class="env-title">（見通し：上の側の上界は、四つに分かれる）</span></p>
 
@@ -263,11 +304,66 @@
 </ul>
 <p>大きさ（無限素点）と割り切れ方（有限素点）は、別々の定理で測り、積公式（格子の定理の中）で、はじめて合わせる。<span class="math inline">\(\ell\)</span> の式に <span class="math inline">\(2G\)</span> が見えているのは、その合わせる相手を、あらかじめ名指ししてあるからである。係数が <span class="math inline">\(2\)</span> なのは、ノルムの二乗を測っているから（<span class="math inline">\(\mathrm{gain}_p\)</span> の定義の <span class="math inline">\(v_p\)</span> と、<span class="math inline">\(s_{\mathrm{fin}}\)</span> の <span class="math inline">\(\Lambda_K\)</span> の間で、ちょうど <span class="math inline">\(2\)</span> 倍になる。上の等式）。</p>
 </div>
-<div class="env ex" data-num="1.1.9" id="int:MI-feeling"><p class="env-head"><span class="env-name">解釈 1.1.9</span><span class="env-title">（主不等式の気持ち）</span></p>
-<p> 細かい定義の前に、主不等式が何をしているかを、言葉で書く。根拠は、<a class="ref" href="#sec:MI-rem">1.1.2</a> と、3 章（<a class="ref" href="part-design.html#part:design">5</a>）にある。</p>
+<div class="env ex" data-num="1.1.9" id="int:MI-lattice"><p class="env-head"><span class="env-name">解釈 1.1.9</span><span class="env-title">（見通し：短いベクトルと、共体積の大きい格子）</span></p>
+
+<p class="note"><strong>確かさ。</strong>組み立ての節（<a class="ref" href="sec-MI-application.html#sec:MI-assembly">3.2.4</a>）と、積公式の節（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.2</a>、<a class="ref" href="sec-MI-application.html#sec:C-lattice">3.2.2</a>）を、格子の言葉でまとめた、書き手の絵である。「格子 <span class="math inline">\(\Lambda\)</span>」は、説明のためのもので、Lean には、この形の対象は無い（下の「絵からずれる所」の 1）。</p>
+<p>主不等式の証明は、数の幾何の形をしている：<strong>共体積の大きい格子の中に、短いベクトルは、独立には、そう多く取れない。</strong>舞台は、目標の空間 <span class="math inline">\(\mathcal{T}\)</span>（<span class="math inline">\(d\)</span> 次元）を、下の反復持ち上げ <span class="math inline">\(\Theta_1\)</span> で送った先である。</p>
+<ul>
+<li><p><strong>格子 <span class="math inline">\(\Lambda\)</span></strong>：送った先の、整な形式の全体。</p></li>
+<li><p><strong><span class="math inline">\(\Lambda\)</span> の共体積は、大きい</strong>（下界。体積の側。<a class="ref" href="part-C.html#part:C">9</a>）：グラム行列式で測って、<span class="math inline">\(e^{d\cdot\mathrm{main}}\)</span> の程度以上。<span class="math inline">\(\Theta_1\)</span> の体積 <span class="math inline">\(\det(\Theta_1^*\Theta_1)\)</span> を、<span class="math inline">\(L\)</span> 値に書き直し、jet に戻して測る。</p></li>
+<li><p><strong>短いベクトルが、<span class="math inline">\(n \approx d\)</span> 本ある</strong>（上界。定理 A(a) と定理 B）：<span class="math inline">\(y_1, \dots, y_n \in \mathcal{T}\)</span> で、<span class="math inline">\(\|\Theta_1y_i\|_\sigma^2 \le e^{\ell}\)</span>。</p></li>
+<li><p><strong>それらは、ほぼ <span class="math inline">\(\Lambda\)</span> に入っている</strong>（定理 A(b)）：ずれは、素数ごとの指数 <span class="math inline">\(e_p\)</span> で測る。</p></li>
+</ul>
+<p>すると、<span class="math inline">\(\Theta_1y_i\)</span> たちのグラム行列式について <span class="math display">\[\underbrace{\prod_pp^{-2e_p}}_{\text{指数の二乗}}\cdot\underbrace{e^{d\cdot\mathrm{main}}}_{\Lambda\text{ のグラム行列式}} \;\lesssim\; \det\bigl(\langle\Theta_1y_i, \Theta_1y_k\rangle\bigr) \;\le\; \prod_i\|\Theta_1y_i\|^2 \;\le\; e^{n\ell}\]</span> （右から二つ目の不等式が、アダマール）。対数を取ると <span class="math display">\[d\cdot\mathrm{main} \;\lesssim\; n\,\ell + 2\sum_pe_p\log p\]</span> で、これが、組み立ての段 (3)（格子の定理の中の、積公式の段）の式である。<span class="math inline">\(\ell\)</span> の中の <span class="math inline">\(\mathrm{main}\)</span> と、左辺の <span class="math inline">\(\mathrm{main}\)</span> が消え、<span class="math inline">\(\ell\)</span> の中の <span class="math inline">\(2G\)</span> と、指数の中の <span class="math inline">\(-2\hat{G}\)</span> が消えて、<span class="math inline">\(m\cdot\mathrm{rem} \lesssim (\text{誤差})\)</span> が残る（解釈 <a class="ref" href="#int:MI-fourparts">1.1.7</a>、<a class="ref" href="#int:MI-ell">1.1.8</a>）。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">格子の言葉</th>
+<th style="text-align: left;">組み立ての段（<a class="ref" href="sec-MI-application.html#sec:MI-assembly">3.2.4</a>）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">短いベクトルを <span class="math inline">\(n\)</span> 本選ぶ</td>
+<td style="text-align: left;">(1)。定理 B と定理 A(a)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">アダマール：グラム行列式 <span class="math inline">\(\le\)</span> 長さの二乗の積</td>
+<td style="text-align: left;">(3)。格子の定理の中（長さを、共体積 <span class="math inline">\(\le n\,\ell\)</span> に直す）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">指数</td>
+<td style="text-align: left;">(2)。定理 A(b) を、素数について足す</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">格子の共体積の下界</td>
+<td style="text-align: left;">(3)。体積の側と良いひねりを、格子の定理に入れる</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathrm{main}\)</span> と <span class="math inline">\(G\)</span> を消す</td>
+<td style="text-align: left;">(3)（格子の定理の中）。残る誤差を (4)〜(6) でまとめる</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>実際の計算が、この絵からずれる所。</strong></p>
+<ol class="ol-arabicparen">
+<li><p><strong>大域的な格子 <span class="math inline">\(\Lambda\)</span> は、一つに決まっていない。</strong>「整」は、素点 <span class="math inline">\(\iota\)</span> ごとに決まり、良い評価が出るのは、<span class="math inline">\(\iota\)</span> ごとに選んだひねり <span class="math inline">\(\xi_\iota\)</span> で送った先である。だから、「<span class="math inline">\(\Lambda\)</span> の共体積」という一つの数は無い。代わりに、一つの数 <span class="math inline">\(W = F(1)\cdot\det(\text{グラム行列})\)</span> を、無限素点では、ひねらない形で、<span class="math inline">\(\iota\)</span> では、ひねった形で測り、積公式で合わせる（<a class="ref" href="sec-MI-product.html#sec:MI-product">1.2</a>）。積公式が、「指数 <span class="math inline">\(\times\)</span> 共体積 <span class="math inline">\(=\)</span> 部分格子の共体積」の等式の代わりである。</p></li>
+<li><p><strong>ベクトルが、<span class="math inline">\(d\)</span> 本に足りない。</strong><span class="math inline">\(n \ge (1 - 4/b^2)\,d\)</span> 本しか取れないので、残りを、補助の形式で補う。費用が <span class="math inline">\((d - n)(b_{\mathrm{aux}} + b_\gamma)\)</span>。</p></li>
+<li><p><strong>共体積の下界は、直接は測れない。</strong><span class="math inline">\(\Theta_1\)</span> は、定値でない群を通るので、体積を <span class="math inline">\(L\)</span> 値に書き直し、もう一度 jet に戻して測る。<a class="ref" href="part-C.html#part:C">9</a> の中身は、ほぼ、これである。</p></li>
+</ol>
+<p><strong>Lean の形。</strong>体積の側（族 <span class="math inline">\(y_i\)</span> を取らない主張）と、格子の定理（積公式での組み立て）が、別の定理になっていて、主不等式の証明が、上の順（短いベクトル、アダマール、指数、積公式、体積の下界）に、そのまま並ぶ（<a class="ref" href="sec-MI-abstract.html#sec:MI-abstract-lean">3.1.6</a>、解釈 <a class="ref" href="sec-F-what.html#int:MI-product-plan">9.1.2</a>）。上の式の定数（グラム行列式の正規化、<span class="math inline">\(\lesssim\)</span> の中身）は、絵のために合わせたもので、正確な式は、組み立ての節にある。</p>
+</div>
+<div class="env ex" data-num="1.1.10" id="int:MI-feeling"><p class="env-head"><span class="env-name">解釈 1.1.10</span><span class="env-title">（主不等式の気持ち）</span></p>
+<p> 細かい定義の前に、主不等式が何をしているかを、言葉で書く。根拠は、<a class="ref" href="#sec:MI-rem">1.1.2</a> と、<a class="ref" href="part-design.html#part:design">5</a> にある。</p>
 <ol class="ol-arabicparen">
 <li><p><strong>抑えたいのは <span class="math inline">\(\mathrm{rem}\)</span> である。</strong><span class="math inline">\(\mathrm{rem}\)</span> は、<span class="math inline">\(x\)</span> までの素数についての和の、期待値からのずれを、まとめたもの。</p></li>
-<li><p><strong>主不等式には、<span class="math inline">\(\mathrm{rem}\)</span> のほかに、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> がある。</strong>このうち <span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は、左辺には見えないが、<span class="math inline">\(\mathrm{rem}\)</span> の中に入っている（<span class="math inline">\(a\)</span> は全体に掛かる因子、<span class="math inline">\(f\)</span> は素点の個数、<span class="math inline">\(b\)</span> は <span class="math inline">\(a = xb\)</span> を通して）。だから、両辺で打ち消し合い、残るのは <span class="math inline">\(\log b\)</span> の冪だけである。<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は、証明が動くための、舞台の大きさにすぎない。</p>
+<li><p><strong>主不等式には、<span class="math inline">\(\mathrm{rem}\)</span> のほかに、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> がある。</strong><span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は、<span class="math inline">\(\mathrm{rem}\)</span> の中にも入っていて、両辺で打ち消し合い、残るのは <span class="math inline">\(\log b\)</span> の冪だけである（解釈 <a class="ref" href="#int:MI-four">1.1.14</a>）。<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span> は、証明が動くための、舞台の大きさにすぎない。</p>
 <p>四つの数は、どれも、証明に出てくる対象の、決まった性質である（丸めのための補助の数ではない）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:90%;">
@@ -308,7 +404,7 @@
 </table></div>
 </div>
 <p>評価したい点 <span class="math inline">\(x\)</span> は、対象の数としては、二つの重さの比 <span class="math inline">\(a/b\)</span> である。もう一つの切れ目 <span class="math inline">\(x_1\)</span> も、重さの比 <span class="math inline">\(a/(a/x_1)\)</span> として入る。</p></li>
-<li><p><strong><span class="math inline">\(m\)</span> だけが、<span class="math inline">\(\mathrm{rem}\)</span> と独立である</strong>（解釈 <a class="ref" href="#int:MI-four">1.1.13</a>）。主不等式は「<span class="math inline">\(m\)</span> 倍しても、まだ右辺以下」と言うので、<span class="math inline">\(m\)</span> を大きく取れるほど、<span class="math inline">\(\mathrm{rem}\)</span> の評価は強くなる。</p></li>
+<li><p><strong><span class="math inline">\(m\)</span> だけが、<span class="math inline">\(\mathrm{rem}\)</span> と独立である</strong>（解釈 <a class="ref" href="#int:MI-four">1.1.14</a>）。主不等式は「<span class="math inline">\(m\)</span> 倍しても、まだ右辺以下」と言うので、<span class="math inline">\(m\)</span> を大きく取れるほど、<span class="math inline">\(\mathrm{rem}\)</span> の評価は強くなる。</p></li>
 <li><p><strong>しかし、<span class="math inline">\(m\)</span> は、いくらでも大きくできるわけではない。</strong>持ち上げを繰り返すこと自体は、何回でもできる。制約は、誤差の側から来る：誤差には、<span class="math inline">\(m\)</span> によらない <span class="math inline">\(f\,a\)</span> の型と、<span class="math inline">\(f\,m^2\,b\)</span> の型があり、その釣り合いで、<span class="math inline">\(m \approx \sqrt{x} = \sqrt{a/b}\)</span> が、いちばんよい（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">5.2.6</a>）。</p></li>
 <li><p><strong>主不等式は、「<span class="math inline">\(m\)</span> が <span class="math inline">\(\sqrt{x}\)</span> の程度でも、成り立つ」と言っている。</strong>これで、<span class="math inline">\(\mathrm{rem}\)</span> の相対的な大きさが <span class="math inline">\(x^{-1/2}\)</span> の程度になり、後の議論（片側の評価から、零点が無いこと）に使える。</p></li>
 <li><p><strong>許容されるデータの条件は、そのためにある。</strong><span class="math inline">\(m \approx \sqrt{x}\)</span> という、ぎりぎりの設定で、定理 A・B・C の準備が、全部、整うように、ほかの数（<span class="math inline">\(r\)</span>、<span class="math inline">\(k\)</span>、<span class="math inline">\(t\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(x_1\)</span>、レベルの素数 <span class="math inline">\(M\)</span>、<span class="math inline">\(p_N\)</span>）の大きさを決めてある。</p></li>
@@ -316,27 +412,27 @@
 <li><p><strong>打ち消し合う量が、いくつもある。</strong>主な量 <span class="math inline">\(\mathrm{main}\)</span>（上界と下界の間）、利得（大きさと指数の間）、無限素点での超過（持ち上げ <span class="math inline">\(m\)</span> 本と、レベル <span class="math inline">\(p_N\)</span> の間）、そして <span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>（<span class="math inline">\(\mathrm{rem}\)</span> と右辺の間）。主不等式が成り立つのは、これらが、ちょうど打ち消すように、データを設定できるからである。<strong>打ち消しには、二種類ある。</strong>構造から、自動的に起きるもの（<span class="math inline">\(\mathrm{main}\)</span>、利得、<span class="math inline">\(f\)</span>・<span class="math inline">\(a\)</span>・<span class="math inline">\(b\)</span>）と、データの大きさを合わせて、起こすもの（無限素点での超過：<span class="math inline">\(\log p_N \approx m\log(\bar{w}M\,\mathrm{rd}_E/2\pi)\)</span> と、<span class="math inline">\(p_N\)</span> を選ぶ。解釈 <a class="ref" href="part-stage.html#int:MI-pNflow">2.0.22</a>）。後者の代償が、<span class="math inline">\(p_N\)</span> での損で、<span class="math inline">\(f\,m^2\,b\)</span> の型の誤差の一つになる。</p></li>
 </ol>
 </div>
-<h3 id="zztok105zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">1.1.2</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
+<h3 id="zztok131zz-mathrmrem-の中身と四つの数-mfab"><span class="secno" data-lv="2">1.1.2</span> <span class="math inline">\(\mathrm{rem}\)</span> の中身と、四つの数 <span class="math inline">\(m\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span></h3>
 <p><span class="anchor" id="sec:MI-rem"></span></p>
 <p><strong>Lean のファイル</strong>：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean</span></a>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean"><span class="src">New/OneSidedBound.lean</span></a>。</p>
-<p>主不等式が、何を、どう抑えたいのかを、はっきりさせる。<span class="math inline">\(\mathrm{rem}\)</span> が、素数の分布のズレとして、どういう量かは、量の定義の所の解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a> に書いた。主張は Lean の本文を読んだ。証明は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a> の本文だけ読んだ。</p>
-<div class="env def" data-num="1.1.10" id="def:MI-R"><p class="env-head"><span class="env-name">定義 1.1.10</span><span class="env-title">（素数の和の、剰余）</span></p>
+<p>主不等式が、何を、どう抑えたいのかを、はっきりさせる。<span class="math inline">\(\mathrm{rem}\)</span> が、素数の分布のズレとして、どういう量かは、量を定義する所（解釈 <a class="ref" href="part-stage.html#int:MI-excess">2.0.15</a>。<a class="ref" href="part-stage.html#part:stage">2</a>）で述べる。主張は Lean の本文を読んだ。証明は、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a> の本文だけ読んだ。</p>
+<div class="env def" data-num="1.1.11" id="def:MI-R"><p class="env-head"><span class="env-name">定義 1.1.11</span><span class="env-title">（素数の和の、剰余）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L77"><code>primeRemainder</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L69"><code>logDerivMean</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:77</span>、<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:69</span></p>
 <p><span class="math inline">\(q \ge 1\)</span>、<span class="math inline">\(y &gt; 0\)</span> について <span class="math display">\[R_q(y) \;=\; \sum_{n \le y}\lambda_q(n)\Bigl(\frac1n - \frac1y\Bigr) \;-\; \frac{\log y}{\varphi(q)} \;-\; c_q,\]</span> <span class="math inline">\(\lambda_q(n) = \Lambda(n)\bigl(1 - \chi_K(n)\bigr)\)</span>（<span class="math inline">\(n \equiv 1 \bmod q\)</span>）、<span class="math inline">\(\lambda_q(n) = 0\)</span>（それ以外）。<span class="math inline">\(c_q\)</span> は、<span class="math inline">\(R_q(y) \to 0\)</span>（<span class="math inline">\(y \to \infty\)</span>）となる定数。</p>
 </div>
-<div class="env thm" data-num="1.1.11" id="lem:MI-remeq"><p class="env-head"><span class="env-name">補題 1.1.11</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、剰余で書ける）</span></p>
+<div class="env thm" data-num="1.1.12" id="lem:MI-remeq"><p class="env-head"><span class="env-name">補題 1.1.12</span><span class="env-title">（<span class="math inline">\(\mathrm{rem}\)</span> は、剰余で書ける）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L188"><code>Data.totalRemainder_eq</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/PrimeSums/PrimeSumRemainder.lean#L176"><span class="src">New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:176</span></a></p>
 <p><span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> を、<span class="math inline">\(a\)</span> の素点、<span class="math inline">\(b\)</span> の素点の集合とすると <span class="math display">\[\mathrm{rem} \;=\; a\cdot\Bigl(\#\Phi_b\cdot\bigl(R_{q_0}(x) - R_{q_0}(x_1)\bigr) \;+\; \#\Phi_a\cdot R_1(x_1)\Bigr) .\]</span></p>
 </div>
-<div class="env thm" data-num="1.1.12" id="lem:MI-oneside"><p class="env-head"><span class="env-name">補題 1.1.12</span><span class="env-title">（主不等式から、片側の評価）</span></p>
+<div class="env thm" data-num="1.1.13" id="lem:MI-oneside"><p class="env-head"><span class="env-name">補題 1.1.13</span><span class="env-title">（主不等式から、片側の評価）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L33"><code>Data.primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L31"><span class="src">New/OneSidedBound.lean:31</span></a></p>
 <p><span class="math display">\[R_{q_0}(x) \;\le\; \frac{\varphi(q_0)\,(\log b)^6}{m} \;+\; \bigl|R_{q_0}(x_1)\bigr| \;+\; \log b\cdot\bigl|R_1(x_1)\bigr| .\]</span></p>
 </div>
-<p>証明：補題 <a class="ref" href="#lem:MI-remeq">1.1.11</a> を <span class="math inline">\(R_{q_0}(x)\)</span> について解き、<span class="math inline">\(\mathrm{rem} \le fa(\log b)^5/m\)</span>（定理 <a class="ref" href="#thm:MI">1.1.1</a>）を入れ、<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span> と <span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> を使う。</p>
-<div class="env ex" data-num="1.1.13" id="int:MI-four"><p class="env-head"><span class="env-name">解釈 1.1.13</span><span class="env-title">（どう評価が出ればよいか。四つの数は、どこに入るか）</span></p>
+<p>証明：補題 <a class="ref" href="#lem:MI-remeq">1.1.12</a> を <span class="math inline">\(R_{q_0}(x)\)</span> について解き、<span class="math inline">\(\mathrm{rem} \le fa(\log b)^5/m\)</span>（定理 <a class="ref" href="#thm:MI">1.1.1</a>）を入れ、<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span> と <span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span> を使う。</p>
+<div class="env ex" data-num="1.1.14" id="int:MI-four"><p class="env-head"><span class="env-name">解釈 1.1.14</span><span class="env-title">（どう評価が出ればよいか。四つの数は、どこに入るか）</span></p>
 
 <ul>
 <li><p><strong>欲しいもの</strong>は、<span class="math inline">\(R_{q_0}(x) \le x^{-1/2 + \varepsilon}\)</span>（大きい <span class="math inline">\(x\)</span> で。上からだけ）。これがあれば、片側の判定法で、<span class="math inline">\(\mathrm{Re}\,s &gt; \tfrac12\)</span> に零点が無いことが出る（主不等式からリーマン予想までの文書）。<span class="math inline">\(R_q\)</span> は <span class="math inline">\(1/n\)</span> の重みの和なので、<span class="math inline">\(x^{-1/2}\)</span> は、ふつうの素数の和の誤差で言えば <span class="math inline">\(\sqrt{x}\)</span> に当たる。</p></li>
@@ -344,8 +440,8 @@
 <li><p><strong><span class="math inline">\(a = xb\)</span></strong>：<span class="math inline">\(\mathrm{rem}\)</span> 全体に掛かる因子。主不等式の右辺にも <span class="math inline">\(a\)</span> があるので、<strong>消える</strong>。</p></li>
 <li><p><strong><span class="math inline">\(f\)</span></strong>：<span class="math inline">\(\mathrm{rem}\)</span> には、素点の個数 <span class="math inline">\(\#\Phi_b\)</span>、<span class="math inline">\(\#\Phi_a\)</span> として入る（<span class="math inline">\(f = \varphi(q_0)\,\#\Phi_a\)</span>、<span class="math inline">\(\#\Phi_a \le \#\Phi_b\log b\)</span>）。右辺の <span class="math inline">\(f\)</span> と、<strong><span class="math inline">\(\log b\)</span> ひとつを除いて消える</strong>。<span class="math inline">\(f\)</span> を大きくしても、不等式は緩くならない：<span class="math inline">\(\mathrm{rem}\)</span> も、同じ割合で大きくなる。</p></li>
 <li><p><strong><span class="math inline">\(b\)</span></strong>：<span class="math inline">\(R\)</span> の引数には入らない。<span class="math inline">\(a = xb\)</span> を通して因子として入り（消える）、残るのは <span class="math inline">\(\log b\)</span> の冪だけ。データは <span class="math inline">\(\log b \le 2x^{\varepsilon}\)</span> で取れる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L75"><code>eventually_exists_data_scales</code></a>）ので、<span class="math inline">\((\log b)^6 \le 64x^{6\varepsilon}\)</span>。逆に言えば、<span class="math inline">\(b\)</span> は <span class="math inline">\(\exp(x^{\varepsilon})\)</span> まで大きく取れる、ほぼ自由な数である。<a class="ref" href="sec-MI-scales.html#sec:MI-kinds">5.3.4</a> の (iii)（<span class="math inline">\(b \ge x^{93}\)</span>、<span class="math inline">\(b \ge 9x_1^2\)</span> など）に大きな余裕があるのは、このため。</p></li>
-<li><p><strong><span class="math inline">\(m\)</span></strong>：<strong><span class="math inline">\(\mathrm{rem}\)</span> には、入っていない。</strong><span class="math inline">\(m\)</span> は、証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。<span class="math inline">\(m\)</span> を大きく取れるほど、同じ <span class="math inline">\(\mathrm{rem}\)</span> について、強い評価になる。<span class="math inline">\(m \ge \sqrt{x}\)</span> なら、補題 <a class="ref" href="#lem:MI-oneside">1.1.12</a> の第一項は <span class="math inline">\(x^{-1/2 + 6\varepsilon}\)</span> の定数倍。</p></li>
-<li><p><strong><span class="math inline">\(x_1\)</span></strong>：補助の、もっと大きい切れ目。<span class="math inline">\(R_{q_0}(x_1)\)</span>、<span class="math inline">\(R_1(x_1)\)</span> は、素数定理で小さい（<span class="math inline">\(x^{-2}\)</span> 以下。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L97"><code>eventually_abs_primeRemainder_exp_le</code></a>）。要る大きさの、書き手の見立ては、解釈 <a class="ref" href="part-stage.html#int:MI-parameters">2.0.3</a> の終わり。</p></li>
+<li><p><strong><span class="math inline">\(m\)</span></strong>：<strong><span class="math inline">\(\mathrm{rem}\)</span> には、入っていない。</strong><span class="math inline">\(m\)</span> は、証明の側の数（持ち上げの本数）で、主不等式の左辺に、掛ける数として現れるだけである。<span class="math inline">\(m\)</span> を大きく取れるほど、同じ <span class="math inline">\(\mathrm{rem}\)</span> について、強い評価になる。<span class="math inline">\(m \ge \sqrt{x}\)</span> なら、補題 <a class="ref" href="#lem:MI-oneside">1.1.13</a> の第一項は <span class="math inline">\(x^{-1/2 + 6\varepsilon}\)</span> の定数倍。</p></li>
+<li><p><strong><span class="math inline">\(x_1\)</span></strong>：補助の、もっと大きい切れ目。<span class="math inline">\(R_{q_0}(x_1)\)</span>、<span class="math inline">\(R_1(x_1)\)</span> は、素数定理で小さい（<span class="math inline">\(x^{-2}\)</span> 以下。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L97"><code>eventually_abs_primeRemainder_exp_le</code></a>）。要る大きさの、書き手の見立ては、解釈 <a class="ref" href="sec-MI-scales.html#int:MI-bignumbers">5.3.2</a>。</p></li>
 <li><p><strong>まとめ。</strong><span class="math inline">\(a\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(b\)</span> は、両辺で打ち消し合う、舞台の大きさである（証明が動くために、大きく取る）。評価の強さを決めるのは、<span class="math inline">\(m\)</span> だけ。だから、問題は、「<span class="math inline">\(m\)</span> を、<span class="math inline">\(x\)</span> に対して、どこまで大きく取れるか」になる。答えが <span class="math inline">\(m \approx \sqrt{x}\)</span>（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-balance">5.2.6</a>）。</p></li>
 </ul>
 </div>

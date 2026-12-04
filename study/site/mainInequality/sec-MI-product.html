@@ -7,7 +7,7 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-assembly.html">1 主張と、話の軸</a></div>
 <h2 id="sec:MI-product"><span class="secno" data-lv="1">1.2</span> 積公式：一つの数 <span class="math inline">\(W\)</span> を、二通りに測る</h2>
 <p><span class="anchor"></span></p>
-<p>主不等式は、積公式から出る。上界の二つの定理（A(a)、A(b)）と、体積の下界、良いひねりが、どこで出会うかも、ここで決まる。考え方は、解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">1.1.5</a>（上界の和は、負になれない）、抽象的な形は <a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>、Lean の部品は <a class="ref" href="sec-MI-application.html#sec:C-lattice">3.2.2</a> にある。ここでは、仕組みを、具体的な対象で、まとめる。</p>
+<p>主不等式は、積公式から出る。上界の二つの定理（A(a)、A(b)）と、体積の下界、良いひねりが、どこで出会うかも、ここで決まる。考え方は、解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">1.1.4</a>（上界の和は、負になれない）、抽象的な形は <a class="ref" href="sec-MI-abstract.html#sec:MI-abstract">3.1</a>、Lean の部品は <a class="ref" href="sec-MI-application.html#sec:C-lattice">3.2.2</a> にある。ここでは、仕組みを、具体的な対象で、まとめる。</p>
 <p><strong>Lean のファイル</strong>：<span class="src">NumberTheory/ProductFormula/RationalProductFormula.lean</span>、<span class="src">NumberTheory/ProductFormula/ProductFormula.lean</span>、<span class="src">NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean</span>、<span class="src">NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean</span>、<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean"><span class="src">New/MainInequality/Application/VolumeProductFormula.lean</span></a>。</p>
 <p><strong>積公式の補題</strong><span class="anchor" id="lem:MI-product"></span>は、補題 <a class="ref" href="sec-MI-application.html#lem:C-rational">3.2.3</a>（<a class="ref" href="sec-MI-application.html#sec:C-lattice">3.2.2</a>）である：<span class="math inline">\(0\)</span> でない代数的数は、すべての素点で、同時に小さくは、なれない。<span class="math inline">\(\mathbb{Q}\)</span> へのノルムを取って、有理数の積公式に帰着する。</p>
 <div class="env ex" data-num="1.2.1" id="int:MI-product"><p class="env-head"><span class="env-name">解釈 1.2.1</span><span class="env-title">（<span class="math inline">\(W\)</span> と、二通りの測り方）</span></p>
@@ -53,12 +53,7 @@
 <p>素点 <span class="math inline">\(\iota\)</span> での <span class="math inline">\(W\)</span> の指数を <span class="math inline">\(\beta_p\)</span> と書くと（<span class="math inline">\(|\iota(W)|_p \le p^{\beta_p}\)</span>）、足し算である（補題 <a class="ref" href="sec-MI-application.html#lem:C-product">3.2.2</a>）： <span class="math display">\[\beta_p\log p \;=\; 2\,e_p\log p \;+\; n&#39;\cdot\mathrm{aux}_p \;+\; \mathrm{chain}_p .\]</span></p>
 </div>
 <div class="env ex" data-num="1.2.2" id="int:MI-product-lower"><p class="env-head"><span class="env-name">解釈 1.2.2</span><span class="env-title">（下界の出方）</span></p>
-<p> 積公式に入れると、<span class="math inline">\(0 \le\)</span>（無限素点での上界）<span class="math inline">\(+\)</span>（有限素点での上界の和）。<span class="math inline">\(F\)</span> の分は、無限素点と、すべての素数を合わせると、主な量になる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L52"><code>New.Data.chainReciprocalLogBound_add_sum_le</code></a>。当てはめの証明の中で使う。<a class="ref" href="sec-MI-H2.html#sec:MI-H2">3.5</a>）： <span class="math display">\[\bigl(F(1)\text{ の無限素点での指数}\bigr) + \sum_{p \in U}\mathrm{chain}_p \;\le\; d\,\bigl(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main}\bigr) .\]</span> 残りを足すと、<span class="math inline">\(0 \le c + n&#39;\,b_{\mathrm{aux}} + 2\delta + n&#39;\,b_\gamma + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span>。移項したものが、以前の定理 C の結論で、今は、格子の定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.mul_remainder_le_of_short_family</code></a>）と、その当てはめ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L42"><code>New.Data.mul_totalRemainder_le_of_short_target_family</code></a>）の中身である。</p>
-<ul>
-<li><p><strong><span class="math inline">\(F\)</span> は、持ち上げの像の体積の、逆数に当たる数である。</strong>上の不等式は、「持ち上げの像は、全部の素点を合わせると、<span class="math inline">\(\mathrm{main}\)</span> ぶん、大きい」と言っている。<span class="math inline">\(\mathrm{main}\)</span> の中の、無限素点での項（<span class="math inline">\(s_\infty\)</span>）は <span class="math inline">\(F(1)\)</span> の大きさから、素数の和（<span class="math inline">\(s_{\mathrm{fin}}\)</span>）は、非分裂の小さい素数での <span class="math inline">\(\mathrm{chain}_p\)</span> の中の <span class="math inline">\(2k\,F(p)\log p\)</span> から、出る。</p></li>
-<li><p>一方、定理 A は、「族 <span class="math inline">\(y\)</span> の像は、無限素点で小さく（<span class="math inline">\(c\)</span>）、有限素点で、よく割り切れる（<span class="math inline">\(\delta\)</span>）」と言っている。</p></li>
-<li><p>両立するには、<span class="math inline">\(c + 2\delta\)</span> が、<span class="math inline">\(d\cdot\mathrm{main}\)</span> に、誤差の分まで近くなければならない。これが下界で、<span class="math inline">\(c\)</span> と <span class="math inline">\(\delta\)</span> に定理 A の値を入れると、<span class="math inline">\(\mathrm{main}\)</span> が消えて、主不等式になる。</p></li>
-</ul>
+<p> <span class="math inline">\(F\)</span> の分は、無限素点と、すべての素数を合わせると、<span class="math inline">\(d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span> 以下になる（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/ChainVolumeBounds.lean#L52"><code>New.Data.chainReciprocalLogBound_add_sum_le</code></a>。式は <a class="ref" href="sec-MI-H2.html#sec:MI-H2">3.5</a>）。つまり、持ち上げの像は、全部の素点を合わせると、<span class="math inline">\(\mathrm{main}\)</span> ぶん、大きい（<span class="math inline">\(F\)</span> は、体積の逆数に当たる数。解釈 <a class="ref" href="sec-F-what.html#int:MI-F-what">9.1.1</a>）。<span class="math inline">\(\mathrm{main}\)</span> の中の <span class="math inline">\(s_\infty\)</span> は <span class="math inline">\(F(1)\)</span> の大きさから、<span class="math inline">\(s_{\mathrm{fin}}\)</span> は、非分裂の小さい素数での <span class="math inline">\(\mathrm{chain}_p\)</span> の中の <span class="math inline">\(2k\,F(p)\log p\)</span> から出る。残りの項（族 <span class="math inline">\(y\)</span> の共体積 <span class="math inline">\(c\)</span> と指数の和 <span class="math inline">\(\delta\)</span>、補うベクトル）を足すと、<span class="math inline">\(0 \le c + n&#39;\,b_{\mathrm{aux}} + 2\delta + n&#39;\,b_\gamma + d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span> で、これが、格子の定理（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/ShortFamilyBound.lean#L23"><code>ProductFormula.TwistedLattice.mul_remainder_le_of_short_family</code></a>）と、その当てはめ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/Application/VolumeProductFormula.lean#L42"><code>New.Data.mul_totalRemainder_le_of_short_target_family</code></a>）の中身である。<span class="math inline">\(c\)</span> と <span class="math inline">\(\delta\)</span> に定理 A の値を入れると、<span class="math inline">\(\mathrm{main}\)</span> が消えて、主不等式になる（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">1.1.4</a>、<a class="ref" href="sec-MI-statement.html#int:MI-sixterms">1.1.6</a>）。</p>
 </div>
 <div class="env ex" data-num="1.2.3" id="int:MI-product-why"><p class="env-head"><span class="env-name">解釈 1.2.3</span><span class="env-title">（なぜ、一つの数にするか。なぜ、費用が分かれるか）</span></p>
 
@@ -69,101 +64,6 @@
 <li><p><strong>特別な素数は、二つの側で、ほとんど重ならない。</strong><span class="math inline">\(p_N\)</span> は、上界の側で損が大きく、ひねりの側では、ほぼ何もない。<span class="math inline">\(p_0\)</span>、<span class="math inline">\(p_1\)</span> は、上界の側では何もなく（分解していて、<span class="math inline">\(x_1\)</span> より大きい）、ひねりの側で、馴分岐の型の損を払う。</p></li>
 <li><p><strong>二つの側をつなぐのは</strong>、「<span class="math inline">\(p\)</span> で許される」という条件（ひねりの導手が、<span class="math inline">\(p\)</span> とも、<span class="math inline">\(MN\)</span> とも素）と、非分裂の小さい素数での、素数の和の項（上界の側の <span class="math inline">\(\mathrm{gain}_p\)</span> と、下界の側の <span class="math inline">\(2k\,F(p)\log p\)</span> が、対になる）の二つである。どちらも、ひねりへの要求ではない。</p></li>
 </ul>
-</div>
-<div class="env ex" data-num="1.2.4" id="int:MI-sixterms"><p class="env-head"><span class="env-name">解釈 1.2.4</span><span class="env-title">（六つの項：三つの因子 <span class="math inline">\(\times\)</span> 二種類の素点）</span></p>
-
-<p class="note"><strong>確かさ。</strong>質問に答える役のチャットが、利用者との質疑で整理したもの（2026-12-04。Claude Docs の文書「解説の執筆への伝言」）による。式は、<a class="ref" href="sec-MI-application.html#sec:MI-check">3.2.1</a>、<a class="ref" href="sec-MI-H2.html#sec:MI-H2">3.5</a>〜<a class="ref" href="sec-MI-H6.html#sec:MI-H6">3.9</a> と、格子の定理の主張から。三つの注意は、芯の定理 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ProductFormula/TwistedLattice/NormalizedGramProductFormula.lean#L27"><code>ProductFormula.TwistedLattice.neg_le_covolume_add_index_of_product_formula</code></a> の証明を、質問役が読んだもの。</p>
-<p>話の軸（積公式の各項を、打ち消し合うように、上から評価する）を、表にすると、こうなる。<span class="math inline">\(W = F\cdot\det(\text{グラム行列})\)</span> で、グラム行列は、短いベクトル <span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）の部分と、補うベクトル <span class="math inline">\(z\)</span>（<span class="math inline">\(n&#39; = d - n\)</span> 本）の部分からなる。対数を取って、<strong>三つの因子（<span class="math inline">\(y\)</span>、<span class="math inline">\(z\)</span>、<span class="math inline">\(F\)</span>）を、二種類の素点（無限、有限）で</strong>、評価する。</p>
-<div class="center">
-<div class="tablewrap"><table style="width:93%;">
-<colgroup>
-<col style="width: 13%" />
-<col style="width: 40%" />
-<col style="width: 40%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">因子</th>
-<th style="text-align: left;">無限素点</th>
-<th style="text-align: left;">有限素点（<span class="math inline">\(p\)</span> について足したもの）</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(y\)</span>（<span class="math inline">\(n\)</span> 本）</td>
-<td style="text-align: left;"><span class="math inline">\(n\,\ell\)</span>、<span class="math inline">\(\ell = \mathrm{main} - m\,\mathrm{rem} + 2G + \varepsilon\)</span>。長さの定理（シーソーで上の列に移し、jet の行列の積の大きさ）と、張ること、アダマール</td>
-<td style="text-align: left;"><span class="math inline">\(2\sum_pe_p\log p \le 2(d\,I_0 - n\,\hat{G})\)</span>。指数の定理（同じ行列の、割り切れ方。正規形から <span class="math inline">\(s_{\mathrm{fin}}\)</span>）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(z\)</span>（<span class="math inline">\(n&#39;\)</span> 本）</td>
-<td style="text-align: left;"><span class="math inline">\(n&#39;\,b_{\mathrm{aux}}\)</span>、<span class="math inline">\(b_{\mathrm{aux}} = x^{99} + x^{202}b^2\)</span>。粗い長さ</td>
-<td style="text-align: left;"><span class="math inline">\(n&#39;\,b_\gamma\)</span>、<span class="math inline">\(b_\gamma = 2m^2t\,x_1\)</span>。共通の分母 <span class="math inline">\(\gamma\)</span> の費用</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(F\)</span>（体積の逆数）</td>
-<td style="text-align: left;"><span class="math inline">\(m\,d\bigl(3fmb(\log b)^2 + k\bigl(x^{33} + 8f - \sum_\tau s_\infty(w(\tau)) + 2(\tfrac{fmb}{k} + 3x^{34})\bigr)\bigr)\)</span>。<span class="math inline">\(\psi = 1\)</span>：内積公式で <span class="math inline">\(-s_\infty\)</span>（短い行だけ）、比較作用素のノルム</td>
-<td style="text-align: left;"><span class="math inline">\(\sum_pa_p\log p\)</span>。<span class="math inline">\(\xi_\iota\)</span>：jet の鋭さで <span class="math inline">\(+s_{\mathrm{fin}}\)</span>（短い行だけ。<span class="math inline">\(2k\,F(p)\log p\)</span>）、良いひねりの費用</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p><span class="math inline">\(F\)</span> の二つは、合わせて、<span class="math inline">\(d\,(m\,E_{\mathrm{lift}} + E_{\mathrm{scal}} - \mathrm{main})\)</span> 以下。六つを足すと、積公式で <span class="math inline">\(0\)</span> 以上。消えるもの：<span class="math inline">\(\mathrm{main}\)</span>（<span class="math inline">\(y\)</span> の無限素点と、<span class="math inline">\(F\)</span>）、<span class="math inline">\(G\)</span> と <span class="math inline">\(\hat{G}\)</span>（<span class="math inline">\(y\)</span> の無限素点と、<span class="math inline">\(y\)</span> の有限素点。差 <span class="math inline">\(G - \hat{G} \le u + b\)</span> が残る）。移項して、<span class="math inline">\(n \ge d/2\)</span> で割ると、<span class="math inline">\(m\,\mathrm{rem} \le 8L + 4I_0 \le fa(\log b)^5\)</span>。</p>
-<p><strong>三つの注意。</strong></p>
-<ul>
-<li><p><strong><span class="math inline">\(F\)</span> と、グラム行列式への分け方は、素点ごとに違う。</strong>無限素点では <span class="math inline">\(W = F(1)\cdot\det\mathrm{Gram}(\Theta_1v)\)</span>、素点 <span class="math inline">\(\iota\)</span> では <span class="math inline">\(W = F(\xi_\iota)\cdot\det\mathrm{Gram}(\Theta_{\xi_\iota}v)\)</span>。積は同じ数だが、因子は違う（等式 <span class="math inline">\(F(\xi)\mathrm{vol}(\xi) = F(1)\mathrm{vol}(1)\)</span> がつなぐ）。</p></li>
-<li><p><strong><span class="math inline">\(y\)</span> と <span class="math inline">\(z\)</span> への分かれ方は、等式でなく、上界だけ。</strong>グラム行列式には、<span class="math inline">\(\langle y, z\rangle\)</span> の交差の項があり、二つの積にはならない。無限素点では、<span class="math inline">\(\det\mathrm{Gram}(y, z) \le (y \text{ の共体積})\cdot\prod\|z_i\|^2\)</span>。素点 <span class="math inline">\(\iota\)</span> では、<span class="math inline">\(z\)</span> の行が整（<span class="math inline">\(\gamma\)</span> 倍して）なので、<span class="math inline">\(y\)</span> の小行列式のノルムだけで抑える。上界の和だけが要るので、これで足りる。</p></li>
-<li><p><strong><span class="math inline">\(y\)</span> の、有限素点の分は、二つの埋め込みで測る。</strong><span class="math inline">\(\iota\)</span> と、<span class="math inline">\(\iota \circ\)</span>（複素共役）の両方の指数を掛けるので、<span class="math inline">\(p^{2e_p}\)</span>。結論の <span class="math inline">\(2\delta\)</span> の <span class="math inline">\(2\)</span> は、ここから来る。</p></li>
-</ul>
-<p><strong>長さの側（<span class="math inline">\(y\)</span>）と、体積の側（<span class="math inline">\(F\)</span>）は、どちらも、最後は jet に行く。違い：</strong></p>
-<div class="center">
-<div class="tablewrap"><table style="width:92%;">
-<colgroup>
-<col style="width: 14%" />
-<col style="width: 38%" />
-<col style="width: 40%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;"><span class="math inline">\(y\)</span> の側（長さ、指数）</th>
-<th style="text-align: left;"><span class="math inline">\(F\)</span> の側（体積）</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">図形の行</td>
-<td style="text-align: left;">長い行（長さ <span class="math inline">\(a\)</span>。<span class="math inline">\(\Phi_a\)</span>）と、短い行（<span class="math inline">\(w(\tau)\)</span>。<span class="math inline">\(k\)</span> 本）</td>
-<td style="text-align: left;">素点ごとに一行（長さ <span class="math inline">\(c(\tau) - z\)</span>。<span class="math inline">\(w(\tau)\)</span> から <span class="math inline">\(x^{42}\)</span> 以内）。長い行は、無い</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">不等式の向き</td>
-<td style="text-align: left;">jet の上界（大きさは小さい、割り切れ方は大きい）</td>
-<td style="text-align: left;">ノルムの下界（<span class="math inline">\(F\)</span> は、体積の逆数）</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">無限素点</td>
-<td style="text-align: left;">jet の行列の積の、大きさの上界</td>
-<td style="text-align: left;">内積公式で、等式。単調性で、<span class="math inline">\(w(\tau)\)</span> に下げる所だけ、不等式</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">有限素点</td>
-<td style="text-align: left;">正規形から、割り切れ方の下界</td>
-<td style="text-align: left;">同じ正規形を、逆向きに（鋭さ）。ある係数の付値が <span class="math inline">\(F(p)\)</span> 以下</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">ひねり</td>
-<td style="text-align: left;">許される、すべてのひねりで、同じ評価</td>
-<td style="text-align: left;"><span class="math inline">\(\iota\)</span> ごとの、良いひねり <span class="math inline">\(\xi_\iota\)</span> で、評価</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">大きな補正</td>
-<td style="text-align: left;">長い行の超過を、<span class="math inline">\(p_N\)</span> で落とす</td>
-<td style="text-align: left;">行の長さと <span class="math inline">\(w(\tau)\)</span> のずれを、数 <span class="math inline">\(t\)</span> で吸収。無限素点で <span class="math inline">\(fmb/k\)</span></td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p>短い行が消えるのは、「同じ対象だから、自動的に」ではなく、主項が同じ、二つの別の不等式（上界と、鋭さ）を、示しているからである（解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">4.3.1</a>）。</p>
 </div>
 
 <div class="pager"><span><a href="sec-MI-statement.html">← 1.1 主張</a></span><span><a href="part-stage.html">2 舞台：データ、空間、量 →</a></span></div></main></div></body></html>

@@ -7,8 +7,8 @@
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-tools.html">4 テータ持ち上げたち</a></div>
 <h2 id="sec:lifts-data"><span class="secno" data-lv="1">4.2</span> 持ち上げのデータと、辻褄を合わせるパラメータ</h2>
 <p><span class="anchor"></span></p>
-<p class="note"><strong>確かさ。</strong>一つめの表は、質問に答える役のチャットが、Lean の定義と説明文を読んで作った表（2026-12-04。Claude Docs の文書「解説の執筆への伝言」の 46 節）を、形を変えて写したものである。二つめの表は、この文書の、ほかの所に書いてあること（とくに、2026-12-04 の調査）を、「何と何を合わせるか」で並べ直した、書き手の整理である。この節のために、新しく Lean を読んではいない。</p>
-<p><strong>問い。</strong>積公式で、意味のある不等式が出るのは、各素点の上界の、大きな項が、ちょうど打ち消すからである（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">1.1.5</a>）。そうなるように、テータ持ち上げたちを、どう用意してあるか。そのための、パラメータの設定は、何か。</p>
+<p class="note"><strong>確かさ。</strong>表は、質疑の整理（2026-12-04。Claude Docs の文書「解説の執筆への伝言」の 46 節。Lean の定義と説明文を読んで作ったもの）を、形を変えて写したものである。この節のために、新しく Lean を読んではいない。</p>
+<p><strong>問い。</strong>積公式で、意味のある不等式が出るのは、各素点の上界の、大きな項が、ちょうど打ち消すからである（解釈 <a class="ref" href="sec-MI-statement.html#int:MI-productidea">1.1.4</a>）。そうなるように、テータ持ち上げたちを、どう用意してあるか。そのための、パラメータの設定は、何か。</p>
 <h4 id="持ち上げ一本を決めるもの">持ち上げ一本を決めるもの。</h4>
 <p>テータ持ち上げは、次の四つで決まる（解釈 <a class="ref" href="sec-lift-jet.html#int:lift-to-theta">4.3.3</a>）。</p>
 <ol class="ol-alphparen">
@@ -97,50 +97,6 @@
 <li><p><strong>上の列だけは、データを、自分で選ばない。</strong>上の列のデータ（真空の平行移動の一次結合）は、シーソーが出してくるものである：下の列のデータを、二本ずつ評価すると、上の列の、貼り合わせた平行移動の結合になる。係数の四つの条件（定義 <a class="ref" href="sec-chain.html#sub:def:weak">6.1.3</a>）は、jet の評価の仮定、そのものである：平行移動が整 <span class="math inline">\(\to\)</span> 割り切れ方（核の尺度 <span class="math inline">\(\bar\pi_M\varpi_{\mathrm{jet}}\)</span> と打ち消して、損が <span class="math inline">\(0\)</span>）、係数が整 <span class="math inline">\(\to\)</span> 割り切れ方、係数の絶対値の和 <span class="math inline">\(\to\)</span> 大きさ、不変性 <span class="math inline">\(\to\)</span> 和を、類ごとの行列の積として評価すること。</p></li>
 <li><p><strong>指標は、等比の形。</strong><span class="math inline">\(j\)</span> 本目の持ち上げの指標は、<span class="math inline">\(\mu^\flat\cdot(\upsilon^{-\Delta}\chi)^j\)</span> に、ひねりの冪を掛けたもの（<span class="math inline">\(\mu^\flat\)</span> は重さ <span class="math inline">\(-w_0\)</span>。<span class="math inline">\(\chi\)</span> は重さ <span class="math inline">\(0\)</span> で、選んだ素点でだけ分岐する。<span class="math inline">\(\upsilon\)</span> は重さ <span class="math inline">\(1\)</span>）。<span class="math inline">\(\upsilon^{-\Delta}\)</span> の <span class="math inline">\(j\)</span> 乗が、重さ <span class="math inline">\(w_j = w + (2j + 1)h_2\)</span> を作る。二つの持ち上げの指標の比は、番号の差だけで決まり、選んだ素点で、ちょうど分岐する。主な組の、馴分岐の部分が <span class="math inline">\(\omega^j\)</span> になり、どの持ち上げの分かを、区別できる。全体を、一つの等比の形にそろえてある、というのは、推測。</p></li>
 </ol>
-<h4 id="どの持ち上げとどの持ち上げを何で合わせてあるか">どの持ち上げと、どの持ち上げを、何で合わせてあるか。</h4>
-<div class="center">
-<div class="tablewrap"><table style="width:92%;">
-<colgroup>
-<col style="width: 20%" />
-<col style="width: 44%" />
-<col style="width: 28%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">組</th>
-<th style="text-align: left;">合わせてあるもの</th>
-<th style="text-align: left;">出てくること</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">上の列 と 下の列</td>
-<td style="text-align: left;">階数の差（<span class="math inline">\(m - 1\)</span> から、一本ごとに <span class="math inline">\(1\)</span> 縮む）。下の列のデータが、真空の平行移動として許容されること。上の列のデータは、シーソーが決める</td>
-<td style="text-align: left;">同じベクトルを与える（シーソー）</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">下の列 と 補助の <span class="math inline">\(u_j\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(W_j\)</span> の階数 <span class="math inline">\(r\)</span> と、符号（<span class="math inline">\(j\)</span> 本目の中心だけを入れる前）。<span class="math inline">\(V_j\)</span> の階数 <span class="math inline">\(r + t\)</span>（補助の持ち上げのラリスの級数が、下の列一本の、行き先の階数で書いてある）。指標も、レベルの素点も、<span class="math inline">\(j\)</span> 本目と同じ。安定域 <span class="math inline">\(2r &lt; r + t\)</span></td>
-<td style="text-align: left;">一本ずつの体積が、等しい</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">補助の <span class="math inline">\(u_j\)</span> と 階数 <span class="math inline">\(1\)</span></td>
-<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> の持ち上げは、補助の持ち上げの、源を直線にした、特別な場合として定義してある。臨界の組の指標の、馴分岐の部分 <span class="math inline">\(\omega^j\)</span> と、重さの窓 <span class="math inline">\([w_j + r - t,\ w_j]\)</span></td>
-<td style="text-align: left;">体積の比の <span class="math inline">\(L\)</span> 値が、階数 <span class="math inline">\(1\)</span> の持ち上げのノルムになる</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">階数 <span class="math inline">\(1\)</span> と 上の列</td>
-<td style="text-align: left;">尺度 <span class="math inline">\(\bar\pi_M\varpi_{\mathrm{jet}}\)</span> と、真空の尺度。行の長さ（共通の基準 <span class="math inline">\(w(\tau)\)</span>）。本数</td>
-<td style="text-align: left;">短い行の分が、同じ量で、打ち消す</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">運ぶ形式・詰め物・<span class="math inline">\(V&#39;&#39;\)</span>（比較作用素の中）</td>
-<td style="text-align: left;">負の個数を、どれも <span class="math inline">\(m\)</span> にそろえる。階数の勘定（下の「比較作用素と、空間 <span class="math inline">\(S\)</span>」）</td>
-<td style="text-align: left;">ひねりが、一つの数に押し込められる</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<p>辻褄を合わせるためのパラメータ（何と何を合わせるか、正規化、<span class="math inline">\(W_j\)</span>、空間 <span class="math inline">\(S\)</span>）は、次の章の <a class="ref" href="sec-match-params.html#sec:match-params">5.1</a> にある。</p>
+<p>持ち上げの組ごとに、何で合わせてあるかの表と、辻褄を合わせるためのパラメータ（何と何を合わせるか、正規化、<span class="math inline">\(W_j\)</span>、空間 <span class="math inline">\(S\)</span>）は、次の章の <a class="ref" href="sec-match-params.html#sec:match-params">5.1</a> にある。</p>
 
 <div class="pager"><span><a href="sec-lifts-overview.html">← 4.1 テータ持ち上げの全体像：出てくる持ち上げと、その関係</a></span><span><a href="sec-lift-jet.html">4.3 テータ持ち上げと jet を結ぶ原理 →</a></span></div></main></div></body></html>
