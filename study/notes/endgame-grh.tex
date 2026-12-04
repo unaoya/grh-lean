@@ -1088,12 +1088,25 @@ $\mathcal{E}_1$ を留数 $r_1$ の、$\mathcal{E}_2$ を留数 $r_2$ の極の�
 
 \subsubsection{何が要らなくなるか}
 
-窓の補題が $L$ 関数について要るのは、$\widehat{\mathcal{E}}$ が閉円板 $\{|s-4|\le3\}$ の近くで解析的であること、つまり、$\operatorname{Re}s>1$ での非零性（オイラー積）と、$s=1$ の近くでの非零性（$L(1,\chi)\ne0$ と連続性）だけである。要らなくなるのは、次の二つ。
+窓の補題が $L$ 関数について要るのは、$\widehat{\mathcal{E}}$ が閉円板 $\{|s-4|\le3\}$ の近くで解析的であること、つまり、$\operatorname{Re}s>1$ での非零性（オイラー積）と、$s=1$ の近くでの非零性だけである。閉円板が直線 $\operatorname{Re}s=1$ に触れるのは、$s=1$ の一点だけなので、直線の上のほかの点 $1+it$（$t\ne0$）は、見ない。
+
+$s=1$ の近くで要るものは、指標によって違う（$\widehat{\mathcal{E}}$ の特異点は、対数微分 $L'/L$ の極から来る）。
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule
+指標 & $L$ の、$s=1$ での様子 & $s=1$ の近くで $L'/L$ を扱うのに要るもの \\
+\midrule
+主指標（ゼータに当たるもの） & 極（一位） & 何も要らない。極の近くでは $|L|$ が大きく、零点は無い。$L'/L$ の極（留数 $-1$）が主項 $\log x/\varphi(q)$ で、$R_{d,q}$ の定義の中で引いてある \\[2pt]
+主指標でない指標 & 正則 & $L(1,\chi)\ne0$（一点での非零性。ディリクレ）。あとは連続性で、$s=1$ の近くの小さな円板で $L\ne0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+法 $q_0$ と $d$ は固定で、指標は有限個なので、円板の半径は、連続性だけで取れる（法が $x$ とともに大きくなる素数の窓の側では、そうはいかない。\ref{sec:plan-B}）。数学として要る非零性の定理は、$L(1,\chi)\ne0$ の一つだけである。要らなくなるのは、次の二つ。
 \begin{itemize}[nosep]
   \item \textbf{タウバー型の定理}（\lean{eventually_abs_le_inv_pow_of_transform} と、\src{PrimeNumberTheorem/Tauberian.lean} のほかの補題）と、それを当てた素数定理（定理~\ref{thm:pnt}）。ただし、そのファイルの十二の補題のうち、\lean{iteratedDeriv_transform}、\lean{integrableOn_and_integral_pow_mul_exp_neg_mul}、\lean{norm_iteratedDeriv_dslope_le} の三つは、窓の補題の道具として残る（次の小節。消えるのは残りの九つ）。
   \item 素数定理が要する、\textbf{虚部の大きい所までの零点の無い領域}（\lean{eventually_norm_logDeriv_entireL_le}。$\operatorname{Re}s\ge1-l^{-25}$、$|s|\le e^l$）。ただし、零点の無い領域のほかの部分と $L$ 関数の増え方は、素数の窓の入力として残る（B で消す）。
 \end{itemize}
-直線 $\operatorname{Re}s=1$ の上の非零性（Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}）は、議論としては窓の補題に要らないが、Lean の依存からは消えない。短い版の極の型の条件 (c) の証明がこれを使い、いまの版でも、片側の判定法（定理~\ref{thm:criterion} の証明の (3)）、定理~\ref{thm:grh} の証明の (0)、$d$ の選び方（\src{Lib/Analytic/QuadraticTwist.lean}）、\lean{entireL_ne_zero} を通して使っている。
+\textbf{数学として要るものと、Lean の依存に現れる名前は、別である。}数学として窓の補題に要るのは、一点 $s=1$ での非零性 $L(1,\chi)\ne0$ だけである。Mathlib では、これが、$\operatorname{Re}s\ge1$ での非零性の補題 \texttt{LFunction\_ne\_zero\_of\_one\_le\_re} の特別な場合として述べてある（\texttt{LFunction\_apply\_one\_ne\_zero}。\texttt{Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405}。書き手が読んだ。同じファイルの中身では、$s=1$ の場合は、二次の指標は係数が非負であることから、そうでない指標は 3-4-1 の不等式から示していて、$t\ne0$ の点の議論を経ていない）。そのため、Lean の依存には、直線の補題の名前が出る。また、この補題は、窓の補題のほかでも使われているので、依存からは消えない。短い版の極の型の条件 (c) の証明がこれを使い、いまの版でも、片側の判定法（定理~\ref{thm:criterion} の証明の (3)）、定理~\ref{thm:grh} の証明の (0)、$d$ の選び方（\src{Lib/Analytic/QuadraticTwist.lean}）、\lean{entireL_ne_zero} を通して使っている。
 
 \subsubsection{いまの版で、窓の補題をどの形で述べるか}
 
@@ -1282,7 +1295,7 @@ $p_N$、$\beta$ & $m$、$\kappa$、$p_0p_1$、$\log b$、$W$ & 後 & E:492--496�
 
 二段の存在の定理にすると（見立て）：前段は「十分大きい $x$ に、$(m,r,s,\Phi_b)$ で、上の前段の欄と $\mathrm{towerDeg}(s)\le\#\Phi_b\,W^6$ を満たすもの」、後段は「前段と、$10^6\log x\le\log X_1\le W$ の整数 $X_1$ から、$(b,p_0,p_1,\alpha,p_N,\beta)$ で、後段の欄を満たすもの」。注意~\ref{rem:plan-exists} の $c$ は、前段の $\mathrm{towerDeg}(s)/\#\Phi_b$ である。
 
-\subsection{B：$s=1$ の近くの円板}
+\subsection{B：$s=1$ の近くの円板}\label{sec:plan-B}
 
 \subsubsection{素数の窓の補題が、$L$ 関数について要るもの}
 
@@ -1394,7 +1407,8 @@ $L$ 関数の増え方 & 使う & 使わない（A・B） & Known result: ``the 
 $s=1$ の近くの円板での非零性（注意~\ref{rem:plan-disc}） & 使わない & 使う & 短い版の素数の窓のファイルの冒頭：``From a small zero-free disc at 1, this file only finds one prime \dots''。円板そのものの文献は、注釈に無い \\
 固定した円板での上界（注意~\ref{rem:plan-Lbound}）とテータ級数 & テータ級数だけ使う（$d$ の選び方） & 使う & テータ級数のファイル：Known result: ``the transformation formula and the Mellin transform of the theta series of a Dirichlet character.'' Davenport; MV ch.~10。上界そのものの文献は、注釈に無い \\
 3-4-1 の不等式 & 使う（零点の無い領域の中） & 使う（円板の中） & 零点の無い領域の注釈の文言に ``the 3-4-1 inequality''。Mathlib の \texttt{norm\_LFunction\_product\_ge\_one}。文献の名前は無い \\
-$\operatorname{Re}s\ge1$ での非零性（$L(1,\chi)\ne0$ を含む） & 使う & 使う & Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}。注釈に文献は無い \\
+$L(1,\chi)\ne0$（主指標でない指標。一点での非零性） & 使う & 使う（窓の補題と、素数の窓の、実の指標の所） & Mathlib の \texttt{LFunction\_apply\_one\_ne\_zero}。注釈に文献は無い \\
+$\operatorname{Re}s=1$ の、ほかの点 $1+it$（$t\ne0$）での非零性 & 使う（素数定理、判定法、$d$ の選び方） & 窓の補題と素数の窓では、使わない。判定法と $d$ の選び方では、使う & Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}。注釈に文献は無い \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1470,7 +1484,7 @@ D & 1 宣言・8 行 & 0 & 触らない。A と一緒に消える \\
   \item \textbf{$p_0,p_1,\alpha$ も前段に移せるかもしれない（推測）。}$\log b\in[W^6,W^6+1]$ はどの $X_1$ でも同じなので、$\log p\in[10(W^6+1),11W^6]$ から $p_0,p_1$ を選べば、どの $X_1$ の $b$ についても $p\in[b^{10},b^{11}]$ である。そうすれば、後段は $b$、$p_N$、$\beta$ だけになる。窓の長さ $W^6-10$ が、類数の個数の窓（\lean{CyclotomicTower.Parameters.exists_prime_pair_norm}）に足りるかは、$(2h+2)W\le W^6-10$ で、足りるはず（確かめていない）。
   \item \textbf{出力 $W-1\le\log x_1$ は、素数定理のためだけに在る。}\lean{eventually_exists_data}、\lean{CyclotomicTower.Parameters.IsAdmissibleData.toData_spec}、\lean{eventually_exists_data_of_isAdmissibleData} の出力と、\lean{eventually_exists_data_scales} の $x^{\varepsilon/12}\le\log x_1$ の使い手は、素数定理の入口（\lean{eventually_primeRemainder_natCast_le}）だけで、A で一緒に外せる。
   \item \textbf{窓の補題（直接の形）とタウバー型の定理は、仮定の形がほぼ同じ。}どちらも、変換が $(F(s)-F(1))/(s-1)$ であることを仮定にする。違いは、$F$ の正則性を要る範囲（固定した閉円板か、広がる領域か）と、結論（窓の一点での片側の評価か、すべての大きい点での絶対値の評価か）。
-  \item \textbf{Lean の依存の上では、直線の上の非零性は消えない。}Mathlib の $L(1,\chi)\ne0$ は、直線の上の非零性の系として示されている（\texttt{Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405}）。数学として要るのが $s=1$ の近くだけ、ということと、Lean の依存とは別である。
+  \item \textbf{Lean の依存の上では、直線の上の非零性は消えない。}数学として窓の補題に要るのは、一点での $L(1,\chi)\ne0$（主指標でない指標）だけで、主指標は、極なので何も要らない。Mathlib の $L(1,\chi)\ne0$ は、直線の上の非零性の補題の特別な場合として述べてある（\texttt{Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405}）ので、依存には、その名前が出る。数学として要るものと、Lean の依存とは別である。
   \item \textbf{分からないこと。}(a) (i) の形の値の付け替えが、Lean でどれだけ短く書けるか。(b) (ii) の形で $R_{d,q}$ に当てるとき、閉円板 $\{|s-4|\le3+\eta\}$ を $\{\operatorname{Re}s>1\}\cup\{|s-1|<\delta\}$ に入れる段（書き手の計算は小節の中）を、Lean でどう書くか。(c) 二段に分けたときに、存在の定理の主張がどれだけ短くなるか。この章の主張で、Lean で確かめたものは無い。
 \end{enumerate}
 \end{remark}
