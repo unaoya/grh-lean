@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7.6 後半は、直線 \(\operatorname{Re}s=1\) の上の非零性を、どこで使うか — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>全体の流れ</a></li><li><a href="s-4.html" class=""><span class="no">4</span>前半：主不等式から片側の評価へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-6.html" class=""><span class="no">6</span>要点</a></li><li><a href="s-7.html" class=""><span class="no">7</span>書き直しの議論：形式化を変えると、こうなるはず</a><ol><li><a href="s-7-1.html" class=""><span class="no">7.1</span>何を変えるか（見取り図）</a></li><li><a href="s-7-2.html" class=""><span class="no">7.2</span>主不等式の四つの定数 <span class="math inline">\(a\)</span>、<span class="math inline">\(b\)</span>、<span class="math inline">\(f\)</span>、<span class="math inline">\(m\)</span> は、主不等式から先で、どう効くか</a></li><li><a href="s-7-3.html" class=""><span class="no">7.3</span>A：窓の補題</a></li><li><a href="sec-plan-B.html" class=""><span class="no">7.4</span>B：<span class="math inline">\(s=1\)</span> の近くの円板</a></li><li><a href="s-7-5.html" class=""><span class="no">7.5</span>C と D</a></li><li><a href="sec-plan-line.html" class="cur"><span class="no">7.6</span>後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか</a></li><li><a href="s-7-7.html" class=""><span class="no">7.7</span>変えた後に、何に依るか</a></li><li><a href="s-7-8.html" class=""><span class="no">7.8</span>大きさの見積もり</a></li><li><a href="s-7-9.html" class=""><span class="no">7.9</span>書いていて分かったこと・残る問い</a></li></ol></li><li><a href="s-8.html" class=""><span class="no">8</span>読んでいない所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="s-7.html">7 書き直しの議論：形式化を変えると、こうなるはず</a></div>
+<h2 id="sec:plan-line"><span class="secno" data-lv="1">7.6</span> 後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか</h2>
+<p><span class="anchor"></span></p>
+<p><strong>この節の大部分は、予定の話ではない。</strong>いまの版の証明を読んで分かったことで、いまの Lean について成り立つ。予定の話は、最後の注意 <a class="ref" href="#rem:plan-three-lines">7.13</a> と、そのまわりの直しの考えだけである。</p>
+<p><strong>問い。</strong>前半（主不等式から片側の評価まで）は、A・B の後、数学としては一点での事実 <span class="math inline">\(L(1,\chi)\ne0\)</span> だけに依る（小節「何が要らなくなるか」の表）。後半（片側の判定法、ランダウの補題、<span class="math inline">\(d\)</span> の選び方、法を上げる所、臨界線への系）は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の、<span class="math inline">\(s=1\)</span> 以外の点 <span class="math inline">\(1+it\)</span>（<span class="math inline">\(t\in\mathbb{R}\)</span>、<span class="math inline">\(t\ne0\)</span>）での非零性に依るか。</p>
+<p><strong>調べ方。</strong>Mathlib の <code>DirichletCharacter.LFunction_ne_zero_of_one_le_re</code>、<code>LFunction_ne_zero_of_re_eq_one</code>、<code>LFunction_apply_one_ne_zero</code>、<code>riemannZeta_ne_zero_of_one_le_re</code> と、いまの版の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_ne_zero</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L170"><code>analyticAt_logDerivMean_of_one_le_re</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L433"><code>isPolar_primeRemainder</code></a> の使い手を、<span class="src">grh-snapshot/src/</span> の全体で <code>grep -rnw</code> で挙げ、その使い手の使い手も挙げた。使い手ごとに証明を読み、非零性を当てている <span class="math inline">\(s\)</span> の範囲を判定した。<code>LFunction_ne_zero_of_re_eq_one</code>、<code>LFunction_apply_one_ne_zero</code>、<code>riemannZeta_ne_zero_of_one_le_re</code> を直接に引く所は、いまの版に無い。種類は、次の三つに分けた。</p>
+<ul>
+<li><p>(ア)：直線の上の点 <span class="math inline">\(1+it\)</span>（<span class="math inline">\(t\ne0\)</span>）での非零性を、その段の議論に本質的に使う。</p></li>
+<li><p>(イ)：直線の上の点での非零性を使うが、場合分けの片方としてで、その段の議論だけで済ませられる。</p></li>
+<li><p>(ウ)：Lean の依存には直線の補題の名前が出るが、議論として使うのは <span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（オイラー積）、<span class="math inline">\(s=1\)</span> の一点、実軸の点 <span class="math inline">\(x\ge1\)</span> のどれかだけ。</p></li>
+</ul>
+<h3 id="zztok622zz-使い手の一覧"><span class="secno" data-lv="2">7.6.1</span> 使い手の一覧</h3>
+<p><strong>後半。</strong>行の番号は、いまの版のファイルの行。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 34%" />
+<col style="width: 17%" />
+<col style="width: 33%" />
+<col style="width: 8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;"><span class="math inline">\(s\)</span> の範囲</th>
+<th style="text-align: left;">何のために</th>
+<th style="text-align: left;">種類</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">判定法 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean#L37"><code>New.LFunction_ne_zero_of_primeRemainder_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean#L84"><span class="src">New/Criterion.lean:84</span></a>。定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a> の証明の (3)）</td>
+<td style="text-align: left;">実軸の点 <span class="math inline">\(x\ge1\)</span></td>
+<td style="text-align: left;">実軸の上の留数の符号 <span class="math inline">\(\operatorname{Re}r(x)\ge0\)</span></td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">極の型 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L433"><code>isPolar_primeRemainder</code></a> の <span class="math inline">\(\rho=1\)</span> の段：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L418"><code>tendsto_primeRemainderLaplace_one</code></a>（<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:424</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span></td>
+<td style="text-align: left;">変換が <span class="math inline">\(s=1\)</span> に極を持たない</td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L331"><code>ofReal_re_logDerivMean_one</code></a>（同じファイル :343）</td>
+<td style="text-align: left;">実軸の半直線 <span class="math inline">\([1,\infty)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(G_{d,q}(1)\in\mathbb{R}\)</span>（一致の定理）</td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L173"><code>analyticOrderAt_entireL_ne_top</code></a>（<span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean:175</span>）。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L178"><code>analyticOrderNatAt_entireL_eq_zero_iff</code></a> と留数の補題が使う</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(E_\chi\)</span> が恒等的に <span class="math inline">\(0\)</span> でない（位数が有限）</td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L146"><code>LSeriesHasSum_mul_vonMangoldt</code></a>（同じファイル :159）。ラプラス変換の式が使う</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum\chi(n)\Lambda(n)n^{-s}=-L&#39;/L\)</span></td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L141"><code>norm_mul_mollifier_sub_le</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L177"><span class="src">Lib/Analytic/QuadraticTwist.lean:177</span></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s=2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Gamma_j/L\)</span> の近似</td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L277"><code>eventually_rpow_lt_thetaTailIntegral</code></a>（同じファイル :297）</td>
+<td style="text-align: left;">箱の中の <span class="math inline">\(\operatorname{Re}s\ge1\)</span>、<span class="math inline">\(|\operatorname{Im}s|\le H\)</span></td>
+<td style="text-align: left;">零点を <span class="math inline">\(\operatorname{Re}s\le1\)</span> に限る</td>
+<td style="text-align: left;">(イ)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L795"><code>exists_entireL_quadTwist_ne_zero</code></a>（同じファイル :838）が引く Mathlib の <code>not_summable_residueClass_prime_div</code></td>
+<td style="text-align: left;">名前は <span class="math inline">\(\operatorname{Re}s\ge1\)</span>、使うのは実の区間 <span class="math inline">\([1,2]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span></td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L244"><code>grh</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L252"><span class="src">New/OneSidedBound.lean:252</span></a>。定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> の証明の (0)）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\rho=1\)</span> の場合</td>
+<td style="text-align: left;">(ウ)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean#L31"><code>zeros_on_line</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean#L50"><code>zeta_zeros_on_line</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/ZeroSymmetry.lean#L61"><code>ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero</code></a></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>前半と、主不等式の側（参考）。</strong></p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 20%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">場所</th>
+<th style="text-align: left;"><span class="math inline">\(s\)</span> の範囲</th>
+<th style="text-align: left;">何のために</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean#L35"><code>eventually_le_norm_regularL</code></a>（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean:39</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span> の近くで <span class="math inline">\(|E_\chi|\)</span> を下から</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L200"><code>eventually_abs_primeRemainder_le</code></a>（<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean:211</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L331"><code>ofReal_re_logDerivMean_one</code></a> を通して）</td>
+<td style="text-align: left;">実軸の半直線 <span class="math inline">\([1,\infty)\)</span></td>
+<td style="text-align: left;">素数定理の入口の変換の形</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">素数の窓（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Primes.lean:222</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L146"><code>LSeriesHasSum_mul_vonMangoldt</code></a>）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-L&#39;/L\)</span> のディリクレ級数</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean#L156"><code>Selmer.OddPart.LFunction_neg_nat_eq_zero_iff</code></a>（<span class="src">GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean:164</span>）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1+e\)</span>、<span class="math inline">\(e\ge1\)</span></td>
+<td style="text-align: left;">自明な零点（<span class="math inline">\(L(1+e,\chi^{-1})\ne0\)</span>）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="src">GaloisRepresentations/Selmer/GaloisRep/QuadraticDescent/QuadraticStep.lean:114</span>（Mathlib の <code>Nat.forall_exists_prime_gt_and_eq_mod</code>）</td>
+<td style="text-align: left;">名前は <span class="math inline">\(\operatorname{Re}s\ge1\)</span>、使うのは実の区間 <span class="math inline">\([1,2]\)</span></td>
+<td style="text-align: left;">類の中の素数（ディリクレの定理）</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>前半の古典的な零点の無い領域（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean#L199"><code>eventually_norm_logDeriv_entireL_le</code></a>。<span class="math inline">\(\operatorname{Re}s\ge1-l^{-25}\)</span>、<span class="math inline">\(|s|\le e^l\)</span>）は、主張が直線の上の点を含み、議論として直線の上の非零性（より強いもの）を示している。ただし、Mathlib の直線の補題は引かない（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/</span> の中で、非零性の補題を引くのは上の :39 の一か所だけ。<code>grep</code> による。零点の無い領域の証明の全体は読んでいない）。これは A・B で消える。</p>
+<h3 id="zztok656zz-段ごとの答え"><span class="secno" data-lv="2">7.6.2</span> 段ごとの答え</h3>
+<p><strong>ランダウの補題（補題 <a class="ref" href="s-5-1.html#lem:landau">5.6</a>）：使わない。</strong><a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean"><span class="src">Lib/Analytic/Landau.lean</span></a> は、非零性の補題をどれも引かない（<code>grep</code>）。証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L222"><code>IsPolar.landau</code></a>）を読んだ：使うのは、極の型（定義 <a class="ref" href="s-5-1.html#def:polar">5.1</a>）の成分と、実軸の点 <span class="math inline">\(x&gt;\beta\)</span> での留数の符号 <span class="math inline">\(\operatorname{Re}r(x)\ge0\)</span> だけである。極の位置について先に知っている必要があるのは、実軸の上だけ：測度のラプラス変換の収束の横座標 <span class="math inline">\(a\)</span> は実数で、<span class="math inline">\(\beta&lt;a\)</span> なら、<span class="math inline">\(a\)</span> での留数の符号から、<span class="math inline">\(a\)</span> の左でも収束して矛盾する（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L187"><code>exists_Ioi_subset_integrableExpSet</code></a>）。<span class="math inline">\(a\le\beta\)</span> なら、<span class="math inline">\(\operatorname{Re}s&gt;\beta\)</span> で変換は正則で、<span class="math inline">\(\Phi\)</span> の留数は <span class="math inline">\(0\)</span>。実軸の外の極（直線の上の <span class="math inline">\(1+it\)</span> を含む）は、仮定にも証明にも出ない。結論 <span class="math inline">\(r(\rho)=0\)</span> は、<span class="math inline">\(\operatorname{Re}\rho&gt;\beta\)</span> のすべての <span class="math inline">\(\rho\in\mathbb{C}\)</span> について、<span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> も含めて出る。</p>
+<p><strong>極の型（補題 <a class="ref" href="s-5-1.html#lem:polar">5.4</a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L433"><code>isPolar_primeRemainder</code></a>）：(ウ)。</strong>非零性を当てるのは、<span class="math inline">\(s=1\)</span> と、実軸の半直線 <span class="math inline">\([1,\infty)\)</span> だけである（証明を読んだ）。</p>
+<ul>
+<li><p>留数の式は、どの <span class="math inline">\(\rho\)</span> でも、位数 <span class="math inline">\(\mathrm{ord}_\rho E_\psi\)</span>、<span class="math inline">\(\mathrm{ord}_\rho E_{\psi\chi_d}\)</span> で書かれていて（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L359"><code>tendsto_sub_mul_logDerivMean</code></a>）、<span class="math inline">\(\rho\)</span> での非零性を要らない。要るのは、<span class="math inline">\(E_\chi\)</span> が恒等的に <span class="math inline">\(0\)</span> でないこと（位数が有限）だけで、Lean は <span class="math inline">\(E_\chi(1)\ne0\)</span> から出している（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L173"><code>analyticOrderAt_entireL_ne_top</code></a>）。<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のどの一点でも足りる。</p></li>
+<li><p><span class="math inline">\(\rho=1\)</span> では、<span class="math inline">\(G_{d,q}\)</span> が <span class="math inline">\(s=1\)</span> で正則であることを使う（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L418"><code>tendsto_primeRemainderLaplace_one</code></a>）。法 <span class="math inline">\(q\)</span> のどの指標 <span class="math inline">\(\psi\)</span> でも <span class="math inline">\(E_\psi(1)\ne0\)</span> かつ <span class="math inline">\(E_{\psi\chi_d}(1)\ne0\)</span>、ということで、主指標では極の留数（Mathlib の <code>LFunctionTrivChar₁_apply_one_ne_zero</code>）、ほかは <span class="math inline">\(L(1,\psi)\ne0\)</span> である。<span class="math inline">\(\psi\chi_d\)</span> は主指標にならない（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L60"><code>quadTwist_ne_one</code></a>）。</p></li>
+<li><p>定数 <span class="math inline">\(c_{d,q}=\operatorname{Re}G_{d,q}(1)\)</span> が <span class="math inline">\(G_{d,q}(1)\)</span> に等しいこと（<span class="math inline">\(G_{d,q}(1)\in\mathbb{R}\)</span>）を、実軸の半直線 <span class="math inline">\([1,\infty)\)</span> の上の一致の定理で示す（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L331"><code>ofReal_re_logDerivMean_one</code></a>）。<span class="math inline">\([1,\infty)\)</span> の各点での正則性を使い、<span class="math inline">\(x&gt;1\)</span> はオイラー積、<span class="math inline">\(x=1\)</span> は上と同じ。</p></li>
+</ul>
+<p>Lean で引く名前は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L170"><code>analyticAt_logDerivMean_of_one_le_re</code></a>（<span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体の主張）だが、当てる点は、<span class="math inline">\(s=1\)</span> と実数 <span class="math inline">\(x\ge1\)</span> だけである。</p>
+<p><strong><span class="math inline">\(s=1\)</span> での非零性は、後半に本質的である（見立て。議論の読みで、Lean で確かめたのではない）。</strong><span class="math inline">\(L(1,\psi)=0\)</span> となる <span class="math inline">\(\psi\)</span> が在ると、<span class="math inline">\(G_{d,q}\)</span> は <span class="math inline">\(s=1\)</span> に極を持ち、変換 <span class="math inline">\((G_{d,q}(s)/s-c_{d,q})/(s-1)\)</span> は <span class="math inline">\(s=1\)</span> に二位の極を持つので、極の型でなくなる。極の型の条件を緩めても、<span class="math inline">\(s=1&gt;\beta\)</span> は実軸の上の点なので、ランダウの補題の議論では、<span class="math inline">\(s=1\)</span> の特異点が収束の横座標を <span class="math inline">\(1\)</span> に留めうる。すると、<span class="math inline">\(\beta&lt;\operatorname{Re}\rho&lt;1\)</span> の <span class="math inline">\(\rho\)</span> について、何も言えない。<strong>解釈</strong>（推測を含む）：片側の上からの評価は、素数の「足りなさ」を見ない。<span class="math inline">\(\frac{1}{\varphi(q)}\sum_\psi(-L&#39;/L)(s,\psi)\)</span> の <span class="math inline">\(s=1\)</span> での留数は <span class="math inline">\(\bigl(1-\sum_\psi\mathrm{ord}_1L(\cdot,\psi)\bigr)/\varphi(q)\)</span> なので、<span class="math inline">\(L(1,\psi)=0\)</span> は類 <span class="math inline">\(1\)</span> の素数の主項 <span class="math inline">\(\log x/\varphi(q)\)</span> を減らす向きに働き、<span class="math inline">\(R_{d,q}(x)\le x^{\beta-1}\)</span> と矛盾しない。だから <span class="math inline">\(L(1,\psi)\ne0\)</span> は、判定法の入力として要る。</p>
+<p><strong>片側の判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.7</a>）：(ウ)。直線の上の点は、入力ではなく出力である。</strong>証明（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean"><span class="src">New/Criterion.lean</span></a>）を読んだ。</p>
+<ul>
+<li><p>(3) の <span class="math inline">\(\operatorname{Re}r(x)\ge0\)</span> は、実軸の点 <span class="math inline">\(x&gt;\beta\)</span> についてである。<span class="math inline">\(x\ge1\)</span> の枝で <span class="math inline">\(E_\chi(x)\ne0\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_ne_zero</code></a>）を使うが、当てる点は実数 <span class="math inline">\(x\ge1\)</span> だけで、<span class="math inline">\(x&gt;1\)</span> ならオイラー積で足りる。<span class="math inline">\(x=1\)</span> は、<span class="math inline">\(x\le1\)</span> の枝でも扱え、Lean の割り算の約束で <span class="math inline">\(r(1)=n(1)/(\varphi(q_0)\cdot1\cdot0)=0\)</span> なので、非零性は要らない（数学としての <span class="math inline">\(s=1\)</span> の扱いは、極の型の段の <span class="math inline">\(L(1,\psi)\ne0\)</span> に入っている）。</p></li>
+<li><p>(4) では、ランダウの補題が <span class="math inline">\(\operatorname{Re}\rho&gt;\beta\)</span> のすべての <span class="math inline">\(\rho\)</span> で <span class="math inline">\(r(\rho)=0\)</span> を与え、<span class="math inline">\(\rho\ne0,1\)</span> から <span class="math inline">\(n(\rho)=0\)</span> が出る。この段は <span class="math inline">\(\operatorname{Re}\rho&lt;1\)</span> を使わない。</p></li>
+</ul>
+<p>だから、結論の <span class="math inline">\(\operatorname{Re}\rho\ge1\)</span>、<span class="math inline">\(\rho\ne1\)</span> の部分（直線の上の点 <span class="math inline">\(1+it\)</span> を含む）は、判定法の議論そのものから出ている。「<span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> は既知の定理から借りる」という場合分けは、いまの版の判定法には無い（短い版には在る。下の小節）。ただし、(1) の <span class="math inline">\(d\)</span> の選び方の出力（ひねった <span class="math inline">\(E_{\chi\chi_d}\)</span> が、箱 <span class="math inline">\(\beta\le\operatorname{Re}s\)</span>、<span class="math inline">\(|\operatorname{Im}s|\le|\operatorname{Im}\rho|\)</span> で <span class="math inline">\(0\)</span> でない）を、<span class="math inline">\(s=\rho\)</span> と実軸の点で使う。<span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> なら、ここで直線の上の点での、ひねった <span class="math inline">\(L\)</span> の非零性を使う。その出どころが、次の段である。</p>
+<p><strong>素数 <span class="math inline">\(d\)</span> の選び方（補題 <a class="ref" href="s-5-1.html#lem:choose-d">5.3</a>）：(イ)。</strong>後半で、直線の上の <span class="math inline">\(t\ne0\)</span> の点の非零性を議論の中で使うのは、ここだけである。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L277"><code>eventually_rpow_lt_thetaTailIntegral</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L281"><span class="src">Lib/Analytic/QuadraticTwist.lean:281</span></a>）は、原始的な <span class="math inline">\(\chi\ne1\)</span> の <span class="math inline">\(L(s,\chi)\)</span> の、箱 <span class="math inline">\(1/2+9\delta\le\operatorname{Re}s\)</span>、<span class="math inline">\(|\operatorname{Im}s|\le H\)</span> の中の零点 <span class="math inline">\(s\)</span> から、<span class="math inline">\(J(\chi,T)&gt;T^{2\delta}\)</span> を出す。ここで <span class="math inline">\(J(\chi,T)=\int_{1/T}^\infty\bigl(|\theta_\chi(u)|+|\theta_{\mu\chi}(u)|\bigr)\,du/u\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L65"><code>thetaTailIntegral</code></a>）。証明は、まず Mathlib の <code>LFunction_ne_zero_of_one_le_re</code> で <span class="math inline">\(\operatorname{Re}s\le1\)</span> とし（:297）、三線定理の補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L205"><code>three_lines_bound_of_LFunction_eq_zero</code></a>（仮定に <span class="math inline">\(\operatorname{Re}s\le1\)</span>）と、長方形 <span class="math inline">\([1/2,1]\times[-H,H]\)</span> の上での <span class="math inline">\(|\Gamma_j|\)</span> の正の下界（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/DirichletTheta.lean#L307"><code>exists_pos_le_norm_gaussianMellin</code></a>。<span class="math inline">\(\Gamma_j\)</span> は <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/DirichletTheta.lean#L43"><code>gaussianMellin</code></a>）を当てる（証明を読んだ）。つまり、箱の <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の部分（直線の上の <span class="math inline">\(1+it\)</span>、<span class="math inline">\(|t|\le H\)</span> を含む）は、零点が無いことを Mathlib から借りて、場合分けで外している。借りているのは、ひねり <span class="math inline">\(\chi=\xi\cdot(\cdot/d)\)</span> の原始指標の <span class="math inline">\(L\)</span> の非零性である。</p>
+<p>借りずに済む（見立て。Lean で確かめていない）。三線定理は帯 <span class="math inline">\(1/2\le\operatorname{Re}z\le2\)</span> で当てていて（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L205"><code>three_lines_bound_of_LFunction_eq_zero</code></a> の証明の注釈と、<code>norm_le_interp_of_mem_verticalClosedStrip’</code> の引数を読んだ）、零点 <span class="math inline">\(s\)</span> が帯の中に在ればよい。重み <span class="math inline">\(w=(\operatorname{Re}s-1/2)/(3/2)\)</span> について、指数の不等式 <span class="math inline">\(4\delta(1-w)-w\le-2\delta\)</span> は、<span class="math inline">\(4\delta-w(1+4\delta)\le4\delta-w\le4\delta-6\delta\)</span> と <span class="math inline">\(w\ge6\delta\)</span> から出て、<span class="math inline">\(w\le1/3\)</span>（<span class="math inline">\(\operatorname{Re}s\le1\)</span>）を使わない（Lean の <code>nlinarith</code> に渡す仮定も <span class="math inline">\(w\ge6\delta\)</span> と <span class="math inline">\(\delta&gt;0\)</span> だけ）。だから、</p>
+<ul>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L205"><code>three_lines_bound_of_LFunction_eq_zero</code></a> の仮定 <span class="math inline">\(\operatorname{Re}s\le1\)</span> を <span class="math inline">\(\operatorname{Re}s\le2\)</span> に替え（注意 <a class="ref" href="#rem:plan-three-lines">7.13</a>）、</p></li>
+<li><p><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L277"><code>eventually_rpow_lt_thetaTailIntegral</code></a> の長方形を <span class="math inline">\([1/2,2]\times[-H,H]\)</span> にし（<span class="math inline">\(\Gamma_j\)</span> は <span class="math inline">\(\operatorname{Re}s&gt;0\)</span> で <span class="math inline">\(0\)</span> にならず、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/DirichletTheta.lean#L307"><code>exists_pos_le_norm_gaussianMellin</code></a> の仮定は、コンパクトで <span class="math inline">\(\{\operatorname{Re}s&gt;0\}\)</span> に入ることだけ）、</p></li>
+<li><p><span class="math inline">\(\operatorname{Re}s&gt;2\)</span> の零点は、オイラー積（Mathlib の <code>LFunction_eq_LSeries</code> と <code>LSeries_ne_zero_of_one_lt_re</code>）で外す</p></li>
+</ul>
+<p>とすれば、箱の中の <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の零点も、三線定理の議論で <span class="math inline">\(J(\chi,T)&gt;T^{2\delta}\)</span> を与える。ひねった <span class="math inline">\(L\)</span> が直線の上の点に零点を持つ <span class="math inline">\(d\)</span> は、「悪い素数」（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L728"><code>IsBadPrime</code></a>）として数えられるだけで、零点密度の評価（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L734"><code>zero_density_quadTwist</code></a>、<span class="math inline">\(O(X^{1-\delta/2})\)</span>）は変わらない。数学として、零点密度の議論は、箱を <span class="math inline">\(\operatorname{Re}s\le1\)</span> で切る必要がない。<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性は、この段の便宜の場合分けである。</p>
+<p>同じ段の Mathlib の <code>not_summable_residueClass_prime_div</code>（<span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span>）は (ウ)。その証明は、名前の上では <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体での連続性（<code>continuousOn_LFunctionResidueClassAux</code>、<code>Mathlib/NumberTheory/LSeries/PrimesInAP.lean:289</code>）を経るが、実際に使うのは実の区間 <span class="math inline">\([1,2]\)</span> での連続性だけである（<code>LSeries_residueClass_lower_bound</code>、同じファイル :348。証明を読んだ）。区間 <span class="math inline">\([1,2]\)</span> の上の点は、<span class="math inline">\(s=1\)</span> と <span class="math inline">\(\operatorname{Re}s&gt;1\)</span> である。</p>
+<p><strong>定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a>（法を上げる所）：(ウ)。</strong>(0) の <span class="math inline">\(\rho=1\)</span>（<span class="math inline">\(\chi\ne1\)</span>）で <span class="math inline">\(L(1,\chi)\ne0\)</span> を使う（Mathlib の名前は <code>LFunction_ne_zero_of_one_le_re</code>、当てる点は <span class="math inline">\(s=1\)</span>）。判定法が <span class="math inline">\(\rho\ne1\)</span> しか扱わないので、場合分けとして要る。<span class="math inline">\(L(1,\chi)\ne0\)</span> は、極の型の段で、すでに要るものである。(5) の法を下げる所は、<span class="math inline">\(L(\rho,\chi&#39;)=L(\rho,\chi)\prod_{p\mid q_0,\,p\nmid q}(1-\chi(p)p^{-\rho})\)</span> の左辺が <span class="math inline">\(0\)</span> でないことから <code>left_ne_zero_of_mul</code> で出すので、オイラー因子の非零性も要らない。ゼータ（法 <span class="math inline">\(1\)</span> の主指標）は、法 <span class="math inline">\(18480\)</span> に上げると法 <span class="math inline">\(18480\)</span> の主指標になり、ほかの指標と同じに扱われる。<span class="math inline">\(s=1\)</span> は、主張の仮定 <span class="math inline">\(\chi\ne1\lor s\ne1\)</span> で除かれている。</p>
+<p><strong>臨界線への系（系 <a class="ref" href="s-5-3.html#cor:line">5.18</a>・<a class="ref" href="s-5-3.html#cor:zeta">5.21</a>）：使わない。</strong><a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean"><span class="src">New/Main.lean</span></a> は非零性の補題を引かない（証明を読んだ）。関数等式の補題 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/ZeroSymmetry.lean#L61"><code>ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero</code></a>（<span class="src">NumberTheory/ClassField/Analytic/ZeroSymmetry.lean:67</span>。いまの版の補題で、Mathlib のものではない。系 <a class="ref" href="s-5-3.html#cor:line">5.18</a> の証明の (3) で「Mathlib の」と書いたのは誤り）は、オイラー因子 <span class="math inline">\(1-\chi(p)p^{-s}\)</span> が <span class="math inline">\(\operatorname{Re}s\ne0\)</span> で <span class="math inline">\(0\)</span> にならないこと（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/ZeroSymmetry.lean#L28"><code>ClassField.prod_euler_factor_ne_zero</code></a>）を使うだけである。直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> と <span class="math inline">\(\operatorname{Re}s=0\)</span> は、系 <a class="ref" href="s-5-3.html#cor:line">5.18</a> では仮定 <span class="math inline">\(0&lt;\operatorname{Re}s&lt;1\)</span> で除かれる。系 <a class="ref" href="s-5-3.html#cor:zeta">5.21</a> では、零点 <span class="math inline">\(s\)</span> と <span class="math inline">\(1-s\)</span> の両方に定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> を当てるだけで、<span class="math inline">\(\operatorname{Re}s\ge1\)</span> の零点は、定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> そのものが除く。</p>
+<h3 id="zztok699zz-短い版ではどうか"><span class="secno" data-lv="2">7.6.3</span> 短い版では、どうか</h3>
+<p>短い版で同じ補題の使い手を <code>grep -rnw</code> で挙げ（<span class="src">grh-compact/src/</span>）、証明を読んだ。短い版の <code>entireL_ne_zero</code>（<span class="src">grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:55</span>）は、いまの版と同じ主張（<span class="math inline">\(\operatorname{Re}s\ge1\)</span> で <span class="math inline">\(E_\chi(s)\ne0\)</span>）である。</p>
+<ul>
+<li><p><strong>判定法</strong>（<code>entireL_ne_zero_of_primeError_le</code>、<span class="src">grh-compact/src/New/Endgame/OneSidedCriterion.lean:28</span>）：証明の最初の <code>by_cases (entireL_ne_zero χ) …</code> で、<span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> なら <code>entireL_ne_zero</code> をそのまま結論にし、<span class="math inline">\(\operatorname{Re}\rho&lt;1\)</span> の場合だけランダウの補題を使う。結論の <span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> の部分を借りる場合分けで、(イ)。結論が <span class="math inline">\(E_\chi(\rho)\ne0\)</span> の形なので、<span class="math inline">\(\rho=1\)</span> もこの場合分けに入り、短い版の <code>New.grh</code>（<span class="src">grh-compact/src/New/Main.lean:174</span>）には <span class="math inline">\(\rho=1\)</span> の場合分けが無い。</p></li>
+<li><p><strong>極の型</strong>（<code>isPolar_primeError</code>、<span class="src">grh-compact/src/New/Endgame/PrimeError.lean:69</span>）：<span class="math inline">\(\{\operatorname{Re}s\ge1\}\)</span> の全体での正則性（証明の中の <code>A</code>）を <code>entireL_ne_zero</code> で出し、条件 (c)、<span class="math inline">\(G(1)\in\mathbb{R}\)</span>（実軸への制限）、<span class="math inline">\(s=1\)</span> での留数に使う。(c) は、直線の上のすべての点を使う。</p></li>
+<li><p><strong>条件 (c) は、ランダウの補題で使われない（確かめた）。</strong>短い版の <code>IsPolar.landau</code>（<span class="src">grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:88</span>）は、最初の <code>obtain ⟨⟨m, C, Φ, M, hC, e, -, h⟩, Y, hY⟩ := h, …</code> で (c) の成分を <code>-</code> で捨てている。判定法も (c) を直接には引かない。(c) を取り出すのは、窓の補題の <code>IsPolar.eventually_moment_le</code>（<span class="src">grh-compact/src/New/Endgame/OneSidedCriterion.lean:41</span>、<code>h.elim fun m ⟨C, Φ, _, hC, e, A, _⟩</code> の <code>A</code>）だけである。</p></li>
+<li><p><strong><span class="math inline">\(d\)</span> の選び方</strong>（<span class="src">grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:166</span>）：いまの版と同じ場合分け（<code>le_of_not_ge (entireL_ne_zero _ · z)</code> で <span class="math inline">\(\operatorname{Re}s\le1\)</span>。長方形 <span class="math inline">\([1/2,1]\times[-y,y]\)</span>。三線定理の補題 <code>three_lines_bound_of_LFunction_eq_zero</code>（:25）の仮定も <span class="math inline">\(\operatorname{Re}s\le1\)</span>）。(イ)。</p></li>
+<li><p>前半と主不等式の側：素数の窓の円板（<span class="src">grh-compact/src/Lib/Analytic/Primes/AuxiliaryPrimes.lean:43</span>）は <span class="math inline">\(s=1\)</span> の近く、<span class="src">grh-compact/src/Lib/Cyclotomic/Voronoi/StickelbergerInteger.lean:46</span> は <span class="math inline">\(\operatorname{Re}s\ge2\)</span>。</p></li>
+</ul>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">いまの版</th>
+<th style="text-align: left;">短い版</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ランダウの補題</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">使わない（(c) を捨てる）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">極の型</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span> と実軸 <span class="math inline">\([1,\infty)\)</span>（ウ）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体（条件 (c)。窓の補題のためだけ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">片側の判定法</td>
+<td style="text-align: left;">実軸の点 <span class="math inline">\(x\ge1\)</span>（ウ）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> を場合分けで借りる（イ）</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方</td>
+<td style="text-align: left;">箱の <span class="math inline">\(\operatorname{Re}s\ge1\)</span> を場合分けで借りる（イ）</td>
+<td style="text-align: left;">同じ（イ）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GRH の <span class="math inline">\(\rho=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>（ウ）</td>
+<td style="text-align: left;">判定法の場合分けに含まれる</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">臨界線への系</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">使わない</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>短い版の方が、直線の上の点を議論の中で使う所が多い（判定法の場合分け、条件 (c)、<span class="math inline">\(d\)</span> の選び方の三つ。いまの版は <span class="math inline">\(d\)</span> の選び方の一つ）。短い版の判定法の場合分けは、証明を短くするためのもので（<span class="math inline">\(\rho=1\)</span> と <span class="math inline">\(\operatorname{Re}\rho\ge1\)</span> を一度に片づける）、議論としては、いまの版のように要らない。書き直しで短い版の形を取り入れるときは、この場合分けは取り入れない方がよい（見立て）。</p>
+<h3 id="zztok710zz-結論"><span class="secno" data-lv="2">7.6.4</span> 結論</h3>
+<p>段ごとの答えを、表にまとめる。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 12%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">種類</th>
+<th style="text-align: left;">議論として使う非零性</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ランダウの補題</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">なし</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">極の型</td>
+<td style="text-align: left;">(ウ)</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>（<span class="math inline">\(L(1,\psi)\ne0\)</span>、<span class="math inline">\(L(1,\psi\chi_d)\ne0\)</span>）と、実数 <span class="math inline">\(x&gt;1\)</span>（オイラー積）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">片側の判定法</td>
+<td style="text-align: left;">(ウ)</td>
+<td style="text-align: left;">実数 <span class="math inline">\(x&gt;1\)</span>（オイラー積）。直線の上の点は出力</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方</td>
+<td style="text-align: left;">(イ)</td>
+<td style="text-align: left;">箱の <span class="math inline">\(\operatorname{Re}s\ge1\)</span>（ひねった <span class="math inline">\(L\)</span>）。帯を <span class="math inline">\(\operatorname{Re}s\le2\)</span> まで使えば、<span class="math inline">\(\operatorname{Re}s&gt;2\)</span>（オイラー積）だけになる（見立て）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum\log p/p\)</span> の発散（Mathlib）</td>
+<td style="text-align: left;">(ウ)</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span> と実数 <span class="math inline">\(x&gt;1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a></td>
+<td style="text-align: left;">(ウ)</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">臨界線への系</td>
+<td style="text-align: left;">使わない</td>
+<td style="text-align: left;">なし</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p><strong>(ア) に当たる所は、後半には無い。</strong>後半は、<span class="math inline">\(L(1,\chi)\ne0\)</span>（法 <span class="math inline">\(q_0\)</span> のすべての指標と、そのひねり <span class="math inline">\(\psi\chi_d\)</span>）と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のオイラー積と、実軸の上の留数の符号だけで動き、直線の上の非零性を、結論の一部として、もう一度示している（定理 <a class="ref" href="s-5-2.html#thm:grh">5.14</a> は <span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> の主張で、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> を含む）。直線の上の非零性を議論として使うのは、いまの版では、前半の素数定理（古典的な零点の無い領域。A・B で消える）と、<span class="math inline">\(d\)</span> の選び方の場合分け（注意 <a class="ref" href="#rem:plan-three-lines">7.13</a> の直しで消える）の二つである。</p>
+<p><strong>最後の定理は、数学として、直線の上の非零性に依らない形にできる（見立て）。</strong>A・B と、<span class="math inline">\(d\)</span> の選び方の直しの後、主不等式の外で要る非零性は、<span class="math inline">\(s=1\)</span> での <span class="math inline">\(L(1,\chi)\ne0\)</span> と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のオイラー積だけになる。主不等式の側で見つけた使い手（上の参考の表の、Voronoi の補題とディリクレの定理）も、<span class="math inline">\(\operatorname{Re}s\ge2\)</span> と実の区間 <span class="math inline">\([1,2]\)</span> だけを使う（<code>grep</code> で見つけた範囲で。主不等式の側を網羅的に調べたのではない）。</p>
+<p><strong>Lean の依存では、直線の補題の名前は消えない。</strong>Mathlib の <code>LFunction_apply_one_ne_zero</code> は <code>LFunction_ne_zero_of_one_le_re</code> の特別な場合として示されている（<code>Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405</code>）。<span class="math inline">\(s=1\)</span> の場合の証明そのもの（二次の指標は係数の非負性から、ほかは 3-4-1 の不等式から）は、同じファイルの <code>private</code> の補題で、外からは引けない。<span class="math inline">\(\sum\log p/p\)</span> の発散も、名前の上では <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体での連続性を経る。名前を依存から消すには、<span class="math inline">\(L(1,\chi)\ne0\)</span> と、類の上の <span class="math inline">\(\sum\log p/p\)</span> の発散を、自前で示し直すことになる。Mathlib を先に使う方針（自前の定義・証明を増やさない）に反するので、勧めない。</p>
+<div class="env ex" data-num="7.13" id="rem:plan-three-lines"><p class="env-head"><span class="env-name">注意 7.13</span><span class="env-title">（予定の主張：三線定理による、箱の中の零点の評価（帯の全体））</span></p>
+<p> いまの版の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L205"><code>three_lines_bound_of_LFunction_eq_zero</code></a>（<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L212"><span class="src">Lib/Analytic/QuadraticTwist.lean:212</span></a>）の仮定 <span class="math inline">\(\operatorname{Re}s\le1\)</span> を、<span class="math inline">\(\operatorname{Re}s\le2\)</span> に替えたもの。いまの版にも短い版にも、この形の宣言は無い。</p>
+<p><span class="math inline">\(j\in\{0,1\}\)</span> ごとに、実数 <span class="math inline">\(C\)</span> が在って、次が成り立つ。<span class="math inline">\(\delta&gt;0\)</span>、<span class="math inline">\(T&gt;0\)</span>、正の整数 <span class="math inline">\(q\le T^2\)</span>、法 <span class="math inline">\(q\)</span> の原始的な指標 <span class="math inline">\(\chi\ne1\)</span> で <span class="math inline">\(\chi(-1)=(-1)^j\)</span>、<span class="math inline">\(J(\chi,T)\le T^{2\delta}\)</span> とする。<span class="math inline">\(s\in\mathbb{C}\)</span> が <span class="math inline">\(L(s,\chi)=0\)</span> と <span class="math inline">\(1/2+9\delta\le\operatorname{Re}s\le2\)</span> を満たすなら、 <span class="math display">\[|\Gamma_j(s)|^2\le C\,T^{-2\delta}.\]</span> ここで <span class="math inline">\(\Gamma_j(s)=\int_0^\infty z^je^{-\pi z^2}z^{s}\,dz/z\)</span>、<span class="math inline">\(J(\chi,T)=\int_{1/T}^\infty\bigl(|\theta_\chi(u)|+|\theta_{\mu\chi}(u)|\bigr)\,du/u\)</span>。</p>
+</div>
+<p>証明は、いまの版の証明のまま（見立て）：<span class="math inline">\(\Psi=\Gamma_jL\mathcal{M}-\Gamma_j^2\)</span> に、帯 <span class="math inline">\(1/2\le\operatorname{Re}z\le2\)</span> で三線定理を当てる。零点 <span class="math inline">\(s\)</span> が帯に入ることと、重み <span class="math inline">\(w\ge6\delta\)</span> しか使わない。使う側の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L277"><code>eventually_rpow_lt_thetaTailIntegral</code></a> は、主張を変えず、証明の中で、<span class="math inline">\(\operatorname{Re}s\le1\)</span> を出す一行（:297）を「<span class="math inline">\(\operatorname{Re}s&gt;2\)</span> ならオイラー積で <span class="math inline">\(L(s,\chi)\ne0\)</span>」に、長方形を <span class="math inline">\([1/2,2]\times[-H,H]\)</span> に替える。</p>
+
+<div class="pager"><span><a href="s-7-5.html">← 7.5 C と D</a></span><span><a href="s-7-7.html">7.7 変えた後に、何に依るか →</a></span></div></main></div></body></html>
