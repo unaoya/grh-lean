@@ -964,13 +964,47 @@ docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグ�
 このとき、法 $q_0$ のどのディリクレ指標 $\psi$ と、$s \ne 1$、$\operatorname{Re}s > \beta$ のどの $s\in\mathbb{C}$ についても $L(s,\psi) \ne 0$。
 \end{theorem}
 \begin{proof}
-$s_0$ を、$s_0 \ne 1$、$\operatorname{Re}s_0 > \beta$ の点とする。
-(1) 補題~\ref{lem:choose-d} を $H = |\operatorname{Im}s_0|$ で使い、類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_K}$（$\chi \bmod q_0$）が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le |\operatorname{Im}s_0|$ で消えないものを取る。
-(2) 補題~\ref{lem:polar} より $v \mapsto R_{d,q_0}(e^v)$ は極の型で、その領域では
-$r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\chi \ge 0$。
-(3) 実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$：$x$ は (1) の箱に入るので、(2) の式から $r(x)=n(x)/(\varphi(q_0)\,x(1-x))\in\mathbb{R}$。$\beta<x \le 1$ なら $x(1-x)\ge0$ と $n(x)\ge0$ から $r(x)\ge0$。$x \ge 1$ では $E_\chi(x) \ne 0$（\lean{entireL_ne_zero}）なので $n(x)=0$、$r(x)=0$。重み $\lambda_{d,q_0}$ の符号は使わない（注意~\ref{rem:residue-sign}）。
-(4) 仮定から $R_{d,q_0}(e^v) \le e^{(\beta-1)v}$。補題~\ref{lem:landau} で $r(s_0) = 0$。$s_0\ne0,1$ なので、(2) の式から $n(s_0) = \sum_{\chi}\ord_{s_0}E_\chi=0$。各項は $0$ 以上の整数なので $\ord_{s_0}E_\psi=0$、つまり $E_\psi(s_0) \ne 0$。$s_0 \ne 1$ なので $L(s_0,\psi) \ne 0$。
+（Lean の証明の段の順に書く。書き手が、Lean の証明（検査済みの版）を読んだ。）法 $q_0$ のディリクレ指標 $\psi$ と、$s_0 \ne 1$、$\operatorname{Re}s_0 > \beta$ の点 $s_0 \in \mathbb{C}$ を止める。示すことは $L(s_0,\psi) \ne 0$。
+
+\textbf{段 1：素数 $d$ を選ぶ}（補題~\ref{lem:choose-d}）。補題を、$N = q_0$、類 $a = d_0$、高さ $H = |\operatorname{Im}s_0|$ で使う（補題の五つめの仮定は、$8 \mid q_0$、$d_0 \equiv 7 \pmod 8$、$d_0$ と $q_0$ が素、から出る）。素数 $d \equiv d_0 \pmod{q_0}$ で、次を満たすものが取れる：法 $q_0$ のどの指標 $\chi$ と、箱
+\[
+  B = \{\, s \in \mathbb{C} : \operatorname{Re}s \ge \beta,\ |\operatorname{Im}s| \le |\operatorname{Im}s_0| \,\}
+\]
+のどの点 $s$ についても、$E_{\chi\chi_K}(s) \ne 0$（$K = \mathbb{Q}(\sqrt{-d})$）。箱 $B$ は、点 $s_0$ と、実軸の $x \ge \beta$ の部分を、含む。以下、この $d$ を使う。
+
+\textbf{段 2：剰余は、極の型である}（補題~\ref{lem:polar}）。$E(v) = R_{d,q_0}(e^v)$ は、留数
+\[
+  r(s) = \frac{1}{\varphi(q_0)\,s(1-s)} \sum_{\chi \bmod q_0}\bigl( \ord_s E_\chi - \ord_s E_{\chi\chi_K} \bigr)
+\]
+の極の型である。
+
+\textbf{段 3：箱の中では、ひねった側が消える。}段 1 より、$s \in B$ なら $\ord_s E_{\chi\chi_K} = 0$。だから、$s \in B$ で
+\[
+  r(s) = \frac{n(s)}{\varphi(q_0)\,s(1-s)},\qquad n(s) = \sum_{\chi \bmod q_0}\ord_s E_\chi .
+\]
+$n(s)$ は、ひねっていない $L$ 関数の、零点の位数の和で、$0$ 以上の整数である。
+
+\textbf{段 4：実軸の上で、留数は $0$ 以上。}実数 $x > \beta$ は、箱 $B$ に入るので、段 3 の式が使える。
+\begin{itemize}[nosep]
+  \item $\beta < x \le 1$ のとき：$x(1-x) \ge 0$、$n(x) \ge 0$ なので、$r(x) \ge 0$。
+  \item $x \ge 1$ のとき：$E_\chi(x) \ne 0$（\lean{entireL_ne_zero}）なので、$n(x) = 0$、$r(x) = 0$。
+\end{itemize}
+どちらでも $\operatorname{Re}r(x) \ge 0$。ここで、重み $\lambda_{d,q_0}$ の符号は、使わない（注意~\ref{rem:residue-sign}）。
+
+\textbf{段 5：片側の評価を、対数の目盛りで書く。}四つめの仮定を、段 1 の $d$ に使う：十分大きい $x$ で $R_{d,q_0}(x) \le x^{\beta-1}$。$x = e^v$ と置くと、十分大きい $v$ で
+\[
+  E(v) = R_{d,q_0}(e^v) \le e^{(\beta-1)v} .
+\]
+
+\textbf{段 6：ランダウの補題}（補題~\ref{lem:landau}）。段 2（極の型）、段 4（実軸の上の留数の符号）、段 5（片側の評価）が、補題の三つの仮定である。$\operatorname{Re}s_0 > \beta$ なので
+\[
+  r(s_0) = 0 .
+\]
+
+\textbf{段 7：位数が $0$。}$s_0 \in B$ なので、段 3 の式から $n(s_0)/(\varphi(q_0)\,s_0(1-s_0)) = 0$。$\operatorname{Re}s_0 > \beta > 0$ から $s_0 \ne 0$、仮定から $s_0 \ne 1$ なので、$n(s_0) = \sum_\chi \ord_{s_0}E_\chi = 0$。各項は $0$ 以上の整数なので、どの $\chi$ でも $\ord_{s_0}E_\chi = 0$。特に $E_\psi(s_0) \ne 0$。$s_0 \ne 1$ なので、$E_\psi(s_0) \ne 0$ は $L(s_0,\psi) \ne 0$ を意味する（定義~\ref{def:entireL}）。
 \end{proof}
+
+\interp 証明の形は、「$d$ を選んで、ひねった側を消す（段 1、段 3）$\to$ 残った留数は、実軸の上で符号が決まる（段 4）$\to$ ランダウの補題で、留数が消える（段 6）$\to$ 位数は負になれないので、一つずつ $0$（段 7）」である。数論の中身は段 1（補題~\ref{lem:choose-d}）に、解析の中身は段 6（補題~\ref{lem:landau}）に在り、ほかは、式の代入である。
 
 \begin{remark}
 \interp 係数が非負のディリクレ級数（ラプラス変換）は収束座標の上の実の点に特異点を持つ、という Landau の定理の型の議論。非負なのは、重み $\lambda$ ではなく、片側の評価が与える $e^{(\beta-1)v}-R_{d,q_0}(e^v)$ の側である。留数の符号は、ひねった側の零点を $d$ の選び方で避けることでそろう（注意~\ref{rem:residue-sign}）。そのため、仮定は一つの $d$ ではなく類の全部の素数 $d$ での評価になっている。ファイルの冒頭によれば、仮定は $L$ の実零点について何も要求しない（関連：Landau 1905、Montgomery–Vaughan §15.1–15.2、Suzuki arXiv 2411.07436）。
