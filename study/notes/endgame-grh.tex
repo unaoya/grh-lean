@@ -411,11 +411,7 @@ $G_{d,q}$ は、$d$ が奇数で $q$ と素なとき、$\operatorname{Re}s>1$ �
 \]
 この読みでは、$R_{d,q}(x)$ は、\textbf{$x$ より先での数え上げの誤差を、重み $1/y^2$ で平均したもの}（の符号を変えたもの）である。定数 $c_{d,q}$ は、ちょうど $R_{d,q}(x) \to 0$（$x \to \infty$）となる定数になっている。\textbf{これは、Lean では示していない。}既知の結果（この重みの素数定理）による読みである。
 
-\textbf{指数が $1$ 下がる。}囲みの式で読むと、$A_{d,q}(y) - y/\varphi(q) = O(y^\beta)$（$\beta<1$）なら $R_{d,q}(x) = O(x^{\beta-1})$ である（重み $1/y^2$ で指数が一つ下がる）。この仮定のもとでは、積分 $\int_1^\infty(A_{d,q}(y)-y/\varphi(q))\,y^{-s-1}\,dy$ が $\operatorname{Re}s>\beta$ で収束して連続なので、囲みの式は、素数定理を別に認めなくても成り立つ（書き手の計算。Lean では確かめていない）。だから $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
-\[
-  R_{d,q}(x) = O(x^{-1/2+\varepsilon})
-\]
-である。
+この式から、指数が $1$ 下がることが出る（解釈~\ref{int:exponent-drop}。三つの比較の「違い 1」）。
 \end{interpretation}
 %% END Z9TM
 
@@ -472,10 +468,22 @@ Alpöge の証明 & $\lambda_{d,q}(n)$ & \begin{tabular}[t]{@{}l@{}}類 $1$ の�
 
 \subsubsection{違い 1：指数が $1$ 下がる}
 
-%% BLOCK id=6LH3 kind=interp role=summary topic=remainder-tail
-%%   basis=reading collated=snap-20261205-1
+%% BLOCK id=6LH3 kind=interp role=main topic=exponent-drop
+%%   uses=Z9TM basis=hand-calc collated=snap-20261205-1
 \begin{interpretation}[指数が $1$ 下がる]\label{int:exponent-drop}
-数え上げの誤差が $O(y^\beta)$（$\beta<1$）なら $R_{d,q}(x)=O(x^{\beta-1})$ で、$\sqrt x$ 程度の誤差、つまり GRH にあたるのは $R_{d,q}(x)=O(x^{-1/2+\varepsilon})$ である（計算と、素数定理を別に認めなくてよい条件は、解釈~\ref{int:R-tail} の最後の段落）。
+剰余を、$x$ より先の誤差の積分として読む式（解釈~\ref{int:R-tail} の囲みの式）
+\[
+  R_{d,q}(x) = -\int_x^\infty \frac{A_{d,q}(y) - y/\varphi(q)}{y^2}\,dy
+\]
+で読むと、$A_{d,q}(y) - y/\varphi(q) = O(y^\beta)$（$\beta<1$）なら
+\[
+  |R_{d,q}(x)| \le \int_x^\infty O(y^{\beta})\,y^{-2}\,dy = O(x^{\beta-1})
+\]
+である（重み $1/y^2$ で、指数が一つ下がる）。この仮定のもとでは、積分 $\int_1^\infty(A_{d,q}(y)-y/\varphi(q))\,y^{-s-1}\,dy$ が $\operatorname{Re}s>\beta$ で収束して連続なので、囲みの式は、素数定理を別に認めなくても成り立つ（書き手の計算。Lean では確かめていない）。だから、ふつうの数え上げで $\sqrt x$ 程度の誤差、つまり GRH にあたるのは
+\[
+  R_{d,q}(x) = O(x^{-1/2+\varepsilon})
+\]
+である。
 \end{interpretation}
 %% END 6LH3
 
