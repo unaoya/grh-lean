@@ -47,11 +47,44 @@ excess-pN	超過と p_N（端数、Ω と c_1）	4 章
 m-balance	m の役目、m ≈ √x の釣り合い	4 章
 m-shape	m と空間の形（次元の差、符号の進み方の理由）	4 章
 error-origins	f m² b の型の誤差の、三つの出どころ	4 章
-special-primes-role	三つの特別な素数の役目、q_2² の合同条件	4 章
+special-primes-role	三つの特別な素数の役目（表と、p_N の目的）	4 章
 scales	大きさの条件、x の冪の一覧、何が自由で何が決まるか	4 章
-assembly	組み立て：六つの段、数を入れる確かめ、全体図、Lean のどこで消えるか	4 章
+assembly	組み立て：六つの段と、各段の数を入れた計算	4 章
 prime-kinds	素数は種類で分けて評価する	4 章
 six-terms-grounds	六つの項の式の細部と、根拠の定理の一覧	III 部の頭
+lift-inputs	なぜ、その入力に決めるか（型の対応、有限素点のデータの統一、上の列はシーソーが決める）	3 章
+jet-measures	jet の二つの測り方（大きさと割り切れ方）と、M/Ω の出どころ、鋭さ	3 章
+param-roles	パラメータの三つの役目と、打ち消し合う量の種類	4 章
+main-intent	main の意図（値を知らなくてよい）と、短い行の出どころ（上と下）	4 章
+normalization	正規化が共通であること（上の列と階数 1 の持ち上げ）	4 章
+main-pairs	主な組が k/2 個である理由	4 章
+wj-why	なぜ W_j を取るか（Y_0 から直接は定値に着かない）	4 章
+space-S	比較作用素と空間 S（符号 (2m, m)、s_+ の条件）	4 章
+slack	選び方に遊びが在る所（s_+、t = 5r、六つめの写し）	4 章
+why-quantities	なぜ、この量か：どの量に s_∞ と s_fin が入るか、大きさの合計 S	4 章
+pN-flow	p_N を選んだことが、どこに現れるか（制限のスカラー、p_N での損）	4 章
+q2-congruence	三つの特別な素数の合同条件 ≡ 1 mod q_2² の理由	4 章
+two-M-primes	M の側の素数が二つである理由	4 章
+bad-places	保型形式に条件が付く素点	4 章
+m-gain	m の得：rem が m 回数えられる	4 章
+loss-not-m	(甲) の誤差が m 倍にならない理由（衝突、例外の素数）	4 章
+m2-unavoidable	m² の損は避けられないか（推測）	4 章
+auto-comparisons	Lean での大きさの自動の比べ（と、理由を隠すこと）	4 章
+big-numbers	大きな数の条件（10^6、22、5、8、t = 5r の 5）の出どころ	4 章
+comparisons	主不等式の証明の中の、十四の比べ	4 章
+comparison-kinds	大きさの比べの三つの種類	4 章
+five-conditions	データの五つの条件は、どこで要るか	4 章
+lessons	書いていて分かったこと（4 章の大きさの条件と評価）	4 章
+lean-cancel	組み立ての段と、Lean の補題：どこで消えるか（短い行、利得、細かい打ち消し）	4 章
+estimates-figure	不等式の評価の全体図	4 章
+true-sizes	評価ごとの、定義の数と本当の大きさ	4 章
+grounds-y-arch	y の無限素点（長さ）の上界の式と、根拠の定理	III 部の頭
+grounds-y-fin	y の有限素点（指数）の上界の式と、根拠の定理	III 部の頭
+grounds-count	y の本数（定理 B）の式と、根拠の定理	III 部の頭
+grounds-F-arch	F の無限素点の上界の式（と等式 (H1)）と、根拠の定理	III 部の頭
+grounds-F-fin	F の有限素点の上界の式と、根拠の定理	III 部の頭
+grounds-z	補う族 z の上界の式と、根拠の定理	III 部の頭
+grounds-frame	枠組み（積公式から主不等式まで）の式と、根拠の定理	III 部の頭
 after-main-inequality	主不等式より後の話（一言と、もう一つの文書への参照だけ）	もう一つの文書
 certainty	確かさ（出どころと、読んだ範囲）	章の頭の箱
 open-points	決着していないこと	章の終わり
