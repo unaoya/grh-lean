@@ -2494,6 +2494,20 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 - `eventually_exists_data_at_natX₁` は、欄の名前から付いた名前。主張から付ける案を、報告に出す（変えるのは、案を見てから）。
 - 項 8（消す）と同じ所を触るので、合わせて行う。
 
+### レーン F へ：後半（片側の評価 → 非消滅）の整理（2026-12-05、人の決定。段 2 が検査済みに入ってから。段 3 と合わせて）
+
+人が決めた方針：後半は、数学としては、これ以上短くならない（重さは、ひねった L の実の零点を、d を動かして避けることから来る）。やるのは、**何に依存するかを、はっきりさせる**ことと、**読みやすくする**こと。主張が補題として決まっている所は、短いほうがよい（詰めて読めなくするのではなく、要らない中間の宣言や、同じ事実の二重の述べ方を、無くす）。
+
+1. **極の型の定義から、使われていない条件を外す。** `IsPolar` の条件のうち、「(s − 1)Φ(s) が Re s ≥ 1 で解析的」は、ランダウの補題 `IsPolar.landau` で使われていない（文書役が確かめた。もう一度、確かめてから）。外せば、`isPolar_primeRemainder` は、非零性を何も使わない、式の計算になる（いまは、この条件のために、直線 Re s = 1 の上の非零性を借りている）。s = 1 に極が無いこと（G(1) が実数であること）は、残す。
+2. **ラプラス変換の入口を、一つに。** 剰余のラプラス変換が (G(s)/s − c)/(s − 1) である、という一つの事実を、いま、後半のための `isPolar_primeRemainder` と、前半（窓の補題）のための `primeRemainderLaplaceNumerator`、`primeRemainderLaplace_eq_dslope`、`analyticAt_primeRemainderLaplaceNumerator`、`tendsto_primeRemainderLaplace_one` の、二通りで述べている。一つの形に揃える（どちらに寄せるかは、任せる。1 の後なら、窓の補題が要る解析性は、s = 1 の近くの円板についての一つの補題にできるはず＝段 3 の円板の話と同じ所）。
+3. **留数の補題二つ**（`tendsto_sub_mul_logDerivMean`、`tendsto_logDerivMean_residue`）：前のものが、後のものにしか使われないなら、一つに。
+4. **三線定理の帯を Re s ≤ 2 に**（`three_lines_bound_of_LFunction_eq_zero`、`eventually_rpow_lt_thetaTailIntegral`。Lib/Analytic/QuadraticTwist.lean）。下界の長方形を [1/2, 2] にすれば、Re s = 1 の上の非零性（Mathlib）を借りず、Re s > 1（オイラー積）だけで済む（文書役が、試しのファイルで通ることを確かめた：主張の ≤ 1 を ≤ 2 に、長方形の 1 を 2 に、2 行を 3 行に）。これで、後半の議論が、直線の上の非零性を使う所が無くなる。
+5. **ランダウの補題の書き方。** いまの版は約 210 行、短い版（grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean）は 61 行で、筋は同じ（Mathlib の complexMGF）。読める形を保ったまま、短くできる所を寄せる。段の注釈は残す。
+6. **名前。** `IsBadPrime` は役目から付いた名前。主張の数学で付ける案を、報告に（変えるのは、案を見てから）。
+7. d の選び方の主張（箱の全体で非零）は、**弱めない**。判定法が実際に使うのは一点と実の区間だけだが、零点密度の評価は箱の形で述べるのが自然で、弱めても証明は短くならない。
+
+1・2・4 が済むと、最後の定理が、数学として依るのは、L(1, χ) ≠ 0 の型の事実（ディリクレの定理：Σ log p / p の発散）、オイラー積（Re s > 1 の非零）、主不等式、になる見込み。済んだら、依存を、報告に書く（どの宣言が、Mathlib の `LFunction_ne_zero_of_one_le_re` を、まだ引くか。引く所が残るなら、どこで、なぜ）。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
