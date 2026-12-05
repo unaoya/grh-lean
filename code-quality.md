@@ -350,7 +350,7 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   群と表現 `Representations/{FiniteGL, SchurModule, DiscreteSeries, UnitaryGroups}` →
   保型形式とテータの一般論 `AutomorphicTheory/{AutomorphicForm, Weil, ThetaFunction, ThetaLift}` →
   ガロア表現の理論 `GaloisRepresentations/{PadicHodge, Existence, Compatibility, Selmer}` →
-  鍵になる定理 `KeyTheorems/{Exchange, PoincareMap, HeckeColength, GoodTwists}`（この証明のために示した、D を使わない定理）→
+  鍵になる定理 `KeyTheorems/{Exchange, PoincareMap, HeckeColength, GoodTwists, ChainVolume}`（この証明のために示した、D を使わない定理）→
   主な証明 `MainProof/{Data, UpperBound, LowerBound, MainInequality, Endgame}`。
   D を使うのは、主な証明の層の、5.1 に挙げた所だけ（`Data` の定義と、データの存在の定理も、主な証明の層に置く）。
   D から対象を作る塔の層 `LiftTower` は、残さない（5.1。前の案には在った層）。
@@ -361,13 +361,23 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   - **出口の定理は、一つの出口に、一つのファイル**（`TheoremC.lean` は、下界 C と補助の形式に分ける）。ファイルの名前は、主張の中身から付け直す
     （`TheoremA…`・`TheoremC` は由来の名前）。**出口のファイルの場所と名前を替えるのは、層を合わせる時の一度だけ。** それまでは、
     出口のファイルから、一般の宣言を主題の側へ出すことだけをする。
-  - `PrimeSums` は、主題に立てない（出口が無い）。D を取る部分は `Data/` の共有のファイルへ、一般の部分は数論の層へ。
+  - `PrimeSums` は、主題に立てない（出口が無い）。D を取る部分は `Data/` の共有のファイルへ、一般の部分は `AutomorphicTheory/ThetaFunction` の下へ
+    （テータ関数の定数を使うので、数論の層には置けない）。
   - **向き**：共有のファイルは、`Data` と主題のファイルと、ほかの共有のファイルを読む。主題のファイルは、共有のファイルも出口も読まない。出口のファイルは、共有のファイルを読む。
     **宣言を共有のファイル・出口の側へ移せるのは、移した後に、主題のファイルに使い手が残らない時。** D 版どうしが使い合っているものは、
     ひとかたまりで移す（使い手の D 版も、一緒に移すか、先に移っている）。使い手を数える道具は `study/tools/data_subject_users.py`
     （使い手を、出口／共有／同じモジュール／ほかの主題に分け、主題の使い手を、D 版か一般かに分けて数える）。
     一般の宣言（D を取らないもの）が D 版を使っている所は、先に、その一般の宣言を直す。
   - 主題ごとに共有のファイルへ移す作業は、空いているレーンが一人で、主題ごとに行う。
+  **`New/` に残る一般のファイルの行き先**（2026-12-06、利用者。表は `study/private/par/for-main/LAYOUT_STAGE4_20261206.{md,tsv}`）：
+  - 下界 C の手前の一般の定理（比較の作用素、鎖の行列式、格子の道、補助の形式など）は、新しい主題 `KeyTheorems/ChainVolume` に。
+  - 上界の一般の定理（整除、シーソー、大きさ）は、`AutomorphicTheory/ThetaLift` の下に。
+  - `NumberTheory/Levels` は、`AutomorphicTheory/AutomorphicForm/NumberTheory/Levels` の一か所に。
+  - データの存在の手前の、D を取らないファイル（`BehrendPlaces`・`DataScales`・`PrimeWindowNorms`）は、数論の層へ。`MainProof/Data/` へ行くのは `Existence.lean` だけ。
+  - **下の層に在るべき定義が上の層に在る所は、先に下ろす**（ヘッケ指標の L 関数、ℂ の instance、`FrobeniusCycle`、`Setting/Data.lean` の中の D を取らない宣言など）。
+  - **D を取る宣言と一般の宣言が混ざったファイルは、一般の部分を先に外へ出してよい**（一般の宣言は D 版を使っていない）。持ち主のレーンの区切りに合わせる。
+  - 宣言が無く import だけのファイルは、消す。二段めのフォルダの名前は、いまのまま動かす（付け直しは、最後にまとめて）。
+  - ファイルの移動は、一度に一人、一つの主題ずつ、検査を挟んで。
   「ガロア表現の理論」は、`Lib` のガロアの部分の全部（既知の側）。「鍵になる定理」の良いひねりは、`New/GoodTwists` の全部。
 - **上の層は、下の層を読む。** 同じ層の主題どうしは、読み合ってよい（依存のデータで、輪が無いことを確かめる）。
   **主題の下のフォルダ（二段め）は、互いに読み合わない**（利用者）。
