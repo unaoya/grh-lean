@@ -2414,14 +2414,31 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 3. `ClassField.tendsto_primeRemainder`（`Zeros/PrimeNumberTheorem.lean`）は、最終の定理から使われていない。段 2 で、素数定理と一緒に消す（いまは、注釈 `OneSidedBound.lean`・`PrimeError.lean` の「`c_q` は、`R_q → 0` となる定数」という言い方が、これに頼っているので、段 2 で注釈も直す）。
 
 **段 2（窓の補題。この依頼の芯）**
-4. 窓の補題を足す（7 章の `rem:plan-window-now`、`rem:plan-moment`、`rem:plan-window`）。**直接の形**で述べる：変換が `(F s − F 1) / (s − 1)` の形（`integral_primeRemainder`、`primeRemainderLaplace_eq_dslope`）で、`F` が、閉円板 `|s − 4| ≤ 3` の近くで解析的、という仮定から、十分大きい `t` と `X ∈ [0, e^t]` に、`u ∈ [t, t^2]` で `E u − X * E' u ≤ e^(−t)`。道具は `Tauberian.lean` の `iteratedDeriv_transform`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`norm_iteratedDeriv_dslope_le`。置き場所は、この三つの隣（ファイルの名前は、中身に合わせて付け直してよい）。仮定の形は、いまの `eventually_abs_le_inv_pow_of_transform` の `h_transform` に合わせると、差し替えが一か所で済む見込み。
+
+**段 2 の、出来上がりの形（2026-12-05、人が決めた）。**前半（主不等式 → 片側の評価）の主張を、次のものに絞る。
+- 入力（独立したまとまり）：**データの存在**（下の 5）。**窓の補題**（下の 4。解析の道具。ランダウの補題と対）。
+- 筋：主不等式 `New.star_inequality` → **データごとの片側の上界** `Data.primeRemainder_le`（下の 6。括弧つきの、丸めない形）→ **片側の評価** `eventually_primeRemainder_le_rpow`（下の 7）。
+- **整数での評価 `eventually_primeRemainder_natCast_le` は、独立した補題にしない。**片側の評価の証明の中の一段にする。素数定理の補題 `eventually_abs_primeRemainder_exp_le` も無くなるので、`New/OneSidedBound.lean` の前半は、「書き換え」と「片側の評価」の二つになる。
+
+4. 窓の補題を足す（7 章の `rem:plan-window-now`、`rem:plan-moment`、`rem:plan-window`）。
+   - **書く前に、道具を見比べる。**窓の補題と、ランダウの補題 `ClassField.IsPolar.landau`（`Lib/Analytic/Landau.lean`）は、同じ形をしている：どちらも、非負の関数のラプラス変換の、実の点でのテイラー係数がモーメントであることを使う（7 章の節「ラプラス変換を、前半と後半で、二度使うのは、なぜか」`sec:plan-twice`）。ランダウの補題は、Mathlib の `complexMGF`（測度のモーメント母関数。`iteratedDeriv_complexMGF`、`hasSum_taylorSeries_on_ball` など）で書かれている。**窓の補題も、同じ道具で書けるかを、先に確かめる。**書けて、長くならないなら、そちらで書き、ランダウの補題の隣（`Lib/Analytic/`）に置く。その場合、`Tauberian.lean` は、丸ごと消せる見込み。書けないか、長くなるなら、下の「直接の形」で書く。どちらにしたかと、理由を、報告に書く。
+   - **直接の形**：変換が `(F s − F 1) / (s − 1)` の形（`integral_primeRemainder`、`primeRemainderLaplace_eq_dslope`）で、`F` が、閉円板 `|s − 4| ≤ 3` の近くで解析的、という仮定から、十分大きい `t` と `X ∈ [0, e^t]` に、`u ∈ [t, t^2]` で `E u − X * E' u ≤ e^(−t)`。道具は `Tauberian.lean` の `iteratedDeriv_transform`、`integrableOn_and_integral_pow_mul_exp_neg_mul`、`norm_iteratedDeriv_dslope_le`。置き場所は、この三つの隣（ファイルの名前は、中身に合わせて付け直してよい）。仮定の形は、いまの `eventually_abs_le_inv_pow_of_transform` の `h_transform` に合わせると、差し替えが一か所で済む見込み。
    - `s = 1` の近くでの解析性に要るのは、主指標は極なので何も要らず、ほかの指標は `L(1, χ) ≠ 0` と連続性だけ（7 章の表）。Mathlib の補題の名前としては `LFunction_ne_zero_of_one_le_re`（いまの版の `entireL_ne_zero`、`analyticAt_logDerivMean_of_one_le_re`）を使ってよい。
-5. データの存在を、`x₁` を引数に取る形にする（7 章の `rem:plan-exists` と、小節「`x₁` を動かしても、データの存在は通るか」「データの存在を二段に分ける」）。`IsAdmissibleData` の `isLeast_b`・`log_N_mem` の `⌊exp W⌋₊` を、引数 `X₁` に。`firstMultiple_log_log_bounds` を「`X₁ ≤ e^W`」の仮定に一般化。出力の `W − 1 ≤ log x₁`（と `x^(ε/12) ≤ log x₁`）は、外す。主張の形：十分大きい `x` に、`c ∈ (0, x^ε]` が在って、`10^6 * log x ≤ log X₁ ≤ x^(ε/6)` のどの整数 `X₁` にも、`natX = x`、`natX₁ = X₁`、`logB ≤ 2 * x^ε`、`√x ≤ m`、`#aPlaces / #bPlaces = c` のデータが在る。**`c` を、`X₁` より先に出す**（`Φ_a`、`Φ_b` は `x` だけで決まる）。
+5. **データの存在を、独立したまとまりとして、`x₁` を引数に取る形で述べる**（7 章の `rem:plan-exists` と、小節「`x₁` を動かしても、データの存在は通るか」「データの存在を二段に分ける」）。`IsAdmissibleData` の `isLeast_b`・`log_N_mem` の `⌊exp W⌋₊` を、引数 `X₁` に。`firstMultiple_log_log_bounds` を「`X₁ ≤ e^W`」の仮定に一般化。出力の `W − 1 ≤ log x₁`（と `x^(ε/12) ≤ log x₁`）は、外す。主張の形：十分大きい `x` に、`c ∈ (0, x^ε]` が在って、`10^6 * log x ≤ log X₁ ≤ x^(ε/6)` のどの整数 `X₁` にも、`natX = x`、`natX₁ = X₁`、`logB ≤ 2 * x^ε`、`√x ≤ m`、`#aPlaces / #bPlaces = c` のデータが在る。**`c` を、`X₁` より先に出す**（`Φ_a`、`Φ_b` は `x` だけで決まる）。
    - 二段に分ける（`x`、`ε` だけで決まる前段：`n`、`W`、`m`、`r`、`s`、`q₁`、`E`、`Φ`、`q₂`、`Φ_b`、`#Φ_a`。`X₁` から決まる後段：`b`、重さ、`p₀`、`p₁`、`π_M`、`p_N`、`π_N`）のがよい、というのが文書の見立て。二段にすると、新しい中間の述語か構造が要るはず。**その形は、実装の前に、案として報告に書く**（欄の一覧と名前）。一段のまま `X₁` を引数にするだけなら、案は要らない。
    - `New.Data` の定義は、変えない。
 6. `Data.primeRemainder_le`（`New/OneSidedBound.lean`）を、絶対値に落とさない形にする（7 章の `rem:plan-data-bound`）：`R_{q₀}(x) ≤ φ(q₀) * c * (log b)^5 / m + (R_{q₀}(x₁) − c * R₁(x₁))`、`c = #Φ_a / #Φ_b`。丸めない（`(log b)^6` への丸めは、次の 7 で一度だけ）。
-7. 整数での評価 `eventually_primeRemainder_natCast_le` を、素数定理を使わない証明に替える（7 章の `rem:plan-x1`、`rem:plan-int`）：`t = 10^6 * log x + 1`、窓の補題で `u ∈ [t, t^2]`、`x₁ = ⌊e^u⌋`、段 1 の床の評価で `e^u` から `x₁` へ。結論の指数は、いまと同じ `−1/2 + 6ε`（定数は変わってよい。報告に書く）。
-8. 使われなくなったものを消す：`eventually_abs_primeRemainder_exp_le`、`eventually_abs_primeRemainder_le`、`tendsto_primeRemainder`、`Zeros/PrimeNumberTheorem.lean` の素数定理に固有の補題、`countError` の系統（`countError`、`abs_countError_le`、`intervalIntegrable_countError_div_sq`、`primeRemainder_eq_integral_countError_sub`、`abs_primeRemainder_sub_le`、`abs_primeRemainder_exp_sub_le`。使い手が残っていないことを確かめてから）、`Tauberian.lean` の、窓の補題に要らない補題。`eventually_norm_logDeriv_entireL_le`（`ZeroFreeRegion.lean`）は、段 3 で。
+7. 片側の評価 `eventually_primeRemainder_le_rpow` の証明を、素数定理を使わない形に書き直し、**整数での評価を、その中に畳む**（7 章の `rem:plan-x1`、`rem:plan-int`）。主張は、変えない。証明の段：
+   - (i) 実数 `y` に対し、`x = ⌊y⌋`。
+   - (ii) データの存在（5）から、係数 `c` を取る。
+   - (iii) `t = 10^6 * log x + 1`、窓の補題（4）で `u ∈ [t, t^2]` を取り、`x₁ = ⌊e^u⌋`。段 1 の床の評価で、`e^u` から `x₁` へ移る。その `x₁` のデータ `D` を取る。
+   - (iv) データごとの片側の上界（6）に入れる。**整数の点での評価** `R_{q₀}(x) ≤ (定数) * x^(−1/2 + 6ε)` が出る。
+   - (v) 段 1 の床の評価で、`R_{q₀}(y) ≤ R_{q₀}(x) + 12 / y`。`⌊y⌋^t ≤ 2 * y^t`（`natFloor_rpow_le_two_mul_rpow`）で、`y` の式に直す。
+   - (vi) 定数を、`ε` に吸わせる。
+   - **証明の中に、段ごとの注釈を書く。**特に (iv) の所に、「ここで、整数の点での評価が出る」ことと、その式（定数まで）を、注釈に書く（人の指示。整数での評価は、独立した補題にはしないが、証明の中で、その段が読めるように）。
+   - 畳んだ証明が、読みにくいほど長くなる時は、止めて、報告に書く（整数での評価を、名前の付いた補題のまま残す道に、戻せる）。
+   - 補助の補題（床の評価、`natFloor_rpow_le_two_mul_rpow`、`dvd_two_mul_succ_and_not_dvd_succ`）は、片側の評価の筋の中でなく、対象の定義の近く（剰余 `primeRemainder` の定義の在るファイルなど）に、一般の事実として置く。
+8. 使われなくなったものを消す：`eventually_primeRemainder_natCast_le`（7 に畳んだ後）、`eventually_abs_primeRemainder_exp_le`、`eventually_abs_primeRemainder_le`、`tendsto_primeRemainder`、`Zeros/PrimeNumberTheorem.lean` の素数定理に固有の補題、`countError` の系統（`countError`、`abs_countError_le`、`intervalIntegrable_countError_div_sq`、`primeRemainder_eq_integral_countError_sub`、`abs_primeRemainder_sub_le`、`abs_primeRemainder_exp_sub_le`。使い手が残っていないことを確かめてから）、`Tauberian.lean` の、窓の補題に要らない補題。`eventually_norm_logDeriv_entireL_le`（`ZeroFreeRegion.lean`）は、段 3 で。
 
 **段 3（素数の窓の入力。上流が 28 モジュールなので、一つのコミットに分ける）**
 9. `ClassField.exists_prime_modEq_one_log_mem`（`Primes.lean`）の入力 `eventually_norm_logDeriv_entireL_le_near_one` を、古典的な零点の無い領域を経由しない証明に替える（7 章の `rem:plan-Lbound`、`rem:plan-disc`）：固定した円板での `|L(s, χ)| ≤ C_r * q^(2r)`（テータ級数のメリン変換。材料は `Lib/Analytic/DirichletTheta.lean` に在る）、Mathlib の 3-4-1 `norm_LFunction_product_ge_one` を `s = 1 + η` で、コーシーの評価。平方が自明な指標は、法 `M^2` の有限個の指標に帰着。`exists_prime_modEq_one_log_mem` の**主張は、変えない**。
