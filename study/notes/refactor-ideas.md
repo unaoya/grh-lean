@@ -1572,3 +1572,22 @@ Lean の側の考え：
 - **読んだ判断**：`riemannHypothesis` が使うのは N = 1、χ = 1 だけ（リーマン予想は、法 1680、類 839 の判定法一つに依る）。後半が Re s ≥ 1 の非零を使う四か所は、実質、Re s > 1 か s = 1 か実の点（三線を Re ≤ 2 に、窓を s = 1 の近くにすれば、L(1, χ) ≠ 0 と Re s > 1 だけ）。`Data.primeRemainder_le` の #Φ_a ≤ #Φ_b log b は、#Φ_b > 0 のためだけ。
 - **私の誤りの訂正**：「IsPolar の条件『(s − 1)Φ(s) が Re s ≥ 1 で解析的』は使われていないので外す」と人に言い、引き継ぎに書いたが、その条件は短い版の定義のもので、いまの版には無い。引き継ぎを訂正した。
 - **文書の誤り**：endgame の定義（パラメータ）が「18480 の倍数」と書いているが、Lean の Parameters は 1680 の倍数。18480 は、片側の評価と grh の主張にだけ出てくる。
+
+## 2026-12-05 追記：D を外し終えた所の、主張の点検（途中の点検。上界の側：長さ A(a)、割り切れ方 A(b)・jet・損。検査済み 8c69459f3 と、前の印 snap-20261204-1 を比べた。調べの報告による。方針は、人に見せて、これから決める）
+
+良くなった所：一般の定理の主張は、出どころの量のまま、丸めずに出るようになった（例：`le_divisibilityBound_sub_liftDiagramLoss`、`gaugeLe_weightedChainSum_of_empty_diagram_comparison`、`directionAmount_sub_remainder_add_two_mul_sum_gain_eq`）。「小さい非分裂の素数」のような条件が、中身（p < x₁、χ_K(p) ≠ 1）で見える。
+
+気になる型（機械で数えた件数は目安）：
+- **当てはめの肥大**：消した D 版の途中の補題が、出口の本文に流れ込んだ。`localSourceModule_gauge` 70 → 328 行、`exists_targetMinorCoordinates_projectedPoincare` 108 → 248 行、下界の側の一つは 199 → 641 行。150 行を超える D の宣言 4 → 8。種類ごとの局所の主張が、名前の付いた宣言として見えなくなった。
+- **名前の展開**：D 版の略記を消したので、当てはめが長い式を毎回書く（`columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a)` が 161 件、`ClassField.MFoldTwist D.E (D.M * D.N) D.m` が 111 件）。出口の主張は、前より読みにくい。
+- **丸めの移植**：一般の補題の仮定に、D 版の丸めた量（x^42、x^60）が、そのまま入っている（例：`lowColumnsAt_le` の仮定 `x ^ 42 + N * gap ≤ x ^ 60`。証明の一段目が本当の評価 ≤ firstWeight v + N * gap）。6 → 19 行。
+- **D の欄を写した仮定**（`isLargeDegree_of_logBounds` の 14 個の数の不等式、`upColengthExponent_le_of_pairWeights`）。
+- **include の隠れ仮定**（十二の仮定を section の全部の補題に入れる。ヘッダを読んでも何の定理か分からない）4 → 8。
+- **種類の集合の展開**（成分版の名前が無く、filter を毎回書く）1 → 7。**種類ごとの和が、証明の中の have にとどまる**（`sum_primeLossByKind_mul_log_le`）。
+- **履歴の注釈**（Rewritten from 0 → 20、former 10 → 21）。式の消えた docstring。D の言葉のままのファイルの冒頭。
+- **二重の一般補題**（`gainAtPrime_eq_zero_of_split_or_le` と `…_or_cutoff`）。使い手の無い定義 `IsLossFreePrime`。
+- 文字の不揃い（相手の素点、区切り x₁／X／cutoff、重さ W／weight／short、gap と halfGap）。
+
+残りの作業への方針の案（報告の案。人が決める）：(1) 一般の補題は、丸める前の評価で止める。(2) 種類と量には、成分を引数に取る名前を先に作る（略記を消す前に）。(3) 種類ごとの局所の主張と和を、宣言として立てる（目安：D の宣言が 150 行を超えたら切り出す）。(4) 仮定を include で入れない。(5) 一般の補題を足す前に、同じ主張の補題を、レーンをまたいで grep。(6) docstring の点検を、区切りの検査に入れる。
+
+人に聞くこと：当てはめの層に、短い略記（`D.columnCount` の類）を残してよいか／出口の外の大きな当てはめを、いつ切るか／`exceptionalPrimeLoss` の sSup／`DiagramWeightBounds`（構造の条件と数の不等式が混ざった述語）／A(a) の一般の定理が、シーソーを仮定に取る形（シーソーは、まだ D のまま）。
