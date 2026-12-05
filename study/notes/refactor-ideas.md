@@ -1591,3 +1591,13 @@ Lean の側の考え：
 残りの作業への方針の案（報告の案。人が決める）：(1) 一般の補題は、丸める前の評価で止める。(2) 種類と量には、成分を引数に取る名前を先に作る（略記を消す前に）。(3) 種類ごとの局所の主張と和を、宣言として立てる（目安：D の宣言が 150 行を超えたら切り出す）。(4) 仮定を include で入れない。(5) 一般の補題を足す前に、同じ主張の補題を、レーンをまたいで grep。(6) docstring の点検を、区切りの検査に入れる。
 
 人に聞くこと：当てはめの層に、短い略記（`D.columnCount` の類）を残してよいか／出口の外の大きな当てはめを、いつ切るか／`exceptionalPrimeLoss` の sSup／`DiagramWeightBounds`（構造の条件と数の不等式が混ざった述語）／A(a) の一般の定理が、シーソーを仮定に取る形（シーソーは、まだ D のまま）。
+
+## 2026-12-05 追記：「D を外した跡が、別の束や長い仮定の列に差し替えただけになっていないか」の読み（監視の側の調べ。報告の全文は、公開しない場所 study/private/par/for-main/surrogates/READING_20261205.md）
+
+要点（監視の知らせによる。文書役は、中身を確かめていない）：
+- 束 57 のうち疑い 11 を読んだ：「D の成分を詰め直しただけ」は 0。数の不等式の束が 2 つ（`ThetaFunction.SharpnessDegreeConditions`、`UnitaryGroups.Space.HasDeepLevelSizes`）。束のままか、ほどいて並べるかは、人が決める。
+- 仮定の多い定理（30 以上の 14 個ほか）：主な形は、D の欄の写しより、**下の補題の仮定の和を並べた、使い手が 1 個だけの包み**。強く当たるのは下界の側（AuxiliaryFormSpanning のグリッドの道の 5 定理、RegularFamily/DenominatorForLifts の、同じ約 30 個の仮定が 3 定理に写されている所、ChainVolumeBounds の `chainReciprocalLogBound_add_sum_le_of_level_and_weights`、ProductsSpan の `coefficientIntegral_spec_of_paddedMinorProd`）。ほかの仮定から出る・使っていない仮定が 13 件。厚い当てはめ 2 か所（約 600 行、255 行）。
+- 良い形の例：`ProductFormula.TwistedLattice.mul_remainder_le_of_short_family`。
+- くり返し出る仮定の群（構造の束の候補）7 つと、直す順の案が、報告の末尾に在る。
+
+扱い：上界の側の点検（同じ日の追記）と合わせて、**済んだ主題の直しの一覧**に入れる。code-quality.md 7.7 に足す候補：「下の補題の仮定の和を並べただけの、使い手が一つの包みを、一般の定理として立てない」。
