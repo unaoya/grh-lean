@@ -2441,7 +2441,7 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
 8. 使われなくなったものを消す：`eventually_primeRemainder_natCast_le`（7 に畳んだ後）、`eventually_abs_primeRemainder_exp_le`、`eventually_abs_primeRemainder_le`、`tendsto_primeRemainder`、`Zeros/PrimeNumberTheorem.lean` の素数定理に固有の補題、`countError` の系統（`countError`、`abs_countError_le`、`intervalIntegrable_countError_div_sq`、`primeRemainder_eq_integral_countError_sub`、`abs_primeRemainder_sub_le`、`abs_primeRemainder_exp_sub_le`。使い手が残っていないことを確かめてから）、`Tauberian.lean` の、窓の補題に要らない補題。`eventually_norm_logDeriv_entireL_le`（`ZeroFreeRegion.lean`）は、段 3 で。
 
 **段 2 の続き（後半のゴールの定理を、仮定の無い形で立てる。2026-12-05、人が決めた。段 2 の項 4〜8 の後に）**
-- いまの `New.LFunction_ne_zero_of_primeRemainder_le`（`New/Criterion.lean`）は、前半の結論（剰余の片側の評価 `h_bound`）を、**仮定**に取っている。人の指示：後半の中心の定理は、それを仮定にせず、**証明済みの定理 `eventually_primeRemainder_le_rpow` を使う**形で述べる。「片側の判定法」という呼び方も、やめる。
+- いまの `New.LFunction_ne_zero_of_primeRemainder_le`（`New/Criterion.lean`）は、前半の結論（剰余の片側の評価 `h_bound`）を、**仮定**に取っている。人の指示：後半の中心の定理は、それを仮定にせず、**証明済みの定理 `eventually_primeRemainder_le_rpow` を使う**形で述べる。仮定の付いた方（片側の判定法）も、いまの名前と主張のまま、残す。
 - **新しく立てる定理**（名前は、主張から付ける。案を報告に書く）：
   ```lean
   theorem … {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) (ψ : DirichletCharacter ℂ q₀)
@@ -2449,7 +2449,7 @@ ClassField.CriticalPair.lValueData (H : p.HasLiftRank n) (ϑ : ClassField.TameCh
   ```
   「法が 18480 の倍数のディリクレ L 関数は、`Re s > 1/2`（`s ≠ 1`）で消えない」。証明は、いまの `New.grh`（`New/OneSidedBound.lean`）の証明の、中ほどの部分：`β` を `1/2` と `re s` の間に取り、`d₀ = q₀ / 2 − 1`、`h_bound` を `eventually_primeRemainder_le_rpow` から出して、`New.LFunction_ne_zero_of_primeRemainder_le` に入れる。`β` は、主張に出ない（証明の中で選ぶ）。置き場所は `New/OneSidedBound.lean`（`eventually_primeRemainder_le_rpow` の後）か、それを読み込むファイル。
 - `New.grh` は、この定理を、法 `18480 * q` に当て、`LFunction_changeLevel` で法を下げるだけの、短い証明にする（`s = 1` の場合分けは残す）。主張は変えない。
-- **仮定の付いた方（`New.LFunction_ne_zero_of_primeRemainder_le`）は、道具として残す**（主不等式と関係のない、一般の主張：`8 ∣ q₀`、類のどの素数 `d` でも剰余の片側の評価が在れば、零点の無い半平面）。主張は、変えない。注釈の題（「One-sided criterion」）は、主張の中身を言うものに直す案を、報告に書く（文書では「剰余の片側の評価から、零点の無い半平面へ」と呼ぶ）。名前を変える必要は無い（名前は、すでに主張から付いている）。
+- **仮定の付いた方（`New.LFunction_ne_zero_of_primeRemainder_le`）は、道具として残す**（主不等式と関係のない、一般の主張：`8 ∣ q₀`、類のどの素数 `d` でも剰余の片側の評価が在れば、零点の無い半平面）。主張も、名前も、注釈の題（「One-sided criterion」。文書では「片側の判定法」）も、変えない。
 - 注釈に、次のことを書く（人との議論で、はっきりしたこと。文書の、片側の判定法の節にも書いてある）：(i) 仮定が「類の**すべての**素数 `d` について」なのは、`exists_entireL_quadTwist_ne_zero` が、良い `d` の存在だけを言い、どれかを選べないから。(ii) 符号の段 `h_nonneg`：ひねった側の位数が `d` の選び方で `0` になるので、留数は、ひねっていない側の位数の和 `n(s)` を `φ(q₀) s (1 − s)` で割ったもので、実軸の `β < x ≤ 1` で `≥ 0`。重みが非負であること（`lambdaKResidueClass_nonneg`）は、ここでは使わない。
 
 **段 3（素数の窓の入力。上流が 28 モジュールなので、一つのコミットに分ける）**
