@@ -532,6 +532,34 @@ Lean の構造体の欄は \texttt{dvd\_q₀ : 1680 ∣ q₀} と \texttt{q₀\_
 \end{remark}
 %% END FL2R
 
+%% BLOCK id=MEHV kind=interp role=main topic=parameters
+%%   lean=instPrimeSevenModEight,chiK_eq_one_of_dvd,five_le_of_chiK_ne_one,d_pow_ne_neg_one,towerRoot5040_spec,baseTwoExponent_spec,sixty_four_lt_d,coprime_q₁_d uses=8CV1,FL2R
+%%   basis=reading collated=snap-20261205-2
+\begin{interpretation}[パラメータの条件は、どこで、何のために要るか]\label{int:param-uses}
+条件 $1680\mid q_0$、$d$ は素数、$d\equiv q_0/2-1\pmod{q_0}$ の、それぞれの部分が、証明のどこで使われるかを、Lean の依存の表でたどり、行き着いた所の証明を読んで、まとめた（照合の版。確かさは、終わりに書く）。条件を直に使う宣言は $32$ 個で、どれも、最後の定理の依存の中に在る。使う所は、ほとんどが、主不等式の証明の側である。
+\begin{center}
+\small
+\begin{tabular}{p{0.2\linewidth}p{0.72\linewidth}}
+\toprule
+条件の部分 & 何のために要るか \\
+\midrule
+$16\mid q_0$ & $q_0\mid2(d+1)$ と合わせて $d\equiv7\pmod8$（\lean{instPrimeSevenModEight}）。これで、$2$ が $K=\mathbb{Q}(\sqrt{-d})$ で分解する（$\chi_K(2)=1$） \\[2pt]
+$8\mid q_0$ & $d\equiv3\pmod4$。$K$ を、ガウス和で $\mathbb{Q}(\zeta_d)$ に埋める（$E/\mathbb{Q}$ がアーベル拡大になる）。$\mathcal{O}_K=\mathbb{Z}[(1+\sqrt{-d})/2]$ \\[2pt]
+$4\mid q_0$ & $i\in E$（差積、ヴェイユ表現のデータ）。$2$ 進の位数の計算（\lean{baseTwoExponent_spec}）。$p_N\equiv1\pmod4$ から $p_N=\pi_N\bar\pi_N$。素数の窓の定理の仮定 \\[2pt]
+$2\mid q_0$、$3\mid q_0$ & $q_0$ と $q_1$ の素因数が同じになる。$q_1$ が偶数で、素数べきでない（$12\mid q_1$）。$3$ が $K$ で分解する。分解しない素数は $5$ 以上（\lean{five_le_of_chiK_ne_one}） \\[2pt]
+$5\mid q_0$、$7\mid q_0$ & 主に、$E$ が $1$ の原始 $5040$ 乗根を持つため（$5040=3\cdot1680$。\lean{towerRoot5040_spec}）。$7$ 乗根 $\eta$ から作る $\omega=-(\eta+\eta^2+\eta^4)$（$\omega\bar\omega=2$）を使って、$E/E^+$ が有限素点で不分岐であることなどを出す。ほかに、下界の側の「$p\nmid q_1d$ なら $p\ge7$」 \\[2pt]
+$d$ は素数 & $K$ の一般論。$q_1$ と $d$ が素（\lean{coprime_q₁_d}。これで $[E:K]=\varphi(q_1)$） \\[2pt]
+$q_0\mid2(d+1)$ & $d\equiv7\pmod8$。素数 $p\mid q_0$ は、どれも $K$ で分解する（\lean{chiK_eq_one_of_dvd}。$3$、$5$、$7$ を、個別には扱わない）。$d>64$（\lean{sixty_four_lt_d}） \\[2pt]
+$q_0\nmid d+1$ & $d$ のべきの類は、$q_0$ を法として $-1$ にならない（\lean{d_pow_ne_neg_one}）。類が $-1$ の、$b$ の素点（定義~\ref{def:data}）と、区別するため。この部分を使うのは、この一つの補題だけである \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{主不等式より後の部分}（この文書の本文）が、これらの条件から使うのは、$d\ne2$ と、$q_0$ と $d$ が素であること（補題~\ref{lem:polar}）、$q_0$ が偶数であること（定理~\ref{thm:criterion}）だけである。$1680$ という数の取り方は、最後の定理の強さに効かない：最後の定理は、指標を、法 $1680q$ に持ち上げて使う（定理~\ref{thm:grh}）。
+
+\textbf{確かさ。}表は、調査の報告による：条件を直に使う宣言と、そこから出る事実の使い手は、依存の表から機械で出し、行き着いた所の証明は、調べ手が読んだ（$5040$ 乗根の使い道の一部は、調べ手の下の調べによる）。$16$ が要ること（$q_0=840$、$d=419$ は、ほかの条件を満たすが $d\equiv3\pmod8$）と、$q_0\nmid d+1$ が $d\equiv7\pmod8$ には要らないことは、Lean で試した。書き手は、一つずつの証明を、自分では読んでいない。$5040$ 乗根の全部（$16\cdot9\cdot5\cdot7$）を要するのは、ガロア表現の側の一つの補題だけで、ほかは位数 $4$、$3$、$7$ の根で足りる、という見立てと、$d>64$ は $d\ge5$ の程度で足りる、という見立ては、Lean では確かめていない。もとのコードの $18480$ の因数 $11$ は、どこにも使われていなかった（付録「もとのコードからの変更点」）。
+\end{interpretation}
+%% END MEHV
+
 %% BLOCK id=G29N kind=def topic=data
 %%   lean=Parameters.q₁,Parameters.E,Data.f,Data.aPlaces
 %%   basis=lean-statement collated=snap-20261205-2
@@ -695,7 +723,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 
 %% BLOCK id=3HA7 kind=box topic=certainty,parameters
 %%   basis=reading collated=snap-20261205-2
-{\small \textbf{読んでいない所。}パラメータの条件 $1680 = 16\cdot3\cdot5\cdot7$ の各因数が要る理由（主不等式の証明の側の細部）は、読んでいない。ほかの読んでいない所は、それぞれの節の頭に書く。}
+{\small \textbf{読んでいない所。}パラメータの条件 $1680 = 16\cdot3\cdot5\cdot7$ の各因数が要る理由は、解釈~\ref{int:param-uses} に、調査の報告として、まとめた（一つずつの証明は、書き手は読んでいない）。ほかの読んでいない所は、それぞれの節の頭に書く。}
 %% END 3HA7
 
 

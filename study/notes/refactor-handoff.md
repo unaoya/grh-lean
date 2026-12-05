@@ -2625,6 +2625,18 @@ code-quality.md の 7.7 を、「こう書く」の形に書き直した（人�
 - 出口の周りの、済んだ主題の直し（丸めの移植、使い手が一つの包み、使われていない仮定、二重の一般補題、include、Rewritten from／former）は、その出口を畳む手入れの中で、一緒に済ませる（下書きの、出口ごとの「一緒に済ませたい直し」の欄）。
 - 区切りの報告に：出口の証明の行数（前 → 後）、直に呼ぶ D 版の数（三分けごと）、立てた中間の定理の一覧（名前と、主張の一文）、消えた D 版の数。
 
+### 五つのレーンと F へ：パラメータ P の条件の、小さな直し（2026-12-05、人が了承。出口を畳む作業・証明の整理の、ついでに。持ち場のファイルだけ）
+
+パラメータ P = (q₀, d) の条件が、どこで、どう使われているかを、全部調べた（記録は refactor-ideas.md の同じ日の追記）。その中の、小さな直し。**上流のファイル（Parameters の定義、FieldTower.lean、FieldsAndPlaces.lean など）に補題を足す必要が在るものは、足さずに、報告に案として書く**（上流は、配置の整理の時に、まとめて動かす）。
+
+望む形：条件から出る事実は、**名前の付いた補題で引く**。同じ導きを、証明の中で、その場で書き直さない。仮定は、証明が使う分だけにする。
+- その場で導き直している所を、補題で引く形に：「4 ∣ q₀」（`(by norm_num : 4 ∣ 1680).trans P.dvd_q₀` の類。CyclotomicDifferent.lean:303、Existence.lean:517、BehrendPlaces.lean:139、DataScales.lean:228）、「1680 ∣ q₁」（4 か所）、「分解しない素数 p は q₁ を割らない」（`chiK_eq_one_of_dvd` の対偶。PrimeDecomposition.lean:367、JetNormalForm.lean:164、ResolutionForms.lean:83、NormalForm.lean:115、NearPairs.lean:75）、gcd(q₀, d) = 1（2 か所）、d ≠ 2（2 か所）、`d_prime.pos`（6 か所）。補題の名前の案：`four_dvd_q₀`、`q₀_dvd_q₁`、`not_dvd_q₁_of_chiK_ne_one`、`coprime_q₀_d`、`d_ne_two`。置き場所が上流になるものは、案だけ。
+- 補題が在るのに、導き直している所：RepresentationData.lean:41（`two_dvd_q₀` が在る）、:70（`three_dvd_q₀` が在る）。
+- 仮定を、使う分だけに（持ち場の中で、主張が変わるので、変えたら報告に）：`not_q₂_dvd_mul_pow_mul` の 5 は 3 で足りる（読んだ判断）。`lettersReadThick`（CrystallineDefectData.lean:73）の「p ≥ 7」「primorial 7」は、6 で足りる見込み（読んだ判断。Lean で確かめてから）。`leastCongruentDegree_lt`、`primePairNormElement_spec` は、d ≡ 7 (mod 8) を「d > 3」の意味でしか使っていない。d が素数であることを「d > 0」にしか使っていない 6 か所。
+- 素数性の取り方が、`P.d_prime`（明示。14 か所）と `Fact.out` で混ざっている：持ち場の中では、どちらかに揃える（どちらにしたかを報告に）。
+
+**いまは、やらないもの**（人の決定：適当な時期に。配置の整理の時の、検討の材料）：一般の理論の `[PrimeSevenModEight d]` を、mod 8 を使わない宣言で弱めること。塔を、数 (q₀ d) の上に置いて、条件を使わない宣言（449）を P から切り離すこと。5040 乗根を 84 乗根に縮めること。
+
 ### そのほか
 
 - 次の印は、メインか人が求めた時に付けてほしい。
