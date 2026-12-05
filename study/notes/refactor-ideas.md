@@ -1601,3 +1601,4 @@ Lean の側の考え：
 - くり返し出る仮定の群（構造の束の候補）7 つと、直す順の案が、報告の末尾に在る。
 
 扱い：上界の側の点検（同じ日の追記）と合わせて、**済んだ主題の直しの一覧**に入れる。code-quality.md 7.7 に足す候補：「下の補題の仮定の和を並べただけの、使い手が一つの包みを、一般の定理として立てない」。
+- （2026-12-05、人の言葉。監視から）数の不等式の束二つ（`HasDeepLevelSizes`、`SharpnessDegreeConditions`）は、「使う所と述べている所が近くて、目印がはっきりするなら、一旦そのままでよい」。code-quality.md 7.7 (d) に、その旨を足した。残る直し：`eq_zero_of_stationary_petersson_restrictions` が、同じ 8 個をばらして並べ、中で詰め直している（束を取る形に）。`SharpnessDegreeConditions` の (4) は、素数ごとの付値の評価で、中身のある主張（束の欄でなく、補題に）。(1)(3) は `IsDegreeInWeightInterval` と重なる。
