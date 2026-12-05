@@ -44,6 +44,7 @@
         同じ文書の中：「定理~\\ref{ラベル}」の形（番号は TeX が付ける）。ラベルの無いブロックは、節の \\ref か、節の題
         別の文書：「『文書の題』の章『…』の定理『題』」の形（番号は書かない。題で指す）
       サイト（tex_to_html.py）は、同じ表を使い、別の文書への参照を、そのブロックの在るページへのリンクにする。
+      \\brefs{ID} は、別の文書を指す時の短い形（文書の題を省く。文の中で、文書を先に名指ししてある時に使う）。
       check は、(11) \\bref の行き先が在るか、も見る。ブロックを足した・動かした・題を変えた後は、brefs を回し直す。
 """
 import argparse
@@ -71,7 +72,7 @@ END = re.compile(r"^%% END\s+(\S+)\s*$")
 SECT = re.compile(r"^\\(section|subsection|subsubsection)\*?\{")
 ENV_NAME = {"definition": "定義", "theorem": "定理", "lemma": "補題", "proposition": "命題", "corollary": "系",
             "interpretation": "解釈", "remark": "注意", "example": "例", "question": "問い", "observation": "観察"}
-BREF = re.compile(r"\\bref\{([^}]*)\}")
+BREF = re.compile(r"\\brefs?\{([^}]*)\}")
 
 
 def fields(text):
@@ -252,7 +253,7 @@ def sections(path):
     return out
 
 
-def bref_text(b, same, title):
+def bref_text(b, same, title, short=False):
     """\\bref{ID} の出す文字（TeX）。same：引く側と同じ文書か。title：ブロックの在る文書の題。"""
     name = ENV_NAME.get(b["env"], "") if b["kind"] in ("def", "thm", "interp", "remark") else \
         {"figure": "図", "table": "表"}.get(b["kind"], "")
@@ -273,9 +274,9 @@ def bref_text(b, same, title):
         if b["seclabel"]:
             return "\\ref{" + b["seclabel"] + "}"
         return "節「" + b["sec_in"] + "」" if b["sec_in"] else "（" + b["id"] + "）"
-    t = "「" + title + "」"
+    t = "" if short else "「" + title + "」"
     if b["sec_top"]:
-        t += "の" + ("" if b["sec_top"].startswith("付録") or b["sec_top"] == "この文書について" or "前置き" in b["sec_top"] else "章") + "「" + b["sec_top"] + "」"
+        t += ("の" if t else "") + ("" if b["sec_top"].startswith("付録") or b["sec_top"] == "この文書について" or "前置き" in b["sec_top"] else "章") + "「" + b["sec_top"] + "」"
     if b["title"] and name:
         t += "の" + name + "「" + b["title"] + "」"
     elif b["sec_in"] and b["sec_in"] != b["sec_top"]:
@@ -303,6 +304,8 @@ def write_brefs(paths):
             for i in sorted(tab):
                 b, doc, title = tab[i]
                 f.write("\\@namedef{bref@" + i + "}{" + bref_text(b, doc == me, title) + "}\n")
+                if doc != me:   # \brefs：文書の題を省いた短い形（文の中で、文書を先に名指ししてある時に使う）
+                    f.write("\\@namedef{brefs@" + i + "}{" + bref_text(b, False, title, short=True) + "}\n")
             f.write("\\makeatother\n")
         print(f"参照の表：{out}（ブロックと見出し {len(tab)}）")
 
@@ -392,7 +395,7 @@ def main():
             if ln.startswith("%"):
                 continue
             for m in BREF.finditer(ln):
-                if m.group(1) not in ids and m.group(1) not in seclabs:
+                if "#" not in m.group(1) and m.group(1) not in ids and m.group(1) not in seclabs:
                     probs.append(f"{os.path.basename(p)}:{n}: \\bref{{{m.group(1)}}} の行き先が無い（タグの付いた文書の中に、その id のブロックも見出しも無い）")
     vocab = None
     if os.path.exists(a.topics):

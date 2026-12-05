@@ -8,7 +8,7 @@
 <h2 id="sec:depends"><span class="secno" data-lv="1">3.7</span> 何に依るか</h2>
 <p><span class="anchor"></span></p>
 <p>この節では、最後の定理（定理 <a class="ref" href="s-3-6.html#thm:grh">3.32</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.9</a>）の外で何に依るかを、照合の版（<code>7746e650a</code>）について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの点での事実を使うかを、Lean の証明を読み、依存をたどって確かめた結果を書く。</p>
-<h3 id="zztok589zz-使った事実の一覧"><span class="secno" data-lv="2">3.7.1</span> 使った事実の一覧</h3>
+<h3 id="zztok619zz-使った事実の一覧"><span class="secno" data-lv="2">3.7.1</span> 使った事実の一覧</h3>
 <p>「注釈」の欄は、Lean のファイルの注釈「Relation to the literature」の言い方と、それが挙げる文献で（Lean の注釈による）、既知の結果かどうかを、この文書で判定したものではない。MV は Montgomery–Vaughan, <em>Multiplicative Number Theory I</em>, 2007。「主題別」は、Lib・New のどちらでもない、主題のフォルダ（<span class="src">NumberTheory/ClassField/</span> など）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:89%;">
@@ -139,7 +139,7 @@
 </table></div>
 </div>
 <p><strong>使わなくなったもの。</strong>前の印（snap-20261205-1）で、算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余について <span class="math inline">\(|R_{d,q}(y)|\le(\log y)^{-B}\)</span>）と、それを示すタウバー型の定理（零点の無い領域から誤差項へ）を、窓の補題（補題 <a class="ref" href="sec-inputs-data-window.html#lem:window">3.11</a>）に替えて、消した（素数定理のファイルはファイルごと、タウバー型の定理のファイルから九つなど、合わせて 25 宣言。担当の報告による数）。照合の版では、さらに、古典的な零点の無い領域（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/</span> に在った <code>ZeroFreeRegion.lean</code> の 6 宣言）と、<span class="math inline">\(L\)</span> 関数の増え方の評価（同じ所の <code>LFunctionGrowth.lean</code> の 17 宣言。右半平面での初等的な評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L155"><code>norm_LSeries_char_le</code></a> だけは <span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean</span> に移した）を、ファイルごと消した。直線 <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体での非零性 <code>entireL_ne_zero</code> と、それを使っていた <code>analyticAt_logDerivMean_of_one_le_re</code> も消え、<span class="math inline">\(s=1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_one_ne_zero</code></a> と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L143"><code>entireL_ne_zero_of_one_lt_re</code></a> に分かれた（数と名前は、照合の版の差分の表 <code>removed.tsv</code>、<code>renamed.tsv</code>、<code>moved.tsv</code> による。書き手が、表と、照合の版のファイルで確かめた）。剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も、使い手が無かったので消した（解釈 <a class="ref" href="s-1-3.html#int:R-tail">1.11</a> の後の注意）。</p>
-<h3 id="zztok611zz-l-関数の非零性どの点で使うか"><span class="secno" data-lv="2">3.7.2</span> <span class="math inline">\(L\)</span> 関数の非零性：どの点で使うか</h3>
+<h3 id="zztok641zz-l-関数の非零性どの点で使うか"><span class="secno" data-lv="2">3.7.2</span> <span class="math inline">\(L\)</span> 関数の非零性：どの点で使うか</h3>
 <p><span class="math inline">\(L\)</span> 関数の非零性の事実を、弱い方から三つに分ける（書き手の知識による標準の整理。この文書では、Lean でも文献でも確かめていない）。</p>
 <ul>
 <li><p>① 一点での非零性 <span class="math inline">\(L(1,\chi)\ne0\)</span>（主指標でない <span class="math inline">\(\chi\)</span>）。ディリクレの算術級数定理（<span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span>）の要。実の指標は係数の非負性から、ほかの指標は実軸の点 <span class="math inline">\(1+\eta\)</span> での 3-4-1 の不等式から出る。</p></li>

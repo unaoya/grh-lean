@@ -395,7 +395,7 @@ def main():
     c = Conv(a)
     # \bref{ID}：ブロックの id で引く参照（block_tags.py brefs と同じ表）。同じ文書の中は \ref の形に直して、下の仕組みに任せる。
     # 別の文書は、そのブロックの在るページへのリンク（行き先は、その文書の出力のフォルダの anchors.tsv。無ければ目次へ）
-    if "\\bref{" in body:
+    if "\\bref{" in body or "\\brefs{" in body:
         import block_tags
         nd = os.path.dirname(os.path.abspath(a.tex))
         docs = sorted(os.path.join(nd, f) for f in os.listdir(nd) if f.endswith(".tex") and not f.endswith(".brefs.tex")
@@ -405,10 +405,10 @@ def main():
         anchors, noanchor = {}, set()
 
         def bref(m):
-            if m.group(1) not in tab:
-                return "[??" + m.group(1) + "]"
-            b, doc, dtitle = tab[m.group(1)]
-            txt = block_tags.bref_text(b, doc == me, dtitle)
+            if m.group(2) not in tab:
+                return "[??" + m.group(2) + "]"
+            b, doc, dtitle = tab[m.group(2)]
+            txt = block_tags.bref_text(b, doc == me, dtitle, short=bool(m.group(1)) and doc != me)
             if doc == me:
                 return txt
             stem = os.path.splitext(doc)[0]
@@ -417,10 +417,10 @@ def main():
                 anchors[stem] = dict(ln.rstrip("\n").split("\t") for ln in open(f, encoding="utf-8")) if os.path.exists(f) else {}
             page = anchors[stem].get(b["anchor"])
             if not page:
-                noanchor.add(m.group(1))
+                noanchor.add(m.group(2))
             href = f"../{stem}/{page}#{b['anchor']}" if page else f"../{stem}/index.html"
             return c.put(f'<a class="ref" href="{html.escape(href)}">') + txt + c.put("</a>")
-        body = re.sub(r"\\bref\{([^}]*)\}", bref, body)
+        body = re.sub(r"\\bref(s?)\{([^}]*)\}", bref, body)
         if noanchor:
             print(f"別の文書への参照で、行き先のページが分からないもの {len(noanchor)}（相手の文書を先に作ってから、もう一度回す）：{sorted(noanchor)[:8]}")
     pre = c.pre(body, preamble)

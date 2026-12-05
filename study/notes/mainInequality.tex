@@ -72,6 +72,7 @@
 
 % ブロックの id で引く参照（別の文書のブロックも引ける）。表は block_tags.py brefs が作る（<文書>.brefs.tex）
 \makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
+\makeatletter\DeclareRobustCommand{\brefs}[1]{\@ifundefined{brefs@#1}{\bref{#1}}{\@nameuse{brefs@#1}}}\makeatother
 \InputIfFileExists{\jobname.brefs.tex}{}{}
 \begin{document}
 \maketitle

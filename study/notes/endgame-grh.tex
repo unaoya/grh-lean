@@ -70,6 +70,7 @@
 \setcounter{secnumdepth}{0}
 % ブロックの id で引く参照（別の文書のブロックも引ける）。表は block_tags.py brefs が作る（<文書>.brefs.tex）
 \makeatletter\DeclareRobustCommand{\bref}[1]{\@ifundefined{bref@#1}{\textbf{[??#1]}}{\@nameuse{bref@#1}}}\makeatother
+\makeatletter\DeclareRobustCommand{\brefs}[1]{\@ifundefined{brefs@#1}{\bref{#1}}{\@nameuse{brefs@#1}}}\makeatother
 \InputIfFileExists{\jobname.brefs.tex}{}{}
 \begin{document}
 \maketitle
@@ -696,7 +697,14 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 %%   basis=reading collated=snap-20261205-3
 主不等式の証明は、別の文書「主不等式の証明」で解説する。話の軸は、\textbf{一つの数 $W \ne 0$ についての積公式の各項（各素点での大きさの対数）を、互いにうまく打ち消し合うように上から評価して、意味のある不等式を出す}ことである：積公式があるので上界の和は負になれず、打ち消した後に $-m\cdot\mathrm{rem}$ と誤差の項が残る（\bref{part:story}）。
 
-その文書は、三つの部と付録からなる。第 I 部「筋」（章「主張と、不等式が出る仕組み」（抽象的な形を含む）、章「舞台：データ、空間、量」（当てはめを含む））、第 II 部「なぜ、打ち消し合うか」（章「テータ持ち上げたち」、章「辻褄を合わせるパラメータ」（組み立てを含む））、第 III 部「六つの項を、評価する」（前置き「六つの項と、根拠の定理」と、短いベクトルの長さ（無限素点）、短いベクトルの指数（有限素点）、短いベクトルが張ること、体積の逆数 $F$、良いひねり、補うベクトルの各章）、付録（記録、記号の表、発想の経緯）。以前の呼び名の定理 A(a)、A(b)、B は、第 III 部の初めの三つの章（上界の側）、定理 C は、章「体積の逆数 $F$」（下界の側）にあたる。
+その文書は、三つの部と付録からなる。
+\begin{itemize}[nosep]
+  \item 第 I 部「筋」：\brefs{part:story}（積公式と、抽象的な形を含む）、\brefs{part:stage}（当てはめを含む）。
+  \item 第 II 部「なぜ、打ち消し合うか」：\brefs{part:tools}、\brefs{part:design}（組み立てを含む）。
+  \item 第 III 部「六つの項を、評価する」：\brefs{sec:MI-ground}、\brefs{part:A}、\brefs{part:Ab}、\brefs{part:B}、\brefs{part:C}、\brefs{part:twists}、\brefs{part:aux}。
+  \item 付録：\brefs{part:notes}、\brefs{sec:symbols}、\brefs{part:origin}。
+\end{itemize}
+以前の呼び名の定理 A(a)、A(b)、B は、第 III 部の初めの三つの章（上界の側）、定理 C は、\brefs{part:C}（下界の側）にあたる。
 
 定理~\ref{thm:star} は、\bref{33CG} と同じものである。主不等式の中の数 $m$、$f$、$a$、$b$ が、主不等式の証明の中で、対象として何か（$m$ はテータ持ち上げの本数、$f$ は $E$ の無限素点の数、など）は、\bref{BZDL} に在る。主不等式より後で、四つの数がどう効くか（$f$、$a$、$b$ は両辺で打ち消し合い、評価の強さを決めるのは $m$ だけであること）は、この文書の章「主不等式から、リーマン予想へ」の節「主不等式を、剰余の言葉に」の解釈~\ref{rem:four-numbers} に在る。$m$ を $\sqrt{x}$ の程度に取る理由は、\bref{sec:MI-why-m} と \bref{sec:MI-m} にある。データの大きさの条件が証明のどこで要るか（\bref{sec:MI-scales}）、$b$ の素点の集合 $\Phi_b$ が疎であることの役目（章「テータ持ち上げたち」の解釈「$s_{\mathrm{fin}}$ が生まれる場所」）、$p_N$ の窓の大きさ（\bref{part:stage} と \bref{part:design}）も、その文書が扱う。どこまで確かめたかは、その文書の各章の「確かさ」に書いてある。この文書では証明に立ち入らず、以下、定理~\ref{thm:star} からリーマン予想までの流れを解説する。
 %% END UA8E
