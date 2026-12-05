@@ -3,7 +3,7 @@
 <title>4.1 何と何を、合わせるか — 主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{Cp:'\\\\mathbb{C}_p',cO:'\\\\mathcal{O}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">4</span>辻褄を合わせるパラメータ</a><ol><li><a href="sec-match-params.html" class="cur"><span class="no">4.1</span>何と何を、合わせるか</a></li><li><a href="sec-accounts.html" class=""><span class="no">4.2</span>量の勘定：超過、<span class="math inline">\(p_N\)</span>、利得、長さの上界</a></li><li><a href="sec-MI-m.html" class=""><span class="no">4.3</span><span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-three-primes-role.html" class=""><span class="no">4.4</span>三つの特別な素数の、役目</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">4.5</span>大きさの条件と、誤差の出どころ</a></li><li><a href="sec-MI-primekinds.html" class=""><span class="no">4.6</span>素数の種類：三つの側を、並べる</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">4.7</span>組み立て：六つの段と、全体図</a></li></ol></li><li><a href="part-A.html" class=""><span class="no">5</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">7</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">8</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">9</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">10</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式の証明 筋、なぜ打ち消し合うか、六つの項の評価（grh-lean の grh 版）</a><ol><li><a href="part-assembly.html" class=""><span class="no">1</span>主張と、不等式が出る仕組み</a></li><li><a href="part-stage.html" class=""><span class="no">2</span>舞台：データ、空間、量</a></li><li><a href="part-tools.html" class=""><span class="no">3</span>テータ持ち上げたち</a></li><li><a href="part-design.html" class=""><span class="no">4</span>辻褄を合わせるパラメータ</a><ol><li><a href="sec-match-params.html" class="cur"><span class="no">4.1</span>何と何を、合わせるか</a></li><li><a href="sec-accounts.html" class=""><span class="no">4.2</span>量の勘定：超過、<span class="math inline">\(p_N\)</span>、利得、長さの上界</a></li><li><a href="sec-MI-m.html" class=""><span class="no">4.3</span><span class="math inline">\(m\)</span> の役目：<span class="math inline">\(\sqrt{x}\)</span> と、空間の符号</a></li><li><a href="sec-three-primes-role.html" class=""><span class="no">4.4</span>三つの特別な素数の、役目</a></li><li><a href="sec-MI-scales.html" class=""><span class="no">4.5</span>大きさの条件と、誤差の出どころ</a></li><li><a href="sec-MI-primekinds.html" class=""><span class="no">4.6</span>素数の種類：三つの側を、並べる</a></li><li><a href="sec-MI-assembly.html" class=""><span class="no">4.7</span>組み立て：六つの段と、全体図</a></li></ol></li><li><a href="unnumbered-28.html" class=""><span class="no"></span>第 III 部の前置き：六つの項と、根拠の定理</a></li><li><a href="part-A.html" class=""><span class="no">5</span>短いベクトルの長さ（無限素点）：定理 A(a)</a></li><li><a href="part-Ab.html" class=""><span class="no">6</span>短いベクトルの指数（有限素点）：定理 A(b)</a></li><li><a href="part-B.html" class=""><span class="no">7</span>短いベクトルが張ること：定理 B と、ポアンカレ写像</a></li><li><a href="part-C.html" class=""><span class="no">8</span>体積の逆数 <span class="math inline">\(F\)</span></a></li><li><a href="part-twists.html" class=""><span class="no">9</span>良いひねり</a></li><li><a href="part-aux.html" class=""><span class="no">10</span>補うベクトル：補助の形式</a></li><li><a href="part-notes.html" class=""><span class="no">A</span>記録：調べた経過と、定義の形についての議論</a></li><li><a href="sec-symbols.html" class=""><span class="no">B</span>記号の表</a></li><li><a href="part-origin.html" class=""><span class="no">C</span>発想の経緯</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="part-design.html">4 辻褄を合わせるパラメータ</a></div>
 <h2 id="sec:match-params"><span class="secno" data-lv="1">4.1</span> 何と何を、合わせるか</h2>
 <p><span class="anchor"></span></p>
@@ -43,7 +43,7 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>短い行が、上と下で、同じ量を出して、消える</strong>（<span class="math inline">\(\mathrm{main}\)</span>）</td>
 <td style="text-align: left;">上の列の短い行の長さ <span class="math inline">\(w(\tau)\)</span>（<span class="math inline">\(k\)</span> 本）と、階数 <span class="math inline">\(1\)</span> の持ち上げの行の長さ <span class="math inline">\(c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]\)</span>。本数：主な組 <span class="math inline">\(k/2\)</span> 個を二乗して <span class="math inline">\(k\)</span> 本ぶん、持ち上げ <span class="math inline">\(m\)</span> 本。<strong>正規化が共通</strong>：どちらも、尺度 <span class="math inline">\(\pi_M\cdot\varpi_{\mathrm{jet}}\)</span> と、真空の尺度の冪で、正規化してある（Lean で確かめた。下の「正規化が共通であること」）。行の長さのずれは、無限素点では単調性、有限素点では数 <span class="math inline">\(t\)</span> で払う</td>
-<td style="text-align: left;">解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">3.3.6</a>、<a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">2.4.7</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-lift-jet.html#int:sfin-birth">3.3.6</a>、<a class="ref" href="sec-stage-quantities.html#int:MI-main-vs-smain">2.4.6</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
@@ -55,13 +55,13 @@
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>長い行の、大きさの超過を消す</strong></td>
 <td style="text-align: left;">素数 <span class="math inline">\(p_N\)</span> の窓：<span class="math inline">\(\log p_N \approx m\log(\bar{w}\,M\,\mathrm{rd}_E/2\pi)\)</span>。制限のスカラー <span class="math inline">\(\prod_\tau\tau(\bar\pi_N)^{-n_\tau}\)</span></td>
-<td style="text-align: left;">解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">4.2.2</a>、<a class="ref" href="sec-accounts.html#int:MI-excess2">4.2.1</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-accounts.html#int:MI-pNflow">4.2.3</a>、<a class="ref" href="sec-accounts.html#int:MI-excess2">4.2.2</a></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><strong>残る量が、知りたい素数の和になる</strong></td>
 <td style="text-align: left;">体 <span class="math inline">\(K\)</span>（重み <span class="math inline">\(\Lambda_K\)</span>、周期 <span class="math inline">\(\Omega\)</span>）。素点の集合 <span class="math inline">\(\Phi_a\)</span>（<span class="math inline">\(1 \bmod q_0\)</span>）と <span class="math inline">\(\Phi_b\)</span>（<span class="math inline">\(-1 \bmod q_0\)</span>）。重さ：<span class="math inline">\(\Phi_b\)</span> で <span class="math inline">\(b\)</span>、ほかで <span class="math inline">\(a/x_1\)</span>。相手の素点 <span class="math inline">\(u(-\nu)\tau\)</span> の重さが、どの類を、どこまで数えるかを決める</td>
-<td style="text-align: left;">解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess">2.4.4</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">3.3.6</a></td>
+<td style="text-align: left;">解釈 <a class="ref" href="sec-stage-quantities.html#int:MI-excess">2.4.3</a>、<a class="ref" href="sec-lift-jet.html#int:sfin-birth">3.3.6</a></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
@@ -97,7 +97,35 @@
 </table></div>
 </div>
 </div>
-<div class="env ex" data-num="4.1.2"><p class="env-head"><span class="env-name">解釈 4.1.2</span><span class="env-title">（持ち上げの組ごとに見ると）</span></p>
+<div class="env ex" data-num="4.1.2"><p class="env-head"><span class="env-name">解釈 4.1.2</span><span class="env-title">（<span class="math inline">\(\mathrm{main}\)</span> の意図と、短い行の出どころ（表の 3、4））</span></p>
+<p><span class="anchor" id="int:MI-main-intent"></span> <strong><span class="math inline">\(\mathrm{main}\)</span> の意図。</strong>持ち上げた形式の「大きさ <span class="math inline">\(-\)</span> 割り切れ方」は、行ごとの和で、短い行の分が <span class="math inline">\(\mathrm{main}\)</span>、長い行の分が、超過と <span class="math inline">\(m\cdot\mathrm{rem}\)</span> である。<span class="math inline">\(\mathrm{main}\)</span> は、とても大きい（行が <span class="math inline">\(mkf\)</span> 本）が、値を知る必要がない：上界の側（定理 A(a)）の上界にも、下界の側（体積の側。<a class="ref" href="part-C.html#part:C">8</a>）の下界にも、同じ式で出て、組み立てで消える。だから、短い行については、素数の分布を、何も仮定しない。使う性質は、消えることと、<span class="math inline">\(\mathrm{main} \ge 0\)</span> だけである。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">短い行の出どころ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">上界の側</td>
+<td style="text-align: left;">ヤング図形 <span class="math inline">\(\kappa_X\)</span> の、高さ <span class="math inline">\(k\)</span> の列：各 <span class="math inline">\(\tau\)</span> に、長さ約 <span class="math inline">\(w(\tau)\)</span> の行が <span class="math inline">\(k\)</span> 本。持ち上げ <span class="math inline">\(m\)</span> 本</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">下界の側</td>
+<td style="text-align: left;">体積を <span class="math inline">\(L\)</span> 値に落とした後、<span class="math inline">\(L\)</span> 値を、小さい持ち上げ（<span class="math inline">\(U(1)\)</span> から定値の <span class="math inline">\(U(2z)\)</span> へ）のノルムに戻す所。主な組 <span class="math inline">\((\nu, z)\)</span> 一つが、各 <span class="math inline">\(\tau\)</span> に、一行（長さ <span class="math inline">\(c(\tau) - z\)</span>）を出す。持ち上げ一本あたり <span class="math inline">\(k/2\)</span> 個の組（理由は解釈 <a class="ref" href="#int:MI-mainpairs">4.1.5</a>）、ノルムの二乗で <span class="math inline">\(2\)</span> 倍、持ち上げ <span class="math inline">\(m\)</span> 本</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>下界の側で形を合わせているのは、補助の空間 <span class="math inline">\(V_j\)</span> の図形ではなく、<span class="math inline">\(L\)</span> 値の組 <span class="math inline">\((\nu, z)\)</span> の取り方である。長い行は、源 <span class="math inline">\(X_0\)</span> の形式の重さから来るもので、下界の側の <span class="math inline">\(L\)</span> 値（指標の重さは <span class="math inline">\(z \le c(\tau) \le 4b\)</span>）には、出ない。</p>
+</div>
+<div class="env ex" data-num="4.1.3"><p class="env-head"><span class="env-name">解釈 4.1.3</span><span class="env-title">（持ち上げの組ごとに見ると）</span></p>
 <p>どの持ち上げと、どの持ち上げを、何で合わせてあるか。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -143,7 +171,7 @@
 </table></div>
 </div>
 </div>
-<div class="env ex" data-num="4.1.3"><p class="env-head"><span class="env-name">解釈 4.1.3</span><span class="env-title">（正規化が共通であること（表の 3））</span></p>
+<div class="env ex" data-num="4.1.4"><p class="env-head"><span class="env-name">解釈 4.1.4</span><span class="env-title">（正規化が共通であること（表の 3））</span></p>
 <ul>
 <li><p><strong>同じ二つの定数で、正規化してある。</strong>上の列の核（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ColumnLiftData.lean#L267"><code>Data.liftKernel</code></a>）は、微分を <span class="math inline">\(\pi_M\cdot\varpi_{\mathrm{jet}}\)</span> 倍で測り（Lean では <code>star piMBar * jetScale</code>。平行移動の整性は、共役の <span class="math inline">\(\bar\pi_M x_j\)</span> で述べる）、データは、整な真空（真空 <span class="math inline">\(\times\)</span> 真空の尺度の、階数乗）の平行移動である。階数 <span class="math inline">\(1\)</span> の持ち上げ（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/PairLifts/CharacterLiftNorm.lean#L207"><code>normalizedPairLift</code></a>）は、持ち上げに、（真空の尺度）<span class="math inline">\({}^{\text{階数}}\cdot(\pi_M\cdot\varpi_{\mathrm{jet}})^{\text{行の長さの和}}\)</span> を掛けたものである。</p></li>
 <li><p><strong><span class="math inline">\(\pi_M\)</span> と <span class="math inline">\(\bar\pi_M\)</span> が噛み合って、損が <span class="math inline">\(0\)</span> になる仕組み。</strong>割り切れ方の定理（定理 <a class="ref" href="sec-jet.html#thm:jetdiv">3.4.6</a> (1)）は、水準 <span class="math inline">\(\delta\)</span> の標準のデータ <span class="math inline">\(\mathrm{Std}_p(\delta)\)</span>（定義 <a class="ref" href="sec-jet.html#def:vacuumcomb">3.4.2</a>）を尺度 <span class="math inline">\(c\)</span> で見ると、ゲージが高々 <span class="math inline">\(\bigl(|\iota(c)|_p/|\iota(\bar\delta\,d)|_p\bigr)^{\mathrm{B}(\kappa)}\)</span> 倍になる、という形である。上の列の平行移動は、<span class="math inline">\(\bar\pi_Mx_j\)</span> が整（定義 <a class="ref" href="sec-chain.html#sub:def:weak">5.1.3</a> (a)。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/AdmissibleTranslateCombinations.lean#L61"><code>ThetaLift.Seesaw.weightedChainTranslations</code></a>）なので、データは、水準 <span class="math inline">\(\delta = \bar\pi_M\)</span> の標準のデータである（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/ThetaLift/UpperRow/ChainValuation.lean#L92"><code>New.Data.IsWeakChainDatum.translateDatum_mem_standardData</code></a>）。核の尺度は <span class="math inline">\(c = \pi_M\)</span>（Lean の <code>star piMBar</code>）。だから <span class="math inline">\(c/\bar\delta = 1\)</span> で、因子は <span class="math inline">\(|\iota(d)|_p^{-\mathrm{B}(\kappa)}\)</span> だけになり、<span class="math inline">\(p \ne d\)</span> では <span class="math inline">\(1\)</span>、つまり損が <span class="math inline">\(0\)</span> である（前の版の <code>IsWeakChainDatum.gaugeLe_chain_one</code> の証明。注釈も「データは <span class="math inline">\(\delta = \bar\pi_M\)</span> について標準で、尺度は <span class="math inline">\(\bar\delta\)</span>」と言っていた。いまの版では、この補題は消え、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/UpperBound/Divisibility/RestrictedChainValuation.lean#L21"><code>CyclotomicTower.Parameters.mem_raises_one_of_standardData_of_prime_ne</code></a> と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/AutomorphicTheory/ThetaLift/Chains/ChainGauge.lean#L36"><code>ThetaLift.gaugeLe_weightedChainSum</code></a> を直に使う）。<span class="math inline">\(p \nmid M\)</span> では、どの <span class="math inline">\(\delta\)</span> でもよく、<span class="math inline">\(\delta = 1\)</span> と <span class="math inline">\(|\iota(\pi_M)|_p \le 1\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Levels/LevelM/PadicGeneratorNorm.lean#L15"><code>NumberFields.norm_padic_star_le_one_of_isIntegral</code></a>）を使う。</p></li>
@@ -154,7 +182,7 @@
 <li><p><strong>行の長さは、どちらも、ちょうど <span class="math inline">\(w(\tau)\)</span> ではない。</strong>本当は、どちらも、持ち上げの重さ <span class="math inline">\(w_j(\tau) = w(\tau) + (2j + 1)\tfrac{\Delta}{2}\)</span> の近くにある（主な組の指標が、<span class="math inline">\(j\)</span> 本目の持ち上げの重さに結びついているから）。Lean は、どちらも、<strong>共通の基準 <span class="math inline">\(w(\tau)\)</span></strong> と比べている：上の列は、短い行の長さ <span class="math inline">\(\le w(\tau) + h_2^2\)</span>、階数 <span class="math inline">\(1\)</span> は、<span class="math inline">\(c(\tau) - z \in [w(\tau), w(\tau) + x^{42}]\)</span>。ずれの費用：上の列は、無限素点で、箱の数ぶんの損、有限素点で、図形の比べの損（丸め <span class="math inline">\(x^{60}\)</span>）。階数 <span class="math inline">\(1\)</span> は、無限素点で、単調性（向きが有利なので、ただ）、有限素点で、数 <span class="math inline">\(t\)</span>（<span class="math inline">\(|\sigma(t)| \le \exp(fmb/k)\)</span>）。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="4.1.4"><p class="env-head"><span class="env-name">解釈 4.1.4</span><span class="env-title">（主な組が <span class="math inline">\(k/2\)</span> 個である理由（表の 3））</span></p>
+<div class="env ex" data-num="4.1.5"><p class="env-head"><span class="env-name">解釈 4.1.5</span><span class="env-title">（主な組が <span class="math inline">\(k/2\)</span> 個である理由（表の 3））</span></p>
 <p><span class="anchor" id="int:MI-mainpairs"></span></p>
 <ul>
 <li><p><strong>定義が点 <span class="math inline">\(z\)</span> に課すのは、<span class="math inline">\(m &lt; z \le r\)</span> だけ。</strong>主な組（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/Twists/CriticalPairs.lean#L69"><code>Data.CriticalPair.IsMainPair</code></a>）の条件は、ほかに、<span class="math inline">\(z \ge 2\)</span>、<span class="math inline">\(1 \le j \le m\)</span>、馴分岐の部分が <span class="math inline">\(\omega^j\)</span>、各素点 <span class="math inline">\(v\)</span> で <span class="math inline">\(w_j + r - t \le c(v) \le w_j\)</span> で、どれも <span class="math inline">\(z\)</span> によらない。</p></li>
@@ -164,7 +192,7 @@
 <li><p><strong>ほかの組は、誤差に入る。</strong>ひねらない値では、比が <span class="math inline">\(1\)</span> になって消える。有限素点では、比の逆数を一つ <span class="math inline">\(\rho\)</span> で抑え、<span class="math inline">\(5m\)</span> 個を二乗して <span class="math inline">\(10m\rho\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/LowerBound/HeckeValues/HeckeValueFactors.lean#L103"><code>norm_padic_normalizedHeckeValueReciprocal_le</code></a>）。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="4.1.5"><p class="env-head"><span class="env-name">解釈 4.1.5</span><span class="env-title">（なぜ、<span class="math inline">\(W_j\)</span> を取るか：<span class="math inline">\(Y_0\)</span> から、直接、定値の空間へは、持ち上げられない）</span></p>
+<div class="env ex" data-num="4.1.6"><p class="env-head"><span class="env-name">解釈 4.1.6</span><span class="env-title">（なぜ、<span class="math inline">\(W_j\)</span> を取るか：<span class="math inline">\(Y_0\)</span> から、直接、定値の空間へは、持ち上げられない）</span></p>
 <ul>
 <li><p><strong>行き先の符号は、選べない。</strong>無限素点でのテータ対応では、源の型（パラメータと符号）と、持ち上げの重さ（中心 <span class="math inline">\(-w_j\)</span>）を決めると、行き先の符号が決まる：中心より上にある成分は、符号を保ち、下にある成分は、符号が反転する（解釈 <a class="ref" href="sec-MI-m.html#int:MI-m-twosources">4.3.5</a>）。</p></li>
 <li><p><strong><span class="math inline">\(j\)</span> 本目の持ち上げ一本で、定値に着く源の符号は、一通りしか無い</strong>：中心 <span class="math inline">\(-w_j\)</span> より上の成分が <span class="math inline">\(+\)</span>、下の成分が <span class="math inline">\(-\)</span>。これが、<span class="math inline">\(W_j\)</span> の符号 <span class="math inline">\((k + j - 1,\ m - j)\)</span> である。</p></li>
@@ -174,7 +202,7 @@
 </ul>
 <p>まとめると：下の列は、<span class="math inline">\(m\)</span> 本つないで、初めて定値に着く。一本ずつの寄与を、測れる形にするには、一本ごとに、「その一本で定値に着く」ような源が要り、それが、<span class="math inline">\(W_j\)</span> である。</p>
 </div>
-<div class="env ex" data-num="4.1.6"><p class="env-head"><span class="env-name">解釈 4.1.6</span><span class="env-title">（比較作用素と、空間 <span class="math inline">\(S\)</span>：なぜ、符号 <span class="math inline">\((2m, m)\)</span> か）</span></p>
+<div class="env ex" data-num="4.1.7"><p class="env-head"><span class="env-name">解釈 4.1.7</span><span class="env-title">（比較作用素と、空間 <span class="math inline">\(S\)</span>：なぜ、符号 <span class="math inline">\((2m, m)\)</span> か）</span></p>
 <p><strong>構成</strong>（<span class="math inline">\(j\)</span> 本目の持ち上げについて。七つの段と、出てくる空間を、図 <a class="ref" href="#fig:comparison">4</a> に描いた）。</p>
 <ol class="ol-arabicparen">
 <li><p><strong>運ぶ形式</strong>：定数 <span class="math inline">\(1\)</span> を、負の定値の <span class="math inline">\(I_m^-\)</span> から、<span class="math inline">\(S\)</span> へ、テータで持ち上げたもの。多項式は <span class="math inline">\(\prod_\tau\det(y^-_\tau)^{s_+}\)</span>（<span class="math inline">\(s_+\)</span> は、<span class="math inline">\(S\)</span> の正の個数）。</p></li>
@@ -239,7 +267,7 @@
 </table></div>
 </div>
 <ul>
-<li><p><strong>結論：<span class="math inline">\(s_+ = 2m\)</span> は、範囲の中から選んだ一つである。</strong>下は「<span class="math inline">\(s_+\)</span> は偶数で、<span class="math inline">\(s_+ \ge \max(2, m)\)</span>」、上は桁違いに緩い不等式。<span class="math inline">\(s_+ = 2m\)</span> を強いる等式は無い。いちばん安いのは <span class="math inline">\(s_+ = m\)</span>。「<span class="math inline">\(s_+ \le 2m\)</span>」も、条件ではない（詰め物を <span class="math inline">\(3m\)</span> に固定した場合だけの話）。<span class="math inline">\(2m\)</span> を選んだ理由を述べた注釈も、無い。主な組の個数 <span class="math inline">\(k/2\)</span> は、<span class="math inline">\(s_+\)</span> によらない（解釈 <a class="ref" href="#int:MI-mainpairs">4.1.4</a>）。</p></li>
+<li><p><strong>結論：<span class="math inline">\(s_+ = 2m\)</span> は、範囲の中から選んだ一つである。</strong>下は「<span class="math inline">\(s_+\)</span> は偶数で、<span class="math inline">\(s_+ \ge \max(2, m)\)</span>」、上は桁違いに緩い不等式。<span class="math inline">\(s_+ = 2m\)</span> を強いる等式は無い。いちばん安いのは <span class="math inline">\(s_+ = m\)</span>。「<span class="math inline">\(s_+ \le 2m\)</span>」も、条件ではない（詰め物を <span class="math inline">\(3m\)</span> に固定した場合だけの話）。<span class="math inline">\(2m\)</span> を選んだ理由を述べた注釈も、無い。主な組の個数 <span class="math inline">\(k/2\)</span> は、<span class="math inline">\(s_+\)</span> によらない（解釈 <a class="ref" href="#int:MI-mainpairs">4.1.5</a>）。</p></li>
 <li><p><strong><span class="math inline">\(W^\flat\)</span> の階数が奇数である理由。</strong>三度目の交換の階数の等式から <span class="math inline">\(2z_* = r + \mathrm{rk}\,W^\flat\)</span> で、<span class="math inline">\(r\)</span> は奇数（<span class="math inline">\(3\)</span> の冪）なので、<span class="math inline">\(z_*\)</span> が整数であるには、<span class="math inline">\(\mathrm{rk}\,W^\flat\)</span> が奇数でなければならない。再生公式の不等式と合わせて、最小は <span class="math inline">\(2(s_+ + m) + 1\)</span>（<span class="math inline">\(s_+ = 2m\)</span> で <span class="math inline">\(6m + 1\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/Exchange/DefiniteSpace/CarrierIndices.lean#L26"><code>FlatIndex</code></a>）。</p></li>
 <li><p><strong>ほかの数は、<span class="math inline">\(s_+\)</span> と <span class="math inline">\(s_- = m\)</span> から、導かれる</strong>：運ぶ形式の <span class="math inline">\(\det\)</span> の指数 <span class="math inline">\(= s_+\)</span>。<span class="math inline">\(E^{s_+ + m}\)</span>（二度目の交換の相手。三度目の交換で、<span class="math inline">\(W\)</span> の側に入る）。分岐した組の個数 <span class="math inline">\(= 2m + \tfrac{3s_+}{2}\)</span>（<span class="math inline">\(s_+ = 2m\)</span> で <span class="math inline">\(5m\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/KeyTheorems/Exchange/DefiniteSpace/CarrierHeckeIndices.lean#L44"><code>card_lowerExchangeRatioIndices</code></a>）。<span class="math inline">\(V&#39;&#39;\)</span> の階数 <span class="math inline">\(r + 9m + 1\)</span> の中の <span class="math inline">\(9m + 1\)</span> は、詰め物 <span class="math inline">\(3m\)</span> と、<span class="math inline">\(W^\flat\)</span> の <span class="math inline">\(6m + 1\)</span> の和。</p></li>
 <li><p><strong>詰め物の、正の部分 <span class="math inline">\(2m + (m - j)\)</span> 個の内訳</strong>：最初の <span class="math inline">\(2m\)</span> 個が、窓の幅（<span class="math inline">\(= s_+\)</span>）。残りの <span class="math inline">\(m - j\)</span> 個は、どこにも使われていない：<span class="math inline">\(V&#39;&#39;\)</span> の階数を、<span class="math inline">\(j\)</span> によらない数にするためだけのもの、と読める。合計が <span class="math inline">\(3m = \#S\)</span> になるのは、この選び方の結果である。</p></li>
@@ -250,7 +278,7 @@
 <p class="caption">図 4：比較作用素の作り（<span class="math inline">\(j\)</span> 本目の持ち上げについて。上の解釈の段 (0)〜(6)）。(1) は、ひねりによらない。ひねりは、(3) で、数 <span class="math inline">\(c_\vartheta\)</span> だけに押し込められ、(5) の右辺は、ひねりによらない。(3) の <span class="math inline">\(c_\vartheta\)</span> は、三度目の交換一つの係数ではなく、三つの交換の係数の積で、分母は、三つの組（<span class="math inline">\(z \le z_*\)</span>、<span class="math inline">\(z \le m\)</span>、<span class="math inline">\(z \le m/2\)</span>）の <span class="math inline">\(L\)</span> 値の積である（解釈 <a href="#int:C-cnonzero" data-reference-type="ref" data-reference="int:C-cnonzero">[int:C-cnonzero]</a>）。下の段は、出てくる空間の符号と階数（<a href="#sec:C-comparison" data-reference-type="ref" data-reference="sec:C-comparison">[sec:C-comparison]</a> の「比較作用素の作り」による）。ひねりの文字は、上の解釈に合わせて <span class="math inline">\(\vartheta\)</span> とした（<a href="#sec:C-comparison" data-reference-type="ref" data-reference="sec:C-comparison">[sec:C-comparison]</a> では <span class="math inline">\(\psi\)</span>）。</p>
 <p><span class="anchor" id="fig:comparison"></span></p>
 </div>
-<div class="env ex" data-num="4.1.7"><p class="env-head"><span class="env-name">解釈 4.1.7</span><span class="env-title">（表から読めること：鋭さを合わせる所と、運ぶ所）</span></p>
+<div class="env ex" data-num="4.1.8"><p class="env-head"><span class="env-name">解釈 4.1.8</span><span class="env-title">（表から読めること：鋭さを合わせる所と、運ぶ所）</span></p>
 <ul>
 <li><p><strong>鋭さは、二つの持ち上げ（上の列と、階数 <span class="math inline">\(1\)</span>）の間で、合わせてある。</strong>3 がその中心で、行の長さ、本数、正規化の三つを、そろえている。4〜6 は、そろえた上で、長い行の分だけが残り、それが、知りたい素数の和になるための設定である。</p></li>
 <li><p><strong>評価の鋭さを保つための設定が、7 と 8 である。</strong>どちらも、「相手の素点が、どこに落ちるか」の話で、素点の集合 <span class="math inline">\(\Phi_a\)</span>、<span class="math inline">\(\Phi_b\)</span> と、体 <span class="math inline">\(E\)</span> の大きさ、<span class="math inline">\(m\)</span> に、条件を付ける。7 は上界の側（<span class="math inline">\(\Phi_a\)</span> どうし）、8 は下界の側（<span class="math inline">\(\Phi_b\)</span> どうし）。</p></li>
@@ -258,7 +286,7 @@
 <li><p>役目で分けると（解釈 <a class="ref" href="part-design.html#int:MI-param-roles">4.0.1</a>）、6 が「量の形を決める」、3・4・5 が「ちょうど打ち消す」、7〜11 と、大きさの条件が「残りを小さくする、または、測れるようにする」に当たる。</p></li>
 </ul>
 </div>
-<div class="env ex" data-num="4.1.8"><p class="env-head"><span class="env-name">解釈 4.1.8</span><span class="env-title">（選び方に、遊びが在る所）</span></p>
+<div class="env ex" data-num="4.1.9"><p class="env-head"><span class="env-name">解釈 4.1.9</span><span class="env-title">（選び方に、遊びが在る所）</span></p>
 <p>主項 <span class="math inline">\(\mathrm{main}\)</span> に効く数（行の長さ、本数、正規化、負の個数）は、どれも、理由が在った。一方、誤差にしか効かない数には、条件を満たす範囲で選んであるだけ、というものが在る：</p>
 <ul>
 <li><p><span class="math inline">\(S\)</span> の正の個数 <span class="math inline">\(2m\)</span>：<span class="math inline">\(m\)</span> 以上の偶数であれば、足りる（上の解釈「比較作用素と、空間 <span class="math inline">\(S\)</span>」）。</p></li>

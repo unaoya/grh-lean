@@ -5,6 +5,11 @@ statement	主不等式の主張と、その読み	1 章
 route	証明の道筋	1 章
 product-formula	積公式の補題と、その使い方（上界の和は負になれない）	1 章
 abstract-form	抽象的な形（設定、理想の形、現実の形）	1 章
+abstract-letters	抽象的な形の文字（Rem、Main、Err など）の書き分けと、素数についての和の読み方	1 章
+abstract-ideal	理想の形（仮定 (H1)〜(H5) と、格子の絵）	1 章
+abstract-proof	抽象的な形の証明の筋（一つの数 W を、二通りに測る）	1 章
+abstract-real	現実の形（短いベクトルが基底に足りない。仮定 (H4′)〜(H7)）	1 章
+abstract-notes	抽象的な形の仮定の形についての注（独立な仮定、補い方、部分空間で済ませない理由）	1 章
 lean-layers	Lean の四つの層と、抽象的な形との対応	1 章
 exponent-iota	指数、一つの ι での評価	1 章
 one-number-W	測る一つの数 W と、六つの項	1 章
@@ -20,8 +25,14 @@ forms	空間と保型形式、ヤング図形（定義）	2 章
 maps	ポアンカレ写像、目標への写像	2 章
 quantities	主な量 s_∞、s_fin、main、rem の定義と読み	2 章
 rem-reading	rem は何のずれか、重さ w がどの類をどこまで数えるか、s_main	2 章
+sfin-classes	s_fin は何を数えるか：重みを付けた和、どの類をどこまで	2 章
+smain-reading	s_main は平均の主項：足して引く基準の値、Lean で使う三か所	2 章
+main-vs-smain	main と s_main は別の量	2 章
 prime-numbers	素数ごとの数：利得、損、割り切れる指数（定義）	2 章
 application	当てはめ：抽象的な形と具体的な対象の対応、七つの仮定の実現	2 章
+application-setting	当てはめ：設定の実現（空間、ひねり、格子、ノルム）	2 章
+application-notes	当てはめの注：仮定ごとの、表に入らない中身（誤差の分け方、ひねりの選び方など）	2 章
+inputs	入力の記号（u、L、𝓑）と、入力の側で丸めてある不等式	2 章
 lifts-overview	テータ持ち上げの全体像（出てくる持ち上げの表）	3 章
 lift-data	持ち上げ一本のデータ（何が強いられるか）	3 章
 lift-to-jet	持ち上げから jet へ（定値、有限和、行列の積、テイラー係数）	3 章
@@ -47,3 +58,4 @@ open-points	決着していないこと	章の終わり
 guide	道案内（章・節の頭の案内、読み方）	つなぎ
 history	経過の記録	付録
 symbols	記号の表	付録
+doc-principles	この文書の原則（環境は Lean の翻訳、読み方は解釈に）	この文書について

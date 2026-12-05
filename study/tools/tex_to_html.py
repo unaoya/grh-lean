@@ -184,6 +184,12 @@ class Conv:
                 self.secs.append((m.start(), "env", cur if e != "proposition*" else ""))
             else:
                 self.labels.setdefault(m.group(4), (cur, ""))
+        # \setcurrentlabel{文字}\label{L}：\ref{L} は、その文字を出す（番号の無い所に、名前で付けたラベル）
+        for m in re.finditer(r"\\setcurrentlabel\{([^}]*)\}\s*\\label\{([^}]*)\}", body):
+            self.labels[m.group(2)] = (m.group(1), "")
+        # 番号の無い節（\section*{題}\label{L}）：\ref{L} は、題の「：」の前を出す
+        for m in re.finditer(r"\\section\*\{([^{}]*)\}\s*\\label\{([^}]*)\}", body):
+            self.labels[m.group(2)] = (re.split("[：:]", m.group(1))[0], "")
         nums = {p: (lv, num) for p, lv, num in self.secs}
 
         # 二回目：置き換え
@@ -435,10 +441,12 @@ def main():
         if lab:
             p = p.replace(lab.group(0), lab.group(0).replace(f'<span class="anchor" id="{lab.group(1)}">', '<span class="anchor">'), 1)
         if lv == 1:
-            if not num:        # \section*：前付けとして index に入れる
+            if not num and not pages:   # 最初の章より前の \section*：前付けとして index に入れる
                 front += re.sub(r"^<h1", "<h2", p.replace("</h1>", "</h2>", 1))
                 chap = None
                 continue
+            if not num:        # 章の間に在る \section*（部の前置きなど）：番号の無い、一つのページにする
+                slug = slug or f"unnumbered-{len(pages)}"
             chap = dict(file=slug + ".html", lv=1, num=num, title=text, html=p, subs=[])
             pages.append(chap)
         elif chap is None:

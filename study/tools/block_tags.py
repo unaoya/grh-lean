@@ -25,13 +25,15 @@
 使い方：
   block_tags.py index <tex>... [--out 台帳.tsv]         台帳（TSV）を作る
   block_tags.py check <tex>... [--version grh-snapshot] [--topics study/notes/doc-topics.tsv]
-                               [--changed <印のフォルダ>/statement-changed.tsv]
+                               [--changed <印のフォルダ>/statement-changed.tsv] [--lines 行-行 ...]
       検査：(1) id の重複、頭と終わりの対応 (2) 欄の値 (3) 同じ事柄の role=main が二つ以上
             (4) 語彙に無い事柄 (5) uses の行き先 (6) lean の名前が版に在るか
             (7) 主張が変わった宣言に触れているブロック (8) タグの付いていない環境
             (9) 手で書いた章・節の番号（「3 章」「5.2 節」など。\\ref で引くべきもの）
             (10) どのブロックにも入っていない本文の行（タグを付け始めた文書では、0 でなければならない。
                  見出しの行と空行のほかは、全部、どれか一つのブロックに入る。入れ子は不可）
+      --lines を渡すと、(10) は、その行の範囲（両端を含む。いくつでも）の中だけを数える。
+      タグを付け終えた範囲だけを確かめる時に使う。
   block_tags.py new-id <tex>... [-n 個数]                まだ使っていない id を出す
   block_tags.py topics <tex>...                         事柄ごとに、ブロックを並べる（重複を見る）
 """
@@ -199,6 +201,7 @@ def main():
     ap.add_argument("--topics", default="study/notes/doc-topics.tsv")
     ap.add_argument("--changed")
     ap.add_argument("-n", type=int, default=10)
+    ap.add_argument("--lines", nargs="+", default=[], help="(10) を数える行の範囲（例：79-127 150-1515）")
     a = ap.parse_args()
 
     allb, probs, per = [], [], {}
@@ -291,6 +294,10 @@ def main():
         total = sum(1 for ln in lines if re.match(r"\\begin\{(definition|theorem|lemma|proposition|corollary|interpretation|remark)\}", ln))
         print(f"== {os.path.basename(p)}：ブロック {len(b)}、環境 {total} のうちタグの無いもの {len(un)}")
         out = outside_lines(lines, b)
+        if a.lines:
+            rng = [tuple(int(x) for x in r.split("-")) for r in a.lines]
+            out = [(n, s) for n, s in out if any(lo <= n <= hi for lo, hi in rng)]
+            print(f"   （--lines {' '.join(a.lines)} の中だけを数える）")
         print(f"   どのブロックにも入っていない本文の行：{len(out)}" + ("".join(f"\n      {n}: {t}" for n, t in out[:8]) if b and out else ""))
         if b and out:
             probs.append(f"{os.path.basename(p)}: ブロックの外に、本文の行が {len(out)} 行在る（区切りが読み取れない）")
