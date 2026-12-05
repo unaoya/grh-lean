@@ -88,4 +88,41 @@ structure HasPrimewiseTwistBounds
     HasProjectionAndPairingBounds ι.2 (descent ϑ j) (levelElement ϑ j) (liftRange ϑ j)
       (pairData ϑ j) (liftVector ϑ j) (projectionBound ι.prime) (mainPairBound ι.prime)
 
+
+/-- `∃ θ, HasPrimewiseTwistBounds … θ …` holds exactly when each prime and embedding
+admits a twist satisfying the coprimality, inverse-ratio and projection bounds. -/
+lemma HasPrimewiseTwistBounds.exists_iff_pointwise
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    {levelModulus m : ℕ}
+    {Pair : ↥(Set.Icc 1 m) → Type} {pairRank : ∀ j, Pair j → Type}
+    [∀ j a, Fintype (pairRank j a)] [∀ j a, DecidableEq (pairRank j a)]
+    {allowed : Set (FinPlace E)} {pointUpper : ℕ} {weightUpper : ℝ}
+    {descent : ClassField.TameChar E levelModulus → ↥(Set.Icc 1 m) → DescentPair E r n}
+    {levelElement : ∀ ϑ j, MonoidAlgebra ℂ ((descent ϑ j).ChosenGL r)}
+    {liftRange : ∀ ϑ j, Submodule ℂ (descent ϑ j).FormV}
+    {pairData : ∀ (_ : ClassField.TameChar E levelModulus) j (a : Pair j),
+      LValueData E (pairRank j a)}
+    {liftVector : ∀ ϑ j a, (pairData ϑ j a).descentPair.FormV}
+    {ratioBound projectionBound mainPairBound : ℕ → ℝ} :
+    (∃ θ, HasPrimewiseTwistBounds allowed pointUpper weightUpper θ descent levelElement liftRange
+      pairData liftVector ratioBound projectionBound mainPairBound) ↔
+    ∀ ι : PrimePadicIso, ∃ τ : ClassField.MFoldTwist E levelModulus m,
+      Nat.Coprime ι.prime τ.normQ ∧
+      (∀ (j : Set.Icc 1 m) (pair : CriticalPair E allowed pointUpper weightUpper)
+          (u : ℤˣ), pair.IsRamified →
+        ‖ι.iso (pair.ratio (τ.powTwist j).toTameChar u)⁻¹‖ ≤ Real.exp (ratioBound ι.prime)) ∧
+      ∀ j : Set.Icc 1 m,
+        let ϑ := (τ.powTwist j).toTameChar
+        HasProjectionAndPairingBounds ι.iso (descent ϑ j) (levelElement ϑ j) (liftRange ϑ j)
+          (pairData ϑ j) (liftVector ϑ j) (projectionBound ι.prime) (mainPairBound ι.prime) := by
+  constructor
+  · rintro ⟨θ, hθ⟩ ι
+    exact ⟨θ ι, hθ.coprime ι, hθ.norm_inv_ratio_le ι, fun j ↦ hθ.hasDenominatorsLe j ι⟩
+  · intro h_twist
+    choose θ h_coprime h_ratio h_denominators using h_twist
+    exact ⟨θ, { coprime := h_coprime
+                norm_inv_ratio_le := h_ratio
+                hasDenominatorsLe j ι := h_denominators ι j }⟩
+
 end ThetaLift.Selmer

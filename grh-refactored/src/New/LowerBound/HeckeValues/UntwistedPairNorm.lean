@@ -94,9 +94,9 @@ lemma log_norm_map_norm_sq_normalizedPairLiftAtLevel_sub_le_of_hasEmptyRow
     h_generator σ p hq.hasLiftRank hp h_q h_p, h_empty_jet]
   linarith [hq_error, hp_error]
 
-/-- The ratio with the integral algebraic part of the empty-row lift cancels the
-common norm factor. The remaining archimedean costs are the denominator,
-the two Euler errors and the jet sizes of the other lift. -/
+/-- The norm of the untwisted multiplier is bounded by
+`exp (log A + e_q + e_p - ∑ τ, jetSize (p.negWeight τ - p.z))`.
+Here `A` clears the empty-row denominator and `e_q`, `e_p` are the Euler log bounds. -/
 lemma norm_map_untwistedNormMultiplierAtLevel_le
     {P : Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
     {allowed : Set (FinPlace (P.E s))} {pointUpper levelModulus : ℕ} {weightUpper : ℝ}
@@ -106,9 +106,6 @@ lemma norm_map_untwistedNormMultiplierAtLevel_le
     (h_allowed : allowed ⊆ Set.range places.chosenPlace) (generator : 𝓞 P.K)
     {M order : ℕ} [NeZero M] [NeZero order]
     (h_generator : generator * star generator = (M : 𝓞 P.K))
-    (weight : P.Φ s → ℕ) {bound : ℝ} (h_period : 1 ≤ (M : ℝ) / P.bigOmega s)
-    (h_weight : ∀ τ, weight τ ≤ p.negWeight τ - p.z)
-    (h_budget : log order + 8 * Core.numInfPlaces (P.E s) * q.z * log M ≤ bound)
     (σ : ℂ ≃+* ℂ) :
     let χ : TameChar (P.E s) levelModulus := TameChar.one
     let h_twist : (χ.Q : Set (FinPlace (P.E s))) ⊆ Set.range places.twistPlace := by simp [χ]
@@ -117,7 +114,9 @@ lemma norm_map_untwistedNormMultiplierAtLevel_le
     ‖σ (algebraicPartDivNormSq (q.integralAlgebraicPartAtLevel hq.hasLiftRank χ places h_q
       generator M (Core.numInfPlaces (P.E s)) order)
       (p.normalizedPairLiftAtLevel hp χ places h_p generator))‖ ≤
-      exp (bound + 8 * Core.numInfPlaces (P.E s) - ∑ τ : P.Φ s, P.jetLogSize s M (weight τ)) := by
+      exp (log order + 8 * Core.numInfPlaces (P.E s) * q.z * log M +
+        pairLiftEulerLogBound (P.E s) q.z + pairLiftEulerLogBound (P.E s) p.z -
+        ∑ τ : P.Φ s, P.jetLogSize s M (p.negWeight τ - p.z)) := by
   intro χ h_twist h_p h_q
   let normSqP : ℂ := ‖p.normalizedPairLiftAtLevel hp χ places h_p generator‖ ^ 2
   let normSqQ : ℂ := ‖q.normalizedPairLiftAtLevel hq.hasLiftRank χ places h_q generator‖ ^ 2
@@ -136,18 +135,6 @@ lemma norm_map_untwistedNormMultiplierAtLevel_le
   have h_q_ne : normSqQ ≠ 0 := fun h ↦ h_zero (by simp [h])
   have h_A_ne : (A : ℂ) ≠ 0 := fun h ↦ h_zero (by simp [h])
   have h_A_nat : A ≠ 0 := by exact_mod_cast h_A_ne
-  have h_bound (k : ℕ) (hk : 2 ≤ k) : pairLiftEulerLogBound (P.E s) k ≤ 4 * f := by
-    have h_power : (2 : ℝ) ^ (2 - (k : ℝ)) ≤ 1 :=
-      rpow_le_one_of_one_le_of_nonpos (by norm_num) (sub_nonpos.2 (by exact_mod_cast hk))
-    calc
-      _ ≤ 2 * (Module.finrank ℚ (P.E s) : ℝ) * 1 :=
-        mul_le_mul_of_nonneg_left h_power (by positivity)
-      _ = _ := by norm_num [f, finrank_eq_two_mul_card_infinitePlace, ← mul_assoc]
-  have h_size : ∑ τ : P.Φ s, P.jetLogSize s M (weight τ) ≤
-      ∑ τ : P.Φ s, P.jetLogSize s M (p.negWeight τ - p.z) :=
-    Finset.sum_le_sum fun τ _ ↦ by
-      simpa [ThetaLift.jetRowSize, Parameters.jetLogSize] using
-        ThetaLift.jetRowSize_le_add h_period (e := 0) (h_weight τ)
   let σ' := P.normPreservingAut σ
   refine (P.normPreservingAut_spec σ _).trans_le (le_exp_of_log_le ?_)
   have h_diff : log ‖σ' normSqQ‖ - log ‖σ' normSqP‖ ≤
@@ -162,8 +149,8 @@ lemma norm_map_untwistedNormMultiplierAtLevel_le
     simpa only [A, Nat.cast_mul, Nat.cast_pow] using
       q.log_groupOrder_mul_liftDenominator_sq hq M f P.d order
   rw [h_log, h_denom]
-  dsimp only [f] at h_bound ⊢
-  linarith [h_bound q.z hq.hasLiftRank.2, h_bound p.z hp.2]
+  dsimp only [f]
+  linarith [h_diff]
 
 end ClassField.CriticalPair
 

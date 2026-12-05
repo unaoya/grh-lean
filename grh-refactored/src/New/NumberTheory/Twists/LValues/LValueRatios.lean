@@ -66,8 +66,8 @@ end ClassField.CriticalPair
 
 namespace ClassField.TameChar
 
-/-- The places of a tame conductor prime to `M * N` do not divide a generator whose norm is `M`.
-The former `New.Data.TameChar.disjoint_isChosen_Q` expressed this for the chosen generator. -/
+/-- The tame conductor `Q` and `{w | w ∣ π}` are disjoint when the conductor is
+prime to `M * N` and the generator `π` has norm `M`. -/
 lemma disjoint_divides_Q {E : Type} [Field E] [CMType E] {M N : ℕ}
     (ϑ : TameChar E (M * N)) (π : NumberField.RingOfIntegers E)
     (hπ : π * star π = (M : NumberField.RingOfIntegers E)) :

@@ -11,6 +11,16 @@ public import New.LowerBound.ComparisonOperators.GluingMap
 # Norm bounds for gluing maps
 
 Archimedean bounds for class sums of glued product forms.
+
+The logarithmic scale bound uses the following notation.
+
+| Symbol | Meaning |
+| --- | --- |
+| `m`, `j` | Chain length and stage |
+| `extra` | Number of extra rows selected at each infinite place |
+| `M`, `e` | Denominator base and upper bound for its exponent |
+| `k` | Exponent in the residue ring bound `(M ^ 2) ^ k` |
+| `b`, `G` | Logarithmic class count bound and stabilizer order bound |
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -54,9 +64,9 @@ lemma card_stdClasses_rowFixingLevel_le_of_mem_levelModulus
       Nat.card (StdClasses (principalLevel N generator)) :=
   card_doubleCosets_le_of_le stdRatPoints (Modulus.principalLevel_le_levelOfSubgroup hπ)
 
-/-- Bound a sum of glued product forms using the two class counts, the stabilizer orders,
-and a uniform bound on the first factor. The second factor is controlled by the
-squared norm of the entire tuple. -/
+/-- The squared norm of a scaled sum of glued product forms is at most
+`exp (S + T) * mappedNormSqSum σ ζ`, with logarithmic bounds `S` for the squared
+gluing scale and `T` for the first-factor squared norm. -/
 lemma normSqAt_scaledSumOfProductForms_le
     {E r n N m a I : Type} [Field E] [CMType E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -66,19 +76,19 @@ lemma normSqAt_scaledSumOfProductForms_le
     (L : I → DividedLattice O) (q : I → Gf E m) (c : ℂ)
     (y : I → Gf E N → WeylValueSpace N O.colsPlus)
     (ζ : PiLp 2 fun _ : I ↦ WeylValueSpace m O.colsMinus) (σ : ℂ ≃+* ℂ)
-    {b T : ℝ} {A : ℕ}
+    {b S T : ℝ} {A : ℕ}
     (h_outer : (Nat.card (StdClasses O.levelGroup) : ℝ) ≤ exp b)
     (h_inner : ∀ i, (Nat.card (StdClasses (J i)) : ℝ) ≤ exp b)
     (h_aut : ∀ g, Nat.card (classAut stdEmbFin.range O.levelGroup g) ≤ A)
     (h_y : ∀ i h, weylNormSq (σ ∘ y i h) ≤ exp T)
-    (h_scale : ‖σ c‖ ^ 2 * (exp b * ((card I : ℝ) * (exp b * A)) ^ 2) ≤ exp T) :
+    (h_scale : ‖σ c‖ ^ 2 * (exp b * ((card I : ℝ) * (exp b * A)) ^ 2) ≤ exp S) :
     let F (i : I) (h : Gf E N) :=
       V.productForm (L i) (h, q i) (y i h) ∘ₗ
         PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) i
     (scaledSumOfClassMaps J c F ζ).normSqAt σ ≤
-      exp (2 * T) * WeylValueSpace.mappedNormSqSum σ ζ := by
+      exp (S + T) * WeylValueSpace.mappedNormSqSum σ ζ := by
   intro F
-  rw [two_mul, exp_add, mul_assoc]
+  rw [exp_add, mul_assoc]
   set S := exp T * WeylValueSpace.mappedNormSqSum σ ζ
   have hS : 0 ≤ S := by simp [S, WeylValueSpace.mappedNormSqSum, exp_pos, Finset.sum_nonneg]
   have h_term (i : I) (h : Gf E N) (g : Gf E n) :
@@ -133,59 +143,41 @@ lemma negativeColumnCount_targetParameterAt_le
 
 end SchurModule
 
+namespace Exchange
+
+open Fintype NumberField Real
+
+/-- The logarithmic bound `2 * e * log M + (b + 2 * (a + (b + c) + b + (b + log G)))`
+for the squared gluing scale. Here `a` counts residue matrices, `c` counts row selections,
+`b` bounds the class counts on a logarithmic scale, and `G` bounds stabilizer orders. -/
+def gluingScaleLogBound (E R : Type) [Field E] [CMType E] [Fintype R]
+    (m j extra M G e k : ℕ) (b : ℝ) : ℝ :=
+  let a : ℝ := card (CarrierIndex m) * (card (FirstFactorIndex R m j) * (k * (2 * log M)))
+  let c : ℝ := card (InfinitePlace E) * (extra * ((2 * m : ℕ) * log (card (FlatIndex m))))
+  2 * (e * log M) + (b + 2 * (a + (b + c) + b + (b + log G)))
+
+end Exchange
+
 namespace New.Rows
-open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
-open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory
-
-open LinearMap Fintype LevelPlaces DescentPair
-
-variable {P : Parameters} {D : Data P} (j : D.LiftIndex)
-
-private lemma card_stdClasses_principal_piM_sq_le_exp {n : Type} [Fintype n] [DecidableEq n]
-    (hn : card n ≤ 2 * D.n D.m) :
-    Nat.card (StdClasses (principalLevel n (D.piM ^ 2))) ≤ exp D.b := by
-  have hK : principalLevel n ((D.M ^ 2 : ℕ) : NumberField.RingOfIntegers D.E) ≤
-      principalLevel n (D.piM ^ 2) := principalLevel_le_of_dvd (by simp [← piM_mul_star])
-  exact (D.card_stdClasses_le_exp_mul_log _ hn hK).trans (exp_le_exp.2 D.le_of_hasLogBound)
+open AutomorphicForm.Rows Finset Fintype Real NumberField
 
 open scoped NumberFields.HasFiniteType in
-/-- If the index type `n` has at most `2 * D.n D.m` elements, a level `K` containing
-`principalLevel n (D.piM ^ 2)` has at most `exp D.b` classes. -/
-lemma card_stdClasses_le_exp_of_le {n : Type} [Fintype n] [DecidableEq n] {K : Subgroup (Gf D.E n)}
-    (hK : principalLevel n (D.piM ^ 2) ≤ K) (hn : card n ≤ 2 * D.n D.m) :
-    Nat.card (StdClasses K) ≤ exp D.b :=
-  (Nat.cast_le.2 (card_doubleCosets_le_of_le stdRatPoints hK)).trans
-    (card_stdClasses_principal_piM_sq_le_exp hn)
-
-/-- At the trivial twist the level `J_Λ` (`gluingLevel`) of a choice, whose matrix `Λ` is its
-first component, contains `J (ϖ²)`. -/
-lemma principalLevel_le_gluingLevel (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) :
-    principalLevel (FirstFactorIndex D.RowIndex D.m j) (D.piM ^ 2) ≤ gluingLevel j 1 i.1 := by
-  -- At the trivial twist the modulus of the level unfolds to `ϖ²`.
-  with_unfolding_all
-    exact Modulus.principalLevel_le_levelOfSubgroup (D.ideal_untwistedModulus_eq_span.ge (by simp))
-
-open scoped NumberFields.HasFiniteType in
-/-- Count the residue matrices, classes and row selections in the gluing sum, and combine
-that count with the denominator bound. Formerly
-`New.Rows.M_pow_denominatorExponent_sq_mul_le_exp` did the count for the standard splitting. -/
+/-- The squared gluing scale is at most `exp (gluingScaleLogBound E R m j extra M G e k b)`.
+The two class factors are bounded by `exp b`, the residue ring has cardinality at most
+`(M ^ 2) ^ k`, and `e` bounds the denominator exponent. -/
 lemma _root_.Exchange.pow_denominator_sq_mul_le_exp_of_choice_counts
     {E R : Type} [Field E] [CMType E] [Fintype R] [DecidableEq R]
-    {m j t r extra halfGap M G l e k : ℕ} {b H : ℝ} {piLevel : NumberField.RingOfIntegers E}
+    {m j t r extra M G l e k : ℕ} {b : ℝ} {piLevel : NumberField.RingOfIntegers E}
     {modulus : Modulus E}
     (hM : (1 : ℝ) ≤ M) (hG : 0 < G) (h_exponent : l ≤ e)
     (h_ring : Nat.card modulus.ResidueRing ≤ (M ^ 2) ^ k)
     (h_flat : Nat.card (StdClasses (principalLevel (FlatIndex m) (piLevel ^ 2))) ≤ exp b)
-    (h_second : Nat.card (Exchange.SecondFactorClasses R m t r piLevel) ≤ exp b)
-    (h_extra : extra ≤ halfGap)
-    (h_size :
-      let a : ℝ := card (CarrierIndex m) * (card (FirstFactorIndex R m j) * (k * (2 * log M)))
-      let c : ℝ := card (NumberField.InfinitePlace E) * (halfGap * ((2 * m : ℕ) * (card (FlatIndex m) : ℝ)))
-      2 * (e * log M) + (b + 2 * (a + (b + c) + b + (b + log G))) ≤ H) :
+    (h_second : Nat.card (Exchange.SecondFactorClasses R m t r piLevel) ≤ exp b) :
     ((M : ℝ) ^ l) ^ 2 * (exp b *
-      (Nat.card (Exchange.ChoiceIndex R m j extra piLevel modulus × Exchange.SecondFactorClasses R m t r piLevel) *
-        (exp b * G)) ^ 2) ≤ exp H := by
+      (Nat.card (Exchange.ChoiceIndex R m j extra piLevel modulus ×
+        Exchange.SecondFactorClasses R m t r piLevel) * (exp b * G)) ^ 2) ≤
+      exp (Exchange.gluingScaleLogBound E R m j extra M G e k b) := by
   have h_card :
       (Nat.card (Exchange.ChoiceIndex R m j extra piLevel modulus × Exchange.SecondFactorClasses R m t r piLevel) : ℝ) ≤
         (Nat.card modulus.ResidueRing ^ card (FirstFactorIndex R m j)) ^ card (CarrierIndex m) *
@@ -196,29 +188,68 @@ lemma _root_.Exchange.pow_denominator_sq_mul_le_exp_of_choice_counts
     simp [↓Nat.card_prod, Matrix, mul_assoc]
   set a : ℝ := card (CarrierIndex m) * (card (FirstFactorIndex R m j) * (k * (2 * log M))) with ha
   set c : ℝ := card (NumberField.InfinitePlace E) *
-    (halfGap * ((2 * m : ℕ) * (card (FlatIndex m) : ℝ))) with hc
-  have h_rows : card (NumberField.InfinitePlace E) * (extra * ((2 * m : ℕ) * log (card (FlatIndex m)))) ≤ c := by
-    grw [hc, log_le_self (Nat.cast_nonneg _), h_extra]
+    (extra * ((2 * m : ℕ) * log (card (FlatIndex m)))) with hc
   have h_flat_pos : 0 < card (FlatIndex m) := Fintype.card_pos
   have h_choices :
       (Nat.card (Exchange.ChoiceIndex R m j extra piLevel modulus × Exchange.SecondFactorClasses R m t r piLevel) : ℝ) ≤
         exp (a + (b + c) + b) := by
     grw [h_card, h_ring]
     refine le_exp_of_log_le ?_
-    grw [← h_rows]
-    simp (disch := positivity) only [ha, log_mul, log_pow, log_exp, Nat.cast_pow, Nat.cast_ofNat,
-      le_refl]
-  exact (Analysis.natCast_pow_sq_mul_exp_mul_sq_le_exp hM hG h_exponent h_choices).trans
-    (exp_le_exp.2 h_size)
+    simp (disch := positivity) only [ha, hc, log_mul, log_pow, log_exp,
+      Nat.cast_pow, Nat.cast_ofNat]
+    ring_nf
+    exact le_rfl
+  exact Analysis.natCast_pow_sq_mul_exp_mul_sq_le_exp hM hG h_exponent h_choices
 
-/-- At the trivial twist `1`, every place `placeAt i` of the level of `V_j` (the places of
-`descentPair 1 j`) contains `piM ^ 2`. -/
-lemma piM_sq_mem_placeAt_descentPair_one
-    (i : (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).ChosenIndex ⊕ (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).TwistIndex) :
-    D.piM ^ 2 ∈ ((D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).placeAt i).asIdeal := by
-  obtain ⟨w, -, h_mem, -⟩ | i := i
-  · exact Ideal.pow_mem_of_mem _ h_mem 2 two_pos
-  · exact nomatch i
+open scoped NumberFields.HasFiniteType in
+open NumberField in
+/-- The column counts bound the denominator, giving the squared gluing scale bound
+`exp (gluingScaleLogBound E R m j extra M G e k b)`.
+Here `e` is obtained from the first- and second-factor column bounds, and `k` from the
+absolute norm of `(M²)` when `M²` lies in the modulus ideal. -/
+lemma _root_.Exchange.pow_denominatorExponent_sq_mul_le_exp_of_column_bounds
+    {E R n : Type} [Field E] [CMType E] [Fintype R] [DecidableEq R]
+    [Fintype n] [DecidableEq n]
+    {m j t r extra M G Cplus gap : ℕ} {b : ℝ}
+    {O : DescentPair E R n} {z : R ↪ Exchange.SecondFactorIndex R m t r}
+    (V : DividedSplitting (FirstFactorIndex R m j) (Exchange.SecondFactorIndex R m t r)
+      (CarrierIndex m) O z)
+    {piLevel : RingOfIntegers E} {modulus : Modulus E}
+    (hM : (1 : ℝ) ≤ M) (hG : 0 < G)
+    (h_modulus : ((M ^ 2 : ℕ) : RingOfIntegers E) ∈ modulus.ideal)
+    (h_plus : ∀ τ, ∑ i ∈ range (card (FirstFactorIndex R m j)), O.colsPlus τ i ≤ Cplus)
+    (h_minus : ∀ τ i, O.colsMinus τ i ≤ gap)
+    (h_rank : card (Exchange.SecondFactorIndex R m t r) ≤ t)
+    (h_flat : Nat.card (StdClasses (principalLevel (FlatIndex m) (piLevel ^ 2))) ≤ exp b)
+    (h_second : Nat.card (Exchange.SecondFactorClasses R m t r piLevel) ≤ exp b) :
+    let e := card (InfinitePlace E) * (3 * m * Cplus + t * (t * gap))
+    ((M : ℝ) ^ V.denominatorExponent) ^ 2 * (exp b *
+      (Nat.card (Exchange.ChoiceIndex R m j extra piLevel modulus ×
+        Exchange.SecondFactorClasses R m t r piLevel) * (exp b * G)) ^ 2) ≤
+      exp (Exchange.gluingScaleLogBound E R m j extra M G e (2 * Core.numInfPlaces E) b) := by
+  intro e
+  have h_columns (τ : InfinitePlace E) :
+      ∑ i ∈ range (card (Exchange.SecondFactorIndex R m t r)), O.colsMinus τ i ≤
+        card (Exchange.SecondFactorIndex R m t r) * gap := by
+    simpa only [Finset.card_range, smul_eq_mul] using sum_le_card_nsmul
+      (range (card (Exchange.SecondFactorIndex R m t r))) (O.colsMinus τ) gap
+      (fun i _ ↦ h_minus τ i)
+  have h_exponent : V.denominatorExponent ≤ card (InfinitePlace E) *
+      (3 * m * Cplus + t * (t * gap)) := by
+    refine (ThetaLift.DescentPair.denominatorExponent_le_of_column_counts V h_plus h_columns).trans ?_
+    grw [h_rank]
+    simp [Exchange.CarrierIndex, mul_add, ← Nat.succ_mul]
+  have h_ring : Nat.card modulus.ResidueRing ≤ (M ^ 2) ^ (2 * Core.numInfPlaces E) := by
+    have h_pos : 0 < M := Nat.one_le_cast.1 hM
+    have h_dvd : Ideal.absNorm modulus.ideal ∣
+        Ideal.absNorm (Ideal.span {((M ^ 2 : ℕ) : RingOfIntegers E)}) :=
+      map_dvd Ideal.absNorm (Ideal.dvd_span_singleton.2 h_modulus)
+    rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace] at h_dvd
+    exact Nat.le_of_dvd (by positivity) h_dvd
+  exact Exchange.pow_denominator_sq_mul_le_exp_of_choice_counts
+    (R := R) (m := m) (j := j) (t := t) (r := r) (modulus := modulus)
+    (k := 2 * Core.numInfPlaces E) hM hG h_exponent h_ring
+    h_flat h_second
 
 /-- A uniform bound on the Gram norm of each summand bounds the sum by the number of terms
 times that bound. -/
@@ -231,55 +262,6 @@ lemma _root_.New.sqrt_weylNormSq_sum_le_card_nsmul
   (sqrt_weylNormSq_sum_le σ s f).trans (sum_le_card_nsmul s _ C h)
 
 /-! ## Standard data -/
-
-/-- The bound `(M ^ l₁)² · exp b · (n · exp b · G)² ≤ exp (f m b log² b)`. Here `M = D.M` is the
-principal level, `l₁ = DividedSplitting.denominatorExponent` the exponent of `M` in the denominator
-for the splitting `V_j = V″ ⊕ V°`, `exp b` bounds the numbers of classes of `U(V_j)` and `U(V″)`,
-`n` the number of pairs of a choice and a class of `U(V°)`, `G = D.chosenGroupOrder` the bound on
-the orders of the stabilisers, `f = D.f` the number of infinite places, `m = D.m` the number of
-lifts and `b = D.b` the weight at the `b`-places, with `log b = D.logB`. -/
-lemma M_pow_denominatorExponent_sq_mul_le_exp :
-    (D.M ^ (splittingV j 1).denominatorExponent) ^ 2 * (exp D.b *
-      (card ((Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) × (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM)) * (exp D.b * D.chosenGroupOrder)) ^ 2) ≤
-      exp (D.f * D.m * D.b * D.logB ^ 2) := by
-  set L : ℕ := card D.Φ * (D.t * (D.t * D.gap)) with hL
-  have h_det (τ : NumberField.InfinitePlace D.E) :
-      ∑ i ∈ range (card (FirstFactorIndex D.RowIndex D.m j)), (untwistedDescentPair j).colsPlus τ i ≤
-        D.natB + D.offWeight + D.gap + D.m * D.gap :=
-    (card_detIndex_eq_sum j τ) ▸ card_detIndex_le j τ
-  set e : ℕ := card D.Φ * (3 * D.m * (D.natB + D.offWeight + D.gap + D.m * D.gap)) + L with he
-  have h_minus (τ : NumberField.InfinitePlace D.E) :
-      ∑ i ∈ range (card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)), (untwistedDescentPair j).colsMinus τ i ≤
-        card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) * D.gap := by
-    simpa only [Finset.card_range, smul_eq_mul] using
-      (sum_le_card_nsmul (range (card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r))) ((untwistedDescentPair j).colsMinus τ) D.gap
-        (fun i _ ↦ SchurModule.negativeColumnCount_targetParameterAt_le D.k_pos
-          (D.weight τ) D.halfGap D.t j.property.1 (D.r - i)))
-  have h_second : card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) ≤ D.t :=
-    Exchange.card_secondFactorIndex_le D.card_rowIndex.le (by
-      rw [D.card_rowIndex, D.t_eq_five_mul_r]
-      omega)
-  have h_exponent : (splittingV j 1).denominatorExponent ≤ e := by
-    refine (ThetaLift.DescentPair.denominatorExponent_le_of_column_counts (splittingV j 1) h_det h_minus).trans ?_
-    grw [h_second]
-    simp [he, hL, mul_add, ← Nat.succ_mul]
-  have h_ring : Nat.card (D.untwistedModulus 2).ResidueRing ≤
-      (D.M ^ 2) ^ (2 * Core.numInfPlaces (P.E D.towerExp)) :=
-    Modulus.card_residueRing_le (D.ideal_untwistedModulus_eq_span.ge
-      (by simp [← piM_mul_star, Ideal.mem_span_singleton])) (NeZero.pos _)
-  have h_flat : Nat.card (StdClasses (principalLevel (FlatIndex D.m) (D.piM ^ 2))) ≤ exp D.b :=
-    card_stdClasses_principal_piM_sq_le_exp (by
-      grind [Fintype.card_fin, (D.nat_le_of_hasLogBound : 6 * D.r ≤ D.n D.m), (D.nat_lt_of_hasLogBound : 100 * D.m + 9 < D.k), D.r_add_one])
-  have h_second :
-      Nat.card (StdClasses (principalLevel (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (D.piM ^ 2))) ≤ exp D.b :=
-    card_stdClasses_principal_piM_sq_le_exp (by
-      grind [(D.nat_le_of_hasLogBound : 6 * D.r ≤ D.n D.m), D.t_eq_five_mul_r])
-  rw [← Nat.card_eq_fintype_card]
-  refine Exchange.pow_denominator_sq_mul_le_exp_of_choice_counts
-    (halfGap := D.halfGap) (k := 2 * Core.numInfPlaces (P.E D.towerExp))
-    (mod_cast NeZero.one_le) (NeZero.pos _) h_exponent h_ring h_flat h_second (Nat.sub_le ..) ?_
-  simpa [he, hL, D.t_eq_five_mul_r, Exchange.card_firstFactorIndex (R := D.RowIndex) j.2.2,
-    D.card_rowIndex, add_assoc] using D.le_of_hasLogBound
 
 end New.Rows
 

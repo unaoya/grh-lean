@@ -10,6 +10,14 @@ public import New.NumberTheory.Levels.LevelM.ChosenResidueGroupOrders
 The chosen level consists of elements reducing to the identity at the chosen places.
 In bounded rank its stabilisers are trivial, and the stabiliser orders at integral levels
 divide the chosen group order.
+
+| Notation | Meaning |
+|---|---|
+| `p` | The rational primes indexing the chosen places |
+| `a` | Generator defining the chosen places |
+| `n` | Index type of the original matrices |
+| `r` | Ambient rank of the residue general linear groups |
+| `K` | Integral level whose stabiliser is studied |
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower Existence FormalSeries MatrixAlgebra NumberFields ThetaFunction UnitaryGroups Weil
@@ -42,6 +50,59 @@ theorem card_classAut_dvd_card_reduceFamily_of_free
     exact Subtype.ext (by simpa [h_free] using h_mem)
   exact card_dvd_of_injective red h_inj
 
+/-- A subgroup of the level trivial at the divisors of a generator above one
+split prime has trivial stabilisers when the squared rank bound holds. -/
+lemma classAut_eq_bot_of_le_levelOf_abovePrimeDividing
+    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+    [Nontrivial (NumberField.InfinitePlace (P.E s))]
+    {a : NumberField.RingOfIntegers (P.E s)} {p c : ℕ} [Fact p.Prime]
+    (h_split : p ≡ 1 [MOD P.q₁ s * P.d])
+    (h_norm : a * star a = p * c ∧ p.Coprime c)
+    (h_size : (2 * Fintype.card n) ^ 2 < p)
+    {K : Subgroup (Gf (P.E s) n)}
+    (hK : K ≤ levelOf (n := n) (Subtype.val : FinPlace.AbovePrimeDividing a p → FinPlace (P.E s)) ⊥)
+    (g : Gf (P.E s) n) : classAut stdRatPoints K g = ⊥ := by
+  exact classAut_eq_bot_of_sq_lt_common_residueCard Subtype.val_injective
+    (CyclotomicTower.Parameters.card_abovePrimeDividing h_split h_norm)
+    (fun w ↦ CyclotomicTower.Parameters.q_eq_of_modEq_one h_split w.property.2) h_size hK g
+
+/-- Trivial reduction at the places above both primes implies trivial reduction
+at the places above a specified prime, where the rank bound gives trivial stabilisers. -/
+lemma classAut_eq_bot_of_le_levelOf_twoPrimeDivisors
+    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+    [Nontrivial (NumberField.InfinitePlace (P.E s))]
+    {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ) (i : Fin 2)
+    [Fact (p i).Prime] {c : ℕ} (h_split : p i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_norm : a * star a = p i * c ∧ (p i).Coprime c)
+    (h_size : (2 * Fintype.card n) ^ 2 < p i)
+    {K : Subgroup (Gf (P.E s) n)}
+    (hK : K ≤ levelOf (n := n) (FinPlace.ofAbovePrimeDividing a p) ⊥)
+    (g : Gf (P.E s) n) : classAut stdRatPoints K g = ⊥ := by
+  have h_restrict : levelOf (n := n) (FinPlace.ofAbovePrimeDividing a p) ⊥ ≤
+      levelOf (n := n)
+        (Subtype.val : FinPlace.AbovePrimeDividing a (p i) → FinPlace (P.E s)) ⊥ := by
+    intro k hk
+    obtain ⟨h_int, h_red⟩ := mem_levelOf.1 hk
+    exact mem_levelOf.2 ⟨h_int, mem_bot.2 (funext fun w ↦ congrFun (mem_bot.1 h_red) ⟨i, w⟩)⟩
+  exact classAut_eq_bot_of_le_levelOf_abovePrimeDividing h_split h_norm h_size (hK.trans h_restrict) g
+
+/-- `Nat.card (classAut stdRatPoints K g) ∣ residueLinearGroupOrder w r` when
+`w` is the chosen-place family above two primes, the squared rank bound holds
+at a split prime in the family, and `r` is at least the ambient rank. -/
+lemma card_classAut_dvd_residueLinearGroupOrder_of_twoPrimeDivisors
+    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+    [Nontrivial (NumberField.InfinitePlace (P.E s))]
+    {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ) (i : Fin 2)
+    [∀ j, Fact (p j).Prime] {c r : ℕ} (h_split : p i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_norm : a * star a = p i * c ∧ (p i).Coprime c)
+    (h_size : (2 * Fintype.card n) ^ 2 < p i) (h_rank : Fintype.card n ≤ r)
+    {K : Subgroup (Gf (P.E s) n)} (hK : K ≤ stdLevel (P.E s) n) (g : Gf (P.E s) n) :
+    Nat.card (classAut stdRatPoints K g) ∣
+      NumberFields.residueLinearGroupOrder (FinPlace.ofAbovePrimeDividing a p) r := by
+  have h_free := classAut_eq_bot_of_le_levelOf_twoPrimeDivisors p i h_split h_norm h_size le_rfl g
+  exact (card_classAut_dvd_card_reduceFamily_of_free (FinPlace.ofAbovePrimeDividing a p) hK g
+    h_free).trans (NumberFields.card_GL_dvd_residueLinearGroupOrder _ h_rank)
+
 end AutomorphicForm
 
 /-! ## Standard data -/
@@ -59,27 +120,17 @@ abbrev chosenLevel : Subgroup (Gf D.E n) := levelOf (n := n) (FinPlace.ofAbovePr
 
 variable {K : Subgroup (Gf D.E n)}
 
-/-- Let K be a subgroup of the integral points of the finite adelic unitary group on `n` whose
-elements reduce to `1` at the chosen places above the prime `D.levelPrime i`. If `n` has at most
-`4 * D.n D.m` elements, four times the rank of the last stage, the stabiliser of each coset gK in
-the rational unitary group is trivial. -/
-theorem classAut_eq_bot_of_le_levelOf_chosenPlace (i : Fin 2)
-    (hK : K ≤ levelOf (n := n) (fun w : D.ChosenPlace i ↦ w.1) ⊥)
-    (hn : Fintype.card n ≤ 4 * D.n D.m) (g : Gf D.E n) : classAut stdRatPoints K g = ⊥ := by
-  refine classAut_eq_bot_of_sq_lt_common_residueCard Subtype.val_injective
-    (D.card_chosenPlace i) (fun w ↦ D.q_eq_levelPrime w.property.right) ?_ hK g
-  exact (by gcongr : (2 * Fintype.card n) ^ 2 ≤ (2 * (4 * D.n D.m)) ^ 2).trans_lt
-    D.nat_lt_of_hasLogBound
-
 /-- If n has at most `2 * D.n D.m` elements, every subgroup K of `New.Data.chosenLevel` is
 sufficiently small: the stabiliser of each point gK in the rational unitary group is trivial. -/
 lemma classAut_eq_bot_of_le_chosenLevel (hK : K ≤ D.chosenLevel)
     (hn : Fintype.card n ≤ 2 * D.n D.m) : ∀ g : Gf D.E n, classAut stdRatPoints K g = ⊥ := by
-  have h_le : D.chosenLevel ≤ levelOf (n := n) (fun w : D.ChosenPlace 0 ↦ w.1) ⊥ := by
-    intro k hk
-    obtain ⟨hk_int, hk_red⟩ := mem_levelOf.1 hk
-    exact mem_levelOf.2 ⟨hk_int, mem_bot.2 (funext fun w ↦ congrFun (mem_bot.1 hk_red) ⟨0, w⟩)⟩
-  exact D.classAut_eq_bot_of_le_levelOf_chosenPlace 0 (hK.trans h_le) (by lia)
+  intro g
+  have h_rank : Fintype.card n ≤ 4 * D.n D.m := hn.trans (by omega)
+  exact AutomorphicForm.classAut_eq_bot_of_le_levelOf_twoPrimeDivisors D.levelPrime 0
+    (D.levelPrime_modEq_one 0)
+    (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star D.levelPrime_prime D.levelPrime_injective 0)
+    ((Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 h_rank) 2).trans_lt
+      D.nat_lt_of_hasLogBound) hK g
 
 /-- For the standard definite hermitian space on an index set `n` with at most `2 * D.n D.m`
 elements, a subgroup K of the stabiliser of the standard lattice and any finite adelic g, the
@@ -89,11 +140,13 @@ A consequence of a unitary variant of Minkowski's lemma on integral matrices of 
 lemma card_classAut_dvd_chosenGroupOrder (hn : Fintype.card n ≤ 2 * D.n D.m)
     (hK : K ≤ stdLevel D.E n) (g : Gf D.E n) :
     Nat.card (classAut stdRatPoints K g) ∣ D.chosenGroupOrder := by
-  have h_dvd := AutomorphicForm.card_classAut_dvd_card_reduceFamily_of_free
-    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) hK g
-    (D.classAut_eq_bot_of_le_chosenLevel le_rfl hn g)
+  have h_rank₄ : Fintype.card n ≤ 4 * D.n D.m := hn.trans (by omega)
   have h_rank : 2 * D.n D.m ≤ D.r * D.t := D.nat_le_of_hasLogBound
-  exact h_dvd.trans (D.card_GL_dvd_chosenGroupOrder (hn.trans h_rank))
+  exact AutomorphicForm.card_classAut_dvd_residueLinearGroupOrder_of_twoPrimeDivisors
+    D.levelPrime 0 (D.levelPrime_modEq_one 0)
+    (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star D.levelPrime_prime D.levelPrime_injective 0)
+    ((Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 h_rank₄) 2).trans_lt D.nat_lt_of_hasLogBound)
+    (hn.trans h_rank) hK g
 
 end New.Data
 

@@ -190,26 +190,13 @@ every twist. Its archimedean and finite estimates use the chain log bounds. -/
 theorem exists_normalizedChainVolume_at_goodTwists
     (h_target : finrank ℂ D.TargetForm ≠ 0)
     {θ : PrimePadicIso → (ClassField.MFoldTwist D.E (D.M * D.N) D.m)}
-    (hθ : ThetaLift.Selmer.HasPrimewiseTwistBounds
-      (Pair := fun j ↦ {pair : D.CriticalPair // pair.IsMainPair j})
-      (pairRank := fun _ a ↦ ClassField.RankOneIndex a.1.z)
-      {w | D.IsChosen w} D.t (4 * D.b) θ (fun ϑ j ↦ D.descentPair ϑ j)
-      (fun _ _ ↦ D.e₀) (fun ϑ j ↦ (D.goodLift ϑ j).range)
-      (fun ϑ _ a ↦ a.1.lValueData a.2.hasLiftRank ϑ)
-      (fun ϑ _ a ↦ New.Data.CriticalPair.normalizedPairLift a.2.hasLiftRank ϑ)
-      D.regularRatioLogBound D.regularProjectionLogBound D.mainPairProjectionPairingLogBound) :
+    (hθ : D.HasRegularTwistBounds θ) :
     ∃ F : (ClassField.MFoldTwist D.E (D.M * D.N) D.m) → ℂ,
       (∀ ϑ, F ϑ * D.targetLattice.volume ϑ = F 1 * D.targetLattice.volume 1) ∧
       F 1 ≠ 0 ∧
-      (∀ σ : ℂ ≃+* ℂ, ‖σ (F 1)‖ ≤ exp (ThetaLift.chainReciprocalArchLogBound D.m D.targetDim
-          (3 * (D.f * D.m * D.b * D.logB ^ 2))
-          (D.k * (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ) +
-            2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34))))) ∧
+      (∀ σ : ℂ ≃+* ℂ, ‖σ (F 1)‖ ≤ exp D.chainReciprocalArchLogBound) ∧
       ∀ ι : PrimePadicIso, Nat.Coprime ι.prime (θ ι).normQ ∧
-        ‖ι.iso (F (θ ι))‖ ≤ exp (ThetaLift.chainReciprocalLocalLogBound D.targetDim D.m D.t (D.regularRatioLogBound ι.prime)
-          (ThetaLift.liftReciprocalLocalLogBound D.targetDim D.r D.k D.m
-            (D.regularProjectionLogBound ι.prime) (D.mainPairProjectionPairingLogBound ι.prime)
-            (D.regularRatioLogBound ι.prime) ((ThetaFunction.localPrimeSumTotal P.d ι.prime (fun e ↦ D.placeOfInt (-ι.prime ^ e)) D.weight) * log ι.prime))) := by
+        ‖ι.iso (F (θ ι))‖ ≤ exp (D.chainReciprocalLocalLogBound ι.prime) := by
   -- Use the same bases, gluing lattices and vacuum point for all finite places.
   obtain ⟨bases, h_bases⟩ := UnitaryGroups.Space.exists_shortBasisFamily
     (UnitaryGroups.principalLevel (Exchange.FlatIndex D.m) (D.piM ^ 2))
@@ -225,7 +212,7 @@ theorem exists_normalizedChainVolume_at_goodTwists
   have h_comparison (j : D.LiftIndex) :=
     comparisonOp_pairing_and_isOrthogonalToFalseLifts (D := D) bases j (h_source j) (L j) (hL j)
   have h_norm (j : D.LiftIndex) (σ : ℂ ≃+* ℂ) (z : (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j).range) :
-      (U j 1 z).normSqAt σ ≤ exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * z.1.normSqAt σ :=
+      (U j 1 z).normSqAt σ ≤ exp D.comparisonOperatorArchLogBound ^ 2 * z.1.normSqAt σ :=
     normSqAt_comparisonOp_le (D := D) bases h_bases j (L j) z σ
   have h_integral (ι : PrimePadicIso) (j : D.LiftIndex) :
       let ϑ := (θ ι).powTwist j
@@ -244,18 +231,17 @@ theorem exists_normalizedChainVolume_at_goodTwists
     (pointUpper := D.t) (weightUpper := 4 * D.b)
     D.finite_isChosen D.le_of_hasLogBound (Fin 4) (by simp) h_four_le (by simp)
     D.chiM_hasWeight h_support
-  let chainExponent := ThetaLift.chainModulusExponent D.m D.t (ThetaLift.lastLevelIndexExponent D.RowIndex (Fin D.t) D.m)
-  let F := chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U
+  let F := chainVolumeReciprocalAtVacuumPoint hq₂ y₀ D.chainModulusExponent U
   have hF := chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero D hq₂ y₀
     (U := U) h_target (fun j ↦ (h_comparison j).1.1) (fun j ↦ (h_comparison j).1.2.2)
   have hF_ne : F 1 ≠ 0 :=
-    chainVolumeReciprocalAtVacuumPoint_one_ne_zero hq₂ y₀ chainExponent
+    chainVolumeReciprocalAtVacuumPoint_one_ne_zero hq₂ y₀ D.chainModulusExponent
       (U := U) hy₀ (fun j ↦ (h_comparison j).1.2.1)
   have hF_arch (σ : ℂ ≃+* ℂ) :=
-    norm_map_chainVolumeReciprocalAtVacuumPoint_one_le hq₂ y₀ chainExponent (U := U) hy₀ σ
+    norm_map_chainVolumeReciprocalAtVacuumPoint_one_le hq₂ y₀ D.chainModulusExponent (U := U) hy₀ σ
       (fun j ↦ (h_comparison j).2 1) (fun j ↦ h_norm j σ)
   refine ⟨F, hF, hF_ne, hF_arch, fun ι ↦ ?_⟩
-  exact norm_padic_chainVolumeReciprocalAtVacuumPoint_le hq₂ y₀ chainExponent (U := U) hy₀ hq₂_ram hθ ι
+  exact norm_padic_chainVolumeReciprocalAtVacuumPoint_le hq₂ y₀ D.chainModulusExponent (U := U) hy₀ hq₂_ram hθ ι
     (fun j ↦ (h_comparison j).2 ((θ ι).powTwist j)) (h_integral ι)
 
 /-! ## Standard data -/

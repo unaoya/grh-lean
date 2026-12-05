@@ -29,9 +29,8 @@ open Matrix Finset Valued WithZero New IsSplitLevel Gf
 
 namespace AutomorphicForm.IsSplitLevel
 
-/-- The direct datum is nonzero exactly on integral matrices whose last column
-reduces to that of the identity at the level places. Rewritten from
-`New.Data.directDatum_ne_zero_iff`. -/
+/-- `directDatum M ≠ 0` iff the matrices at the level places are integral and
+their last columns reduce to that of the identity. -/
 lemma directDatum_ne_zero_iff_atPlaces {E I : Type} [Field E] [CMType E]
     [Fintype I] [DecidableEq I] {N : ℕ} [Fact N.Prime]
     {places : Finset (FinPlace E)} [IsSplitLevel places N]
@@ -50,9 +49,9 @@ lemma directDatum_ne_zero_iff_atPlaces {E I : Type} [Field E] [CMType E]
     exact ⟨⟨fun b c w ↦ (h w).1 b c, fun b w ↦ by simpa using (h w).2 (.inl b),
       fun w ↦ by simpa using (h w).2 (.inr ())⟩, one_ne_zero⟩
 
-/-- Conjugating by the diagonal point replaces the last-column congruence
-by the last-row congruence at chosen places and the last-row congruence of the
-inverse at their conjugates. Rewritten from `New.Data.directDatum_conj_ne_zero_iff`. -/
+/-- `directDatum (atPlaces places (δ⁻¹ * k * δ)).val ≠ 0` iff `k` has integral entries
+and the last row reduces to that of the identity at the chosen places, with the same
+last-row condition on the inverse at their conjugates. Here `δ` is the level diagonal point. -/
 lemma directDatum_conj_levelDiagonalPoint_ne_zero_iff {E I : Type} [Field E] [CMType E]
     [Fintype I] [DecidableEq I] {N : ℕ} [Fact N.Prime]
     {places chosen : Finset (FinPlace E)} [h_level : IsSplitLevel places N]
@@ -296,25 +295,6 @@ abbrev formRepAtN (j : ℕ) : Rep ℂ (GL (D.X j) (LocProd (P.conjugateInducedPl
   Rep.of (X := D.FormX j)
     ((algFormRep (columnCountsAt D.k D.t D.gap (D.liftWeight 1) (firstRowExcessAt D.aPlaces D.a))
       (D.lastEntry j)).comp (D.conjEmbedGL j))
-
-/-- Specialize the direct-datum criterion to the induced level places. -/
-lemma directDatum_ne_zero_iff {j : ℕ} (M : Matrix (D.X j) (D.X j) (LocProd (P.conjugateInducedPlaces D.towerExp D.N))) :
-    directDatum M ≠ 0 ↔ ∀ w : (P.conjugateInducedPlaces D.towerExp D.N),
-      (∀ b c : D.X j, v (M b c w) ≤ 1) ∧
-      ∀ b : D.X j, v (M b (.inr ()) w - if b.isLeft then 0 else 1) ≤ exp (-1) :=
-  IsSplitLevel.directDatum_ne_zero_iff_atPlaces M
-
-/-- The direct-datum criterion for conjugation by the standard level point. -/
-lemma directDatum_conj_ne_zero_iff {j : ℕ} (k : Gf D.E (D.X j)) :
-    directDatum (atPlaces (P.conjugateInducedPlaces D.towerExp D.N) ((D.diagPointN j)⁻¹ * k * D.diagPointN j)).val ≠ 0 ↔
-      ∀ w ∈ (P.conjugateInducedPlaces D.towerExp D.N),
-        (∀ b c : D.X j, v (k.atPlace w b c) ≤ 1) ∧
-        (star w ∈ D.piNPlaces → ∀ b : D.X j,
-          v (((k⁻¹.atPlace (star w)).val - 1) (.inr ()) b) ≤ exp (-1)) ∧
-        (w ∈ D.piNPlaces → ∀ b : D.X j, v (((k.atPlace w).val - 1) (.inr ()) b) ≤ exp (-1)) :=
-  IsSplitLevel.directDatum_conj_levelDiagonalPoint_ne_zero_iff
-    (isSplitLevel_placesDividingLevelGenerator (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
-      D.piN_mul_star) k
 
 /-- Let `Σ_N = (P.conjugateInducedPlaces D.towerExp D.N)` be the conjugates of the places of `E` above `N = D.N` induced by
 the embedding `ιₚ` of `[PadicPlace D.N]`, and let `δ_j = D.diagPointN j` be the point supported

@@ -45,7 +45,9 @@ cp -c -R grh-export grh-snapshot
 
 say "3. 集計を作り直す"
 sh $T/rebuild_data.sh grh-snapshot grh-snapshot --tables "grh-snapshot/snapshots/$TAG/tables" --html | tail -3 | tee /tmp/intake_rebuild.$$
-grep -q "失敗した道具： なし" /tmp/intake_rebuild.$$ || { rm -f /tmp/intake_rebuild.$$; echo "集計の道具が失敗した。名前の変わった宣言を、道具と names.json で直してから、やり直す"; exit 1; }
+# 集計の道具が失敗しても先へ進める時は、環境変数 INTAKE_SKIP_REBUILD=1（D を外す書き換えの間は、名前の変わった宣言のせいで、古い集計の道具が失敗する。
+# 文書の付け替えと公開用の写しは、集計に依らない。2026-12-05、集計の道具は、書き換えが済んでから直す、と決めた）
+grep -q "失敗した道具： なし" /tmp/intake_rebuild.$$ || { rm -f /tmp/intake_rebuild.$$; if [ "${INTAKE_SKIP_REBUILD:-0}" = 1 ]; then echo "集計の道具が失敗した（INTAKE_SKIP_REBUILD=1 なので、先へ進む）"; else echo "集計の道具が失敗した。名前の変わった宣言を、道具と names.json で直してから、やり直す"; exit 1; fi; }
 rm -f /tmp/intake_rebuild.$$
 
 say "4. 文書の名前と場所"

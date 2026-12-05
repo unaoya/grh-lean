@@ -76,13 +76,13 @@ lemma quadTwist_ne_one (hd : d ≠ 2) (hN : N.Coprime d) : quadTwist χ d ≠ 1 
 /-! ### Polar functions and Laplace integrals -/
 
 /-- `E` is measurable, `|E v| ≤ C e^v` for all `v ≥ 0`, and its transform
-`∫₀^∞ E(v) e^{(1-s)v} dv` continues from `re s > 2` to a meromorphic function on `ℂ` whose poles in
-`re s > 0` are at most simple; for `re ρ > 0`, `r ρ` is the residue at `ρ`, and `0` where there is
+`∫₀^∞ E(v) e^{(1-s)v} dv` continues from `re s > 2` to a meromorphic function on `re s > 0` whose poles are
+at most simple; for `re ρ > 0`, `r ρ` is the residue at `ρ`, and `0` where there is
 no pole. For `E(v) = R(e^v)` the transform is `∫₁^∞ R(y) y^{-s} dy`. -/
 def IsPolar (E : ℝ → ℝ) (r : ℂ → ℂ) : Prop :=
   Measurable E ∧
   ∃ (C : ℝ) (Φ : ℂ → ℂ),
-    Meromorphic Φ ∧
+    MeromorphicOn Φ {s | 0 < s.re} ∧
     -- (a) exponential growth
     (∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) ∧
     -- (b) `Φ` is the transform of `E` far to the right
@@ -133,15 +133,49 @@ lemma analyticAt_entireL (s : ℂ) : AnalyticAt ℂ (entireL χ) s := by
   split_ifs with hχ
   exacts [differentiable_LFunctionTrivChar₁ N, differentiable_LFunction hχ]
 
-/-- `entireL χ` has no zero in `re s ≥ 1`. -/
-lemma entireL_ne_zero (hs : 1 ≤ s.re) : entireL χ s ≠ 0 := by
+/-- At `1` the regularized principal value and the nonprincipal values are nonzero. -/
+lemma entireL_one_ne_zero : entireL χ 1 ≠ 0 := by
   rw [entireL]
   split_ifs with hχ
-  · obtain rfl | hs_ne := eq_or_ne s 1
-    · exact LFunctionTrivChar₁_apply_one_ne_zero N
-    · rw [LFunctionTrivChar₁, Function.update_of_ne hs_ne]
-      exact mul_ne_zero (sub_ne_zero.2 hs_ne) (LFunction_ne_zero_of_one_le_re 1 (.inr hs_ne) hs)
-  · exact LFunction_ne_zero_of_one_le_re χ (.inl hχ) hs
+  · exact LFunctionTrivChar₁_apply_one_ne_zero N
+  · exact LFunction_apply_one_ne_zero hχ
+
+/-- In `re s > 1` the Euler product gives nonvanishing. -/
+lemma entireL_ne_zero_of_one_lt_re (hs : 1 < s.re) : entireL χ s ≠ 0 := by
+  have hL (ψ : DirichletCharacter ℂ N) : ψ.LFunction s ≠ 0 :=
+    ψ.LFunction_eq_LSeries hs ▸ LSeries_ne_zero_of_one_lt_re ψ hs
+  rw [entireL]
+  split_ifs with hχ
+  · have hs_ne : s ≠ 1 := ne_of_apply_ne re hs.ne'
+    rw [LFunctionTrivChar₁, Function.update_of_ne hs_ne]
+    exact mul_ne_zero (sub_ne_zero.2 hs_ne) (hL 1)
+  · exact hL χ
+
+omit [NeZero N] in
+/-- If `re s ≥ 1 + 1 / A` with `A > 0`, then `|L(s, χ)| ≤ 1 + A`, since the Dirichlet series of
+`χ` is dominated by `ζ(re s)`. -/
+lemma norm_LSeries_char_le {A : ℝ} (hA : 0 < A) (hs : 1 + 1 / A ≤ s.re) :
+    ‖LSeries (fun n : ℕ ↦ χ n) s‖ ≤ 1 + A := by
+  have hs_one : 1 < s.re := by linarith [one_div_pos.2 hA]
+  have h_summable : Summable fun n : ℕ ↦ 1 / (n : ℝ) ^ s.re :=
+    Real.summable_one_div_nat_rpow.2 hs_one
+  have term_le (n : ℕ) : ‖LSeries.term (χ ·) s n‖ ≤ 1 / (n : ℝ) ^ s.re := by
+    rw [LSeries.norm_term_eq]
+    split_ifs
+    · positivity
+    · exact div_le_div_of_nonneg_right (χ.norm_le_one _) (by positivity)
+  -- `ζ(σ) - 1 / (σ - 1) = 1 - σ T` with `T ≥ 0`
+  have zeta_le : ∑' n : ℕ, 1 / (n + 1 : ℝ) ^ s.re ≤ 1 + 1 / (s.re - 1) := by
+    have h_nonneg : 0 ≤ s.re * ZetaAsymptotics.termTSum s.re :=
+      mul_nonneg (by linarith) (tsum_nonneg fun n ↦ ZetaAsymptotics.term_nonneg _ _)
+    linarith [ZetaAsymptotics.zeta_limit_aux1 hs_one]
+  calc
+    _ ≤ ∑' n : ℕ, 1 / (n : ℝ) ^ s.re := tsum_of_norm_bounded h_summable.hasSum term_le
+    _ = ∑' n : ℕ, 1 / (n + 1 : ℝ) ^ s.re := by
+      rw [h_summable.tsum_eq_zero_add]
+      simp [Real.zero_rpow (one_pos.trans hs_one).ne']
+    _ ≤ 1 + 1 / (s.re - 1) := zeta_le
+    _ ≤ 1 + A := by linarith [(one_div_le hA (sub_pos.2 hs_one)).1 (by linarith)]
 
 /-- For `re s > 1`, the series `∑ χ(n) Λ(n) n^{-s}` has the sum `-L'/L(s, χ)`, written through
 `entireL χ`, which is `L(s, χ)`, or `(s - 1) L(s, χ)` for principal `χ`. The term `1 / (s - 1)` is
@@ -156,7 +190,7 @@ lemma LSeriesHasSum_mul_vonMangoldt (hs : 1 < s.re) :
   have h_series : LSeries (fun n : ℕ ↦ χ n * Λ n) s = -deriv χ.LFunction s / χ.LFunction s := by
     rw [χ.deriv_LFunction_eq_deriv_LSeries hs, χ.LFunction_eq_LSeries hs]
     exact χ.LSeries_twist_vonMangoldt_eq hs
-  have hL_ne : χ.LFunction s ≠ 0 := χ.LFunction_ne_zero_of_one_le_re (.inr hs_ne) hs.le
+  have hL_ne : χ.LFunction s ≠ 0 := χ.LFunction_eq_LSeries hs ▸ LSeries_ne_zero_of_one_lt_re χ hs
   rw [h_series, entireL, logDeriv_apply]
   obtain rfl | hχ := eq_or_ne χ 1
   · rw [ite_eq_left rfl, ite_eq_left rfl, deriv_LFunctionTrivChar₁_apply_of_ne_one N hs_ne,
@@ -172,7 +206,7 @@ lemma tendsto_sub_mul_of_continuousAt {f : ℂ → ℂ} (hf : ContinuousAt f s) 
 
 lemma analyticOrderAt_entireL_ne_top (s : ℂ) : analyticOrderAt (entireL χ) s ≠ ⊤ := by
   -- An entire function of infinite order at a point is zero, but `entireL χ 1 ≠ 0`.
-  exact fun h_top ↦ entireL_ne_zero χ le_rfl
+  exact fun h_top ↦ entireL_one_ne_zero χ
     (congrFun ((analyticOrderAt_eq_top_iff_eq_zero s (by fun_prop)).1 h_top) 1)
 
 lemma analyticOrderNatAt_entireL_eq_zero_iff (s : ℂ) :

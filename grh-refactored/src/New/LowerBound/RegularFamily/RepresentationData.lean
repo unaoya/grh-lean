@@ -18,6 +18,15 @@ namespace GoodTwists.Selmer
 
 open CyclotomicTower.Parameters NumberField
 
+/-- `level.IsCommonInertiaOrder rank groupOrder` holds for every
+`rank ≤ maxRank` if it holds at `maxRank`. -/
+lemma LiftLevel.IsCommonInertiaOrder.of_le {E : Type} [Field E] [NumberField E]
+    {level : LiftLevel E} {rank maxRank groupOrder : ℕ}
+    (h : level.IsCommonInertiaOrder maxRank groupOrder) (h_rank : rank ≤ maxRank) :
+    level.IsCommonInertiaOrder rank groupOrder where
+  pos := h.pos
+  pow_sub_one_dvd i d hd hd_le := h.pow_sub_one_dvd i d hd (hd_le.trans h_rank)
+
 /-- A short positive exponent times a power of the coefficient prime cannot be
 divisible by the tame order. Formerly `New.Selmer.not_q₂_dvd_mul_pow_mul`. -/
 lemma not_q₂_dvd_mul_pow_mul {P : Parameters} {stage p maxRank liftCount j t : ℕ} [ThePrime p]

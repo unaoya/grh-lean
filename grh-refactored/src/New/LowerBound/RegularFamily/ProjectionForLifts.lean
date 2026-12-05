@@ -92,18 +92,21 @@ theorem range_lift_le_span_hasLiftHeckePolynomial
 
 end GoodTwists.Selmer
 
-/-! ## Standard data -/
+namespace ClassField.CriticalPair
 
-open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
-/-- Multiplying a pair lift by the nonzero vacuum and derivative scales preserves its line. -/
-lemma New.Selmer.span_normalizedPairLift_eq_span_pairLift {P : Parameters} {D : Data P}
-    {pair : D.CriticalPair} {n : Type} [Fintype n] [DecidableEq n]
-    (H : pair.HasLiftRank n) (ϑ : (ClassField.TameChar D.E (D.M * D.N))) :
-    (ℂ ∙ CriticalPair.normalizedPairLift H ϑ) = ℂ ∙ (pair.lValueData H ϑ).pairLift := by
-  rw [CriticalPair.normalizedPairLift]
-  have h_generator : (D.piMBar : ℂ) ≠ 0 := by simp
-  exact span_singleton_smul_eq
-    (pair.liftNormalization_ne_zero (s := D.towerExp) h_generator (Fintype.card n)).isUnit _
+/-- If the level generator `π` is nonzero, then
+`ℂ ∙ (pair.liftNormalization π (Fintype.card n) • X.pairLift) = ℂ ∙ X.pairLift`. -/
+lemma span_liftNormalization_smul_pairLift_eq
+    {P : Parameters} {s pointUpper : ℕ} {weightUpper : ℝ} {allowed : Set (FinPlace (P.E s))}
+    {n : Type} [Fintype n] [DecidableEq n]
+    (pair : CriticalPair (P.E s) allowed pointUpper weightUpper)
+    {generator : ℂ} (h_generator : generator ≠ 0) (X : LValueData (P.E s) n) :
+    (ℂ ∙ (pair.liftNormalization generator (Fintype.card n) • X.pairLift)) = ℂ ∙ X.pairLift :=
+  span_singleton_smul_eq (pair.liftNormalization_ne_zero h_generator (Fintype.card n)).isUnit _
+
+end ClassField.CriticalPair
+
+/-! ## Standard data -/
 
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer ThetaLift.Selmer in
 open scoped Classical in

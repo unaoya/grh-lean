@@ -60,6 +60,13 @@ general filling theorem applies.
   products built from group orders, class number, masses, dimensions and degrees are at most
   `(1 + b⁻⁹)` times `PoincareMap.BesselSeriesData.mainSecondMoment`.
 
+| Notation | Meaning |
+|---|---|
+| `𝔰` | Shape giving the indices of the Bessel basis |
+| `π` | Level generator as a finite idele |
+| `a` | The idele used in the graded lattice basis |
+| `u` | Norm-one scalar used to scale the graded basis |
+
 Notions from other files:
 * `New.Data.spaceY`: for an index `j`, the hermitian space `Y_j` with its adelic frame, hence its
   lattice `𝖬_j`, chosen as in `New.Data.exists_space_isStd_of_le_and_gram_eq_of_lt`. Only `j = 0`
@@ -81,6 +88,41 @@ open PoincareMap
 
 noncomputable section
 
+/-! ## Comparing the graded and Bessel lattice bases -/
+
+namespace PoincareMap
+
+open Matrix Shape Unitary Units
+
+/-- `gradedLatticeBasis 𝔰.besselIndexEquiv a π u = (u • H(u⁻¹) * Bπ).val`,
+where `Bπ` is the Bessel lattice basis and `H` embeds the scalar action on the middle block. -/
+lemma gradedLatticeBasis_eq_smul_toBesselH_mul_besselLatticeBasis
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    (ϱ : ℕ) (a π : (𝔸f E)ˣ) (N : 𝔸f E) (u : unitary (𝔸f E)) :
+    let 𝔰 : Shape := { ϱ := ϱ, κ := I ⊕ Unit, k₀ := Sum.inr () }
+    gradedLatticeBasis 𝔰.besselIndexEquiv a π u =
+      (Unitary.toUnits u • (toBesselH 𝔰 N (scalarFin 𝔰.κ u)⁻¹).1 * besselLatticeBasis 𝔰 π).1 := by
+  intro 𝔰
+  let c : 𝔸f E := u.val
+  have h_prod :
+      (toBesselH 𝔰 N (scalarFin 𝔰.κ u)⁻¹).1.1 * (besselLatticeBasis 𝔰 π).1 =
+        fromBlocks 1 0 0 (fromBlocks
+          (fromBlocks (star c • Filling.scaleAt (star π⁻¹.1) 𝔰.k₀) 0
+            (of fun (_ : Unit) (j : 𝔰.κ) ↦ if j = 𝔰.k₀ then (π * star π)⁻¹.1 else 0) 1)
+          0 0 1) := by
+    have h_embed (g : Gf E 𝔰.κ) : (toBesselH 𝔰 N g).1.1 =
+        fromBlocks 1 0 0 (fromBlocks (fromBlocks g.1.1 0 0 1) 0 0 1) := rfl
+    rw [h_embed, ← map_inv]
+    simp [c, besselLatticeBasis, fromBlocks_multiply, scalarFin,
+      ← Unitary.star_eq_inv, smul_eq_diagonal_mul]
+  have h_unit (x : 𝔸f E) : c * (star c * x) = x := by simp [c, ← mul_assoc]
+  rw [Units.val_mul, Units.val_smul, smul_mul_assoc, h_prod]
+  simp [c, 𝔰, h_unit, ← ext_iff, besselIndexEquiv, gradedLatticeBasis, diagonal_apply, smul_def,
+    fromBlocks_smul, Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
+  and_intros <;> grind
+
+end PoincareMap
+
 /-! ## Fit to Y₀, source forms in coordinates and the projection to target forms -/
 
 namespace New.Data
@@ -88,35 +130,6 @@ namespace New.Data
 open Matrix Shape Unitary Units
 
 variable {P : Parameters} (D : Data P)
-
-/-- The lattice basis scaled on the string agrees with the scaled filling lattice basis. -/
-private lemma gradedLatticeBasis_filling_eq :
-    gradedLatticeBasis D.shape.besselIndexEquiv (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale 0) =
-      (Unitary.toUnits (D.latticeScale 0) •
-          (toBesselH D.shape (D.N : 𝔸f D.E) (scalarFin D.shape.κ (D.latticeScale 0))⁻¹).1 *
-        D.filling.latticeBasis).1 := by
-  let u : 𝔸f D.E := (D.latticeScale 0).1
-  -- `u⁻¹ = star u` multiplies only the `X₀` rows of the lattice basis.
-  have h_prod :
-      (toBesselH D.shape (D.N : 𝔸f D.E) (scalarFin D.shape.κ (D.latticeScale 0))⁻¹).1.1 *
-          D.filling.latticeBasis.1 =
-        fromBlocks 1 0 0 (fromBlocks
-          (fromBlocks (star u • Filling.scaleAt (star (Seesaw.principalIdeleOfNormEq D.piN_mul_star)⁻¹.1) D.shape.k₀) 0
-            (of fun (_ : Unit) (j : D.shape.κ) ↦
-              if j = D.shape.k₀ then ((Seesaw.principalIdeleOfNormEq D.piN_mul_star) * star (Seesaw.principalIdeleOfNormEq D.piN_mul_star))⁻¹.1 else 0) 1)
-          0 0 1) := by
-    have h_embed (a : Gf D.E D.shape.κ) : (toBesselH D.shape (D.N : 𝔸f D.E) a).1.1 =
-        fromBlocks 1 0 0 (fromBlocks (fromBlocks a.1.1 0 0 1) 0 0 1) := rfl
-    rw [h_embed, ← map_inv]
-    simp [u, filling, besselLatticeBasis, fromBlocks_multiply, scalarFin,
-      ← Unitary.star_eq_inv, smul_eq_diagonal_mul]
-  have h_unit (c : 𝔸f D.E) : u * (star u * c) = c := by simp [u, ← mul_assoc]
-  rw [Units.val_mul, Units.val_smul, smul_mul_assoc, h_prod]
-  -- Compare the entries: equal indices give the scalars, by `h_unit`. Otherwise both are 0, as
-  -- the string indices `a`, `ϱ`, `2 ϱ - b` for `a, b < ϱ` are different.
-  simp [u, h_unit, ← ext_iff, besselIndexEquiv, gradedLatticeBasis, diagonal_apply, smul_def,
-    fromBlocks_smul, Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
-  and_intros <;> grind
 
 /-- The filling data of D fit the hermitian space Y₀ = `D.spaceY 0` in the sense of
 `PoincareMap.BesselSeriesData.MatchesGradedSpace`. -/
@@ -128,7 +141,8 @@ lemma filling_fits :
       gradedLatticeBasis D.shape.besselIndexEquiv (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale 0) *
         (D.spaceYFiniteChange 0 D.nat_le_of_hasLogBound).val :=
     D.spaceY_xFin_eq 0 D.nat_le_of_hasLogBound
-  rw [D.gradedLatticeBasis_filling_eq] at h_point
+  rw [gradedLatticeBasis_eq_smul_toBesselH_mul_besselLatticeBasis
+    (I := D.InitIndex 0) D.shape.ϱ (N := (D.N : 𝔸f D.E))] at h_point
   exact
     { isDiscreteSeriesBessel := D.isDiscreteSeriesBessel_filling_besselSystem
       index_eq := rfl

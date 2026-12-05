@@ -354,6 +354,39 @@ lemma sum_diagonalLinePeriod_eq_mul_branchingClassPeriod
   refine (Finset.sum_congr rfl fun S _ ↦ ?_).trans h_integral
   exact congrArg (Ψ S * ·) (diagonalLinePeriod_apply hK r σ hσ h_sum u g (f S) (f' S))
 
+open Finset in
+/-- For interlacing parameters, `∑ S ∈ support, Ψ S * diagonalLinePeriod …` equals
+the branching class period scaled by the explicit branching factor and the two row scales. -/
+lemma sum_diagonalLinePeriod_eq_mul_branchingClassPeriod_of_interlacing
+    {E X : Type} [Field E] [CMType E] [HasPrimitiveRoot5040 E] {n : Bool → Type}
+    [∀ z, Fintype (n z)] [∀ z, DecidableEq (n z)] [Nonempty (n false)]
+    {s : ∀ z, n z → ℤˣ} {r : Unit → ℤˣ} {σ : n false ⊕ Unit ≃ n true}
+    {hσ : (s false ⊕ᵥ r) ∘ σ.symm = s true}
+    {κ : Bool → InfinitePlace E → ℕ → ℕ} {e : Bool → InfinitePlace E → ℤ}
+    {l : InfinitePlace E → n false → ℤ} {l' : InfinitePlace E → n true → ℤ}
+    (hl : IsHCParam (κ false) (e false) (-l))
+    (hl' : IsHCParam (κ true) (e true) l') (h_definite : s true = 1)
+    (h_interlace : ∀ (w : InfinitePlace E) (x : ℤ),
+      (#{j : n true | x < l' w j} - #{i : n false | x < l w i} : ℤ) ∈ Icc 0 1)
+    (V : Space E (n false) (s false)) [V.IsStd] {W : Space E (n true) (s true)}
+    (h_sum : W = (V.sum (signedSpace E r)).reindex σ hσ)
+    {k : Bool → GInf E (s false) → ℂ} {k' : GInf E (s true) → ℂ} {d : Bool}
+    (hK : ThetaLift.Exchange.IsConjKernelPair k)
+    (K : Subgroup (Gf E (n false))) [IsLevel K] (g : GInf E (s true)) (u : Gf E Unit)
+    (support : Finset X) (Ψ : X → ℂ)
+    (terminal : X → (z : Bool) → AlgForm (n z) (κ z) (e z))
+    (f : X → V.Form (k d)) (f' : X → W.Form k') (scale : Bool → ℂ)
+    (h_left : ∀ S ∈ support, (f S).val = ofAlgForm (-l) (s false) (scale false • terminal S false))
+    (h_right : ∀ S ∈ support, (f' S).val = ofAlgForm l' (s true) (scale true • terminal S true)) :
+    (∑ S ∈ support, Ψ S * diagonalLinePeriod hK r σ hσ h_sum u g (f S) (f' S)) =
+      (branchingPairingPeriodFactor σ (κ true) (e true) l l' (h_definite ▸ g) *
+        scale false * scale true / stdLevelIndex K) *
+        branchingClassPeriod (n := n) (κ := κ) (e := e)
+          support Ψ K σ hl (fun h ↦ U.block σ (h, u)) terminal := by
+  exact sum_diagonalLinePeriod_eq_mul_branchingClassPeriod hl
+    (branchingPairingMatrix_spec hσ h_definite hl' hl h_interlace) V h_sum hK K g u support Ψ
+    terminal f f' scale h_left h_right
+
 /-- Carry the initial datum through all the turns of a numbered grid. -/
 def numberedLastPathDatum {I Θ : Type} [Fintype I] [DecidableEq I]
     {R : Θ → Type} [∀ θ, CommRing (R θ)] [∀ θ, Fintype (R θ)] {r m : ℕ}
@@ -665,33 +698,35 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
           simp only [gapThreshold, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
           exact D.le_of_hasLogBound
         exact (D.hasGap_signsY_paramW w).mono (Nat.cast_le.mp h_real))
+  let terminalPeriod (x : D.PeriodTriple) : ℂ :=
+    branchingClassPeriod (n := fun z ↦ D.GridIndex z D.m D.m) (κ := columnsOfLastPath)
+      (e := fun z ↦ liftSourceDetExp (D.GridIndex z D.m D.m) (columnsOfLastPath z)
+        (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (D.m + 1) D.m))
+          (liftWeightAt (D.weight τ) D.halfGap (D.m + 1))))
+      (gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges)
+      (Ψ x.1) (gridNodeLevel (ι := D.NodeIndex) (gridModulus x.1)
+        (reduceToTriangle x.1 true) (false, D.m, D.m))
+      (D.gridDiagEquiv D.m) ((pathWeights false).2.2 D.m le_rfl)
+      (branchingFlipPoint (gridModulus x.1) (D.gridDiagEquiv D.m) D.m)
+      (fun S z ↦ ThetaLift.chain (fun i ↦ ThetaLift.thetaKernel ((pathWeights z).1 i) (1 * P.jetScale D.towerExp)
+          (Eq.subst (motive := fun e ↦ (gridChar x.1 z i (D.GridIndex z i D.m)).HasWeight e _)
+            ((pathWeights z).2.1 i) (gridChar_hasWeight x.1 z i (D.GridIndex z i D.m)))
+          (gridChar_hasWeight x.1 z i (D.GridIndex z (i + 1) D.m))
+          (gridNodeLevel (ι := D.NodeIndex) (gridModulus x.1) (reduceToTriangle x.1 true) (z, i, D.m))) (fun j ↦
+        gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus x.1)
+          (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) D.m
+        ((D.gridSpace 0 z 0 D.m).toAlgForm ((pathWeights z).2.2 0 zero_le)
+          (z.rec x.2.1 x.2.2))) /
+      card (GL (D.GridIndex false 0 D.m) (D.triangleModulus false x.1).ResidueRing)
   ∃ c : ClassField.MFoldTwist D.E (D.M * D.N) D.m → ℂˣ,
     ClassField.HasAbsUpToSomeNormPower (fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ ϑ.normQ) (fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ c ϑ)
       (∏ i ∈ range D.m, ∏ j ∈ range D.m, ThetaLift.turnRatio (levelModulus := D.M * D.N) (m := D.m) D.chiZero D.chiM D.gap {w | w.Divides D.piM} D.t i j) ∧
     ∃ β : ℂ,
       ThetaLift.IsFirstPathPeriodTransfer
         (fun x : D.PeriodTriple ↦ gridPeriod (.first D.m) initial g x)
-        (fun x : D.PeriodTriple ↦ branchingClassPeriod (n := fun z ↦ D.GridIndex z D.m D.m) (κ := columnsOfLastPath)
-              (e := fun z ↦ liftSourceDetExp (D.GridIndex z D.m D.m) (columnsOfLastPath z)
-                (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (D.m + 1) D.m))
-                  (liftWeightAt (D.weight τ) D.halfGap (D.m + 1))))
-              (gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges)
-              (Ψ x.1) (gridNodeLevel (ι := D.NodeIndex) (gridModulus x.1)
-                (reduceToTriangle x.1 true) (false, D.m, D.m))
-              (D.gridDiagEquiv D.m) ((pathWeights false).2.2 D.m le_rfl)
-              (branchingFlipPoint (gridModulus x.1) (D.gridDiagEquiv D.m) D.m)
-              (fun S z ↦ ThetaLift.chain (fun i ↦ ThetaLift.thetaKernel ((pathWeights z).1 i) (1 * P.jetScale D.towerExp)
-                  (Eq.subst (motive := fun e ↦ (gridChar x.1 z i (D.GridIndex z i D.m)).HasWeight e _)
-                    ((pathWeights z).2.1 i) (gridChar_hasWeight x.1 z i (D.GridIndex z i D.m)))
-                  (gridChar_hasWeight x.1 z i (D.GridIndex z (i + 1) D.m))
-                  (gridNodeLevel (ι := D.NodeIndex) (gridModulus x.1) (reduceToTriangle x.1 true) (z, i, D.m))) (fun j ↦
-                gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus x.1)
-                  (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) D.m
-                ((D.gridSpace 0 z 0 D.m).toAlgForm ((pathWeights z).2.2 0 zero_le)
-                  (z.rec x.2.1 x.2.2))) /
-              card (GL (D.GridIndex false 0 D.m) (D.triangleModulus false x.1).ResidueRing))
+        terminalPeriod
         (fun x ↦ x.1) c β := by
-  intro columnsOfLastPath pathWeights initial Ψ g
+  intro columnsOfLastPath pathWeights initial Ψ g terminalPeriod
   let isStdLast (z : Bool) (i : ℕ) : (D.gridSpace 0 z i D.m).IsStd := by
     have hm : D.m = 2 * D.ϱ + 2 := D.m_eq_two_mul_varrho_add_two
     have h_col : (D.spaceY (2 * D.ϱ + 2)).IsStd := by
@@ -702,65 +737,34 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
       (((D.spaceY 0).sum (signedSpace D.E 1)).reindex (Equiv.refl (D.Y 0 ⊕ Unit))
         D.gridSigns_true_zero.symm) (fun _ _ ↦ rfl) h_col (D.gridSigns_eq_one hm.le)
   obtain ⟨-, c, hc, h_back⟩ := D.exists_firstLastPathGridTransfer
+  let expAt (z : Bool) (i : ℕ) := liftSourceDetExp (D.GridIndex z i D.m) (columnsOfLastPath z)
+    (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
+      (liftWeightAt (D.weight τ) D.halfGap (i + 1)))
+  let param (z : Bool) (i : ℕ) := -(fun (τ : D.Φ) (x : D.GridIndex z i D.m) ↦
+    gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 z i D.m
+      (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x)
+  let harmonic (z : Bool) (i : ℕ) := harmonicThetaLiftCoeff (columnsOfLastPath z) (expAt z (i + 1))
+    (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
+      (liftWeightAt (D.weight τ) D.halfGap (i + 1)))
+    (param z i) (param z (i + 1)) (1 * P.jetScale D.towerExp)
+  let reference (z : Bool) (i : ℕ) := gridNodeResidueLevel (ι := D.NodeIndex)
+    (reduceToTriangle (D := D) 1 true) (z, i, D.m)
+  let rowCoeff (z : Bool) := ThetaLift.lastPathLiftCoeff (fun i ↦ D.GridIndex z i D.m) (P.vacuumScale D.towerExp)
+    (harmonic z) (reference z) D.m
+  let branch (g : GInf D.E (D.gridSigns true 0 D.m D.m)) : ℂ := branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (columnsOfLastPath true)
+    (liftSourceDetExp (D.GridIndex true D.m D.m) (columnsOfLastPath true)
+      (fun τ : D.Φ ↦ gridWeightAt true (Fintype.card (D.GridIndex true (D.m + 1) D.m))
+        (liftWeightAt (D.weight τ) D.halfGap (D.m + 1)))) (fun (τ : D.Φ) (x : D.GridIndex false D.m D.m) ↦
+          gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 false D.m D.m
+            (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x) (-(fun (τ : D.Φ) (x : D.GridIndex true D.m D.m) ↦
+          gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 true D.m D.m
+            (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x))
+    (D.gridSigns_eq_one le_rfl ▸ g)
   have h_last (g : GInf D.E (D.gridSigns true 0 D.m D.m)) (x : D.PeriodTriple) :
       gridPeriod (.last D.m) Ψ g x = ThetaLift.lastPathProportionalFactor
-          (D.triangleModulus false 1) (D.gridModulus 1) (RowStageIndex (D.n 0) D.t D.m D.m)
-          (gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle 1 true) (true, 0, D.m))
-          (gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle 1 true) (true, D.m, D.m))
-          (branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (columnsOfLastPath true)
-            (liftSourceDetExp (D.GridIndex true D.m D.m) (columnsOfLastPath true)
-              (fun τ : D.Φ ↦ gridWeightAt true (Fintype.card (D.GridIndex true (D.m + 1) D.m))
-                (liftWeightAt (D.weight τ) D.halfGap (D.m + 1)))) (fun (τ : D.Φ) (x : D.GridIndex false D.m D.m) ↦
-                  gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 false D.m D.m
-                    (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x) (-(fun (τ : D.Φ) (x : D.GridIndex true D.m D.m) ↦
-                  gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 true D.m D.m
-                    (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x))
-            (D.gridSigns_eq_one le_rfl ▸ g))
-          (fun z ↦ ThetaLift.lastPathLiftCoeff (fun i ↦ D.GridIndex z i D.m) (P.vacuumScale D.towerExp)
-            (fun i ↦ harmonicThetaLiftCoeff (columnsOfLastPath z) (liftSourceDetExp (D.GridIndex z (i + 1) D.m) (columnsOfLastPath z)
-              (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1 + 1) D.m))
-                (liftWeightAt (D.weight τ) D.halfGap (i + 1 + 1))))
-              (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
-                (liftWeightAt (D.weight τ) D.halfGap (i + 1))) (-(fun (τ : D.Φ) (x : D.GridIndex z i D.m) ↦
-                  gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 z i D.m
-                    (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x))
-              (-(fun (τ : D.Φ) (x : D.GridIndex z (i + 1) D.m) ↦
-                  gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 z (i + 1) D.m
-                    (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x)) (1 * P.jetScale D.towerExp))
-            (fun i ↦ gridNodeResidueLevel (ι := D.NodeIndex) (reduceToTriangle (D := D) 1 true)
-              (z, i, D.m)) D.m) *
-        (branchingClassPeriod (n := fun z ↦ D.GridIndex z D.m D.m) (κ := columnsOfLastPath)
-          (e := fun z ↦ liftSourceDetExp (D.GridIndex z D.m D.m) (columnsOfLastPath z)
-            (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (D.m + 1) D.m))
-              (liftWeightAt (D.weight τ) D.halfGap (D.m + 1))))
-          (gridTuplesOn (gridModulus x.1).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges)
-          (Ψ x.1) (gridNodeLevel (ι := D.NodeIndex) (gridModulus x.1)
-            (reduceToTriangle x.1 true) (false, D.m, D.m))
-          (D.gridDiagEquiv D.m) ((pathWeights false).2.2 D.m le_rfl)
-          (branchingFlipPoint (gridModulus x.1) (D.gridDiagEquiv D.m) D.m)
-          (fun S z ↦ ThetaLift.chain (fun i ↦ ThetaLift.thetaKernel ((pathWeights z).1 i) (1 * P.jetScale D.towerExp)
-              (Eq.subst (motive := fun e ↦ (gridChar x.1 z i (D.GridIndex z i D.m)).HasWeight e _)
-                ((pathWeights z).2.1 i) (gridChar_hasWeight x.1 z i (D.GridIndex z i D.m)))
-              (gridChar_hasWeight x.1 z i (D.GridIndex z (i + 1) D.m))
-              (gridNodeLevel (ι := D.NodeIndex) (gridModulus x.1) (reduceToTriangle x.1 true) (z, i, D.m))) (fun j ↦
-            gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus x.1)
-              (P.vacuumScale D.towerExp) S (rowEdge z j D.m)) D.m
-            ((D.gridSpace 0 z 0 D.m).toAlgForm ((pathWeights z).2.2 0 zero_le)
-              (z.rec x.2.1 x.2.2))) /
-          card (GL (D.GridIndex false 0 D.m) (D.triangleModulus false x.1).ResidueRing)) := by
+        (D.triangleModulus false 1) (D.gridModulus 1) (RowStageIndex (D.n 0) D.t D.m D.m)
+        (reference true 0) (reference true D.m) (branch g) rowCoeff * terminalPeriod x := by
     obtain ⟨ϑ, y, φ⟩ := x
-    let expAt (z : Bool) (i : ℕ) := liftSourceDetExp (D.GridIndex z i D.m) (columnsOfLastPath z)
-      (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
-        (liftWeightAt (D.weight τ) D.halfGap (i + 1)))
-    let param (z : Bool) (i : ℕ) := -(fun (τ : D.Φ) (x : D.GridIndex z i D.m) ↦
-      gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 z i D.m
-        (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x)
-    let harmonic (z : Bool) (i : ℕ) := harmonicThetaLiftCoeff (columnsOfLastPath z) (expAt z (i + 1))
-      (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (i + 1) D.m))
-        (liftWeightAt (D.weight τ) D.halfGap (i + 1)))
-      (param z i) (param z (i + 1)) (1 * P.jetScale D.towerExp)
-    let reference (z : Bool) (i : ℕ) := gridNodeResidueLevel (ι := D.NodeIndex)
-      (reduceToTriangle (D := D) 1 true) (z, i, D.m)
     let level (z : Bool) (i : ℕ) := gridNodeLevel (ι := D.NodeIndex)
       (gridModulus ϑ) (reduceToTriangle ϑ true) (z, i, D.m)
     let sourceChar (z : Bool) (i : ℕ) :
@@ -771,8 +775,6 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
     let kernels (z : Bool) (i : ℕ) := ThetaLift.thetaKernel ((pathWeights z).1 i)
       (1 * P.jetScale D.towerExp) (sourceChar z i)
       (gridChar_hasWeight ϑ z i (D.GridIndex z (i + 1) D.m)) (level z i)
-    let c (z : Bool) := ThetaLift.lastPathLiftCoeff (fun i ↦ D.GridIndex z i D.m) (P.vacuumScale D.towerExp)
-      (harmonic z) (reference z) D.m
     let algebraicChain (z : Bool) (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex)
         (F : D.GridForm z 0 D.m) :=
       chain (kernels z) (fun i ↦ gridEdgeVacuumDatum (ι := D.NodeIndex) (gridModulus ϑ)
@@ -785,7 +787,7 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
           (fun a i ↦ transposedMove (D := D) (ϑ := ϑ) (z := z) (a := a) (b := i))
           (fun a i ↦ liftMove (D := D) (ϑ := ϑ) (z := z) (a := a) (b := i)) F).val =
           ofAlgForm (param z D.m) (D.gridSigns z 0 D.m D.m)
-            ((c z * gridNodeResidueLevelIndex (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, D.m, D.m) /
+            ((rowCoeff z * gridNodeResidueLevelIndex (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, D.m, D.m) /
               gridNodeResidueLevelIndex (ι := D.NodeIndex) (reduceToTriangle ϑ true) (z, 0, D.m)) •
               algebraicChain z S F) := by
       exact GridPath.row_formMap_eq_ofAlgForm_smul_chain_of_vacuumDatum (ι := D.NodeIndex)
@@ -816,18 +818,6 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
             (Ψ := Pi.single (S (rowEdge z i D.m)) 1)).1) F
         ((D.gridSpace 0 z 0 D.m).toAlgForm ((pathWeights z).2.2 0 zero_le) F)
         (ofAlgForm_toAlgForm ((pathWeights z).2.2 0 zero_le) F).symm
-    set β := branchingPairingPeriodFactor (D.gridDiagEquiv D.m) (columnsOfLastPath true)
-      (liftSourceDetExp (D.GridIndex true D.m D.m) (columnsOfLastPath true)
-        (fun τ : D.Φ ↦ gridWeightAt true (Fintype.card (D.GridIndex true (D.m + 1) D.m))
-          (liftWeightAt (D.weight τ) D.halfGap (D.m + 1)))) (fun (τ : D.Φ) (x : D.GridIndex false D.m D.m) ↦
-            gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 false D.m D.m
-              (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x) (-(fun (τ : D.Φ) (x : D.GridIndex true D.m D.m) ↦
-            gridParamAt ((rowBasisNumber (D.n 0) D.m).trans (finCongr D.card_rowIndex)) D.t 0 true D.m D.m
-              (targetParameterAt D.k (D.weight τ) D.halfGap) (liftWeightAt (D.weight τ) D.halfGap) x))
-      (D.gridSigns_eq_one le_rfl ▸ g) with h_coefficient
-    have h_branch := branchingPairingMatrix_spec (D.sumElim_gridSigns_comp_gridDiagEquiv_symm le_rfl)
-      (D.gridSigns_eq_one le_rfl) ((pathWeights true).2.2 D.m le_rfl)
-      ((pathWeights false).2.2 D.m le_rfl) D.gridParam_interlace
     let W := gridTuplesOn (gridModulus ϑ).ResidueRing D.NodeIndex (TwoGridPath.last D.m).edges
     let initial (z : Bool) : D.GridForm z 0 D.m := z.rec y φ
     let terminalAlg (S : ThetaLift.GridEdgeTuple (gridModulus ϑ).ResidueRing D.NodeIndex) (z : Bool) :=
@@ -840,17 +830,18 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
         (fun a i ↦ liftMove (D := D) (ϑ := ϑ) (z := z) (a := a) (b := i))
     let index (z : Bool) (i : ℕ) := gridNodeResidueLevelIndex (ι := D.NodeIndex)
       (reduceToTriangle ϑ true) (z, i, D.m)
-    let scale (z : Bool) : ℂ := c z * index z D.m / index z 0
+    let scale (z : Bool) : ℂ := rowCoeff z * index z D.m / index z 0
     have h_left (S) : (terminalForm S false y).val =
         ofAlgForm (param false D.m) (D.gridSigns false 0 D.m D.m) (scale false • terminalAlg S false) :=
       hc false S y
     have h_right (S) : (terminalForm S true φ).val =
         ofAlgForm (param true D.m) (D.gridSigns true 0 D.m D.m) (scale true • terminalAlg S true) :=
       hc true S φ
-    have h_integral := sum_diagonalLinePeriod_eq_mul_branchingClassPeriod
+    have h_integral := sum_diagonalLinePeriod_eq_mul_branchingClassPeriod_of_interlacing
       (n := fun z ↦ D.GridIndex z D.m D.m) (κ := columnsOfLastPath) (e := fun z ↦ expAt z D.m)
       (s := fun z ↦ D.gridSigns z 0 D.m D.m) (σ := D.gridDiagEquiv D.m) (d := true)
-      ((pathWeights false).2.2 D.m le_rfl) h_branch (D.gridSpace 0 false D.m D.m)
+      ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl)
+      (D.gridSigns_eq_one le_rfl) D.gridParam_interlace (D.gridSpace 0 false D.m D.m)
       (ThetaLift.gridNodeSpace_diagonal_eq_sum (ι := D.GridIndex) D.gridSigns D.spaceY
         (fun _ _ ↦ rfl) D.m le_rfl D.gridDiagEquiv
         (fun _ h ↦ D.sumElim_gridSigns_comp_gridDiagEquiv_symm h))
@@ -868,11 +859,16 @@ lemma exists_firstPathPeriodTransfer (D : Data P) :
         (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus (D := D) z 1) rfl rfl true)
       (ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ.toTameChar)
         (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus z ϑ) rfl rfl false)
-      rfl rfl rfl rfl D.m β c
+      rfl rfl rfl rfl D.m (branch g) rowCoeff
     dsimp only at h_scale
-    rw [← h_coefficient, h_scale, div_mul_eq_mul_div, ← mul_div_assoc]
+    dsimp only [terminalPeriod]
+    have h_scale' : (branch g) * scale false * scale true / stdLevelIndex (level false D.m) =
+        ThetaLift.lastPathProportionalFactor (D.triangleModulus false 1) (D.gridModulus 1)
+          (RowStageIndex (D.n 0) D.t D.m D.m) (reference true 0) (reference true D.m) (branch g) rowCoeff /
+          card (GL (D.GridIndex false 0 D.m) (D.triangleModulus false ϑ).ResidueRing) := h_scale
+    rw [h_scale', div_mul_eq_mul_div, ← mul_div_assoc]
     simp only [harmonic, expAt, param, reference, W, level, terminalAlg, algebraicChain, kernels,
-      initial, one_mul, c]
+      initial, one_mul, rowCoeff]
     rfl
   exact ⟨c, hc, h_back _ (fun point ↦ ⟨_, h_last point⟩) g⟩
 

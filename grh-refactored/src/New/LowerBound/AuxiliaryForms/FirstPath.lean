@@ -34,7 +34,7 @@ Notions from other files:
 ## Main definitions and results
 
 * `Exchange.IsTriangle.eq_zero_of_weightedChain_eq_zero`,
-  `New.Data.gridLevelForm_eq_map_transposedChain`: the chain of the `Ỹ` is injective on level `𝔟`,
+  `ThetaLift.levelSpace_eq_map_descendingChain_of_reductionGL_eq_one_and_triangle`: the chain of the `Ỹ` is injective on level `𝔟`,
   and its transpose `Θ^♭` is onto that level.
 * `UnitaryGroups.Space.HasPeterssonDiagonalPeriodFormula`: the map `res^♭`, given by its pairings.
 * `ThetaLift.integral_compUpTo_eq_firstPathPeriod_of_levelPlaces`: the pairing with the lifts of a restriction is a
@@ -933,63 +933,3 @@ theorem integral_compUpTo_eq_firstPathPeriod_of_levelPlaces
       (i := ϑ) (S := V z 0 j) (T := V z 0 (j + 1)) (𝔪 := L) (Ψ := Pi.single X 1)) hr y φ
 
 end ThetaLift
-
-namespace New.Data
-
-/-! ## Transposes of the chains of lifts, and surjectivity of `Θ^♭` -/
-
-section DescentOnto
-
-open Space Submodule MeasureTheory Modulus
-
-variable {P : Parameters} (D : Data P)
-
-/-- Take the transposed theta lifts from `Ỹ^(i+1)_0` to `Ỹ^i_0` for `i < D.m`. Their composite
-`Θ^♭`, for the trivial twist `1`, maps the forms of level `𝔟` on
-`Ỹ^m_0` onto those on `Ỹ^0_0`. -/
-lemma gridLevelForm_eq_map_transposedChain :
-    D.GridLevelForm 0 = (D.GridLevelForm D.m).map (LinearMap.descendingChain (pointTransposedLift (D := D) 1 true) D.m 0) := by
-  -- The image of `Θ^♭` lies in `D.GridLevelForm 0`, so it suffices that a form `z` of this level
-  -- orthogonal to the image vanishes. The chain of lifts is the transpose of `Θ^♭`
-  -- (`ThetaLift.integral_descendingChain_mul_compUpTo`), so the lift `U` of `conj z` has
-  -- `‖U‖ ^ 2 = ⟪z, Θ^♭ (conj U)⟫ = 0`; and the chain is injective.
-  have : Module.Finite ℂ (D.GridLevelForm D.m) :=
-    finite_levelSpace (isConjKernelPair_gridKernel (by simp) _).1
-      ⟨_, isOpen_principalLevel Fact.out⟩
-  let ξ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
-  have h_arrows (i : ℕ) (hi : i < D.m) := (gridLiftChar_isEdgeFamily D.chiZero_hasWeight D.chiM_hasWeight D.gap
-    (fun _ : Unit ↦ ξ.toTameChar) false false i
-    (fun τ ↦ by simpa only [Nat.zero_add] using D.liftWeight_add 0 τ (i + 1))
-    (D.paramsCorrespond_grid_succ_right true 0 0 i zero_le hi (.inl rfl))).isArrow_modDatum
-    (i := ()) (S := D.gridSpace 0 true 0 i) (T := D.gridSpace 0 true 0 (i + 1))
-    (Ψ := Exchange.pointDatum (triangleModulus true ξ).ResidueRing)
-  obtain ⟨d, h_triangle, -⟩ := D.exists_isTriangle true
-  refine ThetaLift.levelSpace_eq_map_descendingChain_of_reductionGL_eq_one_and_triangle
-    (fun i ↦ D.gridSpace i true 0)
-    (e := fun i b ↦ kernelPair (D.gridParam true i 0 b) (D.gridSigns true i 0 b) false)
-    (e' := fun b ↦ kernelPair (D.gridParam true 0 0 b) (D.gridSigns true 0 0 b) true)
-    (triangleModulus true ξ)
-    (fun i ↦ gridChar ξ false i (D.GridIndex true 0 i))
-    (fun i ↦ gridChar ξ false i (D.GridIndex true 0 (i + 1)))
-    (fun _ ↦ Exchange.pointDatum (triangleModulus true ξ).ResidueRing)
-    (fun i ↦ Fock.polyVector (realSigns D.E (homSigns (D.gridSigns true 0 0 i) (D.gridSigns true 0 0 (i + 1))))
-      (D.gridHarmonic 0 false false i true 0 i 0 (i + 1)))
-    (fun i ↦ principalLevel (D.GridIndex true 0 i) D.gridLevelGen) (Nat.pos_of_neZero D.m)
-    (w := D.triangleGLCard true) ξ (lift := D.triangleLift true) (down := d)
-    h_triangle (fun _ ↦ rfl) (pointTransposedLift (D := D) 1 true)
-    (isConjKernelPair_gridKernel (by simp) true).2 (isConjKernelPair_gridKernel (by simp) false).2 ?_
-    (chosen := {w | D.IsChosen w}) (Q := (ξ.Q : Set (FinPlace D.E)))
-    (fun i ↦ gridChar_hasWeight ξ false i (D.GridIndex true 0 i))
-    (fun i ↦ gridChar_hasWeight ξ false i (D.GridIndex true 0 (i + 1)))
-    (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) ξ.tamePart_eq_one ?_
-    h_arrows (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
-  · intro i k hk
-    let u : stdLevel D.E (D.GridIndex true 0 i) := ⟨k, hk.1⟩
-    exact ⟨u, rfl, (mem_principalLevel_iff gridModulus_one_ideal _).1 hk⟩
-  · intro w hw
-    rw [triangleModulus, places_twistModulus]
-    exact Or.inl (by simpa using hw)
-
-end DescentOnto
-
-end New.Data

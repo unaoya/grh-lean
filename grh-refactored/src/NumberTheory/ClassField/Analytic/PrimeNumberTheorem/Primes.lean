@@ -1,6 +1,7 @@
 module
 
-public import NumberTheory.ClassField.Analytic.PrimeNumberTheorem.ZeroFreeRegion
+public import NumberTheory.ClassField.Analytic.EntireLFunction
+public import Lib.Analytic.DirichletTheta
 
 /-!
 # Primes congruent to `1` modulo `M ^ k` with logarithm in a prescribed window
@@ -9,15 +10,14 @@ Let `4 ∣ M` and let `A` be fixed. For large `W` there is a prime `p ≡ 1` mod
 in `[U, U + W]`, uniformly for `1 < k`, `M ^ k ≤ W ^ A` and `W ≤ U ≤ W ^ A`
 (`ClassField.exists_prime_modEq_one_log_mem`).
 
-The characters modulo `M ^ k` with trivial square come from the fixed modulus `M ^ 2`, so the
-zero-free region gives a disc about `1` without zeros, uniformly in `k`. Newman's contour argument
-on its boundary yields the prime.
+The characters modulo `M ^ k` with trivial square come from the fixed modulus `M ^ 2`. For
+the remaining characters, the 3-4-1 inequality and Cauchy's estimate give a disc about `1`
+without zeros, uniformly in `k`. Newman's contour argument on its boundary yields the prime.
 
 Independently, the first section proves `n ≤ φ n * (2 * log n + 1)` (`ClassField.le_totient_mul_log`).
 
 Notions from other files:
-* `entireL χ` is `L(s, χ)`, times `s - 1` if `χ` is principal;
-* `regularL χ` is `L(s, χ)`, times `(s - 1) / s` if `χ` is principal.
+* `entireL χ` is `L(s, χ)`, times `s - 1` if `χ` is principal.
 
 ## Relation to the literature
 
@@ -113,12 +113,10 @@ lemma ClassField.factorsThrough_sq_of_sq_eq_one {M k : ℕ} [NeZero M] (hM : 4 �
   refine Units.ext ?_
   simpa [u_eq, ← pow_apply', hχ] using one_apply_coe u
 
-/-- If `4 ∣ M` and `2 ≤ k`, then for a character `χ` mod `M ^ k` with trivial square there is a
-character `χ₀` mod `M ^ 2` with `regularL χ = regularL χ₀`, as the two moduli have the same prime
-factors. Here `regularL χ` is `L(s, χ)`, times `(s - 1) / s` if `χ` is principal. -/
-lemma ClassField.exists_regularL_eq_of_sq_eq_one {M k : ℕ} [NeZero M] (hM : 4 ∣ M) (hk : 2 ≤ k)
+-- Characters with trivial square give the same entire function at the reduced level.
+private lemma exists_entireL_eq_of_sq_eq_one {M k : ℕ} [NeZero M] (hM : 4 ∣ M) (hk : 2 ≤ k)
     {χ : DirichletCharacter ℂ (M ^ k)} (hχ : χ ^ 2 = 1) :
-    ∃ χ₀ : DirichletCharacter ℂ (M ^ 2), regularL χ = regularL χ₀ := by
+    ∃ χ₀ : DirichletCharacter ℂ (M ^ 2), entireL χ = entireL χ₀ := by
   obtain ⟨h_dvd, χ₀, hχ₀⟩ := factorsThrough_sq_of_sq_eq_one hM hk hχ
   have h_one : χ = 1 ↔ χ₀ = 1 := by rw [hχ₀, changeLevel_eq_one_iff]
   have h_primes : (M ^ k).primeFactors = (M ^ 2).primeFactors := by
@@ -134,7 +132,7 @@ lemma ClassField.exists_regularL_eq_of_sq_eq_one {M k : ℕ} [NeZero M] (hM : 4 
         simp [entireL, LFunctionTrivChar₁, LFunctionTrivChar, h_one.2 rfl, hz, h_primes,
           ← h_LFunction]
     · simp [entireL, hχ₀_one, mt h_one.1 hχ₀_one, h_LFunction (.inl hχ₀_one)]
-  exact ⟨χ₀, funext fun z ↦ by by_cases h : χ₀ = 1 <;> simp [regularL, ← h_entire, h_one, h]⟩
+  exact ⟨χ₀, funext fun z ↦ (h_entire z).symm⟩
 
 /-- For `4 ∣ M` and `A` fixed, for all large `X` the following holds for every `k > 1`, every
 Dirichlet character `χ` mod `M ^ k` with `M ^ k ≤ X ^ A`, and every `s` with `|s - 1| ≤ 1 / X`:
@@ -144,38 +142,125 @@ No exceptional zero can occur, because the real characters come from the fixed m
 lemma ClassField.eventually_norm_logDeriv_entireL_le_near_one (A : ℕ) {M : ℕ} [NeZero M] (hM : 4 ∣ M) :
     ∀ᶠ X : ℝ in atTop, ∀ k : ℕ, 1 < k → ∀ (χ : DirichletCharacter ℂ (M ^ k)) (s : ℂ),
       (M : ℝ) ^ k ≤ X ^ A → ‖s - 1‖ ≤ X⁻¹ → entireL χ s ≠ 0 ∧ ‖logDeriv (entireL χ) s‖ ≤ X := by
-  -- Apply the zero-free region with `l = (A + 1) log X`, for which `e ^ l = X ^ (A + 1)`.
-  have h_log : Tendsto (fun X : ℝ ↦ (A + 1 : ℕ) * X.log) atTop atTop :=
-    tendsto_log_atTop.const_mul_atTop (by positivity)
-  have h_inv : Tendsto (fun X : ℝ ↦ 1 / ((A + 1 : ℕ) * X.log)) atTop (𝓝 0) :=
-    tendsto_const_nhds.div_atTop h_log
-  have h_small : (fun X : ℝ ↦ 2 * ((A + 1 : ℕ) * X.log) ^ 25) =o[atTop] id := by
-    simpa only [mul_pow, ← mul_assoc] using
-      (isLittleO_pow_log_id_atTop (n := 25)).const_mul_left (2 * ((A + 1 : ℕ) : ℝ) ^ 25)
-  filter_upwards [h_log.eventually_ge_atTop (10 ^ 10), h_small.eventuallyLE, eventually_ge_atTop 2,
-    h_inv.eventually (eventually_all.2 fun χ₀ : DirichletCharacter ℂ (M ^ 2) ↦
-      eventually_le_norm_regularL χ₀)] with X hl h_pow hX h_near k hk χ s hq hs
-  set l : ℝ := (A + 1 : ℕ) * X.log with l_def
-  have hX_pos : 0 < X := by linarith
-  have hl_pow : 0 < l ^ 25 := pow_pos (by linarith) 25
-  replace h_pow : 2 * l ^ 25 ≤ X := (le_abs_self _).trans (h_pow.trans_eq (abs_of_pos hX_pos))
-  have h_exp : rexp l = X ^ A * X := by
-    rw [l_def, Real.exp_nat_mul, Real.exp_log hX_pos, pow_succ]
-  have h_one : 1 ≤ X ^ A := one_le_pow₀ (by linarith)
-  have h_re_lower : 1 - 1 / l ^ 25 ≤ s.re := by
-    have h_inv_le : X⁻¹ ≤ 1 / l ^ 25 := by
-      simpa using inv_anti₀ hl_pow (show l ^ 25 ≤ X by linarith)
-    have h_re : |s.re - 1| ≤ X⁻¹ := by simpa using (abs_re_le_norm (s - 1)).trans hs
-    linarith [abs_le.1 h_re]
-  have h_norm : ‖s‖ ≤ 2 := by
-    linarith [norm_le_norm_sub_add s 1, norm_one (α := ℂ),
-      inv_le_one_of_one_le₀ (show 1 ≤ X by linarith)]
-  have h_level : ((M ^ k : ℕ) : ℝ) ≤ rexp l := by push_cast; nlinarith
-  have h_not_small : χ ^ 2 = 1 → ∀ z : ℂ, ‖z - 1‖ ≤ 1 / l → 1 / l ≤ ‖regularL χ z‖ := fun hχ ↦ by
-    obtain ⟨χ₀, h_eq⟩ := exists_regularL_eq_of_sq_eq_one hM hk hχ
-    simpa only [h_eq] using h_near χ₀
-  exact (norm_logDeriv_entireL_le χ hl h_level h_not_small h_re_lower (by nlinarith)).imp_right
-    fun h_le ↦ h_le.trans h_pow
+  -- Choose a fixed Cauchy radius so the four powers of the derivative bound and one of
+  -- the function bound still give an exponent below 1 after using the modulus constraint.
+  let r : ℝ := 1 / (40 * (A + 1))
+  have hr : 0 < r := by dsimp [r]; positivity
+  have hA : (0 : ℝ) ≤ A := by positivity
+  have hA_one : 0 < (A : ℝ) + 1 := by linarith
+  have h_exponent : 20 * r * A < 1 := by
+    calc
+      20 * r * A ≤ 20 * r * (A + 1) := by gcongr; linarith
+      _ = 1 / 2 := by dsimp only [r]; field
+      _ < 1 := by norm_num
+  have hr_small : r + r < 1 / 2 := by
+    have h : r ≤ 1 / 40 := by
+      dsimp only [r]
+      exact one_div_le_one_div_of_le (by norm_num) (by linarith)
+    linarith
+  obtain ⟨K, hK, h_bound⟩ := New.exists_norm_LFunction_le_of_dist_one (add_pos hr hr) hr_small
+  let C : ℝ := 648 * (K / r) ^ 4 * K
+  have h_small : ∀ᶠ X : ℝ in atTop, C * X ^ (20 * r * A - 1) < 1 := by
+    have h_lim : Tendsto (fun X : ℝ ↦ C * X ^ (20 * r * A - 1)) atTop (𝓝 0) := by
+      have h_exp : 20 * r * A - 1 = -(1 - 20 * r * A) := by ring
+      rw [h_exp]
+      simpa using (tendsto_rpow_neg_atTop (sub_pos.2 h_exponent)).const_mul C
+    exact h_lim.eventually_lt_const zero_lt_one
+  -- At the fixed modulus the value at 1 is nonzero and the derivative is continuous.
+  have h_finite (χ₀ : DirichletCharacter ℂ (M ^ 2)) : ∀ᶠ η : ℝ in 𝓝 0,
+      ∀ z : ℂ, ‖z - 1‖ ≤ η → η * ‖deriv (entireL χ₀) z‖ < ‖entireL χ₀ z‖ := by
+    let m := ‖entireL χ₀ 1‖ / 2
+    let D := ‖deriv (entireL χ₀) 1‖ + 1
+    have hm : 0 < m := half_pos (norm_pos_iff.2 (entireL_one_ne_zero χ₀))
+    have h_m : ∀ᶠ z in 𝓝 (1 : ℂ), m < ‖entireL χ₀ z‖ :=
+      (analyticAt_entireL χ₀ 1).continuousAt.norm.eventually_const_lt (half_lt_self
+        (norm_pos_iff.2 (entireL_one_ne_zero χ₀)))
+    have h_D : ∀ᶠ z in 𝓝 (1 : ℂ), ‖deriv (entireL χ₀) z‖ < D :=
+      (analyticAt_entireL χ₀ 1).deriv.continuousAt.norm.eventually_lt_const (by simp [D])
+    have hη : ∀ᶠ η : ℝ in 𝓝 0, η * D < m := by
+      have h_cont : ContinuousAt (fun η : ℝ ↦ η * D) 0 := by fun_prop
+      exact h_cont.eventually_lt_const (by simpa using hm)
+    filter_upwards [hη, eventually_closedBall_subset (h_m.and h_D)] with η hη h_ball z hz
+    obtain ⟨h_lower, h_upper⟩ := h_ball (Metric.mem_closedBall.2 (by simpa [dist_eq_norm] using hz))
+    exact (mul_le_mul_of_nonneg_left h_upper.le ((norm_nonneg _).trans hz)).trans_lt (hη.trans h_lower)
+  filter_upwards [h_small, eventually_ge_atTop (max 2 r⁻¹),
+    tendsto_inv_atTop_zero.eventually (eventually_all.2 h_finite)]
+    with X h_small hX h_finite k hk χ s hq hs
+  have hX_pos : 0 < X := zero_lt_two.trans_le ((le_max_left _ _).trans hX)
+  let η := X⁻¹
+  have hη : 0 < η := inv_pos.2 hX_pos
+  have hηr : η ≤ r := (inv_le_comm₀ hX_pos hr).2 ((le_max_right _ _).trans hX)
+  have hη_one : η ≤ 1 := hηr.trans (by linarith)
+  have hL : η * ‖deriv (entireL χ) s‖ < ‖entireL χ s‖ := by
+    by_cases h_sq : χ ^ 2 = 1
+    · obtain ⟨χ₀, h_eq⟩ := exists_entireL_eq_of_sq_eq_one hM (by omega) h_sq
+      simpa only [h_eq] using h_finite χ₀ s hs
+    have hχ : χ ≠ 1 := fun h ↦ h_sq (by simp [h])
+    let N : ℕ := M ^ k
+    have hN : 0 < (N : ℝ) := Nat.cast_pos.2 (NeZero.pos N)
+    let B : ℝ := K * (N : ℝ) ^ (4 * r)
+    let D : ℝ := B / r
+    have hB {χ₀ : DirichletCharacter ℂ N} (hχ₀ : χ₀ ≠ 1) {z : ℂ} (hz : dist z 1 ≤ r + r) :
+        ‖χ₀.LFunction z‖ ≤ B := by
+      simpa only [B, show 2 * (r + r) = 4 * r by ring] using h_bound hχ₀ hz
+    have h_diff := differentiable_LFunction hχ
+    have hD (z : ℂ) (hz : z ∈ Metric.closedBall 1 η) : ‖deriv χ.LFunction z‖ ≤ D := by
+      apply norm_deriv_le_of_forall_mem_sphere_norm_le hr h_diff.diffContOnCl
+      intro w hw
+      exact hB hχ ((dist_triangle w z 1).trans (add_le_add (Metric.mem_sphere.1 hw).le
+        ((Metric.mem_closedBall.1 hz).trans hηr)))
+    -- Compare the value on the small disc with the value at the Euler-product point.
+    let t : ℂ := 1 + η
+    have ht : dist t 1 = η := by simp [t, dist_eq_norm, abs_of_pos hη]
+    have ht_re : t.re = 1 + η := by simp [t]
+    have hs_ball : s ∈ Metric.closedBall 1 η := Metric.mem_closedBall.2 (by simpa [dist_eq_norm] using hs)
+    have ht_ball : t ∈ Metric.closedBall 1 η := Metric.mem_closedBall.2 ht.le
+    have h_dist : ‖t - s‖ ≤ 2 * η := by
+      rw [← dist_eq_norm]
+      linarith [dist_triangle_right t s 1, ht, Metric.mem_closedBall.1 hs_ball]
+    have h_move : ‖χ.LFunction t - χ.LFunction s‖ ≤ D * ‖t - s‖ :=
+      (convex_closedBall (1 : ℂ) η).norm_image_sub_le_of_norm_deriv_le (fun z _ ↦ h_diff z)
+        hD hs_ball ht_ball
+    by_contra! hL
+    have hL_s : ‖χ.LFunction s‖ ≤ η * ‖deriv χ.LFunction s‖ := by simpa [entireL, hχ] using hL
+    have hL_t : ‖χ.LFunction t‖ ≤ 3 * η * D := calc
+      _ ≤ ‖χ.LFunction t - χ.LFunction s‖ + ‖χ.LFunction s‖ := norm_le_norm_sub_add _ _
+      _ ≤ D * (2 * η) + η * D := by grw [h_move, h_dist, hL_s, hD s hs_ball]
+      _ = _ := by ring
+    have h_triv : ‖LFunctionTrivChar N t‖ ≤ 2 / η := calc
+      _ ≤ 1 + η⁻¹ := by
+        rw [LFunctionTrivChar, DirichletCharacter.LFunction_eq_LSeries _ (by linarith)]
+        exact norm_LSeries_char_le 1 (inv_pos.2 hη) (by simp [ht_re])
+      _ ≤ _ := by rw [div_eq_mul_inv]; linarith [(one_le_inv₀ hη).2 hη_one]
+    have h_prod : 1 ≤ (2 / η) ^ 3 * (3 * η * D) ^ 4 * B := by
+      have h341 : 1 ≤ ‖LFunctionTrivChar N t‖ ^ 3 * ‖χ.LFunction t‖ ^ 4 * ‖(χ ^ 2).LFunction t‖ := by
+        simpa [t, norm_mul, norm_pow] using χ.norm_LFunction_product_ge_one hη 0
+      exact h341.trans (by gcongr; exact hB h_sq (ht.trans_le (by linarith)))
+    have h_product_eq : (2 / η) ^ 3 * (3 * η * D) ^ 4 * B = C * η * (N : ℝ) ^ (20 * r) := by
+      have h_powers : ((N : ℝ) ^ (4 * r)) ^ 4 * (N : ℝ) ^ (4 * r) = (N : ℝ) ^ (20 * r) := by
+        rw [← rpow_mul_natCast hN.le, ← rpow_add hN]
+        congr 1
+        push_cast
+        ring
+      rw [← h_powers]
+      dsimp only [D, B, C]
+      field_simp [hη.ne', hr.ne']
+      ring
+    have h_level : (N : ℝ) ^ (20 * r) ≤ X ^ (20 * r * A) := by
+      have h_cast : (N : ℝ) ≤ X ^ A := by simpa [N] using hq
+      rw [mul_comm (20 * r) (A : ℝ), rpow_natCast_mul hX_pos.le]
+      exact rpow_le_rpow (by positivity) h_cast (by positivity)
+    rw [h_product_eq] at h_prod
+    have h_le : C * η * (N : ℝ) ^ (20 * r) ≤ C * X ^ (20 * r * A - 1) := calc
+      _ ≤ C * η * X ^ (20 * r * A) := by gcongr
+      _ = _ := by rw [rpow_sub_one hX_pos.ne']; dsimp only [η]; ring
+    exact h_small.not_ge (h_prod.trans h_le)
+  have h_pos : 0 < ‖entireL χ s‖ := (mul_nonneg hη.le (norm_nonneg _)).trans_lt hL
+  refine ⟨norm_pos_iff.1 h_pos, ?_⟩
+  rw [logDeriv_apply, norm_div, div_le_iff₀ h_pos]
+  calc ‖deriv (entireL χ) s‖ = X * (η * ‖deriv (entireL χ) s‖) := by
+        simp [η, hX_pos.ne']
+    _ ≤ X * ‖entireL χ s‖ := mul_le_mul_of_nonneg_left hL.le hX_pos.le
 
 /-- If `log n * (σ - re z) ≤ E`, then moving the `n`-th term of the Dirichlet series of `a` from
 `1 + z` to the real point `1 + σ` costs at most the factor `exp E`. -/

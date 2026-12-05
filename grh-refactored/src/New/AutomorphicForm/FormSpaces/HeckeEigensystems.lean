@@ -50,6 +50,14 @@ public import New.YoungDiagram.Grids.Parameters
 An eigensystem assigns a scalar to each split Hecke operator away from the level. The eigenspaces
 are independent and span the principal forms in finite dimension. A product indexed by separating
 coordinates acts by an explicit scalar on each eigenspace.
+
+| Notation | Meaning |
+|---|---|
+| `u` | Family of chosen finite places |
+| `l` | Archimedean weight |
+| `V` | Hermitian space carrying the principal forms |
+| `p` | Eigenvalue at each pair of a place and a Hecke index |
+| `ρ₀` | Action of the product of residue groups at the chosen places |
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -257,6 +265,26 @@ lemma exists_heckeSeparatingProduct_coordinates_atChosenLevel
   rw [heckeSeparatingProduct_apply_of_mem_iInf_eigenspace u l V hy q coordinates, h_coordinates d hd]
   split_ifs <;> simp
 
+open MonoidAlgebra Representation Gf in
+/-- `ρ₀.asAlgebraHom x y ∈ ⨅ z, (T z).eigenspace (p z)` for a simultaneous
+eigenform `y`, where `ρ₀` acts by the chosen-place residue groups and `T z` is the Hecke operator. -/
+lemma levelRep_bot_apply_mem_iInf_eigenspace_heckeOperatorAtChosenLevel
+    {E n J : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n] [Finite J]
+    {s : n → ℤˣ} (u : J → FinPlace E) [IsConjApart u]
+    (l : NumberField.InfinitePlace E → n → ℤ) (V : Space E n s)
+    {p : FinPlace E × ℕ → ℂ} {y : V.levelFormSubmodule (typeKernel l s) (levelOf u ⊥) 1}
+    (hy : y ∈ ⨅ z, ((heckeOperatorAtChosenLevel u l z).val V).eigenspace (p z))
+    (x : ℂ[∀ j : J, GL n (ResField (u j))]) :
+    let ρ₀ := levelRep (V.formRep (typeKernel l s))
+      (1 : (⊥ : Subgroup (∀ j : J, GL n (ResField (u j)))) →* ℂ)
+      (MonoidHom.id (∀ j : J, GL n (ResField (u j)))) (by simp)
+    ρ₀.asAlgebraHom x y ∈ ⨅ z, ((heckeOperatorAtChosenLevel u l z).val V).eigenspace (p z) := by
+  intro ρ₀
+  refine (mem_iInf _).2 fun z ↦ ?_
+  have h_comm := commute_sphericalHeckeActionOnForms_levelRep_bot
+    u l (heckeOperatorAtChosenLevel u l z) V x
+  exact End.mapsTo_genEigenspace_of_comm h_comm (p z) 1 ((mem_iInf _).1 hy z)
+
 end AutomorphicForm
 
 /-! ## Standard data -/
@@ -306,13 +334,9 @@ noncomputable def heckeSeparatingProduct (q : FinPlace D.E × ℕ → ℂ)
 `D.chosenGL`. -/
 lemma principalRep_mem_eigenPart {p : FinPlace D.E × ℕ → ℂ} {y : D.PrincipalForm V}
     (hy : y ∈ D.eigenPart V p) (x : ℂ[D.chosenGL]) :
-    (D.principalRep V).asAlgebraHom x y ∈ D.eigenPart V p := by
-  refine (D.mem_eigenPart V).2 fun z ↦ ?_
-  have h_comm : Commute ((heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW z).val V)
-      ((D.principalRep V).asAlgebraHom x) :=
-    commute_sphericalHeckeActionOnForms_levelRep_bot (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW
-      (heckeOperatorAtChosenLevel (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW z) V x
-  rw [← End.mul_apply, h_comm.eq, End.mul_apply, (D.mem_eigenPart V).1 hy z, map_smul]
+    (D.principalRep V).asAlgebraHom x y ∈ D.eigenPart V p :=
+  levelRep_bot_apply_mem_iInf_eigenspace_heckeOperatorAtChosenLevel
+    (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) D.paramW V hy x
 
 /-- The simultaneous eigenspaces for distinct Hecke eigensystems are linearly independent. -/
 lemma iSupIndep_eigenPart : iSupIndep (D.eigenPart V) :=

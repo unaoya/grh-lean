@@ -12,26 +12,23 @@ public import New.Setting.Sizes.ScaleAndTowerBounds
 /-!
 # Near pairs of `b`-places and the losses in the sharpness bound
 
-This file studies places at a prime `p` that does not split in `K = ℚ(√-d)`, their partners, and the
-`b`-places among them. A near pair is a `b`-place whose partner at an exponent `e < l₀ / 2` in `I_p`
-is a `b`-place; `I_p` is the set of odd numbers, or of all `e ≥ 1` if `p = d`. For non-split `p ≤ k`
-the `b`-places are sparse along the powers `(-p) ^ j` with `j < l₀`. For `p = d` there are no near
-pairs. Writing `v` for the `p`-adic valuation, the file then bounds the losses in the sharpness
-bound: for `p ≤ k` the terms of the sums `R_τ = D.partnerMinSum p τ` not coming from a near pair are
-covered by `v(B)` for a product `B` of consecutive integers.
+A near pair consists of a place in the high-weight set and a partner in the same set at an exponent
+`e < l₀ s / 2`. For non-split primes in the sparsity range, near pairs have disjoint endpoints.
+The terms of the partner minimum away from these pairs are controlled by the valuation
+of a product of consecutive integers.
 
-Notions from other files:
-* `New.Data P`: the data over the parameters `P = (q₀, d)`, with the size parameters `b`, `x`, `x₁`,
-  `k`, the exponent `s` and the group `D.Φ` of infinite places of the field `E`.
-* `l₀ = CyclotomicTower.l₀ D.towerExp`: the least power of `3` above `27 s`, where `2 ^ s = m ^ 22`.
-* `D.bPlaces`, `D.weight`: the set of `b`-places and the weight `κ` of a place, equal to `b` at the
-  `b`-places and to `a / x₁` elsewhere, where `a = x b`.
-* `D.placeOfInt ν`: the place named by the integer `ν`; the partner of `τ` at the exponent `e` is
-  `P.partner D.towerExp p e τ = D.placeOfInt (-p ^ e) * τ`.
-* `P.placeClass`: the class of a place modulo a divisor of `q₁ = towerDeg s * q₀`.
-* `chiK d`: the character `χ_K = (· / d)`; `p` does not split in `K` if `χ_K(p) ≠ 1`.
-* `positivePartnerExponents d p`, `piPrimeValuation d p`, `gammaPrime d p`: the set `I_p`, which is
-  empty if `p` splits, and the numbers `v(π_p)` and `γ_p = v(π_p) ∑_{e ∈ I_p} p⁻ᵉ`.
+| Symbol | Meaning |
+| --- | --- |
+| `p`, `d` | Prime and the parameter of `K = ℚ(√-d)` |
+| `s`, `l₀ s` | Tower stage and the least power of `3` above `27 * s` |
+| `S`, `weight τ` | High-weight places and the weight of the infinite place `τ` |
+| `e`, `partner P s p e τ` | Exponent and partner place `P.placeOfInt s (-p ^ e) * τ` |
+| `l`, `h` | Degree and length of the consecutive product `lossProductAt h l` |
+| `Iₚ` | Positive partner exponents, odd at an inert prime and all positive exponents at `p = d` |
+
+The class `P.placeClass` is the class of a place modulo a divisor of `q₁ = towerDeg s * q₀`.
+The character `chiK d` detects splitting. The quantities `piPrimeValuation d p` and
+`gammaPrime d p` are the scale valuation and its product with `∑ e ∈ Iₚ, p⁻ᵉ`.
 
 ## Main definitions and results
 
@@ -41,8 +38,8 @@ Notions from other files:
   `CyclotomicTower.Parameters.IsNearPair.eq_and_eq_of_partner_eq`, and
   `CyclotomicTower.Parameters.IsNearPair.end_ne_start`: for non-split primes in the sparsity range,
   two distinct near pairs cannot have the same start, have the same end, or meet end to start.
-* `New.Data.lossProduct`: a product `B` of `n♯ = ⌈6 b / k⌉` consecutive integers, the last ones up
-  to `l` if `n♯ ≤ l`, with `v(n♯!) ≤ v(B)` and `v(l!) ≤ v((l - n♯)₊!) + v(B)`.
+* `ThetaFunction.lossProductAt`: a product `B` of `h` consecutive integers up to `l` when `h ≤ l`,
+  with `v(h!) ≤ v(B)` and `v(l!) ≤ v((l - h)₊!) + v(B)`.
 * `ThetaFunction.gammaPrime_mul_weight_sub_weightPrimeSum`: the local identity relating the predicted
   valuation and the overlap of the weights.
 * `ThetaFunction.partnerMinAt_le_of_nearPair` bounds the overlap by the near pair and the tail.
@@ -268,11 +265,6 @@ variable {P : Parameters}
 the data `D`. -/
 noncomputable def lossFactorCount (D : Data P) : ℕ := ⌈6 * D.b / D.k⌉₊
 
-/-- The product `B = (l⁻ + 1) ⋯ (l⁻ + n♯)` of the `n♯` integers after `l⁻ = (l - n♯)₊`, where
-`n♯ = D.lossFactorCount`. -/
-noncomputable def lossProduct (D : Data P) (l : ℕ) : ℕ :=
-  (l - D.lossFactorCount + 1).ascFactorial D.lossFactorCount
-
 /-- `x ^ 42 ≤ n♯ = ⌈6 b / k⌉` for the numbers `x`, `b` and `k` of the data `D`, as `b` is far larger
 than `x` and `k`. -/
 lemma x_pow_le_lossFactorCount (D : Data P) : D.x ^ 42 ≤ D.lossFactorCount :=
@@ -394,18 +386,3 @@ lemma partnerMinAt_le_of_nearPair {p : ℕ} [Fact p.Prime]
       grw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, h_single, hn_le]
 
 end ThetaFunction
-
-namespace New.Data
-
-variable {P : Parameters}
-
-/-- The sum `R_τ` of `min (κ(τ) / p ^ e) (κ(-p ^ e τ))` over `e ∈ I_p` (the odd numbers if `p` is
-inert, all `e ≥ 1` if `p = d`); `κ` is the weight of a place. -/
-noncomputable def partnerMinSum (D : Data P) (p : ℕ) (τ : D.Φ) : ℝ :=
-  partnerMinAt P.d p (fun e ↦ Equiv.mulLeft (D.placeOfInt (-p ^ e))) D.weight τ
-
-/-- A `b`-place has weight at least `b`, since its weight is exactly `b`. -/
-lemma b_le_weight (D : Data P) {τ : D.Φ} (hτ : τ ∈ D.bPlaces) : D.b ≤ D.weight τ := by
-  rw [D.weight_eq_ite, ite_eq_left hτ, D.cast_natB]
-
-end New.Data

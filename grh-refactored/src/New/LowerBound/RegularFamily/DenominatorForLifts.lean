@@ -311,7 +311,8 @@ lemma exists_integral_projection_operator
     (apart : IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace F)))
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     -- Level, twist and generators
-    (h_split : level.IsSplit) (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
+    (h_split : level.IsSplit)
+    (h_groupOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder)
     (chosenGL_dvd : Nat.card (O.ChosenGL r) ∣ groupOrder)
     (classAut_dvd : ∀ g : Gf F n, Nat.card (classAut (stdSpace F n).Γf (stdLevel F n) g) ∣ groupOrder)
     (h_ω : ∀ w ∉ level.chosenPlaces, ω w = 1)
@@ -347,17 +348,14 @@ lemma exists_integral_projection_operator
     (h_large : ∀ j, ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
       windows.start i σ + 6 * (4 * ranks.t + (weights.halfGap ^ 2 + 1)) +
         ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2 + 2 < level.levelPrime j)
-    (h_pos : 0 < ranks.t) (hk : 0 < ranks.k) (h_three_t : 3 * ranks.t ≤ weights.halfGap)
-    (h_sq : 2 ≤ weights.halfGap ^ 2)
+    (h_three_t : 3 * ranks.t ≤ weights.halfGap)
     (h_low : 2 * ranks.m * (2 * weights.halfGap) ≤ weights.halfGap ^ 2)
     (h_sizes : ∀ i ≤ ranks.m, CrystallineSizes (ranks.k * ranks.t) ranks.m weights.halfGap
       windows.otherBase windows.highBase (windows.shift i) (weights.halfGap ^ 2 + 1) (4 * ranks.t))
     -- Cyclotomic estimates
     {conductor : ℕ} [NeZero conductor]
     (h_cyclotomic : ∀ x : F, algebraMap F Ω x ∈ cycloField conductor)
-    (h_conductor_bound : conductor ≤ weights.halfGap ^ 2) (h_length_bound : ranks.t ≤ weights.halfGap ^ 2)
     (h_conductor_gap : conductor + ranks.t < weights.halfGap)
-    (h_power : ∀ i d, d ∈ Set.Ioo 0 ranks.t → level.levelPrime i ^ d - 1 ∣ groupOrder)
     (h_inf : 4 ≤ Core.numInfPlaces F)
     -- Odd-class bound
     {oddBound : ℕ} (h_oddBound : oddBound ≠ 0)
@@ -412,10 +410,21 @@ lemma exists_integral_projection_operator
   have hx₀_base : x₀ ∈ B.Eigensystem ![] :=
     ⟨v₀.toSmoothForm, ⟨hx₀.mem, h_base v₀ hv₀c⟩, hx₀.ne_zero⟩
   obtain ⟨h_loss_le, h_small⟩ := cyclotomicLossExponent_spec p (weights.halfGap ^ 2) groupOrder
+  have h_halfGap_le_sq := Nat.le_self_pow two_ne_zero weights.halfGap
+  have h_cutoff_pos := (h_sizes 0 (Nat.zero_le _)).bound_pos
+  have hk : 0 < ranks.k := Nat.pos_of_mul_pos_right h_cutoff_pos
+  have h_pos : 0 < ranks.t := Nat.pos_of_mul_pos_left h_cutoff_pos
+  have h_sq : 2 ≤ weights.halfGap ^ 2 :=
+    (by omega : 2 ≤ weights.halfGap).trans h_halfGap_le_sq
+  have h_conductor_le : conductor ≤ weights.halfGap := by omega
+  have h_length_le : ranks.t ≤ weights.halfGap := by omega
   obtain ⟨g₁, hg₁_gen, hg₁_dvd⟩ :=
     exists_cyclotomicGenerator_pow_sub_one_dvd_of_prime_powers (p := p)
       h_cyclotomic h_split.levelPrime_prime (h_split.levelPrime_injective.ne (by decide))
-      h_split.norm_eq_levelPrime h_groupOrder.pos h_power h_conductor_bound h_length_bound
+      h_split.norm_eq_levelPrime h_groupOrder.pos
+      (fun i d hd ↦ h_groupOrder.pow_sub_one_dvd i d hd.1
+        ((show d ≤ ranks.t - 1 by have := hd.2; omega).trans (le_max_right _ _)))
+      (h_conductor_le.trans h_halfGap_le_sq) (h_length_le.trans h_halfGap_le_sq)
   have h_rank : O.rankDiff ≤ ranks.t := hc.rank_le.2
   have h_gap : conductor + O.rankDiff < weights.halfGap :=
     (Nat.add_le_add_left h_rank _).trans_lt h_conductor_gap
@@ -443,7 +452,8 @@ lemma exists_integral_projection_operator
   obtain ⟨J, _, L, s, h_val, h_op⟩ := exists_ellVal_le_and_diagOp_mem_ellIntegralForm
     (level := level) (ranks := ranks) (weights := weights) (levelPlaceCount := 4 * Core.numInfPlaces F)
     (h := cyclotomicLossExponent p (weights.halfGap ^ 2) groupOrder)
-    hc h_split.norm_eq_levelPrime h_split.above_level_chosen_or_conj h_groupOrder
+    hc h_split.norm_eq_levelPrime h_split.above_level_chosen_or_conj
+    (h_groupOrder.of_le (le_max_left _ _))
     (fun _ hv ↦ h_bad (.inr hv)) h_count hϑ h_cyclotomic h_gap h_inf h_small hg₁_gen
     (fun a ha ↦ hg₁_dvd a (Set.Ioo_subset_Ioo_right h_rank ha))
     h_oddBound (h_odd_length.mono fun _ h a ha ν ↦ h a (ha.trans_le h_rank) ν) (𝓧 := 𝓧) (x₀ := x₀)
@@ -548,8 +558,14 @@ variable {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     {I : Type} [Fintype I] {chosen : I → FinPlace F}
     {ram sel : ENNReal} (ϑ : ClassField.Twist F levelModulus)
     (apart : IsConjApart (Sum.elim chosen (Subtype.val : ↥ϑ.Q → FinPlace F)))
+
+/-- If the lift generators span `Z`, then `DenominatorLe ι.ιℓ O E Z (bound * log p)`
+under the integral projection operator estimates for the split level.
+Construct the operator at each nonzero lift generator and assemble them on the span. -/
+theorem denominatorLe_of_lift_generators
     -- Level and twist
-    (h_split : level.IsSplit) (h_groupOrder : level.IsCommonInertiaOrder ranks.r groupOrder)
+    (h_split : level.IsSplit)
+    (h_groupOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder)
     (h_ω : ∀ w ∉ level.chosenPlaces, ω w = 1)
     {bad : Finset (FinPlace F)} (h_bad : placesDividing F p ∪ level.placesAboveLevel ⊆ bad)
     (h_count : ∀ T : Finset (FinPlace F), (T : Set (FinPlace F)) ⊆ level.placesAboveLevel →
@@ -577,31 +593,19 @@ variable {F : Type} [Field F] [CMType F] [CMFieldWithRoot5040 F] [WeilData F]
     (h_large : ∀ j, ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
       windows.start i σ + 6 * (4 * ranks.t + (weights.halfGap ^ 2 + 1)) +
         ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2 + 2 < level.levelPrime j)
-    (h_pos : 0 < ranks.t) (hk : 0 < ranks.k) (h_three_t : 3 * ranks.t ≤ weights.halfGap)
-    (h_sq : 2 ≤ weights.halfGap ^ 2)
+    (h_three_t : 3 * ranks.t ≤ weights.halfGap)
     (h_low : 2 * ranks.m * (2 * weights.halfGap) ≤ weights.halfGap ^ 2)
     (h_sizes : ∀ i ≤ ranks.m, CrystallineSizes (ranks.k * ranks.t) ranks.m weights.halfGap
       windows.otherBase windows.highBase (windows.shift i) (weights.halfGap ^ 2 + 1) (4 * ranks.t))
     -- Cyclotomic estimates
     {conductor : ℕ} [NeZero conductor]
     (h_cyclotomic : ∀ x : F, algebraMap F Ω x ∈ cycloField conductor)
-    (h_conductor_bound : conductor ≤ weights.halfGap ^ 2) (h_length_bound : ranks.t ≤ weights.halfGap ^ 2)
     (h_conductor_gap : conductor + ranks.t < weights.halfGap)
-    (h_power : ∀ i d, d ∈ Set.Ioo 0 ranks.t → level.levelPrime i ^ d - 1 ∣ groupOrder)
     (h_inf : 4 ≤ Core.numInfPlaces F)
     -- Odd-class bound
     {oddBound : ℕ} (h_oddBound : oddBound ≠ 0)
     (h_odd_length : ∀ᶠ A : CoeffRing p in Filter.atTop, ∀ a < ranks.t, ∀ ν : ℕ,
       Module.length A (shaOdd p F A a ν) ≤ IsDiscreteValuationRing.addVal A oddBound)
-
-include h_split h_groupOrder h_ω h_bad h_count hϑ h_sel_ne_top h_weight h_far h_letters
-  h_primary_ne h_primary h_inertia h_large h_pos hk h_three_t h_sq h_low h_sizes h_cyclotomic
-  h_conductor_bound h_length_bound h_conductor_gap h_power h_inf h_oddBound h_odd_length
-
-/-- Lift generators for a split level give a projection denominator. Construct the integral
-operator at each nonzero generator from the lift data and assemble the operators on the span.
-Formerly the local operator was supplied as a hypothesis. -/
-theorem denominatorLe_of_lift_generators
     {r n : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {O : DescentPair F r n} {E : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
     {bound : NNReal}
@@ -657,18 +661,60 @@ theorem denominatorLe_of_lift_generators
         obtain ⟨G, hG_eig, hG_bound, hG_int⟩ := exists_integral_projection_operator ϑ apart h_split
           h_groupOrder (chosenGL_dvd w d hd) (classAut_dvd w d hd _ le_rfl) h_ω h_bad h_count
           hϑ h_sel_ne_top h_span_top hd hw_ne windows h_weight h_far h_letters h_primary_ne
-          h_primary h_inertia h_large h_pos hk h_three_t h_sq h_low h_sizes h_cyclotomic
-          h_conductor_bound h_length_bound h_conductor_gap h_power h_inf h_oddBound h_odd_length
+          h_primary h_inertia h_large h_three_t h_low h_sizes h_cyclotomic
+          h_conductor_gap h_inf h_oddBound h_odd_length
         exact ⟨G, fun u ⟨⟨d', hd'⟩, _⟩ ↦ hG_eig u d' (hd'.mono le_top), hG_bound, hG_int⟩)
   obtain ⟨d, hd⟩ := hv
   exact denominatorLe_projectionDenominatorValuationBound ι h_groupOrder.pos.ne'
     (classAut_dvd v d hd _ levelOf_le_stdLevel) Λ h_eig h_int (h_budget v d hd)
 
-/-- At an auxiliary twist, the good lift space and the main-pair lines have controlled
-projection and pairing bounds. Construct their generators from the main summands,
-then construct the denominator operators with the common level and weight data.
-Formerly `HasProjectionAndPairingBounds.of_denominators` accepted both denominator estimates. -/
+/-- At an auxiliary twist, the good lift space and the main-pair lines satisfy
+`HasProjectionAndPairingBounds ι.ιℓ O e₀ Z pairData liftVector projectionBound mainPairBound`.
+The main summands give lift generators for both denominator estimates. -/
 theorem _root_.ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands
+    -- Level and twist
+    (h_split : level.IsSplit)
+    (h_groupOrder : level.IsCommonInertiaOrder (max ranks.r (ranks.t - 1)) groupOrder)
+    (h_ω : ∀ w ∉ level.chosenPlaces, ω w = 1)
+    {bad : Finset (FinPlace F)} (h_bad : placesDividing F p ∪ level.placesAboveLevel ⊆ bad)
+    (h_count : ∀ T : Finset (FinPlace F), (T : Set (FinPlace F)) ⊆ level.placesAboveLevel →
+      T.card ≤ 4 * Core.numInfPlaces F)
+    (hϑ : IsAuxTwist bad ϑ.Q ϑ.invAvatar ram) (h_sel_ne_top : sel ≠ ⊤)
+    -- Weights and jumps
+    (windows : LiftJumpWindows F)
+    (h_weight : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
+      weights.weight i (InfinitePlace.mk σ) = windows.start i σ + 2 * ranks.t)
+    (h_far : ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
+      weights.halfGap / 2 + ranks.t < weights.weight i (InfinitePlace.mk σ))
+    (h_letters : ∀ {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
+      {e : F →+* PadicAlgCl p}, IsCompletionGroup e 𝒥.toGp →
+      ∀ᶠ A : CoeffRing p in Filter.atTop,
+        ∃ (k : KummerChart ⟨Γ⟩) (ζ : k.LetterRoot (Γ := ⟨Γ⟩) A)
+          (T : ℂ_[p] → Prop) (s : ℂ_[p] → ℤˣ),
+          LettersReadThick k (fun g : Gp p ↦ coefficientEmbedding A g ζ)
+            (fun g : Gp p ↦ InfinitePlace.mk (complexEmbeddingOf e g) ∈ windows.highPlaces)
+            (fun g : Gp p ↦ cmSign (complexEmbeddingOf e g)) (ranks.k * ranks.t) weights.halfGap T s)
+    -- Local defect bounds
+    {primary : ℕ} (h_primary_ne : primary ≠ 0) (h_primary : ∀ i, level.levelPrime i ∣ primary)
+    (h_inertia : ∀ {Γ : Type} [Group Γ] [𝒥 : OverGp Γ p] [TopologicalSpace Γ]
+      {e : F →+* PadicAlgCl p}, IsCompletionGroup e 𝒥.toGp →
+      ∀ i : Fin 2, p = level.levelPrime i → Function.Surjective 𝒥.toGp)
+    (h_large : ∀ j, ∀ i ≤ ranks.m, ∀ σ : F →+* ℂ,
+      windows.start i σ + 6 * (4 * ranks.t + (weights.halfGap ^ 2 + 1)) +
+        ranks.r ^ 2 * ((ranks.r + ranks.t) * ranks.r + 1) ^ 2 + 2 < level.levelPrime j)
+    (h_three_t : 3 * ranks.t ≤ weights.halfGap)
+    (h_low : 2 * ranks.m * (2 * weights.halfGap) ≤ weights.halfGap ^ 2)
+    (h_sizes : ∀ i ≤ ranks.m, CrystallineSizes (ranks.k * ranks.t) ranks.m weights.halfGap
+      windows.otherBase windows.highBase (windows.shift i) (weights.halfGap ^ 2 + 1) (4 * ranks.t))
+    -- Cyclotomic estimates
+    {conductor : ℕ} [NeZero conductor]
+    (h_cyclotomic : ∀ x : F, algebraMap F Ω x ∈ cycloField conductor)
+    (h_conductor_gap : conductor + ranks.t < weights.halfGap)
+    (h_inf : 4 ≤ Core.numInfPlaces F)
+    -- Odd-class bound
+    {oddBound : ℕ} (h_oddBound : oddBound ≠ 0)
+    (h_odd_length : ∀ᶠ A : CoeffRing p in Filter.atTop, ∀ a < ranks.t, ∀ ν : ℕ,
+      Module.length A (shaOdd p F A a ν) ≤ IsDiscreteValuationRing.addVal A oddBound)
     {r n Pair : Type} [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     {pairRank : Pair → Type} [∀ a, Fintype (pairRank a)] [∀ a, DecidableEq (pairRank a)]
     {O O₀ : DescentPair F r n} {e₀ : MonoidAlgebra ℂ (O.ChosenGL r)} {Z : Submodule ℂ O.FormV}
@@ -725,15 +771,15 @@ theorem _root_.ThetaLift.Selmer.HasProjectionAndPairingBounds.of_lift_summands
   classical
   have h_projection := denominatorLe_of_lift_generators (bound := bound)
     ϑ apart h_split h_groupOrder h_ω h_bad h_count hϑ h_sel_ne_top windows h_weight h_far h_letters
-    h_primary_ne h_primary h_inertia h_large h_pos hk h_three_t h_sq h_low h_sizes h_cyclotomic
-    h_conductor_bound h_length_bound h_conductor_gap h_power h_inf h_oddBound h_odd_length
+    h_primary_ne h_primary h_inertia h_large h_three_t h_low h_sizes h_cyclotomic
+    h_conductor_gap h_inf h_oddBound h_odd_length
     (le_span_liftGenerators_of_mainSummands h_char h_lift_span h_summand)
     chosenGL_dvd classAut_dvd h_budget
   refine ⟨h_projection.clearsProjection h_projection_budget, fun a _ _ hΞ hΞ' ↦ ?_⟩
   have h_pair := denominatorLe_of_lift_generators (bound := bound)
     ϑ apart h_split h_groupOrder h_ω h_bad h_count hϑ h_sel_ne_top windows h_weight h_far h_letters
-    h_primary_ne h_primary h_inertia h_large h_pos hk h_three_t h_sq h_low h_sizes h_cyclotomic
-    h_conductor_bound h_length_bound h_conductor_gap h_power h_inf h_oddBound h_odd_length
+    h_primary_ne h_primary h_inertia h_large h_three_t h_low h_sizes h_cyclotomic
+    h_conductor_gap h_inf h_oddBound h_odd_length
     (span_pairLift_le_span_liftGenerators (pairData a) (h_pair_char a)
       (h_pair_setting a) (h_pair_rep a) (h_pair_selmer a))
     chosenGL_dvd classAut_dvd h_budget

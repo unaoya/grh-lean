@@ -465,6 +465,108 @@ lemma mellin_gaussianTheta_char (hχ_ne : χ ≠ 1) (hχ_parity : χ (-1) = (-1)
     (hg.analyticOnNhd (isOpen_re_gt 0)) (convex_halfSpace_re_gt 0).isPreconnected
     (by simp) h_near_two hs
 
+/-- For each fixed radius `0 < r < 1/2`, nonprincipal Dirichlet L-functions on
+`|s - 1| ≤ r` are bounded by `C_r q ^ (2r)`. -/
+lemma exists_norm_LFunction_le_of_dist_one {r : ℝ} (hr : 0 < r) (hr_half : r < 1 / 2) :
+    ∃ C > (0 : ℝ), ∀ {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} {s : ℂ},
+      χ ≠ 1 → dist s 1 ≤ r → ‖χ.LFunction s‖ ≤ C * (q : ℝ) ^ (2 * r) := by
+  have h_re {s : ℂ} (hs : dist s 1 ≤ r) : |s.re - 1| ≤ r := by
+    rw [dist_eq_norm] at hs
+    simpa using (abs_re_le_norm (s - 1)).trans hs
+  choose c hc_pos hc using fun j : Fin 2 ↦
+    exists_pos_le_norm_gaussianMellin (j := j) (isCompact_closedBall (1 : ℂ) r)
+      fun s hs ↦ by linarith [(abs_le.1 (h_re (Metric.mem_closedBall.1 hs))).1]
+  let c₀ := min (c 0) (c 1)
+  have hc₀ : 0 < c₀ := lt_min (hc_pos 0) (hc_pos 1)
+  let G (t : ℝ) : ℝ := 3 * rexp 1 * (rexp (-t) * t ^ (r - 1))
+  have hG : IntegrableOn G (Ioi 0) := (GammaIntegral_convergent hr).const_mul _
+  have hG_nonneg : 0 ≤ ∫ t in Ioi 0, G t :=
+    setIntegral_nonneg measurableSet_Ioi fun t (ht : 0 < t) ↦ by dsimp only [G]; positivity
+  refine ⟨(1 + ∫ t in Ioi 0, G t) / c₀, div_pos (by linarith) hc₀, ?_⟩
+  intro q _ χ s hχ hs
+  obtain ⟨j, hpar⟩ : ∃ j : Fin 2, χ (-1) = (-1) ^ j.val :=
+    χ.even_or_odd.elim (fun h ↦ ⟨0, by simpa [DirichletCharacter.Even] using h⟩)
+      (fun h ↦ ⟨1, by simpa [DirichletCharacter.Odd] using h⟩)
+  have hΓ : c₀ ≤ ‖gaussianMellin j s‖ := by
+    have hj : c₀ ≤ c j := by
+      fin_cases j
+      · exact min_le_left _ _
+      · exact min_le_right _ _
+    exact hj.trans (hc j s (Metric.mem_closedBall.2 hs))
+  have hq : (1 : ℝ) ≤ q := by exact_mod_cast NeZero.one_le
+  obtain ⟨hs_lower, hs_upper⟩ := abs_le.1 (h_re hs)
+  have h_integrand (t : ℝ) (ht : 0 < t) :
+      ‖(t : ℂ) ^ (s - 1) • gaussianTheta j (fun n : ℕ ↦ χ n) t‖ ≤
+        G t * (q : ℝ) ^ (2 * r) := by
+    have h_triv : ‖gaussianTheta j (fun n : ℕ ↦ χ n) t‖ ≤ 3 * rexp (-t) / t :=
+      (summable_and_norm_gaussianTheta_le (fun n ↦ χ.norm_le_one n) ht).2
+    have h_char := norm_gaussianTheta_char_le hχ hpar ht
+    have h_const : (1 : ℝ) ≤ rexp 1 := Real.one_le_exp (by norm_num)
+    rw [norm_smul, norm_cpow_eq_rpow_re_of_pos ht, sub_re, one_re]
+    obtain ht_one | ht_one := le_total t 1
+    · -- Interpolate the two theta bounds near zero.
+      let m : ℝ := min (q : ℝ) t⁻¹
+      have hm : 0 < m := lt_min (zero_lt_one.trans_le hq) (inv_pos.2 ht)
+      have h_m : m ≤ (q : ℝ) ^ (2 * r) * t ^ (2 * r - 1) := calc
+        m = m ^ (2 * r) * m ^ (1 - 2 * r) := by
+          rw [← rpow_add hm, show 2 * r + (1 - 2 * r) = 1 by ring, rpow_one]
+        _ ≤ (q : ℝ) ^ (2 * r) * (t⁻¹) ^ (1 - 2 * r) := by
+          exact mul_le_mul (rpow_le_rpow hm.le (min_le_left _ _) (by positivity))
+            (rpow_le_rpow hm.le (min_le_right _ _) (by linarith)) (by positivity) (by positivity)
+        _ = _ := by rw [inv_rpow ht.le, ← rpow_neg ht.le]; ring_nf
+      have h_theta : ‖gaussianTheta j (fun n : ℕ ↦ χ n) t‖ ≤ (3 * rexp 1 * rexp (-t)) * m := by
+        dsimp only [m]
+        rw [mul_min_of_nonneg _ _ (by positivity)]
+        refine le_min ?_ ?_
+        · exact h_char.trans_eq (by ring)
+        · rw [div_eq_mul_inv] at h_triv
+          exact h_triv.trans (by
+            calc 3 * rexp (-t) * t⁻¹
+              _ ≤ 3 * rexp 1 * rexp (-t) * t⁻¹ := by grw [← h_const, mul_one])
+      calc
+        _ ≤ t ^ (s.re - 1) * ((3 * rexp 1 * rexp (-t)) * ((q : ℝ) ^ (2 * r) * t ^ (2 * r - 1))) := by
+          grw [h_theta, h_m]
+        _ = (3 * rexp 1 * rexp (-t)) * (q : ℝ) ^ (2 * r) * t ^ ((s.re - 1) + (2 * r - 1)) := by
+          rw [rpow_add ht]
+          ring
+        _ ≤ _ := by
+          have h_pow := rpow_le_rpow_of_exponent_ge ht ht_one
+            (by linarith : r - 1 ≤ (s.re - 1) + (2 * r - 1))
+          grw [h_pow]
+          dsimp only [G]
+          ring_nf
+          rfl
+    · -- At infinity the trivial theta bound supplies the exponential decay.
+      have h_pow := rpow_le_rpow_of_exponent_le ht_one (by linarith : s.re - 2 ≤ r - 1)
+      have h_qpow : (1 : ℝ) ≤ (q : ℝ) ^ (2 * r) := one_le_rpow hq (by positivity)
+      calc
+        _ ≤ t ^ (s.re - 1) * (3 * rexp (-t) / t) := by grw [h_triv]
+        _ = 3 * rexp (-t) * t ^ (s.re - 2) := by
+          have h_exp : t ^ (s.re - 2) = t ^ (s.re - 1) / t := by
+            rw [show s.re - 2 = (s.re - 1) - 1 by ring, rpow_sub_one ht.ne']
+          rw [h_exp]
+          ring
+        _ ≤ G t * (q : ℝ) ^ (2 * r) := by
+          dsimp only [G]
+          grw [h_pow, ← h_const, ← h_qpow]
+          ring_nf
+          rfl
+  have h_mellin : ‖gaussianMellin j s * χ.LFunction s‖ ≤
+      (∫ t in Ioi 0, G t) * (q : ℝ) ^ (2 * r) := by
+    rw [← mellin_gaussianTheta_char hχ hpar (by linarith), mellin, ← integral_mul_const]
+    exact norm_integral_le_of_norm_le (hG.mul_const _)
+      (ae_restrict_of_forall_mem measurableSet_Ioi h_integrand)
+  rw [norm_mul] at h_mellin
+  calc
+    ‖χ.LFunction s‖ ≤ ((∫ t in Ioi 0, G t) * (q : ℝ) ^ (2 * r)) / c₀ :=
+      (le_div_iff₀ hc₀).2 (by
+        rw [mul_comm]
+        exact (mul_le_mul_of_nonneg_right hΓ (norm_nonneg _)).trans h_mellin)
+    _ ≤ ((1 + ∫ t in Ioi 0, G t) / c₀) * (q : ℝ) ^ (2 * r) := by
+      rw [mul_div_right_comm]
+      gcongr
+      linarith
+
 /-- **Riemann's formula.** For `χ ≠ 1` with `χ(-1) = (-1) ^ j` and `re s > 0` the
 identity `∫_0^∞ θ_χ(u) u ^ (s - 1/2) du / u = Γ_j(s) L(s, χ)` holds with absolute convergence
 (`HasMellin`), where `θ_χ` is `thetaSeries` and `Γ_j` the Mellin transform of

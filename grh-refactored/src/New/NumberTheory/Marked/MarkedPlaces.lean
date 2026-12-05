@@ -142,6 +142,17 @@ lemma prime_not_dvd_level_product_of_lt
   exact h_lt_N.ne ((Nat.prime_dvd_prime_iff_eq Fact.out hN).1
     (((Fact.out : p.Prime).dvd_mul.1 h).resolve_left h_principal))
 
+/-- If `p < cutoff` and all three level primes are at least `cutoff`, then
+`p ∤ prime 0 * prime 1`, `p ≠ N`, and `p ∤ prime 0 * prime 1 * N`. -/
+lemma prime_not_dvd_level_product_of_lt_cutoff
+    {p N : ℕ} [Fact p.Prime] {prime : Fin 2 → ℕ} {cutoff : ℝ}
+    (h_prime : ∀ i, (prime i).Prime) (hN : N.Prime)
+    (h_below : (p : ℝ) < cutoff) (h_level : ∀ i, cutoff ≤ prime i) (h_level_N : cutoff ≤ N) :
+    ¬p ∣ prime 0 * prime 1 ∧ p ≠ N ∧ ¬p ∣ prime 0 * prime 1 * N :=
+  prime_not_dvd_level_product_of_lt h_prime hN
+    (fun i ↦ by exact_mod_cast h_below.trans_le (h_level i))
+    (by exact_mod_cast h_below.trans_le h_level_N)
+
 /-- A finite place above `p` avoids a coprime auxiliary level and all factors
 of a principal level prime to `p`. This is the component form of
 `New.Data.IsMarked.notMem_asIdeal`. -/
@@ -368,6 +379,32 @@ lemma sum_weighted_inducedPlace_eq_sum_star_of_inert {P : Parameters} {s p : ℕ
     G (weight (P.placeOfInt s (-p) * τ)) (star (inducedPlace (P.placeOfInt s (-p) * τ)))
   rw [h_conj, star_star, h_weights]
 
+open Finset in
+open scoped Classical in
+/-- Weighted sums over a set of induced places and its conjugate agree at an inert
+prime when the preimages have class one and the weights are constant outside a
+set of class minus one. Formerly `New.Data.IsMarked.sum_liftWeight_inducing_eq_sum_star`
+used the standard classes and lift weights. -/
+lemma sum_weighted_inducedPlace_eq_sum_star_of_inert_of_subset_image
+    {P : Parameters} {s p : ℕ} [Fact p.Prime] [PadicPlace p]
+    (classOf : P.Φ s →* (ZMod P.q₀)ˣ)
+    (h_inert : chiK P.d p = -1) (h_odd : Odd (orderOf (classOf (P.placeOfInt s (-p)))))
+    (source : Finset (P.Φ s)) (h_class : ∀ τ ∈ source, classOf τ = 1)
+    {S : Finset (FinPlace (P.E s))} (h_subset : S ⊆ source.image (inducedPlace (p := p)))
+    {A B : Type*} [AddCommMonoid B] (weight : P.Φ s → A) (offWeight : A)
+    (exceptional : Finset (P.Φ s)) (h_exceptional : ∀ τ ∈ exceptional, classOf τ = -1)
+    (h_weight : ∀ τ ∉ exceptional, weight τ = offWeight)
+    (G : A → FinPlace (P.E s) → B) :
+    ∑ τ : P.Φ s with inducedPlace τ ∈ S, G (weight τ) (inducedPlace τ) =
+      ∑ τ : P.Φ s with star (inducedPlace τ) ∈ S, G (weight τ) (star (inducedPlace τ)) := by
+  refine sum_weighted_inducedPlace_eq_sum_star_of_inert classOf h_inert h_odd S ?_ weight ?_ G
+  · intro w hw
+    obtain ⟨τ, hτ, h_ind⟩ := Finset.mem_image.mp (h_subset hw)
+    exact ⟨τ, h_class τ hτ, h_ind⟩
+  · intro τ σ hτ hσ
+    exact (h_weight τ (fun hm ↦ hτ (h_exceptional τ hm))).trans
+      (h_weight σ (fun hm ↦ hσ (h_exceptional σ hm))).symm
+
 open ZMod Nat in
 /-- Enumerate the translates of an infinite place by powers of `step`.
 Formerly `New.Data.aPlaceOrbit` supplied the standard step. -/
@@ -532,10 +569,9 @@ lemma IsExceptional.m_dvd_orderOf (h : D.IsExceptional p) : D.m ∣ orderOf (D.p
 `D.levelPrime i`) nor `D.M * D.N`, and differs from `N`: the prime factors of `D.M * D.N` are at
 least `x₁`. -/
 lemma IsSmallNonsplit.not_dvd_M_mul_N (h : D.IsSmallNonsplit p) :
-    ¬p ∣ D.M ∧ p ≠ D.N ∧ ¬p ∣ D.M * D.N := by
-  exact NumberFields.prime_not_dvd_level_product_of_lt D.levelPrime_prime D.N_prime
-    (fun i ↦ by exact_mod_cast h.1.trans_le (D.le_of_hasLogBound : D.x₁ ≤ D.levelPrime i))
-    (by exact_mod_cast h.1.trans_le (D.le_of_hasLogBound : D.x₁ ≤ D.N))
+    ¬p ∣ D.M ∧ p ≠ D.N ∧ ¬p ∣ D.M * D.N :=
+  NumberFields.prime_not_dvd_level_product_of_lt_cutoff D.levelPrime_prime D.N_prime
+    h.1 (fun _ ↦ D.le_of_hasLogBound) D.le_of_hasLogBound
 
 variable (D) [PadicPlace p]
 
@@ -571,12 +607,6 @@ lemma IsExceptional.o₀_le_ceilLogLifts (h : D.IsExceptional p) : D.o₀ p ≤ 
 
 /-! ### Properties of marked sets -/
 
-/-- A marked prime lies below an a-place. -/
-lemma IsMarked.inducingAPlace_spec (h : D.IsMarked Λ) {l : FinPlace D.E} (hl : l ∈ Λ) :
-    ∃ τ ∈ D.aPlaces, inducedPlace τ = l := by
-  classical
-  exact Finset.mem_image.mp (h.subset_inducedPlaces hl)
-
 /-- A marked prime is below `x₁` and does not split in the quadratic field. -/
 lemma IsMarked.isSmallNonsplit (h : D.IsMarked Λ) : D.IsSmallNonsplit p :=
   ⟨h.lt_x₁, by simp [h.isExceptional.chiK_eq_neg_one]⟩
@@ -590,7 +620,8 @@ lemma IsMarked.card_le (h : D.IsMarked Λ) : #Λ ≤ D.f := by
 /-- For a marked set `Λ`, the prime `p` divides neither `D.M` nor `D.M * D.N`, and differs
 from `N`. -/
 lemma IsMarked.not_dvd_M_mul_N (h : D.IsMarked Λ) : ¬p ∣ D.M ∧ p ≠ D.N ∧ ¬p ∣ D.M * D.N :=
-  h.isSmallNonsplit.not_dvd_M_mul_N
+  NumberFields.prime_not_dvd_level_product_of_lt_cutoff D.levelPrime_prime D.N_prime
+    h.lt_x₁ (fun _ ↦ D.le_of_hasLogBound) D.le_of_hasLogBound
 
 open scoped Classical in
 /-- Apply the conjugate sum to any subset of a standard marked set. -/
@@ -598,18 +629,14 @@ private lemma IsMarked.sum_liftWeight_inducing_eq_sum_star (h : D.IsMarked Λ)
     {S : Finset (FinPlace D.E)} (hS : S ⊆ Λ) (j : ℕ) (G : ℕ → FinPlace D.E → ℝ) :
     ∑ τ : D.Φ with inducedPlace τ ∈ S, G (D.liftWeight j τ) (inducedPlace τ) =
       ∑ τ : D.Φ with star (inducedPlace τ) ∈ S, G (D.liftWeight j τ) (star (inducedPlace τ)) := by
-  refine CyclotomicTower.Parameters.sum_weighted_inducedPlace_eq_sum_star_of_inert
+  refine CyclotomicTower.Parameters.sum_weighted_inducedPlace_eq_sum_star_of_inert_of_subset_image
     (P.placeClass (P.q₀.dvd_mul_right (towerDeg D.towerExp)))
-    h.isExceptional.chiK_eq_neg_one h.isExceptional.odd_o₀ S ?_ (D.liftWeight j) ?_ G
-  · intro w hw
-    obtain ⟨τ, hτ, h_ind⟩ := h.inducingAPlace_spec (hS hw)
-    exact ⟨τ, by simpa [aPlaces] using hτ, h_ind⟩
-  · intro τ σ hτ hσ
-    have h_left : τ ∉ D.bPlaces := fun hw ↦ hτ (D.placeClass_of_mem_bPlaces τ hw)
-    have h_right : σ ∉ D.bPlaces := fun hw ↦ hσ (D.placeClass_of_mem_bPlaces σ hw)
-    have h_base : (D.weight τ : ℝ) = D.weight σ := by
-      rw [cast_weight, cast_weight, ite_eq_right h_left, ite_eq_right h_right]
-    simp [liftWeight_eq, Nat.cast_injective h_base]
+    h.isExceptional.chiK_eq_neg_one h.isExceptional.odd_o₀
+    D.aPlaces (fun τ hτ ↦ by simpa [aPlaces] using hτ) (hS.trans h.subset_inducedPlaces)
+    (D.liftWeight j) (D.offWeight + j * D.gap + D.halfGap) D.bPlaces
+    (fun τ hτ ↦ D.placeClass_of_mem_bPlaces τ hτ) ?_ G
+  intro τ hτ
+  rw [D.liftWeight_eq, D.weight_eq_ite, ite_eq_right hτ]
 
 open scoped Classical in
 /-- The lifted weights contribute equal sums over the infinite places inducing

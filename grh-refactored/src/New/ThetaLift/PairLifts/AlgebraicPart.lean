@@ -250,20 +250,6 @@ open Fintype
 variable {P : Parameters} {D : Data P}
   {p : ClassField.CriticalPair D.E {w | D.IsChosen w} D.t (4 * D.b)} {n : Type} [Fintype n] [DecidableEq n]
 
-/-- Let `p = (ν, z)` be a critical pair with `z ≥ 2` and `ϑ` a tame character. The lift
-`normalizedPairLift H ϑ` of the character `ν ϑ`, from U(1) to the definite `U(2 z)`, is nonzero. -/
-@[simp]
-lemma normalizedPairLift_ne_zero (H : ClassField.CriticalPair.HasLiftRank p n)
-    (ϑ : ClassField.TameChar D.E (D.M * D.N)) : normalizedPairLift H ϑ ≠ 0 := by
-  exact ClassField.CriticalPair.normalizedPairLiftAtLevel_ne_zero (P := P) (s := D.towerExp)
-    (levelModulus := D.M * D.N) H (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-    (fun χ ↦ (D.levelPlaces χ).apart)
-    (fun χ w hw ↦ by
-      have h := ClassField.CriticalPair.mul_tamePart_eq_one_of_subset (p := p) χ (D.levelPlaces χ)
-        D.range_chosenPlace.symm.subset
-      exact h w (by simpa [levelPlaces, LevelPlaces.ofFamilyAndFinset] using hw))
-    (D.piMBar : ℂ) (p.liftNormalization_ne_zero (s := D.towerExp) (π := (D.piMBar : ℂ)) (by simp) (card n)) D.range_chosenPlace ϑ
-
 open scoped ComplexOrder in
 /-- With its default sign `1`, `ClassField.CriticalPair.ratio p ϑ` is the ratio of the absolute
 values of the `L`-values at `z` of `(ν ϑ)⁻¹` and of `ν⁻¹`. It is equal to the algebraic part `algPart H
@@ -280,24 +266,6 @@ theorem ratio_eq_algPart_div (H : ClassField.CriticalPair.HasLiftRank p n)
         D.range_chosenPlace.symm.subset
       exact h w (by simpa [levelPlaces, LevelPlaces.ofFamilyAndFinset] using hw))
     (D.piMBar : ℂ) (p.liftNormalization_ne_zero (s := D.towerExp) (π := (D.piMBar : ℂ)) (by simp) (card n)) D.range_chosenPlace ϑ
-
-open scoped ComplexOrder in
-/-- Let `p = (ν, z)` be a critical pair with `z ≥ 2` and `ϑ` a tame character. The number
-`integralAlgebraicPart H ϑ`, a natural multiple of the normalised squared norm of the lift of `ν ϑ`,
-is nonzero. -/
-@[simp]
-lemma integralAlgebraicPart_ne_zero (H : ClassField.CriticalPair.HasLiftRank p n)
-    (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
-    integralAlgebraicPart H ϑ ≠ 0 := by
-  exact ClassField.CriticalPair.integralAlgebraicPartAtLevel_ne_zero (P := P) (s := D.towerExp)
-    (levelModulus := D.M * D.N) H (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-    (fun χ ↦ (D.levelPlaces χ).apart)
-    (fun χ w hw ↦ by
-      have h := ClassField.CriticalPair.mul_tamePart_eq_one_of_subset (p := p)
-        χ (D.levelPlaces χ) D.range_chosenPlace.symm.subset
-      exact h w (by simpa [levelPlaces, LevelPlaces.ofFamilyAndFinset] using hw))
-    (D.piMBar : ℂ) (p.liftNormalization_ne_zero (s := D.towerExp) (π := (D.piMBar : ℂ)) (by simp) (card n))
-    D.range_chosenPlace ϑ D.M D.f D.chosenGroupOrder
 
 /-- There is a constant `A ≠ 0` such that, for every tame character `ϑ`, `integralAlgebraicPart H ϑ`
 is `A` times the `L`-function of `(ν ϑ)⁻¹` at `z`, without the Euler factors at the chosen places
@@ -325,18 +293,6 @@ lemma integralAlgPartMultiplier_spec (H : ClassField.CriticalPair.HasLiftRank p 
   have h_places := congrArg (fun S : Set (FinPlace D.E) ↦
     (p.character * ϑ.toAutChar)⁻¹.L (S ∪ ↑ϑ.Q) p.z) D.range_chosenPlace
   exact (h.2 ϑ).trans (congrArg (A * ·) h_places)
-
-/-- Let `p = (ν, z)` be a critical pair, `H : p.HasLiftRank n` and `ϑ` a tame character. The ratio
-`ClassField.CriticalPair.ratio p ϑ` of the absolute values of the `L`-values at `z` of `(ν ϑ)⁻¹` and of `ν⁻¹` equals
-`integralAlgebraicPart H ϑ / integralAlgebraicPart H ClassField.TameChar.one`. -/
-lemma ratio_eq_integralAlgebraicPart_div (H : ClassField.CriticalPair.HasLiftRank p n)
-    (ϑ : ClassField.TameChar D.E (D.M * D.N)) :
-    New.Data.CriticalPair.ratio p ϑ = integralAlgebraicPart H ϑ / integralAlgebraicPart H ClassField.TameChar.one := by
-  have h_multiplier : ((D.chosenGroupOrder * (p.liftDenominator D.M D.f P.d) ^ 2 : ℕ) : ℂ) ≠ 0 :=
-    p.cast_groupOrder_mul_liftDenominator_sq_ne_zero D.M D.f P.d D.chosenGroupOrder
-  have h_denom : denomBound (D := D) p = p.liftDenominator D.M D.f P.d := rfl
-  rw [ratio_eq_algPart_div H, integralAlgebraicPart, integralAlgebraicPart, h_denom,
-    mul_div_mul_left _ _ h_multiplier]
 
 end New.Data.CriticalPair
 

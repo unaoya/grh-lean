@@ -75,6 +75,57 @@ namespace New.Rows.DividedSplitting
 open Finset Fintype Matrix Sum ComplexConjugate LinearMap
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
+/-- The map `ζ ↦ d • ∑ (i, j), ∑ h, V.productForm (L i) (h, x j) (φ i h) (ζ (i, j))`
+glues the tuple on the second factor to the prescribed first factors.
+The inner class sum is at the level fixing the rows of `V.stackOverGenScalar (M i)`. -/
+def classProductMap
+    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype I] [Fintype J]
+    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    (d : ℂ) (M : I → Matrix a N O.chosenModulusSq.ResidueRing) (L : I → DividedLattice O)
+    (x : J → Gf E m) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ) :
+    (PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus)) →ₗ[ℂ] O.FormV :=
+  scaledSumOfClassMaps
+    (fun p : I × J ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
+    d (fun p h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) ∘ₗ
+      PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) p)
+
+/-- `V.classProductMap d M L x φ ζ` evaluates each product on its own tuple component before
+taking the class sums. -/
+lemma classProductMap_apply
+    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype I] [Fintype J]
+    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    (d : ℂ) (M : I → Matrix a N O.chosenModulusSq.ResidueRing) (L : I → DividedLattice O)
+    (x : J → Gf E m) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
+    (ζ : PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus)) :
+    V.classProductMap d M L x φ ζ =
+      d • ∑ p : I × J,
+        stdClassSum (rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
+          fun h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) (ζ p) := by
+  simp only [classProductMap, scaledSumOfClassMaps_apply]
+  rfl
+
+/-- The upper-block projection satisfies `fromCols 1 0 * V.stackOverGenScalar X = X`. -/
+lemma fromCols_one_zero_mul_stackOverGenScalar
+    {E r n N m a : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n]
+    [Fintype N] [DecidableEq N] [Fintype m] [Fintype a] [DecidableEq a]
+    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    (X : Matrix a N O.chosenModulusSq.ResidueRing) :
+    fromCols 1 0 * V.stackOverGenScalar X = X := by
+  calc
+    _ = (1 : Matrix a a O.chosenModulusSq.ResidueRing) * X := by
+      simpa only [stackOverGenScalar, Matrix.zero_mul, add_zero]
+        using! Matrix.fromCols_mul_fromRows
+          (1 : Matrix a a O.chosenModulusSq.ResidueRing) 0 X
+          (O.genResidue • (1 : Matrix N N O.chosenModulusSq.ResidueRing))
+    _ = X := Matrix.one_mul X
+
 open scoped Classical in
 /-- The conjugated descent of a scaled sum of class products is a sum of products
 of the first-factor class series and the second-factor kernels. -/
@@ -97,10 +148,7 @@ lemma conj_normalizedDescent_smul_sum_productForm
       kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb
         (fun h : Gf E N ↦ star (φ i h)) (g * (liftMod u.val).val)
     let K (p : I × J) (u : V.congruenceGroup) :=
-      modKernelStdSpace O.W O.charW b' O.chosenModulusSq
-        (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
-        (letterPoly O.signs O.numbering (-1) O.colsMinus (star (η p)))
-        (g * (liftMod u.val).val) (x p.2)
+      O.secondFactorKernel b' z (g * (liftMod u.val).val) (x p.2) (star (η p))
     conj (O.normalizedDescent ((d : ℂ) • ∑ p, formAt p) g) =
       ∑ i, ∑ u, (d : ℂ) * (L i).weilScalar * (f i u * ∑ j, K (i, j) u) := by
   intro formAt f K
@@ -141,8 +189,8 @@ lemma inner_adjoint_scaledSumOfClassMaps_productForm
     inner_classForm, apply_eq_evalForm]
   rfl
 
-/-- A principal-level form is fixed under the lifts of elements of the
-splitting's congruence group, since those lifts reduce to `1` at the chosen places. -/
+/-- A principal-level form satisfies `y (g * (liftMod u.val).val) = y g` for
+`u : V.congruenceGroup`, since the lift reduces to `1` at the chosen places. -/
 lemma apply_mul_liftMod_congruenceGroup
     {E r n N m a : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -174,15 +222,10 @@ lemma inner_adjoint_scaledSumOfClassMaps_thetaLift
     (η : PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus))
     (h_fit : O.FitsParams l) (y : O.FormW l)
     (h_y : ∀ (u : V.congruenceGroup) (g : G E O.signs), y (g * (liftMod u.val).val) = y g) :
-    let Gmap := scaledSumOfClassMaps
-      (fun p : I × J ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
-      (d : ℂ) (fun p h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) ∘ₗ
-        PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) p)
+    let Gmap := V.classProductMap (d : ℂ) M L x φ
     let f (i : I) (g : G E O.signs) :=
       kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb (fun h ↦ star (φ i h)) g *
-        ∑ c : J, modKernelStdSpace O.W O.charW b' O.chosenModulusSq
-          (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
-          (letterPoly O.signs O.numbering (-1) O.colsMinus (star (η (i, c)))) g (x c)
+        ∑ c : J, O.secondFactorKernel b' z g (x c) (star (η (i, c)))
     (∀ i, (fun g ↦ y g * f i g) ∈ O.W.RapidAutomorphicForm) →
       inner ℂ η (Gmap.adjoint (O.thetaLift h_fit y)) =
         ∑ i, (d : ℂ) * (L i).weilScalar * Nat.card V.congruenceGroup *
@@ -196,7 +239,7 @@ lemma inner_adjoint_scaledSumOfClassMaps_thetaLift
         conj (O.normalizedDescent (Gmap η) g) =
           ∑ i, ∑ u : V.congruenceGroup, (d : ℂ) * (L i).weilScalar *
             f i (g * (liftMod u.val).val) := by
-      simp only [Gmap, scaledSumOfClassMaps_apply]
+      simp only [Gmap, classProductMap_apply]
       exact V.conj_normalizedDescent_smul_sum_productForm g d M L hL hb x φ η
     rw [h_desc, sum_prod_type (α₂ := V.congruenceGroup)]
     simp only [h_y, mul_sum]
@@ -218,10 +261,9 @@ lemma inner_adjoint_scaledSumOfClassMaps_thetaLift
 
 open MeasureTheory in
 open scoped Classical in
-/-- The adjoint pairing with a theta lift is the sum of the two-factor kernel
-integrals. The tame parts of the splitting characters ensure that the products
-of the rapidly decreasing input form and the two theta factors are automorphic
-and rapidly decreasing. -/
+/-- The pairing `⟪η, Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)⟫_ℂ` is the sum
+of the two-factor kernel integrals. Principal level gives invariance under the
+congruence group, and cuspidality and the tame character conditions give rapid decay. -/
 lemma inner_adjoint_scaledSumOfClassMaps_thetaLift_of_hasWeight
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
@@ -237,37 +279,53 @@ lemma inner_adjoint_scaledSumOfClassMaps_thetaLift_of_hasWeight
     (h_support : ∀ w : FinPlace E, w ∉ O.chosenModulusSq.places → ψ' w = 1)
     (x : J → Gf E m) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
     (η : PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus))
-    (h_fit : O.FitsParams l) (y : O.FormW l)
-    (h_y : ∀ (u : V.congruenceGroup) (g : G E O.signs), y (g * (liftMod u.val).val) = y g)
-    (h_y_rapid : (y : G E O.signs → ℂ) ∈ O.W.RapidAutomorphicForm) :
-    let Gmap := scaledSumOfClassMaps
-      (fun p : I × J ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
-      (d : ℂ) (fun p h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) ∘ₗ
-        PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) p)
+    (h_fit : O.FitsParams l) (y : O.PrincipalFormW l) {B : ℕ}
+    (h_cusp : IsCuspKernel B (FormKernel.ofHC l O.signs)) :
+    let Gmap := V.classProductMap (d : ℂ) M L x φ
     let f (i : I) (g : G E O.signs) :=
       kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb (fun h ↦ star (φ i h)) g *
-        ∑ c : J, modKernelStdSpace O.W O.charW b' O.chosenModulusSq
-          (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
-          (letterPoly O.signs O.numbering (-1) O.colsMinus (star (η (i, c)))) g (x c)
-    inner ℂ η (Gmap.adjoint (O.thetaLift h_fit y)) =
+        ∑ c : J, O.secondFactorKernel b' z g (x c) (star (η (i, c)))
+    inner ℂ η (Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)) =
         ∑ i, (d : ℂ) * (L i).weilScalar * Nat.card V.congruenceGroup *
-          ∫ g, y g * f i g ∂O.W.quotMeasure := by
+          ∫ g, y.val g * f i g ∂O.W.quotMeasure := by
   intro Gmap f
-  refine V.inner_adjoint_scaledSumOfClassMaps_thetaLift d M L hL hb x φ η h_fit y h_y
-    (fun i ↦ ?_)
+  refine V.inner_adjoint_scaledSumOfClassMaps_thetaLift d M L hL hb x φ η h_fit y.val
+    (V.apply_mul_liftMod_congruenceGroup y) (fun i ↦ ?_)
+  have h_y_rapid := y.val.prop.mem_rapidAutomorphicForm h_cusp
   have h_first_rapid := mul_kernelClassSum_mem_rapidAutomorphicForm O b h_first
     (V.stackOverGenScalar (M i)) V.fixedEmb (fun h ↦ star (φ i h)) h_y_rapid
   have h_rapid := ThetaLift.Rows.mul_sum_modKernelStdSpace_mem_rapidAutomorphicForm
     O.W O.charW b' O.chosenModulusSq h_second h_support h_first_rapid
     (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
     (fun c ↦ letterPoly O.signs O.numbering (-1) O.colsMinus (star (η (i, c)))) x
-  simpa only [Pi.mul_def, mul_assoc] using h_rapid
+  simpa only [f, DescentPair.secondFactorKernel_apply, Pi.mul_def, mul_assoc] using h_rapid
+
+section GluingPeriodFactor
+
+variable {E r n N m a : Type} [Field E] [CMType E] [WeilData E]
+  [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
+  [Fintype N] [Fintype m]
+  {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+
+/-- The coefficient `d * c_γ * #J̄¹ * A` of a glued period, with lattice scalar
+`c_γ = L.weilScalar`, congruence group `J̄¹ = V.congruenceGroup`, and first-factor scale `A`. -/
+def gluingPeriodFactor (d : ℝ) (L : DividedLattice O) (A : ℂ) : ℂ :=
+  (d : ℂ) * L.weilScalar * Nat.card V.congruenceGroup * A
+
+/-- The glued period coefficient is nonzero if `d ≠ 0` and `A ≠ 0`. -/
+lemma gluingPeriodFactor_ne_zero {d : ℝ} (hd : d ≠ 0) (L : DividedLattice O)
+    {A : ℂ} (hA : A ≠ 0) : V.gluingPeriodFactor d L A ≠ 0 := by
+  have h_card : Nat.card V.congruenceGroup ≠ 0 := Nat.card_pos.ne'
+  simp [gluingPeriodFactor, DividedLattice.weilScalar, hd, hA, h_card]
+
+end GluingPeriodFactor
 
 open MeasureTheory in
 open scoped Classical in
-/-- If a scalar multiple of the first-factor class sum is `A * trace i`,
-the scaled adjoint pairing is the integral against that trace and the
-second-factor kernel. -/
+/-- If the unscaled class series satisfies `c * F i g = trace i g`, the adjoint pairing
+`c * ⟪η, Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)⟫_ℂ` is the sum of integrals
+against the trace and the second-factor kernel. The first-factor vector used by `Gmap`
+is `star (A • φ i h)`, so the trace has coefficient `V.gluingPeriodFactor d (L i) A`. -/
 lemma mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
     {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
@@ -283,35 +341,38 @@ lemma mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
     (h_support : ∀ w : FinPlace E, w ∉ O.chosenModulusSq.places → ψ' w = 1)
     (x : J → Gf E m) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
     (η : PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus))
-    (h_fit : O.FitsParams l) (y : O.FormW l)
-    (h_y : ∀ (u : V.congruenceGroup) (g : G E O.signs), y (g * (liftMod u.val).val) = y g)
-    (h_y_rapid : (y : G E O.signs → ℂ) ∈ O.W.RapidAutomorphicForm)
+    (h_fit : O.FitsParams l) (y : O.PrincipalFormW l) {B : ℕ}
+    (h_cusp : IsCuspKernel B (FormKernel.ofHC l O.signs))
     (c A : ℂ) (trace : I → G E O.signs → ℂ) :
-    let Gmap := scaledSumOfClassMaps
-      (fun p : I × J ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (M p.1)) V.fixedEmb)
-      (d : ℂ) (fun p h ↦ V.productForm (L p.1) (h, x p.2) (φ p.1 h) ∘ₗ
-        PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace m O.colsMinus) p)
+    let ψ (i : I) (h : Gf E N) := star (A • φ i h)
+    let Gmap := V.classProductMap (d : ℂ) M L x ψ
     let F (i : I) (g : G E O.signs) :=
-      kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb (fun h ↦ star (φ i h)) g
+      kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb (φ i) g
     let K (i : I) (g : G E O.signs) :=
-      ∑ j : J, modKernelStdSpace O.W O.charW b' O.chosenModulusSq
-        (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
-        (letterPoly O.signs O.numbering (-1) O.colsMinus (star (η (i, j)))) g (x j)
-    (∀ i g, c * F i g = A * trace i g) →
-      c * inner ℂ η (Gmap.adjoint (O.thetaLift h_fit y)) =
-        ∑ i, (d : ℂ) * (L i).weilScalar * Nat.card V.congruenceGroup * A *
-          ∫ g, y g * trace i g * K i g ∂O.W.quotMeasure := by
-  intro Gmap F K h_trace
-  have h_int : inner ℂ η (Gmap.adjoint (O.thetaLift h_fit y)) =
+      ∑ j : J, O.secondFactorKernel b' z g (x j) (star (η (i, j)))
+    (∀ i g, c * F i g = trace i g) →
+      c * inner ℂ η (Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)) =
+        ∑ i, V.gluingPeriodFactor d (L i) A *
+          ∫ g, y.val g * trace i g * K i g ∂O.W.quotMeasure := by
+  intro ψ Gmap F K h_trace
+  let Fₐ (i : I) (g : G E O.signs) :=
+    kernelClassSum O b (V.stackOverGenScalar (M i)) V.fixedEmb (fun h ↦ star (ψ i h)) g
+  have h_scaled (i : I) (g : G E O.signs) : c * Fₐ i g = A * trace i g := calc
+    _ = c * (A * F i g) := by
+      simp only [Fₐ, ψ, F, star_star, kernelClassSum_smul]
+    _ = A * (c * F i g) := mul_left_comm _ _ _
+    _ = _ := congrArg (A * ·) (h_trace i g)
+  have h_int : inner ℂ η (Gmap.adjoint (O.thetaLiftAtPrincipalLevel h_fit y)) =
       ∑ i, (d : ℂ) * (L i).weilScalar * Nat.card V.congruenceGroup *
-        ∫ g, y g * (F i g * K i g) ∂O.W.quotMeasure :=
+        ∫ g, y.val g * (Fₐ i g * K i g) ∂O.W.quotMeasure :=
     V.inner_adjoint_scaledSumOfClassMaps_thetaLift_of_hasWeight d M L hL hb
-      h_first h_second h_support x φ η h_fit y h_y h_y_rapid
+      h_first h_second h_support x ψ η h_fit y h_cusp
+  simp only [gluingPeriodFactor]
   rw [h_int, mul_sum]
   refine sum_congr rfl fun i _ ↦ ?_
   rw [mul_left_comm, ← integral_const_mul c, mul_assoc _ A, ← integral_const_mul A]
   refine congrArg _ (integral_congr_ae (.of_forall fun g ↦ ?_))
-  linear_combination y g * K i g * h_trace i g
+  linear_combination y.val g * K i g * h_scaled i g
 
 end New.Rows.DividedSplitting
 
@@ -358,10 +419,10 @@ class of `(h, h°) 𝗀` formed from the product vector `φ″ (h) · ζ (h°)` 
 is the matrix of `glueLattice j ϑ L i`, `M = D.M`, and `l₁` is
 `DividedSplitting.denominatorExponent`, the exponent that repays the denominators of `𝗀`. -/
 def glue (bases : (Exchange.ShortRowBases D.m D.piM)) : FormTuple j →ₗ[ℂ] (D.descentPair ϑ j).FormV :=
-  scaledSumOfClassMaps (fun b : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2)) × (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM) ↦ gluingLevel j ϑ b.1.1)
-    (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ)
-    (fun b h ↦ (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
-      (firstFactor (bases := bases) j ϑ b.1 h) ∘ₗ PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (D.descentPair ϑ j).colsMinus) b)
+  (splittingV j ϑ).classProductMap (D.M ^ (splittingV j ϑ).denominatorExponent : ℂ)
+    (fun i ↦ i.1) (glueLattice j ϑ L)
+    (fun c : Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM ↦ c.out)
+    (firstFactor (bases := bases) j ϑ)
 
 /-- The product forms in the class sums of the gluing map. -/
 lemma glue_apply (bases : (Exchange.ShortRowBases D.m D.piM)) (ζ : FormTuple j) :
@@ -370,8 +431,7 @@ lemma glue_apply (bases : (Exchange.ShortRowBases D.m D.piM)) (ζ : FormTuple j)
         stdClassSum (gluingLevel j ϑ b.1.1) fun h : Gf D.E (FirstFactorIndex D.RowIndex D.m j) ↦
           (splittingV j ϑ).productForm (glueLattice j ϑ L b.1) (h, b.2.out)
             (firstFactor (bases := bases) j ϑ b.1 h) (ζ b) := by
-  simp only [glue, scaledSumOfClassMaps_apply]
-  rfl
+  exact (splittingV j ϑ).classProductMap_apply _ _ _ _ _ ζ
 
 end New.Rows
 

@@ -91,6 +91,27 @@ lemma card_stdClasses_le_exp_add_log_of_shortBasis
     _ ≤ exp (B₀ + B₁ * Real.log G) :=
       exp_le_exp.2 (add_le_add h_basis (mul_le_mul_of_nonneg_right h_index (Real.log_nonneg hG)))
 
+/-- The product of two generators gives a level bound at the product of their norms. -/
+lemma card_stdClasses_le_exp_of_principalLevel_mul
+    {E : Type} [Field E] [CMType E] {d : ℕ} [NeZero d]
+    (hd : (d : 𝓞 E) ∈ differentIdeal ℤ (𝓞 E))
+    {n : Type} [Fintype n] [DecidableEq n] {K : Subgroup (Gf E n)}
+    {a b : 𝓞 E} {M N r : ℕ} [NeZero M] [NeZero N]
+    (ha : a * star a = (M : 𝓞 E)) (hb : b * star b = (N : 𝓞 E))
+    (hn : Fintype.card n ≤ r) (hK : principalLevel n (a * b) ≤ K)
+    {B₀ B₁ B : ℝ}
+    (h_basis : let f := Core.numInfPlaces E
+      let c : ℕ := 1 + 2 * (6 * d * (f * r) ^ 2) ^ 3
+      (4 * f * r ^ 2 : ℕ) * Real.log c ≤ B₀)
+    (h_index : (2 * Core.numInfPlaces E * r ^ 2 : ℕ) ≤ B₁)
+    (h_budget : B₀ + B₁ * Real.log ↑(M * N) ≤ B) :
+    Nat.card (StdClasses K) ≤ exp B := by
+  have h_dvd : a * b ∣ (↑(M * N) : 𝓞 E) := by
+    rw [Nat.cast_mul, ← ha, ← hb]
+    exact mul_dvd_mul (dvd_mul_right a (star a)) (dvd_mul_right b (star b))
+  exact (card_stdClasses_le_exp_add_log_of_shortBasis hd (M * N) r hn
+    ((principalLevel_le_of_dvd h_dvd).trans hK) h_basis h_index).trans (exp_le_exp.2 h_budget)
+
 end UnitaryGroups.Space
 namespace New
 end New
@@ -135,13 +156,20 @@ cosets `Γ \ G_f / K`. -/
 lemma card_stdClasses_le_exp {n : Type} [Fintype n] [DecidableEq n] {K : Subgroup (Gf D.E n)}
     (hK : principalLevel n (D.piM * D.piN) ≤ K) (hn : Fintype.card n ≤ D.n D.m) :
     Nat.card (StdClasses K) ≤ exp (D.x ^ 30) := by
-  -- `K` contains the principal level of `M * N`, which is `piM * piN` times its conjugate.
-  have h_dvd : D.piM * D.piN ∣ ↑(D.M * D.N) := by
-    simp [← piM_mul_star, ← piN_mul_star, mul_dvd_mul]
-  calc (Nat.card (StdClasses K) : ℝ)
-    _ ≤ exp (D.x ^ 29 * (1 + .log ↑(D.M * D.N))) := D.card_stdClasses_le_exp_mul_log _
-      (by lia) ((principalLevel_le_of_dvd h_dvd).trans hK)
-    _ ≤ exp (D.x ^ 30) := by simpa using D.le_of_hasLogBound
+  let f : ℕ := Core.numInfPlaces D.E
+  let r : ℕ := 2 * D.n D.m
+  let c : ℕ := 1 + 2 * (6 * (P.q₁ D.towerExp * P.d) * (f * r) ^ 2) ^ 3
+  have h_log_c : ((4 * f * r ^ 2 : ℕ) : ℝ) * Real.log c ≤ D.x ^ 29 := by
+    simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
+    simpa only [r, c, f, cast_mul, cast_ofNat] using D.le_of_hasLogBound
+  have h_exponent : 2 * f * (r : ℝ) ^ 2 ≤ D.x ^ 29 := by
+    simpa only [r, f, cast_mul, cast_ofNat] using D.le_of_hasLogBound
+  have h_budget : D.x ^ 29 * (1 + .log ↑(D.M * D.N)) ≤ D.x ^ 30 := by
+    simpa using D.le_of_hasLogBound
+  exact Space.card_stdClasses_le_exp_of_principalLevel_mul
+    (M := D.M) (N := D.N) (r := r) (B₀ := D.x ^ 29) (B₁ := D.x ^ 29)
+    P.conductor_mem_differentIdeal D.piM_mul_star D.piN_mul_star (hn.trans (by dsimp [r]; omega)) hK
+    h_log_c (by push_cast; exact h_exponent) (by simpa only [mul_add, mul_one] using h_budget)
 
 end New.Data
 

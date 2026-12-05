@@ -15,7 +15,7 @@ The Laplace window estimate selects a cutoff `x₁` for the main inequality, whi
 of Dirichlet `L`-functions in `re s > 1/2` away from the principal pole.
 
 Notions from other files:
-* `Parameters`: a multiple `q₀ = P.q₀` of `18480` and a prime `d = P.d ≡ q₀ / 2 - 1` modulo `q₀`.
+* `Parameters`: a multiple `q₀ = P.q₀` of `1680` and a prime `d = P.d ≡ q₀ / 2 - 1` modulo `q₀`.
 * `primeRemainder d q x`: the remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`.
   Here `λ(n) = Λ(n) (1 - chiK d n)` for `n ≡ 1` modulo `q` and `0` otherwise, with `chiK d` the
   Legendre symbol modulo `d`, and `c_q = re (logDerivMean d q 1)`.
@@ -28,6 +28,7 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 @[expose] public section
 
 open DirichletCharacter Filter Finset Metric Real ZMod
+open scoped Topology
 
 namespace New
 
@@ -82,6 +83,7 @@ lemma Data.primeRemainder_le {P : Parameters} (D : Data P) :
   have h_aPlaces_pos : (0 : ℝ) < #D.aPlaces := by
     rw [h_aPlaces_card]
     exact Data.HasLogBound.pos D
+  -- The lower bound on the number of b-places ensures the denominator #Φ_b is positive.
   have h_card : (#D.aPlaces : ℝ) ≤ #D.bPlaces * D.logB := by
     rw [h_aPlaces_card]
     exact D.towerDeg_le_card_bPlaces_mul
@@ -126,8 +128,17 @@ private lemma eventually_exists_window_primeRemainder_sub_mul_le
       have h_abs := (abs_le.1 ((Complex.abs_re_le_norm (s - 4)).trans h_norm)).1
       norm_num [Complex.sub_re] at h_abs
       linarith
-    exact ⟨analyticAt_primeRemainderLaplaceNumerator d q h_re,
-      analyticAt_primeRemainderLaplaceNumerator d 1 h_re⟩
+    -- The closed disc meets the line `re s = 1` only at its tangency point.
+    have hs_domain : s = 1 ∨ 1 < s.re := by
+      rcases h_re.eq_or_lt with h_eq | h_lt
+      · left
+        have h_square := pow_le_pow_left₀ (norm_nonneg _) h_norm 2
+        have h_im := Complex.sq_norm_sub_sq_re (s - 4)
+        norm_num [Complex.sub_re, Complex.sub_im, ← h_eq] at h_im
+        exact Complex.ext h_eq.symm (by norm_num; nlinarith)
+      · exact Or.inr h_lt
+    exact ⟨analyticAt_primeRemainderLaplaceNumerator d q hs_domain,
+      analyticAt_primeRemainderLaplaceNumerator d 1 hs_domain⟩
   obtain ⟨η, hη, h_thick⟩ :=
     (isCompact_closedBall (4 : ℂ) 3).exists_thickening_subset_open h_open h_disc
   rw [thickening_closedBall hη (by norm_num : (0 : ℝ) ≤ 3)] at h_thick
@@ -137,12 +148,12 @@ private lemma eventually_exists_window_primeRemainder_sub_mul_le
   let C₁ := |(logDerivMean d 1 1).re| + 5
   have h_meas (a : ℕ) [NeZero a] : Measurable (fun u : ℝ ↦ primeRemainder d a (exp u)) := by
     fun_prop [primeRemainder, lambdaKSum]
-  have h_transform {a : ℕ} [NeZero a] (ha : a.Coprime d) (s : ℂ) (hs : 2 < s.re) :
-      dslope (primeRemainderLaplaceNumerator d a) 1 s =
+  have h_transform {a : ℕ} [NeZero a] (ha : a.Coprime d) :
+      dslope (primeRemainderLaplaceNumerator d a) 1 =ᶠ[𝓝 (4 : ℂ)] fun s ↦
         ∫ v : ℝ in Set.Ioi 0, primeRemainder d a (exp v) * Complex.exp ((1 - s) * v) := by
-    have hs_ne : s ≠ 1 := by rintro rfl; norm_num at hs
-    exact (primeRemainderLaplace_eq_dslope hd ha hs_ne).symm.trans
-      (integral_primeRemainder hd ha hs).symm
+    have h_half : {s : ℂ | 2 < s.re} ∈ 𝓝 (4 : ℂ) :=
+      (Complex.isOpen_re_gt 2).mem_nhds (by norm_num)
+    filter_upwards [h_half] with s hs using (integral_primeRemainder_eq_dslope hd ha hs).symm
   have h_window := eventually_exists_window_laplace_sub_mul_le (F₁ := F₀) (F₂ := F₁)
     (C := max C₀ C₁) (half_pos hη) (h_meas q) (h_meas 1)
     (fun v hv ↦ (abs_primeRemainder_exp_le d q hv).trans
@@ -298,16 +309,16 @@ lemma eventually_primeRemainder_natCast_le (P : Parameters) {δ : ℝ} (hδ : 0 
         (x : ℝ) ^ τ := by ring
     _ = C * (x : ℝ) ^ τ := by rw [h_power]; dsimp only [C]; ring
 
-/-- **One-sided bound.** Let `q₀ > 0` be a multiple of `18480`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be
+/-- **One-sided bound.** Let `q₀ > 0` be a multiple of `1680`, let `d ≡ q₀ / 2 - 1` modulo `q₀` be
 a prime, and let `ε > 0`. Then `R = primeRemainder d q₀` satisfies `R(y) ≤ y ^ (-1/2 + ε)` for all
-large real `y`. The multiple of `18480` supplies the modulus condition `Parameters.dvd_q₀`. -/
-theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18480 ∣ q₀) {d : ℕ}
+large real `y`. -/
+theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀) {d : ℕ}
     [hd_prime : Fact d.Prime] (hd : d ≡ q₀ / 2 - 1 [MOD q₀]) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ y : ℝ in atTop, primeRemainder d q₀ y ≤ y ^ (-1 / 2 + ε) := by
   let P : Parameters :=
     { q₀ := q₀
       d := d
-      dvd_q₀ := (by norm_num : 1680 ∣ 18480).trans hq₀
+      dvd_q₀ := hq₀
       d_prime := hd_prime.out
       q₀_dvd_and_not_dvd := dvd_two_mul_succ_and_not_dvd_succ (NeZero.pos q₀) (by omega) hd }
   -- It suffices to prove the bound with `7 δ` in place of `ε`, for `0 < δ < 1/100`.
@@ -349,37 +360,47 @@ theorem eventually_primeRemainder_le_rpow {q₀ : ℕ} [NeZero q₀] (hq₀ : 18
     _ = y ^ (δ + τ) := (rpow_add hy_pos δ τ).symm
     _ ≤ y ^ (-1 / 2 + ε) := rpow_le_rpow_of_exponent_le hy_one (by dsimp only [τ]; linarith)
 
-/-- **Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s > 1/2`
-(with `s ≠ 1` for a principal character). -/
-theorem grh : DirichletLNonvanishingRightOfHalf := by
-  -- Apply the one-sided criterion to the character modulo `q₀ = 18480 q` induced by `χ`, with
-  -- `d₀ = q₀ / 2 - 1 = 9240 q - 1` and an exponent `β` between `1 / 2` and `re ρ`.
-  intro q _ χ ρ hρ h_pole
+/-- Dirichlet L-functions modulo a positive multiple of `1680` do not vanish in
+`re s > 1/2`, with `s ≠ 1` for a principal character. -/
+theorem LFunction_ne_zero_of_half_lt_re_of_1680_dvd {q₀ : ℕ} [NeZero q₀] (hq₀ : 1680 ∣ q₀)
+    (χ : DirichletCharacter ℂ q₀) {ρ : ℂ} (hρ : 1 / 2 < ρ.re) (h_pole : χ ≠ 1 ∨ ρ ≠ 1) :
+    χ.LFunction ρ ≠ 0 := by
+  obtain ⟨m, rfl⟩ := hq₀
   -- The case `ρ = 1` is Dirichlet's theorem.
   obtain rfl | hρ_ne := eq_or_ne ρ 1
-  · exact χ.LFunction_ne_zero_of_one_le_re h_pole le_rfl
+  · exact LFunction_apply_one_ne_zero (h_pole.resolve_right (by simp))
   obtain ⟨β, hβ, hβρ⟩ : ∃ β : ℝ, 1 / 2 < β ∧ β < ρ.re := exists_between hρ
-  have hq_pos : 0 < q := NeZero.pos q
-  let d₀ := 9240 * q - 1
-  have hd₀ : d₀ + 1 = 9240 * q := by
+  have hm : 0 < m :=
+    Nat.pos_of_ne_zero fun hm ↦ NeZero.ne (1680 * m) (by simp [hm])
+  let d₀ := 840 * m - 1
+  have hd₀ : d₀ + 1 = 840 * m := by
     dsimp only [d₀]
     omega
   -- `d₀` is odd and `q₀ = 2 (d₀ + 1)`.
-  have hd₀_cop : d₀.Coprime (18480 * q) := by
+  have hd₀_cop : d₀.Coprime (1680 * m) := by
     have h_two : d₀.Coprime 2 := (Nat.odd_iff.2 (by omega)).coprime_two_right
-    have h_eq : 18480 * q = 2 * (d₀ + 1) := by omega
+    have h_eq : 1680 * m = 2 * (d₀ + 1) := by omega
     rw [h_eq]
     exact h_two.mul_right (by simp)
   -- The one-sided bound is the hypothesis of the criterion.
-  have h_bound (d : Nat.Primes) (hd : (d : ℕ) ≡ d₀ [MOD 18480 * q]) :
-      ∀ᶠ x : ℝ in atTop, primeRemainder d (18480 * q) x ≤ x ^ (β - 1) := by
-    have hd₀_eq : d₀ = 18480 * q / 2 - 1 := by omega
+  have h_bound (d : Nat.Primes) (hd : (d : ℕ) ≡ d₀ [MOD 1680 * m]) :
+      ∀ᶠ x : ℝ in atTop, primeRemainder d (1680 * m) x ≤ x ^ (β - 1) := by
+    have hd₀_eq : d₀ = 1680 * m / 2 - 1 := by omega
     have h_exp : β - 1 = -1 / 2 + (β - 1 / 2) := by ring
     rw [hd₀_eq] at hd
     rw [h_exp]
-    exact eventually_primeRemainder_le_rpow (dvd_mul_right 18480 q) hd (sub_pos.2 hβ)
-  have h_induced : (χ.changeLevel (dvd_mul_left q 18480)).LFunction ρ ≠ 0 :=
-    LFunction_ne_zero_of_primeRemainder_le (by omega) (by omega) hd₀_cop hβ h_bound _ hρ_ne hβρ
+    exact eventually_primeRemainder_le_rpow (dvd_mul_right 1680 m) hd (sub_pos.2 hβ)
+  exact LFunction_ne_zero_of_primeRemainder_le (by omega) hd₀_cop hβ h_bound χ hρ_ne hβρ
+
+/-- **Main theorem**, in half-plane form: no Dirichlet `L`-function vanishes in `re s > 1/2`
+(with `s ≠ 1` for a principal character). -/
+theorem grh : DirichletLNonvanishingRightOfHalf := by
+  intro q _ χ ρ hρ h_pole
+  -- Induce `χ` to a character whose modulus is a multiple of `1680`.
+  have h_induced_pole : χ.changeLevel (dvd_mul_left q 1680) ≠ 1 ∨ ρ ≠ 1 := by
+    simpa only [ne_eq, changeLevel_eq_one_iff] using h_pole
+  have h_induced : (χ.changeLevel (dvd_mul_left q 1680)).LFunction ρ ≠ 0 :=
+    LFunction_ne_zero_of_half_lt_re_of_1680_dvd (dvd_mul_right 1680 q) _ hρ h_induced_pole
   -- Inducing multiplies `L(s, χ)` by finitely many factors `1 - χ(p) p ^ (-s)`.
   rw [LFunction_changeLevel _ χ h_pole] at h_induced
   exact left_ne_zero_of_mul h_induced

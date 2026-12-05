@@ -6,8 +6,8 @@ public import NumberTheory.ClassField.Analytic.EntireLFunction
 /-!
 # A prime `d` in a class whose quadratic twists have no zero in a box
 
-Fix a class modulo `N` whose primes are `≡ 7` modulo `8` and prime to `N`, and a box
-`re s ≥ β = 1/2 + 9 δ`, `|im s| ≤ H`. A prime `d` of the class is bad (`IsBadPrime`) if some
+Fix an invertible class modulo an even `N` and a box
+`re s ≥ β = 1/2 + 9 δ`, `|im s| ≤ H`. A prime `d` of the class is bad (`IsPrimeInClassWithTwistZero`) if some
 `L(s, ξ (·/d))`, with `ξ` modulo `N`, has a zero in the box. The main estimate is the count
 `zero_density_quadTwist`: there are `O(X ^ (1 - δ / 2))` bad primes up to `X`. Such a count also
 follows from the large sieve inequality for real characters; the proof here needs only the
@@ -26,8 +26,8 @@ Pólya–Vinogradov inequality, because theta series keep all sums short.
    part of `n`, are small (`sum_sq_thetaSeries_jacobiSym_le`): expand the square, bound the pairs
    with `(n n')°` a square trivially and the others by Pólya–Vinogradov. So the sum of the `J` is
    `≪ T ^ (2 + δ)`.
-4. By reciprocity `(n/d) = (-d/n°)`, so 2 and 3 give the count, with `T² = N X`, after passing from
-   `ξ` to the primitive character that induces it.
+4. By reciprocity `(n/d) = ε_c(n) (-d/n°)` for `d ≡ c mod 8`. Apply 2 and 3 for each of
+   the four odd classes, with `T² = N X`, after passing from `ξ` to the inducing primitive character.
 5. If all primes of an invertible class were bad, the sum of `log p / p` over the class would
    converge; it diverges, so some prime of the class is not bad
    (`exists_entireL_quadTwist_ne_zero`).
@@ -174,7 +174,7 @@ lemma norm_mul_mollifier_sub_le (hT : 0 < T) (hz : z.re = 2) :
         (ae_restrict_of_forall_mem measurableSet_Ioi fun _ ↦ norm_cpow_smul_thetaSeries_le hχ hz)
       _ = 3 := by rw [integral_const_mul, integral_exp_neg_Ioi_zero, mul_one]
   have hL : χ.LFunction z ≠ 0 :=
-    χ.LFunction_ne_zero_of_one_le_re (.inr (ne_of_apply_ne re hz_one.ne')) hz_one.le
+    χ.LFunction_eq_LSeries hz_one ▸ LSeries_ne_zero_of_one_lt_re χ hz_one
   calc _ = ‖gaussianMellin j z * χ.LFunction z *
         (mollifier j (χ ·) T z - gaussianMellin j z / χ.LFunction z)‖ := congrArg norm (by field)
     _ ≤ 3 * (3 * T⁻¹) := by grw [norm_mul, norm_sub_rev, h_head, h_prod, h_head_le]
@@ -206,14 +206,14 @@ variable (j) in
 `χ ≠ 1` be a primitive character of conductor `q ≤ T²` with `χ(-1) = (-1)^j` and
 `J(χ, T) ≤ T ^ (2 δ)`, where `J(χ, T) = ∫_{1/T}^∞ (|θ_χ(u)| + |θ_{μχ}(u)|) du / u`
 (`thetaTailIntegral`) and `θ_c` is the parity-`j` theta series of `c`. Then every zero `s` of
-`L(s, χ)` with `1/2 + 9 δ ≤ re s ≤ 1` satisfies `|Γ_j(s)|² ≤ C T ^ (-2 δ)`, where
+`L(s, χ)` with `1/2 + 9 δ ≤ re s ≤ 2` satisfies `|Γ_j(s)|² ≤ C T ^ (-2 δ)`, where
 `Γ_j(s) = ∫_0^∞ w(z) z ^ s dz / z` (`gaussianMellin`) is the Mellin transform of the parity-`j`
 weight `w`. -/
 theorem three_lines_bound_of_LFunction_eq_zero :
     ∃ C : ℝ, ∀ {δ T : ℝ} {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} {s : ℂ}, 0 < δ →
       χ.IsPrimitive → χ ≠ 1 → χ (-1) = (-1) ^ j.val → 0 < T → q ≤ T ^ 2 →
       thetaTailIntegral j (χ ·) T ≤ T ^ (2 * δ) →
-      χ.LFunction s = 0 → 1 / 2 + 9 * δ ≤ s.re → s.re ≤ 1 →
+      χ.LFunction s = 0 → 1 / 2 + 9 * δ ≤ s.re → s.re ≤ 2 →
       ‖gaussianMellin j s‖ ^ 2 ≤ C * T ^ (-(2 * δ)) := by
   -- Apply the three-lines theorem on `1/2 ≤ re z ≤ 2` to `Ψ = Γ_j L 𝓜 - Γ_j²`, which is `-Γ_j²`
   -- at the zero, `≪ T ^ (4 δ)` on the left line and `≪ 1 / T` on the right line.
@@ -284,17 +284,19 @@ theorem eventually_rpow_lt_thetaTailIntegral (hδ : 0 < δ) (H : ℝ) :
       1 / 2 + 9 * δ ≤ s.re → |s.im| ≤ H → χ.LFunction s = 0 →
       T ^ (2 * δ) < thetaTailIntegral j (χ ·) T := by
   obtain ⟨C, hC⟩ := three_lines_bound_of_LFunction_eq_zero j -- `|Γ_j(s)|² ≤ C T ^ (-2 δ)`
-  -- `|Γ_j|` has a positive lower bound on the rectangle `1/2 ≤ re s ≤ 1`, `|im s| ≤ H`.
+  -- `|Γ_j|` has a positive lower bound on the rectangle `1/2 ≤ re s ≤ 2`, `|im s| ≤ H`.
   obtain ⟨c, hc_pos, hc⟩ :
-      ∃ c > 0, ∀ s ∈ Set.Icc 2⁻¹ 1 ×ℂ Set.Icc (-H) H, c ≤ ‖gaussianMellin j s‖ :=
+      ∃ c > 0, ∀ s ∈ Set.Icc 2⁻¹ 2 ×ℂ Set.Icc (-H) H, c ≤ ‖gaussianMellin j s‖ :=
     exists_pos_le_norm_gaussianMellin (isCompact_Icc.reProdIm isCompact_Icc)
       fun s hs ↦ lt_of_lt_of_le (by norm_num) (mem_reProdIm.1 hs).1.1
   have h_lim : Tendsto (fun T : ℝ ↦ C * T ^ (-(2 * δ))) atTop (nhds 0) := by
     simpa using (tendsto_rpow_neg_atTop (by positivity : 0 < 2 * δ)).const_mul C
   filter_upwards [h_lim.eventually_lt_const (pow_pos hc_pos 2), eventually_gt_atTop 0]
     with T h_small hT q _ χ s hχ hχ_ne h_parity hq h_re h_im h_zero
-  have h_re_le : s.re ≤ 1 :=
-    le_of_not_ge fun hs ↦ χ.LFunction_ne_zero_of_one_le_re (.inl hχ_ne) hs h_zero
+  have h_re_le : s.re ≤ 2 := by
+    by_contra! hs
+    have hs_one : 1 < s.re := by linarith
+    exact (χ.LFunction_eq_LSeries hs_one ▸ LSeries_ne_zero_of_one_lt_re χ hs_one) h_zero
   by_contra! hJ
   refine h_small.not_ge ?_
   calc c ^ 2
@@ -629,21 +631,38 @@ lemma sum_thetaTailIntegral_le (j : Fin 2) {δ : ℝ} (hδ : 0 < δ) :
     sum_add_distrib, add_mul]
   exact add_le_add (hC T hT α hα) (hC T hT _ (norm_mul_moebius_le_one hα))
 
-/-- For a prime `d ≡ 7 mod 8` and `n ≠ 0`, `(2/d) = 1` and reciprocity give `(n/d) = (-d/n°)`, with
-`n°` the odd part of `n`. -/
-lemma legendreSym_eq_jacobiSym_ordCompl {d : ℕ} [Fact d.Prime] (h8 : d % 8 = 7) {n : ℕ}
-    (hn : n ≠ 0) : legendreSym d n = J(-d | ordCompl[2] n) := by
+/-- For a fixed residue class `c` mod `8`, the Legendre symbol at each odd prime in the class
+is the Jacobi symbol `(-d/n°)` times a factor of absolute value at most one depending on `c` and
+`n`. Here `n°` is the odd part of `n`. -/
+lemma legendreSym_eq_jacobiSym_ordCompl (c : ℕ) :
+    ∃ ε : ℕ → ℤ, (∀ n, ‖(ε n : ℂ)‖ ≤ 1) ∧
+      ∀ {d : ℕ} [Fact d.Prime], Odd d → d % 8 = c → ∀ {n : ℕ}, n ≠ 0 →
+        legendreSym d n = ε n * J(-d | ordCompl[2] n) := by
+  -- The two factors account for the power of 2 and for the sign in reciprocity.
+  let ε (n : ℕ) : ℤ := χ₈ c ^ n.factorization 2 * J(-χ₄ c | ordCompl[2] n)
+  refine ⟨ε, fun n ↦ ?_, fun {d} _ hd hc {n} hn ↦ ?_⟩
+  · have hχ : ‖(χ₈ c : ℂ)‖ ≤ 1 := by
+      rcases isQuadratic_χ₈ (c : ZMod 8) with h | h | h <;> simp [h]
+    simp only [ε, Int.cast_mul, Int.cast_pow, norm_mul, norm_pow]
+    calc
+      _ ≤ 1 * ‖(J(-χ₄ c | ordCompl[2] n) : ℂ)‖ :=
+        mul_le_mul_of_nonneg_right (pow_le_one₀ (norm_nonneg _) hχ) (norm_nonneg _)
+      _ ≤ 1 := by simpa using norm_jacobiSym_le_one (-χ₄ c) (ordCompl[2] n)
   obtain ⟨k, m, hm, rfl⟩ := exists_eq_two_pow_mul_odd hn
-  have hd : Odd d := odd_iff.2 (by omega)
-  have h_two : J(2 | d) = 1 := by
-    rw [jacobiSym.at_two hd, χ₈_nat_mod_eight, h8]
-    rfl
-  calc legendreSym d (2 ^ k * m : ℕ)
-    _ = J(m | d) := by simp [to_jacobiSym, mul_left, pow_left, h_two]
-    _ = J(-1 | m) * J(d | m) := by
-      rw [quadratic_reciprocity' hm hd, qrSign, χ₄_nat_three_mod_four (by omega)]
-    _ = J(-d | ordCompl[2] (2 ^ k * m)) := by
-      rw [ordCompl_pow_mul_of_not_dvd k prime_two hm.not_two_dvd_nat, ← mul_left, neg_one_mul]
+  have h_fact : (2 ^ k * m).factorization 2 = k := by
+    rw [Nat.factorization_mul (pow_ne_zero _ (by decide)) (by rintro rfl; simp at hm),
+      Nat.Prime.factorization_pow Nat.prime_two]
+    simp [Nat.factorization_eq_zero_of_not_dvd hm.not_two_dvd_nat]
+  have h₄ : χ₄ d = χ₄ c := by
+    rw [χ₄_nat_mod_four d, χ₄_nat_mod_four c, ← hc]
+    simp [Nat.mod_mod_of_dvd _ (by decide : 4 ∣ 8)]
+  have h₈ : J(2 | d) = χ₈ c := by rw [jacobiSym.at_two hd, χ₈_nat_mod_eight, hc]
+  simp only [ε, h_fact, Nat.mul_div_cancel_left _ (pow_pos Nat.zero_lt_two k)]
+  calc
+    _ = χ₈ c ^ k * J(m | d) := by simp [to_jacobiSym, mul_left, pow_left, h₈]
+    _ = χ₈ c ^ k * (J(χ₄ c | m) * J(d | m)) := by
+      rw [quadratic_reciprocity' hm hd, qrSign, h₄]
+    _ = _ := by rw [mul_assoc, ← mul_left, ← mul_left, neg_mul_neg]
 
 /-- The twist `quadTwist ψ d` of a primitive character `ψ` mod `M` by the Legendre symbol of an odd
 prime `d` that does not divide `M` is primitive. -/
@@ -679,39 +698,63 @@ structure IsPrimeWithTwistZero (ψ : DirichletCharacter ℂ N) (β H : ℝ) (d :
 
 open scoped Classical in
 /-- Let `ψ` be primitive modulo `M`, `δ > 0` and `H` real. Then only `O(T ^ (2 - δ))` primes
-`d ≡ 7 mod 8` with `M d ≤ T²` and prime to `M` have a twist `ψ (·/d)` whose `L`-function has a zero
+`d ≡ c mod 8` for a fixed odd `c` with `M d ≤ T²` and prime to `M` have a twist `ψ (·/d)` whose `L`-function has a zero
 in the box `re s ≥ 1/2 + 9 δ`, `|im s| ≤ H` (`IsPrimeWithTwistZero`): each has
 `thetaTailIntegral > T ^ (2 δ)`, and the sum of these integrals is `≪ T ^ (2 + δ)`. -/
 lemma exists_card_zero_quadTwist_le {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {M : ℕ} [NeZero M]
-    {ψ : DirichletCharacter ℂ M} (hψ : ψ.IsPrimitive) :
+    {ψ : DirichletCharacter ℂ M} (hψ : ψ.IsPrimitive) {c : ℕ} (hc : Odd c) :
     ∃ C : ℝ, ∀ᶠ T : ℝ in atTop,
-      #{d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = 7 ∧ M.Coprime d ∧ M * d ≤ T ^ 2 ∧
+      #{d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = c ∧ M.Coprime d ∧ M * d ≤ T ^ 2 ∧
         IsPrimeWithTwistZero ψ (1 / 2 + 9 * δ) H d} ≤ C * T ^ (2 - δ) := by
-  -- The parity `j` of the twists does not depend on `d`: it is opposite to that of `ψ`.
-  obtain ⟨j, hj⟩ : ∃ j : Fin 2, ψ (-1) = -(-1) ^ j.val := ψ.even_or_odd.elim
-    (fun h ↦ ⟨1, h.trans (by norm_num)⟩) fun h ↦ ⟨0, h.trans (by norm_num)⟩
+  -- The fixed residue determines both the coefficient correction and the parity.
+  obtain ⟨ε, hε, h_rec⟩ := legendreSym_eq_jacobiSym_ordCompl c
+  have hχ₄ : χ₄ c = 1 ∨ χ₄ c = -1 := by
+    rcases odd_mod_four_iff.mp (odd_iff.mp hc) with h | h
+    · exact Or.inl (χ₄_nat_one_mod_four h)
+    · exact Or.inr (χ₄_nat_three_mod_four h)
+  obtain ⟨j, hj⟩ : ∃ j : Fin 2, ψ (-1) * (χ₄ c : ℂ) = (-1) ^ j.val := by
+    have hψ₄ : ψ (-1) = 1 ∨ ψ (-1) = -1 := ψ.even_or_odd
+    rcases hψ₄ with h | h <;> rcases hχ₄ with hc₄ | hc₄
+    · exact ⟨0, by simp [h, hc₄]⟩
+    · exact ⟨1, by simp [h, hc₄]⟩
+    · exact ⟨1, by simp [h, hc₄]⟩
+    · exact ⟨0, by simp [h, hc₄]⟩
+  let α (n : ℕ) : ℂ := ψ n * ε n
+  have hα (n : ℕ) : ‖α n‖ ≤ 1 := by
+    dsimp only [α]
+    rw [norm_mul]
+    calc
+      _ ≤ 1 * ‖(ε n : ℂ)‖ := mul_le_mul_of_nonneg_right (ψ.norm_le_one n) (norm_nonneg _)
+      _ ≤ 1 := by simpa using hε n
   obtain ⟨C, hC⟩ := sum_thetaTailIntegral_le j hδ
   refine ⟨C, ?_⟩
   filter_upwards [eventually_rpow_lt_thetaTailIntegral j hδ H, eventually_gt_atTop 0]
     with T h_lines hT
-  let F (v : ℕ) : ℝ := thetaTailIntegral j (fun n : ℕ ↦ ψ n * J(-v | ordCompl[2] n)) T
-  have h_large (d : ℕ) (h8 : d % 8 = 7) (hM : M.Coprime d) (hd : M * d ≤ T ^ 2)
+  let F (v : ℕ) : ℝ := thetaTailIntegral j (fun n : ℕ ↦ α n * J(-v | ordCompl[2] n)) T
+  have h_large (d : ℕ) (h8 : d % 8 = c) (hM : M.Coprime d) (hd : M * d ≤ T ^ 2)
       (h_twist : IsPrimeWithTwistZero ψ (1 / 2 + 9 * δ) H d) : T ^ (2 * δ) < F d := by
     have : Fact d.Prime := h_twist.prime
     obtain ⟨s, h_re, h_im, h_zero⟩ := h_twist.exists_zero
+    have hd_odd : Odd d := odd_iff.2 (by have := odd_iff.mp hc; omega)
+    have hd_two : d ≠ 2 := by have := odd_iff.mp hd_odd; omega
+    have hd₄ : χ₄ d = χ₄ c := by
+      rw [χ₄_nat_mod_four d, χ₄_nat_mod_four c, ← h8, Nat.mod_mod_of_dvd _ (by decide : 4 ∣ 8)]
     have h_par : quadTwist ψ d (-1) = (-1) ^ j.val := by
-      simpa [hj, legendreSym.at_neg_one (show d ≠ 2 by omega),
-        χ₄_nat_three_mod_four (show d % 4 = 3 by omega)] using quadTwist_apply ψ d (-1)
-    have h_coeff (n : ℕ+) : quadTwist ψ d n = ψ n * J(-d | ordCompl[2] (n : ℕ)) := by
-      simpa [legendreSym_eq_jacobiSym_ordCompl h8 n.ne_zero] using quadTwist_apply ψ d (n : ℕ)
+      have h_eval := quadTwist_apply ψ d (-1)
+      rw [legendreSym.at_neg_one hd_two, hd₄] at h_eval
+      exact (show quadTwist ψ d (-1) = ψ (-1) * (χ₄ c : ℂ) by simpa using h_eval).trans hj
+    have h_coeff (n : ℕ+) : quadTwist ψ d n = α n * J(-d | ordCompl[2] (n : ℕ)) := by
+      have h_eval := quadTwist_apply ψ d (n : ℕ)
+      rw [h_rec hd_odd h8 n.ne_zero, Int.cast_mul] at h_eval
+      simpa [α, mul_assoc] using h_eval
     simpa only [F, thetaTailIntegral, thetaSeries, gaussianTheta, h_coeff] using
-      h_lines (isPrimitive_quadTwist hψ (by omega) hM) (quadTwist_ne_one ψ d (by omega) hM)
+      h_lines (isPrimitive_quadTwist hψ hd_two hM) (quadTwist_ne_one ψ d hd_two hM)
         h_par (mod_cast hd) h_re h_im h_zero
   have hF (v : ℕ) : 0 ≤ F v := setIntegral_nonneg measurableSet_Ioi fun u hu ↦
     div_nonneg (by positivity) ((inv_pos.2 hT).trans hu).le
   -- The number of these primes times `T ^ (2 δ)` is at most `∑ F v`.
   refine le_of_mul_le_mul_right ?_ (rpow_pos_of_pos hT (2 * δ))
-  let S : Finset ℕ := {d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = 7 ∧ M.Coprime d ∧ M * d ≤ T ^ 2 ∧
+  let S : Finset ℕ := {d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = c ∧ M.Coprime d ∧ M * d ≤ T ^ 2 ∧
     IsPrimeWithTwistZero ψ (1 / 2 + 9 * δ) H d}
   calc #S * T ^ (2 * δ)
     _ ≤ ∑ d ∈ S, F d := by
@@ -720,24 +763,23 @@ lemma exists_card_zero_quadTwist_le {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {M : ℕ
         (h_large d h8 hM hd h_twist).le
     _ ≤ ∑ v ∈ Ioc 0 ⌊T ^ 2⌋₊, F v :=
       sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun v _ _ ↦ hF v
-    _ ≤ C * T ^ (2 + δ) := hC T hT _ fun n ↦ ψ.norm_le_one n
+    _ ≤ C * T ^ (2 + δ) := hC T hT α hα
     _ = C * T ^ (2 - δ) * T ^ (2 * δ) := by
       rw [mul_assoc, ← rpow_add hT]
       ring_nf
 
-/-- A prime `d` of the class `a` modulo `N` is bad if some `L(s, ξ (·/d))`, with `ξ` modulo `N`, has
-a zero in the box `re s ≥ β`, `|im s| ≤ H`. -/
-def IsBadPrime (a : ZMod N) (β H : ℝ) (d : ℕ) : Prop :=
+/-- A prime `d` in the class `a` modulo `N` for which some `L(s, ξ (·/d))`, with `ξ`
+modulo `N`, has a zero in the box `re s ≥ β`, `|im s| ≤ H`. -/
+def IsPrimeInClassWithTwistZero (a : ZMod N) (β H : ℝ) (d : ℕ) : Prop :=
   (d : ZMod N) = a ∧ ∃ ξ : DirichletCharacter ℂ N, IsPrimeWithTwistZero ξ β H d
 
 open scoped Classical in
-/-- **Bad primes are rare.** Let `β = 1/2 + 9 δ` with `δ > 0`, and let `a` be a class modulo `N` all
-of whose primes are `≡ 7 mod 8` and prime to `N` (this holds if `8 ∣ N` and `a ≡ 7 mod 8` is prime
-to `N`). The number of primes `d ≤ X` of the class that are bad (`IsBadPrime`: some `L(s, ξ (·/d))`
+/-- **Bad primes are rare.** Let `β = 1/2 + 9 δ` with `δ > 0`, and let `a` be an invertible class modulo
+an even `N`. The number of primes `d ≤ X` of the class that are bad (`IsPrimeInClassWithTwistZero`: some `L(s, ξ (·/d))`
 with `ξ` modulo `N` has a zero with `re s ≥ β`, `|im s| ≤ H`) is `O(X ^ (1 - δ / 2))`. -/
 lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H : ℝ) {a : ZMod N}
-    (h_class : ∀ d : ℕ, d.Prime → (d : ZMod N) = a → d % 8 = 7 ∧ N.Coprime d) :
-    (fun X : ℕ ↦ (#{d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} : ℝ)) =O[atTop]
+    (hN_even : 2 ∣ N) (ha : IsUnit a) :
+    (fun X : ℕ ↦ (#{d ∈ Ioc 0 X | IsPrimeInClassWithTwistZero a (1 / 2 + 9 * δ) H d} : ℝ)) =O[atTop]
       fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2) := by
   -- Take `T² = N X`, pass from each `ξ` to the primitive character that induces it, and sum.
   have hN : (0 : ℝ) < N := Nat.cast_pos.2 (NeZero.pos N)
@@ -746,34 +788,42 @@ lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H :
         NeZero M ∧ ψ.IsPrimitive ∧ changeLevel hMN ψ = ξ :=
     exists_isPrimitive_changeLevel_eq ξ
   choose M hMN ψ hM hψ h_induced using h_exists
-  let S (ξ : DirichletCharacter ℂ N) (T : ℝ) : Finset ℕ :=
-    {d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = 7 ∧ (M ξ).Coprime d ∧ M ξ * d ≤ T ^ 2 ∧
-      IsPrimeWithTwistZero (ψ ξ) (1 / 2 + 9 * δ) H d}
-  have h_card (ξ : DirichletCharacter ℂ N) :
-      ∃ C : ℝ, ∀ᶠ T : ℝ in atTop, #(S ξ T) ≤ C * T ^ (2 - δ) :=
-    exists_card_zero_quadTwist_le hδ H (hψ ξ)
+  -- Use `2i + 1`, with `i : Fin 4`, to index the four odd classes modulo 8.
+  let S (p : DirichletCharacter ℂ N × Fin 4) (T : ℝ) : Finset ℕ :=
+    {d ∈ Ioc 0 ⌊T ^ 2⌋₊ | d % 8 = 2 * p.2.val + 1 ∧ (M p.1).Coprime d ∧
+      M p.1 * d ≤ T ^ 2 ∧ IsPrimeWithTwistZero (ψ p.1) (1 / 2 + 9 * δ) H d}
+  have h_card (p : DirichletCharacter ℂ N × Fin 4) :
+      ∃ C : ℝ, ∀ᶠ T : ℝ in atTop, #(S p T) ≤ C * T ^ (2 - δ) :=
+    exists_card_zero_quadTwist_le hδ H (hψ p.1) (odd_iff.2 (by omega))
   choose C hC using h_card
   have h_tendsto : Tendsto (fun X : ℕ ↦ √(N * X)) atTop atTop :=
     tendsto_sqrt_atTop.comp (tendsto_natCast_atTop_atTop.const_mul_atTop hN)
-  refine .of_bound ((∑ ξ, C ξ) * N ^ (1 - δ / 2)) ?_
-  -- The bounds for all `ξ` hold at `T = √(N X)` once `X` is large.
+  refine .of_bound ((∑ p, C p) * N ^ (1 - δ / 2)) ?_
+  -- The bounds for all `(ξ, c)` hold at `T = √(N X)` once `X` is large.
   filter_upwards [h_tendsto.eventually (eventually_all.2 hC)] with X hX
   set T : ℝ := √(N * X)
   have hT : T ^ 2 = N * X := sq_sqrt (by positivity)
   have h_pow : T ^ (2 - δ) = N ^ (1 - δ / 2) * X ^ (1 - δ / 2) := by
     rw [← mul_rpow hN.le X.cast_nonneg, ← hT, ← rpow_natCast_mul (sqrt_nonneg _), Nat.cast_ofNat,
       mul_one_sub, mul_div_cancel₀ δ two_ne_zero]
-  suffices h_subset : {d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} ⊆ univ.biUnion (S · T) by
+  suffices h_subset : {d ∈ Ioc 0 X | IsPrimeInClassWithTwistZero a (1 / 2 + 9 * δ) H d} ⊆ univ.biUnion (S · T) by
     rw [Real.norm_natCast, norm_of_nonneg (by positivity), mul_assoc, ← h_pow, sum_mul]
-    calc (#{d ∈ Ioc 0 X | IsBadPrime a (1 / 2 + 9 * δ) H d} : ℝ)
-      _ ≤ ∑ ξ, (#(S ξ T) : ℝ) := mod_cast (card_le_card h_subset).trans card_biUnion_le
-      _ ≤ ∑ ξ, C ξ * T ^ (2 - δ) := sum_le_sum fun ξ _ ↦ hX ξ
+    calc (#{d ∈ Ioc 0 X | IsPrimeInClassWithTwistZero a (1 / 2 + 9 * δ) H d} : ℝ)
+      _ ≤ ∑ p, (#(S p T) : ℝ) := mod_cast (card_le_card h_subset).trans card_biUnion_le
+      _ ≤ ∑ p, C p * T ^ (2 - δ) := sum_le_sum fun p _ ↦ hX p
   intro d hd
   obtain ⟨hd_mem, hd_class, ξ, h_twist⟩ := mem_filter.1 hd
-  have hd_prime : Fact d.Prime := h_twist.prime
+  have : Fact d.Prime := h_twist.prime
   obtain ⟨s, h_re, h_im, h_zero⟩ := h_twist.exists_zero
   obtain ⟨hd_pos, hd_le⟩ := mem_Ioc.1 hd_mem
-  obtain ⟨h8, h_coprime⟩ := h_class d hd_prime.out hd_class
+  have h_coprime : N.Coprime d := ((ZMod.isUnit_iff_coprime d N).1 (hd_class.symm ▸ ha)).symm
+  have hd_odd := (h_coprime.of_dvd_left hN_even).odd_of_left
+  have hd_two : d ≠ 2 := by have := odd_iff.mp hd_odd; omega
+  let i : Fin 4 := ⟨(d % 8) / 2, by omega⟩
+  have h8 : d % 8 = 2 * i.val + 1 := by
+    have := odd_iff.mp hd_odd
+    dsimp only [i]
+    omega
   have h_coprime' : (M ξ).Coprime d := h_coprime.of_dvd_left (hMN ξ)
   have h_cond : M ξ * d ≤ N * X := Nat.mul_le_mul (le_of_dvd (NeZero.pos N) (hMN ξ)) hd_le
   -- The `L`-functions of the two twists differ by Euler factors, which do not vanish at `s`.
@@ -782,26 +832,25 @@ lemma zero_density_quadTwist {N : ℕ} [NeZero N] {δ : ℝ} (hδ : 0 < δ) (H :
     conv_lhs => rw [← h_induced ξ]
     simp [quadTwist, ← changeLevel_trans]
   have h_zero' : (quadTwist (ψ ξ) d).LFunction s = 0 := by
-    rw [h_level, LFunction_changeLevel _ _ (.inl (quadTwist_ne_one _ d (by omega) h_coprime'))]
+    rw [h_level, LFunction_changeLevel _ _ (.inl (quadTwist_ne_one _ d hd_two h_coprime'))]
       at h_zero
     exact (mul_eq_zero.1 h_zero).resolve_right (prod_euler_factor_ne_zero _ (by linarith))
   have h_cond' : (M ξ : ℝ) * d ≤ T ^ 2 :=
     (mod_cast h_cond : (M ξ : ℝ) * d ≤ N * X).trans hT.ge
-  refine mem_biUnion.2 ⟨ξ, mem_univ ξ, mem_filter.2 ⟨mem_Ioc.2 ⟨hd_pos, ?_⟩,
+  refine mem_biUnion.2 ⟨(ξ, i), mem_univ _, mem_filter.2 ⟨mem_Ioc.2 ⟨hd_pos, ?_⟩,
     h8, h_coprime', h_cond', ⟨s, h_re, h_im, h_zero'⟩⟩⟩
   rw [hT, ← Nat.cast_mul, floor_natCast]
   exact (Nat.le_mul_of_pos_left d (NeZero.pos _)).trans h_cond
 
-/-- **Choice of the prime.** Let `β > 1/2`, `H` real and `a` an invertible class mod `N` all of
-whose primes are `≡ 7 mod 8` and prime to `N`. For some prime `d` of the class no `L(s, ξ (·/d))`,
-`ξ` mod `N`, vanishes in `β ≤ re s`, `|im s| ≤ H`. Here `quadTwist ξ d` is `ξ (·/d)`, and
+/-- **Choice of the prime.** Let `β > 1/2`, `H` real and `a` an invertible class modulo an even `N`.
+For some prime `d` of the class no `L(s, ξ (·/d))`, `ξ` mod `N`, vanishes in `β ≤ re s`, `|im s| ≤ H`. Here `quadTwist ξ d` is `ξ (·/d)`, and
 `entireL` is `L`, as the twists are not principal.
 
 The bound on bad primes is played against the divergence of `∑ log p / p` over the class
 (Dirichlet), so the prime number theorem for progressions is not needed. -/
 lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}
     (hβ : 1 / 2 < β) (ha : IsUnit a)
-    (h_class : ∀ d : Primes, ((d : ℕ) : ZMod N) = a → (d : ℕ) % 8 = 7 ∧ N.Coprime d) :
+    (hN_even : 2 ∣ N) :
     ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ),
       β ≤ s.re → |s.im| ≤ H → entireL (quadTwist ξ d) s ≠ 0 := by
   classical
@@ -811,19 +860,23 @@ lemma exists_entireL_quadTwist_ne_zero {N : ℕ} [NeZero N] {β : ℝ} (H : ℝ)
     exact ⟨d, hd, fun ξ s h_re ↦ h_ne ξ s (by linarith)⟩
   obtain ⟨δ, rfl⟩ : ∃ δ, β = 1 / 2 + 9 * δ := ⟨(β - 1 / 2) / 9, by ring⟩
   have hδ : 0 < δ := by linarith
+  have h_coprime (d : ℕ) (hd : (d : ZMod N) = a) : N.Coprime d :=
+    ((ZMod.isUnit_iff_coprime d N).1 (hd.symm ▸ ha)).symm
   -- If every prime of the class were bad, only `O(X ^ (1 - δ / 2))` of them would be at most `X`,
   -- so `∑ log d / d` over the class would converge.
   by_contra! h_all
   have h_bad (d : Primes) (hd_class : ((d : ℕ) : ZMod N) = a) :
-      IsBadPrime a (1 / 2 + 9 * δ) H d := by
+      IsPrimeInClassWithTwistZero a (1 / 2 + 9 * δ) H d := by
     obtain ⟨ξ, s, h_re, h_im, h_zero⟩ := h_all d hd_class
-    obtain ⟨h8, h_coprime⟩ := h_class d hd_class
-    rw [entireL, ite_eq_right (quadTwist_ne_one ξ _ (by omega) h_coprime)] at h_zero
+    have hd_cop := h_coprime d hd_class
+    have h_odd := (hd_cop.of_dvd_left hN_even).odd_of_left
+    have hd_two : (d : ℕ) ≠ 2 := by have := odd_iff.mp h_odd; omega
+    rw [entireL, ite_eq_right (quadTwist_ne_one ξ _ hd_two hd_cop)] at h_zero
     exact ⟨hd_class, ξ, ⟨s, h_re, h_im, h_zero⟩⟩
   let f (n : ℕ) : ℂ := if n.Prime ∧ n = a then 1 else 0
   have h_count : (fun X ↦ ∑ n ∈ Icc 1 X, ‖f n‖) =O[atTop] fun X : ℕ ↦ (X : ℝ) ^ (1 - δ / 2) := by
     refine .trans (.of_norm_le fun X ↦ ?_)
-      (zero_density_quadTwist hδ H fun d hd ↦ h_class ⟨d, hd⟩)
+      (zero_density_quadTwist hδ H hN_even ha)
     simp only [f, apply_ite norm, norm_one, norm_zero, sum_boole, Real.norm_natCast, Nat.cast_le]
     -- Every prime of the class is bad, so it is counted by `zero_density_quadTwist`.
     refine card_le_card fun d hd ↦ ?_

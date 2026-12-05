@@ -29,11 +29,11 @@ Suppose y ≠ 0. The peaks of y are not deep in a cusp, and the proof has four s
 1. The integral 𝖥^g of the carrier times a kernel on (S, W̃) times m_u₁ over the real group of S is
    a combination of the 𝖥_i (`ThetaLift.Rows.exists_sum_thetaKernelPeriod_eq_integral_of_pairedDetProd`).
 2. For every combination 𝖥 of the 𝖥_i, the integral of y 𝖥 m_u° over the real group at any point is
-   zero (`New.Data.integral_mul_sum_traceDatumCarrierPeriod_eq_zero`).
+   zero (`ThetaLift.Rows.integral_mul_sum_eq_zero_of_staircase_class_pairing`).
 3. At every peak g, 𝖥^g(g h) is close to 𝖥⁰(h), for one bounded function 𝖥⁰ with 𝖥⁰(1) ≠ 0
    (`New.Data.carrierCoefficientIntegral_spec`).
-4. The mean over a circle of peaks makes 𝖥⁰(1) too small
-   (`DiscreteSeries.norm_apply_one_le_of_forall_isPeak`).
+4. The real test integral and the mean over peaks give vanishing
+   (`DiscreteSeries.eq_zero_of_orthogonal_staircase_class_pairing`).
 
 Steps 1 and 3 do not involve y and come first in this file.
 
@@ -665,8 +665,7 @@ theorem integral_mul_sum_eq_zero_of_staircase_class_pairing
     (h_level : ∀ i, F * period i ∈ rapidOfLevel S N) :
     let u (τ : InfinitePlace E) := staircaseWeight n' s ord (Pi.single (-1) (κ τ)) (-w τ)
     let kernel (x : UnitaryGroups.G E s) (p : StdClasses (principalLevel n' N)) :=
-      modKernelBilin S (stdSpace E n') a b 𝔪 x (1, p.out)
-        (Pi.single (inclMatrix 𝔪.ResidueRing e) 1) ∘ₗ letterPoly s ord (-1) κ
+      negativeColumnInclusionKernel S a b 𝔪 e ord κ x p.out
     (∀ τ, IsKDominant s o (u τ)) →
     MeasureTheory.Integrable (holMinorsPi s u) →
     (∀ i ζ, ∫ x, F x * period i x * kernelClassPairing kernel ζ x ∂S.quotMeasure = 0) →
@@ -796,6 +795,63 @@ theorem eq_zero_of_orthogonal_peak_approximations
     calc (4 * b ^ d + 1) * 2 < (b ^ d) ^ 2 := by nlinarith
       _ ≤ (b ^ d) ^ 19 := pow_le_pow_right₀ (by linarith) (by norm_num)
   nlinarith [norm_pos_iff.2 hK₀_ne]
+
+open Finset Fintype Fock in
+/-- Orthogonality `∫ g, F g * period i g * kernelClassPairing kernel ζ g = 0`
+forces `F = 0` when combinations of the periods approximate the same nonzero test
+function at points with sufficiently large first minimum. The real-place test
+integral uses the staircase weight of the second factor. -/
+theorem eq_zero_of_orthogonal_staircase_class_pairing
+    {E n n' I : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype n] [DecidableEq n] [Nonempty n] [Fintype n'] [DecidableEq n'] [Fintype I]
+    {s : n → ℤˣ} {o : n → ℤ} {ord : n → ℕ} {l : n → ℤ}
+    {u : InfinitePlace E → n → ℤ} (S : Space E n s) {a : 𝓞 E} {b A' : ℝ} {t : ℕ}
+    (h_scale : (2000 * ((t : ℝ) + (2 * (5 * b) + t) + 1) ^ 6 : ℝ) ≤ b ^ 7)
+    (hb : (2 : ℝ) ^ 25 ≤ b) (ht : 14 ≤ t) (h_rank : card n ≤ t)
+    (ho : IsPosFirstOrder s o)
+    (hl : ∀ i j, s i = s j → o i < o j → l i < l j) (hl_inj : l.Injective)
+    (ho_count : ∀ i, ord i = #{j : n | s j = s i ∧ s i * l i < s i * l j})
+    (hu_dom : ∀ τ, IsKDominant s o (u τ))
+    (hu_gap : ∀ τ, HasHolGap s (u τ) (holomorphicKernelGap (Core.numInfPlaces E) t))
+    (hu_le : ∀ τ i, |(u τ i : ℝ)| ≤ 5 * b)
+    (hA' : 1 ≤ A') (ha : star a = -a)
+    (ha_im : ∀ τ : InfinitePlace E, (Φ τ a.val).im ∈ Set.Ioc 0 A')
+    {κ : InfinitePlace E → ℕ → ℕ}
+    (hκ : ∀ τ i, card {j : n // s j = -1} < i → κ τ i = 0)
+    (𝔪 : Modulus E) {N : 𝓞 E} [Fact (N ≠ 0)]
+    (hN : 𝔪.ideal = Ideal.span {N}) (h𝔪 : Nonempty 𝔪.places)
+    {α β : AutChar E} {w : InfinitePlace E → ℤ}
+    (hα : α.HasWeight (fun _ ↦ Exchange.negCount s) 1) (hβ : β.HasWeight w 1)
+    (h_rank_kernel : 2 * card n < card n') (z : n ↪ n')
+    (F : UnitaryGroups.G E s → ℂ) (period : I → UnitaryGroups.G E s → ℂ)
+    (hF : star F ∈ rapidOfLevel S a) (hF_hol : IsAdelicHol o u (star F))
+    (h_level : ∀ i, F * period i ∈ rapidOfLevel S N)
+    {K₀ : GInf E s → ℂ} {C : ℝ} (hK₀_ne : K₀ 1 ≠ 0)
+    (hK₀_le : ∀ h : GInf E s, ‖K₀ h‖ ≤ C) :
+    let u' (τ : InfinitePlace E) := staircaseWeight n' s ord (Pi.single (-1) (κ τ)) (-w τ)
+    let kernel (g : UnitaryGroups.G E s) (p : StdClasses (principalLevel n' N)) :=
+      ThetaLift.Rows.negativeColumnInclusionKernel S α β 𝔪 z ord κ g p.out
+    let d := kernelSeparationExponent (Core.numInfPlaces E) t
+    (∀ τ, IsKDominant s o (u' τ)) →
+    (∀ τ, HasHolGap s (u' τ) (holomorphicKernelGap (Core.numInfPlaces E) t)) →
+    (∀ i x, IsHolOfWeight s o (u - u') (fun h : GInf E s ↦ period i (x * (h, 1)))) →
+    (∀ i ζ, ∫ g, F g * period i g * kernelClassPairing kernel ζ g ∂S.quotMeasure = 0) →
+    (∀ x : UnitaryGroups.G E s, (√(5 * b * A'))⁻¹ ≤ (S.move x).firstMinimum →
+      ∃ c : I → ℂ, ∀ h : GInf E s, ‖(∑ i, c i * period i (x * (h, 1))) - K₀ h‖ ≤
+        (2 * (b ^ (19 * d))⁻¹ * ‖K₀ 1‖) * maxOpNorm h ^ (6 * d)) →
+    F = 0 := by
+  intro u' kernel d hu'_dom hu'_gap h_hol_period h_orth h_approx
+  suffices h_star : star F = 0 from star_eq_zero.1 h_star
+  refine eq_zero_of_orthogonal_peak_approximations S h_scale hb ht h_rank ho
+    hu_dom hu'_dom hu_gap hu'_gap hu_le hA' ha ha_im hF hF_hol hK₀_ne hK₀_le ?_
+  intro x hx
+  obtain ⟨c, hc⟩ := h_approx x hx
+  refine ⟨fun h ↦ ∑ i, c i * period i (x * (h, 1)),
+    .sum _ fun i ↦ h_hol_period i x, hc, ?_⟩
+  simpa only [Pi.star_apply, star_star] using
+    ThetaLift.Rows.integral_mul_sum_eq_zero_of_staircase_class_pairing ho hl hl_inj ho_count hκ
+      S 𝔪 hN h𝔪 hα hβ h_rank_kernel z F period h_level hu'_dom
+      (integrable_holMinorsPi (t := t) h_rank ho hu'_dom hu'_gap) h_orth c x
 
 /-- Integrating a bounded matrix coefficient at a peak gives a bounded nonzero test
 function if the coefficient at the identity has the holomorphic reproduction formula.
@@ -1294,11 +1350,8 @@ polynomial is written in the negative letters of `W_j`. -/
 noncomputable def secondFactorThetaKernel (g : UnitaryGroups.G D.E (D.signsW j))
     (c : (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM)) :
     (WeylIndexFamily (fun _ ↦ (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)) (untwistedDescentPair j).colsMinus → ℂ) →ₗ[ℂ] ℂ :=
-  modKernelBilin (rowSpace) (stdSpace D.E (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r))
-    (untwistedDescentPair j).charW (upsilonU1 ^ (D.m / 2 - j : ℤ)) (untwistedSquareModulus)
-    g (1, c.out) (Pi.single (inclMatrix (untwistedSquareModulus).ResidueRing .inl) 1) ∘ₗ
-      letterPoly (D.signsW j) (untwistedDescentPair j).numbering (-1)
-        (untwistedDescentPair j).colsMinus
+  (untwistedDescentPair j).secondFactorKernel (upsilonU1 ^ (D.m / 2 - j : ℤ))
+    .inl g c.out
 
 /-- Evaluate the kernel of a second-factor class using the polynomial of the given vector. -/
 lemma secondFactorThetaKernel_apply (g : UnitaryGroups.G D.E (D.signsW j)) (c : (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM))
@@ -1359,8 +1412,23 @@ theorem carrierCoefficientIntegral_spec (bases : (Exchange.ShortRowBases D.m D.p
     fun w ↦ (h_weights w).1
   have u₁_gap : ∀ w, HasHolGap (1 ⊕ᵥ -1) (flatWeight w) (holomorphicKernelGap D.f D.t) :=
     fun w ↦ (h_weights w).2.1
+  let κ (w : D.Φ) : ℕ :=
+    card (Exchange.DetIndex
+      (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap) +
+      card (FirstFactorIndex D.RowIndex D.m j) + D.m
+  have h_κ_le (w : D.Φ) : (2 * κ w : ℕ) ≤ 5 * D.b := by
+    have h_weight : κ w ≤ D.liftWeight j w := by
+      refine Exchange.card_detIndex_add_firstFactorIndex_add_le_liftWeightAt D.RowIndex
+        (weight := D.weight w) D.k_pos j.property.1 j.2.2 D.k_even D.k_add_t_add_one_le_halfGap ?_
+      rw [D.card_rowIndex, D.t_eq_five_mul_r]
+      have := D.hundred_mul_m_le_k
+      have := D.k_le_r
+      have := D.k_pos
+      omega
+    grw [h_weight]
+    grind [liftWeight_le_two_mul_b]
   have u₃_le (w : D.Φ) (i : CarrierIndex D.m) : |(antiWeight w i : ℝ)| ≤ 5 * D.b :=
-    ((h_weights w).2.2.2.2 i).trans (two_mul_card_detIndex_add_le j w)
+    ((h_weights w).2.2.2.2 i).trans (h_κ_le w)
   obtain ⟨⟨h_neg_inj, h_pos_inj⟩, h_neg_rows, h_pos_rows⟩ := paddedRowsSpec
   have h_flat : flatWeight =
       fun _ ↦ (-D.reducedHalfGap ⊕ᵥ card (FlatIndex D.m) : CarrierIndex D.m → ℤ) := by
@@ -1377,7 +1445,6 @@ theorem carrierCoefficientIntegral_spec (bases : (Exchange.ShortRowBases D.m D.p
   have h_neg : Exchange.negCount ((padSigns D.m j (D.signsW j))) = D.m := by
     simp [padSigns_eq_sum, h_neg_before, j.2.2]
   let ν (w : D.Φ) : ℕ := ∑ k : Fin (D.posRank j), (untwistedDescentPair j).colsPlus w k
-  let κ (w : D.Φ) : ℕ := card (Exchange.DetIndex (fun h : Fin (D.posRank j) ↦ (untwistedDescentPair j).colsPlus w h) D.reducedHalfGap) + card (FirstFactorIndex D.RowIndex D.m j) + D.m
   -- Entry by entry, `holWeight` is the weight `(-ν; rank W̃ - m) + μ₁⁺` and
   -- `antiWeight` is the weight `(0; κ + m)`.
   have holomorphicWeight_eq : holWeight = fun (w : D.Φ) (i : (CarrierIndex D.m)) ↦
@@ -1398,7 +1465,7 @@ theorem carrierCoefficientIntegral_spec (bases : (Exchange.ShortRowBases D.m D.p
       simpa using D.le_of_hasLogBound
     exact (Exchange.sum_paddedMinorDegreeAt_le (m := D.m) (extra := D.reducedHalfGap)
       (fun w (h : Fin (D.posRank j)) ↦ (untwistedDescentPair j).colsPlus w h)
-      (card (FirstFactorIndex D.RowIndex D.m j)) (two_mul_card_detIndex_add_le j)).trans h_scale
+      (card (FirstFactorIndex D.RowIndex D.m j)) h_κ_le).trans h_scale
   have h_result := DiscreteSeries.coefficientIntegral_spec_of_paddedMinorProd
     (d := D.reducedHalfGap) (m := D.m) (t := D.t) (b := D.b)
     (u := antiWeight) (u₂ := holWeight) ho S (paddedSpace j)
@@ -1460,49 +1527,6 @@ local notation "rowSpace" => signedSpace D.E (D.signsW j)
 local notation "untwistedSquareModulus" =>
   AutomorphicForm.LevelPlaces.levelModulus (D.levelPlaces ClassField.TameChar.one) 2 false
 
--- Keeps definitional checks from unfolding the finite sums.
-/-- Let `1 ≤ j ≤ m`, let `F` be a good form on `W_j = D.spaceW j`, and write `F_i = traceDatumCarrierPeriod j i`
-for the functions on the adelic group of `W_j` attached to the choices `i`. Let `V°` be the definite
-space with index set `Exchange.SecondFactorIndex`. A form `ζ` on `V°` assigns to each class at level `ϖ²` a
-vector of the Weyl module of the diagrams with column counts `colsMinus`, in the basis
-`WeylIndexFamily`, and `kernelClassPairing (secondFactorThetaKernel j) ζ g` pairs it with the theta kernel of `(W_j, V°)` at
-`g`. Assume that the integrals of `F F_i` against these pairings, over the adelic group modulo its
-rational points (`quotMeasure`), vanish for all `i` and `ζ`, and that the quotient of minors
-`m_u° = holMinorsPi _ u°` is integrable, where `u° = kernelWeight j` is the weight of that kernel on
-`W_j`. Then the integral of `F(g h) (∑ c_i F_i(g h)) m_u°(h)` over the real points `h` is zero for
-every adelic `g`.
-Formerly `integral_mul_sum_choiceFn_eq_zero`. -/
-lemma integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases : (Exchange.ShortRowBases D.m D.piM)) (F : D.GoodForm (rowSpace))
-    (h_orth : ∀ (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (untwistedSquareModulus))) (ζ : (Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM) →
-        WeylIndexFamily (fun _ : D.Φ ↦ (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r)) (untwistedDescentPair j).colsMinus → ℂ),
-      ∫ g : UnitaryGroups.G D.E (D.signsW j), (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) g * traceDatumCarrierPeriod (bases := bases) j i g *
-        kernelClassPairing (secondFactorThetaKernel j) ζ g ∂(rowSpace).quotMeasure = 0)
-    (h_int : MeasureTheory.Integrable (holMinorsPi (D.signsW j) (kernelWeight j)))
-    (c : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (untwistedSquareModulus)) → ℂ) (g : UnitaryGroups.G D.E (D.signsW j)) :
-    ∫ h : GInf D.E (D.signsW j), (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) (g * (h, 1)) *
-      (∑ i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (untwistedSquareModulus)), c i * traceDatumCarrierPeriod (bases := bases) j i (g * (h, 1))) *
-      holMinorsPi (D.signsW j) (kernelWeight j) h = 0 := by
-  classical
-  have fit : (D.descentPair .one j).FitsParams
-      (fun τ ↦ paramWAt (Equiv.trans (rowBasisNumber (D.n 0) D.m) (finCongr D.card_rowIndex))
-        (targetParameterAt D.k (D.weight τ) D.halfGap)) :=
-    D.fitsParams_descentPair .one j
-  have prod_level (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (untwistedSquareModulus))) :
-      F.1.1.1 * traceDatumCarrierPeriod (bases := bases) j i ∈ rapidOfLevel (rowSpace) (D.piM ^ 2) :=
-    mul_traceDatumCarrierPeriod_mem_rapidOfLevel (bases := bases) F i
-  have rank_lt : 2 * card D.RowIndex < card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) := by
-    rw [D.card_rowIndex, card_sum, D.card_rowIndex, Fintype.card_fin, D.t_eq_five_mul_r]
-    grind [(D.nat_lt_of_hasLogBound : 100 * D.m + 9 < D.k), D.r_add_one]
-  exact ThetaLift.Rows.integral_mul_sum_eq_zero_of_staircase_class_pairing
-    isPosFirstOrder_orderW (paramW_lt_of_orderW_lt 1)
-    (fit.paramsCorrespond 1).hasGap_left.injective (fit.numbering_eq 1) fit.colsMinus_eq_zero
-    (rowSpace) untwistedSquareModulus (D.ideal_untwistedModulus_eq_span (c := 2))
-    ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 2 false)
-    (hasWeight_upsilonU1_pow (Exchange.negCount (D.signsW j)))
-    (hasWeight_upsilonU1_zpow (D.m / 2 - j)) rank_lt .inl
-    F.1.1.1 (traceDatumCarrierPeriod (bases := bases) j) prod_level
-    (isKDominant_kernelWeight j) h_int h_orth c g
-
 /-- Products span. If `∫ F(g) F_i(g) kernelClassPairing (secondFactorThetaKernel j) ζ g dg = 0` for every choice `i` and
 form `ζ` on `V°`, then `F = 0`.
 Here `F` is a good form on `W_j = D.spaceW j`, of principal level at the chosen places and in
@@ -1538,8 +1562,8 @@ theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : 
   let F₀ := carrierCoefficientIntegral j g₁
   obtain ⟨F₀_ne, F₀_le, near⟩ :=
     carrierCoefficientIntegral_spec j bases ho φ_level φ_hol g₁_peak g₁_min
-  suffices h_star : star (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) = 0 from
-    Subtype.ext (Subtype.ext (Subtype.ext (star_eq_zero.1 h_star)))
+  suffices h_zero : (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) = 0 from
+    Subtype.ext (Subtype.ext (Subtype.ext h_zero))
   -- `conj F` has level `M √(-d)`, so its peaks are not deep in a cusp.
   have F_level : star (F : UnitaryGroups.G D.E (D.signsW j) → ℂ) ∈
       rapidOfLevel (rowSpace) (D.M * sqrtNegDInE P D.towerExp) :=
@@ -1557,21 +1581,27 @@ theorem eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases : 
         omega))
       (.inr ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 1 true))
       F.val
-  refine DiscreteSeries.eq_zero_of_orthogonal_peak_approximations
+  have fit := D.fitsParams_descentPair .one j
+  have h_rank_kernel : 2 * card D.RowIndex <
+      card (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) := by
+    rw [D.card_rowIndex, card_sum, D.card_rowIndex, Fintype.card_fin, D.t_eq_five_mul_r]
+    grind [(D.nat_lt_of_hasLogBound : 100 * D.m + 9 < D.k), D.r_add_one]
+  exact DiscreteSeries.eq_zero_of_orthogonal_staircase_class_pairing
     (rowSpace) (b := D.b) (t := D.t) (A' := D.b ^ 23)
     D.le_of_hasLogBound D.le_of_hasLogBound D.nat_le_of_hasLogBound h_rank
-    isPosFirstOrder_orderW (isKDominant_conjHolomorphicWeight j) (isKDominant_kernelWeight j)
-    (hasHolGap_conjHolomorphicWeight j) (hasHolGap_kernelWeight j) (abs_conjHolomorphicWeight_le j)
-    D.le_of_hasLogBound (by simp [star_sqrtNegDInE])
-    (by simpa [NeZero.pos] using D.le_of_hasLogBound)
-    F_level F_hol F₀_ne F₀_le ?_
-  intro x hx
-  obtain ⟨c, close⟩ := near x hx
-  refine ⟨fun h ↦ ∑ i, c i * traceDatumCarrierPeriod (bases := bases) j i (x * (h, 1)),
-    .sum _ fun i ↦ isAdelicHol_traceDatumCarrierPeriod (bases := bases) i x, close, ?_⟩
-  simpa only [Pi.star_apply, star_star] using integral_mul_sum_traceDatumCarrierPeriod_eq_zero (bases := bases) F h_orth
-    (DiscreteSeries.integrable_holMinorsPi (t := D.t) h_rank isPosFirstOrder_orderW (isKDominant_kernelWeight j)
-      (hasHolGap_kernelWeight j)) c x
+    isPosFirstOrder_orderW (paramW_lt_of_orderW_lt 1)
+    (fit.paramsCorrespond 1).hasGap_left.injective (fit.numbering_eq 1)
+    (isKDominant_conjHolomorphicWeight j) (hasHolGap_conjHolomorphicWeight j)
+    (abs_conjHolomorphicWeight_le j) D.le_of_hasLogBound (by simp [star_sqrtNegDInE])
+    (by simpa [NeZero.pos] using D.le_of_hasLogBound) fit.colsMinus_eq_zero
+    untwistedSquareModulus (D.ideal_untwistedModulus_eq_span (c := 2))
+    ((D.levelPlaces ClassField.TameChar.one).nonempty_levelModulus_places 2 false)
+    (hasWeight_upsilonU1_pow (Exchange.negCount (D.signsW j)))
+    (hasWeight_upsilonU1_zpow (D.m / 2 - j)) h_rank_kernel .inl
+    F.1.1.1 (traceDatumCarrierPeriod (bases := bases) j) F_level F_hol
+    (mul_traceDatumCarrierPeriod_mem_rapidOfLevel (bases := bases) F) F₀_ne F₀_le
+    (isKDominant_kernelWeight j) (hasHolGap_kernelWeight j)
+    (isAdelicHol_traceDatumCarrierPeriod (bases := bases)) h_orth near
 
 end
 

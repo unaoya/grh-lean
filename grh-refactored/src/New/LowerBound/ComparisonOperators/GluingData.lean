@@ -28,18 +28,29 @@ namespace AutomorphicForm
 
 open Fintype NumberField Subgroup
 
-/-- It suffices for the level to reduce to `1` on a family containing a
-subfamily of `Core.numInfPlaces E` distinct places of the same residue
-cardinality. The square rank bound then makes all class stabilisers trivial. -/
+/-- `IsCommonResidueCardSubfamily w f q` means that `w ∘ f` selects
+`Core.numInfPlaces E` distinct places from `w`, each of residue cardinality `q`. -/
+structure IsCommonResidueCardSubfamily
+    {E I J : Type} [Field E] [CMType E] [Fintype I]
+    (w : J → FinPlace E) (f : I → J) (q : ℕ) : Prop where
+  /-- The places in the subfamily are distinct. -/
+  injective : (w ∘ f).Injective
+  /-- The subfamily has as many places as there are infinite places of `E`. -/
+  card_eq : card I = Core.numInfPlaces E
+  /-- All residue fields in the subfamily have cardinality `q`. -/
+  residueCard_eq : ∀ i, (w (f i)).q = q
+
+/-- `classAut stdRatPoints K g = ⊥` when `K` reduces to the identity at the
+places in a common-residue-cardinality subfamily and `(2 * card n) ^ 2 < q`. -/
 lemma classAut_eq_bot_of_sq_lt_residueCard_on_subfamily
     {E n I J : Type} [Field E] [CMType E] [Nontrivial (NumberField.InfinitePlace E)]
     [Fintype n] [DecidableEq n] [Fintype I]
-    {w : J → FinPlace E} (f : I → J) (hw : (w ∘ f).Injective)
-    (h_card : card I = Core.numInfPlaces E) {q : ℕ}
-    (h_q : ∀ i, (w (f i)).q = q) (h_size : (2 * card n) ^ 2 < q)
+    {w : J → FinPlace E} {f : I → J} {q : ℕ}
+    (h_family : IsCommonResidueCardSubfamily w f q) (h_size : (2 * card n) ^ 2 < q)
     {K : Subgroup (Gf E n)} (hK : K ≤ levelOf w ⊥) (g : Gf E n) :
     classAut stdRatPoints K g = ⊥ := by
-  refine classAut_eq_bot_of_sq_lt_common_residueCard hw h_card h_q h_size ?_ g
+  refine classAut_eq_bot_of_sq_lt_common_residueCard
+    h_family.injective h_family.card_eq h_family.residueCard_eq h_size ?_ g
   intro k hk
   obtain ⟨hk_int, hk_red⟩ := mem_levelOf.1 (hK hk)
   exact mem_levelOf.2 ⟨hk_int, mem_bot.2 (funext fun i ↦ congrFun (mem_bot.1 hk_red) (f i))⟩

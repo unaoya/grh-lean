@@ -18,6 +18,15 @@ public import New.NumberTheory.Levels.LevelM.ChosenPlaceIdeal
 # The ramified subspace of source forms
 
 The central scalar actions at the primes of the level define the ramifying operator. The complementary cyclic averages give an idempotent projection onto the ramified subspace.
+
+| Notation | Meaning |
+|---|---|
+| `a` | Generator of the last-row congruence ideal |
+| `N` | Rational prime below the places of this congruence |
+| `w` | Place dividing `a` |
+| `x` | Local unit at `w` |
+| `J` | Ambient level for the last-row congruence |
+| `K` | Level used in the relative index |
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule ThetaFunction ThetaLift UnitaryGroups Weil
@@ -105,6 +114,26 @@ lemma scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
   exact (scalarFin_pow_mem_lastRowCongruenceLevel_iff h_split h_val w hJ _ hz
     (New.Data.divStar_locIdele_mem_Ô_and_eq_one w.val x).2 i).trans
     (New.Data.valuation_divStar_locIdele_pow_sub_one_lt_one_iff w.val x h_star i)
+
+/-- `orderOf x̄ ≤ (lastRowCongruenceLevel J a).relIndex K` when `K` contains
+the scalar of the local norm-one idele associated to `x`, and the relative index is finite.
+Here `x̄` is the image of `x` in the residue-field unit group. -/
+lemma orderOf_residueUnit_le_relIndex_lastRowCongruenceLevel
+    {E I : Type} [Field E] [CMType E] [Fintype I] [DecidableEq I]
+    {a : 𝓞 E} {ha : a ≠ 0} {N : ℕ}
+    (h_split : IsSplitLevel (placesDividingLevelGenerator a ha) N)
+    (h_val : ∀ u : FinPlace E, a ∈ u.asIdeal → u.intValuation a = WithZero.exp (-1))
+    (w : placesDividingLevelGenerator a ha) {J K : Subgroup (Gf E (I ⊕ Unit))}
+    (hJ : J ≤ stdLevel E (I ⊕ Unit)) (x : (LocInt w.val).unitGroup)
+    (h_mem_J : scalarFin (I ⊕ Unit) (divStar (locIdele w.val x)) ∈ J)
+    (h_mem_K : scalarFin (I ⊕ Unit) (divStar (locIdele w.val x)) ∈ K)
+    (h_index : (lastRowCongruenceLevel J a).relIndex K ≠ 0) :
+    orderOf ((LocInt w.val).unitGroupToResidueFieldUnits x) ≤
+      (lastRowCongruenceLevel J a).relIndex K := by
+  obtain ⟨i, hi_pos, hi_le, hi_mem, -⟩ := Subgroup.exists_pow_mem_of_relIndex_ne_zero h_index h_mem_K
+  exact (Nat.le_of_dvd hi_pos
+    ((scalarFin_divStar_locIdele_pow_mem_lastRowCongruenceLevel_iff
+      h_split h_val w hJ x h_mem_J i).1 hi_mem)).trans hi_le
 
 /-- The residue-field unit group determines a power that acts trivially on
 the forms fixed by the last-row congruence level. -/
@@ -241,6 +270,52 @@ lemma scalarFin_divStar_locIdele_mem_maxCompactAt
   obtain ⟨h_int, h_supp⟩ := New.Data.divStar_locIdele_mem_Ô_and_eq_one w x
   exact scalarFin_mem_maxCompactAt_of_integral_of_eq_one_off_pair w h_int h_supp
 
+open scoped Classical in
+/-- At a divisor of a generator of split prime norm, the least natural residue
+of full multiplicative order is a nonzero representative below that prime. -/
+lemma find_natCast_orderOf_eq_natCard_units_at_splitDivisor
+    {P : CyclotomicTower.Parameters} {s N : ℕ} [hN : Fact N.Prime]
+    {a : NumberField.RingOfIntegers (P.E s)} {w : FinPlace (P.E s)}
+    (h_mod : N ≡ 1 [MOD P.q₁ s * P.d]) (h_norm : a * star a = N)
+    (hw : a ∈ w.asIdeal) :
+    letI : Fintype (ResField w) := Fintype.ofFinite _
+    let h_card : Fintype.card (ResField w) = N := by
+      rw [Fintype.card_eq_nat_card, card_ResField, P.q_eq_of_modEq_one h_mod]
+      simpa only [h_norm] using w.asIdeal.mul_mem_right (star a) hw
+    let z := Nat.find (New.Data.exists_natCast_orderOf_eq_natCard_units hN.out h_card)
+    z < N ∧ (z : ResField w) ≠ 0 ∧ orderOf (z : ResField w) = Nat.card (ResField w)ˣ := by
+  intro h_card z
+  let : Fintype (ResField w) := Fintype.ofFinite _
+  exact Nat.find_spec (New.Data.exists_natCast_orderOf_eq_natCard_units hN.out h_card)
+
+/-- Integral points supported over a split prime larger than both primes in the
+norm of the chosen generator reduce to the identity at its divisors. -/
+lemma inf_supportedOn_le_levelOf_twoPrimeDivisors
+    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+    {a : 𝓞 (P.E s)} {N : ℕ} [Fact N.Prime]
+    (p : Fin 2 → ℕ) [∀ i, Fact (p i).Prime]
+    (h_mod : N ≡ 1 [MOD P.q₁ s * P.d])
+    (h_split : ∀ i, p i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_lt : ∀ i, p i < N)
+    (h_norm : a * star a = (p 0 * p 1 : ℕ))
+    {S : Set (FinPlace (P.E s))}
+    (h_above : ∀ w ∈ S, (N : 𝓞 (P.E s)) ∈ w.asIdeal) :
+    stdLevel (P.E s) n ⊓ Gf.supportedOn n S ≤
+      levelOf (n := n) (FinPlace.ofAbovePrimeDividing a p) ⊥ := by
+  have h_support (u : FinPlace (P.E s)) (hu : a ∈ u.asIdeal) :
+      ∃ i, (p i : 𝓞 (P.E s)) ∈ u.asIdeal := by
+    have h_mem : u ∈ Set.range (FinPlace.ofAbovePrimeDividing a p) := by
+      rw [FinPlace.range_ofAbovePrimeDividing h_norm]
+      exact hu
+    obtain ⟨⟨i, v, _, hv⟩, rfl⟩ := h_mem
+    exact ⟨i, hv⟩
+  have h_free (w : FinPlace (P.E s)) (hw : w ∈ S) : a ∉ w.asIdeal ∧ a ∉ (star w).asIdeal :=
+    CyclotomicTower.Parameters.not_mem_and_star_not_mem_of_mem_splitPrime
+      (S := {u | a ∈ u.asIdeal}) p h_mod h_split h_lt h_support (h_above w hw)
+  exact (inf_supportedOn_le_principalLevel h_free).trans
+    (principalLevel_le_levelOf_of_dvd (w := FinPlace.ofAbovePrimeDividing a p)
+      (fun ⟨_, _, h, _⟩ ↦ h) dvd_rfl)
+
 end AutomorphicForm
 
 /-! ## Standard data -/
@@ -262,14 +337,9 @@ lies in the principal congruence subgroup `D.chosenLevel`. -/
 lemma inf_supportedOn_le_chosenLevel {P : Parameters} (D : Data P) {j : ℕ}
     {S : Set (FinPlace D.E)} (hS : ∀ w ∈ S, ↑D.N ∈ w.asIdeal) :
     stdLevel D.E (D.X j) ⊓ Gf.supportedOn (D.X j) S ≤ D.chosenLevel :=
-  (inf_supportedOn_le_principalLevel fun w hw ↦
-    (FinPlace.not_mem_and_star_not_mem_of_q_eq (S := {u | D.IsChosen u})
-      (P.q_eq_of_modEq_one (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) (hS w hw)) (fun u hu ↦ by
-        obtain ⟨i, -, hi⟩ := D.isChosen_iff.1 hu
-        rw [D.q_eq_levelPrime hi]
-        exact D.nat_lt_of_hasLogBound))).trans
-    (principalLevel_le_levelOf_of_dvd (w := (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime))
-      (fun ⟨_, _, hw, _⟩ ↦ hw) dvd_rfl)
+  AutomorphicForm.inf_supportedOn_le_levelOf_twoPrimeDivisors D.levelPrime
+    (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+    D.levelPrime_modEq_one (fun _ ↦ D.nat_lt_of_hasLogBound) D.piM_mul_star hS
 
 /-- The scalings at a prime `w` dividing `π = D.piN`: the integral ideles of norm one that are `1`
 off `w` and its conjugate. -/
@@ -290,10 +360,9 @@ unit group. -/
 lemma scalingResidue_spec {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.scalingResidue w < D.N ∧ (D.scalingResidue w : ResField w.val) ≠ 0 ∧
       orderOf (D.scalingResidue w : ResField w.val) = Nat.card (ResField w.val)ˣ := by
-  let _ : Fintype (ResField w.val) := Fintype.ofFinite _
-  have h_card : Fintype.card (ResField w.val) = D.N := by
-    rw [Fintype.card_eq_nat_card, card_ResField, (isSplitLevel_placesDividingLevelGenerator (P := P) (s := D.towerExp) (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star).q_eq w w.property]
-  exact Nat.find_spec (exists_natCast_orderOf_eq_natCard_units D.N_prime h_card)
+  exact AutomorphicForm.find_natCast_orderOf_eq_natCard_units_at_splitDivisor
+    (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
+    D.piN_mul_star (mem_placesDividingLevelGenerator.1 w.property)
 
 /-- The norm-one idele from the local unit given by the least residue of full order at `w`.
 Its values off `w` and its conjugate are one. -/
@@ -443,11 +512,20 @@ lemma N_sub_one_le_relIndex_levelX {P : Parameters} (D : Data P) (w : D.piNPlace
     {K : Subgroup (Gf D.E (D.X 0))} [hK : IsLevel K]
     (h_mem : scalarFin (D.X 0) (D.scalingGenerator w) ∈ K) :
     D.N - 1 ≤ (D.levelX 0).relIndex K := by
-  -- Some power `z_w ^ i` with `0 < i ≤ index` lies in `levelX 0`, and then `N - 1 ∣ i`.
-  obtain ⟨i, hi_pos, hi_le, hi_mem, -⟩ := exists_pow_mem_of_relIndex_ne_zero
-    (hK.isCompact.relIndex_ne_zero D.isLevel_levelX.isOpen) h_mem
-  exact (Nat.le_of_dvd hi_pos
-    ((D.scalarFin_scalingGenerator_pow_mem_levelX_iff w i).1 hi_mem)).trans hi_le
+  have h_mod := Parameters.modEq_one_of_q₂_sq
+    (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq
+  have h_split := isSplitLevel_placesDividingLevelGenerator h_mod D.piN_mul_star
+  have h_order := (D.scalingResidue_spec w).2.2
+  rw [Nat.card_units, card_ResField, h_split.q_eq w w.property] at h_order
+  have h := AutomorphicForm.orderOf_residueUnit_le_relIndex_lastRowCongruenceLevel
+    (I := D.InitIndex 0) (J := D.chosenLevel) (K := K) h_split
+    (fun _ hu ↦ Parameters.intValuation_eq_exp_neg_one_of_mul_star_eq_natCast h_mod D.piN_mul_star hu)
+    w levelOf_le_stdLevel
+    (localUnitOfNatResidueNeZero w.val (D.scalingResidue w) (D.scalingResidue_spec w).2.1)
+    (D.scalarFin_scalingGenerator_mem_chosenLevel w) h_mem
+    (hK.isCompact.relIndex_ne_zero D.isLevel_levelX.isOpen)
+  rw [orderOf_localUnitOfNatResidueNeZero, h_order] at h
+  exact h
 
 /-- The level generated by the source level and the scalar at the selected place. -/
 def scalingLevel {P : Parameters} (D : Data P) (w : D.piNPlaces) : Subgroup (Gf D.E (D.X 0)) :=

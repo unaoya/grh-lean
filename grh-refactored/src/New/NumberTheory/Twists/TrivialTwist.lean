@@ -15,10 +15,8 @@ open NumberFields
 
 namespace ClassField
 
-/-- At a fixed field and level modulus, the trivial twist has automorphic character `1` and
-empty conductor; it is also the underlying twist of the trivial `m`-fold twist.
-The former `New.Data.toAutChar_one_and_toTwist_one_and_Q_one` used the level and number of lifts
-of the standard data. -/
+/-- The trivial twist satisfies `toAutChar 1 = 1`, `toTwist 1 = 1` on the trivial
+`m`-fold twist, and `Q = ∅`. -/
 lemma toAutChar_one_and_toTwist_one_and_Q_one {E : Type} [Field E] [CMType E]
     {levelModulus m : ℕ} :
     ((1 : Twist E levelModulus).toAutChar = 1 ∧

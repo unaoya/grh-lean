@@ -87,6 +87,58 @@ theorem injective_of_inner_eq_sum_kernelClassPairing
 
 end ThetaLift.Rows
 
+namespace New.Rows.DividedSplitting
+
+open LinearMap MeasureTheory ThetaLift.Rows
+
+/-- The period map `c • Gmap.adjoint ∘ₗ O.thetaLiftAtPrincipalLevel h_fit ∘ₗ U.subtype`
+is injective when the trace integrals against the second-factor kernels detect
+forms in `U`. The adjoint period formula supplies the component integrals, and
+the coefficients of those integrals are nonzero when `d ≠ 0` and `A ≠ 0`. -/
+theorem injective_scaledAdjoint_classProductMap_comp_thetaLift
+    {E r n N m a I J : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
+    [Fintype N] [DecidableEq N] [Fintype m] [DecidableEq m] [Fintype a]
+    [Fintype I] [Fintype J]
+    {O : DescentPair E r n} {z : r ↪ m} (V : DividedSplitting N m a O z)
+    [Module.Finite ℂ O.FormV] {l : NumberField.InfinitePlace E → r → ℤ}
+    (d : ℝ) (hd : d ≠ 0)
+    (M : I → Matrix a N O.chosenModulusSq.ResidueRing) (L : I → DividedLattice O)
+    (hL : ∀ i, V.HasBlockNormalisation (M i) (L i))
+    {b b' : AutChar E} (hb : b * b' = O.charV)
+    {e e' : NumberField.InfinitePlace E → ℤ} {ψ' : (w : FinPlace E) → MulChar (ResField w) ℂ}
+    (h_first : b.HasWeight e O.tamePart) (h_second : b'.HasWeight e' ψ')
+    (h_support : ∀ w : FinPlace E, w ∉ O.chosenModulusSq.places → ψ' w = 1)
+    (x : J → Gf E m) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
+    (h_fit : O.FitsParams l) {B : ℕ} (h_cusp : IsCuspKernel B (FormKernel.ofHC l O.signs))
+    (U : Submodule ℂ (O.PrincipalFormW l)) (c A : ℂ) (hA : A ≠ 0)
+    (trace : I → G E O.signs → ℂ)
+    (h_trace : ∀ i g, c * kernelClassSum O b (V.stackOverGenScalar (M i))
+      V.fixedEmb (φ i) g = trace i g)
+    (h_detect : ∀ y : U,
+      (∀ i (ζ : J → WeylIndex m O.colsMinus → ℂ),
+        ∫ g, y.val.val g * trace i g *
+          kernelClassPairing (fun g j ↦ O.secondFactorKernel b' z g (x j)) ζ g ∂O.W.quotMeasure = 0) →
+      y = 0) :
+    let Gmap := V.classProductMap (d : ℂ) M L x (fun i h ↦ star (A • φ i h))
+    let period : U →ₗ[ℂ] PiLp 2 (fun _ : I × J ↦ WeylValueSpace m O.colsMinus) :=
+      c • Gmap.adjoint ∘ₗ O.thetaLiftAtPrincipalLevel h_fit ∘ₗ U.subtype
+    Function.Injective period := by
+  intro Gmap period
+  let : StarAddMonoid (WeylValueSpace m O.colsMinus) :=
+    inferInstanceAs (StarAddMonoid (WeylIndex m O.colsMinus → ℂ))
+  refine ThetaLift.Rows.injective_of_inner_eq_sum_kernelClassPairing period
+    O.W.quotMeasure (fun (y : U) g ↦ y.val.val g) trace
+    (fun g j ↦ O.secondFactorKernel b' z g (x j)) (fun i ↦ V.gluingPeriodFactor d (L i) A)
+    (fun i ↦ V.gluingPeriodFactor_ne_zero hd (L i) hA) ?_ h_detect
+  intro y ζ
+  simpa only [period, LinearMap.smul_apply, LinearMap.comp_apply, Submodule.subtype_apply, inner_smul_right,
+    kernelClassPairing_apply] using
+    V.mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq d M L hL hb
+      h_first h_second h_support x φ ζ h_fit y.val h_cusp c A trace h_trace
+
+end New.Rows.DividedSplitting
+
 namespace New.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
@@ -105,8 +157,8 @@ variable (hL : ∀ s, (splittingV j 1).IsGlued s (L s))
 /-- The number `c°_i = M ^ l₁ c_𝗀 #J̄¹ c″` of the choice `i`, with `c_𝗀` the scalar of the lattice,
 `J̄¹` the group `congruenceGroup` and `c″ = leftSideSeriesScale j`. It does not depend on the twist. -/
 def glueFactor (i : (Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2))) : ℂ :=
-  D.M ^ (splittingV j 1).denominatorExponent * (glueLattice j 1 L i).weilScalar *
-    Nat.card (splittingV j 1).congruenceGroup * leftSideSeriesScale j
+  (splittingV j 1).gluingPeriodFactor ((D.M : ℝ) ^ (splittingV j 1).denominatorExponent)
+    (glueLattice j 1 L i) (leftSideSeriesScale j)
 
 variable (bases : (Exchange.ShortRowBases D.m D.piM))
 variable {c : (ClassField.Twist D.E (D.M * D.N)) → ℂ}
@@ -128,8 +180,8 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : For
             ∂(D.spaceW j).quotMeasure := by
   classical
   let O := D.descentPair ϑ j
-  let z : O.FormW D.paramW := y.val.val
-  have h_lift : D.goodLift ϑ j y = O.thetaLift (D.fitsParams_descentPair ϑ j) z :=
+  let z : O.PrincipalFormW D.paramW := y.val
+  have h_lift : D.goodLift ϑ j y = O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair ϑ j) z :=
     LinearMap.congr_fun (dite_eq_left j.property) y.val
   have h_glued (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM
       (D.untwistedModulus 2)) : (splittingV j ϑ).IsGlued i.1 (glueLattice j ϑ L i) := by
@@ -140,41 +192,16 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : For
     simp only [O, Data.descentPair, Data.liftTamePart]
   have h_first := firstFactorChar_hasWeight (D := D) ϑ j
   rw [← h_tamePart] at h_first
-  have h_y_rapid : (z : G D.E O.signs → ℂ) ∈ O.W.RapidAutomorphicForm :=
-    (goodForm_mem_rapidOfLevel (a := D.piM) y dvd_rfl).1
   have h_pairing (i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM
       (D.untwistedModulus 2)) (g : G D.E (D.signsW j)) :
       c ϑ * kernelClassSum O (Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j)
         ((splittingV j ϑ).stackOverGenScalar i.1) (splittingV j ϑ).fixedEmb
-        (fun h ↦ star (firstFactor (bases := bases) j ϑ i h)) g =
-        leftSideSeriesScale j * traceDatumCarrierPeriod (bases := bases) j i g := by
-    let N := FirstFactorIndex D.RowIndex D.m j
-    let R := O.chosenModulusSq.ResidueRing
-    let X : Matrix (Exchange.CarrierIndex D.m) N R := i.1
-    let w := (splittingV j ϑ).stackOverGenScalar X
-    let e := (splittingV j ϑ).fixedEmb
-    let b := Exchange.firstFactorChar (D.liftChar ϑ j) D.t D.k j
-    have h_rows : Matrix.fromCols 1 0 * w = i.matrix := by
-      calc
-        _ = (1 : Matrix (Exchange.CarrierIndex D.m) _ R) * X := by
-          simpa only [w, DividedSplitting.stackOverGenScalar, Matrix.zero_mul, add_zero]
-            using! Matrix.fromCols_mul_fromRows
-              (1 : Matrix (Exchange.CarrierIndex D.m) _ R) 0 X (O.genResidue • (1 : Matrix N N R))
-        _ = i.matrix := Matrix.one_mul X
+        (firstFactorSeries (bases := bases) j ϑ i) g =
+        traceDatumCarrierPeriod (bases := bases) j i g := by
     have h_trace := h_series ϑ i g
-    rw [thirdExchangeLeftSide_eq_kernelClassSum (bases := bases) ϑ j h_rows] at h_trace
-    have h_scaled {v : Gf D.E N → WeylIndex N O.colsPlus → ℂ}
-        (hv : c ϑ * kernelClassSum O b w e v g = traceDatumCarrierPeriod (bases := bases) j i g) :
-        c ϑ * kernelClassSum O b w e (fun h ↦ star (star (leftSideSeriesScale j • v h))) g =
-          leftSideSeriesScale j * traceDatumCarrierPeriod (bases := bases) j i g := by
-      simp only [star_star]
-      calc
-        _ = c ϑ * (leftSideSeriesScale j * kernelClassSum O b w e v g) :=
-          congrArg (c ϑ * ·) (kernelClassSum_smul (O := O) b w e (leftSideSeriesScale j) v g)
-        _ = leftSideSeriesScale j * (c ϑ * kernelClassSum O b w e v g) :=
-          mul_left_comm _ _ _
-        _ = _ := congrArg (leftSideSeriesScale j * ·) hv
-    simpa only [firstFactor] using! h_scaled h_trace
+    rw [thirdExchangeLeftSide_eq_kernelClassSum (bases := bases) ϑ j (i := i)
+      ((splittingV j ϑ).fromCols_one_zero_mul_stackOverGenScalar i.1)] at h_trace
+    exact h_trace
   have h_integral := (splittingV j ϑ).mul_inner_adjoint_scaledSumOfClassMaps_thetaLift_of_kernelClassSum_eq
     ((D.M : ℝ) ^ (splittingV j 1).denominatorExponent)
     (fun i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM
@@ -186,12 +213,14 @@ lemma twistFactor_mul_inner_adjoint_glue (y : D.GoodForm (D.spaceW j)) (ζ : For
       D.r_add_one D.m_even)
     h_first (hasWeight_upsilonU1_zpow _) (fun _ _ ↦ rfl)
     (fun c : Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM ↦ c.out)
-    (firstFactor (bases := bases) j ϑ) ζ (D.fitsParams_descentPair ϑ j) z
-    ((splittingV j ϑ).apply_mul_liftMod_congruenceGroup (l := D.paramW) y.val)
-    h_y_rapid (c ϑ) (leftSideSeriesScale j) (traceDatumCarrierPeriod (bases := bases) j)
+    (firstFactorSeries (bases := bases) j ϑ) ζ (D.fitsParams_descentPair ϑ j) z
+    (D.isCuspKernel_typeKernel_paramW (s := D.signsW j))
+    (c ϑ) (leftSideSeriesScale j) (traceDatumCarrierPeriod (bases := bases) j)
     h_pairing
-  simp only [Complex.ofReal_pow, Complex.ofReal_natCast, mul_assoc] at h_integral
-  simp only [glue, glueFactor, kernelClassPairing_apply, secondFactorThetaKernel_apply, mul_assoc]
+  simp only [DividedSplitting.gluingPeriodFactor, Complex.ofReal_pow, Complex.ofReal_natCast,
+    mul_assoc] at h_integral
+  simp only [glue, glueFactor, DividedSplitting.gluingPeriodFactor, Complex.ofReal_pow,
+    Complex.ofReal_natCast, kernelClassPairing_apply, secondFactorThetaKernel_apply, mul_assoc]
   convert h_integral using 1 <;> rfl
 
 /-- The map `Θ°` from the good forms on `W_j` to tuples of forms on `V°` whose copy `i` is
@@ -260,6 +289,13 @@ theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.GoodForm (D.spaceW j)) :
     rw [← h_lift]
     exact ⟨⟨_, _, rfl⟩, (D.singleLift ϑ j).map_asAlgebraHom_apply_of_intertwines
       (D.principalRep (D.spaceW j)) O.formAction (D.singleLift_principalRep ϑ) D.e₀ y⟩
+  have h_false : Ξ ∈ O.falseLiftsAt hw hS D.e₀
+      (O.projectedLiftOrthogonal (D.fitsParams_descentPair ϑ j) D.e₀) := by
+    refine (O.mem_falseLiftsAt hw hS D.e₀ _).2 ⟨hΞ_range, hΞ_ker, ?_⟩
+    intro x hx
+    obtain ⟨z, hz⟩ := hx
+    rw [← hz]
+    exact hΞ_orth _ (h_image z)
   have h_order (i : O.ChosenIndex) : O.tamePart (O.chosenPlace i) ^ P.q₂ D.towerExp = 1 := by
     have h_mem : D.piM ∈ ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).asIdeal := by
       obtain ⟨k, w, hw, -⟩ := i
@@ -280,23 +316,19 @@ theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.GoodForm (D.spaceW j)) :
       (D.fitsParams_descentPair ϑ j)
       (ThetaLift.liftTamePart_ne_one_of_mem_Q D.chiMLocal ϑ j D.piM D.piM_mul_star
         (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw))
-      D.goodTupleFamilies h_order
-      (fun c hc i ↦ (FiniteGL.mem_goodTuples.1 ((D.mem_goodTupleFamilies.1 hc) i.1)).1 i.2)
-      hΞ_range h_image hΞ_orth hΞ_ker h_gap
+      D.goodTupleFamilies
+      ⟨h_order, fun c hc i ↦ (FiniteGL.mem_goodTuples.1 ((D.mem_goodTupleFamilies.1 hc) i.1)).1 i.2⟩
+      h_false h_gap
       D.ideal_untwistedModulus_eq_span
-      (fun w : D.ChosenPlace 0 ↦ ⟨0, w⟩) Subtype.val_injective (D.card_chosenPlace 0)
-      (fun w ↦ D.q_eq_levelPrime w.property.right) h_size
+      (f := fun w : D.ChosenPlace 0 ↦ ⟨0, w⟩)
+      ⟨Subtype.val_injective, D.card_chosenPlace 0, fun w ↦ D.q_eq_levelPrime w.property.right⟩ h_size
       (principalLevel_le_levelOf_of_dvd (fun ⟨_, _, hw, _⟩ ↦ hw) ⟨_, sq _⟩)
+      ((D.M : ℝ) ^ (splittingV j ϑ).denominatorExponent)
       (fun i' : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM
-        (D.untwistedModulus 2) ↦ gluingLevel j ϑ i'.1)
-      ((D.M : ℝ) ^ (splittingV j ϑ).denominatorExponent) (glueLattice j ϑ L)
-      (firstFactor (bases := bases) j ϑ) i (upsilonU1 ^ (D.m / 2 - j : ℤ))
-      (Pi.single (inclMatrix _ inl) 1) g
-    simp only [Complex.ofReal_pow, Complex.ofReal_natCast] at h_adjoint
-    simp only [glue]
-    convert h_adjoint using 1
-    refine Finset.sum_congr rfl fun c _ ↦ ?_
-    rfl
+        (D.untwistedModulus 2) ↦ i'.1)
+      (glueLattice j ϑ L) (firstFactor (bases := bases) j ϑ) i (upsilonU1 ^ (D.m / 2 - j : ℤ)) g
+    simpa only [glue, DescentPair.secondFactorKernel_apply, Complex.ofReal_pow,
+      Complex.ofReal_natCast] using! h_adjoint
   rw [← adjoint_inner_left, inner_periodLift (bases := bases) j L hL h_series]
   simp [h_kernel]
 
@@ -305,17 +337,42 @@ theorem isOrthogonalToFalseLifts_glue_periodLift (y : D.GoodForm (D.spaceW j)) :
 include hL h_series in
 /-- The map `periodLift j` from good forms on `W_j` to tuples of forms on `V°` is injective. -/
 theorem periodLift_injective : Function.Injective (periodLift (bases := bases) j L (c 1)) := by
-  let : StarAddMonoid (WeylValueSpace
-      (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (untwistedDescentPair j).colsMinus) :=
-    inferInstanceAs (StarAddMonoid (WeylIndex
-      (Exchange.SecondFactorIndex D.RowIndex D.m D.t D.r) (untwistedDescentPair j).colsMinus → ℂ))
-  exact ThetaLift.Rows.injective_of_inner_eq_sum_kernelClassPairing
-    (periodLift (bases := bases) j L (c 1)) (D.spaceW j).quotMeasure
-    (fun y g ↦ (y : G D.E (D.signsW j) → ℂ) g)
-    (traceDatumCarrierPeriod (bases := bases) j) (secondFactorThetaKernel j) (glueFactor j L)
-    (fun i ↦ by simp [glueFactor, DividedLattice.weilScalar, NeZero.ne, leftSideSeriesScale_ne_zero])
-    (inner_periodLift (bases := bases) j L hL h_series)
+  let O := untwistedDescentPair j
+  let V := splittingV j 1
+  have h_first := firstFactorChar_hasWeight (D := D) (1 : ClassField.Twist D.E (D.M * D.N)) j
+  have h_char : O.tamePart = D.liftTamePart (1 : ClassField.Twist D.E (D.M * D.N)) j := rfl
+  rw [← h_char] at h_first
+  have h := V.injective_scaledAdjoint_classProductMap_comp_thetaLift
+    ((D.M : ℝ) ^ V.denominatorExponent)
+    (pow_ne_zero _ (Nat.cast_ne_zero.mpr (NeZero.ne D.M)))
+    (fun i : Exchange.ChoiceIndex D.RowIndex D.m j D.reducedHalfGap D.piM (D.untwistedModulus 2) ↦ i.1)
+    (glueLattice j 1 L) (fun i ↦ (hL i.1).toHasBlockNormalisation)
+    (b' := upsilonU1 ^ (D.m / 2 - j : ℤ))
+    (Exchange.firstFactorChar_mul_upsilonU1_zpow_eq_rankTwist (D.liftChar
+      (1 : ClassField.Twist D.E (D.M * D.N)) j) j D.k_pos
+      (by rw [Fintype.card_sum (α := D.RowIndex), Fintype.card_fin, D.card_rowIndex]) D.r_add_one D.m_even)
+    h_first (hasWeight_upsilonU1_zpow _) (fun _ _ ↦ rfl)
+    (fun q : Exchange.SecondFactorClasses D.RowIndex D.m D.t D.r D.piM ↦ q.out)
+    (firstFactorSeries (bases := bases) j 1) (D.fitsParams_descentPair .one j)
+    (D.isCuspKernel_typeKernel_paramW (s := D.signsW j)) (D.GoodForm (D.spaceW j))
+    (c 1) (leftSideSeriesScale j) (leftSideSeriesScale_ne_zero j)
+    (traceDatumCarrierPeriod (bases := bases) j)
+    (fun i g ↦ by
+      have h_exchange := thirdExchangeLeftSide_eq_kernelClassSum (bases := bases) 1 j (i := i)
+        (V.fromCols_one_zero_mul_stackOverGenScalar i.1) g
+      exact (congrArg (c 1 * ·) h_exchange.symm).trans (h_series 1 i g))
     (eq_zero_of_integral_traceDatumCarrierPeriod_thetaKernelPairing (bases := bases))
+  have h_eq : periodLift (bases := bases) j L (c 1) =
+      c 1 • (glue (bases := bases) j 1 L).adjoint ∘ₗ
+        O.thetaLiftAtPrincipalLevel (D.fitsParams_descentPair .one j) ∘ₗ
+          (D.GoodForm (D.spaceW j)).subtype := by
+    refine LinearMap.ext fun y ↦ ?_
+    have h_lift : D.goodLift .one j y = O.thetaLiftAtPrincipalLevel
+        (D.fitsParams_descentPair .one j) y.val :=
+      LinearMap.congr_fun (dite_eq_left j.property) y.val
+    exact congrArg (fun x ↦ c 1 • (glue (bases := bases) j 1 L).adjoint x) h_lift
+  rw [h_eq]
+  simpa only [glue, firstFactor, Complex.ofReal_pow, Complex.ofReal_natCast, V, O] using! h
 
 end New.Rows
 

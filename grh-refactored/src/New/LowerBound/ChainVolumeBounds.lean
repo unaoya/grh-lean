@@ -497,6 +497,19 @@ variable {P : Parameters} {D : Data P}
 local notation "untwistedCharacter" =>
   ThetaLift.untwistedLiftChar D.chiZero D.chiM D.gap
 
+/-- The logarithmic bound for the chain reciprocal at an archimedean embedding. -/
+noncomputable abbrev chainReciprocalArchLogBound (D : Data P) : ℝ :=
+  ThetaLift.chainReciprocalArchLogBound D.m D.targetDim D.comparisonOperatorArchLogBound
+    (D.k * (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ) +
+      2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)))
+
+/-- The logarithmic bound for the chain reciprocal at a good twist at `p`. -/
+noncomputable abbrev chainReciprocalLocalLogBound (D : Data P) (p : ℕ) : ℝ :=
+  ThetaLift.chainReciprocalLocalLogBound D.targetDim D.m D.t (D.regularRatioLogBound p)
+    (ThetaLift.liftReciprocalLocalLogBound D.targetDim D.r D.k D.m
+      (D.regularProjectionLogBound p) (D.mainPairProjectionPairingLogBound p) (D.regularRatioLogBound p)
+      (ThetaFunction.localPrimeSumTotal P.d p (fun e ↦ D.placeOfInt (-p ^ e)) D.weight * log p))
+
 /-- The finite-prime inverse-ratio sum fits within the standard numerical budget.
 This combines the former `sum_regularRatioLogBound_le` and `regularRatioLogSumBound_le_x₁`. -/
 lemma sum_regularRatioLogBound_le_x₁ (D : Data P) (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
@@ -512,18 +525,9 @@ lemma sum_regularRatioLogBound_le_x₁ (D : Data P) (T : Finset ℕ) (hT : ∀ p
 open UnitaryGroups in
 /-- Sum the finite-place costs and combine the prime sum with the archimedean jet sizes. -/
 lemma chainReciprocalLogBound_add_sum_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Prime) :
-    let archBound := ThetaLift.chainReciprocalArchLogBound D.m D.targetDim
-        (3 * (D.f * D.m * D.b * D.logB ^ 2))
-        (D.k * (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ) +
-          2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)))
-    archBound + ∑ p ∈ T,
-      ThetaLift.chainReciprocalLocalLogBound D.targetDim D.m D.t (D.regularRatioLogBound p)
-        (ThetaLift.liftReciprocalLocalLogBound D.targetDim D.r D.k D.m
-          (D.regularProjectionLogBound p) (D.mainPairProjectionPairingLogBound p) (D.regularRatioLogBound p)
-          ((ThetaFunction.localPrimeSumTotal P.d p (fun e ↦ D.placeOfInt (-p ^ e)) D.weight) * log p)) ≤
+    D.chainReciprocalArchLogBound + ∑ p ∈ T, D.chainReciprocalLocalLogBound p ≤
       D.targetDim * (D.m * D.liftDeterminantRatioLogError +
         D.chainDeterminantRatioScalarLogBound - D.mainAmount) := by
-  intro archBound
   let a : ℝ := (1 + 2 * D.t) * (4 * D.f + 3) * D.r + 8 * D.f * D.t + 3 +
     (4 * D.t + 1) * D.halfGap ^ 22 + D.halfGap
   have h_exponent :
@@ -582,11 +586,12 @@ lemma chainReciprocalLogBound_add_sum_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.P
     P.d D.placeOfInt D.weight
     (exp_pos _ : 0 < D.x₁) (D.nat_le_of_hasLogBound : ⌈D.x₁⌉₊ ≤ D.a)
     (fun τ ↦ (D.weight_mem_Icc τ).1) (fun _ ↦ D.le_of_hasLogBound)
-    (Module.finrank ℂ D.TargetForm) (3 * (D.f * D.m * D.b * D.logB ^ 2))
+    (Module.finrank ℂ D.TargetForm) D.comparisonOperatorArchLogBound
     (D.x ^ 33 + 8 * D.f + 2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34))
     (∑ τ : D.Φ, D.jetSize (D.weight τ)) T hT
   convert h_total using 1 <;>
-    simp only [archBound, ThetaLift.chainReciprocalArchLogBound, chainDeterminantRatioScalarLogBound,
+    simp only [New.Data.chainReciprocalArchLogBound, New.Data.chainReciprocalLocalLogBound,
+      ThetaLift.chainReciprocalArchLogBound, chainDeterminantRatioScalarLogBound,
       liftDeterminantRatioLogError, mainPairInverseRatioLogError, mainAmount, ClassField.directionAmount,
       sum_sub_distrib]
   case e'_3 => congr 1; ring
@@ -635,7 +640,7 @@ private lemma chainVolumeReciprocalAtVacuumPoint_one :
     simpa only [ϑ₀, MFoldTwist.toAutChar, toAutChar_one_and_toTwist_one_and_Q_one (E := D.E)
       (levelModulus := D.M * D.N) (m := D.m)] using
       ThetaLift.chainNormQRatioFactor_one_of_liftCharacters
-        (FinPlace.finite_divisors D.piM_ne_zero) D.chiZero D.chiM D.chiMLocal D.chiM_hasWeight
+        (FinPlace.finite_divisors_of_mul_star_eq_natCast D.piM_mul_star) D.chiZero D.chiM D.chiMLocal D.chiM_hasWeight
         (fun _ hw ↦ FinPlace.residueCharOnDivisors_eq_one_of_not_divides hw)
         D.nat_le_of_hasLogBound (D.nat_le_of_hasLogBound : D.t ≤ D.gap)
         (D.le_of_hasLogBound : ((D.m * D.gap : ℕ) : ℝ) ≤ 4 * D.b) chainExponent
@@ -693,12 +698,9 @@ lemma norm_map_chainVolumeReciprocalAtVacuumPoint_one_le (σ : ℂ ≃+* ℂ)
       (D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).IsOrthogonalToFalseLifts D.e₀
         (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j).rangeᗮ (U j 1 z))
     (h_norm : ∀ (j : D.LiftIndex) (z : (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j).range),
-      (U j 1 z).normSqAt σ ≤ exp (3 * (D.f * D.m * D.b * D.logB ^ 2)) ^ 2 * z.1.normSqAt σ) :
+      (U j 1 z).normSqAt σ ≤ exp D.comparisonOperatorArchLogBound ^ 2 * z.1.normSqAt σ) :
     ‖σ (chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U 1)‖ ≤
-      exp (ThetaLift.chainReciprocalArchLogBound D.m D.targetDim
-          (3 * (D.f * D.m * D.b * D.logB ^ 2))
-          (D.k * (D.x ^ 33 + 8 * D.f - ∑ τ : D.Φ, D.jetSize (D.weight τ) +
-            2 * (D.f * D.m / D.k * D.b + 3 * D.x ^ 34)))) := by
+      exp D.chainReciprocalArchLogBound := by
   let G j := mainPairReciprocalAtVacuumPoint hq₂ y₀ j
   let H (j : D.LiftIndex) := ThetaLift.LiftHeckeFactors.ofSignedCriticalPairs (exchangePair j)
     (fun i ↦ G j i 1) (lowerExchangeRatioIndices D.m)
@@ -739,19 +741,7 @@ lemma norm_map_chainVolumeReciprocalAtVacuumPoint_one_le (σ : ℂ ≃+* ℂ)
 the finite place. The bound accounts for the stages and the chain scalar. -/
 lemma norm_padic_chainVolumeReciprocalAtVacuumPoint_le (hq₂_ram : q₂.IsRamified)
     {θ : PrimePadicIso → (ClassField.MFoldTwist D.E (D.M * D.N) D.m)}
-    (hθ : ThetaLift.Selmer.HasPrimewiseTwistBounds
-      (Pair := fun j ↦ {pair : D.CriticalPair // pair.IsMainPair j})
-      (pairRank := fun _ a ↦ ClassField.RankOneIndex a.1.z)
-      {w | D.IsChosen w} D.t (4 * D.b) θ (fun ϑ j ↦ D.descentPair ϑ j)
-      (fun _ _ ↦ D.e₀) (fun ϑ j ↦ (D.goodLift ϑ j).range)
-      (fun ϑ _ a ↦ ClassField.CriticalPair.lValueData a.2.hasLiftRank ϑ (D.levelPlaces ϑ)
-        (ClassField.CriticalPair.mul_tamePart_eq_one_of_subset ϑ (D.levelPlaces ϑ)
-          D.range_chosenPlace.symm.subset))
-      (fun ϑ _ a ↦ ClassField.CriticalPair.normalizedPairLiftAtLevel (P := P) (s := D.towerExp)
-        a.2.hasLiftRank ϑ (D.levelPlaces ϑ)
-        (ClassField.CriticalPair.mul_tamePart_eq_one_of_subset ϑ (D.levelPlaces ϑ)
-          D.range_chosenPlace.symm.subset) (D.piMBar : ℂ))
-      D.regularRatioLogBound D.regularProjectionLogBound D.mainPairProjectionPairingLogBound) (ι : PrimePadicIso)
+    (hθ : D.HasRegularTwistBounds θ) (ι : PrimePadicIso)
     (h_orth : ∀ j : D.LiftIndex,
       let ϑ := (θ ι).powTwist j
       ∀ z : (D.goodLift ϑ j).range,
@@ -762,10 +752,7 @@ lemma norm_padic_chainVolumeReciprocalAtVacuumPoint_le (hq₂_ram : q₂.IsRamif
         U j ϑ z ∈ IntegralForm ι.place) :
     Nat.Coprime ι.prime (θ ι).normQ ∧
       ‖ι.iso (chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U (θ ι))‖ ≤
-        exp (ThetaLift.chainReciprocalLocalLogBound D.targetDim D.m D.t (D.regularRatioLogBound ι.prime)
-          (ThetaLift.liftReciprocalLocalLogBound D.targetDim D.r D.k D.m
-            (D.regularProjectionLogBound ι.prime) (D.mainPairProjectionPairingLogBound ι.prime)
-            (D.regularRatioLogBound ι.prime) ((ThetaFunction.localPrimeSumTotal P.d ι.prime (fun e ↦ D.placeOfInt (-ι.prime ^ e)) D.weight) * log ι.prime))) := by
+        exp (D.chainReciprocalLocalLogBound ι.prime) := by
   let ϑ := θ ι
   let G (j : D.LiftIndex) (i : ↥(heckeMainIndices D.m D.k)) :=
     mainPairReciprocalAtVacuumPoint hq₂ y₀ j i (ϑ.powTwist j)

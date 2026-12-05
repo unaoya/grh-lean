@@ -147,8 +147,8 @@ namespace GoodTwists.Selmer
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer PadicHodge.Selmer Selmer ThetaLift.Selmer
 open scoped NNReal ENNReal
 
-/-- A single tame character gives simultaneous bounds on divisible Selmer lengths
-and on evaluations controlled by a finite family of Stickelberger systems.
+/-- One tame character with `p.Coprime τ.normQ` gives simultaneous bounds on the
+divisible Selmer lengths and the evaluations of a finite family of Stickelberger systems.
 All its powers in the specified range ramify at every place of the same auxiliary modulus. -/
 theorem exists_mFoldTwist_of_selmerData
     {E : Type} [Field E] [CMType E] [CMFieldWithRoot5040 E] [WeilData E]
@@ -174,7 +174,7 @@ theorem exists_mFoldTwist_of_selmerData
           IsFromU1 (placesDividing E p) ξ.Q ξ.invAvatar →
           ∀ b : ℝ≥0∞, ellVal (groupRingEval ξ.invAvatar (Y.element ξ.Q)) ≤ Y.β + b →
             valuation k ξ ≤ B + b) →
-      ∃ τ : ClassField.MFoldTwist E level m, ∀ j : Set.Icc 1 m,
+      ∃ τ : ClassField.MFoldTwist E level m, p.Coprime τ.normQ ∧ ∀ j : Set.Icc 1 m,
         let ξ := τ.powTwist j
         IsAuxTwist bad ξ.Q ξ.invAvatar ε ∧
         (∀ i : I, ∃ (γ : Gal(Ω/E)) (ζ : intQpBar p),
@@ -187,12 +187,13 @@ theorem exists_mFoldTwist_of_selmerData
       (g : Q → Gal(Ω/E)),
       IsAuxiliary bad Q ∧ ∀ j ∈ Set.Icc 1 m, IsSmallTwist T Y ε Q (ψ ^ j) g :=
     exists_anticyclotomic_twist T Y hS₀ hg₀ h_level hm hε
+  obtain ⟨h_coeff_coprime, h_level_coprime⟩ := coprime_prod_q_of_isAuxiliary hQ
   -- `ψ` is the avatar of the inverse of a tame character `τ`, an `m`-fold twist because
   -- `ψ, …, ψ ^ m` ramify at all primes of `Q`.
   have hψ_U1 : IsFromU1 (placesDividing E p) Q ψ := by simpa using (hψ 1 h_one).isFromU1
   obtain ⟨τ, rfl, rfl⟩ : ∃ τ : (ClassField.TameChar E level), τ.Q = Q ∧ ψ = τ.invAvatar :=
     exists_tameChar_invAvatar_eq (fun w hw ↦ (hQ w hw).2.2.1)
-      (coprime_prod_q_of_isAuxiliary hQ).2 hψ_U1
+      h_level_coprime hψ_U1
   have h_pow : ∀ j ∈ Set.Icc 1 m, IsSmallTwist T Y ε τ.Q (τ.pow j).invAvatar g := by
     simpa only [ClassField.TameChar.invAvatar_pow] using hψ
   have h_ram : ∀ j ∈ Set.Icc 1 m, ∀ w ∈ τ.Q, τ.tamePart w ^ j ≠ 1 := by
@@ -201,7 +202,7 @@ theorem exists_mFoldTwist_of_selmerData
     exact ClassField.TameChar.tamePart_ne_one_of_invAvatar_ne_one (τ.pow j) hw hg h_ne
   let τ' : (ClassField.MFoldTwist E level m) :=
     { toTameChar := τ, tamePart_ne_one := by simpa using h_ram 1 h_one, pow_ne_one := h_ram }
-  refine ⟨τ', fun j ↦ ?_⟩
+  refine ⟨τ', h_coeff_coprime, fun j ↦ ?_⟩
   obtain ⟨j, hj⟩ := j
   have h_small : IsSmallTwist T Y ε τ.Q (τ.pow j).invAvatar g := h_pow j hj
   refine ⟨?_, fun i ↦ ?_, fun k ↦ ?_⟩
@@ -259,11 +260,11 @@ lemma exists_selmerData_isTorsionLevel_of_splitLevel
   simp [c]
 
 open NumberField in
-/-- At a split level, one multi-fold twist bounds the Selmer lengths for a
-two finite families and the inverse norms of the critical ratios controlled by
-Stickelberger systems based at a chosen place away from `p`. Both families
-enter the Selmer construction through the sum of their index types.
-Formerly `exists_mFoldTwist_for_two_families` took the twisting result as a hypothesis. -/
+/-- At a split level, one multi-fold twist with `p.Coprime τ.normQ` bounds both families'
+twisted Selmer lengths and gives
+`‖ιℓ (pair.ratio ξ.toTameChar u)⁻¹‖ ≤ exp (inverseRatioValuationAtLevelPrime p w.q ε * log p)`.
+Use the determinant-period modulus with exponent two at the allowed places
+and exponent one at the places in the tame support. -/
 theorem exists_mFoldTwist_for_two_families_at_splitLevel
     {P : Parameters} {s p modulus m : ℕ} [ThePrime p] [PadicIso p] [NeZero modulus]
     {A B r₀ r₁ : Type} [Finite A] [Finite B]
@@ -292,7 +293,7 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
     {w : FinPlace (P.E s)} (hw : w ∈ level.chosenPlaces)
     (hwℓ : w ∈ placesAbovePrimes (P.E s) level.levelPrime \ placesDividing (P.E s) p)
     (h_allowed : allowed ⊆ placesAbovePrimes (P.E s) level.levelPrime)
-    (hw_allowed : w ∈ allowed) (hw_star : star w ∉ allowed)
+    (hw_allowed : w ∈ allowed) (h_conj : ∀ v ∈ allowed, star v ∉ allowed)
     (atLargerPoint : ∀ pair : CriticalPair (P.E s) allowed pointUpper weightUpper,
       2 ≤ pair.z → TameChar (P.E s) modulus → ℂ)
     -- The integral algebraic part and its interpolation at the larger critical points.
@@ -306,18 +307,12 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
       ϑ.IsIntegralMeasure (atLargerPoint pair hz))
     -- The modulus and the arithmetic data of the determinant period at point one.
     (h_finite : allowed.Finite)
-    (periodModulus : TameChar (P.E s) modulus → Modulus (P.E s))
-    (h_support : ∀ ϑ, (periodModulus ϑ).places = allowed ∪ (ϑ.Q : Set (FinPlace (P.E s))))
-    (h_same : ∀ ϑ ϑ', ϑ'.Q = ϑ.Q → periodModulus ϑ' = periodModulus ϑ)
-    (h_mem_modulus : ∀ ϑ,
-      (↑(ϑ.normQ * (level.levelPrime 0 * level.levelPrime 1) ^ 2) : 𝓞 (P.E s)) ∈
-        (periodModulus ϑ).ideal)
     (h_aut : ∀ x : Gf (P.E s) (Fin 2),
       Nat.card (classAut stdRatPoints (stdLevel (P.E s) (Fin 2)) x) ∣ groupOrder)
     (h_level_dvd : ∀ i, level.levelPrime i ∣ modulus) :
     let bad := badPlaces (P.E s) (p * modulus)
     (h_bad : ↑(placesDividing (P.E s) p) ∪ placesAbovePrimes (P.E s) level.levelPrime ⊆ ↑bad) →
-    ∃ τ : ClassField.MFoldTwist (P.E s) modulus m, ∀ j : Set.Icc 1 m,
+    ∃ τ : ClassField.MFoldTwist (P.E s) modulus m, p.Coprime τ.normQ ∧ ∀ j : Set.Icc 1 m,
       let ξ := τ.powTwist j
       IsAuxTwist bad ξ.Q ξ.invAvatar ε ∧
       (∀ i : A, ∃ (γ : Gal(Ω/P.E s)) (ζ : intQpBar p),
@@ -358,8 +353,6 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
     let : ∀ i, Fact (level.levelPrime i).Prime := fun i ↦ ⟨h_prime i⟩
     rw [h_order]
     exact NeZero.ne _
-  have h_nonempty (ϑ : TameChar (P.E s) modulus) : Nonempty ↑(periodModulus ϑ).places :=
-    ⟨⟨w, by rw [h_support]; exact Or.inl hw_allowed⟩⟩
   have h_away (ϑ : TameChar (P.E s) modulus) (v : FinPlace (P.E s)) (hv : v ∈ ϑ.Q) :
       v ∉ allowed ∧ star v ∉ allowed := by
     have h_not_above : v ∉ placesAbovePrimes (P.E s) level.levelPrime := by
@@ -369,24 +362,68 @@ theorem exists_mFoldTwist_for_two_families_at_splitLevel
       fun h ↦ h_not_above ((star_mem_placesAbovePrimes level.levelPrime).1 (h_allowed h))⟩
   have h_disjoint (ϑ : TameChar (P.E s) modulus) : Disjoint allowed (ϑ.Q : Set (FinPlace (P.E s))) :=
     Set.disjoint_right.2 fun v hv ↦ (h_away ϑ v hv).1
+  let : Fintype allowed := h_finite.fintype
+  have h_apart (ϑ : TameChar (P.E s) modulus) :
+      IsConjApart (Sum.elim (Subtype.val : allowed → FinPlace (P.E s))
+        (Subtype.val : ϑ.Q → FinPlace (P.E s))) := by
+    refine ⟨Subtype.val_injective.sumElim Subtype.val_injective (fun u v h ↦
+      (h_away ϑ v v.prop).1 (h ▸ u.prop)), ?_⟩
+    rintro (u | u) (v | v) h
+    · exact h_conj u u.prop (h.symm ▸ v.prop)
+    · have hv : star (v : FinPlace (P.E s)) = u := by
+        change star (u : FinPlace (P.E s)) = v at h
+        rw [← h, star_star]
+      exact (h_away ϑ v v.prop).2 (hv.symm ▸ u.prop)
+    · exact (h_away ϑ u u.prop).2 (h.symm ▸ v.prop)
+    · exact ϑ.star_notMem u u.prop (h.symm ▸ v.prop)
+  let periodModulus (ϑ : TameChar (P.E s) modulus) : Modulus (P.E s) :=
+    (LevelPlaces.ofFamilyAndFinset (Subtype.val : allowed → FinPlace (P.E s)) ϑ.Q
+      (h_apart ϑ)).levelModulus 2
+  have h_support (ϑ : TameChar (P.E s) modulus) :
+      (periodModulus ϑ).places = allowed ∪ (ϑ.Q : Set (FinPlace (P.E s))) := by
+    simp [periodModulus, Weil.Rows.places_levelModulus, LevelPlaces.ofFamilyAndFinset]
+  have h_same (ϑ ϑ' : TameChar (P.E s) modulus) (hQ : ϑ'.Q = ϑ.Q) :
+      periodModulus ϑ' = periodModulus ϑ := by
+    cases ϑ with | mk Q μ h_star h_coprime =>
+      cases ϑ' with | mk Q' μ' h_star' h_coprime' =>
+        change Q' = Q at hQ
+        subst Q'
+        rfl
+  have h_mem_primary : (primary : 𝓞 (P.E s)) ∈ ∏ v : allowed, (v : FinPlace (P.E s)).asIdeal := by
+    apply (UnitaryGroups.mem_prod_finPlace_iff Subtype.val_injective).2
+    intro v
+    obtain ⟨i, hi⟩ := h_allowed v.prop
+    simp only [primary, Nat.cast_mul]
+    fin_cases i
+    · exact Ideal.mul_mem_right _ _ hi
+    · exact Ideal.mul_mem_left _ _ hi
+  have h_mem_modulus (ϑ : TameChar (P.E s) modulus) :
+      (↑(ϑ.normQ * primary ^ 2) : 𝓞 (P.E s)) ∈ (periodModulus ϑ).ideal := by
+    change _ ∈ (∏ v : allowed, (v : FinPlace (P.E s)).asIdeal) ^ 2 *
+      ∏ v : ϑ.Q, (v : FinPlace (P.E s)).asIdeal
+    simp only [TameChar.normQ, TameChar.normQ_eq_prod_places, Nat.cast_mul, Nat.cast_pow, Nat.cast_prod]
+    exact Ideal.mul_mem_mul_rev (Ideal.pow_mem_pow h_mem_primary 2)
+      (Ideal.prod_mem_prod fun v _ ↦ Ideal.absNorm_mem v.1.1)
+  have h_nonempty (ϑ : TameChar (P.E s) modulus) : Nonempty ↑(periodModulus ϑ).places :=
+    ⟨⟨w, by rw [h_support]; exact Or.inl hw_allowed⟩⟩
   have h_larger (pair : CriticalPair (P.E s) allowed pointUpper weightUpper) (hz : 2 ≤ pair.z) :
       pair.IsTwistMeasure {pair.z} 0 (atLargerPoint pair hz) := by
     obtain ⟨A, hA, h_value⟩ := h_interpolates pair hz
     exact pair.isTwistMeasure_of_mul_L hz h_finite h_away (atLargerPoint pair hz) hA h_value
       (h_abs pair hz) (h_integral pair hz)
-  obtain ⟨τ, hτ⟩ := exists_mFoldTwist_of_selmerData
+  obtain ⟨τ, h_coprime, hτ⟩ := exists_mFoldTwist_of_selmerData
     (m := m) (ε := ε) (B := 4 * ellVal (w.q - 1 : PadicAlgCl p))
     (fun (a : {pair : CriticalPair (P.E s) allowed pointUpper weightUpper // pair.IsRamified} × ℤˣ) ξ ↦
       ellVal (ιℓ (a.1.val.ratio ξ.toTameChar a.2))) hm hε
     T hS₀ hg₀ h_lattice h_places h_crys hβ h_level fun ⟨⟨pair, hp⟩, u⟩ ↦
-      exists_stickelbergerSystem_ellVal_le_of_criticalTwistMeasures h_outside hw_allowed hw_star hwℓ.2
+      exists_stickelbergerSystem_ellVal_le_of_criticalTwistMeasures h_outside hw_allowed (h_conj w hw_allowed) hwℓ.2
         ((hp w).2 hw_allowed) u (atLargerPoint pair)
         (fun ϑ ↦ pair.detPeriodMeasure primary groupOrder (periodModulus ϑ) ϑ) (h_larger pair)
         (fun hz ↦ pair.isTwistMeasure_detPeriodMeasure hp hz h_finite periodModulus
           h_primary h_group h_support h_same h_mem_modulus h_aut h_nonempty h_disjoint)
   have h_cast : ((w.q - 1 : ℕ) : PadicAlgCl p) = (w.q : PadicAlgCl p) - 1 := by
     rw [Nat.cast_sub w.one_le_q, Nat.cast_one]
-  refine ⟨τ, fun j ↦ ?_⟩
+  refine ⟨τ, h_coprime, fun j ↦ ?_⟩
   obtain ⟨h_aux, h_length, h_ratio⟩ := hτ j
   have h_length' (i : A ⊕ B) :
       ∃ (γ : Gal(Ω/P.E s)) (ζ : intQpBar p),

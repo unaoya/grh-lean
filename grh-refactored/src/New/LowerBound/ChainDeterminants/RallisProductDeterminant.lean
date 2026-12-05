@@ -461,6 +461,11 @@ local notation "rallisOnGoodAt(" V "," ϑ "," j ")" =>
 
 /-! ## Standard data -/
 
+/-- The exponent of the twist modulus norm in the weighted chain calculation,
+including the block-rank contributions and the last level index. -/
+abbrev chainModulusExponent (D : Data P) : ℤ :=
+  ThetaLift.chainModulusExponent D.m D.t (ThetaLift.lastLevelIndexExponent D.RowIndex (Fin D.t) D.m)
+
 open _root_.Exchange in
 /-- The product of the chain volume and its normalized reciprocal is independent
 of the twist. -/
@@ -474,11 +479,8 @@ lemma chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero
         heckeValueProd j ϑ / heckeValueProd j 1 * inner ℂ x ((D.descentPair (1 : (ClassField.Twist D.E (D.M * D.N))) j).pullbackComparison
           (D.goodLift (1 : (ClassField.Twist D.E (D.M * D.N))) j) (U j 1) y))
     (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m)) :
-    let chainExponent := ThetaLift.chainModulusExponent D.m D.t
-      (ThetaLift.lastLevelIndexExponent D.RowIndex (Fin D.t) D.m)
-    chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U ϑ * D.targetLattice.volume ϑ =
-      chainVolumeReciprocalAtVacuumPoint hq₂ y₀ chainExponent U 1 * D.targetLattice.volume 1 := by
-  intro chainExponent
+    chainVolumeReciprocalAtVacuumPoint hq₂ y₀ D.chainModulusExponent U ϑ * D.targetLattice.volume ϑ =
+      chainVolumeReciprocalAtVacuumPoint hq₂ y₀ D.chainModulusExponent U 1 * D.targetLattice.volume 1 := by
   let index (i : Fin D.m) : D.LiftIndex := ⟨i + 1, by simp⟩
   let R (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (i : Fin D.m) :=
     rallisOnGoodAt(D.spaceW (index i), ϑ.pow (i + 1), index i)
@@ -554,7 +556,7 @@ lemma chainVolumeReciprocalAtVacuumPoint_mul_volume_of_target_ne_zero
     (fun n i ↦ ThetaLift.quotientPair_character D.chiZero D.chiM D.gap i n.val)
     (fun _ ↦ rfl) (fun n w ↦ D.chiMLocal_zpow_ne_one_iff_isChosen (n.val : ℤ)
       (by grind [n.2]) (by grind [n.2]) w)
-    (fun a i ↦ by cases i <;> rfl) D.finite_isChosen
+    (fun a i ↦ by cases i <;> rfl) (FinPlace.finite_divisors_of_mul_star_eq_natCast D.piM_mul_star)
     (fun w ↦ ClassField.TameChar.disjoint_divides_Q w.toTameChar D.piM D.piM_mul_star)
     (fun a i w ↦
       let hp := isMainPair_lowerPoint_exchangePair_none (jOf a) i.2

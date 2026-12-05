@@ -137,7 +137,7 @@ section TwistTameness
 variable {P : Parameters} {D : Data P}
 
 /-- The powers of `ϖ = D.piM` are not zero. -/
-instance fact_piM_pow_ne_zero (c : ℕ) : Fact (D.piM ^ c ≠ 0) := ⟨by simp⟩
+instance fact_piM_pow_ne_zero (c : ℕ) : Fact (D.piM ^ c ≠ 0) := ⟨pow_ne_zero c D.piM_ne_zero⟩
 
 /-- For c ≠ 0 and a tame character ϑ, the finite places of E dividing the modulus
 `D.twistModulus ϑ c` are exactly the chosen places (`New.Data.IsChosen`) together with the places in

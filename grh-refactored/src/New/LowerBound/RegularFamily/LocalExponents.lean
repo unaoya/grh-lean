@@ -581,11 +581,4 @@ noncomputable def mainPairProjectionPairingLogBound (p : ℕ) : ℝ :=
   GoodTwists.Selmer.projectionPairingLogAtPrime p
     (Nat.card (StdClasses (n := Unit) D.chosenLevel)) (projectionDenominatorValuationBound D p)
 
-/-- The sum of the local-defect, group-order, odd-class and geometric allowances. -/
-noncomputable def regularProjectionLogSumBound : ℝ :=
-  4 * D.f * GoodTwists.Selmer.localDefectLogSum D.M
-      (GoodTwists.Selmer.tameDefectValuationCoefficient D.r D.t D.halfGap) D.m D.k D.halfGap D.natB +
-    GoodTwists.Selmer.projectionGroupOrderLogCoefficient D.f D.r D.t D.halfGap * log D.chosenGroupOrder +
-    D.t * (GoodTwists.Selmer.oddClassLogBound D.cyclotomicConductor D.t (NumberField.classNumber D.E)) + (1 + 2 * D.t) * 2
-
 end New.Data

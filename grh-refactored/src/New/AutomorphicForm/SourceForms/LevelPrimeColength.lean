@@ -8,6 +8,13 @@ public import New.AutomorphicForm.SourceForms.LevelPrimeSourceForms
 
 /-!
 # Colength after changing the source lattice and applying Up
+
+| Notation | Meaning |
+|---|---|
+| `N` | Split rational prime at which integrality is measured |
+| `chosen` | Places selecting the coordinates changed by the diagonal point |
+| `δᵛ` | Dual diagonal point |
+| `S` | Subspace of algebraic forms |
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -175,6 +182,33 @@ lemma GaugeLe.inv_of_integral_weight_matrices
     _ ≤ ‖ξ‖ := Rows.norm_schur_mulVec_le .refl h_int ξ
     _ ≤ c := hφ g
 
+open IsSplitLevel in
+/-- `IntegralFormAt S 1 ≤ IntegralFormAt S δᵛ` for the dual diagonal point
+`δᵛ` at a split prime of the cyclotomic tower. -/
+lemma integralFormAt_one_le_dualLevelDiagonalPoint
+    (P : Parameters) (s N : ℕ) [Fact N.Prime] [PadicPlace N]
+    (h_split : N ≡ 1 [MOD P.q₁ s * P.d])
+    {I : Type} [Fintype I] [DecidableEq I]
+    {κ : InfinitePlace (P.E s) → ℕ → ℕ}
+    (chosen : Finset (FinPlace (P.E s))) (S : Submodule ℂ (AlgForm (I ⊕ Unit) κ 0)) :
+    let : IsSplitLevel (P.conjugateInducedPlaces s N) N :=
+      P.isSplitLevel_conjugateInducedPlaces s N h_split
+    IntegralFormAt (p := N) S 1 ≤
+      IntegralFormAt S (dualLevelDiagonalPoint (N := N) (P.conjugateInducedPlaces s N) I chosen) := by
+  intro h_level
+  classical
+  let A := P.conjugateInducedPlaces s N
+  let d := levelDiagonalPoint (N := N) A I (A \ chosen)
+  have h_dual : dualLevelDiagonalPoint (N := N) A I chosen = d⁻¹ := by
+    simp [d, dualLevelDiagonalPoint, levelDiagonalPoint, diagN_eq_sdiff_mul chosen]
+  rw [h_dual]
+  intro φ hφ
+  refine ⟨hφ.1, GaugeLe.inv_of_integral_weight_matrices (p := N) hφ.2 ?_⟩
+  intro τ i j
+  simp only [d, A, P.map_adeleExtension_weightEmbedding_levelDiagonalPoint s N h_split,
+    coe_diagGL, diagonal_apply]
+  split_ifs <;> simp [norm_p_lt_one.le]
+
 /-- A weighted sum of right translates preserves a gauge bound when the
 coefficients are integral and the reference points match up to right
 multiplication by an integral matrix. -/
@@ -275,18 +309,9 @@ variable [PadicPlace D.N]
 source form `φ` is integral at `d` if the coordinates of `(g * d)⁻¹ φ g` are `N`-integral for all
 `g`. -/
 lemma integralFormAt_one_le :
-    IntegralFormAt D.SourceForm 1 ≤ IntegralFormAt D.SourceForm (D.dualPointN 0) := by
-  classical
-  intro φ hφ
-  let d : Gf D.E (D.X 0) := D.diagPoint 0 ((P.conjugateInducedPlaces D.towerExp D.N) \ D.piNPlaces)
-  have h_dual : D.dualPointN 0 = d⁻¹ := by
-    simp [d, dualPointN, diagPoint, dualLevelDiagonalPoint, levelDiagonalPoint,
-      diagN_eq_sdiff_mul D.piNPlaces]
-  rw [h_dual]
-  refine ⟨hφ.1, GaugeLe.inv_of_integral_weight_matrices (p := D.N) hφ.2 ?_⟩
-  intro τ i j
-  simp only [d, map_adeleExtension_diagPoint, coe_diagGL, diagonal_apply]
-  split_ifs <;> simp [norm_p_lt_one.le]
+    IntegralFormAt D.SourceForm 1 ≤ IntegralFormAt D.SourceForm (D.dualPointN 0) :=
+  AutomorphicForm.integralFormAt_one_le_dualLevelDiagonalPoint P D.towerExp D.N
+    (Parameters.modEq_one_of_q₂_sq D.N_modEq_one_q₂_sq) D.piNPlaces D.SourceForm
 
 -- Keeps definitional checks from unfolding the finite sums.
 /-- For every finite adelic point `c` there is a rational point `γ` such that `γ c δ_0^∨` is

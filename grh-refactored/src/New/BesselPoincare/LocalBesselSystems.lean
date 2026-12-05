@@ -60,6 +60,15 @@ Notions from other files:
 * `New.Data.piM`: the conjugate of the integer `D.piMBar` of norm `p₀ p₁`; the chosen places are its
   prime divisors.
 
+## Congruence notation
+
+| Notation | Meaning |
+|---|---|
+| `p` | Rational split prime |
+| `a` | Integral generator selecting places above `p` |
+| `c` | Cofactor in the equation `a * star a = p * c`, coprime to `p` |
+| `r` | Integral finite adele |
+
 ## Relation to the literature
 
 At a real place, integrals of a Bessel function on an indefinite unitary group against its
@@ -377,6 +386,28 @@ theorem dvd_iff_valuation_lt_one_at_conjugate_pairs
 
 end UnitaryGroups
 
+namespace CyclotomicTower.Parameters
+
+open NumberField
+
+/-- `↑p ∣ r` iff the components of `r` at the places above `p` dividing `a` and at
+their conjugates have valuation less than one, for a split prime `p` dividing
+the norm of `a` exactly once. -/
+lemma natCast_dvd_iff_valuation_lt_one_abovePrimeDividing
+    {P : Parameters} {s : ℕ} {a : 𝓞 (P.E s)} {p c : ℕ} [Fact p.Prime]
+    (h_split : p ≡ 1 [MOD P.q₁ s * P.d])
+    (h_norm : a * star a = p * c) (h_coprime : p.Coprime c) (r : Ô (P.E s)) :
+    (p : Ô (P.E s)) ∣ r ↔
+      ∀ w : FinPlace.AbovePrimeDividing a p,
+        Valued.v (r.1 w) < 1 ∧ Valued.v (r.1 (star w.1)) < 1 := by
+  rw [← map_natCast (algebraMap (𝓞 (P.E s)) (Ô (P.E s)))]
+  exact UnitaryGroups.dvd_iff_valuation_lt_one_at_conjugate_pairs
+    (a := (p : 𝓞 (P.E s))) (fun w ↦ a ∈ w.asIdeal)
+    (fun hw ↦ intValuation_natCast_eq_exp_neg_one hw (not_dvd_q₁_mul_d_of_modEq_one h_split))
+    (fun _ hw ↦ by simpa using hw) (fun _ hw ↦ (divides_star_iff h_split h_norm h_coprime hw).2) r
+
+end CyclotomicTower.Parameters
+
 namespace PoincareMap.BesselSeriesData
 
 open Matrix NumberField
@@ -563,19 +594,6 @@ open Real Parameters Nat
 
 variable {P : Parameters} (D : Data P)
 
-/-- The prime `D.levelPrime i` divides an integral finite adele `r` (an element of `Ô D.E`) iff the
-component of `r` has valuation less than 1 at each chosen place `w` above that prime (the type
-`D.ChosenPlace i`) and at the conjugate place `star w`. -/
-lemma natCast_levelPrime_dvd_iff (i : Fin 2) (r : Ô D.E) :
-    ↑(D.levelPrime i) ∣ r ↔
-      ∀ w : D.ChosenPlace i, Valued.v (r.1 w) < 1 ∧ Valued.v (r.1 (star w.1)) < 1 := by
-  rw [← map_natCast (algebraMap (NumberField.RingOfIntegers D.E) (Ô D.E))]
-  exact UnitaryGroups.dvd_iff_valuation_lt_one_at_conjugate_pairs
-    (a := (D.levelPrime i : NumberField.RingOfIntegers D.E)) D.IsChosen
-    (intValuation_natCast_eq_exp_neg_one ·
-      (not_dvd_q₁_mul_d_of_modEq_one (D.levelPrime_modEq_one i)))
-    (fun _ hu ↦ by simpa using hu) (fun _ hu ↦ (isChosen_star_iff hu).2) r
-
 instance : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) where
   out := by
     refine PoincareMap.exp_le_two_pow_of_le_log_two_lower_bound ?_
@@ -620,8 +638,12 @@ noncomputable def filling : BesselSeriesData D.E D.shape where
       simpa using ⟨fun h ↦ ⟨dvd_of_mul_right_dvd h, dvd_of_mul_left_dvd h⟩,
         fun ⟨h₀, h₁⟩ ↦ h_cop.cast.mul_dvd h₀ h₁⟩
     rw [h_prod, Sigma.forall]
-    exact forall_congr' fun i ↦ (D.natCast_levelPrime_dvd_iff i r).trans
-      (forall_congr' fun w ↦ by simp)
+    exact forall_congr' fun i ↦ by
+      have h := NumberFields.mul_star_eq_prime_mul_coprime
+        D.piM_mul_star D.levelPrime_prime D.levelPrime_injective i
+      have hi := natCast_dvd_iff_valuation_lt_one_abovePrimeDividing
+        (D.levelPrime_modEq_one i) h.1 h.2 r
+      exact hi.trans (forall_congr' fun w ↦ by simp)
   card_chosenPlaces := D.card_chosenPlace
   star_deltaE := P.star_deltaE
   span_deltaE := P.differentIdeal_eq_span_deltaE

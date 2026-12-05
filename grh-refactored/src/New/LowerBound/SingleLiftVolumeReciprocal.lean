@@ -156,10 +156,15 @@ open scoped ComplexOrder
 
 variable {P : Parameters} {D : Data P}
 
+/-- The archimedean logarithmic bound for the comparison operator is
+`3 * (D.f * D.m * D.b * D.logB ^ 2)`. -/
+noncomputable abbrev comparisonOperatorArchLogBound (D : Data P) : ℝ :=
+  3 * (D.f * D.m * D.b * D.logB ^ 2)
+
 /-- The logarithmic errors from the comparison determinant and the Hecke-value ratios
 for one lift, per dimension. -/
 noncomputable def liftDeterminantRatioLogError (D : Data P) : ℝ :=
-  (3 * (D.f * D.m * D.b * D.logB ^ 2) + D.r * D.projectionDenominatorLogBudget) +
+  (D.comparisonOperatorArchLogBound + D.r * D.projectionDenominatorLogBudget) +
     (10 * D.m * D.x₁ + D.k * D.mainPairInverseRatioLogError)
 
 end New.Data

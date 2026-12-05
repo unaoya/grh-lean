@@ -81,6 +81,25 @@ lemma valuation_neg_inv_j_mul_norm_mul_different_eq_divideByStarGeneratorIdele
 
 end NumberFields
 
+
+namespace UnitaryGroups.Grading
+
+open scoped NumberField
+
+/-- A finite basis given by the graded basis times an integral matrix spans
+the corresponding graded lattice. -/
+lemma spansLattice_of_intGL_mul
+    {E X ι : Type*} [Field E] [CMType E] [DecidableEq X]
+    [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ} {N : E} {s : ℕ} {V : Space E ι ε}
+    (Y : Grading V N (X ⊕ Unit) s) (a π : (𝔸f E)ˣ) (u : unitary (𝔸f E))
+    (g : intGL ι (Ô E))
+    (h_basis : V.xFin.val = AutomorphicForm.gradedLatticeBasis Y.indexEquiv a π u *
+      (g : GL ι (𝔸f E)).val) :
+    Y.SpansLattice a π u :=
+  ⟨g.val, g.prop, h_basis⟩
+
+end UnitaryGroups.Grading
+
 namespace New.Data
 
 open Rows Ideal WeilData Valued Parameters Gf stdLevel
@@ -104,11 +123,13 @@ Here `j` and `α` are the purely imaginary element and the finite idele of the W
 lemma v_gradingY_genericConst_eq_ideleA_mul_star {k : ℕ} {hk : k ≤ 2 * D.ϱ + 1} (w : FinPlace D.E) :
     v (((D.gradingY k hk).genericConst.val : 𝔸f D.E) w) =
       v (((NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val * star (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val) w) := by
+  have h_apart (u : FinPlace D.E) (hu : D.piM ∈ u.asIdeal) : D.piM ∉ (star u).asIdeal :=
+    CyclotomicTower.Parameters.not_mem_star_of_mem (p := D.levelPrime) D.levelPrime_modEq_one
+      (NumberFields.mul_star_eq_prime_mul_coprime D.piM_mul_star D.levelPrime_prime
+        D.levelPrime_injective) hu
   exact NumberFields.valuation_neg_inv_j_mul_norm_mul_different_eq_divideByStarGeneratorIdele
-    D.piM (P.deltaE D.towerExp) D.piM_ne_zero
-    (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h)
+    D.piM (P.deltaE D.towerExp) D.piM_ne_zero h_apart
     D.piM_mul_star P.differentIdeal_eq_span_deltaE w
-
 
 /-- Let `k ≤ 2 ϱ + 1`, where `ϱ = D.ϱ`. The grading `D.gradingY k` presents the hermitian space
 `Y_k = D.spaceY k` over `E` as an orthonormal part, with last vector `y`, plus a string of
@@ -122,10 +143,9 @@ unchanged. -/
 lemma spansLattice_gradingY (k : ℕ) (hk : k ≤ 2 * D.ϱ + 1) :
     (D.gradingY k hk).SpansLattice (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale k) := by
   have hk_lt : k < D.m := by grind
-  -- By definition of `SpansLattice` and of the index equivalence of `D.gradingY k`:
-  change ∃ g ∈ intGL (D.Y k) (Ô D.E), (D.spaceY k).xFin.val =
-    gradedLatticeBasis (D.indexEquivY k hk_lt) (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star) (D.latticeScale k) * g.val
-  exact ⟨D.spaceYFiniteChange k hk_lt, D.spaceYFiniteChange_mem k hk_lt, D.spaceY_xFin_eq k hk_lt⟩
+  obtain ⟨g, -, h_basis⟩ := ((D.exists_space_isStd_of_le_and_gram_eq_of_lt k).choose_spec.right hk_lt).right
+  refine (D.gradingY k hk).spansLattice_of_intGL_mul _ _ _ g ?_
+  simpa only [spaceY, ite_eq_right hk_lt.not_ge, gradingY] using h_basis
 
 variable {D} in
 /-- For consecutive gradings `D.gradingY k` and `D.gradingY (k + 1)`, the finite string map
@@ -136,9 +156,15 @@ lemma map_stringMapFin_latticePlus_gradingY (k : ℕ) (hk : k + 1 ≤ 2 * D.ϱ +
     ((D.gradingY k).latticePlus 1).map
         (((D.gradingY k).stringMapFin (D.gradingY (k + 1) hk)).restrictScalars (Ô D.E)) =
       (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α).val • (D.gradingY (k + 1) hk).latticeMinus 1 := by
-  have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) : (D.gradingY j hj).SpansLattice (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) (Seesaw.principalIdeleOfNormEq D.piN_mul_star)
-      (divStar (NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α) ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
-    rw [show 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 by have := D.m_eq_two_mul_varrho_add_two; omega]
+  let a := NumberFields.divideByStarGeneratorIdele D.piM D.piM_ne_zero
+    (fun _ h ↦ New.Data.IsChosen.not_star (D := D) h) WeilData.α
+  have h_spans (j : ℕ) (hj : j ≤ 2 * D.ϱ + 1) :
+      (D.gradingY j hj).SpansLattice a (Seesaw.principalIdeleOfNormEq D.piN_mul_star)
+        (divStar a ^ ((2 * D.ϱ + 1 - j + 2) / 2)) := by
+    have h_exp : 2 * D.ϱ + 1 - j + 2 = D.m - j + 1 := by
+      have := D.m_eq_two_mul_varrho_add_two
+      omega
+    rw [h_exp]
     exact D.spansLattice_gradingY j hj
   exact (h_spans k _).map_stringMapFin_latticePlus (h_spans (k + 1) hk)
     (Seesaw.isSplitSquarefree_principalIdeleOfNormEq (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq) D.piN_mul_star) rfl D.v_gradingY_genericConst_eq_ideleA_mul_star

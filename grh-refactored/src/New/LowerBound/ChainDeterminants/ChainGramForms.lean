@@ -476,6 +476,25 @@ open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
 
 namespace ThetaLift.Exchange
 
+/-- Along an edge, `⟪Θ y, x⟫ = ⟪y, conjForm (Θᵗ (conjForm x))⟫`, where `Θᵗ` is the
+transposed lift between the conjugate types. -/
+lemma IsEdgeFamily.inner_modLift_adjoint
+    {E N N' I : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype N] [DecidableEq N] [Fintype N'] [DecidableEq N']
+    {s : N → ℤˣ} {s' : N' → ℤˣ}
+    {a : I → ∀ (K : Type) [Fintype K], AutChar E}
+    {k : Bool → GInf E s → ℂ} {k' : Bool → GInf E s' → ℂ}
+    {d : Bool} {P : MvPolynomial (NumberField.InfinitePlace E × N' × N) ℂ}
+    (h : IsEdgeFamily a k k' d P) (S : Space E N s) (T : Space E N' s')
+    {M : Modulus E} (Ψ : Matrix N' N M.ResidueRing → ℂ) (i : I)
+    (x : T.Form (k' d)) (y : S.Form (k d)) :
+    inner ℂ (modLift S T (a i) P Ψ (k d) (k' d) y) x =
+      inner ℂ y (conjForm (star_star (k d)).symm
+        (modTransposedLift S T (a i) P Ψ (star (k' d)) (star (k d)) (conjForm rfl x))) := by
+  have h_edge := h.isPairEdge
+  exact (h_edge.isArrow_lift S T Ψ i).inner_formLift_adjoint
+    (h_edge.isArrow_swap_star S T Ψ i) rfl (star_star (k d)).symm x y
+
 /-- An edge and its opposite admit adjoint finite data, with one real
 convolver for the whole family. The original finite data may vary with the
 modulus and the parameter.
@@ -1107,21 +1126,6 @@ def triangleLiftAdjoint {P : Parameters} (D : Data P) (z : Bool) (ϑ : (ClassFie
   conjForm (S := S) (e := star e) (star_star e).symm
     (adj (conjForm (S := T) (e := e') rfl x))
 
-/-- For the lift `Θ` from `(i, n)` to `(i, n + 1)`, the adjoint satisfies
-`⟪Θ y, x⟫ = ⟪y, triangleLiftAdjoint D z ϑ x⟫`. -/
-lemma triangleLiftAdjoint_spec {P : Parameters} (D : Data P) (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m))
-    {i n : ℕ} (h_lt : i + n < D.m) (x : D.TriangleForm z i (n + 1))
-    (y : D.TriangleForm z i n) :
-    ⟪D.triangleLift z ϑ i n y, x⟫ = ⟪y, D.triangleLiftAdjoint z ϑ x⟫ := by
-  let S := D.gridSpace i z 0 n
-  let T := D.gridSpace i z 0 (n + 1)
-  let Ψ : Matrix (D.GridIndex z 0 (n + 1)) (D.GridIndex z 0 n)
-        (triangleModulus z ϑ).ResidueRing → ℂ := pointDatum (triangleModulus z ϑ).ResidueRing
-  have h_edge := (D.isEdgeFamily_triangleKernel z h_lt).isPairEdge
-  exact (h_edge.isArrow_lift S T Ψ ϑ).inner_formLift_adjoint
-    (h_edge.isArrow_swap_star S T Ψ ϑ) rfl
-    (star_star (D.triangleKernel z i n false)).symm x y
-
 /-- Extend the supplied first-column descent data by iterating `nextDatum`. -/
 def triangleDescentDatum {P : Parameters} (D : Data P) (z : Bool) (ϑ : (ClassField.MFoldTwist D.E (D.M * D.N) D.m))
     (Ψ : Matrix (D.GridIndex z 0 1) (D.GridIndex z 0 0)
@@ -1451,6 +1455,16 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
     D.leftTrianglePair z i n
   have h_left_pair (i n : ℕ) (h : i + n < D.m) : D.IsLeftPair z i n (Φ i n) := by
     exact D.leftTrianglePair_spec z h
+  have h_horizontalAdjoint (i n : ℕ) (h_lt : i + n < D.m)
+      (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m)
+      (x : D.TriangleForm z i (n + 1)) (y : D.TriangleForm z i n) :
+      ⟪D.triangleLift z ϑ i n y, x⟫ = ⟪y, D.triangleLiftAdjoint z ϑ x⟫ := by
+    let S := D.gridSpace i z 0 n
+    let T := D.gridSpace i z 0 (n + 1)
+    let M := triangleModulus z ϑ
+    let Ψ : Matrix (D.GridIndex z 0 (n + 1)) (D.GridIndex z 0 n) M.ResidueRing → ℂ :=
+      pointDatum M.ResidueRing
+    exact (D.isEdgeFamily_triangleKernel z h_lt).inner_modLift_adjoint S T (M := M) Ψ ϑ x y
   let row := LinearIsometryEquiv.alongNat (X := fun j ↦ D.TriangleForm z j 0)
     (fun j ↦ New.formNegEquiv (D.gridSpace j z 0 0) (D.gridParam z j 0 0))
   refine MatrixAlgebra.Exchange.exists_isTriangle_of_firstColumn
@@ -1468,7 +1482,7 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
     (fun i h ϑ y v hv ↦ (D.triangleFirstLiftRallis_spec z i h ϑ y).1 v hv)
     ⟨1, by simp⟩ (fun hc hc' ↦ ClassField.HasAbsUpToNormPower.mul_twistNorm hc hc') ?_
     (fun ϑ i n ↦ D.triangleLiftAdjoint z ϑ (i := i) (n := n + 1))
-    (fun _ _ hi ϑ ↦ D.triangleLiftAdjoint_spec z ϑ hi) ?_
+    (fun i n hi ϑ ↦ h_horizontalAdjoint i (n + 1) hi ϑ) ?_
   · intro i n hi Ψ₀
     obtain ⟨β, h_comm, hβ⟩ :=
       D.exists_triangleLift_triangleTransposedLift_comm z hi (h_left_pair i n hi.le)
@@ -1479,7 +1493,7 @@ theorem exists_isTriangle {P : Parameters} (D : Data P) (z : Bool) :
       D.exists_triangleTransposedLift_adjoint_comm hi (h_left_pair i n hi.le)
         (h_left_pair i (n + 1) hi)
     exact ⟨κ, hκ, fun ϑ x ↦ h_adj ϑ (D.triangleDescentDatum false ϑ (Ψ₀ ϑ) n) x _
-      (D.triangleLiftAdjoint_spec false ϑ hi x)⟩
+      (h_horizontalAdjoint i (n + 1) hi ϑ x)⟩
 
 /-- For every m-fold twist ϑ, the chain ι_ϑ (`New.Data.lowerChainAtLevel`) from forms of level J_M
 on U(Y₀) to forms of the terminal block parabolic level on U(Y_m) is injective. -/

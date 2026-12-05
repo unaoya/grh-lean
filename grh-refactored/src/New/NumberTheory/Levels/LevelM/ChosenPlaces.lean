@@ -388,6 +388,22 @@ lemma star_algebraMap_mul_algebraMap_eq_natCast
     RingOfIntegers.ext (map_star_CM (algebraMap K E) (a : K))
   rw [← h_conj, ← map_mul, mul_comm, h_norm, map_natCast]
 
+/-- An element whose product with its conjugate is a nonzero natural number is nonzero.
+Formerly `New.Data.piMBar_ne_zero` used the product of the standard level primes. -/
+lemma ne_zero_of_mul_star_eq_natCast
+    {R : Type*} [Semiring R] [CharZero R] [Star R]
+    {a : R} {N : ℕ} [NeZero N] (h_norm : a * star a = (N : R)) : a ≠ 0 :=
+  left_ne_zero_of_mul (h_norm.trans_ne (Nat.cast_ne_zero.mpr (NeZero.ne N)))
+
+open NumberField in
+/-- An integer with nonzero natural norm has a finite set of finite-place divisors.
+Formerly `New.Data.finite_isChosen` used the standard level generator. -/
+lemma FinPlace.finite_divisors_of_mul_star_eq_natCast
+    {E : Type*} [Field E] [NumberField E] [IsCMField E]
+    {a : 𝓞 E} {N : ℕ} [NeZero N] (h_norm : a * star a = (N : 𝓞 E)) :
+    {w : FinPlace E | w.Divides a}.Finite :=
+  finite_divisors (ne_zero_of_mul_star_eq_natCast h_norm)
+
 /-- The conjugate product of a level generator factors at either of two distinct
 primes, with the other prime coprime to it.
 Formerly `New.Data.piM_mul_star_eq_levelPrime_mul_coprime`. -/
@@ -439,10 +455,12 @@ lemma piM_mul_star : D.piM * star D.piM = D.M := by
       (by simpa only [M, Nat.cast_mul] using D.piMBar_mul_star)
 
 @[simp]
-lemma piMBar_ne_zero : D.piMBar ≠ 0 := fun h_zero ↦ by
-  simpa [h_zero, NeZero.ne] using D.piMBar_mul_star
+lemma piMBar_ne_zero : D.piMBar ≠ 0 :=
+  NumberFields.ne_zero_of_mul_star_eq_natCast (N := D.M)
+    (by simpa only [M, Nat.cast_mul] using D.piMBar_mul_star)
 
-lemma piM_ne_zero : D.piM ≠ 0 := by simp
+lemma piM_ne_zero : D.piM ≠ 0 :=
+  NumberFields.ne_zero_of_mul_star_eq_natCast D.piM_mul_star
 
 /-- A finite place w of E whose prime ideal contains `D.piM` (`D.IsChosen w`) lies above p₀ or p₁.
 So the set of such places is the union over i = 0, 1 of the places that contain both `D.piM` and p_i
@@ -459,7 +477,7 @@ lemma q_eq_levelPrime (hw : ↑(D.levelPrime i) ∈ w.asIdeal) : w.q = D.levelPr
   q_eq_of_modEq_one (D.levelPrime_modEq_one i) hw
 
 lemma finite_isChosen : {w : FinPlace D.E | D.IsChosen w}.Finite :=
-  FinPlace.finite_divisors D.piM_ne_zero
+  FinPlace.finite_divisors_of_mul_star_eq_natCast D.piM_mul_star
 
 /-! ### The residue characters ω -/
 

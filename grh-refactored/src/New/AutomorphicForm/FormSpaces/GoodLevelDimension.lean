@@ -85,102 +85,204 @@ lemma finrank_range_piTensorElem_pos
 
 end Representation
 
+namespace AutomorphicForm
+
+open Finset Fintype LinearMap Module Representation Gf Subgroup
+
+open scoped Classical in
+/-- The good-form projection at the two chosen primes has positive dimension
+when the loss at each prime is bounded and the two bounds sum to less than one. -/
+lemma finrank_goodTupleFamilies_rowStage_pos
+    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+    [Nontrivial (NumberField.InfinitePlace (P.E s))]
+    {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ)
+    (h_prime : ∀ i, (p i).Prime) (h_injective : Function.Injective p)
+    (h_split : ∀ i, p i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_product : a * star a = (p 0 * p 1 : ℕ))
+    (h_levelRank : ∀ i, (2 * Fintype.card n) ^ 2 < p i)
+    {r k t B j : ℕ} (number : n ≃ Fin r) (weight : P.Φ s → ℕ)
+    (h_k : 0 < k) (h_sizes : k + t + 1 ≤ B) (h_r : Odd r) (h_t : Odd t)
+    (h_weight : ∀ v, 2 * (2 * B) ≤ liftWeightAt (weight v) B 1)
+    (h_lift : ∀ v, 2 * B ≤ liftWeightAt (weight v) B j)
+    (h_size : 500 * Fintype.card n ^ 3 ≤ B)
+    (V : Space (P.E s) n (signsWAt number k j)) (h_std : V.IsStd)
+    (q₂ : ℕ) [NeZero q₂] (A : ℝ) (loss : Fin 2 → ℝ)
+    (h_rank : 1 < Fintype.card n) (h_residueRank : ∀ i, Fintype.card n < p i)
+    (h_ratio : ∀ i, (1 + q₂ + 2 * Fintype.card n : ℝ) / p i ≤ 1)
+    (h_decay : ∀ i, 2 * Fintype.card n *
+      (2 * (Fintype.card n * Real.log (p i)) + 1) * A ≤ (Core.numInfPlaces (P.E s) : ℝ))
+    (h_budget : ∀ i, Core.numInfPlaces (P.E s) * ((1 + q₂ + 2 * Fintype.card n : ℝ) / p i) +
+      Real.exp (-A) ≤ loss i)
+    (h_total_loss : loss 0 + loss 1 < 1) :
+    letI : ∀ i, Fact (p i).Prime := fun i ↦ ⟨h_prime i⟩
+    let w := FinPlace.ofAbovePrimeDividing a p
+    let l := fun v ↦ paramWAt number (targetParameterAt k (weight v) B)
+    let S := (Fintype.piFinset fun _ ↦ goodTuples q₂ (Fintype.card n)).map
+      (Equiv.piCurry fun i (u : FinPlace.AbovePrimeDividing a (p i)) ↦ Polynomial (ResField u.val)).symm.toEmbedding
+    letI : IsConjApart w := CyclotomicTower.Parameters.isConjApart_ofAbovePrimeDividing h_split
+      (NumberFields.mul_star_eq_prime_mul_coprime h_product h_prime h_injective) h_injective
+    let rep := levelRep (w := w) (H := ⊥) (V.formRep (typeKernel l (signsWAt number k j)))
+      1 (MonoidHom.id _) (by simp)
+    0 < finrank ℂ (rep.asAlgebraHom (∑ c ∈ S, tupleIdem n c)).range := by
+  intro w l S rep
+  let : V.IsStd := h_std
+  let : ∀ i, Fact (p i).Prime := fun i ↦ ⟨h_prime i⟩
+  let : Nonempty n := Fintype.card_pos_iff.mp (zero_lt_one.trans h_rank)
+  have h_norm := NumberFields.mul_star_eq_prime_mul_coprime h_product h_prime h_injective
+  let : IsConjApart w := CyclotomicTower.Parameters.isConjApart_ofAbovePrimeDividing h_split h_norm h_injective
+  have h_gap : ∀ v, (toHCParam (signsWAt number k j) (l v)).HasGap (2 * B) :=
+    fun v ↦ hasGap_paramWAt (t := t) (weight := weight v)
+      number h_k h_sizes h_r h_t (h_weight v) j (h_lift v)
+  have h_regular := Exchange.weightsOfRegularParameter_spec h_gap
+  let K : Subgroup (Gf (P.E s) n) := levelOf w ⊥
+  let W := ↥(V.levelFormSubmodule (typeKernel l (signsWAt number k j)) K 1)
+  let : Module.Finite ℂ W :=
+    finite_levelFormSubmodule_of_hasGap_two_mul V l ⟨K, isOpen_levelOf⟩ h_size h_gap
+  have h_free (x : Gf (P.E s) n) : classAut stdRatPoints K x = ⊥ :=
+    classAut_eq_bot_of_le_levelOf_twoPrimeDivisors p 0 (h_split 0) (h_norm 0) (h_levelRank 0) le_rfl x
+  have h_freeAt (i : Fin 2) (x : Gf (P.E s) n) :
+      classAut stdRatPoints (levelOf (n := n)
+        (Subtype.val : FinPlace.AbovePrimeDividing a (p i) → FinPlace (P.E s)) ⊥) x = ⊥ :=
+    classAut_eq_bot_of_le_levelOf_abovePrimeDividing (h_split i) (h_norm i) (h_levelRank i) le_rfl x
+  let primeGroup (i : Fin 2) := ∀ u : FinPlace.AbovePrimeDividing a (p i), GL n (ResField u.val)
+  let levelEquiv : (∀ u, GL n (ResField (w u))) ≃* (∀ i, primeGroup i) :=
+    { toEquiv := Equiv.piCurry fun i (u : FinPlace.AbovePrimeDividing a (p i)) ↦ GL n (ResField u.val)
+      map_mul' := fun _ _ ↦ rfl }
+  let : Fintype (∀ u : (Σ i : Fin 2, FinPlace.AbovePrimeDividing a (p i)), GL n (ResField (w u))) :=
+    Fintype.ofFinite _
+  let : ∀ i, Fintype (primeGroup i) := fun _ ↦ Fintype.ofFinite _
+  let ρ : Representation ℂ (∀ i, primeGroup i) W := rep.comp levelEquiv.symm.toMonoidHom
+  let primeRep (i : Fin 2) : Representation ℂ (primeGroup i) W := ρ.comp (MonoidHom.mulSingle primeGroup i)
+  let good (i : Fin 2) : MonoidAlgebra ℂ (primeGroup i) :=
+    ∑ c ∈ goodTuples q₂ (Fintype.card n),
+      tupleIdem (k := fun u : FinPlace.AbovePrimeDividing a (p i) ↦ ResField u.val) n c
+  have h_coeff (i : Fin 2) : ((1 - good i).coeff 1).re ≤ loss i := by
+    have h_card (u : FinPlace.AbovePrimeDividing a (p i)) : Nat.card (ResField u.val) = p i := by
+      rw [card_ResField, CyclotomicTower.Parameters.q_eq_of_modEq_one (h_split i) u.property.2]
+    exact (re_coeff_one_sub_sum_tupleIdem_le _ A h_card rfl
+      (CyclotomicTower.Parameters.card_abovePrimeDividing (h_split i) (h_norm i))
+      h_rank (h_residueRank i) (h_ratio i) le_rfl (h_decay i)).trans (h_budget i)
+  have h_trace (i : Fin 2) (g : primeGroup i) (hg : g ≠ 1) :
+      trace ℂ W (primeRep i g) = 0 := by
+    let b : Fin 2 := i.rev
+    have hbi : b ≠ i := by fin_cases i <;> decide
+    have h_ne : levelEquiv.symm (Pi.mulSingle i g) ≠ 1 := by
+      intro h
+      apply hg
+      have h' := congrArg (fun u ↦ levelEquiv u i) h
+      simpa using h'
+    have h_trivial (u : FinPlace.AbovePrimeDividing a (p b)) :
+        levelEquiv.symm (Pi.mulSingle i g) ⟨b, u⟩ = 1 := by
+      calc
+        _ = (Pi.mulSingle i g : ∀ i, primeGroup i) b u := rfl
+        _ = 1 := by rw [Pi.mulSingle_eq_of_ne hbi]; rfl
+    exact trace_levelRep_eq_zero_of_eq_one_at_placeFamily w V h_regular h_free b
+      (h_freeAt b) _ h_ne h_trivial
+  have h_proj :
+      ρ.asAlgebraHom (piTensorElem good) = rep.asAlgebraHom (∑ c ∈ S, tupleIdem n c) := by
+    have h_coeff_eq (u : ∀ i, primeGroup i) :
+        (piTensorElem good).coeff u = (∑ c ∈ S, tupleIdem n c).coeff (levelEquiv.symm u) := by
+      simp [good, S, tupleIdem, prod_univ_sum, Fintype.prod_sigma, levelEquiv, Sigma.uncurry]
+      rfl
+    simp_rw [asAlgebraHom_eq_sum]
+    refine Fintype.sum_equiv levelEquiv.symm.toEquiv _ _ fun u ↦ ?_
+    rw [h_coeff_eq]
+    rfl
+  have h_idem (i : Fin 2) : IsIdempotentElem (good i) :=
+    (isCentralProj_sum_tupleIdem : IsCentralProj (good i)).isIdempotentElem
+  have h_dim : 0 < finrank ℂ W := by
+    rw [← (Space.algFormEquiv V h_regular K).finrank_eq]
+    exact finrank_levelSpace_smoothFormRep_pos
+      (e := (stdSpace (P.E s) n).embFin)
+      (ρ := (stdSpace (P.E s) n).weightRep
+        (Exchange.regularParameterColumns l) (Exchange.regularParameterDetExp l))
+      (χ := 1) h_free (finrank_pos_iff.2 inferInstance)
+  rw [← h_proj]
+  exact Representation.finrank_range_piTensorElem_pos ρ good h_idem h_trace loss h_coeff h_total_loss h_dim
+
+open scoped Classical in
+/-- The dimension of the initial good forms is nonzero by comparison with
+the positive-dimensional good forms at a definite row stage. -/
+lemma finrank_goodTupleFamilies_grid_ne_zero
+    {P : CyclotomicTower.Parameters} {s : ℕ} {n : Type} [Fintype n] [DecidableEq n]
+    [Nontrivial (NumberField.InfinitePlace (P.E s))] [HasPrimitiveRoot5040 (P.E s)]
+    {a : NumberField.RingOfIntegers (P.E s)} (p : Fin 2 → ℕ)
+    (h_prime : ∀ i, (p i).Prime) (h_injective : Function.Injective p)
+    (h_split : ∀ i, p i ≡ 1 [MOD P.q₁ s * P.d])
+    (h_product : a * star a = (p 0 * p 1 : ℕ))
+    (h_levelRank : ∀ i, (2 * Fintype.card n) ^ 2 < p i)
+    {r k t B j : ℕ} (number : n ≃ Fin r) (weight : P.Φ s → ℕ)
+    (h_k : 0 < k) (h_sizes : k + t + 1 ≤ B) (h_r : Odd r) (h_t : Odd t)
+    (h_weight : ∀ v, 2 * (2 * B) ≤ liftWeightAt (weight v) B 1)
+    (h_lift : ∀ v, 2 * B ≤ liftWeightAt (weight v) B j)
+    (h_size : 500 * Fintype.card n ^ 3 ≤ B)
+    (h_even : Even (Core.numInfPlaces (P.E s)))
+    (h_large : gapThreshold n (10 * Fintype.card n ^ 5) ≤ 2 * B)
+    (V₀ : Space (P.E s) n (gridSignsAt number k t 0 false 0 0))
+    (V : Space (P.E s) n (signsWAt number k j)) (h_std : V.IsStd)
+    (q₂ : ℕ) [NeZero q₂] (A : ℝ) (loss : Fin 2 → ℝ)
+    (h_rank : 1 < Fintype.card n) (h_residueRank : ∀ i, Fintype.card n < p i)
+    (h_ratio : ∀ i, (1 + q₂ + 2 * Fintype.card n : ℝ) / p i ≤ 1)
+    (h_decay : ∀ i, 2 * Fintype.card n *
+      (2 * (Fintype.card n * Real.log (p i)) + 1) * A ≤ (Core.numInfPlaces (P.E s) : ℝ))
+    (h_budget : ∀ i, Core.numInfPlaces (P.E s) * ((1 + q₂ + 2 * Fintype.card n : ℝ) / p i) +
+      Real.exp (-A) ≤ loss i)
+    (h_total_loss : loss 0 + loss 1 < 1) :
+    letI : ∀ i, Fact (p i).Prime := fun i ↦ ⟨h_prime i⟩
+    let w := FinPlace.ofAbovePrimeDividing a p
+    let l := fun v ↦ paramWAt number (targetParameterAt k (weight v) B)
+    let S := (Fintype.piFinset fun _ ↦ goodTuples q₂ (Fintype.card n)).map
+      (Equiv.piCurry fun i (u : FinPlace.AbovePrimeDividing a (p i)) ↦ Polynomial (ResField u.val)).symm.toEmbedding
+    letI : IsConjApart w := CyclotomicTower.Parameters.isConjApart_ofAbovePrimeDividing h_split
+      (NumberFields.mul_star_eq_prime_mul_coprime h_product h_prime h_injective) h_injective
+    let rep := levelRep (w := w) (H := ⊥) (V₀.formRep (typeKernel l (gridSignsAt number k t 0 false 0 0)))
+      1 (MonoidHom.id _) (by simp)
+    finrank ℂ (rep.asAlgebraHom (∑ c ∈ S, tupleIdem n c)).range ≠ 0 := by
+  intro w l S rep
+  let : ∀ i, Fact (p i).Prime := fun i ↦ ⟨h_prime i⟩
+  let : IsConjApart w := CyclotomicTower.Parameters.isConjApart_ofAbovePrimeDividing h_split
+    (NumberFields.mul_star_eq_prime_mul_coprime h_product h_prime h_injective) h_injective
+  have h_eq := finrank_goodTupleFamilies_grid_eq_rowStage (w := w) h_even h_rank number weight
+    h_k h_sizes h_r h_t h_weight h_lift h_size h_large V₀ V q₂ (0 : Fin 2)
+  have h_pos := finrank_goodTupleFamilies_rowStage_pos (a := a) p h_prime h_injective h_split
+    h_product h_levelRank number weight h_k h_sizes h_r h_t h_weight h_lift h_size
+    V h_std q₂ A loss h_rank h_residueRank h_ratio h_decay h_budget h_total_loss
+  exact h_eq.trans_ne h_pos.ne'
+
+end AutomorphicForm
+
+/-! ## Standard data -/
+
 namespace New.Data
 
 open Finset Fintype LinearMap Module Representation
 
 variable {P : Parameters} (D : Data P)
 
-/-- On the definite space the image of the product of the two good idempotents has positive
-dimension. Each complementary idempotent discards at most `b⁻⁸ / 2` of the dimension. -/
-private lemma finrank_goodForm_spaceW_pos :
-    0 < finrank ℂ (D.GoodForm (D.spaceW D.m)) := by
-  classical
-  let W := ↥(D.PrincipalForm (D.spaceW D.m))
-  let primeGroup (i : Fin 2) := ∀ w : D.ChosenPlace i, GL D.RowIndex (ResField w.val)
-  let levelEquiv : D.chosenGL ≃* (∀ i : Fin 2, primeGroup i) :=
-    { toEquiv := Equiv.piCurry fun i (w : D.ChosenPlace i) ↦ GL D.RowIndex (ResField w.val)
-      map_mul' := fun _ _ ↦ rfl }
-  let _ : Fintype D.chosenGL := Fintype.ofFinite _
-  let _ : ∀ i : Fin 2, Fintype (primeGroup i) := fun _ ↦ Fintype.ofFinite _
-  let ρ₀ : Representation ℂ D.chosenGL W := D.principalRep (D.spaceW D.m)
-  let ρ : Representation ℂ (∀ i, primeGroup i) W := ρ₀.comp levelEquiv.symm.toMonoidHom
-  let primeRep (i : Fin 2) : Representation ℂ (primeGroup i) W :=
-    ρ.comp (MonoidHom.mulSingle primeGroup i)
-  let good (i : Fin 2) : MonoidAlgebra ℂ (primeGroup i) :=
-    ∑ c ∈ goodTuples (P.q₂ D.towerExp) (card D.RowIndex),
-      tupleIdem (k := fun w : D.ChosenPlace i ↦ ResField w.val) D.RowIndex c
-  have h_coeff (i : Fin 2) : ((1 - good i).coeff 1).re ≤ (D.b ^ 8)⁻¹ / 2 := by
-    have h_small : D.f * ((1 + P.q₂ D.towerExp + 2 * card D.RowIndex) / D.levelPrime i) +
-        Real.exp (-(9 * D.logB)) ≤ (D.b ^ 8)⁻¹ / 2 := D.le_of_hasLogBound
-    have h_card (w : D.ChosenPlace i) : Nat.card (ResField w.val) = D.levelPrime i := by
-      rw [card_ResField, D.q_eq_levelPrime w.property.right]
-    have h_len : 1 < card D.RowIndex := D.nat_lt_of_hasLogBound
-    have h_len_prime : card D.RowIndex < D.levelPrime i := D.nat_lt_of_hasLogBound
-    have h_ratio : (1 + P.q₂ D.towerExp + 2 * card D.RowIndex : ℝ) / D.levelPrime i ≤ 1 :=
-      D.le_of_hasLogBound
-    have h_size : 2 * card D.RowIndex *
-        (2 * (card D.RowIndex * Real.log (D.levelPrime i)) + 1) * (9 * D.logB) ≤ (D.f : ℝ) :=
-      D.le_of_hasLogBound
-    exact (re_coeff_one_sub_sum_tupleIdem_le _ (9 * D.logB) h_card rfl
-      (D.card_chosenPlace i) h_len h_len_prime h_ratio le_rfl h_size).trans h_small
-  have h_trace_ne (i : Fin 2) (g : primeGroup i) (hg : g ≠ 1) :
-      LinearMap.trace ℂ W (primeRep i g) = 0 := by
-    let j : Fin 2 := if i = 0 then 1 else 0
-    have hji : j ≠ i := by fin_cases i <;> simp [j]
-    have h_ne : levelEquiv.symm (Pi.mulSingle i g) ≠ 1 := by
-      intro h
-      apply hg
-      have h' := congrArg (fun s : D.chosenGL ↦ levelEquiv s i) h
-      simpa using h'
-    have h_trivial (w : D.ChosenPlace j) : levelEquiv.symm (Pi.mulSingle i g) ⟨j, w⟩ = 1 := by
-      change (Pi.mulSingle i g : ∀ k, primeGroup k) j w = 1
-      rw [Pi.mulSingle_eq_of_ne hji]
-      rfl
-    exact AutomorphicForm.trace_levelRep_eq_zero_of_eq_one_at_placeFamily
-      (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) (D.spaceW D.m)
-      (Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW)
-      (D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound) j
-      (D.classAut_eq_bot_of_le_levelOf_chosenPlace j le_rfl D.nat_le_of_hasLogBound)
-      _ h_ne h_trivial
-  have h_e₀ : ρ.asAlgebraHom (piTensorElem good) = ρ₀.asAlgebraHom D.e₀ := by
-    have h_coeff_eq (s : ∀ i, primeGroup i) :
-        (piTensorElem good).coeff s = D.e₀.coeff (levelEquiv.symm s) := by
-      simp [good, e₀, goodTupleFamilies, tupleIdem, prod_univ_sum, Fintype.prod_sigma, levelEquiv,
-        Sigma.uncurry]
-      rfl
-    simp_rw [asAlgebraHom_eq_sum]
-    refine Fintype.sum_equiv levelEquiv.symm.toEquiv _ _ fun s ↦ ?_
-    rw [h_coeff_eq]
-    rfl
-  have h_idem (i : Fin 2) : IsIdempotentElem (good i) :=
-    (isCentralProj_sum_tupleIdem : IsCentralProj (good i)).isIdempotentElem
-  have h_b : 1000 ≤ D.b := D.le_of_hasLogBound
-  have h_bsmall : (D.b ^ 8)⁻¹ < 1 := by grw [← h_b]; norm_num
-  have h_total_loss : (D.b ^ 8)⁻¹ / 2 + (D.b ^ 8)⁻¹ / 2 < 1 := by linarith only [h_bsmall]
-  have h_dim : 0 < finrank ℂ W := by
-    have h_weight := Exchange.weightsOfRegularParameter_spec D.hasGap_signsY_paramW
-    have h_free (x : Gf D.E D.RowIndex) :
-        classAut (stdSpace D.E D.RowIndex).embFin.range D.chosenLevel x = ⊥ :=
-      D.classAut_eq_bot_of_le_chosenLevel le_rfl D.nat_le_of_hasLogBound x
-    rw [← (Space.algFormEquiv (D.spaceW D.m) h_weight D.chosenLevel).finrank_eq]
-    exact finrank_levelSpace_smoothFormRep_pos
-      (e := (stdSpace D.E D.RowIndex).embFin)
-      (ρ := (stdSpace D.E D.RowIndex).weightRep
-        (Exchange.regularParameterColumns D.paramW) (Exchange.regularParameterDetExp D.paramW))
-      (χ := 1) h_free (finrank_pos_iff.2 inferInstance)
-  have h_positive : 0 < finrank ℂ (ρ₀.asAlgebraHom D.e₀).range := by
-    rw [← h_e₀]
-    exact Representation.finrank_range_piTensorElem_pos ρ good h_idem h_trace_ne
-      (fun _ ↦ (D.b ^ 8)⁻¹ / 2) h_coeff h_total_loss h_dim
-  exact h_positive
-
 /-- The good target forms have nonzero dimension. The definite-space comparison transfers the
 positive dimension obtained from the two prime projectors. -/
 lemma finrank_targetForm_ne_zero : finrank ℂ D.TargetForm ≠ 0 := by
-  let j : D.LiftIndex := ⟨D.m, D.nat_le_of_hasLogBound, le_rfl⟩
-  have h_eq := D.targetDim_eq_finrank_goodForm_spaceW j
-  exact (h_eq.trans_ne D.finrank_goodForm_spaceW_pos.ne')
+  classical
+  have h_card : Fintype.card D.RowIndex ≤ 2 * D.n D.m := D.nat_le_of_hasLogBound
+  have h_rank₄ : Fintype.card D.RowIndex ≤ 4 * D.n D.m := h_card.trans (by omega)
+  have h_rank (i : Fin 2) : (2 * Fintype.card D.RowIndex) ^ 2 < D.levelPrime i :=
+    (Nat.pow_le_pow_left (Nat.mul_le_mul_left 2 h_rank₄) 2).trans_lt D.nat_lt_of_hasLogBound
+  have h_b : 1000 ≤ D.b := D.le_of_hasLogBound
+  have h_bsmall : (D.b ^ 8)⁻¹ < 1 := by grw [← h_b]; norm_num
+  exact AutomorphicForm.finrank_goodTupleFamilies_grid_ne_zero
+    (a := D.piM) D.levelPrime D.levelPrime_prime D.levelPrime_injective
+    D.levelPrime_modEq_one D.piM_mul_star h_rank
+    (t := D.t) (B := D.halfGap) (j := D.m) D.basisNumber D.weight D.k_pos
+    D.k_add_t_add_one_le_halfGap D.r_odd D.t_odd
+    (fun v ↦ (D.nat_le_of_hasLogBound : 2 * D.gap ≤ D.liftWeight 1 v))
+    (fun v ↦ (D.nat_le_of_hasLogBound : D.gap ≤ D.liftWeight D.m v))
+    (by simpa only [D.card_rowIndex] using (D.nat_le_of_hasLogBound : 500 * D.r ^ 3 ≤ D.halfGap))
+    D.f_even
+    (D.nat_le_of_hasLogBound : gapThreshold D.RowIndex (10 * Fintype.card D.RowIndex ^ 5) ≤ D.gap)
+    (D.spaceY 0) (D.spaceW D.m) D.instIsStdERowIndexSpaceWM (P.q₂ D.towerExp) (9 * D.logB) (fun _ ↦ (D.b ^ 8)⁻¹ / 2)
+    D.nat_lt_of_hasLogBound (fun _ ↦ D.nat_lt_of_hasLogBound)
+    (fun _ ↦ D.le_of_hasLogBound) (fun _ ↦ D.le_of_hasLogBound)
+    (fun _ ↦ D.le_of_hasLogBound) (by linarith only [h_bsmall])
 
 /-- The good target forms have positive dimension. -/
 lemma targetDim_pos : 0 < D.targetDim := D.finrank_targetForm_ne_zero.pos

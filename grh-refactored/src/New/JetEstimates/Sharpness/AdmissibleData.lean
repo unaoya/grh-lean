@@ -314,7 +314,7 @@ lemma hasSharpnessCouplings_of_degreeConditions {D : Data P} {l : D.Φ × Unit �
   refine CyclotomicTower.Parameters.hasSharpnessCouplings_of_nearPairs D.sparse
     (fun {u v} hu hv ↦ (D.placeClass_of_mem_bPlaces u hu).trans (D.placeClass_of_mem_bPlaces v hv).symm)
     (HasLogBound.pos D).le (by positivity) (fun τ hτ ↦ by rw [D.cast_weight, ite_eq_right hτ])
-    D.weight_le_b (fun _ hτ ↦ D.b_le_weight hτ) hk_pos
+    D.weight_le_b (fun τ hτ ↦ by rw [D.weight_eq_ite, ite_eq_left hτ, D.cast_natB]) hk_pos
     D.le_of_hasLogBound D.nat_le_of_hasLogBound (Nat.le_mul_of_pos_right _ D.t_odd.pos) ?_ hl
   calc
     _ ≤ 6 * D.b / D.k := by

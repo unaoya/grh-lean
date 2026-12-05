@@ -931,22 +931,274 @@ lemma norm_branchingClassPeriod_le_of_delta_and_shortForm
 
 end IsGridPathDatum
 
-/-- A principal grid level has trivial class stabilisers when its selected
-places meet the residue cardinality bound for the node rank. -/
-lemma classAut_gridNodeLevel_eq_bot_of_sq_lt_common_residueCard
-    {E I : Type} [Field E] [CMType E] [Nontrivial (NumberField.InfinitePlace E)]
-    [Fintype I] {ι : GridNode → Type} [∀ v, Fintype (ι v)] [∀ v, DecidableEq (ι v)]
-    {M N : Modulus E} {π : NumberField.RingOfIntegers E} {depth q : ℕ} [NeZero depth]
-    (hM : M.ideal ≤ N.ideal) (hN : N.ideal = Ideal.span {π ^ depth})
-    (p : GridNode) (w : I → FinPlace E) (hw : Function.Injective w)
-    (hπ : ∀ i, π ∈ (w i).asIdeal)
-    (h_card : Fintype.card I = Core.numInfPlaces E)
-    (h_q : ∀ i, (w i).q = q) (h_size : (2 * Fintype.card (ι p)) ^ 2 < q)
-    (g : Gf E (ι p)) :
-    classAut stdRatPoints (gridNodeLevel (ι := ι) M (Ideal.Quotient.factor hM) p) g = ⊥ := by
-  have h_level := (gridNodeLevel_le_principalLevel (ι := ι) hM hN p).trans
-    (principalLevel_le_levelOf_of_dvd hπ (dvd_pow_self π (NeZero.ne depth)))
-  exact AutomorphicForm.classAut_eq_bot_of_sq_lt_common_residueCard hw h_card h_q h_size h_level g
+open NumberField Space Finset Matrix in
+/-- The last path gives an integral and conjugate-norm bounded period family on
+the short forms, with the denominator and norm factors from the path. -/
+theorem isBoundedIntegralPeriodFamily_of_lastPathData
+    {P : Parameters} {tower : ℕ} {Θ I : Type}
+    [Fintype I] [Nontrivial (InfinitePlace (P.E tower))]
+    {ι : GridNode → Type} [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
+    {m rank : ℕ} (M T : Θ → Modulus (P.E tower))
+    (hM : ∀ θ, (M θ).ideal ≤ (T θ).ideal)
+    {a : RingOfIntegers (P.E tower)} (hT : ∀ θ, (T θ).ideal = Ideal.span {a})
+    (diag : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Θ → Bool → ℕ → AutChar (P.E tower))
+    {base : ∀ w : FinPlace (P.E tower), MulChar (ResField w) ℂ}
+    (twist : Θ → ∀ w : FinPlace (P.E tower), MulChar (ResField w) ℂ)
+    {chosen : Set (FinPlace (P.E tower))} {Q : Θ → Set (FinPlace (P.E tower))}
+    (h_places : ∀ θ, chosen ∪ Q θ ⊆ (M θ).places)
+    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ θ w, w ∉ Q θ → twist θ w = 1)
+    {sourceWeight targetWeight : Bool → ℕ → InfinitePlace (P.E tower) → ℤ}
+    (h_source : ∀ θ z j, (source θ z j).HasWeight (sourceWeight z j) (gridLiftTamePart base (twist θ) z j))
+    (h_target : ∀ θ z j, (target θ z j).HasWeight (targetWeight z j) (gridLiftTamePart base (twist θ) z j))
+    (Ψ : ∀ θ, GridEdgeTuple (M θ).ResidueRing ι → ℂ) (termsBound : Θ → ℕ)
+    (hΨ : ∀ θ, IsGridPathDatum
+      (gridLevelAndDiagonalGroup (ι := ι) m
+        (fun z ↦ gridNodeResidueLevel (Ideal.Quotient.factor (hM θ)) (z, 0, m))
+        (fun j ↦ Exchange.blockInlGL (diag j)))
+      (gridEdgeResidueCharacter (M θ) (gridLiftTamePart base (twist θ)))
+      (termsBound θ) (TwoGridPath.last m).edges (Ψ θ))
+    {κ : Bool → InfinitePlace (P.E tower) → ℕ → ℕ}
+    {e : Bool → ℕ → InfinitePlace (P.E tower) → ℤ}
+    (h_weight : ∀ z j, sourceWeight z j = e z (j + 1))
+    (h_lift : ∀ z j, IsLiftWeight (ι (z, j, m)) (ι (z, j + 1, m)) (κ z) (targetWeight z j) (e z j))
+    {s : ∀ z : Bool, ι (z, 0, m) → ℤˣ}
+    {l₀ : ∀ z, InfinitePlace (P.E tower) → ι (z, 0, m) → ℤ}
+    (V : ∀ z, Space (P.E tower) (ι (z, 0, m)) (s z)) [∀ z, (V z).IsStd]
+    (hl₀ : ∀ z, IsHCParam (κ z) (e z 0) (l₀ z))
+    [Nonempty (ι (false, m, m))]
+    {l : InfinitePlace (P.E tower) → ι (false, m, m) → ℤ}
+    {l' : InfinitePlace (P.E tower) → ι (true, m, m) → ℤ}
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    (hl' : IsHCParam (κ true) (e true m) l')
+    (h_interlace : ∀ (τ : InfinitePlace (P.E tower)) (x : ℤ),
+      (#{j : ι (true, m, m) | x < l' τ j} - #{i : ι (false, m, m) | x < l τ i} : ℤ) ∈ Icc 0 1)
+    (S : Θ → LevelPlaces (P.E tower)) (h_places_S : ∀ θ i, (S θ).placeAt i ∈ (M θ).places)
+    (selected : ∀ θ, I → (S θ).ChosenIndex) (hw : ∀ θ, ((S θ).chosenPlace ∘ selected θ).Injective)
+    (h_card : Fintype.card I = Core.numInfPlaces (P.E tower)) {qPlaces : ℕ}
+    (h_q : ∀ θ i, ((S θ).chosenPlace (selected θ i)).q = qPlaces)
+    (h_size_places : ∀ (z : Bool) (j : ℕ), j ≤ m → (2 * Fintype.card (ι (z, j, m))) ^ 2 < qPlaces)
+    (h_chosenLevel : ∀ θ (z : Bool) (j : ℕ), j ≤ m →
+      gridNodeLevel (ι := ι) (M θ) (Ideal.Quotient.factor (hM θ)) (z, j, m) ≤
+        levelOf ((S θ).chosenPlace ∘ selected θ) ⊥)
+    (h_rank : ∀ p : GridNode, p.2 ≤ (m, m) → Fintype.card (ι p) ≤ rank)
+    {A₀ depth columnRank rowRank lineScale : ℕ} [NeZero A₀] [NeZero lineScale]
+    (q : Θ → ℕ) (h_modulus : ∀ θ, ((q θ * A₀ ^ depth : ℕ) : 𝓞 (P.E tower)) ∈ (M θ).ideal)
+    (hα : (lineScale : 𝔸f (P.E tower)) * (WeilData.α (E := P.E tower)).val ∈ Ô (P.E tower))
+    (hα_inv : (WeilData.α (E := P.E tower))⁻¹.val ∈ Ô (P.E tower))
+    (h_column : ∀ z j, j ≤ m → Fintype.card (ι (z, j, m)) ≤ 2 * columnRank)
+    (h_boxes : ∀ z j, j < m → boxes (κ z) (Fintype.card (ι (z, j + 1, m))) ≤ depth * rowRank ^ 4)
+    (θ₀ : Θ) {B G H : ℝ} (hG : 0 ≤ G) (hH : 0 ≤ H)
+    (h_terminal : boxes (κ true) (Fintype.card (ι (true, m, m))) ≤ depth * rowRank ^ 4)
+    (indexBound : ℕ) [NeZero indexBound]
+    (h_level : (indexBound : RingOfIntegers (P.E tower)) ∈ (M θ₀).ideal)
+    {d : ℕ} [NeZero d] (hd : (d : RingOfIntegers (P.E tower)) ∈ differentIdeal ℤ (RingOfIntegers (P.E tower)))
+    {B₀ B₁ : ℝ}
+    (h_basis : let f := Core.numInfPlaces (P.E tower)
+      let c : ℕ := 1 + 2 * (6 * d * (f * rank) ^ 2) ^ 3
+      (4 * f * rank ^ 2 : ℕ) * Real.log c ≤ B₀)
+    (h_index : (2 * Core.numInfPlaces (P.E tower) * rank ^ 2 : ℕ) ≤ B₁)
+    (h_count : Real.exp (B₀ + B₁ * Real.log indexBound) ≤ H)
+    (h_size : ∀ (σ : ℂ ≃+* ℂ) z j, j < m →
+      P.jetSizeBound tower (ι (z, j, m)) (ι (z, j + 1, m)) 1 1
+        (Fintype.card (P.Φ tower × Fin (Fintype.card (ι (z, j, m)))) *
+          (((depth * rowRank ^ 4 : ℕ) : ℝ) / 1 + Real.log (depth * rowRank ^ 4).factorial +
+            (depth * rowRank ^ 4 : ℕ) * |Real.log (‖σ 1‖ ^ 2 / P.bigOmega tower)|) / 2) ≤ G) :
+    let F := levelSpace ((V true).formRep (FormKernel.ofWeight (V true) (κ true) (e true 0) (hl₀ true)))
+      (principalLevel (ι (true, 0, m)) a)
+    let Y : Set F := {f | IsIntegralAndWeylNormSqLe B ((V true).toAlgForm (hl₀ true) f.val)}
+    let ρ (θ : Θ) := Ideal.Quotient.factor (hM θ)
+    let K (θ : Θ) := levelOf (n := ι (false, 0, m)) (S θ).placeAt ⊥
+    let y (θ : Θ) (f : F) (x : Gf (P.E tower) (ι (false, 0, m))) (v : WeylIndex (ι (false, 0, m)) (κ false) → ℂ)
+        (z : Bool) : (V z).Form (FormKernel.ofWeight (V z) (κ z) (e z 0) (hl₀ z)) :=
+      z.rec ((V false).automorphicDeltaForm (hl₀ false) (K θ) x v) f.val
+    let k (θ : Θ) (z : Bool) (j : ℕ) := thetaKernel (h_lift z j) (1 * P.jetScale tower)
+      (h_weight z j ▸ h_source θ z j) (h_target θ z j) (gridNodeLevel (ι := ι) (M θ) (ρ θ) (z, j, m))
+    let terminal (θ : Θ) (f : F) (x : Gf (P.E tower) (ι (false, 0, m))) (v : WeylIndex (ι (false, 0, m)) (κ false) → ℂ)
+        (X : GridEdgeTuple (M θ).ResidueRing ι) (z : Bool) :=
+      chain (k θ z) (fun j ↦ gridEdgeVacuumDatum (M θ) (P.vacuumScale tower) X (rowEdge z j m)) m
+        ((V z).toAlgForm (hl₀ z) (y θ f x v z))
+    let Ξ (θ : Θ) (f : F) (x : Gf (P.E tower) (ι (false, 0, m))) (v : WeylIndex (ι (false, 0, m)) (κ false) → ℂ) :=
+      branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := fun z ↦ e z m)
+        (gridTuplesOn (M θ).ResidueRing ι (TwoGridPath.last m).edges) (Ψ θ)
+        (gridNodeLevel (ι := ι) (M θ) (ρ θ) (false, m, m)) (diag m) hl
+        (branchingFlipPoint (M θ) (diag m) m) (terminal θ f x v)
+    let edgeDenominator := liftDenominator A₀ depth (Core.numInfPlaces (P.E tower)) columnRank P.d rowRank
+    let pairingDenominator := branchingPairingDenominator (ι (true, m, m)) (κ true) (e true m) l
+      (A₀ ^ depth) lineScale m
+    let denominator := gridPathPeriodDenominator (TwoGridPath.last m) pairingDenominator (fun _ ↦ edgeDenominator)
+    let terms := termsBound θ₀ * edgeMatrixCountBound (M θ₀).ResidueRing rank ^ (2 * m)
+    let boxBound := depth * rowRank ^ 4
+    let C : ℝ := (terms * (H ^ m * H ^ (m + 1)) * (((boxBound ^ boxBound) ^ 3 : ℕ) * G ^ m * G ^ m)) * √B
+    IsBoundedIntegralPeriodFamily θ₀ Y denominator (fun _ ↦ C) (fun p θ ↦ p.Coprime (q θ)) Ξ := by
+  intro F Y ρ K y k terminal Ξ edgeDenominator pairingDenominator denominator terms boxBound C
+  have h_edge : edgeDenominator ≠ 0 := by simp [edgeDenominator, liftDenominator, NeZero.ne]
+  have h_denominator : denominator ≠ 0 :=
+    (lastPathPeriodDenominator_branching_ne_zero_and_log
+      (n' := ι (true, m, m)) (κ true) (e true m) l (A₀ ^ depth) lineScale m edgeDenominator
+      (pow_ne_zero _ (NeZero.ne A₀)) (NeZero.ne lineScale) h_edge).1
+  refine ⟨h_denominator, fun _ ↦ by dsimp only [C]; positivity, ?_, ?_⟩
+  · intro f hf θ p _ j hp x hx v
+    let : PadicPlace p := j
+    exact IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing_of_delta_and_shortForm
+      (M θ) (T θ) (hM θ) diag (source θ) (target θ) (h_places θ) h_base (h_twist θ)
+      (h_source θ) (h_target θ) (hΨ θ) h_weight h_lift V hl₀ (hT θ) (S θ).placeAt (h_places_S θ)
+      f hf hl hl' h_interlace ((S θ).chosenPlace ∘ selected θ) (hw θ) h_card (h_q θ)
+      h_size_places (h_chosenLevel θ) h_rank hp (h_modulus θ) hα hα_inv h_column h_boxes x hx v
+  · intro f hf σ x v
+    have h_norm := IsGridPathDatum.norm_branchingClassPeriod_le_of_delta_and_shortForm
+      (M θ₀) (T θ₀) (hM θ₀) diag (source θ₀) (target θ₀) (h_places θ₀) h_base (h_twist θ₀)
+      (h_source θ₀) (h_target θ₀) (hΨ θ₀) h_weight h_lift V hl₀ (hT θ₀) (S θ₀) (h_places_S θ₀)
+      f hf hl hl' h_interlace (selected θ₀) (hw θ₀) h_card (h_q θ₀)
+      h_size_places (h_chosenLevel θ₀) h_rank σ hG hH h_terminal indexBound h_level hd
+      h_basis h_index h_count h_boxes (h_size σ) x v
+    exact h_norm.trans_eq (by dsimp only [C, terms, boxBound]; ring)
+
+open NumberField Space Finset Matrix in
+/-- The short forms at the chosen principal level and their last-path period
+bounds give a spanning family after the central projection. -/
+theorem span_auxiliaryLifts_of_lastPathData
+    {P : Parameters} {tower : ℕ} {Θ I Hα U : Type}
+    [Group Hα] [Fintype Hα] [AddCommGroup U] [Module ℂ U]
+    [Fintype I] [Nontrivial (InfinitePlace (P.E tower))]
+    {ι : GridNode → Type} [∀ p, Fintype (ι p)] [∀ p, DecidableEq (ι p)]
+    {m rank : ℕ} (M T : Θ → Modulus (P.E tower))
+    (hM : ∀ θ, (M θ).ideal ≤ (T θ).ideal)
+    {a : RingOfIntegers (P.E tower)} (hT : ∀ θ, (T θ).ideal = Ideal.span {a})
+    (diag : ∀ j, ι (false, j, j) ⊕ Unit ≃ ι (true, j, j))
+    (source target : Θ → Bool → ℕ → AutChar (P.E tower))
+    {base : ∀ w : FinPlace (P.E tower), MulChar (ResField w) ℂ}
+    (twist : Θ → ∀ w : FinPlace (P.E tower), MulChar (ResField w) ℂ)
+    {chosen : Set (FinPlace (P.E tower))} {Q : Θ → Set (FinPlace (P.E tower))}
+    (h_places : ∀ θ, chosen ∪ Q θ ⊆ (M θ).places)
+    (h_base : ∀ w ∉ chosen, base w = 1) (h_twist : ∀ θ w, w ∉ Q θ → twist θ w = 1)
+    {sourceWeight targetWeight : Bool → ℕ → InfinitePlace (P.E tower) → ℤ}
+    (h_source : ∀ θ z j, (source θ z j).HasWeight (sourceWeight z j) (gridLiftTamePart base (twist θ) z j))
+    (h_target : ∀ θ z j, (target θ z j).HasWeight (targetWeight z j) (gridLiftTamePart base (twist θ) z j))
+    (Ψ : ∀ θ, GridEdgeTuple (M θ).ResidueRing ι → ℂ) (termsBound : Θ → ℕ)
+    (hΨ : ∀ θ, IsGridPathDatum
+      (gridLevelAndDiagonalGroup (ι := ι) m
+        (fun z ↦ gridNodeResidueLevel (Ideal.Quotient.factor (hM θ)) (z, 0, m))
+        (fun j ↦ Exchange.blockInlGL (diag j)))
+      (gridEdgeResidueCharacter (M θ) (gridLiftTamePart base (twist θ)))
+      (termsBound θ) (TwoGridPath.last m).edges (Ψ θ))
+    {κ : Bool → InfinitePlace (P.E tower) → ℕ → ℕ}
+    {e : Bool → ℕ → InfinitePlace (P.E tower) → ℤ}
+    (h_weight : ∀ z j, sourceWeight z j = e z (j + 1))
+    (h_lift : ∀ z j, IsLiftWeight (ι (z, j, m)) (ι (z, j + 1, m)) (κ z) (targetWeight z j) (e z j))
+    {s : ∀ z : Bool, ι (z, 0, m) → ℤˣ}
+    {l₀ : ∀ z, InfinitePlace (P.E tower) → ι (z, 0, m) → ℤ}
+    (V : ∀ z, Space (P.E tower) (ι (z, 0, m)) (s z)) [∀ z, (V z).IsStd]
+    (hl₀ : ∀ z, IsHCParam (κ z) (e z 0) (l₀ z))
+    [Nonempty (ι (false, m, m))] [Nonempty (ι (true, 0, m))]
+    {l : InfinitePlace (P.E tower) → ι (false, m, m) → ℤ}
+    {l' : InfinitePlace (P.E tower) → ι (true, m, m) → ℤ}
+    (hl : IsHCParam (κ false) (e false m) (-l))
+    (hl' : IsHCParam (κ true) (e true m) l')
+    (h_interlace : ∀ (τ : InfinitePlace (P.E tower)) (x : ℤ),
+      (#{j : ι (true, m, m) | x < l' τ j} - #{i : ι (false, m, m) | x < l τ i} : ℤ) ∈ Icc 0 1)
+    (S : Θ → LevelPlaces (P.E tower)) (h_places_S : ∀ θ i, (S θ).placeAt i ∈ (M θ).places)
+    (selected : ∀ θ, I → (S θ).ChosenIndex) (hw : ∀ θ, ((S θ).chosenPlace ∘ selected θ).Injective)
+    (h_card : Fintype.card I = Core.numInfPlaces (P.E tower)) {qPlaces : ℕ}
+    (h_q : ∀ θ i, ((S θ).chosenPlace (selected θ i)).q = qPlaces)
+    (h_size_places : ∀ (z : Bool) (j : ℕ), j ≤ m → (2 * Fintype.card (ι (z, j, m))) ^ 2 < qPlaces)
+    (h_chosenLevel : ∀ θ (z : Bool) (j : ℕ), j ≤ m →
+      gridNodeLevel (ι := ι) (M θ) (Ideal.Quotient.factor (hM θ)) (z, j, m) ≤
+        levelOf ((S θ).chosenPlace ∘ selected θ) ⊥)
+    (h_rank : ∀ p : GridNode, p.2 ≤ (m, m) → Fintype.card (ι p) ≤ rank)
+    {A₀ depth columnRank rowRank lineScale : ℕ} [NeZero A₀] [NeZero lineScale]
+    (q : Θ → ℕ) (h_modulus : ∀ θ, ((q θ * A₀ ^ depth : ℕ) : 𝓞 (P.E tower)) ∈ (M θ).ideal)
+    (hα : (lineScale : 𝔸f (P.E tower)) * (WeilData.α (E := P.E tower)).val ∈ Ô (P.E tower))
+    (hα_inv : (WeilData.α (E := P.E tower))⁻¹.val ∈ Ô (P.E tower))
+    (h_column : ∀ z j, j ≤ m → Fintype.card (ι (z, j, m)) ≤ 2 * columnRank)
+    (h_boxes : ∀ z j, j < m → boxes (κ z) (Fintype.card (ι (z, j + 1, m))) ≤ depth * rowRank ^ 4)
+    (θ₀ : Θ) {B G H : ℝ} (hG : 0 ≤ G) (hH : 0 ≤ H)
+    (h_terminal : boxes (κ true) (Fintype.card (ι (true, m, m))) ≤ depth * rowRank ^ 4)
+    (indexBound : ℕ) [NeZero indexBound]
+    (h_level : (indexBound : RingOfIntegers (P.E tower)) ∈ (M θ₀).ideal)
+    {d : ℕ} [NeZero d] (hd : (d : RingOfIntegers (P.E tower)) ∈ differentIdeal ℤ (RingOfIntegers (P.E tower)))
+    {B₀ B₁ : ℝ}
+    (h_basis : let f := Core.numInfPlaces (P.E tower)
+      let c : ℕ := 1 + 2 * (6 * d * (f * rank) ^ 2) ^ 3
+      (4 * f * rank ^ 2 : ℕ) * Real.log c ≤ B₀)
+    (h_index : (2 * Core.numInfPlaces (P.E tower) * rank ^ 2 : ℕ) ≤ B₁)
+    (h_count : Real.exp (B₀ + B₁ * Real.log indexBound) ≤ H)
+    (h_size : ∀ (σ : ℂ ≃+* ℂ) z j, j < m →
+      P.jetSizeBound tower (ι (z, j, m)) (ι (z, j + 1, m)) 1 1
+        (Fintype.card (P.Φ tower × Fin (Fintype.card (ι (z, j, m)))) *
+          (((depth * rowRank ^ 4 : ℕ) : ℝ) / 1 + Real.log (depth * rowRank ^ 4).factorial +
+            (depth * rowRank ^ 4 : ℕ) * |Real.log (‖σ 1‖ ^ 2 / P.bigOmega tower)|) / 2) ≤ G)
+    {gen : RingOfIntegers (P.E tower)} [Fact (gen ≠ 0)] [NeZero depth] (hgen : a = gen ^ depth)
+    (h_mem_gen : ∀ i, gen ∈ ((S θ₀).chosenPlace (selected θ₀ i)).asIdeal)
+    {shortBoxes : ℕ}
+    (h_short_boxes : Fintype.card (ι (true, 0, m)) * Fintype.card (InfinitePlace (P.E tower)) +
+      boxes (κ true) (Fintype.card (ι (true, 0, m))) ≤ shortBoxes)
+    (h_short_norm : (shortBasisConst (P.E tower) (ι (true, 0, m)) d : ℝ) ^ (6 * shortBoxes) ≤ B)
+    (action : Representation ℂ Hα U) (ε : MonoidAlgebra ℂ Hα) (hε : IsCentralProj ε)
+    {K₁ : (θ : Θ) → Subgroup (∀ i : (S θ).ChosenIndex ⊕ (S θ).TwistIndex,
+      GL (ι (false, 0, m)) (ResField ((S θ).placeAt i)))}
+    {χ : (θ : Θ) → K₁ θ →* ℂ} {κ₁ : InfinitePlace (P.E tower) → ℕ → ℕ}
+    {e₁ : InfinitePlace (P.E tower) → ℤ}
+    (L : (θ : Θ) → U →ₗ[ℂ] (S θ).LevelForm (K₁ θ) (χ θ) κ₁ e₁)
+    (t : Θ → Hα → stdLevel (P.E tower) (ι (false, 0, m)))
+    (h_translate : ∀ θ i y g, L θ (action i y) g = L θ y (g * (t θ i : Gf (P.E tower) (ι (false, 0, m)))))
+    {γ : Θ → ℂ} (hγ₀ : γ θ₀ = 1)
+    {A : Matrix (WeylIndex (ι (false, 0, m)) (κ false)) (WeylIndex (ι (false, 0, m)) κ₁) ℤ}
+    {l₁ : InfinitePlace (P.E tower) → ι (false, 0, m) → ℤ}
+    (hA : IsDualPairing κ₁ (κ false) e₁ (e false 0) l₁ A)
+    {β : ℂ} :
+    let F := levelSpace ((V true).formRep (FormKernel.ofWeight (V true) (κ true) (e true 0) (hl₀ true)))
+      (principalLevel (ι (true, 0, m)) a)
+    let ρ (θ : Θ) := Ideal.Quotient.factor (hM θ)
+    let K (θ : Θ) := levelOf (n := ι (false, 0, m)) (S θ).placeAt ⊥
+    let y (θ : Θ) (f : F) (x : Gf (P.E tower) (ι (false, 0, m))) (v : WeylIndex (ι (false, 0, m)) (κ false) → ℂ)
+        (z : Bool) : (V z).Form (FormKernel.ofWeight (V z) (κ z) (e z 0) (hl₀ z)) :=
+      z.rec ((V false).automorphicDeltaForm (hl₀ false) (K θ) x v) f.val
+    let k (θ : Θ) (z : Bool) (j : ℕ) := thetaKernel (h_lift z j) (1 * P.jetScale tower)
+      (h_weight z j ▸ h_source θ z j) (h_target θ z j) (gridNodeLevel (ι := ι) (M θ) (ρ θ) (z, j, m))
+    let terminal (θ : Θ) (f : F) (x : Gf (P.E tower) (ι (false, 0, m))) (v : WeylIndex (ι (false, 0, m)) (κ false) → ℂ)
+        (X : GridEdgeTuple (M θ).ResidueRing ι) (z : Bool) :=
+      chain (k θ z) (fun j ↦ gridEdgeVacuumDatum (M θ) (P.vacuumScale tower) X (rowEdge z j m)) m
+        ((V z).toAlgForm (hl₀ z) (y θ f x v z))
+    let Ξ (θ : Θ) (f : F) (x : Gf (P.E tower) (ι (false, 0, m))) (v : WeylIndex (ι (false, 0, m)) (κ false) → ℂ) :=
+      branchingClassPeriod (n := fun z ↦ ι (z, m, m)) (κ := κ) (e := fun z ↦ e z m)
+        (gridTuplesOn (M θ).ResidueRing ι (TwoGridPath.last m).edges) (Ψ θ)
+        (gridNodeLevel (ι := ι) (M θ) (ρ θ) (false, m, m)) (diag m) hl
+        (branchingFlipPoint (M θ) (diag m) m) (terminal θ f x v)
+    let edgeDenominator := liftDenominator A₀ depth (Core.numInfPlaces (P.E tower)) columnRank P.d rowRank
+    let pairingDenominator := branchingPairingDenominator (ι (true, m, m)) (κ true) (e true m) l
+      (A₀ ^ depth) lineScale m
+    let denominator := gridPathPeriodDenominator (TwoGridPath.last m) pairingDenominator (fun _ ↦ edgeDenominator)
+    let terms := termsBound θ₀ * edgeMatrixCountBound (M θ₀).ResidueRing rank ^ (2 * m)
+    let boxBound := depth * rowRank ^ 4
+    let exactC : ℝ := (terms * (H ^ m * H ^ (m + 1)) * (((boxBound ^ boxBound) ^ 3 : ℕ) * G ^ m * G ^ m)) * √B
+    ∀ (r : F →ₗ[ℂ] U), Function.Surjective r →
+    IsLiftPeriodPairing r L A γ β Ξ →
+    ∀ {C : ℝ}, exactC ≤ C →
+    Submodule.span ℂ {z : LinearMap.range (action.asAlgebraHom ε) |
+      HasAuxiliaryLiftBounds L θ₀ γ (fun i θ ↦ Nat.Coprime i.prime (q θ))
+        (fun σ ↦ scaledCentralProjectionClassFactor ε (levelOf (S θ₀).placeAt (K₁ θ₀)) σ *
+          ((hookNumber (κ false) (rankAt fun _ ↦ ι (false, 0, m)) : ℝ) * denominator * C) ^ 2)
+        z.val} = ⊤ := by
+  subst a
+  intro F ρ K y k terminal Ξ edgeDenominator pairingDenominator denominator terms boxBound exactC
+    r h_r h_period C hC
+  let Y : Set F := {f | IsIntegralAndWeylNormSqLe B ((V true).toAlgForm (hl₀ true) f.val)}
+  have h_short := (V true).span_isIntegralAndWeylNormSqLe_principalLevel_of_chosenPlaces
+    (hl₀ true) (gen := gen) depth ((S θ₀).chosenPlace ∘ selected θ₀)
+    (hw θ₀) h_mem_gen h_card (h_q θ₀) (h_size_places true 0 zero_le) hd h_short_boxes h_short_norm
+  have h_span : Submodule.span ℂ Y = ⊤ := by
+    simpa only [F, Y] using! h_short
+  have h_family := isBoundedIntegralPeriodFamily_of_lastPathData
+    M T hM hT diag source target twist h_places h_base h_twist h_source h_target Ψ termsBound hΨ
+    h_weight h_lift V hl₀ hl hl' h_interlace S h_places_S selected hw h_card h_q h_size_places h_chosenLevel
+    h_rank q h_modulus hα hα_inv h_column h_boxes θ₀ (B := B) hG hH h_terminal indexBound h_level hd
+    h_basis h_index h_count h_size
+  have h_bounds : IsBoundedIntegralPeriodFamily θ₀ Y denominator (fun _ ↦ C) (fun p θ ↦ p.Coprime (q θ)) Ξ :=
+    ⟨h_family.denominator_ne_zero, fun σ ↦ (h_family.normBound_nonneg σ).trans hC, h_family.mul_mem_embValRing,
+      fun f hf σ x v ↦ (h_family.norm_le f hf σ x v).trans
+        (mul_le_mul_of_nonneg_right hC (Real.sqrt_nonneg _))⟩
+  exact span_auxiliaryLifts_of_gridRestriction h_r h_span θ₀ hγ₀ hA h_period h_bounds hε h_translate
 
 end ThetaLift
 
@@ -1182,18 +1434,16 @@ theorem span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer
       (D.card_gridIndex_le hj le_rfl).trans (by omega)
     exact (by gcongr : (2 * Fintype.card (D.GridIndex z j D.m)) ^ 2 ≤ (2 * (4 * D.n D.m)) ^ 2).trans_lt
       D.nat_lt_of_hasLogBound
-  let short : Set (D.GridLevelForm D.m) :=
-    {φ | IsIntegralAndWeylNormSqLe B ((D.gridSpace 0 true 0 D.m).toAlgForm ((pathWeights true).2.2 0 zero_le) φ.val)}
-  have h_short : Submodule.span ℂ short = ⊤ := by
-    let : Fact (D.piM ≠ 0) := ⟨D.piM_ne_zero⟩
-    have h_card : card (D.GridIndex true 0 D.m) ≤ 2 * columnStageRank D.k D.t D.m :=
-      D.card_gridIndex_le (z := true) (i := 0) (j := D.m) zero_le le_rfl
-    refine (D.gridSpace 0 true 0 D.m).span_isIntegralAndWeylNormSqLe_principalLevel_of_chosenPlaces
-      ((pathWeights true).2.2 0 zero_le) (gen := D.piM) D.natB
-      (fun w : D.ChosenPlace 0 ↦ w.val) Subtype.val_injective (fun w ↦ w.property.1)
-      (D.card_chosenPlace 0) (fun w ↦ D.q_eq_levelPrime w.property.right) (h_residue_size true 0 zero_le)
-      P.conductor_mem_differentIdeal (by grw [h_boxes true zero_le, h_card]) ?_
-    grw [shortBasisConst, h_card]
+  let shortBoxes := 2 * columnStageRank D.k D.t D.m * Fintype.card D.Φ + D.natB * D.r ^ 4
+  have h_short_rank : Fintype.card (D.GridIndex true 0 D.m) ≤ 2 * columnStageRank D.k D.t D.m :=
+    D.card_gridIndex_le (z := true) (i := 0) (j := D.m) zero_le le_rfl
+  have h_short_boxes : Fintype.card (D.GridIndex true 0 D.m) * Fintype.card D.Φ +
+      boxes (columnsOfLastPath true) (Fintype.card (D.GridIndex true 0 D.m)) ≤ shortBoxes :=
+    add_le_add (Nat.mul_le_mul_right _ h_short_rank) (h_boxes true zero_le)
+  have h_short_const : (shortBasisConst D.E (D.GridIndex true 0 D.m)
+      (P.q₁ D.towerExp * P.d) : ℝ) ^ (6 * shortBoxes) ≤ B := by
+    dsimp only [shortBoxes]
+    grw [shortBasisConst, h_short_rank]
     exact le_exp_of_log_le D.le_of_hasLogBound
   have h_r : Function.Surjective r := by
     have : Module.Finite ℂ (D.PrincipalForm (D.spaceY 0)) :=
@@ -1436,42 +1686,6 @@ theorem span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer
     refine ⟨h_bound.1, le_exp_of_log_le (h_bound.2.trans ?_)⟩
     rw [h_log_q]
     simpa using D.le_of_hasLogBound
-  have h_denom (φ : D.GridLevelForm D.m) (hφ : φ ∈ short) (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m)
-      (p : ℕ) [Fact p.Prime] (j : PadicPlace p) (hp : p.Coprime ϑ.normQ)
-      (g : Gf D.E (RowStageIndex (D.n 0) D.t D.m D.m)) (hg : g ∈ integralAbove (RowStageIndex (D.n 0) D.t D.m D.m) p)
-      (v : WeylIndex (RowStageIndex (D.n 0) D.t D.m D.m) (columnsOfLastPath false) → ℤ) :
-      N * Ξ ϑ φ g (Int.cast ∘ v) ∈
-        embValRing (ι := j) := by
-    let : PadicPlace p := j
-    let e (z : Bool) (j : ℕ) := liftSourceDetExp (D.GridIndex z j D.m) (columnsOfLastPath z)
-      (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (j + 1) D.m))
-        (liftWeightAt (D.weight τ) D.halfGap (j + 1)))
-    let source (z : Bool) (j : ℕ) := gridChar ϑ z j (D.GridIndex z j D.m)
-    let target (z : Bool) (j : ℕ) := gridChar ϑ z j (D.GridIndex z (j + 1) D.m)
-    exact ThetaLift.IsGridPathDatum.mul_branchingClassPeriod_mem_embValRing_of_delta_and_shortForm
-      (ι := D.NodeIndex) (m := D.m) (rank := 2 * D.n D.m) (κ := columnsOfLastPath) (e := e)
-      (tower := D.towerExp) (gridModulus ϑ) (triangleModulus true ϑ)
-      (ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ.toTameChar)
-        (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus z ϑ) rfl rfl true)
-      D.gridDiagEquiv
-      source target (places_twistModulus (D := D) (c := D.natB) ϑ.toTameChar).ge
-      (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) ϑ.tamePart_eq_one
-      (fun z j ↦ gridChar_hasWeight ϑ z j (D.GridIndex z j D.m))
-      (fun z j ↦ gridChar_hasWeight ϑ z j (D.GridIndex z (j + 1) D.m)) (h_lastPathDatum ϑ)
-      (fun z j ↦ (pathWeights z).2.1 j) (fun z j ↦ (pathWeights z).1 j)
-      (fun z ↦ D.gridSpace 0 z 0 D.m) (fun z ↦ (pathWeights z).2.2 0 zero_le)
-      (gridModulus_one_ideal (D := D)) (levelPlacesForTwist ϑ).placeAt
-      (fun i ↦ places_levelModulus.ge ⟨i, rfl⟩) φ (B := B) hφ
-      ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl)
-      D.gridParam_interlace (fun w : D.ChosenPlace 0 ↦ w.val) Subtype.val_injective
-      (D.card_chosenPlace 0) (fun w ↦ D.q_eq_levelPrime w.property.right)
-      h_residue_size (fun z j _ ↦ h_chosenLevel ϑ z j) (fun _ hp ↦ D.card_gridIndex_le hp.1 hp.2)
-      (A₀ := D.M) (depth := D.natB) (columnRank := columnStageRank D.k D.t D.m)
-      (rowRank := D.r) (lineScale := D.q₁)
-      hp normQ_mul_M_pow_mem_modulus P.q₁_mul_alpha_mem P.inv_alpha_mem
-      (fun z j hj ↦ D.card_gridIndex_le (z := z) (j := D.m) hj le_rfl) (fun z _ hj ↦ h_boxes z hj)
-      g hg v
-
   let f := Core.numInfPlaces D.E
   let classRank := 2 * D.n D.m
   let d := P.q₁ D.towerExp * P.d
@@ -1482,85 +1696,84 @@ theorem span_isAuxiliaryForm_eq_top_of_firstPathPeriodTransfer
   have h_index : ((2 * f * classRank ^ 2 : ℕ) : ℝ) ≤ D.x ^ 29 := by
     push_cast
     simpa only [classRank, f, Nat.cast_mul, Nat.cast_ofNat] using D.le_of_hasLogBound
-  have h_period_norm (φ : D.GridLevelForm D.m) (hφ : φ ∈ short) (σ : ℂ ≃+* ℂ)
-      (g : Gf D.E (RowStageIndex (D.n 0) D.t D.m D.m)) (v : (WeylIndex (RowStageIndex (D.n 0) D.t D.m D.m) (columnsOfLastPath false) → ℂ)) :
-      ‖σ (Ξ 1 φ g v)‖ ≤ C * √(weylNormSq (σ ∘ v)) := by
-    dsimp only [C, Ξ]
-    rw [mul_assoc, mul_comm (√B), ← mul_assoc]
-    let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
-    let modulus := gridModulus ϑ₀
-    let e (z : Bool) (j : ℕ) := liftSourceDetExp (D.GridIndex z j D.m) (columnsOfLastPath z)
-      (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (j + 1) D.m))
-        (liftWeightAt (D.weight τ) D.halfGap (j + 1)))
-    let source (z : Bool) (j : ℕ) := gridChar ϑ₀ z j (D.GridIndex z j D.m)
-    let target (z : Bool) (j : ℕ) := gridChar ϑ₀ z j (D.GridIndex z (j + 1) D.m)
-    let G : ℝ := exp (D.x ^ 99 * D.b ^ 2)
-    have h_size (z : Bool) (j : ℕ) (hj : j < D.m) :
-        P.jetSizeBound D.towerExp (D.GridIndex z j D.m) (D.GridIndex z (j + 1) D.m) 1 1
-          (card (D.Φ × Fin (card (D.GridIndex z j D.m))) *
-            (((D.natB * D.r ^ 4 : ℕ) : ℝ) / 1 + log (D.natB * D.r ^ 4).factorial +
-              (D.natB * D.r ^ 4 : ℕ) * |log (‖σ 1‖ ^ 2 / P.bigOmega D.towerExp)|) / 2) ≤ G := by
-      have := D.hasLogUpper_of_le (D.card_gridIndex_le (z := z) (j := D.m) hj le_rfl)
-      have := D.hasLogUpper_of_le (D.card_gridIndex_le (z := z) (j := D.m) hj.le le_rfl)
-      simpa [Parameters.jetSizeBound, Parameters.vacuumConjugateExponent, G] using D.le_of_hasLogBound
-    have h_normQ : ϑ₀.toTameChar.normQ = 1 := rfl
-    have h_mem : ((1 * D.M ^ D.natB : ℕ) : NumberField.RingOfIntegers D.E) ∈ modulus.ideal := by
-      rw [← h_normQ]
-      exact normQ_mul_M_pow_mem_modulus (D := D) (ϑ := ϑ₀.toTameChar) (c := D.natB)
-    have h_count : exp (D.x ^ 29 + D.x ^ 29 * log (1 * D.M ^ D.natB : ℕ)) ≤ G := by
-      apply exp_le_exp.2
-      rw [← mul_one_add]
-      simpa [G] using D.le_of_hasLogBound
-    have h_norm := ThetaLift.IsGridPathDatum.norm_branchingClassPeriod_le_of_delta_and_shortForm
-      (ι := D.NodeIndex) (m := D.m) (rank := 2 * D.n D.m) (κ := columnsOfLastPath) (e := e)
-      (tower := D.towerExp) modulus (triangleModulus true ϑ₀)
-      (ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ₀.toTameChar)
-        (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus z ϑ₀) rfl rfl true)
-      D.gridDiagEquiv
-      source target (places_twistModulus (D := D) (c := D.natB) ϑ₀.toTameChar).ge
-      (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) ϑ₀.tamePart_eq_one
-      (fun z j ↦ gridChar_hasWeight ϑ₀ z j (D.GridIndex z j D.m))
-      (fun z j ↦ gridChar_hasWeight ϑ₀ z j (D.GridIndex z (j + 1) D.m)) (h_lastPathDatum ϑ₀)
-      (fun z j ↦ (pathWeights z).2.1 j) (fun z j ↦ (pathWeights z).1 j)
-      (fun z ↦ D.gridSpace 0 z 0 D.m) (fun z ↦ (pathWeights z).2.2 0 zero_le)
-      (gridModulus_one_ideal (D := D)) (levelPlacesForTwist ϑ₀)
-      (fun i ↦ places_levelModulus.ge ⟨i, rfl⟩) φ (B := B) hφ
-      ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl)
-      D.gridParam_interlace (fun w : D.ChosenPlace 0 ↦ ⟨0, w⟩) Subtype.val_injective
-      (D.card_chosenPlace 0) (fun w ↦ D.q_eq_levelPrime w.property.right)
-      h_residue_size (fun z j _ ↦ h_chosenLevel ϑ₀ z j) (fun _ hp ↦ D.card_gridIndex_le hp.1 hp.2)
-      σ (boxBound := D.natB * D.r ^ 4) (G := G) (H := G)
-      (exp_pos _).le (exp_pos _).le (h_boxes true le_rfl)
-      (1 * D.M ^ D.natB) h_mem P.conductor_mem_differentIdeal h_basis h_index h_count
-      (fun z _ hj ↦ h_boxes z hj) h_size g v
-    let matrices := ThetaLift.edgeMatrixCountBound modulus.ResidueRing (2 * D.n D.m) ^ (2 * D.m)
-    let L := ThetaLift.gridPathDatumRootCountBound (TwoGridPath.last D.m)
-      (ThetaLift.vectorCountBound modulus.ResidueRing (2 * D.n D.m)) matrices * matrices
-    let branchBound : ℕ := ((D.natB * D.r ^ 4) ^ (D.natB * D.r ^ 4)) ^ 3
-    have h_card (e : ℕ) (θ : ClassField.TameChar D.E (D.M * D.N)) :
-        card (D.twistModulus θ e).ResidueRing =
-          (∏ i, ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).q) ^ e * θ.normQ :=
-      LevelPlaces.card_levelModulus_ofFamilyAndFinset (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) θ.Q (D.levelPlaces θ).apart e
-    have h_log : log (L * (G ^ D.m * G ^ (D.m + 1)) * (branchBound * G ^ D.m * G ^ D.m)) ≤
-        D.x ^ 200 * D.b ^ 2 := by
-      dsimp only [L, matrices, branchBound]
-      rw [ThetaLift.log_lastPathBranchingNormFactor _ _ _ _ G G (exp_ne_zero _) (exp_ne_zero _)]
-      simpa [modulus, ϑ₀, log_mul, G, NeZero.ne,
-        h_card, prod_q_chosenPlace, ClassField.MFoldTwist.toTwist_one, ClassField.Twist.Q_one] using
-        D.le_of_hasLogBound
-    exact h_norm.trans (by
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_right (le_exp_of_log_le h_log) (sqrt_nonneg _)) (sqrt_nonneg _))
-  have h_bounds : ThetaLift.IsBoundedIntegralPeriodFamily 1 short N
-      (fun _ ↦ C) (fun p ϑ ↦ p.Coprime ϑ.normQ) Ξ :=
-    ⟨h_periodDenominator.1, fun _ ↦ by positivity, h_denom, h_period_norm⟩
-  have h_aux := ThetaLift.span_auxiliaryLifts_of_gridRestriction (H := D.chosenGL) (r := r)
-    (γ := firstPathScalarRatio scalar)
-    (L := fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ D.lowerChainAtLevel ϑ)
-    (t := fun ϑ t ↦
-      ThetaLift.liftFirstBlockResidue (T := Fin D.t) (D.levelPlaces ϑ.toTameChar) D.m t)
-    h_r h_short (1 : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (div_self (scalar 1).ne_zero)
-    (dualPairingMatrix_spec D.isHCParam_paramY ((pathWeights false).2.2 0 zero_le)) h_period h_bounds D.isCentralProj_e₀ h_translate
+  let ϑ₀ : ClassField.MFoldTwist D.E (D.M * D.N) D.m := 1
+  let modulus := gridModulus ϑ₀
+  let e (z : Bool) (j : ℕ) := liftSourceDetExp (D.GridIndex z j D.m) (columnsOfLastPath z)
+    (fun τ : D.Φ ↦ gridWeightAt z (Fintype.card (D.GridIndex z (j + 1) D.m))
+      (liftWeightAt (D.weight τ) D.halfGap (j + 1)))
+  let source (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (z : Bool) (j : ℕ) :=
+    gridChar ϑ z j (D.GridIndex z j D.m)
+  let target (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) (z : Bool) (j : ℕ) :=
+    gridChar ϑ z j (D.GridIndex z (j + 1) D.m)
+  let termCount (ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m) :=
+    ThetaLift.gridPathDatumRootCountBound (TwoGridPath.last D.m)
+      (ThetaLift.vectorCountBound (gridModulus ϑ).ResidueRing (2 * D.n D.m))
+      (ThetaLift.edgeMatrixCountBound (gridModulus ϑ).ResidueRing (2 * D.n D.m) ^ (2 * D.m))
+  let G : ℝ := exp (D.x ^ 99 * D.b ^ 2)
+  have h_size (σ : ℂ ≃+* ℂ) (z : Bool) (j : ℕ) (hj : j < D.m) :
+      P.jetSizeBound D.towerExp (D.GridIndex z j D.m) (D.GridIndex z (j + 1) D.m) 1 1
+        (card (D.Φ × Fin (card (D.GridIndex z j D.m))) *
+          (((D.natB * D.r ^ 4 : ℕ) : ℝ) / 1 + log (D.natB * D.r ^ 4).factorial +
+            (D.natB * D.r ^ 4 : ℕ) * |log (‖σ 1‖ ^ 2 / P.bigOmega D.towerExp)|) / 2) ≤ G := by
+    have := D.hasLogUpper_of_le (D.card_gridIndex_le (z := z) (j := D.m) hj le_rfl)
+    have := D.hasLogUpper_of_le (D.card_gridIndex_le (z := z) (j := D.m) hj.le le_rfl)
+    simpa [Parameters.jetSizeBound, Parameters.vacuumConjugateExponent, G] using D.le_of_hasLogBound
+  have h_normQ : ϑ₀.toTameChar.normQ = 1 := rfl
+  have h_mem : ((1 * D.M ^ D.natB : ℕ) : NumberField.RingOfIntegers D.E) ∈ modulus.ideal := by
+    rw [← h_normQ]
+    exact normQ_mul_M_pow_mem_modulus (D := D) (ϑ := ϑ₀.toTameChar) (c := D.natB)
+  have h_count : exp (D.x ^ 29 + D.x ^ 29 * log (1 * D.M ^ D.natB : ℕ)) ≤ G := by
+    apply exp_le_exp.2
+    rw [← mul_one_add]
+    simpa [G] using D.le_of_hasLogBound
+  let matrices := ThetaLift.edgeMatrixCountBound modulus.ResidueRing (2 * D.n D.m) ^ (2 * D.m)
+  let L := termCount ϑ₀ * matrices
+  let branchBound : ℕ := ((D.natB * D.r ^ 4) ^ (D.natB * D.r ^ 4)) ^ 3
+  have h_card (e : ℕ) (θ : ClassField.TameChar D.E (D.M * D.N)) :
+      card (D.twistModulus θ e).ResidueRing =
+        (∏ i, ((FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) i).q) ^ e * θ.normQ :=
+    LevelPlaces.card_levelModulus_ofFamilyAndFinset (FinPlace.ofAbovePrimeDividing D.piM D.levelPrime) θ.Q (D.levelPlaces θ).apart e
+  have h_log : log (L * (G ^ D.m * G ^ (D.m + 1)) * (branchBound * G ^ D.m * G ^ D.m)) ≤
+      D.x ^ 200 * D.b ^ 2 := by
+    dsimp only [L, termCount, matrices, branchBound]
+    rw [ThetaLift.log_lastPathBranchingNormFactor _ _ _ _ G G (exp_ne_zero _) (exp_ne_zero _)]
+    simpa [modulus, ϑ₀, log_mul, G, NeZero.ne,
+      h_card, prod_q_chosenPlace, ClassField.MFoldTwist.toTwist_one, ClassField.Twist.Q_one] using
+      D.le_of_hasLogBound
+  let : Fact (D.piM ≠ 0) := ⟨D.piM_ne_zero⟩
+  have hC : (L * (G ^ D.m * G ^ (D.m + 1)) * (branchBound * G ^ D.m * G ^ D.m)) * √B ≤ C :=
+    mul_le_mul_of_nonneg_right (le_exp_of_log_le h_log) (sqrt_nonneg _)
+  have h_aux := ThetaLift.span_auxiliaryLifts_of_lastPathData
+    (Hα := D.chosenGL) (ι := D.NodeIndex) (m := D.m) (rank := 2 * D.n D.m) (κ := columnsOfLastPath) (e := e)
+    (tower := D.towerExp) (fun ϑ ↦ gridModulus ϑ) (triangleModulus true)
+    (fun ϑ ↦ ThetaLift.gridModulusIdeal_le_triangleIdeal (D.levelPlaces ϑ.toTameChar)
+      (depth := D.natB) NeZero.one_le (fun z ↦ triangleModulus z ϑ) rfl rfl true)
+    (fun _ ↦ gridModulus_one_ideal (D := D)) D.gridDiagEquiv source target (fun ϑ ↦ ϑ.tamePart)
+    (fun ϑ ↦ (places_twistModulus (D := D) (c := D.natB) ϑ.toTameChar).ge)
+    (fun _ hw ↦ D.chiMLocal_eq_one_of_not_isChosen hw) (fun ϑ ↦ ϑ.tamePart_eq_one)
+    (fun ϑ z j ↦ gridChar_hasWeight ϑ z j (D.GridIndex z j D.m))
+    (fun ϑ z j ↦ gridChar_hasWeight ϑ z j (D.GridIndex z (j + 1) D.m)) Ψ termCount h_lastPathDatum
+    (fun z j ↦ (pathWeights z).2.1 j) (fun z j ↦ (pathWeights z).1 j)
+    (fun z ↦ D.gridSpace 0 z 0 D.m) (fun z ↦ (pathWeights z).2.2 0 zero_le)
+    ((pathWeights false).2.2 D.m le_rfl) ((pathWeights true).2.2 D.m le_rfl) D.gridParam_interlace
+    levelPlacesForTwist (fun ϑ i ↦ places_levelModulus.ge ⟨i, rfl⟩)
+    (fun _ (w : D.ChosenPlace 0) ↦ ⟨0, w⟩) (fun _ ↦ Subtype.val_injective)
+    (D.card_chosenPlace 0) (fun _ w ↦ D.q_eq_levelPrime w.property.right) h_residue_size
+    (fun ϑ z j _ ↦ h_chosenLevel ϑ z j) (fun _ hp ↦ D.card_gridIndex_le hp.1 hp.2)
+    (A₀ := D.M) (depth := D.natB) (columnRank := columnStageRank D.k D.t D.m)
+    (rowRank := D.r) (lineScale := D.q₁)
+    (fun ϑ ↦ ϑ.normQ) (fun ϑ ↦ normQ_mul_M_pow_mem_modulus (ϑ := ϑ.toTameChar))
+    P.q₁_mul_alpha_mem P.inv_alpha_mem
+    (fun z _ hj ↦ D.card_gridIndex_le (z := z) (j := D.m) hj le_rfl) (fun z _ hj ↦ h_boxes z hj)
+    ϑ₀ (B := B) (G := G) (H := G) (exp_pos _).le (exp_pos _).le (h_boxes true le_rfl)
+    (1 * D.M ^ D.natB) h_mem P.conductor_mem_differentIdeal h_basis h_index h_count h_size
+    (gen := D.piM) rfl (fun w ↦ w.property.left) h_short_boxes h_short_const
+    ρ D.e₀ D.isCentralProj_e₀
+    (fun ϑ : ClassField.MFoldTwist D.E (D.M * D.N) D.m ↦ D.lowerChainAtLevel ϑ)
+    (fun ϑ t ↦ ThetaLift.liftFirstBlockResidue (T := Fin D.t) (D.levelPlaces ϑ.toTameChar) D.m t)
+    h_translate (γ := firstPathScalarRatio scalar) (div_self (scalar 1).ne_zero)
+    (dualPairingMatrix_spec D.isHCParam_paramY ((pathWeights false).2.2 0 zero_le))
+    r h_r h_period hC
   let dualHook : ℤ := hookNumber (columnsOfLastPath false) (rankAt fun _ : D.Φ ↦ RowStageIndex (D.n 0) D.t D.m D.m)
   have h_short_norm : ((dualHook : ℝ) * N * C) ^ 2 ≤ exp (D.x ^ 202 * D.b ^ 2) := by
     have h_product :

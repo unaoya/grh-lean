@@ -214,13 +214,6 @@ lemma analyticAt_logDerivMean {s : ℂ} (h_char : ∀ ψ : DirichletCharacter �
   unfold logDerivMean
   fun_prop (disch := simp only [h_char, h_twist, ne_eq, not_false_eq_true]) [logDeriv]
 
-/-- The function `G_q = logDerivMean d q` is analytic in `re s ≥ 1`, where no `entireL χ`
-vanishes. -/
-lemma analyticAt_logDerivMean_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) :
-    AnalyticAt ℂ (logDerivMean d q) s :=
-  analyticAt_logDerivMean (fun ψ ↦ entireL_ne_zero ψ hs)
-    (fun ψ ↦ entireL_ne_zero (quadTwist ψ d) hs)
-
 /-- Growth of the remainder: for a prime `d`, `q ≥ 1` and `v ≥ 0`,
 `|R_q(e ^ v)| ≤ (|re G_q(1)| + 5) e ^ v`. -/
 lemma abs_primeRemainder_exp_le {v : ℝ} (hv : 0 ≤ v) :
@@ -375,6 +368,27 @@ lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs
     simp [hF_val 1, hs_ne]
   simp [h_integral, hF_zero, hF_one, hP_val, field]
 
+variable (d q) in
+/-- The numerator `G_q(s) / s - re G_q(1)` of the Laplace continuation. -/
+def primeRemainderLaplaceNumerator (s : ℂ) : ℂ :=
+  logDerivMean d q s / s - re (logDerivMean d q 1)
+
+variable (d q) in
+/-- The Laplace numerator is analytic at `1` and at every point in `re s > 1`. -/
+lemma analyticAt_primeRemainderLaplaceNumerator {s : ℂ} (hs : s = 1 ∨ 1 < s.re) :
+    AnalyticAt ℂ (primeRemainderLaplaceNumerator d q) s := by
+  have h_ne : ∀ {m : ℕ} [NeZero m] (ψ : DirichletCharacter ℂ m), entireL ψ s ≠ 0 := by
+    intro m _ ψ
+    rcases hs with rfl | hs
+    · exact entireL_one_ne_zero ψ
+    · exact entireL_ne_zero_of_one_lt_re ψ hs
+  have hs_pos : 0 < s.re := by
+    rcases hs with rfl | hs
+    · simp
+    · exact zero_lt_one.trans hs
+  exact ((analyticAt_logDerivMean h_ne (fun ψ ↦ h_ne (quadTwist ψ d))).div analyticAt_id
+    (ne_zero_of_re_pos hs_pos)).sub analyticAt_const
+
 /-- For an odd prime `d` coprime to `q ≥ 1`, the number `G_q(1)` is real, so it equals the constant
 `re G_q(1)` subtracted in `primeRemainder d q`. Here `G_q = logDerivMean d q` is
 `(∑_ψ (E_{ψ χ_K}' / E_{ψ χ_K} - E_ψ' / E_ψ) - 1) / φ(q)`, summed over the characters `ψ` mod `q`,
@@ -384,14 +398,17 @@ lemma ofReal_re_logDerivMean_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
     ((logDerivMean d q 1).re : ℂ) = logDerivMean d q 1 := by
   -- `F s = G_q(s) / s - c_q` is `s - 1` times the transform of a real function, so it is real on
   -- `(2, ∞)`, and then at `1` by analytic continuation.
-  let F (s : ℂ) : ℂ := logDerivMean d q s / s - re (logDerivMean d q 1)
+  let F := primeRemainderLaplaceNumerator d q
   have hF : AnalyticOnNhd ℂ F (ofReal '' Set.Ici 1) := by
     rintro _ ⟨x, hx : 1 ≤ x, rfl⟩
-    exact ((analyticAt_logDerivMean_of_one_le_re d q (by simpa)).div analyticAt_id
-      (ofReal_ne_zero.2 (by positivity))).sub analyticAt_const
+    refine analyticAt_primeRemainderLaplaceNumerator d q ?_
+    rcases hx.eq_or_lt with rfl | hx
+    · exact Or.inl (by norm_cast)
+    · exact Or.inr (by simpa using hx)
   have h_real (x : ℝ) (hx : 2 < x) : (F x).im = 0 := by
     have h_eq : F x =
         (∫ v : ℝ in .Ioi 0, primeRemainder d q (rexp v) * cexp ((1 - x : ℂ) * v)) * (x - 1) := by
+      dsimp only [F, primeRemainderLaplaceNumerator]
       rw [integral_primeRemainder hd h_cop (by simpa),
         div_mul_cancel₀ _ (mod_cast (by linarith : 0 < x - 1).ne')]
     rw [h_eq]
@@ -399,34 +416,9 @@ lemma ofReal_re_logDerivMean_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
   have h_im : Set.EqOn (fun x : ℝ ↦ (F x).im) 0 (.Ici 1) :=
     hF.im_ofReal.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_Ici
       (z₀ := 3) (by simp) ((lt_mem_nhds (by norm_num)).mono h_real)
-  exact Complex.ext (ofReal_re _) (by simpa [F, eq_comm] using h_im Set.self_mem_Ici)
+  exact Complex.ext (ofReal_re _) (by simpa [F, primeRemainderLaplaceNumerator, eq_comm] using h_im Set.self_mem_Ici)
 
 /-! ### The poles of the Laplace transform -/
-
-/-- Let `d` be a prime, `q ≥ 1`, `χ_K = (·/d)` the Legendre symbol, `quadTwist ψ d = ψ χ_K`, and let
-`E_χ = entireL χ` be `L(s, χ)`, times `s - 1` if `χ` is principal. The function
-`G_q = logDerivMean d q`, that is `(∑_ψ (E_{ψ χ_K}' / E_{ψ χ_K} - E_ψ' / E_ψ) - 1) / φ(q)` summed
-over the characters `ψ` mod `q`, has at most a simple pole at `ρ`. Its residue is the mean over `ψ`
-of `ord_ρ E_{ψ χ_K} - ord_ρ E_ψ`. -/
-lemma tendsto_sub_mul_logDerivMean (ρ : ℂ) :
-    Tendsto (fun z : ℂ ↦ (z - ρ) * logDerivMean d q z) (𝓝[≠] ρ)
-      (𝓝 ((∑ ψ : DirichletCharacter ℂ q, (analyticOrderNatAt (entireL (quadTwist ψ d)) ρ -
-        analyticOrderNatAt (entireL ψ) ρ : ℂ)) / φ q)) := by
-  have h_term (ψ : DirichletCharacter ℂ q) : Tendsto
-      (fun z : ℂ ↦ (z - ρ) * (logDeriv (entireL (quadTwist ψ d)) z - logDeriv (entireL ψ) z))
-      (𝓝[≠] ρ) (𝓝 (analyticOrderNatAt (entireL (quadTwist ψ d)) ρ -
-        analyticOrderNatAt (entireL ψ) ρ)) := by
-    simpa only [mul_sub] using
-      (tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt (quadTwist ψ d) ρ).sub
-        (tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt ψ ρ)
-  have h_sub : Tendsto (fun z : ℂ ↦ z - ρ) (𝓝[≠] ρ) (𝓝 0) :=
-    tendsto_sub_nhds_zero_iff.2 nhdsWithin_le_nhds
-  have h_eq (z : ℂ) : (z - ρ) * logDerivMean d q z =
-      (∑ ψ : DirichletCharacter ℂ q, (z - ρ) *
-        (logDeriv (entireL (quadTwist ψ d)) z - logDeriv (entireL ψ) z) - (z - ρ)) / φ q := by
-    simp [logDerivMean, ← mul_sum, field]
-  simpa only [h_eq, sub_zero] using
-    ((tendsto_finsetSum univ fun ψ _ ↦ h_term ψ).sub h_sub).div_const (φ q : ℂ)
 
 /-- Let `d` be a prime, `q ≥ 1`, `χ_K = (·/d)` the Legendre symbol, `quadTwist ψ d = ψ χ_K`, and let
 `E_χ = entireL χ` be `L(s, χ)`, times `s - 1` if `χ` is principal. At `ρ ≠ 0, 1` and for any
@@ -440,27 +432,31 @@ lemma tendsto_logDerivMean_residue (κ : ℂ) {ρ : ℂ} (hρ₀ : ρ ≠ 0) (h�
   -- The pole is that of `G_q`, with residue `m`; it is divided by `z (z - 1)`.
   let m : ℂ := (∑ ψ : DirichletCharacter ℂ q, (analyticOrderNatAt (entireL (quadTwist ψ d)) ρ -
     analyticOrderNatAt (entireL ψ) ρ : ℂ)) / φ q
+  have h_residue : Tendsto (fun z : ℂ ↦ (z - ρ) * logDerivMean d q z) (𝓝[≠] ρ) (𝓝 m) := by
+    have h_term (ψ : DirichletCharacter ℂ q) : Tendsto
+        (fun z : ℂ ↦ (z - ρ) * (logDeriv (entireL (quadTwist ψ d)) z - logDeriv (entireL ψ) z))
+        (𝓝[≠] ρ) (𝓝 (analyticOrderNatAt (entireL (quadTwist ψ d)) ρ -
+          analyticOrderNatAt (entireL ψ) ρ)) := by
+      simpa only [mul_sub] using
+        (tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt (quadTwist ψ d) ρ).sub
+          (tendsto_sub_mul_logDeriv_entireL_analyticOrderNatAt ψ ρ)
+    have h_sub : Tendsto (fun z : ℂ ↦ z - ρ) (𝓝[≠] ρ) (𝓝 0) :=
+      tendsto_sub_nhds_zero_iff.2 nhdsWithin_le_nhds
+    have h_eq (z : ℂ) : (z - ρ) * logDerivMean d q z =
+        (∑ ψ : DirichletCharacter ℂ q, (z - ρ) *
+          (logDeriv (entireL (quadTwist ψ d)) z - logDeriv (entireL ψ) z) - (z - ρ)) / φ q := by
+      simp [logDerivMean, ← mul_sum, field]
+    simpa only [h_eq, sub_zero, m] using
+      ((tendsto_finsetSum univ fun ψ _ ↦ h_term ψ).sub h_sub).div_const (φ q : ℂ)
   have h_id : Tendsto (fun z : ℂ ↦ z) (𝓝[≠] ρ) (𝓝 ρ) := tendsto_id.mono_left nhdsWithin_le_nhds
   have h_lim : Tendsto (fun z : ℂ ↦ ((z - ρ) * logDerivMean d q z / z - (z - ρ) * κ) / (z - 1))
       (𝓝[≠] ρ) (𝓝 ((m / ρ - (ρ - ρ) * κ) / (ρ - 1))) :=
-    (((tendsto_sub_mul_logDerivMean ρ).div h_id hρ₀).sub ((h_id.sub_const ρ).mul_const κ)).div
+    ((h_residue.div h_id hρ₀).sub ((h_id.sub_const ρ).mul_const κ)).div
       (h_id.sub_const 1) (sub_ne_zero.2 hρ₁)
   convert h_lim using 2 with z
   · ring
   · simp only [m, sum_sub_distrib]
     field [sub_ne_zero.2 hρ₁, sub_ne_zero.2 hρ₁.symm]
-
-variable (d q) in
-/-- The numerator `G_q(s) / s - re G_q(1)` of the Laplace continuation. -/
-def primeRemainderLaplaceNumerator (s : ℂ) : ℂ :=
-  logDerivMean d q s / s - re (logDerivMean d q 1)
-
-variable (d q) in
-/-- The Laplace numerator `G_q(s) / s - re G_q(1)` is analytic for `re s ≥ 1`. -/
-lemma analyticAt_primeRemainderLaplaceNumerator {s : ℂ} (hs : 1 ≤ s.re) :
-    AnalyticAt ℂ (primeRemainderLaplaceNumerator d q) s :=
-  ((analyticAt_logDerivMean_of_one_le_re d q hs).div analyticAt_id
-    (ne_zero_of_re_pos (zero_lt_one.trans_le hs))).sub analyticAt_const
 
 /-- Away from the point `1`, the continued transform is the slope of the numerator based at `1`. -/
 lemma primeRemainderLaplace_eq_dslope (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs : s ≠ 1) :
@@ -469,26 +465,22 @@ lemma primeRemainderLaplace_eq_dslope (hd : d ≠ 2) (h_cop : q.Coprime d) {s : 
   rw [dslope_of_ne _ hs, slope_def_field]
   simp [primeRemainderLaplaceNumerator, ofReal_re_logDerivMean_one hd h_cop]
 
-/-- At `1` the continued transform has a removable singularity. Its limit is the derivative of the
-numerator. -/
-lemma tendsto_primeRemainderLaplace_one (hd : d ≠ 2) (h_cop : q.Coprime d) :
-    Tendsto (fun s : ℂ ↦ primeRemainderLaplaceNumerator d q s / (s - 1)) (𝓝[≠] 1)
-      (𝓝 (deriv (primeRemainderLaplaceNumerator d q) 1)) := by
-  have h_num := analyticAt_primeRemainderLaplaceNumerator d q one_re.ge
-  have h_slope : Tendsto (dslope (primeRemainderLaplaceNumerator d q) 1) (𝓝[≠] 1)
-      (𝓝 (dslope (primeRemainderLaplaceNumerator d q) 1 1)) :=
-    (continuousAt_dslope_same.2 h_num.differentiableAt).continuousWithinAt.tendsto
-  rw [dslope_same] at h_slope
-  exact h_slope.congr' (eventually_nhdsWithin_of_forall fun s hs ↦
-    (primeRemainderLaplace_eq_dslope hd h_cop hs).symm)
+/-- In `re s > 2` the Laplace transform is the extended slope of its numerator based at `1`. -/
+lemma integral_primeRemainder_eq_dslope (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ}
+    (hs : 2 < s.re) :
+    ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (rexp v) * cexp ((1 - s) * v) =
+      dslope (primeRemainderLaplaceNumerator d q) 1 s := by
+  have hs_ne : s ≠ 1 := ne_of_apply_ne re (by simp only [one_re]; linarith)
+  exact (integral_primeRemainder hd h_cop hs).trans
+    (primeRemainderLaplace_eq_dslope hd h_cop hs_ne)
 
 /-- **Poles.** Let `d ≠ 2` be a prime coprime to `q ≥ 1`, `χ_K = (·/d)` the character of
 `K = ℚ(√-d)`, and `R_q = primeRemainder d q`. The conclusion `IsPolar` says three things. The
 function `v ↦ R_q(e ^ v)` is measurable. There is a constant `C` with `|R_q(e ^ v)| ≤ C e ^ v` for
 `v ≥ 0`. The transform `∫₀^∞ R_q(e ^ v) e ^ ((1 - s) v) dv` continues from `re s > 2` to a
-meromorphic function on `ℂ` with at most simple poles in `re s > 0` and the following residues
-there. It has no pole at `1`, where the formula below is a division by zero, of value `0`. The
-residue at `s ≠ 1` is `∑_ψ (ord_s E_ψ - ord_s E_{ψ χ_K}) / (φ(q) s (1 - s))`, summed over the
+meromorphic function on `re s > 0` with at most simple poles and the following residues
+there. At `1` the continued transform takes the derivative of its numerator and has residue
+`0`. The residue at `s ≠ 1` is `∑_ψ (ord_s E_ψ - ord_s E_{ψ χ_K}) / (φ(q) s (1 - s))`, summed over the
 characters `ψ` mod `q`, where `quadTwist ψ d = ψ χ_K` and `E_χ = entireL χ` is `L(s, χ)`, times
 `s - 1` if `χ` is principal. -/
 lemma isPolar_primeRemainder (hd_ne : d ≠ 2) (h_cop : q.Coprime d) :
@@ -496,26 +488,30 @@ lemma isPolar_primeRemainder (hd_ne : d ≠ 2) (h_cop : q.Coprime d) :
       (∑ ψ : DirichletCharacter ℂ q,
         (analyticOrderNatAt (entireL ψ) s - analyticOrderNatAt (entireL (quadTwist ψ d)) s : ℂ)) /
         φ q / (s * (1 - s)) := by
-  -- The continuation is `F s / (s - 1)` with `F s = G_q(s) / s - c_q`, which vanishes at `1`.
-  let c : ℝ := re (logDerivMean d q 1)
+  -- The extended slope uses the derivative at the removable singularity.
   let F := primeRemainderLaplaceNumerator d q
   have h_meas : Measurable fun v : ℝ ↦ primeRemainder d q (rexp v) := by
     fun_prop [primeRemainder, lambdaKSum]
-  have h_mero : Meromorphic fun s : ℂ ↦ F s / (s - 1) := fun _ ↦ by
+  have h_agree (ρ : ℂ) : (fun s ↦ F s / (s - 1)) =ᶠ[𝓝[≠] ρ] dslope F 1 := by
+    have h_away : ∀ᶠ s in 𝓝[≠] ρ, s ≠ 1 := by
+      obtain rfl | hρ := eq_or_ne ρ 1
+      · exact self_mem_nhdsWithin
+      · exact eventually_ne_nhdsWithin hρ
+    exact h_away.mono fun _ hs ↦ primeRemainderLaplace_eq_dslope hd_ne h_cop hs
+  have h_mero (ρ : ℂ) : MeromorphicAt (fun s ↦ F s / (s - 1)) ρ := by
     dsimp only [F]
     fun_prop [primeRemainderLaplaceNumerator, logDerivMean]
-  have h_transform (s : ℂ) (hs : 2 < s.re) : F s / (s - 1) =
-      ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (rexp v) * cexp ((1 - s) * v) :=
-    (integral_primeRemainder hd_ne h_cop hs).symm
-  have h_growth (v : ℝ) (hv : 0 ≤ v) : |primeRemainder d q (rexp v)| ≤ (|c| + 5) * rexp v :=
-    abs_primeRemainder_exp_le d q hv
-  refine ⟨h_meas, |c| + 5, fun s ↦ F s / (s - 1), h_mero, h_growth, h_transform, fun ρ hρ ↦ ?_⟩
+  refine ⟨h_meas, |(logDerivMean d q 1).re| + 5, dslope F 1,
+    fun ρ _ ↦ (h_mero ρ).congr (h_agree ρ), fun _ hv ↦ abs_primeRemainder_exp_le d q hv,
+    fun _ hs ↦ (integral_primeRemainder_eq_dslope hd_ne h_cop hs).symm, fun ρ hρ ↦ ?_⟩
   obtain rfl | hρ₁ := eq_or_ne ρ 1
-  · have h_sub : Tendsto (fun z : ℂ ↦ z - 1) (𝓝[≠] 1) (𝓝 0) :=
-      tendsto_sub_nhds_zero_iff.2 nhdsWithin_le_nhds
-    simpa only [sub_self, mul_zero, div_zero, zero_mul] using
-      h_sub.mul (tendsto_primeRemainderLaplace_one hd_ne h_cop)
-  · exact tendsto_logDerivMean_residue c (ne_zero_of_re_pos hρ) hρ₁
+  · have hF := analyticAt_primeRemainderLaplaceNumerator d q (Or.inl rfl)
+    have h_slope : ContinuousAt (dslope F 1) 1 :=
+      continuousAt_dslope_same.2 hF.differentiableAt
+    simpa using tendsto_sub_mul_of_continuousAt h_slope
+  · exact (tendsto_logDerivMean_residue (logDerivMean d q 1).re
+      (ne_zero_of_re_pos hρ) hρ₁).congr'
+        ((h_agree ρ).mono fun s hs ↦ congrArg ((s - ρ) * ·) hs)
 
 end ClassField
 

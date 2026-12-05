@@ -18,6 +18,28 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+open Matrix Finset Valued WithZero IsSplitLevel Gf in
+open scoped Classical in
+/-- At a split prime of the cyclotomic tower, the weight embedding reads a diagonal
+modification at the conjugate of the place induced by the infinite place. -/
+lemma _root_.CyclotomicTower.Parameters.map_adeleExtension_weightEmbedding_levelDiagonalPoint
+    (P : Parameters) (s N : ℕ) [Fact N.Prime] [PadicPlace N]
+    (h_split : N ≡ 1 [MOD P.q₁ s * P.d])
+    (n : Type) [Fintype n] [DecidableEq n] (S : Finset (FinPlace (P.E s))) (τ : P.Φ s) :
+    let : IsSplitLevel (P.conjugateInducedPlaces s N) N :=
+      P.isSplitLevel_conjugateInducedPlaces s N h_split
+    GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ))
+        (IsSplitLevel.levelDiagonalPoint (N := N) (P.conjugateInducedPlaces s N) n S).val =
+      diagGL fun i : n ⊕ Unit ↦ if i.isLeft then 1 else
+        if star (inducedPlace τ) ∈ S then .mk0 ↑N NeZero.out else 1 := by
+  intro splitLevel
+  have h_place : placeOfEmb (weightEmbedding ιₚ τ) = star (inducedPlace τ) := by
+    simp [inducedPlace, placeOfEmb_comp_star]
+  have h_mem : placeOfEmb (weightEmbedding ιₚ τ) ∈ P.conjugateInducedPlaces s N :=
+    h_place.symm ▸ P.star_inducedPlace_mem_conjugateInducedPlaces s N τ
+  simpa only [h_place] using IsSplitLevel.map_adeleExtension_levelDiagonalPoint
+    (P.conjugateInducedPlaces s N) n S (weightEmbedding ιₚ τ) h_mem
+
 local instance {P : Parameters} (D : Data P) [PadicPlace D.N] :
     IsSplitLevel (P.conjugateInducedPlaces D.towerExp D.N) D.N :=
   P.isSplitLevel_conjugateInducedPlaces D.towerExp D.N (Parameters.modEq_one_of_q₂_sq (P := P) (s := D.towerExp) D.N_modEq_one_q₂_sq)
@@ -60,12 +82,8 @@ lemma map_adeleExtension_diagPoint (j : ℕ) (S : Finset (FinPlace D.E)) (τ : D
     GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) (D.diagPoint j S).val =
       diagGL fun i : D.X j ↦ if i.isLeft then 1 else
         if star (inducedPlace τ) ∈ S then .mk0 ↑D.N NeZero.out else 1 := by
-  have h_place : placeOfEmb (weightEmbedding ιₚ τ) = star (inducedPlace τ) := by
-    simp [inducedPlace, placeOfEmb_comp_star]
-  have hw : placeOfEmb (weightEmbedding ιₚ τ) ∈ (P.conjugateInducedPlaces D.towerExp D.N) :=
-    h_place.symm ▸ P.star_inducedPlace_mem_conjugateInducedPlaces D.towerExp D.N τ
-  simpa only [h_place] using IsSplitLevel.map_adeleExtension_levelDiagonalPoint
-    (P.conjugateInducedPlaces D.towerExp D.N) (D.InitIndex j) S (weightEmbedding ιₚ τ) hw
+  exact P.map_adeleExtension_weightEmbedding_levelDiagonalPoint D.towerExp D.N
+    (Parameters.modEq_one_of_q₂_sq D.N_modEq_one_q₂_sq) (D.InitIndex j) S τ
 
 end New.Data
 

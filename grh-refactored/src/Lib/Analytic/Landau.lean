@@ -16,7 +16,7 @@ one-sided bound on an error term to the absence of zeros of L-functions.
 
 * `New.exists_Ioi_subset_integrableExpSet_of_analyticAt`: Landau's lemma; the Laplace transform of
   a measure is not analytic at its abscissa of convergence.
-* `ClassField.IsPolar.landau`: let `β > 0`. If `E v ≤ e^{(β-1)v}` for all large `v` and `re (r x) ≥ 0`
+* `ClassField.IsPolar.landau`: let `β ≥ 0`. If `E v ≤ B e^{(β-1)v}` for all large `v` and `re (r x) ≥ 0`
   for real `x > β`, then `r ρ = 0` for `re ρ > β`.
 
 Notions from other files:
@@ -34,9 +34,6 @@ Number Theory I, 2007, Lemma 15.1 (Widder, The Laplace Transform, 1941, II Thm 5
 
 open ClassField MatrixAlgebra NumberFields
 
-namespace ClassField.IsPolar
-end ClassField.IsPolar
-
 @[expose] public section
 
 open ArithmeticFunction DirichletCharacter Complex Set Filter MeasureTheory Metric ProbabilityTheory
@@ -44,9 +41,7 @@ open ArithmeticFunction DirichletCharacter Complex Set Filter MeasureTheory Metr
 
 namespace New
 
-variable {N : ℕ} (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.Prime]
-
-variable {E : ℝ → ℝ} [NeZero N] {s : ℂ}
+variable {E : ℝ → ℝ}
 
 /-! ### Landau's lemma -/
 
@@ -88,31 +83,34 @@ lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → �
     _ = ∑' k, .ofReal (taylor k) := by rw [lintegral_tsum (by fun_prop), tsum_congr lintegral_term]
     _ < ⊤ := (hasSum_re hg.hasSum).summable.tsum_ofReal_lt_top
 
-/-- Let `E` satisfy `|E v| ≤ C e^v` for `v ≥ 0`, and let `β > 0`. If `E v ≤ e^{(β-1)v}` for large
+/-- Let `E` satisfy `|E v| ≤ C e^v` for `v ≥ 0`, and let `β ≥ 0`. If `E v ≤ B e^{(β-1)v}` for large
 `v`, then `E(v) e^v ≤ K e^{βv}` for some `K` and all `v > 0`. -/
-lemma exists_mul_exp_le {C β : ℝ} (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hβ : 0 < β)
-    (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v)) :
+lemma exists_mul_exp_le {C β B : ℝ} (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hβ : 0 ≤ β)
+    (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ B * Real.exp ((β - 1) * v)) :
     ∃ K : ℝ, ∀ v : ℝ, 0 < v → E v * Real.exp v ≤ K * Real.exp (β * v) := by
   obtain ⟨Y, hY⟩ := hE_le.exists_forall_of_atTop
-  -- `K ≥ 1` serves for `v ≥ Y`, and `K ≥ |C| e^{2Y}` for `v ≤ Y`.
-  refine ⟨max 1 (|C| * Y.exp ^ 2), fun v hv ↦ ?_⟩
+  -- `K ≥ B` serves after `Y`, and `K ≥ |C| e^{2Y}` on the bounded interval.
+  let K := max B (|C| * Y.exp ^ 2)
+  have hK : 0 ≤ K := (by positivity : 0 ≤ |C| * Y.exp ^ 2).trans (le_max_right _ _)
+  refine ⟨K, fun v hv ↦ ?_⟩
   obtain hYv | hvY := le_total Y v
   · calc
-      E v * v.exp ≤ Real.exp ((β - 1) * v) * v.exp := by grw [hY v hYv]
-      _ = Real.exp (β * v) := by rw [← Real.exp_add, sub_one_mul, sub_add_cancel]
-      _ ≤ _ := le_mul_of_one_le_left (by positivity) (le_max_left _ _)
+      E v * v.exp ≤ B * Real.exp ((β - 1) * v) * v.exp := by grw [hY v hYv]
+      _ = B * Real.exp (β * v) := by rw [mul_assoc, ← Real.exp_add, sub_one_mul, sub_add_cancel]
+      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (exp_nonneg _)
   · calc
       E v * v.exp ≤ |C| * v.exp * v.exp := by
         grw [le_abs_self (E v), hE_growth v hv.le, le_abs_self C]
-      _ ≤ max 1 (|C| * Y.exp ^ 2) := by grw [mul_assoc, ← sq, hvY, ← le_max_right]
-      _ ≤ _ := le_mul_of_one_le_right (by positivity) (Real.one_le_exp (by positivity))
+      _ ≤ |C| * Y.exp ^ 2 := by grw [mul_assoc, ← sq, hvY]
+      _ ≤ K := le_max_right _ _
+      _ ≤ _ := le_mul_of_one_le_right hK (Real.one_le_exp (by positivity))
 
-/-- Let `E` be measurable with `|E v| ≤ C e^v` for `v ≥ 0`, and let `β > 0`. If `E v ≤ e^{(β-1)v}`
+/-- Let `E` be measurable with `|E v| ≤ C e^v` for `v ≥ 0`, and let `β ≥ 0`. If `E v ≤ B e^{(β-1)v}`
 for large `v`, then there are a measure `μ` and a real `K` such that, for `re s > β + 2`, the
 integral `∫ e^{-s|v|} ∂μ` converges to `K / (s - β) - ∫₀^∞ E(v) e^{(1-s)v} dv`. -/
-lemma exists_measure_laplace_eq {C β : ℝ} (hE : Measurable E)
-    (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hβ : 0 < β)
-    (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v)) :
+lemma exists_measure_laplace_eq {C β B : ℝ} (hE : Measurable E)
+    (hE_growth : ∀ v ≥ (0 : ℝ), |E v| ≤ C * Real.exp v) (hβ : 0 ≤ β)
+    (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ B * Real.exp ((β - 1) * v)) :
     ∃ (μ : Measure ℝ) (K : ℝ), ∀ s : ℂ, β + 2 < s.re →
       s.re ∈ integrableExpSet (fun v : ℝ ↦ -|v|) μ ∧
       complexMGF (fun v : ℝ ↦ -|v|) μ s =
@@ -218,53 +216,52 @@ lemma exists_Ioi_subset_integrableExpSet {μ : Measure ℝ} {X : ℝ → ℝ} (h
     ((eqOn_dslope_sub_smul Ψ a).eventuallyEq_of_mem
       (isOpen_ne.mem_nhds (ofReal_injective.ne hx.ne'))).trans hΨx
 
-open ClassField.IsPolar in
 /-- **No pole to the right of `β`**, by Landau's lemma and the sign of the residues at real points.
 Suppose `IsPolar E r`: `|E v| ≤ C e^v` for `v ≥ 0` and the transform
 `∫₀^∞ E(v) e^{(1-s)v} dv` has a meromorphic continuation with at most simple poles of residue `r ρ`
-in `re ρ > 0`. Let `β > 0`. If `E(v) ≤ e^{(β-1)v}` for all large `v` and the residues at real points
+in `re ρ > 0`. Let `β ≥ 0`. If `E(v) ≤ B e^{(β-1)v}` for all large `v` and the residues at real points
 right of `β` have real part `≥ 0`, then there is no pole in `re s > β`, that is, `r ρ = 0`. -/
-lemma _root_.ClassField.IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β : ℝ} (hβ : 0 < β)
-    (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ Real.exp ((β - 1) * v))
+lemma _root_.ClassField.IsPolar.landau {r : ℂ → ℂ} (h : IsPolar E r) {β B : ℝ} (hβ : 0 ≤ β)
+    (hr : ∀ x : ℝ, β < x → 0 ≤ (r x).re) (hE_le : ∀ᶠ v : ℝ in atTop, E v ≤ B * Real.exp ((β - 1) * v))
     {ρ : ℂ} (hρ : β < ρ.re) :
     r ρ = 0 := by
   -- `Ψ(s) = K / (s - β) - Φ(s)` continues the Laplace transform `F` of a measure. Let `a` be the
   -- larger of `β` and the abscissa of convergence of `F`; `Ψ` has no pole in `re s > a`. If
   -- `β < a`, the sign of the residue at `a` makes `F` converge to the left of `a`, which is absurd.
   obtain ⟨hE, C, Φ, hΦ, hE_growth, Φ_eq, Φ_res⟩ := h
-  obtain ⟨μ, K, hμ⟩ : ∃ (μ : Measure ℝ) (K : ℝ), ∀ s : ℂ, β + 2 < s.re →
-      s.re ∈ integrableExpSet (fun v : ℝ ↦ -|v|) μ ∧ complexMGF (fun v : ℝ ↦ -|v|) μ s =
-        K / (s - β) - ∫ v : ℝ in Ioi 0, E v * cexp ((1 - s) * v) :=
-    exists_measure_laplace_eq hE hE_growth hβ hE_le
+  obtain ⟨μ, K, hμ⟩ := exists_measure_laplace_eq hE hE_growth hβ hE_le
   -- `S` is the set of real points where `F` converges.
   let S : Set ℝ := integrableExpSet (fun v ↦ -|v|) μ
   let F : ℂ → ℂ := complexMGF (fun v ↦ -|v|) μ
   let Ψ (s : ℂ) : ℂ := K / (s - β) - Φ s
+  have hΨ : MeromorphicOn Ψ {s | 0 < s.re} :=
+    (show Meromorphic (fun s : ℂ ↦ (K : ℂ) / (s - β)) by fun_prop).meromorphicOn.sub hΦ
   have far_right (s : ℂ) (hs : β + 2 < s.re) : Ψ s = F s := by
     simp [Ψ, F, hμ s hs, Φ_eq s (by linarith)]
   have Ψ_res (ρ : ℂ) (hρ : β < ρ.re) : Tendsto (fun z ↦ (z - ρ) * Ψ z) (𝓝[≠] ρ) (𝓝 (-r ρ)) := by
     have hK : ContinuousAt (fun s : ℂ ↦ K / (s - β)) ρ := by
       fun_prop (disch := exact sub_ne_zero.2 fun h_eq ↦ by simp [h_eq] at hρ)
-    simpa [Ψ, mul_sub] using (tendsto_sub_mul_of_continuousAt hK).sub (Φ_res ρ (hβ.trans hρ))
+    simpa [Ψ, mul_sub] using (tendsto_sub_mul_of_continuousAt hK).sub (Φ_res ρ (hβ.trans_lt hρ))
   have bdd : BddAbove Sᶜ := ⟨β + 2, fun x hx ↦ le_of_not_gt fun hlt ↦ hx (hμ x hlt).1⟩
   obtain ⟨a, ha⟩ : ∃ a : ℝ, IsLUB (insert β Sᶜ) a := Real.exists_isLUB (by simp) (bdd.insert β)
+  have haβ : β ≤ a := ha.1 (mem_insert β Sᶜ)
   have Ioi_subset : Ioi a ⊆ interior S := interior_maximal
     (fun x hx ↦ of_not_not fun hxS ↦ hx.not_ge (ha.1 (mem_insert_of_mem β hxS))) isOpen_Ioi
-  have F_analytic {ρ : ℂ} (hρ : a < ρ.re) : AnalyticAt ℂ F ρ :=
-    analyticAt_complexMGF (Ioi_subset hρ)
+  have hF : AnalyticOnNhd ℂ F {z | a < z.re} :=
+    analyticOnNhd_complexMGF.mono fun _ hz ↦ Ioi_subset hz
   have Ψ_eq {ρ : ℂ} (hρ : a < ρ.re) : Ψ =ᶠ[𝓝[≠] ρ] F := eventuallyEq_of_eq_far_right
-    (fun z _ ↦ by fun_prop) (fun z hz ↦ (F_analytic hz).meromorphicAt) far_right hρ
-  obtain rfl | hβa : β = a ∨ β < a := (ha.1 (mem_insert β Sᶜ)).eq_or_lt
+    (hΨ.mono_set fun _ hz ↦ hβ.trans_lt (haβ.trans_lt hz))
+    hF.meromorphicOn far_right hρ
+  obtain rfl | hβa := haβ.eq_or_lt
   · -- The residue `-r ρ` of `Ψ` is that of the analytic function `F`.
     simpa using tendsto_nhds_unique ((Ψ_res ρ hρ).congr' (Ψ_eq hρ).mul_left)
-      (tendsto_sub_mul_of_continuousAt (F_analytic hρ).continuousAt)
+      (tendsto_sub_mul_of_continuousAt (hF ρ hρ).continuousAt)
   · have res_nonpos : (-r a).re ≤ 0 := by simpa using hr a hβa
-    obtain ⟨b, hba, hb⟩ : ∃ b : ℝ, b < a ∧ Ioi b ⊆ S :=
-      exists_Ioi_subset_integrableExpSet (by fun_prop) (by simp) Ioi_subset (Ψ := Ψ) (by fun_prop)
-        (fun x hx ↦ Ψ_eq hx) res_nonpos (Ψ_res a hβa)
+    obtain ⟨b, hba, hb⟩ :=
+      exists_Ioi_subset_integrableExpSet (by fun_prop) (by simp) Ioi_subset
+        (hΨ a (by simpa using hβ.trans_lt hβa)) (fun x hx ↦ Ψ_eq hx) res_nonpos (Ψ_res a hβa)
     -- By the choice of `a`, some `σ ∉ S` lies to the right of `β` and `b`.
-    obtain ⟨σ, hσ, hσ_gt, -⟩ : ∃ σ ∈ insert β Sᶜ, max β b < σ ∧ σ ≤ a :=
-      ha.exists_between (max_lt hβa hba)
+    obtain ⟨σ, hσ, hσ_gt, -⟩ := ha.exists_between (max_lt hβa hba)
     obtain ⟨hβσ, hbσ⟩ : β < σ ∧ b < σ := max_lt_iff.mp hσ_gt
     exact absurd (hb hbσ) (hσ.resolve_left hβσ.ne')
 

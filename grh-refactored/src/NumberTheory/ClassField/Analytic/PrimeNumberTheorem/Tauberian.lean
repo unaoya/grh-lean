@@ -113,11 +113,14 @@ lemma norm_iteratedDeriv_dslope_le {F : ℂ → ℂ} {H η M : ℝ} (hH : 0 ≤ 
 private lemma laplace_moment_le {E : ℝ → ℝ} {C η M : ℝ} {F : ℂ → ℂ}
     (hE : Measurable E) (h_growth : ∀ v ≥ 0, |E v| ≤ C * rexp v) (hη : 0 < η)
     (hF : ∀ s ∈ closedBall (4 : ℂ) (3 + η), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ M)
-    (h_transform : ∀ s : ℂ, 2 < s.re →
-      dslope F 1 s = ∫ v : ℝ in Ioi 0, E v * cexp ((1 - s) * v)) (k : ℕ) :
+    (h_transform : dslope F 1 =ᶠ[𝓝 (4 : ℂ)]
+      fun s ↦ ∫ v : ℝ in Ioi 0, E v * cexp ((1 - s) * v)) (k : ℕ) :
     IntegrableOn (fun v : ℝ ↦ v ^ k * rexp (-3 * v) * E v) (Ioi 0) ∧
       |∫ v : ℝ in Ioi 0, v ^ k * rexp (-3 * v) * E v| ≤ k ! * (2 * M / η) / (3 + η) ^ k := by
-  obtain ⟨h_int, h_deriv⟩ := iteratedDeriv_transform hE h_growth h_transform k 4 (by norm_num)
+  let transform (s : ℂ) := ∫ v : ℝ in Ioi 0, E v * cexp ((1 - s) * v)
+  obtain ⟨h_int, h_deriv_integral⟩ :=
+    iteratedDeriv_transform (Φ := transform) hE h_growth (fun _ _ ↦ rfl) k 4 (by norm_num)
+  have h_deriv := (h_transform.iteratedDeriv_eq k).trans h_deriv_integral
   have h_real (v : ℝ) : (-v : ℂ) ^ k * E v * cexp ((1 - 4) * v) =
       (-1 : ℂ) ^ k * (v ^ k * rexp (-3 * v) * E v : ℝ) := by
     push_cast
@@ -274,7 +277,7 @@ private lemma exists_window_of_laplace_moments {E₁ E₂ : ℝ → ℝ} {C B R 
     convert h_sum using 1 <;> ring
   linarith only [h_integral, h_moment_sum, h_scaled]
 
-/-- If both transforms `∫₀^∞ Eᵢ(v) e^{(1-s)v} dv` are slopes of functions holomorphic on a disc of
+/-- If near `4` both transforms `∫₀^∞ Eᵢ(v) e^{(1-s)v} dv` are slopes of functions holomorphic on a disc of
 radius `3 + η` about `4`, then for large `t` each `X ∈ [0, e^t]` has a point `u ∈ [t, t²]` with
 `E₁(u) - X E₂(u) ≤ e^{-t}`. The functions `Eᵢ` are measurable and grow at most as `C e^v`. -/
 lemma eventually_exists_window_laplace_sub_mul_le {E₁ E₂ : ℝ → ℝ} {F₁ F₂ : ℂ → ℂ} {C η : ℝ}
@@ -283,10 +286,10 @@ lemma eventually_exists_window_laplace_sub_mul_le {E₁ E₂ : ℝ → ℝ} {F�
     (h_growth₁ : ∀ v ≥ 0, |E₁ v| ≤ C * rexp v) (h_growth₂ : ∀ v ≥ 0, |E₂ v| ≤ C * rexp v)
     (hF₁ : ∀ s ∈ closedBall (4 : ℂ) (3 + η), DifferentiableAt ℂ F₁ s)
     (hF₂ : ∀ s ∈ closedBall (4 : ℂ) (3 + η), DifferentiableAt ℂ F₂ s)
-    (h_transform₁ : ∀ s : ℂ, 2 < s.re →
-      dslope F₁ 1 s = ∫ v : ℝ in Ioi 0, E₁ v * cexp ((1 - s) * v))
-    (h_transform₂ : ∀ s : ℂ, 2 < s.re →
-      dslope F₂ 1 s = ∫ v : ℝ in Ioi 0, E₂ v * cexp ((1 - s) * v)) :
+    (h_transform₁ : dslope F₁ 1 =ᶠ[𝓝 (4 : ℂ)]
+      fun s ↦ ∫ v : ℝ in Ioi 0, E₁ v * cexp ((1 - s) * v))
+    (h_transform₂ : dslope F₂ 1 =ᶠ[𝓝 (4 : ℂ)]
+      fun s ↦ ∫ v : ℝ in Ioi 0, E₂ v * cexp ((1 - s) * v)) :
     ∀ᶠ t : ℝ in atTop, ∀ X ∈ Icc 0 (rexp t),
       ∃ u ∈ Icc t (t ^ 2), E₁ u - X * E₂ u ≤ rexp (-t) := by
   let η' := min η (1 / 2)

@@ -7,6 +7,14 @@ public import New.LowerBound.ComparisonOperators.GluingMap
 # Periods of glued forms against false lifts
 
 The hyperplane sums and local vanishing used to show orthogonality to the false lifts.
+
+| Symbol | Meaning |
+| --- | --- |
+| `O`, `V` | Descent pair and divided splitting into the two factors |
+| `Ξ` | False lift on the target of the descent pair |
+| `e`, `labels` | Group algebra projector and its polynomial labels |
+| `w` | Split place off the level used by the Hecke operator |
+| `X`, `L` | Rows of the first-factor congruence and the divided lattice |
 -/
 
 open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existence FormalSeries MatrixAlgebra NumberFields PadicHodge SchurModule Selmer ThetaFunction ThetaLift UnitaryGroups Weil
@@ -57,6 +65,31 @@ lemma sum_inner_component_eq_zero_of_slices
 
 end ThetaLift.Rows
 
+namespace ThetaLift.DescentPair
+
+/-- `O.HasAllowedPolynomialLabels M labels` means that the chosen tame characters
+have order dividing `M`, and every label polynomial satisfies the corresponding
+`IsAllowedPolynomial` condition. -/
+structure HasAllowedPolynomialLabels
+    {E r n : Type} [Field E] [CMType E]
+    [Fintype r] [DecidableEq r] [Fintype n] (O : DescentPair E r n) (M : ℕ)
+    (labels : Finset (∀ i : O.ChosenIndex, Polynomial (ResField (O.chosenPlace i)))) : Prop where
+  /-- The `M`-th power of each chosen tame character is trivial. -/
+  tame_pow_eq_one : ∀ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) ^ M = 1
+  /-- Each label satisfies the allowed polynomial condition at every chosen place. -/
+  isAllowed : ∀ c ∈ labels, ∀ i : O.ChosenIndex, IsAllowedPolynomial M (Fintype.card r) (c i)
+
+/-- The subspace `((O.groupAlgAction e ∘ₗ O.thetaLiftAtPrincipalLevel h_fit).range)ᗮ`
+of forms orthogonal to the projected principal-level lifts. -/
+def projectedLiftOrthogonal
+    {E r n : Type} [Field E] [CMType E] [WeilData E]
+    [Fintype r] [DecidableEq r] [Nonempty r] [Fintype n] [DecidableEq n]
+    (O : DescentPair E r n) {l : NumberField.InfinitePlace E → r → ℤ}
+    (h_fit : O.FitsParams l) (e : MonoidAlgebra ℂ (O.ChosenGL r)) : Submodule ℂ O.FormV :=
+  ((O.groupAlgAction e ∘ₗ O.thetaLiftAtPrincipalLevel h_fit).range)ᗮ
+
+end ThetaLift.DescentPair
+
 namespace New.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows SchurModule.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows
 
@@ -65,17 +98,14 @@ open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding Mea
 open LinearMap Fintype NumberField LevelPlaces DescentPair
 
 open scoped Classical in
-/-- If the chosen tame characters have order dividing `M` and each label
-excludes all `M`-th roots of unity, the hyperplane sums annihilate the image
-of the sum of the corresponding label projectors. -/
+/-- `O.HyperplaneSumsAnnihilate Ξ` holds on the image of the sum of the label projectors
+when the labels satisfy `O.HasAllowedPolynomialLabels M S`. -/
 lemma _root_.ThetaLift.DescentPair.hyperplaneSumsAnnihilate_of_allowedPolynomials
     {E r n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
     (O : DescentPair E r n) {M : ℕ}
     (S : Finset (∀ i : O.ChosenIndex, Polynomial (ResField (O.chosenPlace i))))
-    (h_order : ∀ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) ^ M = 1)
-    (h_allowed : ∀ c ∈ S, ∀ i : O.ChosenIndex,
-      IsAllowedPolynomial M (card r) (c i)) {Ξ : O.FormV}
+    (h_labels : O.HasAllowedPolynomialLabels M S) {Ξ : O.FormV}
     (h_range : Ξ ∈ (O.groupAlgAction (∑ c ∈ S, tupleIdem r c)).range) :
     O.HyperplaneSumsAnnihilate Ξ := by
   intro i v hv
@@ -85,23 +115,22 @@ lemma _root_.ThetaLift.DescentPair.hyperplaneSumsAnnihilate_of_allowedPolynomial
   let e : MonoidAlgebra ℂ (O.ChosenGL r) := ∑ c ∈ S, tupleIdem r c
   have h_kill : T * e = 0 :=
     FiniteGL.piTensorElem_mul_sum_tupleIdem_eq_zero_of_hyperplaneSum
-      S i (h_order i) hv rfl (fun c hc ↦ h_allowed c hc i)
+      S i (h_labels.tame_pow_eq_one i) hv rfl (fun c hc ↦ h_labels.isAllowed c hc i)
   let ρ := O.formAction.asAlgebraHom
   calc ρ T (ρ e x) = ρ (T * e) x := (LinearMap.congr_fun (map_mul ρ T e) x).symm
     _ = 0 := by rw [h_kill, map_zero, LinearMap.zero_apply]
 
-/-- The descent vanishes on a form in the image of the central projection when the
-projections of all principal-level lifts lie in a subspace orthogonal to that form. -/
+/-- `O.normalizedDescent Ξ = 0` for a form `Ξ` in the range of a central projection
+and orthogonal to the projected principal-level lifts. -/
 lemma _root_.ThetaLift.DescentPair.normalizedDescent_eq_zero_of_projected_lift
     {E r n : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n] [Nonempty r]
     {O : DescentPair E r n} {l : NumberField.InfinitePlace E → r → ℤ}
     [Module.Finite ℂ (O.PrincipalFormW l)] [Module.Finite ℂ O.FormV]
     (h_fit : O.FitsParams l) {e : MonoidAlgebra ℂ (O.ChosenGL r)}
-    (he : IsCentralProj e) {Ξ : O.FormV} {S : Submodule ℂ O.FormV}
+    (he : IsCentralProj e) {Ξ : O.FormV}
     (h_range : Ξ ∈ (O.groupAlgAction e).range)
-    (h_image : ∀ y, O.groupAlgAction e (O.thetaLiftAtPrincipalLevel h_fit y) ∈ S)
-    (h_orth : Ξ ∈ Sᗮ) : O.normalizedDescent Ξ = 0 := by
+    (h_orth : Ξ ∈ O.projectedLiftOrthogonal h_fit e) : O.normalizedDescent Ξ = 0 := by
   apply (O.normalizedDescent_eq_zero_iff_inner_thetaLiftAtPrincipalLevel_eq_zero h_fit Ξ).2
   intro y
   let u := O.thetaLiftAtPrincipalLevel h_fit y
@@ -110,12 +139,12 @@ lemma _root_.ThetaLift.DescentPair.normalizedDescent_eq_zero_of_projected_lift
     inner ℂ u Ξ = inner ℂ u (O.groupAlgAction e Ξ) :=
       congrArg (inner ℂ u) h_fixed.symm
     _ = inner ℂ (O.groupAlgAction e u) Ξ := (O.innerAt_groupAlgAction he (.refl ℂ) u Ξ).symm
-    _ = 0 := h_orth _ (h_image y)
+    _ = 0 := h_orth _ ⟨y, rfl⟩
 
 open scoped Classical in
-/-- The unweighted slice sum vanishes when the class stabilizers are trivial and the
-form satisfies the conditions for vanishing of the weighted class sum. Formerly
-`New.Rows.sum_slice_eq_zero_of_mem_falseLiftsAt` used the standard divided splitting. -/
+/-- The unweighted sum `∑ c, gramForm (cartanProduct V.ε 1 y (star (kernelVector …))) (Ξ …)`
+vanishes for a false lift whose hyperplane sums vanish, if the class stabilizers
+on the second factor are trivial. -/
 lemma DividedSplitting.sum_gramForm_kernelVector_eq_zero
     {E r n N a l : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -125,12 +154,10 @@ lemma DividedSplitting.sum_gramForm_kernelVector_eq_zero
     (V : DividedSplitting N l a O z) (h_fit : O.FitsParams l₀)
     (h_twist : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) ≠ 1) {Ξ : O.FormV}
     (h_reflect : O.HyperplaneSumsAnnihilate Ξ)
-    {e : MonoidAlgebra ℂ (O.ChosenGL r)} (he : IsCentralProj e) {S : Submodule ℂ O.FormV}
-    (h_range : Ξ ∈ (O.groupAlgAction e).range)
-    (h_image : ∀ y, O.groupAlgAction e (O.thetaLiftAtPrincipalLevel h_fit y) ∈ S)
-    (h_orth : Ξ ∈ Sᗮ)
+    {e : MonoidAlgebra ℂ (O.ChosenGL r)} (he : IsCentralProj e)
     {w : FinPlace E} {hw : star w ≠ w} {hw_off : w ∉ O.places.conjClosure}
-    (h_hecke : O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) Ξ = 0)
+    (h_false : Ξ ∈ O.falseLiftsAt hw hw_off e
+      (O.projectedLiftOrthogonal h_fit e))
     (h_rank : 2 * card r + 2 * card N + 3 < card n)
     {piSq : NumberField.RingOfIntegers E} [Fact (piSq ≠ 0)]
     [Fintype (StdClasses (principalLevel l piSq))]
@@ -142,14 +169,15 @@ lemma DividedSplitting.sum_gramForm_kernelVector_eq_zero
       (cartanProduct V.ε 1 y (star (kernelVector O b O.chosenModulusSq Ψ O.colsMinus g c.out)))
       (Ξ (U.block V.ε (x, c.out) * L.point)) = 0 := by
   classical
-  have h_descent := O.normalizedDescent_eq_zero_of_projected_lift h_fit he h_range h_image h_orth
+  obtain ⟨h_range, h_hecke, h_orth⟩ := (O.mem_falseLiftsAt hw hw_off e _).1 h_false
+  have h_descent := O.normalizedDescent_eq_zero_of_projected_lift h_fit he h_range h_orth
   simpa [↓h_small, classSum, ↓finsum_eq_sum_of_fintype, DividedSplitting.productForm, inner_classForm]
     using! V.stdClassSum_inner_productForm_eq_zero h_fit h_twist h_reflect h_descent h_hecke
       h_rank h_generator L x y b Ψ g
 
 open scoped Classical in
-/-- Each component of the adjoint of the glued class products is orthogonal to the kernel
-at a false lift. The component pairing splits into slices at the first-factor classes. -/
+/-- The component pairing `∑ c, inner ℂ (θ c) (adj Ξ (i, c))` vanishes at a false lift.
+The pairing splits into slices indexed by the first-factor classes. -/
 lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -159,12 +187,10 @@ lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
     (V : DividedSplitting N l a O z) (h_fit : O.FitsParams l₀)
     (h_twist : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) ≠ 1) {Ξ : O.FormV}
     (h_reflect : O.HyperplaneSumsAnnihilate Ξ)
-    {e : MonoidAlgebra ℂ (O.ChosenGL r)} (he : IsCentralProj e) {S : Submodule ℂ O.FormV}
-    (h_range : Ξ ∈ (O.groupAlgAction e).range)
-    (h_image : ∀ y, O.groupAlgAction e (O.thetaLiftAtPrincipalLevel h_fit y) ∈ S)
-    (h_orth : Ξ ∈ Sᗮ)
+    {e : MonoidAlgebra ℂ (O.ChosenGL r)} (he : IsCentralProj e)
     {w : FinPlace E} {hw : star w ≠ w} {hw_off : w ∉ O.places.conjClosure}
-    (h_hecke : O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) Ξ = 0)
+    (h_false : Ξ ∈ O.falseLiftsAt hw hw_off e
+      (O.projectedLiftOrthogonal h_fit e))
     (h_rank : 2 * card r + 2 * card N + 3 < card n)
     {piSq : NumberField.RingOfIntegers E} [Fact (piSq ≠ 0)]
     [Fintype (StdClasses (principalLevel l piSq))]
@@ -192,13 +218,13 @@ lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero
   · simpa only [adj, B, w₀, classSum, finsum_eq_sum_of_fintype] using
       V.inner_adjoint_scaledSumOfClassMaps_productForm K d L (fun c : C ↦ c.out) φ Ξ η
   · simp only [B, θ]
-    convert V.sum_gramForm_kernelVector_eq_zero h_fit h_twist h_reflect he h_range h_image h_orth
-      h_hecke h_rank h_generator h_small (L i) h.out (φ i h.out) b Ψ g using 1
+    convert V.sum_gramForm_kernelVector_eq_zero h_fit h_twist h_reflect he h_false
+      h_rank h_generator h_small (L i) h.out (φ i h.out) b Ψ g using 1
 
 open scoped Classical in
-/-- The component pairings with the second-factor kernel vanish on a false
-lift in the image of the sum of allowed label projectors. The allowed labels
-and character orders give the hyperplane annihilation used in the slice sum. -/
+/-- The component pairing `∑ c, inner ℂ (θ c) (adj Ξ (i, c))` vanishes at a false lift
+for the sum of the allowed label projectors. The label condition gives
+the hyperplane annihilation used in the slice sum. -/
 lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero_of_allowedPolynomials
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
@@ -208,15 +234,10 @@ lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero_of_allowedPo
     (V : DividedSplitting N l a O z) (h_fit : O.FitsParams l₀)
     (h_twist : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) ≠ 1) {Ξ : O.FormV}
     {M : ℕ} (labels : Finset (∀ i : O.ChosenIndex, Polynomial (ResField (O.chosenPlace i))))
-    (h_order : ∀ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) ^ M = 1)
-    (h_allowed : ∀ c ∈ labels, ∀ i : O.ChosenIndex,
-      IsAllowedPolynomial M (card r) (c i)) {S : Submodule ℂ O.FormV}
-    (h_range : Ξ ∈ (O.groupAlgAction (∑ c ∈ labels, tupleIdem r c)).range)
-    (h_image : ∀ y, O.groupAlgAction (∑ c ∈ labels, tupleIdem r c)
-      (O.thetaLiftAtPrincipalLevel h_fit y) ∈ S)
-    (h_orth : Ξ ∈ Sᗮ)
+    (h_labels : O.HasAllowedPolynomialLabels M labels)
     {w : FinPlace E} {hw : star w ≠ w} {hw_off : w ∉ O.places.conjClosure}
-    (h_hecke : O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) Ξ = 0)
+    (h_false : Ξ ∈ O.falseLiftsAt hw hw_off (∑ c ∈ labels, tupleIdem r c)
+      (O.projectedLiftOrthogonal h_fit (∑ c ∈ labels, tupleIdem r c)))
     (h_rank : 2 * card r + 2 * card N + 3 < card n)
     {piSq : NumberField.RingOfIntegers E} [Fact (piSq ≠ 0)]
     [Fintype (StdClasses (principalLevel l piSq))]
@@ -234,59 +255,53 @@ lemma DividedSplitting.sum_inner_adjoint_gluedClassProducts_eq_zero_of_allowedPo
       (star (kernelVector O b O.chosenModulusSq Ψ O.colsMinus g c.out) :
         WeylIndex l O.colsMinus → ℂ)
     ∑ c : C, inner ℂ (θ c) (adj Ξ (i, c)) = 0 := by
+  have h_range := ((O.mem_falseLiftsAt hw hw_off (∑ c ∈ labels, tupleIdem r c) _).1 h_false).1
   exact V.sum_inner_adjoint_gluedClassProducts_eq_zero h_fit h_twist
-    (O.hyperplaneSumsAnnihilate_of_allowedPolynomials labels h_order h_allowed h_range)
-    isCentralProj_sum_tupleIdem h_range h_image h_orth h_hecke h_rank h_generator h_small
+    (O.hyperplaneSumsAnnihilate_of_allowedPolynomials labels h_labels h_range)
+    isCentralProj_sum_tupleIdem h_false h_rank h_generator h_small
     K d L φ i b Ψ g
 
 open scoped Classical in
-/-- The theta kernel paired with a component of the adjoint vanishes on a
-false lift with allowed labels when the residue cardinality of the chosen
-subfamily makes the second-factor stabilisers trivial. -/
+/-- The sum of `O.secondFactorKernel b z g c.out (star (adj Ξ (i, c)))` over the
+second-factor classes vanishes for a false lift with allowed labels. Here `adj`
+is the adjoint of the class-product map, and the residue cardinality condition
+makes the second-factor stabilizers trivial. -/
 lemma DividedSplitting.sum_modKernelStdSpace_adjoint_eq_zero_of_allowedPolynomials
     {E r n N a l I : Type} [Field E] [CMType E] [WeilData E]
     [Fintype r] [DecidableEq r] [Fintype n] [DecidableEq n]
-    [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype I]
+    [Fintype N] [DecidableEq N] [Fintype l] [DecidableEq l] [Nonempty r] [Fintype a] [Fintype I]
     [Nontrivial (NumberField.InfinitePlace E)] {J : Type} [Fintype J]
     {O : DescentPair E r n} {l₀ : NumberField.InfinitePlace E → r → ℤ} {z : r ↪ l}
     [Module.Finite ℂ (O.PrincipalFormW l₀)] [Module.Finite ℂ O.FormV]
     (V : DividedSplitting N l a O z) (h_fit : O.FitsParams l₀)
     (h_twist : ∀ i : O.TwistIndex, O.tamePart (O.twistPlace i) ≠ 1) {Ξ : O.FormV}
     {M : ℕ} (labels : Finset (∀ i : O.ChosenIndex, Polynomial (ResField (O.chosenPlace i))))
-    (h_order : ∀ i : O.ChosenIndex, O.tamePart (O.chosenPlace i) ^ M = 1)
-    (h_allowed : ∀ c ∈ labels, ∀ i : O.ChosenIndex,
-      IsAllowedPolynomial M (card r) (c i)) {S : Submodule ℂ O.FormV}
-    (h_range : Ξ ∈ (O.groupAlgAction (∑ c ∈ labels, tupleIdem r c)).range)
-    (h_image : ∀ y, O.groupAlgAction (∑ c ∈ labels, tupleIdem r c)
-      (O.thetaLiftAtPrincipalLevel h_fit y) ∈ S)
-    (h_orth : Ξ ∈ Sᗮ)
+    (h_labels : O.HasAllowedPolynomialLabels M labels)
     {w : FinPlace E} {hw : star w ≠ w} {hw_off : w ∉ O.places.conjClosure}
-    (h_hecke : O.heckePolyOnForms hw hw_off (O.liftHeckeRoot w) Ξ = 0)
+    (h_false : Ξ ∈ O.falseLiftsAt hw hw_off (∑ c ∈ labels, tupleIdem r c)
+      (O.projectedLiftOrthogonal h_fit (∑ c ∈ labels, tupleIdem r c)))
     (h_rank : 2 * card r + 2 * card N + 3 < card n)
     {piSq : NumberField.RingOfIntegers E} [Fact (piSq ≠ 0)]
     [Fintype (StdClasses (principalLevel l piSq))]
     (h_generator : O.chosenModulusSq.ideal = Ideal.span {piSq})
-    (f : J → O.ChosenIndex) (h_places : (O.chosenPlace ∘ f).Injective)
-    (h_card : card J = Core.numInfPlaces E) {q : ℕ}
-    (h_q : ∀ j, (O.chosenPlace (f j)).q = q) (h_size : (2 * card l) ^ 2 < q)
+    {f : J → O.ChosenIndex} {q : ℕ}
+    (h_family : IsCommonResidueCardSubfamily O.chosenPlace f q) (h_size : (2 * card l) ^ 2 < q)
     (h_level : principalLevel l piSq ≤ levelOf O.chosenPlace ⊥)
-    (K : I → Subgroup (Gf E N)) [∀ i, IsLevel (K i)] [∀ i, Fintype (StdClasses (K i))]
-    (d : ℝ) (L : I → DividedLattice O) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
-    (i : I) (b : AutChar E) (Ψ : Matrix l r O.chosenModulusSq.ResidueRing → ℂ)
-    (g : G E O.signs) :
+    (d : ℝ) (X : I → Matrix a N O.chosenModulusSq.ResidueRing)
+    (L : I → DividedLattice O) (φ : I → Gf E N → WeylIndex N O.colsPlus → ℂ)
+    (i : I) (b : AutChar E) (g : G E O.signs) :
     let C := StdClasses (principalLevel l piSq)
-    let adj := (scaledSumOfClassMaps (fun p : I × C ↦ K p.1) (d : ℂ)
-      (fun p h ↦ V.productForm (L p.1) (h, p.2.out) (φ p.1 h) ∘ₗ
-        PiLp.projₗ (𝕜 := ℂ) 2 (fun _ ↦ WeylValueSpace l O.colsMinus) p)).adjoint
-    ∑ c : C, modKernelStdSpace O.W O.charW b O.chosenModulusSq Ψ
-      (letterPoly O.signs O.numbering (-1) O.colsMinus (star (adj Ξ (i, c)))) g c.out = 0 := by
+    let adj := (V.classProductMap (d : ℂ) X L (fun c : C ↦ c.out) φ).adjoint
+    ∑ c : C, O.secondFactorKernel b z g c.out (star (adj Ξ (i, c))) = 0 := by
   intro C adj
   apply star_eq_zero.1
-  simp only [star_sum, star_modKernelStdSpace_letterPoly_eq_inner_kernelVector O]
+  simp only [DescentPair.secondFactorKernel_apply, star_sum,
+    star_modKernelStdSpace_letterPoly_eq_inner_kernelVector O]
   exact V.sum_inner_adjoint_gluedClassProducts_eq_zero_of_allowedPolynomials
-    h_fit h_twist labels h_order h_allowed h_range h_image h_orth h_hecke h_rank h_generator
-    (classAut_eq_bot_of_sq_lt_residueCard_on_subfamily f h_places h_card h_q h_size h_level)
-    K d L φ i b Ψ g
+    h_fit h_twist labels h_labels h_false h_rank h_generator
+    (classAut_eq_bot_of_sq_lt_residueCard_on_subfamily h_family h_size h_level)
+    (fun i ↦ rowFixingLevel O.toLevelPlaces (V.stackOverGenScalar (X i)) V.fixedEmb)
+    d L φ i b (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1) g
 
 end New.Rows
 

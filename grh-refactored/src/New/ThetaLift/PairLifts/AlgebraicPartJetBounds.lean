@@ -193,15 +193,6 @@ lemma ClassField.CriticalPair.log_groupOrder_mul_liftDenominator_sq {E n : Type}
   simp [ClassField.CriticalPair.liftDenominator, hp, log_mul, NeZero.ne]
   ring
 
-/-- The logarithm of the integral multiplier at the chosen level for a flat critical pair. -/
-lemma New.Data.CriticalPair.log_chosenGroupOrder_mul_denomBound_sq
-    {P : Parameters} {D : Data P} {p : D.CriticalPair} {n : Type} [Fintype n]
-    (hp : p.HasEmptyRow n) :
-    log (D.chosenGroupOrder * p.denomBound ^ 2) =
-      log D.chosenGroupOrder + 8 * D.f * p.z * log D.M :=
-  ClassField.CriticalPair.log_groupOrder_mul_liftDenominator_sq hp
-    D.M D.f P.d D.chosenGroupOrder
-
 /-- For a critical pair with empty rows at the trivial twist, the integral algebraic part
 is the squared norm of the vacuum-scaled lift times its integral multiplier. -/
 lemma ClassField.CriticalPair.integralAlgebraicPartAtLevel_one_eq_flatLift
@@ -221,66 +212,6 @@ lemma ClassField.CriticalPair.integralAlgebraicPartAtLevel_one_eq_flatLift
     ClassField.CriticalPair.algPartAtLevel_eq_norm_sq_div,
     ClassField.CriticalPair.normalizedPairLiftAtLevel_eq_scale_smul,
     integralAlgebraicPartOfFlatLift, hp.1]
-
-/-! ## Standard data -/
-
-/-- For a flat pair, `‖σ (integralAlgebraicPart hp.2 ClassField.TameChar.one)‖ ≤ exp (D.x ^ 34)`.
-The pair is `p = (ν, z)` with `ν` of weight `-z` at every infinite place, `n` has `2 z ≥ 4`
-elements (`HasEmptyRow`), and `φ` is the normalised lift of `ν` to
-`U(n)`. At the trivial twist `integralAlgebraicPart` is `‖φ‖²` times the integer
-`chosenGroupOrder * denomBound ^ 2`, which clears the orders of stabilisers and the denominators of
-`φ`. The scale `D.x` is the length of the prime sum. -/
-lemma New.Data.CriticalPair.norm_map_integralAlgebraicPart_le {P : Parameters} {D : Data P}
-    {p : D.CriticalPair} {n : Type}
-    [Fintype n] [DecidableEq n] (hp : p.HasEmptyRow n) (σ : ℂ ≃+* ℂ) :
-    ‖σ (integralAlgebraicPart hp.2 ClassField.TameChar.one)‖ ≤ exp (D.x ^ 34) := by
-  let : D.HasLogUpper p.z (5 * D.logX + 8) := D.hasLogUpper_of_le p.z_mem.2
-  let C : ℝ := (D.M ^ D.f : ℝ) ^ card n *
-    exp (P.vacuumConjugateExponent D.towerExp (card n) + D.f * card n * log 4)
-  -- Every term of the logarithm is small against `x ^ 34`.
-  have h_log : log (exp (D.x ^ 33) * (exp (D.x ^ 30) * (exp (D.x ^ 30) * C) ^ 2)) ≤ D.x ^ 34 := by
-    simpa [C, Parameters.vacuumConjugateExponent, hp, log_mul, NeZero.ne] using
-      D.le_of_hasLogBound
-  let X := lValueData hp.2 ClassField.TameChar.one
-  have h_twist : IsEmpty X.TwistIndex := ⟨nofun⟩
-  have hflat (τ : D.Φ) : X.rowLength τ = 0 := by
-    simpa [X] using Nat.sub_eq_zero_of_le (hp.1 τ).le
-  have h_eq : integralAlgebraicPart hp.2 ClassField.TameChar.one =
-      integralAlgebraicPartOfFlatLift X D.chosenGroupOrder p.denomBound :=
-    ClassField.CriticalPair.integralAlgebraicPartAtLevel_one_eq_flatLift
-      (P := P) (s := D.towerExp) (levelModulus := D.M * D.N) hp (D.levelPlaces .one)
-      (ClassField.CriticalPair.mul_tamePart_eq_one_of_subset .one (D.levelPlaces .one)
-        D.range_chosenPlace.symm.subset)
-      (D.piMBar : ℂ) D.M D.f D.chosenGroupOrder
-  have h_card : card (X.levelModulus 1).ResidueRing = D.M ^ D.f := by
-    calc
-      _ = card ((D.levelPlaces .one).levelModulus 1).ResidueRing := rfl
-      _ = _ := by
-        rw [card_levelModulus_residueRing, pow_one, Fintype.prod_empty (ι := TwistIndex _),
-          mul_one]
-        exact prod_q_chosenPlace
-  have h_places : card (P.Φ D.towerExp) = D.f := rfl
-  have h_kernel : flatKernelConjugateBound X ≤ C := by
-    dsimp only [flatKernelConjugateBound]
-    rw [card_fun, h_card, card_prod, card_prod, card_prod, card_unit, mul_one, h_places]
-    simp [C]
-  have hK : Nat.card (StdClasses X.chosenLevel) ≤ exp (D.x ^ 30) :=
-    D.card_stdClasses_le_exp (principalLevel_le_levelOf_of_dvd
-      (w := FinPlace.ofAbovePrimeDividing D.piM D.levelPrime)
-      (fun ⟨_, _, hw, _⟩ ↦ hw) (dvd_mul_right ..))
-      (by simpa using D.nat_le_of_hasLogBound)
-  have h_level : principalLevel n (D.piM * D.piN) ≤ X.descentPair.levelGroup := by
-    refine principalLevel_le_levelOf ?_
-    rintro (⟨i, w, hw⟩ | w)
-    exacts [mul_mem_right _ _ hw.1, nomatch w]
-  have hJ : Nat.card (StdClasses X.descentPair.levelGroup) ≤ exp (D.x ^ 30) :=
-    D.card_stdClasses_le_exp h_level (hp.2.1.trans_le D.nat_le_of_hasLogBound)
-  have h_multiplier : (D.chosenGroupOrder * p.denomBound ^ 2 : ℝ) ≤ exp (D.x ^ 33) := by
-    refine le_exp_of_log_le ((ClassField.CriticalPair.log_groupOrder_mul_liftDenominator_sq
-      hp D.M D.f P.d D.chosenGroupOrder).trans_le D.le_of_hasLogBound)
-  rw [h_eq]
-  exact (norm_map_integralAlgebraicPartOfFlatLift_le X hflat D.chosenGroupOrder p.denomBound σ
-    h_kernel hK hJ h_multiplier).trans (le_exp_of_log_le h_log)
 
 end AlgebraicPartSize
 

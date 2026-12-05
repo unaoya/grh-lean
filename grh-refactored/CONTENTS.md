@@ -68,13 +68,13 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 **`Levels`**
 
-- `New/AutomorphicForm/Levels/ChosenLevel` (56): The level at the chosen places and its stabilisers
+- `New/AutomorphicForm/Levels/ChosenLevel` (96): The level at the chosen places and its stabilisers
 - `New/AutomorphicForm/Levels/SourceLevel` (42): Levels of the source spaces
 - `New/AutomorphicForm/Levels/SourceLevelMembership` (3): Local criteria for the level of the source spaces
 - `New/AutomorphicForm/Levels/TwistLevels` (166): Levels at the chosen and twisting places
 - `New/AutomorphicForm/Levels/SourceForms` (17): Algebraic source forms
 - `New/AutomorphicForm/Levels/ExchangeModuli` (102): Twist levels for the exchange
-- `New/AutomorphicForm/Levels/FirstFactorModulus` (59): Level modulus bound for the first factors
+- `New/AutomorphicForm/Levels/FirstFactorModulus` (83): Level modulus bound for the first factors
 - `New/AutomorphicForm/Levels/TwistLevelContainment` (2): The chosen level and trivial components at twisting places
 - `New/AutomorphicForm/Levels/ChosenLevelPlaces` (41): Chosen places of the level
 
@@ -84,7 +84,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`Spaces`**
 
 - `New/AutomorphicForm/Spaces/GradedLiftSpaces` (153): Hermitian spaces for the lift and its target
-- `New/AutomorphicForm/Spaces/LiftTowerGrading` (115): Grading of the spaces in the lift tower
+- `New/AutomorphicForm/Spaces/LiftTowerGrading` (136): Grading of the spaces in the lift tower
 - `New/AutomorphicForm/Spaces/Forms` (145): Forms on the column and row spaces
 
 ### ThetaFunction: The formal group and the exponential factor, the integral vacuum
@@ -119,11 +119,11 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 **`PairLifts`**
 
 - `New/ThetaLift/PairLifts/CharacterLiftNorm` (271): The lift of a character and its squared norm as a Hecke L-value
-- `New/ThetaLift/PairLifts/AlgebraicPart` (277): Algebraic part of the pair lift
+- `New/ThetaLift/PairLifts/AlgebraicPart` (244): Algebraic part of the pair lift
 - `New/ThetaLift/PairLifts/NormalizedPairLiftExpansion` (152): Expansion of the normalized pair lift in kernel values
-- `New/ThetaLift/PairLifts/AlgebraicPartIntegrality` (322): The lift of a character: denominators, and one group ring element for all twists
+- `New/ThetaLift/PairLifts/AlgebraicPartIntegrality` (292): The lift of a character: denominators, and one group ring element for all twists
 - `New/ThetaLift/PairLifts/PairLiftConjugateNorm` (304): Galois conjugates of the squared norm of a pair lift
-- `New/ThetaLift/PairLifts/AlgebraicPartJetBounds` (239): Jet estimates for the algebraic part
+- `New/ThetaLift/PairLifts/AlgebraicPartJetBounds` (182): Jet estimates for the algebraic part
 - `New/ThetaLift/PairLifts/RankOneProjectionBound` (79): Projection denominators for lifts from U(1)
 - `New/ThetaLift/PairLifts/CentralAction` (51): (no heading)
 - `New/ThetaLift/PairLifts/CentralTranslations` (203): Central translations of lifts from U(1)
@@ -241,7 +241,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 ### UpperBound: Theorem A: the seesaw identity, the size of the composite lift, its divisibility
 
-- `New/UpperBound/ProjectedPoincare` (39): The projected Poincaré map
+- `New/UpperBound/ProjectedPoincare` (44): The projected Poincaré map
 - `New/UpperBound/ProjectedPoincareNorm` (43): Class count and coefficient bound for the projected Poincaré lift
 - `New/UpperBound/TheoremASpanning` (323): Integral ramified forms with bounded projected lifts
 - `New/UpperBound/GainExponentBounds` (66): Support and rounding of the integral gains
@@ -330,14 +330,14 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 
 - `New/LowerBound/AuxiliaryForms/DeepLevelRestriction` (21): Vanishing from deep-level restriction
 - `New/LowerBound/AuxiliaryForms/DeepLevelVanishing` (74): Reindexed stationary restriction points
-- `New/LowerBound/AuxiliaryForms/FirstColumnDiagonalPeriods` (339): Diagonal periods of the first columns
+- `New/LowerBound/AuxiliaryForms/FirstColumnDiagonalPeriods` (308): Diagonal periods of the first columns
 - `New/LowerBound/AuxiliaryForms/GridFirstColumns` (380): Path data for the first columns
-- `New/LowerBound/AuxiliaryForms/FirstPath` (850): The maps `Θ^♭` and `res^♭`, and the first path
+- `New/LowerBound/AuxiliaryForms/FirstPath` (806): The maps `Θ^♭` and `res^♭`, and the first path
 - `New/LowerBound/AuxiliaryForms/TurnPeriodTransfer` (483): Turning path data, and turns off the diagonal
 - `New/LowerBound/AuxiliaryForms/DiagonalTurnKernels` (735): The kernel identity for a diagonal turn
 - `New/LowerBound/AuxiliaryForms/DiagonalTurns` (483): Transfer of periods along successive path turns
 - `New/LowerBound/AuxiliaryForms/LastPathPeriods` (170): The branching pairing and the periods on the last path
-- `New/LowerBound/AuxiliaryForms/LowerChainPairings` (807): Lower-chain pairings from the last-path period
+- `New/LowerBound/AuxiliaryForms/LowerChainPairings` (800): Lower-chain pairings from the last-path period
 - `New/LowerBound/AuxiliaryForms/SpanningForms` (14): Inputs for auxiliary-form spanning
 - `New/LowerBound/AuxiliaryForms/DeepLevelDecay` (48): Decay and majorants for deep-level restriction
 - `New/LowerBound/AuxiliaryForms/LastPathBounds` (463): Denominator and norm bounds for the last-path period
@@ -375,7 +375,7 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 ### The main inequality and the last files
 
 - `New/Criterion` (61): The one-sided criterion for a zero-free half-plane
-- `New/OneSidedBound` (320): The one-sided bound, and the theorem in half-plane form
+- `New/OneSidedBound` (337): The one-sided bound, and the theorem in half-plane form
 - `New/Main` (35): From non-vanishing in Re s > 1/2 to zeros on the critical line
 
 ## Lib
@@ -426,9 +426,9 @@ The folders are layers, listed from the bottom; see `GUIDE.md`.
 ### Analytic: Analytic number theory
 
 - `Lib/Analytic/PolyaVinogradov` (149): Gauss sums of primitive characters and the Pólya–Vinogradov bound
-- `Lib/Analytic/DirichletTheta` (376): Theta series of Dirichlet characters, Poisson summation, and `L(s, χ)` as a Mellin transform
-- `Lib/Analytic/Landau` (185): Landau's lemma
-- `Lib/Analytic/QuadraticTwist` (623): A prime `d` in a class whose quadratic twists have no zero in a box
+- `Lib/Analytic/DirichletTheta` (475): Theta series of Dirichlet characters, Poisson summation, and `L(s, χ)` as a Mellin transform
+- `Lib/Analytic/Landau` (184): Landau's lemma
+- `Lib/Analytic/QuadraticTwist` (675): A prime `d` in a class whose quadratic twists have no zero in a box
 
 **PrimeNumberTheorem**: The prime number theorem in progressions
 

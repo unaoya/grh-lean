@@ -17,6 +17,14 @@ open New Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Exis
 
 noncomputable section
 
+/-- Multiplying the inclusion of a submodule by a unit does not change its image
+under a linear map. -/
+lemma _root_.LinearMap.range_comp_units_smul_subtype
+    {R V W : Type*} [Field R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+    (f : V →ₗ[R] W) (S : Submodule R V) (c : Rˣ) :
+    (f ∘ₗ ((c : R) • S.subtype)).range = S.map f := by
+  simp [LinearMap.range_comp, LinearMap.range_smul]
+
 namespace New.Data
 
 open Submodule Module Real Finset LevelPlaces.LevelForm Parameters
@@ -58,8 +66,8 @@ lemma projectedPoincareAt_apply (s : D.chosenGL) (φ : D.RamifiedSourceForm) :
 lemma range_projectedPoincareAt (s : D.chosenGL) :
     (D.projectedPoincareAt g₀ t₀ scale s).range =
       D.RamifiedSourceForm.map (D.goodProjTranslate s ∘ₗ D.poincareAt g₀ t₀) := by
-  simp [projectedPoincareAt, scaledInclusion, LinearMap.range_smul, LinearMap.range_comp]
-  rfl
+  exact LinearMap.range_comp_units_smul_subtype
+    (D.goodProjTranslate s ∘ₗ D.poincareAt g₀ t₀) D.RamifiedSourceForm scale⁻¹
 
 end New.Data
 

@@ -8,16 +8,26 @@ public import AutomorphicTheory.ThetaLift.DescentPair.PointForms
 # Theta kernels on the two blocks
 
 The theta kernels (`Weil.modKernelStdSpace`) of the space `O.W` of a descent pair `O`
-(`ThetaLift.DescentPair`) with the standard definite space `I_m` on the indices `m` are packaged in two
-ways.
+(`ThetaLift.DescentPair`) with the standard definite space `I_m` on the indices `m` are used in three
+forms.
 
+* `ThetaLift.Rows.negativeColumnInclusionKernel`: the linear kernel with an inclusion datum and a
+  polynomial in the columns of sign `-1`. For a descent pair, `ThetaLift.DescentPair.secondFactorKernel`
+  uses the square of the chosen modulus.
 * `New.Rows.kernelVector`: the vector of conjugate kernels for a basis of polynomials in the columns
   of sign `-1`. It is used for `V°`.
 * `New.Rows.kernelClassSum`: the kernel with the polynomial of a vector `y h` in the columns of sign
   `1`, summed over the classes `h` of level `New.Rows.rowFixingLevel`. It is used for `V″`.
 
-`AutomorphicForm.fockLetters` and `AutomorphicForm.letterPoly` substitute for each variable the sum of the variables at the
-basis vectors of `O.W` of a given sign and number.
+`AutomorphicForm.fockLetters` and `AutomorphicForm.letterPoly` substitute the sum of the variables at
+basis vectors of a given sign and number.
+
+| Symbol | Meaning |
+| --- | --- |
+| `S`, `I_m` | Source Hermitian space and standard definite target |
+| `𝔪`, `z` | Modulus and the embedding giving the inclusion matrix |
+| `ord`, `κ` | Source basis numbering and column counts of the target weight |
+| `g`, `x` | Source adelic point and target finite-adelic point |
 
 ## Relation to the literature
 
@@ -32,6 +42,56 @@ open Analysis AutomorphicForm ClassField CyclotomicTower DiscreteSeries Existenc
 open Exchange
 
 noncomputable section
+
+namespace ThetaLift.Rows
+
+variable {E r m : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r]
+  [Fintype m] [DecidableEq m] [WeilData E] {s : r → ℤˣ}
+  (S : Space E r s) (a b : AutChar E) (𝔪 : Modulus E) (z : r ↪ m)
+  (ord : r → ℕ) (κ : NumberField.InfinitePlace E → ℕ → ℕ)
+
+/-- The linear map `v ↦ θ[δ_{incl(z)}, letterPoly s ord (-1) κ v](g, x)` for `(S, I_m)`.
+The datum is the delta function at the inclusion matrix for `z` modulo `𝔪`. -/
+def negativeColumnInclusionKernel (g : G E s) (x : Gf E m) :
+    (WeylIndex m κ → ℂ) →ₗ[ℂ] ℂ :=
+  modKernelBilin S (stdSpace E m) a b 𝔪 g (1, x)
+    (Pi.single (inclMatrix 𝔪.ResidueRing z) 1) ∘ₗ letterPoly s ord (-1) κ
+
+/-- `negativeColumnInclusionKernel S a b 𝔪 z ord κ g x v` evaluates the kernel at the
+polynomial in the columns of sign `-1` with Weyl coordinates `v`. -/
+@[simp]
+lemma negativeColumnInclusionKernel_apply (g : G E s) (x : Gf E m)
+    (v : WeylIndex m κ → ℂ) :
+    negativeColumnInclusionKernel S a b 𝔪 z ord κ g x v =
+      modKernelStdSpace S a b 𝔪 (Pi.single (inclMatrix 𝔪.ResidueRing z) 1)
+        (letterPoly s ord (-1) κ v) g x :=
+  rfl
+
+end ThetaLift.Rows
+
+namespace ThetaLift.DescentPair
+
+variable {E r n m : Type} [Field E] [CMType E] [Fintype r] [DecidableEq r] [Fintype n]
+  [Fintype m] [DecidableEq m] [WeilData E] (O : DescentPair E r n) (b : AutChar E)
+
+/-- The linear map `v ↦ θ[δ_{incl(z)}, letterPoly … v](g, x)` for the pair `(O.W, I_m)`.
+The datum is the delta function at the inclusion matrix for `z` modulo `O.chosenModulusSq`,
+and the polynomial uses the columns of sign `-1`. -/
+def secondFactorKernel (z : r ↪ m) (g : G E O.signs) (x : Gf E m) :
+    (WeylIndex m O.colsMinus → ℂ) →ₗ[ℂ] ℂ :=
+  Rows.negativeColumnInclusionKernel O.W O.charW b O.chosenModulusSq z O.numbering O.colsMinus g x
+
+/-- `O.secondFactorKernel b z g x v` is the theta kernel evaluated at the polynomial of `v`. -/
+@[simp]
+lemma secondFactorKernel_apply (z : r ↪ m) (g : G E O.signs) (x : Gf E m)
+    (v : WeylIndex m O.colsMinus → ℂ) :
+    secondFactorKernel O b z g x v =
+      modKernelStdSpace O.W O.charW b O.chosenModulusSq
+        (Pi.single (inclMatrix O.chosenModulusSq.ResidueRing z) 1)
+        (letterPoly O.signs O.numbering (-1) O.colsMinus v) g x :=
+  rfl
+
+end ThetaLift.DescentPair
 
 namespace New.Rows
 open AutomorphicForm.Rows MatrixAlgebra.Rows ThetaLift.Rows UnitaryGroups.Rows Weil.Rows

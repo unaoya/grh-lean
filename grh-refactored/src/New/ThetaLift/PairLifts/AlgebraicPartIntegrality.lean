@@ -29,10 +29,10 @@ gives the sum of the point kernels at `(g * twistResidueLift A, h)`, over the tw
 * `ThetaLift.LValueData.weylGauge_smul_normalizedPointKernel_le_one`:
   `New.Data.CriticalPair.denomBound` times each kernel value is integral at primes prime to the norm
   of `Q`, in terms of the gauge `AutomorphicForm.weylGauge`.
-* `New.Data.CriticalPair.denomBound_smul_normalizedPairLift_mem_integralForm`,
-  `ThetaLift.LValueData.integralAlgebraicPart_mem_integralAway_of_pairLift`: so
-  `New.Data.CriticalPair.denomBound` times the lift is an integral form away from `Q`, and
-  `New.Data.CriticalPair.integralAlgebraicPart` is an integral number away from `Q`.
+* `ClassField.CriticalPair.liftDenominator_smul_normalizedPairLiftAtLevel_mem_integralForm`:
+  multiplying the lift by its denominator gives an integral form away from `Q`.
+* `ClassField.CriticalPair.norm_map_integralAlgebraicPartAtLevel_le_one`:
+  the integral algebraic part has norm at most one at primes away from `Q`.
 * `ClassField.CriticalPair.norm_sq_normalizedPairLiftAtLevel_eq_sum`: the squared norm of the lift
   as a sum of values of the tame character times pairings `LValueData.kernelPairing` that depend
   on `Q` only.
@@ -376,47 +376,6 @@ variable {P : Parameters} {D : Data P}
   (ϑ : ClassField.TameChar D.E (D.M * D.N))
 
 namespace CriticalPair
-
-/-- Let `pair = (ν, z)` be a critical pair with `z ≥ 2`, let `n` have `2 z` elements (hypothesis `H`),
-let `ϑ` be a tame character, `p` a prime that does not divide the norm of the modulus of `ϑ`, and
-`j` an embedding of `ℂ` into `ℂ_[p]`. Then the theta lift `normalizedPairLift H ϑ` of `ν ϑ` to `U(n)`,
-times the natural number `pair.denomBound`, is a form integral at `j`. -/
-lemma denomBound_smul_normalizedPairLift_mem_integralForm
-    (H : ClassField.CriticalPair.HasLiftRank pair n) (ϑ : ClassField.TameChar D.E (D.M * D.N)) {p : ℕ}
-    [Fact p.Prime] (j : PadicPlace p) (hp : p.Coprime ϑ.normQ) :
-    (denomBound (D := D) pair : ℂ) • normalizedPairLift H ϑ ∈ LevelForm.IntegralForm j := by
-  let _ : PadicPlace p := j
-  exact ClassField.CriticalPair.liftDenominator_smul_normalizedPairLiftAtLevel_mem_integralForm
-    (P := P) (s := D.towerExp) (levelModulus := D.M * D.N) H ϑ (D.levelPlaces ϑ)
-    (ClassField.CriticalPair.mul_tamePart_eq_one_of_subset ϑ (D.levelPlaces ϑ) D.range_chosenPlace.symm.subset)
-    (D.piMBar : ℂ) D.M (NeZero.ne D.M)
-    (by simpa using (normQ_mul_M_pow_mem_modulus (ϑ := ϑ) (c := 1))) j hp
-    (norm_padic_star_le_one_of_isIntegral (a := (D.piMBar : ℂ)) D.piMBar.prop.algebraMap)
-    (fun g ↦ D.classAut_eq_bot_of_le_chosenLevel le_rfl (by simpa using D.nat_le_of_hasLogBound) g)
-
-/-- Let `pair = (ν, z)` be a critical pair with `z ≥ 2`, let `n` have `2 z` elements (hypothesis `H`),
-and let `φ = normalizedPairLift H ClassField.TameChar.one` be the normalised theta lift of `ν` to `U(n)`, with no
-twist. The number `integralAlgebraicPart H ClassField.TameChar.one`, the squared norm `‖φ‖ ^ 2` times the
-natural number `D.chosenGroupOrder * pair.denomBound ^ 2`, is integral at every prime `p`: its image
-under every field isomorphism `ι : ℂ ≃+* PadicAlgCl p` has norm at most one. -/
-lemma norm_integralAlgebraicPart_one_le_one (H : ClassField.CriticalPair.HasLiftRank pair n) {p : ℕ} [Fact p.Prime]
-    (ι : ℂ ≃+* PadicAlgCl p) :
-    ‖ι (integralAlgebraicPart H ClassField.TameChar.one)‖ ≤ 1 := by
-  have h_rank : Fintype.card n ≤ 2 * D.n D.m :=
-    H.1.trans_le (Nat.mul_le_mul_left 2
-      (pair.z_mem.2.trans (D.nat_le_of_hasLogBound : D.t ≤ D.n D.m)))
-  let ϑ : ClassField.TameChar D.E (D.M * D.N) := .one
-  exact ClassField.CriticalPair.norm_map_integralAlgebraicPartAtLevel_le_one
-    (P := P) (s := D.towerExp) (levelModulus := D.M * D.N) H ϑ (D.levelPlaces ϑ)
-    (ClassField.CriticalPair.mul_tamePart_eq_one_of_subset ϑ (D.levelPlaces ϑ) D.range_chosenPlace.symm.subset)
-    (D.piMBar : ℂ) D.M D.chosenGroupOrder (NeZero.ne D.M)
-    (by simpa using (normQ_mul_M_pow_mem_modulus (ϑ := ϑ) (c := 1)))
-    (fun p _ _ j ↦ by
-      let _ : PadicPlace p := j
-      exact norm_padic_star_le_one_of_isIntegral D.piMBar.prop.algebraMap)
-    (Nat.coprime_one_right p) ι
-    (fun g ↦ D.classAut_eq_bot_of_le_chosenLevel le_rfl (by simpa using D.nat_le_of_hasLogBound) g)
-    (D.card_classAut_dvd_chosenGroupOrder h_rank levelOf_le_stdLevel)
 
 /-- For a critical pair of point `z ≥ 2` and lift rank `2 z`, the integral algebraic part at
 a tame character `ϑ'` is the squared norm of the normalized theta lift to `U(n)`, multiplied by

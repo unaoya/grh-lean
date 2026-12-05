@@ -21,6 +21,32 @@ namespace GoodTwists.Selmer
 open ClassField.Selmer CyclotomicTower.Selmer MatrixAlgebra.Selmer NumberFields.Selmer
 open PadicHodge.Selmer ThetaLift.Selmer
 
+/-- The jump windows have common shift `i * (2 * halfGap) + halfGap - 2 * length`
+at lift index `i` and the two given base weights at the infinite places. -/
+def LiftJumpWindows.ofLiftWeights {E : Type} [Field E]
+    (highPlaces : Finset (InfinitePlace E)) (otherBase highBase halfGap length : ℕ) :
+    LiftJumpWindows E :=
+  ⟨highPlaces, otherBase, highBase, fun i ↦ i * (2 * halfGap) + halfGap - 2 * length⟩
+
+/-- At lift index `i`, `start i σ + 2 * length = liftWeightAt base halfGap i`,
+and `halfGap / 2 + length < liftWeightAt base halfGap i`. -/
+lemma LiftJumpWindows.start_ofLiftWeights_spec {E : Type} [Field E]
+    (highPlaces : Finset (InfinitePlace E)) (otherBase highBase : ℕ)
+    {halfGap length : ℕ} (h_pos : 0 < length) (h_gap : 3 * length ≤ halfGap) (i : ℕ) (σ : E →+* ℂ) :
+    let base := ite (InfinitePlace.mk σ ∈ highPlaces)
+      (h := Classical.dec (InfinitePlace.mk σ ∈ highPlaces)) highBase otherBase
+    let weight := SchurModule.liftWeightAt base halfGap i
+    (ofLiftWeights highPlaces otherBase highBase halfGap length).start i σ + 2 * length = weight ∧
+      halfGap / 2 + length < weight := by
+  have h_shift : 2 * length ≤ i * (2 * halfGap) + halfGap := by omega
+  constructor
+  · have h_step : i * (2 * halfGap) + halfGap = (2 * i + 1) * halfGap := by ring
+    simp only [LiftJumpWindows.start, ofLiftWeights, SchurModule.liftWeightAt,
+      SchurModule.shiftedWeightAt, Nat.add_assoc, h_step]
+    split_ifs <;> simp_all
+  · simp only [SchurModule.liftWeightAt, SchurModule.shiftedWeightAt, Nat.add_mul, one_mul]
+    omega
+
 /-- The Kummer letters read membership in the specified sparse set and the signs
 of the embeddings above it. Formerly `New.Selmer.eventually_exists_lettersReadThick_of_admissibleData`. -/
 lemma eventually_exists_lettersReadThick_of_cyclotomicPlaces {P : Parameters} {stage p : ℕ}
