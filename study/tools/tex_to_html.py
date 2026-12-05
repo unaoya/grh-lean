@@ -147,6 +147,14 @@ class Conv:
         body = re.sub(r"\\begin\{tabular\}\[[tbc]\]\{@\{\}[lcr]@\{\}\}(.*?)\\end\{tabular\}",
                       lambda m: re.sub(r"\\\\\s*", " ZZBRZZ ", m.group(1)), body, flags=re.S)
         body = body.replace("\\maketitle", "").replace("\\linenumbers", "").replace("\\tableofcontents", "")
+        # longtable（ページをまたぐ表）は、HTML では普通の表にする：頭と足の指定を外し、足の罫線を表の終わりへ移す
+        def longtable(m):
+            spec, inner = m.group(1), m.group(2)
+            inner = re.sub(r"\\endfirsthead|\\endhead|\\endlastfoot", "", inner)
+            inner = re.sub(r"\\bottomrule\s*\\endfoot", "", inner)
+            inner = inner.replace("\\endfoot", "")
+            return "\\begin{center}\\small\n\\begin{tabular}" + spec + inner + "\\bottomrule\n\\end{tabular}\n\\end{center}"
+        body = re.sub(r"\\begin\{longtable\}(\{(?:[^{}]|\{[^{}]*\})*\})(.*?)\\end\{longtable\}", longtable, body, flags=re.S)
         # 一回目：番号と、ラベルの表
         sec = [0, 0, 0]
         appendix = False
