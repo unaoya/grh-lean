@@ -1488,6 +1488,39 @@ A-2 の数え上げを、悪い素数の個数に移す。尺度は $T^2=NX$ と
 \end{itemize}
 \end{interpretation}
 
+\begin{interpretation}[$d\equiv7\pmod8$ は、外せる：ほかの類でも、同じ議論が通る]\label{int:cd-other-classes}
+補題~\ref{lem:choose-d} の仮定「類の素数は $\equiv7\pmod8$」は、数学としては、要らない（見立て。確かさは、終わりに書く）。Lean の主張は、$7 \bmod 8$ のままである。
+
+\textbf{相互法則の、ほかの類での形。}素数 $d\ne2$、正の整数 $n=2^en^\circ$（$n^\circ$ は奇数部分）について
+\[
+  \Bigl(\frac nd\Bigr)=\Bigl(\frac2d\Bigr)^{e}\Bigl(\frac{n^\circ}d\Bigr),\qquad
+  \Bigl(\frac{n^\circ}d\Bigr)=\Bigl(\frac d{n^\circ}\Bigr)\,(-1)^{\frac{d-1}2\cdot\frac{n^\circ-1}2}
+\]
+（右は、ヤコビ記号の相互法則）。$(2/d)$ は $d\bmod8$ で、符号 $(-1)^{\frac{d-1}2\cdot\frac{n^\circ-1}2}$ は $d\bmod4$ で決まるので、$d$ の類ごとに、次の形になる。
+\begin{center}
+\small
+\begin{tabular}{p{0.16\linewidth}p{0.12\linewidth}p{0.5\linewidth}}
+\toprule
+$d\bmod8$ & $(2/d)$ & $(n/d)$ \\
+\midrule
+$7$ & $+1$ & $\bigl(\frac{-d}{n^\circ}\bigr)$（補題~\ref{lem:cd-reciprocity}） \\[3pt]
+$3$ & $-1$ & $(-1)^{e}\,\bigl(\frac{-d}{n^\circ}\bigr)$ \\[3pt]
+$1$ & $+1$ & $\bigl(\frac{-1}{n^\circ}\bigr)\,\bigl(\frac{-d}{n^\circ}\bigr)$ \\[3pt]
+$5$ & $-1$ & $(-1)^{e}\,\bigl(\frac{-1}{n^\circ}\bigr)\,\bigl(\frac{-d}{n^\circ}\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+どの類でも、$d$ に依る部分は $\bigl(\frac{-d}{n^\circ}\bigr)$ だけである。残りの因子 $(-1)^e$、$\bigl(\frac{-1}{n^\circ}\bigr)$ は、$n$ だけで決まり、絶対値が $1$ である。
+
+\textbf{余分な因子は、係数 $\alpha$ に入る。}平均値の評価（補題~\ref{lem:cd-mean}、\ref{lem:cd-sumJ}）は、$|\alpha(n)|\le1$ のどの $\alpha$ についても、係数の族 $c_{\alpha,v}(n)=\alpha(n)\bigl(\frac{-v}{n^\circ}\bigr)$ について成り立つ。補題~\ref{lem:cd-count} の証明は、$\alpha=\psi$ として、これを使う。$d\equiv3\pmod8$ なら $\alpha(n)=\psi(n)(-1)^{e}$、$d\equiv1\pmod8$ なら $\alpha(n)=\psi(n)\bigl(\frac{-1}{n^\circ}\bigr)$ と取り替えれば、$\psi(n)(n/d)=c_{\alpha,d}(n)$ となり、証明の残りは、そのまま通る。ひねりの偶奇 $\psi\chi_K(-1)=\psi(-1)\,(-1/d)$ は、$d\bmod4$ で決まる。だから、\textbf{$d$ の類を $\bmod\,8$ で一つに決めれば、$\alpha$ も、偶奇 $j$ も、$d$ によらずに決まり、補題~\ref{lem:cd-count} と同じ評価が成り立つ。}
+
+\textbf{一般の類では、分けて足す。}類 $a\bmod N$ の素数 $d\ne2$ を、$d\bmod8$ の四つの類に分ける（$8\mid N$ なら、類 $a$ が $d\bmod8$ を決めるので、分けなくてよい）。それぞれで、悪い $d\le X$ は $C\,X^{1-\delta/2}$ 個以下なので、足しても、同じ形の評価になる（補題~\ref{lem:cd-density} に当たる）。最後のステップ（B）は、類 $a$ の全体について、そのまま使える：悪くない $d$ が、類 $a$ の中に在る。分けるのは、数える所だけで、選ぶのは、足した後に、一度だけである。
+
+\textbf{片側の判定法の仮定は、どこまで弱まるか。}定理~\ref{thm:criterion} の仮定「$8\mid q_0$、$d_0\equiv7\pmod8$」は、補題~\ref{lem:choose-d} に渡すためだけに在る（留数の補題~\ref{lem:polar} が要るのは $d\ne2$ と、$d$ が $q_0$ と素であること）。上のとおりなら、残る仮定は、$d_0$ が $q_0$ と素であること（ディリクレの定理に要る）、$\beta>1/2$、類のすべての素数 $d$ についての片側の評価、である。つまり、片側の判定法は、どの法 $q_0$、どの既約な類 $d_0$ についても成り立つ、一般の主張になる。\textbf{$7\bmod8$ は、解析の側の要請ではなく、主不等式の側の要請である}：パラメータの条件 $d\equiv q_0/2-1\pmod{q_0}$、$16\mid q_0$ から、$d\equiv7\pmod8$ になる（定義~\ref{def:param}）。
+
+\textbf{確かさ。}$d\equiv3\pmod8$ と $d\equiv1\pmod8$ での、補題~\ref{lem:cd-count} に当たる主張は、検査済みの版（\texttt{7bcc22901}）で、証明の写しの $\alpha$ と相互法則の段を取り替えたものが、Lean で通ることを確かめた（作業用のファイル）。$d\equiv5\pmod8$ の場合、四つに分けて足す段、片側の判定法の仮定を弱めることは、読んでの判断で、Lean では確かめていない。
+\end{interpretation}
+
 \begin{remark}[既知の結果と文献]\label{rem:cd-literature}
 （Lean のファイルの注釈「Relation to the literature」による。）\textbf{二次のひねりの零点密度}（この節の全体。Lib）：既知の結果 ``zero density for quadratic twists by mean values over real characters''。Jutila, On mean values of Dirichlet polynomials with real characters, Acta Arith.\ 27 (1975)、Heath-Brown, A mean value estimate for real character sums, Acta Arith.\ 72 (1995)。ここでの形は ``a weak density bound for the twists of the characters of a fixed modulus, by a smoothed mean square of Jacobi symbol sums''。ファイルの冒頭は、同じ数え上げは実指標の大篩からも出るが、テータ級数で和が短く保たれるのでポリヤ--ヴィノグラードフで足りる、と言う。補題~\ref{lem:cd-mean} の docstring は ``a form of an estimate of Elliott'' で、Heath-Brown の二次の大篩の代わりだと言う（Elliott の文献は Lean の注釈に無い）。\textbf{ポリヤ--ヴィノグラードフの不等式}（Lib、\src{Lib/Analytic/PolyaVinogradov.lean}）：Pólya 1918、Vinogradov 1918、Davenport、Montgomery--Vaughan Thm 9.18。\textbf{テータ級数の変換公式とメリン変換}（Lib、\src{Lib/Analytic/DirichletTheta.lean}）：Davenport、Montgomery--Vaughan 10 章（変換公式は絶対値の形だけで、根数は出ない）。\textbf{三線定理、類の上の $\sum\Lambda(p)/p$ の発散、レベルを変えた $L$ 関数の式}：Mathlib。
 \end{remark}
