@@ -9,7 +9,7 @@
 <p><span class="anchor"></span></p>
 <p><strong>問い（利用者）。</strong>書き直しの後は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性、つまり素数定理を、使わない議論になる。その代わりの議論は、どれくらいの難しさの話か。</p>
 <p>この節は、三つの段で答える。(1) <span class="math inline">\(L\)</span> 関数の非零性についての事実を、強さの順に並べる。(2) 証明の段ごとに、いまの版・短い版・書き直しの後が、どの強さを<strong>入力として</strong>使うかを並べる。(3) 置き換える議論ごとに、何を使う、どの程度の議論かを述べる。中身の大部分は、この章のほかの節の結果をまとめ直したもので、引いた所を、その場に書く。そのほかは、三つに分けて書く：Lean を読んで確かめたこと、書き手（Claude）の知識による標準の事実（この文書では、Lean でも文献でも確かめていない）、見立て（推測）。</p>
-<h3 id="zztok1026zz-三つの強さ"><span class="secno" data-lv="2">5.12.1</span> 三つの強さ</h3>
+<h3 id="zztok1082zz-三つの強さ"><span class="secno" data-lv="2">5.12.1</span> 三つの強さ</h3>
 <p><span class="math inline">\(L\)</span> 関数の非零性についての事実を、弱い方から並べる。<span class="math inline">\(\chi\)</span> は法 <span class="math inline">\(q\)</span> のディリクレ指標、<span class="math inline">\(\psi(x;q,a)=\sum_{n\le x,\ n\equiv a\ (q)}\Lambda(n)\)</span> とする。二列目と三列目は、書き手の知識による標準の事実で、この文書では、Lean でも文献でも確かめていない（三列目の Lean での形は、表の後に、読んだ所を書く）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -57,7 +57,7 @@
 <p>一行目は、こういう同値ではない：①から <span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span> が出るが、それは素数の個数の漸近を与えない。</p>
 <p><strong>Mathlib での持ち方。</strong>①は、Mathlib では②の特別な場合として述べてある。節「A：窓の補題」の小節「何が要らなくなるか」の段落「数学として要るものと、Lean の依存に現れる名前は、別である」に書いたとおりで、ここでは重ねない。だから、下の (2) の「入力として使う強さ」は、数学としての議論の読みで、Lean の依存に出る名前とは別である。</p>
 <p><strong>いまの版の③の形。</strong><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean#L199"><code>eventually_norm_logDeriv_entireL_le</code></a> は <span class="math inline">\(\operatorname{Re}s\ge1-l^{-25}\)</span>、<span class="math inline">\(|s|\le e^l\)</span> の形の零点の無い領域で、ファイルの注釈は “the classical zero-free region, in the crude form with a power of the logarithm that the 3-4-1 inequality gives directly” と言う（節「変えた後に、何に依るか」の表）。その下の <span class="math inline">\(L\)</span> 関数の増え方は、部分和と三線定理で示してある（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/LFunctionGrowth.lean</span> の冒頭の注釈を読んだ）。素数定理（定理 <a class="ref" href="s-3-2.html#thm:pnt">3.9</a>）は、平滑化した剰余について <span class="math inline">\(|R_{d,q}(y)|\le(\log y)^{-B}\)</span>（どの <span class="math inline">\(B\)</span> でも）と言い、③の行の二列目に当たる形である。法は <span class="math inline">\(q_0\)</span> と <span class="math inline">\(1\)</span> に固定なので、ジーゲルの定理（例外的な実の零点の扱い）は要らない（書き手の知識）。</p>
-<h3 id="zztok1030zz-どの段がどの強さを使うか"><span class="secno" data-lv="2">5.12.2</span> どの段が、どの強さを使うか</h3>
+<h3 id="zztok1086zz-どの段がどの強さを使うか"><span class="secno" data-lv="2">5.12.2</span> どの段が、どの強さを使うか</h3>
 <p>段ごとに、入力として使う強さを並べる。「入力」は、その段の議論が前提にする事実で、結論として出すものは入れない。表の中身は、節「A：窓の補題」、節「B：<span class="math inline">\(s=1\)</span> の近くの円板」、節「後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか」 の結果をまとめ直したもので、調べ直してはいない（表に入れる前に、それらの節の記述と食い違わないことを確かめた）。「オイラー積」は <span class="math inline">\(\operatorname{Re}s&gt;1\)</span> での非零性で、どの版も、どの段でも使う。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -118,7 +118,7 @@
 <p><strong>素数の窓の、円板の非零性について。</strong>注意 <a class="ref" href="sec-plan-B.html#rem:plan-disc">5.4</a> の主張（法 <span class="math inline">\(q\le\eta^{-A}\)</span> について一様な、<span class="math inline">\(s=1\)</span> のまわりの半径 <span class="math inline">\(\eta\)</span> の、零点の無い円板）は、③の、<span class="math inline">\(s=1\)</span> の近くだけの弱い形である。しかし、それを入力として仮定するのではなく、①（法 <span class="math inline">\(M^2\)</span> の有限個の指標）と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の点での 3-4-1 の不等式と、固定した円板での上界から、その場で示す（注意 <a class="ref" href="sec-plan-B.html#rem:plan-disc">5.4</a> の後の「証明の筋」）。だから、入力の非零性は①だけである。</p>
 <p><strong>後半の判定法について。</strong>いまの版は②を結論として出し、短い版は②を入力に借りる。その説明は、節「後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか」 の小節「結論」と、根拠の小節「片側の判定法の、二つの版の違い」に置いた。</p>
 <p><strong>まとめ（見立て）。</strong>書き直し（A・B）と、<span class="math inline">\(d\)</span> の選び方の直し（注意 <a class="ref" href="sec-plan-line.html#rem:plan-three-lines">5.12</a>）の後、最終の定理（定理 <a class="ref" href="s-4-3.html#thm:grh">4.31</a>）が、<span class="math inline">\(L\)</span> 関数の非零性として数学で依るのは、①（ディリクレ）と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のオイラー積だけになる。そのほかに依るのは、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.6</a>）と、非零性の事実ではない道具（ランダウの補題、零点密度、関数等式など。節「変えた後に、何に依るか」の表）である。根拠と、確かめていない所（主不等式の側を網羅していないこと）は、節「後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか」 の小節「結論」に在る。最終の定理の結論（<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非零性）は②も③も含むので、入力は①、出力は③より強い、という形になる。</p>
-<h3 id="zztok1042zz-代わりの議論はどれくらい難しいか"><span class="secno" data-lv="2">5.12.3</span> 代わりの議論は、どれくらい難しいか</h3>
+<h3 id="zztok1098zz-代わりの議論はどれくらい難しいか"><span class="secno" data-lv="2">5.12.3</span> 代わりの議論は、どれくらい難しいか</h3>
 <p>難しさを、三つの物差しで言う。(a) 使う道具：学部の複素解析の範囲か、解析数論の、名前の付いた定理か。(b) 証明の長さ：Lean の行数。短い版の行数と、いまの版で置き換えられる側の行数で、数は節「大きさの見積もり」と同じ。機械の集計と、推測を分けて書く。(c) 細かい所の手間。先に表にまとめ、後で一つずつ述べる。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:92%;">
@@ -141,7 +141,7 @@
 <td style="text-align: left;">窓の補題（A）</td>
 <td style="text-align: left;">素数定理（③）</td>
 <td style="text-align: left;">積分記号下の微分、テイラー係数の評価、<span class="math inline">\(\int_0^\infty v^ke^{-Rv}dv=k!/R^{k+1}\)</span></td>
-<td style="text-align: left;">短い版 補題二つ・61 行。置き換えられる側 17 宣言・428 行（機械）</td>
+<td style="text-align: left;">短い版 補題二つ・61 行。検査済みの版 <code>7bcc22901</code> で 3 宣言・198 行（実際）。置き換えられる側 17 宣言・428 行（機械）</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(x_1\)</span> を引数に取るデータの存在（A）</td>
@@ -159,7 +159,7 @@
 <td style="text-align: left;">床の直接の計算（C）</td>
 <td style="text-align: left;">剰余の積分表示</td>
 <td style="text-align: left;">和が変わらないこと、チェビシェフの評価</td>
-<td style="text-align: left;">約 20 行（推測）。上積み 9 宣言・105 行（機械）</td>
+<td style="text-align: left;">約 20 行（推測）、実際は 48 行。上積み 9 宣言・105 行（機械）</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方の場合分けを外す</td>
@@ -173,8 +173,8 @@
 <p><strong>窓の補題（素数定理の代わり）。</strong></p>
 <ul>
 <li><p>(a) 道具は、ラプラス変換の積分記号下の微分、円板の上の正則関数のテイラー係数の評価（短い版はテイラー級数の収束から、いまの版で考える直接の形はコーシーの評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Tauberian.lean#L168"><code>norm_iteratedDeriv_dslope_le</code></a> から）、<span class="math inline">\(\int_0^\infty v^ke^{-Rv}\,dv=k!/R^{k+1}\)</span> だけである。複素解析の初歩と、初等的な不等式の範囲で、解析数論の定理も、タウバー型の定理も使わない。<span class="math inline">\(L\)</span> 関数について要るのは、変換が閉円板 <span class="math inline">\(\{|s-4|\le3\}\)</span> の近くで正則であることだけ（節「A：窓の補題」の小節「何が要らなくなるか」）。</p></li>
-<li><p>考えの芯は、一行で言える：<span class="math inline">\(k\)</span> 次のモーメント <span class="math inline">\(\int_0^\infty v^ke^{-3v}\mathcal{E}(v)\,dv\)</span> は、変換の <span class="math inline">\(s=4\)</span> でのテイラー係数なので <span class="math inline">\(k!\,t/R^k\)</span>（<span class="math inline">\(R&gt;3\)</span>）以下である。窓 <span class="math inline">\([t,t^2]\)</span> の全体で括弧が <span class="math inline">\(e^{-t}\)</span> より大きいとすると、モーメントは <span class="math inline">\(k!\,e^{-t}/3^{k+1}\)</span> の程度になり、<span class="math inline">\(k\approx t^2/9\)</span> で両立しない（小節「証明の筋」と、その最後の解釈）。</p></li>
-<li><p>(b) 長さ。短い版で、補題二つ・61 行（モーメントの評価 30 行、窓の補題 31 行。短い版の宣言の表の行の範囲で、注釈を含む。機械の集計）。いまの版で置き換えられる側は、素数定理とタウバー型の定理で 17 宣言・428 行、遠い点での剰余（補題 <a class="ref" href="s-3-2.html#lem:x1">3.10</a>）を含めると 18 宣言・456 行（機械の集計）。いまの版に書くときの見込みは 60〜100 行（推測）。</p></li>
+<li><p>考えの芯は、一行で言える：<span class="math inline">\(k\)</span> 次のモーメント <span class="math inline">\(\int_0^\infty v^ke^{-3v}\mathcal{E}(v)\,dv\)</span> は、変換の <span class="math inline">\(s=4\)</span> でのテイラー係数なので <span class="math inline">\(k!\,B/R^k\)</span>（<span class="math inline">\(R&gt;3\)</span>。Lean では <span class="math inline">\(B=2M/\eta&#39;\)</span>）以下である。窓 <span class="math inline">\([t,t^2]\)</span> の全体で括弧が <span class="math inline">\(e^{-t}\)</span> より大きいとすると、モーメントは <span class="math inline">\(k!\,e^{-t}/3^{k+1}\)</span> の程度になり、<span class="math inline">\(k\approx t^2/9\)</span> で両立しない（小節「証明の筋」と、その最後の解釈）。</p></li>
+<li><p>(b) 長さ。短い版で、補題二つ・61 行（モーメントの評価 30 行、窓の補題 31 行。短い版の宣言の表の行の範囲で、注釈を含む。機械の集計）。いまの版で置き換えられる側は、素数定理とタウバー型の定理で 17 宣言・428 行、遠い点での剰余（補題 <a class="ref" href="s-3-2.html#lem:x1">3.10</a>）を含めると 18 宣言・456 行（機械の集計）。いまの版に書くときの見込みは 60〜100 行（推測）だったが、検査済みの版 <code>7bcc22901</code> では 3 宣言・198 行になった（<code>diff</code> で数えた）。</p></li>
 <li><p>(c) 手間の掛かる所は、窓の外を二つの指数関数で抑える段（証明の筋の (1)）と、その後の定数の勘定（<span class="math inline">\(k=\lceil t^2/9\rceil\)</span> で、正の三つの項が、それぞれ負の項の三分の一以下。(3)）。それと、量化子の順（<span class="math inline">\(R\)</span> を先に取り、<span class="math inline">\(t\)</span> の下限 <span class="math inline">\(99/(\log R-\log3)\)</span> が後で決まる。注意 <a class="ref" href="s-5-4.html#rem:plan-window-now">5.8</a> の後）。</p></li>
 <li><p>比べ。素数定理は、すべての大きい点で、二つの剰余が、それぞれ絶対値で小さい、と言う。それには、③（虚部の大きい所までの、直線の少し左までの零点の無い領域）と、量を付けたタウバー型の定理が要る。窓の補題は、どこか一点で、括弧が片側に小さい、とだけ言うので、平均（モーメント）の議論で済む（なぜ、やさしくなるかは、この小節の最後の「まとめ」）。</p></li>
 </ul>
@@ -186,10 +186,10 @@
 <li><p>(c) 手間の掛かる所は、法 <span class="math inline">\(q=M^k\)</span> が <span class="math inline">\(x\)</span> とともに大きくなるので、指標について一様な、量を付けた評価が要ること。<span class="math inline">\(q\le\eta^{-A}\)</span> と <span class="math inline">\(q^{20r}\)</span> から指数 <span class="math inline">\(1-20Ar\)</span> が出る勘定と、<span class="math inline">\((20A+18)r&lt;1\)</span> の取り方（小節「証明の筋」）。上界の <span class="math inline">\(q^{2r}\)</span> が出る計算は、書き手は追っていない（同じ小節）。</p></li>
 <li><p>比べ。いまの版の零点の無い領域は、虚部の大きい所まで述べた形なので、<span class="math inline">\(L\)</span> 関数の増え方の評価（Lean では部分和と三線定理）が要る。素数の窓が使うのは、そのうち <span class="math inline">\(|s-1|\le1/X\)</span> だけである（節「B：<span class="math inline">\(s=1\)</span> の近くの円板」の最初の小節）。円板は <span class="math inline">\(s=1\)</span> の近くだけを見るので、固定した円板での上界で足りる。</p></li>
 </ul>
-<p><strong>床の補題（C）。</strong>初等的である。和の範囲が <span class="math inline">\(y\)</span> と <span class="math inline">\(\lfloor y\rfloor\)</span> で同じであることと、チェビシェフの評価だけを使う（注意 <a class="ref" href="s-5-8.html#rem:plan-floor">5.11</a>）。約 20 行（推測）。</p>
+<p><strong>床の補題（C）。</strong>初等的である。和の範囲が <span class="math inline">\(y\)</span> と <span class="math inline">\(\lfloor y\rfloor\)</span> で同じであることと、チェビシェフの評価だけを使う（注意 <a class="ref" href="s-5-8.html#rem:plan-floor">5.11</a>）。約 20 行と推測していたが、Lean の補題は docstring を含めて 48 行になった（検査済みの版 <code>7bcc22901</code> の <code>PrimeError.lean:106</code>–153。両向きの評価と、等式の段を含む）。</p>
 <p><strong><span class="math inline">\(d\)</span> の選び方の場合分けを外すこと（後半）。</strong>三線定理を当てる帯を <span class="math inline">\(\operatorname{Re}s\le2\)</span> まで使い、<span class="math inline">\(\operatorname{Re}s&gt;2\)</span> はオイラー積で外す（注意 <a class="ref" href="sec-plan-line.html#rem:plan-three-lines">5.12</a>）。数行の見込み（推測。Lean では確かめていない）。消える宣言は無く、場合分けが一つ減るだけである。</p>
 <p><strong>変えないものの難しさ。</strong>後半の芯（零点密度による <span class="math inline">\(d\)</span> の選び方と、ランダウの補題）は、そのまま残る。その宣言を置き換えたら最後の定理の閉包から外れる宣言を数えると、<span class="math inline">\(d\)</span> の選び方（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L795"><code>exists_entireL_quadTwist_ne_zero</code></a>）が 78 宣言・1,362 行、ランダウの補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean#L222"><code>IsPolar.landau</code></a>）が 7 宣言・210 行である（機械の集計。節「大きさの見積もり」と同じ数え方）。主不等式の後の部分（324 宣言・5,088 行）の中で、数えた段のうち、いちばん重いのは <span class="math inline">\(d\)</span> の選び方である。A〜D で消える約 53 宣言・約 1,140 行と並べると、書き直しの後も、主不等式の後の部分の重さの中心は、<span class="math inline">\(d\)</span> の選び方に残る。</p>
 <p><strong>まとめ。</strong>代わりの議論は、どれも、置き換えられる側より、やさしい。使う道具は、複素解析の初歩（コーシーの評価、テイラー係数）と、Mathlib に在る 3-4-1 の不等式と、テータ級数による固定した円板での上界で、解析数論の、名前の付いた大きな定理（素数定理、タウバー型の定理、古典的な零点の無い領域）を経ない。<strong>解釈</strong>（推測を含む）：やさしくなる理由は、巧い議論を見つけたからではなく、証明に要る主張が、もともと、それだけ弱かったからである。遠い点 <span class="math inline">\(x_1\)</span> は、こちらが選べる補助の数で、要るのは、どこか一点での、片側の評価である（節「A：窓の補題」の小節「考え」）。素数の窓は、<span class="math inline">\(s=1\)</span> の近くだけを見る（節「B：<span class="math inline">\(s=1\)</span> の近くの円板」の最初の小節）。</p>
-<p><strong>Lean で書いたときの難しさ。</strong>数学としてやさしいことと、Lean で書く手間が小さいことは、別である。短い版の証明は、<code>grw</code>、<code>nlinarith</code> に頼る詰めた書き方で、いまの版の流儀（読める形）に直す手間が掛かる。たとえば、窓の補題の定数の勘定は、書き手が式に起こした（小節「証明の筋」）が、Lean の各行とは照らしていない。いまの版では、まだ書いていないので、実際の手間は、書いてみないと分からない。節「大きさの見積もり」の「足す」の欄（計 170〜220 行）は、推測である。</p>
+<p><strong>Lean で書いたときの難しさ。</strong>数学としてやさしいことと、Lean で書く手間が小さいことは、別である。短い版の証明は、<code>grw</code>、<code>nlinarith</code> に頼る詰めた書き方で、いまの版の流儀（読める形）に直す手間が掛かる。窓の補題の定数の勘定は、書き手が短い版から式に起こした後、検査済みの版の証明の段と照らして直した（小節「証明の筋」）。A と C は、検査済みの版 <code>7bcc22901</code> で書かれた。実際に足された行は、A で約 290 行（窓の補題 198 行を含む）と、片側の評価の証明の伸び約 140 行で、見積もりの「足す」（A は 100〜150 行）より多かった（節「大きさの見積もり」の実際の数の段落）。B は、まだ書いていない。</p>
 
 <div class="pager"><span><a href="sec-plan-twice.html">← 5.11 ラプラス変換を、前半と後半で、二度使うのは、なぜか</a></span><span><a href="s-5-13.html">5.13 変えた後に、何に依るか →</a></span></div></main></div></body></html>
