@@ -3,12 +3,12 @@
 <title>3.7 何に依るか — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a><ol><li><a href="s-3-1.html" class=""><span class="no">3.1</span>主不等式を、剰余の言葉に</a></li><li><a href="s-3-2.html" class=""><span class="no">3.2</span>入力：データの存在と、窓の補題</a></li><li><a href="s-3-3.html" class=""><span class="no">3.3</span>片側の評価</a></li><li><a href="s-3-4.html" class=""><span class="no">3.4</span>入力：極の型、ランダウの補題、<span class="math inline">\(d\)</span> の選び方</a></li><li><a href="s-3-5.html" class=""><span class="no">3.5</span>片側の判定法</a></li><li><a href="s-3-6.html" class=""><span class="no">3.6</span><span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅、臨界線、リーマン予想</a></li><li><a href="sec-depends.html" class="cur"><span class="no">3.7</span>何に依るか</a></li></ol></li><li><a href="sec-app-window.html" class=""><span class="no">A</span>窓の補題</a></li><li><a href="sec-app-exists.html" class=""><span class="no">B</span>データの存在</a></li><li><a href="sec-app-laplace.html" class=""><span class="no">C</span>剰余のラプラス変換と、留数</a></li><li><a href="sec-app-landau.html" class=""><span class="no">D</span>ランダウの補題</a></li><li><a href="sec-choose-d-proof.html" class=""><span class="no">E</span>素数 <span class="math inline">\(d\)</span> の選び方の証明</a></li><li><a href="sec-app-views.html" class=""><span class="no">F</span>片側の判定法の見方</a></li><li><a href="sec-app-changes.html" class=""><span class="no">G</span>もとのコードからの変更点</a></li><li><a href="sec-app-plan.html" class=""><span class="no">H</span>書き直しの議論の残り</a></li></ol></nav>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="sec-main-to-rh.html" class=""><span class="no">3</span>主不等式から、リーマン予想へ</a><ol><li><a href="s-3-1.html" class=""><span class="no">3.1</span>主不等式を、剰余の言葉に</a></li><li><a href="s-3-2.html" class=""><span class="no">3.2</span>入力：データの存在と、窓の補題</a></li><li><a href="s-3-3.html" class=""><span class="no">3.3</span>片側の評価</a></li><li><a href="s-3-4.html" class=""><span class="no">3.4</span>入力：極の型、ランダウの補題、<span class="math inline">\(d\)</span> の選び方</a></li><li><a href="s-3-5.html" class=""><span class="no">3.5</span>片側の判定法</a></li><li><a href="s-3-6.html" class=""><span class="no">3.6</span><span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅、臨界線、リーマン予想</a></li><li><a href="sec-depends.html" class="cur"><span class="no">3.7</span>何に依るか</a></li></ol></li><li><a href="sec-app-window.html" class=""><span class="no">A</span>窓の補題</a></li><li><a href="sec-app-exists.html" class=""><span class="no">B</span>データの存在</a></li><li><a href="sec-app-laplace.html" class=""><span class="no">C</span>剰余のラプラス変換と、留数</a></li><li><a href="sec-app-landau.html" class=""><span class="no">D</span>ランダウの補題</a></li><li><a href="sec-choose-d-proof.html" class=""><span class="no">E</span>素数 <span class="math inline">\(d\)</span> の選び方の証明</a></li><li><a href="sec-app-views.html" class=""><span class="no">F</span>片側の判定法の見方</a></li><li><a href="sec-app-changes.html" class=""><span class="no">G</span>もとのコードからの変更点</a></li></ol></nav>
 <main><div class="crumb"><a href="index.html">目次</a> › <a href="sec-main-to-rh.html">3 主不等式から、リーマン予想へ</a></div>
 <h2 id="sec:depends"><span class="secno" data-lv="1">3.7</span> 何に依るか</h2>
 <p><span class="anchor"></span></p>
-<p>この節では、最後の定理（定理 <a class="ref" href="s-3-6.html#thm:grh">3.31</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.8</a>）の外で何に依るかを、照合の版（<code>8c69459f3</code>）について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの強さの事実を使うかを見る。非零性の強さの整理と、段ごとの根拠（使い手を <code>grep</code> で挙げ、証明を読んで、当てている点を判定したもの）は、付録 H の節「後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか」と、節「使う事実の強さと、代わりの議論の難しさ」に在る。そこは印の版（<code>9721527</code>）で調べたもので、ここでは、照合の版で変わった所（素数定理とタウバー型の定理が消えたこと）を当てはめた。照合の版の後に進めている書き直しで変わる所は、「予定」と断る（付録 H の節「進行中のもの」）。</p>
-<h3 id="zztok488zz-使った事実の一覧"><span class="secno" data-lv="2">3.7.1</span> 使った事実の一覧</h3>
+<p>この節では、最後の定理（定理 <a class="ref" href="s-3-6.html#thm:grh">3.32</a> と、その系のリーマン予想）が、主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.8</a>）の外で何に依るかを、照合の版（<code>57a114fc7</code>）について、まとめる。入力ごとの、既知かどうかと文献は、それぞれの所の「素性」に書いた。ここでは、一覧にし、<span class="math inline">\(L\)</span> 関数の非零性について、どの点での事実を使うかを、Lean の証明を読み、依存をたどって確かめた結果を書く。</p>
+<h3 id="zztok504zz-使った事実の一覧"><span class="secno" data-lv="2">3.7.1</span> 使った事実の一覧</h3>
 <p>「注釈」の欄は、Lean のファイルの注釈「Relation to the literature」の言い方と、それが挙げる文献で（Lean の注釈による）、既知の結果かどうかを、この文書で判定したものではない。MV は Montgomery–Vaughan, <em>Multiplicative Number Theory I</em>, 2007。「主題別」は、Lib・New のどちらでもない、主題のフォルダ（<span class="src">NumberTheory/ClassField/</span> など）。</p>
 <div class="center">
 <div class="tablewrap"><table style="width:89%;">
@@ -46,22 +46,22 @@
 <td style="text-align: left;">New</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">素数の窓</td>
+<td style="text-align: left;">素数の窓（定理 <a class="ref" href="s-B-1.html#thm:prime-window">B.2</a>）</td>
 <td style="text-align: left;">データの存在</td>
 <td style="text-align: left;">“Known result: … It is a consequence of the Siegel–Walfisz theorem. Only one prime is found, in a long window, …” MV Cor. 11.19</td>
 <td style="text-align: left;">主題別</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">古典的な零点の無い領域（粗い形）</td>
-<td style="text-align: left;">素数の窓の入力だけ</td>
-<td style="text-align: left;">“Known result: the classical zero-free region, in the crude form with a power of the logarithm that the 3-4-1 inequality gives directly.” MV ch. 11。予定：B で外す</td>
-<td style="text-align: left;">主題別</td>
+<td style="text-align: left;">固定した円板での <span class="math inline">\(L\)</span> 関数の上界（補題 <a class="ref" href="s-B-1.html#lem:disc-bound">B.4</a>）</td>
+<td style="text-align: left;">素数の窓の入力（補題 <a class="ref" href="s-B-1.html#lem:near-one">B.3</a>）</td>
+<td style="text-align: left;">ファイルの注釈 “Known result: the transformation formula and the Mellin transform of the theta series of a Dirichlet character.” Davenport; MV ch. 10</td>
+<td style="text-align: left;">Lib</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(L\)</span> 関数の増え方</td>
-<td style="text-align: left;">零点の無い領域の証明の中</td>
-<td style="text-align: left;">“Known result: the bound <span class="math inline">\(L(s,\chi)\ll\log(N|s|)\)</span> near re <span class="math inline">\(s=1\)</span> and away from the pole. …” MV Lemma 10.15。予定：B で外す</td>
-<td style="text-align: left;">主題別</td>
+<td style="text-align: left;">3-4-1 の不等式（実軸の一点で）</td>
+<td style="text-align: left;">素数の窓の入力（補題 <a class="ref" href="s-B-1.html#lem:near-one">B.3</a>）</td>
+<td style="text-align: left;">Mathlib（<code>norm_LFunction_product_ge_one</code>）</td>
+<td style="text-align: left;">Mathlib</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">窓の補題</td>
@@ -101,12 +101,12 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">テータ級数の変換公式とメリン変換</td>
-<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方</td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方、補題 <a class="ref" href="s-B-1.html#lem:disc-bound">B.4</a></td>
 <td style="text-align: left;">“Known result: the transformation formula and the Mellin transform of the theta series of a Dirichlet character.” Davenport; MV ch. 10</td>
 <td style="text-align: left;">Lib</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">三線定理、類の上の <span class="math inline">\(\sum\Lambda(p)/p\)</span> の発散、レベルを変えた <span class="math inline">\(L\)</span> 関数の式</td>
+<td style="text-align: left;">三線定理、相互法則と第二補充法則、類の上の <span class="math inline">\(\sum\Lambda(p)/p\)</span> の発散、レベルを変えた <span class="math inline">\(L\)</span> 関数の式</td>
 <td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方</td>
 <td style="text-align: left;">Mathlib</td>
 <td style="text-align: left;">Mathlib</td>
@@ -119,80 +119,139 @@
 </tr>
 <tr class="even">
 <td style="text-align: left;">関数等式（零点の対称性）</td>
-<td style="text-align: left;">臨界線への系（系 <a class="ref" href="s-3-6.html#cor:line">3.35</a>）</td>
+<td style="text-align: left;">臨界線への系（系 <a class="ref" href="s-3-6.html#cor:line">3.36</a>）</td>
 <td style="text-align: left;">“Known result: the symmetry of the zeros, a consequence of the functional equation for Dirichlet L-functions.” MV Cor. 10.3, 10.8</td>
 <td style="text-align: left;">主題別</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s\ge1\)</span> での <span class="math inline">\(L(s,\chi)\ne0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1\)</span> での <span class="math inline">\(L(s,\chi)\ne0\)</span>（オイラー積）</td>
 <td style="text-align: left;">下の小節</td>
-<td style="text-align: left;">Mathlib の <code>LFunction_ne_zero_of_one_le_re</code></td>
+<td style="text-align: left;">Mathlib の <code>LSeries_ne_zero_of_one_lt_re</code></td>
+<td style="text-align: left;">Mathlib</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(L(1,\chi)\ne0\)</span>（<span class="math inline">\(\chi\ne1\)</span>。ディリクレ）</td>
+<td style="text-align: left;">下の小節</td>
+<td style="text-align: left;">Mathlib の <code>LFunction_apply_one_ne_zero</code></td>
 <td style="text-align: left;">Mathlib</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p><strong>照合の版で、使わなくなったもの。</strong>算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余について <span class="math inline">\(|R_{d,q}(y)|\le(\log y)^{-B}\)</span>）と、それを示すタウバー型の定理（零点の無い領域から誤差項へ）。以前の版は、遠い点 <span class="math inline">\(x_1\)</span> での剰余を、これで片づけていた。照合の版では、窓の補題（補題 <a class="ref" href="s-3-2.html#lem:window">3.11</a>）に替わり、宣言も消した（素数定理のファイル（<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/</span> に在った <code>PrimeNumberTheorem.lean</code>）はファイルごと、タウバー型の定理のファイル（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Tauberian.lean</span>）から九つなど、合わせて 25 宣言。レーンの報告による数）。剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も、使い手が無かったので消した（解釈 <a class="ref" href="s-1-3.html#int:R-tail">1.11</a> の後の注意）。</p>
-<h3 id="zztok502zz-l-関数の非零性どの強さを使うか"><span class="secno" data-lv="2">3.7.2</span> <span class="math inline">\(L\)</span> 関数の非零性：どの強さを使うか</h3>
-<p><span class="math inline">\(L\)</span> 関数の非零性の事実を、弱い方から三つに分ける（付録 H の小節「三つの強さ」の表）：①一点での非零性 <span class="math inline">\(L(1,\chi)\ne0\)</span>（主指標でない <span class="math inline">\(\chi\)</span>。ディリクレの算術級数定理の要）。②直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性（算術級数の素数定理と同値）。③直線の少し左までの非零性（古典的な零点の無い領域。誤差項つきの素数定理）。<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> での非零性（オイラー積）は、どの段でも使う。</p>
+<p><strong>使わなくなったもの。</strong>前の印（snap-20261205-1）で、算術級数の素数定理（ジーゲル–ウォルフィッツの形。平滑化した剰余について <span class="math inline">\(|R_{d,q}(y)|\le(\log y)^{-B}\)</span>）と、それを示すタウバー型の定理（零点の無い領域から誤差項へ）を、窓の補題（補題 <a class="ref" href="s-3-2.html#lem:window">3.11</a>）に替えて、消した（素数定理のファイルはファイルごと、タウバー型の定理のファイルから九つなど、合わせて 25 宣言。担当の報告による数）。照合の版では、さらに、古典的な零点の無い領域（<span class="src">NumberTheory/ClassField/Analytic/PrimeNumberTheorem/</span> に在った <code>ZeroFreeRegion.lean</code> の 6 宣言）と、<span class="math inline">\(L\)</span> 関数の増え方の評価（同じ所の <code>LFunctionGrowth.lean</code> の 17 宣言。右半平面での初等的な評価 <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L155"><code>norm_LSeries_char_le</code></a> だけは <span class="src">NumberTheory/ClassField/Analytic/EntireLFunction.lean</span> に移した）を、ファイルごと消した。直線 <span class="math inline">\(\operatorname{Re}s\ge1\)</span> の全体での非零性 <code>entireL_ne_zero</code> と、それを使っていた <code>analyticAt_logDerivMean_of_one_le_re</code> も消え、<span class="math inline">\(s=1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_one_ne_zero</code></a> と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L143"><code>entireL_ne_zero_of_one_lt_re</code></a> に分かれた（数と名前は、照合の版の差分の表 <code>removed.tsv</code>、<code>renamed.tsv</code>、<code>moved.tsv</code> による。書き手が、表と、照合の版のファイルで確かめた）。剰余が <span class="math inline">\(0\)</span> に近づくこと（<span class="math inline">\(R_{d,q}(x)\to0\)</span>）の定理も、使い手が無かったので消した（解釈 <a class="ref" href="s-1-3.html#int:R-tail">1.11</a> の後の注意）。</p>
+<h3 id="zztok526zz-l-関数の非零性どの点で使うか"><span class="secno" data-lv="2">3.7.2</span> <span class="math inline">\(L\)</span> 関数の非零性：どの点で使うか</h3>
+<p><span class="math inline">\(L\)</span> 関数の非零性の事実を、弱い方から三つに分ける（書き手の知識による標準の整理。この文書では、Lean でも文献でも確かめていない）。</p>
+<ul>
+<li><p>① 一点での非零性 <span class="math inline">\(L(1,\chi)\ne0\)</span>（主指標でない <span class="math inline">\(\chi\)</span>）。ディリクレの算術級数定理（<span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span>）の要。実の指標は係数の非負性から、ほかの指標は実軸の点 <span class="math inline">\(1+\eta\)</span> での 3-4-1 の不等式から出る。</p></li>
+<li><p>② 直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性 <span class="math inline">\(L(1+it,\chi)\ne0\)</span>（<span class="math inline">\(t\ne0\)</span> を含む）。誤差項なしの算術級数の素数定理 <span class="math inline">\(\psi(x;q,a)\sim x/\varphi(q)\)</span> と同値。</p></li>
+<li><p>③ 直線の少し左までの非零性（古典的な零点の無い領域）。誤差項つきの素数定理（ジーゲル–ウォルフィッツの形）に当たる。</p></li>
+</ul>
+<p><span class="math inline">\(\operatorname{Re}s&gt;1\)</span> での非零性（オイラー積）は、これらとは別で、どの段でも使う。<strong>結論</strong>：照合の版で、最後の定理が、主不等式のほかに、数学として使う非零性は、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> のオイラー積と、①（<span class="math inline">\(s=1\)</span> の一点）だけである。②、③ は、議論として、どこでも使わない（下の表。証明を読んで、当てている点を判定した）。最後の定理の結論（<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非零性）は ② も ③ も含むので、入力は ①、出力は ③ より強い、という形になる。</p>
 <div class="center">
-<div class="tablewrap"><table style="width:94%;">
+<div class="tablewrap"><table style="width:92%;">
 <colgroup>
 <col style="width: 17%" />
-<col style="width: 30%" />
-<col style="width: 27%" />
-<col style="width: 20%" />
+<col style="width: 33%" />
+<col style="width: 42%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">段</th>
-<th style="text-align: left;">議論として使う強さ（照合の版）</th>
-<th style="text-align: left;">Lean の依存に出る名前</th>
-<th style="text-align: left;">予定</th>
+<th style="text-align: left;">議論として使う非零性</th>
+<th style="text-align: left;">Lean で当てている所</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">遠い点（窓の系）</td>
-<td style="text-align: left;">①と、オイラー積。円板 <span class="math inline">\(|s-4|\le3\)</span> が直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> に触れるのは <span class="math inline">\(s=1\)</span> だけ（付録 A の注意 <a class="ref" href="s-A-3.html#rem:window-needs">A.4</a>）</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L217"><code>analyticAt_logDerivMean_of_one_le_re</code></a> から <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_ne_zero</code></a>、Mathlib の②の補題</td>
-<td style="text-align: left;">解析性の要る点を <span class="math inline">\(\operatorname{Re}s&gt;1\)</span> と <span class="math inline">\(s=1\)</span> に絞る</td>
+<td style="text-align: left;">窓の系（遠い点）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>（①）と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span></td>
+<td style="text-align: left;">閉円板 <span class="math inline">\(\{|s-4|\le3\}\)</span> の点は <span class="math inline">\(s=1\)</span> か <span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（付録 A の注意 <a class="ref" href="s-A-3.html#rem:window-needs">A.4</a>）。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L377"><code>analyticAt_primeRemainderLaplaceNumerator</code></a> が、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_one_ne_zero</code></a> と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L143"><code>entireL_ne_zero_of_one_lt_re</code></a> を引く</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">素数の窓（データの存在）</td>
-<td style="text-align: left;">③の、<span class="math inline">\(|s-1|\le1/X\)</span> の部分だけ</td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean#L199"><code>eventually_norm_logDeriv_entireL_le</code></a></td>
-<td style="text-align: left;">B：①と 3-4-1 の不等式から示す円板に替える</td>
+<td style="text-align: left;">①（法 <span class="math inline">\(M^2\)</span> の有限個の指標で、<span class="math inline">\(s=1\)</span>）と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（実軸の点 <span class="math inline">\(1+\eta\)</span> での 3-4-1 の不等式）</td>
+<td style="text-align: left;">補題 <a class="ref" href="s-B-1.html#lem:near-one">B.3</a> の証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_one_ne_zero</code></a>、Mathlib の <code>norm_LFunction_product_ge_one</code>）。円板の非零性は、入力として仮定せず、その場で示す</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">極の型、定理 <a class="ref" href="s-3-6.html#thm:grh">3.31</a> の <span class="math inline">\(s=1\)</span></td>
-<td style="text-align: left;">①と、実数 <span class="math inline">\(x&gt;1\)</span></td>
-<td style="text-align: left;">遠い点と同じ</td>
-<td style="text-align: left;">遠い点と同じ</td>
+<td style="text-align: left;">極の型（剰余の変換）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>（①）と、<span class="math inline">\(\operatorname{Re}s&gt;1\)</span></td>
+<td style="text-align: left;">変換が <span class="math inline">\(1\)</span> で極を持たないこと、<span class="math inline">\(G_{d,q}(1)\in\mathbb{R}\)</span>（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L392"><code>ofReal_re_logDerivMean_one</code></a>。半直線 <span class="math inline">\([1,\infty)\)</span> の点は <span class="math inline">\(1\)</span> か <span class="math inline">\(&gt;1\)</span>）、<span class="math inline">\(E_\chi\)</span> が恒等的に <span class="math inline">\(0\)</span> でないこと（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L207"><code>analyticOrderAt_entireL_ne_top</code></a>。<span class="math inline">\(s=1\)</span> の値から）</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">ランダウの補題</td>
+<td style="text-align: left;">なし</td>
+<td style="text-align: left;"><a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/Landau.lean"><span class="src">Lib/Analytic/Landau.lean</span></a> は非零性の補題を引かない（<code>grep</code>）。実軸の外の極は、仮定にも証明にも出ない</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">片側の判定法</td>
-<td style="text-align: left;">実数 <span class="math inline">\(x&gt;1\)</span>（オイラー積）。②は<strong>結論として出す</strong></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_ne_zero</code></a>（<span class="math inline">\(x\ge1\)</span> の枝）</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方</td>
-<td style="text-align: left;">ひねった <span class="math inline">\(L\)</span> の②（箱の <span class="math inline">\(\operatorname{Re}s\ge1\)</span> を、場合分けで借りる）</td>
-<td style="text-align: left;">Mathlib の②の補題（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L277"><code>eventually_rpow_lt_thetaTailIntegral</code></a> の証明の中）</td>
-<td style="text-align: left;">三線定理の帯を <span class="math inline">\(\operatorname{Re}s=2\)</span> まで使い、オイラー積だけにする</td>
+<td style="text-align: left;">実数 <span class="math inline">\(x&gt;1\)</span>（オイラー積）。直線の上の点は<strong>結論として出す</strong></td>
+<td style="text-align: left;">段 4 の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L143"><code>entireL_ne_zero_of_one_lt_re</code></a>（<span class="math inline">\(x&gt;1\)</span> の枝）。<span class="math inline">\(x=1\)</span> は <span class="math inline">\(x\le1\)</span> の枝で、割り算の約束で <span class="math inline">\(r(1)=0\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\sum_{p\equiv a}\log p/p=\infty\)</span>（Mathlib）</td>
-<td style="text-align: left;">①と、実の区間 <span class="math inline">\([1,2]\)</span></td>
-<td style="text-align: left;">Mathlib の②の補題</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="math inline">\(d\)</span> の選び方</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（三線定理の右の線 <span class="math inline">\(\operatorname{Re}s=2\)</span> と、<span class="math inline">\(\operatorname{Re}s&gt;2\)</span> の零点を外す所）。ディリクレの発散（①と、実の区間 <span class="math inline">\([1,2]\)</span>）</td>
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L141"><code>norm_mul_mollifier_sub_le</code></a>、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L277"><code>eventually_rpow_lt_thetaTailIntegral</code></a>（Mathlib の <code>LSeries_ne_zero_of_one_lt_re</code>）。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Lib/Analytic/QuadraticTwist.lean#L845"><code>exists_entireL_quadTwist_ne_zero</code></a> が Mathlib の <code>not_summable_residueClass_prime_div</code> を引く</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">定理 <a class="ref" href="s-3-6.html#thm:goal">3.31</a></td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>（①）</td>
+<td style="text-align: left;">証明の (0)。Mathlib の <code>LFunction_apply_one_ne_zero</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">定理 <a class="ref" href="s-3-6.html#thm:grh">3.32</a>、臨界線への系</td>
+<td style="text-align: left;">なし</td>
+<td style="text-align: left;">法を下げる所は <code>left_ne_zero_of_mul</code>。<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean"><span class="src">New/Main.lean</span></a> は非零性の補題を引かない</td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<p><strong>まとめ。</strong>照合の版で、最後の定理が、数学として使う非零性は、①とオイラー積のほかに、③（素数の窓の入力だけ）と、ひねった <span class="math inline">\(L\)</span> についての②（<span class="math inline">\(d\)</span> の選び方の場合分けだけ）である。どちらも、進行中の書き直しで外す予定である（付録 H の節「進行中のもの」）。それが済むと、①とオイラー積だけになる見込みである（見立て。根拠と、確かめていない所は、付録 H の節「後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか」の小節「結論」）。結論（<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非零性）は②も③も含むので、入力は①、出力は③より強い、という形になる。Lean の依存の上では、①が Mathlib で②の特別な場合として述べてあるので、②の補題の名前は残る（付録 A の注意 <a class="ref" href="s-A-3.html#rem:window-needs">A.4</a>）。</p>
-<p><strong>パラメータの条件。</strong>片側の評価と定理 <a class="ref" href="s-3-6.html#thm:grh">3.31</a> の主張の <span class="math inline">\(18480\mid q_0\)</span> と、判定法と <span class="math inline">\(d\)</span> の選び方の <span class="math inline">\(d\equiv7\pmod8\)</span> は、照合の版の形である。<span class="math inline">\(18480\)</span> を <span class="math inline">\(1680\)</span> にすること（注意 <a class="ref" href="s-2-1.html#rem:param-1680">2.2</a>）と、<span class="math inline">\(d\equiv7\pmod8\)</span> を <span class="math inline">\(d\)</span> の選び方から外すこと（解釈 <a class="ref" href="s-E-6.html#int:cd-other-classes">E.15</a>）は、予定である。</p>
-<p><span><strong>読んでいない所。</strong>素数の窓の入力の、古典的な零点の無い領域（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean#L199"><code>eventually_norm_logDeriv_entireL_le</code></a>）と、<span class="math inline">\(L\)</span> 関数の増え方の証明の全体。データの存在の中の、素数の窓（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Primes.lean#L392"><code>exists_prime_modEq_one_log_mem</code></a>）の証明（ニューマンの周回積分の方法と読める）も、主張と入力だけを読んだ。</span></p>
+<p><strong>Lean の依存に現れる、直線の補題の名前。</strong>Mathlib では、①が、<span class="math inline">\(\operatorname{Re}s\ge1\)</span> での非零性 <code>DirichletCharacter.LFunction_ne_zero_of_one_le_re</code> の特別な場合として述べてある（付録 A の注意 <a class="ref" href="s-A-3.html#rem:window-needs">A.4</a>）。そのため、上の表で、議論として②を使わなくても、Lean の依存には、この名前が残る。照合の版で、<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L395"><code>New.grh</code></a> と <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/Main.lean#L10"><code>riemannHypothesis</code></a> の型と証明の項から、参照される定数を推移的にたどり、この補題を<strong>直に</strong>参照する宣言を挙げた（書き手が、小さな Lean のプログラムで、<span class="src">grh-view</span> の照合の版のビルドに対して確かめた）。二つの定理で、結果は同じである。</p>
+<div class="center">
+<div class="tablewrap"><table style="width:92%;">
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">直に参照する宣言</th>
+<th style="text-align: left;">当てる点（書き手が、宣言の中身を読んで判定した）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>DirichletCharacter.LFunction_apply_one_ne_zero</code>（Mathlib）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L136"><code>entireL_one_ne_zero</code></a> と、定理 <a class="ref" href="s-3-6.html#thm:goal">3.31</a> の (0) が引く</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux’</code>（Mathlib）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1\)</span>（主指標でない指標の、対数微分の分母）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux</code>（Mathlib）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s\ge1\)</span>、<span class="math inline">\(s\ne1\)</span>（直線の上の点を含む）。ただし、使い手の <code>LSeries_residueClass_lower_bound</code> が使うのは、実の区間 <span class="math inline">\([1,2]\)</span> の上での連続性だけ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux</code>（Mathlib）</td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1\)</span>（主指標の対数微分）</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean#L156"><code>Selmer.OddPart.LFunction_neg_nat_eq_zero_iff</code></a> の中の補助の補題（<span class="src">GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean</span> の 164 行）</td>
+<td style="text-align: left;"><span class="math inline">\(s=1+e\)</span>（<span class="math inline">\(e\ge1\)</span>）。<span class="math inline">\(\operatorname{Re}s&gt;1\)</span> の実の点</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<p>上の三つの Mathlib の補題は、Mathlib のディリクレの定理（<code>not_summable_residueClass_prime_div</code>。<span class="math inline">\(d\)</span> の選び方が引く。主不等式の側からも届く）の証明の中に在る。ゼータの <code>riemannZeta_ne_zero_of_one_le_re</code> は、どちらの定理からも届かない。<strong>プロジェクトの中で、この補題を直に引くのは</strong>、<span class="src">GaloisRepresentations/Selmer/Cyclotomic/Voronoi.lean</span> の 164 行 の一か所だけである（<code>grep</code>）。これは、主不等式の側（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/MainInequality/MainInequality.lean#L106"><code>New.star_inequality</code></a> の依存の閉包に入ることを、同じプログラムで確かめた）で、この文書の範囲の外である。この文書が扱う宣言（主不等式より後）は、どれも、この補題を直には引かない。</p>
+<div class="env ex" data-num="3.43" id="int:no-line-needed"><p class="env-head"><span class="env-name">解釈 3.43</span><span class="env-title">（判定法に、直線の上の非零性が要らない理由）</span></p>
+<p> （見立て。Lean で確かめた事実は、上の表のとおりで、ここは、その読み。）</p>
+<ul>
+<li><p>ランダウの補題は、結論の範囲を、右の方から決める：変換の収束の横座標を、実軸の上で、左へ押し下げていく議論なので、<span class="math inline">\(\operatorname{Re}s\)</span> の大きい所（直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> を含む）は、押し下げの途中で、ついでに片づく。直線の上の点を、先に知っておく必要が無い（付録 D の証明の段 3〜5）。</p></li>
+<li><p>一方、<span class="math inline">\(s=1\)</span> での非零性①は、要る。<span class="math inline">\(L(1,\psi)=0\)</span> となる <span class="math inline">\(\psi\)</span> が在ると、<span class="math inline">\(G_{d,q}\)</span> は <span class="math inline">\(s=1\)</span> に極を持ち、変換は <span class="math inline">\(s=1\)</span> に二位の極を持って、極の型でなくなる。<span class="math inline">\(s=1\)</span> は実軸の上の点なので、ランダウの補題の議論では、そこの特異点が収束の横座標を <span class="math inline">\(1\)</span> に留めうる。片側の上からの評価は、<span class="math inline">\(s=1\)</span> での主項の不足（<span class="math inline">\(L(1,\psi)=0\)</span> は、類 <span class="math inline">\(1\)</span> の素数の主項を減らし、<span class="math inline">\(R_{d,q}(x)\)</span> を負の向きに大きくする）を見ないので、評価の側からは防げない。</p></li>
+<li><p>窓の系と素数の窓が見る円板は、<span class="math inline">\(s=1\)</span> に接するか、<span class="math inline">\(s=1\)</span> のまわりの小さな円板で、直線の上の <span class="math inline">\(s\ne1\)</span> の点は見ない（付録 A の注意 <a class="ref" href="s-A-3.html#rem:window-needs">A.4</a>、付録 B の補題 <a class="ref" href="s-B-1.html#lem:near-one">B.3</a>）。</p></li>
+</ul>
+</div>
+<p><strong>パラメータの条件。</strong>主不等式の側（パラメータ。定義 <a class="ref" href="s-2-1.html#def:param">2.1</a>）、片側の評価、定理 <a class="ref" href="s-3-6.html#thm:goal">3.31</a> の条件は <span class="math inline">\(1680\mid q_0\)</span>、<span class="math inline">\(d\equiv q_0/2-1\pmod{q_0}\)</span> で、判定法と <span class="math inline">\(d\)</span> の選び方の条件は「法は偶数、類は既約」だけである（注意 <a class="ref" href="s-2-1.html#rem:param-1680">2.2</a>、解釈 <a class="ref" href="s-E-6.html#int:cd-other-classes">E.15</a>）。<span class="math inline">\(d\equiv7\pmod8\)</span> は、パラメータの条件から従うだけで、どの主張の仮定にも無い。</p>
+<p><span><strong>読んでいない所。</strong>データの存在の中の、素数の窓（定理 <a class="ref" href="s-B-1.html#thm:prime-window">B.2</a>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Primes.lean#L477"><code>exists_prime_modEq_one_log_mem</code></a>）の証明の、ニューマンの周回積分の部分は、主張と、入力（補題 <a class="ref" href="s-B-1.html#lem:near-one">B.3</a>）の使い方だけを読んだ。主不等式の側で、非零性を使う所は、上の Lean のプログラムで、Mathlib の直線の補題に届く経路だけを見た（網羅的に読んだのではない）。</span></p>
 
 <div class="pager"><span><a href="s-3-6.html">← 3.6 \(\operatorname{Re}s&gt;1/2\) での非消滅、臨界線、リーマン予想</a></span><span><a href="sec-app-window.html">A 窓の補題 →</a></span></div></main></div></body></html>

@@ -1620,3 +1620,15 @@ Lean の側の候補：
 ## 2026-12-05 追記：配置の整理の時の材料（レーン F の案 F-4-5。いまは動かさない）
 
 `NumberTheory/ClassField/Analytic/PrimeNumberTheorem/` の二つのファイルは、素数定理もタウバー型の定理も持たなくなった。名前の案：`Tauberian.lean` → `LaplaceWindows.lean`、`Primes.lean` → `PrimesInLogWindow.lean`。**人が、この名前でよい、と決めた（2026-12-05）。動かすのは、配置の整理の時。**フォルダの名前（`PrimeNumberTheorem`）も、合わなくなっている。読み込んでいるファイル：`New/OneSidedBound.lean`、`New/NumberTheory/DataExistence/BehrendPlaces.lean`、`PrimeWindowNorms.lean`、`Representations/FiniteGL/BadTypeCoefficients.lean`。
+
+## 2026-12-05 追記：endgame の文書を印 snap-20261205-2 に合わせた時に出た、Lean の側の考え（主不等式より後の部分。レーン F の持ち場。まだ依頼していない）
+
+- `legendreSym_eq_jacobiSym_ordCompl` は、補正の係数 ε を存在で述べているが、中身は明示の式 χ₈(c)^{v₂(n)}·J(−χ₄(c) | n°)。名前の付いた関数にして、等式で述べられる。
+- `exists_card_zero_quadTwist_le` の類 c は ℕ の奇数で、c < 8 を課していない（c ≥ 8 なら集合が空になるだけ）。ZMod 8 の単元にできる。
+- 片側の評価の仮定は `d ≡ q₀/2 − 1 [MOD q₀]`、Parameters の欄は「q₀ ∣ 2(d+1) ∧ ¬ q₀ ∣ d+1」。同じ合同式に、二つの形が在る。
+- `analyticOrderAt_entireL_ne_top` は s = 1 の値から出しているが、Re s > 1 の一点（s = 2 など）からでも出せる。
+- `New/MainInequality/MainInequality.lean` の注釈に 18480 が残っている（主不等式の側。A の持ち場）。
+
+確かめたこと（文書に書いた）：最後の定理が、主不等式のほかに、数学として使う L 関数の非零性は、Re s > 1（オイラー積）と、s = 1 の一点（L(1, χ) ≠ 0）だけ。Mathlib の `LFunction_ne_zero_of_one_le_re` を直に引く宣言で、最後の定理に届くのは、Mathlib のディリクレの定理の中の補題たちと、主不等式の側の `Voronoi.lean:164`（s = 1 + e の実の点）。文書役が、grh-view で依存の閉包をたどって確かめた。
+
+付録「書き直しの議論の残り」は、文書から消した。記録は、公開しない場所 study/private/endgame-appendix-H-record.md（調べ方、短い版との比較、ラプラス変換を二度使う理由、残る問い）。
