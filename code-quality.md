@@ -349,9 +349,20 @@ Lean のコードの品質について決めたことを、主題ごとにまと
   保型形式とテータの一般論 `AutomorphicTheory/{AutomorphicForm, Weil, ThetaFunction, ThetaLift}` →
   ガロア表現の理論 `GaloisRepresentations/{PadicHodge, Existence, Compatibility, Selmer}` →
   鍵になる定理 `KeyTheorems/{Exchange, PoincareMap, HeckeColength, GoodTwists}`（この証明のために示した、D を使わない定理）→
-  主な証明 `MainProof/{UpperBound, LowerBound, PrimeSums, MainInequality, Endgame}`。
+  主な証明 `MainProof/{Data, UpperBound, LowerBound, MainInequality, Endgame}`。
   D を使うのは、主な証明の層の、5.1 に挙げた所だけ（`Data` の定義と、データの存在の定理も、主な証明の層に置く）。
   D から対象を作る塔の層 `LiftTower` は、残さない（5.1。前の案には在った層）。
+  **主な証明の層の中**（2026-12-06、利用者。計画は `study/private/par/for-main/LAYOUT_PLAN_20261206.md`）：
+  - `MainProof/Data/`：`Data` の定義、存在、大きさの事実（いまの `Setting/`。`Sizes/` の 7 ファイルは、いまの分け方のまま）と、
+    共有の略記と D についての事実（いまの仮の場所 `New/Application/`）を、一つのフォルダに。中は平らに、主題ごとのファイルを並べる
+    （共有のファイルどうしは読み合うので、二段めのフォルダを作らない）。
+  - **出口の定理は、一つの出口に、一つのファイル**（`TheoremC.lean` は、下界 C と補助の形式に分ける）。ファイルの名前は、主張の中身から付け直す
+    （`TheoremA…`・`TheoremC` は由来の名前）。**出口のファイルの場所と名前を替えるのは、層を合わせる時の一度だけ。** それまでは、
+    出口のファイルから、一般の宣言を主題の側へ出すことだけをする。
+  - `PrimeSums` は、主題に立てない（出口が無い）。D を取る部分は `Data/` の共有のファイルへ、一般の部分は数論の層へ。
+  - **向き**：共有のファイルは、`Data` と主題のファイルだけを読む。主題のファイルは、共有のファイルも出口も読まない。出口のファイルは、共有のファイルを読む。
+    **宣言を共有のファイル・出口の側へ移せるのは、主題のファイルの使い手が無くなった時。**
+  - 主題ごとに共有のファイルへ移す作業は、空いているレーンが一人で、主題ごとに行う。
   「ガロア表現の理論」は、`Lib` のガロアの部分の全部（既知の側）。「鍵になる定理」の良いひねりは、`New/GoodTwists` の全部。
 - **上の層は、下の層を読む。** 同じ層の主題どうしは、読み合ってよい（依存のデータで、輪が無いことを確かめる）。
   **主題の下のフォルダ（二段め）は、互いに読み合わない**（利用者）。
