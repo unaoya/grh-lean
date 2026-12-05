@@ -97,7 +97,7 @@ history	経過の記録	付録
 symbols	記号の表	付録
 doc-principles	この文書の原則（環境は Lean の翻訳、読み方は解釈に）	この文書について
 # 「主不等式からリーマン予想まで」（endgame-grh.tex）。節に番号が無いので、置き場所は章・付録と節の題で書く。
-# 上の事柄のうち、この文書でも使うもの：statement、data、quantities、rem-identity、four-numbers-objects、route、after-main-inequality、certainty、guide、doc-principles、symbols、open-points
+# 上の事柄のうち、この文書でも使うもの：statement、data、quantities、rem-identity、route、after-main-inequality、certainty、guide、doc-principles、symbols、open-points
 error-background	誤差項の背景：ゼータとディリクレ L 関数の場合（素数定理、明示公式、GRH との同値）	1 章「ゼータとディリクレ L 関数の場合」
 comparison	三つの比較（表）と、Alpöge の剰余の三つの違い（平均、片側、向き）	1 章「三つの比較」
 weights-counting	重み λ_{d,q} と数え上げ A_{d,q}（素数の種類ごとの重み、非負性）	1 章「Alpöge の証明の剰余」
@@ -109,6 +109,7 @@ parameters	パラメータ P = (q_0, d)（1680 と 18480、合同条件）	2 章
 criterion	片側の判定法（主張、証明の形、仮定とゴール、族の和から個々の L 関数へ）	3 章「片側の判定法」
 x1-role	x_1 の役割と、x_1 と重さに課される条件	3 章「主不等式を、剰余の言葉に」
 data-bound	主不等式から、データごとの片側の上界（丸めない形）	3 章「主不等式を、剰余の言葉に」
+certainty-endgame	この文書の出どころと版（README、照合の版、公理の確認）	この文書について
 four-numbers-effect	四つの数 a、b、f、m は、主不等式より後で、どう効くか	3 章「主不等式を、剰余の言葉に」
 data-existence	許容されるデータの存在（共通の比 c、証明の筋）	3 章「入力：データの存在と、窓の補題」・付録 B
 precision-epsilon	精度の ε の出どころ（x → q_2 → log b → 精度の鎖）と、ε の出方	3 章「入力：データの存在と、窓の補題」

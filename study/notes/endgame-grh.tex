@@ -84,7 +84,7 @@
 
 \section*{この文書について}
 
-%% BLOCK id=4PES kind=prose role=main topic=certainty
+%% BLOCK id=4PES kind=prose role=main topic=certainty-endgame
 %%   basis=reading collated=snap-20261205-2
 \noindent\textbf{注意。}grh-lean の証明は、機械の検査（Lean の型検査と、使う公理の確認）を通っただけで、数学者が通して読んだものではなく、論文も付いていない（元のリポジトリの README による）。この文書は、その Lean のコードを読んで整理した記録で、リーマン予想・一般リーマン予想が証明されたと主張するものではない。証明の正しさについて、筆者は判断していない。
 
@@ -92,11 +92,11 @@
 証明は Levent Alpöge によるもので（Claude と共に、と README にある）、この文書では「Alpöge の証明」と呼ぶ。この文書が読むのは、Alpöge の Lean の証明そのものではなく、それを短く書き直した版（grh 版）である。README によれば、grh 版は Alpöge の証明の方法に従うが、多くの段階は別の議論で証明されている。だから、この文書に書く議論の細部が、Alpöge のもとの証明と同じとは限らない。grh 版の Lean の文面は Claude（AI）が書いたもので、著作権の表示は Anthropic, PBC である（\src{grh/README.md} と \src{grh/NOTICE} による）。対象は \src{grh-lean} の読みやすい版 \src{grh/}（コミット \lean{72fead1}）。この版は手元でビルドが通り（エラー 0、\texttt{sorry} 0）、五つの主定理の公理は \texttt{propext}・\texttt{Classical.choice}・\texttt{Quot.sound} だけであることを確かめた。Lean の宣言の名前と場所は、grh 版をリファクタリングしている作業用の写し（\src{grh-edit}）の、印 \texttt{snap-20261205-2}（コミット \texttt{57a114fc7}、2026-12-05。全体のビルドと五つの主定理の公理の検査を通った版。手元では \src{grh-view} に置いた写し）の時点に合わせてある。この版を「照合の版」と呼ぶ。それより前の版を引く所は、その所で版のコミットを添える。この写しは、module system に移したうえで、存在定理から choose で値を取り出していた定義を、式で与える形に書き換えている途中のものである。主不等式から後の部分の書き直しは、照合の版に入っている（もとのコードからの変更点は、付録 G）。この文書が挙げる宣言には、grh 版から名前が変わったもの、grh 版に無いもの（書き直しで足したもの）がある。その所で断る。
 %% END 4PES
 
-%% BLOCK id=26ZZ kind=prose role=main topic=doc-principles
+%% BLOCK id=26ZZ kind=prose role=summary topic=doc-principles
 %%   basis=reading collated=snap-20261205-2
-定理・定義の環境の中身は、Lean のコードを翻訳したものである：Lean の宣言（定理の主張、定義の本体）を LLM（Claude）が読み、対応する形に、自然言語と数式で直した。人が、数学として自然な形に述べ直したものではなく、翻訳が正しいことを、人が一つずつ確かめたわけでもない。見出しの次の行に、対応する Lean の宣言の名前と、場所（リファクタリング中の写しの、\texttt{src} からの相対パス。上に書いた印の時点のもの）を、小さい字で書く。Lean のコードそのものは載せていない。数学の言い換えは、Lean の主張と docstring と証明の中の注釈から読んだもの。
+\textbf{この文書の原則}は、主不等式の証明の文書と同じである（\bref{2THU}）。要点だけ書く：定理・定義の環境の中身は、Lean の宣言を LLM（Claude）が読んで、自然言語と数式に翻訳したもので、翻訳が正しいことを、人が一つずつ確かめたわけではない。見出しの次の行に、対応する Lean の宣言の名前と場所（上に書いた印の時点のもの）を、小さい字で書く。人がどう考えるとよいかは「解釈」の環境に、Lean の事実の補足は「注意」の環境に書く。解釈は、私の理解と推測を含む。
 
-人がどう考えるとよいか（読み方、見立て、理由の説明、たとえ、「なぜ、こうなっているか」）は、定理・定義の環境には入れず、そのすぐ後の「解釈」の環境（題と番号の付いた、細い線の箱）に書く。解釈の中には、Lean に書かれていないことも書いてよく、私の理解と推測を含む。推測を含む所は、解釈の中で「見立て」「推測」と断る。Lean の事実の補足（宣言の場所、仮定の違い、版の違い、docstring の引用、使い手を \texttt{grep} した結果）は、「注意」の環境に書く。解釈と、「計算の筋」「証明の筋」と書いた所は、Lean の証明の各行とは照らし合わせていない。ただし、章「主不等式から、リーマン予想へ」の、補題~\ref{lem:rem}、系~\ref{cor:Rx}、命題~\ref{prop:int}、定理~\ref{thm:onesided}、定理~\ref{thm:criterion}、定理~\ref{thm:goal}、定理~\ref{thm:grh} の証明と、付録の多くの証明は、Lean の証明（照合の版）を読み、その段の順に合わせて書いた（それぞれの証明の頭に、そう断ってある）。
+\textbf{この文書で、Lean の証明まで読んだ所。}解釈と、「計算の筋」「証明の筋」と書いた所は、Lean の証明の各行とは照らし合わせていない。ただし、章「主不等式から、リーマン予想へ」の、補題~\ref{lem:rem}、系~\ref{cor:Rx}、命題~\ref{prop:int}、定理~\ref{thm:onesided}、定理~\ref{thm:criterion}、定理~\ref{thm:goal}、定理~\ref{thm:grh} の証明と、付録の多くの証明は、Lean の証明（照合の版）を読み、その段の順に合わせて書いた（それぞれの証明の頭に、そう断ってある）。
 %% END 26ZZ
 
 %% BLOCK id=H4R5 kind=prose role=summary topic=symbols
@@ -648,20 +648,20 @@ $m \ge \sqrt x$、$\log b\le2x^{\varepsilon}$、比 $\#\Phi_a/\#\Phi_b\le x^{\va
 \end{definition}
 %% END 5E1S
 
-%% BLOCK id=7YXE kind=interp role=main topic=quantities
+%% BLOCK id=7YXE kind=interp role=summary topic=quantities
 %%   lean=weightedPrimeSum uses=5E1S
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[$s_{\mathrm{fin}}$ と $\mathrm{rem}$ の読み方]\label{int:sfin}
-$s_{\mathrm{main}}$ は、$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau)$ の平均の主項（期待値）である。$s_{\mathrm{fin}}(y,\tau)$ は、主不等式の証明の中では、有限素点での割り切れ方の勘定から来る量で、無限素点での大きさと、積公式の中で比べられる（\bref{83T9}、\bref{LT88}、\bref{K4DN}）。$\mathrm{rem}$ は、$s_{\mathrm{fin}}(a,\tau)$ の、主項 $s_{\mathrm{main}}$ からのずれの合計で、主不等式は、それを上から抑える。この文書では、主不等式の証明は読んでいない。Lean の名前は、$s_{\mathrm{fin}}$ が \lean{weightedPrimeSum}（重み付きの素数の和。以前の名前 \texttt{primeSum} は、素数べきで添字づけていた頃のもの）。
+$s_{\mathrm{main}}$ は、$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\tau)$ の平均の主項（期待値）である。$s_{\mathrm{fin}}(y,\tau)$ は、主不等式の証明の中では、有限素点での割り切れ方の勘定から来る量で、無限素点での大きさと、積公式の中で比べられる（\bref{83T9}、\bref{LT88}、\bref{K4DN}）。$\mathrm{rem}$ は、$s_{\mathrm{fin}}(a,\tau)$ の、主項 $s_{\mathrm{main}}$ からのずれの合計で、主不等式は、それを上から抑える。記号の読み方（$s_\infty$、$s_{\mathrm{fin}}$、$\Omega$）は、\bref{48QN}。この文書では、主不等式の証明は読んでいない。Lean の名前は、$s_{\mathrm{fin}}$ が \lean{weightedPrimeSum}（重み付きの素数の和。以前の名前 \texttt{primeSum} は、素数べきで添字づけていた頃のもの）。
 \end{interpretation}
 %% END 7YXE
 
 %% BLOCK id=SAW8 kind=link topic=guide,statement
 %%   basis=reading collated=snap-20261205-1
-以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。主不等式に出てくる量は、次の五つである。
+以上の設定で、主不等式が述べられる。これが、以下の全部の出発点である。主不等式に出てくる量は、次の五つである（主不等式が何を言っているかの読み方と、証明の側の量の表は、\bref{1TU9}）。
 %% END SAW8
 
-%% BLOCK id=08YB kind=table role=main topic=statement
+%% BLOCK id=08YB kind=table role=summary topic=statement
 %%   lean=Data.a,Data.f,totalRemainder
 %%   basis=reading collated=snap-20261205-2
 \begin{center}
@@ -854,12 +854,12 @@ Lean では、これは独立した宣言ではなく、系~\ref{cor:Rx} の証�
 \end{proof}
 %% END 7BLG
 
-%% BLOCK id=F46J kind=interp role=main topic=rem-identity
+%% BLOCK id=F46J kind=interp role=summary topic=rem-identity
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[$\mathrm{rem}$ に剰余だけが残る理由]\label{int:rem-only}
 $s_{\mathrm{main}}$ は、$\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主項（$\log x$、$\log x_1$、$c_{d,1}$ の項）に、ちょうど等しくなるように、定義してある（段 6 と段 7）。だから、$\mathrm{rem}$ には、剰余だけが残る。二つの点 $x$、$x_1$ と、二つの法 $q_0$、$1$ が出てくるのは、重さが二つの値（$\Phi_b$ で $a/x$、ほかで $a/x_1$）を取り、$\Phi_b$ の補正を受けるのが、類 $1 \bmod q_0$ の $n$ だけだからである（段 1〜4）。
 
-\textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの、重み $\lambda_{d,q_0}$ の付いた素数べき」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。
+\textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの、重み $\lambda_{d,q_0}$ の付いた素数べき」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。等式そのもの（データによらない一般の形と、データへの当てはめ）は、\bref{6EAG} と \bref{YV01}。
 \end{interpretation}
 %% END F46J
 
@@ -928,7 +928,7 @@ Lean のコード（照合の版）で確かめたことを、次に並べる。
 \end{interpretation}
 %% END NMC4
 
-%% BLOCK id=GABB kind=interp role=main topic=four-numbers-effect,four-numbers-objects
+%% BLOCK id=GABB kind=interp role=main topic=four-numbers-effect
 %%   lean=CyclotomicTower.Parameters.sparsePlaces_ranks_spec uses=WP87,E9Q7,1MRB,595T,DGE1,CC54,CBW6
 %%   basis=reading collated=snap-20261205-1
 \begin{interpretation}[四つの数 $a$、$b$、$f$、$m$ は、主不等式より後で、どう効くか]\label{rem:four-numbers}

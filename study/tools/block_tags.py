@@ -275,7 +275,7 @@ def bref_text(b, same, title):
         return "節「" + b["sec_in"] + "」" if b["sec_in"] else "（" + b["id"] + "）"
     t = "「" + title + "」"
     if b["sec_top"]:
-        t += "の" + ("" if b["sec_top"].startswith("付録") else "章") + "「" + b["sec_top"] + "」"
+        t += "の" + ("" if b["sec_top"].startswith("付録") or b["sec_top"] == "この文書について" or "前置き" in b["sec_top"] else "章") + "「" + b["sec_top"] + "」"
     if b["title"] and name:
         t += "の" + name + "「" + b["title"] + "」"
     elif b["sec_in"] and b["sec_in"] != b["sec_top"]:
@@ -379,14 +379,21 @@ def main():
         for u in filter(None, b["uses"].split(",")):
             if u not in ids:
                 probs.append(f"{w}: uses={u} の行き先が無い")
-    seclabs = {x["id"] for p in a.tex for x in sections(p)}
+    # \bref の行き先は、渡した文書のほか、同じフォルダの、タグの付いた文書の全部から探す（一つの文書だけを検査する時のため）
+    sib = set(a.tex)
+    for p in a.tex:
+        d = os.path.dirname(os.path.abspath(p))
+        sib |= {os.path.join(d, f) for f in os.listdir(d) if f.endswith(".tex") and not f.endswith(".brefs.tex")
+                and os.path.abspath(os.path.join(d, f)) not in {os.path.abspath(q) for q in a.tex}
+                and "\n%% BLOCK " in open(os.path.join(d, f), encoding="utf-8").read()}
+    seclabs = {x["id"] for p in sib for x in sections(p)} | {b["id"] for p in sib - set(a.tex) for b in parse(p)[0]}
     for p, (b, lines) in per.items():
         for n, ln in enumerate(lines, 1):
             if ln.startswith("%"):
                 continue
             for m in BREF.finditer(ln):
                 if m.group(1) not in ids and m.group(1) not in seclabs:
-                    probs.append(f"{os.path.basename(p)}:{n}: \\bref{{{m.group(1)}}} の行き先が無い（渡した文書の中に、その id のブロックが無い）")
+                    probs.append(f"{os.path.basename(p)}:{n}: \\bref{{{m.group(1)}}} の行き先が無い（タグの付いた文書の中に、その id のブロックも見出しも無い）")
     vocab = None
     if os.path.exists(a.topics):
         vocab = {r[0] for r in csv.reader(open(a.topics, encoding="utf-8"), delimiter="\t") if r and not r[0].startswith("#")}
