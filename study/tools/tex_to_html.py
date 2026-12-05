@@ -279,6 +279,15 @@ class Conv:
         h = re.sub(r"<p>ZZCAPBZZ (.*?) ZZCAPEZZ</p>", r'<p class="caption">\1</p>', h, flags=re.S)
         for _ in range(3):
             h = re.sub(r"ZZTOK\d+ZZ", lambda m: self.tok[m.group(0)], h)
+        # 数式の中のラベル（目印の span）は、数式の前に出す。\notag は消す（番号は付けないので）
+        def mathfix(m):
+            body = m.group(2)
+            anchors = re.findall(r'<span class="anchor" id="[^"]*"></span>', body)
+            body = re.sub(r'<span class="anchor" id="[^"]*"></span>', "", body)
+            body = re.sub(r"\\(notag|nonumber)\b", "", body)
+            body = re.sub(r'<a [^>]*>(.*?)</a>', r"\1", body, flags=re.S)  # 数式の中のリンクは、文字だけにする
+            return "".join(anchors) + m.group(1) + body + m.group(3)
+        h = re.sub(r'(<span class="math display">\\\[)(.*?)(\\\]</span>)', mathfix, h, flags=re.S)
         # 環境の最初のラベルを、環境の id にする
         h = re.sub(r'(<div class="env [^>]*?)(>.*?)<span class="anchor" id="([^"]*)"></span>',
                    lambda m: (m.group(1) + f' id="{m.group(3)}"' + m.group(2)) if "</div>" not in m.group(2) else m.group(0), h, flags=re.S)
