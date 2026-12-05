@@ -33,7 +33,6 @@
 
 \newcommand{\interp}{\textbf{解釈}（推測を含む）：}
 \DeclareMathOperator{\ord}{ord}
-\newcommand{\Rp}{\mathbb{R}}
 
 % 定理環境：すうがくぶんか講座の共通の様式（sgkthm.sty。このフォルダに写しを置いた）。番号は文書全体の通し
 \usepackage{sgkthm}
@@ -135,7 +134,7 @@ $\operatorname{Re}s>1$ で
 \[
   \psi(x) \sim x \qquad (x \to \infty)
 \]
-と述べられる。誤差は $\psi(x) - x$。明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部の最大値 $\theta$ が誤差の大きさ $x^\theta$ を決め、
+と述べられる。誤差は $\psi(x) - x$。明示公式 $\psi(x) - x = -\sum_s x^s/s - \cdots$ により、零点の実部の最大値 $\theta$ が誤差の大きさ $x^\theta$ を決め、
 \[
   \text{リーマン予想} \iff \psi(x) - x = O(x^{1/2+\varepsilon}).
 \]
@@ -340,7 +339,7 @@ $s \ge 1$ に対し、$l_0(s)$ を $27s$ より大きい最小の $3$ のべき�
 \leanhead{\lean{primeSum}、\lean{mainPrimeSum}、\lean{totalRemainder}}{New/NumberTheory/PrimeSums/PrimeSums.lean:23、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:77、New/NumberTheory/PrimeSums/PrimeSumRemainder.lean:84}
 許容されるデータ $D$ に対し、$\Lambda_K(n) = \Lambda(n)(1-\chi_K(n))$（定義~\ref{def:lambda} の $\lambda_{d,1}$。法 $1$ なので類の条件は無い）、$a = xb$（定義~\ref{def:data}）、$c_{d,1}$ を定義~\ref{def:R} の定数 $c_{d,q}$ の $q = 1$ の場合（$c_{d,1} = \operatorname{Re}G_{d,1}(1)$）として
 \begin{align*}
-  s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\sigma) \bigr)_+ \qquad (y \in \Rp,\ \sigma \in \Phi),\\
+  s_{\mathrm{fin}}(y,\sigma) &= \sum_{1 \le n\le a} \Lambda_K(n)\,\bigl( y/n- w(-n\sigma) \bigr)_+ \qquad (y \in \mathbb{R},\ \sigma \in \Phi),\\
   s_{\mathrm{main}} &= a\Bigl( \log a - \frac1f\sum_{\tau\in\Phi} \log w(\tau) + c_{d,1} \Bigr),\\
   \mathrm{rem} &= \sum_{\tau\in\Phi_a} \bigl( s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}} \bigr)
 \end{align*}
@@ -530,7 +529,7 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
     \item \textbf{素数 $d$ の選び方}（補題~\ref{lem:choose-d}）：ひねった $L(s,\psi\chi_K)$ の零点を避けるように、$d$ を選ぶ。仮定が「すべての $d$ について」なのは、このためである。
   \end{enumerate}
   \item \textbf{片側の評価（定理~\ref{thm:onesided}）と片側の判定法（定理~\ref{thm:criterion}）を合わせて、定理~\ref{thm:grh} を出す。}
-  示したい零点 $\rho$（$\operatorname{Re}\rho > 1/2$）に対し、$1/2 < \beta < \operatorname{Re}\rho$ を取り、$\varepsilon = \beta - 1/2$ とする。すると定理~\ref{thm:onesided} の結論が、定理~\ref{thm:criterion} の仮定になる。結論は、$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$。
+  示したい零点 $s_0$（$\operatorname{Re}s_0 > 1/2$）に対し、$1/2 < \beta < \operatorname{Re}s_0$ を取り、$\varepsilon = \beta - 1/2$ とする。すると定理~\ref{thm:onesided} の結論が、定理~\ref{thm:criterion} の仮定になる。結論は、$\operatorname{Re}s>1/2$ で $L(s,\chi)\ne0$。
   \item \textbf{定理~\ref{thm:grh} から、リーマン予想（系~\ref{cor:rh}）へ。}
   関数等式により、$\operatorname{Re}s>1/2$ での非消滅から、零点が臨界線の上にあることが出る（系~\ref{cor:line}。ゼータの場合が系~\ref{cor:zeta}）。これを定理~\ref{thm:grh} と合わせたものが系~\ref{cor:rh} である。
 \end{enumerate}
@@ -552,20 +551,69 @@ $\mathrm{rem}$ & ずれ。$\tau \in \Phi_a$ にわたる $s_{\mathrm{fin}}(a,\ta
 \]
 \end{lemma}
 
-\begin{proof}[計算の筋]
-（定義からの私の計算。補題の主張と合うことは確かめたが、Lean の証明の各行とは照らし合わせていない。）$\tau \in \Phi_a$、$1 \le n\le a$ とする。$a = xb$ なので
+\begin{proof}[計算]
+（書き手が、Lean の証明（印の版）を読み、その段の順に合わせて書いた。段ごとに、対応する Lean の補題を添える。場所は、どれも \src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}。）
+
+\textbf{出発点：定義。}定義~\ref{def:rem} より
+\begin{align}
+  \mathrm{rem} &= \sum_{\tau\in\Phi_a}\bigl(s_{\mathrm{fin}}(a,\tau) - s_{\mathrm{main}}\bigr)
+   = \sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau) \;-\; \#\Phi_a\,s_{\mathrm{main}}, \label{eq:rem-start}\\
+  s_{\mathrm{fin}}(a,\tau) &= \sum_{1\le n\le a}\Lambda_K(n)\,\bigl(a/n - w(-n\tau)\bigr)_+ ,\qquad
+  s_{\mathrm{main}} = a\Bigl(\log a - \frac1f\sum_{\sigma\in\Phi}\log w(\sigma) + c_{d,1}\Bigr). \notag
+\end{align}
+右辺の二つの項を、別々に計算して、引く。
+
+\textbf{段 1：重さ $w$ の値を入れる。}重さは、$\Phi_b$ の上で $b = a/x$、ほかで $a/x_1$ である（定義~\ref{def:data}。$a = xb$）。だから、どの素点 $\sigma$ でも
 \[
-  \bigl(a/n- w(-n\tau)\bigr)_+ =
-  \begin{cases} b\,(x/n- 1)_+ = a\,(1/n- 1/x)_+ & (-n\tau \in \Phi_b),\\
-  (a/x_1)(x_1/n- 1)_+ = a\,(1/n- 1/x_1)_+ & (\text{それ以外}).\end{cases}
+  \bigl(a/n - w(\sigma)\bigr)_+ = \bigl(a/n - a/x_1\bigr)_+ + \mathbf{1}_{\sigma\in\Phi_b}\Bigl(\bigl(a/n - a/x\bigr)_+ - \bigl(a/n - a/x_1\bigr)_+\Bigr).
 \]
-$\tau \equiv 1$、$\Phi_b$ の元は $\equiv -1 \pmod{q_0}$ だから、$-n\tau \in \Phi_b$ となりうるのは $n\equiv 1 \pmod{q_0}$ のときだけ。そのとき $\tau$ が $\Phi_a$ を動くと $-n\tau$ は $\equiv -1$ の類の全体を一度ずつ動くので、ちょうど $\#\Phi_b$ 個の $\tau$ で $-n\tau \in \Phi_b$。（$n$ が $q_1$ と素でない場合、$n$ は $q_0$ の素因数のべきで、それらは $K$ で分解するので $\Lambda_K(n) = 0$。）よって $S_{d,q}(X) = \sum_{n\le X}\lambda_{d,q}(n)(1/n- 1/X)$ とおくと
+つまり、どの素点も、まず、重さ $a/x_1$ として数え、$\Phi_b$ の素点だけ、重さ $a/x$ への補正を足す。
+
+\textbf{段 2：$\tau$ について足す。}$n$ を止めて、段 1 を $\sigma = -n\tau$ に使い、$\tau\in\Phi_a$ について足す：
 \[
-  \sum_{\tau\in\Phi_a} s_{\mathrm{fin}}(a,\tau) = a\Bigl( \#\Phi_b\bigl(S_{q_0}(x) - S_{q_0}(x_1)\bigr) + \#\Phi_a\,S_1(x_1) \Bigr).
+  \sum_{\tau\in\Phi_a}\bigl(a/n - w(-n\tau)\bigr)_+ = \#\Phi_a\,\bigl(a/n - a/x_1\bigr)_+ + \#\{\tau\in\Phi_a : -n\tau\in\Phi_b\}\cdot\Bigl(\bigl(a/n - a/x\bigr)_+ - \bigl(a/n - a/x_1\bigr)_+\Bigr).
 \]
-一方 \lean{card_aPlaces_mul_mainPrimeSum}（\src{New/NumberTheory/PrimeSums/PrimeSumRemainder.lean}）によれば
-$\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\log x - \log x_1)/\varphi(q_0)\bigr)$。引き算して $R_{d,q} = S_{d,q} - \log X/\varphi(q) - c_{d,q}$ を使うと主張が出る。
+
+\textbf{段 3：個数を数える}（\lean{card_filter_mem_bPlaces}）。
+\[
+  \#\{\tau\in\Phi_a : -n\tau\in\Phi_b\} = \begin{cases}\#\Phi_b & (n\equiv1 \pmod{q_0}),\\ 0 & (\text{それ以外}).\end{cases}
+\]
+理由：$\Phi_a$ は、類 $1 \bmod q_0$ の素点の全体、$\Phi_b$ は、類 $-1$ の素点の一部である。$\tau\in\Phi_a$ なら、$-n\tau$ の類は $-n$。これが $-1$ になるのは、$n\equiv1$ のときだけである。そのとき、$\tau\mapsto -n\tau$ は、類 $1$ から類 $-1$ への全単射なので、$\Phi_b$ の元ごとに、ちょうど一つの $\tau\in\Phi_a$ が対応する。
+
+\textbf{段 4：$\Lambda_K(n)$ を掛ける}（\lean{sum_aPlaces_lambdaKResidueClass_mul_posPart}）。$\Lambda_K = \lambda_{d,1}$ で、$\Lambda_K(n)\cdot\mathbf{1}_{n\equiv1\ (q_0)} = \lambda_{d,q_0}(n)$（定義~\ref{def:lambda}。\lean{lambdaKResidueClass_eq_ite}）。段 2、段 3 と合わせて
+\[
+  \sum_{\tau\in\Phi_a}\Lambda_K(n)\bigl(a/n - w(-n\tau)\bigr)_+ = \#\Phi_a\,\lambda_{d,1}(n)\bigl(a/n - a/x_1\bigr)_+ + \#\Phi_b\Bigl(\lambda_{d,q_0}(n)\bigl(a/n - a/x\bigr)_+ - \lambda_{d,q_0}(n)\bigl(a/n - a/x_1\bigr)_+\Bigr).
+\]
+類 $1 \bmod q_0$ の $n$ だけが、$\Phi_b$ の補正を受ける。法 $q_0$ の剰余が出てくるのは、ここである。
+
+\textbf{段 5：$n$ について足す}（\lean{sum_lambdaKResidueClass_mul_posPart}、\lean{sum_aPlaces_primeSum}）。$0 < z \le a$ のとき
+\[
+  \sum_{1\le n\le a}\lambda_{d,q}(n)\bigl(a/n - a/z\bigr)_+ = a\sum_{n\le z}\lambda_{d,q}(n)\Bigl(\frac1n - \frac1z\Bigr) = a\Bigl(R_{d,q}(z) + \frac{\log z}{\varphi(q)} + c_{d,q}\Bigr).
+\]
+一つめの等号は、$(a/n - a/z)_+$ が、$n\le z$ で $a(1/n - 1/z)$、$n > z$ で $0$ だから。二つめは、剰余の定義（定義~\ref{def:R}）そのもの。これを、段 4 の三つの項に、$(q, z) = (1, x_1)$、$(q_0, x)$、$(q_0, x_1)$ として使う（$\varphi(1) = 1$。$c_{d,q_0}$ は、二つめと三つめの間で消える）：
+\begin{align}
+  \sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)
+  &= a\,\#\Phi_a\bigl(R_{d,1}(x_1) + \log x_1 + c_{d,1}\bigr) + a\,\#\Phi_b\Bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1) + \frac{\log x - \log x_1}{\varphi(q_0)}\Bigr) \notag\\
+  &= a\Bigl(\#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1)\Bigr) + a\Bigl(\#\Phi_a\bigl(\log x_1 + c_{d,1}\bigr) + \#\Phi_b\,\frac{\log x - \log x_1}{\varphi(q_0)}\Bigr). \label{eq:rem-sfin}
+\end{align}
+二行めは、剰余の部分と、主項の部分に、並べ直しただけである。
+
+\textbf{段 6：$s_{\mathrm{main}}$ を計算する}（\lean{sum_log_weight}、\lean{card_aPlaces_mul_mainPrimeSum}）。重さの値（段 1 と同じ）から
+\[
+  \sum_{\sigma\in\Phi}\log w(\sigma) = (f - \#\Phi_b)\log\frac{a}{x_1} + \#\Phi_b\log\frac{a}{x} = f\,(\log a - \log x_1) - \#\Phi_b\,(\log x - \log x_1).
+\]
+これを $s_{\mathrm{main}}$ の定義に入れ、$f = \#\Phi_a\,\varphi(q_0)$（\lean{f_eq_card_aPlaces_mul}）を使うと
+\begin{equation}
+  \#\Phi_a\,s_{\mathrm{main}} = a\,\#\Phi_a\Bigl(\log x_1 + \frac{\#\Phi_b}{f}(\log x - \log x_1) + c_{d,1}\Bigr) = a\Bigl(\#\Phi_a\bigl(\log x_1 + c_{d,1}\bigr) + \#\Phi_b\,\frac{\log x - \log x_1}{\varphi(q_0)}\Bigr). \label{eq:rem-smain}
+\end{equation}
+
+\textbf{段 7：引く}（\lean{totalRemainder_eq}）。式~\eqref{eq:rem-smain} は、式~\eqref{eq:rem-sfin} の主項の部分と、ちょうど同じである。式~\eqref{eq:rem-start} に入れると、主項が消えて
+\[
+  \mathrm{rem} = a\Bigl(\#\Phi_b\bigl(R_{d,q_0}(x) - R_{d,q_0}(x_1)\bigr) + \#\Phi_a\,R_{d,1}(x_1)\Bigr). \qedhere
+\]
 \end{proof}
+
+\interp $s_{\mathrm{main}}$ は、$\sum_{\tau\in\Phi_a}s_{\mathrm{fin}}(a,\tau)$ の主項（$\log x$、$\log x_1$、$c_{d,1}$ の項）に、ちょうど等しくなるように、定義してある（段 6 と段 7）。だから、$\mathrm{rem}$ には、剰余だけが残る。二つの点 $x$、$x_1$ と、二つの法 $q_0$、$1$ が出てくるのは、重さが二つの値（$\Phi_b$ で $a/x$、ほかで $a/x_1$）を取り、$\Phi_b$ の補正を受けるのが、類 $1 \bmod q_0$ の $n$ だけだからである（段 1〜4）。
 
 \begin{remark}
 \textbf{$b$ の素点の重さ $b$ が、「法 $q_0$ で $1$ の類の、$x$ までの非分裂の素数」を選び出す仕掛け}になっている。それ以外の重さ $a/x_1$ は、$x_1$ までの全体の和を与える。
@@ -579,8 +627,32 @@ $\#\Phi_a\, s_{\mathrm{main}} = a\bigl(\#\Phi_a(\log x_1 + c_{d,1}) + \#\Phi_b(\
 \]
 \end{corollary}
 \begin{proof}
-補題~\ref{lem:rem} より $R_{d,q_0}(x) = \mathrm{rem}/(a\#\Phi_b) + R_{d,q_0}(x_1) - (\#\Phi_a/\#\Phi_b)R_{d,1}(x_1)$。定理~\ref{thm:star} より $\mathrm{rem} \le fa(\log b)^5/m$。$f = \varphi(q_0)\#\Phi_a$ と $\#\Phi_a \le \#\Phi_b\log b$ を入れる。
+（Lean の証明の、\texttt{calc} の四つの段の順に書く。書き手が、Lean の証明（印の版）を読んだ。）主不等式は、$\mathrm{rem}$ についての不等式で、欲しいのは、$R_{d,q_0}(x)$ についての不等式である。そこで、補題~\ref{lem:rem} を、$R_{d,q_0}(x)$ について解き、主不等式を入れる。
+
+\textbf{段 1：$R_{d,q_0}(x)$ について解く。}補題~\ref{lem:rem} の等式 $\mathrm{rem} = a\bigl(\#\Phi_b(R_{d,q_0}(x) - R_{d,q_0}(x_1)) + \#\Phi_a R_{d,1}(x_1)\bigr)$ を、$a\,\#\Phi_b$ で割って、移項する：
+\[
+  R_{d,q_0}(x) = \frac{\mathrm{rem}}{a\,\#\Phi_b} + R_{d,q_0}(x_1) - \frac{\#\Phi_a}{\#\Phi_b}\,R_{d,1}(x_1).
+\]
+右辺の第一項が、主不等式で抑える項。残りの二つは、遠い点 $x_1$ での剰余である。
+
+\textbf{段 2：主不等式を入れ、遠い点の項を、絶対値で抑える。}主不等式（定理~\ref{thm:star}）$m\cdot\mathrm{rem} \le f\,a\,(\log b)^5$ から $\mathrm{rem} \le f\,a\,(\log b)^5/m$。また $R_{d,q_0}(x_1) \le |R_{d,q_0}(x_1)|$、$-R_{d,1}(x_1) \le |R_{d,1}(x_1)|$。だから
+\[
+  R_{d,q_0}(x) \le \frac{f\,a\,(\log b)^5}{m\cdot a\,\#\Phi_b} + |R_{d,q_0}(x_1)| + \frac{\#\Phi_a}{\#\Phi_b}\,|R_{d,1}(x_1)| .
+\]
+
+\textbf{段 3：$f$ を、素点の個数で書く。}$f = \varphi(q_0)\,\#\Phi_a$（\lean{f_eq_card_aPlaces_mul}。無限素点の全体 $\Phi$ は、$\varphi(q_0)$ 個の類に、同じ個数ずつ分かれ、$\Phi_a$ は、その一つの類である）。第一項の $a$ が約されて
+\[
+  \frac{f\,a\,(\log b)^5}{m\cdot a\,\#\Phi_b} = \frac{\varphi(q_0)}{m}\cdot\frac{\#\Phi_a}{\#\Phi_b}\cdot(\log b)^5 .
+\]
+ここで、$a$ が消え、$f$ は、比 $\#\Phi_a/\#\Phi_b$ と $\varphi(q_0)$ になった。
+
+\textbf{段 4：比 $\#\Phi_a/\#\Phi_b$ を抑える。}データの条件 $\#\Phi_a \le \#\Phi_b\cdot\log b$（定義~\ref{def:data}。$\Phi_b$ は、疎すぎない）から $\#\Phi_a/\#\Phi_b \le \log b$。これを、第一項と第三項に使うと
+\[
+  R_{d,q_0}(x) \le \frac{\varphi(q_0)(\log b)^6}{m} + |R_{d,q_0}(x_1)| + \log b\cdot|R_{d,1}(x_1)| . \qedhere
+\]
 \end{proof}
+
+\interp 丸めているのは、段 2（遠い点の項を、絶対値にする）と、段 4（比を $\log b$ にする）の二か所である。段 1 と段 3 は、等式である。書き直しの予定（「書き直しの議論」の章）では、この二つの丸めを、やめる：段 1 の括弧 $R_{d,q_0}(x_1) - \tfrac{\#\Phi_a}{\#\Phi_b}R_{d,1}(x_1)$ を、そのまま残し、比も $c = \#\Phi_a/\#\Phi_b$ のまま書く。
 
 \subsection{段階 2：整数 $x$ での評価}
 
@@ -614,7 +686,7 @@ $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、ス�
 
 \begin{lemma}[重みのディリクレ級数]\label{lem:lseries}
 \leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:261}
-$d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 1$ で
+$d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする（定義~\ref{def:R} と同じ $d$、$q$）。$\lambda_{d,q}$ は定義~\ref{def:lambda} の重み、$\chi_K=(\cdot/d)$ はルジャンドル記号、$\psi$ は法 $q$ のディリクレ指標の全体を動き、$E_\psi$、$E_{\psi\chi_K}$ は $\psi$、$\psi\chi_K$ の整関数にした $L$ 関数とする。$\operatorname{Re}s > 1$ の $s\in\mathbb{C}$ で
 \[
   \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
   \qquad
@@ -633,7 +705,7 @@ $\sum_n \psi(n)\Lambda(n)n^{-s} = -L'/L(s,\psi)$ なので
 
 \begin{lemma}[剰余のラプラス変換]\label{lem:laplace}
 \leanhead{\lean{integral_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:292}
-$d \ne 2$ を素数、$q$ を $d$ と素とする。$\operatorname{Re}s > 2$ で
+$d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする。$R_{d,q}$ は定義~\ref{def:R} の剰余、$G_{d,q}$ は補題~\ref{lem:lseries} の関数とする。$\operatorname{Re}s > 2$ の $s\in\mathbb{C}$ で
 \[
   \int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).
 \]
@@ -706,65 +778,144 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 
 \src{New/Criterion.lean} に在る。
 
+\subsubsection{一般の道具：極の型と、ランダウの補題}
+
 \begin{definition}[極の型]\label{def:polar}
 \leanhead{\lean{IsPolar}}{NumberTheory/ClassField/Analytic/EntireLFunction.lean:78}
-関数 $E : \Rp \to \Rp$ と $r : \mathbb{C} \to \mathbb{C}$ について、次が成り立つとき $E$ は\textbf{留数 $r$ の極の型}（\lean{IsPolar E r}）であるという：$E$ は可測で、定数 $C$ と $\mathbb{C}$ 上の有理型関数 $\Phi$ があって、
-(a) $v \ge 0$ で $|E(v)| \le Ce^v$、
-(b) $\operatorname{Re}s > 2$ で $\Phi(s) = \int_0^\infty E(v)\,e^{(1-s)v}\,dv$、
-(c) $\operatorname{Re}\rho > 0$ のどの $\rho$ でも $(z-\rho)\Phi(z) \to r(\rho)$（$z \to \rho$、$z \ne \rho$）。
-つまり変換は $\operatorname{Re}s>0$ で高々一位の極を持ち、$\rho$ での留数が $r(\rho)$（極で無ければ $0$）。
+関数 $E : \mathbb{R} \to \mathbb{R}$ と $r : \mathbb{C} \to \mathbb{C}$ について、次の二つが成り立つとき $E$ は\textbf{留数 $r$ の極の型}（\lean{IsPolar E r}）であるという。
+\begin{itemize}[nosep]
+  \item （可測）$E$ は可測。
+  \item 実数 $C$ と関数 $\Phi : \mathbb{C} \to \mathbb{C}$ があって、次の (0)、(a)〜(c) が成り立つ。
+  \begin{enumerate}[nosep,label=(\alph*)]
+    \item[(0)] （有理型）$\Phi$ は $\mathbb{C}$ の全体で有理型。
+    \item （増え方）$v \ge 0$ で $|E(v)| \le Ce^v$。
+    \item （右の半平面での変換）$\operatorname{Re}s > 2$ で $\Phi(s) = \int_0^\infty E(v)\,e^{(1-s)v}\,dv$。
+    \item （留数）$\operatorname{Re}s_0 > 0$ のどの $s_0$ でも $(z-s_0)\Phi(z) \to r(s_0)$（$z \to s_0$、$z \ne s_0$）。
+  \end{enumerate}
+\end{itemize}
 \end{definition}
 
-以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
+\interp $E$ が留数 $r$ の極の型である、とは、次の三つを言う。
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item $E$ は可測な実関数で、指数関数の定数倍で抑えられる：$|E(v)|\le Ce^{v}$（$v\ge0$）。
+  \item $E$ のラプラス変換 $\int_0^\infty E(v)\,e^{(1-s)v}\,dv$ が、複素平面の全体の有理型関数 $\Phi$ に、解析接続される。
+  \item 右半平面 $\operatorname{Re}s>0$ では、$\Phi$ の極は高々一位で、その留数が $r$ で与えられる（点 $s_0$ での留数が $r(s_0)$。極でない点では $r(s_0)=0$）。
+\end{enumerate}
+(b) の $\operatorname{Re}s>2$ は、(a) の増え方から積分が収束する範囲である：$|E(v)\,e^{(1-s)v}|\le Ce^{(2-\operatorname{Re}s)v}$（\lean{integrableOn_laplace_of_abs_le}）。「$2$」は (a) が粗いための数で、右の方のどこかで積分と一致していれば、一致の定理で $\Phi$ は一通りに決まる（極の点での値を除いて。Mathlib の有理型は、極の点の値を決めない）。有理型であることは全平面で要求するが、極の様子（一位、留数が $r$）を言うのは右半平面だけである。判定法（定理~\ref{thm:criterion}）が使うのは $\operatorname{Re}s_0>\beta>1/2$ の点なので、これで足りる。
+
+\begin{remark}[ラプラス変換と、メリン変換]
+極の型の定義の変換は、$v$ の関数 $E$ のラプラス変換 $\int_0^\infty E(v)\,e^{(1-s)v}\,dv$ である。この文書で使うのは $E(v)=R_{d,q}(e^{v})$（剰余 $R_{d,q}$（定義~\ref{def:R}）を、対数の目盛り $v=\log y$ で見たもの）。$y=e^{v}$（$dv=dy/y$。$v\in(0,\infty)$ と $y\in(1,\infty)$ が対応する）と置くと、$R=R_{d,q}$ について
+\[
+  \int_0^\infty R(e^{v})\,e^{(1-s)v}\,dv=\int_1^\infty R(y)\,y^{1-s}\,\frac{dy}{y}=\int_1^\infty R(y)\,y^{-s}\,dy .
+\]
+つまり、$E$ のラプラス変換は、$R$ のメリン変換（$y^{-s}$ を掛けて積分したもの）である。指数が $1-s$ なのは、$dy/y$ の分。増え方の条件 (a) $|E(v)|\le Ce^{v}$ は、$y$ の言葉では $|R(y)|\le Cy$ で、収束の範囲 $\operatorname{Re}s>2$ は $\int_1^\infty y\cdot y^{-\operatorname{Re}s}\,dy<\infty$ の範囲である。前半の補題~\ref{lem:laplace} の左辺は、左の $v$ の積分の形で書いてある。Lean の注釈（\lean{IsPolar} の docstring）にも、「$E(v)=R(e^v)$ のとき、変換は $\int_1^\infty R(y)\,y^{-s}\,dy$」と在る。
+\end{remark}
+
+\begin{lemma}[Landau]\label{lem:landau}
+\leanhead{\lean{IsPolar.landau}}{Lib/Analytic/Landau.lean:222}
+次を仮定する（$E$ は極の型の一般の関数で、剰余に限らない）。
+\begin{itemize}[nosep]
+  \item $E:\mathbb{R}\to\mathbb{R}$ は、留数 $r:\mathbb{C}\to\mathbb{C}$ の極の型（定義~\ref{def:polar}）。
+  \item $\beta > 0$ は実数。
+  \item 実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$。
+  \item 十分大きい実数 $v$ で $E(v) \le e^{(\beta-1)v}$。
+\end{itemize}
+このとき $\operatorname{Re}s_0 > \beta$ のどの $s_0\in\mathbb{C}$ でも $r(s_0) = 0$。
+\end{lemma}
+証明の注釈によれば：$K/(s-\beta) - \Phi(s)$（$K$ は実の定数で、体 $K$ とは別。$\Phi$ は定義~\ref{def:polar} の延長）が測度のラプラス変換 $F$ を延ばす。$a$ を $\beta$ と $F$ の収束座標の大きい方とすると、$\operatorname{Re}s>a$ に極は無い。$\beta < a$ なら、$a$ での留数の符号のために $F$ が $a$ の左でも収束し、矛盾。
+
+\interp 実軸の上で留数が負でなく、$E$ が上から $e^{(\beta-1)v}$ で抑えられるなら、変換 $\Phi$ は $\operatorname{Re}s>\beta$ に極を持たない（そこでの留数が $0$）。古典的なランダウの補題は、非負の係数のディリクレ級数（非負の測度のラプラス変換）が、収束の横座標の実の点に特異点を持つ、というもので、上の証明の筋は、これを $e^{(\beta-1)v}-E(v)\ge0$ の側に当てている：実軸の上に符号の悪い極が無ければ、収束の横座標は $\beta$ まで下がり、その右に極は残らない。Lean の注釈は、文献として Montgomery–Vaughan（Multiplicative Number Theory I、2007）の Lemma 15.1 と Widder（The Laplace Transform、1941、II Thm 5b）を挙げる。
 
 \subsubsection{剰余のラプラス変換と $L$ 関数の零点}
 
-定理~\ref{thm:criterion} の要は、剰余 $R_{d,q}$ のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
+以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
+
+定理~\ref{thm:criterion} の要は、剰余 $R_{d,q}$（定義~\ref{def:R}）のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
+
+次の補題の $G_{d,q}$ は、定義~\ref{def:G} で導入した、重みのディリクレ級数から主項の極を引いたもの
+\[
+  G_{d,q}(s) = \sum_{n\ge1}\frac{\lambda_{d,q}(n)}{n^{s}} - \frac{s}{\varphi(q)(s-1)} \qquad (\operatorname{Re}s>1)
+\]
+を、全平面に延ばしたものである（$\lambda_{d,q}$ は定義~\ref{def:lambda} の重み）。補題~\ref{lem:lseries} により、$L$ 関数の対数微分の和で書ける：
+\[
+  G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl( \sum_{\psi \bmod q}\Bigl(\frac{E_{\psi\chi_K}'}{E_{\psi\chi_K}}(s) - \frac{E_\psi'}{E_\psi}(s)\Bigr) - 1 \Bigr).
+\]
+Lean の \lean{logDerivMean} は、この右辺で定義してある（定義~\ref{def:R} の後）。
 
 \begin{lemma}[$G_{d,q}$ の留数]\label{lem:Gres}
 \leanhead{\lean{tendsto_sub_mul_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:359}
-どの $\rho$ でも $G_{d,q}$ は高々一位の極を持ち、留数は $\frac{1}{\varphi(q)}\sum_\psi\bigl(\ord_\rho E_{\psi\chi_K} - \ord_\rho E_\psi\bigr)$。
+$d$ を素数、$q$ を正の整数とする（定義~\ref{def:R} と同じ $d$、$q$。$K=\mathbb{Q}(\sqrt{-d})$、$\chi_K=(\cdot/d)$ はルジャンドル記号）。$s_0\in\mathbb{C}$ を任意の点とする。$\psi$ は法 $q$ のディリクレ指標の全体を動き、$E_\psi$ は整関数にした $L(s,\psi)$（定義~\ref{def:polar} の後の説明）、$E_{\psi\chi_K}$ は $\psi$ を $\chi_K$ でひねった指標（\lean{quadTwist ψ d}）の、整関数にした $L$ 関数、$\ord_{s_0}E$ は $E$ の点 $s_0$ での零点の位数（零点でなければ $0$）とする。このとき、$z\to s_0$（$z\ne s_0$）で
+\[
+  (z-s_0)\,G_{d,q}(z) \to \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\bigl(\ord_{s_0} E_{\psi\chi_K} - \ord_{s_0} E_\psi\bigr).
+\]
 \end{lemma}
-対数微分 $E'/E$ の $\rho$ での留数は零点の位数 $\ord_\rho E$ だから。
+\interp $G_{d,q}$ は、どの点 $s_0$ でも高々一位の極を持ち、留数は右辺である。
 
-\begin{lemma}[素数 $d$ の選び方]\label{lem:choose-d}
-\leanhead{\lean{exists_entireL_quadTwist_ne_zero}}{Lib/Analytic/QuadraticTwist.lean:795}
-$\beta > 1/2$、$H \in \Rp$、$a \in (\mathbb{Z}/N)^\times$ とし、類 $a$ のどの素数も $\equiv 7 \pmod 8$ で $N$ と素とする。このとき類 $a$ の素数 $d$ で、法 $N$ のどの指標 $\xi$ についても $L(s,\xi\cdot(\cdot/d))$ が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le H$ で消えないものが在る。
-\end{lemma}
-docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
+計算は次のとおり。恒等的に $0$ でない整関数 $E$ が $s_0$ で $k=\ord_{s_0}E$ 位の零点を持つとき、$E(s)=(s-s_0)^k h(s)$、$h(s_0)\ne0$ と書けて
+\[
+  \frac{E'}{E}(s) = \frac{k}{s-s_0} + \frac{h'}{h}(s)
+\]
+で、$h'/h$ は $s_0$ の近くで正則。だから $(z-s_0)\,\frac{E'}{E}(z)\to\ord_{s_0}E$（$E(s_0)\ne0$ なら $k=0$ で、極限は $0$）。上の $G_{d,q}$ の式に、項ごとに当てると
+\[
+  (z-s_0)\,G_{d,q}(z) = \frac{1}{\varphi(q)}\Bigl( \sum_{\psi \bmod q}\Bigl((z-s_0)\frac{E_{\psi\chi_K}'}{E_{\psi\chi_K}}(z) - (z-s_0)\frac{E_\psi'}{E_\psi}(z)\Bigr) - (z-s_0) \Bigr)
+  \to \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\bigl(\ord_{s_0} E_{\psi\chi_K} - \ord_{s_0} E_\psi\bigr).
+\]
+符号（ひねった方が $+$、もとの方が $-$）は、$\lambda_{d,q}(n)=\Lambda(n)\bigl(1-\chi_K(n)\bigr)$（$n\equiv1\bmod q$）から来る：指標の直交性で、$\Lambda(n)$ の項は $-\frac{L'}{L}(s,\psi)$ を、$-\chi_K(n)\Lambda(n)$ の項は $+\frac{L'}{L}(s,\psi\chi_K)$ を与える（補題~\ref{lem:lseries} の証明の筋）。$s_0=1$ でも同じ式で済むのは、主指標 $\psi=1$ では $E_1(s)=(s-1)L(s,1)$ で、
+\[
+  -\frac{L'}{L}(s,1) = -\frac{E_1'}{E_1}(s) + \frac{1}{s-1}
+\]
+だからである。この $\frac{1}{s-1}$ は、引いた主項 $\frac{s}{\varphi(q)(s-1)} = \frac{1}{\varphi(q)}\bigl(1+\frac{1}{s-1}\bigr)$ に吸収され、定数 $-\frac{1}{\varphi(q)}$ が残る（$G_{d,q}$ の式の $-1$）。$E_1$ は $s=1$ で $0$ でない（$L(s,1)$ の極の留数）ので、$\ord_1E_1=0$。
 
 \begin{lemma}[留数]\label{lem:polar}
 \leanhead{\lean{isPolar_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:433}
-$d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素とする。$v \mapsto R_{d,q}(e^v)$ は留数
+$d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素な正の整数とする。$R_{d,q}$ は定義~\ref{def:R} の剰余、$\psi$ は法 $q$ のディリクレ指標の全体を動き、$E_\psi$、$E_{\psi\chi_K}$ と $\ord_s$ は補題~\ref{lem:Gres} と同じとする。$v \mapsto R_{d,q}(e^v)$ は留数
 \[
-  r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\Bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \Bigr)
+  r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\Bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \Bigr) \qquad (s\in\mathbb{C})
 \]
-の極の型である。
+の極の型（定義~\ref{def:polar}）である（$s=0,1$ では分母が $0$ で、Lean の割り算の約束で値は $0$）。
 \end{lemma}
 \begin{proof}[証明の筋]
-補題~\ref{lem:laplace} の右辺の、$\rho \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $\rho(\rho-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$ の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
+補題~\ref{lem:laplace} の右辺の、$s \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $s(s-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$（$=\operatorname{Re}G_{d,q}(1)$。定義~\ref{def:R}）の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
 \end{proof}
 
 \begin{remark}[剰余と $L$ 関数が結びつく所]
 剰余 $R_{d,q}$ のラプラス変換の\textbf{極は $L$ 関数の零点}で、\textbf{留数は}「$L(s,\psi)$ の零点の位数」から「ひねった $L(s,\psi\chi_K)$ の零点の位数」を引いたもの（を $\varphi(q)s(1-s)$ で割ったもの）。実軸の $0<x<1$ では $x(1-x)>0$ なので、$L(s,\psi)$ の零点は\textbf{正}の、ひねった $L$ の零点は\textbf{負}の留数を与える。
 \end{remark}
 
-\begin{lemma}[Landau]\label{lem:landau}
-\leanhead{\lean{IsPolar.landau}}{Lib/Analytic/Landau.lean:222}
-$E$ が留数 $r$ の極の型で、$\beta > 0$、実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$、十分大きい $v$ で $E(v) \le e^{(\beta-1)v}$ とする。このとき $\operatorname{Re}\rho > \beta$ なら $r(\rho) = 0$。
+\begin{lemma}[素数 $d$ の選び方]\label{lem:choose-d}
+\leanhead{\lean{exists_entireL_quadTwist_ne_zero}}{Lib/Analytic/QuadraticTwist.lean:795}
+次を仮定する（$N$、$\beta$、$H$、$a$ は、この補題で任意に取るもの）。
+\begin{itemize}[nosep]
+  \item $N$ は正の整数。
+  \item $\beta > 1/2$ は実数。
+  \item $H \in \mathbb{R}$。
+  \item $a \in (\mathbb{Z}/N)^\times$。
+  \item 類 $a$ のどの素数も $\equiv 7 \pmod 8$ で $N$ と素。
+\end{itemize}
+このとき類 $a$ の素数 $d$ で、法 $N$ のどの指標 $\xi$ についても $L(s,\xi\cdot(\cdot/d))$ が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le H$ の $s\in\mathbb{C}$ で消えないものが在る。ここで $(\cdot/d)$ はルジャンドル記号（$K=\mathbb{Q}(\sqrt{-d})$ の $\chi_K$）で、$\xi\cdot(\cdot/d)$ は $\xi$ をそれでひねった指標（\lean{quadTwist ξ d}）。
 \end{lemma}
-証明の注釈によれば：$K/(s-\beta) - \Phi(s)$ が測度のラプラス変換 $F$ を延ばす。$a$ を $\beta$ と $F$ の収束座標の大きい方とすると、$\operatorname{Re}s>a$ に極は無い。$\beta < a$ なら、$a$ での留数の符号のために $F$ が $a$ の左でも収束し、矛盾。
+docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
+
+\subsubsection{片側の判定法}
 
 \begin{theorem}[片側の判定法]\label{thm:criterion}
 \leanhead{\lean{LFunction_ne_zero_of_primeRemainder_le}}{New/Criterion.lean:37}
-$q_0$ を $8$ の正の倍数、$d_0 \equiv 7 \pmod 8$ を $q_0$ と素な整数、$\beta > 1/2$ とする。$d \equiv d_0 \pmod{q_0}$ の\textbf{どの}素数 $d$ についても、十分大きい $x$ で $R_{d,q_0}(x) \le x^{\beta-1}$と仮定する。このとき、法 $q_0$ のどの指標 $\psi$ と、$\rho \ne 1$、$\operatorname{Re}\rho > \beta$ のどの $\rho$ についても $L(\rho,\psi) \ne 0$。
+次を仮定する。
+\begin{itemize}[nosep]
+  \item $q_0$ は $8$ の正の倍数。
+  \item $d_0 \equiv 7 \pmod 8$ は $q_0$ と素な整数。
+  \item $\beta > 1/2$ は実数。
+  \item $d \equiv d_0 \pmod{q_0}$ の\textbf{どの}素数 $d$ についても、十分大きい実数 $x$ で $R_{d,q_0}(x) \le x^{\beta-1}$（$R_{d,q_0}$ は定義~\ref{def:R} の剰余の $q=q_0$ の場合）。
+\end{itemize}
+このとき、法 $q_0$ のどのディリクレ指標 $\psi$ と、$s \ne 1$、$\operatorname{Re}s > \beta$ のどの $s\in\mathbb{C}$ についても $L(s,\psi) \ne 0$。
 \end{theorem}
 \begin{proof}
-(1) 補題~\ref{lem:choose-d} を $H = |\operatorname{Im}\rho|$ で使い、類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_K}$（$\chi \bmod q_0$）が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le |\operatorname{Im}\rho|$ で消えないものを取る。
+$s_0$ を、$s_0 \ne 1$、$\operatorname{Re}s_0 > \beta$ の点とする。
+(1) 補題~\ref{lem:choose-d} を $H = |\operatorname{Im}s_0|$ で使い、類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_K}$（$\chi \bmod q_0$。$\chi_K=(\cdot/d)$）が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le |\operatorname{Im}s_0|$ で消えないものを取る。
 (2) 補題~\ref{lem:polar} より $v \mapsto R_{d,q_0}(e^v)$ は極の型で、その領域では
 $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\chi \ge 0$。
 (3) 実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$：$x \le 1$ なら $x(1-x)\ge0$、$x \ge 1$ では $E_\chi(x) \ne 0$ なので $n(x)=0$。
-(4) 仮定から $R_{d,q_0}(e^v) \le e^{(\beta-1)v}$。補題~\ref{lem:landau} で $r(\rho) = 0$、よって $n(\rho) = 0$、$E_\psi(\rho) \ne 0$。$\rho \ne 1$ なので $L(\rho,\psi) \ne 0$。
+(4) 仮定から $R_{d,q_0}(e^v) \le e^{(\beta-1)v}$。補題~\ref{lem:landau} で $r(s_0) = 0$、よって $n(s_0) = 0$、$E_\psi(s_0) \ne 0$。$s_0 \ne 1$ なので $L(s_0,\psi) \ne 0$。
 \end{proof}
 
 \begin{remark}
@@ -776,7 +927,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 定理~\ref{thm:criterion} について、見方を五つ、注意として述べる。
 
 \begin{remark}[明示公式との対応]
-仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式 $\psi(x) - x = -\sum_\rho x^\rho/\rho - \cdots$ により、零点の実部が誤差の大きさを決める（だから $\psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。von Koch 1901）。ここでは
+仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは $\sum\Lambda(n)n^{-s} = -\zeta'/\zeta(s)$ で、$\psi(x) = \sum_{n\le x}\Lambda(n)$ の変換は $s=1$（主項 $x$）と $\zeta$ の零点に極を持ち、明示公式 $\psi(x) - x = -\sum_{s_0} x^{s_0}/s_0 - \cdots$ により、零点の実部が誤差の大きさを決める（だから $\psi(x) - x = O(x^{1/2+\varepsilon})$ とリーマン予想は同値。von Koch 1901）。ここでは
 \begin{center}
 \small
 \begin{tabular}{lll}
@@ -798,7 +949,7 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 \end{remark}
 
 \begin{remark}[族の和から、個々の $L$ 関数へ]
-剰余は一つの $L$ 関数ではなく、法 $q_0$ の全部の $L(s,\psi)$（とそのひねり）の族に対応する。それでも個々の $L$ 関数についての結論が出るのは、\textbf{零点の位数が非負で、族の和では打ち消し合えない}からである。Landau の補題の結論 $r(\rho)=0$ は、ひねった側の位数が $0$ なので $\sum_\psi \ord_\rho E_\psi = 0$ と同じで、各項は非負の整数だから、どの $\psi$ でも $E_\psi(\rho) \ne 0$。
+剰余は一つの $L$ 関数ではなく、法 $q_0$ の全部の $L(s,\psi)$（とそのひねり）の族に対応する。それでも個々の $L$ 関数についての結論が出るのは、\textbf{零点の位数が非負で、族の和では打ち消し合えない}からである。Landau の補題の結論 $r(s)=0$ は、ひねった側の位数が $0$ なので $\sum_\psi \ord_s E_\psi = 0$ と同じで、各項は非負の整数だから、どの $\psi$ でも $E_\psi(s) \ne 0$。
 
 \interp 打ち消し合わないのは、\textbf{類 $1$} で数えているから（重みは \lean{residueClass (1 : ZMod q)} で類 $1$ に制限されている。ここまではソースで確かめた）。類 $a$ への制限は $\mathbf{1}_{n\equiv a} = \frac{1}{\varphi(q)}\sum_\psi \bar\psi(a)\psi(n)$ で、変換の極では $L(s,\psi)$ の零点が係数 $\bar\psi(a)$ つきで現れる。$a = 1$ なら全部の係数が $1$ で正にそろう。$a \ne 1$ なら係数は $1$ の冪根で、異なる $\psi$ の零点が打ち消し合いうる。逆に、この方法では個々の $L$ 関数ごとの誤差項の評価は得られないが、零点の結論には要らない。
 \end{remark}
@@ -820,19 +971,19 @@ $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\ch
 どの正の整数 $q$、法 $q$ のどの指標 $\chi$、$\operatorname{Re}s > 1/2$ のどの $s$ についても、$\chi \ne 1$ または $s \ne 1$ なら $L(s,\chi) \ne 0$。
 \end{theorem}
 \begin{proof}
-$\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
+$s_0$ を、$\operatorname{Re}s_0 > 1/2$ の点とする。
 
-(0) \textbf{$\rho = 1$ のとき。}仮定から $\chi \ne 1$。$L(1,\chi) \ne 0$ はディリクレの定理（Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}）。以下 $\rho \ne 1$。
+(0) \textbf{$s_0 = 1$ のとき。}仮定から $\chi \ne 1$。$L(1,\chi) \ne 0$ はディリクレの定理（Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}）。以下 $s_0 \ne 1$。
 
-(1) \textbf{$\beta$ を選ぶ。}$1/2 < \beta < \operatorname{Re}\rho$ の $\beta$ を取る。零点が無いと示す半平面の境界で、$\rho$ の少し左に置く。
+(1) \textbf{$\beta$ を選ぶ。}$1/2 < \beta < \operatorname{Re}s_0$ の $\beta$ を取る。零点が無いと示す半平面の境界で、$s_0$ の少し左に置く。
 
 (2) \textbf{法を上げる。}$q_0 = 18480\,q$、$d_0 = 9240\,q - 1$ とおく。$d_0 + 1 = 9240\,q$ なので $q_0 = 2(d_0+1)$、すなわち $d_0 = q_0/2 - 1$（定理~\ref{thm:onesided} の条件の形）。$9240q$ は偶数なので $d_0$ は奇数、$\gcd(d_0, 2(d_0+1)) = 1$ なので $d_0$ と $q_0$ は互いに素。$9240 = 8\cdot1155$ なので $d_0 \equiv -1 \equiv 7 \pmod 8$、$8 \mid q_0$（定理~\ref{thm:criterion} の条件）。$18480 \mid q_0$（定理~\ref{thm:onesided} の条件）。
 
 (3) \textbf{定理~\ref{thm:criterion} の仮定を、定理~\ref{thm:onesided} で満たす。}$d \equiv d_0 \pmod{q_0}$ の素数 $d$ を取ると $d \equiv q_0/2 - 1 \pmod{q_0}$。定理~\ref{thm:onesided} を $\varepsilon = \beta - 1/2 > 0$ で使うと、十分大きい $x$ で $R_{d,q_0}(x) \le x^{-1/2+\varepsilon} = x^{\beta-1}$。
 
-(4) \textbf{定理~\ref{thm:criterion} を当てる。}$\chi$ を法 $q_0$ に上げた指標 $\chi'$（\lean{χ.changeLevel}）について、$\rho \ne 1$、$\beta < \operatorname{Re}\rho$ だから $L(\rho,\chi') \ne 0$。
+(4) \textbf{定理~\ref{thm:criterion} を当てる。}$\chi$ を法 $q_0$ に上げた指標 $\chi'$（\lean{χ.changeLevel}）について、$s_0 \ne 1$、$\beta < \operatorname{Re}s_0$ だから $L(s_0,\chi') \ne 0$。
 
-(5) \textbf{法を下げる。}$L(s,\chi') = L(s,\chi)\prod_{p \mid q_0,\ p \nmid q}(1-\chi(p)p^{-s})$（\texttt{LFunction\_changeLevel}）。積が $0$ でないので $L(\rho,\chi) \ne 0$（\texttt{left\_ne\_zero\_of\_mul}）。
+(5) \textbf{法を下げる。}$L(s,\chi') = L(s,\chi)\prod_{p \mid q_0,\ p \nmid q}(1-\chi(p)p^{-s})$（\texttt{LFunction\_changeLevel}）。積が $0$ でないので $L(s_0,\chi) \ne 0$（\texttt{left\_ne\_zero\_of\_mul}）。
 \end{proof}
 
 \begin{remark}[$d$ ごとに別のデータ]
@@ -844,7 +995,7 @@ $\rho$ を $\operatorname{Re}\rho > 1/2$ とする。
 \end{remark}
 
 \begin{remark}[量の対応]
-示したい零点 $\rho$（$\operatorname{Re}\rho>1/2$）$\to$ 境界 $\beta \in (1/2, \operatorname{Re}\rho)$ $\to$ 指数 $\varepsilon = \beta - 1/2$ $\to$ スケール $\log b \approx x^\varepsilon$、$x_1 \approx \exp(x^{\varepsilon/6})$（命題~\ref{prop:exists}）。$\operatorname{Re}\rho$ が $1/2$ に近いほど $\varepsilon$ は小さく、使うスケールは大きい。
+示したい零点 $s$（$\operatorname{Re}s>1/2$）$\to$ 境界 $\beta \in (1/2, \operatorname{Re}s)$ $\to$ 指数 $\varepsilon = \beta - 1/2$ $\to$ スケール $\log b \approx x^\varepsilon$、$x_1 \approx \exp(x^{\varepsilon/6})$（命題~\ref{prop:exists}）。$\operatorname{Re}s$ が $1/2$ に近いほど $\varepsilon$ は小さく、使うスケールは大きい。
 \end{remark}
 
 \subsection{段階 3：臨界線と、リーマン予想}
@@ -1228,7 +1379,7 @@ A と合わせて、虚部の大きい所までの零点の無い領域（\src{P
   \item $v\ge0$ で $|\mathcal{E}(v)|\le C e^{v}$。
   \item $\operatorname{Re}s>2$ で $\widehat{\mathcal{E}}(s)=\int_0^\infty \mathcal{E}(v)\,e^{(1-s)v}\,dv$。
   \item 関数 $s\mapsto(s-1)\widehat{\mathcal{E}}(s)$ は、$\{s\in\mathbb{C}:\operatorname{Re}s\ge1\}$ のどの点でも解析的。
-  \item $\operatorname{Re}\rho>0$ のどの $\rho\in\mathbb{C}$ でも、$z\to\rho$（$z\ne\rho$）で $(z-\rho)\widehat{\mathcal{E}}(z)\to r(\rho)$。
+  \item $\operatorname{Re}s_0>0$ のどの $s_0\in\mathbb{C}$ でも、$z\to s_0$（$z\ne s_0$）で $(z-s_0)\widehat{\mathcal{E}}(z)\to r(s_0)$。
 \end{enumerate}
 いまの版の定義~\ref{def:polar}（\lean{IsPolar}）には、(c) が無い。ほかの三つは同じ形である。（文字 $\mathcal{E}$ は、定義~\ref{def:polar} の $E$ の役。体 $E$ や $E_\chi$ と紛れないように、字体を変えた。）
 \end{remark}
@@ -1294,7 +1445,7 @@ $\mathcal{E}_1$ を留数 $r_1$ の、$\mathcal{E}_2$ を留数 $r_2$ の極の�
 
 二つの形を比べた。使う宣言の主張と証明は読んだが、どちらの形も Lean では確かめていない（見立て）。
 
-\textbf{(i) いまの版の極の型のまま。}定義~\ref{def:polar}（\lean{IsPolar}、\src{NumberTheory/ClassField/Analytic/EntireLFunction.lean:82}）は、可測性、(a) 増え方、(b) $\operatorname{Re}s>2$ での変換、$\mathbb{C}$ 上の有理型の $\widehat{\mathcal{E}}$、(d) $\operatorname{Re}\rho>0$ での $(z-\rho)\widehat{\mathcal{E}}(z)\to r(\rho)$ からなる（定義を読んだ）。窓の補題の仮定に「開集合 $U\supset\bar D=\{|s-4|\le3\}$、$U\subset\{\operatorname{Re}s>0\}$ が在って、$U$ の上で $r=0$」を足す。$U$ の各点 $\rho$ で、$\widehat{\mathcal{E}}$ は有理型で $(z-\rho)\widehat{\mathcal{E}}(z)\to0$ なので、位数は $0$ 以上、つまり、穴あきの近傍で、$\rho$ で解析的な関数と一致する。ただし、$\rho$ での値そのものは、有理型という条件では縛られない（Mathlib の \texttt{Meromorphic} は値を決めない）ので、\textbf{値の付け替えが要る}。付け替えた関数は Mathlib の \texttt{toMeromorphicNFOn}（\texttt{Mathlib/Analysis/Meromorphic/NormalForm.lean:830}）で作れ、位数が $0$ 以上なので $U$ の上で解析的である（同じファイルの \texttt{MeromorphicNFOn.divisor\_nonneg\_iff\_analyticOnNhd}、:646）。$\operatorname{Re}s>2$ では $\widehat{\mathcal{E}}$ は積分で、もともと解析的なので、値は変わらない。モーメントの評価（注意~\ref{rem:plan-moment}）が使うのは、$s=4$ でのテイラー係数と、そのテイラー級数の収束だけなので、これで済む。同じ「位数が $0$ 以上なら解析的」の段は、いまの版のランダウの補題の証明にも在る（\src{Lib/Analytic/Landau.lean:212}--219。\texttt{MeromorphicAt.analyticAt} と \texttt{dslope}）。$R_{d,q}(e^v)$ に当てるなら \lean{isPolar_primeRemainder} を使う。その留数 $r(\rho)=\sum_\psi(\mathrm{ord}_\rho E_\psi-\mathrm{ord}_\rho E_{\psi\chi_d})/(\varphi(q)\rho(1-\rho))$ は、$E_\psi$、$E_{\psi\chi_d}$ が $0$ にならない所で $0$ である（$\rho=1$ では、Lean の割り算で $0$）。
+\textbf{(i) いまの版の極の型のまま。}定義~\ref{def:polar}（\lean{IsPolar}、\src{NumberTheory/ClassField/Analytic/EntireLFunction.lean:82}）は、可測性、(a) 増え方、(b) $\operatorname{Re}s>2$ での変換、$\mathbb{C}$ 上の有理型の $\widehat{\mathcal{E}}$、(c) $\operatorname{Re}s_0>0$ での $(z-s_0)\widehat{\mathcal{E}}(z)\to r(s_0)$ からなる（定義を読んだ）。窓の補題の仮定に「開集合 $U\supset\bar D=\{|s-4|\le3\}$、$U\subset\{\operatorname{Re}s>0\}$ が在って、$U$ の上で $r=0$」を足す。$U$ の各点 $s_0$ で、$\widehat{\mathcal{E}}$ は有理型で $(z-s_0)\widehat{\mathcal{E}}(z)\to0$ なので、位数は $0$ 以上、つまり、穴あきの近傍で、$s_0$ で解析的な関数と一致する。ただし、$s_0$ での値そのものは、有理型という条件では縛られない（Mathlib の \texttt{Meromorphic} は値を決めない）ので、\textbf{値の付け替えが要る}。付け替えた関数は Mathlib の \texttt{toMeromorphicNFOn}（\texttt{Mathlib/Analysis/Meromorphic/NormalForm.lean:830}）で作れ、位数が $0$ 以上なので $U$ の上で解析的である（同じファイルの \texttt{MeromorphicNFOn.divisor\_nonneg\_iff\_analyticOnNhd}、:646）。$\operatorname{Re}s>2$ では $\widehat{\mathcal{E}}$ は積分で、もともと解析的なので、値は変わらない。モーメントの評価（注意~\ref{rem:plan-moment}）が使うのは、$s=4$ でのテイラー係数と、そのテイラー級数の収束だけなので、これで済む。同じ「位数が $0$ 以上なら解析的」の段は、いまの版のランダウの補題の証明にも在る（\src{Lib/Analytic/Landau.lean:212}--219。\texttt{MeromorphicAt.analyticAt} と \texttt{dslope}）。$R_{d,q}(e^v)$ に当てるなら \lean{isPolar_primeRemainder} を使う。その留数 $r(s)=\sum_\psi(\mathrm{ord}_s E_\psi-\mathrm{ord}_s E_{\psi\chi_d})/(\varphi(q)s(1-s))$ は、$E_\psi$、$E_{\psi\chi_d}$ が $0$ にならない所で $0$ である（$s=1$ では、Lean の割り算で $0$）。
 
 \textbf{(ii) 変換が傾きの形のとき（直接の形）。}$\mathcal{E}(v)=R_{d,q}(e^v)$ の変換は、$\operatorname{Re}s>2$ で $(F(s)-F(1))/(s-1)$、$F(s)=G_{d,q}(s)/s-\operatorname{Re}G_{d,q}(1)$ の形である（\lean{integral_primeRemainder}、\lean{primeRemainderLaplace_eq_dslope}。仮定は $d\ne2$ と $(q,d)=1$）。$F$ は、法 $q$ のすべての指標 $\psi$ で $E_\psi$ と $E_{\psi\chi_d}$ が $0$ にならず、$s\ne0$ である点で解析的である（\lean{analyticAt_logDerivMean}。$\operatorname{Re}s\ge1$ の全体で言ったものが \lean{analyticAt_logDerivMean_of_one_le_re}）。この形なら、モーメントの評価は、タウバー型の定理のファイルに在る二つの補題をつなぐだけで出る（主張と証明を読んだ）。
 \begin{itemize}[nosep]
@@ -1551,14 +1702,14 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ とし、$A_{d,q}(y)=\sum_{n\le y}
 場所 & $s$ の範囲 & 何のために & 種類 \\
 \midrule
 判定法 \lean{New.LFunction_ne_zero_of_primeRemainder_le}（\src{New/Criterion.lean:84}。定理~\ref{thm:criterion} の証明の (3)） & 実軸の点 $x\ge1$ & 実軸の上の留数の符号 $\operatorname{Re}r(x)\ge0$ & (ウ) \\[2pt]
-極の型 \lean{isPolar_primeRemainder} の $\rho=1$ の段：\lean{tendsto_primeRemainderLaplace_one}（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:424}） & $s=1$ & 変換が $s=1$ に極を持たない & (ウ) \\[2pt]
+極の型 \lean{isPolar_primeRemainder} の $s=1$ の段：\lean{tendsto_primeRemainderLaplace_one}（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:424}） & $s=1$ & 変換が $s=1$ に極を持たない & (ウ) \\[2pt]
 \lean{ofReal_re_logDerivMean_one}（同じファイル :343） & 実軸の半直線 $[1,\infty)$ & $G_{d,q}(1)\in\mathbb{R}$（一致の定理） & (ウ) \\[2pt]
 \lean{analyticOrderAt_entireL_ne_top}（\src{NumberTheory/ClassField/Analytic/EntireLFunction.lean:175}）。\lean{analyticOrderNatAt_entireL_eq_zero_iff} と留数の補題が使う & $s=1$ & $E_\chi$ が恒等的に $0$ でない（位数が有限） & (ウ) \\[2pt]
 \lean{LSeriesHasSum_mul_vonMangoldt}（同じファイル :159）。ラプラス変換の式が使う & $\operatorname{Re}s>1$ & $\sum\chi(n)\Lambda(n)n^{-s}=-L'/L$ & (ウ) \\[2pt]
 \lean{norm_mul_mollifier_sub_le}（\src{Lib/Analytic/QuadraticTwist.lean:177}） & $\operatorname{Re}s=2$ & $\Gamma_j/L$ の近似 & (ウ) \\[2pt]
 \lean{eventually_rpow_lt_thetaTailIntegral}（同じファイル :297） & 箱の中の $\operatorname{Re}s\ge1$、$|\operatorname{Im}s|\le H$ & 零点を $\operatorname{Re}s\le1$ に限る & (イ) \\[2pt]
 \lean{exists_entireL_quadTwist_ne_zero}（同じファイル :838）が引く Mathlib の \texttt{not\_summable\_residueClass\_prime\_div} & 名前は $\operatorname{Re}s\ge1$、使うのは実の区間 $[1,2]$ & $\sum_{p\equiv a}\log p/p=\infty$ & (ウ) \\[2pt]
-\lean{grh}（\src{New/OneSidedBound.lean:252}。定理~\ref{thm:grh} の証明の (0)） & $s=1$ & $\rho=1$ の場合 & (ウ) \\[2pt]
+\lean{grh}（\src{New/OneSidedBound.lean:252}。定理~\ref{thm:grh} の証明の (0)） & $s=1$ & $s=1$ の場合 & (ウ) \\[2pt]
 \lean{zeros_on_line}、\lean{zeta_zeros_on_line}、\lean{ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero} & — & 使わない & — \\
 \bottomrule
 \end{tabular}
@@ -1583,24 +1734,24 @@ $d$ を素数、$q$ を正の整数、$y\ge1$ とし、$A_{d,q}(y)=\sum_{n\le y}
 
 \subsubsection{段ごとの答え}
 
-\textbf{ランダウの補題（補題~\ref{lem:landau}）：使わない。}\src{Lib/Analytic/Landau.lean} は、非零性の補題をどれも引かない（\texttt{grep}）。証明（\lean{IsPolar.landau}）を読んだ：使うのは、極の型（定義~\ref{def:polar}）の成分と、実軸の点 $x>\beta$ での留数の符号 $\operatorname{Re}r(x)\ge0$ だけである。極の位置について先に知っている必要があるのは、実軸の上だけ：測度のラプラス変換の収束の横座標 $a$ は実数で、$\beta<a$ なら、$a$ での留数の符号から、$a$ の左でも収束して矛盾する（\lean{exists_Ioi_subset_integrableExpSet}）。$a\le\beta$ なら、$\operatorname{Re}s>\beta$ で変換は正則で、$\Phi$ の留数は $0$。実軸の外の極（直線の上の $1+it$ を含む）は、仮定にも証明にも出ない。結論 $r(\rho)=0$ は、$\operatorname{Re}\rho>\beta$ のすべての $\rho\in\mathbb{C}$ について、$\operatorname{Re}\rho\ge1$ も含めて出る。
+\textbf{ランダウの補題（補題~\ref{lem:landau}）：使わない。}\src{Lib/Analytic/Landau.lean} は、非零性の補題をどれも引かない（\texttt{grep}）。証明（\lean{IsPolar.landau}）を読んだ：使うのは、極の型（定義~\ref{def:polar}）の成分と、実軸の点 $x>\beta$ での留数の符号 $\operatorname{Re}r(x)\ge0$ だけである。極の位置について先に知っている必要があるのは、実軸の上だけ：測度のラプラス変換の収束の横座標 $a$ は実数で、$\beta<a$ なら、$a$ での留数の符号から、$a$ の左でも収束して矛盾する（\lean{exists_Ioi_subset_integrableExpSet}）。$a\le\beta$ なら、$\operatorname{Re}s>\beta$ で変換は正則で、$\Phi$ の留数は $0$。実軸の外の極（直線の上の $1+it$ を含む）は、仮定にも証明にも出ない。結論 $r(s)=0$ は、$\operatorname{Re}s>\beta$ のすべての $s\in\mathbb{C}$ について、$\operatorname{Re}s\ge1$ も含めて出る。
 
 \textbf{極の型（補題~\ref{lem:polar}、\lean{isPolar_primeRemainder}）：(ウ)。}非零性を当てるのは、$s=1$ と、実軸の半直線 $[1,\infty)$ だけである（証明を読んだ）。
 \begin{itemize}[nosep]
-  \item 留数の式は、どの $\rho$ でも、位数 $\mathrm{ord}_\rho E_\psi$、$\mathrm{ord}_\rho E_{\psi\chi_d}$ で書かれていて（\lean{tendsto_sub_mul_logDerivMean}）、$\rho$ での非零性を要らない。要るのは、$E_\chi$ が恒等的に $0$ でないこと（位数が有限）だけで、Lean は $E_\chi(1)\ne0$ から出している（\lean{analyticOrderAt_entireL_ne_top}）。$\operatorname{Re}s>1$ のどの一点でも足りる。
-  \item $\rho=1$ では、$G_{d,q}$ が $s=1$ で正則であることを使う（\lean{tendsto_primeRemainderLaplace_one}）。法 $q$ のどの指標 $\psi$ でも $E_\psi(1)\ne0$ かつ $E_{\psi\chi_d}(1)\ne0$、ということで、主指標では極の留数（Mathlib の \texttt{LFunctionTrivChar₁\_apply\_one\_ne\_zero}）、ほかは $L(1,\psi)\ne0$ である。$\psi\chi_d$ は主指標にならない（\lean{quadTwist_ne_one}）。
+  \item 留数の式は、どの $s$ でも、位数 $\mathrm{ord}_s E_\psi$、$\mathrm{ord}_s E_{\psi\chi_d}$ で書かれていて（\lean{tendsto_sub_mul_logDerivMean}）、$s$ での非零性を要らない。要るのは、$E_\chi$ が恒等的に $0$ でないこと（位数が有限）だけで、Lean は $E_\chi(1)\ne0$ から出している（\lean{analyticOrderAt_entireL_ne_top}）。$\operatorname{Re}s>1$ のどの一点でも足りる。
+  \item $s=1$ では、$G_{d,q}$ が $s=1$ で正則であることを使う（\lean{tendsto_primeRemainderLaplace_one}）。法 $q$ のどの指標 $\psi$ でも $E_\psi(1)\ne0$ かつ $E_{\psi\chi_d}(1)\ne0$、ということで、主指標では極の留数（Mathlib の \texttt{LFunctionTrivChar₁\_apply\_one\_ne\_zero}）、ほかは $L(1,\psi)\ne0$ である。$\psi\chi_d$ は主指標にならない（\lean{quadTwist_ne_one}）。
   \item 定数 $c_{d,q}=\operatorname{Re}G_{d,q}(1)$ が $G_{d,q}(1)$ に等しいこと（$G_{d,q}(1)\in\mathbb{R}$）を、実軸の半直線 $[1,\infty)$ の上の一致の定理で示す（\lean{ofReal_re_logDerivMean_one}）。$[1,\infty)$ の各点での正則性を使い、$x>1$ はオイラー積、$x=1$ は上と同じ。
 \end{itemize}
 Lean で引く名前は \lean{analyticAt_logDerivMean_of_one_le_re}（$\operatorname{Re}s\ge1$ の全体の主張）だが、当てる点は、$s=1$ と実数 $x\ge1$ だけである。
 
-\textbf{$s=1$ での非零性は、後半に本質的である（見立て。議論の読みで、Lean で確かめたのではない）。}$L(1,\psi)=0$ となる $\psi$ が在ると、$G_{d,q}$ は $s=1$ に極を持ち、変換 $(G_{d,q}(s)/s-c_{d,q})/(s-1)$ は $s=1$ に二位の極を持つので、極の型でなくなる。極の型の条件を緩めても、$s=1>\beta$ は実軸の上の点なので、ランダウの補題の議論では、$s=1$ の特異点が収束の横座標を $1$ に留めうる。すると、$\beta<\operatorname{Re}\rho<1$ の $\rho$ について、何も言えない。\interp 片側の上からの評価は、素数の「足りなさ」を見ない。$\frac{1}{\varphi(q)}\sum_\psi(-L'/L)(s,\psi)$ の $s=1$ での留数は $\bigl(1-\sum_\psi\mathrm{ord}_1L(\cdot,\psi)\bigr)/\varphi(q)$ なので、$L(1,\psi)=0$ は類 $1$ の素数の主項 $\log x/\varphi(q)$ を減らす向きに働き、$R_{d,q}(x)\le x^{\beta-1}$ と矛盾しない。だから $L(1,\psi)\ne0$ は、判定法の入力として要る。
+\textbf{$s=1$ での非零性は、後半に本質的である（見立て。議論の読みで、Lean で確かめたのではない）。}$L(1,\psi)=0$ となる $\psi$ が在ると、$G_{d,q}$ は $s=1$ に極を持ち、変換 $(G_{d,q}(s)/s-c_{d,q})/(s-1)$ は $s=1$ に二位の極を持つので、極の型でなくなる。極の型の条件を緩めても、$s=1>\beta$ は実軸の上の点なので、ランダウの補題の議論では、$s=1$ の特異点が収束の横座標を $1$ に留めうる。すると、$\beta<\operatorname{Re}s<1$ の $s$ について、何も言えない。\interp 片側の上からの評価は、素数の「足りなさ」を見ない。$\frac{1}{\varphi(q)}\sum_\psi(-L'/L)(s,\psi)$ の $s=1$ での留数は $\bigl(1-\sum_\psi\mathrm{ord}_1L(\cdot,\psi)\bigr)/\varphi(q)$ なので、$L(1,\psi)=0$ は類 $1$ の素数の主項 $\log x/\varphi(q)$ を減らす向きに働き、$R_{d,q}(x)\le x^{\beta-1}$ と矛盾しない。だから $L(1,\psi)\ne0$ は、判定法の入力として要る。
 
 \textbf{片側の判定法（定理~\ref{thm:criterion}）：(ウ)。直線の上の点は、入力ではなく出力である。}証明（\src{New/Criterion.lean}）を読んだ。
 \begin{itemize}[nosep]
   \item (3) の $\operatorname{Re}r(x)\ge0$ は、実軸の点 $x>\beta$ についてである。$x\ge1$ の枝で $E_\chi(x)\ne0$（\lean{entireL_ne_zero}）を使うが、当てる点は実数 $x\ge1$ だけで、$x>1$ ならオイラー積で足りる。$x=1$ は、$x\le1$ の枝でも扱え、Lean の割り算の約束で $r(1)=n(1)/(\varphi(q_0)\cdot1\cdot0)=0$ なので、非零性は要らない（数学としての $s=1$ の扱いは、極の型の段の $L(1,\psi)\ne0$ に入っている）。
-  \item (4) では、ランダウの補題が $\operatorname{Re}\rho>\beta$ のすべての $\rho$ で $r(\rho)=0$ を与え、$\rho\ne0,1$ から $n(\rho)=0$ が出る。この段は $\operatorname{Re}\rho<1$ を使わない。
+  \item (4) では、ランダウの補題が $\operatorname{Re}s>\beta$ のすべての $s$ で $r(s)=0$ を与え、$s\ne0,1$ から $n(s)=0$ が出る。この段は $\operatorname{Re}s<1$ を使わない。
 \end{itemize}
-だから、結論の $\operatorname{Re}\rho\ge1$、$\rho\ne1$ の部分（直線の上の点 $1+it$ を含む）は、判定法の議論そのものから出ている。「$\operatorname{Re}\rho\ge1$ は既知の定理から借りる」という場合分けは、いまの版の判定法には無い（短い版には在る。下の小節）。ただし、(1) の $d$ の選び方の出力（ひねった $E_{\chi\chi_d}$ が、箱 $\beta\le\operatorname{Re}s$、$|\operatorname{Im}s|\le|\operatorname{Im}\rho|$ で $0$ でない）を、$s=\rho$ と実軸の点で使う。$\operatorname{Re}\rho\ge1$ なら、ここで直線の上の点での、ひねった $L$ の非零性を使う。その出どころが、次の段である。
+だから、結論の $\operatorname{Re}s\ge1$、$s\ne1$ の部分（直線の上の点 $1+it$ を含む）は、判定法の議論そのものから出ている。「$\operatorname{Re}s\ge1$ は既知の定理から借りる」という場合分けは、いまの版の判定法には無い（短い版には在る。下の小節）。ただし、(1) の $d$ の選び方の出力（ひねった $E_{\chi\chi_d}$ が、箱 $\beta\le\operatorname{Re}s$、$|\operatorname{Im}s|\le|\operatorname{Im}s_0|$ で $0$ でない）を、$s=s_0$ と実軸の点で使う。$\operatorname{Re}s_0\ge1$ なら、ここで直線の上の点での、ひねった $L$ の非零性を使う。その出どころが、次の段である。
 
 \textbf{素数 $d$ の選び方（補題~\ref{lem:choose-d}）：(イ)。}後半で、直線の上の $t\ne0$ の点の非零性を議論の中で使うのは、ここだけである。\lean{eventually_rpow_lt_thetaTailIntegral}（\src{Lib/Analytic/QuadraticTwist.lean:281}）は、原始的な $\chi\ne1$ の $L(s,\chi)$ の、箱 $1/2+9\delta\le\operatorname{Re}s$、$|\operatorname{Im}s|\le H$ の中の零点 $s$ から、$J(\chi,T)>T^{2\delta}$ を出す。ここで $J(\chi,T)=\int_{1/T}^\infty\bigl(|\theta_\chi(u)|+|\theta_{\mu\chi}(u)|\bigr)\,du/u$（\lean{thetaTailIntegral}）。証明は、まず Mathlib の \texttt{LFunction\_ne\_zero\_of\_one\_le\_re} で $\operatorname{Re}s\le1$ とし（:297）、三線定理の補題 \lean{three_lines_bound_of_LFunction_eq_zero}（仮定に $\operatorname{Re}s\le1$）と、長方形 $[1/2,1]\times[-H,H]$ の上での $|\Gamma_j|$ の正の下界（\lean{exists_pos_le_norm_gaussianMellin}。$\Gamma_j$ は \lean{gaussianMellin}）を当てる（証明を読んだ）。つまり、箱の $\operatorname{Re}s\ge1$ の部分（直線の上の $1+it$、$|t|\le H$ を含む）は、零点が無いことを Mathlib から借りて、場合分けで外している。借りているのは、ひねり $\chi=\xi\cdot(\cdot/d)$ の原始指標の $L$ の非零性である。
 
@@ -1614,7 +1765,7 @@ Lean で引く名前は \lean{analyticAt_logDerivMean_of_one_le_re}（$\operator
 
 同じ段の Mathlib の \texttt{not\_summable\_residueClass\_prime\_div}（$\sum_{p\equiv a}\log p/p=\infty$）は (ウ)。その証明は、名前の上では $\operatorname{Re}s\ge1$ の全体での連続性（\texttt{continuousOn\_LFunctionResidueClassAux}、\texttt{Mathlib/NumberTheory/LSeries/PrimesInAP.lean:289}）を経るが、実際に使うのは実の区間 $[1,2]$ での連続性だけである（\texttt{LSeries\_residueClass\_lower\_bound}、同じファイル :348。証明を読んだ）。区間 $[1,2]$ の上の点は、$s=1$ と $\operatorname{Re}s>1$ である。
 
-\textbf{定理~\ref{thm:grh}（法を上げる所）：(ウ)。}(0) の $\rho=1$（$\chi\ne1$）で $L(1,\chi)\ne0$ を使う（Mathlib の名前は \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}、当てる点は $s=1$）。判定法が $\rho\ne1$ しか扱わないので、場合分けとして要る。$L(1,\chi)\ne0$ は、極の型の段で、すでに要るものである。(5) の法を下げる所は、$L(\rho,\chi')=L(\rho,\chi)\prod_{p\mid q_0,\,p\nmid q}(1-\chi(p)p^{-\rho})$ の左辺が $0$ でないことから \texttt{left\_ne\_zero\_of\_mul} で出すので、オイラー因子の非零性も要らない。ゼータ（法 $1$ の主指標）は、法 $18480$ に上げると法 $18480$ の主指標になり、ほかの指標と同じに扱われる。$s=1$ は、主張の仮定 $\chi\ne1\lor s\ne1$ で除かれている。
+\textbf{定理~\ref{thm:grh}（法を上げる所）：(ウ)。}(0) の $s_0=1$（$\chi\ne1$）で $L(1,\chi)\ne0$ を使う（Mathlib の名前は \texttt{LFunction\_ne\_zero\_of\_one\_le\_re}、当てる点は $s=1$）。判定法が $s\ne1$ しか扱わないので、場合分けとして要る。$L(1,\chi)\ne0$ は、極の型の段で、すでに要るものである。(5) の法を下げる所は、$L(s_0,\chi')=L(s_0,\chi)\prod_{p\mid q_0,\,p\nmid q}(1-\chi(p)p^{-s_0})$ の左辺が $0$ でないことから \texttt{left\_ne\_zero\_of\_mul} で出すので、オイラー因子の非零性も要らない。ゼータ（法 $1$ の主指標）は、法 $18480$ に上げると法 $18480$ の主指標になり、ほかの指標と同じに扱われる。$s=1$ は、主張の仮定 $\chi\ne1\lor s\ne1$ で除かれている。
 
 \textbf{臨界線への系（系~\ref{cor:line}・\ref{cor:zeta}）：使わない。}\src{New/Main.lean} は非零性の補題を引かない（証明を読んだ）。関数等式の補題 \lean{ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero}（\src{NumberTheory/ClassField/Analytic/ZeroSymmetry.lean:67}。いまの版の補題で、Mathlib のものではない。系~\ref{cor:line} の証明の (3) で「Mathlib の」と書いたのは誤り）は、オイラー因子 $1-\chi(p)p^{-s}$ が $\operatorname{Re}s\ne0$ で $0$ にならないこと（\lean{ClassField.prod_euler_factor_ne_zero}）を使うだけである。直線 $\operatorname{Re}s=1$ と $\operatorname{Re}s=0$ は、系~\ref{cor:line} では仮定 $0<\operatorname{Re}s<1$ で除かれる。系~\ref{cor:zeta} では、零点 $s$ と $1-s$ の両方に定理~\ref{thm:grh} を当てるだけで、$\operatorname{Re}s\ge1$ の零点は、定理~\ref{thm:grh} そのものが除く。
 
@@ -1622,7 +1773,7 @@ Lean で引く名前は \lean{analyticAt_logDerivMean_of_one_le_re}（$\operator
 
 短い版で同じ補題の使い手を \texttt{grep -rnw} で挙げ（\src{grh-compact/src/}）、証明を読んだ。短い版の \texttt{entireL\_ne\_zero}（\src{grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:55}）は、いまの版と同じ主張（$\operatorname{Re}s\ge1$ で $E_\chi(s)\ne0$）である。
 \begin{itemize}[nosep]
-  \item \textbf{判定法}（\texttt{entireL\_ne\_zero\_of\_primeError\_le}、\src{grh-compact/src/New/Endgame/OneSidedCriterion.lean:28}）：証明の最初の \texttt{by\_cases (entireL\_ne\_zero χ) …} で、$\operatorname{Re}\rho\ge1$ なら \texttt{entireL\_ne\_zero} をそのまま結論にし、$\operatorname{Re}\rho<1$ の場合だけランダウの補題を使う。結論の $\operatorname{Re}\rho\ge1$ の部分を借りる場合分けで、(イ)。結論が $E_\chi(\rho)\ne0$ の形なので、$\rho=1$ もこの場合分けに入り、短い版の \texttt{New.grh}（\src{grh-compact/src/New/Main.lean:174}）には $\rho=1$ の場合分けが無い。
+  \item \textbf{判定法}（\texttt{entireL\_ne\_zero\_of\_primeError\_le}、\src{grh-compact/src/New/Endgame/OneSidedCriterion.lean:28}）：証明の最初の \texttt{by\_cases (entireL\_ne\_zero χ) …} で、$\operatorname{Re}s\ge1$ なら \texttt{entireL\_ne\_zero} をそのまま結論にし、$\operatorname{Re}s<1$ の場合だけランダウの補題を使う。結論の $\operatorname{Re}s\ge1$ の部分を借りる場合分けで、(イ)。結論が $E_\chi(s)\ne0$ の形なので、$s=1$ もこの場合分けに入り、短い版の \texttt{New.grh}（\src{grh-compact/src/New/Main.lean:174}）には $s=1$ の場合分けが無い。
   \item \textbf{極の型}（\texttt{isPolar\_primeError}、\src{grh-compact/src/New/Endgame/PrimeError.lean:69}）：$\{\operatorname{Re}s\ge1\}$ の全体での正則性（証明の中の \texttt{A}）を \texttt{entireL\_ne\_zero} で出し、条件 (c)、$G(1)\in\mathbb{R}$（実軸への制限）、$s=1$ での留数に使う。(c) は、直線の上のすべての点を使う。
   \item \textbf{条件 (c) は、ランダウの補題で使われない（確かめた）。}短い版の \texttt{IsPolar.landau}（\src{grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean:88}）は、最初の \texttt{obtain ⟨⟨m, C, Φ, M, hC, e, -, h⟩, Y, hY⟩ := h, …} で (c) の成分を \texttt{-} で捨てている。判定法も (c) を直接には引かない。(c) を取り出すのは、窓の補題の \texttt{IsPolar.eventually\_moment\_le}（\src{grh-compact/src/New/Endgame/OneSidedCriterion.lean:41}、\texttt{h.elim fun m ⟨C, Φ, \_, hC, e, A, \_⟩} の \texttt{A}）だけである。
   \item \textbf{$d$ の選び方}（\src{grh-compact/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean:166}）：いまの版と同じ場合分け（\texttt{le\_of\_not\_ge (entireL\_ne\_zero \_ · z)} で $\operatorname{Re}s\le1$。長方形 $[1/2,1]\times[-y,y]$。三線定理の補題 \texttt{three\_lines\_bound\_of\_LFunction\_eq\_zero}（:25）の仮定も $\operatorname{Re}s\le1$）。(イ)。
@@ -1637,37 +1788,37 @@ Lean で引く名前は \lean{analyticAt_logDerivMean_of_one_le_re}（$\operator
 \midrule
 ランダウの補題 & 使わない & 使わない（(c) を捨てる） \\
 極の型 & $s=1$ と実軸 $[1,\infty)$（ウ） & $\operatorname{Re}s\ge1$ の全体（条件 (c)。窓の補題のためだけ） \\
-片側の判定法 & 実軸の点 $x\ge1$（ウ） & $\operatorname{Re}\rho\ge1$ を場合分けで借りる（イ） \\
+片側の判定法 & 実軸の点 $x\ge1$（ウ） & $\operatorname{Re}s\ge1$ を場合分けで借りる（イ） \\
 $d$ の選び方 & 箱の $\operatorname{Re}s\ge1$ を場合分けで借りる（イ） & 同じ（イ） \\
-GRH の $\rho=1$ & $s=1$（ウ） & 判定法の場合分けに含まれる \\
+GRH の $s=1$ & $s=1$（ウ） & 判定法の場合分けに含まれる \\
 臨界線への系 & 使わない & 使わない \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-短い版の方が、直線の上の点を議論の中で使う所が多い（判定法の場合分け、条件 (c)、$d$ の選び方の三つ。いまの版は $d$ の選び方の一つ）。短い版の判定法の場合分けは、証明を短くするためのもので（$\rho=1$ と $\operatorname{Re}\rho\ge1$ を一度に片づける）、議論としては、いまの版のように要らない。書き直しで短い版の形を取り入れるときは、この場合分けは取り入れない方がよい（見立て）。
+短い版の方が、直線の上の点を議論の中で使う所が多い（判定法の場合分け、条件 (c)、$d$ の選び方の三つ。いまの版は $d$ の選び方の一つ）。短い版の判定法の場合分けは、証明を短くするためのもので（$s=1$ と $\operatorname{Re}s\ge1$ を一度に片づける）、議論としては、いまの版のように要らない。書き直しで短い版の形を取り入れるときは、この場合分けは取り入れない方がよい（見立て）。
 
 \subsubsection{片側の判定法の、二つの版の違い}\label{sec:plan-criterion-two}
 
 上の小節「段ごとの答え」と「短い版では、どうか」に分けて書いた判定法の話を、ここにまとめる。中身は、その二つの小節で、両方の版の証明を読んで確かめたことで、ここで加えたのは、並べ方と、最後の「論理としては、どちらも正しい」の段落と、解釈である。
 
-\textbf{主張。}定理~\ref{thm:criterion}：類 $d_0$ のどの素数 $d$ でも、十分大きい $x$ で $R_{d,q_0}(x)\le x^{\beta-1}$ なら、法 $q_0$ のどの指標 $\psi$ と、$\rho\ne1$、$\operatorname{Re}\rho>\beta$ のどの $\rho\in\mathbb{C}$ でも $L(\rho,\psi)\ne0$。範囲 $\operatorname{Re}\rho>\beta$ は、直線 $\operatorname{Re}\rho=1$ と、その右を含む。短い版（\texttt{entireL\_ne\_zero\_of\_primeError\_le}、\src{grh-compact/src/New/Endgame/OneSidedCriterion.lean:28}）も同じ形で、結論が $E_\chi(\rho)\ne0$（$\rho=1$ を除かない）である所だけが違う。
+\textbf{主張。}定理~\ref{thm:criterion}：類 $d_0$ のどの素数 $d$ でも、十分大きい $x$ で $R_{d,q_0}(x)\le x^{\beta-1}$ なら、法 $q_0$ のどの指標 $\psi$ と、$s\ne1$、$\operatorname{Re}s>\beta$ のどの $s\in\mathbb{C}$ でも $L(s,\psi)\ne0$。範囲 $\operatorname{Re}s>\beta$ は、直線 $\operatorname{Re}s=1$ と、その右を含む。短い版（\texttt{entireL\_ne\_zero\_of\_primeError\_le}、\src{grh-compact/src/New/Endgame/OneSidedCriterion.lean:28}）も同じ形で、結論が $E_\chi(s)\ne0$（$s=1$ を除かない）である所だけが違う。
 
 \textbf{証明の筋。}四つの部品からなる。役目の順に並べる（Lean の証明は $d$ を最初に選ぶので、順が違う。括弧に、定理~\ref{thm:criterion} の証明の (1)〜(4) との対応を書く）。
 \begin{enumerate}[nosep]
   \item \textbf{変換の極と留数}（(2)。補題~\ref{lem:polar}）。$v\mapsto R_{d,q_0}(e^v)$ のラプラス変換は、$\operatorname{Re}s>0$ で高々一位の極を持ち、留数は $r(s)=\bigl(\sum_\chi\ord_sE_\chi-\sum_\chi\ord_sE_{\chi\chi_d}\bigr)/(\varphi(q_0)\,s(1-s))$。ここで使う非零性は、$s=1$ での①（$L(1,\psi)\ne0$、$L(1,\psi\chi_d)\ne0$。変換が $s=1$ に極を持たないため）。
-  \item \textbf{ランダウの補題}（(3)・(4)。補題~\ref{lem:landau}）。片側の評価 $R_{d,q_0}(e^v)\le e^{(\beta-1)v}$ と、実軸の点 $x>\beta$ での $\operatorname{Re}r(x)\ge0$ から、$\operatorname{Re}\rho>\beta$ の\textbf{すべての} $\rho$ で $r(\rho)=0$。実軸の点での符号は、$x<1$ では $x(1-x)>0$ と、4 の $d$ の選び方でひねった側の位数が $0$ なので分子が非負であること、$x>1$ では $E_\chi(x)\ne0$（オイラー積）による。ランダウの補題が見るのは実軸の上だけで、$\operatorname{Re}\rho<1$ を仮定しない。
-  \item \textbf{位数の釣り合い}（(4)。注意「族の和から、個々の $L$ 関数へ」）。4 の $d$ の選び方で、箱の中では、ひねった側の位数は $0$。だから $r(\rho)=0$ は $\sum_\chi\ord_\rho E_\chi=0$ と同じで、各項は非負の整数なので、どの $\chi$ でも $E_\chi(\rho)\ne0$。$\rho\ne1$ なので $L(\rho,\psi)\ne0$。ここでは非零性を使わない。
-  \item \textbf{$d$ の選び方}（(1)。補題~\ref{lem:choose-d}）。類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_d}$ が、箱 $\beta\le\operatorname{Re}s$、$|\operatorname{Im}s|\le|\operatorname{Im}\rho|$ で $0$ にならないもの。零点密度を、類の上の $\sum\log p/p$ の発散と戦わせる。箱の $\operatorname{Re}s\ge1$ の部分は、いまは、ひねった $L$ についての②（Mathlib）で、場合分けで外している（(イ)。注意~\ref{rem:plan-three-lines} の直しで外せる見込み）。
+  \item \textbf{ランダウの補題}（(3)・(4)。補題~\ref{lem:landau}）。片側の評価 $R_{d,q_0}(e^v)\le e^{(\beta-1)v}$ と、実軸の点 $x>\beta$ での $\operatorname{Re}r(x)\ge0$ から、$\operatorname{Re}s>\beta$ の\textbf{すべての} $s$ で $r(s)=0$。実軸の点での符号は、$x<1$ では $x(1-x)>0$ と、4 の $d$ の選び方でひねった側の位数が $0$ なので分子が非負であること、$x>1$ では $E_\chi(x)\ne0$（オイラー積）による。ランダウの補題が見るのは実軸の上だけで、$\operatorname{Re}s<1$ を仮定しない。
+  \item \textbf{位数の釣り合い}（(4)。注意「族の和から、個々の $L$ 関数へ」）。4 の $d$ の選び方で、箱の中では、ひねった側の位数は $0$。だから $r(s)=0$ は $\sum_\chi\ord_s E_\chi=0$ と同じで、各項は非負の整数なので、どの $\chi$ でも $E_\chi(s)\ne0$。$s\ne1$ なので $L(s,\psi)\ne0$。ここでは非零性を使わない。
+  \item \textbf{$d$ の選び方}（(1)。補題~\ref{lem:choose-d}）。類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_d}$ が、箱 $\beta\le\operatorname{Re}s$、$|\operatorname{Im}s|\le|\operatorname{Im}s_0|$ で $0$ にならないもの。零点密度を、類の上の $\sum\log p/p$ の発散と戦わせる。箱の $\operatorname{Re}s\ge1$ の部分は、いまは、ひねった $L$ についての②（Mathlib）で、場合分けで外している（(イ)。注意~\ref{rem:plan-three-lines} の直しで外せる見込み）。
 \end{enumerate}
 
 \textbf{二つの版の違い。}
 \begin{itemize}[nosep]
-  \item \textbf{いまの版}（\lean{New.LFunction_ne_zero_of_primeRemainder_le}）：$\operatorname{Re}\rho\ge1$ の $\rho$ も、1〜4 で扱う。結論のうち $\operatorname{Re}\rho\ge1$ の部分（直線の上の点を含む）は、ランダウの補題の議論から出る。②は、判定法の\textbf{出力}である。
-  \item \textbf{短い版}：証明の頭で、\texttt{entireL\_ne\_zero}（$\operatorname{Re}s\ge1$ で $E_\chi(s)\ne0$。Mathlib の②による）で場合を分け、$\operatorname{Re}\rho\ge1$ ならそれを結論にし、$\operatorname{Re}\rho<1$ だけを 1〜4 で扱う。②は、判定法の\textbf{入力}である。場合分けは、$\rho=1$（$r(1)$ の分母が $0$ で、1〜3 からは何も出ない）と $\operatorname{Re}\rho\ge1$ を一度に片づけるためのものである（上の小節「短い版では、どうか」の最後の段落）。
+  \item \textbf{いまの版}（\lean{New.LFunction_ne_zero_of_primeRemainder_le}）：$\operatorname{Re}s\ge1$ の $s$ も、1〜4 で扱う。結論のうち $\operatorname{Re}s\ge1$ の部分（直線の上の点を含む）は、ランダウの補題の議論から出る。②は、判定法の\textbf{出力}である。
+  \item \textbf{短い版}：証明の頭で、\texttt{entireL\_ne\_zero}（$\operatorname{Re}s\ge1$ で $E_\chi(s)\ne0$。Mathlib の②による）で場合を分け、$\operatorname{Re}s\ge1$ ならそれを結論にし、$\operatorname{Re}s<1$ だけを 1〜4 で扱う。②は、判定法の\textbf{入力}である。場合分けは、$s=1$（$r(1)$ の分母が $0$ で、1〜3 からは何も出ない）と $\operatorname{Re}s\ge1$ を一度に片づけるためのものである（上の小節「短い版では、どうか」の最後の段落）。
 \end{itemize}
 
-\textbf{論理としては、どちらも正しい。}短い版が借りるのは、Mathlib で証明済みの定理で、循環は無い。違うのは、何を入力に使うかだけである。短い版の判定法は「②を前提にして、$\beta<\operatorname{Re}\rho<1$ の零点を消す道具」、いまの版の判定法は「①と、オイラー積と、4 の箱でのひねった $L$ の非零性から、②を含む結論を出す道具」である。ただし、いまの版でも、4 の中で、ひねった $L$ について②を借りている。判定法が、直線の上の非零性を、どこからも借りずに出すのは、注意~\ref{rem:plan-three-lines} の直しの後である（見立て。Lean で確かめていない）。
+\textbf{論理としては、どちらも正しい。}短い版が借りるのは、Mathlib で証明済みの定理で、循環は無い。違うのは、何を入力に使うかだけである。短い版の判定法は「②を前提にして、$\beta<\operatorname{Re}s<1$ の零点を消す道具」、いまの版の判定法は「①と、オイラー積と、4 の箱でのひねった $L$ の非零性から、②を含む結論を出す道具」である。ただし、いまの版でも、4 の中で、ひねった $L$ について②を借りている。判定法が、直線の上の非零性を、どこからも借りずに出すのは、注意~\ref{rem:plan-three-lines} の直しの後である（見立て。Lean で確かめていない）。
 
 \interp 入力に②が要らないのは、ランダウの補題が、結論の範囲を右の方から決めるからである：変換の収束の横座標を、実軸の上で、左へ押し下げていく議論なので、$\operatorname{Re}s$ の大きい所（直線 $\operatorname{Re}s=1$ を含む）は、押し下げの途中で、ついでに片づく。直線の上の点を、先に知っておく必要が無い。
 
@@ -1791,8 +1942,8 @@ $L$ 関数の非零性についての事実を、弱い方から並べる。$\ch
 \midrule
 前半：遠い点 $x_1$ での剰余 & ③。素数定理を、零点の無い領域とタウバー型の定理から、自前で証明して使う（定理~\ref{thm:pnt}） & ①（窓の補題）。ただし、極の型の条件 (c) の証明が②を使う（注意~\ref{rem:plan-polar} の後） & ①（窓の補題を直接の形で。注意~\ref{rem:plan-window-now}） \\[2pt]
 前半：素数の窓（データの存在） & ③（零点の無い領域を $|s-1|\le1/X$ で） & ①（法 $M^2$ の有限個の指標）と、実軸の点 $1+\eta$ での 3-4-1 の不等式。円板の非零性は、その場で示す（注意~\ref{rem:plan-disc}） & 短い版と同じ \\[2pt]
-後半：極の型、定理~\ref{thm:grh} の $\rho=1$ & ①（$s=1$）と、実軸の点 $x>1$ & 極の型の証明は②を使うが、それは条件 (c)（窓の補題のためだけ。上の行）の分で、ランダウの補題の側が要るのは①。$\rho=1$ は判定法の場合分けに含まれる & いまと同じ \\[2pt]
-後半：片側の判定法 & 使わない。②は\textbf{結論として出す} & ②（証明の頭の場合分けで、$\operatorname{Re}\rho\ge1$ を借りる） & いまと同じ \\[2pt]
+後半：極の型、定理~\ref{thm:grh} の $s=1$ & ①（$s=1$）と、実軸の点 $x>1$ & 極の型の証明は②を使うが、それは条件 (c)（窓の補題のためだけ。上の行）の分で、ランダウの補題の側が要るのは①。$s=1$ は判定法の場合分けに含まれる & いまと同じ \\[2pt]
+後半：片側の判定法 & 使わない。②は\textbf{結論として出す} & ②（証明の頭の場合分けで、$\operatorname{Re}s\ge1$ を借りる） & いまと同じ \\[2pt]
 後半：$d$ の選び方 & ②（箱の $\operatorname{Re}s\ge1$ を、場合分けで借りる。ひねった $L$） & 同じ & オイラー積だけ（三線定理の帯を広げる。注意~\ref{rem:plan-three-lines}。見立て） \\[2pt]
 （参考）$d$ の選び方の中の $\sum_{p\equiv a}\log p/p=\infty$（Mathlib） & ①と、実の区間 $[1,2]$ & 同じ & 同じ \\
 \bottomrule
@@ -1801,7 +1952,7 @@ $L$ 関数の非零性についての事実を、弱い方から並べる。$\ch
 
 \textbf{素数の窓の、円板の非零性について。}注意~\ref{rem:plan-disc} の主張（法 $q\le\eta^{-A}$ について一様な、$s=1$ のまわりの半径 $\eta$ の、零点の無い円板）は、③の、$s=1$ の近くだけの弱い形である。しかし、それを入力として仮定するのではなく、①（法 $M^2$ の有限個の指標）と、$\operatorname{Re}s>1$ の点での 3-4-1 の不等式と、固定した円板での上界から、その場で示す（注意~\ref{rem:plan-disc} の後の「証明の筋」）。だから、入力の非零性は①だけである。
 
-\textbf{後半の判定法について。}いまの版の判定法は、②を入力に使わず、結論として出す。結論の範囲 $\operatorname{Re}\rho>\beta$ は $\operatorname{Re}\rho\ge1$ を含み、その部分も、ランダウの補題の議論そのものから出る。非零性を使うのは、ランダウの補題の仮定（実軸の上の留数が負でないこと）を確かめる所だけで、当てる点は実軸の $x\ge1$（$x>1$ はオイラー積で足りる）。短い版は、証明の頭で場合を分け、$\operatorname{Re}\rho\ge1$ を既知の定理（Mathlib）から借りる。二つの版の違いの説明は、節「後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、どこで使うか」 の小節「片側の判定法の、二つの版の違い」に置いた。
+\textbf{後半の判定法について。}いまの版の判定法は、②を入力に使わず、結論として出す。結論の範囲 $\operatorname{Re}s>\beta$ は $\operatorname{Re}s\ge1$ を含み、その部分も、ランダウの補題の議論そのものから出る。非零性を使うのは、ランダウの補題の仮定（実軸の上の留数が負でないこと）を確かめる所だけで、当てる点は実軸の $x\ge1$（$x>1$ はオイラー積で足りる）。短い版は、証明の頭で場合を分け、$\operatorname{Re}s\ge1$ を既知の定理（Mathlib）から借りる。二つの版の違いの説明は、節「後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、どこで使うか」 の小節「片側の判定法の、二つの版の違い」に置いた。
 
 \textbf{まとめ（見立て）。}書き直し（A・B）と、$d$ の選び方の直し（注意~\ref{rem:plan-three-lines}）の後、最終の定理（定理~\ref{thm:grh}）が、$L$ 関数の非零性として数学で依るのは、①（ディリクレ）と、$\operatorname{Re}s>1$ のオイラー積だけになる。そのほかに依るのは、主不等式（定理~\ref{thm:star}）と、非零性の事実ではない道具（ランダウの補題、零点密度、関数等式など。節「変えた後に、何に依るか」の表）である。根拠と、確かめていない所（主不等式の側を網羅していないこと）は、節「後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、どこで使うか」 の小節「結論」に在る。最終の定理の結論（$\operatorname{Re}s>1/2$ での非零性）は②も③も含むので、入力は①、出力は③より強い、という形になる。
 
@@ -1953,9 +2104,9 @@ D & 1 宣言・8 行 & 0 & 触らない。A と一緒に消える \\
   \item \textbf{出力 $W-1\le\log x_1$ は、素数定理のためだけに在る。}\lean{eventually_exists_data}、\lean{CyclotomicTower.Parameters.IsAdmissibleData.toData_spec}、\lean{eventually_exists_data_of_isAdmissibleData} の出力と、\lean{eventually_exists_data_scales} の $x^{\varepsilon/12}\le\log x_1$ の使い手は、素数定理の入口（\lean{eventually_primeRemainder_natCast_le}）だけで、A で一緒に外せる。（決着：注意~\ref{rem:plan-exists} の主張には入れず、系~\ref{cor:scales} の三つ目の出力と一緒に無くなる。）
   \item \textbf{窓の補題（直接の形）とタウバー型の定理は、仮定の形がほぼ同じ。}どちらも、変換が $(F(s)-F(1))/(s-1)$ であることを仮定にする。違いは、$F$ の正則性を要る範囲（固定した閉円板か、広がる領域か）と、結論（窓の一点での片側の評価か、すべての大きい点での絶対値の評価か）。
   \item \textbf{Lean の依存の上では、直線の上の非零性は消えない。}数学として窓の補題に要るのは、一点での $L(1,\chi)\ne0$（主指標でない指標）だけで、主指標は、極なので何も要らない。Mathlib の $L(1,\chi)\ne0$ は、直線の上の非零性の補題の特別な場合として述べてある（\texttt{Mathlib/NumberTheory/LSeries/Nonvanishing.lean:405}）ので、依存には、その名前が出る。数学として要るものと、Lean の依存とは別である。
-  \item \textbf{後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、入力でなく出力にしている。}ランダウの補題が見るのは実軸の上の留数の符号だけで、判定法の結論の $\operatorname{Re}\rho\ge1$ の部分は、議論そのものから出る（節「後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、どこで使うか」）。後半で直線の上の点を議論として使うのは、$d$ の選び方の場合分け（箱の $\operatorname{Re}s\ge1$ を Mathlib から借りる）だけで、(ア) に当たる所は無い。
+  \item \textbf{後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、入力でなく出力にしている。}ランダウの補題が見るのは実軸の上の留数の符号だけで、判定法の結論の $\operatorname{Re}s\ge1$ の部分は、議論そのものから出る（節「後半は、直線 $\operatorname{Re}s=1$ の上の非零性を、どこで使うか」）。後半で直線の上の点を議論として使うのは、$d$ の選び方の場合分け（箱の $\operatorname{Re}s\ge1$ を Mathlib から借りる）だけで、(ア) に当たる所は無い。
   \item \textbf{$s=1$ での非零性は、後半にも本質的（見立て）。}$L(1,\psi)=0$ なら、変換が $s=1$ に二位の極を持ち、極の型が崩れ、ランダウの補題の議論でも、実軸の上の $s=1$ が収束の横座標を留めうる。片側の上からの評価は、素数の足りなさを見ない。だから、最後の定理が数学として要る非零性は、$L(1,\chi)\ne0$（ひねり $\psi\chi_d$ を含む）とオイラー積に絞れる。
-  \item \textbf{短い版は、直線の上の点を、いまの版より多く使う。}判定法の場合分け（$\operatorname{Re}\rho\ge1$ を借りる）、極の型の条件 (c)、$d$ の選び方の三か所。いまの版は $d$ の選び方の一か所。短い版の形を取り入れるとき、判定法の場合分けは取り入れない方がよい（見立て）。
+  \item \textbf{短い版は、直線の上の点を、いまの版より多く使う。}判定法の場合分け（$\operatorname{Re}s\ge1$ を借りる）、極の型の条件 (c)、$d$ の選び方の三か所。いまの版は $d$ の選び方の一か所。短い版の形を取り入れるとき、判定法の場合分けは取り入れない方がよい（見立て）。
   \item \textbf{$d$ の選び方の場合分けは、三線定理の帯を広げれば外せる（コードの書き換えの考え。Lean で確かめていない）。}\lean{three_lines_bound_of_LFunction_eq_zero} の仮定を $\operatorname{Re}s\le2$ に、\lean{eventually_rpow_lt_thetaTailIntegral} の長方形を $[1/2,2]\times[-H,H]$ に替え、$\operatorname{Re}s>2$ はオイラー積で外す（注意~\ref{rem:plan-three-lines}）。数行の直しの見込み。
   \item \textbf{非零性の補題を、当てる点で分ける（コードの書き換えの考え）。}\lean{entireL_ne_zero}（$\operatorname{Re}s\ge1$）と \lean{analyticAt_logDerivMean_of_one_le_re} の使い手は、どれも $\operatorname{Re}s>1$、$s=1$、実数 $x\ge1$ にしか当てていない。$\operatorname{Re}s>1$ の版（オイラー積）、$s=1$ の版、実軸の半直線 $[1,\infty)$ の版に分ければ、主張から、どの点を使うかが読める。\lean{analyticOrderAt_entireL_ne_top} は $s=1$ でなく $\operatorname{Re}s>1$ の一点（たとえば $s=2$）から出せる。Lean の依存の上では、Mathlib の直線の補題の名前は残る（$L(1,\chi)\ne0$ がその系として述べてあるため）。
   \item \textbf{文書の誤り（ほかの章）。}系~\ref{cor:line} の証明の (3) は、関数等式の補題 \lean{ClassField.gammaFactor_eq_zero_or_LFunction_one_sub_eq_zero} を「Mathlib の」と書いているが、いまの版の補題である（\src{NumberTheory/ClassField/Analytic/ZeroSymmetry.lean:67}）。この章だけを直す約束なので、そこは直していない。
