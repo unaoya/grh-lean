@@ -890,9 +890,17 @@ $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素な正の整数とする。$R
   \item $\beta > 1/2$ は実数。
   \item $H \in \mathbb{R}$。
   \item $a \in (\mathbb{Z}/N)^\times$。
-  \item 類 $a$ のどの素数も $\equiv 7 \pmod 8$ で $N$ と素。
+  \item 任意の素数 $p$ について：$p \equiv a \pmod N$ ならば、$p \equiv 7 \pmod 8$ かつ $p \nmid N$。
 \end{itemize}
-このとき類 $a$ の素数 $d$ で、法 $N$ のどの指標 $\xi$ についても $L(s,\xi\cdot(\cdot/d))$ が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le H$ の $s\in\mathbb{C}$ で消えないものが在る。ここで $(\cdot/d)$ はルジャンドル記号（$K=\mathbb{Q}(\sqrt{-d})$ の $\chi_K$）で、$\xi\cdot(\cdot/d)$ は $\xi$ をそれでひねった指標（\lean{quadTwist ξ d}）。
+このとき、次の二つを満たす素数 $d$ が在る。
+\begin{itemize}[nosep]
+  \item $d \equiv a \pmod N$。
+  \item $K = \mathbb{Q}(\sqrt{-d})$ とおき、$\chi_K$ を、その二次の指標（定義~\ref{def:lambda}）とする。法 $N$ の任意のディリクレ指標 $\xi$ と、$\operatorname{Re}s \ge \beta$ かつ $|\operatorname{Im}s| \le H$ を満たす任意の $s \in \mathbb{C}$ について
+  \[
+    E_{\xi\chi_K}(s) \ne 0 .
+  \]
+\end{itemize}
+ここで $\xi\chi_K$ は、$\xi$ を $\chi_K$ でひねった指標（\lean{quadTwist ξ d}）、$E_{\xi\chi_K}$ は、$L(s,\xi\chi_K)$ を整関数にしたもの（この節の $E_\chi$）。$s \ne 1$ では、$E_{\xi\chi_K}(s) \ne 0$ は $L(s,\xi\chi_K) \ne 0$ と同じである。
 \end{lemma}
 docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
 

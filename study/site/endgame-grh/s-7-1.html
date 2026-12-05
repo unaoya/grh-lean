@@ -18,7 +18,7 @@
 <p>A〜C を合わせると、前半（主不等式から片側の評価まで）の主張の形が変わる。変えた後の形（利用者が 2026-12-05 に決めたもの）を、この節の小節「変えた後の、前半の形」に、表と依存の図でまとめる。</p>
 </div>
 <p>この章の節は、次の順に並べる。前半の形（この節）<span class="math inline">\(\to\)</span> 入力（節「データの存在（入力 1。<span class="math inline">\(x_1\)</span> を引数に取る形）」、その証明が使う素数の窓の入力の節「B：<span class="math inline">\(s=1\)</span> の近くの円板」、入力 2 の節「A：窓の補題」）<span class="math inline">\(\to\)</span> 筋（節「主不等式の四つの定数…」、節「データごとの片側の上界（筋 2）」、節「片側の評価（筋 3）」）<span class="math inline">\(\to\)</span> 補助（節「補助の補題：床の評価（C）と、D」）<span class="math inline">\(\to\)</span> 後半の話（節「後半は、直線 <span class="math inline">\(\operatorname{Re}s=1\)</span> の上の非零性を、どこで使うか」、節「ラプラス変換を、前半と後半で、二度使うのは、なぜか」）<span class="math inline">\(\to\)</span> まとめ（節「使う事実の強さと、代わりの議論の難しさ」、節「変えた後に、何に依るか」、節「大きさの見積もり」、節「書いていて分かったこと・残る問い」）。</p>
-<h3 id="zztok414zz-変えた後の前半の形"><span class="secno" data-lv="2">7.1.1</span> 変えた後の、前半の形</h3>
+<h3 id="zztok415zz-変えた後の前半の形"><span class="secno" data-lv="2">7.1.1</span> 変えた後の、前半の形</h3>
 <p>前半の主張を、入力二つと、筋三つに絞る（利用者が決めた形。Lean の側への依頼は <span class="src">study/notes/refactor-handoff.md</span> の節「レーン F」の段 2）。</p>
 <ul>
 <li><p><strong>入力 1：データの存在</strong>（注意 <a class="ref" href="s-7-2.html#rem:plan-exists">7.2</a>）。十分大きい整数 <span class="math inline">\(x\)</span> に、係数 <span class="math inline">\(c\in(0,x^{\varepsilon}]\)</span> が在って、窓 <span class="math inline">\(10^6\log x\le\log X_1\le x^{\varepsilon/6}\)</span> のどの整数 <span class="math inline">\(X_1\)</span> にも、スケール <span class="math inline">\(x\)</span>、<span class="math inline">\(x_1=X_1\)</span> で、<span class="math inline">\(\log b\le2x^{\varepsilon}\)</span>、<span class="math inline">\(\sqrt x\le m\)</span>、<span class="math inline">\(\#\Phi_a/\#\Phi_b=c\)</span> の許容されるデータが在る。前半の筋からは、一つの入力として引くだけで、証明の話は独立した節に置く。</p></li>
@@ -114,7 +114,7 @@
 </ul>
 <p><strong>整数の段を、無くせない理由。</strong>許容されるデータのスケール <span class="math inline">\(x\)</span> は整数である（定義 <a class="ref" href="s-2-1.html#def:data">2.3</a> の 1。Lean の欄 <code>natX</code>）。主不等式（定理 <a class="ref" href="s-2-2.html#thm:star">2.6</a>）はデータごとの主張なので、そこから評価が出るのは、整数の点 <span class="math inline">\(x\)</span> での <span class="math inline">\(R_{d,q_0}(x)\)</span> だけである。実数 <span class="math inline">\(y\)</span> には、<span class="math inline">\(x=\lfloor y\rfloor\)</span> と取って、床の評価で移るほかない。だから、段そのものは、片側の評価の証明の段 (i)・(iv)・(v) として残る。</p>
 <p><strong>失うもの。</strong>整数の点での評価の、定数まで書いた式が、主張としては消える。式は、片側の評価の証明の段 (iv) に定数まで書き、Lean でも、証明の中の注釈に書く（レーン F の項 7。人の指示）。畳んだ証明が読みにくいほど長くなれば、名前の付いた補題に戻せる（同じ項）。</p>
-<h3 id="zztok453zz-候補-ad-と前半の段"><span class="secno" data-lv="2">7.1.2</span> 候補 A〜D と、前半の段</h3>
+<h3 id="zztok454zz-候補-ad-と前半の段"><span class="secno" data-lv="2">7.1.2</span> 候補 A〜D と、前半の段</h3>
 <p>候補ごとに、前半の段が、どう変わるかを見る。</p>
 <p>前半の筋を、いまと、変えた後で並べる。</p>
 <div class="center">

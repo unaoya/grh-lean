@@ -79,12 +79,17 @@
 <li><p><span class="math inline">\(\beta &gt; 1/2\)</span> は実数。</p></li>
 <li><p><span class="math inline">\(H \in \mathbb{R}\)</span>。</p></li>
 <li><p><span class="math inline">\(a \in (\mathbb{Z}/N)^\times\)</span>。</p></li>
-<li><p>類 <span class="math inline">\(a\)</span> のどの素数も <span class="math inline">\(\equiv 7 \pmod 8\)</span> で <span class="math inline">\(N\)</span> と素。</p></li>
+<li><p>任意の素数 <span class="math inline">\(p\)</span> について：<span class="math inline">\(p \equiv a \pmod N\)</span> ならば、<span class="math inline">\(p \equiv 7 \pmod 8\)</span> かつ <span class="math inline">\(p \nmid N\)</span>。</p></li>
 </ul>
-<p>このとき類 <span class="math inline">\(a\)</span> の素数 <span class="math inline">\(d\)</span> で、法 <span class="math inline">\(N\)</span> のどの指標 <span class="math inline">\(\xi\)</span> についても <span class="math inline">\(L(s,\xi\cdot(\cdot/d))\)</span> が <span class="math inline">\(\beta \le \operatorname{Re}s\)</span>、<span class="math inline">\(|\operatorname{Im}s| \le H\)</span> の <span class="math inline">\(s\in\mathbb{C}\)</span> で消えないものが在る。ここで <span class="math inline">\((\cdot/d)\)</span> はルジャンドル記号（<span class="math inline">\(K=\mathbb{Q}(\sqrt{-d})\)</span> の <span class="math inline">\(\chi_K\)</span>）で、<span class="math inline">\(\xi\cdot(\cdot/d)\)</span> は <span class="math inline">\(\xi\)</span> をそれでひねった指標（<span class="lean"><code>quadTwist ξ d</code></span>）。</p>
+<p>このとき、次の二つを満たす素数 <span class="math inline">\(d\)</span> が在る。</p>
+<ul>
+<li><p><span class="math inline">\(d \equiv a \pmod N\)</span>。</p></li>
+<li><p><span class="math inline">\(K = \mathbb{Q}(\sqrt{-d})\)</span> とおき、<span class="math inline">\(\chi_K\)</span> を、その二次の指標（定義 <a class="ref" href="s-1-3.html#def:lambda">1.3</a>）とする。法 <span class="math inline">\(N\)</span> の任意のディリクレ指標 <span class="math inline">\(\xi\)</span> と、<span class="math inline">\(\operatorname{Re}s \ge \beta\)</span> かつ <span class="math inline">\(|\operatorname{Im}s| \le H\)</span> を満たす任意の <span class="math inline">\(s \in \mathbb{C}\)</span> について <span class="math display">\[E_{\xi\chi_K}(s) \ne 0 .\]</span></p></li>
+</ul>
+<p>ここで <span class="math inline">\(\xi\chi_K\)</span> は、<span class="math inline">\(\xi\)</span> を <span class="math inline">\(\chi_K\)</span> でひねった指標（<span class="lean"><code>quadTwist ξ d</code></span>）、<span class="math inline">\(E_{\xi\chi_K}\)</span> は、<span class="math inline">\(L(s,\xi\chi_K)\)</span> を整関数にしたもの（この節の <span class="math inline">\(E_\chi\)</span>）。<span class="math inline">\(s \ne 1\)</span> では、<span class="math inline">\(E_{\xi\chi_K}(s) \ne 0\)</span> は <span class="math inline">\(L(s,\xi\chi_K) \ne 0\)</span> と同じである。</p>
 </div>
 <p>docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の <span class="math inline">\(\sum\log p/p\)</span> の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。</p>
-<h3 id="zztok333zz-片側の判定法"><span class="secno" data-lv="2">5.1.3</span> 片側の判定法</h3>
+<h3 id="zztok334zz-片側の判定法"><span class="secno" data-lv="2">5.1.3</span> 片側の判定法</h3>
 <div class="env thm" data-num="5.8" id="thm:criterion"><p class="env-head"><span class="env-name">定理 5.8</span><span class="env-title">（片側の判定法）</span></p>
 
 <p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean#L37"><code>LFunction_ne_zero_of_primeRemainder_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean#L37"><span class="src">New/Criterion.lean:37</span></a></p>
@@ -103,7 +108,7 @@
 <div class="env ex" data-num="5.9"><p class="env-head"><span class="env-name">注意 5.9</span></p>
 <p><strong>解釈</strong>（推測を含む）：係数が非負のディリクレ級数（ラプラス変換）は収束座標の上の実の点に特異点を持つ、という Landau の定理の型の議論。<span class="math inline">\(\lambda \ge 0\)</span>（注意 <a class="ref" href="s-1-3.html#rem:nonneg">1.4</a>）と、ひねった側の零点を <span class="math inline">\(d\)</span> の選び方で避けることで留数の符号がそろう。そのため、仮定は一つの <span class="math inline">\(d\)</span> ではなく類の全部の素数 <span class="math inline">\(d\)</span> での評価になっている。ファイルの冒頭によれば、仮定は <span class="math inline">\(L\)</span> の実零点について何も要求しない（関連：Landau 1905、Montgomery–Vaughan §15.1–15.2、Suzuki arXiv 2411.07436）。</p>
 </div>
-<h3 id="zztok342zz-片側の判定法の見方"><span class="secno" data-lv="2">5.1.4</span> 片側の判定法の見方</h3>
+<h3 id="zztok343zz-片側の判定法の見方"><span class="secno" data-lv="2">5.1.4</span> 片側の判定法の見方</h3>
 <p>定理 <a class="ref" href="#thm:criterion">5.8</a> について、見方を五つ、注意として述べる。</p>
 <div class="env ex" data-num="5.10"><p class="env-head"><span class="env-name">注意 5.10</span><span class="env-title">（明示公式との対応）</span></p>
 <p>仕組みは、素数定理の誤差とゼータの零点を結ぶ明示公式と同じである。ゼータでは <span class="math inline">\(\sum\Lambda(n)n^{-s} = -\zeta&#39;/\zeta(s)\)</span> で、<span class="math inline">\(\psi(x) = \sum_{n\le x}\Lambda(n)\)</span> の変換は <span class="math inline">\(s=1\)</span>（主項 <span class="math inline">\(x\)</span>）と <span class="math inline">\(\zeta\)</span> の零点に極を持ち、明示公式 <span class="math inline">\(\psi(x) - x = -\sum_{s_0} x^{s_0}/s_0 - \cdots\)</span> により、零点の実部が誤差の大きさを決める（だから <span class="math inline">\(\psi(x) - x = O(x^{1/2+\varepsilon})\)</span> とリーマン予想は同値。von Koch 1901）。ここでは</p>
