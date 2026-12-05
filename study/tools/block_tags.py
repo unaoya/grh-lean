@@ -296,7 +296,10 @@ def bref_text(b, same, title, short=False):
             return "\\ref{" + b["seclabel"] + "}"
         return "節「" + b["sec_in"] + "」" if b["sec_in"] else "（" + b["id"] + "）"
     t = "" if short else "「" + title + "」"
-    if b["sec_top"]:
+    app = re.match(r"付録\s*(?:[A-Z]|\\theapp)\s*[：:]\s*(.*)$", b["sec_top"] or "")
+    if app:      # 付録の題「付録 A：…」「付録 \theapp：…」は、文字を落として「付録「…」」と出す（文字は、相手の文書の数え方なので）
+        t += ("の" if t else "") + "付録「" + app.group(1) + "」"
+    elif b["sec_top"]:
         t += ("の" if t else "") + ("" if b["sec_top"].startswith("付録") or b["sec_top"] == "この文書について" or "前置き" in b["sec_top"] else "章") + "「" + b["sec_top"] + "」"
     if b["title"] and name:
         t += "の" + name + "「" + b["title"] + "」"
