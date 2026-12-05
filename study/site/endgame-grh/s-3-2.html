@@ -1,64 +1,87 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3.2 後半の見取り図 — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
+<title>3.2 段階 2：片側の評価 — 主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</title><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'none',macros:{ord:'\\\\operatorname{ord}'}},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>全体の流れ</a><ol><li><a href="s-3-1.html" class=""><span class="no">3.1</span>前半の見取り図</a></li><li><a href="s-3-2.html" class="cur"><span class="no">3.2</span>後半の見取り図</a></li></ol></li><li><a href="s-4.html" class=""><span class="no">4</span>前半：主不等式から片側の評価へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-6.html" class=""><span class="no">6</span>要点</a></li><li><a href="s-7.html" class=""><span class="no">7</span>書き直しの議論：形式化を変えると、こうなるはず</a></li><li><a href="s-8.html" class=""><span class="no">8</span>読んでいない所</a></li></ol></nav>
-<main><div class="crumb"><a href="index.html">目次</a> › <a href="s-3.html">3 全体の流れ</a></div>
-<h2 id="s-3-2"><span class="secno" data-lv="1">3.2</span> 後半の見取り図</h2>
-<div class="center">
-<div class="tablewrap"><table>
-<thead>
-<tr class="header">
-<th style="text-align: right;">段階</th>
-<th style="text-align: left;">番号</th>
-<th style="text-align: left;">Lean</th>
-<th style="text-align: left;">内容</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">—</td>
-<td style="text-align: left;">定理 <a class="ref" href="s-4-3.html#thm:onesided">4.13</a></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L204"><code>eventually_primeRemainder_le_rpow</code></a></td>
-<td style="text-align: left;">片側の評価（前半の結論）</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">定理 <a class="ref" href="s-5-1.html#thm:criterion">5.9</a></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Criterion.lean#L37"><code>New.LFunction_ne_zero_of_primeRemainder_le</code></a></td>
-<td style="text-align: left;">片側の判定法</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L244"><code>New.grh</code></a></td>
-<td style="text-align: left;"><span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> で <span class="math inline">\(L(s,\chi)\ne0\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: left;">系 <a class="ref" href="s-5-3.html#cor:line">5.21</a>・<a class="ref" href="s-5-3.html#cor:zeta">5.24</a>・<a class="ref" href="s-5-3.html#cor:rh">5.26</a></td>
-<td style="text-align: left;"><a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/Main.lean#L31"><code>New.zeros_on_line</code></a> ほか</td>
-<td style="text-align: left;">臨界線、リーマン予想</td>
-</tr>
-</tbody>
-</table></div>
-</div>
-<div class="center">
-<p><div class="figure"><img src="fig-edf836a36ea3.svg" alt="図"></div></p>
-</div>
-<p><span>破線：系 <a class="ref" href="s-5-3.html#cor:line">5.21</a> は「定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> の結論を仮定すれば、零点は臨界線の上にある」という形の主張で、定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> を仮定として受け取る。Lean の依存としては定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> を使っておらず、二つを合わせるのは <span class="src">Main.lean</span>（系 <a class="ref" href="s-5-3.html#cor:zeta">5.24</a> も同じ形で、系 <a class="ref" href="s-5-3.html#cor:rh">5.26</a> が定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> と合わせる）。</span></p>
-<p><span>点線の枠（補題 <a class="ref" href="s-4-2.html#lem:laplace">4.8</a>・<a class="ref" href="s-4-2.html#lem:lseries">4.7</a>）は、前半のグラフにある補題である。素数定理（定理 <a class="ref" href="s-4-2.html#thm:pnt">4.9</a>）と、補題 <a class="ref" href="s-5-1.html#lem:polar">5.6</a> の両方が使う。</span></p>
-<p>後半の構造は、次のとおりである。後半は「剰余の片側の評価 <span class="math inline">\(\Rightarrow\)</span> 半平面に零点が無い」という古典的な枠組みである。前半の結論を、その仮定に差し込む。三つの段階で進む。</p>
-<ol>
-<li><p><strong>片側の判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.9</a>）を示す。</strong> 剰余と <span class="math inline">\(L\)</span> 関数が結びつく所で、Landau 型の古典的な議論である。主張は、類 <span class="math inline">\(d \equiv d_0 \pmod{q_0}\)</span> の<em>すべての</em>素数 <span class="math inline">\(d\)</span> について片側の評価 <span class="math inline">\(R_{d,q_0}(x) \le x^{\beta-1}\)</span> が成り立てば、<span class="math inline">\(\operatorname{Re}s &gt; \beta\)</span> で <span class="math inline">\(L(s,\psi) \ne 0\)</span>、というもの。前半の結論は使わない。材料は三つ。</p>
-<ol>
-<li><p><strong>留数の式</strong>（補題 <a class="ref" href="s-5-1.html#lem:polar">5.6</a>）：剰余のラプラス変換は、<span class="math inline">\(L\)</span> 関数の零点に極を持つ。補題 <a class="ref" href="s-5-1.html#lem:Gres">5.5</a>（<span class="math inline">\(G_{d,q}\)</span> の留数）と、補題 <a class="ref" href="s-4-2.html#lem:laplace">4.8</a>・<a class="ref" href="s-4-2.html#lem:lseries">4.7</a>（ラプラス変換の式）から出る。</p></li>
-<li><p><strong>Landau の補題</strong>（補題 <a class="ref" href="s-5-1.html#lem:landau">5.3</a>）：片側の評価 <span class="math inline">\(E(v)\le e^{(\beta-1)v}\)</span> が与える正値性 <span class="math inline">\(e^{(\beta-1)v}-E(v)\ge0\)</span> と、実軸の上で留数が負にならないことから、極の無い領域が出る（注意 <a class="ref" href="s-5-1.html#rem:residue-sign">5.7</a>）。</p></li>
-<li><p><strong>素数 <span class="math inline">\(d\)</span> の選び方</strong>（補題 <a class="ref" href="s-5-1.html#lem:choose-d">5.8</a>）：ひねった <span class="math inline">\(L(s,\psi\chi_K)\)</span> の零点を避けるように、<span class="math inline">\(d\)</span> を選ぶ。仮定が「すべての <span class="math inline">\(d\)</span> について」なのは、このためである。</p></li>
-</ol></li>
-<li><p><strong>片側の評価（定理 <a class="ref" href="s-4-3.html#thm:onesided">4.13</a>）と片側の判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.9</a>）を合わせて、定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> を出す。</strong> 示したい零点 <span class="math inline">\(s_0\)</span>（<span class="math inline">\(\operatorname{Re}s_0 &gt; 1/2\)</span>）に対し、<span class="math inline">\(1/2 &lt; \beta &lt; \operatorname{Re}s_0\)</span> を取り、<span class="math inline">\(\varepsilon = \beta - 1/2\)</span> とする。すると定理 <a class="ref" href="s-4-3.html#thm:onesided">4.13</a> の結論が、定理 <a class="ref" href="s-5-1.html#thm:criterion">5.9</a> の仮定になる。結論は、<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> で <span class="math inline">\(L(s,\chi)\ne0\)</span>。</p></li>
-<li><p><strong>定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> から、リーマン予想（系 <a class="ref" href="s-5-3.html#cor:rh">5.26</a>）へ。</strong> 関数等式により、<span class="math inline">\(\operatorname{Re}s&gt;1/2\)</span> での非消滅から、零点が臨界線の上にあることが出る（系 <a class="ref" href="s-5-3.html#cor:line">5.21</a>。ゼータの場合が系 <a class="ref" href="s-5-3.html#cor:zeta">5.24</a>）。これを定理 <a class="ref" href="s-5-2.html#thm:grh">5.17</a> と合わせたものが系 <a class="ref" href="s-5-3.html#cor:rh">5.26</a> である。</p></li>
-</ol>
+</head><body><div class="wrap"><nav class="side"><a class="home" href="../">← 読解ノートの入口</a><a class="doc" href="index.html">主不等式からリーマン予想まで grh-lean（grh 版）の Lean のコードに沿った解説</a><ol><li><a href="s-1.html" class=""><span class="no">1</span>誤差項とは何か</a></li><li><a href="s-2.html" class=""><span class="no">2</span>Alpöge の証明の設定と主不等式</a></li><li><a href="s-3.html" class=""><span class="no">3</span>前半：主不等式から片側の評価へ</a><ol><li><a href="s-3-1.html" class=""><span class="no">3.1</span>段階 1：主不等式から、一つのデータについての評価へ</a></li><li><a href="s-3-2.html" class="cur"><span class="no">3.2</span>段階 2：片側の評価</a></li></ol></li><li><a href="s-4.html" class=""><span class="no">4</span>後半：片側の評価からリーマン予想へ</a></li><li><a href="s-5.html" class=""><span class="no">5</span>要点</a></li><li><a href="s-6.html" class=""><span class="no">6</span>書き直しの議論：形式化を変えると、こうなるはず</a></li><li><a href="s-7.html" class=""><span class="no">7</span>読んでいない所</a></li></ol></nav>
+<main><div class="crumb"><a href="index.html">目次</a> › <a href="s-3.html">3 前半：主不等式から片側の評価へ</a></div>
+<h2 id="s-3-2"><span class="secno" data-lv="1">3.2</span> 段階 2：片側の評価</h2>
+<p>系 <a class="ref" href="s-3-1.html#cor:Rx">3.3</a> を、まず、具体的な整数 <span class="math inline">\(x\)</span> での評価（命題 <a class="ref" href="#prop:int">3.11</a>）にし、それを、実数での評価（定理 <a class="ref" href="#thm:onesided">3.13</a>）に移す。外から持ってくるものが二つある：許容されるデータの存在と、素数定理。</p>
+<h3 id="zztok190zz-許容されるデータの存在"><span class="secno" data-lv="2">3.2.1</span> 許容されるデータの存在</h3>
+<div class="env thm" data-num="3.4" id="prop:exists"><p class="env-head"><span class="env-name">命題 3.4</span><span class="env-title">（許容されるデータの存在）</span></p>
 
-<div class="pager"><span><a href="s-3-1.html">← 3.1 前半の見取り図</a></span><span><a href="s-4.html">4 前半：主不等式から片側の評価へ →</a></span></div></main></div></body></html>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L509"><code>eventually_exists_data</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L509"><span class="src">New/NumberTheory/DataExistence/Existence.lean:509</span></a></p>
+<p><span class="math inline">\(0 &lt; \varepsilon &lt; 1/100\)</span> とする。十分大きいどの整数 <span class="math inline">\(x\)</span> にも、パラメータ <span class="math inline">\(P\)</span> の許容されるデータ <span class="math inline">\(D\)</span> で、<span class="math inline">\(D\)</span> のスケール <span class="math inline">\(x\)</span> が与えられた <span class="math inline">\(x\)</span> に等しく、</p>
+<ul>
+<li><p><span class="math inline">\(x_1 = \lfloor \exp(x^{\varepsilon/6}) \rfloor\)</span>、</p></li>
+<li><p><span class="math inline">\(b\)</span> は <span class="math inline">\(\exp(x^\varepsilon)\)</span> を超える <span class="math inline">\(q_1x_1\)</span> の倍数のうち最小のもの、</p></li>
+<li><p><span class="math inline">\(m\)</span> は <span class="math inline">\(\sqrt x\)</span> 以上の最小の <span class="math inline">\(2\)</span> のべき、<span class="math inline">\(r\)</span> は <span class="math inline">\(x^5\)</span> 以上の最小の <span class="math inline">\(3\)</span> のべき</p></li>
+</ul>
+<p>となるものが在る。このとき <span class="math inline">\(x^{\varepsilon/6} - 1 \le \log x_1\)</span>、<span class="math inline">\(x^\varepsilon \le \log b \le x^\varepsilon + 1\)</span>。</p>
+</div>
+<div class="env ex" data-num="3.5"><p class="env-head"><span class="env-name">注意 3.5</span><span class="env-title">（構成）</span></p>
+<p>ファイルの冒頭の説明と、存在の証明（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/Existence.lean#L421"><code>CyclotomicTower.Parameters.IsLargeScale.exists_isAdmissibleData</code></a>）を書き手が通読したこと（終わりから二つ目の章の小節「<span class="math inline">\(x_1\)</span> を動かしても、データの存在は通るか」「データの存在を二段に分ける」）による。選ぶ順は <span class="math inline">\(x\to W=x^{\varepsilon/6}\to(m,r,s)\to\Phi_b\to x_1\to b\to p_0,p_1\to p_N\)</span>。スケール、<span class="math inline">\(m\)</span>、<span class="math inline">\(r\)</span>、<span class="math inline">\(s\)</span>、体 <span class="math inline">\(E\)</span> は <span class="math inline">\(x\)</span> から上のとおり決まる。<span class="math inline">\(b\)</span> の素点は <span class="math inline">\(-g^e\)</span>（<span class="math inline">\(g = 1 + 3l_0q_0\)</span>、<span class="math inline">\(e\)</span> は <strong>Behrend 型の集合</strong>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/NumberTheory/DataExistence/BehrendPlaces.lean#L68"><code>behrendExponents_spec</code></a>、Shapira 2006）の形の素点。素数 <span class="math inline">\(p_0, p_1, p_N\)</span> は算術級数の素数の窓（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/PrimeNumberTheorem/Primes.lean#L392"><code>exists_prime_modEq_one_log_mem</code></a>、<strong>ジーゲル–ウォルフィッツの定理</strong>の帰結）から、<span class="math inline">\(\pi_M\bar\pi_M = p_0p_1\)</span> の <span class="math inline">\(\pi_M\)</span> は <span class="math inline">\(K\)</span> の類群での鳩の巣論法から、<span class="math inline">\(\pi_N\bar\pi_N = p_N\)</span> の <span class="math inline">\(\pi_N\)</span> は二平方和の議論から得る。定数が実効的でなくても、十分大きい <span class="math inline">\(x\)</span> での存在だけを使うので差し支えない。</p>
+</div>
+<div class="env thm" data-num="3.6"><p class="env-head"><span class="env-name">系 3.6</span><span class="env-title">（スケールの大きさを抑えた、許容されるデータの存在）</span></p>
+<p><span class="anchor" id="cor:scales"></span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L75"><code>eventually_exists_data_scales</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L75"><span class="src">New/OneSidedBound.lean:75</span></a></p>
+<p><span class="math inline">\(0&lt;\varepsilon&lt;1/100\)</span> のとき、十分大きいどの整数 <span class="math inline">\(x\)</span> にも、スケール <span class="math inline">\(x\)</span> の許容されるデータで <span class="math inline">\(\log b \le 2x^\varepsilon\)</span>、<span class="math inline">\(\sqrt x \le m\)</span>、<span class="math inline">\(x^{\varepsilon/12} \le \log x_1\)</span> のものが在る。</p>
+</div>
+<h3 id="zztok200zz-素数定理"><span class="secno" data-lv="2">3.2.2</span> 素数定理</h3>
+<p>素数定理の証明は、剰余 <span class="math inline">\(R_{d,q}\)</span> のラプラス変換を使う。その式を先に述べる（<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean</span>。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。この二つの補題は、後半の片側の判定法でも使う。以下、<span class="math inline">\(E_\psi\)</span> は <span class="math inline">\(L(s,\psi)\)</span> に対応する整関数（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean#L75"><code>entireL</code></a>。定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> の後を参照）。</p>
+<div class="env thm" data-num="3.7" id="lem:lseries"><p class="env-head"><span class="env-name">補題 3.7</span><span class="env-title">（重みのディリクレ級数）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L261"><code>LSeries_lambdaKResidueClass_eq_add_logDerivMean</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:261</span></p>
+<p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素な正の整数とする（定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> と同じ <span class="math inline">\(d\)</span>、<span class="math inline">\(q\)</span>）。<span class="math inline">\(\lambda_{d,q}\)</span> は定義 <a class="ref" href="s-1-3.html#def:lambda">1.3</a> の重み、<span class="math inline">\(E_\psi\)</span>、<span class="math inline">\(E_{\psi\chi_K}\)</span> は定義 <a class="ref" href="s-4-1.html#def:entireL">4.4</a> の整関数とする。<span class="math inline">\(\operatorname{Re}s &gt; 1\)</span> の <span class="math inline">\(s\in\mathbb{C}\)</span> で <span class="math display">\[\sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
+  \qquad
+  G_{d,q}(s) = \frac{1}{\varphi(q)}\Bigl( \sum_{\psi \bmod q}\Bigl(\frac{E_{\psi\chi_K}&#39;}{E_{\psi\chi_K}}(s) - \frac{E_\psi&#39;}{E_\psi}(s)\Bigr) - 1 \Bigr).\]</span></p>
+</div>
+<div class="proof">
+<p><em>証明の筋（証明の注釈による）.</em> 指標の直交性 <span class="math inline">\(\mathbf{1}_{n \equiv 1 \bmod q} = \frac{1}{\varphi(q)}\sum_\psi \psi(n)\)</span> から <span class="math inline">\(\lambda_{d,q}(n) = \frac{1}{\varphi(q)}\sum_\psi\bigl(\psi(n)\Lambda(n) - \psi\chi_K(n)\Lambda(n)\bigr)\)</span>。 <span class="math inline">\(\sum_n \psi(n)\Lambda(n)n^{-s} = -L&#39;/L(s,\psi)\)</span> なので <span class="math display">\[\sum_n \lambda_{d,q}(n)n^{-s} = \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\Bigl( -\frac{L&#39;}{L}(s,\psi) + \frac{L&#39;}{L}(s,\psi\chi_K) \Bigr).\]</span> ひねった <span class="math inline">\(\psi\chi_K\)</span> は主指標にならない（<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/Analytic/EntireLFunction.lean#L60"><code>quadTwist_ne_one</code></a>）ので、<span class="math inline">\(s=1\)</span> の極 <span class="math inline">\(1/(s-1)\)</span> は <span class="math inline">\(\psi = 1\)</span> の項だけから出る。それを分けたものが <span class="math inline">\(G_{d,q}\)</span>。 ◻</p>
+</div>
+<div class="env thm" data-num="3.8" id="lem:laplace"><p class="env-head"><span class="env-name">補題 3.8</span><span class="env-title">（剰余のラプラス変換）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean#L292"><code>integral_primeRemainder</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:292</span></p>
+<p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素な正の整数とする。<span class="math inline">\(R_{d,q}\)</span> は定義 <a class="ref" href="s-1-3.html#def:R">1.5</a> の剰余、<span class="math inline">\(G_{d,q}\)</span> は補題 <a class="ref" href="#lem:lseries">3.7</a> の関数とする。<span class="math inline">\(\operatorname{Re}s &gt; 2\)</span> の <span class="math inline">\(s\in\mathbb{C}\)</span> で <span class="math display">\[\int_0^\infty R_{d,q}(e^v)\, e^{(1-s)v}\, dv = \frac{1}{s-1}\Bigl( \frac{G_{d,q}(s)}{s} - \operatorname{Re}G_{d,q}(1) \Bigr).\]</span></p>
+</div>
+<p>重み <span class="math inline">\((1/n - 1/x)\)</span> の部分和を変換すると <span class="math inline">\(1/(s(s-1))\)</span> が掛かる。主項 <span class="math inline">\(\log x/\varphi(q)\)</span> は <span class="math inline">\(s/(\varphi(q)(s-1))\)</span> の極を打ち消し、定数 <span class="math inline">\(c_{d,q} = \operatorname{Re}G_{d,q}(1)\)</span> は <span class="math inline">\(s=1\)</span> の極を打ち消す。右辺は <span class="math inline">\(G_{d,q}\)</span> で書けているので、変換は <span class="math inline">\(\mathbb{C}\)</span> 全体の有理型関数に延びる。</p>
+<div class="env thm" data-num="3.9" id="thm:pnt"><p class="env-head"><span class="env-name">定理 3.9</span><span class="env-title">（素数定理）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean#L200"><code>eventually_abs_primeRemainder_le</code></a><br>Lean の場所：<span class="src">NumberTheory/ClassField/NumberTheory/Zeros/PrimeNumberTheorem.lean:200</span></p>
+<p><span class="math inline">\(d \ne 2\)</span> を素数、<span class="math inline">\(q\)</span> を <span class="math inline">\(d\)</span> と素な正の整数とする。どの自然数 <span class="math inline">\(B\)</span> についても、十分大きい実数 <span class="math inline">\(y\)</span> で <span class="math display">\[|R_{d,q}(y)| \le (\log y)^{-B}.\]</span></p>
+</div>
+<p>docstring によれば、<span class="math inline">\(v \mapsto R_{d,q}(e^v)\)</span> のラプラス変換にタウバー型の定理を当てて示す。ジーゲル–ウォルフィッツの定理からも出る。</p>
+<div class="env thm" data-num="3.10" id="lem:x1"><p class="env-head"><span class="env-name">補題 3.10</span><span class="env-title">（遠い点での、剰余の評価）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L97"><code>eventually_abs_primeRemainder_exp_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L97"><span class="src">New/OneSidedBound.lean:97</span></a></p>
+<p><span class="math inline">\(\varepsilon &gt; 0\)</span> とする。十分大きい整数 <span class="math inline">\(x\)</span> と、<span class="math inline">\(l \ge x^{\varepsilon/12}\)</span> のどの実数 <span class="math inline">\(l\)</span> についても <span class="math inline">\(|R_{d,q_0}(e^l)| \le x^{-2}\)</span>、<span class="math inline">\(|R_{d,1}(e^l)| \le x^{-2}\)</span>。</p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 定理 <a class="ref" href="#thm:pnt">3.9</a> を <span class="math inline">\(B \ge 24/\varepsilon\)</span> で使う：<span class="math inline">\((\log e^l)^{-B} = l^{-B} \le x^{-\varepsilon B/12} \le x^{-2}\)</span>。 ◻</p>
+</div>
+<p><span>この段（定理 <a class="ref" href="#thm:pnt">3.9</a>、補題 <a class="ref" href="#lem:x1">3.10</a>）は、書き直しの予定がある：素数定理の代わりに、窓の補題を使う（注意 <a class="ref" href="s-6-4.html#rem:plan-window">6.7</a>、<a class="ref" href="s-6-7.html#rem:plan-int">6.10</a>）。</span></p>
+<h3 id="zztok227zz-合わせる整数-x-での評価"><span class="secno" data-lv="2">3.2.3</span> 合わせる：整数 <span class="math inline">\(x\)</span> での評価</h3>
+<div class="env thm" data-num="3.11" id="prop:int"><p class="env-head"><span class="env-name">命題 3.11</span><span class="env-title">（整数での、剰余の上からの評価）</span></p>
+
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L126"><code>eventually_primeRemainder_natCast_le</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L126"><span class="src">New/OneSidedBound.lean:126</span></a></p>
+<p><span class="math inline">\(0&lt;\varepsilon&lt;1/100\)</span> とする。十分大きいどの整数 <span class="math inline">\(x\)</span> でも <span class="math display">\[R_{d,q_0}(x) \le \bigl(64\varphi(q_0)+3\bigr)\,x^{-1/2+6\varepsilon}.\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> 系 <a class="ref" href="#cor:scales">3.6</a> のデータ <span class="math inline">\(D\)</span> に系 <a class="ref" href="s-3-1.html#cor:Rx">3.3</a> を当て、<span class="math inline">\(x_1 = e^{\log x_1}\)</span> で補題 <a class="ref" href="#lem:x1">3.10</a> を使う： <span class="math display">\[R_{d,q_0}(x) \le \varphi(q_0)\frac{(2x^\varepsilon)^6}{x^{1/2}} + x^{-2} + 2x^\varepsilon x^{-2} \le \bigl(64\varphi(q_0)+3\bigr)x^{-1/2+6\varepsilon}.\]</span> ◻</p>
+</div>
+<div class="env ex" data-num="3.12"><p class="env-head"><span class="env-name">注意 3.12</span></p>
+<p><strong>指数 <span class="math inline">\(-1/2\)</span> は、主不等式の左辺の <span class="math inline">\(m \ge \sqrt x\)</span> から来る。</strong></p>
+</div>
+<h3 id="zztok234zz-整数から実数へ"><span class="secno" data-lv="2">3.2.4</span> 整数から実数へ</h3>
+<p>命題 <a class="ref" href="#prop:int">3.11</a> を、実数についての評価に直す。ほかの材料は入らない。</p>
+<div class="env thm" data-num="3.13"><p class="env-head"><span class="env-name">定理 3.13</span><span class="env-title">（片側の評価）</span></p>
+<p><span class="anchor" id="thm:onesided"></span></p>
+<p class="leanhead">Lean の宣言：<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L204"><code>eventually_primeRemainder_le_rpow</code></a><br>Lean の場所：<a class="srclink" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L204"><span class="src">New/OneSidedBound.lean:204</span></a></p>
+<p><span class="math inline">\(q_0\)</span> を <span class="math inline">\(18480\)</span> の正の倍数、<span class="math inline">\(d \equiv q_0/2 - 1 \pmod{q_0}\)</span> を素数、<span class="math inline">\(\varepsilon &gt; 0\)</span> とする。十分大きいどの実数 <span class="math inline">\(y\)</span> でも <span class="math display">\[R_{d,q_0}(y) \le y^{-1/2+\varepsilon}.\]</span></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> <span class="math inline">\(q_0, d\)</span> からパラメータ <span class="math inline">\(P\)</span> を作る。<span class="math inline">\(7\delta \le \varepsilon\)</span>、<span class="math inline">\(\delta &lt; 1/100\)</span> の <span class="math inline">\(\delta\)</span> で命題 <a class="ref" href="#prop:int">3.11</a> を使い、整数から実数へは <span class="math inline">\(R_{d,q_0}(y) - R_{d,q_0}(\lfloor y\rfloor) \le 26/y\)</span>（<span class="math inline">\(y \ge 2\)</span>。<a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>primeRemainder_sub_primeRemainder_floor_le</code></a>）と <span class="math inline">\(\lfloor y\rfloor^t \le 2y^t\)</span>（<span class="math inline">\(-1\le t\le0\)</span>）で移る。 ◻</p>
+</div>
+<p><span>この段の <a class="lean" href="https://github.com/unaoya/grh-lean/blob/main/grh-refactored/src/New/OneSidedBound.lean#L164"><code>primeRemainder_sub_primeRemainder_floor_le</code></a> の証明は、剰余の積分表示を使わない直接の計算に、書き直した（注意 <a class="ref" href="s-6-8.html#rem:plan-floor">6.11</a>）。（2026-12-05、Lean で通った。検査済みの版 <code>ee9b71324</code>）。この文書の照合している印の版では、まだ上の <span class="math inline">\(26/y\)</span> の形である。</span></p>
+
+<div class="pager"><span><a href="s-3-1.html">← 3.1 段階 1：主不等式から、一つのデータについての評価へ</a></span><span><a href="s-4.html">4 後半：片側の評価からリーマン予想へ →</a></span></div></main></div></body></html>
