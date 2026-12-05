@@ -686,7 +686,7 @@ $0<\varepsilon<1/100$ のとき、十分大きいどの整数 $x$ にも、ス�
 
 \begin{lemma}[重みのディリクレ級数]\label{lem:lseries}
 \leanhead{\lean{LSeries_lambdaKResidueClass_eq_add_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:261}
-$d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする（定義~\ref{def:R} と同じ $d$、$q$）。$\lambda_{d,q}$ は定義~\ref{def:lambda} の重み、$\chi_K=(\cdot/d)$ はルジャンドル記号、$\psi$ は法 $q$ のディリクレ指標の全体を動き、$E_\psi$、$E_{\psi\chi_K}$ は $\psi$、$\psi\chi_K$ の整関数にした $L$ 関数とする。$\operatorname{Re}s > 1$ の $s\in\mathbb{C}$ で
+$d \ne 2$ を素数、$q$ を $d$ と素な正の整数とする（定義~\ref{def:R} と同じ $d$、$q$）。$\lambda_{d,q}$ は定義~\ref{def:lambda} の重み、$E_\psi$、$E_{\psi\chi_K}$ は定義~\ref{def:entireL} の整関数とする。$\operatorname{Re}s > 1$ の $s\in\mathbb{C}$ で
 \[
   \sum_{n \ge 1} \lambda_{d,q}(n)\, n^{-s} = \frac{s}{\varphi(q)(s-1)} + G_{d,q}(s),
   \qquad
@@ -828,7 +828,18 @@ $q_0, d$ からパラメータ $P$ を作る。$7\delta \le \varepsilon$、$\del
 
 \subsubsection{剰余のラプラス変換と $L$ 関数の零点}
 
-以下、$E_\chi$（\lean{entireL χ}）は $L(s,\chi)$、ただし $\chi$ が主指標なら $(s-1)L(s,\chi)$（整関数）。
+\begin{definition}[整関数にした $L$ 関数、ひねった指標]\label{def:entireL}
+\leanhead{\lean{entireL}、\lean{quadTwist}}{NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean:77、NumberTheory/NumberFields/General/NumberTheory/ImaginaryQuadraticField.lean:72}
+$N$ を正の整数、$\chi$ を法 $N$ のディリクレ指標とする。
+\begin{itemize}[nosep]
+  \item 整関数 $E_\chi : \mathbb{C} \to \mathbb{C}$ を
+  \[
+    E_\chi(s) = \begin{cases} L(s,\chi) & (\chi \text{ は主指標でない}),\\ (s-1)\,L(s,\chi) & (\chi \text{ は主指標})\end{cases}
+  \]
+  で定める。
+  \item $d$ を素数、$K = \mathbb{Q}(\sqrt{-d})$ とする。$\chi\chi_K$ で、$\chi$ を $\chi_K$（定義~\ref{def:lambda}）でひねった、法 $Nd$ の指標を表す。
+\end{itemize}
+\end{definition}
 
 定理~\ref{thm:criterion} の要は、剰余 $R_{d,q}$（定義~\ref{def:R}）のラプラス変換が $L$ 関数の零点に極を持つことである。前半で述べたラプラス変換の式（補題~\ref{lem:lseries}・\ref{lem:laplace}）と、次の留数の補題で示される（\src{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean}。ファイルの冒頭は、指標の直交性と部分和による古典的な計算として Davenport を挙げる）。
 
@@ -844,12 +855,12 @@ Lean の \lean{logDerivMean} は、この右辺で定義してある（定義~\r
 
 \begin{lemma}[$G_{d,q}$ の留数]\label{lem:Gres}
 \leanhead{\lean{tendsto_sub_mul_logDerivMean}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:359}
-$d$ を素数、$q$ を正の整数とする（定義~\ref{def:R} と同じ $d$、$q$。$K=\mathbb{Q}(\sqrt{-d})$、$\chi_K=(\cdot/d)$ はルジャンドル記号）。$s_0\in\mathbb{C}$ を任意の点とする。$\psi$ は法 $q$ のディリクレ指標の全体を動き、$E_\psi$ は整関数にした $L(s,\psi)$（定義~\ref{def:polar} の後の説明）、$E_{\psi\chi_K}$ は $\psi$ を $\chi_K$ でひねった指標（\lean{quadTwist ψ d}）の、整関数にした $L$ 関数、$\ord_{s_0}E$ は $E$ の点 $s_0$ での零点の位数（零点でなければ $0$）とする。このとき、$z\to s_0$（$z\ne s_0$）で
+$d$ を素数、$q$ を正の整数とする。任意の $s_0 \in \mathbb{C}$ について
 \[
-  (z-s_0)\,G_{d,q}(z) \to \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\bigl(\ord_{s_0} E_{\psi\chi_K} - \ord_{s_0} E_\psi\bigr).
+  (z-s_0)\,G_{d,q}(z) \to \frac{1}{\varphi(q)}\sum_{\psi \bmod q}\bigl(\ord_{s_0} E_{\psi\chi_K} - \ord_{s_0} E_\psi\bigr) \qquad (z \to s_0,\ z \ne s_0).
 \]
 \end{lemma}
-\interp $G_{d,q}$ は、どの点 $s_0$ でも高々一位の極を持ち、留数は右辺である。
+\interp 極の型の定義（定義~\ref{def:polar}）の条件 (c) と、同じ形の主張である。極限が、どの点 $s_0$ でも、有限の値として在る。だから、$G_{d,q}$ の極は、どこでも、高々一位で、点 $s_0$ での留数が、右辺である（右辺が $0$ の点は、極でない）。高々一位であることは、この補題が保証している：$G_{d,q}$ は、整関数の対数微分 $E'/E$ の、有限個の一次結合（と定数）で、対数微分は、一位の極しか持たない（下の計算）。
 
 計算は次のとおり。恒等的に $0$ でない整関数 $E$ が $s_0$ で $k=\ord_{s_0}E$ 位の零点を持つとき、$E(s)=(s-s_0)^k h(s)$、$h(s_0)\ne0$ と書けて
 \[
@@ -866,16 +877,17 @@ $d$ を素数、$q$ を正の整数とする（定義~\ref{def:R} と同じ $d$�
 \]
 だからである。この $\frac{1}{s-1}$ は、引いた主項 $\frac{s}{\varphi(q)(s-1)} = \frac{1}{\varphi(q)}\bigl(1+\frac{1}{s-1}\bigr)$ に吸収され、定数 $-\frac{1}{\varphi(q)}$ が残る（$G_{d,q}$ の式の $-1$）。$E_1$ は $s=1$ で $0$ でない（$L(s,1)$ の極の留数）ので、$\ord_1E_1=0$。
 
-\begin{lemma}[留数]\label{lem:polar}
+\begin{lemma}[剰余は、極の型である]\label{lem:polar}
 \leanhead{\lean{isPolar_primeRemainder}}{NumberTheory/ClassField/NumberTheory/Zeros/PrimeError.lean:433}
-$d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素な正の整数とする。$R_{d,q}$ は定義~\ref{def:R} の剰余、$\psi$ は法 $q$ のディリクレ指標の全体を動き、$E_\psi$、$E_{\psi\chi_K}$ と $\ord_s$ は補題~\ref{lem:Gres} と同じとする。$v \mapsto R_{d,q}(e^v)$ は留数
+$d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素な正の整数とする。関数 $v \mapsto R_{d,q}(e^v)$ は、留数
 \[
-  r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\Bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \Bigr) \qquad (s\in\mathbb{C})
+  r(s) = \frac{1}{\varphi(q)\,s(1-s)} \sum_{\psi \bmod q}\bigl( \ord_s E_\psi - \ord_s E_{\psi\chi_K} \bigr) \qquad (s\in\mathbb{C})
 \]
-の極の型（定義~\ref{def:polar}）である（$s=0,1$ では分母が $0$ で、Lean の割り算の約束で値は $0$）。
+の極の型（定義~\ref{def:polar}）である。
 \end{lemma}
+$s = 0, 1$ では、$r(s)$ の分母が $0$ になる。Lean の割り算の約束で、そこでの値は $0$ である。
 \begin{proof}[証明の筋]
-補題~\ref{lem:laplace} の右辺の、$s \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $s(s-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$（$=\operatorname{Re}G_{d,q}(1)$。定義~\ref{def:R}）の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ が、この補題のどこで効くかは未確認（$d \ne 2$ を出す所では使う）。
+補題~\ref{lem:laplace} の右辺の、$s \ne 0,1$ での留数は、補題~\ref{lem:Gres} の留数を $s(s-1)$ で割ったもの（\lean{tendsto_logDerivMean_residue}）。符号が反転して主張の式になる。$s=1$ は $c_{d,q}$（$=\operatorname{Re}G_{d,q}(1)$。定義~\ref{def:R}）の選び方で極にならない。仮定 $d \equiv 7 \pmod 8$ は、$d \ne 2$ を出す所でだけ使う（書き直しの議論の章。検査済みの版では、仮定は $d \ne 2$ に弱めてある）。
 \end{proof}
 
 \begin{remark}[剰余と $L$ 関数が結びつく所]
@@ -895,13 +907,13 @@ $d \equiv 7 \pmod 8$ を素数、$q$ を $d$ と素な正の整数とする。$R
 このとき、次の二つを満たす素数 $d$ が在る。
 \begin{itemize}[nosep]
   \item $d \equiv a \pmod N$。
-  \item $K = \mathbb{Q}(\sqrt{-d})$ とおき、$\chi_K$ を、その二次の指標（定義~\ref{def:lambda}）とする。法 $N$ の任意のディリクレ指標 $\xi$ と、$\operatorname{Re}s \ge \beta$ かつ $|\operatorname{Im}s| \le H$ を満たす任意の $s \in \mathbb{C}$ について
+  \item $K = \mathbb{Q}(\sqrt{-d})$ とおく。法 $N$ の任意のディリクレ指標 $\xi$ と、$\operatorname{Re}s \ge \beta$ かつ $|\operatorname{Im}s| \le H$ を満たす任意の $s \in \mathbb{C}$ について
   \[
     E_{\xi\chi_K}(s) \ne 0 .
   \]
 \end{itemize}
-ここで $\xi\chi_K$ は、$\xi$ を $\chi_K$ でひねった指標（\lean{quadTwist ξ d}）、$E_{\xi\chi_K}$ は、$L(s,\xi\chi_K)$ を整関数にしたもの（この節の $E_\chi$）。$s \ne 1$ では、$E_{\xi\chi_K}(s) \ne 0$ は $L(s,\xi\chi_K) \ne 0$ と同じである。
 \end{lemma}
+$E_{\xi\chi_K}$ は、定義~\ref{def:entireL} の整関数である。$s \ne 1$ では、$E_{\xi\chi_K}(s) \ne 0$ は $L(s,\xi\chi_K) \ne 0$ と同じである。
 docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグラードフによる零点密度）を、類の上の $\sum\log p/p$ の発散（ディリクレ）と戦わせる。算術級数の素数定理は要らない。
 
 \subsubsection{片側の判定法}
@@ -919,7 +931,7 @@ docstring によれば、悪い素数の数の評価（ポリヤ–ヴィノグ�
 \end{theorem}
 \begin{proof}
 $s_0$ を、$s_0 \ne 1$、$\operatorname{Re}s_0 > \beta$ の点とする。
-(1) 補題~\ref{lem:choose-d} を $H = |\operatorname{Im}s_0|$ で使い、類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_K}$（$\chi \bmod q_0$。$\chi_K=(\cdot/d)$）が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le |\operatorname{Im}s_0|$ で消えないものを取る。
+(1) 補題~\ref{lem:choose-d} を $H = |\operatorname{Im}s_0|$ で使い、類 $d_0$ の素数 $d$ で、ひねった $E_{\chi\chi_K}$（$\chi \bmod q_0$）が $\beta \le \operatorname{Re}s$、$|\operatorname{Im}s| \le |\operatorname{Im}s_0|$ で消えないものを取る。
 (2) 補題~\ref{lem:polar} より $v \mapsto R_{d,q_0}(e^v)$ は極の型で、その領域では
 $r(s) = n(s)/(\varphi(q_0)\,s(1-s))$、$n(s) = \sum_{\chi \bmod q_0}\ord_s E_\chi \ge 0$。
 (3) 実数 $x > \beta$ で $\operatorname{Re} r(x) \ge 0$：$x \le 1$ なら $x(1-x)\ge0$、$x \ge 1$ では $E_\chi(x) \ne 0$ なので $n(x)=0$。

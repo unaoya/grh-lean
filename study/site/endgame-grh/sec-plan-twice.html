@@ -24,7 +24,7 @@
 <p>いまの版では、ランダウの補題は、Mathlib の測度のモーメント母関数（<code>complexMGF</code>）で書かれ、窓の補題に使う予定の道具（積分記号下の微分、モーメントの積分、コーシーの評価）は、タウバー型の定理のファイルに在る。二つは、道具を共有していない（短い版では、一部を共有している）。両方を、同じ枠組み（極の型、あるいは、モーメント母関数）の上に、二つの向きの補題として並べれば、「ラプラス変換の話は、一か所に」という形に近づく。Lean の書き換えの候補である。窓の補題を、モーメント母関数の道具で書けるかは、確かめていない。</p>
 <p><strong>(4) 包み方を変える案（中身は同じ）。</strong></p>
 <ul>
-<li><p>判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.8</a>）の仮定を、はじめから、括弧つきの形（「各 <span class="math inline">\(x\)</span> に、窓の中の <span class="math inline">\(x_1\)</span> が在って、<span class="math inline">\(R_{d,q_0}(x) \le\)</span> 主不等式の項 <span class="math inline">\(+\,(R_{d,q_0}(x_1) - c\,R_{d,1}(x_1))\)</span>」。注意 <a class="ref" href="s-7-6.html#rem:plan-data-bound">7.9</a>）にして、遠い点の処理と、整数から実数への移りを、判定法の側に吸収する。前半は、主不等式と、データの存在だけになる。</p></li>
+<li><p>判定法（定理 <a class="ref" href="s-5-1.html#thm:criterion">5.9</a>）の仮定を、はじめから、括弧つきの形（「各 <span class="math inline">\(x\)</span> に、窓の中の <span class="math inline">\(x_1\)</span> が在って、<span class="math inline">\(R_{d,q_0}(x) \le\)</span> 主不等式の項 <span class="math inline">\(+\,(R_{d,q_0}(x_1) - c\,R_{d,1}(x_1))\)</span>」。注意 <a class="ref" href="s-7-6.html#rem:plan-data-bound">7.9</a>）にして、遠い点の処理と、整数から実数への移りを、判定法の側に吸収する。前半は、主不等式と、データの存在だけになる。</p></li>
 <li><p>整数から実数への移りは、ランダウの補題の仮定を、「整数での評価と、一歩の増え方の評価」に弱めれば、吸収できる。</p></li>
 <li><p>書き直し（A）の後、補題 <a class="ref" href="s-4-2.html#lem:lseries">4.7</a> と補題 <a class="ref" href="s-4-2.html#lem:laplace">4.8</a> は、後半だけが使う。後半へ移すと、変換の話が、後半にまとまる。</p></li>
 </ul>
